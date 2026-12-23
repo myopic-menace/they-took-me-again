@@ -75,6 +75,7 @@ var seconds := 0.0
 var cases := {} # case id: which stop is next, or -1 when closed
 var points := 0 # Good Boy Points
 var owned: Array = [] # what they bought
+var listeners := 1 # to The Basement Hour. The first one is his mother
 var follow := "" # the case the green arrow points to
 
 
@@ -100,9 +101,10 @@ func wipe() -> void:
 	follow = ""
 	points = 0
 	owned = []
+	listeners = 1
 
 
-const KEPT := ["step", "step_id", "flags", "items", "clues", "thoughts", "photos", "looked", "looks", "place", "hour", "fizz", "nerve", "sun", "clean", "cred", "seconds", "cases", "follow", "points", "owned"]
+const KEPT := ["step", "step_id", "flags", "items", "clues", "thoughts", "photos", "looked", "looks", "place", "hour", "fizz", "nerve", "sun", "clean", "cred", "seconds", "cases", "follow", "points", "owned", "listeners"]
 
 
 func save() -> void:

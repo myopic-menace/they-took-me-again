@@ -23,6 +23,7 @@ static func make(which: String) -> Place:
 		"bunker": Places2.bunker(p)
 		"moon": Places3.moon(p)
 		"mall": Places3.mall(p)
+		"hill": Places4.hill(p)
 	p.finish()
 	return p
 

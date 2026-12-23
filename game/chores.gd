@@ -36,6 +36,9 @@ const LIST := [
 			"then": [["Norb", "I look like a wizard's divorce. She's going to LOVE it."]]}]},
 	{"id": "c_wish", "chore": 1, "from": 4, "title": "Make a wish", "lead": "\"There's a dime on the counter, sweetie. It's for the fountain. Don't spend it on wire.\"",
 		"stops": [{"at": "mallfountain", "place": "mall", "hint": "The fountain, in the middle of Pudding Plaza.", "talk": [["Norb", "Okay. A wish. A sensible one."], ["Norb", "..."], ["Norb", "I'm not saying it out loud. That's how THEY get it."]]}]},
+	{"id": "c_bulb", "chore": 4, "from": 4, "title": "Change a light bulb", "lead": "\"It's only a little bulb, hon. It's just rather high up.\"",
+		"stops": [{"at": "wpudbench", "place": "hill", "hint": "The bulb's in the transmitter room at WPUD, on the hill. The Number 9 goes there.", "talk": [["Norb", "\"FOR THE TOP. NOT ME. MY KNEES. LOU.\" The top of WHAT?"], ["Norb", "...Oh no."]]},
+			{"at": "tower", "place": "hill", "hint": "The top of the WPUD tower. A hundred and forty feet. Don't look down.", "talk": [["Norb", "It's fine. It's just a ladder. It's a ladder to SPACE."]], "mini": "climb", "then": [["Norb", "I did it. I'm the tallest I've ever been."], ["Norb", "...How do I get DOWN?"]]}]},
 	{"id": "c_casserole", "chore": 3, "from": 7, "title": "Run a casserole over to Glorna", "lead": "\"It's only four light years, and it's still warm.\"",
 		"stops": [{"at": "@Glorna", "place": "home", "hint": "Through Lane 13, and up Mild Street. Glorna's kitchen.", "talk": [["Norb", "Delivery. Tuna. Heavy on the crumbs."], ["Glorna", "Oh, she's put the CRUNCHY bits on. That woman's a saint. Did you eat?"], ["Norb", "I'm fine."], ["Glorna", "You're all corners. Sit. Sit DOWN."], ["Norb", "...I've got two of them now."]]}]},
 	{"id": "c_zib", "chore": 3, "from": 7, "title": "Get Zib a haircut", "lead": "\"His mother asked me to ask you to ask him.\"",
@@ -88,6 +91,9 @@ static func play(which: String) -> Mini:
 		"catch": return Mini2.Catch.new()
 		"stack": return Mini2.Stack.new({"title": "THE TENDER TOWER", "yes": "CRISP.", "no": "TIMBER.", "done": "LOAD BEARING.", "layers": 8})
 		"invaders": return Mini2.Invaders.new()
+		"bleep": return OnAir.Bleep.new()
+		"hunt": return OnAir.Hunt.new()
+		"climb": return OnAir.Climb.new()
 		"claw": return Mini2.Claw.new()
 		"cables": return Wednesday.Pipes.new({"title": "THE CABLE DRAWER", "to": "WALL SOCKET", "from": "PLUG", "won": "IT'S ALIVE.", "color": "7ac8ff", "hint": "%s turns a cable. Get from the plug to the socket."})
 	return Mini.new()
@@ -97,9 +103,10 @@ static func play(which: String) -> Mini:
 static func furnish(p: Place) -> void:
 	for q: Array in [["lava", "lavalamp", 4.45, 1.3, 0, "Lava lamp", "The red bit's winning."], ["beanbag", "beanbag", 7.3, 6.9, 0, "Bean bag", "I'm not sitting in that. I've got plans this week."],
 			["fish", "fishtank", 1.5, 5.6, 90, "Roswell", "He crashed here in '47. He's a goldfish. He's very old."], ["neon", "neontruth", 5.3, 1.08, 0, "Neon sign", "\"TRUTH.\" The T flickers. So it mostly says \"RUTH\". Who's RUTH?"],
-			["disco", "mirrorball", 5.2, 4.9, 0, "Mirror ball", "I had one party. It was me. I left early."], ["cabinet9", "arcade", 9.2, 7.9, 270, "Gnome Invaders", "High score: MOM. Second: MOM. Third: a cat, I think."], ["plushcow", "plushcow", 1.2, 6.5, 60, "Plush cow", "Cow 48. I won her. With my HANDS."]]:
+			["disco", "mirrorball", 5.2, 4.9, 0, "Mirror ball", "I had one party. It was me. I left early."], ["cabinet9", "arcade", 9.2, 7.9, 270, "Gnome Invaders", "High score: MOM. Second: MOM. Third: a cat, I think."], ["plushcow", "plushcow", 1.2, 6.5, 60, "Plush cow", "Cow 48. I won her. With my HANDS."],
+			["qsl", "qslmap", 1.08, 5.9, 90, "Station map", "Sixteen stations. Sixteen pins. And one string, going back to here."], ["goldmic", "goldmic", 2.4, 1.5, 20, "The WPUD microphone", "Lou's microphone. It's got a dent in it, from the polka years."]]:
 		if q[0] in G.owned and not p.things.has("own_" + q[0]):
-			p.put(q[1], q[2], q[3], q[4], {}, Places.u("own_" + q[0], q[5], q[6], {"free": q[0] in ["disco", "neon"], "reach": 1.5}))
+			p.put(q[1], q[2], q[3], q[4], {}, Places.u("own_" + q[0], q[5], q[6], {"y": 0.78 if q[0] == "goldmic" else 0.0, "free": q[0] in ["disco", "neon", "qsl", "goldmic"], "reach": 1.5}))
 			p._mark_paths()
 
 

@@ -41,6 +41,10 @@ const LOOKS := {
 	"Santa": {"skin": "ecc0a8", "hair": "f0eeea", "beard": "full", "top": "b8322a", "legs": "b8322a", "belly": 1.0, "shoes": "2a2628", "glasses": "c8a040", "hat": "santa", "tall": 1.04},
 	"Gary": {"skin": "b8805c", "hair": "2a2422", "beard": "tache", "top": "7a8aa0", "legs": "2a3040", "belly": 0.7, "badge": true, "hat": "cap", "hat_c": "2a3040", "tall": 0.99},
 	"Dad": {"skin": "ecc4aa", "hair": "a8a098", "hair_style": "pony", "beard": "neck", "jowl": 1.0, "belly": 0.8, "top": "6a7a5a", "pat": 16, "legs": "7a6a50", "socks": "e8e4d8", "sandals": true, "hat": "fedora", "glasses": "3a3a44", "tall": 1.0},
+	"Lonesome Lou": {"skin": "d8a486", "hair": "8a8078", "hair_style": "ring", "beard": "full", "top": "7a4a5a", "pat": 16, "legs": "4a4038", "belly": 0.8, "glasses": "2a2a2a", "tall": 1.0},
+	"The Guru": {"skin": "c89a78", "hair": "d8d4cc", "hair_style": "long", "beard": "full", "dress": "c87a3a", "tall": 0.97},
+	"June": {"skin": "e6bea6", "hair": "e4e0dc", "hair_style": "bun", "dress": "d8788a", "pat": 4, "glasses": "a83a32", "tall": 0.88},
+	"Earl": {"skin": "7a5038", "hair": "c8c4c0", "hair_style": "ring", "beard": "tache", "top": "3a5a7a", "legs": "5a5040", "tie": "d8788a", "tall": 0.96},
 	"Cow 47": {"cow": true},
 }
 
