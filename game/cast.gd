@@ -1,0 +1,35 @@
+class_name Cast
+## What everyone looks like. Change a colour here and it changes everywhere, portraits too.
+
+const NORB := {"skin": "ecc4aa", "hair": "6a4a2c", "hair_style": "pony", "beard": "neck", "jowl": 1.0, "belly": 1.0, "top": "46505c", "print": "8affc8",
+	"coat": "2b2a30", "legs": "8a7a58", "shorts": true, "socks": "e8e4d8", "sandals": true, "hat": "fedora", "glasses": "20202a", "tall": 0.98}
+const LOOKS := {
+	"Mom": {"skin": "e6b498", "hair": "a8a29c", "hair_style": "curlers", "dress": "b4687c", "pat": 16, "belly": 0.7, "shoes": "d890a8", "glasses": "a8527a", "apron": "e8dcc0", "tall": 0.9},
+	"Mom, bowling": {"skin": "e6b498", "hair": "a8a29c", "hair_style": "bun", "top": "7a4aa0", "print": "ffd86a", "belly": 0.7, "legs": "3a3a44", "shoes": "d8d0c0", "glasses": "a8527a", "tall": 0.9},
+	"Sheriff Buckley": {"skin": "d8a07c", "hair": "7a6a5a", "beard": "tache", "top": "a8946c", "legs": "6a5a40", "belly": 1.0, "badge": true, "tie": "3a3026", "hat": "sheriff", "tall": 1.04},
+	"Mrs. Hendershot": {"skin": "e8c0aa", "hair": "d8d8dc", "hair_style": "bun", "dress": "5a7a8a", "pat": 4, "belly": 0.3, "glasses": "c8a040", "tall": 0.84},
+	"Gus": {"skin": "c88a64", "hair": "b8b0a4", "beard": "full", "top": "a84a3a", "pat": 16, "straps": "3a4e78", "legs": "3a4e78", "belly": 0.6, "hat": "straw", "tall": 1.05},
+	"Wanda": {"skin": "a87250", "hair": "2a1e1a", "hair_style": "bun", "dress": "5ab0a8", "apron": "f0ece0", "belly": 0.2, "tall": 0.96},
+	"Kiran": {"skin": "a87450", "hair": "1e1a1c", "hair_style": "short", "top": "c8763a", "legs": "3a4050", "glasses": "2a2a2a", "badge": true, "tall": 0.98},
+	"Ms. Quill": {"skin": "7a5038", "hair": "1c1818", "hair_style": "long", "top": "6a7a4a", "legs": "3a3630", "glasses": "a83a32", "tall": 1.0},
+	"Brad": {"skin": "e8b898", "hair": "e0c070", "hair_style": "spike", "top": "e8e8ee", "print": "ff4a4a", "legs": "2a3444", "shoes": "f0f0f0", "sleeves": false, "tall": 1.03},
+	"Dot": {"skin": "e0b090", "hair": "b83a3a", "hair_style": "long", "top": "3a5aa0", "pat": 16, "legs": "2a2a30", "belly": 0.4, "tall": 0.97},
+	"Regular Steve": {"alien": true, "skin": "a48cc4", "coat": "b09a70", "hat": "bowler", "tache": true, "eyes": 2},
+	"Plorb": {"alien": true, "skin": "a48cc4", "lanyard": "e8c84a", "tie": "c84a42", "eyes": 2},
+	"Guard": {"alien": true, "skin": "7aa88c", "belt": true, "eyes": 1, "wide": 1.12, "tall": 1.12},
+	"Zib": {"alien": true, "skin": "8ab0a0", "beard": true, "beard_c": "3a5a50", "hat": "fedora", "coat": "2b2a30", "eyes": 2, "wide": 1.1, "tall": 0.96},
+	"Glorna": {"alien": true, "skin": "98b8a4", "apron": "d890a8", "eyes": 2, "hat": "wig", "wide": 1.15, "tall": 0.92},
+	"Blurna": {"alien": true, "skin": "d8a07a", "apron": "e8e0d0", "eyes": 3, "wide": 1.25},
+	"The Auditor": {"alien": true, "skin": "6a5a8a", "sash": "8a2f36", "tie": "1e1a24", "eyes": 3, "tall": 1.45, "wide": 0.85},
+	"Vleem": {"alien": true, "skin": "b890b8", "lanyard": "5ac0b0", "eyes": 2, "spots": "8a5a90"},
+	"Vleem 2": {"alien": true, "skin": "c8a870", "lanyard": "d86a8a", "eyes": 3},
+	"Vleem 3": {"alien": true, "skin": "7a9ac4", "tie": "e8c84a", "eyes": 1},
+	"Little Vleem": {"alien": true, "skin": "d8a0b8", "eyes": 2, "tall": 0.62},
+	"Cow 47": {"cow": true},
+}
+
+
+static func look(who: String) -> Dictionary:
+	if who == "Norb":
+		return NORB
+	return LOOKS.get(who, LOOKS["Vleem"])
