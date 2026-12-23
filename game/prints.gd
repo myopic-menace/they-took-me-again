@@ -1,0 +1,258 @@
+class_name Prints
+## Things to read, pinned up all over town: magazines, ads, radio posters, tender cartons, hat catalogs and old evidence photos.
+## The pictures were painted by ChatGPT and picked by Everett. art/src/build_art.py makes them ready for the game.
+
+## id: [name, place, which wall it's on ("n" or "w"), that wall's tile, where it is on the sheet of small ones, what he says]
+const LIST := {
+	"mag-below": ["Below magazine", "basement", "w", 10, 8, Rect2(480, 256, 91, 128),
+		"\"The exposed pipe returns.\" Mine never LEFT. I'm fourteen years ahead of this magazine."],
+	"poster-moon": ["Moon Rent poster", "basement", "n", 1, 1, Rect2(576, 640, 96, 95),
+		"\"$9.99 per month.\" For the MOON. I pay nothing, and I do dishes. I've got the better deal."],
+	"poster-corn": ["Check Your Corn poster", "basement", "w", 1, 2, Rect2(0, 640, 96, 96),
+		"I check my corn. Twice across, once down. In eleven years it's blinked ONCE."],
+	"mag-the-single": ["The Single magazine", "basement", "w", 10, 3, Rect2(864, 384, 91, 128),
+		"A magazine about one sock. It's sad. I've read it four times. I subscribe."],
+	"box-cluck": ["Tender carton, flattened", "basement", "n", 10, 6, Rect2(576, 128, 96, 97),
+		"Cluck. Nine tenders to a box. I keep the boxes flat, in order. This one's number 212."],
+	"mag-chairman": ["Chairman magazine", "pudding", "n", 12, 28, Rect2(576, 256, 91, 128),
+		"\"The art of sitting perfectly still.\" Page one, the feet. I don't need page one."],
+	"mag-on-hold": ["On Hold magazine", "pudding", "n", 11, 24, Rect2(384, 384, 91, 128),
+		"They rate hold music out of ten. Nothing's ever got a ten. There was a four, once. In Dayton."],
+	"mag-dip": ["Dip magazine", "pudding", "w", 12, 27, Rect2(768, 256, 96, 111),
+		"\"Twelve new sauce ideas.\" It's Mom's. She's crossed out eleven of them. In PEN."],
+	"ad-gulp-plumbing": ["Gulp Plumbing ad", "pudding", "w", 17, 27, Rect2(384, 0, 91, 128),
+		"\"We bring our own towel.\" That's what a man says when it's gone wrong before."],
+	"mag-postmark": ["Postmark magazine", "pudding", "n", 12, 34, Rect2(480, 384, 91, 128),
+		"\"Special delivery from the sky.\" FINALLY. Somebody in the mail is talking."],
+	"ad-goose-works": ["Goose Works ad", "pudding", "w", 33, 32, Rect2(288, 0, 91, 128),
+		"Concrete geese. \"Half the noise, twice the weight.\" So she's not buying them. She's keeping FILES on them."],
+	"photo-silo": ["Evidence photo", "pudding", "n", 36, 25, Rect2(576, 512, 96, 95),
+		"October 14, 1997, 9:26 PM. That's a saucer. Or a lid. I've got both on my list."],
+	"photo-track": ["Evidence photo", "pudding", "n", 28, 34, Rect2(672, 512, 96, 95),
+		"One bare foot. In the flower bed. 7:42 AM. That's not Bigfoot. That's a man who's locked himself out."],
+	"ad-sofa-county": ["Sofa County ad", "pudding", "n", 46, 26, Rect2(288, 128, 91, 128),
+		"\"Sits five. Six if nobody asks questions.\" I'd ask ONE. Who's number six?"],
+	"ad-buzz-cuts": ["Buzz Cuts ad", "pudding", "w", 50, 27, Rect2(0, 0, 91, 128),
+		"\"Your grass is too tall. We measured it last night.\" That's honest. I respect that. I'm calling the police."],
+	"mag-mossback": ["Mossback magazine", "pudding", "n", 62, 24, Rect2(192, 384, 91, 128),
+		"\"Why every trail ends at a snack bar.\" He's not a monster. He's a man with a ROUTINE."],
+	"mag-nerve": ["Nerve magazine", "pudding", "n", 66, 24, Rect2(288, 384, 96, 112),
+		"The opossum. Up all night, hates the light, faints when you talk to it. It's nice to be SEEN."],
+	"poster-big-ears": ["Big Ears radio poster", "pudding", "n", 67, 35, Rect2(864, 512, 91, 128),
+		"\"We heard that. We heard that too.\" It's a gossip show. It's Mrs. Hendershot with a budget."],
+	"poster-tape-delay": ["Tape Delay radio poster", "pudding", "w", 77, 32, Rect2(96, 768, 91, 128),
+		"Yesterday With Dale. He reads out yesterday's news. He's got through four yesterdays."],
+	"ad-key-maybe": ["Key Maybe ad", "pudding", "w", 83, 28, Rect2(768, 0, 91, 128),
+		"\"We open almost anything.\" It's stuck up INSIDE the cell. That's not an ad. That's hope."],
+	"ad-hush-cases": ["Hush Cases ad", "pudding", "n", 83, 35, Rect2(672, 0, 91, 128),
+		"\"What's in the case? None of our business.\" Three doors from the Sheriff. Nobody's noticed. I've noticed."],
+	"poster-warm-tubes": ["Warm Tubes radio poster", "pudding", "w", 103, 28, Rect2(288, 768, 91, 128),
+		"\"If you can hear this, we fixed it.\" It's a perfect show. It can't be WRONG."],
+	"mag-static": ["Static magazine", "pudding", "w", 103, 31, Rect2(768, 384, 96, 112),
+		"October, 1958. \"Build a better radio.\" I built a worse one. It works on Tuesdays."],
+	"poster-moon-shift": ["Moon Shift radio poster", "pudding", "n", 109, 35, Rect2(672, 640, 91, 128),
+		"Midnight With Lou. \"For everybody still up for no good reason.\" I've got a reason. It's laminated."],
+	"poster-pan-signal": ["Pan Signal radio poster", "pudding", "w", 8, 57, Rect2(768, 640, 91, 128),
+		"Breakfast With Wanda, 6:30 in the morning. I've heard there IS one."],
+	"ad-wanda": ["Coffee ad", "pudding", "n", 18, 56, Rect2(480, 128, 96, 96),
+		"\"Coffee all day.\" I tried it. By four o'clock I could hear the wallpaper."],
+	"ad-stack-shack": ["Stack Shack ad", "pudding", "n", 16, 63, Rect2(384, 128, 91, 128),
+		"\"Ladder deposit refunded at closing.\" Lunch shouldn't need a deposit. Or a PERMIT."],
+	"poster-pot-luck": ["Pot Luck radio poster", "pudding", "n", 17, 53, Rect2(0, 768, 91, 128),
+		"\"One more cup and we'll solve everything.\" That's my whole method. Except I use soda."],
+	"mag-saucer": ["Saucer magazine", "pudding", "w", 22, 57, Rect2(576, 384, 91, 128),
+		"\"Five signs your cup is occupied.\" I've got three of them. I'm switching to a STRAW."],
+	"box-dunk": ["Tender carton, on display", "pudding", "w", 28, 56, Rect2(768, 128, 96, 96),
+		"Dunk Six. Six tenders. I've written to them. I've asked about SEVEN."],
+	"ad-dot": ["Dot's repairs ad", "pudding", "n", 35, 53, Rect2(192, 0, 96, 96),
+		"\"Fixes, tunes, repairs. All of it.\" She fixed my shopping cart. It goes left now. It used to go left ANGRILY."],
+	"ad-slight-tow": ["Slight Tow ad", "pudding", "n", 33, 61, Rect2(192, 128, 91, 128),
+		"\"We take your car places.\" So does my mother, and she stops for ice cream."],
+	"mag-lane-fever": ["Lane Fever magazine", "pudding", "w", 60, 51, Rect2(96, 384, 91, 128),
+		"\"Can your ball hold a grudge?\" Mom's does. She calls it Denise."],
+	"poster-pin-drop": ["Pin Drop radio poster", "pudding", "n", 66, 63, Rect2(864, 640, 91, 128),
+		"Bowling. On the RADIO. Forty minutes of a rumble, and then somebody says \"Oh.\""],
+	"ad-second-smile": ["Second Smile ad", "pudding", "n", 103, 51, Rect2(96, 128, 91, 128),
+		"\"Teeth to go.\" Try them on a corn cob, in the store. It's one cob. I ASKED. It's one cob."],
+	"poster-tight-line": ["Tight Line radio poster", "pudding", "n", 108, 51, Rect2(192, 768, 91, 128),
+		"You call in, with a can. On a STRING. It can't be tapped. It can be tripped over."],
+	"ad-cat-rinse": ["Cat Rinse ad", "pudding", "n", 108, 61, Rect2(96, 0, 91, 128),
+		"\"One wash only.\" The Commander's been. He came home clean. The van didn't come home."],
+	"poster-barn-wave": ["Barn Wave radio poster", "farm", "n", 15, 5, Rect2(768, 512, 91, 128),
+		"Gus On The Air. Weather, for the north end of one field. He's never been wrong. It's right THERE."],
+	"ad-gus": ["Gus's milk ad", "farm", "w", 4, 8, Rect2(480, 0, 96, 95),
+		"\"Local milk from Gus.\" It ought to say cows. That sign's raised more questions than I have."],
+	"photo-roof": ["Evidence photo", "farm", "n", 9, 17, Rect2(480, 512, 96, 95),
+		"August 30, 1958. Cow. Roof. So it's been going on for YEARS, and they've always been this tidy."],
+	"mag-husk": ["Husk magazine", "farm", "n", 13, 17, Rect2(0, 384, 91, 128),
+		"Formal wear, for corn. He looks better in that than I did at my prom. I didn't go to my prom."],
+	"mag-silo": ["Silo magazine", "farm", "n", 17, 5, Rect2(672, 384, 96, 113),
+		"\"Silos for a stronger tomorrow.\" It's from 1958. It IS tomorrow. I don't feel stronger."],
+	"ad-regal-rest": ["Regal Rest ad", "east", "n", 10, 13, Rect2(864, 0, 91, 128),
+		"\"Someone else broke it in.\" WHO? They never say who. It's always \"someone\"."],
+	"mag-hitched": ["Hitched magazine", "east", "n", 39, 17, Rect2(864, 256, 91, 128),
+		"Campgrounds with vertical parking. It's got a star rating. The ship gets TWO. That's fair."],
+	"ad-rug-depot-9": ["Rug Depot 9 ad", "east", "n", 50, 19, Rect2(0, 128, 91, 128),
+		"\"Hide a stain with a bigger one.\" There are eight other Rug Depots. Nobody's found them. Look DOWN."],
+	"poster-exit-static": ["Exit Static radio poster", "east", "n", 48, 59, Rect2(96, 640, 91, 128),
+		"Traffic reports, for roads that aren't there. Clear on Route Eleven. There's no Route Eleven."],
+	"photo-egg": ["Evidence photo", "east", "w", 5, 57, Rect2(384, 512, 96, 94),
+		"May 2, 1958. It glows, it's the size of a dog, and they put it next to HOLE NINE."],
+	"catalog-drizzle": ["Hat catalog, The Drizzle", "mall", "w", 4, 13, Rect2(0, 256, 96, 98),
+		"The Drizzle. Number 417. Wetproof. I've never been out in the rain. But now I COULD."],
+	"catalog-formal": ["Hat catalog, The Formal", "mall", "n", 16, 5, Rect2(192, 256, 96, 99),
+		"The Formal. $8.95. For special occasions. I'd have to start HAVING some."],
+	"ad-hat": ["Hat repair ad", "mall", "n", 16, 20, Rect2(576, 0, 96, 96),
+		"\"Clean, block, reband. Since 1948.\" Fifty years. One man. No windows. That's a CALLING."],
+	"box-crumb": ["Crumb Club carton", "mall", "w", 30, 8, Rect2(672, 128, 96, 97),
+		"The Crumb Club. There's a salute. I know the salute. I've known it since I was SIX."],
+	"catalog-dusk": ["Hat catalog, The Dusk", "mall", "w", 68, 8, Rect2(96, 256, 96, 99),
+		"The Dusk. \"Feather trim, distinctive style.\" The feather's extra. The style's extra. I'm out of money at the brim."],
+	"poster-lunar-line": ["Lunar Line radio poster", "hill", "w", 24, 17, Rect2(480, 640, 91, 128),
+		"\"Tell us what you saw before it sees you.\" I rang. I was on for three hours. It was a wrong number."],
+	"catalog-gale": ["Hat catalog, The Gale", "hill", "n", 33, 21, Rect2(288, 256, 96, 98),
+		"The Gale. It's got a chin strap. A hat with a SEAT BELT. Somebody up here understands me."],
+	"mag-crust": ["Crust magazine", "lake", "n", 48, 6, Rect2(672, 256, 91, 128),
+		"A face in the toast. They interviewed the other slice. It said, \"I'm not surprised.\""],
+	"poster-hoot-call": ["Hoot Call radio poster", "lake", "w", 63, 20, Rect2(288, 640, 91, 128),
+		"\"An entire hour of asking who.\" It's an owl. He's asked it nine hundred times. He's a REPORTER."],
+	"photo-cart": ["Evidence photo", "lake", "n", 67, 24, Rect2(96, 512, 96, 96),
+		"July 21, 1999. A shopping cart, underwater, going the speed limit."],
+	"box-orbit": ["Orbit Bites carton", "moon", "n", 41, 4, Rect2(864, 128, 96, 97),
+		"Orbit Bites. There's a chicken in a space suit. On the MOON. So they've BEEN. So she got here before I did."],
+	"mag-bandit": ["Bandit magazine", "fair", "n", 24, 39, Rect2(384, 256, 91, 128),
+		"\"Our investigator eats the evidence.\" So do I. You've got to. It's the only way to be sure."],
+	"photo-beam": ["Evidence photo", "fair", "n", 8, 16, Rect2(0, 512, 96, 94),
+		"November 7, 1958. A green light, over a road. I know that green. That's WAITING ROOM green."],
+	"photo-drain": ["Evidence photo", "under", "n", 10, 12, Rect2(288, 512, 96, 96),
+		"May 3, 1998. 1:17 AM. Two eyes. She looks tired. I'd look tired. It's one in the MORNING."],
+	"poster-fog": ["Who Owns Fog? poster", "under", "w", 57, 26, Rect2(192, 640, 96, 96),
+		"\"Who owns fog?\" The bank. It says so in the picture. They just let us walk IN it."],
+	"photo-disk": ["Evidence photo", "moon", "n", 63, 3, Rect2(192, 512, 96, 94),
+		"October 14, 1957. A saucer, crashed in the woods. It's in the lost property. Nobody's claimed it. I'd be embarrassed too."],
+	"poster-lawn": ["Trust No Lawn poster", "bunker", "n", 8, 14, Rect2(384, 640, 96, 96),
+		"\"Trust no lawn.\" It's in a BUREAU stairwell. So they know. They know about the lawns."],
+}
+
+static var paper: StandardMaterial3D
+
+
+## Pins up whatever belongs in this place. Called just before it's finished.
+static func hang(p: Place) -> void:
+	for id: String in LIST:
+		var q: Array = LIST[id]
+		if q[1] != p.key:
+			continue
+		var n := Node3D.new()
+		var at := Vector3(q[3] + 0.5, 0, q[4] + 0.085) if q[2] == "n" else Vector3(q[3] + 0.085, 0, q[4] + 0.5)
+		n.position = at
+		n.rotation.y = 0.0 if q[2] == "n" else PI / 2
+		n.set_meta("size", Vector3(0.7, 2.0, 0.05))
+		n.set_meta("wall", true)
+		n.add_child(_sheet(q[5]))
+		p._still.add_child(n)
+		p.add_thing("pr_" + id, n, q[0], q[6], 1.35)
+
+
+static func _sheet(r: Rect2) -> MeshInstance3D:
+	if paper == null:
+		paper = StandardMaterial3D.new()
+		paper.albedo_texture = Art.pic("prints")
+		paper.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+		paper.roughness = 1.0
+		paper.metallic_specular = 0.0
+	var k := 0.82 / 128.0
+	var w := r.size.x * k / 2
+	var h := r.size.y * k / 2
+	var all := Art.pic("prints").get_size()
+	var a := r.position / all
+	var b := r.end / all
+	var s := SurfaceTool.new()
+	s.begin(Mesh.PRIMITIVE_TRIANGLES)
+	s.set_normal(Vector3(0, 0, 1))
+	for c: Array in [[-w, h, a.x, a.y], [w, h, b.x, a.y], [w, -h, b.x, b.y], [-w, h, a.x, a.y], [w, -h, b.x, b.y], [-w, -h, a.x, b.y]]:
+		s.set_uv(Vector2(c[2], c[3]))
+		s.add_vertex(Vector3(c[0], 1.5 + c[1], 0.0))
+	var m := MeshInstance3D.new()
+	m.mesh = s.commit()
+	m.material_override = paper
+	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return m
+
+
+static func found() -> int:
+	return LIST.keys().filter(func(k: String) -> bool: return G.looked.has("pr_" + k)).size()
+
+
+## A small one, for the coat.
+static func small(c: CanvasItem, sheet: Texture2D, r: Rect2, id: String, have: bool) -> void:
+	var from: Rect2 = LIST[id][5]
+	var k := minf(r.size.x / from.size.x, r.size.y / from.size.y)
+	var s := from.size * k
+	var to := Rect2(r.get_center() - s / 2, s)
+	if have: c.draw_texture_rect_region(sheet, to, from)
+	else:
+		c.draw_rect(to, Color("2a2e31"))
+		c.draw_rect(to, Color(1, 1, 1, 0.12), false, 1.0)
+
+
+## Where one he hasn't found is. Not exactly. That'd be telling.
+static func rough(id: String) -> String:
+	return {"basement": "Very close to the chair.", "pudding": "Somewhere in town. On a wall.", "farm": "On a farm.", "east": "Out on Route 9.", "mall": "In a mall with no shops.", "hill": "Up a hill.", "lake": "By a lake.", "fair": "At a fair.", "under": "Underneath.", "moon": "Somewhere with no weather.", "bunker": "Somewhere very beige."}[LIST[id][1]]
+
+
+## He reads it, there on the wall. The first time, it's one more for the collection.
+static func read(s: Story, id: String) -> void:
+	var k := id.substr(3)
+	var fresh := not G.looked.has(id)
+	G.looked[id] = true
+	Sound.play("item" if fresh else "tick", -6.0)
+	Sound.voice("Norb", LIST[k][6])
+	await s.g.play(Page.new({"id": k}))
+	Sound.stop_voice()
+	if fresh:
+		G.save()
+		var n := found()
+		if n == 1:
+			s.g.ui.toast("Something to read", "There are %d of these, all over the place. %s opens the coat, and there's a page for them." % [LIST.size(), Controls.key("bag")], UI.AMBER)
+		elif n == LIST.size():
+			s.g.ui.toast("Read everything", "All %d. The library's asked for it BACK." % n, UI.AMBER)
+
+
+## One of them, as large as it'll go.
+class Page extends Mini:
+	var im: Texture2D
+
+	func begin() -> void:
+		im = Art.pic(o.id)
+
+	func auto() -> void:
+		end()
+
+	func _input(e: InputEvent) -> void:
+		if ended or t < 0.25:
+			return
+		if e.is_action_pressed("g_use") or e.is_action_pressed("g_back") or e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
+			get_viewport().set_input_as_handled()
+			end()
+
+	func _draw() -> void:
+		var q: Array = Prints.LIST[o.id]
+		draw_rect(Rect2(Vector2.ZERO, size), Color(0, 0, 0, 0.78))
+		var tall := minf(size.y - 80.0, 700.0)
+		var k := minf(tall / im.get_height(), 620.0 / im.get_width())
+		var s := im.get_size() * k
+		var x := size.x / 2 - 480.0
+		var on := 1.0 - pow(1.0 - clampf(t * 4.0, 0.0, 1.0), 3.0)
+		var r := Rect2(Vector2(x + (560.0 - s.x) / 2, size.y / 2 - s.y / 2 + (1.0 - on) * 60.0), s)
+		draw_set_transform(r.get_center(), -0.012)
+		var c := Rect2(-r.size / 2, r.size)
+		draw_rect(c.grow(9).grow_individual(0, 0, 6, 8), Color(0, 0, 0, 0.5))
+		draw_rect(c.grow(8), Color("e9e2cf"))
+		draw_texture_rect(im, c, false)
+		draw_set_transform(Vector2.ZERO)
+		var at := Vector2(x + 612.0, size.y / 2 - 130.0)
+		draw_multiline_string(Kit.bold, at, q[0], HORIZONTAL_ALIGNMENT_LEFT, 380, 30, 2, UI.AMBER)
+		draw_multiline_string(Kit.hand, at + Vector2(0, 92), q[6], HORIZONTAL_ALIGNMENT_LEFT, 380, 27, -1, UI.TEXT)
+		text(Vector2(at.x, size.y / 2 + 250.0), "%d of %d found" % [Prints.found(), Prints.LIST.size()], 21, UI.DIM)
+		text(Vector2(at.x, size.y / 2 + 282.0), "%s puts it back" % Controls.key("use"), 21, UI.DIM)

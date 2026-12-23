@@ -32,6 +32,10 @@ var black: ColorRect
 var card: VBoxContainer
 var card_big: Label
 var card_small: Label
+var view: TextureRect # something to look at on the way
+var view_dim: TextureRect
+var painted: TextureRect # his face, or hers, in paint
+var _bob := 0.0
 var moods: VBoxContainer
 var hints: Label
 var warning: Label
@@ -168,6 +172,27 @@ func _ready() -> void:
 	black.set_anchors_preset(Control.PRESET_FULL_RECT)
 	black.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(black)
+	view = TextureRect.new()
+	view.set_anchors_preset(Control.PRESET_FULL_RECT)
+	view.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	view.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	view.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	view.modulate.a = 0.0
+	add_child(view)
+	view_dim = TextureRect.new() # so the words can be read
+	var g := Gradient.new()
+	g.offsets = PackedFloat32Array([0.0, 0.42, 0.72, 1.0])
+	g.colors = PackedColorArray([Color(0, 0, 0, 0), Color(0, 0, 0, 0), Color(0, 0, 0, 0.72), Color(0, 0, 0, 0.88)])
+	var gt := GradientTexture2D.new()
+	gt.gradient = g
+	gt.width = 4
+	gt.height = 256
+	gt.fill_to = Vector2(0, 1)
+	view_dim.texture = gt
+	view_dim.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	view_dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	view_dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	view.add_child(view_dim)
 	_make_talk()
 	card = VBoxContainer.new()
 	card.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -229,6 +254,12 @@ func _make_talk() -> void:
 	face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	face.stretch_mode = TextureRect.STRETCH_SCALE
 	fr.add_child(face)
+	fr.clip_contents = true
+	painted = TextureRect.new()
+	painted.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	painted.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	painted.stretch_mode = TextureRect.STRETCH_SCALE
+	fr.add_child(painted)
 	var m := MarginContainer.new()
 	for k: String in ["margin_left", "margin_right"]:
 		m.add_theme_constant_override(k, 22)
@@ -263,6 +294,8 @@ func _set_face(who: String) -> void:
 	if sig == _face_who:
 		return
 	_face_who = sig
+	painted.texture = _painting(who, here)
+	painted.visible = painted.texture != null
 	for c in _face_root.get_children():
 		c.queue_free()
 	_face_person = null
@@ -300,10 +333,17 @@ func _set_face(who: String) -> void:
 		cam.look_at_from_position(up + Vector3(0.5, 0.3, 2.0), up + Vector3.ZERO)
 
 
+## Only while they're dressed as they were when it was painted. Anything else, and it's the face they've got on.
+func _painting(who: String, here: Person) -> Texture2D:
+	if G.place in ["quest", "dream", "noir"] or G.special == "claus" or who == "Norb" and G.hero != "Norb":
+		return null
+	return Art.face(who, Game.norb_look() if who == "Norb" else here.look if here else Cast.look(who))
+
+
 func say(who: String, text: String, alias := "") -> void:
 	talk.visible = true
-	_face_view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	_set_face(who)
+	_face_view.render_target_update_mode = SubViewport.UPDATE_DISABLED if painted.visible else SubViewport.UPDATE_ALWAYS
 	talk_name.text = alias if alias != "" else "The mayor" if who == "Goose" else who.get_slice(",", 0)
 	talk_name.add_theme_color_override("font_color", Color(NAMES.get(who, "c8d0c8")))
 	talk_text.text = text
@@ -506,14 +546,33 @@ func fade(to: float, secs := 0.5, c := Color.BLACK) -> void:
 	await t.finished
 
 
-func title(small: String, big: String, secs := 2.6) -> void:
+## A few words on black, or under a painting.
+func title(small: String, big: String, secs := 2.6, over_ : Texture2D = null) -> void:
 	card_small.text = small
 	card_big.text = big
+	card.alignment = BoxContainer.ALIGNMENT_END if over_ else BoxContainer.ALIGNMENT_CENTER
+	card.offset_bottom = -70.0 if over_ else 0.0
+	if over_:
+		look_at_view(over_, secs + 1.0)
 	var t := create_tween()
 	t.tween_property(card, "modulate:a", 1.0, 0.5)
 	t.tween_interval(secs)
 	t.tween_property(card, "modulate:a", 0.0, 0.5)
 	await t.finished
+
+
+## Shows a painting for a moment, drifting a little, on top of the black.
+func look_at_view(pic: Texture2D, secs: float) -> void:
+	view.texture = pic
+	view.pivot_offset = size / 2
+	view.scale = Vector2.ONE * 1.06
+	var t := create_tween()
+	t.tween_property(view, "modulate:a", 1.0, 0.35)
+	t.parallel().tween_property(view, "scale", Vector2.ONE, secs + 0.4)
+	t.tween_interval(maxf(0.0, secs - 0.9 - 0.4))
+	t.tween_property(view, "modulate:a", 0.0, 0.4)
+	await t.finished
+	view.texture = null
 
 
 func show_moods(list: Array) -> void:
@@ -551,6 +610,12 @@ func show_moods(list: Array) -> void:
 
 func _process(dt: float) -> void:
 	_buttons()
+	if painted.visible and talk.visible: # it nods along while it talks
+		_bob = _bob + dt * 13.0 if not _full else 0.0
+		painted.pivot_offset = Vector2(painted.size.x / 2, painted.size.y)
+		var up := absf(sin(_bob)) if not _full else 0.0
+		painted.scale = painted.scale.lerp(Vector2(1.05 - up * 0.008, 1.05 + up * 0.03), minf(1.0, dt * 18.0))
+		painted.rotation = lerpf(painted.rotation, sin(_bob * 0.5) * 0.014 if not _full else 0.0, minf(1.0, dt * 10.0))
 	if talk.visible and not _full:
 		_shown += dt * speed
 		talk_text.visible_characters = int(_shown)

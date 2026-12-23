@@ -31,11 +31,16 @@ const LIST := {
 	"sneak": ["The Quiet Sandal", "Master of sneaking. You didn't even know I'd DONE it.", "Get very good at sneaking."],
 	"explain": ["The Well, Actually", "For explaining, above and beyond, and after they'd LEFT.", "Get very good at explaining."],
 	"sit": ["The Order Of The Chair", "For sitting. Under pressure.", "Get very good at sitting."],
+	"stakeout": ["The Folding Chair", "Twelve people, watched doing nothing at all. I've got it in WRITING.", "Sit in every lawn chair."],
+	"noblink": ["The Open Eye", "A whole stakeout without missing a second. The Sheriff can't say that. He can't say much. He was ASLEEP.", "Don't blink."],
+	"notices": ["Neighborhood Observer", "Four arguments, read to the end. Nobody won. Everybody WON.", "Read what people leave out for each other. Then come back."],
 	"grad": ["Turned Up", "Mr. Moss carved the stamp himself.", "Finish school."],
 	"mayor": ["Kingmaker", "I made a mayor. He bites.", "Run for office."],
 	"mom": ["Son Of The Champion", "She bowled a three hundred. She'd have done it SOONER, but I was five.", "Find out where she went."],
 	"zib": ["Ambassador", "For seeing it from HIS basement.", "See the other side."],
 	"party": ["The One About Tuesday", "I'm not saying ANYTHING.", "Find out what's happening on Tuesday."],
+	"paper": ["Well Read", "Twenty magazines, posters and ads. I didn't buy ONE.", "Read what's on the walls."],
+	"paperall": ["The Periodical Table", "All of it. Every wall in town. And two that weren't.", "Read everything."],
 	"medal": ["The Medal Medal", "For having every other medal. It's a picture of the other medals.", "Get the rest."],
 }
 
@@ -76,8 +81,13 @@ static func earned(id: String) -> bool:
 		"pet": return Net.age() == "retired"
 		"chat": return count("im_") >= 10
 		"radio": return count("st_") >= 10
+		"paper": return Prints.found() >= 20
+		"paperall": return Prints.found() >= Prints.LIST.size()
 		"photos": return G.photos.size() >= 10
 		"sneak", "explain", "sit": return Traits.level(id) >= Traits.TOP
+		"stakeout": return Stakeout.done() >= Stakeout.LIST.size() - 1
+		"noblink": return G.looked.has("so_perfect")
+		"notices": return Notices.settled() >= Notices.LIST.size()
 		"grad": return G.did("case_diploma")
 		"mayor": return G.did("case_vote")
 		"mom": return G.did("case_lane89")

@@ -555,6 +555,12 @@ func _hat(m: Kit.Mesher, hat: String, y: float) -> void:
 			_brim(m, y, Color("c8b088"), Color("4a3020"), 15, 0.0, 1.22)
 			m.ball(Vector3(0.18, y + 0.07, 0.05), Vector3(0.012, 0.07, 0.03), Color("e8e4d8"))
 		"hat54": _brim(m, y, Color("5c6a78"), Color("2a3038"), 15, 0.0, 1.12)
+		"stakefedora": # most of a shrub
+			_brim(m, y, Color("4a5a34"), Color("2c3a22"))
+			for i in 9:
+				var a := i * TAU / 9 + 0.2
+				m.ball(Vector3(cos(a) * 0.17, y + 0.05 + (i % 3) * 0.045, sin(a) * 0.17), Vector3(0.05, 0.035, 0.05), [Color("5a8a3a"), Color("7aa84a"), Color("3f6a30")][i % 3])
+			m.bar(Vector3(0.1, y + 0.08, 0), Vector3(0.24, y + 0.34, -0.03), 0.012, Color("6a4a2c")).ball(Vector3(0.25, y + 0.35, -0.03), Vector3(0.07, 0.05, 0.06), Color("7aa84a")).ball(Vector3(0.18, y + 0.24, 0.02), Vector3(0.05, 0.03, 0.05), Color("5a8a3a"))
 		"spotter":
 			m.ball(Vector3(0, y - 0.03, -0.01), Vector3(0.165, 0.12, 0.17), Color("7a8a5a")).soft(Vector3(0, y - 0.02, 0.19), Vector3(0.2, 0.025, 0.16), 0.02, Color("5a6a40"))
 			for x: float in [-0.055, 0.055]: m.at(Vector3(x, y + 0.05, 0.1), Vector3(90, 0, 0)).cyl(Vector3.ZERO, 0.035, 0.048, 0.13, Color("1c1c20"), 0, 0, 10).cyl(Vector3(0, 0.13, 0), 0.04, 0.04, 0.005, Color("8ad8ff"), 0, 0.6, 10).at()

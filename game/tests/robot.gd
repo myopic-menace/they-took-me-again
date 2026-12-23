@@ -48,6 +48,8 @@ func _ready() -> void:
 			cases = true
 		if a == "--tips": # the red phone
 			_tips.call_deferred()
+		if a == "--chairs": # every stakeout
+			_chairs.call_deferred()
 		if a == "--again": # every mission, from its page in The Files, a second time
 			over = true
 			_again.call_deferred()
@@ -494,6 +496,47 @@ func _tips() -> void:
 			await g.story.use(at.at)
 	if Tips.closed() != Tips.LIST.size() or Tips.on():
 		fail("the phone's still ringing")
+		return
+	print("ROBOT DONE")
+	Game.leave()
+
+
+## Sits in every lawn chair, and then in the one that isn't his.
+func _chairs() -> void:
+	while g.story.now.get("id", "") != "after" or g.busy > 0: await get_tree().process_frame
+	set_process(false)
+	G.chapter = 7
+	G.cases["knock"] = -1
+	for q: Dictionary in Stakeout.LIST:
+		await g.go(q.place, g.get_place(q.place).spots.keys()[0])
+		g.ui.fade(0.0, 0.0)
+		var id: String = "so_" + q.id
+		if not g.place.things.has(id):
+			fail("no chair: " + id)
+			return
+		await g.story.use(id)
+		if not G.looked.has(id) or g.busy > 0:
+			fail("the stakeout never ended: " + id)
+			return
+	if "stakefedora" not in G.owned or not Medals.earned("stakeout"):
+		fail("nothing to show for thirteen chairs")
+		return
+	for n in 7: # and every note, with a walk round the block in between
+		for k: String in ["pudding", "farm"]:
+			await g.go(k, g.get_place(k).spots.keys()[0])
+			g.ui.fade(0.0, 0.0)
+			for id: String in Notices.LIST:
+				if Notices.LIST[id].place == k:
+					await g.story.use("nt_" + id)
+					if Notices.read(id) != n + 1: fail("nobody's answered: " + id)
+	for n in OpenLine.MOM.size():
+		await g.go("basement", "room")
+		g.ui.fade(0.0, 0.0)
+		await g.story.use("nt_mom")
+		await g.go("pudding", "hall")
+	if Notices.read("mom") != OpenLine.MOM.size(): fail("there's a tray still on the stairs")
+	if Notices.settled() < 4 or not Medals.earned("notices"):
+		fail("they're still arguing")
 		return
 	print("ROBOT DONE")
 	Game.leave()

@@ -646,6 +646,8 @@ class Computer extends Mini:
 	var boot := 0.0
 	var did := ""
 	var pick := 0
+	var art: Texture2D # a picture of what's for sale
+	var art_of := ""
 
 	func auto() -> void:
 		for a: Array in o.apps:
@@ -800,19 +802,32 @@ class Computer extends Mini:
 				var fresh: bool = not G.looked.has("pc_" + q.title)
 				text(r.position + Vector2(14, 25), ("* " if fresh else "  ") + q.title, 27, Color("1a2a8a") if not q.has("act") else Color("a02020"), Kit.pc)
 				text(r.position + Vector2(34, 47), q.from, 22, Color("6a665a"), Kit.pc)
+				var me := Art.avatar(q.from)
+				if me: draw_texture_rect(me, Rect2(r.end - Vector2(56, 52), Vector2(48, 48)), false)
 		else:
 			text(page.position + Vector2(20, 34), it.title, 30, Color("1a2a8a"), Kit.pc)
 			text(page.position + Vector2(20, 60), it.from, 22, Color("6a665a"), Kit.pc)
+			var me := Art.avatar(it.from)
+			if me: draw_texture_rect(me, Rect2(page.position + Vector2(page.size.x - 76, 8), Vector2(58, 58)), false)
+			var wide := page.size.x - 40
+			if it.has("art"):
+				if art_of != it.art:
+					art_of = it.art
+					art = Art.pic(art_of)
+				var at_ := Rect2(Vector2(page.end.x - 336, page.position.y + 92), Vector2(316, 316.0 * art.get_height() / art.get_width()))
+				draw_rect(at_.grow(4), Color("8a867a"))
+				draw_texture_rect(art, at_, false)
+				wide -= 344
 			draw_line(page.position + Vector2(20, 72), page.position + Vector2(page.size.x - 20, 72), Color("8a867a"), 2)
 			var full: String = it.text
 			var mine := int(G.looked.get("re_" + it.title, 0))
 			if it.has("re") and mine > 0:
 				full += "\n\n> TruthHound_88: %s\n\n> %s" % [it.re[mine - 1][0].trim_prefix("\"").trim_suffix("\""), it.re[mine - 1][1].replace("\n\n", "\n").replace("\n", "\n\n> ")]
-			var h := Kit.pc.get_multiline_string_size(full, HORIZONTAL_ALIGNMENT_LEFT, page.size.x - 40, 26).y
+			var h := Kit.pc.get_multiline_string_size(full, HORIZONTAL_ALIGNMENT_LEFT, wide, 26).y
 			scroll = clampf(scroll, 0, maxf(0, h - page.size.y + 120))
 			var y := page.position.y + 102 - scroll
 			var lines := TextParagraph.new()
-			lines.width = page.size.x - 40
+			lines.width = wide
 			lines.add_string(full, Kit.pc, 26)
 			for i in lines.get_line_count():
 				if y > page.position.y + 86 and y < page.end.y - 6:

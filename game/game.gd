@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs the game: moves Norb, finds what he can use, keeps the guards honest, and gives the story its verbs.
 
-const VERSION := "0.30.0"
+const VERSION := "0.32.0"
 const ZOOM := {"court": 11.5, "ohioland": 12.5, "museum": 12.5, "quest": 13.0, "airport": 13.0, "sim": 12.5, "noir": 10.5, "lint": 12.0, "plant": 12.5, "basement": 10.0, "noelbase": 10.0, "pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "fair": 14.0, "lanes89": 13.0, "dream": 11.5, "school": 12.5, "noel": 12.5, "noelroof": 13.0, "under": 12.0, "ship": 12.0, "audit": 14.0}
 static var me: Game
 
@@ -184,16 +184,40 @@ func title() -> void:
 
 
 class TitlePage extends Mini.Menu:
+	var im: Texture2D
+	var string := false # the one that's all him, and wants to sit further over
+
+	func begin() -> void:
+		super.begin()
+		var which: String = Art.TITLES[Settings.title % Art.TITLES.size()]
+		im = Art.pic("title-" + which)
+		string = which == "string"
+		Settings.title = (Settings.title + 1) % Art.TITLES.size()
+		Settings.save()
+
 	func _draw() -> void:
-		for i in 24:
-			draw_rect(Rect2(0, 0, size.x * (0.62 - i * 0.02), size.y), Color(0, 0, 0, 0.045))
+		var k := size.y / im.get_height() * (1.03 + sin(t * 0.11) * 0.012)
+		var s := im.get_size() * k
+		if not string: # as wide as it needs to be, with what matters on the right
+			k = maxf(k, size.x * 1.02 / im.get_width())
+			s = im.get_size() * k
+		var at0 := Vector2(maxf(size.x * 0.17, size.x - s.x * 0.86) if string else (size.x - s.x) * 0.72, (size.y - s.y) / 2 + sin(t * 0.17) * 4.0)
+		draw_rect(Rect2(Vector2.ZERO, size), Color("0d0906"))
+		draw_texture_rect(im, Rect2(at0, s), false)
+		var dark := Color("0d0906")
+		for q: Array in ([[at0.x - 1.0, at0.x + size.x * 0.12, 1.0, 0.66], [at0.x + size.x * 0.12, at0.x + size.x * 0.4, 0.66, 0.0]] if string else [[0.0, size.x * 0.3, 0.62, 0.5], [size.x * 0.3, size.x * 0.52, 0.5, 0.0]]): # it comes out of the dark
+			var a := Color(dark, q[2])
+			var b := Color(dark, q[3])
+			draw_polygon(PackedVector2Array([Vector2(q[0], 0), Vector2(q[1], 0), Vector2(q[1], size.y), Vector2(q[0], size.y)]), PackedColorArray([a, b, b, a]))
 		var x := 86.0
-		var y := size.y * 0.2
+		var y := size.y * 0.135
 		for l: Array in [["THE", 0], ["BASEMENT", 1], ["FILES", 2]]:
 			var at := Vector2(x, y + l[1] * 76)
 			draw_string(Kit.title, at + Vector2(5, 6), l[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 84, Color(0, 0, 0, 0.7))
 			draw_string(Kit.title, at, l[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 84, UI.GREEN if l[1] < 2 else UI.AMBER)
-		text(Vector2(x + 4, y + 196), "One man. One town. So many questions. Most of them about snacks.", 24, UI.TEXT, Kit.hand)
+		for l: Array in [["One man. One town. So many questions.", 192], ["Most of them about snacks.", 222]]:
+			text(Vector2(x + 6, y + l[1] + 2), l[0], 24, Color(0, 0, 0, 0.8), Kit.hand)
+			text(Vector2(x + 4, y + l[1]), l[0], 24, UI.TEXT, Kit.hand)
 		super._draw()
 		text(Vector2(size.x - 80, size.y - 18), Game.VERSION, 19, UI.DIM)
 
@@ -897,7 +921,7 @@ func _draw_cone(q: Dictionary, reach: float) -> void:
 	im.surface_end()
 
 
-const ACTUALLYS := ["Well, ACTUALLY, it's a trilby.", "A common misconception. Let me explain.", "There are nine kinds of saucer. One:", "First, some background on the Roswell filing system.", "You'd know this if you'd read my pamphlet.", "I'll keep it brief. It began in 1947.", "No, see, a tomato is legally a vegetable.", "It's pronounced \"jif\". I have a chart.", "Technically, Frankenstein was the landlord."]
+const ACTUALLYS := ["Well, ACTUALLY, it's a trilby.", "A common misconception. Let me explain.", "There are fourteen kinds of saucer. One:", "First, some background on the Roswell filing system.", "You'd know this if you'd read my pamphlet.", "I'll keep it brief. It began in 1947.", "No, see, a tomato is legally a vegetable.", "It's pronounced \"jif\". I have a chart.", "Technically, Frankenstein was the landlord.", "I timed it. It's four minutes, if you hold your questions.", "Page one. There are sixty one pages.", "You're nodding. That's good. Keep NODDING.", "I'll do the short version. The long one's got an intermission.", "Napoleon was average height. His hat was SHORT.", "A strawberry isn't a berry. A banana IS. Sleep on THAT."]
 
 
 func _lecture(dt: float) -> void:

@@ -70,23 +70,61 @@ const FINDS := {
 	"token": ["Metro token", "1961. Good for ninety feet.", "shiny"],
 	"arrowhead": ["Arrowhead", "It says \"CAMP SOGGY BOTTOM\" on the back.", ""],
 	"smore": ["Fossil s'more", "From 1986. It's load bearing.", "food"],
+	"redyarn": ["Red yarn", "Thirty yards. I can implicate the bowling alley from here.", ""],
+	"carbon": ["Carbon paper", "Mom wrote BUY MILK on it. I've got her saying it four times.", ""],
+	"tripod": ["Tripod", "Three good legs, and absolutely no excuse for the photos.", ""],
+	"lenscap": ["Lens cap", "Solved the eclipse.", "shiny"],
+	"lenscloth": ["Lens cloth", "I took a whole civilization off the Moon with this.", ""],
+	"sideb": ["Blank cassette", "Side A's blank. Side B's me, checking.", ""],
+	"eggtimer": ["Kitchen timer", "It's counting down to something. I bought it running.", ""],
+	"graphpaper": ["Graph paper", "One square for every square foot of basement. I'm out of paper.", ""],
+	"spike": ["Receipt spike", "Wanda calls it filing. I call it a warning to the other receipts.", "shiny"],
+	"voidstamp": ["Rubber stamp", "It says VOID. I've got the whole night free.", ""],
+	"mildsauce": ["Mild sauce", "So mild I apologized to it.", "food"],
+	"creamer": ["Coffee creamer", "Best before yesterday. How'd they know I'd be here TODAY?", "food"],
+	"trickcandle": ["Trick candle", "We buried it lit.", ""],
+	"lunchbag": ["Lunch bag", "My name's on both sides. Mom knows I approach from the rear.", "food"],
+	"felt": ["Felt samples", "Midnight, and Deeper Midnight. I can tell. Give me a minute.", ""],
+	"hatmirror": ["Hat mirror", "It shows you the back of your own head. First time we've met.", "shiny"],
+	"dresssock": ["Dress sock", "Black. For court.", ""],
+	"cowbell": ["Cowbell", "No clapper. It's a stealth model.", "shiny"],
+	"gatekey": ["Gate key", "Gus keeps it under a rock marked NO KEY.", "shiny"],
+	"doorchain": ["Door chain", "It lets in exactly one eye and a sales pitch.", "shiny"],
+	"housekey": ["House key", "It was under the fake rock. The fake rock was in the safe.", "shiny"],
+	"libcard": ["Library card", "The photo's from before the hat. Good luck proving ANYTHING.", ""],
+	"townmap": ["Map of this town", "\"YOU ARE HERE.\" I moved. It still says it.", ""],
+	"dogflyer": ["Lost dog flyer", "Answers to \"Buddy\". So do I, if a guy sounds mad enough.", ""],
+	"transfer": ["Bus transfer", "Good for one hour. The next bus is in seventy minutes.", ""],
+	"phonebook": ["Page from a phone book", "Somebody's circled PLUNKETT. In my pencil. ...Oh.", ""],
+	"onecamera": ["Disposable camera", "Twenty seven chances. Twenty six, if you want to know if it works.", ""],
+	"taxes": ["Floppy disk", "I labeled it TAXES, so nobody'd open it. Please don't let it be taxes.", ""],
+	"modem": ["Modem manual", "Page one says to go online for help. I'll wait HERE.", ""],
+	"padlock": ["Padlock", "Still locked. They took the SHED.", "shiny"],
+	"comb": ["Beard comb", "It's got 31 teeth. It had 32 before the beard.", ""],
+	"ketchup": ["Nineteen ketchup packets", "I've got a system. One a month. I'm good till the summer after next.", "food"],
+	"magnet": ["Fridge magnet", "I've had it on the fridge, the boiler, and one of Brad's fillings. It held.", "shiny"],
+	"wingnut": ["Wing nut", "Righty tighty. I've been turning it since Thursday.", "shiny"],
+	"deposit": ["Deposit slip", "Four dollars and eleven cents. Under \"purpose\", I'd put \"WAR CHEST\".", ""],
+	"sardines": ["Tin of sardines", "I've shaken it. There's six. They've got more room than I have.", "food"],
+	"tidetable": ["Tide table", "For Ohio. It's just the word \"no\", 365 times.", ""],
+	"ruler": ["Eleven inch ruler", "Somebody's got the other inch. And they're MEASURING with it.", ""],
 }
 
 ## what sort of thing is in what sort of place
 const WHERE := {
-	"kitchen": ["spoon", "soup", "cheese", "lemonbar", "spork", "coupon", "grape", "tender", "rubberband", "batterydead", "mousetrap", "candle"],
-	"clothes": ["sock", "glove", "tie", "lint", "button", "nickel", "ring", "receipt", "diary", "earplug"],
-	"paper": ["receipt", "manual", "map", "password", "instructions", "diary", "horoscope", "photo", "golfpencil", "stapler", "flyer"],
-	"garage": ["key", "batterydead", "manual", "whistle", "compass", "tape", "bell", "rubberband", "mousetrap", "tooth"],
-	"trash": ["bottlecap", "tender", "foilball", "jerky", "dentures", "sock", "balloon", "flyer", "receipt", "coupon"],
-	"couch": ["nickel", "nugget", "foilball", "lint", "fizzcan", "button", "pog", "key", "golfpencil", "cookie"],
-	"junk": ["pog", "yoyo", "cdrom", "cassette", "tape", "trophyarm", "glitter", "doll", "dentures", "candle", "feather", "photo"],
-	"shop": ["bottlecap", "jerky", "coupon", "fizzcan", "glitter", "pog", "cookie", "ring", "receipt"],
-	"alien": ["goo", "goowrench", "zcoupon", "eyedrops", "zbadge", "saucerkey", "spork", "lint", "instructions"],
-	"moon": ["dust", "moonpie", "golfball", "button", "saucerkey", "photo", "instructions"],
-	"bureau": ["beige", "memo", "stapler", "golfpencil", "password", "feather", "horoscope"],
-	"woods": ["smore", "smore", "bottlecap", "whistle", "arrowhead", "compass", "smore", "tooth", "sock", "bell"],
-	"below": ["token", "token", "token", "earplug", "glove", "nickel", "key", "lint", "map", "diary"],
+	"kitchen": ["spoon", "soup", "cheese", "lemonbar", "spork", "coupon", "grape", "tender", "rubberband", "batterydead", "mousetrap", "candle", "eggtimer", "mildsauce", "creamer", "magnet", "sardines"],
+	"clothes": ["sock", "glove", "tie", "lint", "button", "nickel", "ring", "receipt", "diary", "earplug", "lunchbag", "felt", "felt", "hatmirror", "dresssock", "comb"],
+	"paper": ["receipt", "manual", "map", "password", "instructions", "diary", "horoscope", "photo", "golfpencil", "stapler", "flyer", "carbon", "lenscloth", "graphpaper", "voidstamp", "libcard", "townmap", "dogflyer", "phonebook", "modem"],
+	"garage": ["key", "batterydead", "manual", "whistle", "compass", "tape", "bell", "rubberband", "mousetrap", "tooth", "redyarn", "tripod", "cowbell", "gatekey", "modem", "padlock", "wingnut"],
+	"trash": ["bottlecap", "tender", "foilball", "jerky", "dentures", "sock", "balloon", "flyer", "receipt", "coupon", "mildsauce", "trickcandle", "lunchbag", "townmap", "dogflyer", "ketchup"],
+	"couch": ["nickel", "nugget", "foilball", "lint", "fizzcan", "button", "pog", "key", "golfpencil", "cookie", "lenscap", "housekey", "libcard", "transfer", "deposit"],
+	"junk": ["pog", "yoyo", "cdrom", "cassette", "tape", "trophyarm", "glitter", "doll", "dentures", "candle", "feather", "photo", "redyarn", "tripod", "lenscap", "sideb", "doorchain", "taxes", "tidetable"],
+	"shop": ["bottlecap", "jerky", "coupon", "fizzcan", "glitter", "pog", "cookie", "ring", "receipt", "spike", "creamer", "onecamera", "ketchup"],
+	"alien": ["goo", "goowrench", "zcoupon", "eyedrops", "zbadge", "saucerkey", "spork", "lint", "instructions", "wingnut"],
+	"moon": ["dust", "moonpie", "golfball", "button", "saucerkey", "photo", "instructions", "lenscloth", "onecamera"],
+	"bureau": ["beige", "memo", "stapler", "golfpencil", "password", "feather", "horoscope", "carbon", "voidstamp", "taxes", "ruler"],
+	"woods": ["smore", "smore", "bottlecap", "whistle", "arrowhead", "compass", "smore", "tooth", "sock", "bell", "padlock", "sardines", "tidetable"],
+	"below": ["token", "token", "token", "earplug", "glove", "nickel", "key", "lint", "map", "diary", "sideb", "transfer"],
 }
 const KINDS := {"fridge": "kitchen", "stove": "kitchen", "sink": "kitchen", "counter": "kitchen", "icebox": "kitchen", "tupper": "kitchen", "picnic": "kitchen",
 	"dresser": "clothes", "locker": "clothes", "washer": "clothes", "bunk": "clothes", "bed": "clothes", "clothes": "clothes", "coatrack": "clothes", "tent": "clothes",
@@ -135,6 +173,7 @@ const HATS := [
 	["goosefedora", "The Aide's Fedora", "White felt. Blue band. One real feather. He gave it to me himself. He was biting me at the time.", "won"],
 	["stratoliner", "The Stratoliner", "1958. One owner. Two heads, now. It smells of cedar, and other people's Christmases.", "won"],
 	["spotter", "The Spotter's Cap", "It's got binoculars on it. For looking at OTHER hats.", "won"],
+	["stakefedora", "The Stakeout Fedora", "It's got a branch on it. I've been a bush in four counties.", "won"],
 	["hat54", "The Careful Hat", "\"One careful head.\" There's a note in the band. \"Good luck. It's yours now.\"", "won"],
 	["pillow", "The Pillow Hat", "First prize for not buying a mattress. It's a small mattress.", "won"],
 	["asbestos", "The Flameproof Fedora", "For the comments. It's rated up to three hundred replies.", "won"],
@@ -292,11 +331,12 @@ static func icon(m: Mini, at: Vector2, id: String) -> void:
 # ================================================================ his pockets
 class Pockets extends Mini:
 	## Five pages: what the story gave him, what he's found, every hat, his medals, and himself.
-	const PAGES := ["POCKETS", "FOUND THINGS", "HATS", "MEDALS", "HIMSELF"]
+	const PAGES := ["POCKETS", "FOUND THINGS", "HATS", "MEDALS", "HIMSELF", "PAPER"]
 	var page := 0
 	var at_ := 0
 	var top := 0
 	var said := ""
+	var sheet: Texture2D = Art.pic("prints")
 	var filling := false # in the form about himself
 
 	func auto() -> void:
@@ -307,6 +347,8 @@ class Pockets extends Mini:
 			return G.items
 		if page == 3:
 			return Medals.LIST.keys()
+		if page == 5: # what he's found comes first
+			return Prints.LIST.keys().filter(func(k: String) -> bool: return G.looked.has("pr_" + k)) + Prints.LIST.keys().filter(func(k: String) -> bool: return not G.looked.has("pr_" + k))
 		if page == 4:
 			return Traits.SKILLS.map(func(q: Array) -> String: return q[0]) + G.traits + (["dreams"] if Dreams.dreamed() > 0 else [])
 		if page == 1:
@@ -352,6 +394,16 @@ class Pockets extends Mini:
 			if page == 0: end()
 			return
 		var id: String = l[at_]
+		if page == 5:
+			if not G.looked.has("pr_" + id):
+				said = "I haven't read that one. I can FEEL it."
+				return
+			Sound.voice("Norb", Prints.LIST[id][6])
+			filling = true
+			await Game.me.play(Prints.Page.new({"id": id}))
+			Sound.stop_voice()
+			filling = false
+			return
 		if page == 3:
 			said = "I pinned it on myself. There was a CEREMONY." if G.looked.has("medal_" + id) else "I've already picked the ribbon."
 			return
@@ -382,7 +434,7 @@ class Pockets extends Mini:
 			Sound.play("bonk", -10.0)
 
 	func tab(k: int) -> Rect2:
-		return Rect2(area.position + Vector2(20 + k * 110, 56), Vector2(106, 32))
+		return Rect2(area.position + Vector2(20 + k * 98, 56), Vector2(95, 32))
 
 	func spot(i: int) -> Rect2:
 		return Rect2(area.position + Vector2(28 + (i % 4) * 128, 98 + (i / 4) * 98), Vector2(120, 92))
@@ -402,8 +454,8 @@ class Pockets extends Mini:
 
 	func _draw() -> void:
 		var l := list()
-		frame("HIS COAT", {0: "[%s] and [%s]: turn the page. %s: close", 1: "[%s] and [%s]: turn the page. %s: close. %s: eat it", 2: "[%s] and [%s]: turn the page. %s: close. %s: put it on", 3: "[%s] and [%s]: turn the page. %s: close", 4: "[%s] and [%s]: turn the page. %s: close. %s: fill in the form" if G.traits.is_empty() else "[%s] and [%s]: turn the page. %s: close"}[page] % ([Controls.key("prev"), Controls.key("next"), Controls.key("back")] + ([Controls.key("use")] if page in [1, 2] or (page == 4 and G.traits.is_empty()) else [])))
-		for k in 5:
+		frame("HIS COAT", {0: "[%s] and [%s]: turn the page. %s: close", 1: "[%s] and [%s]: turn the page. %s: close. %s: eat it", 2: "[%s] and [%s]: turn the page. %s: close. %s: put it on", 3: "[%s] and [%s]: turn the page. %s: close", 5: "[%s] and [%s]: turn the page. %s: close. %s: read it", 4: "[%s] and [%s]: turn the page. %s: close. %s: fill in the form" if G.traits.is_empty() else "[%s] and [%s]: turn the page. %s: close"}[page] % ([Controls.key("prev"), Controls.key("next"), Controls.key("back")] + ([Controls.key("use")] if page in [1, 2, 5] or (page == 4 and G.traits.is_empty()) else [])))
+		for k in PAGES.size():
 			draw_rect(tab(k), Color("24352d") if k == page else Color("1b1e20"))
 			middle(tab(k).get_center() + Vector2(0, 7), PAGES[k], 17, UI.GREEN if k == page else UI.DIM, Kit.bold)
 		if l.is_empty():
@@ -416,7 +468,9 @@ class Pockets extends Mini:
 			if j >= l.size():
 				continue
 			var id: String = l[j]
-			if page == 3:
+			if page == 5:
+				Prints.small(self, sheet, Rect2(r.position + Vector2(4, 4), r.size - Vector2(8, 8)), id, G.looked.has("pr_" + id))
+			elif page == 3:
 				var has := G.looked.has("medal_" + id)
 				Medals.icon(self, r.position + Vector2(60, 34), 0.8, id, has)
 				label(r, Medals.LIST[id][0] if has else "?", UI.TEXT if has else UI.DIM, 82.0)
@@ -443,7 +497,8 @@ class Pockets extends Mini:
 		if at_ < l.size():
 			var it: Array
 			var id: String = l[at_]
-			if page == 3: it = [Medals.LIST[id][0], Medals.LIST[id][1]] if G.looked.has("medal_" + id) else ["Not yet", Medals.LIST[id][2]]
+			if page == 5: it = [Prints.LIST[id][0], "%d of %d found" % [Prints.found(), Prints.LIST.size()]] if G.looked.has("pr_" + id) else ["Something to read", Prints.rough(id)]
+			elif page == 3: it = [Medals.LIST[id][0], Medals.LIST[id][1]] if G.looked.has("medal_" + id) else ["Not yet", Medals.LIST[id][2]]
 			elif page == 4 and id == "dreams": it = ["Dream journal", "\n".join(Dreams.LIST.filter(func(d: Dictionary) -> bool: return G.looked.has("dream_" + d.id)).map(func(d: Dictionary) -> String: return d.title.replace("The One ", "... ")))]
 			elif page == 4 and at_ < Traits.SKILLS.size(): it = ["%s: %d" % [Traits.SKILLS[at_][1], Traits.level(id)], Traits.SKILLS[at_][2]]
 			elif page == 4: it = [Traits.find(id)[1], Traits.find(id)[3] + "\n\n" + Traits.find(id)[4]]
