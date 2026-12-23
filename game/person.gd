@@ -162,6 +162,8 @@ func _build_human() -> void:
 				m.bar(Vector3(x * 0.115, 0.19, 0.165), Vector3(x * 0.14, 0.19, 0), 0.008, _c("glasses", "22222a"), 0, 0, 4)
 			m.box(Vector3(0, 0.19, 0.172), Vector3(0.03, 0.012, 0.01), _c("glasses", "22222a"))
 		_hat(m, look.get("hat", ""), 0.27))
+	if look.get("hat", "") == "fishbowl":
+		_glass()
 	for x: float in [-1.0, 1.0]:
 		_eye(_head, Vector3(x * 0.065, 0.185, 0.158), 0.034 if look.has("glasses") else 0.029, 0.016)
 	_mouth = _part(_head, Vector3(0, 0.07, 0.146), func(m: Kit.Mesher) -> void: m.box(Vector3.ZERO, Vector3(0.075, 0.016, 0.03), Color("7a3a36")))
@@ -189,6 +191,28 @@ func _build_human() -> void:
 				m.soft(Vector3(0, -0.355, 0.045), Vector3(0.13, 0.1, 0.27), 0.045, shoe)))
 
 
+## The bowl itself, see-through.
+func _glass() -> void:
+	var s := SphereMesh.new()
+	s.radius = 0.29
+	s.height = 0.56
+	s.radial_segments = 20
+	s.rings = 10
+	var g := MeshInstance3D.new()
+	g.mesh = s
+	g.position = Vector3(0, 0.13, 0.01)
+	var m := StandardMaterial3D.new()
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.albedo_color = Color(0.72, 0.92, 1.0, 0.26)
+	m.emission_enabled = true
+	m.emission = Color(0.4, 0.6, 0.7)
+	m.emission_energy_multiplier = 0.25
+	m.render_priority = 110
+	g.material_override = m
+	g.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_head.add_child(g)
+
+
 func _hat(m: Kit.Mesher, hat: String, y: float) -> void:
 	match hat:
 		"fedora": # it is a trilby
@@ -208,6 +232,9 @@ func _hat(m: Kit.Mesher, hat: String, y: float) -> void:
 			m.soft(Vector3(0, y - 0.02, 0.19), Vector3(0.2, 0.025, 0.16), 0.02, c.darkened(0.1))
 		"straw":
 			m.cyl(Vector3(0, y, 0), 0.32, 0.3, 0.02, Color("cdb062"), 0, 0, 16).cyl(Vector3(0, y, 0), 0.155, 0.13, 0.12, Color("cdb062"), 0, 0, 12)
+		"fishbowl":
+			m.cyl(Vector3(0, y - 0.37, 0.0), 0.2, 0.2, 0.05, Color("8c9296"), 0, 0, 16)
+			m.at(Vector3(0, y + 0.13, -0.01), Vector3(-6, 0, 3)).cyl(Vector3.ZERO, 0.225, 0.215, 0.02, Color("2b2a30"), 0, 0, 18).cyl(Vector3(0, 0.015, 0), 0.155, 0.125, 0.13, Color("2b2a30"), 15, 0, 14).cyl(Vector3(0, 0.02, 0), 0.158, 0.153, 0.035, Color("8a2f36"), 0, 0, 14).at()
 		"propeller":
 			for i in 8:
 				var a := i * TAU / 8

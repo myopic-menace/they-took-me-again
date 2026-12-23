@@ -18,8 +18,11 @@ Don't read this if you want to play the game first. Don't put any of it in pull 
 | 3, Wednesday | card, plate, bus, beds, coat, blend, gas, reading, busride | The Bureau of Not Aliens, under the mattress stores. They make the swamp gas, and they love his reports |
 | 4 | board, bill, tail, bowl, lane13 | Thursday. He follows Mom to the bowling alley |
 | 5 | arrive, museum, mild, meet_zib, moms, alarm | The homeworld. Zib is the voice on the radio. The mothers explain. Earth's paperwork has run out |
+| 5, the Moon | moonpark, moonlost, moonfuel, moonswitch, moonhome | Glorna's saucer runs out of gas. The Moon is a rest stop, its near side is plywood, and Kevin, left behind in 1972, has a switch for it. Norb turns off the Moon |
 | 6 | signs, audit, finish, verdict, after | He goes outside and gets the town's signatures, then "well, ACTUALLY"s the Auditor |
 
 ## Cases (cases.gd)
+
+Kevin on the Moon is Mrs. Hendershot's son. She isn't nosy, she waves at the Moon every night at nine (`postcard`, after the story).
 
 Each has a few stops, one question and a loose end. They open as chapters start (`from`) or after a step (`since`). The last one, Bingo Is Cancelled, only opens after the story, so the party is always the true ending.

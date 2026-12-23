@@ -279,6 +279,9 @@ class Pairs extends Mini:
 			deck.append(i / 2)
 		deck.shuffle()
 
+	func thing(i: int) -> String:
+		return o.get("things", THINGS)[deck[i]]
+
 	func spot(i: int) -> Rect2:
 		return Rect2(area.position + Vector2(60 + (i % 4) * 194, 66 + (i / 4) * 128), Vector2(178, 114))
 
@@ -320,16 +323,85 @@ class Pairs extends Mini:
 			end(1.0 if turns <= 11 else 0.6, 0.7)
 
 	func _draw() -> void:
-		frame("MATCH THE LIDS", "%s lifts a lid. Find the two that belong together. Tries: %d" % [Controls.key("use"), turns])
+		frame(o.get("title", "MATCH THE LIDS"), o.get("hint", "%s lifts a lid. Find the two that belong together. Tries: %d") % [Controls.key("use"), turns])
 		for i in N:
 			var r := spot(i)
 			var on: bool = i in up or gone.has(i)
 			draw_rect(Rect2(r.position + Vector2(5, 7), r.size), Color(0, 0, 0, 0.4))
-			draw_rect(r, Color(TINTS[deck[i]]).darkened(0.35 if gone.has(i) else 0.0) if on else Color("9ab4bc"))
+			draw_rect(r, Color(o.get("tints", TINTS)[deck[i]]).darkened(0.35 if gone.has(i) else 0.0) if on else Color("9ab4bc"))
 			draw_rect(r.grow(-10), Color(1, 1, 1, 0.14))
 			if on:
-				middle(r.get_center() + Vector2(0, 9), THINGS[deck[i]], 27, Color("1c1814"), Kit.bold)
+				middle(r.get_center() + Vector2(0, 9), thing(i), 27, Color("1c1814"), Kit.bold)
 			else:
-				middle(r.get_center() + Vector2(0, 9), "B. PLUNKETT", 22, Color("3a4a52"), Kit.hand)
+				middle(r.get_center() + Vector2(0, 9), o.get("back", "B. PLUNKETT"), 22, Color("3a4a52"), Kit.hand)
 			if i == at_:
 				draw_rect(r.grow(3), UI.GREEN, false, 5)
+
+
+# ================================================================ the pump
+class Gauge extends Mini:
+	## Hold to pump. Stop on exactly nineteen dollars and eighty nine cents. Nobody ever has.
+	const GOAL := 19.89
+	var cash := 0.0
+	var rate := 0.0
+	var on := false
+	var goes := 0
+	var said := ""
+	var pause := 0.0
+
+	func step(dt: float) -> void:
+		if ended:
+			return
+		if pause > 0.0:
+			pause -= dt
+			if pause <= 0.0:
+				if absf(cash - GOAL) < 0.005 or goes >= 3:
+					end(1.0 if absf(cash - GOAL) < 0.005 else 0.5)
+				cash = 0.0
+				said = ""
+			return
+		var was := on
+		on = Input.is_action_pressed("g_use") or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
+		if t < 0.5:
+			on = false
+		rate = move_toward(rate, (6.5 if cash < 15.0 else 2.4) * (0.7 if Settings.easy else 1.0) if on else 0.0, dt * 14.0)
+		cash += rate * dt
+		if on and int(cash * 2.0) != int((cash - rate * dt) * 2.0):
+			Sound.play("tick", -12.0)
+		if was and not on and cash > 14.0:
+			judge()
+		if cash > GOAL + 1.6:
+			judge()
+
+	func judge() -> void:
+		goes += 1
+		rate = 0.0
+		var off := cash - GOAL
+		if absf(off) < (0.4 if Settings.easy else 0.24):
+			cash = GOAL
+			said = "NINETEEN EIGHTY NINE. I'M A GOD."
+			Sound.play("win")
+		elif goes >= 3:
+			said = "CLOSE ENOUGH. PUT IT ON BARB'S TAB."
+			Sound.play("thud")
+		else:
+			said = "IT ALWAYS GOES OVER." if off > 0.0 else "UNDER. NOBODY'S EVER GONE UNDER."
+			Sound.play("bonk")
+		pause = 1.8
+
+	func _draw() -> void:
+		frame("SWAMP GAS, UNLEADED", "Hold %s to pump. Let go at $19.89." % Controls.key("use"))
+		var at := area.position
+		draw_rect(Rect2(at + Vector2(200, 90), Vector2(480, 170)), Color("0a120c"))
+		draw_rect(Rect2(at + Vector2(200, 90), Vector2(480, 170)), Color("5a6a5a"), false, 6)
+		middle(at + Vector2(440, 212), "$%05.2f" % cash, 104, Color("8affa8") if absf(cash - GOAL) < 0.005 else Color("ffd86a"), Kit.pc)
+		middle(at + Vector2(440, 300), "%.2f gallons. Smell: %s" % [cash * 0.31, "faint" if cash < 7.0 else ("eggy" if cash < 14.0 else "ALIBI")], 24, UI.DIM)
+		var r := Rect2(at + Vector2(140, 340), Vector2(600, 30))
+		draw_rect(r, Color("0a0c0d"))
+		draw_rect(Rect2(r.position, Vector2(600.0 * minf(cash / 22.0, 1.0), 30)), Color("8ab84a"))
+		var w := 600.0 * (0.8 if Settings.easy else 0.48) / 22.0
+		draw_rect(Rect2(r.position + Vector2(600.0 * GOAL / 22.0 - w / 2, -8), Vector2(w, 46)), Color(0.55, 1.0, 0.7, 0.75))
+		draw_rect(r, UI.LINE, false, 2)
+		text(at + Vector2(140, 420), "Goes left: %d" % maxi(0, 3 - goes), 24, UI.DIM)
+		if said != "":
+			middle(at + Vector2(440, 462), said, 32, UI.AMBER, Kit.title)

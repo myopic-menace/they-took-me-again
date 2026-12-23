@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs the game: moves Norb, finds what he can use, keeps the guards honest, and gives the story its verbs.
 
-const VERSION := "0.1.0"
+const VERSION := "0.2.0"
 static var me: Game
 
 var stage: Stage
@@ -13,6 +13,7 @@ var norb: Person
 var places := {}
 var busy := 0 # above nothing while a scene plays
 var playing := false
+var hold := false # something is watching: the robot should stand still
 var near := "" # the thing in reach
 var route := PackedVector3Array()
 var route_use := ""
@@ -28,6 +29,7 @@ var speech := "" # the voice being heard
 var _light_to := 14.0
 var _mood_t := 0.0
 var _idle := 0.0
+var _bounce := 0.0
 var _peek := 0.0
 var _title: Mini
 var _beam: MeshInstance3D
@@ -252,6 +254,8 @@ func go(which: String, spot: Variant, turn := 45.0, quick := false) -> void:
 	place = get_place(which)
 	stage.show_place(place)
 	var at: Vector3 = place.spots[spot] if spot is String else spot
+	hold = false
+	ui.banner("", Color.WHITE)
 	norb = Person.make("Norb", norb_look())
 	place.add_child(norb)
 	norb.position = place.nearest_free(at)
@@ -268,7 +272,7 @@ func go(which: String, spot: Variant, turn := 45.0, quick := false) -> void:
 	place.enter(norb.position)
 	stage.focus = norb.position + Vector3(0, 0.8, 0)
 	stage.watch = null
-	stage.want_zoom = {"pudding": 13.0, "farm": 14.0, "home": 14.5, "ship": 12.0, "audit": 14.0}.get(which, 11.0)
+	stage.want_zoom = {"pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "ship": 12.0, "audit": 14.0}.get(which, 11.0)
 	stage.zoom = stage.want_zoom
 	stage.light(hour)
 	Sound.music(place.tune if which != "pudding" or hour < 19.5 and hour > 6 else "night")
@@ -770,6 +774,13 @@ func _process(dt: float) -> void:
 		_move(dt)
 	elif norb.speed > 0.0 and route.is_empty() and not norb.has_meta("led"):
 		norb.speed = 0.0
+	if busy == 0 and story.now.has("tick"):
+		story.now.tick.call(dt)
+		if norb == null or place == null:
+			return
+	if place.key == "moon" and norb.pose == "stand": # one sixth of everything
+		_bounce = fmod(_bounce + dt * 1.15, 1.0) if norb.speed > 0.4 or _bounce > 0.05 else 0.0
+		norb.position.y = 4.0 * _bounce * (1.0 - _bounce) * clampf(0.2 + norb.speed * 0.09, 0.2, 0.6)
 	place.tick(dt, norb.position)
 	_lecture(dt)
 	_guards(dt)
@@ -791,7 +802,7 @@ func _process(dt: float) -> void:
 	ui.target_case = story.target(c) if c != "" and c != story.goal_id() else null
 	ui.case_line(Cases.find(G.follow).get("title", "Who Runs Pudding Falls?") if story.case_id() != "" else "", Cases.next(G.follow).get("hint", ""))
 	var hh := int(hour) % 24
-	ui.clock.text = "%d:%02d %s" % [(hh + 11) % 12 + 1, int(fmod(hour, 1.0) * 60), "AM" if hh < 12 else "PM"] if place.sky and place.key != "home" or place.key == "basement" else ("??:??" if place.key != "home" else "HALF PAST GOO")
+	ui.clock.text = "%d:%02d %s" % [(hh + 11) % 12 + 1, int(fmod(hour, 1.0) * 60), "AM" if hh < 12 else "PM"] if place.sky and place.key != "home" or place.key == "basement" else {"home": "HALF PAST GOO", "moon": "STILL THURSDAY"}.get(place.key, "??:??")
 	if busy == 0 and ui.over.get_child_count() == 0:
 		var bits := PackedStringArray()
 		bits.append("%s run" % Controls.key("run"))

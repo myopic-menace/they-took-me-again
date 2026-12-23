@@ -64,6 +64,7 @@ CAST.update({
     'Carl': ({'am_adam': 0.6, 'am_santa': 0.4}, 0.88, up(0.97)),
     'Bird Man': ({'am_fenrir': 0.5, 'am_onyx': 0.5}, 1.0, up(0.95)),
     'Soup Man': ({'bm_fable': 0.5, 'am_liam': 0.5}, 0.95, up(0.97)),
+    'Kevin': ({'am_michael': 0.5, 'am_santa': 0.5}, 0.9, up(0.98)),
     'Moon Lady': ({'af_river': 0.6, 'af_aoede': 0.4}, 0.86, 'anull')})
 CAST['Everybody'] = ({'af_bella': 0.4, 'am_michael': 0.3, 'bf_emma': 0.3}, 1.05, 'chorus=0.6:0.8:45|60|75:0.8|0.7|0.6:0.4|0.5|0.3:2|2.6|3.1,' + HALL)
 CAST['Mom, bowling'] = CAST['Mom']
@@ -94,7 +95,7 @@ def lines():
         if who in CAST and re.search('[A-Za-z]', line):
             found[key(who, line)] = (who, line)
 
-    story = read('story.gd') + '\n' + read('wednesday.gd')
+    story = read('story.gd') + '\n' + read('wednesday.gd') + '\n' + read('moon.gd')
     for src in (story, read('game.gd'), read('cases.gd'), read('chores.gd')):
         for row in src.split('\n'):
             m = re.search(r'\bsay\(' + STR + r', (.*)', row)
@@ -133,6 +134,9 @@ def lines():
     wed = read('wednesday.gd')
     for s in re.findall(STR, wed[wed.index('const SHOOED'):wed.index(']', wed.index('const SHOOED'))]):
         add('Agent Khaki', s)
+    moon = read('moon.gd')
+    for s in re.findall(STR, moon[moon.index('const SPOTTED'):moon.index('\n', moon.index('const SPOTTED'))]):
+        add('Loudspeaker', s)
     beds = wed[wed.index('const BEDS'):wed.index('const SHOOED')]
     for s in re.findall(r'": ' + STR, beds):
         add('Norb', s)
@@ -155,7 +159,7 @@ def lines():
     for s in re.findall(STR, chores[chores.index('static func furnish'):chores.index('G.owned and not')]):
         if ' ' in s and s[-1:] in '.!?':
             add('Norb', s)
-    places = read('places.gd') + '\n' + read('places2.gd')
+    places = read('places.gd') + '\n' + read('places2.gd') + '\n' + read('places3.gd')
     for s in re.findall(r'\bu\([^,]+, ' + STR + ', ' + STR, places):
         add('Norb', s[1])
     for s in re.findall(r'"lock": ' + STR, places):

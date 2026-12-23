@@ -91,6 +91,9 @@ func _process(dt: float) -> void:
 		return
 	if g.busy > 0 or g.norb == null or g.ui.black.color.a > 0.9:
 		return
+	if g.hold:
+		g.route = PackedVector3Array()
+		return
 	var to := g.story.goal_id()
 	if cases and id != "pie" and g.story.case_id() == "" and g.story.cases_open():
 		for c: Dictionary in Cases.LIST + Chores.LIST:

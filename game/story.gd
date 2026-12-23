@@ -117,7 +117,7 @@ func _enter(fresh := false) -> void:
 
 
 func _door_of(p: String) -> String:
-	return {"basement": "room", "pudding": "hall", "farm": "arrive", "ship": "corridor", "home": "arrive", "zib": "stairs", "audit": "door", "east": "bus", "bunker": "landing"}[p]
+	return {"basement": "room", "pudding": "hall", "farm": "arrive", "ship": "corridor", "home": "arrive", "zib": "stairs", "audit": "door", "moon": "parking", "east": "bus", "bunker": "landing"}[p]
 
 
 func done(flag: String) -> void:
@@ -193,6 +193,12 @@ func use(id: String) -> void:
 		"homepad":
 			if at_least("after"): await _travel("pudding", "staff")
 			else: g.bark("One way, for now. The sign says \"RETURNS: SEE BARB\".")
+		"mothercar":
+			if at_least("after"): await _travel("moon", "parking")
+			else: g.bark("Glorna's saucer. The keys are in it. There are crackers all over the back seat. Mothers are the same EVERYWHERE.")
+		"mooncar":
+			if at_least("after"): await _travel("home", "car")
+			else: g.bark("It smells of gas and crackers.")
 		"shippad": g.bark("It's off. There's a coin slot.")
 		"pc": await _computer()
 		"radio":
@@ -258,7 +264,7 @@ func cases_open() -> bool:
 
 ## The case that wants this thing looked at next: the one he is following first, then any.
 func case_at(id: String) -> String:
-	if not cases_open() or G.place not in ["pudding", "basement", "east", "home"]:
+	if not cases_open() or G.place not in ["pudding", "basement", "east", "home", "moon"]:
 		return ""
 	var l: Array = [G.follow] if G.follow != "" else []
 	for c: Dictionary in Cases.LIST:
@@ -540,7 +546,9 @@ func _way(p: String, a: String) -> String:
 		a = a.get_slice(":", 1)
 	if p != G.place:
 		a = {"basement>pudding": "up", "pudding>basement": "down", "pudding>farm": "farmsign", "farm>pudding": "townsign", "basement>farm": "up", "farm>basement": "townsign", "home>zib": "zibdown", "zib>home": "zup",
-			"pudding>east": "busstop", "east>pudding": "busback", "east>basement": "busback", "east>farm": "busback", "basement>east": "up", "farm>east": "townsign", "bunker>east": "bunkerup"}.get(G.place + ">" + p, "")
+			"pudding>east": "busstop", "east>pudding": "busback", "east>basement": "busback", "east>farm": "busback", "basement>east": "up", "farm>east": "townsign", "bunker>east": "bunkerup",
+			"basement>home": "up", "pudding>home": "lanepad", "east>home": "busback", "farm>home": "townsign", "zib>pudding": "zup", "zib>basement": "zup", "home>pudding": "homepad", "home>basement": "homepad", "home>east": "homepad", "home>farm": "homepad",
+			"home>moon": "mothercar", "moon>home": "mooncar", "basement>moon": "up", "pudding>moon": "lanepad", "east>moon": "busback", "farm>moon": "townsign", "zib>moon": "zup", "moon>pudding": "mooncar", "moon>basement": "mooncar", "moon>east": "mooncar", "moon>farm": "mooncar"}.get(G.place + ">" + p, "")
 	return a
 
 
@@ -654,6 +662,12 @@ func people(p: String) -> void:
 			pl.person("Little Vleem", 42.0, 25.6, 30, "cheer")
 			if at_least("moms"):
 				pl.person("Glorna", 66.4, 10.6, 0)
+		"moon":
+			pl.person("Kevin", 38.0, 5.7, 0)
+			if G.did("moon_left"):
+				pl.person("Vleem", 24.0, 12.0, 300)
+				pl.person("Little Vleem", 25.0, 13.0, 200, "cheer")
+				pl.unlock("staffin")
 		"zib":
 			if at_least("meet_zib"):
 				pl.person("Zib", 6.2, 4.0, 40)
@@ -700,6 +714,7 @@ const CHATS := {
 	"Carl": [["Windmill's on hole four's side. It takes sides.", "No refunds. No regrets."]],
 	"Bird Man": [["Ever seen a baby pigeon? EXACTLY."]],
 	"Soup Man": [["Is it food? Is it a drink? Nobody will put it in writing."]],
+	"Kevin": [["Tiny moon? Tea towel? Tiny moon on a tea towel?", "We close at Thursday. We open at Thursday.", "If you see a duck, no you didn't."]],
 	"Moon Lady": [["The first one was better. Bigger, too."]],
 }
 
@@ -1695,12 +1710,15 @@ func _five() -> Array:
 			await say("Norb", "Five people who can stand me. ...We're doomed.")
 			await say("Zib", "I can stand you.")
 			await say("Norb", "...Four people. Fire up the pad, Zib. I'm going home.")
+			await say("Zib", "They've locked all the pads.")
+			await say("Norb", "Then how do I GET there?")
+			await say("Zib", "...We could take Mother's car.")
 			g.hush()
 			g.give("form", true)
 			g.cam_back()
 			g.loose()
 			done("alarmed")},
-	]
+	] + Moon.new(self).steps()
 
 
 func _truth() -> void:

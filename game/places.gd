@@ -21,6 +21,8 @@ static func make(which: String) -> Place:
 		"audit": audit(p)
 		"east": Places2.east(p)
 		"bunker": Places2.bunker(p)
+		"moon": Places3.moon(p)
+		"mall": Places3.mall(p)
 	p.finish()
 	return p
 
@@ -785,6 +787,7 @@ static func homeworld(p: Place) -> void:
 	p.door(19, 41, 1, {"style": "ship", "id": "stationdoor", "name": "To the plaza"})
 	p.door(19, 40, 1, {"style": "ship"})
 	p.window(8, 46, 0, 8)
+	p.put("hatchback", 66.4, 33.4, 0, {"t": "GLORNA 1"}, u("mothercar", "Glorna's saucer", "", {"reach": 2.6}))
 	p.put("pad", 9.4, 40.6, 0, {}, u("homepad", "Lane 13, other end", "", {"reach": 1.5, "free": true}))
 	p.put("ticket", 13.0, 37.2, 0, {}, u("customs", "Customs", "\"ANYTHING TO DECLARE?\" I declare that this is AMAZING."))
 	p.put("nowserving", 14.6, 36.05, 0, {"t": "ARRIVALS: 1"})
@@ -813,7 +816,7 @@ static func homeworld(p: Place) -> void:
 	p.put("bigsign", 57.6, 22.6, 0, {"t": "MILD STREET", "w": 2.4, "h": 0.6, "y": 1.6, "px": 0.3, "c": "4a3a5a"}, u("mildstreet", "Street sign", "Mild Street. Zib said he lives on Mild Street."))
 	p.put("bigsign", 43.6, 14.0, 0, {"t": "OFFICE OF\nPLANETARY AUDIT", "w": 3.0, "h": 1.1, "y": 1.6, "px": 0.3, "c": "6a2a3a"}, u("auditsign", "Office of Planetary Audit", "\"Is your planet worth keeping? We'll tell you!\" I don't love that exclamation point."))
 	p.put("bigsign", 26.0, 26.0, 0, {"t": "HUMAN CROSSING", "w": 2.6, "h": 0.7, "y": 1.4, "px": 0.27, "c": "c8a03a", "tc": "2a2030"}, u("crossing", "Sign", "The picture is a man running. With his arms up. I feel represented."))
-	p.spots = {"arrive": Vector3(9.4, 0, 42.6), "plaza": Vector3(38.0, 0, 31.6), "gift": Vector3(31.0, 0, 35.2), "museum": Vector3(15.0, 0, 19.0), "mild": Vector3(65.5, 0, 23.0), "parlor": Vector3(66.0, 0, 18.4), "hall": Vector3(70.2, 0, 18.6), "tea": Vector3(66.6, 0, 13.0)}
+	p.spots = {"arrive": Vector3(9.4, 0, 42.6), "car": Vector3(66.4, 0, 30.6), "plaza": Vector3(38.0, 0, 31.6), "gift": Vector3(31.0, 0, 35.2), "museum": Vector3(15.0, 0, 19.0), "mild": Vector3(65.5, 0, 23.0), "parlor": Vector3(66.0, 0, 18.4), "hall": Vector3(70.2, 0, 18.6), "tea": Vector3(66.6, 0, 13.0)}
 
 
 static func zib(p: Place) -> void:

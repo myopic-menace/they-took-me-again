@@ -32,6 +32,7 @@ var card_big: Label
 var card_small: Label
 var moods: VBoxContainer
 var hints: Label
+var warning: Label
 var clock: Label
 var over: Control # minigames and full screens live here
 var barks: Array = []
@@ -129,6 +130,11 @@ func _ready() -> void:
 	moods.alignment = BoxContainer.ALIGNMENT_BEGIN
 	moods.add_theme_constant_override("separation", 6)
 	_place(moods, [1, 0, 1, 0], [-280, 54, -20, 400])
+	warning = words("", 30, DIM)
+	warning.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	warning.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9))
+	warning.add_theme_constant_override("shadow_outline_size", 8)
+	_place(warning, [0, 0, 1, 0], [0, 92, 0, 132])
 	hints = words("", 19, DIM)
 	hints.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hints.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9))
@@ -570,3 +576,10 @@ func _point(at: Vector3, col: Color) -> void:
 		var tri := PackedVector2Array([q - d * 10 + s, q - d * 10 - s, q + d * 10])
 		_arrow.draw_colored_polygon(tri, col)
 		_arrow.draw_polyline(PackedVector2Array([tri[0], tri[1], tri[2], tri[0]]), Color(0, 0, 0, 0.8), 2.0)
+
+
+## One line across the top, for while something is watching.
+func banner(text: String, c: Color) -> void:
+	if warning.text != text:
+		warning.text = text
+		warning.add_theme_color_override("font_color", c)
