@@ -121,11 +121,29 @@ func show_place(p: Place) -> void:
 
 
 ## Sets the light for an hour of the day, 0 to 24.
+func relight() -> void:
+	var h := _hour
+	_hour = -1.0
+	light(h)
+
+
 func light(hour: float) -> void:
 	if absf(hour - _hour) < 0.01:
 		return
 	_hour = hour
 	if place == null:
+		return
+	if place.key == "moon": # hard sun, black sky, and somebody has a switch for it
+		var on := not G.did("moon_off")
+		sun.visible = true
+		sun.rotation_degrees = Vector3(-34, -52, 0)
+		sun.light_color = Color("fff6e4") if on else Color("6a7ab0")
+		sun.light_energy = 1.35 if on else 0.16
+		env.ambient_light_color = Color("7a86a8")
+		env.ambient_light_energy = 0.42 if on else 0.3
+		env.background_color = Color("04050a")
+		fill.light_energy = 0.06
+		_lamps(0.7 if on else 1.0)
 		return
 	if not place.sky or place.key == "home":
 		sun.visible = place.key == "home"

@@ -20,6 +20,8 @@ const ITEMS := {
 	"card": ["Laminated business card", "\"BUREAU OF NOT ALIENS. WE WEREN'T HERE.\""],
 	"mouse": ["My mouse", "Returned. Cleaned. It smells of nothing, and it's never clicked better."],
 	"meatloaf": ["Emergency meatloaf", "Mom packed it. It has a half-life."],
+	"pumpkey": ["Pump key", "Found under forty thousand socks. It was on a hook the whole time. A SOCK hook."],
+	"postcard": ["Kevin's postcard", "\"Running late.\" No stamp. It's from the Moon. How much IS that?"],
 	"form": ["Form 88-B, signed", "Signed by everyone in Pudding Falls. One of them drew a horse."],
 }
 const CLUES := {

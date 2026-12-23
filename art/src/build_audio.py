@@ -434,6 +434,25 @@ def audit():
     t.save('audit', 0.3, 0.15)
 
 
+def moon():
+    # what plays in a rest stop, very slowly, with one sixth of the weight
+    t = Tune(96, 92)
+    ch = ['F3 A3 C4 E4', 'D3 F3 A3 C4', 'G3 A#3 D4 F4', 'C3 E3 G3 A#3', 'A3 C4 E4 G4', 'D3 F#3 A3 C4', 'G3 A#3 D4 F4', 'C3 E3 A#3 D4'] * 4
+    for i, c in enumerate(ch):
+        k = i * 3
+        n = c.split()
+        t.add(bass(hz(midi(n[0]) - 12), .9), k, 0.42)
+        for q in (1, 2):
+            t.line(ep, '+'.join(n[1:]) + ':.8', 0.075, k + q, 0.25)
+        t.line(pad, '+'.join(n) + ':2.8', 0.02, k, -0.2)
+    t.line(ep, 'C5:2 A4:1 F4:3 D5:2 A#4:1 G4:3 E5:1 G5:1 E5:1 F#5:2 D5:1 A#4:1 D5:1 F5:1 E5:3 ' * 2, 0.16, 0, 0.1)
+    t.add(theremin([(None, 48), ('C5', 3), ('F5', 3), ('D5', 3), ('E5', 3), ('G5', 3), ('F#5', 3), ('F5', 3), ('E5', 3), ('A5', 3), ('F5', 3), ('D5', 3), ('A#4', 3), ('E5', 3), ('A4', 3), ('A#4', 3), ('C5', 3)], t.beat, 96 * t.beat), 0, 0.1)
+    t.beat_(brush, '-xx', 1, 0.1, 0.3)
+    t.beat_(kick, 'x--', 1, 0.22)
+    t.beat_(block, '-----x------', .5, 0.06, -0.4)
+    t.save('moon', 0.34, 0.13)
+
+
 # ------------------------------------------------------------ the sounds
 
 def sweep(a, b, s, curve=1.0):
@@ -529,7 +548,7 @@ def sounds():
         put('sounds', k, x)
 
 
-ALL = [title, town, night, basement, farm, ship, homeworld, tense, audit, sounds]
+ALL = [title, town, night, basement, farm, ship, homeworld, tense, audit, moon, sounds]
 if __name__ == '__main__':
     want = sys.argv[1:]
     for f in ALL:

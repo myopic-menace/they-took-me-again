@@ -182,6 +182,37 @@ const LIST := [
 		"after": [["Brad", "...I was nine. It was right over the fork. It was so BRIGHT, man."], ["Brad", "I told everybody at school. They laughed for a year. So I figured, next time... I'd be the one laughing first."], ["Norb", "Forty thousand subscribers."], ["Brad", "And every night I'm out here, looking for it. Don't tell anyone."],
 			["Norb", "Brad. The string work on this board."], ["Brad", "Yeah?"], ["Norb", "It's EXCELLENT."], ["Brad", "...Thanks, man."]],
 		"truth": "Brad saw a light when he was nine. He's been looking for it ever since. I told nobody. I'm telling my FILE.", "end": "Tucked in Brad's board, an invitation. \"TUESDAY. BRING A HAT. AND BRAD: DO NOT FILM IT.\""},
+
+	{"id": "postcard", "from": 7, "title": "Running Late", "lead": "Kevin gave me a postcard for his mom. No name. No address. Just \"MOM\". I've had worse leads.",
+		"stops": [
+			{"at": "microfilm", "hint": "He left in 1972. The library keeps every old Pudding Post, on microfilm.", "talk": [["Norb", "1972. 1972. Here. \"LOCAL BOY CHOSEN AS SPARE ASTRONAUT. MOTHER PROUD, SAYS WEAR A COAT.\""], ["Norb", "\"KEVIN...\" Oh. Oh no. Oh, I know that name. It's on the MAILBOX next door."]]},
+			{"at": "idalog", "hint": "It's next door. Look at the log on Mrs. Hendershot's desk.", "talk": [["Norb", "Every night at nine. Same entry. Fifty years of it. \"9:00 PM. Waved.\""], ["Norb", "She was never watching ME. My house was just... underneath."]]}],
+		"at": "@Mrs. Hendershot", "hint": "Give Mrs. Hendershot her mail.", "talk": [["Norb", "Ida. I've got some post for you. It's a bit late."], ["Mrs. Hendershot", "How late?"], ["Norb", "...Fifty two years."]],
+		"q": ["\"You've been waving at the Moon.\"", "\"You've been signaling the RUSSIANS.\"", "\"You owe the postage.\""], "right": 0,
+		"wrong": ["", "I'm ninety four, Norbert. I'm signaling for a sandwich.", "I'll owe it, then. Give it here."],
+		"after": [["Mrs. Hendershot", "\"Running late.\""], ["Mrs. Hendershot", "..."], ["Mrs. Hendershot", "He was late for his own BIRTH."], ["Norb", "He's got a good job. He's in customer service."], ["Mrs. Hendershot", "Is he eating?"], ["Norb", "There's a cheese counter."],
+			["Mrs. Hendershot", "9:14 PM. Norbert Plunkett did something kind. ...I'm putting that one in pen."]],
+		"truth": "Mrs. Hendershot isn't nosy. She's been looking up. She just had to look past me to do it.", "end": "The next page of her log's already filled in. \"TUESDAY, 8 PM. WEAR THE HAT. DON'T CRY. N.P.\""},
+
+	{"id": "smallstep", "from": 7, "title": "One Small Step, And Another One", "lead": "Two sets of footprints next to the lander. One's boots. The other's SLIPPERS. Who goes to the Moon in slippers?",
+		"stops": [
+			{"at": "smallstep", "place": "moon", "hint": "The footprints are on the near side of the Moon, by the lander. Glorna's saucer is parked on Mild Street.", "talk": [["Norb", "Size nine. Left foot turned out. Fluffy. These are bedroom slippers."], ["Norb", "They come out of the hut. They stop here. And they stand here for... a long time."]]},
+			{"at": "lander", "place": "moon", "hint": "Check the lander.", "talk": [["Norb", "There's a note under the clamp. \"BACK IN FIVE. PLEASE WAIT. K.\""], ["Norb", "They didn't leave him behind by ACCIDENT. They didn't see the NOTE."]]}],
+		"at": "@Kevin", "place": "moon", "hint": "Ask Kevin about the slippers. He's in the shop.", "talk": [["Norb", "Show me your feet, Kevin."], ["Kevin", "People usually buy something first."]],
+		"q": ["You FAKED the footprints", "You ran out to wave", "You were chasing a duck"], "right": 1,
+		"wrong": ["I dust them once a week. It's in the job. But I didn't fake them.", "", "...There WAS a duck. That's another story."],
+		"after": [["Kevin", "I heard the engine. I had soap in my eyes. I ran out in my slippers."], ["Kevin", "They were already up there. You could see them waving. So I waved."], ["Norb", "They thought you were saying GOODBYE."], ["Kevin", "I was saying \"OI\"."], ["Norb", "..."], ["Kevin", "It's all right. The job came with a pension. Forty more years and it's mine."]],
+		"truth": "The landing was real. So were the slippers. Kevin wasn't saying goodbye.", "end": "Kevin's calendar's got one day circled. \"TUESDAY. CLOSE EARLY. TURN MOON TO 'PARTY'. N.P.\""},
+
+	{"id": "socks", "from": 7, "title": "Big Sock", "lead": "One sock from every pair, on every planet. That's not carelessness. That's an INDUSTRY.",
+		"stops": [
+			{"at": "sockpile", "place": "moon", "hint": "Lost Property, on the Moon. Start at the top of the pile.", "talk": [["Norb", "They're all left socks. ALL of them. Somebody's choosing."], ["Norb", "And they've been WASHED. And there's a tag. \"CEDRIC. BIT SHY.\" They've NAMED them."]]},
+			{"at": "lostshelf", "place": "moon", "hint": "Look through the labeled boxes at the back.", "talk": [["Norb", "\"PLUNKETT, N.\" There's a box with my name on it."], ["Norb", "\"BIRTHDAY WISHES, UNUSED. 1996 TO NOW.\""], ["Norb", "...I didn't lose those. I just stopped making them."]]}],
+		"at": "@Vleem", "place": "moon", "hint": "There's a Vleem in the Moon's parking lot who smells of fabric softener.", "talk": [["Norb", "Ma'am. You've got fluff on your lanyard."], ["Vleem", "Oh! I'm only here for the parking."]],
+		"q": ["You're selling them to the SHOE people", "You're building a giant FOOT", "You felt sorry for them"], "right": 2,
+		"wrong": ["We only have left shoes. They only want left socks. It's a completely separate thing!", "Not any MORE.", ""],
+		"after": [["Vleem", "They were all by themselves! Behind the machine! In the dark!"], ["Norb", "So you brought them HERE."], ["Vleem", "Now they've got forty thousand friends."], ["Norb", "...That's the nicest crime I've ever solved."], ["Vleem", "We think everybody should get picked up, eventually."]],
+		"truth": "Nobody's stealing socks. Somebody's keeping the lonely ones company.", "end": "The box with my name on it has a second label. \"DELIVER TUESDAY. HE'LL NEED THEM. N.P.\""},
 ]
 
 

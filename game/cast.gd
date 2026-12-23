@@ -34,6 +34,7 @@ const LOOKS := {
 	"Bird Man": {"skin": "e0b698", "hair": "3a2a20", "beard": "full", "top": "5a4a3a", "legs": "4a4a40", "hat": "foil", "tall": 1.06},
 	"Soup Man": {"skin": "b88462", "hair": "2a2220", "beard": "tache", "top": "c87a3a", "legs": "3a3a44", "belly": 0.7, "glasses": "2a2a2a", "tall": 0.96},
 	"Moon Lady": {"skin": "8a5a3e", "hair": "d8d4dc", "hair_style": "long", "dress": "3a3a6a", "glasses": "c8c4e0", "tall": 0.95},
+	"Kevin": {"skin": "e6bca0", "hair": "e4e2de", "beard": "full", "top": "e6e6ea", "legs": "dcdce2", "badge": true, "hat": "cap", "hat_c": "2a3a7a", "belly": 0.2, "shoes": "c8c8d0", "tall": 1.0},
 	"Cow 47": {"cow": true},
 }
 
