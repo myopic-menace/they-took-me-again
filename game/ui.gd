@@ -34,6 +34,8 @@ var card_big: Label
 var card_small: Label
 var view: TextureRect # something to look at on the way
 var view_dim: TextureRect
+var _hat_view: SubViewport # whatever hat he's found, to go over the one in the painting
+var _hat_on: TextureRect
 var painted: TextureRect # his face, or hers, in paint
 var _bob := 0.0
 var _loud := 0.0 # how worked up this line is, from nothing to one
@@ -262,6 +264,7 @@ func _make_talk() -> void:
 	painted.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	painted.stretch_mode = TextureRect.STRETCH_SCALE
 	fr.add_child(painted)
+	_hat_shot()
 	var m := MarginContainer.new()
 	for k: String in ["margin_left", "margin_right"]:
 		m.add_theme_constant_override(k, 22)
@@ -298,6 +301,7 @@ func _set_face(who: String) -> void:
 	_face_who = sig
 	painted.texture = _painting(who, here)
 	painted.visible = painted.texture != null
+	_over_hat(who)
 	for c in _face_root.get_children():
 		c.queue_free()
 	_face_person = null
@@ -345,11 +349,92 @@ func _heat(text: String) -> float:
 	return clampf(hot + text.count("!") * 0.3 - (0.5 if text.begins_with("...") else 0.0), 0.0, 1.0)
 
 
+## Hats that need his whole head, not just the top of it.
+const NO_ROOM := ["fishbowl", "cow", "santa", "nightcap", "wigfedora", "lampshade", "colander"]
+
+
+func _hat_shot() -> void:
+	_hat_view = SubViewport.new()
+	_hat_view.size = Vector2i(190, 190)
+	_hat_view.own_world_3d = true
+	_hat_view.transparent_bg = true
+	_hat_view.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	add_child(_hat_view)
+	var c := Camera3D.new()
+	c.projection = Camera3D.PROJECTION_ORTHOGONAL
+	c.size = 0.54
+	c.look_at_from_position(Vector3(0.55, 999.72, 2.0), Vector3(0, 1000.0, 0))
+	c.h_offset = -0.008
+	c.v_offset = -0.093
+	_hat_view.add_child(c)
+	var e := Environment.new()
+	e.background_mode = Environment.BG_CLEAR_COLOR
+	e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	e.ambient_light_color = Color("9ab0c0")
+	e.ambient_light_energy = 0.9
+	var we := WorldEnvironment.new()
+	we.environment = e
+	_hat_view.add_child(we)
+	var s := DirectionalLight3D.new()
+	s.rotation_degrees = Vector3(-32, 60, 0)
+	s.light_color = Color("ffe4c0")
+	s.light_energy = 1.5
+	_hat_view.add_child(s)
+	var n := Node3D.new()
+	n.name = "Hat"
+	n.position.y = 1000.0
+	n.rotation_degrees = Vector3(0, 0, 8)
+	n.scale = Vector3(1.04, 1.32, 1.04)
+	_hat_view.add_child(n)
+	_hat_on = TextureRect.new()
+	_hat_on.texture = _hat_view.get_texture()
+	_hat_on.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_hat_on.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_hat_on.stretch_mode = TextureRect.STRETCH_SCALE
+	_hat_on.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	var cut := ShaderMaterial.new()
+	cut.shader = load("res://shaders/hat.gdshader")
+	_hat_on.material = cut
+	painted.add_child(_hat_on)
+	var head := MeshInstance3D.new() # so the back of the brim goes behind him
+	var q := CylinderMesh.new()
+	q.top_radius = 0.18
+	q.bottom_radius = 0.18
+	q.height = 0.6
+	head.mesh = q
+	var pink := StandardMaterial3D.new()
+	pink.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	pink.albedo_color = Color(1, 0, 1)
+	head.material_override = pink
+	head.position = Vector3(0, 999.69, 0)
+	_hat_view.add_child(head)
+
+
+func _over_hat(who: String) -> void:
+	var hat: String = Game.norb_look().get("hat", "") if who == "Norb" else ""
+	_hat_on.visible = painted.visible and hat != "" and hat != Cast.NORB.hat
+	if not _hat_on.visible:
+		return
+	var n := _hat_view.get_node("Hat")
+	for c in n.get_children(): c.queue_free()
+	var p := Person.new()
+	p.look = Game.norb_look()
+	var m := Kit.Mesher.new()
+	p._hat(m, hat, 0.0)
+	p.free()
+	n.add_child(Kit.show(m.done()))
+	_hat_view.render_target_update_mode = SubViewport.UPDATE_ONCE
+
+
 ## Only while they're dressed as they were when it was painted. Anything else, and it's the face they've got on.
 func _painting(who: String, here: Person) -> Texture2D:
 	if G.place in ["quest", "dream", "noir"] or G.special == "claus" or who == "Norb" and G.hero != "Norb":
 		return null
-	return Art.face(who, Game.norb_look() if who == "Norb" else here.look if here else Cast.look(who))
+	if who == "Norb": # another hat goes on top of the painted one. It's still under there.
+		var l := Game.norb_look()
+		if l.get("hat", "") != "" and l.hat not in NO_ROOM: l.hat = Cast.NORB.hat
+		return Art.face(who, l)
+	return Art.face(who, here.look if here else Cast.look(who))
 
 
 func say(who: String, text: String, alias := "") -> void:
