@@ -247,6 +247,7 @@ func use(id: String) -> void:
 		"pc": await _computer()
 		"radio":
 			await OnAir.rig(self)
+		"redphone": await Tips.answer(self)
 		"campfire":
 			var k := await g.play(Chores.play("marsh"))
 			G.nerve = minf(1.0, G.nerve + 0.3)
@@ -372,6 +373,8 @@ func case_at(id: String) -> String:
 	var l: Array = [G.follow] if G.follow != "" else []
 	for c: Dictionary in Cases.LIST:
 		l.append(c.id)
+	if Tips.on():
+		l.append("tip")
 	l.append("last")
 	for k: String in l:
 		var n := Cases.next(k)
@@ -398,7 +401,7 @@ func _case(k: String) -> void:
 		G.follow = k
 	if n < c.stops.size():
 		var s: Dictionary = c.stops[n]
-		if n == 0 and not c.has("chore"):
+		if n == 0 and not c.has("chore") and not c.has("tip"):
 			Sound.play("clue")
 			g.ui.toast("Case opened: " + c.title, c.lead, UI.AMBER)
 		await _case_talk(s.talk)
@@ -421,6 +424,9 @@ func _case(k: String) -> void:
 			await _enter()
 			return
 		G.save()
+		return
+	if c.has("tip"):
+		await Tips.finish(self)
 		return
 	await _case_talk(c.talk)
 	g.lock()
@@ -677,6 +683,7 @@ func verb(id: String) -> String:
 		"radio": return "Tune the radio" if OnAir.next("basement").is_empty() else "Go on the air"
 		"hatch": return "Go down the hatch" if G.did("case_knock") or int(G.cases.get("knock", 0)) > 0 else "Hatch"
 		"underup": return "Climb up to the basement"
+		"redphone": return "The Tip Line" if Tips.on() or not Tips.ready() else "Answer the Tip Line"
 		"campfire": return "Toast a marshmallow"
 		"wpudmic": return "Look at the microphone" if OnAir.next("hill").is_empty() else "Go on the air. For real."
 		"cork": return "Look at The Board"
@@ -915,6 +922,9 @@ func people(p: String) -> void:
 		Mayor.square(pl)
 	if p == "basement":
 		Chores.furnish(pl)
+		Tips.furnish(pl)
+		if Tips.ready() and not Tips.on() and cases_open() and G.follow == "":
+			Sound.play("ring", -12.0)
 		if int(G.cases.get("solder", 0)) < 0:
 			pl.person("Dad", 12.2, 2.4, 180)
 	if p == "basement" and at_least("signs"):

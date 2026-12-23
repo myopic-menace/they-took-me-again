@@ -20,6 +20,7 @@ part cases --from=bill --until=tail --cases & pids+=($!)
 part ending --from=after --cases & pids+=($!)
 part air --from=after --air & pids+=($!)
 part life --from=after --life & pids+=($!)
+part tips --from=after --tips & pids+=($!)
 part drawers --from=after --loot & pids+=($!)
 bad=0
 for p in "${pids[@]}"; do wait "$p" || bad=1; done

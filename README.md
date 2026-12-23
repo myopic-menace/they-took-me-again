@@ -22,6 +22,7 @@ is made by code in this repository; there are no image files.
 | `game/loot.gd` | Everything that can be found in drawers, the hats, and the coat pages. Any prop kind in `Loot.KINDS` can be searched |
 | `game/fair.gd` | The small games at the Harvest Fair. The rides that turn are at the end of `props11.gd` |
 | `game/mayor.gd` | SPOILERS. A chapter that runs from the case `vote`, after the story |
+| `game/tips.gd` | The Tip Line: the red phone, eighteen calls, and who gets the blame |
 | `game/atlas.gd` | Norb's map: the place he's in, and everywhere |
 | `game/kitchen.gd` | The dipping game and the bus line game |
 | `game/zibs.gd`, `game/places5.gd` | the bonus chapter, played as somebody else |

@@ -38,6 +38,8 @@ func _ready() -> void:
 			life = true
 			where = a.get_slice("=", 1).split(",") if "=" in a else PackedStringArray()
 			cases = true
+		if a == "--tips": # the red phone
+			_tips.call_deferred()
 		if a == "--loot": # every drawer there is
 			loot = true
 			cases = true
@@ -167,11 +169,42 @@ func _life() -> void:
 	Game.leave()
 
 
+## Every tip there is, one after the other: answers, looks in both places, writes it up.
+func _tips() -> void:
+	set_process(false)
+	G.chapter = 7
+	G.cases["knock"] = -1
+	G.flags["case_knock"] = true
+	G.owned.append("operator") # it's a good moment, but it isn't what this is about
+	for l: String in Tips.HELLOS + Tips.DONE: check_voice("Norb", l)
+	for c: Array in Tips.CULPRITS: check_voice("Norb", c[1])
+	for q: Array in Tips.LIST:
+		await g.go("basement", "room")
+		g.ui.fade(0.0, 0.0)
+		await Tips.answer(g.story, q[0])
+		for n in 3:
+			var at := Cases.next("tip")
+			if at.is_empty():
+				fail("the tip went nowhere: " + q[0])
+				return
+			await g.go(at.place, g.get_place(at.place).spots.keys()[0])
+			g.ui.fade(0.0, 0.0)
+			if not g.place.things.has(at.at) or g.story.case_at(at.at) != "tip":
+				fail("nothing to look at for %s: %s in %s" % [q[0], at.at, at.place])
+				return
+			await g.story.use(at.at)
+	if Tips.closed() != Tips.LIST.size() or Tips.on():
+		fail("the phone's still ringing")
+		return
+	print("ROBOT DONE")
+	Game.leave()
+
+
 ## Goes through every drawer in the world, and should come out with every hat.
 func _loot() -> void:
 	set_process(false)
 	G.cases["rustle"] = -1
-	G.owned.append("boater") # that one is won
+	G.owned += ["boater", "operator"] # those are won
 	var n := 0
 	for k: String in ["basement", "pudding", "farm", "east", "mall", "hill", "bunker", "lake", "fair", "under", "con", "ship", "home", "moon", "zib"]:
 		await g.go(k, g.get_place(k).spots.keys()[0])

@@ -62,6 +62,7 @@ static func basement(p: Place) -> void:
 	p.put("poster", 1.08, 4.6, 90, {"art": "ufo", "t": "THEY'RE OUT THERE"}, u("poster", "Poster", "\"They're out there.\" And I'm in here. That's called strategy.", {"reach": 1.3}))
 	p.put("bed", 1.85, 7.1, 0, {"plaid": 1}, u("bed", "Bed", "It's a twin. For my frame. I'm a twin frame.", {"reach": 1.7}))
 	p.put("lamp", 1.4, 9.4, 0)
+	p.put("redphone", 1.5, 5.35, 90, {}, u("redphone", "The Tip Line", "The Tip Line. It's red, so you know it's SERIOUS.", {"reach": 1.5}))
 	p.put("poster", 1.08, 8.7, 90, {"c": "3a1c2c", "t": "THE\nTRUTH\nIS LOUD", "px": 0.17, "tc": "e8b84a"}, {"free": true})
 	p.put("rug", 5.2, 4.9, 0, {"w": 3.4, "d": 2.6, "c": "4a5a6a"})
 	p.put("pizza", 4.7, 7.6, 10, {"n": 9}, u("pizza", "Pizza boxes", "Load bearing pizza boxes. If I move one, the timeline shifts."))

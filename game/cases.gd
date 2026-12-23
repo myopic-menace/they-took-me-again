@@ -604,6 +604,8 @@ const LIST := [
 
 
 static func find(id: String) -> Dictionary:
+	if id == "tip":
+		return Tips.now()
 	for c: Dictionary in LIST:
 		if c.id == id:
 			return c
@@ -660,6 +662,8 @@ class Files extends Mini:
 				l.append(c.id)
 		if G.cases.has("last"):
 			l.append("last")
+		if Tips.on():
+			l.append("tip")
 		# what's still open comes first
 		return l.filter(func(k: String) -> bool: return not Cases.next(k).is_empty()) + l.filter(func(k: String) -> bool: return Cases.next(k).is_empty())
 
