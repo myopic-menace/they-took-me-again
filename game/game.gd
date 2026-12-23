@@ -338,7 +338,7 @@ func pause() -> void:
 
 ## Something to read or look through, rather than something to win.
 static func is_page(m: Mini) -> bool:
-	return m is Cases.Files or m is Chores.Page or m is Atlas or m is Loot.Rummage or m is Loot.Pockets or m is Traits.Form or m is Mini.Board or m is Mini.Computer or m is NightSky or m is OnAir.Dial
+	return m is Cases.Files or m is Chores.Page or m is Atlas or m is Loot.Rummage or m is Loot.Pockets or m is Traits.Form or m is Mini.Board or m is Mini.Computer or m is Prints.Page or m is Photos.Page or m is Post.Page or m is NightSky or m is OnAir.Dial
 
 
 func settings() -> void:
@@ -351,6 +351,7 @@ func settings() -> void:
 		pct.call("music", "Music"), pct.call("sound", "Sounds"), pct.call("voice", "Voices"),
 		[func() -> String: return "Pixels: " + ["", "fine", "chunky", "very chunky"][Settings.pixels], func(way: int) -> void: Settings.pixels = wrapi(Settings.pixels + way, 1, 4); Settings.save(), 1],
 		[func() -> String: return "Outlines: " + ("on" if Settings.outlines else "off"), func(_w: int) -> void: Settings.outlines = not Settings.outlines; Settings.save(), 1],
+		[func() -> String: return "Smoothness: " + {30: "30 a second (best for the battery)", 40: "40 a second", 45: "45 a second", 60: "60 a second", 0: "all of it"}.get(Settings.speed, "all of it"), func(way: int) -> void: Settings.speed = [0, 60, 45, 40, 30][posmod([0, 60, 45, 40, 30].find(Settings.speed) + way, 5)]; Settings.save(), 1],
 		[func() -> String: return "Go easy on me: " + ("on" if Settings.easy else "off"), func(_w: int) -> void: Settings.easy = not Settings.easy; Settings.save(), 1],
 		[func() -> String: return "Full screen: " + ("on" if Settings.full else "off"), func(_w: int) -> void: Settings.full = not Settings.full; Settings.save(), 1],
 		["Done", back]]})
