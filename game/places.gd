@@ -40,6 +40,7 @@ static func make(which: String) -> Place:
 		"quest": Places17.quest(p)
 		"museum": Places18.museum(p)
 		"ohioland": Places19.ohioland(p)
+		"court": Places20.court(p)
 		"noel": Places11.town(p)
 		"noelbase": Places11.base(p)
 		"noelroof": Places11.roof(p)

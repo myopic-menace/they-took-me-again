@@ -11,7 +11,7 @@ const ODDITIES := {
 	"museumcar": "\"The Human: four wheels, hard shell.\"", "idol": "A holy stapler.", "shoestall": "Left shoes, half price.", "zcat": "Captain Crackers, six legs.", "ztoys": "Regional Manager (rare)."}
 
 ## The missions that can be played over, by how their steps begin.
-const ASIDES := ["gt", "lt", "nr", "sm", "ap", "dc", "rs", "fj", "lo", "oh"]
+const ASIDES := ["gt", "lt", "nr", "sm", "ap", "dc", "rs", "fj", "lo", "oh", "jd"]
 
 var g: Game
 var steps: Array = []
@@ -36,7 +36,7 @@ func _init() -> void:
 
 func _all() -> void:
 	wed = Wednesday.new(self)
-	var parts := [[1, _one()], [2, _two()], [3, _three() + wed.steps()], [4, _four()], [5, _five()], [6, _six()], [7, Zibs.new(self).steps()], [7, Mayor.new(self).steps()], [7, Moms.new(self).steps()], [7, School.new(self).steps()], [7, Flock.new(self).steps()], [7, Plant.new(self).steps()], [7, Lint.new(self).steps()], [7, Noir.new(self).steps()], [7, Sim.new(self).steps()], [7, Hair.new(self).steps()], [7, Decaf.new(self).steps()], [7, Quest.new(self).steps()], [7, Heist.new(self).steps()], [7, Tuesday.new(self).steps()], [7, Ohio.new(self).steps()]]
+	var parts := [[1, _one()], [2, _two()], [3, _three() + wed.steps()], [4, _four()], [5, _five()], [6, _six()], [7, Zibs.new(self).steps()], [7, Mayor.new(self).steps()], [7, Moms.new(self).steps()], [7, School.new(self).steps()], [7, Flock.new(self).steps()], [7, Plant.new(self).steps()], [7, Lint.new(self).steps()], [7, Noir.new(self).steps()], [7, Sim.new(self).steps()], [7, Hair.new(self).steps()], [7, Decaf.new(self).steps()], [7, Quest.new(self).steps()], [7, Heist.new(self).steps()], [7, Tuesday.new(self).steps()], [7, Ohio.new(self).steps()], [7, Court.new(self).steps()]]
 	for l: Array in parts:
 		for q: Dictionary in l[1]:
 			q["ch"] = 7 if q.id == "after" else l[0]
@@ -202,7 +202,7 @@ func _enter(fresh := false) -> void:
 
 
 func _door_of(p: String) -> String:
-	return {"plant": "door", "noir": "bar", "sim": "street", "airport": "curb", "quest": "village", "museum": "lawn", "ohioland": "gate", "lint": "drop", "basement": "room", "noelbase": "room", "noelroof": "ladder", "noel": "living", "pudding": "hall", "farm": "arrive", "ship": "corridor", "home": "arrive", "zib": "stairs", "audit": "door", "moon": "parking", "mall": "bus", "hill": "bus", "east": "bus", "lanes89": "door", "dream": "agree", "school": "door", "bunker": "landing", "con": "door", "lake": "bus", "under": "ladder", "fair": "bus", "office": "door"}[p]
+	return {"plant": "door", "noir": "bar", "sim": "street", "airport": "curb", "quest": "village", "museum": "lawn", "ohioland": "gate", "court": "lobby", "lint": "drop", "basement": "room", "noelbase": "room", "noelroof": "ladder", "noel": "living", "pudding": "hall", "farm": "arrive", "ship": "corridor", "home": "arrive", "zib": "stairs", "audit": "door", "moon": "parking", "mall": "bus", "hill": "bus", "east": "bus", "lanes89": "door", "dream": "agree", "school": "door", "bunker": "landing", "con": "door", "lake": "bus", "under": "ladder", "fair": "bus", "office": "door"}[p]
 
 
 func done(flag: String) -> void:
@@ -1458,7 +1458,7 @@ func _two() -> Array:
 			await g.ui.fade(1.0, 0.4)
 			done("asked_kiran")}},
 
-	{"id": "job", "place": "pudding", "spot": "diner", "turn": 180.0, "goal": "See Wanda at The Greasy Comet", "sub": "She's behind the counter. She's got an apron out. It's my SIZE.", "at": "@Wanda", "need": ["hired"], "cast": func() -> void: _brad_booth(),
+	{"id": "job", "place": "pudding", "hour": 12.0, "spot": "diner", "turn": 180.0, "goal": "See Wanda at The Greasy Comet", "sub": "She's behind the counter. She's got an apron out. It's my SIZE.", "at": "@Wanda", "need": ["hired"], "cast": func() -> void: _brad_booth(),
 		"on": {"@Wanda": func() -> void:
 			await g.talk([["Wanda", "Norb, sugar, thank goodness. See that fella in the corner booth?"], ["Norb", "BRAD. My nemesis."], ["Wanda", "He's been filming his pancakes for six hours. He won't leave. He keeps telling people the syrup's fake."], ["Wanda", "I've seen what you do to people, hon. The talking. How their eyes go."],
 				["Norb", "It's called EDUCATION, Wanda."], ["Wanda", "I'll pay you eleven dollars to go educate that man until he stops."]])
@@ -1486,7 +1486,7 @@ func _two() -> Array:
 			g.give("torch")
 			done("bought")}},
 
-	{"id": "photos", "place": "pudding", "back": "diner", "cast": _lunch, "goal": "Photograph three odd things in town", "need": ["shot3"], "at": func() -> String: return "duckpond" if "duckpond" not in G.photos else ("stevebox" if "stevebox" not in G.photos else ("gnome0" if "gnome0" not in G.photos else "jukebox")),
+	{"id": "photos", "place": "pudding", "hour": 13.0, "back": "diner", "cast": _lunch, "goal": "Photograph three odd things in town", "need": ["shot3"], "at": func() -> String: return "duckpond" if "duckpond" not in G.photos else ("stevebox" if "stevebox" not in G.photos else ("gnome0" if "gnome0" not in G.photos else "jukebox")),
 		"run": func() -> void:
 			now["sub"] = "Get close and press %s. Try the duck pond, Regular Steve's place and the gnomes. They're all on the way home." % Controls.key("photo")
 			if G.photos.size() >= 3: G.flags["shot3"] = true,
