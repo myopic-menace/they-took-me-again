@@ -506,7 +506,7 @@ class Pockets extends Mini:
 			else:
 				var mine: bool = id in G.owned
 				label(r, name_of(id) if mine else "?", (UI.GREEN if G.looks.get("pick", "") == id else UI.TEXT) if mine else UI.DIM, 60.0)
-		var x := area.position + Vector2(562, 112)
+		var x := area.position + Vector2(562, 122)
 		if at_ < l.size():
 			var it: Array
 			var id: String = l[at_]
