@@ -77,7 +77,7 @@ static func museum(p: Place) -> void:
 	h.name = "Hat"
 	p.things["fj_first"]["node"].add_child(h)
 	for q: Array in [[49.0, 6.8, 1], [51.0, 6.8, 2], [57.4, 6.8, 3], [43.2, 7.0, 4]]: p.put("boxes", q[0], q[1], 0, {"t": ["HATS", "MORE HATS", "NOT HATS", "SOUP"][q[2] - 1]})
-	p.put("tube", 53.0, 10.0, 0, {"lc": "fff4d8", "e": 2.2, "r": 14.0}, u("fj_lights", "Lights", "", {"free": true, "reach": 0.0}))
+	p.put("tube", 51.7, 10.2, 0, {"lc": "fff4d8", "e": 2.2, "r": 14.0}, u("fj_lights", "Lights", "", {"free": true, "reach": 0.0}))
 	p.things["fj_lights"]["node"].hide()
 	# ---- tea
 	p.put("rs_bar", 54.6, 15.2, 0, {"w": 5.0, "plain": 1}, u("fj_scones", "Scones", "Scones. At MIDNIGHT. In a VAULT. ...Next to a vault. There's an honesty jar. It says \"HONESTLY\"."))
