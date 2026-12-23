@@ -195,6 +195,11 @@ func menus() -> void:
 ## Start works anywhere, and nothing goes on without him.
 ## Every painting's there, everything on the walls has its words, and every case has its sticker.
 func paintings() -> void:
+	for c: Dictionary in Cases.LIST:
+		check(Post.LIST.has(c.id), "a front page for " + c.id)
+	for id: String in Post.LIST:
+		var q: Array = Post.LIST[id]
+		check(Kit.post_bold.get_string_size(q[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 34).x < 824 and Kit.post_italic.get_string_size(q[1], HORIZONTAL_ALIGNMENT_LEFT, -1, 26).x < 824 and Kit.post.get_multiline_string_size(q[2], HORIZONTAL_ALIGNMENT_LEFT, 421, 26).y <= 236, "the paper about %s fits" % id)
 	var im := Image.create(200, 160, false, Image.FORMAT_RGB8)
 	Photos.keep(im, "duckpond")
 	check(Photos.tex("duckpond") != null, "a photo is kept")

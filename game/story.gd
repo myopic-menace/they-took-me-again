@@ -398,12 +398,15 @@ func use(id: String) -> void:
 		"mirror", "gamechair":
 			G.nerve = minf(1.0, G.nerve + 0.4)
 			look(id)
-		"mailbox": g.bark("Bills, coupons, and a flyer for a gym. Somebody knows where I live.")
+		"mailbox":
+			if G.looked.has("post") and Post.fresh() > 0: await _paper() # he's had it delivered since the first one
+			else: g.bark("Bills, coupons, and a flyer for a gym. Somebody knows where I live.")
 		"trophies": g.bark("First place, 1989 through last week. Same team every year.")
 		"oldtrophies": g.bark("\"Pudding Lanes League Champions, 1989. The Abductees.\" Ha. Good name.")
 		"crate89": g.bark("Casserole dishes, a very old map of the sky, and a sash: \"FIRST FRIEND\". Mom...")
 		"sheet": g.bark("It's a bowling pin the size of a person. It's warm.")
-		"newsbox": g.bark(_news())
+		"newsbox":
+			await _paper()
 		"microfilm": g.bark("Pudding Post, 1989: \"LOCAL MOTHER BOWLS PERFECT GAME, VANISHES FOR WEEKEND, WINS TROPHY.\"")
 		"idalog": g.bark("\"2:14 AM. Light over the Plunkett house. 2:15 AM. Norbert screams. 2:16 AM. Light leaves. 2:17 AM. Barb waters plants.\"")
 		"giftshop": g.bark("Snow globes with Ohio in them. When you shake it, nothing happens. Accurate.")
@@ -558,6 +561,8 @@ func _case(k: String) -> void:
 	g.ui.toast("CASE CLOSED: " + c.title, c.truth, UI.AMBER)
 	g.ui.toast("Loose end", c.end, Color("ff8a7a"))
 	G.flags["case_" + k] = true
+	if Cases.closed() == 1:
+		g.ui.toast("You're in the paper", "The Pudding Post prints a front page for every case. The box is on Maple Street, by the town square.")
 	Traits.learn("detect", 10.0)
 	if Cases.closed() == Cases.LIST.size() and not G.cases.has("last"):
 		G.cases["last"] = 0
@@ -919,6 +924,20 @@ func muse() -> String:
 	elif G.place == "home":
 		l = ["Another planet, and there's STILL a gift shop.", "My knees feel great here.", "I wish I'd charged something. Anything."]
 	return l[randi() % l.size()]
+
+
+## He reads the paper, and then he tells it what he thinks.
+func _paper() -> void:
+	var first := not G.looked.has("post")
+	var about_me: bool = Post.issues().any(func(q: Array) -> bool: return not q[0].begins_with("_") and not G.looked.has("post_" + q[0]))
+	await g.play(Post.Page.new())
+	G.save()
+	if about_me:
+		g.bark(["\"LOCAL MAN.\" I've got a NAME.", "They got it wrong. That's how I know I'm CLOSE.", "My thumb's in the paper. MOTHER! MY THUMB'S IN THE PAPER!", "I'm writing a letter to the editor. It's my ninetieth.", "I'm keeping this one. I'm keeping ALL of them."].pick_random())
+	else:
+		g.bark(_news())
+	if first:
+		g.ui.toast("The Pudding Post", "He's signed up. New ones come to the mailbox at home, too.")
 
 
 func _news() -> String:
