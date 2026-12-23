@@ -168,6 +168,60 @@ class Page extends Mini:
 		draw_multiline_string(Kit.post, at + Vector2(0, 49), words, HORIZONTAL_ALIGNMENT_LEFT, w, 20, tall, ink)
 		return at.y + 49 + Kit.post.get_multiline_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, w, 20, tall).y
 
+	## Before he's got a camera, he sends them these.
+	func crayon(r: Rect2, which: int) -> void:
+		draw_rect(r, Color("f4efe2"))
+		var o_ := r.position
+		draw_polyline(rub([Vector2(8, 252), Vector2(130, 246), Vector2(250, 256), Vector2(368, 248)], o_), Color("4a9a4a"), 9)
+		match which:
+			0: # it's over the house
+				draw_polyline(rub([Vector2(40, 250), Vector2(40, 180), Vector2(85, 140), Vector2(130, 180), Vector2(130, 250)], o_), Color("a0522d"), 6)
+				saucer(o_ + Vector2(240, 80), 1.0)
+				man(o_ + Vector2(240, 190), Color("26262c"))
+				note(o_ + Vector2(282, 196), "ME")
+				note(o_ + Vector2(48, 224), "MOM'S")
+			1: # they've got the cow
+				saucer(o_ + Vector2(180, 66), 1.25)
+				draw_polyline(rub([Vector2(145, 170), Vector2(215, 166), Vector2(214, 200), Vector2(146, 202), Vector2(145, 170)], o_), Color("26262c"), 6)
+				for x: float in [152, 170, 192, 208]: draw_polyline(rub([Vector2(x, 202), Vector2(x - 2, 226)], o_), Color("26262c"), 5)
+				draw_arc(o_ + Vector2(228, 166), 13, 0, TAU, 14, Color("26262c"), 5)
+				note(o_ + Vector2(252, 170), "MOO??")
+			2: # and who's behind it all
+				man(o_ + Vector2(110, 180), Color("26262c"))
+				note(o_ + Vector2(74, 120), "ME (BRAVE)")
+				for i in 5:
+					draw_polyline(rub([Vector2(216 + i * 30, 250), Vector2(228 + i * 30, 196), Vector2(240 + i * 30, 250)], o_), Color("d8322a"), 6)
+					draw_circle(o_ + Vector2(228 + i * 30, 214), 5, Color("e8b89a"))
+				note(o_ + Vector2(236, 176), "GNOMES")
+				saucer(o_ + Vector2(300, 66), 0.6)
+
+	func rub(l: Array, off: Vector2) -> PackedVector2Array:
+		var out := PackedVector2Array()
+		for i in l.size() - 1:
+			for k in 6:
+				var p: Vector2 = l[i].lerp(l[i + 1], k / 6.0)
+				out.append(off + p + Vector2(sin(p.y * 0.9 + i), cos(p.x * 0.7 + i)) * 1.8)
+		out.append(off + l[-1])
+		return out
+
+	func saucer(at: Vector2, k: float) -> void:
+		draw_polyline(rub([Vector2(-22, 26) * k, Vector2(-46, 112) * k], at), Color("f0c840"), 5)
+		draw_polyline(rub([Vector2(22, 26) * k, Vector2(46, 112) * k], at), Color("f0c840"), 5)
+		draw_polyline(rub([Vector2(-66, 8) * k, Vector2(-30, -10) * k, Vector2(30, -10) * k, Vector2(66, 8) * k, Vector2(26, 24) * k, Vector2(-26, 24) * k, Vector2(-66, 8) * k], at), Color("7a5ac8"), 6)
+		draw_arc(at + Vector2(0, -8) * k, 26 * k, PI, TAU, 12, Color("3aa0d8"), 5)
+		for x: float in [-34, 0, 34]: draw_circle(at + Vector2(x, 8) * k, 5 * k, Color("d8322a"))
+
+	func man(at: Vector2, c: Color) -> void:
+		draw_arc(at + Vector2(0, -22), 14, 0, TAU, 14, c, 5)
+		draw_polyline(rub([Vector2(-24, -34), Vector2(24, -36)], at), c, 6)
+		draw_polyline(rub([Vector2(-12, -36), Vector2(-9, -52), Vector2(10, -53), Vector2(12, -37)], at), c, 6)
+		draw_polyline(rub([Vector2(0, -8), Vector2(0, 34), Vector2(-14, 60)], at), c, 5)
+		draw_polyline(rub([Vector2(0, 34), Vector2(14, 60)], at), c, 5)
+		draw_polyline(rub([Vector2(-26, -8), Vector2(0, 8), Vector2(26, -10)], at), c, 5)
+
+	func note(at: Vector2, words_: String) -> void:
+		draw_string(Kit.hand, at, words_, HORIZONTAL_ALIGNMENT_LEFT, -1, 26, Color("d8322a"))
+
 	func _draw() -> void:
 		var ink := Color("241f1a")
 		draw_rect(Rect2(Vector2.ZERO, size), Color(0, 0, 0, 0.8))
@@ -199,9 +253,9 @@ class Page extends Mini:
 		draw_rect(ph, Color("b9b19c"))
 		if pic: draw_texture_rect(pic, ph, false, Color(0.96, 0.9, 0.8))
 		else:
-			draw_string(Kit.post_italic, ph.position + Vector2(0, 156), "(No photo. He sent a drawing.)", HORIZONTAL_ALIGNMENT_CENTER, ph.size.x, 21, ink)
+			crayon(ph, at_ % 3)
 		draw_rect(ph, ink, false, 2)
-		draw_string(Kit.post_italic, Vector2(ph.position.x, ph.end.y + 20), Post.CAPTIONS[at_ * 5 % Post.CAPTIONS.size()] if pic else "This space is thirty five cents.", HORIZONTAL_ALIGNMENT_LEFT, 400, 19, ink)
+		draw_string(Kit.post_italic, Vector2(ph.position.x, ph.end.y + 20), Post.CAPTIONS[at_ * 5 % Post.CAPTIONS.size()] if pic else ["An artist's impression. The artist is 34.", "He didn't have a photo. He had crayons.", "Not to scale. We hope."][at_ % 3], HORIZONTAL_ALIGNMENT_LEFT, 400, 19, ink)
 		if pic: draw_string(Kit.post, Vector2(ph.position.x, ph.end.y + 40), "Photo: a reader. Thumb: the same reader.", HORIZONTAL_ALIGNMENT_LEFT, 400, 16, Color(ink, 0.7))
 		var x := p + Vector2(403, y)
 		draw_multiline_string(Kit.post, x + Vector2(0, 20), it[2], HORIZONTAL_ALIGNMENT_LEFT, 421, 26, 9, ink)
