@@ -12,7 +12,7 @@ const TEXT := Color("e4e0d2")
 const DIM := Color("9a978c")
 const GREEN := Color("8affc8")
 const AMBER := Color("ffc864")
-const NAMES := {"Mom": "ff9ab8", "Mom, bowling": "ff9ab8", "Norb": "8affc8", "Sheriff Buckley": "e8c878", "Zib": "8ad8e8", "Glorna": "ffb0d0", "Plorb": "c8a8ff", "The Auditor": "ff8a7a", "Regular Steve": "d8c08a", "Cow 47": "e8e4d8", "Guard": "a0e0a8"}
+const NAMES := {"Mom": "ff9ab8", "Mom, bowling": "ff9ab8", "Norb": "8affc8", "Sheriff Buckley": "e8c878", "Zib": "8ad8e8", "Blad": "ffb060", "Professor Gloob": "c8d0ff", "A human": "8affc8", "Glorna": "ffb0d0", "Plorb": "c8a8ff", "The Auditor": "ff8a7a", "Regular Steve": "d8c08a", "Cow 47": "e8e4d8", "Guard": "a0e0a8"}
 
 var talk: PanelContainer
 var talk_name: Label
@@ -256,7 +256,7 @@ func _make_talk() -> void:
 # ---------------------------------------------------------------- talking
 
 func _set_face(who: String) -> void:
-	var sig := who + str(G.looks if who == "Norb" else "")
+	var sig := who + str(G.looks if who == "Norb" else str(G.did("z_suited"))) + G.hero
 	if sig == _face_who:
 		return
 	_face_who = sig
@@ -271,7 +271,7 @@ func _set_face(who: String) -> void:
 		cam.size = 1.1
 		cam.look_at_from_position(up + Vector3(1.1, 1.75, 3.2), up + Vector3(0, 1.22, 0.7))
 	elif Cast.LOOKS.has(who) or who == "Norb" or who.begins_with("Agent"):
-		var l: Dictionary = Game.norb_look() if who == "Norb" else Cast.look(who)
+		var l: Dictionary = Game.norb_look() if who == G.hero else Cast.look(who)
 		_face_person = Person.make(who, l)
 		_face_root.add_child(_face_person)
 		var y: float = (1.62 if not _face_person.alien else 1.34) * _face_person.tall

@@ -22,8 +22,8 @@ func _ready() -> void:
 	var ui := Control.new()
 	top.add_child(ui)
 	ui.size = Vector2(1280, 800)
-	for w: String in ["dial", "bleep", "hunt", "climb", "invaders", "claw", "mow", "pairs", "catch", "stack", "cables", "chart", "shop", "files"]:
-		var m: Mini = OnAir.Dial.new() if w == "dial" else Cases.Files.new() if w == "files" else Chores.Page.new() if w in ["chart", "shop"] else Chores.play(w)
+	for w: String in ["footage", "dial", "bleep", "hunt", "climb", "invaders", "claw", "mow", "pairs", "catch", "stack", "cables", "chart", "shop", "files"]:
+		var m: Mini = Zibs.Footage.new() if w == "footage" else OnAir.Dial.new() if w == "dial" else Cases.Files.new() if w == "files" else Chores.Page.new() if w in ["chart", "shop"] else Chores.play(w)
 		ui.add_child(m)
 		m.size = Vector2(1280, 800)
 		await get_tree().process_frame

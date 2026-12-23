@@ -45,6 +45,11 @@ const LOOKS := {
 	"The Guru": {"skin": "c89a78", "hair": "d8d4cc", "hair_style": "long", "beard": "full", "dress": "c87a3a", "tall": 0.97},
 	"June": {"skin": "e6bea6", "hair": "e4e0dc", "hair_style": "bun", "dress": "d8788a", "pat": 4, "glasses": "a83a32", "tall": 0.88},
 	"Earl": {"skin": "7a5038", "hair": "c8c4c0", "hair_style": "ring", "beard": "tache", "top": "3a5a7a", "legs": "5a5040", "tie": "d8788a", "tall": 0.96},
+	"Blad": {"alien": true, "skin": "c8a05a", "tie": "ff4a4a", "eyes": 1, "tall": 1.06, "wide": 0.95},
+	"Professor Gloob": {"alien": true, "skin": "a8b8c8", "tache": true, "tie": "7a3a4a", "coat": "8a7a5a", "eyes": 3, "wide": 1.2, "tall": 0.94},
+	"Costume seller": {"alien": true, "skin": "c88aa0", "apron": "f0d8a0", "hat": "wig", "eyes": 2},
+	"Human Fan": {"alien": true, "skin": "8ac0a0", "hat": "fedora", "coat": "5a4a3a", "eyes": 1, "tall": 0.86},
+	"Human Fan 2": {"alien": true, "skin": "b8a0d0", "hat": "bowler", "tie": "3a5a8a", "tache": true, "eyes": 2, "tall": 0.9},
 	"Cow 47": {"cow": true},
 }
 

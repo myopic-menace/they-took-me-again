@@ -104,9 +104,9 @@ static func furnish(p: Place) -> void:
 	for q: Array in [["lava", "lavalamp", 4.45, 1.3, 0, "Lava lamp", "The red bit's winning."], ["beanbag", "beanbag", 7.3, 6.9, 0, "Bean bag", "I'm not sitting in that. I've got plans this week."],
 			["fish", "fishtank", 1.5, 5.6, 90, "Roswell", "He crashed here in '47. He's a goldfish. He's very old."], ["neon", "neontruth", 5.3, 1.08, 0, "Neon sign", "\"TRUTH.\" The T flickers. So it mostly says \"RUTH\". Who's RUTH?"],
 			["disco", "mirrorball", 5.2, 4.9, 0, "Mirror ball", "I had one party. It was me. I left early."], ["cabinet9", "arcade", 9.2, 7.9, 270, "Gnome Invaders", "High score: MOM. Second: MOM. Third: a cat, I think."], ["plushcow", "plushcow", 1.2, 6.5, 60, "Plush cow", "Cow 48. I won her. With my HANDS."],
-			["qsl", "qslmap", 1.08, 5.9, 90, "Station map", "Sixteen stations. Sixteen pins. And one string, going back to here."], ["goldmic", "goldmic", 2.4, 1.5, 20, "The WPUD microphone", "Lou's microphone. It's got a dent in it, from the polka years."]]:
+			["qsl", "qslmap", 1.08, 5.9, 90, "Station map", "Sixteen stations. Sixteen pins. And one string, going back to here."], ["basementman", "basementman", 1.08, 3.0, 90, "Poster: THE BASEMENT MAN", "\"I want to believe in elbows.\" It's signed. By me. He made me."], ["goldmic", "goldmic", 2.4, 1.5, 20, "The WPUD microphone", "Lou's microphone. It's got a dent in it, from the polka years."]]:
 		if q[0] in G.owned and not p.things.has("own_" + q[0]):
-			p.put(q[1], q[2], q[3], q[4], {}, Places.u("own_" + q[0], q[5], q[6], {"y": 0.78 if q[0] == "goldmic" else 0.0, "free": q[0] in ["disco", "neon", "qsl", "goldmic"], "reach": 1.5}))
+			p.put(q[1], q[2], q[3], q[4], {}, Places.u("own_" + q[0], q[5], q[6], {"y": 0.78 if q[0] == "goldmic" else 0.0, "free": q[0] in ["disco", "neon", "qsl", "goldmic", "basementman"], "reach": 1.5}))
 			p._mark_paths()
 
 

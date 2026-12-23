@@ -24,6 +24,7 @@ static func make(which: String) -> Place:
 		"moon": Places3.moon(p)
 		"mall": Places3.mall(p)
 		"hill": Places4.hill(p)
+		"con": Places5.con(p)
 	p.finish()
 	return p
 
@@ -814,6 +815,7 @@ static func homeworld(p: Place) -> void:
 		p.put("alienplant", q.x, q.y)
 	for q: Array in [[62.0, 27.6, 90, "d8884a"], [24.0, 29.4, 270, "5a9ac8"], [74.0, 29.4, 270, "a85a9a"]]:
 		p.put("hovercar", q[0], q[1], q[2], {"c": q[3]})
+	p.put("tubepod", 47.6, 31.4, 0, {}, u("contube", "Tube to the Civic Dome", "", {"reach": 1.7}))
 	p.put("bigsign", 57.6, 22.6, 0, {"t": "MILD STREET", "w": 2.4, "h": 0.6, "y": 1.6, "px": 0.3, "c": "4a3a5a"}, u("mildstreet", "Street sign", "Mild Street. Zib said he lives on Mild Street."))
 	p.put("bigsign", 43.6, 14.0, 0, {"t": "OFFICE OF\nPLANETARY AUDIT", "w": 3.0, "h": 1.1, "y": 1.6, "px": 0.3, "c": "6a2a3a"}, u("auditsign", "Office of Planetary Audit", "\"Is your planet worth keeping? We'll tell you!\" I don't love that exclamation point."))
 	p.put("bigsign", 26.0, 26.0, 0, {"t": "HUMAN CROSSING", "w": 2.6, "h": 0.7, "y": 1.4, "px": 0.27, "c": "c8a03a", "tc": "2a2030"}, u("crossing", "Sign", "The picture is a man running. With his arms up. I feel represented."))

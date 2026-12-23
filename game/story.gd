@@ -29,7 +29,7 @@ func let_go() -> void:
 
 func _init() -> void:
 	wed = Wednesday.new(self)
-	var parts := [[1, _one()], [2, _two()], [3, _three() + wed.steps()], [4, _four()], [5, _five()], [6, _six()]]
+	var parts := [[1, _one()], [2, _two()], [3, _three() + wed.steps()], [4, _four()], [5, _five()], [6, _six()], [7, Zibs.new(self).steps()]]
 	for l: Array in parts:
 		for q: Dictionary in l[1]:
 			q["ch"] = 7 if q.id == "after" else l[0]
@@ -67,6 +67,13 @@ func jump(id: String) -> void:
 	push_error("no step " + id)
 
 
+func index(id: String) -> int:
+	for i in steps.size():
+		if steps[i].id == id:
+			return i
+	return 0
+
+
 func at_least(id: String) -> bool:
 	for i in steps.size():
 		if steps[i].id == id:
@@ -78,6 +85,14 @@ func _enter(fresh := false) -> void:
 	_busy_enter = true
 	_leaving = false
 	now = steps[G.step]
+	if now.id == "after" and G.did("after_in"): # he has been here before: carry on where he was
+		now = now.duplicate()
+		for k: String in ["title", "spot", "run", "hour"]:
+			now.erase(k)
+		now.place = G.place if fresh and G.place != "" else "basement"
+		if G.hero != "Norb": # back from being somebody else
+			now.spot = "room"
+	G.hero = now.get("hero", "Norb")
 	var s := now
 	var had := G.chapter
 	G.chapter = chapter()
@@ -120,7 +135,7 @@ func _enter(fresh := false) -> void:
 
 
 func _door_of(p: String) -> String:
-	return {"basement": "room", "pudding": "hall", "farm": "arrive", "ship": "corridor", "home": "arrive", "zib": "stairs", "audit": "door", "moon": "parking", "mall": "bus", "hill": "bus", "east": "bus", "bunker": "landing"}[p]
+	return {"basement": "room", "pudding": "hall", "farm": "arrive", "ship": "corridor", "home": "arrive", "zib": "stairs", "audit": "door", "moon": "parking", "mall": "bus", "hill": "bus", "east": "bus", "bunker": "landing", "con": "door"}[p]
 
 
 func done(flag: String) -> void:
@@ -167,7 +182,14 @@ func use(id: String) -> void:
 	if id.begins_with("@"):
 		await _chat(id.substr(1))
 		return
+	if G.hero != "Norb" and id not in ["zup", "zibdown", "contube", "conexit"]:
+		look(id)
+		return
 	match id:
+		"contube":
+			if at_least("after"): await _travel("con", "door")
+			else: g.bark("\"CIVIC DOME.\" There's a queue. It's a queue for the QUEUE.")
+		"conexit": await _travel("home", "plaza")
 		"up":
 			if now.has("grounded"):
 				g.bark(now.grounded)
@@ -351,6 +373,10 @@ func _case(k: String) -> void:
 		G.cases[k] = n + 1
 		if s.has("cast"):
 			people(G.place)
+		if s.has("story"): # it is somebody else's turn for a while
+			G.step = index(s.story)
+			await _enter()
+			return
 		G.save()
 		return
 	await _case_talk(c.talk)
@@ -522,6 +548,9 @@ func look(id: String) -> void:
 		Sound.play("locked")
 		g.bark(q.door.lock)
 		return
+	if G.hero != "Norb":
+		g.bark(Zibs.LOOKS.get(id, Zibs.SHRUGS[absi(id.hash()) % Zibs.SHRUGS.size()]))
+		return
 	if q.look != "":
 		g.bark(q.look)
 		if not G.looked.has(id):
@@ -588,6 +617,11 @@ func _way(p: String, a: String) -> String:
 	if ":" in a:
 		p = a.get_slice(":", 0)
 		a = a.get_slice(":", 1)
+	if G.place == "con" and p != "con":
+		return "conexit"
+	if p == "con" and G.place != "con":
+		p = "home"
+		if G.place == "home": return "contube"
 	if G.place == "hill" and p != "hill":
 		return "hillbus"
 	if p == "hill" and G.place != "hill": # the same bus as the mall
@@ -645,6 +679,8 @@ func say(who: String, words: String) -> void:
 
 
 func muse() -> String:
+	if G.hero != "Norb":
+		return Zibs.SHRUGS.pick_random()
 	if G.place == "east":
 		return ["Nine miles from my chair. I can feel it from here.", "The fork's watching me.", "This is the furthest I've ever been from a couch."].pick_random()
 	if G.place == "bunker":
@@ -706,12 +742,20 @@ func people(p: String) -> void:
 				pl.unlock("room6")
 				pl.person("Brad", 46.6, 22.6, 90, "stand")
 		"home":
+			if G.hero == "Zib":
+				pl.person("Glorna", 66.4, 12.6, 0)
 			pl.person("Vleem", 37.0, 27.0, 120)
 			pl.person("Vleem 2", 44.0, 31.0, 300)
 			pl.person("Vleem 3", 31.0, 32.6, 0)
 			pl.person("Little Vleem", 42.0, 25.6, 30, "cheer")
-			if at_least("moms"):
+			if at_least("moms") and G.hero == "Norb":
 				pl.person("Glorna", 66.4, 10.6, 0)
+		"con":
+			if G.hero == "Norb":
+				pl.person("Blad", 41.0, 21.4, 0)
+				pl.person("Professor Gloob", 14.0, 5.8, 0)
+				pl.person("Costume seller", 9.2, 21.5, 60)
+				pl.person("Human Fan", 20.0, 22.0, 200, "cheer")
 		"mall":
 			pl.person("Reginald", 11.0, 7.8, 0)
 			pl.person("Tammy", 35.0, 6.5, 0)
@@ -733,7 +777,7 @@ func people(p: String) -> void:
 				pl.person("Little Vleem", 25.0, 13.0, 200, "cheer")
 				pl.unlock("staffin")
 		"zib":
-			if at_least("meet_zib"):
+			if at_least("meet_zib") and G.hero == "Norb":
 				pl.person("Zib", 6.2, 4.0, 40)
 	if now.has("cast"):
 		now.cast.call()
@@ -767,6 +811,10 @@ const CHATS := {
 	"Dot": [["Pump four's haunted. Pump four doesn't exist."], ["Someone bought all the corn nuggets and paid in buttons."], ["A cow came in. Tried to use the phone."], ["Barb bought eight pounds of beef and a \"get well soon\" balloon that says \"GET WELL SOON, PLANET\"."], [""], ["We're out of everything. People panicked and bought blue."], ["Vleem fella came in. Paid in buttons. EXACT change."]],
 	"Brad": [["What's up, Debunkers! Oh. It's you."], ["Zzz... it was a weather balloon... zzz"], ["I debunked cows once. Whole species."], ["I don't believe in Thursdays."], [""], ["It's a hologram. It's a hologram. It's a hologram. Hold me."], ["New channel. \"Brad Believes\". Nine subscribers. They're all so NICE."]],
 	"Gus": [["Howdy."], ["Howdy."], ["They're good folks, up there. Bad with cows, but they try.", "Last time they gave me a robe."], ["Fluffy robe. Three sleeves."], [""], ["Told you. Five stars."], ["Forty six cows, and one that writes."]],
+	"Blad": [["Debunked."], [""], [""], [""], [""], [""], ["You're a guy in a suit. ...Whose suit IS it? It's very good.", "I've got a new show. \"Blad Was Wrong\". It's mostly me, sighing."]],
+	"Professor Gloob": [["Any questions?"], [""], [""], [""], [""], [""], ["A real one! May I see the knee? ...Oh. Oh, it's just a CORNER.", "I wrote nine books about you. I'd like to apologize for the first eight."]],
+	"Costume seller": [["Skin And Things. How can I help?"], [""], [""], [""], [""], [""], ["We've sold out of you, sir. You're this year's look.", "Would sir like a second nose? On the house."]],
+	"Human Fan": [["IS IT TRUE? IS IT TRUE ABOUT THE SANDWICHES?"], [""], [""], [""], [""], [""], ["Say \"working hard, or hardly working\". SAY it. Oh, I'm going to FAINT.", "Would you sign my elbow?"]],
 	"Lonesome Lou": [["Shh. I'm on.", "Ninety seconds, son. Make it count.", "Is it still 1983 out there?"], [""], [""], ["Shh. I'm on.", "Ninety seconds, son. Make it count.", "Is it still 1983 out there?", "If you hear me stop, call somebody."], [""], ["There's a ship on my weather report. I just said \"overcast\".", "I had a request in from orbit. They want a POLKA."], ["Heard your show, son. You've got a face for it.", "I got fan mail from the MOON. Fella called Kevin. Lovely handwriting."]],
 	"The Guru": [["Ask, and you will be billed."], [""], [""], ["What's the sound of one tender dipping?", "The journey of a thousand miles starts with checking you've got your keys.", "I came up here to find myself. I'd left myself in the car.", "A wise man knows nothing. I know TWO things. So I'm working on it."], [""], ["The sky is full of ships. The mind is full of... no, it's mostly ships."], ["I used to be in accounts payable. I came up for lunch in 2009. It was SO quiet.", "He who climbs the mountain must also catch the last bus. It's gone. It's been gone since 2009.", "Everything is connected. I looked it up. It's mostly by the Number 9."]],
 	"June": [["He's a lovely man. Don't tell him I said.", "Tell him I'm still on the line."]],
@@ -2026,6 +2074,7 @@ func _six() -> Array:
 				g.place.person("Glorna", 66.4, 12.6, 0),
 		"run": func() -> void:
 			g.ui.fade(0.0, 1.0)
+			G.flags["after_in"] = true
 			await g.talk([["Zib", "So this is Earth. It's so... beige. I LOVE it."], ["Norb", "Lane 13's open all week now. And The Files aren't finished. There's one door in this town that's NEVER been open."], ["Zib", "And string. We've got so much string left."]])
 			g.ui.toast("The aliens are explained. The town isn't.", "Town, the farm and Vleem are all open. The last files are waiting.", UI.AMBER)
 			if G.follow == "" and not G.did("party"):

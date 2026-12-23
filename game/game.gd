@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs the game: moves Norb, finds what he can use, keeps the guards honest, and gives the story its verbs.
 
-const VERSION := "0.4.0"
+const VERSION := "0.5.0"
 static var me: Game
 
 var stage: Stage
@@ -39,6 +39,8 @@ var _glow_on: Node3D
 
 
 static func norb_look() -> Dictionary:
+	if G.hero == "Zib":
+		return Zibs.hero_look()
 	var l := Cast.NORB.duplicate()
 	l.hat = G.looks.get("hat", "fedora")
 	if l.hat == "fedora" and G.looks.get("pick", "") != "":
@@ -256,7 +258,7 @@ func go(which: String, spot: Variant, turn := 45.0, quick := false) -> void:
 	var at: Vector3 = place.spots[spot] if spot is String else spot
 	hold = false
 	ui.banner("", Color.WHITE)
-	norb = Person.make("Norb", norb_look())
+	norb = Person.make(G.hero, norb_look())
 	place.add_child(norb)
 	norb.position = place.nearest_free(at)
 	norb.turn(deg_to_rad(turn), true)
@@ -272,7 +274,7 @@ func go(which: String, spot: Variant, turn := 45.0, quick := false) -> void:
 	place.enter(norb.position)
 	stage.focus = norb.position + Vector3(0, 0.8, 0)
 	stage.watch = null
-	stage.want_zoom = {"pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "ship": 12.0, "audit": 14.0}.get(which, 11.0)
+	stage.want_zoom = {"pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "ship": 12.0, "audit": 14.0}.get(which, 11.0)
 	stage.zoom = stage.want_zoom
 	stage.light(hour)
 	Sound.music(place.tune if which != "pudding" or hour < 19.5 and hour > 6 else "night")
@@ -319,7 +321,7 @@ func wait(s: float) -> void:
 func say(who: String, text: String, alias := "") -> void:
 	ui.say(who, text, alias)
 	speech = Sound.voice(who, text)
-	var p: Person = norb if who == "Norb" else (place.folk.get(who) if place else null)
+	var p: Person = norb if who == G.hero else (place.folk.get(who) if place else null)
 	if p:
 		p.talking = 9.0
 	if speech == "":
@@ -413,9 +415,9 @@ func bark(text: String, who: Node3D = null) -> void:
 	if p is Person:
 		p.talking = 0.6 + text.length() * 0.05
 		if p == norb:
-			Sound.voice("Norb", text)
+			Sound.voice(G.hero, text)
 			if robot:
-				_robot.check_voice("Norb", text)
+				_robot.check_voice(G.hero, text)
 
 
 func give(id: String, quiet := false) -> void:
@@ -730,7 +732,8 @@ func _lecture(dt: float) -> void:
 	norb.speed = 0.0
 	norb.talking = 0.2
 	if speaking == 0.0:
-		bark(ACTUALLYS[randi() % ACTUALLYS.size()])
+		var said: Array = ACTUALLYS if G.hero == "Norb" else Zibs.ACTUALLYS
+		bark(said[randi() % said.size()])
 		if best == null:
 			G.flags["alone"] = true
 	speaking += dt
@@ -802,7 +805,7 @@ func _process(dt: float) -> void:
 	ui.target_case = story.target(c) if c != "" and c != story.goal_id() else null
 	ui.case_line(Cases.find(G.follow).get("title", "Who Runs Pudding Falls?") if story.case_id() != "" else "", Cases.next(G.follow).get("hint", ""))
 	var hh := int(hour) % 24
-	ui.clock.text = "%d:%02d %s" % [(hh + 11) % 12 + 1, int(fmod(hour, 1.0) * 60), "AM" if hh < 12 else "PM"] if place.sky and place.key != "home" or place.key == "basement" else {"home": "HALF PAST GOO", "moon": "STILL THURSDAY", "mall": "ALWAYS NOON", "hill": "LATE"}.get(place.key, "??:??")
+	ui.clock.text = "%d:%02d %s" % [(hh + 11) % 12 + 1, int(fmod(hour, 1.0) * 60), "AM" if hh < 12 else "PM"] if place.sky and place.key not in ["home", "hill"] or place.key == "basement" else {"home": "HALF PAST GOO", "moon": "STILL THURSDAY", "mall": "ALWAYS NOON", "hill": "LATE", "zib": "HALF PAST GOO", "con": "HUMAN O'CLOCK"}.get(place.key, "??:??")
 	if busy == 0 and ui.over.get_child_count() == 0:
 		var bits := PackedStringArray()
 		bits.append("%s run" % Controls.key("run"))
@@ -988,11 +991,13 @@ func _unhandled_input(e: InputEvent) -> void:
 		norb.sneaking = not norb.sneaking
 	elif e.is_action_pressed("g_pause"):
 		pause()
+	elif G.hero != "Norb" and (e.is_action_pressed("g_board") or e.is_action_pressed("g_photo") or e.is_action_pressed("g_bag")):
+		bark(Zibs.FILES)
 	elif e.is_action_pressed("g_bag"):
 		play(Mini.Bag.new())
 	elif e.is_action_pressed("g_board"):
 		papers("board" if story.now.id == "board" or not G.did("files") else "files")
-	elif e.is_action_pressed("g_torch") and G.has("torch"):
+	elif e.is_action_pressed("g_torch") and G.has("torch") and G.hero == "Norb":
 		G.flags["torch_on"] = not G.did("torch_on")
 		Sound.play("tick")
 	elif e.is_action_pressed("g_photo") and G.has("camera"):
