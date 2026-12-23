@@ -213,7 +213,7 @@ def lines():
         if who in CAST and re.search('[A-Za-z]', line):
             found[key(who, line)] = (who, line)
 
-    story = read('story.gd') + '\n' + read('wednesday.gd') + '\n' + read('moon.gd') + '\n' + read('mayor.gd') + '\n' + read('school.gd') + '\n' + read('nightsky.gd') + '\n' + read('noel.gd') + '\n' + read('flock.gd').split('class Press')[0] + '\n' + read('plant.gd').split('class Boat')[0] + '\n' + read('lint.gd').split('class Creep')[0] + '\n' + read('noir.gd').replace('[ME, ', '["Norb, narrating", ').replace('say(ME, ', 'say("Norb, narrating", ').split('class Lamp')[0] + '\n' + read('sim.gd').split('class Wiggle')[0] + '\n' + read('hair.gd').split('class Scan')[0]
+    story = read('story.gd') + '\n' + read('wednesday.gd') + '\n' + read('moon.gd') + '\n' + read('mayor.gd') + '\n' + read('school.gd') + '\n' + read('nightsky.gd') + '\n' + read('noel.gd') + '\n' + read('flock.gd').split('class Press')[0] + '\n' + read('plant.gd').split('class Boat')[0] + '\n' + read('lint.gd').split('class Creep')[0] + '\n' + read('noir.gd').replace('[ME, ', '["Norb, narrating", ').replace('say(ME, ', 'say("Norb, narrating", ').split('class Lamp')[0] + '\n' + read('sim.gd').split('class Wiggle')[0] + '\n' + read('hair.gd').split('class Scan')[0] + '\n' + read('decaf.gd')
     for src in (story, read('game.gd'), read('cases.gd'), read('chores.gd'), read('onair.gd'), read('life.gd')):
         for row in src.split('\n'):
             m = re.search(r'\bsay\(' + STR + r', (.*)', row)

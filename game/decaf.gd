@@ -1,0 +1,784 @@
+class_name Decaf
+extends RefCounted
+## SPOILERS. The Decaf Incident: the whole town's been up all night, and somebody bought the wrong beans.
+## The story runs from the case of that name (cases.gd). The Long Morning, on the title screen, is the same thing with no end but breakfast.
+## Steps work as in story.gd.
+
+const PATH := "user://decaf.save"
+const POTS := [[13.6, 35.4], [33.6, 35.3], [48.6, 35.4], [68.4, 36.0], [81.6, 35.9], [96.4, 37.0], [110.2, 35.9], [17.2, 64.0], [35.6, 62.0], [70.0, 63.9], [86.4, 63.0], [104.6, 62.0], [56.6, 50.0]]
+const HARD := [["Light sleeper", "You were up at seven anyway.", 0.7, 10], ["One sugar", "How it comes.", 1.0, 8], ["Black", "No milk. No mercy. No milk.", 1.45, 6]]
+
+var s: Story
+var night: Night
+var g: Game:
+	get: return s.g
+
+
+func _init(story: Story) -> void:
+	s = story
+
+
+func say(who: String, words: String) -> void:
+	await s.say(who, words)
+
+
+## Lines, noises ([null, "bonk"]) and things that happen ([func]).
+func talk(lines: Array) -> void:
+	g.lock()
+	for l: Array in lines:
+		if l[0] is Callable: await l[0].call()
+		elif l[0] == null: Sound.play(l[1])
+		else: await say(l[0], l[1])
+	g.hush()
+	g.loose()
+
+
+func _put(who: String, x: float, z: float, turn: float, pose := "stand") -> Person:
+	return g.place.person(who, x, z, turn, pose)
+
+
+## Everything that every step out there has in common.
+func _step(q: Dictionary) -> Dictionary:
+	q.merge({"aside": true, "no_cases": true, "place": "pudding",
+		"tick": func(dt: float) -> void: if night: night.tick(dt),
+		"horde": func(id: String) -> void: if night: night.shove(id),
+		"hints": func() -> String: return "%s coffee     %s shove     %s run     %s sneak     %s light" % [Controls.key("lecture"), Controls.key("use"), Controls.key("run"), Controls.key("sneak"), Controls.key("torch")] if night and night.cap > 0 else "%s shove     %s run     %s sneak" % [Controls.key("use"), Controls.key("run"), Controls.key("sneak")],
+		"slow": func() -> float: return night.drag() if night else 1.0})
+	return q
+
+
+func _fresh(cups: int) -> void:
+	if night: night.stop()
+	night = Night.new(g)
+	night.cups = cups
+	night.cap = 8 if cups > 0 else 0
+	night.fell = _nodded
+
+
+func _nodded() -> void:
+	g.lock()
+	g.norb.pose = "lie"
+	Sound.play("sleep")
+	await g.wait(0.8)
+	await g.ui.fade(1.0, 0.6)
+	if not g.robot: await g.ui.title("YOU NODDED OFF", ["It Was Quite Nice, Actually.", "Somebody Leaned On You, And You Leaned Back.", "You Dreamed About Toast."].pick_random(), 1.8)
+	var at: Variant = g.place.spots.get(s.now.get("back", s.now.get("spot", "porch")))
+	g.norb.position = g.place.nearest_free(at)
+	g.norb.pose = "stand"
+	night.awake = 1.0
+	night.cups = night.cap
+	night.scatter(g.norb.position)
+	if s.now.has("again"): s.now.again.call()
+	g.loose()
+	await g.ui.fade(0.0, 0.6)
+
+
+func _near(spot: String, flag: String, far := 2.6) -> void:
+	if g.busy == 0 and not G.did(flag) and g.norb.position.distance_to(g.place.spots[spot]) < far: s.done(flag)
+
+
+# ================================================================ half past five
+
+func steps() -> Array:
+	return [
+	_step({"id": "dc_wake", "spot": "hall", "turn": 90.0, "hour": 5.3, "title": ["MAPLE STREET, 5:18 AM.", "The Decaf Incident"], "goal": "See if Mom's all right", "sub": "She's in the kitchen. She's making a NOISE.", "at": "@Mom", "need": ["dc_seen"],
+		"cast": func() -> void:
+			_put("Mom", 17.4, 29.8, 200, "shamble")
+			_props(),
+		"run": func() -> void:
+			_fresh(0)
+			Sound.music("decaf")
+			g.ui.fade(0.0, 0.8)
+			await g.wait(0.9)
+			await talk([["Norb", "It's five in the MORNING. Nobody's up at five in the morning. That's when I go to BED."], [null, "groan"], ["Norb", "...Mother?"]]),
+		"on": {"@Mom": func() -> void:
+				var m: Person = g.place.folk["Mom"]
+				await talk([["Norb", "Mother? Why are you walking like that?"], [func() -> void: m.face_to(g.norb.position); Sound.play("groan"); await g.wait(1.0)], ["Mom", "Cof... feeeee..."], ["Norb", "..."], ["Norb", "It's happened. It's finally HAPPENED."], ["Norb", "I've planned for this. I've got a KIT. It's under the TV. Behind the Christmas things. Behind the OTHER Christmas things."]])
+				s.done("dc_seen")}}),
+
+	_step({"id": "dc_kit", "back": "kitchen", "goal": "Get the kit", "sub": "By the TV, in the living room. IN CASE OF END.", "at": "dc_kit", "need": ["dc_kitted"],
+		"cast": func() -> void:
+			_put("Mom", 17.4, 29.8, 200, "shamble")
+			_props(),
+		"run": func() -> void: _fresh(0),
+		"on": {"dc_kit": func() -> void:
+			await talk([["Norb", "\"IN CASE OF END.\" One water cannon. One flask. One hat, spare. One tin of coffee, best before 1999."], ["Norb", "They're groaning for coffee. So we GIVE them coffee. In the face. From a DISTANCE."], [null, "item"], [func() -> void:
+				g.place.remove("dc_kit")
+				_fresh(8)
+				g.norb.pose = "hold"
+				await g.wait(0.8)
+				g.norb.pose = "stand"]])
+			s.done("dc_kitted")}}),
+
+	_step({"id": "dc_mom", "back": "living", "goal": "Wake Mom up", "sub": "", "at": "@Mom", "need": ["dc_momup"],
+		"cast": func() -> void: _props(),
+		"run": func() -> void:
+			if night == null or night.cap == 0: _fresh(8)
+			g.ui.goal("Wake Mom up", "%s: coffee. Point it at her. Say SORRY." % Controls.key("lecture"))
+			s.now["sub"] = "%s: coffee. Point it at her. Say SORRY." % Controls.key("lecture")
+			night.add(_put("Mom", 17.4, 30.4, 270, "shamble"), 1, "Oh! ...Is it Thursday?")
+			night.on_wake = func(p: Person) -> void:
+				if p.who == "Mom": _mom_up()}),
+
+	_step({"id": "dc_out", "back": "porch", "goal": "Get to the Greasy Comet", "sub": "Bottom of town, on Gravy Boulevard. That's where the coffee COMES from. Fill up at the hot pots.", "at": "diner", "need": ["dc_there"],
+		"cast": func() -> void: _props(),
+		"run": func() -> void:
+			_fresh(8)
+			_pots(13)
+			_crowd()
+			Sound.music("decaf")
+			await talk([["Norb", "Oh, boy. It's ALL of them. It's the whole TOWN."], ["Norb", "They can't see so well. They can hear RUNNING. And if enough of them lean on me, I'll go too. It's very WARM."]]),
+		"tick": func(dt: float) -> void:
+			if night: night.tick(dt)
+			_near("diner", "dc_there", 3.0),
+		"on": _pot_uses()}),
+
+	_step({"id": "dc_beans", "spot": "diner", "turn": 200.0, "goal": "Wake Wanda", "sub": "She's face down on the counter. There's a tender stuck to her.", "at": "@Wanda", "need": ["dc_brew"],
+		"cast": func() -> void:
+			_props()
+			_put("Wanda", 12.4, 56.8, 0, "bored"),
+		"run": func() -> void:
+			if night: night.stop()
+			night = null
+			g.ui.fade(0.0, 0.5),
+		"on": {"@Wanda": _wanda,
+			"dc_sacks": func() -> void: await talk([["Norb", "\"SLEEPY JOE'S. HALF PRICE.\" There's little writing. There's ALWAYS little writing. \"DECAFFEINATED.\""], ["Norb", "...Who DOES that?"]])}}),
+
+	_step({"id": "dc_siege", "back": "diner", "hour": 6.3, "goal": "Hold the door", "sub": "", "at": "dinerdoor", "need": ["dc_held"], "verbs": {"dinerdoor": "Nail it back up"},
+		"cast": func() -> void:
+			_props()
+			_put("Wanda", 12.4, 56.8, 0),
+		"again": func() -> void: _siege(),
+		"run": func() -> void:
+			_siege()
+			Sound.music("decaf"),
+		"on": {"dinerdoor": func() -> void: night.nail(),
+			"dc_pot_in": func() -> void: night.fill("dc_pot_in", true)}}),
+
+	_step({"id": "dc_rain", "spot": "square2", "turn": 200.0, "hour": 6.8, "goal": "Hook the urn up to the hydrant", "sub": "Forty gallons. One town. One HOSE.", "at": "dc_urn", "need": ["dc_poured"],
+		"cast": func() -> void:
+			_props()
+			_put("Wanda", 82.8, 64.0, 90)
+			for i in ASLEEP.size(): _put(ASLEEP[i][0], 78.0 + (i % 4) * 2.6, 67.0 + (i / 4) * 1.7, 180.0 + i * 13.0, "shamble"),
+		"run": func() -> void:
+			if night: night.stop()
+			night = null
+			g.ui.fade(0.0, 0.5)
+			await talk([["Wanda", "It's brewed! It's forty gallons! Where do you WANT it, hon?"], ["Norb", "EVERYWHERE, Wanda. I want it everywhere."]]),
+		"on": {"dc_urn": _rain},
+		"after": func() -> void:
+			g.lock()
+			await g.ui.fade(1.0, 1.0)
+			if not g.robot:
+				await g.ui.title("THIS IS HOW YOU MISSED BREAKFAST", "It Was Eggs.", 2.8)
+			for id: String in ["dc_urn", "dc_kit", "dc_sacks", "dc_pot_in"]: g.place.remove(id)
+			for i in 13: g.place.remove("dc_pot%d" % i)
+			g.loose()
+			s.come_back()})]
+
+
+const ASLEEP := [["Sheriff Buckley", "Swamp... GAS! What? Who? What time's it?"], ["Mrs. Hendershot", "I wasn't asleep. I was listening with my eyes shut."], ["Brad", "Bro. BRO. I was having the SAME DREAM as everybody."], ["Gus", "...Is it cows?"], ["Ms. Quill", "Shhh. Oh. Sorry. Reflex."], ["Dot", "Who's minding the STORE? ...Me? ME?"], ["Kiran", "Did I miss Thursday?"], ["Carl", "Fore! ...Where am I?"]]
+
+
+## What's put out for the morning, if it isn't out already.
+func _props() -> void:
+	var p := g.place
+	var id: String = s.now.id
+	p.spots["square2"] = Vector3(82.4, 0, 65.6)
+	if id in ["dc_wake", "dc_kit"] and not p.things.has("dc_kit"):
+		p.put("dc_kit", 13.7, 33.3, 0, {}, Places.u("dc_kit", "A crate", "\"IN CASE OF END.\" It's not the end YET. I'm not allowed to open it till it's the end.", {"reach": 1.7}))
+	if id in ["dc_beans", "dc_siege"] and not p.things.has("dc_sacks"):
+		p.put("dc_sacks", 16.4, 57.2, 0, {}, Places.u("dc_sacks", "Sacks of beans", "Decaf. Forty pounds of it. It smells of NOTHING."))
+	if id == "dc_siege" and not p.things.has("dc_pot_in"):
+		p.put("dc_pot", 20.0, 58.4, 0, {}, Places.u("dc_pot_in", "The good pot", "", {"reach": 1.5}))
+	if id == "dc_rain" and not p.things.has("dc_urn"):
+		p.put("dc_urn", 85.8, 65.6, 0, {}, Places.u("dc_urn", "The big urn", "", {"reach": 1.9}))
+	p._mark_paths()
+
+
+func _pots(n: int) -> void:
+	for i in n:
+		if not g.place.things.has("dc_pot%d" % i):
+			g.place.put("dc_pot", POTS[i][0], POTS[i][1], 0, {}, Places.u("dc_pot%d" % i, "Hot coffee", "", {"reach": 1.5}))
+	g.place._mark_paths()
+
+
+func _pot_uses() -> Dictionary:
+	var d := {}
+	for i in 13: d["dc_pot%d" % i] = func() -> void: night.fill("dc_pot%d" % i)
+	return d
+
+
+func _crowd() -> void:
+	var spots := [[24, 38], [34, 40], [41, 37], [52, 39], [55, 44], [57, 52], [50, 41], [22, 41], [30, 43], [54, 60], [50, 66], [44, 65], [38, 67], [30, 65], [26, 68], [22, 65], [16, 67], [60, 66], [64, 40], [12, 66]]
+	for i in spots.size():
+		var at := g.place.nearest_free(Vector3(spots[i][0], 0, spots[i][1]))
+		if i < ASLEEP.size(): night.add(_put(ASLEEP[i][0], at.x, at.z, randf() * 360.0, "shamble"), 2 if ASLEEP[i][0] == "Gus" else 1, ASLEEP[i][1])
+		else: night.spawn(at)
+
+
+func _mom_up() -> void:
+	await g.wait(0.7)
+	var m: Person = g.place.folk["Mom"]
+	g.face(m, g.norb)
+	await talk([["Mom", "NORBERT! Why am I WET? What TIME is it?"], ["Norb", "You were one of THEM, Mother. You've been asleep on your feet."], ["Mom", "I've been up all night, hon. We ALL have."], ["Norb", "Who's ALL? Doing WHAT?"], ["Mom", "..."], ["Mom", "Bingo."], ["Norb", "Bingo's been cancelled for SIX YEARS."], ["Mom", "I had three cups of Wanda's this morning, and it didn't touch the sides. Go and see if she's all right. And wear a JACKET."], ["Norb", "I'm WEARING a jacket."]])
+	s.done("dc_momup")
+
+
+func _wanda() -> void:
+	await talk([["Norb", "Wanda. WANDA. I'm sorry about this."], [null, "splash"], [func() -> void:
+		g.place.folk["Wanda"].pose = "stand"
+		await g.wait(0.6)], ["Wanda", "...Two eggs, over ea... Norb? I've poured four hundred cups since midnight. They just keep COMING."], ["Norb", "Where'd you get the beans?"], ["Wanda", "They were half PRICE, hon."],
+		["Norb", "Wanda. Read me the BAG."], ["Wanda", "\"Sleepy Joe's. De...\""], ["Wanda", "\"...caffeinated.\""], ["Wanda", "Oh, no."], ["Norb", "You've given an entire town a hot drink and a bedtime STORY."], ["Norb", "I've got a tin. It's from 1999. It's more of a BRICK. How big's your urn?"], ["Wanda", "Forty gallons. It'll take a minute and a half."], [null, "groan"], ["Norb", "...They can SMELL it."]])
+	s.done("dc_brew")
+
+
+func _siege() -> void:
+	_fresh(8)
+	night.door = "dinerdoor"
+	night.boards = 8
+	night.left = 8.0 if g.robot else 90.0
+	night.lock_door(true)
+	night.rate = 2.6
+	night.most = 16
+	night.around = [Vector3(4.0, 0, 67.0), Vector3(26.0, 0, 67.0), Vector3(15.0, 0, 70.0), Vector3(32.0, 0, 66.0)]
+	night.know = true
+	night.hud.what = "THE URN"
+	night.held = func() -> void:
+		night.lock_door(false)
+		await talk([[null, "ding"], ["Wanda", "It's DONE! Norb! Out the back!"], ["Norb", "Is there a BACK?"], ["Wanda", "There's a hatch! For the pies!"]])
+		await g.ui.fade(1.0, 0.5)
+		s.done("dc_held")
+
+
+func _rain() -> void:
+	g.lock()
+	await say("Norb", "Hose on the urn. Urn on the hydrant. This is the hydrant that does the whole TOWN.")
+	await say("Norb", "Good MORNING, Pudding Falls.")
+	g.norb.pose = "hold"
+	Sound.play("clunk")
+	await g.wait(0.5)
+	var f := Spray.new()
+	g.place.add_child(f)
+	f.position = Vector3(84.6, 0.6, 64.4)
+	Sound.play("splash")
+	Sound.play("whoosh")
+	g.stage.shake = 0.8
+	g.cam(Vector3(82.6, 0, 66.6), 14.0)
+	await g.wait(1.4)
+	for q: Array in ASLEEP:
+		g.place.folk[q[0]].pose = "cheer"
+		Sound.play("pop", -8.0, randf_range(0.8, 1.3))
+		await g.wait(0.15)
+	g.set_hour(8.0)
+	await say("Brad", "It's raining COFFEE!")
+	await say("Mrs. Hendershot", "It's got SUGAR in it!")
+	for q: Array in ASLEEP: g.place.folk[q[0]].pose = "stand"
+	g.cam_back()
+	var b: Person = g.place.folk["Sheriff Buckley"]
+	await g.walk(b, Vector3(83.6, 0, 66.4), 2.2)
+	g.face(b, g.norb)
+	await say("Sheriff Buckley", "Plunkett. Did you hook a coffee urn to the municipal water supply?")
+	await say("Norb", "Sheriff, you walked into a mailbox, and you APOLOGIZED to it.")
+	await say("Sheriff Buckley", "...")
+	await say("Sheriff Buckley", "Is there any left?")
+	await say("Norb", "What were you all DOING? Up all night? The whole town?")
+	await say("Sheriff Buckley", "...")
+	await say("Ms. Quill", "Book club.")
+	await say("Dot", "Bowling.")
+	await say("Sheriff Buckley", "Swamp gas.")
+	await say("Norb", "ONE of those isn't true.")
+	g.hush()
+	f.queue_free()
+	g.loose()
+	s.done("dc_poured")
+
+
+class Spray extends CPUParticles3D:
+	func _init() -> void:
+		amount = 500
+		lifetime = 2.6
+		local_coords = false
+		direction = Vector3(-0.25, 1, 0.25)
+		spread = 32.0
+		gravity = Vector3(0, -7.0, 0)
+		initial_velocity_min = 6.0
+		initial_velocity_max = 10.5
+		scale_amount_min = 0.6
+		scale_amount_max = 1.6
+		var q := SphereMesh.new()
+		q.radius = 0.07
+		q.height = 0.14
+		q.radial_segments = 6
+		q.rings = 3
+		var m := StandardMaterial3D.new()
+		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		m.albedo_color = Color("7a4a24")
+		q.material = m
+		mesh = q
+
+
+# ================================================================ The Long Morning
+
+## Its own steps, from the title screen. `G.looks.hard` is which of the three.
+func long_steps() -> Array:
+	return [_step({"id": "lm_play", "spot": "porch", "turn": 0.0, "hour": 4.0, "ch": 1, "goal": "Stay awake until breakfast", "sub": "It's at nine. Fill up at the hot pots. Wake as many as you can.", "need": ["lm_never"],
+		"cast": func() -> void: _pots(13),
+		"run": func() -> void: _long(),
+		"on": _pot_uses()})]
+
+
+func _long() -> void:
+	var h: Array = HARD[clampi(int(G.looks.get("hard", "1")), 0, 2)]
+	G.flags["files"] = false
+	_fresh(h[3])
+	night.cap = h[3]
+	night.cups = h[3]
+	night.rate = 7.0 / float(h[2])
+	night.long = float(h[2])
+	night.most = 8
+	night.know = true
+	night.dry = true
+	night.hud.what = "BREAKFAST"
+	night.fell = _over.bind(false)
+	night.held = _over.bind(true)
+	for c: Array in [[60, 40], [40, 42], [96, 40], [30, 66], [70, 67]]: night.around.append(Vector3(c[0], 0, c[1]))
+	Sound.music("decaf")
+	g.ui.fade(0.0, 0.8)
+	if not g.robot: await g.ui.title("THESE ARE THE FINAL HOURS OF SLEEP", "This Is How You Missed Breakfast.", 2.4)
+
+
+func _over(won: bool) -> void:
+	g.lock()
+	var n := night
+	g.norb.pose = "cheer" if won else "lie"
+	Sound.play("win" if won else "sleep")
+	await g.wait(1.2)
+	await g.ui.fade(1.0, 0.7)
+	var score := n.woken * 10 + int(n.gone / 6.0) + (250 if won else 0)
+	var best: int = Settings.decaf
+	if score > best:
+		Settings.decaf = score
+		Settings.save()
+	var clock := "%d:%02d AM" % [int(g.hour), int(fmod(g.hour, 1.0) * 60)]
+	var rank: String = ["Pillow", "Snoozer", "Early bird", "Barista", "Percolator", "The Night Manager", "The Bean Himself"][clampi(score / 200, 0, 6)]
+	night.stop()
+	night = null
+	g.ui.over.add_child(Mini.Menu.new({"head": "YOU MADE BREAKFAST" if won else "YOU NODDED OFF AT " + clock, "sub": "%d woken up.  %d points%s.  Rank: %s" % [n.woken, score, ", your best yet" if score > best else ". Best: %d" % best, rank], "shade": 0.9,
+		"rows": [["Again", func() -> void: _again()], ["Back to the title", func() -> void:
+			for c in g.ui.over.get_children(): c.queue_free()
+			g.busy = 0
+			s.tell("")
+			g.title()]]}))
+
+
+func _again() -> void:
+	for c in g.ui.over.get_children(): c.queue_free()
+	g.busy = 0
+	G.wipe()
+	G.looks["hard"] = str(Settings.decaf_hard)
+	g.begin()
+
+
+# ================================================================ the sleepers
+
+class Night extends RefCounted:
+	const WOKE := ["Is it NINE?", "I was having a lovely dream about a filing cabinet.", "Who's driving? WHO'S DRIVING?", "Five more minutes. ...No? Okay.", "Is this DECAF? ...Oh, thank goodness.", "I left the oven on in 1986.", "It's a school day! ...I'm fifty.", "Did somebody say pancakes?", "I'm UP. I'm up, I'm up, I'm up.", "Ow. HOT. Thank you."]
+	const MOAN := ["Cof... feeee...", "Fiiive... more... minutes...", "Snooooze...", "Miiilk... no sugar...", "Mondaaay...", "Laaatte..."]
+	var g: Game
+	var list: Array[Dictionary] = []
+	var awake := 1.0
+	var cups := 0
+	var cap := 0
+	var woken := 0
+	var gone := 0.0 # how long it's been
+	var cool := 0.0
+	var fell: Callable
+	var held: Callable
+	var on_wake: Callable
+	var over := false
+	var hud: Hud
+	# more of them
+	var rate := 0.0
+	var most := 0
+	var next := 2.0
+	var around: Array = []
+	var know := false # they know where he is, wherever that is
+	var long := 0.0 # The Long Morning, and how hard
+	var dry := false # a pot's empty for a bit once it's been used
+	var empty := {}
+	# a door
+	var door := ""
+	var boards := 0
+	var left := 0.0
+	var made := 0
+	var pushed := -9.0
+
+	func _init(game: Game) -> void:
+		g = game
+		hud = Hud.new()
+		hud.n = self
+		g.ui.add_child(hud)
+		g.ui.move_child(hud, 0)
+
+	func stop() -> void:
+		over = true
+		for q in list:
+			if is_instance_valid(q.p) and g.place and g.place.folk.get(q.p.who) == q.p: g.place.drop(q.p.who)
+		list.clear()
+		if is_instance_valid(hud): hud.queue_free()
+		if g.torch and door != "": lock_door(false)
+
+	func lock_door(on: bool) -> void:
+		for dd in g.place.doors:
+			if dd.id == door: dd.lock = "nailed" if on else ""
+		g.place._mark_paths()
+
+	func add(p: Person, deep := 1, line := "") -> void:
+		list.append({"p": p, "state": "roam", "deep": deep, "line": line, "path": PackedVector3Array(), "think": randf(), "sure": 0.0, "moan": randf_range(1.0, 8.0), "t": 0.0, "v": randf_range(0.85, 1.35)})
+
+	## Nobody in particular.
+	func spawn(at: Vector3) -> void:
+		made += 1
+		var skins := ["e8c0a4", "d8a07c", "a87250", "7a5038", "e4b49a", "c88a64"]
+		var look := {"skin": skins.pick_random(), "hair": ["2a2220", "6a4a2c", "c8a04a", "a8542a", "b8b0a8", "8a7a6a"].pick_random(), "hair_style": ["short", "bun", "curlers", "long", "spike", "ring", "curlers", "afro"].pick_random(), "belly": randf_range(0.0, 0.9), "tall": randf_range(0.88, 1.08)}
+		var c: String = ["8ab0d0", "d8a0b8", "a8c89a", "e8d8a0", "b8a0d0", "d88a7a", "e8e4d8"].pick_random()
+		if randf() < 0.35: look.merge({"dress": c, "pat": [4, 16, 8].pick_random(), "shoes": "e8a0b8"})
+		else: look.merge({"top": c, "pat": [8, 16, 15].pick_random(), "legs": c, "shoes": "a87a5a"})
+		if randf() < 0.3: look["hat"] = "nightcap"
+		if randf() < 0.2: look["beard"] = ["full", "tache"].pick_random()
+		var p := Person.make("Sleeper %d" % made, look)
+		p.position = at
+		p.pose = "shamble"
+		g.place.add_child(p)
+		g.place.folk[p.who] = p
+		g.place.things["@" + p.who] = {"node": p, "at": at, "name": "Sleeper", "reach": 1.1, "look": "", "person": p}
+		add(p, 2 if long > 0.0 and gone > 120.0 and randf() < 0.16 * long else 1)
+		if long > 0.0 and gone > 75.0 and randf() < 0.1 + gone * 0.0005 * long: # they do it every morning. They don't have to be there for it
+			list[-1].v = 2.35
+			list[-1].jog = true
+			list[-1].line = "Nine miles! ...What? WHERE?"
+
+	func scatter(at: Vector3) -> void:
+		for q in list:
+			if q.p.position.distance_to(at) < 14.0:
+				var a := randf() * TAU
+				q.p.position = g.place.nearest_free(at + Vector3(cos(a), 0, sin(a)) * randf_range(15, 20))
+			q.state = "roam"
+			q.sure = 0.0
+
+	func leaning() -> int:
+		return list.filter(func(q: Dictionary) -> bool: return q.state == "lean").size()
+
+	func drag() -> float:
+		return 1.0 / (1.0 + leaning() * 0.55)
+
+	func tick(dt: float) -> void:
+		if over: return
+		gone += dt
+		cool -= dt
+		for k: String in empty.keys():
+			empty[k] -= dt
+			if empty[k] <= 0.0: empty.erase(k)
+		var me := g.norb.position
+		var loud := 9.0 if g.norb.speed > 3.2 else 4.5 if g.norb.speed > 0.5 and not g.norb.sneaking else 1.6
+		var lit := 11.0 if G.did("torch_on") else 7.5
+		if g.robot: loud = 30.0
+		if long > 0.0: _long(dt)
+		if left > 0.0:
+			left -= dt
+			if left <= 0.0:
+				over = true
+				held.call()
+				return
+		if rate > 0.0:
+			next -= dt
+			if next <= 0.0 and list.size() < most:
+				next = rate * randf_range(0.7, 1.3)
+				_arrive(me)
+		var n := 0
+		for q: Dictionary in list.duplicate():
+			if not is_instance_valid(q.p):
+				list.erase(q)
+				continue
+			_one(q, dt, me, loud, lit)
+			if q.state == "lean": n += 1
+		awake -= dt * (0.0025 + n * 0.08 * (0.6 if Settings.easy else 1.0))
+		if Input.is_action_pressed("g_lecture") and cool <= 0.0: squirt()
+		if g.robot:
+			awake = 1.0
+			cups = cap
+			if cool <= 0.0: squirt()
+		if awake <= 0.0:
+			awake = 0.0
+			if long > 0.0: over = true
+			fell.call()
+		hud.queue_redraw()
+
+	func _arrive(me: Vector3) -> void:
+		for i in 12:
+			var at: Vector3
+			if around.is_empty() or long > 0.0 and i < 9:
+				var a := randf() * TAU
+				at = me + Vector3(cos(a), 0, sin(a)) * randf_range(12, 19)
+			else: at = around.pick_random() + Vector3(randf_range(-2, 2), 0, randf_range(-2, 2))
+			if at.x < 1 or at.z < 1 or at.x > g.place.w - 1 or at.z > g.place.d - 1: continue
+			at = g.place.nearest_free(at)
+			if g.place.room_of(at) >= 0 or at.distance_to(me) < 10.0 or g.place.path(at, me).size() < 3: continue
+			spawn(at)
+			return
+
+	func _long(dt: float) -> void:
+		g.hour = 4.0 + gone / 84.0 # seven minutes to breakfast
+		g._light_to = g.hour
+		rate = maxf(0.8, 5.0 / long - gone * 0.011)
+		most = int(minf(38.0, 8.0 + gone * 0.085 * long))
+		if g.hour >= 9.0:
+			over = true
+			held.call()
+
+	func _see(q: Dictionary, me: Vector3, loud: float, lit: float) -> bool:
+		var p: Person = q.p
+		var d := me - p.position
+		if d.length() < loud: return true
+		return d.length() < lit and p.facing().dot(d.normalized()) > 0.35 and g.place.clear(p.position, me)
+
+	func _one(q: Dictionary, dt: float, me: Vector3, loud: float, lit: float) -> void:
+		var p: Person = q.p
+		var far := (me - p.position).length()
+		q.t += dt
+		q.moan -= dt
+		if q.moan <= 0.0 and q.state in ["roam", "hunt", "bang"]:
+			q.moan = randf_range(5.0, 13.0)
+			if far < 13.0:
+				Sound.play("groan", -8.0 - far * 1.1, randf_range(0.75, 1.3))
+				if randf() < 0.5 and p.visible: g.bark(MOAN.pick_random(), p)
+		match q.state:
+			"down": # shoved
+				p.speed = 0.0
+				if q.t > 3.4:
+					p.pose = "shamble"
+					q.state = "roam"
+			"lean":
+				p.pose = "shamble"
+				p.speed = g.norb.speed
+				var side := g.norb.position + Vector3(cos(q.side), 0, sin(q.side)) * 0.62
+				p.position = p.position.lerp(side, 1.0 - exp(-dt * 12.0))
+				p.face_to(me)
+			"up": # awake, and off home
+				if q.t > 1.6:
+					p.speed = 2.6
+					if q.path.is_empty(): q.path = g.place.path(p.position, p.position + Vector3(randf_range(-20, 20), 0, randf_range(-20, 20)).limit_length(18.0))
+					_along(q, 2.6, dt)
+				if q.t > 6.0 or q.t > 2.6 and not p.visible:
+					list.erase(q)
+					if p.who.begins_with("Sleeper"): g.place.drop(p.who)
+			"bang":
+				p.speed = 0.0
+				if boards <= 0 or left <= 0.0: q.state = "hunt"
+				elif q.t > 1.5:
+					q.t = randf() * 0.4
+					boards -= 1
+					g.stage.shake = maxf(g.stage.shake, 0.12)
+					Sound.play("bonk", -7.0, randf_range(0.7, 1.0))
+					if boards <= 0:
+						Sound.play("slam")
+						lock_door(false)
+						g.bark("They're IN! Use the COFFEE!")
+			_:
+				q.think -= dt
+				if know and long == 0.0 or _see(q, me, loud, lit): q.sure = 4.0
+				q.sure = maxf(0.0, q.sure - dt)
+				var hunting: bool = q.sure > 0.0
+				q.state = "hunt" if hunting else "roam"
+				if q.think <= 0.0:
+					q.think = randf_range(0.45, 0.9) if hunting else randf_range(3.0, 7.0)
+					var to := me if hunting else me + Vector3(randf_range(-9, 9), 0, randf_range(-9, 9)) if know else p.position + Vector3(randf_range(-6, 6), 0, randf_range(-6, 6))
+					q.path = g.place.path(p.position, to)
+				if boards > 0 and door != "":
+					var dd: Vector3 = g.place.things[door].at
+					if p.position.distance_to(dd) < 1.5 and g.place.room_of(p.position) < 0:
+						q.state = "bang"
+						q.t = 0.0
+						p.face_to(dd)
+						return
+				_along(q, q.v * (1.25 if hunting else 0.65) * (1.0 + (long - 0.7) * 0.3 + minf(gone, 420.0) * 0.0011 * long if long > 0.0 and not q.has("jog") else 1.0), dt)
+				if far < 0.85 and g.place.clear(p.position, me):
+					q.state = "lean"
+					q.side = atan2(p.position.z - me.z, p.position.x - me.x)
+					Sound.play("thump", -6.0)
+					if leaning() == 1 and randf() < 0.5: g.bark(["Get OFF. You're so WARM.", "No! No LEANING!", "He's DROOLING. On the COAT."].pick_random())
+
+	func _along(q: Dictionary, v: float, dt: float) -> void:
+		var p: Person = q.p
+		while not q.path.is_empty() and (q.path[0] - p.position).length() < 0.3: q.path.remove_at(0)
+		var step := Vector3.ZERO
+		if not q.path.is_empty(): step = ((q.path[0] - p.position) * Vector3(1, 0, 1)).normalized() * v * dt
+		for o in list: # nobody likes to be stood in
+			if o != q and o.state != "lean" and is_instance_valid(o.p):
+				var d: Vector3 = p.position - o.p.position
+				if d.length() < 0.6 and d.length() > 0.01: step += d.normalized() * dt * 0.8
+		var was := p.position
+		if step.length() > 0.0001: p.position = g.place.slide(p.position, step)
+		p.speed = (p.position - was).length() / maxf(dt, 0.001)
+		if step.length() > 0.0001 and v > 0.0: p.turn(atan2(step.x, step.z))
+
+	## Whoever's nearest, in front of him.
+	func aim() -> Dictionary:
+		var best := {}
+		var far := 5.4
+		for q in list:
+			if q.state == "up": continue
+			var d: Vector3 = q.p.position - g.norb.position
+			var l := d.length() - (2.0 if q.state == "lean" else 0.0)
+			if l < far and (l < 1.4 or g.robot or g.norb.facing().dot(d.normalized()) > 0.3) and g.place.clear(g.norb.position, q.p.position):
+				far = l
+				best = q
+		return best
+
+	func squirt() -> void:
+		if cap == 0 or over: return
+		if cups <= 0:
+			if Input.is_action_just_pressed("g_lecture"):
+				g.bark(["Empty. EMPTY! I need a pot!", "It just WHEEZED.", "That's the last drop. Good to the... no. It's GONE."].pick_random())
+				Sound.play("fizz", -10.0)
+			return
+		var q := aim()
+		if q.is_empty() and g.robot: return
+		cool = 0.6
+		cups -= 1
+		Sound.play("splash", -8.0, randf_range(1.1, 1.4))
+		var a := g.norb.position + Vector3(0, 1.1, 0)
+		var b: Vector3 = q.p.position + Vector3(0, 1.35, 0) if not q.is_empty() else a + g.norb.facing() * 5.0
+		if not q.is_empty(): g.norb.face_to(q.p.position)
+		for i in 9: # what it looks like
+			var m := MeshInstance3D.new()
+			m.mesh = _drop()
+			m.position = a
+			g.place.add_child(m)
+			var mid := a.lerp(b, 0.5) + Vector3(randf_range(-0.1, 0.1), 0.5, randf_range(-0.1, 0.1))
+			var tw := m.create_tween()
+			tw.tween_interval(i * 0.022)
+			tw.tween_property(m, "position", mid, 0.1)
+			tw.tween_property(m, "position", b + Vector3(randf_range(-0.2, 0.2), randf_range(-0.3, 0.2), randf_range(-0.2, 0.2)), 0.1)
+			tw.tween_property(m, "position:y", 0.05, 0.22).set_ease(Tween.EASE_IN)
+			tw.tween_callback(m.queue_free)
+		if q.is_empty(): return
+		q.deep -= 1
+		if q.deep > 0:
+			g.bark("Mmm... cream...", q.p)
+			q.state = "down"
+			q.t = 1.8
+			return
+		_wake.call_deferred(q)
+
+	static var drop_: SphereMesh
+
+	static func _drop() -> SphereMesh:
+		if drop_ == null:
+			drop_ = SphereMesh.new()
+			drop_.radius = 0.075
+			drop_.height = 0.15
+			drop_.radial_segments = 6
+			drop_.rings = 3
+			var m := StandardMaterial3D.new()
+			m.albedo_color = Color("6a3c1a")
+			m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+			drop_.material = m
+		return drop_
+
+	func _wake(q: Dictionary) -> void:
+		if over or not is_instance_valid(q.p): return
+		q.state = "up"
+		q.t = 0.0
+		q.path = PackedVector3Array()
+		q.p.pose = "stand"
+		q.p.speed = 0.0
+		woken += 1
+		Sound.play("pop", -6.0, randf_range(0.9, 1.3))
+		g.bark(q.line if q.line != "" else WOKE.pick_random(), q.p)
+		g.place.things["@" + q.p.who]["reach"] = 0.0
+		if on_wake.is_valid(): on_wake.call(q.p)
+
+	## Hands on the shoulders. It's not violent. It's more of a redirection.
+	func shove(id: String) -> void:
+		if g.robot == false and gone - pushed < 0.9: return
+		pushed = gone
+		var hit := false
+		for q in list:
+			if q.state in ["up", "down"]: continue
+			if "@" + q.p.who == id or q.state == "lean" or q.p.position.distance_to(g.norb.position) < 1.1:
+				var d: Vector3 = (q.p.position - g.norb.position).normalized()
+				q.state = "down"
+				q.t = 0.0
+				q.p.pose = "ground"
+				q.p.position = g.place.slide(q.p.position, d * 0.7)
+				hit = true
+		if hit:
+			Sound.play("thud", -4.0)
+			g.stage.shake = maxf(g.stage.shake, 0.15)
+			awake = maxf(0.02, awake - 0.03)
+
+	func fill(id: String, always := false) -> void:
+		if empty.has(id):
+			g.bark("Still brewing. %d seconds. I'm not a BARISTA." % ceili(empty[id]))
+			return
+		cups = cap
+		awake = minf(1.0, awake + 0.35)
+		if dry or not always and long > 0.0: empty[id] = 40.0 + 20.0 * long
+		Sound.play("item", -4.0)
+		Sound.play("fizz", -8.0)
+		g.bark(["Full. And one for ME.", "Black. Like my COAT.", "That's hot. That's HOT. That's perfect."].pick_random())
+
+	func nail() -> void:
+		if boards >= 8:
+			g.bark("It's more board than DOOR.")
+			return
+		for q in list:
+			if q.p.position.distance_to(g.place.things[door].at) < 1.0 and boards <= 0:
+				g.bark("There's somebody IN it. I can't shut it on SOMEBODY.")
+				return
+		boards = mini(8, maxi(boards, 0) + 2)
+		lock_door(true)
+		Sound.play("bonk", -2.0, 1.3)
+		g.norb.pose = "hold"
+		g.lock()
+		await g.wait(0.55)
+		g.norb.pose = "stand"
+		g.loose()
+
+
+class Hud extends Control:
+	var n: Night
+	var what := ""
+
+	func _init() -> void:
+		set_anchors_preset(Control.PRESET_FULL_RECT)
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	func _draw() -> void:
+		if n == null or n.over or n.g.busy > 0 and n.g.ui.black.color.a > 0.5: return
+		var c := Vector2(size.x - 250, 58)
+		draw_rect(Rect2(c + Vector2(-14, -10), Vector2(244, 92 if n.cap > 0 else 44)), Color(0.05, 0.06, 0.07, 0.78))
+		# how awake he is: an eye
+		var a := n.awake
+		draw_circle(c + Vector2(12, 11), 12, Color.WHITE)
+		draw_circle(c + Vector2(12, 11), 5, Color("3a6a4a"))
+		draw_rect(Rect2(c + Vector2(-1, -2), Vector2(26, 26 * (1.0 - a) * 0.85)), Color("ecc4aa"))
+		draw_rect(Rect2(c + Vector2(36, 3), Vector2(180, 15)), Color("2a2e34"))
+		draw_rect(Rect2(c + Vector2(36, 3), Vector2(180 * a, 15)), Color("8affc8") if a > 0.5 else Color("ffc85a") if a > 0.25 else Color("ff6a5a"))
+		draw_string(Kit.bold, c + Vector2(42, 16), "AWAKE", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(0, 0, 0, 0.7))
+		if n.cap > 0:
+			for i in n.cap: # cups
+				var x := c + Vector2(4 + i * 21, 38)
+				var on := i < n.cups
+				draw_rect(Rect2(x, Vector2(13, 15)), Color("f0ece0") if on else Color("3a3e44"))
+				if on: draw_rect(Rect2(x + Vector2(2, 2), Vector2(9, 4)), Color("6a3c1a"))
+				draw_arc(x + Vector2(14, 7), 4, -PI / 2, PI / 2, 8, Color("f0ece0") if on else Color("3a3e44"), 2)
+			draw_string(Kit.bold, c + Vector2(0, 76), "%d woken up" % n.woken, HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Color("d8dcd4"))
+		if n.door != "":
+			draw_rect(Rect2(size.x / 2 - 200, 56, 400, 22), Color(0.05, 0.06, 0.07, 0.8))
+			draw_rect(Rect2(size.x / 2 - 196, 60, 392 * (1.0 - n.left / 90.0), 14), Color("c8843a"))
+			draw_string(Kit.bold, Vector2(size.x / 2 - 190, 73), "%s  %d" % [what, ceili(n.left)], HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color.WHITE)
+			for i in 8: draw_rect(Rect2(size.x / 2 - 100 + i * 25, 86, 21, 9), Color("c89a5a") if i < n.boards else Color("3a3228"))
+			draw_string(Kit.bold, Vector2(size.x / 2 - 160, 97), "DOOR", HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color.WHITE)

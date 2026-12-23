@@ -455,6 +455,10 @@ func _hat(m: Kit.Mesher, hat: String, y: float) -> void:
 		"toque": # there's room in there for somebody else
 			m.cyl(Vector3(0, y - 0.03, 0), 0.165, 0.165, 0.12, Color("f8f4ea"), 0, 0, 16).cyl(Vector3(0, y + 0.08, 0), 0.165, 0.2, 0.34, Color("f8f4ea"), 15, 0, 14)
 			for i in 7: m.ball(Vector3(cos(i * TAU / 7) * 0.13, y + 0.42, sin(i * TAU / 7) * 0.13), Vector3(0.11, 0.09, 0.11), Color("f8f4ea"), 15)
+		"beanfedora":
+			_brim(m, y, Color("5a3218"), Color("e8dcc4"))
+			for i in 8: m.ball(Vector3(cos(i * TAU / 8) * 0.156, y + 0.04, sin(i * TAU / 8) * 0.156), Vector3(0.022, 0.016, 0.018), Color("2a1408"))
+			for i in 3: m.ball(Vector3(sin(i * 2.2) * 0.02, y + 0.22 + i * 0.05, 0), Vector3(0.024 + i * 0.006, 0.026, 0.024), Color("f0f0f0"), 0, 0.3)
 		"pilot", "wingfedora":
 			if hat == "wingfedora": _brim(m, y, Color("24405e"), Color("e8b83a"))
 			else: m.cyl(Vector3(0, y - 0.02, 0), 0.16, 0.165, 0.09, Color("1c2a40"), 0, 0, 16).cyl(Vector3(0, y + 0.07, -0.01), 0.17, 0.215, 0.07, Color("f4f4f4"), 0, 0, 18).ball(Vector3(0, y + 0.14, -0.01), Vector3(0.21, 0.03, 0.21), Color("f4f4f4")).soft(Vector3(0, y - 0.02, 0.17), Vector3(0.24, 0.02, 0.13), 0.01, Color("14181e")).cyl(Vector3(0, y - 0.015, 0), 0.168, 0.168, 0.025, Color("e8b83a"), 0, 0, 16)
@@ -767,6 +771,11 @@ func _process(dt: float) -> void:
 		l0.x -= 0.6; l1.x -= 0.6; s0.x += 1.0; s1.x += 1.0
 		a0.x -= 0.6; a1.x -= 0.6; f0.x = -1.4; f1.x = -1.4
 	match pose:
+		"shamble": # up, but not awake
+			var sh := sin(_t * 2.1 + tall * 40.0)
+			tor = Vector3(0.24, sh * 0.12, sh * 0.13); head = Vector3(0.42, sh * 0.1, 0.38 + sh * 0.08)
+			a0 = Vector3(-1.05 + sh * 0.12, 0, -0.1); a1 = Vector3(-0.85 - sh * 0.12, 0, 0.12); f0 = Vector3(-0.35, 0, 0); f1 = Vector3(-0.5, 0, 0)
+			l0 *= 0.6; l1 *= 0.6; s1 = Vector3.ZERO
 		"tee": # nobody told the arms
 			hip.y = _hip_y; tor = Vector3.ZERO; head = Vector3.ZERO
 			a0 = Vector3(0, 0, -PI / 2); a1 = Vector3(0, 0, PI / 2); f0 = Vector3.ZERO; f1 = Vector3.ZERO

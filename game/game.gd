@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs the game: moves Norb, finds what he can use, keeps the guards honest, and gives the story its verbs.
 
-const VERSION := "0.23.0"
+const VERSION := "0.24.0"
 const ZOOM := {"airport": 13.0, "sim": 12.5, "noir": 10.5, "lint": 12.0, "plant": 12.5, "basement": 10.0, "noelbase": 10.0, "pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "fair": 14.0, "lanes89": 13.0, "dream": 11.5, "school": 12.5, "noel": 12.5, "noelroof": 13.0, "under": 12.0, "ship": 12.0, "audit": 14.0}
 static var me: Game
 
@@ -160,6 +160,7 @@ func title() -> void:
 		rows.append(["Continue", _continue])
 	rows.append(["New game", _new])
 	rows.append(["The Claus File: a Christmas special", _claus])
+	rows.append(["The Long Morning: stay awake till breakfast", _decaf])
 	rows.append(["Settings", func() -> void: settings()])
 	rows.append(["Quit", func() -> void: leave()])
 	_title = TitlePage.new({"rows": rows, "left": true, "shade": 0.0})
@@ -201,6 +202,22 @@ func _claus() -> void:
 		story.tell("")
 		_shut()
 	ui.over.add_child(Mini.Menu.new({"head": "THE CLAUS FILE", "sub": "He was in the middle of something.", "back": shut, "rows": [["Carry on", func() -> void: _shut(); G.restore(); _from_title()], ["From the start", func() -> void: _shut(); _begin_claus()], ["Not now", shut]]}))
+
+
+## The Decaf Incident, without the story: how long can he stay up?
+func _decaf() -> void:
+	var rows := []
+	for i in 3:
+		rows.append(["%s.  %s" % [Decaf.HARD[i][0], Decaf.HARD[i][1]], func() -> void:
+			_shut()
+			Settings.decaf_hard = i
+			Settings.save()
+			story.tell("decaf")
+			G.wipe()
+			G.looks["hard"] = str(i)
+			_from_title()])
+	rows.append(["Not now", _shut])
+	ui.over.add_child(Mini.Menu.new({"head": "THE LONG MORNING", "sub": "The whole town's asleep on its feet. Breakfast's at nine. Best so far: %d" % Settings.decaf, "back": _shut, "rows": rows, "at": 1}))
 
 
 func _begin_claus() -> void:
@@ -776,6 +793,7 @@ const ACTUALLYS := ["Well, ACTUALLY, it's a trilby.", "A common misconception. L
 
 
 func _lecture(dt: float) -> void:
+	if story.now.has("horde"): return # it squirts, on mornings like that
 	var on := Input.is_action_pressed("g_lecture") and busy == 0 and locker == ""
 	if G.hero == "Goose":
 		if on and Input.is_action_just_pressed("g_lecture"): Flock.honk(self)
@@ -893,7 +911,7 @@ func _process(dt: float) -> void:
 		if him and G.has("torch"): bits.append("%s light" % Controls.key("torch"))
 		if him: bits.append("%s pockets" % Controls.key("bag"))
 		if place.key in Atlas.NOTES and him: bits.append("%s map" % Controls.key("map"))
-		ui.hints.text = "     ".join(bits)
+		ui.hints.text = "     ".join(bits) if not story.now.has("hints") else story.now.hints.call()
 	else:
 		ui.hints.text = ""
 
@@ -907,6 +925,7 @@ func _move(dt: float) -> void:
 		return
 	var run := Input.is_action_pressed("g_run") and not norb.sneaking
 	var pace := Traits.pace(run and G.fizz > 0.05, norb.sneaking)
+	if story.now.has("slow"): pace *= float(story.now.slow.call())
 	if robot:
 		pace = 7.0
 	var step := Vector3.ZERO
