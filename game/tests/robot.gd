@@ -43,6 +43,10 @@ func _ready() -> void:
 			cases = true
 		if a == "--tips": # the red phone
 			_tips.call_deferred()
+		if a == "--dreams": # every dream
+			_dreams.call_deferred()
+		if a.begins_with("--dream="):
+			_dreams.call_deferred(a.get_slice("=", 1))
 		if a == "--loot": # every drawer there is
 			loot = true
 			cases = true
@@ -173,6 +177,34 @@ func _life() -> void:
 
 
 ## Every tip there is, one after the other: answers, looks in both places, writes it up.
+func _dreams(only_one := "") -> void:
+	set_process(false)
+	G.chapter = 7
+	for d: Dictionary in Dreams.LIST:
+		if only_one not in ["", d.id]:
+			continue
+		check_voice("Norb", d.wake)
+		await g.go("basement", "room")
+		await Dreams.sleep(g.story, d.id)
+		await seen("dream " + d.id)
+		while Dreams.on != "":
+			var at := Dreams.at()
+			if at == "" or not g.place.things.has(at):
+				fail("nothing there in the dream %s: %s" % [d.id, at])
+				return
+			var t: Dictionary = g.place.things[at]
+			g.norb.position = g.place.nearest_free(t.get("spot", g.place.folk[at.substr(1)].position if at.begins_with("@") else t.at) + Vector3(0, 0, 1.0))
+			await Dreams.use(g.story, at)
+		if G.place != "basement":
+			fail("he never woke up")
+			return
+	if only_one == "" and "nightcap" not in G.owned:
+		fail("no nightcap")
+		return
+	print("ROBOT DONE")
+	Game.leave()
+
+
 func _tips() -> void:
 	set_process(false)
 	G.chapter = 7

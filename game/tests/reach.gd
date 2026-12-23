@@ -5,13 +5,16 @@ func _init(): go.call_deferred()
 func go():
 	await process_frame
 	var P=load("res://places.gd")
-	for n in ["ship","basement","pudding","farm","home","zib","audit","east","bunker","moon","mall","hill","con","lake","fair","office","lanes89","under"]:
+	for n in ["ship","basement","pudding","farm","home","zib","audit","east","bunker","moon","mall","hill","con","lake","fair","office","lanes89","dream","under"]:
 		var p=P.make(n); root.add_child(p)
 		for dd in p.doors: dd.lock=""
 		p._mark_paths()
 		var start = p.spots.values()[0]
 		# reachability
-		var seen={}; var q=[p.cell(p.nearest_free(start))]; seen[q[0]]=1
+		var seen={}; var q=[p.cell(p.nearest_free(start))]
+		if n == "dream": # islands: he's put down on each
+			for s in p.spots: q.append(p.cell(p.nearest_free(p.spots[s])))
+		for c in q: seen[c]=1
 		while q.size():
 			var c=q.pop_back()
 			for d in [Vector2i(1,0),Vector2i(-1,0),Vector2i(0,1),Vector2i(0,-1)]:

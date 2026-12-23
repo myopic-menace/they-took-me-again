@@ -291,6 +291,9 @@ func _hat(m: Kit.Mesher, hat: String, y: float) -> void:
 			_brim(m, y, Color("4a7ad0"), Color("ffd05a"))
 			m.cyl(Vector3(0, y + 0.13, 0), 0.115, 0.01, 0.26, Color("e05a8a"), 0, 0.05, 14).ball(Vector3(0, y + 0.4, 0), Vector3(0.045, 0.045, 0.045), Color("ffe8a0"), 0, 0.2)
 			for i in 7: m.ball(Vector3(cos(i * 2.4) * (0.1 - i * 0.008), y + 0.17 + i * 0.024, sin(i * 2.4) * (0.1 - i * 0.008)), Vector3(0.017, 0.017, 0.017), Color("ffe08a"), 0, 0.2, 4, 6)
+		"nightcap":
+			m.cyl(Vector3(0, y - 0.03, 0), 0.165, 0.165, 0.05, Color("f0ece0"), 15, 0, 14).cyl(Vector3(0, y + 0.01, 0), 0.155, 0.1, 0.13, Color("5a78b0"), 16, 0, 12)
+			m.bar(Vector3(0, y + 0.12, 0), Vector3(0.16, y + 0.2, -0.03), 0.085, Color("5a78b0"), 16, 0, 8, 0.05).bar(Vector3(0.16, y + 0.2, -0.03), Vector3(0.26, y + 0.04, -0.03), 0.05, Color("5a78b0"), 16, 0, 8, 0.02).ball(Vector3(0.27, y, -0.03), Vector3(0.045, 0.045, 0.045), Color("f0ece0"))
 		"boater":
 			m.cyl(Vector3(0, y, 0), 0.25, 0.25, 0.025, Color("ecdcae"), 0, 0, 20).cyl(Vector3(0, y + 0.02, 0), 0.155, 0.155, 0.12, Color("ecdcae"), 0, 0, 18).cyl(Vector3(0, y + 0.03, 0), 0.16, 0.16, 0.05, Color("c83a32"), 0, 0, 18).cyl(Vector3(0, y + 0.045, 0), 0.162, 0.162, 0.018, Color("f4f0ea"), 0, 0, 18)
 			m.ball(Vector3(0.1, y + 0.07, 0.13), Vector3(0.045, 0.045, 0.015), Color("3a6ac8"), 0, 0.2)

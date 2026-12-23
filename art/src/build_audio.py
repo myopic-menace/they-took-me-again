@@ -574,6 +574,25 @@ def seq(*parts):
     return o
 
 
+def dream():
+    # a music box that can't quite remember it, over a very slow bed
+    t = Tune(64, 66)
+    ch = ['F3+A3+C4+E4', 'E3+G#3+B3+D#4', 'D3+F3+A3+C4', 'C#3+F3+G#3+B3'] * 2 + ['A#2+D3+F3+A3', 'A2+C#3+E3+G#3', 'G2+A#2+D3+F3', 'C3+E3+A#3+D4'] * 2
+    for i, c in enumerate(ch):
+        t.line(ep, f'{c}:4', 0.07, i * 4, -0.2 if i % 2 else 0.2)
+        t.add(bass(hz(midi(c.split('+')[0]) - 12), 3.2 * t.beat), i * 4, 0.2)
+    t.line(mar, 'C6:1 A5:.5 E5:.5 G5:2 -:1 B5:.5 G#5:.5 D#5:2 A5:1 F5:.5 C5:.5 E5:2 -:1.5 G#5:.5 F5:1 -:1 '
+                'C6:1 A5:.5 E5:.5 G5:1 A5:1 B5:1.5 D#6:.5 B5:2 A5:1 C6:.5 A5:.5 F5:2 E5:1 -:3 '
+                'D6:1 A5:.5 F5:.5 A5:2 C#6:1 G#5:.5 E5:.5 G#5:2 A#5:1 F5:.5 D5:.5 F5:2 E5:1 G5:1 A#5:1 D6:1 '
+                'D6:1.5 A5:.5 F5:2 C#6:1.5 G#5:.5 E5:2 A#5:1 A5:1 G5:1 F5:1 E5:4', 0.11, 0, 0.3)
+    t.add(theremin([('E4', 8), ('D#4', 8), ('F4', 8), ('E4', 8), ('D4', 8), ('C#4', 8), ('D4', 8), ('C4', 8)], t.beat, 64 * t.beat), 0, 0.05)
+    # somebody's snoring, a long way off
+    for k in range(1, 64, 8):
+        x = tt(2.2)
+        t.add(low(noise(len(x)), 260) * np.sin(np.pi * x / 2.2) ** 2 * (1 + .5 * np.sin(2 * np.pi * 24 * x)), k, 0.35, -0.5)
+    t.save('dream', 0.6, 0.12)
+
+
 def sounds():
     s = {}
     t = tt(0.05)
@@ -671,7 +690,7 @@ def sounds():
         put('sounds', k, x)
 
 
-ALL = [title, town, night, basement, farm, ship, homeworld, tense, audit, moon, mall, hill, lake, under, sounds]
+ALL = [title, town, night, basement, farm, ship, homeworld, tense, audit, moon, mall, hill, lake, under, dream, sounds]
 if __name__ == '__main__':
     want = sys.argv[1:]
     for f in ALL:
