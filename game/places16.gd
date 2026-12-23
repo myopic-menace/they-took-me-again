@@ -1,0 +1,108 @@
+class_name Places16
+## Pudding Falls Airport: four gates, a tower, a runway, and a full parking lot (hair.gd).
+
+
+static func u(id: String, name_: String, look := "", more := {}) -> Dictionary:
+	return Places.u(id, name_, look, more)
+
+
+static func airport(p: Place) -> void:
+	p.size_up("airport", 90, 46, Color("5a7a3a"), 6)
+	p.tune = "airport"
+	p.ground(4, 26, 58, 4, Color("a8a49a"), 13)
+	p.ground(0, 30, 58, 14, Color("4c4c54"), 7)
+	p.house("terminal", 12, 4, 46, 22, {"c": "c8d4d8", "p": 9, "rc": "5a666e", "roof": "flat"})
+	p.room("terminal", "Check-in", 12, 14, 16, 12, Color("c8c4ba"), 5, Color("a8c4cc"), 0)
+	p.room("terminal", "Security", 28, 14, 8, 12, Color("8a929a"), 14, Color("b8bcc0"), 0)
+	p.room("terminal", "Departures", 36, 14, 22, 12, Color("5a6a8a"), 4, Color("e0c8cc"), 8)
+	p.room("terminal", "Baggage claim", 12, 4, 24, 10, Color("8a8478"), 13, Color("c4ccc0"), 0)
+	p.room("terminal", "Gate 1", 36, 4, 11, 10, Color("d8d4cc"), 5, Color("e8b4c0"), 0)
+	p.room("terminal", "Gate 2", 47, 4, 11, 10, Color("6a625a"), 1, Color("a89a8a"), 0)
+	p.door(24, 26, 0, {"id": "ap_d1", "name": "Arrivals and departures", "c": "3a5a7a"})
+	p.door(28, 20, 1, {"id": "ap_d2", "name": "To all gates", "lock": "\"TICKETED HEADS ONLY.\" ...HEADS?", "c": "3a5a7a"})
+	p.door(36, 20, 1, {"id": "ap_d3", "name": "Departures", "lock": "I've got to go through the arch. They want to see my POCKETS.", "c": "3a5a7a"})
+	p.door(33, 14, 0, {"id": "ap_d7", "name": "Baggage claim", "c": "3a5a7a"})
+	p.door(41, 14, 0, {"id": "ap_d4", "name": "Gate 1", "c": "8a4a5a"})
+	p.door(49, 14, 0, {"id": "ap_d5", "name": "Staff only", "lock": "\"GATE 2. STAFF ONLY.\" I need PROOF first. Then I'll need a run-up.", "c": "5a4a3a"})
+	p.door(58, 20, 1, {"id": "ap_d6", "name": "Gate 3. Runway", "lock": "\"RUNWAY. EVENINGS ONLY.\" That's when the planes SLEEP.", "c": "8a4a5a"})
+	for q: Array in [[13, 8], [30, 5], [38, 6], [47, 9]]: p.window(q[0], 26, 0, q[1])
+	# outside
+	p.put("hp_sign", 38.0, 26.2, 0, {}, u("ap_sign", "The sign", "", {"free": true, "reach": 3.4}))
+	var h := Kit.prop("hp_h", {})
+	h.name = "H"
+	h.position = Vector3(-6.45, 3.55, 0.12)
+	h.hide()
+	p.things["ap_sign"]["node"].add_child(h)
+	p.put("hp_tower", 6.6, 20.0, 0, {}, u("ap_tower", "The control tower", "It's got a big round bit at the top, open at the BOTTOM. That's no use. You'd only see the FLOOR."))
+	p.put("hp_sock", 60.4, 28.6, 0, {}, u("ap_sock", "The windsock", "It's not a sock. It's a WIG. It's pointing east. That's the wind for you. It's got SPLIT ENDS."))
+	p.put("hp_cart", 20.6, 27.6, 20, {}, u("ap_cart", "A luggage cart", "Six suitcases. One's got a tag. \"DENVER, PLEASE.\" It's got MOSS on it."))
+	p.put("bench", 32.4, 27.0, 0)
+	p.put("bin", 28.6, 27.0)
+	p.put("busstop", 44.0, 29.0, 0)
+	p.put("newsbox", 47.4, 27.4, 0, {}, u("ap_news", "The Pudding Falls Gazette", "\"AIRPORT VOTED BEST IN COUNTY. NINTH YEAR. 'I FEEL LIKE A NEW PERSON,' SAY NINE PEOPLE.\""))
+	for i in 8: p.put("car", 8.0 + i * 6.0, 37.6 + (i % 3) * 0.3, 0 if i % 2 else 180, {"c": ["8a3a3a", "3a5a8a", "d8d4c8", "4a4a50", "6a8a5a", "c8a040", "7a5a8a", "a8b0b8"][i]})
+	p.put("hp_lot", 14.0, 31.4, 0, {}, u("ap_lot", "A sign", "\"SHORT STAY: 40 MINUTES. LONG STAY: HIGHLIGHTS.\" They light you UP?"))
+	for q: Array in [[4.0, 30.6], [24.0, 30.8], [52.0, 30.8]]: p.put("lamppost", q[0], q[1], 0)
+	for q: Array in [[4.0, 12.0], [9.0, 4.0], [82.0, 30.0], [84.0, 12.0], [76.0, 38.0], [64.0, 40.0]]: p.put("tree", q[0], q[1], q[0] * 31.0)
+	for i in 6: p.put("bush", 62.6 + i * 1.7, 31.6 + sin(i * 2.0) * 0.3, i * 50.0)
+	p.put("hp_bush", 64.4, 30.2, 0, {}, u("ap_bush", "Something in the hedge", "", {"reach": 1.9}))
+	# check-in
+	p.put("hp_desk", 18.0, 17.4, 0, {"w": 5.0}, u("ap_desk", "Check-in", "There's a bell, a big book, and a bowl of mints. The mints say \"FRESH FROM THE COCKPIT\"."))
+	p.put("hp_poster", 14.6, 14.1, 0, {"t": "GO SHORTER", "u": "see more neck", "c": "3a7ac8"}, u("ap_p1", "A poster", "\"GO SHORTER. SEE MORE NECK.\" Is that the flight or the LEGROOM?", {"free": true}))
+	p.put("hp_poster", 22.6, 14.1, 0, {"t": "TWO INCHES", "u": "is all it takes", "c": "c85a7a"}, u("ap_p2", "A poster", "\"TWO INCHES IS ALL IT TAKES.\" That's not even off the GROUND.", {"free": true}))
+	p.put("hp_board", 26.0, 14.12, 0, {"s": 1}, {"free": true})
+	p.put("waitbench", 13.0, 22.0, 90)
+	p.put("plant", 13.0, 15.0)
+	p.put("plant", 27.0, 25.0)
+	p.put("suitcase", 14.6, 23.6, 30)
+	p.put("suitcase", 15.4, 24.2, 80)
+	p.put("ropeline", 18.0, 20.2, 0)
+	# security
+	p.put("hp_arch", 32.2, 20.4, 90, {}, {"free": true})
+	p.put("hp_belt", 32.0, 16.4, 90, {}, u("ap_belt", "The belt", "\"PLACE ALL METAL, KEYS AND PINS HERE.\" There's a LOT of pins. They're all bent the same WAY."))
+	p.put("hp_poster", 30.0, 14.1, 0, {"t": "NO", "u": "gum. seriously", "c": "a83a3a"}, u("ap_p3", "A poster", "\"NO GUM. SERIOUSLY.\" There's a photo. I wish there wasn't.", {"free": true}))
+	p.put("bin", 34.8, 24.8)
+	# baggage claim
+	p.put("hp_carousel", 21.6, 8.4, 0, {}, u("ap_bags", "The carousel", "One suitcase. It's been round so many times it's got a favorite BIT."))
+	p.put("hp_poster", 15.0, 4.1, 0, {"t": "LOST IT?", "u": "it grows back", "c": "8a5ac8"}, u("ap_p4", "A poster", "\"LOST IT? IT GROWS BACK.\" My LUGGAGE?", {"free": true}))
+	p.put("hp_cart", 31.0, 6.0, 90)
+	p.put("washer", 28.6, 4.7, 0, {}, u("ap_towels", "Washing machines", "It's full of towels. Hundreds of towels. What are they WIPING?"))
+	p.put("washer", 29.8, 4.7, 0)
+	p.put("waitbench", 13.0, 10.0, 90)
+	p.put("plant", 34.8, 5.0)
+	p.put("tube", 22, 9, 0, {"lc": "f4fff4", "e": 1.1, "r": 12.0}, {"free": true})
+	# departures
+	p.put("hp_board", 46.6, 14.12, 0, {}, u("ap_board", "The departures board", "", {"free": true, "reach": 2.2}))
+	for q: Array in [[39.4, 19.6], [44.6, 19.6]]: p.put("waitbench", q[0], q[1], 0)
+	p.put("waitbench", 42.0, 23.8, 180)
+	p.put("suitcase", 41.6, 20.9, 0)
+	p.put("hp_dryers", 54.4, 15.4, 0, {}, u("ap_engines", "Engines", "", {"reach": 2.6}))
+	p.put("hp_hair", 50.0, 24.4, 0, {}, u("ap_sweep", "Something swept into a corner", "", {"reach": 1.7}))
+	p.put("broomrack", 48.4, 25.4, 180)
+	p.put("hp_duty", 37.0, 23.6, 90, {}, u("ap_duty", "Duty free", "\"DUTY FREE.\" Forty bottles. \"VOLUME.\" \"BODY.\" \"LIFT.\" ...That's FUEL. They're bottling the FUEL."))
+	p.put("coffee", 49.6, 20.6, 0, {}, u("ap_mags", "Magazines", "They're all from 1996. The one on top says \"IS THE RACHEL HERE TO STAY?\" WHO'S RACHEL? Is she ALL RIGHT?"))
+	p.put("plant", 57.0, 25.0)
+	p.put("hp_poster", 38.2, 14.1, 0, {"t": "LANDED", "u": "on my shoulders", "c": "3a9a8a"}, {"free": true})
+	# gate one: the cockpit
+	p.put("hp_mirror", 41.6, 4.3, 0, {}, u("ap_window", "The windshield", "It's got bulbs all round it. I can't see OUT. I can only see some GUY."))
+	p.put("hp_seat", 41.6, 7.4, 0, {}, u("ap_seat", "The captain's chair", "It's got a LEVER. It's got a FOOTREST. It's the most comfortable thing I've ever been frightened of."))
+	p.put("hp_tray", 44.8, 6.0, 0, {}, u("ap_tray", "The instruments", "Eleven combs in blue water. They're all at the same HEIGHT. That's altitude."))
+	p.put("basin", 45.8, 9.4, 270)
+	p.put("hp_poster", 38.6, 4.1, 0, {"t": "YOUR HOUSE", "u": "from above", "c": "5a9a4a"}, u("ap_house", "A picture", "A little house, from very high UP. It's got a little chimney.", {"free": true}))
+	p.put("plant", 37.0, 12.8)
+	# gate two
+	for i in 4: p.put("hp_heads", 49.0 + i * 2.4, 4.95, 0, {"n": i}, u("ap_heads", "Heads", "", {"reach": 2.4}) if i == 1 else {})
+	p.put("hp_heads", 47.5, 8.4, 90, {"n": 5})
+	p.put("workbench", 55.6, 12.2, 180)
+	p.put("boxes", 56.8, 8.6, 0, {"t": "BANGS"})
+	# the runway
+	p.ground(60, 5, 17, 22, Color("3a3a44"), 13)
+	p.put("hp_backdrop", 68.0, 6.0, 0, {}, {})
+	p.put("hp_strip", 68.0, 16.4, 0, {}, {"free": true})
+	p.put("hp_x", 68.0, 11.4, 0, {}, u("ap_strip", "The runway", "It's got lights down both sides. It's about four feet wide. It'd have to be a very THIN plane.", {"free": true, "reach": 1.7}))
+	for i in 5:
+		p.put("chair", 63.6, 13.2 + i * 2.0, 90)
+		p.put("chair", 72.4, 13.2 + i * 2.0, 270)
+	for q: Array in [[61.4, 10.0, 60], [74.8, 10.0, 300]]: p.put("speaker", q[0], q[1], q[2])
+	for q: Array in [[20, 20, "fff8f0", 1.2], [32, 20, "f0f8ff", 1.1], [41, 20, "fff4f0", 1.1], [52, 20, "fff4f0", 1.1], [41.6, 9, "fff8f0", 1.4], [52, 9, "e8d8c0", 0.8]]: p.put("tube", q[0], q[1], 0, {"lc": q[2], "e": q[3], "r": 11.0}, {"free": true})
+	p.spots = {"curb": Vector3(33.4, 0, 29.4), "desk": Vector3(18.4, 0, 21.0), "lounge": Vector3(47.0, 0, 21.8), "chair": Vector3(41.6, 0, 10.4), "runway": Vector3(68.0, 0, 9.2), "hedge": Vector3(66.6, 0, 29.2)}

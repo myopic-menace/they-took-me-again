@@ -158,5 +158,4 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 				m.box(v(-0.8 + i * 0.8, 1.1, 0), v(0.74, 2.2, 0.7), Color("16222a"))
 				for k in 7: m.box(v(-0.8 + i * 0.8, 0.3 + k * 0.27, 0.36), v(0.6, 0.14, 0.02), Color("0a1014")).box(v(-1.0 + i * 0.8 + (k * 3 % 4) * 0.12, 0.3 + k * 0.27, 0.375), v(0.06, 0.06, 0.02), ON if (i + k) % 3 else Color("ff6a4a"), 0, 1.4)
 		_:
-			m.size = v(1, 1, 1)
-			m.box(v(0, 0.5, 0), v(1, 1, 1), Color.MAGENTA)
+			Props21.build(kind, m, o)

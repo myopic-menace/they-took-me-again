@@ -159,6 +159,25 @@ func _build_human() -> void:
 					var a := i * TAU / 7
 					m.bar(Vector3(cos(a) * 0.08, 0.25, sin(a) * 0.08), Vector3(cos(a) * 0.14, 0.38, sin(a) * 0.13), 0.05, hair, 0, 0, 5, 0.005)
 				m.ball(Vector3(0, 0.23, -0.02), Vector3(0.15, 0.09, 0.15), hair)
+			"beehive":
+				m.ball(Vector3(0, 0.23, -0.02), Vector3(0.165, 0.12, 0.165), hair).soft(Vector3(0, 0.14, -0.08), Vector3(0.31, 0.22, 0.15), 0.06, hair)
+				for i in 5: m.ball(Vector3(0, 0.32 + i * 0.075, -0.04), Vector3(0.165 - i * 0.022, 0.06, 0.165 - i * 0.022), hair.lightened(0.05 * (i % 2)))
+			"afro":
+				m.ball(Vector3(0, 0.25, -0.05), Vector3(0.27, 0.24, 0.24), hair, 15)
+			"layers": # you can't get this anywhere else
+				for i in 4:
+					m.ball(Vector3(0, 0.27 - i * 0.05, -0.04), Vector3(0.165 + i * 0.022, 0.075, 0.15 + i * 0.012), hair.lightened(0.07 * (i % 2)))
+				for x: float in [-1.0, 1.0]: m.bar(Vector3(x * 0.15, 0.24, 0.05), Vector3(x * 0.23, 0.04, 0.0), 0.05, hair.lightened(0.06), 0, 0, 7, 0.03).ball(Vector3(x * 0.24, 0.05, 0.01), Vector3(0.05, 0.03, 0.05), hair.lightened(0.1))
+				m.bar(Vector3(-0.1, 0.29, 0.1), Vector3(0.1, 0.33, 0.12), 0.05, hair.lightened(0.1), 0, 0, 7)
+			"swan":
+				m.ball(Vector3(0, 0.23, -0.02), Vector3(0.165, 0.11, 0.165), hair).ball(Vector3(0, 0.37, -0.06), Vector3(0.18, 0.1, 0.25), hair)
+				for x: float in [-1.0, 1.0]: m.ball(Vector3(x * 0.15, 0.43, -0.12), Vector3(0.04, 0.12, 0.22), hair)
+				m.bar(Vector3(0, 0.38, 0.12), Vector3(0, 0.6, 0.2), 0.045, hair).bar(Vector3(0, 0.6, 0.2), Vector3(0, 0.7, 0.14), 0.045, hair).ball(Vector3(0, 0.71, 0.18), Vector3(0.055, 0.05, 0.08), hair).bar(Vector3(0, 0.7, 0.24), Vector3(0, 0.67, 0.33), 0.025, Color("e8902a"), 0, 0, 6, 0.008)
+				for x: float in [-1.0, 1.0]: m.ball(Vector3(x * 0.045, 0.73, 0.21), Vector3(0.012, 0.012, 0.012), Color.BLACK)
+			"tower":
+				m.ball(Vector3(0, 0.23, -0.02), Vector3(0.155, 0.1, 0.155), hair)
+				for i in 9: m.box(Vector3(0, 0.33 + i * 0.1, -0.03), Vector3(0.27 - i * 0.02, 0.09, 0.27 - i * 0.02), hair.lightened(0.09 * (i % 2)))
+				m.bar(Vector3(0, 1.2, -0.03), Vector3(0, 1.4, -0.03), 0.02, hair).ball(Vector3(0, 1.41, -0.03), Vector3(0.03, 0.03, 0.03), Color("ff4a3a"), 0, 1.6)
 			"ring":
 				m.soft(Vector3(0, 0.15, -0.05), Vector3(0.3, 0.12, 0.2), 0.05, hair)
 		if look.has("glasses"):
@@ -436,6 +455,12 @@ func _hat(m: Kit.Mesher, hat: String, y: float) -> void:
 		"toque": # there's room in there for somebody else
 			m.cyl(Vector3(0, y - 0.03, 0), 0.165, 0.165, 0.12, Color("f8f4ea"), 0, 0, 16).cyl(Vector3(0, y + 0.08, 0), 0.165, 0.2, 0.34, Color("f8f4ea"), 15, 0, 14)
 			for i in 7: m.ball(Vector3(cos(i * TAU / 7) * 0.13, y + 0.42, sin(i * TAU / 7) * 0.13), Vector3(0.11, 0.09, 0.11), Color("f8f4ea"), 15)
+		"pilot", "wingfedora":
+			if hat == "wingfedora": _brim(m, y, Color("24405e"), Color("e8b83a"))
+			else: m.cyl(Vector3(0, y - 0.02, 0), 0.16, 0.165, 0.09, Color("1c2a40"), 0, 0, 16).cyl(Vector3(0, y + 0.07, -0.01), 0.17, 0.215, 0.07, Color("f4f4f4"), 0, 0, 18).ball(Vector3(0, y + 0.14, -0.01), Vector3(0.21, 0.03, 0.21), Color("f4f4f4")).soft(Vector3(0, y - 0.02, 0.17), Vector3(0.24, 0.02, 0.13), 0.01, Color("14181e")).cyl(Vector3(0, y - 0.015, 0), 0.168, 0.168, 0.025, Color("e8b83a"), 0, 0, 16)
+			m.ball(Vector3(0, y + 0.055, 0.165), Vector3(0.03, 0.03, 0.015), Color("e8b83a"), 0, 0.2)
+			for x: float in [-1.0, 1.0]:
+				for i in 3: m.bar(Vector3(x * 0.025, y + 0.055 - i * 0.012, 0.165), Vector3(x * (0.13 - i * 0.025), y + 0.075 - i * 0.022, 0.13 + i * 0.006), 0.009, Color("e8b83a"), 0, 0.2, 4)
 		"cubefedora": # eight pixels to the brim
 			m.box(Vector3(0, y, 0), Vector3(0.56, 0.05, 0.56), Color("2c2a32")).box(Vector3(0, y + 0.13, 0), Vector3(0.32, 0.22, 0.32), Color("2c2a32")).box(Vector3(0, y + 0.06, 0), Vector3(0.335, 0.06, 0.335), Color("ff2ae0"), 0, 0.3)
 			for i in 6: m.box(Vector3(0.24 - (i % 3) * 0.1, y + 0.02 + (i / 3) * 0.2, 0.17), Vector3(0.05, 0.05, 0.03), Color("5affb8"), 0, 0.5)
