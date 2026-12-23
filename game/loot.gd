@@ -121,6 +121,7 @@ const HATS := [
 	["operator", "The Operator", "It's got a headset. For taking calls. And for looking like I've got SOMEBODY to call.", "won"],
 	["partyfedora", "The Fifth Birthday Fedora", "It's pointy. It's got a pompom. I'm thirty four, and I've EARNED this.", "won"],
 	["gradfedora", "The Graduate", "It's a trilby with a mortarboard on. It's the most qualified hat I own.", "won"],
+	["wigfedora", "The Barrister", "It's a fedora with a WIG in it. It's a hat that's got its own hair. It's further ahead than I am.", "won"],
 	["cornfedora", "The Buckeye", "There's corn on it. It's from Ohioland. In real Ohio, that's just called a HAT.", "won"],
 	["loopfedora", "The Tuesday", "It's got a clock on it. It always says nine. Twice a day, it's a WARNING.", "won"],
 	["ladyfedora", "The Princess", "It's a copy of the First Fedora. It's a ladies' hat. They're ALL ladies' hats.", "won"],

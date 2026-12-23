@@ -84,6 +84,7 @@ CAST.update({
     'Norb #1': ({'am_adam': 0.6, 'am_onyx': 0.4}, 0.9, up(1.1) + ',' + NOSE + ',' + GOO),
     'Norb #2': ({'am_fenrir': 0.6, 'am_eric': 0.4}, 0.98, up(1.24) + ',' + NOSE + ',' + GOO),
     'Norb #3': ({'am_puck': 0.5, 'bm_daniel': 0.5}, 0.95, up(1.3) + ',' + GOO),
+    'Judge Pike': ({'bm_george': 0.5, 'am_onyx': 0.5}, 0.9, 'anull'),
     'Skullcrusher': ({'bf_isabella': 0.5, 'af_nova': 0.5}, 0.95, up(0.93) + ',tremolo=f=6:d=0.14'),
     'Brad, level one': ({'am_fenrir': 0.7, 'am_puck': 0.3}, 1.14, up(1.02)),
     'Not The Sheriff': ({'am_onyx': 0.6, 'am_santa': 0.4}, 0.92, 'anull'),
@@ -237,7 +238,7 @@ def lines():
         if who in CAST and re.search('[A-Za-z]', line):
             found[key(who, line)] = (who, line)
 
-    story = read('story.gd') + '\n' + read('wednesday.gd') + '\n' + read('moon.gd') + '\n' + read('mayor.gd') + '\n' + read('school.gd') + '\n' + read('nightsky.gd') + '\n' + read('noel.gd') + '\n' + read('flock.gd').split('class Press')[0] + '\n' + read('plant.gd').split('class Boat')[0] + '\n' + read('lint.gd').split('class Creep')[0] + '\n' + read('noir.gd').replace('[ME, ', '["Norb, narrating", ').replace('say(ME, ', 'say("Norb, narrating", ').split('class Lamp')[0] + '\n' + read('sim.gd').split('class Wiggle')[0] + '\n' + read('hair.gd').split('class Scan')[0] + '\n' + read('decaf.gd') + '\n' + read('quest.gd').split('class Roll')[0] + '\n' + read('heist.gd').split('class Rope')[0] + '\n' + read('tuesday.gd').split('class Called')[0] + '\n' + read('ohio.gd').split('class Commute')[0]
+    story = read('story.gd') + '\n' + read('wednesday.gd') + '\n' + read('moon.gd') + '\n' + read('mayor.gd') + '\n' + read('school.gd') + '\n' + read('nightsky.gd') + '\n' + read('noel.gd') + '\n' + read('flock.gd').split('class Press')[0] + '\n' + read('plant.gd').split('class Boat')[0] + '\n' + read('lint.gd').split('class Creep')[0] + '\n' + read('noir.gd').replace('[ME, ', '["Norb, narrating", ').replace('say(ME, ', 'say("Norb, narrating", ').split('class Lamp')[0] + '\n' + read('sim.gd').split('class Wiggle')[0] + '\n' + read('hair.gd').split('class Scan')[0] + '\n' + read('decaf.gd') + '\n' + read('quest.gd').split('class Roll')[0] + '\n' + read('heist.gd').split('class Rope')[0] + '\n' + read('tuesday.gd').split('class Called')[0] + '\n' + read('ohio.gd').split('class Commute')[0] + '\n' + read('court.gd').split('class Cross')[0]
     for src in (story, read('game.gd'), read('cases.gd'), read('chores.gd'), read('onair.gd'), read('life.gd')):
         for row in src.split('\n'):
             m = re.search(r'\bsay\(' + STR + r', (.*)', row)
@@ -355,7 +356,7 @@ def lines():
     for s in re.findall(STR, chores[chores.index('static func furnish'):chores.index('G.owned and not')]):
         if ' ' in s and s[-1:] in '.!?':
             add('Norb', s)
-    places = read('places.gd') + '\n' + read('places2.gd') + '\n' + read('places3.gd') + '\n' + read('places4.gd') + '\n' + read('places5.gd') + '\n' + read('places6.gd') + '\n' + read('places7.gd') + '\n' + read('places8.gd') + '\n' + read('places9.gd') + '\n' + read('places10.gd') + '\n' + '\n'.join(read(f'places{n}.gd') for n in range(11, 20))
+    places = read('places.gd') + '\n' + read('places2.gd') + '\n' + read('places3.gd') + '\n' + read('places4.gd') + '\n' + read('places5.gd') + '\n' + read('places6.gd') + '\n' + read('places7.gd') + '\n' + read('places8.gd') + '\n' + read('places9.gd') + '\n' + read('places10.gd') + '\n' + '\n'.join(read(f'places{n}.gd') for n in range(11, 21))
     for s in re.findall(r'\bu\([^,]+, ' + STR + ', ' + STR, places):
         add('Norb', s[1])
     for s in re.findall(r'"lock": ' + STR, places):

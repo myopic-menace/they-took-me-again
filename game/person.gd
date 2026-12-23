@@ -462,6 +462,9 @@ func _hat(m: Kit.Mesher, hat: String, y: float) -> void:
 			_brim(m, y, Color("3a4a6a"), Color("e8c040"))
 			m.at(Vector3(0, y + 0.08, 0.15), Vector3(76, 0, 0)).cyl(Vector3(0, 0, 0), 0.075, 0.075, 0.025, Color("f4f0e4"), 0, 0.15, 18).at()
 			m.bar(Vector3(0, y + 0.08, 0.18), Vector3(0, y + 0.135, 0.17), 0.008, Color("1c1c20")).bar(Vector3(0, y + 0.08, 0.18), Vector3(-0.045, y + 0.08, 0.178), 0.01, Color("1c1c20"))
+		"wigfedora":
+			_brim(m, y, Color("2a2832"), Color("d8a840"))
+			for i in 7: m.ball(Vector3(-0.17, y - 0.04 - i % 3 * 0.09, -0.12 + i * 0.035), Vector3(0.05, 0.045, 0.05), Color("f0ece0"), 15).ball(Vector3(0.17, y - 0.04 - i % 3 * 0.09, -0.12 + i * 0.035), Vector3(0.05, 0.045, 0.05), Color("f0ece0"), 15)
 		"cornfedora":
 			_brim(m, y, Color("6a9a4a"), Color("e8c040"))
 			m.ball(Vector3(0.05, y + 0.28, 0), Vector3(0.08, 0.2, 0.08), Color("e8c040"), 15).ball(Vector3(-0.02, y + 0.2, 0.02), Vector3(0.05, 0.16, 0.08), Color("5a9a3a")).ball(Vector3(0.12, y + 0.2, 0.0), Vector3(0.05, 0.16, 0.08), Color("5a9a3a"))

@@ -5,7 +5,7 @@ func _init(): go.call_deferred()
 func go():
 	await process_frame
 	var P=load("res://places.gd")
-	for n in ["ship","basement","pudding","farm","home","zib","audit","east","bunker","moon","mall","hill","con","lake","fair","office","lanes89","dream","school","under","noel","noelbase","noelroof","plant","lint","noir","sim","airport","quest","museum","ohioland"]:
+	for n in ["ship","basement","pudding","farm","home","zib","audit","east","bunker","moon","mall","hill","con","lake","fair","office","lanes89","dream","school","under","noel","noelbase","noelroof","plant","lint","noir","sim","airport","quest","museum","ohioland","court"]:
 		var p=P.make(n); root.add_child(p)
 		for dd in p.doors: dd.lock=""
 		p._mark_paths()
@@ -19,6 +19,8 @@ func go():
 			for s in p.spots: q.append(p.cell(p.nearest_free(p.spots[s])))
 		if n == "ohioland": # they let him in
 			for i in 2: p.remove("oh_rope%d" % i)
+		if n == "court": # to look at, not to use
+			for k in ["jd_cup", "jd_cat1", "jd_cat2"]: p.things.erase(k)
 		if n == "museum": p.remove("fj_safe") # he opens it
 		if n == "lint": # the gate opens, and then the cat's in the way
 			p.remove("lt_gate")

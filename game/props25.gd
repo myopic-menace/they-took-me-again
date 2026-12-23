@@ -89,5 +89,4 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 			m.size = v(0.6, 0.8, 0.6)
 			Props.build("pizza", m, {"n": 9})
 		_:
-			m.size = v(1, 1, 1)
-			m.box(v(0, 0.5, 0), v(1, 1, 1), Color.MAGENTA)
+			Props26.build(kind, m, o)
