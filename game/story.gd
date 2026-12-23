@@ -207,9 +207,13 @@ func _enter(fresh := false) -> void:
 		G.flags["hurry_tip"] = true
 		g.ui.toast("Tired of walking?", "Open the map (%s), then press %s to skip straight to where you're going." % [Controls.key("map"), Controls.key("use")], UI.GREEN)
 	if G.chapter > had and had > 0 and G.did("files"):
+		var just_in: Array = []
 		for c: Dictionary in Cases.LIST:
-			if int(c.get("from", 1)) == G.chapter:
-				g.ui.toast("New case: " + c.title, c.lead, UI.AMBER)
+			if int(c.get("from", 1)) == G.chapter: just_in.append(c)
+		if just_in.size() < 3:
+			for c: Dictionary in just_in: g.ui.toast("New case: " + c.title, c.lead, UI.AMBER)
+		else: # nobody reads a dozen of them, one on top of the other
+			g.ui.toast("%d new cases" % just_in.size(), "\"%s\", \"%s\", and more. They're in The Files (%s), for whenever you like." % [just_in[0].title, just_in[1].title, Controls.key("board")], UI.AMBER)
 		for q: Dictionary in OnAir.SHOWS:
 			if int(q.from) == G.chapter and not q.has("place"):
 				g.ui.toast("The Basement Hour", "A new show's ready: \"%s\". Use the radio rig, any time." % q.title, Color("ff8a7a"))

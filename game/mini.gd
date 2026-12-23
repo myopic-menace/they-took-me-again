@@ -323,9 +323,9 @@ class Bowl extends Mini:
 		pins = []
 		for r in 4:
 			for i in r + 1:
-				pins.append([Vector2((i - r / 2.0) * 34, -200 - r * 30), Vector2.ZERO, true])
+				pins.append([Vector2((i - r / 2.0) * 34, -152 - r * 26), Vector2.ZERO, true])
 		state = 0
-		ball = Vector2(0, 205)
+		ball = Vector2(0, 178)
 
 	func auto() -> void:
 		mine = 27
@@ -356,7 +356,7 @@ class Bowl extends Mini:
 				if ball.y < -400 or absf(ball.x) > 120:
 					vel = vel if ball.y > -400 else Vector2.ZERO
 					wait += dt
-					if absf(ball.x) > 120 and ball.y > -180:
+					if absf(ball.x) > 120 and ball.y > -140:
 						ball.x = signf(ball.x) * 121
 						vel.x = 0
 					if wait > 1.1:
@@ -406,7 +406,7 @@ class Bowl extends Mini:
 		draw_rect(Rect2(c.x - 112, area.position.y + 56, 224, 440), Color("d8a868"))
 		for i in 7:
 			draw_line(Vector2(c.x - 112 + i * 37, area.position.y + 56), Vector2(c.x - 112 + i * 37, area.position.y + 496), Color(0.4, 0.25, 0.1, 0.35), 2)
-		var o_ := Vector2(c.x, c.y + 20)
+		var o_ := Vector2(c.x, area.position.y + 292)
 		if state < 2:
 			var d := Vector2(sin(aim), -cos(aim))
 			for i in 9:
@@ -423,7 +423,7 @@ class Bowl extends Mini:
 				var a: float = p[1].angle()
 				draw_line(q, q + Vector2.from_angle(a) * 24, Color("f0ece0"), 13)
 				draw_circle(q, 9, Color("f0ece0"))
-		if ball.y > -300:
+		if o_.y + ball.y > area.position.y + 78:
 			draw_circle(o_ + ball + Vector2(3, 5), 22, Color(0, 0, 0, 0.3))
 			draw_circle(o_ + ball, 22, Color("7a3aa0"))
 			for i in 3:
@@ -616,7 +616,7 @@ class Board extends Mini:
 			if i == at_ or i == first:
 				draw_rect(r.grow(2), UI.GREEN if i == at_ else Color("d8322a"), false, 4)
 			var c: Array = G.CLUES[G.clues[i]]
-			draw_multiline_string(Kit.bold, r.position + Vector2(8, 38), c[0], HORIZONTAL_ALIGNMENT_CENTER, 132, 19, 3, Color("2a2420"))
+			draw_multiline_string(Kit.bold, r.position + Vector2(6, 34), c[0], HORIZONTAL_ALIGNMENT_CENTER, 136, 18, 4, Color("2a2420"))
 		for th: Array in G.THOUGHTS:
 			if th[2] in G.thoughts:
 				var p := spot(G.clues.find(th[0]))
