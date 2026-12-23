@@ -719,6 +719,7 @@ func taken() -> void:
 	t.tween_method(func(k: float) -> void: stage.screen.material.set_shader_parameter("taken", k), 0.0, 1.0, 2.4)
 	await wait(2.0)
 	await ui.fade(1.0, 0.6, Color("d8ffe8"))
+	t.kill()
 	stage.screen.material.set_shader_parameter("taken", 0.0)
 	G.flags["times"] = int(G.flags.get("times", 0)) + 1
 	beam(Vector3.INF)

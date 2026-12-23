@@ -22,7 +22,7 @@ func _ready() -> void:
 		var at := Vector3(f[1].get_slice(",", 0).to_float(), 0, f[1].get_slice(",", 1).to_float())
 		var norb := p.person("Norb", at.x, at.z, 45)
 		p.enter(at)
-		p.tick(0.1, at)
+		for k in 14: p.tick(0.1, at)
 		if f.size() > 4: p.reveal()
 		st.light(f[2].to_float())
 		RenderingServer.global_shader_parameter_set("player_at", at)

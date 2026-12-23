@@ -39,5 +39,6 @@ void fragment() {
 	float grey = dot(c, vec3(0.3, 0.5, 0.2));
 	ALBEDO = mix(vec3(grey), c, 0.35 + 0.65 * seen) * seen;
 	EMISSION = c * UV2.y * seen + flash.rgb * flash.a * 0.35;
+	fade_out(ALBEDO, EMISSION);
 	ROUGHNESS = 1.0;
 }

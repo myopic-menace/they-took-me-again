@@ -216,6 +216,8 @@ func _process(dt: float) -> void:
 		_ink.set_shader_parameter("rain", rain)
 		faces.set_shader_parameter("ink", ink)
 	cam.size = zoom
+	var bg := env.background_color.srgb_to_linear()
+	RenderingServer.global_shader_parameter_set("far_off", Vector4(bg.r, bg.g, bg.b, 1.0 if place and place.sky else 0.0))
 	var target := focus
 	shake = maxf(0.0, shake - dt * 1.4)
 	if shake > 0.0:
