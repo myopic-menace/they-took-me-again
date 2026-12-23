@@ -4,32 +4,46 @@ set -uo pipefail
 cd "$(dirname "$0")/.."
 if [ -n "${1:-}" ]; then RUN=("$PWD/$1"); else RUN=(godot --path game); fi
 part() { # name, options
-  local home; home=$(mktemp -d)
+  local home; home=$(mktemp -d); SECONDS=0
   HOME=$home XDG_DATA_HOME=$home timeout 480 "${RUN[@]}" --headless --fixed-fps 30 -- --robot "${@:2}" > "build/robot-$1.log" 2>&1
-  if grep -q "ROBOT DONE" "build/robot-$1.log" && ! grep -q "SCRIPT ERROR\|NO VOICE\|ROBOT FAILED" "build/robot-$1.log"; then echo "$1: finished"; else
+  if grep -q "ROBOT DONE" "build/robot-$1.log" && ! grep -q "SCRIPT ERROR\|NO VOICE\|ROBOT FAILED" "build/robot-$1.log"; then echo "$1: finished in ${SECONDS}s"; else
     echo "$1: FAILED after ${SECONDS}s"; tail -3 "build/robot-$1.log"; grep -A3 "SCRIPT ERROR\|NO VOICE\|ROBOT FAILED\|STEP" "build/robot-$1.log" | tail -30; return 1; fi
 }
 mkdir -p build
-pids=()
-part first --until=sneak1 & pids+=($!)
-part second --from=sneak1 --until=card & pids+=($!)
-part third --from=card --until=arrive & pids+=($!)
-part fourth --from=arrive --until=alarm & pids+=($!)
-part fifth --from=alarm & pids+=($!)
-for q in 1 2 3 4; do part cases$q --from=bill --until=tail --cases --half=$q & pids+=($!); done
-for q in 1 2 3 4; do part ending$q --from=after --cases --half=$q $([ $q = 4 ] && echo --hurry) & pids+=($!); done
-part air --from=after --air & pids+=($!)
-part life --from=after --life & pids+=($!)
-part tips --from=after --tips & pids+=($!)
-part chairs --from=after --chairs & pids+=($!)
-part again --from=after --again & pids+=($!)
-part web --from=after --web & pids+=($!)
-part claus --claus & pids+=($!)
-part dreams --from=after --dreams & pids+=($!)
-part drawers --from=after --loot & pids+=($!)
-bad=0
-for p in "${pids[@]}"; do wait "$p" || bad=1; done
-pids=() # and every case, from every point in the story it could be opened at
-for q in 1 2 3 4; do part sweep$q --sweep=$q/4 & pids+=($!); done
-for p in "${pids[@]}"; do wait "$p" || bad=1; done
-exit $bad
+# One part to a processor, and the longest ones first: all at once, each is so slow that it runs out of time.
+parts=(
+  "again --from=after --again"
+  "ending1 --from=after --cases --half=1"
+  "ending2 --from=after --cases --half=2"
+  "ending3 --from=after --cases --half=3"
+  "ending4 --from=after --cases --half=4 --hurry"
+  "cases1 --from=bill --until=tail --cases --half=1"
+  "cases2 --from=bill --until=tail --cases --half=2"
+  "cases3 --from=bill --until=tail --cases --half=3"
+  "cases4 --from=bill --until=tail --cases --half=4"
+  "sweep1 --sweep=1/4" # every stop of every case, from every point in the story it could be opened at
+  "sweep2 --sweep=2/4"
+  "sweep3 --sweep=3/4"
+  "sweep4 --sweep=4/4"
+  "first --until=sneak1"
+  "life --from=after --life"
+  "tips --from=after --tips"
+  "third --from=card --until=arrive"
+  "drawers --from=after --loot"
+  "fifth --from=alarm"
+  "claus --claus"
+  "second --from=sneak1 --until=card"
+  "fourth --from=arrive --until=alarm"
+  "dreams --from=after --dreams"
+  "web --from=after --web"
+  "air --from=after --air"
+  "fumble --fumble" # small games, played by somebody who presses everything
+)
+rm -f build/robot-*
+for q in "${parts[@]}"; do
+  while [ "$(jobs -rp | wc -l)" -ge "$(nproc)" ]; do wait -n; done
+  # shellcheck disable=SC2086
+  { part $q && touch "build/robot-${q%% *}.ok"; } &
+done
+wait
+[ "$(ls build/robot-*.ok | wc -l)" = "${#parts[@]}" ]
