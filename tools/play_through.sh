@@ -5,9 +5,9 @@ cd "$(dirname "$0")/.."
 if [ -n "${1:-}" ]; then RUN=("$PWD/$1"); else RUN=(godot --path game); fi
 part() { # name, options
   local home; home=$(mktemp -d)
-  HOME=$home XDG_DATA_HOME=$home timeout 240 "${RUN[@]}" --headless --fixed-fps 30 -- --robot "${@:2}" > "build/robot-$1.log" 2>&1
+  HOME=$home XDG_DATA_HOME=$home timeout 480 "${RUN[@]}" --headless --fixed-fps 30 -- --robot "${@:2}" > "build/robot-$1.log" 2>&1
   if grep -q "ROBOT DONE" "build/robot-$1.log" && ! grep -q "SCRIPT ERROR\|NO VOICE\|ROBOT FAILED" "build/robot-$1.log"; then echo "$1: finished"; else
-    echo "$1: FAILED"; grep -A3 "SCRIPT ERROR\|NO VOICE\|ROBOT FAILED\|STEP" "build/robot-$1.log" | tail -30; return 1; fi
+    echo "$1: FAILED after ${SECONDS}s"; tail -3 "build/robot-$1.log"; grep -A3 "SCRIPT ERROR\|NO VOICE\|ROBOT FAILED\|STEP" "build/robot-$1.log" | tail -30; return 1; fi
 }
 mkdir -p build
 pids=()
@@ -17,9 +17,11 @@ part third --from=card --until=arrive & pids+=($!)
 part fourth --from=arrive --until=alarm & pids+=($!)
 part fifth --from=alarm & pids+=($!)
 part cases --from=bill --until=tail --cases & pids+=($!)
-part ending --from=after --cases & pids+=($!)
+part ending1 --from=after --cases --half=1 & pids+=($!)
+part ending2 --from=after --cases --half=2 & pids+=($!)
 part air --from=after --air & pids+=($!)
 part life --from=after --life & pids+=($!)
+part tips --from=after --tips & pids+=($!)
 part drawers --from=after --loot & pids+=($!)
 bad=0
 for p in "${pids[@]}"; do wait "$p" || bad=1; done

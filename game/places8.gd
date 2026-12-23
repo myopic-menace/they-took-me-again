@@ -155,3 +155,28 @@ static func _race(p: Place) -> void:
 	p.put("goosepens", 8.4, 46.6, 0, {}, u("goosepens", "Goose pens", "Four little beds. Three of them have LOCKS. On the inside.", {"reach": 2.4}))
 	p.put("bench", 16.0, 43.6, 180)
 	p.put("bench", 26.0, 43.6, 180)
+
+
+# ================================================================ the mayor's office
+static func office(p: Place) -> void:
+	p.size_up("office", 16, 13, Color("1a1a1e"), 0)
+	p.sky = false
+	p.tint = Color("c8b088")
+	p.glow = 0.4
+	p.tune = "audit"
+	p.house("hall", 2, 2, 12, 9, {"roof": "none", "c": "141210", "p": 0})
+	p.room("hall", "The Mayor's Office", 2, 2, 12, 9, Color("6a2a2e"), 15, Color("5a4030"), 1)
+	p.put("rug", 8.0, 7.0, 0, {"c": "8a6a2a"})
+	p.put("mayordesk", 8.0, 5.0, 0, {}, u("mayordesk", "The mayor's desk", "There's a drawer in it. There's a LOCK on the drawer. There's my whole LIFE in that lock.", {"reach": 2.0}))
+	p.put("oldmayors", 4.6, 2.1, 0, {}, u("oldmayors", "Mayors of Pudding Falls", "Eleven of them. The last one's got a price sticker.", {"reach": 1.9}))
+	p.put("holemap", 11.4, 2.1, 0, {}, u("holemap", "A map with pins in it", "Pins. STRING. ...Whoever worked in here, I'd have LIKED them.", {"reach": 1.9}))
+	p.put("townflag", 6.0, 3.0, 0, {}, u("townflag", "The town flag", "It's a pudding, falling. It's the only flag that makes you feel HUNGRY."))
+	p.put("townflag", 10.0, 3.0, 0, {})
+	p.put("bigshelf", 2.6, 5.4, 90, {}, u("lawbooks", "Law books", "\"ORDINANCE 9: PERSONS KNOCKING OVER THE MAYOR.\" It's worn out. It's got a BOOKMARK in it."))
+	p.put("armchair", 3.4, 8.6, 60, {"c": "4a5a3a"})
+	p.put("plant", 13.2, 9.6)
+	p.put("goosemayor", 5.2, 8.0, 40, {}, {})
+	p.put("sandwich", 12.6, 5.6, 0, {}, u("oldsandwich", "A sandwich, under glass", "\"MAYOR DOBBS'S LUNCH, 1996. UNCLAIMED.\" It's still got a better crust than me."))
+	p.put("lamp", 13.2, 3.0, 0)
+	p.put("bulb", 8.0, 6.0, 0, {"lc": "ffd8a0", "e": 1.8, "r": 9.0}, {"free": true})
+	p.spots = {"door": Vector3(8.0, 0, 9.4)}

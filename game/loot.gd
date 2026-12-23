@@ -117,6 +117,9 @@ const HATS := [
 	["cone", "Traffic cone", "People drive around me now. It's a kind of respect.", "east:"],
 	["colander", "Colander", "It lets the bad thoughts drain.", "con:"],
 	["lampshade", "Lampshade", "I'm the life of the party. There's no party. I'm just the LIFE.", "zib:"],
+	["flossfedora", "The Candy Floss Fedora", "It's pink. It's sticky. I've got a wasp, and I've got STYLE.", "fair:"],
+	["operator", "The Operator", "It's got a headset. For taking calls. And for looking like I've got SOMEBODY to call.", "won"],
+	["boater", "The Campaign Boater", "Two hundred and six people voted for what's under this.", "won"],
 	["raccoonhat", "The Don's Spare", "It's tiny. It's on an elastic. It's the greatest honor of my life.", "trade"],
 ]
 
@@ -413,4 +416,4 @@ class Pockets extends Mini:
 
 	func hint(id: String) -> String:
 		return {"pudding": "Somewhere in town. Somebody's drawer.", "farm": "Somewhere on a farm.", "east": "Somewhere on Route 9.", "mall": "Somewhere in a mall with no shops.", "hill": "Somewhere up on a hill.", "fair": "Somewhere with bunting.", "under": "Somewhere underneath.",
-			"lake": "Somewhere damp.", "basement": "Somewhere very close to home.", "ship": "Somewhere you can't walk to.", "home": "Somewhere purple.", "moon": "Somewhere with no weather.", "bunker": "Somewhere very beige.", "con": "Somewhere I'm the costume.", "zib": "Somewhere just like home. But not.", "trade": "Somebody with tiny hands has it. He likes shiny things."}[(Loot.words(id)[3] as String).get_slice(":", 0)]
+			"lake": "Somewhere damp.", "basement": "Somewhere very close to home.", "ship": "Somewhere you can't walk to.", "home": "Somewhere purple.", "moon": "Somewhere with no weather.", "bunker": "Somewhere very beige.", "con": "Somewhere I'm the costume.", "zib": "Somewhere just like home. But not.", "won": "You can't find this one. You've got to EARN it.", "trade": "Somebody with tiny hands has it. He likes shiny things."}[(Loot.words(id)[3] as String).get_slice(":", 0)]

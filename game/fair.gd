@@ -482,8 +482,8 @@ class Hands extends Mini:
 		var a := area.position
 		draw_rect(Rect2(a + Vector2(20, 56), Vector2(840, 420)), Color("3a3450"))
 		for i in 11: draw_rect(Rect2(a + Vector2(20 + i * 76.4, 56), Vector2(38, 70)), Color("a83a30"))
-		for i in 9: # the line
-			var c := a + Vector2(480 + i * 48, 250 - i * 6)
+		for i in 8: # the line
+			var c := a + Vector2(480 + i * 46, 250 - i * 6)
 			draw_rect(Rect2(c + Vector2(-22, 22), Vector2(44, 130)), [Color("5a7a9a"), Color("9a5a4a"), Color("5a8a5a"), Color("c8a03a")][(i + n) % 4].darkened(0.35))
 			draw_circle(c, 24, Color("e4b898").darkened(0.35 + ((i + n) % 3) * 0.12))
 		var near := 1.0 - pow(1.0 - clampf(clock / 0.35, 0, 1), 3.0) if gap <= 0.0 else 1.0

@@ -14,6 +14,7 @@ var life := false
 var life_on := false
 var where: PackedStringArray = [] # --life=farm,mall does only those
 var only: PackedStringArray = [] # --case=pie,santa plays just these, after the story
+var half := 0 # --half=1 or 2 plays every second case, and takes the others as solved, so that two can share the work
 var film := "" # folder for pictures
 var lines := 0
 var aim := ""
@@ -31,6 +32,8 @@ func _ready() -> void:
 		if a.begins_with("--case="):
 			only = a.get_slice("=", 1).split(",")
 			cases = true
+		if a.begins_with("--half="):
+			half = int(a.get_slice("=", 1))
 		if a == "--air": # every episode of the radio show
 			air = true
 			cases = true
@@ -38,6 +41,8 @@ func _ready() -> void:
 			life = true
 			where = a.get_slice("=", 1).split(",") if "=" in a else PackedStringArray()
 			cases = true
+		if a == "--tips": # the red phone
+			_tips.call_deferred()
 		if a == "--loot": # every drawer there is
 			loot = true
 			cases = true
@@ -167,10 +172,42 @@ func _life() -> void:
 	Game.leave()
 
 
+## Every tip there is, one after the other: answers, looks in both places, writes it up.
+func _tips() -> void:
+	set_process(false)
+	G.chapter = 7
+	G.cases["knock"] = -1
+	G.flags["case_knock"] = true
+	G.owned.append("operator") # it's a good moment, but it isn't what this is about
+	for l: String in Tips.HELLOS + Tips.DONE: check_voice("Norb", l)
+	for c: Array in Tips.CULPRITS: check_voice("Norb", c[1])
+	for q: Array in Tips.LIST:
+		await g.go("basement", "room")
+		g.ui.fade(0.0, 0.0)
+		await Tips.answer(g.story, q[0])
+		for n in 3:
+			var at := Cases.next("tip")
+			if at.is_empty():
+				fail("the tip went nowhere: " + q[0])
+				return
+			await g.go(at.place, g.get_place(at.place).spots.keys()[0])
+			g.ui.fade(0.0, 0.0)
+			if not g.place.things.has(at.at) or g.story.case_at(at.at) != "tip":
+				fail("nothing to look at for %s: %s in %s" % [q[0], at.at, at.place])
+				return
+			await g.story.use(at.at)
+	if Tips.closed() != Tips.LIST.size() or Tips.on():
+		fail("the phone's still ringing")
+		return
+	print("ROBOT DONE")
+	Game.leave()
+
+
 ## Goes through every drawer in the world, and should come out with every hat.
 func _loot() -> void:
 	set_process(false)
 	G.cases["rustle"] = -1
+	G.owned += ["boater", "operator"] # those are won
 	var n := 0
 	for k: String in ["basement", "pudding", "farm", "east", "mall", "hill", "bunker", "lake", "fair", "under", "con", "ship", "home", "moon", "zib"]:
 		await g.go(k, g.get_place(k).spots.keys()[0])
@@ -215,6 +252,14 @@ func _process(dt: float) -> void:
 			G.cases[c.id] = -1
 		G.cases["last"] = 0
 		G.follow = "last"
+	if half > 0:
+		G.flags["files"] = true
+		var all: Array = Cases.LIST + Chores.LIST
+		for i in all.size():
+			if i % 2 == half - 1 and all[i].id != "last":
+				G.cases[all[i].id] = -1
+				G.flags["case_" + all[i].id] = true
+		half = 0
 	if id != last:
 		last = id
 		stuck = 0.0
@@ -227,7 +272,7 @@ func _process(dt: float) -> void:
 	stuck += dt
 	if stuck > 90.0:
 		var where := g.norb.position if g.norb else Vector3.ZERO
-		fail("stuck. busy %d, in %s at %s, goal %s, near '%s'" % [g.busy, G.place, where, g.story.goal_id(), g.near])
+		fail("stuck. busy %d, in %s at %s, goal %s, near '%s', open cases %s" % [g.busy, G.place, where, g.story.goal_id(), g.near, Cases.LIST.map(func(c: Dictionary) -> String: return c.id).filter(func(k: String) -> bool: return int(G.cases.get(k, 0)) >= 0)])
 		return
 	if g.busy > 0 or g.norb == null or g.ui.black.color.a > 0.9:
 		return
@@ -277,7 +322,7 @@ func _process(dt: float) -> void:
 	if not g.place.things.has(to):
 		if g.place.spots.has(to) and g.route.is_empty():
 			g.route = g.place.path(g.norb.position, g.place.spots[to])
-		elif not g.place.spots.has(to):
+		elif not g.place.spots.has(to) and not g.story._busy_enter: # still on the way there
 			fail("no such thing: %s in %s" % [to, G.place])
 		return
 	var q: Dictionary = g.place.things[to]

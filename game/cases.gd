@@ -301,6 +301,15 @@ const LIST := [
 			["Zib", "...Mine packed me a jacket."], ["Norb", "Zib. Do you ever think our mothers might be..."], ["Zib", "What?"], ["Norb", "No. No, it's too big. Even for US."]],
 		"truth": "He'd never been outside either. He went because of a blurry picture of me, going to get the mail.", "end": "There's a coat check ticket in his beard. \"HUMAN-CON. ONE MIRROR BALL, ON LOAN TO BARB. WANTED FOR TUESDAY. N.P.\""},
 
+	{"id": "vote", "from": 7, "needs": ["mayor"], "gift": "boater", "title": "The Mayor Fell Over", "lead": "The mayor's cardboard. I've made my peace with that. But he's been leaning. For WEEKS. Somebody ought to check on him. Carefully. With one finger.",
+		"stops": [
+			{"at": "mayor", "place": "pudding", "hint": "The town square. Check on the mayor. GENTLY.", "talk": [["Norb", "Mr. Mayor? It's me. I know. I KNOW you know I know."], ["Norb", "I'm just going to straighten your tie. It's painted on. That's fine. That's..."], [null, "slam"], ["Norb", "..."], ["Norb", "Nobody saw that."]], "story": "m_fall"}],
+		"at": "mayor", "place": "pudding", "hint": "Go and see how the new mayor's getting on. He's in the square.", "talk": [["Norb", "Mr. Mayor. Norbert Plunkett. Independent press. Nobody gets to be this popular by ACCIDENT."], [null, "honk"]],
+		"q": ["He's a PLANT", "He's a SPY", "He's just GOOD at it"], "right": 2,
+		"wrong": ["He can't be a plant. He EATS plants. I've watched him do it.", "A spy would've asked me something by now.", ""],
+		"after": [["Norb", "Nine years, nobody fixed a pothole. He's done three since Friday."], ["Norb", "...He's sitting in them. People drive ROUND him."], [null, "honk"], ["Norb", "No further questions, Your Honor. ...Actually, one. Is it true about the PENSION?"], [null, "honk"], ["Norb", "Finally. A straight answer."]],
+		"truth": "The last mayor was cardboard, and the new one's a goose. Things are looking up. I got two hundred and six votes. I've still got the list.", "end": "His first official order's pinned to the statue. It's a footprint. \"TUESDAY: PUBLIC HOLIDAY. ONE TOWN, ONE CAKE. N.P.\""},
+
 	{"id": "knock", "from": 2, "title": "The Knocking From Below", "lead": "Three knocks. Every night. From UNDER the basement. There's nothing under a basement. That's what makes it a BASEMENT.",
 		"stops": [
 			{"at": "hatch", "place": "basement", "hint": "It's coming from the laundry. From the floor.", "talk": [["Norb", "There's a hatch. It's been under the laundry basket for eleven years. I've never moved the basket. Nobody TOLD me to move the basket."], [null, "bonk"], [null, "bonk"], [null, "bonk"], ["Norb", "...Come in?"]]},
@@ -595,6 +604,8 @@ const LIST := [
 
 
 static func find(id: String) -> Dictionary:
+	if id == "tip":
+		return Tips.now()
 	for c: Dictionary in LIST:
 		if c.id == id:
 			return c
@@ -619,6 +630,8 @@ static func is_open(id: String) -> bool:
 	var c := find(id)
 	if id == "last":
 		return true
+	if c.get("needs", []).any(func(k: String) -> bool: return int(G.cases.get(k, 0)) >= 0):
+		return false
 	return Game.me.story.at_least(c.since) if c.has("since") else G.chapter >= int(c.get("from", 1))
 
 
@@ -649,6 +662,8 @@ class Files extends Mini:
 				l.append(c.id)
 		if G.cases.has("last"):
 			l.append("last")
+		if Tips.on():
+			l.append("tip")
 		# what's still open comes first
 		return l.filter(func(k: String) -> bool: return not Cases.next(k).is_empty()) + l.filter(func(k: String) -> bool: return Cases.next(k).is_empty())
 

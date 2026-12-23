@@ -29,7 +29,7 @@ func let_go() -> void:
 
 func _init() -> void:
 	wed = Wednesday.new(self)
-	var parts := [[1, _one()], [2, _two()], [3, _three() + wed.steps()], [4, _four()], [5, _five()], [6, _six()], [7, Zibs.new(self).steps()]]
+	var parts := [[1, _one()], [2, _two()], [3, _three() + wed.steps()], [4, _four()], [5, _five()], [6, _six()], [7, Zibs.new(self).steps()], [7, Mayor.new(self).steps()]]
 	for l: Array in parts:
 		for q: Dictionary in l[1]:
 			q["ch"] = 7 if q.id == "after" else l[0]
@@ -92,6 +92,9 @@ func _enter(fresh := false) -> void:
 		now.place = G.place if fresh and G.place != "" else "basement"
 		if G.hero != "Norb": # back from being somebody else
 			now.spot = "room"
+		elif not fresh and g.place and g.place.key != now.place: # back from the mayor's office
+			now.place = "pudding"
+			now.spot = "square"
 	G.hero = now.get("hero", "Norb")
 	var s := now
 	var had := G.chapter
@@ -135,7 +138,7 @@ func _enter(fresh := false) -> void:
 
 
 func _door_of(p: String) -> String:
-	return {"basement": "room", "pudding": "hall", "farm": "arrive", "ship": "corridor", "home": "arrive", "zib": "stairs", "audit": "door", "moon": "parking", "mall": "bus", "hill": "bus", "east": "bus", "bunker": "landing", "con": "door", "lake": "bus", "under": "ladder", "fair": "bus"}[p]
+	return {"basement": "room", "pudding": "hall", "farm": "arrive", "ship": "corridor", "home": "arrive", "zib": "stairs", "audit": "door", "moon": "parking", "mall": "bus", "hill": "bus", "east": "bus", "bunker": "landing", "con": "door", "lake": "bus", "under": "ladder", "fair": "bus", "office": "door"}[p]
 
 
 func done(flag: String) -> void:
@@ -244,6 +247,7 @@ func use(id: String) -> void:
 		"pc": await _computer()
 		"radio":
 			await OnAir.rig(self)
+		"redphone": await Tips.answer(self)
 		"campfire":
 			var k := await g.play(Chores.play("marsh"))
 			G.nerve = minf(1.0, G.nerve + 0.3)
@@ -369,6 +373,8 @@ func case_at(id: String) -> String:
 	var l: Array = [G.follow] if G.follow != "" else []
 	for c: Dictionary in Cases.LIST:
 		l.append(c.id)
+	if Tips.on():
+		l.append("tip")
 	l.append("last")
 	for k: String in l:
 		var n := Cases.next(k)
@@ -395,7 +401,7 @@ func _case(k: String) -> void:
 		G.follow = k
 	if n < c.stops.size():
 		var s: Dictionary = c.stops[n]
-		if n == 0 and not c.has("chore"):
+		if n == 0 and not c.has("chore") and not c.has("tip"):
 			Sound.play("clue")
 			g.ui.toast("Case opened: " + c.title, c.lead, UI.AMBER)
 		await _case_talk(s.talk)
@@ -418,6 +424,9 @@ func _case(k: String) -> void:
 			await _enter()
 			return
 		G.save()
+		return
+	if c.has("tip"):
+		await Tips.finish(self)
 		return
 	await _case_talk(c.talk)
 	g.lock()
@@ -674,6 +683,7 @@ func verb(id: String) -> String:
 		"radio": return "Tune the radio" if OnAir.next("basement").is_empty() else "Go on the air"
 		"hatch": return "Go down the hatch" if G.did("case_knock") or int(G.cases.get("knock", 0)) > 0 else "Hatch"
 		"underup": return "Climb up to the basement"
+		"redphone": return "The Tip Line" if Tips.on() or not Tips.ready() else "Answer the Tip Line"
 		"campfire": return "Toast a marshmallow"
 		"wpudmic": return "Look at the microphone" if OnAir.next("hill").is_empty() else "Go on the air. For real."
 		"cork": return "Look at The Board"
@@ -908,8 +918,13 @@ func people(p: String) -> void:
 	if p == "pudding" and G.did("party"):
 		pl.unlock("bingodoor")
 		_decorate()
+	if p == "pudding":
+		Mayor.square(pl)
 	if p == "basement":
 		Chores.furnish(pl)
+		Tips.furnish(pl)
+		if Tips.ready() and not Tips.on() and cases_open() and G.follow == "":
+			Sound.play("ring", -12.0)
 		if int(G.cases.get("solder", 0)) < 0:
 			pl.person("Dad", 12.2, 2.4, 180)
 	if p == "basement" and at_least("signs"):

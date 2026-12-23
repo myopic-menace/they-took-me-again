@@ -129,6 +129,11 @@ CAST.update({
     'Clown On A Break': ({'am_echo': 0.7, 'am_onyx': 0.3}, 0.84, up(0.95)),
     'Goldfish Winner': ({'af_sky': 0.6, 'af_nicole': 0.4}, 0.94, up(1.04)),
     'Balloon Lady': ({'af_heart': 0.5, 'af_jessica': 0.5}, 0.98, up(1.02))})
+CAST.update({
+    'Worried caller': ({'af_sarah': 0.6, 'af_bella': 0.4}, 1.04, PHONE),
+    'Old timer': ({'am_santa': 0.5, 'am_onyx': 0.5}, 0.86, PHONE),
+    'Bored teenager': ({'af_sky': 0.7, 'af_nicole': 0.3}, 0.96, PHONE),
+    'Night driver': ({'am_eric': 0.6, 'am_fenrir': 0.4}, 0.9, PHONE)})
 CAST['A human'] = CAST['Norb'][:2] + (CAST['Norb'][2] + ',' + SET,)
 CAST['Everybody'] = ({'af_bella': 0.4, 'am_michael': 0.3, 'bf_emma': 0.3}, 1.05, 'chorus=0.6:0.8:45|60|75:0.8|0.7|0.6:0.4|0.5|0.3:2|2.6|3.1,' + HALL)
 CAST['Mom, bowling'] = CAST['Mom']
@@ -159,7 +164,7 @@ def lines():
         if who in CAST and re.search('[A-Za-z]', line):
             found[key(who, line)] = (who, line)
 
-    story = read('story.gd') + '\n' + read('wednesday.gd') + '\n' + read('moon.gd')
+    story = read('story.gd') + '\n' + read('wednesday.gd') + '\n' + read('moon.gd') + '\n' + read('mayor.gd')
     for src in (story, read('game.gd'), read('cases.gd'), read('chores.gd'), read('onair.gd'), read('life.gd')):
         for row in src.split('\n'):
             m = re.search(r'\bsay\(' + STR + r', (.*)', row)
@@ -191,6 +196,17 @@ def lines():
         if m:
             for s in re.findall(STR, m.group(2)):
                 add(m.group(1), s)
+    tips = read('tips.gd')
+    for m in re.finditer(r'\t\["\w+", ' + STR + ', ' + STR + ', ' + STR + ', ' + STR + r',\n(.*)\n(.*)\n', tips):
+        add(m.group(2), m.group(3))
+        add('Norb', m.group(4))
+        for row in (m.group(5), m.group(6)):
+            add('Norb', re.findall(STR, row)[3])
+    for m in re.finditer(r'\t\["It\'s [^"]*", ' + STR, tips):
+        add('Norb', m.group(1))
+    for k in ('HELLOS', 'DONE'):
+        for s in re.findall(STR, re.search('const ' + k + r' := \[(.*)\]', tips).group(1)):
+            add('Norb', s)
     zib = read('zibs.gd')
     zib = zib[:zib.index('class Footage')]
     for row in zib[:zib.index('const FILES')].split('\n'):

@@ -91,6 +91,12 @@ func go(d: int) -> int:
 	return at_
 
 
+static func reach(_s: Story) -> Dictionary:
+	var o := {}
+	for q: Array in WORLD: o[q[0]] = known(q[0])
+	return o
+
+
 ## A place is on the page once he could have been there.
 static func known(p: String) -> bool:
 	var s := Game.me.story
