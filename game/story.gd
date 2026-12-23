@@ -1172,6 +1172,7 @@ func _forum() -> Array:
 		l.append({"title": "Has anyone else been given a MINT by them", "from": "GusT, 4 replies", "text": "Nice bunch. Soft hands. No complaints.\n\n> GasMan_Dale: swamp mint\n\n> TruthHound_88: GUS?!\n\n> GusT: hey norb"})
 	if ch >= 2:
 		l.append({"title": "WHAT IS A GNOME. PLEASE ANSWER.", "from": "BelieverInSurface, 1 reply", "text": "I saw a picture of small bearded men who look at the sky. ARE THEY REAL. ARE THEY IN CHARGE.\n\nI have been searching for proof of you for nine years. My mother says to go outside.\n\n> TruthHound_88: dude. Same."})
+	l.append_array(Photos.threads())
 	l.append({"title": "RULES (READ BEFORE POSTING)", "from": "TruthHound_88, moderator", "text": "1. All posts must be true.\n2. Truth is decided by the moderator.\n3. I am the moderator.\n4. No swamp gas. DALE.\n5. It is a trilby."})
 	l.append({"title": "Lights over Pudding Falls, night 4,017", "from": "TruthHound_88, 0 replies", "text": "Three lights. Triangle shape. Hovered over my house for six minutes. My mother says it was \"probably nothing\" and closed the curtains, smiling.\n\nWhy smiling?\n\n(edit: bump)\n(edit: bump)\n(edit: hello?)"})
 	l.append({"title": "Anyone else hear a voice at 1280 on the dial?", "from": "BelieverInSurface, 1 reply", "text": "I am a normal human person who lives above ground. I am asking for a friend. Is there a voice. Is it a man. Does he eat loudly.\n\n> TruthHound_88: I'll check my rig. Finally, someone serious."})

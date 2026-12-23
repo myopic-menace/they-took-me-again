@@ -115,6 +115,41 @@ static func rough(id: String) -> String:
 	return "It isn't in town. It might not be in the COUNTY."
 
 
+## What the forum makes of each one, once he's posting them. Six people, and one of them's his mother.
+const REPLIES := {
+	"gnome0": ["They're all facing the same way. ALL of them. Why.", "GasMan_Dale: nice gnomes", "SourceGuy: Source?", "TruthHound_88: The LAWN.", "BelieverInSurface: WHICH ONE IS THE LEADER"],
+	"duckpond": ["What's missing from this picture?", "FirstGuy: first", "GusT: ducks", "TruthHound_88: Thank you, Gus. THANK you.", "Brad_Debunks: ducks aren't missing bro. they're just somewhere else"],
+	"stevebox": ["What kind of person labels their mailbox \"HUMAN\"?", "BelieverInSurface: A NORMAL ONE", "GusT: my cousin labels his. he's got four", "TruthHound_88: Four mailboxes?", "GusT: four cousins"],
+	"dinerfridge": ["Count the pies.", "FirstGuy: 39", "SourceGuy: 39. Confirmed.", "GasMan_Dale: 39. dont count them again", "TruthHound_88: You SEEM nervous, Dale."],
+	"jukebox": ["Ninety nine buttons. They all play the same song. Who's it a message FOR?", "MOM_55: I LOVE THAT SONG", "Brad_Debunks: it's just broken dude", "TruthHound_88: That's what a jukebox would WANT you to think."],
+	"stevetoilet": ["I found this in a local man's bathroom. Note the fork.", "SourceGuy: How did you get in his bathroom?", "TruthHound_88: That's not the question.", "SourceGuy: It's my question.", "BelieverInSurface: I SEE NOTHING WRONG HERE"],
+	"momdresser": ["A bowling glove. Three fingers. Whose HAND is this?", "MOM_55: NORBERT IS THAT MY DRESSER", "TruthHound_88: This account's been compromised.", "MOM_55: PUT THE DRAWER BACK HON"],
+	"cowstack": ["Cows. Four high. Explain it with GAS.", "GasMan_Dale: light gas", "GusT: that's daisy on top. she's always wanted that", "Brad_Debunks: perspective. they're just far away in an upwards way"],
+	"sorry": ["Somebody burned an apology into a field, and then LAMINATED it.", "GusT: it's held up great in the rain", "SourceGuy: Sorry for what?", "GusT: they didn't say. it was nice to get one"],
+	"cow46": ["Look at her eyes. She KNOWS.", "GusT: she does the crossword", "FirstGuy: first cow", "GusT: forty sixth", "TruthHound_88: Where are the other forty five, Gus?"],
+	"duck": ["Recovered from an examination room. It squeaks in a language I don't know.", "Brad_Debunks: that's a bath toy", "TruthHound_88: It's MEDICAL GRADE, Brad.", "BelieverInSurface: THAT IS A VERY GOOD DUCK. PLEASE GIVE IT BACK"],
+	"hab_tv": ["This is footage of a man watching footage of a man. Who's watching HIM?", "FirstGuy: me", "SourceGuy: Also me.", "MOM_55: IS THAT WHAT YOU WORE", "TruthHound_88: I've stopped sleeping."],
+	"cow47": ["Cow 47. Last seen in a corridor, going faster than a cow should.", "GusT: GIRL", "GusT: that's my girl", "GusT: is she eating", "TruthHound_88: She's eating the CARPET, Gus.", "GusT: that's my GIRL"],
+	"lostfound": ["Every left shoe in town. In one room. In ORBIT.", "GasMan_Dale: is there a brown one, size 11", "TruthHound_88: I thought it was GAS, Dale.", "GasMan_Dale: gas took my shoe"],
+	"gnomepod": ["It's a pod. For a gnome. It says \"SMALL GENERAL\".", "BelieverInSurface: SO THERE IS A LEADER", "Brad_Debunks: cute. where'd you buy it", "TruthHound_88: I didn't BUY it. I was HELD there. For NINE MINUTES."],
+	"museumcar": ["According to this plaque, this is a human. It's a station wagon.", "SourceGuy: Source?", "TruthHound_88: The PLAQUE.", "FirstGuy: looks like my uncle", "GusT: good mileage on him"],
+	"idol": ["They worship a stapler. I've been to the temple. I've seen the STAPLES.", "Brad_Debunks: ok that one's from an office", "BelieverInSurface: DO NOT SAY THAT ABOUT HIM", "TruthHound_88: See? There's a FEELING about it."],
+	"shoestall": ["Left shoes. Half price. If you know, you know.", "GasMan_Dale: brown? size 11?", "TruthHound_88: Forty dollars, Dale. It's a seller's market."],
+	"zcat": ["This cat has six legs, and he looked at me like I'D got it wrong.", "MOM_55: OH HE'S LOVELY. IS HE EATING", "BelieverInSurface: HE IS THE BEST CAT. I HAVE HEARD", "Brad_Debunks: two cats", "TruthHound_88: ONE HEAD, BRAD."],
+	"ztoys": ["Mint. Boxed. A \"Regional Manager\". I've never wanted anything more.", "BelieverInSurface: IT IS NOT FOR SALE", "TruthHound_88: Who SAID anything about sale?", "BelieverInSurface: NOBODY. I DO NOT KNOW WHOSE IT IS"]}
+
+
+## His photo threads, newest first. The first three went up together, in the big one.
+static func threads() -> Array:
+	var l := []
+	if G.did("posted"):
+		for id: String in G.photos.slice(3):
+			if REPLIES.has(id):
+				var q: Array = REPLIES[id]
+				l.push_front({"title": "[PHOTO] " + String(Story.ODDITIES[id]).trim_suffix("."), "from": "TruthHound_88, %d replies" % (q.size() - 1), "photos": [id], "text": q[0] + "\n\n> " + "\n\n> ".join(q.slice(1))})
+	return l
+
+
 ## A white card with the picture on it, turned a little.
 static func card(c: CanvasItem, at: Vector2, w: float, id: String, turn := 0.0, back := false) -> void:
 	var s := Vector2(w, w * 0.8)

@@ -838,8 +838,9 @@ class Computer extends Mini:
 				wide -= 344
 			var shots: Array = it.get("photos", []).filter(func(id: String) -> bool: return Photos.tex(id) != null)
 			for i in shots.size():
-				Photos.card(self, Vector2(page.end.x - 108, page.position.y + 152 + i * 126), 138.0, shots[i], [0.03, -0.04, 0.02][i % 3])
-			if not shots.is_empty(): wide -= 190
+				if shots.size() == 1: Photos.card(self, Vector2(page.end.x - 176, page.position.y + 232), 270.0, shots[i], 0.02)
+				else: Photos.card(self, Vector2(page.end.x - 108, page.position.y + 152 + i * 126), 138.0, shots[i], [0.03, -0.04, 0.02][i % 3])
+			if not shots.is_empty(): wide -= 340 if shots.size() == 1 else 190
 			draw_line(page.position + Vector2(20, 72), page.position + Vector2(page.size.x - 20, 72), Color("8a867a"), 2)
 			var full: String = it.text
 			var mine := int(G.looked.get("re_" + it.title, 0))
