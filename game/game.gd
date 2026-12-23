@@ -1244,12 +1244,13 @@ func photo() -> void:
 			far = place.things[id].at.distance_to(norb.position)
 			hit = id
 	var them: Person = null
-	if hit == "":
+	if hit == "" or hit in G.photos and Photos.tex(hit) != null: # he's got that one, so whoever's nearest will do
 		far = 3.6
 		for q: Person in place.folk.values():
 			if q != norb and q.visible and q.position.distance_to(norb.position) < far:
 				far = q.position.distance_to(norb.position)
 				them = q
+		if them: hit = ""
 	norb.visible = false # he's behind the camera, and it's all white anyway
 	await get_tree().process_frame
 	await get_tree().process_frame
@@ -1264,6 +1265,12 @@ func photo() -> void:
 	if them:
 		G.looked["shot_" + them.who] = true
 		bark(["Got you. For the FILE.", "Don't move. Too late. You moved.", "Say \"disclosure\".", "That's going on the line.", "Hold still. Holding still is ALSO suspicious."][randi() % 5])
+		var back: String = Photos.SAYS.get(them.who.get_slice(",", 0), "")
+		if back != "":
+			await get_tree().create_timer(2.2, false).timeout
+			if is_instance_valid(them) and them.is_inside_tree() and busy == 0:
+				bark(back, them)
+				Sound.voice(them.who.get_slice(",", 0), back)
 	elif hit == "":
 		bark(["Nothing weird. Which is weird.", "A photo of normal. For comparison.", "My thumb. A classic."][randi() % 3])
 	elif hit in G.photos:

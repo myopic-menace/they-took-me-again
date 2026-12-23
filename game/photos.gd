@@ -103,6 +103,34 @@ static func words(id: String) -> Array:
 	return ["Something odd", rough(id)]
 
 
+## What they say, with the flash still going.
+const SAYS := {
+	"Mom": "NORBERT. I haven't got my face on.",
+	"Wanda": "Make it a big one, sugar. I'll hang it by the pie.",
+	"Dot": "Was that a flash? I sell those. They don't usually work.",
+	"Sheriff Buckley": "Did you get the badge in, son? Get the badge in.",
+	"Mrs. Hendershot": "I've got forty of YOU, Norbert. Alphabetical.",
+	"Kiran": "tag me. wait, no. don't.",
+	"Brad": "Get my good side, bro. It's all of them.",
+	"Gus": "Do the cow. She's prettier.",
+	"Ms. Quill": "That's a very loud camera, for a library.",
+	"Regular Steve": "I WAS SMILING. WITH ALL OF MY TEETH. AS IS USUAL.",
+	"Zib": "Are you going to put it on the FORUM? Can I be first?",
+	"Plorb": "Oh! We don't have those. Is it still in there? Is it SMALL now?",
+	"Lonesome Lou": "I've got a face for radio, friend. That's why I'm in it.",
+	"Carl": "Quick. Before I have to pretend to eat something.",
+	"Tammy": "Is Hank in it? Crop him out. ...No. Leave him.",
+	"Hank": "Send one to Tammy. Don't say it's from me.",
+	"Santa": "One picture's free. The second one's nine dollars.",
+	"Kevin": "Nobody's taken my picture in a very long time.",
+	"Ranger Peg": "Just me, is it? Nothing in the lake behind me? Good.",
+	"Judge Pike": "Overruled.",
+	"Some Kid": "You've got your thumb in it, mister.",
+	"Paperboy": "That's thirty five cents.",
+	"Doris": "If you lose that, dear, you know where it'll end up.",
+	"Reginald": "One moment. The hat first. Now.",
+	"Duke": "Get the bowling in.",
+}
 const WHO := ["They blinked. Or they were TOLD to blink.", "Acting natural. A little TOO natural.", "They said \"cheese\". Nobody ASKED them to say cheese.", "I said it was for a school project. I'm thirty four.", "Front view. I'll need the side, the back, and the back again."]
 const PLAIN := ["For comparison.", "Look closely. No, closer. There. Nothing.", "Ordinary. On the SURFACE.", "I'll know why I took it in about eleven years.", "Mostly thumb. Some of my best work."]
 

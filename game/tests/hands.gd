@@ -202,6 +202,8 @@ func paintings() -> void:
 		check(Kit.post_bold.get_string_size(q[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 34).x < 824 and Kit.post_italic.get_string_size(q[1], HORIZONTAL_ALIGNMENT_LEFT, -1, 26).x < 824 and Kit.post.get_multiline_string_size(q[2], HORIZONTAL_ALIGNMENT_LEFT, 421, 26).y <= 236, "the paper about %s fits" % id)
 	for id: String in Story.ODDITIES:
 		check(Photos.REPLIES.has(id), "what the forum says about " + id)
+	for who: String in Photos.SAYS:
+		check(ResourceLoader.exists("res://voices/%s.ogg" % Sound.voice_key(who, Photos.SAYS[who])), who + "'s words to the camera")
 	var im := Image.create(200, 160, false, Image.FORMAT_RGB8)
 	Photos.keep(im, "duckpond")
 	check(Photos.tex("duckpond") != null, "a photo is kept")
