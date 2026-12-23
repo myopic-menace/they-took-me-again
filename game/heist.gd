@@ -181,7 +181,7 @@ func steps() -> Array:
 			await say("Norb", "I'm in. The leaflet says there's an office, behind the Hall of Hats. That's where they keep the keys.")
 			g.hush()
 			g.loose()
-			s.now["sub"] = "It's in the guards' office, past the Hall of Hats. Stay out of the yellow. %s to sneak." % Controls.key("sneak"),
+			s.now["sub"] = "It's in the guards' office, past the Hall of Hats. Stay out of the yellow. {sneak} to sneak.",
 		"on": {"@Late Visitor": _visitor, "fj_key": func() -> void:
 				await talk([["Norb", "The key. On a hook. Under a sign that says \"KEY\". They're not even PRETENDING."], ["Norb", "And there's a log book. \"11:30. Man on roof. Said hello. No reply. Put kettle on.\""], ["Norb", "...Who ELSE is robbing this place TONIGHT?"]])
 				Sound.play("key")

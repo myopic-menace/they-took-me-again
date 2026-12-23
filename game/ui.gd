@@ -420,10 +420,23 @@ func handle(e: InputEvent) -> bool:
 func goal(text: String, sub := "") -> void:
 	goal_box.visible = text != ""
 	goal_label.text = text
-	goal_sub.text = sub
+	_goal_words = sub
+	goal_sub.text = Controls.words(sub)
 	goal_sub.visible = sub != ""
 	goal_box.size = Vector2.ZERO
 	goal_box.set_deferred("size", Vector2.ZERO)
+
+
+var _goal_words := "" # with the buttons still to be filled in
+var _was_pad := false
+
+
+## He's put the keyboard down, or picked it up.
+func _buttons() -> void:
+	if _was_pad == Controls.pad: return
+	_was_pad = Controls.pad
+	goal_sub.text = Controls.words(_goal_words)
+	if talk_more.text != "": talk_more.text = "%s  next" % Controls.key("use")
 
 
 func case_line(text: String, sub: String) -> void:
@@ -537,6 +550,7 @@ func show_moods(list: Array) -> void:
 
 
 func _process(dt: float) -> void:
+	_buttons()
 	if talk.visible and not _full:
 		_shown += dt * speed
 		talk_text.visible_characters = int(_shown)
