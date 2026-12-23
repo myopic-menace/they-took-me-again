@@ -16,7 +16,7 @@ part second --from=sneak1 --until=card & pids+=($!)
 part third --from=card --until=arrive & pids+=($!)
 part fourth --from=arrive --until=alarm & pids+=($!)
 part fifth --from=alarm & pids+=($!)
-part cases --from=bill --until=tail --cases & pids+=($!)
+for q in 1 2 3 4; do part cases$q --from=bill --until=tail --cases --half=$q & pids+=($!); done
 for q in 1 2 3 4; do part ending$q --from=after --cases --half=$q & pids+=($!); done
 part air --from=after --air & pids+=($!)
 part life --from=after --life & pids+=($!)
