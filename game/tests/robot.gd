@@ -272,7 +272,7 @@ func _process(dt: float) -> void:
 	stuck += dt
 	if stuck > 90.0:
 		var where := g.norb.position if g.norb else Vector3.ZERO
-		fail("stuck. busy %d, in %s at %s, goal %s, near '%s', open cases %s" % [g.busy, G.place, where, g.story.goal_id(), g.near, Cases.LIST.map(func(c: Dictionary) -> String: return c.id).filter(func(k: String) -> bool: return int(G.cases.get(k, 0)) >= 0)])
+		fail("stuck. busy %d, in %s at %s, goal %s, route %s, near '%s', open cases %s" % [g.busy, G.place, where, g.story.goal_id(), g.place.path(g.norb.position, g.place.things[g.story.goal_id()].at) if g.place.things.has(g.story.goal_id()) else [], g.near, Cases.LIST.map(func(c: Dictionary) -> String: return c.id).filter(func(k: String) -> bool: return int(G.cases.get(k, 0)) >= 0)])
 		return
 	if g.busy > 0 or g.norb == null or g.ui.black.color.a > 0.9:
 		return

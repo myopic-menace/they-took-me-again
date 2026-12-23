@@ -301,6 +301,18 @@ const LIST := [
 			["Zib", "...Mine packed me a jacket."], ["Norb", "Zib. Do you ever think our mothers might be..."], ["Zib", "What?"], ["Norb", "No. No, it's too big. Even for US."]],
 		"truth": "He'd never been outside either. He went because of a blurry picture of me, going to get the mail.", "end": "There's a coat check ticket in his beard. \"HUMAN-CON. ONE MIRROR BALL, ON LOAN TO BARB. WANTED FOR TUESDAY. N.P.\""},
 
+	{"id": "lane89", "from": 7, "gift": "partyfedora", "title": "Vanishes For Weekend", "lead": "1989. My mother bowls a perfect game, and disappears for a WEEKEND. It was in the PAPER. I was five. Where was I? Where was SHE?",
+		"stops": [
+			{"at": "microfilm", "hint": "The old papers, in the library. Look up 1989.", "talk": [["Norb", "\"LOCAL MOTHER BOWLS PERFECT GAME, VANISHES FOR WEEKEND, WINS TROPHY.\""], ["Norb", "There's a picture of the parking lot. There's a clean rectangle in it. The size of a BUICK."], ["Norb", "\"FAMILY UNAVAILABLE FOR COMMENT. SON UNDER TABLE.\" ...That's me. I'm SON UNDER TABLE."]]},
+			{"at": "crate89", "place": "basement", "hint": "Mom's crate, marked 1989. It's in her storage room, in the basement.", "talk": [["Norb", "One bowling shoe. Right foot. One slipper. A program: \"LEAGUE FINAL. THURSDAY.\""], ["Norb", "And a birthday card. \"FIVE TODAY!\" It's got a rocket on it."], ["Norb", "That was my BIRTHDAY. She went to space on my BIRTHDAY?"]]},
+			{"at": "@Mom", "hint": "Ask Mom. She's in the kitchen. Ask her NICELY.", "talk": [["Norb", "Mother. 1989. Lane five. Start talking."], ["Mom", "Oh, honey. You've found the slipper."], ["Norb", "You left me under a TABLE."], ["Mom", "...I did, sweetheart. Sit down. I'll put the tenders in. It's a long one."]], "story": "b_party"}],
+		"at": "@Mom", "hint": "Talk to Mom.", "talk": [["Norb", "..."], ["Norb", "I don't remember ANY of that."], ["Mom", "You wouldn't, hon. You had a lot of frosting."], ["Mom", "By Monday, you'd got a coat hanger on the roof. I asked what it was for. You said you'd forgotten. But it was IMPORTANT."]],
+		"q": ["\"So I got the crystal from ZIB?\"", "\"They've still got the Buick.\"", "\"I was looking for YOU.\""], "right": 2,
+		"wrong": ["Your father soldered it in himself. It's never once picked up the ball game.", "It's in a museum, hon. They dust it. It's never been so clean.", ""],
+		"after": [["Norb", "All this time. The dish. The string. Eleven thousand posts. I thought I was looking for ALIENS."], ["Mom", "You said you'd find them. And tell them to give me back."], ["Norb", "...You were upstairs."], ["Mom", "I was upstairs, sweetheart."], ["Norb", "..."],
+			["Mom", "Do you know what I thought, every night, when I heard that radio go on? I thought: he's still coming to get me."], ["Norb", "There's a lot of dust in this kitchen."], ["Mom", "I know, love. I'll get a cloth."], ["Mom", "Here. You never wore your party hat."]],
+		"truth": "I wasn't looking for aliens. I was looking for Mom. She was upstairs the whole time.", "end": "There's a second banner, folded up in the crate. Same staples. \"HAPPY BIRTHDAY NOR...\" and the rest's been cut off. For REUSE."},
+
 	{"id": "vote", "from": 7, "needs": ["mayor"], "gift": "boater", "title": "The Mayor Fell Over", "lead": "The mayor's cardboard. I've made my peace with that. But he's been leaning. For WEEKS. Somebody ought to check on him. Carefully. With one finger.",
 		"stops": [
 			{"at": "mayor", "place": "pudding", "hint": "The town square. Check on the mayor. GENTLY.", "talk": [["Norb", "Mr. Mayor? It's me. I know. I KNOW you know I know."], ["Norb", "I'm just going to straighten your tie. It's painted on. That's fine. That's..."], [null, "slam"], ["Norb", "..."], ["Norb", "Nobody saw that."]], "story": "m_fall"}],

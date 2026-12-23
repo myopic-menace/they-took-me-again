@@ -287,6 +287,10 @@ func _hat(m: Kit.Mesher, hat: String, y: float) -> void:
 			_brim(m, y, Color("3a3a44"), Color("d83a3a"))
 			m.ball(Vector3(-0.19, y - 0.13, 0.02), Vector3(0.05, 0.07, 0.06), Color("1c1c20")).ball(Vector3(0.19, y - 0.13, 0.02), Vector3(0.05, 0.07, 0.06), Color("1c1c20"))
 			m.bar(Vector3(0.2, y - 0.15, 0.05), Vector3(0.12, y - 0.25, 0.22), 0.012, Color("1c1c20")).ball(Vector3(0.11, y - 0.25, 0.23), Vector3(0.025, 0.02, 0.025), Color("d83a3a"), 0, 1.4)
+		"partyfedora":
+			_brim(m, y, Color("4a7ad0"), Color("ffd05a"))
+			m.cyl(Vector3(0, y + 0.13, 0), 0.115, 0.01, 0.26, Color("e05a8a"), 0, 0.05, 14).ball(Vector3(0, y + 0.4, 0), Vector3(0.045, 0.045, 0.045), Color("ffe8a0"), 0, 0.2)
+			for i in 7: m.ball(Vector3(cos(i * 2.4) * (0.1 - i * 0.008), y + 0.17 + i * 0.024, sin(i * 2.4) * (0.1 - i * 0.008)), Vector3(0.017, 0.017, 0.017), Color("ffe08a"), 0, 0.2, 4, 6)
 		"boater":
 			m.cyl(Vector3(0, y, 0), 0.25, 0.25, 0.025, Color("ecdcae"), 0, 0, 20).cyl(Vector3(0, y + 0.02, 0), 0.155, 0.155, 0.12, Color("ecdcae"), 0, 0, 18).cyl(Vector3(0, y + 0.03, 0), 0.16, 0.16, 0.05, Color("c83a32"), 0, 0, 18).cyl(Vector3(0, y + 0.045, 0), 0.162, 0.162, 0.018, Color("f4f0ea"), 0, 0, 18)
 			m.ball(Vector3(0.1, y + 0.07, 0.13), Vector3(0.045, 0.045, 0.015), Color("3a6ac8"), 0, 0.2)

@@ -688,9 +688,9 @@ func _look(dt: float, at: Vector3) -> void:
 
 func _hide_unseen() -> void:
 	for q: Array in _indoors:
-		var n: Node3D = q[0]
-		if not is_instance_valid(n):
+		if not is_instance_valid(q[0]): # taken away
 			continue
+		var n: Node3D = q[0]
 		var c: Vector2i = q[1]
 		var on := false
 		for o: Vector2i in [Vector2i.ZERO, Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
