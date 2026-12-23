@@ -145,7 +145,7 @@ CAST.update({
     'Golf whisperer': ({'bm_george': 0.5, 'af_nicole': 0.5}, 0.84, SET),
     'A calm lady': ({'af_nicole': 0.8, 'bf_emma': 0.2}, 0.86, SET),
     'The Time Lady': ({'bf_alice': 0.6, 'bf_isabella': 0.4}, 0.92, PHONE)})
-for name in ('Lonesome Lou', 'Sheriff Buckley', 'June', 'Earl', 'Kevin'):
+for name in ('Lonesome Lou', 'Sheriff Buckley', 'June', 'Earl', 'Kevin', 'Norb', 'Mom', 'Gus', 'Wanda', 'Dot', 'Brad', 'Kiran', 'Ms. Quill', 'Mrs. Hendershot'):
     CAST[name + ', radio'] = CAST[name][:2] + (CAST[name][2] + ',' + SET,)
 CAST['The Numbers'] = CAST['Mrs. Hendershot'][:2] + (CAST['Mrs. Hendershot'][2] + ',' + SET,)
 CAST.update({
@@ -238,7 +238,7 @@ def lines():
             found[key(who, line)] = (who, line)
 
     story = read('story.gd') + '\n' + read('wednesday.gd') + '\n' + read('moon.gd') + '\n' + read('mayor.gd') + '\n' + read('school.gd') + '\n' + read('nightsky.gd') + '\n' + read('noel.gd') + '\n' + read('flock.gd').split('class Press')[0] + '\n' + read('plant.gd').split('class Boat')[0] + '\n' + read('lint.gd').split('class Creep')[0] + '\n' + read('noir.gd').replace('[ME, ', '["Norb, narrating", ').replace('say(ME, ', 'say("Norb, narrating", ').split('class Lamp')[0] + '\n' + read('sim.gd').split('class Wiggle')[0] + '\n' + read('hair.gd').split('class Scan')[0] + '\n' + read('decaf.gd') + '\n' + read('quest.gd').split('class Roll')[0] + '\n' + read('heist.gd').split('class Rope')[0] + '\n' + read('tuesday.gd').split('class Called')[0] + '\n' + read('ohio.gd').split('class Commute')[0]
-    for src in (story, read('game.gd'), read('cases.gd'), read('chores.gd'), read('onair.gd'), read('life.gd')):
+    for src in (story, read('game.gd'), read('cases.gd'), read('chores.gd'), read('onair.gd'), read('openline.gd'), read('life.gd')):
         for row in src.split('\n'):
             m = re.search(r'\bsay\(' + STR + r', (.*)', row)
             if m:
@@ -284,6 +284,25 @@ def lines():
     for k in ('HELLOS', 'DONE'):
         for s in re.findall(STR, re.search('const ' + k + r' := \[(.*)\]', tips).group(1)):
             add('Norb', s)
+    watch = read('stakeout.gd')
+    for block in watch[watch.index('const LIST'):watch.index('## What he writes')].split('{"id": ')[1:]:
+        who = re.search('"who": ' + STR, block).group(1)
+        them, notes = ('Mom', 'Mom') if who == 'Norb' else (who, 'Norb')
+        add('Norb', re.search('"from": ' + STR, block).group(1))
+        for l in re.findall(r'\["\d+:\d+", ' + STR, block):
+            add(notes, l)
+        for claim, reply in re.findall(r'\[' + r'"(?:[^"\\]|\\.)*", ' + STR + ', ' + STR + r'\][,\]]', block[block.index('"says"'):block.index('"after"')]):
+            add('Norb', claim)
+            add(them, reply)
+        for by, l in re.findall(r'\[' + STR + ', ' + STR + r'\]', block[block.index('"after"'):]):
+            add(by, l)
+    for l in re.findall(STR, watch[watch.index('const BLINKED'):watch.index('static func find')]):
+        add('Norb', l)
+    down = read('openline.gd')
+    for l in re.findall(r'\n\t' + STR + ',', down[down.index('const MOM'):down.index('const POSTS')]):
+        add('Mom', l)
+    for l in re.findall(r'\t\["(?:[^"\\]|\\.)*", ' + STR + r'\]', read('notices.gd')):
+        add('Norb', l)
     dreams = read('dreams.gd')
     for row in dreams[:dreams.index('const FOLK')].split('\n'):
         for who, l in re.findall(r'\[' + STR + ', ' + STR + r'\]', row) + re.findall(r'\[' + STR[:0] + r'"(?:[^"\\]|\\.)*", ' + STR + ', ' + STR + r'\]', row):

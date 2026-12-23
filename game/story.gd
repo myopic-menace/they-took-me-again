@@ -327,6 +327,8 @@ func use(id: String) -> void:
 		"radio":
 			await OnAir.rig(self)
 		"redphone": await Tips.answer(self)
+		_ when id.begins_with("so_"): await Stakeout.sit(self, id)
+		_ when id.begins_with("nt_"): await Notices.use(self, id)
 		"campfire":
 			var k := await g.play(Chores.play("marsh"))
 			G.nerve = minf(1.0, G.nerve + 0.3)
@@ -770,6 +772,8 @@ func verb(id: String) -> String:
 		return v[id]
 	if now.has("horde") and id.begins_with("@") and not now.on.has(id): return "Shove"
 	if id.begins_with("dc_pot"): return "Fill up"
+	if id.begins_with("so_"): return Stakeout.verb(id)
+	if id.begins_with("nt_"): return {"nt_mom": "Read Mom's note", "nt_jigsaw": "Look at the jigsaw"}.get(id, "Read the sign")
 	if case_at(id) != "" and not id.begins_with("@"):
 		return "Investigate: " + g.place.things[id].name
 	if id.begins_with("@"):
@@ -1041,6 +1045,8 @@ func people(p: String) -> void:
 			pl.person("Dad", 12.2, 2.4, 180)
 	if p == "basement" and at_least("signs"):
 		pl.unlock("storage_door")
+	Stakeout.furnish(pl)
+	Notices.furnish(pl, g.norb.position if g.norb else Vector3(-999, 0, -999))
 	g.life.fill()
 
 
@@ -1169,7 +1175,7 @@ func _computer(extra := {}) -> String:
 	var where := ""
 	var did := ""
 	while true:
-		var q := {"apps": [["DoYourOwn", f + Net.threads()], ["Mail", _mail()], ["Shop", _shop()], ["Web", []], ["Buddies (%d)" % Net.unread() if Net.unread() > 0 else "Buddies", []]]}
+		var q := {"apps": [["DoYourOwn", f + OpenLine.posts() + Net.threads()], ["Mail", _mail()], ["Shop", _shop()], ["Web", []], ["Buddies (%d)" % Net.unread() if Net.unread() > 0 else "Buddies", []]]}
 		if where != "":
 			q.where = where
 		var m := Net.Browser.new(q)

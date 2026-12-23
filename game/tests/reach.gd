@@ -8,6 +8,9 @@ func go():
 	for n in ["ship","basement","pudding","farm","home","zib","audit","east","bunker","moon","mall","hill","con","lake","fair","office","lanes89","dream","school","under","noel","noelbase","noelroof","plant","lint","noir","sim","airport","quest","museum","ohioland"]:
 		var p=P.make(n); root.add_child(p)
 		for dd in p.doors: dd.lock=""
+		for q in load("res://stakeout.gd").LIST: # his lawn chairs, all of them
+			if q.place == n: p.put("lawnchair", q.chair[0], q.chair[1], q.chair[2], {}, {"id": "so_" + q.id, "free": true, "reach": 1.3})
+		load("res://notices.gd").furnish(p)
 		p._mark_paths()
 		var start = p.spots.values()[0]
 		# reachability

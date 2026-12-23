@@ -19,6 +19,7 @@ const STATIONS := [
 	["zib", 83.0, "Human Facts", 2, [["The Radio", "WELCOME TO HUMAN FACTS. FACT ONE. HUMANS KEEP THEIR BONES ON THE INSIDE. WE THINK."], ["The Radio", "FACT TWO. WHEN A HUMAN IS HAPPY, IT SHOWS YOU ITS TEETH. DO NOT RUN."], ["The Radio", "FACT THREE. EVERY HUMAN HAS A \"DENTIST\". IT IS A KIND OF ENEMY."], ["The Radio", "FACT FOUR. MOTHER, I AM ON THE AIR. MOTHER. YES. THE BLUE BOWL."]]],
 	["teens", 89.0, "Two people breathing", 1, [["June, radio", "You hang up."], ["Earl, radio", "No, YOU hang up."], ["June, radio", "...Are you still there?"], ["Earl, radio", "I'm still here."], ["June, radio", "...Who's that third one breathing?"]]],
 	["moon", 95.0, "Moonway Services, on hold", 6, [["Kevin, radio", "Thank you for holding for Moonway Services. Your call is important to us."], ["Kevin, radio", "You are number... one. In the queue. You've been number one since 1972."], ["Kevin, radio", "While you wait, did you know the Moon is mostly parking?"]]],
+	["open", 99.0, "Open Line, on WPUD", 1, OpenLine.CALLS],
 ]
 
 ## The Basement Hour. Each call: who, what they say, three answers, and what each one gets him: [new listeners, talk].
