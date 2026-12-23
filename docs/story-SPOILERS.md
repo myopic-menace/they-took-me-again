@@ -33,6 +33,8 @@ WPUD Hill opens with chapter four. The accordion record broke in 1983 and Lou ha
 
 The Basement Hour (onair.gd): five shows, one each from chapters 2, 3 and 4 and two after the story. The last is live from WPUD, once `deadair` and `squeeze` are closed; the second listener was Zib all along.
 
+Lake Disappointment (`lake`) opens with chapter four. The monster is Ranger Peg's 1974 parade float (`dessie`). The Order of the Brim is nineteen husbands having a sit down, led by Mr. Hendershot, who isn't dead (`brim`). After the story: Todd has been winning at hide and seek since 1986 (`todd`), and the raccoons only want a plate left out (`rustle`).
+
 Kevin on the Moon is Mrs. Hendershot's son. She isn't nosy, she waves at the Moon every night at nine (`postcard`, after the story).
 
 Each has a few stops, one question and a loose end. They open as chapters start (`from`) or after a step (`since`). The last one, Bingo Is Cancelled, only opens after the story, so the party is always the true ending.

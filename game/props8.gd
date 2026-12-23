@@ -55,5 +55,4 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 			m.box(v(0.05, 1.89, 0.04), v(0.28, 0.04, 0.01), Color("181620")).box(v(0.05, 1.94, 0.04), v(0.15, 0.08, 0.01), Color("181620"))
 			m.say(v(0, 1.05, 0.03), v(0, 0, 0), "I WANT TO\nBELIEVE IN\nELBOWS", 0.09, Color("8affc8"))
 		_:
-			push_error("no such prop: " + kind)
-			m.box(v(0, 0.5, 0), v(1, 1, 1), Color.MAGENTA)
+			Props9.build(kind, m, o)

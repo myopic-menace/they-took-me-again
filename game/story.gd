@@ -135,7 +135,7 @@ func _enter(fresh := false) -> void:
 
 
 func _door_of(p: String) -> String:
-	return {"basement": "room", "pudding": "hall", "farm": "arrive", "ship": "corridor", "home": "arrive", "zib": "stairs", "audit": "door", "moon": "parking", "mall": "bus", "hill": "bus", "east": "bus", "bunker": "landing", "con": "door"}[p]
+	return {"basement": "room", "pudding": "hall", "farm": "arrive", "ship": "corridor", "home": "arrive", "zib": "stairs", "audit": "door", "moon": "parking", "mall": "bus", "hill": "bus", "east": "bus", "bunker": "landing", "con": "door", "lake": "bus"}[p]
 
 
 func done(flag: String) -> void:
@@ -204,7 +204,7 @@ func use(id: String) -> void:
 			if at_least("board"): await _bus()
 			elif at_least("beds"): await _travel("east", "bus")
 			else: g.bark("The Number 9. It goes to Route 9. There's nothing out there but mattresses. That's how they WANT it.")
-		"busback", "mallbus", "hillbus":
+		"busback", "mallbus", "hillbus", "lakebus":
 			if at_least("board"): await _bus()
 			else: await _travel("pudding", "busstop")
 		"claw":
@@ -239,6 +239,13 @@ func use(id: String) -> void:
 		"pc": await _computer()
 		"radio":
 			await OnAir.rig(self)
+		"campfire":
+			var k := await g.play(Chores.play("marsh"))
+			G.nerve = minf(1.0, G.nerve + 0.3)
+			g.bark("It's gone. I ate it. It was a thousand degrees. I regret NOTHING." if k > 0.5 else "I'll tell everyone I like them black.")
+		"thedon":
+			Sound.play("chitter", -4.0)
+			g.bark("The Don. We don't use names out here. He gave me a nod." if int(G.cases.get("rustle", 0)) < 0 else "He's a raccoon. In a hat. He's washing a nickel. He hasn't looked up.")
 		"wpudmic":
 			if OnAir.next("hill").is_empty(): look(id)
 			else: await OnAir.broadcast(self, OnAir.next("hill"))
@@ -284,9 +291,9 @@ func use(id: String) -> void:
 		_: look(id)
 
 
-## The Number 9 goes everywhere there is. There are four stops.
+## The Number 9 goes everywhere there is. There are five stops.
 func _bus() -> void:
-	var stops := [["pudding", "Pudding Falls", "busstop"], ["east", "Route 9", "bus"], ["mall", "Pudding Plaza", "bus"], ["hill", "WPUD Hill", "bus"]].filter(func(q: Array) -> bool: return q[0] != G.place)
+	var stops := [["pudding", "Pudding Falls", "busstop"], ["east", "Route 9", "bus"], ["mall", "Pudding Plaza", "bus"], ["hill", "WPUD Hill", "bus"], ["lake", "Lake Disappointment", "bus"]].filter(func(q: Array) -> bool: return q[0] != G.place)
 	g.lock()
 	var n := Cases.next(G.follow) if case_id() != "" else {}
 	var want: String = n.get("place", "pudding") if not n.is_empty() else now.place
@@ -296,7 +303,7 @@ func _bus() -> void:
 			right = i
 	var names := stops.map(func(q: Array) -> String: return q[1])
 	names.append("(Stay here)")
-	await say("Norb", "The Number 9. Four stops. No bathroom.")
+	await say("Norb", "The Number 9. Five stops. No bathroom.")
 	var i := await g.ask(names)
 	right = -1
 	g.hush()
@@ -324,7 +331,7 @@ func cases_open() -> bool:
 
 ## The case that wants this thing looked at next: the one he is following first, then any.
 func case_at(id: String) -> String:
-	if not cases_open() or G.place not in ["pudding", "basement", "east", "home", "moon", "mall", "hill"]:
+	if not cases_open() or G.place not in ["pudding", "basement", "east", "home", "moon", "mall", "hill", "lake"]:
 		return ""
 	var l: Array = [G.follow] if G.follow != "" else []
 	for c: Dictionary in Cases.LIST:
@@ -381,13 +388,17 @@ func _case(k: String) -> void:
 		return
 	await _case_talk(c.talk)
 	g.lock()
+	var by := (c.at as String).substr(1) if (c.at as String).begins_with("@") else "Norb"
+	if g._robot: # it never gets one wrong, so it only checks the words are there
+		for w: String in c.wrong:
+			g._robot.check_voice(by, w)
 	while true:
 		right = c.right
 		var i := await g.ask(c.q)
 		right = -1
 		if i == c.right:
 			break
-		await say((c.at as String).substr(1), c.wrong[i])
+		await say(by, c.wrong[i])
 	Sound.play("slam")
 	g.stage.shake = 0.35
 	g.loose()
@@ -396,6 +407,8 @@ func _case(k: String) -> void:
 	G.follow = ""
 	G.cred += 5
 	G.listeners += int(c.get("listeners", 0))
+	if c.has("gift") and c.gift not in G.owned:
+		G.owned.append(c.gift)
 	Sound.play("win")
 	g.ui.toast("CASE CLOSED: " + c.title, c.truth, UI.AMBER)
 	g.ui.toast("Loose end", c.end, Color("ff8a7a"))
@@ -589,6 +602,7 @@ func verb(id: String) -> String:
 		"down", "zibdown": return "Go downstairs"
 		"pc": return "Use the computer"
 		"radio": return "Tune the radio" if OnAir.next("basement").is_empty() else "Go on the air"
+		"campfire": return "Toast a marshmallow"
 		"wpudmic": return "Look at the microphone" if OnAir.next("hill").is_empty() else "Go on the air. For real."
 		"cork": return "Look at The Board"
 		"cabinet": return "Open the case files"
@@ -622,9 +636,9 @@ func _way(p: String, a: String) -> String:
 	if p == "con" and G.place != "con":
 		p = "home"
 		if G.place == "home": return "contube"
-	if G.place == "hill" and p != "hill":
-		return "hillbus"
-	if p == "hill" and G.place != "hill": # the same bus as the mall
+	if G.place in ["hill", "lake"] and p != G.place:
+		return G.place + "bus"
+	if p in ["hill", "lake"] and G.place != p: # the same bus as the mall
 		p = "mall" if G.place != "mall" else "pudding"
 	if p != G.place:
 		a = {"basement>pudding": "up", "pudding>basement": "down", "pudding>farm": "farmsign", "farm>pudding": "townsign", "basement>farm": "up", "farm>basement": "townsign", "home>zib": "zibdown", "zib>home": "zup",
@@ -770,6 +784,14 @@ func people(p: String) -> void:
 			if int(G.cases.get("hangup", 0)) != 0:
 				pl.person("June", 11.0, 28.2, 90)
 				pl.person("Earl", 7.8, 28.2, 270)
+		"lake":
+			pl.person("Ranger Peg", 29.8, 23.4, 200)
+			pl.person("The Grand Brim", 14.0, 34.4, 0)
+			pl.person("Brother Len", 10.9, 38.6, 60, "sit")
+			pl.person("Brother Gerald", 17.1, 38.6, 300, "sit")
+			var t := int(G.cases.get("todd", 0))
+			if t < 0 or t >= 3:
+				pl.person("Todd", 31.6, 35.2, 30)
 		"moon":
 			pl.person("Kevin", 38.0, 5.7, 0)
 			if G.did("moon_left"):
@@ -811,6 +833,11 @@ const CHATS := {
 	"Dot": [["Pump four's haunted. Pump four doesn't exist."], ["Someone bought all the corn nuggets and paid in buttons."], ["A cow came in. Tried to use the phone."], ["Barb bought eight pounds of beef and a \"get well soon\" balloon that says \"GET WELL SOON, PLANET\"."], [""], ["We're out of everything. People panicked and bought blue."], ["Vleem fella came in. Paid in buttons. EXACT change."]],
 	"Brad": [["What's up, Debunkers! Oh. It's you."], ["Zzz... it was a weather balloon... zzz"], ["I debunked cows once. Whole species."], ["I don't believe in Thursdays."], [""], ["It's a hologram. It's a hologram. It's a hologram. Hold me."], ["New channel. \"Brad Believes\". Nine subscribers. They're all so NICE."]],
 	"Gus": [["Howdy."], ["Howdy."], ["They're good folks, up there. Bad with cows, but they try.", "Last time they gave me a robe."], ["Fluffy robe. Three sleeves."], [""], ["Told you. Five stars."], ["Forty six cows, and one that writes."]],
+	"Ranger Peg": [["There's no monster. It's behind you. There's no monster."], [""], [""], ["Pip's my niece. She got the falls. I got the lake. We don't talk about who won."], ["Canoes are out. They've all got a hole in. Same height. I've got a THEORY.", "You can swim. I just wouldn't."], [""], ["Gift shop's doing great. We sell a T shirt. \"I SAW NOTHING AT LAKE DISAPPOINTMENT\".", "She came up at dawn. I gave her a wave."]],
+	"The Grand Brim": [["Shh. We're sitting."], [""], [""], [""], ["The Brim sees all. The Brim says nothing. The Brim's got a bad back.", "Speak, brother. Briefly."], [""], ["You're a member by MAIL, son. Go home and write to us.", "Tell Ida I said hello. No, don't. I'm dead."]],
+	"Brother Len": [["Shh."], [""], [""], [""], ["Two hours. Not one word. It's better than Florida.", "...He's talking. Gerald, he's TALKING."], [""], ["I haven't had a conversation since 1998. This one's fine."]],
+	"Brother Gerald": [["Shh."], [""], [""], [""], ["Nice hat. That's all. That's all I'm going to say.", "I told her I'm a wizard now. She said, \"Take a sweater.\""], [""], ["I sell carpet. But out here? Out here, I'm still tired."]],
+	"Todd": [["Shh! I'm HIDING."], [""], [""], [""], [""], [""], ["You got to forty. Then you had a soda. That's CHEATING.", "Who's president? No. Don't tell me. It's a TRICK."]],
 	"Blad": [["Debunked."], [""], [""], [""], [""], [""], ["You're a guy in a suit. ...Whose suit IS it? It's very good.", "I've got a new show. \"Blad Was Wrong\". It's mostly me, sighing."]],
 	"Professor Gloob": [["Any questions?"], [""], [""], [""], [""], [""], ["A real one! May I see the knee? ...Oh. Oh, it's just a CORNER.", "I wrote nine books about you. I'd like to apologize for the first eight."]],
 	"Costume seller": [["Skin And Things. How can I help?"], [""], [""], [""], [""], [""], ["We've sold out of you, sir. You're this year's look.", "Would sir like a second nose? On the house."]],

@@ -25,6 +25,7 @@ static func make(which: String) -> Place:
 		"mall": Places3.mall(p)
 		"hill": Places4.hill(p)
 		"con": Places5.con(p)
+		"lake": Places6.lake(p)
 	p.finish()
 	return p
 

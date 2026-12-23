@@ -1,0 +1,460 @@
+class_name Camp
+## The small games out at Lake Disappointment: rowing in the fog, tipping hats, three cups and a raccoon, and a marshmallow.
+
+
+# ================================================================ the lake
+class Row extends Mini:
+	## Row up the lake in the fog, round the logs. Then photograph what's out there.
+	var x := 0.0
+	var vel := 0.0
+	var went := 0.0 # 0 to 1
+	var bump := 0.0
+	var bumps := 0
+	var things: Array = [] # [x, y, kind]
+	var next := 1.0
+	var said := "It's so quiet out here. I hate it."
+	var said_t := 2.4
+	var seen := 0.0
+	var shot := false
+	const DUCKS := ["Decoy. It's a DECOY. Whose?", "Paddle! LEFT paddle! Other LEFT!", "I'm a natural. A natural DISASTER.", "Was that a LOG? Do logs BLINK?"]
+
+	func step(dt: float) -> void:
+		if ended:
+			return
+		said_t -= dt
+		bump = maxf(0.0, bump - dt)
+		if went >= 1.0:
+			seen += dt
+			return
+		vel = lerpf(vel, Controls.stick().x * 330.0, 1.0 - exp(-dt * 2.2))
+		x = clampf(x + vel * dt, -330, 330)
+		var fast := 0.25 if bump > 0.0 else 1.0
+		went += dt * 0.045 * fast * (1.2 if Settings.easy else 1.0)
+		next -= dt * fast
+		if next <= 0.0 and went < 0.92:
+			next = randf_range(0.8, 1.25)
+			things.append([clampf(x + randf_range(-190, 190), -330, 330), -40.0, randi() % 4])
+		for q: Array in things:
+			q[1] += dt * 210.0 * fast
+			if bump <= 0.0 and absf(q[1] - 400.0) < 34 and absf(q[0] - x) < (70 if q[2] < 2 else 46):
+				bump = 0.9
+				bumps += 1
+				q[1] += 60
+				Sound.play("bonk" if q[2] != 3 else "squeak")
+				say(DUCKS[mini(q[2], 3)] if q[2] == 3 else ["It hit ME!", "Ow! My BOW! ...My front!", "Who puts a LOG in a LAKE?"].pick_random())
+		things = things.filter(func(q: Array) -> bool: return q[1] < 640)
+		if went >= 1.0:
+			Sound.play("whoosh", -6.0, 0.5)
+			say("Oh. Oh, that is NOT a log.")
+
+	func say(s: String) -> void:
+		said = s
+		said_t = 1.9
+
+	func _input(e: InputEvent) -> void:
+		if ended or went < 1.0 or seen < 0.9 or shot or not Mini.pressed(e):
+			return
+		get_viewport().set_input_as_handled()
+		if absf(sin(seen * 1.1)) > 0.62:
+			shot = true
+			Sound.play("camera")
+			Sound.play("clue")
+			say("GOT IT. It's got a NECK. It's got... are those BOLTS?")
+			end(1.0 if bumps < 3 else 0.7, 2.6)
+		else:
+			Sound.play("camera")
+			say("That's water. I've photographed WATER.")
+
+	func _draw() -> void:
+		draw_rect(Rect2(Vector2.ZERO, size), Color("23414e"))
+		var c := size / 2
+		for i in 60:
+			var y := fposmod(i * 97.0 + went * 3600.0, size.y + 40) - 20
+			var w := 30.0 + (i * 37) % 70
+			draw_line(Vector2(fmod(i * 211.0, size.x), y), Vector2(fmod(i * 211.0, size.x) + w, y), Color(1, 1, 1, 0.07), 3)
+		for side: float in [-1.0, 1.0]: # the banks
+			for i in 13:
+				var y := fposmod(i * 71.0 + went * 3600.0, 923.0) - 60
+				draw_circle(Vector2(c.x + side * (500 + (i * 53) % 50), y), 74, Color("26402c"))
+				draw_circle(Vector2(c.x + side * (520 + (i * 53) % 50), y - 18), 52, Color("30503a"))
+		for q: Array in things:
+			var p := Vector2(c.x + q[0], q[1] + 130)
+			match q[2]:
+				0, 1:
+					draw_line(p - Vector2(58, 8), p + Vector2(58, 8), Color("4a3524"), 26)
+					draw_circle(p + Vector2(58, 8), 13, Color("a88858"))
+					draw_line(p - Vector2(10, 0), p + Vector2(4, -30), Color("4a3524"), 9)
+				2:
+					draw_circle(p, 26, Color("5a5a56"))
+					draw_circle(p - Vector2(7, 7), 13, Color("74746e"))
+				3:
+					draw_circle(p, 19, Color("6a4a30"))
+					draw_circle(p + Vector2(14, -16), 11, Color("2a6a44"))
+					draw_rect(Rect2(p + Vector2(23, -17), Vector2(11, 6)), Color("e8a83a"))
+		# the boat, from above
+		var b := Vector2(c.x + x + (sin(t * 40.0) * 6.0 if bump > 0.0 else 0.0), 530)
+		var lean := vel / 330.0
+		draw_set_transform(b, lean * 0.3)
+		draw_colored_polygon(PackedVector2Array([Vector2(0, -92), Vector2(38, -40), Vector2(42, 40), Vector2(30, 66), Vector2(-30, 66), Vector2(-42, 40), Vector2(-38, -40)]), Color("4a7a6a"))
+		draw_colored_polygon(PackedVector2Array([Vector2(0, -74), Vector2(28, -34), Vector2(32, 36), Vector2(23, 56), Vector2(-23, 56), Vector2(-32, 36), Vector2(-28, -34)]), Color("6a5236"))
+		var oar := sin(t * 5.0) * 0.5
+		for s: float in [-1.0, 1.0]:
+			var tip := Vector2(s * 104, sin(oar) * 60)
+			draw_line(Vector2(s * 20, 6), tip, Color("a8845a"), 6)
+			draw_line(tip, tip + Vector2(s * 26, sin(oar) * 14), Color("c8a47a"), 15)
+		draw_circle(Vector2(0, 14), 27, Color("2b2a30"))
+		draw_circle(Vector2(0, 4), 25, Color("4a4756"))
+		draw_arc(Vector2(0, 4), 15, 0, TAU, 20, Color("8a2f36"), 4)
+		draw_set_transform(Vector2.ZERO)
+		if went >= 1.0: # there it is
+			var up := absf(sin(seen * 1.1)) * 190.0
+			var w := Vector2(c.x + 40, 300)
+			var body := Color("38564a")
+			for i in 3:
+				draw_circle(w + Vector2(-120 - i * 74, 30), 34 - i * 6, body)
+			draw_line(w + Vector2(0, 30), w + Vector2(18, 30 - up), body, 40)
+			draw_circle(w + Vector2(30, 22 - up), 32, body)
+			draw_colored_polygon(PackedVector2Array([w + Vector2(52, 8 - up), w + Vector2(112, 26 - up), w + Vector2(52, 40 - up)]), Color("b8803a"))
+			draw_circle(w + Vector2(38, 14 - up), 7, Color("f0e8a0"))
+			for i in 4: draw_circle(w + Vector2(10 + i * 3, 4 - up + i * 34), 3, Color("8a9a90") if up > i * 34 else body)
+			draw_rect(Rect2(w + Vector2(-330, 30), Vector2(500, 90)), Color("23414e"))
+			for i in 4: draw_line(w + Vector2(-300 + i * 110, 34 + (i % 2) * 8), w + Vector2(-220 + i * 110, 34 + (i % 2) * 8), Color(1, 1, 1, 0.3), 3)
+		for i in 7: # fog
+			var p := Vector2(fposmod(i * 260.0 + t * (14 + i * 3), size.x + 700) - 350, 70 + i * 34 + sin(t * 0.4 + i) * 20)
+			for k in 4: draw_circle(p + Vector2(k * 90, sin(k * 2.0) * 20), 110, Color(0.8, 0.88, 0.9, 0.045 + went * 0.03))
+		text(Vector2(40, 60), "THE UNSINKABLE III", 32, UI.GREEN, Kit.bold)
+		if went < 1.0:
+			bar(Vector2(40, 78), 260, went, UI.AMBER)
+			middle(Vector2(c.x, size.y - 36), "%s: row. Mind the logs." % Controls.key("move"), 26, UI.TEXT)
+		else:
+			middle(Vector2(c.x, size.y - 36), "%s takes the picture. Wait for the neck." % Controls.key("use"), 26, UI.AMBER)
+		if said_t > 0.0:
+			middle(Vector2(c.x, 150), said, 34, UI.AMBER, Kit.title)
+		if shot:
+			draw_rect(Rect2(Vector2.ZERO, size), Color(1, 1, 1, clampf(said_t - 1.5, 0, 0.8)))
+
+
+# ================================================================ the brim
+class Tip extends Mini:
+	## Two men, two hats. Do not tip first. Do not tip last.
+	const FOES := [["BROTHER GERALD", "He sells carpet.", 0.85], ["BROTHER LEN", "He's got a bad hip and a fast hand.", 0.66], ["THE GRAND BRIM", "He's never been out-tipped.", 0.52]]
+	var n := 0
+	var wait := 2.4
+	var owl := false # "now"
+	var since := 0.0
+	var pause := 0.0
+	var said := ""
+	var mine := 0.0
+	var theirs := 0.0
+	var won := false
+	var fake := 0.0
+	var tries := 0
+
+	func begin() -> void:
+		wait = randf_range(1.8, 3.6)
+
+	func step(dt: float) -> void:
+		if ended:
+			return
+		fake -= dt
+		if pause > 0.0:
+			pause -= dt
+			if pause <= 0.0:
+				if won:
+					n += 1
+				mine = 0.0
+				theirs = 0.0
+				owl = false
+				since = 0.0
+				said = ""
+				won = false
+				wait = randf_range(1.6, 4.2)
+				if n >= 3:
+					n = 2
+					end(1.0 if tries == 0 else 0.8)
+			return
+		if not owl:
+			var was := wait
+			wait -= dt
+			if n > 0 and was > 1.0 and wait <= 1.0 and randf() < 0.7: # something that isn't an owl
+				fake = 0.6
+				Sound.play("ribbit")
+			if wait <= 0.0:
+				owl = true
+				Sound.play("hoot")
+			return
+		since += dt
+		if since > float(FOES[n][2]) * (1.6 if Settings.easy else 1.0):
+			theirs = 1.0
+			lose("TOO SLOW. HE TIPPED. HE TIPPED SO SMOOTHLY.")
+
+	func lose(s: String) -> void:
+		said = s
+		tries += 1
+		pause = 1.9
+		Sound.play("bonk")
+
+	func _input(e: InputEvent) -> void:
+		if ended or pause > 0.0 or t < 0.4 or not Mini.pressed(e):
+			return
+		get_viewport().set_input_as_handled()
+		mine = 1.0
+		if owl:
+			won = true
+			said = ["M'BROTHER.", "M'LEN.", "M'GRAND BRIM."][n]
+			pause = 1.7
+			Sound.play("win")
+		else:
+			lose("THAT WAS A FROG. NEVER TIP TO A FROG." if fake > -0.4 and n > 0 else "TOO EAGER. HAVE SOME DIGNITY.")
+
+	func man(at: Vector2, side: float, robe: Color, tip: float, norb: bool) -> void:
+		var skin := Color("ecc4aa")
+		draw_colored_polygon(PackedVector2Array([at + Vector2(-46, 20), at + Vector2(46, 20), at + Vector2(74, 190), at + Vector2(-74, 190)]), robe)
+		draw_circle(at + Vector2(0, -14), 34, skin)
+		if norb:
+			draw_circle(at + Vector2(0, 14), 27, Color("6a4a2c"))
+			draw_circle(at + Vector2(side * 4, -8), 27, skin)
+			for x: float in [-10.0, 14.0]: draw_arc(at + Vector2(side * x, -14), 9, 0, TAU, 14, Color("201e22"), 3)
+		else:
+			for x: float in [-9.0, 13.0]: draw_circle(at + Vector2(side * x, -14), 4, Color.BLACK)
+			draw_line(at + Vector2(side * -12, 6), at + Vector2(side * 16, 6), Color("8a8078"), 9)
+		var lift := Vector2(side * 26, -34) * tip
+		draw_set_transform(at + Vector2(0, -44) + lift, side * tip * 0.5)
+		draw_line(Vector2(-56, 0), Vector2(56, 0), Color("2e2c34"), 12)
+		draw_rect(Rect2(-32, -36, 64, 34), Color("2e2c34"))
+		draw_rect(Rect2(-32, -12, 64, 9), Color("8a2f36"))
+		draw_set_transform(Vector2.ZERO)
+		var hand := at + Vector2(side * 44, -44) + lift if tip > 0.5 else at + Vector2(side * 56, 96)
+		draw_line(at + Vector2(side * 44, 40), hand, robe.darkened(0.15), 22)
+		draw_circle(hand, 13, skin)
+
+	func _draw() -> void:
+		frame("THE CHALLENGE OF THE BRIM", "Wait for the OWL. Then %s, to tip your hat. Not before." % Controls.key("use"))
+		var r := Rect2(area.position + Vector2(40, 62), Vector2(800, 410))
+		draw_rect(r, Color("141c26"))
+		draw_circle(r.position + Vector2(400, 90), 50, Color("e8e4d0"))
+		for i in 12: # the trees
+			var q := r.position + Vector2(34 + i * 66, 344)
+			var h := 190.0 + (i * 53) % 70
+			for k in 3: draw_colored_polygon(PackedVector2Array([q + Vector2(-34 + k * 7, -k * 52.0), q + Vector2(34 - k * 7, -k * 52.0), q + Vector2(0, -h + (2 - k) * 46)]), Color("1c2a2c").lightened((i % 3) * 0.02))
+		draw_rect(Rect2(r.position + Vector2(0, 340), Vector2(800, 70)), Color("22301f"))
+		var branch := r.position + Vector2(400, 176)
+		draw_line(branch - Vector2(90, 0), branch + Vector2(90, 8), Color("3a2a1e"), 9)
+		if owl or pause > 0.0 and since > 0.0:
+			draw_circle(branch + Vector2(0, -36), 32, Color("8a6a4a"))
+			for x: float in [-13.0, 13.0]:
+				draw_circle(branch + Vector2(x, -44), 12, Color("f0e8a0"))
+				draw_circle(branch + Vector2(x, -44), 6, Color.BLACK)
+			draw_colored_polygon(PackedVector2Array([branch + Vector2(-5, -36), branch + Vector2(5, -36), branch + Vector2(0, -24)]), Color("e8a83a"))
+			middle(branch + Vector2(0, -88), "HOO.", 40, UI.AMBER, Kit.title)
+		elif fake > 0.0:
+			draw_circle(branch + Vector2(-30, -14), 16, Color("5a9a4a"))
+			for x: float in [-9.0, 9.0]: draw_circle(branch + Vector2(-30 + x, -30), 7, Color("e0e8a0"))
+			middle(branch + Vector2(0, -88), "RIBBIT.", 32, Color("8aca7a"), Kit.title)
+		man(r.position + Vector2(170, 210), 1.0, Color("2b2a30"), mine, true)
+		man(r.position + Vector2(630, 210), -1.0, [Color("5a3a2a"), Color("2a4a4a"), Color("3a2250")][n], theirs, false)
+		middle(r.position + Vector2(630, 400), "%s. %s" % [FOES[n][0], FOES[n][1]], 20, UI.TEXT)
+		for i in 3:
+			draw_circle(r.position + Vector2(150 + i * 26, 394), 8, UI.GREEN if i < n or won and i == n else Color("3a4042"))
+		if said != "":
+			middle(r.position + Vector2(400, 300), said, 30, UI.GREEN if won else Color("ff8a6a"), Kit.title)
+
+
+# ================================================================ the raccoons
+class Cups extends Mini:
+	## Three cups, one tender, and a raccoon with very quick hands.
+	var where := [0, 1, 2] # which slot each cup is in
+	var at := [0.0, 1.0, 2.0]
+	var tender := 1
+	var n := 0
+	var swaps := 0
+	var swap: Array = []
+	var k := 0.0
+	var phase := "show" # show, shuffle, pick, tell
+	var clock := 0.0
+	var pick := 1
+	var said := ""
+	var right := false
+	const SAY := ["HE HISSED. THAT'S RESPECT.", "HE'S SWEATING. DO THEY SWEAT?", "HE'S PUSHED IT ACROSS. HE'S BOWED."]
+
+	func begin() -> void:
+		deal()
+
+	func deal() -> void:
+		Sound.play("chitter", -6.0)
+		phase = "show"
+		clock = 0.0
+		tender = randi() % 3
+		swaps = 4 + n * 2
+		pick = 1
+
+	func step(dt: float) -> void:
+		if ended:
+			return
+		clock += dt
+		match phase:
+			"show":
+				if clock > 1.5:
+					phase = "shuffle"
+					swap = []
+			"shuffle":
+				if swap.is_empty():
+					if swaps == 0:
+						phase = "pick"
+						return
+					swaps -= 1
+					var a := randi() % 3
+					swap = [a, (a + 1 + randi() % 2) % 3]
+					k = 0.0
+					Sound.play("tick", -8.0, 0.8)
+				k += dt * (2.0 + n * 0.75) * (0.7 if Settings.easy else 1.0)
+				var a: int = swap[0]
+				var b: int = swap[1]
+				var e := smoothstep(0.0, 1.0, minf(k, 1.0))
+				at[a] = lerpf(where[a], where[b], e)
+				at[b] = lerpf(where[b], where[a], e)
+				if k >= 1.0:
+					var w: int = where[a]
+					where[a] = where[b]
+					where[b] = w
+					at[a] = where[a]
+					at[b] = where[b]
+					swap = []
+			"tell":
+				if clock > 1.9:
+					if right:
+						n += 1
+						if n >= 3:
+							n = 2
+							phase = "over"
+							end(1.0)
+							return
+					deal()
+
+	func _input(e: InputEvent) -> void:
+		if ended or phase != "pick":
+			return
+		if e is InputEventMouseMotion:
+			pick = clampi(int((e.position.x - area.position.x - 140) / 200), 0, 2)
+		elif e.is_action_pressed("ui_left") or e.is_action_pressed("g_left"):
+			pick = maxi(0, pick - 1)
+		elif e.is_action_pressed("ui_right") or e.is_action_pressed("g_right"):
+			pick = mini(2, pick + 1)
+		elif Mini.pressed(e):
+			right = where[tender] == pick
+			said = SAY[n] if right else ["EMPTY. HE'S LAUGHING. IT'S A TERRIBLE LAUGH.", "A BOTTLE CAP. HE'S SELLING ME A BOTTLE CAP.", "NOTHING. HE'S ALREADY EATING IT."].pick_random()
+			Sound.play("win" if right else "bonk")
+			phase = "tell"
+			clock = 0.0
+		else:
+			return
+		get_viewport().set_input_as_handled()
+
+	func _draw() -> void:
+		frame("THREE CUPS AND A RACCOON", "Follow the tender. %s picks a cup." % Controls.key("use"))
+		var r := Rect2(area.position + Vector2(40, 62), Vector2(800, 410))
+		draw_rect(r, Color("1c241c"))
+		draw_rect(Rect2(r.position + Vector2(0, 270), Vector2(800, 140)), Color("5a4230"))
+		draw_rect(Rect2(r.position + Vector2(0, 270), Vector2(800, 8)), Color("7a5c40"))
+		var h := r.position + Vector2(400 + sin(t * 1.4) * 8, 120) # him
+		draw_circle(h + Vector2(0, 110), 92, Color("6a665f"))
+		for x: float in [-1.0, 1.0]:
+			draw_circle(h + Vector2(x * 52, -34), 22, Color("4a4642"))
+		draw_circle(h, 66, Color("7a7670"))
+		draw_rect(Rect2(h + Vector2(-62, -16), Vector2(124, 30)), Color("1e1c1e"))
+		for x: float in [-1.0, 1.0]:
+			draw_circle(h + Vector2(x * 26, -1), 10, Color("fff4c0"))
+			var look: float = (at[tender] - 1.0) * 4.0 if phase == "shuffle" else sin(t * 0.8) * 3.0
+			draw_circle(h + Vector2(x * 26 + look, 1), 5, Color.BLACK)
+		draw_circle(h + Vector2(0, 32), 22, Color("d8d4cc"))
+		draw_circle(h + Vector2(0, 24), 8, Color.BLACK)
+		draw_line(h + Vector2(-84, -52), h + Vector2(84, -52), Color("26242c"), 15)
+		draw_rect(Rect2(h + Vector2(-46, -98), Vector2(92, 46)), Color("26242c"))
+		draw_rect(Rect2(h + Vector2(-46, -68), Vector2(92, 11)), Color("8a2f36"))
+		var up := 0.0
+		if phase == "show": up = sin(clampf(clock / 1.3, 0, 1) * PI)
+		if phase == "tell": up = clampf(clock * 4.0, 0, 1)
+		for i in 3:
+			var back := 0.0
+			if swap.size() == 2 and i in swap: back = sin(k * PI) * (16 if i == swap[0] else -16)
+			var p := r.position + Vector2(200 + float(at[i]) * 200, 318 + back)
+			var lift := up if (phase == "show" and i == tender) or (phase == "tell" and (i == tender or where[i] == pick)) else 0.0
+			if i == tender and lift > 0.05:
+				draw_line(p + Vector2(-26, 28), p + Vector2(24, 20), Color("d08a30"), 24)
+				draw_circle(p + Vector2(24, 20), 13, Color("e0a040"))
+			var q := p - Vector2(0, lift * 90)
+			draw_colored_polygon(PackedVector2Array([q + Vector2(-36, -46), q + Vector2(36, -46), q + Vector2(52, 46), q + Vector2(-52, 46)]), Color("c8452f"))
+			draw_line(q + Vector2(-46, 18), q + Vector2(46, 18), Color("f0e4c8"), 9)
+			draw_line(q + Vector2(-54, 46), q + Vector2(54, 46), Color("a8321f"), 6)
+			if phase == "pick" and where[i] == pick:
+				draw_colored_polygon(PackedVector2Array([p + Vector2(-14, -86), p + Vector2(14, -86), p + Vector2(0, -62)]), UI.AMBER)
+		for i in 3:
+			draw_circle(r.position + Vector2(30 + i * 26, 30), 8, UI.GREEN if i < n or phase == "over" else Color("3a4042"))
+		if phase == "tell":
+			middle(r.position + Vector2(400, 392), said, 28, UI.GREEN if right else Color("ff8a6a"), Kit.title)
+
+
+# ================================================================ the fire
+class Marsh extends Mini:
+	## Golden all over. Turn it, and keep it out of the flames.
+	var turn := 0.0
+	var high := 0.3 # 0 is in the fire, 1 is far too careful
+	var done := [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+	var said := ""
+	var lit := 0.0
+
+	func step(dt: float) -> void:
+		if ended:
+			return
+		var s := Controls.stick()
+		turn = wrapf(turn + s.x * dt * 3.2, 0, TAU)
+		high = clampf(high - s.y * dt * 0.6, 0.0, 1.0)
+		var heat := pow(1.0 - high, 2.0) * 0.5 + 0.02
+		for i in 8:
+			var down := cos(turn + i * TAU / 8.0) # 1 is facing the fire
+			if down > 0.0:
+				done[i] = minf(1.6, done[i] + dt * heat * down * (0.75 if Settings.easy else 1.0))
+		if done.any(func(d: float) -> bool: return d > 1.45) and lit <= 0.0:
+			lit = 0.01
+			Sound.play("whoosh")
+			said = "IT'S ON FIRE. IT'S ON FIRE. IT'S SO PRETTY."
+			end(0.2, 2.4)
+		if lit > 0.0:
+			lit += dt
+
+	func score() -> float:
+		var good := 0
+		for d: float in done:
+			if d > 0.5 and d < 1.1: good += 1
+		return good / 8.0
+
+	func _input(e: InputEvent) -> void:
+		if ended or t < 0.5 or not Mini.pressed(e):
+			return
+		get_viewport().set_input_as_handled()
+		var k := score()
+		said = "PERFECT. IT'S THE BEST THING I'VE EVER MADE. IT'S THE ONLY THING I'VE EVER MADE." if k > 0.85 else "GOLDEN. MOSTLY. LIKE ME." if k > 0.5 else "IT'S A COLD PILLOW." if (done.max() as float) < 0.5 else "IT'S GOT CHARACTER. AND ASH."
+		Sound.play("win" if k > 0.5 else "bonk")
+		end(k, 2.4)
+
+	func _draw() -> void:
+		frame("MARSHMALLOW", "%s: turn it, raise it and lower it. %s: it's done." % [Controls.key("move"), Controls.key("use")])
+		var c := area.get_center()
+		draw_rect(Rect2(area.position + Vector2(40, 62), Vector2(800, 410)), Color("0e1218"))
+		for i in 60: draw_circle(area.position + Vector2(44 + fmod(i * i * 37.7, 790), 66 + fmod(i * i * 17.3 + i * 31.0, 250)), 1.6, Color(1, 1, 1, 0.15 + (i % 5) * 0.1))
+		for i in 13:
+			var x := c.x - 180 + i * 30
+			var h := 80 + sin(t * (5 + i % 4) + i * 2.0) * 26 + (30 if i % 3 == 0 else 0)
+			draw_colored_polygon(PackedVector2Array([Vector2(x - 30, area.end.y - 70), Vector2(x + 30, area.end.y - 70), Vector2(x + sin(t * 6 + i) * 12, area.end.y - 70 - h)]), Color(1.0, 0.45 + (i % 3) * 0.15, 0.15, 0.75))
+		var p := Vector2(c.x, area.end.y - 190 - high * 170)
+		draw_line(p, Vector2(area.end.x - 44, p.y - 60), Color("6a4a30"), 9)
+		for i in 8:
+			var a := PI / 2 - (turn + i * TAU / 8.0)
+			var d: float = done[i]
+			var col := Color("f8f4ea").lerp(Color("d89a4a"), clampf(d / 0.75, 0, 1)).lerp(Color("1a1412"), clampf((d - 1.0) / 0.4, 0, 1))
+			draw_colored_polygon(PackedVector2Array([p, p + Vector2.from_angle(a - 0.42) * 58, p + Vector2.from_angle(a) * 63, p + Vector2.from_angle(a + 0.42) * 58]), col)
+		draw_circle(p, 34, Color(1, 1, 0.95, 0.12))
+		if lit > 0.0:
+			for i in 9: draw_circle(p + Vector2(sin(t * 9 + i * 2) * 40, -20 - fmod(t * 120 + i * 21, 110)), 24 - i, Color(1.0, 0.5 + i * 0.04, 0.1, 0.6))
+		if said != "":
+			middle(Vector2(c.x, area.position.y + 110), said, 25, UI.AMBER, Kit.title)

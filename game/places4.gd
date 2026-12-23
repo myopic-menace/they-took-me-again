@@ -7,7 +7,7 @@ static func u(id: String, name_: String, look := "", more := {}) -> Dictionary:
 
 
 static func hill(p: Place) -> void:
-	p.size_up("hill", 66, 46, Color("3f5236"), 1)
+	p.size_up("hill", 66, 46, Color("3f5236"), 6)
 	p.tune = "hill"
 	p.ground(0, 34, 66, 6, Color("55555c"), 7)
 	p.ground(6, 24, 14, 10, Color("6a665a"), 13)
