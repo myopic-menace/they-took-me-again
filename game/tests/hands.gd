@@ -71,6 +71,7 @@ func _ready() -> void:
 	await frames(70)
 	check(page() is Game.TitlePage and page().rows.size() == 5, "title is showing, with nothing to continue")
 	await menus()
+	paintings()
 	await pausing()
 	await small_games()
 	await sneaking()
@@ -186,6 +187,21 @@ func menus() -> void:
 
 
 ## Start works anywhere, and nothing goes on without him.
+## Every painting's there, everything on the walls has its words, and every case has its sticker.
+func paintings() -> void:
+	for id: String in Prints.LIST:
+		var q: Array = Prints.LIST[id]
+		check(ResourceLoader.exists("res://art/%s.webp" % id), "the picture of " + id)
+		check(ResourceLoader.exists("res://voices/%s.ogg" % Sound.voice_key("Norb", q[6])), "his words about " + id)
+		check(Prints.rough(id) != "", "where to look for " + id)
+	for who: String in Art.FACES:
+		check(Art.face(who, Cast.look(who)) != null, "the face of " + who)
+	for l: Array in Art.VIEWS.values() + [Art.SPOTS.values()]:
+		for v: String in l: check(Art.pic("go-" + v) != null, "the view " + v)
+	for c: Dictionary in Cases.LIST:
+		check(Art.CASES.get(c.id, "") in Art.STICKERS, "a sticker for " + c.id)
+
+
 func pausing() -> void:
 	g.talk([["Norb", "One."], ["Norb", "Two."]])
 	await frames(30)

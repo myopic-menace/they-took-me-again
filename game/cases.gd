@@ -859,6 +859,7 @@ class Files extends Mini:
 	var at_ := 0
 	var top := 0 # the first one on the page
 	var again := "" # a mission he wants to do over
+	var stickers: Texture2D = Art.pic("stickers")
 
 	func begin() -> void:
 		sheet = Control.new()
@@ -958,7 +959,10 @@ class Files extends Mini:
 			draw_rect(Rect2(r.position + Vector2(0, -5), Vector2(90, 6)), Color("d8bf8a").darkened(0.5 if shut else 0.12))
 			if i == at_:
 				draw_rect(r.grow(2), UI.GREEN, false, 3)
-			text(r.position + Vector2(12, 24), c.get("title", "Who Runs Pudding Falls?"), 23, Color("2a2018"), Kit.bold)
+			var name_: String = c.get("title", "Who Runs Pudding Falls?")
+			var px := 23
+			while px > 17 and Kit.bold.get_string_size(name_, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > (340.0 if shut else 268.0): px -= 1
+			text(r.position + Vector2(12, 24), name_, px, Color("2a2018"), Kit.bold)
 			var got := Cases.clues(id)
 			if got.y > 0 and not shut:
 				var words := "%d of %d" % [got.x, got.y]
@@ -995,7 +999,11 @@ class Files extends Mini:
 		var ink := Color("2a2420")
 		var red := Color("a83028")
 		var y := 8.0 - scroll
-		y = _para(y, Kit.bold, c.get("title", "Who Runs Pudding Falls?"), 28, ink) + 6
+		sheet.draw_set_transform(Vector2(384, 58 - scroll), (absi(id.hash()) % 7 - 3) * 0.05)
+		sheet.draw_texture_rect_region(stickers, Rect2(-52, -52, 104, 104), Art.sticker(id))
+		sheet.draw_set_transform(Vector2.ZERO)
+		y = _para(y, Kit.bold, c.get("title", "Who Runs Pudding Falls?"), 28, ink, 300) + 6
+		y = maxf(y, 112.0 - scroll)
 		y = _para(y, Kit.hand, c.get("lead", "The pie. The balloons. The hats. The TENDERS. It's all ONE thing. It's always been one thing."), 22, Color("23407a")) + 12
 		var n := Cases.next(id)
 		if n.is_empty():
@@ -1003,7 +1011,7 @@ class Files extends Mini:
 			if c.has("end"):
 				y = _para(y, Kit.bold, "LOOSE END", 19, red)
 				y = _para(y, Kit.hand, c.end, 21, red) + 6
-			sheet.draw_set_transform(Vector2(352, 34 - scroll), -0.2)
+			sheet.draw_set_transform(Vector2(180, 88 - scroll), -0.12)
 			sheet.draw_rect(Rect2(-66, -24, 150, 40), Color(red, 0.45), false, 4)
 			sheet.draw_string(Kit.title, Vector2(-58, 6), "CLOSED", HORIZONTAL_ALIGNMENT_LEFT, -1, 30, Color(red, 0.45))
 			sheet.draw_set_transform(Vector2.ZERO)
@@ -1017,6 +1025,6 @@ class Files extends Mini:
 			y = _para(y, Kit.hand, n.hint, 22, ink) + 6
 		tall = y + scroll
 
-	func _para(y: float, f: Font, s: String, px: int, c: Color) -> float:
-		sheet.draw_multiline_string(f, Vector2(20, y + f.get_ascent(px)), s, HORIZONTAL_ALIGNMENT_LEFT, 410, px, -1, c)
-		return y + f.get_multiline_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, 410, px).y
+	func _para(y: float, f: Font, s: String, px: int, c: Color, wide := 410) -> float:
+		sheet.draw_multiline_string(f, Vector2(20, y + f.get_ascent(px)), s, HORIZONTAL_ALIGNMENT_LEFT, wide, px, -1, c)
+		return y + f.get_multiline_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, wide, px).y

@@ -1,0 +1,69 @@
+class_name Art
+## The paintings: the title screen, places to look at on the way somewhere, and faces for the people who talk.
+## They were painted by ChatGPT and picked by Everett. art/src/build_art.py makes them ready for the game.
+
+const FACES := {"Norb": "norb", "Mom": "mom", "Sheriff Buckley": "sheriff-buckley", "Mrs. Hendershot": "mrs-hendershot", "Gus": "gus", "Wanda": "wanda", "Kiran": "kiran", "Ms. Quill": "ms-quill", "Brad": "brad", "Dot": "dot",
+	"Regular Steve": "regular-steve", "Plorb": "plorb", "Guard": "guard", "Glorna": "glorna", "Blurna": "blurna", "Zib": "zib", "Desmond": "desmond", "Ranger Pip": "ranger-pip", "Carl": "carl", "Bird Man": "bird-man", "Soup Man": "soup-man",
+	"Moon Lady": "moon-lady", "The Mattress King": "mattress-king", "The Mattress Queen": "mattress-queen"}
+
+## What there is to look at on the way to each place. It takes turns.
+const VIEWS := {"basement": ["command-center", "spin-cycle"], "pudding": ["crossing"], "farm": ["fieldwork"], "ship": ["waiting-room", "zero-gravity"]}
+## And for some spots in them.
+const SPOTS := {"diner": "late-shift", "lanes": "kingpin", "staff": "kingpin"}
+
+## Which sticker he's put on which case. They're on one sheet, six across.
+const STICKERS := ["broadcast", "camera", "charge", "cow", "dish", "donut", "drumstick", "eye", "footprint", "gnome", "hat", "idea", "key", "locked", "pickle", "pin", "print", "pyramid", "question", "saucer", "slime", "television", "toaster", "visitor"]
+const CASES := {"pie": "donut", "tenders": "drumstick", "fedora": "hat", "pump": "key", "mayor": "eye", "book": "locked", "numbers": "broadcast", "birds": "camera", "ducks": "footprint", "bingo": "pin", "falls": "charge", "hole9": "pin", "drivein": "television", "truthcon": "pyramid", "room6": "key", "trilby": "hat", "tenderwar": "drumstick",
+	"santa": "footprint", "highscore": "television", "solder": "charge", "chain": "locked", "deadair": "broadcast", "squeeze": "dish", "hangup": "broadcast", "human": "visitor", "lane89": "pin", "diploma": "idea", "record": "print", "carton": "eye", "vote": "print", "golden": "drumstick", "smallhat": "hat", "lasttender": "drumstick", "notreal": "television",
+	"airport": "saucer", "dice": "question", "fedorajob": "hat", "tuesday": "toaster", "people": "print", "ohio": "visitor", "decaf": "charge", "goose": "footprint", "knock": "question", "gator": "slime", "metro": "key", "hoa": "gnome", "lost": "key", "dessie": "eye", "brim": "pyramid", "todd": "footprint", "rustle": "drumstick", "postcard": "saucer",
+	"smallstep": "footprint", "socks": "question", "loaf": "slime", "hatgnome": "gnome", "contest": "drumstick", "butter": "cow", "geese": "camera", "guess": "idea", "spook": "eye", "wheel": "question", "star": "pyramid", "ranch": "pickle", "sniper": "hat", "crunch": "drumstick", "knows": "eye", "gasman": "print", "snooze": "toaster", "shapes": "idea",
+	"crow": "hat", "last": "pin", "tip": "broadcast"}
+
+static var _turn := {}
+
+
+static func pic(name_: String) -> Texture2D:
+	return load("res://art/%s.webp" % name_)
+
+
+## The painting of somebody, if he has one and is dressed as he was when he sat for it.
+static func face(who: String, look: Dictionary) -> Texture2D:
+	if who.begins_with("Agent"):
+		return pic("face-agent")
+	if not FACES.has(who):
+		return null
+	var usual: Dictionary = Cast.NORB if who == "Norb" else Cast.look(who)
+	for k: String in ["hat", "coat", "top", "dress", "alien", "beard"]:
+		if str(look.get(k, "")) != str(usual.get(k, "")):
+			return null
+	return pic("face-" + FACES[who])
+
+
+static func sticker(case_: String) -> Rect2:
+	var i := STICKERS.find(CASES.get(case_, "question"))
+	return Rect2(i % 6 * 192, i / 6 * 192, 192, 192)
+
+
+## Little pictures next to people's names, online. Nobody else has worked out how.
+const AVATARS := {"TruthHound_88": "sleuth", "BelieverInSurface": "ufo", "GusT": "corn", "GasMan_Dale": "mud"}
+
+static var _kept := {}
+
+
+static func avatar(from: String) -> Texture2D:
+	var who := from.get_slice(",", 0)
+	if not AVATARS.has(who):
+		return null
+	if not _kept.has(who): _kept[who] = pic("avatar-" + AVATARS[who])
+	return _kept[who]
+
+
+## A view for the way there, or nothing.
+static func view(place: String, spot := "") -> Texture2D:
+	if SPOTS.has(spot) and place == "pudding":
+		return pic("go-" + SPOTS[spot])
+	if not VIEWS.has(place):
+		return null
+	var l: Array = VIEWS[place]
+	_turn[place] = int(_turn.get(place, -1)) + 1
+	return pic("go-" + l[_turn[place] % l.size()])

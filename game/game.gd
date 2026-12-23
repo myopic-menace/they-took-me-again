@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs the game: moves Norb, finds what he can use, keeps the guards honest, and gives the story its verbs.
 
-const VERSION := "0.30.0"
+const VERSION := "0.31.0"
 const ZOOM := {"court": 11.5, "ohioland": 12.5, "museum": 12.5, "quest": 13.0, "airport": 13.0, "sim": 12.5, "noir": 10.5, "lint": 12.0, "plant": 12.5, "basement": 10.0, "noelbase": 10.0, "pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "fair": 14.0, "lanes89": 13.0, "dream": 11.5, "school": 12.5, "noel": 12.5, "noelroof": 13.0, "under": 12.0, "ship": 12.0, "audit": 14.0}
 static var me: Game
 
@@ -174,16 +174,28 @@ func title() -> void:
 
 
 class TitlePage extends Mini.Menu:
+	var im: Texture2D = Art.pic("title")
+
 	func _draw() -> void:
-		for i in 24:
-			draw_rect(Rect2(0, 0, size.x * (0.62 - i * 0.02), size.y), Color(0, 0, 0, 0.045))
+		var k := size.y / im.get_height() * (1.03 + sin(t * 0.11) * 0.012)
+		var s := im.get_size() * k
+		var at0 := Vector2(maxf(size.x * 0.17, size.x - s.x * 0.86), (size.y - s.y) / 2 + sin(t * 0.17) * 4.0)
+		draw_rect(Rect2(Vector2.ZERO, size), Color("0d0906"))
+		draw_texture_rect(im, Rect2(at0, s), false)
+		var dark := Color("0d0906")
+		for q: Array in [[at0.x - 1.0, at0.x + size.x * 0.12, 1.0, 0.66], [at0.x + size.x * 0.12, at0.x + size.x * 0.4, 0.66, 0.0]]: # it comes out of the dark
+			var a := Color(dark, q[2])
+			var b := Color(dark, q[3])
+			draw_polygon(PackedVector2Array([Vector2(q[0], 0), Vector2(q[1], 0), Vector2(q[1], size.y), Vector2(q[0], size.y)]), PackedColorArray([a, b, b, a]))
 		var x := 86.0
-		var y := size.y * 0.2
+		var y := size.y * 0.135
 		for l: Array in [["THE", 0], ["BASEMENT", 1], ["FILES", 2]]:
 			var at := Vector2(x, y + l[1] * 76)
 			draw_string(Kit.title, at + Vector2(5, 6), l[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 84, Color(0, 0, 0, 0.7))
 			draw_string(Kit.title, at, l[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 84, UI.GREEN if l[1] < 2 else UI.AMBER)
-		text(Vector2(x + 4, y + 196), "One man. One town. So many questions. Most of them about snacks.", 24, UI.TEXT, Kit.hand)
+		for l: Array in [["One man. One town. So many questions.", 192], ["Most of them about snacks.", 222]]:
+			text(Vector2(x + 6, y + l[1] + 2), l[0], 24, Color(0, 0, 0, 0.8), Kit.hand)
+			text(Vector2(x + 4, y + l[1]), l[0], 24, UI.TEXT, Kit.hand)
 		super._draw()
 		text(Vector2(size.x - 80, size.y - 18), Game.VERSION, 19, UI.DIM)
 
