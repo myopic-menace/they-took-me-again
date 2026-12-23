@@ -14,6 +14,7 @@ var life := false
 var life_on := false
 var where: PackedStringArray = [] # --life=farm,mall does only those
 var only: PackedStringArray = [] # --case=pie,santa plays just these, after the story
+var half := 0 # --half=1 or 2 plays every second case, and takes the others as solved, so that two can share the work
 var film := "" # folder for pictures
 var lines := 0
 var aim := ""
@@ -31,6 +32,8 @@ func _ready() -> void:
 		if a.begins_with("--case="):
 			only = a.get_slice("=", 1).split(",")
 			cases = true
+		if a.begins_with("--half="):
+			half = int(a.get_slice("=", 1))
 		if a == "--air": # every episode of the radio show
 			air = true
 			cases = true
@@ -249,6 +252,14 @@ func _process(dt: float) -> void:
 			G.cases[c.id] = -1
 		G.cases["last"] = 0
 		G.follow = "last"
+	if half > 0:
+		G.flags["files"] = true
+		var all: Array = Cases.LIST + Chores.LIST
+		for i in all.size():
+			if i % 2 == half - 1 and all[i].id != "last":
+				G.cases[all[i].id] = -1
+				G.flags["case_" + all[i].id] = true
+		half = 0
 	if id != last:
 		last = id
 		stuck = 0.0
@@ -261,7 +272,7 @@ func _process(dt: float) -> void:
 	stuck += dt
 	if stuck > 90.0:
 		var where := g.norb.position if g.norb else Vector3.ZERO
-		fail("stuck. busy %d, in %s at %s, goal %s, near '%s'" % [g.busy, G.place, where, g.story.goal_id(), g.near])
+		fail("stuck. busy %d, in %s at %s, goal %s, near '%s', open cases %s" % [g.busy, G.place, where, g.story.goal_id(), g.near, Cases.LIST.map(func(c: Dictionary) -> String: return c.id).filter(func(k: String) -> bool: return int(G.cases.get(k, 0)) >= 0)])
 		return
 	if g.busy > 0 or g.norb == null or g.ui.black.color.a > 0.9:
 		return
