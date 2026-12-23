@@ -99,6 +99,7 @@ static func play(which: String) -> Mini:
 		"tip": return Camp.Tip.new()
 		"cups": return Camp.Cups.new()
 		"marsh": return Camp.Marsh.new()
+		"hands": return Fair.Hands.new()
 		"toss": return Fair.Toss.new()
 		"eat": return Fair.Eat.new()
 		"race": return Fair.Race.new()

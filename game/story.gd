@@ -29,7 +29,7 @@ func let_go() -> void:
 
 func _init() -> void:
 	wed = Wednesday.new(self)
-	var parts := [[1, _one()], [2, _two()], [3, _three() + wed.steps()], [4, _four()], [5, _five()], [6, _six()], [7, Zibs.new(self).steps()]]
+	var parts := [[1, _one()], [2, _two()], [3, _three() + wed.steps()], [4, _four()], [5, _five()], [6, _six()], [7, Zibs.new(self).steps()], [7, Mayor.new(self).steps()]]
 	for l: Array in parts:
 		for q: Dictionary in l[1]:
 			q["ch"] = 7 if q.id == "after" else l[0]
@@ -92,6 +92,9 @@ func _enter(fresh := false) -> void:
 		now.place = G.place if fresh and G.place != "" else "basement"
 		if G.hero != "Norb": # back from being somebody else
 			now.spot = "room"
+		elif not fresh and g.place and g.place.key != now.place: # back from the mayor's office
+			now.place = "pudding"
+			now.spot = "square"
 	G.hero = now.get("hero", "Norb")
 	var s := now
 	var had := G.chapter
@@ -135,7 +138,7 @@ func _enter(fresh := false) -> void:
 
 
 func _door_of(p: String) -> String:
-	return {"basement": "room", "pudding": "hall", "farm": "arrive", "ship": "corridor", "home": "arrive", "zib": "stairs", "audit": "door", "moon": "parking", "mall": "bus", "hill": "bus", "east": "bus", "bunker": "landing", "con": "door", "lake": "bus", "under": "ladder", "fair": "bus"}[p]
+	return {"basement": "room", "pudding": "hall", "farm": "arrive", "ship": "corridor", "home": "arrive", "zib": "stairs", "audit": "door", "moon": "parking", "mall": "bus", "hill": "bus", "east": "bus", "bunker": "landing", "con": "door", "lake": "bus", "under": "ladder", "fair": "bus", "office": "door"}[p]
 
 
 func done(flag: String) -> void:
@@ -908,6 +911,8 @@ func people(p: String) -> void:
 	if p == "pudding" and G.did("party"):
 		pl.unlock("bingodoor")
 		_decorate()
+	if p == "pudding":
+		Mayor.square(pl)
 	if p == "basement":
 		Chores.furnish(pl)
 		if int(G.cases.get("solder", 0)) < 0:

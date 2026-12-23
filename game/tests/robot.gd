@@ -171,6 +171,7 @@ func _life() -> void:
 func _loot() -> void:
 	set_process(false)
 	G.cases["rustle"] = -1
+	G.owned.append("boater") # that one is won
 	var n := 0
 	for k: String in ["basement", "pudding", "farm", "east", "mall", "hill", "bunker", "lake", "fair", "under", "con", "ship", "home", "moon", "zib"]:
 		await g.go(k, g.get_place(k).spots.keys()[0])
@@ -277,7 +278,7 @@ func _process(dt: float) -> void:
 	if not g.place.things.has(to):
 		if g.place.spots.has(to) and g.route.is_empty():
 			g.route = g.place.path(g.norb.position, g.place.spots[to])
-		elif not g.place.spots.has(to):
+		elif not g.place.spots.has(to) and not g.story._busy_enter: # still on the way there
 			fail("no such thing: %s in %s" % [to, G.place])
 		return
 	var q: Dictionary = g.place.things[to]

@@ -283,6 +283,12 @@ func _hat(m: Kit.Mesher, hat: String, y: float) -> void:
 			var c := _c("hat_c", "4a7a3a")
 			m.ball(Vector3(0, y - 0.03, -0.01), Vector3(0.16, 0.11, 0.165), c)
 			m.soft(Vector3(0, y - 0.02, 0.19), Vector3(0.2, 0.025, 0.16), 0.02, c.darkened(0.1))
+		"boater":
+			m.cyl(Vector3(0, y, 0), 0.25, 0.25, 0.025, Color("ecdcae"), 0, 0, 20).cyl(Vector3(0, y + 0.02, 0), 0.155, 0.155, 0.12, Color("ecdcae"), 0, 0, 18).cyl(Vector3(0, y + 0.03, 0), 0.16, 0.16, 0.05, Color("c83a32"), 0, 0, 18).cyl(Vector3(0, y + 0.045, 0), 0.162, 0.162, 0.018, Color("f4f0ea"), 0, 0, 18)
+			m.ball(Vector3(0.1, y + 0.07, 0.13), Vector3(0.045, 0.045, 0.015), Color("3a6ac8"), 0, 0.2)
+		"flossfedora":
+			_brim(m, y, Color("ff9ac8"), Color("9ad0ff"))
+			for i in 16: m.ball(Vector3(cos(i * 2.4) * (0.1 + (i % 3) * 0.05), y + 0.04 + (i % 4) * 0.045, sin(i * 2.4) * (0.1 + (i % 3) * 0.05)), Vector3(0.05, 0.045, 0.05), Color("ff9ac8") if i % 3 else Color("ffc0dc"), 15, 0.1)
 		"straw":
 			m.cyl(Vector3(0, y, 0), 0.32, 0.3, 0.02, Color("cdb062"), 0, 0, 16).cyl(Vector3(0, y, 0), 0.155, 0.13, 0.12, Color("cdb062"), 0, 0, 12)
 		"fishbowl":
