@@ -126,14 +126,57 @@ func save() -> void:
 		return
 	f.store_string(JSON.stringify(d))
 	f.close()
+	if _read(path + ".new").is_empty():
+		return # it didn't all get written: what's there already is better
+	if not _read(path).is_empty(): # never let a broken one push out the last good one
+		DirAccess.rename_absolute(path, path + ".bak")
 	DirAccess.rename_absolute(path + ".new", path)
 
 
-func saved() -> Dictionary:
-	if not FileAccess.file_exists(path):
+## A saved game, if there's a whole one in that file.
+func _read(from: String) -> Dictionary:
+	if not FileAccess.file_exists(from):
 		return {}
-	var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
-	return d if d is Dictionary and d.has("step") else {}
+	var j := JSON.new()
+	if j.parse(FileAccess.get_file_as_string(from)) != OK:
+		return {}
+	return j.data if j.data is Dictionary and j.data.has("step") else {}
+
+
+## The saved game. If that one's been damaged, the one before it.
+func saved() -> Dictionary:
+	for end: String in ["", ".new", ".bak"]:
+		var d := _read(path + end)
+		if not d.is_empty():
+			return d
+	return {}
+
+
+## Finished with it: the spares go too, or it would come back.
+func forget() -> void:
+	for end: String in ["", ".new", ".bak"]:
+		if FileAccess.file_exists(path + end):
+			DirAccess.remove_absolute(path + end)
+
+
+## Starting over puts the old game to one side, and this swaps the two.
+func put_by() -> void:
+	var d := saved()
+	if d.is_empty(): return
+	var f := FileAccess.open(path + ".old", FileAccess.WRITE)
+	if f != null: f.store_string(JSON.stringify(d))
+
+
+func old() -> Dictionary:
+	return _read(path + ".old")
+
+
+func swap_old() -> void:
+	var was := old()
+	if was.is_empty(): return
+	put_by()
+	var f := FileAccess.open(path, FileAccess.WRITE)
+	if f != null: f.store_string(JSON.stringify(was))
 
 
 func restore() -> bool:

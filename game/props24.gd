@@ -36,5 +36,4 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 			m.size = v(0, 0, 0)
 			for x: float in [-1.0, 1.0]: m.ball(v(x * 0.075, 2.72, 0.2), v(0.09, 0.035, 0.03), BLACK).ball(v(x * 0.17, 2.755, 0.17), v(0.04, 0.05, 0.03), BLACK)
 		_:
-			m.size = v(1, 1, 1)
-			m.box(v(0, 0.5, 0), v(1, 1, 1), Color.MAGENTA)
+			Props25.build(kind, m, o)

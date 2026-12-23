@@ -40,6 +40,7 @@ var k := 6.0
 var mid := Vector2.ZERO
 var place: Place
 var sheet: Control # the paper, which cuts off whatever runs over its edge
+var off := false # he's going to where it says GO HERE
 var look := Vector2.ZERO # how far he has dragged it
 
 
@@ -69,6 +70,10 @@ func _input(e: InputEvent) -> void:
 	elif page == 1 and e is InputEventMouseMotion:
 		for i in WORLD.size():
 			if known(WORLD[i][0]) and e.position.distance_to(area.position + WORLD[i][2]) < 34: at_ = i
+	elif page == 0 and e.is_action_pressed("g_use") and Game.me.can_hurry():
+		off = true
+		Sound.play("whoosh", -6.0)
+		end()
 	elif e.is_action_pressed("g_back") or e.is_action_pressed("g_map") or e.is_action_pressed("g_use"):
 		end()
 	else:
@@ -120,7 +125,7 @@ func edge(r: Rect2, c: Color, w: float) -> void:
 
 
 func _draw() -> void:
-	frame("NORB'S MAP: " + ("RIGHT HERE" if page == 0 else "EVERYWHERE"), ("%s looks about. " % Controls.key("move") if page == 0 and place.w + place.d > 110 else "") + "%s and %s: turn it over. %s: fold it, badly" % [Controls.key("prev") if Controls.pad else "[,]", Controls.key("next") if Controls.pad else "[.]", Controls.key("back")])
+	frame("NORB'S MAP: " + ("RIGHT HERE" if page == 0 else "EVERYWHERE"), ("%s: skip the walk. " % Controls.key("use") if page == 0 and Game.me.can_hurry() else "") + ("%s looks about. " % Controls.key("move") if page == 0 and place.w + place.d > 110 else "") + "%s and %s: turn it over. %s: fold it, badly" % [Controls.key("prev") if Controls.pad else "[,]", Controls.key("next") if Controls.pad else "[.]", Controls.key("back")])
 	var paper := Rect2(area.position + Vector2(20, 54), Vector2(840, 440))
 	draw_rect(paper, Color("e8dcc0"))
 	for i in 22: # a scalloped place mat

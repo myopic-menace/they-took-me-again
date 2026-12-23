@@ -482,7 +482,7 @@ func curtain() -> void:
 	if not g.robot:
 		await g.ui.title("THE CLAUS FILE", "Unsolved. Merry Christmas from Pudding Falls", 4.0)
 		await g.ui.title("NEW HAT", "The Claus. It's waiting for him, in his coat, in the main game", 3.0)
-	DirAccess.remove_absolute(PATH)
+	G.forget()
 	g.loose()
 	if g.robot:
 		print("ROBOT DONE")

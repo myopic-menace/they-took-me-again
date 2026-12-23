@@ -164,14 +164,23 @@ func _throw(from: Vector3) -> void:
 
 # ================================================================ the days
 
-func _morning(lines: Array) -> void:
+## He's walked up that street twice. After that he's nearly there when it starts.
+func _morning(lines: Array, at := Vector3.ZERO) -> void:
 	g.lock()
 	await say("Mom", "NORBERT! It's Tuesday!")
 	for l: Array in lines: await say(l[0], l[1])
 	g.hush()
+	if at != Vector3.ZERO: _along(at)
 	g.ui.fade(0.0, 0.8)
 	await g.wait(0.5)
 	g.loose()
+
+
+func _along(at: Vector3) -> void:
+	g.norb.position = g.place.nearest_free(at)
+	g.norb.turn(PI / 2, true)
+	g.place.enter(g.norb.position)
+	g.stage.focus = g.norb.position + Vector3(0, 0.8, 0)
 
 
 func _tray() -> void:
@@ -232,7 +241,7 @@ func steps() -> Array:
 				s.done("lo_ate2")}}),
 
 	_step({"id": "lo_three", "title": ["TUESDAY", "No Consequences."], "goal": "Live like there's no Wednesday", "sub": "", "at": func() -> String: return _next(_wild()), "need": ["lo_w_eat", "lo_w_brad", "lo_w_car", "lo_w_tache"], "goals": _wild(),
-		"run": func() -> void: await _morning([["Norb", "YES! It IS!"], ["Mom", "...You're up. You're DRESSED."], ["Norb", "I can do anything I LIKE, Mother! None of it COUNTS!"]]),
+		"run": func() -> void: await _morning([["Norb", "YES! It IS!"], ["Mom", "...You're up. You're DRESSED."], ["Norb", "I can do anything I LIKE, Mother! None of it COUNTS!"]], Vector3(72.0, 0, 37.0)),
 		"on": {
 			"lo_cart": func() -> void:
 				if G.did("lo_w_eat"):
@@ -268,7 +277,7 @@ func steps() -> Array:
 			"@Kiran": func() -> void:
 				await talk([["Norb", "Kiran. Listen to me. I'm stuck in a time loop. This is my fourth Tuesday."], ["Kiran", "...Whoa."], ["Norb", "I can PROVE it. Turn round. Look at the street. I'll tell you everything that's going to happen, before it happens."], ["Kiran", "Dude, you really don't have to..."], ["Norb", "WATCH."]])
 				var k := await g.play(Called.new())
-				await talk([["Kiran", "That's... yeah. You got all of that." if k > 0.6 else "You, uh. You got some of that."], ["Norb", "What are the ODDS, Kiran?"], ["Kiran", "Really, really good, actually."], ["Norb", "What's that piece of paper?"], ["Kiran", "My lines. LINES. Of... code. It's lines of code."], ["Norb", "How do I get OUT? What do they do in the films?"],
+				await talk([["Kiran", "That's... yeah. You got all of that."] if k > 0.6 else ["Kiran", "You, uh. You got some of that."], ["Norb", "What are the ODDS, Kiran?"], ["Kiran", "Really, really good, actually."], ["Norb", "What's that piece of paper?"], ["Kiran", "My lines. LINES. Of... code. It's lines of code."], ["Norb", "How do I get OUT? What do they do in the films?"],
 					["Kiran", "I mean. Usually the guy has to have, like. One perfect day. He's got to be nice to everybody."], ["Norb", "To EVERYBODY? ...Even Brad?"], ["Kiran", "Especially Brad, man. He's been in the bathroom since yesterday."], ["Norb", "There IS no yesterday, Kiran."], ["Kiran", "Right. Yeah. Totally."]])
 				await g.ui.fade(1.0, 0.8)
 				s.done("lo_proved")}}),
@@ -311,7 +320,7 @@ func steps() -> Array:
 						return
 				await talk([["Wanda", "Oh! Look who it is! What a..."], ["Norb", "I've GOT it!"]])
 				var k := await g.play(Catch.new())
-				await talk([["Wanda", "..."], ["Wanda", "You caught the tray." if k > 0.6 else "You caught... some of the tray."], ["Norb", "I know where it GOES, Wanda. I know where all of it goes."], ["Wanda", "Nobody's ever caught the tray. You have them, hon. Have the lot."], ["Norb", "No. ONE each. It's TUESDAY."], [null, "munch"], ["Norb", "...And tomorrow's going to be WEDNESDAY."]])
+				await talk([["Wanda", "..."], ["Wanda", "You caught the tray."] if k > 0.6 else ["Wanda", "You caught... some of the tray."], ["Norb", "I know where it GOES, Wanda. I know where all of it goes."], ["Wanda", "Nobody's ever caught the tray. You have them, hon. Have the lot."], ["Norb", "No. ONE each. It's TUESDAY."], [null, "munch"], ["Norb", "...And tomorrow's going to be WEDNESDAY."]])
 				s.done("lo_tray")},
 		"after": func() -> void: await g.ui.fade(1.0, 1.0)}),
 
@@ -324,6 +333,7 @@ func steps() -> Array:
 			await say("Mom", "It's Sunday, hon.")
 			if not g.robot: await g.ui.title("SUNDAY", "SUNDAY!", 1.8)
 			g.hush()
+			_along(Vector3(74.0, 0, 37.0))
 			g.ui.fade(0.0, 0.8)
 			g.norb.pose = "cheer"
 			await say("Norb", "SUNDAY! It WORKED! I'm OUT! Hello, street! Hello, bush! Hello, gnomes, you horrible little SPIES!")
@@ -389,9 +399,9 @@ func _sunday() -> void:
 	_set_up()
 	if G.place != "pudding": return
 	Sound.music("town")
-	_put("Paperboy", 19.0, 37.0, 0, "sit")
-	_put("Mrs. Hendershot", 31.4, 36.8, 0, "bored")
-	_put("Regular Steve", 47.0, 36.8, 0)
+	_put("Paperboy", 78.5, 36.6, 0, "sit")
+	_put("Mrs. Hendershot", 83.0, 37.4, 0, "bored")
+	_put("Regular Steve", 88.0, 36.8, 0)
 	_put("Wanda", 97.2, 35.5, 0, "arms")
 	_put("Sheriff Buckley", 93.4, 36.4, 60, "arms")
 	_put("Brad", 99.0, 37.0, 300)
@@ -497,7 +507,7 @@ class Called extends Mini:
 	var n := 0
 	var on := 1
 	var hits := 0
-	var left := 6.0
+	var left := 8.0
 	var said := 0.0
 	var good := false
 
@@ -510,7 +520,7 @@ class Called extends Mini:
 			said -= dt
 			if said <= 0.0:
 				n += 1
-				left = 6.0
+				left = 8.0
 				on = 1
 				if n >= WAYS.size():
 					n = WAYS.size() - 1
@@ -562,7 +572,7 @@ class Called extends Mini:
 			draw_rect(r, UI.AMBER if i == on else UI.LINE, false, 4 if i == on else 2)
 			Tuesday.icon(self, k, r.position + Vector2(100, 82), 1.15)
 			middle(r.position + Vector2(100, 176), WHAT[k], 19, UI.TEXT)
-		bar(p + Vector2(210, 470), 640, left / 6.0, UI.AMBER)
+		bar(p + Vector2(210, 470), 640, left / 8.0, UI.AMBER)
 		for i in WAYS.size(): draw_circle(p + Vector2(46 + i * 30, 430), 9, UI.GREEN if i < n or i == n and said > 0.0 else Color("333a40"))
 
 

@@ -10,6 +10,9 @@ const ODDITIES := {
 	"duck": "A rubber duck, medical grade.", "hab_tv": "A man, watching a man, watching a man.", "cow47": "Cow 47, at large.", "lostfound": "Every left shoe in town.", "gnomepod": "\"SMALL GENERAL\".",
 	"museumcar": "\"The Human: four wheels, hard shell.\"", "idol": "A holy stapler.", "shoestall": "Left shoes, half price.", "zcat": "Captain Crackers, six legs.", "ztoys": "Regional Manager (rare)."}
 
+## The missions that can be played over, by how their steps begin.
+const ASIDES := ["gt", "lt", "nr", "sm", "ap", "dc", "rs", "fj", "lo", "oh"]
+
 var g: Game
 var steps: Array = []
 var now := {}
@@ -33,7 +36,7 @@ func _init() -> void:
 
 func _all() -> void:
 	wed = Wednesday.new(self)
-	var parts := [[1, _one()], [2, _two()], [3, _three() + wed.steps()], [4, _four()], [5, _five()], [6, _six()], [7, Zibs.new(self).steps()], [7, Mayor.new(self).steps()], [7, Moms.new(self).steps()], [7, School.new(self).steps()], [7, Flock.new(self).steps()], [7, Plant.new(self).steps()], [7, Lint.new(self).steps()], [7, Noir.new(self).steps()], [7, Sim.new(self).steps()], [7, Hair.new(self).steps()], [7, Decaf.new(self).steps()], [7, Quest.new(self).steps()], [7, Heist.new(self).steps()], [7, Tuesday.new(self).steps()]]
+	var parts := [[1, _one()], [2, _two()], [3, _three() + wed.steps()], [4, _four()], [5, _five()], [6, _six()], [7, Zibs.new(self).steps()], [7, Mayor.new(self).steps()], [7, Moms.new(self).steps()], [7, School.new(self).steps()], [7, Flock.new(self).steps()], [7, Plant.new(self).steps()], [7, Lint.new(self).steps()], [7, Noir.new(self).steps()], [7, Sim.new(self).steps()], [7, Hair.new(self).steps()], [7, Decaf.new(self).steps()], [7, Quest.new(self).steps()], [7, Heist.new(self).steps()], [7, Tuesday.new(self).steps()], [7, Ohio.new(self).steps()]]
 	for l: Array in parts:
 		for q: Dictionary in l[1]:
 			q["ch"] = 7 if q.id == "after" else l[0]
@@ -111,6 +114,17 @@ func go_aside(to: String) -> void:
 	await _enter()
 
 
+## A finished one, all over again, from its page in The Files. Everything he did in it is undone first.
+func again(to: String) -> void:
+	if now.has("no_cases") or G.flags.has("resume") or G.special != "" or G.hero != "Norb":
+		g.bark("One thing at a time. I'm in the middle of one.")
+		return
+	for k: String in G.flags.keys():
+		if k.begins_with(to.get_slice("_", 0) + "_"): G.flags.erase(k)
+	await g.ui.fade(1.0, 0.4)
+	await go_aside(to)
+
+
 ## The next step will be the one he was on, just as he left it. Call this from the last one's "after".
 func come_back() -> void:
 	if not G.flags.has("resume"): G.flags["resume"] = "after" # a test began in the middle
@@ -174,6 +188,9 @@ func _enter(fresh := false) -> void:
 		g.ui.fade(0.0, 0.5)
 	g.ui.goal(s.get("goal", ""), s.get("sub", ""))
 	_busy_enter = false
+	if G.chapter >= 2 and not G.did("hurry_tip") and G.special == "" and s.has("goal") and g.can_hurry():
+		G.flags["hurry_tip"] = true
+		g.ui.toast("Tired of walking?", "Open the map (%s), then press %s to skip straight to where you're going." % [Controls.key("map"), Controls.key("use")], UI.GREEN)
 	if G.chapter > had and had > 0 and G.did("files"):
 		for c: Dictionary in Cases.LIST:
 			if int(c.get("from", 1)) == G.chapter:
@@ -185,7 +202,7 @@ func _enter(fresh := false) -> void:
 
 
 func _door_of(p: String) -> String:
-	return {"plant": "door", "noir": "bar", "sim": "street", "airport": "curb", "quest": "village", "museum": "lawn", "lint": "drop", "basement": "room", "noelbase": "room", "noelroof": "ladder", "noel": "living", "pudding": "hall", "farm": "arrive", "ship": "corridor", "home": "arrive", "zib": "stairs", "audit": "door", "moon": "parking", "mall": "bus", "hill": "bus", "east": "bus", "lanes89": "door", "dream": "agree", "school": "door", "bunker": "landing", "con": "door", "lake": "bus", "under": "ladder", "fair": "bus", "office": "door"}[p]
+	return {"plant": "door", "noir": "bar", "sim": "street", "airport": "curb", "quest": "village", "museum": "lawn", "ohioland": "gate", "lint": "drop", "basement": "room", "noelbase": "room", "noelroof": "ladder", "noel": "living", "pudding": "hall", "farm": "arrive", "ship": "corridor", "home": "arrive", "zib": "stairs", "audit": "door", "moon": "parking", "mall": "bus", "hill": "bus", "east": "bus", "lanes89": "door", "dream": "agree", "school": "door", "bunker": "landing", "con": "door", "lake": "bus", "under": "ladder", "fair": "bus", "office": "door"}[p]
 
 
 func done(flag: String) -> void:
@@ -482,6 +499,8 @@ func _case(k: String) -> void:
 			G.save()
 			return
 		G.cases[k] = n + 1
+		if Cases.clues(k).y > 0:
+			g.ui.toast("%s: %s" % [c.title, Cases.tally(k)], "That's all of them. Time to name names." if n + 1 == c.stops.size() else "", UI.AMBER)
 		if s.has("cast"):
 			people(G.place)
 		if s.has("story"): # it is somebody else's turn for a while
@@ -1435,10 +1454,11 @@ func _two() -> Array:
 	{"id": "camera", "place": "pudding", "back": "copshop", "goal": "Get a camera from Circuit Barn", "sub": "Far east end of Maple Street. Follow the sign that buzzes.", "at": "@Kiran", "need": ["asked_kiran"],
 		"on": {"@Kiran": func() -> void:
 			await g.talk([["Kiran", "Norbert. We talked about the staring."], ["Norb", "Kiran, my good man. I require a camera. For first contact."], ["Kiran", "Instant camera, eleven dollars."], ["Norb", "I can offer you EXPOSURE. The forum has six active users."], ["Kiran", "Eleven dollars."], ["Norb", "Four of them are me."],
-				["Kiran", "Wanda's hiring at the diner. Just for today. I'm told it's an emergency."], ["Norb", "A JOB? In my CONDITION?"], ["Kiran", "What condition?"], ["Norb", "I've got a very low tolerance for jobs."]])
+				["Kiran", "Wanda's hiring at the diner. Just for today. I'm told it's an emergency."], ["Norb", "A JOB? In my CONDITION?"], ["Kiran", "What condition?"], ["Norb", "I've got a very low tolerance for jobs."], ["Kiran", "I'm driving over there for my lunch. Get in. Don't touch the tapes."], ["Norb", "I'll touch ONE."]])
+			await g.ui.fade(1.0, 0.4)
 			done("asked_kiran")}},
 
-	{"id": "job", "place": "pudding", "back": "circuit", "goal": "See Wanda at The Greasy Comet", "sub": "South on Spoon Lane, then west along Gravy Boulevard.", "at": "@Wanda", "need": ["hired"], "cast": func() -> void: _brad_booth(),
+	{"id": "job", "place": "pudding", "spot": "diner", "turn": 180.0, "goal": "See Wanda at The Greasy Comet", "sub": "She's behind the counter. She's got an apron out. It's my SIZE.", "at": "@Wanda", "need": ["hired"], "cast": func() -> void: _brad_booth(),
 		"on": {"@Wanda": func() -> void:
 			await g.talk([["Wanda", "Norb, sugar, thank goodness. See that fella in the corner booth?"], ["Norb", "BRAD. My nemesis."], ["Wanda", "He's been filming his pancakes for six hours. He won't leave. He keeps telling people the syrup's fake."], ["Wanda", "I've seen what you do to people, hon. The talking. How their eyes go."],
 				["Norb", "It's called EDUCATION, Wanda."], ["Wanda", "I'll pay you eleven dollars to go educate that man until he stops."]])
@@ -1458,7 +1478,7 @@ func _two() -> Array:
 			g.give("cash")
 			done("paid")}},
 
-	{"id": "buy", "place": "pudding", "back": "diner", "goal": "Buy the camera", "sub": "Back to Circuit Barn, before inflation.", "at": "@Kiran", "need": ["bought"], "gives": ["camera", "torch"], "takes": ["cash"],
+	{"id": "buy", "place": "pudding", "back": "diner", "goal": "Buy the camera", "sub": "Kiran's having his lunch, by the jukebox. Quick, before inflation.", "at": "@Kiran", "need": ["bought"], "cast": _lunch, "gives": ["camera", "torch"], "takes": ["cash"],
 		"on": {"@Kiran": func() -> void:
 			await g.talk([["Norb", "Eleven dollars. Earned. By WORK."], ["Kiran", "I don't know who's prouder."], ["Kiran", "One CrediBull 600. I'll throw in a flashlight, because I've seen you walk into things."]])
 			g.take("cash")
@@ -1466,9 +1486,9 @@ func _two() -> Array:
 			g.give("torch")
 			done("bought")}},
 
-	{"id": "photos", "place": "pudding", "back": "circuit", "goal": "Photograph three odd things in town", "need": ["shot3"], "at": func() -> String: return "gnome0" if "gnome0" not in G.photos else ("stevebox" if "stevebox" not in G.photos else ("duckpond" if "duckpond" not in G.photos else "jukebox")),
+	{"id": "photos", "place": "pudding", "back": "diner", "cast": _lunch, "goal": "Photograph three odd things in town", "need": ["shot3"], "at": func() -> String: return "duckpond" if "duckpond" not in G.photos else ("stevebox" if "stevebox" not in G.photos else ("gnome0" if "gnome0" not in G.photos else "jukebox")),
 		"run": func() -> void:
-			now["sub"] = "Get close and press %s. Try the gnomes, Regular Steve's place and the duck pond." % Controls.key("photo")
+			now["sub"] = "Get close and press %s. Try the duck pond, Regular Steve's place and the gnomes. They're all on the way home." % Controls.key("photo")
 			if G.photos.size() >= 3: G.flags["shot3"] = true,
 		"on": {"@Regular Steve": func() -> void:
 			if "steve" in G.clues:
@@ -1594,7 +1614,13 @@ func _two() -> Array:
 	]
 
 
+## Kiran, on his break.
+func _lunch() -> void:
+	if G.place == "pudding": g.place.person("Kiran", 16.4, 58.0, 200)
+
+
 func _brad_booth(pose := "sit") -> void:
+	_lunch()
 	var b := g.place.person("Brad", 18.6, 60.36, 0, pose)
 	if pose == "sit":
 		b.position.z = 60.5

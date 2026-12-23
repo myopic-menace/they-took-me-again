@@ -235,6 +235,12 @@ class Timing extends Mini:
 	var pause := 0.6
 	var good := false
 	var places: Array = []
+	var again := false # he's had his second go this round
+	var more := false # ...and this is it coming
+
+	## The green. It's wider the second time round.
+	func wide() -> float:
+		return minf(0.6, float(o.rounds[n][1]) * (1.7 if Settings.easy else 1.3) * (1.3 if again else 1.0))
 
 	func begin() -> void:
 		for r in o.rounds:
@@ -246,14 +252,17 @@ class Timing extends Mini:
 		if pause > 0.0:
 			pause -= dt
 			if pause <= 0.0 and said != "":
-				n += 1
+				if more: more = false
+				else:
+					again = false
+					n += 1
 				said = ""
 				pos = 0.0
 				if n >= o.rounds.size():
 					n = o.rounds.size() - 1
 					end(float(hits) / o.rounds.size(), 0.2)
 			return
-		pos = fmod(pos + dt * float(o.rounds[n][2]) * (0.72 if Settings.easy else 1.0), 2.0)
+		pos = fmod(pos + dt * float(o.rounds[n][2]) * (0.6 if Settings.easy else 0.82), 2.0)
 
 	func at() -> float:
 		return pos if pos < 1.0 else 2.0 - pos
@@ -262,8 +271,15 @@ class Timing extends Mini:
 		if ended or pause > 0.0 or not pressed(e):
 			return
 		get_viewport().set_input_as_handled()
-		good = absf(at() - places[n]) < float(o.rounds[n][1]) / 2 * (1.35 if Settings.easy else 1.0)
+		good = absf(at() - places[n]) < wide() / 2
 		hits += 1 if good else 0
+		if not good and not again: # everybody gets one more go at it
+			again = true
+			said = o.get("no", "OW.")
+			pause = 1.0
+			more = true
+			Sound.play("bonk")
+			return
 		said = o.get("yes", "PERFECT.") if good else o.get("no", "OW.")
 		pause = 1.1
 		Sound.play("win" if good else "bonk")
@@ -274,7 +290,7 @@ class Timing extends Mini:
 		middle(Vector2(c.x, area.position.y + 110), o.rounds[n][0], 28, UI.TEXT)
 		var r := Rect2(c.x - 340, c.y - 26, 680, 64)
 		draw_rect(r, Color("0a0c0d"))
-		var w: float = float(o.rounds[n][1]) * (1.35 if Settings.easy else 1.0)
+		var w: float = wide()
 		draw_rect(Rect2(r.position + Vector2((places[n] - w / 2) * 680, 0), Vector2(w * 680, 64)), Color(0.3, 0.8, 0.5, 0.75))
 		draw_rect(r, UI.LINE, false, 2)
 		draw_rect(Rect2(r.position + Vector2(at() * 680 - 4, -10), Vector2(8, 84)), UI.AMBER)
