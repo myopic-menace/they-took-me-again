@@ -67,6 +67,7 @@ static func basement(p: Place) -> void:
 	p.put("bulb", 5.0, 5.0, 0, {}, {"free": true})
 	p.put("boxes", 9.1, 9.2, 0, {"t": "COMICS\nDO NOT\nBREATHE"}, u("comics", "Comics", "First issues, all of them. Second issues are for people who need closure."))
 	p.put("cat", 2.1, 7.6, 40, {}, u("cat", "Commander Biscuits", "Commander Biscuits. He outranks me.", {"y": 0.58, "free": true, "reach": 1.6}))
+	p.put("filing", 8.75, 1.45, 0, {}, u("cabinet", "The Basement Files", "", {"reach": 1.4}))
 	p.put("litter", 14.4, 5.4, 90, {}, u("litter", "Litter box", "Biological evidence. Not the good kind."))
 	p.put("washer", 10.65, 1.45, 0, {}, u("washer", "Washing machine", "It walks across the floor on spin. I've clocked it at two miles an hour."))
 	p.put("workbench", 12.2, 1.45, 0, {}, u("workbench", "Workbench", "Dad's old workbench. He went out for solder in 1994."))
@@ -223,6 +224,7 @@ static func _hendershots(p: Place) -> void:
 	var at := [Vector2(26.0, 35.0), Vector2(27.4, 35.3), Vector2(32.0, 35.2), Vector2(33.2, 34.9), Vector2(34.6, 35.3), Vector2(36.0, 35.0), Vector2(25.4, 33.2), Vector2(38.0, 34.2), Vector2(38.4, 32.0)]
 	for i in at.size():
 		p.put("gnome", at[i].x, at[i].y, 200 + i * 9, {"c": ["a63a32", "3a6aa6", "4a8a4a", "c8a03a"][i % 4]}, u("gnome%d" % i, "Gnome", ["He's facing the sky. They're ALL facing the sky.", "This one has a name tag. \"Klaus\". Respect.", "Its little eyes follow you. Down, mostly.", "Ceramic. Or is that what they want me to knock on."][i % 4], {"free": true}))
+	p.put("fedora", at[2].x, at[2].y, 0, {}, {"free": true, "y": 0.5, "s": 0.42})
 	p.put("flowerbed", 32.6, 34.5, 0, {"w": 5.0})
 	p.put("hedge", 24.5, 30.5, 90)
 	p.put("hedge", 24.5, 29.5, 90)
@@ -316,6 +318,11 @@ static func _square(p: Place) -> void:
 	p.put("bench", 93.2, 28.0, 90)
 	p.put("bench", 93.2, 32.0, 90)
 	p.put("bench", 99.8, 30.0, 270)
+	p.put("fedora", 96.5, 29.5, 0, {}, {"free": true, "y": 3.0, "s": 1.2})
+	p.put("mayor", 98.6, 32.0, 330, {}, u("mayor", "The mayor", "Our mayor. He's never lied to me. He's never said anything to me."))
+	p.put("pigeon", 94.6, 33.4, 60, {"fake": 1}, u("pigeon", "Pigeon", "It's looking at me. It's ALWAYS looking at me. It has a serial number.", {"free": true}))
+	for q: Array in [[94.0, 30.6, 20], [97.4, 33.6, 200], [98.4, 28.0, 130]]:
+		p.put("pigeon", q[0], q[1], q[2], {}, {"free": true})
 	p.put("newsbox", 92.6, 35.4, 0, {}, u("newsbox", "Pudding Post"))
 	p.put("flowerbed", 96.5, 27.0, 0, {"w": 3.0})
 	p.put("tree", 93.4, 25.6, 0, {"n": 11, "s": 0.9})
@@ -399,6 +406,7 @@ static func _gulp(p: Place) -> void:
 	p.ground(39, 52, 10, 12, Color("6a6862"), 7)
 	p.put("pump", 42.0, 57.5, 0, {}, u("pump", "Gas pump", "$1.09. Inside job."))
 	p.put("pump", 45.4, 57.5, 0)
+	p.put("helium", 36.4, 52.5, 180, {}, u("pump4", "Pump four", "There's a pump back here. It has a smiley face. I don't trust it."))
 	p.put("car", 43.7, 57.6, 0, {"c": "c8a84a"}, u("bradvan", "Brad's hatchback", "Bumper sticker: \"DEBUNK'D with BRAD\". I will not be keying it. I will be THINKING about keying it."))
 	p.put("sign", 47.6, 62.6, 0, {"t": "GAS\nBAIT\nPERMS", "w": 1.6, "h": 1.5, "y": 2.0, "px": 0.36, "c": "2f5a3a"}, u("gassign", "Sign", "You can get all three at once if you ask for \"the Tuesday\"."))
 	p.spots.merge({"dot": Vector3(37.2, 0, 59.0), "gulp": Vector3(33.0, 0, 59.4), "brad": Vector3(41.0, 0, 60.4)})

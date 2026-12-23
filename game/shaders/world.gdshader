@@ -23,6 +23,7 @@ void fragment() {
 	vec2 at = (world_at.xz + world_n.xz * 0.35 - vision_rect.xy) / vision_rect.zw;
 	float seen = mix(texture(vision_a, at).r, texture(vision_b, at).r, vision_mix);
 	if (world_at.y > 2.62) seen = max(seen, open_sky);
+	if (world_at.y > 500.0) seen = 1.0; // portraits live far above the world
 	c = mix(c, flash.rgb, flash.a);
 	float grey = dot(c, vec3(0.3, 0.5, 0.2));
 	ALBEDO = mix(vec3(grey), c, 0.35 + 0.65 * seen) * seen;

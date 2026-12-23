@@ -8,6 +8,7 @@ var o := {}
 var ended := false
 var area := Rect2()
 var robot := false
+var flip := false # turned over to the other side, rather than closed
 
 
 func _init(opts := {}) -> void:
@@ -139,7 +140,7 @@ class Radio extends Mini:
 		draw_rect(d, Color("e0b458"))
 		for i in 51:
 			draw_line(d.position + Vector2(i * 16, 0), d.position + Vector2(i * 16, 26 if i % 5 == 0 else 13), Color("3a2a14"), 2)
-			if i % 10 == 0:
+			if i % 10 == 0 and i < 50:
 				text(d.position + Vector2(i * 16 + 4, 48), str(i * 2 + 80), 20, Color("3a2a14"), Kit.bold)
 		draw_rect(Rect2(d.position + Vector2(dial * 8 - 2, -6), Vector2(5, 72)), Color("d8322a"))
 		bar(area.position + Vector2(40, 402), 380, k, UI.AMBER)
@@ -193,8 +194,11 @@ class Eyes extends Mini:
 		frame("EXPERIMENT 1: MAKE EYE CONTACT", "%s: keep looking. Do not look at %s." % [Controls.key("move"), PULLS[word]])
 		var c := area.get_center() + Vector2(0, -14)
 		var skin := Color("a48cc4")
-		draw_circle(c + Vector2(0, 215), 190, skin.darkened(0.25))
-		draw_rect(Rect2(area.position.x, area.end.y - 60, area.size.x, 60), Color("121416"))
+		var body := PackedVector2Array()
+		for i in 33:
+			var q := c + Vector2(0, 215) + Vector2.from_angle(PI + PI * i / 32.0) * 190
+			body.append(Vector2(q.x, minf(q.y, area.end.y - 76)))
+		draw_colored_polygon(body, skin.darkened(0.25))
 		draw_circle(c + Vector2(0, 50), 150, skin)
 		for s: float in [-1.0, 1.0]:
 			var e := c + Vector2(s * 84, -30)
@@ -558,6 +562,7 @@ class Bag extends Mini:
 			draw_multiline_string(Kit.bold, x, it[0], HORIZONTAL_ALIGNMENT_LEFT, 290, 26, 2, UI.AMBER)
 			draw_multiline_string(Kit.ui, x + Vector2(0, 66), it[1], HORIZONTAL_ALIGNMENT_LEFT, 290, 23, 8, UI.TEXT)
 		text(area.position + Vector2(562, 420), "Forum cred: %d" % G.cred, 22, UI.DIM)
+		text(area.position + Vector2(562, 392), "Cases closed: %d of %d" % [Cases.closed(), Cases.LIST.size()], 22, UI.DIM)
 		text(area.position + Vector2(562, 448), "Oddities photographed: %d of %d" % [G.photos.size(), Story.ODDITIES.size()], 22, UI.DIM)
 
 
@@ -597,6 +602,10 @@ class Board extends Mini:
 					at_ = i
 					choose(i)
 					break
+		elif e.is_action_pressed("g_next") and G.did("files"):
+			get_viewport().set_input_as_handled()
+			flip = true
+			end()
 		elif e.is_action_pressed("g_back") or e.is_action_pressed("g_board"):
 			get_viewport().set_input_as_handled()
 			if first >= 0:
@@ -634,7 +643,7 @@ class Board extends Mini:
 		glow_ = maxf(0.0, glow_ - dt * 0.6)
 
 	func _draw() -> void:
-		frame("THE BOARD", "%s picks a clue, then another. %s closes. Thoughts: %d of %d" % [Controls.key("use"), Controls.key("back"), G.thoughts.size(), G.THOUGHTS.size()])
+		frame("THE BOARD", "%s picks a clue, then another.  %s turns to the case files.  %s closes.  Thoughts: %d of %d" % [Controls.key("use"), Controls.key("next"), Controls.key("back"), G.thoughts.size(), G.THOUGHTS.size()])
 		draw_rect(Rect2(area.position + Vector2(16, 54), Vector2(848, 388)), Color("8a6338").lerp(Color("c8a068"), glow_ * 0.5))
 		for i in 60:
 			draw_circle(area.position + Vector2(20 + fmod(i * 137.5, 838), 58 + fmod(i * 71.3, 380)), 2, Color(0, 0, 0, 0.12))

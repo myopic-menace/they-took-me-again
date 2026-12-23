@@ -14,6 +14,7 @@ var g: Game
 var steps: Array = []
 var now := {}
 var _busy_enter := false
+var _leaving := false
 var picks: Array = []
 var right := -1
 
@@ -37,6 +38,7 @@ func jump(id: String) -> void:
 		var s: Dictionary = steps[i]
 		for f: String in s.get("need", []):
 			G.flags[f] = true
+		G.cases.merge(s.get("cases", {}), true)
 		for x: String in s.get("gives", []):
 			if x not in G.items: G.items.append(x)
 		for x: String in s.get("takes", []):
@@ -57,6 +59,7 @@ func at_least(id: String) -> bool:
 
 func _enter(fresh := false) -> void:
 	_busy_enter = true
+	_leaving = false
 	now = steps[G.step]
 	var s := now
 	G.save()
@@ -99,7 +102,7 @@ func done(flag: String) -> void:
 
 
 func _check() -> void:
-	if _busy_enter or not now.has("need"):
+	if _busy_enter or _leaving or not now.has("need"):
 		return
 	for f: String in now.need:
 		if not G.did(f):
@@ -109,13 +112,11 @@ func _check() -> void:
 						g.ui.goal(q[1], q[2] if q.size() > 2 else "")
 						break
 			return
+	_leaving = true
 	_next.call_deferred()
 
 
 func _next() -> void:
-	if _busy_enter:
-		return
-	_busy_enter = true
 	while g.busy > 0:
 		await get_tree().process_frame
 	if now.has("after"):
@@ -128,6 +129,11 @@ func use(id: String) -> void:
 	var on: Dictionary = now.get("on", {})
 	if on.has(id):
 		await on[id].call()
+		_check()
+		return
+	var c := case_at(id)
+	if c != "":
+		await _case(c)
 		_check()
 		return
 	if id.begins_with("@"):
@@ -158,11 +164,21 @@ func use(id: String) -> void:
 		"pc": await _computer()
 		"radio":
 			await g.play(Mini.Radio.new({"at": 200.0}))
-		"cork": await g.play(Mini.Board.new())
+		"cork": await g.papers("board")
+		"cabinet": await g.papers("files" if G.did("files") else "board")
 		"minifridge", "fizz":
 			G.fizz = 1.0
 			Sound.play("fizz")
 			g.bark("Mountain Fizz. I can hear colors again." if id == "minifridge" else "It took my dollar and gave me two. Suspicious. Delicious.")
+		"cat", "zcat":
+			Sound.play("meow", -6.0)
+			look(id)
+		"cow46", "cowstack":
+			Sound.play("moo", -6.0)
+			look(id)
+		"duck":
+			Sound.play("squeak")
+			look(id)
 		"mirror", "gamechair", "bed":
 			G.nerve = minf(1.0, G.nerve + 0.4)
 			look(id)
@@ -196,6 +212,213 @@ func _travel(p: String, spot: String) -> void:
 	_check()
 
 
+# ---------------------------------------------------------------- the basement files
+
+func cases_open() -> bool:
+	return G.did("files") and not now.get("no_cases", false) and g.guards.is_empty()
+
+
+## The case that wants this thing looked at next: the one he is following first, then any.
+func case_at(id: String) -> String:
+	if not cases_open() or G.place not in ["pudding", "basement"]:
+		return ""
+	var l: Array = [G.follow] if G.follow != "" else []
+	for c: Dictionary in Cases.LIST:
+		l.append(c.id)
+	l.append("last")
+	for k: String in l:
+		var n := Cases.next(k)
+		if not n.is_empty() and (n.at as String).get_slice(":", (n.at as String).count(":")) == id:
+			if k == now.get("only_case", k) and (k != "last" or id == "cork" or _night()):
+				return k
+	return ""
+
+
+func _night() -> bool:
+	return true
+
+
+func _case(k: String) -> void:
+	if k == "last":
+		if int(G.cases.last) == 0:
+			await _theory()
+		else:
+			await _party()
+		return
+	var c := Cases.find(k)
+	var n := int(G.cases.get(k, 0))
+	if G.follow == "" or n == 0:
+		G.follow = k
+	if n < c.stops.size():
+		var s: Dictionary = c.stops[n]
+		if n == 0:
+			Sound.play("clue")
+			g.ui.toast("Case opened: " + c.title, c.lead, UI.AMBER)
+		await _case_talk(s.talk)
+		if s.has("play"):
+			await g.play(Mini.Timing.new(s.play))
+			await _case_talk(s.then)
+		G.cases[k] = n + 1
+		G.save()
+		return
+	await _case_talk(c.talk)
+	g.lock()
+	while true:
+		right = c.right
+		var i := await g.ask(c.q)
+		right = -1
+		if i == c.right:
+			break
+		await say((c.at as String).substr(1), c.wrong[i])
+	Sound.play("slam")
+	g.stage.shake = 0.35
+	g.loose()
+	await _case_talk(c.after)
+	G.cases[k] = -1
+	G.follow = ""
+	G.cred += 5
+	Sound.play("win")
+	g.ui.toast("CASE CLOSED: " + c.title, c.truth, UI.AMBER)
+	g.ui.toast("Loose end", c.end, Color("ff8a7a"))
+	G.flags["case_" + k] = true
+	if Cases.closed() == Cases.LIST.size() and not G.cases.has("last"):
+		G.cases["last"] = 0
+		G.follow = "last"
+		await g.wait(1.5)
+		await g.talk([["Norb", "That's ten. Ten cases closed. And ten loose ends that all smell the same."], ["Norb", "Pie. Balloons. Tenders. Hats. Thirty four of EVERYTHING. I need The Board."]])
+	G.save()
+
+
+## Case talk: like any talk, but a line with nobody saying it is a sound.
+func _case_talk(lines: Array) -> void:
+	g.lock()
+	for l: Array in lines:
+		if l[0] == null:
+			g.hush()
+			Sound.play(l[1])
+			await g.wait(0.7)
+			continue
+		var p: Person = g.place.folk.get(l[0])
+		if p:
+			if p.pose == "asleep":
+				p.pose = "stand"
+			g.face(p, g.norb)
+			g.face(g.norb, p)
+		await say(l[0], l[1])
+	g.hush()
+	g.loose()
+
+
+func _theory() -> void:
+	await _case_talk([["Norb", "Pie on hold. Two hundred balloons. A calendar with one day circled. A book about AMBUSHES."], ["Norb", "Candles. A pigeon that watches one man's door. A tower of tenders. Ducks in ceremonial hats. Thirty four fedoras."],
+		["Norb", "And everywhere, two letters. N.P. Who IS he? Who is N.P.?"]])
+	g.lock()
+	var i := await g.ask(["It's a COUP", "It's a CULT", "It's a coup BY a cult"])
+	await say("Norb", ["A coup. They're taking over the town. On a TUESDAY. When nobody's looking.", "A cult. With hats. And tenders. Honestly, I'd have joined, if they'd asked.", "Both. It's BOTH. They're going to overthrow the mayor and then have a snack."][i])
+	await say("Norb", "They meet in the bingo hall. Tonight. And I'm going to walk right in, turn on the lights, and catch every last one of them.")
+	g.hush()
+	g.loose()
+	G.cases["last"] = 1
+	G.follow = "last"
+	G.save()
+
+
+const GUESTS := [["Wanda", 106.0, 54.2], ["Sheriff Buckley", 107.4, 54.0], ["Mrs. Hendershot", 109.0, 54.0], ["Ms. Quill", 110.4, 54.3], ["Kiran", 104.6, 55.4], ["Dot", 111.6, 55.2], ["Gus", 103.6, 57.0], ["Brad", 112.6, 57.0], ["Regular Steve", 104.0, 58.8]]
+
+
+func _party() -> void:
+	g.lock()
+	await say("Norb", "It's unlocked. It's NEVER unlocked. Okay, Norbert. Hat straight. Catch them in the act.")
+	g.hush()
+	var back := g._light_to
+	await g.ui.fade(1.0, 0.8)
+	Sound.music("")
+	g.place.unlock("bingodoor")
+	_decorate()
+	for q: Array in GUESTS + [["Mom", 108.0, 55.6]]:
+		var p := g.place.person(q[0], q[1], q[2], 0)
+		var l: Dictionary = Cast.look(q[0])
+		l.hat = "fedora"
+		p.wear(l)
+	if at_least("after"):
+		for q: Array in [["Zib", 106.6, 57.6], ["Glorna", 109.6, 55.8]]:
+			g.place.person(q[0], q[1], q[2], 0)
+	g.set_hour(22.0, true)
+	g.norb.position = Vector3(107.5, 0, 59.6)
+	g.norb.turn(PI, true)
+	g.stage.focus = g.norb.position
+	g.cam(Vector3(108.0, 0, 57.0), 13.0)
+	await g.wait(0.8)
+	g.ui.black.color.a = 1.0
+	await say("Norb", "It's dark. I can hear breathing. I can smell... honey mustard.")
+	await say("Norb", "ALL RIGHT, YOU LIZARDS! NOBODY MOVE!")
+	g.hush()
+	Sound.play("tick")
+	await g.wait(0.4)
+	for n: String in g.place.folk:
+		if g.place.folk[n].position.x > 102.0 and g.place.folk[n].position.z > 51.0:
+			g.place.folk[n].pose = "cheer"
+	g.ui.black.color.a = 0.0
+	g.snap_flash()
+	Sound.play("cheer")
+	Sound.music("audit")
+	g.norb.pose = "panic"
+	g.stage.shake = 0.6
+	await say("Everybody", "SURPRISE!")
+	await say("Norb", "AAAAAAAH! IT'S A... it's a...")
+	g.norb.pose = "stand"
+	await say("Norb", "...Whose birthday is it?")
+	await say("Mom", "It's YOURS, honey. It was yours six years ago. We've been trying to get you up here ever since.")
+	await say("Norb", "...N.P.")
+	await say("Sheriff Buckley", "Norbert Plunkett. Took you long enough, detective.")
+	await say("Wanda", "Every October, sugar. We blow up the balloons, we hide behind the pews, and we wait. And you never leave the basement.")
+	await say("Kiran", "I built a pigeon, man. I built a whole PIGEON to tell us when you were coming.")
+	await say("Norb", "The pie. The hats. The tenders.")
+	await say("Wanda", "It's a cake, hon. It's a tender cake.")
+	await say("Norb", "I KNEW you were all hiding something from me. I SAID so. For SIX YEARS I said the whole town was in on it!")
+	await say("Mrs. Hendershot", "And you were right, Norbert. 10:04 PM. Norbert is right.")
+	var i := await g.ask(["\"I don't know what to say.\"", "\"You did all this for ME?\"", "\"These are fedoras.\""])
+	await say("Norb", ["I don't know what to say. That's never happened before. Somebody write down the time.", "Six years? You did this for me six years in a ROW? You could've just knocked.", "These are fedoras. A trilby has a NARROW... no. You know what? They're perfect. They're all perfect."][i])
+	await say("Mom", ["10:06, hon. Ida's got it.", "We did knock, honey. You had your headphones on.", "Oh, somebody hold him, he's leaking."][i])
+	await say("Regular Steve", "I HAVE BROUGHT A GIFT. IT IS A LAMP.")
+	await say("Norb", "Well. Actually...")
+	await say("Norb", "...Thank you.")
+	g.hush()
+	Sound.play("cheer")
+	for n: String in g.place.folk:
+		if g.place.folk[n].position.x > 102.0 and g.place.folk[n].position.z > 51.0:
+			g.place.folk[n].pose = "cheer"
+	await g.wait(2.5)
+	await g.ui.fade(1.0, 1.0)
+	if not g.robot:
+		await g.ui.title("CASE CLOSED", "Who Runs Pudding Falls?", 2.4)
+	G.cases["last"] = -1
+	G.follow = ""
+	G.flags["party"] = true
+	G.cred += 34
+	g.cam_back()
+	g.set_hour(back, true)
+	people("pudding")
+	g.place._mark_paths()
+	Sound.music(g.place.tune)
+	G.save()
+	g.ui.fade(0.0, 0.8)
+	g.loose()
+	g.ui.toast("Case closed: Who Runs Pudding Falls?", "Everybody. For you. The bingo hall's open now, and there's cake. It's chicken.", UI.AMBER)
+
+
+func _decorate() -> void:
+	if g.place.things.has("cake"):
+		return
+	var p := g.place
+	p.put("sign", 108.0, 51.25, 0, {"t": "HAPPY 34TH NORBERT!", "w": 6.0, "h": 0.9, "y": 1.5, "px": 0.55, "c": "d8527a"}, {"free": true})
+	for q: Array in [[103.0, 52.2], [104.6, 51.8], [111.6, 51.8], [113.2, 52.2], [102.8, 58.6], [113.2, 58.8]]:
+		p.put("balloons", q[0], q[1], q[0] * 40.0, {}, {"free": true})
+	p.put("tendercake", 108.0, 57.4, 0, {}, Places.u("cake", "The tender cake", "Three tiers. Honey mustard frosting. It's the most beautiful thing anybody's ever breaded for me."))
+	p.put("bulb", 105.5, 56.0, 0, {"lc": "ffd8a0", "e": 1.6, "r": 8.0}, {"free": true})
+	p.put("bulb", 110.5, 56.0, 0, {"lc": "ffb0e0", "e": 1.6, "r": 8.0}, {"free": true})
+
+
 func look(id: String) -> void:
 	var q: Dictionary = g.place.things[id]
 	if q.has("door") and q.door.lock != "":
@@ -209,7 +432,7 @@ func look(id: String) -> void:
 
 
 func usable(id: String) -> bool:
-	if now.get("on", {}).has(id):
+	if now.get("on", {}).has(id) or case_at(id) != "":
 		return true
 	if id.begins_with("@"):
 		return g.place.folk.has(id.substr(1)) and g.place.folk[id.substr(1)].pose != "asleep" and not id.begins_with("@Guard")
@@ -222,13 +445,15 @@ func usable(id: String) -> bool:
 
 
 func wants(id: String) -> bool:
-	return now.get("on", {}).has(id)
+	return now.get("on", {}).has(id) or case_at(id) != ""
 
 
 func verb(id: String) -> String:
 	var v: Dictionary = now.get("verbs", {})
 	if v.has(id):
 		return v[id]
+	if case_at(id) != "" and not id.begins_with("@"):
+		return "Investigate: " + g.place.things[id].name
 	if id.begins_with("@"):
 		return "Talk to " + id.substr(1).get_slice(",", 0)
 	if id.begins_with("hide"):
@@ -239,6 +464,7 @@ func verb(id: String) -> String:
 		"pc": return "Use the computer"
 		"radio": return "Tune the radio"
 		"cork": return "Look at The Board"
+		"cabinet": return "Open the case files"
 		"minifridge", "fizz": return "Have a Mountain Fizz"
 		"cat", "zcat": return "Pet " + g.place.things[id].name
 		"farmsign": return "Walk to Tillery Farm"
@@ -253,7 +479,11 @@ func goal_id() -> String:
 		a = a.call()
 	if a == "":
 		return ""
-	var p: String = now.place
+	return _way(now.place, a)
+
+
+## Turns "place:thing" into the thing itself, or the way there from here.
+func _way(p: String, a: String) -> String:
 	if ":" in a:
 		p = a.get_slice(":", 0)
 		a = a.get_slice(":", 1)
@@ -262,8 +492,13 @@ func goal_id() -> String:
 	return a
 
 
-func target() -> Variant:
-	var a := goal_id()
+## Where the case he is following leads next.
+func case_id() -> String:
+	var n := Cases.next(G.follow) if G.follow != "" and cases_open() else {}
+	return _way("pudding", n.at) if not n.is_empty() else ""
+
+
+func target(a := goal_id()) -> Variant:
 	if g.place.things.has(a):
 		return g.place.things[a].at + Vector3(0, 2.2 if a.begins_with("@") else 1.8, 0)
 	if g.place.spots.has(a):
@@ -359,6 +594,9 @@ func people(p: String) -> void:
 	var pl_doors := {"wait_door": "waiting_done", "exam_door": "", "cow_door": "", "records_door": "", "bridge_door": ""}
 	if p == "pudding" and at_least("lane13"):
 		pl.unlock("staffdoor")
+	if p == "pudding" and G.did("party"):
+		pl.unlock("bingodoor")
+		_decorate()
 	if p == "basement" and at_least("signs"):
 		pl.unlock("storage_door")
 
@@ -448,7 +686,7 @@ func _computer(extra := {}) -> String:
 	g.norb.position = g.place.spots["chair"]
 	g.norb.turn(PI, true)
 	g.norb.pose = "type"
-	var m := Mini.Computer.new({"apps": [["AbducTalk", f], ["Mail", _mail()], ["Shop", _shop()]]})
+	var m := Mini.Computer.new({"apps": [["DoYourOwn", f], ["Mail", _mail()], ["Shop", _shop()]]})
 	await g.play(m)
 	g.norb.pose = "stand"
 	g.norb.position = g.place.nearest_free(Vector3(4.6, 0, 3.0))
@@ -460,8 +698,8 @@ func _computer(extra := {}) -> String:
 
 func _one() -> Array:
 	return [
-	{"id": "wake", "place": "basement", "spot": "room", "hour": 14.0, "title": ["PUDDING FALLS, OHIO. 2 PM.", "The Command Center"], "grounded": "Not before I check the forum. I have a system.",
-		"goal": "Check the forum", "sub": "Eleven years of posts. Today could be the day.", "at": "pc", "need": ["read"],
+	{"id": "wake", "place": "basement", "spot": "room", "hour": 14.0, "title": ["PUDDING FALLS, OHIO. 2 PM.", "The Basement Files"], "grounded": "Not before I check the forum. I have a system.",
+		"goal": "Check the forum", "sub": "Eleven years of posts. Today could be the day.", "at": "pc", "need": ["files", "read"],
 		"run": func() -> void:
 			g.lock()
 			g.norb.position = Vector3(1.95, 0.5, 7.5)
@@ -482,20 +720,27 @@ func _one() -> Array:
 			g.norb.position = g.place.nearest_free(Vector3(3.2, 0, 7.4))
 			g.cam_back(10.0)
 			await g.wait(0.7)
-			await say("Norb", "Another day on the front line. While the town sleeps, TruthHound_88 watches the skies.")
-			await say("Norb", "From inside. The sky gives me a rash.")
+			await say("Norb", "Another day on the front line. The skies. The birds. The mattress stores. Somebody has to watch ALL of it.")
+			await say("Norb", "From down here. The truth gives me a rash.")
 			g.hush()
 			g.loose(),
 		"on": {"pc": func() -> void:
 			await _computer()
 			await g.talk([["Norb", "Nothing. Forty one thousand posts and not one of them says \"you were right, Norbert\"."],
-				["Norb", "But someone else heard a voice at 1280 on the dial. Someone SERIOUS."]])
-			Sound.play("static")
-			await g.wait(0.8)
-			await g.talk([["Norb", "The rig! It's picking something up!"]])
+				["Norb", "But this one's local. Wanda, at the diner. \"MY PIE IS GONE AGAIN. FORTY BAKED. THIRTY NINE LEFT. EVERY SINGLE NIGHT.\""], ["Norb", "Every single night. That's not hunger. That's a PATTERN."], ["Norb", "I'm opening a file."]])
+			G.flags["files"] = true
+			G.follow = "pie"
 			done("read")}},
 
-	{"id": "parts", "place": "basement", "hour": 14.5, "goal": "Look at the radio", "at": func() -> String: return "basement:radio" if not G.did("radio_dead") else ("pudding:tv" if not G.has("batteries") else "pudding:momdresser"),
+	{"id": "pie", "place": "basement", "hour": 14.5, "only_case": "pie", "goal": "Solve the case of the missing pie", "at": func() -> String: return "pudding:" + str(Cases.next("pie").get("at", "@Wanda")), "need": ["case_pie"], "cases": {"pie": -1},
+		"run": func() -> void: now["sub"] = "The green arrow follows the case. %s opens your files." % Controls.key("board"),
+		"arrive": func(p: String) -> void:
+			if p == "pudding" and not G.did("daylight"):
+				G.flags["daylight"] = true
+				g.bark("Daylight. I'd heard it was still going.")},
+
+	{"id": "parts", "place": "basement", "hour": 17.0,
+		"run": func() -> void: await g.talk([["Norb", "One case closed. A hundred to go. I keep them all in The Files."], ["Norb", "Hang on. My wrist alarm. The radio rig's picking something UP! I've got to get home!"]]), "goal": "Look at the radio", "at": func() -> String: return "basement:radio" if not G.did("radio_dead") else ("pudding:tv" if not G.has("batteries") else "pudding:momdresser"),
 		"need": ["radio_dead", "got_batteries", "got_hanger"], "gives": ["batteries", "hanger"],
 		"goals": [["radio_dead", "Look at the radio", "It coughed. Radios don't cough."], ["got_batteries", "Find AA batteries", "The TV remote upstairs has some. Had some."], ["got_hanger", "Find some antenna wire", "Mom's room. A coat hanger will do."]],
 		"on": {"radio": func() -> void:
@@ -504,7 +749,7 @@ func _one() -> Array:
 					return
 				await g.talk([["Norb", "Dead. The booster needs batteries, and the antenna's just a fork."],
 					["Norb", "Batteries: TV remote. Wire: a coat hanger, from Mom's room."],
-					["Norb", "It means going upstairs. In the daytime. Science demands it."]])
+					["Norb", "Upstairs AGAIN. Twice in one day. Science is cruel."]])
 				done("radio_dead"),
 			"tv": func() -> void:
 				if not G.did("radio_dead") or G.has("batteries"):
@@ -1091,7 +1336,7 @@ func _four() -> Array:
 			"@Mom": func() -> void:
 				await g.talk([["Mom", "Don't get the mail, hon. I'll get the mail. I like the mail."], ["Norb", "...I bet you do."]])}},
 
-	{"id": "tail", "place": "pudding", "spot": "table", "turn": 180.0, "hour": 19.4, "goal": "Follow Mom to the bowling alley", "at": "lanesdoor", "need": ["tailed"], "mom_away": true,
+	{"id": "tail", "no_cases": true, "place": "pudding", "spot": "table", "turn": 180.0, "hour": 19.4, "goal": "Follow Mom to the bowling alley", "at": "lanesdoor", "need": ["tailed"], "mom_away": true,
 		"cast": func() -> void: _mom_walk(),
 		"run": func() -> void:
 			g.norb.position = g.place.spots["porch"] + Vector3(-2.2, 0, -0.2)
@@ -1436,7 +1681,7 @@ func _sign(id: String) -> void:
 
 func _six() -> Array:
 	return [
-	{"id": "signs", "place": "pudding", "spot": "square", "turn": 0.0, "hour": 5.2, "title": ["PUDDING FALLS. ONE HOUR UNTIL DAWN.", "Five People Who Can Stand You"], "goal": "Get five signatures", "sub": "Everyone's in the square, looking up.", "mom_away": true,
+	{"id": "signs", "no_cases": true, "place": "pudding", "spot": "square", "turn": 0.0, "hour": 5.2, "title": ["PUDDING FALLS. ONE HOUR UNTIL DAWN.", "Five People Who Can Stand You"], "goal": "Get five signatures", "sub": "Everyone's in the square, looking up.", "mom_away": true,
 		"need": ["sig_dale", "sig_ida", "sig_wanda", "sig_kiran", "sig_brad"], "wears": {"shoes": ""},
 		"at": func() -> String:
 			for k: String in SIGNERS:

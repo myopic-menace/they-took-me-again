@@ -23,6 +23,7 @@ var speaking := 0.0 # how long he has been lecturing
 var torch: SpotLight3D
 var hour := 14.0
 var robot := false
+var _robot: Node
 var speech := "" # the voice being heard
 var _light_to := 14.0
 var _mood_t := 0.0
@@ -56,7 +57,8 @@ func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
 	robot = "--robot" in args
 	if robot:
-		add_child(load("res://tests/robot.gd").new())
+		_robot = load("res://tests/robot.gd").new()
+		add_child(_robot)
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	stage = Stage.new()
@@ -133,11 +135,11 @@ class TitlePage extends Mini.Menu:
 			draw_rect(Rect2(0, 0, size.x * (0.62 - i * 0.02), size.y), Color(0, 0, 0, 0.045))
 		var x := 86.0
 		var y := size.y * 0.2
-		for l: Array in [["THEY", 0], ["TOOK ME", 1], ["AGAIN", 2]]:
+		for l: Array in [["THE", 0], ["BASEMENT", 1], ["FILES", 2]]:
 			var at := Vector2(x, y + l[1] * 76)
 			draw_string(Kit.title, at + Vector2(5, 6), l[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 84, Color(0, 0, 0, 0.7))
 			draw_string(Kit.title, at, l[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 84, UI.GREEN if l[1] < 2 else UI.AMBER)
-		text(Vector2(x + 4, y + 196), "A story of a man, his mother, and the unknown.", 24, UI.TEXT, Kit.hand)
+		text(Vector2(x + 4, y + 196), "One man. One town. So many questions. Most of them about snacks.", 24, UI.TEXT, Kit.hand)
 		super._draw()
 		text(Vector2(size.x - 80, size.y - 18), Game.VERSION, 19, UI.DIM)
 
@@ -308,7 +310,8 @@ func say(who: String, text: String, alias := "") -> void:
 		Sound.babble(who, text)
 	if robot:
 		ui.finish_line()
-		await get_tree().process_frame
+		_robot.check_voice(who, text)
+		await _robot.seen("say")
 	else:
 		ui.speed = 46.0 if speech == "" else maxf(20.0, text.length() / maxf(0.5, Sound.voice_length() * 0.92))
 		await ui.advanced
@@ -332,7 +335,7 @@ func talk(lines: Array) -> void:
 func ask(options: Array) -> int:
 	ui.ask(options)
 	if robot:
-		await get_tree().process_frame
+		await _robot.seen("ask")
 		var i := story.robot_pick(options)
 		ui._pick(i)
 		return i
@@ -348,11 +351,26 @@ func play(m: Mini) -> float:
 	ui.hush()
 	m.robot = robot
 	ui.over.add_child(m)
+	if robot:
+		m.t = 1.5
+		m.robot = false
+		await _robot.seen("play")
+		m.robot = true
 	var s: float = await m.over
 	m.queue_free()
 	Sound.static_noise(0.0)
 	loose()
 	return s
+
+
+## The Board and the case files, two sides of one folder.
+func papers(which: String) -> void:
+	while true:
+		var m: Mini = Mini.Board.new() if which == "board" else Cases.Files.new()
+		await play(m)
+		if not m.flip:
+			return
+		which = "files" if which == "board" else "board"
 
 
 func bark(text: String, who: Node3D = null) -> void:
@@ -365,6 +383,8 @@ func bark(text: String, who: Node3D = null) -> void:
 		p.talking = 0.6 + text.length() * 0.05
 		if p == norb:
 			Sound.voice("Norb", text)
+			if robot:
+				_robot.check_voice("Norb", text)
 
 
 func give(id: String, quiet := false) -> void:
@@ -591,7 +611,7 @@ func _guards(dt: float) -> void:
 		var reach: float = q.reach * (0.8 if Settings.easy else 1.0) * (0.72 if norb.sneaking else 1.0)
 		var sees := false
 		var to_me := norb.position - p.position
-		if locker == "" and busy == 0 and to_me.length() < reach:
+		if locker == "" and busy == 0 and q.bored <= 0.0 and to_me.length() < reach:
 			var a := absf(angle_difference(p.rotation.y, atan2(to_me.x, to_me.z)))
 			sees = (a < 0.62 or to_me.length() < 0.9) and place.clear(p.position, norb.position)
 		if sees:
@@ -735,17 +755,21 @@ func _process(dt: float) -> void:
 	torch.visible = torch.light_energy > 0.05
 	var m: Variant = story.target()
 	ui.target = m
+	var c := story.case_id()
+	ui.target_case = story.target(c) if c != "" and c != story.goal_id() else null
+	ui.case_line(Cases.find(G.follow).get("title", "Who Runs Pudding Falls?") if story.case_id() != "" else "", Cases.next(G.follow).get("hint", ""))
+	var hh := int(hour) % 24
+	ui.clock.text = "%d:%02d %s" % [(hh + 11) % 12 + 1, int(fmod(hour, 1.0) * 60), "AM" if hh < 12 else "PM"] if place.sky and place.key != "home" or place.key == "basement" else ("??:??" if place.key != "home" else "HALF PAST GOO")
 	if busy == 0 and ui.over.get_child_count() == 0:
 		var bits := PackedStringArray()
 		bits.append("%s run" % Controls.key("run"))
 		bits.append("%s sneak" % Controls.key("sneak"))
 		bits.append("%s explain things" % Controls.key("lecture"))
+		if G.did("files"): bits.append("%s files" % Controls.key("board"))
 		if G.has("camera"): bits.append("%s photo" % Controls.key("photo"))
 		if G.has("torch"): bits.append("%s light" % Controls.key("torch"))
 		bits.append("%s pockets" % Controls.key("bag"))
 		ui.hints.text = "     ".join(bits)
-		var hh := int(hour) % 24
-		ui.clock.text = "%d:%02d %s" % [(hh + 11) % 12 + 1, int(fmod(hour, 1.0) * 60), "AM" if hh < 12 else "PM"] if place.sky and place.key != "home" or place.key == "basement" else ("??:??" if place.key != "home" else "HALF PAST GOO")
 	else:
 		ui.hints.text = ""
 
@@ -812,7 +836,7 @@ func _in_reach(id: String) -> float:
 	var there: Vector3 = q.at + (norb.position - q.at).limit_length(0.45)
 	if not q.has("door") and not place.clear(norb.position, there):
 		return 99.0
-	return d.length() - (0.55 if norb.facing().dot(d.normalized()) > 0.5 else 0.0) - (0.4 if story.wants(id) else 0.0) - (0.2 if id.begins_with("@") else 0.0)
+	return d.length() - (0.55 if norb.facing().dot(d.normalized()) > 0.5 else 0.0) - (1.0 if story.wants(id) else 0.0) - (0.2 if id.begins_with("@") else 0.0)
 
 
 func _reach() -> void:
@@ -922,7 +946,7 @@ func _unhandled_input(e: InputEvent) -> void:
 	elif e.is_action_pressed("g_bag"):
 		play(Mini.Bag.new())
 	elif e.is_action_pressed("g_board"):
-		play(Mini.Board.new())
+		papers("board" if story.now.id == "board" or not G.did("files") else "files")
 	elif e.is_action_pressed("g_torch") and G.has("torch"):
 		G.flags["torch_on"] = not G.did("torch_on")
 		Sound.play("tick")

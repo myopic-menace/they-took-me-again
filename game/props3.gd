@@ -345,6 +345,69 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 			m.size = v(0, 0, 0)
 			for i in 5:
 				m.box(v(0, 0.012, -1.6 + i * 0.8), v(o.get("w", 2.0), 0.01, 0.4), col if has else Color("c8c4b4"), 7)
+		# ---------------------------------------------------------------- evidence
+		"mayor": # he is not a complicated man
+			m.size = v(0.8, 1.9, 0.3)
+			var card := Color("c8a878")
+			m.box(v(0, 0.95, -0.03), v(0.62, 1.5, 0.03), card).box(v(0, 0.05, 0), v(0.7, 0.05, 0.3), card)
+			m.at(v(0, 0.6, -0.16), v(-20, 0, 0)).box(v(0, 0, 0), v(0.08, 1.1, 0.03), card).at()
+			m.box(v(0, 0.45, 0.0), v(0.44, 0.8, 0.03), Color("3a3a4a"))
+			m.box(v(0, 1.08, 0.0), v(0.58, 0.56, 0.03), Color("4a4a5e"))
+			m.box(v(0, 1.1, 0.02), v(0.16, 0.5, 0.01), WHITE).box(v(0, 1.1, 0.03), v(0.06, 0.44, 0.01), RED)
+			m.at(v(0, 1.56, 0), v(90, 0, 0)).cyl(v(0, -0.02, 0), 0.19, 0.19, 0.035, Color("e8b898"), 0, 0, 16).at()
+			m.box(v(0, 1.71, 0.01), v(0.3, 0.09, 0.03), Color("8a6a4a"))
+			for x: float in [-0.07, 0.07]:
+				m.box(v(x, 1.6, 0.025), v(0.045, 0.045, 0.01), BLACK)
+			m.box(v(0, 1.5, 0.025), v(0.2, 0.045, 0.01), WHITE).box(v(0.21, 1.2, 0.03), v(0.07, 0.07, 0.01), Color("e8c83a"))
+			m.say(v(0, 0.2, 0.03), v(0, 0, 0), "$4.99", 0.09, RED)
+		"pigeon":
+			m.size = v(0.3, 0.4, 0.3)
+			var grey := Color("7a8290")
+			m.ball(v(0, 0.2, 0), v(0.1, 0.1, 0.16), grey).ball(v(0, 0.33, 0.12), v(0.065, 0.075, 0.065), Color("5a7a78"))
+			m.box(v(0, 0.2, -0.2), v(0.1, 0.03, 0.16), grey.darkened(0.3)).box(v(0, 0.33, 0.2), v(0.025, 0.02, 0.05), Color("e8a04a"))
+			for x: float in [-0.04, 0.04]:
+				m.bar(v(x, 0, 0.02), v(x, 0.12, 0), 0.01, Color("e87a4a"))
+				m.ball(v(x * 1.4, 0.35, 0.16), v(0.014, 0.014, 0.014), Color("ff5a4a") if o.has("fake") else BLACK, 0, 2.0 if o.has("fake") else 0.0)
+			if o.has("fake"):
+				m.bar(v(0.02, 0.38, 0.08), v(0.05, 0.56, 0.04), 0.008, STEEL).ball(v(0.05, 0.57, 0.04), v(0.02, 0.02, 0.02), RED)
+		"helium":
+			m.size = v(0.7, 1.7, 0.6)
+			m.box(v(0, 0.75, 0), v(0.62, 1.5, 0.46), Color("c86a9a"), 2)
+			m.box(v(0, 1.15, 0.24), v(0.46, 0.3, 0.02), WHITE)
+			m.say(v(0, 1.15, 0.26), v(0, 0, 0), ": )", 0.24, BLACK)
+			m.cyl(v(0.42, 0, 0), 0.15, 0.15, 1.2, Color("7a9ac4"), 0, 0, 12).ball(v(0.42, 1.2, 0), v(0.15, 0.12, 0.15), Color("7a9ac4"))
+			m.box(v(0, 1.56, 0), v(0.4, 0.14, 0.1), Color("e8d8a0"))
+			m.say(v(0, 1.56, 0.06), v(0, 0, 0), "4", 0.13, RED)
+		"balloons":
+			m.size = v(0.5, 2.2, 0.5)
+			m.box(v(0, 0.06, 0), v(0.16, 0.12, 0.16), STEEL)
+			for i in 6:
+				var a := i * 2.4
+				var top := v(cos(a) * 0.32, 1.7 + (i % 3) * 0.26, sin(a) * 0.32)
+				m.bar(v(0, 0.1, 0), top - v(0, 0.2, 0), 0.008, WHITE)
+				m.ball(top, v(0.18, 0.23, 0.18), [RED, Color("ffc864"), Color("5aa0d8"), Color("7ac87a"), Color("d86ab0"), Color("e88a4a")][i], 0, 0.12)
+		"tendercake":
+			m.size = v(1.3, 1.8, 1.3)
+			m.cyl(v(0, 0, 0), 0.6, 0.6, 0.76, WHITE, 5, 0, 20)
+			for tier in 3:
+				var r := 0.55 - tier * 0.15
+				var y := 0.78 + tier * 0.28
+				m.cyl(v(0, y, 0), r - 0.05, r - 0.05, 0.26, Color("c8883a"), 0, 0, 16)
+				m.cyl(v(0, y + 0.24, 0), r, r - 0.02, 0.04, Color("f0c83a"), 0, 0.05, 16)
+				var n := 16 - tier * 4
+				for i in n:
+					var a := i * TAU / n
+					m.at(v(cos(a) * r, y + 0.13, sin(a) * r), v(0, -rad_to_deg(a), 8)).soft(v(0, 0, 0), v(0.09, 0.26, 0.13), 0.04, Color("d89a48") if i % 2 else Color("c07f34"))
+				m.at()
+			for i in 9:
+				var a := i * TAU / 9
+				var at := v(cos(a) * 0.17, 1.62, sin(a) * 0.17)
+				m.bar(at, at + v(0, 0.16, 0), 0.014, [RED, WHITE, Color("5aa0d8")][i % 3]).ball(at + v(0, 0.2, 0), v(0.02, 0.035, 0.02), Color("ffc050"), 0, 3.0)
+			m.light(v(0, 2.0, 0), Color("ffb050"), 1.0, 3.5)
+		"fedora": # a wide brim, for people who don't know better
+			m.size = v(0, 0, 0)
+			m.cyl(v(0, 0, 0), 0.36, 0.34, 0.025, col if has else Color("4a4048"), 0, 0, 18).cyl(v(0, 0.02, 0), 0.21, 0.17, 0.2, col if has else Color("4a4048"), 15, 0, 14)
+			m.cyl(v(0, 0.025, 0), 0.215, 0.208, 0.05, Color("8a2f36"), 0, 0, 14)
 		_:
 			push_error("no such prop: " + kind)
 			m.box(v(0, 0.5, 0), v(1, 1, 1), Color.MAGENTA)

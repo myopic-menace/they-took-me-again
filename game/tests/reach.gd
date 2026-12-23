@@ -1,0 +1,37 @@
+extends SceneTree
+## Checks that every spot and every thing in every place can be walked to. godot --headless --path game -s res://tests/reach.gd
+var failed := false
+func _init(): go.call_deferred()
+func go():
+	await process_frame
+	var P=load("res://places.gd")
+	for n in ["ship","basement","pudding","farm","home","zib","audit"]:
+		var p=P.make(n); root.add_child(p)
+		for dd in p.doors: dd.lock=""
+		p._mark_paths()
+		var start = p.spots.values()[0]
+		# reachability
+		var seen={}; var q=[p.cell(p.nearest_free(start))]; seen[q[0]]=1
+		while q.size():
+			var c=q.pop_back()
+			for d in [Vector2i(1,0),Vector2i(-1,0),Vector2i(0,1),Vector2i(0,-1)]:
+				var e=c+d
+				if p.grid.is_in_boundsv(e) and not p.grid.is_point_solid(e) and not seen.has(e): seen[e]=1; q.append(e)
+		var bad=[]
+		for s in p.spots:
+			if not seen.has(p.cell(p.nearest_free(p.spots[s]))): bad.append("spot "+s)
+		var stuckc=0
+		for c in seen:
+			if p.hits(Vector3(c.x*.5+.25,0,c.y*.5+.25),0.24): stuckc+=1
+		for id in p.things:
+			var t=p.things[id]; var ok=false
+			for c in seen:
+				if Vector2(c.x*.5+.25-t.at.x,c.y*.5+.25-t.at.z).length()<t.reach+0.35: 
+					var a=Vector3(c.x*.5+.25,0,c.y*.5+.25)
+					if t.has("door") or p.clear(a,t.at+(a-t.at).limit_length(.45)): ok=true;break
+			if not ok: bad.append(id)
+		print(n, ": ", seen.size(), " cells, ", stuckc, " tight, cannot reach ", bad)
+		if bad.size() + stuckc > 0:
+			failed = true
+	print("REACH FAILED" if failed else "REACH PASSED")
+	quit(1 if failed else 0)

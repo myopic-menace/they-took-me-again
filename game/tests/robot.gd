@@ -6,6 +6,12 @@ var g: Game
 var last := ""
 var stuck := 0.0
 var until := ""
+var cases := false # solve every town case as soon as they open
+var film := "" # folder for pictures
+var lines := 0
+var aim := ""
+var shots := 0
+var walked := 0
 
 
 func _ready() -> void:
@@ -13,6 +19,40 @@ func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--until="):
 			until = a.get_slice("=", 1)
+		if a == "--cases":
+			cases = true
+		if a.begins_with("--film="):
+			film = a.get_slice("=", 1)
+			RenderingServer.render_loop_enabled = false
+
+
+## Something is on screen that a player would read. With --film, take its picture.
+func seen(what: String) -> void:
+	lines += 1
+	if film == "" or (what == "say" and lines % 5 != 2):
+		await get_tree().process_frame
+		return
+	await snap(what)
+
+
+func snap(what: String) -> void:
+	g.stage.zoom = g.stage.want_zoom
+	var eye := g.stage.watch
+	if g.norb:
+		g.stage.focus = (eye.global_position if eye and is_instance_valid(eye) else g.norb.position) + Vector3(0, 0.8, 0)
+	RenderingServer.render_loop_enabled = true
+	for i in 3:
+		await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png("%s/%02d-%s-%02d-%s.png" % [film, G.step, g.story.now.get("id", ""), shots, what])
+	RenderingServer.render_loop_enabled = false
+	shots += 1
+
+
+## Every spoken line should have its recording.
+func check_voice(who: String, words: String) -> void:
+	if not FileAccess.file_exists("res://voices/%s.ogg" % Sound.voice_key(who, words)) and not ResourceLoader.exists("res://voices/%s.ogg" % Sound.voice_key(who, words)):
+		print("NO VOICE ", who, " | ", words)
 
 
 func fail(why: String) -> void:
@@ -27,6 +67,8 @@ func _process(dt: float) -> void:
 	if id != last:
 		last = id
 		stuck = 0.0
+		lines = 0
+		walked = 0
 		if id == until or id == "after":
 			print("ROBOT DONE")
 			get_tree().quit()
@@ -39,8 +81,25 @@ func _process(dt: float) -> void:
 	if g.busy > 0 or g.norb == null or g.ui.black.color.a > 0.9:
 		return
 	var to := g.story.goal_id()
+	if cases and id != "pie" and g.story.case_id() == "" and g.story.cases_open():
+		for c: Dictionary in Cases.LIST:
+			if not Cases.next(c.id).is_empty():
+				G.follow = c.id
+				break
+	if cases and g.story.case_id() != "":
+		to = g.story.case_id()
+	if to != aim:
+		aim = to
+		stuck = 0.0
 	if to == "":
 		return
+	if film != "":
+		walked += 1
+		if walked == 12 or walked == 60:
+			set_process(false)
+			await snap("walk")
+			set_process(true)
+			return
 	if not g.place.things.has(to):
 		if g.place.spots.has(to) and g.route.is_empty():
 			g.route = g.place.path(g.norb.position, g.place.spots[to])
@@ -49,12 +108,12 @@ func _process(dt: float) -> void:
 		return
 	var q: Dictionary = g.place.things[to]
 	if g._in_reach(to) < 90.0:
-		if id in ["lecture", "finish"]:
+		if id in ["lecture", "finish"] and to == g.story.goal_id():
 			if not Input.is_action_pressed("g_lecture"):
 				Input.action_press("g_lecture")
 			return
 		g.route = PackedVector3Array()
-		if id == "photos":
+		if id == "photos" and G.place == "pudding" and to == g.story.goal_id():
 			g.photo()
 		else:
 			if not g.story.usable(to):

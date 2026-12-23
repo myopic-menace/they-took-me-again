@@ -1,0 +1,20 @@
+#!/bin/bash
+# A robot plays the whole story, and every town case, start to finish. tools/play_through.sh [built game]
+set -uo pipefail
+cd "$(dirname "$0")/.."
+if [ -n "${1:-}" ]; then RUN=("$PWD/$1"); else RUN=(godot --path game); fi
+part() { # name, options
+  local home; home=$(mktemp -d)
+  HOME=$home XDG_DATA_HOME=$home timeout 240 "${RUN[@]}" --headless --fixed-fps 30 -- --robot "${@:2}" > "build/robot-$1.log" 2>&1
+  if grep -q "ROBOT DONE" "build/robot-$1.log" && ! grep -q "SCRIPT ERROR\|NO VOICE\|ROBOT FAILED" "build/robot-$1.log"; then echo "$1: finished"; else
+    echo "$1: FAILED"; grep -A3 "SCRIPT ERROR\|NO VOICE\|ROBOT FAILED\|STEP" "build/robot-$1.log" | tail -30; return 1; fi
+}
+mkdir -p build
+pids=()
+part first --until=sneak1 & pids+=($!)
+part second --from=sneak1 --until=arrive & pids+=($!)
+part third --from=arrive & pids+=($!)
+part cases --from=photos --until=post --cases & pids+=($!)
+bad=0
+for p in "${pids[@]}"; do wait "$p" || bad=1; done
+exit $bad

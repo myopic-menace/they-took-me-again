@@ -1,0 +1,538 @@
+"""Makes every sound and tune in the game from arithmetic. No samples.
+
+    python art/src/build_audio.py [name ...]      (needs numpy and soundfile)
+
+Tunes go to game/music/<name>.ogg and loop. Sounds go to game/sounds/<name>.ogg.
+"""
+import os, sys, zlib
+import numpy as np
+import soundfile
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../game')
+R = 32000
+NAMES = {n: i for i, n in enumerate('C C# D D# E F F# G G# A A# B'.split())}
+rng = np.random.default_rng(1947)
+
+
+def hz(n):
+    """'A4' or a midi number to a frequency."""
+    if isinstance(n, str):
+        n = NAMES[n[:-1]] + 12 * (int(n[-1]) + 1)
+    return 440.0 * 2 ** ((n - 69) / 12)
+
+
+def midi(n):
+    return NAMES[n[:-1]] + 12 * (int(n[-1]) + 1)
+
+
+def tt(s):
+    return np.arange(int(s * R)) / R
+
+
+def env(t, a, d, hold=0.0):
+    return np.minimum(1, t / max(a, 1e-4)) * np.exp(-np.maximum(0, t - a - hold) / d)
+
+
+def low(x, f):
+    """A soft low pass, done in one go on the spectrum."""
+    X = np.fft.rfft(x)
+    q = np.fft.rfftfreq(len(x), 1 / R)
+    return np.fft.irfft(X / np.sqrt(1 + (q / f) ** 4), len(x))
+
+
+def high(x, f):
+    return x - low(x, f)
+
+
+def noise(n):
+    return rng.standard_normal(n)
+
+
+# ------------------------------------------------------------ instruments: (freq, seconds) -> sound
+
+def pluck(f, s, bright=0.5):
+    """A plucked string."""
+    n = int(max(s, 0.35) * R)
+    p = int(R / f)
+    b = low(noise(p + 64), 900 + 5000 * bright)[:p]
+    b -= b.mean()
+    out = np.empty(n)
+    k = 0
+    keep = 0.996 - 0.02 * (f / 1000)
+    while k < n:
+        m = min(p, n - k)
+        out[k:k + m] = b[:m]
+        b = keep * 0.5 * (b + np.roll(b, 1))
+        k += m
+    out *= np.minimum(1, (n - np.arange(n)) / (0.05 * R))
+    return out / (np.abs(out).max() + 1e-6)
+
+
+def pizz(f, s):
+    t = tt(0.32)
+    return (np.sin(2 * np.pi * f * t) + 0.5 * np.sin(4 * np.pi * f * t) * np.exp(-t * 20) + 0.25 * np.sin(6 * np.pi * f * t) * np.exp(-t * 30)) * env(t, 0.003, 0.09)
+
+
+def ep(f, s):
+    t = tt(s + 0.5)
+    return np.sin(2 * np.pi * f * t + 1.3 * np.exp(-t * 5) * np.sin(2 * np.pi * f * t) + 0.25 * np.exp(-t * 14) * np.sin(2 * np.pi * f * 14 * t)) * env(t, 0.004, 0.5, 0.05) * np.minimum(1, (s + 0.5 - t) / 0.3)
+
+
+def mar(f, s):
+    t = tt(0.5)
+    return (np.sin(2 * np.pi * f * t) + 0.3 * np.sin(2 * np.pi * f * 3.93 * t) * np.exp(-t * 30)) * env(t, 0.002, 0.13)
+
+
+def bell(f, s):
+    t = tt(1.4)
+    return (np.sin(2 * np.pi * f * t) + 0.5 * np.sin(2 * np.pi * f * 2.76 * t) * np.exp(-t * 5) + 0.25 * np.sin(2 * np.pi * f * 5.4 * t) * np.exp(-t * 9)) * env(t, 0.002, 0.35)
+
+
+def bass(f, s):
+    t = tt(s + 0.08)
+    x = np.sin(2 * np.pi * f * t) + 0.35 * np.sin(4 * np.pi * f * t) + 0.12 * np.sin(6 * np.pi * f * t)
+    return x * env(t, 0.006, 0.6, s * 0.4) * np.minimum(1, (s + 0.08 - t) / 0.08)
+
+
+def tuba(f, s):
+    t = tt(s + 0.06)
+    x = sum(np.sin(2 * np.pi * f * k * t) / k ** 1.4 for k in range(1, 7))
+    return np.tanh(x * 1.2) * env(t, 0.03, 0.35, s * 0.5) * np.minimum(1, (s + 0.06 - t) / 0.06)
+
+
+def brass(f, s):
+    t = tt(s + 0.1)
+    swell = 1 - 0.7 * np.exp(-t * 9)
+    x = sum(np.sin(2 * np.pi * f * k * t * (1 + 0.0004 * np.sin(33 * t))) / k * swell ** (k * 0.7) for k in range(1, 10) if f * k < R / 2.2)
+    return x * env(t, 0.03, 1.4, s) * np.minimum(1, (s + 0.1 - t) / 0.1)
+
+
+def reed(f, s):
+    """A clarinet that has seen things."""
+    t = tt(s + 0.05)
+    v = 1 + 0.004 * np.sin(2 * np.pi * 5.2 * t) * np.minimum(1, t * 3)
+    ph = 2 * np.pi * np.cumsum(f * v) / R
+    x = np.sin(ph) + 0.4 * np.sin(3 * ph) + 0.18 * np.sin(5 * ph) + 0.08 * np.sin(2 * ph)
+    return x * np.minimum(1, t / 0.03) * np.minimum(1, (s + 0.05 - t) / 0.05)
+
+
+def organ(f, s):
+    t = tt(s + 0.05)
+    x = sum(a * np.sin(2 * np.pi * f * k * t + 0.6 * np.sin(2 * np.pi * 6.1 * t) * 0.3) for k, a in [(0.5, 0.5), (1, 1), (2, 0.6), (3, 0.3), (4, 0.2)])
+    return x * np.minimum(1, t / 0.012) * np.minimum(1, (s + 0.05 - t) / 0.05)
+
+
+def pad(f, s):
+    t = tt(s + 1.0)
+    x = sum(np.sin(2 * np.pi * f * d * t + p) + 0.3 * np.sin(4 * np.pi * f * d * t + p) for d, p in [(1, 0), (1.004, 1), (0.996, 2)])
+    return x * np.minimum(1, t / 0.7) * np.minimum(1, (s + 1 - t) / 1.0)
+
+
+def theremin(notes, beat, total):
+    """One voice that slides between notes: [(name or None, beats)]."""
+    n = int(total * R)
+    f = np.zeros(n)
+    a = np.zeros(n)
+    k = 0.0
+    last = None
+    for name, b in notes:
+        i, j = int(k * beat * R), int((k + b) * beat * R)
+        j = min(j, n)
+        if name:
+            f[i:j] = midi(name)
+            a[i:j] = 1
+            last = midi(name)
+            if j - i > 2400:
+                a[j - 1600:j] = 0.35
+        else:
+            f[i:j] = last or 60
+        k += b
+    f[f == 0] = last or 60
+    w = int(0.09 * R)
+    ker = np.hanning(w)
+    ker /= ker.sum()
+    f = np.convolve(np.pad(f, w, mode='edge'), ker, 'same')[w:-w]
+    a = np.convolve(np.pad(a, w), ker, 'same')[w:-w]
+    t = np.arange(n) / R
+    f = 440 * 2 ** ((f + 0.28 * np.sin(2 * np.pi * 5.6 * t) - 69) / 12)
+    ph = 2 * np.pi * np.cumsum(f) / R
+    return (np.sin(ph) + 0.22 * np.sin(2 * ph) + 0.08 * np.sin(3 * ph)) * a
+
+
+def kick(f=0, s=0):
+    t = tt(0.3)
+    return np.sin(2 * np.pi * (45 * t + 6 * (1 - np.exp(-t * 28)))) * np.exp(-t * 14)
+
+
+def snare(f=0, s=0):
+    t = tt(0.22)
+    return high(noise(len(t)), 1200) * np.exp(-t * 22) * 0.5 + np.sin(2 * np.pi * 190 * t) * np.exp(-t * 30) * 0.6
+
+
+def brush(f=0, s=0):
+    t = tt(0.18)
+    return high(noise(len(t)), 3000) * np.minimum(1, t / 0.03) * np.exp(-t * 20) * 0.5
+
+
+def hat(f=0, s=0):
+    t = tt(0.06)
+    return high(noise(len(t)), 6500) * np.exp(-t * 80) * 0.6
+
+
+def block(f=0, s=0):
+    t = tt(0.12)
+    return np.sin(2 * np.pi * 1050 * t) * np.exp(-t * 55) + 0.5 * np.sin(2 * np.pi * 1610 * t) * np.exp(-t * 70)
+
+
+# ------------------------------------------------------------ writing tunes down
+
+class Tune:
+    def __init__(self, beats, bpm):
+        self.beat = 60 / bpm
+        self.n = int(beats * self.beat * R)
+        self.L = np.zeros(self.n)
+        self.R = np.zeros(self.n)
+        self.beats = beats
+
+    def add(self, x, at, vol, side=0.0):
+        """Puts sound in at a beat. What runs over the end comes round to the start, so it loops cleanly."""
+        i = int(at * self.beat * R) % self.n
+        while len(x):
+            m = min(len(x), self.n - i)
+            self.L[i:i + m] += x[:m] * vol * min(1, 1 - side)
+            self.R[i:i + m] += x[:m] * vol * min(1, 1 + side)
+            x, i = x[m:], 0
+
+    def line(self, inst, text, vol, at=0.0, side=0.0, up=0, long=0.92, swing=0.0):
+        """'C4:1 E4:.5 -:.5 C4+E4:2' : notes, chords and rests with their length in beats."""
+        k = at
+        cache = {}
+        for w in text.split():
+            name, b = w.split(':')
+            b = float(b)
+            if name != '-':
+                late = swing if abs((k % 1) - 0.5) < 0.01 else 0
+                for one in name.split('+'):
+                    key = (one, b)
+                    if key not in cache:
+                        cache[key] = inst(hz(midi(one) + up), b * self.beat * long)
+                    self.add(cache[key] * rng.uniform(0.86, 1.0), k + late, vol, side)
+            k += b
+        return k
+
+    def beat_(self, inst, pattern, step, vol, side=0.0, bars=1, skip=()):
+        """'x--x' : one hit per x, repeated to fill the tune."""
+        x = inst()
+        k = 0
+        i = 0
+        while k < self.beats - 1e-6:
+            c = pattern[i % len(pattern)]
+            if c != '-' and int(k) not in skip:
+                self.add(x * rng.uniform(0.75, 1), k, vol * (1.3 if c == 'X' else 1), side)
+            k += step
+            i += 1
+
+    def save(self, name, room=0.18, loud=0.16):
+        for ch in ('L', 'R'):
+            x = getattr(self, ch)
+            wet = np.zeros(self.n)
+            for d, g in ((0.031, .5), (0.047, .42), (0.071, .36), (0.103, .3), (0.149, .22), (0.211, .16), (0.307, .1)):
+                wet += np.roll(x, int((d + (0.004 if ch == 'R' else 0)) * R)) * g
+            setattr(self, ch, x + low(wet, 3200) * room)
+        x = np.stack([self.L, self.R], 1)
+        x *= loud / (np.sqrt((x ** 2).mean()) + 1e-9)
+        x = np.tanh(x * 1.1) / 1.1
+        put('music', name, x)
+
+
+def put(folder, name, x):
+    os.makedirs(os.path.join(ROOT, folder), exist_ok=True)
+    x = np.asarray(x, dtype=np.float32)
+    path = os.path.join(ROOT, folder, name + '.ogg')
+    # written in slices: the encoder falls over when handed a long sound whole
+    with soundfile.SoundFile(path, 'w', R, 1 if x.ndim == 1 else x.shape[1], format='OGG', subtype='VORBIS') as f:
+        for i in range(0, len(x), 8192):
+            f.write(x[i:i + 8192])
+    print(folder, name, round(len(x) / R, 1), 's')
+
+
+# ------------------------------------------------------------ the tunes
+
+def title():
+    # a drive-in flying saucer picture, played slightly too seriously
+    t = Tune(64, 104)
+    ch = [('A2', 'A3+C4+E4'), ('F2', 'A3+C4+F4'), ('D2', 'A3+D4+F4'), ('E2', 'G#3+B3+E4')] * 2 + [('D2', 'A3+D4+F4'), ('A2', 'A3+C4+E4'), ('B2', 'A3+D#4+F#4'), ('E2', 'G#3+D4+E4')] * 2
+    for i, (b, c) in enumerate(ch):
+        k = i * 4
+        lo = midi(b)
+        for q, d in ((0, 0), (1.5, 0), (2, 7), (3, 12), (3.5, 7)):
+            t.add(bass(hz(lo + d), 0.4), k + q, 0.5)
+        t.line(lambda f, s: pluck(f, s, 0.8), f'-:1 {c}:.5 -:1 {c}:.5 {c}:.5 -:.5', 0.13, k, 0.3)
+        t.line(organ, f'{c}:3.6', 0.035, k, -0.3)
+    tune = [('A4', 1.5), ('C5', .5), ('E5', 2), ('F5', 1), ('E5', .5), ('C5', .5), ('A4', 2), ('D5', 1.5), ('F5', .5), ('A5', 2), ('G#5', 1.5), ('E5', .5), ('B4', 2),
+            ('A4', 1.5), ('C5', .5), ('E5', 2), ('A5', 1), ('G5', .5), ('F5', .5), ('C5', 2), ('D5', 1), ('E5', 1), ('F5', 1), ('D5', 1), ('E5', 3), (None, 1),
+            ('F5', 3), ('E5', .5), ('D5', .5), ('C5', 3), ('A4', 1), ('D#5', 2), ('F#5', 1), ('A5', 1), ('G#5', 3), (None, 1),
+            ('F5', 1), ('A5', 1), ('D5', 2), ('E5', 1), ('C5', 1), ('A4', 2), ('B4', 1), ('D#5', 1), ('F#5', 2), ('E5', 3), (None, 1)]
+    t.add(theremin(tune, t.beat, 64 * t.beat), 0, 0.2)
+    t.beat_(kick, 'x---x-x-', .5, 0.55)
+    t.beat_(snare, '--x---x-', .5, 0.22)
+    t.beat_(hat, 'xxxx', .5, 0.14, 0.4)
+    t.save('title', 0.35)
+
+
+def town():
+    # a town that waves at you
+    t = Tune(64, 118)
+    ch = 'C C F C  A D G G  C C F F  C G C C'.split()
+    tri = {'C': ('C2', 'G2', 'E4+G4'), 'F': ('F2', 'C2', 'F4+A4'), 'G': ('G2', 'D2', 'F4+B4'), 'A': ('A2', 'E2', 'E4+C#5'), 'D': ('D2', 'A2', 'F#4+C5')}
+    for i, c in enumerate(ch):
+        a, b, m = tri[c]
+        t.line(tuba, f'{a}:1 -:1 {b}:1 -:1', 0.34, i * 4)
+        t.line(pizz, f'-:1 {m}:1 -:1 {m}:1', 0.22, i * 4, 0.35)
+    t.line(reed, 'G4:.5 E4:.5 C4:1 -:.5 C4:.5 E4:.5 G4:.5 A4:1 A4:.5 B4:.5 G4:2 F4:.5 A4:.5 C5:1 A4:1 F4:1 G4:1.5 E4:.5 C4:2 '
+                 'C#4:.5 E4:.5 A4:1 G4:1 E4:1 F#4:.5 A4:.5 C5:1 B4:.5 A4:.5 F#4:1 G4:1 D4:1 B3:1 D4:1 G4:2 -:2', 0.14, 0, -0.25, swing=0.08)
+    t.line(mar, 'E5:.5 G5:.5 E5:.5 C5:.5 G4:1 C5:1 E5:.5 G5:.5 A5:.5 G5:.5 E5:2 F5:.5 A5:.5 F5:.5 C5:.5 A4:1 C5:1 F5:1 A5:1 C6:2 '
+                'G5:.5 E5:.5 C5:1 E5:.5 G5:.5 C6:1 B5:.5 A5:.5 G5:.5 F5:.5 D5:1 B4:1 C5:1 G4:1 C5:1 -:1 G5:.5 F#5:.5 G5:.5 E5:.5 C5:1 -:1', 0.3, 32, -0.2, swing=0.08)
+    t.beat_(brush, '-x-x', 1, 0.3, 0.2)
+    t.beat_(block, 'x---x-x---x-x---', .5, 0.05, 0.5)
+    t.save('town', 0.2)
+
+
+def night():
+    # crickets, a long porch, and something up there
+    t = Tune(48, 66)
+    for i, c in enumerate(['A2+E3+C4', 'F2+C3+A3', 'D2+A2+F3', 'E2+B2+G#3', 'A2+E3+C4', 'F2+C3+E4', 'B2+F3+D4', 'E2+B2+D4']):
+        t.line(pad, f'{c}:5.6', 0.05, i * 6)
+    t.line(ep, '-:1 E4:1 A4:1 C5:3 -:1 C5:1 A4:1 F4:3 -:1 F4:1 A4:1 D5:2 C5:1 B4:4 -:2 -:1 E5:1 C5:1 A4:3 -:1 A4:1 C5:1 E5:3 D5:2 B4:1 F4:3 E4:4 -:2', 0.14, 0, 0.2)
+    t.add(theremin([(None, 20), ('E5', 2), ('D5', 1), ('C5', 1), (None, 18), ('G#4', 2), ('B4', 2), (None, 2)], t.beat, 48 * t.beat), 0, 0.05, -0.4)
+    for k in np.arange(0, 48, 1.31):
+        x = tt(0.5)
+        c = np.sin(2 * np.pi * 4300 * x) * (np.sin(2 * np.pi * 23 * x) > 0.1) * np.sin(np.pi * x / 0.5)
+        t.add(low(c, 7000), k + rng.uniform(0, .3), 0.022, rng.uniform(-.8, .8))
+    t.save('night', 0.5, 0.1)
+
+
+def basement():
+    # beats to refresh a forum to
+    t = Tune(64, 78)
+    ch = [('D2', 'F3+A3+C4+E4'), ('G2', 'F3+B3+D4+E4'), ('C2', 'E3+G3+B3+D4'), ('A2', 'E3+G3+C#4+F4')] * 4
+    for i, (b, c) in enumerate(ch):
+        k = i * 4
+        t.line(ep, f'{c}:2.5 -:.5 {c}:1', 0.075, k, -0.1, swing=0.1)
+        lo = midi(b)
+        for q, d, s in ((0, 0, 1.2), (1.5, 0, .4), (2.5, 7, .4), (3, 12, .5)):
+            t.add(bass(hz(lo + d), s * t.beat), k + q, 0.42)
+    t.line(reed, '-:16 A4:1.5 C5:.5 E5:1 D5:1 B4:3 -:1 G4:1.5 B4:.5 D5:1 E5:1 C#5:3 -:1 F5:1 E5:.5 D5:.5 C5:1 A4:1 B4:1.5 D5:.5 F5:2 E5:4 -:4', 0.055, 0, 0.35, swing=0.1)
+    t.line(mar, '-:.5 E5:.5 D5:1 -:2 -:.5 D5:.5 B4:1 -:2 -:.5 B4:.5 G4:1 -:1 D5:1 C#5:1 -:3', 0.14, 48, -0.4, swing=0.1)
+    t.beat_(kick, 'x--x--x-x-------', .5, 0.7)
+    t.beat_(snare, '--x-', 1 / 2 * 1, 0.0)
+    t.beat_(snare, '-x', 1, 0.26)
+    t.beat_(hat, 'x-xxx-x-', .5, 0.12, 0.3)
+    t.L += low(noise(t.n), 90) * 0.35 + np.sin(2 * np.pi * 60 * np.arange(t.n) / R) * 0.004
+    crack = np.zeros(t.n)
+    crack[rng.integers(0, t.n, 260)] = rng.uniform(-1, 1, 260)
+    t.L += low(crack, 5000) * 0.5
+    t.R += low(np.roll(crack, 900), 5000) * 0.5
+    t.save('basement', 0.22, 0.12)
+
+
+def farm():
+    # a banjo, on a porch, with a cow problem
+    t = Tune(64, 126)
+    ch = 'G G C G  G E A D  G G C C  G D G G'.split()
+    roll = {'G': 'G3 B3 D4 G4 B3 D4 G4 D4', 'C': 'G3 C4 E4 G4 C4 E4 G4 E4', 'D': 'F#3 A3 D4 F#4 A3 D4 A4 D4', 'E': 'G#3 B3 E4 G#4 B3 E4 B4 E4', 'A': 'A3 C#4 E4 A4 C#4 E4 G4 E4'}
+    banjo = lambda f, s: pluck(f, 0.4, 1.0)
+    for i, c in enumerate(ch):
+        for j, n in enumerate(roll[c].split()):
+            t.add(banjo(hz(n), 0.3), i * 4 + j * .5, 0.15 if j % 3 else 0.22, 0.3)
+        a = midi(c + '2')
+        a -= 12 if a > 43 else 0
+        t.add(bass(hz(a), .5), i * 4, 0.6)
+        t.add(bass(hz(a + 7), .5), i * 4 + 2, 0.5)
+    t.line(reed, '-:16 -:16 D5:1 B4:.5 A4:.5 G4:1 B4:1 D5:1 E5:.5 D5:.5 B4:2 C5:1 E5:1 G5:1 E5:.5 C5:.5 E5:2 -:2 D5:.5 E5:.5 D5:.5 B4:.5 G4:1 B4:1 A4:1 F#4:1 A4:1 C5:1 B4:.5 A4:.5 G4:3 -:4', 0.1, 0, -0.3)
+    t.beat_(brush, '-x', 1, 0.4)
+    t.beat_(block, 'x---', .5, 0.06, -0.5)
+    t.save('farm', 0.14)
+
+
+def ship():
+    # music for a waiting room nine thousand minutes long
+    t = Tune(64, 122)
+    ch = [('F2', 'E4+A4+C5'), ('F2', 'E4+A4+C5'), ('G2', 'F4+B4+E5'), ('G2', 'F4+B4+E5'), ('G2', 'F4+A#4+D5'), ('C2', 'E4+A#4+D5'), ('F2', 'E4+A4+C5'), ('F#2', 'E4+A#4+C5')] * 2
+    for i, (b, c) in enumerate(ch):
+        k = i * 4
+        t.line(organ, f'{c}:.75 -:.75 {c}:.5 -:1 {c}:.5 -:.5', 0.045, k, 0.3)
+        lo = midi(b)
+        for q, d in ((0, 0), (1.5, 7), (2, 7), (3.5, 0)):
+            t.add(bass(hz(lo + d), .3), k + q, 0.42)
+    blip = lambda f, s: seq((ep(f, s) * 0.8, 0), (bell(f * 2, s) * 0.2, 0))
+    t.line(blip, 'C5:1.5 A4:.5 A4:.5 E4:1.5 -:.5 C5:1 A4:.5 A4:.5 E4:1 -:1 B4:1.5 G4:.5 G4:.5 E4:1.5 -:.5 B4:1 G4:.5 F4:.5 D4:1 -:1 '
+                 'A#4:1.5 G4:.5 G4:.5 D4:1.5 -:.5 A4:1 G4:.5 E4:.5 C4:1 -:1 A4:2 C5:1 E5:1 D#5:2 C5:1 A#4:1 '
+                 'E5:1.5 C5:.5 A4:1 C5:1 E5:1 F5:.5 E5:.5 C5:2 D5:1.5 B4:.5 G4:1 B4:1 E5:3 -:1 D5:1.5 A#4:.5 G4:1 A#4:1 D5:1 E5:.5 D5:.5 A#4:2 C5:3 A4:1 -:4', 0.2, 0, -0.15)
+    for k in (15, 31, 47, 62):
+        x = tt(0.35)
+        t.add(np.sin(2 * np.pi * (900 * x + 500 * np.sin(2 * np.pi * 7 * x) / 7)) * np.exp(-x * 7), k, 0.05, rng.uniform(-.7, .7))
+    t.beat_(brush, 'x-xxx-xx', .5, 0.2, 0.2)
+    t.beat_(block, 'x--x--x---x--x--', .5, 0.09, -0.4)
+    t.beat_(kick, 'x--xx--x', .5, 0.3)
+    t.save('ship', 0.3, 0.12)
+
+
+def homeworld():
+    # seven beats to the bar, because of the extra finger
+    t = Tune(84, 150)
+    ch = ['F3 A3 C4 E4', 'G3 B3 D4 F#4', 'E3 G3 B3 D4', 'A3 C4 E4 G4'] * 3
+    for i, c in enumerate(ch):
+        k = i * 7
+        n = c.split()
+        for j, q in enumerate([0, 1, 2, 3, 2, 1, 3, 0, 2, 3, 1, 2, 3, 2]):
+            t.add(mar(hz(midi(n[q]) + 12), .3), k + j * .5, 0.2 if j % 4 else 0.3, 0.35 if j % 2 else -0.35)
+        lo = midi(n[0]) - 24
+        for q in (0, 2, 4, 5.5):
+            t.add(bass(hz(lo if q != 4 else lo + 7), .35), k + q, 0.45)
+        t.line(pad, '+'.join(n) + ':6.4', 0.028, k)
+    t.add(theremin([(None, 28), ('E5', 3), ('C5', 2), ('D5', 2), ('F#5', 5), ('D5', 2), ('B4', 3), ('D5', 2), ('G5', 2), ('E5', 7), ('A5', 3), ('G5', 2), ('E5', 2), ('F#5', 3), ('D5', 2), ('B4', 2), ('E5', 5), ('G5', 2), ('C5', 5), (None, 2)], t.beat, 84 * t.beat), 0, 0.1)
+    t.beat_(kick, 'x---x--x--x---', .5, 0.45)
+    t.beat_(hat, '--x-x-x-x-x-xx', .5, 0.12, 0.4)
+    t.beat_(block, 'x-----x---x---', .5, 0.07, -0.4)
+    t.save('homeworld', 0.34, 0.14)
+
+
+def tense():
+    # crouched behind a very thin tree
+    t = Tune(32, 112)
+    for i, (r, c) in enumerate([('A2', 'C4+D#4'), ('A2', 'C4+E4'), ('F2', 'B3+D#4'), ('E2', 'B3+D4')] * 2):
+        k = i * 4
+        lo = midi(r)
+        for q, d in ((0, 0), (1, 1), (2, 0), (3, -1)):
+            t.add(pizz(hz(lo + d), .3), k + q, 0.5, -0.2)
+            t.add(bass(hz(lo + d - 12), .2), k + q, 0.3)
+        t.line(pizz, f'-:.5 {c}:.5 -:1.5 {c}:.5 -:1', 0.2, k, 0.35)
+    t.line(reed, '-:8 E4:.5 -:.5 D#4:.5 -:.5 E4:.5 -:1.5 G4:.5 F#4:.5 F4:1 E4:2 -:8 A4:.5 -:.5 G#4:.5 -:.5 A4:.5 -:1.5 C5:.5 B4:.5 A#4:1 A4:2', 0.1, 0, 0.1)
+    t.beat_(block, 'x-xx--x-', .5, 0.08, 0.5)
+    t.beat_(kick, 'x---', .5, 0.25)
+    t.save('tense', 0.3, 0.11)
+
+
+def audit():
+    # a march for one man and all his facts
+    t = Tune(64, 108)
+    ch = 'C G A F  C F G G  A E F C  D G C C'.split()
+    tri = {'C': 'C4+E4+G4', 'G': 'B3+D4+G4', 'A': 'C4+E4+A4', 'F': 'C4+F4+A4', 'E': 'B3+E4+G#4', 'D': 'D4+F#4+A4'}
+    for i, c in enumerate(ch):
+        k = i * 4
+        a = midi(c + '2')
+        a -= 12 if a > 43 else 0
+        for q, d in ((0, 0), (1, 7), (2, 12), (3, 7)):
+            t.add(tuba(hz(a + d), .4), k + q, 0.34)
+        t.line(brass, f'{tri[c]}:3.5', 0.028, k, -0.3)
+        t.line(pizz, f'-:.5 {tri[c]}:.5 ' * 4, 0.1, k, 0.4)
+    t.line(brass, 'G4:1.5 C5:.5 E5:1.5 D5:.5 B4:1 G4:3 A4:1.5 C5:.5 E5:1 A5:1 F5:3 -:1 G5:1.5 E5:.5 C5:1 E5:1 F5:1 A5:1 C6:1.5 A5:.5 G5:3 D5:1 B4:2 G4:2 '
+                  'E5:1.5 E5:.5 A5:1 E5:1 G#5:2 E5:2 F5:1.5 E5:.5 C5:1 A4:1 E5:2 G5:2 F#5:1 A5:1 D6:1.5 C6:.5 B5:1 G5:1 A5:1 B5:1 C6:4 -:4', 0.085, 0, 0.1)
+    t.beat_(snare, 'x-xxx-x-x-xxxxxx', .5, 0.13)
+    t.beat_(kick, 'x-x-', 1 / 1, 0.5)
+    t.save('audit', 0.3, 0.15)
+
+
+# ------------------------------------------------------------ the sounds
+
+def sweep(a, b, s, curve=1.0):
+    t = tt(s)
+    f = a * (b / a) ** ((t / s) ** curve)
+    return np.sin(2 * np.pi * np.cumsum(f) / R)
+
+
+def seq(*parts):
+    """Sounds one after another, [(sound, start)]."""
+    n = max(int(k * R) + len(x) for x, k in parts)
+    o = np.zeros(n)
+    for x, k in parts:
+        i = int(k * R)
+        o[i:i + len(x)] += x
+    return o
+
+
+def sounds():
+    s = {}
+    t = tt(0.05)
+    s['tick'] = np.sin(2 * np.pi * 1400 * t) * np.exp(-t * 110)
+    t = tt(0.09)
+    s['pick'] = np.sin(2 * np.pi * 720 * t) * np.exp(-t * 50) + np.sin(2 * np.pi * 1080 * t) * np.exp(-t * 60) * .6
+    t = tt(0.11)
+    s['step'] = low(noise(len(t)), 700) * np.exp(-t * 45) + np.sin(2 * np.pi * 85 * t) * np.exp(-t * 40)
+    s['steps'] = seq(*[(s['step'] * (1 - i * .1) + 0, i * .17) for i in range(6)])
+    t = tt(0.05)
+    s['key'] = high(noise(len(t)), 1800) * np.exp(-t * 130) + 0.5 * np.sin(2 * np.pi * 310 * t) * np.exp(-t * 90)
+    t = tt(0.55)
+    creak = np.sin(2 * np.pi * np.cumsum(260 + 110 * t + 25 * np.sin(40 * t)) / R)
+    s['door'] = seq((high(noise(3000), 900) * np.exp(-np.arange(3000) / 300) * .7, 0), (low(np.sign(creak) * np.abs(np.sin(2 * np.pi * 31 * t)) ** 6, 1500) * np.exp(-t * 5) * .5, .03))
+    t = tt(0.42)
+    s['whoosh'] = low(noise(len(t)), 1800) * np.sin(np.pi * t / .42) ** 2 * 1.4 + sweep(240, 620, .42) * np.sin(np.pi * t / .42) ** 2 * .2
+    s['item'] = seq(*[(bell(hz(n), 1) * .5, i * .07) for i, n in enumerate(['G5', 'B5', 'D6'])])
+    s['clue'] = seq(*[(bell(hz(n), 1) * .4, i * .13) for i, n in enumerate(['E5', 'A#5', 'A5', 'E6'])], (theremin([('E4', 1), ('A#4', 1.4)], .3, .9) * .25, 0))
+    s['lock'] = seq((bell(hz('C6'), 1) * .5, 0), (bell(hz('G6'), 1) * .5, .1), (organ(hz('C4'), .5) * .12, 0))
+    s['win'] = seq(*[(brass(hz(n), d) * .22, k) for n, k, d in [('C5', 0, .1), ('C5', .13, .1), ('E5', .26, .1), ('G5', .39, .45), ('E5', .39, .45), ('C5', .39, .45)]])
+    t = tt(0.3)
+    s['bonk'] = np.sin(2 * np.pi * np.cumsum(330 - 420 * t) / R) * np.exp(-t * 12) + .5 * block()[:len(t)].sum() * 0
+    t = tt(0.16)
+    s['pin'] = (np.sin(2 * np.pi * 1250 * t) + .7 * np.sin(2 * np.pi * 1930 * t) + .4 * np.sin(2 * np.pi * 2710 * t)) * np.exp(-t * 42)
+    t = tt(1.5)
+    s['roll'] = low(noise(len(t)), 220) * (1 + .5 * np.sin(2 * np.pi * 9 * t)) * np.minimum(1, t * 8) * np.minimum(1, (1.5 - t) * 3) * 2.5
+    t = tt(3.4)
+    wob = 2 ** (1.1 * np.sin(2 * np.pi * (2.2 + 1.4 * t) * t) / 12 * 3)
+    f = 170 * 2 ** (t * .75) * wob
+    ph = 2 * np.pi * np.cumsum(f) / R
+    s['abduct'] = (np.sin(ph) + .5 * np.sin(1.503 * ph) + .3 * np.sin(2.01 * ph)) * np.minimum(1, t * 2) * np.minimum(1, (3.4 - t) * 1.6) + low(noise(len(t)), 500) * t / 3.4 * .6
+    t = tt(0.4)
+    s['thud'] = np.sin(2 * np.pi * (60 * t + 5 * (1 - np.exp(-t * 25)))) * np.exp(-t * 11) * 1.4 + low(noise(len(t)), 900) * np.exp(-t * 28) * .7
+    s['alert'] = seq((reed(hz('D#5'), .08) * .5, 0), (reed(hz('A5'), .3) * .5, .1))
+    s['caught'] = seq(*[(brass(hz(n), d) * .3, k) for n, k, d in [('D#4', 0, .2), ('D4', .26, .2), ('C#4', .52, .2), ('C4', .78, .7)]])
+    t = tt(1.5)
+    s['sleep'] = low(noise(len(t)) * (np.sin(2 * np.pi * 27 * t) > -.2), 420) * np.maximum(0, np.sin(np.pi * t / .75)) ** 2 * 2.4 + sweep(420, 260, 1.5) * np.maximum(0, np.sin(np.pi * t / .75)) * (t > .75) * .22
+    s['camera'] = seq((s['key'] * 1.0, 0), (s['key'] * .7, .07), (low(noise(int(.7 * R)), 1500) * np.sign(np.sin(2 * np.pi * 63 * tt(.7))) * .25 * np.minimum(1, tt(.7) * 20) * np.minimum(1, (.7 - tt(.7)) * 10), .2))
+    t = tt(1.3)
+    s['fizz'] = seq((high(noise(1600), 1500) * np.exp(-np.arange(1600) / 200), 0), (high(noise(len(t)), 4200) * np.exp(-t * 3) * .5, .04), *[(sweep(300, 520, .09) * np.hanning(int(.09 * R)) * .8, .75 + i * .15) for i in range(4)])
+    s['locked'] = seq((s['key'] * .9 + 0, 0), (low(noise(2500), 600) * np.exp(-np.arange(2500) / 400), .02), (low(noise(2500), 600) * np.exp(-np.arange(2500) / 400), .16))
+    t = tt(1.0)
+    s['boot'] = seq((np.sin(2 * np.pi * 880 * tt(.12)) * .4, 0), (low(noise(len(t)), 260) * np.minimum(1, t * 4) * (1 - t) * 1.5 + np.sin(2 * np.pi * 120 * t) * .1 * (1 - t), .1), *[(s['key'] * .5, .3 + .05 * i * (1 + i % 3 * .4)) for i in range(9)])
+    t = tt(3.0)
+    x = high(low(noise(len(t)), 3800), 500) * (1 + .4 * np.sin(2 * np.pi * t / 3 * 5)) + np.sin(2 * np.pi * np.cumsum(900 + 500 * np.sin(2 * np.pi * t / 3)) / R) * .12
+    k = int(.2 * R)
+    x[:k] = x[:k] * np.linspace(0, 1, k) + x[-k:] * np.linspace(1, 0, k)
+    s['static'] = x[:-k] * .5
+    t = tt(1.5)
+    f = 520 + 260 * np.minimum(1, t * 7) + 30 * np.sin(2 * np.pi * 8 * t)
+    ph = 2 * np.pi * np.cumsum(f) / R
+    s['scream'] = np.tanh(2 * (np.sin(ph) + .6 * np.sin(2 * ph) + .5 * np.sin(3 * ph))) * np.minimum(1, t * 20) * np.minimum(1, (1.5 - t) * 3) * .5
+    s['slam'] = seq((s['thud'], 0), (sum(brass(hz(n), .5) for n in ['C3', 'G3', 'C4', 'E4', 'G4']) * .16, 0))
+    n = int(2.6 * R)
+    claps = np.zeros(n)
+    for i in range(420):
+        j = int(rng.uniform(0, 2.4) * R)
+        m = min(900, n - j)
+        claps[j:j + m] += (high(noise(900), 900) * np.exp(-np.arange(900) / 160))[:m] * rng.uniform(.1, .5)
+    s['cheer'] = claps * np.minimum(1, (2.6 - tt(2.6)) * 1.3)
+    t = tt(0.6)
+    ph = 2 * np.pi * np.cumsum(620 + 380 * np.sin(np.pi * np.minimum(1, t / .55)) ** 1) / R
+    s['meow'] = (np.sin(ph) + .5 * np.sin(2 * ph) + .3 * np.sin(3 * ph)) * np.sin(np.pi * t / .6) ** .7 * .5
+    t = tt(1.4)
+    ph = 2 * np.pi * np.cumsum(120 + 45 * np.sin(np.pi * t / 1.4)) / R
+    s['moo'] = low(np.tanh(3 * (np.sin(ph) + .5 * np.sin(2 * ph))), 700) * np.sin(np.pi * t / 1.4) ** .5
+    s['squeak'] = seq((sweep(900, 1500, .1) * np.hanning(int(.1 * R)), 0), (sweep(1300, 800, .13) * np.hanning(int(.13 * R)), .13))
+    t = tt(0.075)
+    s['babble'] = (np.sin(2 * np.pi * 300 * t) + .5 * np.sin(2 * np.pi * 600 * t) + .3 * np.sin(2 * np.pi * 900 * t)) * np.hanning(len(t))
+    for k, x in s.items():
+        x = x / (np.abs(x).max() + 1e-9) * .8
+        n = min(len(x), 160)
+        if k != 'static':
+            x[-n:] *= np.linspace(1, 0, n)
+        put('sounds', k, x)
+
+
+ALL = [title, town, night, basement, farm, ship, homeworld, tense, audit, sounds]
+if __name__ == '__main__':
+    want = sys.argv[1:]
+    for f in ALL:
+        if not want or f.__name__ in want:
+            rng = np.random.default_rng(zlib.crc32(f.__name__.encode()))
+            f()

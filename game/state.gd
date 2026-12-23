@@ -64,6 +64,8 @@ var sun := 0.0
 var clean := 0.35
 var cred := 3
 var seconds := 0.0
+var cases := {} # case id: which stop is next, or -1 when closed
+var follow := "" # the case the green arrow points to
 
 
 func wipe() -> void:
@@ -83,9 +85,11 @@ func wipe() -> void:
 	clean = 0.35
 	cred = 3
 	seconds = 0.0
+	cases = {}
+	follow = ""
 
 
-const KEPT := ["step", "flags", "items", "clues", "thoughts", "photos", "looked", "looks", "place", "hour", "fizz", "nerve", "sun", "clean", "cred", "seconds"]
+const KEPT := ["step", "flags", "items", "clues", "thoughts", "photos", "looked", "looks", "place", "hour", "fizz", "nerve", "sun", "clean", "cred", "seconds", "cases", "follow"]
 
 
 func save() -> void:

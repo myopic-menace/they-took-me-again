@@ -46,6 +46,8 @@ var _choice := 0
 var _asking := false
 var _arrow: Control
 var speed := 46.0
+var target_case: Variant = null # where the case he follows is
+var case_box: PanelContainer
 var target: Variant = null # where the goal is, on screen
 var stage: Stage
 
@@ -108,6 +110,17 @@ func _ready() -> void:
 	gv.add_child(goal_label)
 	gv.add_child(goal_sub)
 	goal_box.visible = false
+	case_box = panel(Color(0.045, 0.045, 0.055, 0.78), Color(GREEN, 0.5), 9)
+	_place(case_box, [0, 0, 0, 0], [20, 120, 400, 0])
+	var cv := VBoxContainer.new()
+	cv.add_theme_constant_override("separation", 0)
+	case_box.add_child(cv)
+	cv.add_child(words("", 20, GREEN, Kit.bold))
+	cv.add_child(words("", 19, DIM))
+	for l: Label in cv.get_children():
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l.custom_minimum_size.x = 362
+	case_box.visible = false
 	# clock and moods, top right
 	clock = words("", 26, AMBER, Kit.pc)
 	clock.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -184,9 +197,10 @@ func _make_talk() -> void:
 	c.projection = Camera3D.PROJECTION_ORTHOGONAL
 	c.size = 0.66
 	c.name = "Cam"
-	c.position = Vector3(0.5, 1.7, 2.0)
+	_face_root = Node3D.new()
+	_face_root.position.y = 1000.0
+	_face_view.add_child(_face_root)
 	_face_view.add_child(c)
-	c.look_at_from_position(Vector3(0.75, 1.68, 2.0), Vector3(0, 1.52, 0))
 	var e := Environment.new()
 	e.background_mode = Environment.BG_COLOR
 	e.background_color = Color("1d2628")
@@ -201,8 +215,6 @@ func _make_talk() -> void:
 	s.light_color = Color("ffe4c0")
 	s.light_energy = 1.5
 	_face_view.add_child(s)
-	_face_root = Node3D.new()
-	_face_view.add_child(_face_root)
 	face = TextureRect.new()
 	face.texture = _face_view.get_texture()
 	face.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -246,18 +258,19 @@ func _set_face(who: String) -> void:
 		c.queue_free()
 	_face_person = null
 	var cam: Camera3D = _face_view.get_node("Cam")
+	var up := _face_root.position
 	if who in ["Cow 47", "Cow 46"]:
 		var n := Kit.prop("cow", {})
 		_face_root.add_child(n)
 		cam.size = 1.1
-		cam.look_at_from_position(Vector3(1.1, 1.75, 3.2), Vector3(0, 1.22, 0.7))
+		cam.look_at_from_position(up + Vector3(1.1, 1.75, 3.2), up + Vector3(0, 1.22, 0.7))
 	elif Cast.LOOKS.has(who) or who == "Norb":
 		var l: Dictionary = Game.norb_look() if who == "Norb" else Cast.look(who)
 		_face_person = Person.make(who, l)
 		_face_root.add_child(_face_person)
 		var y: float = (1.62 if not _face_person.alien else 1.34) * _face_person.tall
 		cam.size = 0.62 if not _face_person.alien else 0.86
-		cam.look_at_from_position(Vector3(0.75, y + 0.16, 2.0), Vector3(0, y - 0.02, 0))
+		cam.look_at_from_position(up + Vector3(0.75, y + 0.16, 2.0), up + Vector3(0, y - 0.02, 0))
 	else: # a voice with no face: a speaker
 		var m := Kit.Mesher.new()
 		m.soft(Vector3(0, 0, 0), Vector3(0.44, 0.44, 0.2), 0.05, Color("4a5148"))
@@ -266,7 +279,7 @@ func _set_face(who: String) -> void:
 		m.ball(Vector3(0.15, -0.17, 0.1), Vector3(0.02, 0.02, 0.02), Color("ff5a4a"), 0, 2.0)
 		_face_root.add_child(Kit.show(m.done()))
 		cam.size = 0.6
-		cam.look_at_from_position(Vector3(0.5, 0.3, 2.0), Vector3.ZERO)
+		cam.look_at_from_position(up + Vector3(0.5, 0.3, 2.0), up + Vector3.ZERO)
 
 
 func say(who: String, text: String, alias := "") -> void:
@@ -391,7 +404,21 @@ func goal(text: String, sub := "") -> void:
 	goal_label.text = text
 	goal_sub.text = sub
 	goal_sub.visible = sub != ""
-	goal_box.reset_size()
+	goal_box.size = Vector2.ZERO
+	goal_box.set_deferred("size", Vector2.ZERO)
+
+
+func case_line(text: String, sub: String) -> void:
+	case_box.visible = text != ""
+	if text == "":
+		return
+	var v := case_box.get_child(0)
+	if v.get_child(1).text != sub or v.get_child(0).text != text:
+		v.get_child(0).text = text
+		v.get_child(1).text = sub
+	case_box.position.y = goal_box.position.y + goal_box.size.y + 8 if goal_box.visible else 18.0
+	if case_box.size.y > case_box.get_combined_minimum_size().y:
+		case_box.size.y = 0
 
 
 func toast(text: String, small := "", c := GREEN) -> void:
@@ -509,19 +536,30 @@ func _process(dt: float) -> void:
 		var p := stage.to_screen((b[0] as Node3D).global_position + Vector3(0, b[3], 0))
 		l.reset_size()
 		l.position = Vector2(clampf(p.x - l.size.x / 2, 8, size.x - l.size.x - 8), clampf(p.y - l.size.y, 8, size.y - l.size.y - 8)).round()
+	if goal_box.visible and goal_box.size.y > goal_box.get_combined_minimum_size().y:
+		goal_box.size.y = 0
+	toasts.offset_bottom = move_toward(toasts.offset_bottom, -250.0 if talk.visible else -60.0, dt * 900.0)
+	toasts.offset_top = toasts.offset_bottom - 360.0
 	_arrow.queue_redraw()
 
 
 func _draw_arrow() -> void:
-	if target == null or not goal_box.visible or talk.visible or over.get_child_count() > 0:
+	if talk.visible or over.get_child_count() > 0:
 		return
-	var p := stage.to_screen(target)
+	if target_case != null:
+		_point(target_case, GREEN)
+	if target != null and goal_box.visible:
+		_point(target, AMBER if target_case != null or not G.follow or case_box.visible == false else GREEN)
+
+
+func _point(at: Vector3, col: Color) -> void:
+	var p := stage.to_screen(at)
 	var r := Rect2(Vector2(70, 90), size - Vector2(140, 170))
 	var t := Time.get_ticks_msec() / 1000.0
 	if r.has_point(p):
 		var y := p.y - 14 + sin(t * 4.0) * 5.0
 		var tri := PackedVector2Array([Vector2(p.x - 11, y - 14), Vector2(p.x + 11, y - 14), Vector2(p.x, y)])
-		_arrow.draw_colored_polygon(tri, AMBER)
+		_arrow.draw_colored_polygon(tri, col)
 		_arrow.draw_polyline(PackedVector2Array([tri[0], tri[1], tri[2], tri[0]]), Color(0, 0, 0, 0.8), 2.0)
 	else:
 		var c := size / 2
@@ -530,5 +568,5 @@ func _draw_arrow() -> void:
 		var q := c + d * k + d * sin(t * 4.0) * 4.0
 		var s := d.orthogonal() * 12
 		var tri := PackedVector2Array([q - d * 10 + s, q - d * 10 - s, q + d * 10])
-		_arrow.draw_colored_polygon(tri, AMBER)
+		_arrow.draw_colored_polygon(tri, col)
 		_arrow.draw_polyline(PackedVector2Array([tri[0], tri[1], tri[2], tri[0]]), Color(0, 0, 0, 0.8), 2.0)
