@@ -242,7 +242,7 @@ func finish() -> void:
 		var e: Dictionary = edges[k]
 		if e.kind != "door":
 			var at := Vector3(k.x + 0.5, 0, k.y) if k.z == 0 else Vector3(k.x, 0, k.y + 0.5)
-			block(at, Vector3(1.12, 1, 0.12) if k.z == 0 else Vector3(0.12, 1, 1.12))
+			block(at, Vector3(1, 1, 0.12) if k.z == 0 else Vector3(0.12, 1, 1))
 	grid.region = Rect2i(0, 0, w * 2, d * 2)
 	grid.cell_size = Vector2(0.5, 0.5)
 	grid.offset = Vector2(0.25, 0.25)
@@ -463,7 +463,7 @@ func _mark_paths() -> void:
 	var seen := {}
 	for t: Vector2i in blocks:
 		for b: Array in blocks[t]:
-			var r: Rect2 = (b[0] as Rect2).grow(0.22)
+			var r: Rect2 = (b[0] as Rect2).grow(0.245)
 			if seen.has(r):
 				continue
 			seen[r] = true

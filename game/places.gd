@@ -201,7 +201,7 @@ static func _hendershots(p: Place) -> void:
 	p.window(34, 34, 0, 2)
 	p.window(27, 26, 1)
 	p.window(37, 31, 1)
-	p.put("armchair", 28.6, 29.7, 0, {"c": "6a7a8a"})
+	p.put("armchair", 30.0, 29.8, 0, {"c": "6a7a8a"})
 	p.put("couch", 27.6, 32.2, 90, {"c": "a88a7a"})
 	p.put("rug", 30.0, 32.0, 0, {"w": 2.6, "d": 2.0, "c": "5a6a5a"})
 	p.put("lamp", 32.5, 29.5)
@@ -533,7 +533,7 @@ static func farm(p: Place) -> void:
 	p.put("sign", 23.6, 39.0, 0, {"t": "CORN MAZE\nADULTS $2\nNORBERT $4", "w": 2.0, "h": 1.1, "y": 0.9, "px": 0.24}, u("mazesign", "Corn maze sign", "Four dollars. Because of last year. I maintain that I was not lost, I was camping."))
 	p.put("sign", 63.0, 39.0, 0, {"t": "PUDDING FALLS >", "w": 2.4, "h": 0.6, "y": 1.1, "px": 0.26}, u("townsign", "Road back to town", "", {"reach": 1.8}))
 	# the corn, with a path that wanders to a clearing nobody cut
-	var paths: Array = [Rect2i(33, 33, 2, 6), Rect2i(33, 31, 12, 2), Rect2i(43, 24, 2, 9), Rect2i(36, 24, 8, 2), Rect2i(36, 17, 2, 8), Rect2i(52, 31, 2, 6), Rect2i(44, 35, 10, 2), Rect2i(43, 31, 2, 5), Rect2i(52, 20, 8, 2), Rect2i(52, 21, 2, 11)]
+	var paths: Array = [Rect2i(33, 33, 2, 6), Rect2i(33, 31, 12, 2), Rect2i(43, 24, 2, 9), Rect2i(36, 24, 8, 2), Rect2i(36, 17, 2, 8), Rect2i(36, 17, 5, 2), Rect2i(52, 31, 2, 6), Rect2i(44, 35, 10, 2), Rect2i(43, 31, 2, 5), Rect2i(52, 20, 8, 2), Rect2i(52, 21, 2, 11)]
 	for j in range(6, 21):
 		for i in range(34, 54):
 			var r := Vector2(i - 43.5, (j - 13.5) * 1.05).length()
@@ -649,7 +649,7 @@ static func ship(p: Place) -> void:
 	p.put("tube", 9.0, 18.5, 0, {"lc": "e0c8ff", "e": 1.2}, {"free": true})
 	p.put("notice", 5.5, 15.08, 0, {"t": "FIVE STARS!\n- GUS", "w": 1.1, "h": 0.6, "px": 0.15, "f": "hand"}, u("gusreview", "Guest book", "\"Five stars. Would be took again. - Gus.\" GUS?!", {"reach": 1.5}))
 	# habitat: his own living room, from memory, by someone who was not listening
-	p.put("couch", 21.0, 16.0, 180, {"c": "8a6a4a"}, u("hab_couch", "Couch", "It's our couch. It's facing the wall. It has six legs."))
+	p.put("couch", 23.6, 17.9, 180, {"c": "8a6a4a"}, u("hab_couch", "Couch", "It's our couch. It's facing the wall. It has six legs."))
 	p.put("tv", 24.6, 15.6, 0, {}, u("hab_tv", "Television", "The TV shows a man watching TV. He turns around. Nope."))
 	p.put("stove", 18.0, 16.0, 0, {}, u("hab_stove", "Stove", "There's a shoe in it. Medium rare."))
 	p.put("toilet", 21.4, 19.4, 0, {}, u("hab_toilet", "Centerpiece", "They put flowers in it. It's honestly lovely."))
@@ -669,8 +669,8 @@ static func ship(p: Place) -> void:
 	p.put("bulb", 37.5, 20.0, 0, {"lc": "ffe8c8", "e": 1.3}, {"free": true})
 	p.put("notice", 36.4, 15.08, 0, {"t": "WHOEVER IS EATING\nPLORB'S YOGURT:\nIT IS NOT YOGURT", "w": 1.8, "h": 0.9, "px": 0.15}, u("yogurt", "Notice", "It is not yogurt. Noted.", {"reach": 1.6}))
 	# records
-	for i in 7:
-		p.put("filepod", 41.8 + i * 1.1, 15.4 if i < 3 or i > 4 else 15.4, 0, {}, {} if i != 1 else u("files", "Subject files", "", {"reach": 1.5}))
+	for i: int in [0, 1, 2, 4, 5, 6]:
+		p.put("filepod", 41.6 + i * 1.08 + (0.45 if i > 2 else 0.0), 15.4, 0, {}, {} if i != 1 else u("files", "Subject files", "", {"reach": 1.5}))
 	p.put("filepod", 46.2, 19.2, 0)
 	p.put("filepod", 47.2, 19.2, 0)
 	p.put("goodesk", 43.4, 20.6, 0, {}, u("recdesk", "Records desk", "A form to request a form. In triplicate. The third copy just says \"why\"."))

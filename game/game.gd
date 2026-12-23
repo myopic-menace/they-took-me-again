@@ -1,0 +1,983 @@
+class_name Game
+extends Control
+## Runs the game: moves Norb, finds what he can use, keeps the guards honest, and gives the story its verbs.
+
+const VERSION := "0.1.0"
+static var me: Game
+
+var stage: Stage
+var ui: UI
+var story: Story
+var place: Place
+var norb: Person
+var places := {}
+var busy := 0 # above nothing while a scene plays
+var playing := false
+var near := "" # the thing in reach
+var route := PackedVector3Array()
+var route_use := ""
+var guards: Array[Dictionary] = []
+var alarm := 0.0
+var locker := "" # the locker he is in
+var speaking := 0.0 # how long he has been lecturing
+var torch: SpotLight3D
+var hour := 14.0
+var robot := false
+var speech := "" # the voice being heard
+var _light_to := 14.0
+var _mood_t := 0.0
+var _idle := 0.0
+var _peek := 0.0
+var _title: Mini
+var _beam: MeshInstance3D
+var _saucer: Node3D
+var _still_t := 0.0
+var _glow_on: Node3D
+
+
+static func norb_look() -> Dictionary:
+	var l := Cast.NORB.duplicate()
+	l.hat = G.looks.get("hat", "fedora")
+	if G.looks.get("pants", "") == "wrong":
+		l.shorts = false
+		l.legs = "c85a9a"
+	if G.looks.get("hat", "") == "cow":
+		l.coat = "d8d0c4"
+		l.erase("print")
+	if G.looks.get("shoes", "") == "bowling":
+		l.erase("sandals")
+		l.shoes = "d86a5a"
+	return l
+
+
+func _ready() -> void:
+	me = self
+	Controls.set_up()
+	var args := OS.get_cmdline_user_args()
+	robot = "--robot" in args
+	if robot:
+		add_child(load("res://tests/robot.gd").new())
+	set_anchors_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	stage = Stage.new()
+	add_child(stage)
+	ui = UI.new()
+	ui.stage = stage
+	add_child(ui)
+	story = Story.new()
+	story.g = self
+	add_child(story)
+	torch = SpotLight3D.new()
+	torch.spot_range = 11.0
+	torch.spot_angle = 27.0
+	torch.light_energy = 0.0
+	torch.light_color = Color("fff0d0")
+	torch.shadow_enabled = true
+	torch.light_specular = 0.0
+	if "--from" in " ".join(args):
+		for a in args:
+			if a.begins_with("--from="):
+				G.wipe()
+				story.jump(a.get_slice("=", 1))
+				begin.call_deferred()
+				return
+	if robot:
+		G.wipe()
+		begin.call_deferred()
+	else:
+		title.call_deferred()
+
+
+# ================================================================ title and menus
+
+func title() -> void:
+	playing = false
+	busy = 0
+	get_tree().paused = false
+	ui.hush()
+	ui.goal("")
+	ui.quiet()
+	ui.show_moods([])
+	ui.clock.text = ""
+	ui.hints.text = ""
+	ui.prompt.visible = false
+	ui.black.color.a = 1.0
+	guards.clear()
+	_leave()
+	place = get_place("pudding")
+	stage.show_place(place)
+	place.enter(Vector3(11.5, 0, 36.5))
+	place.reveal()
+	stage.light(22.0)
+	hour = 22.0
+	_light_to = 22.0
+	stage.want_zoom = 17.0
+	stage.zoom = 17.0
+	stage.focus = Vector3(18, 0, 30)
+	Sound.music("title")
+	_hover(Vector3(15.5, 7.2, 27.5))
+	var rows: Array = []
+	if not G.saved().is_empty():
+		rows.append(["Continue", _continue])
+	rows.append(["New game", _new])
+	rows.append(["Settings", func() -> void: settings()])
+	rows.append(["Quit", func() -> void: get_tree().quit()])
+	_title = TitlePage.new({"rows": rows, "left": true, "shade": 0.0})
+	ui.over.add_child(_title)
+	ui.fade(0.0, 1.0)
+
+
+class TitlePage extends Mini.Menu:
+	func _draw() -> void:
+		for i in 24:
+			draw_rect(Rect2(0, 0, size.x * (0.62 - i * 0.02), size.y), Color(0, 0, 0, 0.045))
+		var x := 86.0
+		var y := size.y * 0.2
+		for l: Array in [["THEY", 0], ["TOOK ME", 1], ["AGAIN", 2]]:
+			var at := Vector2(x, y + l[1] * 76)
+			draw_string(Kit.title, at + Vector2(5, 6), l[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 84, Color(0, 0, 0, 0.7))
+			draw_string(Kit.title, at, l[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 84, UI.GREEN if l[1] < 2 else UI.AMBER)
+		text(Vector2(x + 4, y + 196), "A story of a man, his mother, and the unknown.", 24, UI.TEXT, Kit.hand)
+		super._draw()
+		text(Vector2(size.x - 80, size.y - 18), Game.VERSION, 19, UI.DIM)
+
+
+func _new() -> void:
+	if not G.saved().is_empty() and not robot:
+		var shut := _shut
+		var m := Mini.Menu.new({"head": "START OVER?", "sub": "Your saved game will be replaced.", "back": shut, "rows": [["Keep my game", shut], ["Start over", func() -> void: _shut(); _begin_new()]]})
+		ui.over.add_child(m)
+	else:
+		_begin_new()
+
+
+func _begin_new() -> void:
+	G.wipe()
+	_from_title()
+
+
+func _continue() -> void:
+	G.restore()
+	_from_title()
+
+
+func _from_title() -> void:
+	_title.ended = true
+	await ui.fade(1.0, 0.6)
+	_title.queue_free()
+	_hover(Vector3.INF)
+	begin()
+
+
+func begin() -> void:
+	playing = true
+	busy = 0
+	story.start()
+
+
+## Closes the page on top.
+func _shut() -> void:
+	ui.over.get_child(-1).queue_free()
+
+
+func pause() -> void:
+	if busy > 0 or not playing:
+		return
+	get_tree().paused = true
+	var back := func() -> void:
+		get_tree().paused = false
+		_shut()
+	var m := Mini.Menu.new({"head": "TAKING A BREATHER", "sub": "The game saves by itself.", "back": back, "rows": [["Back to it", back], ["Settings", func() -> void: settings()],
+		["Title screen", func() -> void: G.save(); _shut(); title()], ["Quit", func() -> void: G.save(); get_tree().quit()]]})
+	m.process_mode = Node.PROCESS_MODE_ALWAYS
+	ui.over.add_child(m)
+
+
+func settings() -> void:
+	var pct := func(k: String, name_: String) -> Array:
+		return [func() -> String: return "%s: %d%%" % [name_, roundi(float(Settings.get(k)) * 100)], func(way: int) -> void:
+			Settings.set(k, clampf(float(Settings.get(k)) + way * 0.1, 0.0, 1.0))
+			Settings.save(), 1]
+	var back := _shut
+	var m := Mini.Menu.new({"head": "SETTINGS", "shade": 0.8, "back": back, "rows": [
+		pct.call("music", "Music"), pct.call("sound", "Sounds"), pct.call("voice", "Voices"),
+		[func() -> String: return "Pixels: " + ["", "fine", "chunky", "very chunky"][Settings.pixels], func(way: int) -> void: Settings.pixels = wrapi(Settings.pixels + way, 1, 4); Settings.save(), 1],
+		[func() -> String: return "Outlines: " + ("on" if Settings.outlines else "off"), func(_w: int) -> void: Settings.outlines = not Settings.outlines; Settings.save(), 1],
+		[func() -> String: return "Go easy on me: " + ("on" if Settings.easy else "off"), func(_w: int) -> void: Settings.easy = not Settings.easy; Settings.save(), 1],
+		[func() -> String: return "Full screen: " + ("on" if Settings.full else "off"), func(_w: int) -> void: Settings.full = not Settings.full; Settings.save(), 1],
+		["Done", back]]})
+	m.process_mode = Node.PROCESS_MODE_ALWAYS
+	ui.over.add_child(m)
+
+
+# ================================================================ places
+
+func get_place(which: String) -> Place:
+	if not places.has(which):
+		places[which] = Places.make(which)
+	return places[which]
+
+
+func _leave() -> void:
+	if place:
+		for n: String in place.folk.keys():
+			place.drop(n)
+	norb = null
+	guards.clear()
+	locker = ""
+	_glow_on = null
+	alarm = 0.0
+
+
+## Takes Norb somewhere. `spot` is a name from the place, or a point.
+func go(which: String, spot: Variant, turn := 45.0, quick := false) -> void:
+	if not quick and ui.black.color.a < 0.9:
+		await ui.fade(1.0, 0.35 if not robot else 0.01)
+	ui.quiet()
+	_leave()
+	place = get_place(which)
+	stage.show_place(place)
+	var at: Vector3 = place.spots[spot] if spot is String else spot
+	norb = Person.make("Norb", norb_look())
+	place.add_child(norb)
+	norb.position = place.nearest_free(at)
+	norb.turn(deg_to_rad(turn), true)
+	norb.stepped.connect(func() -> void: Sound.play("step", -20.0 if norb.speed < 3.0 else -14.0, randf_range(0.85, 1.15)))
+	if torch.get_parent():
+		torch.get_parent().remove_child(torch)
+	norb.add_child(torch)
+	torch.position = Vector3(0.2, 1.1, 0.3)
+	torch.rotation_degrees = Vector3(-14, 180, 0)
+	G.place = which
+	story.people(which)
+	place._mark_paths()
+	place.enter(norb.position)
+	stage.focus = norb.position + Vector3(0, 0.8, 0)
+	stage.watch = null
+	stage.want_zoom = {"pudding": 13.0, "farm": 14.0, "home": 14.5, "ship": 12.0, "audit": 14.0}.get(which, 11.0)
+	stage.zoom = stage.want_zoom
+	stage.light(hour)
+	Sound.music(place.tune if which != "pudding" or hour < 19.5 and hour > 6 else "night")
+	route = PackedVector3Array()
+	near = ""
+
+
+func dress(k: String, v: String) -> void:
+	G.looks[k] = v
+	if norb:
+		var t := torch.transform
+		norb.remove_child(torch)
+		norb.wear(norb_look())
+		norb.add_child(torch)
+		torch.transform = t
+	ui._face_who = ""
+
+
+func set_hour(h: float, now := false) -> void:
+	_light_to = h
+	if now:
+		hour = h
+	G.hour = h
+
+
+# ================================================================ verbs for the story
+
+func lock() -> void:
+	busy += 1
+	route = PackedVector3Array()
+	ui.prompt.visible = false
+
+
+func loose() -> void:
+	busy = maxi(0, busy - 1)
+
+
+func wait(s: float) -> void:
+	if robot:
+		s = minf(s, 0.05)
+	await get_tree().create_timer(s).timeout
+
+
+func say(who: String, text: String, alias := "") -> void:
+	ui.say(who, text, alias)
+	speech = Sound.voice(who, text)
+	var p: Person = norb if who == "Norb" else (place.folk.get(who) if place else null)
+	if p:
+		p.talking = 9.0
+	if speech == "":
+		Sound.babble(who, text)
+	if robot:
+		ui.finish_line()
+		await get_tree().process_frame
+	else:
+		ui.speed = 46.0 if speech == "" else maxf(20.0, text.length() / maxf(0.5, Sound.voice_length() * 0.92))
+		await ui.advanced
+	Sound.stop_voice()
+	if p and is_instance_valid(p):
+		p.talking = 0.0
+
+
+## Several lines in a row: [who, words], [who, words]...
+func talk(lines: Array) -> void:
+	lock()
+	for l: Array in lines:
+		if l[0] is Callable:
+			await l[0].call()
+		else:
+			await say(l[0], l[1])
+	ui.hush()
+	loose()
+
+
+func ask(options: Array) -> int:
+	ui.ask(options)
+	if robot:
+		await get_tree().process_frame
+		var i := story.robot_pick(options)
+		ui._pick(i)
+		return i
+	return await ui.picked
+
+
+func hush() -> void:
+	ui.hush()
+
+
+func play(m: Mini) -> float:
+	lock()
+	ui.hush()
+	m.robot = robot
+	ui.over.add_child(m)
+	var s: float = await m.over
+	m.queue_free()
+	Sound.static_noise(0.0)
+	loose()
+	return s
+
+
+func bark(text: String, who: Node3D = null) -> void:
+	var p := who if who else norb
+	if p == null:
+		return
+	var c := UI.TEXT if p == norb else Color(UI.NAMES.get(p.who if p is Person else "", "d8d4c4"))
+	ui.bark(p, text, c, 2.05 * (p.scale.y if p is Person else 1.0))
+	if p is Person:
+		p.talking = 0.6 + text.length() * 0.05
+		if p == norb:
+			Sound.voice("Norb", text)
+
+
+func give(id: String, quiet := false) -> void:
+	if not G.has(id):
+		G.items.append(id)
+	if not quiet:
+		Sound.play("item")
+		ui.toast(G.ITEMS[id][0], G.ITEMS[id][1], UI.AMBER)
+
+
+func take(id: String) -> void:
+	G.items.erase(id)
+
+
+func clue(id: String) -> void:
+	if id in G.clues:
+		return
+	G.clues.append(id)
+	Sound.play("clue")
+	ui.toast("Clue: " + G.CLUES[id][0], G.CLUES[id][1])
+
+
+func cam(what: Variant, zoom := 0.0) -> void:
+	if what is String:
+		what = place.spots[what]
+	if what is Vector3:
+		var n := Node3D.new()
+		place.add_child(n)
+		n.position = what
+		stage.watch = n
+	else:
+		stage.watch = what
+	if zoom > 0.0:
+		stage.want_zoom = zoom
+
+
+func cam_back(zoom := 0.0) -> void:
+	stage.watch = null
+	stage.want_zoom = zoom if zoom > 0.0 else {"pudding": 13.0, "farm": 14.0, "home": 14.5, "ship": 12.0, "audit": 14.0}.get(place.key, 11.0)
+
+
+## Walks somebody somewhere and comes back when they are there.
+func walk(p: Person, to: Variant, speed := 2.2, face := -999.0) -> void:
+	var b: Vector3 = place.spots[to] if to is String else to
+	var here := place
+	for q in place.path(p.position, b):
+		while is_instance_valid(p) and p.position.distance_to(q) > 0.08:
+			var dt := get_process_delta_time()
+			var d := q - p.position
+			p.position += d.limit_length(minf(d.length(), speed * dt))
+			p.speed = speed
+			p.turn(atan2(d.x, d.z))
+			await get_tree().process_frame
+			if place != here:
+				return
+	if is_instance_valid(p):
+		p.speed = 0.0
+		if face > -900.0:
+			p.turn(deg_to_rad(face))
+
+
+func face(a: Person, b: Node3D) -> void:
+	if a and b:
+		a.face_to(b.global_position)
+
+
+func snap_flash() -> void:
+	ui.black.color = Color(1, 1, 1, 0.9)
+	ui.fade(0.0, 0.5, Color.WHITE)
+
+
+# ---------------------------------------------------------------- being taken
+
+func _hover(at: Vector3) -> void:
+	if _saucer:
+		_saucer.queue_free()
+		_saucer = null
+	if at == Vector3.INF:
+		return
+	_saucer = Kit.prop("saucer")
+	place.add_child(_saucer)
+	_saucer.position = at
+	_saucer.add_child(Kit.lamp(Vector3(0, -1.5, 0), Color("d0ffe0"), 3.0, 12.0))
+
+
+func beam(at: Vector3) -> void:
+	if _beam:
+		_beam.queue_free()
+		_beam = null
+	if at == Vector3.INF:
+		return
+	var m := CylinderMesh.new()
+	m.top_radius = 0.5
+	m.bottom_radius = 1.35
+	m.height = 14.0
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	mat.albedo_color = Color(0.45, 1.0, 0.75, 0.16)
+	_beam = MeshInstance3D.new()
+	_beam.mesh = m
+	_beam.material_override = mat
+	_beam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	place.add_child(_beam)
+	_beam.position = at + Vector3(0, 7, 0)
+	_beam.add_child(Kit.lamp(Vector3(0, -5.5, 0), Color("8affc8"), 4.0, 9.0))
+
+
+func taken() -> void:
+	lock()
+	ui.quiet()
+	Sound.music("")
+	Sound.play("abduct")
+	beam(norb.position)
+	stage.shake = 0.5
+	norb.pose = "panic"
+	if place.sky:
+		_hover(norb.position + Vector3(0, 9, 0))
+	await wait(0.9)
+	bark(["OH NO. OH YES. OH NO.", "MY SODA'S STILL OPEN!", "MOM! MOM, IT'S HAPPENING! MOM!", "NOT THE HAIR!", "TELL THE FORUM!"][int(G.flags.get("times", 0)) % 5])
+	norb.pose = "float"
+	var t := create_tween()
+	t.set_parallel()
+	t.tween_property(norb, "position:y", 5.5, 2.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	t.tween_method(func(k: float) -> void: stage.screen.material.set_shader_parameter("taken", k), 0.0, 1.0, 2.4)
+	await wait(2.0)
+	await ui.fade(1.0, 0.6, Color("d8ffe8"))
+	stage.screen.material.set_shader_parameter("taken", 0.0)
+	G.flags["times"] = int(G.flags.get("times", 0)) + 1
+	beam(Vector3.INF)
+	_hover(Vector3.INF)
+	loose()
+
+
+## Set down again, from a height somebody got slightly wrong.
+func dropped(line := "") -> void:
+	lock()
+	var y := norb.position.y
+	norb.position.y = 5.0
+	norb.pose = "float"
+	beam(norb.position * Vector3(1, 0, 1))
+	Sound.play("whoosh")
+	ui.fade(0.0, 0.8, Color("d8ffe8"))
+	var t := create_tween()
+	t.tween_property(norb, "position:y", 1.2, 1.6)
+	await t.finished
+	beam(Vector3.INF)
+	await wait(0.35)
+	t = create_tween()
+	t.tween_property(norb, "position:y", y, 0.22).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+	await t.finished
+	Sound.play("thud")
+	stage.shake = 0.35
+	norb.pose = "lie"
+	await wait(1.1)
+	if line != "":
+		bark(line)
+	await wait(1.2)
+	norb.pose = "stand"
+	loose()
+
+
+# ================================================================ guards
+
+func guard(who: String, look: String, points: Array, opts := {}) -> Person:
+	var p := place.person(look, points[0].x, points[0].z, 0, "stand", who)
+	var cone := MeshInstance3D.new()
+	cone.mesh = ImmediateMesh.new()
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	m.vertex_color_use_as_albedo = true
+	cone.material_override = m
+	cone.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	place.add_child(cone)
+	guards.append({"p": p, "points": points, "i": 0, "path": PackedVector3Array(), "wait": 1.0, "cone": cone, "bored": 0.0, "sleep": 0.0, "reach": opts.get("reach", 5.5), "speed": opts.get("speed", 1.5), "turns": opts.get("turns", false), "saw": 0.0})
+	p.tree_exiting.connect(func() -> void:
+		if is_instance_valid(cone): cone.queue_free())
+	return p
+
+
+func _guards(dt: float) -> void:
+	var worst := 0.0
+	for q in guards:
+		var p: Person = q.p
+		if not is_instance_valid(p):
+			continue
+		var cone: MeshInstance3D = q.cone
+		if q.sleep > 0.0:
+			q.sleep -= dt
+			p.pose = "asleep"
+			p.speed = 0.0
+			cone.visible = false
+			if q.sleep <= 0.0:
+				p.pose = "stand"
+				ui.bark(p, "...and that's why it's a trilby. Wait. What?", Color("a0e0a8"), 1.7)
+			continue
+		if q.bored > 0.0:
+			p.speed = 0.0
+		elif q.wait > 0.0:
+			q.wait -= dt
+			p.speed = 0.0
+			if q.turns and fmod(q.wait, 1.4) < dt:
+				p.turn(p.rotation.y + PI * 0.75)
+		elif q.path.is_empty():
+			q.i = (q.i + 1) % q.points.size()
+			q.path = place.path(p.position, q.points[q.i])
+			if q.points.size() == 1:
+				q.wait = 3.0
+		else:
+			var to: Vector3 = q.path[0]
+			var d := to - p.position
+			if d.length() < 0.1:
+				q.path.remove_at(0)
+				if q.path.is_empty():
+					q.wait = randf_range(1.0, 2.4)
+			else:
+				p.position += d.limit_length(minf(d.length(), q.speed * dt))
+				p.speed = q.speed
+				p.turn(atan2(d.x, d.z))
+		var reach: float = q.reach * (0.8 if Settings.easy else 1.0) * (0.72 if norb.sneaking else 1.0)
+		var sees := false
+		var to_me := norb.position - p.position
+		if locker == "" and busy == 0 and to_me.length() < reach:
+			var a := absf(angle_difference(p.rotation.y, atan2(to_me.x, to_me.z)))
+			sees = (a < 0.62 or to_me.length() < 0.9) and place.clear(p.position, norb.position)
+		if sees:
+			q.saw += dt * (2.4 - to_me.length() / reach * 1.5) * (0.65 if Settings.easy else 1.0)
+			if q.saw > 0.25 and not q.has("yelled"):
+				q["yelled"] = true
+				Sound.play("alert")
+				ui.bark(p, "?", Color("ffb050"), 1.9)
+			p.turn(atan2(to_me.x, to_me.z))
+			q.wait = maxf(q.wait, 0.6)
+		else:
+			q.saw = maxf(0.0, q.saw - dt * 0.5)
+			if q.saw == 0.0:
+				q.erase("yelled")
+		worst = maxf(worst, q.saw)
+		_draw_cone(q, reach)
+	alarm = worst
+	ui.caught.visible = worst > 0.02
+	ui.caught.value = worst
+	if worst >= 1.0 and busy == 0 and not robot:
+		for q in guards:
+			q.saw = 0.0
+		Sound.play("caught")
+		story.caught()
+
+
+func _draw_cone(q: Dictionary, reach: float) -> void:
+	var p: Person = q.p
+	var im: ImmediateMesh = q.cone.mesh
+	q.cone.visible = p.visible
+	im.clear_surfaces()
+	if not p.visible:
+		return
+	im.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
+	var c := Color(1.0, 0.85, 0.3, 0.30).lerp(Color(1.0, 0.25, 0.2, 0.5), clampf(q.saw * 1.6, 0, 1))
+	var last := Vector3.ZERO
+	for i in 15:
+		var a := p.rotation.y - 0.62 + 1.24 * i / 14.0
+		var dir := Vector3(sin(a), 0, cos(a))
+		var far := reach
+		var s := 0.4
+		while s < reach:
+			if not place.clear(p.position + dir * (s - 0.4), p.position + dir * s):
+				far = s - 0.3
+				break
+			s += 0.4
+		var e := p.position + dir * far + Vector3(0, 0.05, 0)
+		if i > 0:
+			im.surface_set_color(c)
+			im.surface_add_vertex(p.position + Vector3(0, 0.05, 0))
+			im.surface_set_color(Color(c, c.a * 0.25))
+			im.surface_add_vertex(last)
+			im.surface_set_color(Color(c, c.a * 0.25))
+			im.surface_add_vertex(e)
+		last = e
+	im.surface_end()
+
+
+const ACTUALLYS := ["Well, ACTUALLY, it's a trilby.", "A common misconception. Let me explain.", "There are nine kinds of saucer. One:", "First, some background on the Roswell filing system.", "You'd know this if you'd read my pamphlet.", "I'll keep it brief. It began in 1947.", "No, see, a tomato is legally a vegetable.", "It's pronounced \"jif\". I have a chart.", "Technically, Frankenstein was the landlord."]
+
+
+func _lecture(dt: float) -> void:
+	var on := Input.is_action_pressed("g_lecture") and busy == 0 and locker == ""
+	var best: Person = null
+	var far := 2.9
+	if on:
+		for n: String in place.folk:
+			var p: Person = place.folk[n]
+			if p.pose != "asleep" and p.position.distance_to(norb.position) < far and place.clear(norb.position, p.position):
+				far = p.position.distance_to(norb.position)
+				best = p
+	if not on:
+		speaking = 0.0
+		for q in guards:
+			q.bored = maxf(0.0, q.bored - dt)
+		if norb.pose == "lecture":
+			norb.pose = "stand"
+		return
+	norb.pose = "lecture"
+	norb.speed = 0.0
+	norb.talking = 0.2
+	if speaking == 0.0:
+		bark(ACTUALLYS[randi() % ACTUALLYS.size()])
+		if best == null:
+			G.flags["alone"] = true
+	speaking += dt
+	if best:
+		norb.face_to(best.position)
+		for q in guards:
+			if q.p == best:
+				q.bored = 0.4
+				q.saw = maxf(0.0, q.saw - dt * 0.5)
+		if best.pose in ["stand", "bored"]:
+			best.pose = "bored"
+			best.face_to(norb.position)
+		if speaking > (1.9 if not Settings.easy else 1.3):
+			speaking = 0.001
+			var guard_ := false
+			for q in guards:
+				if q.p == best:
+					q.sleep = 15.0
+					guard_ = true
+			best.pose = "asleep"
+			Sound.play("sleep")
+			G.flags["bored"] = int(G.flags.get("bored", 0)) + 1
+			if not guard_:
+				var who := best
+				get_tree().create_timer(7.0).timeout.connect(func() -> void:
+					if is_instance_valid(who) and who.pose == "asleep":
+						who.pose = "stand"
+						ui.bark(who, ["Huh? Yes. Fascinating.", "Mm? Is it over?", "I was resting my whole head."][randi() % 3]))
+
+
+# ================================================================ every frame
+
+func _process(dt: float) -> void:
+	if absf(hour - _light_to) > 0.01:
+		hour = move_toward(hour, _light_to, dt * 1.6)
+	stage.light(hour)
+	if not playing or norb == null or place == null:
+		return
+	G.seconds += dt
+	if busy == 0:
+		_move(dt)
+	elif norb.speed > 0.0 and route.is_empty() and not norb.has_meta("led"):
+		norb.speed = 0.0
+	place.tick(dt, norb.position)
+	_lecture(dt)
+	_guards(dt)
+	_reach()
+	_moods(dt)
+	var eye := stage.watch
+	var to := (eye.global_position if eye and is_instance_valid(eye) else norb.position) + Vector3(0, 0.8, 0)
+	if not (eye and is_instance_valid(eye)):
+		to += norb.facing() * minf(norb.speed, 3.0) * 0.18
+	stage.focus = stage.focus.lerp(to, 1.0 - exp(-dt * 5.0))
+	RenderingServer.global_shader_parameter_set("player_at", norb.position)
+	_peek = move_toward(_peek, 1.0 if place.inside < 0 else 0.0, dt * 4.0)
+	RenderingServer.global_shader_parameter_set("peek", _peek)
+	torch.light_energy = lerpf(torch.light_energy, (3.0 if G.did("torch_on") else 0.0) * (1.0 if sin(Time.get_ticks_msec() * 0.011) > -0.985 else 0.4), 0.3)
+	torch.visible = torch.light_energy > 0.05
+	var m: Variant = story.target()
+	ui.target = m
+	if busy == 0 and ui.over.get_child_count() == 0:
+		var bits := PackedStringArray()
+		bits.append("%s run" % Controls.key("run"))
+		bits.append("%s sneak" % Controls.key("sneak"))
+		bits.append("%s explain things" % Controls.key("lecture"))
+		if G.has("camera"): bits.append("%s photo" % Controls.key("photo"))
+		if G.has("torch"): bits.append("%s light" % Controls.key("torch"))
+		bits.append("%s pockets" % Controls.key("bag"))
+		ui.hints.text = "     ".join(bits)
+		var hh := int(hour) % 24
+		ui.clock.text = "%d:%02d %s" % [(hh + 11) % 12 + 1, int(fmod(hour, 1.0) * 60), "AM" if hh < 12 else "PM"] if place.sky and place.key != "home" or place.key == "basement" else ("??:??" if place.key != "home" else "HALF PAST GOO")
+	else:
+		ui.hints.text = ""
+
+
+func _move(dt: float) -> void:
+	if locker != "":
+		norb.speed = 0.0
+		return
+	var s := Controls.stick()
+	if norb.pose == "lecture":
+		return
+	var run := Input.is_action_pressed("g_run") and not norb.sneaking
+	var pace := 1.35 if norb.sneaking else (4.5 if run and G.fizz > 0.05 else 2.55)
+	if robot:
+		pace = 7.0
+	var step := Vector3.ZERO
+	if s.length() > 0.1:
+		route = PackedVector3Array()
+		route_use = ""
+		var dir := (Vector3(1, 0, -1) * s.x + Vector3(1, 0, 1) * s.y).normalized()
+		step = dir * pace * minf(1.0, s.length()) * dt
+	elif not route.is_empty():
+		var d := route[0] - norb.position
+		d.y = 0
+		if d.length() < 0.12:
+			route.remove_at(0)
+			_still_t = 0.0
+		else:
+			step = d.limit_length(minf(d.length(), pace * dt))
+			_still_t += dt
+			if _still_t > 1.2:
+				route = PackedVector3Array()
+	elif route_use != "":
+		var id := route_use
+		route_use = ""
+		if place.things.has(id) and _in_reach(id) < 90.0:
+			use(id)
+			return
+	if step.length() > 0.0001:
+		var before := norb.position
+		norb.position = place.slide(norb.position, step)
+		norb.speed = (norb.position - before).length() / maxf(dt, 0.0001)
+		norb.turn(atan2(step.x, step.z))
+		if norb.pose in ["sit", "lie", "type"]:
+			norb.pose = "stand"
+		_idle = 0.0
+		if run and norb.speed > 3.0:
+			G.fizz = maxf(0.0, G.fizz - dt * 0.012)
+	else:
+		norb.speed = 0.0
+		_idle += dt
+		if _idle > 26.0 and not robot:
+			_idle = 0.0
+			bark(story.muse())
+
+
+func _in_reach(id: String) -> float:
+	var q: Dictionary = place.things[id]
+	var d: Vector3 = (q.at - norb.position) * Vector3(1, 0, 1)
+	if d.length() > q.reach + 0.35:
+		return 99.0
+	if q.has("door") and q.door.lock == "":
+		return 99.0
+	var there: Vector3 = q.at + (norb.position - q.at).limit_length(0.45)
+	if not q.has("door") and not place.clear(norb.position, there):
+		return 99.0
+	return d.length() - (0.55 if norb.facing().dot(d.normalized()) > 0.5 else 0.0) - (0.4 if story.wants(id) else 0.0) - (0.2 if id.begins_with("@") else 0.0)
+
+
+func _reach() -> void:
+	near = ""
+	if busy == 0 and locker == "":
+		var best := 90.0
+		for id: String in place.things:
+			var d := _in_reach(id)
+			if d < best and story.usable(id):
+				best = d
+				near = id
+	var n: Node3D = place.things[near].node if near != "" else null
+	if n != _glow_on:
+		if _glow_on and is_instance_valid(_glow_on):
+			_tint(_glow_on, 0.0)
+		_glow_on = n
+		if n:
+			_tint(n, 0.16)
+	if locker != "":
+		ui.prompt.visible = busy == 0
+		ui.prompt_label.text = "%s  Step out" % Controls.key("use")
+		_prompt_at(norb.position + Vector3(0, 2.3, 0))
+	elif near != "":
+		ui.prompt.visible = ui.over.get_child_count() == 0
+		ui.prompt_label.text = "%s  %s" % [Controls.key("use"), story.verb(near)]
+		var up := 1.9 if near.begins_with("@") else 1.5
+		_prompt_at(place.things[near].at + Vector3(0, up, 0))
+	else:
+		ui.prompt.visible = false
+
+
+func _prompt_at(p: Vector3) -> void:
+	ui.prompt.reset_size()
+	var q := stage.to_screen(p) - Vector2(ui.prompt.size.x / 2, ui.prompt.size.y)
+	ui.prompt.position = q.clamp(Vector2(8, 8), size - ui.prompt.size - Vector2(8, 44)).round()
+
+
+func _tint(n: Node3D, a: float) -> void:
+	if n is MeshInstance3D:
+		n.set_instance_shader_parameter("flash", Color(0.75, 1.0, 0.85, a))
+	else:
+		for m in n.find_children("*", "MeshInstance3D", true, false):
+			m.set_instance_shader_parameter("flash", Color(0.75, 1.0, 0.85, a))
+
+
+func use(id: String) -> void:
+	if busy > 0 or not place.things.has(id):
+		return
+	var q: Dictionary = place.things[id]
+	norb.face_to(q.at)
+	Sound.play("tick", -10.0)
+	if id.begins_with("hide"):
+		locker = id
+		norb.visible = false
+		Sound.play("door")
+		return
+	story.use(id)
+
+
+func _moods(dt: float) -> void:
+	_mood_t -= dt
+	G.fizz = maxf(0.0, G.fizz - dt / 1500.0)
+	var out := place.sky and place.key == "pudding" and place.inside < 0 and hour > 8 and hour < 18.5
+	G.sun = clampf(G.sun + (dt / 150.0 if out else -dt / 60.0), 0.0, 1.0)
+	G.nerve = clampf(G.nerve + (dt / 200.0 if place.key in ["basement", "zib"] else -dt / 2600.0), 0.0, 1.0)
+	if _mood_t > 0.0:
+		return
+	_mood_t = 0.5
+	var l: Array = []
+	if G.fizz < 0.45:
+		l.append(["fizz", "Low on fizz" if G.fizz > 0.2 else ("Dangerously hydrated" if G.fizz > 0.05 else "Out of fizz: can't run"), "6fbf5f", "F"])
+	if G.sun > 0.3:
+		l.append(["sun", "Mild sun exposure" if G.sun < 0.65 else ("Sun exposure" if G.sun < 0.95 else "Medium rare"), "e8a040", "S"])
+	if G.nerve < 0.6:
+		l.append(["nerve", "Socially tired" if G.nerve > 0.3 else "Peopled out", "c86ad0", "N"])
+	if place.inside >= 0 and place.key == "ship":
+		l.append(["probed", "Abducted", "8affc8", "A"])
+	if G.looks.get("pants", "") == "wrong":
+		l.append(["pants", "Someone else's pants", "e86ab0", "P"])
+	if G.looks.get("hat", "") == "foil":
+		l.append(["foil", "Thoughts: shielded", "c8d2d8", "T"])
+	if G.looks.get("hat", "") == "cow":
+		l.append(["cow", "Partly cow", "e8e4d8", "C"])
+	ui.show_moods(l if busy == 0 else [])
+
+
+# ================================================================ buttons
+
+func _unhandled_input(e: InputEvent) -> void:
+	Controls.note(e)
+	if ui.handle(e):
+		get_viewport().set_input_as_handled()
+		return
+	if not playing or busy > 0 or norb == null or ui.over.get_child_count() > 0:
+		return
+	if e.is_action_pressed("g_use"):
+		if locker != "":
+			locker = ""
+			norb.visible = true
+			Sound.play("door")
+		elif near != "":
+			use(near)
+	elif e.is_action_pressed("g_sneak"):
+		norb.sneaking = not norb.sneaking
+	elif e.is_action_pressed("g_pause"):
+		pause()
+	elif e.is_action_pressed("g_bag"):
+		play(Mini.Bag.new())
+	elif e.is_action_pressed("g_board"):
+		play(Mini.Board.new())
+	elif e.is_action_pressed("g_torch") and G.has("torch"):
+		G.flags["torch_on"] = not G.did("torch_on")
+		Sound.play("tick")
+	elif e.is_action_pressed("g_photo") and G.has("camera"):
+		photo()
+	elif e.is_action_pressed("g_near") or (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_WHEEL_UP):
+		stage.want_zoom = clampf(stage.want_zoom * 0.88, 6.0, 22.0)
+	elif e.is_action_pressed("g_farther") or (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_WHEEL_DOWN):
+		stage.want_zoom = clampf(stage.want_zoom * 1.14, 6.0, 22.0)
+	elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT and locker == "":
+		_click(e.position)
+
+
+func _click(at: Vector2) -> void:
+	var best := ""
+	var far := 46.0
+	for id: String in place.things:
+		var q: Dictionary = place.things[id]
+		if not story.usable(id) or not (q.node as Node3D).is_visible_in_tree():
+			continue
+		var d := stage.to_screen(q.at + Vector3(0, 0.7, 0)).distance_to(at)
+		if d < far:
+			far = d
+			best = id
+	var to: Vector3 = place.things[best].at if best != "" else stage.to_ground(at)
+	route_use = best
+	if best != "" and _in_reach(best) < 90.0:
+		route = PackedVector3Array()
+		return
+	route = place.path(norb.position, to)
+	_still_t = 0.0
+
+
+func photo() -> void:
+	lock()
+	norb.pose = "hold"
+	await wait(0.25)
+	Sound.play("camera")
+	snap_flash()
+	var hit := ""
+	var far := 5.5
+	for id: String in Story.ODDITIES:
+		if place.things.has(id) and place.things[id].at.distance_to(norb.position) < far and place.clear(norb.position, place.things[id].at + (norb.position - place.things[id].at).limit_length(0.8)):
+			far = place.things[id].at.distance_to(norb.position)
+			hit = id
+	await wait(0.3)
+	norb.pose = "stand"
+	loose()
+	if hit == "":
+		bark(["Nothing weird. Which is weird.", "A photo of normal. For comparison.", "My thumb. A classic."][randi() % 3])
+	elif hit in G.photos:
+		bark("I have that one. From the same angle. With the same thumb.")
+	else:
+		G.photos.append(hit)
+		G.cred += 1
+		ui.toast("Oddity %d of %d" % [G.photos.size(), Story.ODDITIES.size()], Story.ODDITIES[hit], UI.AMBER)
+		bark("Got it. In focus and everything.")
+		story.photographed(hit)

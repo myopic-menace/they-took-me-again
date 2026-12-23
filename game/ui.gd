@@ -1,0 +1,534 @@
+class_name UI
+extends Control
+## Panels, words and buttons over the world. Dark, square and a little grubby, like a survival game
+## that takes itself more seriously than its hero deserves.
+
+signal advanced
+signal picked(i: int)
+
+const BACK := Color(0.045, 0.045, 0.055, 0.9)
+const LINE := Color(0.42, 0.42, 0.40, 0.75)
+const TEXT := Color("e4e0d2")
+const DIM := Color("9a978c")
+const GREEN := Color("8affc8")
+const AMBER := Color("ffc864")
+const NAMES := {"Mom": "ff9ab8", "Mom, bowling": "ff9ab8", "Norb": "8affc8", "Sheriff Buckley": "e8c878", "Zib": "8ad8e8", "Glorna": "ffb0d0", "Plorb": "c8a8ff", "The Auditor": "ff8a7a", "Regular Steve": "d8c08a", "Cow 47": "e8e4d8", "Guard": "a0e0a8"}
+
+var talk: PanelContainer
+var talk_name: Label
+var talk_text: Label
+var talk_more: Label
+var face: TextureRect
+var choices: VBoxContainer
+var goal_box: PanelContainer
+var goal_label: Label
+var goal_sub: Label
+var prompt: PanelContainer
+var prompt_label: Label
+var toasts: VBoxContainer
+var black: ColorRect
+var card: VBoxContainer
+var card_big: Label
+var card_small: Label
+var moods: VBoxContainer
+var hints: Label
+var clock: Label
+var over: Control # minigames and full screens live here
+var barks: Array = []
+var caught: ProgressBar
+var _face_view: SubViewport
+var _face_root: Node3D
+var _face_who := ""
+var _face_person: Person
+var _shown := 0.0
+var _full := true
+var _choice := 0
+var _asking := false
+var _arrow: Control
+var speed := 46.0
+var target: Variant = null # where the goal is, on screen
+var stage: Stage
+
+
+static func box(c := BACK, line := LINE, pad := 12, edge := 1) -> StyleBoxFlat:
+	var s := StyleBoxFlat.new()
+	s.bg_color = c
+	s.border_color = line
+	s.set_border_width_all(edge)
+	s.set_content_margin_all(pad)
+	s.shadow_color = Color(0, 0, 0, 0.4)
+	s.shadow_size = 6
+	return s
+
+
+static func words(t: String, px := 22, c := TEXT, f: Font = null) -> Label:
+	var l := Label.new()
+	l.text = t
+	l.add_theme_font_override("font", f if f else Kit.ui)
+	l.add_theme_font_size_override("font_size", px)
+	l.add_theme_color_override("font_color", c)
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return l
+
+
+static func panel(c := BACK, line := LINE, pad := 12) -> PanelContainer:
+	var p := PanelContainer.new()
+	p.add_theme_stylebox_override("panel", box(c, line, pad))
+	return p
+
+
+func _init() -> void:
+	set_anchors_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+
+func _place(c: Control, a: Array, o: Array) -> void:
+	add_child(c)
+	c.anchor_left = a[0]; c.anchor_top = a[1]; c.anchor_right = a[2]; c.anchor_bottom = a[3]
+	c.offset_left = o[0]; c.offset_top = o[1]; c.offset_right = o[2]; c.offset_bottom = o[3]
+
+
+func _ready() -> void:
+	_arrow = Control.new()
+	_arrow.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_arrow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_arrow.draw.connect(_draw_arrow)
+	add_child(_arrow)
+	# goal, top left
+	goal_box = panel(Color(0.045, 0.045, 0.055, 0.78))
+	_place(goal_box, [0, 0, 0, 0], [20, 18, 400, 0])
+	var gv := VBoxContainer.new()
+	gv.add_theme_constant_override("separation", 0)
+	goal_box.add_child(gv)
+	goal_label = words("", 22, TEXT, Kit.bold)
+	goal_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	goal_label.custom_minimum_size.x = 356
+	goal_sub = words("", 19, DIM)
+	goal_sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	gv.add_child(goal_label)
+	gv.add_child(goal_sub)
+	goal_box.visible = false
+	# clock and moods, top right
+	clock = words("", 26, AMBER, Kit.pc)
+	clock.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_place(clock, [1, 0, 1, 0], [-300, 14, -22, 46])
+	moods = VBoxContainer.new()
+	moods.alignment = BoxContainer.ALIGNMENT_BEGIN
+	moods.add_theme_constant_override("separation", 6)
+	_place(moods, [1, 0, 1, 0], [-280, 54, -20, 400])
+	hints = words("", 19, DIM)
+	hints.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	hints.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9))
+	hints.add_theme_constant_override("shadow_outline_size", 4)
+	_place(hints, [0, 1, 1, 1], [0, -38, 0, -10])
+	prompt = panel(Color(0.03, 0.03, 0.04, 0.86), Color(0.54, 1.0, 0.78, 0.6), 7)
+	prompt_label = words("", 21)
+	prompt.add_child(prompt_label)
+	add_child(prompt)
+	prompt.visible = false
+	toasts = VBoxContainer.new()
+	toasts.alignment = BoxContainer.ALIGNMENT_END
+	toasts.add_theme_constant_override("separation", 6)
+	toasts.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_place(toasts, [0, 1, 0, 1], [20, -420, 440, -60])
+	caught = ProgressBar.new()
+	caught.show_percentage = false
+	caught.max_value = 1.0
+	caught.add_theme_stylebox_override("background", box(Color(0, 0, 0, 0.7), LINE, 0))
+	caught.add_theme_stylebox_override("fill", box(Color("ff5a4a"), Color("ff5a4a"), 0, 0))
+	_place(caught, [0.5, 0, 0.5, 0], [-110, 26, 110, 40])
+	caught.visible = false
+	over = Control.new()
+	over.set_anchors_preset(Control.PRESET_FULL_RECT)
+	over.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(over)
+	black = ColorRect.new()
+	black.color = Color(0, 0, 0, 0)
+	black.set_anchors_preset(Control.PRESET_FULL_RECT)
+	black.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(black)
+	_make_talk()
+	card = VBoxContainer.new()
+	card.alignment = BoxContainer.ALIGNMENT_CENTER
+	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	card.set_anchors_preset(Control.PRESET_FULL_RECT)
+	card_small = words("", 26, AMBER, Kit.pc)
+	card_small.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	card_big = words("", 58, TEXT, Kit.title)
+	card_big.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	card_big.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	card.add_child(card_small)
+	card.add_child(card_big)
+	card.modulate.a = 0
+	add_child(card)
+
+
+func _make_talk() -> void:
+	talk = panel(Color(0.045, 0.045, 0.055, 0.94), LINE, 0)
+	_place(talk, [0.5, 1, 0.5, 1], [-520, -236, 520, -44])
+	talk.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 0)
+	talk.add_child(h)
+	var fr := PanelContainer.new()
+	fr.add_theme_stylebox_override("panel", box(Color("15181a"), LINE, 0))
+	fr.custom_minimum_size = Vector2(190, 190)
+	fr.size_flags_vertical = Control.SIZE_SHRINK_END
+	h.add_child(fr)
+	_face_view = SubViewport.new()
+	_face_view.size = Vector2i(96, 96)
+	_face_view.own_world_3d = true
+	_face_view.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	add_child(_face_view)
+	var c := Camera3D.new()
+	c.projection = Camera3D.PROJECTION_ORTHOGONAL
+	c.size = 0.66
+	c.name = "Cam"
+	c.position = Vector3(0.5, 1.7, 2.0)
+	_face_view.add_child(c)
+	c.look_at_from_position(Vector3(0.75, 1.68, 2.0), Vector3(0, 1.52, 0))
+	var e := Environment.new()
+	e.background_mode = Environment.BG_COLOR
+	e.background_color = Color("1d2628")
+	e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	e.ambient_light_color = Color("9ab0c0")
+	e.ambient_light_energy = 0.7
+	var we := WorldEnvironment.new()
+	we.environment = e
+	_face_view.add_child(we)
+	var s := DirectionalLight3D.new()
+	s.rotation_degrees = Vector3(-32, 60, 0)
+	s.light_color = Color("ffe4c0")
+	s.light_energy = 1.5
+	_face_view.add_child(s)
+	_face_root = Node3D.new()
+	_face_view.add_child(_face_root)
+	face = TextureRect.new()
+	face.texture = _face_view.get_texture()
+	face.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	face.stretch_mode = TextureRect.STRETCH_SCALE
+	fr.add_child(face)
+	var m := MarginContainer.new()
+	for k: String in ["margin_left", "margin_right"]:
+		m.add_theme_constant_override(k, 22)
+	m.add_theme_constant_override("margin_top", 12)
+	m.add_theme_constant_override("margin_bottom", 12)
+	m.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	h.add_child(m)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 4)
+	m.add_child(v)
+	talk_name = words("", 24, GREEN, Kit.bold)
+	v.add_child(talk_name)
+	talk_text = words("", 27)
+	talk_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	talk_text.custom_minimum_size.x = 780
+	talk_text.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	v.add_child(talk_text)
+	choices = VBoxContainer.new()
+	choices.add_theme_constant_override("separation", 3)
+	v.add_child(choices)
+	talk_more = words("", 19, DIM)
+	talk_more.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	v.add_child(talk_more)
+	talk.visible = false
+
+
+# ---------------------------------------------------------------- talking
+
+func _set_face(who: String) -> void:
+	var sig := who + str(G.looks if who == "Norb" else "")
+	if sig == _face_who:
+		return
+	_face_who = sig
+	for c in _face_root.get_children():
+		c.queue_free()
+	_face_person = null
+	var cam: Camera3D = _face_view.get_node("Cam")
+	if who in ["Cow 47", "Cow 46"]:
+		var n := Kit.prop("cow", {})
+		_face_root.add_child(n)
+		cam.size = 1.1
+		cam.look_at_from_position(Vector3(1.1, 1.75, 3.2), Vector3(0, 1.22, 0.7))
+	elif Cast.LOOKS.has(who) or who == "Norb":
+		var l: Dictionary = Game.norb_look() if who == "Norb" else Cast.look(who)
+		_face_person = Person.make(who, l)
+		_face_root.add_child(_face_person)
+		var y: float = (1.62 if not _face_person.alien else 1.34) * _face_person.tall
+		cam.size = 0.62 if not _face_person.alien else 0.86
+		cam.look_at_from_position(Vector3(0.75, y + 0.16, 2.0), Vector3(0, y - 0.02, 0))
+	else: # a voice with no face: a speaker
+		var m := Kit.Mesher.new()
+		m.soft(Vector3(0, 0, 0), Vector3(0.44, 0.44, 0.2), 0.05, Color("4a5148"))
+		for i in 5:
+			m.box(Vector3(0, 0.12 - i * 0.06, 0.1), Vector3(0.28, 0.025, 0.02), Color("15181a"))
+		m.ball(Vector3(0.15, -0.17, 0.1), Vector3(0.02, 0.02, 0.02), Color("ff5a4a"), 0, 2.0)
+		_face_root.add_child(Kit.show(m.done()))
+		cam.size = 0.6
+		cam.look_at_from_position(Vector3(0.5, 0.3, 2.0), Vector3.ZERO)
+
+
+func say(who: String, text: String, alias := "") -> void:
+	talk.visible = true
+	_face_view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	_set_face(who)
+	talk_name.text = alias if alias != "" else who.get_slice(",", 0)
+	talk_name.add_theme_color_override("font_color", Color(NAMES.get(who, "c8d0c8")))
+	talk_text.text = text
+	talk_text.visible_characters = 0
+	_shown = 0.0
+	_full = false
+	for c in choices.get_children():
+		c.queue_free()
+	talk_more.text = ""
+	if _face_person:
+		_face_person.talking = 9.0
+
+
+func finish_line() -> void:
+	_full = true
+	talk_text.visible_characters = -1
+	if _face_person:
+		_face_person.talking = 0.0
+	if not _asking:
+		talk_more.text = "%s  next" % Controls.key("use")
+
+
+func line_done() -> bool:
+	return _full
+
+
+func ask(options: Array) -> void:
+	_asking = true
+	talk.visible = true
+	finish_line()
+	talk_more.text = ""
+	_choice = 0
+	for c in choices.get_children():
+		c.queue_free()
+	for i in options.size():
+		var b := Button.new()
+		b.text = str(options[i])
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.focus_mode = Control.FOCUS_NONE
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		b.add_theme_font_size_override("font_size", 24)
+		b.mouse_entered.connect(func() -> void: _choice = i; _mark())
+		b.pressed.connect(_pick.bind(i))
+		choices.add_child(b)
+	_mark.call_deferred()
+
+
+func _mark() -> void:
+	var i := 0
+	for b in choices.get_children():
+		if b.is_queued_for_deletion() or not b is Button:
+			continue
+		var on := i == _choice
+		var s := box(Color(0.54, 1.0, 0.78, 0.16) if on else Color(1, 1, 1, 0.04), GREEN if on else Color(1, 1, 1, 0.08), 6)
+		s.content_margin_left = 14
+		s.shadow_size = 0
+		for k: String in ["normal", "hover", "pressed", "focus"]:
+			b.add_theme_stylebox_override(k, s)
+		b.add_theme_color_override("font_color", TEXT if on else DIM)
+		b.add_theme_color_override("font_hover_color", TEXT)
+		i += 1
+
+
+func _pick(i: int) -> void:
+	if not _asking:
+		return
+	_asking = false
+	Sound.play("pick", -8.0)
+	for c in choices.get_children():
+		c.queue_free()
+	picked.emit(i)
+
+
+func hush() -> void:
+	talk.visible = false
+	_asking = false
+	_face_view.render_target_update_mode = SubViewport.UPDATE_DISABLED
+
+
+func handle(e: InputEvent) -> bool:
+	if not talk.visible:
+		return false
+	if _asking:
+		var n := 0
+		for b in choices.get_children():
+			if not b.is_queued_for_deletion():
+				n += 1
+		if n == 0:
+			return true
+		if e.is_action_pressed("g_down"):
+			_choice = (_choice + 1) % n
+			Sound.play("tick", -14.0)
+		elif e.is_action_pressed("g_up"):
+			_choice = (_choice + n - 1) % n
+			Sound.play("tick", -14.0)
+		elif e.is_action_pressed("g_use"):
+			_pick(_choice)
+			return true
+		elif e is InputEventKey and e.pressed and not e.echo and e.keycode >= KEY_1 and e.keycode < KEY_1 + n:
+			_pick(e.keycode - KEY_1)
+			return true
+		_mark()
+		return true
+	if e.is_action_pressed("g_use") or (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT):
+		if not _full:
+			finish_line()
+		else:
+			advanced.emit()
+	return true
+
+
+# ---------------------------------------------------------------- the small things
+
+func goal(text: String, sub := "") -> void:
+	goal_box.visible = text != ""
+	goal_label.text = text
+	goal_sub.text = sub
+	goal_sub.visible = sub != ""
+	goal_box.reset_size()
+
+
+func toast(text: String, small := "", c := GREEN) -> void:
+	var p := panel(Color(0.045, 0.045, 0.055, 0.88), c, 9)
+	p.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 0)
+	p.add_child(v)
+	v.add_child(words(text, 22, c, Kit.bold))
+	if small != "":
+		var s := words(small, 19, TEXT)
+		s.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		s.custom_minimum_size.x = 380
+		v.add_child(s)
+	toasts.add_child(p)
+	while toasts.get_child_count() > 4:
+		toasts.get_child(0).free()
+	p.modulate.a = 0
+	var t := p.create_tween()
+	t.tween_property(p, "modulate:a", 1.0, 0.2)
+	t.tween_interval(2.6 + small.length() * 0.045)
+	t.tween_property(p, "modulate:a", 0.0, 0.5)
+	t.tween_callback(p.queue_free)
+
+
+## Words over somebody's head, the way it is done when nobody else is listening.
+func bark(who: Node3D, text: String, c := TEXT, lift := 2.05) -> void:
+	for b: Array in barks:
+		if b[0] == who:
+			b[1].queue_free()
+	barks = barks.filter(func(b: Array) -> bool: return b[0] != who)
+	var l := words(text, 23, c)
+	l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.92))
+	l.add_theme_constant_override("outline_size", 7)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.custom_minimum_size.x = minf(420.0, 40.0 + text.length() * 11.0)
+	add_child(l)
+	move_child(l, 1)
+	barks.append([who, l, 1.6 + text.length() * 0.062, lift])
+
+
+func quiet() -> void:
+	for b: Array in barks:
+		b[1].queue_free()
+	barks.clear()
+
+
+func fade(to: float, secs := 0.5, c := Color.BLACK) -> void:
+	black.color = Color(c, black.color.a)
+	var t := create_tween()
+	t.tween_property(black, "color:a", to, secs)
+	await t.finished
+
+
+func title(small: String, big: String, secs := 2.6) -> void:
+	card_small.text = small
+	card_big.text = big
+	var t := create_tween()
+	t.tween_property(card, "modulate:a", 1.0, 0.5)
+	t.tween_interval(secs)
+	t.tween_property(card, "modulate:a", 0.0, 0.5)
+	await t.finished
+
+
+func show_moods(list: Array) -> void:
+	# list of [name, words, colour, glyph]
+	while moods.get_child_count() > list.size():
+		var c := moods.get_child(moods.get_child_count() - 1)
+		moods.remove_child(c)
+		c.queue_free()
+	for i in list.size():
+		if i >= moods.get_child_count():
+			var h := HBoxContainer.new()
+			h.alignment = BoxContainer.ALIGNMENT_END
+			h.add_theme_constant_override("separation", 8)
+			var l := words("", 19, DIM)
+			l.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9))
+			l.add_theme_constant_override("shadow_outline_size", 4)
+			h.add_child(l)
+			var p := PanelContainer.new()
+			p.custom_minimum_size = Vector2(38, 38)
+			var g := words("", 24, TEXT, Kit.bold)
+			g.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			g.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			p.add_child(g)
+			h.add_child(p)
+			moods.add_child(h)
+		var row := moods.get_child(i)
+		var m: Array = list[i]
+		if row.get_child(0).text != m[1]:
+			row.get_child(0).text = m[1]
+			row.get_child(1).get_child(0).text = m[3]
+			var s := box(Color(m[2]).darkened(0.45), Color(m[2]), 0, 2)
+			s.shadow_size = 0
+			row.get_child(1).add_theme_stylebox_override("panel", s)
+
+
+func _process(dt: float) -> void:
+	if talk.visible and not _full:
+		_shown += dt * speed
+		talk_text.visible_characters = int(_shown)
+		if _shown >= talk_text.text.length():
+			finish_line()
+	for b: Array in barks.duplicate():
+		b[2] -= dt
+		var l: Label = b[1]
+		if b[2] <= 0.0 or not is_instance_valid(b[0]):
+			l.queue_free()
+			barks.erase(b)
+			continue
+		l.visible = (b[0] as Node3D).is_visible_in_tree()
+		l.modulate.a = clampf(b[2] * 3.0, 0.0, 1.0)
+		var p := stage.to_screen((b[0] as Node3D).global_position + Vector3(0, b[3], 0))
+		l.reset_size()
+		l.position = Vector2(clampf(p.x - l.size.x / 2, 8, size.x - l.size.x - 8), clampf(p.y - l.size.y, 8, size.y - l.size.y - 8)).round()
+	_arrow.queue_redraw()
+
+
+func _draw_arrow() -> void:
+	if target == null or not goal_box.visible or talk.visible or over.get_child_count() > 0:
+		return
+	var p := stage.to_screen(target)
+	var r := Rect2(Vector2(70, 90), size - Vector2(140, 170))
+	var t := Time.get_ticks_msec() / 1000.0
+	if r.has_point(p):
+		var y := p.y - 14 + sin(t * 4.0) * 5.0
+		var tri := PackedVector2Array([Vector2(p.x - 11, y - 14), Vector2(p.x + 11, y - 14), Vector2(p.x, y)])
+		_arrow.draw_colored_polygon(tri, AMBER)
+		_arrow.draw_polyline(PackedVector2Array([tri[0], tri[1], tri[2], tri[0]]), Color(0, 0, 0, 0.8), 2.0)
+	else:
+		var c := size / 2
+		var d := (p - c).normalized()
+		var k := minf((r.size.x / 2) / maxf(absf(d.x), 0.001), (r.size.y / 2) / maxf(absf(d.y), 0.001))
+		var q := c + d * k + d * sin(t * 4.0) * 4.0
+		var s := d.orthogonal() * 12
+		var tri := PackedVector2Array([q - d * 10 + s, q - d * 10 - s, q + d * 10])
+		_arrow.draw_colored_polygon(tri, AMBER)
+		_arrow.draw_polyline(PackedVector2Array([tri[0], tri[1], tri[2], tri[0]]), Color(0, 0, 0, 0.8), 2.0)
