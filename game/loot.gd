@@ -159,6 +159,7 @@ const HATS := [
 	["operator", "The Operator", "It's got a headset. For taking calls. And for looking like I've got SOMEBODY to call.", "won"],
 	["partyfedora", "The Fifth Birthday Fedora", "It's pointy. It's got a pompom. I'm thirty four, and I've EARNED this.", "won"],
 	["gradfedora", "The Graduate", "It's a trilby with a mortarboard on. It's the most qualified hat I own.", "won"],
+	["duckfedora", "The Procedure", "There's a rubber duck on it. The duck's part of the procedure. Nobody will say which part.", "won"],
 	["wigfedora", "The Barrister", "It's a fedora with a WIG in it. It's a hat that's got its own hair. It's further ahead than I am.", "won"],
 	["cornfedora", "The Buckeye", "There's corn on it. It's from Ohioland. In real Ohio, that's just called a HAT.", "won"],
 	["loopfedora", "The Tuesday", "It's got a clock on it. It always says nine. Twice a day, it's a WARNING.", "won"],
@@ -352,7 +353,7 @@ class Pockets extends Mini:
 		if page == 6:
 			return Photos.all()
 		if page == 4:
-			return Traits.SKILLS.map(func(q: Array) -> String: return q[0]) + G.traits + (["dreams"] if Dreams.dreamed() > 0 else [])
+			return Traits.SKILLS.map(func(q: Array) -> String: return q[0]) + G.traits + (["dreams"] if Dreams.dreamed() > 0 else []) + (["study"] if Study.learned() > 0 else [])
 		if page == 1:
 			return Loot.FINDS.keys().filter(func(k: String) -> bool: return int(G.finds.get(k, 0)) > 0)
 		return Chores.REWARDS.filter(func(r: Array) -> bool: return r[4] == "hat" and r[0] in G.owned).map(func(r: Array) -> String: return r[0]) + Loot.HATS.map(func(h: Array) -> String: return h[0])
@@ -490,6 +491,9 @@ class Pockets extends Mini:
 			elif page == 4 and id == "dreams":
 				label(r, "%d of %d" % [Dreams.dreamed(), Dreams.LIST.size()], Color("c0a8ff"), 28.0)
 				label(r, "DREAMS", UI.TEXT, 60.0)
+			elif page == 4 and id == "study":
+				label(r, "%d of %d" % [Study.learned(), Study.LIST.size()], Color("c8a8ff"), 28.0)
+				label(r, "FINDINGS", UI.TEXT, 60.0)
 			elif page == 4:
 				var sk := j < Traits.SKILLS.size()
 				label(r, Traits.SKILLS[j][1] if sk else Traits.find(id)[1], UI.TEXT if sk else (UI.GREEN if int(Traits.find(id)[2]) > 0 else UI.AMBER), 46.0 if sk else 60.0)
@@ -514,6 +518,7 @@ class Pockets extends Mini:
 			elif page == 6: it = Photos.words(id)
 			elif page == 3: it = [Medals.LIST[id][0], Medals.LIST[id][1]] if G.looked.has("medal_" + id) else ["Not yet", Medals.LIST[id][2]]
 			elif page == 4 and id == "dreams": it = ["Dream journal", "\n".join(Dreams.LIST.filter(func(d: Dictionary) -> bool: return G.looked.has("dream_" + d.id)).map(func(d: Dictionary) -> String: return d.title.replace("The One ", "... ")))]
+			elif page == 4 and id == "study": it = ["\"Humans: A First Draft\"", "\n".join(range(Study.LIST.size()).filter(Study.known).map(func(k: int) -> String: return Study.LIST[k][2]))]
 			elif page == 4 and at_ < Traits.SKILLS.size(): it = ["%s: %d" % [Traits.SKILLS[at_][1], Traits.level(id)], Traits.SKILLS[at_][2]]
 			elif page == 4: it = [Traits.find(id)[1], Traits.find(id)[3] + "\n\n" + Traits.find(id)[4]]
 			elif page == 0: it = G.ITEMS.get(id, ["?", ""])

@@ -1003,6 +1003,19 @@ def sounds():
     t = tt(.2)
     s['snip'] = seq((high(noise(len(t)), 3500) * np.exp(-t * 60) * .8 + np.sin(2 * np.pi * 3100 * t) * np.exp(-t * 45) * .4, 0), (high(noise(len(t)), 2500) * np.exp(-t * 80) * .9, .11))
     t = tt(2.6)
+    # a table of people from somewhere else, who have only just found out about laughing
+    wet = np.random.default_rng(41)
+    laugh = []
+    for who in range(5):
+        at, base, gap = who * .05, [300, 520, 190, 410, 640][who], [.13, .1, .17, .12, .09][who]
+        for i in range(int((1.35 - at) / gap)):
+            n = gap * .8
+            u = tt(n)
+            f = base * (1 + .25 * np.sin(np.pi * u / n)) * (1.1 - i * .02) * wet.uniform(.95, 1.06)
+            ph = 2 * np.pi * np.cumsum(f + 30 * np.sin(2 * np.pi * 37 * u)) / R
+            laugh.append(((np.sin(ph) + .4 * np.sin(2 * ph) + .2 * np.sin(3 * ph)) * np.hanning(len(u)) * .3 * (1 - i * gap / 1.8), at + i * gap))
+    s['aliens'] = low(seq(*laugh), 3000)
+    t = tt(2.6)
     s['whir'] = low(np.tanh(2 * np.sin(2 * np.pi * np.cumsum(70 + 50 * np.minimum(1, t * 1.5)) / R)), 900) * np.minimum(1, t * 6) * np.minimum(1, (2.6 - t) * 5) * .5
     s['squeak'] = seq((sweep(900, 1500, .1) * np.hanning(int(.1 * R)), 0), (sweep(1300, 800, .13) * np.hanning(int(.13 * R)), .13))
     t = tt(0.34)

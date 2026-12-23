@@ -43,6 +43,7 @@ const LIST := {
 	"paperall": ["The Periodical Table", "All of it. Every wall in town. And two that weren't.", "Read everything."],
 	"post": ["Man Of Letters", "Twenty front pages. I'm in all of them, if you know where to LOOK.", "Read the Pudding Post."],
 	"people": ["The Family Album", "Fifteen people, photographed. None of them posed. One of them RAN.", "Point the camera at people."],
+	"study": ["Frequent Flyer", "Ten stamps. The snack was a CRACKER.", "Fill the card in."],
 	"medal": ["The Medal Medal", "For having every other medal. It's a picture of the other medals.", "Get the rest."],
 }
 
@@ -97,6 +98,7 @@ static func earned(id: String) -> bool:
 		"mom": return G.did("case_lane89")
 		"zib": return G.did("case_human")
 		"party": return G.did("case_bingo")
+		"study": return Study.learned() >= Study.LIST.size()
 		"medal": return won() >= LIST.size() - 1
 	return false
 

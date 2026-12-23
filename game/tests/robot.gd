@@ -24,6 +24,9 @@ var shots := 0
 var walked := 0
 var on_case := "" # how much there is to each case: steps walked, doors and buses, words heard
 var toll := [0.0, 0, 0]
+var pace := false # --pace says how long each step of the story takes somebody who hears every line
+var pace_of := ""
+var spent := [0.0, 0.0, 0] # seconds of talk, metres walked, lines
 var was_at := Vector3.ZERO
 var was_in := ""
 
@@ -33,6 +36,8 @@ func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--until="):
 			until = a.get_slice("=", 1)
+		if a == "--pace":
+			pace = true
 		if a == "--cases":
 			cases = true
 		if a.begins_with("--case="):
@@ -105,6 +110,10 @@ func snap(what: String) -> void:
 ## Every spoken line should have its recording.
 func check_voice(who: String, words: String) -> void:
 	toll[2] += words.split(" ").size()
+	if pace:
+		var path := "res://voices/%s.ogg" % Sound.voice_key(who, words)
+		spent[0] += (load(path) as AudioStream).get_length() + 0.35 if ResourceLoader.exists(path) else words.length() * 0.06
+		spent[2] += 1
 	if who != "Goose" and words.trim_prefix("...") != "" and not FileAccess.file_exists("res://voices/%s.ogg" % Sound.voice_key(who, words)) and not ResourceLoader.exists("res://voices/%s.ogg" % Sound.voice_key(who, words)):
 		print("NO VOICE ", who, " | ", words)
 
@@ -305,6 +314,11 @@ func _again() -> void:
 	if n != Story.ASIDES.size():
 		fail("only %d missions" % n)
 		return
+	G.cases["tenth"] = -1
+	for k in 4: # and four goes on the mat
+		await Study.stand(g.story)
+		while G.flags.has("resume") or g.busy > 0 or g.story.now.id != "after": await get_tree().process_frame
+		print("MAT ", k, " ", G.place)
 	print("ROBOT DONE")
 	Game.leave()
 
@@ -579,9 +593,16 @@ func _process(dt: float) -> void:
 	var id: String = g.story.now.id
 	if g.norb:
 		if G.place != was_in: toll[1] += 1
-		elif g.busy == 0: toll[0] += minf(2.0, was_at.distance_to(g.norb.position))
+		elif g.busy == 0:
+			toll[0] += minf(2.0, was_at.distance_to(g.norb.position))
+			spent[1] += minf(2.0, was_at.distance_to(g.norb.position))
 		was_in = G.place
 		was_at = g.norb.position
+	if pace and id != pace_of:
+		if pace_of != "":
+			print("PACE %s: %d s of talk in %d lines, %d m walked" % [pace_of, spent[0], spent[2], spent[1]])
+		pace_of = id
+		spent = [0.0, 0.0, 0]
 	if on_case != "" and int(G.cases.get(on_case, 0)) < 0:
 		print("TOLL %s: walked %d, %d changes of place, %d words" % [on_case, toll[0], toll[1], toll[2]])
 		on_case = ""
