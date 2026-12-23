@@ -397,8 +397,8 @@ class Pockets extends Mini:
 			draw_multiline_string(Kit.bold, x, it[0], HORIZONTAL_ALIGNMENT_LEFT, 296, 26, 2, UI.AMBER)
 			draw_multiline_string(Kit.ui, x + Vector2(0, 66), it[1], HORIZONTAL_ALIGNMENT_LEFT, 296, 22, 7, UI.TEXT)
 		if said != "":
-			draw_multiline_string(Kit.ui, area.position + Vector2(562, 352), said, HORIZONTAL_ALIGNMENT_LEFT, 296, 21, 2, UI.GREEN)
-		for q: Array in [[396, "Hats: %d of %d" % [Loot.hats_found(), Loot.HATS.size()]], [420, "Kinds of thing found: %d of %d" % [G.finds.size(), Loot.FINDS.size()]], [444, "Cases closed: %d of %d" % [Cases.closed(), Cases.LIST.size()]], [468, "Oddities photographed: %d of %d" % [G.photos.size(), Story.ODDITIES.size()]]]:
+			draw_multiline_string(Kit.ui, area.position + Vector2(562, 312), said, HORIZONTAL_ALIGNMENT_LEFT, 296, 21, 2, UI.GREEN)
+		for q: Array in [[396, "Hats: %d of %d" % [Loot.hats_found(), Loot.HATS.size()]], [420, "Kinds of thing found: %d of %d" % [G.finds.size(), Loot.FINDS.size()]], [444, "Cases closed: %d of %d" % [Cases.closed(), Cases.LIST.size()]], [372, "Unexplained: %d of %d" % [Life.odd_count(), Life.ODD.size()]], [468, "Oddities photographed: %d of %d" % [G.photos.size(), Story.ODDITIES.size()]]]:
 			text(area.position + Vector2(562, q[0]), q[1], 20, UI.DIM)
 
 	func name_of(id: String) -> String:

@@ -635,6 +635,15 @@ def sounds():
     croak = np.sin(2 * np.pi * 190 * t) * (np.sin(2 * np.pi * 38 * t) > 0) * np.sin(np.pi * t / .22)
     s['ribbit'] = seq((low(croak, 1500), 0), (low(croak, 1500) * 1.2, .2))
     s['chitter'] = seq(*[(sweep(900 + 300 * (i % 3), 600, .05) * np.hanning(int(.05 * R)) * (.6 + .4 * (i % 2)), i * .062) for i in range(9)])
+    t = tt(0.26)
+    honk = np.sign(np.sin(2 * np.pi * np.cumsum(330 + 90 * np.sin(np.pi * t / .26)) / R)) * np.sin(np.pi * t / .26) ** .5
+    s['honk'] = seq((low(high(honk, 420), 2300), 0), (low(high(honk[:int(.17 * R)], 420), 2300) * .8, .3))
+    s['flutter'] = seq(*[(low(high(noise(int(.035 * R)), 500), 3200) * np.hanning(int(.035 * R)) * (1 - i * .08), i * .048) for i in range(11)])
+    t = tt(0.16)
+    beep = (np.sign(np.sin(2 * np.pi * 415 * t)) + np.sign(np.sin(2 * np.pi * 523 * t))) * np.hanning(len(t)) ** .3
+    s['beepbeep'] = seq((low(beep, 1900), 0), (low(beep, 1900), .22))
+    t = tt(0.9)
+    s['hum'] = (np.sin(2 * np.pi * 98 * t) + .6 * np.sin(2 * np.pi * 196.6 * t) + .3 * np.sin(2 * np.pi * 293 * t)) * np.hanning(len(t))
     t = tt(0.075)
     s['babble'] = (np.sin(2 * np.pi * 300 * t) + .5 * np.sin(2 * np.pi * 600 * t) + .3 * np.sin(2 * np.pi * 900 * t)) * np.hanning(len(t))
     for k, x in s.items():

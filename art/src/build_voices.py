@@ -145,7 +145,7 @@ def lines():
             found[key(who, line)] = (who, line)
 
     story = read('story.gd') + '\n' + read('wednesday.gd') + '\n' + read('moon.gd')
-    for src in (story, read('game.gd'), read('cases.gd'), read('chores.gd'), read('onair.gd')):
+    for src in (story, read('game.gd'), read('cases.gd'), read('chores.gd'), read('onair.gd'), read('life.gd')):
         for row in src.split('\n'):
             m = re.search(r'\bsay\(' + STR + r', (.*)', row)
             if m:
@@ -161,6 +161,13 @@ def lines():
     for c in re.findall(r'\n\t\t"at": "([^"]+)", .*?"wrong": \[(.*?)\],\n', read('cases.gd'), re.S):
         for s in re.findall(STR, c[1]):
             add(c[0][1:] if c[0][0] == '@' else 'Norb', s)
+    life = read('life.gd')
+    for row in life[life.index('const PASSING'):life.index('const ODD')].split('\n'):
+        m = re.match(r'\s*' + STR + r': \[(.*)', row)
+        if m:
+            for l in re.findall(STR, m.group(2)):
+                add(m.group(1), l)
+    add('Agent Taupe', 'NOTHING TO SEE.')
     mum = re.search(r'l = \[("Thirty years.*?)\] \+ l', story).group(1)
     for s in re.findall(STR, mum):
         add('Mom', s)
@@ -239,6 +246,26 @@ def lines():
     return found
 
 
+CAST.update({
+    'Jogging Man': ({'am_liam': 0.6, 'am_fenrir': 0.4}, 1.2, up(1.0)),
+    'Lady With A Leash': ({'bf_isabella': 0.6, 'af_aoede': 0.4}, 0.92, up(0.98)),
+    'Paperboy': ({'am_adam': 0.5, 'am_puck': 0.5}, 1.0, up(0.95)),
+    'Some Kid': ({'af_sky': 0.6, 'am_puck': 0.4}, 1.05, up(1.32)),
+    'One Peterson': ({'am_michael': 0.6, 'am_eric': 0.4}, 0.95, 'anull'),
+    'The Other Peterson': ({'am_michael': 0.6, 'am_eric': 0.4}, 0.95, 'anull'),
+    'Man With A Ladder': ({'am_onyx': 0.5, 'am_michael': 0.5}, 0.88, up(0.95)),
+    'Town Mime': ({'bm_lewis': 0.7, 'am_onyx': 0.3}, 0.8, up(0.8)),
+    'Big Lorraine': ({'af_nova': 0.5, 'af_kore': 0.5}, 0.92, up(0.88)),
+    'Hitchhiker': ({'am_echo': 0.6, 'am_santa': 0.4}, 0.88, up(0.98)),
+    'Bev': ({'af_bella': 0.5, 'bf_emma': 0.5}, 1.12, up(1.02)),
+    'Lorna': ({'af_river': 0.5, 'af_nova': 0.5}, 1.05, up(0.95)),
+    'Stargazer': ({'am_puck': 0.4, 'am_santa': 0.6}, 0.8, up(1.02)),
+    'Birdwatcher': ({'bm_fable': 0.6, 'bm_daniel': 0.4}, 0.98, up(1.03)),
+    'Commuter': ({'bm_george': 0.8, 'am_santa': 0.2}, 0.85, up(0.97)),
+    'Tour Guide': ({'bf_alice': 0.6, 'af_kore': 0.4}, 1.05, up(1.2) + ',' + GOO),
+    'Late Vleem': ({'am_liam': 0.6, 'bm_fable': 0.4}, 1.25, up(1.25) + ',' + GOO),
+    'Definitely A Human': ({'bm_daniel': 0.5, 'am_eric': 0.5}, 0.88, up(1.1) + ',' + GOO),
+})
 KEEP = {'TV', 'DMV', 'UFO', 'AM', 'PM', 'AA', 'B.P.', 'PS', 'OK'}
 
 

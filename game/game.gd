@@ -2,11 +2,12 @@ class_name Game
 extends Control
 ## Runs the game: moves Norb, finds what he can use, keeps the guards honest, and gives the story its verbs.
 
-const VERSION := "0.7.0"
+const VERSION := "0.8.0"
 static var me: Game
 
 var stage: Stage
 var ui: UI
+var life: Life
 var story: Story
 var place: Place
 var norb: Person
@@ -82,6 +83,9 @@ func _ready() -> void:
 	ui = UI.new()
 	ui.stage = stage
 	add_child(ui)
+	life = Life.new()
+	life.g = self
+	add_child(life)
 	story = Story.new()
 	story.g = self
 	add_child(story)
@@ -269,6 +273,7 @@ func go(which: String, spot: Variant, turn := 45.0, quick := false) -> void:
 	torch.position = Vector3(0.2, 1.1, 0.3)
 	torch.rotation_degrees = Vector3(-14, 180, 0)
 	G.place = which
+	place._mark_paths()
 	story.people(which)
 	place._mark_paths()
 	place.enter(norb.position)
@@ -784,6 +789,7 @@ func _process(dt: float) -> void:
 	if place.key == "moon" and norb.pose == "stand": # one sixth of everything
 		_bounce = fmod(_bounce + dt * 1.15, 1.0) if norb.speed > 0.4 or _bounce > 0.05 else 0.0
 		norb.position.y = 4.0 * _bounce * (1.0 - _bounce) * clampf(0.2 + norb.speed * 0.09, 0.2, 0.6)
+	life.tick(dt)
 	place.tick(dt, norb.position)
 	_lecture(dt)
 	_guards(dt)
@@ -882,7 +888,7 @@ func _in_reach(id: String) -> float:
 	var there: Vector3 = q.at + (norb.position - q.at).limit_length(q.get("near", 0.1))
 	if not q.has("door") and not place.clear(norb.position, there):
 		return 99.0
-	return d.length() - (0.55 if norb.facing().dot(d.normalized()) > 0.5 else 0.0) - (1.0 if story.wants(id) else 0.0) - (0.2 if id.begins_with("@") else 0.0) + (0.5 if id.begins_with("x_") else 0.0)
+	return d.length() - (0.55 if norb.facing().dot(d.normalized()) > 0.5 else 0.0) - (1.0 if story.wants(id) else 0.0) - (0.2 if id.begins_with("@") else 0.0) + (0.5 if id.begins_with("x_") or Life.WHO.has(id.substr(1)) else 0.0)
 
 
 func _reach() -> void:
