@@ -191,11 +191,18 @@ func light(hour: float) -> void:
 		sun.light_color = Color("8aa6e0")
 		sun.light_energy = 0.42
 		env.ambient_light_color = Color("5a6a9c")
-		env.ambient_light_energy = 0.55
+		env.ambient_light_energy = 0.95 if place.key == "hill" else 0.55 # few lamps up there
 	fill.light_color = env.ambient_light_color
 	fill.light_energy = 0.10 + up * 0.1
 	env.background_color = Color("2c3a2a").lerp(Color("0a0e16"), 1.0 - up)
 	_lamps(clampf(1.0 - up * 1.4, 0.0, 1.0))
+
+
+## How much light he needs around him to be seen: none in daylight, and none where the dark is the look.
+func gloom() -> float:
+	if place == null or place.key in ["noir", "moon"]:
+		return 0.0
+	return 0.0 if sun.visible and sun.light_energy > 0.7 and place.inside < 0 else 2.0
 
 
 func _lamps(on: float) -> void:

@@ -16,6 +16,11 @@ const PROOF := {"gnome0": "Gnomes, compliant.", "duckpond": "The absence of duck
 ## The missions that can be played over, by how their steps begin.
 const ASIDES := ["gt", "lt", "nr", "sm", "ap", "dc", "rs", "fj", "lo", "oh", "jd"]
 
+## Not on Earth. Until the story's over, nobody goes to and fro.
+const SPACE := ["home", "zib", "con", "moon"]
+## Where each way out leads, when it isn't one of the buses.
+const GATES := {"up": "pudding", "down": "basement", "hatch": "under", "underup": "basement", "farmsign": "farm", "townsign": "pudding", "lanepad": "home", "homepad": "pudding", "zibdown": "zib", "zup": "home", "contube": "con", "conexit": "home", "mothercar": "moon", "mooncar": "home"}
+
 var g: Game
 var steps: Array = []
 var now := {}
@@ -114,6 +119,7 @@ func at_now() -> int:
 func go_aside(to: String) -> void:
 	G.flags["resume"] = now.id
 	G.flags["resume_at"] = G.place
+	G.flags["resume_hour"] = G.hour
 	G.step = index(to)
 	await _enter()
 
@@ -158,6 +164,10 @@ func _enter(fresh := false) -> void:
 			now = now.duplicate()
 			for k: String in ["title", "run", "hour"]:
 				now.erase(k)
+		if G.flags.has("resume_hour"): # it's as late as it was when he left
+			if not now.has("hour"): now = now.duplicate()
+			now.hour = float(G.flags.resume_hour)
+			G.flags.erase("resume_hour")
 		now.place = home
 		now.spot = "gulp" if home == "pudding" else _door_of(home)
 	G.hero = now.get("hero", "Norb")
@@ -466,8 +476,12 @@ func case_at(id: String) -> String:
 	if not cases_open() or G.place not in ["pudding", "basement", "farm", "east", "home", "moon", "mall", "hill", "lake", "under", "fair", "school"]:
 		return ""
 	var l: Array = [G.follow] if G.follow != "" else []
-	for c: Dictionary in Cases.LIST:
-		l.append(c.id)
+	var fresh: Array = []
+	for c: Dictionary in Cases.LIST: # the ones he's already on come before the ones he's never heard of
+		if G.looked.has("later_" + c.id): continue # not now, he said. It's in The Files
+		if int(G.cases.get(c.id, 0)) > 0: l.append(c.id)
+		else: fresh.append(c.id)
+	l += fresh
 	if Tips.on():
 		l.append("tip")
 	l.append("last")
@@ -498,20 +512,32 @@ func _case(k: String) -> void:
 		return
 	var c := Cases.find(k)
 	var n := int(G.cases.get(k, 0))
-	if G.follow == "" or n == 0:
+	if n < c.stops.size() and c.stops[n].has("story") and G.follow != k: # he only came in for a chat
+		g.lock()
+		await say("Norb", "This is a BIG one. It'll take a while. Have I got a while?")
+		right = 0
+		var i := await g.ask(["I've got a while. \"%s\"" % c.title, "Not now"])
+		right = -1
+		g.hush()
+		g.loose()
+		if i == 1:
+			G.looked["later_" + k] = 1
+			g.ui.toast("It'll keep: " + c.title, "It's in The Files, for when I've got a while.", UI.AMBER)
+			return
+	if Cases.next(G.follow).is_empty() or (n == 0 and int(G.cases.get(G.follow, 0)) == 0) or (n < c.stops.size() and c.stops[n].has("story")):
 		G.follow = k
 	if n < c.stops.size():
 		var s: Dictionary = c.stops[n]
 		if n == 0 and not c.has("chore") and not c.has("tip"):
 			Sound.play("clue")
-			g.ui.toast("Case opened: " + c.title, c.lead, UI.AMBER)
+			g.ui.toast("Case opened: " + c.title, c.lead if G.follow == k else "It's in The Files. I'm still on \"%s\"." % Cases.find(G.follow).get("title", "the big one"), UI.AMBER)
 		await _case_talk(s.talk)
 		if s.has("play") or s.has("mini"):
 			await g.play(Mini.Timing.new(s.play) if s.has("play") else Chores.play(s.mini))
 			await _case_talk(s.then)
 		if c.has("chore") and n + 1 == c.stops.size():
 			G.cases[k] = -1
-			G.follow = ""
+			if G.follow == k: G.follow = Cases.unfinished()
 			G.points += int(c.chore)
 			Sound.play("win")
 			g.ui.toast("Chore done: " + c.title, "+%d Good Boy Point%s. Spend them at Mom's chart, in the kitchen." % [c.chore, "" if c.chore == 1 else "s"], UI.AMBER)
@@ -529,6 +555,9 @@ func _case(k: String) -> void:
 				await _enter()
 			return
 		G.save()
+		if not G.did("far_tip") and not case_trip().is_empty():
+			G.flags["far_tip"] = true
+			g.ui.toast("The map goes further", "I've been there before, so %s then %s takes me all the way." % [Controls.key("map"), Controls.key("use")], UI.GREEN)
 		return
 	if c.has("tip"):
 		await Tips.finish(self)
@@ -551,7 +580,7 @@ func _case(k: String) -> void:
 	g.loose()
 	await _case_talk(c.after)
 	G.cases[k] = -1
-	G.follow = ""
+	if G.follow == k: G.follow = Cases.unfinished()
 	G.cred += 5
 	G.listeners += int(c.get("listeners", 0))
 	if c.has("gift") and c.gift not in G.owned:
@@ -871,7 +900,46 @@ func _way(p: String, a: String) -> String:
 ## Where the case he is following leads next.
 func case_id() -> String:
 	var n := Cases.next(G.follow) if G.follow != "" and cases_open() and Dreams.on == "" else {}
-	return _way(n.get("place", "pudding"), n.at) if not n.is_empty() else ""
+	return _way(n.get("place", "pudding"), n.at) if not n.is_empty() and case_wait(G.follow) == "" else ""
+
+
+## Why a case can't go on just now, if it can't. It's never the player's fault.
+func case_wait(k: String) -> String:
+	var n := Cases.next(k)
+	if n.is_empty() or at_least("after"):
+		return ""
+	var there: String = (n.at as String).get_slice(":", 0) if ":" in n.at else n.get("place", "pudding")
+	if there not in SPACE and G.place in SPACE + ["ship"]:
+		return "It's back on Earth. It'll keep till I'm home."
+	if n.at == "@Mom" and now.get("mom_away", false):
+		return "Mom's out. Nobody knows where. It'll keep till she's back."
+	return ""
+
+
+## What to do next about a case, in his words.
+func case_hint(k: String) -> String:
+	var why := case_wait(k)
+	return why if why != "" else Cases.next(k).get("hint", "")
+
+
+## [place, thing] if the case he's following leads somewhere else, and he knows the way by now.
+func case_trip() -> Array:
+	var to := case_id()
+	if to == "" or now.has("arrive"):
+		return []
+	var n := Cases.next(G.follow)
+	var there: String = (n.at as String).get_slice(":", 0) if ":" in n.at else n.get("place", "pudding")
+	if there == G.place or not G.did("been_" + there):
+		return []
+	var from := G.place
+	for i in 7: # every door on the way has to be one that's only a door
+		if to == "" or now.get("on", {}).has(to): break
+		G.place = GATES.get(to, there if there in ["pudding", "east", "mall", "hill", "lake", "fair", "school"] else "pudding")
+		if G.place == there: break
+		to = _way(there, n.at)
+	var ok := G.place == there
+	G.place = from
+	return [there, (n.at as String).get_slice(":", (n.at as String).count(":"))] if ok else []
 
 
 func target(a := goal_id()) -> Variant:

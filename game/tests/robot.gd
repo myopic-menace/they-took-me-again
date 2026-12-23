@@ -1,6 +1,7 @@
 extends Node
 ## Plays the whole story by itself: walks to whatever the goal arrow points at and uses it.
 ## godot --headless --path game --fixed-fps 30 -- --robot [--from=step] [--until=step]
+## --saved carries on from the saved game in user://, to try one from an older version
 
 var g: Game
 var last := ""
@@ -21,6 +22,10 @@ var lines := 0
 var aim := ""
 var shots := 0
 var walked := 0
+var on_case := "" # how much there is to each case: steps walked, doors and buses, words heard
+var toll := [0.0, 0, 0]
+var was_at := Vector3.ZERO
+var was_in := ""
 
 
 func _ready() -> void:
@@ -58,6 +63,14 @@ func _ready() -> void:
 		if a == "--loot": # every drawer there is
 			loot = true
 			cases = true
+		if a.begins_with("--sweep"): # every stop of every case, from every step of the story. --sweep=2/4 does a quarter of it
+			_sweep.call_deferred(a.get_slice("=", 1) if "=" in a else "1/1")
+		if a.begins_with("--in="): # --in=hill,under films only there
+			where = a.get_slice("=", 1).split(",")
+		if a.begins_with("--stops"): # with --film: one picture at every stop of every case. --stops=2/4 for a quarter
+			_stops.call_deferred(a.get_slice("=", 1) if "=" in a else "1/1")
+		if a == "--fumble": # every small game in a case, played badly
+			_fumble.call_deferred()
 		if a == "--party": # straight to the last case
 			cases = true
 			party = true
@@ -91,6 +104,7 @@ func snap(what: String) -> void:
 
 ## Every spoken line should have its recording.
 func check_voice(who: String, words: String) -> void:
+	toll[2] += words.split(" ").size()
 	if who != "Goose" and words.trim_prefix("...") != "" and not FileAccess.file_exists("res://voices/%s.ogg" % Sound.voice_key(who, words)) and not ResourceLoader.exists("res://voices/%s.ogg" % Sound.voice_key(who, words)):
 		print("NO VOICE ", who, " | ", words)
 
@@ -98,6 +112,175 @@ func check_voice(who: String, words: String) -> void:
 func fail(why: String) -> void:
 	print("ROBOT FAILED at ", g.story.now.get("id", "?"), ": ", why)
 	Game.leave(1)
+
+
+## A player can open any case at any point in the story. So at every step, for every stop of every case that is
+## open then: is the thing (or person) there, can he walk to it, does it answer, and does the arrow lead to it?
+func _sweep(share: String) -> void:
+	set_process(false)
+	while g.busy > 0 or g.norb == null or g.story._busy_enter: await get_tree().process_frame
+	var bad := {}
+	var tried := 0
+	for i in g.story.steps.size():
+		var s: Dictionary = g.story.steps[i]
+		g.story.jump(s.id)
+		g.story.now = s
+		G.chapter = g.story.chapter()
+		if s.has("hour"): g.set_hour(s.hour, true)
+		G.flags["files"] = true
+		G.hero = s.get("hero", "Norb")
+		g.guards.clear()
+		if G.hero == "Norb" and s.place in ["ship", "bunker", "audit"]:
+			await g.go(s.place, s.get("spot", s.get("back", g.get_place(s.place).spots.keys()[0])))
+		if i % int(share.get_slice("/", 1)) == int(share.get_slice("/", 0)) - 1 and s.id != "pie" and G.hero == "Norb" and g.story.cases_open() and not s.has("aside"):
+			var ways := {}
+			var by := {} # the place: [case, which stop]
+			for c: Dictionary in Cases.LIST + Chores.LIST:
+				for k: String in c.get("needs", []): G.cases[k] = -1
+				if Cases.is_open(c.id):
+					for n in c.stops.size() + (0 if c.has("chore") else 1):
+						var at: String = (c.stops[n] if n < c.stops.size() else c).get("place", "pudding")
+						by[at] = by.get(at, []) + [[c.id, n]]
+			for at: String in by:
+				G.follow = by[at][0][0]
+				G.cases[G.follow] = by[at][0][1]
+				await g.go(s.place, g.story._door_of(s.place) if s.place not in ["audit"] else "door")
+				if g.story.case_id() == "": # it says so in The Files
+					ways[at] = true
+					G.cases.erase(G.follow)
+					continue
+				for hop in 7:
+					if G.place == at: break
+					var to := g.story.case_id()
+					if not g.place.things.has(to):
+						bad["%s: no way on from %s to %s (%s)" % [s.id, G.place, at, to]] = 1
+						break
+					if s.get("on", {}).has(to): break # the story goes first, and goes on
+					var was := G.place
+					await g.story.use(to)
+					if G.place == was:
+						bad["%s: the arrow in %s to %s is at %s, which won't take him" % [s.id, was, at, to]] = 1
+						break
+				if G.place != at:
+					G.cases.erase(G.follow)
+					continue
+				var from := g.norb.position
+				for q: Array in by[at]:
+					var c := Cases.find(q[0])
+					var had: Variant = G.cases.get(q[0])
+					G.cases[q[0]] = q[1]
+					G.follow = q[0]
+					if q[1] > 0 and (q[0] in ["knock", "solder", "hangup", "crunch", "todd", "spook", "room6"]): # somebody turns up
+						g.story.people(at)
+						await get_tree().process_frame
+					if g.story.case_wait(q[0]) != "": continue # and it says so
+					var id := g.story.case_id()
+					var what := "%s, stop %d (%s in %s)" % [q[0], q[1], id, at]
+					tried += 1
+					if not g.place.things.has(id): bad["%s: nobody there: %s" % [s.id, what]] = 1
+					elif not g.story.usable(id): bad["%s: not usable: %s" % [s.id, what]] = 1
+					else:
+						if g.story.case_at(id) != q[0]: bad["%s: answers to %s: %s" % [s.id, g.story.case_at(id), what]] = 1
+						var way := g.place.path(from, g.place.things[id].at)
+						if way.is_empty() or (way[-1] - g.place.things[id].at).length() > g.place.things[id].reach + 0.8: bad["%s: can't walk to %s" % [s.id, what]] = 1
+					if had == null: G.cases.erase(q[0])
+					else: G.cases[q[0]] = had
+			print("SWEPT ", s.id, " ", by.keys(), " not from here: ", ways.keys())
+		if s.id == "after": break
+	for l: String in bad: print("BAD ", l)
+	print("%d stops tried" % tried)
+	if not bad.is_empty():
+		fail("%d things wrong" % bad.size())
+		return
+	print("ROBOT DONE")
+	Game.leave()
+
+
+## What a player sees as he gets to each stop: the thing, and what the button would do.
+func _stops(share: String) -> void:
+	set_process(false)
+	while g.busy > 0 or g.norb == null or g.story._busy_enter: await get_tree().process_frame
+	G.flags["files"] = true
+	var by := {}
+	var i := 0
+	for c: Dictionary in Cases.LIST + Chores.LIST:
+		for k: String in c.get("needs", []):
+			G.cases[k] = -1
+			G.flags["case_" + k] = true
+		for n in c.stops.size() + (0 if c.has("chore") else 1):
+			var at: String = (c.stops[n] if n < c.stops.size() else c).get("place", "pudding")
+			by[at] = by.get(at, []) + [[c.id, n]]
+	for at: String in by:
+		if not where.is_empty() and at not in where: continue
+		await g.go(at, g.story._door_of(at))
+		g.ui.fade(0.0, 0.0)
+		for q: Array in by[at]:
+			i += 1
+			if i % int(share.get_slice("/", 1)) != int(share.get_slice("/", 0)) - 1: continue
+			G.cases[q[0]] = q[1]
+			G.follow = q[0]
+			g.story.people(at)
+			var id := g.story.case_id()
+			if not g.place.things.has(id):
+				print("MISSING %s at %s stop %d" % [id, q[0], q[1]])
+				continue
+			var way := g.place.path(g.norb.position, g.place.things[id].at) # walk up to it, and stop as soon as it can be used
+			for p: Vector3 in way:
+				g.norb.position = p
+				g.norb.face_to(g.place.things[id].at)
+				if g._in_reach(id) < 0.4: break
+			g.place.enter(g.norb.position)
+			G.cases[q[0]] = q[1]
+			for f in 20: await get_tree().process_frame
+			if g.near != id: print("NEAR %s, not %s, at %s stop %d" % [g.near, id, q[0], q[1]])
+			await snap("%s-%s-%d" % [at, q[0], q[1]])
+			G.cases[q[0]] = -1 if (Cases.LIST + Chores.LIST).any(func(c: Dictionary) -> bool: return q[0] in c.get("needs", [])) else 0
+	print("ROBOT DONE")
+	Game.leave()
+
+
+## Somebody who presses everything, and understands nothing. He mustn't get stuck in a case.
+func _fumble() -> void:
+	set_process(false)
+	while g.busy > 0 or g.norb == null or g.story._busy_enter: await get_tree().process_frame
+	var games := {}
+	for c: Dictionary in Cases.LIST + Chores.LIST:
+		for s: Dictionary in c.stops:
+			if s.has("mini"): games[s.mini] = s.mini
+			elif s.has("play"): games[s.play.title] = s.play
+	var bad := 0
+	var mean := ["g_use", "g_left", "g_right", "g_up", "g_down", "g_back"]
+	for k: String in games:
+		for way: String in ["mashing"]:
+			var m: Mini = Mini.Timing.new(games[k]) if games[k] is Dictionary else Chores.play(games[k])
+			g.lock()
+			g.ui.over.add_child(m)
+			var over := [false, 0.0]
+			m.over.connect(func(s: float) -> void: over[0] = true; over[1] = s)
+			var n := 0
+			seed(k.hash())
+			while not over[0] and n < 30 * 80:
+				if n == 30 * 60: m.robot = true # he gives up, and skips it from the pause page
+				if way == "mashing" and n % 5 == 0:
+					for a: String in mean:
+						var e := InputEventAction.new()
+						e.action = a
+						e.pressed = randf() < (0.35 if a != "g_back" else 0.0)
+						Input.parse_input_event(e)
+				await get_tree().process_frame
+				n += 1
+			print("%s %s: %s after %d s, %.2f" % [k, way, ("over" if n < 30 * 60 else "skipped") if over[0] else "STILL GOING", n / 30.0, over[1]])
+			if way == "mashing":
+				for a: String in mean: Input.action_release(a)
+				if not over[0]: bad += 1
+			m.queue_free()
+			g.loose()
+			await get_tree().process_frame
+	if bad > 0:
+		fail("%d small games never end" % bad)
+		return
+	print("ROBOT DONE")
+	Game.leave()
 
 
 ## Every mission he's finished, played over.
@@ -394,6 +577,17 @@ func _process(dt: float) -> void:
 	if not g.playing or g.story.now.is_empty():
 		return
 	var id: String = g.story.now.id
+	if g.norb:
+		if G.place != was_in: toll[1] += 1
+		elif g.busy == 0: toll[0] += minf(2.0, was_at.distance_to(g.norb.position))
+		was_in = G.place
+		was_at = g.norb.position
+	if on_case != "" and int(G.cases.get(on_case, 0)) < 0:
+		print("TOLL %s: walked %d, %d changes of place, %d words" % [on_case, toll[0], toll[1], toll[2]])
+		on_case = ""
+	if on_case == "" and G.follow != "":
+		on_case = G.follow
+		toll = [0.0, 0, 0]
 	if life and g.busy == 0:
 		life = false
 		_life()
@@ -464,6 +658,12 @@ func _process(dt: float) -> void:
 	elif cases and id == "after" and G.did("party"):
 		print("ROBOT DONE")
 		Game.leave()
+		return
+	if "--hurry" in OS.get_cmdline_user_args() and g.can_hurry() and not g.story.case_trip().is_empty():
+		var trip := g.story.case_trip()
+		print("ALL THE WAY ", trip)
+		await g.far(trip[0], trip[1])
+		if G.place != trip[0]: fail("the map went astray: %s" % [trip])
 		return
 	if to != aim:
 		aim = to
