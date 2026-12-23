@@ -33,7 +33,7 @@ func _init() -> void:
 
 func _all() -> void:
 	wed = Wednesday.new(self)
-	var parts := [[1, _one()], [2, _two()], [3, _three() + wed.steps()], [4, _four()], [5, _five()], [6, _six()], [7, Zibs.new(self).steps()], [7, Mayor.new(self).steps()], [7, Moms.new(self).steps()], [7, School.new(self).steps()], [7, Flock.new(self).steps()], [7, Plant.new(self).steps()], [7, Lint.new(self).steps()]]
+	var parts := [[1, _one()], [2, _two()], [3, _three() + wed.steps()], [4, _four()], [5, _five()], [6, _six()], [7, Zibs.new(self).steps()], [7, Mayor.new(self).steps()], [7, Moms.new(self).steps()], [7, School.new(self).steps()], [7, Flock.new(self).steps()], [7, Plant.new(self).steps()], [7, Lint.new(self).steps()], [7, Noir.new(self).steps()]]
 	for l: Array in parts:
 		for q: Dictionary in l[1]:
 			q["ch"] = 7 if q.id == "after" else l[0]
@@ -184,7 +184,7 @@ func _enter(fresh := false) -> void:
 
 
 func _door_of(p: String) -> String:
-	return {"plant": "door", "lint": "drop", "basement": "room", "noelbase": "room", "noelroof": "ladder", "noel": "living", "pudding": "hall", "farm": "arrive", "ship": "corridor", "home": "arrive", "zib": "stairs", "audit": "door", "moon": "parking", "mall": "bus", "hill": "bus", "east": "bus", "lanes89": "door", "dream": "agree", "school": "door", "bunker": "landing", "con": "door", "lake": "bus", "under": "ladder", "fair": "bus", "office": "door"}[p]
+	return {"plant": "door", "noir": "bar", "lint": "drop", "basement": "room", "noelbase": "room", "noelroof": "ladder", "noel": "living", "pudding": "hall", "farm": "arrive", "ship": "corridor", "home": "arrive", "zib": "stairs", "audit": "door", "moon": "parking", "mall": "bus", "hill": "bus", "east": "bus", "lanes89": "door", "dream": "agree", "school": "door", "bunker": "landing", "con": "door", "lake": "bus", "under": "ladder", "fair": "bus", "office": "door"}[p]
 
 
 func done(flag: String) -> void:

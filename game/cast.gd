@@ -73,6 +73,8 @@ const LOOKS := {
 	"Clown On A Break": {"skin": "f4f0ec", "hair": "d8482a", "hair_style": "ring", "top": "e8c83a", "pat": 4, "legs": "3a7ac8", "shoes": "c8322a", "tie": "c8322a", "belly": 0.5},
 	"Goldfish Winner": {"skin": "8a5c40", "hair": "1e1a1c", "hair_style": "pony", "top": "ff8a3a", "legs": "3a4a6a", "glasses": "e8e4d8", "tall": 0.9},
 	"Balloon Lady": {"skin": "e0b094", "hair": "a83a5a", "hair_style": "long", "dress": "4a9aa8", "belly": 0.3, "tall": 0.95},
+	"Norb, narrating": {"skin": "ecc4aa", "hair": "7a5434", "hair_style": "pony", "beard": "neck", "jowl": 1.0, "belly": 1.0, "top": "4a4a52", "coat": "1a1a1e", "legs": "4a4a50", "hat": "fedora", "glasses": "20202a", "tall": 0.98},
+	"Mom, singing": {"skin": "e6b498", "hair": "a8a29c", "hair_style": "bun", "dress": "d01420", "belly": 0.7, "legs": "3a3a44", "shoes": "c01020", "glasses": "a8527a", "tall": 0.9},
 	"King Argyle": {"sock": "3a5a8a", "trim": "8a2f36", "knit": "argyle", "wears": "crown", "tall": 1.22},
 	"Priscilla": {"sock": "8a2f4a", "trim": "3a5a8a", "knit": "argyle", "dot": "e8c8a0", "wears": "tiara", "tall": 1.16},
 	"Tube": {"sock": "f0ece4", "trim": "c83232", "knit": "stripes", "wears": "whistle", "tall": 1.1},

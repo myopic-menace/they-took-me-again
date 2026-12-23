@@ -304,5 +304,4 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 			m.size = v(0, 0, 0)
 			m.box(v(0, 0.03, 0), v(1.9, 0.05, 1.2), Color("e8dcc0")).say(v(0, 0.06, -0.2), v(-90, 0, 0), tag, 0.24, Color("3a4a6a"), "hand").box(v(0.68, 0.06, -0.36), v(0.32, 0.01, 0.3), Color("8a8a94"))
 		_:
-			m.size = v(1, 1, 1)
-			m.box(v(0, 0.5, 0), v(1, 1, 1), Color.MAGENTA)
+			Props19.build(kind, m, o)
