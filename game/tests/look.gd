@@ -6,6 +6,8 @@ func _ready() -> void:
 	add_child(st)
 	var spec: PackedStringArray = []
 	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--notes="): # the signs and the jigsaw, this far along
+			for id: String in Notices.LIST: G.looked["nt_" + id] = int(a.get_slice("=", 1))
 		if a.begins_with("--shots="): spec = a.get_slice("=", 1).split(":")
 	var i := 0
 	var places := {}
@@ -14,6 +16,7 @@ func _ready() -> void:
 		var t0 := Time.get_ticks_msec()
 		if not places.has(f[0]): places[f[0]] = Places.make(f[0])
 		var p: Place = places[f[0]]
+		if G.looked.has("nt_rake"): Notices.furnish(p)
 		var t1 := Time.get_ticks_msec()
 		st.show_place(p)
 		var at := Vector3(f[1].get_slice(",", 0).to_float(), 0, f[1].get_slice(",", 1).to_float())

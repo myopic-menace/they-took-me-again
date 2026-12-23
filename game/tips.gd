@@ -8,7 +8,7 @@ const LIST := [
 		["pudding", "dinerbin", "Start with the biggest dumpster in town, behind the diner.", "It's been sorted. Cardboard. Glass. And a third pile, just marked \"SAD\"."],
 		["pudding", "alleycat", "Somebody saw it happen. There's a cat who works that alley.", "He won't talk. But he's got a tiny reflective VEST on. In spirit."]],
 	["swing", "The Swing Swings Itself", "Worried caller", "It's the swings, at the pond. They go by themselves. At night. HIGH.", "How high? Would you say... ORBITAL?",
-		["pudding", "swing", "The swings, by the duck pond.", "It's warm. The seat's warm. And there's a very small amount of bread."],
+		["pudding", "swing", "The swings, by the duck pond.", "There's a dent in the seat. It's the size of an egg. And there's a very small amount of bread."],
 		["pudding", "duckpond", "Bread means ducks. Have a word with the ducks.", "They've all stopped quacking. The one at the back's got wood chips on his FEET."]],
 	["statuehat", "The Founder Changed Hats", "Old timer", "I've walked past that statue every day for sixty years. Yesterday he had a different HAT on.", "What KIND of hat, sir? Think. BRIMS.",
 		["pudding", "statue", "Take a good look at Ezekiel Pudding.", "Bronze head. Real hat. It's a seven and a quarter. And it's been BRUSHED."],
@@ -16,7 +16,7 @@ const LIST := [
 	["gum", "The Gum Never Runs Out", "Bored teenager", "So there's a gumball machine at the mall? And, like, nobody fills it? And it's always full?", "Always? ALWAYS full? Step AWAY from the gum.",
 		["mall", "gumvend", "The vending machine, at Pudding Plaza.", "I bought one. It went back UP. I counted them. There's one more than before."],
 		["mall", "mallmonitors", "There'll be footage. The security screens.", "2 AM. A hand comes up out of the flap. It puts in one gumball. It waves."]],
-	["phonebox", "It Says My Name", "Worried caller", "The library copier. I pressed \"copy\", and it said \"Hello, Janet.\" I'm not even Janet.", "Of course you're not. That's what it WANTS you to say.",
+	["phonebox", "It Says My Name", "Worried caller", "The library copier. I pressed \"copy\", and it said \"Hello, Janet.\" I'm not even Janet.", "Did you TELL it that, ma'am? Don't TELL it that.",
 		["pudding", "copier", "The photocopier, in the library.", "I pressed the button. It made a copy of the ROOM. I'm not in it."],
 		["pudding", "microfilm", "Look up JANET in the old papers.", "1974. \"LIBRARY BUYS COPIER. LOCAL WOMAN, JANET, WELCOMES RIVAL.\" ...Oh, Janet."]],
 	["silohum", "The Silo Knows A Tune", "Old timer", "Gus's silo. It hums. Tuesday it was a waltz.", "A WALTZ? In THIS economy?",
@@ -34,7 +34,7 @@ const LIST := [
 	["forkbend", "Somebody Used The Fork", "Night driver", "The big fork out on Route 9. It's got gravy on it.", "How MUCH gravy? Sir. This is important. Enough for a MASH?",
 		["east", "fork", "The World's Second Largest Fork.", "Gravy. Fresh. Forty feet up. And one bite mark, on the third prong. WIDE."],
 		["pudding", "watertower", "If there's a fork that size, there's a plate. Look from under the water tower.", "It's round. It's huge. It's on legs. It's not a tower, it's a SERVING DISH."]],
-	["escalator", "The Escalator's Counting", "Bored teenager", "The dead escalator at the mall. It ticks. I counted. It's counting DOWN.", "From WHAT? What number's it ON?",
+	["escalator", "The Escalator's Counting", "Bored teenager", "The escalator at the mall. It ticks. I counted. It's counting DOWN.", "From WHAT? What number's it ON?",
 		["mall", "escalator", "Listen to the escalator, at Pudding Plaza.", "Tick. Tick. It's not counting. It's TUTTING. It's disappointed in me for not taking the stairs."],
 		["mall", "malldirectory", "Check the map. See where it used to go.", "\"SECOND FLOOR.\" There's no second floor. There's never BEEN a second floor. Where did they GO?"]],
 	["summit", "There's A Second Summit", "Old timer", "I climbed the hill. I got to the top. And there was a sign that said \"NEARLY\".", "Nearly WHAT? NEARLY WHAT?",
@@ -58,6 +58,21 @@ const LIST := [
 	["ladder", "There's Music Under The Street", "Bored teenager", "So I dropped my phone down a drain? And somebody, like, picked it up and changed my ringtone?", "To WHAT? Was it a FOLK song?",
 		["under", "canalsign", "Down the hatch. The drain's under everything. Follow the canal.", "\"NO DIVING. NO DUMPING. CHOIR PRACTICE: THURSDAY.\""],
 		["under", "turnstile", "Sound carries down here. Listen at the metro.", "It goes click, click, click, DING. That's not a turnstile. That's PERCUSSION."]],
+	["popcorn", "The Popcorn Won't Pop", "Night driver", "I bought popcorn at the drive-in. It was corn. I've been driving around with it for two days.", "Is it STILL corn? Look at it now. SLOWLY.",
+		["east", "popcorn", "The popcorn machine, at the drive-in on Route 9.", "It isn't broken. There's a switch. \"POP\", and \"NOT YET\". It's been on \"NOT YET\" since 1978."],
+		["east", "projector", "If it isn't popping, where's the SOUND coming from? Try the projector.", "There's a reel marked \"POPPING, SOUND OF, FORTY MINUTES\". It's the most used one here."]],
+	["wishes", "My Wish Got Sent Back", "Worried caller", "I threw a penny in the fountain at the mall. When I got home, it was in my shoe. With a receipt.", "What did you WISH for, ma'am? Was it out of STOCK?",
+		["mall", "mallfountain", "The fountain, at Pudding Plaza.", "There's a slot, under the water. \"RETURNS.\" It's worn smooth."],
+		["mall", "mallfiling", "Somebody's keeping the paperwork. Try the filing cabinet in the security office.", "Behind the pigeon. \"WISHES, DECLINED.\" Mine's in here. \"THIS IS A BUTTON. NICE TRY.\""]],
+	["townline", "The Town's Getting Smaller", "Night driver", "The \"leaving town\" sign. It used to be by the big tree. I'm leaving four feet EARLIER now.", "And did you feel any different, sir? Sooner?",
+		["east", "leaving", "The town line sign, out on Route 9.", "There's a trench. There's a row of little trenches. It isn't being moved. It's WALKING."],
+		["east", "crow9", "There's a scarecrow out there. It'll have gone right past him.", "He's stopped pointing at the corn. He's pointing at the SIGN. And he's keeping a tally. In CORN."]],
+	["bench", "Somebody Shortened The Bench", "Old timer", "There's a bench up the hill. I've sat on it for thirty one years. Today it's an inch and a half shorter.", "Is the bench shorter, sir? Or are you an inch and a half WIDER? ...I have to ASK.",
+		["hill", "lookbench", "The bench, up on WPUD Hill.", "I measured it with my own back. An inch and a half, gone. It's a very clean cut. It's been SANDED."],
+		["hill", "hillbin", "The rest of it went somewhere. Check the trash can.", "An inch and a half of bench. With a bow on. \"SAVE FOR THE NEXT ONE.\""]],
+	["snore", "The Lake Was Snoring", "Old timer", "I fish at the lake, nights. Last night it was snoring. Then it stopped. Then it said, \"What?\"", "And what did YOU say? Word for WORD, sir.",
+		["lake", "lakesign", "Lake Disappointment. Start with the notice.", "\"NO MONSTER.\" And under that, in pencil, very small: \"NO FISHING BEFORE TEN. SOME OF US WORK.\""],
+		["lake", "bunk1", "It could've been somebody at the old camp. Check the bunks.", "It's been slept in. It's soaking wet. There's a pair of earplugs on the pillow. They're the size of MELONS."]],
 ]
 ## What it could be: [the choice, what he says, what the forum makes of it]
 const CULPRITS := [
@@ -75,9 +90,14 @@ const CULPRITS := [
 	["It's the FOUNDER'S GHOST", "It's Ezekiel Pudding. He's back. And he wants his FALLS.", "Somebody's started a petition to give him the falls."],
 	["It's a SECRET BAKERY", "It's a secret bakery. There's a wall somewhere in this town, and behind that wall there's ROLLS.", "Forty people are tapping on walls. The Sheriff's asked them to stop."],
 	["It's SEVERAL geese", "It isn't one thing. It's several geese, working together. Like a jazz band.", "\"I KNEW it,\" says everybody. Everybody always knew it."],
+	["It's the WEATHER", "It's the weather. They make it in a shed. I know which SHED.", "Somebody's posted a photo of a shed. Eight hundred people have gasped."],
+	["It's a MISPRINT", "It's a misprint. Somebody typed this town up wrong, in 1961, and everybody's been too polite to say.", "Three people have found spelling mistakes in their cars."],
+	["It's the man who paints the ROADS", "It's the man who paints the lines on the road. Think about it. He decides where EVERYBODY goes.", "Nobody's ever met him. Eleven people have driven around him."],
+	["It's a very LONG STORY", "It's a long story. I know the start, and I know the end. The middle's mostly gravy.", "There's one reply. \"go on\""],
 ]
-const HELLOS := ["Tip Line. You're talking to the truth. Speak UP.", "Tip Line. This call's being recorded. By me. On PURPOSE.", "Tip Line. Is this line secure? Because MINE isn't.", "Tip Line. If this is about the meatloaf, Mother, I'm coming.", "Tip Line. We never close. I'd LIKE to close."]
-const DONE := ["Case closed. That's the sound of JUSTICE. And my knees.", "Filed. Under \"F\". For \"FINALLY\".", "Another one for the drawer. I'm going to need a bigger DRAWER.", "Solved it. Nobody'll ever know. I'll tell EVERYBODY.", "And THAT'S how it's done. In sandals."]
+const GOLD := 18 # how many he closes before they send the gold phone
+const HELLOS := ["Tip Line. You're talking to the truth. Speak UP.", "Tip Line. This call's being recorded. By me. On PURPOSE.", "Tip Line. Is this line secure? Because MINE isn't.", "Tip Line. If this is about the meatloaf, Mother, I'm coming.", "Tip Line. We never close. I'd LIKE to close.", "Tip Line. You're caller number one. You're ALWAYS caller number one."]
+const DONE := ["Case closed. That's the sound of JUSTICE. And my knees.", "Filed. Under \"F\". For \"FINALLY\".", "Another one for the drawer. I'm going to need a bigger DRAWER.", "Solved it. Nobody'll ever know. I'll tell EVERYBODY.", "And THAT'S how it's done. In sandals.", "Closed. Eleven minutes. Nine of them were looking for my pen."]
 
 
 static func ready() -> bool:
@@ -122,7 +142,7 @@ static func pool(s: Story) -> Array:
 
 ## The phone goes gold when he's closed as many as there are.
 static func furnish(p: Place) -> void:
-	if p.key == "basement" and closed() >= LIST.size() and not p.has_meta("goldphone"):
+	if p.key == "basement" and closed() >= GOLD and not p.has_meta("goldphone"):
 		p.set_meta("goldphone", true)
 		var old: Node3D = p.things.redphone.node
 		old.visible = false
@@ -137,7 +157,7 @@ static func answer(s: Story, which := "") -> void:
 		g.bark("It's the Tip Line. It's never rung. It's waiting for me to be READY.")
 		return
 	if on():
-		g.bark("One tip at a time. That's how they GET you.")
+		g.bark("One tip at a time. I've only got the one pencil.")
 		G.follow = "tip"
 		return
 	if not s.cases_open():
@@ -185,7 +205,7 @@ static func finish(s: Story) -> void:
 		await s._new_hat("operator")
 	elif closed() < 5:
 		g.ui.toast("The Tip Line", "%d of 5. Then something nice happens. Probably." % closed(), Color("ff8a7a"))
-	elif closed() == LIST.size():
+	elif closed() == GOLD:
 		g.ui.toast("The Tip Line", "%d tips. They've sent a gold phone. Nobody knows who \"they\" is." % closed(), UI.AMBER)
 	furnish(g.place)
 	G.save()

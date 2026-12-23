@@ -86,7 +86,7 @@ func folk() -> void:
 
 func _chat_on() -> Dictionary:
 	return {
-		"@Brad": func() -> void: await g.talk([["Brad", "It's flour, Norb. It's flour and MARKETING. I've got nine minutes of footage, and it's all my own face."]]),
+		"@Brad": func() -> void: await g.talk([["Brad", "It's flour, Norb. It's flour and MARKETING. I've got six minutes of footage, and it's all my own face."]]),
 		"@Regular Steve": func() -> void: await g.talk([["Regular Steve", "I HAVE STUDIED THE TENDER. IT IS A SMALL BED FOR A CHICKEN."]]),
 		"@Some Kid": func() -> void: await g.talk([["Some Kid", "I ate the ticket. They let me in ANYWAY."]]),
 		"@Mrs. Hendershot": func() -> void: await g.talk([["Mrs. Hendershot", "There's no handrail. I've counted the places there should be a handrail. Forty one."]]),
