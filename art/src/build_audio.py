@@ -504,6 +504,26 @@ def hill():
     t.save('hill', 0.42, 0.15)
 
 
+def lake():
+    # a banjo that has given up, a slow harmonica, and frogs
+    t = Tune(64, 84)
+    for i, (a, b, c) in enumerate([('G2', 'D3', 'B3 D4 G4'), ('E2', 'B2', 'G3 B3 E4'), ('C2', 'G2', 'E3 G3 C4'), ('D2', 'A2', 'F#3 A3 D4')] * 4):
+        t.line(bass, f'{a}:1.5 -:.5 {b}:1 -:1', 0.16, i * 4)
+        x, y, z = c.split()
+        t.line(pluck, f'{x}:.5 {z}:.5 {y}:.5 {z}:.5 {x}:.5 {y}:.5 {z}:.5 {y}:.5', 0.1, i * 4, 0.3)
+    t.line(reed, '-:4 -:1 B4:1 D5:1.5 B4:.5 G4:3 -:1 A4:1.5 G4:.5 F#4:2 -:1 G4:1 B4:1 D5:1 E5:2.5 D5:.5 B4:1 G4:3 E4:1 A4:4 '
+                 '-:2 D5:1 B4:1 G4:2 E4:2 -:1 G4:1 A4:1 C5:1 E5:3 D5:1 B4:4 G4:2 E4:2 -:2 A4:1 F#4:1 D4:3 -:1', 0.055, 0, -0.25)
+    for k in np.arange(2, 62, 3.7):
+        x = tt(0.34)
+        c = np.sin(2 * np.pi * (170 + 60 * x) * x) * (np.sin(2 * np.pi * 34 * x) > 0) * np.sin(np.pi * x / 0.34)
+        t.add(low(c, 1400), k + rng.uniform(0, 1.4), 0.07, rng.uniform(-.9, .9))
+    for k in np.arange(0, 64, 1.9):
+        x = tt(0.4)
+        c = np.sin(2 * np.pi * 4600 * x) * (np.sin(2 * np.pi * 21 * x) > 0.1) * np.sin(np.pi * x / 0.4)
+        t.add(low(c, 7000), k + rng.uniform(0, .3), 0.014, rng.uniform(-.8, .8))
+    t.save('lake', 0.4, 0.12)
+
+
 # ------------------------------------------------------------ the sounds
 
 def sweep(a, b, s, curve=1.0):
@@ -593,6 +613,13 @@ def sounds():
     t = tt(0.55)
     s['ring'] = (np.sin(2 * np.pi * 850 * t) + np.sin(2 * np.pi * 1130 * t)) * (np.sin(2 * np.pi * 22 * t) > -.2) * np.minimum(1, (.55 - t) * 8) * .5
     s['squeak'] = seq((sweep(900, 1500, .1) * np.hanning(int(.1 * R)), 0), (sweep(1300, 800, .13) * np.hanning(int(.13 * R)), .13))
+    t = tt(0.34)
+    hoo = np.sin(2 * np.pi * 330 * t + .6 * np.sin(2 * np.pi * 5 * t)) * np.sin(np.pi * t / .34)
+    s['hoot'] = seq((hoo * .7, 0), (hoo, .42))
+    t = tt(0.22)
+    croak = np.sin(2 * np.pi * 190 * t) * (np.sin(2 * np.pi * 38 * t) > 0) * np.sin(np.pi * t / .22)
+    s['ribbit'] = seq((low(croak, 1500), 0), (low(croak, 1500) * 1.2, .2))
+    s['chitter'] = seq(*[(sweep(900 + 300 * (i % 3), 600, .05) * np.hanning(int(.05 * R)) * (.6 + .4 * (i % 2)), i * .062) for i in range(9)])
     t = tt(0.075)
     s['babble'] = (np.sin(2 * np.pi * 300 * t) + .5 * np.sin(2 * np.pi * 600 * t) + .3 * np.sin(2 * np.pi * 900 * t)) * np.hanning(len(t))
     for k, x in s.items():
@@ -603,7 +630,7 @@ def sounds():
         put('sounds', k, x)
 
 
-ALL = [title, town, night, basement, farm, ship, homeworld, tense, audit, moon, mall, hill, sounds]
+ALL = [title, town, night, basement, farm, ship, homeworld, tense, audit, moon, mall, hill, lake, sounds]
 if __name__ == '__main__':
     want = sys.argv[1:]
     for f in ALL:

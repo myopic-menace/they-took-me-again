@@ -102,6 +102,12 @@ CAST.update({
     'Professor Gloob': ({'bm_george': 0.6, 'bm_fable': 0.4}, 0.94, up(1.08) + ',' + GOO),
     'Costume seller': ({'bf_lily': 0.5, 'af_bella': 0.5}, 1.0, up(1.18) + ',' + GOO),
     'Human Fan': ({'af_sky': 0.7, 'af_jessica': 0.3}, 1.18, up(1.4) + ',' + GOO)})
+CAST.update({
+    'Ranger Peg': ({'af_kore': 0.5, 'af_nova': 0.5}, 0.9, up(0.92)),
+    'The Grand Brim': ({'bm_george': 0.5, 'am_santa': 0.5}, 0.82, up(0.92)),
+    'Brother Len': ({'am_onyx': 0.5, 'am_eric': 0.5}, 0.84, up(0.96)),
+    'Brother Gerald': ({'am_michael': 0.6, 'am_puck': 0.4}, 0.86, up(0.98)),
+    'Todd': ({'am_puck': 0.7, 'am_liam': 0.3}, 1.12, up(1.03))})
 CAST['A human'] = CAST['Norb'][:2] + (CAST['Norb'][2] + ',' + SET,)
 CAST['Everybody'] = ({'af_bella': 0.4, 'am_michael': 0.3, 'bf_emma': 0.3}, 1.05, 'chorus=0.6:0.8:45|60|75:0.8|0.7|0.6:0.4|0.5|0.3:2|2.6|3.1,' + HALL)
 CAST['Mom, bowling'] = CAST['Mom']
@@ -146,9 +152,9 @@ def lines():
                 if not m.group(1).startswith(('who', 'p,')):
                     for s in re.findall(STR, m.group(1)):
                         add('Norb', s)
-    for c in re.findall(r'"at": "@' + '([^"]+)' + r'", "hint": .*?"wrong": \[(.*?)\],\n', read('cases.gd'), re.S):
+    for c in re.findall(r'\n\t\t"at": "([^"]+)", .*?"wrong": \[(.*?)\],\n', read('cases.gd'), re.S):
         for s in re.findall(STR, c[1]):
-            add(c[0], s)
+            add(c[0][1:] if c[0][0] == '@' else 'Norb', s)
     mum = re.search(r'l = \[("Thirty years.*?)\] \+ l', story).group(1)
     for s in re.findall(STR, mum):
         add('Mom', s)
@@ -214,7 +220,7 @@ def lines():
     for s in re.findall(STR, chores[chores.index('static func furnish'):chores.index('G.owned and not')]):
         if ' ' in s and s[-1:] in '.!?':
             add('Norb', s)
-    places = read('places.gd') + '\n' + read('places2.gd') + '\n' + read('places3.gd') + '\n' + read('places4.gd') + '\n' + read('places5.gd')
+    places = read('places.gd') + '\n' + read('places2.gd') + '\n' + read('places3.gd') + '\n' + read('places4.gd') + '\n' + read('places5.gd') + '\n' + read('places6.gd')
     for s in re.findall(r'\bu\([^,]+, ' + STR + ', ' + STR, places):
         add('Norb', s[1])
     for s in re.findall(r'"lock": ' + STR, places):
