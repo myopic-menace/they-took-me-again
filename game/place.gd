@@ -269,6 +269,11 @@ func finish() -> void:
 			var back := room_of(n.position - n.basis.z.normalized() * 0.3)
 			if back >= 0:
 				_outdoors.append([n, rooms[back].house])
+		var big: Vector3 = n.get_meta("size", Vector3.ZERO)
+		if sky and big.x >= 2.0 and big.y >= 2.0 and room_of(n.position) < 0: # a stall by the front wall would hide the rooms behind it
+			for id: String in houses:
+				var f := Rect2(houses[id].rect)
+				if f.grow_individual(0, 0, 3, 3).has_point(Vector2(n.position.x, n.position.z)): _outdoors.append([n, id])
 		var at := n.position + n.basis.z.normalized() * 0.3
 		var r := room_of(at)
 		if r < 0 and (key != "lint" or n.find_children("*", "Label3D", true, false).is_empty() or (n.get_meta("size", Vector3.ONE) as Vector3).x > 7.0): # no rooms down there, but writing shows in the dark
@@ -712,7 +717,7 @@ func _look(dt: float, at: Vector3) -> void:
 	_mix = minf(1.0, _mix + dt * 9.0)
 	RenderingServer.global_shader_parameter_set("vision_mix", _mix if _flip == 0 else 1.0 - _mix)
 	var n := 220
-	var reach := 17.0 if sky else 13.0
+	var reach := 18.5 if sky else 14.5 # the last three metres fade
 	var ww := w * 2
 	for i in range(_ray, _ray + n / 4):
 		var a := TAU * i / n
@@ -750,16 +755,18 @@ func _look(dt: float, at: Vector3) -> void:
 		var row := j * ww
 		for i in range(maxi(0, me.x - r), mini(ww, me.x + r)):
 			var c := row + i
-			var v := 255 if _seen_now[c] else 0
+			var v := 0
+			if _seen_now[c]:
+				v = maxi(maxi(out, 46), int(255.0 * clampf((reach - Vector2(i * 0.5 + 0.25 - at.x, j * 0.5 + 0.25 - at.z).length()) / 3.0, 0.0, 1.0)))
 			if v == 0:
 				# fill the pinholes between rays
 				if i > 0 and i < ww - 1 and _seen_now[c - 1] and _seen_now[c + 1]:
-					v = 255
+					v = maxi(_img[c - 1], 46) # as its neighbour, which has just been done
 				elif room_at[(j >> 1) * w + (i >> 1)] < 0 and sky:
 					v = out
 				elif _seen_ever[c]:
 					v = 46
-				elif sky and inside_house != "" and rooms[room_at[(j >> 1) * w + (i >> 1)]].house == inside_house:
+				elif sky and _open_top(rooms[room_at[(j >> 1) * w + (i >> 1)]].house):
 					v = 28 # a room he hasn't been in: there, but only just
 			else:
 				_seen_ever[c] = 1
@@ -771,6 +778,11 @@ func _look(dt: float, at: Vector3) -> void:
 	# a is the older picture when _flip is 0
 	_mix = 0.0
 	RenderingServer.global_shader_parameter_set("vision_mix", 0.0 if _flip == 0 else 1.0)
+
+
+## Whether a house can be looked down into: the one he's in, and any that never had a roof.
+func _open_top(id: String) -> bool:
+	return id == inside_house or houses[id].roof == null
 
 
 func _hide_unseen() -> void:
@@ -807,8 +819,9 @@ func enter(at: Vector3) -> void:
 		_img.fill(105)
 		for z in d * 2:
 			for x in w * 2:
-				if room_at[(z >> 1) * w + (x >> 1)] >= 0:
-					_img[z * w * 2 + x] = 0
+				var q := room_at[(z >> 1) * w + (x >> 1)]
+				if q >= 0:
+					_img[z * w * 2 + x] = 28 if _open_top(rooms[q].house) else 0
 	else:
 		_img.fill(0)
 	for t in _tex:

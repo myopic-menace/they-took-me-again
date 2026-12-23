@@ -128,3 +128,11 @@ void fade_out(inout vec3 paint, inout vec3 light) {
 	paint *= 1.0 - gone;
 	light = mix(light, far_off.rgb, gone);
 }
+
+// How well he can see a spot. Four looks a little apart, so that the edges don't come out as stairs.
+float sight(vec2 at) {
+	vec2 o = 0.22 / vision_rect.zw;
+	float a = texture(vision_a, at + o).r + texture(vision_a, at - o).r + texture(vision_a, at + vec2(o.x, -o.y)).r + texture(vision_a, at + vec2(-o.x, o.y)).r;
+	float b = texture(vision_b, at + o).r + texture(vision_b, at - o).r + texture(vision_b, at + vec2(o.x, -o.y)).r + texture(vision_b, at + vec2(-o.x, o.y)).r;
+	return mix(a, b, vision_mix) * 0.25;
+}
