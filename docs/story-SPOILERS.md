@@ -23,6 +23,8 @@ Don't read this if you want to play the game first. Don't put any of it in pull 
 
 ## Cases (cases.gd)
 
+Pudding Plaza opens with chapter four. Dad (Walt) has stood in line at Circuit Hut since 1994, and Mom brings him a casserole every Monday (`solder`). Closing that case brings him home: he's at his workbench, and at the party. Norb's hat was his (`trilby`). M.O.M. is Mom (`highscore`).
+
 Kevin on the Moon is Mrs. Hendershot's son. She isn't nosy, she waves at the Moon every night at nine (`postcard`, after the story).
 
 Each has a few stops, one question and a loose end. They open as chapters start (`from`) or after a step (`since`). The last one, Bingo Is Cancelled, only opens after the story, so the party is always the true ending.

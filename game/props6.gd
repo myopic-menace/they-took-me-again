@@ -185,6 +185,15 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 				m.bar(v(0, 1.2, 0), v(cos(i * 2.1) * 0.34, 0, sin(i * 2.1) * 0.34), 0.025, WOOD)
 			m.box(v(0, 1.4, 0), v(0.44, 0.34, 0.4), BLACK)
 			m.at(v(0, 1.4, 0.2), v(90, 0, 0)).cyl(v(0, 0, 0), 0.11, 0.13, 0.16, STEEL).at()
+		"plushcow":
+			m.size = v(0.5, 0.6, 0.5)
+			m.ball(v(0, 0.24, 0), v(0.26, 0.24, 0.24), Color("f0ece4"), 18)
+			m.ball(v(0, 0.52, 0.06), v(0.17, 0.16, 0.16), Color("f0ece4"), 15)
+			m.ball(v(0, 0.46, 0.2), v(0.1, 0.07, 0.06), Color("e8a0b0"))
+			for x: float in [-1.0, 1.0]:
+				m.ball(v(x * 0.07, 0.56, 0.2), v(0.025, 0.03, 0.015), BLACK)
+				m.ball(v(x * 0.17, 0.6, 0.03), v(0.07, 0.035, 0.04), BLACK)
+				m.ball(v(x * 0.16, 0.06, 0.2), v(0.08, 0.08, 0.1), BLACK)
 		"solder": # a queue of one, and what he has got with him
 			m.size = v(0.8, 0.5, 0.6)
 			m.box(v(0, 0.24, 0), v(0.6, 0.48, 0.45), Color("5a7a9a"))

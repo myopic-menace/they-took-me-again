@@ -30,6 +30,12 @@ const LIST := [
 		"stops": [{"at": "@The Mattress Queen", "place": "east", "hint": "Mattress Queen, on Route 9. The purple one.", "talk": [["Norb", "One pillow, please."], ["The Mattress Queen", "A... you want to BUY something?"], ["The Mattress Queen", "Thirty years. Thirty YEARS. Hold on. I've got to find the till. I've got to find out if we HAVE a till."], ["Norb", "Is it over there, under the cobweb?"], ["The Mattress Queen", "I'm going to walk past his window with this RECEIPT."]]}]},
 	{"id": "c_lanes", "chore": 3, "from": 4, "title": "Stack the tenders", "lead": "\"Wanda needs somebody with steady hands. I said you'd once held a soda for nine hours.\"",
 		"stops": [{"at": "@Wanda", "hint": "Wanda, at The Greasy Comet.", "talk": [["Wanda", "I need these tenders stacked, hon. HIGH. And don't ask me what for."], ["Norb", "What f..."], ["Wanda", "Don't ask me what for."]], "mini": "stack", "then": [["Norb", "It's beautiful. It could support a small roof."], ["Wanda", "It might have to, sugar."]]}]},
+	{"id": "c_photo", "chore": 2, "from": 4, "title": "Get a nice picture taken", "lead": "\"Just one, hon, where you're not pointing at the sky.\"",
+		"stops": [{"at": "glamcam", "place": "mall", "hint": "Glamour Zone, at Pudding Plaza. Take the Number 9.", "talk": [["Norb", "Nine poses. Lasers. A feather thing. For Mother."]],
+			"play": {"title": "GLAMOUR ZONE", "yes": "GORGEOUS.", "no": "THE EYES. THE EYES.", "rounds": [["Chin on fist. Think about moss.", 0.22, 0.9], ["Over the shoulder. You've just heard a UFO.", 0.17, 1.1], ["The feather thing. Commit.", 0.12, 1.3]]},
+			"then": [["Norb", "I look like a wizard's divorce. She's going to LOVE it."]]}]},
+	{"id": "c_wish", "chore": 1, "from": 4, "title": "Make a wish", "lead": "\"There's a dime on the counter, sweetie. It's for the fountain. Don't spend it on wire.\"",
+		"stops": [{"at": "mallfountain", "place": "mall", "hint": "The fountain, in the middle of Pudding Plaza.", "talk": [["Norb", "Okay. A wish. A sensible one."], ["Norb", "..."], ["Norb", "I'm not saying it out loud. That's how THEY get it."]]}]},
 	{"id": "c_casserole", "chore": 3, "from": 7, "title": "Run a casserole over to Glorna", "lead": "\"It's only four light years, and it's still warm.\"",
 		"stops": [{"at": "@Glorna", "place": "home", "hint": "Through Lane 13, and up Mild Street. Glorna's kitchen.", "talk": [["Norb", "Delivery. Tuna. Heavy on the crumbs."], ["Glorna", "Oh, she's put the CRUNCHY bits on. That woman's a saint. Did you eat?"], ["Norb", "I'm fine."], ["Glorna", "You're all corners. Sit. Sit DOWN."], ["Norb", "...I've got two of them now."]]}]},
 	{"id": "c_zib", "chore": 3, "from": 7, "title": "Get Zib a haircut", "lead": "\"His mother asked me to ask you to ask him.\"",
@@ -81,6 +87,8 @@ static func play(which: String) -> Mini:
 		"pairs": return Mini2.Pairs.new()
 		"catch": return Mini2.Catch.new()
 		"stack": return Mini2.Stack.new({"title": "THE TENDER TOWER", "yes": "CRISP.", "no": "TIMBER.", "done": "LOAD BEARING.", "layers": 8})
+		"invaders": return Mini2.Invaders.new()
+		"claw": return Mini2.Claw.new()
 		"cables": return Wednesday.Pipes.new({"title": "THE CABLE DRAWER", "to": "WALL SOCKET", "from": "PLUG", "won": "IT'S ALIVE.", "color": "7ac8ff", "hint": "%s turns a cable. Get from the plug to the socket."})
 	return Mini.new()
 
@@ -89,7 +97,7 @@ static func play(which: String) -> Mini:
 static func furnish(p: Place) -> void:
 	for q: Array in [["lava", "lavalamp", 4.45, 1.3, 0, "Lava lamp", "The red bit's winning."], ["beanbag", "beanbag", 7.3, 6.9, 0, "Bean bag", "I'm not sitting in that. I've got plans this week."],
 			["fish", "fishtank", 1.5, 5.6, 90, "Roswell", "He crashed here in '47. He's a goldfish. He's very old."], ["neon", "neontruth", 5.3, 1.08, 0, "Neon sign", "\"TRUTH.\" The T flickers. So it mostly says \"RUTH\". Who's RUTH?"],
-			["disco", "mirrorball", 5.2, 4.9, 0, "Mirror ball", "I had one party. It was me. I left early."], ["cabinet9", "arcade", 9.2, 7.9, 270, "Gnome Invaders", "High score: MOM. Second: MOM. Third: a cat, I think."]]:
+			["disco", "mirrorball", 5.2, 4.9, 0, "Mirror ball", "I had one party. It was me. I left early."], ["cabinet9", "arcade", 9.2, 7.9, 270, "Gnome Invaders", "High score: MOM. Second: MOM. Third: a cat, I think."], ["plushcow", "plushcow", 1.2, 6.5, 60, "Plush cow", "Cow 48. I won her. With my HANDS."]]:
 		if q[0] in G.owned and not p.things.has("own_" + q[0]):
 			p.put(q[1], q[2], q[3], q[4], {}, Places.u("own_" + q[0], q[5], q[6], {"free": q[0] in ["disco", "neon"], "reach": 1.5}))
 			p._mark_paths()
@@ -99,8 +107,16 @@ static func furnish(p: Place) -> void:
 
 class Page extends Mini:
 	var shop := false
+	const SHOWN := 13
 	var at_ := 0
+	var top := 0
 	var said := ""
+
+	func step(_dt: float) -> void:
+		top = clampi(top, maxi(0, at_ - SHOWN + 1), at_)
+
+	func on_page(i: int) -> bool:
+		return i >= top and i < top + SHOWN
 
 	func auto() -> void:
 		end()
@@ -109,7 +125,7 @@ class Page extends Mini:
 		return Chores.REWARDS if shop else Chores.open()
 
 	func row(i: int) -> Rect2:
-		return Rect2(area.position + Vector2(20, 100 + i * 29), Vector2(400, 27))
+		return Rect2(area.position + Vector2(20, 100 + (i - top) * 29), Vector2(400, 27))
 
 	func _input(e: InputEvent) -> void:
 		if ended:
@@ -126,14 +142,16 @@ class Page extends Mini:
 		elif e.is_action_pressed("g_back") or e.is_action_pressed("g_board"):
 			get_viewport().set_input_as_handled()
 			end()
+		elif e is InputEventMouseButton and e.pressed and e.button_index in [MOUSE_BUTTON_WHEEL_DOWN, MOUSE_BUTTON_WHEEL_UP]:
+			at_ = clampi(at_ + (1 if e.button_index == MOUSE_BUTTON_WHEEL_DOWN else -1), 0, n - 1)
 		elif e is InputEventMouseMotion:
 			for i in n:
-				if row(i).has_point(e.position): at_ = i
+				if on_page(i) and row(i).has_point(e.position): at_ = i
 		elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 			for k in 2:
 				if tab(k).has_point(e.position) and shop != (k == 1): flip_page()
 			for i in n:
-				if row(i).has_point(e.position):
+				if on_page(i) and row(i).has_point(e.position):
 					at_ = i
 					choose()
 
@@ -143,6 +161,7 @@ class Page extends Mini:
 	func flip_page() -> void:
 		shop = not shop
 		at_ = 0
+		top = 0
 		said = ""
 		Sound.play("tick")
 
@@ -198,7 +217,9 @@ class Page extends Mini:
 			middle(tab(k).position + Vector2(98, 25), ["Chores", "Rewards"][k], 24, ink if on else ink.lightened(0.35), Kit.bold)
 		var l := rows()
 		at_ = mini(at_, maxi(0, l.size() - 1))
-		for i in l.size():
+		if top + SHOWN < l.size():
+			draw_colored_polygon(PackedVector2Array([area.position + Vector2(210, 482), area.position + Vector2(230, 482), area.position + Vector2(220, 494)]), Color("a83028"))
+		for i in range(top, mini(l.size(), top + SHOWN)):
 			var r := row(i)
 			var name_: String = l[i][1] if shop else l[i].title
 			var done: bool = (l[i][0] in G.owned) if shop else int(G.cases.get(l[i].id, 0)) < 0

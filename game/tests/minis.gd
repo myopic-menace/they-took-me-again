@@ -15,17 +15,19 @@ func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--out="): out = a.get_slice("=", 1)
 	G.chapter = 7
+	for k: String in ["pie", "fedora", "ducks"]: G.cases[k] = -1
 	var top := CanvasLayer.new()
 	top.layer = 50
 	add_child(top)
 	var ui := Control.new()
 	top.add_child(ui)
 	ui.size = Vector2(1280, 800)
-	for w: String in ["mow", "pairs", "catch", "stack", "cables", "chart", "shop"]:
-		var m: Mini = Chores.Page.new() if w in ["chart", "shop"] else Chores.play(w)
+	for w: String in ["invaders", "claw", "mow", "pairs", "catch", "stack", "cables", "chart", "shop", "files"]:
+		var m: Mini = Cases.Files.new() if w == "files" else Chores.Page.new() if w in ["chart", "shop"] else Chores.play(w)
 		ui.add_child(m)
 		m.size = Vector2(1280, 800)
 		await get_tree().process_frame
+		if w == "chart" or w == "files": m.at_ = 14
 		if w == "shop": m.shop = true
 		if w == "pairs": m.up = [2]; m.gone = {5: true, 7: true}
 		if w == "mow":
@@ -33,6 +35,10 @@ func _ready() -> void:
 		if w == "stack": m.layers = [[290, 300], [300, 280], [310, 262], [310, 262], [330, 240]]; m.said = "CRISP."
 		if w == "catch":
 			for i in 90: m.step(0.05)
+		if w == "invaders":
+			for i in 60: m.step(0.05)
+			m.points = 4200
+			m.shots = [Vector2(440, 330)]
 		for k in 6: await get_tree().process_frame
 		m.queue_redraw()
 		await RenderingServer.frame_post_draw

@@ -453,6 +453,32 @@ def moon():
     t.save('moon', 0.34, 0.13)
 
 
+def mall():
+    # bossa nova from a ceiling, last serviced in 1998
+    t = Tune(64, 112)
+    ch = ['F3 A3 C4 E4', 'F3 A3 C4 E4', 'G3 B3 D4 F4', 'G3 B3 D4 F4', 'G3 A#3 D4 F4', 'C3 A#3 D4 E4', 'A3 C4 E4 G4', 'D3 F#3 A3 C4',
+          'A#3 D4 F4 A4', 'D#3 G3 C#4 F4', 'A3 C4 E4 G4', 'G#3 B3 D#4 F#4', 'G3 A#3 D4 F4', 'C3 A#3 C#4 E4', 'F3 A3 C4 E4', 'C3 A#3 D4 F#4']
+    for i, c in enumerate(ch):
+        k = i * 4
+        n = c.split()
+        root = midi(n[0]) - 12
+        for q, up, b in ((0, 0, 1.4), (1.5, 7, .5), (2, 7, 1.4), (3.5, 0, .5)):
+            t.add(bass(hz(root + up), b * t.beat), k + q, 0.36)
+        t.line(ep, '-:.5 {0}:.5 -:.5 {0}:.5 -:.5 {0}:1 {0}:.5'.format('+'.join(n[1:])), 0.075, k, 0.3)
+        t.line(pad, '+'.join(n[1:]) + ':3.9', 0.014, k, -0.2)
+    air = ('C5:1.5 A4:.5 E5:2 -:.5 D5:.5 C5:.5 A4:.5 G4:2 B4:1.5 G4:.5 D5:2 -:.5 C5:.5 B4:.5 C#5:.5 D5:2 '
+           'D5:1.5 A#4:.5 F5:2 E5:1 D5:.5 A#4:.5 G4:2 G4:.5 A4:.5 C5:1 E5:1 G5:1 F#5:1.5 D5:.5 A4:2 '
+           'F5:1.5 D5:.5 A5:2 G5:1 F5:.5 D#5:.5 C#5:2 E5:1.5 C5:.5 G5:2 F#5:1 D#5:.5 B4:.5 G#4:2 '
+           'A#4:.5 D5:.5 F5:1 A5:1 F5:1 E5:1 C#5:1 A#4:1 G4:1 A4:3 -:1 -:4')
+    t.line(reed, air, 0.085, 0, -0.25)
+    t.line(mar, '-:62 G5:.5 A5:.5 C6:.5 E6:.5', 0.2, 0, 0.35)
+    t.line(bell, 'C6:1 A5:1 F5:2', 0.05, 60, 0.4)  # attention, shoppers. There is nothing.
+    t.beat_(brush, 'x-xx-xx-', .5, 0.09, 0.2)
+    t.beat_(block, 'x--x--x---x--x--', .5, 0.06, -0.4)
+    t.beat_(kick, 'x--xx--x', .5, 0.15)
+    t.save('mall', 0.3, 0.13)
+
+
 # ------------------------------------------------------------ the sounds
 
 def sweep(a, b, s, curve=1.0):
@@ -548,7 +574,7 @@ def sounds():
         put('sounds', k, x)
 
 
-ALL = [title, town, night, basement, farm, ship, homeworld, tense, audit, moon, sounds]
+ALL = [title, town, night, basement, farm, ship, homeworld, tense, audit, moon, mall, sounds]
 if __name__ == '__main__':
     want = sys.argv[1:]
     for f in ALL:

@@ -235,6 +235,11 @@ func _hat(m: Kit.Mesher, hat: String, y: float) -> void:
 		"fishbowl":
 			m.cyl(Vector3(0, y - 0.37, 0.0), 0.2, 0.2, 0.05, Color("8c9296"), 0, 0, 16)
 			m.at(Vector3(0, y + 0.13, -0.01), Vector3(-6, 0, 3)).cyl(Vector3.ZERO, 0.225, 0.215, 0.02, Color("2b2a30"), 0, 0, 18).cyl(Vector3(0, 0.015, 0), 0.155, 0.125, 0.13, Color("2b2a30"), 15, 0, 14).cyl(Vector3(0, 0.02, 0), 0.158, 0.153, 0.035, Color("8a2f36"), 0, 0, 14).at()
+		"santa":
+			m.cyl(Vector3(0, y - 0.03, 0), 0.18, 0.18, 0.07, Color("f4f0ea"), 15, 0, 14)
+			m.bar(Vector3(0, y + 0.02, 0), Vector3(0.05, y + 0.2, -0.05), 0.15, Color("b8322a"), 15, 0, 12, 0.09)
+			m.bar(Vector3(0.05, y + 0.2, -0.05), Vector3(0.2, y + 0.16, -0.08), 0.09, Color("b8322a"), 15, 0, 10, 0.03)
+			m.ball(Vector3(0.22, y + 0.14, -0.08), Vector3(0.055, 0.055, 0.055), Color("f4f0ea"), 15)
 		"propeller":
 			for i in 8:
 				var a := i * TAU / 8
