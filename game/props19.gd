@@ -136,5 +136,4 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 			m.box(v(0, 0.5, 0), v(1.0, 1.0, 0.6), BLACK).box(v(0, 1.35, 0), v(0.9, 0.65, 0.4), Color("2a2a30")).box(v(0, 1.35, 0.21), v(0.74, 0.48, 0.02), Color("7ab0ff"), 0, 0.5).say(v(0, 1.42, 0.23), v(0, 0, 0), "NEXT UP:", 0.12, WHITE).say(v(0, 1.26, 0.23), v(0, 0, 0), "NORB", 0.17, WHITE)
 			for x: float in [-0.24, 0.24]: m.at(v(x, 0.5, 0.3), v(90, 0, 0)).cyl(v(0, 0, 0), 0.19, 0.19, 0.03, Color("3a3a40"), 0, 0, 14).at()
 		_:
-			m.size = v(1, 1, 1)
-			m.box(v(0, 0.5, 0), v(1, 1, 1), Color.MAGENTA)
+			Props20.build(kind, m, o)
