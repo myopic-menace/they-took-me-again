@@ -22,11 +22,11 @@ var lines := 0
 var aim := ""
 var shots := 0
 var walked := 0
-var on_case := "" # how much there is to each case: steps walked, doors and buses, words heard
+var on_case := "" # how much there is to each case: steps walked, doors and buses, words read
 var toll := [0.0, 0, 0]
-var pace := false # --pace says how long each step of the story takes somebody who hears every line
+var pace := false # --pace says how long each step of the story takes somebody who reads every line
 var pace_of := ""
-var spent := [0.0, 0.0, 0] # seconds of talk, metres walked, lines
+var spent := [0.0, 0.0, 0] # seconds of reading, metres walked, lines
 var was_at := Vector3.ZERO
 var was_in := ""
 
@@ -109,15 +109,12 @@ func snap(what: String) -> void:
 	shots += 1
 
 
-## Every spoken line should have its recording.
-func check_voice(who: String, words: String) -> void:
+## How much there is to read, and how long that takes.
+func count(words: String) -> void:
 	toll[2] += words.split(" ").size()
 	if pace:
-		var path := "res://voices/%s.ogg" % Sound.voice_key(who, words)
-		spent[0] += (load(path) as AudioStream).get_length() + 0.35 if ResourceLoader.exists(path) else words.length() * 0.06
+		spent[0] += words.length() * 0.06
 		spent[2] += 1
-	if who != "Goose" and words.trim_prefix("...") != "" and not FileAccess.file_exists("res://voices/%s.ogg" % Sound.voice_key(who, words)) and not ResourceLoader.exists("res://voices/%s.ogg" % Sound.voice_key(who, words)):
-		print("NO VOICE ", who, " | ", words)
 
 
 func fail(why: String) -> void:
@@ -298,12 +295,6 @@ func _fumble() -> void:
 func _weather() -> void:
 	set_process(false)
 	while g.busy > 0 or g.place == null: await get_tree().process_frame
-	for l: Dictionary in [Weather.SAID, Weather.OVER]:
-		for k: String in l:
-			for q: Array in l[k]: check_voice("Norb", q[1])
-	for q: Array in Weather.SHAPES:
-		check_voice("Norb", q[1][0][1])
-		check_voice("Norb", q[2][0][1])
 	for q: Array in Gossip.LIST: # and what everybody says about the rest of it
 		if Cases.find(q[1]).is_empty() or not (Cast.look(q[0]) as Dictionary).size() > 0: fail("gossip about " + q[1])
 		await g.talk(q[2])
@@ -378,10 +369,6 @@ func _air() -> void:
 	for k: String in ["deadair", "squeeze", "forecast"]:
 		G.cases[k] = -1
 	for s: Dictionary in OnAir.SHOWS:
-		for c: Dictionary in s.calls:
-			for a: Array in c.get("a", []):
-				for l: Array in a[1]:
-					check_voice(l[0], l[1])
 		if s.has("place"):
 			await g.go("hill", "booth")
 			g.ui.fade(0.0, 0.0)
@@ -418,8 +405,6 @@ func _life() -> void:
 		g.ui.fade(0.0, 0.0)
 		for c: Dictionary in g.life.crew.duplicate():
 			g.norb.position = p.nearest_free(c.p.position + Vector3(0.8, 0, 0.8))
-			for l: String in Life.PASSING.get(c.who, []):
-				check_voice(c.who, l)
 			for i in Life.TALKS[c.who].size() if film == "" else 0:
 				await g.life.chat(c.who)
 		for c: Dictionary in g.life.crew if film != "" else []:
@@ -512,7 +497,6 @@ func _dreams(only_one := "") -> void:
 	for d: Dictionary in Dreams.LIST:
 		if only_one not in ["", d.id]:
 			continue
-		check_voice("Norb", d.wake)
 		await g.go("basement", "room")
 		await Dreams.sleep(g.story, d.id)
 		await seen("dream " + d.id)
@@ -540,8 +524,6 @@ func _tips() -> void:
 	G.cases["knock"] = -1
 	G.flags["case_knock"] = true
 	G.owned.append("operator") # it's a good moment, but it isn't what this is about
-	for l: String in Tips.HELLOS + Tips.DONE: check_voice("Norb", l)
-	for c: Array in Tips.CULPRITS: check_voice("Norb", c[1])
 	for q: Array in Tips.LIST:
 		await g.go("basement", "room")
 		g.ui.fade(0.0, 0.0)
@@ -648,7 +630,7 @@ func _process(dt: float) -> void:
 		was_at = g.norb.position
 	if pace and id != pace_of:
 		if pace_of != "":
-			print("PACE %s: %d s of talk in %d lines, %d m walked" % [pace_of, spent[0], spent[2], spent[1]])
+			print("PACE %s: %d s of reading in %d lines, %d m walked" % [pace_of, spent[0], spent[2], spent[1]])
 		pace_of = id
 		spent = [0.0, 0.0, 0]
 	if on_case != "" and int(G.cases.get(on_case, 0)) < 0:

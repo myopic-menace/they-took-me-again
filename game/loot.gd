@@ -402,10 +402,8 @@ class Pockets extends Mini:
 			if not G.looked.has("pr_" + id):
 				said = "I haven't read that one. I can FEEL it."
 				return
-			Sound.voice("Norb", Prints.LIST[id][6])
 			filling = true
 			await Game.me.play(Prints.Page.new({"id": id}))
-			Sound.stop_voice()
 			filling = false
 			return
 		if page == 6:

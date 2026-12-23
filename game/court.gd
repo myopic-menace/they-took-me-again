@@ -464,9 +464,6 @@ class Cross extends Mini:
 	var red := 0.0
 	var won := false
 
-	func begin() -> void:
-		Sound.voice(what.who, what.says[0][1])
-
 	func auto() -> void:
 		end(1.0)
 
@@ -477,7 +474,7 @@ class Cross extends Mini:
 		if ended or t < 0.4 or won: return
 		if e.is_action_pressed("g_up") or e.is_action_pressed("g_down"):
 			row = wrapi(row + (1 if e.is_action_pressed("g_down") else -1), 0, 4)
-			Sound.voice(what.who, what.says[row][1])
+			Sound.play("tick", -6.0)
 		elif e.is_action_pressed("g_left") or e.is_action_pressed("g_right"):
 			col = wrapi(col + (1 if e.is_action_pressed("g_right") else -1), 0, what.has.size())
 			Sound.play("tick", -6.0)
@@ -486,7 +483,6 @@ class Cross extends Mini:
 				won = true
 				said = "OBJECTION!"
 				red = 1.2
-				Sound.voice("Norb", "OBJECTION!")
 				Sound.play("slam")
 				end(clampf(1.0 - wrong * 0.15, 0.3, 1.0), 1.3)
 			else:
@@ -494,7 +490,6 @@ class Cross extends Mini:
 				red = 0.5
 				var no: Array = NOPE[(wrong - 1) % NOPE.size()]
 				said = no[1]
-				Sound.voice(no[0], no[1])
 				Sound.play("bonk", -8.0)
 		else: return
 		get_viewport().set_input_as_handled()

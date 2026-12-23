@@ -206,10 +206,8 @@ class Dial extends Mini:
 		dial = randf_range(20, 80)
 
 	func auto() -> void:
-		if o.has("test"): # the robot reads every line there is
+		if o.has("test"): # the robot finds every station
 			for q: Array in OnAir.STATIONS:
-				for l: Array in q[4]:
-					Game.me._robot.check_voice(l[0], l[1])
 				G.looked["st_" + q[0]] = 1
 		end()
 
@@ -234,7 +232,6 @@ class Dial extends Mini:
 		if n != on:
 			on = n
 			left = 0.35
-			Sound.stop_voice()
 			if n >= 0:
 				line = int(G.looked.get("st_" + OnAir.STATIONS[n][0], 0)) - 1
 		var got := 1.0 - clampf(absf(dial - float(OnAir.STATIONS[on][1])) / 1.3, 0, 1) if on >= 0 else 0.0
@@ -249,14 +246,13 @@ class Dial extends Mini:
 					Sound.play("clue", -8.0)
 				G.looked["st_" + OnAir.STATIONS[on][0]] = line + 1
 				age = 0.0
-				left = (Sound.voice_length() if Sound.voice(l[line][0], l[line][1]) != "" else l[line][1].length() * 0.06) + 1.1
+				left = l[line][1].length() * 0.06 + 1.8
 
 	func _input(e: InputEvent) -> void:
 		if ended or t < 0.3:
 			return
 		if e.is_action_pressed("g_back") or e.is_action_pressed("g_use"):
 			get_viewport().set_input_as_handled()
-			Sound.stop_voice()
 			end()
 		elif e.is_action_pressed("g_next") or e.is_action_pressed("g_prev"): # jump to the next one he knows
 			var way := 1 if e.is_action_pressed("g_next") else -1
@@ -300,7 +296,7 @@ class Dial extends Mini:
 		for i in 126:
 			var x := i * 4.0
 			var hiss := sin(x * 1.7 + t * 31.0) * sin(x * 0.77 - t * 23.0) * 22.0
-			var say := sin(x * 0.05 + t * 9.0) * sin(x * 0.013 + t * 5.0) * 26.0 * (1.0 if left > 1.1 else 0.15)
+			var say := sin(x * 0.05 + t * 9.0) * sin(x * 0.013 + t * 5.0) * 26.0 * (1.0 if left > 1.8 else 0.15)
 			wave.append(r.position + Vector2(x, 44 + (say if on >= 0 else hiss)))
 		draw_polyline(wave, Color(0.54, 1.0, 0.78, 0.75), 2.0)
 		if on >= 0:

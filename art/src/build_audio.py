@@ -1063,8 +1063,6 @@ def sounds():
     s['beepbeep'] = seq((low(beep, 1900), 0), (low(beep, 1900), .22))
     t = tt(0.9)
     s['hum'] = (np.sin(2 * np.pi * 98 * t) + .6 * np.sin(2 * np.pi * 196.6 * t) + .3 * np.sin(2 * np.pi * 293 * t)) * np.hanning(len(t))
-    t = tt(0.075)
-    s['babble'] = (np.sin(2 * np.pi * 300 * t) + .5 * np.sin(2 * np.pi * 600 * t) + .3 * np.sin(2 * np.pi * 900 * t)) * np.hanning(len(t))
     t = tt(4.0)
     # rain on a hat, a road and a lot of trash cans
     drops = np.random.default_rng(77)

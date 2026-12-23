@@ -122,9 +122,6 @@ func _all(pose: String) -> void:
 
 ## A question, and what they make of each answer. With `right`, it goes on until he gets there.
 func pick(options: Array, replies: Array, right := -1) -> int:
-	if g._robot:
-		for r: Array in replies:
-			if r.size() > 1: g._robot.check_voice(r[0], r[1])
 	while true:
 		s.right = right
 		var i := await g.ask(options)

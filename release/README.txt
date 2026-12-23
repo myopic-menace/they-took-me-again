@@ -14,5 +14,5 @@ Playing with a keyboard and mouse
 The game saves by itself at every step.
 
 Made with the Godot Engine (MIT licence). Typefaces: Barlow, VT323, Kalam and Bowlby One
-(SIL Open Font Licence). Voices are made with VoxCPM and Kokoro 82M (both Apache 2.0 licence).
+(SIL Open Font Licence).
 See LICENSES.txt.

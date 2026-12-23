@@ -354,7 +354,6 @@ func _walk(c: Dictionary, dt: float, me: Vector3) -> void:
 		var l: Array = PASSING[c.who]
 		var t: String = l[randi() % l.size()]
 		g.bark(t, p)
-		Sound.voice(c.who, t)
 		if c.w.get("follows", false):
 			c.with = 18.0
 	if c.w.speed == 0.0:
@@ -789,7 +788,6 @@ func happen(id: String) -> void:
 					await g.wait(4.0)
 					if c.n and is_instance_valid(c.n):
 						g.bark("NOTHING TO SEE.", c.n)
-						Sound.voice("Agent Taupe", "NOTHING TO SEE.")
 						await g.wait(2.4)
 						c.top = 7.0
 						g.bark("It's got a very nice VOICE. That's how they GET you.")

@@ -32,7 +32,6 @@ var halo: OmniLight3D ## a little light around him in dark places, so nobody has
 var hour := 14.0
 var robot := false
 var _robot: Node
-var speech := "" # the voice being heard
 var _light_to := 14.0
 var _mood_t := 0.0
 var _idle := 0.0
@@ -319,10 +318,8 @@ func pause() -> void:
 		return
 	var midway := busy > 0 # somebody's talking, or there's a game on: he can stop, but it isn't a place to save from
 	get_tree().paused = true
-	Sound.hold(true)
 	var back := func() -> void:
 		get_tree().paused = false
-		Sound.hold(false)
 		_shut()
 	var rows: Array = [["Back to it", back], ["Settings", func() -> void: settings()]]
 	if game_on and not game_on.ended and not is_page(game_on):
@@ -330,7 +327,7 @@ func pause() -> void:
 		rows.insert(1, ["Skip this bit", func() -> void:
 			m_.robot = true # it knows how to finish by itself
 			back.call()])
-	if not midway: rows.append(["Title screen", func() -> void: G.save(); Sound.hold(false); _shut(); title()])
+	if not midway: rows.append(["Title screen", func() -> void: G.save(); _shut(); title()])
 	rows.append(["Quit", func() -> void:
 		if not midway: G.save()
 		leave()])
@@ -351,7 +348,7 @@ func settings() -> void:
 			Settings.save(), 1]
 	var back := _shut
 	var m := Mini.Menu.new({"head": "SETTINGS", "shade": 0.8, "back": back, "rows": [
-		pct.call("music", "Music"), pct.call("sound", "Sounds"), pct.call("voice", "Voices"),
+		pct.call("music", "Music"), pct.call("sound", "Sounds"),
 		[func() -> String: return "Pixels: " + ["", "fine", "chunky", "very chunky"][Settings.pixels], func(way: int) -> void: Settings.pixels = wrapi(Settings.pixels + way, 1, 4); Settings.save(), 1],
 		[func() -> String: return "Outlines: " + ("on" if Settings.outlines else "off"), func(_w: int) -> void: Settings.outlines = not Settings.outlines; Settings.save(), 1],
 		[func() -> String: return "Smoothness: " + {30: "30 a second (best for the battery)", 40: "40 a second", 45: "45 a second", 60: "60 a second", 0: "all of it"}.get(Settings.speed, "all of it"), func(way: int) -> void: Settings.speed = [0, 60, 45, 40, 30][posmod([0, 60, 45, 40, 30].find(Settings.speed) + way, 5)]; Settings.save(), 1],
@@ -467,21 +464,16 @@ func wait(s: float) -> void:
 func say(who: String, text: String, alias := "") -> void:
 	ui.say(who, text, alias)
 	ui.face.material = stage.faces if stage.ink > 0.0 else null
-	speech = Sound.voice(who, text)
 	if who == "Goose": Flock.call_out(text)
 	var p: Person = norb if who == G.hero else (place.folk.get(who) if place else null)
 	if p:
-		p.talking = 9.0
-	if speech == "" and who != "Goose":
-		Sound.babble(who, text)
+		p.talking = 0.2 + text.length() / ui.speed
 	if robot:
 		ui.finish_line()
-		_robot.check_voice(who, text)
+		_robot.count(text)
 		await _robot.seen("say")
 	else:
-		ui.speed = 46.0 if speech == "" else maxf(20.0, text.length() / maxf(0.5, Sound.voice_length() * 0.92))
 		await ui.advanced
-	Sound.stop_voice()
 	if p and is_instance_valid(p):
 		p.talking = 0.0
 
@@ -634,10 +626,8 @@ func bark(text: String, who: Node3D = null) -> void:
 		p.talking = 0.6 + text.length() * 0.05
 		if p == norb and G.hero == "Goose":
 			Sound.play("honk", -14.0, 1.25)
-		elif p == norb:
-			Sound.voice(G.hero, text)
-			if robot:
-				_robot.check_voice(G.hero, text)
+		elif p == norb and robot:
+			_robot.count(text)
 
 
 func give(id: String, quiet := false) -> void:
@@ -1347,7 +1337,6 @@ func photo() -> void:
 			await get_tree().create_timer(2.2, false).timeout
 			if is_instance_valid(them) and them.is_inside_tree() and busy == 0:
 				bark(back, them)
-				Sound.voice(them.who.get_slice(",", 0), back)
 	elif hit == "":
 		bark(["Nothing weird. Which is weird.", "A photo of normal. For comparison.", "My thumb. A classic."][randi() % 3])
 	elif hit in G.photos:

@@ -207,9 +207,7 @@ static func read(s: Story, id: String) -> void:
 	var fresh := not G.looked.has(id)
 	G.looked[id] = true
 	Sound.play("item" if fresh else "tick", -6.0)
-	Sound.voice("Norb", LIST[k][6])
 	await s.g.play(Page.new({"id": k}))
-	Sound.stop_voice()
 	if fresh:
 		G.save()
 		var n := found()

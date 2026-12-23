@@ -577,9 +577,6 @@ func _case(k: String) -> void:
 	await _case_talk(c.talk)
 	g.lock()
 	var by := (c.at as String).substr(1) if (c.at as String).begins_with("@") else "Norb"
-	if g._robot: # it never gets one wrong, so it only checks the words are there
-		for w: String in c.wrong:
-			g._robot.check_voice(by, w)
 	while true:
 		right = c.right
 		var i := await g.ask(c.q)
