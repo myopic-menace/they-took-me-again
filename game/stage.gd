@@ -132,6 +132,8 @@ func light(hour: float) -> void:
 		hour = 22.0
 	if place and place.key == "lake": # the last of the sun, all the time
 		hour = 18.7
+	if place and place.key == "fair": # the lights look better
+		hour = 19.0
 	if absf(hour - _hour) < 0.01:
 		return
 	_hour = hour

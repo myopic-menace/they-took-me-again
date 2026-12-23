@@ -42,3 +42,5 @@ Kevin on the Moon is Mrs. Hendershot's son. She isn't nosy, she waves at the Moo
 Each has a few stops, one question and a loose end. They open as chapters start (`from`) or after a step (`since`). The last one, Bingo Is Cancelled, only opens after the story, so the party is always the true ending.
 
 Added in 0.9: `loaf` (the secret of the meatloaf is ketchup and Mom's hum), `star` (Barb once ate everything, pregnant with Norb), `ranch` (Gus's farm is a ranch), `gasman` (Sheriff Dale answers the phone so Norb isn't alone), `snooze` (Mom checks on him), `shapes` (the shapes say HELP WANTED), `crow` (the crows dress the scarecrow).
+
+The Harvest Fair (`fair`, 0.10): `hatgnome` (the hats are for toddlers; he throws his own, and wins it), `contest` (Carl is a vegetarian, and the raccoons under the table get one each), `butter` (the town voted him Local Treasure), `geese` (they aren't racing, they're running away from Goose Four), `guess` (Madame Ounce does Mom's hair), `spook` (the haunted house is an alien vacation rental), `wheel` (Vern and Ruthie had a fight in 2003 about who would give up first).

@@ -412,5 +412,5 @@ class Pockets extends Mini:
 		return Loot.words(id)[2]
 
 	func hint(id: String) -> String:
-		return {"pudding": "Somewhere in town. Somebody's drawer.", "farm": "Somewhere on a farm.", "east": "Somewhere on Route 9.", "mall": "Somewhere in a mall with no shops.", "hill": "Somewhere up on a hill.", "under": "Somewhere underneath.",
+		return {"pudding": "Somewhere in town. Somebody's drawer.", "farm": "Somewhere on a farm.", "east": "Somewhere on Route 9.", "mall": "Somewhere in a mall with no shops.", "hill": "Somewhere up on a hill.", "fair": "Somewhere with bunting.", "under": "Somewhere underneath.",
 			"lake": "Somewhere damp.", "basement": "Somewhere very close to home.", "ship": "Somewhere you can't walk to.", "home": "Somewhere purple.", "moon": "Somewhere with no weather.", "bunker": "Somewhere very beige.", "con": "Somewhere I'm the costume.", "zib": "Somewhere just like home. But not.", "trade": "Somebody with tiny hands has it. He likes shiny things."}[(Loot.words(id)[3] as String).get_slice(":", 0)]

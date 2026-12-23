@@ -165,5 +165,4 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 			for i in 3: m.at(v(-0.18 + i * 0.18, 1.77 - i * 0.02, 0.035 + i * 0.006), v(0, 0, -14 + i * 14)).box(v(0, 0, 0), v(0.3, 0.14, 0.004), Color("7aa86a").darkened(i * 0.05)).at()
 			m.say(v(0, 1.57, 0.034), v(0, 0, 0), "A JOB", 0.1, BLACK)
 		_:
-			push_error("no such prop: " + kind)
-			m.box(v(0, 0.5, 0), v(1, 1, 1), Color.MAGENTA)
+			Props11.build(kind, m, o)

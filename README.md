@@ -20,6 +20,7 @@ is made by code in this repository; there are no image files.
 | `game/under.gd`, `game/places7.gd` | Underneath and its small games |
 | `game/life.gd` | Passers-by, traffic, animals, and the odd things that happen |
 | `game/loot.gd` | Everything that can be found in drawers, the hats, and the coat pages. Any prop kind in `Loot.KINDS` can be searched |
+| `game/fair.gd` | The small games at the Harvest Fair. The rides that turn are at the end of `props11.gd` |
 | `game/atlas.gd` | Norb's map: the place he's in, and everywhere |
 | `game/kitchen.gd` | The dipping game and the bus line game |
 | `game/zibs.gd`, `game/places5.gd` | the bonus chapter, played as somebody else |
