@@ -818,6 +818,27 @@ def quest():
     t.save('quest', 0.3)
 
 
+def heist():
+    # cool, careful, and wearing sandals
+    t = Tune(64, 116)
+    walk = {'Em': 'E2 G2 A2 A#2 B2 A#2 A2 G2', 'Am': 'A2 C3 D3 D#3 E3 D#3 D3 C3', 'B7': 'B2 D#3 F#3 A3 G3 F#3 D#3 B2'}
+    ch = 'Em Em Em Em Am Am Em Em B7 Am Em B7 Em Em Am Em'.split()
+    for i, c in enumerate(ch):
+        t.line(bass, ' '.join(f'{x}:.5' for x in walk[c].split()), 0.2, i * 4)
+        stab = {'Em': 'G3+B3+D4+F#4', 'Am': 'G3+C4+E4+A4', 'B7': 'A3+D#4+F#4+B4'}[c]
+        t.line(ep, f'-:1.5 {stab}:.5 -:1.5 {stab}:.5', 0.06, i * 4, -0.3)
+    air = ('-:4 B4:.5 D5:.5 E5:1 -:2 -:4 G5:.5 F#5:.5 D5:.5 B4:.5 A4:1 B4:1 '
+           'C5:.5 E5:.5 A5:1 -:1 G5:.5 E5:.5 D#5:.5 E5:.5 C5:1 -:2 B4:.5 D5:.5 E5:1 -:2 -:4 '
+           'F#5:1.5 D#5:.5 B4:2 E5:1.5 C5:.5 A4:2 G4:.5 A4:.5 A#4:.5 B4:.5 D5:1 E5:1 D#5:1 F#5:1 B5:2 '
+           'E5:.5 -:.5 E5:.5 -:.5 G5:1 F#5:1 E5:.5 D5:.5 B4:3 C5:.5 E5:.5 G5:.5 A5:.5 G5:1 E5:1 E5:1 B4:1 E4:2')
+    t.line(brass, air, 0.075, 0, 0.25)
+    t.beat_(brush, 'x-xxx-xx', .5, 0.08, 0.2)
+    t.beat_(hat, '--x---x-', .5, 0.05, -0.2)
+    t.beat_(block, '-------x------x-', .5, 0.06, 0.4)
+    t.beat_(kick, 'x---x-x-', .5, 0.12)
+    t.save('heist', 0.3)
+
+
 def noir():
     # ten past eight, and it's raining on the bass player
     t = Tune(76, 96)
@@ -980,7 +1001,7 @@ def sounds():
         put('sounds', k, x)
 
 
-ALL = [title, town, night, basement, farm, ship, homeworld, tense, audit, moon, mall, hill, lake, under, dream, school, plant, lint, noir, sim, airport, decaf, quest, carol, silent, sounds]
+ALL = [title, town, night, basement, farm, ship, homeworld, tense, audit, moon, mall, hill, lake, under, dream, school, plant, lint, noir, sim, airport, decaf, quest, heist, carol, silent, sounds]
 if __name__ == '__main__':
     want = sys.argv[1:]
     for f in ALL:

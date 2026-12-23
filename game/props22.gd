@@ -169,7 +169,7 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 			m.cyl(v(0, 0, 0), 0.34, 0.34, 0.5, Color("e8dcc0"), 0, 0, 16).cyl(v(0, 0.5, 0), 0.36, 0.36, 0.05, Color("c84a4a"), 0, 0, 16).cyl(v(0, 0.55, 0), 0.12, 0.12, 0.01, WHITE, 0, 0, 12)
 		"rs_bar": # a pizza box, lying down
 			m.size = v(w, 0.9, 0.8)
-			m.box(v(0, 0.5, 0), v(w, 1.0, 0.8), Color("c8a070"), 15).box(v(0, 1.02, 0), v(w + 0.1, 0.06, 0.95), Color("e8dcc4")).say(v(0, 0.55, 0.41), v(0, 0, 0), "HOT & FRESH", 0.42, Color("a83232"))
+			m.box(v(0, 0.5, 0), v(w, 1.0, 0.8), Color("c8a070"), 15).box(v(0, 1.02, 0), v(w + 0.1, 0.06, 0.95), Color("e8dcc4")).say(v(0, 0.55, 0.41), v(0, 0, 0), "TEA & SCONES" if o.has("plain") else "HOT & FRESH", 0.42, Color("a83232"))
 			for i in 4: m.cyl(v(-w / 2 + 0.5 + i * (w - 1.0) / 3, 1.05, -0.05), 0.12, 0.15, 0.24, [Color("d84a4a"), Color("4a7ad8"), Color("e8c040"), Color("4aa86a")][i], 0, 0, 12)
 		"rs_ice": # and it's still fizzing
 			m.size = v(0, 0, 0)
@@ -206,5 +206,4 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 			m.size = v(0.3, 1.2, 0.3)
 			m.bar(v(0, 0, 0), v(0, 1.3, 0), 0.05, Color("e8dcc0")).box(v(0, 1.35, 0.06), v(1.9, 0.75, 0.03), Color("fff08a")).say(v(0, 1.35, 0.08), v(0, 0, 0), tag, float(o.get("px", 0.26)), Color("2a2a5a"), "hand")
 		_:
-			m.size = v(1, 1, 1)
-			m.box(v(0, 0.5, 0), v(1, 1, 1), Color.MAGENTA)
+			Props23.build(kind, m, o)
