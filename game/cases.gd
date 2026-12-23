@@ -421,6 +421,24 @@ const LIST := [
 		"after": [["Ms. Quill", "And how do you feel about that?"], ["Norb", "..."], ["Norb", "Every man on the internet who's ever tipped his hat at me. All of them. They're all dressed as a PRINCESS."], ["Ms. Quill", "Yes."], ["Norb", "And NONE of them know."], ["Ms. Quill", "No."], ["Norb", "I've never been so happy in my LIFE."]],
 		"truth": "The first fedora was a lady's hat. So was the second. A princess wore it in a play, and it was so good that a hundred years of men have been copying her. I'm not embarrassed. I'm in COSTUME.", "end": "There's an empty case in the Hall of Hats. \"RESERVED. ONE HAT, EXTRA LARGE. N.P. TUES.\" Somebody around here's getting a hat in a MUSEUM."},
 
+	{"id": "tuesday", "from": 3, "gift": "loopfedora", "title": "It's Tuesday. Again.", "lead": "The paper says there's free tenders in the square on Tuesday. FREE. There's always a catch. I'm going to find it. And then I'm going to eat it.",
+		"stops": [
+			{"at": "newsbox", "place": "pudding", "hint": "It's in the Pudding Post. The box by the town square.", "talk": [["Norb", "\"FREE TENDER TUESDAY. ONE EACH. BE THERE AT NINE.\" Nine in the MORNING?"], ["Norb", "They're trying to get me up EARLY. Why would anybody want me up early?"], ["Norb", "...One each. ONE each. I'm going to bed. In my SHOES."]], "story": "lo_one"}],
+		"at": "@Ms. Quill", "place": "pudding", "hint": "Ms. Quill had a clipboard. In a BUSH. Ask her, at the library.", "talk": [["Norb", "There's no such thing as a five day fire drill. I looked it up. In YOUR library."], ["Ms. Quill", "...You used the library?"], ["Norb", "So what was it, really?"]],
+		"q": ["\"Time broke. And you're covering for it.\"", "\"You were all PRACTICING something.\"", "\"It was Brad.\""], "right": 1,
+		"wrong": ["If time had broken, Norbert, I'd have caught up on my reading.", "", "Brad was hit with a ladder five times. If it were his idea, he'd have worn a helmet."],
+		"after": [["Ms. Quill", "Practicing? What on earth for?"], ["Norb", "I don't KNOW. That's why it's a mystery. Who needs to practice saying HELLO?"], ["Ms. Quill", "Some of us are very bad at it."], ["Norb", "...Yeah."], ["Norb", "Did it help?"], ["Ms. Quill", "I think it did, Norbert. I think it helped quite a lot."]],
+		"truth": "Time's fine. It was them. The whole town did the same morning, five days running, off a clipboard. Nobody'll say what it was FOR. I had five perfect chances to be a better person. I used one. That's twenty percent.", "end": "There was a page in the gutter, by one of the crosses. \"FIFTH GO. MUCH BETTER. SHERIFF: STOP SAYING IT EARLY. N.P. MUSTN'T GUESS.\""},
+
+	{"id": "ohio", "from": 6, "gift": "cornfedora", "title": "The Happiest State", "lead": "Regular Steve's got a leaflet. It's for a theme park, and the theme's OHIO. It isn't in Ohio. It isn't in anywhere. Who'd build another one? What was wrong with THIS one?",
+		"stops": [
+			{"at": "@Regular Steve", "place": "pudding", "hint": "Steve's got a leaflet. He keeps showing it to the mailbox.", "talk": [["Regular Steve", "HELLO NORBERT. I HAVE TWO TICKETS. TO A PLACE OF FUN."], ["Norb", "\"OHIOLAND.\" Steve. We're IN Ohio."], ["Regular Steve", "YES. IT IS LIKE HERE. BUT CORRECT."], ["Norb", "There's a picture of a LAWN on this. There's a height limit."], ["Regular Steve", "I HAVE BEEN NINE TIMES. I CRY AT THE TRAFFIC."], ["Norb", "...How do we get there?"], ["Regular Steve", "STAND CLOSER TO ME. IT IS A FAMILY TICKET."]], "story": "oh_gate"}],
+		"at": "@Regular Steve", "place": "pudding", "hint": "Tell Steve who's behind it.", "talk": [["Regular Steve", "DID YOU ENJOY THE STATE."], ["Norb", "I know who BUILT it, Steve. And I know why."]],
+		"q": ["\"It's practice. For the INVASION.\"", "\"Somebody missed her friend.\"", "\"It's the gift shop. It's ALWAYS the gift shop.\""], "right": 1,
+		"wrong": ["NOBODY WOULD INVADE OHIO. THERE IS A LINE.", "", "THE GIFT SHOP LOSES MONEY. THEY GIVE THE KEYS AWAY."],
+		"after": [["Regular Steve", "..."], ["Regular Steve", "THAT IS WHY I GO ALSO."], ["Norb", "You miss somebody, Steve?"], ["Regular Steve", "NO. WHEN I AM THERE I MISS HERE. THEN I COME HOME. AND IT IS STILL HERE."], ["Norb", "..."], ["Norb", "That's the best review of Ohio I've ever HEARD."]],
+		"truth": "There's a whole Ohio up there, and every bit of it's wrong, except one kitchen. She built the rest so she'd have somewhere to put it. I came fourth at being me. I'm told that's very good.", "end": "The gift shop's sold out of party hats. One order. \"ONE HUNDRED AND ONE. N.P. DELIVER TO THE REAL ONE.\""},
+
 	{"id": "decaf", "from": 2, "title": "The Decaf Incident", "gift": "beanfedora", "lead": "Nobody in town finished a sentence today. They just sort of... stopped. And LEANED. I've seen films about this. I've seen ALL the films about this.",
 		"stops": [
 			{"at": "@Ms. Quill", "place": "pudding", "hint": "Ms. Quill's asleep standing up, at the library. That's not like her. She's usually awake AT you.", "talk": [["Norb", "Ms. Quill. You've been stamping the same book for ten minutes."], ["Ms. Quill", "...Mm? It's due back... it's due... back..."], ["Norb", "Did you sleep last night?"], ["Ms. Quill", "Nobody did. We were all at the... it's a book club. It's a very LOUD book club."], ["Norb", "What about coffee?"], ["Ms. Quill", "I've had nine. It's not doing anything. It's like drinking a... a warm..."], [null, "thud"], ["Norb", "She's asleep on the stamp. It says \"OVERDUE\" on her FOREHEAD."], ["Norb", "I'm going home. I'm going to bed. And if this is what I THINK it is, I'm setting an ALARM."]], "story": "dc_wake"}],
@@ -787,6 +805,21 @@ static func next(id: String) -> Dictionary:
 	return c.stops[n] if n < c.stops.size() else c
 
 
+## How many of a case's clues he's got, and how many there are. Nothing for the ones that aren't kept that way.
+static func clues(id: String) -> Vector2i:
+	var c := find(id)
+	var all: int = c.get("stops", []).size()
+	if id == "last" or c.has("chore") or c.has("tip"): return Vector2i.ZERO
+	var n := int(G.cases.get(id, 0))
+	return Vector2i(all if n < 0 else mini(n, all), all)
+
+
+## The same, in words.
+static func tally(id: String) -> String:
+	var n := clues(id)
+	return "" if n.y == 0 else "%d of %d clue%s" % [n.x, n.y, "" if n.y == 1 else "s"]
+
+
 ## Cases turn up as the story goes along.
 static func is_open(id: String) -> bool:
 	var c := find(id)
@@ -804,11 +837,19 @@ static func closed() -> int:
 	return n
 
 
+## The first step of the mission a case turns into, for the ones that can be played over.
+static func mission(id: String) -> String:
+	for s: Dictionary in find(id).get("stops", []):
+		if s.has("story") and Story.ASIDES.has((s.story as String).get_slice("_", 0)): return s.story
+	return ""
+
+
 ## The page that lists them all.
 class Files extends Mini:
 	const SHOWN := 11
 	var at_ := 0
 	var top := 0 # the first one on the page
+	var again := "" # a mission he wants to do over
 
 	func begin() -> void:
 		var rows := ids()
@@ -868,6 +909,10 @@ class Files extends Mini:
 	func choose() -> void:
 		var id: String = ids()[at_]
 		if Cases.next(id).is_empty():
+			again = Cases.mission(id)
+			if again != "":
+				Sound.play("clue")
+				end()
 			return
 		G.follow = "" if G.follow == id else id
 		Sound.play("item" if G.follow != "" else "tick")
@@ -885,8 +930,12 @@ class Files extends Mini:
 			if i == at_:
 				draw_rect(r.grow(2), UI.GREEN, false, 3)
 			text(r.position + Vector2(12, 24), c.get("title", "Who Runs Pudding Falls?"), 23, Color("2a2018"), Kit.bold)
+			var got := Cases.clues(id)
+			if got.y > 0 and not shut:
+				var words := "%d of %d" % [got.x, got.y]
+				text(r.position + Vector2(r.size.x - 34 - Kit.bold.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, 19).x, 23), words, 19, Color("6a3a20"), Kit.bold)
 			if G.follow == id:
-				draw_circle(r.position + Vector2(r.size.x - 20, 16), 8, Color("d8322a"))
+				draw_circle(r.position + Vector2(r.size.x - 17, 16), 8, Color("d8322a"))
 		var shut_ := l.filter(func(k: String) -> bool: return Cases.next(k).is_empty()).size()
 		text(area.position + Vector2(32, 490), "%d open, %d closed.%s" % [l.size() - shut_, shut_, " More will turn up." if l.size() < LIST.size() else ""], 20, UI.DIM)
 		if top > 0:
@@ -907,11 +956,19 @@ class Files extends Mini:
 			if c.has("end"):
 				text(x + Vector2(0, 268), "LOOSE END", 19, Color("a83028"), Kit.bold)
 				draw_multiline_string(Kit.hand, x + Vector2(0, 294), c.end, HORIZONTAL_ALIGNMENT_LEFT, 410, 21, 3, Color("a83028"))
+			if Cases.mission(id) != "":
+				draw_rect(Rect2(page.position + Vector2(12, 374), Vector2(426, 32)), Color("3a6a3a"))
+				text(page.position + Vector2(24, 397), "%s: play this one again" % Controls.key("use"), 21, Color("f4efdc"), Kit.bold)
 			draw_set_transform(page.position + Vector2(330, 60), -0.25)
 			draw_rect(Rect2(-66, -24, 150, 40), Color("a83028"), false, 4)
 			text(Vector2(-58, 6), "CLOSED", 30, Color("a83028"), Kit.title)
 			draw_set_transform(Vector2.ZERO)
 		else:
+			var got := Cases.clues(id)
+			if got.y > 0:
+				text(x + Vector2(0, 192), Cases.tally(id).to_upper() + (": TIME TO NAME NAMES" if got.x == got.y else ""), 19, Color("a83028"), Kit.bold)
+				for i in got.y:
+					draw_circle(x + Vector2(398 - (got.y - 1 - i) * 24, 186), 8, Color("a83028") if i < got.x else Color("a83028", 0.2))
 			text(x + Vector2(0, 230), "NEXT", 19, Color("3a6a3a"), Kit.bold)
 			draw_multiline_string(Kit.hand, x + Vector2(0, 256), n.hint, HORIZONTAL_ALIGNMENT_LEFT, 410, 22, 4, ink)
 			text(page.position + Vector2(20, 396), "Following this one." if G.follow == id else "", 20, Color("a83028"), Kit.bold)

@@ -2,8 +2,8 @@ class_name Game
 extends Control
 ## Runs the game: moves Norb, finds what he can use, keeps the guards honest, and gives the story its verbs.
 
-const VERSION := "0.26.0"
-const ZOOM := {"museum": 12.5, "quest": 13.0, "airport": 13.0, "sim": 12.5, "noir": 10.5, "lint": 12.0, "plant": 12.5, "basement": 10.0, "noelbase": 10.0, "pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "fair": 14.0, "lanes89": 13.0, "dream": 11.5, "school": 12.5, "noel": 12.5, "noelroof": 13.0, "under": 12.0, "ship": 12.0, "audit": 14.0}
+const VERSION := "0.28.0"
+const ZOOM := {"ohioland": 12.5, "museum": 12.5, "quest": 13.0, "airport": 13.0, "sim": 12.5, "noir": 10.5, "lint": 12.0, "plant": 12.5, "basement": 10.0, "noelbase": 10.0, "pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "fair": 14.0, "lanes89": 13.0, "dream": 11.5, "school": 12.5, "noel": 12.5, "noelroof": 13.0, "under": 12.0, "ship": 12.0, "audit": 14.0}
 static var me: Game
 
 var stage: Stage
@@ -20,6 +20,7 @@ var near := "" # the thing in reach
 var route := PackedVector3Array()
 var route_use := ""
 var guards: Array[Dictionary] = []
+var _hurried := 0
 var alarm := 0.0
 var locker := "" # the locker he is in
 var speaking := 0.0 # how long he has been lecturing
@@ -189,7 +190,10 @@ class TitlePage extends Mini.Menu:
 func _new() -> void:
 	if not G.saved().is_empty() and not robot:
 		var shut := _shut
-		var m := Mini.Menu.new({"head": "START OVER?", "sub": "Your saved game will be replaced.", "back": shut, "rows": [["Keep my game", shut], ["Start over", func() -> void: _shut(); _begin_new()]]})
+		var rows: Array = [["Keep my game", shut], ["Start over", func() -> void: _shut(); G.put_by(); _begin_new()]]
+		if not G.old().is_empty():
+			rows.append(["Swap to my old game", func() -> void: _shut(); G.swap_old(); _continue()])
+		var m := Mini.Menu.new({"head": "START OVER?", "sub": "Your saved game is put to one side. You can swap back to it from here.", "back": shut, "rows": rows})
 		ui.over.add_child(m)
 	else:
 		_begin_new()
@@ -483,9 +487,57 @@ func papers(which: String) -> void:
 	while true:
 		var m: Mini = Mini.Board.new() if which == "board" else Cases.Files.new()
 		await play(m)
+		if m is Cases.Files and m.again != "":
+			await story.again(m.again)
+			return
 		if not m.flip:
 			return
 		which = "files" if which == "board" else "board"
+
+
+## Skipping the walk is for when he's only walking: not on a mission, and not with somebody after him.
+func can_hurry() -> bool:
+	return G.hero == "Norb" and G.special == "" and Dreams.on == "" and guards.is_empty() and not story.now.has("no_cases") and place.key in Atlas.NOTES
+
+
+## The map, and wherever he points at on it.
+func _map() -> void:
+	var m := Atlas.new()
+	await play(m)
+	if not m.off or not can_hurry(): return
+	var to := story.goal_id()
+	var other := story.case_id()
+	if other != "" and other != to and story.target(other) != null:
+		if story.target(to) == null: to = other
+		else:
+			lock()
+			await say("Norb", "Right. Shortcut. Which way?")
+			var i := await ask([story.now.get("goal", "Where I'm meant to be"), Cases.find(G.follow).get("title", "The case"), "Stay here"])
+			hush()
+			loose()
+			if i == 2: return
+			if i == 1: to = other
+	await hurry(to)
+
+
+## Straight there, without the walk.
+func hurry(to: String) -> void:
+	if story.target(to) == null: return
+	var way := place.path(norb.position, place.things[to].at if place.things.has(to) else place.spots[to])
+	if way.size() < 12:
+		bark("It's right THERE. I'm not folding a map for that.")
+		return
+	lock()
+	await ui.fade(1.0, 0.3 if not robot else 0.01)
+	route = PackedVector3Array()
+	norb.position = way[way.size() - 4]
+	norb.turn(atan2(way[-1].x - norb.position.x, way[-1].z - norb.position.z), true)
+	place.enter(norb.position)
+	stage.focus = norb.position + Vector3(0, 0.8, 0)
+	ui.fade(0.0, 0.35)
+	loose()
+	_hurried += 1
+	if _hurried % 4 == 1: bark(["I took a shortcut. Through SEVERAL yards.", "I don't remember walking here. That's how they GET you.", "Four minutes. A personal best. Nobody SAW.", "I ran. Don't tell Mother. She'll want me to do it AGAIN."].pick_random())
 
 
 func bark(text: String, who: Node3D = null) -> void:
@@ -900,7 +952,7 @@ func _process(dt: float) -> void:
 	ui.target = m
 	var c := story.case_id()
 	ui.target_case = story.target(c) if c != "" and c != story.goal_id() else null
-	ui.case_line(Cases.find(G.follow).get("title", "Who Runs Pudding Falls?") if story.case_id() != "" else "", Cases.next(G.follow).get("hint", ""))
+	ui.case_line(Cases.find(G.follow).get("title", "Who Runs Pudding Falls?") + ("   " + Cases.tally(G.follow) if Cases.clues(G.follow).y > 0 else "") if story.case_id() != "" else "", Cases.next(G.follow).get("hint", ""))
 	var hh := int(hour) % 24
 	ui.clock.text = "%d:%02d %s" % [(hh + 11) % 12 + 1, int(fmod(hour, 1.0) * 60), "AM" if hh < 12 else "PM"] if place.sky and place.key not in ["home", "hill", "lake", "fair"] or place.key == "basement" else {"home": "HALF PAST GOO", "moon": "STILL THURSDAY", "mall": "ALWAYS NOON", "hill": "LATE", "lake": "BUG O'CLOCK", "fair": "TENDER O'CLOCK", "office": "OFFICE HOURS", "plant": "TOUR TIME", "airport": "NOW BOARDING", "sim": "12:00 12:00", "noir": "8:14, STILL", "lint": "LAUNDRY DAY", "dream": "ZZZ O'CLOCK", "school": "PAST THE BELL", "under": "3:33 AM", "zib": "HALF PAST GOO", "con": "HUMAN O'CLOCK"}.get(place.key, "??:??")
 	if busy == 0 and ui.over.get_child_count() == 0:
@@ -1101,7 +1153,7 @@ func _unhandled_input(e: InputEvent) -> void:
 	elif G.hero != "Norb" and (e.is_action_pressed("g_board") or e.is_action_pressed("g_photo") or e.is_action_pressed("g_bag") or e.is_action_pressed("g_map")):
 		bark(Story.other().FILES)
 	elif e.is_action_pressed("g_map") and place.key in Atlas.NOTES:
-		play(Atlas.new())
+		_map()
 	elif e.is_action_pressed("g_bag"):
 		play(Loot.Pockets.new())
 	elif e.is_action_pressed("g_board"):

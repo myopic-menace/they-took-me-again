@@ -839,6 +839,46 @@ def heist():
     t.save('heist', 0.3)
 
 
+def tuesday():
+    # a very nice morning. The last bar is the first bar
+    t = Tune(64, 132)
+    ch = 'G Em C D G Em C D C G Am D C D G G'.split()
+    lo = {'G': 'G2:1 D3:1 B2:1 D3:1', 'Em': 'E2:1 B2:1 G2:1 B2:1', 'C': 'C3:1 G2:1 E3:1 G2:1', 'D': 'D3:1 A2:1 F#3:1 A2:1', 'Am': 'A2:1 E3:1 C3:1 E3:1'}
+    hi = {'G': 'B3+D4+G4', 'Em': 'B3+E4+G4', 'C': 'C4+E4+G4', 'D': 'A3+D4+F#4', 'Am': 'C4+E4+A4'}
+    for i, c in enumerate(ch):
+        t.line(bass, lo[c], 0.17, i * 4)
+        t.line(ep, f'-:1 {hi[c]}:.5 -:1.5 {hi[c]}:.5 -:.5', 0.07, i * 4, -0.3)
+    air = ('D5:.5 G5:.5 B5:1 A5:.5 G5:.5 D5:1 E5:.5 G5:.5 B5:1 A5:2 G5:.5 E5:.5 C5:1 E5:.5 G5:.5 C6:1 B5:1 A5:1 F#5:2 '
+           'D5:.5 G5:.5 B5:1 A5:.5 G5:.5 D5:1 E5:.5 G5:.5 B5:1 A5:2 G5:.5 E5:.5 C5:1 E5:.5 G5:.5 C6:1 B5:1 A5:1 D6:2 '
+           'C6:1 G5:1 E5:1 G5:1 B5:1.5 G5:.5 D5:2 C5:.5 E5:.5 A5:1 G5:.5 E5:.5 C5:1 D5:1 F#5:1 A5:2 '
+           'C6:.5 B5:.5 A5:.5 G5:.5 E5:2 D5:.5 E5:.5 F#5:.5 A5:.5 C6:2 B5:1 G5:1 D5:1 B4:1 G4:3 -:1')
+    t.line(brass, air, 0.07, 0, 0.2)
+    t.beat_(brush, 'x-xxx-xx', .5, 0.08, 0.2)
+    t.beat_(block, 'x---x---', .5, 0.05, -0.4)
+    t.beat_(kick, 'x---x---', .5, 0.12)
+    t.save('tuesday', 0.3)
+
+
+def ohio():
+    # a parade. It's nearly the right song
+    t = Tune(64, 120)
+    ch = 'C C F C C Am D G C C F C F C G C'.split()
+    lo = {'C': 'C3:1 G2:1 C3:1 G2:1', 'F': 'F2:1 C3:1 F2:1 C3:1', 'G': 'G2:1 D3:1 G2:1 B2:1', 'Am': 'A2:1 E3:1 A2:1 E3:1', 'D': 'D3:1 A2:1 D3:1 F#3:1'}
+    hi = {'C': 'E4+G4+C5', 'F': 'F4+A4+C5', 'G': 'D4+G4+B4', 'Am': 'E4+A4+C5', 'D': 'F#4+A4+D5'}
+    for i, c in enumerate(ch):
+        t.line(tuba, lo[c], 0.12, i * 4)
+        t.line(reed, f'-:1 {hi[c]}:.5 -:1.5 {hi[c]}:.5 -:.5', 0.035, i * 4, -0.3)
+    air = ('G5:1.5 E5:.5 C5:1 E5:1 G5:1 C6:2 G5:1 A5:1.5 F5:.5 A5:1 C6:1 G5:3 -:1 '
+           'E5:1.5 F5:.5 G5:1 G5:1 A5:1 E5:2 C5:1 D5:1 F#5:1 A5:1 F#5:1 G5:2 B5:.5 A5:.5 G5:1 '
+           'G5:1.5 E5:.5 C5:1 E5:1 G5:1 C6:2 D#6:1 C6:1.5 A5:.5 F5:1 A5:1 G5:3 -:1 '
+           'A5:1 A5:.5 G5:.5 F5:1 A5:1 G5:1 E5:1 C5:2 D5:1 E5:.5 F5:.5 B4:1 D5:1 C5:3 -:1')
+    t.line(brass, air, 0.08, 0, 0.2)
+    t.line(ep, air, 0.03, 0, -0.2)
+    t.beat_(brush, 'x-xxx-xx', .5, 0.12, 0.1)
+    t.beat_(kick, 'x---x---', .5, 0.18)
+    t.save('ohio', 0.3)
+
+
 def noir():
     # ten past eight, and it's raining on the bass player
     t = Tune(76, 96)
@@ -1001,7 +1041,7 @@ def sounds():
         put('sounds', k, x)
 
 
-ALL = [title, town, night, basement, farm, ship, homeworld, tense, audit, moon, mall, hill, lake, under, dream, school, plant, lint, noir, sim, airport, decaf, quest, heist, carol, silent, sounds]
+ALL = [title, town, night, basement, farm, ship, homeworld, tense, audit, moon, mall, hill, lake, under, dream, school, plant, lint, noir, sim, airport, decaf, quest, heist, tuesday, ohio, carol, silent, sounds]
 if __name__ == '__main__':
     want = sys.argv[1:]
     for f in ALL:

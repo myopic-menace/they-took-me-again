@@ -14,6 +14,7 @@ var life := false
 var life_on := false
 var where: PackedStringArray = [] # --life=farm,mall does only those
 var only: PackedStringArray = [] # --case=pie,santa plays just these, after the story
+var over := false # playing the missions over, one after the other
 var half := 0 # --half=1 to 4 plays every fourth case, and takes the others as solved, so that four can share the work
 var film := "" # folder for pictures
 var lines := 0
@@ -43,6 +44,9 @@ func _ready() -> void:
 			cases = true
 		if a == "--tips": # the red phone
 			_tips.call_deferred()
+		if a == "--again": # every mission, from its page in The Files, a second time
+			over = true
+			_again.call_deferred()
 		if a == "--web": # the whole internet
 			_web.call_deferred()
 		if a == "--dreams": # every dream
@@ -92,6 +96,32 @@ func check_voice(who: String, words: String) -> void:
 func fail(why: String) -> void:
 	print("ROBOT FAILED at ", g.story.now.get("id", "?"), ": ", why)
 	Game.leave(1)
+
+
+## Every mission he's finished, played over.
+func _again() -> void:
+	while g.story.now.get("id", "") != "after" or g.busy > 0: await get_tree().process_frame
+	var n := 0
+	for c: Dictionary in Cases.LIST:
+		var to := Cases.mission(c.id)
+		if to == "": continue
+		G.cases[c.id] = -1
+		for q: Dictionary in g.story.steps:
+			if q.id.begins_with(to.get_slice("_", 0) + "_"):
+				for k: String in q.get("need", []): G.flags[k] = true
+		var home := G.place
+		await g.story.again(to)
+		while G.flags.has("resume") or g.busy > 0 or g.story.now.id != "after": await get_tree().process_frame
+		if G.place != home:
+			fail("came back to %s, not %s, from %s" % [G.place, home, c.id])
+			return
+		n += 1
+		print("AGAIN ", c.id)
+	if n != Story.ASIDES.size():
+		fail("only %d missions" % n)
+		return
+	print("ROBOT DONE")
+	Game.leave()
 
 
 ## All of The Basement Hour, one after the other, and every station on the dial.
@@ -353,7 +383,7 @@ func _process(dt: float) -> void:
 		stuck = 0.0
 		lines = 0
 		walked = 0
-		if id == until or (id == "after" and not cases):
+		if id == until or (id == "after" and not cases and not over):
 			print("ROBOT DONE")
 			Game.leave()
 			return
@@ -427,6 +457,9 @@ func _process(dt: float) -> void:
 			if not g.story.usable(to):
 				fail("not usable: " + to)
 			g.use(to)
+	elif g.route.is_empty() and "--hurry" in OS.get_cmdline_user_args() and g.can_hurry() and q.at.distance_to(g.norb.position) > 14.0:
+		print("HURRY ", to)
+		g.hurry(to)
 	elif g.route.is_empty():
 		g.route = g.place.path(g.norb.position, q.at)
 		if g.route.is_empty():
