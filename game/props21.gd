@@ -173,5 +173,4 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 			m.box(v(0, 1.2, 0.55), v(0.6, 0.4, 0.04), WHITE).say(v(0, 1.28, 0.58), v(0, 0, 0), "REAL", 0.2, Color("a83232")).say(v(0, 1.1, 0.58), v(0, 0, 0), "1999", 0.16, BLACK)
 			for i in 9: m.bar(v(-0.5 - i * 0.12, 0.5 - i * 0.045 + sin(i) * 0.05, 0.1 - i * 0.12), v(-0.62 - i * 0.12, 0.455 - i * 0.045 + sin(i + 1) * 0.05, -0.02 - i * 0.12), 0.05, Color("3a8a4a"), 0, 0, 6)
 		_:
-			m.size = v(1, 1, 1)
-			m.box(v(0, 0.5, 0), v(1, 1, 1), Color.MAGENTA)
+			Props22.build(kind, m, o)

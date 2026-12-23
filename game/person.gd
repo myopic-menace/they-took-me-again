@@ -455,6 +455,10 @@ func _hat(m: Kit.Mesher, hat: String, y: float) -> void:
 		"toque": # there's room in there for somebody else
 			m.cyl(Vector3(0, y - 0.03, 0), 0.165, 0.165, 0.12, Color("f8f4ea"), 0, 0, 16).cyl(Vector3(0, y + 0.08, 0), 0.165, 0.2, 0.34, Color("f8f4ea"), 15, 0, 14)
 			for i in 7: m.ball(Vector3(cos(i * TAU / 7) * 0.13, y + 0.42, sin(i * TAU / 7) * 0.13), Vector3(0.11, 0.09, 0.11), Color("f8f4ea"), 15)
+		"rollfedora":
+			_brim(m, y, Color("5a2a8a"), Color("e8c050"), 15)
+			m.at(Vector3(0, y + 0.03, 0.17), Vector3(0, 0, 45)).box(Vector3.ZERO, Vector3(0.09, 0.09, 0.03), Color("e8c050"), 0, 0.3).at().say(Vector3(0, y + 0.03, 0.19), Vector3.ZERO, "20", 0.07, Color("2a1440"))
+			for i in 5: m.ball(Vector3(cos(i * 1.3 + 0.9) * 0.27, y + 0.02, sin(i * 1.3 + 0.9) * 0.27), Vector3(0.018, 0.018, 0.018), Color("ffe08a"), 0, 0.8, 4, 5)
 		"beanfedora":
 			_brim(m, y, Color("5a3218"), Color("e8dcc4"))
 			for i in 8: m.ball(Vector3(cos(i * TAU / 8) * 0.156, y + 0.04, sin(i * TAU / 8) * 0.156), Vector3(0.022, 0.016, 0.018), Color("2a1408"))

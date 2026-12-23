@@ -147,6 +147,16 @@ const LOOKS := {
 	"First Guy": {"skin": "e8c0a0", "hair": "c88a3a", "hair_style": "spike", "top": "e8d03a", "legs": "3a3a44", "tall": 0.96},
 	"Source Guy": {"skin": "d0a888", "hair": "3a3a3a", "hair_style": "ring", "top": "f0f0f0", "tie": "2a4a7a", "legs": "3a3a44", "glasses": "2a2a2a", "tall": 1.04},
 	"The Lurker": {"skin": "c8a890", "hair": "4a4a5a", "hair_style": "long", "coat": "4a5a6a", "top": "6a7a8a", "legs": "3a3a48", "glasses": "8ab0c8", "tall": 0.94},
+	"The Stranger": {"skin": "ecc4aa", "hair": "c89a4a", "hair_style": "long", "jowl": 0.0, "belly": 0.0, "top": "3a4a5a", "coat": "1e1c26", "legs": "2a2630", "shoes": "4a3020", "hat": "fedora", "tall": 1.16},
+	"Skullcrusher": {"skin": "e8c0aa", "hair": "d8d8dc", "hair_style": "bun", "dress": "7a5432", "pat": 15, "belly": 0.3, "glasses": "c8a040", "hat": "viking", "straps": "3a2418", "tall": 0.84},
+	"Brad, level one": {"skin": "e8b898", "hair": "e0c070", "hair_style": "spike", "top": "f0f0f4", "tie": "a83a32", "legs": "3a4454", "shoes": "2a2420", "glasses": "2a2a2a", "tall": 1.03},
+	"Not The Sheriff": {"skin": "d8a07c", "hair": "7a6a5a", "beard": "tache", "top": "22222c", "coat": "1a1a24", "legs": "22222c", "belly": 1.0, "badge": true, "hat": "sheriff", "tall": 1.04},
+	"The Barmaid (Norb)": {"skin": "ecc4aa", "hair": "6a4a2c", "beard": "neck", "jowl": 1.0, "belly": 1.0, "glasses": "20202a", "hair_style": "long", "dress": "a84a5a", "apron": "f0ece0", "tall": 0.98},
+	"The Guard (Norb)": {"skin": "ecc4aa", "hair": "6a4a2c", "beard": "neck", "jowl": 1.0, "belly": 1.0, "glasses": "20202a", "hair_style": "pony", "top": "8a9298", "legs": "4a4a54", "pat": 14, "hat": "colander", "tall": 0.98},
+	"The Old Man (Norb)": {"skin": "ecc4aa", "hair": "e8e8ec", "hair_style": "long", "beard": "full", "jowl": 1.0, "belly": 1.0, "glasses": "20202a", "dress": "6a6a8a", "hat": "wizard", "tall": 0.94},
+	"The Twin (Norb)": {"skin": "ecc4aa", "hair": "e8e8ec", "hair_style": "long", "beard": "full", "jowl": 1.0, "belly": 1.0, "glasses": "20202a", "dress": "6a8a6a", "hat": "wizard", "tall": 0.94},
+	"The Triplet (Norb)": {"skin": "ecc4aa", "hair": "e8e8ec", "hair_style": "long", "beard": "full", "jowl": 1.0, "belly": 1.0, "glasses": "20202a", "dress": "8a6a5a", "hat": "wizard", "tall": 0.94},
+	"The Troll (Norb)": {"skin": "7aa060", "hair": "3a4a2a", "hair_style": "spike", "beard": "neck", "jowl": 1.0, "belly": 1.0, "glasses": "20202a", "top": "6a5434", "pat": 18, "legs": "5a4a34", "tall": 1.35},
 	"Cow 47": {"cow": true},
 }
 

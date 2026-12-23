@@ -42,7 +42,7 @@ func _process(dt: float) -> void:
 	if n == null or n.over: return
 	if n.gone - last > 30.0:
 		last = n.gone
-		print("  %4d s  awake %.2f  worst %.2f  leant on %d s  cups %d  sleepers %d  leaning %d  woken %d  fps %d" % [n.gone, n.awake, worst, leant, n.cups, n.list.size(), n.leaning(), n.woken, Engine.get_frames_per_second()])
+		print("  %4d s  awake %.2f  worst %.2f  leant on %d s  cups %d  sleepers %d  leaning %d  friends %d  woken %d  fps %d" % [n.gone, n.awake, worst, leant, n.cups, n.list.size(), n.leaning(), n.friends_up.size(), n.woken, Engine.get_frames_per_second()])
 		if shots != "":
 			get_viewport().get_texture().get_image().save_png("%s-%02d.png" % [shots, shot])
 			shot += 1
@@ -54,7 +54,9 @@ func _process(dt: float) -> void:
 		n.shove("")
 	Input.action_release("g_lecture")
 	if n.cups > 0 and n.cool <= -0.25 and not n.aim().is_empty(): Input.action_press("g_lecture")
-	if g.route.is_empty():
+	if n.cups > 3 and n.look_at_this() != "" and (g.route.is_empty() or randf() < 0.02):
+		g.route = g.place.path(g.norb.position, g.place.things[n.look_at_this()].at)
+	elif g.route.is_empty():
 		var best := ""
 		var far := INF
 		for i in 13:
