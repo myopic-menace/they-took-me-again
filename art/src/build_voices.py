@@ -71,6 +71,17 @@ CAST.update({
     'Hank': ({'am_adam': 0.7, 'am_fenrir': 0.3}, 0.95, up(0.93)),
     'Santa': ({'am_santa': 1.0}, 0.86, up(0.92)),
     'Gary': ({'am_michael': 0.4, 'am_liam': 0.6}, 0.92, up(0.96)),
+    'Skullcrusher': ({'bf_isabella': 0.5, 'af_nova': 0.5}, 0.95, up(0.93) + ',tremolo=f=6:d=0.14'),
+    'Brad, level one': ({'am_fenrir': 0.7, 'am_puck': 0.3}, 1.14, up(1.02)),
+    'Not The Sheriff': ({'am_onyx': 0.6, 'am_santa': 0.4}, 0.92, 'anull'),
+    'The Chair': ({'am_liam': 0.7, 'am_michael': 0.3}, 1.0, 'anull'),
+    'The Barmaid (Norb)': ({'am_puck': 0.55, 'am_echo': 0.45}, 1.06, up(1.34) + ',' + NOSE),
+    'The Guard (Norb)': ({'am_puck': 0.55, 'am_echo': 0.45}, 1.0, up(0.86) + ',' + NOSE),
+    'The Old Man (Norb)': ({'am_puck': 0.55, 'am_echo': 0.45}, 0.84, up(0.97) + ',' + NOSE + ',tremolo=f=7:d=0.45'),
+    'The Twin (Norb)': ({'am_puck': 0.55, 'am_echo': 0.45}, 0.88, up(1.1) + ',' + NOSE + ',tremolo=f=8:d=0.45'),
+    'The Triplet (Norb)': ({'am_puck': 0.55, 'am_echo': 0.45}, 1.2, up(1.22) + ',' + NOSE + ',tremolo=f=9:d=0.4'),
+    'The Troll (Norb)': ({'am_puck': 0.55, 'am_echo': 0.45}, 0.92, up(0.76) + ',' + NOSE),
+    'The Dragon (Norb)': ({'am_puck': 0.55, 'am_echo': 0.45}, 0.9, up(0.7) + ',' + NOSE + ',aecho=0.8:0.7:70|130:0.5|0.35'),
     'Lorraine': ({'af_bella': 0.5, 'af_nova': 0.5}, 1.02, up(1.06)),
     'Duane': ({'am_onyx': 0.5, 'am_michael': 0.5}, 0.94, up(0.93)),
     'Captain Marcel': ({'am_michael': 0.4, 'bm_george': 0.6}, 0.88, up(0.93) + ',highpass=f=320,lowpass=f=3400,acompressor=ratio=4,volume=1.5'),
@@ -213,7 +224,7 @@ def lines():
         if who in CAST and re.search('[A-Za-z]', line):
             found[key(who, line)] = (who, line)
 
-    story = read('story.gd') + '\n' + read('wednesday.gd') + '\n' + read('moon.gd') + '\n' + read('mayor.gd') + '\n' + read('school.gd') + '\n' + read('nightsky.gd') + '\n' + read('noel.gd') + '\n' + read('flock.gd').split('class Press')[0] + '\n' + read('plant.gd').split('class Boat')[0] + '\n' + read('lint.gd').split('class Creep')[0] + '\n' + read('noir.gd').replace('[ME, ', '["Norb, narrating", ').replace('say(ME, ', 'say("Norb, narrating", ').split('class Lamp')[0] + '\n' + read('sim.gd').split('class Wiggle')[0] + '\n' + read('hair.gd').split('class Scan')[0] + '\n' + read('decaf.gd')
+    story = read('story.gd') + '\n' + read('wednesday.gd') + '\n' + read('moon.gd') + '\n' + read('mayor.gd') + '\n' + read('school.gd') + '\n' + read('nightsky.gd') + '\n' + read('noel.gd') + '\n' + read('flock.gd').split('class Press')[0] + '\n' + read('plant.gd').split('class Boat')[0] + '\n' + read('lint.gd').split('class Creep')[0] + '\n' + read('noir.gd').replace('[ME, ', '["Norb, narrating", ').replace('say(ME, ', 'say("Norb, narrating", ').split('class Lamp')[0] + '\n' + read('sim.gd').split('class Wiggle')[0] + '\n' + read('hair.gd').split('class Scan')[0] + '\n' + read('decaf.gd') + '\n' + read('quest.gd').split('class Roll')[0]
     for src in (story, read('game.gd'), read('cases.gd'), read('chores.gd'), read('onair.gd'), read('life.gd')):
         for row in src.split('\n'):
             m = re.search(r'\bsay\(' + STR + r', (.*)', row)
@@ -331,7 +342,7 @@ def lines():
     for s in re.findall(STR, chores[chores.index('static func furnish'):chores.index('G.owned and not')]):
         if ' ' in s and s[-1:] in '.!?':
             add('Norb', s)
-    places = read('places.gd') + '\n' + read('places2.gd') + '\n' + read('places3.gd') + '\n' + read('places4.gd') + '\n' + read('places5.gd') + '\n' + read('places6.gd') + '\n' + read('places7.gd') + '\n' + read('places8.gd') + '\n' + read('places9.gd') + '\n' + read('places10.gd') + '\n' + read('places11.gd')
+    places = read('places.gd') + '\n' + read('places2.gd') + '\n' + read('places3.gd') + '\n' + read('places4.gd') + '\n' + read('places5.gd') + '\n' + read('places6.gd') + '\n' + read('places7.gd') + '\n' + read('places8.gd') + '\n' + read('places9.gd') + '\n' + read('places10.gd') + '\n' + '\n'.join(read(f'places{n}.gd') for n in range(11, 18))
     for s in re.findall(r'\bu\([^,]+, ' + STR + ', ' + STR, places):
         add('Norb', s[1])
     for s in re.findall(r'"lock": ' + STR, places):

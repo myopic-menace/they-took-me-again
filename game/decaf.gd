@@ -43,7 +43,7 @@ func _step(q: Dictionary) -> Dictionary:
 		"tick": func(dt: float) -> void: if night: night.tick(dt),
 		"horde": func(id: String) -> void: if night: night.shove(id),
 		"hints": func() -> String: return "%s coffee     %s shove     %s run     %s sneak     %s light" % [Controls.key("lecture"), Controls.key("use"), Controls.key("run"), Controls.key("sneak"), Controls.key("torch")] if night and night.cap > 0 else "%s shove     %s run     %s sneak" % [Controls.key("use"), Controls.key("run"), Controls.key("sneak")],
-		"slow": func() -> float: return night.drag() if night else 1.0})
+		"slow": func() -> float: return night.drag() * (1.45 if night.on("shot") else 1.0) if night else 1.0})
 	return q
 
 
@@ -322,7 +322,7 @@ class Spray extends CPUParticles3D:
 
 ## Its own steps, from the title screen. `G.looks.hard` is which of the three.
 func long_steps() -> Array:
-	return [_step({"id": "lm_play", "spot": "porch", "turn": 0.0, "hour": 4.0, "ch": 1, "goal": "Stay awake until breakfast", "sub": "It's at nine. Fill up at the hot pots. Wake as many as you can.", "need": ["lm_never"],
+	return [_step({"id": "lm_play", "spot": "porch", "turn": 0.0, "hour": 4.0, "ch": 1, "goal": "Stay awake until breakfast", "sub": "It's at nine. Fill up at the hot pots. The arrow points at something GOOD.", "need": ["lm_never"], "at": func() -> String: return night.look_at_this() if night else "",
 		"cast": func() -> void: _pots(13),
 		"run": func() -> void: _long(),
 		"on": _pot_uses()})]
@@ -331,6 +331,7 @@ func long_steps() -> Array:
 func _long() -> void:
 	var h: Array = HARD[clampi(int(G.looks.get("hard", "1")), 0, 2)]
 	G.flags["files"] = false
+	for who: String in g.place.folk.keys(): g.place.drop(who) # they're out there. They're just not UP
 	_fresh(h[3])
 	night.cap = h[3]
 	night.cups = h[3]
@@ -361,7 +362,7 @@ func _over(won: bool) -> void:
 		Settings.decaf = score
 		Settings.save()
 	var clock := "%d:%02d AM" % [int(g.hour), int(fmod(g.hour, 1.0) * 60)]
-	var rank: String = ["Pillow", "Snoozer", "Early bird", "Barista", "Percolator", "The Night Manager", "The Bean Himself"][clampi(score / 200, 0, 6)]
+	var rank: String = ["Pillow", "Snoozer", "Early bird", "Barista", "Percolator", "The Night Manager", "The Bean Himself"][clampi(score / 330, 0, 6)]
 	night.stop()
 	night = null
 	g.ui.over.add_child(Mini.Menu.new({"head": "YOU MADE BREAKFAST" if won else "YOU NODDED OFF AT " + clock, "sub": "%d woken up.  %d points%s.  Rank: %s" % [n.woken, score, ", your best yet" if score > best else ". Best: %d" % best, rank], "shade": 0.9,
@@ -412,6 +413,23 @@ class Night extends RefCounted:
 	var boards := 0
 	var left := 0.0
 	var made := 0
+	# lying about in the street, for ten or twelve seconds each
+	const FINDS := {"shot": ["Double espresso", "Twice the speed. Half the BLINKING.", 14.0], "clock": ["Alarm clock", "It's got two bells and no manners.", 0.0], "thermos": ["Thermos", "Two more cups. For good.", 0.0], "tender": ["Breakfast tender", "It was on the ground. It's STILL breakfast.", 0.0],
+		"record": ["Accordion record", "They can't resist it. Nobody knows why.", 13.0], "brim": ["Very wide brim", "Nobody can lean on me. They can't REACH.", 16.0]}
+	# people worth waking up: [how many cups, what they say, where, what they do]
+	const FRIENDS := {"Mom": [2, "Norbert! You're UP! ...Have you got a jacket?", Vector3(20, 0, 41.4), "Mom's put a pot on. AWAKE goes down slower."], "Wanda": [2, "Who's making this coffee? It's TERRIBLE. Move over.", Vector3(18, 0, 64.6), "Wanda's filled every pot in town."], "Sheriff Buckley": [3, "Everybody BACK! Nothing to lean on here!", Vector3(82, 0, 37.0), "The Sheriff's moved everybody along."],
+		"Mrs. Hendershot": [2, "Is it a school night? Pass me that broom.", Vector3(34, 0, 41.4), "Mrs. Hendershot's got a broom. She's on YOUR side."], "Kiran": [3, "Man. I've got forty alarm clocks in the back.", Vector3(108, 0, 41.4), "Every alarm clock in Circuit Barn went off."]}
+	var perks := {}
+	var lying := {} # what's on the ground: the thing's id, and which it is
+	var next_find := 14.0
+	var next_friend := 40.0
+	var friends_up: Array[String] = []
+	var broom := 0.0
+	var calm := 1.0
+	var decoy := Vector3.INF
+	var truck: Node3D
+	var trucks := 0
+	var broomed := 0.0
 	var pushed := -9.0
 
 	func _init(game: Game) -> void:
@@ -459,8 +477,146 @@ class Night extends RefCounted:
 			list[-1].jog = true
 			list[-1].line = "Nine miles! ...What? WHERE?"
 
+	func on(perk: String) -> bool:
+		return perks.get(perk, 0.0) > 0.0
+
+	## Where the arrow points: somebody worth waking, or something worth having.
+	func look_at_this() -> String:
+		for q in list:
+			if FRIENDS.has(q.p.who) and q.state != "up": return "@" + q.p.who
+		for id: String in lying: return id
+		return ""
+
+	func _extras(dt: float) -> void:
+		var me := g.norb.position
+		for k: String in perks.keys():
+			perks[k] -= dt
+			if perks[k] <= 0.0:
+				perks.erase(k)
+				if k == "record":
+					decoy = Vector3.INF
+					Sound.music("decaf")
+		next_find -= dt
+		if next_find <= 0.0 and lying.size() < 2:
+			next_find = randf_range(20.0, 30.0)
+			var kinds := FINDS.keys()
+			if cap >= 14: kinds.erase("thermos")
+			var at := _somewhere(me, 12.0, 26.0)
+			if at != Vector3.INF:
+				var id := "lm_find%d" % int(gone * 10.0)
+				var k: String = kinds.pick_random()
+				g.place.put("lm_find", at.x, at.z, 0, {"k": k}, Places.u(id, FINDS[k][0], "", {"free": true, "reach": 0.0}))
+				lying[id] = k
+		for id: String in lying.keys():
+			if not g.place.things.has(id): lying.erase(id)
+			elif g.place.things[id].at.distance_to(me) < 1.3: pick(id)
+			else: g.place.things[id].node.rotation.y += dt * 1.6
+		next_friend -= dt
+		if next_friend <= 0.0:
+			next_friend = 55.0
+			for who: String in FRIENDS:
+				if friends_up.has(who) or g.place.folk.has(who): continue
+				var at := g.place.nearest_free(FRIENDS[who][2])
+				if at.distance_to(me) < 9.0: continue
+				var p := g.place.person(who, at.x, at.z, randf() * 360.0, "shamble")
+				add(p, FRIENDS[who][0], FRIENDS[who][1])
+				list[-1].v = 0.7
+				g.ui.toast("%s is out there, asleep" % who, "Worth a cup or two. Follow the arrow.", UI.AMBER)
+				break
+		if broom > 0.0: # she's having a lovely time
+			broom -= dt
+			broomed -= dt
+			if broomed <= 0.0:
+				broomed = 1.5
+				var far := 9.0
+				var best := {}
+				for q in list:
+					if q.state != "up" and q.p.position.distance_to(me) < far:
+						far = q.p.position.distance_to(me)
+						best = q
+				if not best.is_empty():
+					best.line = ["She HIT me!", "Ow! It's got BRISTLES!", "All right, all RIGHT!"].pick_random()
+					Sound.play("bonk", -8.0)
+					_wake(best)
+		if trucks < 2 and gone > [120.0, 290.0][trucks]:
+			trucks += 1
+			truck = g.place.put("lm_truck", 3.0, 40.0, 90, {}, {"free": true})
+			g.bark("The GARBAGE truck. Everybody out of the ROAD!")
+			Sound.play("honk", 0.0, 0.5)
+		if is_instance_valid(truck):
+			truck.position.x += dt * 9.0
+			if fmod(truck.position.x, 14.0) < dt * 9.0: Sound.play("honk", -4.0 - truck.position.distance_to(me) * 0.3, 0.5)
+			for q in list:
+				if q.state != "up" and q.p.position.distance_to(truck.position) < 5.0:
+					q.line = ["Is it BIN day?", "I haven't put the BLUE one out!", "It's THURSDAY? Since WHEN?"].pick_random()
+					_wake(q)
+			if truck.position.distance_to(me) < 1.8:
+				g.norb.position = g.place.nearest_free(me + Vector3(0, 0, 3.0))
+				g.stage.shake = 0.4
+				awake = maxf(0.05, awake - 0.1)
+			if truck.position.x > g.place.w - 4:
+				truck.queue_free()
+				truck = null
+
+	func _somewhere(me: Vector3, a: float, b: float) -> Vector3:
+		for i in 14:
+			var r := randf() * TAU
+			var at := me + Vector3(cos(r), 0, sin(r)) * randf_range(a, b)
+			if at.x < 3 or at.z < 3 or at.x > g.place.w - 3 or at.z > g.place.d - 3: continue
+			at = g.place.nearest_free(at)
+			if g.place.room_of(at) < 0 and g.place.path(me, at).size() > 1: return at
+		return Vector3.INF
+
+	func pick(id: String) -> void:
+		var k: String = lying[id]
+		var at: Vector3 = g.place.things[id].at
+		lying.erase(id)
+		g.place.remove(id)
+		Sound.play("item")
+		g.ui.toast(FINDS[k][0], FINDS[k][1], UI.AMBER)
+		if FINDS[k][2] > 0.0: perks[k] = FINDS[k][2]
+		match k:
+			"thermos":
+				cap += 2
+				cups = cap
+			"tender":
+				awake = 1.0
+				Sound.play("munch")
+				g.bark("Crumb's gone a bit SOFT. Still got it.")
+			"clock": ring(at, 13.0)
+			"record":
+				decoy = at
+				Sound.music("hill")
+				for q in list: q.think = randf() * 0.4
+
+	## Everybody round here is awake now. Whether they like it or not.
+	func ring(at: Vector3, far: float, most_ := 99) -> void:
+		Sound.play("ring", 0.0, 1.2)
+		g.stage.shake = maxf(g.stage.shake, 0.3)
+		var n := 0
+		for q in list.duplicate():
+			if q.state == "up" or q.p.position.distance_to(at) > far: continue
+			n += 1
+			if n > most_: return
+			_wake(q)
+
+	func _friend(who: String) -> void:
+		friends_up.append(who)
+		woken += 4
+		g.ui.toast(who + "'s awake", FRIENDS[who][3], UI.GREEN)
+		match who:
+			"Mom": calm = 0.7
+			"Wanda":
+				empty.clear()
+				cups = cap
+				awake = 1.0
+			"Sheriff Buckley": scatter.call_deferred(g.norb.position)
+			"Mrs. Hendershot": broom = 40.0
+			"Kiran": ring.call_deferred(g.norb.position, 200.0, 14)
+
 	func scatter(at: Vector3) -> void:
 		for q in list:
+			if q.state == "up": continue
 			if q.p.position.distance_to(at) < 14.0:
 				var a := randf() * TAU
 				q.p.position = g.place.nearest_free(at + Vector3(cos(a), 0, sin(a)) * randf_range(15, 20))
@@ -502,8 +658,13 @@ class Night extends RefCounted:
 				list.erase(q)
 				continue
 			_one(q, dt, me, loud, lit)
-			if q.state == "lean": n += 1
-		awake -= dt * (0.0025 + n * 0.08 * (0.6 if Settings.easy else 1.0))
+			if q.state == "lean":
+				if on("brim"):
+					q.state = "down"
+					q.t = 1.2
+					q.p.pose = "ground"
+				else: n += 1
+		awake -= dt * calm * (0.0025 + n * 0.08 * (0.6 if Settings.easy else 1.0))
 		if Input.is_action_pressed("g_lecture") and cool <= 0.0: squirt()
 		if g.robot:
 			awake = 1.0
@@ -533,6 +694,7 @@ class Night extends RefCounted:
 		g._light_to = g.hour
 		rate = maxf(0.8, 5.0 / long - gone * 0.011)
 		most = int(minf(38.0, 8.0 + gone * 0.085 * long))
+		_extras(dt)
 		if g.hour >= 9.0:
 			over = true
 			held.call()
@@ -587,13 +749,14 @@ class Night extends RefCounted:
 						g.bark("They're IN! Use the COFFEE!")
 			_:
 				q.think -= dt
-				if know and long == 0.0 or _see(q, me, loud, lit): q.sure = 4.0
+				if on("record"): q.sure = 0.0
+				elif know and long == 0.0 or _see(q, me, loud, lit): q.sure = 4.0
 				q.sure = maxf(0.0, q.sure - dt)
 				var hunting: bool = q.sure > 0.0
 				q.state = "hunt" if hunting else "roam"
 				if q.think <= 0.0:
 					q.think = randf_range(0.45, 0.9) if hunting else randf_range(3.0, 7.0)
-					var to := me if hunting else me + Vector3(randf_range(-9, 9), 0, randf_range(-9, 9)) if know else p.position + Vector3(randf_range(-6, 6), 0, randf_range(-6, 6))
+					var to := decoy if on("record") and decoy != Vector3.INF else me if hunting else me + Vector3(randf_range(-9, 9), 0, randf_range(-9, 9)) if know else p.position + Vector3(randf_range(-6, 6), 0, randf_range(-6, 6))
 					q.path = g.place.path(p.position, to)
 				if boards > 0 and door != "":
 					var dd: Vector3 = g.place.things[door].at
@@ -603,7 +766,7 @@ class Night extends RefCounted:
 						p.face_to(dd)
 						return
 				_along(q, q.v * (1.25 if hunting else 0.65) * (1.0 + (long - 0.7) * 0.3 + minf(gone, 420.0) * 0.0011 * long if long > 0.0 and not q.has("jog") else 1.0), dt)
-				if far < 0.85 and g.place.clear(p.position, me):
+				if far < 0.85 and not on("brim") and g.place.clear(p.position, me):
 					q.state = "lean"
 					q.side = atan2(p.position.z - me.z, p.position.x - me.x)
 					Sound.play("thump", -6.0)
@@ -645,8 +808,8 @@ class Night extends RefCounted:
 			return
 		var q := aim()
 		if q.is_empty() and g.robot: return
-		cool = 0.6
-		cups -= 1
+		cool = 0.35 if on("shot") else 0.6
+		if not on("shot"): cups -= 1
 		Sound.play("splash", -8.0, randf_range(1.1, 1.4))
 		var a := g.norb.position + Vector3(0, 1.1, 0)
 		var b: Vector3 = q.p.position + Vector3(0, 1.35, 0) if not q.is_empty() else a + g.norb.facing() * 5.0
@@ -688,7 +851,7 @@ class Night extends RefCounted:
 		return drop_
 
 	func _wake(q: Dictionary) -> void:
-		if over or not is_instance_valid(q.p): return
+		if over or not is_instance_valid(q.p) or q.state == "up": return
 		q.state = "up"
 		q.t = 0.0
 		q.path = PackedVector3Array()
@@ -697,6 +860,7 @@ class Night extends RefCounted:
 		woken += 1
 		Sound.play("pop", -6.0, randf_range(0.9, 1.3))
 		g.bark(q.line if q.line != "" else WOKE.pick_random(), q.p)
+		if long > 0.0 and FRIENDS.has(q.p.who): _friend(q.p.who)
 		g.place.things["@" + q.p.who]["reach"] = 0.0
 		if on_wake.is_valid(): on_wake.call(q.p)
 
@@ -770,12 +934,22 @@ class Hud extends Control:
 		draw_string(Kit.bold, c + Vector2(42, 16), "AWAKE", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(0, 0, 0, 0.7))
 		if n.cap > 0:
 			for i in n.cap: # cups
-				var x := c + Vector2(4 + i * 21, 38)
+				var x := c + Vector2(4 + i * minf(21.0, 216.0 / n.cap), 38)
 				var on := i < n.cups
 				draw_rect(Rect2(x, Vector2(13, 15)), Color("f0ece0") if on else Color("3a3e44"))
 				if on: draw_rect(Rect2(x + Vector2(2, 2), Vector2(9, 4)), Color("6a3c1a"))
 				draw_arc(x + Vector2(14, 7), 4, -PI / 2, PI / 2, 8, Color("f0ece0") if on else Color("3a3e44"), 2)
 			draw_string(Kit.bold, c + Vector2(0, 76), "%d woken up" % n.woken, HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Color("d8dcd4"))
+			var y := 0
+			var show := n.perks.duplicate()
+			if n.broom > 0.0: show["broom"] = n.broom
+			for k: String in show: # what he's got on the go
+				var most: float = 40.0 if k == "broom" else n.FINDS[k][2]
+				var r := Rect2(c + Vector2(-14, 90 + y * 30), Vector2(244, 25))
+				draw_rect(r, Color(0.05, 0.06, 0.07, 0.78))
+				draw_rect(Rect2(r.position, Vector2(244 * clampf(show[k] / most, 0, 1), 25)), Color("c8843a", 0.55))
+				draw_string(Kit.bold, r.position + Vector2(12, 18), "Mrs. Hendershot's broom" if k == "broom" else n.FINDS[k][0], HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color.WHITE)
+				y += 1
 		if n.door != "":
 			draw_rect(Rect2(size.x / 2 - 200, 56, 400, 22), Color(0.05, 0.06, 0.07, 0.8))
 			draw_rect(Rect2(size.x / 2 - 196, 60, 392 * (1.0 - n.left / 90.0), 14), Color("c8843a"))

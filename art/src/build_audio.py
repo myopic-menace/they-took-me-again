@@ -792,6 +792,32 @@ def sim():
     t.save('sim', 0.32)
 
 
+def quest():
+    # a tavern, a long time ago, on the only two instruments he owns
+    t = Tune(96, 176)
+    ch = 'Dm Dm C C Dm Dm Am Am  F F C C Dm C Dm Dm  F F C C Bb Bb Am Am  Dm Dm C C Dm Am Dm Dm'.split()
+    arp = {'Dm': 'D3 A3 D4', 'C': 'C3 G3 E4', 'Am': 'A2 E3 C4', 'F': 'F2 C3 A3', 'Bb': 'A#2 F3 D4'}
+    for i, c in enumerate(ch):
+        a = arp[c].split()
+        t.line(pluck, f'{a[0]}:1 {a[1]}:1 {a[2]}:1', 0.12, i * 3, -0.25)
+        t.line(tuba, f'{a[0]}:2 -:1', 0.05, i * 3)
+    air = ('D5:1 E5:.5 F5:.5 E5:1 D5:2 A4:1 C5:1 D5:.5 E5:.5 D5:1 C5:2 G4:1 '
+           'D5:1 E5:.5 F5:.5 G5:1 A5:2 F5:1 E5:1 F5:.5 E5:.5 D5:1 E5:3 '
+           'A5:1.5 G5:.5 F5:1 C5:2 F5:1 E5:1.5 D5:.5 C5:1 G4:3 '
+           'A4:1 D5:1 F5:1 E5:1 C5:1 E5:1 D5:3 -:3 '
+           'A5:1 A5:.5 G5:.5 A5:1 C6:2 A5:1 G5:1 G5:.5 F5:.5 G5:1 E5:3 '
+           'F5:1 F5:.5 E5:.5 F5:1 D5:2 F5:1 E5:3 C#5:3 '
+           'D5:1 E5:.5 F5:.5 E5:1 D5:2 A4:1 C5:1 D5:.5 E5:.5 D5:1 C5:2 G4:1 '
+           'A4:1 D5:1 F5:1 E5:1 C5:1 A4:1 D5:6')
+    t.line(reed, air, 0.07, 0, 0.2)
+    t.line(pluck, air, 0.05, 0, 0.1)
+    t.beat_(block, 'x-xx-x', .5, 0.06, 0.35)
+    t.beat_(kick, 'x--', 1, 0.16)
+    for k in (45, 93): # a dropped die
+        for j in range(5): t.line(block, 'C5:.25', 0.09, k + j * (.42 - j * .05), -0.4)
+    t.save('quest', 0.3)
+
+
 def noir():
     # ten past eight, and it's raining on the bass player
     t = Tune(76, 96)
@@ -954,7 +980,7 @@ def sounds():
         put('sounds', k, x)
 
 
-ALL = [title, town, night, basement, farm, ship, homeworld, tense, audit, moon, mall, hill, lake, under, dream, school, plant, lint, noir, sim, airport, decaf, carol, silent, sounds]
+ALL = [title, town, night, basement, farm, ship, homeworld, tense, audit, moon, mall, hill, lake, under, dream, school, plant, lint, noir, sim, airport, decaf, quest, carol, silent, sounds]
 if __name__ == '__main__':
     want = sys.argv[1:]
     for f in ALL:
