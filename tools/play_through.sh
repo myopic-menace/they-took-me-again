@@ -12,9 +12,11 @@ part() { # name, options
 mkdir -p build
 pids=()
 part first --until=sneak1 & pids+=($!)
-part second --from=sneak1 --until=arrive & pids+=($!)
-part third --from=arrive & pids+=($!)
-part cases --from=photos --until=post --cases & pids+=($!)
+part second --from=sneak1 --until=card & pids+=($!)
+part third --from=card --until=arrive & pids+=($!)
+part fourth --from=arrive & pids+=($!)
+part cases --from=bill --until=tail --cases & pids+=($!)
+part ending --from=after --cases & pids+=($!)
 bad=0
 for p in "${pids[@]}"; do wait "$p" || bad=1; done
 exit $bad

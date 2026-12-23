@@ -95,7 +95,7 @@ def lines():
             found[key(who, line)] = (who, line)
 
     story = read('story.gd') + '\n' + read('wednesday.gd')
-    for src in (story, read('game.gd'), read('cases.gd')):
+    for src in (story, read('game.gd'), read('cases.gd'), read('chores.gd')):
         for row in src.split('\n'):
             m = re.search(r'\bsay\(' + STR + r', (.*)', row)
             if m:
@@ -151,6 +151,10 @@ def lines():
     i = game.index('const ACTUALLYS')
     for s in re.findall(STR, game[i:game.index(']', i)]):
         add('Norb', s)
+    chores = read('chores.gd')
+    for s in re.findall(STR, chores[chores.index('static func furnish'):chores.index('G.owned and not')]):
+        if ' ' in s and s[-1:] in '.!?':
+            add('Norb', s)
     places = read('places.gd') + '\n' + read('places2.gd')
     for s in re.findall(r'\bu\([^,]+, ' + STR + ', ' + STR, places):
         add('Norb', s[1])

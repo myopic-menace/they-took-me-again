@@ -71,6 +71,8 @@ var clean := 0.35
 var cred := 3
 var seconds := 0.0
 var cases := {} # case id: which stop is next, or -1 when closed
+var points := 0 # Good Boy Points
+var owned: Array = [] # what they bought
 var follow := "" # the case the green arrow points to
 
 
@@ -94,9 +96,11 @@ func wipe() -> void:
 	seconds = 0.0
 	cases = {}
 	follow = ""
+	points = 0
+	owned = []
 
 
-const KEPT := ["step", "step_id", "flags", "items", "clues", "thoughts", "photos", "looked", "looks", "place", "hour", "fizz", "nerve", "sun", "clean", "cred", "seconds", "cases", "follow"]
+const KEPT := ["step", "step_id", "flags", "items", "clues", "thoughts", "photos", "looked", "looks", "place", "hour", "fizz", "nerve", "sun", "clean", "cred", "seconds", "cases", "follow", "points", "owned"]
 
 
 func save() -> void:

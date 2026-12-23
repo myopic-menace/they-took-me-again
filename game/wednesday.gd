@@ -414,8 +414,8 @@ class Pipes extends Mini:
 			fill = minf(1.0, fill + dt * 1.5)
 
 	func _draw() -> void:
-		frame(o.get("title", "PIPES"), "%s turns a piece. Get the gas from the left to the right." % Controls.key("use"))
-		var gas := Color("a8d860")
+		frame(o.get("title", "PIPES"), o.get("hint", "%s turns a piece. Get the gas from the left to the right.") % Controls.key("use"))
+		var gas := Color(o.get("color", "a8d860"))
 		for i in W * H:
 			var c := Vector2i(i % W, i / W)
 			var r := cell(c)
@@ -436,9 +436,9 @@ class Pipes extends Mini:
 				draw_rect(r.grow(-1), UI.GREEN, false, 4)
 		var a := cell(Vector2i(0, from))
 		draw_rect(Rect2(a.position + Vector2(-96, 18), Vector2(94, 50)), gas.darkened(0.3))
-		text(a.position + Vector2(-84, 51), "GAS", 28, Color("1a2010"), Kit.bold)
+		text(a.position + Vector2(-84, 51), o.get("from", "GAS"), 28, Color("1a2010"), Kit.bold)
 		var b := cell(Vector2i(W - 1, to))
 		draw_rect(Rect2(b.end.x + 2, b.position.y + 10, 112, 66), gas.darkened(0.2) if won() else Color("4a4438"))
 		draw_multiline_string(Kit.bold, Vector2(b.end.x + 8, b.position.y + 40), o.get("to", "OUT"), HORIZONTAL_ALIGNMENT_CENTER, 100, 22, 2, Color("1a2010") if won() else UI.TEXT)
 		if won():
-			middle(Vector2(area.get_center().x, area.position.y + 72), "THAT'S DISGUSTING.", 30, gas, Kit.title)
+			middle(Vector2(area.get_center().x, area.position.y + 72), o.get("won", "THAT'S DISGUSTING."), 30, gas, Kit.title)

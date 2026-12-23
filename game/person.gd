@@ -208,6 +208,35 @@ func _hat(m: Kit.Mesher, hat: String, y: float) -> void:
 			m.soft(Vector3(0, y - 0.02, 0.19), Vector3(0.2, 0.025, 0.16), 0.02, c.darkened(0.1))
 		"straw":
 			m.cyl(Vector3(0, y, 0), 0.32, 0.3, 0.02, Color("cdb062"), 0, 0, 16).cyl(Vector3(0, y, 0), 0.155, 0.13, 0.12, Color("cdb062"), 0, 0, 12)
+		"propeller":
+			for i in 8:
+				var a := i * TAU / 8
+				m.ball(Vector3(cos(a) * 0.075, y + 0.0, sin(a) * 0.075), Vector3(0.09, 0.1, 0.09), [Color("c83a32"), Color("e8c040"), Color("3a7ac8"), Color("4aa050")][i % 4], 0, 0, 5, 7)
+			m.cyl(Vector3(0, y + 0.08, 0), 0.015, 0.015, 0.09, Color("d8d4c8"))
+			m.at(Vector3(0, y + 0.17, 0), Vector3(0, 35, 0)).box(Vector3.ZERO, Vector3(0.34, 0.012, 0.05), Color("e8c040")).at()
+		"deerstalker":
+			for z: float in [-1.0, 1.0]:
+				m.at(Vector3(0, y, z * 0.16), Vector3(z * 14, 0, 0)).soft(Vector3.ZERO, Vector3(0.22, 0.025, 0.16), 0.02, Color("8a6f4a"), 16).at()
+			m.ball(Vector3(0, y + 0.01, 0), Vector3(0.165, 0.13, 0.17), Color("9a7e56"), 16)
+			for x: float in [-1.0, 1.0]:
+				m.soft(Vector3(x * 0.1, y + 0.1, 0), Vector3(0.12, 0.09, 0.14), 0.03, Color("8a6f4a"), 16)
+			m.ball(Vector3(0, y + 0.15, 0), Vector3(0.03, 0.03, 0.03), Color("5a4430"))
+		"wizard":
+			m.cyl(Vector3(0, y, 0), 0.29, 0.28, 0.02, Color("3a3a8a"), 15, 0, 16)
+			m.bar(Vector3(0, y, 0), Vector3(0.03, y + 0.3, -0.03), 0.155, Color("3a3a8a"), 15, 0, 12, 0.08)
+			m.bar(Vector3(0.03, y + 0.3, -0.03), Vector3(0.13, y + 0.48, -0.08), 0.08, Color("3a3a8a"), 15, 0, 10, 0.012)
+			for i in 5:
+				var a := i * TAU / 5
+				m.ball(Vector3(cos(a) * 0.13, y + 0.08 + (i % 3) * 0.05, sin(a) * 0.13), Vector3(0.025, 0.025, 0.025), Color("ffd860"), 0, 0.8, 4, 5)
+		"viking":
+			m.ball(Vector3(0, y - 0.02, 0), Vector3(0.17, 0.16, 0.175), Color("9aa2a8"))
+			m.cyl(Vector3(0, y - 0.03, 0), 0.178, 0.174, 0.045, Color("b8923a"), 0, 0, 14)
+			m.box(Vector3(0, y - 0.06, 0.17), Vector3(0.03, 0.12, 0.02), Color("b8923a"))
+			for x: float in [-1.0, 1.0]:
+				m.bar(Vector3(x * 0.15, y + 0.03, 0), Vector3(x * 0.27, y + 0.09, 0), 0.05, Color("e0d8bc"), 0, 0, 8, 0.04)
+				m.bar(Vector3(x * 0.27, y + 0.09, 0), Vector3(x * 0.3, y + 0.26, 0), 0.04, Color("e0d8bc"), 0, 0, 8, 0.006)
+		"tophat":
+			m.at(Vector3(0, y, 0), Vector3(-5, 0, 4)).cyl(Vector3.ZERO, 0.24, 0.24, 0.02, Color("1c1b20"), 0, 0, 18).cyl(Vector3(0, 0.01, 0), 0.15, 0.165, 0.27, Color("1c1b20"), 15, 0, 16).cyl(Vector3(0, 0.015, 0), 0.155, 0.156, 0.045, Color("7a3a8a"), 0, 0, 16).at()
 		"crown":
 			m.cyl(Vector3(0, y - 0.02, 0), 0.14, 0.155, 0.08, Color("e8b83a"), 0, 0.1, 10)
 			for i in 6:

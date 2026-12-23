@@ -13,8 +13,9 @@ is made by code in this repository; there are no image files.
 | | |
 |---|---|
 | `game/story.gd` | the main story, as a list of steps: where, what to do, what changes |
+| `game/wednesday.gd` | the Route 9 chapter of the story, and its pipe puzzle |
 | `game/cases.gd` | the town's conspiracies, and the page that lists them |
-| `game/places.gd`, `place.gd` | every map, and how a place works: walls, doors, sight, walking |
+| `game/places.gd`, `places2.gd`, `place.gd` | every map, and how a place works: walls, doors, sight, walking |
 | `game/props*.gd`, `kit.gd` | every object, built from simple shapes |
 | `game/person.gd`, `cast.gd` | how people are built and move, and who looks like what |
 | `game/game.gd` | the game itself: walking, guards, photos, menus, and the verbs the story uses |

@@ -1,0 +1,25 @@
+# SPOILERS: the whole story
+
+Don't read this if you want to play the game first. Don't put any of it in pull requests, releases or pictures.
+
+## The two mysteries
+
+**The aliens.** Norb's mother, Barb, found the door behind Lane 13 in 1989 and brought a casserole. She and Glorna, a Vleem, have been best friends ever since. Both have a grown son in a basement who won't go outside. The abductions are playdates: "enrichment", sponsored by B.P. (Barb Plunkett).
+
+**The town.** Every case ends with a loose end marked N.P. That's Norbert Plunkett. For six years the whole town has tried to throw him a surprise birthday party in the bingo hall, and he's never left the basement. It opens after the main story.
+
+## Steps, in order (story.gd, wednesday.gd)
+
+| Chapter | Steps | What happens |
+|---|---|---|
+| 1 | wake, pie, parts, tune, exam, waiting | First case, first signal, first abduction (eye contact) |
+| 2 | pants, sheriff, camera, job, lecture, paid, buy, photos, post, trust, sneak1, sneak2 | Nobody believes him. A job, a camera, and the trust falls. He finds Mom's Tupperware aboard |
+| 3 | cows_look, cow_plan, suit, circle, cow47, lanyard, records, snack | Gets taken on purpose, as a cow. Reads his file. Shares a sandwich with somebody behind a curtain |
+| 3, Wednesday | card, plate, bus, beds, coat, blend, gas, reading, busride | The Bureau of Not Aliens, under the mattress stores. They make the swamp gas, and they love his reports |
+| 4 | board, bill, tail, bowl, lane13 | Thursday. He follows Mom to the bowling alley |
+| 5 | arrive, museum, mild, meet_zib, moms, alarm | The homeworld. Zib is the voice on the radio. The mothers explain. Earth's paperwork has run out |
+| 6 | signs, audit, finish, verdict, after | He goes outside and gets the town's signatures, then "well, ACTUALLY"s the Auditor |
+
+## Cases (cases.gd)
+
+Each has a few stops, one question and a loose end. They open as chapters start (`from`) or after a step (`since`). The last one, Bingo Is Cancelled, only opens after the story, so the party is always the true ending.

@@ -55,13 +55,13 @@ func snap(what: String) -> void:
 
 ## Every spoken line should have its recording.
 func check_voice(who: String, words: String) -> void:
-	if not FileAccess.file_exists("res://voices/%s.ogg" % Sound.voice_key(who, words)) and not ResourceLoader.exists("res://voices/%s.ogg" % Sound.voice_key(who, words)):
+	if words.trim_prefix("...") != "" and not FileAccess.file_exists("res://voices/%s.ogg" % Sound.voice_key(who, words)) and not ResourceLoader.exists("res://voices/%s.ogg" % Sound.voice_key(who, words)):
 		print("NO VOICE ", who, " | ", words)
 
 
 func fail(why: String) -> void:
 	print("ROBOT FAILED at ", g.story.now.get("id", "?"), ": ", why)
-	get_tree().quit(1)
+	Game.leave(1)
 
 
 func _process(dt: float) -> void:
@@ -82,7 +82,7 @@ func _process(dt: float) -> void:
 		walked = 0
 		if id == until or (id == "after" and not cases):
 			print("ROBOT DONE")
-			get_tree().quit()
+			Game.leave()
 			return
 	stuck += dt
 	if stuck > 90.0:
@@ -93,7 +93,7 @@ func _process(dt: float) -> void:
 		return
 	var to := g.story.goal_id()
 	if cases and id != "pie" and g.story.case_id() == "" and g.story.cases_open():
-		for c: Dictionary in Cases.LIST:
+		for c: Dictionary in Cases.LIST + Chores.LIST:
 			if not Cases.next(c.id).is_empty():
 				G.follow = c.id
 				break
@@ -101,7 +101,7 @@ func _process(dt: float) -> void:
 		to = g.story.case_id()
 	elif cases and id == "after" and G.did("party"):
 		print("ROBOT DONE")
-		get_tree().quit()
+		Game.leave()
 		return
 	if to != aim:
 		aim = to
@@ -109,6 +109,8 @@ func _process(dt: float) -> void:
 	if to == "":
 		return
 	if film != "":
+		if to == "bingodoor" and g.place.things.has(to) and g.norb.position.distance_to(g.place.things[to].at) > 12.0:
+			g.norb.position = g.place.nearest_free(g.place.things[to].at + Vector3(0, 0, 4)) # skip the walk across town
 		walked += 1
 		if walked == 12 or walked == 60:
 			set_process(false)

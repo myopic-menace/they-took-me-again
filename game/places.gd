@@ -162,6 +162,7 @@ static func _plunketts(p: Place) -> void:
 	p.put("chair", 16.6, 30.85, 0)
 	p.put("chair", 17.6, 32.6, 180)
 	p.put("bulb", 17.2, 31.2, 0, {}, {"free": true})
+	p.put("chart", 15.07, 32.95, 90, {}, u("chart", "Mom's chart", "", {"reach": 1.5}))
 	p.put("bed", 13.0, 25.2, 0, {"c": "b87a90"}, u("mombed", "Mom's bed", "Hospital corners. You could bounce a satellite off it."))
 	p.put("dresser", 15.6, 24.35, 0, {"lamp": 1}, u("momdresser", "Mom's dresser", "Jewelry. Coupons. A bowling glove with only three fingers. Huh."))
 	p.put("toilet", 17.6, 24.5, 0, {}, u("toilet", "Toilet", "The original think tank."))

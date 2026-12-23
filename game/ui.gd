@@ -264,7 +264,7 @@ func _set_face(who: String) -> void:
 		_face_root.add_child(n)
 		cam.size = 1.1
 		cam.look_at_from_position(up + Vector3(1.1, 1.75, 3.2), up + Vector3(0, 1.22, 0.7))
-	elif Cast.LOOKS.has(who) or who == "Norb":
+	elif Cast.LOOKS.has(who) or who == "Norb" or who.begins_with("Agent"):
 		var l: Dictionary = Game.norb_look() if who == "Norb" else Cast.look(who)
 		_face_person = Person.make(who, l)
 		_face_root.add_child(_face_person)

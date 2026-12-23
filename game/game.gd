@@ -39,6 +39,8 @@ var _glow_on: Node3D
 static func norb_look() -> Dictionary:
 	var l := Cast.NORB.duplicate()
 	l.hat = G.looks.get("hat", "fedora")
+	if l.hat == "fedora" and G.looks.get("pick", "") != "":
+		l.hat = G.looks.pick
 	if G.looks.get("pants", "") == "wrong":
 		l.shorts = false
 		l.legs = "c85a9a"
@@ -53,7 +55,15 @@ static func norb_look() -> Dictionary:
 	return l
 
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		if playing:
+			G.save()
+		leave()
+
+
 func _ready() -> void:
+	get_tree().auto_accept_quit = false
 	me = self
 	Controls.set_up()
 	var args := OS.get_cmdline_user_args()
@@ -125,7 +135,7 @@ func title() -> void:
 		rows.append(["Continue", _continue])
 	rows.append(["New game", _new])
 	rows.append(["Settings", func() -> void: settings()])
-	rows.append(["Quit", func() -> void: get_tree().quit()])
+	rows.append(["Quit", func() -> void: leave()])
 	_title = TitlePage.new({"rows": rows, "left": true, "shade": 0.0})
 	ui.over.add_child(_title)
 	ui.fade(0.0, 1.0)
@@ -192,7 +202,7 @@ func pause() -> void:
 		get_tree().paused = false
 		_shut()
 	var m := Mini.Menu.new({"head": "TAKING A BREATHER", "sub": "The game saves by itself.", "back": back, "rows": [["Back to it", back], ["Settings", func() -> void: settings()],
-		["Title screen", func() -> void: G.save(); _shut(); title()], ["Quit", func() -> void: G.save(); get_tree().quit()]]})
+		["Title screen", func() -> void: G.save(); _shut(); title()], ["Quit", func() -> void: G.save(); leave()]]})
 	m.process_mode = Node.PROCESS_MODE_ALWAYS
 	ui.over.add_child(m)
 
@@ -366,6 +376,21 @@ func play(m: Mini) -> float:
 
 
 ## The Board and the case files, two sides of one folder.
+## Quit, tidily: everything goes first, then the program. Quitting mid sentence used to crash it on the way out.
+static func leave(code := 0) -> void:
+	var tree: SceneTree = Engine.get_main_loop()
+	if me and me.story:
+		me.story.let_go()
+		for p: Place in me.places.values(): # the ones he isn't in are not on the tree
+			p.queue_free()
+		me.places.clear()
+	for n in tree.root.get_children():
+		n.queue_free()
+	await tree.process_frame
+	await tree.process_frame
+	tree.quit(code)
+
+
 func papers(which: String) -> void:
 	while true:
 		var m: Mini = Mini.Board.new() if which == "board" else Cases.Files.new()
@@ -489,6 +514,7 @@ func beam(at: Vector3) -> void:
 	mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
 	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 	mat.albedo_color = Color(0.45, 1.0, 0.75, 0.16)
+	mat.render_priority = 110
 	_beam = MeshInstance3D.new()
 	_beam.mesh = m
 	_beam.material_override = mat
@@ -563,6 +589,7 @@ func guard(who: String, look: String, points: Array, opts := {}) -> Person:
 	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	m.cull_mode = BaseMaterial3D.CULL_DISABLED
 	m.vertex_color_use_as_albedo = true
+	m.render_priority = 110 # after the outlines, which copy the picture as it was before
 	cone.material_override = m
 	cone.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	place.add_child(cone)
@@ -838,7 +865,7 @@ func _in_reach(id: String) -> float:
 		return 99.0
 	if q.has("door") and q.door.lock == "":
 		return 99.0
-	var there: Vector3 = q.at + (norb.position - q.at).limit_length(0.45)
+	var there: Vector3 = q.at + (norb.position - q.at).limit_length(q.get("near", 0.1))
 	if not q.has("door") and not place.clear(norb.position, there):
 		return 99.0
 	return d.length() - (0.55 if norb.facing().dot(d.normalized()) > 0.5 else 0.0) - (1.0 if story.wants(id) else 0.0) - (0.2 if id.begins_with("@") else 0.0)

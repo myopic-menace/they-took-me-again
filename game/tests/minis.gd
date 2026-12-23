@@ -1,0 +1,41 @@
+extends Node
+## Pictures of the small games. res://tests/minis.tscn -- --window --out=/tmp/minis
+func _ready() -> void:
+	Controls.set_up()
+	var g := Game.new()
+	add_child(g)
+	await get_tree().process_frame
+	g.playing = false
+	G.wipe()
+	G.step_id = "after"
+	G.points = 7
+	G.cases["c_trash"] = -1
+	G.owned = ["propeller", "lava"]
+	var out := "/tmp/minis"
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--out="): out = a.get_slice("=", 1)
+	G.chapter = 7
+	var top := CanvasLayer.new()
+	top.layer = 50
+	add_child(top)
+	var ui := Control.new()
+	top.add_child(ui)
+	ui.size = Vector2(1280, 800)
+	for w: String in ["mow", "pairs", "catch", "stack", "cables", "chart", "shop"]:
+		var m: Mini = Chores.Page.new() if w in ["chart", "shop"] else Chores.play(w)
+		ui.add_child(m)
+		m.size = Vector2(1280, 800)
+		await get_tree().process_frame
+		if w == "shop": m.shop = true
+		if w == "pairs": m.up = [2]; m.gone = {5: true, 7: true}
+		if w == "mow":
+			for i in 70: m.cut[Vector2i(i % 15, i / 15)] = true
+		if w == "stack": m.layers = [[290, 300], [300, 280], [310, 262], [310, 262], [330, 240]]; m.said = "CRISP."
+		if w == "catch":
+			for i in 90: m.step(0.05)
+		for k in 6: await get_tree().process_frame
+		m.queue_redraw()
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_png("%s-%s.png" % [out, w])
+		m.queue_free()
+	get_tree().quit()

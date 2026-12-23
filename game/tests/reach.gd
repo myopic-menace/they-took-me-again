@@ -28,7 +28,7 @@ func go():
 			for c in seen:
 				if Vector2(c.x*.5+.25-t.at.x,c.y*.5+.25-t.at.z).length()<t.reach+0.35: 
 					var a=Vector3(c.x*.5+.25,0,c.y*.5+.25)
-					if t.has("door") or p.clear(a,t.at+(a-t.at).limit_length(.45)): ok=true;break
+					if t.has("door") or p.clear(a,t.at+(a-t.at).limit_length(t.get("near",.1))): ok=true;break
 			if not ok: bad.append(id)
 		print(n, ": ", seen.size(), " cells, ", stuckc, " tight, cannot reach ", bad)
 		if bad.size() + stuckc > 0:

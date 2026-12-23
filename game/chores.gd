@@ -1,0 +1,238 @@
+class_name Chores
+## Mom's chart: chores for Good Boy Points, and what the points buy. A chore works like a case without a question.
+
+const LIST := [
+	{"id": "c_trash", "chore": 1, "from": 1, "title": "Take the trash out", "lead": "\"It's by the side of the house, hon. It's been asking for you.\"",
+		"stops": [{"at": "normbin", "hint": "The trash cans are outside, on the left of the house.", "talk": [["Norb", "It's heavier than last week. And it's warm. Trash shouldn't be WARM."], ["Norb", "Lid on. Don't look back. Don't let it learn your name."]]}]},
+	{"id": "c_dishes", "chore": 2, "from": 1, "title": "Do the dishes", "lead": "\"There are only the nine casserole dishes, sweetie. And the one from upstairs. The OTHER upstairs.\"",
+		"stops": [{"at": "sink", "hint": "The kitchen sink. The kitchen's to the right of the front door.", "talk": [["Norb", "Okay, sink. It's just you, me, and whatever that is."]],
+			"play": {"title": "THE DISHES", "yes": "SPOTLESS.", "no": "STILL SPOTS.", "rounds": [["Scrub. In circles. Like a crop.", 0.22, 0.9], ["Something's stuck on. It's stuck on EMOTIONALLY.", 0.17, 1.1], ["Rinse. Don't make eye contact with the sponge.", 0.13, 1.25]]},
+			"then": [["Norb", "Done. My fingers are raisins. I've aged."]]}]},
+	{"id": "c_lids", "chore": 2, "from": 1, "title": "Match the Tupperware lids", "lead": "\"Every lid has a home, Norbert. EVERY lid.\"",
+		"stops": [{"at": "tupper", "hint": "The Tupperware's on the kitchen counter, next to the stove.", "talk": [["Norb", "Twelve lids. Six bowls. One ledger. The pressure's unbelievable."]], "mini": "pairs", "then": [["Norb", "They're all home. I feel... peace? Is that what that is?"]]}]},
+	{"id": "c_lawn", "chore": 3, "from": 2, "title": "Mow the lawn", "lead": "\"The grass is up to the gnomes' eyes. Ida's written to me about it. Twice.\"",
+		"stops": [{"at": "shed", "hint": "The mower's in the shed, behind the house on the left.", "talk": [["Norb", "Outside. On PURPOSE. With a machine that throws knives at the ground."]], "mini": "mow", "then": [["Norb", "It's shorter. It's all... shorter. I did that."], ["Mrs. Hendershot", "9:40 AM. Norbert Plunkett does something. I'll need a new page."]]}]},
+	{"id": "c_cat", "chore": 2, "from": 2, "title": "Brush Commander Biscuits", "lead": "\"He's a long haired cat, hon. He's not SUPPOSED to be round.\"",
+		"stops": [{"at": "cat", "place": "basement", "hint": "He's on my bed. It's his bed.", "talk": [["Norb", "Commander. Permission to brush?"]],
+			"play": {"title": "BRUSHING THE COMMANDER", "yes": "PURR.", "no": "HE SAW THAT.", "rounds": [["Start at the shoulders. Show respect.", 0.22, 0.85], ["Down the back. He's allowing it.", 0.17, 1.05], ["The belly. It's a trap. It's always a trap.", 0.11, 1.35]]},
+			"then": [["Norb", "There's enough here for a second cat. I'm keeping it. For science."]]}]},
+	{"id": "c_book", "chore": 2, "from": 2, "title": "Return the library book", "lead": "\"It's called So You Want To Leave The House. I got it out for you in 1998.\"",
+		"stops": [{"at": "@Ms. Quill", "hint": "Ms. Quill, at the library on Maple Street.", "talk": [["Norb", "I'm returning this. For my mother."], ["Ms. Quill", "This is twenty six years overdue, Mr. Plunkett."], ["Norb", "I'm a slow reader."], ["Ms. Quill", "The fine's four hundred and eleven dollars."], ["Norb", "..."], ["Ms. Quill", "...Did it work?"], ["Norb", "I'm standing here, aren't I?"], ["Ms. Quill", "So you are. We'll call it even."]]}]},
+	{"id": "c_fryer", "chore": 3, "from": 2, "title": "Help Wanda with the fryer", "lead": "\"Wanda's short handed on tender night. You like tenders. I'm told you've written about them.\"",
+		"stops": [{"at": "@Wanda", "hint": "Wanda, at The Greasy Comet. Bring your own bib.", "talk": [["Wanda", "Fryer's spitting again, sugar. Grab a basket and catch what you can."], ["Norb", "Wanda. I've been training for this my entire life."]], "mini": "catch", "then": [["Wanda", "Not bad, hon. You only ate six."], ["Norb", "Those were QUALITY CONTROL."]]}]},
+	{"id": "c_tuna", "chore": 1, "from": 3, "title": "Pick up the tuna", "lead": "\"Eight cans. The good tuna. Not the tuna with the drawing of a different fish.\"",
+		"stops": [{"at": "@Dot", "hint": "Dot, at the Gulp 'n' Go on Gravy Boulevard.", "talk": [["Norb", "Eight cans of tuna. The good tuna."], ["Dot", "We've got Tuna, Tunish, and Sea Meat."], ["Norb", "What's in the Sea Meat?"], ["Dot", "Sea."]]}]},
+	{"id": "c_dish", "chore": 1, "from": 3, "title": "Take Ida's dish back", "lead": "\"She'll say she didn't notice it was gone. She noticed.\"",
+		"stops": [{"at": "@Mrs. Hendershot", "hint": "Mrs. Hendershot. Next door. She already knows I'm coming.", "talk": [["Mrs. Hendershot", "You're late. I had you down for ten past."], ["Norb", "Your dish, ma'am."], ["Mrs. Hendershot", "Forty one days. There's a chip."], ["Norb", "That chip's from 1987. There's a PHOTO of that chip."], ["Mrs. Hendershot", "...You've been paying attention. Good boy."]]}]},
+	{"id": "c_cables", "chore": 2, "from": 3, "title": "Help Kiran with a drawer", "lead": "\"That nice Kiran's got a drawer of cables. He sounded frightened.\"",
+		"stops": [{"at": "@Kiran", "hint": "Kiran, at Circuit Barn, on the east end of Maple Street.", "talk": [["Kiran", "I opened it this morning. It's... it's gotten bigger, man."], ["Norb", "Step back, Kiran. This is what I'm FOR."]], "mini": "cables", "then": [["Kiran", "It's a drawer again. How do you DO that?"], ["Norb", "You listen to the cables. The cables want to be straight."], ["Kiran", "I don't like that sentence."]]}]},
+	{"id": "c_pillow", "chore": 2, "since": "busride", "title": "Buy Mom a pillow", "lead": "\"From the lady, not the man. She's having a hard year.\"",
+		"stops": [{"at": "@The Mattress Queen", "place": "east", "hint": "Mattress Queen, on Route 9. The purple one.", "talk": [["Norb", "One pillow, please."], ["The Mattress Queen", "A... you want to BUY something?"], ["The Mattress Queen", "Thirty years. Thirty YEARS. Hold on. I've got to find the till. I've got to find out if we HAVE a till."], ["Norb", "Is it over there, under the cobweb?"], ["The Mattress Queen", "I'm going to walk past his window with this RECEIPT."]]}]},
+	{"id": "c_lanes", "chore": 3, "from": 4, "title": "Stack the tenders", "lead": "\"Wanda needs somebody with steady hands. I said you'd once held a soda for nine hours.\"",
+		"stops": [{"at": "@Wanda", "hint": "Wanda, at The Greasy Comet.", "talk": [["Wanda", "I need these tenders stacked, hon. HIGH. And don't ask me what for."], ["Norb", "What f..."], ["Wanda", "Don't ask me what for."]], "mini": "stack", "then": [["Norb", "It's beautiful. It could support a small roof."], ["Wanda", "It might have to, sugar."]]}]},
+	{"id": "c_casserole", "chore": 3, "from": 7, "title": "Run a casserole over to Glorna", "lead": "\"It's only four light years, and it's still warm.\"",
+		"stops": [{"at": "@Glorna", "place": "home", "hint": "Through Lane 13, and up Mild Street. Glorna's kitchen.", "talk": [["Norb", "Delivery. Tuna. Heavy on the crumbs."], ["Glorna", "Oh, she's put the CRUNCHY bits on. That woman's a saint. Did you eat?"], ["Norb", "I'm fine."], ["Glorna", "You're all corners. Sit. Sit DOWN."], ["Norb", "...I've got two of them now."]]}]},
+	{"id": "c_zib", "chore": 3, "from": 7, "title": "Get Zib a haircut", "lead": "\"His mother asked me to ask you to ask him.\"",
+		"stops": [{"at": "@Zib", "place": "basement", "hint": "Zib's in the basement, where I left him.", "talk": [["Norb", "Zib. Your mother says you need a haircut."], ["Zib", "I don't have hair. This is a BEARD. It's glued on. I admire you."], ["Norb", "..."], ["Norb", "I'm telling them you said no."]]}]},
+]
+
+## [id, name, cost, words, kind]
+const REWARDS := [
+	["tenders", "Basket of tenders", 1, "Hot, golden, and shaped like dinosaurs. Fills up fizz and nerve. Buy as many as you like.", "food"],
+	["propeller", "Propeller beanie", 2, "Lift: none. Drag: considerable.", "hat"],
+	["deerstalker", "Detective hat", 3, "Elementary. That's the school I got it from.", "hat"],
+	["wizard", "Wizard hat", 3, "I cast LOCKED DOOR.", "hat"],
+	["viking", "Viking helmet", 3, "Historically inaccurate. I've written to them about it.", "hat"],
+	["tophat", "Top hat", 3, "For formal abductions.", "hat"],
+	["lava", "Lava lamp", 2, "It moves like it's thinking. We have that in common.", "decor"],
+	["beanbag", "Bean bag", 2, "Getting in: easy. Getting out: a two day event.", "decor"],
+	["fish", "Roswell the fish", 3, "He's seen things. Three seconds ago.", "decor"],
+	["neon", "Neon sign: TRUTH", 3, "It hums louder than the radio.", "decor"],
+	["disco", "Mirror ball", 3, "For when a breakthrough needs a dance.", "decor"],
+	["cabinet9", "Arcade cabinet", 4, "GNOME INVADERS. Somebody's already got the high score. It's \"MOM\".", "decor"],
+]
+
+
+static func find(id: String) -> Dictionary:
+	for c: Dictionary in LIST:
+		if c.id == id:
+			return c
+	return {}
+
+
+static func reward(id: String) -> Array:
+	for r: Array in REWARDS:
+		if r[0] == id:
+			return r
+	return []
+
+
+static func open() -> Array:
+	return LIST.filter(func(c: Dictionary) -> bool: return Cases.is_open(c.id))
+
+
+static func left() -> int:
+	return open().filter(func(c: Dictionary) -> bool: return int(G.cases.get(c.id, 0)) >= 0).size()
+
+
+static func play(which: String) -> Mini:
+	match which:
+		"mow": return Mini2.Mow.new()
+		"pairs": return Mini2.Pairs.new()
+		"catch": return Mini2.Catch.new()
+		"stack": return Mini2.Stack.new({"title": "THE TENDER TOWER", "yes": "CRISP.", "no": "TIMBER.", "done": "LOAD BEARING.", "layers": 8})
+		"cables": return Wednesday.Pipes.new({"title": "THE CABLE DRAWER", "to": "WALL SOCKET", "from": "PLUG", "won": "IT'S ALIVE.", "color": "7ac8ff", "hint": "%s turns a cable. Get from the plug to the socket."})
+	return Mini.new()
+
+
+## What he has bought, where it goes in the basement.
+static func furnish(p: Place) -> void:
+	for q: Array in [["lava", "lavalamp", 4.45, 1.3, 0, "Lava lamp", "The red bit's winning."], ["beanbag", "beanbag", 7.3, 6.9, 0, "Bean bag", "I'm not sitting in that. I've got plans this week."],
+			["fish", "fishtank", 1.5, 5.6, 90, "Roswell", "He crashed here in '47. He's a goldfish. He's very old."], ["neon", "neontruth", 5.3, 1.08, 0, "Neon sign", "\"TRUTH.\" The T flickers. So it mostly says \"RUTH\". Who's RUTH?"],
+			["disco", "mirrorball", 5.2, 4.9, 0, "Mirror ball", "I had one party. It was me. I left early."], ["cabinet9", "arcade", 9.2, 7.9, 270, "Gnome Invaders", "High score: MOM. Second: MOM. Third: a cat, I think."]]:
+		if q[0] in G.owned and not p.things.has("own_" + q[0]):
+			p.put(q[1], q[2], q[3], q[4], {}, Places.u("own_" + q[0], q[5], q[6], {"free": q[0] in ["disco", "neon"], "reach": 1.5}))
+			p._mark_paths()
+
+
+# ================================================================ the page
+
+class Page extends Mini:
+	var shop := false
+	var at_ := 0
+	var said := ""
+
+	func auto() -> void:
+		end()
+
+	func rows() -> Array:
+		return Chores.REWARDS if shop else Chores.open()
+
+	func row(i: int) -> Rect2:
+		return Rect2(area.position + Vector2(20, 100 + i * 29), Vector2(400, 27))
+
+	func _input(e: InputEvent) -> void:
+		if ended:
+			return
+		var n := maxi(1, rows().size())
+		if e.is_action_pressed("g_down"): at_ = (at_ + 1) % n
+		elif e.is_action_pressed("g_up"): at_ = (at_ + n - 1) % n
+		elif e.is_action_pressed("g_next") or e.is_action_pressed("g_right") or e.is_action_pressed("g_left"):
+			get_viewport().set_input_as_handled()
+			flip_page()
+		elif e.is_action_pressed("g_use"):
+			get_viewport().set_input_as_handled()
+			choose()
+		elif e.is_action_pressed("g_back") or e.is_action_pressed("g_board"):
+			get_viewport().set_input_as_handled()
+			end()
+		elif e is InputEventMouseMotion:
+			for i in n:
+				if row(i).has_point(e.position): at_ = i
+		elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
+			for k in 2:
+				if tab(k).has_point(e.position) and shop != (k == 1): flip_page()
+			for i in n:
+				if row(i).has_point(e.position):
+					at_ = i
+					choose()
+
+	func tab(k: int) -> Rect2:
+		return Rect2(area.position + Vector2(20 + k * 204, 58), Vector2(196, 34))
+
+	func flip_page() -> void:
+		shop = not shop
+		at_ = 0
+		said = ""
+		Sound.play("tick")
+
+	func choose() -> void:
+		if at_ >= rows().size():
+			return
+		if not shop:
+			var c: Dictionary = rows()[at_]
+			if int(G.cases.get(c.id, 0)) < 0:
+				return
+			G.follow = "" if G.follow == c.id else c.id
+			Sound.play("item" if G.follow != "" else "tick")
+			return
+		var r: Array = rows()[at_]
+		if r[4] == "hat" and r[0] in G.owned:
+			G.looks["pick"] = "" if G.looks.get("pick", "") == r[0] else r[0]
+			Sound.play("item")
+			Game.me.dress("pick", G.looks["pick"])
+			return
+		if r[0] in G.owned:
+			said = "\"You've got one, hon. It's in the basement.\""
+			return
+		if G.points < int(r[2]):
+			said = "\"Not yet, sweetie. Do a chore.\""
+			Sound.play("bonk", -8.0)
+			return
+		G.points -= int(r[2])
+		Sound.play("win")
+		if r[4] == "food":
+			G.fizz = 1.0
+			G.nerve = 1.0
+			said = "Four out of four chicken. I'm whole again."
+		else:
+			G.owned.append(r[0])
+			said = "\"It's on your head, hon.\"" if r[4] == "hat" else "\"I put it downstairs for you.\""
+			if r[4] == "hat":
+				Game.me.dress("pick", r[0])
+			elif G.place == "basement":
+				Chores.furnish(Game.me.place)
+		G.save()
+
+	func _draw() -> void:
+		draw_rect(Rect2(Vector2.ZERO, size), Color(0, 0, 0, 0.62))
+		draw_rect(area.grow(6), Color("8a6a4a"))
+		draw_rect(area, Color("f0ead6"))
+		var ink := Color("2a2420")
+		var blue := Color("23407a")
+		text(area.position + Vector2(22, 42), "NORBERT'S GOOD BOY POINTS", 32, Color("a83028"), Kit.title)
+		text(area.position + Vector2(640, 42), "%d point%s" % [G.points, "" if G.points == 1 else "s"], 32, blue, Kit.title)
+		for k in 2:
+			var on := shop == (k == 1)
+			draw_rect(tab(k), Color("c8b48a") if on else Color("ded4b8"))
+			middle(tab(k).position + Vector2(98, 25), ["Chores", "Rewards"][k], 24, ink if on else ink.lightened(0.35), Kit.bold)
+		var l := rows()
+		at_ = mini(at_, maxi(0, l.size() - 1))
+		for i in l.size():
+			var r := row(i)
+			var name_: String = l[i][1] if shop else l[i].title
+			var done: bool = (l[i][0] in G.owned) if shop else int(G.cases.get(l[i].id, 0)) < 0
+			if i == at_:
+				draw_rect(r, Color("ffe89a"))
+				draw_rect(r, Color("a83028"), false, 2)
+			text(r.position + Vector2(8, 21), name_, 23, ink.lightened(0.45) if done and not (shop and l[i][4] == "hat") else ink, Kit.hand)
+			var cost: int = int(l[i][2]) if shop else int(l[i].chore)
+			if done:
+				text(r.position + Vector2(300, 21), ("wearing" if G.looks.get("pick", "") == l[i][0] else "owned") if shop else "done!", 21, Color("3a7a3a"), Kit.hand)
+			else:
+				for j in cost:
+					_star(r.position + Vector2(384 - j * 22, 13), 10, Color("e0a820"))
+			if not shop and G.follow == l[i].id:
+				draw_circle(r.position + Vector2(-8, 14), 6, Color("d8322a"))
+		var x := area.position + Vector2(450, 100)
+		draw_rect(Rect2(x, Vector2(410, 330)), Color("fffdf2"))
+		draw_rect(Rect2(x, Vector2(410, 330)), Color("c8b48a"), false, 2)
+		if l.is_empty():
+			return
+		var it: Variant = l[at_]
+		draw_multiline_string(Kit.bold, x + Vector2(18, 36), it[1] if shop else it.title, HORIZONTAL_ALIGNMENT_LEFT, 374, 28, 2, ink)
+		draw_multiline_string(Kit.hand, x + Vector2(18, 108), it[3] if shop else it.lead, HORIZONTAL_ALIGNMENT_LEFT, 374, 24, 5, blue)
+		if not shop:
+			var n := Cases.next(it.id)
+			draw_multiline_string(Kit.ui, x + Vector2(18, 240), n.get("hint", "Thank you, sweetheart. Love, Mom."), HORIZONTAL_ALIGNMENT_LEFT, 374, 22, 4, ink)
+		elif said != "":
+			draw_multiline_string(Kit.hand, x + Vector2(18, 262), said, HORIZONTAL_ALIGNMENT_LEFT, 374, 24, 3, Color("a83028"))
+		var use_ := ("%s puts it on or takes it off" if it[4] == "hat" and it[0] in G.owned else "%s buys it") if shop else "%s follows the chore, or drops it"
+		middle(Vector2(area.get_center().x, area.end.y - 20), "%s.  Left and right turn the page.  %s closes." % [use_ % Controls.key("use"), Controls.key("back")], 21, ink.lightened(0.2))
+
+	func _star(p: Vector2, r: float, c: Color) -> void:
+		var pts := PackedVector2Array()
+		for i in 10:
+			var a := -PI / 2 + i * PI / 5
+			pts.append(p + Vector2(cos(a), sin(a)) * (r if i % 2 == 0 else r * 0.45))
+		draw_colored_polygon(pts, c)

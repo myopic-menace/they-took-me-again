@@ -174,7 +174,7 @@ const LIST := [
 	{"id": "room6", "since": "busride", "title": "Room 6", "lead": "Brad's car has been outside the motel for a month. What's a debunker doing on Route 9 every night?",
 		"stops": [
 			{"at": "bradcar9", "place": "east", "hint": "Brad's yellow hatchback is outside The Restless Inn, on Route 9.", "talk": [["Norb", "Brad's car. Parking slip: Room 6. A blanket. Nine empty batteries. And a book: \"So You've Seen A Light\"."], ["Norb", "Research, Brad? Know thy enemy?"]]},
-			{"at": "room6", "place": "east", "hint": "Knock on Room 6.", "talk": [["Norb", "Room service."], ["Brad", "I didn't order anything."], ["Norb", "It's... tenders."], ["Brad", "...What kind?"], ["Norb", "DINO."], ["Brad", "Hang on. Hang on, I'm coming."]]},
+			{"at": "room6", "place": "east", "hint": "Knock on Room 6.", "cast": true, "talk": [["Norb", "Room service."], ["Brad", "I didn't order anything."], ["Norb", "It's... tenders."], ["Brad", "...What kind?"], ["Norb", "DINO."], ["Brad", "Hang on. Hang on, I'm coming."]]},
 			{"at": "bradcam", "place": "east", "hint": "Look round Brad's room.", "talk": [["Norb", "A camera. Pointed at the sky. Nine hundred hours of SKY."], ["Brad", "Dude. Where are the tenders?"], ["Norb", "There are no tenders, Brad. There never WERE. What's all this?"]]}],
 		"at": "@Brad", "place": "east", "hint": "Ask Brad what he's doing here.", "talk": [["Brad", "It's for a video. It's a bit. It's a debunking bit."]],
 		"q": ["You're a spy for the Bureau", "You're behind on rent", "You BELIEVE"], "right": 2,
@@ -189,7 +189,7 @@ static func find(id: String) -> Dictionary:
 	for c: Dictionary in LIST:
 		if c.id == id:
 			return c
-	return {}
+	return Chores.find(id)
 
 
 ## Where a case goes next: {at, hint}. Nothing once it is closed.

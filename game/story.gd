@@ -20,6 +20,13 @@ var wed: Wednesday
 var right := -1
 
 
+## The steps hold on to this node, and this node to the steps. Let go before quitting.
+func let_go() -> void:
+	now = {"id": "bye"}
+	steps = []
+	wed = null
+
+
 func _init() -> void:
 	wed = Wednesday.new(self)
 	var parts := [[1, _one()], [2, _two()], [3, _three() + wed.steps()], [4, _four()], [5, _five()], [6, _six()]]
@@ -144,11 +151,12 @@ func _next() -> void:
 
 func use(id: String) -> void:
 	var on: Dictionary = now.get("on", {})
-	if on.has(id):
+	var c := case_at(id)
+	# somebody the story has words for, but the case he is following needs more
+	if on.has(id) and (c == "" or c != G.follow or id == goal_id()):
 		await on[id].call()
 		_check()
 		return
-	var c := case_at(id)
 	if c != "":
 		await _case(c)
 		_check()
@@ -190,6 +198,11 @@ func use(id: String) -> void:
 		"radio":
 			await g.play(Mini.Radio.new({"at": 200.0}))
 		"cork": await g.papers("board")
+		"chart":
+			if G.did("files"):
+				await g.play(Chores.Page.new())
+			else:
+				g.bark("Mom's chart. \"GOOD BOY POINTS\". I'm THIRTY FOUR. ...What do I get for ten?")
 		"cabinet": await g.papers("files" if G.did("files") else "board")
 		"minifridge", "fizz":
 			G.fizz = 1.0
@@ -240,12 +253,12 @@ func _travel(p: String, spot: String) -> void:
 # ---------------------------------------------------------------- the basement files
 
 func cases_open() -> bool:
-	return G.did("files") and not now.get("no_cases", false) and g.guards.is_empty()
+	return G.did("files") and not now.get("no_cases", false) and not now.has("grounded") and g.guards.is_empty()
 
 
 ## The case that wants this thing looked at next: the one he is following first, then any.
 func case_at(id: String) -> String:
-	if not cases_open() or G.place not in ["pudding", "basement", "east"]:
+	if not cases_open() or G.place not in ["pudding", "basement", "east", "home"]:
 		return ""
 	var l: Array = [G.follow] if G.follow != "" else []
 	for c: Dictionary in Cases.LIST:
@@ -276,14 +289,24 @@ func _case(k: String) -> void:
 		G.follow = k
 	if n < c.stops.size():
 		var s: Dictionary = c.stops[n]
-		if n == 0:
+		if n == 0 and not c.has("chore"):
 			Sound.play("clue")
 			g.ui.toast("Case opened: " + c.title, c.lead, UI.AMBER)
 		await _case_talk(s.talk)
-		if s.has("play"):
-			await g.play(Mini.Timing.new(s.play))
+		if s.has("play") or s.has("mini"):
+			await g.play(Mini.Timing.new(s.play) if s.has("play") else Chores.play(s.mini))
 			await _case_talk(s.then)
+		if c.has("chore") and n + 1 == c.stops.size():
+			G.cases[k] = -1
+			G.follow = ""
+			G.points += int(c.chore)
+			Sound.play("win")
+			g.ui.toast("Chore done: " + c.title, "+%d Good Boy Point%s. Spend them at Mom's chart, in the kitchen." % [c.chore, "" if c.chore == 1 else "s"], UI.AMBER)
+			G.save()
+			return
 		G.cases[k] = n + 1
+		if s.has("cast"):
+			people(G.place)
 		G.save()
 		return
 	await _case_talk(c.talk)
@@ -490,6 +513,7 @@ func verb(id: String) -> String:
 		"radio": return "Tune the radio"
 		"cork": return "Look at The Board"
 		"cabinet": return "Open the case files"
+		"chart": return "Look at Mom's chart"
 		"minifridge", "fizz": return "Have a Mountain Fizz"
 		"cat", "zcat": return "Pet " + g.place.things[id].name
 		"farmsign": return "Walk to Tillery Farm"
@@ -641,6 +665,8 @@ func people(p: String) -> void:
 	if p == "pudding" and G.did("party"):
 		pl.unlock("bingodoor")
 		_decorate()
+	if p == "basement":
+		Chores.furnish(pl)
 	if p == "basement" and at_least("signs"):
 		pl.unlock("storage_door")
 

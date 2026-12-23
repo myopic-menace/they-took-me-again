@@ -346,6 +346,47 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 			m.box(v(0, 0.45, -0.1), v(0.6, 0.9, 0.12), WOOD, 1)
 			m.at(v(0, 0.55, 0.05), v(-90, 0, 0)).cyl(v(0, -0.06, 0), 0.3, 0.3, 0.16, Color("3f8a52"), 0, 0, 16).cyl(v(0, -0.07, 0), 0.12, 0.12, 0.19, STEEL).at()
 			m.bar(v(0.28, 0.4, 0.1), v(0.6, 0.05, 0.5), 0.035, Color("3f8a52"))
+		"lavalamp":
+			m.size = v(0.3, 0.9, 0.3)
+			m.cyl(v(0, 0, 0), 0.13, 0.08, 0.16, Color("8c9296"))
+			m.cyl(v(0, 0.16, 0), 0.09, 0.055, 0.42, Color("5a2a7a"), 0, 0.7)
+			for i in 4:
+				m.ball(v(sin(i * 2.0) * 0.03, 0.22 + i * 0.1, cos(i * 2.0) * 0.03 + 0.03), v(0.055, 0.05, 0.055), Color("ff6a4a"), 0, 1.6)
+			m.cyl(v(0, 0.58, 0), 0.06, 0.04, 0.1, Color("8c9296"))
+			m.light(v(0, 0.5, 0.2), Color("ff7a5a"), 0.9, 2.6)
+		"beanbag":
+			m.size = v(0.95, 0.6, 0.95)
+			var w := col if has else Color("4a7a5a")
+			m.ball(v(0, 0.24, 0), v(0.52, 0.27, 0.5), w, 15)
+			m.ball(v(0, 0.45, -0.2), v(0.36, 0.28, 0.26), w.lightened(0.05), 15)
+		"fishtank":
+			m.size = v(0.9, 1.3, 0.45)
+			m.box(v(0, 0.35, 0), v(0.9, 0.7, 0.45), Color("4b3426"), 1)
+			m.box(v(0, 0.98, 0), v(0.86, 0.5, 0.4), Color("5ab8d0"), 19, 0.55)
+			m.box(v(0, 1.25, 0), v(0.9, 0.06, 0.45), BLACK)
+			m.box(v(0, 0.76, 0.2), v(0.84, 0.07, 0.02), Color("d8c08a"), 12, 0.2)
+			m.ball(v(0.12, 1.0, 0.21), v(0.09, 0.06, 0.02), Color("ff9a30"), 0, 1.0)
+			m.bar(v(0.05, 1.0, 0.21), v(-0.04, 1.03, 0.21), 0.05, Color("ff9a30"), 0, 1.0, 4, 0.02)
+			m.cyl(v(-0.25, 0.78, 0.16), 0.1, 0.04, 0.09, Color("9aa2a8"), 0, 0.3)
+			m.light(v(0, 1.0, 0.5), Color("7ad8f0"), 0.9, 3.0)
+		"neontruth":
+			m.size = v(0, 0, 0)
+			m.box(v(0, 2.1, 0.03), v(1.5, 0.5, 0.04), Color("1c1a20"))
+			m.say(v(0, 2.1, 0.07), v(0, 0, 0), "TRUTH", 0.42, Color("ff9ac8"), "title")
+			m.light(v(0, 2.0, 0.6), Color("ff6ab0"), 1.4, 4.0)
+		"mirrorball":
+			m.size = v(0, 0, 0)
+			m.bar(v(0, 2.0, 0), v(0, 2.6, 0), 0.01, STEEL)
+			m.ball(v(0, 1.85, 0), v(0.22, 0.22, 0.22), Color("d0dce4"), 14, 0.35, 8, 14)
+			for i in 6:
+				m.light(v(cos(i * TAU / 6) * 1.7, 0.5, sin(i * TAU / 6) * 1.5), [Color("ff6a8a"), Color("6ac8ff"), Color("ffd86a")][i % 3], 0.5, 1.5)
+		"chart": # gold stars, in columns
+			m.size = v(0, 0, 0)
+			m.box(v(0, 1.55, 0.03), v(0.9, 1.1, 0.03), Color("f4eed8"))
+			m.box(v(0, 1.98, 0.05), v(0.84, 0.16, 0.01), Color("c84a42"))
+			for i in 20:
+				if (i * 7) % 5 != 0:
+					m.ball(v(-0.33 + (i % 5) * 0.165, 1.78 - (i / 5) * 0.2, 0.05), v(0.05, 0.05, 0.012), Color("f0b820"), 0, 0.4, 4, 5)
 		"trophycup":
 			m.size = v(0, 0, 0)
 			m.box(v(0, 0.06, 0), v(0.22, 0.12, 0.22), BLACK)
