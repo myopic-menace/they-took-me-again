@@ -55,7 +55,7 @@ static func _shop(p: Place) -> void:
 	p.put("bar", 38.0, 6.6, 0, {"w": 5.0, "c": "6a5a8a"})
 	p.put("poster", 34.4, 4.08, 0, {"c": "e8d8a8", "t": "TODAY'S\nSPECIAL:\nTHURSDAY", "px": 0.16}, u("moonspecial", "Specials board", "\"TODAY'S SPECIAL: THURSDAY.\" It's been Thursday since 1972.", {"reach": 1.8}))
 	p.put("poster", 42.4, 4.08, 0, {"c": "2a3a6a", "t": "WISH YOU\nWERE\nHEAVIER", "px": 0.17, "tc": "f0e8c8"}, u("moonposter", "Tourist poster", "\"THE MOON. WISH YOU WERE HEAVIER.\"", {"reach": 1.8}))
-	p.put("cheese", 34.0, 10.6, 90, {}, u("mooncheese", "Cheese counter", "\"GENUINE MOON CHEESE.\" So it ISN'T made of cheese. It just SELLS it. I've got nine blog posts to take down."))
+	p.put("cheese", 34.0, 10.6, 90, {}, u("mooncheese", "Cheese counter", "\"GENUINE MOON CHEESE.\" So it ISN'T made of cheese. It just SELLS it. I've got seventeen blog posts to take down."))
 	p.put("shoprack", 33.0, 13.4, 90, {}, u("moongifts", "Tiny moons", "Tiny moons. \"MADE IN OHIO.\""))
 	p.put("shoprack", 44.3, 13.8, 270)
 	p.put("table", 37.0, 11.0, 0, {"w": 1.2, "d": 1.0})
@@ -232,7 +232,7 @@ static func _arcade(p: Place) -> void:
 		p.put("arcade", 54.0 + i * 1.6, 5.9, 0, {"t": names[i], "c": ["3a7a4a", "3a3a7a", "7a3a4a", "4a6a2a", "6a4a7a"][i]}, u("cab%d" % i, names[i].capitalize(), ["", "High score: MOM.", "High score: MOM. Bonus level: MOM.", "High score: MOM. She got the STRIPES.", "High score: MOM. Second: also MOM."][i], {"reach": 1.4}))
 	p.put("claw", 63.6, 6.0, 0, {}, u("claw", "Grabduction", "", {"reach": 1.5}))
 	p.put("claw", 65.2, 6.0, 0, {"c": "4a8ac8"})
-	p.put("prizes", 64.6, 11.2, 0, {}, u("prizes", "Prize counter", "One comb: forty tickets. One radio: nine million tickets. Somebody's reserved the disco lights.", {"reach": 1.9}))
+	p.put("prizes", 64.6, 11.2, 0, {}, u("prizes", "Prize counter", "One comb: sixty five tickets. One radio: nine million tickets. Somebody's reserved the disco lights.", {"reach": 1.9}))
 	for i in 3:
 		p.put("arcade", 52.7, 9.0 + i * 1.7, 90, {"c": "5a2a6a", "t": "OUT OF ORDER"})
 	p.put("bulb", 57.0, 9.0, 0, {"lc": "a08aff", "e": 1.4, "r": 7.0}, {"free": true})
@@ -268,7 +268,7 @@ static func _south(p: Place) -> void:
 	p.put("vending", 35.6, 37.0, 90, {"t": "GUM", "c": "8a4a6a"}, u("gumvend", "Vending machine", "Gum. Used."))
 	p.put("tube", 41.0, 41.0, 0, {"lc": "ffe8dc", "e": 1.3}, {"free": true})
 	# security, such as it is
-	p.put("monitors", 56.6, 34.7, 0, {}, u("mallmonitors", "Security screens", "Nine cameras. Nine pictures of nobody. In one of them, nobody's WAVING.", {"reach": 1.9}))
+	p.put("monitors", 56.6, 34.7, 0, {}, u("mallmonitors", "Security screens", "Seven cameras. Seven pictures of nobody. In one of them, nobody's WAVING.", {"reach": 1.9}))
 	p.put("desk", 56.8, 39.0, 0, {"c": "5a5a60"})
 	p.put("filing", 50.0, 37.0, 90, {}, u("mallfiling", "Filing cabinet", "\"BANNED.\" There's one file. It's a pigeon."))
 	p.put("tube", 54.0, 41.0, 0, {"lc": "e8f0ff", "e": 1.2}, {"free": true})

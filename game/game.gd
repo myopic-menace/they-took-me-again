@@ -854,7 +854,7 @@ func _draw_cone(q: Dictionary, reach: float) -> void:
 	im.surface_end()
 
 
-const ACTUALLYS := ["Well, ACTUALLY, it's a trilby.", "A common misconception. Let me explain.", "There are nine kinds of saucer. One:", "First, some background on the Roswell filing system.", "You'd know this if you'd read my pamphlet.", "I'll keep it brief. It began in 1947.", "No, see, a tomato is legally a vegetable.", "It's pronounced \"jif\". I have a chart.", "Technically, Frankenstein was the landlord."]
+const ACTUALLYS := ["Well, ACTUALLY, it's a trilby.", "A common misconception. Let me explain.", "There are fourteen kinds of saucer. One:", "First, some background on the Roswell filing system.", "You'd know this if you'd read my pamphlet.", "I'll keep it brief. It began in 1947.", "No, see, a tomato is legally a vegetable.", "It's pronounced \"jif\". I have a chart.", "Technically, Frankenstein was the landlord.", "I timed it. It's four minutes, if you hold your questions.", "Page one. There are sixty one pages.", "You're nodding. That's good. Keep NODDING.", "I'll do the short version. The long one's got an intermission.", "Napoleon was average height. His hat was SHORT.", "A strawberry isn't a berry. A banana IS. Sleep on THAT."]
 
 
 func _lecture(dt: float) -> void:

@@ -131,7 +131,7 @@ const LIST := [
 	{"id": "guru", "place": "hill", "who": "The Guru", "chair": [6.4, 19.4, 225], "title": "Four In, Four Out", "at": "12:00",
 		"from": "WPUD Hill. Noon. They say he hasn't moved since 2009. Well. We'll SEE.",
 		"log": [["12:01", "He's breathing. Four in. Four out. That's EIGHT. I've done the math.", {"pose": "sit"}],
-			["12:06", "There's a bee on his nose. He didn't flinch. The BEE flinched.", {"pose": "sit"}],
+			["12:06", "There's a moth on his nose. He didn't flinch. The MOTH flinched.", {"pose": "sit"}],
 			["12:11", "He's opened one eye. He's looked at his wrist. There's no WATCH on it.", {"pose": "type"}],
 			["12:14", "He's got a sandwich. It came out of a BRIEFCASE.", {"pose": "type", "sound": "tick"}],
 			["12:15", "He's cut it in half. He's filed the other half. Under \"T\".", {"pose": "type"}]],
