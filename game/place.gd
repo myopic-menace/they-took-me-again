@@ -269,10 +269,10 @@ func finish() -> void:
 				_outdoors.append([n, rooms[back].house])
 		var at := n.position + n.basis.z.normalized() * 0.3
 		var r := room_of(at)
-		if r < 0:
+		if r < 0 and (key != "lint" or n.find_children("*", "Label3D", true, false).is_empty() or (n.get_meta("size", Vector3.ONE) as Vector3).x > 7.0): # no rooms down there, but writing shows in the dark
 			continue
 		var hang: Variant = null
-		if n.has_meta("wall"):
+		if n.has_meta("wall") and r >= 0:
 			var side := absf(n.basis.z.normalized().x) > 0.7
 			hang = [rooms[r].house, 1 if side else 0, roundi(n.position.x if side else n.position.z)]
 		_indoors.append([n, cell(at), hang])
@@ -705,7 +705,7 @@ func _hide_unseen() -> void:
 		var on := false
 		for o: Vector2i in [Vector2i.ZERO, Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
 			var z := c + o
-			if z.x >= 0 and z.y >= 0 and z.x < w * 2 and z.y < d * 2 and _img[z.y * w * 2 + z.x] >= (40 if room_at[(z.y >> 1) * w + (z.x >> 1)] >= 0 else 300):
+			if z.x >= 0 and z.y >= 0 and z.x < w * 2 and z.y < d * 2 and _img[z.y * w * 2 + z.x] >= (40 if room_at[(z.y >> 1) * w + (z.x >> 1)] >= 0 or key == "lint" else 300):
 				on = true
 				break
 		if on and q[2] != null and q[2][0] == inside_house and inside >= 0:

@@ -135,6 +135,10 @@ static func sleep(s: Story, id: String) -> void:
 	g.norb.position = Vector3(1.95, 0.5, 7.5)
 	g.norb.turn(0.0, true)
 	g.norb.pose = "lie"
+	if G.flags.has("lt_told"): # he's got manners, and somebody to use them on
+		await s.say("Norb", "Goodnight, Maurice.")
+		await s.say("Maurice", "Goodnight, Norbert.")
+		g.hush()
 	Sound.play("sleep")
 	await g.wait(1.2)
 	await g.ui.fade(1.0, 1.2)

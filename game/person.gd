@@ -59,6 +59,8 @@ func _build() -> void:
 		_build_vleem()
 	elif look.has("goose"):
 		_build_goose()
+	elif look.has("sock"):
+		_build_sock()
 	else:
 		_build_human()
 	scale = Vector3.ONE * tall
@@ -185,14 +187,84 @@ func _build_human() -> void:
 		_shin.append(_part(l, Vector3(0, -0.37, 0), func(m: Kit.Mesher) -> void:
 			var bare := shorts or dress
 			m.soft(Vector3(0, -0.15, 0), Vector3(0.13, 0.34, 0.14), 0.05, skin if bare else pants, 15)
-			if look.has("socks"):
+			if look.has("socks") and not (x > 0.0 and look.has("one_sock")):
 				m.soft(Vector3(0, -0.24, 0), Vector3(0.14, 0.2, 0.15), 0.05, _c("socks", "e8e4d8"), 15)
 			if look.has("sandals"):
-				m.soft(Vector3(0, -0.355, 0.05), Vector3(0.12, 0.08, 0.25), 0.035, _c("socks", "e8e4d8"))
+				m.soft(Vector3(0, -0.355, 0.05), Vector3(0.12, 0.08, 0.25), 0.035, skin if x > 0.0 and look.has("one_sock") else _c("socks", "e8e4d8"))
 				m.box(Vector3(0, -0.385, 0.05), Vector3(0.14, 0.03, 0.28), Color("5a3c26"))
 				m.box(Vector3(0, -0.33, 0.09), Vector3(0.135, 0.05, 0.05), Color("5a3c26"))
 			else:
 				m.soft(Vector3(0, -0.355, 0.045), Vector3(0.13, 0.1, 0.27), 0.045, shoe)))
+
+
+## A sock, stood on its own foot. The face is where the ankle was.
+func _build_sock() -> void:
+	var c := _c("sock", "e8e4d8")
+	var d := _c("trim", "c84a4a")
+	_hip_y = 0.17
+	_hips = _part(self, Vector3(0, _hip_y, 0), func(m: Kit.Mesher) -> void:
+		m.ball(Vector3(0, 0, 0.17), Vector3(0.24, 0.17, 0.4), c, 15).ball(Vector3(0, 0.0, 0.42), Vector3(0.2, 0.15, 0.17), d, 15).ball(Vector3(0, 0.03, -0.12), Vector3(0.23, 0.19, 0.18), d, 15))
+	_torso = _part(_hips, Vector3(0, 0.05, -0.05), func(m: Kit.Mesher) -> void:
+		m.cyl(Vector3.ZERO, 0.22, 0.25, 1.06, c, 15, 0, 16)
+		if look.get("knit", "") == "darn":
+			m.box(Vector3(0.1, 0.62, 0.22), Vector3(0.24, 0.24, 0.05), d, 16)
+			for i in 4: m.box(Vector3(0.0 + i * 0.066, 0.75, 0.25), Vector3(0.012, 0.06, 0.01), Color("2a2a2e"))
+		if look.get("knit", "") == "stripes":
+			for i in 3: m.cyl(Vector3(0, 0.18 + i * 0.28, 0), 0.24, 0.245, 0.12, d, 15, 0, 16))
+	_head = _part(_torso, Vector3(0, 1.04, 0), func(m: Kit.Mesher) -> void:
+		for i in 16: m.bar(Vector3(cos(i * TAU / 16) * 0.3, 0.67, sin(i * TAU / 16) * 0.3), Vector3(cos(i * TAU / 16) * 0.305, 0.82, sin(i * TAU / 16) * 0.305), 0.013, d.darkened(0.2), 0, 0, 4)
+		match look.get("wears", ""):
+			"crown":
+				m.cyl(Vector3(0, 0.84, 0), 0.27, 0.3, 0.12, Color("e8b83a"), 0, 0.15, 21)
+				for i in 10: m.ball(Vector3(cos(i * TAU / 10) * 0.3, 0.97, sin(i * TAU / 10) * 0.3), Vector3(0.05, 0.07, 0.05), Color("e8b83a"), 0, 0.2)
+			"tiara":
+				for i in 7: m.ball(Vector3(sin((i - 3) * 0.3) * 0.31, 0.88 - absf(i - 3) * 0.025, cos((i - 3) * 0.3) * 0.31), Vector3(0.04, 0.08 - absf(i - 3) * 0.013, 0.03), Color("bfe8ff"), 0, 0.7)
+			"whistle":
+				m.bar(Vector3(-0.2, 0.05, 0.2), Vector3(0, -0.16, 0.29), 0.015, Color("c8322a")).bar(Vector3(0.2, 0.05, 0.2), Vector3(0, -0.16, 0.29), 0.015, Color("c8322a")).ball(Vector3(0, -0.2, 0.29), Vector3(0.07, 0.06, 0.05), Color("c8ccd0"))
+			"bow":
+				for x: float in [-1.0, 1.0]: m.ball(Vector3(x * 0.13, 0.62, 0.29), Vector3(0.11, 0.08, 0.05), Color("ff9ac8"), 15)
+				m.ball(Vector3(0, 0.62, 0.31), Vector3(0.045, 0.045, 0.045), Color("e87aa8"))
+			"specs":
+				for x: float in [-1.0, 1.0]:
+					for i in 10: m.bar(Vector3(x * 0.1 + cos(i * TAU / 10) * 0.085, 0.36 + sin(i * TAU / 10) * 0.08, 0.3), Vector3(x * 0.1 + cos((i + 1) * TAU / 10) * 0.085, 0.36 + sin((i + 1) * TAU / 10) * 0.08, 0.3), 0.012, Color("4a3a2a"), 0, 0, 4)
+		m.cyl(Vector3.ZERO, 0.25, 0.27, 0.72, c, 15, 0, 16).cyl(Vector3(0, 0.66, 0), 0.295, 0.305, 0.17, d, 15, 0, 16).cyl(Vector3(0, 0.825, 0), 0.25, 0.25, 0.015, Color("17141a"), 0, 0, 16))
+	if look.get("knit", "") == "argyle": # diamonds, down both sides
+		for q: Array in [[_torso, 0.2], [_torso, 0.52], [_torso, 0.84], [_head, 0.08]]:
+			_part(q[0], Vector3(0, q[1], 0), func(m: Kit.Mesher) -> void:
+				for i in 5:
+					var a := (i - 2) * 1.05
+					m.at(Vector3(sin(a) * 0.25, 0, cos(a) * 0.25), Vector3(0, rad_to_deg(a), 0)).at(m.xf.origin, Vector3(0, rad_to_deg(a), 45)).box(Vector3.ZERO, Vector3(0.17, 0.17, 0.03), d if i % 2 == 0 else _c("dot", "e8b83a"), 15).at())
+	for x: float in [-1.0, 1.0]:
+		_eye(_head, Vector3(x * 0.1, 0.36, 0.245), 0.066, 0.03)
+	_mouth = _part(_head, Vector3(0, 0.2, 0.262), func(m: Kit.Mesher) -> void: m.ball(Vector3.ZERO, Vector3(0.085, 0.016, 0.02), Color("4a1a24")))
+
+
+## There's only the one foot.
+func _hop(dt: float) -> void:
+	var k := 1.0 - exp(-dt * 16.0)
+	var walk := clampf(speed / 1.6, 0.0, 1.0)
+	if speed > 0.1:
+		var before := _step
+		_step += dt * 8.5
+		if floorf(before / PI) != floorf(_step / PI): stepped.emit()
+	var up := absf(sin(_step)) * 0.3 * walk
+	var tall_ := 1.0 + (up - 0.1) * 0.35 * walk + sin(_t * 1.9) * 0.012
+	var lean := Vector3(0.12 * walk, 0, sin(_t * 0.9) * 0.03)
+	var head := Vector3(0.05, sin(_t * 0.5) * 0.22 * (1.0 - walk), sin(_t * 0.7) * 0.04)
+	match pose:
+		"cheer":
+			up = absf(sin(_t * 7.0)) * 0.45; tall_ = 0.92 + up * 0.4; lean.z = sin(_t * 7.0) * 0.16
+		"panic":
+			tall_ = 0.86; lean.z = sin(_t * 26.0) * 0.07; head.y = sin(_t * 9.0) * 0.5
+		"cower":
+			tall_ = 0.72; lean.x = 0.22; head.x = 0.45
+	if talking > 0.0: head.x += sin(_t * 11.0) * 0.05
+	_hips.position = _hips.position.lerp(Vector3(0, _hip_y + up, 0), k)
+	_hips.scale = _hips.scale.lerp(Vector3(2.0 - tall_, tall_, 2.0 - tall_), k)
+	_torso.rotation = _torso.rotation.lerp(lean, k)
+	_head.rotation = _head.rotation.lerp(head, k)
+	for e in _eyes: e.scale.y = 0.12 if fmod(_t + tall * 3.0, 3.9) < 0.12 else 1.0
+	_mouth.scale.y = 1.0 + (absf(sin(_t * 13.0)) * 3.6 if talking > 0.0 else 3.0 if pose == "panic" else 0.0)
 
 
 ## The mayor. A neck, mostly.
@@ -341,6 +413,9 @@ func _hat(m: Kit.Mesher, hat: String, y: float) -> void:
 		"toque": # there's room in there for somebody else
 			m.cyl(Vector3(0, y - 0.03, 0), 0.165, 0.165, 0.12, Color("f8f4ea"), 0, 0, 16).cyl(Vector3(0, y + 0.08, 0), 0.165, 0.2, 0.34, Color("f8f4ea"), 15, 0, 14)
 			for i in 7: m.ball(Vector3(cos(i * TAU / 7) * 0.13, y + 0.42, sin(i * TAU / 7) * 0.13), Vector3(0.11, 0.09, 0.11), Color("f8f4ea"), 15)
+		"thimble": # it was the fountain
+			m.cyl(Vector3(0, y - 0.02, 0), 0.175, 0.13, 0.27, Color("c4cad0"), 0, 0, 18).ball(Vector3(0, y + 0.25, 0), Vector3(0.13, 0.05, 0.13), Color("d8dee4")).cyl(Vector3(0, y - 0.03, 0), 0.19, 0.19, 0.035, Color("e8b83a"), 0, 0.1, 18)
+			for i in 27: m.ball(Vector3(cos(i * 0.7) * (0.172 - (i / 9) * 0.013), y + 0.05 + (i / 9) * 0.065, sin(i * 0.7) * (0.172 - (i / 9) * 0.013)), Vector3(0.012, 0.012, 0.012), Color("7a828a"))
 		"goldfedora":
 			_brim(m, y, Color("f0c040"), Color("a86a1a"), 0, 0.25)
 			for i in 9: m.ball(Vector3(cos(i * 2.4) * 0.15, y + 0.04 + (i % 4) * 0.03, sin(i * 2.4) * 0.15), Vector3(0.014, 0.014, 0.014), Color("fff4c0"), 0, 1.4)
@@ -605,6 +680,9 @@ func _process(dt: float) -> void:
 	talking = maxf(0.0, talking - dt)
 	if look.has("goose"):
 		_waddle(dt)
+		return
+	if look.has("sock"):
+		_hop(dt)
 		return
 	var k := 1.0 - exp(-dt * 14.0)
 	var walk := clampf(speed / 1.6, 0.0, 1.0)

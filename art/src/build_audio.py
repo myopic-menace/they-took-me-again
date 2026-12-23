@@ -683,6 +683,33 @@ def plant():
     t.save('plant', 0.25)
 
 
+def lint():
+    # a march for a very small town: somebody's plucking the elastic
+    t = Tune(116, 128)
+    ch = 'F F C7 C7 C7 C7 F F  F F7 Bb Bbm F C7 F C7  Dm Dm A7 A7 Bb F G7 C7  F F7 Bb Bbm F C7 F F'.split()
+    tri = {'F': ('F2', 'C3', 'A4+C5'), 'C7': ('C3', 'G2', 'A#4+E5'), 'F7': ('F2', 'A2', 'A4+D#5'), 'Bb': ('A#2', 'F2', 'A#4+D5'), 'Bbm': ('A#2', 'F2', 'A#4+C#5'),
+           'Dm': ('D3', 'A2', 'A4+D5'), 'A7': ('A2', 'E3', 'G4+C#5'), 'G7': ('G2', 'D3', 'B4+F5')}
+    for i, c in enumerate(ch):
+        a, b, m = tri[c]
+        t.line(pizz, f'{a}:1 -:1 {b}:1 -:1', 0.4, i * 4)
+        t.line(mar, f'-:1 {m}:.5 -:.5 -:1 {m}:.5 {m}:.5', 0.12, i * 4, 0.3)
+    air = ('C5:1 F5:.5 G5:.5 A5:1 F5:1 C5:1 A5:1 C6:2 A#5:1 G5:.5 A5:.5 A#5:1 G5:1 E5:1 G5:1 C5:2 '
+           'E5:.5 F5:.5 G5:1 A#5:1 D6:1 C6:1 A#5:1 G5:2 A5:1 C6:.5 A5:.5 G5:1 E5:1 F5:1 F5:1 F5:1 -:1 '
+           'C5:1 F5:.5 G5:.5 A5:1 C6:1 D#6:1 C6:1 A5:1 F5:1 D6:1.5 A#5:.5 F5:1 D5:1 C#5:1 F5:1 A#5:2 '
+           'A5:1 C6:1 F5:1 A5:1 G5:1 E5:1 D5:1 E5:1 F5:1 A5:1 F5:1 -:1 C5:1 D5:1 E5:1 G5:1 '
+           'F5:2 A5:1 D6:1 F6:3 E6:1 E6:2 C#6:1 A5:1 G5:3 A5:1 A#5:1 D6:1 F6:1 D6:1 C6:1 A5:1 F5:2 '
+           'B5:1 D6:1 G5:1 B5:1 C6:2 G5:1 E5:1 C5:1 F5:.5 G5:.5 A5:1 C6:1 D#6:1 C6:1 A5:1 F5:1 '
+           'D6:1.5 A#5:.5 F5:1 D5:1 C#5:1 F5:1 A#5:2 A5:1 C6:1 A5:1 F5:1 G5:1 C6:1 E5:1 G5:1 F5:1 C5:1 F5:1 -:1 -:4')
+    t.line(reed, air, 0.09, 0, -0.2)
+    t.line(bell, air, 0.05, 0, 0.35)
+    t.beat_(block, 'x-xxx-x-', .5, 0.08, 0.4)
+    t.beat_(brush, '-x', 1, 0.14, -0.3)
+    for k in range(6, 128, 16):  # a drip, off the hose
+        x = tt(0.18)
+        t.add(np.sin(2 * np.pi * np.cumsum(700 + 2600 * x) / R) * np.exp(-x * 26), k + .5, 0.14, 0.5)
+    t.save('lint', 0.25)
+
+
 def sounds():
     s = {}
     t = tt(0.05)
@@ -784,6 +811,14 @@ def sounds():
     s['stamp'] = seq((s['thud'] * 1.0, 0), (s['key'] * .8, .02))
     t = tt(0.6)
     s['rustle'] = high(low(noise(len(t)), 5200), 900) * np.abs(np.sin(2 * np.pi * 5 * t)) * np.sin(np.pi * t / .6) * .6
+    t = tt(2.3)
+    s['vacuum'] = (low(noise(len(t)), 2600) * .8 + .5 * low(np.sign(np.sin(2 * np.pi * np.cumsum(118 + 26 * np.minimum(1, t * 3) + 3 * np.sin(2 * np.pi * 1.3 * t)) / R)), 900) + .25 * np.sin(2 * np.pi * 1180 * t)) * np.minimum(1, t * 6) * np.minimum(1, (2.3 - t) * 4)
+    t = tt(0.75)
+    s['purr'] = low(noise(len(t)), 420) * np.abs(np.sin(2 * np.pi * 13 * t)) ** 2 * np.sin(np.pi * t / .75) * 5
+    t = tt(0.5)
+    s['creak'] = low(np.sign(np.sin(2 * np.pi * np.cumsum(180 + 240 * t) / R)) * np.abs(np.sin(2 * np.pi * 27 * t)) ** 5, 1700) * np.sin(np.pi * t / .5) * .6
+    s['chime'] = seq(*[(bell(hz(n), 1.4) * .35, i * .19) for i, n in enumerate(['C5', 'F5', 'A5', 'G5', 'C6'])])
+    s['clunk'] = seq((s['thud'] * .9, 0), (s['pin'] * .5, .05), (s['thud'] * .5, .12))
     s['flutter'] = seq(*[(low(high(noise(int(.035 * R)), 500), 3200) * np.hanning(int(.035 * R)) * (1 - i * .08), i * .048) for i in range(11)])
     t = tt(0.16)
     beep = (np.sign(np.sin(2 * np.pi * 415 * t)) + np.sign(np.sin(2 * np.pi * 523 * t))) * np.hanning(len(t)) ** .3
@@ -800,7 +835,7 @@ def sounds():
         put('sounds', k, x)
 
 
-ALL = [title, town, night, basement, farm, ship, homeworld, tense, audit, moon, mall, hill, lake, under, dream, school, plant, carol, silent, sounds]
+ALL = [title, town, night, basement, farm, ship, homeworld, tense, audit, moon, mall, hill, lake, under, dream, school, plant, lint, carol, silent, sounds]
 if __name__ == '__main__':
     want = sys.argv[1:]
     for f in ALL:

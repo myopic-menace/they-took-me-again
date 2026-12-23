@@ -5,7 +5,7 @@ func _init(): go.call_deferred()
 func go():
 	await process_frame
 	var P=load("res://places.gd")
-	for n in ["ship","basement","pudding","farm","home","zib","audit","east","bunker","moon","mall","hill","con","lake","fair","office","lanes89","dream","school","under","noel","noelbase","noelroof","plant"]:
+	for n in ["ship","basement","pudding","farm","home","zib","audit","east","bunker","moon","mall","hill","con","lake","fair","office","lanes89","dream","school","under","noel","noelbase","noelroof","plant","lint"]:
 		var p=P.make(n); root.add_child(p)
 		for dd in p.doors: dd.lock=""
 		p._mark_paths()
@@ -15,6 +15,9 @@ func go():
 		if n == "dream": # islands: he's put down on each
 			for s in p.spots: q.append(p.cell(p.nearest_free(p.spots[s])))
 		if n == "plant": q.append(p.cell(p.nearest_free(p.spots.bank))) # the boat takes him over
+		if n == "lint": # the gate opens, and then the cat's in the way
+			p.remove("lt_gate")
+			q.append(p.cell(p.nearest_free(p.spots.bed)))
 		for c in q: seen[c]=1
 		while q.size():
 			var c=q.pop_back()
