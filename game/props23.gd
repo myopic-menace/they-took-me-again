@@ -139,5 +139,4 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 			fedora(m, 1.06, Color("d8c8a8"), Color("a83a5a"), 1.0)
 			m.bar(v(0.17, 1.12, 0), v(0.26, 1.42, -0.12), 0.03, Color("a83a5a"), 15, 0, 6, 0.006)
 		_:
-			m.size = v(1, 1, 1)
-			m.box(v(0, 0.5, 0), v(1, 1, 1), Color.MAGENTA)
+			Props24.build(kind, m, o)

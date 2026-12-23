@@ -458,6 +458,10 @@ func _hat(m: Kit.Mesher, hat: String, y: float) -> void:
 		"firstfedora", "ladyfedora":
 			_brim(m, y, Color("d8c8a8"), Color("a83a5a"))
 			m.bar(Vector3(0.15, y + 0.05, -0.02), Vector3(0.24, y + 0.34, -0.12), 0.03, Color("a83a5a"), 15, 0, 6, 0.006).ball(Vector3(0.155, y + 0.05, 0.02), Vector3(0.03, 0.03, 0.03), Color("f0d060"), 0, 0.2)
+		"loopfedora": # it's always nine o'clock
+			_brim(m, y, Color("3a4a6a"), Color("e8c040"))
+			m.at(Vector3(0, y + 0.08, 0.15), Vector3(76, 0, 0)).cyl(Vector3(0, 0, 0), 0.075, 0.075, 0.025, Color("f4f0e4"), 0, 0.15, 18).at()
+			m.bar(Vector3(0, y + 0.08, 0.18), Vector3(0, y + 0.135, 0.17), 0.008, Color("1c1c20")).bar(Vector3(0, y + 0.08, 0.18), Vector3(-0.045, y + 0.08, 0.178), 0.01, Color("1c1c20"))
 		"rollfedora":
 			_brim(m, y, Color("5a2a8a"), Color("e8c050"), 15)
 			m.at(Vector3(0, y + 0.03, 0.17), Vector3(0, 0, 45)).box(Vector3.ZERO, Vector3(0.09, 0.09, 0.03), Color("e8c050"), 0, 0.3).at().say(Vector3(0, y + 0.03, 0.19), Vector3.ZERO, "20", 0.07, Color("2a1440"))
