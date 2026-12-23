@@ -134,7 +134,10 @@ func _ready() -> void:
 				story.jump(a.get_slice("=", 1))
 				begin.call_deferred()
 				return
-	if robot:
+	if robot and "--saved" in args: # carry on from a saved game, which may be from an older version
+		G.restore()
+		begin.call_deferred()
+	elif robot:
 		G.wipe()
 		begin.call_deferred()
 	else:

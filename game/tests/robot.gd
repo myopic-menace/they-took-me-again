@@ -1,6 +1,7 @@
 extends Node
 ## Plays the whole story by itself: walks to whatever the goal arrow points at and uses it.
 ## godot --headless --path game --fixed-fps 30 -- --robot [--from=step] [--until=step]
+## --saved carries on from the saved game in user://, to try one from an older version
 
 var g: Game
 var last := ""
