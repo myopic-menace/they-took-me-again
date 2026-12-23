@@ -1173,6 +1173,10 @@ func _top_of(q: Dictionary) -> float:
 func _prompt_at(p: Vector3) -> void:
 	ui.prompt.reset_size()
 	var q := stage.to_screen(p) - Vector2(ui.prompt.size.x / 2, ui.prompt.size.y)
+	var hat := stage.to_screen(norb.position + Vector3(0, 2.1, 0))
+	var chin := stage.to_screen(norb.position + Vector3(0, 1.3, 0))
+	if Rect2(q, ui.prompt.size).intersects(Rect2(hat.x - 24, hat.y, 48, chin.y - hat.y)): # not over his face
+		q.y = hat.y - ui.prompt.size.y - 2
 	ui.prompt.position = q.clamp(Vector2(8, 8), size - ui.prompt.size - Vector2(8, 44)).round()
 
 
