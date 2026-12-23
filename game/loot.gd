@@ -445,7 +445,12 @@ class Pockets extends Mini:
 			Sound.play("bonk", -10.0)
 
 	func tab(k: int) -> Rect2:
-		return Rect2(area.position + Vector2(20 + k * 98, 56), Vector2(95, 32))
+		# each as wide as its word needs, and together as wide as the page
+		var wide := PAGES.map(func(t: String) -> float: return Kit.bold.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 17).x)
+		var room: float = (area.size.x - 40.0 - (PAGES.size() - 1) * 3.0 - wide.reduce(func(q: float, w: float) -> float: return q + w)) / PAGES.size()
+		var x := 20.0
+		for i in k: x += wide[i] + room + 3.0
+		return Rect2(area.position + Vector2(x, 57), Vector2(wide[k] + room, 30))
 
 	func spot(i: int) -> Rect2:
 		return Rect2(area.position + Vector2(28 + (i % 4) * 128, 98 + (i / 4) * 98), Vector2(120, 92))

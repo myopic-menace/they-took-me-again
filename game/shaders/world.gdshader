@@ -33,12 +33,13 @@ void fragment() {
 		vec3 white = vec3(0.62, 0.70, 0.86) * (0.93 + 0.09 * hash(floor(world_at.xz * 28.0)) + 0.05 * hash(floor(world_at.xz * 0.8)));
 		c = mix(c, white, clamp(lie, 0.0, 1.0) * snow);
 	}
-	float seen = mix(texture(vision_a, at).r, texture(vision_b, at).r, vision_mix);
+	float seen = sight(at);
 	if (world_at.y > 2.62) seen = max(seen, open_sky);
 	if (world_at.y > 500.0) seen = 1.0; // portraits live far above the world
 	c = mix(c, flash.rgb, flash.a);
 	float grey = dot(c, vec3(0.3, 0.5, 0.2));
 	ALBEDO = mix(vec3(grey), c, 0.35 + 0.65 * seen) * seen;
 	EMISSION = c * UV2.y * seen + flash.rgb * flash.a * 0.35;
+	fade_out(ALBEDO, EMISSION);
 	ROUGHNESS = 1.0;
 }

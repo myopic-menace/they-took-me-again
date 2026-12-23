@@ -40,7 +40,7 @@ const WORLD := [
 	["mall", "Pudding Plaza", Vector2(620, 260), "The Number 9."],
 	["hill", "WPUD Hill", Vector2(470, 190), "The Number 9. It goes up."],
 	["lake", "Lake Disappointment", Vector2(720, 390), "The Number 9. All the way."],
-	["fair", "The Harvest Fair", Vector2(560, 440), "The Number 9. Follow the smell."],
+	["fair", "The Harvest Fair", Vector2(560, 428), "The Number 9. Follow the smell."],
 	["school", "Pudding Falls High", Vector2(330, 390), "The Number 9. After dark."],
 	["home", "Vleem", Vector2(730, 120), "Lane 13. Bring socks."],
 	["con", "Human-Con", Vector2(800, 200), "A tube, on Vleem."],
@@ -183,24 +183,45 @@ func _here() -> void:
 		if not Life.WHO.has(id):
 			var f: Vector3 = place.folk[id].position
 			sheet.draw_circle(spot(f.x, f.z), 4, Color("5a7a4a"))
+	var st := Game.me.story
+	var me := Game.me.norb.position
+	var here := spot(me.x, me.z)
+	taken = [Rect2(here + Vector2(-14, -32), Vector2(58, 46))] # these three go on last, and on top
+	for id: String in [st.goal_id(), st.case_id()]:
+		var a: Variant = st.target(id) if id != "" else null
+		if a != null: taken.append(Rect2(spot(a.x, a.z) + Vector2(-17, -17), Vector2(110 if id == st.goal_id() else 85, 42)))
 	for n: Array in NOTES.get(place.key, []):
 		var s: String = n[2]
 		var q := spot(n[0], n[1])
 		var wide := Kit.hand.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, 21).x
 		q.x -= wide / 2
+		if q.x + wide > 40 and q.x < sheet.size.x - 40: # don't write off the edge of the paper
+			q.x = clampf(q.x, 8, maxf(8.0, sheet.size.x - wide - 8))
+		q = room_for(q, wide)
 		sheet.draw_rect(Rect2(q + Vector2(-3, -16), Vector2(wide + 6, 21)), Color("e8dcc0", 0.75))
 		sheet.draw_string(Kit.hand, q, s, HORIZONTAL_ALIGNMENT_LEFT, -1, 21, ink)
-	var st := Game.me.story
 	_flag(st.goal_id(), Color("2a7a4a"), "GO HERE")
 	var c := st.case_id()
 	if c != "" and c != st.goal_id():
 		_flag(c, Color("a83028"), "CASE")
-	var me := Game.me.norb.position
-	var q := spot(me.x, me.z)
+	var q := here
 	var r := 11.0 + sin(t * 5.0) * 2.0
 	sheet.draw_line(q + Vector2(-r, -r), q + Vector2(r, r), Color("1a1a1e"), 5)
 	sheet.draw_line(q + Vector2(r, -r), q + Vector2(-r, r), Color("1a1a1e"), 5)
 	sheet.draw_string(Kit.hand, q + Vector2(14, -8), "ME", HORIZONTAL_ALIGNMENT_LEFT, -1, 26, Color("1a1a1e"))
+
+
+var taken: Array = [] # where there's writing already
+
+
+## The nearest clear bit of paper to write on, a line up or down.
+func room_for(q: Vector2, wide: float) -> Vector2:
+	for dy: float in [0.0, -23.0, 23.0, -46.0, 46.0, -69.0]:
+		var r := Rect2(q + Vector2(-3, -16 + dy), Vector2(wide + 6, 21))
+		if not taken.any(func(o: Rect2) -> bool: return o.intersects(r)):
+			taken.append(r)
+			return q + Vector2(0, dy)
+	return q
 
 
 func _flag(id: String, c: Color, words: String) -> void:
@@ -244,7 +265,7 @@ func _everywhere(ink: Color) -> void:
 			middle(q + Vector2(0, 8), str(open[p[0]].size()), 24, Color("a83028"), Kit.bold)
 		middle(q + Vector2(0, 42), p[1], 22, ink, Kit.hand)
 	var me: Array = WORLD[at_]
-	var box := Rect2(o + Vector2(230, 388), Vector2(330, 96))
+	var box := Rect2(o + Vector2(180, 70), Vector2(330, 98)) # the one corner with nothing on it
 	draw_rect(box, Color("f4ecd8"))
 	draw_rect(box, ink, false, 2)
 	text(box.position + Vector2(12, 26), me[1], 23, ink, Kit.bold)

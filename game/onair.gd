@@ -320,9 +320,9 @@ class Dial extends Mini:
 			var q: Array = OnAir.STATIONS[i]
 			var have := G.looked.has("st_" + q[0])
 			var s: String = q[2] if have else ("?" if there(q) else "? (not yet)")
-			if s.length() > 26:
-				s = s.substr(0, 25) + "."
-			text(p.position + Vector2(14, 48 + i * 16), s, 17, Color("23407a") if have else Color("a89c80"), Kit.hand)
+			var px := 17
+			while px > 12 and Kit.hand.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > 272: px -= 1
+			text(p.position + Vector2(14, 46 + i * 15), s, mini(px, 16), Color("23407a") if have else Color("a89c80"), Kit.hand)
 
 
 # ================================================================ the bleep button
@@ -601,6 +601,7 @@ class Climb extends Mini:
 		text(Vector2(40, 60), "THE BULB ON WPUD HILL", 32, UI.GREEN, Kit.bold)
 		text(Vector2(40, 92), "%d of 140 feet" % int(up * 140), 24, UI.TEXT)
 		var go := wind <= 0.0
+		draw_rect(Rect2(c.x - 230, size.y - 70, 460, 44), Color(0, 0, 0, 0.7))
 		middle(Vector2(c.x, size.y - 40), ("%s: climb" % Controls.key("move")) if go else "STOP CLIMBING. HOLD ON TO THE TOWER.", 26, UI.TEXT if go else Color("ff8a6a"))
 		if said_t > 0.0:
 			middle(Vector2(c.x, c.y - 150), said, 36, UI.AMBER, Kit.title)

@@ -160,6 +160,7 @@ func _ready() -> void:
 	toasts.add_theme_constant_override("separation", 6)
 	toasts.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_place(toasts, [0, 1, 0, 1], [20, -420, 440, -60])
+	toasts.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	caught = ProgressBar.new()
 	caught.show_percentage = false
 	caught.max_value = 1.0
@@ -223,7 +224,7 @@ func _make_talk() -> void:
 	var fr := PanelContainer.new()
 	fr.add_theme_stylebox_override("panel", box(Color("15181a"), LINE, 0))
 	fr.custom_minimum_size = Vector2(190, 190)
-	fr.size_flags_vertical = Control.SIZE_SHRINK_END
+	fr.size_flags_vertical = Control.SIZE_SHRINK_BEGIN # level with the name, however many answers there are
 	h.add_child(fr)
 	_face_view = SubViewport.new()
 	_face_view.size = Vector2i(96, 96)
@@ -273,7 +274,7 @@ func _make_talk() -> void:
 	m.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	h.add_child(m)
 	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 4)
+	v.add_theme_constant_override("separation", 8)
 	m.add_child(v)
 	talk_name = words("", 24, GREEN, Kit.bold)
 	v.add_child(talk_name)
@@ -591,7 +592,21 @@ func case_line(text: String, sub: String) -> void:
 		case_box.size.y = 0
 
 
+var _later: Array = [] # news there's no room for yet
+
+
+## News, bottom left. A few at a time: the rest wait for theirs.
 func toast(text: String, small := "", c := GREEN) -> void:
+	_later.append([text, small, c])
+	_next_news()
+
+
+func _next_news() -> void:
+	while not _later.is_empty() and toasts.get_child_count() < (2 if talk.visible else 3):
+		_show_news.callv(_later.pop_front())
+
+
+func _show_news(text: String, small: String, c: Color) -> void:
 	var p := panel(Color(0.045, 0.045, 0.055, 0.88), c, 9)
 	p.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	var v := VBoxContainer.new()
@@ -604,8 +619,6 @@ func toast(text: String, small := "", c := GREEN) -> void:
 		s.custom_minimum_size.x = 380
 		v.add_child(s)
 	toasts.add_child(p)
-	while toasts.get_child_count() > 4:
-		toasts.get_child(0).free()
 	p.modulate.a = 0
 	var t := p.create_tween()
 	t.tween_property(p, "modulate:a", 1.0, 0.2)
@@ -734,6 +747,9 @@ func _process(dt: float) -> void:
 		var p := stage.to_screen((b[0] as Node3D).global_position + Vector3(0, b[3], 0))
 		l.reset_size()
 		l.position = Vector2(clampf(p.x - l.size.x / 2, 8, size.x - l.size.x - 8), clampf(p.y - l.size.y, 8, size.y - l.size.y - 8)).round()
+		if prompt.visible and Rect2(l.position, l.size).intersects(prompt.get_rect()):
+			l.position.y = maxf(8.0, prompt.position.y - l.size.y - 2.0)
+	if not _later.is_empty(): _next_news()
 	if goal_box.visible and goal_box.size.y > goal_box.get_combined_minimum_size().y:
 		goal_box.size.y = 0
 	toasts.offset_bottom = move_toward(toasts.offset_bottom, minf(-60.0, talk.global_position.y - size.y - 14.0) if talk.visible else -60.0, dt * 2600.0)

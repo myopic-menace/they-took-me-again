@@ -979,7 +979,7 @@ class Files extends Mini:
 			var shut := Cases.next(id).is_empty()
 			var r := row(i)
 			draw_rect(r, Color("d8bf8a").darkened(0.5 if shut else (0.0 if i == at_ else 0.18)))
-			draw_rect(Rect2(r.position + Vector2(0, -5), Vector2(90, 6)), Color("d8bf8a").darkened(0.5 if shut else 0.12))
+			draw_rect(Rect2(r.position + Vector2(0, -3), Vector2(90, 3)), Color("d8bf8a").darkened(0.5 if shut else (0.0 if i == at_ else 0.18))) # the folder's tab
 			if i == at_:
 				draw_rect(r.grow(2), UI.GREEN, false, 3)
 			var name_: String = c.get("title", "Who Runs Pudding Falls?")

@@ -569,7 +569,7 @@ static func farm(p: Place) -> void:
 	for q: Array in [[8.0, 30.0, 40], [11.5, 33.0, 200], [7.0, 35.5, 300]]:
 		p.put("cow", q[0], q[1], q[2], {"c": "c09a78"} if q[2] == 200 else {})
 	p.put("trough", 13.0, 28.4, 90)
-	p.put("scarecrow", 29.0, 24.0, 20, {}, u("scarecrow", "Scarecrow", "We dress alike. I dressed first."))
+	p.put("scarecrow", 27.6, 23.4, 20, {}, u("scarecrow", "Scarecrow", "We dress alike. I dressed first."))
 	p.put("mailbox", 21.0, 39.2, 0, {"c": "8a4a3a"})
 	p.put("sign", 23.6, 39.0, 0, {"t": "CORN MAZE\nADULTS $2\nNORBERT $4", "w": 2.0, "h": 1.1, "y": 0.9, "px": 0.24}, u("mazesign", "Corn maze sign", "Four dollars. Because of last year. I maintain that I was not lost, I was camping."))
 	p.put("sign", 63.0, 39.0, 0, {"t": "PUDDING FALLS >", "w": 2.4, "h": 0.6, "y": 1.1, "px": 0.26}, u("townsign", "Road back to town", "", {"reach": 1.8}))

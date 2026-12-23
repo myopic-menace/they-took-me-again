@@ -255,7 +255,7 @@ class Tip extends Mini:
 		man(r.position + Vector2(630, 210), -1.0, [Color("5a3a2a"), Color("2a4a4a"), Color("3a2250")][n], theirs, false)
 		middle(r.position + Vector2(630, 400), "%s. %s" % [FOES[n][0], FOES[n][1]], 20, UI.TEXT)
 		for i in 3:
-			draw_circle(r.position + Vector2(150 + i * 26, 394), 8, UI.GREEN if i < n or won and i == n else Color("3a4042"))
+			draw_circle(r.position + Vector2(374 + i * 26, 390), 8, UI.GREEN if i < n or won and i == n else Color("3a4042"))
 		if said != "":
 			middle(r.position + Vector2(400, 300), said, 30, UI.GREEN if won else Color("ff8a6a"), Kit.title)
 
@@ -445,14 +445,20 @@ class Marsh extends Mini:
 		for i in 13:
 			var x := c.x - 180 + i * 30
 			var h := 80 + sin(t * (5 + i % 4) + i * 2.0) * 26 + (30 if i % 3 == 0 else 0)
-			draw_colored_polygon(PackedVector2Array([Vector2(x - 30, area.end.y - 70), Vector2(x + 30, area.end.y - 70), Vector2(x + sin(t * 6 + i) * 12, area.end.y - 70 - h)]), Color(1.0, 0.45 + (i % 3) * 0.15, 0.15, 0.75))
+			var tongue := PackedVector2Array()
+			for k in 17: # up one side and down the other, thin at the tip
+				var up := 1.0 - absf(k / 8.0 - 1.0)
+				tongue.append(Vector2(x + (30.0 if k > 8 else -30.0) * pow(1.0 - up, 0.7) + sin(t * 6 + i + up * 2.0) * 12 * up, area.end.y - 70 - h * up))
+			draw_colored_polygon(tongue, Color(1.0, 0.45 + (i % 3) * 0.15, 0.15, 0.75))
 		var p := Vector2(c.x, area.end.y - 190 - high * 170)
 		draw_line(p, Vector2(area.end.x - 44, p.y - 60), Color("6a4a30"), 9)
 		for i in 8:
 			var a := PI / 2 - (turn + i * TAU / 8.0)
 			var d: float = done[i]
 			var col := Color("f8f4ea").lerp(Color("d89a4a"), clampf(d / 0.75, 0, 1)).lerp(Color("1a1412"), clampf((d - 1.0) / 0.4, 0, 1))
-			draw_colored_polygon(PackedVector2Array([p, p + Vector2.from_angle(a - 0.42) * 58, p + Vector2.from_angle(a) * 63, p + Vector2.from_angle(a + 0.42) * 58]), col)
+			var slice := PackedVector2Array([p])
+			for k in 7: slice.append(p + Vector2.from_angle(a - 0.4 + k * 0.1334) * 61)
+			draw_colored_polygon(slice, col)
 		draw_circle(p, 34, Color(1, 1, 0.95, 0.12))
 		if lit > 0.0:
 			for i in 9: draw_circle(p + Vector2(sin(t * 9 + i * 2) * 40, -20 - fmod(t * 120 + i * 21, 110)), 24 - i, Color(1.0, 0.5 + i * 0.04, 0.1, 0.6))

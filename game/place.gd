@@ -244,6 +244,8 @@ func corn(x: int, z: int, ww: int, dd: int, paths: Array = []) -> void:
 
 func finish() -> void:
 	_make_ground()
+	if sky and key != "quest": # that one's on a table
+		_make_beyond()
 	for id: String in houses:
 		_make_house(id)
 	for k: Vector3i in edges:
@@ -267,6 +269,11 @@ func finish() -> void:
 			var back := room_of(n.position - n.basis.z.normalized() * 0.3)
 			if back >= 0:
 				_outdoors.append([n, rooms[back].house])
+		var big: Vector3 = n.get_meta("size", Vector3.ZERO)
+		if sky and big.x >= 2.0 and big.y >= 2.0 and room_of(n.position) < 0: # a stall by the front wall would hide the rooms behind it
+			for id: String in houses:
+				var f := Rect2(houses[id].rect)
+				if f.grow_individual(0, 0, 3, 3).has_point(Vector2(n.position.x, n.position.z)): _outdoors.append([n, id])
 		var at := n.position + n.basis.z.normalized() * 0.3
 		var r := room_of(at)
 		if r < 0 and (key != "lint" or n.find_children("*", "Label3D", true, false).is_empty() or (n.get_meta("size", Vector3.ONE) as Vector3).x > 7.0): # no rooms down there, but writing shows in the dark
@@ -316,6 +323,79 @@ func _make_ground() -> void:
 			var mi := Kit.show(m.done())
 			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			add_child(mi)
+
+
+## What's past the edge of the map: more of the same, with trees on it, going off into the dark. Nobody can walk there.
+func _make_beyond() -> void:
+	var far := 14
+	var m := Kit.Mesher.new()
+	var near := key != "hill" # there it's a long way down on two sides
+	var strip := func(x: float, z: float, ww: float, dd: float, i: int, j: int) -> void:
+		var c := _ground_c[j * w + i]
+		var p := _ground_p[j * w + i]
+		if room_at[j * w + i] >= 0: # the wall of something
+			c = _ground_c[0]
+			p = _ground_p[0]
+		if c.a > 0.0:
+			m.quad(Vector3(x, 0, z + dd), Vector3(x + ww, 0, z + dd), Vector3(x + ww, 0, z), Vector3(x, 0, z), c, p, 0.0, Vector2(x, -z - dd))
+	for i in w:
+		if near: strip.call(i, -far, 1, far, i, 0)
+		strip.call(i, d, 1, far, i, d - 1)
+	for j in d:
+		if near: strip.call(-far, j, far, 1, 0, j)
+		strip.call(w, j, far, 1, w - 1, j)
+	strip.call(w, d, far, far, w - 1, d - 1)
+	if near:
+		strip.call(-far, -far, far, far, 0, 0)
+		strip.call(w, -far, far, far, w - 1, 0)
+		strip.call(-far, d, far, far, 0, d - 1)
+	var mi := Kit.show(m.done())
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(mi)
+	var kinds: Array = {"home": [], "noelroof": [], "ohioland": [["oh_tree", {}]], "lake": [["pine", {"n": 0}], ["pine", {"n": 1, "s": 1.2}], ["bush", {}]], "hill": [["pine", {"n": 0}], ["pine", {"n": 1}], ["bush", {}]]}.get(key, [["tree", {"n": 2}], ["pine", {"n": 1}], ["tree", {"n": 5, "s": 1.15}], ["bush", {}]])
+	if kinds.is_empty():
+		return
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash(key) + 5
+	var stood := []
+	for k in kinds:
+		stood.append([])
+	for n in int((w + d) * 1.6):
+		var x := rng.randf_range(-9, w + 9)
+		var z := rng.randf_range(-9, d + 9)
+		if rng.randf() < 0.5: # half of them along each pair of sides
+			x = rng.randf_range(-9, -1) if rng.randf() < 0.5 else rng.randf_range(w + 1, w + 9)
+		else:
+			z = rng.randf_range(-9, -1) if rng.randf() < 0.5 else rng.randf_range(d + 1, d + 9)
+		var k := rng.randi() % kinds.size()
+		var turn := rng.randf() * TAU
+		if not near and (x < 0 or z < 0):
+			continue
+		if maxf(x - w, z - d) > 0.0 and maxf(x - w, z - d) < 5.0 and kinds[k][0] != "bush": # it'd stand in front of everything
+			k = kinds.size() - 1
+			if kinds[k][0] != "bush": continue
+		var road := false
+		for q: Vector2 in [Vector2.ZERO, Vector2(1.5, 0), Vector2(-1.5, 0), Vector2(0, 1.5), Vector2(0, -1.5)]:
+			if _ground_p[clampi(floori(z + q.y), 0, d - 1) * w + clampi(floori(x + q.x), 0, w - 1)] != 6: road = true
+		for o: Transform3D in stood[k]:
+			if o.origin.distance_to(Vector3(x, 0, z)) < 2.0: road = true
+		if not road:
+			stood[k].append(Transform3D(Basis(Vector3.UP, turn), Vector3(x, 0, z)))
+	for k in kinds.size():
+		if stood[k].is_empty():
+			continue
+		var t := Kit.Mesher.new()
+		Props.build(kinds[k][0], t, kinds[k][1])
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.mesh = t.done()
+		mm.instance_count = stood[k].size()
+		for i in stood[k].size():
+			mm.set_instance_transform(i, stood[k][i])
+		var many := MultiMeshInstance3D.new()
+		many.multimesh = mm
+		many.material_override = Kit.through
+		add_child(many)
 
 
 func _side(k: Vector3i, front: bool, h: Dictionary) -> Array:
@@ -637,7 +717,7 @@ func _look(dt: float, at: Vector3) -> void:
 	_mix = minf(1.0, _mix + dt * 9.0)
 	RenderingServer.global_shader_parameter_set("vision_mix", _mix if _flip == 0 else 1.0 - _mix)
 	var n := 220
-	var reach := 17.0 if sky else 13.0
+	var reach := 18.5 if sky else 14.5 # the last three metres fade
 	var ww := w * 2
 	for i in range(_ray, _ray + n / 4):
 		var a := TAU * i / n
@@ -675,15 +755,19 @@ func _look(dt: float, at: Vector3) -> void:
 		var row := j * ww
 		for i in range(maxi(0, me.x - r), mini(ww, me.x + r)):
 			var c := row + i
-			var v := 255 if _seen_now[c] else 0
+			var v := 0
+			if _seen_now[c]:
+				v = maxi(maxi(out, 46), int(255.0 * clampf((reach - Vector2(i * 0.5 + 0.25 - at.x, j * 0.5 + 0.25 - at.z).length()) / 3.0, 0.0, 1.0)))
 			if v == 0:
 				# fill the pinholes between rays
 				if i > 0 and i < ww - 1 and _seen_now[c - 1] and _seen_now[c + 1]:
-					v = 255
+					v = maxi(_img[c - 1], 46) # as its neighbour, which has just been done
 				elif room_at[(j >> 1) * w + (i >> 1)] < 0 and sky:
 					v = out
 				elif _seen_ever[c]:
 					v = 46
+				elif sky and _open_top(rooms[room_at[(j >> 1) * w + (i >> 1)]].house):
+					v = 28 # a room he hasn't been in: there, but only just
 			else:
 				_seen_ever[c] = 1
 			_img[c] = v
@@ -694,6 +778,11 @@ func _look(dt: float, at: Vector3) -> void:
 	# a is the older picture when _flip is 0
 	_mix = 0.0
 	RenderingServer.global_shader_parameter_set("vision_mix", 0.0 if _flip == 0 else 1.0)
+
+
+## Whether a house can be looked down into: the one he's in, and any that never had a roof.
+func _open_top(id: String) -> bool:
+	return id == inside_house or houses[id].roof == null
 
 
 func _hide_unseen() -> void:
@@ -730,8 +819,9 @@ func enter(at: Vector3) -> void:
 		_img.fill(105)
 		for z in d * 2:
 			for x in w * 2:
-				if room_at[(z >> 1) * w + (x >> 1)] >= 0:
-					_img[z * w * 2 + x] = 0
+				var q := room_at[(z >> 1) * w + (x >> 1)]
+				if q >= 0:
+					_img[z * w * 2 + x] = 28 if _open_top(rooms[q].house) else 0
 	else:
 		_img.fill(0)
 	for t in _tex:

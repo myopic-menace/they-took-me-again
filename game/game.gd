@@ -766,6 +766,7 @@ func taken() -> void:
 	t.tween_method(func(k: float) -> void: stage.screen.material.set_shader_parameter("taken", k), 0.0, 1.0, 2.4)
 	await wait(2.0)
 	await ui.fade(1.0, 0.6, Color("d8ffe8"))
+	t.kill()
 	stage.screen.material.set_shader_parameter("taken", 0.0)
 	G.flags["times"] = int(G.flags.get("times", 0)) + 1
 	beam(Vector3.INF)
@@ -1150,15 +1151,32 @@ func _reach() -> void:
 	elif near != "":
 		ui.prompt.visible = ui.over.get_child_count() == 0
 		ui.prompt_label.text = "%s  %s" % [Controls.key("use"), story.verb(near)]
-		var up := 1.9 if near.begins_with("@") else 1.5
-		_prompt_at(place.things[near].at + Vector3(0, up, 0))
+		_prompt_at(place.things[near].at + Vector3(0, 2.05 if near.begins_with("@") else _top_of(place.things[near]), 0))
 	else:
 		ui.prompt.visible = false
+
+
+## How high to hang the prompt over a thing, so that it doesn't cover what it's about.
+func _top_of(q: Dictionary) -> float:
+	if q.has("door"): return 2.2
+	if not q.has("top"):
+		var top := 0.0
+		var n: Node3D = q.node
+		for m: Node in [n] + n.find_children("*", "MeshInstance3D", true, false):
+			if m is MeshInstance3D:
+				var b: AABB = (m as MeshInstance3D).global_transform * (m as MeshInstance3D).get_aabb()
+				top = maxf(top, b.end.y)
+		q.top = clampf(top + 0.15, 1.5, 2.5)
+	return q.top
 
 
 func _prompt_at(p: Vector3) -> void:
 	ui.prompt.reset_size()
 	var q := stage.to_screen(p) - Vector2(ui.prompt.size.x / 2, ui.prompt.size.y)
+	var hat := stage.to_screen(norb.position + Vector3(0, 2.1, 0))
+	var chin := stage.to_screen(norb.position + Vector3(0, 1.3, 0))
+	if Rect2(q, ui.prompt.size).intersects(Rect2(hat.x - 24, hat.y, 48, chin.y - hat.y)): # not over his face
+		q.y = hat.y - ui.prompt.size.y - 2
 	ui.prompt.position = q.clamp(Vector2(8, 8), size - ui.prompt.size - Vector2(8, 44)).round()
 
 

@@ -9,6 +9,7 @@ global uniform float peek;
 global uniform float open_sky;
 global uniform sampler2D snow_mask : filter_nearest, repeat_disable;
 global uniform float snow;
+global uniform vec4 far_off; // the dark past the edge of the map, and whether things fade into it
 instance uniform float dry = 0.0; // people shake it off
 instance uniform vec4 flash : source_color = vec4(0.0);
 varying vec3 world_at;
@@ -117,4 +118,21 @@ vec3 pattern(int k, vec3 c, vec2 uv) {
 		c *= 0.96 + n * 0.06;
 	}
 	return c;
+}
+
+// Past the edge of the map things go off into the dark.
+void fade_out(inout vec3 paint, inout vec3 light) {
+	vec2 past = max(vision_rect.xy - world_at.xz, world_at.xz - vision_rect.xy - vision_rect.zw);
+	float left = 1.0 - clamp(length(max(past, vec2(0.0))) / 12.5, 0.0, 1.0);
+	float gone = (1.0 - left * left) * far_off.a; // quick at first, so that the edge can be told
+	paint *= 1.0 - gone;
+	light = mix(light, far_off.rgb, gone);
+}
+
+// How well he can see a spot. Four looks a little apart, so that the edges don't come out as stairs.
+float sight(vec2 at) {
+	vec2 o = 0.22 / vision_rect.zw;
+	float a = texture(vision_a, at + o).r + texture(vision_a, at - o).r + texture(vision_a, at + vec2(o.x, -o.y)).r + texture(vision_a, at + vec2(-o.x, o.y)).r;
+	float b = texture(vision_b, at + o).r + texture(vision_b, at - o).r + texture(vision_b, at + vec2(o.x, -o.y)).r + texture(vision_b, at + vec2(-o.x, o.y)).r;
+	return mix(a, b, vision_mix) * 0.25;
 }
