@@ -391,6 +391,7 @@ static func _diner(p: Place) -> void:
 		p.put("bulb", x, 60.0, 0, {"lc": "ffe0b0", "e": 1.3, "r": 6.0}, {"free": true})
 	p.put("bulb", 13.0, 54.6, 0, {"e": 0.8, "r": 5.0}, {"free": true})
 	p.ground(15, 63, 1, 1, WALK, 13)
+	p.put("sign", 23.2, 63.6, 0, {"t": "ALL YOU CAN EAT\nTENDERS *", "w": 2.0, "h": 1.0, "y": 0.8, "px": 0.26, "c": "8a2f2a"}, u("dinerstar", "All you can eat", "All I can EAT? They've got no idea what they've said."))
 	p.put("bags", 6.6, 54.5)
 	p.put("bin", 6.8, 56.0, 0, {}, u("dinerbin", "Diner dumpster", "Somebody ate the whole trash bag. Not what's in it. The bag."))
 	p.ground(0, 52, 7, 12, Color("6a6862"), 7)

@@ -1,0 +1,226 @@
+class_name Kitchen
+## Small games about food: dipping a tender, and one shift on the nugget line.
+
+
+# ================================================================ the dip
+class Dip extends Mini:
+	## Hold to lower the tender into the ranch. Let go when it's in up to the line. Too deep, and it belongs to the ranch now.
+	const WANT := 6
+	var deep := 0.0 # 0 is out, 1 is gone
+	var line := 0.55
+	var held := false
+	var state := "down" # down, up, gone
+	var hold_t := 0.0
+	var marks: Array = [] # how each one went
+	var said := ""
+	var said_t := 0.0
+
+	func begin() -> void:
+		line = randf_range(0.4, 0.75)
+
+	func step(dt: float) -> void:
+		if ended:
+			return
+		said_t -= dt
+		var press := Input.is_action_pressed("g_use") or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
+		match state:
+			"down":
+				if press and t > 0.4:
+					held = true
+					hold_t += dt
+					deep += dt * (0.34 + hold_t * 0.5 + marks.size() * 0.05) * (0.75 if Settings.easy else 1.0)
+					if deep >= 1.0:
+						_mark(0, ["It's GONE. It belongs to the ranch now.", "I lost it. I lost a GOOD one.", "Tell its family it was delicious."].pick_random())
+						state = "gone"
+						Sound.play("fizz", -4.0, 0.7)
+				elif held:
+					held = false
+					var off := absf(deep - line)
+					var k := 3 if off < 0.045 else (2 if off < 0.11 else (1 if off < 0.2 else 0))
+					_mark(k, [["That's a dry end. That's a CRIME.", "That's not a dip. That's a RUMOR."].pick_random() if deep < line else ["I can taste my own FINGERS.", "That's soup. You've made SOUP."].pick_random(), "Acceptable.", "Good coverage.", ["PERFECT. Frame it.", "It's like it was BORN in there."].pick_random()][k])
+					state = "up"
+					Sound.play(["bonk", "tick", "item", "win"][k], -6.0)
+			_:
+				if state == "up":
+					deep = maxf(0.0, deep - dt * 1.4)
+				hold_t += dt
+				if said_t < 0.3 and not press:
+					if marks.size() >= WANT:
+						var sum := 0
+						for m: int in marks: sum += m
+						Sound.play("win")
+						end(clampf(sum / 12.0, 0.0, 1.0), 0.6)
+						return
+					state = "down"
+					deep = 0.0
+					hold_t = 0.0
+					line = randf_range(0.35, 0.8)
+
+	func _mark(k: int, words: String) -> void:
+		marks.append(k)
+		said = words
+		said_t = 1.7
+
+	func _draw() -> void:
+		frame("THE DIP", "Hold %s to lower it. Let go at the line." % Controls.key("use"))
+		var at := area.position
+		var cx := area.get_center().x
+		draw_rect(Rect2(at + Vector2(20, 56), Vector2(840, 420)), Color("2a2420"))
+		for i in 9: draw_rect(Rect2(at + Vector2(20 + i * 98, 56), Vector2(46, 420)), Color("2f2822"))
+		var top := at.y + 270.0
+		var y := top - 176.0 + deep * 176.0 # where the bottom end of the tender is, measured in the pot
+		if state != "gone":
+			var c := Color("d8983c")
+			draw_rect(Rect2(cx - 26, y - 10, 52, 176), c)
+			draw_circle(Vector2(cx, y - 10), 26, c)
+			draw_circle(Vector2(cx, y + 166), 26, c)
+			for i in 16:
+				draw_circle(Vector2(cx - 18 + (i * 13) % 38, y + (i * 29) % 160), 6, Color("eab860") if i % 2 else Color("b87828"))
+			var ly := y + 176.0 - line * 176.0 + 16.0
+			draw_line(Vector2(cx - 44, ly), Vector2(cx + 44, ly), Color("ff5a4a"), 4)
+			for i in 3: draw_line(Vector2(cx - 60 - i * 9, ly), Vector2(cx - 54 - i * 9, ly), Color("ff5a4a"), 4)
+			if state == "up" and not marks.is_empty(): # what stuck
+				var wet: float = clampf(line * 176.0, 20, 176)
+				draw_rect(Rect2(cx - 30, y + 190 - wet, 60, wet - 14), Color("f4f0e2"))
+				draw_circle(Vector2(cx, y + 172), 30, Color("f4f0e2"))
+			draw_circle(Vector2(cx + 6, y - 40), 24, Color("ecc4aa")) # his fingers
+			draw_circle(Vector2(cx - 22, y - 30), 14, Color("ecc4aa"))
+			draw_rect(Rect2(cx - 16, at.y + 56, 44, maxf(0.0, y - 60 - at.y)), Color("2b2a30"))
+		# the pot, in front
+		draw_colored_polygon(PackedVector2Array([Vector2(cx - 150, top + 16), Vector2(cx + 150, top + 16), Vector2(cx + 120, top + 196), Vector2(cx - 120, top + 196)]), Color("5a7a9a"))
+		var wave := PackedVector2Array([Vector2(cx - 140, top + 66)])
+		for i in 15: wave.append(Vector2(cx - 140 + i * 20, top + 18 + sin(t * 3.0 + i) * (3 + hold_t * 3)))
+		wave.append(Vector2(cx + 140, top + 66))
+		draw_colored_polygon(wave, Color("f4f0e2"))
+		for i in 12: draw_circle(Vector2(cx - 120 + i * 21, top + 32 + (i * 7) % 22), 3, Color("5a9a4a"))
+		draw_rect(Rect2(cx - 156, top + 60, 312, 14), Color("6a8aaa"))
+		middle(Vector2(cx, top + 142), "RANCH", 44, Color("f4f0e2"), Kit.title)
+		for i in WANT:
+			var p := at + Vector2(60 + i * 40, 92)
+			draw_circle(p, 14, Color("1b1e20"))
+			if i < marks.size():
+				draw_circle(p, 12, [Color("a83a32"), Color("a8803a"), Color("7aa84a"), Color("8affc8")][marks[i]])
+		if said_t > 0.0:
+			middle(Vector2(cx, at.y + 460), said, 28, UI.TEXT, Kit.bold)
+
+
+# ================================================================ the line
+class Line extends Mini:
+	## Four shapes come down the belt. Each goes in its own box: left, up, down, right.
+	const SHAPES := ["BONE", "BELL", "BOOT", "BALL"]
+	const WAYS := ["left", "up", "down", "right"]
+	var belt: Array = [] # [x, shape]
+	var next := 0.0
+	var good := 0
+	var bad := 0
+	var left := 32.0
+	var said := "Bone, bell, boot, ball. Bone, bell, boot, ball."
+	var said_t := 3.0
+	var flash := [0.0, 0.0, 0.0, 0.0]
+	var fly: Array = [] # [from, to, how far, shape]
+
+	func auto() -> void:
+		end(1.0)
+
+	func step(dt: float) -> void:
+		if ended:
+			return
+		left -= dt
+		said_t -= dt
+		for i in 4: flash[i] = maxf(0.0, flash[i] - dt * 3.0)
+		var pace := (120.0 + (32.0 - left) * 5.5) * (0.75 if Settings.easy else 1.0)
+		next -= dt * pace
+		if next <= 0.0 and left > 3.0:
+			next = 118.0
+			belt.append([-30.0, randi() % 4])
+		for b: Array in belt:
+			b[0] += dt * pace
+		if not belt.is_empty() and belt[0][0] > 806.0:
+			belt.pop_front()
+			_miss(["On the FLOOR. Five seconds! It's still GOOD!", "It got AWAY.", "One for the pigeon."].pick_random())
+		for f: Array in fly: f[2] += dt * 4.0
+		fly = fly.filter(func(f: Array) -> bool: return f[2] < 1.0)
+		if left <= 0.0:
+			Sound.play("win")
+			end(clampf(good / 20.0, 0.0, 1.0), 0.8)
+
+	func _miss(words: String) -> void:
+		bad += 1
+		said = words
+		said_t = 1.4
+		Sound.play("bonk", -6.0)
+
+	func _input(e: InputEvent) -> void:
+		if ended or t < 0.3:
+			return
+		for i in 4:
+			if e.is_action_pressed("g_" + WAYS[i]):
+				get_viewport().set_input_as_handled()
+				put(i)
+		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
+			for i in 4:
+				if box(i).has_point(e.position): put(i)
+
+	func put(i: int) -> void:
+		if belt.is_empty() or belt[0][0] < 90.0:
+			return
+		var b: Array = belt.pop_front()
+		fly.append([area.position + Vector2(20 + b[0], 176), box(i).get_center(), 0.0, b[1]])
+		if b[1] == i:
+			good += 1
+			flash[i] = 1.0
+			Sound.play("item", -10.0, 0.9 + i * 0.1)
+			if good in [6, 13, 20]:
+				said = {6: "I'm GOOD at this. Oh no. I'm good at a JOB.", 13: "Is this what a CAREER is?", 20: "I AM the machine."}[good]
+				said_t = 2.0
+		else:
+			_miss(["That's a %s. In the %s box. ANARCHY." % [SHAPES[b[1]], SHAPES[i]], "WRONG BOX. Nobody look.", "They'll never know. ...They'll know."].pick_random())
+
+	func box(i: int) -> Rect2:
+		return Rect2(area.position + Vector2(60 + i * 195, 290), Vector2(170, 130))
+
+	func nugget(at: Vector2, kind: int, s := 1.0) -> void:
+		var c := Color("d8983c")
+		match kind:
+			0:
+				draw_line(at + Vector2(-20, 0) * s, at + Vector2(20, 0) * s, c, 20 * s)
+				for q: Vector2 in [Vector2(-24, -9), Vector2(-24, 9), Vector2(24, -9), Vector2(24, 9)]: draw_circle(at + q * s, 12 * s, c)
+			1:
+				draw_colored_polygon(PackedVector2Array([at + Vector2(-12, -22) * s, at + Vector2(12, -22) * s, at + Vector2(28, 20) * s, at + Vector2(-28, 20) * s]), c)
+				draw_circle(at + Vector2(0, -20) * s, 13 * s, c)
+				draw_circle(at + Vector2(0, 22) * s, 8 * s, c)
+			2:
+				draw_rect(Rect2(at + Vector2(-20, -26) * s, Vector2(24, 48) * s), c)
+				draw_rect(Rect2(at + Vector2(-20, 4) * s, Vector2(46, 20) * s), c)
+				draw_circle(at + Vector2(26, 14) * s, 10 * s, c)
+			3: draw_circle(at, 26 * s, c)
+		for i in 5: draw_circle(at + Vector2(-12 + (i * 11) % 26, -10 + (i * 7) % 20) * s, 3.5 * s, Color("f0c070"))
+
+	func _draw() -> void:
+		frame("NUGGET NATION: LINE ONE OF ONE", "%s sends it: left, up, down, right." % Controls.key("move"))
+		var at := area.position
+		draw_rect(Rect2(at + Vector2(20, 56), Vector2(840, 420)), Color("33302c"))
+		draw_rect(Rect2(at + Vector2(20, 140), Vector2(840, 72)), Color("1e1e20"))
+		for i in 16:
+			var x := fmod(i * 56.0 + t * 90.0, 868.0)
+			draw_line(at + Vector2(20 + minf(x, 836), 140), at + Vector2(20 + minf(x, 836), 212), Color("2c2c30"), 4)
+		draw_rect(Rect2(at + Vector2(110, 126), Vector2(700, 100)), Color(UI.GREEN, 0.3), false, 2)
+		for i in belt.size():
+			var b: Array = belt[i]
+			if b[0] > 4.0:
+				if i == 0 and b[0] > 90.0: draw_circle(at + Vector2(20 + b[0], 176), 42, Color(UI.GREEN, 0.18))
+				nugget(at + Vector2(20 + b[0], 176), b[1])
+		for i in 4:
+			var r := box(i)
+			draw_rect(r, Color("5a3a24").lightened(flash[i] * 0.4))
+			draw_rect(Rect2(r.position, Vector2(170, 34)), Color("8a2f2a"))
+			middle(r.position + Vector2(85, 25), SHAPES[i], 24, Color("ffe08a"), Kit.bold)
+			nugget(r.position + Vector2(56, 84), i, 0.9)
+			var p := r.position + Vector2(128, 84)
+			var d: Vector2 = [Vector2.LEFT, Vector2.UP, Vector2.DOWN, Vector2.RIGHT][i]
+			draw_colored_polygon(PackedVector2Array([p + d * 20, p + d.orthogonal() * 15 - d * 8, p - d.orthogonal() * 15 - d * 8]), Color("ffe08a"))
+		for f: Array in fly:
+			nugget((f[0] as Vector2).lerp(f[1], f[2]) - Vector2(0, sin(f[2] * PI) * 40), f[3], 1.0 - f[2] * 0.4)
+		text(at + Vector2(560, 40), "%d boxed   %d lost   %d s" % [good, bad, maxi(0, ceili(left))], 26, UI.AMBER, Kit.bold)
+		if said_t > 0.0:
+			middle(at + Vector2(440, 462), said, 26, UI.TEXT, Kit.bold)

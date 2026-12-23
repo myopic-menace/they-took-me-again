@@ -159,6 +159,11 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 		"traintoken":
 			m.size = v(0.4, 0.5, 0.4)
 			m.box(v(0, 0.04, 0), v(0.36, 0.08, 0.2), WOOD).at(v(0, 0.24, 0), v(90, 0, 0)).cyl(v(0, -0.02, 0), 0.15, 0.15, 0.04, Color("d8a840"), 0, 0.2, 18).at().say(v(0, 0.24, 0.025), v(0, 0, 0), "90 FT", 0.09, BLACK)
+		"ninedollars":
+			m.size = v(0.8, 0.6, 0.1)
+			m.box(v(0, 1.75, 0), v(0.78, 0.56, 0.04), Color("3a2a20")).box(v(0, 1.75, 0.025), v(0.68, 0.46, 0.01), Color("efe8d2"))
+			for i in 3: m.at(v(-0.18 + i * 0.18, 1.77 - i * 0.02, 0.035 + i * 0.006), v(0, 0, -14 + i * 14)).box(v(0, 0, 0), v(0.3, 0.14, 0.004), Color("7aa86a").darkened(i * 0.05)).at()
+			m.say(v(0, 1.57, 0.034), v(0, 0, 0), "A JOB", 0.1, BLACK)
 		_:
 			push_error("no such prop: " + kind)
 			m.box(v(0, 0.5, 0), v(1, 1, 1), Color.MAGENTA)

@@ -439,6 +439,81 @@ const LIST := [
 		"wrong": ["We only have left shoes. They only want left socks. It's a completely separate thing!", "Not any MORE.", ""],
 		"after": [["Vleem", "They were all by themselves! Behind the machine! In the dark!"], ["Norb", "So you brought them HERE."], ["Vleem", "Now they've got forty thousand friends."], ["Norb", "...That's the nicest crime I've ever solved."], ["Vleem", "We think everybody should get picked up, eventually."]],
 		"truth": "Nobody's stealing socks. Somebody's keeping the lonely ones company.", "end": "The box with my name on it has a second label. \"DELIVER TUESDAY. HE'LL NEED THEM. N.P.\""},
+
+	# ---------------------------------------------------------------- things that are only what they are
+	{"id": "loaf", "from": 1, "title": "What's In The Meatloaf", "lead": "I've eaten it four thousand times. There's something IN it. It's warm. It's sweet. It makes me feel SAFE. That's a SEDATIVE.",
+		"stops": [
+			{"at": "stove", "hint": "Start at the source. Mom's stove, in the kitchen.", "talk": [["Norb", "It's simmering. It's always simmering. She never writes anything down."], ["Norb", "It smells like being six. What KIND of chemical smells like being SIX?"]]},
+			{"at": "fridge", "hint": "Take a sample. The fridge.", "talk": [["Norb", "One sample. For science."], ["Norb", "...And a second sample. To check the first one."], ["Norb", "The science is going very well."]]},
+			{"at": "tupper", "hint": "There might be a recipe. Look in the Tupperware.", "talk": [["Norb", "There's a card, under the lids. \"MEATLOAF. BEEF. ONION. EGG. AND...\""], ["Norb", "And then it's just a heart. She's REDACTED it. With a HEART."]]}],
+		"at": "@Mom", "hint": "Confront the chef.", "talk": [["Norb", "Mom. I know about the loaf."], ["Mom", "Did you find the hair, hon? That's mine."]],
+		"q": ["It's a SEDATIVE", "It's from SPACE", "It's KETCHUP"], "right": 2,
+		"wrong": ["You fell asleep because it was four in the morning, honey.", "Only the onions, hon. I'm kidding. Eat.", ""],
+		"after": [["Mom", "It's ketchup, honey. It's always been ketchup."], ["Norb", "Then what's the HEART for?"], ["Mom", "That's how long it needs. It's about one song. So I hum one."], ["Norb", "What song?"], ["Mom", "The one that used to get you to sleep."], ["Norb", "...Could you hum it now? For the FILE."]],
+		"truth": "Beef, onion, egg, ketchup, and one song. It isn't a sedative. It's just home.", "end": "There's a second card behind the first. \"MEATLOAF FOR ONE HUNDRED. TUESDAY. HE MUSTN'T SMELL IT. N.P.\""},
+
+	{"id": "star", "from": 2, "title": "What's The Star For?", "lead": "\"ALL YOU CAN EAT TENDERS*\". Look at the end. There's a little STAR. What's it a star FOR? What's it HIDING?",
+		"stops": [
+			{"at": "dinerstar", "hint": "The sign outside The Greasy Comet.", "talk": [["Norb", "\"ALL YOU CAN EAT TENDERS.\" And then a star. Up in the corner. Where they hope you won't look."], ["Norb", "It should go to some small print. There ISN'T any small print. It's a star, and it goes NOWHERE."]]},
+			{"at": "@Ms. Quill", "hint": "The library keeps the old papers. Ask Ms. Quill.", "talk": [["Norb", "I need everything you've got on the star."], ["Ms. Quill", "The asterisk, Norbert."], ["Norb", "You KNOW him?"], ["Ms. Quill", "July, 1992. Third drawer. Wear the gloves."], ["Norb", "\"DINER EATEN EMPTY. OWNER IN SHOCK. 'SHE JUST KEPT SMILING.'\" And somebody's cut out the PHOTO."]]}],
+		"at": "@Wanda", "hint": "Somebody ate everything in that diner. Ask Wanda who.", "talk": [["Norb", "July, 1992. One table. Nine hours. Who WAS it, Wanda?"], ["Wanda", "Oh, sugar. You really don't know?"]],
+		"q": ["It was a BEAR", "It was the MAYOR", "It was MY MOTHER"], "right": 2,
+		"wrong": ["A bear would've left the coleslaw, hon.", "He had one salad. This town's never forgiven him.", ""],
+		"after": [["Wanda", "Forty one tenders. Then the backup tenders. Then she looked at the FISH."], ["Norb", "MOM did that?"], ["Wanda", "She wasn't by herself, sugar. She was eating for two."], ["Norb", "...Two."], ["Wanda", "Eight months along. Every time she stopped, you kicked."], ["Norb", "I was THERE. It was ME. I'M the reason there's a STAR."], ["Wanda", "We framed the bib."]],
+		"truth": "The star means \"except Barb\". And, technically, except me. I've been banned from this buffet since before I was BORN.", "end": "There's a booking in the diner's diary. \"ALL YOU CAN EAT. TUESDAY. TAKE THE STAR DOWN, JUST FOR ONE NIGHT. N.P.\""},
+
+	{"id": "ranch", "from": 3, "title": "Where Does Ranch COME From?", "lead": "Ranch. It's on every table in America. Has anybody ever seen the RANCH? Where is it? Who's GUARDING it?",
+		"stops": [
+			{"at": "@Wanda", "hint": "It's on every table at the diner. Ask Wanda who brings it.", "talk": [["Norb", "This sauce. \"RANCH.\" WHICH ranch, Wanda?"], ["Wanda", "It comes in a bucket, hon."], ["Norb", "Who brings the BUCKET?"], ["Wanda", "...You know, I've never looked him in the eye."]]},
+			{"at": "silo", "place": "farm", "hint": "There were cow hairs on the bucket. Tillery Farm. Try the silo.", "talk": [["Norb", "It's cold. It's humming. And somebody's put a TAP on it."], ["Norb", "It's white. It's thick. It's got little green bits. I need to run a test. I need a TENDER."]], "mini": "dip", "then": [["Norb", "That's FRESH. That's not even an hour old. It isn't coming TO here. It's coming FROM here."]]}],
+		"at": "@Gus", "place": "farm", "hint": "Ask Gus what this place REALLY is.", "talk": [["Norb", "This isn't a farm, Gus. Is it."], ["Gus", "Nope."]],
+		"q": ["It's a FRONT", "It's a RANCH", "It's a DRESSING"], "right": 1,
+		"wrong": ["Front's over there. This is the back.", "", "One's the place, one's the sauce. You're close, though."],
+		"after": [["Gus", "Tillery Ranch. Says so on the deed. \"Ranch\" wouldn't fit on the sign."], ["Norb", "So ranch comes from... a ranch."], ["Gus", "Where'd you think it came from?"], ["Norb", "I thought it was a STATE OF MIND, Gus."], ["Gus", "Cow 46 does the buttermilk. She won't sign anything."]],
+		"truth": "Ranch comes from a ranch. It's written on the bottle. It's the last place anybody would look.", "end": "There's one big order on Gus's clipboard. \"40 GALLONS. TUESDAY. FOR THE FOUNTAIN. N.P.\""},
+
+	{"id": "gasman", "from": 3, "title": "Who Is GasMan_Dale?", "lead": "\"Swamp gas.\" \"Nice gnomes.\" \"Swamp mint.\" GasMan_Dale's answered every post I've ever made. For eleven YEARS. Who's he WORKING for?",
+		"stops": [
+			{"at": "swampfile", "hint": "Dale's got an account. I want to know why. Start with the filing cabinet in the Sheriff's office.", "talk": [["Norb", "Every file says \"SWAMP GAS\". Same words as the forum. Same SPELLING."], ["Norb", "There's a sticker on this one. \"NORBERT, LIGHTS, NIGHT 4,017. ANSWERED.\" Answered."]]},
+			{"at": "@Ms. Quill", "hint": "The posts come from the library's computer. Ask Ms. Quill who uses it.", "talk": [["Norb", "Who's on the library computer at three in the morning?"], ["Ms. Quill", "We close at five, Norbert."], ["Norb", "EXACTLY."], ["Ms. Quill", "...He's got a key. He brings his own coffee. He types with one finger."]]},
+			{"at": "copcoffee", "hint": "One finger. Decaf. Look at the coffee in the Sheriff's office.", "talk": [["Norb", "There's a laptop, behind the filters. It's still logged in."], ["Norb", "\"GASMAN_DALE. 4,016 REPLIES.\" ...They're all to me. Every one of them's to ME."]]}],
+		"at": "@Sheriff Buckley", "hint": "Unmask him.", "talk": [["Norb", "Dale. Or should I say... DALE."], ["Sheriff Buckley", "That's my name, Norbert."]],
+		"q": ["\"You're a BUREAU plant!\"", "\"You're GASMAN DALE!\"", "\"You're hooked on GAS!\""], "right": 1,
+		"wrong": ["I can't even keep a fern, son.", "", "That's between me and Marge."],
+		"after": [["Sheriff Buckley", "It's got my name in it, son. And a photo. Of me. In the hat."], ["Norb", "But WHY? Eleven years! Four thousand posts! And it's SWAMP GAS, every TIME!"], ["Sheriff Buckley", "You'd put up these long things. Three in the morning. And there'd be nobody there."], ["Sheriff Buckley", "I couldn't think what to say. I only know the one thing."], ["Norb", "...You stayed UP?"], ["Sheriff Buckley", "Somebody ought to answer a fella."], ["Norb", "..."], ["Norb", "It's still not swamp gas, Dale."], ["Sheriff Buckley", "It's a LITTLE bit swamp gas."]],
+		"truth": "GasMan_Dale is the Sheriff. In eleven years he's never once been right. And he's never once not answered.", "end": "There's one post he never sent. \"EVERYBODY, ACT NORMAL TUESDAY. N.P.\""},
+
+	{"id": "snooze", "from": 3, "title": "The Tenth Minute", "lead": "Every alarm clock in the world snoozes for NINE minutes. Not ten. Nine. Where's the tenth minute going? Who's USING it?",
+		"stops": [
+			{"at": "bed", "place": "basement", "hint": "I'm the world's leading expert on snooze. Go back to the lab. The bed.", "talk": [["Norb", "Nine minutes. I've done it six thousand times. But today, I stayed AWAKE."], ["Norb", "Nine minutes. Then it goes off. And right BEFORE it goes off, there's a creak. On the stairs."]]},
+			{"at": "@Kiran", "hint": "Clocks are Kiran's department. Circuit Barn.", "talk": [["Norb", "Nine minutes. Where's the TENTH one, Kiran?"], ["Kiran", "It's just the gears, man. In the old clocks. Ten wouldn't fit."], ["Norb", "The TRUTH wouldn't fit?"], ["Kiran", "The GEAR. The gear wouldn't fit."]]}],
+		"at": "@Mom", "hint": "There was a creak on the stairs. Only one person in that house makes that creak.", "talk": [["Norb", "Every morning. Nine minutes. And then somebody's on the STAIRS."], ["Mom", "It's the afternoon, hon. But go on."]],
+		"q": ["The BANKS are taking it", "The ALIENS are taking it", "YOU'RE taking it"], "right": 2,
+		"wrong": ["They take plenty, honey. But not that.", "Glorna sleeps till noon. ...I mean, who?", ""],
+		"after": [["Mom", "I come halfway down. I check you're breathing. And then I go back up."], ["Norb", "Every DAY?"], ["Mom", "It's a nice minute. It's quiet. You look about six."], ["Norb", "..."], ["Norb", "You can have it. You can have the other nine too."], ["Mom", "The other nine's for my coffee."]],
+		"truth": "The tenth minute's Mom's. She's had it for thirty years. Nobody tell the banks.", "end": "Mom's got an alarm of her own. The label says \"TUESDAY. HAVE HIM UP BY SIX. HAT. SHOES. N.P.\""},
+
+	{"id": "shapes", "from": 4, "title": "Boot, Bell, Bone, Ball", "lead": "Nuggets come in four shapes. Boot. Bell. Bone. Ball. Only four. Who CHOSE them? What are they trying to SAY?",
+		"stops": [
+			{"at": "nuggetstall", "place": "mall", "hint": "Nugget Nation, in the food court at Pudding Plaza.", "talk": [["Norb", "Boot. Bell. Bell. Bone. They don't come out at random. There's an ORDER. It's a CODE."], ["Norb", "He's sending messages. In CHICKEN."]]},
+			{"at": "@Tammy", "place": "mall", "hint": "Ask the competition. Tammy knows how he thinks.", "talk": [["Tammy", "Mine don't come in shapes, hon. Mine are FREE."], ["Norb", "What does the BOOT mean, Tammy?"], ["Tammy", "He's had that boot since we were married. I bought him that boot."]]},
+			{"at": "@Hank", "place": "mall", "hint": "Get inside. Ask Hank to show you the line.", "talk": [["Hank", "You want to see the line? Good. My guy didn't turn up. I haven't got a guy."], ["Hank", "Put this on. It's a paper hat."], ["Norb", "...Over the FEDORA?"], ["Hank", "UNDER it, if you like."]], "mini": "line", "then": [["Norb", "Boot, bell, bone, ball, bone, bell. I've written it all down. I've got sauce on my CODEBOOK."]]}],
+		"at": "@Hank", "place": "mall", "hint": "The message is clear. Tell Hank you've cracked it.", "talk": [["Norb", "I've cracked it, Hank. I know what the nuggets are saying."], ["Hank", "They talk?"]],
+		"q": ["\"It's a NAVAL CODE!\"", "\"It's a cry for HELP!\"", "\"It's a love letter to TAMMY!\""], "right": 1,
+		"wrong": ["I get seasick on an escalator, son.", "", "It's NOT. ...Did she SAY something? What did she say?"],
+		"after": [["Hank", "\"HELP WANTED.\" It's on the sign, son. It's been on the sign for nine years."], ["Norb", "I thought that was part of the CODE."], ["Hank", "Nobody ever asked. You just did a shift."], ["Norb", "I did a WHAT?"], ["Hank", "Here's your nine dollars."], ["Norb", "...I've had a JOB. Nobody can EVER find out."]],
+		"truth": "The shapes don't mean anything. He only had four molds. The message was on the sign. Nobody had ever read it out loud.", "gift": "ninedollars", "end": "There's a fifth mold, still in its box. It's a 3 and a 4. \"FOR TUESDAY. N.P.\""},
+
+	{"id": "crow", "from": 4, "title": "The Best Dressed Man In Ohio", "lead": "Gus's scarecrow's got a new hat. AGAIN. That's six this month. He hasn't got a job. He hasn't got LEGS. Where's he getting the MONEY?",
+		"stops": [
+			{"at": "scarecrow", "place": "farm", "hint": "Take a good look at him. Tillery Farm.", "talk": [["Norb", "Felt. Silk band. Hand stitched. That's a better hat than mine."], ["Norb", "I don't like him. I've NEVER liked him."], ["Norb", "There's a receipt in his straw. \"REGINALD'S HATS. PAID IN FULL. IN BOTTLE CAPS.\""]]},
+			{"at": "@Reginald", "place": "mall", "hint": "Ask at the hat shop, at Pudding Plaza.", "talk": [["Norb", "Who's buying hats with BOTTLE CAPS?"], ["Reginald", "Most agreeable customers, sir. About forty of them."], ["Norb", "FORTY?"], ["Reginald", "Small gentlemen. Black coats. They queue beautifully."]]},
+			{"at": "@Gus", "place": "farm", "hint": "Forty small gentlemen in black coats. Ask Gus what comes at night.", "talk": [["Norb", "Your scarecrow. Does he WORK, Gus?"], ["Gus", "Him? Never scared a thing. Crows sit all over him."], ["Norb", "...They sit on him?"], ["Gus", "Every night. They seem to talk."]]}],
+		"at": "scarecrow", "place": "farm", "hint": "Go and look him in the button.", "talk": [["Norb", "All right, straw man. It's just you and me. Who's buying you the hats?"]],
+		"q": ["He's ALIVE, and he's got a credit card", "Reginald's in LOVE with him", "The CROWS are buying them"], "right": 2,
+		"wrong": ["He didn't blink. He's GOOD. Or he's buttons.", "I've seen how Reginald looks at that hat. But he looks at EVERY hat like that.", ""],
+		"after": [["Norb", "He's the only one out here who never chased them off. So they bring him things."], ["Norb", "Caps. Buttons. A HAT."], ["Norb", "He's the worst scarecrow in Ohio. And he's got forty friends."], ["Norb", "..."], ["Norb", "I've got a hat. Does anybody want to sit on MY arms?"], [null, "flutter"], ["Norb", "...One. I've got ONE. Don't move, Norbert. Don't ANYBODY move."]],
+		"truth": "The crows dress him, because he's never once scared them. He's terrible at his job. He's great at everything else.", "end": "There's one hat still in its box, in the straw. \"HOLD UNTIL TUESDAY. SIZE: NORBERT. N.P.\""},
 ]
 
 
