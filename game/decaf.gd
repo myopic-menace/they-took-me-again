@@ -114,8 +114,8 @@ func steps() -> Array:
 		"cast": func() -> void: _props(),
 		"run": func() -> void:
 			if night == null or night.cap == 0: _fresh(8)
-			g.ui.goal("Wake Mom up", "%s: coffee. Point it at her. Say SORRY." % Controls.key("lecture"))
-			s.now["sub"] = "%s: coffee. Point it at her. Say SORRY." % Controls.key("lecture")
+			g.ui.goal("Wake Mom up", "{lecture}: coffee. Point it at her. Say SORRY.")
+			s.now["sub"] = "{lecture}: coffee. Point it at her. Say SORRY."
 			night.add(_put("Mom", 17.4, 30.4, 270, "shamble"), 1, "Oh! ...Is it Thursday?")
 			night.on_wake = func(p: Person) -> void:
 				if p.who == "Mom": _mom_up()}),

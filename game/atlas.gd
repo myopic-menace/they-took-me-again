@@ -16,6 +16,18 @@ const NOTES := {
 	"moon": [[39, 9, "Shop"], [39, 27, "Pumps"], [62, 12, "SOCKS"], [45, 52, "a flag"], [75, 52, "Big switch"], [11, 6, "Parking"]],
 	"con": [[37, 5, "Stage"], [14, 3, "Lecture"], [8, 18, "Skin And Things"], [20, 34, "way out"]],
 	"school": [[9, 8, "Room 3"], [25, 10, "BIRDS?"], [41, 9, "TENDERS"], [59, 8, "Principal"], [17, 20, "Locker 88"], [18, 34, "gym. NO."], [37, 32, "Band"], [49, 28, "RECORDS"], [61, 40, "out"]],
+	"ship": [[7, 4, "PROBES??"], [17, 5, "Now serving: 4"], [30, 5, "cows. FLOATING."], [40, 7, "HIDE in these"], [51, 5, "act NORMAL"], [8, 21, "Guest \"rooms\""], [21, 17, "fake living room"], [34, 22, "Lunch. It's beige."], [45, 16, "MY FILE"], [54, 21, "steering??"], [27, 32, "way home"]],
+	"museum": [[17, 19, "Leaflets"], [33, 19, "Old spoons"], [20, 7, "HATS. HATS. HATS."], [36, 7, "Guards. Tea."], [45, 18, "LASERS"], [51, 8, "The Vault"], [55, 18, "scones??"]],
+	"airport": [[20, 15, "Check-in"], [32, 18, "Shoes OFF"], [47, 15, "Sit here. FOREVER."], [24, 6, "Lost bags"], [41, 6, "Gate 1"], [53, 6, "Gate 2 (WHY)"], [72, 10, "Runway?"], [66, 30, "good hedge"]],
+	"plant": [[11, 28, "Sign here"], [33, 28, "RIVER OF BATTER"], [57, 28, "Crumbs"], [73, 28, "SAUCES. 4 of them."], [67, 10, "Who picks the SHAPES"], [42, 10, "not a room (it's a room)"], [20, 10, "The boss"]],
+	"noir": [[12, 9, "My office. Rain."], [27, 9, "Trouble"], [48, 9, "More trouble"], [65, 14, "Alley. TROUBLE."], [59, 34, "Docks (wet)"]],
+	"sim": [[28, 19, "\"Maple Street\""], [60, 12, "the back of EVERYTHING"], [65, 26, "Options"]],
+	"quest": [[13, 9, "Inn. Soggy."], [18, 22, "Village"], [42, 20, "Bridge (toll?)"], [57, 20, "Forest. Badgers."], [70, 21, "Hall Of Coasters"], [70, 9, "MIRROR"], [83, 10, "Mittens"]],
+	"lint": [[21, 31, "where I fell"], [15, 23, "Town"], [40, 22, "THE GREAT FLOOR"], [61, 22, "Under The Bed"], [75, 29, "Shop"], [19, 8, "a dial??"]],
+	"ohioland": [[9, 30, "way in"], [20, 16, "Traffic. For FUN."], [34, 20, "a LINE"], [20, 42, "Lawn. Don't touch."], [35, 37, "\"food\""], [62, 43, "Stage"], [49, 17, "MY ROOM"]],
+	"court": [[14, 22, "Sign the book"], [14, 14, "Lost things"], [14, 7, "JAIL"], [30, 14, "JUSTICE"], [26, 7, "The judge"], [36, 7, "Evidence"], [44, 15, "Justice snacks"], [44, 7, "Jury. 12 bowls."]],
+	"bunker": [[6, 15, "Way out"], [15, 8, "Reception"], [28, 6, "\"NO.\""], [41, 7, "NOT aliens (sure)"], [13, 21, "Coats"], [22, 21, "Coffee. Beige."], [32, 21, "GAS"], [44, 21, "Reading room"]],
+	"lanes89": [[13, 5, "Lanes"], [28, 5, "PARTY"], [28, 15, "Shoes"], [24, 27, "Cars (OLD)"]],
 	"basement": [[3, 1, "Rig"], [3, 10, "Bed"], [9, 3, "Up"], [12.5, 0.6, "Mom's side"]],
 }
 ## Everywhere: [place, name, where on the page, how you get there]

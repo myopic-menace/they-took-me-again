@@ -14,7 +14,7 @@ const PAD := {
 const AXES := {"left": [JOY_AXIS_LEFT_X, -1.0], "right": [JOY_AXIS_LEFT_X, 1.0], "up": [JOY_AXIS_LEFT_Y, -1.0], "down": [JOY_AXIS_LEFT_Y, 1.0],
 	"run": [JOY_AXIS_TRIGGER_RIGHT, 1.0], "near": [JOY_AXIS_RIGHT_Y, -1.0], "farther": [JOY_AXIS_RIGHT_Y, 1.0]}
 const NAMES := {"use": ["E", "A"], "back": ["Esc", "B"], "run": ["Shift", "RT"], "sneak": ["C", "B"], "lecture": ["F", "X"], "torch": ["T", "R3"],
-	"photo": ["R", "RB"], "bag": ["I", "Y"], "board": ["B", "LB"], "pause": ["Esc", "Start"], "move": ["WASD", "Left stick"], "map": ["M", "View"], "next": [".", "RB"], "prev": [",", "LB"]}
+	"photo": ["R", "RB"], "bag": ["I", "Y"], "board": ["B", "LB"], "pause": ["Esc", "Start"], "move": ["WASD", "Left stick"], "map": ["M", "View"], "next": [".", "RB"], "prev": [",", "LB"], "read": ["+ and -", "Right stick"]}
 
 
 static func set_up() -> void:
@@ -45,6 +45,13 @@ static func note(e: InputEvent) -> void:
 		pad = true
 	elif e is InputEventKey or e is InputEventMouseButton:
 		pad = false
+
+
+## Words with buttons in them, like {use}, for whatever he's holding now.
+static func words(s: String) -> String:
+	if "{" in s:
+		for a: String in NAMES: s = s.replace("{%s}" % a, key(a))
+	return s
 
 
 static func key(a: String) -> String:

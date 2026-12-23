@@ -97,6 +97,11 @@ func voice(who: String, text: String) -> String:
 	return k
 
 
+## Whoever's talking stops, and starts again where they were.
+func hold(on: bool) -> void:
+	_voice.stream_paused = on
+
+
 func voice_length() -> float:
 	return _voice.stream.get_length() if _voice.stream else 0.0
 

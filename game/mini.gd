@@ -30,7 +30,7 @@ func end(score := 1.0, wait := 0.0) -> void:
 		return
 	ended = true
 	if wait > 0.0:
-		await get_tree().create_timer(wait).timeout
+		await get_tree().create_timer(wait, false).timeout
 	over.emit(score)
 
 
@@ -458,6 +458,7 @@ class Menu extends Mini:
 		left = o.get("left", false)
 		on_back = o.get("back", Callable())
 		shade = o.get("shade", 0.62)
+		at_ = o.get("at", 0)
 
 	func auto() -> void:
 		pass

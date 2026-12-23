@@ -56,7 +56,7 @@ static func honk(game: Game) -> void:
 	Sound.play("honk", -4.0, randf_range(0.9, 1.1))
 	me.pose = "honk"
 	game.stage.shake = 0.15
-	game.get_tree().create_timer(0.45).timeout.connect(func() -> void:
+	game.get_tree().create_timer(0.45, false).timeout.connect(func() -> void:
 		if is_instance_valid(me) and me.pose == "honk": me.pose = "stand")
 	var best: Person = null
 	var far := 2.8
@@ -72,7 +72,7 @@ static func honk(game: Game) -> void:
 	if best.pose in ["stand", "bored"]:
 		best.pose = "panic"
 		best.face_to(me.position)
-		game.get_tree().create_timer(0.8).timeout.connect(func() -> void:
+		game.get_tree().create_timer(0.8, false).timeout.connect(func() -> void:
 			if is_instance_valid(best) and best.pose == "panic": best.pose = "stand")
 	var on: Dictionary = game.story.now.get("on", {})
 	if on.has("@" + best.who) and game.story.usable("@" + best.who): game.use("@" + best.who)
@@ -627,7 +627,7 @@ class Press extends Mini:
 		like = minf(1.0, like + 0.13)
 		if i < 3: Sound.play("honk", -4.0, [1.0, 1.22, 0.9][i])
 		else: Sound.play("tick")
-		get_tree().create_timer(0.6).timeout.connect(func() -> void: Sound.play("cheer" if i != 3 else "camera", -9.0))
+		get_tree().create_timer(0.6, false).timeout.connect(func() -> void: Sound.play("cheer" if i != 3 else "camera", -9.0))
 
 	func box(i: int) -> Rect2:
 		return Rect2(area.position + Vector2(36 + i * 204, 418), Vector2(192, 62))
