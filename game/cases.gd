@@ -452,6 +452,83 @@ const LIST := [
 		"after": [["Mom", "It's ketchup, honey. It's always been ketchup."], ["Norb", "Then what's the HEART for?"], ["Mom", "That's how long it needs. It's about one song. So I hum one."], ["Norb", "What song?"], ["Mom", "The one that used to get you to sleep."], ["Norb", "...Could you hum it now? For the FILE."]],
 		"truth": "Beef, onion, egg, ketchup, and one song. It isn't a sedative. It's just home.", "end": "There's a second card behind the first. \"MEATLOAF FOR ONE HUNDRED. TUESDAY. HE MUSTN'T SMELL IT. N.P.\""},
 
+	{"id": "hatgnome", "from": 4, "title": "Hat A Gnome", "lead": "There's a stall at the fair. You throw hats at gnomes. Nobody's won since 1988. The prize is under a cloth. WHY'S IT UNDER A CLOTH?",
+		"stops": [
+			{"at": "@Lonnie", "place": "fair", "hint": "The Harvest Fair's on. The Number 9 goes there. Find the stall with the gnomes.", "talk": [["Lonnie", "Step right up. Hat a gnome, win a prize."], ["Norb", "What's the prize?"], ["Lonnie", "It's under the cloth, pal."], ["Norb", "What's under the CLOTH?"], ["Lonnie", "The prize."], ["Norb", "...He's GOOD."]],
+				"mini": "toss", "then": [["Norb", "That didn't count. He DUCKED. That gnome DUCKED."], ["Lonnie", "They're ceramic, pal."], ["Norb", "Then he ducked CERAMICALLY."]]},
+			{"at": "hatcrate", "place": "fair", "hint": "Something's off about those hats. There's a crate beside the stall.", "talk": [["Norb", "\"FEDORAS. BLACK. ONE GROSS.\" That's a good, honest crate."], ["Norb", "And then there's a sticker. \"AGES THREE TO FIVE.\""]]}],
+		"at": "@Lonnie", "place": "fair", "hint": "Go back to the stall. Tell him what you know.", "talk": [["Norb", "I've cracked it, Lonnie. I know why nobody ever wins."], ["Lonnie", "Go on then, pal. Dazzle me."]],
+		"q": ["The gnomes are ALIVE", "The hats are too SMALL", "There's nothing under the CLOTH"], "right": 1,
+		"wrong": ["If they were, I'd have to pay them.", "", "There is, though. It's lovely. I look at it when I'm sad."],
+		"after": [["Lonnie", "So throw a bigger one. If you've got one."], ["Norb", "...No."], ["Lonnie", "That's a nice hat you've got there."], ["Norb", "No. Not HER."], [null, "whoosh"], [null, "win"], ["Lonnie", "WE HAVE A WINNER! First since 1988!"], ["Norb", "I DID it! What is it? What's under the cloth?"], ["Lonnie", "One gentleman's fedora. Black. Slightly warm."], ["Norb", "...That's MINE. That's MY HAT."], ["Lonnie", "Congratulations, pal. It suits you."]],
+		"truth": "The hats are for toddlers. I threw my own, and I won my own. I've never been so proud of something I already had.", "end": "There's a laundry tag on the cloth. \"PARTY TABLECLOTH. BACK BY TUESDAY. NO GRAVY THIS TIME. N.P.\""},
+
+	{"id": "contest", "from": 4, "title": "Sixty One Tenders", "lead": "Carl from the mini golf ate SIXTY ONE tenders at last year's fair. In ten minutes. He's a small man. Where did they GO?",
+		"stops": [
+			{"at": "champ", "place": "fair", "hint": "The Harvest Fair, on the Number 9. Look at the champion's wall, in the Eating Tent.", "talk": [["Norb", "\"CARL. SIXTY ONE.\" I've done this math. That's four pounds of chicken."], ["Norb", "I've stood next to Carl. He's mostly CARDIGAN."]]},
+			{"at": "eattable", "place": "fair", "hint": "There's only one way to watch him up close. Enter.", "talk": [["Norb", "I've got to get inside this thing. And the only way inside is to EAT."], ["Chuck", "LADIES AND GENTLEMEN, WE HAVE A LATE ENTRY! HE'S BROUGHT HIS OWN BIB!"], ["Norb", "It's my GOOD bib."]],
+				"mini": "eat", "then": [["Chuck", "TIME! NORBERT PLUNKETT, THIRTY EIGHT! AND CARL, WITH SIXTY TWO!"], ["Norb", "...Look at him. There isn't a CRUMB on him. I look like a BEACH."]]},
+			{"at": "faircrumbs", "place": "fair", "hint": "Carl's chair was very clean. Look on the floor of the tent.", "talk": [["Norb", "Crumbs. They go under the tablecloth, and they don't come out."], ["Norb", "And there's a napkin. It's very small. It's been FOLDED."]]}],
+		"at": "@Carl, fair", "place": "fair", "hint": "Ask Carl where they went. He's in the Eating Tent.", "talk": [["Norb", "Nobody eats like that and walks away, Carl."], ["Carl, fair", "I've got a very good chair."]],
+		"q": ["You're HOLLOW", "There are TWO of you", "There's somebody UNDER the table"], "right": 2,
+		"wrong": ["Only on weekdays, Norbert.", "My wife says one's plenty.", ""],
+		"after": [["Carl, fair", "...Keep your voice down. They're shy."], [null, "chitter"], ["Norb", "RACCOONS. You've been feeding the RACCOONS."], ["Carl, fair", "There were sixty one of them last year. One each. It has to come out even, or there's a fight."], ["Norb", "And this year it was sixty two."], ["Carl, fair", "Somebody had a baby."], ["Norb", "What about YOU? Don't you want ONE?"], ["Carl, fair", "I'm a vegetarian, Norbert."], ["Norb", "...I've never seen one in the WILD."]],
+		"truth": "Carl's never eaten a tender in his life. He enters so that every raccoon in the county gets one each. It's cheating. It's the nicest cheating I've ever seen.", "end": "The raccoons left me the napkin. \"TUESDAY. ONE EACH. WE WILL WIPE OUR FEET. N.P.\" Who taught them to WRITE?"},
+
+	{"id": "butter", "from": 5, "title": "Who's In The Butter?", "lead": "There's a statue at the Harvest Fair, made of butter. It's got a hat. It's got a neck. It's got MY neck. Somebody's been STUDYING me.",
+		"stops": [
+			{"at": "butternorb", "place": "fair", "hint": "The Butter Room, at the Harvest Fair. The Number 9 goes there.", "talk": [["Norb", "It's life size. It's got my coat. It's got my FINGER."], ["Norb", "It's even got the mole. NOBODY knows about the mole."]]},
+			{"at": "@Nan", "place": "fair", "hint": "Somebody's holding the knife. Ask her.", "talk": [["Norb", "WHO ORDERED THIS?"], ["Nan", "Folks vote, dear. Every spring. Last year was the cow."], ["Norb", "And this year it was ME? Out of EVERYBODY?"], ["Nan", "It wasn't close, dear."], ["Norb", "...That's what worries me."]]},
+			{"at": "butterfridge", "place": "fair", "hint": "If they voted, there are ballots. Try the refrigerator.", "talk": [["Norb", "They're in with the salted. Four hundred ballots. \"NORBERT. NORBERT. NORBERT.\""], ["Norb", "One of them says \"THE COW AGAIN.\" ...That's Brad's handwriting."], ["Norb", "It's ALL of them. They're all IN on it."]]}],
+		"at": "@Nan", "place": "fair", "hint": "Get the truth out of the butter lady.", "talk": [["Norb", "Why would a whole town want me in BUTTER?"], ["Nan", "Why do you think, dear?"]],
+		"q": ["It's for VOODOO", "It's a BODY DOUBLE", "...Because they LIKE me?"], "right": 2,
+		"wrong": ["With butter, dear? You'd only get a warm feeling.", "It wouldn't last the bus ride.", ""],
+		"after": [["Nan", "The theme was \"Local Treasure\", dear."], ["Norb", "..."], ["Norb", "It's cold in here. My glasses are doing something."], ["Nan", "I had trouble with the finger. What are you saying, when you do that?"], ["Norb", "\"Actually.\""], ["Nan", "Oh, good. Then it's perfect."]],
+		"truth": "They voted for a local treasure, and they picked me. I've checked it for microphones. It's just butter. It's just... butter.", "end": "Nan's got another order on her hook. \"ONE MORE NORBERT. SMALL. FOR THE TOP OF THE CAKE. TUESDAY. N.P.\""},
+
+	{"id": "geese", "from": 5, "title": "Nine Hundred World Records", "lead": "The racing geese at the fair have broken nine hundred world records. GEESE. Somebody's putting something in the BREAD.",
+		"stops": [
+			{"at": "race", "place": "fair", "hint": "The Harvest Fair, on the Number 9. The betting window's by the goose track.", "talk": [["Norb", "One bottle cap, on Goose Two. My good bottle cap."], ["Norb", "There's nobody in the window. There's just two little EYES. ...He gave me a receipt."]],
+				"mini": "race", "then": [["Chuck", "A NEW WORLD RECORD! THAT'S THIRTEEN TODAY!"], ["Norb", "Goose Four came last. AGAIN. He didn't even look upset."]]},
+			{"at": "@Chuck", "place": "fair", "hint": "Ask the man with the loudspeaker voice.", "talk": [["Norb", "What are you FEEDING them?"], ["Chuck", "NOTHING SPECIAL, SIR!"], ["Norb", "You can stop SHOUTING."], ["Chuck", "I REALLY CAN'T, SIR!"]]},
+			{"at": "goosepens", "place": "fair", "hint": "Take a look at where they sleep.", "talk": [["Norb", "Goose One's under a blanket. Goose Two's packed a BAG."], ["Norb", "Goose Three's got a photo of Goose Four. It's turned to the WALL."]]}],
+		"at": "@Chuck", "place": "fair", "hint": "You know why they're so fast. Tell Chuck.", "talk": [["Norb", "Nine hundred world records. And Goose Four's come last in every single one."], ["Chuck", "HE'S JUST HAPPY TO TAKE PART, SIR!"]],
+		"q": ["They're on BREAD", "They're DRONES", "They're not RACING"], "right": 2,
+		"wrong": ["WE TEST FOR BREAD, SIR!", "DRONES DON'T HISS, SIR!", ""],
+		"after": [["Norb", "They're not racing. They're RUNNING AWAY. From HIM."], ["Chuck", "..."], ["Chuck", "FOLKS, THERE'LL BE A SHORT DELAY!"], ["Norb", "What does he do if he CATCHES them?"], ["Chuck", "WE DON'T KNOW, SIR! NOBODY'S EVER BEEN SLOW ENOUGH!"]],
+		"truth": "It isn't a race. It's three geese leaving. Goose Four doesn't want to win. Goose Four just wants to TALK to them.", "end": "Goose Four's got a sash over his pen. \"SECURITY. TUESDAY. NOBODY GETS IN EARLY. N.P.\""},
+
+	{"id": "guess", "from": 5, "title": "How Does She KNOW?", "lead": "Madame Ounce, at the fair. She guesses your weight, your age, and your SECRETS. She got all three. I've never told ANYBODY all three.",
+		"stops": [
+			{"at": "@Madame Ounce", "place": "fair", "hint": "The Harvest Fair. The Number 9 goes there. She's next to the big scale.", "talk": [["Madame Ounce", "Two hundred and forty pounds."], ["Norb", "That's the COAT."], ["Madame Ounce", "Thirty four years old. Going on nine."], ["Norb", "...That's CLASSIFIED."], ["Madame Ounce", "And you sleep with a stuffed rabbit."], ["Norb", "His name is MAJOR. WHO TOLD YOU?"]]},
+			{"at": "weighscale", "place": "fair", "hint": "Check the machine.", "talk": [["Norb", "It isn't plugged in. It isn't even a scale. It's a CLOCK."], ["Norb", "I weigh twenty past four."]]},
+			{"at": "@Skip", "place": "fair", "hint": "See if she's done it to anybody else. Ask the kid who runs the big wheel.", "talk": [["Norb", "What did she guess about YOU?"], ["Skip", "That I don't care."], ["Norb", "And was she RIGHT?"], ["Skip", "Whatever."], ["Norb", "...She's a WITCH."]]}],
+		"at": "@Madame Ounce", "place": "fair", "hint": "Confront Madame Ounce.", "talk": [["Madame Ounce", "You've come to tell me how I do it."], ["Norb", "How did you KNOW that?"]],
+		"q": ["You're PSYCHIC", "You've BUGGED me", "You do my mother's HAIR"], "right": 2,
+		"wrong": ["If I was, dear, I'd have worn a coat.", "I wouldn't need to. You SHOUT.", ""],
+		"after": [["Madame Ounce", "Every second Thursday. Wash, set, and forty minutes of you."], ["Norb", "FORTY minutes?"], ["Madame Ounce", "She starts with the rabbit. She ends with how proud she is."], ["Norb", "...Proud of WHAT?"], ["Madame Ounce", "That's the only one I've never guessed. She just says, \"All of it.\""]],
+		"truth": "There's no such thing as a psychic. There's only a hairdresser who LISTENS. And Mom. Who TALKS.", "end": "Her appointment book's open. \"TUESDAY, FOUR O'CLOCK: EVERYBODY. THE WHOLE TOWN WANTS A SET. N.P.\""},
+
+	{"id": "spook", "from": 6, "title": "The Haunted House Is Haunted", "lead": "They had to close the haunted house at the fair. Because it's HAUNTED. That's not a reason. That's an ADVERTISEMENT.",
+		"stops": [
+			{"at": "ghostbed", "place": "fair", "hint": "The Haunted House, at the Harvest Fair. Look in the back room.", "talk": [["Norb", "The bed's been made. With CORNERS. There's a towel, and it's folded into a swan."], ["Norb", "There's a mint on the pillow. ...It's gravel. It's a gravel MINT."]]},
+			{"at": "guestbook", "place": "fair", "hint": "Ghosts don't make beds. Read the visitors' book.", "talk": [["Norb", "\"LOVELY VIEW OF THE SCREAMING.\" \"THE BATHROOM HAD WATER IN IT. BRAVE.\""], ["Norb", "\"WE ESPECIALLY ENJOYED THE ROUND MAN IN THE HAT, WHO TAKES OUT THE TRASH AND SHOUTS.\""], ["Norb", "...ROUND?"]], "cast": true}],
+		"at": "@Gleeb", "place": "fair", "hint": "They're back in their room. Go and introduce yourself.", "talk": [["Gleeb", "BOO."], ["Norb", "AAAGH!"], ["Sploosh", "OH, HE IS VERY GOOD. DO IT AGAIN."]],
+		"q": ["You're GHOSTS", "You're INVADERS", "You're on VACATION"], "right": 2,
+		"wrong": ["NO. WE ARE FROM THE SUBURBS.", "NOT UNTIL CHECK OUT.", ""],
+		"after": [["Gleeb", "TWO WEEKS. BREAKFAST INCLUDED. IT IS EXTREMELY FRIGHTENING."], ["Norb", "What, the haunted house?"], ["Sploosh", "NO. THE HOUSE IS LOVELY. THE TOWN."], ["Gleeb", "PEOPLE WAVE AT YOU. AND THEN THEY ASK HOW YOU ARE."], ["Norb", "...I KNOW. FINALLY. Somebody GETS it."], ["Sploosh", "WOULD YOU SCREAM FOR A PHOTO?"], ["Norb", "...AAAGH."], [null, "camera"]],
+		"truth": "The haunted house is a vacation rental. It's got four stars. It lost one because I didn't scream for long enough.", "end": "Their booking's been moved. \"ROOM NEEDED TUESDAY. OUT OF TOWN GUESTS. VERY OUT OF TOWN. N.P.\""},
+
+	{"id": "wheel", "from": 6, "title": "Who's In Car Nine?", "lead": "The big wheel at the fair hasn't stopped since 2003. And there's somebody ON it. Car nine. I've seen ELBOWS.",
+		"stops": [
+			{"at": "@Skip", "place": "fair", "hint": "The Harvest Fair, on the Number 9. Ask the kid who runs the wheel.", "talk": [["Norb", "Why can't you stop the wheel?"], ["Skip", "I can stop the wheel."], ["Norb", "Then why DON'T you?"], ["Skip", "Nobody's asked."], ["Norb", "There are PEOPLE up there!"], ["Skip", "Yeah. They tip."]]},
+			{"at": "generator", "place": "fair", "hint": "There's a rope behind the wheel, by the generator.", "talk": [["Norb", "It's a basket, on a rope. It's got a lunch in it. \"CAR NINE. NO MUSTARD. SHE KNOWS WHY.\""], ["Norb", "And there's a bill. For twenty two YEARS of sandwiches."]]}],
+		"at": "ferris", "place": "fair", "hint": "Get up there. Take the car behind them.", "talk": [["Norb", "One ticket. Car eight. I'm only afraid of heights, widths and depths."], [null, "whoosh"], ["Norb", "HELLO? CAR NINE? BLINK IF YOU'RE BEING HELD."], ["Vern", "Don't you turn round, Ruthie."], ["Ruthie", "I wasn't going to, Vern."]],
+		"q": ["They're PRISONERS", "They're FUGITIVES", "They had a FIGHT"], "right": 2,
+		"wrong": ["There isn't even a door on it. They could've got off any time.", "Nobody on the run goes in a CIRCLE.", ""],
+		"after": [["Vern", "She said I'd be the one to want to get off first."], ["Ruthie", "And he said it'd be me."], ["Norb", "That was in 2003!"], ["Vern", "And I haven't said a word."], ["Ruthie", "Best view in the county, hon. And nobody calls."], ["Norb", "...Do you even WANT to get down?"], ["Ruthie", "Shh. Don't tell him."], ["Vern", "Don't tell HER."]],
+		"truth": "Vern and Ruthie had a fight about who'd give up first. Neither of them wants to get off. That isn't a standoff. That's a MARRIAGE.", "end": "There was a note in the basket, going down. \"WE'LL COME DOWN TUESDAY. BOTH FEET, BOTH AT ONCE. TELL N.P.\""},
+
 	{"id": "star", "from": 2, "title": "What's The Star For?", "lead": "\"ALL YOU CAN EAT TENDERS*\". Look at the end. There's a little STAR. What's it a star FOR? What's it HIDING?",
 		"stops": [
 			{"at": "dinerstar", "hint": "The sign outside The Greasy Comet.", "talk": [["Norb", "\"ALL YOU CAN EAT TENDERS.\" And then a star. Up in the corner. Where they hope you won't look."], ["Norb", "It should go to some small print. There ISN'T any small print. It's a star, and it goes NOWHERE."]]},

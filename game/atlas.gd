@@ -10,6 +10,7 @@ const NOTES := {
 	"mall": [[11, 3, "HATS"], [25, 7, "Circuit Hut"], [41, 3, "TENDERS. nuggets."], [60, 8, "Arcade"], [11, 32, "Santa??"], [41, 30, "Fountain"], [74, 12, "Photos"]],
 	"hill": [[39, 5, "WPUD"], [52, 8, "The mast"], [4, 13, "A guy"], [9, 26, "steamy car"], [30, 34, "bus"]],
 	"lake": [[26, 9, "LAKE. (monster)"], [30, 20, "Ranger"], [14, 31, "HATS IN WOODS"], [50, 24, "Camp Soggy Bottom"], [64, 37, "crumbs"], [36, 47, "bus"]],
+	"fair": [[11, 6, "HAUNTED (closed)"], [14, 15, "HATS"], [46, 15, "TENDER. ON A STICK."], [62, 5, "The Big Wheel"], [11, 27, "ME (butter)"], [26, 28, "The Eating Tent"], [61, 38, "Stage"], [22, 50, "Geese. FAST."], [61, 30, "cows (spinning)"], [38, 53, "bus"]],
 	"under": [[8, 2, "Mr. U."], [23, 2, "A LAWN??"], [39, 2, "the drain"], [54, 2, "Lost Property"], [30, 34, "TRAIN"], [26, 15, "Lower Maple Street"]],
 	"home": [[12, 14, "Museum of ME"], [30, 38, "Gift shop"], [38, 28, "Plaza"], [66, 6, "Glorna's"], [66, 28, "saucer"], [10, 46, "way home"]],
 	"moon": [[39, 9, "Shop"], [39, 27, "Pumps"], [62, 12, "SOCKS"], [45, 52, "a flag"], [75, 52, "Big switch"], [11, 6, "Parking"]],
@@ -26,6 +27,7 @@ const WORLD := [
 	["mall", "Pudding Plaza", Vector2(620, 260), "The Number 9."],
 	["hill", "WPUD Hill", Vector2(470, 190), "The Number 9. It goes up."],
 	["lake", "Lake Disappointment", Vector2(720, 390), "The Number 9. All the way."],
+	["fair", "The Harvest Fair", Vector2(560, 440), "The Number 9. Follow the smell."],
 	["home", "Vleem", Vector2(730, 120), "Lane 13. Bring socks."],
 	["con", "Human-Con", Vector2(800, 200), "A tube, on Vleem."],
 	["moon", "The Moon", Vector2(560, 100), "Glorna's saucer, on Mild Street."],
@@ -92,7 +94,7 @@ func go(d: int) -> int:
 ## A place is on the page once he could have been there.
 static func known(p: String) -> bool:
 	var s := Game.me.story
-	return {"basement": true, "pudding": true, "under": G.did("case_knock") or int(G.cases.get("knock", 0)) != 0, "farm": s.at_least("cows_look"), "east": s.at_least("busride"), "mall": G.chapter >= 4, "hill": G.chapter >= 4, "lake": G.chapter >= 4,
+	return {"basement": true, "pudding": true, "under": G.did("case_knock") or int(G.cases.get("knock", 0)) != 0, "farm": s.at_least("cows_look"), "east": s.at_least("busride"), "mall": G.chapter >= 4, "hill": G.chapter >= 4, "lake": G.chapter >= 4, "fair": G.chapter >= 4,
 		"home": s.at_least("arrive"), "moon": s.at_least("after") or G.did("moon_left"), "con": s.at_least("after")}.get(p, false) or Game.me.place.key == p
 
 
@@ -189,7 +191,7 @@ func _everywhere(ink: Color) -> void:
 	var o := area.position
 	var at := {}
 	for p: Array in WORLD: at[p[0]] = o + p[2]
-	for l: Array in [["basement", "pudding"], ["basement", "under"], ["pudding", "farm"], ["pudding", "east"], ["east", "mall"], ["pudding", "hill"], ["east", "lake"], ["pudding", "home"], ["home", "con"], ["home", "moon"]]:
+	for l: Array in [["basement", "pudding"], ["basement", "under"], ["pudding", "farm"], ["pudding", "east"], ["east", "mall"], ["pudding", "hill"], ["east", "lake"], ["east", "fair"], ["pudding", "home"], ["home", "con"], ["home", "moon"]]:
 		if known(l[0]) and known(l[1]):
 			var a: Vector2 = at[l[0]]
 			var b: Vector2 = at[l[1]]

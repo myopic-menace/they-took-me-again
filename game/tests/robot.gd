@@ -122,7 +122,7 @@ func _life() -> void:
 	set_process(false)
 	life_on = true
 	g.lock()
-	for k: String in ["pudding", "farm", "east", "mall", "hill", "lake", "under", "con", "home", "moon"]:
+	for k: String in ["pudding", "farm", "east", "mall", "hill", "lake", "fair", "under", "con", "home", "moon"]:
 		if not where.is_empty() and k not in where:
 			continue
 		var p := g.get_place(k)
@@ -172,7 +172,7 @@ func _loot() -> void:
 	set_process(false)
 	G.cases["rustle"] = -1
 	var n := 0
-	for k: String in ["basement", "pudding", "farm", "east", "mall", "hill", "bunker", "lake", "under", "con", "ship", "home", "moon", "zib"]:
+	for k: String in ["basement", "pudding", "farm", "east", "mall", "hill", "bunker", "lake", "fair", "under", "con", "ship", "home", "moon", "zib"]:
 		await g.go(k, g.get_place(k).spots.keys()[0])
 		g.ui.fade(0.0, 0.0)
 		for id: String in g.place.things.keys():

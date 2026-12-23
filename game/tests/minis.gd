@@ -30,13 +30,18 @@ func _ready() -> void:
 	var ui := Control.new()
 	top.add_child(ui)
 	ui.size = Vector2(1280, 800)
-	for w: String in only if not only.is_empty() else ["dip", "line", "map0", "map1", "rummage", "pockets0", "pockets1", "pockets2", "tiptoe", "train", "row", "tip", "cups", "marsh", "footage", "dial", "bleep", "hunt", "climb", "invaders", "claw", "mow", "pairs", "catch", "stack", "cables", "chart", "shop", "files"]:
+	for w: String in only if not only.is_empty() else ["toss", "eat", "race", "dip", "line", "map0", "map1", "rummage", "pockets0", "pockets1", "pockets2", "tiptoe", "train", "row", "tip", "cups", "marsh", "footage", "dial", "bleep", "hunt", "climb", "invaders", "claw", "mow", "pairs", "catch", "stack", "cables", "chart", "shop", "files"]:
 		var m: Mini = Atlas.new() if w.begins_with("map") else Loot.Rummage.new({"name": "Mom's dresser", "list": ["dayfedora", "sock", "nickel"]}) if w == "rummage" else Loot.Pockets.new() if w.begins_with("pockets") else Zibs.Footage.new() if w == "footage" else OnAir.Dial.new() if w == "dial" else Cases.Files.new() if w == "files" else Chores.Page.new() if w in ["chart", "shop"] else Chores.play(w)
 		ui.add_child(m)
 		m.size = Vector2(1280, 800)
 		await get_tree().process_frame
 		if w.begins_with("map"): m.page = int(w.right(1))
 		if w == "dip": m.deep = 0.5; m.marks = [3, 1, 2]; m.t = 0.0; m.said = "Good coverage."; m.said_t = 9.0
+		if w == "toss": m.gnomes[1][2] = true; m.gnomes[3][2] = true; m.gnomes[2][3] = 0.6; m.left = 4; m.power = 0.6; m.x = 0.3; m.said_t = 9.0; m.litter = [Vector2(0.1, 0.3)]
+		if w == "eat": m.eaten = 5; m.carl = 9.0; m.chew = 0.8; m.arm = 0.6; m.jaw = 0.8; m.t = 0.0
+		if w == "race":
+			for i in 260: m.step(0.05)
+			m.gap = 0.45; m.y = 1; m.lane = 1; m.said_t = 9.0
 		if w == "line":
 			for i in 200: m.step(0.03)
 		if w == "rummage": m.shown = 2; m.clock = 0.3

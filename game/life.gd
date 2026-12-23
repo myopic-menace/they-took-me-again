@@ -19,6 +19,10 @@ const WHO := {
 	"Stargazer": {"in": "hill", "speed": 0.7, "pose": "bored"},
 	"Birdwatcher": {"in": "lake", "speed": 0.9},
 	"Commuter": {"in": "under", "speed": 0.0, "at": [44.0, 29.4], "turn": 0},
+	"Lost Dad": {"in": "fair", "speed": 1.9},
+	"Clown On A Break": {"in": "fair", "speed": 0.8},
+	"Goldfish Winner": {"in": "fair", "speed": 1.1, "with": "fishbag"},
+	"Balloon Lady": {"in": "fair", "speed": 1.0, "with": "balloons"},
 	"Tour Guide": {"in": "home", "speed": 1.2},
 	"Late Vleem": {"in": "home", "speed": 3.4},
 	"Definitely A Human": {"in": "con", "speed": 1.2},
@@ -100,6 +104,25 @@ const TALKS := {
 		[["Commuter", "Is this right for the surface?"], ["Norb", "It's up the ladder."], ["Commuter", "I'll wait for the train, thanks. I've paid."]],
 		[["Norb", "The train's right THERE."], ["Commuter", "That's the local. I'm waiting for the express."]],
 		[["Commuter", "What's it like up there these days?"], ["Norb", "Loud. Bright. People ask how you ARE."], ["Commuter", "...I'll get the next one."]]],
+	"Lost Dad": [
+		[["Lost Dad", "Have you seen three kids?"], ["Norb", "Which three?"], ["Lost Dad", "Any three. I've got to bring back three."]],
+		[["Lost Dad", "I said \"meet me by the pumpkin.\" There are four hundred PUMPKINS."]],
+		[["Norb", "Any luck?"], ["Lost Dad", "I found two. They're not mine. They're very polite. I'm thinking about it."]],
+		[["Lost Dad", "They've been on the loudspeaker. \"WE HAVE A LOST DAD.\" They've got a DESK."], ["Norb", "Are you going to go?"], ["Lost Dad", "In a minute. It's quiet out here."]]],
+	"Clown On A Break": [
+		[["Norb", "Do a trick."], ["Clown On A Break", "I'm on my break."], ["Norb", "When does it end?"], ["Clown On A Break", "It started in March."]],
+		[["Clown On A Break", "I'm not sad. This is just how they paint it."]],
+		[["Norb", "How many of you came in that car?"], ["Clown On A Break", "Just me, now. I get the front seat. It's awful."]],
+		[["Clown On A Break", "Kid asked me for a balloon dog. I made him a balloon mortgage."], ["Norb", "Did he like it?"], ["Clown On A Break", "He cried. That's how you know it's accurate."]]],
+	"Goldfish Winner": [
+		[["Goldfish Winner", "I won him. His name's Kenneth."], ["Norb", "Why Kenneth?"], ["Goldfish Winner", "He told me."]],
+		[["Goldfish Winner", "Kenneth says you walk like a detective."], ["Norb", "...I LIKE Kenneth."]],
+		[["Goldfish Winner", "Kenneth says don't trust the cider."], ["Norb", "What's in the cider?"], ["Goldfish Winner", "His cousin."]],
+		[["Norb", "Does Kenneth know anything about ALIENS?"], ["Goldfish Winner", "He says he'll forget it if you tell him. He says that's why they talk to him."]]],
+	"Balloon Lady": [
+		[["Balloon Lady", "Balloon, sir? Dollar each. Two hundred for two hundred."], ["Norb", "That isn't a DEAL."], ["Balloon Lady", "Somebody took it, sir."]],
+		[["Balloon Lady", "I used to have more. I used to be HIGHER."]],
+		[["Norb", "What's in them?"], ["Balloon Lady", "Mostly me, sir. I've been here since six."]]],
 	"Tour Guide": [
 		[["Tour Guide", "ON YOUR LEFT, A CHAIR. HUMANS ALSO HAVE THESE."], ["Norb", "That's accurate. Somebody's done the READING."]],
 		[["Tour Guide", "IF YOU ARE SEPARATED FROM THE GROUP, PLEASE ACCEPT IT."]],
@@ -128,6 +151,10 @@ const PASSING := {
 	"Lorna": ["Pretzel lap!", "I'm right behind you, Bev!"],
 	"Birdwatcher": ["Shh!"],
 	"Stargazer": ["Deep, man. It's all so deep."],
+	"Lost Dad": ["Kids? KIDS?", "Has anyone lost a pumpkin?"],
+	"Clown On A Break": ["Honk. There. That's your lot."],
+	"Goldfish Winner": ["Kenneth says hi.", "He's remembering something."],
+	"Balloon Lady": ["Balloons! Get your balloons off me!"],
 	"Tour Guide": ["KEEP UP, PLEASE. HOLD A TENTACLE."],
 	"Late Vleem": ["LATE LATE LATE.", "MOVE, PLEASE. I AM VERY BEHIND."],
 	"Definitely A Human": ["HA HA. TAXES."],
@@ -136,22 +163,23 @@ const PASSING := {
 ## Things with no explanation. [id, name, words, where it can happen]
 const ODD := [
 	["glitch", "Four Seconds", "Everybody in town stopped. For four seconds. Then they carried on. I've got it on my watch.", ["pudding"]],
-	["tender", "Manna", "A chicken tender fell out of a clear sky. It was still warm. I'm not made of STONE.", ["pudding", "farm", "east", "lake", "hill"]],
-	["shadow", "The Round Shadow", "Something went over. Clouds don't BRAKE.", ["pudding", "farm", "east", "lake"]],
+	["tender", "Manna", "A chicken tender fell out of a clear sky. It was still warm. I'm not made of STONE.", ["pudding", "farm", "east", "lake", "hill", "fair"]],
+	["shadow", "The Round Shadow", "Something went over. Clouds don't BRAKE.", ["pudding", "farm", "east", "lake", "fair"]],
 	["lamps", "Lamps In Code", "The streetlights blinked out a word, in Morse. The word was \"SORRY\".", ["pudding"]],
 	["grid", "Birds In A Grid", "Sixteen birds. Four rows of four. Nobody's in a grid by ACCIDENT.", ["pudding", "farm", "east"]],
 	["cow", "Cow With An Appointment", "A cow went down the street like she was late for something. Nobody looked. I looked.", ["pudding", "east"]],
 	["beige", "The Slow Sedan", "A beige car. Four miles an hour. The window went down, and it said \"NOTHING TO SEE\". It was a very nice voice.", ["pudding", "east"]],
 	["me", "The Other Me", "I saw myself. Across the street. He tipped his hat. I've got to stand up STRAIGHTER.", ["pudding", "east", "farm", "lake"]],
-	["gnome", "Gnome Now, Gnome Later", "There was a gnome. I looked away. Then there WASN'T.", ["pudding", "farm", "hill", "lake", "under"]],
-	["ducks", "Nine Ducks", "Nine ducks, in step. The last one had a LANYARD.", ["pudding", "lake"]],
-	["wave", "Everybody Waved", "They all stopped, and waved. At ME. What do they KNOW?", ["pudding", "mall"]],
-	["hum", "The Hum", "The Hum's back. It's in the key of G. I hummed along, and it got EMBARRASSED.", ["pudding", "farm", "east", "hill", "lake", "under"]],
-	["confetti", "Light Confetti", "It rained confetti. For about a second. One piece said \"SOON\".", ["pudding", "farm", "mall"]],
+	["gnome", "Gnome Now, Gnome Later", "There was a gnome. I looked away. Then there WASN'T.", ["pudding", "farm", "hill", "lake", "under", "fair"]],
+	["ducks", "Nine Ducks", "Nine ducks, in step. The last one had a LANYARD.", ["pudding", "lake", "fair"]],
+	["wave", "Everybody Waved", "They all stopped, and waved. At ME. What do they KNOW?", ["pudding", "mall", "fair"]],
+	["hum", "The Hum", "The Hum's back. It's in the key of G. I hummed along, and it got EMBARRASSED.", ["pudding", "farm", "east", "hill", "lake", "under", "fair"]],
+	["confetti", "Light Confetti", "It rained confetti. For about a second. One piece said \"SOON\".", ["pudding", "farm", "mall", "fair"]],
 ]
 const GOES := {
 	"pudding": [[6, 37.2], [22, 37.2], [40, 37.2], [58, 37.2], [74, 37.2], [92, 37.2], [108, 37.2], [8, 43.6], [30, 43.6], [48, 43.6], [64, 43.6], [88, 43.6], [110, 43.6], [4, 64.8], [26, 64.8], [46, 64.8], [64, 64.8], [90, 64.8], [108, 64.8], [50.6, 54], [58, 54]],
 	"home": [[9.4, 42.6], [38, 31.6], [31, 35.2], [64, 30.6], [44, 40], [24, 36]],
+	"fair": [[8, 22.4], [23, 22.4], [31, 22.4], [48, 22.4], [62, 21], [71, 22.4], [38, 30], [38, 44], [56, 26], [55.6, 37.6], [16.6, 41], [27, 41]],
 	"mall": [[24, 26], [41, 20], [58, 26], [58, 40], [41, 44], [24, 40]],
 }
 ## Traffic: [the road's line, which way along x, how far the road runs]
@@ -162,6 +190,7 @@ const BEASTS := {
 	"farm": [["chicken", 6, 16, 24, 6], ["bird", 6, 30, 30, 9], ["bird", 4, 52, 42, 7]],
 	"east": [["bird", 6, 46, 46, 10], ["bird", 4, 14, 34, 7], ["squirrel", 2, 70, 28, 7]],
 	"lake": [["goose", 2, 30, 20, 7], ["bird", 5, 44, 36, 9], ["squirrel", 3, 40, 40, 14], ["raccoon", 2, 62, 40, 5]],
+	"fair": [["goose", 1, 46, 41, 5], ["raccoon", 2, 28, 26, 7], ["bird", 6, 50, 33, 6], ["chicken", 4, 18, 26, 5]],
 	"hill": [["bird", 4, 28, 28, 7], ["squirrel", 1, 14, 22, 6]],
 	"mall": [["bird", 2, 41, 30, 9]],
 	"under": [["rat", 4, 26, 16, 14]],
@@ -246,6 +275,13 @@ func _carry(p: Person, what: String) -> void:
 			m.bar(Vector3(0.42, 1.28 + x, -1.3), Vector3(0.42, 1.28 + x, 1.3), 0.025, Color("c8a060"))
 		for i in 7:
 			m.bar(Vector3(0.42, 1.12, -1.1 + i * 0.36), Vector3(0.42, 1.44, -1.1 + i * 0.36), 0.018, Color("c8a060"))
+	elif what == "fishbag":
+		m.ball(Vector3(0.36, 0.72, 0.16), Vector3(0.13, 0.15, 0.13), Color("8ac8e8"), 0, 0.2).ball(Vector3(0.38, 0.72, 0.27), Vector3(0.055, 0.035, 0.03), Color("ff8a2a"), 0, 0.4)
+	elif what == "balloons":
+		for i in 6:
+			var a := i * 1.05
+			var top := Vector3(0.36 + cos(a) * 0.34, 2.3 + (i % 3) * 0.24, 0.1 + sin(a) * 0.34)
+			m.bar(Vector3(0.36, 0.85, 0.15), top, 0.006, Color("e8e4d8"), 0, 0, 3).ball(top + Vector3(0, 0.18, 0), Vector3(0.17, 0.21, 0.17), [Color("d84a4a"), Color("e8b83a"), Color("4a9ad8"), Color("6ac07a")][i % 4], 0, 0.12)
 	else: # stiff, with a collar on the end, and nobody in it
 		m.bar(Vector3(0.36, 0.86, 0.2), Vector3(0.42, 0.42, 1.25), 0.014, Color("c83a4a"))
 		for i in 8:
