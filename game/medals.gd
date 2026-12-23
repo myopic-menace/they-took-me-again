@@ -31,6 +31,9 @@ const LIST := {
 	"sneak": ["The Quiet Sandal", "Master of sneaking. You didn't even know I'd DONE it.", "Get very good at sneaking."],
 	"explain": ["The Well, Actually", "For explaining, above and beyond, and after they'd LEFT.", "Get very good at explaining."],
 	"sit": ["The Order Of The Chair", "For sitting. Under pressure.", "Get very good at sitting."],
+	"stakeout": ["The Folding Chair", "Twelve people, watched doing nothing at all. I've got it in WRITING.", "Sit in every lawn chair."],
+	"noblink": ["The Open Eye", "A whole stakeout without missing a second. The Sheriff can't say that. He can't say much. He was ASLEEP.", "Don't blink."],
+	"notices": ["Neighborhood Observer", "Four arguments, read to the end. Nobody won. Everybody WON.", "Read what people leave out for each other. Then come back."],
 	"grad": ["Turned Up", "Mr. Moss carved the stamp himself.", "Finish school."],
 	"mayor": ["Kingmaker", "I made a mayor. He bites.", "Run for office."],
 	"mom": ["Son Of The Champion", "She bowled a three hundred. She'd have done it SOONER, but I was five.", "Find out where she went."],
@@ -86,6 +89,9 @@ static func earned(id: String) -> bool:
 		"people": return count("shot_") >= 15
 		"photos": return G.photos.size() >= 10
 		"sneak", "explain", "sit": return Traits.level(id) >= Traits.TOP
+		"stakeout": return Stakeout.done() >= Stakeout.LIST.size() - 1
+		"noblink": return G.looked.has("so_perfect")
+		"notices": return Notices.settled() >= Notices.LIST.size()
 		"grad": return G.did("case_diploma")
 		"mayor": return G.did("case_vote")
 		"mom": return G.did("case_lane89")

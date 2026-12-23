@@ -31,7 +31,7 @@ const WHO := {
 ## What each says when he stops them, one talk at a time. The last one is said again after that.
 const TALKS := {
 	"Jogging Man": [
-		[["Norb", "You're in a hurry. WHO'S CHASING YOU?"], ["Jogging Man", "Nobody! It's for my health!"], ["Norb", "That's what they WANT you to say."]],
+		[["Norb", "You're in a hurry. WHO'S CHASING YOU?"], ["Jogging Man", "Nobody! It's for my health!"], ["Norb", "That's exactly what a CHASED man would say."]],
 		[["Jogging Man", "Can't stop! Heart rate!"], ["Norb", "What happens if you stop?"], ["Jogging Man", "I don't KNOW! I've never stopped!"]],
 		[["Norb", "How long have you been running?"], ["Jogging Man", "Since 2019!"], ["Norb", "What happened in 2019?"], ["Jogging Man", "A really big DOG!"]],
 		[["Norb", "The dog's gone. I looked."], ["Jogging Man", "He's GONE? ...Then who's been breathing on my neck?"]],
@@ -98,7 +98,7 @@ const TALKS := {
 		[["Stargazer", "I looked up once. It was just more."]]],
 	"Birdwatcher": [
 		[["Birdwatcher", "Shh! You'll scare it."], ["Norb", "Scare what?"], ["Birdwatcher", "The last one that's REAL."]],
-		[["Birdwatcher", "See that one? It's got a battery door."], ["Norb", "YES. THANK you. I've got nine hundred PAGES on this."]],
+		[["Birdwatcher", "See that one? It's got a battery door."], ["Norb", "YES. THANK you. I've got six binders on this. One of them's just FEET."]],
 		[["Birdwatcher", "I've watched birds for forty years. Last week, one of them took a NOTE."]]],
 	"Commuter": [
 		[["Commuter", "Is this right for the surface?"], ["Norb", "It's up the ladder."], ["Commuter", "I'll wait for the train, thanks. I've paid."]],
@@ -146,24 +146,24 @@ const PASSING := {
 	"One Peterson": ["Morning.", "Have you seen my brother?"],
 	"The Other Peterson": ["Morning.", "You've met my brother."],
 	"Man With A Ladder": ["Mind your head.", "Ladder coming through."],
-	"Big Lorraine": ["Ten four, hat."],
+	"Big Lorraine": ["Ten four, hat.", "Eleven gears. I use six."],
 	"Bev": ["Nine hundred and one!", "Swing those arms, Lorna!"],
 	"Lorna": ["Pretzel lap!", "I'm right behind you, Bev!"],
-	"Birdwatcher": ["Shh!"],
-	"Stargazer": ["Deep, man. It's all so deep."],
+	"Birdwatcher": ["Shh!", "It's reloading.", "Don't look at it. LOG it."],
+	"Stargazer": ["Deep, man. It's all so deep.", "That's a worm. ...That's another worm."],
 	"Lost Dad": ["Kids? KIDS?", "Has anyone lost a pumpkin?"],
-	"Clown On A Break": ["Honk. There. That's your lot."],
+	"Clown On A Break": ["Honk. There. That's your lot.", "The flower's off duty as well."],
 	"Goldfish Winner": ["Kenneth says hi.", "He's remembering something."],
-	"Balloon Lady": ["Balloons! Get your balloons off me!"],
-	"Tour Guide": ["KEEP UP, PLEASE. HOLD A TENTACLE."],
+	"Balloon Lady": ["Balloons! Get your balloons off me!", "I'm a hundred and forty pounds, sir. TODAY."],
+	"Tour Guide": ["KEEP UP, PLEASE. HOLD A TENTACLE.", "ON YOUR RIGHT: THE SAME WALL."],
 	"Late Vleem": ["LATE LATE LATE.", "MOVE, PLEASE. I AM VERY BEHIND."],
-	"Definitely A Human": ["HA HA. TAXES."],
+	"Definitely A Human": ["HA HA. TAXES.", "I MUST GO HOME TO MY WIFE AND MY LAWN."],
 }
 
 ## Things with no explanation. [id, name, words, where it can happen]
 const ODD := [
 	["glitch", "Four Seconds", "Everybody in town stopped. For four seconds. Then they carried on. I've got it on my watch.", ["pudding"]],
-	["tender", "Manna", "A chicken tender fell out of a clear sky. It was still warm. I'm not made of STONE.", ["pudding", "farm", "east", "lake", "hill", "fair"]],
+	["tender", "Manna", "A chicken tender fell out of a clear sky. It landed on its end, and it STOOD there. I'm not made of STONE.", ["pudding", "farm", "east", "lake", "hill", "fair"]],
 	["shadow", "The Round Shadow", "Something went over. Clouds don't BRAKE.", ["pudding", "farm", "east", "lake", "fair"]],
 	["lamps", "Lamps In Code", "The streetlights blinked out a word, in Morse. The word was \"SORRY\".", ["pudding"]],
 	["grid", "Birds In A Grid", "Sixteen birds. Four rows of four. Nobody's in a grid by ACCIDENT.", ["pudding", "farm", "east"]],

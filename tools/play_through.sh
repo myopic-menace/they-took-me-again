@@ -16,11 +16,15 @@ parts=(
   "ending1 --from=after --cases --half=1"
   "ending2 --from=after --cases --half=2"
   "ending3 --from=after --cases --half=3"
-  "ending4 --from=after --cases --half=4"
+  "ending4 --from=after --cases --half=4 --hurry"
   "cases1 --from=bill --until=tail --cases --half=1"
   "cases2 --from=bill --until=tail --cases --half=2"
   "cases3 --from=bill --until=tail --cases --half=3"
   "cases4 --from=bill --until=tail --cases --half=4"
+  "sweep1 --sweep=1/4" # every stop of every case, from every point in the story it could be opened at
+  "sweep2 --sweep=2/4"
+  "sweep3 --sweep=3/4"
+  "sweep4 --sweep=4/4"
   "first --until=sneak1"
   "life --from=after --life"
   "tips --from=after --tips"
@@ -33,6 +37,7 @@ parts=(
   "dreams --from=after --dreams"
   "web --from=after --web"
   "air --from=after --air"
+  "fumble --fumble" # small games, played by somebody who presses everything
 )
 rm -f build/robot-*
 for q in "${parts[@]}"; do

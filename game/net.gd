@@ -78,7 +78,7 @@ static func page(id: String) -> Dictionary:
 		"tenderrank":
 			var r := int(G.looked.get("review", 0))
 			var b := [["h", "TenderRank", "c86a10"], ["c", "The world's only tender review site with a CODE OF HONOR", "6a4a2a"], ["pic", "tenders", 140],
-				["p", "1. The Greasy Comet ......... 9.8 crunches\n2. Pump & Pantry ............ 7.1 (\"they were corn\")\n3. Food court, dead mall .... 6.6 (\"still warm. HOW.\")\n4. The Starlite Motel ....... 2.0 (\"that was soap\")"],
+				["p", "1. The Greasy Comet ......... 9.8 crunches\n2. Pump & Pantry ............ 7.1 (\"they were corn\")\n3. Food court, dead mall .... 6.6 (\"still warm. HOW.\")\n4. The Restless Inn ......... 2.0 (\"that was soap\")"],
 				["h", "YOUR REVIEW", "c86a10"]]
 			if r == 0:
 				b.append_array([["p", "Tonight's tenders, in one line, please:"], ["a", "\"Golden. Brave. Slightly to the left of perfect.\"", "do:review1"], ["a", "\"I closed my eyes. When I opened them, I'd forgiven someone.\"", "do:review2"], ["a", "\"Crunchy.\"", "do:review3"]])
@@ -204,6 +204,11 @@ const TALKS := [
 	["dale", 7, "", ["It wasn't gas."], [["SAY THAT AGAIN", "No."], ["I've printed that", "It was a typo."], ["Thank you, Dale", "...Some of it was gas."]]],
 	["quill", 3, "", ["You have eleven books out."], [["They're RESEARCH", "One of them's a coloring book."], ["I need more time", "It's been since 1998. You've had all of it."]], ["The coloring book is overdue. How far have you got?"], [["I'm staying inside the lines", "Then you may renew it."], ["It's CLASSIFIED", "It's farm animals, Norbert."]]],
 	["lurk", 7, "", ["same"], [["...Who IS this?", "sorry", "i've been typing that for eleven years"], ["Hello, one view", "hi"]], ["are you up tomorrow"], [["I'm always up", "same"], ["Are you?", "i will be now"]]],
+	["mom", 3, "", ["I'VE PUT A NOTE ON THE STAIRS", "IT SAYS LOOK AT THE COMPUTER"], [["I'm AT the computer", "THEN YOU CAN TAKE THE NOTE DOWN"], ["What did the computer say?", "IT SAYS DINNER"]]],
+	["quill", 7, "", ["You left something in a book. It was a tender."], [["That's my BOOKMARK", "It's on page 212. I've left it in. I didn't want to lose your place."], ["Is it still good?", "I'm a librarian, Norbert. I don't give reviews."]]],
+	["gus", 7, "", ["cow wants your address"], [["Which cow?", "you know which"], ["WHY?", "christmas card"]], ["shes done one for everybody. took her since march"], [["What does she write WITH?", "takes her time"], ["Tell her thank you", "she's stood right here norb"]]],
+	["dale", 4, "", ["Whatever you hear tonight, Norbert, it's gas."], [["Nothing's happened yet", "Good. Then I'm early."], ["What am I going to HEAR?", "Gas. I just said."]]],
+	["kiran", 5, "", ["ur printer called the shop", "like, it dialed us"], [["What did it SAY?", "printer noises. it sounded tired"], ["It's defecting", "it asked if we had any openings"]]],
 ]
 
 

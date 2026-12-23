@@ -252,8 +252,11 @@ func pausing() -> void:
 	await press(JOY_BUTTON_B)
 	await frames(4)
 	check(not get_tree().paused and page() == m, "B goes back to the small game")
-	m.end(1.0)
-	await frames(10)
+	await press(JOY_BUTTON_START)
+	await press(JOY_BUTTON_DPAD_DOWN)
+	await press(JOY_BUTTON_A)
+	await frames(120)
+	check(not get_tree().paused and page() == null and g.busy == 0, "and it can be skipped")
 	# quitting while he's still looking at what he found
 	var many := func() -> int: return G.finds.values().reduce(func(a: int, b: int) -> int: return a + b, 0) + G.owned.size()
 	var had: int = many.call()

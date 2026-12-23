@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs the game: moves Norb, finds what he can use, keeps the guards honest, and gives the story its verbs.
 
-const VERSION := "0.31.0"
+const VERSION := "0.33.0"
 const ZOOM := {"court": 11.5, "ohioland": 12.5, "museum": 12.5, "quest": 13.0, "airport": 13.0, "sim": 12.5, "noir": 10.5, "lint": 12.0, "plant": 12.5, "basement": 10.0, "noelbase": 10.0, "pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "fair": 14.0, "lanes89": 13.0, "dream": 11.5, "school": 12.5, "noel": 12.5, "noelroof": 13.0, "under": 12.0, "ship": 12.0, "audit": 14.0}
 static var me: Game
 
@@ -16,6 +16,8 @@ var places := {}
 var busy := 0 # above nothing while a scene plays
 var playing := false
 var hold := false # something is watching: the robot should stand still
+var _aims: Array = [] # what the arrows point at: when two things are close together, it's this one
+var game_on: Mini # the small game he's playing, if there is one
 var near := "" # the thing in reach
 var route := PackedVector3Array()
 var route_use := ""
@@ -25,6 +27,7 @@ var alarm := 0.0
 var locker := "" # the locker he is in
 var speaking := 0.0 # how long he has been lecturing
 var torch: SpotLight3D
+var halo: OmniLight3D ## a little light around him in dark places, so nobody has to look for a black coat at night
 var hour := 14.0
 var robot := false
 var _robot: Node
@@ -114,6 +117,13 @@ func _ready() -> void:
 	torch.light_color = Color("fff0d0")
 	torch.shadow_enabled = true
 	torch.light_specular = 0.0
+	halo = OmniLight3D.new()
+	halo.light_color = Color("d8e0ff")
+	halo.omni_range = 4.6
+	halo.omni_attenuation = 0.9
+	halo.light_specular = 0.0
+	halo.light_energy = 0.0
+	stage.world.add_child(halo)
 	if "--claus" in args:
 		G.wipe()
 		story.tell("claus")
@@ -124,7 +134,10 @@ func _ready() -> void:
 				story.jump(a.get_slice("=", 1))
 				begin.call_deferred()
 				return
-	if robot:
+	if robot and "--saved" in args: # carry on from a saved game, which may be from an older version
+		G.restore()
+		begin.call_deferred()
+	elif robot:
 		G.wipe()
 		begin.call_deferred()
 	else:
@@ -309,6 +322,11 @@ func pause() -> void:
 		Sound.hold(false)
 		_shut()
 	var rows: Array = [["Back to it", back], ["Settings", func() -> void: settings()]]
+	if game_on and not game_on.ended and not is_page(game_on):
+		var m_ := game_on
+		rows.insert(1, ["Skip this bit", func() -> void:
+			m_.robot = true # it knows how to finish by itself
+			back.call()])
 	if not midway: rows.append(["Title screen", func() -> void: G.save(); Sound.hold(false); _shut(); title()])
 	rows.append(["Quit", func() -> void:
 		if not midway: G.save()
@@ -316,6 +334,11 @@ func pause() -> void:
 	var m := Mini.Menu.new({"head": "TAKING A BREATHER", "sub": "The game saves by itself." if not midway else "He'll hold that thought. If you quit, it picks up from just before this.", "back": back, "rows": rows})
 	m.process_mode = Node.PROCESS_MODE_ALWAYS
 	ui.over.add_child(m)
+
+
+## Something to read or look through, rather than something to win.
+static func is_page(m: Mini) -> bool:
+	return m is Cases.Files or m is Chores.Page or m is Atlas or m is Loot.Rummage or m is Loot.Pockets or m is Traits.Form or m is Mini.Board or m is Mini.Computer or m is NightSky or m is OnAir.Dial
 
 
 func settings() -> void:
@@ -386,6 +409,7 @@ func go(which: String, spot: Variant, turn := 45.0, quick := false) -> void:
 	torch.position = Vector3(0.2, 1.1, 0.3)
 	torch.rotation_degrees = Vector3(-14, 180, 0)
 	G.place = which
+	G.flags["been_" + which] = true
 	place._mark_paths()
 	story.people(which)
 	place._mark_paths()
@@ -486,6 +510,7 @@ func hush() -> void:
 
 func play(m: Mini) -> float:
 	lock()
+	game_on = m
 	ui.hush()
 	m.robot = robot
 	ui.over.add_child(m)
@@ -495,6 +520,7 @@ func play(m: Mini) -> float:
 		await _robot.seen("play")
 		m.robot = true
 	var s: float = await m.over
+	game_on = null
 	m.queue_free()
 	Sound.static_noise(0.0)
 	loose()
@@ -541,7 +567,8 @@ func _map() -> void:
 	if not m.off or not can_hurry(): return
 	var to := story.goal_id()
 	var other := story.case_id()
-	if other != "" and other != to and story.target(other) != null:
+	var trip := story.case_trip()
+	if other != "" and (other != to or not trip.is_empty()) and story.target(other) != null:
 		if story.target(to) == null: to = other
 		else:
 			lock()
@@ -550,8 +577,11 @@ func _map() -> void:
 			hush()
 			loose()
 			if i == 2: return
+			if i == 0: trip = []
 			if i == 1: to = other
-	await hurry(to)
+	else: trip = []
+	if trip.is_empty(): await hurry(to)
+	else: await far(trip[0], trip[1])
 
 
 ## Straight there, without the walk.
@@ -572,6 +602,22 @@ func hurry(to: String) -> void:
 	loose()
 	_hurried += 1
 	if _hurried % 4 == 1: bark(["I took a shortcut. Through SEVERAL yards.", "I don't remember walking here. That's how they GET you.", "Four minutes. A personal best. Nobody SAW.", "I ran. Don't tell Mother. She'll want me to do it AGAIN."].pick_random())
+
+
+## Out of the door, onto the bus, and right up to what the case wants. Only to places he's been.
+func far(p: String, to: String) -> void:
+	lock()
+	Sound.play("whoosh")
+	await go(p, story._door_of(p))
+	if place.things.has(to):
+		var way := place.path(norb.position, place.things[to].at)
+		if way.size() >= 12:
+			norb.position = way[way.size() - 4]
+			norb.turn(atan2(way[-1].x - norb.position.x, way[-1].z - norb.position.z), true)
+			place.enter(norb.position)
+			stage.focus = norb.position + Vector3(0, 0.8, 0)
+	ui.fade(0.0, 0.35)
+	loose()
 
 
 func bark(text: String, who: Node3D = null) -> void:
@@ -878,7 +924,7 @@ func _draw_cone(q: Dictionary, reach: float) -> void:
 	im.surface_end()
 
 
-const ACTUALLYS := ["Well, ACTUALLY, it's a trilby.", "A common misconception. Let me explain.", "There are nine kinds of saucer. One:", "First, some background on the Roswell filing system.", "You'd know this if you'd read my pamphlet.", "I'll keep it brief. It began in 1947.", "No, see, a tomato is legally a vegetable.", "It's pronounced \"jif\". I have a chart.", "Technically, Frankenstein was the landlord."]
+const ACTUALLYS := ["Well, ACTUALLY, it's a trilby.", "A common misconception. Let me explain.", "There are fourteen kinds of saucer. One:", "First, some background on the Roswell filing system.", "You'd know this if you'd read my pamphlet.", "I'll keep it brief. It began in 1947.", "No, see, a tomato is legally a vegetable.", "It's pronounced \"jif\". I have a chart.", "Technically, Frankenstein was the landlord.", "I timed it. It's four minutes, if you hold your questions.", "Page one. There are sixty one pages.", "You're nodding. That's good. Keep NODDING.", "I'll do the short version. The long one's got an intermission.", "Napoleon was average height. His hat was SHORT.", "A strawberry isn't a berry. A banana IS. Sleep on THAT."]
 
 
 func _lecture(dt: float) -> void:
@@ -984,11 +1030,15 @@ func _process(dt: float) -> void:
 	RenderingServer.global_shader_parameter_set("peek", _peek)
 	torch.light_energy = lerpf(torch.light_energy, (3.0 if G.did("torch_on") else 0.0) * (1.0 if sin(Time.get_ticks_msec() * 0.011) > -0.985 else 0.4), 0.3)
 	torch.visible = torch.light_energy > 0.05
+	halo.position = norb.position + Vector3(0, 1.3, 0) + stage.cam.global_basis.z * 1.9
+	halo.light_energy = lerpf(halo.light_energy, stage.gloom(), 1.0 - exp(-dt * 4.0))
+	halo.visible = halo.light_energy > 0.03
 	var m: Variant = story.target()
 	ui.target = m
 	var c := story.case_id()
+	_aims = [story.goal_id(), c]
 	ui.target_case = story.target(c) if c != "" and c != story.goal_id() else null
-	ui.case_line(Cases.find(G.follow).get("title", "Who Runs Pudding Falls?") + ("   " + Cases.tally(G.follow) if Cases.clues(G.follow).y > 0 else "") if story.case_id() != "" else "", Cases.next(G.follow).get("hint", ""))
+	ui.case_line(Cases.find(G.follow).get("title", "Who Runs Pudding Falls?") + ("   " + Cases.tally(G.follow) if Cases.clues(G.follow).y > 0 else "") if story.case_id() != "" or (story.cases_open() and story.case_wait(G.follow) != "") else "", story.case_hint(G.follow))
 	var hh := int(hour) % 24
 	ui.clock.text = "%d:%02d %s" % [(hh + 11) % 12 + 1, int(fmod(hour, 1.0) * 60), "AM" if hh < 12 else "PM"] if place.sky and place.key not in ["home", "hill", "lake", "fair"] or place.key == "basement" else {"home": "HALF PAST GOO", "moon": "STILL THURSDAY", "mall": "ALWAYS NOON", "hill": "LATE", "lake": "BUG O'CLOCK", "fair": "TENDER O'CLOCK", "office": "OFFICE HOURS", "plant": "TOUR TIME", "airport": "NOW BOARDING", "sim": "12:00 12:00", "noir": "8:14, STILL", "lint": "LAUNDRY DAY", "dream": "ZZZ O'CLOCK", "school": "PAST THE BELL", "under": "3:33 AM", "zib": "HALF PAST GOO", "con": "HUMAN O'CLOCK"}.get(place.key, "??:??")
 	if busy == 0 and ui.over.get_child_count() == 0:
@@ -1073,7 +1123,7 @@ func _in_reach(id: String) -> float:
 	var there: Vector3 = q.at + (norb.position - q.at).limit_length(q.get("near", 0.1))
 	if not q.has("door") and not place.clear(norb.position, there):
 		return 99.0
-	return d.length() - (0.55 if norb.facing().dot(d.normalized()) > 0.5 else 0.0) - (1.0 if story.wants(id) else 0.0) - (0.2 if id.begins_with("@") else 0.0) + (0.5 if id.begins_with("x_") or Life.WHO.has(id.substr(1)) else 0.0)
+	return d.length() - (0.55 if norb.facing().dot(d.normalized()) > 0.5 else 0.0) - (1.0 if story.wants(id) else 0.0) - (0.8 if id in _aims else 0.0) - (0.2 if id.begins_with("@") else 0.0) + (0.5 if id.begins_with("x_") or Life.WHO.has(id.substr(1)) else 0.0)
 
 
 func _reach() -> void:
