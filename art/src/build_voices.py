@@ -382,6 +382,9 @@ def lines():
         add('Norb', s)
     for s in re.findall(r'\n\t\t' + STR + r'\],', read('prints.gd')): # what he says about what's on the walls
         add('Norb', s)
+    for who, s in re.findall(r'\n\t' + STR + r': ' + STR + r',', read('photos.gd').split('const SAYS')[1].split('\n}')[0]): # what they say to his camera
+        if s:
+            add(who, s)
     for row in places.split('\n'): # lists of looks, and doors
         if 'u(' in row or 'sd.call(' in row or re.match(r'\s*(for |\[|var )', row):
             for s in re.findall(STR, row):

@@ -10,6 +10,10 @@ var hand: Font = preload("res://fonts/hand.ttf")
 var ui: Font = preload("res://fonts/ui.ttf")
 var pc: Font = preload("res://fonts/pc.ttf")
 var title: Font = preload("res://fonts/title.ttf")
+var black: Font = preload("res://fonts/black.ttf") # the newspaper's name, and its news
+var post: Font = preload("res://fonts/post.ttf")
+var post_bold: Font = preload("res://fonts/post-bold.ttf")
+var post_italic: Font = preload("res://fonts/post-italic.ttf")
 var seen_a: ImageTexture
 var seen_b: ImageTexture
 
