@@ -1,0 +1,401 @@
+class_name Weather
+extends Node
+## What it's doing outside: rain, storms, fog, and one other thing. It changes with the time he's played, only over the
+## places with a sky, and never in the middle of a mission. Everybody has something to say about it, once.
+
+const PLACES := ["pudding", "farm", "hill", "lake", "fair", "east"]
+const SLOT := 420.0 # a spell lasts most of this, and then it clears up
+const SPELL := 290.0
+## Hats a bread bag won't go over.
+const NO_BAG := ["", "fishbowl", "cow", "santa", "nightcap", "wigfedora", "lampshade", "colander", "duckfedora", "cone", "cornfedora", "ladyfedora", "toque", "partyfedora", "rainfedora"]
+
+## What he says when it starts. One each time, in order.
+const SAID := {
+	"rain": [["Norb", "NOT the hat. Not the HAT. Where's my bread bag?"], ["Norb", "It's raining. On the one day I go outside. That's not weather. That's PERSONAL."], ["Norb", "Bag's on. Hat's dry. Everything else can fend for ITSELF."], ["Norb", "The government can't do rain. It's too organized."], ["Norb", "I'm waterproof from the chin up. That's the part that MATTERS."]],
+	"storm": [["Norb", "That wasn't thunder. That was somebody moving a very big FILING CABINET."], ["Norb", "I'm the tallest thing out here. I've never been the tallest thing ANYWHERE."], ["Norb", "One Mississippi. Two Mississippi. ...I've lost count. It's CLOSE."], ["Norb", "The sky's taking photos of me. With the FLASH on."]],
+	"fog": [["Norb", "Fog. It came in low and it didn't knock. I RESPECT that."], ["Norb", "I can't see a thing. That means they can't see ME. We're EVEN."], ["Norb", "It's not fog. It's a cloud that's come down for something."], ["Norb", "Somebody's rubbed the town OUT."]],
+	"nuggets": [["Norb", "It's raining NUGGETS. Nobody panic. Nobody else LOOK UP."], ["Norb", "It's HAPPENING again. I've washed my hands for this."], ["Norb", "I've PRAYED for this. I didn't know who to. I just left it open."]],
+}
+## And when it stops.
+const OVER := {
+	"nuggets": [["Norb", "Batterby's does deliveries by AIR now. Somebody left the door open. I'm not going to tell them."], ["Norb", "It's over. I'm not crying. It's PEPPER."]],
+	"rain": [["Norb", "It's stopped. The bag comes off. The bag goes in the POCKET."]],
+}
+## Something in the fog, and what it was.
+const SHAPES := [
+	["bin", [["Norb", "There's somebody there. Tall. Wide. In a HAT. He's not MOVING."]], [["Norb", "It's a trash can. ...With a fedora on. It's wearing it better than BRAD does."]]],
+	["gnome", [["Norb", "There's a very big man over there. In a pointed hood. Oh, no. It's a WIZARD."]], [["Norb", "It's a gnome. He was closer than I thought. And I was more scared than I'll ever ADMIT."]]],
+	["cow", [["Norb", "Four legs. Huge head. It's BREATHING. Tell my mother I was BRAVE."]], [["Norb", "It's a cow. She's lost too. Neither of us is going to mention it."]]],
+]
+## What the town's got to say about it. Once each.
+const TALK := {
+	"rain": {
+		"Mrs. Hendershot": [["Mrs. Hendershot", "It's raining, Norbert. I've written it down."], ["Norb", "Everybody can SEE it's raining."], ["Mrs. Hendershot", "They can see it NOW. In ten years they'll be asking me."]],
+		"Regular Steve": [["Regular Steve", "THE SKY IS LEAKING. IS THERE A NUMBER I SHOULD CALL."], ["Norb", "It's just RAIN, Steve. Your umbrella's upside down."], ["Regular Steve", "NO. IT IS NEARLY FULL."]],
+		"Sheriff Buckley": [["Sheriff Buckley", "Just a bit of moisture, son. Nothing up there to look at."], ["Norb", "I wasn't looking at anything."], ["Sheriff Buckley", "Good. Keep not doing that."]],
+		"Gus": [["Gus", "Good for the corn."], ["Norb", "You've got corn?"], ["Gus", "No."]],
+		"Mom": [["Mom", "You'll catch your DEATH, Norbert. Where's your coat?"], ["Norb", "I'm WEARING a coat, Mom. I'm always wearing a coat."], ["Mom", "Your OTHER coat."]],
+		"Brad": [["Brad", "Rain's a myth. It's just wet air. I did a whole video."], ["Norb", "You're holding an umbrella."], ["Brad", "It's for the BRAND."]],
+		"Kiran": [["Kiran", "We've sold nine umbrellas today."], ["Norb", "That's good, isn't it?"], ["Kiran", "They were antennas. Nobody's noticed yet."]],
+		"Wanda": [["Wanda", "Wipe your feet, hon."], ["Norb", "I haven't come IN yet."], ["Wanda", "I'm getting ahead of it."]],
+		"Agent Taupe": [["Agent Taupe", "Your feet are wet, sir. The Bureau is aware."], ["Norb", "What's the Bureau going to DO about it?"], ["Agent Taupe", "Remain aware."]],
+		"Jogging Man": [["Jogging Man", "It's not wet if you go BETWEEN it!"]],
+		"Dot": [["Dot", "The books don't like it. They swell. Then they won't let each other back in."]],
+		"Kid": [["Some Kid", "There's worms OUT!"], ["Norb", "How many?"], ["Some Kid", "ALL of them!"]],
+	},
+	"storm": {
+		"Mrs. Hendershot": [["Mrs. Hendershot", "That one hit the water tower at 4:12."], ["Norb", "It's only just HAPPENED."], ["Mrs. Hendershot", "I like to be prompt."]],
+		"Regular Steve": [["Regular Steve", "DO NOT WORRY. THAT IS NOT MY COUSIN PARKING."], ["Norb", "What isn't?"], ["Regular Steve", "WHAT IS NOT WHAT."]],
+		"Sheriff Buckley": [["Sheriff Buckley", "That's swamp gas."], ["Norb", "That was LIGHTNING."], ["Sheriff Buckley", "Lightning's just swamp gas in a hurry."]],
+		"Mom": [["Mom", "Unplug the computer, Norbert. You'll get a shock."], ["Norb", "I'll lose my UPTIME."], ["Mom", "You'll lose your eyebrows. Again."]],
+		"Gus": [["Gus", "Cow got struck once."], ["Norb", "Was she all right?"], ["Gus", "She does sums now."]],
+		"Brad": [["Brad", "Statistically, you can't be hit by lightning twice."], ["Norb", "You've been hit by LIGHTNING?"], ["Brad", "No. So I've got both of them left."]],
+	},
+	"fog": {
+		"Mrs. Hendershot": [["Mrs. Hendershot", "I can't see a thing, Norbert. Forty years, and I can't see a THING."], ["Norb", "What are you going to write?"], ["Mrs. Hendershot", "\"Probably fine.\" I feel SICK."]],
+		"Regular Steve": [["Regular Steve", "I LIKE THE FOG. EVERYBODY LOOKS REGULAR IN IT."]],
+		"Sheriff Buckley": [["Sheriff Buckley", "NOW it's swamp gas."], ["Norb", "...Is it?"], ["Sheriff Buckley", "Thirty years I've waited to be right about this, son. Let me have it."]],
+		"Gus": [["Gus", "Lost a cow in this."], ["Norb", "Which one?"], ["Gus", "Can't see."]],
+		"Brad": [["Brad", "I'm not lost. I'm debunking the street."]],
+		"Mom": [["Mom", "Is that you, Norbert?"], ["Norb", "It's ME, Mom."], ["Mom", "That's what somebody else would say. What's your favorite?"], ["Norb", "TENDERS."], ["Mom", "Come here, you."]],
+	},
+	"nuggets": {
+		"Mrs. Hendershot": [["Mrs. Hendershot", "They're getting in the gutters, Norbert."], ["Norb", "I'll do your gutters. I'll do them NOW."]],
+		"Regular Steve": [["Regular Steve", "IS THIS NOT USUAL. I WAS ABOUT TO SAY \"TYPICAL\"."]],
+	},
+}
+## His own forecasts, once WPUD has given him the job.
+const FORECAST := {"rain": ["Wet. I TOLD you.", "It's coming down. Everything does, in the end.", "Rain. Bag your hats."], "storm": ["Loud, with some very sharp light.", "Stay in. I'm not in. Do as I SAY.", "The sky's having a row with itself."], "fog": ["I can't see it, so I can't say.", "Grey. All the way down.", "Fog. If you can read this, you're too close to the radio."], "nuggets": ["Oh my GOD.", "Golden, with a light breading."]}
+
+static var force := "" # for tests and pictures
+var g: Game
+var kind := "" # what it's doing, or "" for nothing much
+var amount := 0.0
+var _wet := 0.0
+var _drops: MultiMeshInstance3D
+var _mat: ShaderMaterial
+var _roofs := {} # by place: where there isn't one
+var _where: Place
+var _look := 0.0
+var _bolt := 6.0
+var _thunder := -1.0
+var _flash := 0.0
+var _cloud := 0.0
+var _noise: AudioStreamPlayer
+var _falling: Array = []
+var _next := 0.0
+var _ate := 0
+var _shape: Node3D
+var _shape_at := 0
+var _shape_said := 0 # 1 when he has noticed it, 2 when he knows what it is
+
+
+func _init(game: Game) -> void:
+	g = game
+
+
+func _ready() -> void:
+	_mat = ShaderMaterial.new()
+	_mat.shader = load("res://shaders/rain.gdshader")
+	_mat.render_priority = 110 # after the outlines
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.use_custom_data = true
+	mm.mesh = QuadMesh.new()
+	mm.instance_count = 1500
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 9
+	for i in mm.instance_count:
+		mm.set_instance_transform(i, Transform3D())
+		mm.set_instance_custom_data(i, Color(rng.randf(), rng.randf(), rng.randf(), rng.randf()))
+	mm.custom_aabb = AABB(Vector3(-500, -50, -500), Vector3(1000, 100, 1000))
+	_drops = MultiMeshInstance3D.new()
+	_drops.multimesh = mm
+	_drops.material_override = _mat
+	_drops.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_drops.visible = false
+	g.stage.view.add_child(_drops)
+	_noise = AudioStreamPlayer.new()
+	add_child(_noise)
+	if not Sound.quiet:
+		var s: AudioStreamOggVorbis = load("res://sounds/rain.ogg")
+		s.loop = true
+		_noise.stream = s
+
+
+## What it ought to be doing now.
+func due() -> String:
+	if force != "": return force
+	if G.special != "" or G.hero != "Norb" or Dreams.on != "" or not G.did("files") or g.place == null: return ""
+	if g.story.now.get("no_cases", false) or g.story.now.has("tick") or not g.guards.is_empty(): return ""
+	var n := int(G.seconds / SLOT)
+	if fmod(G.seconds, SLOT) > SPELL or n % 5 == 0: return ""
+	if not G.looked.has("wx_rain"): return "rain" # it always starts with that
+	var h := absi(("weather%d" % n).hash()) % 100
+	return "" if h < 38 else "rain" if h < 62 else "fog" if h < 77 else "storm" if h < 94 else "nuggets"
+
+
+func outside() -> bool:
+	return g.place != null and g.place.sky and g.place.key in PLACES
+
+
+## Something about the weather, if they've not said it yet.
+func small_talk(who: String) -> Array:
+	if kind == "" or amount < 0.4 or not outside(): return []
+	var l: Array = (TALK[kind] as Dictionary).get("Kid" if who == "Some Kid" else who, [])
+	if l.is_empty() or G.looked.has("wx_%s_%s" % [kind, who]): return []
+	G.looked["wx_%s_%s" % [kind, who]] = 1
+	return l
+
+
+func _process(dt: float) -> void:
+	if g.stage == null: return
+	if g.place != _where: _moved()
+	var want := due() if g.playing and g.place else ""
+	if want != kind and amount > 0.0:
+		amount = maxf(0.0, amount - dt / 7.0)
+		if amount == 0.0: _end()
+	elif want != kind:
+		kind = want
+		if kind != "": _begin()
+	elif kind != "":
+		amount = minf(1.0, amount + dt / 9.0)
+	var out := outside()
+	var raining := amount if kind in ["rain", "storm"] else 0.0
+	_wet = move_toward(_wet, 1.0 if raining > 0.2 else 0.0, dt / (12.0 if raining > 0.2 else 60.0)) # it takes a while to dry
+	var rs := RenderingServer
+	rs.global_shader_parameter_set("wet", _wet if out else 0.0)
+	rs.global_shader_parameter_set("mist", (amount if kind == "fog" else amount * 0.22 if kind == "storm" else 0.0) if out else 0.0)
+	if _wet > 0.0 or kind == "fog":
+		var day := clampf(g.stage.sun.light_energy / 1.2 / (1.0 - 0.86 * _cloud), 0.0, 1.0) if g.stage.sun.visible and g.hour > 6.0 and g.hour < 19.5 else 0.0
+		var f := Color("1a2234").lerp(Color("8f9cab"), day)
+		if kind == "storm": f = f.darkened(0.45 * amount)
+		rs.global_shader_parameter_set("fog_colour", Vector4(f.r, f.g, f.b, 1.0))
+	_drops.visible = out and raining > 0.02
+	if _drops.visible:
+		_mat.set_shader_parameter("middle", g.stage.focus)
+		_mat.set_shader_parameter("amount", raining * (1.0 if kind == "storm" else 0.62))
+		_mat.set_shader_parameter("wind", Vector2(2.6, 0.9) if kind == "storm" else Vector2(0.7, 0.2))
+	var c := amount * {"rain": 0.75, "storm": 1.0, "fog": 0.6}.get(kind, 0.0) as float
+	if absf(c - _cloud) > 0.02 or (c != _cloud and c in [0.0, 1.0]):
+		_cloud = c
+		g.stage.cloud = c
+		if out: g.stage.relight()
+	_sounds(out, raining)
+	_lightning(dt, out)
+	if out and g.norb and g.playing:
+		_look -= dt
+		if _look <= 0.0:
+			_look = 0.4
+			_dress(raining > 0.35)
+		if kind == "nuggets" or not _falling.is_empty(): _nuggets(dt)
+		if kind == "fog": _in_the_fog()
+
+
+## A new place, or the same one again: which bits of it have a roof on, and nobody's holding anything yet.
+func _moved() -> void:
+	_where = g.place
+	_look = 0.0
+	for q: Dictionary in _falling:
+		if is_instance_valid(q.n): q.n.queue_free()
+	_falling.clear()
+	_drop_shape()
+	if not outside() or _where.snow: return
+	if not _roofs.has(_where.key):
+		var im := Image.create(_where.w, _where.d, false, Image.FORMAT_R8)
+		for z in _where.d:
+			for x in _where.w: im.set_pixel(x, z, Color.WHITE if _where.room_at[z * _where.w + x] < 0 else Color.BLACK)
+		_roofs[_where.key] = ImageTexture.create_from_image(im)
+	RenderingServer.global_shader_parameter_set("snow_mask", _roofs[_where.key])
+
+
+func _begin() -> void:
+	_ate = 0
+	_shape_said = 0
+	var n := int(G.looked.get("wx_" + kind, 0))
+	G.looked["wx_" + kind] = n + 1
+	_bolt = 5.0
+	if kind == "fog" and outside(): _make_shape(n)
+	if force != "": return
+	_say.call_deferred(SAID[kind], n)
+	if int(G.cases.get("forecast", 0)) < 0 and outside():
+		var f: Array = FORECAST[kind]
+		g.ui.toast("WPUD weather, with Norb", "\"%s\"" % f[n % f.size()], UI.AMBER)
+
+
+func _end() -> void:
+	var was := kind
+	kind = ""
+	_drop_shape()
+	if force != "": return
+	if was == "nuggets" and _ate > 0:
+		G.looked["manna"] = int(G.looked.get("manna", 0)) + _ate
+		g.ui.toast("Caught: %d" % _ate, "Dropped: none. Regrets: none.", UI.AMBER)
+	if OVER.has(was): _say(OVER[was], int(G.looked.get("wx_" + was, 1)) - 1)
+
+
+## Out loud, if he's outside with nothing else on.
+func _say(l: Array, n: int) -> void:
+	if g.busy > 0 or g.norb == null or not outside() or g.place.inside >= 0 or g.robot: return
+	g.bark(l[n % l.size()][1])
+
+
+# ---------------------------------------------------------------- what's up there
+
+func _sounds(out: bool, raining: float) -> void:
+	if Sound.quiet: return
+	var under: bool = g.place != null and (not out or g.place.inside >= 0)
+	var loud := raining * (1.0 if kind == "storm" else 0.7) * (0.3 if under else 1.0) * Settings.sound
+	if g.place and not out and g.place.key != "basement" or not g.playing: loud = 0.0
+	if loud > 0.005:
+		if not _noise.playing: _noise.play()
+		_noise.volume_db = lerpf(_noise.volume_db, linear_to_db(loud * loud * 0.5), 0.08)
+		_noise.pitch_scale = 0.62 if under else 1.0
+	elif _noise.playing:
+		_noise.stop()
+		_noise.volume_db = -50.0
+
+
+func _lightning(dt: float, out: bool) -> void:
+	if _thunder > 0.0:
+		_thunder -= dt
+		if _thunder <= 0.0: Sound.play("thunder", -4.0 if out else -14.0, randf_range(0.85, 1.1))
+	if _flash > 0.0:
+		_flash = maxf(0.0, _flash - dt * 2.2)
+		if out:
+			g.stage.relight()
+			g.stage.env.ambient_light_energy += _flash * _flash * 0.9
+	if kind != "storm" or amount < 0.7 or not g.playing or (not out and g.place.key != "basement"): return
+	_bolt -= dt
+	if _bolt <= 0.0:
+		_bolt = randf_range(9.0, 24.0)
+		_flash = 1.0
+		_thunder = randf_range(0.5, 2.6)
+
+
+# ---------------------------------------------------------------- what people do about it
+
+func _dress(raining: bool) -> void:
+	for who: String in g.place.folk:
+		var p: Person = g.place.folk[who]
+		if not is_instance_valid(p) or p == g.norb or p.look.has("goose") or p.look.has("sock") or p.look.has("cube") or who == "Some Kid": continue
+		var up := p.get_node_or_null("brolly")
+		var needs := raining and g.place.room_of(p.position) < 0 and p.pose in ["stand", "point", "hold", "cheer", "bored", "carry", "sit"]
+		if needs and up == null: _umbrella(p)
+		elif not needs and up != null: up.free()
+	var bag: Node = g.norb._head.get_node_or_null("bag") if g.norb._head else null
+	var bagged: bool = raining and g.place.inside < 0 and G.hero == "Norb" and g.norb.look.get("hat", "") not in NO_BAG
+	if bagged and bag == null: _bag()
+	elif not bagged and bag != null:
+		bag.free()
+		Sound.play("rustle", -14.0)
+
+
+func _umbrella(p: Person) -> void:
+	var h := absi(p.who.hash())
+	var c: Color = [Color("a8322e"), Color("2e5a8a"), Color("3a7a4a"), Color("c8a030"), Color("6a4a8a"), Color("2a2a30"), Color("d87aa0")][h % 7]
+	var m := Kit.Mesher.new()
+	var up: bool = p.who != "Regular Steve" and not (kind == "storm" and h % 3 == 0) # the wind's had some of them
+	m.bar(Vector3(0.3, 0.92, 0.2), Vector3(0.16, 2.12, 0.05), 0.014, Color("4a3a2a"))
+	m.at(Vector3(0.16, 1.98, 0.05), Vector3(0, 0, 7))
+	if up:
+		m.cyl(Vector3.ZERO, 0.66, 0.36, 0.13, c, 15, 0, 8).cyl(Vector3(0, 0.13, 0), 0.36, 0.02, 0.1, c.lightened(0.12), 15, 0, 8)
+	else:
+		m.cyl(Vector3.ZERO, 0.04, 0.34, 0.12, c.darkened(0.15), 15, 0, 8).cyl(Vector3(0, 0.12, 0), 0.34, 0.62, 0.17, c, 15, 0, 8)
+		if p.who == "Regular Steve": m.cyl(Vector3(0, 0.26, 0), 0.57, 0.57, 0.01, Color("8ac0e0"), 19, 0.1, 8)
+	var n := Kit.show(m.at().done())
+	n.name = "brolly"
+	if p.pose == "sit": n.position.y = -0.35
+	p.add_child(n)
+
+
+## A bread bag, over the hat. It's got dots on.
+func _bag() -> void:
+	var m := Kit.Mesher.new()
+	var tall := 0.5 if g.norb.look.hat == "doublefedora" else 0.36
+	m.at(Vector3(0, 0.255, -0.01), Vector3(-6, 0, 3)).cyl(Vector3.ZERO, 0.25, 0.215, 0.07, Color("e8ecf0"), 15, 0, 14).cyl(Vector3(0, 0.07, 0), 0.2, 0.145, tall - 0.2, Color("f2f5f8"), 15, 0, 14)
+	m.ball(Vector3(0, tall - 0.13, 0), Vector3(0.145, 0.05, 0.145), Color("f2f5f8"), 15).ball(Vector3(0.02, tall - 0.05, -0.02), Vector3(0.035, 0.05, 0.035), Color("c83a3a"))
+	for i in 11:
+		var a := i * 2.4
+		var y := 0.05 + (i % 4) * 0.045
+		var r := lerpf(0.21, 0.15, y / (tall - 0.13))
+		m.ball(Vector3(cos(a) * r, y + 0.02, sin(a) * r), Vector3(0.03, 0.03, 0.03), [Color("d83a3a"), Color("f0c030"), Color("3a6ad8")][i % 3])
+	var n := Kit.show(m.at().done())
+	n.name = "bag"
+	n.set_instance_shader_parameter("dry", 0.94)
+	g.norb._head.add_child(n)
+	Sound.play("rustle", -10.0)
+
+
+# ---------------------------------------------------------------- nuggets
+
+func _nuggets(dt: float) -> void:
+	_next -= dt * amount
+	if kind == "nuggets" and _next <= 0.0 and _falling.size() < 60 and amount > 0.2:
+		_next = 0.12
+		var a := randf() * TAU
+		var at := g.norb.position + Vector3(cos(a), 0, sin(a)) * sqrt(randf()) * 9.0
+		if g.place.room_of(at) < 0:
+			var m := Kit.Mesher.new()
+			m.ball(Vector3.ZERO, Vector3(0.12, 0.075, 0.1), Color("d8963a"), 14, 0.12, 5, 7).ball(Vector3(0.05, 0.02, 0.02), Vector3(0.07, 0.06, 0.07), Color("e8aa48"), 14, 0.12, 4, 6)
+			var n := Kit.show(m.done())
+			g.place.add_child(n)
+			n.position = Vector3(at.x, 10.0, at.z)
+			_falling.append({"n": n, "t": 0.0})
+	for i in range(_falling.size() - 1, -1, -1):
+		var q: Dictionary = _falling[i]
+		var n: Node3D = q.n
+		if n.position.y > 0.08:
+			n.position.y = maxf(0.08, n.position.y - dt * 3.4)
+			n.rotation += Vector3(3.0, 2.0, 1.0) * dt
+		else:
+			q.t += dt
+		var d := Vector2(n.position.x - g.norb.position.x, n.position.z - g.norb.position.z).length()
+		if d < 0.62 and n.position.y < 1.8 and g.busy == 0:
+			_ate += 1
+			Sound.play("munch", -8.0, randf_range(0.95, 1.15))
+		elif q.t < 6.0:
+			continue
+		n.queue_free()
+		_falling.remove_at(i)
+
+
+# ---------------------------------------------------------------- something in the fog
+
+func _make_shape(n: int) -> void:
+	_shape_at = n % SHAPES.size()
+	var what: String = SHAPES[_shape_at][0]
+	for i in 20:
+		var a := randf() * TAU
+		var at := g.place.nearest_free(g.norb.position + Vector3(cos(a), 0, sin(a)) * 11.0)
+		var far := at.distance_to(g.norb.position)
+		if g.place.room_of(at) >= 0 or far < 8.0 or far > 14.0 or not g.place.clear(at, g.norb.position): continue
+		_shape = Node3D.new()
+		var p := Kit.prop(what, {})
+		_shape.add_child(p)
+		if what == "bin":
+			var h := Kit.prop("fedora", {})
+			h.position.y = 0.92
+			_shape.add_child(h)
+		g.place.add_child(_shape)
+		_shape.position = at
+		_shape.rotation.y = randf() * TAU
+		return
+
+
+func _in_the_fog() -> void:
+	if _shape == null or not is_instance_valid(_shape) or g.busy > 0 or amount < 0.6: return
+	var far := _shape.position.distance_to(g.norb.position)
+	if _shape_said == 0 and far < 9.0:
+		_shape_said = 1
+		g.bark(SHAPES[_shape_at][1][0][1])
+		Sound.play("creak", -12.0, 0.7)
+	elif _shape_said == 1 and far < 2.6:
+		_shape_said = 2
+		g.bark(SHAPES[_shape_at][2][0][1])
+		G.looked["wx_shape_%d" % _shape_at] = 1
+
+
+func _drop_shape() -> void:
+	if _shape and is_instance_valid(_shape): _shape.queue_free()
+	_shape = null

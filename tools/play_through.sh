@@ -28,6 +28,7 @@ parts=(
   "first --until=sneak1"
   "life --from=after --life"
   "tips --from=after --tips"
+  "weather --from=after --weather"
   "chairs --from=after --chairs"
   "third --from=card --until=arrive"
   "drawers --from=after --loot"

@@ -59,6 +59,8 @@ func _ready() -> void:
 		if a == "--again": # every mission, from its page in The Files, a second time
 			over = true
 			_again.call_deferred()
+		if a == "--weather": # all of it, everywhere, and what everybody says about it
+			_weather.call_deferred()
 		if a == "--web": # the whole internet
 			_web.call_deferred()
 		if a == "--dreams": # every dream
@@ -288,6 +290,49 @@ func _fumble() -> void:
 	if bad > 0:
 		fail("%d small games never end" % bad)
 		return
+	print("ROBOT DONE")
+	Game.leave()
+
+
+## Every kind of weather in every place that has any.
+func _weather() -> void:
+	set_process(false)
+	while g.busy > 0 or g.place == null: await get_tree().process_frame
+	for l: Dictionary in [Weather.SAID, Weather.OVER]:
+		for k: String in l:
+			for q: Array in l[k]: check_voice("Norb", q[1])
+	for q: Array in Weather.SHAPES:
+		check_voice("Norb", q[1][0][1])
+		check_voice("Norb", q[2][0][1])
+	G.cases["forecast"] = -1
+	for kind: String in ["rain", "storm", "fog", "nuggets"]:
+		var said := 0
+		for where: String in Weather.PLACES:
+			Weather.force = kind
+			await g.go(where, (Places.make(where).spots.values() as Array)[0], 45.0, true)
+			for i in 330: await get_tree().process_frame # eleven seconds
+			if g.weather.kind != kind or g.weather.amount < 0.9:
+				fail("no %s in %s" % [kind, where])
+				return
+			var up := g.place.folk.values().filter(func(p: Person) -> bool: return p.has_node("brolly")).size()
+			if kind == "rain" and where == "pudding" and (up == 0 or not g.norb._head.has_node("bag")):
+				fail("nobody minds the rain in %s" % where)
+				return
+			Weather.force = ""
+			G.special = "none" # and it stops
+			for i in 240: await get_tree().process_frame
+			G.special = ""
+			if g.weather.kind != "":
+				fail("the %s in %s won't stop" % [kind, where])
+				return
+		g.weather.kind = kind
+		g.weather.amount = 1.0
+		for who: String in Weather.TALK[kind]:
+			await g.talk(Weather.TALK[kind][who])
+			said += 1
+		g.weather.amount = 0.0
+		g.weather.kind = ""
+		print("WEATHER ", kind, " ", said)
 	print("ROBOT DONE")
 	Game.leave()
 

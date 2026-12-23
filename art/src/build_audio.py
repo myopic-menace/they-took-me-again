@@ -1065,10 +1065,24 @@ def sounds():
     s['hum'] = (np.sin(2 * np.pi * 98 * t) + .6 * np.sin(2 * np.pi * 196.6 * t) + .3 * np.sin(2 * np.pi * 293 * t)) * np.hanning(len(t))
     t = tt(0.075)
     s['babble'] = (np.sin(2 * np.pi * 300 * t) + .5 * np.sin(2 * np.pi * 600 * t) + .3 * np.sin(2 * np.pi * 900 * t)) * np.hanning(len(t))
+    t = tt(4.0)
+    # rain on a hat, a road and a lot of trash cans
+    drops = np.random.default_rng(77)
+    x = high(low(noise(len(t)), 6500), 900) * .32 + low(noise(len(t)), 500) * .5
+    for i in range(1500):
+        j = int(drops.uniform(0, 3.96) * R)
+        n = int(drops.uniform(.004, .02) * R)
+        x[j:j + n] += np.sin(2 * np.pi * drops.uniform(700, 3400) * np.arange(n) / R) * np.exp(-np.arange(n) / n * 4) * drops.uniform(.05, .5)
+    k = int(.3 * R)
+    x[:k] = x[:k] * np.linspace(0, 1, k) ** .5 + x[-k:] * np.linspace(1, 0, k) ** .5
+    s['rain'] = x[:-k]
+    t = tt(4.2)
+    roll = 1 + .7 * np.sin(2 * np.pi * 2.1 * t + 2 * np.sin(2 * np.pi * .7 * t))
+    s['thunder'] = seq((low(noise(len(t)), 260) * roll * np.exp(-t * 1.0) * np.minimum(1, t * 14) * 2.6 + low(noise(len(t)), 80) * np.exp(-t * .8) * 3 * np.minimum(1, t * 6), .06), (low(high(noise(int(.35 * R)), 250), 2600) * np.exp(-tt(.35) * 13) * .8, 0))
     for k, x in s.items():
         x = x / (np.abs(x).max() + 1e-9) * .8
         n = min(len(x), 160)
-        if k != 'static':
+        if k not in ('static', 'rain'):
             x[-n:] *= np.linspace(1, 0, n)
         put('sounds', k, x)
 

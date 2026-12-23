@@ -9,6 +9,7 @@ static var me: Game
 var stage: Stage
 var ui: UI
 var life: Life
+var weather: Weather
 var story: Story
 var place: Place
 var norb: Person
@@ -107,6 +108,8 @@ func _ready() -> void:
 	life = Life.new()
 	life.g = self
 	add_child(life)
+	weather = Weather.new(self)
+	add_child(weather)
 	story = Story.new()
 	story.g = self
 	add_child(story)

@@ -462,6 +462,10 @@ func _hat(m: Kit.Mesher, hat: String, y: float) -> void:
 			_brim(m, y, Color("3a4a6a"), Color("e8c040"))
 			m.at(Vector3(0, y + 0.08, 0.15), Vector3(76, 0, 0)).cyl(Vector3(0, 0, 0), 0.075, 0.075, 0.025, Color("f4f0e4"), 0, 0.15, 18).at()
 			m.bar(Vector3(0, y + 0.08, 0.18), Vector3(0, y + 0.135, 0.17), 0.008, Color("1c1c20")).bar(Vector3(0, y + 0.08, 0.18), Vector3(-0.045, y + 0.08, 0.178), 0.01, Color("1c1c20"))
+		"rainfedora": # the back of it is longer, so that it runs off onto somebody else
+			_brim(m, y, Color("f0c020"), Color("d89a10"), 0, 0.06)
+			m.at(Vector3(0, y - 0.015, -0.16), Vector3(-24, 0, 0)).cyl(Vector3.ZERO, 0.19, 0.17, 0.02, Color("f0c020"), 0, 0.06, 16).at()
+			m.bar(Vector3(-0.15, y, 0.02), Vector3(-0.09, y - 0.3, 0.1), 0.008, Color("d89a10")).bar(Vector3(0.15, y, 0.02), Vector3(0.09, y - 0.3, 0.1), 0.008, Color("d89a10"))
 		"duckfedora": # part of the procedure
 			_brim(m, y, Color("4a5a78"), Color("c8a8ff"))
 			m.ball(Vector3(0, y + 0.24, -0.01), Vector3(0.12, 0.08, 0.145), Color("f0d03a"), 0, 0.1).ball(Vector3(0, y + 0.36, 0.07), Vector3(0.072, 0.07, 0.072), Color("f0d03a"), 0, 0.1).box(Vector3(0, y + 0.35, 0.152), Vector3(0.056, 0.024, 0.06), Color("e87a2a"))

@@ -9,6 +9,9 @@ global uniform float peek;
 global uniform float open_sky;
 global uniform sampler2D snow_mask : filter_nearest, repeat_disable;
 global uniform float snow;
+global uniform float wet; // rained on
+global uniform float mist;
+global uniform vec4 fog_colour;
 global uniform vec4 far_off; // the dark past the edge of the map, and whether things fade into it
 instance uniform float dry = 0.0; // people shake it off
 instance uniform vec4 flash : source_color = vec4(0.0);
@@ -118,6 +121,37 @@ vec3 pattern(int k, vec3 c, vec2 uv) {
 		c *= 0.96 + n * 0.06;
 	}
 	return c;
+}
+
+// Rain on whatever faces up, out of doors: darker, and lying about in the road.
+vec3 rained_on(vec3 c, int k) {
+	float open = world_at.y > 2.3 ? 1.0 : texture(snow_mask, (world_at.xz + world_n.xz * 0.2) / vision_rect.zw).r;
+	float flat_ = smoothstep(0.5, 0.85, world_n.y) * open * (1.0 - dry) * wet;
+	c *= 1.0 - 0.34 * flat_;
+	if (flat_ > 0.05 && world_at.y < 0.2 && (k == 7 || k == 12 || k == 13)) {
+		vec2 p = floor(world_at.xz * 12.0) / 12.0;
+		vec2 i = floor(p * 0.55); vec2 f = fract(p * 0.55); f = f * f * (3.0 - 2.0 * f);
+		float lump = mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
+		if (lump + (hash(floor(p * 3.0)) - 0.5) * 0.12 > 1.0 - 0.34 * flat_) {
+			vec2 cell = floor(world_at.xz * 1.6);
+			float beat = TIME * 0.9 + hash(cell) * 9.0;
+			vec2 mid = (cell + 0.25 + 0.5 * vec2(hash(cell + floor(beat)), hash(cell + floor(beat) + 5.0))) / 1.6;
+			float ring = abs(length(world_at.xz - mid) - fract(beat) * 0.30);
+			c = mix(c * 0.55, fog_colour.rgb * vec3(0.62, 0.72, 0.85), 0.5);
+			c += vec3(0.16, 0.18, 0.20) * step(ring, 0.022) * (1.0 - fract(beat));
+		}
+	}
+	return c;
+}
+
+// Fog: thicker the farther it is from him, and it drifts.
+float fogged() {
+	float open = world_at.y > 2.3 ? 1.0 : texture(snow_mask, (world_at.xz + world_n.xz * 0.2) / vision_rect.zw).r;
+	vec2 q = world_at.xz * 0.16 + vec2(TIME * 0.05, TIME * 0.02);
+	float drift = sin(q.x * 2.1 + sin(q.y * 1.7)) * 0.5 + sin(q.y * 3.3 + q.x) * 0.5;
+	float far = length(world_at.xz - player_at.xz) + drift * 1.1;
+	float thick = mist * open * clamp(smoothstep(2.0, 11.0, far) * 0.78 + 0.06, 0.0, 0.84) * (1.0 - 0.45 * smoothstep(1.5, 7.0, world_at.y));
+	return clamp(floor(thick * 40.0 + hash(floor(world_at.xz * 14.0)) * 1.6 - 0.3) / 40.0, 0.0, 1.0);
 }
 
 // Past the edge of the map things go off into the dark.

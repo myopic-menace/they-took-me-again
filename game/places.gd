@@ -261,6 +261,8 @@ static func _hendershots(p: Place) -> void:
 	p.put("hedge", 24.5, 29.5, 90)
 	p.put("hedge", 24.5, 31.5, 90)
 	p.put("birdbath", 38.6, 29.0)
+	p.put("sprinkler", 39.2, 34.7, 0, {}, u("sprinkler", "Sprinkler", "Mrs. Hendershot's sprinkler. It does the whole lawn. It's done ME.", {"free": true, "reach": 1.4}))
+	p.put("skycam", 37.7, 32.6, 40, {}, u("skycam", "A camera on a pole", "\"WPUD SKYCAM 1.\" It's for looking at the sky. It's looking at the LAWN."))
 	p.put("tree", 39.0, 26.0, 0, {"n": 6})
 	p.put("bush", 26.3, 29.0, 0, {"flowers": "d87a9a"})
 	p.spots.merge({"gnomes": Vector3(31.0, 0, 35.6), "ida": Vector3(30.4, 0, 33.0), "idadesk": Vector3(31.0, 0, 26.6)})

@@ -101,6 +101,7 @@ static func _station(p: Place) -> void:
 	p.put("onairlight", 39.6, 5.06, 0, {}, {"free": true})
 	p.put("poster", 43.2, 5.08, 0, {"c": "e8d8b0", "t": "HANG IN\nTHERE,\nLISTENER", "px": 0.18}, u("hangposter", "Poster", "\"HANG IN THERE, LISTENER.\" There's a picture of a cat. The cat's got headphones on.", {"reach": 1.8}))
 	p.put("bed", 43.6, 10.4, 0, {"c": "7a6a9a"}, u("loubed", "Cot", "He SLEEPS here. The pillow's got a groove in it. Like a record."))
+	p.put("wxset", 34.5, 11.3, 90, {}, u("wxset", "The weather", "A little TV that says \"WEATHER\". It's raining on it.", {"reach": 1.6}))
 	p.put("bulb", 39.6, 9.0, 0, {"lc": "ffb080", "e": 1.3, "r": 7.0}, {"free": true})
 	# the transmitter room
 	p.put("transmitter", 38.2, 13.6, 0, {}, u("transmitter", "Transmitter", "A thousand watts. On a clear night, you can hear WPUD in PARTS OF INDIANA. They've asked us to stop."))
