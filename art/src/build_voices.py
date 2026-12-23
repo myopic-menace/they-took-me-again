@@ -52,6 +52,19 @@ CAST = {
     'The Auditor': ({'bm_lewis': 0.6, 'bm_george': 0.4}, 0.86, up(0.84) + ',' + HALL),
     'Loudspeaker': ({'af_sky': 0.5, 'bf_alice': 0.5}, 0.94, up(1.1) + ',' + PA),
 }
+CAST.update({
+    'Agent Beige': ({'am_eric': 0.6, 'am_michael': 0.4}, 0.95, 'anull'),
+    'Agent Taupe': ({'am_echo': 0.5, 'bm_daniel': 0.5}, 0.98, up(1.04)),
+    'Agent Khaki': ({'am_eric': 0.5, 'am_onyx': 0.5}, 0.9, 'anull'),
+    'Agent Ecru': ({'af_kore': 0.5, 'bf_alice': 0.5}, 0.92, 'anull'),
+    'The Mattress King': ({'am_eric': 0.4, 'am_adam': 0.6}, 0.88, up(0.98)),
+    'The Mattress Queen': ({'af_nova': 0.6, 'bf_emma': 0.4}, 0.96, up(0.97)),
+    'Desmond': ({'bm_george': 0.6, 'am_onyx': 0.4}, 0.9, 'anull'),
+    'Ranger Pip': ({'af_heart': 0.7, 'af_sky': 0.3}, 1.12, up(1.05)),
+    'Carl': ({'am_adam': 0.6, 'am_santa': 0.4}, 0.88, up(0.97)),
+    'Bird Man': ({'am_fenrir': 0.5, 'am_onyx': 0.5}, 1.0, up(0.95)),
+    'Soup Man': ({'bm_fable': 0.5, 'am_liam': 0.5}, 0.95, up(0.97)),
+    'Moon Lady': ({'af_river': 0.6, 'af_aoede': 0.4}, 0.86, 'anull')})
 CAST['Everybody'] = ({'af_bella': 0.4, 'am_michael': 0.3, 'bf_emma': 0.3}, 1.05, 'chorus=0.6:0.8:45|60|75:0.8|0.7|0.6:0.4|0.5|0.3:2|2.6|3.1,' + HALL)
 CAST['Mom, bowling'] = CAST['Mom']
 CAST['The Radio'] = CAST['Zib'][:2] + (CAST['Zib'][2] + ',' + SET,)
@@ -81,7 +94,7 @@ def lines():
         if who in CAST and re.search('[A-Za-z]', line):
             found[key(who, line)] = (who, line)
 
-    story = read('story.gd')
+    story = read('story.gd') + '\n' + read('wednesday.gd')
     for src in (story, read('game.gd'), read('cases.gd')):
         for row in src.split('\n'):
             m = re.search(r'\bsay\(' + STR + r', (.*)', row)
@@ -114,6 +127,19 @@ def lines():
             add('Norb', re.match(STR, row).group(1))
         elif row.startswith('"'):
             add('The Auditor', re.match(STR, row).group(1))
+    for who, l in re.findall(r'\[' + STR + r', \[(.*?)\]\.pick_random', story): # one of several
+        for s in re.findall(STR, l):
+            add(who, s)
+    wed = read('wednesday.gd')
+    for s in re.findall(STR, wed[wed.index('const SHOOED'):wed.index(']', wed.index('const SHOOED'))]):
+        add('Agent Khaki', s)
+    beds = wed[wed.index('const BEDS'):wed.index('const SHOOED')]
+    for s in re.findall(r'": ' + STR, beds):
+        add('Norb', s)
+    quiz = wed[wed.index('[["How was your'):wed.index('var ok: int')]
+    for s in re.findall(STR, quiz):
+        if s and not s.startswith('\\"'):
+            add('Agent Ecru', s)
     for a, b in (('func muse', 'func _news'), ('func _news', '# ----'), ('func _ship_doors', 'if id in open')):
         i = story.index(a)
         for s in re.findall(STR, story[i:story.index(b, i)]):
@@ -125,7 +151,7 @@ def lines():
     i = game.index('const ACTUALLYS')
     for s in re.findall(STR, game[i:game.index(']', i)]):
         add('Norb', s)
-    places = read('places.gd')
+    places = read('places.gd') + '\n' + read('places2.gd')
     for s in re.findall(r'\bu\([^,]+, ' + STR + ', ' + STR, places):
         add('Norb', s[1])
     for s in re.findall(r'"lock": ' + STR, places):

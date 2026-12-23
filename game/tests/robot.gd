@@ -7,6 +7,7 @@ var last := ""
 var stuck := 0.0
 var until := ""
 var cases := false # solve every town case as soon as they open
+var party := false
 var film := "" # folder for pictures
 var lines := 0
 var aim := ""
@@ -21,6 +22,9 @@ func _ready() -> void:
 			until = a.get_slice("=", 1)
 		if a == "--cases":
 			cases = true
+		if a == "--party": # straight to the last case
+			cases = true
+			party = true
 		if a.begins_with("--film="):
 			film = a.get_slice("=", 1)
 			RenderingServer.render_loop_enabled = false
@@ -64,12 +68,19 @@ func _process(dt: float) -> void:
 	if not g.playing or g.story.now.is_empty():
 		return
 	var id: String = g.story.now.id
+	if party:
+		party = false
+		G.flags["files"] = true
+		for c: Dictionary in Cases.LIST:
+			G.cases[c.id] = -1
+		G.cases["last"] = 0
+		G.follow = "last"
 	if id != last:
 		last = id
 		stuck = 0.0
 		lines = 0
 		walked = 0
-		if id == until or id == "after":
+		if id == until or (id == "after" and not cases):
 			print("ROBOT DONE")
 			get_tree().quit()
 			return
@@ -88,6 +99,10 @@ func _process(dt: float) -> void:
 				break
 	if cases and g.story.case_id() != "":
 		to = g.story.case_id()
+	elif cases and id == "after" and G.did("party"):
+		print("ROBOT DONE")
+		get_tree().quit()
+		return
 	if to != aim:
 		aim = to
 		stuck = 0.0

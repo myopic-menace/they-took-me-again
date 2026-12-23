@@ -17,6 +17,8 @@ const ITEMS := {
 	"disguise": ["Eyestalk headband", "$6.99 at the gift shop. \"LOOK LIKE A LOCAL!\""],
 	"foil": ["Tinfoil hat", "Heavy duty. The store brand lets thoughts through."],
 	"file": ["Subject file: NORBERT", "Purpose: ENRICHMENT. Sponsor: B.P. ...British Petroleum?!"],
+	"card": ["Laminated business card", "\"BUREAU OF NOT ALIENS. WE WEREN'T HERE.\""],
+	"mouse": ["My mouse", "Returned. Cleaned. It smells of nothing, and it's never clicked better."],
 	"meatloaf": ["Emergency meatloaf", "Mom packed it. It has a half-life."],
 	"form": ["Form 88-B, signed", "Signed by everyone in Pudding Falls. One of them drew a horse."],
 }
@@ -30,6 +32,7 @@ const CLUES := {
 	"kindness": ["The experiments are nice", "Eye contact. Trust falls. Small talk. What kind of torture is this?"],
 	"file": ["My file: ENRICHMENT", "\"Goal: get him out of the house.\" Sponsor: B.P."],
 	"steve": ["Regular Steve", "Human. Allegedly."],
+	"beige": ["The Bureau's photo", "\"PUDDING LANES, 1989. NOTHING HAPPENED.\" Nothing's underlined. Twice."],
 	"trophy": ["The 1989 league photo", "Team name: \"The Abductees\". Mom's in the front row."],
 	"phone": ["Thursday phone calls", "4.3 light years, every Thursday, 40 minutes."],
 	"lane13": ["Lane 13", "It isn't a bowling lane."],
@@ -42,13 +45,16 @@ const THOUGHTS := [
 	["pants", "kindness", "care", "Pressed pants, kind experiments. These are the politest kidnappers in the galaxy."],
 	["tupperware", "file", "bp", "B.P. isn't British Petroleum. B.P. is on the TUPPERWARE. Barb. Plunkett."],
 	["trophy", "phone", "thursday", "Thursday is bowling night. The calls are on Thursday. Mom isn't calling FROM the lanes. She's calling AHEAD."],
+	["beige", "trophy", "nothing", "\"Nothing happened\" in 1989, and there's a team photo of it happening. Mom's in the front row."],
 	["steve", "apology", "steveguy", "Same handwriting. Regular Steve made the \"sorry\" sign. Regular Steve is not regular."],
 	["signal", "zib", "friend", "The voice on the radio was a guy in a basement. Looking for proof. All that time, we were each other's proof."],
 	["portrait", "lane13", "door", "1989. Mom found the door behind Lane 13. And instead of telling anyone, she brought a casserole."],
 ]
 const PATH := "user://save.json"
 
+var chapter := 0 # which chapter the story is in, 7 after the end
 var step := 0
+var step_id := "" # its name, so a save still fits when the story grows
 var flags := {}
 var items: Array = []
 var clues: Array = []
@@ -70,6 +76,7 @@ var follow := "" # the case the green arrow points to
 
 func wipe() -> void:
 	step = 0
+	step_id = ""
 	flags = {}
 	items = []
 	clues = []
@@ -89,7 +96,7 @@ func wipe() -> void:
 	follow = ""
 
 
-const KEPT := ["step", "flags", "items", "clues", "thoughts", "photos", "looked", "looks", "place", "hour", "fizz", "nerve", "sun", "clean", "cred", "seconds", "cases", "follow"]
+const KEPT := ["step", "step_id", "flags", "items", "clues", "thoughts", "photos", "looked", "looks", "place", "hour", "fizz", "nerve", "sun", "clean", "cred", "seconds", "cases", "follow"]
 
 
 func save() -> void:

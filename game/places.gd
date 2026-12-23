@@ -19,6 +19,8 @@ static func make(which: String) -> Place:
 		"home": homeworld(p)
 		"zib": zib(p)
 		"audit": audit(p)
+		"east": Places2.east(p)
+		"bunker": Places2.bunker(p)
 	p.finish()
 	return p
 
@@ -118,7 +120,7 @@ static func pudding(p: Place) -> void:
 	_gulp(p)
 	_lanes(p)
 	_outskirts(p)
-	p.spots.merge({"farm_road": Vector3(1.5, 0, 40.0), "stop": Vector3(56.5, 0, 36.7)})
+	p.spots.merge({"farm_road": Vector3(1.5, 0, 40.0), "stop": Vector3(56.5, 0, 36.7), "busstop": Vector3(60.4, 0, 65.7)})
 
 
 static func _plunketts(p: Place) -> void:
@@ -482,6 +484,7 @@ static func _outskirts(p: Place) -> void:
 	p.put("sign", 115.0, 64.4, 0, {"t": "NOW LEAVING\nPUDDING FALLS\nWHY", "w": 2.2, "h": 1.1, "y": 1.0, "px": 0.24}, u("leaving", "Town line", "I've never been past this sign. There's nothing out there but Ohio."))
 	p.put("stop", 50.6, 42.8, 0)
 	p.put("stop", 57.4, 64.4, 0)
+	p.put("busstop", 60.6, 65.0, 0, {}, u("busstop", "Bus stop", "The Number 9. It goes to Route 9. Nobody's ever told me what else is on it.", {"reach": 2.2}))
 	p.put("hydrant", 38.6, 42.6, 0)
 	p.put("hydrant", 84.6, 64.4, 0)
 	for x: float in [14.0, 34.0, 62.0, 82.0, 104.0]:

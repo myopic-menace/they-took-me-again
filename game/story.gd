@@ -16,16 +16,25 @@ var now := {}
 var _busy_enter := false
 var _leaving := false
 var picks: Array = []
+var wed: Wednesday
 var right := -1
 
 
 func _init() -> void:
-	steps = _one() + _two() + _three() + _four() + _five() + _six()
+	wed = Wednesday.new(self)
+	var parts := [[1, _one()], [2, _two()], [3, _three() + wed.steps()], [4, _four()], [5, _five()], [6, _six()]]
+	for l: Array in parts:
+		for q: Dictionary in l[1]:
+			q["ch"] = 7 if q.id == "after" else l[0]
+			steps.append(q)
 
 
 # ================================================================ the machinery
 
 func start() -> void:
+	for i in steps.size():
+		if steps[i].id == G.step_id:
+			G.step = i
 	_enter(true)
 
 
@@ -34,6 +43,7 @@ func jump(id: String) -> void:
 	for i in steps.size():
 		if steps[i].id == id:
 			G.step = i
+			G.step_id = id
 			return
 		var s: Dictionary = steps[i]
 		for f: String in s.get("need", []):
@@ -62,6 +72,9 @@ func _enter(fresh := false) -> void:
 	_leaving = false
 	now = steps[G.step]
 	var s := now
+	var had := G.chapter
+	G.chapter = chapter()
+	G.step_id = now.id
 	G.save()
 	if g.robot:
 		print("STEP ", s.id)
@@ -89,11 +102,15 @@ func _enter(fresh := false) -> void:
 		g.ui.fade(0.0, 0.5)
 	g.ui.goal(s.get("goal", ""), s.get("sub", ""))
 	_busy_enter = false
+	if G.chapter > had and had > 0 and G.did("files"):
+		for c: Dictionary in Cases.LIST:
+			if int(c.get("from", 1)) == G.chapter:
+				g.ui.toast("New case: " + c.title, c.lead, UI.AMBER)
 	_check()
 
 
 func _door_of(p: String) -> String:
-	return {"basement": "room", "pudding": "hall", "farm": "arrive", "ship": "corridor", "home": "arrive", "zib": "stairs", "audit": "door"}[p]
+	return {"basement": "room", "pudding": "hall", "farm": "arrive", "ship": "corridor", "home": "arrive", "zib": "stairs", "audit": "door", "east": "bus", "bunker": "landing"}[p]
 
 
 func done(flag: String) -> void:
@@ -150,6 +167,14 @@ func use(id: String) -> void:
 			if at_least("cows_look"): await _travel("farm", "arrive")
 			else: g.bark("Tillery Farm. It's a forty minute walk. I don't walk for less than a mothership.")
 		"townsign": await _travel("pudding", "farm_road")
+		"busstop":
+			if at_least("beds"): await _travel("east", "bus")
+			else: g.bark("The Number 9. It goes to Route 9. There's nothing out there but mattresses. That's how they WANT it.")
+		"busback": await _travel("pudding", "busstop")
+		"room6":
+			if G.did("case_room6"): g.bark("Night, Brad.")
+			else: look(id)
+		"bunkerup": await _travel("east", "road")
 		"zibdown":
 			if at_least("meet_zib"): await _travel("zib", "stairs")
 			else: g.bark("\"ZIB'S ROOM. KEEP OUT. (UNLESS HUMAN) (HA HA)\"")
@@ -220,7 +245,7 @@ func cases_open() -> bool:
 
 ## The case that wants this thing looked at next: the one he is following first, then any.
 func case_at(id: String) -> String:
-	if not cases_open() or G.place not in ["pudding", "basement"]:
+	if not cases_open() or G.place not in ["pudding", "basement", "east"]:
 		return ""
 	var l: Array = [G.follow] if G.follow != "" else []
 	for c: Dictionary in Cases.LIST:
@@ -285,7 +310,7 @@ func _case(k: String) -> void:
 		G.cases["last"] = 0
 		G.follow = "last"
 		await g.wait(1.5)
-		await g.talk([["Norb", "That's ten. Ten cases closed. And ten loose ends that all smell the same."], ["Norb", "Pie. Balloons. Tenders. Hats. Thirty four of EVERYTHING. I need The Board."]])
+		await g.talk([["Norb", "That's every one. Every case closed. And every loose end smells the same."], ["Norb", "Pie. Balloons. Tenders. Hats. Thirty four of EVERYTHING. I need The Board."]])
 	G.save()
 
 
@@ -310,7 +335,7 @@ func _case_talk(lines: Array) -> void:
 
 
 func _theory() -> void:
-	await _case_talk([["Norb", "Pie on hold. Two hundred balloons. A calendar with one day circled. A book about AMBUSHES."], ["Norb", "Candles. A pigeon that watches one man's door. A tower of tenders. Ducks in ceremonial hats. Thirty four fedoras."],
+	await _case_talk([["Norb", "Pie on hold. Two hundred balloons. A calendar with one day circled. A book about AMBUSHES."], ["Norb", "Candles. A pigeon that watches one man's door. A tower of tenders. Ducks in ceremonial hats. Thirty four fedoras."], ["Norb", "A waterfall of honey mustard. Nine reels of me in a bath. A whole town practicing my VOICE."],
 		["Norb", "And everywhere, two letters. N.P. Who IS he? Who is N.P.?"]])
 	g.lock()
 	var i := await g.ask(["It's a COUP", "It's a CULT", "It's a coup BY a cult"])
@@ -337,7 +362,7 @@ func _party() -> void:
 	_decorate()
 	for q: Array in GUESTS + [["Mom", 108.0, 55.6]]:
 		var p := g.place.person(q[0], q[1], q[2], 0)
-		var l: Dictionary = Cast.look(q[0])
+		var l: Dictionary = Cast.look(q[0]).duplicate()
 		l.hat = "fedora"
 		p.wear(l)
 	if at_least("after"):
@@ -469,6 +494,8 @@ func verb(id: String) -> String:
 		"cat", "zcat": return "Pet " + g.place.things[id].name
 		"farmsign": return "Walk to Tillery Farm"
 		"townsign": return "Walk back to town"
+		"busstop": return "Take the Number 9" if at_least("beds") else "Read the timetable"
+		"busback": return "Take the bus back to town"
 	return g.place.things[id].name
 
 
@@ -488,14 +515,15 @@ func _way(p: String, a: String) -> String:
 		p = a.get_slice(":", 0)
 		a = a.get_slice(":", 1)
 	if p != G.place:
-		a = {"basement>pudding": "up", "pudding>basement": "down", "pudding>farm": "farmsign", "farm>pudding": "townsign", "basement>farm": "up", "farm>basement": "townsign", "home>zib": "zibdown", "zib>home": "zup"}.get(G.place + ">" + p, "")
+		a = {"basement>pudding": "up", "pudding>basement": "down", "pudding>farm": "farmsign", "farm>pudding": "townsign", "basement>farm": "up", "farm>basement": "townsign", "home>zib": "zibdown", "zib>home": "zup",
+			"pudding>east": "busstop", "east>pudding": "busback", "east>basement": "busback", "east>farm": "busback", "basement>east": "up", "farm>east": "townsign", "bunker>east": "bunkerup"}.get(G.place + ">" + p, "")
 	return a
 
 
 ## Where the case he is following leads next.
 func case_id() -> String:
 	var n := Cases.next(G.follow) if G.follow != "" and cases_open() else {}
-	return _way("pudding", n.at) if not n.is_empty() else ""
+	return _way(n.get("place", "pudding"), n.at) if not n.is_empty() else ""
 
 
 func target(a := goal_id()) -> Variant:
@@ -535,6 +563,10 @@ func say(who: String, words: String) -> void:
 
 
 func muse() -> String:
+	if G.place == "east":
+		return ["Nine miles from my chair. I can feel it from here.", "The fork's watching me.", "This is the furthest I've ever been from a couch."].pick_random()
+	if G.place == "bunker":
+		return ["I'm fitting in. I hate it.", "Everything's beige. I can taste it.", "Don't explain things. Don't explain things. Don't explain things."].pick_random()
 	var l := ["I should post about this.", "My chair misses me.", "If I stand still enough, I'm furniture.", "Is that a drone or a bird? Is there a difference?", "I could go for a cold meatloaf.", "Eleven years I've trained for this. Mostly sitting."]
 	if G.place == "ship":
 		l = ["It smells like a dentist's fish tank.", "Best day of my life. Worst day of my life. Tuesday.", "Nobody on the forum is going to believe the carpet."]
@@ -562,7 +594,7 @@ func people(p: String) -> void:
 	match p:
 		"pudding":
 			if not now.get("mom_away", false):
-				pl.person("Mom", 18.6, 29.5, 180 if ch < 2 else 200, "stand")
+				pl.person("Mom", 18.6, 29.5, 180 if ch < 3 else 200, "stand")
 			pl.person("Mrs. Hendershot", 30.4, 32.0, 20)
 			pl.person("Sheriff Buckley", 79.6, 28.2, 0, "sit")
 			pl.person("Ms. Quill", 70.4, 32.3, 0)
@@ -575,10 +607,22 @@ func people(p: String) -> void:
 				pl.person("Brad", 41.0, 60.6, 0, "point")
 			if at_least("after"):
 				pl.person("Regular Steve", 47.4, 35.0, 0, "cheer")
-				pl.person("Brad", 96.0, 32.6, 0, "cower")
+				pl.person("Brad", 96.0, 32.6, 0, "point")
 				pl.person("Gus", 94.4, 31.4, 90)
 		"farm":
 			pl.person("Gus", 18.6, 27.4, 60)
+		"east":
+			pl.person("The Mattress King", 9.8, 19.7, 0)
+			pl.person("The Mattress Queen", 25.0, 19.7, 0)
+			pl.person("Desmond", 40.6, 18.7, 0)
+			pl.person("Ranger Pip", 68.2, 22.4, 0)
+			pl.person("Carl", 7.6, 55.7, 0)
+			pl.person("Bird Man", 45.4, 13.5, 0)
+			pl.person("Soup Man", 48.4, 13.5, 0)
+			pl.person("Moon Lady", 51.4, 13.5, 0)
+			if G.did("case_room6") or int(G.cases.get("room6", 0)) >= 2:
+				pl.unlock("room6")
+				pl.person("Brad", 46.6, 22.6, 90, "stand")
 		"home":
 			pl.person("Vleem", 37.0, 27.0, 120)
 			pl.person("Vleem 2", 44.0, 31.0, 300)
@@ -601,31 +645,36 @@ func people(p: String) -> void:
 		pl.unlock("storage_door")
 
 
+## 1 to 6 are the chapters of the story, 7 is everything after it.
 func chapter() -> int:
-	var n := 0
-	for i in G.step + 1:
-		if i < steps.size() and steps[i].has("title"):
-			n += 1
-	return n
+	return steps[mini(G.step, steps.size() - 1)].ch
 
 
 const CHATS := {
-	"Mom": [["You're up! It's only two.", "There's meatloaf. There's always meatloaf.", "Did you take the trash out? I saw the trash. It looked in."], ["Those aren't your pants, hon.", "Abducted? That's nice. Did you eat?", "Wear a jacket if you're going to be taken."], ["Did you make any friends up there? Not that I'd know where \"up there\" is.", "Your father believed in aliens. He mostly believed in the hardware store."], ["Thursday's bowling. Don't wait up.", "Have you talked to anyone your own age lately?"], ["You were in space and you still didn't call."], ["Sit up straight. You're saving the world."]],
-	"Sheriff Buckley": [["Afternoon, Norbert. Whatever it is, it's swamp gas."], ["Swamp gas.", "We don't have a swamp. That's how you know it's gas."], ["Stacked cows? Tall gas."], ["If I see one more light in the sky, I'm going to close my curtains."], [""], ["There's a ship over my town, Norbert. I'm ninety percent sure it's gas."]],
-	"Mrs. Hendershot": [["I see you, Norbert. 2:31 PM. Noted."], ["They turned my gnomes. All nine. At night. I was watching, and I BLINKED.", "You scream very high. It sets off Mr. Pickles."], ["Lights again last night. Your mother waved at them. Neighborly."], ["That Steve fellow asked me what a \"Tuesday\" tastes like."], [""], ["I've logged that thing's plate number. It's double parked over a hydrant."]],
-	"Regular Steve": [["HELLO FELLOW BIPED.", "I AM ENJOYING THIS LAWN IN THE NORMAL WAY.", "MY JOB IS BUSINESS."], ["PLEASE DO NOT PHOTOGRAPH MY NORMAL HANDS.", "HOW IS YOUR WEATHER. MINE IS ALSO WEATHER."], ["I TOO SLEEP LYING DOWN."], ["THURSDAY IS BOWLING. I HAVE PRACTICED FALLING PINS."], [""], ["I AM REGULAR STEVE. THIS IS MY REAL FACE. I AM SO TIRED."]],
-	"Ms. Quill": [["Shh."], ["Shh. Is it overdue, or are you?"], ["UFOs are in Fiction. Fiction is in the basement. We don't have a basement."], ["Your mother's library card is older than the library."], [""], ["If the planet's canceled, are fines canceled? Asking for the budget."]],
-	"Kiran": [["No, I can't get you a \"government grade\" anything."], ["You've bought forty blank tapes and brought back forty blank tapes."], ["Something up there keeps ordering batteries. Prepaid. I don't ask."], ["Thursday? Steve buys every lamp on Thursday."], [""], ["I closed early. There's a mothership. That's in my contract, actually."]],
-	"Wanda": [["Sit anywhere, hon. Not there."], ["Thirty nine pies. I baked forty. I'm not mad. I'm counting."], ["Gus says the cows came back taller."], ["Your mom's a regular. Orders two coffees. Drinks one. Other one's gone anyway."], [""], ["On the house, sugar. If there's a house tomorrow."]],
-	"Dot": [["Pump four's haunted. Pump four doesn't exist."], ["Someone bought all the corn nuggets and paid in buttons."], ["A cow came in. Tried to use the phone."], ["Barb bought eight pounds of beef and a \"get well soon\" balloon that says \"GET WELL SOON, PLANET\"."], [""], ["We're out of everything. People panicked and bought blue."]],
-	"Brad": [["What's up, Debunkers! Oh. It's you."], ["Zzz... it was a weather balloon... zzz"], ["I debunked cows once. Whole species."], ["I don't believe in Thursdays."], [""], ["It's a hologram. It's a hologram. It's a hologram. Hold me."]],
-	"Gus": [["Howdy."], ["Howdy."], ["They're good folks, up there. Bad with cows, but they try.", "Last time they gave me a robe."], ["Fluffy robe. Three sleeves."], [""], ["Told you. Five stars."]],
-	"Vleem": [[""], [""], [""], [""], ["A HUMAN COSTUME? IN THIS ECONOMY?", "I HEARD HUMANS HAVE BONES ALL THE WAY THROUGH."], ["YOU'RE BARB'S! OH, YOU'RE BARB'S."]],
-	"Vleem 2": [[""], [""], [""], [""], ["MY COUSIN SAW A HUMAN ONCE. NOBODY BELIEVED HER EITHER."], ["GOOD LUCK WITH THE AUDIT. MY PLANET FAILED. I LIVE IN A DOME NOW."]],
-	"Vleem 3": [[""], [""], [""], [""], ["SNOW GLOBES. SOCKS. ONE LEFT MITTEN. ALL GENUINE EARTH."], ["TELL BARB THE CASSEROLE WAS RESPECTED."]],
-	"Little Vleem": [[""], [""], [""], [""], ["MOMMY, THAT VLEEM HAS A NECK."], ["DO THE SCREAM! DO THE HUMAN SCREAM!"]],
-	"Glorna": [[""], [""], [""], [""], ["Eat something, dear. You're all corners."], ["Zib hasn't stopped talking since you met. He hadn't STARTED in nine years."]],
-	"Zib": [[""], [""], [""], [""], ["Is it true you sleep every single night? Show off."], ["If this goes badly, you can have my Regional Manager."]],
+	"Mom": [["You're up! It's only two.", "There's meatloaf. There's always meatloaf.", "Did you take the trash out? I saw the trash. It looked in."], ["Those aren't your pants, hon.", "Abducted? That's nice. Did you eat?", "Wear a jacket if you're going to be taken."], ["Did you make any friends up there? Not that I'd know where \"up there\" is.", "Your father believed in aliens. He mostly believed in the hardware store."], ["Thursday's bowling. Don't wait up.", "Have you talked to anyone your own age lately?"], ["You were in space and you still didn't call."], ["Sit up straight. You're saving the world."], ["Zib's a lovely boy. He ate the coasters.", "Look at you. Shoes on. Twice in one week."]],
+	"Sheriff Buckley": [["Afternoon, Norbert. Whatever it is, it's swamp gas."], ["Swamp gas.", "We don't have a swamp. That's how you know it's gas."], ["Stacked cows? Tall gas."], ["If I see one more light in the sky, I'm going to close my curtains."], [""], ["There's a ship over my town, Norbert. I'm ninety percent sure it's gas."], ["Zero crimes this week. One parking ticket. It was a spaceship."]],
+	"Mrs. Hendershot": [["I see you, Norbert. 2:31 PM. Noted."], ["They turned my gnomes. All nine. At night. I was watching, and I BLINKED.", "You scream very high. It sets off Mr. Pickles."], ["Lights again last night. Your mother waved at them. Neighborly."], ["That Steve fellow asked me what a \"Tuesday\" tastes like."], [""], ["I've logged that thing's plate number. It's double parked over a hydrant."], ["All quiet. I don't care for it.", "9:14 AM. Norbert smiles. I had to look up how to spell it."]],
+	"Regular Steve": [["HELLO FELLOW BIPED.", "I AM ENJOYING THIS LAWN IN THE NORMAL WAY.", "MY JOB IS BUSINESS."], ["PLEASE DO NOT PHOTOGRAPH MY NORMAL HANDS.", "HOW IS YOUR WEATHER. MINE IS ALSO WEATHER."], ["I TOO SLEEP LYING DOWN."], ["THURSDAY IS BOWLING. I HAVE PRACTICED FALLING PINS."], [""], ["I AM REGULAR STEVE. THIS IS MY REAL FACE. I AM SO TIRED."], ["EVERYBODY KNOWS NOW. NOBODY MINDS. I HAVE BOUGHT A SECOND LAMP."]],
+	"Ms. Quill": [["Shh."], ["Shh. Is it overdue, or are you?"], ["UFOs are in Fiction. Fiction is in the basement. We don't have a basement."], ["Your mother's library card is older than the library."], [""], ["If the planet's canceled, are fines canceled? Asking for the budget."], ["We've moved UFOs to Nonfiction. It took three of us and a trolley."]],
+	"Kiran": [["No, I can't get you a \"government grade\" anything."], ["You've bought forty blank tapes and brought back forty blank tapes."], ["Something up there keeps ordering batteries. Prepaid. I don't ask."], ["Thursday? Steve buys every lamp on Thursday."], [""], ["I closed early. There's a mothership. That's in my contract, actually."], ["Tourists. From SPACE. They bought every blank tape I had."]],
+	"Wanda": [["Sit anywhere, hon. Not there."], ["Thirty nine pies. I baked forty. I'm not mad. I'm counting."], ["Gus says the cows came back taller."], ["Your mom's a regular. Orders two coffees. Drinks one. Other one's gone anyway."], [""], ["On the house, sugar. If there's a house tomorrow."], ["Got a booth for tentacles now. It's just a bigger booth."]],
+	"Dot": [["Pump four's haunted. Pump four doesn't exist."], ["Someone bought all the corn nuggets and paid in buttons."], ["A cow came in. Tried to use the phone."], ["Barb bought eight pounds of beef and a \"get well soon\" balloon that says \"GET WELL SOON, PLANET\"."], [""], ["We're out of everything. People panicked and bought blue."], ["Vleem fella came in. Paid in buttons. EXACT change."]],
+	"Brad": [["What's up, Debunkers! Oh. It's you."], ["Zzz... it was a weather balloon... zzz"], ["I debunked cows once. Whole species."], ["I don't believe in Thursdays."], [""], ["It's a hologram. It's a hologram. It's a hologram. Hold me."], ["New channel. \"Brad Believes\". Nine subscribers. They're all so NICE."]],
+	"Gus": [["Howdy."], ["Howdy."], ["They're good folks, up there. Bad with cows, but they try.", "Last time they gave me a robe."], ["Fluffy robe. Three sleeves."], [""], ["Told you. Five stars."], ["Forty six cows, and one that writes."]],
+	"Vleem": [[""], [""], [""], [""], ["A HUMAN COSTUME? IN THIS ECONOMY?", "I HEARD HUMANS HAVE BONES ALL THE WAY THROUGH."], ["YOU'RE BARB'S! OH, YOU'RE BARB'S."], ["WELCOME BACK. YOUR MUSEUM WING OPENS IN SPRING."]],
+	"Vleem 2": [[""], [""], [""], [""], ["MY COUSIN SAW A HUMAN ONCE. NOBODY BELIEVED HER EITHER."], ["GOOD LUCK WITH THE AUDIT. MY PLANET FAILED. I LIVE IN A DOME NOW."], ["WE HAVE STARTED BOWLING. MANY INJURIES. VERY FUN."]],
+	"Vleem 3": [[""], [""], [""], [""], ["SNOW GLOBES. SOCKS. ONE LEFT MITTEN. ALL GENUINE EARTH."], ["TELL BARB THE CASSEROLE WAS RESPECTED."], ["LEFT SHOES ARE NOW A FASHION. YOU DID THIS."]],
+	"Little Vleem": [[""], [""], [""], [""], ["MOMMY, THAT VLEEM HAS A NECK."], ["DO THE SCREAM! DO THE HUMAN SCREAM!"], ["I'M GOING TO BE A NORBERT WHEN I GROW UP."]],
+	"Glorna": [[""], [""], [""], [""], ["Eat something, dear. You're all corners."], ["Zib hasn't stopped talking since you met. He hadn't STARTED in nine years."], ["Tell your mother Thursday's at mine. I've bought napkins."]],
+	"Zib": [[""], [""], [""], [""], ["Is it true you sleep every single night? Show off."], ["If this goes badly, you can have my Regional Manager."], ["I went OUTSIDE today. On PURPOSE. It was awful. I'm going again tomorrow."]],
+	"The Mattress King": [["The sale is still on, sir. It can't stop. We've tried."]],
+	"The Mattress Queen": [["He wears that crown at HOME, you know."]],
+	"Desmond": [["Checking in, checking out, or just checking?", "We've got forty rooms. We don't. We've got two."]],
+	"Ranger Pip": [["Please don't feed the falls.", "It used to be five feet. We don't talk about the fifth foot."]],
+	"Carl": [["Windmill's on hole four's side. It takes sides.", "No refunds. No regrets."]],
+	"Bird Man": [["Ever seen a baby pigeon? EXACTLY."]],
+	"Soup Man": [["Is it food? Is it a drink? Nobody will put it in writing."]],
+	"Moon Lady": [["The first one was better. Bigger, too."]],
 }
 
 
@@ -1291,7 +1340,7 @@ func _three() -> Array:
 			await say("Voice behind the curtain", "NO. I'm a normal human person who lives above ground. I have to go. My mother's here.")
 			await say("Plorb", "A shared snack! Do you know how rare that is? I have to sit down. I have to call B.P.!")
 			await say("Norb", "WHO. IS. B.P.?")
-			await say("Plorb", "Oh, look at the time. It's Thursday. Bye!")
+			await say("Plorb", "Oh, look at the time. It's nearly Wednesday. Bye!")
 			g.hush()
 			g.loose()
 			await g.taken()
@@ -1305,8 +1354,8 @@ func _four() -> Array:
 	return [
 	{"id": "board", "place": "basement", "spot": "room", "hour": 13.0, "title": ["THURSDAY", "The Board Never Lies"], "goal": "Work it out on The Board", "sub": "Pin together two clues that share something. Who is B.P.?", "at": "basement:cork", "need": ["bp"], "grounded": "Not until I've cracked this. I've got string and I'm not afraid to use it.",
 		"run": func() -> void:
-			await g.dropped("They're getting closer. That was nearly the rug.")
-			await g.talk([["Norb", "Okay. Think. Enrichment. Snacks. \"B.P.\" I've seen those letters before. On something with a lid."]]),
+			g.ui.fade(0.0, 0.8)
+			await g.talk([["Mom", "NORBERT! It's one o'clock! It's THURSDAY!"], ["Norb", "I'm UP, Mother! I've been up for SECONDS!"], ["Norb", "Okay. Think. Enrichment. Snacks. \"B.P.\" I've seen those letters before. On something with a lid."]]),
 		"on": {"cork": func() -> void:
 			if g.robot: G.thoughts.append("bp")
 			await g.play(Mini.Board.new())
@@ -1855,8 +1904,13 @@ func _six() -> Array:
 				g.place.person("Glorna", 66.4, 12.6, 0),
 		"run": func() -> void:
 			g.ui.fade(0.0, 1.0)
-			await g.talk([["Zib", "So this is Earth. It's so... beige. I LOVE it."], ["Norb", "Lane 13's open all week now. And there are still oddities out there without a photo of them."], ["Zib", "And string. We've got so much string left."]])
-			g.ui.toast("The end, and the rest of it", "Town, the farm and Vleem are all open. Finish the oddities and The Board whenever you like.", UI.AMBER)},
+			await g.talk([["Zib", "So this is Earth. It's so... beige. I LOVE it."], ["Norb", "Lane 13's open all week now. And The Files aren't finished. There's one door in this town that's NEVER been open."], ["Zib", "And string. We've got so much string left."]])
+			g.ui.toast("The aliens are explained. The town isn't.", "Town, the farm and Vleem are all open. The last files are waiting.", UI.AMBER)
+			if G.follow == "" and not G.did("party"):
+				for c: Dictionary in Cases.LIST:
+					if not Cases.next(c.id).is_empty():
+						G.follow = c.id
+						break},
 	]
 
 

@@ -45,6 +45,8 @@ static func norb_look() -> Dictionary:
 	if G.looks.get("hat", "") == "cow":
 		l.coat = "d8d0c4"
 		l.erase("print")
+	if G.looks.get("coat", "") == "beige":
+		l.coat = "b8a684"
 	if G.looks.get("shoes", "") == "bowling":
 		l.erase("sandals")
 		l.shoes = "d86a5a"
@@ -477,9 +479,10 @@ func beam(at: Vector3) -> void:
 	if at == Vector3.INF:
 		return
 	var m := CylinderMesh.new()
-	m.top_radius = 0.5
+	var tall := 8.4 if place.sky else 14.0 # up to the saucer, or through the roof
+	m.top_radius = 0.7 if place.sky else 0.5
 	m.bottom_radius = 1.35
-	m.height = 14.0
+	m.height = tall
 	var mat := StandardMaterial3D.new()
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
@@ -491,8 +494,8 @@ func beam(at: Vector3) -> void:
 	_beam.material_override = mat
 	_beam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	place.add_child(_beam)
-	_beam.position = at + Vector3(0, 7, 0)
-	_beam.add_child(Kit.lamp(Vector3(0, -5.5, 0), Color("8affc8"), 4.0, 9.0))
+	_beam.position = at + Vector3(0, tall / 2, 0)
+	_beam.add_child(Kit.lamp(Vector3(0, 1.5 - tall / 2, 0), Color("8affc8"), 4.0, 9.0))
 
 
 func taken() -> void:
@@ -613,7 +616,9 @@ func _guards(dt: float) -> void:
 		var to_me := norb.position - p.position
 		if locker == "" and busy == 0 and q.bored <= 0.0 and to_me.length() < reach:
 			var a := absf(angle_difference(p.rotation.y, atan2(to_me.x, to_me.z)))
-			sees = (a < 0.62 or to_me.length() < 0.9) and place.clear(p.position, norb.position)
+			# in beige, only somebody interesting gets noticed: running, sneaking or explaining
+			var dull: bool = G.looks.get("coat", "") == "beige" and not norb.sneaking and norb.speed < 3.2 and norb.pose != "lecture"
+			sees = not dull and (a < 0.62 or to_me.length() < 0.9) and place.clear(p.position, norb.position)
 		if sees:
 			q.saw += dt * (2.4 - to_me.length() / reach * 1.5) * (0.65 if Settings.easy else 1.0)
 			if q.saw > 0.25 and not q.has("yelled"):
@@ -916,6 +921,8 @@ func _moods(dt: float) -> void:
 		l.append(["probed", "Abducted", "8affc8", "A"])
 	if G.looks.get("pants", "") == "wrong":
 		l.append(["pants", "Someone else's pants", "e86ab0", "P"])
+	if G.looks.get("coat", "") == "beige":
+		l.append(["beige", "Beige: walk, don't run or sneak", "c8b48a", "B"])
 	if G.looks.get("hat", "") == "foil":
 		l.append(["foil", "Thoughts: shielded", "c8d2d8", "T"])
 	if G.looks.get("hat", "") == "cow":

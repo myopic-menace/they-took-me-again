@@ -25,6 +25,15 @@ const LOOKS := {
 	"Vleem 2": {"alien": true, "skin": "c8a870", "lanyard": "d86a8a", "eyes": 3},
 	"Vleem 3": {"alien": true, "skin": "7a9ac4", "tie": "e8c84a", "eyes": 1},
 	"Little Vleem": {"alien": true, "skin": "d8a0b8", "eyes": 2, "tall": 0.62},
+	"Agent": {"skin": "d8b494", "hair": "8a7a5e", "hair_style": "short", "top": "b8a684", "legs": "a8966f", "tie": "9a8a66", "glasses": "4a4030", "tall": 1.02},
+	"The Mattress King": {"skin": "d8b494", "hair": "8a7a5e", "hair_style": "short", "top": "b8a684", "legs": "a8966f", "tie": "8a2f36", "hat": "crown", "belly": 0.3, "tall": 1.0},
+	"The Mattress Queen": {"skin": "dcb898", "hair": "9a8a6a", "hair_style": "bun", "dress": "b0a084", "hat": "crown", "glasses": "4a4030", "tall": 0.97},
+	"Desmond": {"skin": "8a5c40", "hair": "5a5450", "hair_style": "ring", "beard": "tache", "top": "7a3a3a", "legs": "3a3430", "tie": "c8a040", "tall": 1.02},
+	"Ranger Pip": {"skin": "e0ac88", "hair": "a85a2a", "hair_style": "pony", "top": "6a7a4a", "legs": "7a6a48", "badge": true, "hat": "sheriff", "tall": 0.9},
+	"Carl": {"skin": "e4b49a", "hair": "c8c4bc", "hair_style": "ring", "top": "d8a0b0", "pat": 16, "legs": "e0dcc8", "belly": 0.9, "hat": "cap", "hat_c": "8a3a5a", "tall": 0.94},
+	"Bird Man": {"skin": "e0b698", "hair": "3a2a20", "beard": "full", "top": "5a4a3a", "legs": "4a4a40", "hat": "foil", "tall": 1.06},
+	"Soup Man": {"skin": "b88462", "hair": "2a2220", "beard": "tache", "top": "c87a3a", "legs": "3a3a44", "belly": 0.7, "glasses": "2a2a2a", "tall": 0.96},
+	"Moon Lady": {"skin": "8a5a3e", "hair": "d8d4dc", "hair_style": "long", "dress": "3a3a6a", "glasses": "c8c4e0", "tall": 0.95},
 	"Cow 47": {"cow": true},
 }
 
@@ -32,4 +41,4 @@ const LOOKS := {
 static func look(who: String) -> Dictionary:
 	if who == "Norb":
 		return NORB
-	return LOOKS.get(who, LOOKS["Vleem"])
+	return LOOKS.get(who, LOOKS["Agent"] if who.begins_with("Agent") else LOOKS["Vleem"])

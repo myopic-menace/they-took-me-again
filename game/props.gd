@@ -2,7 +2,7 @@ class_name Props
 ## How each prop is put together. The front of a prop faces +z, its feet are at y = 0.
 ## `m.size` is how much floor it takes and how tall it is.
 
-const TALL := ["tree", "pine", "pole", "watertower", "silo", "windmill", "bigsign", "mushroom", "shroomtree", "lamppost", "dome", "tower", "statue", "bulblamp", "cowstack", "saucer", "dish"]
+const TALL := ["tree", "pine", "pole", "watertower", "silo", "windmill", "bigsign", "mushroom", "shroomtree", "lamppost", "dome", "tower", "statue", "bulblamp", "cowstack", "saucer", "dish", "bigfork", "screen", "neon", "tube_man", "bus", "busstop"]
 const WOOD := Color("8a6242")
 const DARK := Color("4b3426")
 const PINE := Color("b48d5c")
