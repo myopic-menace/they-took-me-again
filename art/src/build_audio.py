@@ -593,6 +593,25 @@ def dream():
     t.save('dream', 0.6, 0.12)
 
 
+def school():
+    # the marching band, after dark, with only three people in it
+    t = Tune(64, 92)
+    ch = [('Bb2', 'D4+F4'), ('Eb2', 'G3+Bb3'), ('F2', 'A3+C4'), ('Bb2', 'D4+F4'), ('G2', 'Bb3+D4'), ('C2', 'G3+Bb3'), ('F2', 'A3+C4'), ('F2', 'A3+Eb4')] * 2
+    fl = lambda s: s.replace('Bb', 'A#').replace('Eb', 'D#')
+    for i, (b, c) in enumerate(ch):
+        k = i * 4
+        lo = midi(fl(b))
+        t.add(bass(hz(lo), 1.1 * t.beat), k, 0.4)
+        t.add(bass(hz(lo + 7 if lo > 33 else lo + 7), 0.9 * t.beat), k + 2, 0.34)
+        t.line(reed, fl(f'-:1 {c}:.5 -:1.5 {c}:.5 -:.5'), 0.035, k, -0.3)
+    t.line(reed, fl('-:4 F4:1 Bb4:1 D5:1.5 C5:.5 A4:3 -:1 Bb4:1 D5:1 F5:2 G5:1.5 F5:.5 D5:2 Eb5:1 D5:1 C5:1 Bb4:1 A4:3 -:1 C5:3 -:1 '
+                    '-:4 G4:1 Bb4:1 Eb5:1.5 D5:.5 C5:3 -:1 D5:2 F5:2 G5:1 F5:1 D5:1 Bb4:1 C5:2 Eb5:2 D5:1 C5:1 A4:2 Bb4:3 -:1'), 0.06, 0, 0.2)
+    t.line(mar, fl('-:16 D6:.5 Bb5:.5 F5:1 -:2 -:.5 Eb6:.5 D6:1 -:2 C6:.5 A5:.5 F5:1 -:2 -:4'), 0.08, 0, 0.4)
+    t.beat_(kick, 'x---', 1, 0.4)
+    t.beat_(snare, '--x---xx', .5, 0.12, 0.1)
+    t.save('school', 0.55, 0.12)
+
+
 def sounds():
     s = {}
     t = tt(0.05)
@@ -690,7 +709,7 @@ def sounds():
         put('sounds', k, x)
 
 
-ALL = [title, town, night, basement, farm, ship, homeworld, tense, audit, moon, mall, hill, lake, under, dream, sounds]
+ALL = [title, town, night, basement, farm, ship, homeworld, tense, audit, moon, mall, hill, lake, under, dream, school, sounds]
 if __name__ == '__main__':
     want = sys.argv[1:]
     for f in ALL:

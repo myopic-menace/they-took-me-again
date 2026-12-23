@@ -2,8 +2,8 @@ class_name Game
 extends Control
 ## Runs the game: moves Norb, finds what he can use, keeps the guards honest, and gives the story its verbs.
 
-const VERSION := "0.15.0"
-const ZOOM := {"pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "fair": 14.0, "lanes89": 13.0, "dream": 11.5, "under": 12.0, "ship": 12.0, "audit": 14.0}
+const VERSION := "0.16.0"
+const ZOOM := {"pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "fair": 14.0, "lanes89": 13.0, "dream": 11.5, "school": 12.5, "under": 12.0, "ship": 12.0, "audit": 14.0}
 static var me: Game
 
 var stage: Stage
@@ -799,6 +799,9 @@ func _lecture(dt: float) -> void:
 
 # ================================================================ every frame
 
+var _medal := 0.0 # since he last looked in the mirror
+
+
 func _process(dt: float) -> void:
 	if absf(hour - _light_to) > 0.01:
 		hour = move_toward(hour, _light_to, dt * 1.6)
@@ -818,6 +821,10 @@ func _process(dt: float) -> void:
 		_bounce = fmod(_bounce + dt * 1.15, 1.0) if norb.speed > 0.4 or _bounce > 0.05 else 0.0
 		norb.position.y = 4.0 * _bounce * (1.0 - _bounce) * clampf(0.2 + norb.speed * 0.09, 0.2, 0.6)
 	life.tick(dt)
+	_medal += dt
+	if _medal > 7.0 and busy == 0:
+		_medal = 0.0
+		Medals.give(self)
 	place.tick(dt, norb.position)
 	_lecture(dt)
 	_guards(dt)
@@ -839,7 +846,7 @@ func _process(dt: float) -> void:
 	ui.target_case = story.target(c) if c != "" and c != story.goal_id() else null
 	ui.case_line(Cases.find(G.follow).get("title", "Who Runs Pudding Falls?") if story.case_id() != "" else "", Cases.next(G.follow).get("hint", ""))
 	var hh := int(hour) % 24
-	ui.clock.text = "%d:%02d %s" % [(hh + 11) % 12 + 1, int(fmod(hour, 1.0) * 60), "AM" if hh < 12 else "PM"] if place.sky and place.key not in ["home", "hill", "lake", "fair"] or place.key == "basement" else {"home": "HALF PAST GOO", "moon": "STILL THURSDAY", "mall": "ALWAYS NOON", "hill": "LATE", "lake": "BUG O'CLOCK", "fair": "TENDER O'CLOCK", "office": "OFFICE HOURS", "dream": "ZZZ O'CLOCK", "under": "3:33 AM", "zib": "HALF PAST GOO", "con": "HUMAN O'CLOCK"}.get(place.key, "??:??")
+	ui.clock.text = "%d:%02d %s" % [(hh + 11) % 12 + 1, int(fmod(hour, 1.0) * 60), "AM" if hh < 12 else "PM"] if place.sky and place.key not in ["home", "hill", "lake", "fair"] or place.key == "basement" else {"home": "HALF PAST GOO", "moon": "STILL THURSDAY", "mall": "ALWAYS NOON", "hill": "LATE", "lake": "BUG O'CLOCK", "fair": "TENDER O'CLOCK", "office": "OFFICE HOURS", "dream": "ZZZ O'CLOCK", "school": "PAST THE BELL", "under": "3:33 AM", "zib": "HALF PAST GOO", "con": "HUMAN O'CLOCK"}.get(place.key, "??:??")
 	if busy == 0 and ui.over.get_child_count() == 0:
 		var bits := PackedStringArray()
 		bits.append("%s run" % Controls.key("run"))

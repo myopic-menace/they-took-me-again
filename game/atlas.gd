@@ -15,6 +15,7 @@ const NOTES := {
 	"home": [[12, 14, "Museum of ME"], [30, 38, "Gift shop"], [38, 28, "Plaza"], [66, 6, "Glorna's"], [66, 28, "saucer"], [10, 46, "way home"]],
 	"moon": [[39, 9, "Shop"], [39, 27, "Pumps"], [62, 12, "SOCKS"], [45, 52, "a flag"], [75, 52, "Big switch"], [11, 6, "Parking"]],
 	"con": [[37, 5, "Stage"], [14, 3, "Lecture"], [8, 18, "Skin And Things"], [20, 34, "way out"]],
+	"school": [[9, 8, "Room 3"], [25, 10, "BIRDS?"], [41, 9, "TENDERS"], [59, 8, "Principal"], [17, 20, "Locker 88"], [18, 34, "gym. NO."], [37, 32, "Band"], [49, 28, "RECORDS"], [61, 40, "out"]],
 	"basement": [[3, 1, "Rig"], [3, 10, "Bed"], [9, 3, "Up"], [12.5, 0.6, "Mom's side"]],
 }
 ## Everywhere: [place, name, where on the page, how you get there]
@@ -28,6 +29,7 @@ const WORLD := [
 	["hill", "WPUD Hill", Vector2(470, 190), "The Number 9. It goes up."],
 	["lake", "Lake Disappointment", Vector2(720, 390), "The Number 9. All the way."],
 	["fair", "The Harvest Fair", Vector2(560, 440), "The Number 9. Follow the smell."],
+	["school", "Pudding Falls High", Vector2(330, 390), "The Number 9. After dark."],
 	["home", "Vleem", Vector2(730, 120), "Lane 13. Bring socks."],
 	["con", "Human-Con", Vector2(800, 200), "A tube, on Vleem."],
 	["moon", "The Moon", Vector2(560, 100), "Glorna's saucer, on Mild Street."],
@@ -101,7 +103,7 @@ static func reach(_s: Story) -> Dictionary:
 static func known(p: String) -> bool:
 	var s := Game.me.story
 	return {"basement": true, "pudding": true, "under": G.did("case_knock") or int(G.cases.get("knock", 0)) != 0, "farm": s.at_least("cows_look"), "east": s.at_least("busride"), "mall": G.chapter >= 4, "hill": G.chapter >= 4, "lake": G.chapter >= 4, "fair": G.chapter >= 4,
-		"home": s.at_least("arrive"), "moon": s.at_least("after") or G.did("moon_left"), "con": s.at_least("after")}.get(p, false) or Game.me.place.key == p
+		"home": s.at_least("arrive"), "moon": s.at_least("after") or G.did("moon_left"), "con": s.at_least("after"), "school": G.did("diploma")}.get(p, false) or Game.me.place.key == p
 
 
 ## Seen from the same corner as the game, so up is up.
@@ -197,7 +199,7 @@ func _everywhere(ink: Color) -> void:
 	var o := area.position
 	var at := {}
 	for p: Array in WORLD: at[p[0]] = o + p[2]
-	for l: Array in [["basement", "pudding"], ["basement", "under"], ["pudding", "farm"], ["pudding", "east"], ["east", "mall"], ["pudding", "hill"], ["east", "lake"], ["east", "fair"], ["pudding", "home"], ["home", "con"], ["home", "moon"]]:
+	for l: Array in [["basement", "pudding"], ["basement", "under"], ["pudding", "farm"], ["pudding", "east"], ["east", "mall"], ["pudding", "hill"], ["east", "lake"], ["east", "fair"], ["pudding", "school"], ["pudding", "home"], ["home", "con"], ["home", "moon"]]:
 		if known(l[0]) and known(l[1]):
 			var a: Vector2 = at[l[0]]
 			var b: Vector2 = at[l[1]]

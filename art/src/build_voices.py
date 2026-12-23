@@ -154,6 +154,8 @@ CAST.update({
     'First Guy': ({'am_liam': 0.6, 'am_puck': 0.4}, 1.14, up(1.06)),
     'Source Guy': ({'am_eric': 0.7, 'am_echo': 0.3}, 1.0, up(1.02) + ',' + NOSE),
     'The Lurker': ({'af_nicole': 0.6, 'af_river': 0.4}, 0.9, 'anull')})
+CAST['Mr. Moss'] = ({'am_santa': 0.5, 'bm_fable': 0.5}, 0.86, up(0.96))
+CAST['The PA'] = CAST['Mr. Moss'][:2] + (CAST['Mr. Moss'][2] + ',' + PA,)
 CAST['A human'] = CAST['Norb'][:2] + (CAST['Norb'][2] + ',' + SET,)
 CAST['Everybody'] = ({'af_bella': 0.4, 'am_michael': 0.3, 'bf_emma': 0.3}, 1.05, 'chorus=0.6:0.8:45|60|75:0.8|0.7|0.6:0.4|0.5|0.3:2|2.6|3.1,' + HALL)
 CAST['Mom, bowling'] = CAST['Mom']
@@ -184,7 +186,7 @@ def lines():
         if who in CAST and re.search('[A-Za-z]', line):
             found[key(who, line)] = (who, line)
 
-    story = read('story.gd') + '\n' + read('wednesday.gd') + '\n' + read('moon.gd') + '\n' + read('mayor.gd')
+    story = read('story.gd') + '\n' + read('wednesday.gd') + '\n' + read('moon.gd') + '\n' + read('mayor.gd') + '\n' + read('school.gd') + '\n' + read('nightsky.gd')
     for src in (story, read('game.gd'), read('cases.gd'), read('chores.gd'), read('onair.gd'), read('life.gd')):
         for row in src.split('\n'):
             m = re.search(r'\bsay\(' + STR + r', (.*)', row)

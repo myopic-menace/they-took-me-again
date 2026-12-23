@@ -31,6 +31,7 @@ static func make(which: String) -> Place:
 		"office": Places8.office(p)
 		"lanes89": Places9.lanes(p)
 		"dream": Places10.dream(p)
+		"school": Places10.school(p)
 	p.finish()
 	return p
 
@@ -199,6 +200,7 @@ static func _plunketts(p: Place) -> void:
 	p.put("tree", 2.2, 33.0, 0, {"n": 4, "s": 0.9})
 	p.put("birdbath", 5.4, 34.0, 0)
 	p.put("lawnchair", 6.4, 28.0, 120)
+	p.put("scope", 3.6, 29.4, 20, {}, u("scope", "My telescope", "Two mugs and a drainpipe. NASA's got one that's bigger. They've got more MUGS."))
 	p.put("bin", 7.4, 33.4, 0, {}, u("normbin", "Trash can", "Mom sorted the recycling. The cans go back years. They tell a story. It's a thirsty one."))
 	p.put("bin", 6.7, 33.4, 0, {"c": "4a6a8a"})
 	p.spots.merge({"porch": Vector3(11.5, 0, 35.2), "hall": Vector3(9.9, 0, 26.8), "yard": Vector3(5.2, 0, 29.6), "momroom": Vector3(14.6, 0, 26.2), "kitchen": Vector3(18.6, 0, 30.4), "living": Vector3(12.0, 0, 31.6), "table": Vector3(17.6, 0, 32.4), "roof": Vector3(14.0, 0, 29.0)})

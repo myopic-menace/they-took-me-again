@@ -1,0 +1,122 @@
+class_name Medals
+## Medals he's awarded himself. Nobody else was going to. Each is [name, what it's for, a hint while it's still a secret].
+
+const LIST := {
+	"first": ["The Order Of The Outdoors", "For going outside. On PURPOSE.", "Leave the basement."],
+	"case1": ["Detective, Third Class", "For closing a case. There were witnesses.", "Close a town case."],
+	"case10": ["Detective, Second Class", "Ten cases. The Sheriff's closed none. I've checked.", "Close ten."],
+	"case25": ["Detective, First Class", "Twenty five. I've had to buy more STRING.", "Close twenty five."],
+	"case50": ["The Golden Trilby", "Fifty. There aren't any classes above First. I've MADE one.", "Close fifty."],
+	"taken": ["The Purple Lanyard", "Wounded in the line of duty. By a HUG.", "Get abducted."],
+	"moon": ["One Small Sandal", "For walking on the Moon in socks.", "Go somewhere with no weather."],
+	"end": ["Saviour Of Ohio", "And the rest of it. But mostly Ohio.", "Finish the story."],
+	"tenders": ["The Crumbed Cross", "For eating a tender off the ground. With dignity.", "Eat something you found."],
+	"hats5": ["Brim Bronze", "Five hats. One head. It's a START.", "Find five hats."],
+	"hats15": ["Brim Silver", "Fifteen. I've had to number them.", "Find fifteen."],
+	"hats25": ["Brim Gold", "Twenty five. Mom's lost the use of a closet.", "Find twenty five."],
+	"hatsall": ["The Last Hatter", "Every hat there is. I can feel my NECK.", "Find every one."],
+	"finds": ["Friend Of Drawers", "Forty different things, out of other people's drawers. I've put none back.", "Rummage."],
+	"chores": ["The Good Boy Star", "Five chores. She put it on the FRIDGE.", "Help Mom."],
+	"odd": ["Eyewitness", "Ten odd things. I saw them. Nobody asked. I'll TELL them.", "Keep your eyes open."],
+	"dreams": ["The Horizontal Heart", "For valor, while asleep.", "Dream every dream."],
+	"stars": ["Astronomer Royal", "Ten constellations. Eight of them are food or furniture.", "Name the whole sky."],
+	"passing": ["Air Traffic Control", "Everything that goes by. Even the toast.", "Write down everything that passes over."],
+	"brim": ["Doctor Of Hats", "Ten out of ten. I've changed my LETTERHEAD.", "Ace the BrimWatch exam."],
+	"flame": ["The Last Word", "I had it.", "Win the comments."],
+	"popup": ["No, Thank You", "I closed twenty six offers, and bought nothing.", "Defeat Mattress Kingdom."],
+	"pet": ["Proud Father", "He was a nugget. Now he's in FLORIDA.", "Raise a tender."],
+	"chat": ["Social Butterfly", "Ten whole conversations. I typed ALL of them.", "Chat to people. Online. Where it's safe."],
+	"radio": ["Golden Dial", "Ten stations. One of them was just breathing.", "Listen to everything."],
+	"photos": ["The Blurred Lens", "Ten photographs. Two of them are of something.", "Use the camera."],
+	"sneak": ["The Quiet Sandal", "Master of sneaking. You didn't even know I'd DONE it.", "Get very good at sneaking."],
+	"explain": ["The Well, Actually", "For explaining, above and beyond, and after they'd LEFT.", "Get very good at explaining."],
+	"sit": ["The Order Of The Chair", "For sitting. Under pressure.", "Get very good at sitting."],
+	"grad": ["Turned Up", "Mr. Moss carved the stamp himself.", "Finish school."],
+	"mayor": ["Kingmaker", "I made a mayor. He bites.", "Run for office."],
+	"mom": ["Son Of The Champion", "She bowled a three hundred. She'd have done it SOONER, but I was five.", "Find out where she went."],
+	"zib": ["Ambassador", "For seeing it from HIS basement.", "See the other side."],
+	"party": ["The One About Tuesday", "I'm not saying ANYTHING.", "Find out what's happening on Tuesday."],
+	"medal": ["The Medal Medal", "For having every other medal. It's a picture of the other medals.", "Get the rest."],
+}
+
+
+static func closed() -> int:
+	return Cases.closed()
+
+
+static func count(start: String) -> int:
+	return G.looked.keys().filter(func(k: String) -> bool: return k.begins_with(start)).size()
+
+
+static func earned(id: String) -> bool:
+	var s: Story = Game.me.story
+	match id:
+		"first": return G.did("daylight")
+		"case1": return closed() >= 1
+		"case10": return closed() >= 10
+		"case25": return closed() >= 25
+		"case50": return closed() >= 50
+		"taken": return G.chapter >= 2
+		"moon": return G.did("moon_left") or s.at_least("after")
+		"end": return s.at_least("after")
+		"tenders": return G.looked.has("ate")
+		"hats5": return Loot.hats_found() >= 5
+		"hats15": return Loot.hats_found() >= 15
+		"hats25": return Loot.hats_found() >= 25
+		"hatsall": return Loot.hats_found() >= Loot.HATS.size()
+		"finds": return G.finds.size() >= 40
+		"chores": return Chores.LIST.filter(func(c: Dictionary) -> bool: return int(G.cases.get(c.id, 0)) < 0).size() >= 5
+		"odd": return Life.odd_count() >= 10
+		"dreams": return Dreams.dreamed() >= Dreams.LIST.size()
+		"stars": return NightSky.drawn() >= NightSky.SHAPES.size()
+		"passing": return NightSky.spotted() >= NightSky.PASSING.size()
+		"brim": return int(G.looked.get("brimbest", 0)) >= 10
+		"flame": return int(G.looked.get("flamebest", 0)) >= 24
+		"popup": return int(G.looked.get("popbest", 0)) >= 26
+		"pet": return Net.age() == "retired"
+		"chat": return count("im_") >= 10
+		"radio": return count("st_") >= 10
+		"photos": return G.photos.size() >= 10
+		"sneak", "explain", "sit": return Traits.level(id) >= Traits.TOP
+		"grad": return G.did("case_diploma")
+		"mayor": return G.did("case_vote")
+		"mom": return G.did("case_lane89")
+		"zib": return G.did("case_human")
+		"party": return G.did("case_bingo")
+		"medal": return won() >= LIST.size() - 1
+	return false
+
+
+static func won() -> int:
+	return LIST.keys().filter(func(k: String) -> bool: return G.looked.has("medal_" + k)).size()
+
+
+## Hands out one, if there's one due. Called every few seconds, when nothing else is happening.
+static func give(g: Game) -> void:
+	var due := LIST.keys().filter(func(k: String) -> bool: return not G.looked.has("medal_" + k) and earned(k))
+	if due.size() > 4: # a coat that's older than the medals are
+		for k: String in due: G.looked["medal_" + k] = 1
+		Sound.play("good")
+		g.ui.toast("%d medals, self-awarded" % due.size(), "There's been a backlog. They're in his coat.", Color("ffd05a"))
+		return
+	for id: String in due.slice(0, 1):
+		G.looked["medal_" + id] = 1
+		Sound.play("good")
+		g.ui.toast("Self-awarded: " + LIST[id][0], LIST[id][1], Color("ffd05a"))
+
+
+static func icon(c: CanvasItem, at: Vector2, k: float, id: String, on: bool) -> void:
+	var h := absi(id.hash())
+	var rib := Color.from_hsv(fmod(h * 0.013, 1.0), 0.6, 0.75) if on else Color("33383c")
+	var gold: Color = [Color("ffd05a"), Color("d8dce4"), Color("d08a4a")][h % 3] if on else Color("2a2e32")
+	c.draw_colored_polygon([at + Vector2(-14, -30) * k, at + Vector2(-2, -30) * k, at + Vector2(6, -4) * k, at + Vector2(-6, -4) * k], rib)
+	c.draw_colored_polygon([at + Vector2(14, -30) * k, at + Vector2(2, -30) * k, at + Vector2(-6, -4) * k, at + Vector2(6, -4) * k], rib.lightened(0.15))
+	match h % 4:
+		0: c.draw_circle(at + Vector2(0, 10) * k, 16 * k, gold)
+		1:
+			var p := PackedVector2Array()
+			for i in 10: p.append(at + Vector2(0, 10) * k + Vector2.from_angle(-PI / 2 + i * TAU / 10) * (18.0 if i % 2 == 0 else 9.0) * k)
+			c.draw_colored_polygon(p, gold)
+		2: c.draw_colored_polygon([at + Vector2(0, -8) * k, at + Vector2(17, 10) * k, at + Vector2(0, 28) * k, at + Vector2(-17, 10) * k], gold)
+		3: c.draw_colored_polygon([at + Vector2(-15, -4) * k, at + Vector2(15, -4) * k, at + Vector2(15, 12) * k, at + Vector2(0, 28) * k, at + Vector2(-15, 12) * k], gold)
+	c.draw_circle(at + Vector2(0, 10) * k, 6 * k, gold.darkened(0.25))

@@ -29,7 +29,7 @@ func let_go() -> void:
 
 func _init() -> void:
 	wed = Wednesday.new(self)
-	var parts := [[1, _one()], [2, _two()], [3, _three() + wed.steps()], [4, _four()], [5, _five()], [6, _six()], [7, Zibs.new(self).steps()], [7, Mayor.new(self).steps()], [7, Moms.new(self).steps()]]
+	var parts := [[1, _one()], [2, _two()], [3, _three() + wed.steps()], [4, _four()], [5, _five()], [6, _six()], [7, Zibs.new(self).steps()], [7, Mayor.new(self).steps()], [7, Moms.new(self).steps()], [7, School.new(self).steps()]]
 	for l: Array in parts:
 		for q: Dictionary in l[1]:
 			q["ch"] = 7 if q.id == "after" else l[0]
@@ -139,7 +139,7 @@ func _enter(fresh := false) -> void:
 
 
 func _door_of(p: String) -> String:
-	return {"basement": "room", "pudding": "hall", "farm": "arrive", "ship": "corridor", "home": "arrive", "zib": "stairs", "audit": "door", "moon": "parking", "mall": "bus", "hill": "bus", "east": "bus", "lanes89": "door", "dream": "agree", "bunker": "landing", "con": "door", "lake": "bus", "under": "ladder", "fair": "bus", "office": "door"}[p]
+	return {"basement": "room", "pudding": "hall", "farm": "arrive", "ship": "corridor", "home": "arrive", "zib": "stairs", "audit": "door", "moon": "parking", "mall": "bus", "hill": "bus", "east": "bus", "lanes89": "door", "dream": "agree", "school": "door", "bunker": "landing", "con": "door", "lake": "bus", "under": "ladder", "fair": "bus", "office": "door"}[p]
 
 
 func done(flag: String) -> void:
@@ -216,7 +216,10 @@ func use(id: String) -> void:
 			if at_least("board"): await _bus()
 			elif at_least("beds"): await _travel("east", "bus")
 			else: g.bark("The Number 9. It goes to Route 9. There's nothing out there but mattresses. That's how they WANT it.")
-		"busback", "mallbus", "hillbus", "lakebus", "fairbus":
+		"busback", "mallbus", "hillbus", "lakebus", "fairbus", "schoolbus":
+			if now.has("no_cases") and G.place == "school":
+				g.bark("Not until I've got it. I've waited SIXTEEN YEARS.")
+				return
 			if at_least("board"): await _bus()
 			else: await _travel("pudding", "busstop")
 		"claw":
@@ -312,6 +315,7 @@ func use(id: String) -> void:
 			Sound.play("squeak")
 			look(id)
 		"bed": await Dreams.bed(self)
+		"scope": await NightSky.use(self)
 		"mirror", "gamechair":
 			G.nerve = minf(1.0, G.nerve + 0.4)
 			look(id)
@@ -336,7 +340,7 @@ func use(id: String) -> void:
 
 ## The Number 9 goes everywhere there is. There are six stops.
 func _bus() -> void:
-	var stops := [["pudding", "Pudding Falls", "busstop"], ["east", "Route 9", "bus"], ["mall", "Pudding Plaza", "bus"], ["hill", "WPUD Hill", "bus"], ["lake", "Lake Disappointment", "bus"], ["fair", "The Harvest Fair", "bus"]].filter(func(q: Array) -> bool: return q[0] != G.place)
+	var stops: Array = ([["pudding", "Pudding Falls", "busstop"], ["east", "Route 9", "bus"], ["mall", "Pudding Plaza", "bus"], ["hill", "WPUD Hill", "bus"], ["lake", "Lake Disappointment", "bus"], ["fair", "The Harvest Fair", "bus"]] + ([["school", "Pudding Falls High", "door"]] if G.did("diploma") else [])).filter(func(q: Array) -> bool: return q[0] != G.place)
 	g.lock()
 	var n := Cases.next(G.follow) if case_id() != "" else {}
 	var want: String = n.get("place", "pudding") if not n.is_empty() else now.place
@@ -346,7 +350,7 @@ func _bus() -> void:
 			right = i
 	var names := stops.map(func(q: Array) -> String: return q[1])
 	names.append("(Stay here)")
-	await say("Norb", "The Number 9. Six stops. No bathroom.")
+	await say("Norb", "The Number 9. Everywhere there is. No bathroom.")
 	var i := await g.ask(names)
 	right = -1
 	g.hush()
@@ -374,7 +378,7 @@ func cases_open() -> bool:
 
 ## The case that wants this thing looked at next: the one he is following first, then any.
 func case_at(id: String) -> String:
-	if not cases_open() or G.place not in ["pudding", "basement", "farm", "east", "home", "moon", "mall", "hill", "lake", "under", "fair"]:
+	if not cases_open() or G.place not in ["pudding", "basement", "farm", "east", "home", "moon", "mall", "hill", "lake", "under", "fair", "school"]:
 		return ""
 	var l: Array = [G.follow] if G.follow != "" else []
 	for c: Dictionary in Cases.LIST:
@@ -702,6 +706,7 @@ func verb(id: String) -> String:
 		"hatch": return "Go down the hatch" if G.did("case_knock") or int(G.cases.get("knock", 0)) > 0 else "Hatch"
 		"underup": return "Climb up to the basement"
 		"bed": return "Go to bed"
+		"scope": return "Look at the sky"
 		"redphone": return "The Tip Line" if Tips.on() or not Tips.ready() else "Answer the Tip Line"
 		"campfire": return "Toast a marshmallow"
 		"wpudmic": return "Look at the microphone" if OnAir.next("hill").is_empty() else "Go on the air. For real."
@@ -749,9 +754,9 @@ func _way(p: String, a: String) -> String:
 	if p == "con" and G.place != "con":
 		p = "home"
 		if G.place == "home": return "contube"
-	if G.place in ["hill", "lake", "fair"] and p != G.place:
+	if G.place in ["hill", "lake", "fair", "school"] and p != G.place:
 		return G.place + "bus"
-	if p in ["hill", "lake", "fair"] and G.place != p: # the same bus as the mall
+	if p in ["hill", "lake", "fair", "school"] and G.place != p: # the same bus as the mall
 		p = "mall" if G.place != "mall" else "pudding"
 	if p != G.place:
 		a = {"basement>pudding": "up", "pudding>basement": "down", "pudding>farm": "farmsign", "farm>pudding": "townsign", "basement>farm": "up", "farm>basement": "townsign", "home>zib": "zibdown", "zib>home": "zup",
@@ -856,6 +861,9 @@ func people(p: String) -> void:
 				pl.person("Regular Steve", 47.4, 35.0, 0, "cheer")
 				pl.person("Brad", 96.0, 32.6, 0, "point")
 				pl.person("Gus", 94.4, 31.4, 90)
+		"school":
+			if cases_open():
+				pl.person("Mr. Moss", 33.4, 21.2, 40)
 		"farm":
 			pl.person("Gus", 18.6, 27.4, 60)
 		"east":

@@ -120,12 +120,14 @@ const HATS := [
 	["flossfedora", "The Candy Floss Fedora", "It's pink. It's sticky. I've got a wasp, and I've got STYLE.", "fair:"],
 	["operator", "The Operator", "It's got a headset. For taking calls. And for looking like I've got SOMEBODY to call.", "won"],
 	["partyfedora", "The Fifth Birthday Fedora", "It's pointy. It's got a pompom. I'm thirty four, and I've EARNED this.", "won"],
+	["gradfedora", "The Graduate", "It's a trilby with a mortarboard on. It's the most qualified hat I own.", "won"],
 	["stratoliner", "The Stratoliner", "1958. One owner. Two heads, now. It smells of cedar, and other people's Christmases.", "won"],
 	["spotter", "The Spotter's Cap", "It's got binoculars on it. For looking at OTHER hats.", "won"],
 	["hat54", "The Careful Hat", "\"One careful head.\" There's a note in the band. \"Good luck. It's yours now.\"", "won"],
 	["pillow", "The Pillow Hat", "First prize for not buying a mattress. It's a small mattress.", "won"],
 	["asbestos", "The Flameproof Fedora", "For the comments. It's rated up to three hundred replies.", "won"],
 	["petder", "His Own Small Hat", "He sent it from Florida. He's doing well. He's very GOLDEN.", "won"],
+	["stargazer", "The Astronomer", "It's got the whole sky on. Dale's near the back.", "won"],
 	["nightcap", "The Nightcap", "It's for sleeping in. I've gone to the STORE in it.", "won"],
 	["boater", "The Campaign Boater", "Two hundred and six people voted for what's under this.", "won"],
 	["raccoonhat", "The Don's Spare", "It's tiny. It's on an elastic. It's the greatest honor of my life.", "trade"],
@@ -276,8 +278,8 @@ static func icon(m: Mini, at: Vector2, id: String) -> void:
 
 # ================================================================ his pockets
 class Pockets extends Mini:
-	## Four pages: what the story gave him, what he's found, every hat, and himself.
-	const PAGES := ["POCKETS", "FOUND THINGS", "HATS", "HIMSELF"]
+	## Five pages: what the story gave him, what he's found, every hat, his medals, and himself.
+	const PAGES := ["POCKETS", "FOUND THINGS", "HATS", "MEDALS", "HIMSELF"]
 	var page := 0
 	var at_ := 0
 	var top := 0
@@ -291,6 +293,8 @@ class Pockets extends Mini:
 		if page == 0:
 			return G.items
 		if page == 3:
+			return Medals.LIST.keys()
+		if page == 4:
 			return Traits.SKILLS.map(func(q: Array) -> String: return q[0]) + G.traits + (["dreams"] if Dreams.dreamed() > 0 else [])
 		if page == 1:
 			return Loot.FINDS.keys().filter(func(k: String) -> bool: return int(G.finds.get(k, 0)) > 0)
@@ -301,13 +305,13 @@ class Pockets extends Mini:
 			return
 		var n := maxi(1, list().size())
 		if e.is_action_pressed("g_next") or e.is_action_pressed("g_prev"):
-			turn(posmod(page + (1 if e.is_action_pressed("g_next") else -1), 4))
+			turn(posmod(page + (1 if e.is_action_pressed("g_next") else -1), 5))
 		elif e.is_action_pressed("g_right"): at_ = (at_ + 1) % n
 		elif e.is_action_pressed("g_left"): at_ = (at_ + n - 1) % n
 		elif e.is_action_pressed("g_down"): at_ = mini(at_ + 4, n - 1)
 		elif e.is_action_pressed("g_up"): at_ = maxi(at_ - 4, 0)
 		elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
-			for k in 4:
+			for k in 5:
 				if tab(k).has_point(e.position): turn(k)
 			for i in 16:
 				if spot(i).has_point(e.position) and i + top * 4 < list().size():
@@ -336,6 +340,9 @@ class Pockets extends Mini:
 			return
 		var id: String = l[at_]
 		if page == 3:
+			said = "I pinned it on myself. There was a CEREMONY." if G.looked.has("medal_" + id) else "I've already picked the ribbon."
+			return
+		if page == 4:
 			if G.traits.is_empty():
 				filling = true
 				await Game.me._form()
@@ -362,7 +369,7 @@ class Pockets extends Mini:
 			Sound.play("bonk", -10.0)
 
 	func tab(k: int) -> Rect2:
-		return Rect2(area.position + Vector2(20 + k * 137, 56), Vector2(132, 32))
+		return Rect2(area.position + Vector2(20 + k * 110, 56), Vector2(106, 32))
 
 	func spot(i: int) -> Rect2:
 		return Rect2(area.position + Vector2(28 + (i % 4) * 128, 98 + (i / 4) * 98), Vector2(120, 92))
@@ -382,10 +389,10 @@ class Pockets extends Mini:
 
 	func _draw() -> void:
 		var l := list()
-		frame("HIS COAT", {0: "[%s] and [%s]: turn the page. %s: close", 1: "[%s] and [%s]: turn the page. %s: close. %s: eat it", 2: "[%s] and [%s]: turn the page. %s: close. %s: put it on", 3: "[%s] and [%s]: turn the page. %s: close. %s: fill in the form" if G.traits.is_empty() else "[%s] and [%s]: turn the page. %s: close"}[page] % ([Controls.key("prev"), Controls.key("next"), Controls.key("back")] + ([Controls.key("use")] if page > 0 and (page < 3 or G.traits.is_empty()) else [])))
-		for k in 4:
+		frame("HIS COAT", {0: "[%s] and [%s]: turn the page. %s: close", 1: "[%s] and [%s]: turn the page. %s: close. %s: eat it", 2: "[%s] and [%s]: turn the page. %s: close. %s: put it on", 3: "[%s] and [%s]: turn the page. %s: close", 4: "[%s] and [%s]: turn the page. %s: close. %s: fill in the form" if G.traits.is_empty() else "[%s] and [%s]: turn the page. %s: close"}[page] % ([Controls.key("prev"), Controls.key("next"), Controls.key("back")] + ([Controls.key("use")] if page in [1, 2] or (page == 4 and G.traits.is_empty()) else [])))
+		for k in 5:
 			draw_rect(tab(k), Color("24352d") if k == page else Color("1b1e20"))
-			middle(tab(k).get_center() + Vector2(0, 7), PAGES[k], 19, UI.GREEN if k == page else UI.DIM, Kit.bold)
+			middle(tab(k).get_center() + Vector2(0, 7), PAGES[k], 17, UI.GREEN if k == page else UI.DIM, Kit.bold)
 		if l.is_empty():
 			middle(area.position + Vector2(280, 280), "Lint. High quality lint." if page == 0 else "Nothing yet. Try other people's drawers.", 22, UI.DIM)
 		for i in 16:
@@ -396,10 +403,14 @@ class Pockets extends Mini:
 			if j >= l.size():
 				continue
 			var id: String = l[j]
-			if page == 3 and id == "dreams":
+			if page == 3:
+				var has := G.looked.has("medal_" + id)
+				Medals.icon(self, r.position + Vector2(60, 34), 0.8, id, has)
+				label(r, Medals.LIST[id][0] if has else "?", UI.TEXT if has else UI.DIM, 82.0)
+			elif page == 4 and id == "dreams":
 				label(r, "%d of %d" % [Dreams.dreamed(), Dreams.LIST.size()], Color("c0a8ff"), 28.0)
 				label(r, "DREAMS", UI.TEXT, 60.0)
-			elif page == 3:
+			elif page == 4:
 				var sk := j < Traits.SKILLS.size()
 				label(r, Traits.SKILLS[j][1] if sk else Traits.find(id)[1], UI.TEXT if sk else (UI.GREEN if int(Traits.find(id)[2]) > 0 else UI.AMBER), 46.0 if sk else 60.0)
 				for p in Traits.TOP if sk else 0:
@@ -419,9 +430,10 @@ class Pockets extends Mini:
 		if at_ < l.size():
 			var it: Array
 			var id: String = l[at_]
-			if page == 3 and id == "dreams": it = ["Dream journal", "\n".join(Dreams.LIST.filter(func(d: Dictionary) -> bool: return G.looked.has("dream_" + d.id)).map(func(d: Dictionary) -> String: return d.title.replace("The One ", "... ")))]
-			elif page == 3 and at_ < Traits.SKILLS.size(): it = ["%s: %d" % [Traits.SKILLS[at_][1], Traits.level(id)], Traits.SKILLS[at_][2]]
-			elif page == 3: it = [Traits.find(id)[1], Traits.find(id)[3] + "\n\n" + Traits.find(id)[4]]
+			if page == 3: it = [Medals.LIST[id][0], Medals.LIST[id][1]] if G.looked.has("medal_" + id) else ["Not yet", Medals.LIST[id][2]]
+			elif page == 4 and id == "dreams": it = ["Dream journal", "\n".join(Dreams.LIST.filter(func(d: Dictionary) -> bool: return G.looked.has("dream_" + d.id)).map(func(d: Dictionary) -> String: return d.title.replace("The One ", "... ")))]
+			elif page == 4 and at_ < Traits.SKILLS.size(): it = ["%s: %d" % [Traits.SKILLS[at_][1], Traits.level(id)], Traits.SKILLS[at_][2]]
+			elif page == 4: it = [Traits.find(id)[1], Traits.find(id)[3] + "\n\n" + Traits.find(id)[4]]
 			elif page == 0: it = G.ITEMS.get(id, ["?", ""])
 			elif page == 1: it = Loot.FINDS[id]
 			elif id in G.owned: it = [name_of(id), words_of(id)]
@@ -429,8 +441,8 @@ class Pockets extends Mini:
 			draw_multiline_string(Kit.bold, x, it[0], HORIZONTAL_ALIGNMENT_LEFT, 296, 26, 2, UI.AMBER)
 			draw_multiline_string(Kit.ui, x + Vector2(0, 66), it[1], HORIZONTAL_ALIGNMENT_LEFT, 296, 22, 8, UI.TEXT)
 		if said != "":
-			draw_multiline_string(Kit.ui, area.position + Vector2(562, 312), said, HORIZONTAL_ALIGNMENT_LEFT, 296, 21, 2, UI.GREEN)
-		for q: Array in [[396, "Hats: %d of %d" % [Loot.hats_found(), Loot.HATS.size()]], [420, "Kinds of thing found: %d of %d" % [G.finds.size(), Loot.FINDS.size()]], [444, "Cases closed: %d of %d" % [Cases.closed(), Cases.LIST.size()]], [372, "Unexplained: %d of %d" % [Life.odd_count(), Life.ODD.size()]], [468, "Oddities photographed: %d of %d" % [G.photos.size(), Story.ODDITIES.size()]]]:
+			draw_multiline_string(Kit.ui, area.position + Vector2(562, 296), said, HORIZONTAL_ALIGNMENT_LEFT, 296, 21, 2, UI.GREEN)
+		for q: Array in [[348, "Medals: %d of %d" % [Medals.won(), Medals.LIST.size()]], [396, "Hats: %d of %d" % [Loot.hats_found(), Loot.HATS.size()]], [420, "Kinds of thing found: %d of %d" % [G.finds.size(), Loot.FINDS.size()]], [444, "Cases closed: %d of %d" % [Cases.closed(), Cases.LIST.size()]], [372, "Unexplained: %d of %d" % [Life.odd_count(), Life.ODD.size()]], [468, "Oddities photographed: %d of %d" % [G.photos.size(), Story.ODDITIES.size()]]]:
 			text(area.position + Vector2(562, q[0]), q[1], 20, UI.DIM)
 
 	func name_of(id: String) -> String:
