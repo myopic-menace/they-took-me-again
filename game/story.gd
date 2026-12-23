@@ -39,6 +39,7 @@ func _init() -> void:
 # ================================================================ the machinery
 
 func start() -> void:
+	Dreams.on = ""
 	for i in steps.size():
 		if steps[i].id == G.step_id:
 			G.step = i
@@ -89,7 +90,7 @@ func _enter(fresh := false) -> void:
 		now = now.duplicate()
 		for k: String in ["title", "spot", "run", "hour"]:
 			now.erase(k)
-		now.place = G.place if fresh and G.place != "" else "basement"
+		now.place = G.place if fresh and G.place not in ["", "dream"] else "basement"
 		if G.hero != "Norb": # back from being somebody else
 			now.spot = "room" if now.place == "basement" else "kitchen"
 		elif not fresh and g.place and g.place.key != now.place: # back from the mayor's office
@@ -138,7 +139,7 @@ func _enter(fresh := false) -> void:
 
 
 func _door_of(p: String) -> String:
-	return {"basement": "room", "pudding": "hall", "farm": "arrive", "ship": "corridor", "home": "arrive", "zib": "stairs", "audit": "door", "moon": "parking", "mall": "bus", "hill": "bus", "east": "bus", "lanes89": "door", "bunker": "landing", "con": "door", "lake": "bus", "under": "ladder", "fair": "bus", "office": "door"}[p]
+	return {"basement": "room", "pudding": "hall", "farm": "arrive", "ship": "corridor", "home": "arrive", "zib": "stairs", "audit": "door", "moon": "parking", "mall": "bus", "hill": "bus", "east": "bus", "lanes89": "door", "dream": "agree", "bunker": "landing", "con": "door", "lake": "bus", "under": "ladder", "fair": "bus", "office": "door"}[p]
 
 
 func done(flag: String) -> void:
@@ -171,6 +172,9 @@ func _next() -> void:
 
 
 func use(id: String) -> void:
+	if Dreams.on != "":
+		await Dreams.use(self, id)
+		return
 	var on: Dictionary = now.get("on", {})
 	var c := case_at(id)
 	# somebody the story has words for, but the case he is following needs more
@@ -307,7 +311,8 @@ func use(id: String) -> void:
 		"duck":
 			Sound.play("squeak")
 			look(id)
-		"mirror", "gamechair", "bed":
+		"bed": await Dreams.bed(self)
+		"mirror", "gamechair":
 			G.nerve = minf(1.0, G.nerve + 0.4)
 			look(id)
 		"mailbox": g.bark("Bills, coupons, and a flyer for a gym. Somebody knows where I live.")
@@ -659,6 +664,8 @@ func _new_hat(k: String) -> void:
 
 
 func usable(id: String) -> bool:
+	if Dreams.on != "":
+		return id == Dreams.at() or g.place.things[id].look != ""
 	if now.get("on", {}).has(id) or case_at(id) != "":
 		return true
 	if id.begins_with("@"):
@@ -676,6 +683,8 @@ func wants(id: String) -> bool:
 
 
 func verb(id: String) -> String:
+	if Dreams.on != "" and not id.begins_with("@"):
+		return "Look at: " + g.place.things[id].name
 	var v: Dictionary = now.get("verbs", {})
 	if v.has(id):
 		return v[id]
@@ -692,6 +701,7 @@ func verb(id: String) -> String:
 		"radio": return "Tune the radio" if OnAir.next("basement").is_empty() else "Go on the air"
 		"hatch": return "Go down the hatch" if G.did("case_knock") or int(G.cases.get("knock", 0)) > 0 else "Hatch"
 		"underup": return "Climb up to the basement"
+		"bed": return "Go to bed"
 		"redphone": return "The Tip Line" if Tips.on() or not Tips.ready() else "Answer the Tip Line"
 		"campfire": return "Toast a marshmallow"
 		"wpudmic": return "Look at the microphone" if OnAir.next("hill").is_empty() else "Go on the air. For real."
@@ -714,6 +724,8 @@ func verb(id: String) -> String:
 
 ## The thing or spot in this place that the goal leads to next, or nothing.
 func goal_id() -> String:
+	if Dreams.on != "":
+		return Dreams.at()
 	var a: Variant = now.get("at", "")
 	if a is Callable:
 		a = a.call()
@@ -753,7 +765,7 @@ func _way(p: String, a: String) -> String:
 
 ## Where the case he is following leads next.
 func case_id() -> String:
-	var n := Cases.next(G.follow) if G.follow != "" and cases_open() else {}
+	var n := Cases.next(G.follow) if G.follow != "" and cases_open() and Dreams.on == "" else {}
 	return _way(n.get("place", "pudding"), n.at) if not n.is_empty() else ""
 
 
@@ -919,7 +931,9 @@ func people(p: String) -> void:
 		"zib":
 			if at_least("meet_zib") and G.hero == "Norb":
 				pl.person("Zib", 6.2, 4.0, 40)
-	if now.has("cast"):
+	if p == "dream":
+		Dreams.people(pl)
+	elif now.has("cast"):
 		now.cast.call()
 	var pl_doors := {"wait_door": "waiting_done", "exam_door": "", "cow_door": "", "records_door": "", "bridge_door": ""}
 	if p == "pudding" and at_least("lane13"):

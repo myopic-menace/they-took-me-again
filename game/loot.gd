@@ -120,6 +120,7 @@ const HATS := [
 	["flossfedora", "The Candy Floss Fedora", "It's pink. It's sticky. I've got a wasp, and I've got STYLE.", "fair:"],
 	["operator", "The Operator", "It's got a headset. For taking calls. And for looking like I've got SOMEBODY to call.", "won"],
 	["partyfedora", "The Fifth Birthday Fedora", "It's pointy. It's got a pompom. I'm thirty four, and I've EARNED this.", "won"],
+	["nightcap", "The Nightcap", "It's for sleeping in. I've gone to the STORE in it.", "won"],
 	["boater", "The Campaign Boater", "Two hundred and six people voted for what's under this.", "won"],
 	["raccoonhat", "The Don's Spare", "It's tiny. It's on an elastic. It's the greatest honor of my life.", "trade"],
 ]
@@ -284,7 +285,7 @@ class Pockets extends Mini:
 		if page == 0:
 			return G.items
 		if page == 3:
-			return Traits.SKILLS.map(func(q: Array) -> String: return q[0]) + G.traits
+			return Traits.SKILLS.map(func(q: Array) -> String: return q[0]) + G.traits + (["dreams"] if Dreams.dreamed() > 0 else [])
 		if page == 1:
 			return Loot.FINDS.keys().filter(func(k: String) -> bool: return int(G.finds.get(k, 0)) > 0)
 		return Chores.REWARDS.filter(func(r: Array) -> bool: return r[4] == "hat" and r[0] in G.owned).map(func(r: Array) -> String: return r[0]) + Loot.HATS.map(func(h: Array) -> String: return h[0])
@@ -389,7 +390,10 @@ class Pockets extends Mini:
 			if j >= l.size():
 				continue
 			var id: String = l[j]
-			if page == 3:
+			if page == 3 and id == "dreams":
+				label(r, "%d of %d" % [Dreams.dreamed(), Dreams.LIST.size()], Color("c0a8ff"), 28.0)
+				label(r, "DREAMS", UI.TEXT, 60.0)
+			elif page == 3:
 				var sk := j < Traits.SKILLS.size()
 				label(r, Traits.SKILLS[j][1] if sk else Traits.find(id)[1], UI.TEXT if sk else (UI.GREEN if int(Traits.find(id)[2]) > 0 else UI.AMBER), 46.0 if sk else 60.0)
 				for p in Traits.TOP if sk else 0:
@@ -409,14 +413,15 @@ class Pockets extends Mini:
 		if at_ < l.size():
 			var it: Array
 			var id: String = l[at_]
-			if page == 3 and at_ < Traits.SKILLS.size(): it = ["%s: %d" % [Traits.SKILLS[at_][1], Traits.level(id)], Traits.SKILLS[at_][2]]
+			if page == 3 and id == "dreams": it = ["Dream journal", "\n".join(Dreams.LIST.filter(func(d: Dictionary) -> bool: return G.looked.has("dream_" + d.id)).map(func(d: Dictionary) -> String: return d.title.replace("The One ", "... ")))]
+			elif page == 3 and at_ < Traits.SKILLS.size(): it = ["%s: %d" % [Traits.SKILLS[at_][1], Traits.level(id)], Traits.SKILLS[at_][2]]
 			elif page == 3: it = [Traits.find(id)[1], Traits.find(id)[3] + "\n\n" + Traits.find(id)[4]]
 			elif page == 0: it = G.ITEMS.get(id, ["?", ""])
 			elif page == 1: it = Loot.FINDS[id]
 			elif id in G.owned: it = [name_of(id), words_of(id)]
 			else: it = ["A hat I haven't got", "It's out there. " + hint(id)]
 			draw_multiline_string(Kit.bold, x, it[0], HORIZONTAL_ALIGNMENT_LEFT, 296, 26, 2, UI.AMBER)
-			draw_multiline_string(Kit.ui, x + Vector2(0, 66), it[1], HORIZONTAL_ALIGNMENT_LEFT, 296, 22, 7, UI.TEXT)
+			draw_multiline_string(Kit.ui, x + Vector2(0, 66), it[1], HORIZONTAL_ALIGNMENT_LEFT, 296, 22, 8, UI.TEXT)
 		if said != "":
 			draw_multiline_string(Kit.ui, area.position + Vector2(562, 312), said, HORIZONTAL_ALIGNMENT_LEFT, 296, 21, 2, UI.GREEN)
 		for q: Array in [[396, "Hats: %d of %d" % [Loot.hats_found(), Loot.HATS.size()]], [420, "Kinds of thing found: %d of %d" % [G.finds.size(), Loot.FINDS.size()]], [444, "Cases closed: %d of %d" % [Cases.closed(), Cases.LIST.size()]], [372, "Unexplained: %d of %d" % [Life.odd_count(), Life.ODD.size()]], [468, "Oddities photographed: %d of %d" % [G.photos.size(), Story.ODDITIES.size()]]]:

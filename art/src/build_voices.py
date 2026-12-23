@@ -144,6 +144,16 @@ CAST.update({
     'Ida, 1989': (CAST['Mrs. Hendershot'][0], 1.02, up(1.01)),
     'Walt, 1989': (CAST['Dad'][0], 1.0, up(1.02) + ',' + NOSE),
     'The Mattress Prince': ({'am_liam': 0.6, 'am_fenrir': 0.4}, 1.0, up(1.04))})
+CAST.update({
+    'The Tender King': ({'am_onyx': 0.6, 'am_santa': 0.4}, 0.84, up(0.84) + ',' + HALL),
+    'The Crumb': ({'am_puck': 0.6, 'af_sky': 0.4}, 1.02, up(1.4)),
+    'The First Gnome': ({'am_santa': 0.7, 'bm_george': 0.3}, 0.82, up(1.08)),
+    'The Judge': ({'bm_lewis': 0.5, 'bf_alice': 0.5}, 0.9, up(0.88) + ',' + HALL),
+    'My Pants': ({'am_michael': 0.5, 'am_fenrir': 0.5}, 0.96, HALL),
+    'My Chair': ({'am_adam': 0.6, 'am_onyx': 0.4}, 0.82, up(0.9)),
+    'First Guy': ({'am_liam': 0.6, 'am_puck': 0.4}, 1.14, up(1.06)),
+    'Source Guy': ({'am_eric': 0.7, 'am_echo': 0.3}, 1.0, up(1.02) + ',' + NOSE),
+    'The Lurker': ({'af_nicole': 0.6, 'af_river': 0.4}, 0.9, 'anull')})
 CAST['A human'] = CAST['Norb'][:2] + (CAST['Norb'][2] + ',' + SET,)
 CAST['Everybody'] = ({'af_bella': 0.4, 'am_michael': 0.3, 'bf_emma': 0.3}, 1.05, 'chorus=0.6:0.8:45|60|75:0.8|0.7|0.6:0.4|0.5|0.3:2|2.6|3.1,' + HALL)
 CAST['Mom, bowling'] = CAST['Mom']
@@ -217,6 +227,14 @@ def lines():
     for k in ('HELLOS', 'DONE'):
         for s in re.findall(STR, re.search('const ' + k + r' := \[(.*)\]', tips).group(1)):
             add('Norb', s)
+    dreams = read('dreams.gd')
+    for row in dreams[:dreams.index('const FOLK')].split('\n'):
+        for who, l in re.findall(r'\[' + STR + ', ' + STR + r'\]', row) + re.findall(r'\[' + STR[:0] + r'"(?:[^"\\]|\\.)*", ' + STR + ', ' + STR + r'\]', row):
+            add(who, l)
+        for l in re.findall(r'"wake": ' + STR, row):
+            add('Norb', l)
+    for l in re.findall(r'bark\(' + STR, dreams) + re.findall(STR, re.search(r'else \[(.*?)\]\.pick', dreams).group(1)):
+        add('Norb', l)
     traits = read('traits.gd')
     for row in traits[traits.index('const SKILLS'):traits.index('const TOP')].split('\n'):
         for l in re.findall(STR, row)[3:]:
@@ -278,7 +296,7 @@ def lines():
     for s in re.findall(STR, chores[chores.index('static func furnish'):chores.index('G.owned and not')]):
         if ' ' in s and s[-1:] in '.!?':
             add('Norb', s)
-    places = read('places.gd') + '\n' + read('places2.gd') + '\n' + read('places3.gd') + '\n' + read('places4.gd') + '\n' + read('places5.gd') + '\n' + read('places6.gd') + '\n' + read('places7.gd') + '\n' + read('places8.gd')
+    places = read('places.gd') + '\n' + read('places2.gd') + '\n' + read('places3.gd') + '\n' + read('places4.gd') + '\n' + read('places5.gd') + '\n' + read('places6.gd') + '\n' + read('places7.gd') + '\n' + read('places8.gd') + '\n' + read('places9.gd') + '\n' + read('places10.gd')
     for s in re.findall(r'\bu\([^,]+, ' + STR + ', ' + STR, places):
         add('Norb', s[1])
     for s in re.findall(r'"lock": ' + STR, places):

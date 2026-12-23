@@ -90,5 +90,4 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 			for x: float in [-0.12, 0.12]: m.at(v(x, 0.95, 0.09), v(90, 0, 0)).cyl(v(0, 0, 0), 0.08, 0.08, 0.02, STEEL).at()
 			m.bar(v(0.15, 1.05, 0), v(0.35, 1.5, 0), 0.01, STEEL)
 		_:
-			push_error("no such prop: " + kind)
-			m.box(v(0, 0.5, 0), v(1, 1, 1), Color.MAGENTA)
+			Props13.build(kind, m, o)

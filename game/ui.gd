@@ -12,7 +12,9 @@ const TEXT := Color("e4e0d2")
 const DIM := Color("9a978c")
 const GREEN := Color("8affc8")
 const AMBER := Color("ffc864")
-const NAMES := {"Mom": "ff9ab8", "Mom, bowling": "ff9ab8", "Barb": "ff9ab8", "Little Norb": "8affc8", "Little Zib": "8ad8e8", "Dale, 1989": "e8c878", "Norb": "8affc8", "Sheriff Buckley": "e8c878", "Zib": "8ad8e8", "Blad": "ffb060", "Professor Gloob": "c8d0ff", "A human": "8affc8", "Glorna": "ffb0d0", "Plorb": "c8a8ff", "The Auditor": "ff8a7a", "Regular Steve": "d8c08a", "Cow 47": "e8e4d8", "Guard": "a0e0a8"}
+## People who are things: [the prop, how high its face is, how much of it to show]
+const FACES := {"The Tender King": ["tenderking", 2.6, 2.3], "The Crumb": ["crumb", 0.5, 1.2], "The First Gnome": ["biggnome", 1.25, 1.5], "The Judge": ["hatjudge", 2.45, 2.8], "My Pants": ["pantspodium", 1.9, 1.5], "My Chair": ["gamechair", 0.9, 1.4]}
+const NAMES := {"The Tender King": "ffc060", "The Judge": "ff9a8a", "The First Gnome": "ff9a7a", "Mom": "ff9ab8", "Mom, bowling": "ff9ab8", "Barb": "ff9ab8", "Little Norb": "8affc8", "Little Zib": "8ad8e8", "Dale, 1989": "e8c878", "Norb": "8affc8", "Sheriff Buckley": "e8c878", "Zib": "8ad8e8", "Blad": "ffb060", "Professor Gloob": "c8d0ff", "A human": "8affc8", "Glorna": "ffb0d0", "Plorb": "c8a8ff", "The Auditor": "ff8a7a", "Regular Steve": "d8c08a", "Cow 47": "e8e4d8", "Guard": "a0e0a8"}
 
 var talk: PanelContainer
 var talk_name: Label
@@ -265,7 +267,12 @@ func _set_face(who: String) -> void:
 	_face_person = null
 	var cam: Camera3D = _face_view.get_node("Cam")
 	var up := _face_root.position
-	if who in ["Cow 47", "Cow 46"]:
+	if FACES.has(who):
+		var f: Array = FACES[who]
+		_face_root.add_child(Kit.prop(f[0], {}))
+		cam.size = f[2]
+		cam.look_at_from_position(up + Vector3(0.9, f[1] + 0.2, 4.5), up + Vector3(0, f[1], 0))
+	elif who in ["Cow 47", "Cow 46"]:
 		var n := Kit.prop("cow", {})
 		_face_root.add_child(n)
 		cam.size = 1.1

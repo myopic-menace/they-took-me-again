@@ -30,6 +30,7 @@ static func make(which: String) -> Place:
 		"fair": Places8.fair(p)
 		"office": Places8.office(p)
 		"lanes89": Places9.lanes(p)
+		"dream": Places10.dream(p)
 	p.finish()
 	return p
 
