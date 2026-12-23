@@ -2,8 +2,8 @@ class_name Game
 extends Control
 ## Runs the game: moves Norb, finds what he can use, keeps the guards honest, and gives the story its verbs.
 
-const VERSION := "0.25.0"
-const ZOOM := {"quest": 13.0, "airport": 13.0, "sim": 12.5, "noir": 10.5, "lint": 12.0, "plant": 12.5, "basement": 10.0, "noelbase": 10.0, "pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "fair": 14.0, "lanes89": 13.0, "dream": 11.5, "school": 12.5, "noel": 12.5, "noelroof": 13.0, "under": 12.0, "ship": 12.0, "audit": 14.0}
+const VERSION := "0.26.0"
+const ZOOM := {"museum": 12.5, "quest": 13.0, "airport": 13.0, "sim": 12.5, "noir": 10.5, "lint": 12.0, "plant": 12.5, "basement": 10.0, "noelbase": 10.0, "pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "fair": 14.0, "lanes89": 13.0, "dream": 11.5, "school": 12.5, "noel": 12.5, "noelroof": 13.0, "under": 12.0, "ship": 12.0, "audit": 14.0}
 static var me: Game
 
 var stage: Stage
@@ -51,6 +51,8 @@ static func norb_look() -> Dictionary:
 	if l.hat == "fedora" and G.looks.get("pick", "") != "":
 		l.hat = G.looks.pick
 	if G.flags.has("lt_bald"): l.hat = ""
+	if G.place == "museum": # so nobody sees him
+		l.merge({"top": "1a1a20", "coat": "16161c", "legs": "1a1a20", "shorts": false, "print": "1a1a20"}, true)
 	if Dreams.on != "": # as he went to bed
 		l.hat = "nightcap"
 		l.top = "5a78b0"

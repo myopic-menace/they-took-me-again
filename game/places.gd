@@ -38,6 +38,7 @@ static func make(which: String) -> Place:
 		"sim": Places15.sim(p)
 		"airport": Places16.airport(p)
 		"quest": Places17.quest(p)
+		"museum": Places18.museum(p)
 		"noel": Places11.town(p)
 		"noelbase": Places11.base(p)
 		"noelroof": Places11.roof(p)
