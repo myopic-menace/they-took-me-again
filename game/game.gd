@@ -362,6 +362,7 @@ func go(which: String, spot: Variant, turn := 45.0, quick := false) -> void:
 	torch.position = Vector3(0.2, 1.1, 0.3)
 	torch.rotation_degrees = Vector3(-14, 180, 0)
 	G.place = which
+	G.flags["been_" + which] = true
 	place._mark_paths()
 	story.people(which)
 	place._mark_paths()
@@ -517,7 +518,8 @@ func _map() -> void:
 	if not m.off or not can_hurry(): return
 	var to := story.goal_id()
 	var other := story.case_id()
-	if other != "" and other != to and story.target(other) != null:
+	var trip := story.case_trip()
+	if other != "" and (other != to or not trip.is_empty()) and story.target(other) != null:
 		if story.target(to) == null: to = other
 		else:
 			lock()
@@ -526,8 +528,11 @@ func _map() -> void:
 			hush()
 			loose()
 			if i == 2: return
+			if i == 0: trip = []
 			if i == 1: to = other
-	await hurry(to)
+	else: trip = []
+	if trip.is_empty(): await hurry(to)
+	else: await far(trip[0], trip[1])
 
 
 ## Straight there, without the walk.
@@ -548,6 +553,22 @@ func hurry(to: String) -> void:
 	loose()
 	_hurried += 1
 	if _hurried % 4 == 1: bark(["I took a shortcut. Through SEVERAL yards.", "I don't remember walking here. That's how they GET you.", "Four minutes. A personal best. Nobody SAW.", "I ran. Don't tell Mother. She'll want me to do it AGAIN."].pick_random())
+
+
+## Out of the door, onto the bus, and right up to what the case wants. Only to places he's been.
+func far(p: String, to: String) -> void:
+	lock()
+	Sound.play("whoosh")
+	await go(p, story._door_of(p))
+	if place.things.has(to):
+		var way := place.path(norb.position, place.things[to].at)
+		if way.size() >= 12:
+			norb.position = way[way.size() - 4]
+			norb.turn(atan2(way[-1].x - norb.position.x, way[-1].z - norb.position.z), true)
+			place.enter(norb.position)
+			stage.focus = norb.position + Vector3(0, 0.8, 0)
+	ui.fade(0.0, 0.35)
+	loose()
 
 
 func bark(text: String, who: Node3D = null) -> void:
@@ -964,7 +985,7 @@ func _process(dt: float) -> void:
 	ui.target = m
 	var c := story.case_id()
 	ui.target_case = story.target(c) if c != "" and c != story.goal_id() else null
-	ui.case_line(Cases.find(G.follow).get("title", "Who Runs Pudding Falls?") + ("   " + Cases.tally(G.follow) if Cases.clues(G.follow).y > 0 else "") if story.case_id() != "" else "", Cases.next(G.follow).get("hint", ""))
+	ui.case_line(Cases.find(G.follow).get("title", "Who Runs Pudding Falls?") + ("   " + Cases.tally(G.follow) if Cases.clues(G.follow).y > 0 else "") if story.case_id() != "" or (story.cases_open() and story.case_wait(G.follow) != "") else "", story.case_hint(G.follow))
 	var hh := int(hour) % 24
 	ui.clock.text = "%d:%02d %s" % [(hh + 11) % 12 + 1, int(fmod(hour, 1.0) * 60), "AM" if hh < 12 else "PM"] if place.sky and place.key not in ["home", "hill", "lake", "fair"] or place.key == "basement" else {"home": "HALF PAST GOO", "moon": "STILL THURSDAY", "mall": "ALWAYS NOON", "hill": "LATE", "lake": "BUG O'CLOCK", "fair": "TENDER O'CLOCK", "office": "OFFICE HOURS", "plant": "TOUR TIME", "airport": "NOW BOARDING", "sim": "12:00 12:00", "noir": "8:14, STILL", "lint": "LAUNDRY DAY", "dream": "ZZZ O'CLOCK", "school": "PAST THE BELL", "under": "3:33 AM", "zib": "HALF PAST GOO", "con": "HUMAN O'CLOCK"}.get(place.key, "??:??")
 	if busy == 0 and ui.over.get_child_count() == 0:

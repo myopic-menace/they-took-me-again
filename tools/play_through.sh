@@ -17,7 +17,7 @@ part third --from=card --until=arrive & pids+=($!)
 part fourth --from=arrive --until=alarm & pids+=($!)
 part fifth --from=alarm & pids+=($!)
 part cases --from=bill --until=tail --cases & pids+=($!)
-for q in 1 2 3 4; do part ending$q --from=after --cases --half=$q & pids+=($!); done
+for q in 1 2 3 4; do part ending$q --from=after --cases --half=$q $([ $q = 4 ] && echo --hurry) & pids+=($!); done
 part air --from=after --air & pids+=($!)
 part life --from=after --life & pids+=($!)
 part tips --from=after --tips & pids+=($!)
@@ -27,5 +27,8 @@ part claus --claus & pids+=($!)
 part dreams --from=after --dreams & pids+=($!)
 part drawers --from=after --loot & pids+=($!)
 bad=0
+for p in "${pids[@]}"; do wait "$p" || bad=1; done
+pids=() # and every case, from every point in the story it could be opened at
+for q in 1 2 3 4; do part sweep$q --sweep=$q/4 & pids+=($!); done
 for p in "${pids[@]}"; do wait "$p" || bad=1; done
 exit $bad

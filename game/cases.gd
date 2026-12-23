@@ -846,6 +846,13 @@ static func closed() -> int:
 	return n
 
 
+## The next one he's already started, for when he finishes with another.
+static func unfinished() -> String:
+	for c: Dictionary in LIST:
+		if int(G.cases.get(c.id, 0)) > 0: return c.id
+	return ""
+
+
 ## The first step of the mission a case turns into, for the ones that can be played over.
 static func mission(id: String) -> String:
 	for s: Dictionary in find(id).get("stops", []):
@@ -1014,7 +1021,7 @@ class Files extends Mini:
 					sheet.draw_circle(Vector2(418 - (got.y - 1 - i) * 24, y + 13), 8, red if i < got.x else Color(red, 0.2))
 				y = _para(y, Kit.bold, Cases.tally(id).to_upper() + (": TIME TO NAME NAMES" if got.x == got.y else ""), 19, red) + 10
 			y = _para(y, Kit.bold, "NEXT", 19, Color("3a6a3a"))
-			y = _para(y, Kit.hand, n.hint, 22, ink) + 6
+			y = _para(y, Kit.hand, Game.me.story.case_hint(id), 22, ink) + 6
 		tall = y + scroll
 
 	func _para(y: float, f: Font, s: String, px: int, c: Color) -> float:
