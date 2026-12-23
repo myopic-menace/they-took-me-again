@@ -16,6 +16,7 @@ var places := {}
 var busy := 0 # above nothing while a scene plays
 var playing := false
 var hold := false # something is watching: the robot should stand still
+var game_on: Mini # the small game he's playing, if there is one
 var near := "" # the thing in reach
 var route := PackedVector3Array()
 var route_use := ""
@@ -285,6 +286,11 @@ func pause() -> void:
 		Sound.hold(false)
 		_shut()
 	var rows: Array = [["Back to it", back], ["Settings", func() -> void: settings()]]
+	if game_on and not game_on.ended and not is_page(game_on):
+		var m_ := game_on
+		rows.insert(1, ["Skip this bit", func() -> void:
+			m_.robot = true # it knows how to finish by itself
+			back.call()])
 	if not midway: rows.append(["Title screen", func() -> void: G.save(); Sound.hold(false); _shut(); title()])
 	rows.append(["Quit", func() -> void:
 		if not midway: G.save()
@@ -292,6 +298,11 @@ func pause() -> void:
 	var m := Mini.Menu.new({"head": "TAKING A BREATHER", "sub": "The game saves by itself." if not midway else "He'll hold that thought. If you quit, it picks up from just before this.", "back": back, "rows": rows})
 	m.process_mode = Node.PROCESS_MODE_ALWAYS
 	ui.over.add_child(m)
+
+
+## Something to read or look through, rather than something to win.
+static func is_page(m: Mini) -> bool:
+	return m is Cases.Files or m is Chores.Page or m is Atlas or m is Loot.Rummage or m is Loot.Pockets or m is Traits.Form or m is Mini.Board or m is Mini.Computer or m is NightSky or m is OnAir.Dial
 
 
 func settings() -> void:
@@ -463,6 +474,7 @@ func hush() -> void:
 
 func play(m: Mini) -> float:
 	lock()
+	game_on = m
 	ui.hush()
 	m.robot = robot
 	ui.over.add_child(m)
@@ -472,6 +484,7 @@ func play(m: Mini) -> float:
 		await _robot.seen("play")
 		m.robot = true
 	var s: float = await m.over
+	game_on = null
 	m.queue_free()
 	Sound.static_noise(0.0)
 	loose()

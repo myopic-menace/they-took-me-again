@@ -62,6 +62,8 @@ func _ready() -> void:
 			cases = true
 		if a.begins_with("--sweep"): # every stop of every case, from every step of the story. --sweep=2/4 does a quarter of it
 			_sweep.call_deferred(a.get_slice("=", 1) if "=" in a else "1/1")
+		if a == "--fumble": # every small game in a case, played badly
+			_fumble.call_deferred()
 		if a == "--party": # straight to the last case
 			cases = true
 			party = true
@@ -182,6 +184,50 @@ func _sweep(share: String) -> void:
 	print("%d stops tried" % tried)
 	if not bad.is_empty():
 		fail("%d things wrong" % bad.size())
+		return
+	print("ROBOT DONE")
+	Game.leave()
+
+
+## Somebody who presses everything, and understands nothing. He mustn't get stuck in a case.
+func _fumble() -> void:
+	set_process(false)
+	while g.busy > 0 or g.norb == null or g.story._busy_enter: await get_tree().process_frame
+	var games := {}
+	for c: Dictionary in Cases.LIST + Chores.LIST:
+		for s: Dictionary in c.stops:
+			if s.has("mini"): games[s.mini] = s.mini
+			elif s.has("play"): games[s.play.title] = s.play
+	var bad := 0
+	var mean := ["g_use", "g_left", "g_right", "g_up", "g_down", "g_back"]
+	for k: String in games:
+		for way: String in ["mashing"]:
+			var m: Mini = Mini.Timing.new(games[k]) if games[k] is Dictionary else Chores.play(games[k])
+			g.lock()
+			g.ui.over.add_child(m)
+			var over := [false, 0.0]
+			m.over.connect(func(s: float) -> void: over[0] = true; over[1] = s)
+			var n := 0
+			seed(k.hash())
+			while not over[0] and n < 30 * 80:
+				if n == 30 * 60: m.robot = true # he gives up, and skips it from the pause page
+				if way == "mashing" and n % 5 == 0:
+					for a: String in mean:
+						var e := InputEventAction.new()
+						e.action = a
+						e.pressed = randf() < (0.35 if a != "g_back" else 0.0)
+						Input.parse_input_event(e)
+				await get_tree().process_frame
+				n += 1
+			print("%s %s: %s after %d s, %.2f" % [k, way, ("over" if n < 30 * 60 else "skipped") if over[0] else "STILL GOING", n / 30.0, over[1]])
+			if way == "mashing":
+				for a: String in mean: Input.action_release(a)
+				if not over[0]: bad += 1
+			m.queue_free()
+			g.loose()
+			await get_tree().process_frame
+	if bad > 0:
+		fail("%d small games never end" % bad)
 		return
 	print("ROBOT DONE")
 	Game.leave()
