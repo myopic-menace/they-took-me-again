@@ -1,0 +1,226 @@
+class_name Atlas
+extends Mini
+## The map he has drawn himself, on the back of a diner place mat. One page for where he is, and one for everywhere.
+
+## What he has written on it. [x, z, words]
+const NOTES := {
+	"pudding": [[14, 22.5, "HOME BASE"], [31, 23, "Mrs. H. (watching)"], [45, 26, "Steve (REGULAR??)"], [68, 23.5, "Library"], [82, 24, "Sheriff"], [96.5, 24, "Square"], [110, 24, "Circuit Barn"], [15, 51.5, "The Comet (MY BOOTH)"], [33, 51.5, "Gulp 'n' Go"], [71, 51.5, "Pudding Lanes"], [108, 49.5, "Bingo (SHUT. WHY.)"], [84, 41, "Maple Street"], [90, 69.5, "Gravy Boulevard"], [60, 74.5, "here be trees"]],
+	"farm": [[11, 4, "Barn"], [23, 5, "ROCKET?"], [47, 3, "THE CORN"], [43.5, 14, "\"sorry\""], [10, 37, "cows (normal)"], [25, 30.5, "cows (NOT normal)"], [60, 46, "to town"]],
+	"east": [[10, 15, "Mattress King"], [25, 15, "Mattress Queen"], [44, 11, "The Restless Inn"], [72, 11, "The Falls (all 4 feet)"], [16, 37, "Mini golf"], [46, 41, "Drive-in"], [76, 41, "The fork (WATCHING ME)"], [50, 32, "Route 9"]],
+	"mall": [[11, 3, "HATS"], [25, 7, "Circuit Hut"], [41, 3, "TENDERS. nuggets."], [60, 8, "Arcade"], [11, 32, "Santa??"], [41, 30, "Fountain"], [74, 12, "Photos"]],
+	"hill": [[39, 5, "WPUD"], [52, 8, "The mast"], [4, 13, "A guy"], [9, 26, "steamy car"], [30, 34, "bus"]],
+	"lake": [[26, 9, "LAKE. (monster)"], [30, 20, "Ranger"], [14, 31, "HATS IN WOODS"], [50, 24, "Camp Soggy Bottom"], [64, 37, "crumbs"], [36, 47, "bus"]],
+	"under": [[8, 2, "Mr. U."], [23, 2, "A LAWN??"], [39, 2, "the drain"], [54, 2, "Lost Property"], [30, 34, "TRAIN"], [26, 15, "Lower Maple Street"]],
+	"home": [[12, 14, "Museum of ME"], [30, 38, "Gift shop"], [38, 28, "Plaza"], [66, 6, "Glorna's"], [66, 28, "saucer"], [10, 46, "way home"]],
+	"moon": [[39, 9, "Shop"], [39, 27, "Pumps"], [62, 12, "SOCKS"], [45, 52, "a flag"], [75, 52, "Big switch"], [11, 6, "Parking"]],
+	"con": [[37, 5, "Stage"], [14, 3, "Lecture"], [8, 18, "Skin And Things"], [20, 34, "way out"]],
+	"basement": [[3, 1, "Rig"], [3, 10, "Bed"], [9, 3, "Up"], [12.5, 0.6, "Mom's side"]],
+}
+## Everywhere: [place, name, where on the page, how you get there]
+const WORLD := [
+	["basement", "My basement", Vector2(150, 330), "You're never far from it. In your heart."],
+	["under", "Under my basement", Vector2(150, 430), "Through the hatch, by Mom's laundry."],
+	["pudding", "Pudding Falls", Vector2(290, 250), "Up the stairs. Out the door. Sorry."],
+	["farm", "Tillery Farm", Vector2(130, 180), "The west end of Maple Street, on foot."],
+	["east", "Route 9", Vector2(470, 330), "The Number 9, from Gravy Boulevard."],
+	["mall", "Pudding Plaza", Vector2(620, 260), "The Number 9."],
+	["hill", "WPUD Hill", Vector2(470, 190), "The Number 9. It goes up."],
+	["lake", "Lake Disappointment", Vector2(720, 390), "The Number 9. All the way."],
+	["home", "Vleem", Vector2(730, 120), "Lane 13. Bring socks."],
+	["con", "Human-Con", Vector2(800, 200), "A tube, on Vleem."],
+	["moon", "The Moon", Vector2(560, 100), "Glorna's saucer, on Mild Street."],
+]
+var page := 0
+var at_ := 0
+var k := 6.0
+var mid := Vector2.ZERO
+var place: Place
+var sheet: Control # the paper, which cuts off whatever runs over its edge
+var look := Vector2.ZERO # how far he has dragged it
+
+
+func begin() -> void:
+	place = Game.me.place
+	sheet = Control.new()
+	sheet.clip_contents = true
+	sheet.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	sheet.draw.connect(_here)
+	add_child(sheet)
+	for i in WORLD.size():
+		if WORLD[i][0] == place.key: at_ = i
+
+
+func auto() -> void:
+	end()
+
+
+func _input(e: InputEvent) -> void:
+	if ended:
+		return
+	if e.is_action_pressed("g_next") or e.is_action_pressed("g_prev"):
+		page = 1 - page
+		Sound.play("tick")
+	elif page == 1 and (e.is_action_pressed("g_right") or e.is_action_pressed("g_down")): at_ = go(1)
+	elif page == 1 and (e.is_action_pressed("g_left") or e.is_action_pressed("g_up")): at_ = go(-1)
+	elif page == 1 and e is InputEventMouseMotion:
+		for i in WORLD.size():
+			if known(WORLD[i][0]) and e.position.distance_to(area.position + WORLD[i][2]) < 34: at_ = i
+	elif e.is_action_pressed("g_back") or e.is_action_pressed("g_map") or e.is_action_pressed("g_use"):
+		end()
+	else:
+		return
+	get_viewport().set_input_as_handled()
+
+
+func step(dt: float) -> void:
+	sheet.visible = page == 0
+	sheet.position = area.position + Vector2(20, 66)
+	sheet.size = Vector2(840, 416)
+	if page == 0:
+		look = (look - Controls.stick() * dt * 420.0).limit_length(700.0)
+		sheet.queue_redraw()
+
+
+func go(d: int) -> int:
+	var i := at_
+	for n in WORLD.size():
+		i = posmod(i + d, WORLD.size())
+		if known(WORLD[i][0]): return i
+	return at_
+
+
+## A place is on the page once he could have been there.
+static func known(p: String) -> bool:
+	var s := Game.me.story
+	return {"basement": true, "pudding": true, "under": G.did("case_knock") or int(G.cases.get("knock", 0)) != 0, "farm": s.at_least("cows_look"), "east": s.at_least("busride"), "mall": G.chapter >= 4, "hill": G.chapter >= 4, "lake": G.chapter >= 4,
+		"home": s.at_least("arrive"), "moon": s.at_least("after") or G.did("moon_left"), "con": s.at_least("after")}.get(p, false) or Game.me.place.key == p
+
+
+## Seen from the same corner as the game, so up is up.
+func spot(x: float, z: float) -> Vector2:
+	return mid + Vector2((x - z) * k, (x + z) * k * 0.58)
+
+
+func quad(r: Rect2, c: Color) -> void:
+	sheet.draw_colored_polygon(PackedVector2Array([spot(r.position.x, r.position.y), spot(r.end.x, r.position.y), spot(r.end.x, r.end.y), spot(r.position.x, r.end.y)]), c)
+
+
+func edge(r: Rect2, c: Color, w: float) -> void:
+	sheet.draw_polyline(PackedVector2Array([spot(r.position.x, r.position.y), spot(r.end.x, r.position.y), spot(r.end.x, r.end.y), spot(r.position.x, r.end.y), spot(r.position.x, r.position.y)]), c, w)
+
+
+func _draw() -> void:
+	frame("NORB'S MAP: " + ("RIGHT HERE" if page == 0 else "EVERYWHERE"), ("%s looks about. " % Controls.key("move") if page == 0 and place.w + place.d > 110 else "") + "%s and %s: turn it over. %s: fold it, badly" % [Controls.key("prev") if Controls.pad else "[,]", Controls.key("next") if Controls.pad else "[.]", Controls.key("back")])
+	var paper := Rect2(area.position + Vector2(20, 54), Vector2(840, 440))
+	draw_rect(paper, Color("e8dcc0"))
+	for i in 22: # a scalloped place mat
+		draw_circle(paper.position + Vector2(i * 40, 0), 12, Color("121416"))
+		draw_circle(paper.position + Vector2(i * 40, 440), 12, Color("121416"))
+	draw_circle(paper.position + Vector2(742, 366), 40, Color("c8a878", 0.35)) # coffee
+	draw_circle(paper.position + Vector2(742, 366), 33, Color("e8dcc0"))
+	var ink := Color("3a3f6a")
+	if page == 1:
+		_everywhere(ink)
+
+
+func _here() -> void:
+	var paper := Rect2(Vector2.ZERO, sheet.size)
+	var ink := Color("3a3f6a")
+	var w := float(place.w)
+	var d := float(place.d)
+	k = minf(paper.size.x * 0.94 / (w + d), paper.size.y * 0.9 / ((w + d) * 0.58))
+	mid = Vector2(paper.get_center().x - (w - d) * k * 0.5, paper.get_center().y - (w + d) * k * 0.29)
+	if w + d > 110: # too big for the paper, so it's folded round where he is
+		k *= 1.75
+		var me := Game.me.norb.position
+		mid = Vector2.ZERO
+		mid = paper.get_center() - spot(lerpf(w / 2, me.x, 0.8), lerpf(d / 2, me.z, 0.8)) + look
+	quad(Rect2(0, 0, w, d), Color("dccfae"))
+	for z in range(0, place.d, 2): # roads and water, scribbled in
+		var x0 := -1
+		var was := -1
+		for x in place.w + 1:
+			var p := place._ground_p[z * place.w + x] if x < place.w and place.room_at[z * place.w + x] < 0 else -1
+			if p != was:
+				if was in [7, 19]:
+					quad(Rect2(x0, z, x - x0, 2), Color("b8ac92") if was == 7 else Color("9ab8c8"))
+				x0 = x
+				was = p
+	for r: Dictionary in place.rooms:
+		quad(Rect2(r.rect), Color("f4ecd8"))
+	for r: Dictionary in place.rooms:
+		edge(Rect2(r.rect), Color(ink, 0.45), 1.5)
+	for h: String in place.houses:
+		edge(Rect2(place.houses[h].rect), ink, 3.0)
+	for id: String in place.folk: # everyone he knows the name of
+		if not Life.WHO.has(id):
+			var f: Vector3 = place.folk[id].position
+			sheet.draw_circle(spot(f.x, f.z), 4, Color("5a7a4a"))
+	for n: Array in NOTES.get(place.key, []):
+		var s: String = n[2]
+		var q := spot(n[0], n[1])
+		var wide := Kit.hand.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, 21).x
+		q.x -= wide / 2
+		sheet.draw_rect(Rect2(q + Vector2(-3, -16), Vector2(wide + 6, 21)), Color("e8dcc0", 0.75))
+		sheet.draw_string(Kit.hand, q, s, HORIZONTAL_ALIGNMENT_LEFT, -1, 21, ink)
+	var st := Game.me.story
+	_flag(st.goal_id(), Color("2a7a4a"), "GO HERE")
+	var c := st.case_id()
+	if c != "" and c != st.goal_id():
+		_flag(c, Color("a83028"), "CASE")
+	var me := Game.me.norb.position
+	var q := spot(me.x, me.z)
+	var r := 11.0 + sin(t * 5.0) * 2.0
+	sheet.draw_line(q + Vector2(-r, -r), q + Vector2(r, r), Color("1a1a1e"), 5)
+	sheet.draw_line(q + Vector2(r, -r), q + Vector2(-r, r), Color("1a1a1e"), 5)
+	sheet.draw_string(Kit.hand, q + Vector2(14, -8), "ME", HORIZONTAL_ALIGNMENT_LEFT, -1, 26, Color("1a1a1e"))
+
+
+func _flag(id: String, c: Color, words: String) -> void:
+	var a: Variant = Game.me.story.target(id)
+	if a == null:
+		return
+	var q := spot(a.x, a.z)
+	sheet.draw_arc(q, 15 + sin(t * 4.0) * 2, 0, TAU, 24, c, 4)
+	sheet.draw_string(Kit.hand, q + Vector2(18, 20), words, HORIZONTAL_ALIGNMENT_LEFT, -1, 24, c)
+
+
+func _everywhere(ink: Color) -> void:
+	var o := area.position
+	var at := {}
+	for p: Array in WORLD: at[p[0]] = o + p[2]
+	for l: Array in [["basement", "pudding"], ["basement", "under"], ["pudding", "farm"], ["pudding", "east"], ["east", "mall"], ["pudding", "hill"], ["east", "lake"], ["pudding", "home"], ["home", "con"], ["home", "moon"]]:
+		if known(l[0]) and known(l[1]):
+			var a: Vector2 = at[l[0]]
+			var b: Vector2 = at[l[1]]
+			for i in range(0, int(a.distance_to(b)), 14):
+				draw_line(a.move_toward(b, i), a.move_toward(b, minf(i + 8, a.distance_to(b))), Color(ink, 0.6), 3)
+	var open := {}
+	for c: Dictionary in Cases.LIST:
+		var n := Cases.next(c.id)
+		if not n.is_empty() and G.did("files"):
+			var w: String = n.get("place", "pudding")
+			if ":" in (n.at as String): w = (n.at as String).get_slice(":", 0)
+			open[w] = open.get(w, []) + [c.title]
+	for i in WORLD.size():
+		var p: Array = WORLD[i]
+		var q: Vector2 = o + p[2]
+		if not known(p[0]):
+			middle(q, "?", 30, Color(ink, 0.35), Kit.hand)
+			continue
+		draw_circle(q, 24 if i == at_ else 19, ink)
+		draw_circle(q, 20 if i == at_ else 16, Color("f4ecd8"))
+		if place.key == p[0]:
+			draw_line(q + Vector2(-9, -9), q + Vector2(9, 9), Color("a83028"), 5)
+			draw_line(q + Vector2(9, -9), q + Vector2(-9, 9), Color("a83028"), 5)
+		elif open.has(p[0]):
+			middle(q + Vector2(0, 8), str(open[p[0]].size()), 24, Color("a83028"), Kit.bold)
+		middle(q + Vector2(0, 42), p[1], 22, ink, Kit.hand)
+	var me: Array = WORLD[at_]
+	var box := Rect2(o + Vector2(230, 388), Vector2(330, 96))
+	draw_rect(box, Color("f4ecd8"))
+	draw_rect(box, ink, false, 2)
+	text(box.position + Vector2(12, 26), me[1], 23, ink, Kit.bold)
+	text(box.position + Vector2(12, 48), me[3], 18, ink)
+	var l: Array = open.get(me[0], [])
+	draw_multiline_string(Kit.ui, box.position + Vector2(12, 69), "Nothing open here. Suspicious." if l.is_empty() else "Open: " + ", ".join(l.slice(0, 2)) + (" and %d more" % (l.size() - 2) if l.size() > 2 else ""), HORIZONTAL_ALIGNMENT_LEFT, 310, 17, 2, Color("a83028"))

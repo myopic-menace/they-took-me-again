@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs the game: moves Norb, finds what he can use, keeps the guards honest, and gives the story its verbs.
 
-const VERSION := "0.8.0"
+const VERSION := "0.9.0"
 static var me: Game
 
 var stage: Stage
@@ -821,6 +821,7 @@ func _process(dt: float) -> void:
 		if G.has("camera"): bits.append("%s photo" % Controls.key("photo"))
 		if G.has("torch"): bits.append("%s light" % Controls.key("torch"))
 		bits.append("%s pockets" % Controls.key("bag"))
+		if place.key in Atlas.NOTES and G.hero == "Norb": bits.append("%s map" % Controls.key("map"))
 		ui.hints.text = "     ".join(bits)
 	else:
 		ui.hints.text = ""
@@ -997,8 +998,10 @@ func _unhandled_input(e: InputEvent) -> void:
 		norb.sneaking = not norb.sneaking
 	elif e.is_action_pressed("g_pause"):
 		pause()
-	elif G.hero != "Norb" and (e.is_action_pressed("g_board") or e.is_action_pressed("g_photo") or e.is_action_pressed("g_bag")):
+	elif G.hero != "Norb" and (e.is_action_pressed("g_board") or e.is_action_pressed("g_photo") or e.is_action_pressed("g_bag") or e.is_action_pressed("g_map")):
 		bark(Zibs.FILES)
+	elif e.is_action_pressed("g_map") and place.key in Atlas.NOTES:
+		play(Atlas.new())
 	elif e.is_action_pressed("g_bag"):
 		play(Loot.Pockets.new())
 	elif e.is_action_pressed("g_board"):

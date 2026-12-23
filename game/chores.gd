@@ -99,6 +99,8 @@ static func play(which: String) -> Mini:
 		"tip": return Camp.Tip.new()
 		"cups": return Camp.Cups.new()
 		"marsh": return Camp.Marsh.new()
+		"dip": return Kitchen.Dip.new()
+		"line": return Kitchen.Line.new()
 		"climb": return OnAir.Climb.new()
 		"claw": return Mini2.Claw.new()
 		"cables": return Wednesday.Pipes.new({"title": "THE CABLE DRAWER", "to": "WALL SOCKET", "from": "PLUG", "won": "IT'S ALIVE.", "color": "7ac8ff", "hint": "%s turns a cable. Get from the plug to the socket."})
@@ -110,9 +112,9 @@ static func furnish(p: Place) -> void:
 	for q: Array in [["lava", "lavalamp", 4.45, 1.3, 0, "Lava lamp", "The red bit's winning."], ["beanbag", "beanbag", 7.3, 6.9, 0, "Bean bag", "I'm not sitting in that. I've got plans this week."],
 			["fish", "fishtank", 1.5, 5.6, 90, "Roswell", "He crashed here in '47. He's a goldfish. He's very old."], ["neon", "neontruth", 5.3, 1.08, 0, "Neon sign", "\"TRUTH.\" The T flickers. So it mostly says \"RUTH\". Who's RUTH?"],
 			["disco", "mirrorball", 5.2, 4.9, 0, "Mirror ball", "I had one party. It was me. I left early."], ["cabinet9", "arcade", 9.2, 7.9, 270, "Gnome Invaders", "High score: MOM. Second: MOM. Third: a cat, I think."], ["plushcow", "plushcow", 1.2, 6.5, 60, "Plush cow", "Cow 48. I won her. With my HANDS."],
-			["qsl", "qslmap", 1.08, 5.9, 90, "Station map", "Sixteen stations. Sixteen pins. And one string, going back to here."], ["basementman", "basementman", 1.08, 3.0, 90, "Poster: THE BASEMENT MAN", "\"I want to believe in elbows.\" It's signed. By me. He made me."], ["quietrug", "quietrug", 5.2, 6.9, 0, "A thick rug", "For the man downstairs. I jumped on it, to check. He knocked ONCE. That means thank you."], ["traintoken", "traintoken", 4.0, 1.5, -20, "A return ticket", "Pudding Falls Metro. To the end of the street, and back. It never expires."], ["goosebeak", "goosebeak", 13.3, 1.06, 0, "The beak of Dessie", "Peg gave me the spare. \"In case the monster ever needs a nose job.\""], ["brimrobe", "brimrobe", 10.25, 3.6, 90, "The robe of the Brim", "Honorary Brother, by mail. It came in a tube. It smells of ranch."], ["goldmic", "goldmic", 2.4, 1.5, 20, "The WPUD microphone", "Lou's microphone. It's got a dent in it, from the polka years."]]:
+			["qsl", "qslmap", 1.08, 5.9, 90, "Station map", "Sixteen stations. Sixteen pins. And one string, going back to here."], ["basementman", "basementman", 1.08, 3.0, 90, "Poster: THE BASEMENT MAN", "\"I want to believe in elbows.\" It's signed. By me. He made me."], ["quietrug", "quietrug", 5.2, 6.9, 0, "A thick rug", "For the man downstairs. I jumped on it, to check. He knocked ONCE. That means thank you."], ["ninedollars", "ninedollars", 7.0, 1.08, 0, "Nine dollars", "My first paycheck. Framed. If anyone asks, I found it."], ["traintoken", "traintoken", 4.0, 1.5, -20, "A return ticket", "Pudding Falls Metro. To the end of the street, and back. It never expires."], ["goosebeak", "goosebeak", 13.3, 1.06, 0, "The beak of Dessie", "Peg gave me the spare. \"In case the monster ever needs a nose job.\""], ["brimrobe", "brimrobe", 10.25, 3.6, 90, "The robe of the Brim", "Honorary Brother, by mail. It came in a tube. It smells of ranch."], ["goldmic", "goldmic", 2.4, 1.5, 20, "The WPUD microphone", "Lou's microphone. It's got a dent in it, from the polka years."]]:
 		if q[0] in G.owned and not p.things.has("own_" + q[0]):
-			p.put(q[1], q[2], q[3], q[4], {}, Places.u("own_" + q[0], q[5], q[6], {"y": 0.78 if q[0] in ["goldmic", "traintoken"] else 0.0, "free": q[0] in ["disco", "neon", "qsl", "goldmic", "basementman", "goosebeak", "brimrobe", "quietrug", "traintoken"], "reach": 1.5}))
+			p.put(q[1], q[2], q[3], q[4], {}, Places.u("own_" + q[0], q[5], q[6], {"y": 0.78 if q[0] in ["goldmic", "traintoken"] else 0.0, "free": q[0] in ["disco", "ninedollars", "neon", "qsl", "goldmic", "basementman", "goosebeak", "brimrobe", "quietrug", "traintoken"], "reach": 1.5}))
 			p._mark_paths()
 
 

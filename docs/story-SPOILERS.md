@@ -40,3 +40,5 @@ Underneath (`under`, through the hatch in the basement) opens with chapter two. 
 Kevin on the Moon is Mrs. Hendershot's son. She isn't nosy, she waves at the Moon every night at nine (`postcard`, after the story).
 
 Each has a few stops, one question and a loose end. They open as chapters start (`from`) or after a step (`since`). The last one, Bingo Is Cancelled, only opens after the story, so the party is always the true ending.
+
+Added in 0.9: `loaf` (the secret of the meatloaf is ketchup and Mom's hum), `star` (Barb once ate everything, pregnant with Norb), `ranch` (Gus's farm is a ranch), `gasman` (Sheriff Dale answers the phone so Norb isn't alone), `snooze` (Mom checks on him), `shapes` (the shapes say HELP WANTED), `crow` (the crows dress the scarecrow).

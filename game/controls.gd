@@ -6,15 +6,15 @@ const KEYS := {
 	"left": [KEY_A, KEY_LEFT], "right": [KEY_D, KEY_RIGHT], "up": [KEY_W, KEY_UP], "down": [KEY_S, KEY_DOWN],
 	"use": [KEY_E, KEY_SPACE, KEY_ENTER], "back": [KEY_ESCAPE, KEY_BACKSPACE], "run": [KEY_SHIFT], "sneak": [KEY_C, KEY_CTRL],
 	"lecture": [KEY_F], "torch": [KEY_T], "photo": [KEY_R], "bag": [KEY_I, KEY_TAB], "board": [KEY_B], "pause": [KEY_ESCAPE, KEY_P],
-	"near": [KEY_EQUAL], "farther": [KEY_MINUS], "next": [KEY_PERIOD], "prev": [KEY_COMMA]}
+	"near": [KEY_EQUAL], "farther": [KEY_MINUS], "map": [KEY_M], "next": [KEY_PERIOD], "prev": [KEY_COMMA]}
 const PAD := {
 	"use": [JOY_BUTTON_A], "back": [JOY_BUTTON_B], "sneak": [JOY_BUTTON_B], "lecture": [JOY_BUTTON_X], "bag": [JOY_BUTTON_Y],
 	"board": [JOY_BUTTON_LEFT_SHOULDER], "photo": [JOY_BUTTON_RIGHT_SHOULDER], "torch": [JOY_BUTTON_RIGHT_STICK], "pause": [JOY_BUTTON_START],
-	"left": [JOY_BUTTON_DPAD_LEFT], "right": [JOY_BUTTON_DPAD_RIGHT], "up": [JOY_BUTTON_DPAD_UP], "down": [JOY_BUTTON_DPAD_DOWN], "next": [JOY_BUTTON_RIGHT_SHOULDER], "prev": [JOY_BUTTON_LEFT_SHOULDER]}
+	"map": [JOY_BUTTON_BACK], "left": [JOY_BUTTON_DPAD_LEFT], "right": [JOY_BUTTON_DPAD_RIGHT], "up": [JOY_BUTTON_DPAD_UP], "down": [JOY_BUTTON_DPAD_DOWN], "next": [JOY_BUTTON_RIGHT_SHOULDER], "prev": [JOY_BUTTON_LEFT_SHOULDER]}
 const AXES := {"left": [JOY_AXIS_LEFT_X, -1.0], "right": [JOY_AXIS_LEFT_X, 1.0], "up": [JOY_AXIS_LEFT_Y, -1.0], "down": [JOY_AXIS_LEFT_Y, 1.0],
 	"run": [JOY_AXIS_TRIGGER_RIGHT, 1.0], "near": [JOY_AXIS_RIGHT_Y, -1.0], "farther": [JOY_AXIS_RIGHT_Y, 1.0]}
 const NAMES := {"use": ["E", "A"], "back": ["Esc", "B"], "run": ["Shift", "RT"], "sneak": ["C", "B"], "lecture": ["F", "X"], "torch": ["T", "R3"],
-	"photo": ["R", "RB"], "bag": ["I", "Y"], "board": ["B", "LB"], "pause": ["Esc", "Start"], "move": ["WASD", "Left stick"], "next": [".", "RB"], "prev": [",", "LB"]}
+	"photo": ["R", "RB"], "bag": ["I", "Y"], "board": ["B", "LB"], "pause": ["Esc", "Start"], "move": ["WASD", "Left stick"], "map": ["M", "View"], "next": [".", "RB"], "prev": [",", "LB"]}
 
 
 static func set_up() -> void:
