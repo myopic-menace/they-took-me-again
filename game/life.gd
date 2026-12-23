@@ -1,0 +1,812 @@
+class_name Life
+extends Node
+## Everyone who is only passing: walkers with a running joke each, traffic, birds, a goose, and the things that happen when nobody else is looking.
+
+## who: where, how fast, from which chapter, and what they are like. "goes" are points to wander between, and the place's own list is used without it.
+const WHO := {
+	"Jogging Man": {"in": "pudding", "speed": 3.1},
+	"Lady With A Leash": {"in": "pudding", "speed": 1.1, "with": "leash"},
+	"Paperboy": {"in": "pudding", "speed": 1.6, "day": true},
+	"Some Kid": {"in": "pudding", "speed": 2.0, "day": true, "follows": true},
+	"One Peterson": {"in": "pudding", "speed": 1.4, "goes": [[62, 37.2], [84, 43.6], [98, 37.2]]},
+	"The Other Peterson": {"in": "pudding", "speed": 1.4, "goes": [[6, 43.6], [30, 64.8], [44, 37.2]]},
+	"Man With A Ladder": {"in": "pudding", "speed": 1.3, "day": true, "with": "ladder", "goes": [[70, 64.8], [104, 64.8]]},
+	"Town Mime": {"in": "pudding", "speed": 0.9, "goes": [[92, 35.6], [101, 36.0], [96, 43.6]]},
+	"Big Lorraine": {"in": "east", "speed": 1.3},
+	"Hitchhiker": {"in": "east", "speed": 0.0, "at": [33.0, 28.9], "turn": 0, "pose": "point"},
+	"Bev": {"in": "mall", "speed": 2.4},
+	"Lorna": {"in": "mall", "speed": 2.4},
+	"Stargazer": {"in": "hill", "speed": 0.7, "pose": "bored"},
+	"Birdwatcher": {"in": "lake", "speed": 0.9},
+	"Commuter": {"in": "under", "speed": 0.0, "at": [44.0, 29.4], "turn": 0},
+	"Tour Guide": {"in": "home", "speed": 1.2},
+	"Late Vleem": {"in": "home", "speed": 3.4},
+	"Definitely A Human": {"in": "con", "speed": 1.2},
+}
+
+## What each says when he stops them, one talk at a time. The last one is said again after that.
+const TALKS := {
+	"Jogging Man": [
+		[["Norb", "You're in a hurry. WHO'S CHASING YOU?"], ["Jogging Man", "Nobody! It's for my health!"], ["Norb", "That's what they WANT you to say."]],
+		[["Jogging Man", "Can't stop! Heart rate!"], ["Norb", "What happens if you stop?"], ["Jogging Man", "I don't KNOW! I've never stopped!"]],
+		[["Norb", "How long have you been running?"], ["Jogging Man", "Since 2019!"], ["Norb", "What happened in 2019?"], ["Jogging Man", "A really big DOG!"]],
+		[["Norb", "The dog's gone. I looked."], ["Jogging Man", "He's GONE? ...Then who's been breathing on my neck?"]],
+		[["Jogging Man", "It was me. It was my own breath. I've been running from ME."], ["Norb", "How's that going?"], ["Jogging Man", "It's neck and neck!"]]],
+	"Lady With A Leash": [
+		[["Lady With A Leash", "Don't mind Duchess. She's friendly."], ["Norb", "There's no dog."], ["Lady With A Leash", "Not with THAT attitude."]],
+		[["Norb", "Ma'am. Where's the dog?"], ["Lady With A Leash", "She's cloaked, hon."], ["Norb", "...Finally. Somebody who'll SAY it."]],
+		[["Norb", "What kind of dog is she?"], ["Lady With A Leash", "Half poodle."], ["Norb", "What's the other half?"], ["Lady With A Leash", "Nobody's ever seen it."]],
+		[["Norb", "Can I pet her?"], ["Lady With A Leash", "Hon. You ARE petting her."], ["Norb", "...She's so SOFT."]],
+		[["Lady With A Leash", "She likes you. She doesn't like anybody. She bit the mime."]]],
+	"Paperboy": [
+		[["Paperboy", "Paper, mister?"], ["Norb", "I've got my own sources."], ["Paperboy", "It's got the crossword."], ["Norb", "Four down's a TRAP."]],
+		[["Norb", "Aren't you a bit old for this?"], ["Paperboy", "I've got a five year plan."], ["Norb", "What year are you in?"], ["Paperboy", "Thirty four."]],
+		[["Paperboy", "I've never once hit a porch."], ["Norb", "That's statistically impossible."], ["Paperboy", "That's what the dentist said. About his window."]],
+		[["Norb", "What's the headline?"], ["Paperboy", "\"NOTHING HAPPENS.\""], ["Norb", "That's the same as YESTERDAY."], ["Paperboy", "It's been a slow century."]],
+		[["Paperboy", "They've made me REGIONAL paperboy."], ["Norb", "What's that mean?"], ["Paperboy", "Same bike. More hills."], ["Norb", "You haven't got a bike."], ["Paperboy", "That's year forty."]]],
+	"Some Kid": [
+		[["Some Kid", "Why have you got a hat?"], ["Norb", "To keep my thoughts in."], ["Some Kid", "Why?"], ["Norb", "They're CLASSIFIED."], ["Some Kid", "Why?"], ["Norb", "...Nobody's ever gotten this FAR."]],
+		[["Some Kid", "Are you a wizard?"], ["Norb", "I'm an investigator."], ["Some Kid", "My mom says you're a cautionary tale."], ["Norb", "Is that higher, or lower?"]],
+		[["Some Kid", "Why's the sky blue?"], ["Norb", "Paint."], ["Some Kid", "Who painted it?"], ["Norb", "That's the right question, kid. That's the ONLY question."]],
+		[["Some Kid", "There's a noise in our basement."], ["Norb", "What KIND of noise?"], ["Some Kid", "It goes \"drip\"."], ["Norb", "Write that down. Write EVERYTHING down."]],
+		[["Some Kid", "I got a hat."], ["Norb", "Kid. That's a beautiful hat. Does your mom know?"], ["Some Kid", "She cried."], ["Norb", "Yeah. They do that."]],
+		[["Some Kid", "It was the pipe. The drip. I fixed it with gum."], ["Norb", "Case CLOSED. That's one more than I had at your age."]]],
+	"One Peterson": [
+		[["Norb", "You were on the other side of town. A minute ago."], ["One Peterson", "That's my brother."], ["Norb", "That's what HE said."]],
+		[["One Peterson", "We're twins."], ["Norb", "Who came first?"], ["One Peterson", "He says he did."], ["Norb", "So one of you is LYING. With the same FACE."]],
+		[["Norb", "What's your brother's name?"], ["One Peterson", "Peterson."], ["Norb", "And yours?"], ["One Peterson", "Peterson."], ["Norb", "It's like talking to a mirror that's got a job."]]],
+	"The Other Peterson": [
+		[["The Other Peterson", "If you see my brother, tell him hello."], ["Norb", "Tell him YOURSELF. You've got the same mouth."]],
+		[["Norb", "Prove there's two of you."], ["The Other Peterson", "How?"], ["Norb", "Stand next to each other."], ["The Other Peterson", "...We don't get on."]],
+		[["The Other Peterson", "We made up. We had lunch."], ["Norb", "What did you have?"], ["The Other Peterson", "The same."]]],
+	"Man With A Ladder": [
+		[["Norb", "Where's the ladder going?"], ["Man With A Ladder", "Over there."], ["Norb", "What's over THERE?"], ["Man With A Ladder", "That's where I put it down. Then I bring it back."]],
+		[["Norb", "What's UP there, ladder man?"], ["Man With A Ladder", "Couldn't tell you. I'm scared of heights."]],
+		[["Norb", "Then why've you got a ladder?"], ["Man With A Ladder", "It was my dad's."], ["Norb", "Did he climb it?"], ["Man With A Ladder", "He was scared of heights too."]],
+		[["Man With A Ladder", "I went up a rung today."], ["Norb", "WHAT DID YOU SEE?"], ["Man With A Ladder", "The top of a hedge."], ["Norb", "...My God."]]],
+	"Town Mime": [
+		[["Norb", "Blink once if they took your voice."], ["Norb", "That was one. Or a wink. Oh no. Is he FLIRTING?"]],
+		[["Norb", "He's in a box. There's an invisible BOX. Everybody get BACK! It's a FORCE FIELD!"]],
+		[["Norb", "He's pulling a rope. What's on the other END? ...Keep pulling. We have to know."]],
+		[["Norb", "Here. I brought a pencil. Write it down."], ["Norb", "...He's MIMING writing it down."]],
+		[["Town Mime", "Thanks for the pencil."], ["Norb", "...I'll take it to my GRAVE."]]],
+	"Big Lorraine": [
+		[["Big Lorraine", "You ever driven through Nebraska, hat?"], ["Norb", "Nobody has. It's a loading screen."], ["Big Lorraine", "...You KNOW?"]],
+		[["Big Lorraine", "I've been hauling the same crate since March."], ["Norb", "What's in it?"], ["Big Lorraine", "Another crate."]],
+		[["Norb", "Anything strange on the CB?"], ["Big Lorraine", "Just a fella asking if humans are real."], ["Norb", "What'd you TELL him?"], ["Big Lorraine", "Depends on the truck stop."]],
+		[["Big Lorraine", "I opened the second crate."], ["Norb", "AND?"], ["Big Lorraine", "Packing peanuts. And a note. \"Thanks, Lorraine.\""], ["Norb", "...That's either beautiful, or a TRACKER."]]],
+	"Hitchhiker": [
+		[["Hitchhiker", "Going my way?"], ["Norb", "Which way's that?"], ["Hitchhiker", "I've narrowed it down to four."]],
+		[["Norb", "How long have you been out here?"], ["Hitchhiker", "A car stopped once. I panicked. I said, \"No, thank you.\""]],
+		[["Norb", "There's a BUS. It's right there."], ["Hitchhiker", "I couldn't. I've put so much into this."]],
+		[["Hitchhiker", "My thumb's insured."], ["Norb", "For how much?"], ["Hitchhiker", "One hand."]]],
+	"Bev": [
+		[["Bev", "Can't stop, hon! Lap nine hundred!"], ["Norb", "Who's COUNTING?"], ["Bev", "Lorna is! And Lorna LIES!"]],
+		[["Norb", "There aren't any shops. What are you walking FOR?"], ["Bev", "Spite, hon. And the floor's level."]],
+		[["Bev", "I've worn a groove. Gary says it's holding up the food court."]]],
+	"Lorna": [
+		[["Lorna", "Nine hundred and TWO."], ["Norb", "She said nine hundred."], ["Lorna", "She stopped for a pretzel in 2015. I don't count pretzel laps."]],
+		[["Norb", "What happens when somebody wins?"], ["Lorna", "Oh, hon. Nobody's ever told us."]],
+		[["Lorna", "Bev's getting slower. So I've gotten slower too. Don't tell her."], ["Norb", "Why not just WIN?"], ["Lorna", "Who'd I walk with?"]]],
+	"Stargazer": [
+		[["Norb", "You're looking at the GROUND."], ["Stargazer", "Everybody's watching the sky, man. That's how it gets you."]],
+		[["Stargazer", "It's all down there. Worms. Pipes. Somebody's LAWN."], ["Norb", "...Whose lawn?"]],
+		[["Stargazer", "I looked up once. It was just more."]]],
+	"Birdwatcher": [
+		[["Birdwatcher", "Shh! You'll scare it."], ["Norb", "Scare what?"], ["Birdwatcher", "The last one that's REAL."]],
+		[["Birdwatcher", "See that one? It's got a battery door."], ["Norb", "YES. THANK you. I've got nine hundred PAGES on this."]],
+		[["Birdwatcher", "I've watched birds for forty years. Last week, one of them took a NOTE."]]],
+	"Commuter": [
+		[["Commuter", "Is this right for the surface?"], ["Norb", "It's up the ladder."], ["Commuter", "I'll wait for the train, thanks. I've paid."]],
+		[["Norb", "The train's right THERE."], ["Commuter", "That's the local. I'm waiting for the express."]],
+		[["Commuter", "What's it like up there these days?"], ["Norb", "Loud. Bright. People ask how you ARE."], ["Commuter", "...I'll get the next one."]]],
+	"Tour Guide": [
+		[["Tour Guide", "ON YOUR LEFT, A CHAIR. HUMANS ALSO HAVE THESE."], ["Norb", "That's accurate. Somebody's done the READING."]],
+		[["Tour Guide", "IF YOU ARE SEPARATED FROM THE GROUP, PLEASE ACCEPT IT."]],
+		[["Tour Guide", "AND HERE, A VERY LIFELIKE HUMAN."], ["Norb", "Boo."], ["Tour Guide", "THEY DID NOT PAY FOR SOUND."]]],
+	"Late Vleem": [
+		[["Late Vleem", "LATE LATE LATE LATE."], ["Norb", "What for?"], ["Late Vleem", "FOR BEING LATE. IT STARTS AT NINE."]],
+		[["Late Vleem", "MY ALARM WENT OFF IN A DIFFERENT CENTURY."]],
+		[["Late Vleem", "I WAS ON TIME TODAY. IT WAS HORRIBLE. THEY GAVE ME THINGS TO DO."]]],
+	"Definitely A Human": [
+		[["Definitely A Human", "HELLO, FELLOW. HOW ABOUT THAT WEATHER. IT IS OUTSIDE."], ["Norb", "Where'd you get the mustache?"], ["Definitely A Human", "I GREW IT. AT THE STORE."]],
+		[["Definitely A Human", "I ALSO HAVE A MORTGAGE. I KEEP IT IN A CAGE."]],
+		[["Definitely A Human", "WHAT IS YOUR FAVORITE FOOD? MINE IS NAPKIN."], ["Norb", "...This guy's better at it than I am."]]],
+}
+
+## Said in passing, when he is close.
+const PASSING := {
+	"Jogging Man": ["On your left!", "Is it behind me? Don't tell me!"],
+	"Lady With A Leash": ["Duchess, heel.", "Don't jump up, Duchess. He's shy."],
+	"Paperboy": ["Extra! Extra! Not much!", "Mind your windows!"],
+	"Some Kid": ["Why?", "But WHY, though?", "What's that? What's THAT?", "Where are we going?"],
+	"One Peterson": ["Morning.", "Have you seen my brother?"],
+	"The Other Peterson": ["Morning.", "You've met my brother."],
+	"Man With A Ladder": ["Mind your head.", "Ladder coming through."],
+	"Big Lorraine": ["Ten four, hat."],
+	"Bev": ["Nine hundred and one!", "Swing those arms, Lorna!"],
+	"Lorna": ["Pretzel lap!", "I'm right behind you, Bev!"],
+	"Birdwatcher": ["Shh!"],
+	"Stargazer": ["Deep, man. It's all so deep."],
+	"Tour Guide": ["KEEP UP, PLEASE. HOLD A TENTACLE."],
+	"Late Vleem": ["LATE LATE LATE.", "MOVE, PLEASE. I AM VERY BEHIND."],
+	"Definitely A Human": ["HA HA. TAXES."],
+}
+
+## Things with no explanation. [id, name, words, where it can happen]
+const ODD := [
+	["glitch", "Four Seconds", "Everybody in town stopped. For four seconds. Then they carried on. I've got it on my watch.", ["pudding"]],
+	["tender", "Manna", "A chicken tender fell out of a clear sky. It was still warm. I'm not made of STONE.", ["pudding", "farm", "east", "lake", "hill"]],
+	["shadow", "The Round Shadow", "Something went over. Clouds don't BRAKE.", ["pudding", "farm", "east", "lake"]],
+	["lamps", "Lamps In Code", "The streetlights blinked out a word, in Morse. The word was \"SORRY\".", ["pudding"]],
+	["grid", "Birds In A Grid", "Sixteen birds. Four rows of four. Nobody's in a grid by ACCIDENT.", ["pudding", "farm", "east"]],
+	["cow", "Cow With An Appointment", "A cow went down the street like she was late for something. Nobody looked. I looked.", ["pudding", "east"]],
+	["beige", "The Slow Sedan", "A beige car. Four miles an hour. The window went down, and it said \"NOTHING TO SEE\". It was a very nice voice.", ["pudding", "east"]],
+	["me", "The Other Me", "I saw myself. Across the street. He tipped his hat. I've got to stand up STRAIGHTER.", ["pudding", "east", "farm", "lake"]],
+	["gnome", "Gnome Now, Gnome Later", "There was a gnome. I looked away. Then there WASN'T.", ["pudding", "farm", "hill", "lake", "under"]],
+	["ducks", "Nine Ducks", "Nine ducks, in step. The last one had a LANYARD.", ["pudding", "lake"]],
+	["wave", "Everybody Waved", "They all stopped, and waved. At ME. What do they KNOW?", ["pudding", "mall"]],
+	["hum", "The Hum", "The Hum's back. It's in the key of G. I hummed along, and it got EMBARRASSED.", ["pudding", "farm", "east", "hill", "lake", "under"]],
+	["confetti", "Light Confetti", "It rained confetti. For about a second. One piece said \"SOON\".", ["pudding", "farm", "mall"]],
+]
+const GOES := {
+	"pudding": [[6, 37.2], [22, 37.2], [40, 37.2], [58, 37.2], [74, 37.2], [92, 37.2], [108, 37.2], [8, 43.6], [30, 43.6], [48, 43.6], [64, 43.6], [88, 43.6], [110, 43.6], [4, 64.8], [26, 64.8], [46, 64.8], [64, 64.8], [90, 64.8], [108, 64.8], [50.6, 54], [58, 54]],
+	"home": [[9.4, 42.6], [38, 31.6], [31, 35.2], [64, 30.6], [44, 40], [24, 36]],
+	"mall": [[24, 26], [41, 20], [58, 26], [58, 40], [41, 44], [24, 40]],
+}
+## Traffic: [the road's line, which way along x, how far the road runs]
+const ROADS := {"pudding": [[39.1, 1, 118], [41.0, -1, 118], [67.1, 1, 118], [69.0, -1, 118]], "east": [[31.1, 1, 92], [33.0, -1, 92]]}
+## Animals: [kind, how many, x, z, spread]
+const BEASTS := {
+	"pudding": [["bird", 6, 96, 35, 6], ["bird", 5, 60, 48, 8], ["bird", 4, 28, 45, 7], ["squirrel", 2, 24, 40, 12], ["squirrel", 2, 92, 46, 10], ["raccoon", 2, 40, 62, 10], ["goose", 1, 84, 47, 5]],
+	"farm": [["chicken", 6, 16, 24, 6], ["bird", 6, 30, 30, 9], ["bird", 4, 52, 42, 7]],
+	"east": [["bird", 6, 46, 46, 10], ["bird", 4, 14, 34, 7], ["squirrel", 2, 70, 28, 7]],
+	"lake": [["goose", 2, 30, 20, 7], ["bird", 5, 44, 36, 9], ["squirrel", 3, 40, 40, 14], ["raccoon", 2, 62, 40, 5]],
+	"hill": [["bird", 4, 28, 28, 7], ["squirrel", 1, 14, 22, 6]],
+	"mall": [["bird", 2, 41, 30, 9]],
+	"under": [["rat", 4, 26, 16, 14]],
+	"home": [["blob", 5, 38, 30, 12]],
+	"moon": [["bird", 1, 44, 30, 4]],
+}
+const CARS := ["7a3b38", "4a6a7a", "8a7a5a", "5a6a4a", "c8a84a", "6a5a7a", "a8a498"]
+
+var g: Game
+var place: Place
+var crew: Array = [] # {p, path, wait, bark, say}
+var cars: Array = []
+var beasts: Array = []
+var next := 75.0
+var frozen := 0.0
+var going := false # something odd is happening
+var _bits: Array = [] # what it left lying about
+
+
+## Everyone is put out again whenever the place is peopled.
+func fill() -> void:
+	var off: bool = G.hero != "Norb" or g.place == null or g.story.now.get("no_cases", false)
+	var same := place == g.place and place != null and not off
+	var were := {}
+	for c: Dictionary in crew:
+		if same:
+			were[c.who] = c.last
+	crew.clear()
+	if not same:
+		for l: Array in [beasts, cars, _bits]:
+			for q: Variant in l:
+				var n: Variant = q.n if q is Dictionary else q
+				if n != null and is_instance_valid(n):
+					n.queue_free()
+			l.clear()
+	place = g.place
+	if off:
+		place = null
+		return
+	var night: bool = g._light_to > 20.5 or g._light_to < 6.0
+	for who: String in WHO:
+		var w: Dictionary = WHO[who]
+		if w.in != place.key or (night and w.get("day", false)):
+			continue
+		var at := Vector3(w.at[0], 0, w.at[1]) if w.has("at") else _stop(who)
+		at = were.get(who, place.nearest_free(at))
+		var p := place.person(who, at.x, at.z, w.get("turn", randf() * 360.0), w.get("pose", "stand"))
+		if who == "Some Kid" and int(G.looked.get("w_" + who, 0)) >= 4:
+			var l: Dictionary = Cast.look(who).duplicate()
+			l.hat = "fedora"
+			p.wear(l)
+		if w.has("with"):
+			_carry(p, w.with)
+		crew.append({"p": p, "who": who, "w": w, "path": PackedVector3Array(), "wait": randf() * 6.0, "said": randf() * 10.0, "with": 0.0, "last": at})
+	if same:
+		return
+	for b: Array in BEASTS.get(place.key, []):
+		if b[0] == "raccoon" and not night and place.key == "pudding":
+			continue
+		for i in b[1]:
+			var at := place.nearest_free(Vector3(b[2] + randf_range(-b[4], b[4]), 0, b[3] + randf_range(-b[4], b[4])))
+			if place.room_of(at) < 0 or not place.sky:
+				beasts.append(_beast(b[0], at))
+	if ROADS.has(place.key):
+		for r: Array in ROADS[place.key]:
+			cars.append({"n": null, "r": r, "t": randf_range(2.0, 25.0), "v": 0.0, "honk": 0.0})
+
+
+func _stop(who: String) -> Vector3:
+	var l: Array = WHO[who].get("goes", GOES.get(place.key, []))
+	if l.is_empty():
+		var v: Array = place.spots.values()
+		return v[randi() % v.size()]
+	var q: Array = l[randi() % l.size()]
+	return Vector3(q[0] + randf_range(-1.0, 1.0), 0, q[1] + randf_range(-0.4, 0.4))
+
+
+func _carry(p: Person, what: String) -> void:
+	var m := Kit.Mesher.new()
+	if what == "ladder":
+		for x: float in [-0.16, 0.16]:
+			m.bar(Vector3(0.42, 1.28 + x, -1.3), Vector3(0.42, 1.28 + x, 1.3), 0.025, Color("c8a060"))
+		for i in 7:
+			m.bar(Vector3(0.42, 1.12, -1.1 + i * 0.36), Vector3(0.42, 1.44, -1.1 + i * 0.36), 0.018, Color("c8a060"))
+	else: # stiff, with a collar on the end, and nobody in it
+		m.bar(Vector3(0.36, 0.86, 0.2), Vector3(0.42, 0.42, 1.25), 0.014, Color("c83a4a"))
+		for i in 8:
+			var a := i * TAU / 8
+			m.ball(Vector3(0.42 + cos(a) * 0.09, 0.4 + sin(a) * 0.09, 1.28), Vector3(0.028, 0.028, 0.028), Color("e8c84a"))
+	p.add_child(Kit.show(m.done()))
+
+
+# ---------------------------------------------------------------- talking
+
+func chat(who: String) -> void:
+	var p: Person = place.folk[who]
+	var l: Array = TALKS[who]
+	var n := int(G.looked.get("w_" + who, 0))
+	G.looked["w_" + who] = n + 1
+	p.speed = 0.0
+	p.face_to(g.norb.position)
+	G.nerve = maxf(0.0, G.nerve - 0.02)
+	await g.talk(l[mini(n, l.size() - 1)])
+	if n == l.size() - 1 and is_instance_valid(p):
+		g.ui.toast("Regular: %s" % who, "That's everything they've got to say. For now.", UI.AMBER)
+	if who == "Some Kid" and n == 3 and is_instance_valid(p):
+		var k: Dictionary = Cast.look(who).duplicate()
+		k.hat = "fedora"
+		p.wear(k)
+	for c: Dictionary in crew:
+		if c.who == who:
+			c.wait = 1.5
+			c.said = 12.0
+			c.with = 0.0
+			c.path = PackedVector3Array()
+
+
+# ---------------------------------------------------------------- every frame
+
+func tick(dt: float) -> void:
+	if place == null or g.place != place or g.norb == null:
+		return
+	frozen = maxf(0.0, frozen - dt)
+	var me := g.norb.position
+	if frozen <= 0.0:
+		for c: Dictionary in crew:
+			if is_instance_valid(c.p):
+				_walk(c, dt, me)
+				c.last = c.p.position
+		for c: Dictionary in cars:
+			_drive(c, dt, me)
+		for b: Dictionary in beasts:
+			_live(b, dt, me)
+	if g.busy > 0 or g.robot or going or not g.guards.is_empty() or g.story.now.has("tick"):
+		return
+	next -= dt
+	if next <= 0.0 and (place.inside < 0 or not place.sky):
+		var l := ODD.filter(func(o: Array) -> bool: return place.key in o[3] and not G.looked.has("odd_" + o[0]) and (o[0] != "lamps" or g.hour > 20.0 or g.hour < 5.5))
+		next = randf_range(100.0, 190.0)
+		if not l.is_empty():
+			happen(l[randi() % l.size()][0])
+
+
+func _walk(c: Dictionary, dt: float, me: Vector3) -> void:
+	var p: Person = c.p
+	var far := p.position.distance_to(me)
+	c.said = maxf(0.0, c.said - dt)
+	if g.busy > 0 and far < 2.4:
+		p.speed = 0.0
+		return
+	if far < 3.2 and c.said <= 0.0 and g.busy == 0 and PASSING.has(c.who) and not g.robot and g.guards.is_empty() and g.norb.talking <= 0.0:
+		c.said = randf_range(14.0, 30.0)
+		var l: Array = PASSING[c.who]
+		var t: String = l[randi() % l.size()]
+		g.bark(t, p)
+		Sound.voice(c.who, t)
+		if c.w.get("follows", false):
+			c.with = 18.0
+	if c.w.speed == 0.0:
+		if far < 3.0:
+			p.face_to(me)
+		return
+	c.with = maxf(0.0, c.with - dt)
+	if c.with > 0.0: # after him, asking
+		if far > 1.7 and far < 12.0:
+			c.wait -= dt
+			if c.path.is_empty() or c.wait < -0.5:
+				c.wait = 0.0
+				c.path = place.path(p.position, me)
+		else:
+			c.path = PackedVector3Array()
+			p.face_to(me)
+	elif c.path.is_empty():
+		p.speed = 0.0
+		c.wait -= dt
+		if c.wait > 0.0:
+			return
+		c.path = place.path(p.position, _stop(c.who))
+		c.wait = randf_range(0.3, 5.0) if c.w.speed < 2.3 else (0.0 if c.path.size() > 1 else 2.0)
+	if c.path.is_empty():
+		p.speed = 0.0
+		return
+	var pace: float = c.w.speed * (1.45 if c.with > 0.0 else 1.0)
+	var d: Vector3 = (c.path[0] - p.position) * Vector3(1, 0, 1)
+	if d.length() < 0.15:
+		c.path.remove_at(0)
+		return
+	for q: Dictionary in cars: # looks before crossing
+		if q.n and is_instance_valid(q.n) and absf(q.n.position.x - p.position.x) < 6.0 and absf(q.n.position.z - p.position.z - signf(d.z) * 1.6) < 0.7 and absf(d.z) > absf(d.x):
+			p.speed = 0.0
+			return
+	p.position += d.limit_length(minf(d.length(), pace * dt))
+	p.speed = pace
+	p.turn(atan2(d.x, d.z))
+
+
+func _drive(c: Dictionary, dt: float, me: Vector3) -> void:
+	var way: float = c.r[1]
+	if c.n == null:
+		c.t -= dt
+		if c.t <= 0.0:
+			var x0 := 2.5 if way > 0 else float(c.r[2]) - 2.5
+			if absf(me.x - x0) < 13.0 and absf(me.z - c.r[0]) < 12.0:
+				c.t = 3.0 # not while he is watching the end of the world
+				return
+			c.n = Kit.prop("car", {"c": CARS[randi() % CARS.size()]})
+			place.add_child(c.n)
+			c.n.position = Vector3(x0, 0, c.r[0])
+			c.n.rotation.y = PI / 2 * way
+			c.v = 5.0
+		return
+	var n: Node3D = c.n
+	var want: float = c.get("top", 6.0)
+	var ahead := (me.x - n.position.x) * way
+	var side := absf(me.z - n.position.z)
+	if side < 1.5 and ahead > 0.0 and ahead < 6.5:
+		want = 0.0
+		c.honk -= dt
+		if c.honk <= 0.0 and c.v < 1.0:
+			c.honk = 3.5
+			Sound.play("beepbeep", -8.0)
+	for w: Dictionary in crew:
+		if is_instance_valid(w.p):
+			var a: float = (w.p.position.x - n.position.x) * way
+			if a > 0.0 and a < 5.0 and absf(w.p.position.z - n.position.z) < 1.3:
+				want = 0.0
+	c.v = move_toward(c.v, want, dt * (9.0 if want == 0.0 else 3.0))
+	n.position.x += way * c.v * dt
+	n.visible = place.inside < 0 or place.seen(n.position)
+	if side < 1.15 and absf(ahead) < 2.3 and not g.robot and g.busy == 0: # nobody walks through a car
+		g.norb.position = place.slide(g.norb.position, Vector3(0, 0, (1.0 if me.z >= n.position.z else -1.0) * dt * 5.0))
+	if n.position.x < 2.0 or n.position.x > c.r[2] - 2.0:
+		if absf(me.x - n.position.x) > 13.0 or c.v > 3.0:
+			n.queue_free()
+			c.n = null
+			c.erase("top")
+			c.t = randf_range(9.0, 34.0) * (2.5 if g.hour > 21.0 or g.hour < 6.0 else 1.0)
+
+
+# ---------------------------------------------------------------- animals
+
+func _beast(kind: String, at: Vector3) -> Dictionary:
+	var n := Node3D.new()
+	place.add_child(n)
+	n.position = at
+	n.rotation.y = randf() * TAU
+	var b := {"n": n, "kind": kind, "home": at, "t": randf() * 3.0, "fear": 0.0, "to": at, "off": 0.0, "v": 0.0, "wing": null}
+	var m := Kit.Mesher.new()
+	match kind:
+		"bird":
+			var c: Color = [Color("6a7078"), Color("8a7a6a"), Color("585c66")][randi() % 3]
+			m.ball(Vector3(0, 0.13, 0), Vector3(0.075, 0.075, 0.13), c).ball(Vector3(0, 0.23, 0.1), Vector3(0.05, 0.05, 0.055), c.darkened(0.25)).bar(Vector3(0, 0.23, 0.14), Vector3(0, 0.22, 0.2), 0.014, Color("d8a040"))
+			m.box(Vector3(0, 0.14, -0.16), Vector3(0.07, 0.02, 0.12), c.darkened(0.3))
+			for x: float in [-0.03, 0.03]: m.bar(Vector3(x, 0, 0), Vector3(x, 0.08, 0), 0.008, Color("d87a4a"))
+			var w := Kit.Mesher.new()
+			for x: float in [-1.0, 1.0]: w.box(Vector3(x * 0.17, 0, 0), Vector3(0.26, 0.015, 0.13), c.darkened(0.1))
+			b.wing = Kit.show(w.done())
+			b.wing.position.y = 0.17
+			b.wing.visible = false
+			n.add_child(b.wing)
+			if randi() % 5 == 0: # one in five has a lens
+				m.ball(Vector3(0, 0.24, 0.155), Vector3(0.02, 0.02, 0.02), Color("ff3a2a"), 0, 2.0)
+		"squirrel", "rat", "raccoon":
+			var c: Color = {"squirrel": Color("a8683a"), "rat": Color("7a7478"), "raccoon": Color("7c7c84")}[kind]
+			var s := 1.7 if kind == "raccoon" else 1.0
+			m.ball(Vector3(0, 0.12, 0) * s, Vector3(0.08, 0.09, 0.14) * s, c).ball(Vector3(0, 0.2, 0.14) * s, Vector3(0.06, 0.055, 0.07) * s, c.lightened(0.08))
+			for x: float in [-1.0, 1.0]: m.ball(Vector3(x * 0.04, 0.26, 0.12) * s, Vector3(0.02, 0.028, 0.015) * s, c.darkened(0.2)).ball(Vector3(x * 0.03, 0.21, 0.195) * s, Vector3(0.012, 0.012, 0.01) * s, Color.BLACK)
+			if kind == "squirrel": m.bar(Vector3(0, 0.12, -0.12), Vector3(0, 0.36, -0.2), 0.05, c.lightened(0.12), 15, 0, 7, 0.07)
+			elif kind == "rat": m.bar(Vector3(0, 0.08, -0.12), Vector3(0.04, 0.05, -0.36), 0.012, Color("d89a9a"))
+			else:
+				m.box(Vector3(0, 0.36, 0.33), Vector3(0.17, 0.045, 0.03), Color("26242a"))
+				for i in 5: m.ball(Vector3(0, 0.2, -0.24 - i * 0.07), Vector3(0.06, 0.06, 0.045), Color("35343a") if i % 2 else c)
+				m.bar(Vector3(-0.07, 0.24, 0.42), Vector3(0.07, 0.26, 0.42), 0.028, Color("e0a040"))
+		"chicken":
+			m.ball(Vector3(0, 0.24, 0), Vector3(0.13, 0.13, 0.17), Color("ece6d8")).ball(Vector3(0, 0.42, 0.13), Vector3(0.06, 0.08, 0.06), Color("ece6d8")).box(Vector3(0, 0.52, 0.13), Vector3(0.02, 0.05, 0.08), Color("c8382e")).bar(Vector3(0, 0.42, 0.18), Vector3(0, 0.41, 0.24), 0.018, Color("e0a030"))
+			m.box(Vector3(0, 0.34, -0.17), Vector3(0.05, 0.14, 0.08), Color("d8d0be"))
+			for x: float in [-0.05, 0.05]: m.bar(Vector3(x, 0, 0), Vector3(x, 0.14, 0), 0.012, Color("e0a030"))
+		"goose", "duck":
+			var c := Color("ece8dc") if kind == "goose" else Color("a8845a")
+			var s := 1.0 if kind == "goose" else 0.6
+			m.ball(Vector3(0, 0.34, 0) * s, Vector3(0.18, 0.17, 0.28) * s, c).bar(Vector3(0, 0.4, 0.2) * s, Vector3(0, 0.82, 0.27) * s, 0.055 * s, c, 0, 0, 8, 0.045 * s).ball(Vector3(0, 0.86, 0.29) * s, Vector3(0.065, 0.06, 0.085) * s, c).bar(Vector3(0, 0.85, 0.35) * s, Vector3(0, 0.84, 0.46) * s, 0.035 * s, Color("e8902a"), 0, 0, 6, 0.02 * s)
+			m.box(Vector3(0, 0.4, -0.3) * s, Vector3(0.16, 0.05, 0.16) * s, c.darkened(0.1))
+			for x: float in [-1.0, 1.0]: m.ball(Vector3(x * 0.055, 0.88, 0.32) * s, Vector3(0.014, 0.014, 0.012) * s, Color.BLACK).bar(Vector3(x * 0.07, 0, 0) * s, Vector3(x * 0.07, 0.2, 0) * s, 0.02 * s, Color("e8902a")).box(Vector3(x * 0.07, 0.01, 0.05) * s, Vector3(0.09, 0.02, 0.13) * s, Color("e8902a"))
+		"blob":
+			var c := Color.from_hsv(randf(), 0.35, 0.9)
+			m.ball(Vector3(0, 0.12, 0), Vector3(0.15, 0.13, 0.15), c, 0, 0.25)
+			m.ball(Vector3(0, 0.18, 0.12), Vector3(0.045, 0.045, 0.03), Color.WHITE).ball(Vector3(0, 0.18, 0.148), Vector3(0.018, 0.018, 0.01), Color.BLACK)
+	n.add_child(Kit.show(m.done()))
+	return b
+
+
+func _live(b: Dictionary, dt: float, me: Vector3) -> void:
+	var n: Node3D = b.n
+	if not is_instance_valid(n):
+		return
+	n.visible = b.off <= 0.0 and place.seen(n.position)
+	var far := (n.position - me).length()
+	b.fear = maxf(0.0, b.fear - dt)
+	if b.off > 0.0: # flown away for a bit
+		b.off -= dt
+		if b.off <= 0.0:
+			if far > 9.0:
+				n.position = b.home
+			else:
+				b.off = 4.0
+		return
+	match b.kind:
+		"bird":
+			if b.has("up"):
+				b.up += dt
+				n.position += Vector3(b.go.x, 0.85, b.go.z) * dt * 4.6
+				b.wing.visible = true
+				b.wing.rotation.z = sin(b.up * 34.0) * 0.9
+				if b.up > 2.2:
+					b.erase("up")
+					b.wing.visible = false
+					b.off = randf_range(9.0, 22.0)
+				return
+			if far < (1.4 if g.norb.sneaking else 2.9) and not b.has("grid"):
+				var a := (n.position - me).normalized().rotated(Vector3.UP, randf_range(-0.7, 0.7))
+				b.go = a
+				b.up = 0.0
+				n.rotation.y = atan2(a.x, a.z)
+				if far < 4.0: Sound.play("flutter", -12.0, randf_range(0.9, 1.2))
+				return
+		"goose":
+			if _goose(b, dt, me, far):
+				return
+		_:
+			if far < (1.2 if g.norb.sneaking else 2.4) and b.fear <= 0.0 and b.kind != "duck":
+				b.fear = 1.3
+				b.to = n.position + (n.position - me).normalized().rotated(Vector3.UP, randf_range(-0.6, 0.6)) * 5.0
+				if b.kind == "chicken": Sound.play("chitter", -14.0, 0.7)
+				elif b.kind == "raccoon": Sound.play("chitter", -10.0)
+	b.t -= dt
+	if b.t <= 0.0:
+		b.t = randf_range(0.8, 3.4)
+		b.to = b.home + Vector3(randf_range(-2.5, 2.5), 0, randf_range(-2.5, 2.5))
+	_go(b, b.to, (4.4 if b.fear > 0.0 else 0.8), dt)
+
+
+## One step on the ground, hopping, and round nothing: they just stop at walls.
+func _go(b: Dictionary, to: Vector3, pace: float, dt: float) -> void:
+	var n: Node3D = b.n
+	var d := (to - n.position) * Vector3(1, 0, 1)
+	if d.length() < 0.15:
+		n.position.y = 0.0
+		return
+	var was := n.position
+	n.position.y = 0.0
+	n.position = place.slide(n.position, d.normalized() * pace * dt, 0.15)
+	if n.position.distance_to(Vector3(was.x, 0, was.z)) < pace * dt * 0.2:
+		b.to = n.position
+	b.v += dt * pace * (6.0 if b.kind != "goose" else 4.0)
+	n.position.y = absf(sin(b.v)) * (0.06 if b.kind not in ["goose", "duck"] else 0.02)
+	n.rotation = Vector3(0, lerp_angle(n.rotation.y, atan2(d.x, d.z), 1.0 - exp(-dt * 12.0)), sin(b.v) * 0.12 if b.kind in ["goose", "duck", "chicken"] else 0.0)
+
+
+## The goose has decided. True while it is busy with him.
+func _goose(b: Dictionary, dt: float, me: Vector3, far: float) -> bool:
+	var n: Node3D = b.n
+	if g.busy > 0 or g.robot or b.fear > 0.0 or place.inside >= 0:
+		return false
+	if not b.has("mad"):
+		if far < 4.2 and not g.norb.sneaking:
+			b.mad = 7.0
+			Sound.play("honk", -4.0)
+			g.bark(["It's looking at me.", "Nice goose. Nice... it's not a nice goose.", "Don't run. They can smell RUNNING."][int(G.looked.get("goose", 0)) % 3])
+			G.looked["goose"] = int(G.looked.get("goose", 0)) + 1
+		return false
+	b.mad -= dt
+	if b.mad < 0.0 or n.position.distance_to(b.home) > 19.0:
+		b.erase("mad")
+		b.fear = 15.0
+		b.to = b.home
+		b.t = 9.0
+		if far < 8.0: g.bark("That's right. Walk away. ...PLEASE walk away.")
+		return true
+	if fmod(b.mad, 1.7) < dt: Sound.play("honk", -7.0, randf_range(0.9, 1.15))
+	_go(b, me, 3.7, dt)
+	if far < 0.75:
+		b.erase("mad")
+		b.fear = 40.0
+		b.to = b.home
+		b.t = 9.0
+		Sound.play("honk", -2.0, 0.85)
+		_pecked()
+	return true
+
+
+func _pecked() -> void:
+	var it := ""
+	for k: String in G.finds:
+		if int(G.finds[k]) > 0 and Loot.FINDS.has(k) and Loot.FINDS[k][2] != "":
+			it = k
+	g.norb.pose = "panic"
+	Sound.play("bonk", -4.0)
+	g.stage.shake = 0.5
+	G.nerve = maxf(0.0, G.nerve - 0.15)
+	if it != "":
+		G.finds[it] = int(G.finds[it]) - 1
+		g.bark("It BIT me. And it's got my SNACK." if Loot.FINDS[it][2] == "food" else "It's a MUGGING! I'm being mugged by a GOOSE!")
+		g.ui.toast("Goose", "It took: %s." % Loot.FINDS[it][0], Color("ff8a7a"))
+	else:
+		g.bark("OW! I haven't got ANYTHING! I LIVE WITH MY MOTHER!")
+	await g.wait(1.1)
+	if g.norb and g.norb.pose == "panic":
+		g.norb.pose = "stand"
+
+
+# ---------------------------------------------------------------- things that happen
+
+func _bit(n: Node3D, at: Vector3) -> Node3D:
+	place.add_child(n)
+	n.position = at
+	_bits.append(n)
+	return n
+
+
+func _done(id: String) -> void:
+	going = false
+	if G.looked.has("odd_" + id):
+		return
+	G.looked["odd_" + id] = 1
+	for o: Array in ODD:
+		if o[0] == id:
+			g.ui.toast("Unexplained %d of %d: %s" % [odd_count(), ODD.size(), o[1]], o[2], Color("c8a8ff"))
+	Sound.play("clue", -4.0)
+
+
+static func odd_count() -> int:
+	return ODD.filter(func(o: Array) -> bool: return G.looked.has("odd_" + o[0])).size()
+
+
+## A free bit of ground near him, about this far off, that he can see.
+func _near(far: float) -> Vector3:
+	for i in 24:
+		var at := g.norb.position + Vector3(far, 0, 0).rotated(Vector3.UP, randf() * TAU)
+		if at.x < 2 or at.z < 2 or at.x > place.w - 2 or at.z > place.d - 2:
+			continue
+		at = place.nearest_free(at)
+		if place.clear(g.norb.position, at) and (not place.sky or place.room_of(at) < 0):
+			return at
+	return place.nearest_free(g.norb.position + Vector3(1, 0, 1))
+
+
+func happen(id: String) -> void:
+	going = true
+	var here := place
+	var me := g.norb.position
+	match id:
+		"glitch":
+			frozen = 4.0
+			for c: Dictionary in crew: c.p.speed = 0.0
+			for c: Dictionary in crew: c.p.process_mode = Node.PROCESS_MODE_DISABLED
+			Sound.play("static", -14.0)
+			await g.wait(1.6)
+			g.bark("...Did EVERYBODY just stop?")
+			await g.wait(2.6)
+			for c: Dictionary in crew:
+				if is_instance_valid(c.p): c.p.process_mode = Node.PROCESS_MODE_INHERIT
+		"tender":
+			var m := Kit.Mesher.new()
+			m.bar(Vector3(-0.12, 0.05, 0), Vector3(0.12, 0.06, 0.03), 0.055, Color("e0a040"), 14, 0.1, 8, 0.04)
+			var n := _bit(Kit.show(m.done()), _near(1.6) + Vector3(0, 9, 0))
+			while is_instance_valid(n) and n.position.y > 0.0:
+				n.position.y = maxf(0.0, n.position.y - 9.0 * get_process_delta_time())
+				n.rotation.x += get_process_delta_time() * 9.0
+				await get_tree().process_frame
+			if not is_instance_valid(n): return
+			n.rotation.x = 0.0
+			Sound.play("thud", -8.0)
+			await g.wait(0.7)
+			g.bark("A tender. From the SKY. ...It's still WARM.")
+			G.finds["tender"] = int(G.finds.get("tender", 0)) + 1
+			await g.wait(2.2)
+			if is_instance_valid(n): n.queue_free()
+		"shadow":
+			var m := Kit.Mesher.new()
+			m.cyl(Vector3.ZERO, 3.4, 3.4, 0.01, Color(0.01, 0.01, 0.03), 0, 0, 28)
+			var s := Kit.show(m.done())
+			s.material_override = StandardMaterial3D.new()
+			s.material_override.albedo_color = Color(0, 0, 0.03, 0.55)
+			s.material_override.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+			s.material_override.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+			s.material_override.render_priority = 110
+			var n := _bit(s, me + Vector3(-22, 0.06, -6))
+			Sound.play("roll", -10.0, 0.5)
+			var t := 0.0
+			while is_instance_valid(n) and t < 5.2:
+				t += get_process_delta_time()
+				var fast := 9.0 if t < 1.9 or t > 3.4 else 0.6 # it slows down, for a look
+				n.position.x += fast * get_process_delta_time()
+				await get_tree().process_frame
+				if t > 2.4 and t < 2.4 + get_process_delta_time() * 1.5: g.bark("That's a cloud. ...Clouds don't BRAKE.")
+			if is_instance_valid(n): n.queue_free()
+		"lamps":
+			for k in "... --- .-. .-. -.--":
+				if g.place != here: break
+				g.stage._lamps(0.1 if k == " " else 1.6)
+				await g.wait(0.36 if k == "-" else 0.14)
+				g.stage._lamps(0.1)
+				await g.wait(0.12)
+			g.stage.relight()
+			g.bark("That's MORSE. It says... \"sorry\". Sorry for WHAT?")
+			await g.wait(2.0)
+		"grid":
+			var at := _near(4.0)
+			var l: Array = []
+			for i in 16:
+				var b := _beast("bird", at + Vector3((i % 4) * 0.55, 0, (i / 4) * 0.55))
+				b.n.rotation.y = 0.0
+				b.grid = true
+				b.t = 99.0
+				l.append(b)
+				beasts.append(b)
+			await g.wait(1.8)
+			g.bark("They're in a GRID. Nobody's in a grid by ACCIDENT.")
+			await g.wait(3.4)
+			for b: Dictionary in l:
+				b.erase("grid")
+				if is_instance_valid(b.n): b.merge({"go": Vector3(1, 0, -0.6).normalized(), "up": 0.0}, true)
+			Sound.play("flutter", -4.0)
+			await g.wait(2.0)
+			for b: Dictionary in l:
+				if is_instance_valid(b.n): b.n.queue_free()
+				beasts.erase(b)
+		"cow", "ducks", "me":
+			var a := place.nearest_free(me + Vector3(-9, 0, 3.2) if me.x > 12 else me + Vector3(9, 0, 3.2))
+			var z := place.nearest_free(Vector3(me.x * 2 - a.x, 0, a.z))
+			var way := place.path(a, z)
+			var l: Array = []
+			if id == "me":
+				var p := Person.make("him", Game.norb_look())
+				l.append(_bit(p, a))
+			else:
+				for i in (1 if id == "cow" else 9):
+					var n: Node3D = Kit.prop("cow", {}) if id == "cow" else _beast("duck", a).n
+					if n.get_parent(): n.get_parent().remove_child(n)
+					l.append(_bit(n, a))
+			var said := false
+			var gone := 0.0
+			var t := 0.0
+			while not way.is_empty() and t < 22.0 and g.place == here:
+				var dt := get_process_delta_time()
+				t += dt
+				gone += dt * (1.9 if id != "ducks" else 1.3)
+				for i in l.size(): # each a little further back along the same line
+					if not is_instance_valid(l[i]): return
+					var k := clampf((gone - i * 0.55) / 0.5, 0.0, way.size() - 1.001)
+					var q := way[int(k)].lerp(way[mini(int(k) + 1, way.size() - 1)], fmod(k, 1.0))
+					var d: Vector3 = q - l[i].position
+					if Vector2(d.x, d.z).length() > 0.002: l[i].rotation.y = lerp_angle(l[i].rotation.y, atan2(d.x, d.z), 1.0 - exp(-dt * 8.0))
+					l[i].position = q + Vector3(0, absf(sin(gone * 7.0 + i * PI)) * (0.03 if id != "me" else 0.0), 0)
+					l[i].visible = gone - i * 0.55 > 0.0
+					if l[i] is Person: l[i].speed = 1.9
+				if not said and gone > way.size() * 0.25:
+					said = true
+					if id == "me":
+						l[0].speed = 0.0
+						l[0].face_to(g.norb.position)
+						l[0].pose = "hold"
+						await g.wait(1.6)
+						if is_instance_valid(l[0]): l[0].pose = "stand"
+						g.bark("That's ME. ...I've got to stand up STRAIGHTER.")
+					elif id == "cow":
+						Sound.play("moo", -8.0)
+						g.bark("A cow. Walking like she's got an APPOINTMENT.")
+					else:
+						g.bark("Nine ducks. In STEP. That last one's got a LANYARD.")
+				if gone > (way.size() - 1) * 0.5 + (l.size() - 1) * 0.55: break
+				await get_tree().process_frame
+			for n: Node3D in l:
+				if is_instance_valid(n): n.queue_free()
+		"beige":
+			var r: Array = ROADS[place.key][0]
+			for q: Array in ROADS[place.key]:
+				if absf(q[0] - me.z) < absf(r[0] - me.z): r = q
+			for c: Dictionary in cars:
+				if c.r == r:
+					if c.n: c.n.queue_free()
+					c.n = Kit.prop("car", {"c": "b8a684"})
+					place.add_child(c.n)
+					c.n.position = Vector3(clampf(me.x - 11.0 * r[1], 3, r[2] - 3), 0, r[0])
+					c.n.rotation.y = PI / 2 * r[1]
+					c.v = 2.0
+					c.top = 2.0
+					await g.wait(4.0)
+					if c.n and is_instance_valid(c.n):
+						g.bark("NOTHING TO SEE.", c.n)
+						Sound.voice("Agent Taupe", "NOTHING TO SEE.")
+						await g.wait(2.4)
+						c.top = 7.0
+						g.bark("It's got a very nice VOICE. That's how they GET you.")
+		"gnome":
+			var n := _bit(Kit.prop("gnome", {}), _near(2.4))
+			n.rotation.y = atan2(me.x - n.position.x, me.z - n.position.z)
+			await g.wait(1.2)
+			g.bark("Was that gnome THERE?")
+			var t := 0.0
+			while is_instance_valid(n) and t < 14.0 and g.place == here:
+				t += get_process_delta_time()
+				var d := (n.position - g.norb.position).normalized()
+				if t > 2.5 and (g.norb.facing().dot(d) < -0.1 or n.position.distance_to(g.norb.position) > 7.0): break
+				await get_tree().process_frame
+			if is_instance_valid(n): n.queue_free()
+			Sound.play("pick", -10.0)
+			await g.wait(1.4)
+			g.bark("...It's gone. It was there, and now it's GONE.")
+		"wave":
+			frozen = 3.6
+			for c: Dictionary in crew:
+				c.p.speed = 0.0
+				c.p.face_to(me)
+				c.p.pose = "cheer"
+			await g.wait(1.0)
+			g.bark("They're WAVING. ALL of them. What do they KNOW?")
+			await g.wait(2.6)
+			for c: Dictionary in crew:
+				if is_instance_valid(c.p): c.p.pose = c.w.get("pose", "stand")
+		"hum":
+			for i in 5:
+				Sound.play("hum", -9.0)
+				await g.wait(0.75)
+				if i == 2: g.bark("The Hum. It's BACK.")
+			await g.wait(1.0)
+		"confetti":
+			var l: Array = []
+			for i in 46:
+				var m := Kit.Mesher.new()
+				m.box(Vector3.ZERO, Vector3(0.09, 0.01, 0.06), Color.from_hsv(randf(), 0.6, 0.95), 0, 0.2)
+				l.append(_bit(Kit.show(m.done()), me + Vector3(randf_range(-3, 3), randf_range(4, 7), randf_range(-3, 3))))
+			var t := 0.0
+			while t < 6.0 and g.place == here:
+				var dt := get_process_delta_time()
+				if t < 2.6 and t + dt >= 2.6: g.bark("Confetti. Who's CELEBRATING? ...This one says \"SOON\".")
+				t += dt
+				for i in l.size():
+					var n: Node3D = l[i]
+					if is_instance_valid(n) and n.position.y > 0.03:
+						n.position += Vector3(sin(t * 2.0 + i), -1.6, cos(t * 1.7 + i)) * dt
+						n.rotation += Vector3(3, 2, 4) * dt
+				await get_tree().process_frame
+			for n: Variant in l:
+				if is_instance_valid(n): n.queue_free()
+	if g.place == here:
+		_done(id)
+	going = false

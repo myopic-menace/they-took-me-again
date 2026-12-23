@@ -889,11 +889,12 @@ func people(p: String) -> void:
 			pl.person("Dad", 12.2, 2.4, 180)
 	if p == "basement" and at_least("signs"):
 		pl.unlock("storage_door")
+	g.life.fill()
 
 
 ## 1 to 6 are the chapters of the story, 7 is everything after it.
 func chapter() -> int:
-	return steps[mini(G.step, steps.size() - 1)].ch
+	return steps[mini(G.step, steps.size() - 1)].ch if not steps.is_empty() else 0
 
 
 const CHATS := {
@@ -950,6 +951,9 @@ const CHATS := {
 
 
 func _chat(who: String) -> void:
+	if Life.WHO.has(who):
+		await g.life.chat(who)
+		return
 	g.face(g.place.folk[who], g.norb)
 	var all: Array = CHATS.get(who, [["..."]])
 	var ch := clampi(chapter() - 1, 0, all.size() - 1)

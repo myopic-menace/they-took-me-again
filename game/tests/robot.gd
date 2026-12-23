@@ -10,6 +10,9 @@ var cases := false # solve every town case as soon as they open
 var party := false
 var air := false
 var loot := false
+var life := false
+var life_on := false
+var where: PackedStringArray = [] # --life=farm,mall does only those
 var only: PackedStringArray = [] # --case=pie,santa plays just these, after the story
 var film := "" # folder for pictures
 var lines := 0
@@ -31,6 +34,10 @@ func _ready() -> void:
 		if a == "--air": # every episode of the radio show
 			air = true
 			cases = true
+		if a.begins_with("--life"): # everybody passing, and everything odd
+			life = true
+			where = a.get_slice("=", 1).split(",") if "=" in a else PackedStringArray()
+			cases = true
 		if a == "--loot": # every drawer there is
 			loot = true
 			cases = true
@@ -45,7 +52,7 @@ func _ready() -> void:
 ## Something is on screen that a player would read. With --film, take its picture.
 func seen(what: String) -> void:
 	lines += 1
-	if film == "" or (what == "say" and lines % 5 != 2):
+	if film == "" or life_on or (what == "say" and lines % 5 != 2):
 		await get_tree().process_frame
 		return
 	await snap(what)
@@ -110,6 +117,56 @@ func _air() -> void:
 	Game.leave()
 
 
+## Hears out everyone who is only passing, and makes every odd thing happen.
+func _life() -> void:
+	set_process(false)
+	life_on = true
+	g.lock()
+	for k: String in ["pudding", "farm", "east", "mall", "hill", "lake", "under", "con", "home", "moon"]:
+		if not where.is_empty() and k not in where:
+			continue
+		var p := g.get_place(k)
+		await g.go(k, {"pudding": Vector3(60, 0, 44), "farm": "field"}.get(k, p.spots.keys()[0]))
+		g.ui.fade(0.0, 0.0)
+		for c: Dictionary in g.life.crew.duplicate():
+			g.norb.position = p.nearest_free(c.p.position + Vector3(0.8, 0, 0.8))
+			for l: String in Life.PASSING.get(c.who, []):
+				check_voice(c.who, l)
+			for i in Life.TALKS[c.who].size() if film == "" else 0:
+				await g.life.chat(c.who)
+		for c: Dictionary in g.life.crew if film != "" else []:
+			g.norb.position = p.nearest_free(c.p.position + Vector3(1.2, 0, 0.4))
+			g.place.enter(g.norb.position)
+			c.said = 0.0
+			await get_tree().process_frame
+			await get_tree().process_frame
+			await snap("who-" + c.who.replace(" ", ""))
+		for o: Array in Life.ODD if film == "" or not where.has("nobody") else []:
+			if k in o[3] and not G.looked.has("odd_" + o[0]):
+				var done := [false]
+				(func() -> void:
+					await g.life.happen(o[0])
+					done[0] = true).call()
+				var t := 0
+				while not done[0] and t < 1200:
+					await get_tree().process_frame
+					t += 1
+					if film != "" and t in [60, 100]:
+						await snap("odd-" + o[0])
+				if not done[0]:
+					fail("nothing came of " + o[0])
+					return
+		for i in 60:
+			await get_tree().process_frame
+		if film != "":
+			await snap("life-" + k)
+	if where.is_empty() and Life.odd_count() < Life.ODD.size():
+		fail("something odd never happened")
+		return
+	print("ROBOT DONE")
+	Game.leave()
+
+
 ## Goes through every drawer in the world, and should come out with every hat.
 func _loot() -> void:
 	set_process(false)
@@ -140,6 +197,10 @@ func _process(dt: float) -> void:
 	if not g.playing or g.story.now.is_empty():
 		return
 	var id: String = g.story.now.id
+	if life and g.busy == 0:
+		life = false
+		_life()
+		return
 	if loot and g.busy == 0:
 		loot = false
 		_loot()
