@@ -218,6 +218,9 @@ func _loot() -> void:
 				n += 1
 	var all := str(Loot.FINDS.keys().filter(func(q: String) -> bool: return not G.finds.has(q)))
 	print("DRAWERS ", n, ", hats ", Loot.hats_found(), ", kinds ", G.finds.size(), ", shiny ", Loot.count())
+	for h: Array in Loot.HATS:
+		if h[3] == "won" and h[0] not in G.owned: # these come from cases
+			G.owned.append(h[0])
 	if Loot.hats_found() < Loot.HATS.size() - 1 or all != "[]": # the last hat is a trade
 		fail("something can't be found: " + all)
 		return
