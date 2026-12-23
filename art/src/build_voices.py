@@ -186,7 +186,7 @@ def lines():
         if who in CAST and re.search('[A-Za-z]', line):
             found[key(who, line)] = (who, line)
 
-    story = read('story.gd') + '\n' + read('wednesday.gd') + '\n' + read('moon.gd') + '\n' + read('mayor.gd') + '\n' + read('school.gd') + '\n' + read('nightsky.gd')
+    story = read('story.gd') + '\n' + read('wednesday.gd') + '\n' + read('moon.gd') + '\n' + read('mayor.gd') + '\n' + read('school.gd') + '\n' + read('nightsky.gd') + '\n' + read('noel.gd')
     for src in (story, read('game.gd'), read('cases.gd'), read('chores.gd'), read('onair.gd'), read('life.gd')):
         for row in src.split('\n'):
             m = re.search(r'\bsay\(' + STR + r', (.*)', row)
@@ -218,6 +218,10 @@ def lines():
         if m:
             for s in re.findall(STR, m.group(2)):
                 add(m.group(1), s)
+    noel = read('noel.gd')
+    for row in noel[noel.index('const SHUT'):noel.index('var s: Story')].split('\n'):
+        for l in re.findall(STR + ': ' + STR, row):
+            add('Norb', l[1])
     tips = read('tips.gd')
     for m in re.finditer(r'\t\["\w+", ' + STR + ', ' + STR + ', ' + STR + ', ' + STR + r',\n(.*)\n(.*)\n', tips):
         add(m.group(2), m.group(3))
@@ -298,7 +302,7 @@ def lines():
     for s in re.findall(STR, chores[chores.index('static func furnish'):chores.index('G.owned and not')]):
         if ' ' in s and s[-1:] in '.!?':
             add('Norb', s)
-    places = read('places.gd') + '\n' + read('places2.gd') + '\n' + read('places3.gd') + '\n' + read('places4.gd') + '\n' + read('places5.gd') + '\n' + read('places6.gd') + '\n' + read('places7.gd') + '\n' + read('places8.gd') + '\n' + read('places9.gd') + '\n' + read('places10.gd')
+    places = read('places.gd') + '\n' + read('places2.gd') + '\n' + read('places3.gd') + '\n' + read('places4.gd') + '\n' + read('places5.gd') + '\n' + read('places6.gd') + '\n' + read('places7.gd') + '\n' + read('places8.gd') + '\n' + read('places9.gd') + '\n' + read('places10.gd') + '\n' + read('places11.gd')
     for s in re.findall(r'\bu\([^,]+, ' + STR + ', ' + STR, places):
         add('Norb', s[1])
     for s in re.findall(r'"lock": ' + STR, places):

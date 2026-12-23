@@ -258,7 +258,8 @@ func _make_talk() -> void:
 # ---------------------------------------------------------------- talking
 
 func _set_face(who: String) -> void:
-	var sig := who + str(G.looks if who == "Norb" else str(G.did("z_suited"))) + G.hero
+	var here: Person = Game.me.place.folk.get(who) if Game.me.place else null # as they're dressed today
+	var sig := who + str(G.looks if who == "Norb" else str(G.did("z_suited"))) + G.hero + (str(here.look.hash()) if here else "")
 	if sig == _face_who:
 		return
 	_face_who = sig
@@ -278,7 +279,7 @@ func _set_face(who: String) -> void:
 		cam.size = 1.1
 		cam.look_at_from_position(up + Vector3(1.1, 1.75, 3.2), up + Vector3(0, 1.22, 0.7))
 	elif Cast.LOOKS.has(who) or who == "Norb" or who.begins_with("Agent"):
-		var l: Dictionary = Game.norb_look() if who == G.hero else Cast.look(who)
+		var l: Dictionary = Game.norb_look() if who == G.hero else here.look if here else Cast.look(who)
 		_face_person = Person.make(who, l)
 		_face_root.add_child(_face_person)
 		var y: float = (1.62 if not _face_person.alien else 1.34) * _face_person.tall

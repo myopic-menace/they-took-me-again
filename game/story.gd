@@ -28,6 +28,10 @@ func let_go() -> void:
 
 
 func _init() -> void:
+	_all()
+
+
+func _all() -> void:
 	wed = Wednesday.new(self)
 	var parts := [[1, _one()], [2, _two()], [3, _three() + wed.steps()], [4, _four()], [5, _five()], [6, _six()], [7, Zibs.new(self).steps()], [7, Mayor.new(self).steps()], [7, Moms.new(self).steps()], [7, School.new(self).steps()]]
 	for l: Array in parts:
@@ -37,6 +41,17 @@ func _init() -> void:
 
 
 # ================================================================ the machinery
+
+## The main story, or the Christmas one.
+func tell(which: String) -> void:
+	G.special = which
+	G.path = Noel.PATH if which == "claus" else G.PATH
+	steps = []
+	if which == "claus":
+		steps = Noel.new(self).steps()
+		for q: Dictionary in steps: q["ch"] = 1
+	else: _all()
+
 
 func start() -> void:
 	Dreams.on = ""
@@ -139,7 +154,7 @@ func _enter(fresh := false) -> void:
 
 
 func _door_of(p: String) -> String:
-	return {"basement": "room", "pudding": "hall", "farm": "arrive", "ship": "corridor", "home": "arrive", "zib": "stairs", "audit": "door", "moon": "parking", "mall": "bus", "hill": "bus", "east": "bus", "lanes89": "door", "dream": "agree", "school": "door", "bunker": "landing", "con": "door", "lake": "bus", "under": "ladder", "fair": "bus", "office": "door"}[p]
+	return {"basement": "room", "noelbase": "room", "noelroof": "ladder", "noel": "living", "pudding": "hall", "farm": "arrive", "ship": "corridor", "home": "arrive", "zib": "stairs", "audit": "door", "moon": "parking", "mall": "bus", "hill": "bus", "east": "bus", "lanes89": "door", "dream": "agree", "school": "door", "bunker": "landing", "con": "door", "lake": "bus", "under": "ladder", "fair": "bus", "office": "door"}[p]
 
 
 func done(flag: String) -> void:
@@ -165,8 +180,11 @@ func _check() -> void:
 func _next() -> void:
 	while g.busy > 0:
 		await get_tree().process_frame
+	var was := steps
 	if now.has("after"):
 		await now.after.call()
+	if not is_same(was, steps) or G.step >= steps.size() - 1: # that was the end of it
+		return
 	G.step += 1
 	_enter()
 
@@ -176,6 +194,9 @@ func use(id: String) -> void:
 		await Dreams.use(self, id)
 		return
 	var on: Dictionary = now.get("on", {})
+	if G.special != "" and not on.has(id) and id in Noel.SHUT:
+		g.bark(Noel.SHUT[id])
+		return
 	var c := case_at(id)
 	# somebody the story has words for, but the case he is following needs more
 	if on.has(id) and (c == "" or c != G.follow or id == goal_id()):

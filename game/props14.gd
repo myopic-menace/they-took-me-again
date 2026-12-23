@@ -182,5 +182,4 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 			m.bar(v(-0.5, 0.65, 0.12), v(-0.4, 0.75, 0.1), 0.11, Color("c83a3a"), 0, 0, 10).bar(v(0.0, 1.13, 0.0), v(0.1, 1.23, -0.02), 0.1, Color("b8b0a0"), 15, 0, 10)
 			m.box(v(0.3, 0.02, 0.45), v(0.3, 0.04, 0.22), Color("f0e8d0")).box(v(-0.35, 0.09, 0.42), v(0.16, 0.18, 0.16), Color("2a8a4a"))
 		_:
-			push_error("no such prop: " + kind)
-			m.box(v(0, 0.5, 0), v(1, 1, 1), Color.MAGENTA)
+			Props15.build(kind, m, o)

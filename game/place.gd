@@ -13,6 +13,8 @@ var sky := true # false aboard ships and underground
 var tint := Color("8fa0c8") # the light that is always there
 var glow := 0.35 # how strong it is
 var tune := "" # music
+var snow := false # under a foot of it
+var _white: ImageTexture # where it lies: everywhere there is no roof
 var rooms: Array[Dictionary] = []
 var room_at := PackedInt32Array()
 var edges := {} # Vector3i(x, z, dir): dir 0 lies along x on the north side of the tile, 1 along z on its west side
@@ -155,7 +157,7 @@ func put(kind: String, x: float, z: float, turn := 0.0, o := {}, use := {}) -> N
 		n.scale = Vector3.ONE * float(use["s"])
 	_still.add_child(n)
 	var s: Vector3 = n.get_meta("size")
-	if kind in ["poster", "picture", "clock", "notice", "nowserving", "window", "board", "cork", "phone", "curtain"]:
+	if kind in ["poster", "picture", "clock", "notice", "nowserving", "window", "board", "cork", "phone", "curtain", "eaves", "wreath"]:
 		n.set_meta("wall", true)
 	if not use.get("free", false) and s.x > 0.0 and s.z > 0.15 and use.get("y", 0.0) < 0.8:
 		block(n.position, s, turn, n)
@@ -274,6 +276,13 @@ func finish() -> void:
 			var side := absf(n.basis.z.normalized().x) > 0.7
 			hang = [rooms[r].house, 1 if side else 0, roundi(n.position.x if side else n.position.z)]
 		_indoors.append([n, cell(at), hang])
+	if snow:
+		var im := Image.create(w, d, false, Image.FORMAT_R8)
+		for z in d:
+			for x in w: im.set_pixel(x, z, Color.WHITE if room_at[z * w + x] < 0 else Color.BLACK)
+		_white = ImageTexture.create_from_image(im)
+		_tufts.clear()
+		add_child(Places11.Flakes.new())
 	if not _tufts.is_empty():
 		var mm := MultiMesh.new()
 		mm.transform_format = MultiMesh.TRANSFORM_3D
@@ -300,6 +309,7 @@ func _make_ground() -> void:
 				for i in range(cx, mini(cx + 16, w)):
 					var c := _ground_c[j * w + i]
 					var p := _ground_p[j * w + i]
+					if c.a == 0.0: continue
 					m.quad(Vector3(i, 0, j + 1), Vector3(i + 1, 0, j + 1), Vector3(i + 1, 0, j), Vector3(i, 0, j), c, p, 0.0, Vector2(i, -j - 1))
 					if p == 6 and room_at[j * w + i] < 0 and rng.randf() < 0.3:
 						_tufts.append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3.ONE * rng.randf_range(0.6, 1.15)), Vector3(i + rng.randf(), 0, j + rng.randf())))
@@ -725,6 +735,8 @@ func enter(at: Vector3) -> void:
 	rs.global_shader_parameter_set("vision_b", _tex[0])
 	rs.global_shader_parameter_set("vision_rect", Vector4(0, 0, w, d))
 	rs.global_shader_parameter_set("open_sky", 0.85 if sky else 0.0)
+	rs.global_shader_parameter_set("snow", 1.0 if snow else 0.0)
+	if snow: rs.global_shader_parameter_set("snow_mask", _white)
 	_mix = 1.0
 	for i in 6:
 		_look(0.2, at)

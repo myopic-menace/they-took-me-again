@@ -127,6 +127,7 @@ const HATS := [
 	["pillow", "The Pillow Hat", "First prize for not buying a mattress. It's a small mattress.", "won"],
 	["asbestos", "The Flameproof Fedora", "For the comments. It's rated up to three hundred replies.", "won"],
 	["petder", "His Own Small Hat", "He sent it from Florida. He's doing well. He's very GOLDEN.", "won"],
+	["clausfedora", "The Claus", "It was in the chimney. It's warm. It's ALWAYS warm.", "won"],
 	["stargazer", "The Astronomer", "It's got the whole sky on. Dale's near the back.", "won"],
 	["nightcap", "The Nightcap", "It's for sleeping in. I've gone to the STORE in it.", "won"],
 	["boater", "The Campaign Boater", "Two hundred and six people voted for what's under this.", "won"],

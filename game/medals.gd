@@ -93,6 +93,11 @@ static func won() -> int:
 
 ## Hands out one, if there's one due. Called every few seconds, when nothing else is happening.
 static func give(g: Game) -> void:
+	if Settings.claus and "clausfedora" not in G.owned and G.did("daylight"):
+		G.owned.append("clausfedora")
+		Sound.play("win")
+		g.ui.toast("New hat: The Claus", "It's in his coat. He doesn't know how it got there.", Color("ff8a7a"))
+		return
 	var due := LIST.keys().filter(func(k: String) -> bool: return not G.looked.has("medal_" + k) and earned(k))
 	if due.size() > 4: # a coat that's older than the medals are
 		for k: String in due: G.looked["medal_" + k] = 1

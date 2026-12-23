@@ -2,8 +2,8 @@ class_name Game
 extends Control
 ## Runs the game: moves Norb, finds what he can use, keeps the guards honest, and gives the story its verbs.
 
-const VERSION := "0.16.0"
-const ZOOM := {"pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "fair": 14.0, "lanes89": 13.0, "dream": 11.5, "school": 12.5, "under": 12.0, "ship": 12.0, "audit": 14.0}
+const VERSION := "0.17.0"
+const ZOOM := {"pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "fair": 14.0, "lanes89": 13.0, "dream": 11.5, "school": 12.5, "noel": 12.5, "noelroof": 13.0, "under": 12.0, "ship": 12.0, "audit": 14.0}
 static var me: Game
 
 var stage: Stage
@@ -107,6 +107,9 @@ func _ready() -> void:
 	torch.light_color = Color("fff0d0")
 	torch.shadow_enabled = true
 	torch.light_specular = 0.0
+	if "--claus" in args:
+		G.wipe()
+		story.tell("claus")
 	if "--from" in " ".join(args):
 		for a in args:
 			if a.begins_with("--from="):
@@ -149,10 +152,12 @@ func title() -> void:
 	stage.focus = Vector3(18, 0, 30)
 	Sound.music("title")
 	_hover(Vector3(15.5, 7.2, 27.5))
+	story.tell("")
 	var rows: Array = []
 	if not G.saved().is_empty():
 		rows.append(["Continue", _continue])
 	rows.append(["New game", _new])
+	rows.append(["The Claus File: a Christmas special", _claus])
 	rows.append(["Settings", func() -> void: settings()])
 	rows.append(["Quit", func() -> void: leave()])
 	_title = TitlePage.new({"rows": rows, "left": true, "shade": 0.0})
@@ -182,6 +187,23 @@ func _new() -> void:
 		ui.over.add_child(m)
 	else:
 		_begin_new()
+
+
+## One night in December. It's got its own saved game, so it can be played at any time.
+func _claus() -> void:
+	story.tell("claus")
+	if G.saved().is_empty() or robot:
+		_begin_claus()
+		return
+	var shut := func() -> void:
+		story.tell("")
+		_shut()
+	ui.over.add_child(Mini.Menu.new({"head": "THE CLAUS FILE", "sub": "He was in the middle of something.", "back": shut, "rows": [["Carry on", func() -> void: _shut(); G.restore(); _from_title()], ["From the start", func() -> void: _shut(); _begin_claus()], ["Not now", shut]]}))
+
+
+func _begin_claus() -> void:
+	G.wipe()
+	_from_title()
 
 
 func _begin_new() -> void:
@@ -265,6 +287,10 @@ func _leave() -> void:
 	if place:
 		for n: String in place.folk.keys():
 			place.drop(n)
+	if norb and is_instance_valid(norb): # or he would still be standing there when he came back
+		if torch.get_parent() == norb:
+			norb.remove_child(torch)
+		norb.queue_free()
 	norb = null
 	guards.clear()
 	locker = ""
@@ -822,7 +848,7 @@ func _process(dt: float) -> void:
 		norb.position.y = 4.0 * _bounce * (1.0 - _bounce) * clampf(0.2 + norb.speed * 0.09, 0.2, 0.6)
 	life.tick(dt)
 	_medal += dt
-	if _medal > 7.0 and busy == 0:
+	if _medal > 7.0 and busy == 0 and G.special == "":
 		_medal = 0.0
 		Medals.give(self)
 	place.tick(dt, norb.position)
@@ -1038,6 +1064,8 @@ func _unhandled_input(e: InputEvent) -> void:
 		norb.sneaking = not norb.sneaking
 	elif e.is_action_pressed("g_pause"):
 		pause()
+	elif G.special != "" and (e.is_action_pressed("g_board") or e.is_action_pressed("g_photo") or e.is_action_pressed("g_bag") or e.is_action_pressed("g_map")):
+		bark(["Not tonight. Tonight there's only ONE file.", "I don't need that. I need COCOA. I mean COFFEE."].pick_random())
 	elif G.hero != "Norb" and (e.is_action_pressed("g_board") or e.is_action_pressed("g_photo") or e.is_action_pressed("g_bag") or e.is_action_pressed("g_map")):
 		bark(Story.other().FILES)
 	elif e.is_action_pressed("g_map") and place.key in Atlas.NOTES:

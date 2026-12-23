@@ -22,6 +22,7 @@ part air --from=after --air & pids+=($!)
 part life --from=after --life & pids+=($!)
 part tips --from=after --tips & pids+=($!)
 part web --from=after --web & pids+=($!)
+part claus --claus & pids+=($!)
 part dreams --from=after --dreams & pids+=($!)
 part drawers --from=after --loot & pids+=($!)
 bad=0

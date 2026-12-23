@@ -54,6 +54,8 @@ const THOUGHTS := [
 ]
 const PATH := "user://save.json"
 
+var path := PATH # or the Christmas one
+var special := "" # a story of its own, told apart from the main one: "claus"
 var chapter := 0 # which chapter the story is in, 7 after the end
 var step := 0
 var step_id := "" # its name, so a save still fits when the story grows
@@ -119,18 +121,18 @@ func save() -> void:
 	var d := {}
 	for k: String in KEPT:
 		d[k] = get(k)
-	var f := FileAccess.open(PATH + ".new", FileAccess.WRITE)
+	var f := FileAccess.open(path + ".new", FileAccess.WRITE)
 	if f == null:
 		return
 	f.store_string(JSON.stringify(d))
 	f.close()
-	DirAccess.rename_absolute(PATH + ".new", PATH)
+	DirAccess.rename_absolute(path + ".new", path)
 
 
 func saved() -> Dictionary:
-	if not FileAccess.file_exists(PATH):
+	if not FileAccess.file_exists(path):
 		return {}
-	var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(PATH))
+	var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
 	return d if d is Dictionary and d.has("step") else {}
 
 

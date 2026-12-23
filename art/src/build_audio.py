@@ -305,6 +305,50 @@ def town():
     t.save('town', 0.2)
 
 
+def abc(s):
+    """A tune written small: letters and lengths, with : for beats."""
+    return [(None if x.split(':')[0] == '-' else x.split(':')[0], float(x.split(':')[1])) for x in s.split()]
+
+
+def carol():
+    # God Rest Ye Merry, Gentlemen (traditional), played by somebody who suspects the gentlemen
+    t = Tune(76, 112)
+    one = 'E4:1 E4:1 B4:1 B4:1 A4:1 G4:1 F#4:1 E4:1 D4:1 E4:1 F#4:1 G4:1 A4:1 B4:3 '
+    tune = abc(one + one + 'B4:1 C5:1 A4:1 B4:1 C5:1 D5:1 E5:1 B4:1 A4:1 G4:1 E4:1 F#4:1 G4:1 A4:2 G4:1 A4:1 B4:2 C5:1 B4:1 B4:1 A4:1 G4:1 F#4:1 E4:2 G4:1 F#4:1 A4:2 G4:1 A4:1 B4:1 C5:1 D5:1 E5:1 B4:1 A4:1 G4:1 F#4:1 E4:3')
+    t.add(theremin(tune, t.beat, 76 * t.beat), 0, 0.075, 0.15)
+    k = 0
+    for n, d in tune:
+        if n:
+            t.add(pluck(hz(midi(n)), d * t.beat, 0.7), k, 0.12, -0.3)
+        k += d
+    for i, c in enumerate(['E2', 'E2', 'C2', 'B1', 'E2', 'E2', 'C2', 'B1', 'A1', 'D2', 'E2', 'D2', 'G2', 'E2', 'C2', 'A1', 'B1', 'E2', 'E2']):
+        for q, d in ((1, 0), (2, 7), (3, 12), (4, 7)):
+            if i * 4 + q < 76:
+                t.add(bass(hz(midi(c) + (12 if midi(c) < 36 else 0) + d), 0.34), i * 4 + q, 0.4)
+    for k in np.arange(1, 75, 1.0): # sleigh bells. Whose?
+        x = tt(0.22)
+        c = sum(np.sin(2 * np.pi * f * x) for f in (5230, 6120, 7410, 8850)) * np.exp(-x * 26) * (0.6 if k % 2 else 1.0)
+        t.add(c, k, 0.02, 0.45)
+    t.save('carol', 0.5, 0.12)
+
+
+def silent():
+    # Silent Night (Gruber, 1818), on a music box in a dark living room
+    t = Tune(72, 78)
+    g = 'G4:1.5 A4:.5 G4:1 E4:3 '
+    tune = abc(g * 2 + 'D5:2 D5:1 B4:3 C5:2 C5:1 G4:3 A4:2 A4:1 C5:1.5 B4:.5 A4:1 ' + g + 'A4:2 A4:1 C5:1.5 B4:.5 A4:1 ' + g + 'D5:2 D5:1 F5:1.5 D5:.5 B4:1 C5:3 E5:3 C5:1.5 G4:.5 E4:1 G4:1.5 F4:.5 D4:1 C4:6')
+    k = 0
+    for n, d in tune:
+        if n:
+            f = hz(midi(n) + 12)
+            x = tt(min(3.0, d * t.beat + 1.2))
+            t.add((np.sin(2 * np.pi * f * x) + 0.35 * np.sin(2 * np.pi * f * 3.01 * x) * np.exp(-x * 5)) * np.exp(-x * 2.2), k, 0.13, 0.1)
+        k += d
+    for i, c in enumerate(['C3+G3+E4'] * 4 + ['G2+D3+B3'] * 2 + ['C3+G3+E4'] * 2 + ['F2+C3+A3'] * 2 + ['C3+G3+E4'] * 2 + ['F2+C3+A3'] * 2 + ['C3+G3+E4'] * 2 + ['G2+D3+B3'] * 2 + ['C3+G3+E4'] * 3 + ['G2+D3+B3'] + ['C3+G3+E4'] * 2):
+        t.line(pad, f'{c}:3', 0.045, i * 3)
+    t.save('silent', 0.45, 0.16)
+
+
 def night():
     # crickets, a long porch, and something up there
     t = Tune(48, 66)
@@ -709,7 +753,7 @@ def sounds():
         put('sounds', k, x)
 
 
-ALL = [title, town, night, basement, farm, ship, homeworld, tense, audit, moon, mall, hill, lake, under, dream, school, sounds]
+ALL = [title, town, night, basement, farm, ship, homeworld, tense, audit, moon, mall, hill, lake, under, dream, school, carol, silent, sounds]
 if __name__ == '__main__':
     want = sys.argv[1:]
     for f in ALL:

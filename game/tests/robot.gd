@@ -346,6 +346,7 @@ func _process(dt: float) -> void:
 			if i % 4 != half - 1 and all[i].id != "last":
 				G.cases[all[i].id] = -1
 				G.flags["case_" + all[i].id] = true
+				if all[i].id == "diploma": G.flags["diploma"] = true # he's been to school
 		half = 0
 	if id != last:
 		last = id
@@ -383,6 +384,7 @@ func _process(dt: float) -> void:
 		for c: Dictionary in Cases.LIST + Chores.LIST:
 			if not Cases.next(c.id).is_empty():
 				G.follow = c.id
+				print("CASE ", c.id)
 				break
 	if cases and g.story.case_id() != "":
 		to = g.story.case_id()
