@@ -304,6 +304,9 @@ func _weather() -> void:
 	for q: Array in Weather.SHAPES:
 		check_voice("Norb", q[1][0][1])
 		check_voice("Norb", q[2][0][1])
+	for q: Array in Gossip.LIST: # and what everybody says about the rest of it
+		if Cases.find(q[1]).is_empty() or not (Cast.look(q[0]) as Dictionary).size() > 0: fail("gossip about " + q[1])
+		await g.talk(q[2])
 	G.cases["forecast"] = -1
 	for kind: String in ["rain", "storm", "fog", "nuggets"]:
 		var said := 0

@@ -1227,6 +1227,7 @@ const CHATS := {
 
 func _chat(who: String) -> void:
 	var wx := g.weather.small_talk(who)
+	if wx.is_empty() and G.hero == "Norb": wx = Gossip.next(who)
 	if not wx.is_empty():
 		g.face(g.place.folk[who], g.norb)
 		await g.talk(wx)
