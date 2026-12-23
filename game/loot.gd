@@ -331,11 +331,12 @@ static func icon(m: Mini, at: Vector2, id: String) -> void:
 # ================================================================ his pockets
 class Pockets extends Mini:
 	## Five pages: what the story gave him, what he's found, every hat, his medals, and himself.
-	const PAGES := ["POCKETS", "FOUND THINGS", "HATS", "MEDALS", "HIMSELF"]
+	const PAGES := ["POCKETS", "FOUND THINGS", "HATS", "MEDALS", "HIMSELF", "PAPER"]
 	var page := 0
 	var at_ := 0
 	var top := 0
 	var said := ""
+	var sheet: Texture2D = Art.pic("prints")
 	var filling := false # in the form about himself
 
 	func auto() -> void:
@@ -346,6 +347,8 @@ class Pockets extends Mini:
 			return G.items
 		if page == 3:
 			return Medals.LIST.keys()
+		if page == 5: # what he's found comes first
+			return Prints.LIST.keys().filter(func(k: String) -> bool: return G.looked.has("pr_" + k)) + Prints.LIST.keys().filter(func(k: String) -> bool: return not G.looked.has("pr_" + k))
 		if page == 4:
 			return Traits.SKILLS.map(func(q: Array) -> String: return q[0]) + G.traits + (["dreams"] if Dreams.dreamed() > 0 else [])
 		if page == 1:
@@ -391,6 +394,16 @@ class Pockets extends Mini:
 			if page == 0: end()
 			return
 		var id: String = l[at_]
+		if page == 5:
+			if not G.looked.has("pr_" + id):
+				said = "I haven't read that one. I can FEEL it."
+				return
+			Sound.voice("Norb", Prints.LIST[id][6])
+			filling = true
+			await Game.me.play(Prints.Page.new({"id": id}))
+			Sound.stop_voice()
+			filling = false
+			return
 		if page == 3:
 			said = "I pinned it on myself. There was a CEREMONY." if G.looked.has("medal_" + id) else "I've already picked the ribbon."
 			return
@@ -421,7 +434,7 @@ class Pockets extends Mini:
 			Sound.play("bonk", -10.0)
 
 	func tab(k: int) -> Rect2:
-		return Rect2(area.position + Vector2(20 + k * 110, 56), Vector2(106, 32))
+		return Rect2(area.position + Vector2(20 + k * 98, 56), Vector2(95, 32))
 
 	func spot(i: int) -> Rect2:
 		return Rect2(area.position + Vector2(28 + (i % 4) * 128, 98 + (i / 4) * 98), Vector2(120, 92))
@@ -441,8 +454,8 @@ class Pockets extends Mini:
 
 	func _draw() -> void:
 		var l := list()
-		frame("HIS COAT", {0: "[%s] and [%s]: turn the page. %s: close", 1: "[%s] and [%s]: turn the page. %s: close. %s: eat it", 2: "[%s] and [%s]: turn the page. %s: close. %s: put it on", 3: "[%s] and [%s]: turn the page. %s: close", 4: "[%s] and [%s]: turn the page. %s: close. %s: fill in the form" if G.traits.is_empty() else "[%s] and [%s]: turn the page. %s: close"}[page] % ([Controls.key("prev"), Controls.key("next"), Controls.key("back")] + ([Controls.key("use")] if page in [1, 2] or (page == 4 and G.traits.is_empty()) else [])))
-		for k in 5:
+		frame("HIS COAT", {0: "[%s] and [%s]: turn the page. %s: close", 1: "[%s] and [%s]: turn the page. %s: close. %s: eat it", 2: "[%s] and [%s]: turn the page. %s: close. %s: put it on", 3: "[%s] and [%s]: turn the page. %s: close", 5: "[%s] and [%s]: turn the page. %s: close. %s: read it", 4: "[%s] and [%s]: turn the page. %s: close. %s: fill in the form" if G.traits.is_empty() else "[%s] and [%s]: turn the page. %s: close"}[page] % ([Controls.key("prev"), Controls.key("next"), Controls.key("back")] + ([Controls.key("use")] if page in [1, 2, 5] or (page == 4 and G.traits.is_empty()) else [])))
+		for k in PAGES.size():
 			draw_rect(tab(k), Color("24352d") if k == page else Color("1b1e20"))
 			middle(tab(k).get_center() + Vector2(0, 7), PAGES[k], 17, UI.GREEN if k == page else UI.DIM, Kit.bold)
 		if l.is_empty():
@@ -455,7 +468,9 @@ class Pockets extends Mini:
 			if j >= l.size():
 				continue
 			var id: String = l[j]
-			if page == 3:
+			if page == 5:
+				Prints.small(self, sheet, Rect2(r.position + Vector2(4, 4), r.size - Vector2(8, 8)), id, G.looked.has("pr_" + id))
+			elif page == 3:
 				var has := G.looked.has("medal_" + id)
 				Medals.icon(self, r.position + Vector2(60, 34), 0.8, id, has)
 				label(r, Medals.LIST[id][0] if has else "?", UI.TEXT if has else UI.DIM, 82.0)
@@ -482,7 +497,8 @@ class Pockets extends Mini:
 		if at_ < l.size():
 			var it: Array
 			var id: String = l[at_]
-			if page == 3: it = [Medals.LIST[id][0], Medals.LIST[id][1]] if G.looked.has("medal_" + id) else ["Not yet", Medals.LIST[id][2]]
+			if page == 5: it = [Prints.LIST[id][0], "%d of %d found" % [Prints.found(), Prints.LIST.size()]] if G.looked.has("pr_" + id) else ["Something to read", Prints.rough(id)]
+			elif page == 3: it = [Medals.LIST[id][0], Medals.LIST[id][1]] if G.looked.has("medal_" + id) else ["Not yet", Medals.LIST[id][2]]
 			elif page == 4 and id == "dreams": it = ["Dream journal", "\n".join(Dreams.LIST.filter(func(d: Dictionary) -> bool: return G.looked.has("dream_" + d.id)).map(func(d: Dictionary) -> String: return d.title.replace("The One ", "... ")))]
 			elif page == 4 and at_ < Traits.SKILLS.size(): it = ["%s: %d" % [Traits.SKILLS[at_][1], Traits.level(id)], Traits.SKILLS[at_][2]]
 			elif page == 4: it = [Traits.find(id)[1], Traits.find(id)[3] + "\n\n" + Traits.find(id)[4]]

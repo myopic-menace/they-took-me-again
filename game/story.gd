@@ -21,6 +21,7 @@ var steps: Array = []
 var now := {}
 var _busy_enter := false
 var _leaving := false
+var _been := {} # where he's been since the game was started
 var picks: Array = []
 var wed: Wednesday
 var right := -1
@@ -182,7 +183,7 @@ func _enter(fresh := false) -> void:
 		g.lock()
 		g.ui.black.color.a = 1.0
 		if not g.robot:
-			await g.ui.title(s.title[0], s.title[1])
+			await g.ui.title(s.title[0], s.title[1], 2.6, Art.view(s.place, s.get("spot", "")) if G.special != "claus" else null)
 		g.loose()
 	g.ui.goal("")
 	if s.has("run"):
@@ -243,6 +244,9 @@ func _next() -> void:
 func use(id: String) -> void:
 	if Dreams.on != "":
 		await Dreams.use(self, id)
+		return
+	if id.begins_with("pr_"):
+		await Prints.read(self, id)
 		return
 	var on: Dictionary = now.get("on", {})
 	if now.has("horde") and id.begins_with("@") and not on.has(id):
@@ -440,6 +444,10 @@ func _travel(p: String, spot: String) -> void:
 	g.lock()
 	Sound.play("steps" if p in ["basement", "zib"] or G.place in ["basement", "zib"] else "whoosh")
 	await g.go(p, spot)
+	if not g.robot and not _been.has(p) and G.special != "claus": # the first time today, there's something to look at
+		_been[p] = true
+		var seen := Art.view(p, spot)
+		if seen: await g.ui.look_at_view(seen, 1.7)
 	g.ui.fade(0.0, 0.4)
 	g.loose()
 	if now.has("arrive"):
@@ -1170,6 +1178,10 @@ func _mail() -> Array:
 func _shop() -> Array:
 	return [
 		{"title": "Trilby, black, size \"destiny\"", "from": "$14.99, bought 9 times", "text": "\"It is NOT a fedora.\" - 9 reviews, all by TruthHound_88\n\nYou own this. You own nine of this."},
+		{"title": "The Drizzle, all weather fedora", "from": "$5.95, No. 417", "art": "catalog-drizzle", "text": "\"Wetproof. Resilient. For town or travel.\"\n\nQ: Is it a trilby?\nA: No.\n\nQ: Could it be?\nA: Sir, this is the ninth time.\n\n(Q by TruthHound_88)"},
+		{"title": "The Dusk, evening fedora", "from": "$7.95, No. 603", "art": "catalog-dusk", "text": "\"Rich felt. Feather trim. Distinctive style.\"\n\nThe feather comes separately. The style isn't included.\n\nCustomers who looked at this also looked at: THE DUSK (214 times). It was one customer."},
+		{"title": "The Formal, dress fedora", "from": "$8.95, No. 700", "art": "catalog-formal", "text": "\"Refined. Lightweight. For special occasions.\"\n\nTo order, please enter the date of your special occasion.\n\nYou entered: \"PENDING\"."},
+		{"title": "The Gale, secure fit fedora", "from": "$6.50, No. 528", "art": "catalog-gale", "text": "\"Wind tight. Chin strap. For open country.\"\n\nTested to sixty miles an hour. The hat stayed on. We're not allowed to talk about Greg."},
 		{"title": "Night vision goggles (left eye only)", "from": "$39.99", "text": "See half of everything.\n\nOut of stock. We can't find them. It's dark in there."},
 		{"title": "\"I SURVIVED AN ABDUCTION\" mug", "from": "$8.99, proof required", "text": "To purchase this mug, please upload proof.\n\nProof declined. (Last tried: 212 times.)" if not at_least("after") else "Proof accepted.\n\nYour mug is on its way. The whole warehouse signed the box."}]
 

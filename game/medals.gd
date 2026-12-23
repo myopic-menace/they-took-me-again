@@ -39,6 +39,8 @@ const LIST := {
 	"mom": ["Son Of The Champion", "She bowled a three hundred. She'd have done it SOONER, but I was five.", "Find out where she went."],
 	"zib": ["Ambassador", "For seeing it from HIS basement.", "See the other side."],
 	"party": ["The One About Tuesday", "I'm not saying ANYTHING.", "Find out what's happening on Tuesday."],
+	"paper": ["Well Read", "Twenty magazines, posters and ads. I didn't buy ONE.", "Read what's on the walls."],
+	"paperall": ["The Periodical Table", "All of it. Every wall in town. And two that weren't.", "Read everything."],
 	"medal": ["The Medal Medal", "For having every other medal. It's a picture of the other medals.", "Get the rest."],
 }
 
@@ -79,6 +81,8 @@ static func earned(id: String) -> bool:
 		"pet": return Net.age() == "retired"
 		"chat": return count("im_") >= 10
 		"radio": return count("st_") >= 10
+		"paper": return Prints.found() >= 20
+		"paperall": return Prints.found() >= Prints.LIST.size()
 		"photos": return G.photos.size() >= 10
 		"sneak", "explain", "sit": return Traits.level(id) >= Traits.TOP
 		"stakeout": return Stakeout.done() >= Stakeout.LIST.size() - 1

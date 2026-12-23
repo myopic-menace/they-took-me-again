@@ -44,6 +44,8 @@ static func make(which: String) -> Place:
 		"noel": Places11.town(p)
 		"noelbase": Places11.base(p)
 		"noelroof": Places11.roof(p)
+	if G.hero != "Barb": # none of it had been printed yet
+		Prints.hang(p)
 	p.finish()
 	return p
 
