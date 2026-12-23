@@ -140,9 +140,10 @@ class Toss extends Mini:
 			draw_rect(b, Color("16181a"))
 			draw_rect(Rect2(b.position + Vector2(3, 297 - 294 * power), Vector2(18, 294 * power)), UI.AMBER)
 			for i in 3: draw_rect(Rect2(b.position + Vector2(-8, 297 - 294 * (0.35 + i * 0.25)), Vector2(40, 3)), Color("8affc8"))
-		for i in left: fedora(self, a + Vector2(60 + i * 44, 92), 0.5)
+		for i in left: fedora(self, a + Vector2(60 + i * 44, 80), 0.5)
 		if said_t > 0.0:
-			middle(a + Vector2(480, 100), said, 26, UI.TEXT, Kit.bold)
+			draw_rect(Rect2(a + Vector2(20, 366), Vector2(816, 38)), Color(0, 0, 0, 0.6))
+			middle(a + Vector2(440, 394), said, 26, UI.TEXT, Kit.bold)
 
 
 # ================================================================ the eating contest
@@ -261,8 +262,9 @@ class Eat extends Mini:
 		draw_rect(Rect2(b.position + Vector2(340 * 0.6 / 1.25, 0), Vector2(340 * 0.35 / 1.25, 26)), Color("3a8a5a"))
 		draw_rect(Rect2(b.position + Vector2(3, 5), Vector2(334 * chew / 1.25, 16)), UI.AMBER)
 		text(a + Vector2(40, 108), "CHEW", 24, UI.TEXT, Kit.bold)
-		middle(a + Vector2(290, 428), str(22 + eaten), 44, Color.WHITE, Kit.title)
-		middle(a + Vector2(620, 428), str(30 + int(carl)), 44, Color.WHITE, Kit.title)
+		for q: Array in [[290.0, 22 + eaten], [620.0, 30 + int(carl)]]:
+			draw_rect(Rect2(a + Vector2(q[0] - 42, 394), Vector2(84, 40)), Color("16181a"))
+			middle(a + Vector2(q[0], 427), str(q[1]), 36, UI.TEXT, Kit.title)
 		text(a + Vector2(760, 108), "%d" % ceili(maxf(left, 0)), 40, UI.AMBER, Kit.title)
 		if said_t > 0.0:
 			draw_rect(Rect2(a + Vector2(20, 436), Vector2(840, 40)), Color(0, 0, 0, 0.75))

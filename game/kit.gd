@@ -33,6 +33,7 @@ func _enter_tree() -> void:
 	rs.global_shader_parameter_add("snow", rs.GLOBAL_VAR_TYPE_FLOAT, 0.0)
 	rs.global_shader_parameter_add("snow_mask", rs.GLOBAL_VAR_TYPE_SAMPLER2D, seen_a)
 	rs.global_shader_parameter_add("peek", rs.GLOBAL_VAR_TYPE_FLOAT, 0.0)
+	rs.global_shader_parameter_add("far_off", rs.GLOBAL_VAR_TYPE_VEC4, Vector4.ZERO)
 	solid = ShaderMaterial.new()
 	solid.shader = load("res://shaders/world.gdshader")
 	through = ShaderMaterial.new()
