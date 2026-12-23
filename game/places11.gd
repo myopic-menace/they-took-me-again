@@ -113,6 +113,18 @@ class Flakes extends CPUParticles3D:
 	func _process(_dt: float) -> void:
 		var g := Game.me
 		if g == null or g.stage == null: return
+		if has_meta("crumbs"): # only in the one room, and they're not snow
+			if amount != 260:
+				amount = 260
+				emission_box_extents = Vector3(8.4, 0.2, 7.4)
+				spread = 6.0
+				lifetime = 2.6
+				preprocess = 2.6
+				((mesh as QuadMesh).material as StandardMaterial3D).albedo_color = Color(0.95, 0.74, 0.36, 0.95)
+				position = Vector3(57.0, 3.4, 34.0)
+			var pl := get_parent() as Place
+			visible = pl.inside >= 0 and pl.rooms[pl.inside].name == "The Crumb Room"
+			return
 		var to := g.stage.focus + Vector3(-1.5, 9.5, -0.6)
 		var far := to.distance_to(global_position) > 14.0
 		global_position = to

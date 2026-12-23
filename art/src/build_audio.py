@@ -656,6 +656,33 @@ def school():
     t.save('school', 0.55, 0.12)
 
 
+def plant():
+    # a waltz for a machine that's very pleased with itself
+    t = Tune(96, 152)
+    ch = 'D D G D  Em A D A7  Bm F#m G D  Em A7 D D  G G D Bm  Em A7 F# F#  Bm G D E7  A7 A7 D D'.split()
+    tri = {'D': ('D2', 'A2', 'F#4+A4'), 'G': ('G2', 'D2', 'G4+B4'), 'Em': ('E2', 'B2', 'G4+B4'), 'A': ('A2', 'E2', 'E4+C#5'), 'A7': ('A2', 'E2', 'G4+C#5'),
+           'Bm': ('B2', 'F#2', 'F#4+B4'), 'F#m': ('F#2', 'C#2', 'F#4+A4'), 'F#': ('F#2', 'C#2', 'F#4+A#4'), 'E7': ('E2', 'B2', 'G#4+D5')}
+    for i, c in enumerate(ch):
+        a, b, m = tri[c]
+        t.line(tuba, f'{a if i % 2 == 0 else b}:1 -:2', 0.3, i * 3)
+        t.line(pizz, f'-:1 {m}:1 {m}:1', 0.2, i * 3, 0.35)
+    air = ('A4:2 F#4:1 A4:2 D5:1 B4:1 A4:1 G4:1 F#4:3 G4:2 B4:1 A4:2 C#5:1 D5:1 C#5:1 B4:1 A4:3 '
+           'B4:2 D5:1 C#5:2 A4:1 B4:1 A4:1 G4:1 F#4:2 D4:1 E4:1 F#4:1 G4:1 A4:1 B4:1 C#5:1 D5:3 -:3 '
+           'B4:1 D5:1 G5:1 F#5:1 E5:1 D5:1 A4:1 D5:1 F#5:1 D5:3 G5:2 E5:1 C#5:2 A4:1 A#4:1 C#5:1 F#5:1 E5:2 C#5:1 '
+           'D5:2 F#5:1 B4:2 D5:1 A4:1 F#4:1 A4:1 G#4:3 A4:1 C#5:1 E5:1 G5:1 E5:1 C#5:1 D5:3 -:3')
+    t.line(reed, air, 0.1, 0, -0.25)
+    t.line(mar, air.replace('5:', '6:').replace('4:', '5:'), 0.1, 0, 0.3)
+    t.line(bell, 'D6:1 A5:1 F#5:1', 0.05, 45, 0.4)
+    t.beat_(block, 'x--x--', .5, 0.07, 0.5)
+    t.beat_(brush, '-xx', 1, 0.16, -0.3)
+    for k in range(0, 96, 6):  # and the shape machine, two rooms away
+        x = tt(0.3)
+        t.add(np.sin(2 * np.pi * (70 * x + 3 * (1 - np.exp(-x * 30)))) * np.exp(-x * 14), k, 0.22)
+        x = tt(0.35)
+        t.add(high(noise(len(x)), 2600) * np.exp(-x * 9) * np.minimum(1, x * 40), k + 1, 0.05, 0.4)
+    t.save('plant', 0.25)
+
+
 def sounds():
     s = {}
     t = tt(0.05)
@@ -745,6 +772,15 @@ def sounds():
     s['munch'] = seq(*[(chomp * (1 - i * .12), i * .13) for i in range(4)])
     t = tt(0.3)
     s['paper'] = high(noise(len(t)), 2200) * (np.sin(2 * np.pi * 13 * t) ** 2 * .6 + .2) * np.sin(np.pi * t / .3) * .7
+    s['good'] = seq(*[(bell(hz(n), .8) * .4, i * .08) for i, n in enumerate(['E5', 'A5'])])
+    s['bad'] = seq((reed(hz('D#4'), .14) * .4, 0), (reed(hz('A3'), .3) * .4, .13))
+    s['ding'] = bell(hz('E6'), 1.2) * .5
+    t = tt(1.4)
+    s['boom'] = np.sin(2 * np.pi * (42 * t + 7 * (1 - np.exp(-t * 12)))) * np.exp(-t * 3.4) * 1.5 + low(noise(len(t)), 420) * np.exp(-t * 4.5) * 1.6
+    s['thump'] = s['thud'] * 1.0
+    s['shake'] = seq(*[(s['step'] * (.9 - i * .1), i * .07) for i in range(6)])
+    cl = lambda f, d: np.sign(np.sin(2 * np.pi * np.cumsum(f * (1 + .35 * np.sin(np.pi * tt(d) / d))) / R)) * np.sin(np.pi * tt(d) / d) ** .7
+    s['cluck'] = low(high(seq((cl(520, .07) * .7, 0), (cl(500, .06) * .6, .13), (cl(560, .06) * .6, .25), (cl(720, .24), .38)), 500), 2600)
     s['stamp'] = seq((s['thud'] * 1.0, 0), (s['key'] * .8, .02))
     t = tt(0.6)
     s['rustle'] = high(low(noise(len(t)), 5200), 900) * np.abs(np.sin(2 * np.pi * 5 * t)) * np.sin(np.pi * t / .6) * .6
@@ -764,7 +800,7 @@ def sounds():
         put('sounds', k, x)
 
 
-ALL = [title, town, night, basement, farm, ship, homeworld, tense, audit, moon, mall, hill, lake, under, dream, school, carol, silent, sounds]
+ALL = [title, town, night, basement, farm, ship, homeworld, tense, audit, moon, mall, hill, lake, under, dream, school, plant, carol, silent, sounds]
 if __name__ == '__main__':
     want = sys.argv[1:]
     for f in ALL:

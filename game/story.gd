@@ -33,7 +33,7 @@ func _init() -> void:
 
 func _all() -> void:
 	wed = Wednesday.new(self)
-	var parts := [[1, _one()], [2, _two()], [3, _three() + wed.steps()], [4, _four()], [5, _five()], [6, _six()], [7, Zibs.new(self).steps()], [7, Mayor.new(self).steps()], [7, Moms.new(self).steps()], [7, School.new(self).steps()], [7, Flock.new(self).steps()]]
+	var parts := [[1, _one()], [2, _two()], [3, _three() + wed.steps()], [4, _four()], [5, _five()], [6, _six()], [7, Zibs.new(self).steps()], [7, Mayor.new(self).steps()], [7, Moms.new(self).steps()], [7, School.new(self).steps()], [7, Flock.new(self).steps()], [7, Plant.new(self).steps()]]
 	for l: Array in parts:
 		for q: Dictionary in l[1]:
 			q["ch"] = 7 if q.id == "after" else l[0]
@@ -93,8 +93,29 @@ func index(id: String) -> int:
 func at_least(id: String) -> bool:
 	for i in steps.size():
 		if steps[i].id == id:
-			return G.step >= i
+			return at_now() >= i
 	return false
+
+
+## How far he's got. Something that happens on the side doesn't count, however long it takes.
+func at_now() -> int:
+	return index(G.flags.resume) if G.flags.has("resume") else G.step
+
+
+## Off to something on the side, from wherever the story happens to be.
+func go_aside(to: String) -> void:
+	G.flags["resume"] = now.id
+	G.flags["resume_at"] = G.place
+	G.step = index(to)
+	await _enter()
+
+
+## The next step will be the one he was on, just as he left it. Call this from the last one's "after".
+func come_back() -> void:
+	if not G.flags.has("resume"): G.flags["resume"] = "after" # a test began in the middle
+	G.step = index(G.flags.resume) - 1
+	G.flags["resumed"] = G.flags.resume
+	G.flags.erase("resume")
 
 
 func _enter(fresh := false) -> void:
@@ -111,6 +132,15 @@ func _enter(fresh := false) -> void:
 		elif not fresh and g.place and g.place.key != now.place: # back from the mayor's office
 			now.place = "pudding"
 			now.spot = "square"
+	if now.id == G.flags.get("resumed", ""):
+		var home: String = G.flags.get("resume_at", "pudding")
+		G.flags.erase("resumed")
+		if now.id != "after" or not G.did("after_in"):
+			now = now.duplicate()
+			for k: String in ["title", "run", "hour"]:
+				now.erase(k)
+		now.place = home
+		now.spot = "gulp" if home == "pudding" else _door_of(home)
 	G.hero = now.get("hero", "Norb")
 	var s := now
 	var had := G.chapter
@@ -154,7 +184,7 @@ func _enter(fresh := false) -> void:
 
 
 func _door_of(p: String) -> String:
-	return {"basement": "room", "noelbase": "room", "noelroof": "ladder", "noel": "living", "pudding": "hall", "farm": "arrive", "ship": "corridor", "home": "arrive", "zib": "stairs", "audit": "door", "moon": "parking", "mall": "bus", "hill": "bus", "east": "bus", "lanes89": "door", "dream": "agree", "school": "door", "bunker": "landing", "con": "door", "lake": "bus", "under": "ladder", "fair": "bus", "office": "door"}[p]
+	return {"plant": "door", "basement": "room", "noelbase": "room", "noelroof": "ladder", "noel": "living", "pudding": "hall", "farm": "arrive", "ship": "corridor", "home": "arrive", "zib": "stairs", "audit": "door", "moon": "parking", "mall": "bus", "hill": "bus", "east": "bus", "lanes89": "door", "dream": "agree", "school": "door", "bunker": "landing", "con": "door", "lake": "bus", "under": "ladder", "fair": "bus", "office": "door"}[p]
 
 
 func done(flag: String) -> void:
@@ -451,8 +481,10 @@ func _case(k: String) -> void:
 		if s.has("cast"):
 			people(G.place)
 		if s.has("story"): # it is somebody else's turn for a while
-			G.step = index(s.story)
-			await _enter()
+			if steps[index(s.story)].has("aside"): await go_aside(s.story)
+			else:
+				G.step = index(s.story)
+				await _enter()
 			return
 		G.save()
 		return
@@ -989,7 +1021,7 @@ func people(p: String) -> void:
 
 ## 1 to 6 are the chapters of the story, 7 is everything after it.
 func chapter() -> int:
-	return steps[mini(G.step, steps.size() - 1)].ch if not steps.is_empty() else 0
+	return steps[mini(at_now(), steps.size() - 1)].ch if not steps.is_empty() else 0
 
 
 const CHATS := {
