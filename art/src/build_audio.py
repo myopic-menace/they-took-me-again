@@ -717,6 +717,33 @@ def lint():
     t.save('lint', 0.25)
 
 
+def airport():
+    # what they play while you wait, and you're always going to wait
+    t = Tune(104, 112)
+    ch = ('Fmaj7 Bbmaj7 Fmaj7 Bbmaj7  Am7 Dm7 Gm7 C9  Fmaj7 Bbmaj7 Am7 D7  Gm7 C9 F6 C9  '
+          'Bbmaj7 C9 Am7 Dm7  Gm7 C9 Fmaj7 F7  Bbmaj7 Bbm6').split()
+    root = {'Fmaj7': 'F2 C3', 'Bbmaj7': 'A#2 F2', 'Am7': 'A2 E3', 'Dm7': 'D3 A2', 'Gm7': 'G2 D3', 'C9': 'C3 G2', 'D7': 'D3 A2', 'F6': 'F2 C3', 'F7': 'F2 C3', 'Bbm6': 'A#2 F2'}
+    mid = {'Fmaj7': 'A3+C4+E4', 'Bbmaj7': 'A3+D4+F4', 'Am7': 'G3+C4+E4', 'Dm7': 'F3+A3+C4', 'Gm7': 'F3+A#3+D4', 'C9': 'E3+A#3+D4', 'D7': 'F#3+C4+D4', 'F6': 'F3+C4+D4', 'F7': 'A3+D#4+F4', 'Bbm6': 'G3+C#4+F4'}
+    for i, c in enumerate(ch):
+        a, b = root[c].split()
+        t.line(bass, f'{a}:1.5 {a}:.5 {b}:1.5 {b}:.5', 0.4, i * 4)
+        t.line(ep, f'{mid[c]}:1 -:.5 {mid[c]}:.5 -:.5 {mid[c]}:.5 -:.5 {mid[c]}:.5', 0.09, i * 4, 0.3)
+        t.line(pad, f'{mid[c]}:4', 0.04, i * 4, -0.3)
+    air = ('C5:1.5 A4:.5 E5:2 D5:1 C5:.5 D5:.5 F5:2 C5:1.5 A4:.5 E5:2 D5:4 '
+           'E5:1.5 C5:.5 G4:2 F5:1 E5:.5 D5:.5 A4:2 A#4:1 C5:.5 D5:.5 F5:1 D5:1 E5:3 -:1 '
+           'C5:1.5 A4:.5 E5:2 D5:1 C5:.5 D5:.5 A5:2 G5:1.5 E5:.5 C5:2 F#5:1 E5:1 D5:2 '
+           'F5:1.5 D5:.5 A#4:2 E5:1 D5:.5 C5:.5 A#4:2 A4:4 -:4 '
+           'D5:1 F5:1 A5:2 G5:1 E5:1 D5:2 E5:1 G5:1 C5:2 A4:4 '
+           'A#4:1 D5:1 F5:1 A5:1 G5:2 E5:2 E5:4 D#5:4 D5:4 C#5:3 -:1')
+    t.line(mar, air, 0.2, 0, -0.15)
+    t.line(bell, air, 0.035, 0, 0.3)
+    t.beat_(brush, 'x-xxx-xx', .5, 0.07, 0.25)
+    t.beat_(block, 'x--x--x---x-x---', .5, 0.05, -0.35)
+    for k in (0, 56): # "would the owner of..."
+        t.line(bell, 'A5:.5 F5:.5 C5:1', 0.09, k + 2, 0.0)
+    t.save('airport', 0.32)
+
+
 def sim():
     # the town again, on four beeps and no budget. It has forgotten one of the notes
     t = Tune(132, 64)
@@ -839,6 +866,10 @@ def sounds():
     s['beep'] = np.sin(2 * np.pi * 1000 * t) * np.minimum(1, t * 200) * np.minimum(1, (.32 - t) * 200) * .8
     t = tt(0.55)
     s['ring'] = (np.sin(2 * np.pi * 850 * t) + np.sin(2 * np.pi * 1130 * t)) * (np.sin(2 * np.pi * 22 * t) > -.2) * np.minimum(1, (.55 - t) * 8) * .5
+    t = tt(.2)
+    s['snip'] = seq((high(noise(len(t)), 3500) * np.exp(-t * 60) * .8 + np.sin(2 * np.pi * 3100 * t) * np.exp(-t * 45) * .4, 0), (high(noise(len(t)), 2500) * np.exp(-t * 80) * .9, .11))
+    t = tt(2.6)
+    s['whir'] = low(np.tanh(2 * np.sin(2 * np.pi * np.cumsum(70 + 50 * np.minimum(1, t * 1.5)) / R)), 900) * np.minimum(1, t * 6) * np.minimum(1, (2.6 - t) * 5) * .5
     s['squeak'] = seq((sweep(900, 1500, .1) * np.hanning(int(.1 * R)), 0), (sweep(1300, 800, .13) * np.hanning(int(.13 * R)), .13))
     t = tt(0.34)
     hoo = np.sin(2 * np.pi * 330 * t + .6 * np.sin(2 * np.pi * 5 * t)) * np.sin(np.pi * t / .34)
@@ -895,7 +926,7 @@ def sounds():
         put('sounds', k, x)
 
 
-ALL = [title, town, night, basement, farm, ship, homeworld, tense, audit, moon, mall, hill, lake, under, dream, school, plant, lint, noir, sim, carol, silent, sounds]
+ALL = [title, town, night, basement, farm, ship, homeworld, tense, audit, moon, mall, hill, lake, under, dream, school, plant, lint, noir, sim, airport, carol, silent, sounds]
 if __name__ == '__main__':
     want = sys.argv[1:]
     for f in ALL:
