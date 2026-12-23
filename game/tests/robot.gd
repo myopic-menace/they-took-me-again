@@ -9,6 +9,7 @@ var until := ""
 var cases := false # solve every town case as soon as they open
 var party := false
 var air := false
+var loot := false
 var only: PackedStringArray = [] # --case=pie,santa plays just these, after the story
 var film := "" # folder for pictures
 var lines := 0
@@ -29,6 +30,9 @@ func _ready() -> void:
 			cases = true
 		if a == "--air": # every episode of the radio show
 			air = true
+			cases = true
+		if a == "--loot": # every drawer there is
+			loot = true
 			cases = true
 		if a == "--party": # straight to the last case
 			cases = true
@@ -106,10 +110,40 @@ func _air() -> void:
 	Game.leave()
 
 
+## Goes through every drawer in the world, and should come out with every hat.
+func _loot() -> void:
+	set_process(false)
+	G.cases["rustle"] = -1
+	var n := 0
+	for k: String in ["basement", "pudding", "farm", "east", "mall", "hill", "bunker", "lake", "under", "con", "ship", "home", "moon", "zib"]:
+		await g.go(k, g.get_place(k).spots.keys()[0])
+		g.ui.fade(0.0, 0.0)
+		for id: String in g.place.things.keys():
+			if g.place.things[id].has("kind"):
+				await g.story._rummage(id)
+				n += 1
+	var all := str(Loot.FINDS.keys().filter(func(q: String) -> bool: return not G.finds.has(q)))
+	print("DRAWERS ", n, ", hats ", Loot.hats_found(), ", kinds ", G.finds.size(), ", shiny ", Loot.count())
+	if Loot.hats_found() < Loot.HATS.size() - 1 or all != "[]": # the last hat is a trade
+		fail("something can't be found: " + all)
+		return
+	await g.go("lake", g.get_place("lake").spots.keys()[0])
+	await g.story.use("thedon")
+	if Loot.hats_found() < Loot.HATS.size():
+		fail("the Don kept his hat")
+		return
+	print("ROBOT DONE")
+	Game.leave()
+
+
 func _process(dt: float) -> void:
 	if not g.playing or g.story.now.is_empty():
 		return
 	var id: String = g.story.now.id
+	if loot and g.busy == 0:
+		loot = false
+		_loot()
+		return
 	if air and g.busy == 0:
 		air = false
 		_air()

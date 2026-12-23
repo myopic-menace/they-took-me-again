@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs the game: moves Norb, finds what he can use, keeps the guards honest, and gives the story its verbs.
 
-const VERSION := "0.6.0"
+const VERSION := "0.7.0"
 static var me: Game
 
 var stage: Stage
@@ -274,7 +274,7 @@ func go(which: String, spot: Variant, turn := 45.0, quick := false) -> void:
 	place.enter(norb.position)
 	stage.focus = norb.position + Vector3(0, 0.8, 0)
 	stage.watch = null
-	stage.want_zoom = {"pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "ship": 12.0, "audit": 14.0}.get(which, 11.0)
+	stage.want_zoom = {"pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "under": 12.0, "ship": 12.0, "audit": 14.0}.get(which, 11.0)
 	stage.zoom = stage.want_zoom
 	stage.light(hour)
 	Sound.music(place.tune if which != "pudding" or hour < 19.5 and hour > 6 else "night")
@@ -805,7 +805,7 @@ func _process(dt: float) -> void:
 	ui.target_case = story.target(c) if c != "" and c != story.goal_id() else null
 	ui.case_line(Cases.find(G.follow).get("title", "Who Runs Pudding Falls?") if story.case_id() != "" else "", Cases.next(G.follow).get("hint", ""))
 	var hh := int(hour) % 24
-	ui.clock.text = "%d:%02d %s" % [(hh + 11) % 12 + 1, int(fmod(hour, 1.0) * 60), "AM" if hh < 12 else "PM"] if place.sky and place.key not in ["home", "hill", "lake"] or place.key == "basement" else {"home": "HALF PAST GOO", "moon": "STILL THURSDAY", "mall": "ALWAYS NOON", "hill": "LATE", "lake": "BUG O'CLOCK", "zib": "HALF PAST GOO", "con": "HUMAN O'CLOCK"}.get(place.key, "??:??")
+	ui.clock.text = "%d:%02d %s" % [(hh + 11) % 12 + 1, int(fmod(hour, 1.0) * 60), "AM" if hh < 12 else "PM"] if place.sky and place.key not in ["home", "hill", "lake"] or place.key == "basement" else {"home": "HALF PAST GOO", "moon": "STILL THURSDAY", "mall": "ALWAYS NOON", "hill": "LATE", "lake": "BUG O'CLOCK", "under": "3:33 AM", "zib": "HALF PAST GOO", "con": "HUMAN O'CLOCK"}.get(place.key, "??:??")
 	if busy == 0 and ui.over.get_child_count() == 0:
 		var bits := PackedStringArray()
 		bits.append("%s run" % Controls.key("run"))
@@ -882,7 +882,7 @@ func _in_reach(id: String) -> float:
 	var there: Vector3 = q.at + (norb.position - q.at).limit_length(q.get("near", 0.1))
 	if not q.has("door") and not place.clear(norb.position, there):
 		return 99.0
-	return d.length() - (0.55 if norb.facing().dot(d.normalized()) > 0.5 else 0.0) - (1.0 if story.wants(id) else 0.0) - (0.2 if id.begins_with("@") else 0.0)
+	return d.length() - (0.55 if norb.facing().dot(d.normalized()) > 0.5 else 0.0) - (1.0 if story.wants(id) else 0.0) - (0.2 if id.begins_with("@") else 0.0) + (0.5 if id.begins_with("x_") else 0.0)
 
 
 func _reach() -> void:
@@ -994,7 +994,7 @@ func _unhandled_input(e: InputEvent) -> void:
 	elif G.hero != "Norb" and (e.is_action_pressed("g_board") or e.is_action_pressed("g_photo") or e.is_action_pressed("g_bag")):
 		bark(Zibs.FILES)
 	elif e.is_action_pressed("g_bag"):
-		play(Mini.Bag.new())
+		play(Loot.Pockets.new())
 	elif e.is_action_pressed("g_board"):
 		papers("board" if story.now.id == "board" or not G.did("files") else "files")
 	elif e.is_action_pressed("g_torch") and G.has("torch") and G.hero == "Norb":

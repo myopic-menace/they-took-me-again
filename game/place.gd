@@ -161,6 +161,12 @@ func put(kind: String, x: float, z: float, turn := 0.0, o := {}, use := {}) -> N
 		block(n.position, s, turn, n)
 	if use.has("id"):
 		add_thing(use["id"], n, use.get("name", kind.capitalize()), use.get("look", ""), use.get("reach", 0.75 + maxf(s.x, s.z) * 0.5))
+		if kind in Loot.KINDS:
+			things[use["id"]].kind = kind
+	elif kind in Loot.KINDS and not use.get("free", false): # nothing to say about it, but it can be gone through
+		var id := "x_%s_%d_%d" % [kind, int(x * 10.0), int(z * 10.0)]
+		add_thing(id, n, Loot.CALLED.get(kind, kind.capitalize()), "", 0.75 + maxf(s.x, s.z) * 0.5)
+		things[id].kind = kind
 	return n
 
 

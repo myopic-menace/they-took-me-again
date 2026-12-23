@@ -241,5 +241,4 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 			m.box(v(0, 1.9, -0.05), v(0.7, 0.05, 0.08), WOOD).cyl(v(0, 0.7, 0), 0.34, 0.16, 1.15, Color("2a1c3a"), 15, 0, 10)
 			Props6.fedora(m, v(0, 1.98, 0), Color("26242c"), 1.0)
 		_:
-			push_error("no such prop: " + kind)
-			m.box(v(0, 0.5, 0), v(1, 1, 1), Color.MAGENTA)
+			Props10.build(kind, m, o)

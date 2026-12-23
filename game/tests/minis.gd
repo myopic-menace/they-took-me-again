@@ -15,6 +15,9 @@ func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--out="): out = a.get_slice("=", 1)
 	G.chapter = 7
+	G.owned += ["camofedora", "cone"]
+	G.items = ["badge"]
+	for k: String in Loot.FINDS.keys().slice(0, 30): G.finds[k] = 1 + absi(k.hash()) % 3
 	for k: String in ["pie", "fedora", "ducks"]: G.cases[k] = -1
 	var top := CanvasLayer.new()
 	top.layer = 50
@@ -22,11 +25,13 @@ func _ready() -> void:
 	var ui := Control.new()
 	top.add_child(ui)
 	ui.size = Vector2(1280, 800)
-	for w: String in ["row", "tip", "cups", "marsh", "footage", "dial", "bleep", "hunt", "climb", "invaders", "claw", "mow", "pairs", "catch", "stack", "cables", "chart", "shop", "files"]:
-		var m: Mini = Zibs.Footage.new() if w == "footage" else OnAir.Dial.new() if w == "dial" else Cases.Files.new() if w == "files" else Chores.Page.new() if w in ["chart", "shop"] else Chores.play(w)
+	for w: String in ["rummage", "pockets0", "pockets1", "pockets2", "tiptoe", "train", "row", "tip", "cups", "marsh", "footage", "dial", "bleep", "hunt", "climb", "invaders", "claw", "mow", "pairs", "catch", "stack", "cables", "chart", "shop", "files"]:
+		var m: Mini = Loot.Rummage.new({"name": "Mom's dresser", "list": ["dayfedora", "sock", "nickel"]}) if w == "rummage" else Loot.Pockets.new() if w.begins_with("pockets") else Zibs.Footage.new() if w == "footage" else OnAir.Dial.new() if w == "dial" else Cases.Files.new() if w == "files" else Chores.Page.new() if w in ["chart", "shop"] else Chores.play(w)
 		ui.add_child(m)
 		m.size = Vector2(1280, 800)
 		await get_tree().process_frame
+		if w == "rummage": m.shown = 2; m.clock = 0.3
+		if w.begins_with("pockets"): m.page = int(w.right(1)); m.at_ = 1
 		if w == "chart" or w == "files": m.at_ = 14
 		if w == "shop": m.shop = true
 		if w == "pairs": m.up = [2]; m.gone = {5: true, 7: true}

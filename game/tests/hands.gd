@@ -99,7 +99,7 @@ func menus() -> void:
 	await press(JOY_BUTTON_B)
 	check(not g.norb.sneaking, "B again stands up")
 	await press(JOY_BUTTON_Y)
-	check(page() is Mini.Bag, "Y opens his pockets")
+	check(page() is Loot.Pockets, "Y opens his pockets")
 	await press(JOY_BUTTON_B)
 	await frames(4)
 	check(page() == null and not g.norb.sneaking and g.busy == 0, "B shuts them, and only that")

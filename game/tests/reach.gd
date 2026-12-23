@@ -5,7 +5,7 @@ func _init(): go.call_deferred()
 func go():
 	await process_frame
 	var P=load("res://places.gd")
-	for n in ["ship","basement","pudding","farm","home","zib","audit","east","bunker","moon","mall","hill","con","lake"]:
+	for n in ["ship","basement","pudding","farm","home","zib","audit","east","bunker","moon","mall","hill","con","lake","under"]:
 		var p=P.make(n); root.add_child(p)
 		for dd in p.doors: dd.lock=""
 		p._mark_paths()
@@ -29,7 +29,14 @@ func go():
 				if Vector2(c.x*.5+.25-t.at.x,c.y*.5+.25-t.at.z).length()<t.reach+0.35: 
 					var a=Vector3(c.x*.5+.25,0,c.y*.5+.25)
 					if t.has("door") or p.clear(a,t.at+(a-t.at).limit_length(t.get("near",.1))): ok=true;break
-			if not ok: bad.append(id)
+			if not ok:
+				if id.begins_with("x_"): t.shut = true
+				else: bad.append(id)
+		for h in load("res://loot.gd").HATS:
+			if h[3].get_slice(":", 0) == n:
+				var at = load("res://loot.gd").where(p, h)
+				if at == "" or not p.things.has(at) or p.things[at].get("shut", false): bad.append("hat " + h[0] + " " + at)
+				else: print("  ", h[0], " is in ", at)
 		print(n, ": ", seen.size(), " cells, ", stuckc, " tight, cannot reach ", bad)
 		if bad.size() + stuckc > 0:
 			failed = true

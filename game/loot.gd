@@ -1,0 +1,416 @@
+class_name Loot
+## Going through other people's things: what's in the drawers, the hats, and the pages in his pockets that show them.
+
+## id: [name, words, kind]. "food" can be eaten, "shiny" is money to a raccoon, the rest is for keeping.
+const FINDS := {
+	"tender": ["Pocket tender", "Cold. Still crisp. There's always one more.", "food"],
+	"nugget": ["Decoy nugget", "A nugget. In a TENDER town. I'll eat it, but I won't respect it.", "food"],
+	"fizzcan": ["Half a Mountain Fizz", "It's flat. It's warm. It's mine now.", "food"],
+	"cookie": ["Raisin cookie", "It let me believe it was chocolate. This is why I've got trust issues.", "food"],
+	"jerky": ["Gas station jerky", "Best before a year that hasn't got enough numbers in it.", "food"],
+	"lemonbar": ["Lemon bar", "Mom's. I'd know that zest in the DARK.", "food"],
+	"soup": ["Can with no label", "It's either peaches or dog. Tonight, we find out.", "food"],
+	"cheese": ["Emergency cheese", "It's got a little door in the wrapper.", "food"],
+	"grape": ["One grape", "THE grape. It's followed me here.", "food"],
+	"moonpie": ["Moon cheese", "It's only cheddar. Don't tell the forum.", "food"],
+	"goo": ["Snack goo, green", "It tastes of PINK.", "food"],
+	"bottlecap": ["Bottle cap", "\"SORRY, TRY AGAIN.\" It's been saying that to me my whole life.", "shiny"],
+	"spoon": ["A nice spoon", "You can see yourself in it. Upside down. More accurate.", "shiny"],
+	"button": ["Brass button", "Off a uniform. Whose? I've got nine theories. They're all Gary.", "shiny"],
+	"key": ["Key to nothing", "I've tried it on EVERYTHING. That's how I know it's important.", "shiny"],
+	"nickel": ["Wet nickel", "It's very clean. Somebody's been WASHING it.", "shiny"],
+	"bell": ["Bicycle bell", "Ding. ...It's the most power I've ever had.", "shiny"],
+	"trophyarm": ["Arm from a trophy", "It's still trying to bowl.", "shiny"],
+	"ring": ["Mood ring", "It's gone gray. It says \"INDOORS\".", "shiny"],
+	"foilball": ["Ball of tinfoil", "Somebody's FORMER hat. I salute them.", "shiny"],
+	"saucerkey": ["Keys to a saucer", "There's a rabbit's foot on them. It's got four toes and a thumb.", "shiny"],
+	"lint": ["Museum quality lint", "Gray. Soft. It's got LAYERS.", ""],
+	"tape": ["Unmarked VHS tape", "It says \"DO NOT TAPE OVER\". Somebody's taped over it. With GOLF.", ""],
+	"sock": ["Left sock", "They always leave the left one. It's a MESSAGE.", ""],
+	"coupon": ["Expired coupon", "\"ONE FREE ANYTHING.\" It ran out yesterday.", ""],
+	"glove": ["One glove", "The other one's out there. Waving.", ""],
+	"map": ["Map of a different town", "Same streets. Same names. No BOWLING ALLEY.", ""],
+	"receipt": ["Eleven foot receipt", "For one pack of gum.", ""],
+	"cassette": ["Mixtape: \"for B.\"", "Nine songs. They're all about casseroles.", ""],
+	"dentures": ["Somebody's teeth", "They're smiling. They KNOW something.", ""],
+	"password": ["A password", "\"password\". It's genius. Nobody'd ever THINK of it.", ""],
+	"mousetrap": ["Mousetrap, sprung", "There's a tiny note in it. \"NICE TRY.\"", ""],
+	"rubberband": ["Rubber band ball", "The size of a fist. The weight of a SECRET.", ""],
+	"batterydead": ["Dead battery", "I licked it. It's dead. I'm not.", ""],
+	"diary": ["Page from a diary", "\"Saw N. outside today. He looked surprised too.\"", ""],
+	"photo": ["Blurry photo", "It's a thumb. Or it's a very tall man, a long way away, who LOOKS like a thumb.", ""],
+	"yoyo": ["Yo-yo", "It goes down. It doesn't come back. That's just a ROCK, on a string.", ""],
+	"cdrom": ["900 free hours", "Of the internet. It's from 1996. That's how it all STARTED.", ""],
+	"stapler": ["Red stapler", "It's got somebody's name scratched off it.", ""],
+	"spork": ["A spork", "Neither one thing nor the other. I've never felt so understood by cutlery.", ""],
+	"manual": ["Manual: how to use manuals", "Chapter one's called \"STOP\".", ""],
+	"whistle": ["Dog whistle", "I can hear it. I'm not going to think about why.", ""],
+	"pog": ["A pog", "Do you know what this was WORTH, in 1995? Nothing. But we didn't KNOW.", ""],
+	"tie": ["Clip-on tie", "Dad wore these. He said a real one's just a leash with ambition.", ""],
+	"candle": ["Birthday candle", "Half burnt. It smells of a wish.", ""],
+	"balloon": ["Balloon, popped", "There are a LOT of these about lately.", ""],
+	"glitter": ["Glitter", "I touched it once. I'll have it for the rest of my LIFE.", ""],
+	"horoscope": ["Torn out horoscope", "\"You'll be going on a long trip. Pack a jacket.\"", ""],
+	"earplug": ["One earplug", "Used. Underneath, somebody's written \"NORB\", and a date.", ""],
+	"flyer": ["Lost cat flyer", "\"LOST: CAT. ROUND.\" That's Commander Biscuits. He isn't lost. He's UNDERCOVER.", ""],
+	"golfpencil": ["Tiny pencil", "For a tiny secretary.", ""],
+	"compass": ["Broken compass", "It only points at the bowling alley.", ""],
+	"tooth": ["Very large tooth", "Cow. Or a cow's BIG BROTHER.", ""],
+	"feather": ["A feather", "It's got a serial number.", ""],
+	"instructions": ["Page 4 of 9", "\"...and that's how you put the sky back.\" What was on page THREE?", ""],
+	"doll": ["Action figure of me", "It's a guy in a hat. It's from 1974. That's before I had the HAT.", ""],
+	"goowrench": ["Wrench, three handed", "You'd need a friend. Or a different BODY.", ""],
+	"zcoupon": ["Vleem coupon", "\"BUY ONE HUMAN, GET ONE JACKET.\"", ""],
+	"eyedrops": ["Eye drops, stalk size", "There's a straw in the box.", ""],
+	"zbadge": ["Employee of the Eon", "It's Plorb. He's crying in the photo. Happy crying. I think.", ""],
+	"dust": ["Moon dust", "It gets everywhere. That's how you know it's REAL.", ""],
+	"golfball": ["A very old golf ball", "Somebody hit this a LONG way.", ""],
+	"beige": ["Something beige", "I don't know what it is. I've already forgotten it.", ""],
+	"memo": ["Bureau memo", "\"PLEASE STOP TAKING THE MEMOS.\"", ""],
+	"token": ["Metro token", "1961. Good for ninety feet.", "shiny"],
+	"arrowhead": ["Arrowhead", "It says \"CAMP SOGGY BOTTOM\" on the back.", ""],
+	"smore": ["Fossil s'more", "From 1986. It's load bearing.", "food"],
+}
+
+## what sort of thing is in what sort of place
+const WHERE := {
+	"kitchen": ["spoon", "soup", "cheese", "lemonbar", "spork", "coupon", "grape", "tender", "rubberband", "batterydead", "mousetrap", "candle"],
+	"clothes": ["sock", "glove", "tie", "lint", "button", "nickel", "ring", "receipt", "diary", "earplug"],
+	"paper": ["receipt", "manual", "map", "password", "instructions", "diary", "horoscope", "photo", "golfpencil", "stapler", "flyer"],
+	"garage": ["key", "batterydead", "manual", "whistle", "compass", "tape", "bell", "rubberband", "mousetrap", "tooth"],
+	"trash": ["bottlecap", "tender", "foilball", "jerky", "dentures", "sock", "balloon", "flyer", "receipt", "coupon"],
+	"couch": ["nickel", "nugget", "foilball", "lint", "fizzcan", "button", "pog", "key", "golfpencil", "cookie"],
+	"junk": ["pog", "yoyo", "cdrom", "cassette", "tape", "trophyarm", "glitter", "doll", "dentures", "candle", "feather", "photo"],
+	"shop": ["bottlecap", "jerky", "coupon", "fizzcan", "glitter", "pog", "cookie", "ring", "receipt"],
+	"alien": ["goo", "goowrench", "zcoupon", "eyedrops", "zbadge", "saucerkey", "spork", "lint", "instructions"],
+	"moon": ["dust", "moonpie", "golfball", "button", "saucerkey", "photo", "instructions"],
+	"bureau": ["beige", "memo", "stapler", "golfpencil", "password", "feather", "horoscope"],
+	"woods": ["smore", "smore", "bottlecap", "whistle", "arrowhead", "compass", "smore", "tooth", "sock", "bell"],
+	"below": ["token", "token", "token", "earplug", "glove", "nickel", "key", "lint", "map", "diary"],
+}
+const KINDS := {"fridge": "kitchen", "stove": "kitchen", "sink": "kitchen", "counter": "kitchen", "icebox": "kitchen", "tupper": "kitchen", "picnic": "kitchen",
+	"dresser": "clothes", "locker": "clothes", "washer": "clothes", "bunk": "clothes", "bed": "clothes", "clothes": "clothes", "coatrack": "clothes", "tent": "clothes",
+	"filing": "paper", "desk": "paper", "bigshelf": "paper", "recordshelf": "junk", "shelf": "junk", "mailbox": "paper", "workbench": "garage", "hay": "garage", "trough": "garage", "tractor": "garage",
+	"bin": "trash", "bags": "trash", "dumpster": "trash", "pizza": "trash", "cans": "trash", "heap": "trash", "couch": "couch", "armchair": "couch", "waitbench": "couch", "booth": "couch", "showbed": "couch", "mattstack": "couch",
+	"boxes": "junk", "crate": "junk", "partycrate": "junk", "gifts": "junk", "lostheap": "junk", "hatchback": "garage", "stall": "shop", "conbooth": "shop", "kiosk": "shop", "shoprack": "shop",
+	"filepod": "alien", "goodesk": "alien", "nestbed": "alien", "blobseat": "alien", "cubicle": "bureau", "beigebox": "bureau", "canoerack": "woods", "rover": "moon", "lander": "moon"}
+const PLACE := {"ship": "alien", "home": "alien", "zib": "alien", "con": "alien", "moon": "moon", "bunker": "bureau", "lake": "woods", "under": "below"}
+const CALLED := {"fridge": "Fridge", "stove": "Oven", "sink": "Under the sink", "counter": "Drawer", "bigshelf": "Shelves", "recordshelf": "Records", "waitbench": "Under the seats", "stall": "Under the stall", "conbooth": "Under the table", "shoprack": "Rack",
+	"mattstack": "Between the mattresses", "showbed": "Under the pillow", "booth": "Under the cushions", "couch": "Down the back of the couch", "armchair": "Down the side of the chair", "bin": "Trash can", "bags": "Trash bags", "boxes": "Box", "cans": "Empty cans", "clothes": "Pile of clothes",
+	"filepod": "File pod", "goodesk": "Desk drawer", "blobseat": "Under the seat", "beigebox": "Beige box", "heap": "Heap", "hatchback": "Trunk of a car", "bed": "Under the bed", "bunk": "Under the bunk", "gifts": "Gifts", "coatrack": "Coat pockets", "shelf": "Shelf"}
+
+## Hats to find: [id, name, words, where it is]
+const HATS := [
+	["dayfedora", "The Day Fedora", "Cream. For weddings, boats, and lying.", "pudding:momdresser"],
+	["camofedora", "The Camo Fedora", "I put it down once. It took me a WEEK.", "farm:"],
+	["denimfedora", "The Denim Fedora", "It's got a pocket. On the HAT.", "east:"],
+	["doublefedora", "The Double Fedora", "A fedora, with a fedora on. For when one brim's not ENOUGH brim.", "mall:"],
+	["leopardfedora", "The Leopard Fedora", "Somebody's aunt is missing this.", "hill:"],
+	["hivisfedora", "The Safety Fedora", "You can see it from space. I ASKED.", "under:"],
+	["tenderfedora", "The Breaded Fedora", "Buttermilk. Panko. Three hundred and fifty degrees. Do not wear near raccoons.", "lake:"],
+	["pizzafedora", "The Corrugated Fedora", "Handmade, from one extra large pepperoni. It's still a bit warm.", "basement:"],
+	["mothership", "The Mothership", "The lights go round. Mine is the only head with a landing PAD.", "ship:"],
+	["woolfedora", "The Knitted Fedora", "Mom made it. She says it's a hat, hon, not a \"statement\".", "pudding:"],
+	["goofedora", "The Goo Fedora", "It's alive. It LIKES me.", "home:"],
+	["moonfedora", "The Crater Fedora", "One small brim for man.", "moon:"],
+	["beigefedora", "The Beige Fedora", "I forget I'm wearing it. So does everyone. That's how it WORKS.", "bunker:"],
+	["cone", "Traffic cone", "People drive around me now. It's a kind of respect.", "east:"],
+	["colander", "Colander", "It lets the bad thoughts drain.", "con:"],
+	["lampshade", "Lampshade", "I'm the life of the party. There's no party. I'm just the LIFE.", "zib:"],
+	["raccoonhat", "The Don's Spare", "It's tiny. It's on an elastic. It's the greatest honor of my life.", "trade"],
+]
+
+
+static func words(id: String) -> Array:
+	for h: Array in HATS:
+		if h[0] == id:
+			return h
+	return []
+
+
+static func hats_found() -> int:
+	return HATS.filter(func(h: Array) -> bool: return h[0] in G.owned).size()
+
+
+static func count(kind := "shiny") -> int:
+	var n := 0
+	for k: String in G.finds:
+		if FINDS.has(k) and FINDS[k][2] == kind:
+			n += int(G.finds[k])
+	return n
+
+
+## Is this a thing you could go through, and has he not yet?
+static func full(p: Place, id: String) -> bool:
+	return p.things.has(id) and p.things[id].has("kind") and not G.looked.has("got_%s_%s" % [p.key, id])
+
+
+## The same things are always in the same places.
+static func inside(p: Place, id: String) -> Array:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = ("%s/%s" % [p.key, id]).hash()
+	var kind: String = KINDS[p.things[id].kind]
+	var pool: Array = (WHERE[kind] as Array).duplicate()
+	if PLACE.has(p.key): # somewhere with things of its own
+		pool += WHERE[PLACE[p.key]]
+	var out: Array = []
+	for h: Array in HATS:
+		if where(p, h) == id:
+			out.append(h[0])
+	for i in [1, 1, 2, 2, 3][rng.randi() % 5]:
+		var k: String = pool[rng.randi() % pool.size()]
+		if k not in out:
+			out.append(k)
+	return out
+
+
+## Which container a hat is in: the one it names, or else one picked for good.
+static func where(p: Place, h: Array) -> String:
+	var at: String = h[3]
+	if at.get_slice(":", 0) != p.key:
+		return ""
+	var id := at.get_slice(":", 1)
+	if id != "":
+		return id
+	var all: Array = []
+	for k: String in p.things:
+		if p.things[k].has("kind") and k.begins_with("x_"):
+			all.append(k)
+	all.sort()
+	return all[absi((h[0] as String).hash()) % all.size()] if not all.is_empty() else ""
+
+
+# ================================================================ going through it
+class Rummage extends Mini:
+	## One thing at a time, with commentary.
+	var list: Array = []
+	var shown := 0
+	var clock := 0.0
+	const EACH := 0.55
+
+	func begin() -> void:
+		list = o.list
+
+	func step(dt: float) -> void:
+		if ended or shown >= list.size():
+			return
+		clock += dt
+		if fmod(clock, 0.18) < dt:
+			Sound.play("step", -18.0, randf_range(1.1, 1.5))
+		if clock > EACH:
+			clock = 0.0
+			shown += 1
+			Sound.play("clue" if list[shown - 1] not in Loot.FINDS else "pick")
+
+	func _input(e: InputEvent) -> void:
+		if ended or t < 0.2 or not (Mini.pressed(e) or e.is_action_pressed("g_back")):
+			return
+		get_viewport().set_input_as_handled()
+		if shown < list.size():
+			shown = list.size()
+			Sound.play("pick")
+		else:
+			Sound.play("item")
+			end()
+
+	func _draw() -> void:
+		var h := 124.0 + list.size() * 92.0
+		var r := Rect2(size / 2 - Vector2(330, h / 2), Vector2(660, h))
+		draw_rect(Rect2(Vector2.ZERO, size), Color(0, 0, 0, 0.45))
+		draw_rect(r, Color("121416"))
+		draw_rect(r, UI.LINE, false, 2.0)
+		text(r.position + Vector2(22, 38), (o.name as String).to_upper(), 28, UI.GREEN, Kit.bold)
+		for i in list.size():
+			var q := Rect2(r.position + Vector2(20, 58 + i * 92), Vector2(620, 84))
+			draw_rect(q, Color("1b1e20"))
+			if i < shown:
+				var hat := Loot.words(list[i])
+				var it: Array = [hat[1], hat[2], "hat"] if not hat.is_empty() else Loot.FINDS[list[i]]
+				Loot.icon(self, q.position + Vector2(42, 42), list[i])
+				text(q.position + Vector2(86, 28), it[0], 23, UI.AMBER if it[2] != "hat" else Color("ff9ad8"), Kit.bold)
+				draw_multiline_string(Kit.ui, q.position + Vector2(86, 51), it[1], HORIZONTAL_ALIGNMENT_LEFT, 524, 19, 2, UI.TEXT)
+			elif i == shown:
+				bar(q.position + Vector2(86, 36), 460, clock / EACH, UI.DIM)
+		middle(Vector2(r.get_center().x, r.end.y - 18), ("%s takes it all. For safekeeping." % Controls.key("use")) if shown >= list.size() else "Going through it...", 20, UI.DIM)
+
+
+## A small drawing for anything in the pockets.
+static func icon(m: Mini, at: Vector2, id: String) -> void:
+	var hat := words(id)
+	if not hat.is_empty():
+		m.draw_circle(at, 30, Color("3a2438"))
+		m.draw_line(at + Vector2(-24, 8), at + Vector2(24, 8), Color("ff9ad8"), 6)
+		m.draw_rect(Rect2(at + Vector2(-14, -14), Vector2(28, 20)), Color("ff9ad8"))
+		m.draw_rect(Rect2(at + Vector2(-14, -1), Vector2(28, 6)), Color("7a3a68"))
+		return
+	var kind: String = FINDS[id][2]
+	var c := Color.from_hsv(fmod(absi(id.hash()) * 0.0137, 1.0), 0.35, 0.8)
+	m.draw_circle(at, 30, {"food": Color("3a2c18"), "shiny": Color("20323a")}.get(kind, Color("2a2c30")))
+	match kind:
+		"food":
+			m.draw_line(at + Vector2(-13, 7), at + Vector2(12, -7), Color("e0a040"), 16)
+			m.draw_circle(at + Vector2(12, -7), 9, Color("f0b858"))
+		"shiny":
+			m.draw_circle(at, 13, Color("e8d890"))
+			for i in 4: m.draw_line(at + Vector2.from_angle(i * PI / 2 + 0.4) * 17, at + Vector2.from_angle(i * PI / 2 + 0.4) * 25, Color("fff4c0"), 3)
+		_:
+			match absi(id.hash()) % 4:
+				0: m.draw_rect(Rect2(at - Vector2(14, 11), Vector2(28, 22)), c)
+				1:
+					m.draw_rect(Rect2(at - Vector2(11, 15), Vector2(22, 30)), Color("e8e0c8"))
+					for i in 4: m.draw_line(at + Vector2(-7, -8 + i * 6), at + Vector2(7 - i % 2 * 5, -8 + i * 6), Color("8a8270"), 2)
+				2: m.draw_circle(at, 14, c)
+				3: m.draw_colored_polygon(PackedVector2Array([at + Vector2(0, -16), at + Vector2(15, 11), at + Vector2(-15, 11)]), c)
+
+
+# ================================================================ his pockets
+class Pockets extends Mini:
+	## Three pages: what the story gave him, what he's found, and every hat.
+	const PAGES := ["COAT POCKETS", "FOUND THINGS", "HATS"]
+	var page := 0
+	var at_ := 0
+	var top := 0
+	var said := ""
+
+	func auto() -> void:
+		end()
+
+	func list() -> Array:
+		if page == 0:
+			return G.items
+		if page == 1:
+			return Loot.FINDS.keys().filter(func(k: String) -> bool: return int(G.finds.get(k, 0)) > 0)
+		return Chores.REWARDS.filter(func(r: Array) -> bool: return r[4] == "hat" and r[0] in G.owned).map(func(r: Array) -> String: return r[0]) + Loot.HATS.map(func(h: Array) -> String: return h[0])
+
+	func _input(e: InputEvent) -> void:
+		if ended:
+			return
+		var n := maxi(1, list().size())
+		if e.is_action_pressed("g_next") or e.is_action_pressed("g_prev"):
+			turn(posmod(page + (1 if e.is_action_pressed("g_next") else -1), 3))
+		elif e.is_action_pressed("g_right"): at_ = (at_ + 1) % n
+		elif e.is_action_pressed("g_left"): at_ = (at_ + n - 1) % n
+		elif e.is_action_pressed("g_down"): at_ = mini(at_ + 4, n - 1)
+		elif e.is_action_pressed("g_up"): at_ = maxi(at_ - 4, 0)
+		elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
+			for k in 3:
+				if tab(k).has_point(e.position): turn(k)
+			for i in 16:
+				if spot(i).has_point(e.position) and i + top * 4 < list().size():
+					if at_ == i + top * 4: choose()
+					at_ = i + top * 4
+		elif e.is_action_pressed("g_use"): choose()
+		elif e.is_action_pressed("g_back") or e.is_action_pressed("g_bag"):
+			end()
+		else:
+			return
+		get_viewport().set_input_as_handled()
+		top = clampi(top, at_ / 4 - 3, at_ / 4)
+
+	func turn(k: int) -> void:
+		page = k
+		at_ = 0
+		top = 0
+		said = ""
+		Sound.play("tick")
+
+	func choose() -> void:
+		said = ""
+		var l := list()
+		if at_ >= l.size() or page == 0:
+			if page == 0: end()
+			return
+		var id: String = l[at_]
+		if page == 1:
+			if Loot.FINDS[id][2] != "food":
+				said = "I'm not eating that. AGAIN."
+				return
+			G.finds[id] = int(G.finds[id]) - 1
+			G.fizz = minf(1.0, G.fizz + 0.35)
+			G.nerve = minf(1.0, G.nerve + 0.35)
+			Sound.play("fizz")
+			said = ["Crunch.", "I regret nothing.", "It's got a second flavor. Under the first one.", "That's going to be in my beard for a WEEK."].pick_random()
+			at_ = clampi(at_, 0, maxi(0, list().size() - 1))
+		elif id in G.owned:
+			G.looks["pick"] = "" if G.looks.get("pick", "") == id else id
+			Sound.play("item")
+			Game.me.dress("pick", G.looks["pick"])
+			if G.looks.get("hat", "fedora") != "fedora":
+				said = "Not over THIS hat. Later."
+		else:
+			Sound.play("bonk", -10.0)
+
+	func tab(k: int) -> Rect2:
+		return Rect2(area.position + Vector2(20 + k * 186, 56), Vector2(180, 32))
+
+	func spot(i: int) -> Rect2:
+		return Rect2(area.position + Vector2(28 + (i % 4) * 128, 98 + (i / 4) * 98), Vector2(120, 92))
+
+	func label(r: Rect2, name_: String, c: Color, base := 76.0) -> void:
+		var out: PackedStringArray = []
+		var line := ""
+		for w in name_.split(" "):
+			if (line + " " + w).strip_edges().length() > 13 and line != "":
+				out.append(line)
+				line = w
+			else:
+				line = (line + " " + w).strip_edges()
+		out.append(line)
+		for i in out.size():
+			middle(r.position + Vector2(60, base - (out.size() - 1 - i) * 17), out[i], 17, c)
+
+	func _draw() -> void:
+		var l := list()
+		frame("HIS COAT", {0: "[%s] and [%s]: turn the page. %s: close", 1: "[%s] and [%s]: turn the page. %s: close. %s: eat it", 2: "[%s] and [%s]: turn the page. %s: close. %s: put it on"}[page] % ([Controls.key("prev"), Controls.key("next"), Controls.key("back")] + ([Controls.key("use")] if page > 0 else [])))
+		for k in 3:
+			draw_rect(tab(k), Color("24352d") if k == page else Color("1b1e20"))
+			middle(tab(k).get_center() + Vector2(0, 7), PAGES[k], 19, UI.GREEN if k == page else UI.DIM, Kit.bold)
+		if l.is_empty():
+			middle(area.position + Vector2(280, 280), "Lint. High quality lint." if page == 0 else "Nothing yet. Try other people's drawers.", 22, UI.DIM)
+		for i in 16:
+			var r := spot(i)
+			var j := i + top * 4
+			draw_rect(r, Color("1b1e20") if j != at_ else Color("24352d"))
+			draw_rect(r, UI.GREEN if j == at_ else Color(1, 1, 1, 0.12), false, 2 if j == at_ else 1)
+			if j >= l.size():
+				continue
+			var id: String = l[j]
+			if page == 0:
+				label(r, G.ITEMS.get(id, ["?", ""])[0], UI.TEXT, 60.0)
+			elif page == 1:
+				draw_set_transform(r.position + Vector2(60, 30), 0.0, Vector2(0.8, 0.8))
+				Loot.icon(self, Vector2.ZERO, id)
+				draw_set_transform(Vector2.ZERO)
+				label(r, Loot.FINDS[id][0], UI.TEXT, 82.0)
+				if int(G.finds[id]) > 1: text(r.position + Vector2(92, 22), "x%d" % int(G.finds[id]), 17, UI.AMBER)
+			else:
+				var mine: bool = id in G.owned
+				label(r, name_of(id) if mine else "?", (UI.GREEN if G.looks.get("pick", "") == id else UI.TEXT) if mine else UI.DIM, 60.0)
+		var x := area.position + Vector2(562, 112)
+		if at_ < l.size():
+			var it: Array
+			var id: String = l[at_]
+			if page == 0: it = G.ITEMS.get(id, ["?", ""])
+			elif page == 1: it = Loot.FINDS[id]
+			elif id in G.owned: it = [name_of(id), words_of(id)]
+			else: it = ["A hat I haven't got", "It's out there. " + hint(id)]
+			draw_multiline_string(Kit.bold, x, it[0], HORIZONTAL_ALIGNMENT_LEFT, 296, 26, 2, UI.AMBER)
+			draw_multiline_string(Kit.ui, x + Vector2(0, 66), it[1], HORIZONTAL_ALIGNMENT_LEFT, 296, 22, 7, UI.TEXT)
+		if said != "":
+			draw_multiline_string(Kit.ui, area.position + Vector2(562, 352), said, HORIZONTAL_ALIGNMENT_LEFT, 296, 21, 2, UI.GREEN)
+		for q: Array in [[396, "Hats: %d of %d" % [Loot.hats_found(), Loot.HATS.size()]], [420, "Kinds of thing found: %d of %d" % [G.finds.size(), Loot.FINDS.size()]], [444, "Cases closed: %d of %d" % [Cases.closed(), Cases.LIST.size()]], [468, "Oddities photographed: %d of %d" % [G.photos.size(), Story.ODDITIES.size()]]]:
+			text(area.position + Vector2(562, q[0]), q[1], 20, UI.DIM)
+
+	func name_of(id: String) -> String:
+		for r: Array in Chores.REWARDS:
+			if r[0] == id: return r[1]
+		return Loot.words(id)[1]
+
+	func words_of(id: String) -> String:
+		for r: Array in Chores.REWARDS:
+			if r[0] == id: return r[3]
+		return Loot.words(id)[2]
+
+	func hint(id: String) -> String:
+		return {"pudding": "Somewhere in town. Somebody's drawer.", "farm": "Somewhere on a farm.", "east": "Somewhere on Route 9.", "mall": "Somewhere in a mall with no shops.", "hill": "Somewhere up on a hill.", "under": "Somewhere underneath.",
+			"lake": "Somewhere damp.", "basement": "Somewhere very close to home.", "ship": "Somewhere you can't walk to.", "home": "Somewhere purple.", "moon": "Somewhere with no weather.", "bunker": "Somewhere very beige.", "con": "Somewhere I'm the costume.", "zib": "Somewhere just like home. But not.", "trade": "Somebody with tiny hands has it. He likes shiny things."}[(Loot.words(id)[3] as String).get_slice(":", 0)]

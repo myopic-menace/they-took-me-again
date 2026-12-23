@@ -135,7 +135,7 @@ func _enter(fresh := false) -> void:
 
 
 func _door_of(p: String) -> String:
-	return {"basement": "room", "pudding": "hall", "farm": "arrive", "ship": "corridor", "home": "arrive", "zib": "stairs", "audit": "door", "moon": "parking", "mall": "bus", "hill": "bus", "east": "bus", "bunker": "landing", "con": "door", "lake": "bus"}[p]
+	return {"basement": "room", "pudding": "hall", "farm": "arrive", "ship": "corridor", "home": "arrive", "zib": "stairs", "audit": "door", "moon": "parking", "mall": "bus", "hill": "bus", "east": "bus", "bunker": "landing", "con": "door", "lake": "bus", "under": "ladder"}[p]
 
 
 func done(flag: String) -> void:
@@ -189,6 +189,11 @@ func use(id: String) -> void:
 		"contube":
 			if at_least("after"): await _travel("con", "door")
 			else: g.bark("\"CIVIC DOME.\" There's a queue. It's a queue for the QUEUE.")
+		"hatch":
+			if G.did("case_knock") or int(G.cases.get("knock", 0)) > 0: await _travel("under", "ladder")
+			elif chapter() < 2: g.bark("There's a hatch. Under the laundry basket. It's locked, or I'm weak. Probably locked.")
+			else: g.bark("Something's knocking on it. From the OTHER side. That's a case. I need my FILES.")
+		"underup": await _travel("basement", "hatch")
 		"conexit": await _travel("home", "plaza")
 		"up":
 			if now.has("grounded"):
@@ -245,6 +250,22 @@ func use(id: String) -> void:
 			g.bark("It's gone. I ate it. It was a thousand degrees. I regret NOTHING." if k > 0.5 else "I'll tell everyone I like them black.")
 		"thedon":
 			Sound.play("chitter", -4.0)
+			if int(G.cases.get("rustle", 0)) < 0 and Loot.count() >= 8 and "raccoonhat" not in G.owned:
+				await g.talk([["Norb", "He's looking at my pockets. He can HEAR the shiny things."]])
+				right = 0
+				var i := await g.ask(["Give him eight shiny things", "Keep walking"])
+				right = -1
+				g.hush()
+				if i == 0:
+					var left := 8
+					for k: String in G.finds.keys():
+						while left > 0 and Loot.FINDS.has(k) and Loot.FINDS[k][2] == "shiny" and int(G.finds[k]) > 0:
+							G.finds[k] = int(G.finds[k]) - 1
+							left -= 1
+					await g.talk([["Norb", "He's biting them. One at a time. He's nodding."], ["Norb", "He's reached behind the log. He's giving me... oh. Oh, it's SMALL."]])
+					await _new_hat("raccoonhat")
+					G.save()
+				return
 			g.bark("The Don. We don't use names out here. He gave me a nod." if int(G.cases.get("rustle", 0)) < 0 else "He's a raccoon. In a hat. He's washing a nickel. He hasn't looked up.")
 		"wpudmic":
 			if OnAir.next("hill").is_empty(): look(id)
@@ -288,7 +309,7 @@ func use(id: String) -> void:
 		"podium": g.bark("It smells of fear and lemon polish.")
 		"bench": g.bark("The Auditor's gavel is a stapler.")
 		"lab_door", "cell_door": look(id)
-		_: look(id)
+		_: await _rummage(id)
 
 
 ## The Number 9 goes everywhere there is. There are five stops.
@@ -331,7 +352,7 @@ func cases_open() -> bool:
 
 ## The case that wants this thing looked at next: the one he is following first, then any.
 func case_at(id: String) -> String:
-	if not cases_open() or G.place not in ["pudding", "basement", "east", "home", "moon", "mall", "hill", "lake"]:
+	if not cases_open() or G.place not in ["pudding", "basement", "east", "home", "moon", "mall", "hill", "lake", "under"]:
 		return ""
 	var l: Array = [G.follow] if G.follow != "" else []
 	for c: Dictionary in Cases.LIST:
@@ -570,6 +591,43 @@ func look(id: String) -> void:
 			G.looked[id] = true
 
 
+## Goes through somebody's things, the first time. After that it is just a drawer.
+func _rummage(id: String) -> void:
+	if not Loot.full(g.place, id):
+		if id.begins_with("x_"):
+			g.bark(["Empty. I've already kept it all safe.", "Just my own fingerprints. ...I should wipe those.", "Nothing left but dust. I've got dust at home."].pick_random())
+		else:
+			look(id)
+		return
+	if not id.begins_with("x_"):
+		look(id)
+	var list := Loot.inside(g.place, id)
+	G.looked["got_%s_%s" % [g.place.key, id]] = 1
+	await g.play(Loot.Rummage.new({"name": g.place.things[id].name, "list": list}))
+	for k: String in list:
+		if Loot.words(k).is_empty():
+			G.finds[k] = int(G.finds.get(k, 0)) + 1
+		else:
+			await _new_hat(k)
+	if not G.did("first_finds"):
+		G.flags["first_finds"] = true
+		g.ui.toast("Found things", "They're in the coat. %s opens it, and there are pages. Food fills up fizz and nerve." % Controls.key("bag"))
+	G.save()
+
+
+func _new_hat(k: String) -> void:
+	var h := Loot.words(k)
+	G.owned.append(k)
+	Sound.play("win")
+	g.ui.toast("New hat: %s (%d of %d)" % [h[1], Loot.hats_found(), Loot.HATS.size()], h[2], Color("ff9ad8"))
+	if G.looks.get("hat", "fedora") == "fedora":
+		g.dress("pick", k)
+	if Loot.hats_found() == Loot.HATS.size():
+		await g.talk([["Norb", "That's all of them. That's every hat there IS."], ["Norb", "I've got one head. I've made some mistakes."]])
+	else:
+		g.bark(["A HAT. A hat I haven't GOT.", "It fits. Hats always fit me. It's my one gift.", "Hello, gorgeous.", "This was in a DRAWER? Monsters."].pick_random())
+
+
 func usable(id: String) -> bool:
 	if now.get("on", {}).has(id) or case_at(id) != "":
 		return true
@@ -580,7 +638,7 @@ func usable(id: String) -> bool:
 	var q: Dictionary = g.place.things[id]
 	if q.has("door"):
 		return q.door.lock != ""
-	return true
+	return G.hero == "Norb" or not id.begins_with("x_")
 
 
 func wants(id: String) -> bool:
@@ -602,6 +660,8 @@ func verb(id: String) -> String:
 		"down", "zibdown": return "Go downstairs"
 		"pc": return "Use the computer"
 		"radio": return "Tune the radio" if OnAir.next("basement").is_empty() else "Go on the air"
+		"hatch": return "Go down the hatch" if G.did("case_knock") or int(G.cases.get("knock", 0)) > 0 else "Hatch"
+		"underup": return "Climb up to the basement"
 		"campfire": return "Toast a marshmallow"
 		"wpudmic": return "Look at the microphone" if OnAir.next("hill").is_empty() else "Go on the air. For real."
 		"cork": return "Look at The Board"
@@ -613,6 +673,8 @@ func verb(id: String) -> String:
 		"townsign": return "Walk back to town"
 		"busstop": return "Take the Number 9" if at_least("beds") else "Read the timetable"
 		"busback": return "Take the bus back to town"
+	if G.hero == "Norb" and Loot.full(g.place, id):
+		return "Go through: " + g.place.things[id].name
 	return g.place.things[id].name
 
 
@@ -631,6 +693,11 @@ func _way(p: String, a: String) -> String:
 	if ":" in a:
 		p = a.get_slice(":", 0)
 		a = a.get_slice(":", 1)
+	if G.place == "under" and p != "under":
+		return "underup"
+	if p == "under" and G.place != "under":
+		if G.place == "basement": return "hatch"
+		p = "basement"
 	if G.place == "con" and p != "con":
 		return "conexit"
 	if p == "con" and G.place != "con":
@@ -784,6 +851,13 @@ func people(p: String) -> void:
 			if int(G.cases.get("hangup", 0)) != 0:
 				pl.person("June", 11.0, 28.2, 90)
 				pl.person("Earl", 7.8, 28.2, 270)
+		"under":
+			var awake := G.did("case_knock") or int(G.cases.get("knock", 0)) > 1
+			pl.person("Mr. Underhill", 8.4, 5.1 if not awake else 5.9, 0, "sit" if not awake else "stand")
+			pl.person("Marjorie", 21.5, 4.7, 0)
+			pl.person("Duke", 40.2, 9.2, 300)
+			pl.person("Doris", 54.6, 5.4, 0)
+			pl.person("Clarence", 37.6, 28.0, 160)
 		"lake":
 			pl.person("Ranger Peg", 29.8, 23.4, 200)
 			pl.person("The Grand Brim", 14.0, 34.4, 0)
@@ -833,6 +907,11 @@ const CHATS := {
 	"Dot": [["Pump four's haunted. Pump four doesn't exist."], ["Someone bought all the corn nuggets and paid in buttons."], ["A cow came in. Tried to use the phone."], ["Barb bought eight pounds of beef and a \"get well soon\" balloon that says \"GET WELL SOON, PLANET\"."], [""], ["We're out of everything. People panicked and bought blue."], ["Vleem fella came in. Paid in buttons. EXACT change."]],
 	"Brad": [["What's up, Debunkers! Oh. It's you."], ["Zzz... it was a weather balloon... zzz"], ["I debunked cows once. Whole species."], ["I don't believe in Thursdays."], [""], ["It's a hologram. It's a hologram. It's a hologram. Hold me."], ["New channel. \"Brad Believes\". Nine subscribers. They're all so NICE."]],
 	"Gus": [["Howdy."], ["Howdy."], ["They're good folks, up there. Bad with cows, but they try.", "Last time they gave me a robe."], ["Fluffy robe. Three sleeves."], [""], ["Told you. Five stars."], ["Forty six cows, and one that writes."]],
+	"Mr. Underhill": [["Shh."], [""], ["Is that you? Stand still. Now I can hear you STANDING.", "I moved here for the quiet. I'd like that noted."], ["You were gone all night, Wednesday. I slept. I felt GUILTY about it."], ["Your mother's lovely. She lowers me a casserole. On a rope."], [""], ["The rug's marvelous. Now I can only hear you THINK.", "It's gone very quiet up there. Are you all right? ...I hate that I asked."]],
+	"Marjorie": [["Wipe your feet."], [""], ["You're standing on my lawn. In YOUR shoes.", "Did you fill in a form? There's a form for asking."], ["That's four dollars for loitering. And four for the hat."], ["The carrot's grown. We've given it a SEAT on the committee."], [""], ["Mrs. Hendershot sent down a pie. We've had a meeting about it.", "Your moss is looking very tidy, Plunkett. I've framed it."]],
+	"Duke": [["Mind the wet."], [""], ["Linda says hi. That's what that noise was.", "You flush like a man in a hurry, son. I can always tell when it's you."], ["Whoever's flushing GRASS up there, tell 'em to quit. Linda thinks it's a salad."], ["Forty years down here. You know what I've learned? Nobody flushes what it SAYS they can flush."], [""], ["She's up for a raise. She wants it in chicken."]],
+	"Doris": [["Take a number."], [""], ["You've got your hat on, hon? Good. We've already got nine of those."], ["Somebody turned in a cow tag. Number 47. It hums."], ["If you see a man called Walt, tell him his umbrella's ready. It's been ready since '94.", "Lost something? Everybody has."], [""], ["I dusted your box this morning, hon.", "You know what nobody's ever come back for? Keys. They just change the LOCK."]],
+	"Clarence": [["The next train is on time, sir."], [""], ["Mind the gap, sir. It's mostly gap.", "Maple Street to Maple Street, sir. All stations."], ["We were nearly late in 1983. I don't like to talk about it."], ["Tickets, please. ...Take your time, sir. I've got all of it."], [""], ["The end of the street, sir? Your usual seat?", "Two passengers this year, sir. I've put on a second carriage. In my HEART."]],
 	"Ranger Peg": [["There's no monster. It's behind you. There's no monster."], [""], [""], ["Pip's my niece. She got the falls. I got the lake. We don't talk about who won."], ["Canoes are out. They've all got a hole in. Same height. I've got a THEORY.", "You can swim. I just wouldn't."], [""], ["Gift shop's doing great. We sell a T shirt. \"I SAW NOTHING AT LAKE DISAPPOINTMENT\".", "She came up at dawn. I gave her a wave."]],
 	"The Grand Brim": [["Shh. We're sitting."], [""], [""], [""], ["The Brim sees all. The Brim says nothing. The Brim's got a bad back.", "Speak, brother. Briefly."], [""], ["You're a member by MAIL, son. Go home and write to us.", "Tell Ida I said hello. No, don't. I'm dead."]],
 	"Brother Len": [["Shh."], [""], [""], [""], ["Two hours. Not one word. It's better than Florida.", "...He's talking. Gerald, he's TALKING."], [""], ["I haven't had a conversation since 1998. This one's fine."]],
@@ -875,8 +954,9 @@ func _chat(who: String) -> void:
 	var all: Array = CHATS.get(who, [["..."]])
 	var ch := clampi(chapter() - 1, 0, all.size() - 1)
 	var l: Array = all[ch]
-	if l[0] == "":
-		l = ["Oh. Hello."]
+	while l[0] == "" and ch > 0: # nothing new to say since last time
+		ch -= 1
+		l = all[ch]
 	if who == "Mom" and int(G.cases.get("solder", 0)) < 0:
 		l = ["Thirty years. And he wiped his FEET.", "He asked where the milk goes. Oh, I had to have a sit down."] + l
 	var k := "chat_%s_%d" % [who, ch]
