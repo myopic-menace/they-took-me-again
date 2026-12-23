@@ -71,6 +71,13 @@ CAST.update({
     'Hank': ({'am_adam': 0.7, 'am_fenrir': 0.3}, 0.95, up(0.93)),
     'Santa': ({'am_santa': 1.0}, 0.86, up(0.92)),
     'Gary': ({'am_michael': 0.4, 'am_liam': 0.6}, 0.92, up(0.96)),
+    'King Argyle': ({'bm_george': 0.6, 'bm_fable': 0.4}, 0.9, up(0.96)),
+    'Priscilla': ({'bf_emma': 0.6, 'bf_isabella': 0.4}, 0.98, 'anull'),
+    'Tube': ({'am_fenrir': 0.6, 'am_onyx': 0.4}, 1.1, up(0.97)),
+    'Nan Darn': ({'bf_alice': 0.6, 'bf_lily': 0.4}, 0.88, up(1.04) + ',tremolo=f=6:d=0.12'),
+    'Bootie': ({'af_sky': 0.6, 'af_jessica': 0.4}, 1.05, up(1.45)),
+    'Maurice': ({'am_onyx': 0.5, 'am_santa': 0.5}, 0.82, up(0.84)),
+    'Deborah': ({'af_kore': 0.5, 'af_aoede': 0.5}, 1.08, up(0.96)),
     'Mr. Batterby': ({'bm_fable': 0.6, 'am_santa': 0.4}, 1.0, up(1.08)),
     'Mr. Paverly': ({'am_adam': 0.5, 'bm_fable': 0.5}, 0.95, up(0.96)),
     'Len': ({'am_onyx': 0.7, 'am_fenrir': 0.3}, 0.98, up(0.92)),
@@ -191,7 +198,7 @@ def lines():
         if who in CAST and re.search('[A-Za-z]', line):
             found[key(who, line)] = (who, line)
 
-    story = read('story.gd') + '\n' + read('wednesday.gd') + '\n' + read('moon.gd') + '\n' + read('mayor.gd') + '\n' + read('school.gd') + '\n' + read('nightsky.gd') + '\n' + read('noel.gd') + '\n' + read('flock.gd').split('class Press')[0] + '\n' + read('plant.gd').split('class Boat')[0]
+    story = read('story.gd') + '\n' + read('wednesday.gd') + '\n' + read('moon.gd') + '\n' + read('mayor.gd') + '\n' + read('school.gd') + '\n' + read('nightsky.gd') + '\n' + read('noel.gd') + '\n' + read('flock.gd').split('class Press')[0] + '\n' + read('plant.gd').split('class Boat')[0] + '\n' + read('lint.gd').split('class Creep')[0]
     for src in (story, read('game.gd'), read('cases.gd'), read('chores.gd'), read('onair.gd'), read('life.gd')):
         for row in src.split('\n'):
             m = re.search(r'\bsay\(' + STR + r', (.*)', row)
@@ -246,6 +253,8 @@ def lines():
             add('Norb', l)
     for l in re.findall(r'bark\(' + STR, dreams) + re.findall(STR, re.search(r'else \[(.*?)\]\.pick', dreams).group(1)):
         add('Norb', l)
+    for who, l in re.findall(r'say\(' + STR + ', ' + STR + r'\)', dreams):
+        add(who, l)
     traits = read('traits.gd')
     for row in traits[traits.index('const SKILLS'):traits.index('const TOP')].split('\n'):
         for l in re.findall(STR, row)[3:]:

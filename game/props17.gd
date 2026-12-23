@@ -214,8 +214,7 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 			for q: Vector3 in [v(-0.85, 0.38, 1.5), v(0.85, 0.38, 1.5), v(-0.85, 0.38, -1.4), v(0.85, 0.38, -1.4)]: m.at(q, v(0, 0, 90)).cyl(v(0, -0.1, 0), 0.38, 0.38, 0.2, BLACK, 0, 0, 14).at()
 			for x: float in [-1.0, 1.0]: m.at(v(x * 0.87, 0.52, -0.2), v(0, x * 90, 0)).say(v(0, 0, 0), v(0, 0, 0), "BATTERBY'S", 0.26, Color("ffe8a0")).at()
 		_:
-			push_error("no such prop: " + kind)
-			m.box(v(0, 0.5, 0), v(1, 1, 1), Color.MAGENTA)
+			Props18.build(kind, m, o)
 
 
 static func turnip(m: Kit.Mesher, at: Vector3) -> void:
