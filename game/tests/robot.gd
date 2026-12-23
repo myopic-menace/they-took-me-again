@@ -372,7 +372,7 @@ func _again() -> void:
 func _air() -> void:
 	set_process(false)
 	G.flags["heard"] = true
-	for k: String in ["deadair", "squeeze"]:
+	for k: String in ["deadair", "squeeze", "forecast"]:
 		G.cases[k] = -1
 	for s: Dictionary in OnAir.SHOWS:
 		for c: Dictionary in s.calls:

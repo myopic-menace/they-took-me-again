@@ -139,6 +139,10 @@ func outside() -> bool:
 	return g.place != null and g.place.sky and g.place.key in PLACES
 
 
+func soaked() -> bool:
+	return kind in ["rain", "storm"] and amount > 0.4 and outside() and g.place.inside < 0
+
+
 ## Something about the weather, if they've not said it yet.
 func small_talk(who: String) -> Array:
 	if kind == "" or amount < 0.4 or not outside(): return []
