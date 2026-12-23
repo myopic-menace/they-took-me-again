@@ -850,6 +850,8 @@ func people(p: String) -> void:
 				pl.person("Regular Steve", 47.4, 35.0, 0)
 			if ch == 1:
 				pl.person("Brad", 41.0, 60.6, 0, "point")
+			if int(G.cases.get("crunch", 0)) >= 3 and not pl.folk.has("Brad"): # caught, with a salad
+				pl.person("Brad", 96.0, 32.6, 0, "point")
 			if at_least("after"):
 				pl.person("Regular Steve", 47.4, 35.0, 0, "cheer")
 				pl.person("Brad", 96.0, 32.6, 0, "point")
@@ -1077,12 +1079,40 @@ func _computer(extra := {}) -> String:
 	g.norb.position = g.place.spots["chair"]
 	g.norb.turn(PI, true)
 	g.norb.pose = "type"
-	var m := Mini.Computer.new({"apps": [["DoYourOwn", f], ["Mail", _mail()], ["Shop", _shop()]]})
-	await g.play(m)
+	var where := ""
+	var did := ""
+	while true:
+		var q := {"apps": [["DoYourOwn", f + Net.threads()], ["Mail", _mail()], ["Shop", _shop()], ["Web", []], ["Buddies (%d)" % Net.unread() if Net.unread() > 0 else "Buddies", []]]}
+		if where != "":
+			q.where = where
+		var m := Net.Browser.new(q)
+		await g.play(m)
+		did = m.did
+		if did.begins_with("play:"): # a game somebody's put on a page
+			where = m.where
+			await g.play(Net.play(did.substr(5)))
+			await _won_online(did.substr(5))
+		elif did.begins_with("hat:"):
+			where = m.where
+			await _new_hat(did.substr(4))
+		else:
+			break
 	g.norb.pose = "stand"
 	g.norb.position = g.place.nearest_free(Vector3(4.6, 0, 3.0))
 	G.nerve = minf(1.0, G.nerve + 0.25)
-	return m.did
+	return did
+
+
+## Prizes from the internet. Hats come at once. Nobody asks how.
+func _won_online(what: String) -> void:
+	if what == "hats" and int(G.looked.get("brimbest", 0)) >= 9 and "spotter" not in G.owned:
+		await _new_hat("spotter")
+	elif what == "bid0" and G.looked.has("won_hat54") and "hat54" not in G.owned:
+		await _new_hat("hat54")
+	elif what == "popups" and int(G.looked.get("popbest", 0)) >= 26 and "pillow" not in G.owned:
+		await _new_hat("pillow")
+	elif what == "flame" and int(G.looked.get("flamebest", 0)) >= 24 and "asbestos" not in G.owned:
+		await _new_hat("asbestos")
 
 
 # ================================================================ ONE

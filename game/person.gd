@@ -291,6 +291,21 @@ func _hat(m: Kit.Mesher, hat: String, y: float) -> void:
 			_brim(m, y, Color("4a7ad0"), Color("ffd05a"))
 			m.cyl(Vector3(0, y + 0.13, 0), 0.115, 0.01, 0.26, Color("e05a8a"), 0, 0.05, 14).ball(Vector3(0, y + 0.4, 0), Vector3(0.045, 0.045, 0.045), Color("ffe8a0"), 0, 0.2)
 			for i in 7: m.ball(Vector3(cos(i * 2.4) * (0.1 - i * 0.008), y + 0.17 + i * 0.024, sin(i * 2.4) * (0.1 - i * 0.008)), Vector3(0.017, 0.017, 0.017), Color("ffe08a"), 0, 0.2, 4, 6)
+		"stratoliner":
+			_brim(m, y, Color("c8b088"), Color("4a3020"), 15, 0.0, 1.22)
+			m.ball(Vector3(0.18, y + 0.07, 0.05), Vector3(0.012, 0.07, 0.03), Color("e8e4d8"))
+		"hat54": _brim(m, y, Color("5c6a78"), Color("2a3038"), 15, 0.0, 1.12)
+		"spotter":
+			m.ball(Vector3(0, y - 0.03, -0.01), Vector3(0.165, 0.12, 0.17), Color("7a8a5a")).soft(Vector3(0, y - 0.02, 0.19), Vector3(0.2, 0.025, 0.16), 0.02, Color("5a6a40"))
+			for x: float in [-0.055, 0.055]: m.at(Vector3(x, y + 0.05, 0.1), Vector3(90, 0, 0)).cyl(Vector3.ZERO, 0.035, 0.048, 0.13, Color("1c1c20"), 0, 0, 10).cyl(Vector3(0, 0.13, 0), 0.04, 0.04, 0.005, Color("8ad8ff"), 0, 0.6, 10).at()
+		"pillow":
+			m.soft(Vector3(0, y + 0.05, 0), Vector3(0.46, 0.15, 0.38), 0.07, Color("f0ecf4"), 15)
+			for x: float in [-0.14, 0.0, 0.14]: m.box(Vector3(x, y + 0.05, 0), Vector3(0.02, 0.154, 0.36), Color("a8b8e0"), 15)
+		"asbestos":
+			_brim(m, y, Color("c8c8c0"), Color("ff7a2a"), 15, 0.05)
+			for i in 6: m.cyl(Vector3(cos(i * TAU / 6) * 0.15, y + 0.03, sin(i * TAU / 6) * 0.15), 0.03, 0.002, 0.1 + (i % 2) * 0.05, Color("ff9a3a"), 0, 1.2, 6)
+		"petder":
+			m.at(Vector3(0.03, y - 0.01, 0.02), Vector3(-6, 0, 10)).cyl(Vector3.ZERO, 0.12, 0.115, 0.015, Color("f0e8d0"), 15, 0, 14).cyl(Vector3(0, 0.01, 0), 0.08, 0.065, 0.075, Color("f0e8d0"), 15, 0, 12).cyl(Vector3(0, 0.015, 0), 0.082, 0.08, 0.02, Color("d8923a"), 0, 0, 12).at()
 		"nightcap":
 			m.cyl(Vector3(0, y - 0.03, 0), 0.165, 0.165, 0.05, Color("f0ece0"), 15, 0, 14).cyl(Vector3(0, y + 0.01, 0), 0.155, 0.1, 0.13, Color("5a78b0"), 16, 0, 12)
 			m.bar(Vector3(0, y + 0.12, 0), Vector3(0.16, y + 0.2, -0.03), 0.085, Color("5a78b0"), 16, 0, 8, 0.05).bar(Vector3(0.16, y + 0.2, -0.03), Vector3(0.26, y + 0.04, -0.03), 0.05, Color("5a78b0"), 16, 0, 8, 0.02).ball(Vector3(0.27, y, -0.03), Vector3(0.045, 0.045, 0.045), Color("f0ece0"))

@@ -43,6 +43,8 @@ func _ready() -> void:
 			cases = true
 		if a == "--tips": # the red phone
 			_tips.call_deferred()
+		if a == "--web": # the whole internet
+			_web.call_deferred()
 		if a == "--dreams": # every dream
 			_dreams.call_deferred()
 		if a.begins_with("--dream="):
@@ -177,6 +179,49 @@ func _life() -> void:
 
 
 ## Every tip there is, one after the other: answers, looks in both places, writes it up.
+func _web() -> void:
+	set_process(false)
+	var pics := {}
+	for ch in 8:
+		G.chapter = ch
+		for id: String in ["marks", "guest", "report", "code", "pledge"] + Net.MARKS.map(func(m: Array) -> String: return m[0]):
+			for b: Array in Net.page(id).b:
+				if b[0] == "a" and (b[2] as String).begins_with("play:"):
+					if Net.play(b[2].substr(5)).get_script() == Mini: fail("no such game: " + b[2])
+				elif b[0] == "a" and not (b[2] as String).begins_with("do:") and "404" in Net.page(b[2]).url: fail("a dead link on %s: %s" % [id, b[2]])
+				if b[0] == "pic": pics[b[1]] = 1
+	for way in 3: # every chat, with the first, second and third thing he could say
+		for q: String in G.looked.keys():
+			if q.begins_with("im_"): G.looked.erase(q)
+		for ch in 8:
+			G.chapter = ch
+			for b: Array in Net.BUDDIES:
+				while Net.open_talk(b[0]) >= 0:
+					var m := Net.Browser.new({"apps": [["", []], ["", []], ["", []], ["Web", []], ["Buddies", []]]})
+					m._start(b[0])
+					var n := 0
+					while not G.looked.has("im_%d" % m.talk) and n < 4000:
+						m.step(0.1)
+						n += 1
+						if not m.picks.is_empty(): m._pick(mini(way, m.picks.size() - 1))
+					if n >= 4000:
+						fail("a chat that never ends: " + b[0])
+						return
+					m.free()
+	if Net.TALKS.any(func(q: Array) -> bool: return not G.looked.has("im_%d" % Net.TALKS.find(q))): fail("a chat nobody can reach")
+	var played := 0
+	for w: String in ["hats", "popups", "flame", "bid0", "bid1", "bid2", "snipe"]:
+		await g.go("basement", "room")
+		await g.play(Net.play(w))
+		await g.story._won_online(w)
+		played += 1
+	for i in 16: Net.act("feed")
+	if Net.age() != "retired": fail("the tender never grew up")
+	print("%d games, %d chats, %d pictures" % [played, Net.TALKS.size(), pics.size()])
+	print("ROBOT DONE")
+	Game.leave()
+
+
 func _dreams(only_one := "") -> void:
 	set_process(false)
 	G.chapter = 7
