@@ -18,11 +18,13 @@ var _shot: TextureRect
 var _edge: MeshInstance3D
 var _dots := 2
 var _ink: ShaderMaterial
+var _glitch: ShaderMaterial
 var faces: ShaderMaterial # the same, without the weather, for whoever is talking
 var _hour := -1.0
 var screen: ColorRect
 var ink := 0.0 # how black and white it is
 var rain := 0.0
+var glitch := 0.0 # how unfinished it is
 
 
 func _init() -> void:
@@ -46,6 +48,8 @@ func _ready() -> void:
 	var im := ShaderMaterial.new()
 	im.shader = load("res://shaders/ink.gdshader")
 	_ink = im
+	_glitch = ShaderMaterial.new()
+	_glitch.shader = load("res://shaders/glitch.gdshader")
 	faces = im.duplicate()
 	add_child(_shot)
 	screen = ColorRect.new()
@@ -123,6 +127,7 @@ func show_place(p: Place) -> void:
 	if place and place != p:
 		world.remove_child(place)
 	place = p
+	glitch = 0.0
 	if p.get_parent() != world:
 		world.add_child(p)
 	_hour = -1.0
@@ -203,7 +208,8 @@ func _lamps(on: float) -> void:
 func _process(dt: float) -> void:
 	zoom = lerpf(zoom, want_zoom, 1.0 - exp(-dt * 6.0))
 	if place and place.key != "noir": ink = 0.0
-	_shot.material = _ink if ink > 0.0 else null
+	_shot.material = _ink if ink > 0.0 else _glitch if glitch > 0.0 else null
+	if glitch > 0.0: _glitch.set_shader_parameter("glitch", glitch)
 	if ink > 0.0:
 		rain = move_toward(rain, 1.0 if place.room_of(focus) < 0 else 0.0, dt * 5.0)
 		_ink.set_shader_parameter("ink", ink)

@@ -71,6 +71,11 @@ CAST.update({
     'Hank': ({'am_adam': 0.7, 'am_fenrir': 0.3}, 0.95, up(0.93)),
     'Santa': ({'am_santa': 1.0}, 0.86, up(0.92)),
     'Gary': ({'am_michael': 0.4, 'am_liam': 0.6}, 0.92, up(0.96)),
+    'The Tutorial': ({'af_jessica': 0.5, 'am_puck': 0.5}, 1.14, up(1.3) + ',aecho=0.8:0.4:18:0.25'),
+    'Blorb': ({'am_puck': 0.5, 'am_adam': 0.5}, 0.86, up(0.9) + ',acrusher=bits=6:mix=0.5:mode=log:aa=1'),
+    'Norbs': ({'am_puck': 0.4, 'am_adam': 0.6}, 0.95, up(1.0) + ',aecho=0.8:0.7:40|75|110:0.7|0.6|0.5'),
+    'Guard 2': ({'am_onyx': 0.6, 'am_eric': 0.4}, 0.95, up(0.85)),
+    'Mom, version 1': ({'af_sarah': 0.5, 'bf_emma': 0.5}, 0.8, up(0.85) + ',acrusher=bits=5:mix=0.6:mode=log:aa=1'),
     'Norb, narrating': ({'am_puck': 0.35, 'am_echo': 0.35, 'am_onyx': 0.3}, 0.9, up(0.9) + ',bass=g=5,aecho=0.8:0.5:45:0.16'),
     'Mom, singing': ({'af_sarah': 0.5, 'bf_emma': 0.2, 'af_bella': 0.3}, 0.98, up(0.92)),
     'King Argyle': ({'bm_george': 0.6, 'bm_fable': 0.4}, 0.9, up(0.96)),
@@ -200,7 +205,7 @@ def lines():
         if who in CAST and re.search('[A-Za-z]', line):
             found[key(who, line)] = (who, line)
 
-    story = read('story.gd') + '\n' + read('wednesday.gd') + '\n' + read('moon.gd') + '\n' + read('mayor.gd') + '\n' + read('school.gd') + '\n' + read('nightsky.gd') + '\n' + read('noel.gd') + '\n' + read('flock.gd').split('class Press')[0] + '\n' + read('plant.gd').split('class Boat')[0] + '\n' + read('lint.gd').split('class Creep')[0] + '\n' + read('noir.gd').replace('[ME, ', '["Norb, narrating", ').replace('say(ME, ', 'say("Norb, narrating", ').split('class Lamp')[0]
+    story = read('story.gd') + '\n' + read('wednesday.gd') + '\n' + read('moon.gd') + '\n' + read('mayor.gd') + '\n' + read('school.gd') + '\n' + read('nightsky.gd') + '\n' + read('noel.gd') + '\n' + read('flock.gd').split('class Press')[0] + '\n' + read('plant.gd').split('class Boat')[0] + '\n' + read('lint.gd').split('class Creep')[0] + '\n' + read('noir.gd').replace('[ME, ', '["Norb, narrating", ').replace('say(ME, ', 'say("Norb, narrating", ').split('class Lamp')[0] + '\n' + read('sim.gd').split('class Wiggle')[0]
     for src in (story, read('game.gd'), read('cases.gd'), read('chores.gd'), read('onair.gd'), read('life.gd')):
         for row in src.split('\n'):
             m = re.search(r'\bsay\(' + STR + r', (.*)', row)

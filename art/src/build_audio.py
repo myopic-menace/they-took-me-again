@@ -94,6 +94,13 @@ def bass(f, s):
     return x * env(t, 0.006, 0.6, s * 0.4) * np.minimum(1, (s + 0.08 - t) / 0.08)
 
 
+def chip(f, s):
+    # a square, a bit rounded off, stepping down in volume the way the old ones did
+    t = tt(s)
+    x = np.tanh(4 * (np.sin(2 * np.pi * f * t) + 0.25))
+    return x * np.ceil(np.maximum(0, 1 - 0.75 * t / max(s, 1e-3)) * 8) / 8 * np.minimum(1, (s - t) / 0.004)
+
+
 def tuba(f, s):
     t = tt(s + 0.06)
     x = sum(np.sin(2 * np.pi * f * k * t) / k ** 1.4 for k in range(1, 7))
@@ -710,6 +717,30 @@ def lint():
     t.save('lint', 0.25)
 
 
+def sim():
+    # the town again, on four beeps and no budget. It has forgotten one of the notes
+    t = Tune(132, 64)
+    ch = 'C C Am Am F F G G  C C Am Am F G C C'.split()
+    arp = {'C': 'C4 E4 G4 E4', 'Am': 'A3 C4 E4 C4', 'F': 'F3 A3 C4 A3', 'G': 'G3 B3 D4 B3'}
+    low = {'C': 'C2', 'Am': 'A1', 'F': 'F1', 'G': 'G1'}
+    for i, c in enumerate(ch):
+        t.line(chip, ' '.join(f'{x}:.25' for x in arp[c].split() * 4), 0.05, i * 4, 0.4 if i % 2 else -0.4)
+        t.line(chip, f'{low[c]}:.5 -:.5 {low[c]}:.5 -:.5 {low[c]}:.5 {low[c]}:.5 -:1', 0.13, i * 4)
+    air = ('G4:.5 E4:.5 G4:.5 C5:1 -:.5 B4:.5 A4:.5 G4:1.5 E4:.5 C4:2 '
+           'A4:.5 E4:.5 A4:.5 C5:1 -:.5 B4:.5 C5:.5 A4:3 -:1 '
+           'F4:.5 A4:.5 C5:.5 F5:1 -:.5 E5:.5 D5:.5 C5:1.5 A4:.5 F4:2 '
+           'G4:.5 B4:.5 D5:.5 G5:1 -:.5 F#5:.5 F5:.5 D5:4 '
+           'G4:.5 E4:.5 G4:.5 C5:1 -:.5 B4:.5 A4:.5 G4:.25 G4:.25 G4:.25 G4:.25 G4:.25 G4:.25 G4:.25 G4:.25 -:2 '
+           'A4:.5 E4:.5 A4:.5 C5:1 -:.5 B4:.5 C5:.5 A4:3 -:1 '
+           'F4:.5 A4:.5 C5:1 A4:.5 G4:.5 F4:1 G4:.5 B4:.5 D5:1 B4:.5 A4:.5 G4:1 '
+           'C5:1 G4:.5 E4:.5 C4:2 -:4')
+    t.line(chip, air, 0.1, 0, 0.1)
+    for b in range(64):
+        n = noise(int(len(tt(.09))))
+        t.add(high(n, 2500) * np.exp(-np.linspace(0, 7, len(n))), b + (.5 if b % 8 == 7 else 0), 0.05 if b % 2 else 0.025, 0.0)
+    t.save('sim', 0.32)
+
+
 def noir():
     # ten past eight, and it's raining on the bass player
     t = Tune(76, 96)
@@ -864,7 +895,7 @@ def sounds():
         put('sounds', k, x)
 
 
-ALL = [title, town, night, basement, farm, ship, homeworld, tense, audit, moon, mall, hill, lake, under, dream, school, plant, lint, noir, carol, silent, sounds]
+ALL = [title, town, night, basement, farm, ship, homeworld, tense, audit, moon, mall, hill, lake, under, dream, school, plant, lint, noir, sim, carol, silent, sounds]
 if __name__ == '__main__':
     want = sys.argv[1:]
     for f in ALL:

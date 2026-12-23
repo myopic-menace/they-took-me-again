@@ -61,6 +61,8 @@ func _build() -> void:
 		_build_goose()
 	elif look.has("sock"):
 		_build_sock()
+	elif look.has("cube"):
+		_build_cube()
 	else:
 		_build_human()
 	scale = Vector3.ONE * tall
@@ -239,6 +241,27 @@ func _build_sock() -> void:
 	_mouth = _part(_head, Vector3(0, 0.2, 0.262), func(m: Kit.Mesher) -> void: m.ball(Vector3.ZERO, Vector3(0.085, 0.016, 0.02), Color("4a1a24")))
 
 
+## What there was before there was anything better.
+func _build_cube() -> void:
+	var c := _c("cube", "ecc4aa")
+	var d := _c("trim", "2c2a32")
+	_hip_y = 0.3
+	_hips = _part(self, Vector3(0, _hip_y, 0), func(m: Kit.Mesher) -> void:
+		for x: float in [-0.22, 0.22]: m.box(Vector3(x, -0.15, 0), Vector3(0.14, 0.3, 0.14), d))
+	_torso = _part(_hips, Vector3.ZERO, func(m: Kit.Mesher) -> void:
+		m.box(Vector3(0, 0.45, 0), Vector3(0.9, 0.9, 0.9), c)
+		if look.has("tag"):
+			m.say(Vector3(0, 0.3, 0.46), Vector3.ZERO, look["tag"], 0.4, Color.WHITE).say(Vector3(0.46, 0.45, 0), Vector3(0, 90, 0), look["tag"], 0.4, Color.WHITE)
+		else:
+			m.box(Vector3(0, 0.12, 0.46), Vector3(0.7, 0.24, 0.04), Color("6a4a2c")))
+	_head = _part(_torso, Vector3(0, 0.9, 0), func(m: Kit.Mesher) -> void:
+		if look.has("hatted"):
+			m.box(Vector3(0, 0.03, 0), Vector3(1.25, 0.06, 1.25), d).box(Vector3(0, 0.25, 0), Vector3(0.7, 0.4, 0.7), d).box(Vector3(0, 0.12, 0), Vector3(0.73, 0.12, 0.73), Color("8a2f36")))
+	for x: float in [-1.0, 1.0]:
+		_eye(_torso, Vector3(x * 0.2, 0.62, 0.45), 0.1, 0.04)
+	_mouth = _part(_torso, Vector3(0, 0.38, 0.46), func(m: Kit.Mesher) -> void: m.box(Vector3.ZERO, Vector3(0.26, 0.04, 0.03), Color("4a1a24")))
+
+
 ## There's only the one foot.
 func _hop(dt: float) -> void:
 	var k := 1.0 - exp(-dt * 16.0)
@@ -413,6 +436,9 @@ func _hat(m: Kit.Mesher, hat: String, y: float) -> void:
 		"toque": # there's room in there for somebody else
 			m.cyl(Vector3(0, y - 0.03, 0), 0.165, 0.165, 0.12, Color("f8f4ea"), 0, 0, 16).cyl(Vector3(0, y + 0.08, 0), 0.165, 0.2, 0.34, Color("f8f4ea"), 15, 0, 14)
 			for i in 7: m.ball(Vector3(cos(i * TAU / 7) * 0.13, y + 0.42, sin(i * TAU / 7) * 0.13), Vector3(0.11, 0.09, 0.11), Color("f8f4ea"), 15)
+		"cubefedora": # eight pixels to the brim
+			m.box(Vector3(0, y, 0), Vector3(0.56, 0.05, 0.56), Color("2c2a32")).box(Vector3(0, y + 0.13, 0), Vector3(0.32, 0.22, 0.32), Color("2c2a32")).box(Vector3(0, y + 0.06, 0), Vector3(0.335, 0.06, 0.335), Color("ff2ae0"), 0, 0.3)
+			for i in 6: m.box(Vector3(0.24 - (i % 3) * 0.1, y + 0.02 + (i / 3) * 0.2, 0.17), Vector3(0.05, 0.05, 0.03), Color("5affb8"), 0, 0.5)
 		"noirfedora": # down over one eye
 			_brim(m, y - 0.015, Color("1c1c22"), Color("c01824"))
 			m.box(Vector3(0.13, y + 0.1, 0.1), Vector3(0.08, 0.1, 0.012), Color("f4f0e0")).box(Vector3(0.13, y + 0.115, 0.107), Vector3(0.055, 0.012, 0.004), Color("303030"))
@@ -684,7 +710,7 @@ func _process(dt: float) -> void:
 	if look.has("goose"):
 		_waddle(dt)
 		return
-	if look.has("sock"):
+	if look.has("sock") or look.has("cube"):
 		_hop(dt)
 		return
 	var k := 1.0 - exp(-dt * 14.0)
@@ -716,6 +742,9 @@ func _process(dt: float) -> void:
 		l0.x -= 0.6; l1.x -= 0.6; s0.x += 1.0; s1.x += 1.0
 		a0.x -= 0.6; a1.x -= 0.6; f0.x = -1.4; f1.x = -1.4
 	match pose:
+		"tee": # nobody told the arms
+			hip.y = _hip_y; tor = Vector3.ZERO; head = Vector3.ZERO
+			a0 = Vector3(0, 0, -PI / 2); a1 = Vector3(0, 0, PI / 2); f0 = Vector3.ZERO; f1 = Vector3.ZERO
 		"sit":
 			hip.y = 0.52 if not alien else 0.42
 			l0 = Vector3(-1.5, 0, -0.12); l1 = Vector3(-1.5, 0, 0.12); s0 = Vector3(1.45, 0, 0); s1 = Vector3(1.45, 0, 0)
