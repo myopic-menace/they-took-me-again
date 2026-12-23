@@ -71,6 +71,10 @@ CAST.update({
     'Hank': ({'am_adam': 0.7, 'am_fenrir': 0.3}, 0.95, up(0.93)),
     'Santa': ({'am_santa': 1.0}, 0.86, up(0.92)),
     'Gary': ({'am_michael': 0.4, 'am_liam': 0.6}, 0.92, up(0.96)),
+    'Mr. Paverly': ({'am_adam': 0.5, 'bm_fable': 0.5}, 0.95, up(0.96)),
+    'Len': ({'am_onyx': 0.7, 'am_fenrir': 0.3}, 0.98, up(0.92)),
+    'Other Len': ({'am_eric': 0.6, 'bm_lewis': 0.4}, 1.02, up(1.03)),
+    'Young Len': ({'am_liam': 0.7, 'am_puck': 0.3}, 1.06, up(1.12)),
     'Dad': ({'am_puck': 0.4, 'am_adam': 0.6}, 0.92, up(0.97) + ',' + NOSE),
     'Moon Lady': ({'af_river': 0.6, 'af_aoede': 0.4}, 0.86, 'anull')})
 CAST.update({
@@ -186,7 +190,7 @@ def lines():
         if who in CAST and re.search('[A-Za-z]', line):
             found[key(who, line)] = (who, line)
 
-    story = read('story.gd') + '\n' + read('wednesday.gd') + '\n' + read('moon.gd') + '\n' + read('mayor.gd') + '\n' + read('school.gd') + '\n' + read('nightsky.gd') + '\n' + read('noel.gd')
+    story = read('story.gd') + '\n' + read('wednesday.gd') + '\n' + read('moon.gd') + '\n' + read('mayor.gd') + '\n' + read('school.gd') + '\n' + read('nightsky.gd') + '\n' + read('noel.gd') + '\n' + read('flock.gd').split('class Press')[0]
     for src in (story, read('game.gd'), read('cases.gd'), read('chores.gd'), read('onair.gd'), read('life.gd')):
         for row in src.split('\n'):
             m = re.search(r'\bsay\(' + STR + r', (.*)', row)

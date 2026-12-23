@@ -85,7 +85,7 @@ func snap(what: String) -> void:
 
 ## Every spoken line should have its recording.
 func check_voice(who: String, words: String) -> void:
-	if words.trim_prefix("...") != "" and not FileAccess.file_exists("res://voices/%s.ogg" % Sound.voice_key(who, words)) and not ResourceLoader.exists("res://voices/%s.ogg" % Sound.voice_key(who, words)):
+	if who != "Goose" and words.trim_prefix("...") != "" and not FileAccess.file_exists("res://voices/%s.ogg" % Sound.voice_key(who, words)) and not ResourceLoader.exists("res://voices/%s.ogg" % Sound.voice_key(who, words)):
 		print("NO VOICE ", who, " | ", words)
 
 

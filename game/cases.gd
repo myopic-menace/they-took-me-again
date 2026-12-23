@@ -354,6 +354,15 @@ const LIST := [
 		"after": [["Norb", "Nine years, nobody fixed a pothole. He's done three since Friday."], ["Norb", "...He's sitting in them. People drive ROUND him."], [null, "honk"], ["Norb", "No further questions, Your Honor. ...Actually, one. Is it true about the PENSION?"], [null, "honk"], ["Norb", "Finally. A straight answer."]],
 		"truth": "The last mayor was cardboard, and the new one's a goose. Things are looking up. I got two hundred and six votes. I've still got the list.", "end": "His first official order's pinned to the statue. It's a footprint. \"TUESDAY: PUBLIC HOLIDAY. ONE TOWN, ONE CAKE. N.P.\""},
 
+	{"id": "goose", "from": 7, "needs": ["vote"], "gift": "goosefedora", "title": "A Day In Office", "lead": "Where does the mayor GO all day? Nobody knows. Nobody's asked. I'm going to follow him, from dawn till dusk. Undercover. I've got a BUSH.",
+		"stops": [
+			{"at": "mayor", "place": "pudding", "hint": "The town square. Tell the mayor you're watching him. It's only fair.", "talk": [["Norb", "Your Honor. Norbert Plunkett. Tomorrow, somebody's going to follow you around all day. I can't say who."], ["Norb", "If you see a bush, and you think, that's a big bush: no, it isn't."], [null, "honk"], ["Norb", "...He KNOWS. That's fine. That makes it more NATURAL."]], "story": "h_swim"}],
+		"at": "duckpond", "place": "pudding", "hint": "The duck pond. The sign's wrong. It's been wrong for a while.", "talk": [["Norb", "\"DUCK POND. NO DUCKS.\" I've got nine hours of tape. It's mostly honking, and one very long nap. Some of the nap was his."], ["Norb", "Three geese went south. He watched them go. He's got the same wings THEY have. So why's he still HERE?"]],
+		"q": ["He can't fly. It's a COVER-UP.", "It's the BREAD. He's been BOUGHT.", "Somebody's got to stay"], "right": 2,
+		"wrong": ["No. He can fly. I've seen him land on Brad.", "You can get bread anywhere. That's the thing about bread.", ""],
+		"after": [["Norb", "Somebody's got to know where all the potholes are."], ["Norb", "I'm changing the sign. I've brought a MARKER. It's my OWN marker."], ["Norb", "\"NO DUCKS. ONE GOOSE.\""], ["Norb", "There. That's journalism."]],
+		"truth": "He gets up. He goes to work. He looks after a town that thinks he's a bit much. Then he sits by the water, and he doesn't go anywhere. I don't know what I expected. I've been doing it for thirty four years.", "end": "Somebody'd left a thank you note on the bread. \"FOR ALL YOUR HARD WORK. SEE YOU TUESDAY. WEAR THE HAT. N.P.\""},
+
 	{"id": "knock", "from": 2, "title": "The Knocking From Below", "lead": "Three knocks. Every night. From UNDER the basement. There's nothing under a basement. That's what makes it a BASEMENT.",
 		"stops": [
 			{"at": "hatch", "place": "basement", "hint": "It's coming from the laundry. From the floor.", "talk": [["Norb", "There's a hatch. It's been under the laundry basket for eleven years. I've never moved the basket. Nobody TOLD me to move the basket."], [null, "bonk"], [null, "bonk"], [null, "bonk"], ["Norb", "...Come in?"]]},

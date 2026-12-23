@@ -121,6 +121,7 @@ const HATS := [
 	["operator", "The Operator", "It's got a headset. For taking calls. And for looking like I've got SOMEBODY to call.", "won"],
 	["partyfedora", "The Fifth Birthday Fedora", "It's pointy. It's got a pompom. I'm thirty four, and I've EARNED this.", "won"],
 	["gradfedora", "The Graduate", "It's a trilby with a mortarboard on. It's the most qualified hat I own.", "won"],
+	["goosefedora", "The Aide's Fedora", "White felt. Blue band. One real feather. He gave it to me himself. He was biting me at the time.", "won"],
 	["stratoliner", "The Stratoliner", "1958. One owner. Two heads, now. It smells of cedar, and other people's Christmases.", "won"],
 	["spotter", "The Spotter's Cap", "It's got binoculars on it. For looking at OTHER hats.", "won"],
 	["hat54", "The Careful Hat", "\"One careful head.\" There's a note in the band. \"Good luck. It's yours now.\"", "won"],

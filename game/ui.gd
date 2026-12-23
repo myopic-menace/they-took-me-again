@@ -13,8 +13,8 @@ const DIM := Color("9a978c")
 const GREEN := Color("8affc8")
 const AMBER := Color("ffc864")
 ## People who are things: [the prop, how high its face is, how much of it to show]
-const FACES := {"The Tender King": ["tenderking", 2.6, 2.3], "The Crumb": ["crumb", 0.5, 1.2], "The First Gnome": ["biggnome", 1.25, 1.5], "The Judge": ["hatjudge", 2.45, 2.8], "My Pants": ["pantspodium", 1.9, 1.5], "My Chair": ["gamechair", 0.9, 1.4]}
-const NAMES := {"The Tender King": "ffc060", "The Judge": "ff9a8a", "The First Gnome": "ff9a7a", "Mom": "ff9ab8", "Mom, bowling": "ff9ab8", "Barb": "ff9ab8", "Little Norb": "8affc8", "Little Zib": "8ad8e8", "Dale, 1989": "e8c878", "Norb": "8affc8", "Sheriff Buckley": "e8c878", "Zib": "8ad8e8", "Blad": "ffb060", "Professor Gloob": "c8d0ff", "A human": "8affc8", "Glorna": "ffb0d0", "Plorb": "c8a8ff", "The Auditor": "ff8a7a", "Regular Steve": "d8c08a", "Cow 47": "e8e4d8", "Guard": "a0e0a8"}
+const FACES := {"Goose": ["goosemayor", 1.45, 0.62], "The Tender King": ["tenderking", 2.6, 2.3], "The Crumb": ["crumb", 0.5, 1.2], "The First Gnome": ["biggnome", 1.25, 1.5], "The Judge": ["hatjudge", 2.45, 2.8], "My Pants": ["pantspodium", 1.9, 1.5], "My Chair": ["gamechair", 0.9, 1.4]}
+const NAMES := {"Goose": "9ac0ff", "The Tender King": "ffc060", "The Judge": "ff9a8a", "The First Gnome": "ff9a7a", "Mom": "ff9ab8", "Mom, bowling": "ff9ab8", "Barb": "ff9ab8", "Little Norb": "8affc8", "Little Zib": "8ad8e8", "Dale, 1989": "e8c878", "Norb": "8affc8", "Sheriff Buckley": "e8c878", "Zib": "8ad8e8", "Blad": "ffb060", "Professor Gloob": "c8d0ff", "A human": "8affc8", "Glorna": "ffb0d0", "Plorb": "c8a8ff", "The Auditor": "ff8a7a", "Regular Steve": "d8c08a", "Cow 47": "e8e4d8", "Guard": "a0e0a8"}
 
 var talk: PanelContainer
 var talk_name: Label
@@ -300,7 +300,7 @@ func say(who: String, text: String, alias := "") -> void:
 	talk.visible = true
 	_face_view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	_set_face(who)
-	talk_name.text = alias if alias != "" else who.get_slice(",", 0)
+	talk_name.text = alias if alias != "" else "The mayor" if who == "Goose" else who.get_slice(",", 0)
 	talk_name.add_theme_color_override("font_color", Color(NAMES.get(who, "c8d0c8")))
 	talk_text.text = text
 	talk_text.visible_characters = 0

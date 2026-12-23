@@ -29,9 +29,18 @@ static func square(p: Place) -> void:
 	old.visible = not over
 	if over and not p.has_meta("goosed"):
 		p.set_meta("goosed", true)
-		p.put("goosemayor", 98.6, 32.0, 330, {}, {"free": true})
+		p.set_meta("goose", p.put("goosemayor", 98.6, 32.0, 330, {}, {"free": true}))
 		p.things.mayor.name = "The mayor"
 		p.things.mayor.look = "The mayor. He's got a sash. He's got a STARE. He's never once said \"no comment\"."
+
+
+## The sign by the pond, once he's been at it with a marker.
+static func sign_(p: Place) -> void:
+	if not G.did("case_goose") or p.has_meta("onegoose"): return
+	p.set_meta("onegoose", true)
+	(p.things.duckpond.node as Node3D).visible = false
+	p.put("sign", 33.0, 44.8, 0, {"t": "DUCK POND\nNO DUCKS\nONE GOOSE", "w": 1.7, "h": 1.0, "y": 0.75, "px": 0.26}, {"free": true})
+	p.things.duckpond.look = "\"NO DUCKS. ONE GOOSE.\" It's the most accurate sign in town."
 
 
 func folk() -> void:
