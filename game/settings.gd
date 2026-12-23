@@ -9,19 +9,20 @@ var pixels := 2 # screen dots to one drawn dot, on an 800 line screen
 var outlines := true
 var easy := false # experiments and sneaking forgive more
 var full := true
+var claus := false # The Claus File is finished, and there is a hat in it
 
 
 func _ready() -> void:
 	var f := ConfigFile.new()
 	if f.load(PATH) == OK:
-		for k: String in ["music", "sound", "voice", "pixels", "outlines", "easy", "full"]:
+		for k: String in ["music", "sound", "voice", "pixels", "outlines", "easy", "full", "claus"]:
 			set(k, f.get_value("game", k, get(k)))
 	apply()
 
 
 func save() -> void:
 	var f := ConfigFile.new()
-	for k: String in ["music", "sound", "voice", "pixels", "outlines", "easy", "full"]:
+	for k: String in ["music", "sound", "voice", "pixels", "outlines", "easy", "full", "claus"]:
 		f.set_value("game", k, get(k))
 	f.save(PATH)
 	apply()

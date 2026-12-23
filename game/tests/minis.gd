@@ -30,8 +30,8 @@ func _ready() -> void:
 	var ui := Control.new()
 	top.add_child(ui)
 	ui.size = Vector2(1280, 800)
-	for w: String in only if not only.is_empty() else ["hands", "toss", "eat", "race", "dip", "line", "map0", "map1", "rummage", "pockets0", "pockets1", "pockets2", "pockets3", "form", "tiptoe", "train", "row", "tip", "cups", "marsh", "footage", "dial", "bleep", "hunt", "climb", "invaders", "claw", "mow", "pairs", "catch", "stack", "cables", "chart", "shop", "files"]:
-		var m: Mini = Net.play(w.substr(4)) if w.begins_with("net_") else Net.Browser.new({"where": w.substr(4) if w.begins_with("web_") else "marks", "apps": [["DoYourOwn", g.story._forum() + Net.threads()], ["Mail", g.story._mail()], ["Shop", g.story._shop()], ["Web", []], ["Buddies (%d)" % Net.unread(), []]]}) if w.begins_with("web_") or w.begins_with("pc") else Traits.Form.new() if w == "form" else Atlas.new() if w.begins_with("map") else Loot.Rummage.new({"name": "Mom's dresser", "list": ["dayfedora", "sock", "nickel"]}) if w == "rummage" else Loot.Pockets.new() if w.begins_with("pockets") else Zibs.Footage.new() if w == "footage" else OnAir.Dial.new() if w == "dial" else Cases.Files.new() if w == "files" else Chores.Page.new() if w in ["chart", "shop"] else Chores.play(w)
+	for w: String in only if not only.is_empty() else ["hands", "toss", "eat", "race", "dip", "line", "map0", "map1", "rummage", "pockets0", "pockets1", "pockets2", "pockets3", "pockets4", "sky", "form", "tiptoe", "train", "row", "tip", "cups", "marsh", "footage", "dial", "bleep", "hunt", "climb", "invaders", "claw", "mow", "pairs", "catch", "stack", "cables", "chart", "shop", "files"]:
+		var m: Mini = Noel.play(w.substr(3)) if w.begins_with("xm_") else NightSky.new() if w == "sky" else School.play(w.substr(4)) if w.begins_with("sch_") else Net.play(w.substr(4)) if w.begins_with("net_") else Net.Browser.new({"where": w.substr(4) if w.begins_with("web_") else "marks", "apps": [["DoYourOwn", g.story._forum() + Net.threads()], ["Mail", g.story._mail()], ["Shop", g.story._shop()], ["Web", []], ["Buddies (%d)" % Net.unread(), []]]}) if w.begins_with("web_") or w.begins_with("pc") else Traits.Form.new() if w == "form" else Atlas.new() if w.begins_with("map") else Loot.Rummage.new({"name": "Mom's dresser", "list": ["dayfedora", "sock", "nickel"]}) if w == "rummage" else Loot.Pockets.new() if w.begins_with("pockets") else Zibs.Footage.new() if w == "footage" else OnAir.Dial.new() if w == "dial" else Cases.Files.new() if w == "files" else Chores.Page.new() if w in ["chart", "shop"] else Chores.play(w)
 		ui.add_child(m)
 		m.size = Vector2(1280, 800)
 		await get_tree().process_frame
@@ -42,6 +42,12 @@ func _ready() -> void:
 			for i in 60: m.step(0.1)
 		if w == "net_popups":
 			for i in 5: m.spawn(); m.stack[i][4] = 1.0
+		if w == "xm_awake": m.hop = 0.42; m.what = "deer"; m.lids = 0.4; m.t = 1.5
+		if w == "xm_ring":
+			for i in 6: m.pick[Noel.RING[i][0]] = Noel.RING[i][1]; if i < 4: m.ok[Noel.RING[i][0]] = true
+			m.row = 6; m.glow = 1.0
+		if w == "xm_wrap": m.good = [true, true, false, true, false]; m.job = 5
+		if w == "xm_chimney": m.y = 930.0; m.x = 20.0; m.t = 2.0
 		if w.begins_with("map"): m.page = int(w.right(1))
 		if w == "dip": m.deep = 0.5; m.marks = [3, 1, 2]; m.t = 0.0; m.said = "Good coverage."; m.said_t = 9.0
 		if w == "hands": m.n = 3; m.kind = 1; m.clock = 0.5; m.t = 0.0

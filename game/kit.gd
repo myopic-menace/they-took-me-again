@@ -26,6 +26,8 @@ func _enter_tree() -> void:
 	rs.global_shader_parameter_add("vision_rect", rs.GLOBAL_VAR_TYPE_VEC4, Vector4(-500, -500, 1000, 1000))
 	rs.global_shader_parameter_add("player_at", rs.GLOBAL_VAR_TYPE_VEC3, Vector3.ZERO)
 	rs.global_shader_parameter_add("open_sky", rs.GLOBAL_VAR_TYPE_FLOAT, 1.0)
+	rs.global_shader_parameter_add("snow", rs.GLOBAL_VAR_TYPE_FLOAT, 0.0)
+	rs.global_shader_parameter_add("snow_mask", rs.GLOBAL_VAR_TYPE_SAMPLER2D, seen_a)
 	rs.global_shader_parameter_add("peek", rs.GLOBAL_VAR_TYPE_FLOAT, 0.0)
 	solid = ShaderMaterial.new()
 	solid.shader = load("res://shaders/world.gdshader")

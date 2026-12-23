@@ -14,7 +14,7 @@ var life := false
 var life_on := false
 var where: PackedStringArray = [] # --life=farm,mall does only those
 var only: PackedStringArray = [] # --case=pie,santa plays just these, after the story
-var half := 0 # --half=1 or 2 plays every second case, and takes the others as solved, so that two can share the work
+var half := 0 # --half=1 to 4 plays every fourth case, and takes the others as solved, so that four can share the work
 var film := "" # folder for pictures
 var lines := 0
 var aim := ""
@@ -218,6 +218,13 @@ func _web() -> void:
 	for i in 16: Net.act("feed")
 	if Net.age() != "retired": fail("the tender never grew up")
 	print("%d games, %d chats, %d pictures" % [played, Net.TALKS.size(), pics.size()])
+	await g.go("pudding", "yard")
+	await g.story.use("scope")
+	if NightSky.drawn() < NightSky.SHAPES.size() or NightSky.spotted() < NightSky.PASSING.size() or "stargazer" not in G.owned: fail("the sky's not finished")
+	for i in 60:
+		Medals.give(g)
+	if Medals.won() < 5: fail("he's not given himself enough medals")
+	print("%d medals" % Medals.won())
 	print("ROBOT DONE")
 	Game.leave()
 
@@ -336,9 +343,10 @@ func _process(dt: float) -> void:
 		G.flags["files"] = true
 		var all: Array = Cases.LIST + Chores.LIST
 		for i in all.size():
-			if i % 2 == half - 1 and all[i].id != "last":
+			if i % 4 != half - 1 and all[i].id != "last":
 				G.cases[all[i].id] = -1
 				G.flags["case_" + all[i].id] = true
+				if all[i].id == "diploma": G.flags["diploma"] = true # he's been to school
 		half = 0
 	if id != last:
 		last = id
@@ -376,6 +384,7 @@ func _process(dt: float) -> void:
 		for c: Dictionary in Cases.LIST + Chores.LIST:
 			if not Cases.next(c.id).is_empty():
 				G.follow = c.id
+				print("CASE ", c.id)
 				break
 	if cases and g.story.case_id() != "":
 		to = g.story.case_id()

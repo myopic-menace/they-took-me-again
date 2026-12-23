@@ -48,7 +48,9 @@ func _part(parent: Node3D, at: Vector3, f: Callable) -> Node3D:
 	var m := Kit.Mesher.new()
 	f.call(m)
 	if not m.v.is_empty():
-		n.add_child(Kit.show(m.done()))
+		var mesh := Kit.show(m.done())
+		mesh.set_instance_shader_parameter("dry", 0.94)
+		n.add_child(mesh)
 	return n
 
 
@@ -291,6 +293,10 @@ func _hat(m: Kit.Mesher, hat: String, y: float) -> void:
 			_brim(m, y, Color("4a7ad0"), Color("ffd05a"))
 			m.cyl(Vector3(0, y + 0.13, 0), 0.115, 0.01, 0.26, Color("e05a8a"), 0, 0.05, 14).ball(Vector3(0, y + 0.4, 0), Vector3(0.045, 0.045, 0.045), Color("ffe8a0"), 0, 0.2)
 			for i in 7: m.ball(Vector3(cos(i * 2.4) * (0.1 - i * 0.008), y + 0.17 + i * 0.024, sin(i * 2.4) * (0.1 - i * 0.008)), Vector3(0.017, 0.017, 0.017), Color("ffe08a"), 0, 0.2, 4, 6)
+		"gradfedora":
+			_brim(m, y, Color("2c2a32"), Color("8a2f36"))
+			m.at(Vector3(0, y + 0.17, 0), Vector3(-6, 20, 3)).box(Vector3.ZERO, Vector3(0.36, 0.02, 0.36), Color("1c1a22"), 15).bar(Vector3(0, 0.02, 0), Vector3(0.18, 0.015, 0.1), 0.008, Color("e8b83a")).bar(Vector3(0.18, 0.015, 0.1), Vector3(0.2, -0.13, 0.11), 0.012, Color("e8b83a")).at()
+		"hairnet": m.ball(Vector3(0, y - 0.03, -0.01), Vector3(0.17, 0.13, 0.175), Color("e8e8ec"), 15).cyl(Vector3(0, y - 0.05, -0.01), 0.17, 0.17, 0.025, Color("c8d4dc"), 0, 0, 14)
 		"stratoliner":
 			_brim(m, y, Color("c8b088"), Color("4a3020"), 15, 0.0, 1.22)
 			m.ball(Vector3(0.18, y + 0.07, 0.05), Vector3(0.012, 0.07, 0.03), Color("e8e4d8"))
@@ -306,6 +312,10 @@ func _hat(m: Kit.Mesher, hat: String, y: float) -> void:
 			for i in 6: m.cyl(Vector3(cos(i * TAU / 6) * 0.15, y + 0.03, sin(i * TAU / 6) * 0.15), 0.03, 0.002, 0.1 + (i % 2) * 0.05, Color("ff9a3a"), 0, 1.2, 6)
 		"petder":
 			m.at(Vector3(0.03, y - 0.01, 0.02), Vector3(-6, 0, 10)).cyl(Vector3.ZERO, 0.12, 0.115, 0.015, Color("f0e8d0"), 15, 0, 14).cyl(Vector3(0, 0.01, 0), 0.08, 0.065, 0.075, Color("f0e8d0"), 15, 0, 12).cyl(Vector3(0, 0.015, 0), 0.082, 0.08, 0.02, Color("d8923a"), 0, 0, 12).at()
+		"stargazer":
+			m.cyl(Vector3(0, y - 0.02, 0), 0.24, 0.24, 0.02, Color("1c2450"), 15, 0, 20).cyl(Vector3(0, y, 0), 0.165, 0.012, 0.42, Color("26306a"), 15, 0, 16).cyl(Vector3(0, y + 0.01, 0), 0.17, 0.163, 0.035, Color("e8c04a"), 0, 0.2, 16)
+			for i in 12: m.ball(Vector3(cos(i * 2.4) * (0.158 - i * 0.0112), y + 0.05 + i * 0.03, sin(i * 2.4) * (0.158 - i * 0.0112)), Vector3(0.016, 0.016, 0.016), Color("fff0a0"), 0, 1.2, 5)
+			m.ball(Vector3(0, y + 0.43, 0), Vector3(0.035, 0.035, 0.035), Color("a0ffe0"), 0, 1.4)
 		"nightcap":
 			m.cyl(Vector3(0, y - 0.03, 0), 0.165, 0.165, 0.05, Color("f0ece0"), 15, 0, 14).cyl(Vector3(0, y + 0.01, 0), 0.155, 0.1, 0.13, Color("5a78b0"), 16, 0, 12)
 			m.bar(Vector3(0, y + 0.12, 0), Vector3(0.16, y + 0.2, -0.03), 0.085, Color("5a78b0"), 16, 0, 8, 0.05).bar(Vector3(0.16, y + 0.2, -0.03), Vector3(0.26, y + 0.04, -0.03), 0.05, Color("5a78b0"), 16, 0, 8, 0.02).ball(Vector3(0.27, y, -0.03), Vector3(0.045, 0.045, 0.045), Color("f0ece0"))
@@ -320,6 +330,13 @@ func _hat(m: Kit.Mesher, hat: String, y: float) -> void:
 		"fishbowl":
 			m.cyl(Vector3(0, y - 0.37, 0.0), 0.2, 0.2, 0.05, Color("8c9296"), 0, 0, 16)
 			m.at(Vector3(0, y + 0.13, -0.01), Vector3(-6, 0, 3)).cyl(Vector3.ZERO, 0.225, 0.215, 0.02, Color("2b2a30"), 0, 0, 18).cyl(Vector3(0, 0.015, 0), 0.155, 0.125, 0.13, Color("2b2a30"), 15, 0, 14).cyl(Vector3(0, 0.02, 0), 0.158, 0.153, 0.035, Color("8a2f36"), 0, 0, 14).at()
+		"antlers":
+			m.cyl(Vector3(0, y - 0.03, 0), 0.172, 0.172, 0.03, Color("7a5234"), 0, 0, 14)
+			for x: float in [-1.0, 1.0]: m.bar(Vector3(x * 0.08, y, 0), Vector3(x * 0.2, y + 0.3, 0), 0.02, Color("8a6a44"), 15, 0, 6).bar(Vector3(x * 0.14, y + 0.15, 0), Vector3(x * 0.3, y + 0.19, 0.02), 0.016, Color("8a6a44"), 15, 0, 6)
+		"clausfedora":
+			_brim(m, y, Color("b8322a"), Color("f4f0ea"), 15, 0.0, 1.05)
+			m.cyl(Vector3(0, y - 0.02, 0), 0.315, 0.31, 0.035, Color("f4f0ea"), 15, 0, 20)
+			m.bar(Vector3(0, y + 0.2, 0), Vector3(0.2, y + 0.19, -0.06), 0.06, Color("b8322a"), 15, 0, 9, 0.025).ball(Vector3(0.24, y + 0.16, -0.07), Vector3(0.055, 0.055, 0.055), Color("f4f0ea"), 15)
 		"santa":
 			m.cyl(Vector3(0, y - 0.03, 0), 0.18, 0.18, 0.07, Color("f4f0ea"), 15, 0, 14)
 			m.bar(Vector3(0, y + 0.02, 0), Vector3(0.05, y + 0.2, -0.05), 0.15, Color("b8322a"), 15, 0, 12, 0.09)

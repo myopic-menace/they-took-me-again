@@ -7,6 +7,9 @@ global uniform vec4 vision_rect;
 global uniform vec3 player_at;
 global uniform float peek;
 global uniform float open_sky;
+global uniform sampler2D snow_mask : filter_nearest, repeat_disable;
+global uniform float snow;
+instance uniform float dry = 0.0; // people shake it off
 instance uniform vec4 flash : source_color = vec4(0.0);
 varying vec3 world_at;
 varying vec3 world_n;

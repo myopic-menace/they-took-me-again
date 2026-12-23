@@ -96,3 +96,88 @@ static func dream(p: Place) -> void:
 	add.call(7, "rug", 7.0, 6.4, 0, {"c": "7a5a8a"})
 	add.call(7, "lamp", 4.6, 4.6)
 	add.call(7, "dreamdoor", 14.0, 3.0, 0, {}, u("dreamdoor", "A door", "", {"reach": 1.9}))
+
+
+## Pudding Falls High, after dark. School's been out for some time (school.gd).
+static func school(p: Place) -> void:
+	p.size_up("school", 72, 48, Color("0c0d12"), 0)
+	p.sky = false
+	p.tint = Color("a8a4b8")
+	p.glow = 0.5
+	p.tune = "school"
+	p.house("school", 3, 3, 66, 42, {"roof": "none", "c": "3a2a2a", "p": 0})
+	var brick := Color("b8a088")
+	p.room("school", "Room 3", 4, 5, 15, 13, Color("b89a6a"), 1, Color("8aa890"), 0)
+	p.room("school", "Science", 19, 5, 13, 13, Color("8a9094"), 5, Color("8ab0b8"), 14)
+	p.room("school", "Cafeteria", 32, 5, 20, 13, Color("c8b890"), 14, Color("d8a85a"), 14)
+	p.room("school", "Principal's Office", 52, 5, 15, 13, Color("6a4a3a"), 4, Color("7a5a48"), 17)
+	p.room("school", "The hall", 4, 18, 63, 6, Color("a8a498"), 14, brick, 2)
+	p.room("school", "The gym", 4, 24, 28, 19, Color("c8924a"), 17, Color("a86a4a"), 2)
+	p.room("school", "Band room", 32, 24, 11, 19, Color("5a4a6a"), 4, Color("8a7aa0"), 8)
+	p.room("school", "Boiler room", 43, 24, 12, 19, Color("5a5a58"), 13, Color("6a5a54"), 2)
+	p.room("school", "Way out", 55, 24, 12, 19, Color("9a9488"), 14, brick, 2)
+	for q: Array in [[10, 18, "c8a060"], [24, 18, "5a8a9a"], [58, 18, "5a3a2a"], [53, 24, "5a5a5a"], [37, 24, "7a5a9a"]]: p.door(q[0], q[1], 0, {"c": q[2]})
+	p.gap(40, 18, 0, 4)
+	p.gap(16, 24, 0, 3)
+	p.gap(58, 24, 0, 5)
+	# homeroom
+	p.put("blackboard", 11.0, 5.0, 0, {"w": 6.0, "t": "WELCOME BACK\nPLEASE SIT DOWN\nTHAT MEANS YOU, STEVE"}, Places.u("n_board", "Blackboard", "\"PLEASE SIT DOWN. THAT MEANS YOU, STEVE.\" He's holding the chair. He's being POLITE to it.", {"reach": 1.7}))
+	p.put("desk", 14.6, 7.0, 0, {}, Places.u("n_teacher", "Teacher's desk", "An apple. A mop bucket. A stack of quizzes, marked in advance."))
+	for r in 3:
+		for i in 4:
+			p.put("schooldesk", 6.6 + i * 2.6, 10.0 + r * 2.3, 0, {"c": ["3a6a8a", "8a5a3a", "4a7a5a"][(i + r) % 3]}, Places.u("n_desk", "My old desk", "It's got my name on it. And \"THE LIGHTS\". And a drawing of a duck, looking suspicious.", {"reach": 1.4}) if i == 1 and r == 1 else {})
+	p.put("clock", 16.6, 5.0, 0, {}, {"free": true})
+	p.put("globe", 5.2, 6.2, 0, {}, Places.u("n_globe", "Globe", "Ohio's bigger than I remember. Somebody's drawn it bigger."))
+	# science
+	for i in 2: p.put("labtable", 22.6 + i * 6.0, 9.8, 0, {}, Places.u("n_lab%d" % i, "Lab table", ["It's bubbling. There's nobody here. WHO'S IT BUBBLING FOR?", "Four beakers. One of them's lemonade. It's a test. It's ALWAYS a test."][i]))
+	p.put("skeleton", 20.4, 6.4, 0, {}, Places.u("n_bones", "Skeleton", "\"MR. BONES.\" He's got better posture than me. He's got NOTHING HOLDING IT."))
+	p.put("blackboard", 26.0, 5.0, 0, {"w": 5.0, "t": "TODAY: BIRDS\nARE THEY?"}, Places.u("n_birds", "Blackboard", "\"BIRDS. ARE THEY?\" FINALLY. A real curriculum.", {"reach": 1.7}))
+	p.put("bigshelf", 30.8, 8.0, 270, {}, Places.u("n_jars", "Jars", "Things in jars. One of them's pickles. I had two before I read the others."))
+	# lunch
+	p.put("lunchcounter", 41.0, 7.4, 0, {"w": 9.0}, Places.u("n_counter", "Lunch counter", "Tender Friday. It's Wednesday. RULES mean something ELSE after dark.", {"reach": 1.3}))
+	p.put("clothbanner", 41.0, 5.0, 0, {"t": "EVERY DAY IS TENDER FRIDAY", "w": 6.6, "c": "b8602a"}, {"free": true})
+	for i in 3: p.put("lunchtable", 35.8 + i * 5.4, 11.4, 0, {"tray": 1, "c": ["c8602a", "3a8a6a", "4a6ab0"][i]}, Places.u("n_table%d" % i, "Lunch table", ["Brad's table. It's got a DRESS code.", "My gum's still under here. It's gone HARD. Like me.", "The quiet table. It's the best one. You can hear EVERYTHING from here."][i], {"reach": 1.7}))
+	for i in 2: p.put("lunchtable", 38.4 + i * 5.4, 15.0, 0, {"c": ["4a6ab0", "c8602a"][i]})
+	p.put("milkcrate", 48.0, 7.2, 0, {}, Places.u("n_milk", "Milk cartons", "School milk. It's two percent milk. It's ninety eight percent SECRETS."))
+	p.put("vending", 50.8, 6.2, 0, {"t": "FRUIT?", "c": "4a8a4a"}, Places.u("n_vend", "Vending machine", "It only sells apples. One's been in there since I was fifteen. I named him."))
+	# the office
+	p.put("mayordesk", 60.0, 9.0, 0, {}, Places.u("n_pdesk", "Principal's desk", "\"PRINCIPAL.\" There's no name on it. There's a smudge where a name was.", {"reach": 1.6}))
+	p.put("mixdesk", 55.0, 6.2, 0, {}, Places.u("n_pa", "The PA", "The microphone. The VOICE. It's still warm.", {"reach": 1.5}))
+	p.put("filing", 65.6, 6.2, 0, {}, Places.u("n_files", "Filing cabinet", "\"P: PARKING. PENCILS. PLUNKETT.\" Plunkett's the thick one."))
+	p.put("caprack", 60.4, 5.0, 0, {}, Places.u("n_caps", "Five hats on pegs", "Teacher. Coach. Lunch. Science. Principal. Five hats. Five JOBS. ...And they're all the same SIZE.", {"free": true, "reach": 1.8}))
+	p.put("plant", 53.0, 16.6)
+	p.put("waitbench", 56.0, 16.4, 0)
+	# the hall
+	p.put("lockerrow", 7.0, 18.5, 0, {"n": 8, "c": "8a3a3a"})
+	p.put("lockerrow", 15.4, 18.5, 0, {"n": 12, "c": "8a3a3a", "t": "88", "at": 5}, Places.u("n_locker", "Locker 88", "Eighty eight. Like TruthHound. That's where it CAME from. ...I've said too much.", {"reach": 1.5}))
+	p.put("lockerrow", 30.4, 18.5, 0, {"n": 13, "c": "3a5a7a"})
+	p.put("trophycase", 48.2, 18.5, 0, {}, Places.u("n_trophies", "Trophy case", "Spelling. Sousaphone. \"MOST IMPROVED PARKING.\" There's a space where mine would go."))
+	p.put("clothbanner", 53.4, 18.0, 0, {"t": "GO, SPOONS", "w": 3.4}, {"free": true})
+	p.put("drinker", 64.6, 18.6, 0, {}, Places.u("n_drink", "Drinking fountain", "It comes out sideways. It's always come out sideways. I'm wet now."))
+	p.put("notice", 20.4, 18.0, 0, {"t": "NIGHT SCHOOL\nALL WELCOME", "w": 1.0, "h": 0.7, "px": 0.15}, Places.u("n_notice", "Notice", "\"NIGHT SCHOOL. ALL WELCOME. ESPECIALLY YOU.\" It's got a lot of tape on it. It's been up for YEARS.", {"free": true, "reach": 1.6}))
+	p.put("mopbucket", 34.8, 20.0, 0, {}, Places.u("n_mop", "Mop and bucket", "It's still wet. He was JUST here."))
+	# the gym
+	p.put("hoop", 5.4, 34.0, 90)
+	p.put("climbrope", 28.6, 27.0, 0, {}, Places.u("n_rope", "The rope", "The rope. We've got HISTORY. It won.", {"reach": 1.6}))
+	p.put("ballcart", 24.0, 25.6, 0, {}, Places.u("n_balls", "Dodgeballs", "They can smell me."))
+	p.put("bleachers", 10.0, 25.6, 0, {"w": 9.0})
+	p.put("spoonsuit", 20.4, 25.4, 0, {}, Places.u("n_spoon", "The Fighting Spoon", "The mascot. He's got gloves. He's got EYEBROWS. Who's he FIGHTING? ...Soup?", {"reach": 1.6}))
+	# the band room
+	p.put("drumkit", 35.0, 27.0, 0, {}, Places.u("n_drums", "Drums", "I played these once. It was described as \"an incident\"."))
+	p.put("tuba", 39.6, 25.8, 0, {}, Places.u("n_tuba", "Tuba", "There's something living in it. It's in B flat."))
+	p.put("piano", 34.4, 32.4, 90, {}, Places.u("n_piano", "Piano", "Every key works except the one you need."))
+	p.put("seats", 37.6, 36.0, 0, {"n": 7, "rows": 3}, {"free": true})
+	# downstairs, except that it isn't
+	p.put("recordwall", 48.0, 25.0, 0, {"w": 8.0}, Places.u("n_records", "Permanent records", "The PERMANENT RECORD. It's REAL. They always said it was real. I thought it was a THREAT.", {"reach": 1.7}))
+	p.put("boiler", 45.2, 30.4, 90, {}, Places.u("n_boiler", "Boiler", "It knocks. I used to have my lunch in here. I knocked BACK."))
+	p.put("couch", 51.0, 38.0, 0, {}, Places.u("n_couch", "Couch", "It's got a cushion. It's got TWO cushions. Somebody sleeps here."))
+	p.put("boxes", 45.4, 39.0, 0, {"t": "CHAIRS\nT & RETURN"})
+	# the way out
+	p.put("table", 63.6, 27.4, 0, {}, Places.u("n_signin", "Sign-in book", "\"NIGHT SCHOOL. SIGN IN.\" Regular Steve's signed it with a drawing of a lamp."))
+	p.put("plant", 56.4, 41.0)
+	p.put("plant", 65.6, 41.0)
+	p.put("bin", 65.8, 25.0)
+	for q: Array in [[8, 8, "ffe8c0"], [15, 13, "ffe8c0"], [26, 9, "c8f0ff"], [38, 11, "ffd8a0"], [47, 12, "ffd8a0"], [60, 9, "ffb878"], [10, 21, "d8e4ff"], [25, 21, "d8e4ff"], [41, 21, "d8e4ff"], [56, 21, "d8e4ff"], [11, 31, "ffe0b0"], [24, 31, "ffe0b0"], [11, 39, "ffd0a0"], [24, 39, "ffd0a0"], [37, 31, "d8b0ff"], [49, 32, "ff9a60"], [61, 32, "d8e4ff"]]:
+		p.put("bulb", q[0], q[1], 0, {"lc": q[2], "e": 1.5, "r": 9.0}, {"free": true})
+	p.put("board", 61.0, 42.9, 180, {"t": "OUT", "w": 1.4, "h": 0.5, "px": 0.3, "c": "8a2a2a"}, Places.u("schoolbus", "The Number 9, waiting outside", "", {"free": true, "reach": 2.4}))
+	p.spots = {"door": Vector3(61.0, 0, 39.0), "hall": Vector3(30.0, 0, 21.6), "room": Vector3(9.2, 0, 16.6), "desk": Vector3(9.2, 0, 13.2), "locker": Vector3(14.9, 0, 20.0), "lunch": Vector3(41.0, 0, 9.6), "gym": Vector3(17.5, 0, 31.0), "office": Vector3(58.6, 0, 12.0), "records": Vector3(48.6, 0, 27.4), "band": Vector3(37.6, 0, 29.0), "tables": Vector3(46.6, 0, 13.4)}
