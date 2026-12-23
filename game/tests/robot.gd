@@ -62,6 +62,10 @@ func _ready() -> void:
 			cases = true
 		if a.begins_with("--sweep"): # every stop of every case, from every step of the story. --sweep=2/4 does a quarter of it
 			_sweep.call_deferred(a.get_slice("=", 1) if "=" in a else "1/1")
+		if a.begins_with("--in="): # --in=hill,under films only there
+			where = a.get_slice("=", 1).split(",")
+		if a.begins_with("--stops"): # with --film: one picture at every stop of every case. --stops=2/4 for a quarter
+			_stops.call_deferred(a.get_slice("=", 1) if "=" in a else "1/1")
 		if a == "--fumble": # every small game in a case, played badly
 			_fumble.call_deferred()
 		if a == "--party": # straight to the last case
@@ -185,6 +189,49 @@ func _sweep(share: String) -> void:
 	if not bad.is_empty():
 		fail("%d things wrong" % bad.size())
 		return
+	print("ROBOT DONE")
+	Game.leave()
+
+
+## What a player sees as he gets to each stop: the thing, and what the button would do.
+func _stops(share: String) -> void:
+	set_process(false)
+	while g.busy > 0 or g.norb == null or g.story._busy_enter: await get_tree().process_frame
+	G.flags["files"] = true
+	var by := {}
+	var i := 0
+	for c: Dictionary in Cases.LIST + Chores.LIST:
+		for k: String in c.get("needs", []):
+			G.cases[k] = -1
+			G.flags["case_" + k] = true
+		for n in c.stops.size() + (0 if c.has("chore") else 1):
+			var at: String = (c.stops[n] if n < c.stops.size() else c).get("place", "pudding")
+			by[at] = by.get(at, []) + [[c.id, n]]
+	for at: String in by:
+		if not where.is_empty() and at not in where: continue
+		await g.go(at, g.story._door_of(at))
+		g.ui.fade(0.0, 0.0)
+		for q: Array in by[at]:
+			i += 1
+			if i % int(share.get_slice("/", 1)) != int(share.get_slice("/", 0)) - 1: continue
+			G.cases[q[0]] = q[1]
+			G.follow = q[0]
+			g.story.people(at)
+			var id := g.story.case_id()
+			if not g.place.things.has(id):
+				print("MISSING %s at %s stop %d" % [id, q[0], q[1]])
+				continue
+			var way := g.place.path(g.norb.position, g.place.things[id].at) # walk up to it, and stop as soon as it can be used
+			for p: Vector3 in way:
+				g.norb.position = p
+				g.norb.face_to(g.place.things[id].at)
+				if g._in_reach(id) < 0.4: break
+			g.place.enter(g.norb.position)
+			G.cases[q[0]] = q[1]
+			for f in 20: await get_tree().process_frame
+			if g.near != id: print("NEAR %s, not %s, at %s stop %d" % [g.near, id, q[0], q[1]])
+			await snap("%s-%s-%d" % [at, q[0], q[1]])
+			G.cases[q[0]] = -1 if (Cases.LIST + Chores.LIST).any(func(c: Dictionary) -> bool: return q[0] in c.get("needs", [])) else 0
 	print("ROBOT DONE")
 	Game.leave()
 

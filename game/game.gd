@@ -16,6 +16,7 @@ var places := {}
 var busy := 0 # above nothing while a scene plays
 var playing := false
 var hold := false # something is watching: the robot should stand still
+var _aims: Array = [] # what the arrows point at: when two things are close together, it's this one
 var game_on: Mini # the small game he's playing, if there is one
 var near := "" # the thing in reach
 var route := PackedVector3Array()
@@ -26,6 +27,7 @@ var alarm := 0.0
 var locker := "" # the locker he is in
 var speaking := 0.0 # how long he has been lecturing
 var torch: SpotLight3D
+var halo: OmniLight3D ## a little light around him in dark places, so nobody has to look for a black coat at night
 var hour := 14.0
 var robot := false
 var _robot: Node
@@ -115,6 +117,13 @@ func _ready() -> void:
 	torch.light_color = Color("fff0d0")
 	torch.shadow_enabled = true
 	torch.light_specular = 0.0
+	halo = OmniLight3D.new()
+	halo.light_color = Color("d8e0ff")
+	halo.omni_range = 4.6
+	halo.omni_attenuation = 0.9
+	halo.light_specular = 0.0
+	halo.light_energy = 0.0
+	stage.world.add_child(halo)
 	if "--claus" in args:
 		G.wipe()
 		story.tell("claus")
@@ -994,9 +1003,13 @@ func _process(dt: float) -> void:
 	RenderingServer.global_shader_parameter_set("peek", _peek)
 	torch.light_energy = lerpf(torch.light_energy, (3.0 if G.did("torch_on") else 0.0) * (1.0 if sin(Time.get_ticks_msec() * 0.011) > -0.985 else 0.4), 0.3)
 	torch.visible = torch.light_energy > 0.05
+	halo.position = norb.position + Vector3(0, 1.3, 0) + stage.cam.global_basis.z * 1.9
+	halo.light_energy = lerpf(halo.light_energy, stage.gloom(), 1.0 - exp(-dt * 4.0))
+	halo.visible = halo.light_energy > 0.03
 	var m: Variant = story.target()
 	ui.target = m
 	var c := story.case_id()
+	_aims = [story.goal_id(), c]
 	ui.target_case = story.target(c) if c != "" and c != story.goal_id() else null
 	ui.case_line(Cases.find(G.follow).get("title", "Who Runs Pudding Falls?") + ("   " + Cases.tally(G.follow) if Cases.clues(G.follow).y > 0 else "") if story.case_id() != "" or (story.cases_open() and story.case_wait(G.follow) != "") else "", story.case_hint(G.follow))
 	var hh := int(hour) % 24
@@ -1083,7 +1096,7 @@ func _in_reach(id: String) -> float:
 	var there: Vector3 = q.at + (norb.position - q.at).limit_length(q.get("near", 0.1))
 	if not q.has("door") and not place.clear(norb.position, there):
 		return 99.0
-	return d.length() - (0.55 if norb.facing().dot(d.normalized()) > 0.5 else 0.0) - (1.0 if story.wants(id) else 0.0) - (0.2 if id.begins_with("@") else 0.0) + (0.5 if id.begins_with("x_") or Life.WHO.has(id.substr(1)) else 0.0)
+	return d.length() - (0.55 if norb.facing().dot(d.normalized()) > 0.5 else 0.0) - (1.0 if story.wants(id) else 0.0) - (0.8 if id in _aims else 0.0) - (0.2 if id.begins_with("@") else 0.0) + (0.5 if id.begins_with("x_") or Life.WHO.has(id.substr(1)) else 0.0)
 
 
 func _reach() -> void:
