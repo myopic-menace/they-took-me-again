@@ -291,7 +291,7 @@ static func icon(m: Mini, at: Vector2, id: String) -> void:
 
 # ================================================================ his pockets
 class Pockets extends Mini:
-	## Five pages: what the story gave him, what he's found, every hat, his medals, and himself.
+	## Six pages: what the story gave him, what he's found, every hat, his medals, himself, and everything he's read.
 	const PAGES := ["POCKETS", "FOUND THINGS", "HATS", "MEDALS", "HIMSELF", "PAPER"]
 	var page := 0
 	var at_ := 0
@@ -321,13 +321,13 @@ class Pockets extends Mini:
 			return
 		var n := maxi(1, list().size())
 		if e.is_action_pressed("g_next") or e.is_action_pressed("g_prev"):
-			turn(posmod(page + (1 if e.is_action_pressed("g_next") else -1), 5))
+			turn(posmod(page + (1 if e.is_action_pressed("g_next") else -1), PAGES.size()))
 		elif e.is_action_pressed("g_right"): at_ = (at_ + 1) % n
 		elif e.is_action_pressed("g_left"): at_ = (at_ + n - 1) % n
 		elif e.is_action_pressed("g_down"): at_ = mini(at_ + 4, n - 1)
 		elif e.is_action_pressed("g_up"): at_ = maxi(at_ - 4, 0)
 		elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
-			for k in 5:
+			for k in PAGES.size():
 				if tab(k).has_point(e.position): turn(k)
 			for i in 16:
 				if spot(i).has_point(e.position) and i + top * 4 < list().size():
