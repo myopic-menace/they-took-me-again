@@ -11,20 +11,21 @@ var easy := false # experiments and sneaking forgive more
 var full := true
 var decaf := 0 # the best Long Morning
 var decaf_hard := 1
+var title := 0 # which title painting is next
 var claus := false # The Claus File is finished, and there is a hat in it
 
 
 func _ready() -> void:
 	var f := ConfigFile.new()
 	if f.load(PATH) == OK:
-		for k: String in ["music", "sound", "voice", "pixels", "outlines", "easy", "full", "claus", "decaf", "decaf_hard"]:
+		for k: String in ["music", "sound", "voice", "pixels", "outlines", "easy", "full", "claus", "decaf", "decaf_hard", "title"]:
 			set(k, f.get_value("game", k, get(k)))
 	apply()
 
 
 func save() -> void:
 	var f := ConfigFile.new()
-	for k: String in ["music", "sound", "voice", "pixels", "outlines", "easy", "full", "claus", "decaf", "decaf_hard"]:
+	for k: String in ["music", "sound", "voice", "pixels", "outlines", "easy", "full", "claus", "decaf", "decaf_hard", "title"]:
 		f.set_value("game", k, get(k))
 	f.save(PATH)
 	apply()

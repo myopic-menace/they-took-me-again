@@ -361,6 +361,8 @@ def lines():
         add('Norb', s[1])
     for s in re.findall(r'"lock": ' + STR, places):
         add('Norb', s)
+    for s in re.findall(r'\n\t\t' + STR + r'\],', read('prints.gd')): # what he says about what's on the walls
+        add('Norb', s)
     for row in places.split('\n'): # lists of looks, and doors
         if 'u(' in row or 'sd.call(' in row or re.match(r'\s*(for |\[|var )', row):
             for s in re.findall(STR, row):
