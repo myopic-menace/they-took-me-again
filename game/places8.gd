@@ -109,8 +109,8 @@ static func _tents(p: Place) -> void:
 	p.put("board", 11.4, 37.1, 0, {"t": "THE BUTTER ROOM", "w": 5.4, "c": "e0c860", "tc": "5a4010"}, {"free": true})
 	p.put("butternorb", 10.4, 30.6, 0, {}, u("butternorb", "Butter sculpture", "It's ME. In BUTTER. They've been generous with the chin.", {"reach": 2.0}))
 	p.put("buttercow", 6.8, 31.0, 30, {}, u("buttercow", "Butter cow", "Last year's cow. She's been licked."))
-	p.put("fridge", 14.6, 28.5, 0, {"c": "d8e0e4"}, u("butterfridge", "Refrigerator", "Two hundred pounds of butter, in beige paper. BEIGE."))
-	p.put("counter", 13.2, 28.4, 0)
+	p.put("fridge", 12.2, 28.5, 0, {"c": "d8e0e4"}, u("butterfridge", "Refrigerator", "Two hundred pounds of butter, in beige paper. BEIGE."))
+	p.put("counter", 13.8, 28.4, 0)
 	p.put("tube", 10.0, 33.0, 0, {"lc": "d8f0ff", "e": 1.8}, {"free": true})
 
 
@@ -131,8 +131,8 @@ static func _spook(p: Place) -> void:
 	p.put("bed", 15.0, 8.6, 0, {"c": "4a6a5a"}, u("ghostbed", "A neat bed", "It's made. Hospital corners. The towels are folded into a SWAN.", {"reach": 1.7}))
 	p.put("suitcase", 16.9, 11.0, 0, {}, u("suitcase", "Suitcase", "It's got stickers on it. \"I'VE BEEN TO THE MOON (IT'S CLOSED).\""))
 	p.put("guestbook", 13.2, 13.6, 0, {}, u("guestbook", "A visitors' book", "\"LOVELY SCREAMING. VERY AUTHENTIC. BREAKFAST WAS A SPIDER. FIVE STARS.\""))
-	p.put("bulb", 8.6, 11.6, 0, {"lc": "8affa0", "e": 1.0, "r": 6.0}, {"free": true})
-	p.put("bulb", 15.0, 11.6, 0, {"lc": "c08aff", "e": 1.0, "r": 6.0}, {"free": true})
+	p.put("bulb", 8.6, 11.6, 0, {"lc": "8affa0", "e": 3.0, "r": 9.0}, {"free": true})
+	p.put("bulb", 15.0, 11.6, 0, {"lc": "c08aff", "e": 3.0, "r": 9.0}, {"free": true})
 
 
 static func _stage(p: Place) -> void:
