@@ -132,6 +132,12 @@ func menus() -> void:
 	check(not g.norb.sneaking, "B again stands up")
 	await press(JOY_BUTTON_Y)
 	check(page() is Loot.Pockets, "Y opens his pockets")
+	var coat := page() as Loot.Pockets
+	var turned := {}
+	for i in Loot.Pockets.PAGES.size():
+		turned[coat.page] = true
+		await press(JOY_BUTTON_RIGHT_SHOULDER)
+	check(turned.size() == Loot.Pockets.PAGES.size() and coat.page == 0, "every page of the coat can be turned to")
 	await press(JOY_BUTTON_B)
 	await frames(4)
 	check(page() == null and not g.norb.sneaking and g.busy == 0, "B shuts them, and only that")

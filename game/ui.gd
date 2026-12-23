@@ -36,6 +36,8 @@ var view: TextureRect # something to look at on the way
 var view_dim: TextureRect
 var painted: TextureRect # his face, or hers, in paint
 var _bob := 0.0
+var _loud := 0.0 # how worked up this line is, from nothing to one
+var _pop := 0.0
 var moods: VBoxContainer
 var hints: Label
 var warning: Label
@@ -112,7 +114,7 @@ func _ready() -> void:
 	goal_label = words("", 22, TEXT, Kit.bold)
 	goal_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	goal_label.custom_minimum_size.x = 356
-	goal_sub = words("", 19, DIM)
+	goal_sub = words("", 19, Color("b8b6aa"))
 	goal_sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	gv.add_child(goal_label)
 	gv.add_child(goal_sub)
@@ -123,7 +125,7 @@ func _ready() -> void:
 	cv.add_theme_constant_override("separation", 0)
 	case_box.add_child(cv)
 	cv.add_child(words("", 20, GREEN, Kit.bold))
-	cv.add_child(words("", 19, DIM))
+	cv.add_child(words("", 19, Color("b8b6aa")))
 	for l: Label in cv.get_children():
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		l.custom_minimum_size.x = 362
@@ -141,10 +143,10 @@ func _ready() -> void:
 	warning.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9))
 	warning.add_theme_constant_override("shadow_outline_size", 8)
 	_place(warning, [0, 0, 1, 0], [0, 92, 0, 132])
-	hints = words("", 19, DIM)
+	hints = words("", 19, Color("d2d8cf"))
 	hints.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	hints.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9))
-	hints.add_theme_constant_override("shadow_outline_size", 4)
+	hints.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9)) # it's often over a sunny pavement
+	hints.add_theme_constant_override("outline_size", 7)
 	_place(hints, [0, 1, 1, 1], [0, -38, 0, -10])
 	prompt = panel(Color(0.03, 0.03, 0.04, 0.86), Color(0.54, 1.0, 0.78, 0.6), 7)
 	prompt_label = words("", 21)
@@ -333,6 +335,16 @@ func _set_face(who: String) -> void:
 		cam.look_at_from_position(up + Vector3(0.5, 0.3, 2.0), up + Vector3.ZERO)
 
 
+## Capitals are shouting, and so is an exclamation mark. Trailing off is the other thing.
+func _heat(text: String) -> float:
+	if text == text.to_upper(): # that's just how he talks
+		return 0.0
+	var hot := 0.0
+	for w in text.split(" "):
+		if w.length() > 3 and w == w.to_upper() and w != w.to_lower(): hot += 0.4
+	return clampf(hot + text.count("!") * 0.3 - (0.5 if text.begins_with("...") else 0.0), 0.0, 1.0)
+
+
 ## Only while they're dressed as they were when it was painted. Anything else, and it's the face they've got on.
 func _painting(who: String, here: Person) -> Texture2D:
 	if G.place in ["quest", "dream", "noir"] or G.special == "claus" or who == "Norb" and G.hero != "Norb":
@@ -350,6 +362,8 @@ func say(who: String, text: String, alias := "") -> void:
 	talk_text.visible_characters = 0
 	_shown = 0.0
 	_full = false
+	_loud = _heat(text)
+	_pop = 1.0
 	for c in choices.get_children():
 		c.queue_free()
 	talk_more.text = ""
@@ -586,9 +600,9 @@ func show_moods(list: Array) -> void:
 			var h := HBoxContainer.new()
 			h.alignment = BoxContainer.ALIGNMENT_END
 			h.add_theme_constant_override("separation", 8)
-			var l := words("", 19, DIM)
-			l.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9))
-			l.add_theme_constant_override("shadow_outline_size", 4)
+			var l := words("", 19, Color("d2d8cf"))
+			l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+			l.add_theme_constant_override("outline_size", 7)
 			h.add_child(l)
 			var p := PanelContainer.new()
 			p.custom_minimum_size = Vector2(38, 38)
@@ -610,12 +624,14 @@ func show_moods(list: Array) -> void:
 
 func _process(dt: float) -> void:
 	_buttons()
-	if painted.visible and talk.visible: # it nods along while it talks
-		_bob = _bob + dt * 13.0 if not _full else 0.0
+	if painted.visible and talk.visible: # it nods along while it talks, leans in when it's loud, and sinks when it trails off
+		_bob = _bob + dt * (11.0 + _loud * 7.0) if not _full else 0.0
+		_pop = maxf(0.0, _pop - dt * 5.0)
 		painted.pivot_offset = Vector2(painted.size.x / 2, painted.size.y)
 		var up := absf(sin(_bob)) if not _full else 0.0
-		painted.scale = painted.scale.lerp(Vector2(1.05 - up * 0.008, 1.05 + up * 0.03), minf(1.0, dt * 18.0))
-		painted.rotation = lerpf(painted.rotation, sin(_bob * 0.5) * 0.014 if not _full else 0.0, minf(1.0, dt * 10.0))
+		var near := 1.05 + _loud * 0.1 + _pop * _loud * 0.08
+		painted.scale = painted.scale.lerp(Vector2(near - up * 0.008, near + up * (0.022 + _loud * 0.02)), minf(1.0, dt * 16.0))
+		painted.rotation = lerpf(painted.rotation, sin(_bob * 0.5) * (0.012 + _loud * 0.02) if not _full else 0.0, minf(1.0, dt * 10.0))
 	if talk.visible and not _full:
 		_shown += dt * speed
 		talk_text.visible_characters = int(_shown)
@@ -635,7 +651,7 @@ func _process(dt: float) -> void:
 		l.position = Vector2(clampf(p.x - l.size.x / 2, 8, size.x - l.size.x - 8), clampf(p.y - l.size.y, 8, size.y - l.size.y - 8)).round()
 	if goal_box.visible and goal_box.size.y > goal_box.get_combined_minimum_size().y:
 		goal_box.size.y = 0
-	toasts.offset_bottom = move_toward(toasts.offset_bottom, minf(-60.0, talk.global_position.y - size.y - 14.0) if talk.visible else -60.0, dt * 900.0)
+	toasts.offset_bottom = move_toward(toasts.offset_bottom, minf(-60.0, talk.global_position.y - size.y - 14.0) if talk.visible else -60.0, dt * 2600.0)
 	toasts.offset_top = toasts.offset_bottom - 360.0
 	_arrow.queue_redraw()
 
