@@ -160,6 +160,7 @@ const LOOKS := {
 	"Norb #1": {"alien": true, "skin": "c8a870", "coat": "2b2a30", "hat": "fedora", "beard": true, "beard_c": "8a5a34", "eyes": 2, "wide": 1.2},
 	"Norb #2": {"alien": true, "skin": "8aa878", "coat": "2b2a30", "hat": "fedora", "beard": true, "beard_c": "c84a2a", "eyes": 2, "tall": 1.15},
 	"Norb #3": {"alien": true, "skin": "a88ac8", "coat": "2b2a30", "hat": "fedora", "beard": true, "beard_c": "8a5a34", "eyes": 2, "tall": 0.82, "wide": 1.25},
+	"Judge Pike": {"skin": "e0b498", "hair": "e8e4dc", "beard": "full", "beard_c": "a8a49c", "top": "1c1a22", "coat": "1c1a22", "legs": "1c1a22", "glasses": "c8a040", "belly": 0.8, "tall": 1.08},
 	"The Stranger": {"skin": "ecc4aa", "hair": "c89a4a", "hair_style": "long", "jowl": 0.0, "belly": 0.0, "top": "3a4a5a", "coat": "1e1c26", "legs": "2a2630", "shoes": "4a3020", "hat": "fedora", "tall": 1.16},
 	"Skullcrusher": {"skin": "e8c0aa", "hair": "d8d8dc", "hair_style": "bun", "dress": "7a5432", "pat": 15, "belly": 0.3, "glasses": "c8a040", "hat": "viking", "straps": "3a2418", "tall": 0.84},
 	"Brad, level one": {"skin": "e8b898", "hair": "e0c070", "hair_style": "spike", "top": "f0f0f4", "tie": "a83a32", "legs": "3a4454", "shoes": "2a2420", "glasses": "2a2a2a", "tall": 1.03},

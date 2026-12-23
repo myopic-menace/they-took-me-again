@@ -66,10 +66,12 @@ func _ready() -> void:
 	var was := FileAccess.get_file_as_string(G.PATH) if FileAccess.file_exists(G.PATH) else ""
 	DirAccess.remove_absolute(G.PATH)
 	g = load("res://main.tscn").instantiate()
+	g.process_mode = PROCESS_MODE_PAUSABLE # as it is without this test round it
 	add_child(g)
 	await frames(70)
 	check(page() is Game.TitlePage and page().rows.size() == 5, "title is showing, with nothing to continue")
 	await menus()
+	await pausing()
 	await small_games()
 	await sneaking()
 	await saving()
@@ -83,6 +85,11 @@ func _ready() -> void:
 
 ## The form at the start: he can't leave owing points.
 func _form() -> void:
+	await press(JOY_BUTTON_B)
+	await frames(80)
+	check(page() is Game.TitlePage, "B leaves the form, and it's the title again")
+	await press(JOY_BUTTON_A)
+	await frames(4)
 	var f: Traits.Form = page()
 	await press(JOY_BUTTON_A)
 	check(f.got == ["soft"], "A ticks a good point")
@@ -176,6 +183,54 @@ func menus() -> void:
 	await press(JOY_BUTTON_B)
 	await frames(4)
 	check(page() == null and g.busy == 0, "B puts them away")
+
+
+## Start works anywhere, and nothing goes on without him.
+func pausing() -> void:
+	g.talk([["Norb", "One."], ["Norb", "Two."]])
+	await frames(30)
+	await press(JOY_BUTTON_START)
+	check(get_tree().paused and page() is Mini.Menu, "start pauses a conversation")
+	check(page().rows.size() == 3, "and doesn't offer the title screen halfway through")
+	var line: String = g.ui.talk_text.text
+	await frames(200)
+	check(g.ui.talk_text.text == line, "nobody talks while it's paused")
+	await press(JOY_BUTTON_B)
+	await frames(4)
+	check(not get_tree().paused and g.ui.talk.visible, "and it carries on")
+	await read_on()
+	await frames(10)
+	check(g.busy == 0, "to the end")
+	g.play(Mini.Timing.new({"title": "T", "rounds": [["a", 0.2, 1.0]]}))
+	await frames(90)
+	var m := page() as Mini.Timing
+	await press(JOY_BUTTON_START)
+	check(get_tree().paused, "start pauses a small game")
+	var was := m.pos
+	await frames(120)
+	check(m.pos == was, "and the needle waits")
+	await press(JOY_BUTTON_B)
+	await frames(4)
+	check(not get_tree().paused and page() == m, "B goes back to the small game")
+	m.end(1.0)
+	await frames(10)
+	# quitting while he's still looking at what he found
+	var many := func() -> int: return G.finds.values().reduce(func(a: int, b: int) -> int: return a + b, 0) + G.owned.size()
+	var had: int = many.call()
+	var drawer := ""
+	for id: String in g.place.things:
+		if g.place.things[id].has("kind") and Loot.full(g.place, id): drawer = id
+	if drawer != "":
+		var list := Loot.inside(g.place, drawer)
+		g.story._rummage(drawer)
+		await frames(5)
+		check(int(many.call()) == had + list.size() and G.saved().get("finds", {}).size() == G.finds.size(), "what he found is his before the page shuts")
+		await frames(200)
+		await press(JOY_BUTTON_A)
+		await frames(40)
+		await read_on()
+		await frames(10)
+		check(int(many.call()) == had + list.size(), "and he only gets it once")
 
 
 func small_games() -> void:

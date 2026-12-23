@@ -13,8 +13,8 @@ const DIM := Color("9a978c")
 const GREEN := Color("8affc8")
 const AMBER := Color("ffc864")
 ## People who are things: [the prop, how high its face is, how much of it to show]
-const FACES := {"The Chair": ["rs_chair", 1.05, 1.15], "The Dragon (Norb)": ["rs_dragon", 2.4, 2.9], "The Tutorial": ["sm_tutor", 1.8, 1.9], "Maurice": ["t_maurice", 2.2, 2.9], "Deborah": ["t_spider", 1.35, 1.7], "Goose": ["goosemayor", 1.45, 0.62], "The Tender King": ["tenderking", 2.6, 2.3], "The Crumb": ["crumb", 0.5, 1.2], "The First Gnome": ["biggnome", 1.25, 1.5], "The Judge": ["hatjudge", 2.45, 2.8], "My Pants": ["pantspodium", 1.9, 1.5], "My Chair": ["gamechair", 0.9, 1.4]}
-const NAMES := {"The Chair": "ffb070", "The Dragon (Norb)": "ff6a5a", "Skullcrusher": "ff9a6a", "Not The Sheriff": "a8a8c0", "The Tutorial": "ffd04a", "Blorb": "8affc8", "Norb, narrating": "c8c8c0", "Mom, singing": "ff5a5a", "Goose": "9ac0ff", "The Tender King": "ffc060", "The Judge": "ff9a8a", "The First Gnome": "ff9a7a", "Mom": "ff9ab8", "Mom, bowling": "ff9ab8", "Barb": "ff9ab8", "Little Norb": "8affc8", "Little Zib": "8ad8e8", "Dale, 1989": "e8c878", "Norb": "8affc8", "Sheriff Buckley": "e8c878", "Zib": "8ad8e8", "Blad": "ffb060", "Professor Gloob": "c8d0ff", "A human": "8affc8", "Glorna": "ffb0d0", "Plorb": "c8a8ff", "The Auditor": "ff8a7a", "Regular Steve": "d8c08a", "Cow 47": "e8e4d8", "Guard": "a0e0a8"}
+const FACES := {"Commander Biscuits": ["cat", 0.2, 0.62], "The Chair": ["rs_chair", 1.05, 1.15], "The Dragon (Norb)": ["rs_dragon", 2.4, 2.9], "The Tutorial": ["sm_tutor", 1.8, 1.9], "Maurice": ["t_maurice", 2.2, 2.9], "Deborah": ["t_spider", 1.35, 1.7], "Goose": ["goosemayor", 1.45, 0.62], "The Tender King": ["tenderking", 2.6, 2.3], "The Crumb": ["crumb", 0.5, 1.2], "The First Gnome": ["biggnome", 1.25, 1.5], "The Judge": ["hatjudge", 2.45, 2.8], "My Pants": ["pantspodium", 1.9, 1.5], "My Chair": ["gamechair", 0.9, 1.4]}
+const NAMES := {"Commander Biscuits": "ffb060", "Judge Pike": "d8b878", "The Chair": "ffb070", "The Dragon (Norb)": "ff6a5a", "Skullcrusher": "ff9a6a", "Not The Sheriff": "a8a8c0", "The Tutorial": "ffd04a", "Blorb": "8affc8", "Norb, narrating": "c8c8c0", "Mom, singing": "ff5a5a", "Goose": "9ac0ff", "The Tender King": "ffc060", "The Judge": "ff9a8a", "The First Gnome": "ff9a7a", "Mom": "ff9ab8", "Mom, bowling": "ff9ab8", "Barb": "ff9ab8", "Little Norb": "8affc8", "Little Zib": "8ad8e8", "Dale, 1989": "e8c878", "Norb": "8affc8", "Sheriff Buckley": "e8c878", "Zib": "8ad8e8", "Blad": "ffb060", "Professor Gloob": "c8d0ff", "A human": "8affc8", "Glorna": "ffb0d0", "Plorb": "c8a8ff", "The Auditor": "ff8a7a", "Regular Steve": "d8c08a", "Cow 47": "e8e4d8", "Guard": "a0e0a8"}
 
 var talk: PanelContainer
 var talk_name: Label
@@ -420,10 +420,23 @@ func handle(e: InputEvent) -> bool:
 func goal(text: String, sub := "") -> void:
 	goal_box.visible = text != ""
 	goal_label.text = text
-	goal_sub.text = sub
+	_goal_words = sub
+	goal_sub.text = Controls.words(sub)
 	goal_sub.visible = sub != ""
 	goal_box.size = Vector2.ZERO
 	goal_box.set_deferred("size", Vector2.ZERO)
+
+
+var _goal_words := "" # with the buttons still to be filled in
+var _was_pad := false
+
+
+## He's put the keyboard down, or picked it up.
+func _buttons() -> void:
+	if _was_pad == Controls.pad: return
+	_was_pad = Controls.pad
+	goal_sub.text = Controls.words(_goal_words)
+	if talk_more.text != "": talk_more.text = "%s  next" % Controls.key("use")
 
 
 func case_line(text: String, sub: String) -> void:
@@ -537,6 +550,7 @@ func show_moods(list: Array) -> void:
 
 
 func _process(dt: float) -> void:
+	_buttons()
 	if talk.visible and not _full:
 		_shown += dt * speed
 		talk_text.visible_characters = int(_shown)

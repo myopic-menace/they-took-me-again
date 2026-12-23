@@ -430,6 +430,15 @@ const LIST := [
 		"after": [["Ms. Quill", "Practicing? What on earth for?"], ["Norb", "I don't KNOW. That's why it's a mystery. Who needs to practice saying HELLO?"], ["Ms. Quill", "Some of us are very bad at it."], ["Norb", "...Yeah."], ["Norb", "Did it help?"], ["Ms. Quill", "I think it did, Norbert. I think it helped quite a lot."]],
 		"truth": "Time's fine. It was them. The whole town did the same morning, five days running, off a clipboard. Nobody'll say what it was FOR. I had five perfect chances to be a better person. I used one. That's twenty percent.", "end": "There was a page in the gutter, by one of the crosses. \"FIFTH GO. MUCH BETTER. SHERIFF: STOP SAYING IT EARLY. N.P. MUSTN'T GUESS.\""},
 
+	{"id": "people", "from": 4, "gift": "wigfedora", "title": "The People V. My Cat", "lead": "They've arrested Commander Biscuits. A forty one pound fish has gone missing from the courthouse, and he was asleep in its box. He's got no alibi. He's got no lawyer. He's got ME.",
+		"stops": [
+			{"at": "@Sheriff Buckley", "place": "pudding", "hint": "The Sheriff left a note on the cat's bowl. \"NORBERT. IT'S ABOUT THE CAT.\"", "talk": [["Sheriff Buckley", "Norbert. You'd better sit down."], ["Norb", "I'm already leaning."], ["Sheriff Buckley", "It's your cat. We've had to bring him in."], ["Norb", "In WHERE? For WHAT?"], ["Sheriff Buckley", "The county courthouse. He's wanted for a fish."], ["Norb", "They're all wanted for a FISH, Dale! He's a CAT!"], ["Sheriff Buckley", "This one was on a plaque."], ["Norb", "...Get the car."]], "story": "jd_cell"}],
+		"at": "@Sheriff Buckley", "place": "pudding", "hint": "Tell the Sheriff how to write it up.", "talk": [["Sheriff Buckley", "I've got to put something in the drawer, Norbert. Who took Big Dennis?"]],
+		"q": ["The cat. But he had his REASONS", "The judge. He lent him out", "Nobody. Dennis LEFT"], "right": 1,
+		"wrong": ["We've just had a whole trial about that.", "", "He's been stuffed since 1961, Norbert."],
+		"after": [["Sheriff Buckley", "Well. That's the first thing I've put in this drawer that's got an ending."], ["Norb", "How's the judge?"], ["Sheriff Buckley", "He's sentenced himself to forty hours of community service. He's appealing it."], ["Norb", "And the jury?"], ["Sheriff Buckley", "They won't leave. We've had to buy a second radiator."], ["Norb", "..."], ["Norb", "That's justice, Dale."]],
+		"truth": "The judge took his own fish off his own wall, and he signed himself in as a cat. Mine didn't do it. Mine was asleep. He's got twelve witnesses now, and they were ALSO asleep.", "end": "There's a work order in the judge's robe. \"ONE BASS. TO SING ONE SONG, ONCE. TUESDAY. N.P.\""},
+
 	{"id": "ohio", "from": 6, "gift": "cornfedora", "title": "The Happiest State", "lead": "Regular Steve's got a leaflet. It's for a theme park, and the theme's OHIO. It isn't in Ohio. It isn't in anywhere. Who'd build another one? What was wrong with THIS one?",
 		"stops": [
 			{"at": "@Regular Steve", "place": "pudding", "hint": "Steve's got a leaflet. He keeps showing it to the mailbox.", "talk": [["Regular Steve", "HELLO NORBERT. I HAVE TWO TICKETS. TO A PLACE OF FUN."], ["Norb", "\"OHIOLAND.\" Steve. We're IN Ohio."], ["Regular Steve", "YES. IT IS LIKE HERE. BUT CORRECT."], ["Norb", "There's a picture of a LAWN on this. There's a height limit."], ["Regular Steve", "I HAVE BEEN NINE TIMES. I CRY AT THE TRAFFIC."], ["Norb", "...How do we get there?"], ["Regular Steve", "STAND CLOSER TO ME. IT IS A FAMILY TICKET."]], "story": "oh_gate"}],
@@ -852,11 +861,21 @@ class Files extends Mini:
 	var again := "" # a mission he wants to do over
 
 	func begin() -> void:
+		sheet = Control.new()
+		sheet.clip_contents = true
+		sheet.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		sheet.draw.connect(_page)
+		add_child(sheet)
 		var rows := ids()
 		at_ = maxi(0, rows.find(G.follow))
 
 	func auto() -> void:
 		end()
+
+	var sheet: Control # the page on the right, which cuts off whatever's still to come
+	var scroll := 0.0
+	var tall := 0.0
+	var shown_ := -1
 
 	func ids() -> Array:
 		var l: Array = []
@@ -876,8 +895,16 @@ class Files extends Mini:
 	func on_page(i: int) -> bool:
 		return i >= top and i < top + SHOWN
 
-	func step(_dt: float) -> void:
+	func step(dt: float) -> void:
 		top = clampi(top, maxi(0, at_ - SHOWN + 1), at_)
+		if shown_ != at_:
+			shown_ = at_
+			scroll = 0.0
+		_slide((Input.get_action_strength("g_farther") - Input.get_action_strength("g_near")) * dt * 420.0)
+		sheet.queue_redraw()
+
+	func _slide(d: float) -> void:
+		scroll = clampf(scroll + d, 0.0, maxf(0.0, tall - sheet.size.y))
 
 	func _input(e: InputEvent) -> void:
 		if ended:
@@ -895,6 +922,8 @@ class Files extends Mini:
 		elif e.is_action_pressed("g_back") or e.is_action_pressed("g_board"):
 			get_viewport().set_input_as_handled()
 			end()
+		elif e is InputEventMouseButton and e.pressed and e.button_index in [MOUSE_BUTTON_WHEEL_DOWN, MOUSE_BUTTON_WHEEL_UP] and e.position.x > area.position.x + 400:
+			_slide(44.0 if e.button_index == MOUSE_BUTTON_WHEEL_DOWN else -44.0)
 		elif e is InputEventMouseButton and e.pressed and e.button_index in [MOUSE_BUTTON_WHEEL_DOWN, MOUSE_BUTTON_WHEEL_UP]:
 			at_ = clampi(at_ + (1 if e.button_index == MOUSE_BUTTON_WHEEL_DOWN else -1), 0, n - 1)
 		elif e is InputEventMouseMotion:
@@ -946,29 +975,48 @@ class Files extends Mini:
 		var c := Cases.find(id)
 		var page := Rect2(area.position + Vector2(410, 58), Vector2(450, 414))
 		draw_rect(page, Color("efe8d2"))
-		var ink := Color("2a2420")
-		var x := page.position + Vector2(20, 38)
-		draw_multiline_string(Kit.bold, x, c.get("title", "Who Runs Pudding Falls?"), HORIZONTAL_ALIGNMENT_LEFT, 410, 28, 2, ink)
-		draw_multiline_string(Kit.hand, x + Vector2(0, 44), c.get("lead", "The pie. The balloons. The hats. The TENDERS. It's all ONE thing. It's always been one thing."), HORIZONTAL_ALIGNMENT_LEFT, 410, 22, 5, Color("23407a"))
-		var n := Cases.next(id)
-		if n.is_empty():
-			draw_multiline_string(Kit.hand, x + Vector2(0, 170), c.get("truth", "It was a party. It was MY party."), HORIZONTAL_ALIGNMENT_LEFT, 410, 22, 4, ink)
-			if c.has("end"):
-				text(x + Vector2(0, 268), "LOOSE END", 19, Color("a83028"), Kit.bold)
-				draw_multiline_string(Kit.hand, x + Vector2(0, 294), c.end, HORIZONTAL_ALIGNMENT_LEFT, 410, 21, 3, Color("a83028"))
+		sheet.position = page.position + Vector2(0, 6)
+		sheet.size = Vector2(450, page.size.y - 48)
+		if Cases.next(id).is_empty():
 			if Cases.mission(id) != "":
 				draw_rect(Rect2(page.position + Vector2(12, 374), Vector2(426, 32)), Color("3a6a3a"))
 				text(page.position + Vector2(24, 397), "%s: play this one again" % Controls.key("use"), 21, Color("f4efdc"), Kit.bold)
-			draw_set_transform(page.position + Vector2(330, 60), -0.25)
-			draw_rect(Rect2(-66, -24, 150, 40), Color("a83028"), false, 4)
-			text(Vector2(-58, 6), "CLOSED", 30, Color("a83028"), Kit.title)
-			draw_set_transform(Vector2.ZERO)
+		else:
+			text(page.position + Vector2(20, 398), "Following this one." if G.follow == id else "", 20, Color("a83028"), Kit.bold)
+		if tall > sheet.size.y + 4.0:
+			var more := scroll < tall - sheet.size.y - 2.0
+			text(area.position + Vector2(410, 490), "%s: %s" % [Controls.key("read"), "there's more" if more else "back up"], 20, UI.AMBER if more else UI.DIM)
+			draw_rect(Rect2(page.end.x - 6, page.position.y + 6 + scroll / tall * sheet.size.y, 4, sheet.size.y * sheet.size.y / tall), Color("a83028", 0.6))
+
+	## The page itself. It's as long as it needs to be, so it slides.
+	func _page() -> void:
+		var id: String = ids()[at_]
+		var c := Cases.find(id)
+		var ink := Color("2a2420")
+		var red := Color("a83028")
+		var y := 8.0 - scroll
+		y = _para(y, Kit.bold, c.get("title", "Who Runs Pudding Falls?"), 28, ink) + 6
+		y = _para(y, Kit.hand, c.get("lead", "The pie. The balloons. The hats. The TENDERS. It's all ONE thing. It's always been one thing."), 22, Color("23407a")) + 12
+		var n := Cases.next(id)
+		if n.is_empty():
+			y = _para(y, Kit.hand, c.get("truth", "It was a party. It was MY party."), 22, ink) + 12
+			if c.has("end"):
+				y = _para(y, Kit.bold, "LOOSE END", 19, red)
+				y = _para(y, Kit.hand, c.end, 21, red) + 6
+			sheet.draw_set_transform(Vector2(352, 34 - scroll), -0.2)
+			sheet.draw_rect(Rect2(-66, -24, 150, 40), Color(red, 0.45), false, 4)
+			sheet.draw_string(Kit.title, Vector2(-58, 6), "CLOSED", HORIZONTAL_ALIGNMENT_LEFT, -1, 30, Color(red, 0.45))
+			sheet.draw_set_transform(Vector2.ZERO)
 		else:
 			var got := Cases.clues(id)
 			if got.y > 0:
-				text(x + Vector2(0, 192), Cases.tally(id).to_upper() + (": TIME TO NAME NAMES" if got.x == got.y else ""), 19, Color("a83028"), Kit.bold)
 				for i in got.y:
-					draw_circle(x + Vector2(398 - (got.y - 1 - i) * 24, 186), 8, Color("a83028") if i < got.x else Color("a83028", 0.2))
-			text(x + Vector2(0, 230), "NEXT", 19, Color("3a6a3a"), Kit.bold)
-			draw_multiline_string(Kit.hand, x + Vector2(0, 256), n.hint, HORIZONTAL_ALIGNMENT_LEFT, 410, 22, 4, ink)
-			text(page.position + Vector2(20, 396), "Following this one." if G.follow == id else "", 20, Color("a83028"), Kit.bold)
+					sheet.draw_circle(Vector2(418 - (got.y - 1 - i) * 24, y + 13), 8, red if i < got.x else Color(red, 0.2))
+				y = _para(y, Kit.bold, Cases.tally(id).to_upper() + (": TIME TO NAME NAMES" if got.x == got.y else ""), 19, red) + 10
+			y = _para(y, Kit.bold, "NEXT", 19, Color("3a6a3a"))
+			y = _para(y, Kit.hand, n.hint, 22, ink) + 6
+		tall = y + scroll
+
+	func _para(y: float, f: Font, s: String, px: int, c: Color) -> float:
+		sheet.draw_multiline_string(f, Vector2(20, y + f.get_ascent(px)), s, HORIZONTAL_ALIGNMENT_LEFT, 410, px, -1, c)
+		return y + f.get_multiline_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, 410, px).y

@@ -170,6 +170,8 @@ class Form extends Mini:
 			_pick()
 		elif e.is_action_pressed("g_use"):
 			_pick()
+		elif e.is_action_pressed("g_back") or e.is_action_pressed("g_pause"):
+			end(-1.0)
 		else:
 			return
 		get_viewport().set_input_as_handled()
@@ -213,7 +215,7 @@ class Form extends Mini:
 		end(1.0, 0.3)
 
 	func _draw() -> void:
-		frame("KNOW YOURSELF (FORM 1-A)", "%s: tick it. Good points cost, issues pay." % Controls.key("use"))
+		frame("KNOW YOURSELF (FORM 1-A)", "%s: tick it. Good points cost, issues pay. %s: never mind." % [Controls.key("use"), Controls.key("back")])
 		text(area.position + Vector2(24, 74), "Name: NORBERT PLUNKETT.  Age: 34.  Height: \"depends on the hat\".", 21, UI.DIM)
 		var k: int = Traits.spare(got)
 		text(area.position + Vector2(24, 104), said, 23, Color("ffe8b0"), Kit.hand)

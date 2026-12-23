@@ -879,6 +879,25 @@ def ohio():
     t.save('ohio', 0.3)
 
 
+def court():
+    # very serious. It keeps losing its place
+    t = Tune(64, 96)
+    ch = 'Am Am E E Am Dm E Am F C Dm E Am Dm E Am'.split()
+    lo = {'Am': 'A2:1 E2:1 A2:1 C3:1', 'E': 'E2:1 B2:1 E3:1 G#2:1', 'Dm': 'D3:1 A2:1 D3:1 F2:1', 'F': 'F2:1 C3:1 F2:1 A2:1', 'C': 'C3:1 G2:1 C3:1 E2:1'}
+    hi = {'Am': 'A3+C4+E4', 'E': 'G#3+B3+E4', 'Dm': 'A3+D4+F4', 'F': 'A3+C4+F4', 'C': 'G3+C4+E4'}
+    for i, c in enumerate(ch):
+        t.line(tuba, lo[c], 0.1, i * 4)
+        t.line(pluck, f'{hi[c]}:1 {hi[c]}:1 {hi[c]}:1 {hi[c]}:1', 0.05, i * 4, -0.3)
+    air = ('A4:.5 B4:.5 C5:.5 A4:.5 E5:1 E5:1 A5:.5 G#5:.5 A5:.5 E5:.5 C5:2 B4:.5 C5:.5 D5:.5 B4:.5 G#4:1 B4:1 E5:1.5 -:.5 E4:2 '
+           'A4:.5 B4:.5 C5:.5 A4:.5 E5:1 E5:1 F5:.5 E5:.5 D5:.5 F5:.5 A5:2 G#5:.5 F#5:.5 E5:.5 D5:.5 C5:.5 B4:.5 G#4:1 A4:2 -:2 '
+           'C5:1 F5:1 A5:1 F5:1 G5:1 E5:1 C5:2 F5:.5 E5:.5 D5:.5 C5:.5 D5:1 A4:1 G#4:1 B4:1 E5:2 '
+           'A5:.5 G#5:.5 A5:.5 E5:.5 C5:1 A4:1 D5:.5 E5:.5 F5:.5 D5:.5 A4:1 F5:1 E5:.5 D5:.5 C5:.5 B4:.5 G#4:1 B4:1 A4:1 -:1 A3:1 -:1')
+    t.line(pluck, air, 0.11, 0, 0.2)
+    t.line(reed, air, 0.025, 0, -0.1)
+    t.beat_(block, '--------------x-', .5, 0.12)
+    t.save('court', 0.3)
+
+
 def noir():
     # ten past eight, and it's raining on the bass player
     t = Tune(76, 96)
@@ -1041,7 +1060,7 @@ def sounds():
         put('sounds', k, x)
 
 
-ALL = [title, town, night, basement, farm, ship, homeworld, tense, audit, moon, mall, hill, lake, under, dream, school, plant, lint, noir, sim, airport, decaf, quest, heist, tuesday, ohio, carol, silent, sounds]
+ALL = [title, town, night, basement, farm, ship, homeworld, tense, audit, moon, mall, hill, lake, under, dream, school, plant, lint, noir, sim, airport, decaf, quest, heist, tuesday, ohio, court, carol, silent, sounds]
 if __name__ == '__main__':
     want = sys.argv[1:]
     for f in ALL:

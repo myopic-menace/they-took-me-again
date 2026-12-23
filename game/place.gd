@@ -157,7 +157,7 @@ func put(kind: String, x: float, z: float, turn := 0.0, o := {}, use := {}) -> N
 		n.scale = Vector3.ONE * float(use["s"])
 	_still.add_child(n)
 	var s: Vector3 = n.get_meta("size")
-	if kind in ["poster", "picture", "clock", "notice", "nowserving", "window", "board", "cork", "phone", "curtain", "eaves", "wreath", "hp_sign", "hp_board", "hp_poster"]:
+	if kind in ["poster", "picture", "clock", "notice", "nowserving", "window", "board", "cork", "phone", "curtain", "eaves", "wreath", "hp_sign", "hp_board", "hp_poster", "jd_plaque", "jd_eagle", "jd_scratch"]:
 		n.set_meta("wall", true)
 	if not use.get("free", false) and s.x > 0.0 and s.z > 0.15 and use.get("y", 0.0) < 0.8:
 		block(n.position, s, turn, n)
@@ -712,6 +712,12 @@ func _hide_unseen() -> void:
 			var r: Rect2i = rooms[inside].rect
 			on = q[2][2] <= (r.position.y if q[2][1] == 0 else r.position.x)
 		n.visible = on
+
+
+## He's jumped somewhere else in the same room: looks all the way round at once.
+func look_round(at: Vector3) -> void:
+	_ray = 0
+	for i in 8: _look(0.2, at)
 
 
 ## Shows this place: its vision map takes over from the last one.

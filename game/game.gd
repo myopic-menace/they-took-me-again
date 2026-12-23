@@ -2,8 +2,8 @@ class_name Game
 extends Control
 ## Runs the game: moves Norb, finds what he can use, keeps the guards honest, and gives the story its verbs.
 
-const VERSION := "0.28.0"
-const ZOOM := {"ohioland": 12.5, "museum": 12.5, "quest": 13.0, "airport": 13.0, "sim": 12.5, "noir": 10.5, "lint": 12.0, "plant": 12.5, "basement": 10.0, "noelbase": 10.0, "pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "fair": 14.0, "lanes89": 13.0, "dream": 11.5, "school": 12.5, "noel": 12.5, "noelroof": 13.0, "under": 12.0, "ship": 12.0, "audit": 14.0}
+const VERSION := "0.30.0"
+const ZOOM := {"court": 11.5, "ohioland": 12.5, "museum": 12.5, "quest": 13.0, "airport": 13.0, "sim": 12.5, "noir": 10.5, "lint": 12.0, "plant": 12.5, "basement": 10.0, "noelbase": 10.0, "pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "fair": 14.0, "lanes89": 13.0, "dream": 11.5, "school": 12.5, "noel": 12.5, "noelroof": 13.0, "under": 12.0, "ship": 12.0, "audit": 14.0}
 static var me: Game
 
 var stage: Stage
@@ -85,6 +85,7 @@ func _notification(what: int) -> void:
 
 
 func _ready() -> void:
+	get_window().window_input.connect(Controls.note) # before any page takes it
 	get_tree().auto_accept_quit = false
 	me = self
 	Controls.set_up()
@@ -224,7 +225,7 @@ func _decaf() -> void:
 			G.looks["hard"] = str(i)
 			_from_title()])
 	rows.append(["Not now", _shut])
-	ui.over.add_child(Mini.Menu.new({"head": "THE LONG MORNING", "sub": "The whole town's asleep on its feet. Breakfast's at nine. Best so far: %d" % Settings.decaf, "back": _shut, "rows": rows, "at": 1}))
+	ui.over.add_child(Mini.Menu.new({"head": "THE LONG MORNING", "sub": "The whole town's asleep on its feet. Breakfast's at nine. Best so far: %d" % Settings.decaf, "back": _shut, "rows": rows, "at": Settings.decaf_hard}))
 
 
 func _begin_claus() -> void:
@@ -234,17 +235,19 @@ func _begin_claus() -> void:
 
 func _begin_new() -> void:
 	G.wipe()
-	await _form()
+	if not await _form(): # the title's still there, underneath
+		return
 	_from_title()
 
 
 ## Who is he, anyway?
-func _form() -> void:
+func _form() -> bool:
 	var m := Traits.Form.new()
 	m.robot = robot
 	ui.over.add_child(m)
-	await m.over
+	var signed: float = await m.over
 	m.queue_free()
+	return signed > 0.0
 
 
 func _continue() -> void:
@@ -272,14 +275,21 @@ func _shut() -> void:
 
 
 func pause() -> void:
-	if busy > 0 or not playing:
+	if not playing or get_tree().paused:
 		return
+	var midway := busy > 0 # somebody's talking, or there's a game on: he can stop, but it isn't a place to save from
 	get_tree().paused = true
+	Sound.hold(true)
 	var back := func() -> void:
 		get_tree().paused = false
+		Sound.hold(false)
 		_shut()
-	var m := Mini.Menu.new({"head": "TAKING A BREATHER", "sub": "The game saves by itself.", "back": back, "rows": [["Back to it", back], ["Settings", func() -> void: settings()],
-		["Title screen", func() -> void: G.save(); _shut(); title()], ["Quit", func() -> void: G.save(); leave()]]})
+	var rows: Array = [["Back to it", back], ["Settings", func() -> void: settings()]]
+	if not midway: rows.append(["Title screen", func() -> void: G.save(); Sound.hold(false); _shut(); title()])
+	rows.append(["Quit", func() -> void:
+		if not midway: G.save()
+		leave()])
+	var m := Mini.Menu.new({"head": "TAKING A BREATHER", "sub": "The game saves by itself." if not midway else "He'll hold that thought. If you quit, it picks up from just before this.", "back": back, "rows": rows})
 	m.process_mode = Node.PROCESS_MODE_ALWAYS
 	ui.over.add_child(m)
 
@@ -399,7 +409,7 @@ func loose() -> void:
 func wait(s: float) -> void:
 	if robot:
 		s = minf(s, 0.05)
-	await get_tree().create_timer(s).timeout
+	await get_tree().create_timer(s, false).timeout
 
 
 func say(who: String, text: String, alias := "") -> void:
@@ -899,10 +909,12 @@ func _lecture(dt: float) -> void:
 			G.flags["bored"] = int(G.flags.get("bored", 0)) + 1
 			if not guard_:
 				var who := best
-				get_tree().create_timer(7.0).timeout.connect(func() -> void:
-					if is_instance_valid(who) and who.pose == "asleep":
-						who.pose = "stand"
-						ui.bark(who, ["Huh? Yes. Fascinating.", "Mm? Is it over?", "I was resting my whole head."][randi() % 3]))
+				var napping: WeakRef = weakref(who) # he may have left by then
+				get_tree().create_timer(7.0, false).timeout.connect(func() -> void:
+					var one: Person = napping.get_ref()
+					if one and one.pose == "asleep":
+						one.pose = "stand"
+						ui.bark(one, ["Huh? Yes. Fascinating.", "Mm? Is it over?", "I was resting my whole head."][randi() % 3]))
 
 
 # ================================================================ every frame
@@ -1132,6 +1144,10 @@ func _moods(dt: float) -> void:
 
 func _unhandled_input(e: InputEvent) -> void:
 	Controls.note(e)
+	if e.is_action_pressed("g_pause") and playing and (busy > 0 or ui.over.get_child_count() > 0):
+		get_viewport().set_input_as_handled()
+		pause()
+		return
 	if ui.handle(e):
 		get_viewport().set_input_as_handled()
 		return
