@@ -7,7 +7,7 @@ const FACES := {"Norb": "norb", "Mom": "mom", "Sheriff Buckley": "sheriff-buckle
 	"Moon Lady": "moon-lady", "The Mattress King": "mattress-king", "The Mattress Queen": "mattress-queen"}
 
 ## What there is to look at on the way to each place. It takes turns.
-const VIEWS := {"basement": ["command-center", "spin-cycle"], "pudding": ["crossing"], "farm": ["fieldwork"], "ship": ["waiting-room", "zero-gravity"]}
+const VIEWS := {"basement": ["spin-cycle"], "pudding": ["crossing"], "farm": ["fieldwork"], "ship": ["waiting-room", "zero-gravity"]}
 ## And for some spots in them.
 const SPOTS := {"diner": "late-shift", "lanes": "kingpin", "staff": "kingpin"}
 
@@ -18,6 +18,9 @@ const CASES := {"pie": "donut", "tenders": "drumstick", "fedora": "hat", "pump":
 	"airport": "saucer", "dice": "question", "fedorajob": "hat", "tuesday": "toaster", "people": "print", "ohio": "visitor", "decaf": "charge", "goose": "footprint", "knock": "question", "gator": "slime", "metro": "key", "hoa": "gnome", "lost": "key", "dessie": "eye", "brim": "pyramid", "todd": "footprint", "rustle": "drumstick", "postcard": "saucer",
 	"smallstep": "footprint", "socks": "question", "loaf": "slime", "hatgnome": "gnome", "contest": "drumstick", "butter": "cow", "geese": "camera", "guess": "idea", "spook": "eye", "wheel": "question", "star": "pyramid", "ranch": "pickle", "sniper": "hat", "crunch": "drumstick", "knows": "eye", "gasman": "print", "snooze": "toaster", "shapes": "idea",
 	"crow": "hat", "last": "pin", "tip": "broadcast"}
+
+## The title screen has four, and they take turns.
+const TITLES := ["curbside", "refrigeration", "sunset", "string"]
 
 static var _turn := {}
 

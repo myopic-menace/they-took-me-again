@@ -17,9 +17,13 @@ def put(im, name, q=84):
 # the title screen, a little larger than it was painted
 im = Image.open(SRC / "covers/string.webp").convert("RGB")
 im = im.resize((1936, 960), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.6, 60, 2))
-put(im, "title", 86)
+put(im, "title-string", 86)
+for name in ["curbside", "refrigeration", "sunset"]:
+    put(Image.open(SRC / f"round-2/titles/{name}.webp").convert("RGB").resize((1920, 1080), Image.LANCZOS), "title-" + name, 82)
 
 for f in sorted((SRC / "round-2/loading").glob("*.webp")):
+    if f.stem == "command-center":
+        continue # he took this one out
     put(Image.open(f).convert("RGB").resize((1920, 1080), Image.LANCZOS), "go-" + f.stem, 80)
 
 for d in ["cast", "extended"]:

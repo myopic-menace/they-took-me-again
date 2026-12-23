@@ -174,16 +174,28 @@ func title() -> void:
 
 
 class TitlePage extends Mini.Menu:
-	var im: Texture2D = Art.pic("title")
+	var im: Texture2D
+	var string := false # the one that's all him, and wants to sit further over
+
+	func begin() -> void:
+		super.begin()
+		var which: String = Art.TITLES[Settings.title % Art.TITLES.size()]
+		im = Art.pic("title-" + which)
+		string = which == "string"
+		Settings.title = (Settings.title + 1) % Art.TITLES.size()
+		Settings.save()
 
 	func _draw() -> void:
 		var k := size.y / im.get_height() * (1.03 + sin(t * 0.11) * 0.012)
 		var s := im.get_size() * k
-		var at0 := Vector2(maxf(size.x * 0.17, size.x - s.x * 0.86), (size.y - s.y) / 2 + sin(t * 0.17) * 4.0)
+		if not string: # as wide as it needs to be, with what matters on the right
+			k = maxf(k, size.x * 1.02 / im.get_width())
+			s = im.get_size() * k
+		var at0 := Vector2(maxf(size.x * 0.17, size.x - s.x * 0.86) if string else (size.x - s.x) * 0.72, (size.y - s.y) / 2 + sin(t * 0.17) * 4.0)
 		draw_rect(Rect2(Vector2.ZERO, size), Color("0d0906"))
 		draw_texture_rect(im, Rect2(at0, s), false)
 		var dark := Color("0d0906")
-		for q: Array in [[at0.x - 1.0, at0.x + size.x * 0.12, 1.0, 0.66], [at0.x + size.x * 0.12, at0.x + size.x * 0.4, 0.66, 0.0]]: # it comes out of the dark
+		for q: Array in ([[at0.x - 1.0, at0.x + size.x * 0.12, 1.0, 0.66], [at0.x + size.x * 0.12, at0.x + size.x * 0.4, 0.66, 0.0]] if string else [[0.0, size.x * 0.3, 0.62, 0.5], [size.x * 0.3, size.x * 0.52, 0.5, 0.0]]): # it comes out of the dark
 			var a := Color(dark, q[2])
 			var b := Color(dark, q[3])
 			draw_polygon(PackedVector2Array([Vector2(q[0], 0), Vector2(q[1], 0), Vector2(q[1], size.y), Vector2(q[0], size.y)]), PackedColorArray([a, b, b, a]))
