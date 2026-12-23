@@ -57,6 +57,8 @@ func _part(parent: Node3D, at: Vector3, f: Callable) -> Node3D:
 func _build() -> void:
 	if alien:
 		_build_vleem()
+	elif look.has("goose"):
+		_build_goose()
 	else:
 		_build_human()
 	scale = Vector3.ONE * tall
@@ -193,6 +195,96 @@ func _build_human() -> void:
 				m.soft(Vector3(0, -0.355, 0.045), Vector3(0.13, 0.1, 0.27), 0.045, shoe)))
 
 
+## The mayor. A neck, mostly.
+func _build_goose() -> void:
+	var c := _c("skin", "f4f0e6")
+	var o := Color("e8902a")
+	_hip_y = 0.3
+	_hips = _part(self, Vector3(0, _hip_y, 0), func(m: Kit.Mesher) -> void:
+		m.ball(Vector3(0, 0.13, -0.05), Vector3(0.22, 0.2, 0.34), c, 15).ball(Vector3(0, 0.21, -0.36), Vector3(0.1, 0.07, 0.15), c, 15)
+		if look.has("sash"):
+			for i in 14:
+				var a := i * TAU / 14
+				var b := (i + 1) * TAU / 14
+				m.bar(Vector3(cos(a) * 0.21, 0.15 + sin(a) * 0.2, 0.1 + cos(a) * 0.09), Vector3(cos(b) * 0.21, 0.15 + sin(b) * 0.2, 0.1 + cos(b) * 0.09), 0.032, _c("sash", "3a6ac8"), 15, 0, 5)
+			m.ball(Vector3(0.15, 0.0, 0.18), Vector3(0.055, 0.055, 0.03), Color("e8b83a"), 0, 0.3))
+	_torso = _part(_hips, Vector3(0, 0.2, 0.2), func(m: Kit.Mesher) -> void:
+		m.bar(Vector3(0, -0.05, -0.04), Vector3(0, 0.46, 0.05), 0.085, c, 15, 0, 9, 0.062))
+	_head = _part(_torso, Vector3(0, 0.5, 0.06), func(m: Kit.Mesher) -> void:
+		m.ball(Vector3(0, 0.02, 0.02), Vector3(0.09, 0.085, 0.12), c, 15)
+		m.bar(Vector3(0, 0.015, 0.1), Vector3(0, -0.005, 0.27), 0.046, o, 0, 0, 7, 0.022)
+		_hat(m, look.get("hat", ""), 0.09))
+	for x: float in [-1.0, 1.0]:
+		_eye(_head, Vector3(x * 0.072, 0.045, 0.07), 0.019, 0.011)
+	_mouth = _part(_head, Vector3(0, -0.018, 0.09), func(m: Kit.Mesher) -> void:
+		m.bar(Vector3(0, 0, 0), Vector3(0, -0.012, 0.15), 0.03, o.darkened(0.18), 0, 0, 7, 0.018))
+	for x: float in [-1.0, 1.0]:
+		var a := _part(_hips, Vector3(x * 0.19, 0.24, 0.1), func(m: Kit.Mesher) -> void:
+			m.ball(Vector3(x * 0.02, -0.07, -0.18), Vector3(0.045, 0.13, 0.26), c.darkened(0.07), 15))
+		_arm.append(a)
+		_fore.append(_part(a, Vector3(x * 0.02, -0.05, -0.4), func(m: Kit.Mesher) -> void:
+			m.ball(Vector3(0, 0, -0.06), Vector3(0.03, 0.07, 0.13), c.darkened(0.14), 15)))
+		var l := _part(_hips, Vector3(x * 0.09, 0.0, 0), func(m: Kit.Mesher) -> void:
+			m.bar(Vector3(0, 0.02, 0), Vector3(0, -0.15, 0), 0.03, o, 0, 0, 6))
+		_leg.append(l)
+		_shin.append(_part(l, Vector3(0, -0.15, 0), func(m: Kit.Mesher) -> void:
+			m.bar(Vector3.ZERO, Vector3(0, -0.13, 0), 0.026, o, 0, 0, 6).box(Vector3(0, -0.135, 0.06), Vector3(0.14, 0.025, 0.17), o)))
+
+
+## Walking like it owns the place, because it does.
+func _waddle(dt: float) -> void:
+	var k := 1.0 - exp(-dt * 14.0)
+	var walk := clampf(speed / 1.6, 0.0, 1.0)
+	var run := clampf((speed - 2.6) / 1.6, 0.0, 1.0)
+	if speed > 0.1:
+		var before := _step
+		_step += dt * (8.0 + run * 5.0)
+		if floorf(before / PI) != floorf(_step / PI): stepped.emit()
+	var sw := sin(_step) * walk
+	var wet: bool = get_meta("wet", false)
+	var hip := Vector3(0, _hip_y + sin(_t * 1.8) * 0.004, 0)
+	var roll := Vector3(0, sw * 0.12, sw * 0.15)
+	var neck := Vector3(0.06 + sin(_step * 2.0) * 0.1 * walk + run * 0.5, sin(_t * 0.5) * 0.25 * (1.0 - walk), 0)
+	var head := Vector3(-0.05 - run * 0.4, sin(_t * 0.5 + 0.6) * 0.3 * (1.0 - walk), 0)
+	var wing := run * (0.9 + sin(_t * 20.0) * 0.35)
+	var lift := 0.0
+	var open := 0.0
+	if wet:
+		hip.y = 0.02 + sin(_t * 1.6) * 0.012
+		roll = Vector3(sin(_t * 1.6) * 0.03, 0, sin(_t * 1.1) * 0.03)
+		wing = 0.0
+	if sneaking and pose == "stand":
+		hip.y -= 0.1 if not wet else 0.0
+		neck.x += 1.15; head.x -= 1.1
+	match pose:
+		"honk", "lecture", "panic", "float":
+			neck.x = 0.55; head.x = -0.6; open = 0.45 + sin(_t * 30.0) * 0.1
+			wing = 1.25 + sin(_t * 16.0) * 0.2; lift = 0.5
+		"cheer":
+			wing = 1.2 + sin(_t * 14.0) * 0.6; neck.x = -0.1; head.x = -0.2; lift = 0.4
+		"sit", "type", "cower":
+			hip.y = 0.1
+		"asleep", "lie":
+			hip.y = 0.1; neck = Vector3(0.9, 2.4, 0); head = Vector3(0.4, 0.5, 0)
+		"peck":
+			neck.x = 1.5 + sin(_t * 11.0) * 0.25; head.x = 0.2; hip.y -= 0.04; roll.x = 0.25
+		"up": # something's going over
+			neck.x = -0.15; head.x = -0.75
+	if talking > 0.0 and pose in ["stand", "sit"]:
+		open = 0.25 + absf(sin(_t * 12.0)) * 0.3; neck.x += 0.2
+	_hips.position = _hips.position.lerp(hip, k)
+	_hips.rotation = _hips.rotation.lerp(roll, k)
+	_torso.rotation = _torso.rotation.lerp(neck, k)
+	_head.rotation = _head.rotation.lerp(head, k)
+	_mouth.rotation.x = lerpf(_mouth.rotation.x, open, k)
+	for i in 2:
+		var x := i * 2.0 - 1.0
+		_arm[i].rotation = _arm[i].rotation.lerp(Vector3(lift, x * wing * 0.5, x * wing), k)
+		_leg[i].visible = not wet and hip.y > 0.12
+		_leg[i].rotation.x = lerpf(_leg[i].rotation.x, -x * sw * 0.7, k)
+	for e in _eyes: e.scale.y = 0.12 if fmod(_t, 4.1) < 0.1 or pose == "asleep" else 1.0
+
+
 ## The bowl itself, see-through.
 func _glass() -> void:
 	var s := SphereMesh.new()
@@ -243,6 +335,12 @@ func _hat(m: Kit.Mesher, hat: String, y: float) -> void:
 		"pizzafedora":
 			_brim(m, y, Color("c8a274"), Color("b83a2a"), 9)
 			m.box(Vector3(0, y + 0.09, 0.14), Vector3(0.12, 0.05, 0.02), Color("f0e4c8"))
+		"hardhat":
+			var hc := _c("hat_c", "f0b820")
+			m.cyl(Vector3(0, y - 0.02, 0.02), 0.2, 0.19, 0.02, hc, 0, 0, 16).ball(Vector3(0, y - 0.01, 0), Vector3(0.165, 0.14, 0.17), hc).box(Vector3(0, y + 0.115, 0), Vector3(0.04, 0.03, 0.26), hc.darkened(0.1))
+		"goosefedora":
+			_brim(m, y, Color("f4f0e6"), Color("3a6ac8"))
+			m.bar(Vector3(0.1, y + 0.05, 0.1), Vector3(0.18, y + 0.29, -0.02), 0.03, Color("ffffff"), 15, 0, 5, 0.006).ball(Vector3(-0.09, y + 0.05, 0.125), Vector3(0.025, 0.025, 0.015), Color("e8b83a"), 0, 0.3)
 		"mothership":
 			m.cyl(Vector3(0, y, 0), 0.3, 0.24, 0.05, Color("aab4bc"), 0, 0, 20).cyl(Vector3(0, y - 0.03, 0), 0.2, 0.3, 0.03, Color("8a949c"), 0, 0, 20).ball(Vector3(0, y + 0.05, 0), Vector3(0.14, 0.13, 0.14), Color("8affc8"), 0, 0.5)
 			for i in 8: m.ball(Vector3(cos(i * TAU / 8) * 0.28, y + 0.02, sin(i * TAU / 8) * 0.28), Vector3(0.025, 0.02, 0.025), Color("ffb040") if i % 2 else Color("ff5a7a"), 0, 2.2)
@@ -499,6 +597,9 @@ func _process(dt: float) -> void:
 	if _turning:
 		rotation.y = lerp_angle(rotation.y, _turn_to, 1.0 - exp(-dt * 12.0))
 	talking = maxf(0.0, talking - dt)
+	if look.has("goose"):
+		_waddle(dt)
+		return
 	var k := 1.0 - exp(-dt * 14.0)
 	var walk := clampf(speed / 1.6, 0.0, 1.0)
 	var run := clampf((speed - 2.6) / 1.6, 0.0, 1.0)
@@ -553,6 +654,11 @@ func _process(dt: float) -> void:
 			a0 = Vector3(-2.7 + sin(_t * 15) * 0.3, 0, -0.35); a1 = Vector3(-2.7 + cos(_t * 15) * 0.3, 0, 0.35); f0.x = -0.3; f1.x = -0.3
 			head.x = -0.2
 			hip.y += absf(sin(_t * 11)) * 0.03
+		"ground": # sat on the grass, by the water
+			hip.y = 0.17 + breathe * 0.004
+			l0 = Vector3(-1.75, 0, -0.16); l1 = Vector3(-1.62, 0, 0.16); s0 = Vector3(0.75, 0, 0); s1 = Vector3(0.5, 0, 0)
+			tor.x = 0.12
+			a0 = Vector3(-0.75, 0, 0.12); a1 = Vector3(-0.75, 0, -0.12); f0.x = -0.35; f1.x = -0.35
 		"cower":
 			hip.y -= 0.3 if not alien else 0.08
 			tor.x = 0.7

@@ -2,8 +2,8 @@ class_name Game
 extends Control
 ## Runs the game: moves Norb, finds what he can use, keeps the guards honest, and gives the story its verbs.
 
-const VERSION := "0.17.0"
-const ZOOM := {"pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "fair": 14.0, "lanes89": 13.0, "dream": 11.5, "school": 12.5, "noel": 12.5, "noelroof": 13.0, "under": 12.0, "ship": 12.0, "audit": 14.0}
+const VERSION := "0.18.0"
+const ZOOM := {"basement": 10.0, "noelbase": 10.0, "pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "fair": 14.0, "lanes89": 13.0, "dream": 11.5, "school": 12.5, "noel": 12.5, "noelroof": 13.0, "under": 12.0, "ship": 12.0, "audit": 14.0}
 static var me: Game
 
 var stage: Stage
@@ -332,7 +332,7 @@ func go(which: String, spot: Variant, turn := 45.0, quick := false) -> void:
 	place.enter(norb.position)
 	stage.focus = norb.position + Vector3(0, 0.8, 0)
 	stage.watch = null
-	stage.want_zoom = ZOOM.get(which, 11.0)
+	stage.want_zoom = ZOOM.get(which, 11.0) - (2.5 if G.hero == "Goose" else 0.0)
 	stage.zoom = stage.want_zoom
 	stage.light(hour)
 	Sound.music(place.tune if which != "pudding" or hour < 19.5 and hour > 6 else "night")
@@ -379,10 +379,11 @@ func wait(s: float) -> void:
 func say(who: String, text: String, alias := "") -> void:
 	ui.say(who, text, alias)
 	speech = Sound.voice(who, text)
+	if who == "Goose": Flock.call_out(text)
 	var p: Person = norb if who == G.hero else (place.folk.get(who) if place else null)
 	if p:
 		p.talking = 9.0
-	if speech == "":
+	if speech == "" and who != "Goose":
 		Sound.babble(who, text)
 	if robot:
 		ui.finish_line()
@@ -472,7 +473,9 @@ func bark(text: String, who: Node3D = null) -> void:
 	ui.bark(p, text, c, 2.05 * (p.scale.y if p is Person else 1.0))
 	if p is Person:
 		p.talking = 0.6 + text.length() * 0.05
-		if p == norb:
+		if p == norb and G.hero == "Goose":
+			Sound.play("honk", -14.0, 1.25)
+		elif p == norb:
 			Sound.voice(G.hero, text)
 			if robot:
 				_robot.check_voice(G.hero, text)
@@ -514,7 +517,7 @@ func cam(what: Variant, zoom := 0.0) -> void:
 
 func cam_back(zoom := 0.0) -> void:
 	stage.watch = null
-	stage.want_zoom = zoom if zoom > 0.0 else ZOOM.get(place.key, 11.0)
+	stage.want_zoom = zoom if zoom > 0.0 else ZOOM.get(place.key, 11.0) - (2.5 if G.hero == "Goose" else 0.0)
 
 
 ## Walks somebody somewhere and comes back when they are there.
@@ -771,6 +774,9 @@ const ACTUALLYS := ["Well, ACTUALLY, it's a trilby.", "A common misconception. L
 
 func _lecture(dt: float) -> void:
 	var on := Input.is_action_pressed("g_lecture") and busy == 0 and locker == ""
+	if G.hero == "Goose":
+		if on and Input.is_action_just_pressed("g_lecture"): Flock.honk(self)
+		return
 	var best: Person = null
 	var far := 2.9
 	if on:
@@ -850,7 +856,7 @@ func _process(dt: float) -> void:
 	_medal += dt
 	if _medal > 7.0 and busy == 0 and G.special == "":
 		_medal = 0.0
-		Medals.give(self)
+		if G.hero == "Norb": Medals.give(self)
 	place.tick(dt, norb.position)
 	_lecture(dt)
 	_guards(dt)
@@ -877,12 +883,13 @@ func _process(dt: float) -> void:
 		var bits := PackedStringArray()
 		bits.append("%s run" % Controls.key("run"))
 		bits.append("%s sneak" % Controls.key("sneak"))
-		bits.append("%s explain things" % Controls.key("lecture"))
-		if G.did("files"): bits.append("%s files" % Controls.key("board"))
-		if G.has("camera"): bits.append("%s photo" % Controls.key("photo"))
-		if G.has("torch"): bits.append("%s light" % Controls.key("torch"))
-		bits.append("%s pockets" % Controls.key("bag"))
-		if place.key in Atlas.NOTES and G.hero == "Norb": bits.append("%s map" % Controls.key("map"))
+		bits.append(("%s honk" if G.hero == "Goose" else "%s explain things") % Controls.key("lecture"))
+		var him := G.hero == "Norb"
+		if him and G.did("files"): bits.append("%s files" % Controls.key("board"))
+		if him and G.has("camera"): bits.append("%s photo" % Controls.key("photo"))
+		if him and G.has("torch"): bits.append("%s light" % Controls.key("torch"))
+		if him: bits.append("%s pockets" % Controls.key("bag"))
+		if place.key in Atlas.NOTES and him: bits.append("%s map" % Controls.key("map"))
 		ui.hints.text = "     ".join(bits)
 	else:
 		ui.hints.text = ""

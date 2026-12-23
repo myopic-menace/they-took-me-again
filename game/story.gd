@@ -33,7 +33,7 @@ func _init() -> void:
 
 func _all() -> void:
 	wed = Wednesday.new(self)
-	var parts := [[1, _one()], [2, _two()], [3, _three() + wed.steps()], [4, _four()], [5, _five()], [6, _six()], [7, Zibs.new(self).steps()], [7, Mayor.new(self).steps()], [7, Moms.new(self).steps()], [7, School.new(self).steps()]]
+	var parts := [[1, _one()], [2, _two()], [3, _three() + wed.steps()], [4, _four()], [5, _five()], [6, _six()], [7, Zibs.new(self).steps()], [7, Mayor.new(self).steps()], [7, Moms.new(self).steps()], [7, School.new(self).steps()], [7, Flock.new(self).steps()]]
 	for l: Array in parts:
 		for q: Dictionary in l[1]:
 			q["ch"] = 7 if q.id == "after" else l[0]
@@ -210,7 +210,7 @@ func use(id: String) -> void:
 	if id.begins_with("@"):
 		await _chat(id.substr(1))
 		return
-	if G.hero == "Barb" or G.hero != "Norb" and id not in ["zup", "zibdown", "contube", "conexit"]:
+	if G.hero in ["Barb", "Goose"] or G.hero != "Norb" and id not in ["zup", "zibdown", "contube", "conexit"]:
 		look(id)
 		return
 	match id:
@@ -631,7 +631,7 @@ func _decorate() -> void:
 
 ## Whoever he is when he isn't Norb: what they say about things.
 static func other() -> GDScript:
-	return Moms if G.hero == "Barb" else Zibs
+	return Moms if G.hero == "Barb" else Flock if G.hero == "Goose" else Zibs
 
 
 func look(id: String) -> void:
@@ -974,6 +974,7 @@ func people(p: String) -> void:
 		_decorate()
 	if p == "pudding":
 		Mayor.square(pl)
+		Mayor.sign_(pl)
 	if p == "basement":
 		Chores.furnish(pl)
 		Tips.furnish(pl)

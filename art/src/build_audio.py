@@ -737,6 +737,17 @@ def sounds():
     t = tt(0.26)
     honk = np.sign(np.sin(2 * np.pi * np.cumsum(330 + 90 * np.sin(np.pi * t / .26)) / R)) * np.sin(np.pi * t / .26) ** .5
     s['honk'] = seq((low(high(honk, 420), 2300), 0), (low(high(honk[:int(.17 * R)], 420), 2300) * .8, .3))
+    t = tt(0.5)
+    s['splash'] = low(noise(len(t)), 2600) * np.exp(-t * 9) * np.minimum(1, t * 60) + sweep(700, 260, .5) * np.exp(-t * 14) * .25
+    t = tt(0.09)
+    s['pop'] = np.sin(2 * np.pi * np.cumsum(260 + 5200 * t) / R) * np.sin(np.pi * t / .09)
+    chomp = high(low(noise(int(.07 * R)), 2400), 350) * np.exp(-tt(.07)[:int(.07 * R)] * 40)
+    s['munch'] = seq(*[(chomp * (1 - i * .12), i * .13) for i in range(4)])
+    t = tt(0.3)
+    s['paper'] = high(noise(len(t)), 2200) * (np.sin(2 * np.pi * 13 * t) ** 2 * .6 + .2) * np.sin(np.pi * t / .3) * .7
+    s['stamp'] = seq((s['thud'] * 1.0, 0), (s['key'] * .8, .02))
+    t = tt(0.6)
+    s['rustle'] = high(low(noise(len(t)), 5200), 900) * np.abs(np.sin(2 * np.pi * 5 * t)) * np.sin(np.pi * t / .6) * .6
     s['flutter'] = seq(*[(low(high(noise(int(.035 * R)), 500), 3200) * np.hanning(int(.035 * R)) * (1 - i * .08), i * .048) for i in range(11)])
     t = tt(0.16)
     beep = (np.sign(np.sin(2 * np.pi * 415 * t)) + np.sign(np.sin(2 * np.pi * 523 * t))) * np.hanning(len(t)) ** .3

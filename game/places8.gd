@@ -175,7 +175,7 @@ static func office(p: Place) -> void:
 	p.put("bigshelf", 2.6, 5.4, 90, {}, u("lawbooks", "Law books", "\"ORDINANCE 9: PERSONS KNOCKING OVER THE MAYOR.\" It's worn out. It's got a BOOKMARK in it."))
 	p.put("armchair", 3.4, 8.6, 60, {"c": "4a5a3a"})
 	p.put("plant", 13.2, 9.6)
-	p.put("goosemayor", 5.2, 8.0, 40, {}, {})
+	p.set_meta("goose", p.put("goosemayor", 5.2, 8.0, 40, {}, u("officegoose", "The other candidate", "He's been here longer than me. He's already got a CHAIR.")))
 	p.put("sandwich", 12.6, 5.6, 0, {}, u("oldsandwich", "A sandwich, under glass", "\"MAYOR DOBBS'S LUNCH, 1996. UNCLAIMED.\" It's still got a better crust than me."))
 	p.put("lamp", 13.2, 3.0, 0)
 	p.put("bulb", 8.0, 6.0, 0, {"lc": "ffd8a0", "e": 1.8, "r": 9.0}, {"free": true})
