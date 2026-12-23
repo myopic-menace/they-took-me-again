@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs the game: moves Norb, finds what he can use, keeps the guards honest, and gives the story its verbs.
 
-const VERSION := "0.33.0"
+const VERSION := "0.34.0"
 const ZOOM := {"court": 11.5, "ohioland": 12.5, "museum": 12.5, "quest": 13.0, "airport": 13.0, "sim": 12.5, "noir": 10.5, "lint": 12.0, "plant": 12.5, "basement": 10.0, "noelbase": 10.0, "pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "fair": 14.0, "lanes89": 13.0, "dream": 11.5, "school": 12.5, "noel": 12.5, "noelroof": 13.0, "under": 12.0, "ship": 12.0, "audit": 14.0}
 static var me: Game
 
@@ -338,7 +338,7 @@ func pause() -> void:
 
 ## Something to read or look through, rather than something to win.
 static func is_page(m: Mini) -> bool:
-	return m is Cases.Files or m is Chores.Page or m is Atlas or m is Loot.Rummage or m is Loot.Pockets or m is Traits.Form or m is Mini.Board or m is Mini.Computer or m is NightSky or m is OnAir.Dial
+	return m is Cases.Files or m is Chores.Page or m is Atlas or m is Loot.Rummage or m is Loot.Pockets or m is Traits.Form or m is Mini.Board or m is Mini.Computer or m is Prints.Page or m is Photos.Page or m is Post.Page or m is NightSky or m is OnAir.Dial
 
 
 func settings() -> void:
@@ -351,6 +351,7 @@ func settings() -> void:
 		pct.call("music", "Music"), pct.call("sound", "Sounds"), pct.call("voice", "Voices"),
 		[func() -> String: return "Pixels: " + ["", "fine", "chunky", "very chunky"][Settings.pixels], func(way: int) -> void: Settings.pixels = wrapi(Settings.pixels + way, 1, 4); Settings.save(), 1],
 		[func() -> String: return "Outlines: " + ("on" if Settings.outlines else "off"), func(_w: int) -> void: Settings.outlines = not Settings.outlines; Settings.save(), 1],
+		[func() -> String: return "Smoothness: " + {30: "30 a second (best for the battery)", 40: "40 a second", 45: "45 a second", 60: "60 a second", 0: "all of it"}.get(Settings.speed, "all of it"), func(way: int) -> void: Settings.speed = [0, 60, 45, 40, 30][posmod([0, 60, 45, 40, 30].find(Settings.speed) + way, 5)]; Settings.save(), 1],
 		[func() -> String: return "Go easy on me: " + ("on" if Settings.easy else "off"), func(_w: int) -> void: Settings.easy = not Settings.easy; Settings.save(), 1],
 		[func() -> String: return "Full screen: " + ("on" if Settings.full else "off"), func(_w: int) -> void: Settings.full = not Settings.full; Settings.save(), 1],
 		["Done", back]]})
@@ -1293,16 +1294,43 @@ func photo() -> void:
 		if place.things.has(id) and place.things[id].at.distance_to(norb.position) < far and place.clear(norb.position, place.things[id].at + (norb.position - place.things[id].at).limit_length(0.8)):
 			far = place.things[id].at.distance_to(norb.position)
 			hit = id
+	var them: Person = null
+	if hit == "" or hit in G.photos and Photos.tex(hit) != null: # he's got that one, so whoever's nearest will do
+		far = 3.6
+		for q: Person in place.folk.values():
+			if q != norb and q.visible and q.position.distance_to(norb.position) < far:
+				far = q.position.distance_to(norb.position)
+				them = q
+		if them: hit = ""
+	norb.visible = false # he's behind the camera, and it's all white anyway
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var im := Photos.look(stage, place.things[hit].at if hit != "" else them.position if them else norb.position)
+	norb.visible = true
+	var new := hit != "" and Photos.tex(hit) == null
+	if im:
+		Photos.keep(im, hit if hit != "" else Photos.own_name(place.key, them.who.get_slice(",", 0) if them else ""))
 	await wait(0.3)
 	norb.pose = "stand"
 	loose()
-	if hit == "":
+	if them:
+		G.looked["shot_" + them.who] = true
+		bark(["Got you. For the FILE.", "Don't move. Too late. You moved.", "Say \"disclosure\".", "That's going on the line.", "Hold still. Holding still is ALSO suspicious."][randi() % 5])
+		var back: String = Photos.SAYS.get(them.who.get_slice(",", 0), "")
+		if back != "":
+			await get_tree().create_timer(2.2, false).timeout
+			if is_instance_valid(them) and them.is_inside_tree() and busy == 0:
+				bark(back, them)
+				Sound.voice(them.who.get_slice(",", 0), back)
+	elif hit == "":
 		bark(["Nothing weird. Which is weird.", "A photo of normal. For comparison.", "My thumb. A classic."][randi() % 3])
 	elif hit in G.photos:
-		bark("I have that one. From the same angle. With the same thumb.")
+		bark("That one never came out. NOW it's come out." if new and im else "I have that one. From the same angle. With the same thumb.")
 	else:
 		G.photos.append(hit)
 		G.cred += 1
 		ui.toast("Oddity %d of %d" % [G.photos.size(), Story.ODDITIES.size()], Story.ODDITIES[hit], UI.AMBER)
+		if G.photos.size() == 1:
+			ui.toast("Your own photos", "They go in the coat (%s), and they dry on a line in the basement. People count too." % Controls.key("bag"))
 		bark("Got it. In focus and everything.")
 		story.photographed(hit)

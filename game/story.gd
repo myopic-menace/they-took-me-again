@@ -410,12 +410,15 @@ func use(id: String) -> void:
 		"mirror", "gamechair":
 			G.nerve = minf(1.0, G.nerve + 0.4)
 			look(id)
-		"mailbox": g.bark("Bills, coupons, and a flyer for a gym. Somebody knows where I live.")
+		"mailbox":
+			if G.looked.has("post") and Post.fresh() > 0: await _paper() # he's had it delivered since the first one
+			else: g.bark("Bills, coupons, and a flyer for a gym. Somebody knows where I live.")
 		"trophies": g.bark("First place, 1989 through last week. Same team every year.")
 		"oldtrophies": g.bark("\"Pudding Lanes League Champions, 1989. The Abductees.\" Ha. Good name.")
 		"crate89": g.bark("Casserole dishes, a very old map of the sky, and a sash: \"FIRST FRIEND\". Mom...")
 		"sheet": g.bark("It's a bowling pin the size of a person. It's warm.")
-		"newsbox": g.bark(_news())
+		"newsbox":
+			await _paper()
 		"microfilm": g.bark("Pudding Post, 1989: \"LOCAL MOTHER BOWLS PERFECT GAME, VANISHES FOR WEEKEND, WINS TROPHY.\"")
 		"idalog": g.bark("\"2:14 AM. Light over the Plunkett house. 2:15 AM. Norbert screams. 2:16 AM. Light leaves. 2:17 AM. Barb waters plants.\"")
 		"giftshop": g.bark("Snow globes with Ohio in them. When you shake it, nothing happens. Accurate.")
@@ -589,6 +592,8 @@ func _case(k: String) -> void:
 	g.ui.toast("CASE CLOSED: " + c.title, c.truth, UI.AMBER)
 	g.ui.toast("Loose end", c.end, Color("ff8a7a"))
 	G.flags["case_" + k] = true
+	if Cases.closed() == 1:
+		g.ui.toast("You're in the paper", "The Pudding Post prints a front page for every case. The box is on Maple Street, by the town square.")
 	Traits.learn("detect", 10.0)
 	if Cases.closed() == Cases.LIST.size() and not G.cases.has("last"):
 		G.cases["last"] = 0
@@ -993,6 +998,20 @@ func muse() -> String:
 	return l[randi() % l.size()]
 
 
+## He reads the paper, and then he tells it what he thinks.
+func _paper() -> void:
+	var first := not G.looked.has("post")
+	var about_me: bool = Post.issues().any(func(q: Array) -> bool: return not q[0].begins_with("_") and not G.looked.has("post_" + q[0]))
+	await g.play(Post.Page.new())
+	G.save()
+	if about_me:
+		g.bark(["\"LOCAL MAN.\" I've got a NAME.", "They got it wrong. That's how I know I'm CLOSE.", "My thumb's in the paper. MOTHER! MY THUMB'S IN THE PAPER!", "I'm writing a letter to the editor. It's my ninetieth.", "I'm keeping this one. I'm keeping ALL of them."].pick_random())
+	else:
+		g.bark(_news())
+	if first:
+		g.ui.toast("The Pudding Post", "He's signed up. New ones come to the mailbox at home, too.")
+
+
 func _news() -> String:
 	if at_least("signs"): return "\"LARGE SHADOW OVER TOWN. SHERIFF: 'GAS.'\""
 	if at_least("bill"): return "\"BOWLING LEAGUE NIGHT TONIGHT. PLUNKETT FAVORED.\""
@@ -1124,6 +1143,7 @@ func people(p: String) -> void:
 		Mayor.sign_(pl)
 	if p == "basement":
 		Chores.furnish(pl)
+		Photos.line(pl)
 		Tips.furnish(pl)
 		if Tips.ready() and not Tips.on() and cases_open() and G.follow == "":
 			Sound.play("ring", -12.0)
@@ -1226,6 +1246,7 @@ func _forum() -> Array:
 		l.append({"title": "Has anyone else been given a MINT by them", "from": "GusT, 4 replies", "text": "Nice bunch. Soft hands. No complaints.\n\n> GasMan_Dale: swamp mint\n\n> TruthHound_88: GUS?!\n\n> GusT: hey norb"})
 	if ch >= 2:
 		l.append({"title": "WHAT IS A GNOME. PLEASE ANSWER.", "from": "BelieverInSurface, 1 reply", "text": "I saw a picture of small bearded men who look at the sky. ARE THEY REAL. ARE THEY IN CHARGE.\n\nI have been searching for proof of you for nine years. My mother says to go outside.\n\n> TruthHound_88: dude. Same."})
+	l.append_array(Photos.threads())
 	l.append({"title": "RULES (READ BEFORE POSTING)", "from": "TruthHound_88, moderator", "text": "1. All posts must be true.\n2. Truth is decided by the moderator.\n3. I am the moderator.\n4. No swamp gas. DALE.\n5. It is a trilby."})
 	l.append({"title": "Lights over Pudding Falls, night 4,017", "from": "TruthHound_88, 0 replies", "text": "Three lights. Triangle shape. Hovered over my house for six minutes. My mother says it was \"probably nothing\" and closed the curtains, smiling.\n\nWhy smiling?\n\n(edit: bump)\n(edit: bump)\n(edit: hello?)"})
 	l.append({"title": "Anyone else hear a voice at 1280 on the dial?", "from": "BelieverInSurface, 1 reply", "text": "I am a normal human person who lives above ground. I am asking for a friend. Is there a voice. Is it a man. Does he eat loudly.\n\n> TruthHound_88: I'll check my rig. Finally, someone serious."})
@@ -1611,7 +1632,7 @@ func _two() -> Array:
 
 	{"id": "post", "place": "basement", "hour": 21.5, "back": "stairs", "goal": "Post the proof", "sub": "Home, downstairs, computer. History is waiting.", "at": "basement:pc", "need": ["posted"], "clues": [], "wears": {"pants": ""},
 		"on": {"pc": func() -> void:
-			var d := await _computer({"title": "[ NEW POST ] PROOF. ACTUAL PROOF.", "from": "write it, TruthHound_88", "act": "post", "do": "POST IT", "text": "Attached: three photographs.\n\n%s\nLast night I was TAKEN. I looked one in the EYE. They have carpets.\n\nI await your apologies in the order they are received." % _proof()})
+			var d := await _computer({"title": "[ NEW POST ] PROOF. ACTUAL PROOF.", "from": "write it, TruthHound_88", "act": "post", "do": "POST IT", "photos": G.photos.slice(0, 3), "text": "Attached: three photographs.\n\n%s\nLast night I was TAKEN. I looked one in the EYE. They have carpets.\n\nI await your apologies in the order they are received." % _proof()})
 			if d != "post":
 				g.bark("I can't leave history in my drafts. Post it.")
 				return

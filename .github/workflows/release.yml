@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  actions: read
 concurrency: release
 jobs:
   release:
@@ -25,6 +26,18 @@ jobs:
       - if: steps.v.outputs.new == 'yes'
         run: tools/package.sh
       - if: steps.v.outputs.new == 'yes'
+        name: Has this very same code been played through already, by the check?
+        id: same
+        run: |
+          T=$(git rev-parse 'HEAD^{tree}')
+          for s in $(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/check.yml/runs?status=success&per_page=10" --jq '.workflow_runs[].head_sha'); do
+            if [ "$(gh api "repos/$GITHUB_REPOSITORY/git/commits/$s" --jq .tree.sha)" = "$T" ]; then
+              echo "yes: $s has the same files"
+              echo "played=yes" >> "$GITHUB_OUTPUT"
+              break
+            fi
+          done
+      - if: steps.v.outputs.new == 'yes' && steps.same.outputs.played != 'yes'
         name: Play the whole story in the built game
         run: tools/play_through.sh build/BasementFiles/BasementFiles.x86_64
       - if: steps.v.outputs.new == 'yes'

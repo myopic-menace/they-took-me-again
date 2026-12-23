@@ -195,6 +195,24 @@ func menus() -> void:
 ## Start works anywhere, and nothing goes on without him.
 ## Every painting's there, everything on the walls has its words, and every case has its sticker.
 func paintings() -> void:
+	for c: Dictionary in Cases.LIST:
+		check(Post.LIST.has(c.id), "a front page for " + c.id)
+	for id: String in Post.LIST:
+		var q: Array = Post.LIST[id]
+		check(Kit.post_bold.get_string_size(q[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 34).x < 824 and Kit.post_italic.get_string_size(q[1], HORIZONTAL_ALIGNMENT_LEFT, -1, 26).x < 824 and Kit.post.get_multiline_string_size(q[2], HORIZONTAL_ALIGNMENT_LEFT, 421, 26).y <= 236, "the paper about %s fits" % id)
+	for id: String in Story.ODDITIES:
+		check(Photos.REPLIES.has(id), "what the forum says about " + id)
+	for who: String in Photos.SAYS:
+		check(ResourceLoader.exists("res://voices/%s.ogg" % Sound.voice_key(who, Photos.SAYS[who])), who + "'s words to the camera")
+	var im := Image.create(200, 160, false, Image.FORMAT_RGB8)
+	Photos.keep(im, "duckpond")
+	check(Photos.tex("duckpond") != null, "a photo is kept")
+	for i in Photos.KEEP + 3:
+		Photos.keep(im, "own~%015d~pudding~Mom" % i)
+	check(Photos.own().size() == Photos.KEEP and Photos.tex("own~%015d~pudding~Mom" % 1) == null, "only the newest photos of nothing much are kept")
+	check(Photos.words(Photos.own()[0])[0] == "Mom", "whose photo it is")
+	G.wipe()
+	check(Photos.own().is_empty(), "somebody else's photos aren't his")
 	for id: String in Prints.LIST:
 		var q: Array = Prints.LIST[id]
 		check(ResourceLoader.exists("res://art/%s.webp" % id), "the picture of " + id)

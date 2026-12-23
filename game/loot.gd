@@ -330,8 +330,8 @@ static func icon(m: Mini, at: Vector2, id: String) -> void:
 
 # ================================================================ his pockets
 class Pockets extends Mini:
-	## Six pages: what the story gave him, what he's found, every hat, his medals, himself, and everything he's read.
-	const PAGES := ["POCKETS", "FOUND THINGS", "HATS", "MEDALS", "HIMSELF", "PAPER"]
+	## Seven pages: what the story gave him, what he's found, every hat, his medals, himself, everything he's read, and his photos.
+	const PAGES := ["POCKETS", "FOUND THINGS", "HATS", "MEDALS", "HIMSELF", "PAPER", "PHOTOS"]
 	var page := 0
 	var at_ := 0
 	var top := 0
@@ -349,6 +349,8 @@ class Pockets extends Mini:
 			return Medals.LIST.keys()
 		if page == 5: # what he's found comes first
 			return Prints.LIST.keys().filter(func(k: String) -> bool: return G.looked.has("pr_" + k)) + Prints.LIST.keys().filter(func(k: String) -> bool: return not G.looked.has("pr_" + k))
+		if page == 6:
+			return Photos.all()
 		if page == 4:
 			return Traits.SKILLS.map(func(q: Array) -> String: return q[0]) + G.traits + (["dreams"] if Dreams.dreamed() > 0 else [])
 		if page == 1:
@@ -404,6 +406,14 @@ class Pockets extends Mini:
 			Sound.stop_voice()
 			filling = false
 			return
+		if page == 6:
+			if Photos.tex(id) == null:
+				said = "It never came out. I'd better take another." if id in G.photos else "Haven't got it. YET."
+				return
+			filling = true
+			await Game.me.play(Photos.Page.new({"id": id}))
+			filling = false
+			return
 		if page == 3:
 			said = "I pinned it on myself. There was a CEREMONY." if G.looked.has("medal_" + id) else "I've already picked the ribbon."
 			return
@@ -454,7 +464,7 @@ class Pockets extends Mini:
 
 	func _draw() -> void:
 		var l := list()
-		frame("HIS COAT", {0: "[%s] and [%s]: turn the page. %s: close", 1: "[%s] and [%s]: turn the page. %s: close. %s: eat it", 2: "[%s] and [%s]: turn the page. %s: close. %s: put it on", 3: "[%s] and [%s]: turn the page. %s: close", 5: "[%s] and [%s]: turn the page. %s: close. %s: read it", 4: "[%s] and [%s]: turn the page. %s: close. %s: fill in the form" if G.traits.is_empty() else "[%s] and [%s]: turn the page. %s: close"}[page] % ([Controls.key("prev"), Controls.key("next"), Controls.key("back")] + ([Controls.key("use")] if page in [1, 2, 5] or (page == 4 and G.traits.is_empty()) else [])))
+		frame("HIS COAT", {0: "[%s] and [%s]: turn the page. %s: close", 1: "[%s] and [%s]: turn the page. %s: close. %s: eat it", 2: "[%s] and [%s]: turn the page. %s: close. %s: put it on", 3: "[%s] and [%s]: turn the page. %s: close", 5: "[%s] and [%s]: turn the page. %s: close. %s: read it", 6: "[%s] and [%s]: turn the page. %s: close. %s: look at it", 4: "[%s] and [%s]: turn the page. %s: close. %s: fill in the form" if G.traits.is_empty() else "[%s] and [%s]: turn the page. %s: close"}[page] % ([Controls.key("prev"), Controls.key("next"), Controls.key("back")] + ([Controls.key("use")] if page in [1, 2, 5, 6] or (page == 4 and G.traits.is_empty()) else [])))
 		for k in PAGES.size():
 			draw_rect(tab(k), Color("24352d") if k == page else Color("1b1e20"))
 			middle(tab(k).get_center() + Vector2(0, 7), PAGES[k], 17, UI.GREEN if k == page else UI.DIM, Kit.bold)
@@ -470,6 +480,9 @@ class Pockets extends Mini:
 			var id: String = l[j]
 			if page == 5:
 				Prints.small(self, sheet, Rect2(r.position + Vector2(4, 4), r.size - Vector2(8, 8)), id, G.looked.has("pr_" + id))
+			elif page == 6:
+				Photos.card(self, r.position + Vector2(60, 43), 88.0, id, sin(j * 5.1) * 0.05, Photos.tex(id) == null)
+				if Photos.tex(id) == null: middle(r.position + Vector2(60, 52), "?", 30, UI.DIM, Kit.bold)
 			elif page == 3:
 				var has := G.looked.has("medal_" + id)
 				Medals.icon(self, r.position + Vector2(60, 34), 0.8, id, has)
@@ -493,11 +506,12 @@ class Pockets extends Mini:
 			else:
 				var mine: bool = id in G.owned
 				label(r, name_of(id) if mine else "?", (UI.GREEN if G.looks.get("pick", "") == id else UI.TEXT) if mine else UI.DIM, 60.0)
-		var x := area.position + Vector2(562, 112)
+		var x := area.position + Vector2(562, 122)
 		if at_ < l.size():
 			var it: Array
 			var id: String = l[at_]
 			if page == 5: it = [Prints.LIST[id][0], "%d of %d found" % [Prints.found(), Prints.LIST.size()]] if G.looked.has("pr_" + id) else ["Something to read", Prints.rough(id)]
+			elif page == 6: it = Photos.words(id)
 			elif page == 3: it = [Medals.LIST[id][0], Medals.LIST[id][1]] if G.looked.has("medal_" + id) else ["Not yet", Medals.LIST[id][2]]
 			elif page == 4 and id == "dreams": it = ["Dream journal", "\n".join(Dreams.LIST.filter(func(d: Dictionary) -> bool: return G.looked.has("dream_" + d.id)).map(func(d: Dictionary) -> String: return d.title.replace("The One ", "... ")))]
 			elif page == 4 and at_ < Traits.SKILLS.size(): it = ["%s: %d" % [Traits.SKILLS[at_][1], Traits.level(id)], Traits.SKILLS[at_][2]]
