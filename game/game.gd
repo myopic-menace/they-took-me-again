@@ -1100,10 +1100,23 @@ func _reach() -> void:
 	elif near != "":
 		ui.prompt.visible = ui.over.get_child_count() == 0
 		ui.prompt_label.text = "%s  %s" % [Controls.key("use"), story.verb(near)]
-		var up := 1.9 if near.begins_with("@") else 1.5
-		_prompt_at(place.things[near].at + Vector3(0, up, 0))
+		_prompt_at(place.things[near].at + Vector3(0, 2.05 if near.begins_with("@") else _top_of(place.things[near]), 0))
 	else:
 		ui.prompt.visible = false
+
+
+## How high to hang the prompt over a thing, so that it doesn't cover what it's about.
+func _top_of(q: Dictionary) -> float:
+	if q.has("door"): return 2.2
+	if not q.has("top"):
+		var top := 0.0
+		var n: Node3D = q.node
+		for m: Node in [n] + n.find_children("*", "MeshInstance3D", true, false):
+			if m is MeshInstance3D:
+				var b: AABB = (m as MeshInstance3D).global_transform * (m as MeshInstance3D).get_aabb()
+				top = maxf(top, b.end.y)
+		q.top = clampf(top + 0.15, 1.5, 2.5)
+	return q.top
 
 
 func _prompt_at(p: Vector3) -> void:

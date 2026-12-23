@@ -11,7 +11,14 @@ func _ready() -> void:
 		if a.begins_with("--shots="): spec = a.get_slice("=", 1).split(":")
 	var i := 0
 	var places := {}
-	for s in spec.slice(1):
+	var all: PackedStringArray = []
+	for s in spec.slice(1): # farm@spots@14@12 is a picture of every spot on the farm
+		if "@spots@" in s:
+			var q := Places.make(s.get_slice("@", 0))
+			places[q.key] = q
+			for k: String in q.spots: all.append(s.replace("@spots@", "@%.1f,%.1f@" % [q.spots[k].x, q.spots[k].z]))
+		else: all.append(s)
+	for s in all:
 		var f := s.split("@")
 		var t0 := Time.get_ticks_msec()
 		if not places.has(f[0]): places[f[0]] = Places.make(f[0])

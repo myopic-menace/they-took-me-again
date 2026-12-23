@@ -616,7 +616,7 @@ class Board extends Mini:
 			if i == at_ or i == first:
 				draw_rect(r.grow(2), UI.GREEN if i == at_ else Color("d8322a"), false, 4)
 			var c: Array = G.CLUES[G.clues[i]]
-			draw_multiline_string(Kit.bold, r.position + Vector2(8, 26), c[0], HORIZONTAL_ALIGNMENT_CENTER, 132, 19, 4, Color("2a2420"))
+			draw_multiline_string(Kit.bold, r.position + Vector2(8, 38), c[0], HORIZONTAL_ALIGNMENT_CENTER, 132, 19, 3, Color("2a2420"))
 		for th: Array in G.THOUGHTS:
 			if th[2] in G.thoughts:
 				var p := spot(G.clues.find(th[0]))
