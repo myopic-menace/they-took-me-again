@@ -67,5 +67,4 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 			for x: float in [-1.0, 1.0]: m.at(v(x * 1.03, 1.3, -1.0), v(0, x * 90, 0)).say(v(0, 0, 0), v(0, 0, 0), "PAVERLY & SONS", 0.3, BLACK).say(v(0, -0.32, 0), v(0, 0, 0), "\"FLAT'S BEST.\"", 0.18, BLACK).at()
 			m.ball(v(0, 2.0, 1.75), v(0.14, 0.12, 0.14), Color("ff9a2a"), 0, 1.6)
 		_:
-			push_error("no such prop: " + kind)
-			m.box(v(0, 0.5, 0), v(1, 1, 1), Color.MAGENTA)
+			Props17.build(kind, m, o)

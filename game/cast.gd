@@ -74,6 +74,7 @@ const LOOKS := {
 	"Goldfish Winner": {"skin": "8a5c40", "hair": "1e1a1c", "hair_style": "pony", "top": "ff8a3a", "legs": "3a4a6a", "glasses": "e8e4d8", "tall": 0.9},
 	"Balloon Lady": {"skin": "e0b094", "hair": "a83a5a", "hair_style": "long", "dress": "4a9aa8", "belly": 0.3, "tall": 0.95},
 	"Goose": {"goose": true, "sash": "3a6ac8", "hat": "tophat", "tall": 1.0},
+	"Mr. Batterby": {"skin": "ecc4a8", "hair": "f4f0e8", "hair_style": "ring", "beard": "tache", "top": "f4ecd8", "coat": "d8a030", "legs": "6a3a2a", "tie": "a8492e", "hat": "toque", "tall": 0.98},
 	"Mr. Paverly": {"skin": "d8a080", "hair": "8a7a6a", "hair_style": "ring", "beard": "tache", "top": "e8f040", "legs": "4a4440", "tie": "2a2a2e", "hat": "hardhat", "hat_c": "f4f0e6", "belly": 0.9},
 	"Len": {"skin": "c88a68", "hair": "2a2420", "beard": "full", "top": "ff7a2a", "legs": "3a4a6a", "hat": "hardhat", "belly": 0.6, "tall": 1.06},
 	"Other Len": {"skin": "8a5c40", "hair": "1e1a1c", "top": "ff7a2a", "legs": "4a4a50", "hat": "hardhat", "hat_c": "e85a3a", "tall": 0.92},

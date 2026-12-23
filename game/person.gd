@@ -338,6 +338,12 @@ func _hat(m: Kit.Mesher, hat: String, y: float) -> void:
 		"hardhat":
 			var hc := _c("hat_c", "f0b820")
 			m.cyl(Vector3(0, y - 0.02, 0.02), 0.2, 0.19, 0.02, hc, 0, 0, 16).ball(Vector3(0, y - 0.01, 0), Vector3(0.165, 0.14, 0.17), hc).box(Vector3(0, y + 0.115, 0), Vector3(0.04, 0.03, 0.26), hc.darkened(0.1))
+		"toque": # there's room in there for somebody else
+			m.cyl(Vector3(0, y - 0.03, 0), 0.165, 0.165, 0.12, Color("f8f4ea"), 0, 0, 16).cyl(Vector3(0, y + 0.08, 0), 0.165, 0.2, 0.34, Color("f8f4ea"), 15, 0, 14)
+			for i in 7: m.ball(Vector3(cos(i * TAU / 7) * 0.13, y + 0.42, sin(i * TAU / 7) * 0.13), Vector3(0.11, 0.09, 0.11), Color("f8f4ea"), 15)
+		"goldfedora":
+			_brim(m, y, Color("f0c040"), Color("a86a1a"), 0, 0.25)
+			for i in 9: m.ball(Vector3(cos(i * 2.4) * 0.15, y + 0.04 + (i % 4) * 0.03, sin(i * 2.4) * 0.15), Vector3(0.014, 0.014, 0.014), Color("fff4c0"), 0, 1.4)
 		"goosefedora":
 			_brim(m, y, Color("f4f0e6"), Color("3a6ac8"))
 			m.bar(Vector3(0.1, y + 0.05, 0.1), Vector3(0.18, y + 0.29, -0.02), 0.03, Color("ffffff"), 15, 0, 5, 0.006).ball(Vector3(-0.09, y + 0.05, 0.125), Vector3(0.025, 0.025, 0.015), Color("e8b83a"), 0, 0.3)

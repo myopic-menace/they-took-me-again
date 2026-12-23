@@ -32,6 +32,7 @@ static func make(which: String) -> Place:
 		"lanes89": Places9.lanes(p)
 		"dream": Places10.dream(p)
 		"school": Places10.school(p)
+		"plant": Places12.plant(p)
 		"noel": Places11.town(p)
 		"noelbase": Places11.base(p)
 		"noelroof": Places11.roof(p)
