@@ -108,6 +108,12 @@ CAST.update({
     'Brother Len': ({'am_onyx': 0.5, 'am_eric': 0.5}, 0.84, up(0.96)),
     'Brother Gerald': ({'am_michael': 0.6, 'am_puck': 0.4}, 0.86, up(0.98)),
     'Todd': ({'am_puck': 0.7, 'am_liam': 0.3}, 1.12, up(1.03))})
+CAST.update({
+    'Mr. Underhill': ({'bm_lewis': 0.6, 'bm_daniel': 0.4}, 0.88, up(1.02)),
+    'Marjorie': ({'bf_alice': 0.6, 'bf_lily': 0.4}, 0.98, up(1.05)),
+    'Duke': ({'am_onyx': 0.6, 'am_michael': 0.4}, 0.92, up(0.92)),
+    'Doris': ({'af_nova': 0.5, 'af_nicole': 0.5}, 0.9, up(0.94)),
+    'Clarence': ({'bm_fable': 0.6, 'bm_george': 0.4}, 0.86, up(0.96))})
 CAST['A human'] = CAST['Norb'][:2] + (CAST['Norb'][2] + ',' + SET,)
 CAST['Everybody'] = ({'af_bella': 0.4, 'am_michael': 0.3, 'bf_emma': 0.3}, 1.05, 'chorus=0.6:0.8:45|60|75:0.8|0.7|0.6:0.4|0.5|0.3:2|2.6|3.1,' + HALL)
 CAST['Mom, bowling'] = CAST['Mom']
@@ -220,7 +226,7 @@ def lines():
     for s in re.findall(STR, chores[chores.index('static func furnish'):chores.index('G.owned and not')]):
         if ' ' in s and s[-1:] in '.!?':
             add('Norb', s)
-    places = read('places.gd') + '\n' + read('places2.gd') + '\n' + read('places3.gd') + '\n' + read('places4.gd') + '\n' + read('places5.gd') + '\n' + read('places6.gd')
+    places = read('places.gd') + '\n' + read('places2.gd') + '\n' + read('places3.gd') + '\n' + read('places4.gd') + '\n' + read('places5.gd') + '\n' + read('places6.gd') + '\n' + read('places7.gd')
     for s in re.findall(r'\bu\([^,]+, ' + STR + ', ' + STR, places):
         add('Norb', s[1])
     for s in re.findall(r'"lock": ' + STR, places):

@@ -17,6 +17,8 @@ is made by code in this repository; there are no image files.
 | `game/moon.gd` | the Moon chapter |
 | `game/onair.gd` | the radio dial, The Basement Hour, and their small games |
 | `game/camp.gd`, `game/places6.gd` | Lake Disappointment and its small games |
+| `game/under.gd`, `game/places7.gd` | Underneath and its small games |
+| `game/loot.gd` | Everything that can be found in drawers, the hats, and the coat pages. Any prop kind in `Loot.KINDS` can be searched |
 | `game/zibs.gd`, `game/places5.gd` | the bonus chapter, played as somebody else |
 | `game/chores.gd` | Mom's chart, and what the points buy |
 | `game/cases.gd` | the town's conspiracies, and the page that lists them |

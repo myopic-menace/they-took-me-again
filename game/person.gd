@@ -213,8 +213,61 @@ func _glass() -> void:
 	_head.add_child(g)
 
 
+## A trilby, whatever he says, in any colour.
+func _brim(m: Kit.Mesher, y: float, c: Color, band: Color, pat := 15, glow := 0.0, s := 1.0) -> void:
+	m.at(Vector3(0, y, -0.01), Vector3(-6, 0, 3)).cyl(Vector3.ZERO, 0.225 * s, 0.215 * s, 0.02, c, pat, glow, 18).cyl(Vector3(0, 0.015, 0), 0.155 * s, 0.125 * s, 0.14 * s, c, pat, glow, 14)
+	m.cyl(Vector3(0, 0.02, 0), 0.158 * s, 0.153 * s, 0.035 * s, band, 0, glow, 14).box(Vector3(0, 0.155 * s, 0), Vector3(0.04, 0.02, 0.2) * s, c.darkened(0.4)).at()
+
+
 func _hat(m: Kit.Mesher, hat: String, y: float) -> void:
 	match hat:
+		"dayfedora": _brim(m, y, Color("e8dcc0"), Color("5a7a9a"))
+		"camofedora":
+			_brim(m, y, Color("5a6a3e"), Color("3a3a28"))
+			for i in 9: m.ball(Vector3(cos(i * 2.4) * 0.13, y + 0.05 + (i % 3) * 0.04, sin(i * 2.4) * 0.13), Vector3(0.04, 0.025, 0.04), Color("7a6a44") if i % 2 else Color("38442a"))
+		"denimfedora":
+			_brim(m, y, Color("4a6a98"), Color("c88a3a"))
+			m.box(Vector3(0, y + 0.08, 0.145), Vector3(0.09, 0.07, 0.03), Color("3a5682"))
+		"doublefedora":
+			_brim(m, y, Color("33313a"), Color("8a2f36"))
+			_brim(m, y + 0.16, Color("4a3a34"), Color("3a7a5a"), 15, 0.0, 0.7)
+		"leopardfedora":
+			_brim(m, y, Color("d8a858"), Color("1c1a1c"))
+			for i in 14: m.ball(Vector3(cos(i * 2.4) * (0.142 - (i % 3) * 0.01), y + 0.06 + (i % 4) * 0.028, sin(i * 2.4) * (0.142 - (i % 3) * 0.01)), Vector3(0.018, 0.014, 0.018), Color("3a2418"))
+		"hivisfedora": _brim(m, y, Color("e8f040"), Color("ff7a2a"), 0, 0.35)
+		"tenderfedora":
+			_brim(m, y, Color("d89838"), Color("f0e4c0"), 14)
+			for i in 26: m.ball(Vector3(cos(i * 2.4) * (0.15 if i % 2 else 0.2), y + (0.03 if i % 2 == 0 else 0.05 + (i % 5) * 0.025), sin(i * 2.4) * (0.15 if i % 2 else 0.2)), Vector3(0.025, 0.02, 0.022), Color("e8b050") if i % 3 else Color("b87828"), 0, 0, 4, 5)
+		"pizzafedora":
+			_brim(m, y, Color("c8a274"), Color("b83a2a"), 9)
+			m.box(Vector3(0, y + 0.09, 0.14), Vector3(0.12, 0.05, 0.02), Color("f0e4c8"))
+		"mothership":
+			m.cyl(Vector3(0, y, 0), 0.3, 0.24, 0.05, Color("aab4bc"), 0, 0, 20).cyl(Vector3(0, y - 0.03, 0), 0.2, 0.3, 0.03, Color("8a949c"), 0, 0, 20).ball(Vector3(0, y + 0.05, 0), Vector3(0.14, 0.13, 0.14), Color("8affc8"), 0, 0.5)
+			for i in 8: m.ball(Vector3(cos(i * TAU / 8) * 0.28, y + 0.02, sin(i * TAU / 8) * 0.28), Vector3(0.025, 0.02, 0.025), Color("ffb040") if i % 2 else Color("ff5a7a"), 0, 2.2)
+		"woolfedora":
+			_brim(m, y, Color("d87a9a"), Color("f0e0d0"), 16)
+			m.ball(Vector3(0, y + 0.19, 0), Vector3(0.065, 0.06, 0.065), Color("f0e0d0"), 15)
+		"goofedora":
+			_brim(m, y, Color("7ae08a"), Color("3a9a5a"), 0, 0.3)
+			for i in 6: m.bar(Vector3(cos(i * 1.05) * 0.215, y + 0.01, sin(i * 1.05) * 0.215), Vector3(cos(i * 1.05) * 0.22, y - 0.05 - (i % 3) * 0.03, sin(i * 1.05) * 0.22), 0.018, Color("7ae08a"), 0, 0.3, 5, 0.026)
+			for x: float in [-0.05, 0.05]: m.ball(Vector3(x, y + 0.09, 0.14), Vector3(0.026, 0.026, 0.02), Color.WHITE).ball(Vector3(x, y + 0.09, 0.158), Vector3(0.011, 0.011, 0.008), Color.BLACK)
+		"moonfedora":
+			_brim(m, y, Color("c8c8cc"), Color("8a8a94"), 13)
+			for i in 6: m.ball(Vector3(cos(i * 2.4) * 0.145, y + 0.06 + (i % 3) * 0.035, sin(i * 2.4) * 0.145), Vector3(0.026, 0.026, 0.026), Color("9a9aa4"))
+			m.bar(Vector3(0.05, y + 0.14, 0), Vector3(0.05, y + 0.34, 0), 0.008, Color("e8e8e8")).box(Vector3(0.11, y + 0.3, 0), Vector3(0.12, 0.07, 0.01), Color("5a3a8a"))
+		"beigefedora": _brim(m, y, Color("b8a684"), Color("a89674"))
+		"cone":
+			m.box(Vector3(0, y, 0), Vector3(0.4, 0.03, 0.4), Color("e86a2a")).cyl(Vector3(0, y, 0), 0.17, 0.04, 0.42, Color("e86a2a"), 0, 0, 14).cyl(Vector3(0, y + 0.14, 0), 0.128, 0.094, 0.11, Color("f4f0ea"), 0, 0.2, 14)
+		"colander":
+			m.ball(Vector3(0, y - 0.03, 0), Vector3(0.19, 0.18, 0.19), Color("b8c0c6"), 0, 0.05).cyl(Vector3(0, y - 0.05, 0), 0.2, 0.2, 0.02, Color("98a0a6"), 0, 0, 18)
+			for i in 14: m.ball(Vector3(cos(i * 2.4) * 0.16, y + 0.02 + (i % 4) * 0.025, sin(i * 2.4) * 0.16), Vector3(0.013, 0.013, 0.013), Color("3a3e42"))
+			for x: float in [-0.21, 0.21]: m.box(Vector3(x, y - 0.04, 0), Vector3(0.05, 0.02, 0.09), Color("98a0a6"))
+		"lampshade":
+			m.cyl(Vector3(0, y - 0.08, 0), 0.27, 0.16, 0.3, Color("f0d8a0"), 15, 0.6, 16).cyl(Vector3(0, y - 0.085, 0), 0.275, 0.272, 0.025, Color("a83a4a"), 0, 0, 16)
+			for i in 12: m.bar(Vector3(cos(i * TAU / 12) * 0.27, y - 0.08, sin(i * TAU / 12) * 0.27), Vector3(cos(i * TAU / 12) * 0.27, y - 0.13, sin(i * TAU / 12) * 0.27), 0.01, Color("a83a4a"), 0, 0, 4)
+		"raccoonhat":
+			_brim(m, y - 0.005, Color("26242c"), Color("8a2f36"), 15, 0.0, 0.5)
+			for x: float in [-1.0, 1.0]: m.bar(Vector3(x * 0.1, y, 0.02), Vector3(x * 0.14, y - 0.2, 0.05), 0.006, Color("e8e4d8"))
 		"fedora": # it is a trilby
 			var c := Color("33313a")
 			m.at(Vector3(0, y, -0.01), Vector3(-6, 0, 3)).cyl(Vector3(0, 0, 0), 0.225, 0.215, 0.02, c, 0, 0, 18).cyl(Vector3(0, 0.015, 0), 0.155, 0.125, 0.14, c, 15, 0, 14)

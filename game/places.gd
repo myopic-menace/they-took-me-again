@@ -26,6 +26,7 @@ static func make(which: String) -> Place:
 		"hill": Places4.hill(p)
 		"con": Places5.con(p)
 		"lake": Places6.lake(p)
+		"under": Places7.under(p)
 	p.finish()
 	return p
 
@@ -80,13 +81,14 @@ static func basement(p: Place) -> void:
 	p.put("workbench", 12.2, 1.45, 0, {}, u("workbench", "Workbench", "Dad's old workbench. He went out for solder in 1994."))
 	p.put("boiler", 14.2, 1.65, 0, {}, u("boiler", "Boiler", "It hums in B flat. I've checked it for messages. It just hums."))
 	p.put("laundry", 10.6, 4.9, 0, {}, u("laundry", "Laundry basket", "A note from Mom: \"NORBERT. The basket is not a drawer.\""))
+	p.put("hatch", 12.6, 4.6, 0, {}, u("hatch", "Hatch", "", {"reach": 1.4}))
 	p.put("bulb", 12.5, 3.5, 0, {"e": 1.1, "r": 5.0}, {"free": true})
 	p.put("boxes", 13.9, 7.0, 0, {"t": "X-MAS"})
 	p.put("trophies", 12.0, 6.35, 0, {}, u("oldtrophies", "Dusty trophies"))
 	p.put("crate", 14.3, 8.9, 0, {}, u("crate89", "Crate marked 1989"))
 	p.put("sheetghost", 11.2, 9.2, 0, {}, u("sheet", "Something under a sheet"))
 	p.put("bulb", 12.6, 8.2, 0, {"e": 0.9, "r": 5.0, "lc": "d8b0ff"}, {"free": true})
-	p.spots = {"start": Vector3(2.9, 0, 7.4), "stairs": Vector3(9.3, 0, 6.7), "chair": Vector3(3.3, 0, 2.55), "radio": Vector3(5.7, 0, 2.4), "room": Vector3(5.4, 0, 4.8), "cork": Vector3(7.75, 0, 2.1)}
+	p.spots = {"start": Vector3(2.9, 0, 7.4), "stairs": Vector3(9.3, 0, 6.7), "hatch": Vector3(12.6, 0, 3.7), "chair": Vector3(3.3, 0, 2.55), "radio": Vector3(5.7, 0, 2.4), "room": Vector3(5.4, 0, 4.8), "cork": Vector3(7.75, 0, 2.1)}
 
 
 # ================================================================ Pudding Falls

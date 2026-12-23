@@ -511,61 +511,6 @@ class Menu extends Mini:
 
 
 # ================================================================ the bag
-class Bag extends Mini:
-	var at_ := 0
-
-	func auto() -> void:
-		end()
-
-	func _input(e: InputEvent) -> void:
-		if ended:
-			return
-		var n := maxi(1, G.items.size())
-		if e.is_action_pressed("g_right"): at_ = (at_ + 1) % n
-		elif e.is_action_pressed("g_left"): at_ = (at_ + n - 1) % n
-		elif e.is_action_pressed("g_down"): at_ = mini(at_ + 4, n - 1)
-		elif e.is_action_pressed("g_up"): at_ = maxi(at_ - 4, 0)
-		elif e is InputEventMouseButton and e.pressed:
-			for i in G.items.size():
-				if spot(i).has_point(e.position): at_ = i
-		elif e.is_action_pressed("g_back") or e.is_action_pressed("g_bag") or e.is_action_pressed("g_use"):
-			get_viewport().set_input_as_handled()
-			end()
-
-	func spot(i: int) -> Rect2:
-		return Rect2(area.position + Vector2(28 + (i % 4) * 128, 66 + (i / 4) * 104), Vector2(120, 96))
-
-	func _draw() -> void:
-		frame("COAT POCKETS", "%s closes" % Controls.key("back"))
-		if G.items.is_empty():
-			middle(area.get_center(), "Lint. High quality lint.", 24, UI.DIM)
-		for i in 16:
-			var r := spot(i)
-			draw_rect(r, Color("1b1e20") if i != at_ else Color("24352d"))
-			draw_rect(r, UI.GREEN if i == at_ else Color(1, 1, 1, 0.12), false, 2 if i == at_ else 1)
-			if i < G.items.size():
-				var it: Array = G.ITEMS.get(G.items[i], ["?", ""])
-				var ws: PackedStringArray = it[0].split(" ")
-				var y := 38.0 if ws.size() > 2 else 48.0
-				var line := ""
-				for w in ws:
-					if (line + " " + w).length() > 12 and line != "":
-						middle(r.position + Vector2(60, y), line, 20, UI.TEXT)
-						y += 21
-						line = w
-					else:
-						line = (line + " " + w).strip_edges()
-				middle(r.position + Vector2(60, y), line, 20, UI.TEXT)
-		if at_ < G.items.size():
-			var it: Array = G.ITEMS.get(G.items[at_], ["?", ""])
-			var x := area.position + Vector2(562, 92)
-			draw_multiline_string(Kit.bold, x, it[0], HORIZONTAL_ALIGNMENT_LEFT, 290, 26, 2, UI.AMBER)
-			draw_multiline_string(Kit.ui, x + Vector2(0, 66), it[1], HORIZONTAL_ALIGNMENT_LEFT, 290, 23, 8, UI.TEXT)
-		text(area.position + Vector2(562, 420), "Forum cred: %d" % G.cred, 22, UI.DIM)
-		text(area.position + Vector2(562, 392), "Cases closed: %d of %d" % [Cases.closed(), Cases.LIST.size()], 22, UI.DIM)
-		text(area.position + Vector2(562, 448), "Oddities photographed: %d of %d" % [G.photos.size(), Story.ODDITIES.size()], 22, UI.DIM)
-
-
 # ================================================================ the board
 class Board extends Mini:
 	## Pin two clues together. If they belong, he has a thought.

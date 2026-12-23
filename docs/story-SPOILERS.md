@@ -35,6 +35,8 @@ The Basement Hour (onair.gd): five shows, one each from chapters 2, 3 and 4 and 
 
 Lake Disappointment (`lake`) opens with chapter four. The monster is Ranger Peg's 1974 parade float (`dessie`). The Order of the Brim is nineteen husbands having a sit down, led by Mr. Hendershot, who isn't dead (`brim`). After the story: Todd has been winning at hide and seek since 1986 (`todd`), and the raccoons only want a plate left out (`rustle`).
 
+Underneath (`under`, through the hatch in the basement) opens with chapter two. Mr. Underhill is the downstairs neighbour and has complained since 1961 (`knock`). Linda the alligator is the town plumber (`gator`). The metro is ninety feet long (`metro`). The Lower Pudding homeowners want the roots trimmed (`hoa`). Lost Property holds the invitations to Norb's ninth birthday, never delivered (`lost`, after the story).
+
 Kevin on the Moon is Mrs. Hendershot's son. She isn't nosy, she waves at the Moon every night at nine (`postcard`, after the story).
 
 Each has a few stops, one question and a loose end. They open as chapters start (`from`) or after a step (`since`). The last one, Bingo Is Cancelled, only opens after the story, so the party is always the true ending.

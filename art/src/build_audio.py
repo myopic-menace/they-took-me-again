@@ -524,6 +524,21 @@ def lake():
     t.save('lake', 0.4, 0.12)
 
 
+def under():
+    # a vibraphone in a tunnel, a bass that walks on tiptoe, and a drip
+    t = Tune(48, 92)
+    for i, (n, c) in enumerate([('A1 C2 E2 G2 F#2 E2', 'G3+C4+E4'), ('D2 F2 A2 C3 B2 A2', 'F3+A3+C4'), ('G1 B1 D2 F2 E2 D2', 'F3+B3+D4'), ('C2 E2 G2 B2 A2 G2', 'E3+G3+B3'),
+                                ('F1 A1 C2 E2 D2 C2', 'E3+A3+C4'), ('B1 D2 F2 A2 G2 F2', 'D3+F3+A3'), ('E2 G#2 B2 D3 C3 B2', 'D3+G#3+B3'), ('A1 E2 A2 G2 E2 C2', 'C4+E4+G4')]):
+        t.line(pizz, ' '.join(f'{x}:1' for x in n.split()), 0.34, i * 6)
+        t.line(ep, f'-:1.5 {c}:.5 -:1 {c}:.5 -:2.5', 0.05, i * 6, 0.3)
+    t.line(bell, '-:3 E5:1 G5:.5 A5:1.5 -:1 A5:1 F5:.5 D5:3.5 -:1 D5:.5 F5:1 G5:.5 B5:2 -:1 G5:1 E5:4 -:2 C5:.5 E5:1 A5:1.5 G5:1 -:1 F5:1 D5:.5 A4:3.5 -:1 G#4:.5 B4:1 D5:.5 E5:2 -:1 C5:1 A4:4', 0.07, 0, -0.3)
+    t.beat_(brush, '--x---', 1, 0.06, 0.2)
+    for k in np.arange(1, 47, 4.3): # the drip
+        x = tt(0.2)
+        t.add(np.sin(2 * np.pi * (900 + 1500 * x) * x) * np.exp(-x * 26), k + rng.uniform(0, 1), 0.08, rng.uniform(-.8, .8))
+    t.save('under', 0.4, 0.2)
+
+
 # ------------------------------------------------------------ the sounds
 
 def sweep(a, b, s, curve=1.0):
@@ -630,7 +645,7 @@ def sounds():
         put('sounds', k, x)
 
 
-ALL = [title, town, night, basement, farm, ship, homeworld, tense, audit, moon, mall, hill, lake, sounds]
+ALL = [title, town, night, basement, farm, ship, homeworld, tense, audit, moon, mall, hill, lake, under, sounds]
 if __name__ == '__main__':
     want = sys.argv[1:]
     for f in ALL:
