@@ -413,6 +413,9 @@ func _hat(m: Kit.Mesher, hat: String, y: float) -> void:
 		"toque": # there's room in there for somebody else
 			m.cyl(Vector3(0, y - 0.03, 0), 0.165, 0.165, 0.12, Color("f8f4ea"), 0, 0, 16).cyl(Vector3(0, y + 0.08, 0), 0.165, 0.2, 0.34, Color("f8f4ea"), 15, 0, 14)
 			for i in 7: m.ball(Vector3(cos(i * TAU / 7) * 0.13, y + 0.42, sin(i * TAU / 7) * 0.13), Vector3(0.11, 0.09, 0.11), Color("f8f4ea"), 15)
+		"noirfedora": # down over one eye
+			_brim(m, y - 0.015, Color("1c1c22"), Color("c01824"))
+			m.box(Vector3(0.13, y + 0.1, 0.1), Vector3(0.08, 0.1, 0.012), Color("f4f0e0")).box(Vector3(0.13, y + 0.115, 0.107), Vector3(0.055, 0.012, 0.004), Color("303030"))
 		"thimble": # it was the fountain
 			m.cyl(Vector3(0, y - 0.02, 0), 0.175, 0.13, 0.27, Color("c4cad0"), 0, 0, 18).ball(Vector3(0, y + 0.25, 0), Vector3(0.13, 0.05, 0.13), Color("d8dee4")).cyl(Vector3(0, y - 0.03, 0), 0.19, 0.19, 0.035, Color("e8b83a"), 0, 0.1, 18)
 			for i in 27: m.ball(Vector3(cos(i * 0.7) * (0.172 - (i / 9) * 0.013), y + 0.05 + (i / 9) * 0.065, sin(i * 0.7) * (0.172 - (i / 9) * 0.013)), Vector3(0.012, 0.012, 0.012), Color("7a828a"))

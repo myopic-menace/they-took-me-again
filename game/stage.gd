@@ -17,8 +17,12 @@ var shake := 0.0
 var _shot: TextureRect
 var _edge: MeshInstance3D
 var _dots := 2
+var _ink: ShaderMaterial
+var faces: ShaderMaterial # the same, without the weather, for whoever is talking
 var _hour := -1.0
 var screen: ColorRect
+var ink := 0.0 # how black and white it is
+var rain := 0.0
 
 
 func _init() -> void:
@@ -39,6 +43,10 @@ func _ready() -> void:
 	_shot.stretch_mode = TextureRect.STRETCH_SCALE
 	_shot.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_shot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var im := ShaderMaterial.new()
+	im.shader = load("res://shaders/ink.gdshader")
+	_ink = im
+	faces = im.duplicate()
 	add_child(_shot)
 	screen = ColorRect.new()
 	screen.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -194,6 +202,13 @@ func _lamps(on: float) -> void:
 
 func _process(dt: float) -> void:
 	zoom = lerpf(zoom, want_zoom, 1.0 - exp(-dt * 6.0))
+	if place and place.key != "noir": ink = 0.0
+	_shot.material = _ink if ink > 0.0 else null
+	if ink > 0.0:
+		rain = move_toward(rain, 1.0 if place.room_of(focus) < 0 else 0.0, dt * 5.0)
+		_ink.set_shader_parameter("ink", ink)
+		_ink.set_shader_parameter("rain", rain)
+		faces.set_shader_parameter("ink", ink)
 	cam.size = zoom
 	var target := focus
 	shake = maxf(0.0, shake - dt * 1.4)

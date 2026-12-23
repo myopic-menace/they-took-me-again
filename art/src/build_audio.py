@@ -710,6 +710,34 @@ def lint():
     t.save('lint', 0.25)
 
 
+def noir():
+    # ten past eight, and it's raining on the bass player
+    t = Tune(76, 96)
+    ch = 'Am Am Dm6 Dm6 Am F7 E7 E7  Am Am Dm6 Dm6 F7 E7 Am E7  Dm6 Dm6 Am Am B7 B7 E7 E7'.split()
+    walk = {'Am': 'A2 C3 E3 G3', 'Dm6': 'D3 F3 A3 B3', 'F7': 'F2 A2 C3 D#3', 'E7': 'E2 G#2 B2 D3', 'B7': 'B2 D#3 F#3 A3'}
+    mid = {'Am': 'G3+C4+E4', 'Dm6': 'F3+B3+D4', 'F7': 'A3+D#4+G4', 'E7': 'G#3+D4+G4', 'B7': 'A3+D#4+F#4'}
+    for i, c in enumerate(ch):
+        n = walk[c].split()
+        if i % 2: n = n[::-1]
+        t.line(bass, ' '.join(f'{x}:1' for x in n), 0.42, i * 4)
+        t.line(ep, f'-:1.5 {mid[c]}:.5 -:1 {mid[c]}:1', 0.11, i * 4, 0.35)
+    air = ('-:1 E5:1.5 D5:.5 C5:1 B4:.5 C5:.5 A4:3 -:1 A4:.5 B4:.5 D5:1 F5:1 E5:3 -:1 '
+           '-:1 E5:1.5 D5:.5 C5:1 D#5:1 C5:.5 A4:.5 G4:1 A4:1 G#4:4 -:2 B4:1 D5:1 '
+           '-:1 E5:1.5 G5:.5 E5:1 D5:.5 C5:.5 A4:3 -:1 D5:.5 F5:.5 A5:1 B5:1 A5:3 -:1 '
+           'G5:1 F5:.5 D#5:.5 C5:1 A4:1 B4:1 G#4:1 E4:2 A4:4 -:4 '
+           'F5:1.5 E5:.5 D5:1 B4:1 D5:2 A4:2 E5:1.5 D5:.5 C5:1 A4:1 C5:2 G4:2 '
+           'D#5:1.5 F#5:.5 A5:1 F#5:1 D#5:1 B4:1 A4:2 G#4:1 B4:1 D5:1 E5:1 G#5:3 -:1')
+    t.line(reed, air, 0.12, 0, -0.2)
+    t.beat_(brush, 'x-xx', 1, 0.13, 0.25)
+    t.beat_(brush, '---x---x', .5, 0.08, -0.25)
+    x = tt(6.0)
+    for k in range(0, 96, 7):  # rain
+        n = len(tt(7 * 60 / 76 + .8))
+        q = high(noise(n), 3000) * np.hanning(n) ** .3
+        t.add(q, k, 0.022, 0.0)
+    t.save('noir', 0.35)
+
+
 def sounds():
     s = {}
     t = tt(0.05)
@@ -819,6 +847,7 @@ def sounds():
     s['creak'] = low(np.sign(np.sin(2 * np.pi * np.cumsum(180 + 240 * t) / R)) * np.abs(np.sin(2 * np.pi * 27 * t)) ** 5, 1700) * np.sin(np.pi * t / .5) * .6
     s['chime'] = seq(*[(bell(hz(n), 1.4) * .35, i * .19) for i, n in enumerate(['C5', 'F5', 'A5', 'G5', 'C6'])])
     s['clunk'] = seq((s['thud'] * .9, 0), (s['pin'] * .5, .05), (s['thud'] * .5, .12))
+    s['bassnote'] = bass(hz('A2'), 0.7) * .9
     s['flutter'] = seq(*[(low(high(noise(int(.035 * R)), 500), 3200) * np.hanning(int(.035 * R)) * (1 - i * .08), i * .048) for i in range(11)])
     t = tt(0.16)
     beep = (np.sign(np.sin(2 * np.pi * 415 * t)) + np.sign(np.sin(2 * np.pi * 523 * t))) * np.hanning(len(t)) ** .3
@@ -835,7 +864,7 @@ def sounds():
         put('sounds', k, x)
 
 
-ALL = [title, town, night, basement, farm, ship, homeworld, tense, audit, moon, mall, hill, lake, under, dream, school, plant, lint, carol, silent, sounds]
+ALL = [title, town, night, basement, farm, ship, homeworld, tense, audit, moon, mall, hill, lake, under, dream, school, plant, lint, noir, carol, silent, sounds]
 if __name__ == '__main__':
     want = sys.argv[1:]
     for f in ALL:

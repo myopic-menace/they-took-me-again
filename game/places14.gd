@@ -1,0 +1,106 @@
+class_name Places14
+## Karaoke night at the Greasy Comet, with the lights out, as told by one man (noir.gd).
+
+
+static func u(id: String, name_: String, look := "", more := {}) -> Dictionary:
+	return Places.u(id, name_, look, more)
+
+
+static func noir(p: Place) -> void:
+	p.size_up("noir", 76, 46, Color("26262c"), 7)
+	p.sky = false
+	p.tint = Color("9a9aa8")
+	p.glow = 0.3
+	p.tune = "noir"
+	p.house("noir", 6, 8, 54, 14, {"roof": "none", "c": "5a4640", "p": 2})
+	p.room("noir", "The Office", 6, 8, 12, 14, Color("6a5a4c"), 1, Color("8a8478"), 8)
+	p.room("noir", "The Bar", 18, 8, 18, 14, Color("9a968c"), 5, Color("7a7a78"), 14)
+	p.room("noir", "The Blue Casserole", 36, 8, 24, 14, Color("4a4248"), 4, Color("5a4a56"), 8)
+	p.door(18, 16, 1, {"id": "nr_d1", "name": "The bar", "lock": "Not yet. There was a dame in the way.", "c": "3a2a20"})
+	p.door(36, 16, 1, {"id": "nr_d3", "name": "The Blue Casserole", "c": "6a1a20"})
+	p.door(26, 22, 0, {"id": "nr_d2", "name": "The street", "lock": "It was raining out there. It was dry in here. I weighed it up.", "c": "3a2a20"})
+	# the office
+	p.put("blinds", 9.0, 8.0, 0, {"w": 2.6}, {"free": true})
+	p.put("blindlight", 9.0, 8.4, 0, {"w": 2.6}, {"free": true})
+	p.put("blinds", 6.0, 16.0, 90, {"w": 2.2}, {"free": true})
+	p.put("blindlight", 6.4, 16.0, 90, {"w": 2.2}, {"free": true})
+	p.put("eyedesk", 10.2, 12.0, 0, {}, u("nr_desk", "The desk", "", {"reach": 1.7}))
+	p.put("chair", 10.2, 10.9, 0)
+	p.put("eyedoor", 15.4, 20.6, 0, {}, u("nr_door", "The door", "\"N. PLUNKETT. PRIVATE EYES.\" It wasn't attached to anything. Neither was I."))
+	p.put("coatrow", 14.6, 8.8, 0, {"w": 5.0}, u("nr_coats", "Coats", "Nineteen coats. I'd only worn one of them. I kept the others to look BUSY.", {"reach": 2.6}))
+	p.put("filing", 6.6, 11.0, 90, {}, u("nr_files", "The files", "Every case I'd ever closed. It was a thin drawer. It was mostly NAPKINS."))
+	p.put("mopbucket", 7.0, 19.6, 30, {}, u("nr_bucket", "A bucket", "My partner. He didn't say much. He was full of water, and regret."))
+	p.put("boxes", 8.6, 20.8, 0, {"t": "NAPKINS"})
+	p.put("hatstand", 12.4, 9.0, 0)
+	p.put("clock", 11.6, 8.0, 0, {}, {"free": true})
+	# the bar
+	p.put("bar", 26.0, 12.4, 0, {"w": 9.0, "till": 1})
+	p.put("lastplate", 28.4, 12.3, 0, {}, u("nr_plate", "The plate", "", {"free": true, "reach": 1.9}))
+	for i in 7: p.put("stool", 22.4 + i * 1.2, 13.5, 0)
+	p.put("shelf", 24.0, 8.4, 0, {"of": "toys", "c": "4b3426"}, {})
+	p.put("shelf", 27.0, 8.4, 0, {"c": "4b3426"})
+	p.put("fridge", 30.4, 8.6, 0)
+	p.put("jukebox", 34.4, 9.0, 0, {}, u("nr_juke", "The jukebox", "It only played one song. It was unplugged. It was still playing it. No. That was ME."))
+	for q: Array in [[20.2, 19.6], [23.0, 19.6], [30.6, 19.6], [33.4, 19.6]]: p.put("booth", q[0], q[1], 0)
+	p.put("table", 31.8, 16.0, 0)
+	p.put("blinds", 22.0, 8.0, 0, {"w": 2.0}, {"free": true})
+	p.put("blinds", 32.6, 8.0, 0, {"w": 2.0}, {"free": true})
+	p.put("blindlight", 32.6, 8.4, 0, {"w": 2.0}, {"free": true})
+	p.put("sign", 21.0, 17.0, 0, {"t": "OPEN MIC", "w": 1.4, "h": 0.7, "px": 0.24, "c": "2a2a30"}, u("nr_mic", "A sign", "\"OPEN MIC. WEDNESDAYS.\" An alias. Mike's what they CALLED him."))
+	# the club
+	p.put("clubstage", 47.0, 10.4, 0, {"w": 12.0, "d": 4.2}, {"free": true})
+	p.put("curtain_red", 47.0, 8.4, 0, {"w": 12.0})
+	p.put("micstand", 49.0, 10.6, 0, {}, u("nr_stand", "The mic", "It was still warm. It smelled of lemon bars."))
+	p.put("piano", 41.6, 11.0, 90)
+	p.put("bigbass", 45.4, 9.8, 20, {}, u("nr_bass", "A bass", "Four strings, no waiting."))
+	p.put("drumkit", 52.0, 9.8, 340)
+	p.put("karaoke", 57.6, 9.6, 330, {}, u("nr_box", "A black box", "It hummed. It had a little screen. \"NEXT UP: NORB.\" They were EXPECTING me."))
+	for q: Array in [[41.0, 15.4], [45.0, 17.4], [49.0, 15.2], [53.0, 17.8], [57.0, 15.0], [40.6, 20.0], [48.8, 20.0], [56.8, 20.2]]:
+		p.put("clubtable", q[0], q[1])
+		p.put("stool", q[0] + 0.75, q[1] + 0.35)
+	p.put("curtain_red", 36.3, 11.4, 90, {"w": 4.6})
+	p.put("bigmirror", 47.0, 12.95, 0, {}, u("nr_mirror", "A mirror", "He looked TIRED. He looked like he'd eaten something. I nodded. He nodded. We had an UNDERSTANDING.", {"reach": 1.9}))
+	# the street
+	p.ground(4, 22, 58, 4, Color("6a6a70"), 13)
+	for q: Array in [[10.0, 0], [20.0, 0], [33.0, 0], [45.0, 0], [57.0, 0]]: p.put("lamppost", q[0], 25.2, q[1])
+	p.put("neoneat", 28.2, 22.2, 0, {}, {"free": true})
+	p.put("bin", 14.4, 23.4)
+	p.put("newsbox", 23.0, 23.2, 0, {}, u("nr_news", "The late edition", "\"LIGHTS OUT ALL OVER TOWN. ELECTRIC COMPANY: 'OOPS.'\" They always say that. They always say OOPS."))
+	p.put("mailbox", 36.0, 24.0)
+	p.put("hydrant", 41.0, 24.6)
+	p.put("car", 14.0, 29.6, 90, {"c": "1a1a20"}, u("nr_car", "A black sedan", "It had been following me all night. It was parked. That's how GOOD it was."))
+	p.put("car", 34.0, 38.6, 90, {"c": "5a5a64"})
+	p.put("car", 23.6, 38.8, 90, {"c": "8a8a90"})
+	p.put("busstop", 49.0, 24.0, 0)
+	for q: Array in [[18.0, 28.0, 2.4], [30.0, 31.0, 3.4], [41.0, 28.6, 2.0], [11.0, 35.0, 3.0], [48.0, 30.6, 2.6], [26.6, 25.0, 1.4], [64.0, 24.0, 2.0]]: p.put("puddle", q[0], q[1], q[0] * 20.0, {"w": q[2]}, {"free": true})
+	p.put("goosemayor", 33.8, 26.6, 200, {}, u("nr_boss", "The Big Man", "", {"reach": 2.0}))
+	for i in 5: p.put("lowwall", 9.0 + i * 10.4, 43.0, 0, {"w": 10.4, "c": ["5a4640", "4a4a50", "64504a", "50484a", "4a4640"][i]})
+	p.put("bricks", 1.8, 28.0, 90, {"w": 12.0, "lit": 9})
+	p.put("bricks", 1.8, 38.0, 90, {"w": 8.0, "lit": 2, "c": "4a4a50"})
+	p.put("steam", 21.0, 32.0, 0, {}, {"free": true})
+	p.put("steam", 44.0, 34.0, 0, {}, {"free": true})
+	# the alley
+	p.ground(61, 6, 9, 18, Color("3a3a40"), 13)
+	p.put("bricks", 65.4, 6.4, 0, {"w": 9.0, "lit": 2, "c": "5a4640"})
+	p.put("lowwall", 70.4, 15.0, 90, {"w": 17.0, "c": "4a4a50"})
+	p.put("firestair", 63.4, 6.9, 0, {}, {"free": true})
+	p.put("dumpster", 67.8, 9.0, 0, {}, u("nr_dump", "A dumpster", "I looked in the dumpster. The dumpster looked in ME."))
+	p.put("thedon", 65.0, 10.6, 20, {}, u("nr_don", "The Don", "", {"reach": 1.7}))
+	for q: Array in [[62.6, 12.6], [63.4, 13.4], [68.8, 17.0]]: p.put("bin", q[0], q[1])
+	p.put("bags", 67.6, 14.0)
+	p.put("crate", 62.4, 17.6)
+	p.put("bulb", 65.6, 9.4, 0, {"lc": "fff8e8", "e": 1.8, "r": 7.0}, {"free": true})
+	# the docks
+	p.ground(52, 32, 20, 10, Color("3a4450"), 19)
+	p.ground(52, 32, 20, 4, Color("6a6a70"), 13)
+	p.put("washarch", 63.0, 34.0, 0, {}, {"free": true})
+	for q: Array in [[60.8, 36.6], [65.2, 36.6], [60.8, 39.4], [65.2, 39.4]]: p.put("brushes", q[0], q[1], q[0] * 30)
+	p.put("waxsign", 58.6, 32.8, 0, {}, u("nr_wax", "A sign", "\"WAX, $4.\" Life's cheap down here. It's four dollars."))
+	for q: Array in [[55.0, 33.4], [55.0, 34.8], [56.2, 34.0]]: p.put("crate", q[0], q[1])
+	for q: Array in [[63.0, 37.6], [58.4, 38.0], [68.4, 37.2], [62.6, 40.4], [54.8, 39.6]]: p.put("foam", q[0], q[1], q[0] * 11, {}, {"free": true})
+	p.put("dockposts", 54.0, 37.4)
+	p.put("dockposts", 70.6, 37.4)
+	p.block(Vector3(62.0, 0, 41.6), Vector3(22, 1, 1.0))
+	for q: Array in [[12, 13, "fff4e4", 1.1], [26, 11, "fff4e4", 1.6], [22, 18, "fff4e4", 1.0], [33, 17, "fff4e4", 1.0], [47, 11, "fffaf0", 2.6], [56, 34.5, "f0f4ff", 1.7], [67, 34.5, "f0f4ff", 1.5], [64, 39, "e8f0ff", 1.3]]:
+		p.put("tube", q[0], q[1], 0, {"lc": q[2], "e": q[3], "r": 9.0}, {"free": true})
+	p.spots = {"chair": Vector3(10.4, 0, 14.0), "bar": Vector3(26.0, 0, 15.6), "street": Vector3(28.6, 0, 24.4), "alley": Vector3(65.2, 0, 13.4), "docks": Vector3(59.6, 0, 33.8), "club": Vector3(47.2, 0, 18.4)}
