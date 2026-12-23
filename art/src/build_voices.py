@@ -26,6 +26,7 @@ GOO = 'chorus=0.7:0.6:18:0.35:3.1:1.6'
 HALL = 'aecho=0.8:0.6:60|130:0.35|0.22'
 PA = 'highpass=f=420,lowpass=f=3200,aecho=0.8:0.7:110|240:0.45|0.25'
 SET = 'highpass=f=350,lowpass=f=2900,asoftclip=type=tanh:threshold=0.6'
+PHONE = 'highpass=f=500,lowpass=f=2500,asoftclip=type=tanh:threshold=0.45'
 # who: ({voice: share}, speed, the sound of them)
 CAST = {
     'Norb': ({'am_puck': 0.55, 'am_echo': 0.45}, 1.06, up(1.05) + ',' + NOSE),
@@ -72,6 +73,30 @@ CAST.update({
     'Gary': ({'am_michael': 0.4, 'am_liam': 0.6}, 0.92, up(0.96)),
     'Dad': ({'am_puck': 0.4, 'am_adam': 0.6}, 0.92, up(0.97) + ',' + NOSE),
     'Moon Lady': ({'af_river': 0.6, 'af_aoede': 0.4}, 0.86, 'anull')})
+CAST.update({
+    'Lonesome Lou': ({'am_onyx': 0.7, 'am_adam': 0.3}, 0.84, up(0.94)),
+    'The Guru': ({'bm_fable': 0.6, 'am_santa': 0.4}, 0.82, 'anull'),
+    'June': ({'bf_emma': 0.5, 'bf_isabella': 0.5}, 0.9, up(0.96)),
+    'Earl': ({'am_adam': 0.5, 'am_onyx': 0.5}, 0.88, up(0.92)),
+    'Dale': ({'am_eric': 0.7, 'am_michael': 0.3}, 0.94, PHONE),
+    'Big Cheryl': ({'af_alloy': 0.5, 'af_nova': 0.5}, 0.95, up(0.88) + ',' + SET),
+    'Tiny': ({'am_onyx': 1.0}, 0.9, up(0.86) + ',' + SET),
+    'Dispatch': ({'af_river': 0.7, 'af_kore': 0.3}, 1.0, SET),
+    'Announcer': ({'am_fenrir': 0.6, 'am_onyx': 0.4}, 1.0, HALL + ',' + SET),
+    'The Nurse': ({'af_bella': 0.7, 'af_jessica': 0.3}, 1.12, SET),
+    'Dr. Lance': ({'am_michael': 0.6, 'am_onyx': 0.4}, 0.9, SET),
+    'The Preacher': ({'am_santa': 0.4, 'am_adam': 0.6}, 0.88, HALL + ',' + SET),
+    'The Swap Man': ({'am_liam': 0.5, 'am_puck': 0.5}, 1.12, SET),
+    'Swap caller': ({'am_adam': 0.6, 'am_eric': 0.4}, 0.9, PHONE),
+    'A tired dad': ({'am_michael': 0.7, 'am_echo': 0.3}, 0.82, SET),
+    'Drive-through': ({'af_jessica': 0.6, 'af_sky': 0.4}, 0.98, PHONE),
+    'A hungry man': ({'am_fenrir': 0.5, 'am_adam': 0.5}, 0.98, PHONE),
+    'Golf whisperer': ({'bm_george': 0.5, 'af_nicole': 0.5}, 0.84, SET),
+    'A calm lady': ({'af_nicole': 0.8, 'bf_emma': 0.2}, 0.86, SET),
+    'The Time Lady': ({'bf_alice': 0.6, 'bf_isabella': 0.4}, 0.92, PHONE)})
+for name in ('Lonesome Lou', 'Sheriff Buckley', 'June', 'Earl', 'Kevin'):
+    CAST[name + ', radio'] = CAST[name][:2] + (CAST[name][2] + ',' + SET,)
+CAST['The Numbers'] = CAST['Mrs. Hendershot'][:2] + (CAST['Mrs. Hendershot'][2] + ',' + SET,)
 CAST['Everybody'] = ({'af_bella': 0.4, 'am_michael': 0.3, 'bf_emma': 0.3}, 1.05, 'chorus=0.6:0.8:45|60|75:0.8|0.7|0.6:0.4|0.5|0.3:2|2.6|3.1,' + HALL)
 CAST['Mom, bowling'] = CAST['Mom']
 CAST['The Radio'] = CAST['Zib'][:2] + (CAST['Zib'][2] + ',' + SET,)
@@ -102,7 +127,7 @@ def lines():
             found[key(who, line)] = (who, line)
 
     story = read('story.gd') + '\n' + read('wednesday.gd') + '\n' + read('moon.gd')
-    for src in (story, read('game.gd'), read('cases.gd'), read('chores.gd')):
+    for src in (story, read('game.gd'), read('cases.gd'), read('chores.gd'), read('onair.gd')):
         for row in src.split('\n'):
             m = re.search(r'\bsay\(' + STR + r', (.*)', row)
             if m:
@@ -168,7 +193,7 @@ def lines():
     for s in re.findall(STR, chores[chores.index('static func furnish'):chores.index('G.owned and not')]):
         if ' ' in s and s[-1:] in '.!?':
             add('Norb', s)
-    places = read('places.gd') + '\n' + read('places2.gd') + '\n' + read('places3.gd')
+    places = read('places.gd') + '\n' + read('places2.gd') + '\n' + read('places3.gd') + '\n' + read('places4.gd')
     for s in re.findall(r'\bu\([^,]+, ' + STR + ', ' + STR, places):
         add('Norb', s[1])
     for s in re.findall(r'"lock": ' + STR, places):

@@ -22,8 +22,8 @@ func _ready() -> void:
 	var ui := Control.new()
 	top.add_child(ui)
 	ui.size = Vector2(1280, 800)
-	for w: String in ["invaders", "claw", "mow", "pairs", "catch", "stack", "cables", "chart", "shop", "files"]:
-		var m: Mini = Cases.Files.new() if w == "files" else Chores.Page.new() if w in ["chart", "shop"] else Chores.play(w)
+	for w: String in ["dial", "bleep", "hunt", "climb", "invaders", "claw", "mow", "pairs", "catch", "stack", "cables", "chart", "shop", "files"]:
+		var m: Mini = OnAir.Dial.new() if w == "dial" else Cases.Files.new() if w == "files" else Chores.Page.new() if w in ["chart", "shop"] else Chores.play(w)
 		ui.add_child(m)
 		m.size = Vector2(1280, 800)
 		await get_tree().process_frame
@@ -32,6 +32,13 @@ func _ready() -> void:
 		if w == "pairs": m.up = [2]; m.gone = {5: true, 7: true}
 		if w == "mow":
 			for i in 70: m.cut[Vector2i(i % 15, i / 15)] = true
+		if w == "dial":
+			for q: Array in OnAir.STATIONS.slice(0, 9): G.looked["st_" + q[0]] = 1
+			m.dial = 29.0
+			for i in 5: m.step(0.5)
+		if w == "bleep": m.x = 330.0
+		if w == "hunt": m.lines = [[m.FROM[0], (m.HOUSE - m.FROM[0]).angle()]]; m.n = 1; m.turn = 2.0
+		if w == "climb": m.up = 0.45; m.wind = 1.5; m.say("My HAT!")
 		if w == "stack": m.layers = [[290, 300], [300, 280], [310, 262], [310, 262], [330, 240]]; m.said = "CRISP."
 		if w == "catch":
 			for i in 90: m.step(0.05)

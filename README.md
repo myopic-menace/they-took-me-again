@@ -14,12 +14,15 @@ is made by code in this repository; there are no image files.
 |---|---|
 | `game/story.gd` | the main story, as a list of steps: where, what to do, what changes |
 | `game/wednesday.gd` | the Route 9 chapter of the story, and its pipe puzzle |
+| `game/moon.gd` | the Moon chapter |
+| `game/onair.gd` | the radio dial, The Basement Hour, and their small games |
+| `game/chores.gd` | Mom's chart, and what the points buy |
 | `game/cases.gd` | the town's conspiracies, and the page that lists them |
-| `game/places.gd`, `places2.gd`, `place.gd` | every map, and how a place works: walls, doors, sight, walking |
+| `game/places*.gd`, `place.gd` | every map, and how a place works: walls, doors, sight, walking |
 | `game/props*.gd`, `kit.gd` | every object, built from simple shapes |
 | `game/person.gd`, `cast.gd` | how people are built and move, and who looks like what |
 | `game/game.gd` | the game itself: walking, guards, photos, menus, and the verbs the story uses |
-| `game/mini.gd` | small games and full pages: radio, eye contact, bowling, computer, The Board, pockets |
+| `game/mini.gd`, `mini2.gd` | small games and full pages: radio, eye contact, bowling, computer, The Board, pockets |
 | `game/ui.gd`, `stage.gd`, `shaders/` | panels and talking; camera, light and the pixel look |
 | `game/sound.gd` | sounds, tunes and voices |
 | `art/src/build_audio.py` | makes every sound and tune |
@@ -27,7 +30,7 @@ is made by code in this repository; there are no image files.
 
 ## Checking it
 
-- `tools/play_through.sh`: a robot plays the whole story and every town case.
+- `tools/play_through.sh`: a robot plays the whole story, every town case and every radio show.
 - `godot --headless --fixed-fps 60 --path game res://tests/hands.tscn`: a pretend controller works the menus, small games, sneaking and saves.
 - `godot --headless --path game -s res://tests/reach.gd`: everything on every map can be walked to.
 - `godot --path game -- --robot --from=sneak1 --until=board --film=/tmp/pictures`: pictures of every scene. Step names are in `story.gd`.

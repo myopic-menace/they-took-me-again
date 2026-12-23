@@ -8,6 +8,7 @@ var stuck := 0.0
 var until := ""
 var cases := false # solve every town case as soon as they open
 var party := false
+var air := false
 var only: PackedStringArray = [] # --case=pie,santa plays just these, after the story
 var film := "" # folder for pictures
 var lines := 0
@@ -25,6 +26,9 @@ func _ready() -> void:
 			cases = true
 		if a.begins_with("--case="):
 			only = a.get_slice("=", 1).split(",")
+			cases = true
+		if a == "--air": # every episode of the radio show
+			air = true
 			cases = true
 		if a == "--party": # straight to the last case
 			cases = true
@@ -68,10 +72,47 @@ func fail(why: String) -> void:
 	Game.leave(1)
 
 
+## All of The Basement Hour, one after the other, and every station on the dial.
+func _air() -> void:
+	set_process(false)
+	G.flags["heard"] = true
+	for k: String in ["deadair", "squeeze"]:
+		G.cases[k] = -1
+	for s: Dictionary in OnAir.SHOWS:
+		for c: Dictionary in s.calls:
+			for a: Array in c.get("a", []):
+				for l: Array in a[1]:
+					check_voice(l[0], l[1])
+		if s.has("place"):
+			await g.go("hill", "booth")
+			g.ui.fade(0.0, 0.0)
+			await g.story.use("wpudmic")
+		else:
+			await g.go("basement", "radio")
+			g.ui.fade(0.0, 0.0)
+			g.story.right = 0
+			await g.story.use("radio")
+			g.story.right = -1
+		if not G.did(s.id):
+			fail("the show didn't go on: " + s.id)
+			return
+	await g.go("basement", "radio")
+	await g.play(OnAir.Dial.new({"test": true}))
+	await g.story.use("radio")
+	if "qsl" not in G.owned or "goldmic" not in G.owned:
+		fail("no souvenirs")
+		return
+	print("ROBOT DONE")
+	Game.leave()
+
+
 func _process(dt: float) -> void:
 	if not g.playing or g.story.now.is_empty():
 		return
 	var id: String = g.story.now.id
+	if air and g.busy == 0:
+		air = false
+		_air()
 	if party:
 		party = false
 		G.flags["files"] = true

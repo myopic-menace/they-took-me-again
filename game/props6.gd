@@ -200,5 +200,4 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 			m.box(v(0, 0.5, 0), v(0.62, 0.05, 0.47), WHITE)
 			m.cyl(v(0.1, 0.52, 0), 0.07, 0.06, 0.16, Color("c84a3a"))
 		_:
-			push_error("no such prop: " + kind)
-			m.box(v(0, 0.5, 0), v(1, 1, 1), Color.MAGENTA)
+			Props7.build(kind, m, o)

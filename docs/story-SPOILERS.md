@@ -25,6 +25,10 @@ Don't read this if you want to play the game first. Don't put any of it in pull 
 
 Pudding Plaza opens with chapter four. Dad (Walt) has stood in line at Circuit Hut since 1994, and Mom brings him a casserole every Monday (`solder`). Closing that case brings him home: he's at his workbench, and at the party. Norb's hat was his (`trilby`). M.O.M. is Mom (`highscore`).
 
+WPUD Hill opens with chapter four. The accordion record broke in 1983 and Lou has played live since (`squeeze`). Mrs. Hendershot is the pirate, "Ida At Night", with 400 listeners (`deadair`). Norb started the Carol chain letter himself, aged eight (`chain`). Earl and June are in the same car (`hangup`).
+
+The Basement Hour (onair.gd): five shows, one each from chapters 2, 3 and 4 and two after the story. The last is live from WPUD, once `deadair` and `squeeze` are closed; the second listener was Zib all along.
+
 Kevin on the Moon is Mrs. Hendershot's son. She isn't nosy, she waves at the Moon every night at nine (`postcard`, after the story).
 
 Each has a few stops, one question and a loose end. They open as chapters start (`from`) or after a step (`since`). The last one, Bingo Is Cancelled, only opens after the story, so the party is always the true ending.

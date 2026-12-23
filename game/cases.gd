@@ -246,6 +246,51 @@ const LIST := [
 			["Norb", "Dad. I've got some solder."], ["Dad", "..."], ["Dad", "Is that sixty forty? With the rosin core?"], ["Norb", "Yeah."], ["Dad", "Well, then. I suppose I can come home."], ["Dad", "...You grew into the hat."]],
 		"truth": "Nobody took Dad. Dad was in line.", "end": "There are six invitations in his cooler, one for every year. \"TUESDAY. N.P. WOULD LOVE YOU THERE.\" He'd have lost his place."},
 
+	{"id": "chain", "from": 3, "title": "Do Not Delete", "lead": "I've got an email. \"FORWARD THIS TO TEN PEOPLE, OR CAROL WILL BE DISAPPOINTED IN YOU.\" Who's CAROL?",
+		"stops": [
+			{"at": "pc", "place": "basement", "hint": "It's on the computer, in the basement. Don't delete it. Don't even hover.", "talk": [["Norb", "\"FWD, FWD, FWD, FWD: DO NOT DELETE. Carol is a ghost. Carol checks her email.\""], ["Norb", "I haven't got ten people. I've got four, and one's a FISH."], ["Norb", "It came from Dot. Somebody sent it to her. I'm following this thing back to where it STARTED."]]},
+			{"at": "@Dot", "hint": "Ask Dot who sent it to her. The Gulp 'n' Go, on Gravy Boulevard.", "talk": [["Norb", "Who sent you Carol?"], ["Dot", "Kiran. I forwarded it to ten people. I only know eight. I sent it to pump four twice."]]},
+			{"at": "@Kiran", "hint": "Kiran, at Circuit Barn. Look him in the eyes.", "talk": [["Kiran", "I got it off the library computer, man. It's the oldest email in town."], ["Kiran", "I didn't forward it once. Then my toaster broke. I'm not saying it's Carol. I'm saying it was a GOOD toaster."]]},
+			{"at": "@Ms. Quill", "hint": "Ms. Quill, at the library. The trail goes cold in Nonfiction.", "talk": [["Ms. Quill", "The Carol letter. Yes. We keep the first one. Somebody printed it out, in 1998, on our printer. Forty copies. In color."], ["Norb", "Who?"], ["Ms. Quill", "They signed it with a drawing of a wizard."], ["Norb", "..."], ["Norb", "What KIND of wizard?"]]}],
+		"at": "@Mom", "hint": "I need to talk to Mom about some old drawings.", "talk": [["Norb", "Mother. Hypothetically. Who drew a lot of wizards in 1998?"], ["Mom", "Oh, sweetie. I've still got them all."]],
+		"q": ["\"Carol's REAL, isn't she?\"", "\"It was the GOVERNMENT.\"", "\"It was me. I started it.\""], "right": 2,
+		"wrong": ["She was real to you, honey.", "They don't have your eye for hats, hon.", ""],
+		"after": [["Mom", "You were eight. You'd just got your email address, and nobody'd written to it."], ["Norb", "So I wrote to EVERYBODY."], ["Mom", "You said if you sent out enough of them, one would have to come back."], ["Norb", "..."], ["Norb", "It took twenty six YEARS."], ["Mom", "Well, it's a very small town, but the internet's quite big."], ["Norb", "...I should forward it to ten people."], ["Mom", "I'll be one, sweetheart."]],
+		"truth": "I started it. I was eight. I just wanted somebody to write back.", "end": "Somebody's added a line at the bottom. \"FORWARD TO EVERYBODY EXCEPT NORBERT. TUESDAY. N.P.\""},
+
+	{"id": "deadair", "from": 4, "title": "Dead Air", "lead": "Every time I go on the radio, somebody talks over me. Same frequency. A woman's voice. Reading out TRASH DAYS.",
+		"stops": [
+			{"at": "radio", "place": "basement", "hint": "Listen in, on the rig in the basement.", "talk": [["Norb", "There. Under my show. Listen."], ["The Numbers", "...and the Tillerys had FOUR bags out, and one of them was clinking."], ["Norb", "She's on MY frequency. She's JAMMING me. I need to get up high, with an antenna, and find out where she IS."]]},
+			{"at": "hillscope", "place": "hill", "hint": "WPUD Hill. Highest point in the county. The Number 9 goes up there. Set up by the overlook.", "talk": [["Norb", "Okay. One loop antenna. One hill. One man who's had two sodas."]], "mini": "hunt", "then": [["Norb", "It's NEXT DOOR. It's coming from NEXT DOOR TO MY HOUSE."], ["Norb", "I live next door to a PIRATE."]]}],
+		"at": "@Mrs. Hendershot", "hint": "Go next door. Bring the map.", "talk": [["Norb", "\"Ida At Night.\" Eleven till late. That's YOU."], ["Mrs. Hendershot", "I've been on the air since 1961, Norbert. You're on MY frequency."]],
+		"q": ["\"You're jamming me for the GOVERNMENT!\"", "\"How many listeners have you GOT?\"", "\"Nobody listens to trash days!\""], "right": 1,
+		"wrong": ["The government's on Wednesdays. Recycling.", "", "Then how did you know what it was about?"],
+		"after": [["Mrs. Hendershot", "Four hundred. Four hundred and one, when Mr. Pickles is in."], ["Norb", "FOUR HUNDRED? I've got..."], ["Mrs. Hendershot", "Two. And one's your mother. I know, dear. I'm the one who told her how to find it."], ["Norb", "..."],
+			["Mrs. Hendershot", "You're too fast, you mumble, and you eat on the air. But you mean it. People can hear when you mean it."], ["Mrs. Hendershot", "You can have the hour after me. I'll tell them to stay on."], ["Norb", "...Is that an ORDER?"], ["Mrs. Hendershot", "It's a lead in."]],
+		"truth": "Mrs. Hendershot's got four hundred listeners. I had two. Now I've got the hour after hers.", "listeners": 400, "end": "Her running order, for Tuesday: \"8 PM. EVERYBODY STOP TALKING. HE'S COMING UP THE STREET. N.P.\""},
+
+	{"id": "squeeze", "from": 4, "title": "Forty Minutes Of Accordion", "lead": "WPUD's played the same accordion record since 1983. Nobody's ever SEEN the DJ. What are they covering up? And why's it a WALTZ?",
+		"stops": [
+			{"at": "shhposter", "place": "hill", "hint": "WPUD, up on the hill. The Number 9 bus goes there. Start in reception.", "talk": [["Norb", "\"SHH. HE'S ON.\" It's coming through the wall. It's been the same tune since I was NEGATIVE SEVEN."], ["Norb", "That's a long time for one needle. I want to see that record."]]},
+			{"at": "records", "place": "hill", "hint": "The record library's behind reception. Find the record.", "talk": [["Norb", "\"Accordion Moods.\" Empty. \"Accordion After Dark.\" Empty. \"Accordion's Greatest Hit.\""], ["Norb", "They're ALL empty. Four hundred sleeves. Not one RECORD."]]},
+			{"at": "recordbin", "place": "hill", "hint": "Check the trash. It's always in the trash.", "talk": [["Norb", "Half a record. And the other half. Snapped clean in two. \"JULY 9, 1983.\""], ["Norb", "The record broke in 1983. Then what have we been LISTENING to?"]]}],
+		"at": "@Lonesome Lou", "place": "hill", "hint": "Go into Studio A. Quietly. He's on.", "talk": [["Lonesome Lou", "Shh. I've got a ninety second gap. What do you want, son?"], ["Norb", "I know about the record, Lou."]],
+		"q": ["\"You're a ROBOT.\"", "\"It's LIVE. It's you. It's always been YOU.\"", "\"You're selling accordions to KIDS.\""], "right": 1,
+		"wrong": ["Robots get weekends.", "", "Kids can't lift them."],
+		"after": [["Lonesome Lou", "I sat on it. First night on the job. The only record we had."], ["Lonesome Lou", "Forty minutes of dead air, coming up. So I went and got my grandma's squeezebox out of the truck."], ["Norb", "And you've been playing it ever SINCE?"], ["Lonesome Lou", "I kept meaning to say something. Then folks started writing in. \"Love the record.\""], ["Norb", "FORTY YEARS, Lou."],
+			["Lonesome Lou", "You should see my forearms."], ["Norb", "...Do you even LIKE the accordion?"], ["Lonesome Lou", "Son, I can't stand it."], ["Lonesome Lou", "But there's a lady on Maple who can't sleep without it. So."]],
+		"truth": "There's no record. Lou's been playing it live, by hand, for forty years, so nobody'd have to sit in the quiet.", "end": "There's one request pinned to the desk. \"TUESDAY. 'HAPPY BIRTHDAY'. THE FORTY MINUTE VERSION. N.P.\""},
+
+	{"id": "hangup", "from": 4, "title": "You Hang Up", "lead": "Two people breathing, on the radio. \"You hang up.\" \"No, you hang up.\" It never stops. It's a CODE. Hang WHAT up?",
+		"stops": [
+			{"at": "steamcar", "place": "hill", "hint": "The signal's coming from the parking spot on WPUD Hill. Take the Number 9.", "talk": [["Norb", "Knock knock. Truth Hounds. Come out with your hands where I can... Oh."], ["Norb", "You're not teenagers."], ["June", "We were when we parked, dear."]], "cast": true},
+			{"at": "@Earl", "place": "hill", "hint": "Talk to the gentleman.", "talk": [["Earl", "Evening. Is she still on?"], ["Norb", "She's on the other side of the CAR, sir."], ["Earl", "Don't hang up on my account."]]}],
+		"at": "@June", "place": "hill", "hint": "Talk to the lady.", "talk": [["June", "He never would hang up first. Fifty three years."], ["Norb", "Ma'am, I've got to ask."]],
+		"q": ["\"Who are you SIGNALING?\"", "\"You're both in the same CAR.\"", "\"What's your phone BILL?\""], "right": 1,
+		"wrong": ["Only Earl, dear.", "", "It's a walkie talkie, dear. We did have a phone. It got repossessed in the eighties."],
+		"after": [["June", "Well, I know that. HE knows that."], ["Norb", "Then why not just TALK to each other?"], ["June", "We do that at home. This is for the parts you can't say with somebody looking at you."], ["Norb", "..."], ["Norb", "That's the whole internet. You've just described the INTERNET."], ["Earl", "What's he say?"], ["June", "He says you hang up."], ["Earl", "No, YOU hang up."]],
+		"truth": "It isn't a code. It's Earl and June. Neither one's ever wanted to be the one to go first.", "end": "There's a note under the wiper. \"TUESDAY'S THE N.P. THING. HANG UP BY EIGHT, YOU TWO.\""},
+
 	{"id": "postcard", "from": 7, "title": "Running Late", "lead": "Kevin gave me a postcard for his mom. No name. No address. Just \"MOM\". I've had worse leads.",
 		"stops": [
 			{"at": "microfilm", "hint": "He left in 1972. The library keeps every old Pudding Post, on microfilm.", "talk": [["Norb", "1972. 1972. Here. \"LOCAL BOY CHOSEN AS SPARE ASTRONAUT. MOTHER PROUD, SAYS WEAR A COAT.\""], ["Norb", "\"KEVIN...\" Oh. Oh no. Oh, I know that name. It's on the MAILBOX next door."]]},

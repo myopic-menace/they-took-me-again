@@ -5,7 +5,7 @@ func _init(): go.call_deferred()
 func go():
 	await process_frame
 	var P=load("res://places.gd")
-	for n in ["ship","basement","pudding","farm","home","zib","audit","east","bunker","moon","mall"]:
+	for n in ["ship","basement","pudding","farm","home","zib","audit","east","bunker","moon","mall","hill"]:
 		var p=P.make(n); root.add_child(p)
 		for dd in p.doors: dd.lock=""
 		p._mark_paths()

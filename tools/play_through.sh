@@ -18,6 +18,7 @@ part fourth --from=arrive --until=alarm & pids+=($!)
 part fifth --from=alarm & pids+=($!)
 part cases --from=bill --until=tail --cases & pids+=($!)
 part ending --from=after --cases & pids+=($!)
+part air --from=after --air & pids+=($!)
 bad=0
 for p in "${pids[@]}"; do wait "$p" || bad=1; done
 exit $bad

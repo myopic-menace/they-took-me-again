@@ -116,6 +116,13 @@ def reed(f, s):
     return x * np.minimum(1, t / 0.03) * np.minimum(1, (s + 0.05 - t) / 0.05)
 
 
+def squeeze(f, s):
+    """An accordion: two reeds that nearly agree, and somebody's arms."""
+    t = tt(s + 0.06)
+    x = sum((np.sign(np.sin(2 * np.pi * f * d * t)) * .3 + np.sin(2 * np.pi * f * d * t) + .5 * np.sin(4 * np.pi * f * d * t) + .35 * np.sin(6 * np.pi * f * d * t)) for d in (1, 1.007))
+    return low(x, 3800) * np.minimum(1, t * 22) * np.minimum(1, np.maximum(0, s + .06 - t) * 18) * (.86 + .14 * np.sin(2 * np.pi * 1.1 * t)) * .5
+
+
 def organ(f, s):
     t = tt(s + 0.05)
     x = sum(a * np.sin(2 * np.pi * f * k * t + 0.6 * np.sin(2 * np.pi * 6.1 * t) * 0.3) for k, a in [(0.5, 0.5), (1, 1), (2, 0.6), (3, 0.3), (4, 0.2)])
@@ -479,6 +486,24 @@ def mall():
     t.save('mall', 0.3, 0.13)
 
 
+def hill():
+    # forty minutes of accordion, from further off than you'd like
+    t = Tune(96, 126)
+    ch = 'Am Am Dm Am E E Am Am C G C C Dm Am E Am F F C C Dm Am E E Am Dm Am Am E E Am Am'.split()
+    tri = {'Am': ('A2', 'E3', 'C4+E4+A4'), 'Dm': ('D3', 'A2', 'D4+F4+A4'), 'E': ('E2', 'B2', 'D4+E4+G#4'), 'C': ('C3', 'G2', 'C4+E4+G4'), 'G': ('G2', 'D3', 'B3+D4+G4'), 'F': ('F2', 'C3', 'C4+F4+A4')}
+    for i, c in enumerate(ch):
+        a, b, m = tri[c]
+        t.line(tuba, f'{a if i % 2 == 0 else b}:1 -:2', 0.2, i * 3)
+        t.line(squeeze, f'-:1 {m}:.7 -:.3 {m}:.7 -:.3', 0.035, i * 3, 0.3)
+    t.line(squeeze, 'E4:1 A4:1 C5:1 B4:1.5 A4:.5 E4:1 F4:1 A4:1 D5:1 C5:3 B4:1 C5:.5 B4:.5 G#4:1 E4:3 A4:1 C5:.5 B4:.5 A4:1 A4:2 -:1 '
+                    'G4:1 C5:1 E5:1 D5:1.5 C5:.5 B4:1 C5:1 E5:1 G5:1 E5:3 F5:1 E5:.5 D5:.5 A4:1 C5:1.5 B4:.5 A4:1 G#4:1 B4:1 E5:1 A4:2 -:1 '
+                    'A5:1.5 G5:.5 F5:1 C5:3 G5:1.5 F5:.5 E5:1 C5:3 F5:1 E5:.5 D5:.5 A4:1 E5:1.5 D5:.5 C5:1 B4:1 G#4:1 B4:1 E5:3 '
+                    'C5:1 B4:.5 A4:.5 E4:1 F4:1 A4:1 D5:1 C5:1.5 B4:.5 A4:1 E4:3 G#4:1 B4:1 D5:1 C5:.5 B4:.5 G#4:1 E4:1 A4:3 -:3', 0.1, 0, -0.15)
+    t.line(squeeze, 'A3:12 E3:6 A3:6 C4:12 D4:6 E3:3 A3:3 F3:6 C4:6 D4:6 E3:6 A3:12 E3:6 A3:6', 0.03, 0, 0.1)
+    t.beat_(brush, '-xx', 1, 0.05, 0.3)
+    t.save('hill', 0.42, 0.15)
+
+
 # ------------------------------------------------------------ the sounds
 
 def sweep(a, b, s, curve=1.0):
@@ -563,6 +588,10 @@ def sounds():
     t = tt(1.4)
     ph = 2 * np.pi * np.cumsum(120 + 45 * np.sin(np.pi * t / 1.4)) / R
     s['moo'] = low(np.tanh(3 * (np.sin(ph) + .5 * np.sin(2 * ph))), 700) * np.sin(np.pi * t / 1.4) ** .5
+    t = tt(0.32)
+    s['beep'] = np.sin(2 * np.pi * 1000 * t) * np.minimum(1, t * 200) * np.minimum(1, (.32 - t) * 200) * .8
+    t = tt(0.55)
+    s['ring'] = (np.sin(2 * np.pi * 850 * t) + np.sin(2 * np.pi * 1130 * t)) * (np.sin(2 * np.pi * 22 * t) > -.2) * np.minimum(1, (.55 - t) * 8) * .5
     s['squeak'] = seq((sweep(900, 1500, .1) * np.hanning(int(.1 * R)), 0), (sweep(1300, 800, .13) * np.hanning(int(.13 * R)), .13))
     t = tt(0.075)
     s['babble'] = (np.sin(2 * np.pi * 300 * t) + .5 * np.sin(2 * np.pi * 600 * t) + .3 * np.sin(2 * np.pi * 900 * t)) * np.hanning(len(t))
@@ -574,7 +603,7 @@ def sounds():
         put('sounds', k, x)
 
 
-ALL = [title, town, night, basement, farm, ship, homeworld, tense, audit, moon, mall, sounds]
+ALL = [title, town, night, basement, farm, ship, homeworld, tense, audit, moon, mall, hill, sounds]
 if __name__ == '__main__':
     want = sys.argv[1:]
     for f in ALL:

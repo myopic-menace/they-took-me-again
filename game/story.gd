@@ -113,11 +113,14 @@ func _enter(fresh := false) -> void:
 		for c: Dictionary in Cases.LIST:
 			if int(c.get("from", 1)) == G.chapter:
 				g.ui.toast("New case: " + c.title, c.lead, UI.AMBER)
+		for q: Dictionary in OnAir.SHOWS:
+			if int(q.from) == G.chapter and not q.has("place"):
+				g.ui.toast("The Basement Hour", "A new show's ready: \"%s\". Use the radio rig, any time." % q.title, Color("ff8a7a"))
 	_check()
 
 
 func _door_of(p: String) -> String:
-	return {"basement": "room", "pudding": "hall", "farm": "arrive", "ship": "corridor", "home": "arrive", "zib": "stairs", "audit": "door", "moon": "parking", "mall": "bus", "east": "bus", "bunker": "landing"}[p]
+	return {"basement": "room", "pudding": "hall", "farm": "arrive", "ship": "corridor", "home": "arrive", "zib": "stairs", "audit": "door", "moon": "parking", "mall": "bus", "hill": "bus", "east": "bus", "bunker": "landing"}[p]
 
 
 func done(flag: String) -> void:
@@ -179,7 +182,7 @@ func use(id: String) -> void:
 			if at_least("board"): await _bus()
 			elif at_least("beds"): await _travel("east", "bus")
 			else: g.bark("The Number 9. It goes to Route 9. There's nothing out there but mattresses. That's how they WANT it.")
-		"busback", "mallbus":
+		"busback", "mallbus", "hillbus":
 			if at_least("board"): await _bus()
 			else: await _travel("pudding", "busstop")
 		"claw":
@@ -213,7 +216,10 @@ func use(id: String) -> void:
 		"shippad": g.bark("It's off. There's a coin slot.")
 		"pc": await _computer()
 		"radio":
-			await g.play(Mini.Radio.new({"at": 200.0}))
+			await OnAir.rig(self)
+		"wpudmic":
+			if OnAir.next("hill").is_empty(): look(id)
+			else: await OnAir.broadcast(self, OnAir.next("hill"))
 		"cork": await g.papers("board")
 		"chart":
 			if G.did("files"):
@@ -256,9 +262,9 @@ func use(id: String) -> void:
 		_: look(id)
 
 
-## The Number 9 goes everywhere there is. There are three stops.
+## The Number 9 goes everywhere there is. There are four stops.
 func _bus() -> void:
-	var stops := [["pudding", "Pudding Falls", "busstop"], ["east", "Route 9", "bus"], ["mall", "Pudding Plaza", "bus"]].filter(func(q: Array) -> bool: return q[0] != G.place)
+	var stops := [["pudding", "Pudding Falls", "busstop"], ["east", "Route 9", "bus"], ["mall", "Pudding Plaza", "bus"], ["hill", "WPUD Hill", "bus"]].filter(func(q: Array) -> bool: return q[0] != G.place)
 	g.lock()
 	var n := Cases.next(G.follow) if case_id() != "" else {}
 	var want: String = n.get("place", "pudding") if not n.is_empty() else now.place
@@ -268,7 +274,7 @@ func _bus() -> void:
 			right = i
 	var names := stops.map(func(q: Array) -> String: return q[1])
 	names.append("(Stay here)")
-	await say("Norb", "The Number 9. Three stops. No bathroom.")
+	await say("Norb", "The Number 9. Four stops. No bathroom.")
 	var i := await g.ask(names)
 	right = -1
 	g.hush()
@@ -296,7 +302,7 @@ func cases_open() -> bool:
 
 ## The case that wants this thing looked at next: the one he is following first, then any.
 func case_at(id: String) -> String:
-	if not cases_open() or G.place not in ["pudding", "basement", "east", "home", "moon", "mall"]:
+	if not cases_open() or G.place not in ["pudding", "basement", "east", "home", "moon", "mall", "hill"]:
 		return ""
 	var l: Array = [G.follow] if G.follow != "" else []
 	for c: Dictionary in Cases.LIST:
@@ -363,6 +369,7 @@ func _case(k: String) -> void:
 	G.cases[k] = -1
 	G.follow = ""
 	G.cred += 5
+	G.listeners += int(c.get("listeners", 0))
 	Sound.play("win")
 	g.ui.toast("CASE CLOSED: " + c.title, c.truth, UI.AMBER)
 	g.ui.toast("Loose end", c.end, Color("ff8a7a"))
@@ -535,7 +542,7 @@ func usable(id: String) -> bool:
 
 
 func wants(id: String) -> bool:
-	return now.get("on", {}).has(id) or case_at(id) != ""
+	return now.get("on", {}).has(id) or case_at(id) != "" or (id == "radio" and G.did("heard") and not OnAir.next("basement").is_empty()) or (id == "wpudmic" and not OnAir.next("hill").is_empty())
 
 
 func verb(id: String) -> String:
@@ -552,7 +559,8 @@ func verb(id: String) -> String:
 		"up", "zup": return "Go upstairs"
 		"down", "zibdown": return "Go downstairs"
 		"pc": return "Use the computer"
-		"radio": return "Tune the radio"
+		"radio": return "Tune the radio" if OnAir.next("basement").is_empty() else "Go on the air"
+		"wpudmic": return "Look at the microphone" if OnAir.next("hill").is_empty() else "Go on the air. For real."
 		"cork": return "Look at The Board"
 		"cabinet": return "Open the case files"
 		"chart": return "Look at Mom's chart"
@@ -580,6 +588,10 @@ func _way(p: String, a: String) -> String:
 	if ":" in a:
 		p = a.get_slice(":", 0)
 		a = a.get_slice(":", 1)
+	if G.place == "hill" and p != "hill":
+		return "hillbus"
+	if p == "hill" and G.place != "hill": # the same bus as the mall
+		p = "mall" if G.place != "mall" else "pudding"
 	if p != G.place:
 		a = {"basement>pudding": "up", "pudding>basement": "down", "pudding>farm": "farmsign", "farm>pudding": "townsign", "basement>farm": "up", "farm>basement": "townsign", "home>zib": "zibdown", "zib>home": "zup",
 			"pudding>east": "busstop", "east>pudding": "busback", "east>basement": "busback", "east>farm": "busback", "basement>east": "up", "farm>east": "townsign", "bunker>east": "bunkerup",
@@ -708,6 +720,12 @@ func people(p: String) -> void:
 			pl.person("Gary", 54.4, 30.6, 300)
 			if int(G.cases.get("solder", 0)) >= 0:
 				pl.person("Dad", 24.6, 11.5, 0, "sit")
+		"hill":
+			pl.person("Lonesome Lou", 39.0, 8.9, 180, "sit")
+			pl.person("The Guru", 3.6, 16.9, 60, "sit")
+			if int(G.cases.get("hangup", 0)) != 0:
+				pl.person("June", 11.0, 28.2, 90)
+				pl.person("Earl", 7.8, 28.2, 270)
 		"moon":
 			pl.person("Kevin", 38.0, 5.7, 0)
 			if G.did("moon_left"):
@@ -749,6 +767,10 @@ const CHATS := {
 	"Dot": [["Pump four's haunted. Pump four doesn't exist."], ["Someone bought all the corn nuggets and paid in buttons."], ["A cow came in. Tried to use the phone."], ["Barb bought eight pounds of beef and a \"get well soon\" balloon that says \"GET WELL SOON, PLANET\"."], [""], ["We're out of everything. People panicked and bought blue."], ["Vleem fella came in. Paid in buttons. EXACT change."]],
 	"Brad": [["What's up, Debunkers! Oh. It's you."], ["Zzz... it was a weather balloon... zzz"], ["I debunked cows once. Whole species."], ["I don't believe in Thursdays."], [""], ["It's a hologram. It's a hologram. It's a hologram. Hold me."], ["New channel. \"Brad Believes\". Nine subscribers. They're all so NICE."]],
 	"Gus": [["Howdy."], ["Howdy."], ["They're good folks, up there. Bad with cows, but they try.", "Last time they gave me a robe."], ["Fluffy robe. Three sleeves."], [""], ["Told you. Five stars."], ["Forty six cows, and one that writes."]],
+	"Lonesome Lou": [["Shh. I'm on.", "Ninety seconds, son. Make it count.", "Is it still 1983 out there?"], [""], [""], ["Shh. I'm on.", "Ninety seconds, son. Make it count.", "Is it still 1983 out there?", "If you hear me stop, call somebody."], [""], ["There's a ship on my weather report. I just said \"overcast\".", "I had a request in from orbit. They want a POLKA."], ["Heard your show, son. You've got a face for it.", "I got fan mail from the MOON. Fella called Kevin. Lovely handwriting."]],
+	"The Guru": [["Ask, and you will be billed."], [""], [""], ["What's the sound of one tender dipping?", "The journey of a thousand miles starts with checking you've got your keys.", "I came up here to find myself. I'd left myself in the car.", "A wise man knows nothing. I know TWO things. So I'm working on it."], [""], ["The sky is full of ships. The mind is full of... no, it's mostly ships."], ["I used to be in accounts payable. I came up for lunch in 2009. It was SO quiet.", "He who climbs the mountain must also catch the last bus. It's gone. It's been gone since 2009.", "Everything is connected. I looked it up. It's mostly by the Number 9."]],
+	"June": [["He's a lovely man. Don't tell him I said.", "Tell him I'm still on the line."]],
+	"Earl": [["Is she still there? Don't look. Just nod.", "Fifty three years. I'm waiting for the right moment to hang up."]],
 	"Vleem": [[""], [""], [""], [""], ["A HUMAN COSTUME? IN THIS ECONOMY?", "I HEARD HUMANS HAVE BONES ALL THE WAY THROUGH."], ["YOU'RE BARB'S! OH, YOU'RE BARB'S."], ["WELCOME BACK. YOUR MUSEUM WING OPENS IN SPRING."]],
 	"Vleem 2": [[""], [""], [""], [""], ["MY COUSIN SAW A HUMAN ONCE. NOBODY BELIEVED HER EITHER."], ["GOOD LUCK WITH THE AUDIT. MY PLANET FAILED. I LIVE IN A DOME NOW."], ["WE HAVE STARTED BOWLING. MANY INJURIES. VERY FUN."]],
 	"Vleem 3": [[""], [""], [""], [""], ["SNOW GLOBES. SOCKS. ONE LEFT MITTEN. ALL GENUINE EARTH."], ["TELL BARB THE CASSEROLE WAS RESPECTED."], ["LEFT SHOES ARE NOW A FASHION. YOU DID THIS."]],

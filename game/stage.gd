@@ -128,6 +128,8 @@ func relight() -> void:
 
 
 func light(hour: float) -> void:
+	if place and place.key == "hill": # it is always late up there
+		hour = 22.0
 	if absf(hour - _hour) < 0.01:
 		return
 	_hour = hour
