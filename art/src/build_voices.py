@@ -65,6 +65,12 @@ CAST.update({
     'Bird Man': ({'am_fenrir': 0.5, 'am_onyx': 0.5}, 1.0, up(0.95)),
     'Soup Man': ({'bm_fable': 0.5, 'am_liam': 0.5}, 0.95, up(0.97)),
     'Kevin': ({'am_michael': 0.5, 'am_santa': 0.5}, 0.9, up(0.98)),
+    'Reginald': ({'bm_george': 0.7, 'bm_lewis': 0.3}, 0.88, 'anull'),
+    'Tammy': ({'af_bella': 0.4, 'af_jessica': 0.6}, 1.02, up(1.02)),
+    'Hank': ({'am_adam': 0.7, 'am_fenrir': 0.3}, 0.95, up(0.93)),
+    'Santa': ({'am_santa': 1.0}, 0.86, up(0.92)),
+    'Gary': ({'am_michael': 0.4, 'am_liam': 0.6}, 0.92, up(0.96)),
+    'Dad': ({'am_puck': 0.4, 'am_adam': 0.6}, 0.92, up(0.97) + ',' + NOSE),
     'Moon Lady': ({'af_river': 0.6, 'af_aoede': 0.4}, 0.86, 'anull')})
 CAST['Everybody'] = ({'af_bella': 0.4, 'am_michael': 0.3, 'bf_emma': 0.3}, 1.05, 'chorus=0.6:0.8:45|60|75:0.8|0.7|0.6:0.4|0.5|0.3:2|2.6|3.1,' + HALL)
 CAST['Mom, bowling'] = CAST['Mom']
@@ -112,6 +118,9 @@ def lines():
     for c in re.findall(r'"at": "@' + '([^"]+)' + r'", "hint": .*?"wrong": \[(.*?)\],\n', read('cases.gd'), re.S):
         for s in re.findall(STR, c[1]):
             add(c[0], s)
+    mum = re.search(r'l = \[("Thirty years.*?)\] \+ l', story).group(1)
+    for s in re.findall(STR, mum):
+        add('Mom', s)
     for row in story[story.index('const CHATS'):story.index('func _chat')].split('\n'):
         m = re.match(r'\s*' + STR + r': \[\[(.*)', row)
         if m:

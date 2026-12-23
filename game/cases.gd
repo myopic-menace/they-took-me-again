@@ -183,6 +183,69 @@ const LIST := [
 			["Norb", "Brad. The string work on this board."], ["Brad", "Yeah?"], ["Norb", "It's EXCELLENT."], ["Brad", "...Thanks, man."]],
 		"truth": "Brad saw a light when he was nine. He's been looking for it ever since. I told nobody. I'm telling my FILE.", "end": "Tucked in Brad's board, an invitation. \"TUESDAY. BRING A HAT. AND BRAD: DO NOT FILM IT.\""},
 
+	{"id": "trilby", "from": 4, "title": "Whose Hat Is This?", "lead": "I've worn this hat since I was eight. I found it on a hook in the basement. I never asked whose hook.",
+		"stops": [
+			{"at": "@Reginald", "place": "mall", "hint": "Lids & Lords, at Pudding Plaza. The Number 9 bus goes there too.", "talk": [["Reginald", "Good afternoon, sir. May I interest sir in... oh. Oh, my."], ["Norb", "It's a TRILBY. The brim's NARROW. Don't start."], ["Reginald", "I know what it is, sir. I made it."]]},
+			{"at": "hatscale", "place": "mall", "hint": "Put the hat on the brim scale.", "talk": [["Norb", "Easy. Easy. Don't look at my hair. Nobody's seen my hair since Tuesday."]],
+				"play": {"title": "THE BRIM SCALE", "yes": "TRILBY.", "no": "THAT'S A BONNET.", "rounds": [["Center the crown. Breathe through the nose.", 0.22, 0.9], ["Brim: one and three quarters. Hold it...", 0.17, 1.1], ["Now the pinch. Swiss precision.", 0.12, 1.3]]},
+				"then": [["Norb", "It's real. It's a real one. I've had grown men on the internet tell me it was a COSTUME."], ["Reginald", "There's only one like it, sir. The customer was very particular. He wanted room for wires."]]},
+			{"at": "hatbook", "place": "mall", "hint": "Look him up in the sales ledger, on the shelf by the counter.", "talk": [["Norb", "\"1988. One trilby, charcoal. Sold to... W. PLUNKETT.\""], ["Norb", "W. ...Walt."], ["Norb", "Dad."]]}],
+		"at": "@Reginald", "place": "mall", "hint": "Ask Reginald about the man who bought it.", "talk": [["Norb", "The man who bought this. What was he like?"], ["Reginald", "He explained radios to me for two hours, sir. I hadn't asked."]],
+		"q": ["\"He sounds awful.\"", "\"That's my dad.\"", "\"He sounds AMAZING.\""], "right": 1,
+		"wrong": ["A little, sir. I rather looked forward to it.", "", "He was, sir. But who WAS he?"],
+		"after": [["Reginald", "He said he had a boy at home, with a big head and a bigger brain. He bought it two sizes up."], ["Norb", "...It's always been loose."], ["Reginald", "So you'd grow into it, sir."], ["Norb", "..."], ["Norb", "There's something in my eye. It's FELT."]],
+		"truth": "It's Dad's hat. He bought it two sizes up, so I'd grow into it.", "end": "Last page of the ledger. \"RUSH ORDER, THIRTY FOUR FEDORAS. ONE EXTRA LARGE. N.P.\""},
+
+	{"id": "tenderwar", "from": 4, "title": "The Tender War", "lead": "Two chicken stands. One food court. Nine years of war. And I'm the only man in the county qualified to judge.",
+		"stops": [
+			{"at": "@Tammy", "place": "mall", "hint": "Tender Is The Night, in the food court at Pudding Plaza.", "talk": [["Tammy", "Don't you look at HIM. You look at ME. Tenders. Hand cut."], ["Norb", "What's wrong with nuggets?"], ["Tammy", "A nugget's a tender that gave UP."]]},
+			{"at": "@Hank", "place": "mall", "hint": "Hear the other side. Nugget Nation. Keep your hands visible.", "talk": [["Hank", "Nugget's the perfect shape. No corners. No tears."], ["Norb", "She says you gave up."], ["Hank", "She say anything else? She say how she's doing?"], ["Norb", "...No."], ["Hank", "Tell her the sauce was good today. Tell her I said it ANGRY."]]},
+			{"at": "tenderbox", "place": "mall", "hint": "There's a delivery box, exactly half way between them. Do a blind tasting.", "talk": [["Norb", "One tender. One nugget. One blindfold. I've trained my whole life for this. I've got the body for it."]],
+				"play": {"title": "BLIND TASTING", "yes": "NOTES OF PEPPER.", "no": "THAT'S A NAPKIN.", "rounds": [["Swirl it. Smell it. Listen to it.", 0.22, 0.9], ["Chew on the left. That's the scientific side.", 0.17, 1.1], ["Don't swallow yet. DON'T swallow yet.", 0.12, 1.3]]},
+				"then": [["Norb", "Pepper. Paprika. A hint of lemon. And the nugget's... pepper. Paprika. A hint of..."], ["Norb", "It's the SAME CHICKEN. It's the same BOX. It's been the same box for NINE YEARS."]]}],
+		"at": "@Tammy", "place": "mall", "hint": "Confront Tammy. Bring the box.", "talk": [["Norb", "One supplier, Tammy. One recipe. Explain."], ["Tammy", "You keep your voice down."]],
+		"q": ["You're both working for BIG CHICKEN", "You're the same PERSON", "You're MARRIED"], "right": 2,
+		"wrong": ["Hon, I'm a medium chicken at best.", "Have you SEEN his ankles?", ""],
+		"after": [["Tammy", "Twenty six years in June."], ["Norb", "Then what's the WAR for?"], ["Tammy", "Nobody drives to a mall for lunch anymore. But folks'll cross a county to watch a FIGHT."], ["Hank", "We do the yelling at noon and at six. Saturdays, she throws a tray."], ["Tammy", "He ducks so beautiful."],
+			["Norb", "I took SIDES, Tammy. I made a BANNER."], ["Hank", "It's a great banner."], ["Norb", "I'm keeping the banner."]],
+		"truth": "Tammy and Hank are married. The war's just how they flirt, and how they pay the rent.", "end": "They're both shut for one night. The sign's got a heart on it. \"TUESDAY. PEACE TALKS. BRINGING THE SAUCE. N.P.\""},
+
+	{"id": "santa", "from": 4, "title": "He Never Left", "lead": "Santa's been at the mall since December. December 1998. What's he WAITING for?",
+		"stops": [
+			{"at": "@Santa", "place": "mall", "hint": "Santa's Grotto, at Pudding Plaza. Follow the smell of old candy canes.", "talk": [["Santa", "Ho. ...Ho."], ["Norb", "It's not Christmas."], ["Santa", "It's always NEARLY Christmas."], ["Norb", "Who are you really?"], ["Santa", "Depends. Are you going to sit, or are you going to hover?"]]},
+			{"at": "santagifts", "place": "mall", "hint": "Check the tags on the presents.", "talk": [["Norb", "Every name in town. Brad. Kiran. Dot. All ticked off."], ["Norb", "All but one. It's got a letter pinned to it, from 1998. In crayon. With a DIAGRAM."], ["Norb", "...I know that diagram."]]},
+			{"at": "santacam", "place": "mall", "hint": "There's only one way to be sure. Have your picture taken.", "talk": [["Norb", "This is for the INVESTIGATION."]],
+				"play": {"title": "SAY CHEESE", "yes": "CHEESE.", "no": "YOU BLINKED.", "rounds": [["Sit. Carefully. That's a load bearing Santa.", 0.22, 0.9], ["Don't cry. You cried last time.", 0.17, 1.1], ["Smile. With the TOP teeth.", 0.12, 1.3]]},
+				"then": [["Santa", "There he is. N. Plunkett. Last time, you got as far as the fountain."], ["Norb", "I was EIGHT. The line was LONG. You were VERY LOUD."]]}],
+		"at": "@Santa", "place": "mall", "hint": "Ask him why he's still here.", "talk": [["Norb", "Twenty six years, in that chair. WHY?"]],
+		"q": ["You're hiding from the IRS", "You're waiting for ME", "You're STUCK"], "right": 1,
+		"wrong": ["Ho ho no. I file early.", "", "...That's also true. But no."],
+		"after": [["Santa", "I tell every kid the same thing. Nobody goes home till everybody's had a turn."], ["Norb", "You could have just gone HOME."], ["Santa", "And break a promise? To a kid? In THIS hat?"], ["Santa", "So. What do you want for Christmas, Norbert?"], ["Norb", "...Batteries. Double A."], ["Santa", "And?"], ["Norb", "And somebody to talk to about it."], ["Santa", "Ho ho. Try UPSTAIRS, kid."]],
+		"truth": "He promised he'd stay till every kid had a turn. I was the last one.", "end": "He's ticked my name off. Then he's written it in again, lower down. \"ONE MORE NIGHT. TUESDAY. BRING THE SACK. N.P.\""},
+
+	{"id": "highscore", "from": 4, "title": "M.O.M.", "lead": "Every machine at the arcade's got the same high score. Three letters. M, O, M. It's an acronym. It's ALWAYS an acronym.",
+		"stops": [
+			{"at": "cab0", "place": "mall", "hint": "Quarter Life, the arcade at Pudding Plaza. Play Gnome Invaders.", "talk": [["Norb", "Nine million, nine hundred and ninety nine thousand. That's not POSSIBLE. Stand back. I'm a professional."]], "mini": "invaders", "then": [["Norb", "I've played this for twenty years. And I'm not even in the top TEN. The top ten's all M.O.M."]]},
+			{"at": "prizes", "place": "mall", "hint": "Check the ticket book on the prize counter.", "talk": [["Norb", "\"M.O.M. Four million tickets. SAVING UP.\""], ["Norb", "Ministry Of Machines. Masters Of Mankind. MOLES. Of. MARS."], ["Norb", "And they come in every Monday. With a casserole."]]},
+			{"at": "glampic", "place": "mall", "hint": "Somebody must have a photo of the champion. Try Glamour Zone, next door.", "talk": [["Norb", "Mother. 1989. And on her jacket, in rhinestones..."], ["Norb", "\"GNOME INVADERS. COUNTY CHAMPION.\""], ["Norb", "No."], ["Norb", "NO."]]}],
+		"at": "@Mom", "hint": "Ask Mom what M.O.M. stands for.", "talk": [["Norb", "Mother. What does M, O, M stand for?"], ["Mom", "...It's just me, hon."]],
+		"q": ["Ministry Of MACHINES?", "You CHEATED", "You're the greatest player who ever lived"], "right": 2,
+		"wrong": ["That sounds tiring, sweetie.", "On GNOMES? What would your grandmother say?", ""],
+		"after": [["Mom", "Oh, it's only something to do with my hands."], ["Norb", "NINE MILLION, Mother."], ["Mom", "You get into a rhythm. It's like shelling peas."], ["Norb", "You told me video games would ROT my BRAIN."], ["Mom", "Well, you weren't very good at them, honey. I didn't want you to get hurt."]],
+		"truth": "Mom's the greatest Gnome Invaders player in the county. Possibly in the world.", "end": "She's cashed in the lot. Four million tickets. \"ONE MIRROR BALL. THIRTY FOUR PARTY HORNS. N.P.\""},
+
+	{"id": "solder", "from": 4, "title": "Where Dad Went", "lead": "Dad went out for solder in 1994. \"Back in five.\" I've been searching the sky for thirty years. Maybe I should've checked the RECEIPTS.",
+		"stops": [
+			{"at": "workbench", "place": "basement", "hint": "Start at Dad's workbench. It's in the basement, by the washing machine.", "talk": [["Norb", "Dad's bench. Nobody's moved a thing. Half a radio. And a list."], ["Norb", "\"SOLDER. MILK. BACK IN FIVE. LOVE, W.\""], ["Norb", "This radio's got my name on it. He was fixing MY radio."]]},
+			{"at": "@Kiran", "hint": "Ask Kiran where you'd buy solder in 1994.", "talk": [["Norb", "Kiran. It's 1994. You need solder. Where do you go?"], ["Kiran", "Circuit Hut, man. At Pudding Plaza. Everybody did, till it shut."], ["Norb", "When did it shut?"], ["Kiran", "The sign says \"back in five minutes\". So... technically? It hasn't."], ["Kiran", "Here. Take a roll of the good stuff. On the house."]]},
+			{"at": "hutshutter", "place": "mall", "hint": "Circuit Hut, at Pudding Plaza. Take the Number 9.", "talk": [["Norb", "\"BACK IN 5 MINUTES.\" And a rope. And one man, at the front of the line."], ["Norb", "That's my hat. No, that's my hat's BROTHER. And under it, that's... that's my chin."]]}],
+		"at": "@Dad", "place": "mall", "hint": "Talk to the man in the line.", "talk": [["Dad", "There's a line, son."], ["Norb", "You're the only one IN it."], ["Dad", "Well. Somebody's got to be first."]],
+		"q": ["The aliens dropped you HERE", "You're in witness protection", "You've been in LINE since 1994"], "right": 2,
+		"wrong": ["Aliens? No. Nice fellas, though. They asked if I was being served.", "Who from? The MILK?", ""],
+		"after": [["Dad", "It said five minutes."], ["Norb", "THIRTY YEARS, Dad!"], ["Dad", "You can't leave a line, Norbert. You'd lose your place."], ["Norb", "I thought you'd been TAKEN. I bought a DISH."], ["Dad", "Taken? Your mother brings me a casserole every Monday. Did she not say?"], ["Norb", "...She said you were at the shops."], ["Dad", "I'm AT the shops."],
+			["Norb", "Dad. I've got some solder."], ["Dad", "..."], ["Dad", "Is that sixty forty? With the rosin core?"], ["Norb", "Yeah."], ["Dad", "Well, then. I suppose I can come home."], ["Dad", "...You grew into the hat."]],
+		"truth": "Nobody took Dad. Dad was in line.", "end": "There are six invitations in his cooler, one for every year. \"TUESDAY. N.P. WOULD LOVE YOU THERE.\" He'd have lost his place."},
+
 	{"id": "postcard", "from": 7, "title": "Running Late", "lead": "Kevin gave me a postcard for his mom. No name. No address. Just \"MOM\". I've had worse leads.",
 		"stops": [
 			{"at": "microfilm", "hint": "He left in 1972. The library keeps every old Pudding Post, on microfilm.", "talk": [["Norb", "1972. 1972. Here. \"LOCAL BOY CHOSEN AS SPARE ASTRONAUT. MOTHER PROUD, SAYS WEAR A COAT.\""], ["Norb", "\"KEVIN...\" Oh. Oh no. Oh, I know that name. It's on the MAILBOX next door."]]},
@@ -253,7 +316,9 @@ static func closed() -> int:
 
 ## The page that lists them all.
 class Files extends Mini:
+	const SHOWN := 11
 	var at_ := 0
+	var top := 0 # the first one on the page
 
 	func begin() -> void:
 		var rows := ids()
@@ -269,10 +334,17 @@ class Files extends Mini:
 				l.append(c.id)
 		if G.cases.has("last"):
 			l.append("last")
-		return l
+		# what's still open comes first
+		return l.filter(func(k: String) -> bool: return not Cases.next(k).is_empty()) + l.filter(func(k: String) -> bool: return Cases.next(k).is_empty())
 
 	func row(i: int) -> Rect2:
-		return Rect2(area.position + Vector2(20, 62 + i * 37), Vector2(370, 33))
+		return Rect2(area.position + Vector2(20, 62 + (i - top) * 37), Vector2(370, 33))
+
+	func on_page(i: int) -> bool:
+		return i >= top and i < top + SHOWN
+
+	func step(_dt: float) -> void:
+		top = clampi(top, maxi(0, at_ - SHOWN + 1), at_)
 
 	func _input(e: InputEvent) -> void:
 		if ended:
@@ -290,12 +362,14 @@ class Files extends Mini:
 		elif e.is_action_pressed("g_back") or e.is_action_pressed("g_board"):
 			get_viewport().set_input_as_handled()
 			end()
+		elif e is InputEventMouseButton and e.pressed and e.button_index in [MOUSE_BUTTON_WHEEL_DOWN, MOUSE_BUTTON_WHEEL_UP]:
+			at_ = clampi(at_ + (1 if e.button_index == MOUSE_BUTTON_WHEEL_DOWN else -1), 0, n - 1)
 		elif e is InputEventMouseMotion:
 			for i in n:
-				if row(i).has_point(e.position): at_ = i
+				if on_page(i) and row(i).has_point(e.position): at_ = i
 		elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 			for i in n:
-				if row(i).has_point(e.position):
+				if on_page(i) and row(i).has_point(e.position):
 					at_ = i
 					choose()
 
@@ -307,9 +381,9 @@ class Files extends Mini:
 		Sound.play("item" if G.follow != "" else "tick")
 
 	func _draw() -> void:
-		frame("THE BASEMENT FILES", "%s follows a case, or drops it. %s turns to The Board. %s closes." % [Controls.key("use"), Controls.key("next"), Controls.key("back")])
+		frame("THE BASEMENT FILES", "%s follows a case, or drops it. Left or right turns to The Board. %s closes." % [Controls.key("use"), Controls.key("back")])
 		var l := ids()
-		for i in l.size():
+		for i in range(top, mini(l.size(), top + SHOWN)):
 			var id: String = l[i]
 			var c := Cases.find(id)
 			var shut := Cases.next(id).is_empty()
@@ -321,8 +395,12 @@ class Files extends Mini:
 			text(r.position + Vector2(12, 24), c.get("title", "Who Runs Pudding Falls?"), 23, Color("2a2018"), Kit.bold)
 			if G.follow == id:
 				draw_circle(r.position + Vector2(r.size.x - 20, 16), 8, Color("d8322a"))
-		if l.size() < LIST.size():
-			text(area.position + Vector2(32, 90 + l.size() * 37), "More will turn up. They always do.", 20, UI.DIM)
+		var shut_ := l.filter(func(k: String) -> bool: return Cases.next(k).is_empty()).size()
+		text(area.position + Vector2(32, 490), "%d open, %d closed.%s" % [l.size() - shut_, shut_, " More will turn up." if l.size() < LIST.size() else ""], 20, UI.DIM)
+		if top > 0:
+			draw_colored_polygon(PackedVector2Array([area.position + Vector2(370, 54), area.position + Vector2(390, 54), area.position + Vector2(380, 42)]), UI.AMBER)
+		if top + SHOWN < l.size():
+			draw_colored_polygon(PackedVector2Array([area.position + Vector2(370, 476), area.position + Vector2(390, 476), area.position + Vector2(380, 488)]), UI.AMBER)
 		var id: String = l[at_]
 		var c := Cases.find(id)
 		var page := Rect2(area.position + Vector2(410, 58), Vector2(450, 414))

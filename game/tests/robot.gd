@@ -8,6 +8,7 @@ var stuck := 0.0
 var until := ""
 var cases := false # solve every town case as soon as they open
 var party := false
+var only: PackedStringArray = [] # --case=pie,santa plays just these, after the story
 var film := "" # folder for pictures
 var lines := 0
 var aim := ""
@@ -21,6 +22,9 @@ func _ready() -> void:
 		if a.begins_with("--until="):
 			until = a.get_slice("=", 1)
 		if a == "--cases":
+			cases = true
+		if a.begins_with("--case="):
+			only = a.get_slice("=", 1).split(",")
 			cases = true
 		if a == "--party": # straight to the last case
 			cases = true
@@ -94,6 +98,18 @@ func _process(dt: float) -> void:
 	if g.hold:
 		g.route = PackedVector3Array()
 		return
+	if not only.is_empty() and (g.story.case_id() == "" or G.follow not in only):
+		G.flags["files"] = true
+		var more := false
+		for k in only:
+			if not Cases.next(k).is_empty():
+				G.follow = k
+				more = true
+				break
+		if not more:
+			print("ROBOT DONE")
+			Game.leave()
+			return
 	var to := g.story.goal_id()
 	if cases and id != "pie" and g.story.case_id() == "" and g.story.cases_open():
 		for c: Dictionary in Cases.LIST + Chores.LIST:
@@ -115,6 +131,8 @@ func _process(dt: float) -> void:
 		if to == "bingodoor" and g.place.things.has(to) and g.norb.position.distance_to(g.place.things[to].at) > 12.0:
 			g.norb.position = g.place.nearest_free(g.place.things[to].at + Vector3(0, 0, 4)) # skip the walk across town
 		walked += 1
+		if not only.is_empty() and g.place.things.has(to) and g.place.things[to].at.distance_to(g.norb.position) > 16.0:
+			g.norb.position = g.place.nearest_free(g.place.things[to].at + Vector3(1, 0, 3))
 		if walked == 12 or walked == 60:
 			set_process(false)
 			await snap("walk")

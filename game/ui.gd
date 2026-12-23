@@ -544,7 +544,7 @@ func _process(dt: float) -> void:
 		l.position = Vector2(clampf(p.x - l.size.x / 2, 8, size.x - l.size.x - 8), clampf(p.y - l.size.y, 8, size.y - l.size.y - 8)).round()
 	if goal_box.visible and goal_box.size.y > goal_box.get_combined_minimum_size().y:
 		goal_box.size.y = 0
-	toasts.offset_bottom = move_toward(toasts.offset_bottom, -250.0 if talk.visible else -60.0, dt * 900.0)
+	toasts.offset_bottom = move_toward(toasts.offset_bottom, minf(-60.0, talk.global_position.y - size.y - 14.0) if talk.visible else -60.0, dt * 900.0)
 	toasts.offset_top = toasts.offset_bottom - 360.0
 	_arrow.queue_redraw()
 

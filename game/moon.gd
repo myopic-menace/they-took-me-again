@@ -177,7 +177,7 @@ func steps() -> Array:
 			g.loose()
 			s._check()}},
 
-	{"id": "moonhome", "no_cases": true, "place": "moon", "back": "switch", "goal": "Get back to Zib", "sub": "In the parking lot. It's dark now. Nobody can see me run.", "at": "@Zib", "need": ["moon_left"], "verbs": {"@Zib": "Take off"},
+	{"id": "moonhome", "no_cases": true, "wears": {"hat": "fedora"}, "place": "moon", "back": "switch", "goal": "Get back to Zib", "sub": "In the parking lot. It's dark now. Nobody can see me run.", "at": "@Zib", "need": ["moon_left"], "verbs": {"@Zib": "Take off"},
 		"cast": func() -> void:
 			folk()
 			if G.place == "moon":

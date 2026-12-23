@@ -35,6 +35,12 @@ const LOOKS := {
 	"Soup Man": {"skin": "b88462", "hair": "2a2220", "beard": "tache", "top": "c87a3a", "legs": "3a3a44", "belly": 0.7, "glasses": "2a2a2a", "tall": 0.96},
 	"Moon Lady": {"skin": "8a5a3e", "hair": "d8d4dc", "hair_style": "long", "dress": "3a3a6a", "glasses": "c8c4e0", "tall": 0.95},
 	"Kevin": {"skin": "e6bca0", "hair": "e4e2de", "beard": "full", "top": "e6e6ea", "legs": "dcdce2", "badge": true, "hat": "cap", "hat_c": "2a3a7a", "belly": 0.2, "shoes": "c8c8d0", "tall": 1.0},
+	"Reginald": {"skin": "e4bfa6", "hair": "9a9490", "beard": "tache", "top": "3a3040", "legs": "2a2630", "tie": "8a2f36", "hat": "tophat", "glasses": "c8a040", "tall": 1.06},
+	"Tammy": {"skin": "e0ae90", "hair": "c86a2a", "hair_style": "bun", "top": "a83a2a", "legs": "3a3034", "apron": "f0ece0", "belly": 0.5, "tall": 0.94},
+	"Hank": {"skin": "c89070", "hair": "3a2e28", "beard": "tache", "top": "d8a82a", "legs": "3a3034", "belly": 1.0, "hat": "cap", "hat_c": "c8982a", "tall": 1.03},
+	"Santa": {"skin": "ecc0a8", "hair": "f0eeea", "beard": "full", "top": "b8322a", "legs": "b8322a", "belly": 1.0, "shoes": "2a2628", "glasses": "c8a040", "hat": "santa", "tall": 1.04},
+	"Gary": {"skin": "b8805c", "hair": "2a2422", "beard": "tache", "top": "7a8aa0", "legs": "2a3040", "belly": 0.7, "badge": true, "hat": "cap", "hat_c": "2a3040", "tall": 0.99},
+	"Dad": {"skin": "ecc4aa", "hair": "a8a098", "hair_style": "pony", "beard": "neck", "jowl": 1.0, "belly": 0.8, "top": "6a7a5a", "pat": 16, "legs": "7a6a50", "socks": "e8e4d8", "sandals": true, "hat": "fedora", "glasses": "3a3a44", "tall": 1.0},
 	"Cow 47": {"cow": true},
 }
 

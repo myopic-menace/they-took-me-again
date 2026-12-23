@@ -405,3 +405,217 @@ class Gauge extends Mini:
 		text(at + Vector2(140, 420), "Goes left: %d" % maxi(0, 3 - goes), 24, UI.DIM)
 		if said != "":
 			middle(at + Vector2(440, 462), said, 32, UI.AMBER, Kit.title)
+
+
+# ================================================================ gnomes, from above
+class Invaders extends Mini:
+	## The machine in the corner of the arcade. The high score is MOM.
+	var gnomes: Array = [] # [column, row, alive]
+	var off := Vector2.ZERO
+	var way := 1.0
+	var x := 440.0
+	var shots: Array = []
+	var hats: Array = [] # what they throw
+	var cool := 0.0
+	var lives := 3
+	var points := 0
+	var flash := 0.0
+	var wave := 1
+
+	func begin() -> void:
+		fill()
+
+	func fill() -> void:
+		gnomes.clear()
+		off = Vector2.ZERO
+		for r in 4:
+			for c in 8:
+				gnomes.append([c, r, true])
+
+	func at(q: Array) -> Vector2:
+		return Vector2(110 + q[0] * 72, 96 + q[1] * 46) + off
+
+	func step(dt: float) -> void:
+		if ended:
+			return
+		cool -= dt
+		flash -= dt
+		x = clampf(x + Controls.stick().x * dt * 460.0, 50.0, 830.0)
+		if (Input.is_action_pressed("g_use") or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)) and cool <= 0.0 and t > 0.4:
+			cool = 0.34
+			shots.append(Vector2(x, 416))
+			Sound.play("tick", -8.0)
+		var up := gnomes.filter(func(q: Array) -> bool: return q[2])
+		if up.is_empty():
+			wave += 1
+			if wave > 2:
+				Sound.play("win")
+				end(1.0, 0.8)
+				return
+			fill()
+			return
+		var pace := (38.0 + (32 - up.size()) * 5.5 + wave * 12.0) * (0.75 if Settings.easy else 1.0)
+		off.x += way * pace * dt
+		var lo := 9999.0
+		var hi := 0.0
+		var deep := 0.0
+		for q: Array in up:
+			lo = minf(lo, at(q).x)
+			hi = maxf(hi, at(q).x)
+			deep = maxf(deep, at(q).y)
+		if (hi > 836.0 and way > 0.0) or (lo < 44.0 and way < 0.0):
+			way = -way
+			off.y += 15.0
+		if randf() < dt * (0.9 + wave * 0.35):
+			hats.append(at(up.pick_random()))
+		for i in range(shots.size() - 1, -1, -1):
+			shots[i].y -= 560.0 * dt
+			var gone: bool = shots[i].y < 60.0
+			for q: Array in up:
+				if q[2] and at(q).distance_to(shots[i]) < 25.0:
+					q[2] = false
+					points += 100 * (4 - q[1])
+					Sound.play("squeak", -10.0, 1.3)
+					gone = true
+					break
+			if gone:
+				shots.remove_at(i)
+		for i in range(hats.size() - 1, -1, -1):
+			hats[i].y += 210.0 * dt
+			if absf(hats[i].x - x) < 32.0 and absf(hats[i].y - 430.0) < 18.0 and flash <= 0.0:
+				hats.remove_at(i)
+				lives -= 1
+				flash = 1.2
+				Sound.play("bonk")
+			elif hats[i].y > 470.0:
+				hats.remove_at(i)
+		if lives <= 0 or deep > 400.0:
+			Sound.play("bonk")
+			end(clampf(points / 16000.0, 0.0, 1.0), 1.2)
+
+	func _draw() -> void:
+		frame("GNOME INVADERS", "%s moves. %s fires. They only want your lawn." % [Controls.key("move"), Controls.key("use")])
+		var o_ := area.position
+		draw_rect(Rect2(o_ + Vector2(20, 56), Vector2(840, 420)), Color("06100a"))
+		for i in 40:
+			draw_rect(Rect2(o_ + Vector2(20 + fmod(i * 137.0, 838.0), 58 + fmod(i * 71.0, 380.0)), Vector2(2, 2)), Color(1, 1, 1, 0.35))
+		draw_rect(Rect2(o_ + Vector2(20, 452), Vector2(840, 6)), Color("4a8a3a"))
+		for q: Array in gnomes:
+			if q[2]:
+				var p := o_ + at(q) + Vector2(0, sin(t * 6.0 + q[0]) * 2.0)
+				var c: Color = [Color("ff5a5a"), Color("ffb84a"), Color("6ac8ff"), Color("c88aff")][q[1]]
+				draw_colored_polygon(PackedVector2Array([p + Vector2(-13, -4), p + Vector2(13, -4), p + Vector2(0, -26)]), c)
+				draw_circle(p + Vector2(0, 2), 9, Color("f0d0b8"))
+				draw_colored_polygon(PackedVector2Array([p + Vector2(-9, 4), p + Vector2(9, 4), p + Vector2(0, 19)]), Color("f4f0e8"))
+		for s: Vector2 in shots:
+			draw_rect(Rect2(o_ + s - Vector2(2, 8), Vector2(4, 16)), Color("8affc8"))
+		for h: Vector2 in hats:
+			var p := o_ + h
+			draw_colored_polygon(PackedVector2Array([p + Vector2(-8, -6), p + Vector2(8, -6), p + Vector2(0, 10)]), Color("ff7a5a"))
+		if flash <= 0.0 or int(t * 12.0) % 2 == 0:
+			var p := o_ + Vector2(x, 434)
+			draw_arc(p, 24, PI * 0.1, PI * 0.9, 14, Color("8affc8"), 6)
+			draw_line(p + Vector2(0, 22), p + Vector2(0, -8), Color("8affc8"), 4)
+			draw_circle(p + Vector2(0, -10), 5, Color("ffd86a"))
+		text(o_ + Vector2(330, 40), "YOU %06d" % points, 26, UI.AMBER, Kit.pc)
+		text(o_ + Vector2(530, 40), "MOM 9999990", 26, Color("ff8ad0"), Kit.pc)
+		for i in lives:
+			draw_circle(o_ + Vector2(790 + i * 24, 32), 8, Color("ff5a5a"))
+		if ended and lives <= 0:
+			middle(o_ + Vector2(440, 280), "THE LAWN IS THEIRS.", 54, UI.AMBER, Kit.title)
+
+
+# ================================================================ the claw
+class Claw extends Mini:
+	## Line it up, drop it, and hope. The claw has the grip of a tired uncle.
+	var x := 120.0
+	var y := 0.0
+	var state := 0 # moving, dropping, lifting, carrying
+	var toys: Array = []
+	var held := -1
+	var goes := 4
+	var said := ""
+	var got := false
+
+	func begin() -> void:
+		for i in 8:
+			toys.append([250.0 + i * 72.0 + randf_range(-10, 10), i == 5 or i == 2, i])
+
+	func step(dt: float) -> void:
+		if ended:
+			return
+		match state:
+			0:
+				x = clampf(x + Controls.stick().x * dt * 330.0, 90.0, 810.0)
+			1:
+				y += dt * 330.0
+				if y > 226.0:
+					state = 2
+					var best := 34.0 * (1.3 if Settings.easy else 1.0)
+					for i in toys.size():
+						if absf(toys[i][0] - x) < best:
+							best = absf(toys[i][0] - x)
+							held = i
+					Sound.play("item" if held >= 0 else "thud", -6.0)
+			2:
+				y -= dt * 200.0
+				if held >= 0 and y < 130.0 and absf(toys[held][0] - x) > 17.0:
+					held = -1
+					said = "IT SLIPPED. IT ALWAYS SLIPS."
+					Sound.play("bonk")
+				if y <= 0.0:
+					y = 0.0
+					state = 3 if held >= 0 else 0
+					if held < 0:
+						goes -= 1
+						if said == "": said = "NOTHING. ZIP. AIR."
+						if goes <= 0: end(0.0, 1.2)
+			3:
+				x = move_toward(x, 90.0, dt * 300.0)
+				if x <= 91.0:
+					got = toys[held][1]
+					said = "A COW! A PLUSH COW!" if got else ["A SOCK. IT'S A SOCK.", "A SMALLER CLAW MACHINE.", "A COMB."][held % 3]
+					toys.remove_at(held)
+					held = -1
+					state = 0
+					goes -= 1
+					Sound.play("win" if got else "bonk")
+					if got or goes <= 0:
+						end(1.0 if got else 0.0, 1.4)
+
+	func _input(e: InputEvent) -> void:
+		if ended or not pressed(e):
+			return
+		get_viewport().set_input_as_handled()
+		if state == 0:
+			state = 1
+			said = ""
+
+	func _draw() -> void:
+		frame("GRABDUCTION", "%s moves the claw. %s drops it. Get a cow. Goes left: %d" % [Controls.key("move"), Controls.key("use"), goes])
+		var o_ := area.position
+		draw_rect(Rect2(o_ + Vector2(40, 60), Vector2(800, 410)), Color("3a1a3a"))
+		draw_rect(Rect2(o_ + Vector2(40, 60), Vector2(800, 14)), Color("9aa0a4"))
+		draw_rect(Rect2(o_ + Vector2(40, 390), Vector2(110, 80)), Color("120812"))
+		draw_rect(Rect2(o_ + Vector2(150, 420), Vector2(690, 50)), Color("7a3a6a"))
+		for i in toys.size():
+			var p := o_ + (Vector2(x, 160 + y) if i == held else Vector2(toys[i][0], 398))
+			if toys[i][1]:
+				draw_circle(p, 26, Color("f0ece4"))
+				draw_circle(p + Vector2(-9, -6), 9, Color("2a2628"))
+				draw_circle(p + Vector2(12, 8), 7, Color("2a2628"))
+				draw_circle(p + Vector2(0, 11), 10, Color("e8a0b0"))
+				draw_circle(p + Vector2(-8, -10), 3, Color.BLACK)
+				draw_circle(p + Vector2(8, -10), 3, Color.BLACK)
+			else:
+				draw_circle(p, 23, Color.from_hsv(fmod(toys[i][2] * 0.27, 1.0), 0.45, 0.8))
+				draw_circle(p + Vector2(-7, -5), 4, Color.BLACK)
+				draw_circle(p + Vector2(7, -5), 4, Color.BLACK)
+		var c := o_ + Vector2(x, 128 + y)
+		draw_line(o_ + Vector2(x, 70), c, Color("c8ccd0"), 5)
+		draw_circle(c, 13, Color("c8ccd0"))
+		var wide := 14.0 if held >= 0 else 25.0
+		for k: float in [-1.0, 1.0]:
+			draw_polyline(PackedVector2Array([c, c + Vector2(k * (wide + 10), 24), c + Vector2(k * wide * 0.6, 48)]), Color("c8ccd0"), 6)
+		if said != "":
+			middle(o_ + Vector2(440, 250), said, 38, UI.AMBER, Kit.title)
