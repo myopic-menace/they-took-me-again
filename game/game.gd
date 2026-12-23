@@ -1243,16 +1243,36 @@ func photo() -> void:
 		if place.things.has(id) and place.things[id].at.distance_to(norb.position) < far and place.clear(norb.position, place.things[id].at + (norb.position - place.things[id].at).limit_length(0.8)):
 			far = place.things[id].at.distance_to(norb.position)
 			hit = id
+	var them: Person = null
+	if hit == "":
+		far = 3.6
+		for q: Person in place.folk.values():
+			if q != norb and q.visible and q.position.distance_to(norb.position) < far:
+				far = q.position.distance_to(norb.position)
+				them = q
+	norb.visible = false # he's behind the camera, and it's all white anyway
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var im := Photos.look(stage, place.things[hit].at if hit != "" else them.position if them else norb.position)
+	norb.visible = true
+	var new := hit != "" and Photos.tex(hit) == null
+	if im:
+		Photos.keep(im, hit if hit != "" else Photos.own_name(place.key, them.who.get_slice(",", 0) if them else ""))
 	await wait(0.3)
 	norb.pose = "stand"
 	loose()
-	if hit == "":
+	if them:
+		G.looked["shot_" + them.who] = true
+		bark(["Got you. For the FILE.", "Don't move. Too late. You moved.", "Say \"disclosure\".", "That's going on the line.", "Hold still. Holding still is ALSO suspicious."][randi() % 5])
+	elif hit == "":
 		bark(["Nothing weird. Which is weird.", "A photo of normal. For comparison.", "My thumb. A classic."][randi() % 3])
 	elif hit in G.photos:
-		bark("I have that one. From the same angle. With the same thumb.")
+		bark("That one never came out. NOW it's come out." if new and im else "I have that one. From the same angle. With the same thumb.")
 	else:
 		G.photos.append(hit)
 		G.cred += 1
 		ui.toast("Oddity %d of %d" % [G.photos.size(), Story.ODDITIES.size()], Story.ODDITIES[hit], UI.AMBER)
+		if G.photos.size() == 1:
+			ui.toast("Your own photos", "They go in the coat (%s), and they dry on a line in the basement. People count too." % Controls.key("bag"))
 		bark("Got it. In focus and everything.")
 		story.photographed(hit)

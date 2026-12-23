@@ -1052,6 +1052,7 @@ func people(p: String) -> void:
 		Mayor.sign_(pl)
 	if p == "basement":
 		Chores.furnish(pl)
+		Photos.line(pl)
 		Tips.furnish(pl)
 		if Tips.ready() and not Tips.on() and cases_open() and G.follow == "":
 			Sound.play("ring", -12.0)
@@ -1537,7 +1538,7 @@ func _two() -> Array:
 
 	{"id": "post", "place": "basement", "hour": 21.5, "back": "stairs", "goal": "Post the proof", "sub": "Home, downstairs, computer. History is waiting.", "at": "basement:pc", "need": ["posted"], "clues": [], "wears": {"pants": ""},
 		"on": {"pc": func() -> void:
-			var d := await _computer({"title": "[ NEW POST ] PROOF. ACTUAL PROOF.", "from": "write it, TruthHound_88", "act": "post", "do": "POST IT", "text": "Attached: three photographs.\n\n%s\nLast night I was TAKEN. I looked one in the EYE. They have carpets.\n\nI await your apologies in the order they are received." % _proof()})
+			var d := await _computer({"title": "[ NEW POST ] PROOF. ACTUAL PROOF.", "from": "write it, TruthHound_88", "act": "post", "do": "POST IT", "photos": G.photos.slice(0, 3), "text": "Attached: three photographs.\n\n%s\nLast night I was TAKEN. I looked one in the EYE. They have carpets.\n\nI await your apologies in the order they are received." % _proof()})
 			if d != "post":
 				g.bark("I can't leave history in my drafts. Post it.")
 				return

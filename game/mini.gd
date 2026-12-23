@@ -646,6 +646,7 @@ class Computer extends Mini:
 	var boot := 0.0
 	var did := ""
 	var pick := 0
+	var top := 0
 	var art: Texture2D # a picture of what's for sale
 	var art_of := ""
 
@@ -664,7 +665,7 @@ class Computer extends Mini:
 			return
 		var n := items().size()
 		if e.is_action_pressed("g_down"):
-			if not open: row = mini(row + 1, n - 1)
+			if not open: row = mini(row + 1, maxi(0, n - 1))
 			elif answering(): pick = mini(pick + 1, items()[row].re.size() - 1)
 			else: scroll += 60
 			Sound.play("key", -12.0)
@@ -686,8 +687,12 @@ class Computer extends Mini:
 			get_viewport().set_input_as_handled()
 			back()
 		elif e is InputEventMouseButton and e.pressed:
-			if e.button_index == MOUSE_BUTTON_WHEEL_DOWN: scroll += 40
-			elif e.button_index == MOUSE_BUTTON_WHEEL_UP: scroll = maxf(0, scroll - 40)
+			if e.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+				if open: scroll += 40
+				else: row = mini(row + 1, maxi(0, n - 1))
+			elif e.button_index == MOUSE_BUTTON_WHEEL_UP:
+				if open: scroll = maxf(0, scroll - 40)
+				else: row = maxi(row - 1, 0)
 			elif e.button_index == MOUSE_BUTTON_LEFT:
 				for i in o.apps.size():
 					if tab(i).has_point(e.position):
@@ -705,7 +710,7 @@ class Computer extends Mini:
 					use()
 				else:
 					for i in n:
-						if line(i).has_point(e.position):
+						if on_page(i) and line(i).has_point(e.position):
 							row = i
 							use()
 							break
@@ -741,7 +746,15 @@ class Computer extends Mini:
 		return Rect2(Vector2(screen().end.x - 38, screen().position.y + 8), Vector2(28, 26))
 
 	func line(i: int) -> Rect2:
-		return Rect2(screen().position + Vector2(24, 104 + i * 62), Vector2(992, 56))
+		return Rect2(screen().position + Vector2(24, 104 + (i - first()) * 62), Vector2(992, 56))
+
+	## The list slides, so that the one he's on is always there to see.
+	func first() -> int:
+		top = clampi(clampi(top, row - 7, row), 0, maxi(0, items().size() - 8))
+		return top
+
+	func on_page(i: int) -> bool:
+		return i >= first() and i < first() + 8
 
 	func bevel(r: Rect2, c: Color, up := true) -> void:
 		draw_rect(r, c)
@@ -796,6 +809,7 @@ class Computer extends Mini:
 		var it: Dictionary = items()[row] if row < items().size() else {}
 		if not open:
 			for i in items().size():
+				if not on_page(i): continue
 				var r := line(i)
 				var q: Dictionary = items()[i]
 				draw_rect(r, Color("c8d4f0") if i == row else (Color("e8e4d4") if i % 2 else Color("efebdc")))
@@ -804,6 +818,10 @@ class Computer extends Mini:
 				text(r.position + Vector2(34, 47), q.from, 22, Color("6a665a"), Kit.pc)
 				var me := Art.avatar(q.from)
 				if me: draw_texture_rect(me, Rect2(r.end - Vector2(56, 52), Vector2(48, 48)), false)
+			if items().size() > 8: # where in the list he is
+				var bar := Rect2(page.end.x - 6, page.position.y + 4, 4, page.size.y - 8)
+				draw_rect(bar, Color("c8c4b4"))
+				draw_rect(Rect2(bar.position + Vector2(0, bar.size.y * first() / items().size()), Vector2(4, bar.size.y * 8 / items().size())), Color("1a2a8a"))
 		else:
 			text(page.position + Vector2(20, 34), it.title, 30, Color("1a2a8a"), Kit.pc)
 			text(page.position + Vector2(20, 60), it.from, 22, Color("6a665a"), Kit.pc)
@@ -818,6 +836,10 @@ class Computer extends Mini:
 				draw_rect(at_.grow(4), Color("8a867a"))
 				draw_texture_rect(art, at_, false)
 				wide -= 344
+			var shots: Array = it.get("photos", []).filter(func(id: String) -> bool: return Photos.tex(id) != null)
+			for i in shots.size():
+				Photos.card(self, Vector2(page.end.x - 108, page.position.y + 152 + i * 126), 138.0, shots[i], [0.03, -0.04, 0.02][i % 3])
+			if not shots.is_empty(): wide -= 190
 			draw_line(page.position + Vector2(20, 72), page.position + Vector2(page.size.x - 20, 72), Color("8a867a"), 2)
 			var full: String = it.text
 			var mine := int(G.looked.get("re_" + it.title, 0))

@@ -195,6 +195,15 @@ func menus() -> void:
 ## Start works anywhere, and nothing goes on without him.
 ## Every painting's there, everything on the walls has its words, and every case has its sticker.
 func paintings() -> void:
+	var im := Image.create(200, 160, false, Image.FORMAT_RGB8)
+	Photos.keep(im, "duckpond")
+	check(Photos.tex("duckpond") != null, "a photo is kept")
+	for i in Photos.KEEP + 3:
+		Photos.keep(im, "own~%015d~pudding~Mom" % i)
+	check(Photos.own().size() == Photos.KEEP and Photos.tex("own~%015d~pudding~Mom" % 1) == null, "only the newest photos of nothing much are kept")
+	check(Photos.words(Photos.own()[0])[0] == "Mom", "whose photo it is")
+	G.wipe()
+	check(Photos.own().is_empty(), "somebody else's photos aren't his")
 	for id: String in Prints.LIST:
 		var q: Array = Prints.LIST[id]
 		check(ResourceLoader.exists("res://art/%s.webp" % id), "the picture of " + id)

@@ -38,6 +38,7 @@ const LIST := {
 	"party": ["The One About Tuesday", "I'm not saying ANYTHING.", "Find out what's happening on Tuesday."],
 	"paper": ["Well Read", "Twenty magazines, posters and ads. I didn't buy ONE.", "Read what's on the walls."],
 	"paperall": ["The Periodical Table", "All of it. Every wall in town. And two that weren't.", "Read everything."],
+	"people": ["The Family Album", "Fifteen people, photographed. None of them posed. One of them RAN.", "Point the camera at people."],
 	"medal": ["The Medal Medal", "For having every other medal. It's a picture of the other medals.", "Get the rest."],
 }
 
@@ -80,6 +81,7 @@ static func earned(id: String) -> bool:
 		"radio": return count("st_") >= 10
 		"paper": return Prints.found() >= 20
 		"paperall": return Prints.found() >= Prints.LIST.size()
+		"people": return count("shot_") >= 15
 		"photos": return G.photos.size() >= 10
 		"sneak", "explain", "sit": return Traits.level(id) >= Traits.TOP
 		"grad": return G.did("case_diploma")
