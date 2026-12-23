@@ -90,6 +90,8 @@ func _enter(fresh := false) -> void:
 		for k: String in ["title", "spot", "run", "hour"]:
 			now.erase(k)
 		now.place = G.place if fresh and G.place != "" else "basement"
+		if G.hero != "Norb": # back from being somebody else
+			now.spot = "room"
 	G.hero = now.get("hero", "Norb")
 	var s := now
 	var had := G.chapter
