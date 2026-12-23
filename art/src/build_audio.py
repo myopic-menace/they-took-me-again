@@ -717,6 +717,30 @@ def lint():
     t.save('lint', 0.25)
 
 
+def decaf():
+    # a clock, a bass that would rather be in bed, and something out on the lawn
+    t = Tune(96, 92)
+    ch = 'Dm Dm Bb A7  Dm Dm Gm A7  Bb Bb F F  Gm Gm A7 A7  Dm Bb Gm A7  Dm Dm A7 A7'.split()
+    low_ = {'Dm': 'D2 A2 F2 A2', 'Bb': 'A#1 F2 D2 F2', 'A7': 'A1 E2 C#2 G2', 'Gm': 'G1 D2 A#1 D2', 'F': 'F1 C2 A1 C2'}
+    mid = {'Dm': 'D3+F3+A3', 'Bb': 'D3+F3+A#3', 'A7': 'C#3+E3+G3', 'Gm': 'D3+G3+A#3', 'F': 'C3+F3+A3'}
+    for i, c in enumerate(ch):
+        t.line(bass, ' '.join(f'{x}:.5 -:.5' for x in low_[c].split()), 0.5, i * 4)
+        t.line(pad, f'{mid[c]}:4', 0.055, i * 4, -0.25)
+        if i % 2: t.line(pizz, f'-:2.5 {mid[c]}:.5 -:.5 {mid[c]}:.5', 0.14, i * 4, 0.3)
+    air = ('-:4 A4:.5 -:.5 A4:.5 G#4:.5 A4:2 -:4 C#5:1.5 A#4:.5 A4:2 '
+           '-:4 D5:.5 -:.5 D5:.5 C#5:.5 D5:2 A#4:1.5 A4:.5 G4:2 E4:4 '
+           'F4:1 A#4:1 D5:2 C5:1 A#4:1 F4:2 A4:1 C5:1 F5:2 E5:1 C5:1 A4:2 '
+           'G4:1 A#4:1 D5:2 F5:1 D5:1 A#4:2 E5:3 D#5:1 E5:3 -:1 '
+           'A4:.5 -:.5 A4:.5 G#4:.5 A4:2 F4:.5 -:.5 F4:.5 E4:.5 F4:2 G4:1 A#4:1 D5:2 C#5:4 '
+           'D5:3 -:1 -:4 C#5:1 A4:1 G4:1 E4:1 A4:3 -:1')
+    t.line(reed, air, 0.1, 0, 0.15)
+    t.line(bell, air, 0.03, 0, -0.3, 12)
+    t.beat_(block, 'xo'.replace('o', '-'), .5, 0.06, 0.35)
+    t.beat_(brush, '-x', 1, 0.13, -0.2)
+    t.beat_(kick, 'x-x-', 1, 0.3)
+    t.save('decaf', 0.35)
+
+
 def airport():
     # what they play while you wait, and you're always going to wait
     t = Tune(104, 112)
@@ -866,6 +890,10 @@ def sounds():
     s['beep'] = np.sin(2 * np.pi * 1000 * t) * np.minimum(1, t * 200) * np.minimum(1, (.32 - t) * 200) * .8
     t = tt(0.55)
     s['ring'] = (np.sin(2 * np.pi * 850 * t) + np.sin(2 * np.pi * 1130 * t)) * (np.sin(2 * np.pi * 22 * t) > -.2) * np.minimum(1, (.55 - t) * 8) * .5
+    t = tt(1.5)
+    f = 105 - 28 * t + 7 * np.sin(2 * np.pi * 4.5 * t)
+    x = np.tanh(3 * np.sin(2 * np.pi * np.cumsum(f) / R)) + .3 * noise(len(t)) * (t < .12)
+    s['groan'] = (low(x, 520) + .45 * low(high(x, 700), 1300) * np.sin(np.pi * t / 1.5)) * np.minimum(1, t * 12) * np.minimum(1, (1.5 - t) * 2.2) * .7
     t = tt(.2)
     s['snip'] = seq((high(noise(len(t)), 3500) * np.exp(-t * 60) * .8 + np.sin(2 * np.pi * 3100 * t) * np.exp(-t * 45) * .4, 0), (high(noise(len(t)), 2500) * np.exp(-t * 80) * .9, .11))
     t = tt(2.6)
@@ -926,7 +954,7 @@ def sounds():
         put('sounds', k, x)
 
 
-ALL = [title, town, night, basement, farm, ship, homeworld, tense, audit, moon, mall, hill, lake, under, dream, school, plant, lint, noir, sim, airport, carol, silent, sounds]
+ALL = [title, town, night, basement, farm, ship, homeworld, tense, audit, moon, mall, hill, lake, under, dream, school, plant, lint, noir, sim, airport, decaf, carol, silent, sounds]
 if __name__ == '__main__':
     want = sys.argv[1:]
     for f in ALL:

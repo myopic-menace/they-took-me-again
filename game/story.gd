@@ -33,7 +33,7 @@ func _init() -> void:
 
 func _all() -> void:
 	wed = Wednesday.new(self)
-	var parts := [[1, _one()], [2, _two()], [3, _three() + wed.steps()], [4, _four()], [5, _five()], [6, _six()], [7, Zibs.new(self).steps()], [7, Mayor.new(self).steps()], [7, Moms.new(self).steps()], [7, School.new(self).steps()], [7, Flock.new(self).steps()], [7, Plant.new(self).steps()], [7, Lint.new(self).steps()], [7, Noir.new(self).steps()], [7, Sim.new(self).steps()], [7, Hair.new(self).steps()]]
+	var parts := [[1, _one()], [2, _two()], [3, _three() + wed.steps()], [4, _four()], [5, _five()], [6, _six()], [7, Zibs.new(self).steps()], [7, Mayor.new(self).steps()], [7, Moms.new(self).steps()], [7, School.new(self).steps()], [7, Flock.new(self).steps()], [7, Plant.new(self).steps()], [7, Lint.new(self).steps()], [7, Noir.new(self).steps()], [7, Sim.new(self).steps()], [7, Hair.new(self).steps()], [7, Decaf.new(self).steps()]]
 	for l: Array in parts:
 		for q: Dictionary in l[1]:
 			q["ch"] = 7 if q.id == "after" else l[0]
@@ -45,11 +45,12 @@ func _all() -> void:
 ## The main story, or the Christmas one.
 func tell(which: String) -> void:
 	G.special = which
-	G.path = Noel.PATH if which == "claus" else G.PATH
+	G.path = Noel.PATH if which == "claus" else Decaf.PATH if which == "decaf" else G.PATH
 	steps = []
 	if which == "claus":
 		steps = Noel.new(self).steps()
 		for q: Dictionary in steps: q["ch"] = 1
+	elif which == "decaf": steps = Decaf.new(self).long_steps()
 	else: _all()
 
 
@@ -224,6 +225,9 @@ func use(id: String) -> void:
 		await Dreams.use(self, id)
 		return
 	var on: Dictionary = now.get("on", {})
+	if now.has("horde") and id.begins_with("@") and not on.has(id):
+		now.horde.call(id)
+		return
 	if G.special != "" and not on.has(id) and id in Noel.SHUT:
 		g.bark(Noel.SHUT[id])
 		return
@@ -745,6 +749,8 @@ func verb(id: String) -> String:
 	var v: Dictionary = now.get("verbs", {})
 	if v.has(id):
 		return v[id]
+	if now.has("horde") and id.begins_with("@") and not now.on.has(id): return "Shove"
+	if id.begins_with("dc_pot"): return "Fill up"
 	if case_at(id) != "" and not id.begins_with("@"):
 		return "Investigate: " + g.place.things[id].name
 	if id.begins_with("@"):
