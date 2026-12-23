@@ -12,7 +12,7 @@ const TEXT := Color("e4e0d2")
 const DIM := Color("9a978c")
 const GREEN := Color("8affc8")
 const AMBER := Color("ffc864")
-const NAMES := {"Mom": "ff9ab8", "Mom, bowling": "ff9ab8", "Norb": "8affc8", "Sheriff Buckley": "e8c878", "Zib": "8ad8e8", "Blad": "ffb060", "Professor Gloob": "c8d0ff", "A human": "8affc8", "Glorna": "ffb0d0", "Plorb": "c8a8ff", "The Auditor": "ff8a7a", "Regular Steve": "d8c08a", "Cow 47": "e8e4d8", "Guard": "a0e0a8"}
+const NAMES := {"Mom": "ff9ab8", "Mom, bowling": "ff9ab8", "Barb": "ff9ab8", "Little Norb": "8affc8", "Little Zib": "8ad8e8", "Dale, 1989": "e8c878", "Norb": "8affc8", "Sheriff Buckley": "e8c878", "Zib": "8ad8e8", "Blad": "ffb060", "Professor Gloob": "c8d0ff", "A human": "8affc8", "Glorna": "ffb0d0", "Plorb": "c8a8ff", "The Auditor": "ff8a7a", "Regular Steve": "d8c08a", "Cow 47": "e8e4d8", "Guard": "a0e0a8"}
 
 var talk: PanelContainer
 var talk_name: Label

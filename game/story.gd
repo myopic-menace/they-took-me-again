@@ -29,7 +29,7 @@ func let_go() -> void:
 
 func _init() -> void:
 	wed = Wednesday.new(self)
-	var parts := [[1, _one()], [2, _two()], [3, _three() + wed.steps()], [4, _four()], [5, _five()], [6, _six()], [7, Zibs.new(self).steps()], [7, Mayor.new(self).steps()]]
+	var parts := [[1, _one()], [2, _two()], [3, _three() + wed.steps()], [4, _four()], [5, _five()], [6, _six()], [7, Zibs.new(self).steps()], [7, Mayor.new(self).steps()], [7, Moms.new(self).steps()]]
 	for l: Array in parts:
 		for q: Dictionary in l[1]:
 			q["ch"] = 7 if q.id == "after" else l[0]
@@ -91,7 +91,7 @@ func _enter(fresh := false) -> void:
 			now.erase(k)
 		now.place = G.place if fresh and G.place != "" else "basement"
 		if G.hero != "Norb": # back from being somebody else
-			now.spot = "room"
+			now.spot = "room" if now.place == "basement" else "kitchen"
 		elif not fresh and g.place and g.place.key != now.place: # back from the mayor's office
 			now.place = "pudding"
 			now.spot = "square"
@@ -138,7 +138,7 @@ func _enter(fresh := false) -> void:
 
 
 func _door_of(p: String) -> String:
-	return {"basement": "room", "pudding": "hall", "farm": "arrive", "ship": "corridor", "home": "arrive", "zib": "stairs", "audit": "door", "moon": "parking", "mall": "bus", "hill": "bus", "east": "bus", "bunker": "landing", "con": "door", "lake": "bus", "under": "ladder", "fair": "bus", "office": "door"}[p]
+	return {"basement": "room", "pudding": "hall", "farm": "arrive", "ship": "corridor", "home": "arrive", "zib": "stairs", "audit": "door", "moon": "parking", "mall": "bus", "hill": "bus", "east": "bus", "lanes89": "door", "bunker": "landing", "con": "door", "lake": "bus", "under": "ladder", "fair": "bus", "office": "door"}[p]
 
 
 func done(flag: String) -> void:
@@ -185,7 +185,7 @@ func use(id: String) -> void:
 	if id.begins_with("@"):
 		await _chat(id.substr(1))
 		return
-	if G.hero != "Norb" and id not in ["zup", "zibdown", "contube", "conexit"]:
+	if G.hero == "Barb" or G.hero != "Norb" and id not in ["zup", "zibdown", "contube", "conexit"]:
 		look(id)
 		return
 	match id:
@@ -295,6 +295,7 @@ func use(id: String) -> void:
 				g.bark("The game's rigged. I'd like to go again.")
 		"minifridge", "fizz":
 			G.fizz = 1.0
+			Traits.learn("snack", 1.0)
 			Sound.play("fizz")
 			g.bark("Mountain Fizz. I can hear colors again." if id == "minifridge" else "It took my dollar and gave me two. Suspicious. Delicious.")
 		"cat", "zcat":
@@ -455,6 +456,7 @@ func _case(k: String) -> void:
 	g.ui.toast("CASE CLOSED: " + c.title, c.truth, UI.AMBER)
 	g.ui.toast("Loose end", c.end, Color("ff8a7a"))
 	G.flags["case_" + k] = true
+	Traits.learn("detect", 10.0)
 	if Cases.closed() == Cases.LIST.size() and not G.cases.has("last"):
 		G.cases["last"] = 0
 		G.follow = "last"
@@ -597,6 +599,11 @@ func _decorate() -> void:
 	p.put("bulb", 110.5, 56.0, 0, {"lc": "ffb0e0", "e": 1.6, "r": 8.0}, {"free": true})
 
 
+## Whoever he is when he isn't Norb: what they say about things.
+static func other() -> GDScript:
+	return Moms if G.hero == "Barb" else Zibs
+
+
 func look(id: String) -> void:
 	var q: Dictionary = g.place.things[id]
 	if q.has("door") and q.door.lock != "":
@@ -604,7 +611,8 @@ func look(id: String) -> void:
 		g.bark(q.door.lock)
 		return
 	if G.hero != "Norb":
-		g.bark(Zibs.LOOKS.get(id, Zibs.SHRUGS[absi(id.hash()) % Zibs.SHRUGS.size()]))
+		var shrugs: Array = other().SHRUGS
+		g.bark(other().LOOKS.get(id, shrugs[absi(id.hash()) % shrugs.size()]))
 		return
 	if q.look != "":
 		g.bark(q.look)
@@ -624,6 +632,7 @@ func _rummage(id: String) -> void:
 		look(id)
 	var list := Loot.inside(g.place, id)
 	G.looked["got_%s_%s" % [g.place.key, id]] = 1
+	Traits.learn("rummage", 2.0)
 	await g.play(Loot.Rummage.new({"name": g.place.things[id].name, "list": list}))
 	for k: String in list:
 		if Loot.words(k).is_empty():
@@ -786,7 +795,7 @@ func say(who: String, words: String) -> void:
 
 func muse() -> String:
 	if G.hero != "Norb":
-		return Zibs.SHRUGS.pick_random()
+		return other().SHRUGS.pick_random()
 	if G.place == "east":
 		return ["Nine miles from my chair. I can feel it from here.", "The fork's watching me.", "This is the furthest I've ever been from a couch."].pick_random()
 	if G.place == "bunker":
@@ -1006,7 +1015,8 @@ func _chat(who: String) -> void:
 	var k := "chat_%s_%d" % [who, ch]
 	var n := int(G.looked.get(k, 0))
 	G.looked[k] = n + 1
-	G.nerve = maxf(0.0, G.nerve - 0.03)
+	G.nerve = maxf(0.0, G.nerve - 0.03 * Traits.people())
+	Traits.learn("talk", 1.5)
 	await g.talk([[who, l[n % l.size()]]])
 
 

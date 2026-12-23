@@ -30,8 +30,8 @@ func _ready() -> void:
 	var ui := Control.new()
 	top.add_child(ui)
 	ui.size = Vector2(1280, 800)
-	for w: String in only if not only.is_empty() else ["hands", "toss", "eat", "race", "dip", "line", "map0", "map1", "rummage", "pockets0", "pockets1", "pockets2", "tiptoe", "train", "row", "tip", "cups", "marsh", "footage", "dial", "bleep", "hunt", "climb", "invaders", "claw", "mow", "pairs", "catch", "stack", "cables", "chart", "shop", "files"]:
-		var m: Mini = Atlas.new() if w.begins_with("map") else Loot.Rummage.new({"name": "Mom's dresser", "list": ["dayfedora", "sock", "nickel"]}) if w == "rummage" else Loot.Pockets.new() if w.begins_with("pockets") else Zibs.Footage.new() if w == "footage" else OnAir.Dial.new() if w == "dial" else Cases.Files.new() if w == "files" else Chores.Page.new() if w in ["chart", "shop"] else Chores.play(w)
+	for w: String in only if not only.is_empty() else ["hands", "toss", "eat", "race", "dip", "line", "map0", "map1", "rummage", "pockets0", "pockets1", "pockets2", "pockets3", "form", "tiptoe", "train", "row", "tip", "cups", "marsh", "footage", "dial", "bleep", "hunt", "climb", "invaders", "claw", "mow", "pairs", "catch", "stack", "cables", "chart", "shop", "files"]:
+		var m: Mini = Traits.Form.new() if w == "form" else Atlas.new() if w.begins_with("map") else Loot.Rummage.new({"name": "Mom's dresser", "list": ["dayfedora", "sock", "nickel"]}) if w == "rummage" else Loot.Pockets.new() if w.begins_with("pockets") else Zibs.Footage.new() if w == "footage" else OnAir.Dial.new() if w == "dial" else Cases.Files.new() if w == "files" else Chores.Page.new() if w in ["chart", "shop"] else Chores.play(w)
 		ui.add_child(m)
 		m.size = Vector2(1280, 800)
 		await get_tree().process_frame

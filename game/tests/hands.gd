@@ -81,8 +81,32 @@ func _ready() -> void:
 	get_tree().quit(bad)
 
 
+## The form at the start: he can't leave owing points.
+func _form() -> void:
+	var f: Traits.Form = page()
+	await press(JOY_BUTTON_A)
+	check(f.got == ["soft"], "A ticks a good point")
+	for i in 8:
+		await press(JOY_BUTTON_DPAD_DOWN)
+	await press(JOY_BUTTON_DPAD_RIGHT)
+	await press(JOY_BUTTON_DPAD_RIGHT)
+	await press(JOY_BUTTON_A)
+	check(not f.ended and G.traits.is_empty(), "the form can't be signed with points owing")
+	await press(JOY_BUTTON_DPAD_UP)
+	for i in 7:
+		await press(JOY_BUTTON_DPAD_UP)
+	await press(JOY_BUTTON_A)
+	check(f.got == ["soft", "breather"] and Traits.spare(f.got) == 0, "an issue pays for it")
+	for i in 8:
+		await press(JOY_BUTTON_DPAD_DOWN)
+	await press(JOY_BUTTON_A)
+	await frames(30)
+	check(G.traits == ["soft", "breather"], "and then he signs")
+
+
 func menus() -> void:
 	await press(JOY_BUTTON_A)
+	await _form()
 	await frames(80)
 	check(g.playing and g.story.now.id == "wake", "new game starts")
 	await read_on()

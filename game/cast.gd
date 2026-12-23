@@ -96,6 +96,15 @@ const LOOKS := {
 	"Tour Guide": {"alien": true, "skin": "d89a6a", "sash": "4a8ad8", "lanyard": "e8c84a", "eyes": 2, "tall": 1.05},
 	"Late Vleem": {"alien": true, "skin": "9ab87a", "tie": "d84a4a", "eyes": 3, "tall": 0.98, "wide": 0.9},
 	"Definitely A Human": {"alien": true, "skin": "e0b8a0", "hat": "bowler", "coat": "4a4a5a", "tie": "d84a4a", "tache": true, "eyes": 2, "tall": 1.0},
+	"Barb": {"skin": "ecbca0", "hair": "7a4a2a", "hair_style": "curlers", "top": "d86ab0", "print": "ffe8a0", "pat": 15, "legs": "3a4a7a", "shoes": "f0ece0", "glasses": "3a6ab0", "belly": 0.35, "tall": 0.93},
+	"Little Norb": {"skin": "f0ccb4", "hair": "8a5c34", "hair_style": "short", "top": "e8a83a", "print": "3a6ab0", "belly": 0.7, "legs": "3a4a7a", "shorts": true, "socks": "e8e4d8", "hat": "colander", "tall": 0.56},
+	"Little Zib": {"alien": true, "skin": "8ab0a0", "coat": "5a7ad0", "eyes": 2, "tall": 0.58, "wide": 1.1},
+	"Little Brad": {"skin": "f0c8a8", "hair": "e8c860", "hair_style": "spike", "top": "e84a4a", "legs": "2a4a8a", "shorts": true, "hat": "", "tall": 0.6},
+	"Dale, 1989": {"skin": "d8a07c", "hair": "5a3a22", "hair_style": "long", "beard": "tache", "top": "3a5a7a", "pat": 16, "legs": "4a4a55", "tall": 1.05},
+	"Wanda, 1989": {"skin": "a87250", "hair": "2a1e1a", "hair_style": "long", "top": "d86ab0", "print": "ffe8a0", "legs": "2a2a34", "tall": 0.96},
+	"Ida, 1989": {"skin": "e8c0aa", "hair": "a88a5a", "hair_style": "bun", "top": "d86ab0", "print": "ffe8a0", "dress": "8a8a9a", "glasses": "c8a040", "belly": 0.2, "tall": 0.9},
+	"Walt, 1989": {"skin": "ecc4aa", "hair": "6a4a2c", "hair_style": "pony", "beard": "neck", "jowl": 0.7, "belly": 0.6, "top": "d86ab0", "print": "ffe8a0", "legs": "7a6a50", "hat": "fedora", "glasses": "3a3a44", "tall": 1.0},
+	"The Mattress Prince": {"skin": "d8b494", "hair": "3a2a1a", "hair_style": "long", "top": "e8e0f4", "legs": "e8e0f4", "tie": "c8a040", "hat": "crown", "tall": 1.0},
 	"Cow 47": {"cow": true},
 }
 

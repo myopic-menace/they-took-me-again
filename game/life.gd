@@ -299,7 +299,8 @@ func chat(who: String) -> void:
 	G.looked["w_" + who] = n + 1
 	p.speed = 0.0
 	p.face_to(g.norb.position)
-	G.nerve = maxf(0.0, G.nerve - 0.02)
+	G.nerve = maxf(0.0, G.nerve - 0.02 * Traits.people())
+	Traits.learn("talk", 1.5)
 	await g.talk(l[mini(n, l.size() - 1)])
 	if n == l.size() - 1 and is_instance_valid(p):
 		g.ui.toast("Regular: %s" % who, "That's everything they've got to say. For now.", UI.AMBER)

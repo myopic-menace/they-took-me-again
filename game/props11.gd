@@ -311,8 +311,7 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 			m.size = v(1.6, 1.1, 0.9)
 			m.box(v(0, 0.55, 0), v(1.6, 0.9, 0.9), Color("c8982a")).cyl(v(0.5, 1.0, 0), 0.07, 0.07, 0.5, BLACK).box(v(-0.3, 0.6, 0.46), v(0.7, 0.5, 0.02), BLACK, 9)
 		_:
-			push_error("no such prop: " + kind)
-			m.box(v(0, 0.5, 0), v(1, 1, 1), Color.MAGENTA)
+			Props12.build(kind, m, o)
 
 
 static func _pumpkin(m: Kit.Mesher, at: Vector3, r: float) -> void:

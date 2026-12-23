@@ -119,6 +119,7 @@ const HATS := [
 	["lampshade", "Lampshade", "I'm the life of the party. There's no party. I'm just the LIFE.", "zib:"],
 	["flossfedora", "The Candy Floss Fedora", "It's pink. It's sticky. I've got a wasp, and I've got STYLE.", "fair:"],
 	["operator", "The Operator", "It's got a headset. For taking calls. And for looking like I've got SOMEBODY to call.", "won"],
+	["partyfedora", "The Fifth Birthday Fedora", "It's pointy. It's got a pompom. I'm thirty four, and I've EARNED this.", "won"],
 	["boater", "The Campaign Boater", "Two hundred and six people voted for what's under this.", "won"],
 	["raccoonhat", "The Don's Spare", "It's tiny. It's on an elastic. It's the greatest honor of my life.", "trade"],
 ]
@@ -160,7 +161,7 @@ static func inside(p: Place, id: String) -> Array:
 	for h: Array in HATS:
 		if where(p, h) == id:
 			out.append(h[0])
-	for i in [1, 1, 2, 2, 3][rng.randi() % 5]:
+	for i in int([1, 1, 2, 2, 3][rng.randi() % 5]) + (1 if Traits.has("magpie") else 0) + (1 if absi(rng.seed) % 12 < Traits.level("rummage") else 0):
 		var k: String = pool[rng.randi() % pool.size()]
 		if k not in out:
 			out.append(k)
@@ -268,12 +269,13 @@ static func icon(m: Mini, at: Vector2, id: String) -> void:
 
 # ================================================================ his pockets
 class Pockets extends Mini:
-	## Three pages: what the story gave him, what he's found, and every hat.
-	const PAGES := ["COAT POCKETS", "FOUND THINGS", "HATS"]
+	## Four pages: what the story gave him, what he's found, every hat, and himself.
+	const PAGES := ["POCKETS", "FOUND THINGS", "HATS", "HIMSELF"]
 	var page := 0
 	var at_ := 0
 	var top := 0
 	var said := ""
+	var filling := false # in the form about himself
 
 	func auto() -> void:
 		end()
@@ -281,22 +283,24 @@ class Pockets extends Mini:
 	func list() -> Array:
 		if page == 0:
 			return G.items
+		if page == 3:
+			return Traits.SKILLS.map(func(q: Array) -> String: return q[0]) + G.traits
 		if page == 1:
 			return Loot.FINDS.keys().filter(func(k: String) -> bool: return int(G.finds.get(k, 0)) > 0)
 		return Chores.REWARDS.filter(func(r: Array) -> bool: return r[4] == "hat" and r[0] in G.owned).map(func(r: Array) -> String: return r[0]) + Loot.HATS.map(func(h: Array) -> String: return h[0])
 
 	func _input(e: InputEvent) -> void:
-		if ended:
+		if ended or filling:
 			return
 		var n := maxi(1, list().size())
 		if e.is_action_pressed("g_next") or e.is_action_pressed("g_prev"):
-			turn(posmod(page + (1 if e.is_action_pressed("g_next") else -1), 3))
+			turn(posmod(page + (1 if e.is_action_pressed("g_next") else -1), 4))
 		elif e.is_action_pressed("g_right"): at_ = (at_ + 1) % n
 		elif e.is_action_pressed("g_left"): at_ = (at_ + n - 1) % n
 		elif e.is_action_pressed("g_down"): at_ = mini(at_ + 4, n - 1)
 		elif e.is_action_pressed("g_up"): at_ = maxi(at_ - 4, 0)
 		elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
-			for k in 3:
+			for k in 4:
 				if tab(k).has_point(e.position): turn(k)
 			for i in 16:
 				if spot(i).has_point(e.position) and i + top * 4 < list().size():
@@ -324,13 +328,20 @@ class Pockets extends Mini:
 			if page == 0: end()
 			return
 		var id: String = l[at_]
+		if page == 3:
+			if G.traits.is_empty():
+				filling = true
+				await Game.me._form()
+				filling = false
+			return
 		if page == 1:
 			if Loot.FINDS[id][2] != "food":
 				said = "I'm not eating that. AGAIN."
 				return
 			G.finds[id] = int(G.finds[id]) - 1
-			G.fizz = minf(1.0, G.fizz + 0.35)
-			G.nerve = minf(1.0, G.nerve + 0.35)
+			G.fizz = minf(1.0, G.fizz + 0.35 * Traits.food())
+			G.nerve = minf(1.0, G.nerve + 0.35 * Traits.food())
+			Traits.learn("snack", 3.0)
 			Sound.play("fizz")
 			said = ["Crunch.", "I regret nothing.", "It's got a second flavor. Under the first one.", "That's going to be in my beard for a WEEK."].pick_random()
 			at_ = clampi(at_, 0, maxi(0, list().size() - 1))
@@ -344,7 +355,7 @@ class Pockets extends Mini:
 			Sound.play("bonk", -10.0)
 
 	func tab(k: int) -> Rect2:
-		return Rect2(area.position + Vector2(20 + k * 186, 56), Vector2(180, 32))
+		return Rect2(area.position + Vector2(20 + k * 137, 56), Vector2(132, 32))
 
 	func spot(i: int) -> Rect2:
 		return Rect2(area.position + Vector2(28 + (i % 4) * 128, 98 + (i / 4) * 98), Vector2(120, 92))
@@ -364,8 +375,8 @@ class Pockets extends Mini:
 
 	func _draw() -> void:
 		var l := list()
-		frame("HIS COAT", {0: "[%s] and [%s]: turn the page. %s: close", 1: "[%s] and [%s]: turn the page. %s: close. %s: eat it", 2: "[%s] and [%s]: turn the page. %s: close. %s: put it on"}[page] % ([Controls.key("prev"), Controls.key("next"), Controls.key("back")] + ([Controls.key("use")] if page > 0 else [])))
-		for k in 3:
+		frame("HIS COAT", {0: "[%s] and [%s]: turn the page. %s: close", 1: "[%s] and [%s]: turn the page. %s: close. %s: eat it", 2: "[%s] and [%s]: turn the page. %s: close. %s: put it on", 3: "[%s] and [%s]: turn the page. %s: close. %s: fill in the form" if G.traits.is_empty() else "[%s] and [%s]: turn the page. %s: close"}[page] % ([Controls.key("prev"), Controls.key("next"), Controls.key("back")] + ([Controls.key("use")] if page > 0 and (page < 3 or G.traits.is_empty()) else [])))
+		for k in 4:
 			draw_rect(tab(k), Color("24352d") if k == page else Color("1b1e20"))
 			middle(tab(k).get_center() + Vector2(0, 7), PAGES[k], 19, UI.GREEN if k == page else UI.DIM, Kit.bold)
 		if l.is_empty():
@@ -378,7 +389,12 @@ class Pockets extends Mini:
 			if j >= l.size():
 				continue
 			var id: String = l[j]
-			if page == 0:
+			if page == 3:
+				var sk := j < Traits.SKILLS.size()
+				label(r, Traits.SKILLS[j][1] if sk else Traits.find(id)[1], UI.TEXT if sk else (UI.GREEN if int(Traits.find(id)[2]) > 0 else UI.AMBER), 46.0 if sk else 60.0)
+				for p in Traits.TOP if sk else 0:
+					draw_rect(Rect2(r.position + Vector2(11 + p * 10, 64), Vector2(8, 12)), Color("9ad0ff") if p < Traits.level(id) else Color("33383c"))
+			elif page == 0:
 				label(r, G.ITEMS.get(id, ["?", ""])[0], UI.TEXT, 60.0)
 			elif page == 1:
 				draw_set_transform(r.position + Vector2(60, 30), 0.0, Vector2(0.8, 0.8))
@@ -393,7 +409,9 @@ class Pockets extends Mini:
 		if at_ < l.size():
 			var it: Array
 			var id: String = l[at_]
-			if page == 0: it = G.ITEMS.get(id, ["?", ""])
+			if page == 3 and at_ < Traits.SKILLS.size(): it = ["%s: %d" % [Traits.SKILLS[at_][1], Traits.level(id)], Traits.SKILLS[at_][2]]
+			elif page == 3: it = [Traits.find(id)[1], Traits.find(id)[3] + "\n\n" + Traits.find(id)[4]]
+			elif page == 0: it = G.ITEMS.get(id, ["?", ""])
 			elif page == 1: it = Loot.FINDS[id]
 			elif id in G.owned: it = [name_of(id), words_of(id)]
 			else: it = ["A hat I haven't got", "It's out there. " + hint(id)]

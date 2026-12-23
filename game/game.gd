@@ -2,8 +2,8 @@ class_name Game
 extends Control
 ## Runs the game: moves Norb, finds what he can use, keeps the guards honest, and gives the story its verbs.
 
-const VERSION := "0.12.0"
-const ZOOM := {"pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "fair": 14.0, "under": 12.0, "ship": 12.0, "audit": 14.0}
+const VERSION := "0.13.0"
+const ZOOM := {"pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "fair": 14.0, "lanes89": 13.0, "under": 12.0, "ship": 12.0, "audit": 14.0}
 static var me: Game
 
 var stage: Stage
@@ -35,14 +35,15 @@ var _bounce := 0.0
 var _peek := 0.0
 var _title: Mini
 var _beam: MeshInstance3D
+var _past := false
 var _saucer: Node3D
 var _still_t := 0.0
 var _glow_on: Node3D
 
 
 static func norb_look() -> Dictionary:
-	if G.hero == "Zib":
-		return Zibs.hero_look()
+	if G.hero != "Norb":
+		return Zibs.hero_look() if G.hero == "Zib" else Cast.look(G.hero)
 	var l := Cast.NORB.duplicate()
 	l.hat = G.looks.get("hat", "fedora")
 	if l.hat == "fedora" and G.looks.get("pick", "") != "":
@@ -176,7 +177,17 @@ func _new() -> void:
 
 func _begin_new() -> void:
 	G.wipe()
+	await _form()
 	_from_title()
+
+
+## Who is he, anyway?
+func _form() -> void:
+	var m := Traits.Form.new()
+	m.robot = robot
+	ui.over.add_child(m)
+	await m.over
+	m.queue_free()
 
 
 func _continue() -> void:
@@ -258,6 +269,12 @@ func go(which: String, spot: Variant, turn := 45.0, quick := false) -> void:
 		await ui.fade(1.0, 0.35 if not robot else 0.01)
 	ui.quiet()
 	_leave()
+	if _past != (G.hero == "Barb"): # these look different in 1989
+		_past = not _past
+		for k: String in ["home", "ship"]:
+			if places.has(k):
+				places[k].queue_free()
+				places.erase(k)
 	place = get_place(which)
 	stage.show_place(place)
 	var at: Vector3 = place.spots[spot] if spot is String else spot
@@ -650,7 +667,7 @@ func _guards(dt: float) -> void:
 				p.position += d.limit_length(minf(d.length(), q.speed * dt))
 				p.speed = q.speed
 				p.turn(atan2(d.x, d.z))
-		var reach: float = q.reach * (0.8 if Settings.easy else 1.0) * (0.72 if norb.sneaking else 1.0)
+		var reach: float = q.reach * (0.8 if Settings.easy else 1.0) * (0.72 if norb.sneaking else 1.0) * Traits.noticed()
 		var sees := false
 		var to_me := norb.position - p.position
 		if locker == "" and busy == 0 and q.bored <= 0.0 and to_me.length() < reach:
@@ -738,11 +755,12 @@ func _lecture(dt: float) -> void:
 	norb.speed = 0.0
 	norb.talking = 0.2
 	if speaking == 0.0:
-		var said: Array = ACTUALLYS if G.hero == "Norb" else Zibs.ACTUALLYS
+		var said: Array = ACTUALLYS if G.hero == "Norb" else Story.other().ACTUALLYS
 		bark(said[randi() % said.size()])
 		if best == null:
 			G.flags["alone"] = true
-	speaking += dt
+	speaking += dt * Traits.bores()
+	Traits.learn("explain", dt * 0.4)
 	if best:
 		norb.face_to(best.position)
 		for q in guards:
@@ -836,7 +854,7 @@ func _move(dt: float) -> void:
 	if norb.pose == "lecture":
 		return
 	var run := Input.is_action_pressed("g_run") and not norb.sneaking
-	var pace := 1.35 if norb.sneaking else (4.5 if run and G.fizz > 0.05 else 2.55)
+	var pace := Traits.pace(run and G.fizz > 0.05, norb.sneaking)
 	if robot:
 		pace = 7.0
 	var step := Vector3.ZERO
@@ -871,11 +889,14 @@ func _move(dt: float) -> void:
 			norb.pose = "stand"
 		_idle = 0.0
 		if run and norb.speed > 3.0:
-			G.fizz = maxf(0.0, G.fizz - dt * 0.012)
+			G.fizz = maxf(0.0, G.fizz - dt * 0.012 * Traits.thirst() * (1.0 - Traits.level("cardio") * 0.05))
+			Traits.learn("cardio", dt * 0.25)
+		if norb.sneaking and norb.speed > 0.5:
+			Traits.learn("sneak", dt * 0.4)
 	else:
 		norb.speed = 0.0
 		_idle += dt
-		if _idle > 26.0 and not robot:
+		if _idle > (13.0 if Traits.has("mutter") else 26.0) and not robot:
 			_idle = 0.0
 			bark(story.muse())
 
@@ -952,10 +973,12 @@ func use(id: String) -> void:
 
 func _moods(dt: float) -> void:
 	_mood_t -= dt
-	G.fizz = maxf(0.0, G.fizz - dt / 1500.0)
+	if norb.pose in ["sit", "type"]:
+		Traits.learn("sit", dt * 0.4)
+	G.fizz = maxf(0.0, G.fizz - dt / 1500.0 * Traits.thirst())
 	var out := place.sky and place.key == "pudding" and place.inside < 0 and hour > 8 and hour < 18.5
-	G.sun = clampf(G.sun + (dt / 150.0 if out else -dt / 60.0), 0.0, 1.0)
-	G.nerve = clampf(G.nerve + (dt / 200.0 if place.key in ["basement", "zib"] else -dt / 2600.0), 0.0, 1.0)
+	G.sun = clampf(G.sun + (dt / (75.0 if Traits.has("pale") else 150.0) if out else -dt / 60.0), 0.0, 1.0)
+	G.nerve = clampf(G.nerve + (dt / 200.0 if place.key in ["basement", "zib"] else -dt / 2600.0 * Traits.people()), 0.0, 1.0)
 	if _mood_t > 0.0:
 		return
 	_mood_t = 0.5
@@ -1000,7 +1023,7 @@ func _unhandled_input(e: InputEvent) -> void:
 	elif e.is_action_pressed("g_pause"):
 		pause()
 	elif G.hero != "Norb" and (e.is_action_pressed("g_board") or e.is_action_pressed("g_photo") or e.is_action_pressed("g_bag") or e.is_action_pressed("g_map")):
-		bark(Zibs.FILES)
+		bark(Story.other().FILES)
 	elif e.is_action_pressed("g_map") and place.key in Atlas.NOTES:
 		play(Atlas.new())
 	elif e.is_action_pressed("g_bag"):

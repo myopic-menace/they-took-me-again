@@ -134,6 +134,16 @@ CAST.update({
     'Old timer': ({'am_santa': 0.5, 'am_onyx': 0.5}, 0.86, PHONE),
     'Bored teenager': ({'af_sky': 0.7, 'af_nicole': 0.3}, 0.96, PHONE),
     'Night driver': ({'am_eric': 0.6, 'am_fenrir': 0.4}, 0.9, PHONE)})
+CAST.update({
+    'Barb': (CAST['Mom'][0], 1.08, up(1.03)),
+    'Little Norb': ({'af_sky': 0.5, 'am_puck': 0.5}, 0.98, up(1.42) + ',' + NOSE),
+    'Little Zib': ({'af_sky': 0.5, 'am_echo': 0.5}, 0.98, up(1.5) + ',' + GOO),
+    'Little Brad': ({'am_puck': 0.5, 'af_jessica': 0.5}, 1.12, up(1.36)),
+    'Dale, 1989': (CAST['Sheriff Buckley'][0], 1.06, up(1.12)),
+    'Wanda, 1989': (CAST['Wanda'][0], 1.06, up(1.04)),
+    'Ida, 1989': (CAST['Mrs. Hendershot'][0], 1.02, up(1.01)),
+    'Walt, 1989': (CAST['Dad'][0], 1.0, up(1.02) + ',' + NOSE),
+    'The Mattress Prince': ({'am_liam': 0.6, 'am_fenrir': 0.4}, 1.0, up(1.04))})
 CAST['A human'] = CAST['Norb'][:2] + (CAST['Norb'][2] + ',' + SET,)
 CAST['Everybody'] = ({'af_bella': 0.4, 'am_michael': 0.3, 'bf_emma': 0.3}, 1.05, 'chorus=0.6:0.8:45|60|75:0.8|0.7|0.6:0.4|0.5|0.3:2|2.6|3.1,' + HALL)
 CAST['Mom, bowling'] = CAST['Mom']
@@ -207,21 +217,25 @@ def lines():
     for k in ('HELLOS', 'DONE'):
         for s in re.findall(STR, re.search('const ' + k + r' := \[(.*)\]', tips).group(1)):
             add('Norb', s)
+    traits = read('traits.gd')
+    for row in traits[traits.index('const SKILLS'):traits.index('const TOP')].split('\n'):
+        for l in re.findall(STR, row)[3:]:
+            add('Norb', l)
     zib = read('zibs.gd')
-    zib = zib[:zib.index('class Footage')]
-    for row in zib[:zib.index('const FILES')].split('\n'):
-        for l in re.findall(r'(?:": |\[|, )' + STR + r'(?=[,\]])', row):
-            add('Zib', l)
-    add('Zib', re.search(r'const FILES := ' + STR, zib).group(1))
-    for row in zib[zib.index('func steps'):].split('\n'):
-        m = re.search(r'\bsay\(' + STR + r', (.*)', row)
-        if m:
-            for l in re.findall(STR, m.group(2)):
-                add(m.group(1), l)
-        for who, l in re.findall(r'\[' + STR + ', ' + STR + r'\]', row):
-            add(who, l)
-        for l in re.findall(r'\bbark\(' + STR, row):
-            add('Zib', l)
+    for hero, zib in (('Zib', zib[:zib.index('class Footage')]), ('Barb', read('mom.gd').split('class Eleven')[0])):
+        for row in zib[:zib.index('const FILES')].split('\n'):
+            for l in re.findall(r'(?:": |\[|, )' + STR + r'(?=[,\]])', row):
+                add(hero, l)
+        add(hero, re.search(r'const FILES := ' + STR, zib).group(1))
+        for row in zib[zib.index('func steps'):].split('\n'):
+            m = re.search(r'\bsay\(' + STR + r', (.*)', row)
+            if m:
+                for l in re.findall(STR, m.group(2)):
+                    add(m.group(1), l)
+            for who, l in re.findall(r'\[' + STR + ', ' + STR + r'\]', row):
+                add(who, l)
+            for l in re.findall(r'\bbark\(' + STR, row):
+                add(hero, l)
     block = story[story.index('const CLAIMS'):story.index('func _debate')]
     for row in block.split('\n'):
         row = row.strip()
