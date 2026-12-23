@@ -86,6 +86,7 @@ static func left() -> int:
 
 static func play(which: String) -> Mini:
 	match which:
+		"snipe": return Net.play("snipe")
 		"mow": return Mini2.Mow.new()
 		"pairs": return Mini2.Pairs.new()
 		"catch": return Mini2.Catch.new()

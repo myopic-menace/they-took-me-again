@@ -628,6 +628,7 @@ class Computer extends Mini:
 	var scroll := 0.0
 	var boot := 0.0
 	var did := ""
+	var pick := 0
 
 	func auto() -> void:
 		for a: Array in o.apps:
@@ -645,10 +646,12 @@ class Computer extends Mini:
 		var n := items().size()
 		if e.is_action_pressed("g_down"):
 			if not open: row = mini(row + 1, n - 1)
+			elif answering(): pick = mini(pick + 1, items()[row].re.size() - 1)
 			else: scroll += 60
 			Sound.play("key", -12.0)
 		elif e.is_action_pressed("g_up"):
 			if not open: row = maxi(row - 1, 0)
+			elif answering(): pick = maxi(pick - 1, 0)
 			else: scroll = maxf(0, scroll - 60)
 			Sound.play("key", -12.0)
 		elif (e.is_action_pressed("g_right") or e.is_action_pressed("g_next")) and not open:
@@ -673,6 +676,12 @@ class Computer extends Mini:
 						return
 				if shut().has_point(e.position):
 					back()
+				elif answering():
+					for i in items()[row].re.size():
+						if choice(i).has_point(e.position):
+							pick = i
+							use()
+							break
 				elif open:
 					use()
 				else:
@@ -687,7 +696,11 @@ class Computer extends Mini:
 		if not open:
 			open = true
 			scroll = 0
+			pick = 0
 			G.looked["pc_" + items()[row].title] = true
+		elif answering():
+			G.looked["re_" + items()[row].title] = pick + 1
+			scroll = 9999
 		elif items()[row].has("act"):
 			did = items()[row].act
 			end()
@@ -739,7 +752,27 @@ class Computer extends Mini:
 		for i in o.apps.size():
 			bevel(tab(i), grey.lightened(0.25) if i == app else grey.darkened(0.08), i == app)
 			middle(tab(i).get_center() + Vector2(0, 8), o.apps[i][0], 26, Color("1a1a22"), Kit.pc)
-		var page := Rect2(s.position + Vector2(14, 90), s.size - Vector2(28, 132))
+		body(Rect2(s.position + Vector2(14, 90), s.size - Vector2(28, 132)))
+		var act: bool = open and row < items().size() and items()[row].has("act")
+		text(Vector2(s.position.x + 20, s.end.y - 16), foot(), 24, Color("1a1a22") if not act else Color("a02020"), Kit.pc)
+		for y in range(int(s.position.y), int(s.end.y), 4):
+			draw_line(Vector2(s.position.x, y), Vector2(s.end.x, y), Color(0, 0, 0, 0.07), 1)
+
+	func foot() -> String:
+		if answering(): return "%s replies   %s goes back" % [Controls.key("use"), Controls.key("back")]
+		if not open: return "%s/%s switch tabs   %s opens   %s leaves" % [Controls.key("prev"), Controls.key("next"), Controls.key("use"), Controls.key("back")]
+		var it: Dictionary = items()[row]
+		return "%s: %s" % [Controls.key("use"), it.get("do", "SEND")] if it.has("act") else "%s goes back" % Controls.key("back")
+
+	## He's got a thread open, and he hasn't had his say yet.
+	func answering() -> bool:
+		return open and row < items().size() and items()[row].has("re") and int(G.looked.get("re_" + items()[row].title, 0)) == 0
+
+	func choice(i: int) -> Rect2:
+		var n: int = items()[row].re.size()
+		return Rect2(screen().position + Vector2(28, 594 - (n - i) * 42), Vector2(984, 38))
+
+	func body(page: Rect2) -> void:
 		draw_rect(page, Color("f2efe2"))
 		var it: Dictionary = items()[row] if row < items().size() else {}
 		if not open:
@@ -755,6 +788,9 @@ class Computer extends Mini:
 			text(page.position + Vector2(20, 60), it.from, 22, Color("6a665a"), Kit.pc)
 			draw_line(page.position + Vector2(20, 72), page.position + Vector2(page.size.x - 20, 72), Color("8a867a"), 2)
 			var full: String = it.text
+			var mine := int(G.looked.get("re_" + it.title, 0))
+			if it.has("re") and mine > 0:
+				full += "\n\n> TruthHound_88: %s\n\n> %s" % [it.re[mine - 1][0].trim_prefix("\"").trim_suffix("\""), it.re[mine - 1][1].replace("\n\n", "\n").replace("\n", "\n\n> ")]
 			var h := Kit.pc.get_multiline_string_size(full, HORIZONTAL_ALIGNMENT_LEFT, page.size.x - 40, 26).y
 			scroll = clampf(scroll, 0, maxf(0, h - page.size.y + 120))
 			var y := page.position.y + 102 - scroll
@@ -765,9 +801,7 @@ class Computer extends Mini:
 				if y > page.position.y + 86 and y < page.end.y - 6:
 					lines.draw_line(get_canvas_item(), Vector2(page.position.x + 20, y - 20), i, Color("2a2824"))
 				y += lines.get_line_size(i).y
-		var foot := "%s/%s switch tabs   %s opens   %s leaves" % [Controls.key("prev"), Controls.key("next"), Controls.key("use"), Controls.key("back")]
-		if open:
-			foot = ("%s: %s" % [Controls.key("use"), it.get("do", "SEND")] if it.has("act") else "%s goes back" % Controls.key("back"))
-		text(Vector2(s.position.x + 20, s.end.y - 16), foot, 24, Color("1a1a22") if not (open and it.has("act")) else Color("a02020"), Kit.pc)
-		for y in range(int(s.position.y), int(s.end.y), 4):
-			draw_line(Vector2(s.position.x, y), Vector2(s.end.x, y), Color(0, 0, 0, 0.07), 1)
+			if answering():
+				for i in it.re.size():
+					draw_rect(choice(i), Color("ffe08a") if i == pick else Color("e0dccc"))
+					text(choice(i).position + Vector2(14, 27), "> " + it.re[i][0], 26, Color("2a2824"), Kit.pc)
