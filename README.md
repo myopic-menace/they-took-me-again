@@ -16,6 +16,7 @@ is made by code in this repository; there are no image files.
 | `game/wednesday.gd` | the Route 9 chapter of the story, and its pipe puzzle |
 | `game/moon.gd` | the Moon chapter |
 | `game/onair.gd` | the radio dial, The Basement Hour, and their small games |
+| `game/zibs.gd`, `game/places5.gd` | the bonus chapter, played as somebody else |
 | `game/chores.gd` | Mom's chart, and what the points buy |
 | `game/cases.gd` | the town's conspiracies, and the page that lists them |
 | `game/places*.gd`, `place.gd` | every map, and how a place works: walls, doors, sight, walking |

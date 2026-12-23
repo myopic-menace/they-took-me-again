@@ -291,6 +291,16 @@ const LIST := [
 		"after": [["June", "Well, I know that. HE knows that."], ["Norb", "Then why not just TALK to each other?"], ["June", "We do that at home. This is for the parts you can't say with somebody looking at you."], ["Norb", "..."], ["Norb", "That's the whole internet. You've just described the INTERNET."], ["Earl", "What's he say?"], ["June", "He says you hang up."], ["Earl", "No, YOU hang up."]],
 		"truth": "It isn't a code. It's Earl and June. Neither one's ever wanted to be the one to go first.", "end": "There's a note under the wiper. \"TUESDAY'S THE N.P. THING. HANG UP BY EIGHT, YOU TWO.\""},
 
+	{"id": "human", "from": 7, "title": "Is Human Real?", "lead": "Somebody 4.3 light years away spent nine years looking for ME. I never asked him how he found me. That's an UNSOLVED CASE.",
+		"stops": [
+			{"at": "@Zib", "place": "basement", "hint": "Zib's in the basement. Ask him how it happened, on his side.", "talk": [["Norb", "Zib. Before you called me. What was it LIKE, down there?"], ["Zib", "Oh. It's a long story. It has a coat rack in it."], ["Norb", "I've got string. I've got sodas. Start at the BEGINNING."]], "story": "z_wake"}],
+		"at": "@Zib", "place": "basement", "hint": "Talk to Zib. I've got QUESTIONS.", "talk": [["Norb", "..."], ["Norb", "I was BIGFOOT?"], ["Zib", "Bigfoot is much more famous. You were regional."]],
+		"q": ["\"Did I look COOL, in the footage?\"", "\"You lost to a COAT RACK?\"", "\"You went OUTSIDE. For ME.\""], "right": 2,
+		"wrong": ["You fell over a gnome. But you got UP. We watched that part a lot.", "It was a very good coat rack. We still write.", ""],
+		"after": [["Zib", "I'd never been past the mailbox. But there was a picture of you. You looked like you hated the sun too."], ["Norb", "I DO hate the sun."], ["Zib", "I KNOW. I thought: if he can go to a mailbox, I can go to a dome."], ["Norb", "..."], ["Norb", "I only went to the mailbox because Mother made me."],
+			["Zib", "...Mine packed me a jacket."], ["Norb", "Zib. Do you ever think our mothers might be..."], ["Zib", "What?"], ["Norb", "No. No, it's too big. Even for US."]],
+		"truth": "He'd never been outside either. He went because of a blurry picture of me, going to get the mail.", "end": "There's a coat check ticket in his beard. \"HUMAN-CON. ONE MIRROR BALL, ON LOAN TO BARB. WANTED FOR TUESDAY. N.P.\""},
+
 	{"id": "postcard", "from": 7, "title": "Running Late", "lead": "Kevin gave me a postcard for his mom. No name. No address. Just \"MOM\". I've had worse leads.",
 		"stops": [
 			{"at": "microfilm", "hint": "He left in 1972. The library keeps every old Pudding Post, on microfilm.", "talk": [["Norb", "1972. 1972. Here. \"LOCAL BOY CHOSEN AS SPARE ASTRONAUT. MOTHER PROUD, SAYS WEAR A COAT.\""], ["Norb", "\"KEVIN...\" Oh. Oh no. Oh, I know that name. It's on the MAILBOX next door."]]},

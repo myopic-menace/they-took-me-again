@@ -208,5 +208,4 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 			m.cyl(v(0, 0, 0), 0.12, 0.1, 0.04, WOOD).bar(v(0, 0, 0), v(0, 0.28, 0), 0.018, Color("e8c040"))
 			m.soft(v(0, 0.38, 0), v(0.14, 0.22, 0.12), 0.05, Color("f0cc50"), 10, 0.5)
 		_:
-			push_error("no such prop: " + kind)
-			m.box(v(0, 0.5, 0), v(1, 1, 1), Color.MAGENTA)
+			Props8.build(kind, m, o)

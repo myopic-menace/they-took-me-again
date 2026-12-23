@@ -97,6 +97,12 @@ CAST.update({
 for name in ('Lonesome Lou', 'Sheriff Buckley', 'June', 'Earl', 'Kevin'):
     CAST[name + ', radio'] = CAST[name][:2] + (CAST[name][2] + ',' + SET,)
 CAST['The Numbers'] = CAST['Mrs. Hendershot'][:2] + (CAST['Mrs. Hendershot'][2] + ',' + SET,)
+CAST.update({
+    'Blad': ({'am_fenrir': 0.7, 'am_puck': 0.3}, 1.14, up(1.18) + ',' + GOO),
+    'Professor Gloob': ({'bm_george': 0.6, 'bm_fable': 0.4}, 0.94, up(1.08) + ',' + GOO),
+    'Costume seller': ({'bf_lily': 0.5, 'af_bella': 0.5}, 1.0, up(1.18) + ',' + GOO),
+    'Human Fan': ({'af_sky': 0.7, 'af_jessica': 0.3}, 1.18, up(1.4) + ',' + GOO)})
+CAST['A human'] = CAST['Norb'][:2] + (CAST['Norb'][2] + ',' + SET,)
 CAST['Everybody'] = ({'af_bella': 0.4, 'am_michael': 0.3, 'bf_emma': 0.3}, 1.05, 'chorus=0.6:0.8:45|60|75:0.8|0.7|0.6:0.4|0.5|0.3:2|2.6|3.1,' + HALL)
 CAST['Mom, bowling'] = CAST['Mom']
 CAST['The Radio'] = CAST['Zib'][:2] + (CAST['Zib'][2] + ',' + SET,)
@@ -151,6 +157,21 @@ def lines():
         if m:
             for s in re.findall(STR, m.group(2)):
                 add(m.group(1), s)
+    zib = read('zibs.gd')
+    zib = zib[:zib.index('class Footage')]
+    for row in zib[:zib.index('const FILES')].split('\n'):
+        for l in re.findall(r'(?:": |\[|, )' + STR + r'(?=[,\]])', row):
+            add('Zib', l)
+    add('Zib', re.search(r'const FILES := ' + STR, zib).group(1))
+    for row in zib[zib.index('func steps'):].split('\n'):
+        m = re.search(r'\bsay\(' + STR + r', (.*)', row)
+        if m:
+            for l in re.findall(STR, m.group(2)):
+                add(m.group(1), l)
+        for who, l in re.findall(r'\[' + STR + ', ' + STR + r'\]', row):
+            add(who, l)
+        for l in re.findall(r'\bbark\(' + STR, row):
+            add('Zib', l)
     block = story[story.index('const CLAIMS'):story.index('func _debate')]
     for row in block.split('\n'):
         row = row.strip()
@@ -193,7 +214,7 @@ def lines():
     for s in re.findall(STR, chores[chores.index('static func furnish'):chores.index('G.owned and not')]):
         if ' ' in s and s[-1:] in '.!?':
             add('Norb', s)
-    places = read('places.gd') + '\n' + read('places2.gd') + '\n' + read('places3.gd') + '\n' + read('places4.gd')
+    places = read('places.gd') + '\n' + read('places2.gd') + '\n' + read('places3.gd') + '\n' + read('places4.gd') + '\n' + read('places5.gd')
     for s in re.findall(r'\bu\([^,]+, ' + STR + ', ' + STR, places):
         add('Norb', s[1])
     for s in re.findall(r'"lock": ' + STR, places):

@@ -21,6 +21,10 @@ Don't read this if you want to play the game first. Don't put any of it in pull 
 | 5, the Moon | moonpark, moonlost, moonfuel, moonswitch, moonhome | Glorna's saucer runs out of gas. The Moon is a rest stop, its near side is plywood, and Kevin, left behind in 1972, has a switch for it. Norb turns off the Moon |
 | 6 | signs, audit, finish, verdict, after | He goes outside and gets the town's signatures, then "well, ACTUALLY"s the Auditor |
 
+## The Sub-Basement Files (zibs.gd)
+
+Zib tells Norb how he found him, and you play it: z_wake, z_out, z_tube, z_suit, z_film, z_panel, z_stage, z_barb, z_wand, z_call. It opens from the case `human`, after the story. Zib goes to Human-Con (`con`), loses a Human Lookalike Contest to a coat rack, gets a coat hanger from Barb, steals two batteries from the Museum of Man, and makes the call from chapter one. A step with `"hero": "Zib"` is played as him.
+
 ## Cases (cases.gd)
 
 Pudding Plaza opens with chapter four. Dad (Walt) has stood in line at Circuit Hut since 1994, and Mom brings him a casserole every Monday (`solder`). Closing that case brings him home: he's at his workbench, and at the party. Norb's hat was his (`trilby`). M.O.M. is Mom (`highscore`).
