@@ -1,4 +1,3 @@
-.godot/
 build/
+game/.godot/
 __pycache__/
-*.blend1

@@ -1,0 +1,223 @@
+"""Speaks every line in the game into game/voices, one small file per line.
+
+    python art/src/build_voices.py FOLDER_WITH_KOKORO [--all] [--list] [--part 1/3]
+
+Lines are read straight out of the game's scripts, so run this again after changing any words.
+A real recording always wins: put it at game/voices/<key>.ogg and add the key to art/voice/recorded.txt.
+--list prints every line with its key.
+
+The voice maker is Kokoro 82M (Apache 2.0): kokoro-v1.0.onnx and voices-v1.0.bin from
+github.com/thewh1teagle/kokoro-onnx, release model-files-v1.0. Needs kokoro-onnx, soundfile and ffmpeg.
+"""
+import glob, hashlib, os, re, subprocess, sys, tempfile
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..')
+OUT = os.path.join(ROOT, 'game/voices')
+
+NOSE = 'equalizer=f=1250:t=q:w=1.1:g=5,equalizer=f=300:t=q:w=1:g=-4'
+
+
+def up(k):
+    """Higher and smaller, at the same speed."""
+    return f'asetrate={int(24000 * k)},aresample=24000,atempo={1 / k:.4f}'
+
+
+GOO = 'chorus=0.7:0.6:18:0.35:3.1:1.6'
+HALL = 'aecho=0.8:0.6:60|130:0.35|0.22'
+PA = 'highpass=f=420,lowpass=f=3200,aecho=0.8:0.7:110|240:0.45|0.25'
+SET = 'highpass=f=350,lowpass=f=2900,asoftclip=type=tanh:threshold=0.6'
+# who: ({voice: share}, speed, the sound of them)
+CAST = {
+    'Norb': ({'am_puck': 0.55, 'am_echo': 0.45}, 1.06, up(1.05) + ',' + NOSE),
+    'Mom': ({'af_sarah': 0.5, 'bf_emma': 0.2, 'af_bella': 0.3}, 1.04, up(0.95)),
+    'Mrs. Hendershot': ({'bf_isabella': 0.5, 'af_nova': 0.5}, 0.95, up(0.93) + ',tremolo=f=6:d=0.14'),
+    'Sheriff Buckley': ({'am_onyx': 0.6, 'am_santa': 0.4}, 0.92, 'anull'),
+    'Gus': ({'am_santa': 0.7, 'am_adam': 0.3}, 0.84, up(0.92)),
+    'Wanda': ({'af_bella': 0.6, 'af_aoede': 0.4}, 0.96, 'anull'),
+    'Kiran': ({'am_liam': 0.7, 'am_michael': 0.3}, 1.05, 'anull'),
+    'Dot': ({'af_alloy': 0.8, 'af_river': 0.2}, 0.9, 'anull'),
+    'Ms. Quill': ({'bf_alice': 0.7, 'af_nicole': 0.3}, 0.95, 'anull'),
+    'Brad': ({'am_fenrir': 0.7, 'am_puck': 0.3}, 1.14, up(1.02)),
+    'Regular Steve': ({'am_michael': 0.5, 'am_adam': 0.5}, 0.86, up(0.94) + ',tremolo=f=38:d=0.3'),
+    'Cow 47': ({'af_kore': 0.6, 'af_alloy': 0.4}, 0.92, up(0.84)),
+    'Plorb': ({'bm_fable': 0.7, 'am_puck': 0.3}, 1.08, up(1.2) + ',' + GOO),
+    'Guard': ({'bm_daniel': 0.7, 'bm_lewis': 0.3}, 0.95, up(1.12) + ',' + GOO),
+    'Blurna': ({'am_onyx': 1.0}, 0.85, up(0.82) + ',' + GOO),
+    'Vleem': ({'bf_lily': 0.7, 'af_sky': 0.3}, 1.05, up(1.2) + ',' + GOO),
+    'Vleem 2': ({'bm_george': 0.7, 'am_eric': 0.3}, 0.98, up(1.24) + ',' + GOO),
+    'Vleem 3': ({'af_jessica': 0.8, 'af_sky': 0.2}, 1.12, up(1.22) + ',' + GOO),
+    'Little Vleem': ({'af_sky': 0.6, 'af_jessica': 0.4}, 1.05, up(1.5) + ',' + GOO),
+    'Glorna': ({'bf_emma': 0.6, 'bf_lily': 0.4}, 1.0, up(1.13) + ',' + GOO),
+    'Zib': ({'am_echo': 0.5, 'am_liam': 0.5}, 1.1, up(1.2) + ',' + NOSE + ',' + GOO),
+    'The Auditor': ({'bm_lewis': 0.6, 'bm_george': 0.4}, 0.86, up(0.84) + ',' + HALL),
+    'Loudspeaker': ({'af_sky': 0.5, 'bf_alice': 0.5}, 0.94, up(1.1) + ',' + PA),
+}
+CAST.update({
+    'Agent Beige': ({'am_eric': 0.6, 'am_michael': 0.4}, 0.95, 'anull'),
+    'Agent Taupe': ({'am_echo': 0.5, 'bm_daniel': 0.5}, 0.98, up(1.04)),
+    'Agent Khaki': ({'am_eric': 0.5, 'am_onyx': 0.5}, 0.9, 'anull'),
+    'Agent Ecru': ({'af_kore': 0.5, 'bf_alice': 0.5}, 0.92, 'anull'),
+    'The Mattress King': ({'am_eric': 0.4, 'am_adam': 0.6}, 0.88, up(0.98)),
+    'The Mattress Queen': ({'af_nova': 0.6, 'bf_emma': 0.4}, 0.96, up(0.97)),
+    'Desmond': ({'bm_george': 0.6, 'am_onyx': 0.4}, 0.9, 'anull'),
+    'Ranger Pip': ({'af_heart': 0.7, 'af_sky': 0.3}, 1.12, up(1.05)),
+    'Carl': ({'am_adam': 0.6, 'am_santa': 0.4}, 0.88, up(0.97)),
+    'Bird Man': ({'am_fenrir': 0.5, 'am_onyx': 0.5}, 1.0, up(0.95)),
+    'Soup Man': ({'bm_fable': 0.5, 'am_liam': 0.5}, 0.95, up(0.97)),
+    'Moon Lady': ({'af_river': 0.6, 'af_aoede': 0.4}, 0.86, 'anull')})
+CAST['Everybody'] = ({'af_bella': 0.4, 'am_michael': 0.3, 'bf_emma': 0.3}, 1.05, 'chorus=0.6:0.8:45|60|75:0.8|0.7|0.6:0.4|0.5|0.3:2|2.6|3.1,' + HALL)
+CAST['Mom, bowling'] = CAST['Mom']
+CAST['The Radio'] = CAST['Zib'][:2] + (CAST['Zib'][2] + ',' + SET,)
+CAST['Voice behind the curtain'] = CAST['Zib'][:2] + (CAST['Zib'][2] + ',lowpass=f=1500',)
+CAST['A voice from above'] = CAST['Plorb'][:2] + (CAST['Plorb'][2] + ',' + PA,)
+
+STR = r'"((?:[^"\\]|\\.)*)"'
+
+
+def key(who, line):
+    return hashlib.md5((who + '|' + line).encode()).hexdigest()[:12]
+
+
+def plain(s):
+    return s.replace('\\"', '"').replace('\\n', '\n').replace('\\\\', '\\')
+
+
+def read(name):
+    return open(os.path.join(ROOT, 'game', name)).read()
+
+
+def lines():
+    found = {}
+
+    def add(who, line):
+        line = plain(line)
+        if who in CAST and re.search('[A-Za-z]', line):
+            found[key(who, line)] = (who, line)
+
+    story = read('story.gd') + '\n' + read('wednesday.gd')
+    for src in (story, read('game.gd'), read('cases.gd'), read('chores.gd')):
+        for row in src.split('\n'):
+            m = re.search(r'\bsay\(' + STR + r', (.*)', row)
+            if m:
+                rest = re.split(r'\](?:\[|\.pick)|"\)$', m.group(2) + ('"' if m.group(2).endswith('"') else ''))[0]
+                for s in re.findall(STR, m.group(2)[:len(rest) + 1]):
+                    add(m.group(1), s)
+            for who, s in re.findall(r'\[' + STR + ', ' + STR + r'\]', row):
+                add(who, s)
+            for m in re.finditer(r'\b(?:bark|dropped)\((.*)', row):
+                if not m.group(1).startswith(('who', 'p,')):
+                    for s in re.findall(STR, m.group(1)):
+                        add('Norb', s)
+    for c in re.findall(r'"at": "@' + '([^"]+)' + r'", "hint": .*?"wrong": \[(.*?)\],\n', read('cases.gd'), re.S):
+        for s in re.findall(STR, c[1]):
+            add(c[0], s)
+    for row in story[story.index('const CHATS'):story.index('func _chat')].split('\n'):
+        m = re.match(r'\s*' + STR + r': \[\[(.*)', row)
+        if m:
+            for s in re.findall(STR, m.group(2)):
+                add(m.group(1), s)
+    block = story[story.index('const CLAIMS'):story.index('func _debate')]
+    for row in block.split('\n'):
+        row = row.strip()
+        m = re.match(r'(?:const CLAIMS.*|\[?' + STR + r'.*?)$', row)
+        first = re.match(r'\[' + STR, row)
+        if first:
+            add('The Auditor', first.group(1))
+        elif row.startswith('"Well'):
+            add('Norb', re.match(STR, row).group(1))
+        elif row.startswith('"'):
+            add('The Auditor', re.match(STR, row).group(1))
+    for who, l in re.findall(r'\[' + STR + r', \[(.*?)\]\.pick_random', story): # one of several
+        for s in re.findall(STR, l):
+            add(who, s)
+    wed = read('wednesday.gd')
+    for s in re.findall(STR, wed[wed.index('const SHOOED'):wed.index(']', wed.index('const SHOOED'))]):
+        add('Agent Khaki', s)
+    beds = wed[wed.index('const BEDS'):wed.index('const SHOOED')]
+    for s in re.findall(r'": ' + STR, beds):
+        add('Norb', s)
+    quiz = wed[wed.index('[["How was your'):wed.index('var ok: int')]
+    for s in re.findall(STR, quiz):
+        if s and not s.startswith('\\"'):
+            add('Agent Ecru', s)
+    for a, b in (('func muse', 'func _news'), ('func _news', '# ----'), ('func _ship_doors', 'if id in open')):
+        i = story.index(a)
+        for s in re.findall(STR, story[i:story.index(b, i)]):
+            if ' ' in s:
+                add('Norb', s)
+    for s in re.findall(r'"grounded": ' + STR, story):
+        add('Norb', s)
+    game = read('game.gd')
+    i = game.index('const ACTUALLYS')
+    for s in re.findall(STR, game[i:game.index(']', i)]):
+        add('Norb', s)
+    chores = read('chores.gd')
+    for s in re.findall(STR, chores[chores.index('static func furnish'):chores.index('G.owned and not')]):
+        if ' ' in s and s[-1:] in '.!?':
+            add('Norb', s)
+    places = read('places.gd') + '\n' + read('places2.gd')
+    for s in re.findall(r'\bu\([^,]+, ' + STR + ', ' + STR, places):
+        add('Norb', s[1])
+    for s in re.findall(r'"lock": ' + STR, places):
+        add('Norb', s)
+    for row in places.split('\n'): # lists of looks, and doors
+        if 'u(' in row or 'sd.call(' in row or re.match(r'\s*(for |\[|var )', row):
+            for s in re.findall(STR, row):
+                if ' ' in s and s[-1:] in '.!?"' and len(s) > 14 and '\\n' not in s:
+                    add('Norb', s)
+    return found
+
+
+KEEP = {'TV', 'DMV', 'UFO', 'AM', 'PM', 'AA', 'B.P.', 'PS', 'OK'}
+
+
+def spoken(s):
+    """How it should be read out: shouting is for the eyes, or every other word gets spelled out."""
+    s = re.sub(r"[A-Z][A-Z'.]*[A-Z]", lambda m: m.group(0) if m.group(0) in KEEP else m.group(0).lower(), s)
+    s = s.replace('UFOs', 'U F Os').replace('TruthHound_88', 'Truth Hound eighty eight').replace('BelieverInSurface', 'Believer In Surface').replace('GasMan_Dale', 'Gas Man Dale')
+    s = s.replace('B.P.', 'B P.').replace('TILLERY', 'Tillery').replace('...', ', ').replace('"', '')
+    s = re.sub(r'\bVleem', 'Vleam', s)
+    s = re.sub(r'^\W+', '', s)
+    s = re.sub(r'\b(A{4,})h?!?', 'aaaaaaah!', s, flags=re.I)
+    return s[:1].upper() + s[1:]
+
+
+def main():
+    want = lines()
+    if '--list' in sys.argv:
+        for k, (who, line) in want.items():
+            print(k, who, '|', line)
+        return
+    import numpy as np
+    import soundfile
+    from kokoro_onnx import Kokoro
+    folder = sys.argv[1]
+    engine = Kokoro(os.path.join(folder, 'kokoro-v1.0.onnx'), os.path.join(folder, 'voices-v1.0.bin'))
+    listed = os.path.join(ROOT, 'art/voice/recorded.txt')
+    recorded = set(open(listed).read().split()) if os.path.exists(listed) else set()
+    os.makedirs(OUT, exist_ok=True)
+    for old in glob.glob(OUT + '/*.ogg'):
+        name = os.path.basename(old)[:-4]
+        if name not in want and name not in recorded:
+            os.remove(old)
+    todo = [k for k in want if k not in recorded and ('--all' in sys.argv or not os.path.exists(f'{OUT}/{k}.ogg'))]
+    if '--part' in sys.argv:
+        a, b = map(int, sys.argv[sys.argv.index('--part') + 1].split('/'))
+        todo = todo[a - 1::b]
+    for i, k in enumerate(todo):
+        who, line = want[k]
+        mix, speed, sound = CAST[who]
+        style = sum(engine.get_voice_style(v) * share for v, share in mix.items())
+        british = max(mix, key=mix.get)[0] == 'b'
+        x, rate = engine.create(spoken(line), voice=style.astype(np.float32), speed=speed, lang='en-gb' if british else 'en-us')
+        with tempfile.NamedTemporaryFile(suffix='.wav') as t:
+            soundfile.write(t.name, x, rate)
+            trim = 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse'
+            subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', t.name, '-af', f'{trim},{sound},loudnorm=I=-18:TP=-2,aresample=24000', '-ac', '1', '-c:a', 'libvorbis', '-q:a', '2', f'{OUT}/{k}.ogg'], check=True)
+        if i % 50 == 0:
+            print(i, 'of', len(todo), flush=True)
+    print(len(todo), 'made,', len(want), 'lines in all')
+
+
+if __name__ == '__main__':
+    main()

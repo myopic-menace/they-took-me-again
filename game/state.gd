@@ -1,0 +1,141 @@
+extends Node
+## Everything the game remembers. Saved whole after each step of the story.
+
+const ITEMS := {
+	"batteries": ["AA batteries", "Liberated from the TV remote. Mom will be stuck on Channel 4."],
+	"hanger": ["Coat hanger", "Wire. Bent. Ninety percent of all antennas are secretly this."],
+	"camera": ["Instant camera", "The CrediBull 600. \"For when nobody believes you.\""],
+	"torch": ["Flashlight", "It flickers when something's near. Or when the battery's low. Unclear."],
+	"note": ["Note from yesterday's pants", "\"IT WASN'T A DREAM. ALSO BUY SOCKS.\" It's my handwriting. In crayon."],
+	"cash": ["Eleven dollars", "Fair wages for unfair labor."],
+	"cowsuit": ["Cow costume", "Rear half not included. Neither is dignity."],
+	"lanyard": ["Vleem staff lanyard", "The photo looks nothing like me. It's an eel."],
+	"phonebill": ["Phone bill", "One call. Every Thursday. Duration: 40 minutes. Distance: 4.3 light years."],
+	"shoes": ["Bowling shoes", "Size: both."],
+	"lid": ["Tupperware lid", "Masking tape: \"B. PLUNKETT\". Found on a spaceship."],
+	"ticket": ["Waiting room ticket", "Number 812,556,071. Now serving: 4."],
+	"disguise": ["Eyestalk headband", "$6.99 at the gift shop. \"LOOK LIKE A LOCAL!\""],
+	"foil": ["Tinfoil hat", "Heavy duty. The store brand lets thoughts through."],
+	"file": ["Subject file: NORBERT", "Purpose: ENRICHMENT. Sponsor: B.P. ...British Petroleum?!"],
+	"card": ["Laminated business card", "\"BUREAU OF NOT ALIENS. WE WEREN'T HERE.\""],
+	"mouse": ["My mouse", "Returned. Cleaned. It smells of nothing, and it's never clicked better."],
+	"meatloaf": ["Emergency meatloaf", "Mom packed it. It has a half-life."],
+	"form": ["Form 88-B, signed", "Signed by everyone in Pudding Falls. One of them drew a horse."],
+}
+const CLUES := {
+	"signal": ["The voice on the radio", "Someone out there asked: \"IS HUMAN REAL?\""],
+	"pants": ["Somebody else's pants", "They sent me back in the wrong pants. Neatly pressed."],
+	"gnomes": ["Gnomes facing the sky", "All nine. Turned overnight."],
+	"cows": ["Stacked cows", "Gus's cows, four high. Perfectly balanced."],
+	"apology": ["\"Sorry about the cow\"", "A crop circle. With a polite sign."],
+	"tupperware": ["Mom's Tupperware", "In the staff fridge. On a spaceship."],
+	"kindness": ["The experiments are nice", "Eye contact. Trust falls. Small talk. What kind of torture is this?"],
+	"file": ["My file: ENRICHMENT", "\"Goal: get him out of the house.\" Sponsor: B.P."],
+	"steve": ["Regular Steve", "Human. Allegedly."],
+	"beige": ["The Bureau's photo", "\"PUDDING LANES, 1989. NOTHING HAPPENED.\" Nothing's underlined. Twice."],
+	"trophy": ["The 1989 league photo", "Team name: \"The Abductees\". Mom's in the front row."],
+	"phone": ["Thursday phone calls", "4.3 light years, every Thursday, 40 minutes."],
+	"lane13": ["Lane 13", "It isn't a bowling lane."],
+	"portrait": ["Barb the Unafraid", "\"First Friend of Vleem, 1989.\""],
+	"zib": ["Zib", "He lives in his mother's sub-basement. He's been looking for US."],
+}
+## Pairs on the board that make a thought. [clue, clue, thought id, the thought]
+const THOUGHTS := [
+	["gnomes", "cows", "tidy", "The gnomes, the cows. It's not an attack. They're TIDYING. Somebody up there likes things neat."],
+	["pants", "kindness", "care", "Pressed pants, kind experiments. These are the politest kidnappers in the galaxy."],
+	["tupperware", "file", "bp", "B.P. isn't British Petroleum. B.P. is on the TUPPERWARE. Barb. Plunkett."],
+	["trophy", "phone", "thursday", "Thursday is bowling night. The calls are on Thursday. Mom isn't calling FROM the lanes. She's calling AHEAD."],
+	["beige", "trophy", "nothing", "\"Nothing happened\" in 1989, and there's a team photo of it happening. Mom's in the front row."],
+	["steve", "apology", "steveguy", "Same handwriting. Regular Steve made the \"sorry\" sign. Regular Steve is not regular."],
+	["signal", "zib", "friend", "The voice on the radio was a guy in a basement. Looking for proof. All that time, we were each other's proof."],
+	["portrait", "lane13", "door", "1989. Mom found the door behind Lane 13. And instead of telling anyone, she brought a casserole."],
+]
+const PATH := "user://save.json"
+
+var chapter := 0 # which chapter the story is in, 7 after the end
+var step := 0
+var step_id := "" # its name, so a save still fits when the story grows
+var flags := {}
+var items: Array = []
+var clues: Array = []
+var thoughts: Array = []
+var photos: Array = []
+var looked := {}
+var looks := {"hat": "fedora", "pants": ""}
+var place := "basement"
+var hour := 14.0
+var fizz := 1.0
+var nerve := 1.0
+var sun := 0.0
+var clean := 0.35
+var cred := 3
+var seconds := 0.0
+var cases := {} # case id: which stop is next, or -1 when closed
+var points := 0 # Good Boy Points
+var owned: Array = [] # what they bought
+var follow := "" # the case the green arrow points to
+
+
+func wipe() -> void:
+	step = 0
+	step_id = ""
+	flags = {}
+	items = []
+	clues = []
+	thoughts = []
+	photos = []
+	looked = {}
+	looks = {"hat": "fedora", "pants": ""}
+	place = "basement"
+	hour = 14.0
+	fizz = 1.0
+	nerve = 1.0
+	sun = 0.0
+	clean = 0.35
+	cred = 3
+	seconds = 0.0
+	cases = {}
+	follow = ""
+	points = 0
+	owned = []
+
+
+const KEPT := ["step", "step_id", "flags", "items", "clues", "thoughts", "photos", "looked", "looks", "place", "hour", "fizz", "nerve", "sun", "clean", "cred", "seconds", "cases", "follow", "points", "owned"]
+
+
+func save() -> void:
+	var d := {}
+	for k: String in KEPT:
+		d[k] = get(k)
+	var f := FileAccess.open(PATH + ".new", FileAccess.WRITE)
+	if f == null:
+		return
+	f.store_string(JSON.stringify(d))
+	f.close()
+	DirAccess.rename_absolute(PATH + ".new", PATH)
+
+
+func saved() -> Dictionary:
+	if not FileAccess.file_exists(PATH):
+		return {}
+	var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(PATH))
+	return d if d is Dictionary and d.has("step") else {}
+
+
+func restore() -> bool:
+	var d := saved()
+	if d.is_empty():
+		return false
+	wipe()
+	for k: String in KEPT:
+		if d.has(k):
+			set(k, int(d[k]) if get(k) is int else d[k])
+	return true
+
+
+func has(id: String) -> bool:
+	return id in items
+
+
+func did(f: String) -> bool:
+	return flags.get(f, false)

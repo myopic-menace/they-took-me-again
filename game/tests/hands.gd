@@ -1,0 +1,259 @@
+extends Node
+## Plays with a pretend controller: menus, walking, talking, small games, being caught, saving and loading.
+## godot --headless --fixed-fps 60 --path game res://tests/hands.tscn
+
+var g: Game
+var bad := 0
+
+
+func check(ok: bool, what: String) -> void:
+	print(("ok    " if ok else "WRONG ") + what)
+	if not ok:
+		bad += 1
+
+
+func frames(n: int) -> void:
+	for i in n:
+		await get_tree().process_frame
+
+
+func press(b: JoyButton) -> void:
+	for down: bool in [true, false]:
+		var e := InputEventJoypadButton.new()
+		e.button_index = b
+		e.pressed = down
+		Input.parse_input_event(e)
+		await frames(2)
+
+
+func stick(v: Vector2) -> void:
+	for a in 2:
+		var e := InputEventJoypadMotion.new()
+		e.axis = [JOY_AXIS_LEFT_X, JOY_AXIS_LEFT_Y][a]
+		e.axis_value = v[a]
+		Input.parse_input_event(e)
+
+
+## Reads on through whatever is being said, until he can walk again or a page opens.
+func read_on(limit := 60) -> void:
+	for i in limit * 6:
+		if g.busy == 0 and g.playing and not g.story._busy_enter:
+			await frames(3)
+			if g.busy == 0:
+				return
+		if g.ui.over.get_child_count() > 0:
+			return
+		if g.ui.talk.visible:
+			await press(JOY_BUTTON_A)
+		else:
+			await frames(10)
+
+
+func page() -> Mini:
+	return g.ui.over.get_child(-1) if g.ui.over.get_child_count() else null
+
+
+func jump(id: String) -> void:
+	G.wipe()
+	g.story.jump(id)
+	g.begin()
+	await frames(10)
+	await read_on()
+
+
+func _ready() -> void:
+	process_mode = PROCESS_MODE_ALWAYS
+	var was := FileAccess.get_file_as_string(G.PATH) if FileAccess.file_exists(G.PATH) else ""
+	DirAccess.remove_absolute(G.PATH)
+	g = load("res://main.tscn").instantiate()
+	add_child(g)
+	await frames(70)
+	check(page() is Game.TitlePage and page().rows.size() == 3, "title is showing, with nothing to continue")
+	await menus()
+	await small_games()
+	await sneaking()
+	await saving()
+	if was != "":
+		FileAccess.open(G.PATH, FileAccess.WRITE).store_string(was)
+	else:
+		DirAccess.remove_absolute(G.PATH)
+	print("HANDS PASSED" if bad == 0 else "HANDS FAILED: %d" % bad)
+	get_tree().quit(bad)
+
+
+func menus() -> void:
+	await press(JOY_BUTTON_A)
+	await frames(80)
+	check(g.playing and g.story.now.id == "wake", "new game starts")
+	await read_on()
+	check(g.busy == 0 and g.ui.goal_label.text == "Check the forum", "first goal is given after the talking")
+	check("A" in Controls.key("use"), "hints name the controller's buttons")
+	var from := g.norb.position
+	stick(Vector2(0.7, 0.7))
+	await frames(30)
+	stick(Vector2.ZERO)
+	await frames(4)
+	check(g.norb.position.distance_to(from) > 0.6, "the stick walks him")
+	await press(JOY_BUTTON_B)
+	check(g.norb.sneaking, "B sneaks")
+	await press(JOY_BUTTON_B)
+	check(not g.norb.sneaking, "B again stands up")
+	await press(JOY_BUTTON_Y)
+	check(page() is Mini.Bag, "Y opens his pockets")
+	await press(JOY_BUTTON_B)
+	await frames(4)
+	check(page() == null and not g.norb.sneaking and g.busy == 0, "B shuts them, and only that")
+	await press(JOY_BUTTON_START)
+	check(get_tree().paused and page() is Mini.Menu, "start pauses")
+	await press(JOY_BUTTON_DPAD_DOWN)
+	await press(JOY_BUTTON_A)
+	check(page().head == "SETTINGS", "settings open")
+	for i in 3:
+		await press(JOY_BUTTON_DPAD_DOWN)
+	var was: int = Settings.pixels
+	await press(JOY_BUTTON_DPAD_RIGHT)
+	check(Settings.pixels != was, "right changes a setting")
+	while Settings.pixels != was:
+		await press(JOY_BUTTON_DPAD_RIGHT)
+	await press(JOY_BUTTON_B)
+	await frames(3)
+	check(page() is Mini.Menu and page().head != "SETTINGS", "B goes back to the pause page")
+	await press(JOY_BUTTON_B)
+	await frames(3)
+	check(not get_tree().paused and page() == null and not g.norb.sneaking, "B goes back to the game")
+	g.norb.position = g.place.spots["chair"] + Vector3(0.4, 0, 0.6)
+	g.norb.turn(PI, true)
+	await frames(3)
+	check(g.near == "pc", "the computer is in reach: " + g.near)
+	await press(JOY_BUTTON_A)
+	await frames(40)
+	check(page() is Mini.Computer, "A sits him down at the computer")
+	await press(JOY_BUTTON_A)
+	check(page().open, "A opens a post")
+	await press(JOY_BUTTON_B)
+	await press(JOY_BUTTON_DPAD_RIGHT)
+	check(page().app == 1, "right turns to the mail")
+	await press(JOY_BUTTON_B)
+	await read_on()
+	await frames(5)
+	check(g.story.now.id == "pie" and G.follow == "pie", "the first case opens")
+	await press(JOY_BUTTON_LEFT_SHOULDER)
+	check(page() is Cases.Files, "LB opens the case files")
+	await press(JOY_BUTTON_RIGHT_SHOULDER)
+	await frames(3)
+	check(page() is Mini.Board, "RB turns to The Board")
+	await press(JOY_BUTTON_B)
+	await frames(4)
+	check(page() == null and g.busy == 0, "B puts them away")
+
+
+func small_games() -> void:
+	var score := [-1.0]
+	var run := func(m: Mini) -> void:
+		score[0] = -1.0
+		score[0] = await g.play(m)
+	run.call(Mini.Radio.new({"at": 64.0, "fine": 0.7, "from": 22.0}))
+	for i in 3000:
+		var m := page() as Mini.Radio
+		if m == null or m.ended:
+			break
+		stick(Vector2(clampf((64.0 - m.dial) * 0.5, -1, 1), clampf((m.fine - 0.7) * 8.0, -1, 1)))
+		await frames(1)
+	stick(Vector2.ZERO)
+	await frames(60)
+	check(score[0] == 1.0, "the radio can be tuned with the stick")
+	run.call(Mini.Eyes.new())
+	var t := 0
+	for i in 3600:
+		var m := page() as Mini.Eyes
+		if m == null or m.ended:
+			break
+		t = i
+		stick((-m.gaze / 60.0).limit_length(1.0) if i % 24 > 8 else Vector2.ZERO) # a slow hand
+		await frames(1)
+	stick(Vector2.ZERO)
+	await frames(60)
+	check(score[0] == 1.0, "eye contact can be held, in %d seconds" % (t / 60))
+	run.call(Mini.Timing.new({"title": "T", "rounds": [["a", 0.2, 1.0], ["b", 0.1, 1.2]]}))
+	for i in 1200:
+		var m := page() as Mini.Timing
+		if m == null or m.ended:
+			break
+		if m.pause <= 0.0 and absf(m.at() - m.places[m.n]) < 0.03:
+			await press(JOY_BUTTON_A)
+		await frames(1)
+	await frames(60)
+	check(score[0] == 1.0, "the needle can be stopped in the green")
+	run.call(Mini.Bowl.new())
+	for i in 4000:
+		var m := page() as Mini.Bowl
+		if m == null or m.ended:
+			break
+		if (m.state == 0 and absf(m.aim) < 0.02) or (m.state == 1 and m.power > 0.95):
+			await press(JOY_BUTTON_A)
+		await frames(1)
+	await frames(30)
+	check(score[0] >= 0.5, "three frames of bowling finish, score %s" % score[0])
+
+
+func sneaking() -> void:
+	await jump("sneak1")
+	check(g.guards.size() == 2, "guards are on duty")
+	var q: Dictionary = g.guards[0]
+	g.norb.position = g.place.nearest_free(q.p.position + q.p.facing() * 1.6)
+	await frames(4)
+	var saw := false
+	for i in 240:
+		await frames(1)
+		if g.alarm > 0.1:
+			saw = true
+		if g.busy > 0:
+			break
+	check(saw and g.busy > 0, "standing in front of a guard gets him caught")
+	await read_on()
+	await frames(60)
+	check(g.busy == 0 and g.place.room_of(g.norb.position) == g.place.room_of(g.place.spots["cell"]), "and walked back to his cell")
+	q = g.guards[0]
+	g.norb.position = g.place.nearest_free(q.p.position - q.p.facing() * 1.3)
+	await frames(2)
+	var e := InputEventJoypadButton.new()
+	e.button_index = JOY_BUTTON_X
+	e.pressed = true
+	Input.parse_input_event(e)
+	for i in 240:
+		await frames(1)
+		if q.sleep > 0.0:
+			break
+	e = e.duplicate()
+	e.pressed = false
+	Input.parse_input_event(e)
+	check(q.sleep > 0.0, "holding X behind a guard explains him to sleep")
+	await frames(20)
+	g.norb.position = g.place.nearest_free(g.place.things["hide1"].at + Vector3(0, 0, 0.9))
+	await frames(3)
+	if g.busy == 0:
+		await press(JOY_BUTTON_A)
+		check(g.locker != "" and not g.norb.visible, "A hides him in a locker")
+		await press(JOY_BUTTON_A)
+		check(g.locker == "" and g.norb.visible, "and lets him out")
+
+
+func saving() -> void:
+	await jump("buy")
+	check(G.has("cash"), "jumping ahead brings the right things")
+	await press(JOY_BUTTON_START)
+	await press(JOY_BUTTON_DPAD_DOWN)
+	await press(JOY_BUTTON_DPAD_DOWN)
+	await press(JOY_BUTTON_A)
+	await frames(80)
+	check(not g.playing and page() is Game.TitlePage and page().rows.size() == 4, "back to the title, with a game to continue")
+	G.wipe()
+	await press(JOY_BUTTON_A)
+	await frames(90)
+	await read_on()
+	check(g.playing and g.story.now.id == "buy" and G.has("cash") and G.place == "pudding", "continue picks up where he was")
+	await press(JOY_BUTTON_START)
+	await press(JOY_BUTTON_DPAD_UP)
+	check(page().at_ == 3, "the menu wraps round")
+	await press(JOY_BUTTON_B)
+	await frames(4)

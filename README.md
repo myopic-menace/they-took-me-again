@@ -1,2 +1,40 @@
-# They Took Me Again
-A comedy adventure for PC and Steam Deck, made with Godot 4.8.
+# The Basement Files
+
+A comedy adventure for PC and Steam Deck. Norb Plunkett, 34, lives in his mother's basement and investigates
+everything: the pies, the pigeons, the mayor, the tenders. Then the thing he was right about comes and gets him.
+
+Made with Godot 4.8. The look is real 3D, drawn small and shown large. Every object, person, sound, tune and voice
+is made by code in this repository; there are no image files.
+
+**Spoilers:** both mysteries are written down in `game/story.gd`, `game/cases.gd` and `docs/story-SPOILERS.md`.
+
+## Where things are
+
+| | |
+|---|---|
+| `game/story.gd` | the main story, as a list of steps: where, what to do, what changes |
+| `game/wednesday.gd` | the Route 9 chapter of the story, and its pipe puzzle |
+| `game/cases.gd` | the town's conspiracies, and the page that lists them |
+| `game/places.gd`, `places2.gd`, `place.gd` | every map, and how a place works: walls, doors, sight, walking |
+| `game/props*.gd`, `kit.gd` | every object, built from simple shapes |
+| `game/person.gd`, `cast.gd` | how people are built and move, and who looks like what |
+| `game/game.gd` | the game itself: walking, guards, photos, menus, and the verbs the story uses |
+| `game/mini.gd` | small games and full pages: radio, eye contact, bowling, computer, The Board, pockets |
+| `game/ui.gd`, `stage.gd`, `shaders/` | panels and talking; camera, light and the pixel look |
+| `game/sound.gd` | sounds, tunes and voices |
+| `art/src/build_audio.py` | makes every sound and tune |
+| `art/src/build_voices.py` | speaks every line (run it after changing any words) |
+
+## Checking it
+
+- `tools/play_through.sh`: a robot plays the whole story and every town case.
+- `godot --headless --fixed-fps 60 --path game res://tests/hands.tscn`: a pretend controller works the menus, small games, sneaking and saves.
+- `godot --headless --path game -s res://tests/reach.gd`: everything on every map can be walked to.
+- `godot --path game -- --robot --from=sneak1 --until=board --film=/tmp/pictures`: pictures of every scene. Step names are in `story.gd`.
+- `godot --path game -- --from=arrive`: start playing at any step.
+
+## Releasing
+
+Raise the version in `game/project.godot` and `game/game.gd`, add `docs/changelog/<version>.md`, and merge to main.
+The Release workflow builds the zip and publishes it once per version. `release/install-basement-files.sh` is the
+installer that travels inside it.
