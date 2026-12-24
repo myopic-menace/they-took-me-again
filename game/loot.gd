@@ -363,6 +363,9 @@ class Rummage extends Mini:
 				var it: Array = [hat[1], hat[2], "hat"] if not hat.is_empty() else Loot.FINDS[list[i]]
 				Loot.icon(self, q.position + Vector2(42, 42), list[i])
 				text(q.position + Vector2(86, 28), it[0], 23, UI.AMBER if it[2] != "hat" else Color("ff9ad8"), Kit.bold)
+				if it[2] != "hat": # what sort of thing it is, the same word as in the coat
+					var kind: String = Uses.of(list[i]).kind
+					text(Vector2(q.end.x - 12 - Kit.bold.get_string_size(kind, HORIZONTAL_ALIGNMENT_LEFT, -1, 17).x, q.position.y + 26), kind, 17, Color(Uses.KINDS[kind][1]), Kit.bold)
 				draw_multiline_string(Kit.ui, q.position + Vector2(86, 51), it[1], HORIZONTAL_ALIGNMENT_LEFT, 524, 19, 2, UI.TEXT)
 			elif i == shown:
 				bar(q.position + Vector2(86, 36), 460, clock / EACH, UI.DIM)
@@ -409,13 +412,19 @@ class Pockets extends Mini:
 	var said := ""
 	var sheet: Texture2D = Art.pic("prints")
 	var filling := false # in the form about himself
+	var _sorted: Array = []
+	var _known := -1
+	var off: Array = [] # where he's taking something, once this is shut: see Uses.go()
+
+	func begin() -> void:
+		page = int(o.get("page", 0))
 
 	func auto() -> void:
 		end()
 
 	func list() -> Array:
 		if page == 0:
-			return G.items
+			return G.items + Uses.carried()
 		if page == 3:
 			return Medals.LIST.keys()
 		if page == 5: # what he's found comes first
@@ -425,7 +434,10 @@ class Pockets extends Mini:
 		if page == 4:
 			return Traits.SKILLS.map(func(q: Array) -> String: return q[0]) + G.traits + (["dreams"] if Dreams.dreamed() > 0 else []) + (["study"] if Study.learned() > 0 else [])
 		if page == 1:
-			return Loot.FINDS.keys().filter(func(k: String) -> bool: return int(G.finds.get(k, 0)) > 0)
+			if _known != G.finds.hash(): # it's asked for every frame
+				_known = G.finds.hash()
+				_sorted = Uses.sorted()
+			return _sorted
 		return Chores.REWARDS.filter(func(r: Array) -> bool: return r[4] == "hat" and r[0] in G.owned).map(func(r: Array) -> String: return r[0]) + Loot.HATS.map(func(h: Array) -> String: return h[0])
 
 	func _input(e: InputEvent) -> void:
@@ -453,7 +465,7 @@ class Pockets extends Mini:
 		else:
 			return
 		get_viewport().set_input_as_handled()
-		if at_ != was: said = ""
+		if at_ != was and list().size() == n: said = "" # it was about the last one, unless he has just eaten it
 		top = clampi(top, at_ / 4 - 3, at_ / 4)
 
 	func turn(k: int) -> void:
@@ -466,10 +478,18 @@ class Pockets extends Mini:
 	func choose() -> void:
 		said = ""
 		var l := list()
-		if at_ >= l.size() or page == 0:
-			if page == 0: end()
+		if at_ >= l.size():
 			return
 		var id: String = l[at_]
+		if does() == "Take it there":
+			off = Uses.thing(id).to if page == 0 else Uses.of(id).to
+			end()
+			return
+		if page == 0:
+			if id == "torch":
+				G.flags["torch_on"] = not G.did("torch_on")
+				Sound.play("tick")
+			return
 		if page == 5:
 			if not G.looked.has("pr_" + id):
 				said = "I haven't read that one. I can FEEL it."
@@ -497,7 +517,8 @@ class Pockets extends Mini:
 			return
 		if page == 1:
 			if Loot.FINDS[id][2] != "food":
-				said = "I'm not eating that. AGAIN."
+				said = Uses.fiddle(id)
+				Sound.play("item", -8.0)
 				return
 			G.finds[id] = int(G.finds[id]) - 1
 			G.fizz = minf(1.0, G.fizz + 0.35 * Traits.food())
@@ -521,7 +542,12 @@ class Pockets extends Mini:
 		if at_ >= l.size(): return ""
 		var id: String = l[at_]
 		match page:
-			1: return "Eat" if Loot.FINDS[id][2] == "food" else ""
+			0:
+				if id == "torch": return "Turn it off" if G.did("torch_on") else "Turn it on"
+				return "Take it there" if Uses.can_go(Uses.thing(id).to) else ""
+			1:
+				var u := Uses.of(id)
+				return "Eat" if u.kind == "EAT" else "Take it there" if Uses.can_go(u.to) else "Have a look at it"
 			2: return "" if id not in G.owned else "Take off" if G.looks.get("pick", "") == id else "Wear"
 			4: return "Fill in the form" if G.traits.is_empty() else ""
 			5: return "Read" if G.looked.has("pr_" + id) else ""
@@ -545,7 +571,7 @@ class Pockets extends Mini:
 		var out: PackedStringArray = []
 		var line := ""
 		for w in name_.split(" "):
-			if (line + " " + w).strip_edges().length() > 13 and line != "":
+			if line != "" and Kit.ui.get_string_size(line + " " + w, HORIZONTAL_ALIGNMENT_LEFT, -1, 17).x > 108.0:
 				out.append(line)
 				line = w
 			else:
@@ -601,19 +627,30 @@ class Pockets extends Mini:
 				for p in Traits.TOP if sk else 0:
 					draw_rect(Rect2(r.position + Vector2(11 + p * 10, 64), Vector2(8, 12)), Color("9ad0ff") if p < Traits.level(id) else Color("33383c"))
 			elif page == 0:
-				label(r, G.ITEMS.get(id, ["?", ""])[0], UI.TEXT, 60.0)
+				label(r, Uses.thing(id).name, UI.TEXT, 60.0)
 			elif page == 1:
-				draw_set_transform(r.position + Vector2(60, 30), 0.0, Vector2(0.8, 0.8))
+				draw_set_transform(r.position + Vector2(66, 30), 0.0, Vector2(0.7, 0.7))
 				Loot.icon(self, Vector2.ZERO, id)
 				draw_set_transform(Vector2.ZERO)
 				label(r, Loot.FINDS[id][0], UI.TEXT, 82.0)
+				var kind: String = Uses.of(id).kind
+				text(r.position + Vector2(6, 19), kind, 15, Color(Uses.KINDS[kind][1]), Kit.bold)
 				if int(G.finds[id]) > 1: text(r.position + Vector2(92, 22), "x%d" % int(G.finds[id]), 17, UI.AMBER)
 			else:
 				var mine: bool = id in G.owned
 				label(r, name_of(id) if mine else "?", (UI.GREEN if G.looks.get("pick", "") == id else UI.TEXT) if mine else UI.DIM, 60.0)
 		var x := area.position + Vector2(562, 122)
 		if l.is_empty(): draw_multiline_string(Kit.ui, x, "Lint. High quality lint." if page == 0 else "Nothing yet. Try other people's drawers.", HORIZONTAL_ALIGNMENT_LEFT, 296, 22, 4, UI.TEXT)
-		if at_ < l.size():
+		if at_ < l.size() and page < 2: # what it is, and what to do with it
+			var id: String = l[at_]
+			var u := Uses.of(id) if page == 1 else Uses.thing(id)
+			var kind: Array = Uses.KINDS[u.kind if page == 1 else "STORY"]
+			x.y = para(x, Loot.FINDS[id][0] if page == 1 else u.name, 26, UI.AMBER, 2, Kit.bold) + 6
+			if u.say != "":
+				x.y = para(x, kind[0], 21, Color(kind[1]), 1, Kit.bold)
+				para(x, u.say, 21, UI.TEXT, Uses.LINES)
+			para(Vector2(x.x, does_at().end.y + 30), said if said != "" else Loot.FINDS[id][1] if page == 1 else u.words, 21, UI.GREEN if said != "" else UI.DIM, 5)
+		elif at_ < l.size():
 			var it: Array
 			var id: String = l[at_]
 			if page == 5: it = [Prints.LIST[id][0], "%d of %d found" % [Prints.found(), Prints.LIST.size()]] if G.looked.has("pr_" + id) else ["Something to read", Prints.rough(id)]
@@ -623,16 +660,21 @@ class Pockets extends Mini:
 			elif page == 4 and id == "study": it = ["\"Humans: A First Draft\"", "\n".join(range(Study.LIST.size()).filter(Study.known).map(func(k: int) -> String: return Study.LIST[k][2]))]
 			elif page == 4 and at_ < Traits.SKILLS.size(): it = ["%s: %d" % [Traits.SKILLS[at_][1], Traits.level(id)], Traits.SKILLS[at_][2]]
 			elif page == 4: it = [Traits.find(id)[1], Traits.find(id)[3] + "\n\n" + Traits.find(id)[4]]
-			elif page == 0: it = G.ITEMS.get(id, ["?", ""])
-			elif page == 1: it = Loot.FINDS[id]
 			elif id in G.owned: it = [name_of(id), words_of(id)]
 			else: it = ["A hat I haven't got", "It's out there. " + hint(id)]
 			draw_multiline_string(Kit.bold, x, it[0], HORIZONTAL_ALIGNMENT_LEFT, 296, 26, 2, UI.AMBER)
 			if said == "": draw_multiline_string(Kit.ui, x + Vector2(0, 66), it[1], HORIZONTAL_ALIGNMENT_LEFT, 296, 22, 8 if doing == "" else 5, UI.TEXT)
-		if said != "":
+		if said != "" and page > 1:
 			draw_multiline_string(Kit.ui, x + Vector2(0, 66), said, HORIZONTAL_ALIGNMENT_LEFT, 296, 22, 5, UI.GREEN)
 		for q: Array in [[348, "Medals: %d of %d" % [Medals.won(), Medals.LIST.size()]], [396, "Hats: %d of %d" % [Loot.hats_found(), Loot.HATS.size()]], [420, "Kinds of thing found: %d of %d" % [G.finds.size(), Loot.FINDS.size()]], [444, "Cases closed: %d of %d" % [Cases.closed(), Cases.LIST.size()]], [372, "Unexplained: %d of %d" % [Life.odd_count(), Life.ODD.size()]], [468, "Oddities photographed: %d of %d" % [G.photos.size(), Story.ODDITIES.size()]]]:
-			text(area.position + Vector2(562, q[0] + 24), q[1], 20, UI.DIM)
+			if page > 1: text(area.position + Vector2(562, q[0] + 24), q[1], 20, UI.DIM)
+		if page == 1: text(area.position + Vector2(562, 502), "Kinds of thing found: %d of %d" % [G.finds.size(), Loot.FINDS.size()], 20, UI.DIM)
+
+	## Words over as many lines as they need. Where the next ones go.
+	func para(at: Vector2, s: String, px: int, c: Color, most: int, f: Font = null) -> float:
+		var ff := f if f else Kit.ui
+		draw_multiline_string(ff, at, s, HORIZONTAL_ALIGNMENT_LEFT, 296, px, most, c)
+		return at.y + minf(ff.get_multiline_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, 296, px).y, ff.get_height(px) * most)
 
 	func name_of(id: String) -> String:
 		for r: Array in Chores.REWARDS:

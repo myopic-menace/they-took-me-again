@@ -807,6 +807,13 @@ func shortcuts() -> bool:
 	return can_hurry() and not Otherwise.lost(self)
 
 
+## What's in his coat, and off to wherever he's taking some of it.
+func _coat() -> void:
+	var m := Loot.Pockets.new()
+	await play(m)
+	if not m.off.is_empty(): await Uses.go(m.off)
+
+
 ## The map, and wherever he points at on it.
 func _map() -> void:
 	var m := Atlas.new()
@@ -1558,7 +1565,7 @@ func _unhandled_input(e: InputEvent) -> void:
 	elif e.is_action_pressed("g_map") and not Atlas.notes(place.key).is_empty():
 		_map()
 	elif e.is_action_pressed("g_bag"):
-		play(Loot.Pockets.new())
+		_coat()
 	elif e.is_action_pressed("g_board"):
 		papers("board" if story.now.id == "board" or not G.did("files") else "book" if Petty.on() and G.follow == "petty" else "secrets" if Secrets.on() and G.follow == "hiding" else "files")
 	elif e.is_action_pressed("g_torch") and G.has("torch") and G.hero == "Norb":
