@@ -447,7 +447,7 @@ func _use(id: String) -> void:
 			if int(G.cases.get("rustle", 0)) < 0 and Loot.count() >= 8 and "raccoonhat" not in G.owned:
 				await g.talk([["Norb", "He's looking at my pockets. He can HEAR the shiny things."]])
 				right = 0
-				var i := await g.ask(["Give him eight shiny things", "Keep walking"])
+				var i := await g.ask(["Give him eight shiny things. The ones I don't need go first", "Keep walking"])
 				right = -1
 				g.hush()
 				if i == 0:

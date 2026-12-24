@@ -291,7 +291,7 @@ static func _sell(s: Story, games: bool) -> void:
 	var again: bool = box().has("shelf_games" if games else "shelf")
 	box()["shelf_games" if games else "shelf"] = true
 	await g.say("Norb", ((Fresh.of(["I'm only LOOKING.", "I can hear them. They're SHRINK-WRAPPED, and I can hear them.", "One more. For BALANCE."]) if again else "Real games. In BOXES. You can smell the manual.") if games else Fresh.of(["The good shelf. It's still good.", "I'm just seeing if it's all still here.", "I've measured the basement. There's ROOM."]) if again else "This is the good shelf. I can tell. I stopped BREATHING.") + " (He's got $%d.)" % Purse.cash())
-	var i := await g.ask(l.map(func(q: Array) -> String: return "%s: $%d" % [q[1], q[2]]) + ["(Put his hands back in his pockets)"])
+	var i := await g.ask(l.map(func(q: Array) -> String: return "%s: $%d" % [q[1], q[2]]) + ["(Keep his $%d)" % Purse.cash()])
 	g.hush()
 	g.loose()
 	if i < 0 or i >= l.size(): return
