@@ -220,7 +220,7 @@ const AFTER := [["I'd like that in WRITING.", "Another one. I've got a gift. It'
 # ================================================================ starting one
 
 static func chat(s: Story, who: String) -> Array:
-	if G.hero != "Norb" or G.chapter < 2 or not s.g.can_hurry() or not s.g.place.folk.has(who) or who.begins_with("Guard"): return []
+	if G.hero != "Norb" or G.chapter < 2 or not Pace.open("debate") or not s.g.can_hurry() or not s.g.place.folk.has(who) or who.begins_with("Guard"): return []
 	return [["Well, ACTUALLY... (debate)", Debate.start.bind(s, who)]]
 
 

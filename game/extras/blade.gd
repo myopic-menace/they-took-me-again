@@ -52,7 +52,7 @@ static func by(gentle: float, regular: float) -> float:
 
 
 static func ready() -> bool:
-	return G.did("files") and G.hero == "Norb" and G.special == ""
+	return G.did("files") and G.hero == "Norb" and G.special == "" and Pace.open("blade")
 
 
 static func done() -> int:
@@ -96,11 +96,8 @@ static func people(p: Place) -> void:
 		p.put("bl_tape", at.x, at.z, 30, {"n": k + 1}, {"id": "bl_tape", "name": "A video tape", "free": true, "reach": 1.3})
 
 
-## The once, a while after he's back home: somebody tells him about the box.
-static func tick(g: Game, _dt: float) -> void:
-	if g.place == null or g.place.key != "pudding" or box().has("told") or box().get("got", false) or not ready(): return
-	box()["told"] = true
-	g.ui.toast("Something came for Norb", "A long box, at the top of the driveway. Mom signed for it.", Color("ffb070"))
+## Somebody tells him about the box.
+const NEWS := {"blade": {"when": ["photos", 4], "in": "pudding", "thing": "bl_box", "say": ["Something came for Norb", "A long box, at the top of the driveway. Mom signed for it."], "c": "ffb070"}}
 
 
 static func _dojo(p: Place) -> void:

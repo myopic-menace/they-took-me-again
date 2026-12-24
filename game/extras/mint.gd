@@ -126,7 +126,7 @@ static func sub(k: String) -> Dictionary:
 
 
 static func ready() -> bool:
-	return G.did("files") and G.hero == "Norb" and G.special == ""
+	return G.did("files") and G.hero == "Norb" and G.special == "" and Pace.open("mint")
 
 
 static func have(n: int) -> int:

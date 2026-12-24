@@ -104,12 +104,11 @@ static func play(which: String) -> Mini:
 
 # ================================================================ who's about
 
+const NEWS := {"homes": {"when": ["card", 6], "in": "pudding", "thing": "hm_lane", "after": ["shop", "book"], "say": ["Teaspoon Court", "There's a street behind the bus stop. Seven houses. I'm its Neighborhood Watch. I've never been ASKED."]}}
+
 static func people(p: Place) -> void:
 	if p.key == "pudding" and Workshop.ready(Game.me.story):
 		if not p.things.has("hm_lane"): p.put("hm_lane", 54.0, 33.6, 0, {}, {"id": "hm_lane", "name": "Teaspoon Court", "reach": 2.0})
-		if at("told") == 0 and Workshop.at("book") > 0:
-			put("told")
-			Game.me.ui.toast("Teaspoon Court", "There's a street behind the bus stop. Seven houses. I'm its Neighborhood Watch. I've never been ASKED.", UI.AMBER)
 	if p.key != "hm_court": return
 	_in = ""
 	_owner = ""
