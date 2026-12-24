@@ -92,7 +92,7 @@ func steps() -> Array:
 			g.hush()
 			g.loose(),
 		"on": {"@Gate Vleem": func() -> void:
-				await talk([["Gate Vleem", "Welcome to Ohioland! The most Ohio you can have with your shoes off!"], ["Norb", "I'm FROM Ohio."], ["Gate Vleem", "That's the spirit! Staff go round the side."], ["Norb", "I'm not staff. I'm a HUMAN."], ["Gate Vleem", "Wow. That's really good. The sweating, and everything."], ["Gate Vleem", "You're the new Norb! Norb Number Four. You're late. Here's your badge."],
+				await talk([["Gate Vleem", "Welcome to Ohioland! The most Ohio you can have with your shoes off!"], ["Norb", "I'm FROM Ohio."], ["Gate Vleem", "That's the spirit! Staff go round the side."], ["Norb", "I'm not staff. I'm a HUMAN."], ["Gate Vleem", "Wow. That's really good. The pointing, and everything."], ["Gate Vleem", "You're the new Norb! Norb Number Four. You're late. Here's your badge."],
 					["Norb", "The new WHAT?"], ["Gate Vleem", "Auditions are at three. Your beard's coming off at the side."], ["Norb", "That's my FACE."], ["Gate Vleem", "Never breaks character. LOVE it."]])
 				Sound.play("item")
 				_open()
@@ -225,7 +225,7 @@ func _fix(flag: String, id: String, lines: Array) -> void:
 
 func _audition() -> void:
 	if G.did("oh_fourth"): return
-	await talk([["Director Vlan", "Norbs! On the stage! We open TOMORROW! Give me your BEST!"], ["Norb #1", "WELL, ACTUALLY. MY MOTHER IS UPSTAIRS."], ["Norb #2", "I am in a BASEMENT. I have a HAT."], ["Norb #3", "...Tender."], ["Norb", "That last one's pretty GOOD."], ["Director Vlan", "And you! Number Four! You've got the look. You've got the smell. Let's see if you can ACT."]])
+	await talk([["Director Vlan", "Norbs! On the stage! We open TOMORROW! Give me your BEST!"], ["Norb #1", "WELL, ACTUALLY. MY MOTHER IS UPSTAIRS."], ["Norb #2", "I am in a BASEMENT. I have a HAT."], ["Norb #3", "...Tender."], ["Norb", "That last one's pretty GOOD."], ["Director Vlan", "And you! Number Four! You've got the look. You've got the SLOUCH. Let's see if you can ACT."]])
 	g.lock()
 	await say("Director Vlan", "It's two in the afternoon. What does Norb DO?")
 	await g.ask(["Go back to sleep", "Check the forum", "Put on a hat, and go back to sleep"])

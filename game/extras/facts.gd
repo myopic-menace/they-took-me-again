@@ -109,7 +109,7 @@ const FACTS := [
 	["moon", "It weighs a sixth of what it should up here. My ARGUMENTS still land."],
 	["basement", "A basement's the only room that's holding the others UP."],
 	["basement", "Bread starts to go stale the moment you look at it. That's PHYSICS."],
-	["basement", "A shower wastes seventeen gallons. I'm basically a HERO."],
+	["basement", "The first bug in a computer was a MOTH. They taped it in the book. That's how you keep RECORDS."],
 	["con", "Humans blink fifteen times a minute. It's for PRIVACY."],
 	# somebody
 	["@Mom", "Laundry shrinks because it's SCARED, Mother. Of the big one. With the door."],

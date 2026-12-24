@@ -1,14 +1,14 @@
 class_name Lair
 extends RefCounted
 ## The lair: his end of the basement, done up. Things to find and buy, put down wherever he likes, a throne that
-## grows, a fort made of snacks, a smell with a rating, and seven guests who all want something different.
+## grows, a fort made of snacks, air with a rating, and seven guests who all want something different.
 ## Kept in Extras.box("lair"): "own" {thing: true}, "at" {thing: [x, z, turn]}, "throne" and "fort" 0 to 5,
 ## "crates" {number: true}, "cleaned" {what: the second he did it}, "sniffs" how many times, "guests" {who: true},
 ## "sets" {set: true} once they've been out together, "issue" magazine covers so far, "post" the second the next one comes.
 ## A thing never goes down where it would stop him getting to anything else, so no arrangement can block the story.
 
 const HATS := [["lr_crown", "The Paper Crown", "From a children's meal. Mom kept it since 1991. It still fits. THAT'S the sad part.", "won"]]
-const MEDALS := {"lr_king": ["Lord Of The Basement", "I've had seven guests. SEVEN. That's six more than ever.", "Impress everybody who comes to see the lair."], "lr_fort": ["Fort Crunch", "It'll stand for a thousand years. Or until somebody wants a chip.", "Finish the snack fort."], "lr_sets": ["Interior Decorator", "It's all about the FLOW. The flow's blocked by a tub.", "Put out seven matching sets, one time or another."], "lr_cover": ["Cover Star", "Ten covers. My mother's got them ALL. The mailman's got one.", "Be on the front of Modern Basement, every issue."], "lr_air": ["Fresh Air", "I can't smell ANYTHING. Is this what it's like for YOU people?", "Get the smell down to nothing."]}
+const MEDALS := {"lr_king": ["Lord Of The Basement", "I've had seven guests. SEVEN. That's six more than ever.", "Impress everybody who comes to see the lair."], "lr_fort": ["Fort Crunch", "It'll stand for a thousand years. Or until somebody wants a chip.", "Finish the snack fort."], "lr_sets": ["Interior Decorator", "It's all about the FLOW. The flow's blocked by a tub.", "Put out seven matching sets, one time or another."], "lr_cover": ["Cover Star", "Ten covers. My mother's got them ALL. The mailman's got one.", "Be on the front of Modern Basement, every issue."], "lr_air": ["Fresh Air", "I felt a DRAFT. I've never had my own draft before.", "Get the basement as fresh as it goes."]}
 const ROOM := Rect2(1, 1, 9, 9)
 ## Everything: [id, name, where ("floor", "wall", "flat"), points (0 if it's found), majesty, comfort, weirdness, smell, what he says about it]
 const THINGS := [
@@ -16,8 +16,8 @@ const THINGS := [
 	["fern", "Plastic fern", "floor", 1, 1, 2, 0, 0, "I water it. It seems rude not to."],
 	["candle", "Candle: Grandpa's Garage", "floor", 1, 0, 2, 0, -12, "Oil, sawdust, and a radio that's always on low. It's the best one they do."],
 	["lights", "String lights", "wall", 1, 1, 3, 0, 0, "One bulb went, so they all went. I replaced sixty bulbs. It was the plug."],
-	["fan", "Box fan", "floor", 1, 0, 1, 0, -12, "It doesn't get RID of the smell. It gives it somewhere to be."],
-	["trees", "Sixteen little paper trees", "wall", 1, 0, 0, 1, -14, "One's for a car. Sixteen's for a LIFESTYLE."],
+	["fan", "Box fan", "floor", 1, 0, 1, 0, -12, "It's the same air. It just feels like it's got PLANS."],
+	["trees", "Sixteen little paper trees", "wall", 1, 0, 0, 1, -14, "One's for a car. Sixteen's a FOREST."],
 	["globe", "Globe", "floor", 2, 2, 0, 2, 0, "It's got one country too many. I've counted. I've written to the COUNTRY."],
 	["knight", "Suit of armor", "floor", 3, 5, 0, 1, 0, "He's got one arm. He's never complained. That's CHIVALRY."],
 	["couch", "Half a couch", "floor", 0, 0, 4, 1, 6, "It's the left half. The right half's with HER."],
@@ -28,9 +28,9 @@ const THINGS := [
 	["fishy", "A fish on a board", "wall", 0, 1, 0, 3, 4, "You press the button, and he sings. I've lost the button. He still sings."],
 	["stain", "Rug in the shape of a stain", "flat", 0, 0, 3, 1, 0, "It's covering a stain. In the shape of a RUG."],
 	["signal", "Traffic light", "floor", 0, 1, 0, 3, 0, "It still works. I waited eleven minutes to get to bed."],
-	["tub", "A bathtub", "floor", 0, 1, 3, 2, -6, "I don't WASH in it. I'm not a duke. I THINK in it."],
+	["tub", "A bathtub", "floor", 0, 1, 3, 2, -6, "There's no taps. It isn't for WASHING. I THINK in it."],
 	["tapestry", "Tapestry of a hunt", "wall", 2, 4, 1, 0, 0, "Six men and a dog, chasing a pig. If you look closely, the pig's WINNING."],
-	["portrait", "Portrait of him", "wall", 3, 5, 0, 1, 0, "I posed for it. The painter asked me to stop EATING. I said that's how he'll know me."],
+	["portrait", "Portrait of him", "wall", 3, 5, 0, 1, 0, "I posed for it. The painter asked me to stop TALKING. I said nobody'd know who it WAS."],
 	["map", "Map of the county, with string", "wall", 1, 1, 0, 2, 0, "The red string means it's connected. The blue string means I ran out of red."],
 	["disco", "Mirror ball", "flat", 2, 1, 1, 3, 0, "Sixty little mirrors. I'm in ALL of them."],
 	["moat", "The Moat", "flat", 1, 3, 1, 1, 0, "It's a blue rug. You have to go AROUND. I can't stop you. But you'd KNOW."],
@@ -94,13 +94,13 @@ const ISSUES := [
 	["The Glow Issue", {"lamps": 4}, "Dear reader: show us your lamps. All your lamps.", "\"Our photographer has asked for the afternoon off, and an eye test.\""],
 	["Less Is Less", {"few": 3, "c": 5}, "Dear reader: three things. No more. Still comfortable, please.", "\"He let go of so much. You can see it in the pile behind the door.\""],
 	["Walls: The Other Floor", {"walls": 5}, "Dear reader: have you looked at your walls? Put something on them.", "\"At last, a room you can bump into on purpose.\""],
-	["Breathe", {"s": 25}, "Dear reader: this issue is scented. Yours should not be.", "\"We smelled nothing. We've framed it.\""],
+	["Breathe", {"s": 25}, "Dear reader: a draft is only a room saying hello.", "\"We breathed in every corner. They were all good.\""],
 	["Castles Of The Midwest", {"m": 24}, "Dear reader: is there a KING down there?", "\"There is a man in a chair. We bowed. We don't know why.\""],
 	["Weird Is The New Beige", {"w": 26}, "Dear reader: frighten us.", "\"We've sent the picture to a professional.\""],
 	["A Matching Set", {"sets": 2}, "Dear reader: two whole sets, at once. Anybody can own a cone.", "\"It all goes together. We don't know where, but it goes together.\""],
 	["The Big One", {"many": 22}, "Dear reader: EVERYTHING. We've got a fold-out page.", "\"There's a floor in there somewhere. Congratulations to everybody.\""],
 ]
-const ASKS := {"m": "Majesty %d", "c": "Comfort %d", "w": "Weirdness %d", "s": "Smell %d or less", "curb": "%d things off a curb", "lamps": "%d things that glow", "few": "%d things out, at the most", "many": "%d things out", "walls": "%d things on the walls", "sets": "%d whole sets"}
+const ASKS := {"m": "Majesty %d", "c": "Comfort %d", "w": "Weirdness %d", "s": "Stuffy %d or less", "curb": "%d things off a curb", "lamps": "%d things that glow", "few": "%d things out, at the most", "many": "%d things out", "walls": "%d things on the walls", "sets": "%d whole sets"}
 const CRATES := [["pudding", 16.0, 64.4], ["pudding", 46.0, 37.0], ["pudding", 100.0, 64.0], ["pudding", 80.0, 37.2], ["farm", 38.0, 20.0], ["east", 50.0, 29.0], ["east", 10.0, 46.4], ["mall", 20.0, 33.0], ["mall", 70.0, 33.0], ["fair", 30.0, 30.0]]
 const FLAVORS := ["Ranch Regret", "Extra Beige", "Cheese (Alleged)", "Sour Cream And Sorrow", "Barbecue, 4 PM", "Dill Or Nothing", "Pizza, Remembered", "Hot Lawn", "Plain, But Angry", "Mystery (It's Plain)"]
 const THRONE := [
@@ -111,14 +111,14 @@ const THRONE := [
 	[3, "Gold spray paint", "I did it indoors. I saw a horse. The horse called me \"sire\"."],
 ]
 const FORT := ["The foundation. It's crunchy.", "Walls. Real walls. Don't lean on the ranch.", "A gate. It's a flap. You have to know which FLAP.", "Towers. For looking at the washing machine.", "A flag, and a roof. It's finished. It's got a better roof than the HOUSE."]
-const SMELLS := [[10, "Nothing. It's unsettling."], [25, "A Room"], [40, "Lived In"], [55, "Vintage"], [70, "Ripe"], [85, "Load Bearing"], [100, "Visible"]]
-## What there is to smell, and how much of it.
+const SMELLS := [[10, "Fresh. It's unsettling."], [25, "A Room"], [40, "Lived In"], [55, "Vintage"], [70, "Under A House"], [85, "Load Bearing"], [100, "Visible"]]
+## What makes it stuffy, and how much.
 const NOSE := {
-	"pizza": [24, "A slice, under the box, under the box. It had grown a small HAT."],
-	"clothes": [20, "A sock. It didn't bend. It SNAPPED."],
+	"pizza": [24, "An empty box, in an empty box, in an empty box. I stopped at the fourth. It might go DOWN."],
+	"clothes": [20, "A sweater, behind the heater. It's been drying since the SPRING. It's very dry."],
 	"cat": [16, "The Commander's been keeping a fish. For LEVERAGE."],
-	"cans": [10, "A can of Fizz with something living in it. It waved. I waved."],
-	"norb": [14, "It's me. This one's just me. I've sprayed it with something blue."],
+	"cans": [10, "Eleven cans, all still fizzing. It sounds like a very small AUDIENCE."],
+	"norb": [14, "It's my thinking cushion. I've been thinking on it since Monday. I've given it a SHAKE."],
 	"wall": [16, "It's behind the paneling. It's a ham. I don't remember a HAM."]}
 ## [who, what they need, hello, what they ask about a thing, happy, what they leave him]
 const GUESTS := [
@@ -130,7 +130,7 @@ const GUESTS := [
 	["Mrs. Hendershot", {"c": 11, "w": 11, "s": 40}, "So this is where the noises are.", "I've been wondering about that one. Since MARCH.", "I couldn't find anything wrong. I've been here an hour. I'm FURIOUS.", "lookout"],
 	["Mom", {"m": 15, "c": 14, "s": 30, "t": 5}, "Is it all right to come down, hon? I knocked. I always knock.", "And what's this one, sweetie?", "", ""],
 ]
-const NEED := {"m": ["Majesty", "It could be GRANDER in here."], "c": ["Comfort", "There's nowhere soft to sit."], "w": ["Weirdness", "It's a bit... normal."], "s": ["Smell", "It's the smell, hon. It said hello before you did."], "f": ["Snack fort", "I heard there was a FORT."], "t": ["Throne", "Is that chair finished?"]}
+const NEED := {"m": ["Majesty", "It could be GRANDER in here."], "c": ["Comfort", "There's nowhere soft to sit."], "w": ["Weirdness", "It's a bit... normal."], "s": ["Stuffy", "It's a bit close down here. Is there a window? ...No."], "f": ["Snack fort", "I heard there was a FORT."], "t": ["Throne", "Is that chair finished?"]}
 
 
 static func box() -> Dictionary:
@@ -304,7 +304,7 @@ static func people(p: Place) -> void:
 					sub("at").erase(q[0])
 		if sub("at").has("fort"): _put(p, "fort", sub("at").fort[0], sub("at").fort[1], sub("at").fort[2])
 	_throne(p)
-	if score().s > 85 and not p.things.has("lr_flies"): p.put("lr_flies", 4.7, 7.6, 0, {}, {"id": "lr_flies", "name": "The smell", "free": true, "look": "It's got a SHAPE now. I've named it Gerald. It answers.", "reach": 0.9})
+	if score().s > 85 and not p.things.has("lr_flies"): p.put("lr_flies", 4.7, 7.6, 0, {}, {"id": "lr_flies", "name": "The air", "free": true, "look": "It's so stuffy, it's got a SHAPE. I've named it Gerald. He's a good listener.", "reach": 0.9})
 
 
 ## He's got a plan.
@@ -549,7 +549,7 @@ static func _sniff(g: Game) -> void:
 	if n <= 10: box()["fresh"] = true
 	if num("sniffs") <= 5: G.points += 1
 	if n <= 85 and g.place.things.has("lr_flies"): g.place.remove("lr_flies")
-	g.ui.toast("Smell: %s (%d)" % [smell(n), n], "Mom left a Good Boy Point on the stairs." if num("sniffs") <= 5 else "It'll be back.", Color("ffb070"))
+	g.ui.toast("The air: %s (%d)" % [smell(n), n], "Mom left a Good Boy Point on the stairs." if num("sniffs") <= 5 else "It'll be back.", Color("ffb070"))
 
 
 ## Carrying it about, until it's down or put away again.
@@ -793,11 +793,11 @@ class Plan extends Mini:
 			if f < 5: l.append(["fort", "", "Snack fort: level %d" % (f + 1), "2 crates", "%d crate%s to use. They fall off trucks. All over the county." % [Lair.spare(), "" if Lair.spare() == 1 else "s"]])
 			if f > 0: l.append(["move", "", "Move the snack fort", "", "It's never moved in its LIFE. I'll need you to be brave."])
 			var s: int = Lair.score().s
-			l.append(["nose", "", "Find out what that smell is", "%d, %s" % [s, Lair.smell(s)], "Follow the nose. It's the only part of me that's TRAINED."])
+			l.append(["nose", "", "Find out why it's so stuffy", "%d, %s" % [s, Lair.smell(s)], "Follow the nose. It's the only part of me that's TRAINED."])
 			var i := Lair.num("issue")
 			if i < Lair.ISSUES.size():
 				var q: Array = Lair.ISSUES[i]
-				if G.seconds < float(Lair.box().get("post", 0.0)): l.append(["none", "", "Modern Basement", "in the mail", "The next issue's on its way. I've told the mailman to HURRY. He's told me things too."])
+				if G.seconds < float(Lair.box().get("post", 0.0)): l.append(["none", "", "Modern Basement", "in the mail", "The next issue's on its way. I've told the mailman to HURRY. He tipped his hat. I tipped mine."])
 				else:
 					var want := ""
 					for k: String in q[1]: want += ("" if want == "" else ", ") + Lair.ASKS[k] % q[1][k] + (" (it's %d)" % Lair.count(k) if k not in ["m", "c", "w"] else "")
@@ -934,7 +934,7 @@ class Plan extends Mini:
 			middle(area.position + Vector2(707, 454), q[1], 18, Color("1c1a1e") if Color(q[3]).get_luminance() > 0.3 else Color("f0ece0"), Kit.bold)
 		if l[at_][0] in ["thing", "buy", "cash"]:
 			var q := Lair.find(l[at_][1])
-			if q: text(area.position + Vector2(574, 470), "Majesty %d  Comfort %d  Weird %d%s" % [q[4], q[5], q[6], "  Smell %+d" % q[7] if q[7] != 0 else ""], 16, Color("a8c4e0"))
+			if q: text(area.position + Vector2(574, 470), "Majesty %d  Comfort %d  Weird %d%s" % [q[4], q[5], q[6], "  Stuffy %+d" % q[7] if q[7] != 0 else ""], 16, Color("a8c4e0"))
 
 
 # ================================================================ putting it down
@@ -1047,7 +1047,7 @@ class Sniff extends Mini:
 	var found: Array = []
 	var digs := 6
 	var holes: Array = []
-	var said := "Sniff about. Dig where it's WORST."
+	var said := "Sniff about. Dig where it's STUFFIEST."
 	var puff := 0.0
 	var over_ := false
 	const ROOM_ := Rect2(28, 66, 560, 410)
@@ -1183,9 +1183,9 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.light(v.call(0, 0.9, 0.3), Color("ffd890"), 0.4, 1.4)
 		"lr_flies":
 			m.size = Vector3.ZERO
-			for i in 14: m.ball(v.call(sin(i * 2.4) * 0.7, 0.7 + (i % 5) * 0.22, cos(i * 1.7) * 0.6), v.call(0.02, 0.02, 0.02), DARK)
-			for i in 5: m.at(v.call(sin(i * 1.3) * 0.5, 0.75 + i * 0.2, cos(i * 2.1) * 0.4), v.call(0, i * 40, 20)).box(Vector3.ZERO, v.call(0.02, 0.3, 0.02), Color("8ab84a"), 0, 0.5)
-			m.at().light(v.call(0, 1.0, 0), Color("a8d84a"), 1.1, 2.6)
+			for i in 14: m.ball(v.call(sin(i * 2.4) * 0.7, 0.7 + (i % 5) * 0.22, cos(i * 1.7) * 0.6), v.call(0.02, 0.02, 0.02), Color("d8ccaa"))
+			for i in 5: m.at(v.call(sin(i * 1.3) * 0.5, 0.75 + i * 0.2, cos(i * 2.1) * 0.4), v.call(0, i * 40, 20)).box(Vector3.ZERO, v.call(0.02, 0.3, 0.02), Color("c8b890"), 0, 0.5)
+			m.at().light(v.call(0, 1.0, 0), Color("ffe0a0"), 1.1, 2.6)
 		"lr_throne": _throne_prop(m, int(o.get("n", 1)))
 		"lr_fort": _fort_prop(m, int(o.get("n", 1)))
 		"lr_rope":
