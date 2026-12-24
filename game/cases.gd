@@ -1052,7 +1052,7 @@ class Files extends Mini:
 			var name_: String = c.get("title", "Who Runs Pudding Falls?")
 			var px := 23
 			while px > 17 and Kit.bold.get_string_size(name_, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > (340.0 if shut else 268.0): px -= 1
-			text(r.position + Vector2(12, 24), name_, px, Color("2a2018"), Kit.bold)
+			text(r.position + Vector2(12, 24), name_, px, Color("efe2c0") if shut else Color("2a2018"), Kit.bold)
 			var got := Cases.clues(id)
 			if got.y > 0 and not shut:
 				var words := "%d of %d" % [got.x, got.y]

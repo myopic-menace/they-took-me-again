@@ -24,6 +24,10 @@ func _ready() -> void:
 		await _pages()
 		Game.leave()
 		return
+	if "--full" in OS.get_cmdline_user_args():
+		await _full()
+		Game.leave()
+		return
 	if "--town" in OS.get_cmdline_user_args():
 		await _town()
 		Game.leave()
@@ -241,6 +245,36 @@ func _pages() -> void:
 		await _snap("post_" + id, 0.6)
 		q.end()
 		await get_tree().create_timer(0.2).timeout
+
+
+## Every page that fills up as he goes, as full as it gets.
+func _full() -> void:
+	G.wipe()
+	g.story.jump("after")
+	for k: String in ["after_in", "files"]: G.flags[k] = true
+	G.place = "basement"
+	g.begin()
+	await get_tree().create_timer(1.5).timeout
+	for c: Dictionary in Cases.LIST: G.cases[c.id] = -1
+	for k: String in Medals.LIST: G.looked["medal_" + k] = 1
+	for h: Array in Loot.HATS: G.owned.append(h[0])
+	for r: Array in Chores.REWARDS: G.owned.append(r[0])
+	for k: String in Loot.FINDS: G.finds[k] = 12
+	G.points = 1234
+	for w in 7:
+		var p := Loot.Pockets.new()
+		await _page(p, "full_pockets%d" % w, func() -> void: p.turn(w))
+	await _page(Chores.Page.new(), "full_chart")
+	await _page(Cases.Files.new(), "full_files")
+	await _page(Post.Page.new(), "full_post")
+	await _page(Dossier.Page.new(), "full_dossier")
+	var b := Mini.Board.new({})
+	G.clues = G.CLUES.keys()
+	for q: Array in G.THOUGHTS: G.thoughts.append(q[2])
+	await _page(b, "full_board")
+	g.pause()
+	await _snap("full_pause", 0.4)
+	get_tree().paused = false
 
 
 ## Another town: the notebook, the chart's prices, and somebody with something to hide.
