@@ -42,7 +42,7 @@ const JOBS := [
 	["cn_j_ida", "Ask Mrs. Hendershot what she saw", "She's next door, in her yard. Thirty years, with BINOCULARS.", "@Mrs. Hendershot"],
 	["cn_j_glorna", "Ask Glorna. She's at the lanes", "Pudding Lanes, along from the bingo hall. She's Mother's best friend. If anybody knows, SHE knows.", "@Glorna"]]
 const HUNT := [
-	["cn_found", "Find Dad's toaster", "It'll be in Mom's storage. She'd have put it somewhere SOFT.", "cn_blanket"],
+	["cn_found", "Find Dad's toaster", "In Mom's storage, the green door past the stairs. She'd have put it somewhere SOFT.", "cn_blanket"],
 	["cn_tubbed", "Look in the Tupperware", "Same room. It says \"ODDS & ENDS\", in Mom's good pen.", "cn_tub"],
 	["cn_set", "Take it all to Dad", "He's at the bench. He's cleared a SPACE.", "@Dad"]]
 const HERE := [["Wanda", 4.3, 5.6, 30], ["Sheriff Buckley", 6.2, 5.7, 340], ["Mrs. Hendershot", 7.7, 5.0, 320], ["Ms. Quill", 3.2, 6.5, 60], ["Kiran", 3.6, 4.2, 50], ["Dot", 2.7, 5.4, 70], ["Gus", 4.4, 9.1, 20], ["Regular Steve", 7.9, 3.4, 290], ["Glorna", 5.3, 4.0, 40], ["Zib", 6.6, 3.7, 0]]
@@ -426,8 +426,8 @@ func _party() -> void:
 	for q: Array in HERE: _put(q[0], q[1], q[2], q[3])
 	if p.things.has("cn_cake"): return
 	p.put("cn_cake", 5.5, 7.5, 0, {}, Places.u("cn_cake", "A round cake", "It's round. It hasn't GOT an end.", {"reach": 1.6}))
-	for q: Array in [[1.5, 6.0], [9.4, 3.2], [9.4, 7.9], [2.4, 9.4]]: p.put("balloons", q[0], q[1], q[0] * 50.0, {}, {"free": true})
-	p.put("sign", 5.2, 1.12, 0, {"t": "HAPPY BIRTHDAY, MOTHER", "w": 3.6, "h": 0.5, "y": 1.75, "px": 0.26, "c": "d8527a"}, {"free": true})
+	for q: Array in [[1.5, 6.0], [9.4, 7.9], [2.4, 9.4]]: p.put("balloons", q[0], q[1], q[0] * 50.0, {}, {"free": true})
+	p.put("sign", 4.6, 1.12, 0, {"t": "HAPPY BIRTHDAY, MOTHER", "w": 3.6, "h": 0.5, "y": 1.75, "px": 0.26, "c": "d8527a"}, {"free": true})
 	p.put("cn_toaster", 12.45, 1.75, 0, {"up": 0.92}, {"id": "cn_out", "free": true})
 	p._mark_paths()
 
@@ -499,8 +499,17 @@ func _light(on: bool) -> void:
 	g.place.put("cn_step", 21.35, 31.2, 0, {"lit": 1} if on else {}, {"id": "cn_one", "free": true})
 
 
+## The back door, kept shut while they're sat next to it. It'd swing out across him.
+func _back_door(shut: bool) -> void:
+	for dd: Dictionary in g.place.doors:
+		if dd.edge != Vector3i(20, 31, 1): continue
+		dd.lock = "Not yet. We're sitting." if shut else ""
+		if shut: dd.open = 0.0
+
+
 func _step() -> void:
 	g.lock()
+	_back_door(true)
 	g.norb.position = Vector3(20.8, 0, 30.7)
 	g.norb.turn(deg_to_rad(90), true)
 	g.norb.pose = "sit"
@@ -525,6 +534,7 @@ func _step() -> void:
 	await g.ui.fade(1.0, 1.6)
 	if not g.robot: await g.ui.title("MANY HAPPY RETURNS", "11:26 PM. Two of them.", 3.6)
 	g.norb.pose = "stand"
+	_back_door(false)
 	g.cam_back()
 	g.loose()
 	s.done.call_deferred("cn_wished")
