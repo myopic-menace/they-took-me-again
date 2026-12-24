@@ -36,7 +36,7 @@ static func box() -> Dictionary:
 ## A number for how hard he likes it. The hobbies all ask here.
 static func by(gentle: float, regular: float) -> float:
 	if Settings.has_method("by"): return Settings.call("by", gentle, regular)
-	return gentle if Settings.easy else regular
+	return Settings.by(gentle, regular)
 
 
 static func ready() -> bool:

@@ -382,7 +382,7 @@ class Creep extends Mini:
 					left = randf_range(1.3, 2.9)
 					line = NAPS.pick_random()
 				1:
-					left = 0.95 if Settings.easy else 0.62
+					left = Settings.by(0.95, 0.62)
 					line = "The EAR."
 					Sound.play("purr", -4.0)
 				2:
@@ -496,7 +496,7 @@ class Fitting extends Mini:
 		if d:
 			if not held: Sound.play("creak", -8.0)
 			held = true
-			pull += dt * JOBS[job][3] * (0.7 if Settings.easy else 1.0)
+			pull += dt * JOBS[job][3] * Settings.by(0.7, 1.0)
 		elif held or pull > 0.02: judge()
 		if pull >= 1.0: judge()
 
@@ -506,7 +506,7 @@ class Fitting extends Mini:
 			held = false
 			return
 		var off: float = pull - JOBS[job][1]
-		fits = absf(off) <= JOBS[job][2] * (1.5 if Settings.easy else 1.0)
+		fits = absf(off) <= JOBS[job][2] * Settings.by(1.5, 1.0)
 		wait = 1.7
 		if fits:
 			done_[job] = JOBS[job][1]
@@ -552,7 +552,7 @@ class Fitting extends Mini:
 		var m0 := r.position + Vector2(120, 392)
 		draw_rect(Rect2(m0 + Vector2(0, -24), Vector2(600, 28)), Color("e8c83a"))
 		for i in 31: draw_line(m0 + Vector2(i * 20, -24), m0 + Vector2(i * 20, -24 + (15 if i % 5 == 0 else 8)), Color("3a2a10"), 2)
-		var w: float = JOBS[job][2] * (1.5 if Settings.easy else 1.0)
+		var w: float = JOBS[job][2] * Settings.by(1.5, 1.0)
 		draw_rect(Rect2(m0 + Vector2((JOBS[job][1] - w) * 600, -24), Vector2(w * 1200, 28)), Color("4ac87a", 0.75))
 		draw_line(m0 + Vector2(minf(pull, 1.0) * 600, -36), m0 + Vector2(minf(pull, 1.0) * 600, 10), Color("c8322a"), 5)
 		draw_rect(Rect2(r.position + Vector2(100, 14), Vector2(640, 62)), Color(0, 0, 0, 0.6))
@@ -581,7 +581,7 @@ class Sweep extends Mini:
 		end()
 
 	func pace() -> float:
-		return (300.0 + gone * 5.0) * (0.78 if Settings.easy else 1.0)
+		return (300.0 + gone * 5.0) * Settings.by(0.78, 1.0)
 
 	func say_(w: String) -> void:
 		said = w

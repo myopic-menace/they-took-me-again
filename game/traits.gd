@@ -183,7 +183,7 @@ class Form extends Mini:
 			match at_:
 				0:
 					job = (job + 1) % JOBS.size()
-					said = "It's all the same desk."
+					said = "It's all the same desk. On a case: %s." % _way(JOBS[job])
 				1: _chance()
 				2: _sign()
 			return
@@ -203,6 +203,10 @@ class Form extends Mini:
 			if got.size() < 5 and (Traits.find(id)[2] < 0 or Traits.spare(got) >= int(Traits.find(id)[2])):
 				got.append(id)
 		said = "That's uncanny. That's HIM."
+
+	## How this sort of man gets an answer out of somebody.
+	func _way(id: String) -> String:
+		return (Ways.HOW[id][0] as String).to_lower()
 
 	func _sign() -> void:
 		if Traits.spare(got) < 0:
@@ -235,7 +239,7 @@ class Form extends Mini:
 				text(r.position + Vector2(36, 22), l[i][1], 20, UI.TEXT if on or l[i][0] in got else UI.DIM)
 				text(r.position + Vector2(378, 22), "%+d" % -int(l[i][2]), 19, UI.AMBER if s == 1 else UI.GREEN, Kit.bold)
 		if side < 2:
-			middle(Vector2(area.get_center().x, area.end.y - 101), list(side)[at_][4], 21, UI.TEXT)
+			middle(Vector2(area.get_center().x, area.end.y - 101), "%s  On a case: %s." % [list(side)[at_][4], _way(list(side)[at_][0])], 20, UI.TEXT)
 		for i in 3:
 			var r := low(i)
 			var on := side == 2 and at_ == i

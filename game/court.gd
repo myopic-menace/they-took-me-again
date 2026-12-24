@@ -570,7 +570,7 @@ class Dot extends Mini:
 		dot = dot.clamp(Vector2(20, 60), Vector2(812, 330))
 		for i in 12:
 			var near := dot.distance_to(seat(i)) < 120.0
-			care[i] = clampf(care[i] + dt * (1.7 if near else (-0.10 if Settings.easy else -0.14) * (1.0 + (i * 7 % 5) * 0.12)), 0.0, 1.0)
+			care[i] = clampf(care[i] + dt * (1.7 if near else Settings.by(-0.10, -0.14) * (1.0 + (i * 7 % 5) * 0.12)), 0.0, 1.0)
 		var was := int(far * SPEECH.size())
 		if awake() >= 8: far += dt / 20.0
 		elif awake() >= 5: far += dt / 34.0

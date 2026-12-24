@@ -371,7 +371,7 @@ class Wiggle extends Mini:
 	func step(dt: float) -> void:
 		tilt = lerpf(tilt, 0.0, 1.0 - exp(-dt * 7.0))
 		stuck = maxf(0.0, stuck - dt)
-		if not ended and t > 0.6: k = maxf(0.0, k - dt * (0.035 if Settings.easy else 0.06))
+		if not ended and t > 0.6: k = maxf(0.0, k - dt * Settings.by(0.035, 0.06))
 
 	func _input(e: InputEvent) -> void:
 		if ended or t < 0.5: return
@@ -451,7 +451,7 @@ class Duel extends Mini:
 				pick = 0
 				if its <= 0.01: end(clampf(0.4 + mine * 0.6, 0.3, 1.0))
 			return
-		left -= dt * (0.6 if Settings.easy else 1.0)
+		left -= dt * Settings.by(0.6, 1.0)
 		if left <= 0.0: answer(-1)
 
 	func answer(i: int) -> void:

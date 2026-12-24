@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs the game: moves Norb, finds what he can use, keeps the guards honest, and gives the story its verbs.
 
-const VERSION := "0.38.0"
+const VERSION := "0.39.0"
 const ZOOM := {"court": 11.5, "ohioland": 12.5, "museum": 12.5, "quest": 13.0, "airport": 13.0, "sim": 12.5, "noir": 10.5, "lint": 12.0, "plant": 12.5, "basement": 10.0, "noelbase": 10.0, "pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "fair": 14.0, "lanes89": 13.0, "dream": 11.5, "school": 12.5, "noel": 12.5, "noelroof": 13.0, "under": 12.0, "ship": 12.0, "audit": 14.0}
 static var me: Game
 
@@ -186,7 +186,7 @@ func title() -> void:
 	rows.append(["The Claus File: a Christmas special", _claus, 0, "One snowy night, and a file on Santa. A whole story by itself, about twenty minutes. It has its own save, and spoils nothing."])
 	rows.append(["The Long Morning: stay awake till breakfast", _decaf, 0, "Survival. It's 4 AM, the whole town's asleep on its feet, and all you've got is hot coffee. Three difficulties and a best score. It has its own save."])
 	rows += Extras.rows(self)
-	rows.append(["Settings", func() -> void: settings(), 0, "Sound, how fast people talk, the picture, the buttons, and going easier."])
+	rows.append(["Settings", func() -> void: settings(), 0, "Sound, how fast people talk, the picture, the buttons, and how hard it is."])
 	rows.append(["Quit", func() -> void: leave(), 0, "The game saves by itself."])
 	_title = TitlePage.new({"rows": rows, "left": true, "shade": 0.0})
 	ui.over.add_child(_title)
@@ -368,7 +368,7 @@ func settings() -> void:
 		[func() -> String: return "Pixels: " + ["", "fine", "chunky", "very chunky"][Settings.pixels], func(way: int) -> void: Settings.pixels = wrapi(Settings.pixels + way, 1, 4); Settings.save(), 1, "How big the dots are that everything's drawn in."],
 		[func() -> String: return "Outlines: " + ("on" if Settings.outlines else "off"), func(_w: int) -> void: Settings.outlines = not Settings.outlines; Settings.save(), 1],
 		[func() -> String: return "Smoothness: " + {30: "30 a second (best for the battery)", 40: "40 a second", 45: "45 a second", 60: "60 a second", 0: "all of it"}.get(Settings.speed, "all of it"), func(way: int) -> void: Settings.speed = [0, 60, 45, 40, 30][posmod([0, 60, 45, 40, 30].find(Settings.speed) + way, 5)]; Settings.save(), 1],
-		[func() -> String: return "Go easy on me: " + ("on" if Settings.easy else "off"), func(_w: int) -> void: Settings.easy = not Settings.easy; Settings.save(), 1, "Small games and sneaking forgive more."],
+		[func() -> String: return "Challenge: " + Settings.LEVELS[Settings.level][0], func(way: int) -> void: Settings.level = wrapi(Settings.level + way, 0, Settings.LEVELS.size()); Settings.save(), 1, "Small games, sneaking and clocks. Change it whenever you like."],
 		[func() -> String: return "Full screen: " + ("on" if Settings.full else "off"), func(_w: int) -> void: Settings.full = not Settings.full; Settings.save(), 1],
 		["Buttons", func() -> void: ui.over.add_child(_awake(Said.Buttons.new({"back": _shut})))],
 		["Done", back]]})
@@ -915,7 +915,7 @@ func _guards(dt: float) -> void:
 				p.position += d.limit_length(minf(d.length(), q.speed * dt))
 				p.speed = q.speed
 				p.turn(atan2(d.x, d.z))
-		var reach: float = q.reach * (0.8 if Settings.easy else 1.0) * (0.72 if norb.sneaking else 1.0) * Traits.noticed()
+		var reach: float = q.reach * Settings.by(0.8, 1.0) * (0.72 if norb.sneaking else 1.0) * Traits.noticed()
 		var sees := false
 		var to_me := norb.position - p.position
 		if locker == "" and busy == 0 and q.bored <= 0.0 and to_me.length() < reach:
@@ -924,7 +924,7 @@ func _guards(dt: float) -> void:
 			var dull: bool = G.looks.get("coat", "") == "beige" and not norb.sneaking and norb.speed < 3.2 and norb.pose != "lecture"
 			sees = not dull and (a < 0.62 or to_me.length() < 0.9) and place.clear(p.position, norb.position)
 		if sees:
-			q.saw += dt * (2.4 - to_me.length() / reach * 1.5) * (0.65 if Settings.easy else 1.0)
+			q.saw += dt * (2.4 - to_me.length() / reach * 1.5) * Settings.by(0.65, 1.0)
 			if q.saw > 0.25 and not q.has("yelled"):
 				q["yelled"] = true
 				Sound.play("alert")
@@ -1022,7 +1022,7 @@ func _lecture(dt: float) -> void:
 		if best.pose in ["stand", "bored"]:
 			best.pose = "bored"
 			best.face_to(norb.position)
-		if speaking > (1.9 if not Settings.easy else 1.3):
+		if speaking > Settings.by(1.3, 1.9):
 			speaking = 0.001
 			var guard_ := false
 			for q in guards:

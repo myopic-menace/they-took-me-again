@@ -354,7 +354,7 @@ class Scan extends Mini:
 				said = ""
 				if n >= ASK.size(): end(clampf(1.0 - miss * 0.1, 0.3, 1.0), 0.3)
 			return
-		off = fmod(off + dt * (0.85 if Settings.easy else 1.15 + n * 0.12), 52.0)
+		off = fmod(off + dt * (Settings.by(0.85, 1.15) + (0.0 if Settings.easy else n * 0.12)), 52.0)
 
 	func _input(e: InputEvent) -> void:
 		if ended or t < 0.7 or wait > 0.0 or not Mini.pressed(e): return
@@ -434,7 +434,7 @@ class Level extends Mini:
 		if ended or t < 1.0: return
 		push = sin(t * 1.3) * 0.9 + sin(t * 2.7 + 1.0) * 0.8 + sin(t * 0.6) * 0.5
 		var i := Input.get_axis("g_left", "g_right")
-		v += (push * (0.75 if Settings.easy else 1.15) * (1.0 + safe * 0.05) + i * 3.4) * dt
+		v += (push * Settings.by(0.75, 1.15) * (1.0 + safe * 0.05) + i * 3.4) * dt
 		v *= exp(-dt * 1.5)
 		tilt = clampf(tilt + v * dt, -1.0, 1.0)
 		if absf(tilt) >= 1.0: v = 0.0
@@ -513,7 +513,7 @@ class Strut extends Mini:
 		hold = maxf(0.0, hold - dt)
 		cheer = maxf(0.0, cheer - dt)
 		if ended: return
-		if i < CUES.size() and t > at(i) + (0.45 if Settings.easy else 0.34):
+		if i < CUES.size() and t > at(i) + Settings.by(0.45, 0.34):
 			i += 1
 			said = "...That's a stumble. They LOVED it."
 		if i >= CUES.size() and t > at(CUES.size()): end(clampf(0.4 + 0.6 * good_ / CUES.size(), 0.3, 1.0), 0.3)
@@ -526,7 +526,7 @@ class Strut extends Mini:
 				if off > 0.6: return
 				pose = k
 				hold = 0.8
-				if k == CUES[i] and off < (0.42 if Settings.easy else 0.3):
+				if k == CUES[i] and off < Settings.by(0.42, 0.3):
 					good_ += 1
 					cheer = 0.7
 					said = ["Somebody's WEEPING.", "A camera went off. I didn't DO anything.", "They're standing UP.", "A lady's fainted. She's FINE.", "Lorraine said \"stunning\". It's a CODE."][good_ % 5]

@@ -355,6 +355,7 @@ func use(id: String) -> void:
 		"redphone": await Tips.answer(self)
 		"swampfile": await Petty.open(self)
 		"exmat": await Study.stand(self)
+		"daycal": await Daily.use(self)
 		_ when id.begins_with("so_"): await Stakeout.sit(self, id)
 		_ when id.begins_with("nt_"): await Notices.use(self, id)
 		"campfire":
@@ -498,6 +499,8 @@ func case_at(id: String) -> String:
 	l += fresh
 	if Tips.on():
 		l.append("tip")
+	if Daily.on():
+		l.append("daily")
 	if Petty.on():
 		l.append("petty")
 	l.append("last")
@@ -554,6 +557,8 @@ func _case(k: String) -> void:
 		if s.has("play") or s.has("mini"):
 			await g.play(Mini.Timing.new(s.play) if s.has("play") else Chores.play(s.mini))
 			await _case_talk(s.then)
+		Ways.aside(self, k, n)
+		if k == "daily": Daily.noted(g, n)
 		if c.has("chore") and n + 1 == c.stops.size():
 			G.cases[k] = -1
 			if G.follow == k: G.follow = Cases.unfinished()
@@ -581,6 +586,9 @@ func _case(k: String) -> void:
 			G.flags["far_tip"] = true
 			g.ui.toast("The map goes further", "I've been there before, so %s then %s takes me all the way." % [Controls.key("map"), Controls.key("use")], UI.GREEN)
 		return
+	if c.has("daily"):
+		await Daily.finish(self)
+		return
 	if c.has("tip"):
 		await Tips.finish(self)
 		return
@@ -589,8 +597,11 @@ func _case(k: String) -> void:
 	var by := (c.at as String).substr(1) if (c.at as String).begins_with("@") else "Norb"
 	while true:
 		right = c.right
-		var i := await g.ask(c.q)
+		var i := await g.ask(Ways.options(c)) # and there may be one that only he'd think of
 		right = -1
+		if i >= c.q.size():
+			await Ways.solve(self, c)
+			break
 		if i == c.right:
 			break
 		await say(by, c.wrong[i])
@@ -842,6 +853,7 @@ func verb(id: String) -> String:
 	if id.begins_with("dc_pot"): return "Fill up"
 	if id.begins_with("so_"): return Stakeout.verb(id)
 	if id.begins_with("nt_"): return {"nt_mom": "Read Mom's note", "nt_jigsaw": "Look at the jigsaw"}.get(id, "Read the sign")
+	if id == "daycal": return Daily.verb()
 	var more := Extras.verb(id)
 	if more != "" and case_at(id) == "": return more
 	if case_at(id) != "" and not id.begins_with("@"):
@@ -1167,6 +1179,7 @@ func people(p: String) -> void:
 		Chores.furnish(pl)
 		Photos.line(pl)
 		Tips.furnish(pl)
+		Daily.furnish(pl)
 		if Tips.ready() and not Tips.on() and cases_open() and G.follow == "":
 			Sound.play("ring", -12.0)
 		if int(G.cases.get("solder", 0)) < 0:

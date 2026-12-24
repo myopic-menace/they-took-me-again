@@ -576,7 +576,7 @@ class Swallow extends Mini:
 			return
 		clock += dt
 		var held := Input.is_action_pressed("g_use") or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
-		var k := 0.72 if Settings.easy else 1.0
+		var k := Settings.by(0.72, 1.0)
 		air = clampf(air + (-0.3 * k if held else 0.42) * dt, 0.0, 1.0)
 		urge = clampf(urge + ((0.5 + n * 0.055) * k if bad() else -0.16) * dt - (0.62 * dt if held and air > 0.0 else 0.0), 0.0, 1.0)
 		if fmod(t, 0.5) < dt and urge > 0.6: Sound.play("tick", -8.0, 1.0 + urge)

@@ -30,6 +30,7 @@ parts=(
   "tips --from=after --tips"
   "weather --from=after --weather"
   "chairs --from=after --chairs"
+  "daily --from=after --daily"
   "petty --from=after --petty"
   "third --from=card --until=arrive"
   "drawers --from=after --loot"

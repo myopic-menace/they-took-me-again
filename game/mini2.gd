@@ -18,7 +18,7 @@ class Mow extends Mini:
 	var hits := 0
 
 	func begin() -> void:
-		left = 65.0 if Settings.easy else 50.0
+		left = Settings.by(65.0, 50.0)
 		while gnomes.size() < 5:
 			var c := Vector2i(randi_range(2, W - 2), randi_range(1, H - 2))
 			var near := false
@@ -107,7 +107,7 @@ class Stack extends Mini:
 
 	func begin() -> void:
 		need = o.get("layers", 8)
-		wide = 340.0 if Settings.easy else 300.0
+		wide = Settings.by(340.0, 300.0)
 		layers = [[440.0 - wide / 2, wide]]
 		x = 60.0
 
@@ -121,7 +121,7 @@ class Stack extends Mini:
 			f[0].position.y += f[1] * dt
 		if ended:
 			return
-		x += way * dt * (300.0 + layers.size() * 34.0) * (0.75 if Settings.easy else 1.0)
+		x += way * dt * (300.0 + layers.size() * 34.0) * Settings.by(0.75, 1.0)
 		var w: float = top()[1]
 		if x < 30.0: way = 1.0
 		if x + w > 850.0: way = -1.0
@@ -209,7 +209,7 @@ class Catch extends Mini:
 		x = clampf(x + Controls.stick().x * dt * 760.0, 80.0, 800.0)
 		if next <= 0.0 and left > 2.0:
 			next = randf_range(0.32, 0.62)
-			bits.append([randf_range(70, 810), 60.0, randf_range(170, 270) * (0.8 if Settings.easy else 1.0), 0 if randf() < 0.72 else 1, randf() * 6.0])
+			bits.append([randf_range(70, 810), 60.0, randf_range(170, 270) * Settings.by(0.8, 1.0), 0 if randf() < 0.72 else 1, randf() * 6.0])
 		for b: Array in bits.duplicate():
 			b[1] += b[2] * dt
 			b[4] += dt * 2.0
@@ -364,7 +364,7 @@ class Gauge extends Mini:
 		on = Input.is_action_pressed("g_use") or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
 		if t < 0.5:
 			on = false
-		rate = move_toward(rate, (6.5 if cash < 15.0 else 2.4) * (0.7 if Settings.easy else 1.0) if on else 0.0, dt * 14.0)
+		rate = move_toward(rate, (6.5 if cash < 15.0 else 2.4) * Settings.by(0.7, 1.0) if on else 0.0, dt * 14.0)
 		cash += rate * dt
 		if on and int(cash * 2.0) != int((cash - rate * dt) * 2.0):
 			Sound.play("tick", -12.0)
@@ -377,7 +377,7 @@ class Gauge extends Mini:
 		goes += 1
 		rate = 0.0
 		var off := cash - GOAL
-		if absf(off) < (0.4 if Settings.easy else 0.24):
+		if absf(off) < Settings.by(0.4, 0.24):
 			cash = GOAL
 			said = "NINETEEN EIGHTY NINE. I'M A GOD."
 			Sound.play("win")
@@ -399,7 +399,7 @@ class Gauge extends Mini:
 		var r := Rect2(at + Vector2(140, 340), Vector2(600, 30))
 		draw_rect(r, Color("0a0c0d"))
 		draw_rect(Rect2(r.position, Vector2(600.0 * minf(cash / 22.0, 1.0), 30)), Color("8ab84a"))
-		var w := 600.0 * (0.8 if Settings.easy else 0.48) / 22.0
+		var w := 600.0 * Settings.by(0.8, 0.48) / 22.0
 		draw_rect(Rect2(r.position + Vector2(600.0 * GOAL / 22.0 - w / 2, -8), Vector2(w, 46)), Color(0.55, 1.0, 0.7, 0.75))
 		draw_rect(r, UI.LINE, false, 2)
 		text(at + Vector2(140, 420), "Goes left: %d" % maxi(0, 3 - goes), 24, UI.DIM)
@@ -454,7 +454,7 @@ class Invaders extends Mini:
 				return
 			fill()
 			return
-		var pace := (38.0 + (32 - up.size()) * 5.5 + wave * 12.0) * (0.75 if Settings.easy else 1.0)
+		var pace := (38.0 + (32 - up.size()) * 5.5 + wave * 12.0) * Settings.by(0.75, 1.0)
 		off.x += way * pace * dt
 		var lo := 9999.0
 		var hi := 0.0
@@ -551,7 +551,7 @@ class Claw extends Mini:
 				y += dt * 330.0
 				if y > 226.0:
 					state = 2
-					var best := 34.0 * (1.3 if Settings.easy else 1.0)
+					var best := 34.0 * Settings.by(1.3, 1.0)
 					for i in toys.size():
 						if absf(toys[i][0] - x) < best:
 							best = absf(toys[i][0] - x)

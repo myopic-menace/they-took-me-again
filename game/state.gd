@@ -86,6 +86,7 @@ var finds := {} # what he has found in other people's drawers, and how many
 var hero := "Norb" # who is being played
 var listeners := 1 # to The Basement Hour. The first one is his mother
 var follow := "" # the case the green arrow points to
+var daily := {} # daily.gd: the calendar's page, and how many he's done
 
 
 func wipe() -> void:
@@ -115,12 +116,13 @@ func wipe() -> void:
 	finds = {}
 	traits = []
 	skills = {}
+	daily = {}
 	petty = {}
 	extra = {}
 	choices = {}
 
 
-const KEPT := ["step", "step_id", "flags", "items", "clues", "thoughts", "photos", "looked", "looks", "place", "hour", "fizz", "nerve", "sun", "clean", "cred", "seconds", "cases", "follow", "points", "owned", "listeners", "hero", "finds", "traits", "skills", "petty", "extra", "choices"]
+const KEPT := ["step", "step_id", "flags", "items", "clues", "thoughts", "photos", "looked", "looks", "place", "hour", "fizz", "nerve", "sun", "clean", "cred", "seconds", "cases", "follow", "points", "owned", "listeners", "hero", "finds", "traits", "skills", "petty", "daily", "extra", "choices"]
 
 
 func save() -> void:
