@@ -526,7 +526,7 @@ class Called extends Mini:
 					n = WAYS.size() - 1
 					end(float(hits) / WAYS.size())
 			return
-		left -= dt * (0.6 if Settings.easy else 1.0)
+		left -= dt * Settings.by(0.6, 1.0)
 		if left <= 0.0: call_it(-1)
 
 	func call_it(i: int) -> void:
@@ -595,9 +595,9 @@ class Catch extends Mini:
 		x = clampf(x + Controls.stick().x * dt * 0.95, 0.06, 0.94)
 		next -= dt
 		if made < 18 and next <= 0.0:
-			next = lerpf(0.62, 0.34, made / 18.0) * (1.35 if Settings.easy else 1.0)
+			next = lerpf(0.62, 0.34, made / 18.0) * Settings.by(1.35, 1.0)
 			var to := clampf(x + randf_range(-0.36, 0.36), 0.08, 0.92)
-			bits.append([Vector2(to, 0.0), randf_range(0.42, 0.62) * (0.8 if Settings.easy else 1.0), randf() * TAU, made % 6 == 5])
+			bits.append([Vector2(to, 0.0), randf_range(0.42, 0.62) * Settings.by(0.8, 1.0), randf() * TAU, made % 6 == 5])
 			made += 1
 		for b: Array in bits:
 			var was: float = b[0].y

@@ -612,7 +612,7 @@ class Reply extends Mini:
 
 	func auto() -> void: end(1.0)
 
-	func fast() -> float: return POSTS[n][3] * (0.62 if Settings.easy else 1.0)
+	func fast() -> float: return POSTS[n][3] * Settings.by(0.62, 1.0)
 
 	func step(dt: float) -> void:
 		if ended or t < 0.8: return

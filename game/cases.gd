@@ -824,6 +824,8 @@ const LIST := [
 static func find(id: String) -> Dictionary:
 	if id == "tip":
 		return Tips.now()
+	if id == "daily":
+		return Daily.now()
 	for c: Dictionary in LIST:
 		if c.id == id:
 			return c
@@ -923,6 +925,8 @@ class Files extends Mini:
 			l.append("last")
 		if Tips.on():
 			l.append("tip")
+		if Daily.on():
+			l.append("daily")
 		# what's still open comes first
 		return l.filter(func(k: String) -> bool: return not Cases.next(k).is_empty()) + l.filter(func(k: String) -> bool: return Cases.next(k).is_empty())
 
@@ -1044,6 +1048,7 @@ class Files extends Mini:
 		var n := Cases.next(id)
 		if n.is_empty():
 			y = _para(y, Kit.hand, c.get("truth", "It was a party. It was MY party."), 22, ink) + 12
+			if Ways.note(id) != "": y = _para(y, Kit.hand, Ways.note(id), 21, Color("3a6a3a")) + 12
 			if c.has("end"):
 				y = _para(y, Kit.bold, "LOOSE END", 19, red)
 				y = _para(y, Kit.hand, c.end, 21, red) + 6

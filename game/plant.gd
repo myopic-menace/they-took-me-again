@@ -643,7 +643,7 @@ class Belt extends Mini:
 		end()
 
 	func pace() -> float:
-		return (190.0 + out * 13.0) * (0.75 if Settings.easy else 1.0)
+		return (190.0 + out * 13.0) * Settings.by(0.75, 1.0)
 
 	func step(dt: float) -> void:
 		press = maxf(0.0, press - dt * 4.5)

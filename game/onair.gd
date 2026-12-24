@@ -350,7 +350,7 @@ class Bleep extends Mini:
 			return
 		flash = maxf(0.0, flash - dt * 3.0)
 		said_t -= dt
-		x += dt * (190.0 if Settings.easy else 250.0)
+		x += dt * Settings.by(190.0, 250.0)
 		for w: Array in words:
 			if not w[4] and x > w[1] + w[5] / 2 + 26:
 				w[4] = true
@@ -441,7 +441,7 @@ class Hunt extends Mini:
 		if ended or pause > 0.0 or t < 0.3 or not Mini.pressed(e):
 			return
 		get_viewport().set_input_as_handled()
-		if strength() > (0.93 if not Settings.easy else 0.88):
+		if strength() > minf(0.96, Settings.by(0.88, 0.93)):
 			lines.append([FROM[n], (HOUSE - (FROM[n] as Vector2)).angle()])
 			Sound.play("lock")
 			said = ["GOT IT.", "GOT IT AGAIN.", "GOTCHA."][n]
@@ -517,7 +517,7 @@ class Climb extends Mini:
 			say(["NOPE. NOPE. NOPE.", "My HAT!", "Mother was right!"].pick_random())
 			Sound.play("bonk")
 		elif go:
-			up += dt * (0.042 if not Settings.easy else 0.055)
+			up += dt * Settings.by(0.055, 0.042)
 			rung += dt * 5.0
 			if fmod(rung, 1.0) < dt * 5.0:
 				Sound.play("tick", -12.0, 0.7)

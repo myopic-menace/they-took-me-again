@@ -706,7 +706,7 @@ class Budget extends Mini:
 		if ended or t < 0.6: return
 		x = maxf(0.0, x - dt * 4.0)
 		if state == 0:
-			left -= dt / (11.0 if Settings.easy else 7.0)
+			left -= dt / Settings.by(11.0, 7.0)
 			if left <= 0.0: deal(0)
 		else:
 			wait -= dt

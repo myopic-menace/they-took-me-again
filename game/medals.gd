@@ -46,6 +46,9 @@ const LIST := {
 	"manna": ["Manna", "Twenty nuggets, out of the sky, by mouth. I've been in TRAINING.", "Look up. Every time. One day it'll pay off."],
 	"fog": ["It Was A Gnome", "Three strangers in the fog. None of them was anybody.", "Go for a walk in the fog. All three times."],
 	"study": ["Frequent Flyer", "Ten stamps. The snack was a CRACKER.", "Fill the card in."],
+	"daily": ["Employee Of The Day", "Seven pages. I tore them off MYSELF.", "Solve seven days of the calendar."],
+	"dailyone": ["The Calendar Year (Abridged)", "Twenty pages, first guess. The calendar's afraid of ME now.", "Solve twenty days of the calendar, first go."],
+	"ways": ["A Man Of Many Methods", "Ten cases closed MY way. There isn't a manual. I'd BE the manual.", "Close ten cases your own way."],
 	"medal": ["The Medal Medal", "For having every other medal. It's a picture of the other medals.", "Get the rest."],
 }
 
@@ -103,6 +106,9 @@ static func earned(id: String) -> bool:
 		"manna": return int(G.looked.get("manna", 0)) >= 20
 		"fog": return count("wx_shape_") >= 3
 		"study": return Study.learned() >= Study.LIST.size()
+		"daily": return Daily.done() >= 7
+		"dailyone": return int(G.daily.get("clean", 0)) >= 20
+		"ways": return count("way_") >= 10
 		"medal": return won() >= LIST.size() - 1
 	return false
 

@@ -513,7 +513,7 @@ class Awake extends Mini:
 		said_t -= dt
 		if ended or t < 1.0: return
 		clock -= dt
-		lids = minf(1.0, lids + dt * (0.02 if Settings.easy else 0.03))
+		lids = minf(1.0, lids + dt * Settings.by(0.02, 0.03))
 		fast = minf(1.1, fast + dt * 0.009)
 		hop += dt * fast
 		if hop >= 1.0:
@@ -824,7 +824,7 @@ class Chimney extends Mini:
 		if hold and air > 0.0:
 			if not thin: Sound.play("whoosh", -16.0, 1.4)
 			thin = true
-			air = maxf(0.0, air - dt * (0.36 if Settings.easy else 0.5))
+			air = maxf(0.0, air - dt * Settings.by(0.36, 0.5))
 			if air <= 0.0: speak("HAAAH. I can't... I had a big... MEATLOAF.")
 		else:
 			thin = false

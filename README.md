@@ -22,6 +22,9 @@ is made by code in this repository; there are no image files.
 | `game/loot.gd` | Everything that can be found in drawers, the hats, and the coat pages. Any prop kind in `Loot.KINDS` can be searched |
 | `game/fair.gd` | The small games at the Harvest Fair. The rides that turn are at the end of `props11.gd` |
 | `game/mayor.gd` | SPOILERS. A chapter that runs from the case `vote`, after the story |
+| `game/ways.gd` | How each kind of Norb closes a case his own way, and what only he'd notice |
+| `game/daily.gd` | The Conspiracy A Day calendar: one small case for every real day, dealt from the date |
+| `game/settings.gd` | What the player likes, with `by(gentle, regular)`: every small game's numbers go through it, for the four challenge levels |
 | `game/traits.gd` | Good points, known issues, and skills: the form at the start and what each one does |
 | `game/tips.gd` | The Tip Line: the red phone, eighteen calls, and who gets the blame |
 | `game/mom.gd` | SPOILERS. The chapter in 1989, played as Mom, from the case `lane89` (its place is in `places9.gd`) |

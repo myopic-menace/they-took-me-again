@@ -40,7 +40,7 @@ class Tiptoe extends Mini:
 				step_t = 0.42
 				Sound.play("squeak" if int(x) in BAD else "step", -10.0, randf_range(0.5, 0.7))
 		var over := noise - snore() * 0.95
-		wake = clampf(wake + (over * 1.15 if over > 0.0 else -0.35) * dt * (0.65 if Settings.easy else 1.0), 0, 1)
+		wake = clampf(wake + (over * 1.15 if over > 0.0 else -0.35) * dt * Settings.by(0.65, 1.0), 0, 1)
 		if fmod(clock * 1.15, TAU) < dt * 1.15 and snore() < 0.1 and fmod(clock, 16.4) < 11.0:
 			Sound.play("sleep", -4.0)
 		if wake >= 1.0:
@@ -159,7 +159,7 @@ class Train extends Mini:
 		if chuff <= 0.0 and speed > 0.3:
 			chuff = 1.0
 			Sound.play("step", -6.0, 0.55)
-		var tol: float = TOL[n] * (1.6 if Settings.easy else 1.0)
+		var tol: float = TOL[n] * Settings.by(1.6, 1.0)
 		if at > 90.0 + tol:
 			tell(false, "BUFFERS. WE'VE HIT PARIS.")
 			Sound.play("slam")
@@ -195,7 +195,7 @@ class Train extends Mini:
 		# feet to pixels: the train's nose goes from 210 to 740
 		var nose := r.position.x + (206 + at * 5.9 if way > 0 else 594 - at * 5.9)
 		var line := r.position.x + (206 + 531 if way > 0 else 594 - 531)
-		var tol: float = TOL[n] * 5.9 * (1.6 if Settings.easy else 1.0)
+		var tol: float = TOL[n] * 5.9 * Settings.by(1.6, 1.0)
 		draw_rect(Rect2(line - tol, r.position.y + 306, tol * 2, 34), Color(0.4, 0.9, 0.5, 0.45))
 		draw_line(Vector2(line, r.position.y + 130), Vector2(line, r.position.y + 342), Color("e8c83a"), 5)
 		var y := r.position.y + 176

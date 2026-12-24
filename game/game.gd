@@ -352,7 +352,7 @@ func settings() -> void:
 		[func() -> String: return "Pixels: " + ["", "fine", "chunky", "very chunky"][Settings.pixels], func(way: int) -> void: Settings.pixels = wrapi(Settings.pixels + way, 1, 4); Settings.save(), 1],
 		[func() -> String: return "Outlines: " + ("on" if Settings.outlines else "off"), func(_w: int) -> void: Settings.outlines = not Settings.outlines; Settings.save(), 1],
 		[func() -> String: return "Smoothness: " + {30: "30 a second (best for the battery)", 40: "40 a second", 45: "45 a second", 60: "60 a second", 0: "all of it"}.get(Settings.speed, "all of it"), func(way: int) -> void: Settings.speed = [0, 60, 45, 40, 30][posmod([0, 60, 45, 40, 30].find(Settings.speed) + way, 5)]; Settings.save(), 1],
-		[func() -> String: return "Go easy on me: " + ("on" if Settings.easy else "off"), func(_w: int) -> void: Settings.easy = not Settings.easy; Settings.save(), 1],
+		[func() -> String: return "Challenge: " + Settings.LEVELS[Settings.level][0], func(way: int) -> void: Settings.level = wrapi(Settings.level + way, 0, Settings.LEVELS.size()); Settings.save(), 1],
 		[func() -> String: return "Full screen: " + ("on" if Settings.full else "off"), func(_w: int) -> void: Settings.full = not Settings.full; Settings.save(), 1],
 		["Done", back]]})
 	m.process_mode = Node.PROCESS_MODE_ALWAYS
@@ -855,7 +855,7 @@ func _guards(dt: float) -> void:
 				p.position += d.limit_length(minf(d.length(), q.speed * dt))
 				p.speed = q.speed
 				p.turn(atan2(d.x, d.z))
-		var reach: float = q.reach * (0.8 if Settings.easy else 1.0) * (0.72 if norb.sneaking else 1.0) * Traits.noticed()
+		var reach: float = q.reach * Settings.by(0.8, 1.0) * (0.72 if norb.sneaking else 1.0) * Traits.noticed()
 		var sees := false
 		var to_me := norb.position - p.position
 		if locker == "" and busy == 0 and q.bored <= 0.0 and to_me.length() < reach:
@@ -864,7 +864,7 @@ func _guards(dt: float) -> void:
 			var dull: bool = G.looks.get("coat", "") == "beige" and not norb.sneaking and norb.speed < 3.2 and norb.pose != "lecture"
 			sees = not dull and (a < 0.62 or to_me.length() < 0.9) and place.clear(p.position, norb.position)
 		if sees:
-			q.saw += dt * (2.4 - to_me.length() / reach * 1.5) * (0.65 if Settings.easy else 1.0)
+			q.saw += dt * (2.4 - to_me.length() / reach * 1.5) * Settings.by(0.65, 1.0)
 			if q.saw > 0.25 and not q.has("yelled"):
 				q["yelled"] = true
 				Sound.play("alert")
@@ -962,7 +962,7 @@ func _lecture(dt: float) -> void:
 		if best.pose in ["stand", "bored"]:
 			best.pose = "bored"
 			best.face_to(norb.position)
-		if speaking > (1.9 if not Settings.easy else 1.3):
+		if speaking > Settings.by(1.3, 1.9):
 			speaking = 0.001
 			var guard_ := false
 			for q in guards:

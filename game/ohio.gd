@@ -387,7 +387,7 @@ class Commute extends Mini:
 			return
 		if green:
 			held += dt
-			if held > (2.0 if Settings.easy else 1.4):
+			if held > Settings.by(2.0, 1.4):
 				said = "The one BEHIND honked first. At YOU."
 				Sound.play("honk", -8.0, 0.7)
 				pause = 1.3
@@ -475,7 +475,7 @@ class Slouch extends Mini:
 			end(clampf(good / 6.0 * (1.0 if spent < 14.0 else 0.75), 0.2, 1.0), 0.6)
 
 	func right() -> bool:
-		return absf(a - 0.62) < (0.15 if Settings.easy else 0.115)
+		return absf(a - 0.62) < Settings.by(0.15, 0.115)
 
 	func _draw() -> void:
 		frame("THE SLOUCH", "Up and down to slump. Hold it in the green, and they'll copy you.")
@@ -488,7 +488,7 @@ class Slouch extends Mini:
 		_him(r.position + Vector2(150, 372), a, 1.2, Color("ecc4aa"), false)
 		var b := Rect2(r.position + Vector2(790, 30), Vector2(22, 290))
 		draw_rect(b, Color("14181c"))
-		var w := 0.15 if Settings.easy else 0.115
+		var w := Settings.by(0.15, 0.115)
 		draw_rect(Rect2(b.position + Vector2(0, (0.62 - w) * 290), Vector2(22, w * 580)), Color(0.3, 0.8, 0.5, 0.8))
 		draw_rect(Rect2(b.position + Vector2(-8, a * 290 - 4), Vector2(38, 8)), UI.AMBER)
 		text(b.position + Vector2(-116, 14), "SOLDIER", 20, UI.TEXT)

@@ -54,6 +54,10 @@ func _ready() -> void:
 			cases = true
 		if a == "--tips": # the red phone
 			_tips.call_deferred()
+		if a.begins_with("--level="): # how hard he likes it
+			Settings.level = int(a.get_slice("=", 1))
+		if a == "--daily": # weeks of the calendar, and everything only he would do
+			_daily.call_deferred()
 		if a == "--chairs": # every stakeout
 			_chairs.call_deferred()
 		if a == "--again": # every mission, from its page in The Files, a second time
@@ -542,6 +546,86 @@ func _tips() -> void:
 	if Tips.closed() != Tips.LIST.size() or Tips.on():
 		fail("the phone's still ringing")
 		return
+	print("ROBOT DONE")
+	Game.leave()
+
+
+## Years of pages: each has one answer, and takes all three clues to find it. Then he plays a month of them. Then every
+## way there is to close a case, and everything that only one sort of Norb would notice.
+func _daily() -> void:
+	set_process(false)
+	while g.busy > 0 or g.norb == null or g.story._busy_enter: await get_tree().process_frame
+	var all := ["pudding", "farm", "east", "mall", "hill", "lake", "fair"]
+	var by := {}
+	for n in 1500:
+		var d := Time.get_date_string_from_unix_time(1798070400 + n * 86400)
+		var q := Daily.deal(d, all if n % 2 else ["pudding"])
+		if str(q) != str(Daily.deal(d, all if n % 2 else ["pudding"])): fail("two different " + d)
+		by[q.who] = by.get(q.who, 0) + 1
+		var l: Array = q.line.map(Daily.who)
+		if q.who not in q.line or Daily._left(l, Daily.who(q.who), q.clues) != 1 or Daily._left(l, Daily.who(q.who), q.clues.slice(0, 2)) < 2:
+			fail("a bad page for " + d)
+			return
+	if by.size() != Daily.WHO.size(): fail("somebody never does it: %s" % by)
+	for q: Array in Daily.SPOTS:
+		if not g.get_place(q[0]).things.has(q[1]): fail("nothing called %s in %s" % [q[1], q[0]])
+	for k: Array in Traits.LIST:
+		if not Ways.HOW.has(k[0]) or not Ways.SAW.has(k[0]) or not Daily.NOSE.has(k[0]): fail("no way for " + k[0])
+	for k: String in Traits.JOBS:
+		if not Ways.HOW.has(k) or not Daily.NOSE.has(k): fail("no way for " + k)
+	G.flags["files"] = true
+	for p: String in all: G.flags["been_" + p] = true
+	for n in 48:
+		Daily.today_ = Time.get_date_string_from_unix_time(1798070400 + n * 86400)
+		G.traits = [Traits.LIST[n % 16][0]]
+		await g.go("basement", "room")
+		if not Daily.fresh():
+			fail("no page for " + Daily.today_)
+			return
+		await g.story.use("daycal")
+		for i in 4:
+			var at := Cases.next("daily")
+			if at.is_empty():
+				fail("the page went nowhere: " + Daily.today_)
+				return
+			await g.go(at.place, g.get_place(at.place).spots.keys()[0])
+			g.ui.fade(0.0, 0.0)
+			if not g.place.things.has(at.at) or g.story.case_at(at.at) != "daily" and i < 3:
+				fail("nothing to look at on %s: %s in %s" % [Daily.today_, at.at, at.place])
+				return
+			await g.story.use(at.at)
+		if Daily.on() or Daily.done() != n + 1:
+			fail("it won't close: " + Daily.today_)
+			return
+		G.save()
+		G.restore()
+	if G.daily.pages.size() != Daily.PAGES.size(): fail("only %d pages in two rounds" % G.daily.pages.size())
+	Daily.today_ = ""
+	await g.go("pudding", "porch")
+	g.ui.fade(0.0, 0.0)
+	var closed := 0
+	for k: String in Ways.HOW:
+		for i in Ways.HOW[k][1].size():
+			G.looked = {}
+			G.skills = {}
+			G.traits = [k] if not Traits.find(k).is_empty() else []
+			G.looks["job"] = k if k in Traits.JOBS else ""
+			if G.traits.is_empty() and G.looks.job == "": G.skills[k] = Traits.need(Ways.SKILL)
+			G.looked["wayused_" + k] = i
+			if Ways.pick(Cases.find("pie")) != k:
+				fail("he never thinks of " + k)
+				return
+			await g.play(Cases.Files.new())
+			g.lock()
+			await Ways.solve(g.story, Cases.find("pie"))
+			g.hush()
+			g.loose()
+			if Ways.note("pie") == "": fail("not written down: " + k)
+			closed += 1
+		G.looked = {}
+		for i in Ways.SAW.get(k, []).size() * 40: Ways.aside(g.story, "tip", i)
+		if int(G.looked.get("saw_" + k, 0)) != Ways.SAW.get(k, []).size(): fail("he didn't see it all: " + k)
+	print("%d ways to close a case" % closed)
 	print("ROBOT DONE")
 	Game.leave()
 
