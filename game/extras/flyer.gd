@@ -3,10 +3,10 @@ extends RefCounted
 ## Kiran's weekend card: one small challenge at a time, at one of the places he's already been, and a stamp for each.
 ## It's on a board next to the van (bigdays.gd). There's always another one, and they're never the same twice running.
 ## The weekends say how they went with one line, Flyer.tell("what", {...}), and this decides if it counts.
-## Extras.box("flyer"): goal {id, ev, at, say, ...}, stamps, five and fifteen (the hats).
+## Extras.box("flyer"): goal {id, ev, at, say, ...}, stamps, read (he knows what it is).
 
 const MEDALS := {"fl_ten": ["Weekend Warrior", "Ten stamps. On ONE card. Kiran had to find another card.", "Fill Kiran's weekend card."], "fl_all": ["Out Of The House", "Twenty five times. I counted. I had my SHOES on.", "Get 25 stamps from Kiran's weekend card."]}
-const HATS := [["fl_van", "The Van Hat", "It's got a van on it. It's got a LITTLE KIRAN in it.", "five"], ["fl_flags", "The Hat That's Been Places", "One flag for everywhere I've been. I've been to a PARKING LOT.", "fifteen"]]
+const HATS := [["fl_van", "The Van Hat", "It's got a van on it. It's got a LITTLE KIRAN in it.", "won"], ["fl_flags", "The Hat That's Been Places", "One flag for everywhere I've been. I've been to a PARKING LOT.", "won"]]
 const TOWN := {"people": "Pete's People", "changed": "What's Changed", "cat": "A Weather Event", "cab": "The 4:15"}
 const FIELD := {"joust": "the lists", "soup": "the soup run", "death": "Best Death"}
 
@@ -97,8 +97,8 @@ static func tell(ev: String, d: Dictionary) -> void:
 	b["stamps"] = stamps() + 1
 	var n := stamps()
 	if n <= 10: G.cred += 1
-	if n >= 5: b["five"] = true
-	if n >= 15: b["fifteen"] = true
+	if n >= 5 and "fl_van" not in G.owned: G.owned.append("fl_van")
+	if n >= 15 and "fl_flags" not in G.owned: G.owned.append("fl_flags")
 	Sound.play("stamp")
 	Game.me.ui.toast("Kiran's card: STAMPED", "That's %d. %s" % [n, "And there's a HAT. It's in the wardrobe." if n in [5, 15] else "There'll be a new one on the board, by the van."], UI.GREEN)
 	deal()
@@ -243,7 +243,7 @@ static func robot(g: Game) -> void:
 			n += 1
 			if stamps() != n: push_error("ROBOT FAILED: no stamp: " + q.say)
 			if goal().id == q.id: push_error("ROBOT FAILED: the same one again: " + q.say)
-	if not medal("fl_all") or not box().get("fifteen", false): push_error("ROBOT FAILED: no prizes")
+	if not medal("fl_all") or "fl_van" not in G.owned or "fl_flags" not in G.owned: push_error("ROBOT FAILED: no prizes")
 	deal("quiz") # and does the word get through?
 	box().goal.erase("who")
 	box().goal["ev"] = "quiz"

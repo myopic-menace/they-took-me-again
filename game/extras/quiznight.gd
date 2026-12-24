@@ -334,8 +334,8 @@ func night(mate: String, first := false) -> bool:
 	if won:
 		b["wins"] = num("wins") + 1
 		if num("wins") <= 3: G.cred += 2
-		if not b.get("won", false):
-			b["won"] = true
+		if "tr_fez" not in G.owned:
+			G.owned.append("tr_fez")
 			g.ui.toast("They've given me a FEZ", "It's for winners. It's in the wardrobe, with the others.", UI.GREEN)
 	if end > best and best > 0: g.ui.toast("My best yet: %d" % end, "It was %d. I'm getting SMARTER." % best, UI.GREEN)
 	g.loose()
@@ -424,6 +424,7 @@ static func robot(g: Game) -> void:
 	if not g.place.things.has("bd_van"): push_error("ROBOT FAILED: no van")
 	await g.go(ROOM, "door")
 	for who: String in MATES: await c.night(who)
+	if "tr_fez" not in G.owned: push_error("ROBOT FAILED: no fez")
 	if not medal("tr_win") or num("n") != 5: push_error("ROBOT FAILED: five nights, and no win: %s" % box())
 	for id: String in ["tr_env", "tr_score"]: await g.story.use(id)
 	for who: String in ["Agnes", "Reginald", "Hank", "Kyle"]: await hello(g.story, who)
