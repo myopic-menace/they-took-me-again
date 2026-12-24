@@ -48,7 +48,7 @@ const WANTS := [
 const PLANS := ["Three things. I've written them on my hand.", "I've made a list. It's short. I'm being REALISTIC.", "I've got plans. Me. PLANS.", "To do. And then in brackets, \"today\"."]
 const THREE := ["All three. ALL of them. I don't know what to do with my HANDS.", "I've finished a list. I've never seen the bottom of a list.", "That's everything. I'm going to go and tell the fridge."]
 const TOLD := ["%s could've sworn there was somebody in there.", "\"There was a hat in my drawer,\" says %s. \"There was a man under it.\"", "%s has bought a padlock."]
-const ELSEWHERE := {"farm": "Tillery Farm", "east": "Route 9", "mall": "Pudding Plaza", "hill": "WPUD Hill", "lake": "Lake Disappointment", "fair": "the Harvest Fair"}
+const ELSEWHERE := {"up_town": "Upper Pudding", "farm": "Tillery Farm", "east": "Route 9", "mall": "Pudding Plaza", "hill": "WPUD Hill", "lake": "Lake Disappointment", "fair": "the Harvest Fair"}
 const MOMS := ["Mom's left a sandwich.", "There's a plate, with foil on.", "She's put a note on the milk. \"PROUD OF YOU. RINSE THIS.\""]
 
 static var _t := 0.0

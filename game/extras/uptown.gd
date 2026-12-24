@@ -345,7 +345,7 @@ static func use(s: Story, id: String) -> bool:
 
 ## The lady at the counter's got a shelf of her own. Until it's stocked, there's only the glass.
 static func _case(g: Game) -> void:
-	if not G.did("case_aisle9"): # not till the manager owes him one
+	if not (G.did("case_aisle9") or Sandbox.on()): # not till the manager owes him one
 		await g.talk([["Norb", "Cameras the size of a button. A pen that's a MICROPHONE. Glasses that can see BEHIND you."], ["Norb", "It's locked. There's a sign. \"NOT FOR SALE TO: MR. N. PLUNKETT.\""], ["Norb", "...It's LAMINATED."]])
 		return
 	if num("case_sign") == 0:
