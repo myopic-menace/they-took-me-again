@@ -78,6 +78,10 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.size = Vector3.ZERO
 			m.box(v(0, 0.95, 0), v(1.1, 1.9, 0.3), Color("8a1a2a")).box(v(0, 0.95, 0), v(1.22, 2.02, 0.18), Color("ffd070"), 0, 0.9)
 			m.ball(v(0, 2.15, 0), v(0.2, 0.2, 0.2), Color("fff0b0"), 0, 1.5).say(v(0, 0.95, 0.17), Vector3.ZERO, "ISH", 0.62, Color("fff0c8"), "title")
+		"et_mat": # and a lamp, by every door that opens
+			m.size = Vector3.ZERO
+			m.box(v(0, 0.02, 0.55), v(0.95, 0.03, 0.6), Color(o.get("c", "6a4a3a")).darkened(0.25), 4).box(v(0, 0.036, 0.55), v(0.75, 0.01, 0.42), Color(o.get("c", "6a4a3a")).lightened(0.35), 4)
+			m.box(v(0.78, 1.75, 0.06), v(0.12, 0.3, 0.1), DARK).ball(v(0.78, 1.72, 0.17), v(0.1, 0.13, 0.09), Color("ffe0a0"), 0, 1.8, 6, 9)
 		"et_marquee":
 			m.size = Vector3.ZERO
 			m.box(v(0, 2.36, 0.4), v(7.4, 0.86, 0.9), Color("8a1a2a")).box(v(0, 2.36, 0.86), v(7.1, 0.62, 0.02), Color("fff4d8"), 0, 0.55).say(v(0, 2.36, 0.89), Vector3.ZERO, "THE BIJOU-ISH", 0.52, Color("5a1420"), "title")

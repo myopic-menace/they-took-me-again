@@ -301,7 +301,7 @@ class Hush extends Mini:
 				rude = 0.0
 				shh += 1
 				turned = 1.5
-				Sound.play("fizz", 0.0, 1.5)
+				Sound.play("rustle", 0.0, 1.5)
 				Sound.play("bad", -14.0)
 				if shh >= 3: finish()
 		elif not chewing: rude = maxf(0.0, rude - dt * 0.4)
@@ -393,9 +393,10 @@ class Hush extends Mini:
 		draw_colored_polygon(PackedVector2Array([b + Vector2(-34, -24), b + Vector2(34, -24), b + Vector2(27, 52), b + Vector2(-27, 52)]), Color("f0ece0"))
 		for i in 3: draw_colored_polygon(PackedVector2Array([b + Vector2(-26 + i * 21, -24), b + Vector2(-15 + i * 21, -24), b + Vector2(-13 + i * 17, 52), b + Vector2(-21 + i * 17, 52)]), Color("d83a34"))
 		for i in int(ceilf((1.0 - ate) * 14)): draw_circle(b + Vector2(-28 + (i % 7) * 9.4, -28 - (i / 7) * 9 + (sin(t * 30 + i) * 2 if chewing else 0.0)), 7, Color("fff0c0"))
-		text(a + Vector2(520, 440), "All gone. Now just SIT there" if ate >= 1.0 else "Popcorn", 20, UI.GREEN if ate >= 1.0 else UI.DIM)
+		for r: Rect2 in [Rect2(116, 412, 116, 66), Rect2(508, 412, 254, 66)]: draw_rect(Rect2(a + r.position, r.size), Color("1c141a")) # or the seats show through the words
+		text(a + Vector2(520, 434), "All gone. Now just SIT there" if ate >= 1.0 else "Popcorn", 20, UI.GREEN if ate >= 1.0 else UI.DIM)
 		bar(a + Vector2(520, 452), 230, 1.0 - ate, Color("f0d080"))
-		text(a + Vector2(130, 440), "Shushed", 20, UI.DIM)
+		text(a + Vector2(130, 434), "Shushed", 20, UI.DIM)
 		for i in 3: draw_circle(a + Vector2(142 + i * 32, 462), 11, Color("e85a4a") if i < shh else Color("3a3a42"))
 
 
