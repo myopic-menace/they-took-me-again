@@ -404,6 +404,7 @@ static func icon(m: Mini, at: Vector2, id: String) -> void:
 # ================================================================ his pockets
 class Pockets extends Mini:
 	## Seven pages: what the story gave him, what he's found, every hat, his medals, himself, everything he's read, and his photos.
+	const ENDS := 66.0 # room at each end of the tabs for the buttons that turn them
 	const PAGES := ["POCKETS", "FOUND THINGS", "HATS", "MEDALS", "HIMSELF", "PAPER", "PHOTOS"]
 	var page := 0
 	var at_ := 0
@@ -453,6 +454,7 @@ class Pockets extends Mini:
 		elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 			for k in PAGES.size():
 				if tab(k).has_point(mouse_at(e)): turn(k)
+			if does() != "" and does_at().has_point(mouse_at(e)): choose()
 			for i in 16:
 				if spot(i).has_point(mouse_at(e)) and i + top * 4 < list().size():
 					if at_ == i + top * 4: choose()
@@ -462,8 +464,8 @@ class Pockets extends Mini:
 			end()
 		else:
 			return
-		if at_ != was and not e.is_action_pressed("g_use"): said = "" # that was about the last one
 		get_viewport().set_input_as_handled()
+		if at_ != was and list().size() == n: said = "" # it was about the last one, unless he has just eaten it
 		top = clampi(top, at_ / 4 - 3, at_ / 4)
 
 	func turn(k: int) -> void:
@@ -473,25 +475,13 @@ class Pockets extends Mini:
 		said = ""
 		Sound.play("tick")
 
-	## What the button does to the one he's on, or nothing if it doesn't.
-	func does() -> String:
-		var l := list()
-		if page == 4: return "fill in the form" if G.traits.is_empty() else ""
-		if at_ >= l.size() or page == 3: return ""
-		if page > 1: return {2: "put it on", 5: "read it", 6: "look at it"}[page]
-		if page == 0:
-			if l[at_] == "torch": return "turn it off" if G.did("torch_on") else "turn it on"
-			return "take it there" if Uses.can_go(Uses.thing(l[at_]).to) else ""
-		var u := Uses.of(l[at_])
-		return "eat it" if u.kind == "EAT" else "take it there" if Uses.can_go(u.to) else "have a look at it"
-
 	func choose() -> void:
 		said = ""
 		var l := list()
 		if at_ >= l.size():
 			return
 		var id: String = l[at_]
-		if does() == "take it there":
+		if does() == "Take it there":
 			off = Uses.thing(id).to if page == 0 else Uses.of(id).to
 			end()
 			return
@@ -546,11 +536,31 @@ class Pockets extends Mini:
 		else:
 			Sound.play("bonk", -10.0)
 
+	## What A does with what he's picked, if it does anything.
+	func does() -> String:
+		var l := list()
+		if at_ >= l.size(): return ""
+		var id: String = l[at_]
+		match page:
+			0:
+				if id == "torch": return "Turn it off" if G.did("torch_on") else "Turn it on"
+				return "Take it there" if Uses.can_go(Uses.thing(id).to) else ""
+			1:
+				var u := Uses.of(id)
+				return "Eat" if u.kind == "EAT" else "Take it there" if Uses.can_go(u.to) else "Have a look at it"
+			2: return "" if id not in G.owned else "Take off" if G.looks.get("pick", "") == id else "Wear"
+			4: return "Fill in the form" if G.traits.is_empty() else ""
+			5: return "Read" if G.looked.has("pr_" + id) else ""
+			6: return "Look" if Photos.tex(id) != null else ""
+		return ""
+
+	func does_at() -> Rect2: return Rect2(area.position + Vector2(562, 308), Vector2(296, 34))
+
 	func tab(k: int) -> Rect2:
 		# each as wide as its word needs, and together as wide as the page
 		var wide := PAGES.map(func(t: String) -> float: return Kit.bold.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 17).x)
-		var room: float = (area.size.x - 40.0 - (PAGES.size() - 1) * 3.0 - wide.reduce(func(q: float, w: float) -> float: return q + w)) / PAGES.size()
-		var x := 20.0
+		var room: float = (area.size.x - 2 * ENDS - (PAGES.size() - 1) * 3.0 - wide.reduce(func(q: float, w: float) -> float: return q + w)) / PAGES.size()
+		var x := ENDS
 		for i in k: x += wide[i] + room + 3.0
 		return Rect2(area.position + Vector2(x, 57), Vector2(wide[k] + room, 30))
 
@@ -561,7 +571,7 @@ class Pockets extends Mini:
 		var out: PackedStringArray = []
 		var line := ""
 		for w in name_.split(" "):
-			if (line + " " + w).strip_edges().length() > 13 and line != "":
+			if line != "" and Kit.ui.get_string_size(line + " " + w, HORIZONTAL_ALIGNMENT_LEFT, -1, 17).x > 108.0:
 				out.append(line)
 				line = w
 			else:
@@ -572,8 +582,15 @@ class Pockets extends Mini:
 
 	func _draw() -> void:
 		var l := list()
-		var a := does()
-		frame("HIS COAT", "[%s] and [%s]: turn the page. %s: close" % [Controls.key("prev"), Controls.key("next"), Controls.key("back")] + (". %s: %s" % [Controls.key("use"), a] if a != "" else ""))
+		frame("HIS COAT", "")
+		out_at("%s Close" % Controls.key("back"))
+		text(area.position + Vector2(20, 80), Controls.key("prev"), 21, UI.TEXT)
+		text(area.position + Vector2(860 - Kit.ui.get_string_size(Controls.key("next"), HORIZONTAL_ALIGNMENT_LEFT, -1, 21).x, 80), Controls.key("next"), 21, UI.TEXT)
+		var doing := does()
+		if doing != "":
+			draw_rect(does_at(), Color("24352d"))
+			draw_rect(does_at(), Color(UI.GREEN, 0.6), false, 1.0)
+			text(does_at().position + Vector2(8, 24), "%s %s" % [Controls.key("use"), doing], 21, UI.TEXT)
 		for k in PAGES.size():
 			draw_rect(tab(k), Color("24352d") if k == page else Color("1b1e20"))
 			middle(tab(k).get_center() + Vector2(0, 7), PAGES[k], 17, UI.GREEN if k == page else UI.DIM, Kit.bold)
@@ -629,11 +646,10 @@ class Pockets extends Mini:
 			var u := Uses.of(id) if page == 1 else Uses.thing(id)
 			var kind: Array = Uses.KINDS[u.kind if page == 1 else "STORY"]
 			x.y = para(x, Loot.FINDS[id][0] if page == 1 else u.name, 26, UI.AMBER, 2, Kit.bold) + 6
-			x.y = para(x, said if said != "" else Loot.FINDS[id][1] if page == 1 else u.words, 21, UI.GREEN if said != "" else UI.TEXT, 5) + 16
 			if u.say != "":
-				draw_line(x + Vector2(0, -26), x + Vector2(296, -26), Color(1, 1, 1, 0.14), 1.0)
-				x.y = para(x + Vector2(0, 4), kind[0], 21, Color(kind[1]), 1, Kit.bold)
-				para(x, u.say, 21, UI.TEXT, 6)
+				x.y = para(x, kind[0], 21, Color(kind[1]), 1, Kit.bold)
+				para(x, u.say, 21, UI.TEXT, Uses.LINES)
+			para(Vector2(x.x, does_at().end.y + 30), said if said != "" else Loot.FINDS[id][1] if page == 1 else u.words, 21, UI.GREEN if said != "" else UI.DIM, 5)
 		elif at_ < l.size():
 			var it: Array
 			var id: String = l[at_]
@@ -647,12 +663,12 @@ class Pockets extends Mini:
 			elif id in G.owned: it = [name_of(id), words_of(id)]
 			else: it = ["A hat I haven't got", "It's out there. " + hint(id)]
 			draw_multiline_string(Kit.bold, x, it[0], HORIZONTAL_ALIGNMENT_LEFT, 296, 26, 2, UI.AMBER)
-			draw_multiline_string(Kit.ui, x + Vector2(0, 66), it[1], HORIZONTAL_ALIGNMENT_LEFT, 296, 22, 8, UI.TEXT)
+			if said == "": draw_multiline_string(Kit.ui, x + Vector2(0, 66), it[1], HORIZONTAL_ALIGNMENT_LEFT, 296, 22, 8 if doing == "" else 5, UI.TEXT)
 		if said != "" and page > 1:
-			draw_multiline_string(Kit.ui, area.position + Vector2(562, 296), said, HORIZONTAL_ALIGNMENT_LEFT, 296, 21, 2, UI.GREEN)
+			draw_multiline_string(Kit.ui, x + Vector2(0, 66), said, HORIZONTAL_ALIGNMENT_LEFT, 296, 22, 5, UI.GREEN)
 		for q: Array in [[348, "Medals: %d of %d" % [Medals.won(), Medals.LIST.size()]], [396, "Hats: %d of %d" % [Loot.hats_found(), Loot.HATS.size()]], [420, "Kinds of thing found: %d of %d" % [G.finds.size(), Loot.FINDS.size()]], [444, "Cases closed: %d of %d" % [Cases.closed(), Cases.LIST.size()]], [372, "Unexplained: %d of %d" % [Life.odd_count(), Life.ODD.size()]], [468, "Oddities photographed: %d of %d" % [G.photos.size(), Story.ODDITIES.size()]]]:
-			if page > 1: text(area.position + Vector2(562, q[0]), q[1], 20, UI.DIM)
-		if page == 1: text(area.position + Vector2(562, 478), "Kinds of thing found: %d of %d" % [G.finds.size(), Loot.FINDS.size()], 20, UI.DIM)
+			if page > 1: text(area.position + Vector2(562, q[0] + 24), q[1], 20, UI.DIM)
+		if page == 1: text(area.position + Vector2(562, 502), "Kinds of thing found: %d of %d" % [G.finds.size(), Loot.FINDS.size()], 20, UI.DIM)
 
 	## Words over as many lines as they need. Where the next ones go.
 	func para(at: Vector2, s: String, px: int, c: Color, most: int, f: Font = null) -> float:

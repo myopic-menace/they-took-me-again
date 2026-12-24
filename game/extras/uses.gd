@@ -62,6 +62,7 @@ const STORY := {
 	"postcard": "It's for Kevin's mom.",
 	"form": "It gets handed in. I'll be asked for it.",
 }
+const LINES := 4 # of what it's for: there's room for that many over the button
 const FACTS := ["A coat's got eleven pockets. Ten for evidence, and one for the HOLE.", "The first pocket was just a bag on a string. Then somebody sewed it down, and LOST something in it.", "It isn't junk if it's sorted. It's a COLLECTION.", "Raccoons can feel shapes in the dark. So can I. It's how I find the CHEESE."]
 
 
@@ -194,11 +195,13 @@ static func robot(g: Game) -> void:
 	for id: String in Loot.FINDS:
 		var parts: bool = not _pages(id, Workshop.ORDER).is_empty() or WsOrders.ORDERS.any(func(q: Dictionary) -> bool: return _fits(id, q))
 		if Loot.FINDS[id][2] != "food" and not parts and not FIDDLE.has(id): bad.call("%s isn't for anything, and has no line in Uses.FIDDLE" % id)
+	var fits := func(t: String) -> bool: return Kit.ui.get_multiline_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, 296, 21).y <= Kit.ui.get_height(21) * LINES + 1.0
 	var kinds := func() -> Dictionary:
 		var d := {}
 		for k: String in Loot.FINDS:
 			var u := of(k)
 			if u.say == "" or not KINDS.has(u.kind): bad.call(k + " doesn't say what it's for")
+			if not fits.call(u.say): bad.call("%s, too long: %s" % [k, u.say])
 			d[u.kind] = int(d.get(u.kind, 0)) + 1
 		return d
 	var was := [G.extra.duplicate(true), G.finds.duplicate(), G.cases.duplicate(), G.owned.duplicate(), G.flags.duplicate()]
@@ -216,8 +219,14 @@ static func robot(g: Game) -> void:
 	Workshop.put("book")
 	d = kinds.call()
 	if not d.has("BUILD") or d.has("ORDER"): bad.call("with the notebook read: %s" % d)
-	for k: String in Workshop.ORDER: Workshop.put("made_" + k)
+	for k: String in Workshop.ORDER:
+		Workshop.put("made_" + k)
+		kinds.call()
 	Workshop.put("spiked")
+	for q: Dictionary in WsOrders.ORDERS: # every slip has its turn at the top
+		Workshop.put("built_" + q.id)
+		kinds.call()
+	for q: Dictionary in WsOrders.ORDERS: Workshop.put("built_" + q.id, 0)
 	G.cases["rustle"] = -1
 	d = kinds.call()
 	if d.has("BUILD") or not d.has("ORDER") or not d.has("SWAP"): bad.call("with everything built: %s" % d)
@@ -226,11 +235,10 @@ static func robot(g: Game) -> void:
 	if carried().size() != 8: bad.call("he's carrying %s" % [carried()])
 	for id: String in carried() + G.ITEMS.keys():
 		var u := thing(id)
-		if u.name in ["", "?"] or u.say == "" or "{" in u.say: bad.call("%s: %s" % [id, u])
+		if u.name in ["", "?"] or u.say == "" or "{" in u.say or not fits.call(u.say): bad.call("%s: %s" % [id, u])
 	# the coat, a press at a time
 	G.fizz = 0.2
 	var coat := Loot.Pockets.new({"page": 1})
-	coat.size = Vector2(1280, 800)
 	g.ui.add_child(coat)
 	await g.get_tree().process_frame
 	var l := coat.list()
@@ -238,10 +246,17 @@ static func robot(g: Game) -> void:
 	for i in l.size():
 		coat.at_ = i
 		coat.top = maxi(0, i / 4 - 3)
+		for k in 5: await g.get_tree().process_frame # long enough for tools/check_text.sh to read it
 		if coat.does() == "": bad.call("A does nothing on " + str(l[i]))
-		if of(l[i]).kind != "EAT" and coat.does() != "take it there":
+		if of(l[i]).kind != "EAT" and coat.does() != "Take it there":
 			await coat.choose()
 			if coat.said == "": bad.call("A says nothing on " + str(l[i]))
+	coat.turn(0)
+	for i in coat.list().size():
+		coat.at_ = i
+		coat.top = maxi(0, i / 4 - 3)
+		for k in 5: await g.get_tree().process_frame
+	coat.turn(1)
 	coat.at_ = 0
 	await coat.choose()
 	if int(G.finds[l[0]]) != 1 or G.fizz < 0.3: bad.call("it wasn't eaten")

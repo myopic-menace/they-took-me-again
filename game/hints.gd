@@ -95,6 +95,34 @@ static func line(g: Game) -> String:
 	return "     ".join(l.filter(func(q: Array) -> bool: return wanted(q[0], g)).map(func(q: Array) -> String: return "%s %s" % [Controls.key(q[0]), q[1]]))
 
 
+## The one that's under his feet just now: they take turns, with a rest between, and once he's had a few looks at one he
+## hasn't tried, it leaves him alone until he's stuck.
+const SHOW := 4.0
+const REST := 1.5
+const LOOKS := 5
+static var _on := ""
+static var _for := 0.0
+
+static func one(g: Game, dt: float) -> String:
+	var l: Array = Array(line(g).split("     ", false))
+	if Settings.hints == 0 and not helping() and not g.story.now.has("hints"):
+		var seen: Dictionary = box().get_or_add("seen", {})
+		l = l.filter(func(s: String) -> bool: return int(seen.get(s.substr(1), 0)) < LOOKS or s == _on)
+	if l.is_empty():
+		_on = ""
+		return ""
+	_for += dt
+	if _on not in l or _for > SHOW + REST:
+		var was := l.find(_on)
+		if _on == "" or was >= 0 or _for > REST:
+			_on = l[(was + 1) % l.size()]
+			_for = 0.0
+			if not helping():
+				var seen: Dictionary = box().get_or_add("seen", {})
+				seen[_on.substr(1)] = int(seen.get(_on.substr(1), 0)) + 1
+	return _on.left(2) + _on.substr(2, 1).to_upper() + _on.substr(3) if _on in l and _for < SHOW else ""
+
+
 static var _step := ""
 static var _from := 0.0
 
