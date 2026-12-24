@@ -495,7 +495,7 @@ static func _cop(s: Story, id: String) -> void:
 				["Norb", "There's something on the first page. \"CAN'T DROP OFF UNLESS I KNOW THE BAD GUY'S LOCKED UP.\""], ["Norb", "\"HAVEN'T GOT A BAD GUY.\""], ["Norb", "..."], ["Norb", "Oh, Dale."]])
 			var i := await Workshop.choose(s, ["Write: \"TIME SERVED. GO TO BED.\"", "Leave the prisoner a tender."])
 			put("jail", i + 1)
-			await say(s, [["Norb", "\"TIME SERVED. YOU CAN USE THE BIG BED NOW. SIGNED, THE PUBLIC.\""], ["Norb", "I've done it in block capitals. So he won't know it's me. ...I ALWAYS do block capitals."]] if i == 0 else [["Norb", "One tender. It's my emergency one. It's been in the coat since spring."], ["Norb", "Nobody should do time on an empty stomach."]])
+			await say(s, [["Norb", "\"TIME SERVED. YOU CAN USE THE BIG BED NOW. SIGNED, THE PUBLIC.\""], ["Norb", "I've done it in block capitals. So he won't know it's me. ...I ALWAYS do block capitals."]] if i == 0 else [["Norb", "One tender. It's my emergency one. It's been in the coat since LUNCH."], ["Norb", "Nobody should do time on an empty stomach."]])
 			await _card(s, "cop")
 
 
@@ -555,7 +555,7 @@ static func _led(s: Story, id: String) -> void:
 		"hm_l_treats":
 			put("treats", 3)
 			Sound.play("item")
-			g.bark("\"FOR DUCHESS. (SHE'S HAD THREE.)\" I'll take a couple. They're liver. ...They're not BAD.")
+			g.bark("\"FOR DUCHESS. (SHE'S HAD THREE.)\" I'll take a couple. They're liver. They come in the shape of a HEART.")
 		"hm_l_bowl":
 			if at("done_led") > 0: g.bark("It was full a minute ago. I didn't see it go. I HEARD it go.")
 			elif at("treats") < 1: g.bark("\"DUCHESS.\" It's empty. It's been licked. By WHAT? There's a jar of treats on the counter.")

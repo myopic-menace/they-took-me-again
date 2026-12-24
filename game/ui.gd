@@ -148,6 +148,8 @@ func _ready() -> void:
 	case_box.visible = false
 	# clock and moods, top right
 	clock = words("", 26, AMBER, Kit.pc)
+	clock.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9)) # amber on snow isn't a time, it's a rumor
+	clock.add_theme_constant_override("outline_size", 7)
 	clock.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_place(clock, [1, 0, 1, 0], [-300, 14, -22, 46])
 	moods = VBoxContainer.new()
@@ -893,13 +895,13 @@ func _point(at: Vector3, col: Color) -> void:
 		_arrow.draw_polyline(PackedVector2Array([tri[0], tri[1], tri[2], tri[0]]), Color(0, 0, 0, 0.8), 2.0)
 	else:
 		var c := size / 2
-		var d := (p - c).normalized()
+		var d := Way.toward(stage, at, p - c)
 		var k := minf((r.size.x / 2) / maxf(absf(d.x), 0.001), (r.size.y / 2) / maxf(absf(d.y), 0.001))
 		if r.has_point(p): k = minf(k, p.distance_to(c))
 		while k > 60.0 and under.call(c + d * k): k -= 6.0 # not behind what it says in the corner
-		var q := c + d * k + d * sin(t * 4.0) * 4.0
-		var s := d.orthogonal() * 12
-		var tri := PackedVector2Array([q - d * 10 + s, q - d * 10 - s, q + d * 10])
+		var q := Way.sits(c + d * k, r, under) + d * sin(t * 4.0) * 4.0
+		var s := d.orthogonal() * 10.5
+		var tri := PackedVector2Array([q - d * 10 + s, q - d * 10 - s, q + d * 17]) # long enough to see which end's the front
 		_arrow.draw_colored_polygon(tri, col)
 		_arrow.draw_polyline(PackedVector2Array([tri[0], tri[1], tri[2], tri[0]]), Color(0, 0, 0, 0.8), 2.0)
 

@@ -86,7 +86,7 @@ func folk_look() -> void:
 	G.flags["lt_down"] = true
 	g.lock()
 	await g.wait(0.5)
-	await say("Norb", "Diamonds. Smells of cheese. Always on the left. Last seen going up a LEG.")
+	await say("Norb", "Diamonds. Worn at the heel. Always on the left. Last seen going up a LEG.")
 	await say("Norb", "Whose leg? Who'd wear the same sock for eleven YEARS? What kind of an ANIMAL would...")
 	g.stage.want_zoom = 6.0
 	await g.wait(1.2)
@@ -126,8 +126,8 @@ func steps() -> Array:
 	{"id": "lt_clues", "aside": true, "no_cases": true, "place": "lint", "back": "square", "goal": "Find the King's other half", "sub": "Ask around Odd. Somebody must've seen her.", "at": _next_clue, "need": ["lt_queen"],
 		"cast": folk,
 		"on": {
-			"@Tube": func() -> void: await _clue("Tube", [["Norb", "The Queen. When did you last see her?"], ["Tube", "Eleven years ago. Laundry day. Big hand came down. Took two of us, in the dark, no match, didn't even LOOK."], ["Tube", "Last I saw, she was going up a LEG. The left one."], ["Norb", "What kind of leg?"], ["Tube", "Pale. Damp. It hadn't seen the sun. I've seen things in a gym bag, son, and I had to look away."]]),
-			"@Nan Darn": func() -> void: await _clue("Nan Darn", [["Norb", "What did the Queen look like?"], ["Nan Darn", "Oh, she was lovely. Diamonds, all down one side. Wool, mind. None of your blends."], ["Nan Darn", "You'd know her by the smell, now, poor love. Eleven years on the same foot. She'll be a CHEESE."], ["Norb", "That's awful. Who'd DO that?"], ["Nan Darn", "A monster, dear. In sandals."]]),
+			"@Tube": func() -> void: await _clue("Tube", [["Norb", "The Queen. When did you last see her?"], ["Tube", "Eleven years ago. Laundry day. Big hand came down. Took two of us, in the dark, no match, didn't even LOOK."], ["Tube", "Last I saw, she was going up a LEG. The left one."], ["Norb", "What kind of leg?"], ["Tube", "Long. Pale. Went up into a robe like a chimney. And way up top, somebody was explaining something. He never looked down ONCE."]]),
+			"@Nan Darn": func() -> void: await _clue("Nan Darn", [["Norb", "What did the Queen look like?"], ["Nan Darn", "Oh, she was lovely. Diamonds, all down one side. Wool, mind. None of your blends."], ["Nan Darn", "You'd know her by the heel, now, poor love. Eleven years on the same foot, up and down, up and down. He must do a lot of THINKING."], ["Norb", "That's awful. Who'd DO that?"], ["Nan Darn", "A monster, dear. In sandals."]]),
 			"@Bootie": func() -> void: await _clue("Bootie", [["Bootie", "Are you a foot?"], ["Norb", "I'm a man. I've got feet. They come with it."], ["Bootie", "I had a foot once. It got TOO BIG. They always get too big."], ["Norb", "...Yeah. They do."], ["Bootie", "The King cries at night. He says she only ever goes on the LEFT. Do YOU know any lefts?"], ["Norb", "I know ONE."]]),
 			"@King Argyle": _reunion,
 			"lt_book": func() -> void: await talk([["Norb", "The register of Odd. \"ARRIVED: RIGHT SOCK, NAVY. WAITING FOR: LEFT SOCK, NAVY.\" There's nine hundred pages."], ["Norb", "They're all RIGHT ones. Every one. ...What happened to the LEFT ones?"]])}},
@@ -227,7 +227,7 @@ func _reunion() -> void:
 		return
 	g.lock()
 	var k: Person = g.place.folk["King Argyle"]
-	await talk([["Norb", "Your Majesty. I've got good news and I've got bad news."], ["King Argyle", "Is she alive?"], ["Norb", "She's... very alive. She's got a whole ecosystem."], ["Norb", "The bad news is, I've been WALKING on her."], ["King Argyle", "..."],
+	await talk([["Norb", "Your Majesty. I've got good news and I've got bad news."], ["King Argyle", "Is she alive?"], ["Norb", "She's... very alive. She's been to the MOON."], ["Norb", "The bad news is, I've been WALKING on her."], ["King Argyle", "..."],
 		[func() -> void:
 			g.norb.pose = "ground"
 			Sound.play("rustle")
@@ -328,13 +328,13 @@ func _vacuum() -> void:
 	g.cam(at + Vector3(1.4, 3.3, 1.2), 13.0)
 	g.ui.fade(0.0, 0.5)
 	await g.wait(0.6)
-	await talk([["Norb", "The dial. It's right up THERE. So what's the secret?"], ["King Argyle", "Hot makes you small. So what do you suppose COLD does?"], ["Norb", "..."], ["Norb", "Nobody's ever washed on COLD."], ["Priscilla", "In THIS house? You'd not catch a man in this house washing at ALL."],
+	await talk([["Norb", "The dial. It's right up THERE. So what's the secret?"], ["King Argyle", "Hot makes you small. So what do you suppose COLD does?"], ["Norb", "..."], ["Norb", "Nobody's ever washed on COLD."], ["Priscilla", "In THIS house? They think that side of the dial's for DECORATION."],
 		["Bootie", "I can reach it! I CAN REACH IT!"], [func() -> void:
 			pile[3].pose = "cheer"
 			await g.wait(0.7)
 			Sound.play("clunk")
 			await g.wait(0.4)], ["Bootie", "I did it! I turned the WORLD!"],
-		["Norb", "Thank you. All of you. I'll never lose another sock."], ["Nan Darn", "Oh, you will, dear. That's all right. We'll keep a light on."], ["Priscilla", "Norbert. Wash your FEET."], ["Norb", "...Yes, Your Majesty."]])
+		["Norb", "Thank you. All of you. I'll never lose another sock."], ["Nan Darn", "Oh, you will, dear. That's all right. We'll keep a light on."], ["Priscilla", "Norbert. Look DOWN, now and then."], ["Norb", "...Yes, Your Majesty."]])
 	await g.ui.fade(1.0, 0.5)
 	Sound.play("splash")
 	await g.wait(0.7)

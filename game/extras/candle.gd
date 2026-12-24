@@ -6,7 +6,7 @@ extends Verity
 
 const BOWLING := "Mom, bowling"
 const ASIDES := ["cn"]
-const HATS := [["cn_crown", "The Paper Crown", "It's out of the party box. Mother says it SUITS me. It's got gravy on it, so it's REAL.", "won"]]
+const HATS := [["cn_crown", "The Paper Crown", "It's out of the party box. Mother says it SUITS me. It's got a staple in it, so it's REAL.", "won"]]
 const MEDALS := {
 	"cn_happy": ["Many Happy Returns", "Case number one. It was open for thirty four YEARS.", "Find out who had the thirty fifth candle."],
 	"cn_sit": ["She Never Got Up", "A whole evening. She had her FEET up. I've got a PHOTO.", "Give Mom a whole evening off without her once getting up."]}
