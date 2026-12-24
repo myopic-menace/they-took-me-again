@@ -256,7 +256,7 @@ class Catch extends Mini:
 		for i in 6:
 			draw_line(p + Vector2(-60 + i * 24, -14), p + Vector2(-46 + i * 18.4, 44), Color("efe8d2"), 5)
 		draw_rect(Rect2(p + Vector2(-78, -20), Vector2(156, 10)), Color("c84a40"))
-		text(at + Vector2(630, 40), "%d tenders   %d s" % [got, maxi(0, ceili(left))], 28, UI.AMBER, Kit.bold)
+		text(at + Vector2(630, 40), "%d tender%s   %d s" % [got, "" if got == 1 else "s", maxi(0, ceili(left))], 28, UI.AMBER, Kit.bold)
 		if said_t > 0.0:
 			middle(p + Vector2(0, -60), said, 28, UI.TEXT, Kit.bold)
 
