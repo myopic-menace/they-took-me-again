@@ -185,7 +185,7 @@ func _process(dt: float) -> void:
 	rs.global_shader_parameter_set("wet", _wet if out else 0.0)
 	rs.global_shader_parameter_set("mist", (amount if kind == "fog" else amount * 0.22 if kind == "storm" else 0.0) if out else 0.0)
 	if _wet > 0.0 or kind == "fog":
-		var day := clampf(g.stage.sun.light_energy / 1.2 / (1.0 - 0.86 * _cloud), 0.0, 1.0) if g.stage.sun.visible and g.hour > 6.0 and g.hour < 19.5 else 0.0
+		var day := clampf(g.stage.sun.light_energy / 1.2 / (1.0 - 0.86 * _cloud), 0.0, 1.0) if g.stage.sun.visible and Hours.light(g.hour) else 0.0
 		var f := Color("1a2234").lerp(Color("8f9cab"), day)
 		if kind == "storm": f = f.darkened(0.45 * amount)
 		rs.global_shader_parameter_set("fog_colour", Vector4(f.r, f.g, f.b, 1.0))

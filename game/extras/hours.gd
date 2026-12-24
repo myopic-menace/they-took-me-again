@@ -1,15 +1,19 @@
 class_name Hours
 extends RefCounted
-## The clock goes round, in between things. In the first chapters it only gets as far as the evening, and the story puts it where
-## it needs it. After that it's a whole day and a whole night, and people have places to be. Astir._furnish() puts them there.
+## The clock goes round, in between things: a whole day and a whole night, from the first case on, and people have places to be.
+## Astir._furnish() puts them there. A step of the story that has a time of day in it gets it (HOLD, or it waits for it in the
+## evening), and the ones that don't mind take whatever time it is. Nothing's ever shut, asleep or out that the story wants.
 
 const DAY := 100.0 # seconds to an hour, while it's light
 const NIGHT := 60.0
 ## Places where time goes by. Everywhere else has a time of its own.
 const WHERE := ["pudding", "basement", "farm", "east", "mall", "under", "school", "longbox", "up_town"]
 ## Steps of the story with a time of day in them.
-const HOLD := ["cf_ask", "cf_show", "post", "cows_look", "cow_plan", "suit", "card", "plate", "bus", "beds", "busride", "board", "bp_home", "bp_ask", "bp_glass", "bill", "tail", "bowl", "signs"]
-const NEWS := {"hours": {"when": ["after", 999], "in": "pudding", "say": ["It gets dark now", "The day goes round by itself, and people have places to be. Lie down in the basement to skip some of it."], "c": "8a9ae8"}}
+const HOLD := ["cf_ask", "cf_show", "post", "cows_look", "circle", "card", "plate", "bus", "beds", "busride", "board", "bp_home", "bp_ask", "bp_glass", "tail", "bowl", "lane13", "signs"]
+## Steps where the day goes all the way round. In the rest of them it waits in the evening, for what happens next.
+const ROUND := ["pie", "parts", "tune", "sheriff", "camera", "photos", "cow_plan", "suit", "after"]
+## Steps that want the dark, and between when. If it's dark already, it stays as late as it is.
+const LATE := {"post": [20.5, 5.0], "circle": [21.5, 4.5]}
 
 ## Who's where, and when: [from, till, x, z, turn, how he stands, [what he says as you pass], a few words if you stop].
 const MORE := ["Regular Steve", "Brad", "Gus"] # and everybody in Astir.FOLK
@@ -48,6 +52,7 @@ const TURNS := [[5.5, 6.5, ["It's getting LIGHT. Who authorized this?", "The sun
 	[19.5, 20.4, ["Here it comes. The good half.", "The sun's going down. I didn't even have to ASK.", "Getting dark. My eyes have stopped shouting."]],
 	[0.0, 0.8, ["Midnight. It's nobody's day at all.", "It's tomorrow. They changed it while I was looking right AT it."]],
 	[2.0, 2.6, ["Two in the morning. Finally. Office hours.", "Two AM. The TRUTH keeps the same hours I do."]]]
+const COUNT := ["NO", "ONE", "TWO", "THREE", "FOUR", "FIVE", "SIX", "SEVEN", "EIGHT", "NINE", "TEN", "ELEVEN", "TWELVE", "THIRTEEN", "FOURTEEN", "FIFTEEN", "SIXTEEN"]
 const FACTS := ["Midday's not at twelve. It's hardly ever at twelve. They ROUND it.", "There's no such thing as the crack of dawn. It doesn't crack. I've LISTENED.", "The day's getting longer. By about two thousandths of a second every hundred years. I can FEEL it.",
 	"Owls can't move their eyes. They've got to turn the whole HEAD. I've got a chair like that.", "In the old days they slept in two goes, with a bit in the middle for visiting. I've kept that UP. Nobody visits.", "Some flowers shut at night. So does the library. It's all the same PEOPLE."]
 
@@ -55,8 +60,43 @@ const FACTS := ["Midday's not at twelve. It's hardly ever at twelve. They ROUND 
 static func box() -> Dictionary: return Extras.box("hours")
 
 
-## Whether there's a night to get to yet.
-static func whole() -> bool: return G.step_id == "after" and Pace.open("hours")
+## Whether there's a night to get to, in this bit of the story.
+static func whole() -> bool: return G.step_id in ROUND
+
+
+## When the sun comes up and goes down.
+static func sun() -> Array: return [6.0, 19.5]
+
+
+static func light(h: float) -> bool: return h > float(sun()[0]) and h < float(sun()[1])
+
+
+## Real dark. It takes an hour, after the sun has gone.
+static func dark(h: float) -> bool: return h >= float(sun()[1]) + 1.0 or h < float(sun()[0])
+
+
+## How many midnights there have been.
+static func days() -> int: return int(box().get("days", 0))
+
+
+static func _midnight() -> void: box()["days"] = days() + 1
+
+
+## The story's got to a step with an hour in it. What time that makes it: that one, or as late as it is already, if either will do.
+static func due(s: Dictionary, h: float) -> float:
+	var to := float(s.hour)
+	if LATE.has(s.id): return h if WeeHours.between(LATE[s.id][0], LATE[s.id][1], h) else to
+	if s.id not in ROUND or s.has("title") or s.has("spot"): return to
+	return to if to >= h and to - h <= 5.0 and h >= 6.0 else h # a bit later on the same day, or not at all
+
+
+## The hands go round to where the story wants them, and never backwards.
+static func wind(h: float, to: float, dt: float) -> float:
+	var gap := fposmod(to - h, 24.0)
+	if gap > 22.0: return move_toward(h, to, dt * 1.6) if absf(to - h) < 3.0 else fposmod(h - dt * 1.6, 24.0)
+	var on := h + minf(gap, dt * maxf(1.6, gap * 0.4))
+	if on >= 24.0: _midnight()
+	return to if absf(fposmod(on, 24.0) - to) < 0.01 else fposmod(on, 24.0)
 
 
 ## Whether time's going by just now.
@@ -74,12 +114,20 @@ static func _till(g: Game) -> float:
 	return 19.0
 
 
-static func dark(h: float) -> bool: return h >= 20.5 or h < 6.0
-
-
 static func tick(g: Game, dt: float) -> void:
-	if g.robot or not going(g): return
-	pass_(g, dt)
+	if g.robot:
+		if at_all_hours > 0.0: _late(g)
+		return
+	if going(g): pass_(g, dt)
+
+
+## The robot can play the story with it always the same time, wherever it's his to choose (--hour=2.5): nobody that he's sent to has gone home.
+static var at_all_hours := -1.0
+static func _late(g: Game) -> void:
+	if not whole() or not going(g): return
+	if absf(g.hour - at_all_hours) > 0.1: g.set_hour(at_all_hours, true)
+	for id: String in [g.story.goal_id(), g.story.case_id()]:
+		if id.begins_with("@") and WeeHours.away(g.place.folk.get(id.substr(1))): push_error("ROBOT FAILED: %s has gone home, in %s" % [id, G.step_id])
 
 
 static func pass_(g: Game, dt: float) -> void:
@@ -89,11 +137,15 @@ static func pass_(g: Game, dt: float) -> void:
 		var end := _till(g)
 		if was >= end or was < 6.0: return
 		h = minf(h, end) # it waits there for the story
+	if h >= 24.0: _midnight()
 	h = fposmod(h, 24.0)
 	g.hour = h
 	g._light_to = h
 	G.hour = h
-	if (was < 6.0) != (h < 6.0) or (was < 19.5) != (h < 19.5): g.retune()
+	if light(was) != light(h): g.retune()
+	if dark(h) and not dark(was) and whole() and not box().get("told", false) and not Pace.sub("told").has("hours") and G.place == "pudding":
+		box()["told"] = true
+		Pace.later("It gets dark now", "People go home, and some of the shops shut. Anybody you need stays up. Lying down in the basement skips the rest of it.", Color("8a9ae8"))
 	for q: Array in TURNS:
 		if h >= q[0] and h < q[1] and int(box().get("said", -1)) != int(q[0]):
 			box()["said"] = int(q[0])
@@ -135,6 +187,7 @@ static func lie_down(g: Game) -> void:
 	Sound.play("sleep")
 	await g.wait(0.9)
 	await g.ui.fade(1.0, 0.8)
+	if to < g.hour: _midnight()
 	g.set_hour(to, true)
 	G.nerve = 1.0
 	Astir.turn()
@@ -160,14 +213,14 @@ static func robot(g: Game) -> void:
 			G.hour = float(q[0]) + 0.1
 			if at(who).size() != 6: push_error("ROBOT FAILED: %s isn't due anywhere at %s" % [who, q[0]])
 	var now_ := g.story.now
-	g.story.now = g.story.steps[g.story.index("camera")]
+	g.story.now = g.story.steps[g.story.index("lecture")]
 	var id_ := G.step_id
 	var at_ := G.step
-	G.step_id = "camera"
-	G.step = g.story.index("camera")
+	G.step_id = "lecture"
+	G.step = g.story.index("lecture")
 	g.set_hour(8.0, true)
 	for i in 900: pass_(g, 1.4)
-	if g.hour > 12.01 or g.hour < 11.9: push_error("ROBOT FAILED: it's %s, and lunch is at twelve" % g.hour)
+	if g.hour > 13.01 or g.hour < 12.9: push_error("ROBOT FAILED: it's %s, and it ought to wait at one" % g.hour)
 	g.story.now = now_
 	G.step_id = id_
 	G.step = at_

@@ -11,7 +11,9 @@ const HOME := {
 		"Ms. Quill": [23, 8, ""], # the library shuts at eight. Then she stands under the stars for a while (Hours.SHIFTS)
 		"Kiran": [0, 9, "Nobody here. The microwaves are in CHARGE."],
 		"Brad": [0, 9, ""],
-		"Gus": [22, 4, ""]},
+		"Gus": [22, 4, ""],
+		"Wanda": [23, 5, "Nobody's minding the pies. This is a TEST."], # these two only once they've got a house to go to, and one's back before the other goes
+		"Dot": [5, 9.5, "No Dot. I could touch ANYTHING. For nothing."]},
 	"up_town": {
 		"Marlene": [18, 8, "An empty bank. This is what it looks like BEFORE."],
 		"Lyle": [19, 8, "No barber. All these mirrors, and only ME in them."],
@@ -41,7 +43,9 @@ static var _found := "" # the last empty shop he said something about
 static func on() -> bool: return G.hero == "Norb" and G.special == "" and Hours.whole() and Game.me.story.cases_open() and not Game.me.story.now.has("aside")
 
 
-static func between(a: float, b: float) -> bool: return G.hour >= a and G.hour < b if a < b else G.hour >= a or G.hour < b
+static func between(a: float, b: float, h := -1.0) -> bool:
+	if h < 0.0: h = G.hour
+	return h >= a and h < b if a < b else h >= a or h < b
 
 
 ## Somebody he needs stays up: the story, the case he follows, or one he's in the middle of that has them talking.
@@ -59,9 +63,15 @@ static func away(p: Person) -> bool: return p != null and p.has_meta("away")
 
 static func due(g: Game, who: String) -> bool:
 	var q: Array = HOME.get(g.place.key, {}).get(who, [])
-	if q.is_empty(): return false
+	if q.is_empty() or who in ["Wanda", "Dot"] and not FolkHomes.has(g.place, who): return false
 	var from: float = 20.0 if who == "Ms. Quill" and g.weather.kind in ["rain", "storm"] else float(q[0]) # nobody reads the sky in that
 	return between(from, q[1]) and not needed(g, who)
+
+
+## Whether it's one of the hours somebody isn't at work.
+static func off(key: String, who: String) -> bool:
+	var q: Array = HOME[key].get(who, [])
+	return not q.is_empty() and between(q[0], q[1])
 
 
 ## Puts away whoever has gone home and brings back whoever hasn't. `now`: he has only just come in, so it doesn't matter where he's looking.
@@ -78,11 +88,18 @@ static func settle(g: Game, now := false) -> void:
 		if not now and near and not back: continue
 		if go:
 			w.set_meta("away", at)
+			w.set_meta("stood", w.pose)
+			if FolkHomes.has(p, who):
+				FolkHomes.put_in(p, w, FolkHomes.home_of(who))
+				continue
 			w.position = Vector3(at.x, UNDER, at.z)
 			p.things["@" + who]["reach"] = 0.0
 		else:
 			w.remove_meta("away")
+			FolkHomes.put_out(w)
+			w.pose = w.get_meta("stood", "stand")
 			w.position = at
+			p.things["@" + who]["at"] = at
 			p.things["@" + who]["reach"] = 1.4
 			Astir.box()["furnished"] = -1
 			if near and not now:
@@ -96,13 +113,16 @@ static func people(p: Place) -> void:
 	_next = 0.0
 	if p.key == "pudding" and Astir.on(): Astir.settle(Game.me)
 	settle(Game.me, true)
+	FolkHomes.settle(Game.me, true)
 
 
 static func tick(g: Game, dt: float) -> void:
 	_next -= dt
 	if _next > 0.0: return
 	_next = 0.7
-	if not HOME.has(g.place.key) or not on(): return
+	if not on(): return
+	FolkHomes.settle(g)
+	if not HOME.has(g.place.key): return
 	settle(g)
 	if g.robot or g.place.inside < 0 or g.norb.talking > 0.0: return
 	for who: String in HOME[g.place.key]:
@@ -123,7 +143,8 @@ static func abed(p: Person) -> bool: return p != null and p.pose == "lie" and p.
 static func asleep(s: Story, who: String) -> bool:
 	var g := s.g
 	var p: Person = g.place.folk.get(who)
-	if not on() or not WAKE.has(who) or not abed(p): return false
+	var woken: Array = WAKE[who] if WAKE.has(who) else FolkHomes.WHO.get(FolkHomes.home_of(who), {}).get("woken", [])
+	if not on() or woken.is_empty() or not abed(p): return false
 	g.lock()
 	await g.talk(p.get_meta("out")[5])
 	s.right = 1 if g.robot else -1
@@ -131,7 +152,7 @@ static func asleep(s: Story, who: String) -> bool:
 	s.right = -1
 	g.hush()
 	if i == 1:
-		await g.talk(WAKE[who])
+		await g.talk(woken)
 		rise(g, p)
 	g.loose()
 	return i != 1
@@ -164,7 +185,7 @@ static func robot(g: Game) -> void:
 			for who: String in HOME[key]:
 				var w: Person = g.place.folk.get(who)
 				fail.call(w != null, "%s isn't in %s at all" % [who, key])
-				if w == null: continue
+				if w == null or who in ["Wanda", "Dot"]: continue # by turns, and folk_homes.gd sees to it
 				fail.call(away(w) == (h == 3.0) or needed(g, who), "%s is in the wrong place at %d" % [who, h])
 				if h == 15.0: fail.call(w.position.y > -1.0 and g.place.things["@" + who].reach > 1.0, "%s never came back up" % who)
 	# somebody he needs is there all night

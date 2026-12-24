@@ -233,7 +233,7 @@ func fill() -> void:
 	if off:
 		place = null
 		return
-	var night: bool = g._light_to > 20.5 or g._light_to < 6.0
+	var night: bool = Hours.dark(g._light_to)
 	for who: String in WHO:
 		var w: Dictionary = WHO[who]
 		if w.in != place.key or (night and w.get("day", false)) or not _about(who):
