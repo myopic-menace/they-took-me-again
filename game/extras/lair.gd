@@ -66,6 +66,10 @@ const THINGS := [
 	["bigdie", "A die, to sit on", "floor", -4, 0, 2, 3, 0, "It's got twenty sides. I've sat on eleven of them. Seventeen's the COMFY one."],
 	["tapes", "Tower of tapes", "floor", -4, 0, 1, 2, 0, "Forty hours of a show that ran for thirty. There's a lot of WEATHER on them."],
 	["vexman", "Captain Vex, in cardboard", "floor", -4, 3, 0, 3, 0, "He's life size. We don't know what size his life IS."],
+	["pegs", "Wall for tools", "wall", -5, 2, 0, 2, 0, "There's an outline for every tool. There aren't any TOOLS. It's a memorial."],
+	["ring", "The Big One", "floor", -5, 1, 1, 4, 0, "It's a donut the size of a door. I've walked all the way round it. There's no way IN."],
+	["slot", "Returns box", "floor", -5, 1, 0, 3, 0, "\"RETURNS. WE KNOW.\" It's in MY house now. It's stopped being a threat. It's a FRIEND."],
+	["trap", "Carol", "floor", -5, 0, 1, 3, -2, "She's a flytrap. She keeps the air moving. She's got more teeth than a ZIPPER."],
 	["grail", "The Grail", "wall", -4, 8, 0, 1, 0, "Captain Vex, number one. The first printing. I've got to sit down. I'm SITTING down."],
 ]
 ## The ones he pays for with his own money (extras/paint.gd has what they look like, and what they do)
@@ -782,6 +786,8 @@ class Plan extends Mini:
 				if not Lair.has(q[0]) and q[3] == -3: l.append(["cash", q[0], q[1], "$%d" % Lair.PRICES[q[0]], "It takes real money. They won't take a chart with STARS on it. I've asked."])
 			for q: Array in Lair.THINGS:
 				if not Lair.has(q[0]) and q[3] == -4: l.append(["none", q[0], q[1], "in the comic shop", "It's $%d, at The Longest Box. They won't POST it. I've asked." % NerdShop.PRICES[q[0]]])
+			for q: Array in Lair.THINGS:
+				if not Lair.has(q[0]) and q[3] == -5: l.append(["none", q[0], q[1], "in a store in town", "It's $%d, at %s. I've stood NEAR it." % [Shops.PRICES[q[0]], Shops.info(Shops.SOLD_AT[q[0]]).name]])
 			for q: Array in Lair.THINGS:
 				if not Lair.has(q[0]) and q[3] <= 0 and q[3] > -3: l.append(["none", q[0], "???", "on a curb" if q[3] == 0 else ("from a guest" if q[3] == -1 else "from the yard"), ["It's out there. By the side of a road. In the RAIN, probably.", "Somebody'll bring it. If they like it down here.", "It has to be EARNED. With tapes."][-q[3]]])
 		elif page == 1: l = Paint.page()
