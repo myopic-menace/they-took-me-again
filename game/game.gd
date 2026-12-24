@@ -82,13 +82,23 @@ static func norb_look() -> Dictionary:
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
-		if playing:
+		if playing and busy == 0: # in the middle of a scene, the last save is the one to come back to
 			G.save()
 		leave()
+	elif what == NOTIFICATION_APPLICATION_FOCUS_OUT and not robot: # he's looking at something else
+		pause()
+
+
+## The batteries went, or the cable came out.
+func _pad(_which: int, there: bool) -> void:
+	if not there and Controls.pad and not robot and playing and not get_tree().paused:
+		pause("Your controller's gone quiet. Plug it back in, or use the keyboard.")
 
 
 func _ready() -> void:
+	Input.joy_connection_changed.connect(_pad)
 	get_window().window_input.connect(Controls.note) # before any page takes it
+	get_tree().root.add_child.call_deferred(Steady.new()) # the last one in is the first to hear
 	get_tree().auto_accept_quit = false
 	me = self
 	Controls.set_up()
@@ -152,6 +162,7 @@ func title() -> void:
 	playing = false
 	busy = 0
 	get_tree().paused = false
+	ui.over.z_index = 0
 	ui.hush()
 	ui.goal("")
 	ui.quiet()
@@ -353,18 +364,21 @@ func _shut_now() -> void:
 		t.at_ = mini(t.at_, t.rows.size() - 1)
 
 
-func pause() -> void:
+func pause(why := "") -> void:
 	if not playing or get_tree().paused:
 		return
 	var midway := busy > 0 # somebody's talking, or there's a game on: he can stop, but it isn't a place to save from
 	get_tree().paused = true
+	ui.over.z_index = 1 # over whatever's being said, and over a title card
 	var back := func() -> void:
 		get_tree().paused = false
+		ui.over.z_index = 0
 		_shut()
 	Settings.save()
 	var rows: Array = [["Back to it", back], ["Settings", func() -> void: settings()], ["What was said", func() -> void: ui.over.add_child(_awake(Said.new({"back": _shut})))]]
 	if G.did("files") and G.special == "" and G.hero == "Norb": rows.insert(rows.size() - 1, ["What's left to find", func() -> void: ui.over.add_child(_awake(Left.Page.new({"back": _shut})))])
 	if Dossier.on(): rows.insert(rows.size() - 1, ["The dossier", func() -> void: ui.over.add_child(_awake(Dossier.Page.new({"back": _shut})))])
+	if Recall.open(self): rows.insert(2, ["Where was I?", func() -> void: ui.over.add_child(_awake(Recall.Page.new({"back": _shut})))])
 	if game_on and not game_on.ended and not is_page(game_on):
 		var m_ := game_on
 		rows.insert(1, ["Skip this bit", func() -> void:
@@ -374,7 +388,7 @@ func pause() -> void:
 	rows.append(["Quit", func() -> void:
 		if not midway: G.save()
 		leave()])
-	var m := Mini.Menu.new({"head": "TAKING A BREATHER", "sub": "The game saves by itself." if not midway else "He'll hold that thought. If you quit, it picks up from just before this.", "back": back, "rows": rows})
+	var m := Mini.Menu.new({"head": "TAKING A BREATHER", "sub": why if why else "The game saves by itself." if not midway else "He'll hold that thought. If you quit, it picks up from just before this.", "back": back, "rows": rows})
 	m.process_mode = Node.PROCESS_MODE_ALWAYS
 	ui.over.add_child(m)
 
@@ -396,10 +410,11 @@ func settings() -> void:
 			Settings.set(k, clampf(float(Settings.get(k)) + way * 0.1, 0.0, 1.0))
 			Settings.save(), 1]
 	var back := _shut
+	var sure := [0] # asked, and then done
 	var m := Mini.Menu.new({"head": "SETTINGS", "shade": 0.8, "back": back, "rows": [
 		["Controls", func() -> void: ui.over.add_child(_awake(ButtonsPage.new({"back": _shut}))), 0, "Every button, on a controller and a keyboard. You can move any of them."],
 		pct.call("music", "Music"), pct.call("sound", "Sounds"),
-		[func() -> String: return "People talk: " + ["unhurried", "as they do", "quickly", "all at once"][Settings.reading], func(way: int) -> void: Settings.reading = posmod(Settings.reading + way, 4); Settings.save(), 1, "How fast the words come up."],
+		[func() -> String: return "People talk: " + ["unhurried", "as they do", "quickly", "all at once"][Settings.reading], func(way: int) -> void: Settings.reading = posmod(Settings.reading + way, 4); Settings.save(), 1, "How fast the words come up. Hold %s to hurry a whole talk along." % Controls.key("use")],
 		[func() -> String: return "Run: " + ("one press" if Settings.run_on else "hold the button"), func(_w: int) -> void: Settings.run_on = not Settings.run_on; Settings.save(), 1, "With one press, he runs until he stops walking."],
 		[func() -> String: return "Rumble: " + ("on" if Settings.rumble else "off"), func(_w: int) -> void: Settings.rumble = not Settings.rumble; Settings.save(); Sound.play("bonk", -10.0), 1, "Thunder, bonks and abductions, in a controller."],
 		[func() -> String: return "Pixels: " + ["", "fine", "chunky", "very chunky"][Settings.pixels], func(way: int) -> void: Settings.pixels = wrapi(Settings.pixels + way, 1, 4); Settings.save(), 1, "How big the dots are that everything's drawn in."],
@@ -407,6 +422,11 @@ func settings() -> void:
 		[func() -> String: return "Smoothness: " + {30: "30 a second (best for the battery)", 40: "40 a second", 45: "45 a second", 60: "60 a second", 0: "all of it"}.get(Settings.speed, "all of it"), func(way: int) -> void: Settings.speed = [0, 60, 45, 40, 30][posmod([0, 60, 45, 40, 30].find(Settings.speed) + way, 5)]; Settings.save(), 1],
 		[func() -> String: return "Challenge: " + Settings.LEVELS[Settings.level][0], func(way: int) -> void: Settings.level = wrapi(Settings.level + way, 0, Settings.LEVELS.size()); Settings.save(), 1, "Small games, sneaking and clocks. Change it whenever you like."],
 		[func() -> String: return "Full screen: " + ("on" if Settings.full else "off"), func(_w: int) -> void: Settings.full = not Settings.full; Settings.save(), 1],
+		[func() -> String: return "Shakes and flashes: " + ("on" if Settings.jolts else "soft"), func(_w: int) -> void: Settings.jolts = not Settings.jolts; Settings.save(), 1, "Soft keeps the picture still, and turns bright flashes down."],
+		[func() -> String: return ["Put it all back", "Sure? Press again", "Back how it came"][sure[0]], func() -> void:
+			sure[0] = mini(sure[0] + 1, 2)
+			if sure[0] == 2: Settings.fresh(), 0, "Everything on this page. Your buttons have a page of their own, and stay put."],
+		["About", func() -> void: ui.over.add_child(_awake(About.new({"back": _shut}))), 0, "What it's made with."],
 		["Done", back]]})
 	m.process_mode = Node.PROCESS_MODE_ALWAYS
 	ui.over.add_child(m)
@@ -829,7 +849,7 @@ func face(a: Person, b: Node3D) -> void:
 
 
 func snap_flash() -> void:
-	ui.black.color = Color(1, 1, 1, 0.9)
+	ui.black.color = Color(1, 1, 1, 0.9 if Settings.jolts else 0.25)
 	ui.fade(0.0, 0.5, Color.WHITE)
 
 

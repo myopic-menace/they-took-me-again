@@ -742,8 +742,24 @@ func show_moods(list: Array) -> void:
 			row.get_child(1).add_theme_stylebox_override("panel", s)
 
 
+var _held := 0.0 # how long he's been holding the button down while they talk
+
+
+## Holding it down hurries them along, up to the next thing he has to answer.
+func _hurry(dt: float) -> void:
+	if not talk.visible or _asking or not Input.is_action_pressed("g_use") or over.get_child_count() > 0:
+		_held = 0.0
+		return
+	_held += dt
+	if _held < 0.7: return
+	_held -= 0.09
+	if _full: advanced.emit()
+	else: finish_line()
+
+
 func _process(dt: float) -> void:
 	_buttons()
+	_hurry(dt)
 	if painted.visible and talk.visible: # it nods along while it talks, leans in when it's loud, and sinks when it trails off
 		_bob = _bob + dt * (11.0 + _loud * 7.0) if not _full else 0.0
 		_pop = maxf(0.0, _pop - dt * 5.0)

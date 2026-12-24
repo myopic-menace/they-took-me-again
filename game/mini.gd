@@ -545,7 +545,7 @@ class Menu extends Mini:
 		if left: # under the title, with room for a few words below
 			var tall := minf(46.0, (size.y * 0.56 - 95.0) / rows.size())
 			return Rect2(90, size.y * 0.44 + i * tall, 460, tall - 5)
-		var h := 46.0
+		var h := minf(46.0, (size.y - 200) / rows.size()) # room for the name above and a few words below
 		var top := size.y / 2 - rows.size() * h / 2 + 40
 		var wide: float = o.get("wide", 460)
 		return Rect2(size.x / 2 - wide / 2, top + i * h, wide, h - 5)
@@ -608,7 +608,7 @@ class Menu extends Mini:
 			var s: String = rows[i][0].call() if rows[i][0] is Callable else rows[i][0]
 			text(r.position + Vector2(18, r.size.y / 2 + 8), s, 24, UI.TEXT if on else UI.DIM)
 			if turns(i):
-				text(r.position + Vector2(r.size.x - 54, 29), "<  >", 24, UI.GREEN if on else UI.DIM)
+				text(r.position + Vector2(r.size.x - 54, r.size.y / 2 + 8), "<  >", 24, UI.GREEN if on else UI.DIM)
 		if rows[at_].size() > 3:
 			var under := row_rect(rows.size() - 1).end.y
 			if left:

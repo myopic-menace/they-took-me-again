@@ -139,7 +139,7 @@ static func store(p: Place) -> void:
 	for i in WATCH.size(): p.put("nw_box", WATCH[i].x, WATCH[i].z, 0, {"n": i + 1}, u("nw_k%d" % (i + 1), "Watch box %d" % (i + 1), "", {"reach": 1.6}))
 	# ---- the floor
 	for q: Array in [[5.4, 7.0], [9.6, 8.6], [15.4, 5.2]]: p.put("coatrack", q[0], q[1], 0)
-	p.put("bar", 5.8, 10.8, 0, {"w": 2.4, "c": "6a4a34", "till": 1, "p": 17, "wood": 1}, u("nw_tills", "A till", "The last sale was a hat. Good. GOOD."))
+	p.put("bar", 5.8, 10.8, 0, {"w": 2.4, "c": "6a4a34", "till": 1, "p": 17, "wood": 1}, u("nw_tills", "A register", "The last sale was a hat. Good. GOOD."))
 	for q: Array in [[23.0, 4.4], [27.0, 6.0], [34.4, 4.6]]: p.put("coatrack", q[0], q[1], 0)
 	p.put("couch", 37.2, 6.6, 270, {"c": "a86a8a"})
 	for q: Array in [[23.4, 12.0, "6a8aa8"], [34.0, 15.6, "a88a5a"]]: p.put("showbed", q[0], q[1], 0, {"c": q[2]}, u("nw_bed%d" % int(q[0]), "A bed", "\"PLEASE DO NOT SLEEP HERE.\" Somebody's slept here. They've made it again, really WELL."))
@@ -147,7 +147,7 @@ static func store(p: Place) -> void:
 	p.put("toilet", 36.4, 10.0, 0, {}, u("nw_loo", "A display toilet", "\"NOT CONNECTED.\" It's got a lot of signatures. It's got a lot of APOLOGIES."))
 	for q: Array in [[13.6, 15.4], [16.4, 20.4], [12.6, 25.2]]: p.put("bar", q[0], q[1], 0, {"w": 2.0, "c": "d8c8d0", "p": 0}, u("nw_perf%d" % int(q[1]), "Perfume", ["\"MIDNIGHT IN DAYTON.\" It's mostly bus.", "\"EAU DE BODKIN.\" It's lavender, and carpet.", "\"REGRET, FOR MEN.\" ...I'll take two."][int(q[0]) % 3]))
 	for q: Array in [[22.4, 20.8], [28.6, 25.6]]: p.put("shelf", q[0], q[1], 0, {"of": "boxes", "n": int(q[0])})
-	p.put("rowboat", 28.0, 19.8, 70, {}, u("nw_boat", "A rowboat", "It's marked down. It's been marked down since the RIVER went."))
+	p.put("rowboat", 28.8, 20.4, 70, {}, u("nw_boat", "A rowboat", "It's marked down. It's been marked down since the RIVER went."))
 	# ---- the back of the windows
 	p.put("workbench", 35.0, 19.0, 0, {}, u("nw_sewing", "A sewing table", "Pins. Chalk. A cup of tea, in a proper saucer. There's steam coming off it."))
 	p.put("mannequin", 38.4, 21.4, 270)

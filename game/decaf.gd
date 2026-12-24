@@ -102,7 +102,7 @@ func steps() -> Array:
 			_props(),
 		"run": func() -> void: _fresh(0),
 		"on": {"dc_kit": func() -> void:
-			await talk([["Norb", "\"IN CASE OF END.\" One water cannon. One flask. One hat, spare. One tin of coffee, best before 1999."], ["Norb", "They're groaning for coffee. So we GIVE them coffee. In the face. From a DISTANCE."], [null, "item"], [func() -> void:
+			await talk([["Norb", "\"IN CASE OF END.\" One water cannon. One thermos. One hat, spare. One tin of coffee, best before 1999."], ["Norb", "They're groaning for coffee. So we GIVE them coffee. In the face. From a DISTANCE."], [null, "item"], [func() -> void:
 				g.place.remove("dc_kit")
 				_fresh(8)
 				g.norb.pose = "hold"
@@ -549,7 +549,7 @@ class Night extends RefCounted:
 			if fmod(truck.position.x, 14.0) < dt * 9.0: Sound.play("honk", -4.0 - truck.position.distance_to(me) * 0.3, 0.5)
 			for q in list:
 				if q.state != "up" and q.p.position.distance_to(truck.position) < 5.0:
-					q.line = ["Is it BIN day?", "I haven't put the BLUE one out!", "It's THURSDAY? Since WHEN?"].pick_random()
+					q.line = ["Is it TRASH day?", "I haven't put the BLUE one out!", "It's THURSDAY? Since WHEN?"].pick_random()
 					_wake(q)
 			if truck.position.distance_to(me) < 1.8:
 				g.norb.position = g.place.nearest_free(me + Vector3(0, 0, 3.0))

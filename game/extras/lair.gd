@@ -34,7 +34,7 @@ const THINGS := [
 	["map", "Map of the county, with string", "wall", 1, 1, 0, 2, 0, "The red string means it's connected. The blue string means I ran out of red."],
 	["disco", "Mirror ball", "flat", 2, 1, 1, 3, 0, "Sixty little mirrors. I'm in ALL of them."],
 	["moat", "The Moat", "flat", 1, 3, 1, 1, 0, "It's a blue rug. You have to go AROUND. I can't stop you. But you'd KNOW."],
-	["popcorn", "Popcorn cart", "floor", 2, 0, 3, 0, -4, "It's from a cinema that closed. There's one piece left in it, from the last show."],
+	["popcorn", "Popcorn cart", "floor", 2, 0, 3, 0, -4, "It's from a movie theater that closed. There's one piece left in it, from the last show."],
 	["bubble", "Bubble lamp", "floor", 1, 0, 2, 2, 0, "It's just water that's had some good NEWS."],
 	["periscope", "Periscope", "floor", 1, 1, 0, 3, 0, "It goes up through the flowerbed. I can see a snail. The snail can see ME."],
 	["jukebox", "Jukebox", "floor", 0, 1, 3, 1, 0, "It's got one record. It's the B side. It's the B side on BOTH sides."],
@@ -61,9 +61,10 @@ const THINGS := [
 	["bust", "Bust of himself", "floor", -3, 6, 0, 1, 0, "He's ten percent larger than me. He's what I'm growing INTO."],
 	["fog", "Fog machine", "floor", -3, 1, 0, 4, 0, "It's only on low. It's only ever on LOW."],
 	["cooler", "Water cooler", "floor", -3, 0, 2, 1, 0, "It's where people talk at work. I stand here. I'm READY."],
+	["pinball", "Pinball table", "floor", -3, 1, 5, 3, 0, "It's called THE TRUTH IS UP HERE. It's down here. That's the first CLUE."],
 ]
 ## The ones he pays for with his own money (extras/paint.gd has what they look like, and what they do)
-const PRICES := {"case": 35, "neon": 40, "fizz": 90, "massage": 60, "gong": 45, "tank": 40, "swing": 55, "chandelier": 50, "goodrug": 30, "foosball": 45, "bust": 60, "fog": 25, "cooler": 20}
+const PRICES := {"case": 35, "neon": 40, "fizz": 90, "massage": 60, "gong": 45, "tank": 40, "swing": 55, "chandelier": 50, "goodrug": 30, "foosball": 45, "bust": 60, "fog": 25, "cooler": 20, "pinball": 100}
 ## Things from elsewhere that he can move about: [thing in the basement, name, majesty, comfort, weirdness]
 const OTHERS := [["own_beanbag", "Bean bag", 0, 3, 0], ["own_fish", "Roswell the fish", 1, 1, 1], ["own_lava", "Lava lamp", 0, 1, 2], ["own_cabinet9", "Arcade cabinet", 1, 2, 1], ["own_plushcow", "Plush cow", 0, 1, 2], ["mt_binder", "The Collection", 3, 0, 1], ["sn_table", "Snack Laboratory", 0, 0, 2]]
 ## Left out for the trash: [thing, place, x, z]
@@ -733,6 +734,7 @@ static func hobbies() -> Array:
 		add.call("Cravings", Snacks.fed(), Snacks.WANTS.size(), "Somebody in town's got a craving. They'll say so, if I've got something in my HAND.")
 		if SnackStand.open(): add.call("Snack stand stars", SnackStand.all_stars(), SnackStand.SHIFTS.size() * 3, "It's at the end of the driveway. The people are HUNGRY. Some of them are people.")
 		else: l.append(["look", "", "???", "three recipes", "I've got a business idea. I need three things to SELL first."])
+	if has("pinball"): add.call("Pinball: names beaten", Pinball.beaten(), Pinball.SCORES.size(), "Best yet: %d. Somebody's still ahead. Somebody with an APRON." % Pinball.best())
 	add.call("The lair: guests", sub("guests").size(), GUESTS.size(), "Somebody still hasn't been impressed. They're on their own page.")
 	add.call("The lair: matching sets", sub("sets").size(), SETS.size(), "Some things belong together. It's under Plans.")
 	add.call("Modern Basement covers", num("issue"), ISSUES.size(), "They want a picture. It's under Plans.")

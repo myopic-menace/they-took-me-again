@@ -111,6 +111,7 @@ var busy_dog := 0.0
 var paper: Note
 var was_hour := 0.0
 var fast := false
+var odd: HmEvenings = null # what's different tonight. Never till it's gone well (hm_evenings.gd)
 
 
 static func at(q: String) -> int:
@@ -179,6 +180,8 @@ func begin() -> void:
 	if k == "kid":
 		p.person("Some Kid", 44.0, 32.4, 0)
 		for i in NOOKS.size(): p.put("hm_nook", NOOKS[i][1], NOOKS[i][2], 0, {}, {"id": "hm_n_%d" % i, "name": NOOKS[i][0], "free": true, "reach": 1.1})
+	odd = HmEvenings.tonight(self)
+	if odd: odd.ready()
 	g.norb.position = p.nearest_free(c.in)
 	p.enter(g.norb.position)
 	paper = Note.new()
@@ -189,15 +192,16 @@ func begin() -> void:
 	paper.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	await g.ui.fade(0.0, 0.5)
 	g.loose()
-	await Homes.say(s, [["Norb", c.note]] + (c.first if at("sat_" + k) == 0 else []))
+	await Homes.say(s, [["Norb", odd.row[2]], ["Norb", odd.row[3]]] if odd else [["Norb", c.note]] + (c.first if at("sat_" + k) == 0 else []))
 	long = by(80.0, 95.0)
 	soon = 0.5
 	bother = 9.0
 
 
 func _ask(w: Array) -> void:
-	var t := by(34.0, 24.0) * (1.25 if k in ["pet", "kid", "led"] else 1.0) * (0.88 if stars(k) == 3 else 1.0)
+	var t := by(34.0, 24.0) * (1.25 if k in ["pet", "kid", "led"] else 1.0) * (1.15 if odd else 0.88 if stars(k) == 3 else 1.0)
 	var q := {"w": w, "left": t, "all": t, "a": false, "b": false, "from": w[4] if w.size() > 4 else "", "what": w[5] if w.size() > 5 else ""}
+	if odd and odd.id == "sides": q.first = ["a", "b"].pick_random()
 	if q.from == "?":
 		var free := range(NOOKS.size()).filter(func(i: int) -> bool: return not want.any(func(o: Dictionary) -> bool: return o.from == "hm_n_%d" % i))
 		q.from = "hm_n_%d" % free.pick_random()
@@ -247,6 +251,7 @@ func every(dt: float) -> void:
 			missed += 1
 			Sound.play("bad")
 			g.ui.toast("That's one I missed", q.w[3], Color("ff8a6a"))
+	if odd: odd.each(dt, out)
 	match k:
 		"cop": _cans(dt)
 		"qui": _parrot(dt)
@@ -258,7 +263,7 @@ func every(dt: float) -> void:
 
 func _cans(dt: float) -> void:
 	bother -= dt
-	if bother <= 0.0 and not g.norb.sneaking and Homes.CANS.any(func(c: Vector3) -> bool: return c.distance_to(g.norb.position) < 0.5):
+	if bother <= 0.0 and not g.norb.sneaking and (Homes.CANS + (HmEvenings.PEACHES if odd and odd.id == "cans" else [])).any(func(c: Vector3) -> bool: return c.distance_to(g.norb.position) < 0.5):
 		bother = 5.0
 		Sound.play("clunk")
 		Sound.play("bonk")
@@ -276,19 +281,25 @@ func _parrot(dt: float) -> void:
 		g.ui.bark(d, "RUNNING! HE'S RUNNING! TEN CENTS!", Color("a8e08a"), 2.1)
 		_again()
 	bother -= dt
-	if bother <= 0.0:
+	if bother <= 0.0 and not (odd and odd.id == "honest"): # he's promised
 		bother = randf_range(6.0, 9.0)
 		Sound.play("chitter", -10.0)
 		g.ui.bark(d, LIES.pick_random(), Color("a8e08a"), 2.1)
 
 
 func _dog(dt: float) -> void:
-	if not g.place.folk.has("Duchess"): return
-	var d: Person = g.place.folk["Duchess"]
-	g.place.things["@Duchess"].reach = 0.0 # she isn't who he's come to see
+	if odd and odd.id == "storm": return # she's got other things on her mind
 	busy_dog -= dt
 	bother -= dt
-	var to := g.norb.position if hand != "" and busy_dog <= 0.0 else Vector3(11.4, 0, 31.6)
+	_after_him("Duchess", Vector3(11.4, 0, 31.6), dt)
+	if odd and odd.id == "two": _after_him("Baron", Vector3(15.0, 0, 27.4), dt)
+
+
+func _after_him(who: String, rest: Vector3, dt: float) -> void:
+	if not g.place.folk.has(who): return
+	var d: Person = g.place.folk[who]
+	g.place.things["@" + who].reach = 0.0 # she isn't who he's come to see
+	var to := g.norb.position if hand != "" and busy_dog <= 0.0 else rest
 	var way := g.place.path(d.position, to)
 	d.speed = 0.0
 	if way.size() > 1 and d.position.distance_to(to) > 0.6:
@@ -301,7 +312,10 @@ func _dog(dt: float) -> void:
 			bother = 0.9
 			Sound.play("ding", -20.0, 1.9)
 	if hand != "" and busy_dog <= 0.0 and d.position.distance_to(g.norb.position) < 0.8:
-		g.bark(["She's got %s! She's got it, and she's under the COUCH!", "HEY! That's not... give me %s! It's just GOING! Across the ROOM!", "%s's gone out of my hand. It's gone round the corner. It's got a WAG."].pick_random() % hand)
+		if who == "Baron": g.bark("That was the OTHER one. He's got %s. He's very well BEHAVED about it." % hand)
+		else:
+			var _said: String = ["She's got %s! She's got it, and she's under the COUCH!", "HEY! That's not... give me %s! It's just GOING! Across the ROOM!", "%s's gone out of my hand. It's gone round the corner. It's got a WAG."].pick_random() % hand
+			g.bark(_said.left(1).to_upper() + _said.substr(1))
 		hand = ""
 		busy_dog = by(9.0, 6.0)
 		Sound.play("squeak")
@@ -338,6 +352,7 @@ func _warm(dt: float) -> void:
 	bother = 2.0
 	var far := INF
 	for q: Dictionary in want: far = minf(far, g.place.things[q.from].at.distance_to(g.norb.position))
+	if odd and odd.id == "opposite": far = 11.2 - far
 	g.ui.bark(kid, "Freezing." if far > 9.0 else "Cold." if far > 6.0 else "Warmer." if far > 4.0 else "WARM." if far > 2.2 else "You're BOILING.", Color("8ac8ff") if far > 6.0 else Color("ffd080") if far > 2.2 else Color("ff8a6a"))
 
 
@@ -382,6 +397,7 @@ func used(id: String) -> bool:
 		return true
 	var q := _for(id)
 	if not q.is_empty():
+		if odd and odd.stops(q, id): return true
 		if k == "pet":
 			q["b" if id.ends_with("_b") else "a"] = true
 			if q.a != q.b:
@@ -393,7 +409,9 @@ func used(id: String) -> bool:
 		did += 1
 		if q.from != "": hand = ""
 		Sound.play("good", -4.0)
-		if id == "hm_j_phone": await _rings()
+		if id == "hm_j_phone" and odd and odd.id == "signs": await odd.turns()
+		elif id == "hm_j_phone": await _rings()
+		elif id == "hm_j_mail" and odd and odd.id == "sort": await odd.sorts()
 		else: g.bark(q.w[2])
 		return true
 	var f := _in(id)
@@ -413,6 +431,9 @@ func used(id: String) -> bool:
 	if id.begins_with("hm_n_"):
 		Sound.play("rustle", -8.0)
 		g.bark(["Nothing. A coin. A raisin. I'm putting the raisin BACK.", "Nope. There's a sock. It's not on the list.", "Nothing but crumbs. Good ones."].pick_random())
+		return true
+	if id == "hm_dewey" and odd and odd.id == "honest" and not want.is_empty():
+		odd.tells()
 		return true
 	g.bark(["That's fine as it is.", "It's not on the note. I'm sticking to the NOTE.", "Nobody's asked me to do that."].pick_random())
 	return true
@@ -434,6 +455,7 @@ func _rings() -> void:
 func away() -> void: # puts it all back how it was
 	on = null
 	if is_instance_valid(paper): paper.queue_free()
+	if odd: odd.done()
 	g.set_hour(was_hour, true)
 
 
@@ -462,7 +484,7 @@ func _over() -> void:
 	if by_door.distance_to(g.norb.position) < 0.8: g.norb.position = p.nearest_free(by_door + Vector3(0, 0, -1.4))
 	who.turn(atan2(g.norb.position.x - by_door.x, g.norb.position.z - by_door.z), true)
 	g.loose()
-	await Homes.say(s, c.end if first else c.more[(at("sat_" + k) - 1) % c.more.size()])
+	await Homes.say(s, odd.row[4] if odd and not HmEvenings.been(k, odd.id) else c.end if first else c.more[(at("sat_" + k) - 1) % c.more.size()])
 	Homes.put("sat_" + k, at("sat_" + k) + 1)
 	Homes.put("sit_" + k, maxi(was, n))
 	Homes.put("last_sit", Homes.ORDER.find(k))
@@ -472,6 +494,8 @@ func _over() -> void:
 	Sound.play("win")
 	g.ui.toast("No. %d. %s" % [Homes.HOMES[home].n, "★".repeat(n) + "☆".repeat(3 - n)], STARS[n], UI.GREEN)
 	Purse.earn(g, n * WAGE, "There was an envelope under the mat, with his name on it. Most of his name.")
+	if odd: await odd.stamp(n)
+	elif was < 2 and n >= 2: g.ui.toast("They'll be out again", "It won't be the same evening. It never IS, round here.", UI.AMBER)
 	await leave()
 	if good() == 6 and at("seventh") == 0: g.ui.toast("There's another hook on the rack", "It wasn't there this MORNING. It's got a key on it. I know that key.", UI.AMBER)
 	G.save()
@@ -507,19 +531,20 @@ class Note extends Control:
 		if sit == null: return
 		var l: Array = sit.want
 		var w := 356.0
-		var r := Rect2(size.x - w - 18.0, 64.0, w, 58.0 + maxi(1, l.size()) * 62.0)
+		var r := Rect2(size.x - w - 18.0, 64.0, w, 58.0 + maxi(1, l.size()) * 62.0 + (34.0 if sit.odd and sit.odd.heard != "" else 0.0))
 		draw_rect(r.grow(4), Color(0, 0, 0, 0.4))
 		draw_rect(r, Color("f4eed8"))
 		draw_rect(Rect2(r.position + Vector2(w / 2 - 34, -8), Vector2(68, 16)), Color(0.85, 0.8, 0.55, 0.85))
 		draw_string(Kit.hand, r.position + Vector2(16, 32), "No. %d: %s" % [Homes.HOMES[sit.k].n, "nearly done" if sit.clock >= sit.long else "please"], HORIZONTAL_ALIGNMENT_LEFT, 200, 24, Color("8a2a2a"))
 		if sit.hand != "": draw_string(Kit.hand, r.position + Vector2(140, 32), "(I've got %s)" % sit.hand, HORIZONTAL_ALIGNMENT_RIGHT, w - 154, 18, Color("2a6a3a"))
 		if l.is_empty(): draw_string(Kit.hand, r.position + Vector2(16, 76), "All done. For NOW.", HORIZONTAL_ALIGNMENT_LEFT, w - 30, 21, Color("7a7a7a"))
+		if sit.odd and sit.odd.heard != "": draw_string(Kit.hand, Vector2(r.position.x + 16, r.end.y - 14), "Dewey: " + sit.odd.heard, HORIZONTAL_ALIGNMENT_LEFT, w - 30, 18, Color("2a7a3a"))
 		for i in l.size():
 			var q: Dictionary = l[i]
 			var y := r.position.y + 72.0 + i * 62.0
 			var f := clampf(q.left / q.all, 0.0, 1.0)
 			var c := Color("3a8a4a") if f > 0.5 else Color("d8942a") if f > 0.25 else Color("c83a2a")
-			var words: String = q.w[1]
+			var words: String = sit.odd.written(q) if sit.odd else q.w[1]
 			if q.a != q.b: words = "(half done) " + words
 			var px := 21
 			while px > 14 and Kit.hand.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > w - 32: px -= 1
@@ -585,6 +610,12 @@ class Rack extends Workshop.Paper:
 			hand(b.position + Vector2(12, 26), "%d. %s" % [h.n, "Some Kid" if k == "kid" else h.who if k != "jog" else "Miles"], 20, Color("8a2a2a"), 204)
 			hand(b.position + Vector2(12, 54), HmSits.SITS[k].how, 18, INK, 204)
 			var st := HmSits.stars(k)
+			if st >= 2: # the odd evenings that have gone well
+				for d in 2:
+					var o := b.position + Vector2(24 + d * 28, 106)
+					var ok := HmEvenings.been(k, HmEvenings.ODD[k][d][0])
+					draw_circle(o, 10.0, Color("7a3a8a") if ok else Color(0, 0, 0, 0.13))
+					if ok: draw_circle(o + Vector2(4, -3), 8.0, tag)
 			for d in 3: draw_colored_polygon(_star(b.position + Vector2(170 + d * 18, 110), 8.0), Color("d8942a") if d < st else Color(0, 0, 0, 0.15))
 		middle(Vector2(r.get_center().x, r.end.y + 34), "%s: take the key     %s: leave them" % [Controls.key("use"), Controls.key("back")], 21, UI.DIM)
 
@@ -605,6 +636,7 @@ func mime() -> void:
 		await used(q.from)
 		if k != "led": return # she'd have it by then
 	if k == "pet":
-		await used("hm_p_%s_a" % q.w[0])
-		await used("hm_p_%s_b" % q.w[0])
+		var l := ["b", "a"] if q.get("first", "a") == "b" else ["a", "b"]
+		for e: String in l + [l[1]]: # somebody might have been standing in front of it
+			if not q[e]: await used("hm_p_%s_%s" % [q.w[0], e])
 	else: await used(q.w[0])
