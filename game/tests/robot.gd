@@ -17,6 +17,7 @@ var where: PackedStringArray = [] # --life=farm,mall does only those
 var only: PackedStringArray = [] # --case=pie,santa plays just these, after the story
 var over := false # playing the missions over, one after the other
 var half := 0 # --half=1 to 4 plays every fourth case, and takes the others as solved, so that four can share the work
+var clumsy := false
 var film := "" # folder for pictures
 var lines := 0
 var aim := ""
@@ -59,6 +60,7 @@ func _ready() -> void:
 			life = true
 			where = a.get_slice("=", 1).split(",") if "=" in a else PackedStringArray()
 			cases = true
+		if a == "--clumsy": clumsy = true
 		if a == "--tips": # the red phone
 			_tips.call_deferred()
 		if a.begins_with("--level="): # how hard he likes it
@@ -366,6 +368,31 @@ func _fumble() -> void:
 		return
 	print("ROBOT DONE")
 	Game.leave()
+
+
+## With --clumsy, every small game on the way is played by somebody who presses everything. After a minute he gives up, and
+## skips it from the pause page.
+func flail(m: Mini) -> void:
+	var what: String = "during %s," % G.step_id + " " + str(m.o.get("title", ""))
+	var keys := ["g_use", "g_left", "g_right", "g_up", "g_down"]
+	var n := 0
+	var score := [-1.0]
+	m.over.connect(func(s: float) -> void: score[0] = s)
+	while is_instance_valid(m) and score[0] < 0.0:
+		if n == 30 * 60: m.robot = true
+		if n == 30 * 120:
+			fail("a small game never ends: " + what)
+			return
+		if n % 5 == 0:
+			for a: String in keys:
+				var e := InputEventAction.new()
+				e.action = a
+				e.pressed = randf() < 0.35 and n < 30 * 60
+				Input.parse_input_event(e)
+		await get_tree().process_frame
+		n += 1
+	for a: String in keys: Input.action_release(a)
+	print("CLUMSY %s: %s after %d s, %.2f" % [what, "over" if n < 30 * 60 else "skipped", n / 30.0, score[0]])
 
 
 ## Every kind of weather in every place that has any.
