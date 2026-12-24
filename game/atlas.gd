@@ -33,9 +33,12 @@ const NOTES := {
 
 
 static func notes(which: String) -> Array:
-	if which == "bk_woods": return Back.notes() # as he finds them
-	if which == "pudding": return NOTES[which] + Streets.notes()
-	return NOTES.get(which, Extras.table("PLACES").get(which, {}).get("notes", []))
+	if which == "bk_woods": return Back.notes() + Bike.notes(which) # as he finds them
+	if which == "pudding": return NOTES[which] + Streets.notes() + Bike.notes(which)
+	var l: Array = NOTES.get(which, Extras.table("PLACES").get(which, {}).get("notes", []))
+	return l if l.is_empty() else l + Bike.notes(which)
+
+
 ## Everywhere: [place, name, where on the page, how you get there]
 const WORLD := [
 	["basement", "My basement", Vector2(150, 330), "You're never far from it. In your heart."],

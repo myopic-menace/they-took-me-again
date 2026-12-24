@@ -47,7 +47,7 @@ const LOTS := {
 	"u1": "locked", "u2": "home", "u3": "locked", "u4": "locked", "u5": "locked", "u6": "home:plants", "u7": "locked", "u8": "locked", "u9": "locked", "u10": "food:bb",
 	"y1": "locked", "y2": "locked", "y3": "home:ball", "y4": "locked", "y5": "locked", "y6": "locked", "y7": "home:dot", "y8": "locked", "y9": "locked", "y10": "locked",
 	"w1": "locked", "w2": "locked", "w3": "locked", "w4": "home:kiran", "w5": "locked", "w6": "home:hide", "w7": "locked",
-	"m1": "home", "m2": "locked", "m3": "locked", "m4": "locked", "m5": "home:wanda", "m6": "locked", "m7": "locked",
+	"m1": "home", "m2": "locked", "m3": "locked", "m4": "locked", "m5": "home:wanda", "m6": "locked", "m7": "green",
 	"g1": "locked", "g2": "home", "g3": "locked", "g4": "locked", "g5": "locked", "g6": "home", "g7": "locked",
 	"b1": "locked", "b2": "locked", "b3": "home:boxes", "b4": "locked", "b5": "locked", "b6": "locked", "b7": "home:lava",
 	"c1": "home:table", "c2": "locked", "c3": "locked", "c4": "green", "c5": "locked", "c6": "locked", "c7": "locked",
@@ -153,15 +153,17 @@ static func _pieces(of: Dictionary) -> Array:
 	return l
 
 
-## Everything but the old town. places.gd calls it, once that's up.
+## Everything but the old town, which starts at 0: the streets go straight on into it. places.gd calls it, once that's up.
 static func build(p: Place) -> void:
 	if STAGE < 1: return
-	for q: Array in _pieces(ROWS): p.ground(q[2] - (2 if q[2] > edge().position.x and q[2] < 118 else 0), q[1] - 2, q[3] - q[2] + (2 if q[3] < edge().end.x else 0) + (2 if q[2] > edge().position.x and q[2] < 118 else 0), 8, WALK, 13)
+	for q: Array in _pieces(ROWS): p.ground(q[2] - (2 if q[2] > edge().position.x and q[2] < 118 else 0), q[1] - 2, q[3] - q[2] + (2 if q[3] < edge().end.x and q[3] != 0 else 0) + (2 if q[2] > edge().position.x and q[2] < 118 else 0), 8, WALK, 13)
 	for q: Array in _pieces(LANES): p.ground(q[1] - 2, q[2], 8, q[3] - q[2] + (2 if q[3] > 60 else 0), WALK, 13)
 	for q: Array in _pieces(ROWS):
 		p.ground(q[2], q[1], q[3] - q[2], 4, ROAD, 7)
 		for i in range(q[2] + 2, q[3], 6): p.put("zebra", i + 1.0, q[1] + 2.0, 90, {"w": 0.12, "c": "b8ac5a"}, {"free": true, "s": 0.3})
 	for q: Array in _pieces(LANES): p.ground(q[1], q[2], 4, q[3] - q[2], ROAD, 7)
+	for q: Array in lots(): # it's all sidewalk, downtown
+		if q[0] == (q[0] as String).to_upper() and q[0][0] not in ["U", "Y", "W"]: p.ground(corner(q[0]).x, corner(q[0]).y + 11, 12, 3, WALK, 13)
 	_furnish(p)
 	for k: String in SPOTS:
 		if SPOTS[k][2] <= STAGE: p.spots[k] = Vector3(SPOTS[k][0], 0, SPOTS[k][1])
@@ -228,18 +230,13 @@ static func _furnish(p: Place) -> void:
 				_: p.put("bush", at, z + 8.0 + far * 2.0, 0, {"flowers": ["d87a9a", "e8d05a", "e8e4d8"][n % 3]} if n % 2 else {})
 		if not named.has(q[0]):
 			named[q[0]] = true
-			var x: float = {"u": -58.6, "y": -58.6, "w": -58.6, "m": -58.6, "g": -58.6}.get(q[0], 49.4)
-			p.put("sign", x, z - 2.6, 0, {"t": (ROWS[q[0]][0] as String).to_upper(), "w": 2.8, "h": 0.5, "y": 1.5, "px": 0.26}, u("st_sign_" + q[0], ROWS[q[0]][0], SIGNS[q[0]]))
+			var x: float = {"u": -58.6, "y": -58.6, "w": -58.6, "m": -58.6, "g": -58.6}.get(q[0], 46.4)
 			p.put("hydrant", x + 3.0, z - 1.4)
 	for q: Array in _pieces(LANES):
 		for r: Array in _pieces(ROWS): # where they cross
 			if r[1] < q[2] or r[1] > q[3] or q[1] + 4 <= r[2] or q[1] >= r[3]: continue
 			if q[1] + 8 < r[3]: p.put("stop", q[1] + 6.6, r[1] - 1.4)
 			if q[1] - 4 > r[2]: p.put("zebra", q[1] - 3.0, r[1] + 2.0, 0)
-		if named.has(q[0]): continue
-		named[q[0]] = true
-		var z: float = {"whisk": 46.0, "farm": 28.0, "ladle": 46.0}.get(q[0], 74.0)
-		p.put("sign", q[1] + 7.4 if q[0] != "farm" else q[1] - 3.6, z, 0, {"t": (LANES[q[0]][0] as String).to_upper(), "w": 2.0, "h": 0.5, "y": 1.5, "px": 0.26}, u("st_sign_" + q[0], LANES[q[0]][0], SIGNS[q[0]]))
 	# where nobody lives, there are trees
 	var e := Rect2(edge())
 	for r: Rect2 in [Rect2(e.position.x + 2, e.end.y - 11.5, e.size.x - 4, 10), Rect2(e.position.x + 2, e.position.y + 1, e.size.x - 4, 4), Rect2(e.position.x + 1, e.position.y, 3, e.size.y), Rect2(e.end.x - 6, e.position.y, 5, e.size.y),

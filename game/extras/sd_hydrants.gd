@@ -287,8 +287,8 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 		if k == "wink" and x > 0:
 			m.box(Vector3(x, 0.6, 0.135), Vector3(0.07, 0.016, 0.02), black)
 			continue
-		m.ball(Vector3(x, 0.61, 0.115), Vector3(0.042, 0.05, 0.03), black if k == "zib" else white)
-		if k != "zib": m.ball(Vector3(x, 0.605, 0.142), Vector3(0.018, 0.022, 0.012), black)
+		_bead(m, Vector3(x, 0.61, 0.115), Vector3(0.042, 0.05, 0.03), black if k == "zib" else white)
+		if k != "zib": _bead(m, Vector3(x, 0.605, 0.142), Vector3(0.018, 0.022, 0.012), black)
 	match k:
 		"duck":
 			m.soft(Vector3(0, 0.53, 0.17), Vector3(0.13, 0.035, 0.12), 0.015, Color("e8842a"))
@@ -297,28 +297,28 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			for i in 3: m.cyl(Vector3(0, 0.08 + i * 0.15, 0), 0.152 - i * 0.004, 0.15 - i * 0.004, 0.07, black)
 			for x: float in [-0.06, 0.06]:
 				m.bar(Vector3(x, 0.72, 0), Vector3(x * 1.8, 0.86, 0), 0.012, black)
-				m.ball(Vector3(x * 1.8, 0.86, 0), Vector3(0.025, 0.025, 0.025), black)
+				_bead(m, Vector3(x * 1.8, 0.86, 0), Vector3(0.025, 0.025, 0.025), black)
 				m.soft(Vector3(x * 1.3, 0.03, 0.15), Vector3(0.09, 0.06, 0.13), 0.02, Color("c8402e"))
 		"space":
 			m.cyl(Vector3(0, 0.45, 0), 0.165, 0.165, 0.05, Color("8a929a"))
 			m.box(Vector3(0, 0.27, 0.14), Vector3(0.13, 0.1, 0.03), Color("5a6a7a"))
-			for x: float in [-0.035, 0.035]: m.ball(Vector3(x, 0.28, 0.158), Vector3(0.014, 0.014, 0.01), Color("e84a3a") if x < 0 else Color("6ae08a"), 0, 0.5)
+			for x: float in [-0.035, 0.035]: _bead(m, Vector3(x, 0.28, 0.158), Vector3(0.014, 0.014, 0.01), Color("e84a3a") if x < 0 else Color("6ae08a"), 0.5)
 			m.bar(Vector3(0.05, 0.74, 0), Vector3(0.05, 0.86, 0), 0.01, Color("8a929a"))
 		"cat":
 			for x: float in [-0.075, 0.075]: m.cyl(Vector3(x, 0.7, 0), 0.045, 0.0, 0.12 if x > 0 else 0.08, c, 0, 0, 4)
-			m.ball(Vector3(0, 0.56, 0.14), Vector3(0.016, 0.012, 0.012), Color("e8909a"))
+			_bead(m, Vector3(0, 0.56, 0.14), Vector3(0.016, 0.012, 0.012), Color("e8909a"))
 			for i in 3: m.box(Vector3(0, 0.14 + i * 0.1, 0.13), Vector3(0.14, 0.025, 0.03), c.darkened(0.3))
 			for x: float in [-0.1, 0.1]: m.box(Vector3(x, 0.545, 0.12), Vector3(0.09, 0.006, 0.01), white)
 		"penguin":
-			m.ball(Vector3(0, 0.26, 0.05), Vector3(0.105, 0.22, 0.1), white)
+			_bead(m, Vector3(0, 0.26, 0.05), Vector3(0.105, 0.22, 0.1), white)
 			m.cyl(Vector3(0, 0.55, 0.13), 0.025, 0.02, 0.03, Color("e8a03a"))
 			for x: float in [-0.04, 0.04]: m.soft(Vector3(x, 0.45, 0.15), Vector3(0.06, 0.05, 0.03), 0.012, Color("c8402e"))
-			m.ball(Vector3(0, 0.45, 0.165), Vector3(0.014, 0.014, 0.01), Color("8a2a20"))
+			_bead(m, Vector3(0, 0.45, 0.165), Vector3(0.014, 0.014, 0.01), Color("8a2a20"))
 		"sheriff":
 			m.cyl(Vector3(0, 0.68, 0), 0.23, 0.23, 0.025, Color("8a6a40"))
 			m.cyl(Vector3(0, 0.7, 0), 0.13, 0.11, 0.12, Color("8a6a40"))
 			m.soft(Vector3(0, 0.54, 0.14), Vector3(0.15, 0.035, 0.03), 0.014, Color("8a7a6a"))
-			m.ball(Vector3(-0.06, 0.38, 0.13), Vector3(0.03, 0.03, 0.012), Color("f0c83a"), 0, 0.2)
+			_bead(m, Vector3(-0.06, 0.38, 0.13), Vector3(0.03, 0.03, 0.012), Color("f0c83a"), 0.2)
 		"wink": m.soft(Vector3(0.0, 0.53, 0.13), Vector3(0.1, 0.02, 0.02), 0.008, Color("c8402e"))
 		"hat":
 			m.cyl(Vector3(0, 0.68, 0), 0.2, 0.2, 0.022, Color("2e2c30"))
@@ -329,10 +329,14 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 		"zib":
 			for x: float in [-0.06, 0.06]:
 				m.bar(Vector3(x, 0.73, 0), Vector3(x * 1.5, 0.85, 0), 0.01, c.darkened(0.2))
-				m.ball(Vector3(x * 1.5, 0.86, 0), Vector3(0.028, 0.028, 0.028), Color("e8e06a"), 0, 0.4)
+				_bead(m, Vector3(x * 1.5, 0.86, 0), Vector3(0.028, 0.028, 0.028), Color("e8e06a"), 0.4)
 			m.bar(Vector3(0.2, 0.42, 0), Vector3(0.27, 0.62, 0.03), 0.035, c)
-			m.ball(Vector3(0.275, 0.65, 0.03), Vector3(0.05, 0.05, 0.03), c)
+			_bead(m, Vector3(0.275, 0.65, 0.03), Vector3(0.05, 0.05, 0.03), c)
 	return true
+
+
+## Something small and round, with no more sides to it than show.
+static func _bead(m: Kit.Mesher, p: Vector3, r: Vector3, c: Color, glow := 0.0) -> void: m.ball(p, r, c, 0, glow, 4, 7)
 
 
 # ================================================================ a test
