@@ -55,6 +55,7 @@ static func all() -> Array:
 		["Units won", WsLots.won(), WsLots.LOTS.size(), "Watch how the others are standing. It says when they'll stop.", "The storage place sells what nobody comes back for."],
 		["Watch reports", Homes.at("report"), HmReports.REPORTS.size(), "There's a log at Number 7, and it isn't always up to date.", "It starts once he's been in every house on one street."],
 		["House keys", HmSits.good(), Homes.ORDER.size(), "Two stars or more, and it counts. The rack's at Number 7.", "Get to know the neighbors. All of them."],
+		["Odd evenings", HmEvenings.seen(), HmEvenings.total(), "Mind a house he's already minded well. It won't be the same evening.", "It starts with six keys on a rack."],
 		["Night work stars", Nights.ORDER.reduce(func(n: int, k: String) -> int: return n + Nights.stars(k), 0), Nights.ORDER.size() * 3, "A shift can be worked again, any night.", "There's a board by the lake with cards on it."],
 		["Strange nights", Nights.twists(), Nights.all_twists(), "Go back to a job he's done before. It won't be the same night.", "Nobody works the same shift twice. Try it."]]
 	if int(G.cases.get("ch9", 0)) < 0 or not (G.choices.get("endings", []) as Array).is_empty():

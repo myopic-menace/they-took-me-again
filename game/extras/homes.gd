@@ -96,7 +96,11 @@ static func play(which: String) -> Mini:
 	match which:
 		"dial": return HmMinis.Dial.new({"title": "NUMBER 7", "code": [3, 8, 1, 6, 2, 5], "under": WEEK, "notes": ORDER.map(func(q: String) -> String: return "%s: %d" % [HOMES[q].night, HOMES[q].no]), "hint": "The week starts on a Monday. It says so on the lock."})
 		"mail": return HmMinis.Mail.new()
-		"rack": return HmSits.Rack.new()
+		"rack":
+			put("sit_pet", 3)
+			put("sit_cop", 2)
+			put("eve_pet_sides")
+			return HmSits.Rack.new()
 		"drums": return HmMinis.Drums.new()
 		"crayon": return HmMinis.Crayon.new()
 		"list":
@@ -148,9 +152,18 @@ static func _duchess(p: Place) -> void:
 	var d: Person
 	if at("done_led") > 0: d = p.person("Some Kid", 12.0, 31.8, 20, "stand", "Duchess")
 	else: d = Game.me.guard("Duchess", "Some Kid", [Vector3(8.4, 0, 31.6), Vector3(13.8, 0, 32.4), Vector3(16.4, 0, 31.0), Vector3(15.4, 0, 27.6), Vector3(13.0, 0, 30.9), Vector3(8.6, 0, 27.4)], {"reach": by(3.4, 4.4), "speed": by(1.2, 1.6)})
+	_unseen(d, {})
+
+
+## Another one like her.
+static func ghost(p: Place, who: String, at_: Vector3, c: String) -> void:
+	_unseen(p.person("Some Kid", at_.x, at_.z, 200, "stand", who), {"c": c})
+
+
+static func _unseen(d: Person, o: Dictionary) -> void:
 	for c in d.get_children():
 		if c is Node3D: c.visible = false
-	d.add_child(Kit.prop("hm_collar", {}))
+	d.add_child(Kit.prop("hm_collar", o))
 
 
 static func _guard_of(g: Game, who: String) -> Dictionary:
@@ -803,7 +816,7 @@ static func robot(g: Game) -> void:
 		for i in 3: await s.use("@" + who)
 	if not need.call(medal("hm_street"), "no medal for the Watch"): return
 	print("HOUSE reports ", at("report"))
-	for k: String in ORDER + ORDER: # and he minds the houses, badly once, and then well
+	for k: String in ORDER + ORDER: # and he minds the houses, badly once, and then well. (The odd evenings are hm_evenings.gd)
 		var well := at("sat_" + k) > 0
 		if not there.call("hm_keys"): return
 		await s.use("hm_keys")
