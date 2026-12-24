@@ -98,7 +98,7 @@ func _process(_dt: float) -> void:
 		G.follow = ""
 		for c: Dictionary in Cases.LIST + Chores.LIST:
 			if only != "" and c.id != only: continue
-			if c.id != "last" and Cases.is_open(c.id) and not Cases.next(c.id).is_empty() and not tried.has(c.id):
+			if (c.id != "last" or only == "last") and Cases.is_open(c.id) and not Cases.next(c.id).is_empty() and not tried.has(c.id):
 				tried[c.id] = true
 				G.follow = c.id
 				print("PLAYER takes up ", c.id)
@@ -113,12 +113,22 @@ func _process(_dt: float) -> void:
 		still = 0
 		pushed = 0
 	still += 1
+	if step == "x_last" and not g.playing and still > 60: # back at the title page
+		print("PLAYER DONE at ", step)
+		Game.leave()
+		return
 	if still == 30 * 100: tell("STANDING STILL")
 	if still > 30 * 220:
 		tell("PLAYER STUCK")
 		if part != "" and id == "after" and g.busy == 0 and G.follow != "": # on to the next one
 			print("PLAYER GAVE UP on ", G.follow)
 			G.cases[G.follow] = -1
+			still = 0
+			return
+		if part != "" and g.story.now.has("need"): # or on to the next bit
+			print("PLAYER GAVE UP on ", id)
+			g.busy = 0
+			for f: String in g.story.now.need: g.story.done(f)
 			still = 0
 			return
 		Game.leave(1)
@@ -132,7 +142,8 @@ func _process(_dt: float) -> void:
 		return
 	if g.ui.talk.visible:
 		stick(Vector2.ZERO)
-		if n % 20 == 0: press("g_down" if randf() < 0.25 else "g_use")
+		if n % 20 == 0 and g.ui._asking and g.story.right in range(g.ui._options.size()) and randf() < 0.7: g.ui._pick(g.story.right) # he can read a bus timetable
+		elif n % 20 == 0: press("g_down" if randf() < 0.25 else "g_use")
 		return
 	if g.busy > 0 or g.norb == null or g.place == null or not g.playing:
 		stick(Vector2.ZERO)
