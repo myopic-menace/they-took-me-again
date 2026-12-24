@@ -135,7 +135,7 @@ static func _free(p: Place, x: float, z: float, r := 0.45) -> bool:
 
 ## Puts it down, if there is.
 static func _put(p: Place, kind: String, x: float, z: float, turn := 0.0, o := {}, use_ := {}) -> void:
-	var r: float = {"bi_veg": 1.0, "bi_pool": 1.2, "bi_tramp": 1.5, "picnic": 1.0, "swing": 1.3}.get(kind, 0.45)
+	var r: float = {"bsc_veg": 1.0, "bsc_pool": 1.2, "bsc_tramp": 1.5, "picnic": 1.0, "swing": 1.3}.get(kind, 0.45)
 	for by: float in [0.0, 0.7, -0.7, 1.4, -1.4]: # or a bit along from there
 		if _free(p, x + by, z, r):
 			p.put(kind, x + by, z, turn, o, use_)
@@ -154,14 +154,14 @@ static func _square(p: Place) -> void:
 	var c := Color("b8a888")
 	p.ground(65, 100, 2, 13, c, 13)
 	p.ground(62, 113, 8, 7, c, 13)
-	p.put("bi_spoon", SPOON.x, SPOON.y, 0, {}, u("bi_spoon", "The Spoon", "\"THE CUSTARD STREET SPOON. PUT UP IN 1961, BY THE FORTY ONE. IT KEEPS GOOD TIME.\" ...It's a SPOON.", {"reach": 2.2}))
+	p.put("bsc_spoon", SPOON.x, SPOON.y, 0, {}, u("bsc_spoon", "The Spoon", "\"THE CUSTARD STREET SPOON. PUT UP IN 1961, BY THE FORTY ONE. IT KEEPS GOOD TIME.\" ...It's a SPOON.", {"reach": 2.2}))
 	for h: int in STONES:
 		var at := stone(h)
-		p.put("bi_stone", at.x, at.y, h * 37.0, {"n": h}, {"id": "bi_stone%d" % h, "name": "A flat stone", "reach": 0.95, "free": true})
+		p.put("bsc_stone", at.x, at.y, h * 37.0, {"n": h}, {"id": "bsc_stone%d" % h, "name": "A flat stone", "reach": 0.95, "free": true})
 	for q: Array in [[60.6, 118.6, 180.0], [71.2, 114.2, 270.0]]: _put(p, "bench", q[0], q[1], q[2])
 	for q: Array in [[60.6, 107.4], [71.4, 107.4]]: _put(p, "tree", q[0], q[1], 0, {"n": int(q[0]) % 7, "s": 0.9})
 	for x: float in [62.4, 69.6]: p.put("flowerbed", x, 119.5, 0, {"w": 3.0})
-	for x: float in [61.0, 71.0]: p.put("bi_hedge", x, 105.6, 0, {"w": 3.4})
+	for x: float in [61.0, 71.0]: p.put("bsc_hedge", x, 105.6, 0, {"w": 3.4})
 	_put(p, "bin", 63.0, 104.2)
 
 
@@ -181,28 +181,28 @@ static func _backs(p: Place) -> void:
 	for q: Array in [[3.4, 17.6, "e8e4d8"], [19.0, 33.4, "c8a878"], [35.0, 48.4, "e8e4d8"], [74.4, 88.0, "a8b8a0"], [89.6, 103.0, "c8a878"], [104.6, 117.4, "e8e4d8"]]:
 		_yard(p, q[0], q[1], 101.0, 104.4, q[2])
 	# c1: somebody's getting ready for something
-	_put(p, "bi_line", 8.0, 102.9, 0, {"n": 1}, u("bi_wash", "Somebody's washing", ["Six shirts. All the same. So he's either very organized, or there are SIX of him.", "It's still wet. It's been here since I moved in. I've lived here all my LIFE."], {"reach": 1.6}))
-	_put(p, "bi_pool", 14.0, 102.8, 0, {}, u("bi_duck", "A paddling pool", "There's one duck in it. It's rubber. It's got the whole place to ITSELF. Respect.", {"reach": 1.7}))
+	_put(p, "bsc_line", 8.0, 102.9, 0, {"n": 1}, u("bsc_wash", "Somebody's washing", ["Six shirts. All the same. So he's either very organized, or there are SIX of him.", "It's still wet. It's been here since I moved in. I've lived here all my LIFE."], {"reach": 1.6}))
+	_put(p, "bsc_pool", 14.0, 102.8, 0, {}, u("bsc_duck", "A paddling pool", "There's one duck in it. It's rubber. It's got the whole place to ITSELF. Respect.", {"reach": 1.7}))
 	# c2: vegetables
-	for i in 3: _put(p, "bi_veg", 21.4 + i * 2.5, 102.6, 0, {"n": i})
-	p.put("sign", 29.2, 102.2, 0, {"t": "MR. TURNIP'S BED", "w": 1.7, "h": 0.36, "y": 0.6, "px": 0.17}, u("bi_turnip", "A small sign", "\"MR. TURNIP'S BED.\" Is that his NAME? Or is he... in it?"))
+	for i in 3: _put(p, "bsc_veg", 21.4 + i * 2.5, 102.6, 0, {"n": i})
+	p.put("sign", 29.2, 102.2, 0, {"t": "MR. TURNIP'S BED", "w": 1.7, "h": 0.36, "y": 0.6, "px": 0.17}, u("bsc_turnip", "A small sign", "\"MR. TURNIP'S BED.\" Is that his NAME? Or is he... in it?"))
 	_put(p, "lawnchair", 31.6, 102.8, 200)
 	# c3: somebody who's halfway through everything
-	_put(p, "bi_line", 38.2, 102.8, 0, {"n": 2})
+	_put(p, "bsc_line", 38.2, 102.8, 0, {"n": 2})
 	_put(p, "crate", 42.6, 103.4)
 	_put(p, "lawnchair", 44.4, 102.6, 160)
-	_put(p, "bi_half", 46.4, 103.0, 0, {}, u("bi_half", "Half a birdhouse", ["It's half a birdhouse. There's a bird waiting. He's got a little SUITCASE.", "It's been half done since last spring. The bird's started helping."]))
+	_put(p, "bsc_half", 46.4, 103.0, 0, {}, u("bsc_half", "Half a birdhouse", ["It's half a birdhouse. There's a bird waiting. He's got a little SUITCASE.", "It's been half done since last spring. The bird's started helping."]))
 	# c5: the barbecue
 	_put(p, "bbq", 77.4, 102.6)
 	_put(p, "picnic", 81.4, 103.0, 0, {"n": 1})
 	for q: Array in [[78.6, 103.8, 60], [84.6, 102.4, 250], [86.4, 103.4, 210]]: _put(p, "lawnchair", q[0], q[1], q[2])
-	p.put("sign", 87.0, 102.0, 0, {"t": "NO. - THE GRASS", "w": 1.6, "h": 0.36, "y": 0.6, "px": 0.17}, u("bi_grass", "A small sign", "\"NO. - THE GRASS.\" It didn't even let me ASK."))
+	p.put("sign", 87.0, 102.0, 0, {"t": "NO. - THE GRASS", "w": 1.6, "h": 0.36, "y": 0.6, "px": 0.17}, u("bsc_grass", "A small sign", "\"NO. - THE GRASS.\" It didn't even let me ASK."))
 	# c6: somebody who's better with plants than with people
 	for i in 4:
 		for j in 2: p.put("flowerbed", 91.2 + i * 3.1, 101.8 + j * 1.6, 0, {"w": 2.4})
 	# c7: a dog, or not
-	_put(p, "doghouse", 107.6, 102.8, 0, {}, u("bi_dog", "A doghouse", ["\"BEWARE OF THE\". That's all it says. He got the rest of the SIGN.", "There's nobody in. There's a note. \"BACK IN SEVEN YEARS (ONE).\""], {"reach": 1.5}))
-	_put(p, "bi_tramp", 115.2, 102.8, 0, {}, u("bi_tramp", "A trampoline", "No. I know what you're thinking. The answer's no. ...It'd have to hold the HAT as well.", {"reach": 1.9}))
+	_put(p, "doghouse", 107.6, 102.8, 0, {}, u("bsc_dog", "A doghouse", ["\"BEWARE OF THE\". That's all it says. He got the rest of the SIGN.", "There's nobody in. There's a note. \"BACK IN SEVEN YEARS (ONE).\""], {"reach": 1.5}))
+	_put(p, "bsc_tramp", 115.2, 102.8, 0, {}, u("bsc_tramp", "A trampoline", "No. I know what you're thinking. The answer's no. ...It'd have to hold the HAT as well.", {"reach": 1.9}))
 
 
 ## Behind Biscuit Street's houses. The bowling and the gas station have their backs to it.
@@ -210,30 +210,30 @@ static func _north(p: Place) -> void:
 	for q: Array in [[3.4, 17.6, "a8b8a0"], [35.0, 48.4, "e8e4d8"], [74.4, 88.0, "c8a878"], [104.6, 117.4, "a8b8a0"]]:
 		_yard(p, q[0], q[1], 74.4, 78.4, q[2])
 	_put(p, "swing", 8.0, 76.6)
-	_put(p, "birdbath", 13.4, 76.4, 0, {}, u("bi_bath", "A bird bath", "There's a towel folded over the side. It's a very small TOWEL."))
-	_put(p, "bi_line", 41.4, 76.6, 0, {"n": 4})
-	_put(p, "mower", 46.4, 76.0, 40, {}, u("bi_mower", "A lawn mower", "It's still warm. The grass isn't any shorter. So what's it been DOING?"))
-	_put(p, "bi_veg", 77.0, 76.0, 0, {"n": 5})
-	for i in 5: _put(p, "gnome", 80.4 + i * 1.1, 76.2 + sin(i * 1.3) * 0.7, 180, {"c": ["c83a3a", "3a6ac8", "e8b83a", "4a9a5a", "8a4aa8"][i]}, u("bi_gnomes", "Five gnomes", "They're all facing the fence. There's a hole in it. They're WATCHING something.") if i == 2 else {})
+	_put(p, "birdbath", 13.4, 76.4, 0, {}, u("bsc_bath", "A bird bath", "There's a towel folded over the side. It's a very small TOWEL."))
+	_put(p, "bsc_line", 41.4, 76.6, 0, {"n": 4})
+	_put(p, "mower", 46.4, 76.0, 40, {}, u("bsc_mower", "A lawn mower", "It's still warm. The grass isn't any shorter. So what's it been DOING?"))
+	_put(p, "bsc_veg", 77.0, 76.0, 0, {"n": 5})
+	for i in 5: _put(p, "gnome", 80.4 + i * 1.1, 76.2 + sin(i * 1.3) * 0.7, 180, {"c": ["c83a3a", "3a6ac8", "e8b83a", "4a9a5a", "8a4aa8"][i]}, u("bsc_gnomes", "Five gnomes", "They're all facing the fence. There's a hole in it. They're WATCHING something.") if i == 2 else {})
 	_put(p, "slide", 108.0, 76.2, 200)
-	_put(p, "bi_pool", 113.0, 76.4)
+	_put(p, "bsc_pool", 113.0, 76.4)
 
 
 ## Fences down both sides of a yard, and along the end of it, with a way in at both ends.
 static func _yard(p: Place, x0: float, x1: float, z0: float, z1: float, c: String) -> void:
 	for x: float in [x0, x1]:
-		if _free(p, x, z0 + 0.6) and _free(p, x, z1 - 0.6): p.put("bi_fence", x, (z0 + z1) / 2, 90, {"w": z1 - z0, "c": c})
+		if _free(p, x, z0 + 0.6) and _free(p, x, z1 - 0.6): p.put("bsc_fence", x, (z0 + z1) / 2, 90, {"w": z1 - z0, "c": c})
 	var gate := (x0 + x1) / 2
 	for q: Array in [[x0, gate - 0.9], [gate + 0.9, x1]]:
 		var ok := true
 		for i in 5: ok = ok and _free(p, lerpf(q[0] + 0.5, q[1] - 0.5, i / 4.0), z0, 0.15)
-		if ok: p.put("bi_fence", (q[0] + q[1]) / 2, z0, 0, {"w": q[1] - q[0], "c": c})
+		if ok: p.put("bsc_fence", (q[0] + q[1]) / 2, z0, 0, {"w": q[1] - q[0], "c": c})
 
 
 ## Over the road from Custard Street, where the town gives up.
 static func _south(p: Place) -> void:
 	_put(p, "picnic", 24.0, 130.4)
-	p.put("sign", 40.0, 128.6, 0, {"t": "END OF TOWN (SO FAR)", "w": 2.4, "h": 0.4, "y": 0.7, "px": 0.19}, u("bi_end", "A sign", ["\"END OF TOWN (SO FAR).\" It's the \"SO FAR\" that keeps me up.", "It's been moved. You can see where it USED to be the end."]))
+	p.put("sign", 40.0, 128.6, 0, {"t": "END OF TOWN (SO FAR)", "w": 2.4, "h": 0.4, "y": 0.7, "px": 0.19}, u("bsc_end", "A sign", ["\"END OF TOWN (SO FAR).\" It's the \"SO FAR\" that keeps me up.", "It's been moved. You can see where it USED to be the end."]))
 	_put(p, "swing", 84.0, 130.8)
 
 
@@ -246,7 +246,7 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 	var w: float = o.get("w", 2.0)
 	var n := int(o.get("n", 0))
 	match kind:
-		"bi_spoon":
+		"bsc_spoon":
 			m.size = v(3.0, TALL, 3.0)
 			var steel := Color("c8ccd0")
 			m.cyl(v(0, 0, 0), 1.75, 1.75, 0.16, Color("9a968a"), 13, 0, 28).cyl(v(0, 0.16, 0), 1.0, 1.5, 0.75, Color("f0ece0"), 0, 0, 26).cyl(v(0, 0.86, 0), 1.54, 1.54, 0.1, Color("6a8ab8"), 0, 0, 26)
@@ -255,19 +255,19 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.ball(v(0, 8.8, 0), v(1.1, 1.6, 0.28), steel.lightened(0.12), 0, 0.05, 10, 20).ball(v(0, 8.83, 0.13), v(0.88, 1.34, 0.19), steel.darkened(0.22), 0, 0.02, 10, 20)
 			m.box(v(0, 0.56, 1.34), v(1.0, 0.36, 0.05), Color("a8843a"), 0, 0.08).say(v(0, 0.56, 1.38), v(0, 0, 0), "THE SPOON", 0.17, Color("3a2a12"))
 			m.light(v(0, 1.8, 1.2), Color("ffd880"), 0.9, 5.0)
-		"bi_stone":
+		"bsc_stone":
 			m.size = v(0, 0, 0)
 			m.cyl(v(0, 0, 0), 0.36, 0.31, 0.07, Color("a8a294").darkened((n % 3) * 0.06), 13, 0, 7)
-		"bi_fence":
+		"bsc_fence":
 			m.size = v(w, 0.9, 0.12)
 			var c := Color(o.get("c", "e8e4d8"))
 			var k := maxi(2, int(w / 0.3))
 			for i in k: m.box(v(-w / 2 + (i + 0.5) * w / k, 0.4, 0), v(0.14, 0.8 - (i % 2) * 0.05, 0.03), c)
 			for y: float in [0.24, 0.6]: m.box(v(0, y, -0.03), v(w, 0.07, 0.03), c.darkened(0.12))
-		"bi_hedge":
+		"bsc_hedge":
 			m.size = v(w, 0.9, 0.6)
 			m.soft(v(0, 0.45, 0), v(w, 0.9, 0.6), 0.14, Color("45613a"), 6)
-		"bi_line":
+		"bsc_line":
 			m.size = v(4.4, 1.7, 0.3)
 			for x: float in [-2.2, 2.2]: m.bar(v(x, 0, 0), v(x, 1.7, 0), 0.04, Color("8a8a84")).bar(v(x, 1.66, -0.3), v(x, 1.66, 0.3), 0.03, Color("8a8a84"))
 			m.bar(v(-2.2, 1.64, 0), v(2.2, 1.64, 0), 0.01, Color("e8e4d8"), 0, 0, 3)
@@ -276,11 +276,11 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 				var x := -1.8 + i * 0.72
 				if n == 1 or i % 2 == 0: m.box(v(x, 1.36, 0), v(0.44, 0.54, 0.03), c).box(v(x - 0.27, 1.5, 0), v(0.16, 0.22, 0.03), c).box(v(x + 0.27, 1.5, 0), v(0.16, 0.22, 0.03), c)
 				else: m.box(v(x - 0.12, 1.32, 0), v(0.16, 0.62, 0.03), c).box(v(x + 0.12, 1.32, 0), v(0.16, 0.62, 0.03), c).box(v(x, 1.56, 0), v(0.4, 0.14, 0.035), c)
-		"bi_pool":
+		"bsc_pool":
 			m.size = v(2.2, 0.4, 2.2)
 			m.cyl(v(0, 0, 0), 1.1, 1.14, 0.3, Color("4a9ad8"), 0, 0, 22).cyl(v(0, 0.29, 0), 1.02, 1.02, 0.03, Color("8ad0e8"), 19, 0.08, 22)
 			m.ball(v(0.3, 0.42, 0.2), v(0.17, 0.11, 0.2), Color("f0c83a"), 0, 0.05).ball(v(0.3, 0.57, 0.32), v(0.09, 0.09, 0.09), Color("f0c83a"), 0, 0.05).ball(v(0.3, 0.55, 0.42), v(0.05, 0.02, 0.05), Color("e0803a"))
-		"bi_veg":
+		"bsc_veg":
 			m.size = v(2.0, 0.3, 1.4)
 			m.box(v(0, 0.07, 0), v(2.0, 0.14, 1.4), Color("5a4432"), 12)
 			for i in 12:
@@ -289,22 +289,22 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 				if n % 3 == 0: m.ball(v(x, 0.2, z), v(0.15, 0.13, 0.15), Color("7aa860"), 6, 0, 5, 8)
 				elif n % 3 == 1: m.ball(v(x, 0.16, z), v(0.08, 0.07, 0.08), Color("e8dce8")).bar(v(x, 0.2, z), v(x + 0.05, 0.44, z), 0.04, Color("5a8a48"), 0, 0, 4)
 				else: m.bar(v(x, 0.1, z), v(x, 0.5, z), 0.015, Color("8a7a4a"), 0, 0, 4).ball(v(x, 0.4, z), v(0.11, 0.14, 0.11), Color("5a8a48"), 6, 0, 5, 7).ball(v(x + 0.07, 0.34, z + 0.07), v(0.05, 0.05, 0.05), Color("d8483a"), 0, 0.05, 5, 7)
-		"bi_tramp":
+		"bsc_tramp":
 			m.size = v(2.8, 0.7, 2.8)
 			for i in 6: m.bar(v(cos(i * 1.047) * 1.25, 0, sin(i * 1.047) * 1.25), v(cos(i * 1.047) * 1.25, 0.6, sin(i * 1.047) * 1.25), 0.03, Color("8a8a84"))
 			m.cyl(v(0, 0.58, 0), 1.4, 1.4, 0.06, Color("3a6ab8"), 0, 0, 24).cyl(v(0, 0.62, 0), 1.14, 1.14, 0.04, Color("26282c"), 0, 0, 24)
-		"bi_half":
+		"bsc_half":
 			m.size = v(0.6, 1.4, 0.5)
 			m.bar(v(0, 0, 0), v(0, 1.1, 0), 0.05, Color("8a6a42"), 1).box(v(0, 1.12, 0), v(0.5, 0.04, 0.44), Color("c8a878"), 1).box(v(0, 1.32, -0.2), v(0.5, 0.4, 0.03), Color("c8a878"), 1).box(v(-0.23, 1.26, 0), v(0.03, 0.28, 0.4), Color("c8a878"), 1)
 			m.ball(v(0.1, 1.22, 0.05), v(0.07, 0.07, 0.09), Color("4a7ab8"), 0, 0, 5, 8).ball(v(0.1, 1.31, 0.1), v(0.05, 0.05, 0.05), Color("4a7ab8"), 0, 0, 5, 8).box(v(0.1, 1.31, 0.16), v(0.02, 0.02, 0.05), Color("e8a83a")).box(v(-0.06, 1.18, 0.12), v(0.1, 0.07, 0.05), Color("7a3b38"))
-		"bi_dish":
+		"bsc_dish":
 			m.size = v(0, 0, 0)
 			var cane := Color("b88a4e")
 			m.cyl(v(0, 0, 0), 0.16, 0.22, 0.16, cane, 15, 0, 14).cyl(v(0, 0.15, 0), 0.235, 0.235, 0.035, cane.darkened(0.15), 15, 0, 14)
 			for i in 8: m.bar(v(cos(i * PI / 8) * 0.21, 0.15 + sin(i * PI / 8) * 0.34, 0), v(cos((i + 1) * PI / 8) * 0.21, 0.15 + sin((i + 1) * PI / 8) * 0.34, 0), 0.018, cane, 0, 0, 5)
 			m.ball(v(0.05, 0.25, 0), v(0.085, 0.12, 0.085), Color("d8a03a"), 0, 0, 6, 9).cyl(v(0.05, 0.34, 0), 0.05, 0.09, 0.13, Color("4a7a3a"), 0, 0, 6)
 			m.cyl(v(-0.1, 0.14, 0.05), 0.05, 0.05, 0.11, Color("b03a4a"), 0, 0.05, 8).box(v(-0.06, 0.2, -0.08), v(0.1, 0.13, 0.03), Color("f0ece0"))
-		"bi_board":
+		"bsc_board":
 			m.size = v(0, 0, 0)
 			m.box(v(0, 0, 0), v(0.26, 0.03, 0.34), Color("8a6a42"), 1).box(v(0, 0.02, 0.01), v(0.22, 0.01, 0.28), Color("f0ece0")).box(v(0, 0.03, -0.14), v(0.1, 0.02, 0.04), Color("b8bcc0"))
 		_: return false
@@ -335,7 +335,7 @@ static func people(p: Place) -> void:
 		if p.folk.has(who): continue
 		var from: Array = ROUNDS[who].at[0]
 		var q := p.person(who, from[0], from[1], 90.0)
-		var held := Kit.prop("bi_dish" if who == "Welcome Basket Lady" else "bi_board", {})
+		var held := Kit.prop("bsc_dish" if who == "Welcome Basket Lady" else "bsc_board", {})
 		held.position = v(0, 0.92, 0.36)
 		held.rotation.x = 0.0 if who == "Welcome Basket Lady" else 0.5
 		q.add_child(held)
@@ -442,13 +442,13 @@ static func hear(g: Game, id: String) -> bool:
 
 # ================================================================ what's under it
 
-static func verb(id: String) -> String: return "Look under it" if id.begins_with("bi_stone") else ""
+static func verb(id: String) -> String: return "Look under it" if id.begins_with("bsc_stone") else ""
 
 
 static func use(s: Story, id: String) -> bool:
-	if not id.begins_with("bi_stone"): return false
+	if not id.begins_with("bsc_stone"): return false
 	var g := s.g
-	var h := int(id.trim_prefix("bi_stone"))
+	var h := int(id.trim_prefix("bsc_stone"))
 	var dug: Dictionary = box().get_or_add("dug", {})
 	Sound.play("step", -6.0, 0.7)
 	if h != FIVE:
@@ -493,7 +493,7 @@ static func robot(g: Game) -> void:
 			for i in SAYS[who].size() + 1: await s.use("@" + who)
 	var from := p.cell(p.nearest_free(Vector3(66.0, 0, 99.0)))
 	for id: String in p.things:
-		if not id.begins_with("bi_"): continue
+		if not id.begins_with("bsc_"): continue
 		var near := false
 		for dx in range(-5, 6):
 			for dz in range(-5, 6):
@@ -512,13 +512,13 @@ static func robot(g: Game) -> void:
 	for h: int in STONES: # the shadow gets there, and it's long enough
 		var up := sin((h - 6.0) / 13.5 * PI)
 		if TALL / tan(deg_to_rad(22 + up * 34)) < 4.3: bad.call("the shadow's too short at %d" % h)
-		if h != FIVE: await s.use("bi_stone%d" % h)
+		if h != FIVE: await s.use("bsc_stone%d" % h)
 	if num("box"): bad.call("he found it under the wrong stone")
-	await s.use("bi_stone%d" % FIVE)
+	await s.use("bsc_stone%d" % FIVE)
 	if num("box") != 1 or "swingfedora" not in G.owned: bad.call("there was nothing under the right one")
-	await s.use("bi_stone%d" % FIVE)
+	await s.use("bsc_stone%d" % FIVE)
 	for who: String in AFTER:
 		for i in 3: await s.use("@" + who)
 	for id: String in p.things.keys():
-		if id.begins_with("bi_") and not id.begins_with("bi_stone"): await s.use(id)
-	print("ROBOT BISCUIT done, %d things to look at" % p.things.keys().filter(func(id: String) -> bool: return id.begins_with("bi_")).size())
+		if id.begins_with("bsc_") and not id.begins_with("bsc_stone"): await s.use(id)
+	print("ROBOT BISCUIT done, %d things to look at" % p.things.keys().filter(func(id: String) -> bool: return id.begins_with("bsc_")).size())

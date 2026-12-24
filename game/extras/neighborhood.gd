@@ -32,8 +32,8 @@ const FACTS := [
 const CHALK := {"u": ["MOM", -104.0, -41.3], "y": ["SAYS", 45.0, -12.8], "w": ["FIVE", -47.6, 8.8], "m": ["MORE", -127.0, 43.2], "g": ["MINUTES", -79.0, 47.4]}
 
 const ROUNDS := {
-	"The Paper Kid": {"speed": 1.7, "wait": 1.6, "at": [[-40.0, -46.7], [-7.3, -46.7], [-7.3, -12.9], [-34.0, -12.9], [-62.9, -12.9], [-62.9, -46.7]]},
-	"Jogging Janice": {"speed": 2.3, "wait": 0.6, "at": [[-30.0, 37.3], [-62.9, 37.3], [-62.9, 15.1], [-30.0, 15.1], [-7.3, 15.1], [-7.3, 37.3]]},
+	"The Paper Kid": {"speed": 1.7, "wait": 1.6, "at": [[-40.0, -46.7], [-6.4, -46.7], [-6.4, -12.9], [-34.0, -12.9], [-62.9, -12.9], [-62.9, -46.7]]},
+	"Jogging Janice": {"speed": 2.3, "wait": 0.6, "at": [[-30.0, 37.3], [-62.9, 37.3], [-62.9, 15.1], [-30.0, 15.1], [-6.4, 15.1], [-6.4, 37.3]]},
 	"Man With A Leash": {"speed": 0.9, "wait": 3.4, "at": [[-20.0, 65.3], [-36.0, 65.3], [-54.0, 65.3], [-54.0, 71.1], [-20.0, 71.1]]},
 }
 const STAY := {"Mrs. Pruitt": [-30.6, 35.4, 20.0], "Craig From School": [-93.4, 35.4, -15.0]}
@@ -134,7 +134,7 @@ const YARDS := {
 	"nb_robot": ["A robot, out of boxes", ["He's cardboard. He's got a dial that goes from \"GOOD\" to \"BEDTIME\".", "Somebody's turned the dial. He's nearly at BEDTIME."]],
 	"nb_cars": ["A race track", ["It's all chalk and toy cars. The bus is winning. The bus should NOT be winning.", "There's a pit stop. There's a very small man with a very small WRENCH."]],
 }
-const SMALL := [["bi_line", {"n": 1}], ["bi_veg", {"n": 1}], ["lawnchair", {}], ["bi_pool", {}], ["birdbath", {}], ["bi_line", {"n": 3}], ["gnome", {"c": "3a6ac8"}], ["bi_veg", {"n": 4}], ["bbq", {}], ["lawnchair", {}]]
+const SMALL := [["bsc_line", {"n": 1}], ["bsc_veg", {"n": 1}], ["lawnchair", {}], ["bsc_pool", {}], ["birdbath", {}], ["bsc_line", {"n": 3}], ["gnome", {"c": "3a6ac8"}], ["bsc_veg", {"n": 4}], ["bbq", {}], ["lawnchair", {}]]
 const FENCES := ["e8e4d8", "8a6a4a", "a8b8a0", "c8a878"]
 
 static var _rest := 0.0
@@ -165,7 +165,7 @@ static func street(p: Place) -> void:
 	p.put("nb_rules", t.x + 3.0, t.y + 3.0, 0, {}, u("nb_rules", "The club rules", ["\"CLUB. PASSWORD ONLY. THE HATS KNOW IT. ONE ON EVERY STREET. READ THEM FROM THE TOP OF TOWN TO THE BOTTOM.\"", "\"NO TELLING. NO SHOES. BRING SNACKS.\" ...That's my SPELLING."]))
 	for q: Array in [[-4.6, 2.4, 200.0], [4.6, 0.4, 250.0]]:
 		if Biscuit._free(p, t.x + q[0], t.y + q[1], 0.7): p.put("bench", t.x + q[0], t.y + q[1], q[2])
-	p.put("bi_stone", CHALK.g[1], CHALK.g[2], 0, {"n": 0}, {"free": true, "s": 2.2})
+	p.put("bsc_stone", CHALK.g[1], CHALK.g[2], 0, {"n": 0}, {"free": true, "s": 2.2})
 	for k: String in CHALK:
 		p.put("nb_chalk", CHALK[k][1], CHALK[k][2], 0, {"t": CHALK[k][0]}, {"id": "nb_chalk_" + k, "name": "A chalk hat", "reach": 1.1, "free": true, "y": 0.16 if k == "g" else 0.02})
 	var i := 0
