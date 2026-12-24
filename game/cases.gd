@@ -883,6 +883,8 @@ static func could(id: String) -> bool:
 	var c := find(id)
 	if id == "last":
 		return true
+	if Sandbox.on() and nth(id) >= 0: # those are for the story
+		return false
 	if c.get("needs", []).any(func(k: String) -> bool: return int(G.cases.get(k, 0)) >= 0):
 		return false
 	return Game.me.story.at_least(c.since) if c.has("since") else G.chapter >= int(c.get("from", 1))

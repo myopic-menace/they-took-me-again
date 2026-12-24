@@ -697,8 +697,7 @@ func look_at_view(pic: Texture2D, secs: float) -> void:
 	view.scale = Vector2.ONE * 1.06
 	var t := create_tween()
 	t.tween_property(view, "modulate:a", 1.0, 0.35)
-	t.parallel().tween_property(view, "scale", Vector2.ONE, secs + 0.4)
-	t.tween_interval(maxf(0.0, secs - 0.9 - 0.4))
+	t.parallel().tween_property(view, "scale", Vector2.ONE, maxf(0.35, secs - 0.4)) # it's all gone when secs are up
 	t.tween_property(view, "modulate:a", 0.0, 0.4)
 	await t.finished
 	view.texture = null
