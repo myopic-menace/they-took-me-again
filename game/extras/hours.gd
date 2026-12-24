@@ -6,7 +6,7 @@ extends RefCounted
 const DAY := 100.0 # seconds to an hour, while it's light
 const NIGHT := 60.0
 ## Places where time goes by. Everywhere else has a time of its own.
-const WHERE := ["pudding", "basement", "farm", "east", "mall", "under", "school", "longbox"]
+const WHERE := ["pudding", "basement", "farm", "east", "mall", "under", "school", "longbox", "up_town"]
 ## Steps of the story with a time of day in them.
 const HOLD := ["cf_ask", "cf_show", "post", "cows_look", "cow_plan", "suit", "card", "plate", "bus", "beds", "busride", "board", "bp_home", "bp_ask", "bp_glass", "bill", "tail", "bowl", "signs"]
 const NEWS := {"hours": {"when": ["after", 999], "in": "pudding", "say": ["It gets dark now", "The day goes round by itself, and people have places to be. Lie down in the basement to skip some of it."], "c": "8a9ae8"}}

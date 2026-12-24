@@ -88,7 +88,7 @@ static func pace(run: bool, sneaking: bool) -> float:
 	var k := (1.08 if has("stride") else 1.0) * Snacks.k("pace")
 	if sneaking:
 		return 1.35 * (1.35 if has("soft") else 1.0) * (1.0 + level("sneak") * 0.03)
-	return (4.5 * (0.88 if has("flat") else 1.0) if run else 2.55) * k
+	return (4.5 * (0.88 if has("flat") else 1.0) if run else 2.55) * k * Uptown.pace()
 
 
 static func thirst() -> float:

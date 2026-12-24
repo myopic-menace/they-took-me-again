@@ -11,7 +11,7 @@ func go():
 				for m in named.search_all(FileAccess.get_file_as_string(dir + f)):
 					if not ResourceLoader.exists("res://sounds/%s.ogg" % m.get_string(1)): print(f, " plays a sound that isn't there: ", m.get_string(1)); failed = true
 	var P=load("res://places.gd")
-	for n in ["ship","basement","pudding","farm","home","zib","audit","east","bunker","moon","mall","hill","con","lake","fair","office","lanes89","dream","school","under","noel","noelbase","noelroof","plant","lint","noir","sim","airport","quest","museum","ohioland","court"] + load("res://extras.gd").table("PLACES").keys():
+	for n in ["ship","basement","pudding","farm","home","zib","audit","east","bunker","moon","mall","hill","con","lake","fair","office","lanes89","up_town","dream","school","under","noel","noelbase","noelroof","plant","lint","noir","sim","airport","quest","museum","ohioland","court"] + load("res://extras.gd").table("PLACES").keys():
 		var p=P.make(n); root.add_child(p)
 		if p.tune != "" and not ResourceLoader.exists("res://music/%s.ogg" % p.tune): print(n, " has no music: ", p.tune); failed = true
 		for dd in p.doors: dd.lock=""
