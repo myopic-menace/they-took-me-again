@@ -23,10 +23,12 @@ static func _shelves(m: Kit.Mesher, w: float, rows: int, c: Color, step := 0.45)
 	for x: float in [-w / 2 + 0.02, w / 2 - 0.02]: m.box(Vector3(x, rows * step / 2 + 0.1, 0), Vector3(0.05, rows * step + 0.2, 0.4), c.darkened(0.15), grain)
 
 
-static func _wheel(m: Kit.Mesher, at: Vector3, r: float, c := DARK, spokes := 6) -> void:
-	var n := 14
-	for i in n: m.bar(at + Vector3(cos(TAU * i / n), sin(TAU * i / n), 0) * r, at + Vector3(cos(TAU * (i + 1) / n), sin(TAU * (i + 1) / n), 0) * r, r * 0.07, c, 0, 0.0, 5)
-	for i in spokes: m.bar(at, at + Vector3(cos(TAU * i / spokes), sin(TAU * i / spokes), 0) * r, r * 0.02, STEEL, 0, 0.0, 3)
+static func _wheel(m: Kit.Mesher, at: Vector3, r: float, c := DARK, spokes := 3) -> void:
+	var n := 12
+	for i in n: m.bar(at + Vector3(cos(TAU * i / n), sin(TAU * i / n), 0) * r, at + Vector3(cos(TAU * (i + 1) / n), sin(TAU * (i + 1) / n), 0) * r, r * 0.07, c, 0, 0.0, 3)
+	for i in spokes:
+		var d := Vector3(cos(PI * i / spokes), sin(PI * i / spokes), 0) * r
+		ShProps.line(m, at - d, at + d, r * 0.025, STEEL)
 
 
 static func _bike(m: Kit.Mesher, at: Vector3, c: Color, k := 1.0, tire := DARK) -> void:
@@ -141,7 +143,7 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.size = v.call(2.6, 2.1, 0.6)
 			m.box(v.call(0, 0.45, 0), v.call(2.6, 0.9, 0.56), WOOD.darkened(0.25), 1).box(v.call(0, 1.5, -0.2), v.call(2.5, 1.2, 0.06), WOOD.darkened(0.35), 1)
 			for y in 3: m.box(v.call(0, 0.95 + y * 0.42, -0.06), v.call(2.5, 0.04, 0.3), WOOD.darkened(0.2), 1)
-			for i in 14: m.at(v.call(-1.08 + (i % 7) * 0.36, 1.13 + (i / 7) * 0.42, -0.08), v.call(80, 0, 0)).cyl(Vector3.ZERO, 0.15, 0.15, 0.02, CREAM, 0, 0.05, 12).cyl(v.call(0, 0.02, 0), 0.09, 0.09, 0.005, Color("5a7ab8"), 0, 0.0, 10).at()
+			for i in 14: m.at(v.call(-1.08 + (i % 7) * 0.36, 1.13 + (i / 7) * 0.42, -0.08), v.call(80, 0, 0)).cyl(Vector3.ZERO, 0.15, 0.15, 0.02, CREAM, 0, 0.05, 10).cyl(v.call(0, 0.02, 0), 0.09, 0.09, 0.005, Color("5a7ab8"), 0, 0.0, 7).at()
 			for i in 3: m.box(v.call(-0.84 + i * 0.84, 0.66, 0.285), v.call(0.74, 0.3, 0.02), WOOD.darkened(0.15), 1).ball(v.call(-0.84 + i * 0.84, 0.66, 0.31), v.call(0.03, 0.03, 0.02), BRASS)
 		"sh_gramo":
 			m.size = v.call(0.8, 1.6, 0.7)
@@ -197,7 +199,7 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			_shelves(m, 3.6, 3, Color("5a5a4e"), 0.56)
 			for i in 6: m.box(v.call(-1.55 + i * 0.3, 0.3, 0), v.call(0.08, 0.2, 0.2), Color("e8a030") if i % 2 else Color("3a8a6a")).box(v.call(-1.55 + i * 0.3, 0.36, 0.1), v.call(0.05, 0.05, 0.16), DARK)
 			for i in 4: ShProps2.guitar(m, v.call(0.4 + i * 0.4, 0.42, 0.02), Color("a8542a").darkened(0.08 * i))
-			for i in 5: m.box(v.call(-1.45 + i * 0.36, 0.9, 0), v.call(0.3, 0.24, 0.2), [DARK, STEEL, WOOD][i % 3]).ball(v.call(-1.45 + i * 0.36, 0.9, 0.105), v.call(0.06, 0.06, 0.01), STEEL.lightened(0.2))
+			for i in 5: m.box(v.call(-1.45 + i * 0.36, 0.9, 0), v.call(0.3, 0.24, 0.2), [DARK, STEEL, WOOD][i % 3]).ball(v.call(-1.45 + i * 0.36, 0.9, 0.105), v.call(0.06, 0.06, 0.01), STEEL.lightened(0.2), 0, 0.0, 2, 8)
 			for i in 7: m.cyl(v.call(-1.4 + i * 0.46, 1.32, 0), 0.06, 0.09, 0.14 + (i % 3) * 0.05, BRASS if i % 2 else STEEL, 0, 0.05, 9)
 		"sh_glass":
 			m.size = v.call(1.7, 1.0, 0.7)
@@ -213,8 +215,8 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.box(v.call(0, 0.5, 0.42), v.call(0.36, 0.3, 0.02), CREAM).say(v.call(0, 0.5, 0.435), Vector3.ZERO, "?", 0.34, Color("8a2a2a"), "bold")
 		"sh_kit":
 			_shelves(m, 3.4, 3, Color("5a5a40"), 0.56)
-			for i in 9: m.soft(v.call(-1.45 + i * 0.36, 0.3 + i * 0.006, -0.03), v.call(0.13, 0.22 + i * 0.012, 0.16), 0.04, DARK).soft(v.call(-1.45 + i * 0.36, 0.23, 0.08), v.call(0.13, 0.1, 0.24), 0.04, DARK)
-			for i in 8: m.cyl(v.call(-1.4 + i * 0.4, 0.75, 0), 0.13, 0.1, 0.12, Color("5a6a3a").darkened(0.06 * (i % 3)), 0, 0.0, 10).ball(v.call(-1.4 + i * 0.4, 0.87, 0), v.call(0.12, 0.06, 0.12), Color("5a6a3a").darkened(0.06 * (i % 3)))
+			for i in 9: m.soft(v.call(-1.45 + i * 0.36, 0.3 + i * 0.006, -0.03), v.call(0.13, 0.22 + i * 0.012, 0.16), 0.04, DARK, 0, 0.0, 3, 6).soft(v.call(-1.45 + i * 0.36, 0.23, 0.08), v.call(0.13, 0.1, 0.24), 0.04, DARK, 0, 0.0, 3, 6)
+			for i in 8: m.cyl(v.call(-1.4 + i * 0.4, 0.75, 0), 0.13, 0.1, 0.12, Color("5a6a3a").darkened(0.06 * (i % 3)), 0, 0.0, 7).ball(v.call(-1.4 + i * 0.4, 0.87, 0), v.call(0.12, 0.06, 0.12), Color("5a6a3a").darkened(0.06 * (i % 3)), 0, 0.0, 4, 7)
 			for i in 10: m.box(v.call(-1.45 + i * 0.32, 1.38, 0), v.call(0.28, 0.14 + (i % 3) * 0.05, 0.3), Color(["6a7048", "8a8460", "4a5038"][i % 3]))
 		"sh_tent":
 			m.size = v.call(1.9, 1.3, 1.6)
@@ -228,7 +230,7 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.bar(v.call(0.8, 0.82, -0.1), v.call(0.66, 0.95, -0.1), 0.05, Color("f0a030")).bar(v.call(0.66, 0.95, -0.1), v.call(0.5, 0.95, -0.1), 0.035, Color("f0a030"), 0, 0.0, 6, 0.01).light(v.call(0, 1.4, 0.1), Color("fff0e0"), 0.8, 2.4)
 		"sh_yarn":
 			_shelves(m, 3.4, 4, CREAM)
-			for i in 40: m.ball(v.call(-1.53 + (i % 10) * 0.34, 0.31 + (i / 10) * 0.45, 0.03), v.call(0.14, 0.12, 0.13), Color.from_hsv(fposmod((i / 10) * 0.25 + (i % 10) * 0.022, 1.0), 0.6, 0.9), 15, 0.0, 4, 8)
+			for i in 40: m.ball(v.call(-1.53 + (i % 10) * 0.34, 0.31 + (i / 10) * 0.45, 0.03), v.call(0.14, 0.12, 0.13), Color.from_hsv(fposmod((i / 10) * 0.25 + (i % 10) * 0.022, 1.0), 0.6, 0.9), 15, 0.0, 3, 6)
 		"sh_boxes2":
 			m.size = v.call(2.6, 2.0, 0.6)
 			for i in 40:
@@ -251,11 +253,11 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			for i in 10: m.at(v.call(-0.68 + (i % 5) * 0.34, 1.64 - (i / 5) * 0.4, 0.03), v.call(90, 0, 0)).cyl(Vector3.ZERO, 0.05 + (i * 7 % 5) * 0.018, 0.02, 0.1, BRASS if i % 3 else STEEL, 0, 0.12, 12).at()
 		"sh_wheels":
 			m.size = Vector3.ZERO
-			for i in 5: _wheel(m, v.call(-1.4 + i * 0.7, 1.75 - (i % 2) * 0.25, 0.06), 0.34 - (i % 3) * 0.04, DARK if i % 2 else Color("b8482f"), 8)
+			for i in 5: _wheel(m, v.call(-1.4 + i * 0.7, 1.75 - (i % 2) * 0.25, 0.06), 0.34 - (i % 3) * 0.04, DARK if i % 2 else Color("b8482f"), 4)
 		# ---------------------------------------------------------------- the pharmacy
 		"sh_pills":
 			_shelves(m, 3.4, 4, Color("e0e8e4"))
-			for i in 60: if i * 7 % 13: m.cyl(v.call(-1.55 + (i % 15) * 0.22, 0.18 + (i / 15) * 0.45, 0.02), 0.065, 0.065, 0.15 + (i % 4) * 0.03, Color(["e8902a", "f4f4f0", "3a9a70", "5a90c8"][i * 5 % 4]), 0, 0.05, 7)
+			for i in 60: if i * 7 % 13: m.cyl(v.call(-1.55 + (i % 15) * 0.22, 0.18 + (i / 15) * 0.45, 0.02), 0.065, 0.065, 0.15 + (i % 4) * 0.03, Color(["e8902a", "f4f4f0", "3a9a70", "5a90c8"][i * 5 % 4]), 0, 0.05, 5)
 		"sh_cuff":
 			m.size = v.call(1.2, 1.5, 0.9)
 			m.box(v.call(-0.2, 0.36, 0), v.call(0.5, 0.12, 0.5), Color("3a8a6a")).box(v.call(-0.2, 0.16, 0), v.call(0.14, 0.32, 0.14), STEEL).box(v.call(0.3, 0.55, -0.05), v.call(0.36, 1.1, 0.6), CREAM).at(v.call(0.3, 1.24, -0.1), v.call(-20, 0, 0)).box(Vector3.ZERO, v.call(0.46, 0.4, 0.08), Color("2a7a5a")).box(v.call(0, 0.02, 0.045), v.call(0.36, 0.24, 0.01), Color("a8f0c0"), 0, 0.5).at()

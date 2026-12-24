@@ -116,9 +116,16 @@ static func _see_to(p: Place, id: String, here: Vector3) -> void:
 	else: p.set_meta("shut_" + id, true)
 
 
+const NEAR := 40.0 # farther off than this, nobody can see who's in
+## Everything near him, all at once: when he's just gotten here. tick() goes around the stores after that, one at a time.
 static func people(p: Place) -> void:
-	if not p.has_meta("shops") or G.hero != "Norb": return
-	for id: String in p.get_meta("shops"): _see_to(p, id, Vector3.INF if Game.me == null or Game.me.norb == null or Game.me.place != p else Game.me.norb.position)
+	if not p.has_meta("shops") or G.hero != "Norb" or Game.me == null or Game.me.norb == null or Game.me.place != p: return
+	for id: String in p.get_meta("shops"): if _far(p, id, Game.me.norb.position) < NEAR: _see_to(p, id, Game.me.norb.position)
+
+
+static func _far(p: Place, id: String, at: Vector3) -> float:
+	var c: Vector2i = p.get_meta("shops")[id]
+	return Vector2(at.x, at.z).distance_to(Vector2(c.x + 5, c.y + 5))
 
 
 ## From inside, the back of the sign on the door would hang in the air where the wall's cut away.
@@ -131,12 +138,27 @@ static func _signs(p: Place) -> void:
 
 
 static var _next := 0.0
+static var _turn := 0
 static func tick(g: Game, dt: float) -> void:
-	if g.place and g.place.has_meta("shops"): _signs(g.place)
+	if g.place == null or not g.place.has_meta("shops"): return
+	_signs(g.place)
 	_next -= dt
-	if _next > 0.0 or g.place == null or not g.place.has_meta("shops") or g.norb == null or G.hero != "Norb": return
-	_next = 1.0
-	for id: String in g.place.get_meta("shops"): _see_to(g.place, id, g.norb.position)
+	if _next > 0.0 or g.norb == null or G.hero != "Norb": return
+	_next = 0.2
+	var l: Array = g.place.get_meta("shops").keys()
+	if not g.place.has_meta("shops_seen"):
+		g.place.set_meta("shops_seen", true)
+		people(g.place)
+	# at most one a go. The ones that are out of sight go home
+	for i in l.size():
+		_turn = (_turn + 1) % l.size()
+		var id: String = l[_turn]
+		if _far(g.place, id, g.norb.position) < NEAR:
+			_see_to(g.place, id, g.norb.position)
+			break
+		if g.place.folk.has(info(id).who) and _far(g.place, id, g.norb.position) > NEAR + 10.0:
+			g.place.drop(info(id).who)
+			break
 
 
 # ================================================================ what goes on in them
