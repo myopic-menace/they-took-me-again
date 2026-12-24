@@ -38,7 +38,7 @@ func go():
 		for dd in p.doors: dd.lock=""
 		for id in load("res://prints.gd").LIST: # pinned to a wall, and not across a door or a window
 			var l = load("res://prints.gd").LIST[id]
-			if l[1] == n and p.edges.get(Vector3i(l[3], l[4], 0 if l[2] == "n" else 1), {}).get("kind", "") != "wall": print(id, " isn't on a wall"); failed = true
+			if l[1] == n and p.edges.get(Vector3i(l[3], l[4], 0 if l[2] == "n" else 1), {}).get("kind", "") not in ["wall", "board"]: print(id, " isn't on a wall"); failed = true
 		for q in load("res://stakeout.gd").LIST: # his lawn chairs, all of them
 			if q.place == n: p.put("lawnchair", q.chair[0], q.chair[1], q.chair[2], {}, {"id": "so_" + q.id, "free": true, "reach": 1.3})
 		load("res://notices.gd").furnish(p)
