@@ -529,16 +529,17 @@ class Note extends Control:
 
 	func _draw() -> void:
 		if sit == null: return
+		UI.closer(self, Vector2(size.x - 18, 56), 1.2)
 		var l: Array = sit.want
 		var w := 356.0
 		var r := Rect2(size.x - w - 18.0, 64.0, w, 58.0 + maxi(1, l.size()) * 62.0 + (34.0 if sit.odd and sit.odd.heard != "" else 0.0))
 		draw_rect(r.grow(4), Color(0, 0, 0, 0.4))
 		draw_rect(r, Color("f4eed8"))
 		draw_rect(Rect2(r.position + Vector2(w / 2 - 34, -8), Vector2(68, 16)), Color(0.85, 0.8, 0.55, 0.85))
-		draw_string(Kit.hand, r.position + Vector2(16, 32), "No. %d: %s" % [Homes.HOMES[sit.k].n, "nearly done" if sit.clock >= sit.long else "please"], HORIZONTAL_ALIGNMENT_LEFT, 200, 24, Color("8a2a2a"))
-		if sit.hand != "": draw_string(Kit.hand, r.position + Vector2(140, 32), "(I've got %s)" % sit.hand, HORIZONTAL_ALIGNMENT_RIGHT, w - 154, 18, Color("2a6a3a"))
-		if l.is_empty(): draw_string(Kit.hand, r.position + Vector2(16, 76), "All done. For NOW.", HORIZONTAL_ALIGNMENT_LEFT, w - 30, 21, Color("7a7a7a"))
-		if sit.odd and sit.odd.heard != "": draw_string(Kit.hand, Vector2(r.position.x + 16, r.end.y - 14), "Dewey: " + sit.odd.heard, HORIZONTAL_ALIGNMENT_LEFT, w - 30, 18, Color("2a7a3a"))
+		draw_string(Kit.plain(Kit.hand), r.position + Vector2(16, 32), "No. %d: %s" % [Homes.HOMES[sit.k].n, "nearly done" if sit.clock >= sit.long else "please"], HORIZONTAL_ALIGNMENT_LEFT, 200, 24, Color("8a2a2a"))
+		if sit.hand != "": draw_string(Kit.plain(Kit.hand), r.position + Vector2(140, 32), "(I've got %s)" % sit.hand, HORIZONTAL_ALIGNMENT_RIGHT, w - 154, 18, Color("2a6a3a"))
+		if l.is_empty(): draw_string(Kit.plain(Kit.hand), r.position + Vector2(16, 76), "All done. For NOW.", HORIZONTAL_ALIGNMENT_LEFT, w - 30, 21, Color("7a7a7a"))
+		if sit.odd and sit.odd.heard != "": draw_string(Kit.plain(Kit.hand), Vector2(r.position.x + 16, r.end.y - 14), "Dewey: " + sit.odd.heard, HORIZONTAL_ALIGNMENT_LEFT, w - 30, 18, Color("2a7a3a"))
 		for i in l.size():
 			var q: Dictionary = l[i]
 			var y := r.position.y + 72.0 + i * 62.0
@@ -547,8 +548,8 @@ class Note extends Control:
 			var words: String = sit.odd.written(q) if sit.odd else q.w[1]
 			if q.a != q.b: words = "(half done) " + words
 			var px := 21
-			while px > 14 and Kit.hand.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > w - 32: px -= 1
-			draw_string(Kit.hand, Vector2(r.position.x + 16 + (sin(t * 40.0) * 1.5 if f < 0.25 else 0.0), y), words, HORIZONTAL_ALIGNMENT_LEFT, w - 30, px, Color("2a3a6a"))
+			while px > 14 and Kit.plain(Kit.hand).get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > w - 32: px -= 1
+			draw_string(Kit.plain(Kit.hand), Vector2(r.position.x + 16 + (sin(t * 40.0) * 1.5 if f < 0.25 else 0.0), y), words, HORIZONTAL_ALIGNMENT_LEFT, w - 30, px, Color("2a3a6a"))
 			draw_rect(Rect2(r.position.x + 16, y + 12, w - 32, 8), Color(0, 0, 0, 0.12))
 			draw_rect(Rect2(r.position.x + 16, y + 12, (w - 32) * f, 8), c)
 
@@ -607,8 +608,8 @@ class Rack extends Workshop.Paper:
 			var b := Rect2(q.position + Vector2(8, 72), Vector2(220, 122))
 			draw_rect(b, tag)
 			if i == n: draw_rect(b.grow(3), UI.AMBER, false, 3.0)
-			hand(b.position + Vector2(12, 26), "%d. %s" % [h.n, "Some Kid" if k == "kid" else h.who if k != "jog" else "Miles"], 20, Color("8a2a2a"), 204)
-			hand(b.position + Vector2(12, 54), HmSits.SITS[k].how, 18, INK, 204)
+			hand(b.position + Vector2(12, 26), "%d. %s" % [h.n, "Some Kid" if k == "kid" else h.who if k != "jog" else "Miles"], 20, Color("8a2a2a"), 204, 34)
+			hand(b.position + Vector2(12, 54), HmSits.SITS[k].how, 18, INK, 204, 62)
 			var st := HmSits.stars(k)
 			if st >= 2: # the odd evenings that have gone well
 				for d in 2:

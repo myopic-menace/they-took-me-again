@@ -1318,12 +1318,13 @@ class Hud extends Control:
 	func _process(_dt: float) -> void:
 		if not Game.me.playing: n.stop() # he's gone back to the title
 
-	func low() -> float: return 0.0 if n == null or n.over else 100.0 if n.cap == 0 else 148.0 + (n.perks.size() + int(n.broom > 0.0)) * 30.0
+	func low() -> float: return 0.0 if n == null or n.over else UI.lower(100.0 if n.cap == 0 else 148.0 + (n.perks.size() + int(n.broom > 0.0)) * 30.0)
 
 	func _draw() -> void:
 		if n == null or n.over or n.g.busy > 0 and n.g.ui.black.color.a > 0.5: return
 		var c := Vector2(size.x - 250, 58)
 		if n.awake < 0.4: _lids(n.awake)
+		UI.closer(self, Vector2(size.x - 6, 48))
 		draw_rect(Rect2(c + Vector2(-14, -10), Vector2(244, 92 if n.cap > 0 else 44)), Color(0.05, 0.06, 0.07, 0.78))
 		# how awake he is: an eye
 		var a := n.awake
@@ -1332,7 +1333,7 @@ class Hud extends Control:
 		draw_rect(Rect2(c + Vector2(-1, -2), Vector2(26, 26 * (1.0 - a) * 0.85)), Color("ecc4aa"))
 		draw_rect(Rect2(c + Vector2(36, 3), Vector2(180, 15)), Color("2a2e34"))
 		draw_rect(Rect2(c + Vector2(36, 3), Vector2(180 * a, 15)), Color("8affc8") if a > 0.5 else Color("ffc85a") if a > 0.25 else Color("ff6a5a"))
-		draw_string(Kit.bold, c + Vector2(42, 16), "AWAKE", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(0, 0, 0, 0.8) if a > 0.4 else UI.TEXT)
+		draw_string(Kit.plain(Kit.bold), c + Vector2(42, 16), "AWAKE", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(0, 0, 0, 0.8) if a > 0.4 else UI.TEXT)
 		if n.cap > 0:
 			for i in n.cap: # cups
 				var x := c + Vector2(4 + i * minf(21.0, 216.0 / n.cap), 38)
@@ -1340,7 +1341,7 @@ class Hud extends Control:
 				draw_rect(Rect2(x, Vector2(13, 15)), Color("f0ece0") if on else Color("3a3e44"))
 				if on: draw_rect(Rect2(x + Vector2(2, 2), Vector2(9, 4)), Color("6a3c1a"))
 				draw_arc(x + Vector2(14, 7), 4, -PI / 2, PI / 2, 8, Color("f0ece0") if on else Color("3a3e44"), 2)
-			draw_string(Kit.bold, c + Vector2(0, 76), "%d woken up" % n.woken if many == 0 else "%d of %d woken up" % [n.woken, many], HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Color("d8dcd4"))
+			draw_string(Kit.plain(Kit.bold), c + Vector2(0, 76), "%d woken up" % n.woken if many == 0 else "%d of %d woken up" % [n.woken, many], HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Color("d8dcd4"))
 			if n.long > 0.0: # how far off breakfast is
 				for i in 5:
 					var r := Rect2(c + Vector2(112 + i * 21, 63), Vector2(18, 9))
@@ -1354,9 +1355,10 @@ class Hud extends Control:
 				var r := Rect2(c + Vector2(-14, 90 + y * 30), Vector2(244, 25))
 				draw_rect(r, Color(0.05, 0.06, 0.07, 0.78))
 				draw_rect(Rect2(r.position, Vector2(244 * clampf(show[k] / most, 0, 1), 25)), Color("c8843a", 0.55))
-				draw_string(Kit.bold, r.position + Vector2(12, 18), "Mrs. Hendershot's broom" if k == "broom" else n.FINDS[k][0], HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color.WHITE)
+				draw_string(Kit.plain(Kit.bold), r.position + Vector2(12, 18), "Mrs. Hendershot's broom" if k == "broom" else n.FINDS[k][0], HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color.WHITE)
 				y += 1
 		if n.door != "":
+			if Settings.large: draw_set_transform(Vector2(708 - size.x / 2, 0)) # between what he's after and this
 			draw_rect(Rect2(size.x / 2 - 200, 56, 400, 22), Color(0.05, 0.06, 0.07, 0.8))
 			draw_rect(Rect2(size.x / 2 - 196, 60, 392 * (1.0 - n.left / 90.0), 14), Color("c8843a"))
 			draw_string(Kit.bold, Vector2(size.x / 2 - 190, 73), "%s  %d" % [what, ceili(n.left)], HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color.WHITE)

@@ -95,6 +95,17 @@ static func words(t: String, px := 22, c := TEXT, f: Font = null) -> Label:
 	return l
 
 
+## For what some missions keep in a corner: with large text all of it is drawn bigger, out from this point. The words in it
+## are written with Kit.plain(), or they'd grow twice.
+const CLOSER := 1.36
+
+static func closer(c: CanvasItem, from: Vector2, k := CLOSER) -> void:
+	if Settings.large: c.draw_set_transform(from * (1.0 - k), 0.0, Vector2.ONE * k)
+
+## And how far down it comes then, if it starts at 48.
+static func lower(y: float) -> float: return 48.0 + (y - 48.0) * CLOSER if Settings.large else y
+
+
 ## With large text, what's over the world grows a little more than the letters do: no page is there to fill the screen.
 static func size_of(l: Control, px: int) -> void:
 	l.set_meta("px", px)
@@ -899,11 +910,18 @@ func _process(dt: float) -> void:
 			if c == b: break
 			if Rect2(l.position, l.size).intersects(c[1].get_rect()): l.position.y = maxf(8.0, c[1].position.y - l.size.y)
 		for box_: Control in [goal_box, case_box]:
-			if box_.visible and Rect2(l.position, l.size).intersects(box_.get_rect()): l.position.y = box_.position.y + box_.size.y + 4.0
+			if not box_.visible or not Rect2(l.position, l.size).intersects(box_.get_rect()): continue
+			var under_ := Rect2(Vector2(l.position.x, box_.position.y + box_.size.y + 4.0), l.size)
+			if barks.slice(0, barks.find(b)).any(func(c: Array) -> bool: return under_.intersects(c[1].get_rect())): l.position.x = box_.position.x + box_.size.x + 8.0 # somebody's words are there already
+			else: l.position.y = under_.position.y
 		if talk.visible and l.get_rect().intersects(talk.get_global_rect()): l.position.y = maxf(8.0, talk.global_position.y - l.size.y - 4.0) # not half behind what's being said
 	var low := 60.0 if Settings.large else 54.0 # some missions keep something of their own in that corner
 	for h: Control in get_tree().get_nodes_in_group("corner"): low = maxf(low, h.low())
 	moods.offset_top = low
+	var beside := Settings.large and goal_box.visible # there's no room in the middle: between the box and what's in the other corner
+	warning.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if beside else TextServer.AUTOWRAP_OFF
+	warning.offset_left = goal_box.offset_right + 12.0 if beside else 0.0
+	warning.offset_right = 0.0 if not beside else -370.0 if low > 60.0 else -270.0 if moods.get_child_count() > 0 else -12.0
 	var under := over.get_child_count() > 0
 	var full := under or talk.visible and Settings.large and toasts.get_combined_minimum_size().y > talk.global_position.y - 20.0 # the news waits till there's room for it
 	toasts.visible = not full
@@ -955,7 +973,7 @@ func _point(at: Vector3, col: Color) -> void:
 func banner(text: String, c: Color) -> void:
 	if warning.text != text:
 		warning.text = text
-		var px := 30
-		while px > 22 and goal_box.visible and Kit.ui.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x * (1.1 if Settings.large else 1.0) > size.x - 2 * goal_box.offset_right - 20.0: px -= 1 # beside the box, and not over it
+		var px := 25 if Settings.large else 30
+		while px > 22 and goal_box.visible and not Settings.large and Kit.ui.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > size.x - 2 * goal_box.offset_right - 20.0: px -= 1 # beside the box, and not over it
 		size_of(warning, px)
 		warning.add_theme_color_override("font_color", c)

@@ -269,7 +269,8 @@ class Catch extends Mini:
 		draw_rect(Rect2(p + Vector2(-78, -20), Vector2(156, 10)), Color("c84a40"))
 		text(at + Vector2(630, 40), "%d tender%s   %d s" % [got, "" if got == 1 else "s", maxi(0, ceili(left))], 28, UI.AMBER, Kit.bold)
 		if said_t > 0.0:
-			shout(p + Vector2(0, -60), said, 28, UI.TEXT, Kit.bold)
+			var half := Kit.bold.get_string_size(said, HORIZONTAL_ALIGNMENT_LEFT, -1, 28).x / 2 + 16.0
+			shout(Vector2(clampf(p.x, at.x + half, at.x + 880 - half) if half < 440.0 else at.x + 440, p.y - 60), said, 28, UI.TEXT, Kit.bold)
 
 
 # ================================================================ the lids

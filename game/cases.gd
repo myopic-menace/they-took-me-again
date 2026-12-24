@@ -1060,7 +1060,7 @@ class Files extends Mini:
 				draw_rect(r.grow(2), UI.GREEN, false, 3)
 			var name_ := Track.title(id)
 			var px := 23
-			while px > 17 and Kit.bold.get_string_size(name_, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > (340.0 if shut else 268.0): px -= 1
+			while px > 17 / Kit.large and Kit.bold.get_string_size(name_, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > (340.0 if shut else 268.0): px -= 1
 			text(r.position + Vector2(12, 24), name_, px, Color("efe2c0") if shut else Color("2a2018"), Kit.bold)
 			var got := Cases.clues(id)
 			if got.y > 0 and not shut:

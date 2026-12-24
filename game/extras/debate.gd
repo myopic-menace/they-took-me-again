@@ -905,7 +905,7 @@ class Duel extends Mini:
 			draw_rect(Rect2(at - Vector2(w / 2, 38), Vector2(w, 52)), Color(0, 0, 0, 0.72))
 			middle(at, news, 38, news_c, Kit.title)
 		# breath, and how sharp he is
-		draw_rect(Rect2(b.position.x, b.position.y - 36, (210 if notes > 0 else 84) + top_breath * 20, 32), dark)
+		draw_rect(Rect2(b.position.x, b.position.y - 36, (210 * Kit.large if notes > 0 else 84.0) + top_breath * 20, 32), dark)
 		text(Vector2(b.position.x + 8, b.position.y - 14), "BREATH", 18, UI.DIM, Kit.bold)
 		for i in top_breath:
 			draw_circle(Vector2(b.position.x + 84 + i * 20, b.position.y - 20), 7, Color("9ad0ff") if i < breath else Color(1, 1, 1, 0.14))
@@ -920,7 +920,7 @@ class Duel extends Mini:
 			draw_rect(r, UI.AMBER if shows else UI.GREEN if can else Color("3a3e40"), false, 2)
 			middle(r.position + Vector2(r.size.x / 2 + 11, 27), MOVES[k][0], 23, UI.TEXT if can else UI.DIM, Kit.bold)
 			_arrow(r.position + Vector2(r.size.x / 2 - 10 - Kit.bold.get_string_size(MOVES[k][0], HORIZONTAL_ALIGNMENT_LEFT, -1, 23).x / 2, 19), k, UI.AMBER if can else UI.DIM)
-			middle(r.position + Vector2(r.size.x / 2, 54), makes[2] if shows else MOVES[k][1], 20, UI.AMBER if shows else UI.DIM)
+			middle(r.position + Vector2(r.size.x / 2, 54), makes[2] if shows else MOVES[k][1], fit(Kit.ui, makes[2] if shows else MOVES[k][1], 20, r.size.x - 14), UI.AMBER if shows else UI.DIM)
 		# the combos he knows, and how far along each one is
 		var known := COMBOS.filter(func(q: Array) -> bool: return Debate.knows(q[0]))
 		var x := size.x - 296

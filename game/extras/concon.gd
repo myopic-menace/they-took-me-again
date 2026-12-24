@@ -639,6 +639,6 @@ class Board extends Mini:
 			for x: float in [-6.0, 6.0]: draw_rect(Rect2(r.position + Vector2(30 + x - 4, 24), Vector2(8, 20)), c)
 			draw_circle(r.position + Vector2(30, 20), 14, c)
 			if k > 0.0: draw_circle(r.position + Vector2(30, 20), 7, Color("f0ece0"))
-			text(r.position + Vector2(64, 31), q[1], 24, UI.TEXT, Kit.bold)
-			text(r.position + Vector2(270, 31), q[2], 20, UI.DIM)
+			text(r.position + Vector2(64, 31), q[1], fit(Kit.bold, q[1], 24, 196), UI.TEXT, Kit.bold)
+			text(r.position + Vector2(270, 31), q[2], fit(Kit.ui, q[2], 20, 450), UI.DIM)
 			if k > 0.0: text(r.position + Vector2(730, 31), "best %d" % roundi(k * 100), 20, UI.AMBER)

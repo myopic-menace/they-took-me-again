@@ -652,7 +652,7 @@ class Aisle extends Mini:
 			var c := Color("6a4a7a") if r == 0 or r == 5 or r == ROWS + 1 else Color("5a5a62") if r % 2 else Color("535359")
 			draw_rect(Rect2(a + Vector2(2, _y(r) - 27), Vector2(876, 43)), c)
 		for i in 9: draw_rect(Rect2(a + Vector2(20 + i * 98, _y(ROWS + 1) - 24), Vector2(60, 26)), Color("8a7a9a") if i != 4 else UI.GREEN.darkened(0.3))
-		middle(a + Vector2(442, _y(ROWS + 1) - 4), "MINE", 18, Color("0e2018"), Kit.bold)
+		middle(a + Vector2(442, _y(ROWS + 1) - 4), "MINE", 15 if Settings.large else 18, Color("0e2018"), Kit.bold)
 		text(a + Vector2(24, _y(0) + 8), "NACHOS", 22, Color("ffd86a"), Kit.bold)
 		for r in range(ROWS + 1, -1, -1):
 			for w: Dictionary in went:

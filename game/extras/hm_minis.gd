@@ -390,7 +390,7 @@ class Crayon extends Pages:
 			draw_rect(q.grow(2), Color(0, 0, 0, 0.25))
 			draw_rect(q, col[i])
 			draw_circle(q.position + Vector2(120, 8), 6, Color("c83a3a"))
-			hand(q.position + Vector2(14, 42), "%s\n%s" % N[i], 23, Color("2a4a9a"))
+			hand(q.position + Vector2(14, 42), "%s\n%s" % N[i], mini(fit(Kit.hand, N[i][0], 23, 222), fit(Kit.hand, N[i][1], 23, 222)), Color("2a4a9a"))
 		foot()
 
 

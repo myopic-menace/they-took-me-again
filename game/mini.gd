@@ -110,7 +110,7 @@ func mouse_at(e: InputEvent) -> Vector2:
 ## As big as fits, so that it can be read on a small screen. For a page with no frame(), the first thing in _draw(). `tall`: with what hangs over.
 func grow(tall := 600.0) -> void:
 	var k := minf(CLOSER, minf(size.x / 940.0, size.y / tall))
-	if Settings.large: k = minf(LARGE, minf(size.x / 900.0, size.y / (tall * 0.95)))
+	if Settings.large: k = minf(LARGE, minf(size.x / 900.0, size.y / (570.0 if tall <= 600.0 else tall)))
 	pivot_offset = size / 2 + (Vector2(0, UNDER / (k - 1.0)) if Settings.large and tall <= 600.0 and k > 1.05 else Vector2.ZERO)
 	if not is_equal_approx(scale.x, k):
 		scale = Vector2(k, k)
@@ -240,7 +240,21 @@ func shout(at: Vector2, s: String, px: int, c: Color, f: Font = null) -> void:
 	middle(at, s, px, c, f)
 
 
+## How big words can be that have to go in a space: `px`, or with large text as much of it as there's room for, and never less
+## than they'd have without it.
+static func fit(f: Font, s: String, px: int, w: float, tall := 9999.0) -> int:
+	if not Settings.large: return px
+	var least := ceili(px / Kit.grown(f))
+	while px > least:
+		if tall > 9000.0:
+			if f.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x <= w: break
+		elif f.get_multiline_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, w, px).y <= tall: break
+		px -= 1
+	return px
+
+
 func bar(at: Vector2, w: float, k: float, c: Color) -> void:
+	if Settings.large: _lines_now[["", at.round()]] = Rect2(at, Vector2(w, 16)) # words stop short of it
 	draw_rect(Rect2(at, Vector2(w, 16)), Color(0, 0, 0, 0.8))
 	draw_rect(Rect2(at + Vector2(2, 2), Vector2((w - 4) * clampf(k, 0, 1), 12)), c)
 	draw_rect(Rect2(at, Vector2(w, 16)), UI.LINE, false, 1.0)
@@ -1124,6 +1138,8 @@ class Computer extends Mini:
 		draw_line(Vector2(r.end.x, r.position.y), r.end, b, 2)
 
 	func _draw() -> void:
+		pivot_offset = size / 2
+		scale = Vector2.ONE * (minf(size.x / 1114.0, size.y / 712.0) if Settings.large else 1.0)
 		draw_rect(Rect2(Vector2.ZERO, size), Color("0a0a0c"))
 		var s := screen()
 		draw_rect(s.grow(34), Color("a39c86"))

@@ -63,10 +63,50 @@ func _ready() -> void:
 		await _page(m, q[0])
 	for c in g.ui.over.get_children(): c.queue_free()
 	await get_tree().process_frame
-	g.ui.quiet()
+	await _corners()
 	g.pause()
 	await _snap("pause", 0.4)
 	Game.leave()
+
+
+## What some missions keep in the corner, with goings on to go with it.
+func _corners() -> void:
+	var n := Decaf.Night.new(g)
+	n.cap = 6
+	n.cups = 4
+	n.woken = 12
+	n.long = 1.0
+	n.gone = 60.0
+	n.door = "front"
+	n.left = 40.0
+	n.boards = 3
+	n.perks = {"record": 9.0, "clock": 4.0}
+	n.broom = 20.0
+	n.hud.what = "THE URN"
+	n.hud.queue_redraw()
+	await _snap("corner_night", 0.5)
+	n.hud.queue_free()
+	Midnight.night = {"line": ["Clyde", "Norb"], "few": 34, "turn": 5, "warm": 3, "full": 1, "cheer": 4, "pals": [1, 2]}
+	var line := MidnightGames.Hud.new()
+	g.ui.add_child(line)
+	line.set_process(false) # it goes by itself when he isn't there
+	g.ui.move_child(line, 0)
+	await _snap("corner_line", 0.5)
+	line.queue_free()
+	Midnight.night = {}
+	var sit := HmSits.new()
+	sit.k = Homes.ORDER[0]
+	sit.long = 90.0
+	sit.hand = "a slipper"
+	for i in 4: sit.want.append({"w": ["", "The cat would like to be let in. And then out."], "left": 30.0 - i * 8, "all": 30.0, "a": false, "b": false})
+	var note := HmSits.Note.new()
+	note.sit = sit
+	g.ui.add_child(note)
+	g.ui.move_child(note, 1)
+	note.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	await _snap("corner_note", 0.5)
+	note.queue_free()
+	g.ui.quiet()
 
 
 func _page(m: Mini, name_: String) -> void:

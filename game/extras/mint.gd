@@ -925,9 +925,9 @@ class Loupe extends Mini:
 		text(g + Vector2(18, 68), "On a REAL one:", 21, Color("3a342c"), Kit.bold)
 		var i := 0
 		for k: String in TELLS:
-			text(g + Vector2(18, 108 + i * 38), "- " + TELLS[k][0], 21, Color("3a342c"))
+			text(g + Vector2(18, 108 + i * 38), "- " + TELLS[k][0], fit(Kit.ui, "- " + TELLS[k][0], 21, 346), Color("3a342c"))
 			i += 1
-		text(g + Vector2(18, 304), "The small print only shows through the glass.", 17, Color("7a7260"))
+		text(g + Vector2(18, 304), "The small print only shows through the glass.", fit(Kit.ui, "The small print only shows through the glass.", 17, 346), Color("7a7260"))
 		for j in 2:
 			var on := asking and at_ == j
 			draw_rect(button(j), Color("24352d") if on else Color("1b1e20"))
@@ -1094,7 +1094,7 @@ class Duel extends Mini:
 			for i in them.size():
 				var n: int = them[i]
 				var called: bool = stage_ < 2 and not _lead.is_empty() and not turn and n == _lead[0]
-				text(area.position + Vector2(24, 160 + i * 26), Mint.CARDS[n - 1][0], 18 if (Mint.CARDS[n - 1][0] as String).length() < 21 else 14, UI.AMBER if called else UI.TEXT)
+				text(area.position + Vector2(24, 160 + i * 26), Mint.CARDS[n - 1][0], fit(Kit.ui, Mint.CARDS[n - 1][0], 18 if (Mint.CARDS[n - 1][0] as String).length() < 21 else 14, 180), UI.AMBER if called else UI.TEXT)
 				for j in 3: text(area.position + Vector2(212 + j * 34, 160 + i * 26), str(value(n, j)), 19, UI.AMBER if called else UI.TEXT, Kit.bold)
 		else: for i in them.size(): Mint.back(self, area.position + Vector2(24 + i * 26, 130), 0.5)
 		if stage_ == 2:

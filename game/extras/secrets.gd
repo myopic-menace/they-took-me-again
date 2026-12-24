@@ -449,11 +449,12 @@ class Book extends Mini:
 			while Kit.bold.get_string_size(it[1], HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > 288: px -= 1
 			text(r.position + Vector2(8, 22), it[1], px, red if his else Color(ink, 0.58) if x else ink, Kit.bold)
 			var at := r.position + Vector2(304, 22)
+			var small := fit(Kit.hand, "  ".join(it[2].map(func(k: String) -> String: return Secrets.TRACES[k][0])), 18, r.size.x - 320)
 			for k: String in it[2]:
 				var word: String = (Secrets.TRACES[k][0] as String).to_lower()
 				var hit := k in mine
-				text(at, word, 18, Color(red, 0.65 if x and not his else 1.0) if hit else Color(Color("4a5866"), 0.72 if x and not his else 1.0), Kit.hand)
-				at.x += Kit.hand.get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, 18).x + 10
+				text(at, word, small, Color(red, 0.65 if x and not his else 1.0) if hit else Color(Color("4a5866"), 0.72 if x and not his else 1.0), Kit.hand)
+				at.x += Kit.hand.get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, small).x + 10
 			if x and not his: draw_line(r.position + Vector2(6, 16), r.position + Vector2(8 + Kit.bold.get_string_size(it[1], HORIZONTAL_ALIGNMENT_LEFT, -1, px).x, 15), Color(red, 0.55), 2.0)
 
 

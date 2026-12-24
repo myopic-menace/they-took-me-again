@@ -71,6 +71,10 @@ func grow_text(on: bool) -> void:
 	Caps.again()
 
 
+## This one as it comes, large text or not: for what's drawn bigger as a whole, words and all.
+func plain(f: Font) -> Font: return _cut[f][0] if _cut.has(f) else f
+
+
 ## How much bigger this one is than its size says.
 func grown(f: Font) -> float: return 1.0 if f in [title, black] else large
 

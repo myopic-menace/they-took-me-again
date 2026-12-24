@@ -433,7 +433,7 @@ class Footage extends Mini:
 			draw_rect(Rect2(r.position + Vector2(fmod(i * 97.0 + floorf(at * 14.0) * 53.0, 676), fmod(i * 61.0 + floorf(at * 14.0) * 31.0, 354)), Vector2(3, 2 + i % 6)), Color(1, 1, 1, 0.16))
 		draw_rect(Rect2(area.position + Vector2(20, 58), Vector2(80, 366)), Color("121416"))
 		draw_rect(Rect2(area.position + Vector2(780, 58), Vector2(80, 366)), Color("121416"))
-		draw_rect(Rect2(r.position + Vector2(0, 360), Vector2(680, 110)), Color("121416"))
+		draw_rect(Rect2(r.position + Vector2(0, 360), Vector2(680, 74)), Color("121416")) # and not over what it says at the bottom
 		draw_rect(Rect2(area.position + Vector2(30, 46), Vector2(800, 14)), Color("121416"))
 		text(r.position + Vector2(14, 28), "REC  0:%02d" % int(at * 40.0 / 26.0), 24, Color("e04a3a"), Kit.pc)
 		for i in GOOD.size():
