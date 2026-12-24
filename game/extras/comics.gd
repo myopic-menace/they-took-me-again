@@ -24,8 +24,13 @@ const SERIES := {
 	"tales": ["TALES OF THE MILDLY UNEXPECTED", "4a2a5a", "8ad88a", "2a1a34", "", "ghost", "?", "I had to read it with the light on. I've ALWAYS got the light on. But this time it was because of the comic."],
 	"gramp": ["ROBOT GRANDPA", "8a4a2a", "a8b0b8", "e8782a", "cap", "robot", "G", "He's got lasers. He just can't remember which BUTTON."],
 	"no": ["THE INVISIBLE GARY", "4a7a6a", "4a7a6a", "f0ece0", "", "nobody", "", "You can't see him in any of the pictures. The artist's a GENIUS."],
+	"night": ["KNIGHT SHIFT", "26304a", "a8b0b8", "c83a34", "helm", "man", "K", "It's about honor, and duty, and PROPANE."],
+	"shush": ["LASER LIBRARIAN", "6a3a4a", "4a7a6a", "f0e0c0", "bun", "man", "!", "I read it in a WHISPER. It's the only respectful way."],
+	"foot": ["BIGFOOT'S DAY OFF", "4a6a8a", "7a5638", "d8483a", "", "beast", "", "It's the most accurate one there is. I can't say how I KNOW."],
+	"snail": ["THE FASTEST SNAIL ALIVE", "8a7a3a", "c8a070", "d8483a", "", "snail", "", "It's the slowest thing I've ever read. I couldn't put it DOWN."],
 }
 const ORDER := ["vex", "beige", "ham", "mom", "duck", "tales", "gramp", "no"]
+const MORE := ["night", "shush", "foot", "snail"] # only the shop has these (nerdshop.gd)
 ## What happens in them: [what the issue's called, and then the three pictures]
 const STORY := {
 	"vex": [
@@ -84,6 +89,34 @@ const STORY := {
 		["The Birthday", "A cake. One candle. Eleven empty chairs. Or are they? They ARE, though.", "The candle goes out.", "\"I'm not telling you what I wished for,\" says nobody."],
 		["Somebody Else", "Another park. Another bench. This time there are TWO dents in it.", "\"I can't see you,\" says a voice. \"I can't see YOU,\" says Gary.", "The pigeon doesn't know where to look."],
 		["The Wedding", "It's a very expensive photograph of a very empty church.", "Two rings, about four feet off the ground. The vicar's looking somewhere in the MIDDLE.", "If you hold the last page up to a lamp, there's nothing there. They look so HAPPY. THE END."]],
+	"night": [
+		["Ten Till Six", "He took an oath to guard the gate. It's a gas station. It's got a gate. It's for the PROPANE.", "\"Halt,\" he tells a man in pajamas. \"State thy purpose.\" \"Milk,\" says the man.", "\"Then PASS,\" says the knight. It's $3.19. He bows to every single one of them."],
+		["The Dragon On Pump Four", "It's enormous. It's breathing fire. It's parked across TWO bays.", "\"No smoking by the pumps,\" says the knight, and he points at the sign with his lance.", "The dragon's ever so sorry. It's been a long drive. It buys a little paper tree for the mirror."],
+		["The Coffee", "It's been on since the reign of the last king. It doesn't pour any more. It has to be CUT.", "He drinks it. All of it. A quest's a quest.", "He sees through time. He sees the start of the world. He restocks the gum."],
+		["The Black Knight", "He works at the gas station across the road. It's a penny cheaper.", "They meet at dawn, on the yellow line. They've both got name tags.", "\"Our restroom's CLEAN,\" says the Black Knight. Nobody's ever been hit so hard."],
+		["Ye Olde Break Room", "It's one chair and a microwave. Somebody's eaten the king's burrito.", "\"It had my NAME on it,\" says the king. It's a small kingdom. He does Tuesdays.", "The knight confesses. They give him a mop. It's the heaviest sword he's ever held."],
+		["Dawn", "Six o'clock. The day manager's here. Her name's Dawn. He's never seen her in the LIGHT.", "\"Quiet night?\" she says. There's a dragon asleep by the air pump. \"Verily,\" he says.", "She's brought two coffees. They're from across the road. He takes off his helmet, and he drinks it ANYWAY. THE END."]],
+	"shush": [
+		["Overdue", "The book's forty years late. The man who borrowed it has got an army now.", "\"Nobody fines ME,\" says the Warlord. There's a small cough, right behind him.", "It's ten cents a day. It's one thousand, four hundred and sixty dollars. He pays in pennies. She COUNTS them."],
+		["Shh", "She's only got the one power. It goes through walls.", "She shushed an avalanche, in 1971. It went back UP.", "In the reading room, a man's opening a bag of chips. One finger at a time. He's been at it since NOON."],
+		["The Man Who Folded Corners", "Page 212. Page 340. He's left a trail. He WANTS to be caught.", "\"It's only a corner,\" he says. \"So's this,\" she says, and she puts him in it.", "His cell's got one book in it, and no bookmark. She isn't a monster. She's told him the PAGE."],
+		["Large Print", "Something's been eating the letters. It started with the vowels.", "\"T'S BHND Y,\" says the sign. She's a professional. She TURNS AROUND.", "It's a moth. It's read everything. It only wanted somebody to TALK to. She gives it a card."],
+		["The Restricted Section", "There's a door with a chain on. Behind it there's another door. Behind that, there's a shelf.", "There's one book on it. It's about HER. There's a bookmark in it. It's at TODAY.", "She doesn't read on. She puts it back where it goes. Under FICTION."],
+		["Closing Time", "\"The library will close in ten minutes.\" She's said it every night for fifty years.", "Nobody's leaving. They've all come in. The Warlord. The moth. The man with the chips. He's brought her some.", "\"...Fifteen minutes,\" she says. THE END."]],
+	"foot": [
+		["Out Of Focus", "He gets one day off a year. He puts on the good scarf. He's going to TOWN.", "Everybody points. Everybody's got a camera. And every single picture comes out blurry.", "He only wanted one nice one. For his mother."],
+		["Size Thirty One", "The man in the shoe shop measures the left. He measures the right. He goes and gets his BROTHER.", "\"What'll you be using them for?\" \"Walking away from people,\" says Bigfoot.", "They fit. They light up at the heels. He's going to be SO easy to find."],
+		["Matinee", "He sits in the back row, so he isn't in anybody's way. He cries at the previews.", "The film's about a monster in the woods. It's a man in a SUIT.", "\"I'd never run like that,\" he tells the lady next to him. She gives him a tissue. It's not ENOUGH tissue."],
+		["The Yeti's In Town", "It's his cousin. He's got a condo now. He's had himself WAXED.", "\"You should let them find you,\" says the Yeti. \"I do CRUISES.\"", "Bigfoot has the soup. He thinks about trees. He pays for both of them."],
+		["Lost Dog", "There's a poster on a pole. There's a small boy under the poster. He's not crying. He's just LEAKING.", "And nobody in the whole county knows more about not being found.", "It's three in the morning, and it's raining. It was under the porch. It's ALWAYS under the porch."],
+		["In Focus", "\"Can I take your picture?\" says the boy. Nobody's ever ASKED him before.", "He holds still. The dog holds still. The whole WOOD holds still.", "It's the best one anybody's ever got. The boy never shows it to a soul. Except that he mails one, to a cave. THE END."]],
+	"snail": [
+		["Struck By Lightning", "There's a flash. There's a smell of garlic. He can run a mile in NINE HOURS.", "\"They're robbing the BANK!\" somebody shouts. \"I'm on my WAY!\" he says.", "He's on his way."],
+		["Still On His Way", "Page one: the corner. Page two: the corner, but closer.", "A leaf overtakes him. He nods at it. He knows a professional when he sees one.", "The robbers have retired. They've got grandchildren. One of the grandchildren's a BANKER."],
+		["Race Against Time", "Time's winning. It's ahead by a street.", "\"It isn't how fast you go,\" says an old man on a bench. \"It's who you're going TO.\"", "He thinks about that. It takes him until Wednesday."],
+		["The Salt", "It's been waiting for years. It's a shaker. It's on a table, outside a cafe.", "It can't move either. They look at one another for eleven pages.", "Then the waiter clears the table. Neither of them's ever SPOKEN of it."],
+		["He Arrives", "The bank's a coffee shop now. He pushes the door. It says \"PULL\". He's got all DAY.", "\"Nobody MOVE!\" he shouts. Nobody had been. It's that sort of place.", "An old man puts down his cup, and he puts up his hands. \"I KNEW you'd come,\" he says."],
+		["The Long Way Home", "The old man gives him a lift. He carries him, on one finger, up where he can feel the wind.", "\"Is this fast?\" says the old man. \"It's the fastest I've ever BEEN,\" says the snail.", "It's four blocks. They take all evening over it. THE END."]],
 }
 ## What's drawn in each picture: where (n space, b a burst of light, r a room, c the city, g a park, w the sea), and then who and
 ## what: h him, B him close up, s the other one (PALS), H a horse, q a queen, f a fridge, d a door, t a table with a candle,
@@ -97,8 +130,12 @@ const DRAWN := {
 	"tales": ["rds rs rd", "rfs rsk rf", "rds rd rds", "rx rsx bx", "rsl rsv rl", "rsl bB bh"],
 	"gramp": ["rhs nqqq bB", "bB bqk rh", "rhqq bB rqq", "rh rsx cs", "rxl bs rx", "bB bh bhqs"],
 	"no": ["gh gs ghs", "cs rh bB", "cv bv rhv", "rt rx bB", "gh ghs gs", "ro bo bB"],
+	"night": ["chx rsh bB", "cD chD bD", "rht bB nhe", "cs chs bs", "rfx rsh bB", "chl csh wsh"],
+	"shush": ["rsx bhs rsh", "bB gh rsk", "rx bsh rsd", "rl bB rhl", "rdd rhx bB", "rhl rsss bB"],
+	"foot": ["gh css bB", "rsh bB ch", "rsh rhx rhs", "cs bs rhst", "csl gh rsd", "gsh gB bh"],
+	"snail": ["bB cs ch", "ch cl rsss", "chl gsh bB", "ct bh cht", "rdh rhs bs", "chs bhs wsh"],
 }
-const PALS := {"vex": ["6a6a70", "e0b090", "glasses"], "beige": ["e83a9a", "e8b898", "hair"], "ham": ["4a7ab0", "d89a70", "cap"], "mom": ["7ad8b8", "8ae0c4", "arms"], "duck": ["f4f4f8", "f4f4f8", "swan"], "tales": ["5a6a8a", "d8a888", "hair"], "gramp": ["d8483a", "e0b090", "cap"], "no": ["8a909a", "8a909a", "pigeon"]}
+const PALS := {"vex": ["6a6a70", "e0b090", "glasses"], "beige": ["e83a9a", "e8b898", "hair"], "ham": ["4a7ab0", "d89a70", "cap"], "mom": ["7ad8b8", "8ae0c4", "arms"], "duck": ["f4f4f8", "f4f4f8", "swan"], "tales": ["5a6a8a", "d8a888", "hair"], "gramp": ["d8483a", "e0b090", "cap"], "no": ["8a909a", "8a909a", "pigeon"], "night": ["4a3a5a", "e0b090", "hair"], "shush": ["3a3a44", "d89a70", "cap"], "foot": ["4a8ac8", "e8b898", "cap"], "snail": ["8a5a4a", "e0b090", "glasses"]}
 ## [id, name, dollars, colors, how he starts, how he answers back, what he says when he gets it]
 const TOYS := [
 	["vex2", "Captain Vex (Office Edition)", 18, ["c83a4a", "2a3a7a"], "\"Nobody leaves this room until somebody's seen my stapler.\"", "\"I've saved the galaxy. I can save THIS.\"", "He comes with a tiny mug. It says \"MONDAYS\". There's a tiny Monday IN it."],
@@ -119,6 +156,18 @@ const TOYS := [
 	["pigf", "The Pig From The Trial", 20, ["e8a0a0", "4a2a34"], "\"I'd like a different lawyer.\"", "\"I was at home. I'm ALWAYS at home. I'm a PIG.\"", "France. 1386. It's the only courtroom set they ever made."],
 	["gold", "Golden Horse (1 Of 11)", 60, ["e8b830", "a87818"], "The horse gazes at something none of them will ever understand.", "The horse stands slightly closer.", "Sixty dollars. SIXTY. ...He's looking out of the window. I've put him by the WINDOW. There's no window."],
 	["mystery", "The One Under The Cloth", 60, ["3a2a4a", "c8b8e0"], "\"You may take off the cloth,\" it says. \"ONCE.\"", "Something under the cloth's laughing. It's a nice laugh. That's WORSE.", "She made me sign for it. I haven't looked. I've looked. I'm not going to TALK about it."],
+]
+## The shop's own
+const TOYS2 := [
+	["kshift", "Sir Nightshift, With Mop", 16, ["a8b0b8", "c83a34"], "\"Halt. The floor is WET.\"", "\"I gave my word. Until SIX.\"", "The mop's got real bristles. The knight hasn't got a real FACE. They put the money where it matters."],
+	["shushf", "Laser Librarian (Real Shush)", 20, ["4a7a6a", "f0e0c0"], "\"Shh.\" The whole shelf goes quiet. Even the HORSE.", "\"I said,\" she says. \"SHH.\"", "You press her back, and she shushes you. I've stopped pressing her back. She still DOES it."],
+	["footf", "Bigfoot, In Focus", 24, ["7a5638", "d8483a"], "\"Is it all right if I sit down? I've come a long WAY.\"", "\"I was behind the tree. I've been behind the tree since you were BORN.\"", "It's the only clear one there is. I've got to go and make some CALLS."],
+	["yetif", "The Yeti (Waxed)", 18, ["f0d8d0", "3a6aa8"], "\"I do cruises.\"", "\"You should really think about MOISTURIZING.\"", "He's got no fur. He comes with a tiny towel. He seems HAPPIER than me."],
+	["snailf", "The Fastest Snail Alive", 12, ["c8a070", "d8483a"], "\"I'm on my way!\" He's on his way.", "He's halfway across. Nobody has the HEART.", "It says \"WITH REAL MOVEMENT\". I've been watching since noon. It's NOT a lie."],
+	["saltf", "The Salt", 10, ["f4f4f0", "9aa0a6"], "The Salt says nothing. The Salt's got TIME.", "Somebody's knocked The Salt over. That's seven years. Or is that MIRRORS?", "It's a salt shaker. It's got \"VILLAIN\" written on the bottom. It's got real salt IN it."],
+	["dragonf", "Dragon, Badly Parked", 28, ["3a8a5a", "e8a03a"], "\"I'll only be FIVE MINUTES.\"", "\"Is this YOUR bay? I didn't see a SIGN.\"", "It takes up two spaces on the shelf. That's CHARACTER."],
+	["mothr", "A Very Well Read Moth", 14, ["a89a8a", "5a4a5a"], "\"I've read this one. You all DIE.\"", "\"It's better in the original DUST.\"", "She's got a library card. It's in HER name. It's more than I've got."],
+	["warlord", "The Warlord (Overdue)", 22, ["8a2a34", "2a2a30"], "\"I have crushed nine cities, and I'd like to renew this, PLEASE.\"", "\"I had it on Tuesday. It was under the WAR.\"", "He comes with one penny. There were meant to be more pennies."],
 ]
 const WHERE := ["The court of the Moon King.", "A bus stop. It's raining. There's no bus.", "The deck of a sinking ship. The band's playing.", "Dinner. Everybody's here. Nobody's talking to GRANDMA.", "A bank. Eleven in the morning. Somebody's got a mask on.", "The end of the world. It's a Tuesday.", "A tiny desert. It's a sandwich crust. Use your IMAGINATION.", "An operating theater. The patient's a MUFFIN.", "The final of the county bake-off.", "A lighthouse. The light's gone out. There's a KNOCK.", "Space. It's black felt. It's still SPACE.", "A wedding. Somebody's about to object."]
 const TWIST := ["%s was the twin ALL ALONG.", "And then %s takes off the mask. Underneath, there's a smaller mask.", "%s falls off the shelf. That wasn't in the script. It STAYS in.", "Everybody dies, except %s, who has to do the paperwork.", "%s wins. There's a parade. The parade's a sock.", "It was all a dream. It was %s's dream. We were only ever IN it.", "And %s says the title of the play. That's how you know it's GOOD.", "%s looks at the audience. There's only me. That's ENOUGH."]
@@ -146,24 +195,26 @@ static func sub(k: String) -> Dictionary:
 
 static func ready() -> bool: return G.did("files") and G.hero == "Norb" and G.special == "" and Pace.open("comics")
 static func own(id: String) -> bool: return sub("own").has(id)
-static func books() -> int: return sub("own").size()
-static func toys() -> int: return sub("figs").size()
+static func books() -> int: return sub("own").keys().filter(func(id: String) -> bool: return id.left(-1) in ORDER).size()
+static func toys() -> int: return TOYS.filter(func(q: Array) -> bool: return sub("figs").has(q[0])).size()
+static func books2() -> int: return sub("own").size() - books()
+static func toys2() -> int: return sub("figs").size() - toys()
 static func whole(k: String) -> bool: return range(1, 7).all(func(i: int) -> bool: return own(k + str(i)))
 
 
 ## Number one costs the most, there's one in every series that's hard to find, and the rest are cheap.
 static func price(id: String) -> int:
-	for q: Array in TOYS: if q[0] == id: return q[2]
+	for q: Array in TOYS + TOYS2: if q[0] == id: return q[2]
 	return [9, 4, 3, 7, 4, 5][int(id.right(1)) - 1]
 
 
 static func title(id: String) -> String:
-	for q: Array in TOYS: if q[0] == id: return q[1]
+	for q: Array in TOYS + TOYS2: if q[0] == id: return q[1]
 	return "%s No. %s" % [SERIES[id.left(-1)][0], id.right(1)]
 
 
 static func toy(id: String) -> Array:
-	for q: Array in TOYS: if q[0] == id: return q
+	for q: Array in TOYS + TOYS2: if q[0] == id: return q
 	return []
 
 
@@ -178,27 +229,33 @@ static func left() -> Array:
 	return [["Comics", books(), ORDER.size() * 6, "The rack in the truck changes every few minutes.", "There's a truck on Maple Street with a longbox in it."], ["Figures from the truck", toys(), TOYS.size(), "They're behind the glass, in the truck. Odd jobs pay for them.", "There's a truck on Maple Street. Look behind the glass."]]
 
 
-## Six comics and three figures. Mostly ones he hasn't got, so nobody has to wait for the last one.
-static func rack() -> Array:
-	if box().get("rack", []).is_empty() or G.seconds >= float(box().get("until", 0.0)):
+## Six comics and three figures. Mostly ones he hasn't got, so nobody has to wait for the last one. The shop's rack is its
+## own, with its name in front of everything: "s_rack". It's got the shop's own first, and then some of the truck's.
+static func rack(k_ := "") -> Array:
+	if box().get(k_ + "rack", []).is_empty() or G.seconds >= float(box().get(k_ + "until", 0.0)):
 		var l: Array = []
 		var old: Array = []
-		for k: String in ORDER:
+		for k: String in (MORE if k_ != "" else ORDER):
 			for i in 6: (old if own(k + str(i + 1)) else l).append(k + str(i + 1))
 		l.shuffle()
 		old.shuffle()
+		if k_ != "":
+			var some: Array = []
+			for k: String in ORDER: for i in 6: if not own(k + str(i + 1)): some.append(k + str(i + 1))
+			some.shuffle()
+			l += some
 		# the next one along in something he's already reading comes first
 		var next: Array = l.filter(func(id: String) -> bool: return int(id.right(1)) > 1 and own(id.left(-1) + str(int(id.right(1)) - 1)))
 		var out: Array = next.slice(0, 2)
 		for id: String in l + old: if out.size() < 6 and id not in out: out.append(id)
-		var figs: Array = TOYS.map(func(q: Array) -> String: return q[0])
+		var figs: Array = (TOYS2 if k_ != "" else TOYS).map(func(q: Array) -> String: return q[0])
 		figs.shuffle()
 		figs.sort_custom(func(a: String, b: String) -> bool: return int(sub("figs").has(a)) < int(sub("figs").has(b)))
-		box()["rack"] = out + figs.slice(0, 3)
-		box()["until"] = G.seconds + NEW_EVERY
-		box()["least"] = range(9).map(func(_i: int) -> float: return randf_range(0.55, 0.95))
-		box()["calm"] = 3
-	return box().rack
+		box()[k_ + "rack"] = out + figs.slice(0, 3)
+		box()[k_ + "until"] = G.seconds + NEW_EVERY
+		box()[k_ + "least"] = range(9).map(func(_i: int) -> float: return randf_range(0.55, 0.95))
+		box()[k_ + "calm"] = 3
+	return box()[k_ + "rack"]
 
 
 # ================================================================ where it is
@@ -212,7 +269,7 @@ static func people(p: Place) -> void:
 		box()["cased"] = toys()
 		var a: Array = Lair.sub("at").case
 		Lair._put(p, "case", a[0], a[1], a[2])
-	if p.key == "basement" and books() > 0 and p.things.has("comics"): p.things.comics.look = ""
+	if p.key == "basement" and sub("own").size() > 0 and p.things.has("comics"): p.things.comics.look = ""
 
 
 static func place(which: String, p: Place) -> void:
@@ -238,7 +295,7 @@ static func place(which: String, p: Place) -> void:
 
 
 static func verb(id: String) -> String:
-	return {"cx_truck": "Get in the truck", "cx_out": "Get out of the truck", "cx_rack": "Look through the rack", "cx_rack2": "Look through the rack", "cx_glass": "Look at the figures", "comics": "Read a comic" if books() > 0 else "", "lr_case": "The figures"}.get(id, "")
+	return {"cx_truck": "Get in the truck", "cx_out": "Get out of the truck", "cx_rack": "Look through the rack", "cx_rack2": "Look through the rack", "cx_glass": "Look at the figures", "comics": "Read a comic" if sub("own").size() > 0 else "", "lr_case": "The figures"}.get(id, "")
 
 
 static func hat(which: String, m: Kit.Mesher, y: float) -> bool:
@@ -264,7 +321,7 @@ static func use(s: Story, id: String) -> bool:
 		"cx_rack", "cx_rack2": await _shop(s, 0)
 		"cx_glass": await _shop(s, 6)
 		"comics":
-			if books() == 0: return false
+			if sub("own").is_empty(): return false
 			await _read(s)
 		"lr_case": await _case(s)
 		_: return false
@@ -284,10 +341,10 @@ static func _hello(s: Story) -> void:
 	await g.talk(l[n % l.size()])
 
 
-static func _shop(s: Story, at: int) -> void:
+static func _shop(s: Story, at: int, k_ := "") -> void:
 	var g := s.g
 	var bought: Array = [] # the page puts them in here, because it's gone by the time it's shut
-	await g.play(Rack.new({"at": at, "bag": bought}))
+	await g.play(Rack.new({"at": at, "bag": bought, "shop": k_}))
 	if bought.is_empty(): return
 	var last: String = bought[-1]
 	for id: String in bought:
@@ -296,10 +353,10 @@ static func _shop(s: Story, at: int) -> void:
 		if whole(k) and not sub("done").has(k):
 			sub("done")[k] = true
 			G.points += 1
-			g.ui.toast("All six: %s" % SERIES[k][0], "%d of %d. A Good Boy Point, for finishing something." % [sub("done").size(), ORDER.size()], Color("ffb070"))
+			g.ui.toast("All six: %s" % SERIES[k][0], "%d of %d. A Good Boy Point, for finishing something." % [sub("done").size(), ORDER.size() + MORE.size()], Color("ffb070"))
 	if toy(last): g.bark(toy(last)[6])
 	else: g.bark(SERIES[last.left(-1)][7])
-	if toys() > 0 and not Lair.has("case") and not box().has("case"):
+	if toys() > 0 and k_ == "" and not Lair.has("case") and not box().has("case"):
 		box()["case"] = true
 		await g.talk([["Odette", "Where will you keep it?"], ["Norb", "In a SAFE place. In my HAND."], ["Odette", "You want a case. With a light in it. Your catalog has one."], ["Norb", "Everybody knows about the CATALOG?"]])
 	if medal("cx_all") and "cx_beanie" not in G.owned: await s._new_hat("cx_beanie")
@@ -328,7 +385,7 @@ static func _read(s: Story) -> void:
 ## Every small person he's got, from the truck and off the ground: [name, how it starts, how it answers back]
 static func cast() -> Array:
 	var l: Array = []
-	for q: Array in TOYS: if sub("figs").has(q[0]): l.append([q[1].get_slice(" (", 0).get_slice(", ", 0), q[4], q[5]])
+	for q: Array in TOYS + TOYS2: if sub("figs").has(q[0]): l.append([q[1].get_slice(" (", 0).get_slice(", ", 0), q[4], q[5]])
 	var old := {"timmy": ["\"Golly, Captain! My ARM!\"", "\"It's all right! I've got a SPARE!\""], "accountant": ["\"I've found a discrepancy.\"", "\"That's not deductible. NOTHING'S deductible.\""], "gloop": ["\"I'll GLOOP you! I'll gloop you ALL!\"", "\"I've been licked by a COW. Do you think I fear YOU?\""], "quasar": ["\"I've crossed nine galaxies to tell you I'm LEAVING.\"", "\"I loved you once. It was a TUESDAY.\""], "horse": ["The horse comes in. Nobody knows who invited the horse.", "\"Neigh,\" says the horse. It's a no."], "landlord": ["\"The rent's gone up.\"", "\"The rent's gone up AGAIN. Just now. While you were talking.\""], "mother": ["\"Has everybody eaten?\"", "\"Don't you speak to him like THAT. I know your mother.\""], "lamp": ["The lamp's on. It's the only honest one here.", "The lamp flickers. They all know what it MEANS."]}
 	for q: Array in Mint.FIGS: if Mint.sub("figs").has(q[0]): l.append([q[1].get_slice(" (", 0)] + old[q[0]])
 	return l
@@ -342,7 +399,7 @@ static func _case(s: Story) -> void:
 	g.hush()
 	g.loose()
 	if i == 1:
-		g.bark(TOYS.filter(func(q: Array) -> bool: return sub("figs").has(q[0])).pick_random()[6] if toys() > 0 else "It's empty. It's lit up, and it's EMPTY. It's the saddest room in the house.")
+		g.bark((TOYS + TOYS2).filter(func(q: Array) -> bool: return sub("figs").has(q[0])).pick_random()[6] if sub("figs").size() > 0 else "It's empty. It's lit up, and it's EMPTY. It's the saddest room in the house.")
 		return
 	if i != 0: return
 	if all.size() < 3:
@@ -413,7 +470,7 @@ static func robot(g: Game) -> void:
 	await use(s, "cx_out")
 	await g.go("basement", "room")
 	g.ui.fade(0.0, 0.0)
-	for k: String in ORDER:
+	for k: String in ORDER + MORE:
 		for i in 6:
 			if (DRAWN[k][i] as String).split(" ").size() != 3: push_error("ROBOT FAILED %s %d hasn't got three pictures" % [k, i + 1])
 	for id: String in sub("own"):
@@ -451,6 +508,32 @@ static func hero(m: Mini, at: Vector2, k: float, id: String, arm := 0.0) -> void
 			m.draw_circle(v.call(26, -14), 7 * k, Color("f4ecd8"))
 			m.draw_rect(Rect2(v.call(-15, -78), Vector2(30, 17) * k), Color("4a4850"))
 			m.draw_line(v.call(-28, -61), v.call(28, -61), Color("4a4850"), 5 * k)
+			return
+		"beast":
+			for x: float in [-13.0, 13.0]:
+				m.draw_line(v.call(x, -24), v.call(x, -4), body.darkened(0.15), 14 * k)
+				m.draw_line(v.call(x - 6, -2), v.call(x + 12, -2), body.darkened(0.25), 7 * k)
+			m.draw_line(v.call(-20, -58), v.call(-33, -20), body.darkened(0.12), 11 * k)
+			m.draw_line(v.call(20, -58), v.call(33 + arm * 5, -20 - arm * 60), body.darkened(0.12), 11 * k)
+			m.draw_circle(v.call(0, -40), 24 * k, body)
+			m.draw_circle(v.call(0, -56), 21 * k, body)
+			m.draw_circle(v.call(0, -76), 15 * k, body)
+			m.draw_circle(v.call(0, -73), 10 * k, Color("c89a78"))
+			for x: float in [-4.5, 4.5]: m.draw_circle(v.call(x, -76), 2.2 * k, ink)
+			m.draw_line(v.call(-4, -68), v.call(4, -68), ink, 1.6 * k)
+			m.draw_line(v.call(-15, -61), v.call(15, -61), trim, 7 * k)
+			m.draw_line(v.call(9, -60), v.call(13, -40), trim, 7 * k)
+			return
+		"snail":
+			m.draw_line(v.call(-32, -5), v.call(28, -5), body, 11 * k)
+			m.draw_line(v.call(26, -6), v.call(34, -32), body, 11 * k)
+			for x: float in [30.0, 40.0]:
+				m.draw_line(v.call(x + 2, -34), v.call(x + 4, -48), body, 2.5 * k)
+				m.draw_circle(v.call(x + 4, -49), 3.4 * k, ink)
+			m.draw_circle(v.call(-3, -28), 23 * k, trim)
+			for i in 3: m.draw_arc(v.call(-3 + i * 2, -27 + i), (19 - i * 6) * k, 0.4 * i, TAU - 0.6, 16, Color("f0d8a0"), 3 * k)
+			m.draw_colored_polygon(PackedVector2Array([v.call(22, -26), v.call(-44 - arm * 8, -38), v.call(-46 - arm * 8, -20)]), Color(ink, 0.35))
+			for i in 3: m.draw_line(v.call(-38 - i * 2, -8 - i * 11), v.call(-48 - i * 2, -8 - i * 11), Color(1, 1, 1, 0.6), 2 * k)
 			return
 		"ghost":
 			var l := PackedVector2Array()
@@ -492,6 +575,16 @@ static func hero(m: Mini, at: Vector2, k: float, id: String, arm := 0.0) -> void
 		"curls":
 			for i in 7: m.draw_circle(v.call(-cos(i * PI / 6) * 15, -77 - sin(i * PI / 6) * 12), 6.5 * k, Color("8a4a2a"))
 			m.draw_arc(v.call(0, -74), 23 * k, 0, TAU, 22, Color(1, 1, 1, 0.55), 2.5 * k)
+		"helm":
+			m.draw_circle(v.call(0, -74), 16 * k, body.lightened(0.08))
+			m.draw_rect(Rect2(v.call(-16, -74), Vector2(32, 15) * k), body.lightened(0.08))
+			m.draw_line(v.call(-11, -75), v.call(11, -75), ink, 5 * k)
+			m.draw_line(v.call(0, -75), v.call(0, -61), ink, 2 * k)
+			m.draw_line(v.call(0, -89), v.call(-9, -101), trim, 8 * k)
+		"bun":
+			m.draw_arc(v.call(0, -74), 13 * k, PI * 0.95, PI * 2.05, 14, Color("5a3a2a"), 7 * k)
+			m.draw_circle(v.call(0, -93), 7 * k, Color("5a3a2a"))
+			for x: float in [-6.0, 6.0]: m.draw_arc(v.call(x, -74), 5 * k, 0, TAU, 12, trim.darkened(0.5), 1.8 * k)
 		"cap":
 			m.draw_rect(Rect2(v.call(-13, -93), Vector2(26, 9) * k), Color("7a6a4a"))
 			m.draw_line(v.call(4, -85), v.call(24, -85), Color("7a6a4a"), 4 * k)
@@ -650,6 +743,18 @@ static func _thing(m: Mini, at: Vector2, u: float, k: String, w: String, arm: fl
 			m.draw_rect(Rect2(v.call(-26, -34), Vector2(52, 34) * u), Color("b88a5a"))
 			m.draw_line(v.call(-32, -36), v.call(32, -36), Color("9a7044"), 5 * u)
 			m.draw_circle(v.call(0, -17), 8 * u, Color("c83a34"))
+		"D":
+			var c := Color("4a9a5a")
+			m.draw_colored_polygon(PackedVector2Array([v.call(-14, -50), v.call(-34, -92), v.call(8, -56)]), c.darkened(0.25))
+			m.draw_circle(v.call(-6, -32), 25 * u, c)
+			m.draw_circle(v.call(-2, -24), 16 * u, c.lightened(0.3))
+			m.draw_line(v.call(-26, -20), v.call(-50, -6), c, 10 * u)
+			for x: float in [-16.0, 8.0]: m.draw_line(v.call(x, -14), v.call(x, 0), c.darkened(0.15), 10 * u)
+			m.draw_line(v.call(10, -46), v.call(20, -74), c, 13 * u)
+			m.draw_line(v.call(18, -76), v.call(38, -70), c, 13 * u)
+			m.draw_circle(v.call(22, -79), 2.4 * u, ink)
+			m.draw_circle(v.call(52, -68), 8 * u, Color("ff8a3a"))
+			m.draw_circle(v.call(49, -68), 5 * u, Color("ffd86a"))
 		"o": for x: float in [-13.0, 13.0]: m.draw_arc(v.call(x, -58), 11 * u, 0, TAU, 20, Color("e8c848"), 4 * u)
 		"e":
 			m.draw_circle(v.call(0, -112), 24 * u, Color("4a8ac8"))
@@ -687,6 +792,15 @@ static func toy_flat(m: Mini, at: Vector2, k: float, q: Array) -> void:
 		"hamfig": hero(m, at, k * 0.8, "ham")
 		"quack": hero(m, at, k * 0.85, "duck", 0.0)
 		"gary": return
+		"footf": hero(m, at, k * 0.85, "foot")
+		"snailf": hero(m, at, k * 0.8, "snail")
+		"kshift": hero(m, at, k * 0.85, "night")
+		"shushf": hero(m, at, k * 0.85, "shush")
+		"dragonf": _thing(m, at, k * 0.8, "no", "D", 0.0, 0)
+		"saltf":
+			m.draw_colored_polygon(PackedVector2Array([at + Vector2(-13, 0) * k, at + Vector2(-9, -44) * k, at + Vector2(9, -44) * k, at + Vector2(13, 0) * k]), c)
+			m.draw_circle(at + Vector2(0, -44) * k, 9 * k, d)
+			for x: float in [-4.0, 0.0, 4.0]: m.draw_circle(at + Vector2(x, -48) * k, 1.2 * k, Color("1c1a1e"))
 		"mystery":
 			m.draw_colored_polygon(PackedVector2Array([at + Vector2(-26, 0) * k, at + Vector2(-16, -52) * k, at + Vector2(0, -64) * k, at + Vector2(18, -50) * k, at + Vector2(26, 0) * k]), d)
 			for x: float in [-10.0, 4.0]: m.draw_line(at + Vector2(x, -44) * k, at + Vector2(x - 6, 0) * k, d.darkened(0.2), 3 * k)
@@ -714,13 +828,27 @@ class Rack extends Mini:
 	var at_ := 0
 	var offer := 0
 	var said := "Look with your eyes."
+	## What she says, and then what her sister in the shop says instead
+	const LINES := {
+		"hi": ["Look with your eyes.", "ROLL up! Look with your HANDS! Look with your ELBOWS!"],
+		"got": ["You have that one. I remember the way you held it.", "You've GOT that one, sweetheart! I'll sell it to you twice, I've no SHAME!"],
+		"poor": ["That's more than you've got. I can hear it. It's mostly pennies.", "You haven't got it! I can tell! I used to guess people's WEIGHT!"],
+		"deaf": ["I've gone deaf. It's the full price, until the rack changes.", "The clown's gone HOME, sweetheart! Full price, till the rack changes!"],
+		"near": ["Close. I felt something.", "Ooh! WARM! My ears are tingling!"],
+		"far": ["No. But I've heard worse.", "Cold, but I like your NERVE!"],
+		"no": ["That's not a price. That's a cry for HELP.", "HA! Ladies and gentlemen, he's a COMEDIAN!"],
+		"last": ["That's three. I'm deaf now.", "Three goes! That's the show! No more!"],
+		"deal": ["Hm. All right. $%d. Don't tell the others.", "$%d! SOLD! To the man in the enormous coat!"]}
+
+	func say(k: String) -> String: return LINES[k][int(o.get("shop", "") != "")]
 
 	func _init(opts := {}) -> void:
 		super(opts)
 		page_only = true
 
 	func begin() -> void:
-		list = ComicBooks.rack()
+		list = ComicBooks.rack(o.get("shop", ""))
+		said = say("hi")
 		choose(int(o.get("at", 0)))
 
 	func got(i: int) -> bool: return ComicBooks.sub("figs").has(list[i]) if i >= 6 else ComicBooks.own(list[i])
@@ -736,27 +864,27 @@ class Rack extends Mini:
 			hand_over()
 		end()
 
-	func least() -> int: return ceili(full() * float((ComicBooks.box().least as Array)[at_]))
+	func least() -> int: return ceili(full() * float((ComicBooks.box()[str(o.get("shop", "")) + "least"] as Array)[at_]))
 
 	func hand_over() -> void:
 		if got(at_):
-			said = "You have that one. I remember the way you held it."
+			said = say("got")
 			return
 		if offer > Purse.cash():
-			said = "That's more than you've got. I can hear it. It's mostly pennies."
+			said = say("poor")
 			Sound.play("bonk", -8.0)
 			return
 		if offer < full():
-			var calm := int(ComicBooks.box().get("calm", 3))
+			var calm := int(ComicBooks.box().get(str(o.get("shop", "")) + "calm", 3))
 			if calm <= 0:
-				said = "I've gone deaf. It's the full price, until the rack changes."
+				said = say("deaf")
 				Sound.play("bonk", -8.0)
 				return
 			if offer < least():
-				ComicBooks.box()["calm"] = calm - 1
+				ComicBooks.box()[str(o.get("shop", "")) + "calm"] = calm - 1
 				var off := least() - offer
-				said = "Close. I felt something." if off <= 1 else ("No. But I've heard worse." if off <= 3 else "That's not a price. That's a cry for HELP.")
-				if calm == 1: said = "That's three. I'm deaf now."
+				said = say("near") if off <= 1 else (say("far") if off <= 3 else say("no"))
+				if calm == 1: said = say("last")
 				Sound.play("bonk", -8.0)
 				return
 		Purse.spend(offer)
@@ -764,7 +892,7 @@ class Rack extends Mini:
 		if at_ >= 6: ComicBooks.sub("figs")[id] = true
 		else: ComicBooks.sub("own")[id] = 0
 		o.bag.append(id)
-		said = ["I'll put it in a bag. And a board. And another bag.", "Goodbye, little one.", "It'll be happier with you. Dustier."].pick_random() if offer == full() else "Hm. All right. $%d. Don't tell the others." % offer
+		said = (["I'll put it in a bag. And a board. And another bag.", "Goodbye, little one.", "It'll be happier with you. Dustier."] if o.get("shop", "") == "" else ["Full price! I could KISS you! I won't!", "Somebody give this man a balloon! ...We haven't GOT balloons!", "In a bag! In a board! Out of a CANNON!"]).pick_random() if offer == full() else say("deal") % offer
 		Sound.play("ding", -4.0)
 
 	## Somebody who tries four fifths, then nine tenths, then gives in. What they'd pay.
@@ -797,7 +925,7 @@ class Rack extends Mini:
 
 	func _draw() -> void:
 		if list.is_empty(): return
-		frame("THE LONGBOX", "%s: buy it. [%s] [%s]: offer less, or more. %s: that's all" % [Controls.key("use"), Controls.key("prev"), Controls.key("next"), Controls.key("back")])
+		frame("THE LONGBOX" if o.get("shop", "") == "" else "THE LONGEST BOX", "%s: buy it. [%s] [%s]: offer less, or more. %s: that's all" % [Controls.key("use"), Controls.key("prev"), Controls.key("next"), Controls.key("back")])
 		var a := area.position
 		for i in 9:
 			var r := spot(i)
@@ -821,9 +949,9 @@ class Rack extends Mini:
 		middle(p + Vector2(132, 318), "$%d" % offer, 44, UI.AMBER if offer <= Purse.cash() else Color("ff8a7a"), Kit.title)
 		middle(p + Vector2(132, 342), "the asking price" if offer == full() else "asking $%d" % full(), 17, UI.DIM)
 		text(p + Vector2(14, 374), "She'll listen:", 17, UI.DIM)
-		for i in 3: draw_circle(p + Vector2(122 + i * 24, 368), 7, UI.GREEN if i < int(ComicBooks.box().get("calm", 3)) else Color("3a4046"))
+		for i in 3: draw_circle(p + Vector2(122 + i * 24, 368), 7, UI.GREEN if i < int(ComicBooks.box().get(str(o.get("shop", "")) + "calm", 3)) else Color("3a4046"))
 		text(p + Vector2(14, 404), "He's got $%d" % Purse.cash(), 21, Color("9ad07a"), Kit.bold)
-		text(a + Vector2(24, 412), "Odette", 19, Color("c8d8f0"), Kit.bold)
+		text(a + Vector2(24, 412), "Odette" if o.get("shop", "") == "" else "Odile", 19, Color("c8d8f0") if o.get("shop", "") == "" else Color("ffb0c8"), Kit.bold)
 		draw_multiline_string(Kit.hand, a + Vector2(24, 440), said, HORIZONTAL_ALIGNMENT_LEFT, 550, 23, 2, UI.TEXT)
 
 
@@ -837,13 +965,20 @@ class Longbox extends Mini:
 		page_only = true
 
 	func begin() -> void: at_ = o.at
-	func id(i: int) -> String: return ComicBooks.ORDER[i / 6] + str(i % 6 + 1)
+	func id(i: int) -> String: return (ComicBooks.ORDER + ComicBooks.MORE)[i / 6] + str(i % 6 + 1)
+	func shop() -> bool: return ComicBooks.books2() > 0 or ComicBooks.box().has("shop") # the ones from the shop are on a page of their own
+	func many() -> int: return 48 if at_ < 48 else 24
+	func first() -> int: return 48 if at_ >= 48 else 0
+	func go_to(i: int) -> void: at_ = first() + posmod(i - first(), many())
+
+	func other() -> void:
+		if shop(): at_ = 0 if at_ >= 48 else 48
 
 	func auto() -> void:
 		o.out.id = ComicBooks.sub("own").keys()[0]
 		end()
 
-	func spot(i: int) -> Rect2: return Rect2(area.position + Vector2(22 + (i / 24) * 292 + (i % 6) * 47, 58 + (i / 6 % 4) * 106), Vector2(42, 59) * 1.0)
+	func spot(i: int) -> Rect2: return Rect2(area.position + Vector2(22 + (i % 48 / 24) * 292 + (i % 6) * 47, 58 + (i / 6 % 4) * 106), Vector2(42, 59) * 1.0)
 
 	func go() -> void:
 		if not ComicBooks.own(id(at_)):
@@ -855,15 +990,16 @@ class Longbox extends Mini:
 	func _input(e: InputEvent) -> void:
 		if ended or t < 0.2: return
 		if e is InputEventMouseMotion or (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT):
-			for i in 48:
+			for i in range(first(), first() + many()):
 				if spot(i).has_point(mouse_at(e)):
 					at_ = i
 					if e is InputEventMouseButton: go()
 			return
-		if e.is_action_pressed("g_right"): at_ = at_ + 1 if at_ % 6 < 5 else (at_ + 19) % 48
-		elif e.is_action_pressed("g_left"): at_ = at_ - 1 if at_ % 6 > 0 else (at_ + 29) % 48
-		elif e.is_action_pressed("g_down"): at_ = (at_ + 6) % 48
-		elif e.is_action_pressed("g_up"): at_ = (at_ + 42) % 48
+		if e.is_action_pressed("g_right"): at_ = at_ + 1 if at_ % 6 < 5 else (at_ + 19) % 48 if at_ < 48 else at_ - 5
+		elif e.is_action_pressed("g_left"): at_ = at_ - 1 if at_ % 6 > 0 else (at_ + 29) % 48 if at_ < 48 else at_ + 5
+		elif e.is_action_pressed("g_down"): go_to(at_ + 6)
+		elif e.is_action_pressed("g_up"): go_to(at_ - 6)
+		elif e.is_action_pressed("g_next") or e.is_action_pressed("g_prev"): other()
 		elif e.is_action_pressed("g_use"): go()
 		elif e.is_action_pressed("g_back"): end()
 		else: return
@@ -871,8 +1007,8 @@ class Longbox extends Mini:
 		Sound.play("tick", -12.0)
 
 	func _draw() -> void:
-		frame("COMICS. DO NOT BREATHE: %d of 48" % ComicBooks.books(), "%s: which one? %s: read it. %s: put the lid on" % [Controls.key("move"), Controls.key("use"), Controls.key("back")])
-		for i in 48:
+		frame("COMICS. DO NOT BREATHE: %d of 48" % ComicBooks.books() if at_ < 48 else "THE SHOP'S OWN: %d of 24" % ComicBooks.books2(), ("[%s] [%s]: the other box. " % [Controls.key("prev"), Controls.key("next")] if shop() else "") + "%s: which one? %s: read it. %s: put the lid on" % [Controls.key("move"), Controls.key("use"), Controls.key("back")])
+		for i in range(first(), first() + many()):
 			var r := spot(i)
 			var q := id(i)
 			if i % 6 == 0: text(r.position + Vector2(0, 80), (ComicBooks.SERIES[q.left(-1)][0] as String).capitalize(), 14, UI.AMBER if ComicBooks.whole(q.left(-1)) else UI.DIM)
@@ -882,7 +1018,7 @@ class Longbox extends Mini:
 		var p := area.position + Vector2(612, 62)
 		var q := id(at_)
 		ComicBooks.cover(self, Rect2(p, Vector2(244, 342)), q, not ComicBooks.own(q))
-		middle(p + Vector2(122, 376), "" if ComicBooks.own(q) else "Odette might have it.", 19, UI.DIM)
+		middle(p + Vector2(122, 376), "" if ComicBooks.own(q) else "Odette might have it." if at_ < 48 else "The shop might have it.", 19, UI.DIM)
 		if ComicBooks.own(q) and int(ComicBooks.sub("own")[q]) == 0: middle(p + Vector2(122, 376), "Not read yet", 19, Color("ff8a7a"))
 
 
@@ -941,6 +1077,10 @@ static func small(m: Kit.Mesher, at: Vector3, id: String, k := 1.0) -> void:
 		"gary": return
 		"hamfig": m.ball(v.call(0, 0.12, 0), Vector3(0.1, 0.1, 0.08) * k, c).cyl(v.call(0, 0.2, 0), 0.09 * k, 0.09 * k, 0.012 * k, d).cyl(v.call(0, 0.21, 0), 0.05 * k, 0.05 * k, 0.05 * k, d)
 		"mystery": m.cyl(v.call(0, 0.02, 0), 0.1 * k, 0.05 * k, 0.34 * k, d).ball(v.call(0, 0.36, 0), Vector3(0.055, 0.05, 0.055) * k, d)
+		"saltf": m.cyl(v.call(0, 0.02, 0), 0.07 * k, 0.05 * k, 0.24 * k, c, 0, 0, 10).ball(v.call(0, 0.27, 0), Vector3(0.05, 0.04, 0.05) * k, d)
+		"snailf": m.box(v.call(0.01, 0.05, 0), Vector3(0.26, 0.05, 0.07) * k, c).ball(v.call(-0.02, 0.14, 0), Vector3(0.09, 0.1, 0.05) * k, d).bar(v.call(0.12, 0.05, 0), v.call(0.15, 0.17, 0), 0.02 * k, c)
+		"dragonf": m.ball(v.call(-0.03, 0.15, 0), Vector3(0.12, 0.11, 0.09) * k, c).bar(v.call(0.05, 0.2, 0), v.call(0.11, 0.36, 0), 0.035 * k, c).box(v.call(0.15, 0.37, 0), Vector3(0.12, 0.06, 0.06) * k, c).box(v.call(-0.06, 0.32, 0), Vector3(0.14, 0.18, 0.02) * k, c.darkened(0.25)).ball(v.call(0.23, 0.36, 0), Vector3(0.03, 0.03, 0.03) * k, d, 0, 0.8)
+		"footf": m.ball(v.call(0, 0.18, 0), Vector3(0.11, 0.14, 0.09) * k, c).ball(v.call(0, 0.36, 0), Vector3(0.07, 0.08, 0.07) * k, c).cyl(v.call(0, 0.27, 0), 0.085 * k, 0.085 * k, 0.04 * k, d).bar(v.call(-0.1, 0.26, 0), v.call(-0.16, 0.08, 0.03), 0.028 * k, c).bar(v.call(0.1, 0.26, 0), v.call(0.17, 0.38, 0.03), 0.028 * k, c)
 		"gold", "pigf", "goosef", "quack":
 			m.ball(v.call(0, 0.17, 0), Vector3(0.11, 0.07, 0.06) * k, c, 0, 0.3 if id == "gold" else 0.0)
 			for x: float in [-0.06, 0.06]: m.box(v.call(x, 0.07, 0), Vector3(0.025, 0.12, 0.07) * k, c if id == "gold" else d)
