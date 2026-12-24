@@ -865,7 +865,9 @@ static func clues(id: String) -> Vector2i:
 	var all: int = c.get("stops", []).size()
 	if id == "last" or c.has("chore") or c.has("tip") or id in ["petty", "hiding"]: return Vector2i.ZERO
 	var n := int(G.cases.get(id, 0))
-	return Vector2i(all if n < 0 else mini(n, all), all)
+	if n < 0: return Vector2i(all, all)
+	n = mini(n, all)
+	return Vector2i(n - (1 if n > 0 and Clues.still_on(c.stops[n - 1]) else 0), all) # a mission's clue comes at the end of it
 
 
 ## The same, in words.
