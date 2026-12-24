@@ -268,8 +268,11 @@ func finish() -> void:
 	_make_ground()
 	if sky and key != "quest": # that one's on a table
 		_make_beyond()
+	var walls := {} # each house's own
+	for k: Vector3i in edges:
+		if edges[k].kind != "dark": walls.get_or_add(edges[k].house, []).append(k)
 	for id: String in houses:
-		_make_house(id)
+		_make_house(id, walls.get(id, []))
 	for k: Vector3i in edges:
 		var e: Dictionary = edges[k]
 		if e.kind != "door":
@@ -445,16 +448,12 @@ func _side(k: Vector3i, front: bool, h: Dictionary) -> Array:
 	return [Color(h.o.get("c", "a8a090")), int(h.o.get("p", 9))]
 
 
-func _make_house(id: String) -> void:
+func _make_house(id: String, walls: Array) -> void:
 	var h: Dictionary = houses[id]
 	var top: float = h.o.get("tall", TALL)
 	var lines := {}
-	for k: Vector3i in edges:
-		if edges[k].house == id and edges[k].kind != "dark":
-			var lk := Vector2i(k.z, k.y if k.z == 0 else k.x)
-			if not lines.has(lk):
-				lines[lk] = []
-			lines[lk].append(k)
+	for k: Vector3i in walls:
+		lines.get_or_add(Vector2i(k.z, k.y if k.z == 0 else k.x), []).append(k)
 	for lk: Vector2i in lines:
 		var full := Kit.Mesher.new()
 		var low := Kit.Mesher.new()
