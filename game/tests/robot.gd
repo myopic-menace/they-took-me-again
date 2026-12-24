@@ -20,6 +20,8 @@ var half := 0 # --half=1 to 4 plays every fourth case, and takes the others as s
 var clumsy := false
 var looking := false # --look: what stands in what, wherever he goes
 var looked := {}
+var quits := false
+var quit_at := ""
 var film := "" # folder for pictures
 var lines := 0
 var aim := ""
@@ -64,6 +66,7 @@ func _ready() -> void:
 			cases = true
 		if a == "--clumsy": clumsy = true
 		if a == "--look": looking = true
+		if a == "--quits": quits = true
 		if a == "--tips": # the red phone
 			_tips.call_deferred()
 		if a.begins_with("--level="): # how hard he likes it
@@ -334,6 +337,29 @@ func _stops(share: String) -> void:
 			G.cases[q[0]] = -1 if (Cases.LIST + Chores.LIST).any(func(c: Dictionary) -> bool: return q[0] in c.get("needs", [])) else 0
 	print("ROBOT DONE")
 	Game.leave()
+
+
+## With --quits, he goes back to the title after everything he does, and carries on from the save. Nothing may be lost.
+func _quit() -> void:
+	var was := [G.step_id, G.place, G.flags.duplicate(), G.items.duplicate(), g.story.cases_open(), g.norb.position]
+	Input.action_release("g_lecture")
+	G.save()
+	g.title()
+	for i in 3: await get_tree().process_frame
+	g._continue()
+	var n := 0
+	while g.busy > 0 or g.norb == null or g.story._busy_enter:
+		await get_tree().process_frame
+		n += 1
+		if n > 30 * 90:
+			fail("carrying on never ends, in %s" % was[1])
+			return
+	if G.step_id == was[0] and G.place != was[1]: print("QUIT %s: was in %s, came back to %s" % [was[0], was[1], G.place])
+	if G.step_id == was[0] and was[4] and G.place == was[1] and g.norb.position.distance_to(was[5]) > 1.5: print("QUIT %s: %.1f away, in %s" % [was[0], g.norb.position.distance_to(was[5]), G.place])
+	for f: String in was[2]:
+		if was[2][f] and not G.flags.get(f, false): print("QUIT %s: lost %s" % [was[0], f])
+	for i: String in was[3]:
+		if i not in G.items: print("QUIT %s: lost the %s" % [was[0], i])
 
 
 ## Somebody who presses everything, and understands nothing. He mustn't get stuck in a case.
@@ -974,6 +1000,14 @@ func _process(dt: float) -> void:
 	if g.hold:
 		g.route = PackedVector3Array()
 		return
+	if quits and g.ui.over.get_child_count() == 0 and not g.story._busy_enter:
+		var sign_ := str([id, G.flags.size(), G.items, G.cases, G.place])
+		if sign_ != quit_at:
+			quit_at = sign_
+			set_process(false)
+			await _quit()
+			set_process(true)
+			return
 	if not only.is_empty() and (g.story.case_id() == "" or G.follow not in only):
 		G.flags["files"] = true
 		var more := false

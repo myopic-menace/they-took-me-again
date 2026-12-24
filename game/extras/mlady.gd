@@ -416,7 +416,7 @@ class Tip extends Mini:
 		draw_set_transform(Vector2.ZERO)
 		if n < row.size():
 			var q: Array = row[n]
-			var f := a + Vector2(lerpf(372, 860, x), 450)
+			var f := a + Vector2(lerpf(372, 762 if q[0] in ["A hearse", "A bus"] else 818, x), 450)
 			match q[0]:
 				"A dog":
 					draw_rect(Rect2(f + Vector2(-34, -48), Vector2(70, 28)), Color(q[3])); draw_circle(f + Vector2(-42, -56), 18, Color(q[3])); draw_line(f + Vector2(34, -44), f + Vector2(52, -66 + sin(t * 14) * 7), Color(q[3]), 8)

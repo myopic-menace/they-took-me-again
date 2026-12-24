@@ -334,7 +334,10 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.size = v.call(2.4, 4.2, 2.4)
 			m.cyl(z0, 1.3, 1.2, 0.3, Color("3a3a5a"), 0, 0, 20).cyl(v.call(0, 0.7, 0), 0.62, 0.8, 1.6, white, 0, 0, 18).cyl(v.call(0, 2.3, 0), 0.8, 0.5, 1.0, white, 0, 0, 18).cyl(v.call(0, 3.3, 0), 0.5, 0.04, 0.9, red, 0, 0, 18).cyl(v.call(0, 0.35, 0), 0.4, 0.6, 0.36, steel, 0, 0, 14)
 			for i in 3: m.at(z0, v.call(0, i * 120, 0)).quad(v.call(0, 1.4, 0.7), v.call(0, 0.3, 1.25), v.call(0, 0.3, 0.6), v.call(0, 0.8, 0.66), red).quad(v.call(0, 0.8, 0.66), v.call(0, 0.3, 0.6), v.call(0, 0.3, 1.25), v.call(0, 1.4, 0.7), red).at()
-			m.ball(v.call(0, 2.35, 0.72), v.call(0.26, 0.26, 0.1), Color("8ad8e8"), 0, 0.8).say(v.call(0, 1.5, 0.8), z0, "ADEQUATE", 0.27, dark)
+			m.ball(v.call(0, 2.35, 0.72), v.call(0.26, 0.26, 0.1), Color("8ad8e8"), 0, 0.8)
+			for i in 8: # painted on, so it goes round with the rocket
+				var turn := deg_to_rad(45.0 + (i - 3.5) * 13.0)
+				m.say(v.call(sin(turn) * 0.8, 1.72, cos(turn) * 0.8), v.call(0, rad_to_deg(turn), 0), "ADEQUATE"[i], 0.27, dark)
 			m.light(v.call(0, 2.6, 1.6), Color("c8e8ff"), 0.8, 5.0)
 		"cc_heap":
 			m.size = v.call(1.6, 1.2, 1.4)
