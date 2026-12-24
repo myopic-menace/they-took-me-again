@@ -4,7 +4,7 @@ Twelve things that turn up in Pudding Falls, one at a time: a hole, a door in th
 statue's knitting, a pay phone, an egg, a grandfather clock, a couch, a snowman and a missing poster. Each is told in three parts.
 
 1. It turns up. Norb does one thing or another about it (two choices).
-2. A few minutes later it's got bigger, and in a different way depending on what he did. Two clues lie about town, and what they say
+2. A few minutes later it's got bigger, and in a different way depending on what he did. Two clues lie about town, each in a place that goes with it (the news and the thing itself say where), and what they say
    depends on the town: there are two true stories for each, and `Goings.why()` picks from the save's own number. He can choose now,
    or find both clues first and then say the truth.
 3. It's over, one of four ways: two for the choices, two for the truths. What's left of it stays in the street for good.
