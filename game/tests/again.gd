@@ -180,6 +180,31 @@ func _track() -> void:
 	await _page(Cases.Files.new(), "tr_files_mission")
 	g.settings()
 	await _snap("tr_settings", 0.4)
+	while g.ui.over.get_child_count() > 0:
+		g.ui.over.get_child(0).free()
+	await _moods()
+
+
+## The squares in the corner, new and read, and their page.
+func _moods() -> void:
+	G.wipe()
+	g.story.jump("sheriff")
+	G.flags["files"] = true
+	g.begin()
+	await get_tree().create_timer(2.5).timeout
+	G.sun = 0.5
+	G.nerve = 0.4
+	G.fizz = 0.3
+	g._damp = 0.5
+	Moods._for = {}
+	await _snap("mood_new", 1.2)
+	G.fizz = 0.0
+	G.looks["coat"] = "beige"
+	Snacks.drink(g, "feast")
+	await _snap("mood_many", 1.2)
+	await _page(Moods.Page.new({"back": func() -> void: pass}), "mood_page")
+	g.pause()
+	await _snap("mood_pause", 0.5)
 
 
 ## What's left to find, and merit badges on a page of The Files.
