@@ -47,6 +47,7 @@ const ALL := {
 	"debate": ["town", "Win a DEBATE.", "Anybody. Say \"well, ACTUALLY\"."],
 	"goings": ["town", "Look into the thing that's turned up in town.", "Everybody's been to see it but me."],
 	"arcade": ["town", "Play something at the ARCADE.", "Quarter Life, at Pudding Plaza."],
+	"table": ["town", "%s", "The folding table, across from the Sheriff's."],
 	"stakeout": ["town", "Sit in a lawn chair, and WATCH somebody.", "There's one out already. Facing them."]}
 
 static var _wait := 0.0
@@ -92,6 +93,7 @@ static func count(id: String) -> int:
 		"goings": return Goings.ends().size() * 10 + Goings.part() * 2 + int(Goings.box().get("done", false))
 		"arcade": return _sum(Quarters.box().get("plays"))
 		"stakeout": return Stakeout.done()
+		"table": return _sum(TableDays.box().get("seen"))
 	return 0
 
 
@@ -120,6 +122,7 @@ static func can(id: String) -> bool:
 		"goings": return Goings.on() and Goings.now() != "" and not Goings.box().get("done", false)
 		"arcade": return G.did("been_mall")
 		"stakeout": return _chair() != []
+		"table": return TableDays.on() != "" and TableDays.num("went") == 0
 	return false
 
 
@@ -146,6 +149,7 @@ static func where(id: String) -> Array:
 		"goings": return ["pudding", "go_it"]
 		"arcade": return ["mall", "cab0"]
 		"stakeout": return _chair()
+		"table": return ["pudding", "fd_table"]
 		"cart":
 			for k: String in Uptown.sub("strays"): return ["up_town", "up_cart" + k]
 			return ["up_town", "up_cart0"]
@@ -180,6 +184,7 @@ static func _chair() -> Array:
 
 ## What he's written, with whoever it is.
 static func words(id: String) -> String:
+	if id == "table": return str(TableDays.DAYS.get(TableDays.on(), {}).get("pad", "See who's got the TABLE."))
 	var t: String = ALL[id][1]
 	return t % (box().get("who", "somebody") as String) if "%s" in t else t
 
@@ -213,6 +218,7 @@ static func deal() -> bool:
 	if choices().size() < 3 + int(not list().is_empty()): return false
 	box().merge({"list": ["", "", ""], "was": [0, 0, 0], "ok": [0, 0, 0], "new": 1, "menu": Supper.next_menu()}, true)
 	box()["day"] = num("day") + 1
+	TableDays.deal()
 	for i in 3:
 		var id := _pick(choices(KINDS[i]))
 		_write(i, id if id != "" else _pick(choices()))
@@ -414,7 +420,9 @@ class Page extends Workshop.Paper:
 		for i in 16: draw_line(r.position + Vector2(14, 84 + i * 29), r.position + Vector2(646, 84 + i * 29), Color(0.4, 0.55, 0.8, 0.2), 1.0)
 		draw_line(r.position + Vector2(76, 16), r.position + Vector2(76, 566), Color(0.8, 0.3, 0.3, 0.35), 1.5)
 		hand(r.position + Vector2(92, 62), "TODAY", 38, Color("8a2a2a"))
-		hand(r.position + Vector2(400, 60), "Good days so far: %d" % Today.num("good"), 25)
+		var what: String = TableDays.DAYS[TableDays.on()].name if TableDays.on() not in ["", "none"] else ""
+		hand(r.position + Vector2(200, 60), "" if what == "" else "(%s)" % what, 24)
+		if Today.num("good") > 0: hand(r.position + Vector2(472, 60), "Good days: %d" % Today.num("good"), 25)
 		var green := Color("2a6a3a")
 		for i in 3:
 			var id: String = Today.list()[i]
@@ -444,7 +452,7 @@ class Page extends Workshop.Paper:
 ## What the arrow calls it.
 const NAMES := {"odd": "Norb's card", "round": "the wagon", "cross": "the crossing", "lost": "the lost property", "night": "the night work board", "stand": "the snack stand", "petty": "the filing cabinet",
 	"cart": "a lost cart", "chore": "Mom's chart", "tip": "the red phone", "daily": "the calendar", "snack": "the laboratory", "tape": "the TV on the driveway", "pinball": "the pinball table", "forum": "the computer",
-	"radio": "the radio", "dream": "the bed", "comic": "the comics truck", "cat": "a cat", "goings": "whatever that is", "arcade": "the arcade", "stakeout": "a lawn chair"}
+	"radio": "the radio", "dream": "the bed", "comic": "the comics truck", "cat": "a cat", "goings": "whatever that is", "arcade": "the arcade", "stakeout": "a lawn chair", "table": "the folding table"}
 
 
 # ================================================================ the test
@@ -456,7 +464,7 @@ static func robot(g: Game) -> void:
 	g.ui.fade(0.0, 0.0)
 	if not g.place.things.has("td_pad"): bad.call("there's no pad")
 	for id: String in ALL:
-		if not Supper.DID.has(id): bad.call("he's got nothing to tell her about " + id)
+		if id != "table" and not Supper.DID.has(id): bad.call("he's got nothing to tell her about " + id)
 		if ALL[id][0] not in KINDS: bad.call("what sort of thing is " + id)
 		if can(id) and where(id).is_empty(): bad.call("nowhere to go for " + id)
 	var seen := {}

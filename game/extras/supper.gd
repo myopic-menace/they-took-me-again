@@ -146,9 +146,10 @@ static func _seat(p: Person, at: Vector3, turn: float) -> Callable:
 static func tell(ids: Array) -> Array:
 	var told: Dictionary = box().get_or_add("told", {})
 	var l: Array = ids.filter(func(id: String) -> bool: return DID.has(id))
-	l.sort_custom(func(a: String, b: String) -> bool: return int(told.get(a, 0)) < int(told.get(b, 0)))
 	var out: Array = []
-	for id: String in l.slice(0, 2):
+	if TableDays.on() != "" and TableDays.num("went") == 1: out = TableDays.DAYS[TableDays.on()].mom.duplicate()
+	l.sort_custom(func(a: String, b: String) -> bool: return int(told.get(a, 0)) < int(told.get(b, 0)))
+	for id: String in l.slice(0, 2 if out.is_empty() else 1):
 		out += DID[id][int(told.get(id, 0)) % DID[id].size()]
 		told[id] = int(told.get(id, 0)) + 1
 	return out
