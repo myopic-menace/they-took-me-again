@@ -200,7 +200,7 @@ func _steps() -> Array:
 			await talk([["Wanda", "Evening, sugar. You're on four. She's early."], ["Norb", "Is that BAD?"], ["Wanda", "Breathe, hon. In as well."]]),
 		"on": {
 			"@Wanda": func() -> void: await talk([["Wanda", "Soup's on the house if you ask her one question. That's my rule."]]),
-			"@Bernard": func() -> void: await talk([["Bernard", "I keep the lighthouse."], ["Norb", "WHAT lighthouse?"], ["Bernard", "Exactly."]]) if EdgeStreets.num("w_Bernard") == 0 else await talk([["Norb", "Who's WATCHING it?"], ["Bernard", "Leonard."], ["Norb", "...That's FAIR."]]),
+			"@Bernard": func() -> void: await talk([["Bernard", "I keep the lighthouse."], ["Norb", "WHAT lighthouse?"], ["Bernard", "Exactly."]]) if LastStreet.num("w_Bernard") == 0 else await talk([["Norb", "Who's WATCHING it?"], ["Bernard", "Leonard."], ["Norb", "...That's FAIR."]]),
 			"@Philippa": func() -> void: await talk([["Philippa", "..."], ["Norb", "She's ASLEEP. She's got a fork in her hand."]]),
 			"@Ozzie": func() -> void: await talk([["Ozzie", "I'm so sorry."], ["Norb", "What FOR?"], ["Ozzie", "Habit."]]),
 			"@Joyce": _date},
