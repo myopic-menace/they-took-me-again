@@ -42,6 +42,8 @@ const GEAR := {
 }
 const SLOTS := {"head": "HEAD", "back": "BACK", "hand": "HANDS"}
 
+const MEDALS := {"re_one": ["World First", "Nobody'd done it before. Nobody'd TRIED, but still.", "Beat a raid in Everbrim Online."], "re_five": ["Went Outside", "And beat it.", "Beat all five raids."], "re_hero": ["Heroic", "All five. On the hard one. My hand's gone FLAT.", "Beat every raid on heroic."]}
+
 ## The guild. [name, job, what they're like, colour, how far out they stand]
 const MATES := [
 	["GusT", "Tank", "Types with one finger. Stands in things", "7aa84a", 84.0],
@@ -122,6 +124,10 @@ static func bonus(what: String) -> float:
 		var g: Array = GEAR.get(worn()[s], [])
 		if not g.is_empty() and g[2] == what: n += float(g[3])
 	return n
+
+
+static func medal(id: String) -> bool:
+	return downs().size() >= {"re_one": 1, "re_five": 5}.get(id, 5) and (id != "re_hero" or downs().values().all(func(n: Variant) -> bool: return int(n) >= 2))
 
 
 static func spirits() -> int: # 0 to 10
@@ -502,11 +508,11 @@ class Raid extends Mini:
 		idx = int(o.raid)
 		raid = Realm.RAIDS[idx]
 		hard = o.get("heroic", false)
-		full = float(raid.hp) * (1.25 if hard else 1.0) / Debate.by(1.15, 1.0)
+		full = float(raid.hp) * (1.25 if hard else 1.0) / Settings.by(1.15, 1.0)
 		life = full
 		most = 100.0 + Realm.bonus("hp")
 		hp = most
-		soft = Debate.by(1.35, 1.0) * (0.85 if hard else 1.0)
+		soft = Settings.by(1.35, 1.0) * (0.85 if hard else 1.0)
 		var l: Array = Realm.MATES.duplicate()
 		if idx == 4: l.append(["BARB_55", "Healer", "", "d87a9a", 170.0])
 		for i in l.size():
@@ -592,7 +598,7 @@ class Raid extends Mini:
 
 	func _hurt(n: float) -> void:
 		if lying > 0.0 or over_ != 0: return
-		hp -= n * Debate.by(0.7, 1.0) * (0.5 if off > 0.0 else 1.0)
+		hp -= n * Settings.by(0.7, 1.0) * (0.5 if off > 0.0 else 1.0)
 		ouch = 1.0
 		if hp <= 0.0:
 			falls += 1
@@ -729,7 +735,7 @@ class Raid extends Mini:
 		boss = boss.move_toward(boss_to, 60.0 * dt)
 		next -= dt
 		if next <= 0.0:
-			next = float(raid.gap) * (0.78 if life < full * 0.4 else 1.0) * (0.9 if hard else 1.0) * Debate.by(1.12, 1.0)
+			next = float(raid.gap) * (0.78 if life < full * 0.4 else 1.0) * (0.9 if hard else 1.0) * Settings.by(1.12, 1.0)
 			_move()
 		_floor(dt)
 		_others(dt)
@@ -828,7 +834,7 @@ class Raid extends Mini:
 		return (at - boss).dot(d) > 0.0 and absf((at - boss).dot(d.orthogonal())) < 26.0
 
 	func _harm(m: Dictionary, n: float) -> void:
-		m.hp -= n * Debate.by(0.8, 1.0)
+		m.hp -= n * Settings.by(0.8, 1.0)
 		if m.hp <= 0.0:
 			m.hp = 0.0
 			_log(m.n, Realm.DOWNS.get(m.n, "I'M HAVING A LIE DOWN"))
@@ -1147,12 +1153,15 @@ static func robot(g: Game) -> void:
 	for r: Dictionary in RAIDS:
 		if pic(r.id, r.col) == null or not GEAR.has(r.loot[0]) or not GEAR.has(r.loot[1]): push_error("ROBOT FAILED: nothing to look at, or nothing to win: " + r.id)
 	# every one of them, plain and heroic, by somebody sensible: mostly won, and never endless
-	for hard: bool in [false, true]:
+	var was := Settings.level
+	for q: Array in [[0, false], [1, false], [2, false], [3, false], [1, true], [3, true]]:
+		Settings.level = q[0]
+		var hard: bool = q[1]
 		for i in RAIDS.size():
 			var won := 0
 			var long := 0.0
 			var fell := 0
-			for n in 6:
+			for n in 3:
 				var m := Raid.new({"raid": i, "heroic": hard})
 				m.robot = true
 				m.begin()
@@ -1166,8 +1175,9 @@ static func robot(g: Game) -> void:
 				long = maxf(long, m.clock)
 				if m.over_ == 0: push_error("ROBOT FAILED: it never ends: " + raid_name(i))
 				m.free()
-			print("REALM %s%s: won %d of 6, %d falls, longest %d seconds" % [raid_name(i), " heroic" if hard else "", won, fell, long])
-			if won < (1 if hard else 3): push_error("ROBOT FAILED: too hard: " + raid_name(i))
+			print("REALM level %d %s%s: won %d of 3, %d falls, longest %d seconds" % [q[0], raid_name(i), " heroic" if hard else "", won, fell, long])
+			if won < (0 if q[0] == 3 else 1 if hard or q[0] == 2 else 2): push_error("ROBOT FAILED: too hard: " + raid_name(i))
+	Settings.level = was
 	# and through the hall, all the way to the end
 	g.lock()
 	var h := Hall.new({})
@@ -1191,6 +1201,8 @@ static func robot(g: Game) -> void:
 			h._press()
 			h.app = 0
 	if got().size() != GEAR.size() or not box().has("mom"): push_error("ROBOT FAILED: %d things won" % got().size())
+	for id: String in MEDALS:
+		if not medal(id): push_error("ROBOT FAILED: no medal: " + id)
 	h.queue_free()
 	g.loose()
 	print("REALM done, ", got().size(), " things, spirits ", spirits())

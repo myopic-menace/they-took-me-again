@@ -57,13 +57,15 @@ func _all() -> void:
 ## The main story, or the Christmas one.
 func tell(which: String) -> void:
 	G.special = which
-	G.path = Noel.PATH if which == "claus" else Decaf.PATH if which == "decaf" else G.PATH
+	G.path = Noel.PATH if which == "claus" else Decaf.PATH if which == "decaf" else G.PATH if which == "" else "user://%s.save" % which
 	steps = []
 	if which == "claus":
 		steps = Noel.new(self).steps()
 		for q: Dictionary in steps: q["ch"] = 1
 	elif which == "decaf": steps = Decaf.new(self).long_steps()
-	else: _all()
+	else:
+		steps = Extras.tale(which, self)
+		if steps.is_empty(): _all()
 
 
 func start() -> void:

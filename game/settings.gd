@@ -2,7 +2,7 @@ extends Node
 ## Choices the player makes about the game itself, kept between runs.
 signal changed
 const PATH := "user://settings.cfg"
-const KEPT := ["music", "sound", "pixels", "outlines", "level", "full", "claus", "decaf", "decaf_hard", "title", "speed", "reading", "run_on", "rumble", "near"]
+const KEPT := ["music", "sound", "pixels", "outlines", "level", "full", "claus", "decaf", "decaf_hard", "title", "speed", "reading", "run_on", "rumble", "near", "endless"]
 var music := 0.6
 var sound := 0.8
 var pixels := 2 # screen dots to one drawn dot, on an 800 line screen
@@ -18,6 +18,7 @@ var reading := 1 # how fast people talk: 0 unhurried, 1 as they do, 2 quick, 3 a
 var run_on := false # one press and he keeps running, till he stops
 var rumble := true
 var near := 1.0 # how much closer or farther than usual he likes to look
+var endless := 0 # the most days of The Long Sit
 var decaf := 0 # the best Long Morning
 var decaf_hard := 1
 var title := 0 # which title painting is next
