@@ -34,6 +34,7 @@ const NOTES := {
 
 static func notes(which: String) -> Array:
 	if which == "bk_woods": return Back.notes() # as he finds them
+	if which == "pudding": return NOTES[which] + Streets.notes()
 	return NOTES.get(which, Extras.table("PLACES").get(which, {}).get("notes", []))
 ## Everywhere: [place, name, where on the page, how you get there]
 const WORLD := [

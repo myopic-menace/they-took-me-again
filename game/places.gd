@@ -123,7 +123,7 @@ static func lampposts(p: Place, z: float, xs: Array, turn := 0.0) -> void:
 
 static func pudding(p: Place) -> void:
 	var W := 118
-	p.size_up("pudding", W, 78, GRASS, 6)
+	p.size_up("pudding", Streets.W, Streets.D, GRASS, 6)
 	p.tune = "town"
 	# streets: Maple Street across the top, Gravy Boulevard across the bottom, Spoon Lane between them
 	for z: int in [38, 66]:
@@ -150,6 +150,7 @@ static func pudding(p: Place) -> void:
 	_gulp(p)
 	_lanes(p)
 	_outskirts(p)
+	Streets.build(p) # and all the rest of it
 	p.spots.merge({"farm_road": Vector3(1.5, 0, 40.0), "stop": Vector3(56.5, 0, 36.7), "busstop": Vector3(60.4, 0, 65.7)})
 
 
@@ -516,7 +517,7 @@ static func _outskirts(p: Place) -> void:
 	p.put("podium", 108.0, 52.6, 0)
 	# road out to the farm
 	p.put("sign", 2.4, 36.2, 0, {"t": "< TILLERY FARM\n  SPACE, NONE", "w": 2.4, "h": 0.8, "y": 1.1, "px": 0.24}, u("farmsign", "Road to Tillery Farm", "", {"reach": 1.8}))
-	p.put("sign", 115.0, 64.4, 0, {"t": "NOW LEAVING\nPUDDING FALLS\nWHY", "w": 2.2, "h": 1.1, "y": 1.0, "px": 0.24}, u("leaving", "Town line", "I've never been past this sign. There's nothing out there but Ohio."))
+	p.put("sign", 135.0, 62.6, 0, {"t": "NOW LEAVING\nPUDDING FALLS\nWHY", "w": 2.2, "h": 1.1, "y": 1.0, "px": 0.24}, u("leaving", "Town line", "I've never been past this sign. There's nothing out there but Ohio."))
 	p.put("stop", 50.6, 42.8, 0)
 	p.put("stop", 57.4, 64.4, 0)
 	p.put("busstop", 60.6, 65.0, 0, {}, u("busstop", "Bus stop", "The Number 9. It goes to Route 9. Nobody's ever told me what else is on it.", {"reach": 2.2}))
@@ -533,7 +534,8 @@ static func _outskirts(p: Place) -> void:
 		var at := Vector2(rng.randf_range(1.5, 116.5), rng.randf_range(1.5, 19.0))
 		p.put("pine" if rng.randf() < 0.55 else "tree", at.x, at.y, 0, {"n": i % 5, "s": [0.9, 1.05, 1.2][i % 3]})
 	for i in 26:
-		p.put("pine" if i % 2 else "tree", 2.0 + i * 4.5 + rng.randf() * 2.0, rng.randf_range(72.8, 77.0), 0, {"n": i % 5, "s": 0.95})
+		var at := Vector2(2.0 + i * 4.5 + rng.randf() * 2.0, rng.randf_range(73.4, 77.0))
+		if i % 3 != 1 and (at.x < 49 or at.x > 59): p.put("pine" if i % 2 else "tree", at.x, at.y, 0, {"n": i % 5, "s": 0.8}) # not a hedge of them: there's a street behind
 	for q: Vector2 in [Vector2(64.4, 46), Vector2(70, 45.6), Vector2(78, 46.2), Vector2(88, 46), Vector2(100, 46.4), Vector2(112, 46), Vector2(83.6, 52), Vector2(84.4, 58), Vector2(99.6, 55), Vector2(74.6, 22), Vector2(88.4, 22), Vector2(101.4, 22)]:
 		p.put("tree", q.x, q.y, 0, {"n": int(q.x) % 7, "s": 1.0})
 	for i in 18:
