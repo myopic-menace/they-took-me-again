@@ -55,7 +55,7 @@ const LOTS := {
 	"p1": "home:heat", "p2": "locked", "p3": "green", "p4": "locked", "p5": "locked", "p6": "home:clocks", "p7": "locked", "p8": "service:fu", "p9": "folk:tilly", "p10": "locked",
 	"l1": "locked", "l2": "folk:barnaby", "l3": "home:show", "l4": "green", "l5": "locked", "l6": "locked", "l7": "home:noises", "l8": "locked", "l9": "locked", "l10": "home",
 	"U1": "locked", "U2": "home", "U3": "locked", "U4": "folk:gladys", "U5": "locked", "U6": "home", "U7": "locked", "U8": "locked", "U9": "home", "U10": "locked", "U11": "locked", "U12": "locked", "U13": "home",
-	"Y1": "locked", "Y2": "locked", "Y3": "home:noreen", "Y4": "locked", "Y5": "home", "Y6": "locked", "Y7": "locked", "Y8": "home", "Y9": "locked", "Y10": "locked", "Y11": "home", "Y12": "locked", "Y13": "locked",
+	"Y1": "locked", "Y2": "locked", "Y3": "home:noreen", "Y4": "green", "Y5": "home", "Y6": "locked", "Y7": "locked", "Y8": "home", "Y9": "locked", "Y10": "locked", "Y11": "home", "Y12": "locked", "Y13": "locked",
 	"W1": "home:marlene", "W2": "locked", "W3": "locked", "W4": "folk:lyle", "W5": "locked", "W6": "home", "W7": "locked", "W8": "locked", "W9": "locked", "W10": "home", "W11": "locked", "W12": "locked", "W13": "locked",
 	"me1": "locked", "me2": "home", "me3": "locked", "me4": "locked",
 	"ge1": "locked", "ge2": "folk:rhonda", "ge3": "locked", "ge4": "home",
