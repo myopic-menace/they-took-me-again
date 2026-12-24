@@ -258,7 +258,7 @@ func fill() -> void:
 			var at := place.nearest_free(Vector3(b[2] + randf_range(-b[4], b[4]), 0, b[3] + randf_range(-b[4], b[4])))
 			if place.room_of(at) < 0 or not place.sky:
 				beasts.append(_beast(b[0], at))
-	if ROADS.has(place.key):
+	if ROADS.has(place.key) and not Traffic.on(place): # in town that's extras/lf_traffic.gd
 		for road: Array in ROADS[place.key]:
 			if road[0] > place.z0 + place.d: continue # that street isn't there yet
 			var r: Array = [road[0], road[1], mini(road[2], place.x0 + place.w), place.x0]
@@ -336,8 +336,9 @@ func tick(dt: float) -> void:
 			if is_instance_valid(c.p):
 				_walk(c, dt, me)
 				c.last = c.p.position
-		for c: Dictionary in cars:
-			_drive(c, dt, me)
+		if Traffic.on(place): Traffic.tick(g, dt)
+		else:
+			for c: Dictionary in cars: _drive(c, dt, me)
 		for b: Dictionary in beasts:
 			_live(b, dt, me)
 	if g.busy > 0 or g.robot or going or not g.guards.is_empty() or g.story.now.has("tick"):
@@ -801,6 +802,7 @@ func happen(id: String) -> void:
 				await get_tree().process_frame
 			for n: Variant in l:
 				if is_instance_valid(n): n.queue_free()
+		"beige" when Traffic.on(place): await Traffic.beige(g)
 		"beige":
 			var r: Array = ROADS[place.key][0]
 			for q: Array in ROADS[place.key]:

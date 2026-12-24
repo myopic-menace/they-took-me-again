@@ -15,6 +15,7 @@ var wait := 0.0 # till the next one
 
 
 func many() -> int: return 4
+func cheer() -> String: return "%d of %d went home happy."
 func deal() -> void: pass
 func choose() -> void: pass # the button
 func other() -> void: pass # and the next one along
