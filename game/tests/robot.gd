@@ -367,8 +367,8 @@ func _monkey(which: int) -> void:
 		if top is Mini.Menu: # the cat stays
 			top.rows = top.rows.filter(func(q: Array) -> bool: return not q[0] is String or q[0] not in ["Quit", "Title screen"])
 			top.at_ = mini(top.at_, top.rows.size() - 1)
-		if at != "" and g.busy == 0 and top == null and n % 100 == 0:
-			if G.place != at: await g.go(at, g.get_place(at).spots.values()[0])
+		if at != "" and g.busy == 0 and top == null and n % 100 == 0 and g.place and g.norb and not g.place.things.is_empty():
+			if G.place != at and g.story.cases_open(): await g.go(at, g.get_place(at).spots.values()[0])
 			var t: Dictionary = g.place.things[g.place.things.keys().pick_random()]
 			var p := g.place.path(g.norb.position, g.place.nearest_free(t.at))
 			if not p.is_empty(): g.norb.position = p[-1]

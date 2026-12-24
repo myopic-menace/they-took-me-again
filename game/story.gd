@@ -237,8 +237,8 @@ func _enter(fresh := false) -> void:
 	if s.has("title"):
 		g.lock()
 		g.ui.black.color.a = 1.0
-		if not g.robot:
-			await g.ui.title(s.title[0], s.title[1], 2.6, Art.view(s.place, s.get("spot", "")) if G.special != "claus" else null)
+		var view: Texture2D = Art.view(s.place, str(s.get("spot", ""))) if G.special != "claus" else null # a spot can be a name, or just where he stands
+		if not g.robot: await g.ui.title(s.title[0], s.title[1], 2.6, view)
 		g.loose()
 	g.ui.goal("")
 	if s.has("run"):
@@ -2164,7 +2164,7 @@ func _four() -> Array:
 			G.looked["mom_saw"] = int(G.looked.get("mom_saw", 0)) + 1
 			await say("Norb", "I'm... taking the trash for a walk.")
 			g.hush()
-			await g.go("pudding", g.place.spots["porch"] + Vector3(-2.2, 0, -0.2))
+			await g.go("pudding", g.get_place("pudding").spots["porch"] + Vector3(-2.2, 0, -0.2))
 			g.ui.fade(0.0, 0.5),
 		},
 
@@ -2242,6 +2242,7 @@ func _mom_walk() -> void:
 		for i in range(1, stops.size()):
 			while is_instance_valid(p) and g.busy > 0:
 				await get_tree().process_frame
+			if not is_instance_valid(p) or now.id != mine: return
 			for w in g.place.path(p.position, stops[i]):
 				while is_instance_valid(p) and p.position.distance_to(w) > 0.1:
 					await get_tree().process_frame
