@@ -28,6 +28,7 @@ A script in `game/extras/` hooks itself in. There's no list to add it to. Give i
 | `static func tale(which: String, s: Story) -> Array` | A game of its own, from a title row: the steps for `g.story.tell("yours")`, or nothing if it isn't yours. It gets its own save, `user://yours.save`. |
 | `static func about(who: String) -> Array` | What he has found out about somebody by now, for their page in The Dossier: plain lines in his words, oldest first. Only what he's seen or been told, never what's still to come. Who has a page is in `folk.gd`, and `Dossier.met()` is who he knows |
 | `static func left() -> Array` | Lines for "What's left to find", in the pause menu: `[["Raids", how many he's got, out of how many, "A nudge toward the next one", "Where to start, if he hasn't got any. No spoilers"]]`. Four words at most for the name, and one or two lines a file |
+| `static func todo() -> Dictionary` | One thing for the list on his fridge (`today.gd`), which picks three a day: `{"id": "xx", "kind": "work", "home" or "town", "words": "Do the THING.", "at": "Where it is, in his words.", "n": how often he's done it (it only goes up), "can": whether he could go now, "to": [place, thing], "name": "what the arrow calls it", "mom": [[["Norb", "..."], ["Mom", "..."]], [another way]]}`. `mom` is what gets said about it over supper. Not for closing a case, which pays by itself |
 | `const KEEPS := ["xx"]` | Boxes that come along when he starts the story again (plus.gd): collections and records, not story. Anything in them that's timed by `G.seconds` starts over with the clock |
 | `const NEWS := {"xx": {"when": ["card", 6], "in": "pudding", "thing": "xx_box", "say": ["Title", "A few words"], "c": "ffb070"}}` | The one notice that says it's there. See below |
 | `static func tick(g: Game, dt: float) -> void` | Every frame that he's free to walk. Keep it tiny |
@@ -66,3 +67,16 @@ A small game opened with `Game.play()` waits 0.7 seconds before it takes a press
 A title row can say what it is: `[label, what to do, 0, "a few words about it"]`. Under 150 letters, and no spoilers.
 
 Write down how your story ends in a file of your own, `docs/spoilers/<name>-SPOILERS.md`. If everybody adds to the end of `story-SPOILERS.md`, every merge gets stuck.
+
+## The time of year
+
+`seasons.gd` turns the year over: about seven hours of walking about, from late summer. `Seasons.now()` is "spring", "summer", "autumn" or
+"winter", `Seasons.at()` goes from 0.0 (spring begins) to 4.0 and round again, and `Seasons.day()` is when the sun comes up and goes down.
+Hold it still for tests and pictures with `Seasons.hold = 2.7`.
+
+- The look is in the world shader, so it costs nothing extra however big the place is. It's on in every place in `Weather.PLACES`, unless the
+  place has a snow of its own (`p.snow`) or he's in another story.
+- Greenery from `Props` ("tree", "bush", "flowerbed", "tuft") joins in by itself, and so does ground with pattern 6. For leaves of your own use
+  pattern 20 for ones that fall and 22 for petals. The paint's alpha says how far they draw in when they're gone, in half metres: a ball
+  0.3 across the middle is `Color(green, 0.15)`. Pattern 6 stays green all year, for hedges and pines.
+- Nothing he needs should wait for one season, and nobody says what month it is: some cases do, and they'd disagree.
