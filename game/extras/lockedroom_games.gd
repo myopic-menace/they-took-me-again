@@ -6,7 +6,7 @@ class_name LockGames
 const SORTS := {
 	"fuse": ["The fuse box", "%s to move, %s flips a light, and the ones beside it. Get them all ON."],
 	"tiles": ["The broken picture", "%s to move, %s turns a piece. It's a picture of a NUMBER."],
-	"safe": ["The safe", "%s turns the dial, %s picks. Three pictures, in the right order."],
+	"safe": ["The safe", "%s turns the dial, %s picks. The right pictures, in the right order."],
 	"books": ["The bookshelf", "%s to move along, %s pulls a book. Only one of them's hollow."],
 	"liars": ["The four portraits", "%s to move, %s looks behind one. ONE of them is telling the truth."],
 	"clock": ["The stopped clock", "%s sets the hands, %s when it's right."],
