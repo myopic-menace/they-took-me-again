@@ -3,6 +3,8 @@ extends RefCounted
 ## People's houses. One call puts one down, front yard and all: HsLots.lot(p, x, z, "south", "b3").
 ## A lot is SIZE metres each way, (x, z) is its north west corner, and its south edge is the sidewalk.
 ##
+## Every mesh is kept by Kit.prop(), by style and paint, so a street costs next to nothing the second time.
+##
 ## What can be said about one, all of it optional:
 ##   style   a name from HsParts.STYLES       paint   a number, for the colors
 ##   yard    a name from HsYards.LIST, or "" for nothing       fence   a name from HsParts.FENCES
@@ -37,7 +39,7 @@ static func _deal(p: Place, id: String, what: String, from: Array) -> Variant:
 
 
 static func lot(p: Place, x: int, z: int, _facing: String, id: String, o := {}) -> void:
-	if HsHomes.HOMES.has(o.get("home", "")): # until one of that name is built, it stays shut
+	if HsHomes.known(o.get("home", "")): # until one of that name is built, it stays shut
 		HsHomes.build(p, x, z, id, o)
 		return
 	var style: String = o.get("style", "")
@@ -46,17 +48,18 @@ static func lot(p: Place, x: int, z: int, _facing: String, id: String, o := {}) 
 		var l := HsParts.STYLES.keys().filter(func(k: String) -> bool: return k not in near)
 		style = _deal(p, id, "style", l)
 	remember(p, style)
-	var q := HsParts.plan(style, o.get("paint", _roll(id, "paint", 3) * 4 + HsParts.STYLES.keys().find(style)))
+	var paint: int = o.paint if o.has("paint") else _deal(p, id, "paint", range(HsParts.PAINTS.size())) # all of them, before any comes round again
+	var q := HsParts.plan(style, paint)
 	var w: int = q.w
 	var d: int = q.d
 	var x0 := x + (SIZE - w) / 2
 	var z0 := z + 9 - d
 	var mid := Vector3(x0 + w / 2.0, 0, z0 + d / 2.0)
-	var n := p.put("hs_house", mid.x, mid.z, 0, {"style": style, "paint": o.get("paint", _roll(id, "paint", 3) * 4 + HsParts.STYLES.keys().find(style))}, {"free": true})
+	var n := p.put("hs_house", mid.x, mid.z, 0, {"style": style, "paint": paint}, {"free": true})
 	n.set_meta("lot", id)
 	solid(p, x0, z0, w, d, n)
 	p.houses[id] = {"rect": Rect2i(x0, z0, w, d), "o": {"roof": "none"}, "lines": [], "roof": null} # for his map
-	lamps(p, id, mid, {"style": style, "paint": o.get("paint", _roll(id, "paint", 3) * 4 + HsParts.STYLES.keys().find(style))})
+	lamps(p, id, mid, {"style": style, "paint": paint})
 	var door := Vector3(mid.x + q.door, 0, z0 + d)
 	var u := {"id": "hs_k_" + id, "name": "A front door", "reach": 1.5}
 	p.put("hs_spot", door.x, door.z + 0.2, 0, {}, u.merged({"free": true}))
@@ -67,7 +70,9 @@ static func lot(p: Place, x: int, z: int, _facing: String, id: String, o := {}) 
 static func lamps(p: Place, id: String, mid: Vector3, look: Dictionary) -> void:
 	var l: Array = []
 	for k: String in ["", "tv"]:
-		var n := p.put("hs_lit", mid.x, mid.z, 0, look.merged({"kind": k}), {"free": true})
+		var n := Kit.prop("hs_lit", look.merged({"kind": k})) # not put(), which turns whatever's in a room back on
+		n.position = mid
+		p.add_child(n)
 		n.visible = false
 		(n as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		l.append(n)
@@ -85,15 +90,17 @@ static func awake(q: Array, h: float) -> String:
 
 static func lights(p: Place, h: float) -> void:
 	for q: Array in p.get_meta("hs_lamps", []):
-		var on := awake(q, h)
+		var on := awake(q, h) if q[0] != p.inside_house else "" # with him in there, the wall they're on isn't up
 		q[1].visible = on == "lamp"
 		q[2].visible = on == "tv"
 
 
 static var _wait := 0.0
+static var _in := ""
 
 static func tick(g: Game, dt: float) -> void:
-	_wait -= dt
+	_wait = _wait - dt if g.place.inside_house == _in else 0.0
+	_in = g.place.inside_house
 	if _wait > 0.0 or not g.place.has_meta("hs_lamps"): return
 	_wait = 1.5
 	lights(g.place, g.hour)
