@@ -83,7 +83,7 @@ static func ask(c: ConCon, who: String) -> void:
 
 
 class Book extends Mini:
-	## Four to a page. Left and right turn it.
+	## Six to a page. Left and right turn it.
 	var at_ := 0
 
 	func _init(opts := {}) -> void:
@@ -117,15 +117,15 @@ class Book extends Mini:
 			draw_line(Vector2(r.position.x, r.end.y), r.end, Color(0.2, 0.2, 0.5, 0.2), 2)
 			if n == who_all.size():
 				if ConBook.full(): _sign(r, "Norm", 46)
-				middle(r.position + Vector2(192, 124), "One page over" if not ConBook.full() else "Me", 18, Color("8a7a60"))
+				middle(r.position + Vector2(192, 124), "One page over" if not ConBook.full() else "Me", 18, Color("6e5f48"))
 				continue
 			var who: String = who_all[n]
 			text(r.position + Vector2(6, 22), who, 20, Color("4a3a2a"), Kit.bold)
 			if who not in ConBook.got():
-				middle(r.position + Vector2(192, 82), ConBook.needs(who), 18, Color("9a8a70"))
+				middle(r.position + Vector2(192, 82), ConBook.needs(who), 18, Color("6e5f48"))
 				continue
 			var words: String = ConBook.PAGES[who][3]
-			if words == "": middle(r.position + Vector2(192, 82), "(still developing)", 18, Color(0.5, 0.45, 0.4, 0.5))
+			if words == "": middle(r.position + Vector2(192, 82), "(still developing)", 18, Color(0.5, 0.45, 0.4, 0.75))
 			else: _sign(r, words, 32, Color("d8901a") if who == "Nacho Man" else [INK, Color("26242c"), Color("8a2a3a"), Color("2a6a4a")][n % 4], fmod(n * 2.3, 7.0) - 3.5)
 			if who == "Ms. Quill":
 				draw_set_transform(r.position + Vector2(300, 36), -0.12)
