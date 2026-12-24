@@ -291,15 +291,17 @@ func night(mate: String, first := false) -> bool:
 	g.lock()
 	var now: Array = [0, 0, 0, 0]
 	var mine := 0
+	var tens := 0
 	var kinds := programme(first)
 	for r in 4:
 		var kind: String = kinds[r]
 		var k: float = await g.play(round_(kind, {"mate": mate}))
 		var pts := roundi(k * 10.0)
 		if pts >= 10:
-			var tens: Array = box().get("tens", [])
-			if kind not in tens: tens.append(kind)
-			box()["tens"] = tens
+			tens += 1
+			var had: Array = box().get("tens", [])
+			if kind not in had: had.append(kind)
+			box()["tens"] = had
 		var was := now.duplicate()
 		for i in 4: now[i] += theirs(i, kind)
 		var rows: Array = range(4).map(func(i: int) -> Array: return [TABLES[i][0], was[i], now[i], false])
@@ -326,6 +328,7 @@ func night(mate: String, first := false) -> bool:
 	b["n"] = num("n") + 1
 	var best := num("best")
 	b["best"] = maxi(best, end)
+	Flyer.tell("quiz", {"won": true, "who": mate if won else "", "n": end, "tens": tens})
 	b["run"] = num("run") + 1 if won else 0
 	Sound.play("cheer" if won else "groan")
 	if won:

@@ -235,6 +235,7 @@ func open_pit() -> void:
 		g.ui.toast("The open pit: %d in a row" % run, "Best: %d." % int(b.get("open_best", 0)), UI.AMBER)
 		return
 	b["streak"] = run + 1
+	Flyer.tell("pit", {"n": run + 1})
 	b["open_best"] = maxi(int(b.get("open_best", 0)), run + 1)
 	await talk([[who, OWNERS[who][1]]])
 	g.ui.toast("The open pit: %d in a row" % (run + 1), "SUSAN. SUSAN. SUSAN. That's sixty people." if run + 1 >= int(b.open_best) else "Best: %d." % int(b.open_best), UI.AMBER)

@@ -562,6 +562,7 @@ func weekend() -> void:
 		return
 	Sound.play("win")
 	b["wins"] = n + 1
+	Flyer.tell("pass", {})
 	await talk([[them[0], them[3]], ["Norb", "%d to %d. Write it DOWN, Deb." % [roundi(sum * 100), roundi(need * 100)]]])
 	G.cred += 2
 	if n + 1 == LADDER.size():

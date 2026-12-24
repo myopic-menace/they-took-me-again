@@ -207,6 +207,7 @@ func rematch() -> void:
 	b["n"] = int(b.get("n", 0)) + 1
 	var was := float(b.get("best", 0.0))
 	b["best"] = maxf(was, snappedf(sum, 0.01))
+	Flyer.tell("tub", {"n": roundi(sum * 100)})
 	Sound.play("win" if sum > was else "good")
 	g.ui.toast("Clean: %d out of 300" % roundi(sum * 100), "My best EVER. Somebody should be told." if sum > was else "Best: %d. I left a bit behind the ears." % roundi(was * 100), UI.AMBER)
 	g.bark(["I SQUEAK. Listen. I squeak!", "I can smell things. They're not ME.", "I'm pruney. I've got the hands of a WIZARD.", "I had another idea in there. It's gone. It was about HATS."].pick_random())

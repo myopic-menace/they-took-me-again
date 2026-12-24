@@ -332,6 +332,7 @@ func _end(won: bool) -> void:
 	var th: String = live.theme
 	var b := box()
 	b["n"] = int(b.get("n", 0)) + 1
+	Flyer.tell("room", {"won": won, "key": th, "who": live.mate, "n": left})
 	Sound.play("win" if won else "honk")
 	if won:
 		if not b.get("best") is Dictionary: b["best"] = {}
