@@ -147,7 +147,7 @@ static func people(p: Place) -> void:
 		"basement":
 			if p.things.has("ws_book"): return
 			p.put("ws_book", 12.02, 1.5, 6, {}, {"id": "ws_book", "name": "Dad's notebook", "free": true, "y": 0.93, "reach": 1.7})
-			p.put("ws_can", 12.75, 1.35, 0, {}, {"id": "ws_can", "name": "Dad's tin of bits", "free": true, "y": 0.93, "reach": 1.3})
+			p.put("ws_can", 12.75, 1.35, 0, {}, {"id": "ws_can", "name": "Dad's can of bits", "free": true, "y": 0.93, "reach": 1.3})
 			if at("radio") > 0: _radio(p)
 		"pudding":
 			if not p.things.has("wsg_key"):
@@ -538,7 +538,7 @@ static func _stor(s: Story, id: String) -> void:
 				await say(s, [["Norb", "One mattress. In a case. There's a card. \"THE FIRST ONE I EVER SOLD. NOT FOR SALE.\""], ["Norb", "It's the Mattress KING'S. He's been paying to keep it since 1981."], ["Norb", "There's a receipt pinned to it. \"SOLD TO: ONE LADY. SHE BROUGHT IT BACK. SHE SAID SHE'D DO BETTER.\""], ["Norb", "..."], ["Norb", "And then she opened a shop. Next DOOR. In a CROWN."], ["Norb", "That's not a price war. That's thirty years of FLIRTING."]])
 			else: g.bark("The first mattress. I'm not going to lie on it. Some things are HOLY.")
 		"ws_tin":
-			await say(s, [["Norb", "A tin. It's got a bow. It's got a lock on it, made of a clothes peg."], ["Norb", "\"SECRET WORD: WHAT YOU SAY EVERY NIGHT, WHEN I TURN THE LIGHT OFF.\""]])
+			await say(s, [["Norb", "A tin. It's got a bow. It's got a lock on it, made of a clothespin."], ["Norb", "\"SECRET WORD: WHAT YOU SAY EVERY NIGHT, WHEN I TURN THE LIGHT OFF.\""]])
 			await quiz(s, ["\"Goodnight, Dad.\"", "\"Actually, it's still LIGHT out.\"", "\"Is anybody out there?\""], [["Norb", "No. I never said that. I thought it'd let them know I was going to SLEEP."], ["Norb", "I did say that. In June. Not every night."], []], 2)
 			await say(s, [[null, "clunk"], ["Norb", "It's open. There wasn't really a lock. It just wanted me to SAY it."], ["Norb", "It's a tuning knob. \"FOR CHAMP. ONE OF SIX.\""], ["Norb", "He hid the RADIO. He hid it in PIECES. All over town. For my BIRTHDAY."]])
 			g.place.remove("ws_tin")
@@ -559,7 +559,7 @@ static func _third(s: Story) -> void:
 		put("third")
 		await say(s, [["A Third Peterson", "Morning."], ["Norb", "PETERSON. ...Which one are you?"], ["A Third Peterson", "I'm the other one."], ["Norb", "I've MET the other one."], ["A Third Peterson", "You've met the other two."], ["Norb", "THERE'S THREE OF YOU?"], ["A Third Peterson", "Two on, one off. It's a lot of walking, being a Peterson."],
 			["Norb", "So who came first?"], ["A Third Peterson", "I did. We agreed I wouldn't mention it."], ["Norb", "So one of them says HE did, and the other one says he's LYING..."], ["A Third Peterson", "And I stay in here, on Wednesdays, and I think about it."], ["Norb", "I KNEW it. I had it down as two. I UNDERSHOT."]])
-		s.g.ui.toast("The Petersons", "There's three. They've got a rota. Don't tell the other two he told you.", UI.AMBER)
+		s.g.ui.toast("The Petersons", "There's three. They've got a schedule. Don't tell the other two he told you.", UI.AMBER)
 		return
 	await say(s, [[["A Third Peterson", "I'm on in twenty minutes. Is there anything on my tie?"]], [["A Third Peterson", "One of us got married. We don't bring it up."]], [["A Third Peterson", "If you see my brother, act like you only know of the one."]]][_next("third", 3)])
 
@@ -741,7 +741,7 @@ static func _seat(s: Story, who: String) -> void:
 	var g := s.g
 	if at("adjourned") > 0:
 		await say(s, {"The Chair, 1978": [["The Chair, 1978", "We're not in a meeting. We're having a sit down. It's completely different. Nobody's taking minutes."], ["Joan, minutes", "I'm taking a few."]], "Joan, minutes": [["Joan, minutes", "I went to the window. There's a parking lot. I've written it down. \"PARKING LOT.\""]],
-			"Roger": [["Roger", "I rang my wife. She said, \"You're early.\""]], "The Intern": [["The Intern", "I'm sixty four. I've had a performance review. They said I've got potential."]], "Somebody's Husband": [["Somebody's Husband", "I only came in to pick her up. In 1991. I've grown very fond of Roger."]]}[who])
+			"Roger": [["Roger", "I called my wife. She said, \"You're early.\""]], "The Intern": [["The Intern", "I'm sixty four. I've had a performance review. They said I've got potential."]], "Somebody's Husband": [["Somebody's Husband", "I only came in to pick her up. In 1991. I've grown very fond of Roger."]]}[who])
 		return
 	if at("sat") == 0:
 		put("sat")

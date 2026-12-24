@@ -71,7 +71,7 @@ const STORY := {
 	"tales": [
 		["The Extra Stair", "A man goes down to his cellar every night. Twelve stairs. One night, there are THIRTEEN.", "He measures them. He gets a carpenter. The carpenter says, \"It's a nice job, that.\"", "He got used to it. That's the horror. HE GOT USED TO IT."],
 		["Somebody Else's Leftovers", "She lives alone. There's a tub in the fridge. It says \"DAVE\".", "She doesn't know a Dave. She eats it. It's lasagna. It's VERY good.", "The next night, there's a note. \"No problem,\" it says. \"DAVE.\""],
-		["The Polite Knock", "Three knocks at the door. At three in the morning. He doesn't answer.", "\"Sorry,\" says a voice. \"Wrong house.\" The footsteps go away.", "Then, from the CUPBOARD: \"Was that for me?\""],
+		["The Polite Knock", "Three knocks at the door. At three in the morning. He doesn't answer.", "\"Sorry,\" says a voice. \"Wrong house.\" The footsteps go away.", "Then, from the CLOSET: \"Was that for me?\""],
 		["It Came From The Lost And Found", "One glove. It's in the box every morning. Whoever takes it brings it back.", "They won't say why. They all say the same thing. \"It holds ON.\"", "The last panel's just the box. It's got TWO gloves in it."],
 		["The Portrait Blinks", "The painting's eyes follow you around the room. Then, one day, they don't.", "They're looking at something behind you.", "It turned out to be a very nice lamp. But he never sat with his back to it AGAIN."],
 		["The Reader", "This one's about somebody reading a comic. In a basement. It's late.", "They get to the last picture. They think, \"This is about ME.\"", "It isn't. It's about the fellow standing BEHIND you. THE END."]],

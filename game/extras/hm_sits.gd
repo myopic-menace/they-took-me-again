@@ -22,7 +22,7 @@ const SITS := {
 			["bed", "Turn the beds down. Same corner.", "It's like a hotel, for one man, twice.", "One bed's down. He'll think he's being hurried."],
 			["dresser", "One clean shirt each. The gray.", "Gray, and the other gray.", "They're going to go out in different GRAYS."]],
 		"end": [["One Peterson", "How was it?"], ["Norb", "I've been in the same room fourteen times, and I've only been in it SEVEN."], ["One Peterson", "Did he ask about me?"], ["Norb", "He wasn't HERE."], ["One Peterson", "No. ...But he would've."]],
-		"more": [[["One Peterson", "We went to the pictures. We sat at opposite ends."], ["Norb", "Was it good?"], ["One Peterson", "He laughed at the same bits. I could hear him."]], [["One Peterson", "We split a dessert."], ["Norb", "That's a big STEP."], ["One Peterson", "We split it before we ordered it. Two spoons. Two plates. Two desserts."]]]},
+		"more": [[["One Peterson", "We went to the movies. We sat at opposite ends."], ["Norb", "Was it good?"], ["One Peterson", "He laughed at the same bits. I could hear him."]], [["One Peterson", "We split a dessert."], ["Norb", "That's a big STEP."], ["One Peterson", "We split it before we ordered it. Two spoons. Two plates. Two desserts."]]]},
 	"cop": {"in": Vector3(28.5, 0, 13.0), "back": "Sheriff Buckley", "how": "Mind the cans. There's a man asleep in the cell.",
 		"note": "\"NORBERT. THERE'S A MAN IN THE CELL. HE HANDED HIMSELF IN. I DON'T KNOW WHAT FOR, AND NOR DOES HE. HE'S ASLEEP. KEEP IT THAT WAY. FEED THE FISH.\"",
 		"first": [["Norb", "I'm in charge of a PRISONER. Me. With a KEY."], ["Norb", "It's Steve. He's lying to attention. He's got all six pillows."], ["Norb", "And there's still cans on the floor. So: slow past the CANS."]],
@@ -68,7 +68,7 @@ const SITS := {
 			["hm_j_bed", "New note on the pillow.", "\"BACK IN TEN MINS!\" I've put a question mark. Then I took it OFF.", "There's no note. If he comes in now, he'll think he's still OUT."],
 			["hm_j_mill", "Run the treadmill in. One minute.", "I did it with my hand. I walked it with two fingers. I'm out of BREATH.", "It's seized up. It's a clothes rail now. It always wanted to be."]],
 		"again": ["hm_j_mail", "MAIL. Before it gets to the ceiling.", "That's the gutters. That's the gutters again. That's a man who's VERY worried about gutters.", "The mail's reached the light switch. It's turned it OFF."],
-		"ring": ["hm_j_phone", "The phone's ringing. It'll be him.", "", "He rang off. He'll be in Utah by now."],
+		"ring": ["hm_j_phone", "The phone's ringing. It'll be him.", "", "He hung up. He'll be in Utah by now."],
 		"end": [["Jogging Man", "I came HOME!"], ["Norb", "You did. You turned left."], ["Jogging Man", "I turned left, and there was a light on, and I thought, that's mine! That's MY light!"], ["Norb", "There's tea."], ["Jogging Man", "You made it so I'd come back to it."], ["Norb", "I made it because it was on the LIST, Miles."]],
 		"more": [[["Jogging Man", "Eleven miles! And I stopped at every one!"], ["Norb", "To rest?"], ["Jogging Man", "To say hello! Did you know there are PEOPLE out there?"]], [["Jogging Man", "I got back in ten minutes!"], ["Norb", "You were gone all evening."], ["Jogging Man", "The LAST ten minutes. They were good ones."]]]},
 	"kid": {"in": Vector3(42.5, 0, 32.8), "back": "Some Kid's Mom", "how": "He's hidden it all. He'll say if I'm warm.",
@@ -507,7 +507,7 @@ static func _seventh(st: Story) -> void:
 	await Homes.say(st, [["Norb", "There's a seventh hook. There's a label. \"NORBERT'S.\""], ["Norb", "That's my key. That's the key to MY door. Who's got my KEY?"], ["Norb", "There's a list with it. There's a list for minding MY house."],
 		["Norb", "\"THE FISH IN THE JAR IS A PICKLE. DON'T FEED IT.\" \"DON'T TOUCH THE BOARD. IF THE YARN FALLS OFF, PUT IT BACK WHERE IT WAS. IT MATTERS.\""],
 		["Norb", "\"LEAVE THE LIGHT ON. HE LIKES TO SEE IT FROM THE END OF THE STREET.\""], ["Norb", "..."], ["Norb", "I've been all over this town. I've been a lot FURTHER. And every single time I came back, that light was on."], ["Norb", "I thought I'd just been leaving it ON."],
-		["Norb", "They've got a rota for it. It's six names. It's been used. The corners have gone SOFT."], ["Norb", "I'm putting it back on its hook. That's the right place for it."]])
+		["Norb", "They've got a schedule for it. It's six names. It's been used. The corners have gone SOFT."], ["Norb", "I'm putting it back on its hook. That's the right place for it."]])
 	G.cred += 3
 	G.nerve = 1.0
 	Sound.play("win")

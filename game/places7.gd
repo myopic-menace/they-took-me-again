@@ -85,7 +85,7 @@ static func _hoa(p: Place) -> void:
 	p.put("filing", 17.9, 3.6, 0)
 	p.put("filing", 26.2, 3.6, 0, {}, u("hoafiles2", "Another filing cabinet", "\"GRUDGES, N to Z.\" The P drawer's got its own LIGHT."))
 	p.put("notice", 23.6, 3.1, 0, {"t": "RULE 1: SHH\nRULE 2: SEE RULE 1\nRULE 3: NO SKY", "w": 2.0, "h": 1.2, "px": 0.2}, u("hoarules", "The rules", "\"RULE 1: SHH. RULE 2: SEE RULE 1. RULE 3: NO SKY.\" There are ninety. Number forty's just my NAME.", {"reach": 1.8}))
-	p.put("lawnmap", 20.0, 3.1, 0, {}, u("lawnmap", "Map of the lawns", "It's every garden on Maple Street. From BELOW. There's a red ring round ours. \"MOSS. AGAIN.\"", {"reach": 1.8}))
+	p.put("lawnmap", 20.0, 3.1, 0, {}, u("lawnmap", "Map of the lawns", "It's every garden on Maple Street. From BELOW. There's a red ring around ours. \"MOSS. AGAIN.\"", {"reach": 1.8}))
 	p.put("trophycup", 26.2, 7.0, 0, {}, u("hoacup", "Trophy", "\"TIDIEST CEILING, 1988.\""))
 	p.put("waitbench", 17.2, 9.0, 90, {}, u("hoabench", "Waiting area", "There's a skeleton in the end seat. It's got a ticket. It's number FOUR. ...It's plastic. It's plastic, right?"))
 	p.put("deadplant", 26.2, 11.0, 0)

@@ -405,7 +405,7 @@ func _troll() -> void:
 			await say("The Chair", "Offer him a seat.")
 			await say("The Troll (Norb)", "You'll have to ROLL for that.")
 		2:
-			await say("Not The Sheriff", "That's a public right of way. You'll need a form BR-4. And a hi-vis vest.")
+			await say("Not The Sheriff", "That's a public right of way. You'll need a form BR-4. And an orange vest.")
 			await say("The Troll (Norb)", "I'm a TROLL!")
 			await say("Not The Sheriff", "Then it's a BR-4T.")
 			await say("The Troll (Norb)", "Will somebody please just ROLL something?")

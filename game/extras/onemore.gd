@@ -211,7 +211,7 @@ func _ida() -> void:
 	if G.did("el_j_ida"):
 		g.bark("She's drawing a line down the page. The sky's on one side. I'm on the other.")
 		return
-	await _asked("el_j_ida", [[IDA, "Norbert Plunkett. It's gone eight. You're in your slippers."], [KID, "What time do you turn your porch light off, Miss Ida?"], [IDA, "Ten o'clock. On the dot."], [KID, "What if somebody comes at a minute PAST?"], [IDA, "Then they ought to have come at ten."]],
+	await _asked("el_j_ida", [[IDA, "Norbert Plunkett. It's past eight. You're in your slippers."], [KID, "What time do you turn your porch light off, Miss Ida?"], [IDA, "Ten o'clock. On the dot."], [KID, "What if somebody comes at a minute PAST?"], [IDA, "Then they ought to have come at ten."]],
 		["\"He gets lost in the DARK.\"", "\"It's only one more minute.\"", "\"You could WATCH for him.\""],
 		[[[IDA, "...He does, doesn't he? He got lost in my hedge, in July. He was in there an hour. He was very polite about it."]], [[IDA, "And then it'd be one more after that, I suppose."], [KID, "No. Just the one. But every NIGHT."]], [[IDA, "I'm not a nosy person, Norbert."], [KID, "I know. That's why you'd be GOOD at it."]]])
 	await talk([[IDA, "Well. I'm up anyway. My Kevin's away, and I don't sleep."], [IDA, "Ten o'clock. And one more minute. I'll keep an eye on your side of the hedge."], [KID, "You could write it DOWN. So you don't forget."], [IDA, "...I've got a notebook. It's only for the sky."], [IDA, "I suppose there's room at the bottom."]])
@@ -262,7 +262,7 @@ func _wanda() -> void:
 	if G.did("el_j_wanda"):
 		g.bark("She's put it in the oven, with a plate on top. She wrote \"HOLD\" on it.")
 		return
-	await talk([[WANDA, "Hey, sugar. Does your mama know you're out?"], [KID, "She's on the PHONE. How many pies do you make?"], [WANDA, "Ten. It's all the tins I've got."], [KID, "And then you close?"], [WANDA, "When the tenth one's gone. Nine o'clock, most nights."], [KID, "What if somebody comes in after the TENTH one?"], [WANDA, "Then I say, \"Sorry, hon. You just missed it.\""]])
+	await talk([[WANDA, "Hey, sugar. Does your mama know you're out?"], [KID, "She's on the PHONE. How many pies do you make?"], [WANDA, "Ten. It's all the cans I've got."], [KID, "And then you close?"], [WANDA, "When the tenth one's gone. Nine o'clock, most nights."], [KID, "What if somebody comes in after the TENTH one?"], [WANDA, "Then I say, \"Sorry, hon. You just missed it.\""]])
 	var i := await pick("el_wanda", ["\"Don't say that. Don't EVER say that.\"", "\"You could make one more.\"", "\"He likes the CRUST.\""])
 	await talk([[[WANDA, "..."], [WANDA, "All right, baby. All right. I won't."]], [[WANDA, "I'd need another tin."], [KID, "I've got a colander."], [WANDA, "...We'll call that Plan B."]], [[WANDA, "Who does, hon?"], [KID, "My dad. He's only LATE."]]][i])
 	await talk([[WANDA, "I'll do one more. I'll put a plate on it, and I'll leave it in the oven. And I won't lock the door."], [KID, "What if somebody TAKES it?"], [WANDA, "Then I guess they needed it, sugar."]])
@@ -325,7 +325,7 @@ func _now() -> void:
 	await talk([["Mom", "And you never did come back up."], ["Norb", "I was LISTENING."], ["Mom", "I know you were."], ["Dad", "I saw the lights, you know."], ["Norb", "What?"], ["Dad", "From the store. You can see the whole town from up on Route 9. It goes dark at ten. That's how I knew what time it was."], ["Dad", "And that night it didn't. I thought, \"That's nice. Somebody down there's got somebody waiting up.\""], ["Norb", "You were in the LINE. You could SEE it."], ["Dad", "I was second, champ. I was NEARLY there."],
 		["Norb", "..."], ["Norb", "If I'd done TWELVE..."], ["Mom", "No. No, hon. You did just right."], ["Dad", "They kept a pie for me. For thirty years. Dale's been eating it, so it wouldn't go to waste."], ["Norb", "There's four plates. There's three of us."], ["Mom", "There's always one more. I've never known how to lay it any other way."]])
 	var i := await pick("el_after", ["\"Tell them they can stop now.\"", "\"Don't tell them why. Let them just DO it.\"", "\"Tell them all to keep going.\""])
-	await talk([[["Mom", "I did. When your father came home, I rang round. I said, \"He's back. You can stop at ten.\""], ["Norb", "What did they SAY?"], ["Mom", "They said, \"All right, Barb.\" And then Wanda put another pie in."]], [["Mom", "They'd only go shy."], ["Dad", "Best things in this town, nobody knows why they're doing them."]], [["Mom", "They will, hon. You couldn't stop them with a TRUCK."], ["Dad", "I'd like to see the one that says \"please\"."]]][i])
+	await talk([[["Mom", "I did. When your father came home, I called around. I said, \"He's back. You can stop at ten.\""], ["Norb", "What did they SAY?"], ["Mom", "They said, \"All right, Barb.\" And then Wanda put another pie in."]], [["Mom", "They'd only go shy."], ["Dad", "Best things in this town, nobody knows why they're doing them."]], [["Mom", "They will, hon. You couldn't stop them with a TRUCK."], ["Dad", "I'd like to see the one that says \"please\"."]]][i])
 	await talk([[null, "knock"], ["Norb", "...Who's THAT?"], ["Mom", "I don't know. But we've got a plate."]])
 	g.lock()
 	await g.ui.fade(1.0, 1.0)

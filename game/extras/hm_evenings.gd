@@ -28,7 +28,7 @@ const ODD := {
 		["wet", "THE VOWELS RAN", "\"P.S. I AM SORRY ABOUT THE NOTE. IT HAS BEEN IN THE RAIN. THE CONSONANTS WERE IN WATERPROOF INK. THE VOWELS WERE NOT.\"", "She's got two kinds of ink. The vowels have come OFF. That's all right. I read that way ANYWAY.",
 			[["Ms. Quill", "You managed the note."], ["Norb", "I only got one wrong. I thought it said \"DUST THE RILE\"."], ["Ms. Quill", "And did you?"], ["Norb", "I dusted EVERYTHING. In case one of them was riled."]]]],
 	"led": [["two", "THERE'S A FRIEND STAYING", "\"P.S. DUCHESS HAS A GENTLEMAN FRIEND STAYING. HE'S VERY WELL BEHAVED. YOU WON'T EVEN SEE HIM.\"", "There's two collars. There's TWO of them. One's in front of me. So where's... oh, he's BEHIND me.",
-			[["Lady With A Leash", "Did they get on?"], ["Norb", "They took it in TURNS. One had the blanket, and the other one had my belt."], ["Lady With A Leash", "That's Baron. He's shy, hon."], ["Norb", "I'm holding my trousers UP. How's that shy?"]]],
+			[["Lady With A Leash", "Did they get on?"], ["Norb", "They took it in TURNS. One had the blanket, and the other one had my belt."], ["Lady With A Leash", "That's Baron. He's shy, hon."], ["Norb", "I'm holding my pants UP. How's that shy?"]]],
 		["storm", "SHE DOESN'T LIKE THUNDER", "\"P.S. THERE'S A STORM COMING, HON. SHE'LL HIDE. SHE THINKS IF SHE CAN'T SEE IT, IT CAN'T SEE HER. DON'T TELL HER.\"", "She's INVISIBLE. And she's HIDING. I'll have to listen for the collar. It shakes when she does.",
 			[["Lady With A Leash", "How was she in the storm?"], ["Norb", "She was under the bed. I said it was only weather. She put her chin on my foot."], ["Norb", "I don't like it either."], ["Lady With A Leash", "She knows, hon. That's why she let you find her."]]]],
 	"jog": [["signs", "HE'S STARTED READING THE SIGNS", "\"P.S. I'M DOING WHAT THE SIGNS SAY TONIGHT! IT'S THE LAW! BUT I CAN ONLY GO LEFT! SO IF I RING, TELL ME HOW MANY LEFTS IT IS!\"", "It's just TURNING. You face a way, and you keep going left till you're facing the way you want.",
@@ -36,7 +36,7 @@ const ODD := {
 		["sort", "EVERYBODY ELSE'S MAIL", "\"P.S. THEY'VE STARTED SENDING ME THE NEIGHBORS' MAIL AS WELL! THERE WASN'T ANY ROOM FOR IT AT THEIRS! JUST PUT IT WITH WHOEVER IT SOUNDS LIKE!\"", "The addresses have rubbed off. I've got to work out whose it is from what it IS. That's not snooping. That's SORTING.",
 			[["Jogging Man", "You sorted it!"], ["Norb", "I know things about this street, now. The Sheriff gets a magazine about FISH. It's got a letters page. He's ON it."], ["Jogging Man", "Is there one for me?"], ["Norb", "There's a postcard. It's from you. You're having a lovely TIME."]]]],
 	"kid": [["opposite", "OPPOSITE NIGHT", "\"P.S. IT'S OPPOSITE NIGHT. IT'S BEEN OPPOSITE NIGHT SINCE BREAKFAST. I SAID HE COULDN'T. THAT WAS MY MISTAKE.\"", "Warm's cold. Cold's warm. If he says I'm FREEZING, I'm standing on it.",
-			[["Some Kid", "I had a terrible time. You were rubbish. Don't come back."], ["Norb", "..."], ["Norb", "I didn't like it either, kid."], ["Some Kid's Mom", "That's the nicest thing he's ever said to anybody."]]],
+			[["Some Kid", "I had a terrible time. You were terrible at it. Don't come back."], ["Norb", "..."], ["Norb", "I didn't like it either, kid."], ["Some Kid's Mom", "That's the nicest thing he's ever said to anybody."]]],
 		["moves", "HE KEEPS MOVING THEM", "\"P.S. HE'S WORKED OUT HE CAN HIDE THINGS TWICE.\"", "He moves them. While I'm LOOKING. That's not in the rules. ...I'd have done it, though.",
 			[["Some Kid", "You're good. I moved the rock four times."], ["Norb", "I know. I could hear you laughing."], ["Some Kid", "That was a decoy laugh."], ["Norb", "...It was a really good one."]]]]}
 const PEACHES := [Vector3(26.0, 0, 12.6), Vector3(27.6, 0, 11.2), Vector3(29.6, 0, 11.6), Vector3(31.2, 0, 10.0), Vector3(29.4, 0, 10.0), Vector3(26.6, 0, 8.2), Vector3(26.4, 0, 6.8), Vector3(31.0, 0, 7.4), Vector3(30.8, 0, 6.6)]
@@ -261,7 +261,7 @@ func stops(q: Dictionary, thing: String) -> bool:
 	if id == "sides" and q.a == q.b and not thing.ends_with("_" + q.get("first", "a")):
 		q.left -= 3.0
 		Sound.play("bonk", -6.0)
-		g.bark(["Wrong Peterson. He'd have been THRILLED. That's the problem.", "No. It's the OTHER one's turn. It says so.", "That's queue jumping. In his own HOUSE."].pick_random())
+		g.bark(["Wrong Peterson. He'd have been THRILLED. That's the problem.", "No. It's the OTHER one's turn. It says so.", "That's cutting in LINE. In his own HOUSE."].pick_random())
 		return true
 	if id == "home" and thing.ends_with("_b"):
 		var who: Person = g.place.folk["The Other Peterson"]
