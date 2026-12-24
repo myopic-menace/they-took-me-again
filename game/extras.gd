@@ -99,3 +99,11 @@ static func place(key: String, p: Place) -> void:
 
 static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 	return having("prop").any(func(f: GDScript) -> bool: return f.call("prop", kind, m, o))
+
+
+static func hat(which: String, m: Kit.Mesher, y: float) -> bool:
+	return having("hat").any(func(f: GDScript) -> bool: return f.call("hat", which, m, y))
+
+
+static func medal(id: String) -> bool:
+	return having("medal").any(func(f: GDScript) -> bool: return f.call("medal", id))

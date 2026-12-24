@@ -428,6 +428,7 @@ func _brim(m: Kit.Mesher, y: float, c: Color, band: Color, pat := 15, glow := 0.
 
 
 func _hat(m: Kit.Mesher, hat: String, y: float) -> void:
+	if Extras.hat(hat, m, y): return
 	match hat:
 		"dayfedora": _brim(m, y, Color("e8dcc0"), Color("5a7a9a"))
 		"camofedora":
