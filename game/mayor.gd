@@ -67,7 +67,7 @@ func folk() -> void:
 				var box := p.put("ballotbox", 95.4, 35.4, 0, {}, {"free": true})
 				p.set_meta("ballotbox", box)
 	elif G.place == "fair":
-		p.person("Some Kid", 31.0, 44.6, 300, "stand", KID)
+		p.person("Some Kid", 29.8, 43.2, 300, "stand", KID)
 		if G.did("m_shook") and not G.did("m_refused"):
 			p.person("Agent Taupe", 59.0, 17.4, 90)
 		if G.did("m_forgiven"):

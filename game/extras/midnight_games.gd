@@ -6,6 +6,9 @@ class Hud extends Control:
 	func _init() -> void:
 		set_anchors_preset(Control.PRESET_FULL_RECT)
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_to_group("corner")
+
+	func low() -> float: return 0.0 if Midnight.night.is_empty() else 220.0
 
 	func _process(_dt: float) -> void:
 		if Midnight.night.is_empty() or G.place != Midnight.LOT or not Game.me.playing:

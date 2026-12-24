@@ -111,7 +111,6 @@ func _refit() -> void:
 	for l: Control in [case_tag, case_label, case_sub]: l.custom_minimum_size.x = 380 * k - 18
 	for b: Control in [goal_box, case_box]: b.set_deferred("size", Vector2.ZERO)
 	clock.offset_left = -300 * k
-	moods.offset_top = 54 if k == 1.0 else 60
 	toasts.offset_right = 20 + 420 * k
 	way_out.offset_left = -520 * k
 	talk.offset_left = -520 if k == 1.0 else -620
@@ -896,6 +895,15 @@ func _process(dt: float) -> void:
 		l.position = Vector2(clampf(p.x - l.size.x / 2, 8, size.x - l.size.x - 8), clampf(p.y - l.size.y, 8, size.y - l.size.y - 8)).round()
 		if prompt.visible and Rect2(l.position, l.size).intersects(prompt.get_rect().grow(6)):
 			l.position.y = maxf(8.0, prompt.position.y - l.size.y - 2.0)
+		for c: Array in barks: # two people talking at once, one over the other and not on top of each other
+			if c == b: break
+			if Rect2(l.position, l.size).intersects(c[1].get_rect()): l.position.y = maxf(8.0, c[1].position.y - l.size.y)
+		for box_: Control in [goal_box, case_box]:
+			if box_.visible and Rect2(l.position, l.size).intersects(box_.get_rect()): l.position.y = box_.position.y + box_.size.y + 4.0
+		if talk.visible and l.get_rect().intersects(talk.get_global_rect()): l.position.y = maxf(8.0, talk.global_position.y - l.size.y - 4.0) # not half behind what's being said
+	var low := 60.0 if Settings.large else 54.0 # some missions keep something of their own in that corner
+	for h: Control in get_tree().get_nodes_in_group("corner"): low = maxf(low, h.low())
+	moods.offset_top = low
 	var under := over.get_child_count() > 0
 	var full := under or talk.visible and Settings.large and toasts.get_combined_minimum_size().y > talk.global_position.y - 20.0 # the news waits till there's room for it
 	toasts.visible = not full

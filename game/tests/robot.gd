@@ -168,6 +168,15 @@ func _opening() -> void:
 	if most > 24: fail("%d new cases at once" % most)
 	for id: String in Pace.news():
 		if not Pace.open(id): fail("never told about " + id)
+	var was: Dictionary = G.cases # it's what he's found that opens the last one, and not how much he's closed
+	G.cases = {"bingo": -1}
+	for c: Dictionary in Cases.LIST:
+		if not Story.ENDS.has(c.id): G.cases[c.id] = -1
+	G.cases.erase("last")
+	if s._enough(): fail("The Board comes from cases that have nothing to do with it")
+	for k: String in Story.ENDS.keys().slice(0, Story.ENOUGH): G.cases[k] = -1
+	if not s._enough(): fail("%d loose ends aren't enough for The Board" % s.ends().size())
+	G.cases = was
 	var n := 0
 	for party in 2: # and every case turns up, whatever he does first
 		while not _fresh().is_empty() and n < 500:
@@ -1214,12 +1223,6 @@ func _process(dt: float) -> void:
 		print("ROBOT DONE")
 		Game.leave()
 		return
-	if "--hurry" in OS.get_cmdline_user_args() and g.can_hurry() and not g.story.case_trip().is_empty():
-		var trip := g.story.case_trip()
-		print("ALL THE WAY ", trip)
-		await g.far(trip[0], trip[1])
-		if G.place != trip[0]: fail("the map went astray: %s" % [trip])
-		return
 	if to != aim:
 		aim = to
 		stuck = 0.0
@@ -1255,9 +1258,6 @@ func _process(dt: float) -> void:
 			if not g.story.usable(to):
 				fail("not usable: " + to)
 			g.use(to)
-	elif g.route.is_empty() and "--hurry" in OS.get_cmdline_user_args() and g.can_hurry() and q.at.distance_to(g.norb.position) > 14.0:
-		print("HURRY ", to)
-		g.hurry(to)
 	elif g.route.is_empty():
 		g.route = g.place.path(g.norb.position, q.at)
 		if g.route.is_empty():

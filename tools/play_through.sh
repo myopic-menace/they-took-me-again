@@ -17,7 +17,7 @@ parts=(
   "ending1 --from=after --cases --half=1"
   "ending2 --from=after --cases --half=2"
   "ending3 --from=after --cases --half=3"
-  "ending4 --from=after --cases --half=4 --hurry"
+  "ending4 --from=after --cases --half=4"
   "cases1 --from=bill --until=tail --cases --half=1"
   "cases2 --from=bill --until=tail --cases --half=2"
   "cases3 --from=bill --until=tail --cases --half=3"

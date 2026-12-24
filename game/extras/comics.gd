@@ -615,12 +615,13 @@ static func cover(m: Mini, r: Rect2, id: String, shut := false) -> void:
 	hero(m, r.position + Vector2([75, 92, 70, 52, 84, 75][n - 1] * u, r.size.y - 12 * u), u * big, k, 1.0 if n % 2 else 0.0)
 	var words: String = q[0]
 	var px := 26.0 if words.length() < 13 else (19.0 if words.length() < 19 else 14.0)
-	m.draw_rect(Rect2(r.position, Vector2(r.size.x, 38 * u)), Color(q[3]) if k != "tales" else Color("8ad88a"))
+	var band := Color(q[3]) if k != "tales" else Color("8ad88a")
+	m.draw_rect(Rect2(r.position, Vector2(r.size.x, 38 * u)), band)
 	var lines := [words] if words.length() < 19 else [words.left(words.rfind(" ", words.length() / 2 + 2)), words.substr(words.rfind(" ", words.length() / 2 + 2) + 1)]
 	for i in lines.size():
 		var w := Kit.title.get_string_size(lines[i], HORIZONTAL_ALIGNMENT_LEFT, -1, 100).x
 		var s := minf(px * u, 136.0 * u / w * 100.0)
-		m.middle(Vector2(r.get_center().x, r.position.y + (28 if lines.size() == 1 else 16 + i * 17) * u), lines[i], maxi(5, int(s)), Color("1c1a1e"), Kit.title)
+		m.middle(Vector2(r.get_center().x, r.position.y + (28 if lines.size() == 1 else 16 + i * 17) * u), lines[i], maxi(5, int(s)), Color("1c1a1e") if band.get_luminance() > 0.25 else Color("f4ecd8"), Kit.title)
 	m.draw_circle(r.position + Vector2(18, 54) * u, 12 * u, Color("f4ecd8"))
 	m.middle(r.position + Vector2(18, 59) * u, str(n), maxi(6, int(16 * u)), Color("c83a34"), Kit.title)
 	if u > 0.9:

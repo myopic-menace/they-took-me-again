@@ -294,7 +294,7 @@ func finish() -> void:
 		if n.has_meta("wall") and r >= 0:
 			var side := absf(n.basis.z.normalized().x) > 0.7
 			hang = [rooms[r].house, 1 if side else 0, roundi(n.position.x if side else n.position.z)]
-		_indoors.append([n, cell(at), hang])
+		_indoors.append([n, cell(at), hang, n.find_children("*", "Label3D", true, false).map(func(l: Label3D) -> Array: return [l, l.modulate])])
 	if snow:
 		var im := Image.create(w, d, false, Image.FORMAT_R8)
 		for z in d:
@@ -809,11 +809,16 @@ func _hide_unseen() -> void:
 		var n: Node3D = q[0]
 		var c: Vector2i = q[1]
 		var on := false
+		var lit := 0 # how well the best of it can be seen
 		for o: Vector2i in [Vector2i.ZERO, Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
 			var z := c + o
 			if z.x >= 0 and z.y >= 0 and z.x < w * 2 and z.y < d * 2 and _img[z.y * w * 2 + z.x] >= (40 if room_at[(z.y >> 1) * w + (z.x >> 1)] >= 0 or key == "lint" else 300):
 				on = true
-				break
+				lit = maxi(lit, _img[z.y * w * 2 + z.x])
+				if q[3].is_empty() or lit == 255: break
+		if on and key != "lint": # writing isn't painted like the rest, so it has to be told that it's in the dark
+			for l: Array in q[3]:
+				if is_instance_valid(l[0]): (l[0] as Label3D).modulate = Color((l[1] as Color) * (lit / 255.0), l[1].a)
 		if on and q[2] != null and q[2][0] == inside_house and inside >= 0:
 			var r: Rect2i = rooms[inside].rect
 			on = q[2][2] <= (r.position.y if q[2][1] == 0 else r.position.x)
@@ -844,8 +849,7 @@ func _find_writing() -> void:
 	hush(false)
 	_writing.clear()
 	if not sky: return
-	for n: Node3D in find_children("*", "Label3D", true, false) + find_children("*", "MeshInstance3D", true, false):
-		if n is MeshInstance3D and (Prints.paper == null or n.material_override != Prints.paper): continue
+	for n: Node3D in find_children("*", "Label3D", true, false):
 		if room_of(n.global_position + n.global_basis.z.normalized() * 0.3) < 0: _writing.append(n)
 
 
@@ -883,6 +887,7 @@ func enter(at: Vector3) -> void:
 func reveal() -> void:
 	for q: Array in _indoors:
 		(q[0] as Node3D).visible = true
+		for l: Array in q[3]: (l[0] as Label3D).modulate = l[1]
 	_img.fill(255)
 	for t in _tex:
 		t.update(Image.create_from_data(w * 2, d * 2, false, Image.FORMAT_R8, _img))

@@ -893,7 +893,9 @@ class Book extends Paper:
 			for r: Rect2 in [L, R]: draw_line(r.position + Vector2(14, 74 + i * 28), r.position + Vector2(422, 74 + i * 28), Color(0.4, 0.55, 0.8, 0.22), 1.0)
 		hand(L.position + Vector2(26, 46), "PAGE %d" % (Workshop.ORDER.find(k) + 1), 30)
 		_sketch(k, L.position + Vector2(218, 190))
-		hand(L.position + Vector2(26, 356), q.dad, 27)
+		var px := 27
+		while px > 18 and Kit.hand.get_multiline_string_size(q.dad, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > L.size.x - 48.0: px -= 1 # he wrote right up to the fold
+		hand(L.position + Vector2(26, 356), q.dad, px)
 		hand(R.position + Vector2(24, 46), (q.name as String).to_upper(), 28, Color("8a2a2a"), 400)
 		if made:
 			hand(R.position + Vector2(24, 104), "Built it.", 30, Color("2a6a3a"))

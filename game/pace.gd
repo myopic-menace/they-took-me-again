@@ -27,7 +27,6 @@ const QUIET := 5.0 # and it doesn't talk over anybody
 const NEWS := {
 	"more": {"new": true, "when": ["sheriff", 1], "say": ["There's always another case", "They turn up in The Files ({board}) as you go. Pick one there and the arrow leads to it."]},
 	"track": {"when": ["parts", 1], "say": ["I can pick what I'm working on", "{board} opens The Files. {use} on the main story, a case or a mission, and the green arrow leads to that one."], "c": "7ddc78"},
-	"hurry": {"when": ["pants", 1], "flag": "hurry_tip", "say": ["Tired of walking?", "Open the map ({map}), then press {use} to skip straight to where you're going."], "c": "7ddc78"},
 	"ch7": {"when": ["after", 999], "case": "ch7", "say": ["You've got mail", "It's on the computer, in the basement. It isn't a coupon."]},
 	"daily": {"when": ["post", 3], "in": "basement", "thing": "daycal", "say": ["The calendar's got a new page", "A conspiracy a day, by the radio. One small case, and a different one every day you play."]}}
 
@@ -167,7 +166,6 @@ static func tick(g: Game, dt: float) -> void:
 			told[id] = 1
 			continue
 		if q.has("case") and Cases.next(q.case).is_empty() or not open(id) or q.has("in") and q["in"] != g.place.key or q.has("thing") and not g.place.things.has(q.thing) or q.has("after") and not (G.extra.get(q.after[0], {}) as Dictionary).get(q.after[1], false): continue
-		if id == "hurry" and not (g.can_hurry() and g.story.now.has("goal")): continue
 		told[id] = 1
 		g.ui.toast(q.say[0], (q.say[1] as String).format({"map": Controls.key("map"), "use": Controls.key("use"), "board": Controls.key("board")}), Color(q.get("c", "ffd166")))
 		box()["next"] = G.seconds + GAP
