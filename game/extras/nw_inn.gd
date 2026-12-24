@@ -16,7 +16,7 @@ const RINGS := [
 	[7, "Don't come in! There's nobody here! Leave something COLD, for the... for the nobody!", "ice", "The nobody thanks you."],
 	[4, "There's a man asleep on my side! He's ME, he's my husband, he's got them ALL!", "pillow", "Oh, that's better. I'll put it over his face. NEXT to his face."],
 	[3, "It's me again! I'm wet AGAIN!", "towel", "I don't know how it keeps happening. I'm not even WASHING."],
-	[5, "The soap's a shell! I set it on the windowsill. I need one to USE!", "soap", "This one's for the sink."]]
+	[5, "I ate the soap! I thought it was a MINT! I need another one, for the usual reason!", "soap", "It's not bad, is it? For a mint."]]
 
 const POOL := [
 	[1, "There's a draft! It's coming in where my HAIR was!", "pillow", "I'll wear it. I'll wear it like a hat."],

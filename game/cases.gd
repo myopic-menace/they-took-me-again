@@ -94,7 +94,7 @@ const TOWN := [
 
 	{"id": "birds", "from": 2, "title": "The Pigeon Is Watching", "lead": "Birds aren't real. I've said it for years. But this one's not even trying.",
 		"stops": [
-			{"at": "pigeon", "hint": "He sits in the town square. He's been there since spring.", "talk": [["Norb", "Hello, \"bird\". Nice \"feathers\"."], ["Norb", "It's got a screw in its neck. It's humming. It's got a sticker that says \"IF FOUND, DON'T\"."]]},
+			{"at": "pigeon", "hint": "Take a look at the pigeon in the town square. He's been there since spring.", "talk": [["Norb", "Hello, \"bird\". Nice \"feathers\"."], ["Norb", "It's got a screw in its neck. It's humming. It's got a sticker that says \"IF FOUND, DON'T\"."]]},
 			{"at": "parts", "hint": "Somebody bought those parts at Circuit Barn.", "talk": [["Norb", "Tiny motors. Sold out. Tiny cameras. Sold out. Bag of feathers, HALF PRICE?"], ["Kiran", "Those are for... crafts."], ["Norb", "What KIND of crafts, Kiran? AIRCRAFTS?"]]}],
 		"at": "@Kiran", "hint": "Put it to Kiran.", "talk": [["Norb", "Say it. Say what we both know about birds."], ["Kiran", "What do we both know about birds?"]],
 		"q": ["Every bird is a drone", "One bird is a drone", "I'm a drone"], "right": 1,
@@ -262,7 +262,7 @@ const TOWN := [
 		"stops": [
 			{"at": "radio", "place": "basement", "hint": "Listen in, on the rig in the basement.", "talk": [["Norb", "There. Under my show. Listen."], ["The Numbers", "...and the Tillerys had FOUR bags out, and one of them was clinking."], ["Norb", "She's on MY frequency. She's JAMMING me. I need to get up high, with an antenna, and find out where she IS."]]},
 			{"at": "hillscope", "place": "hill", "hint": "WPUD Hill. Highest point in the county. The Number 9 goes up there. Set up by the overlook.", "talk": [["Norb", "Okay. One loop antenna. One hill. One man who's had two sodas."]], "mini": "hunt", "then": [["Norb", "It's NEXT DOOR. It's coming from NEXT DOOR TO MY HOUSE."], ["Norb", "I live next door to a PIRATE."]]}],
-		"at": "@Mrs. Hendershot", "hint": "Go next door to your house. Bring the map.", "talk": [["Norb", "\"Ida At Night.\" Eleven till late. That's YOU."], ["Mrs. Hendershot", "I've been on the air since 1961, Norbert. You're on MY frequency."]],
+		"at": "@Mrs. Hendershot", "hint": "Go to the house next door to mine. Bring the map.", "talk": [["Norb", "\"Ida At Night.\" Eleven till late. That's YOU."], ["Mrs. Hendershot", "I've been on the air since 1961, Norbert. You're on MY frequency."]],
 		"q": ["\"You're jamming me for the GOVERNMENT!\"", "\"How many listeners have you GOT?\"", "\"Nobody listens to trash days!\""], "right": 1,
 		"wrong": ["The government's on Wednesdays. Recycling.", "", "Then how did you know what it was about?"],
 		"after": [["Mrs. Hendershot", "Four hundred. Four hundred and one, when Mr. Pickles is in."], ["Norb", "FOUR HUNDRED? I've got..."], ["Mrs. Hendershot", "Two. And one's your mother. I know, dear. I'm the one who told her how to find it."], ["Norb", "..."],
@@ -451,7 +451,7 @@ const TOWN := [
 			{"at": "exmat", "place": "pudding", "hint": "Five stamps. Back on the mat.", "talk": [["Norb", "Halfway. I've never been halfway to ANYTHING."]], "beam": true, "story": "ex_door"},
 			{"at": "exmat", "place": "pudding", "hint": "Six stamps. Back to the lawn mat.", "talk": [["Norb", "I wiped my feet. On the mat. Before I stood on it. I don't know how mats WORK."]], "beam": true, "story": "ex_fetch"},
 			{"at": "exmat", "place": "pudding", "hint": "Seven stamps. Back to the lawn mat.", "talk": [["Norb", "Mrs. Hendershot's watching. I'm just a man, on a MAT, Ida."]], "beam": true, "story": "ex_leave"},
-			{"at": "exmat", "place": "pudding", "hint": "Eight stamps. Stand on the lawn mat. My DENT.", "talk": [["Norb", "I've brought snacks. Last time, there was only green."]], "beam": true, "story": "ex_hide"},
+			{"at": "exmat", "place": "pudding", "hint": "Eight stamps. Back to the lawn mat. It's got a dent in it now. It's ME.", "talk": [["Norb", "I've brought snacks. Last time, there was only green."]], "beam": true, "story": "ex_hide"},
 			{"at": "exmat", "place": "pudding", "hint": "Nine stamps. Back to the mat. Next one's FREE.", "talk": [["Norb", "This is it. Number ten. I've never finished a punch card in my LIFE. The sandwich place closed on purpose."]], "beam": true, "story": "ex_free"}],
 		"at": "pc", "place": "basement", "hint": "Write it up on the basement computer. The world's got a right to KNOW.", "talk": [["Norb", "Ten experiments. I've seen the clipboard. I've HELD the clipboard. I know what they're after."]],
 		"q": ["Our secrets, for the INVASION", "Our tenders", "They just wanted to know what it's LIKE"], "right": 2,

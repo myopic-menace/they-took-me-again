@@ -323,7 +323,7 @@ class Dial extends Mini:
 # ================================================================ the bleep button
 class Bleep extends Mini:
 	## The story goes by, one word at a time. Bleep the ones the whole town mustn't hear.
-	const STORY := "When Norbert was four he wore a *cape to the bank and he told the teller he was a *detective and then he wrote *CLASSIFIED on the deposit slip so they gave him a *lollipop and he led a *parade through the whole police department with a *colander on and the mayor said that is a very *serious boy and he still has the *photograph in his *wallet"
+	const STORY := "When Norbert was four he wore a *bonnet to the bank and he told the teller he was a *princess and then he asked the manager for a *cuddle so we wrapped him in a *tablecloth and he sang the *bathtub song to the whole police department with a *colander on and the mayor said that is a very *small boy and he still has the *photograph in his *wallet"
 	var words: Array = [] # [word, where it is, bad, bleeped, passed]
 	var x := 0.0
 	var hits := 0
