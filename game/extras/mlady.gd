@@ -17,7 +17,7 @@ const MEDALS := {"ml_club": ["The Golden Napkin", "I sat with ALL of them. I ask
 const LEARN := [
 	["ml_hat", "Lessons: the hat", "The Sheriff wears a hat to WORK. Nobody laughs. I want to know how.", "@Sheriff Buckley"],
 	["ml_talk", "Lessons: small talk", "Mrs. Hendershot can talk for an HOUR. I've timed it from behind the hedge.", "@Mrs. Hendershot"],
-	["ml_gift", "Lessons: something to bring", "The Gulp 'n' Go does gifts. They're next to the antifreeze.", "@Kiran"]]
+	["ml_gift", "Lessons: something to bring", "Circuit Barn does gifts. They're next to the BATTERIES.", "@Kiran"]]
 ## Who's at supper: what they do, how quick the plate goes cold, how much they look at him, and what they say.
 ## What they say is [what sort, the words]: 0 they're telling him something, 1 they've stopped, 2 they've asked him.
 const FOLK := {
