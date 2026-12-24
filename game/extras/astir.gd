@@ -5,7 +5,6 @@ extends RefCounted
 ##
 ## Who, over what, and who's really to blame are dealt out afresh, from the town's own seed.
 ## Others can ask how somebody feels about him, likes("Wanda"), from -3 to 3, and change it, nudge("Wanda", 1).
-## Sandbox mode turns it up or down: dial("nosy"), dial("strange"), dial("unlucky"). 1 is ordinary, 0 is none.
 
 const TURN := 210.0 # seconds
 static var _part := -1 # of the day, when he last looked
@@ -115,7 +114,6 @@ static var _shown: Array = [] # who's been moved, for this place
 
 static func box() -> Dictionary: return Extras.box("astir")
 static func num(k: String) -> int: return int(box().get(k, 0))
-static func dial(k: String) -> float: return float(Extras.box("sandbox").get(k, 1.0))
 
 
 static func _sub(k: String) -> Dictionary:
@@ -203,7 +201,7 @@ static func turn() -> void:
 			_tie(q.a, q.b, -2)
 			note("%s and %s never did sort out %s. They cross the road now. Both of them. To the same side." % [q.a, q.b, _row(q.id)[1]])
 	var free: Array = FOLK.filter(func(w: String) -> bool: return row_of(w).is_empty())
-	if _list("rows").size() < 2 and free.size() > 3 and r.randf() < 0.55 * dial("nosy"): _start(r, free)
+	if _list("rows").size() < 2 and free.size() > 3 and r.randf() < 0.55: _start(r, free)
 	elif free.size() > 1:
 		var a: String = free[r.randi() % free.size()]
 		free.erase(a)
@@ -217,7 +215,7 @@ static func turn() -> void:
 		used.append(i)
 		note(fill(WENT[i][0], a, b))
 		_tie(a, b, WENT[i][1])
-	if r.randf() < 0.14 * dial("strange"): note(ODD[r.randi() % ODD.size()])
+	if r.randf() < 0.14: note(ODD[r.randi() % ODD.size()])
 	# nobody stays cross with him for ever
 	if n % 5 == 0:
 		for w: String in FOLK:

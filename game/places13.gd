@@ -29,7 +29,7 @@ static func lint(p: Place) -> void:
 	for q: Array in [[5.4, 6.6, 1.5], [27.6, 8.4, 1.2], [5.6, 38.0, 2.2], [12.4, 39.0, 1.5], [21.6, 38.6, 1.9], [27.6, 36.6, 1.3], [28.0, 14.2, 0.9], [4.8, 28.8, 1.2]]: p.put("t_lint", q[0], q[1], q[0] * 40, {"r": q[2]})
 	p.put("t_lint", 17.2, 34.6, 0, {"r": 1.1}, u("lt_fluff", "A hill", "It's lint. It's all lint. It goes down for YEARS. That layer's the nineties."))
 	p.put("t_battery", 21.8, 33.0, 0, {}, u("lt_battery", "A battery", "It's as big as a barrel. I could power my whole BODY."))
-	p.put("t_puff", 24.0, 32.0, 0, {}, u("lt_puff", "A sugar puff", "It's the size of my head. I'm not proud. I've LICKED it."))
+	p.put("t_puff", 24.0, 32.0, 0, {}, u("lt_puff", "A sugar puff", "It's the size of my head. I've measured. I've put my HAT on it."))
 	p.put("t_puff", 9.4, 36.0, 70)
 	p.put("t_pencil", 12.6, 35.8, 24)
 	p.put("t_die", 7.8, 32.2, 0, {"t": "20"}, u("lt_die", "A die", "It's a TWENTY. It's been sat here, being a twenty, for years. With nobody LOOKING."))
