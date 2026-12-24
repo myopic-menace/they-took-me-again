@@ -47,7 +47,7 @@ const LOTS := {
 	"u1": "locked", "u2": "home", "u3": "locked", "u4": "locked", "u5": "locked", "u6": "home:plants", "u7": "locked", "u8": "locked", "u9": "locked", "u10": "food:bb",
 	"y1": "locked", "y2": "locked", "y3": "home:ball", "y4": "locked", "y5": "locked", "y6": "locked", "y7": "home:dot", "y8": "locked", "y9": "locked", "y10": "locked",
 	"w1": "locked", "w2": "locked", "w3": "locked", "w4": "home:kiran", "w5": "locked", "w6": "home:hide", "w7": "locked",
-	"m1": "home", "m2": "locked", "m3": "locked", "m4": "locked", "m5": "home:wanda", "m6": "locked", "m7": "locked",
+	"m1": "home", "m2": "locked", "m3": "locked", "m4": "locked", "m5": "home:wanda", "m6": "locked", "m7": "green",
 	"g1": "locked", "g2": "home", "g3": "locked", "g4": "locked", "g5": "locked", "g6": "home", "g7": "locked",
 	"b1": "locked", "b2": "locked", "b3": "home:boxes", "b4": "locked", "b5": "locked", "b6": "locked", "b7": "home:lava",
 	"c1": "home:table", "c2": "locked", "c3": "locked", "c4": "green", "c5": "locked", "c6": "locked", "c7": "locked",
@@ -162,6 +162,8 @@ static func build(p: Place) -> void:
 		p.ground(q[2], q[1], q[3] - q[2], 4, ROAD, 7)
 		for i in range(q[2] + 2, q[3], 6): p.put("zebra", i + 1.0, q[1] + 2.0, 90, {"w": 0.12, "c": "b8ac5a"}, {"free": true, "s": 0.3})
 	for q: Array in _pieces(LANES): p.ground(q[1], q[2], 4, q[3] - q[2], ROAD, 7)
+	for q: Array in lots(): # it's all sidewalk, downtown
+		if q[0] == (q[0] as String).to_upper() and q[0][0] not in ["U", "Y", "W"]: p.ground(corner(q[0]).x, corner(q[0]).y + 11, 12, 3, WALK, 13)
 	_furnish(p)
 	for k: String in SPOTS:
 		if SPOTS[k][2] <= STAGE: p.spots[k] = Vector3(SPOTS[k][0], 0, SPOTS[k][1])

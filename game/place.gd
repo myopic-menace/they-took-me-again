@@ -296,6 +296,7 @@ func finish() -> void:
 	for i in 2:
 		_tex.append(ImageTexture.create_from_image(Image.create_from_data(w * 2, d * 2, false, Image.FORMAT_R8, _img)))
 	for n: Node3D in _still.get_children():
+		var over := false
 		if n.has_meta("wall") and room_of(n.position + n.basis.z.normalized() * 0.3) < 0:
 			var back := room_of(n.position - n.basis.z.normalized() * 0.3)
 			if back >= 0:
@@ -303,7 +304,10 @@ func finish() -> void:
 		var big: Vector3 = n.get_meta("size", Vector3.ZERO)
 		if sky and n.position.y >= 2.9 and not n.has_meta("wall"): # up over the door, and gone when the roof is
 			for id: String in houses:
-				if houses[id].roof != null and Rect2(houses[id].rect).grow(0.6).has_point(Vector2(n.position.x, n.position.z)): _outdoors.append([n, id])
+				if houses[id].roof != null and Rect2(houses[id].rect).grow(0.6).has_point(Vector2(n.position.x, n.position.z)):
+					_outdoors.append([n, id])
+					over = true
+		if over: continue # on the roof, not in the room under it
 		if sky and big.x >= 2.0 and big.y >= 2.0 and room_of(n.position) < 0: # a stall by the front wall would hide the rooms behind it
 			for id: String in houses:
 				var f := Rect2(houses[id].rect)

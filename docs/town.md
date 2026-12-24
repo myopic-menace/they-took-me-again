@@ -40,3 +40,7 @@ there's a house (`p.house` or `Closed.building`) inside it.
 
 Something that has to turn up somewhere in the new streets gets a place in `Streets.SPOTS`, by its own name, and finds it as
 `p.spots["its_name"]`. Nothing else goes there. `res://tests/reach.gd` fails if he can't walk to one.
+
+## The landmarks
+`extras/landmarks.gd`: the church, the lodge, the trailer park, the corn with the circles in it, and the three factories. `ON` says which of the GROUNDS each is on.
+The factories, the trailers, the back of the church and the inside of the lodge never open, and there's nothing in the game that will. No case goes there.
