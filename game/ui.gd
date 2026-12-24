@@ -700,14 +700,9 @@ func look_at_view(pic: Texture2D, secs: float) -> void:
 	view.texture = pic
 	view.pivot_offset = size / 2
 	view.scale = Vector2.ONE * 1.06
-	create_tween().tween_property(view, "scale", Vector2.ONE, secs)
 	var t := create_tween()
 	t.tween_property(view, "modulate:a", 1.0, 0.35)
-<<<<<<< Updated upstream
 	t.parallel().tween_property(view, "scale", Vector2.ONE, maxf(0.35, secs - 0.4)) # it's all gone when secs are up
-=======
-	t.tween_interval(maxf(0.0, secs - 0.35 - 0.4))
->>>>>>> Stashed changes
 	t.tween_property(view, "modulate:a", 0.0, 0.4)
 	await t.finished
 	view.texture = null
