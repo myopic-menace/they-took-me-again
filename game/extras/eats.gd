@@ -69,10 +69,12 @@ static func put_up(p: Place, id: String, x: int, z: int) -> void:
 	var wide: int = i.get("front", s.x) # the part he gets into, if there's more of it to the west
 	x += s.x - wide
 	var mid := x + wide / 2
+	if id != "mt": p.ground(mid - 1, z + s.y, 3, 3, Places.WALK, 13)
 	p.house(h, x, z, wide, s.y, {"c": i.wall, "p": i.get("brick", 2), "rc": i.get("roof", "4a4448"), "roof": "flat"})
 	p.room(h, i.name, x, z + back, wide, s.y - back, Color(i.floor), i.get("floor_p", 1), Color(i.paint), i.get("paint_p", 0))
 	if back > 0: Closed.area(p, h, Rect2i(x, z, wide, back), {"door": [x + int(i.back.at), z + back, 0], "id": h + "_back", "c": i.trim}.merged(i.back))
 	p.door(mid, z + s.y, 0, {"id": h + "_door", "name": i.name, "c": i.trim})
+	p.put("et_mat", mid + 0.5, z + s.y + 0.05, 0, {"c": i.trim}, {"free": true}).set_meta("wall", true)
 	if i.get("windows", true):
 		p.window(x + 1, z + s.y, 0, maxi(1, wide / 2 - 2))
 		p.window(mid + 2, z + s.y, 0, maxi(1, wide / 2 - 3))
@@ -265,7 +267,7 @@ const MEDALS := {
 	"et_rack": ["Behind No Eight", "I've cleared every table he's got. It's only ANGLES. I've been saying that about everything.", "Clear every one of Chalky's tables at Behind the Eight."],
 	"et_fizz": ["Fully Carbonated", "Fifteen sodas. I've gone up a hat size.", "Try every mix at Fizzy's."],
 	"et_menu": ["Off The Menu", "I know all four words. I can't tell you. It took me MONTHS to be somebody who can't tell you.", "Order everything on the secret menu at Bun Intended."],
-	"et_films": ["Silent Movie", "Four films. Four whole bags. Nobody turned ROUND.", "Finish your popcorn at every film at The Bijou-ish, without being shushed."]}
+	"et_films": ["Silent Movie", "Four films. Four whole bags. Nobody turned AROUND.", "Finish your popcorn at every film at The Bijou-ish, without being shushed."]}
 
 
 static func left() -> Array:

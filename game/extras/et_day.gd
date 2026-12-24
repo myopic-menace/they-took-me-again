@@ -22,7 +22,7 @@ const FACTS := ["The first pizza delivery was to a QUEEN. She didn't tip. It's n
 const TIPS := {
 	"Juan": [["Juan", "You eat next door too, my friend? It's OK. I'm not hurt."], ["Norb", "I'm keeping an eye on BOTH of you."], ["Juan", "Then ask her for one \"on the roof\". She'll know. You didn't hear it from the truck."]],
 	"Juniper": [["Juniper", "Do you ever go to Bunny's? The burger stand?"], ["Norb", "I've been SEEN there."], ["Juniper", "Say \"make it weep\". Just that. Then stand back a little."]],
-	"Amos": [["Amos", "I had a burger once. Changed me."], ["Norb", "Changed you HOW?"], ["Amos", "I ordered it \"like Tuesday\". Go to Bunny. Say it just like that. Don't smile."]],
+	"Amos": [["Amos", "I had a burger once. Changed me."], ["Norb", "Changed you HOW?"], ["Amos", "I ordered it \"like Thursday\". Go to Bunny. Say it just like that. Don't smile."]],
 	"Chalky": [["Chalky", "After closing, I get a burger. There's a word."], ["Norb", "A PASSWORD?"], ["Chalky", "\"Gone fishing.\" She'll look left. Then she'll look right. Then you eat."]]}
 
 
@@ -30,7 +30,7 @@ const TIPS := {
 class Pizza:
 	const INFO := {"name": "Slice of Lies", "sign": "SLICE OF LIES", "wide": 6.0, "who": "Paulie", "hours": [11, 23, "\"EVERYTHING ON THIS SIGN IS TRUE.\""], "stands": [6.6, 1.6, 0],
 		"wall": "a8483a", "trim": "2a5a3a", "floor": "d8c8b0", "floor_p": 5, "paint": "e8d0b0", "paint_p": 8, "roof": "4a2a28",
-		"shut": "Shut. \"BACK AT ELEVEN.\" One of those three words is a lie. That's how he GETS you.", "poor": "You're $%d short, pal. And that one's true.",
+		"shut": "Shut. \"BACK AT NOON.\" One of those three words is a lie. That's how he GETS you.", "poor": "You're $%d short, pal. And that one's true.",
 		"quiet": "Let me think up another one. Good lies take time. The bad ones, you just say.",
 		"verbs": {"et_oven": "Look into the oven", "et_slice": "Get a slice", "et_wall": "Read the wall"}}
 	const HELLO := [["Paulie", "Welcome! We've been here since 1911. We've got forty kinds. I'm wearing a wig."], ["Norb", "..."], ["Norb", "It's not the WIG."], ["Paulie", "Ooh. Which one, then?"], ["Norb", "There's six kinds on the board. I COUNTED them."],
@@ -42,16 +42,16 @@ class Pizza:
 		[["Norb", "You'd do well on the FORUM."], ["Paulie", "What do they do there?"], ["Norb", "It's like this. But with one true thing."]]]
 	## [two that are true, one that isn't, what he says once it's out]
 	const ROUNDS := [
-		["Honey never goes bad.", "A day on Venus is longer than its year.", "A goldfish only remembers for three seconds.", "They remember for MONTHS. That fish in the bank knows what I said about the bank."],
-		["An octopus has got three hearts.", "A banana's a berry, and a strawberry isn't.", "You only use ten percent of your brain.", "You use all of it. I've been saving mine for NOTHING."],
-		["The national animal of Scotland is the unicorn.", "A lot of flamingos is called a flamboyance.", "You can see the Great Wall from the Moon.", "It's too thin. It'd be like seeing one hair from two miles off. I've TRIED."],
-		["There was once a war that was over in under an hour.", "Cleopatra lived nearer to the Moon landing than to the building of the Great Pyramid.", "Napoleon was the shortest man in his army.", "He was AVERAGE. The English drew him small. That's how they win."],
+		["Honey never goes bad.", "Venus spins backward. Nobody told it.", "A goldfish only remembers for three seconds.", "They remember for MONTHS. That fish in the bank knows what I said about the bank."],
+		["A shrimp's heart is in its head.", "A banana's a berry, and a strawberry isn't.", "You only use ten percent of your brain.", "You use all of it. I've been saving mine for NOTHING."],
+		["The national animal of Scotland is the unicorn.", "A lot of pugs is called a grumble.", "Carrots help you see in the dark.", "That was a story, in the war, to hide the RADAR. They hid a machine behind a CARROT."],
+		["There was once a war that was over in under an hour.", "There were still mammoths about when the pyramids went up.", "Napoleon was the shortest man in his army.", "He was AVERAGE. The English drew him small. That's how they win."],
 		["There were sharks before there were trees.", "There's a forest in Utah that's all one tree.", "Lightning never strikes the same place twice.", "It hits the same tower twenty times a YEAR. It's got a favorite."],
-		["They used to sell ketchup as medicine.", "The dot on an \"i\" is called a tittle.", "Bulls get angry when they see red.", "They can't even SEE red. It's the waving. I'd be angry, too."],
+		["They used to sell ketchup as medicine.", "Maine is the only state with one syllable.", "Bulls get angry when they see red.", "They can't even SEE red. It's the waving. I'd be angry, too."],
 		["Oxford University's older than the Aztec Empire.", "There are earthquakes on the Moon.", "Chameleons change color to match the wall behind them.", "It's their MOOD. It's a lizard with its feelings on the outside. I couldn't live like that."],
 		["The fax machine's older than the telephone.", "It takes about two years to grow a pineapple.", "Toilets flush backwards in Australia.", "It's the shape of the BOWL. I called a man in Perth. He went and looked for me."],
 		["Cows have best friends.", "There are more ways to shuffle a deck of cards than there are atoms in the Earth.", "Bats are blind.", "They see FINE. They're just also shouting."],
-		["Butterflies taste with their feet.", "An ostrich's eye is bigger than its brain.", "An ostrich puts its head in the sand when it's scared.", "It's lying down. It's turning the EGGS. Everybody's been so rude."]]
+		["Butterflies taste with their feet.", "An ostrich's eye is bigger than its brain.", "A penny off a tall building goes right through a sidewalk.", "It FLUTTERS. I've been wearing a colander past the bank for nothing."]]
 
 	static func inside(p: Place, x: int, z: int) -> void:
 		p.put("bar", x + 6.4, z + 2.8, 0, {"w": 3.0, "c": "2a5a3a", "p": 8, "till": 1})
@@ -118,7 +118,7 @@ class Coffee:
 	const HELLO := [["Juniper", "Hi! What can I get you, and what's the name?"], ["Norb", "I'm not giving you my NAME."], ["Juniper", "It's only for the cup."], ["Norb", "That's what they'd put it ON."], ["Juniper", "OK. I'll write \"Man\"."],
 		["Norb", "...That's very discreet. Thank you."], ["Juniper", "Order for DAN?"], ["Norb", "..."], ["Norb", "I'm Dan."]]
 	const TALK := [
-		[["Norb", "Do you get them wrong on PURPOSE?"], ["Juniper", "I used to be a court reporter. I got every word right for eleven years."], ["Norb", "And?"], ["Juniper", "And now I don't have to."]],
+		[["Norb", "Do you get them wrong on PURPOSE?"], ["Juniper", "I used to be a court reporter. I got every word right for twelve years."], ["Norb", "And?"], ["Juniper", "And now I don't have to."]],
 		[["Juniper", "There's a man who's been on that laptop since we opened."], ["Norb", "What's he WRITING?"], ["Juniper", "It's a screenplay about a man in a coffee shop."], ["Norb", "How does it end?"], ["Juniper", "He's waiting to see."]],
 		[["Norb", "Is there any DECAF in here?"], ["Juniper", "Behind that door. It's under a sheet."], ["Norb", "Good. Keep it there."]],
 		[["Juniper", "Your mother came in. I wrote \"Mum\"."], ["Norb", "What did she say?"], ["Juniper", "She said, \"Close enough, dear,\" and she tipped."]]]
@@ -335,7 +335,7 @@ class Noodles:
 				await g.talk([["Vivian", "And your cookie."], ["Norb", COOKIES[(Eats.add("ch_ate") - 1) % COOKIES.size()]]])
 				G.save()
 			"et_cookies": await _write(s)
-			"et_fish": g.bark(["There's five of them. They all turned round at ONCE. They've had a meeting.", "One of them's got a little castle. He never goes in. He just wants people to know he's GOT it."].pick_random())
+			"et_fish": g.bark(["There's five of them. They all turned around at ONCE. They've had a meeting.", "One of them's got a little castle. He never goes in. He just wants people to know he's GOT it."].pick_random())
 		return true
 
 	static func _write(s: Story) -> void:
@@ -456,7 +456,7 @@ class Yard:
 		[["Norb", "Does the truck still GO?"], ["Juan", "Every night, at ten. I drive it home, and I park it, and I go in the house, and I miss it."]]]}
 	## [the words, what they get him, what he says]
 	const SECRET := {"Juan": ["On the roof", "It's the same burger, but she's put it on top of the bun. There's no top BUN. It's just out there, in the OPEN."], "Juniper": ["Make it weep", "It's all onion. It's onion the whole way down. I'm not crying. I'm being CLEANED."],
-		"Amos": ["Like Tuesday", "It's got no onions, no pickle, no sauce, and she handed it over without a word. That IS like Tuesday."], "Chalky": ["Gone fishing", "It's a fish. It's been a fish the entire TIME. She winked. I'm IN something."]}
+		"Amos": ["Like Thursday", "It's got no onions, no pickle, no sauce, and she handed it over without a word. That IS like Thursday."], "Chalky": ["Gone fishing", "It's a fish. It's been a fish the entire TIME. She winked. I'm IN something."]}
 	const HEAT := ["One. It's a tomato. It's a tomato that's had a nice DAY.", "Two. There's something at the back. It's knocking. It's being POLITE about it.", "Three. My hat's got warm. From the INSIDE.", "Four. I can hear colors. I can only hear the ONE. It's red.", "Five. I said a word. I don't know what LANGUAGE it was. Juan did. He took his cap off.", "Six. I've met my grandfather. He said it wasn't my time. He said to try a LIME.", "Seven. ...It's gone quiet. I can see the whole town. It's all connected. It's ALL CONNECTED. ...And then I had some milk."]
 
 	static func inside(p: Place, x: int, z: int) -> void:
