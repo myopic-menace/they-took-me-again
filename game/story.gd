@@ -999,6 +999,9 @@ func _way(p: String, a: String) -> String:
 		a = a.get_slice(":", 1)
 	var back: String = Extras.table("PLACES").get(G.place, {}).get("out", "") # a door in extras/ knows its own way out
 	if back != "" and p != G.place: return back
+	if p == "up_town" and G.place != p: # up the end of Maple Street
+		if G.place == "pudding": return "up_way"
+		p = "pudding"
 	if G.place == "under" and p != "under":
 		return "underup"
 	if p == "under" and G.place != "under":
