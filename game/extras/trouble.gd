@@ -568,6 +568,8 @@ class Fuses extends Mini:
 		for q: Array in l: n += int(q[1]) if q[2] == side else 0
 		return n
 
+	func helped() -> void: cap += 6
+
 	func step(dt: float) -> void: zap = maxf(0.0, zap - dt)
 
 	func _pull() -> void:

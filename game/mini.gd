@@ -100,6 +100,11 @@ func step(_dt: float) -> void:
 	pass
 
 
+## He's just been given extra help. Settings.by() is kinder from now on. This is for whatever was already worked out when it began.
+func helped() -> void:
+	pass
+
+
 ## The ways that go on by themselves while they're held, see steady.gd: for picking along a row or a board. A game where
 ## a direction answers, throws or turns something over leaves this alone, or holding it down would do it again.
 func rolls() -> Array:

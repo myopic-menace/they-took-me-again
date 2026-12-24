@@ -659,6 +659,56 @@ func small_games() -> void:
 	check(score[0] >= 0.5, "three frames of bowling finish, score %s" % score[0])
 
 
+## A few misses at a small game, and there's help to be had with that one, for as long as he likes.
+func helped(run: Callable) -> void:
+	var timing := func() -> Mini: return Mini.Timing.new({"title": "A TEST", "rounds": [["Now.", 0.2, 1.0], ["Now.", 0.2, 1.0]]})
+	Settings.level = 1
+	run.call(timing.call())
+	await frames(100)
+	var m := page() as Mini.Timing
+	var plain := m.wide()
+	check(not g.can_help(m), "nobody's offered help before he's missed anything")
+	for i in 4: Sound.play("bonk")
+	await frames(130)
+	check(g.can_help(m), "after a few misses there's help to be had")
+	await press(JOY_BUTTON_START)
+	await frames(4)
+	var menu := page() as Mini.Menu
+	var row := range(menu.rows.size()).filter(func(i: int) -> bool: return menu.rows[i][0] is Callable and str(menu.rows[i][0].call()).begins_with("Extra help"))
+	check(row.size() == 1, "and it's in the pause menu")
+	menu.go(row[0], 1)
+	menu.rows[0][1].call()
+	await frames(4)
+	check(Settings.helping and m.wide() > plain * 1.2 and Settings.level == 1, "it makes the green wider, and leaves the challenge he chose alone")
+	m.end(0.2)
+	await frames(4)
+	check(not Settings.helping, "it goes when the game does")
+	run.call(timing.call())
+	await frames(60)
+	check(Settings.helping, "and it's there for his next go at it")
+	g.lend_hand(page(), false)
+	check(not Settings.helping, "until he turns it off")
+	page().end(1.0)
+	await frames(4)
+	for late: Mini in [Mini2.Mow.new({}), ConGames.Tote.new({}), ConGames.Aisle.new({}), CandleGames.Hide.new({}), Trouble.Fuses.new({})]: # the ones worked out when they begin
+		run.call(late)
+		await frames(60)
+		var had: Variant = late.get("left")
+		g.lend_hand(late, true)
+		g.lend_hand(late, false)
+		g.lend_hand(late, true)
+		await frames(10)
+		check(Settings.helping and (late is not Mini2.Mow or late.left > had + 15.0 and late.left < had + 25.0), "help halfway through one that was worked out when it began")
+		g.lend_hand(late, false)
+		late.end(1.0)
+		await frames(4)
+	run.call(Mini2.Pairs.new({}))
+	await frames(60)
+	check(not Settings.helping and not g.can_help(page()), "and only for that one")
+	page().end(1.0)
+	await frames(4)
+
+
 ## Holding a direction, holding the button, and the ways out, in games that each had their own idea of it.
 func holding() -> void:
 	var score := [-1.0]
@@ -717,6 +767,7 @@ func holding() -> void:
 	check(g.ui.black.color.a < 0.05, "a small game between two places isn't played in the dark")
 	page().end(1.0)
 	await frames(4)
+	await helped(run)
 	run.call(OddGames.Couch.new({"plan": OddGames.Couch.PLANS.keys()[0], "who": "Gus"}))
 	await frames(60)
 	await press(JOY_BUTTON_B)

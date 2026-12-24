@@ -36,6 +36,8 @@ class Mow extends Mini:
 	func total() -> int:
 		return W * H - gnomes.size()
 
+	func helped() -> void: left += 20.0
+
 	func step(dt: float) -> void:
 		if ended:
 			return

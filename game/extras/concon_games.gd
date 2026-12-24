@@ -322,6 +322,10 @@ class Tote extends Mini:
 
 	func auto() -> void: end(1.0)
 
+	func helped() -> void:
+		all += 45.0
+		left += 45.0
+
 	func step(dt: float) -> void:
 		if ended or t < 0.6: return
 		said_t = maxf(0.0, said_t - dt)
@@ -595,6 +599,8 @@ class Aisle extends Mini:
 				at += kind[1] + randf_range(130, 230) * ConGames.by(1.25, 1.0)
 
 	func auto() -> void: end(1.0)
+
+	func helped() -> void: for q: Dictionary in went: q.v *= 0.72
 
 	func step(dt: float) -> void:
 		if ended or t < 0.7: return
