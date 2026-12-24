@@ -358,7 +358,7 @@ func _walk(c: Dictionary, dt: float, me: Vector3) -> void:
 	if far < 3.2 and c.said <= 0.0 and g.busy == 0 and PASSING.has(c.who) and not g.robot and g.guards.is_empty() and g.norb.talking <= 0.0:
 		c.said = randf_range(14.0, 30.0)
 		var l: Array = PASSING[c.who]
-		var t: String = l[randi() % l.size()]
+		var t: String = Fresh.of(l)
 		g.bark(t, p)
 		if c.w.get("follows", false):
 			c.with = 18.0

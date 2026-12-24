@@ -340,7 +340,7 @@ func step(dt: float) -> void:
 		eyes -= dt / EYES
 		if eyes <= 0.0: # they've had enough
 			shut = 1.7
-			mutter(DRY[randi() % DRY.size()])
+			mutter(Fresh.of(DRY))
 	lid = move_toward(lid, 1.0 if shut > 0.0 else 0.0, dt * 11.0)
 	clock -= dt
 	if clock > 0.0: return

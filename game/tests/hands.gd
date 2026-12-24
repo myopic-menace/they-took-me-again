@@ -95,6 +95,7 @@ func _ready() -> void:
 	await tracks()
 	await clued()
 	parts()
+	await bound()
 	await hinted()
 	await moods()
 	await small_games()
@@ -102,6 +103,8 @@ func _ready() -> void:
 	await sneaking()
 	await photos()
 	await bus()
+	await bars()
+	await locks()
 	await saving()
 	await several()
 	await game_night()
@@ -497,6 +500,58 @@ func parts() -> void:
 		check(Cases.part(Track.STORY) == q[1], "a mission's filed with its case: " + q[0])
 	g.story.now = was
 	f.queue_free()
+
+
+## The map, The Files and the arrow all say the same place, and the d-pad goes where it's pushed.
+func bound() -> void:
+	await jump("after")
+	G.flags["after_in"] = true
+	G.flags["files"] = true
+	for c: Dictionary in Cases.LIST: G.cases[c.id] = 0
+	for p: Array in Atlas.WORLD: G.flags["been_" + p[0]] = true
+	await read_on()
+	await g.go("pudding", "busstop")
+	g.ui.fade(0.0, 0.0)
+	await frames(5)
+	var m := Atlas.new()
+	g.ui.over.add_child(m)
+	var got := [m.at_]
+	for i in Atlas.WORLD.size():
+		for j: int in got.duplicate():
+			m.at_ = j
+			for d: Vector2 in [Vector2.UP, Vector2.DOWN, Vector2.LEFT, Vector2.RIGHT]:
+				var to := m.go(d)
+				if to not in got: got.append(to)
+	check(got.size() == Atlas.WORLD.size(), "the d-pad gets to every place on the map: %d of %d" % [got.size(), Atlas.WORLD.size()])
+	m.free()
+	var far := ""
+	var near := ""
+	for c: Dictionary in Cases.LIST:
+		if not Cases.is_open(c.id): continue
+		if Track.where(c.id) == "lake" and far == "": far = c.id
+		if Track.where(c.id) == "pudding" and near == "": near = c.id
+	check(far != "" and near != "", "there's a case at the lake, and one in town")
+	Track.pick(far)
+	m = Atlas.new()
+	g.ui.over.add_child(m)
+	check(Atlas.WORLD[m.at_][0] == "lake" and m._aim() == g.story.case_id() and Track.bound() == "lake", "the map opens on where he's going")
+	check(near in Atlas.here_too() and far not in Atlas.here_too(), "and has a dot for what else is here")
+	m.free()
+	g.errand = ["farm", "townsign", "there"]
+	m = Atlas.new()
+	g.ui.over.add_child(m)
+	check(Track.bound() == "farm" and Atlas.WORLD[m.at_][0] == "farm" and m._aim() == "farmsign", "or on what he's asked the way to: " + m._aim())
+	m.free()
+	var f := Cases.Files.new()
+	g.ui.over.add_child(f)
+	f.at_ = f.ids().find(far)
+	check("back to" in f.does(far), "The Files say how to drop that")
+	f.choose()
+	check(g.errand.is_empty() and G.follow == far, "and it's back to the case he had")
+	check("Tracking" in f.does(far) and Controls.key("use") in f.does(far), "and how to stop: " + f.does(far))
+	f.choose()
+	check(G.follow == "", "which stops")
+	f.free()
 
 
 ## The buttons along the bottom: there while they're new, gone once he knows them, and back when he stands about.
@@ -994,6 +1049,56 @@ func photos() -> void:
 	check("mailbox" in g.story.still_odd() and "pond" not in g.story.still_odd(), "a wrong one says what's left to try")
 
 
+## The bars are bars. A game that was saved in there, from before they were, comes back outside them.
+func bars() -> void:
+	await jump("photos")
+	g.norb.position = Vector3(84.6, 0, 32.4)
+	stick(Vector2(0.7, -0.7)) # north
+	await frames(60)
+	stick(Vector2(-0.7, -0.7))
+	await frames(60)
+	stick(Vector2.ZERO)
+	check(g.norb.position.z > 31.0, "he can't walk through the bars: %s" % g.norb.position)
+	G.stood = ["pudding", "photos", 85.0, 29.0, 0.0]
+	await g.go("pudding", Vector3(85.0, 0, 29.0))
+	var way: PackedVector3Array = g.place.path(g.norb.position, g.place.spots.copshop)
+	check(g.norb.position.z > 31.0 and way[-1].distance_to(g.place.spots.copshop) < 1.0, "and nobody comes back inside them")
+	g.give("cellkey", true)
+	g.free_at = -1000
+	await g.story.use("celldoor")
+	way = g.place.path(g.norb.position, Vector3(85.0, 0, 29.0))
+	check(way[-1].distance_to(Vector3(85.0, 0, 29.0)) < 1.0, "with the key, he can get in")
+	await g.go("pudding", Vector3(85.0, 0, 29.0))
+	way = g.place.path(g.norb.position, g.place.spots.copshop)
+	check(g.norb.position.z < 31.0 and way[-1].distance_to(g.place.spots.copshop) < 1.0, "and come back in there, and walk out")
+
+
+## Every lock there is, tried from the outside, with him in there, and at the hours it's open.
+func locks() -> void:
+	await jump("after")
+	for id: String in Keys.LOCKS:
+		var q: Dictionary = Keys.LOCKS[id]
+		if not q.has("hours"): continue
+		G.items.erase(q.key)
+		Extras.box("keys").clear()
+		var mid := Vector3((q["in"] as Rect2).get_center().x, 0, (q["in"] as Rect2).get_center().y)
+		var shut := func() -> bool: return g.place.doors.any(func(d: Dictionary) -> bool: return d.id == id and d.lock != "")
+		g.set_hour(float(q.hours[0]) - 0.5, true)
+		await g.go(q.place, mid)
+		g.set_hour(float(q.hours[0]) + 0.5, true)
+		await frames(90)
+		check(not shut.call(), "%s doesn't shut with him in there" % id)
+		await g.go(q.place, mid) # a save in there, at an hour when it's shut
+		await frames(90)
+		check(not shut.call(), "nor when he comes back in there")
+		g.norb.position = g.place.nearest_free(g.place.things[q.at[0]].at)
+		await frames(90)
+		check(shut.call() and Keys.closed(id), "but it does once he's gone")
+		g.set_hour(float(q.hours[1]) + 0.5, true)
+		await frames(90)
+		check(not shut.call() and not Keys.closed(id), "and opens again in time")
+
+
 ## The bus says which stop he wants, and starts there.
 func bus() -> void:
 	await jump("bowl")
@@ -1006,7 +1111,7 @@ func bus() -> void:
 			await press(JOY_BUTTON_A)
 			await frames(4)
 		var there: String = g.ui._options[g.ui._choice] if g.ui._asking else ""
-		check(there.begins_with(q[1]) and "tracking" in there, "the bus points out the stop for %s: %s" % [G.follow, there])
+		check(there.begins_with(q[1]) and "headed" in there, "the bus points out the stop for %s: %s" % [G.follow, there])
 		g.ui._pick(g.ui._options.size() - 1)
 		await frames(10)
 	Track.pick(Track.STORY)

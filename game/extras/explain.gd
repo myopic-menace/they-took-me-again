@@ -183,6 +183,8 @@ const EXPLAINS := {
 		"The smell of a new book is glue. The smell of an old one is GRASS. Every library's a very quiet LAWN.",
 		"Library books get stamped so they know when to come HOME. I'd have liked a stamp.",
 		"There's a town in every state that says it's the capital of something. We've never picked. I've sent in a LIST.",
+		"The word \"button\" is older than buttons that DO anything. For hundreds of years, they only held up PANTS.",
+		"There's a red button on everything important. It's red so you'll know not to WANT it.",
 		"VCRs blink twelve because they're waiting. I don't know what for. I've never set mine. I'm not going to be the one who STARTS it.",
 		# theories
 		"Pigeons don't have babies. Have you ever seen one? They have PAPERWORK.",

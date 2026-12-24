@@ -286,7 +286,7 @@ class Round extends Shift:
 			elif streak % 5 == 0:
 				tips += 1
 				say_(HIT[(streak / 5) % HIT.size()])
-			if hits.count(lot.who) == 2 and randf() < 0.5: talk.append([lot.who, ["Right on the mat. Both times. I moved the mat to check.", "My paper was on my doorstep. I didn't know what to do. I've never seen the front of it dry."].pick_random()])
+			if hits.count(lot.who) == 2 and randf() < 0.5: talk.append([lot.who, Fresh.of(["Right on the mat. Both times. I moved the mat to check.", "My paper was on my doorstep. I didn't know what to do. I've never seen the front of it dry."])])
 		elif has("wet"):
 			streak = 0
 			pop_(at, "SOUP", Color("a8d0ff"))
@@ -903,13 +903,13 @@ class Lost extends Shift:
 			points += n
 			if streak % 4 == 0: tips += 1
 			noise("good", -4.0, 1.0 + streak * 0.04)
-			say_(YES.pick_random() if k < N else NONE.pick_random(), 1.9)
+			say_(Fresh.of(YES) if k < N else Fresh.of(NONE), 1.9)
 			pop_(Vector2(120, 250), "+%d%s" % [n, "" if n == 3 else "  (slow)"], Color("a8f0b0"))
 			if k < N and randf() < 0.3: talk.append([name_, "You found my %s, hon. I didn't think I'd described it right. I hadn't." % KINDS[shelf[k].kind] if name_ in ["Wanda", "Dot", "Mom"] else "You found my %s. I'd given up. I'd given it a FUNERAL." % KINDS[shelf[k].kind]])
 		else:
 			streak = 0
 			noise("bad", -5.0)
-			say_("They've gone. They got BORED." if k < 0 else WAS[served % 2] if k == N else NO.pick_random(), 1.9)
+			say_("They've gone. They got BORED." if k < 0 else WAS[served % 2] if k == N else Fresh.of(NO), 1.9)
 		if k >= 0 and k < N: # it's gone, and there's always something else been lost
 			shelf[k] = _new()
 			fresh = k

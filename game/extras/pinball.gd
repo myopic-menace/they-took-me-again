@@ -58,7 +58,7 @@ static func use(s: Story, id: String) -> bool:
 		g.ui.toast("Past %s on the board" % SCORES[SCORES.size() - beaten()][0], "%d of %d. %d Good Boy Point%s, from somebody who used to be ahead of him." % [beaten(), SCORES.size(), beaten() - was, "" if beaten() - was == 1 else "s"], Color("ffb070"))
 		g.bark(BEATEN[SCORES[SCORES.size() - beaten()][0]])
 	elif record: g.bark("My best yet. I've told the table. It LIT UP.")
-	else: g.bark(["The table's tilted. The HOUSE is tilted. It's a tilted WORLD.", "I'd have had it, if the ball had gone somewhere ELSE.", "It went straight down the middle. Like a COWARD."].pick_random())
+	else: g.bark(Fresh.of(["The table's tilted. The HOUSE is tilted. It's a tilted WORLD.", "I'd have had it, if the ball had gone somewhere ELSE.", "It went straight down the middle. Like a COWARD."]))
 	G.nerve = minf(1.0, G.nerve + 0.2)
 	G.save()
 	return true

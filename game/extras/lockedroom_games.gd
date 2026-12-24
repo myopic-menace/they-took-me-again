@@ -358,7 +358,7 @@ class Books extends Lock:
 
 	func press() -> void:
 		if at_ == int(p.right): done()
-		else: wrong(["It's just a book. It's a book about SHEEP.", "It's a real one. I've read it. It gets SAD.", "Not hollow. Just BORING."].pick_random())
+		else: wrong(Fresh.of(["It's just a book. It's a book about SHEEP.", "It's a real one. I've read it. It gets SAD.", "Not hollow. Just BORING."]))
 
 	func _draw() -> void:
 		page()
@@ -420,7 +420,7 @@ class Clock extends Lock:
 
 	func press() -> void:
 		if int(p.at[0]) % 12 == int(p.h) and int(p.at[1]) == int(p.m): done()
-		else: wrong(["It went \"bong\". It was a WRONG bong.", "Nothing. It's not that time YET."].pick_random())
+		else: wrong(Fresh.of(["It went \"bong\". It was a WRONG bong.", "Nothing. It's not that time YET."]))
 
 	func _draw() -> void:
 		page()
@@ -444,7 +444,7 @@ class Count extends Lock:
 			oops_t = 1.5
 			return
 		if int(p.at) == int(p.digit): done()
-		else: wrong(["Nope. One of them MOVED.", "I'll count again. Out LOUD."].pick_random())
+		else: wrong(Fresh.of(["Nope. One of them MOVED.", "I'll count again. Out LOUD."]))
 
 	func _draw() -> void:
 		page()
@@ -477,7 +477,7 @@ class Pad extends Lock:
 		if n == LockedRoom.code():
 			_won = true
 			end(1.0, 0.9)
-		else: wrong(["It BUZZED at me.", "It went red. I went red.", "Not that. Something LIKE that."].pick_random(), 20.0)
+		else: wrong(Fresh.of(["It BUZZED at me.", "It went red. I went red.", "Not that. Something LIKE that."]), 20.0)
 
 	func _input(e: InputEvent) -> void:
 		if e is InputEventKey and e.pressed and not e.echo and not ended and t > 0.25 and e.keycode >= KEY_0 and e.keycode <= KEY_9:
