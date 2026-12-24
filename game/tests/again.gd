@@ -24,6 +24,10 @@ func _ready() -> void:
 		await _track()
 		Game.leave()
 		return
+	if "--buttons" in OS.get_cmdline_user_args():
+		await _buttons()
+		Game.leave()
+		return
 	if "--full" in OS.get_cmdline_user_args():
 		await _full()
 		Game.leave()
@@ -272,3 +276,37 @@ func _town() -> void:
 	await g.go("pudding", "kiran", 45.0)
 	g.ui.fade(0.0, 0.0)
 	await _snap("vault", 1.2)
+
+
+## The pictures of buttons: under his feet, beside somebody, in the news, and on the pages of the folder.
+func _buttons() -> void:
+	G.wipe()
+	g.story.jump("sheriff")
+	G.flags["files"] = true
+	G.cases["pie"] = -1
+	G.place = "pudding"
+	g.begin()
+	await get_tree().create_timer(2.0).timeout
+	for pad: bool in [true, false]:
+		Controls.pad = pad
+		var k := "pad" if pad else "keys"
+		Hints._on = ""
+		await _snap(k + "_walk", 1.0)
+		await _snap(k + "_walk2", 5.5)
+		for w: String in g.place.folk:
+			g.norb.position = g.place.folk[w].position + Vector3(0, 0, 1.1)
+			break
+		g.ui.toast("Something to read", "Open the coat with %s, and there's a page for them." % Controls.key("bag"), UI.AMBER)
+		await _snap(k + "_near", 1.5)
+		g.lock()
+		g.ui.say("Wanda", "Well? Who's been eating my pie?")
+		await _snap(k + "_talk", 3.0)
+		g.ui.hush()
+		g.loose()
+		for which: String in ["files", "people", "board"]:
+			g.papers(which)
+			await _snap(k + "_" + which, 0.8)
+			var m: Mini = g.ui.over.get_child(-1)
+			m.flip = false
+			m.end()
+			await get_tree().create_timer(1.2).timeout

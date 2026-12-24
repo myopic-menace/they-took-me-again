@@ -1911,7 +1911,7 @@ func _two() -> Array:
 			G.looked["brad_told"] = int(G.looked.get("brad_told", 0)) + 1
 			if int(G.looked.brad_told) > 1:
 				await g.talk([["Brad", ["Bro, you're just standing there. I've got the whole BOOTH for this.", "Say something, bro. I'm rolling. I'm literally rolling.", "Is this it? Is this the talk?"][int(G.looked.brad_told) % 3]]])
-				g.bark("Not TALKING to him. EXPLAINING. I hold %s down, and I don't let UP." % Controls.key("lecture"))
+				g.bark("Not TALKING to him. EXPLAINING. I hold %s down, and I don't let UP." % Controls.called("lecture", 1 if Controls.pad else 0))
 				return
 			await g.talk([["Brad", "What's up, Debunkers! I'm here with a REAL LIFE believer. Buddy, say something crazy."], ["Norb", "Oh, Brad. I'm about to say something ACCURATE."]])}},
 
