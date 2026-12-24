@@ -25,6 +25,11 @@ Leaving the basement builds the whole town, so everything counts.
 - No lights of your own out of doors but a sign's. Signs: one short word, big.
 - Measure it: `godot --headless --path game res://tests/bigtime.tscn`.
 
+## What isn't built yet
+A lot or one of the GROUNDS with nothing on it gets a plain front with one word on it (Streets.FRONTS and STANDING). A `BUILDERS` file has a
+`static func all() -> Dictionary` with the keys it can build; once yours is in there, the plain front goes. One of the GROUNDS counts as built once
+there's a house (`p.house` or `Closed.building`) inside it.
+
 ## So that it looks right
 - Everything faces south, which is where it's seen from. Nothing taller than 1.2 within 4 metres of the south side of a street, and nothing tall
   just south of something he needs to see.
