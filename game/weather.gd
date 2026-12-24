@@ -268,7 +268,7 @@ func _lightning(dt: float, out: bool) -> void:
 		_flash = maxf(0.0, _flash - dt * 2.2)
 		if out:
 			g.stage.relight()
-			g.stage.env.ambient_light_energy += _flash * _flash * 0.9
+			g.stage.env.ambient_light_energy += _flash * _flash * 0.9 * (1.0 - 0.6 * g.stage.indoors)
 	if kind != "storm" or amount < 0.7 or not g.playing or (not out and g.place.key != "basement"): return
 	_bolt -= dt
 	if _bolt <= 0.0:
@@ -345,10 +345,12 @@ func _nuggets(dt: float) -> void:
 			var n := Kit.show(m.done())
 			g.place.add_child(n)
 			n.position = Vector3(at.x, 10.0, at.z)
+			n.visible = g.stage.indoors < 0.5
 			_falling.append({"n": n, "t": 0.0})
 	for i in range(_falling.size() - 1, -1, -1):
 		var q: Dictionary = _falling[i]
 		var n: Node3D = q.n
+		n.visible = g.stage.indoors < 0.5 # they'd come down in front of the ceiling
 		if n.position.y > 0.08:
 			n.position.y = maxf(0.08, n.position.y - dt * 3.4)
 			n.rotation += Vector3(3.0, 2.0, 1.0) * dt
