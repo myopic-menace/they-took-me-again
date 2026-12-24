@@ -300,6 +300,7 @@ func sundown() -> void:
 	var b := box()
 	var was := int(b.get("best", 0))
 	b["best"] = maxi(was, worth(it))
+	Flyer.tell("swap", {"n": worth(it)})
 	var new: bool = it not in shelf()
 	if new: b["shelf"] = shelf() + [it]
 	Sound.play("win" if worth(it) > was else "good")

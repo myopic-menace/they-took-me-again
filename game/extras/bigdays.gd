@@ -281,6 +281,7 @@ func again(which: String, called: String) -> void:
 	var k: float = snappedf(await g.play(play(which)), 0.01)
 	var was := float(b["best"].get(which, 0.0))
 	b["best"][which] = maxf(was, k)
+	Flyer.tell("field", {"key": which, "n": roundi(k * 100)})
 	Sound.play("win" if k > was else "good")
 	g.ui.toast("%s: %d" % [called, roundi(k * 100)], "A record. Tell the BARD." if k > was else "Best: %d" % roundi(was * 100), UI.AMBER)
 	G.save()
@@ -458,6 +459,7 @@ func bridge() -> void:
 		if g.robot and n >= 9: break
 	var was := int(b.get("bridge", 0))
 	b["bridge"] = maxi(was, n)
+	Flyer.tell("bridge", {"n": n})
 	Sound.play("win" if n > was else "good")
 	await talk([["Norb", ["The plank's GONE. They've taken the PLANK.", "I let that one past. He looked like he NEEDED to.", "I held it. For a bit. That's all anybody can say about a BRIDGE."].pick_random()]])
 	g.ui.toast("The bridge: %d turned back" % n, "A record. The plank's going to be NAMED after me." if n > was else "Best: %d" % was, UI.AMBER)
