@@ -369,7 +369,7 @@ static func _gate(s: Story, id: String) -> void:
 		await say(s, {"key": [["Norb", "It's two keys, a grip, and a prayer."], [null, "key"], [null, "lock"], ["Norb", "It didn't open. It gave UP. That's better."]],
 			"hook": [["Norb", "All right. Arm out. Hook on. Weight on the good leg."], [null, "clunk"], ["Norb", "There isn't a good leg."]],
 			"whistle": [["Norb", "Ear on."], ["Norb", "..."], ["Norb", "They're not barking. They're VOTING."]],
-			"goggles": [["Norb", "Night Eyes, on."], [null, "beep"], ["Norb", "Everything's green. There's a smell of sock. I can see ARROWS."]],
+			"goggles": [["Norb", "Night Eyes, on."], [null, "beep"], ["Norb", "Everything's green. Everything's a LAWN. I can see ARROWS."]],
 			"badge": [["Norb", "I'm nobody. I'm nobody. I've got no opinions."], ["Norb", "...I've got ONE. It's about brims."], ["Norb", "I'm putting it away."]],
 			"balloon": [["Norb", "Clip on. Hat on. Don't look down."], [null, "whoosh"], ["Norb", "I LOOKED DOWN."]]}[k])
 	await s._travel(GATES[id], "in")
@@ -378,7 +378,7 @@ static func _gate(s: Story, id: String) -> void:
 		G.save()
 		await say(s, {"key": [["Norb", "This is where things go when nobody can say goodbye to them."], ["Norb", "I'd like to live here."]],
 			"hook": [["Norb", "I'm on a ROOF. I'm level with a BIRD."], ["Norb", "Somebody's chalked an arrow. It says \"HOLD A GROWN UP'S HAND\"."], ["Norb", "I AM a grown up. ...I'll hold my own."]],
-			"whistle": [["Buddy", "Is there any other business?"], ["Gravy", "There is a man in the hedge."], ["Buddy", "Thank you, Gravy. We can all smell him."]],
+			"whistle": [["Buddy", "Is there any other business?"], ["Gravy", "There is a man in the hedge."], ["Buddy", "Thank you, Gravy. We can all hear him whispering."]],
 			"goggles": [["Norb", "It's a cave. Behind a waterfall. In OHIO."], ["Norb", "Somebody's painted the floor. For someone about four foot six."]],
 			"badge": [["Norb", "Carpet. Coffee. A hum."], ["Norb", "There's a hook for my coat. There's a hook for my WILL TO LIVE."]],
 			"balloon": [["Weatherman Dell", "Visitor!"], ["Weatherman Nell", "Is it Thursday?"], ["Weatherman Dell", "It's a man in a hat."], ["Weatherman Nell", "...Dell. It's HIM."]]}[k])
@@ -1013,7 +1013,7 @@ class Solder extends Mini:
 			said = ["That's a joint. That's a BEAUTIFUL joint.", "Shiny. You could eat off it. Don't.", "And THAT'S the last one."][n - 1]
 			Sound.play("good")
 		elif heat > high():
-			said = ["That's on fire. A bit.", "Too hot. That smell's either flux, or beard.", "Blow on it. BLOW on it."].pick_random()
+			said = ["That's on fire. A bit.", "Too hot. That smell's either flux, or HAT.", "Blow on it. BLOW on it."].pick_random()
 			Sound.play("fizz")
 		else:
 			said = "Not hot enough. Hold it on there longer."

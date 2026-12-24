@@ -32,7 +32,7 @@ const ROLL := [
 	["Dot", "a tire", 0.4, 0.24, "2a2a2e", "TIRE! That's a loose TIRE!", "Stopped it. With my STOMACH. It's a good stomach for it.", "It's gone. It was going faster than the car it came off."],
 	["Kiran", "a very big speaker", 0.38, 0.4, "3a3a44", "The subwoofer! It's got AWAY from me, man!", "It's still playing. I can feel it in my TEETH.", "It's still going. You can hear it. You can hear it in OHIO."],
 	["Ms. Quill", "a globe", 0.42, 0.7, "4a8ab8", "Stop the WORLD, Mr. Plunkett!", "I've stopped the world. I'd like it WRITTEN DOWN that I stopped the world.", "The world got away from me. It happens to everybody."],
-	["Sheriff Buckley", "a giant donut", 0.45, 0.28, "d88a9a", "That's EVIDENCE! That's DELICIOUS evidence!", "It's three feet across. It's from a SHOP WINDOW. I've licked it, for science.", "It went right through the middle of town. It had a hole for it."],
+	["Sheriff Buckley", "a giant donut", 0.45, 0.28, "d88a9a", "That's EVIDENCE! That's DELICIOUS evidence!", "It's three feet across. It's from a SHOP WINDOW. I've measured the HOLE, for science.", "It went right through the middle of town. It had a hole for it."],
 	["Mom", "a roast ham", 0.3, 0.44, "c87a6a", "NORBERT! It's the HAM! It's got LOOSE!", "I've got the ham, Mother. It put up a FIGHT.", "Tell Mom the ham died doing what it loved. Leaving."],
 	["Gus", "a hay bale", 0.6, 0.7, "d8b850", "Bale\'s off.", "It\'s like being hugged by a FIELD.", "Bale\'s gone. It\'ll come back. They know where they live."],
 	["The Mattress King", "a rolled up mattress", 0.5, 1.2, "e8e4f0", "A QUEEN SIZE IS FLEEING THE KINGDOM!", "It\'s SO SOFT. I\'ve been run over, and I feel RESTED.", "It got away. Somewhere out there, somebody\'s going to have a very good night."],
