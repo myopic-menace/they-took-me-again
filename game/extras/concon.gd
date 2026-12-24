@@ -48,6 +48,16 @@ const LADDER := [
 	["Kyle With A Cane", 1.95, "Observe the cane.", "You didn't observe the cane."],
 	["Trent", 2.3, "I've cleared my afternoon.", "Best of five. Best of NINE. What are you doing next weekend?"],
 	["Linda", 2.6, "I've been at this since before you had a hat, sweetheart.", "Well, now. I haven't lost since the carpet was new."]]
+## What he says about a blue ribbon: the first, the second, and so on.
+const BLUES := ["It's BLUE. I've never had a blue one. I'm going to need a bigger COAT.", "Two blues. That's a PATTERN. I know about patterns.", "Three. I've had to move the green ones round the back.", "Four. I rustle now, when I turn round.", "Five. Somebody asked if I was a PRIZE COW. I said \"best in show\".", "Six. The coat's leaning.", "All seven. I can't sit down. I've never been so HAPPY."]
+const MEDALS := {"cc_book": ["Twenty Two Famous People", "One of them's a dinosaur.", "Get everybody at ConCon to sign the autograph book."], "cc_reign": ["Best Of Nine", "Trent's asked for best of eleven.", "Defend the ConCon weekend pass three times running."]}
+## Once he's the champion they come back for him, all of them, and they've been practicing.
+const BACK := {
+	"Kyle": ["I've had the ankle LOOKED at.", "It's the other ankle."],
+	"Other Kyle": ["I've been training. With Kyle. Don't tell people it helped.", "He's going to be so nice about this. I can't bear it."],
+	"Kyle With A Cane": ["I've brought the long cane.", "It was too long."],
+	"Trent": ["Best of nine. You said. You didn't say NO.", "Best of ELEVEN."],
+	"Linda": ["I've left the curlers in. That's how serious it is, sweetheart.", "Same time next week? I'll bring the soup."]}
 ## The things in the Hall of Quasar: [the name, what he reads out, which questions it settles]
 const EXHIBITS := [
 	["The bridge of the Adequate", "\"THE BRIDGE OF THE STARSHIP ADEQUATE.\" There's the crate. \"THE CRATE CONTAINED THE OTHER CRATE.\" ...I've wondered since I was SEVEN.", ["ship", "crate"]],
@@ -143,7 +153,7 @@ func event(id: String, o := {}) -> float:
 	var b: Dictionary = box().get_or_add("best", {})
 	var was := ribbon(best(id))
 	if k > best(id): b[id] = snappedf(k, 0.001)
-	if ribbon(k) > was: g.ui.toast("Ribbon: " + ["", "YOU CAME", "NOT BAD", "BEST IN SHOW"][ribbon(k)], [ "", "It's green. Everybody gets a green one. Mine's GREENER.", "It's red. It's a real ribbon. It's got a SAFETY PIN.", "It's BLUE. I've never had a blue one. I'm going to need a bigger COAT."][ribbon(k)], UI.AMBER)
+	if ribbon(k) > was: g.ui.toast("Ribbon: " + ["", "YOU CAME", "NOT BAD", "BEST IN SHOW"][ribbon(k)], [ "", ["It's green. Everybody gets a green one. Mine's GREENER.", "Green again. They're going to think it's my COLOR."].pick_random(), ["It's red. It's a real ribbon. It's got a SAFETY PIN.", "Red. That's the color of WARNINGS. They're warning the others.", "It's red, and it's only a bit chewed."].pick_random(), BLUES[(ConGames.LIST.filter(func(q: Array) -> bool: return ribbon(best(q[0])) == 3).size() + 6) % 7] if ribbon(k) == 3 else ""][ribbon(k)], UI.AMBER)
 	return k
 
 
@@ -484,6 +494,7 @@ func natter(who: String) -> void:
 	var n := int(G.looked.get("cc_t_" + who, 0))
 	G.looked["cc_t_" + who] = n + 1
 	await talk(l[n % l.size()])
+	if open() and not G.step_id.begins_with("cc_"): await ConBook.ask(self, who)
 
 
 ## Everybody there, for a step in the story: `more` are the ones with something particular to say.
@@ -515,7 +526,8 @@ func hub(id: String) -> void:
 	while true:
 		var i := int(await g.play(Board.new()))
 		if i < 0: return
-		if i < ConGames.LIST.size(): await event(ConGames.LIST[i][0])
+		if i == 99: await g.play(ConBook.Book.new())
+		elif i < ConGames.LIST.size(): await event(ConGames.LIST[i][0])
 		else: await weekend()
 		G.save()
 		if g.robot: return
@@ -530,7 +542,7 @@ func _hat() -> void:
 func weekend() -> void:
 	var b := box()
 	var n := int(b.get("wins", 0))
-	var them: Array = LADDER[mini(n, LADDER.size() - 1)]
+	var them := rival()
 	var l: Array = ConGames.LIST.map(func(q: Array) -> String: return q[0])
 	l.shuffle()
 	g.face(g.norb, g.place.folk.get(them[0], g.norb))
@@ -543,6 +555,9 @@ func weekend() -> void:
 	b["pass"] = maxf(float(b.get("pass", 0.0)), snappedf(sum, 0.01))
 	if sum < need:
 		Sound.play("bad")
+		if n >= LADDER.size():
+			b["reign"] = 0
+			b["next"] = (int(b.get("next", 0)) + 1) % LADDER.size()
 		await talk([["Norb", "%d points. They got %d. I want a RECOUNT." % [roundi(sum * 100), roundi(need * 100)]], [them[0], "Same time in ten minutes?"]])
 		return
 	Sound.play("win")
@@ -553,6 +568,23 @@ func weekend() -> void:
 		_hat()
 		await talk([["Linda", "That's yours, sweetheart. We had a whip round. We've all been calling you it for so long."]])
 	elif n + 1 < LADDER.size(): g.ui.toast("Weekend pass: %d of %d" % [n + 1, LADDER.size()], "Next up: %s. %d to beat." % [LADDER[n + 1][0], roundi(LADDER[n + 1][1] * 100)], UI.AMBER)
+	else:
+		b["reign"] = int(b.get("reign", 0)) + 1
+		b["reigned"] = maxi(int(b.get("reigned", 0)), int(b.reign))
+		b["next"] = (int(b.get("next", 0)) + 1 + randi() % 3) % LADDER.size()
+		g.ui.toast("Still the champion: %d in a row" % int(b.reign), "Next up: %s. %d to beat." % [rival()[0], roundi(rival()[1] * 100)], UI.AMBER)
+
+
+## Who's next on the pass, as in LADDER. When he's beaten them all they come back in any order, and ask for a bit more every time.
+static func rival() -> Array:
+	var b := box()
+	var n := int(b.get("wins", 0))
+	if n < LADDER.size(): return LADDER[n]
+	var who: String = LADDER[int(b.get("next", 3)) % LADDER.size()][0]
+	return [who, minf(2.4 + 0.05 * int(b.get("reign", 0)), 2.8), BACK[who][0], BACK[who][1]]
+
+
+static func medal(id: String) -> bool: return ConBook.full() if id == "cc_book" else id == "cc_reign" and int(box().get("reigned", 0)) >= 3
 
 
 static func play(_which: String, _o := {}) -> Mini: return Board.new()
@@ -572,6 +604,7 @@ class Board extends Mini:
 				if row(i).has_point(e.position): at_ = i
 			return
 		if e.is_action_pressed("g_back"): end(-1.0)
+		elif e.is_action_pressed("g_right") or e.is_action_pressed("g_left"): end(99.0)
 		elif e.is_action_pressed("g_down"): at_ = (at_ + 1) % n
 		elif e.is_action_pressed("g_up"): at_ = (at_ + n - 1) % n
 		elif pressed(e): end(at_)
@@ -582,15 +615,15 @@ class Board extends Mini:
 	func row(i: int) -> Rect2: return Rect2(area.position + Vector2(24, 60 + i * 52), Vector2(832, 47))
 
 	func _draw() -> void:
-		frame("WHAT'S ON", "%s to play   %s to leave" % [Controls.key("use"), Controls.key("back")])
+		frame("WHAT'S ON", "%s to play   Left or right: the autograph book   %s to leave" % [Controls.key("use"), Controls.key("back")])
+		draw_string(Kit.bold, area.position + Vector2(400, 40), "Autographs: %d of %d" % [ConCon.box().get("book", []).size(), ConBook.PAGES.size()], HORIZONTAL_ALIGNMENT_RIGHT, 456, 23, UI.AMBER)
 		for i in ConGames.LIST.size() + 1:
 			var r := row(i)
 			var last := i == ConGames.LIST.size()
 			draw_rect(r, Color(0.54, 1.0, 0.78, 0.16) if i == at_ else Color(1, 0.86, 0.4, 0.07) if last else Color(1, 1, 1, 0.04))
 			draw_rect(r, UI.GREEN if i == at_ else UI.LINE, false, 1.5)
 			if last:
-				var n := int(ConCon.box().get("wins", 0))
-				var them: Array = ConCon.LADDER[mini(n, ConCon.LADDER.size() - 1)]
+				var them := ConCon.rival()
 				text(r.position + Vector2(64, 31), "WEEKEND PASS", 24, UI.AMBER, Kit.bold)
 				text(r.position + Vector2(270, 31), "Three events, against %s. %d to beat." % [them[0], roundi(them[1] * 100)], 20, UI.TEXT)
 				if ConCon.box().has("pass"): text(r.position + Vector2(730, 31), "best %d" % roundi(float(ConCon.box().get("pass", 0.0)) * 100), 20, UI.DIM)
