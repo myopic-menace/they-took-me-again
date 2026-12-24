@@ -937,7 +937,7 @@ func verb(id: String) -> String:
 	var v: Dictionary = now.get("verbs", {})
 	if v.has(id):
 		return v[id]
-	if now.has("horde") and id.begins_with("@") and not now.on.has(id): return "Shove"
+	if now.has("horde") and id.begins_with("@") and not now.get("on", {}).has(id): return "Shove"
 	if id.begins_with("dc_pot"): return "Fill up"
 	if id.begins_with("so_"): return Stakeout.verb(id)
 	if id.begins_with("nt_"): return {"nt_mom": "Read Mom's note", "nt_jigsaw": "Look at the jigsaw"}.get(id, "Read the sign")
