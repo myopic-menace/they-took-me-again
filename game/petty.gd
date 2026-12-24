@@ -333,7 +333,7 @@ static func use(s: Story, id: String) -> void:
 	var g := s.g
 	var c: Dictionary = G.petty.now
 	var q := crime(c.id)
-	if G.follow == "" or int(G.cases.get(G.follow, 0)) <= 0: G.follow = "petty"
+	if not Track.on_story() and (G.follow == "" or int(G.cases.get(G.follow, 0)) <= 0): G.follow = "petty"
 	if id == "@Sheriff Buckley":
 		await _tell(s)
 		return
