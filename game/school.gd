@@ -40,7 +40,7 @@ func _dress(p: Place) -> void:
 	if not p.has_meta("grad"):
 		p.set_meta("grad", true)
 		p.put("gradstage", 15.0, 28.8, 0, {}, {"free": true})
-		p.put("clothbanner", 15.0, 24.0, 0, {"t": "CLASS OF 2008\\n(AND LATER)", "w": 7.0}, {"free": true})
+		p.put("clothbanner", 15.0, 24.0, 0, {"t": "CLASS OF 2008\n(AND LATER)", "w": 7.0}, {"free": true})
 		p.put("balloons", 10.2, 30.6)
 		p.put("balloons", 19.8, 30.6)
 	p.person("Moss, principal", 17.8, 28.8, 0, "stand", "Mr. Moss, everything")

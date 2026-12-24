@@ -370,6 +370,7 @@ class Slips extends Workshop.Paper:
 		middle(Vector2(top.get_center().x, top.position.y + 50), "ODD JOBS", 40, Color("8a2a2a"), Kit.hand)
 		middle(Vector2(top.get_center().x, top.position.y + 86), "ODD IS FINE. ASK FOR NORBERT.", 25, INK, Kit.hand)
 		middle(Vector2(top.get_center().x, top.position.y + 120), "NO MORNINGS.", 25, INK, Kit.hand)
+		middle(Vector2(area.get_center().x, area.end.y - 8), "%s: take the job     %s: leave it" % [Controls.key("use"), Controls.key("back")], 21, Color("2a1a0a"))
 		text(area.position + Vector2(708, 40), "He's got $%d" % Purse.cash(), 22, Color("2a1a0a"), Kit.bold)
 		text(area.position + Vector2(8, 40), "%d of %d done" % [OddJobs.done(), OddJobs.JOBS.size()], 22, Color("2a1a0a"), Kit.bold)
 		for i in 3:

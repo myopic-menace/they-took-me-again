@@ -41,12 +41,11 @@ static func waiting() -> bool:
 ## The case that turned into the mission he's in the middle of.
 static func _mission() -> Dictionary:
 	var s := Game.me.story
-	if not s.now.get("aside", false): return {}
 	var mine := str(s.now.id).get_slice("_", 0)
 	for c: Dictionary in Cases.LIST:
 		for q: Dictionary in c.get("stops", []):
 			if str(q.get("story", "")).get_slice("_", 0) == mine: return c
-	return {"title": "The mission I'm on"}
+	return {"title": "The mission I'm on"} if s.now.get("aside", false) else {}
 
 
 static func title(id: String) -> String:

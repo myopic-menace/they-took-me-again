@@ -868,6 +868,15 @@ func _process(dt: float) -> void:
 		l.position = Vector2(clampf(p.x - l.size.x / 2, 8, size.x - l.size.x - 8), clampf(p.y - l.size.y, 8, size.y - l.size.y - 8)).round()
 		if prompt.visible and Rect2(l.position, l.size).intersects(prompt.get_rect().grow(6)):
 			l.position.y = maxf(8.0, prompt.position.y - l.size.y - 2.0)
+		for c: Array in barks: # two people talking at once, one over the other and not on top of each other
+			if c == b: break
+			if Rect2(l.position, l.size).intersects(c[1].get_rect()): l.position.y = maxf(8.0, c[1].position.y - l.size.y)
+		for box_: Control in [goal_box, case_box]:
+			if box_.visible and Rect2(l.position, l.size).intersects(box_.get_rect()): l.position.y = box_.position.y + box_.size.y + 4.0
+		if talk.visible and l.get_rect().intersects(talk.get_global_rect()): l.position.y = maxf(8.0, talk.global_position.y - l.size.y - 4.0) # not half behind what's being said
+	var low := 54.0 # some missions keep something of their own in that corner
+	for h: Control in get_tree().get_nodes_in_group("corner"): low = maxf(low, h.low())
+	moods.offset_top = low
 	var under := over.get_child_count() > 0 # the news waits till there's room for it
 	toasts.visible = not under
 	for b: Control in [goal_box, case_box]: # a tall question pushes the news up over these

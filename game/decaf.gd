@@ -921,9 +921,12 @@ class Hud extends Control:
 	func _init() -> void:
 		set_anchors_preset(Control.PRESET_FULL_RECT)
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_to_group("corner")
 
 	func _process(_dt: float) -> void:
 		if not Game.me.playing: queue_free() # he's gone back to the title
+
+	func low() -> float: return 0.0 if n == null or n.over else 100.0 if n.cap == 0 else 148.0 + (n.perks.size() + int(n.broom > 0.0)) * 30.0
 
 	func _draw() -> void:
 		if n == null or n.over or n.g.busy > 0 and n.g.ui.black.color.a > 0.5: return
