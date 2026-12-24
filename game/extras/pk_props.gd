@@ -464,7 +464,7 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 						for j in 4: m.ball(v(x + sin(j * 2.6) * 0.13, 0.5 + j * 0.18, 0.13), v(0.05, 0.05, 0.05), RED, 0, 0.05, 5, 7)
 				"cabbage": for i in 8: m.ball(v(-0.78 + (i % 4) * 0.52, 0.4, -0.25 + i / 4 * 0.5), v(0.17, 0.13, 0.17), Color("8ab86a").lightened(0.08 * (i % 2)), 0, 0, 5, 8).ball(v(-0.78 + (i % 4) * 0.52, 0.34, -0.25 + i / 4 * 0.5), v(0.23, 0.06, 0.23), LEAF, 0, 0, 4, 8)
 				"flowers": for i in 22: flower(m, v(-0.95 + (i % 11) * 0.19, 0.32, -0.28 + i / 11 * 0.5 + sin(i * 3.0) * 0.07), Color(BLOOMS[i % 5]), 0.24 + (i % 3) * 0.08)
-				"marrow": m.soft(v(0, 0.62, 0.02), v(1.9, 0.62, 0.7), 0.3, Color("5a8a3a"), 8).bar(v(-0.92, 0.66, 0), v(-1.05, 0.85, 0), 0.05, LEAF)
+				"zucchini": m.soft(v(0, 0.62, 0.02), v(1.9, 0.62, 0.7), 0.3, Color("5a8a3a"), 8).bar(v(-0.92, 0.66, 0), v(-1.05, 0.85, 0), 0.05, LEAF)
 				_: for i in (2 if k == "pumpkin" else 3 if k == "beans" else 5): crop(m, k, far, v((i - ((2 if k == "pumpkin" else 3 if k == "beans" else 5) - 1) / 2.0) * (0.9 if k == "pumpkin" else 0.62 if k == "beans" else 0.4), 0.32, 0.05 * (1 if i % 2 else -1)))
 		"pk_scarecrow":
 			m.size = v(0.5, 1.9, 0.4)
