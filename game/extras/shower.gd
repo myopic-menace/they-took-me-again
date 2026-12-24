@@ -1,0 +1,895 @@
+class_name Shower
+extends RefCounted
+## The Great Shower. Mom's had enough, and so has the mailman. It's a boss fight, and he's bringing a duck.
+## It runs from the case "shower", from chapter two on. Afterwards the tub will have him again any time, and it keeps his best.
+## The place "shower" is his own bathroom, the way it looks from in there.
+
+const ASIDES := ["sh"]
+const MOM := "Mom"
+const BOSS := "The Great Shower"
+const NAMES := {"The Great Shower": "8ad8f0"}
+const LOOKS := {"The Great Shower": {"skin": "b8c8d0", "hair": "9aa8b0", "hair_style": "ring", "hat": "sh_head", "top": "8ab8c8", "legs": "8ab8c8", "tall": 1.0}}
+const PLACES := {"shower": {"door": "mat", "zoom": 13.0, "clock": "IT'S TIME", "notes": [[15, 27, "The mat. SAFE"], [6, 13, "HOT"], [24, 13, "COLD"], [15, 7, "IT"]]}}
+const MEDALS := {"sh_clean": ["The Order Of The Bath", "It's a rubber duck, on a ribbon. I've EARNED that duck.", "Beat the Great Shower."]}
+const CASES := [
+	{"id": "shower", "from": 2, "sticker": "slime", "post": ["WATER PRESSURE DROPS ACROSS TOWN", "Two hour event \"not a burst main\"", "Residents of Spoon Lane reported low pressure, steam, and singing. The water company sent a man. He stood in the street with his hat off. \"I didn't like to interrupt,\" he said. Windows have since been opened."], "title": "The Great Shower", "lead": "Mom's shut the kitchen. She's got a chart, and a mask. I've been told there's something I have to do, and it's in the BATHROOM.",
+		"stops": [
+			{"at": "@Mom", "place": "pudding", "hint": "Mom's in the kitchen. She's opened all the windows. In a certain way.", "talk": [["Mom", "Norbert, honey. Stand there. No. There."], ["Norb", "This is the HALL."], ["Mom", "The mailman's asked if he can leave it at the curb."], ["Norb", "That's between me and the mailman."], ["Mom", "It's between you and the whole street, hon. I've got a chart."], ["Norb", "..."], ["Norb", "That's a very HIGH bar."], ["Mom", "There'll be no more tenders in this house till you've had a shower."], [null, "thunder"], ["Norb", "...You wouldn't."], ["Mom", "It's bathing or it's bologna."]], "story": "sh_out"}],
+		"at": "pc", "place": "basement", "hint": "Write it up, on the computer, while I'm still warm. The world should know what's in there.", "talk": [["Norb", "I've been inside. I was in there for two HOURS. I've looked right up into the holes."], ["Norb", "So why have I been scared of it since I was TWELVE?"]],
+		"q": ["Something in the WATER", "It's the only room with no SCREEN", "The duck"], "right": 1,
+		"wrong": ["I had it tested. It's water. The lab wrote \"PLEASE STOP\".", "", "The duck's been nothing but good to me."],
+		"after": [["Norb", "Everywhere else I've got something ON. The radio. The other radio. Eleven tabs."], ["Norb", "You can't take a screen in there. I've tried. It's just you, and a noise, and everything you've ever SAID."], ["Norb", "And then I sort of... sang over it."], ["Norb", "..."], ["Norb", "I had four good ideas in there. FOUR. I had to write them in the steam."]],
+		"truth": "It isn't the water. It's the quiet. It's the one room in the house where there's nobody in there but me. He turned out to be all right. He's got a decent TENOR.", "end": "There was a dry cleaning ticket on the back of the bathroom door. \"ONE SUIT. LET OUT AT THE MIDDLE. READY TUESDAY. N.P.\" Whose SUIT?"},
+]
+const OUT := [["sh_ida", "Get out of it: ask Mrs. Hendershot", "She's got a hose. That's OUTSIDE water. It might count.", "@Mrs. Hendershot"], ["sh_law", "Get out of it: ask the Sheriff", "She can't just make a man WASH. There'll be a law.", "@Sheriff Buckley"], ["sh_note", "Get out of it: ask Ms. Quill", "The library's got a book for everything. There'll be one about how dirt's GOOD for you.", "@Ms. Quill"]]
+const KIT := [["sh_k_towel", "Get ready: a towel", "There's one on the end of Mom's bed. It's the GOOD one.", "mombed"], ["sh_k_soap", "Get ready: soap", "Mom's dresser. There's a little shell. It's for GUESTS.", "momdresser"], ["sh_k_duck", "Get ready: somebody to go in with", "Down the back of the couch. He's been there since I was SIX.", "couch"]]
+const FIGHT := [["sh_f_knobs", "The first trial: Hot and Cold", "Two pillars. Neither of them means what it SAYS.", "sh_hot"], ["sh_f_spray", "The second trial: the Rain", "It's up there. It's got two hundred EYES.", "sh_head"], ["sh_f_hair", "The last trial: the Bottle", "\"LATHER. RINSE. REPEAT.\" It never says when to STOP.", "sh_bottle"]]
+
+var s: Story
+var g: Game:
+	get: return s.g
+
+
+func _init(story: Story) -> void: s = story
+
+
+static func box() -> Dictionary: return Extras.box("shower")
+static func medal(id: String) -> bool: return id == "sh_clean" and box().get("beaten", false)
+static func by(gentle: float, regular: float) -> float: return ConGames.by(gentle, regular)
+static func steps(st: Story) -> Array: return Shower.new(st)._steps()
+
+
+func say(who: String, words: String) -> void: await s.say(who, words)
+
+
+func talk(l: Array) -> void: await ConCon.new(s).talk(l)
+
+
+func ask(l: Array) -> int:
+	g.lock()
+	s.right = 0
+	var i := await g.ask(l)
+	s.right = -1
+	g.hush()
+	g.loose()
+	return i
+
+
+static func play(which: String, o := {}) -> Mini: return {"downwind": Downwind, "knobs": Knobs, "spray": Spray, "bottle": Bottle}[which].new(o)
+
+
+# ================================================================ in there
+
+static func place(key: String, p: Place) -> void:
+	if key != "shower": return
+	p.size_up("shower", 30, 32, Color("9fc4cc"), 14)
+	p.sky = false
+	p.tint = Color("b8dce8")
+	p.glow = 0.55
+	p.tune = "tense"
+	p.ground(0, 0, 30, 22, Color("c8dce0"), 14)
+	p.ground(12, 22, 6, 10, Color("d87a90"), 4)
+	p.ground(10, 10, 10, 9, Color("8ab4c0"), 14)
+	p.spots = {"mat": Vector3(15.0, 0, 28.6), "arena": Vector3(15.0, 0, 18.0), "hot": Vector3(8.6, 0, 14.6)}
+	p.put("sh_head", 15.0, 5.4, 0, {}, Places.u("sh_head", "It", "", {"reach": 3.6}))
+	p.put("sh_knob", 5.6, 12.0, 40, {"t": "HOT", "c": "d8483a"}, Places.u("sh_hot", "The pillar of Hot", "", {"reach": 2.6}))
+	p.put("sh_knob", 24.4, 12.0, 45, {"t": "COLD", "c": "3a7ad8"}, Places.u("sh_cold", "The pillar of Cold", "It says COLD. It was scalding in 1998. I've never forgiven it.", {"reach": 2.6}))
+	p.put("sh_bottle", 23.4, 19.0, 50, {}, Places.u("sh_bottle", "The Bottle", "", {"reach": 2.4}))
+	p.put("sh_soap", 6.6, 19.4, 20, {}, Places.u("sh_soaplook", "The guest soap", "It's shaped like a shell. No guest has ever dared. I'm the first man to see its other SIDE."))
+	p.put("sh_drain", 15.0, 14.6, 0, {}, {"free": true})
+	p.put("sh_ducky", 20.0, 24.6, 300, {}, Places.u("sh_ducky", "Sergeant Quackers", "He was smaller outside. He's looking right at it. He's not BLINKING."))
+	for i in 4: p.put("sh_curtain", 1.6, 5.0 + i * 5.4, 90, {}, {"free": true})
+	for i in 5: p.put("sh_curtain", 4.4 + i * 5.4, 1.6, 0, {}, {"free": true})
+	for q: Array in [[9.4, 24.6, 60], [22.6, 27.8, 20]]: p.put("sh_puddle", q[0], q[1], q[2], {}, {"free": true})
+	for q: Array in [[15, 27, "ffe8e0", 1.0], [15, 15, "d0f0ff", 1.1], [6, 14, "ffb0a0", 0.9], [24, 14, "a0c0ff", 0.9], [15, 8, "c0f0ff", 1.2], [23, 20, "e0ffd8", 0.7], [7, 20, "ffe8f0", 0.6]]: p.put("tube", q[0], q[1], 0, {"lc": q[2], "e": q[3], "r": 11.0}, {"free": true})
+
+
+static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
+	if not kind.begins_with("sh_"): return false
+	var v := func(x: float, y: float, z: float) -> Vector3: return Vector3(x, y, z)
+	var z0 := Vector3.ZERO
+	var steel := Color("b8c4ca"); var dark := Color("2a3036"); var white := Color("f4f4ee"); var water := Color("8ad8f0")
+	match kind:
+		"sh_head": # what it looks like from underneath
+			m.size = v.call(5.0, 6.0, 1.6)
+			m.box(v.call(0, 2.6, -0.6), v.call(1.3, 5.2, 0.5), steel).box(v.call(0, 0.3, 0), v.call(4.6, 0.6, 1.8), Color("d8e4e8"), 14).box(v.call(0, 0.8, -0.1), v.call(3.4, 0.5, 1.4), Color("d8e4e8"), 14)
+			m.bar(v.call(0, 5.0, -0.6), v.call(0, 5.6, 0.5), 0.36, steel)
+			m.at(v.call(0, 4.7, 1.0), v.call(-72, 0, 0)).cyl(z0, 1.7, 1.7, 0.4, steel, 0, 0.1, 26).cyl(v.call(0, 0.4, 0), 1.0, 0.6, 0.6, steel, 0, 0, 20).cyl(v.call(0, -0.02, 0), 1.55, 1.55, 0.03, dark, 0, 0, 26)
+			for r in 4:
+				for i in 5 + r * 5: m.ball(v.call(cos(i * TAU / (5 + r * 5)) * (0.3 + r * 0.37), -0.05, sin(i * TAU / (5 + r * 5)) * (0.3 + r * 0.37)), v.call(0.055, 0.04, 0.055), water, 0, 1.6)
+			m.at()
+			for x: float in [-1.0, 1.0]: m.ball(v.call(x * 1.5, 1.35, 0.5), v.call(0.32, 0.32, 0.32), Color("e8c050"), 0, 0.2).bar(v.call(x * 1.5, 1.0, 0.5), v.call(x * 0.5, 2.6, -0.3), 0.14, steel)
+			m.light(v.call(0, 3.6, 2.4), Color("a0e8ff"), 1.6, 9.0)
+		"sh_knob":
+			m.size = v.call(2.0, 3.6, 2.0)
+			var c := Color(o.get("c", "d8483a"))
+			m.cyl(z0, 1.1, 0.9, 0.5, Color("d8e4e8"), 14, 0, 18).cyl(v.call(0, 0.5, 0), 0.55, 0.55, 2.2, steel, 0, 0, 16)
+			m.at(v.call(0, 3.1, 0.2), v.call(75, 0, 0)).cyl(z0, 0.6, 0.6, 0.4, steel, 0, 0.1, 18)
+			for i in 4: m.bar(v.call(0, 0.3, 0), v.call(cos(i * TAU / 4 + 0.4) * 1.15, 0.3, sin(i * TAU / 4 + 0.4) * 1.15), 0.2, steel).ball(v.call(cos(i * TAU / 4 + 0.4) * 1.15, 0.3, sin(i * TAU / 4 + 0.4) * 1.15), v.call(0.26, 0.26, 0.26), steel)
+			m.cyl(v.call(0, 0.4, 0), 0.5, 0.45, 0.14, c, 0, 0.7, 18).at().say(v.call(0, 1.6, 0.6), z0, o.get("t", ""), 0.5, c.lightened(0.3), "title").light(v.call(0, 3.0, 1.4), c.lightened(0.3), 1.0, 5.0)
+		"sh_bottle":
+			m.size = v.call(2.0, 4.2, 1.4)
+			m.soft(v.call(0, 1.6, 0), v.call(2.0, 3.2, 1.3), 0.3, Color("5aa86a")).cyl(v.call(0, 3.2, 0), 0.5, 0.45, 0.5, white, 0, 0, 16).box(v.call(0, 1.7, 0.66), v.call(1.6, 1.9, 0.04), white)
+			for i in 3: m.say(v.call(0, 2.25 - i * 0.5, 0.7), z0, ["LATHER", "RINSE", "REPEAT"][i], 0.36, dark if i < 2 else Color("c83a32"), "title")
+			m.light(v.call(0, 2.4, 1.6), Color("c8ffd0"), 0.6, 4.0)
+		"sh_soap":
+			m.size = v.call(2.4, 0.9, 1.7)
+			m.ball(v.call(0, 0.35, 0), v.call(1.2, 0.5, 0.85), Color("f0b8c8"))
+			for i in 7: m.bar(v.call(-0.95 + i * 0.317, 0.72 - absf(i - 3) * 0.09, 0.55), v.call(-0.2 + i * 0.067, 0.75, -0.62), 0.06, Color("f8d0dc"))
+		"sh_drain":
+			m.size = z0
+			m.cyl(v.call(0, 0.005, 0), 1.5, 1.5, 0.02, steel, 0, 0, 24)
+			for r in 3:
+				for i in 6 + r * 5: m.cyl(v.call(cos(i * TAU / (6 + r * 5)) * (0.4 + r * 0.4), 0.022, sin(i * TAU / (6 + r * 5)) * (0.4 + r * 0.4)), 0.12, 0.12, 0.01, dark, 0, 0, 8)
+		"sh_ducky":
+			m.size = v.call(1.8, 2.0, 1.8)
+			var y := Color("ffd23a")
+			m.ball(v.call(0, 0.65, 0), v.call(0.9, 0.65, 1.0), y).ball(v.call(0, 1.6, 0.4), v.call(0.55, 0.55, 0.55), y).ball(v.call(0, 0.95, -0.95), v.call(0.3, 0.24, 0.4), y).ball(v.call(0, 1.5, 0.98), v.call(0.26, 0.1, 0.24), Color("f08030"))
+			for x: float in [-1.0, 1.0]: m.ball(v.call(x * 0.86, 0.75, -0.05), v.call(0.16, 0.36, 0.56), y.darkened(0.08)).ball(v.call(x * 0.24, 1.76, 0.85), v.call(0.08, 0.1, 0.05), dark)
+		"sh_duck": # the size he is really
+			m.size = v.call(0.3, 0.3, 0.3)
+			var y := Color("ffd23a")
+			m.ball(v.call(0, 0.08, 0), v.call(0.12, 0.09, 0.14), y).ball(v.call(0, 0.21, 0.05), v.call(0.08, 0.08, 0.08), y).ball(v.call(0, 0.2, 0.14), v.call(0.04, 0.015, 0.035), Color("f08030"))
+			for x: float in [-1.0, 1.0]: m.ball(v.call(x * 0.035, 0.235, 0.115), v.call(0.013, 0.016, 0.01), dark)
+		"sh_curtain":
+			m.size = z0
+			for i in 18: m.cyl(v.call(-2.6 + i * 0.3, 0, sin(i * 1.7) * 0.1), 0.2, 0.18, 5.2, Color("f0c8d4") if i % 6 < 3 else Color("a8d8e0"), 15, 0, 8)
+			m.bar(v.call(-2.8, 5.25, 0), v.call(2.8, 5.25, 0), 0.06, steel)
+		"sh_puddle":
+			m.size = z0
+			m.cyl(v.call(0, 0.006, 0), 0.9, 0.9, 0.006, Color("a8dcec"), 19, 0, 18).cyl(v.call(0.7, 0.006, 0.4), 0.5, 0.5, 0.006, Color("a8dcec"), 19, 0, 14)
+		_: return false
+	return true
+
+
+## What he's got for a face, when he's talking.
+static func hat(which: String, m: Kit.Mesher, y: float) -> bool:
+	if which != "sh_head": return false
+	var steel := Color("b8c4ca")
+	m.bar(Vector3(0, y + 0.22, -0.12), Vector3(0, y - 0.1, 0.1), 0.09, steel)
+	m.at(Vector3(0, y - 0.13, 0.3), Vector3(-80, 0, 0)).cyl(Vector3.ZERO, 0.3, 0.3, 0.05, steel, 0, 0.02, 26).cyl(Vector3(0, 0.05, 0), 0.24, 0.12, 0.12, steel, 0, 0, 20).cyl(Vector3(0, -0.006, 0), 0.27, 0.27, 0.01, Color("2a3036"), 0, 0, 26)
+	for r in 3:
+		for i in 6 + r * 6: m.ball(Vector3(cos(i * TAU / (6 + r * 6)) * (0.08 + r * 0.075), -0.012, sin(i * TAU / (6 + r * 6)) * (0.08 + r * 0.075)), Vector3(0.013, 0.01, 0.013), Color("8ad8f0"), 0, 1.6)
+	m.at()
+	return true
+
+
+static func people(p: Place) -> void:
+	if p.key == "pudding" and G.hero == "Norb" and G.special == "" and not p.things.has("sh_tub") and (box().get("beaten", false) or G.step_id == "sh_arm"):
+		p.put("sh_duck", 18.4, 27.1, 20, {}, Places.u("sh_tub", "The tub", "", {"reach": 1.7, "y": 0.6, "free": true}))
+
+
+static func verb(id: String) -> String:
+	return {"sh_tub": "Have a shower", "sh_hot": "Turn it", "sh_head": "Look up", "sh_bottle": "Read the Bottle"}.get(id, "")
+
+
+static func use(st: Story, id: String) -> bool:
+	if not id.begins_with("sh_"): return false
+	var c := Shower.new(st)
+	if id == "sh_tub" and not G.step_id.begins_with("sh_"):
+		await c.rematch()
+		return true
+	if id in ["sh_tub", "sh_hot", "sh_head", "sh_bottle"]:
+		c.g.bark({"sh_tub": "Not without a towel, a soap, and a WITNESS.", "sh_hot": "It says HOT. We'll see.", "sh_head": "It's dripping. It's COUNTING.", "sh_bottle": "I'm not reading ahead. I don't want to know how it ENDS."}[id])
+		return true
+	return false
+
+
+## All three of them, one after the other, against the clock on the wall of his own dignity.
+func rematch() -> void:
+	var b := box()
+	if await ask(["Get in", "Not today"]) == 1: return
+	var sum := 0.0
+	for w: String in ["knobs", "spray", "bottle"]: sum += await g.play(play(w))
+	b["n"] = int(b.get("n", 0)) + 1
+	var was := float(b.get("best", 0.0))
+	b["best"] = maxf(was, snappedf(sum, 0.01))
+	Sound.play("win" if sum > was else "good")
+	g.ui.toast("Clean: %d out of 300" % roundi(sum * 100), "My best EVER. Somebody should be told." if sum > was else "Best: %d. I left a bit behind the ears." % roundi(was * 100), UI.AMBER)
+	g.bark(["I SQUEAK. Listen. I squeak!", "I can smell things. They're not ME.", "I'm pruney. I've got the hands of a WIZARD.", "I had another idea in there. It's gone. It was about HATS."].pick_random())
+	G.save()
+
+
+# ================================================================ how it goes
+
+func _after(l: Array) -> String:
+	for q: Array in l:
+		if not G.did(q[0]): return q[3]
+	return l[-1][3]
+
+
+func _fetch(flag: String, lines: Array, item: String) -> void:
+	if G.did(flag):
+		g.bark("I've got what I came for.")
+		return
+	await talk(lines)
+	if item != "":
+		Sound.play("item")
+		g.ui.toast(item, "", UI.GREEN)
+	s.done(flag)
+
+
+func _steps() -> Array:
+	return [
+	{"id": "sh_out", "aside": true, "no_cases": true, "place": "pudding", "spot": "porch", "turn": 90.0, "hour": 15.0, "title": ["SPOON LANE, 3 PM. DOWNWIND.", "The Great Shower"], "goal": OUT[0][1], "sub": OUT[0][2], "goals": OUT, "need": ["sh_ida", "sh_law", "sh_note"], "at": func() -> String: return _after(OUT),
+		"run": func() -> void:
+			g.ui.fade(0.0, 0.8)
+			await talk([["Norb", "Bathing or BOLOGNA. My own mother."], ["Norb", "It's not DIRT. It's layers. You don't sandblast a CATHEDRAL."], ["Norb", "There'll be a way out of it. There's three people in this town who owe me a favor. They don't know they do."]]),
+		"on": {
+			"@Mom": func() -> void: await talk([["Mom", "The water's hot, hon. It's been hot since March."]]),
+			"@Mrs. Hendershot": func() -> void:
+				if G.did("sh_ida"):
+					await talk([["Mrs. Hendershot", "Hose is still on, dear."], ["Norb", "I'm still DRY, Ida."]])
+					return
+				await talk([["Norb", "Ida. If somebody were to stand near your sprinkler. By ACCIDENT. Would you sign something?"], ["Mrs. Hendershot", "Forty one days, dear."], ["Norb", "What is?"], ["Mrs. Hendershot", "I've got it in the book. \"November the twelfth. Norbert, damp. Rain.\" That's the last one."], ["Norb", "RAIN counts?"], ["Mrs. Hendershot", "I've got a hose here. Hold still."], [null, "splash"], ["Norb", "IDA!"], ["Mrs. Hendershot", "That was the gnomes, dear. They're ahead of you in the line."]])
+				s.done("sh_ida"),
+			"@Sheriff Buckley": func() -> void:
+				if G.did("sh_law"):
+					await talk([["Sheriff Buckley", "It's a family matter, son. I'd do it through the glass, if I had glass."]])
+					return
+				await talk([["Norb", "Dale. A man's got a right to his own AROMA. It's in the Constitution. It's near the end."], ["Sheriff Buckley", "It's not a crime, Norbert. I looked into it."], ["Norb", "HA!"], ["Sheriff Buckley", "I looked into it because there was a petition."], ["Norb", "..."], ["Norb", "How many names?"], ["Sheriff Buckley", "One of them's a dog."]])
+				s.done("sh_law"),
+			"@Ms. Quill": func() -> void:
+				if G.did("sh_note"):
+					await talk([["Ms. Quill", "Shh. And also, stand over there."]])
+					return
+				await talk([["Norb", "Have you got anything on how washing's BAD for you? It's for a friend. He's a cathedral."], ["Ms. Quill", "\"A History of Soap.\" Seven hundred pages."], ["Norb", "And how does it end?"], ["Ms. Quill", "Everyone lives longer."], ["Norb", "...Have you got a DIFFERENT one?"], [null, "stamp"], ["Norb", "You've stamped my SLEEVE. It says \"OVERDUE\"."], ["Ms. Quill", "Does it."]])
+				s.done("sh_note")},
+		"after": func() -> void:
+			await talk([["Norb", "Nobody. NOBODY'S on my side. That's how you know it's SERIOUS."], ["Norb", "...I'll just have to get the tenders another way."]])
+			await g.ui.fade(1.0, 0.5)},
+
+	{"id": "sh_wind", "aside": true, "no_cases": true, "place": "pudding", "spot": "living", "turn": 90.0, "hour": 18.0, "goal": "Get into the kitchen", "sub": "There's a plate on the table. I can hear it COOLING. She can't see me. It isn't her EYES I'm worried about.", "at": "table", "need": ["sh_caught"],
+		"run": func() -> void:
+			g.ui.fade(0.0, 0.7)
+			await talk([[MOM, "I'm only popping these on the side. For nobody."], ["Norb", "Tenders. She's made TENDERS. She's put them where the air can get at them."], ["Norb", "I can do this. I'm silent. I'm a SHADOW. ...I'm a shadow with a breeze behind it."]]),
+		"on": {
+			"@Mom": func() -> void: await talk([[MOM, "I'm not looking, hon. I don't need to look."]]),
+			"table": func() -> void:
+				var k := await g.play(Downwind.new())
+				if k > 0.7: await talk([["Norb", "Every one. She never even turned ROUND."], [MOM, "Put them back, honey."], ["Norb", "HOW?"], [MOM, "There's a trail. It's brown. I can see it."]])
+				else: await talk([[MOM, "Norbert."], ["Norb", "I'm the MAILMAN."], [MOM, "The mailman won't come in, honey. We've talked about the mailman."]])
+				await talk([[MOM, "Sit down a second. No. On the plastic."], [MOM, "It's only water, hon. What is it you think's going to happen in there?"], ["Norb", "..."], ["Norb", "It's LOUD. And then it's quiet."], [MOM, "I'll be right outside the door. I'll do my crossword."], ["Norb", "...The whole time?"], [MOM, "It's a big crossword."]])
+				s.done("sh_caught")},
+		"after": func() -> void: await g.ui.fade(1.0, 0.4)},
+
+	{"id": "sh_arm", "aside": true, "no_cases": true, "place": "pudding", "spot": "hall", "turn": 0.0, "hour": 19.0, "title": ["SPOON LANE, 7 PM.", "The Gathering Of Things"], "goal": KIT[0][1], "sub": KIT[0][2], "goals": KIT + [["sh_go", "Get in", "The bathroom's across the hall. It's humming. It KNOWS.", "sh_tub"]], "need": ["sh_k_towel", "sh_k_soap", "sh_k_duck", "sh_go"], "at": func() -> String: return _after(KIT + [["sh_go", "", "", "sh_tub"]]),
+		"run": func() -> void:
+			g.ui.fade(0.0, 0.7)
+			await talk([["Norb", "Nobody goes in there without EQUIPMENT."]]),
+		"on": {
+			"@Mom": func() -> void: await talk([[MOM, "Seven across. \"Long overdue.\" Six letters."], ["Norb", "..."], ["Norb", "Very FUNNY, mother."]]),
+			"mombed": func() -> void: await _fetch("sh_k_towel", [["Norb", "The good towel. It's got an anchor on. Nobody's dried anything on this since the bicentennial."], ["Norb", "It's a CAPE. I'm just saying what everybody's thinking."]], "The Good Towel"),
+			"momdresser": func() -> void: await _fetch("sh_k_soap", [["Norb", "It's a shell. It's pink. There's a card: \"GUESTS ONLY\"."], ["Norb", "I've lived here thirty four years. I think I'm nearly a GUEST."]], "The Guest Soap"),
+			"couch": func() -> void: await _fetch("sh_k_duck", [["Norb", "A pen. A pretzel. A smaller pretzel. ...There you are."], [null, "squeak"], ["Norb", "Sergeant Quackers. They told me you'd RETIRED."], [null, "squeak"], ["Norb", "One last job, old friend."]], "Sergeant Quackers"),
+			"sh_tub": func() -> void:
+				if not (G.did("sh_k_towel") and G.did("sh_k_soap") and G.did("sh_k_duck")):
+					g.bark("Not without a towel, a soap, and a WITNESS.")
+					return
+				await talk([[MOM, "I'm just out here, hon."], ["Norb", "If I'm not back by nine, the forum password's \"TRILBY\". All capitals."], [MOM, "I know, honey. I pay for it."], [null, "door"], ["Norb", "..."], ["Norb", "It's bigger than I remember."]])
+				s.done("sh_go")},
+		"after": func() -> void: await g.ui.fade(1.0, 0.9, Color("dff4ff"))},
+
+	{"id": "sh_fight", "aside": true, "no_cases": true, "place": "shower", "spot": "mat", "turn": 180.0, "hour": 19.5, "title": ["IN THERE.", "Destroyer Of Musk"], "goal": FIGHT[0][1], "sub": FIGHT[0][2], "goals": FIGHT, "need": ["sh_f_knobs", "sh_f_spray", "sh_f_hair"], "at": func() -> String: return _after(FIGHT),
+		"run": func() -> void:
+			g.lock()
+			g.norb.wear(bare())
+			g.ui.fade(0.0, 1.2)
+			g.cam(Vector3(15.0, 0, 8.0), 15.0)
+			await g.wait(1.4)
+			Sound.play("thunder")
+			g.stage.shake = 0.6
+			await say(BOSS, "FORTY ONE DAYS.")
+			await say("Norb", "It TALKS. I knew it talked!")
+			await say(BOSS, "drip.")
+			await say("Norb", "...Did it say that, or was that ME?")
+			g.hush()
+			g.cam_back()
+			g.loose(),
+		"on": {
+			"sh_hot": _knobs, "sh_head": _spray, "sh_bottle": _bottle,
+			"sh_ducky": func() -> void: await talk([[null, "squeak"], ["Norb", "He says to go for the HANDLES."] if not G.did("sh_f_knobs") else ["Norb", "He says he's proud of me. He says it's nothing to do with the SMELL."]])},
+		"after": func() -> void: await g.ui.fade(1.0, 1.0, Color("dff4ff"))},
+
+	{"id": "sh_dry", "aside": true, "no_cases": true, "place": "pudding", "spot": "porch", "turn": 90.0, "hour": 21.6, "title": ["TWO HOURS LATER. THERE'S NO HOT WATER LEFT ON SPOON LANE.", "Squeaky"], "goal": "See what the noise is", "sub": "There's people in the street. They've brought CHAIRS.", "at": "@Mrs. Hendershot", "need": ["sh_done"],
+		"cast": func() -> void:
+			if G.place != "pudding": return
+			for q: Array in [[MOM, 12.9, 35.4, 220], ["Mrs. Hendershot", 14.0, 38.2, 320], ["Regular Steve", 12.4, 38.8, 0], ["Sheriff Buckley", 15.6, 38.0, 310], ["Ms. Quill", 10.6, 38.6, 30], ["Kiran", 9.2, 38.0, 40]]: g.place.person(q[0], q[1], q[2], q[3], "cheer" if q[0] == "Regular Steve" else "stand"),
+		"run": func() -> void:
+			g.norb.wear(Game.norb_look())
+			g.ui.fade(0.0, 0.9)
+			await talk([[null, "cheer"], ["Norb", "What's everybody DOING here?"], [MOM, "The window was open, hon."], ["Norb", "What window?"], [MOM, "You did eleven songs."]]),
+		"on": {
+			"@Mom": func() -> void: await talk([[MOM, "There he is. I knew there was a neck."]]),
+			"@Regular Steve": func() -> void: await talk([["Regular Steve", "YOU WENT INTO THE WATER BY CHOICE. AND YOU CAME OUT WITH A SONG. IS THAT WHERE THEY ARE KEPT."]]),
+			"@Sheriff Buckley": func() -> void: await talk([["Sheriff Buckley", "I came about the noise. I stayed for the second verse."]]),
+			"@Ms. Quill": func() -> void: await talk([["Ms. Quill", "It was very loud, Norbert. I didn't shush it."]]),
+			"@Kiran": func() -> void: await talk([["Kiran", "Is that your FACE? Like, the color of it?"]]),
+			"@Mrs. Hendershot": func() -> void:
+				await talk([["Mrs. Hendershot", "\"December. Norbert. Clean.\" I've had to start a new page."], ["Mrs. Hendershot", "Do the one about the moon again, dear."], ["Norb", "That was PRIVATE. That was for the DUCK."], [MOM, "Your dad used to sing in there. I'd do my crossword."], ["Norb", "..."], ["Norb", "Did you finish it?"], [MOM, "All but one."], ["Norb", "\"Long overdue.\" Six letters. It's SHOWER, mother."], [MOM, "So it is."], [null, "cheer"], [MOM, "There's tenders on the side. I made double."]])
+				s.done("sh_done")},
+		"after": func() -> void:
+			box()["beaten"] = true
+			G.clean = 1.0
+			g.ui.toast("Clean", "The tub's there whenever I want another round. It KNOWS me now.", UI.AMBER)
+			await g.ui.fade(1.0, 0.5)
+			G.flags["resume_spot"] = "kitchen"
+			s.come_back()},
+	]
+
+
+## No coat. He's kept the hat on, and he's gone in in his swimming things.
+static func bare() -> Dictionary:
+	var l := Game.norb_look()
+	for k: String in ["coat", "print", "sandals", "socks"]: l.erase(k)
+	l.merge({"top": "3a5a8a", "pat": 9, "legs": "3a5a8a", "straps": "f4f4ee"}, true)
+	return l
+
+
+func _knobs() -> void:
+	if G.did("sh_f_knobs"):
+		g.bark("It's JUST right. I'm not touching it. Nobody touch it.")
+		return
+	await talk([[BOSS, "HOT IS COLD. COLD IS HOT. THERE IS A DELAY."], ["Norb", "How LONG a delay?"], [BOSS, "LONG ENOUGH."]])
+	await g.play(Knobs.new())
+	await talk([["Norb", "It's... nice. It's actually sort of NICE."], [BOSS, "..."], ["Norb", "It didn't like that."]])
+	s.done("sh_f_knobs")
+
+
+func _spray() -> void:
+	if not G.did("sh_f_knobs"):
+		g.bark("Not till I've done the handles. It'd be SUICIDE. It'd be BRISK.")
+		return
+	if G.did("sh_f_spray"):
+		g.bark("It's just water now. It's just falling DOWN.")
+		return
+	await talk([[BOSS, "GIVE ME THE HAT."], ["Norb", "NEVER."], [BOSS, "NOBODY WEARS A HAT IN HERE."], ["Norb", "Then nobody's ever been in here like ME."], [null, "squeak"], ["Norb", "He says: keep MOVING."]])
+	var k := await g.play(Spray.new())
+	await talk([["Norb", "Dry. Bone DRY. Everything else is soaked. But LOOK at that brim." if k > 0.6 else "It got the hat. It's all right. It's felt. It's felt WORSE."], ["Norb", "There's writing on my arm. It's from... that's a phone number. That's from a PREVIOUS SHERIFF."]])
+	s.done("sh_f_spray")
+
+
+func _bottle() -> void:
+	if not G.did("sh_f_spray"):
+		g.bark("\"LATHER.\" You can't lather DRY. I know that much.")
+		return
+	if G.did("sh_f_hair"): return
+	await talk([["Norb", "It's gone quiet. It's just the water, and... I hate this bit."], ["Norb", "This is where it all comes back. \"You too,\" I said. To a WAITER. In 2009."], [BOSS, "AND THE SPEECH. IN EIGHTH GRADE."], ["Norb", "We're not talking about the SPEECH."], [MOM, "You all right in there, hon?"], ["Norb", "..."], ["Norb", "I'm FINE, mother! I'm just reading a BOTTLE!"]])
+	await g.play(Bottle.new())
+	g.lock()
+	Sound.play("splash")
+	await say("Norb", "\"REPEAT.\" It wants me to go round FOREVER. That's how it gets people.")
+	await say("Norb", "Well, I've stopped. I just... stopped. You can DO that.")
+	await say(BOSS, "...")
+	await say(BOSS, "MOST PEOPLE DO.")
+	await say("Norb", "...")
+	await say("Norb", "It's a good echo in here, isn't it?")
+	await say(BOSS, "I'VE BEEN TOLD IT IS.")
+	await say("Norb", "La.")
+	Sound.play("chime")
+	await g.wait(0.7)
+	await say("Norb", "LAAAAA.")
+	g.stage.shake = 0.4
+	Sound.play("win")
+	await say("Norb", "Oh, I'm GOOD.")
+	g.hush()
+	g.loose()
+	s.done("sh_f_hair")
+
+
+# ================================================================ the kitchen, and which way the wind is
+
+class Downwind extends Mini:
+	## She can't see him. He mustn't be upwind. Whatever comes off him goes where the fan blows it.
+	const PLATES := [Vector2(150, 130), Vector2(720, 120), Vector2(430, 220), Vector2(180, 330), Vector2(690, 330)]
+	const STOPS := [Vector2(300, 110), Vector2(600, 180), Vector2(540, 340), Vector2(290, 300), Vector2(440, 100)]
+	var me := Vector2(60, 230)
+	var mom := Vector2(300, 110)
+	var to := 1
+	var rest := 1.0
+	var wind := 0.4
+	var wind_to := 0.4
+	var turn := 5.0
+	var nose := 0.0
+	var got := {}
+	var eaten := {} # which plate, and how long he's been at it
+	var puffs: Array = [] # [where, how old]
+	var out := 0.0
+	var said := ""
+	var said_t := 0.0
+
+	func auto() -> void: end(1.0)
+
+	func chew() -> float: return Shower.by(1.0, 1.6)
+
+	func step(dt: float) -> void:
+		if ended or t < 0.8: return
+		said_t -= dt
+		var k := Shower.by(0.72, 1.0)
+		var v := Controls.stick()
+		me = (me + v * 170.0 * dt).clamp(Vector2(30, 90), Vector2(850, 400))
+		turn -= dt
+		if turn <= 0.0:
+			turn = randf_range(2.6, 4.6)
+			wind_to = wind + randf_range(0.7, 1.9) * (1 if randf() < 0.5 else -1)
+			Sound.play("whoosh", -10.0)
+		wind = lerpf(wind, wind_to, 1.0 - exp(-dt * 1.4))
+		if rest > 0.0: rest -= dt
+		else:
+			mom = mom.move_toward(STOPS[to], 92.0 * k * dt)
+			if mom.distance_to(STOPS[to]) < 2.0:
+				to = (to + 1 + randi() % (STOPS.size() - 1)) % STOPS.size()
+				if randf() < 0.45: # she's heard something
+					for i in STOPS.size(): if STOPS[i].distance_to(me) < STOPS[to].distance_to(me): to = i
+				rest = randf_range(0.5, 1.4)
+		out -= dt
+		if out <= 0.0:
+			out = 0.07
+			puffs.append([me + Vector2(randf_range(-8, 8), randf_range(-14, 4)), 0.0, randf_range(-0.22, 0.22)])
+		var hit := false
+		for p: Array in puffs:
+			p[1] += dt
+			p[0] += Vector2.from_angle(wind + p[2]) * 150.0 * dt
+			if p[0].distance_to(mom) < 34.0: hit = true
+		puffs = puffs.filter(func(p: Array) -> bool: return p[1] < 2.0)
+		var was := nose
+		nose = clampf(nose + (0.55 * k if hit else -0.13) * dt + (0.8 * dt if me.distance_to(mom) < 44.0 else 0.0), 0.0, 1.0)
+		if nose > 0.5 and was <= 0.5:
+			said = ["...Is something ON?", "Did the milk go?", "Hello?"].pick_random()
+			said_t = 1.5
+			Sound.play("alert", -6.0)
+		for i in PLATES.size():
+			if got.has(i) or me.distance_to(PLATES[i]) >= 40.0: continue
+			var was_ := float(eaten.get(i, 0.0))
+			eaten[i] = was_ + dt
+			if fmod(eaten[i], 0.5) < fmod(was_, 0.5): Sound.play("munch", -4.0)
+			if eaten[i] >= chew(): got[i] = true
+		if got.size() == PLATES.size():
+			Sound.play("win")
+			end(1.0 - nose * 0.15, 0.6)
+		elif nose >= 1.0:
+			Sound.play("bad")
+			said = "NORBERT."
+			said_t = 9.0
+			end(got.size() / 5.0 * 0.6 + 0.05, 1.2)
+
+	func _draw() -> void:
+		frame("DOWNWIND", "%s: stay by a plate to eat it. Watch the fan. Don't let it drift over to HER." % Controls.key("move"))
+		var a := area.position
+		var r := Rect2(a + Vector2(10, 62), Vector2(860, 360))
+		draw_rect(r, Color("c4bfa6"))
+		for x in 15:
+			for y in 7:
+				if (x + y) % 2: draw_rect(Rect2(r.position + Vector2(x * 58, y * 52), Vector2(minf(58, 860 - x * 58), minf(52, 360 - y * 52))), Color("b4ae92"))
+		draw_rect(Rect2(r.position, Vector2(860, 18)), Color("8a7a5a"))
+		for i in PLATES.size():
+			draw_rect(Rect2(a + PLATES[i] - Vector2(38, 22), Vector2(76, 48)), Color("8a6440"))
+			draw_circle(a + PLATES[i], 19, Color("f4f0e4"))
+			if not got.has(i): draw_line(a + PLATES[i] + Vector2(-9, 4), a + PLATES[i] + Vector2(9, -5), Color("d89838"), 11)
+			if eaten.has(i) and not got.has(i): draw_arc(a + PLATES[i], 27, -PI / 2, -PI / 2 + TAU * eaten[i] / chew(), 26, UI.GREEN, 6)
+		for p: Array in puffs:
+			if r.grow(-10).has_point(a + p[0]): draw_circle(a + p[0], 8 + p[1] * 11, Color(0.45, 0.62, 0.2, 0.34 * (1.0 - p[1] / 2.0)))
+		ConGames.norb(self, a + me + Vector2(0, 34), 0.62, -1.0 if Controls.stick().x < 0 else 1.0)
+		ConGames.body(self, a + mom + Vector2(0, 38), 0.68, Color("b4687c"), Color("e6b498"), Color("a8a29c"), "", signf(STOPS[to].x - mom.x) if rest <= 0.0 else 1.0)
+		draw_rect(Rect2(a + mom + Vector2(-16, -12), Vector2(32, 30)), Color("e8dcc0"))
+		draw_arc(a + mom + Vector2(0, -36), 40, -PI / 2, -PI / 2 + TAU * nose, 30, ConGames.RED if nose > 0.6 else UI.AMBER, 6)
+		if said_t > 0.0: ConGames.bubble(self, a + mom + Vector2(0, -92), said, ConGames.RED if ended else UI.AMBER)
+		var f := a + Vector2(440, 458)
+		draw_circle(f, 26, Color("2a2e30"))
+		for i in 3: draw_line(f, f + Vector2.from_angle(t * 9 + i * TAU / 3) * 21, Color("a8b0b4"), 7)
+		var d := Vector2.from_angle(wind)
+		draw_line(f + d * 34, f + d * 84, UI.GREEN, 6); draw_colored_polygon(PackedVector2Array([f + d * 104, f + d * 80 + d.orthogonal() * 13, f + d * 80 - d.orthogonal() * 13]), UI.GREEN)
+		text(a + Vector2(640, 40), "Tenders: %d of 5" % got.size(), 24, UI.AMBER, Kit.bold)
+
+
+# ================================================================ hot and cold
+
+class Knobs extends Mini:
+	## The water does what he told it a moment ago. Somebody's always running a tap.
+	const WHO := [["Mom's started the DISHWASHER.", 0.26], ["Somebody flushed. SOMEBODY FLUSHED.", 0.34], ["Next door's filled a paddling pool.", -0.22], ["The gnomes have got a SPRINKLER.", 0.2], ["The boiler's had an IDEA.", -0.3]]
+	var knob := 0.12
+	var temp := 0.1
+	var push := 0.0
+	var push_t := 0.0
+	var soon := 5.0
+	var good := 0.0
+	var line := ""
+	var line_t := 0.0
+	var pipe: Array = [] # what the knob said a while ago
+	var yelp := 0.0
+
+	func need() -> float: return 9.0
+
+	func auto() -> void: end(1.0)
+
+	func step(dt: float) -> void:
+		if ended or t < 0.8: return
+		knob = clampf(knob + Controls.stick().x * 0.42 * dt, 0.0, 1.0)
+		pipe.append([t, knob])
+		var late := Shower.by(0.35, 0.7)
+		while pipe.size() > 1 and pipe[0][0] < t - late: pipe.pop_front()
+		push_t -= dt
+		if push_t <= 0.0: push = lerpf(push, 0.0, 1.0 - exp(-dt * 3.0))
+		soon -= dt
+		line_t -= dt
+		yelp -= dt
+		if soon <= 0.0:
+			soon = randf_range(4.5, 7.0)
+			var q: Array = WHO.pick_random()
+			push = q[1] * Shower.by(0.6, 1.0)
+			push_t = 2.6
+			line = q[0]
+			line_t = 2.6
+			Sound.play("whir", -4.0)
+		temp = lerpf(temp, clampf(float(pipe[0][1]) + push, 0.0, 1.0), 1.0 - exp(-dt * 2.4))
+		if absf(temp - 0.5) < wide():
+			good += dt
+			if fmod(good, 1.0) < dt: Sound.play("bassnote", -10.0, 0.8 + good * 0.05)
+		elif yelp <= 0.0 and (temp > 0.82 or temp < 0.16):
+			yelp = 2.4
+			line = "HOT HOT HOT HOT." if temp > 0.5 else "I can't feel my KNEES."
+			line_t = 1.3
+			Sound.play("scream", -10.0, 1.2)
+		if good >= need():
+			Sound.play("win")
+			end(clampf(1.25 - (t - need()) / 60.0, 0.3, 1.0), 0.6)
+		elif t > 80.0: end(0.2, 0.6)
+
+	func wide() -> float: return Shower.by(0.15, 0.12)
+
+	func _draw() -> void:
+		frame("HOT AND COLD", "%s left and right turns the handle. The water takes a moment to HEAR about it." % Controls.key("move"))
+		var a := area.position
+		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 420)), Color("9fc4cc"))
+		for i in 16: draw_line(a + Vector2(2 + i * 58, 58), a + Vector2(2 + i * 58, 478), Color("8ab4be"), 2)
+		for i in 8: draw_line(a + Vector2(2, 70 + i * 56), a + Vector2(878, 70 + i * 56), Color("8ab4be"), 2)
+		var c := Color("4a8ae8").lerp(Color("f0f8ff"), clampf(temp * 2.0, 0, 1)) if temp < 0.5 else Color("f0f8ff").lerp(Color("f0583a"), temp * 2.0 - 1.0)
+		draw_rect(Rect2(a + Vector2(130, 78), Vector2(150, 18)), Color("b8c4ca")); draw_circle(a + Vector2(205, 92), 34, Color("b8c4ca"))
+		for i in 26: # what's coming down
+			var y := fmod(t * 420.0 + i * 61.0, 330.0)
+			draw_line(a + Vector2(140 + (i % 9) * 16 + sin(i) * 5, 118 + y), a + Vector2(140 + (i % 9) * 16 + sin(i) * 5, 142 + y), Color(c, 0.85), 4)
+		var shiver := Vector2(sin(t * 60) * 3.0, 0) if temp < 0.3 or temp > 0.72 else Vector2.ZERO
+		draw_circle(a + Vector2(205, 330) + shiver, 58, Color("ecc4aa").lerp(Color("e8583a"), clampf(temp * 2.0 - 1.1, 0, 0.7)).lerp(Color("8ab0e8"), clampf(0.8 - temp * 2.2, 0, 0.6)))
+		draw_arc(a + Vector2(205, 340) + shiver, 48, 0.3, PI - 0.3, 18, Color("6a4a2c"), 18)
+		for x: float in [-20.0, 20.0]: draw_arc(a + Vector2(205 + x, 324) + shiver, 15, 0, TAU, 16, Color("20202a"), 4); draw_circle(a + Vector2(205 + x, 324) + shiver, 4, Color("1c1a1c"))
+		draw_rect(Rect2(a + Vector2(123, 274) + shiver, Vector2(164, 13)), Color("16161a")); draw_rect(Rect2(a + Vector2(155, 226) + shiver, Vector2(100, 50)), Color("26262e"))
+		draw_colored_polygon(PackedVector2Array([a + Vector2(110, 476), a + Vector2(140, 392), a + Vector2(270, 392), a + Vector2(300, 476)]), Color("ecc4aa"))
+		var g := Rect2(a + Vector2(360, 120), Vector2(480, 54)) # the gauge
+		for i in 48: draw_rect(Rect2(g.position + Vector2(i * 10, 0), Vector2(10, 54)), Color("4a8ae8").lerp(Color("f0f8ff"), i / 24.0) if i < 24 else Color("f0f8ff").lerp(Color("f0583a"), (i - 24) / 24.0))
+		draw_rect(Rect2(g.position + Vector2((0.5 - wide()) * 480, -8), Vector2(wide() * 960, 70)), Color("2a9a5a"), false, 5)
+		middle(g.position + Vector2(240, -18), "JUST RIGHT", 20, Color("14502e"), Kit.bold)
+		var x := g.position.x + temp * 480
+		draw_colored_polygon(PackedVector2Array([Vector2(x, g.end.y - 10), Vector2(x - 14, g.end.y + 20), Vector2(x + 14, g.end.y + 20)]), Color("16161a"))
+		var k := a + Vector2(600, 320)
+		draw_circle(k, 66, Color("b8c4ca")); draw_circle(k, 50, Color("d8e4e8"))
+		var ang := -2.4 + knob * 4.8 - PI / 2
+		for i in 4: draw_line(k, k + Vector2.from_angle(ang + i * PI / 2) * 74, Color("8a969c"), 20)
+		draw_line(k, k + Vector2.from_angle(ang) * 78, Color("d8483a"), 12); draw_circle(k, 20, Color("f4f4ee"))
+		text(a + Vector2(476, 330), "COLD", 24, Color("2a5ab8"), Kit.bold); text(a + Vector2(692, 330), "HOT", 24, Color("b83a2a"), Kit.bold)
+		bar(a + Vector2(360, 424), 480, good / need(), UI.GREEN)
+		text(a + Vector2(360, 462), "Getting used to it", 20, Color("22343a"), Kit.bold)
+		if line_t > 0.0: ConGames.bubble(self, a + Vector2(600, 226), line, UI.AMBER, 22)
+
+
+# ================================================================ the rain
+
+class Spray extends Mini:
+	## Everything can get wet but the hat. Catch the suds, then scrub.
+	const LAYERS := ["CHEESE DUST", "BASEMENT", "LAST SUMMER", "THE INCIDENT", "SOMETHING WITH A NAME"]
+	const HIT := ["The BRIM!", "It's gone down my NECK.", "That one CURVED.", "Not the CROWN!"]
+	var me := Vector2(440, 400)
+	var head := 440.0
+	var drops: Array = [] # [where, how fast, how big]
+	var suds: Array = []
+	var lather := 0
+	var layer := 0
+	var hat := 5
+	var wet := 0
+	var safe := 0.0
+	var shoot := 1.2
+	var kind := 0
+	var kind_t := 5.0
+	var more := 1.5
+	var said := ""
+	var said_t := 0.0
+	var scrub := 0.0
+	var fan := 0.0
+
+	func auto() -> void: end(1.0)
+
+	func _drop(at: Vector2, v: Vector2, r := 8.0) -> void: drops.append([at, v * Shower.by(0.7, 1.0), r])
+
+	func step(dt: float) -> void:
+		if ended or t < 1.0: return
+		said_t -= dt
+		safe -= dt
+		scrub -= dt
+		var slow := 0.5 if Input.is_action_pressed("g_run") else 1.0
+		me = (me + Controls.stick() * 285.0 * slow * dt).clamp(Vector2(30, 190), Vector2(850, 440))
+		head = 440.0 + sin(t * (0.5 + layer * 0.09)) * 280.0
+		var from := Vector2(head, 124)
+		kind_t -= dt
+		if kind_t <= 0.0:
+			kind = (kind + 1 + randi() % 3) % 4
+			kind_t = randf_range(3.6, 5.2)
+			shoot = 0.55
+		shoot -= dt
+		if shoot <= 0.0:
+			match kind:
+				0: # a fan, with somewhere to stand
+					for i in 7 + layer: _drop(from, Vector2.from_angle(PI / 2 + (i - (6 + layer) / 2.0) * 0.27) * 175.0)
+					shoot = 0.95
+				1: # it goes round
+					fan += 0.37
+					for i in 2 + layer / 2: _drop(from, Vector2.from_angle(PI / 2 + sin(fan + i * TAU / 3.0) * 1.2) * 205.0, 7.0)
+					shoot = 0.14
+				2: # it's aiming
+					var d := (me + Vector2(0, -20) - from).normalized()
+					for i in 3: _drop(from, d.rotated((i - 1) * 0.16) * (245.0 + layer * 9.0), 9.0)
+					shoot = 0.62
+				3: # a wall, with a gap in it
+					var gap := randf_range(140, 740)
+					for i in 24:
+						if absf(i * 38.0 + 6 - gap) > Shower.by(92.0, 68.0): _drop(Vector2(i * 38.0 + 6, 124), Vector2(0, 165.0), 8.0)
+					shoot = 1.35
+			Sound.play("splash", -20.0, randf_range(1.2, 1.6))
+		more -= dt
+		if more <= 0.0 and suds.size() < 3:
+			more = randf_range(1.0, 2.0)
+			suds.append([Vector2(randf_range(70, 810), randf_range(230, 430)), 7.0])
+		for q: Array in suds: q[1] -= dt
+		suds = suds.filter(func(q: Array) -> bool:
+			if q[0].distance_to(me) < 38.0 and lather < 3:
+				lather += 1
+				Sound.play("pop", -2.0, 0.9 + lather * 0.15)
+				return false
+			return q[1] > 0.0)
+		for d: Array in drops:
+			d[0] += d[1] * dt
+			if safe <= 0.0 and scrub <= 0.0 and Rect2(me + Vector2(-19, -46), Vector2(38, 20)).grow(d[2] * 0.55).has_point(d[0]):
+				hat -= 1
+				wet += 1
+				safe = 1.6
+				said = HIT.pick_random()
+				said_t = 1.2
+				Sound.play("splash")
+				if hat <= 0:
+					if wet >= 15:
+						said = "Fine. It's wet. We're ALL wet."
+						said_t = 3.0
+						end(0.25, 1.6)
+						return
+					hat = 5
+					safe = 3.0
+					said = "It's all right. I've got a SPARE. Under it."
+					said_t = 2.4
+				break
+		drops = drops.filter(func(d: Array) -> bool: return d[0].y < 486 and d[0].x > -10 and d[0].x < 890)
+
+	func _input(e: InputEvent) -> void:
+		if ended or t < 1.0 or not pressed(e): return
+		get_viewport().set_input_as_handled()
+		if lather < 3:
+			said = "It's not FOAMY enough."
+			said_t = 0.9
+			Sound.play("tick", -8.0)
+			return
+		lather = 0
+		layer += 1
+		scrub = 1.1
+		drops.clear()
+		Sound.play("boom", -4.0)
+		said = LAYERS[layer - 1] + ": GONE."
+		said_t = 1.5
+		if layer >= LAYERS.size():
+			Sound.play("win")
+			end(clampf(1.0 - wet * 0.07, 0.35, 1.0), 1.3)
+
+	func _man(f: Vector2) -> void: # as he came, and the hat
+		var skin := Color("ecc4aa")
+		for z: float in [-1.0, 1.0]:
+			draw_line(f + Vector2(z * 7, -22), f + Vector2(z * 7, -2), skin, 8)
+			draw_line(f + Vector2(z * 12, -44), f + Vector2(z * 21, -32 + sin(t * 9.0 + z) * 4.0), skin, 6)
+		draw_circle(f + Vector2(0, -35), 16, skin)
+		draw_rect(Rect2(f + Vector2(-15, -30), Vector2(30, 13)), Color("3a5a8a"))
+		draw_circle(f + Vector2(0, -61), 14, skin)
+		draw_arc(f + Vector2(0, -59), 11, 0.3, PI - 0.3, 12, Color("6a4a2c"), 6)
+		for z: float in [-5.0, 5.0]: draw_arc(f + Vector2(z, -63), 4, 0, TAU, 10, Color("20202a"), 2)
+		draw_rect(Rect2(f + Vector2(-21, -72), Vector2(42, 5)), Color("16161a"))
+		draw_rect(Rect2(f + Vector2(-13, -86), Vector2(26, 15)), Color("34343e"))
+
+	func _draw() -> void:
+		frame("THE GREAT SHOWER", "%s dodges, %s for small steps. Keep the HAT dry. Three suds, then %s to SCRUB." % [Controls.key("move"), Controls.key("run"), Controls.key("use")])
+		var a := area.position
+		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 420)), Color("22404e"))
+		for i in 16: draw_line(a + Vector2(2 + i * 58, 58), a + Vector2(2 + i * 58, 478), Color("2a4c5c"), 2)
+		for i in 8: draw_line(a + Vector2(2, 70 + i * 56), a + Vector2(878, 70 + i * 56), Color("2a4c5c"), 2)
+		var h := a + Vector2(head, 104)
+		draw_line(a + Vector2(440, 56), h, Color("8a969c"), 16)
+		draw_circle(h, 46, Color("b8c4ca")); draw_circle(h + Vector2(0, 4), 37, Color("2a3036"))
+		for i in 13: draw_circle(h + Vector2(0, 4) + (Vector2.from_angle(i * TAU / 8) * 26 if i < 8 else Vector2.from_angle(i * TAU / 5) * 12), 4, Color("8af0ff"))
+		for z: float in [-1.0, 1.0]: draw_line(h + Vector2(z * 30, -34), h + Vector2(z * 8, -24), Color("5a666c"), 7) # it's cross
+		for q: Array in suds:
+			var c: Vector2 = a + q[0]
+			var o_ := 1.0 if q[1] > 1.6 or fmod(q[1], 0.3) > 0.12 else 0.35
+			for i in 5: draw_circle(c + Vector2.from_angle(i * 1.26 + t) * 11, 11, Color(1, 0.86, 0.93, o_))
+			draw_circle(c, 12, Color(1, 1, 1, o_))
+		for d: Array in drops:
+			var v: Vector2 = d[1].normalized()
+			draw_line(a + d[0] - v * d[2] * 1.7, a + d[0], Color("8ad8f0"), d[2] * 1.1); draw_circle(a + d[0], d[2], Color("b8f0ff"))
+		if safe <= 0.0 or fmod(safe, 0.2) < 0.12:
+			_man(a + me + Vector2(0, 40))
+			draw_rect(Rect2(a + me + Vector2(-21, -48), Vector2(42, 22)), UI.GREEN, false, 2)
+			for i in lather: draw_circle(a + me + Vector2(-16 + i * 16, 4), 11, Color(1, 0.92, 0.97, 0.95))
+		if lather == 3 and not ended: middle(a + me + Vector2(0, -62), "SCRUB!", 26, Color("ffc8e0"), Kit.bold)
+		if scrub > 0.0: draw_arc(a + me, (1.1 - scrub) * 420.0, 0, TAU, 50, Color(1, 0.85, 0.93, scrub), 22)
+		var b := Rect2(a + Vector2(300, 30), Vector2(330, 16)) # how much of it there is left
+		draw_rect(b, Color("2a1416")); draw_rect(Rect2(b.position, Vector2(330.0 * (1.0 - layer / 5.0), 16)), Color("c83a4a"))
+		for i in 4: draw_line(b.position + Vector2(66 * (i + 1), 0), b.position + Vector2(66 * (i + 1), 16), Color("121416"), 3)
+		if layer < 5: text(b.position + Vector2(0, -4), LAYERS[layer], 16, UI.DIM, Kit.bold)
+		for i in 5:
+			var p := a + Vector2(700 + i * 34, 30)
+			var c := Color("d8d0e0") if i < hat else Color("2a2e30")
+			draw_rect(Rect2(p + Vector2(-14, 6), Vector2(28, 4)), c); draw_rect(Rect2(p + Vector2(-8, -6), Vector2(16, 12)), c)
+		if said_t > 0.0: ConGames.bubble(self, a + me + Vector2(0, -92), said, Color("ffc8e0") if scrub > 0.0 else UI.AMBER)
+
+
+# ================================================================ the Bottle
+
+class Bottle extends Mini:
+	## It says what to do, and he does it. And then it says to do it again. It doesn't say when to stop.
+	const DIRS := ["left", "right", "up", "down"]
+	const WORDS := ["LATHER", "RINSE", "SCRUB", "EARS"]
+	const COLS := ["ffc8e0", "8ad8f0", "ffd86a", "a8e8a0"]
+	const DOUBTS := ["\"You too,\" I said. To a WAITER.", "I waved. She was waving at somebody BEHIND me.", "I called my teacher \"Mom\". Twice. He was a big man.", "I held that door for forty FEET.", "The SPEECH. The cards were in the wrong ORDER."]
+	var seq: Array = []
+	var n := 0 # which round
+	var at_ := 0
+	var showing := 0.0
+	var state := 0 # telling him, his turn, right, wrong, asking
+	var clock := 0.8
+	var lit := -1
+	var lit_t := 0.0
+	var slips := 0
+	var pick := 0
+	var extra := 0
+
+	func rounds() -> int: return 5
+
+	func auto() -> void: end(1.0)
+
+	func begin() -> void: for i in 3: seq.append(randi() % 4)
+
+	func beat() -> float: return Shower.by(0.72, 0.5)
+
+	func step(dt: float) -> void:
+		if ended or t < 0.7: return
+		lit_t -= dt
+		clock -= dt
+		match state:
+			0:
+				if clock <= 0.0:
+					if at_ < seq.size():
+						_light(seq[at_])
+						at_ += 1
+						clock = beat()
+					else:
+						state = 1
+						at_ = 0
+						clock = Shower.by(6.0, 4.0)
+			1:
+				if clock <= 0.0: _wrong()
+			2:
+				if clock <= 0.0:
+					n += 1
+					if n >= rounds(): state = 4
+					else: _again(true)
+			3:
+				if clock <= 0.0: _again(false)
+
+	func _again(more: bool) -> void:
+		if more: seq.append(randi() % 4)
+		at_ = 0
+		state = 0
+		clock = 0.6
+
+	func _light(i: int) -> void:
+		lit = i
+		lit_t = beat() * 0.72
+		Sound.play("beep", -6.0, [0.8, 1.0, 1.25, 0.65][i])
+
+	func _wrong() -> void:
+		slips += 1
+		Sound.play("bad", -4.0)
+		if slips >= 6: # it lets him off
+			state = 4
+			return
+		state = 3
+		clock = 1.6
+
+	func _input(e: InputEvent) -> void:
+		if ended or t < 0.7 or (e is InputEventKey and e.echo): return
+		if state == 4:
+			if e.is_action_pressed("g_left") or e.is_action_pressed("g_right"):
+				pick = 1 - pick
+				Sound.play("tick", -10.0)
+			elif pressed(e):
+				if pick == 1 or extra >= 2:
+					Sound.play("win")
+					end(clampf(1.0 - slips * 0.14, 0.3, 1.0), 0.5)
+				else:
+					extra += 1
+					Sound.play("splash")
+					n = rounds() - 1
+					_again(false)
+			else: return
+			get_viewport().set_input_as_handled()
+			return
+		if state != 1: return
+		for i in 4:
+			if not e.is_action_pressed("g_" + DIRS[i]): continue
+			get_viewport().set_input_as_handled()
+			_light(i)
+			if seq[at_] != i:
+				_wrong()
+				return
+			at_ += 1
+			clock = Shower.by(6.0, 4.0)
+			if at_ >= seq.size():
+				state = 2
+				clock = 0.9
+				Sound.play("good", -4.0)
+			return
+
+	func _draw() -> void:
+		frame("THE BOTTLE", "Do what it says, in the order it SAYS it." if state != 4 else "%s to choose. Take as long as you like." % Controls.key("move"))
+		var a := area.position
+		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 420)), Color("22404e"))
+		for i in 16: draw_line(a + Vector2(2 + i * 58, 58), a + Vector2(2 + i * 58, 478), Color("2a4c5c"), 2)
+		draw_rect(Rect2(a + Vector2(56, 100), Vector2(230, 350)), Color("5aa86a")); draw_rect(Rect2(a + Vector2(126, 66), Vector2(90, 36)), Color("f4f4ee")); draw_rect(Rect2(a + Vector2(76, 150), Vector2(190, 240)), Color("f4f4ee"))
+		for i in 3: middle(a + Vector2(171, 206 + i * 62), ["LATHER.", "RINSE.", "REPEAT."][i], 32, Color("c83a32") if i == 2 and (state == 2 or state == 4) else Color("22343a"), Kit.title)
+		middle(a + Vector2(171, 376), "time number %d" % (n + 1 + extra), 18, Color("5a6a6a"))
+		var c := a + Vector2(585, 262)
+		for i in 4:
+			var d: Vector2 = [Vector2(-128, 0), Vector2(128, 0), Vector2(0, -98), Vector2(0, 98)][i]
+			var on := lit == i and lit_t > 0.0
+			var r := Rect2(c + d - Vector2(76, 40), Vector2(152, 80))
+			draw_rect(r, Color(COLS[i]) if on else Color(COLS[i]).darkened(0.62)); draw_rect(r, Color(COLS[i]), false, 3)
+			middle(c + d + Vector2(0, 9), WORDS[i], 26, Color("16202a") if on else Color(COLS[i]), Kit.bold)
+		draw_circle(c, 34, Color("ecc4aa")); draw_rect(Rect2(c + Vector2(-42, -26), Vector2(84, 8)), Color("16161a")); draw_rect(Rect2(c + Vector2(-26, -52), Vector2(52, 28)), Color("26262e"))
+		for z: float in [-10.0, 10.0]: draw_circle(c + Vector2(z, -4), 3, Color("1c1a1c"))
+		for i in mini(n + 1, 5): draw_circle(c + Vector2(-32 + i * 16, 24), 12, Color(1, 0.94, 0.98, 0.95))
+		match state:
+			0: middle(a + Vector2(585, 454), DOUBTS[mini(n, 4)], 21, Color("8ab8c8"), Kit.hand)
+			1: middle(a + Vector2(585, 452), "Your turn: %d of %d" % [at_, seq.size()], 24, UI.GREEN, Kit.bold)
+			2: middle(a + Vector2(585, 454), "REPEAT.", 34, ConGames.RED, Kit.title)
+			3: middle(a + Vector2(585, 452), "It's in my EYE. Again. From the top.", 23, ConGames.RED, Kit.bold)
+			4:
+				draw_rect(Rect2(a + Vector2(320, 130), Vector2(530, 250)), Color(0.03, 0.06, 0.08, 0.93))
+				middle(a + Vector2(585, 190), "REPEAT." if extra == 0 else "REPEAT, IT SAYS.", 40, ConGames.RED, Kit.title)
+				middle(a + Vector2(585, 234), "It's never going to tell me to stop. Is it?", 22, UI.TEXT, Kit.hand)
+				for i in 2:
+					var r := Rect2(a + Vector2(346 + i * 246, 276), Vector2(232, 64))
+					draw_rect(r, Color(0.54, 1.0, 0.78, 0.2) if pick == i else Color(1, 1, 1, 0.05)); draw_rect(r, UI.GREEN if pick == i else UI.LINE, false, 2)
+					middle(r.get_center() + Vector2(0, 9), ["Repeat", "...Stop"][i], 27, UI.TEXT, Kit.bold)
+		if state == 1: bar(a + Vector2(440, 462), 290, clock / Shower.by(6.0, 4.0), UI.AMBER)
+
+
+# ================================================================ the robot
+
+static func robot(g: Game) -> void:
+	for w: String in ["downwind", "knobs", "spray", "bottle"]:
+		var m := play(w)
+		g.ui.over.add_child(m)
+		m.area = Rect2(200, 130, 880, 540)
+		for i in 9000:
+			if m.ended or (w == "bottle" and m.state == 4): break
+			m.t += 0.04
+			m.step(0.04)
+		if not m.ended and w in ["knobs", "bottle"] and not (w == "bottle" and m.state == 4): push_error("ROBOT FAILED: %s never ends" % w)
+		m.queue_free()
+	box()["beaten"] = true
+	await g.go("pudding", "hall")
+	if not g.place.things.has("sh_tub"): push_error("ROBOT FAILED: no tub")
+	await g.story.use("sh_tub")
+	if int(box().get("n", 0)) != 1 or float(box().get("best", 0)) < 2.9: push_error("ROBOT FAILED: he's not clean")
