@@ -306,8 +306,8 @@ class Tail extends Mini:
 		if up > 0.02: _paper(r)
 		if seen > 0.02:
 			bar(r.position + Vector2(300, 12), 248, seen, Color("ff6a4a"))
-			draw_rect(Rect2(r.position + Vector2(300, 28), Vector2(248, 28)), Color(0, 0, 0, 0.75))
-			middle(r.position + Vector2(424, 48), "He's looking RIGHT AT ME", 20, Color("ff8a6a"))
+			if up < 0.3: draw_rect(Rect2(r.position + Vector2(300, 28), Vector2(248, 28)), Color(0, 0, 0, 0.75))
+			if up < 0.3: middle(r.position + Vector2(424, 48), "He's looking RIGHT AT ME", 20, Color("ff8a6a"))
 		elif lost > 0.4: shout(r.position + Vector2(424, 34 if up < 0.3 else 90), "He's getting AWAY", 24, UI.AMBER) # under the paper's name
 		if said_t > 0.0:
 			var ls := said
