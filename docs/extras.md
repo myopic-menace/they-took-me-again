@@ -8,7 +8,7 @@ A script in `game/extras/` hooks itself in. There's no list to add it to. Give i
 | `const LOOKS := {"Name": {...}}` | How new people look, as in `cast.gd` |
 | `const NAMES := {"Name": "ffd86a"}` | The colour of somebody's name when they talk |
 | `const ASIDES := ["xx"]` | The prefix of your mission's step ids, so The Files can play it again |
-| `const PLACES := {"lot": {"door": "gate", "zoom": 12.0, "clock": "ON AIR", "notes": [[x, z, "Words on the map"]]}}` | New places. `door` is the spot he starts at |
+| `const PLACES := {"lot": {"door": "gate", "zoom": 12.0, "clock": "ON AIR", "notes": [[x, z, "Words on the map"]]}}` | New places. `door` is the spot he starts at. With `"cases": true`, town cases can have a stop there |
 | `static func place(key: String, p: Place) -> void` | Builds a place. Do nothing unless the key is yours |
 | `static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool` | Builds a prop, and says true if it was yours |
 | `static func people(p: Place) -> void` | Every time a place fills up: put your things and people in it. It can run twice, so check `p.things.has(id)` |
@@ -16,6 +16,8 @@ A script in `game/extras/` hooks itself in. There's no list to add it to. Give i
 | `static func verb(id: String) -> String` | The words on the button. Empty if it isn't yours |
 | `static func wants(id: String) -> bool` | True puts a marker over it |
 | `static func chat(s: Story, who: String) -> Array` | More to say to somebody: `[["Words on the button", func() -> void: ...]]`. Everybody's are in one list, so keep to one or two, and only when they make sense |
+| `const HATS := [["id", "Name", "His words", "won"]]` and `static func hat(which: String, m: Kit.Mesher, y: float) -> bool` | Hats, as in `loot.gd` and `person.gd`. Give one with `s._new_hat("id")` |
+| `const MEDALS := {"id": ["Name", "His words", "How to get it"]}` and `static func medal(id: String) -> bool` | Medals, and whether he has earned one |
 | `static func steps(s: Story) -> Array` | A mission's steps, marked `"aside": true`, as in `court.gd` |
 | `static func rows(g: Game) -> Array` | Rows for the title screen: `[["Words", func]]` |
 | `static func tick(g: Game, dt: float) -> void` | Every frame that he's free to walk. Keep it tiny |

@@ -358,7 +358,7 @@ func _again() -> void:
 			return
 		n += 1
 		print("AGAIN ", c.id)
-	if n != Story.ASIDES.size():
+	if n != Story.ASIDES.size() + Extras.lists("ASIDES").size():
 		fail("only %d missions" % n)
 		return
 	G.cases["tenth"] = -1
