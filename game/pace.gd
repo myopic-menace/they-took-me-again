@@ -11,7 +11,7 @@ const ORDER := ["pie", "ch7", "ch8", "ch9", "bingo",
 	"golden", "birds", "gator", "concon", "knock", "book", "mlady", "ducks", "decaf", "ranch", "littletown", "fedorajob", "snooze",
 	"numbers", "smallhat", "sniper", "truthcon", "tenth", "metro", "realm", "gasman", "falls", "dice", "chain", "hole9", "swapmeet", "airport",
 	"room6", "tuesday", "drivein", "rumble",
-	"solder", "el2", "trilby", "deadair", "lasttender", "santa", "dessie", "highscore", "people", "squeeze", "hatgnome", "hangup",
+	"solder", "el2", "tookme", "trilby", "deadair", "lasttender", "santa", "dessie", "highscore", "people", "squeeze", "hatgnome", "hangup",
 	"forecast", "knows", "notreal", "brim", "tenderwar", "contest", "hoa", "crow", "shapes",
 	"butter", "geese", "guess", "ohio", "spook", "wheel",
 	"el3", "human", "diploma", "lane89", "vote", "record", "goose", "carton", "postcard", "lost", "todd", "smallstep", "rustle", "socks"]
