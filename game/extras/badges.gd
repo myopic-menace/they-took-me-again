@@ -20,7 +20,7 @@ const LIST := {
 	"quick": ["AHEAD OF HIMSELF", "Beat his own best time.", "Faster than last time. Last time's FURIOUS."]}
 const GOOD := 0.8 # how well is well
 const WATCHED := ["fj", "cu"] # the missions with somebody to hide from
-const IDLE := ["dc"] # and the ones with no small games
+const IDLE := ["dc", "lk"] # and the ones with no small games
 
 
 static func box() -> Dictionary:
