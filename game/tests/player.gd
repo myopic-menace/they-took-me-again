@@ -88,6 +88,9 @@ func _process(_dt: float) -> void:
 				G.cases[all[i].id] = -1
 				G.flags["case_" + all[i].id] = true
 				if all[i].id == "diploma": G.flags["diploma"] = true
+			if only == "last": # what they all add up to
+				G.cases["last"] = 0
+				G.follow = "last"
 		elif part == "" and (step == until or G.step_id == "after"):
 			print("PLAYER DONE at ", step)
 			Game.leave()
@@ -98,13 +101,13 @@ func _process(_dt: float) -> void:
 		G.follow = ""
 		for c: Dictionary in Cases.LIST + Chores.LIST:
 			if only != "" and c.id != only: continue
-			if (c.id != "last" or only == "last") and Cases.is_open(c.id) and not Cases.next(c.id).is_empty() and not tried.has(c.id):
+			if c.id != "last" and Cases.is_open(c.id) and not Cases.next(c.id).is_empty() and not tried.has(c.id):
 				tried[c.id] = true
 				G.follow = c.id
 				print("PLAYER takes up ", c.id)
 				break
 		if G.follow == "" and g.busy == 0:
-			print("PLAYER DONE with %d cases" % tried.size())
+			print("PLAYER DONE with %d cases, the last one at %s" % [tried.size(), G.cases.get("last")])
 			Game.leave()
 			return
 	var know := "%s %s %s %s %s" % [id, G.place, G.flags.size(), G.items.size(), G.cases]
