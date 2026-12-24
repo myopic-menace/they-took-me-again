@@ -311,7 +311,10 @@ func _weather() -> void:
 		var said := 0
 		for where: String in Weather.PLACES:
 			Weather.force = kind
-			await g.go(where, (Places.make(where).spots.values() as Array)[0], 45.0, true)
+			var plan := Places.make(where) # only to see where he can stand
+			var spot: Variant = plan.spots.values()[0]
+			plan.free()
+			await g.go(where, spot, 45.0, true)
 			for i in 330: await get_tree().process_frame # eleven seconds
 			if g.weather.kind != kind or g.weather.amount < 0.9:
 				fail("no %s in %s" % [kind, where])
