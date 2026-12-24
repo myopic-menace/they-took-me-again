@@ -535,9 +535,10 @@ func _bus() -> void:
 	var n := Cases.next(G.follow) if case_id() != "" else {}
 	var want: String = n.get("place", "pudding") if not n.is_empty() else now.place
 	var on := stops.map(func(q: Array) -> String: return q[0])
+	if not g.errand.is_empty(): want = g.errand[0]
 	if want not in on and want != G.place: want = "east" if want == "bunker" else "pudding" # it doesn't go there, but that's where he'd get off
 	right = maxi(0, on.find(want))
-	var names := stops.map(func(q: Array) -> String: return q[1] + ("  (for what you're tracking)" if q[0] == want else ""))
+	var names := stops.map(func(q: Array) -> String: return q[1] + ("  (where you're headed)" if q[0] == want else ""))
 	names.append("(Stay here)")
 	await say("Norb", "The Number 9. Everywhere there is. No bathroom.")
 	var i := await g.ask(names, right)
@@ -740,6 +741,7 @@ func _case(k: String) -> void:
 		g.ui.toast("You're in the paper", "The Pudding Post prints a front page for every case. The box is on Maple Street, by the town square.")
 	Traits.learn("detect", 10.0)
 	Pace.look_round(self)
+	if Track.now() == "" and Track.choice(): g.ui.toast("Nothing's being tracked", "%s: pick the next one, in The Files." % Controls.key("board"), UI.GREEN)
 	if _enough(): await _to_the_board()
 	G.save()
 

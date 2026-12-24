@@ -893,12 +893,18 @@ func lead(to: Array) -> void:
 	bark(["The arrow knows. I've had a WORD with it.", "Right. I've got a heading. I've got a PURPOSE.", "On foot. It's how the pigeons did it."].pick_random())
 
 
+func _still_going() -> bool:
+	if not errand.is_empty() and (G.hero != "Norb" or G.special != "" or story.now.has("no_cases")): errand = []
+	return not errand.is_empty()
+
+
+## The same as below, for the map, which only wants to know.
+func _errand_id() -> String: return story._way(errand[0], errand[1]) if _still_going() else ""
+
+
 ## What the arrow's on for that, from here.
 func _errand() -> String:
-	if errand.is_empty(): return ""
-	if G.hero != "Norb" or G.special != "" or story.now.has("no_cases"):
-		errand = []
-		return ""
+	if not _still_going(): return ""
 	var id := story._way(errand[0], errand[1])
 	if G.place != errand[0]: return id
 	var there: Variant = story.target(errand[1])
