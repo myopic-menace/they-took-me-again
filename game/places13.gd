@@ -32,7 +32,7 @@ static func lint(p: Place) -> void:
 	p.put("t_puff", 24.0, 32.0, 0, {}, u("lt_puff", "A sugar puff", "It's the size of my head. I've measured. I've put my HAT on it."))
 	p.put("t_puff", 9.4, 36.0, 70)
 	p.put("t_pencil", 12.6, 35.8, 24)
-	p.put("t_die", 7.8, 32.2, 0, {"t": "20"}, u("lt_die", "A die", "It's a TWENTY. It's been sat here, being a twenty, for years. With nobody LOOKING."))
+	p.put("t_die", 7.8, 32.2, 0, {"t": "20"}, u("lt_die", "A die", "It's a TWENTY. It's been sitting here, being a twenty, for years. With nobody LOOKING."))
 	# the town of Odd
 	p.put("t_hathall", 8.6, 10.4, 0, {}, u("lt_hall", "The town hall", "That's my FEDORA. There's a door in it. There's a WELCOME MAT.", {"reach": 3.2}))
 	p.put("t_shoe", 21.4, 14.6, 0, {}, u("lt_shoe", "A shoe", "It's flats. \"NO HOPPING AFTER TEN.\" I lost that shoe in ninth grade. I went home in one SHOE.", {"reach": 3.8}))

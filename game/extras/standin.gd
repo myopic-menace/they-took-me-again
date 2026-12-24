@@ -10,7 +10,7 @@ extends RefCounted
 ## Extras.box("standin"): <job>: {"grade", "stars" (the most), "best" (in points), "runs", "paid" (when), "had" [twists]},
 ## "broken" {who: 1}, "mats" {who: how often}, "talk" [[who, words, when]], "met" [jobs]
 
-const NEWS := {"standin": {"when": ["card", 10], "in": "pudding", "thing": "si_papers", "say": ["Somebody's got to do it", "The paper round, the crossing, and the lost property. They're all short of a person. I'm a PERSON."], "c": "9ad07a"}}
+const NEWS := {"standin": {"when": ["card", 10], "in": "pudding", "thing": "si_papers", "say": ["Somebody's got to do it", "The paper route, the crossing, and the lost property. They're all short of a person. I'm a PERSON."], "c": "9ad07a"}}
 const KEEPS := ["standin"]
 const HATS := [["si_cap", "The Regional Cap", "It says \"PRESS\". You're not supposed to press it. I've PRESSED it.", "won"]]
 const MEDALS := {"si_three": ["Pillar Of The Community", "Three stars, three jobs, no contract. That's called being a FREELANCER.", "Get three stars at each of the jobs he stands in for."],
@@ -20,12 +20,12 @@ const FACTS := ["In New York they used to fold a paper so that it'd fly. Now it'
 	"Pigeons know when it's safe to cross. They've got the whole street TIMED.", ["pudding", "Every newspaper's upside down to somebody."], ["@Sheriff Buckley", "Finders keepers isn't the law, Sheriff. I've looked it up. It's only a RHYME."]]
 
 const JOBS := {
-	"round": {"name": "The Paper Round", "id": "si_papers", "at": [47.6, 43.3], "thing": "A wagon full of papers", "verb": "Do the paper round",
+	"round": {"name": "The Paper Route", "id": "si_papers", "at": [47.6, 43.3], "thing": "A wagon full of papers", "verb": "Do the paper route",
 		"first": [["Norb", "It's a wagon. There's forty papers in it, and a note. \"BACK'S GONE. SOMEBODY ELSE THROW THEM. R. PAPERBOY.\""], ["Norb", "I've got two arms. I've got a wagon, and it's DOWNHILL. What else is there to know?"]],
 		"how": "The doormat's best. Not the windows. NOT the windows."},
 	"cross": {"name": "The Crossing", "id": "si_sign", "at": [44.7, 36.7], "thing": "A stop sign on a stick", "verb": "Mind the crossing",
 		"first": [["Norb", "\"CROSSING GUARD WANTED. LAST ONE CROSSED.\" There's a sign, on a stick. There's a VEST."], ["Norb", "It says STOP on both sides. I've been waiting my whole life to be this CLEAR."]],
-		"how": "Stop the cars. Wave the people over. Not the other way round."},
+		"how": "Stop the cars. Wave the people over. Not the other way around."},
 	"lost": {"name": "Lost Property", "id": "si_lost", "at": [82.5, 36.4], "thing": "The lost property table", "verb": "Mind the lost property",
 		"first": [["Norb", "It's the lost property. The Sheriff's lost the man who does it."], ["Norb", "People come up, and they describe things. BADLY. I've been waiting for people to describe things to me since I was SIX."]],
 		"how": "Listen to what they say. One thing on the shelf fits. Sometimes nothing does."},
@@ -38,7 +38,7 @@ const TWISTS := {
 }
 const PAY := [2, 5, 8, 12]
 const AGAIN := 300.0 # seconds till it's a whole day's pay again
-const DONE := {"round": ["It's all over the STREET. Some of it's in the right houses.", "They've got news. Most of them've got windows.", "That's a good round. I've got ink on my BEARD.", "EVERY one. I don't throw papers. I ADDRESS them."],
+const DONE := {"round": ["It's all over the STREET. Some of it's in the right houses.", "They've got news. Most of them've got windows.", "That's a good route. I've got ink on my BEARD.", "EVERY one. I don't throw papers. I ADDRESS them."],
 	"cross": ["Everybody's home. Not on the side they WANTED.", "They got over. Some of them said thank you. One of them was a DUCK.", "That's a tidy crossing. I've got an ARM now.", "Not a scratch. Not a HONK. Moses had it easier, he only did it ONCE."],
 	"lost": ["They've all got SOMETHING. It's a start.", "Half of them are happy. The other half have got a new umbrella.", "Nearly all of it's gone home. The shelf looks LONELY.", "All of it. Every one. I looked them in the eye, and I KNEW."]}
 
@@ -59,7 +59,7 @@ static func job_of(id: String) -> String:
 static func left() -> Array:
 	var n := 0
 	for k: String in JOBS: n += num(k, "stars")
-	return [["Stars for standing in", n, JOBS.size() * 3, "The paper round, the crossing, and the lost property, all on Maple Street.", "There's a wagon full of papers on Maple Street."]] if ready() else []
+	return [["Stars for standing in", n, JOBS.size() * 3, "The paper route, the crossing, and the lost property, all on Maple Street.", "There's a wagon full of papers on Maple Street."]] if ready() else []
 
 
 static func people(p: Place) -> void:

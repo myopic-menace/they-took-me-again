@@ -129,7 +129,7 @@ func steps() -> Array:
 			"ap_sweep": func() -> void: await _proof("ap_sweep", [["Norb", "It's HAIR. It's a whole heap. There's brown. There's gray. There's a bit that's BLUE."], ["Norb", "That's nine people. That's at LEAST nine people. And somebody's swept them into a CORNER."]]),
 			"ap_engines": func() -> void: await _proof("ap_engines", [["Norb", "Engines. Four of them. In a row. There's no plane. It's just the ENGINES."], ["Norb", "And there's a chair under each one. They make you sit UNDER it. With a MAGAZINE."], ["Norb", "This one's still warm."]]),
 			"@Mrs. Pell": func() -> void: await talk([["Mrs. Pell", "It's my daughter's wedding. I've told them, I want the works. I want to walk out of here a new WOMAN."], ["Norb", "What'll they do with the OLD one?"], ["Mrs. Pell", "Oh, good riddance to her."], ["Norb", "She KNOWS. She's PAID for it."]]),
-			"@Duane": func() -> void: await talk([["Duane", "I had a go once. In my lunch hour. I came out a redhead."], ["Norb", "..."]])}},
+			"@Duane": func() -> void: await talk([["Duane", "I tried it once. In my lunch hour. I came out a redhead."], ["Norb", "..."]])}},
 
 	{"id": "ap_heads", "aside": true, "no_cases": true, "place": "airport", "back": "lounge", "goal": "Look behind \"STAFF ONLY\"", "sub": "Gate two. Nobody comes out of gate two.", "at": "ap_heads", "need": ["ap_caught"],
 		"cast": folk,
@@ -287,7 +287,7 @@ func _letter() -> void:
 	await say("Captain Marcel", "Mr. Olmstead. He's got lovely layers. We tried to tell him, in '98. He said he'd wait.")
 	await say("Norb", "...")
 	await say("Norb", "I've still never been on a plane.")
-	await say("Captain Marcel", "Would you like a go of the chair, sir? It goes up AND down.")
+	await say("Captain Marcel", "Would you like a turn in the chair, sir? It goes up AND down.")
 	await g.ui.fade(1.0, 0.8)
 	g.norb.position = Vector3(41.6, 0.12, 7.6)
 	g.norb.turn(0.0, true)
