@@ -88,7 +88,7 @@ static func tonight() -> Array:
 		var all: Array = []
 		for q: Dictionary in LOTS: all += q.in
 		all.shuffle()
-		l.append({"id": "", "who": ODDS.pick_random(), "in": all.slice(0, 4), "keep": []})
+		l.append({"id": "", "who": Fresh.of(ODDS), "in": all.slice(0, 4), "keep": []})
 	return l
 
 
@@ -281,7 +281,7 @@ class Auction extends Mini:
 		going = 0
 		kick = 1.0
 		wait = randf_range(1.0, 1.9)
-		patter = ["%d! I've got %d.", "%d. Do I hear %d? I just did.", "%d dollars. That's %d more than nothing."].pick_random() % [price, price]
+		patter = Fresh.of(["%d! I've got %d.", "%d. Do I hear %d? I just did.", "%d dollars. That's %d more than nothing."]) % [price, price]
 		Sound.play("item" if who == "Norb" else "tick", -4.0, 1.0 + price * 0.012)
 
 	func _sold() -> void:

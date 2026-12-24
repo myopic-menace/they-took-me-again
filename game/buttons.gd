@@ -2,8 +2,8 @@ class_name ButtonsPage
 extends Mini
 ## What every button does, on a keyboard and on a controller, and a way to change it.
 
-const LIST := [["move", "Walk"], ["use", "Use, talk, next"], ["back", "Back, close"], ["run", "Run"], ["sneak", "Sneak, and stop sneaking"], ["lecture", "Explain things to people"], ["bag", "His coat"], ["board", "The files"], ["map", "The map"],
-	["photo", "Take a photo"], ["torch", "Flashlight"], ["near", "Closer"], ["farther", "Farther"], ["next", "Next page"], ["prev", "Page before"], ["pause", "Pause"]]
+const LIST := [["move", "Walk"], ["use", "Use, talk, next"], ["back", "Back, close"], ["run", "Run"], ["sneak", "Sneak, and stop sneaking"], ["lecture", "Explain things to people"], ["bag", "His coat, and what's in it"], ["board", "The Files, and what to track"], ["map", "The map"],
+	["photo", "Take a photo"], ["torch", "Flashlight"], ["near", "Look closer"], ["farther", "Look from farther away"], ["next", "Next page"], ["prev", "Previous page"], ["pause", "Pause"]]
 const WALK := ["up", "left", "down", "right"]
 const TALL := 33.0
 const AT := [360.0, 540.0] # the two columns
@@ -94,7 +94,7 @@ func _moved() -> void:
 func choose() -> void:
 	Sound.play("pick", -8.0)
 	if row == LIST.size():
-		said = "They're all back where they came from." if sure else "All of them? Once more, to be sure."
+		said = "They're all back where they came from." if sure else "This resets every button. Once more, to be sure."
 		if sure: Controls.reset()
 		sure = not sure
 	elif fixed(row, hand):
@@ -156,7 +156,7 @@ func _draw() -> void:
 	var r := reset_at()
 	draw_rect(r, Color(0.54, 1.0, 0.78, 0.16) if row == LIST.size() else Color(1, 1, 1, 0.04))
 	draw_rect(r, UI.GREEN if row == LIST.size() else Color(1, 1, 1, 0.12), false, 1.0)
-	middle(r.get_center() + Vector2(0, 8), "Put them all back how they were", 21, UI.TEXT if row == LIST.size() else Color("a8b0a8"))
+	middle(r.get_center() + Vector2(0, 8), "Reset every button", 21, UI.TEXT if row == LIST.size() else Color("a8b0a8"))
 	var hint := "%s: change it.  %s: close" % [Controls.key("use"), Controls.key("back")]
 	if asking: hint = "Press the new %s for \"%s\"%s.  Esc or a moment's wait: leave it" % [["key", "button"][hand], LIST[row][1], " (%s)" % WALK[way] if row == 0 else ""]
 	elif said != "": hint = said

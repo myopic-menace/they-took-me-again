@@ -635,7 +635,7 @@ class Hide extends Mini:
 			draw_rect(r, UI.AMBER if k == on else UI.GREEN if i >= 0 and who[i][3] > 0 else UI.LINE, false, 3.0 if k == on or i >= 0 and who[i][3] > 0 else 1.0)
 			text(r.position + Vector2(12, 26), CandleGames.SPOTS[k][0], 19, UI.TEXT, Kit.bold)
 			for p in 3: text(r.position + Vector2(12, 54 + p * 25), CandleGames.GOOD[CandleGames.SPOTS[k][1][p]], 18, Color("c0d0c4"))
-			if i >= 0: CandleGames.face(self, who[i][0], Rect2(r.position + Vector2(134, 50), Vector2(62, 62)))
+			if i >= 0: CandleGames.face(self, who[i][0], Rect2(r.position + Vector2(148, 66), Vector2(50, 50)) if Settings.large else Rect2(r.position + Vector2(134, 50), Vector2(62, 62)))
 		var about := held if held >= 0 else col if row == 2 and col < who.size() else in_(on) if on >= 0 else -1
 		var l := Rect2(area.position + Vector2(20, 328), Vector2(840, 74))
 		draw_rect(l, CandleGames.PAPER)

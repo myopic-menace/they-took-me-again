@@ -200,7 +200,7 @@ func _step() -> void:
 
 func _asked(flag: String, lines: Array, options: Array, then: Array) -> void:
 	if G.did(flag):
-		g.bark(["They said yes. I'm not going to ask TWICE. They might think about it.", "I've done this one.", "One down. I mean, one MORE."].pick_random())
+		g.bark(Fresh.of(["They said yes. I'm not going to ask TWICE. They might think about it.", "I've done this one.", "One down. I mean, one MORE."]))
 		return
 	await talk(lines)
 	var i := await pick(flag, options)

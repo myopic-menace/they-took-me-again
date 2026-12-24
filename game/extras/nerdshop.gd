@@ -177,21 +177,21 @@ static func use(s: Story, id: String) -> bool:
 				for k: String in sub("heads"): l.append(head(k)[5])
 				for q: Array in GAMES: if sub("games").has(q[0]): l += q[5]
 				for q: Array in ComicBooks.TOYS2: if ComicBooks.sub("figs").has(q[0]): l.append(q[6])
-				g.bark(l.pick_random())
+				g.bark(Fresh.of(l))
 		"lr_bigdie":
 			Sound.play("thud")
 			var n := randi_range(1, 20)
 			g.bark("A twenty. I'm done for the DAY." if n == 20 else ("A one. Of course. It's not a die, it's a BIOGRAPHY." if n == 1 else ["%d. That's a pass. What was I TRYING to do?", "%d. I add my charm. ...%d.", "It's under the bed. I'm calling it %d."][n % 3] % ([n, n] if n % 3 == 1 else [n])))
-		"lr_vexman": g.bark(["He's cardboard. He's still the first one in this house to look me in the EYE.", "At ease, Captain. ...He IS at ease. He's leaning.", "Mom said good morning to him. TWICE."].pick_random())
+		"lr_vexman": g.bark(Fresh.of(["He's cardboard. He's still the first one in this house to look me in the EYE.", "At ease, Captain. ...He IS at ease. He's leaning.", "Mom said good morning to him. TWICE."]))
 		"lr_grail":
 			G.nerve = 1.0
-			g.bark(["Captain Vex, number one. The first printing. He's got the wrong number of FINGERS. They fixed it in the second.", "I don't touch it. I breathe NEAR it.", "It's signed. It's signed by the HORSE."].pick_random())
+			g.bark(Fresh.of(["Captain Vex, number one. The first printing. He's got the wrong number of FINGERS. They fixed it in the second.", "I don't touch it. I breathe NEAR it.", "It's signed. It's signed by the HORSE."]))
 		_: return false
 	return true
 
 
 static func _tilly() -> String:
-	return ["I'm nine. I've been nine for AGES.", "I've got eleven dollars, and it's all his.", "You blink when you've got goblins. Everybody does. YOU do it with your whole coat.", "My mom thinks this is piano."].pick_random()
+	return Fresh.of(["I'm nine. I've been nine for AGES.", "I've got eleven dollars, and it's all his.", "You blink when you've got goblins. Everybody does. YOU do it with your whole coat.", "My mom thinks this is piano."])
 
 
 static func _comics(s: Story, at: int) -> void:
@@ -234,7 +234,7 @@ static func _barnaby(s: Story) -> void:
 		await g.talk([["Barnaby", "How many have you read? To the END?"], ["Norb", "%d." % read.size()], ["Barnaby", "Four's the least I can work with. Come back when you're a PERSON."]])
 		return
 	if soon("asked", 60.0):
-		await g.talk([["Barnaby", ["I'm still thinking up the next one. It's going to HURT.", "Not now. I'm enjoying the last one.", "You can't just ask for another. This isn't a BUFFET."].pick_random()]])
+		await g.talk([["Barnaby", Fresh.of(["I'm still thinking up the next one. It's going to HURT.", "Not now. I'm enjoying the last one.", "You can't just ask for another. This isn't a BUFFET."])]])
 		return
 	var id: String = read.pick_random()
 	var k := id.left(-1)
@@ -285,13 +285,13 @@ static func _sell(s: Story, games: bool) -> void:
 	await _met(s)
 	var l: Array = GAMES.filter(func(q: Array) -> bool: return not sub("games").has(q[0])).map(func(q: Array) -> Array: return [q[0], q[1], q[2]]) if games else PRICES.keys().filter(func(id: String) -> bool: return not Lair.has(id)).map(func(id: String) -> Array: return [id, Lair.find(id)[1], PRICES[id]])
 	if l.is_empty():
-		g.bark(GAMES.pick_random()[5].pick_random() if games else "There's a gap. It's my FAULT. It's a gap in the shape of my TASTE.")
+		g.bark(Fresh.of(GAMES.pick_random()[5]) if games else "There's a gap. It's my FAULT. It's a gap in the shape of my TASTE.")
 		return
 	g.lock()
 	var again: bool = box().has("shelf_games" if games else "shelf")
 	box()["shelf_games" if games else "shelf"] = true
-	await g.say("Norb", ((["I'm only LOOKING.", "I can hear them. They're SHRINK-WRAPPED, and I can hear them.", "One more. For BALANCE."].pick_random() if again else "Real games. In BOXES. You can smell the manual.") if games else ["The good shelf. It's still good.", "I'm just seeing if it's all still here.", "I've measured the basement. There's ROOM."].pick_random() if again else "This is the good shelf. I can tell. I stopped BREATHING.") + " (He's got $%d.)" % Purse.cash())
-	var i := await g.ask(l.map(func(q: Array) -> String: return "%s: $%d" % [q[1], q[2]]) + ["(Put his hands back in his pockets)"])
+	await g.say("Norb", ((Fresh.of(["I'm only LOOKING.", "I can hear them. They're SHRINK-WRAPPED, and I can hear them.", "One more. For BALANCE."]) if again else "Real games. In BOXES. You can smell the manual.") if games else Fresh.of(["The good shelf. It's still good.", "I'm just seeing if it's all still here.", "I've measured the basement. There's ROOM."]) if again else "This is the good shelf. I can tell. I stopped BREATHING.") + " (He's got $%d.)" % Purse.cash())
+	var i := await g.ask(l.map(func(q: Array) -> String: return "%s: $%d" % [q[1], q[2]]) + ["(Keep his $%d)" % Purse.cash()])
 	g.hush()
 	g.loose()
 	if i < 0 or i >= l.size(): return
@@ -387,7 +387,7 @@ static func _grade(s: Story) -> void:
 	var g := s.g
 	await _met(s)
 	if soon("next", 300.0):
-		g.bark(["They're all done. She'll have more in a few minutes. People keep FINDING them.", "The desk's empty. I'll come back when there's something to be DISAPPOINTED in."].pick_random())
+		g.bark(Fresh.of(["They're all done. She'll have more in a few minutes. People keep FINDING them.", "The desk's empty. I'll come back when there's something to be DISAPPOINTED in."]))
 		return
 	if not box().has("graded"): await g.talk([["Odile", "You've got careful EYES! Look through five of these for me! Find what's wrong with them! Up to two dollars each!"], ["Norb", "You want me to stare at comics, for MONEY?"], ["Odile", "And don't put your thumb where there's nothing! Then there IS something!"]])
 	var out := {"pay": 0, "clean": 0, "done": 0}
@@ -397,7 +397,7 @@ static func _grade(s: Story) -> void:
 	box()["next"] = G.seconds + 300.0
 	if out.pay > 0: Purse.earn(g, out.pay, "For grading comics.")
 	Traits.learn("detect", 1.0 + float(out.clean))
-	g.bark(["Five out of five. I've got the eyes of a HAWK. A hawk that's disappointed in PAPER.", "I found everything. I found things that aren't THERE yet."].pick_random() if out.clean == 5 else (["$%d. For LOOKING. This is the job I was BORN for." % out.pay, "One got past me. I'll be thinking about it on my DEATHBED."].pick_random() if out.pay > 0 else "I put a thumb on every one of them. They're MINE now, in a way."))
+	g.bark(Fresh.of(["Five out of five. I've got the eyes of a HAWK. A hawk that's disappointed in PAPER.", "I found everything. I found things that aren't THERE yet."]) if out.clean == 5 else (Fresh.of(["$%d. For LOOKING. This is the job I was BORN for." % out.pay, "One got past me. I'll be thinking about it on my DEATHBED."]) if out.pay > 0 else "I put a thumb on every one of them. They're MINE now, in a way."))
 	G.save()
 
 
@@ -886,7 +886,8 @@ class Grade extends Mini:
 			var at := b + Vector2(28 + (i % 3) * 150, 88 + (i / 3) * 62)
 			draw_rect(Rect2(at - Vector2(24, 24), Vector2(48, 48)), Color("8a7a9a"))
 			flaw([Vector2(40, 40), KINDS[i], false], at, 1.2, 1.0)
-			text(at + Vector2(32, 6), ["crease", "thumbprint", "crumbs", "coffee", "tear", "a pen"][i], 18, UI.TEXT)
+			var flaw_name: String = ["crease", "thumbprint", "crumbs", "coffee", "tear", "a pen"][i]
+			text(at + Vector2(32, 6), flaw_name, fit(Kit.ui, flaw_name, 18, 84), UI.TEXT)
 		text(b + Vector2(0, 232), "Found: %d" % flaws.filter(func(f: Array) -> bool: return f[2]).size(), 21, UI.TEXT, Kit.bold)
 		text(b + Vector2(120, 232), "Smudges: %d" % smudges.size(), 21, Color("ff9a8a") if smudges else UI.DIM, Kit.bold)
 		text(b + Vector2(290, 232), "Earned: $%d" % int(o.out.pay), 21, Color("9ad07a"), Kit.bold)

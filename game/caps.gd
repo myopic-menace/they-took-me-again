@@ -11,6 +11,7 @@ const MIDDLE := -23.0 # from the line the words stand on
 const APART := 5.0
 
 static var font: FontFile
+static var _em := EM # smaller, when the text is large: it all counts from this
 static var _was := {} # what's on each one now, so that only those that changed are drawn
 
 
@@ -26,11 +27,12 @@ static func is_cap(c: int) -> bool: return c >= FIRST and c < FIRST + EACH * 2
 static func set_up() -> void:
 	if font == null:
 		font = FontFile.new()
-		font.fixed_size = EM
+		_em = roundi(EM / Kit.large)
+		font.fixed_size = _em
 		font.fixed_size_scale_mode = TextServer.FIXED_SIZE_SCALE_ENABLED
 		font.generate_mipmaps = true
-		font.set_cache_ascent(0, EM, EM * 0.9)
-		font.set_cache_descent(0, EM, EM * 0.2)
+		font.set_cache_ascent(0, _em, _em * 0.9)
+		font.set_cache_descent(0, _em, _em * 0.2)
 		for f: Font in [Kit.ui, Kit.bold, Kit.hand, Kit.pc, Kit.title, Kit.black, Kit.post, Kit.post_bold, Kit.post_italic]:
 			f.fallbacks = f.fallbacks + [font]
 	var l := acts()
@@ -43,19 +45,29 @@ static func set_up() -> void:
 			_make(n, i + hand * l.size(), l[i], hand)
 
 
+## The words are another size now, and these go with them.
+static func again() -> void:
+	if font == null: return
+	for f: Font in [Kit.ui, Kit.bold, Kit.hand, Kit.pc, Kit.title, Kit.black, Kit.post, Kit.post_bold, Kit.post_italic]:
+		f.fallbacks = f.fallbacks.filter(func(q: Font) -> bool: return q != font)
+	font = null
+	_was.clear()
+	set_up()
+
+
 static func _make(n: int, sheet: int, a: String, hand: int) -> void:
 	var q := _picture(a, hand)
 	var wide: float = q[1]
 	var img := Image.new()
 	img.load_svg_from_string('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d"><path fill="#fff" fill-rule="evenodd" d="%s"/></svg>' % [ceili(wide) + 4, TALL + 4, q[0]])
 	img.generate_mipmaps()
-	var s := Vector2i(EM, 0)
+	var s := Vector2i(_em, 0)
 	font.set_texture_image(0, s, sheet, img)
 	font.set_glyph_texture_idx(0, s, n, sheet)
 	font.set_glyph_uv_rect(0, s, n, Rect2(Vector2.ZERO, img.get_size()))
 	font.set_glyph_size(0, s, n, img.get_size())
 	font.set_glyph_offset(0, s, n, Vector2(APART - 2, MIDDLE - TALL / 2 - 2))
-	font.set_glyph_advance(0, EM, n, Vector2(wide + APART * 2, 0))
+	font.set_glyph_advance(0, _em, n, Vector2(wide + APART * 2, 0))
 
 
 ## A path, with the letters cut out of it, and how wide it is. It starts at 2, 2.

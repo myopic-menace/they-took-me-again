@@ -183,7 +183,7 @@ class Mow extends Mini:
 			tw.tween_property(hit, "rotation:z", 0.35 * (1.0 if way.x < 0 else -1.0), 0.06)
 			tw.tween_property(hit, "rotation:z", 0.0, 0.5).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
 			if randf() < 0.25 and said_t <= 0.0:
-				said = OUCH.pick_random()
+				said = Fresh.of(OUCH)
 				said_t = 2.4
 		Sound.play("thud", -12.0)
 		way = Vector2i.ZERO
