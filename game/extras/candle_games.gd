@@ -56,6 +56,8 @@ class Drum extends Mini:
 	var turn := 0.0
 	var heard: Array = [] # what's left showing on Gentle
 
+	func matters() -> int: return 1
+
 	func begin() -> void:
 		tune = o.get("tune", CandleGames.FIRST)
 		for k in tune.size():
@@ -222,6 +224,8 @@ class Calls extends Mini:
 	var ring := 0.9
 	var hold := 0.0
 
+	func matters() -> int: return 1
+
 	func begin() -> void:
 		var had := {}
 		var l := CandleGames.CALLS.duplicate()
@@ -382,6 +386,8 @@ class Quiet extends Mini:
 	var shut := false
 	var mouse := false
 
+	func matters() -> int: return 1
+
 	func begin() -> void:
 		var words := URGES.duplicate()
 		words.shuffle()
@@ -498,6 +504,8 @@ class Hide extends Mini:
 	var dark := 0.0
 	var goes := 0
 	var words := ""
+
+	func matters() -> int: return 1
 
 	func begin() -> void:
 		var many := 5 if Settings.easy else 7
@@ -688,6 +696,8 @@ class Sit extends Mini:
 	var words := "SIT, Mother. It's all in HAND."
 	var last := false
 	var late := 0.0
+
+	func matters() -> int: return 1
 
 	func long() -> float: return float(o.get("long", 40.0))
 	func auto() -> void: end(1.0)

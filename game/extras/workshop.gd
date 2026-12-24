@@ -1203,6 +1203,8 @@ class Nod extends Mini:
 	var good := false
 	var tip := 0.0
 
+	func matters() -> int: return 1
+
 	func long() -> float:
 		return Workshop.by(3.6, 2.5)
 

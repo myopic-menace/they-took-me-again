@@ -364,6 +364,10 @@ class Wiggle extends Mini:
 	var stuck := 0.0
 	var said := "It's a matter of FAITH. And hips."
 	var n := 0
+	var gulps := [randf_range(0.24, 0.34), randf_range(0.5, 0.6), randf_range(0.78, 0.86)] # where it gets tight, and he has to breathe in
+	var gulp := 0.0 # how long he's got to do it
+
+	func matters() -> int: return 1
 
 	func auto() -> void:
 		end()
@@ -371,10 +375,25 @@ class Wiggle extends Mini:
 	func step(dt: float) -> void:
 		tilt = lerpf(tilt, 0.0, 1.0 - exp(-dt * 7.0))
 		stuck = maxf(0.0, stuck - dt)
+		if gulp > 0.0:
+			gulp -= dt
+			if gulp <= 0.0: said = "I breathed OUT. That's the wrong WAY."
+		elif not ended and not gulps.is_empty() and k > float(gulps[0]):
+			gulps.pop_front()
+			gulp = 1.7
+			said = ""
+			Sound.play("whoosh", -10.0, 1.3)
 		if not ended and t > 0.6: k = maxf(0.0, k - dt * Settings.by(0.035, 0.06))
 
 	func _input(e: InputEvent) -> void:
 		if ended or t < 0.5: return
+		if gulp > 0.0 and e.is_action_pressed("g_use"):
+			gulp = 0.0
+			k = minf(0.99, k + 0.09)
+			said = ["In. IN. All of it. IN.", "I'm a PENCIL. I'm a very wide pencil.", "I've not been this thin since THURSDAY."][gulps.size()]
+			Sound.play("good", -6.0)
+			poof(area.position + Vector2(320 + k * 240.0, 200), "SLIM!", UI.AMBER, 16)
+			return
 		var d := "l" if e.is_action_pressed("g_left") else "r" if e.is_action_pressed("g_right") else ""
 		if e is InputEventMouseButton and e.pressed: d = "l" if e.button_index == MOUSE_BUTTON_LEFT else "r" if e.button_index == MOUSE_BUTTON_RIGHT else ""
 		if d == "" or stuck > 0.0: return
@@ -418,7 +437,7 @@ class Wiggle extends Mini:
 			text(r.position + Vector2(450 + (i * 67) % 340, 90 + (i * 41 + int(t * 60.0)) % 310), str((i * 7 + int(t * 6.0)) % 10), 24, Color("5affb8", 0.8), Kit.bold)
 		bar(r.position + Vector2(20, 14), 800, k, UI.GREEN)
 		draw_rect(Rect2(r.position + Vector2(130, 380), Vector2(580, 34)), Color(0, 0, 0, 0.75))
-		middle(r.position + Vector2(420, 404), said, 22, UI.TEXT)
+		middle(r.position + Vector2(420, 404), said if gulp <= 0.0 else "It's TIGHT. %s: breathe in!" % Controls.key("use"), 22, UI.TEXT if gulp <= 0.0 else UI.AMBER, Kit.ui if gulp <= 0.0 else Kit.bold)
 
 
 class Duel extends Mini:
@@ -436,6 +455,8 @@ class Duel extends Mini:
 	var wait := 0.0
 	var said := ""
 	var hurt := 0.0
+
+	func matters() -> int: return 2
 
 	func auto() -> void:
 		end()
@@ -517,6 +538,8 @@ class Saving extends Mini:
 	var poke := 0
 	var jolt := 0.0
 	var stop := 0.0
+
+	func matters() -> int: return 2
 
 	func auto() -> void:
 		end()

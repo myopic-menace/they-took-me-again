@@ -306,6 +306,8 @@ class Exam extends Mini:
 	var mark := ""
 	var wait := 0.0
 
+	func matters() -> int: return 1
+
 	func auto() -> void:
 		if wait <= 0.0: choose(randi() % 3)
 
@@ -377,6 +379,8 @@ class Combo extends Mini:
 	var ticked := 0
 	var said := ""
 	var said_t := 0.0
+
+	func matters() -> int: return 1
 
 	func begin() -> void:
 		for i in 3: want.append((8 + randi() % 28) if i == 0 else (int(want[i - 1]) + 9 + randi() % 20) % 40)
@@ -463,6 +467,8 @@ class Dodge extends Mini:
 	var said_t := 4.0
 	const LOST := ["That's a SANDAL. I was USING that.", "My GLASSES! Everything's a SMUDGE!", "NOT THE HAT!"]
 	const BOX := Rect2(20, 60, 840, 420)
+
+	func matters() -> int: return 2
 
 	func auto() -> void:
 		clock = 0.0

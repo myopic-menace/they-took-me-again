@@ -12,6 +12,9 @@ const HATS := [["ql_crown", "The Ticket Crown", "It's three hundred tickets. It'
 const MEDALS := {"ql_mom": ["Sorry, Mother", "She said she was proud. She said it through her TEETH.", "Beat Mom's score on the four machines where it can be done."],
 	"ql_all": ["Quarter Life Crisis", "Five machines. One me. My thumbs have got their own PULSE.", "Play every machine at the arcade."]}
 const FACTS := [
+	"Pigeons can recognize a face. That one on the tower knows MINE.",
+	"A bowling ball can't feel you lean. I lean anyway. It's about RESPECT.",
+	"Wrapping paper is sold by the yard and regretted by the FOOT.",
 	["mall", "The first arcade game was in a bar in 1972. It broke in two weeks. It was too full of QUARTERS."],
 	["mall", "Raccoons can remember how to open a lock for three years. I can't remember my LOCKER."],
 	"A pigeon can tell a Monet from a Picasso. They've TESTED it. Nobody's asked the pigeon which one it likes.",
@@ -200,6 +203,7 @@ static func _job(s: Story, k: String) -> void:
 	else: await g.talk([["Norb", q[2]], ["Norb", "There's a note on the mower. %s" % q[3][n % 3]]])
 	var hard := mini(n, 6)
 	var m: Mini = Mini2.Mow.new({"gnomes": 5 + mini(hard, 4), "less": hard * 1.5}) if k == "mow" else Mini2.Catch.new({"need": 18 + hard, "fast": 1.0 + hard * 0.06}) if k == "fry" else Mini2.Stack.new({"title": "THE TENDER TOWER", "yes": "CRISP.", "no": "TIMBER.", "done": "LOAD BEARING.", "layers": 8, "fast": 1.0 + hard * 0.07})
+	m.set_meta("once", true) # he's being paid
 	var how := await g.play(m)
 	sub("job")[k] = [n + 1, G.seconds + JOB_EVERY]
 	var pay := 2 + roundi(how * 3.0) + hard / 2

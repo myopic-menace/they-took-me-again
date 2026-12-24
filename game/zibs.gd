@@ -353,6 +353,8 @@ class Footage extends Mini:
 	var pause := 0.0
 	var said := ""
 
+	func matters() -> int: return 1
+
 	func step(dt: float) -> void:
 		if ended:
 			return
@@ -362,7 +364,9 @@ class Footage extends Mini:
 				Sound.play("win")
 				end(1.0, 0.4)
 			return
-		at += dt
+		var s := Controls.stick().x # he can wind it, both ways
+		at = maxf(0.0, at + dt * (1.0 if absf(s) < 0.25 else s * 4.5))
+		if absf(s) >= 0.25 and fmod(t, 0.09) < dt: Sound.play("tick", -18.0, 1.5)
 		if at > 26.0:
 			at = 0.0
 			Sound.play("tick")
@@ -381,6 +385,7 @@ class Footage extends Mini:
 					got.append(i)
 					pause = 1.9
 					Sound.play("clue")
+					poof(area.position + Vector2(836, 150 + i * 40), "", UI.GREEN, 14, "star")
 
 	func blob(p: Vector2, r: Vector2, c: Color) -> void:
 		for k in 4: # out of focus, on purpose
@@ -389,7 +394,7 @@ class Footage extends Mini:
 		draw_set_transform(Vector2.ZERO)
 
 	func _draw() -> void:
-		frame("THE BASEMENT MAN (0:40)", "%s stops the film. Find three good frames: a knee, a face, and the truth." % Controls.key("use"))
+		frame("THE BASEMENT MAN (0:40)", "%s winds the film. %s stops it. Find a knee, a face, and the truth." % [Controls.key("move"), Controls.key("use")])
 		var r := Rect2(area.position + Vector2(100, 60), Vector2(680, 360))
 		draw_rect(r, Color("5a6a48"))
 		var sh := Vector2(sin(at * 7.0) * 6 + sin(at * 3.1) * 10, cos(at * 5.3) * 6) if pause <= 0.0 else Vector2.ZERO

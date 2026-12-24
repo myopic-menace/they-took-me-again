@@ -472,6 +472,8 @@ class Filibuster extends Mini:
 	var said := "\"This isn't a FEDORA. It's a...\""
 	var good := true
 
+	func matters() -> int: return 1
+
 	func begin() -> void:
 		_deal()
 

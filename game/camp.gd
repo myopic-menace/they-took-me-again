@@ -18,6 +18,8 @@ class Row extends Mini:
 	var shot := false
 	const DUCKS := ["Decoy. It's a DECOY. Whose?", "Paddle! LEFT paddle! Other LEFT!", "I'm a natural. A natural DISASTER.", "Was that a LOG? Do logs BLINK?"]
 
+	func matters() -> int: return 2
+
 	func step(dt: float) -> void:
 		if ended:
 			return
@@ -151,6 +153,8 @@ class Tip extends Mini:
 	var fake := 0.0
 	var tries := 0
 
+	func matters() -> int: return 1
+
 	func begin() -> void:
 		wait = randf_range(1.8, 3.6)
 
@@ -277,6 +281,8 @@ class Cups extends Mini:
 	var said := ""
 	var right := false
 	const SAY := ["HE HISSED. THAT'S RESPECT.", "HE'S SWEATING. DO THEY SWEAT?", "HE'S PUSHED IT ACROSS. HE'S BOWED."]
+
+	func matters() -> int: return 1
 
 	func begin() -> void:
 		deal()

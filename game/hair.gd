@@ -336,8 +336,11 @@ class Scan extends Mini:
 	var wait := 0.0
 	var flash := 0.0
 
+	func matters() -> int: return 2
+
 	func begin() -> void:
 		for i in 60: row.append((i * 5 + i / 8) % 8)
+		off = randi() % 40 # it's never the same bag first
 
 	func auto() -> void:
 		end()
@@ -363,6 +366,7 @@ class Scan extends Mini:
 			n += 1
 			wait = 1.5
 			Sound.play("good", -4.0)
+			poof(area.position + Vector2(440, 275), "", UI.AMBER, 14)
 		else:
 			miss += 1
 			wait = 0.7
@@ -426,6 +430,8 @@ class Level extends Mini:
 	var hurt := 0.0
 	var snips := 0
 	var cool := 0.0
+
+	func matters() -> int: return 2
 
 	func auto() -> void:
 		end()
@@ -503,6 +509,8 @@ class Strut extends Mini:
 	var hold := 0.0
 	var said := ""
 	var cheer := 0.0
+
+	func matters() -> int: return 2
 
 	func auto() -> void:
 		end()

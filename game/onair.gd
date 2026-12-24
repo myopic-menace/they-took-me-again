@@ -324,6 +324,9 @@ class Dial extends Mini:
 class Bleep extends Mini:
 	## The story goes by, one word at a time. Bleep the ones the whole town mustn't hear.
 	const STORY := "When Norbert was four he wore a *bonnet to the bank and he told the teller he was a *princess and then he asked the manager for a *cuddle so we wrapped him in a *tablecloth and he sang the *bathtub song to the whole police department with a *colander on and the mayor said that is a very *small boy and he still has the *photograph in his *wallet"
+	const AGAIN := "And when Norbert was nine he was a *tree in the school play and he waved at me with every single *branch and then he got the *hiccups so the teacher gave him some *pudding and he did a little *curtsy and the whole gymnasium sang him a *lullaby and he took his *blanket to the *dentist and he called the dentist *mommy and it's all in a *scrapbook"
+	static var told := 0 # she's got more than one of them
+	var running := 0
 	var words: Array = [] # [word, where it is, bad, bleeped, passed]
 	var x := 0.0
 	var hits := 0
@@ -333,9 +336,13 @@ class Bleep extends Mini:
 	var said := ""
 	var said_t := 0.0
 
+	func matters() -> int: return 2
+
 	func begin() -> void:
 		var at := 0.0
-		for w: String in STORY.split(" "):
+		var tale: String = STORY if told % 2 == 0 else AGAIN
+		told += 1
+		for w: String in tale.split(" "):
 			var no := w.begins_with("*")
 			w = w.trim_prefix("*")
 			var wide := Kit.bold.get_string_size(w, HORIZONTAL_ALIGNMENT_LEFT, -1, 44).x
@@ -356,6 +363,7 @@ class Bleep extends Mini:
 				if w[2] and not w[3]:
 					said = ["THEY HEARD THAT.", "IT'S OUT THERE NOW.", "NO. NO NO NO."][hits % 3]
 					said_t = 1.0
+					running = 0
 					Sound.play("bonk")
 		if x > words[-1][1] + 420.0:
 			Sound.play("win" if hits * 2 > bad else "bonk")
@@ -372,9 +380,12 @@ class Bleep extends Mini:
 				w[3] = true
 				if w[2]:
 					hits += 1
+					running += 1
+					poof(area.get_center() + Vector2(w[1] - x, 98), "%d IN A ROW" % running if running > 2 else "", UI.AMBER if running > 2 else UI.GREEN, 10 if running < 3 else 18, "star" if running > 2 else "dot")
 					said = ["SAVED.", "NOBODY HEARD.", "CLEAN."][hits % 3]
 				else:
 					oops += 1
+					running = 0
 					said = "NOW \"%s\" SOUNDS DIRTY." % str(w[0]).to_upper()
 				said_t = 1.0
 				return
@@ -414,10 +425,28 @@ class Hunt extends Mini:
 	var lines: Array = []
 	var pause := 0.0
 	var said := ""
+	## What else is giving off a hiss, each time: how far round from the right way, and what it was
+	const FALSE := [[[1.5, "THAT'S A TOASTER."], [-1.9, "THAT'S JUST WIND."]], [[-1.5, "THAT'S THE GOOSE."], [2.1, "THAT'S SOMEBODY'S HAIR DRYER."]], [[1.7, "THAT'S A BABY MONITOR. HE'S ASLEEP."], [-1.6, "THAT'S A TOASTER AGAIN."]]]
+
+	var again := false # that was a wrong one, so he carries on from there
+
+	func begin() -> void:
+		_away()
+
+	## He starts off pointing nowhere near it.
+	func _away() -> void:
+		turn = wrapf((HOUSE - (FROM[n] as Vector2)).angle() + [-1, 1].pick_random() * randf_range(2.2, 3.0), -PI, PI)
+
+	## How loud one of the wrong ones is. Never as loud as the right one.
+	func wrong(q: Array) -> float:
+		var want := (HOUSE - (FROM[n] as Vector2)).angle() + float(q[0])
+		return 0.74 * clampf(1.0 - absf(angle_difference(turn, want)) / 0.7, 0, 1)
+
+	func matters() -> int: return 1
 
 	func strength() -> float:
 		var want := (HOUSE - (FROM[n] as Vector2)).angle()
-		return clampf(1.0 - absf(angle_difference(turn, want)) / 1.6, 0, 1)
+		return maxf(clampf(1.0 - absf(angle_difference(turn, want)) / 1.6, 0, 1), maxf(wrong(FALSE[n][0]), wrong(FALSE[n][1])))
 
 	func step(dt: float) -> void:
 		if ended:
@@ -429,6 +458,8 @@ class Hunt extends Mini:
 				if n >= FROM.size():
 					n = FROM.size() - 1
 					end(1.0, 0.1)
+				elif not again: _away()
+				again = false
 			return
 		turn = wrapf(turn + Controls.stick().x * dt * 1.5, -PI, PI)
 		var k := strength()
@@ -447,7 +478,11 @@ class Hunt extends Mini:
 			pause = 1.0 if n < 2 else 2.4
 			n += 1
 		else:
-			said = ["THAT'S A TOASTER.", "THAT'S THE GOOSE.", "THAT'S JUST WIND."][n % 3]
+			said = "THAT'S NOTHING. THAT'S JUST OHIO."
+			for q: Array in FALSE[n]:
+				if wrong(q) > 0.3: said = q[1]
+			if strength() > 0.76: said = "NEARLY. A HAIR MORE."
+			again = true
 			Sound.play("bonk")
 			pause = 0.7
 
@@ -478,7 +513,7 @@ class Hunt extends Mini:
 			draw_arc(at + HOUSE, 26 + sin(t * 8.0) * 4.0, 0, TAU, 24, Color("c8322a"), 4.0)
 			middle(at + HOUSE + Vector2(0, 52), "NEXT DOOR TO MY HOUSE?!", 24, Color("a83028"), Kit.bold)
 		if said != "":
-			shout(Vector2(area.get_center().x, at.y + 60), said, 38, UI.GREEN if said.begins_with("G") else Color("ff6a5a"), Kit.title)
+			shout(Vector2(area.get_center().x, at.y + 60), said, 38, UI.GREEN if said.begins_with("GO") else Color("ff6a5a"), Kit.title)
 
 
 # ================================================================ the tower
@@ -490,9 +525,13 @@ class Climb extends Mini:
 	var slip := 0.0
 	var said := ""
 	var said_t := 0.0
-	var bird := -1.0
+	var bird := -1.0 # up to 0 there isn't one. From 1 it's sitting on the next rung, and under that it's leaving
+	var roosts := [randf_range(0.18, 0.32), randf_range(0.5, 0.62), randf_range(0.78, 0.88)] # how far up they are
+	var twice := false # it's got another one in it
 	var side := 1.0
 	var rung := 0.0
+
+	func matters() -> int: return 1
 
 	func step(dt: float) -> void:
 		if ended:
@@ -502,15 +541,27 @@ class Climb extends Mini:
 		if wait <= 0.0:
 			wait = randf_range(3.6, 5.6) + 1.7
 			wind = 2.6
+			if not twice and up > 0.25 and randf() < 0.35: # and just when he thought it was over
+				wait = 3.5
+				twice = true
+			else: twice = false
 			side = [-1.0, 1.0].pick_random()
 			Sound.play("whoosh", -8.0, 0.7)
 			say(["Gust! HOLD ON!", "Here it comes!", "Wind! WIND!"].pick_random())
 		wind = maxf(0.0, wind - dt)
 		var blowing := wind > 0.0 and wind < 1.9
 		var go := -Controls.stick().y > 0.3
+		if bird > 0.0 and bird < 1.0: bird -= dt
+		if not roosts.is_empty() and up > float(roosts[0]) and bird <= 0.0:
+			roosts.pop_front()
+			bird = 1.0
+			Sound.play("flutter", -8.0)
+			say(["There's a PIGEON. On my RUNG.", "It's the same pigeon.", "He's FOLLOWING me. I respect it."][2 - roosts.size()])
 		if slip > 0.0:
 			slip -= dt
 			up = maxf(0.0, up - dt * 0.12)
+		elif go and bird >= 1.0 and not blowing:
+			if said_t <= 0.0: say("After you. No? NO?")
 		elif go and blowing:
 			slip = 0.8
 			say(["NOPE. NOPE. NOPE.", "My HAT!", "Mother was right!"].pick_random())
@@ -525,6 +576,14 @@ class Climb extends Mini:
 			Sound.play("win")
 			say("LET THERE BE LIGHT.")
 			end(1.0, 2.2)
+
+	func _input(e: InputEvent) -> void:
+		if ended or bird < 1.0 or not Mini.pressed(e): return
+		get_viewport().set_input_as_handled()
+		bird = 0.99
+		Sound.play("flutter")
+		say(["Shoo. PLEASE. Thank you.", "Excuse me, sir. SIR.", "Mind the gust. Safe FLIGHT."].pick_random())
+		poof(size / 2 + Vector2(0, -96), "", Color("c8ccd8"), 12, "paper")
 
 	func say(s: String) -> void:
 		said = s
@@ -588,6 +647,16 @@ class Climb extends Mini:
 		draw_line(b + Vector2(-28, -42), b + Vector2(28, -42), Color("4a4756"), 7)
 		draw_rect(Rect2(b + Vector2(-16, -62), Vector2(32, 20)), Color("4a4756"))
 		draw_rect(Rect2(b + Vector2(-16, -48), Vector2(32, 5)), Color("8a2f36"))
+		if bird > 0.0:
+			var off_ := 0.99 - bird if bird < 1.0 else 0.0
+			var p := c + Vector2(off_ * 700.0, -84 - off_ * 520.0)
+			draw_circle(p, 17, Color("8a90a0"))
+			draw_colored_polygon(PackedVector2Array([p + Vector2(-10, -8), p + Vector2(-36, 6), p + Vector2(-8, 12)]), Color("6a7080"))
+			if bird < 1.0:
+				for s: float in [-1.0, 1.0]: draw_line(p, p + Vector2(s * 30, sin(t * 40.0) * 24), Color("a8aebc"), 10)
+			draw_circle(p + Vector2(12, -17 + sin(t * 7.0) * 1.5), 10, Color("5a8a7a"))
+			draw_colored_polygon(PackedVector2Array([p + Vector2(20, -20), p + Vector2(31, -15), p + Vector2(20, -12)]), Color("e8b050"))
+			draw_circle(p + Vector2(15, -19), 2.6, Color("1b1a1e"))
 		if wind > 0.0:
 			for i in 14:
 				var y := fmod(i * 67.0, size.y)
@@ -597,6 +666,6 @@ class Climb extends Mini:
 		text(Vector2(40, 92), "%d of 140 feet" % int(up * 140), 24, UI.TEXT)
 		var go := wind <= 0.0
 		draw_rect(Rect2(c.x - 230, size.y - 70, 460, 44), Color(0, 0, 0, 0.7))
-		middle(Vector2(c.x, size.y - 40), ("%s: climb" % Controls.key("move")) if go else "STOP CLIMBING. HOLD ON TO THE TOWER.", 26, UI.TEXT if go else Color("ff8a6a"))
+		middle(Vector2(c.x, size.y - 40), ("%s: shoo, politely" % Controls.key("use") if bird >= 1.0 else "%s: climb" % Controls.key("move")) if go else "STOP CLIMBING. HOLD ON TO THE TOWER.", 26, UI.TEXT if go else Color("ff8a6a"))
 		if said_t > 0.0:
 			shout(Vector2(c.x, c.y - 150), said, 36, UI.AMBER, Kit.title)

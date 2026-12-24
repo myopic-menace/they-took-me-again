@@ -19,6 +19,8 @@ class Shift extends Mini:
 	var pops: Array = [] # [where, words, colour, how old]
 	var over_ := false
 
+	func matters() -> int: return 1
+
 	func begin() -> void:
 		grade = int(o.get("grade", 0))
 		twists = o.get("twists", [])

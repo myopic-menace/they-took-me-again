@@ -331,6 +331,8 @@ class Pipes extends Mini:
 	var to := 2
 	var fill := 0.0
 
+	func matters() -> int: return 1
+
 	func begin() -> void:
 		for i in W * H:
 			kind.append([[0, 2], [0, 1], [0, 1], [0, 1, 2]][randi() % 4])

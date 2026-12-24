@@ -362,6 +362,8 @@ class Creep extends Mini:
 	var line := "Hold to walk. Let go when the ear goes up."
 	var walk := 0.0
 
+	func matters() -> int: return 2
+
 	func auto() -> void:
 		at = 1.0
 
@@ -472,6 +474,8 @@ class Fitting extends Mini:
 	var line := "Hold to stretch. Let go when it fits."
 	var done_: Array = [0.0, 0.0, 0.0]
 
+	func matters() -> int: return 1
+
 	func auto() -> void:
 		end()
 
@@ -576,6 +580,8 @@ class Sweep extends Mini:
 	var roar := 0.0
 	var trip := 0.0
 	var swallowed := 0.0
+
+	func matters() -> int: return 2
 
 	func auto() -> void:
 		end()

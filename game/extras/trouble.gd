@@ -541,6 +541,8 @@ class Fuses extends Mini:
 	var done_ := false
 	var quip := ""
 
+	func matters() -> int: return 1
+
 	func begin() -> void:
 		var all := THINGS.duplicate()
 		all.shuffle()

@@ -367,6 +367,8 @@ class Commute extends Mini:
 	var roll := 0.0
 	var pause := 0.0
 
+	func matters() -> int: return 2
+
 	func auto() -> void:
 		end(1.0)
 
@@ -454,6 +456,8 @@ class Slouch extends Mini:
 	var push := 0.0
 	var next := 1.2
 	var spent := 0.0
+
+	func matters() -> int: return 2
 
 	func auto() -> void:
 		end(1.0)

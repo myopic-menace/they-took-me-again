@@ -16,6 +16,10 @@ class Mow extends Mini:
 	var said_t := 0.0
 	var safe := 0.0
 	var hits := 0
+	var hid := {} # what's in the long grass, till it's cut
+	const HID := ["A GOLF BALL! +2 s", "A TENDER! +2 s", "MY OTHER SHOE! +2 s", "A KEY! TO WHAT? +2 s", "A COASTER! +2 s"]
+
+	func matters() -> int: return 2
 
 	func begin() -> void:
 		left = Settings.by(65.0, 50.0) - float(o.get("less", 0.0))
@@ -32,6 +36,9 @@ class Mow extends Mini:
 				if (g - c).length() < 2.5: near = true
 			if (Vector2(c) + Vector2(0.5, 0.5)).distance_to(pos) < 2.0: near = true
 			if not near: gnomes.append(c)
+		while hid.size() < 3:
+			var c := Vector2i(randi_range(3, W - 1), randi_range(0, H - 1))
+			if c not in gnomes: hid[c] = true
 
 	func total() -> int:
 		return W * H - gnomes.size()
@@ -65,8 +72,12 @@ class Mow extends Mini:
 				var c := Vector2i(x, y)
 				if c.x >= 0 and c.y >= 0 and c.x < W and c.y < H and c not in gnomes and not cut.has(c) and (Vector2(c) + Vector2(0.5, 0.5)).distance_to(pos) < 0.95:
 					cut[c] = true
+					if hid.erase(c):
+						left += 2.0
+						Sound.play("item", -6.0)
+						poof(area.position + Vector2(50, 62) + (Vector2(c) + Vector2(0.5, 0.5)) * 52.0, HID.pick_random(), UI.AMBER, 10, "star")
 		if cut.size() >= total() or left <= 0.0:
-			Sound.play("win" if left > 0.0 else "bonk")
+			Sound.play("win" if left > 0.0 or cut.size() > total() * 0.9 else "bonk")
 			end(float(cut.size()) / total(), 0.9)
 
 	func _draw() -> void:
@@ -79,7 +90,9 @@ class Mow extends Mini:
 				var r := Rect2(o_ + Vector2(c) * k, Vector2(k, k))
 				var short := cut.has(c)
 				draw_rect(r, (Color("7fb04f") if (x + y) % 2 else Color("77a849")) if short else Color("3f6a2e"))
+				if not short and cut.size() > total() * 0.85: draw_rect(r, Color(1.0, 0.9, 0.4, 0.22 + 0.16 * sin(t * 6.0))) # where the last of it is
 				if not short:
+					if hid.has(c) and fmod(t + x * 0.37, 2.2) < 0.3: draw_circle(r.position + Vector2(34, 16), 4, Color(1, 1, 0.85))
 					for i in 5:
 						var a := r.position + Vector2(6 + i * 10, 44 - (i * 7 + x) % 9)
 						draw_line(a, a + Vector2(3 - (i % 3) * 3, -16), Color("6a9a40"), 3)
@@ -117,6 +130,9 @@ class Stack extends Mini:
 	var need := 8
 	var wobble := 0.0
 	var said := ""
+	var running := 0 # how many perfect ones running
+
+	func matters() -> int: return 2
 
 	func begin() -> void:
 		need = o.get("layers", 8)
@@ -157,8 +173,15 @@ class Stack extends Mini:
 			a = t_[0]
 			b = t_[0] + t_[1]
 			said = o.get("yes", "PERFECT.")
-			Sound.play("win")
+			running += 1
+			Sound.play("win", 0.0, 1.0 + minf(running - 1, 6) * 0.08)
+			if running > 1 and t_[1] < layers[0][1]: # two running, and it gets a bit of its width back
+				var more := minf(14.0 + running * 6.0, layers[0][1] - t_[1])
+				a = maxf(30.0, a - more / 2)
+				b = minf(850.0, a + t_[1] + more)
+			poof(area.position + Vector2((a + b) / 2, y), "%d IN A ROW" % running if running > 1 else "", UI.AMBER if running > 1 else UI.GREEN, 8 + running * 4, "star" if running > 1 else "dot")
 		else:
+			running = 0
 			said = ""
 			Sound.play("thud", -6.0)
 			if x < a: fell.append([Rect2(x, y, a - x, 36), 0.0])
@@ -224,6 +247,13 @@ class Catch extends Mini:
 	var next := 0.2
 	var said := ""
 	var said_t := 0.0
+	var gold := 7.0 # till the next golden one
+	var running := 0 # caught, since the last vegetable or miss
+
+	func matters() -> int: return 2
+
+	func need() -> int:
+		return int(o.get("need", roundi(Settings.by(16.0, 24.0))))
 
 	func step(dt: float) -> void:
 		if ended:
@@ -232,18 +262,31 @@ class Catch extends Mini:
 		said_t -= dt
 		next -= dt
 		x = clampf(x + Controls.stick().x * dt * 760.0, 98.0, 782.0)
+		gold -= dt
+		if gold <= 0.0 and left > 3.0: # worth three, and it doesn't hang about
+			gold = randf_range(8.0, 11.0)
+			bits.append([clampf(x + [-1, 1].pick_random() * randf_range(180, 330), 90, 790), 60.0, 300.0 * Settings.by(0.8, 1.0), 2, 0.0])
+			Sound.play("chime", -10.0)
 		if next <= 0.0 and left > 2.0:
-			next = randf_range(0.32, 0.62)
+			next = randf_range(0.32, 0.62) * (0.62 if left < 8.0 else 1.0) # the dinner rush
 			bits.append([randf_range(70, 810), 60.0, randf_range(170, 270) * Settings.by(0.8, 1.0) * float(o.get("fast", 1.0)), 0 if randf() < 0.72 else 1, randf() * 6.0])
 		for b: Array in bits.duplicate():
 			b[1] += b[2] * dt
 			b[4] += dt * 2.0
 			if b[1] > 388.0 and b[1] < 420.0 and absf(b[0] - x) < 68.0:
 				bits.erase(b)
-				if b[3] == 0:
-					got += 1
-					Sound.play("item", -8.0)
+				if b[3] != 1:
+					got += 3 if b[3] == 2 else 1
+					running += 1
+					Sound.play("item", -8.0, 1.0 + minf(running, 14) * 0.035)
+					var here := area.position + Vector2(x, 372)
+					if b[3] == 2:
+						poof(here, "GOLDEN! +3", UI.AMBER, 26, "star")
+						Sound.play("good", -6.0)
+					elif running % 10 == 0: poof(here, "%d IN A ROW" % running, UI.GREEN, 16, "crumb")
+					else: poof(here, "", Color("e8b468"), 4)
 				else:
+					running = 0
 					greens += 1
 					got = maxi(0, got - 2)
 					said = ["BROCCOLI. GET IT OFF.", "That's a VEGETABLE.", "Who's THROWING these?"][greens % 3]
@@ -251,9 +294,10 @@ class Catch extends Mini:
 					Sound.play("bonk")
 			elif b[1] > 470.0:
 				bits.erase(b)
+				if b[3] != 1: running = 0
 		if left <= 0.0:
-			Sound.play("win")
-			end(clampf(got / float(o.get("need", 18)), 0.0, 1.0), 0.8)
+			Sound.play("win" if got >= need() * 0.65 else "thud")
+			end(clampf(got / float(need()), 0.0, 1.0), 0.8)
 
 	func _gui_input(e: InputEvent) -> void:
 		if e is InputEventMouseMotion:
@@ -265,10 +309,12 @@ class Catch extends Mini:
 		draw_rect(Rect2(at + Vector2(20, 56), Vector2(840, 420)), Color("241c18"))
 		for b: Array in bits:
 			draw_set_transform(at + Vector2(b[0], b[1]), b[4])
-			if b[3] == 0:
-				draw_rect(Rect2(-24, -11, 48, 22), Color("c8883a"))
-				draw_circle(Vector2(-24, 0), 11, Color("c8883a"))
-				draw_circle(Vector2(24, 0), 11, Color("d09448"))
+			if b[3] != 1:
+				var c := Color("ffd23a") if b[3] == 2 else Color("c8883a")
+				if b[3] == 2: draw_circle(Vector2.ZERO, 34.0 + sin(t * 12.0) * 4.0, Color(1.0, 0.85, 0.3, 0.22))
+				draw_rect(Rect2(-24, -11, 48, 22), c)
+				draw_circle(Vector2(-24, 0), 11, c)
+				draw_circle(Vector2(24, 0), 11, c.lightened(0.08))
 				for i in 4:
 					draw_circle(Vector2(-18 + i * 12, -3 + (i % 2) * 7), 4, Color("e8b468"))
 			else:
@@ -281,7 +327,8 @@ class Catch extends Mini:
 		for i in 6:
 			draw_line(p + Vector2(-60 + i * 24, -14), p + Vector2(-46 + i * 18.4, 44), Color("efe8d2"), 5)
 		draw_rect(Rect2(p + Vector2(-78, -20), Vector2(156, 10)), Color("c84a40"))
-		text(at + Vector2(630, 40), "%d tender%s   %d s" % [got, "" if got == 1 else "s", maxi(0, ceili(left))], 28, UI.AMBER, Kit.bold)
+		text(at + Vector2(570, 40), "%d of %d tenders   %d s" % [got, need(), maxi(0, ceili(left))], 28, UI.AMBER, Kit.bold)
+		if left < 8.0 and left > 6.0: shout(at + Vector2(440, 130), "DINNER RUSH!", 40, UI.AMBER, Kit.title)
 		if said_t > 0.0:
 			shout(p + Vector2(0, -60), said, 28, UI.TEXT, Kit.bold)
 
@@ -298,6 +345,10 @@ class Pairs extends Mini:
 	var at_ := 0
 	var wait := 0.0
 	var turns := 0
+	var running := 0
+	const YES := ["REUNITED.", "THEY KNEW.", "LIKE OLD FRIENDS.", "OF COURSE.", "I REMEMBERED THAT.", "FAMILY."]
+
+	func matters() -> int: return 2
 
 	func begin() -> void:
 		for i in N:
@@ -341,13 +392,16 @@ class Pairs extends Mini:
 		if deck[up[0]] == deck[up[1]]:
 			gone[up[0]] = true
 			gone[up[1]] = true
-			Sound.play("clue")
+			running += 1
+			Sound.play("clue", 0.0, 1.0 + minf(running - 1, 5) * 0.08)
+			for i: int in up: poof(spot(i).get_center(), "" if i == up[0] else "%d RUNNING!" % running if running > 1 else YES[(gone.size() / 2 + deck[i]) % YES.size()], UI.AMBER if running > 1 else UI.GREEN, 8)
 		else:
+			running = 0
 			Sound.play("bonk", -10.0)
 		up.clear()
 		if gone.size() == N:
 			Sound.play("win")
-			end(1.0 if turns <= 11 else 0.6, 0.7)
+			end(clampf(1.0 - (turns - 11) * 0.07, 0.5, 1.0), 0.7)
 
 	func _draw() -> void:
 		frame(o.get("title", "MATCH THE LIDS"), o.get("hint", "%s lifts a lid. Find the two that belong together. Tries: %d") % [Controls.key("use"), turns])
@@ -375,6 +429,8 @@ class Gauge extends Mini:
 	var goes := 0
 	var said := ""
 	var pause := 0.0
+
+	func matters() -> int: return 2
 
 	func step(dt: float) -> void:
 		if ended:
@@ -408,12 +464,14 @@ class Gauge extends Mini:
 			cash = GOAL
 			said = "NINETEEN EIGHTY NINE. I'M A GOD."
 			Sound.play("win")
+			poof(area.position + Vector2(440, 170), "", UI.AMBER, 34, "star")
 		elif goes >= 3:
 			said = "CLOSE ENOUGH. PUT IT ON BARB'S TAB."
 			Sound.play("thud")
 		else:
 			said = "IT ALWAYS GOES OVER." if off > 0.0 else "UNDER. NOBODY'S EVER GONE UNDER."
 			Sound.play("bonk")
+		if cash != GOAL and absf(off) < 1.0: poof(area.position + Vector2(140 + 600.0 * minf(cash / 22.0, 1.0), 330), "%d CENT%s %s" % [maxi(1, roundi(absf(off) * 100.0)), "" if roundi(absf(off) * 100.0) <= 1 else "S", "OVER" if off > 0.0 else "UNDER"], Color("ff8a7a"), 4)
 		pause = 1.8
 
 	func _draw() -> void:
@@ -448,6 +506,11 @@ class Invaders extends Mini:
 	var points := 0
 	var flash := 0.0
 	var wave := 1
+	var ship := -1.0 # a saucer, going over. It isn't on their side
+	var ship_in := 9.0
+	var twice := 0.0 # two shots at once, for this long
+
+	func matters() -> int: return 2
 
 	func begin() -> void:
 		fill()
@@ -467,10 +530,22 @@ class Invaders extends Mini:
 			return
 		cool -= dt
 		flash -= dt
+		twice -= dt
+		if ship < 0.0:
+			ship_in -= dt
+			if ship_in <= 0.0 and off.y > 29.0: # not till there's room over their heads
+				ship = 0.0
+				Sound.play("hoot", -10.0, 1.4)
+		else:
+			ship += dt * 190.0
+			if ship > 800.0:
+				ship = -1.0
+				ship_in = randf_range(9.0, 13.0)
 		x = clampf(x + Controls.stick().x * dt * 460.0, 50.0, 830.0)
 		if (Input.is_action_pressed("g_use") or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)) and cool <= 0.0 and t > 0.4:
 			cool = 0.34
-			shots.append(Vector2(x, 416))
+			if twice > 0.0: shots.append_array([Vector2(x - 15, 420), Vector2(x + 15, 420)])
+			else: shots.append(Vector2(x, 416))
 			Sound.play("tick", -8.0)
 		var up := gnomes.filter(func(q: Array) -> bool: return q[2])
 		if up.is_empty():
@@ -498,11 +573,20 @@ class Invaders extends Mini:
 		for i in range(shots.size() - 1, -1, -1):
 			shots[i].y -= 560.0 * dt
 			var gone: bool = shots[i].y < 60.0
+			if ship >= 0.0 and shots[i].distance_to(Vector2(40.0 + ship, 78)) < 32.0:
+				gone = true
+				points += 500
+				twice = 9.0
+				poof(area.position + Vector2(40.0 + ship, 100), "DOUBLE SHOT!", UI.AMBER, 24, "star")
+				Sound.play("good")
+				ship = -1.0
+				ship_in = randf_range(12.0, 16.0)
 			for q: Array in up:
-				if q[2] and at(q).distance_to(shots[i]) < 25.0:
+				if not gone and q[2] and at(q).distance_to(shots[i]) < 25.0:
 					q[2] = false
 					points += 100 * (4 - q[1])
 					Sound.play("squeak", -10.0, 1.3)
+					poof(area.position + at(q), "", [Color("ff5a5a"), Color("ffb84a"), Color("6ac8ff"), Color("c88aff")][q[1]], 6)
 					gone = true
 					break
 			if gone:
@@ -534,6 +618,11 @@ class Invaders extends Mini:
 				draw_colored_polygon(PackedVector2Array([p + Vector2(-13, -4), p + Vector2(13, -4), p + Vector2(0, -26)]), c)
 				draw_circle(p + Vector2(0, 2), 9, Color("f0d0b8"))
 				draw_colored_polygon(PackedVector2Array([p + Vector2(-9, 4), p + Vector2(9, 4), p + Vector2(0, 19)]), Color("f4f0e8"))
+		if ship >= 0.0:
+			var p := o_ + Vector2(40.0 + ship, 78 + sin(t * 5.0) * 3.0)
+			draw_circle(p + Vector2(0, -5), 10, Color("8affc8"))
+			draw_colored_polygon(PackedVector2Array([p + Vector2(-28, 2), p + Vector2(-13, -6), p + Vector2(13, -6), p + Vector2(28, 2), p + Vector2(13, 9), p + Vector2(-13, 9)]), Color("c8ccd8"))
+			for i in 3: draw_circle(p + Vector2((i - 1) * 13, 3), 3, Color("ffd86a") if int(t * 8.0 + i) % 3 else Color("ff5a5a"))
 		for s: Vector2 in shots:
 			draw_rect(Rect2(o_ + s - Vector2(2, 8), Vector2(4, 16)), Color("8affc8"))
 		for h: Vector2 in hats:
@@ -564,6 +653,8 @@ class Claw extends Mini:
 	var said := ""
 	var got := false
 	const JOKES := ["A SOCK. IT'S A SOCK.", "A SMALLER CLAW MACHINE.", "A COMB.", "A POTATO. WITH EYES. GLUED ON.", "SOMEBODY'S CAR KEYS.", "ANOTHER CLAW. IT'S WAVING.", "A COW! ...NO. A DOG IN A COW.", "A TOKEN. FOR A DIFFERENT ARCADE.", "IT'S ME. IT'S A TINY ME.", "A NOTE. \"NICE TRY.\""]
+
+	func matters() -> int: return 1
 
 	func begin() -> void:
 		var cow := randi() % 8 # never where they were, and never side by side

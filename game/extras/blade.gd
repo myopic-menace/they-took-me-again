@@ -552,6 +552,8 @@ class Slice extends Mini:
 	var swing := 0.0
 	var ring := Vector2.ZERO
 
+	func matters() -> int: return 1
+
 	func begin() -> void:
 		var at := 0.6
 		for i in int(o.n):
@@ -669,6 +671,8 @@ class Still extends Mini:
 	var push := 0.0
 	var next := 3.0
 	var down := 0.0
+
+	func matters() -> int: return 1
 
 	func auto() -> void:
 		stood = 24.0
@@ -943,6 +947,8 @@ class Forms extends Mini:
 	var longest := 0
 	var said := ""
 	var left := 0.0
+
+	func matters() -> int: return 1
 
 	func begin() -> void:
 		for i in int(o.from): _add()

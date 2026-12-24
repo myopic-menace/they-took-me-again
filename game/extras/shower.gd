@@ -422,6 +422,8 @@ class Downwind extends Mini:
 	var said := ""
 	var said_t := 0.0
 
+	func matters() -> int: return 1
+
 	func auto() -> void: end(1.0)
 
 	func chew() -> float: return Shower.by(1.0, 1.6)
@@ -521,6 +523,8 @@ class Knobs extends Mini:
 	var line_t := 0.0
 	var pipe: Array = [] # what the knob said a while ago
 	var yelp := 0.0
+
+	func matters() -> int: return 1
 
 	func need() -> float: return 9.0
 
@@ -622,6 +626,8 @@ class Spray extends Mini:
 	var going := Vector2.ZERO
 	var duck := Vector2(120, 400)
 	var fog: Array = []
+
+	func matters() -> int: return 1
 
 	func begin() -> void:
 		mood = o.get("mood", "")
@@ -827,6 +833,8 @@ class Bottle extends Mini:
 	var slips := 0
 	var pick := 0
 	var extra := 0
+
+	func matters() -> int: return 1
 
 	func rounds() -> int: return 5 if not o.get("party", false) else 99
 

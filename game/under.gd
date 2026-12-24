@@ -16,6 +16,8 @@ class Tiptoe extends Mini:
 	var falls := 0
 	var pause := 0.0
 
+	func matters() -> int: return 1
+
 	func snore() -> float: # how loud he is, 0 to 1
 		return maxf(0.0, sin(clock * 1.15)) if fmod(clock, 16.4) < 11.0 else 0.0
 
@@ -129,6 +131,8 @@ class Train extends Mini:
 	var started := false
 	var chuff := 0.0
 	var tries := 0
+
+	func matters() -> int: return 1
 
 	func step(dt: float) -> void:
 		if ended:
