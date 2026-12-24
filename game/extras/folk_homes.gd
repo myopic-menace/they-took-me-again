@@ -33,18 +33,18 @@ const WHO := {
 			[["Wanda", "Sit down. No, not there, that's section two. I'm not on section two."]],
 			[["Norb", "There's a MENU."], ["Wanda", "I like to know what I'm having, hon. It's always the egg."]],
 			[["Wanda", "You know what I tip myself? Nothing. I'm a terrible customer."]]]},
-	"dot": {"who": "Dot", "bed": [7.8, 1.6], "up": [5, 5.7, 3.0, 2.9, 0, "sit"],
+	"dot": {"who": "Dot", "bed": [7.8, 1.6], "up": [5, 5.7, 2.6, 1.05, 0, "sit"],
 		"zzz": [["Dot", "Zzz... that's extra..."], ["Norb", "What is?"], ["Dot", "...Zzz... asking."]],
 		"woken": [["Dot", "It's a dollar to wake me."], ["Norb", "I've got a BUTTON."], ["Dot", "...I'll take the button. What?"]],
 		"say": [[["Norb", "There's a price on the COUCH."], ["Dot", "There's a price on everything, hon. That's just the one I'd take."]],
 			[["Norb", "Has anybody ever BOUGHT anything?"], ["Dot", "My sister bought the lamp. She doesn't live here. It was a long visit."]],
-			[["Dot", "You're standing on a two dollar rug. I'm not saying anything. I'm just telling you what you're standing on."]],
+			[["Dot", "You're standing on a two dollar rug. It isn't a charge. It's just nice to know."]],
 			[["Dot", "I sold myself that armchair. I got it for less than I wanted."]]]},
 	"brad": {"who": "Brad", "bed": [9.8, 1.6], "up": [0, 2, 3.0, 1.9, 0, "point"],
 		"zzz": [["Brad", "Zzz... like and... zzz... subscribe..."], ["Norb", "To WHAT?"], ["Brad", "...Zzz... Mom."]],
 		"woken": [["Brad", "AAH! I mean. What's up, Debunkers."], ["Norb", "There's no camera, Brad."], ["Brad", "...There's always a camera, bro. Is it bad? Is my hair bad?"]],
 		"say": [[["Norb", "Half this room's PAINTED on."], ["Brad", "It's called a set, bro. You only need the half that's in the shot."]],
-			[["Brad", "Don't touch the books. It's one long book. It's a door, I think. I got it at a yard sale."]],
+			[["Brad", "Don't touch the books. It's one long book. It's a door, I think. It was in somebody's GARAGE."]],
 			[["Norb", "Who does the filming?"], ["Brad", "Me. I press it, and I run. I've done a whole season out of breath."]],
 			[["Brad", "Between us? The night light's for the plant."], ["Norb", "The plant's plastic."], ["Brad", "Then he's really going to need it, bro."]]]},
 	"marlene": {"who": "Marlene", "bed": [8.8, 1.6], "up": [18.2, 22, 6.2, 1.5, 180, "stand"], "home": [18.2, 7.7],
@@ -105,7 +105,7 @@ static func spot(p: Place, k: String) -> Array:
 	return [at.x + WHO[k].bed[0], at.y + WHO[k].bed[1], 0, "lie", [], WHO[k].zzz]
 
 
-static func where_to(p: Place, q: Array) -> Vector3: return Vector3(q[0], 0.5, q[1]) if q[3] == "lie" else p.nearest_free(Vector3(q[0], 0, q[1]))
+static func where_to(p: Place, q: Array) -> Vector3: return Vector3(q[0], 0.5, q[1]) if q[3] == "lie" else Vector3(q[0], 0, q[1]) if q[3] == "sit" else p.nearest_free(Vector3(q[0], 0, q[1]))
 
 
 ## Puts somebody where they ought to be in their own house.
@@ -183,7 +183,7 @@ static func inside(home: String, r: HsHomes.Fit) -> void:
 			r.put("plant", 8.4, 4.6, 0, {}, "plant", "A plant", "\"FREE.\" ...What's WRONG with it?")
 		"brad":
 			r.put("bulb", 8.4, 3.4, 0, {"e": 0.9})
-			r.put("bed", 9.7, 1.2, 0, {"c": "3a4a5a"}, "bed", "His bed", "There's a night light. It's a little moon. I'm not going to say anything. It's a very GOOD moon.")
+			r.put("bed", 9.7, 1.2, 0, {"c": "3a4a5a"}, "bed", "His bed", "There's a night light. It's a little moon. I won't tell the Debunkers. It's a very GOOD moon.")
 			r.put("fk_set", 3.0, 0.3, 0, {}, "set", "His bookshelf", "It's a PAINTING of books. \"SCIENCE.\" \"MORE SCIENCE.\" \"FACTS (SIGNED).\"")
 			r.put("rug", 3.0, 2.2, 0, {"w": 2.6, "d": 1.6, "c": "7a3a3a"}, "", "", "", {"free": true})
 			r.put("desk", 1.0, 1.3, 90, {}, "desk", "His desk", "One side of it's been polished. It's the side the camera sees. The other side's got a sandwich on it.")
@@ -209,7 +209,7 @@ static func inside(home: String, r: HsHomes.Fit) -> void:
 			r.put("bed", 7.7, 1.2, 0, {"c": "4a6a9a"}, "bed", "His bed", "There's a vest on the bedpost. It's been ironed. It's got tomorrow's badge on it ALREADY.")
 			r.put("armchair", 1.6, 1.4, 20, {"c": "4a5a7a"}, "chair", "His chair", "It faces the front door. All the chairs do. I think he's been waiting for somebody to come IN.")
 			r.put("rug", 2.6, 3.4, 0, {"w": 2.6, "d": 1.8, "c": "4a5a6a"}, "", "", "", {"free": true})
-			r.put("armchair", 3.4, 1.4, -20, {"c": "6a5a4a"}, "chair2", "The other chair", "It's brand new. It's never been sat in. ...I sat in it. Just for a MINUTE. For him.")
+			r.put("armchair", 3.4, 1.4, -20, {"c": "6a5a4a"}, "chair2", "The other chair", "It's brand new. Nobody's ever used it. ...I sat in it. Just for a MINUTE. For him.")
 			r.put("fridge", 5.0, 0.5, 0, {}, "fridge", "His fridge", "It's all free samples. He's got nine kinds of cheese, and they're all very SMALL.")
 			r.put("stove", 5.9, 0.45, 0)
 			r.put("up_cart", 0.8, 4.4, 90, {}, "cart", "A shopping cart", "It's got one wheel that doesn't stick. He's RETIRED it. It's in the good corner.")
@@ -217,7 +217,7 @@ static func inside(home: String, r: HsHomes.Fit) -> void:
 			r.put("picture", 3.4, 0.07, 0, {"w": 0.8, "c": "9a8a6a"}, "pic", "A photograph", "It's a front door. It's got a ribbon on it. \"OPENING DAY.\" He's the one holding it OPEN.")
 		"noreen":
 			r.put("bed", 6.7, 1.2, 0, {"c": "9ab0c4"}, "bed", "Her bed", "The sheets are so white, I can hear them. I didn't touch it. I put my hands in my POCKETS.")
-			r.put("sink", 2.7, 0.4, 0, {}, "sink", "The sink", "This is it. This is the whole laundry. There's a little sign. \"MAX LOAD: ONE BLOUSE.\"")
+			r.put("sink", 2.7, 0.4, 0, {}, "sink", "The sink", "So this is the whole laundry. There's a little sign. \"MAX LOAD: ONE BLOUSE.\"")
 			r.put("fridge", 0.5, 0.5, 0)
 			r.put("stove", 1.6, 0.45, 0)
 			r.put("fk_line", 3.6, 2.2, 0, {}, "line", "A clothesline", "It goes across the living room. It's in order. It starts at \"MONDAY\" and it ends at \"BEST\".", {"free": true})
