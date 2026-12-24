@@ -8,11 +8,17 @@ var think := 0.0
 var worst := 1.0
 var leant := 0.0
 var shot := 0
+var slow := false # somebody who takes a moment, doesn't always look where he's going, and forgets to fill up
+var slept := 0.0
+var low := [1.0, 1.0, 1.0, 1.0, 1.0] # the closest he came, in each hour
+var events: Array = []
 
 
 func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--hard="): hard = int(a.get_slice("=", 1))
+		if a == "--slow": slow = true
+		if a.begins_with("--seed="): seed(int(a.get_slice("=", 1)))
 		if a.begins_with("--shots="): shots = a.get_slice("=", 1)
 	g = load("res://main.tscn").instantiate()
 	add_child(g)
@@ -20,7 +26,22 @@ func _ready() -> void:
 	g.story.tell("decaf")
 	G.wipe()
 	G.looks["hard"] = str(hard)
+	if not "--teach" in OS.get_cmdline_user_args(): Saves.note("decaf", 1, {"taught": true})
 	g._from_title()
+	if shots != "":
+		RenderingServer.render_loop_enabled = false
+		for i in 4:
+			await get_tree().create_timer([1.5, 1.5, 2.5, 6.0][i]).timeout
+			await _shoot()
+
+
+## One picture. Nothing's drawn in between, so it's quick without a graphics card too.
+func _shoot() -> void:
+	shot += 1
+	RenderingServer.render_loop_enabled = true
+	for i in 3: await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_jpg("%s-%02d.jpg" % [shots, shot], 0.88)
+	RenderingServer.render_loop_enabled = false
 
 
 func night() -> Decaf.Night:
@@ -32,35 +53,44 @@ func night() -> Decaf.Night:
 func _process(dt: float) -> void:
 	if g == null: return
 	for m in g.ui.over.get_children():
+		if m is Morning.Pick and m._soon <= 0.0 and not m.ended:
+			if shots != "": await _shoot()
+			m.end(0)
 		if m is Mini.Menu and m.head.begins_with("YOU "):
-			print("MORNING %s: %s, %s" % [Decaf.HARD[hard][0], m.head, m.sub])
-			Game.leave()
+			print("MORNING %s%s: %s, %s, %d points, %s. Lowest each hour %s. %s, %s" % [Decaf.HARD[hard][0], ", slowly" if slow else "", m.head, m.o.when, m.o.score, Morning.Check.RANKS[Morning.Check.rank(m.o.score)], low.map(func(x: float) -> String: return "%.2f" % x), events, m.o.got])
 			set_process(false)
+			if shots != "": await _shoot()
+			Game.leave()
 			return
+	if g.playing and g.ui.talk.visible: g.ui.advanced.emit()
 	if not g.playing or g.busy > 0 or g.norb == null: return
 	var n := night()
 	if n == null or n.over: return
 	if n.gone - last > 30.0:
 		last = n.gone
 		print("  %4d s  awake %.2f  worst %.2f  leant on %d s  cups %d  sleepers %d  leaning %d  friends %d  woken %d  fps %d" % [n.gone, n.awake, worst, leant, n.cups, n.list.size(), n.leaning(), n.friends_up.size(), n.woken, Engine.get_frames_per_second()])
-		if shots != "":
-			get_viewport().get_texture().get_image().save_png("%s-%02d.png" % [shots, shot])
-			shot += 1
+		if shots != "": _shoot()
+	if n.happening != "" and n.happening not in events: events.append(n.happening)
+	low[mini(4, n.late)] = minf(low[mini(4, n.late)], n.awake)
 	think -= dt
+	slept -= dt
 	worst = minf(worst, n.awake)
 	leant += dt * n.leaning()
 	if n.leaning() > 0 and think < 0.0:
-		think = 1.1
+		think = 2.4 if slow else 1.1
 		n.shove("")
 	Input.action_release("g_lecture")
-	if n.cups > 0 and n.cool <= -0.25 and not n.aim().is_empty(): Input.action_press("g_lecture")
-	if n.cups > 3 and n.look_at_this() != "" and (g.route.is_empty() or randf() < 0.02):
+	if slow and slept > 0.0: return
+	if slow and randf() < dt * 0.35: slept = randf_range(0.6, 2.2) # looking at the wrong thing
+	if n.cups > 0 and n.cool <= (-0.75 if slow else -0.25) and not n.aim().is_empty(): Input.action_press("g_lecture")
+	if n.cups > (2 if slow else 3) and n.look_at_this() != "" and (g.route.is_empty() or randf() < 0.02):
 		g.route = g.place.path(g.norb.position, g.place.things[n.look_at_this()].at)
 	elif g.route.is_empty():
 		var best := ""
 		var far := INF
 		for i in 13:
 			var id := "dc_pot%d" % i
+			if id in n.decaf: continue
 			var d: float = g.place.things[id].at.distance_to(g.norb.position) + (60.0 if n.empty.has(id) else 0.0)
 			if d < far and d > (0.0 if n.cups < n.cap - 2 else 6.0):
 				far = d
