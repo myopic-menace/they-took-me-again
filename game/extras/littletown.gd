@@ -105,7 +105,7 @@ static func place(key: String, p: Place) -> void:
 	p.put("ry_shelf", 24.6, 2.9, 0, {}, u("ry_shelf", "Spare parts", "Forty jars. \"DOGS.\" \"BIGGER DOGS.\" \"MEN, SITTING.\" \"HEDGE.\""))
 	for x: float in [5.0, 13.0, 21.0, 29.0]:
 		for z: float in [7.0, 18.0]: p.put("tube", x, z, 0, {"lc": "ffe8c0", "e": 0.95, "r": 8.5}, {"free": true})
-	for q: Array in [[5.0, 26.8], [28.6, 26.8]]: p.put("car", q[0], q[1], 90, {"c": "6a7a5a"}, {"free": true})
+	for q: Array in [[5.0, 26.8], [28.6, 26.8]]: p.put("car", q[0], q[1], 90, {"c": "6a7a5a"})
 
 
 static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
