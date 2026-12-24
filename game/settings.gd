@@ -2,7 +2,7 @@ extends Node
 ## Choices the player makes about the game itself, kept between runs.
 signal changed
 const PATH := "user://settings.cfg"
-const KEPT := ["music", "sound", "pixels", "outlines", "level", "full", "claus", "decaf", "decaf_hard", "title", "speed", "reading", "run_on", "rumble", "jolts", "near", "endless", "buttons", "last_save", "cards", "moved_in", "sits"]
+const KEPT := ["music", "sound", "pixels", "outlines", "level", "full", "claus", "decaf", "decaf_hard", "title", "speed", "reading", "run_on", "hints", "rumble", "jolts", "near", "endless", "buttons", "last_save", "cards", "moved_in", "sits", "party"]
 var music := 0.6
 var sound := 0.8
 var pixels := 2 # screen dots to one drawn dot, on an 800 line screen
@@ -16,6 +16,7 @@ var full := true
 var speed := 0 # pictures a second, at most. 0 is as many as it can. Fewer is kinder to a battery.
 var reading := 1 # how fast people talk: 0 unhurried, 1 as they do, 2 quick, 3 all at once
 var run_on := false # one press and he keeps running, till he stops
+var hints := 0 # the buttons along the bottom: 0 while they're new, 1 always, 2 never. See hints.gd
 var rumble := true
 var jolts := true # the picture shakes, and there are bright flashes
 var buttons := {} # what he has moved, see controls.gd
@@ -23,19 +24,25 @@ var last_save := {} # which save of each game was played last, see saves.gd
 var cards := {} # and what goes with each save: a name, the best score
 var moved_in := false
 var near := 1.0 # how much closer or farther than usual he likes to look
-var endless := 0 # the most days of The Long Sit
-var sits := {} # and under each of the house rules
+var endless := 0 # what he did in a mode that has gone (The Long Sit). It is only kept, never shown
+var sits := {} # and that
 var decaf := 0 # the best Long Morning
 var decaf_hard := 1
+var party := {} # Game Night: who played last time, and the house records
+var lent := -1 # his own difficulty, while somebody else has a go at theirs: it's his that is kept
 var title := 0 # which title painting is next
 var claus := false # The Claus File is finished, and there is a hat in it
 
 
 func _ready() -> void:
 	var f := ConfigFile.new()
-	if f.load(PATH) == OK:
+	var from := Disk.find(PATH, _whole)
+	if from == "" and FileAccess.file_exists(PATH): from = PATH # from before there was an end to look for, or whatever can be read of it
+	if from != "":
+		f.load(from)
 		for k: String in KEPT:
-			set(k, f.get_value("game", k, get(k)))
+			var v: Variant = f.get_value("game", k, get(k))
+			if typeof(v) == typeof(get(k)) or (v is float and get(k) is int) or (v is int and get(k) is float): set(k, v)
 		if not f.has_section_key("game", "level") and f.get_value("game", "easy", false): level = 0 # it used to be on or off
 	level = clampi(level, 0, LEVELS.size() - 1)
 	apply()
@@ -50,6 +57,7 @@ func fresh() -> void:
 	speed = 0
 	reading = 1
 	run_on = false
+	hints = 0
 	rumble = true
 	jolts = true
 	level = 1
@@ -66,11 +74,18 @@ func by(gentle: float, regular: float) -> float:
 	return regular * pow(regular / gentle, 0.5 if level == 2 else 1.0)
 
 
+## The last thing in the file is there, so all of it is.
+func _whole(path: String) -> bool:
+	var f := ConfigFile.new()
+	return f.load(path) == OK and f.get_value("end", "whole", false)
+
+
 func save() -> void:
 	var f := ConfigFile.new()
 	for k: String in KEPT:
-		f.set_value("game", k, get(k))
-	f.save(PATH)
+		f.set_value("game", k, lent if k == "level" and lent >= 0 else get(k))
+	f.set_value("end", "whole", true)
+	Disk.write(PATH, f.encode_to_text(), _whole)
 	apply()
 
 

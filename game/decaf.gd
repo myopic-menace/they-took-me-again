@@ -74,7 +74,7 @@ func _nodded() -> void:
 
 
 func _near(spot: String, flag: String, far := 2.6) -> void:
-	if g.busy == 0 and not G.did(flag) and g.norb.position.distance_to(g.place.spots[spot]) < far: s.done(flag)
+	if g.busy == 0 and not G.did(flag) and g.place.spots.has(spot) and g.norb.position.distance_to(g.place.spots[spot]) < far: s.done(flag)
 
 
 # ================================================================ half past five
@@ -920,6 +920,9 @@ class Hud extends Control:
 	func _init() -> void:
 		set_anchors_preset(Control.PRESET_FULL_RECT)
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	func _process(_dt: float) -> void:
+		if not Game.me.playing: queue_free() # he's gone back to the title
 
 	func _draw() -> void:
 		if n == null or n.over or n.g.busy > 0 and n.g.ui.black.color.a > 0.5: return

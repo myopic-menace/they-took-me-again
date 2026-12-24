@@ -193,7 +193,7 @@ class Page extends Mini:
 			var c: Dictionary = rows()[at_]
 			if int(G.cases.get(c.id, 0)) < 0:
 				return
-			G.follow = "" if G.follow == c.id else c.id
+			Track.pick(Track.STORY if G.follow == c.id else c.id)
 			Sound.play("item" if G.follow != "" else "tick")
 			return
 		var r: Array = rows()[at_]
@@ -270,7 +270,7 @@ class Page extends Mini:
 			draw_multiline_string(Kit.ui, x + Vector2(18, 240), n.get("hint", "Thank you, sweetheart. Love, Mom."), HORIZONTAL_ALIGNMENT_LEFT, 374, 22, 4, ink)
 		elif said != "":
 			draw_multiline_string(Kit.hand, x + Vector2(18, 262), said, HORIZONTAL_ALIGNMENT_LEFT, 374, 24, 3, Color("a83028"))
-		var use_ := ("%s puts it on or takes it off" if it[4] == "hat" and it[0] in G.owned else "%s buys it") if shop else "%s follows the chore, or drops it"
+		var use_ := ("%s puts it on or takes it off" if it[4] == "hat" and it[0] in G.owned else "%s buys it") if shop else "%s tracks the chore, or drops it"
 		middle(Vector2(area.get_center().x, area.end.y - 20), "%s.  Left and right turn the page.  %s closes." % [use_ % Controls.key("use"), Controls.key("back")], 21, ink.lightened(0.2))
 
 	func _star(p: Vector2, r: float, c: Color) -> void:

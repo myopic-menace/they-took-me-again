@@ -28,10 +28,23 @@ jobs:
         run: |
           timeout 200 godot --headless --fixed-fps 60 --path game res://tests/hands.tscn 2>&1 | tee hands.log
           grep -q "HANDS PASSED" hands.log && ! grep -q "SCRIPT ERROR" hands.log
+      - name: Every page on Norb's computer, read a push at a time
+        run: |
+          HOME=$(mktemp -d) timeout 200 godot --headless --fixed-fps 60 --path game res://tests/web.tscn 2>&1 | tee web.log
+          grep -q "WEB PASSED" web.log && ! grep -q "SCRIPT ERROR" web.log
+      - name: Nothing pokes through anybody's coat
+        run: |
+          HOME=$(mktemp -d) timeout 200 godot --headless --path game res://tests/coats.tscn 2>&1 | tee coats.log
+          grep -q "COATS PASSED" coats.log && ! grep -q "SCRIPT ERROR" coats.log
       - name: Every spot can be walked to
         run: |
           timeout 200 godot --headless --path game -s res://tests/reach.gd 2>&1 | tee reach.log
           grep -q "REACH PASSED" reach.log
+      - name: The weather stays out of every house
+        run: |
+          HOME=$(mktemp -d) timeout 300 godot --headless --fixed-fps 30 --path game res://tests/shelter.tscn > shelter.log 2>&1 || true
+          grep "SHELTER\|FAILED" shelter.log
+          grep -q "SHELTER OK" shelter.log && ! grep -q "SCRIPT ERROR" shelter.log
       - name: Nobody only says "..."
         run: |
           for p in 0 1 2 3; do HOME=$(mktemp -d) timeout 300 godot --headless --fixed-fps 30 --path game res://tests/mute.tscn -- --part=$p > mute$p.log 2>&1 & done
@@ -42,6 +55,10 @@ jobs:
         run: |
           HOME=$(mktemp -d) timeout 100 godot --headless --path game -s res://tests/saves.gd 2>&1 | tee saves.log
           grep -q "SAVES PASSED" saves.log
+      - name: Nothing from one game turns up in another
+        run: |
+          HOME=$(mktemp -d) timeout 280 godot --headless --fixed-fps 30 --path game res://tests/leaks.tscn 2>&1 | tee leaks.log
+          grep -q "LEAKS: none" leaks.log && ! grep -q "SCRIPT ERROR" leaks.log
       - name: Try the installer
         run: |
           export HOME=$(mktemp -d)

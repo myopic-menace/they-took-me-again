@@ -22,23 +22,39 @@ func _input(e: InputEvent) -> void:
 	var was: int = _was.get(k, 0)
 	var on := 0.55 if was == 0 else 0.4 # it has to come back a bit before it counts again
 	var now := int(signf(e.axis_value)) if absf(e.axis_value) > on else 0
+	if now != 0 and _page() is Mini.Computer and absf(Input.get_joy_axis(e.device, e.axis ^ 1)) > absf(e.axis_value): # going down a page, a bit crooked: that's not a turn to the next tab
+		get_viewport().set_input_as_handled()
+		return
 	_was[k] = now
 	if now == was: get_viewport().set_input_as_handled()
 	elif now == 0: e.axis_value = 0.0 # let go
 
 
-func _process(dt: float) -> void:
+func _page() -> Mini:
 	var g := Game.me
-	if g == null or not is_instance_valid(g) or g.robot or g.ui == null or g.ui.over.get_child_count() == 0:
-		_held = ""
-		return
-	var m: Mini = g.ui.over.get_child(-1) as Mini
-	if m == null or m.ended or not (m is Mini.Menu or Game.is_page(m)):
+	if g == null or not is_instance_valid(g) or g.robot or g.ui == null or g.ui.over.get_child_count() == 0: return null
+	return g.ui.over.get_child(-1) as Mini
+
+
+## Sideways goes on by itself along a page, and up and down a loudness. It doesn't flick a switch on and off, or run through the tabs.
+func _slides(m: Mini) -> bool:
+	if m is Mini.Computer or m is ButtonsPage: return false
+	if not m is Mini.Menu: return true
+	var menu: Mini.Menu = m
+	return menu.turns(menu.at_) and menu.rows[menu.at_][0] is Callable and str(menu.rows[menu.at_][0].call()).ends_with("%")
+
+
+func _process(dt: float) -> void:
+	var m := _page()
+	if m == null or m.ended or not (m is Mini.Menu or m is ButtonsPage and not m.asking or Game.is_page(m)):
 		_held = ""
 		return
 	var way := ""
-	for a: String in WAYS:
-		if Input.is_action_pressed("g_" + a) and not (m is Mini.Menu and a in ["left", "right"]): way = a
+	var most := 0.0
+	for a: String in WAYS: # whichever way it's pushed the most
+		if Input.is_action_pressed("g_" + a) and Input.get_action_strength("g_" + a) > most and not (a in ["left", "right"] and not _slides(m)):
+			way = a
+			most = Input.get_action_strength("g_" + a)
 	if way == "" or way != _held:
 		_held = way
 		_wait = FIRST

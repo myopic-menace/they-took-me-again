@@ -28,6 +28,7 @@ var goal_sub: Label
 var prompt: PanelContainer
 var prompt_label: Label
 var toasts: VBoxContainer
+var _news_at := 0
 var black: ColorRect
 var card: VBoxContainer
 var card_big: Label
@@ -44,6 +45,7 @@ var moods: VBoxContainer
 var hints: Label
 var warning: Label
 var clock: Label
+var way_out: Label # what to press to leave a small game, for as long as there's one on
 var over: Control # minigames and full screens live here
 var barks: Array = []
 var caught: ProgressBar
@@ -60,7 +62,12 @@ var speed := 46.0
 var _breath := 0.0 # a stop at the end of a sentence
 var _asked_at := 0
 var _options: Array = []
-var target_case: Variant = null # where the case he follows is
+var target_case: Variant = null # where the case he's tracking is
+var case_tag: HBoxContainer
+var case_label: Label
+var case_sub: Label
+var goal_tag: HBoxContainer
+var second := false # the story is what he isn't tracking
 var case_box: PanelContainer
 var target: Variant = null # where the goal is, on screen
 var stage: Stage
@@ -121,6 +128,8 @@ func _ready() -> void:
 	goal_label.custom_minimum_size.x = 356
 	goal_sub = words("", 19, Color("b8b6aa"))
 	goal_sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	goal_tag = _tag(356)
+	gv.add_child(goal_tag)
 	gv.add_child(goal_label)
 	gv.add_child(goal_sub)
 	goal_box.visible = false
@@ -129,11 +138,13 @@ func _ready() -> void:
 	var cv := VBoxContainer.new()
 	cv.add_theme_constant_override("separation", 0)
 	case_box.add_child(cv)
-	cv.add_child(words("", 20, GREEN, Kit.bold))
-	cv.add_child(words("", 19, Color("b8b6aa")))
-	for l: Label in cv.get_children():
+	case_tag = _tag(362)
+	case_label = words("", 22, TEXT, Kit.bold)
+	case_sub = words("", 19, Color("b8b6aa"))
+	for l: Label in [case_label, case_sub]:
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		l.custom_minimum_size.x = 362
+	for l: Control in [case_tag, case_label, case_sub]: cv.add_child(l)
 	case_box.visible = false
 	# clock and moods, top right
 	clock = words("", 26, AMBER, Kit.pc)
@@ -175,6 +186,13 @@ func _ready() -> void:
 	over.set_anchors_preset(Control.PRESET_FULL_RECT)
 	over.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(over)
+	way_out = words("", 20, TEXT.lerp(DIM, 0.4), Kit.bold)
+	way_out.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	way_out.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	way_out.add_theme_constant_override("outline_size", 6)
+	way_out.add_theme_color_override("font_outline_color", Color(0.04, 0.04, 0.05))
+	_place(way_out, [1, 1, 1, 1], [-520, -34, -22, -6])
+	way_out.visible = false
 	black = ColorRect.new()
 	black.color = Color(0, 0, 0, 0)
 	black.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -584,7 +602,7 @@ func goal(text: String, sub := "") -> void:
 	goal_label.text = text
 	_goal_words = sub
 	goal_sub.text = Controls.words(sub)
-	goal_sub.visible = sub != ""
+	goal_sub.visible = sub != "" and not second
 	goal_box.size = Vector2.ZERO
 	goal_box.set_deferred("size", Vector2.ZERO)
 
@@ -601,15 +619,45 @@ func _buttons() -> void:
 	if talk_more.text != "": talk_more.text = "%s  next" % Controls.key("use")
 
 
+## What sort of thing it is, and how to pick another, over the thing itself.
+func _tag(wide: int) -> HBoxContainer:
+	var h := HBoxContainer.new()
+	h.custom_minimum_size.x = wide
+	var a := words("", 18, GREEN, Kit.bold)
+	a.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	h.add_child(a)
+	h.add_child(words("", 18, AMBER))
+	h.visible = false
+	return h
+
+
+func _say_tag(h: HBoxContainer, what: String, how: String) -> void:
+	h.visible = what != ""
+	h.get_child(0).text = what
+	h.get_child(1).text = how
+
+
+## What he's tracking goes on top, with the arrow. When that's a case, the story is one line under it.
+func tracking(what: String, how: String, case: bool, story: bool) -> void:
+	second = case
+	if case: case_box.position.y = 18.0
+	goal_box.visible = goal_label.text != "" and story
+	_say_tag(case_tag, "TRACKING: " + what if case else "LATER" if what != "" else "", how if case or not goal_box.visible else "")
+	_say_tag(goal_tag, "MAIN STORY" if case else "TRACKING: " + what if what != "" else "", "" if case else how)
+	(goal_tag.get_child(0) as Label).add_theme_color_override("font_color", DIM if case else GREEN)
+	goal_label.add_theme_font_size_override("font_size", 19 if case else 22)
+	goal_label.add_theme_color_override("font_color", Color("b8b6aa") if case else TEXT)
+	goal_sub.visible = goal_sub.text != "" and not case
+	goal_box.position.y = case_box.position.y + case_box.size.y + 8 if case else 18.0
+	if not case: case_box.position.y = goal_box.position.y + goal_box.size.y + 8 if goal_box.visible else 18.0
+
+
 func case_line(text: String, sub: String) -> void:
 	case_box.visible = text != ""
 	if text == "":
 		return
-	var v := case_box.get_child(0)
-	if v.get_child(1).text != sub or v.get_child(0).text != text:
-		v.get_child(0).text = text
-		v.get_child(1).text = sub
-	case_box.position.y = goal_box.position.y + goal_box.size.y + 8 if goal_box.visible else 18.0
+	case_label.text = text
+	case_sub.text = sub
 	if case_box.size.y > case_box.get_combined_minimum_size().y:
 		case_box.size.y = 0
 
@@ -625,6 +673,8 @@ func toast(text: String, small := "", c := GREEN) -> void:
 
 func _next_news() -> void:
 	while not _later.is_empty() and toasts.get_child_count() < (2 if talk.visible else 3):
+		if toasts.get_child_count() > 0 and Time.get_ticks_msec() < _news_at: return # one at a time, so each can be read
+		_news_at = Time.get_ticks_msec() + 1500
 		_show_news.callv(_later.pop_front())
 
 
@@ -820,28 +870,31 @@ func _process(dt: float) -> void:
 func _draw_arrow() -> void:
 	if talk.visible or over.get_child_count() > 0:
 		return
-	if target_case != null:
-		_point(target_case, GREEN)
-	if target != null and goal_box.visible:
-		_point(target, AMBER if target_case != null or not G.follow or case_box.visible == false else GREEN)
+	if second: # one arrow, and it's for what he picked
+		if target_case != null: _point(target_case, GREEN)
+	elif target != null and goal_box.visible: _point(target, GREEN)
 
 
 func _point(at: Vector3, col: Color) -> void:
 	var p := stage.to_screen(at)
 	var r := Rect2(Vector2(70, 90), size - Vector2(140, 170))
 	var t := Time.get_ticks_msec() / 1000.0
-	if r.has_point(p):
+	var boxes: Array = [goal_box, case_box].filter(func(b: Control) -> bool: return b.visible).map(func(b: Control) -> Rect2: return b.get_rect().grow(20))
+	var under := func(v: Vector2) -> bool: return boxes.any(func(b: Rect2) -> bool: return b.has_point(v))
+	if r.has_point(p) and not under.call(p - Vector2(0, 14)):
 		var y := p.y - 14 + sin(t * 4.0) * 5.0
 		var tri := PackedVector2Array([Vector2(p.x - 11, y - 14), Vector2(p.x + 11, y - 14), Vector2(p.x, y)])
 		_arrow.draw_colored_polygon(tri, col)
 		_arrow.draw_polyline(PackedVector2Array([tri[0], tri[1], tri[2], tri[0]]), Color(0, 0, 0, 0.8), 2.0)
 	else:
 		var c := size / 2
-		var d := (p - c).normalized()
+		var d := Way.toward(stage, at, p - c)
 		var k := minf((r.size.x / 2) / maxf(absf(d.x), 0.001), (r.size.y / 2) / maxf(absf(d.y), 0.001))
-		var q := c + d * k + d * sin(t * 4.0) * 4.0
-		var s := d.orthogonal() * 12
-		var tri := PackedVector2Array([q - d * 10 + s, q - d * 10 - s, q + d * 10])
+		if r.has_point(p): k = minf(k, p.distance_to(c))
+		while k > 60.0 and under.call(c + d * k): k -= 6.0 # not behind what it says in the corner
+		var q := Way.sits(c + d * k, r, under) + d * sin(t * 4.0) * 4.0
+		var s := d.orthogonal() * 10.5
+		var tri := PackedVector2Array([q - d * 10 + s, q - d * 10 - s, q + d * 17]) # long enough to see which end's the front
 		_arrow.draw_colored_polygon(tri, col)
 		_arrow.draw_polyline(PackedVector2Array([tri[0], tri[1], tri[2], tri[0]]), Color(0, 0, 0, 0.8), 2.0)
 

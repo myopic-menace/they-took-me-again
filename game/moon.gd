@@ -39,6 +39,13 @@ func tick(dt: float) -> void:
 		return
 	if g.busy > 0:
 		return
+	s.tally_now()
+	if s.let_by: # it's clouded over down there
+		phase = 0
+		g.hold = false
+		_glow(false)
+		g.ui.banner("CLOUDY OVER OHIO. NOBODY CAN SEE A THING.", UI.GREEN)
+		return
 	left -= dt
 	if left <= 0.0:
 		phase = (phase + 1) % 3
@@ -47,10 +54,10 @@ func tick(dt: float) -> void:
 		Sound.play(["clue", "tick", "alert"][phase], -10.0)
 	g.hold = phase > 0
 	_glow(phase == 2)
-	g.ui.banner(["NOBODY'S LOOKING", "SOMEBODY'S TURNING ROUND...", "EARTH IS LOOKING. BE A ROCK."][phase], [UI.GREEN, UI.AMBER, Color("ff6a5a")][phase])
+	g.ui.banner(["NOBODY'S LOOKING", "SOMEBODY'S TURNING AROUND...", "EARTH IS LOOKING. BE A ROCK."][phase], [UI.GREEN, UI.AMBER, Color("ff6a5a")][phase])
 	if phase == 2 and g.norb.speed > 0.2:
 		slip += dt
-		if slip > Settings.by(0.55, 0.32):
+		if slip > Settings.by(0.55, 0.32) + minf(s.tally * 0.08, 0.5): # kinder every time
 			_spotted()
 
 
@@ -76,11 +83,28 @@ func _spotted() -> void:
 	g.stage.shake = 0.3
 	var n := int(G.looked.get("spotted", 0))
 	G.looked["spotted"] = n + 1
+	s.tally_now()
+	s.tally += 1
 	await say("Loudspeaker", SPOTTED[n % SPOTTED.size()])
 	g.hush()
 	await g.go("moon", "gate", 90.0)
 	g.ui.fade(0.0, 0.4)
 	g.loose()
+	await _helped()
+
+
+## The second time, how it's done. After five, a kindness.
+func _helped() -> void:
+	if s.tally == 2: g.ui.toast("Let go when it goes yellow", "That's somebody turning around. You've got a second to come to a stop. It's green for about four.", UI.AMBER)
+	elif s.tally >= Story.LET_BY and (s.tally - Story.LET_BY) % 3 == 0:
+		g.lock()
+		await say("Loudspeaker", "That's %d times, sir. We could ask for some cloud. We don't like to make a fuss." % s.tally)
+		s.right = 1 if g.robot else -1
+		var i := await g.ask(["Once more. I've nearly got it.", "Some cloud would be lovely."])
+		s.right = -1
+		g.hush()
+		g.loose()
+		if i == 1: s.let_him_by()
 
 
 func steps() -> Array:

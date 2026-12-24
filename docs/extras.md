@@ -24,8 +24,8 @@ A script in `game/extras/` hooks itself in. There's no list to add it to. Give i
 | `const MEDALS := {"id": ["Name", "His words", "How to get it"]}` and `static func medal(id: String) -> bool` | Medals, and whether he has earned one |
 | `static func steps(s: Story) -> Array` | A mission's steps, marked `"aside": true`, as in `court.gd` |
 | `static func rows(g: Game) -> Array` | Rows for the title screen: `[["Words", func]]`. It's a short list: think twice |
-| `static func modes(g: Game) -> Array` | Games beside the story, on the More to play page: `[["key", "Name", what opens it, "a few words"]]`. The key is the one in `tale`. Each gets eight saves, a list of them, and names; `Saves.scored("key", n)` keeps the best |
-| `static func tale(which: String, s: Story) -> Array` | A game of its own, from a title row: the steps for `g.story.tell("yours")`, or nothing if it isn't yours. It gets its own save, `user://yours.save`. See `endless.gd` |
+| `static func modes(g: Game) -> Array` | Games beside the story, on the More to play page: `[["key", "Name", what opens it, "a few words"]]`. The key is the one in `tale`. Each gets eight saves, a list of them, and names; `Saves.scored("key", n)` keeps the best. A fifth thing in the row, `true`, means it has no saves and is opened straight away |
+| `static func tale(which: String, s: Story) -> Array` | A game of its own, from a title row: the steps for `g.story.tell("yours")`, or nothing if it isn't yours. It gets its own save, `user://yours.save`. |
 | `static func about(who: String) -> Array` | What he has found out about somebody by now, for their page in The Dossier: plain lines in his words, oldest first. Only what he's seen or been told, never what's still to come. Who has a page is in `folk.gd`, and `Dossier.met()` is who he knows |
 | `static func left() -> Array` | Lines for "What's left to find", in the pause menu: `[["Raids", how many he's got, out of how many, "A nudge toward the next one", "Where to start, if he hasn't got any. No spoilers"]]`. Four words at most for the name, and one or two lines a file |
 | `const KEEPS := ["xx"]` | Boxes that come along when he starts the story again (plus.gd): collections and records, not story. Anything in them that's timed by `G.seconds` starts over with the clock |
@@ -39,7 +39,9 @@ What has to be remembered goes in `Extras.box("yourname")`, a dictionary that's 
 
 Nobody should only say "...". What people say once they've run out is in `smalltalk_town.gd`, and what people on a mission say when it's not about the mission is in `smalltalk_away.gd` (how to write it: `smalltalk.gd`). `tests/mute.tscn -- --part=0` (to 3) talks to everybody at every step and prints who's got nothing.
 
-How somebody in town feels about him is `Astir.likes("Wanda")`, from -3 to 3, and `Astir.nudge("Wanda", 1)` changes it. `Astir.note("...")` puts a line in what Mrs. Hendershot tells him he missed. Sandbox mode's sliders are `Astir.dial("strange")`, `"nosy"` and `"unlucky"`: 1 is ordinary. `Astir.seed_()` is this town's own number, to shuffle with. Something new that can happen to him in the street goes in `trouble.gd`; `tests/trouble.tscn -- --play` has somebody ordinary try each of them twenty times.
+How somebody in town feels about him is `Astir.likes("Wanda")`, from -3 to 3, and `Astir.nudge("Wanda", 1)` changes it. `Astir.note("...")` puts a line in what Mrs. Hendershot tells him he missed. `Astir.seed_()` is this town's own number, to shuffle with. Something new that can happen to him in the street goes in `trouble.gd`; `tests/trouble.tscn -- --play` has somebody ordinary try each of them twenty times.
+
+What he's working on is one thing at a time, and he picks it in The Files: `Track.pick("yourcase")` when he takes something on himself, never because he walked past it (`Track.on_story()` says he asked for the main story). A button worth knowing goes in `hints.gd`, which shows it while it's new.
 
 Never rename or reuse a step id, case id, flag, hat, prop or place. Start ids, flags and props with your own prefix.
 

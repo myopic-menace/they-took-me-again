@@ -104,7 +104,7 @@ static func page(id: String) -> Dictionary:
 				["h", "Recent sightings", "5a2a2a"], ["p", "Pudding Falls: one trilby, black. Rarely in daylight. Do not approach. He'll TALK.\n\nPudding Falls: a goose in a boater. Unconfirmed. Afraid.\n\nCleveland: a hat. That's all we got. The spotter cried."],
 				["a", "The Hat Owner's Pledge", "pledge"]]}
 		"pledge":
-			return {"url": "www.brimwatch.web/pledge", "bg": "e0dcd0", "b": [["h", "THE PLEDGE", "5a2a2a"], ["p", "I will not call it a fedora.\nI will not let others call it a fedora.\nI will correct them gently.\nI will correct them again.\nI will correct them through the letterbox.\n\nI will take it off for funerals, swimming, and Mom."], ["a", "Tip out", "brimwatch"]]}
+			return {"url": "www.brimwatch.web/pledge", "bg": "e0dcd0", "b": [["h", "THE PLEDGE", "5a2a2a"], ["p", "I will not call it a fedora.\nI will not let others call it a fedora.\nI will correct them gently.\nI will correct them again.\nI will correct them through the mail slot.\n\nI will take it off for funerals, swimming, and Mom."], ["a", "Tip out", "brimwatch"]]}
 		"gascast":
 			return {"url": "www.swampgas.gov.web", "bg": "dce8d0", "b": [
 				["h", "SWAMP GAS FORECAST", "4a6a2a"], ["c", "An official website of the gas. Kept up by GasMan_Dale", "4a5a3a"], ["pic", "gas", 150],
@@ -208,7 +208,7 @@ const TALKS := [
 	["brad", 7, "", ["yo", "so aliens are real", "thats my whole channel gone"], [["You could debunk ME", "ive been trying for years. ur weirdly solid"], ["Told you", "u did. like 41000 times"]], ["wanna do one together"], [["Bring your own chair", "ive got a stool"], ["Only if I can WEAR it", "wear what. the fedora?", "...bro? bro im kidding"]]],
 	["gus", 2, "", ["hey norb", "how do i get the picture off"], [["What picture?", "the little fella. waving"], ["Turn it off and on", "that was the barn"]], ["hes still waving"], [["Gus. Is that a WINDOW?", "...", "yep"], ["Wave back", "been doin that. my arms tired"]]],
 	["gus", 5, "", ["there a ship over your place too"], [["GUS. There's a ship over EVERYONE'S place", "ok good. thought i was in trouble"], ["Are the cows all right?", "they packed"]]],
-	["dale", 1, "", ["Norbert. It's Dale. It was gas."], [["Who ARE you, Dale?", "I'm Dale."], ["You'd SAY that", "I did say that."]], ["Quit mailing the Sheriff your toenails."], [["How do YOU know about that?", "...He told me."], ["That was EVIDENCE", "It was in a birthday card, Norbert."]]],
+	["dale", 1, "", ["Norbert. It's Dale. It was gas."], [["Who ARE you, Dale?", "I'm Dale."], ["You'd SAY that", "I did say that."]], ["Quit mailing the Sheriff empty jars."], [["How do YOU know about that?", "...He told me."], ["That was EVIDENCE", "It had a bow on it, Norbert."]]],
 	["dale", 7, "", ["It wasn't gas."], [["SAY THAT AGAIN", "No."], ["I've printed that", "It was a typo."], ["Thank you, Dale", "...Some of it was gas."]]],
 	["quill", 3, "", ["You have eleven books out."], [["They're RESEARCH", "One of them's a coloring book."], ["I need more time", "It's been since 1998. You've had all of it."]], ["The coloring book is overdue. How far have you got?"], [["I'm staying inside the lines", "Then you may renew it."], ["It's CLASSIFIED", "It's farm animals, Norbert."]]],
 	["lurk", 7, "", ["same"], [["...Who IS this?", "sorry", "i've been typing that for eleven years"], ["Hello, one view", "hi"]], ["are you up tomorrow"], [["I'm always up", "same"], ["Are you?", "i will be now"]]],
@@ -256,19 +256,22 @@ static func threads() -> Array:
 
 class Browser extends Mini.Computer:
 	var where := "marks"
-	var been: Array = []
-	var links: Array = []
-	var at_ := 0
+	var been: Array = [] # [page, how far down it he was, on which link]
+	var links: Array = [] # [where it's drawn, where it goes, how far down the page]
+	var at_ := -1 # the link he's on, if there's one in sight
+	var spot: Array = [0.0, -1] # where he was on it when he went to another tab
+	var tab_ := 0
 	var talk := -1 # which talk's on
 	var with := ""
 	var lines: Array = [] # [from him?, words]
 	var queue: Array = []
 	var next_in := 0.0
+	var thought := 0.0 # since there was something to pick: hurrying them along doesn't pick for him
 	var say := "" # what he mutters, going out
 	var said := ""
 	var picks: Array = []
-	var tall := 0.0
 	var load_t := 9.0
+	var fresh := true # nothing's been picked on it yet
 	var phone := 0.0 # Mom's on the line
 	const RAILS := ["DIALING...", "THE NOISE...", "THE OTHER NOISE...", "HERE IT COMES..."]
 
@@ -277,25 +280,68 @@ class Browser extends Mini.Computer:
 			o.apps[0][1].insert(1 if o.apps[0][1][0].has("act") else 0, Forum.thread())
 		if o.has("where"):
 			app = 3
-			_visit(o.where)
+			tab_ = 3
+			been = o.get("been", [])
+			where = o.where
+			_visit(o.where, o.get("spot", [0.0, -1]))
 			load_t = 9.0
 			boot = 1.0
 
-	func _visit(id: String) -> void:
+	func _visit(id: String, to: Array = [0.0, -1]) -> void:
 		if where != id:
-			been.append(where)
+			if not been.is_empty() and been[-1][0] == id: to = been.pop_back().slice(1) # a link that says "Back"
+			else: been.append([where, scroll, at_])
 		where = id
-		G.looked["web_" + id] = int(G.looked.get("web_" + id, 0)) + 1
-		at_ = 0
-		scroll = 0.0
-		load_t = 0.0
-		said = ""
+		_open_page(to)
 		if id != "marks" and phone == 0.0 and randf() < 0.05 and G.chapter < 7:
 			phone = 3.4
 			Sound.play("ring", -10.0)
 
+	func _open_page(to: Array) -> void:
+		G.looked["web_" + where] = int(G.looked.get("web_" + where, 0)) + 1
+		links = []
+		at_ = to[1]
+		turn_to(to[0])
+		load_t = 0.0
+		fresh = true
+		said = ""
+
+	func _go_back() -> void:
+		Sound.play("key", -4.0)
+		var b: Array = been.pop_back() if not been.is_empty() else ["marks", 0.0, -1]
+		where = b[0]
+		_open_page(b.slice(1))
+
+	func go_to(i: int) -> void:
+		_hang_up()
+		super(i)
+
+	## Back to everybody he knows, on whoever it was.
+	func _hang_up() -> void:
+		if with != "": row = maxi(0, range(Net.BUDDIES.size()).filter(func(i: int) -> bool: return Net.BUDDIES[i][0] == with).max())
+		with = ""
+		talk = -1
+		picks = []
+		queue = []
+
+	func called(i: int) -> String: # and how much there is to read
+		var n: int = Net.unread() if i == 4 else o.apps[1][1].filter(func(q: Dictionary) -> bool: return not G.looked.has("pc_" + q.title)).size() if i == 1 else 0
+		return str(o.apps[i][0]).get_slice(" (", 0) + (" (%d)" % n if n > 0 else "")
+
+	func use() -> void:
+		if app == 0 and open and items()[row].has("act"): where = "" # what's opened from the board comes back to the board
+		super()
+
 	func step(dt: float) -> void:
+		if app != tab_: # the web keeps his place while he's reading something else
+			if tab_ == 3: spot = [scroll, at_]
+			tab_ = app
+			links = []
+			turn_to(spot[0] if app == 3 else 0.0)
+			if app == 3: at_ = spot[1]
+		if app == 3 and at_ >= 0 and at_ < links.size() and not _shows(at_): at_ = -1
 		load_t += dt
+		thought += dt
 		if phone > 0.0:
 			phone = maxf(0.0, phone - dt)
 			if phone == 0.0:
@@ -310,6 +356,7 @@ class Browser extends Mini.Computer:
 				else:
 					picks = q
 					row = 0
+					thought = 0.0
 				next_in = 0.5 + (str(queue[0]).length() * 0.018 if not queue.is_empty() and queue[0] is String else 0.0)
 				if queue.is_empty() and picks.is_empty(): _done()
 
@@ -342,42 +389,43 @@ class Browser extends Mini.Computer:
 	func _input(e: InputEvent) -> void:
 		if ended or t < 0.5:
 			return
-		if app == 0: where = "" # so that whatever's opened from the board comes back to the board
-		elif where == "": where = "marks"
 		if phone > 0.0:
 			if e.is_action_pressed("g_use") or e.is_action_pressed("g_back"): get_viewport().set_input_as_handled()
 			return
 		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 			for i in o.apps.size():
 				if tab(i).has_point(mouse_at(e)):
-					talk = -1; with = ""
+					go_to(i)
+					return
 		var tabs: bool = e.is_action_pressed("g_right") or e.is_action_pressed("g_left") or e.is_action_pressed("g_next") or e.is_action_pressed("g_prev")
-		if app < 3 or (tabs and with == "") or (e is InputEventMouseButton and (shut().has_point(mouse_at(e)) or mouse_at(e).y < screen().position.y + 88)):
-			if app == 3 and tabs: open = false
+		if app < 3 or (tabs and with == "") or (e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT and (shut().has_point(mouse_at(e)) or mouse_at(e).y < screen().position.y + 88)):
 			super(e)
 			return
 		var up: bool = e.is_action_pressed("g_up")
 		var down: bool = e.is_action_pressed("g_down")
 		var use_: bool = e.is_action_pressed("g_use")
 		var hit := -1
-		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
+		if e is InputEventMouse and load_t >= 0.5:
 			for i in links.size():
-				if (links[i][0] as Rect2).has_point(mouse_at(e)): hit = i
-			if hit < 0: return
+				if (links[i][0] as Rect2).has_point(mouse_at(e)) and (app == 4 or window().has_point(mouse_at(e))): hit = i
+		if e is InputEventMouseMotion:
+			if hit >= 0 and app == 3: at_ = hit
+			elif hit >= 0: row = hit
+			return
+		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
+			if app == 3 and _can_go_back() and _back_button().has_point(mouse_at(e)):
+				_go_back()
+				return
+			if hit < 0 and (app == 3 or with == "" or not picks.is_empty()): return
 			use_ = true
-		elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_WHEEL_DOWN: scroll += 50
-		elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_WHEEL_UP: scroll -= 50
+		elif app == 3 and e is InputEventMouseButton and e.pressed and e.button_index in [MOUSE_BUTTON_WHEEL_DOWN, MOUSE_BUTTON_WHEEL_UP]:
+			roll((70.0 if e.button_index == MOUSE_BUTTON_WHEEL_DOWN else -70.0) * (e.factor if e.factor > 0.0 else 1.0))
+			return
 		if e.is_action_pressed("g_back"):
 			get_viewport().set_input_as_handled()
-			Sound.play("key", -4.0)
-			if app == 4:
-				if with != "": with = ""; talk = -1
-				else: end()
-			elif not been.is_empty() or where != "marks":
-				var b: String = been.pop_back() if not been.is_empty() else "marks"
-				_visit(b)
-				been.pop_back()
-			else: end()
+			if app == 4 and with != "": Sound.play("key", -4.0); _hang_up()
+			elif app == 3 and _can_go_back(): _go_back()
+			else: Sound.play("key", -4.0); end()
 			return
 		if not (up or down or use_):
 			return
@@ -393,151 +441,182 @@ class Browser extends Mini.Computer:
 				if hit >= 0: row = hit
 				if up: row = maxi(0, row - 1)
 				if down: row = mini(picks.size() - 1, row + 1)
-				if use_: _pick(row)
-			elif use_ and queue.is_empty(): with = ""; talk = -1; row = 0
+				if use_ and thought > 0.35: _pick(row)
+			elif use_ and queue.is_empty(): _hang_up()
 			elif use_: next_in = 0.0
 			return
-		# a page: up and down go from link to link, or roll the page on to the next one
-		var view := _view()
+		if load_t < 0.5: return
 		if hit >= 0: at_ = hit
-		if down:
-			var n := at_ + 1
-			if n < links.size() and (links[n][0] as Rect2).end.y < view.end.y + 150: at_ = n
-			else: scroll += 110
-		if up:
-			if at_ > 0 and (links[at_ - 1][0] as Rect2).position.y > view.position.y - 150: at_ -= 1
-			else: scroll -= 110
-		if at_ < links.size() and (up or down):
-			var r: Rect2 = links[at_][0]
-			if r.end.y > view.end.y - 10 and down: scroll += r.end.y - view.end.y + 24
-			if r.position.y < view.position.y + 10 and up: scroll -= view.position.y - r.position.y + 60
-		if use_ and at_ < links.size():
-			_follow(links[at_][1])
+		if down: _down(far(e))
+		if up: _up(far(e))
+		if use_ and at_ >= 0 and at_ < links.size(): _follow(links[at_][1])
+
+	## On to the next link if it's here, or nearly. If it isn't, the page rolls a little way towards it.
+	func _down(by: float) -> void:
+		var n := at_ + 1
+		if at_ < 0:
+			while n < links.size() and links[n][2] < scroll: n += 1
+		var more: float = links[n][2] + 60.0 - scroll - window().size.y if n < links.size() else INF
+		if more <= by: at_ = n
+		roll(clampf(more, 0.0, by))
+
+	func _up(by: float) -> void:
+		var n := at_ - 1
+		if at_ < 0:
+			n = links.size() - 1
+			while n >= 0 and links[n][2] + 36.0 > scroll + window().size.y: n -= 1
+		var more: float = scroll - links[n][2] + 24.0 if n >= 0 else INF
+		if more <= by: at_ = n
+		roll(-clampf(more, 0.0, by))
+
+	func _shows(i: int) -> bool:
+		return links[i][2] >= scroll - 4.0 and links[i][2] + 36.0 <= scroll + window().size.y + 4.0
+
+	func _can_go_back() -> bool:
+		return not been.is_empty() or where != "marks"
+
+	func _back_button() -> Rect2:
+		return Rect2(screen().position + Vector2(18, 93), Vector2(30, 24))
 
 	func _follow(to: String) -> void:
 		if to.begins_with("play:"):
 			did = to
-			o.where = where
 			end()
 		elif to.begins_with("do:"):
 			said = Net.act(to.substr(3))
+			fresh = true
 			if said.begins_with("hat:"):
 				did = said
-				o.where = where
 				end()
 			Sound.play("tick")
 		else:
 			_visit(to)
 
-	func _view() -> Rect2:
-		return Rect2(screen().position + Vector2(14, 122), screen().size - Vector2(28, 164))
+	func window() -> Rect2:
+		if app == 3: return Rect2(screen().position + Vector2(14, 122), screen().size - Vector2(28, 164))
+		return super() if app < 3 else Rect2()
 
 	func foot() -> String:
 		if app == 4:
-			return "%s opens   %s leaves" % [Controls.key("use"), Controls.key("back")] if with == "" else ("%s says it" % Controls.key("use") if not picks.is_empty() else "%s goes back" % Controls.key("back"))
+			return "%s   %s opens   %s leaves" % [tabs_are(), Controls.key("use"), Controls.key("back")] if with == "" else ("%s says it" % Controls.key("use") if not picks.is_empty() else "%s goes back" % Controls.key("back"))
 		if app == 3:
-			return "%s clicks   %s goes back" % [Controls.key("use"), Controls.key("back")] + ("   %s/%s switch tabs" % [Controls.key("prev"), Controls.key("next")])
+			return ("%s clicks   " % Controls.key("use") if at_ >= 0 else "There's more   " if scroll < deep - 1.0 else "") + "%s %s" % [Controls.key("back"), "goes back" if _can_go_back() else "leaves"] + "   " + tabs_are()
 		return super()
 
 	func body(page_: Rect2) -> void:
-		if app == 3: _page(page_)
-		elif app == 4: _people(page_)
+		if app == 4:
+			_people(page_)
+			if phone > 0.0: _phone(self, page_)
+		elif app < 3: super(page_)
 		else:
-			super(page_)
-			return
-		if phone > 0.0:
-			var r := Rect2(page_.get_center() - Vector2(300, 80), Vector2(600, 170))
-			bevel(r, Color("bcb8ac"))
-			draw_rect(Rect2(r.position + Vector2(4, 4), Vector2(r.size.x - 8, 28)), Color("8a1a1a"))
-			text(r.position + Vector2(14, 26), "CONNECTION LOST", 26, Color.WHITE, Kit.pc)
-			middle(r.position + Vector2(300, 76), "MOM HAS PICKED UP THE PHONE", 32, Color("1a1a22"), Kit.pc)
-			middle(r.position + Vector2(300, 112), ["\"Carol? It's Barb. He's on the computer.\"", "\"No, he's doing the SKY, Carol.\"", "\"Hello? Why's it SCREAMING?\"", "\"All right. I'll let him have it back.\""][clampi(int((3.4 - phone) / 0.85), 0, 3)], 26, Color("3a3a44"), Kit.pc)
+			var url: String = Net.page(where).url
+			draw_rect(Rect2(page_.position, Vector2(page_.size.x, 32)), Color("d8d4c8"))
+			if _can_go_back():
+				bevel(_back_button(), Color("bcb8ac"))
+				middle(_back_button().get_center() + Vector2(0, 8), "<", 26, Color.BLACK, Kit.pc)
+			text(page_.position + Vector2(44 if _can_go_back() else 10, 23), "http://" + url if not ":" in url else url, 24, Color("2a2824"), Kit.pc)
 
-	func _page(area_: Rect2) -> void:
+	func on_sheet(c: Mini.Sheet) -> void:
+		if app < 3:
+			super(c)
+			return
+		_page(c)
+		var s := screen()
+		if phone > 0.0: _phone(c, Rect2(s.position + Vector2(14, 90), s.size - Vector2(28, 132)))
+		for y in range(int(s.position.y), int(s.end.y), 4): c.draw_line(Vector2(s.position.x, y), Vector2(s.end.x, y), Color(0, 0, 0, 0.07), 1)
+
+	func _phone(c: CanvasItem, page_: Rect2) -> void:
+		var r := Rect2(page_.get_center() - Vector2(300, 80), Vector2(600, 170))
+		c.bevel(r, Color("bcb8ac"))
+		c.draw_rect(Rect2(r.position + Vector2(4, 4), Vector2(r.size.x - 8, 28)), Color("8a1a1a"))
+		c.draw_string(Kit.pc, r.position + Vector2(14, 26), "CONNECTION LOST", HORIZONTAL_ALIGNMENT_LEFT, -1, 26, Color.WHITE)
+		for q: Array in [[76, "MOM HAS PICKED UP THE PHONE", 32, "1a1a22"], [112, ["\"Carol? It's Barb. He's on the computer.\"", "\"No, he's doing the SKY, Carol.\"", "\"Hello? Why's it SCREAMING?\"", "\"All right. I'll let him have it back.\""][clampi(int((3.4 - phone) / 0.85), 0, 3)], 26, "3a3a44"]]:
+			c.draw_string(Kit.pc, r.position + Vector2(300 - Kit.pc.get_string_size(q[1], HORIZONTAL_ALIGNMENT_LEFT, -1, q[2]).x / 2, q[0]), q[1], HORIZONTAL_ALIGNMENT_LEFT, -1, q[2], Color(q[3]))
+
+	func _page(on: Mini.Sheet) -> void:
 		links = []
 		var p := Net.page(where)
 		var ink := Color(p.get("ink", "2a2824"))
-		draw_rect(area_, Color(p.bg))
-		var bar_ := Rect2(area_.position, Vector2(area_.size.x, 30))
-		draw_rect(bar_, Color("d8d4c8"))
-		text(bar_.position + Vector2(10, 23), "http://" + p.url if not ":" in p.url else p.url, 24, Color("2a2824"), Kit.pc)
-		var view := _view()
+		var view := window()
 		if load_t < 0.5: # the good old days
-			draw_rect(view, Color("f2efe2"))
-			middle(view.get_center(), RAILS[clampi(int(load_t * 8), 0, 3)], 30, Color("4a4a4a"), Kit.pc)
+			on.draw_rect(view, Color("f2efe2"))
+			on.middle(view.get_center(), RAILS[clampi(int(load_t * 8), 0, 3)], 30, Color("4a4a4a"))
 			return
-		scroll = clampf(scroll, 0.0, maxf(0.0, tall - view.size.y + 30))
+		on.draw_rect(view, Color(p.bg))
+		on.draw_rect(Rect2(view.position, Vector2(view.size.x, 2)), Color("8a867a"))
 		var x := view.position.x + 26
 		var w := view.size.x - 52
-		var y := view.position.y + 16 - scroll
+		var y := view.position.y + 16 - seen
 		var cx := view.get_center().x
-		RenderingServer.canvas_item_set_custom_rect(get_canvas_item(), false)
 		for b: Array in p.b:
 			var h := 0.0
 			match b[0]:
 				"h":
 					h = 50.0
-					if _in(y, h, view): text(Vector2(x, y + 38), b[1], 38, Color(b[2]), Kit.pc)
+					if _in(y, h, view): on.text(Vector2(x, y + 38), b[1], 38, Color(b[2]))
 				"c":
 					var px: int = b[3] if b.size() > 3 else 26
 					h = px * 1.25 + 4
-					if _in(y, h, view): middle(Vector2(cx, y + px), b[1], px, Color(b[2]), Kit.pc)
+					if _in(y, h, view): on.middle(Vector2(cx, y + px), b[1], px, Color(b[2]))
 				"p":
 					var para := TextParagraph.new()
 					para.width = w
 					para.add_string(b[1], Kit.pc, 26)
 					for i in para.get_line_count():
-						if _in(y + h, 26, view): para.draw_line(get_canvas_item(), Vector2(x, y + h), i, ink)
+						if _in(y + h, 26, view): para.draw_line(on.get_canvas_item(), Vector2(x, y + h), i, ink)
 						h += para.get_line_size(i).y
 					h += 14
 				"a":
 					h = 40.0
 					var me := links.size() == at_
 					var r := Rect2(x - 8, y, w + 16, 36)
-					links.append([r, b[2]])
+					links.append([r, b[2], y + seen - view.position.y])
 					if _in(y, h, view):
-						if me: draw_rect(r, Color(1, 0.85, 0.2, 0.4))
+						if me: on.draw_rect(r, Color(1, 0.85, 0.2, 0.4))
 						var c := Color("2038d0") if Color(p.bg).get_luminance() > 0.4 else Color("6ac8ff")
-						text(Vector2(x + 4, y + 26), "> " + b[1], 27, c, Kit.pc)
-						draw_line(Vector2(x + 30, y + 31), Vector2(x + 4 + Kit.pc.get_string_size("> " + b[1], HORIZONTAL_ALIGNMENT_LEFT, -1, 27).x, y + 31), c, 1.5)
+						on.text(Vector2(x + 4, y + 26), "> " + b[1], 27, c)
+						on.draw_line(Vector2(x + 30, y + 31), Vector2(x + 4 + Kit.pc.get_string_size("> " + b[1], HORIZONTAL_ALIGNMENT_LEFT, -1, 27).x, y + 31), c, 1.5)
 				"hr":
 					h = 22.0
-					if _in(y, h, view): draw_rect(Rect2(x, y + 9, w, 3), Color(ink, 0.35))
+					if _in(y, h, view): on.draw_rect(Rect2(x, y + 9, w, 3), Color(ink, 0.35))
 				"run":
 					h = 38.0
 					if _in(y, h, view):
-						draw_rect(Rect2(x, y + 2, w, 32), Color("c82a2a"))
+						on.draw_rect(Rect2(x, y + 2, w, 32), Color("c82a2a"))
 						var tw := Kit.pc.get_string_size(b[1], HORIZONTAL_ALIGNMENT_LEFT, -1, 26).x
 						var off := fmod(t * 110.0, tw)
-						for k in 3: _clip(b[1], x - off + k * tw, y + 26, x, x + w)
+						for k in 3: _clip(on, b[1], x - off + k * tw, y + 26, x, x + w)
 				"count":
 					h = 54.0
 					if _in(y, h, view):
 						var s := "%06d" % int(b[1])
 						for i in 6:
-							draw_rect(Rect2(cx - 96 + i * 32, y + 4, 30, 42), Color.BLACK)
-							middle(Vector2(cx - 81 + i * 32, y + 37), s[i], 36, Color("ff5a3a"), Kit.pc)
+							on.draw_rect(Rect2(cx - 96 + i * 32, y + 4, 30, 42), Color.BLACK)
+							on.middle(Vector2(cx - 81 + i * 32, y + 37), s[i], 36, Color("ff5a3a"))
 				"pic":
 					h = float(b[2]) + 16
-					if _in(y, h, view): Pic.draw(self, b[1], Rect2(cx - 230, y + 4, 460, b[2]), t)
+					if _in(y - 60, h + 60, view):
+						Pic.draw(on, b[1], Rect2(cx - 230, y + 4, 460, b[2]), t)
+						on.draw_rect(Rect2(cx - 230, y + 4 + b[2], 460, 60), Color(p.bg)) # a photo stops at its edge
 			y += h
-		tall = y + scroll - view.position.y
-		at_ = clampi(at_, 0, maxi(0, links.size() - 1))
-		# what's rolled off the page goes behind the window
-		draw_rect(Rect2(area_.position + Vector2(0, 30), Vector2(area_.size.x, 2)), Color("8a867a"))
-		if tall > view.size.y + 30:
-			var k := view.size.y / tall
-			draw_rect(Rect2(view.end.x - 12, view.position.y, 12, view.size.y), Color(0, 0, 0, 0.15))
-			bevel(Rect2(view.end.x - 12, view.position.y + scroll * k, 12, view.size.y * k), Color("bcb8ac"))
+		_fits(y + seen - view.position.y + 30)
+		_side(on, view)
+		if at_ >= links.size(): at_ = -1
+		if at_ < 0 and (fresh or scroll == 0.0 or scroll == deep): # the first one in sight
+			for i in links.size():
+				if _shows(i):
+					at_ = i
+					break
+		fresh = false
 
 	func _in(y: float, h: float, view: Rect2) -> bool:
-		return y >= view.position.y - 2 and y + h <= view.end.y + 10
+		return y < view.end.y and y + h > view.position.y
 
-	func _clip(s: String, x0: float, y: float, a: float, b: float) -> void: # moving words, cut off at the edges
+	func _clip(on: Mini.Sheet, s: String, x0: float, y: float, a: float, b: float) -> void: # moving words, cut off at the edges
 		var x := x0
 		for c in s:
 			var cw := Kit.pc.get_string_size(c, HORIZONTAL_ALIGNMENT_LEFT, -1, 26).x
-			if x >= a and x + cw <= b: draw_string(Kit.pc, Vector2(x, y), c, HORIZONTAL_ALIGNMENT_LEFT, -1, 26, Color("ffe040"))
+			if x >= a and x + cw <= b: on.draw_string(Kit.pc, Vector2(x, y), c, HORIZONTAL_ALIGNMENT_LEFT, -1, 26, Color("ffe040"))
 			x += cw
 
 	func _people(area_: Rect2) -> void:

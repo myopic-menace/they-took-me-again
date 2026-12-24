@@ -28,7 +28,7 @@ const SKILLS := [
 	["cardio", "Cardio", "Running uses less fizz.", ["I ran. On PURPOSE. Don't tell Mother.", "My lungs sent a complaint. In WRITING.", "I've got a second wind. I never used the first."]],
 	["rummage", "Rummaging", "There's more in the drawers.", ["I know what's in it by the SQUEAK.", "Every sock tells a story. Usually the same one.", "I've got the fingers of a much worse person."]],
 	["talk", "Small Talk", "People wear him out less.", ["I said \"how are you\". And then I WAITED.", "I made it all the way to the weather.", "Somebody laughed. I'd made a joke. It was on PURPOSE."]],
-	["snack", "Snacking", "Food does more good.", ["I can taste the YEAR.", "I don't need a napkin. I've got a beard.", "I've stopped chewing the easy ones."]],
+	["snack", "Snacking", "Food does more good.", ["I can taste the YEAR.", "I've started bringing my own NAPKIN. It's got my initials on.", "I've stopped chewing the easy ones."]],
 	["detect", "Detecting", "Nothing. But he NARROWS his eyes.", ["I'm starting to see how it all fits. It doesn't. But I can SEE it.", "I've got a feeling about this. It's in my neck.", "Everybody's hiding something. Some of it's nice."]],
 	["sit", "Sitting", "Nothing. He just gets better at it.", ["Lower back: loose. Mind: sharp. Chair: warm.", "I've found a new part of the chair.", "There are only four men alive who can sit like this."]],
 ]
@@ -118,6 +118,7 @@ class Form extends Mini:
 	var side := 0 # 0 good points, 1 known issues, 2 the job and the button
 	var got: Array = []
 	var job := 0
+	var _sure := false
 	var said := "Good points have to be paid for. In issues."
 
 	func begin() -> void:
@@ -170,8 +171,15 @@ class Form extends Mini:
 			_pick()
 		elif e.is_action_pressed("g_use"):
 			_pick()
-		elif e.is_action_pressed("g_back") or e.is_action_pressed("g_pause"):
-			end(-1.0)
+		elif e.is_action_pressed("g_pause"): # on a controller that's how you say you're done
+			side = 2
+			at_ = 2
+			said = "Ready? Then sign it. %s." % Controls.key("use")
+		elif e.is_action_pressed("g_back"):
+			if not got.is_empty() and not _sure:
+				_sure = true
+				said = "Throw the form away? %s again, and it's in the trash." % Controls.key("back")
+			else: end(-1.0)
 		else:
 			return
 		get_viewport().set_input_as_handled()
@@ -179,6 +187,7 @@ class Form extends Mini:
 		Sound.play("tick", -14.0)
 
 	func _pick() -> void:
+		_sure = false
 		if side == 2:
 			match at_:
 				0:

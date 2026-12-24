@@ -54,6 +54,11 @@ static func _note(c: CanvasItem, words: String, r: Rect2, px: float, col: Color,
 	_fresh(c)
 	if words.strip_edges() == "" or col.a * c.modulate.a < 0.35: return
 	var g: Transform2D = c.get_global_transform() * _at.get(c.get_instance_id(), Transform2D.IDENTITY)
+	var hole := c.get_parent() as Control
+	if hole and hole.clip_contents: # a page that rolls: what's gone past the edge isn't there, and what's going isn't wrong
+		var seen := hole.get_global_rect()
+		if (g * r).position.y < seen.position.y or (g * r).end.y > seen.end.y: return
+		cut = cut or (g * r).position.x < seen.position.x or (g * r).end.x > seen.end.x
 	drawn.append([c, words, g * r, px * g.get_scale().y, col, cut, absf(sin(g.get_rotation())) > 0.12, _stands_out(c, g * r, col)])
 
 

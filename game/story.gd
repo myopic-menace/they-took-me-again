@@ -61,7 +61,7 @@ func _all() -> void:
 
 ## The main story, or the Christmas one.
 func tell(which: String) -> void:
-	G.special = "" if which == "sandbox" else which # that one's the town as it always is (sandbox.gd)
+	G.special = which
 	var what := "story" if which == "" else which
 	G.path = Saves.file(what, Saves.at(what))
 	steps = []
@@ -110,7 +110,6 @@ func index(id: String) -> int:
 
 
 func at_least(id: String) -> bool:
-	if Sandbox.on(): return id in ["beds", "board", "cows_look"] # the buses run, and that's all there is to know
 	var i := _nth(id)
 	return i >= 0 and at_now() >= i
 
@@ -189,7 +188,7 @@ func _enter(fresh := false) -> void:
 	_leaving = false
 	parting = false
 	now = steps[G.step]
-	if now.id in ["after", Sandbox.STEP] and G.did("after_in"): # he has been here before: carry on where he was
+	if now.id == "after" and G.did("after_in"): # he has been here before: carry on where he was
 		now = now.duplicate()
 		for k: String in ["title", "spot", "run", "hour"]:
 			now.erase(k)
@@ -456,6 +455,7 @@ func _use(id: String) -> void:
 		"cork": await g.papers("board")
 		"chart":
 			if G.did("files"):
+				G.looked["chart"] = true
 				await g.play(Chores.Page.new())
 			else:
 				g.bark("Mom's chart. \"GOOD BOY POINTS\". I'm THIRTY FOUR. ...What do I get for ten?")
@@ -563,6 +563,9 @@ func case_at(id: String) -> String:
 	return _wanted().get(id, "petty" if Petty.on() and Petty.wants(id) else "")
 
 
+## Two of the same thing side by side, where only one was ever meant. Nobody can tell which.
+const TWINS := {"normbin": "x_bin_67_334"}
+
 var _want := {}
 var _want_for: Array = []
 
@@ -581,16 +584,27 @@ func _wanted() -> Dictionary:
 		if n > 0: l.append(c.id)
 		else: fresh.append(c.id)
 	l += fresh
+	if G.looked.has("chart"): # Mom's asked him by now, whether or not he's following it. Nobody gets asked out of the blue, though
+		for c: Dictionary in Chores.LIST:
+			if int(G.cases.get(c.id, 0)) >= 0 and not (c.stops[int(G.cases.get(c.id, 0))].at as String).begins_with("@"): l.append(c.id)
 	if Tips.on(): l.append("tip")
 	if Daily.on(): l.append("daily")
 	l.append("last")
 	for k: String in l:
-		if k in ["petty", "hiding"] or k != now.get("only_case", k): continue
+		if k in ["petty", "hiding"] or not _lets_in(k): continue
 		var n := Cases.next(k)
 		if n.is_empty() or not _here(n): continue
 		var at: String = (n.at as String).get_slice(":", (n.at as String).count(":"))
 		if not _want.has(at): _want[at] = k
+	for id: String in TWINS: # whichever he's nearest to will do
+		if _want.has(id) and not _want.has(TWINS[id]): _want[TWINS[id]] = _want[id]
 	return _want
+
+
+## While he's on his very first case, no other one gets in the way by itself. But what he has picked, and has an arrow to, always
+## answers, and so does whatever he's begun, and Mom's chores.
+func _lets_in(k: String) -> bool:
+	return k in [now.get("only_case", k), G.follow] or k.begins_with("c_") or int(G.cases.get(k, 0)) > 0
 
 
 ## People get about, but there's more than one guestbook.
@@ -624,14 +638,14 @@ func _case(k: String) -> void:
 			G.looked["later_" + k] = 1
 			g.ui.toast("It'll keep: " + c.title, "It's in The Files, for when I've got a while.", UI.AMBER)
 			return
-	if Cases.next(G.follow).is_empty() or (n == 0 and int(G.cases.get(G.follow, 0)) == 0) or (n < c.stops.size() and c.stops[n].has("story")):
-		G.follow = k
+	if n < c.stops.size() and c.stops[n].has("story"): Track.pick(k)
+	elif not Track.on_story() and (Cases.next(G.follow).is_empty() or (n == 0 and int(G.cases.get(G.follow, 0)) == 0 and not c.has("chore"))): G.follow = k
 	if n < c.stops.size():
 		var s: Dictionary = c.stops[n]
 		if n == 0 and await Plus.recall(self, c): return
 		if n == 0 and not c.has("chore") and not c.has("tip"):
 			Sound.play("clue")
-			g.ui.toast("Case opened: " + c.title, c.lead if G.follow == k else "It's in The Files. I'm still on \"%s\"." % Cases.find(G.follow).get("title", "the big one"), UI.AMBER)
+			g.ui.toast("Case opened: " + c.title, c.lead if G.follow == k else "It's in The Files. I'm still on \"%s\". %s to switch." % [Track.title(Track.now()), Controls.key("board")], UI.AMBER)
 		await _case_talk(s.talk)
 		if s.has("play") or s.has("mini"):
 			await g.play(Mini.Timing.new(s.play) if s.has("play") else Chores.play(s.mini))
@@ -949,7 +963,7 @@ func usable(id: String) -> bool:
 
 func wants(id: String) -> bool:
 	var c := case_at(id)
-	return now.get("on", {}).has(id) or c != "" and Pace.marks(c) or (id == "radio" and G.did("heard") and not OnAir.next("basement").is_empty()) or (id == "wpudmic" and not OnAir.next("hill").is_empty()) or Extras.wants(id)
+	return now.get("on", {}).has(id) or c != "" and Pace.marks(c) and id not in TWINS.values() or (id == "radio" and G.did("heard") and not OnAir.next("basement").is_empty()) or (id == "wpudmic" and not OnAir.next("hill").is_empty()) or Extras.wants(id)
 
 
 func verb(id: String) -> String:
@@ -966,6 +980,8 @@ func verb(id: String) -> String:
 	var more := Extras.verb(id)
 	if more != "" and case_at(id) == "": return more
 	if case_at(id) != "" and not id.begins_with("@"):
+		var c := case_at(id)
+		if c.begins_with("c_") and Cases.find(c).stops.size() == 1: return Cases.find(c).title
 		return "Investigate: " + g.place.things[id].name
 	if id.begins_with("@"):
 		return "Talk to " + id.substr(1).get_slice(",", 0)
@@ -1108,8 +1124,61 @@ func target(a := goal_id()) -> Variant:
 	return null
 
 
+## How often he's been caught in this step, and whether they've stopped looking.
+var tally := 0
+var let_by := false
+var _tally_of := ""
+const LET_BY := 5 # after this many, somebody offers
+
+
+## How far they can see, and how quickly they're sure. A bit less every time, from the third on.
+func easier() -> float: return 1.0 - clampf((tally_now() - 2) * 0.09, 0.0, 0.45) if G.special in ["", "claus"] else 1.0
+
+
+func tally_now() -> int:
+	if _tally_of != str(now.get("id", "")):
+		_tally_of = str(now.get("id", ""))
+		tally = 0
+		let_by = false
+	return tally
+
+
+## Whether there's anybody to be let past here, and he's had a fair go at it.
+func skippable() -> bool:
+	if tally_now() < 3 or let_by or G.special not in ["", "claus"]: return false
+	return G.place == "moon" and not G.did("moon_off") if g.guards.is_empty() else now.has("caught")
+
+
+## From the pause menu, or because he's been sent back enough times. The story carries on just the same.
+func let_him_by() -> void:
+	tally_now()
+	let_by = true
+	if g.guards.is_empty(): return # the Moon: it clouds over
+	for q: Dictionary in g.guards: q.saw = 0.0
+	if g.guards.any(func(q: Dictionary) -> bool: return is_instance_valid(q.p) and q.p.who.begins_with("Mom")): g.bark("She's started HUMMING. She won't look back now. She never looks back when she's humming.")
+	else: g.bark("He's shut his EYES. He's still walking. I respect it." if g.guards.size() == 1 else "They've all shut their EYES. That's not in the TRAINING.")
+
+
+## A few times in, something that helps. A few more, and a way past.
+func _helped() -> void:
+	if not now.has("caught") or now.has("horde") or G.special not in ["", "claus"]: return
+	if tally == 2: await g.talk([["Norb", "They walk to the end, they stop, and they turn AROUND. So I go when I can see the BACK of somebody's head."]])
+	elif tally == 3: g.ui.toast("The yellow's what they can see", "Walk behind it, not in front. A \"?\" means step back, there's still time. From behind, hold %s and he'll nod right off." % Controls.key("lecture"), UI.AMBER)
+	elif tally >= LET_BY and (tally - LET_BY) % 3 == 0:
+		g.lock()
+		await say("Norb", "That's %d times. There's no shame in a professional courtesy." % tally)
+		right = 1 if g.robot else -1
+		var i := await g.ask(["Once more. I've nearly got it.", "Let me by. Just this once."])
+		right = -1
+		g.hush()
+		g.loose()
+		if i == 1: let_him_by()
+
+
 func caught() -> void:
 	g.lock()
+	tally_now()
+	if now.has("caught"): tally += 1 # out in town, somebody else sees to it
 	Badges.seen()
 	g.stage.shake = 0.3
 	if now.has("caught"):
@@ -1119,6 +1188,28 @@ func caught() -> void:
 		await g.go(G.place, now.get("spot", "cell"))
 		g.ui.fade(0.0, 0.4)
 	g.loose()
+	await _helped()
+
+
+## Everywhere an oddity can be photographed from: any of the gnomes will do, and any side of the pond.
+func sights(id: String) -> Array:
+	var l: Array = []
+	if not g.place.things.has(id): return l
+	l.append(g.place.things[id].at)
+	if G.place != "pudding": return l
+	if id == "gnome0":
+		for i in range(1, 9):
+			if g.place.things.has("gnome%d" % i): l.append(g.place.things["gnome%d" % i].at)
+	elif id == "duckpond": # the sign's at one end of it
+		for q: Vector2 in [Vector2(38.5, 47.5), Vector2(35.5, 47.5), Vector2(41.5, 47.5)]: l.append(Vector3(q.x, 0, q.y))
+	return l
+
+
+## What he hasn't got yet of the three they tell him to try.
+func still_odd() -> String:
+	var l: Array = [["duckpond", "the duck pond"], ["stevebox", "Steve's mailbox"], ["gnome0", "the gnomes next door"]].filter(func(q: Array) -> bool: return q[0] not in G.photos).map(func(q: Array) -> String: return q[1])
+	var s := ", ".join(l)
+	return "Get close to one of these: %s." % s if l.size() > 1 else "Get close to %s, or anything else that isn't RIGHT." % (s if s != "" else "the jukebox")
 
 
 func photographed(id: String) -> void:
@@ -1147,7 +1238,7 @@ func muse() -> String:
 		return ["I'm fitting in. I hate it.", "Everything's beige. I can taste it.", "Don't explain things. Don't explain things. Don't explain things."].pick_random()
 	var l := ["I check behind me every ninety seconds. So far it's been fine. That's how you know it WORKS.", "Is that a drone or a bird? Is there a difference?", "I could go for a cold meatloaf.", "Eleven years I've trained for this. Mostly sitting.",
 		"I'm not lost. I'm letting it come to ME.", "If I stand still for long enough, I'm SCENERY. It's how the pros do it.", "My left knee's picking something up. It's either rain or Cleveland.", "I had a thought. It was a good one. It had a HAT on.",
-		"I'm not tired. I'm conserving EVIDENCE.", "There's a crumb in this robe from before the robe.", "Somebody's got to stand here. It might as well be somebody QUALIFIED.", "I've been practicing my signature. For when they need it. On the TREATY.",
+		"I'm not tired. I'm conserving EVIDENCE.", "There's a pocket in this robe I've never found the BOTTOM of.", "Somebody's got to stand here. It might as well be somebody QUALIFIED.", "I've been practicing my signature. For when they need it. On the TREATY.",
 		"I could be in my chair right now. My chair could be wondering.", "I've counted the windows. There's one more than YESTERDAY.", "I wonder if the chair's still warm. I wonder if it's TOO warm.", "I'll just rest my eyes. One at a time. In SHIFTS."]
 	var now_ := fposmod(G.hour, 24.0)
 	if now_ > 12.0 and now_ < 16.0: l += ["I've told the forum I'd be back by four. Nobody asked. I like to be CLEAR."]
@@ -1465,7 +1556,7 @@ func _mail() -> Array:
 	if at_least("bill"):
 		l.append({"title": "Your order has shipped", "from": "Circuit Barn", "text": "1x lamp\n1x lamp\n1x lamp\n\nBill to: REGULAR STEVE\nShip to: REGULAR STEVE\nNotes: \"LAMP FOR LOOKING AT. NOT FOR EATING. AGAIN.\"\n\nYou are receiving this because Kiran typed the wrong address and is not sorry."})
 	l.append({"title": "Dinner", "from": "Mom (from upstairs)", "text": "NORBERT\n\nI KNOW YOU READ THESE FASTER THAN YOU ANSWER ME\n\nMEATLOAF AT SIX\n\nLOVE MOM\n\nPS HOW DO I TURN OFF THE BIG LETTERS"})
-	l.append({"title": "Congratulations, valued sky watcher", "from": "Bureau of Not Aliens", "text": "Thank you for your 212 reports.\n\nWe have looked into each one with great care and have decided it was a balloon.\n\nPlease stop sending us your toenails."})
+	l.append({"title": "Congratulations, valued sky watcher", "from": "Bureau of Not Aliens", "text": "Thank you for your 212 reports.\n\nWe have looked into each one with great care and have decided it was a balloon.\n\nPlease stop sending us jars of night air. They get here in the day."})
 	l.append({"title": "RE: RE: RE: your application", "from": "Pudding Post", "text": "Dear Mr. Plunkett,\n\nWe do not have a \"Truth Desk\". If we did, it would not be paid. If it were paid, it would not be you.\n\nWarmly, the Editor"})
 	return l
 
@@ -1490,14 +1581,18 @@ func _computer(extra := {}) -> String:
 	g.norb.turn(PI, true)
 	g.norb.pose = "type"
 	var where := ""
+	var been: Array = []
+	var spot: Array = []
 	var did := ""
 	while true:
-		var q := {"apps": [["DoYourOwn", f + OpenLine.posts() + Net.threads()], ["Mail", _mail()], ["Shop", _shop()], ["Web", []], ["Buddies (%d)" % Net.unread() if Net.unread() > 0 else "Buddies", []]]}
-		if where != "":
-			q.where = where
+		var q := {"apps": [["DoYourOwn", f + OpenLine.posts() + Net.threads()], ["Mail", _mail()], ["Shop", _shop()], ["Web", []], ["Buddies", []]]}
+		if where != "": # back on the page he was on, where he was on it
+			q.merge({"where": where, "been": been, "spot": spot})
 		var m := Net.Browser.new(q)
 		await g.play(m)
 		did = m.did
+		been = m.been
+		spot = [m.scroll, m.at_]
 		if did.begins_with("play:"): # a game somebody's put on a page
 			where = m.where
 			await g.play(Net.play(did.substr(5)))
@@ -1804,6 +1899,11 @@ func _two() -> Array:
 			now["sub"] = "Stand near him and hold {lecture}. Don't stop until he does."
 			_wait_asleep("Brad", "brad_out"),
 		"on": {"@Brad": func() -> void:
+			G.looked["brad_told"] = int(G.looked.get("brad_told", 0)) + 1
+			if int(G.looked.brad_told) > 1:
+				await g.talk([["Brad", ["Bro, you're just standing there. I've got the whole BOOTH for this.", "Say something, bro. I'm rolling. I'm literally rolling.", "Is this it? Is this the talk?"][int(G.looked.brad_told) % 3]]])
+				g.bark("Not TALKING to him. EXPLAINING. I hold %s down, and I don't let UP." % Controls.key("lecture"))
+				return
 			await g.talk([["Brad", "What's up, Debunkers! I'm here with a REAL LIFE believer. Buddy, say something crazy."], ["Norb", "Oh, Brad. I'm about to say something ACCURATE."]])}},
 
 	{"id": "paid", "place": "pudding", "back": "diner", "goal": "Collect your wages from Wanda", "at": "@Wanda", "need": ["paid"], "gives": ["cash"], "cast": func() -> void: _brad_booth("asleep"),
@@ -1822,7 +1922,7 @@ func _two() -> Array:
 
 	{"id": "photos", "place": "pudding", "hour": 13.0, "back": "diner", "cast": _lunch, "goal": "Photograph three odd things in town", "need": ["shot3"], "at": func() -> String: return "duckpond" if "duckpond" not in G.photos else ("stevebox" if "stevebox" not in G.photos else ("gnome0" if "gnome0" not in G.photos else "jukebox")),
 		"run": func() -> void:
-			now["sub"] = "Get close and press {photo}. Try the duck pond, Regular Steve's place and the gnomes. They're all on the way home."
+			now["sub"] = "Get close and press {photo}. Try the duck pond, Regular Steve's mailbox and the gnomes. They're all on the way home."
 			if G.photos.size() >= 3: G.flags["shot3"] = true,
 		"on": {"@Regular Steve": func() -> void:
 			if "steve" in G.clues:
@@ -1977,10 +2077,16 @@ func _wait_asleep(who: String, flag: String) -> void:
 				return).call()
 
 
+## What the guards on the ship say, once they've said what goes with where he was going.
+const MARCHED := ["Sir. I've got a form for this now. It's got your name PRINTED on it.", "You were nearly there. I'm not supposed to say that.", "I did hear you, sir. You were humming.",
+	"My wife asked about you last night. I said, \"still walking into me\".", "I counted to ten that time, sir. I'm trying to HELP.", "Is it the sandals? They squeak. I say it as a friend.",
+	"We could just meet here every day at this time. I'd like that.", "I look left, and then I look right, sir. It's never been a secret."]
+
+
 func _march(spot: String, lines: Array) -> void:
 	var n := int(G.looked.get("caught", 0))
 	G.looked["caught"] = n + 1
-	await say("Guard", lines[n % lines.size()][1])
+	await say("Guard", (lines.map(func(l: Array) -> String: return l[1]) + (MARCHED if G.place == "ship" else []))[n % (lines.size() + (MARCHED.size() if G.place == "ship" else 0))])
 	g.hush()
 	await g.go(G.place, spot, 180.0)
 	g.ui.fade(0.0, 0.4)

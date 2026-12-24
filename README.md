@@ -4,7 +4,7 @@ A comedy adventure for PC and Steam Deck. Norb Plunkett, 34, lives in his mother
 everything: the pies, the pigeons, the mayor, the tenders. Then the thing he was right about comes and gets him.
 
 Made with Godot 4.8. The look is real 3D, drawn small and shown large. Every object, person, sound and tune
-is made by code in this repository; there are no image files.
+is made by code in this repository, apart from painted pictures and thirteen recorded sounds (`art/sounds`).
 
 **Spoilers:** both mysteries are written down in `game/story.gd`, `game/cases.gd` and `docs/story-SPOILERS.md`.
 
@@ -24,8 +24,6 @@ is made by code in this repository; there are no image files.
 | `game/mayor.gd` | SPOILERS. A chapter that runs from the case `vote`, after the story |
 | `game/ways.gd` | How each kind of Norb closes a case his own way, and what only he'd notice |
 | `game/daily.gd` | The Conspiracy A Day calendar: one small case for every real day, dealt from the date |
-| `game/extras/endless.gd` | The Long Sit: how many days he can go without leaving the house |
-| `game/extras/endless_more.gd` | House rules for The Long Sit, and the small things he has to decide in it |
 | `game/extras/badges.gd` | Merit badges, for doing a mission well when it is played again |
 | `game/extras/left.gd` | What is left to find, in the pause menu |
 | `game/extras/plus.gd` | Again, From The Top: the story a second time, with cases that have changed |
@@ -54,6 +52,7 @@ that made them are in the git history.
 
 - `tools/play_through.sh`: a robot plays the whole story, every town case and every radio show.
 - `godot --headless --fixed-fps 60 --path game res://tests/hands.tscn`: a pretend controller works the menus, small games, sneaking and saves.
+- `godot --headless --fixed-fps 60 --path game res://tests/web.tscn`: reads every page and post on Norb's computer, a push at a time, and fails if one jumps.
 - `godot --headless --path game -s res://tests/reach.gd`: everything on every map can be walked to.
 - `godot --path game -- --robot --from=sneak1 --until=board --film=/tmp/pictures`: pictures of every scene. Step names are in `story.gd`.
 - `godot --path game -- --from=arrive`: start playing at any step.

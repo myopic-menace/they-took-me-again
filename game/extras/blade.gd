@@ -134,7 +134,7 @@ static func use(s: Story, id: String) -> bool:
 			g.near = ""
 			Sound.play("item")
 			g.ui.toast(TAPES[k].name, "It plays on the television in the yard, up past the car.", UI.AMBER)
-			g.bark(["", "Somebody's written \"DO NOT TAPE OVER\" on it. And then taped over it. And then apologized.", "It was in the clearance bin. It WAS the clearance bin.", "It's sticky. It's milk. I'm choosing for it to be milk.", "There's hay in it. That's probably the soundtrack.", "It's got a ticket on it. It paid its own FARE.", "It's addressed to me. In pen. How does he know my NAME?"][k])
+			g.bark(["", "Somebody's written \"DO NOT TAPE OVER\" on it. And then taped over it. And then apologized.", "It was in the clearance bin. It WAS the clearance bin.", "The first half's somebody's wedding. He comes in on the CAKE.", "There's hay in it. That's probably the soundtrack.", "It's got a ticket on it. It paid its own FARE.", "It's addressed to me. In pen. How does he know my NAME?"][k])
 			G.save()
 		"bl_tv": await _television(s)
 		"bl_stand":
@@ -458,6 +458,9 @@ static func fruit(m: Mini, at: Vector2, r: float, kind: String, half := 0, ang :
 		shape.append(at + q.rotated(spin))
 		inner.append(at + (q * 0.84).rotated(spin))
 	if half == 0: shape.remove_at(32)
+	if r < 1.0: return
+	if Geometry2D.triangulate_polygon(shape).is_empty(): shape = Geometry2D.convex_hull(shape) # half a banana crosses itself
+	if Geometry2D.triangulate_polygon(inner).is_empty(): inner = Geometry2D.convex_hull(inner)
 	m.draw_colored_polygon(shape, skin)
 	if half != 0:
 		m.draw_colored_polygon(inner, Color(MEAT[kind]))
@@ -715,7 +718,7 @@ class Still extends Mini:
 		for x in [-18, 4]: draw_rect(Rect2(foot + Vector2(x, 10), Vector2(14, 20)), Color("5a5850"))
 		if down > 0.0:
 			Blade.him(self, foot + Vector2(signf(lean) * 90, 44), signf(lean) * 1.45, signf(lean) * 0.3 + (PI if lean < 0 else 0.0))
-			middle(foot + Vector2(0, -210), ["DOWN.", "DOWN AGAIN.", "THE BLOCK WINS."][clampi(falls - 1, 0, 2)], 40, Color("ff8a7a"), Kit.title)
+			shout(foot + Vector2(0, -210), ["DOWN.", "DOWN AGAIN.", "THE BLOCK WINS."][clampi(falls - 1, 0, 2)], 40, Color("ff8a7a"), Kit.title)
 		else:
 			Blade.him(self, foot, lean, -PI / 2 + lean * 2.0, true, 1.2)
 			draw_arc(foot, 250, -PI / 2 - 0.62, -PI / 2 + 0.62, 24, Color(0, 0, 0, 0.35), 10)

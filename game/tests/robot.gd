@@ -67,6 +67,7 @@ func _ready() -> void:
 		if a == "--clumsy": clumsy = true
 		if a == "--look": looking = true
 		if a == "--quits": quits = true
+		if a == "--ways": ways = true
 		if a.begins_with("--monkey="): _monkey.call_deferred(int(a.get_slice("=", 1)))
 		if a == "--tips": # the red phone
 			_tips.call_deferred()
@@ -148,6 +149,7 @@ func _opening() -> void:
 	var s := g.story
 	if not Pace.new_game(): fail("this isn't a new game")
 	G.flags["files"] = true
+	await _trash()
 	var most := 0
 	for i in s.steps.size():
 		if s.steps[i].has("aside") or s.steps[i].get("hero", "Norb") != "Norb": continue
@@ -179,6 +181,24 @@ func _opening() -> void:
 	print("%d cases, %d at once at most" % [n + 1, most])
 	print("ROBOT DONE")
 	Game.leave()
+
+
+## The very first chore, during the very first case: with Mom's chart read, whichever can he's at, followed or not.
+func _trash() -> void:
+	var was := [G.cases.duplicate(), G.follow, G.points, G.looked.duplicate()]
+	G.flags["files"] = true
+	g.story.now = g.story.steps[g.story.index("pie")]
+	G.looked["chart"] = true
+	await g.go("pudding", "porch")
+	for can: String in ["normbin", "x_bin_67_334"]:
+		for follow: String in ["pie", "c_trash"]:
+			G.cases.erase("c_trash")
+			G.follow = follow
+			if g.story.verb(can) != "Take the trash out": fail("%s says %s, following %s" % [can, g.story.verb(can), follow])
+			await g.story._use(can)
+			if int(G.cases.get("c_trash", 0)) != -1: fail("the trash is still there: %s, following %s" % [can, follow])
+			if follow == "pie" and G.follow != "pie": fail("the trash made him forget the pie")
+	G.cases = was[0]; G.follow = was[1]; G.points = was[2]; G.looked = was[3]
 
 
 func _fresh() -> Array:
@@ -233,7 +253,7 @@ func _sweep(share: String) -> void:
 		g.guards.clear()
 		if G.hero == "Norb" and s.place in ["ship", "bunker", "audit"]:
 			await g.go(s.place, s.get("spot", s.get("back", g.get_place(s.place).spots.keys()[0])))
-		if i % int(share.get_slice("/", 1)) == int(share.get_slice("/", 0)) - 1 and s.id != "pie" and G.hero == "Norb" and g.story.cases_open() and not s.has("aside"):
+		if i % int(share.get_slice("/", 1)) == int(share.get_slice("/", 0)) - 1 and G.hero == "Norb" and g.story.cases_open() and not s.has("aside"):
 			var ways := {}
 			var by := {} # the place: [case, which stop]
 			for c: Dictionary in Cases.LIST + Chores.LIST:
@@ -406,12 +426,6 @@ func _monkey(which: int) -> void:
 	set_process(false)
 	while g.busy > 0 or g.norb == null or g.story._busy_enter: await get_tree().process_frame
 	seed(which)
-	if "--just-a-town" in OS.get_cmdline_user_args(): # the sandbox, instead of the story
-		g.story.tell("sandbox")
-		G.wipe()
-		Sandbox.begin({"strange": which % 5, "nosy": which % 5, "unlucky": which % 5, "long": 1, "plans": true, "town": 100 + which})
-		g.begin()
-		while g.busy > 0 or g.story._busy_enter or Sandbox.num("day") == 0: await get_tree().process_frame
 	var at := "" # --at=up_town: a cat with money, that's let loose there, and keeps being put back. --at=here: wherever it is
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--at="): at = a.get_slice("=", 1)
@@ -440,6 +454,11 @@ func _monkey(which: int) -> void:
 			var a: String = rest.pick_random()
 			_press(a, true)
 			_press.call_deferred(a, false)
+		if n % 1500 == 1499: # it pulls the cable out, or walks across another window
+			Controls.pad = true
+			if n % 3000 == 1499: Input.joy_connection_changed.emit(0, false)
+			else: g._notification(NOTIFICATION_APPLICATION_FOCUS_OUT)
+			if g.playing and not get_tree().paused: fail("the controller went, and it carried on, in %s" % G.place)
 		still = still + 1 if g.busy > 0 and top == null and not g.ui.talk.visible and not get_tree().paused else 0
 		if still > 30 * 45:
 			fail("the cat's stuck in %s, busy %d, after %d s" % [G.place, g.busy, n / 30])
@@ -525,6 +544,31 @@ func _fumble() -> void:
 
 ## With --clumsy, every small game on the way is played by somebody who presses everything. After a minute he gives up, and
 ## skips it from the pause page.
+## With --ways, he plays none of it: he presses back, and skips it, the way somebody would who's had enough. It has to let him.
+var ways := false
+func way_out(m: Mini) -> void:
+	var what := "%s, in %s" % [(m.get_script() as Script).resource_path.get_file() + " " + str(m.o.get("title", m.o)).left(60), G.step_id]
+	for i in 45: await get_tree().process_frame
+	if not is_instance_valid(m) or m.ended: return
+	var was := m
+	_press("g_back", true)
+	await get_tree().process_frame
+	_press("g_back", false)
+	for i in 5: await get_tree().process_frame
+	if not is_instance_valid(was) or was.ended: return # it does that by itself
+	if not get_tree().paused: # it has another use for it
+		g.pause()
+		print("WAYS back does something else in " + what)
+	var menu := g.ui.over.get_child(-1) as Mini.Menu
+	var row: Array = menu.rows.filter(func(q: Array) -> bool: return q[0] is String and q[0] == "Skip this bit") if menu else []
+	if row.is_empty(): return fail("no way out of " + what)
+	row[0][1].call()
+	for i in 30 * 90:
+		await get_tree().process_frame
+		if not is_instance_valid(was) or was.ended: return
+	fail("skipping it does nothing: " + what)
+
+
 func flail(m: Mini) -> void:
 	var what: String = "during %s," % G.step_id + " " + str(m.o.get("title", ""))
 	var keys := ["g_use", "g_left", "g_right", "g_up", "g_down"]

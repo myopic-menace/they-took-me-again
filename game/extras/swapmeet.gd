@@ -77,7 +77,7 @@ const SPOTS := {"Fay": [9.0, 9.0], "Opal": [18.0, 8.0], "Tanya": [28.6, 8.0], "B
 const LOOKERS := {
 	"Walt": [14.6, 12.6, 200, [["Walt", "I came in with a wheelbarrow. I'm going home with a wheelbarrow. It's a different one."], ["Norb", "Is it BETTER?"], ["Walt", "It's the one I had last week."]]],
 	"Linda": [33.4, 12.4, 220, [["Linda", "I've been here since Thursday, sweetheart."], ["Norb", "It's only on SATURDAYS."], ["Linda", "Best spot in the field."]]],
-	"Reginald": [13.4, 21.4, 180, [["Reginald", "A man has offered me a rake for my waistcoat."], ["Norb", "Was it a good RAKE?"], ["Reginald", "It was a very good rake. I'm not myself."]]],
+	"Reginald": [13.4, 21.4, 180, [["Reginald", "A man has offered me a rake for my vest."], ["Norb", "Was it a good RAKE?"], ["Reginald", "It was a very good rake. I'm not myself."]]],
 	"Ms. Quill": [33.0, 21.6, 160, [["Ms. Quill", "Every book on that table is overdue."], ["Norb", "How do you KNOW?"], ["Ms. Quill", "They're mine."]]]}
 const HOURS := ["8 AM", "9 AM", "10 AM", "11 AM", "NOON", "1 PM", "2 PM", "3 PM", "SUNDOWN"]
 

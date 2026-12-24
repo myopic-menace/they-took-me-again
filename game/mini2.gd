@@ -262,7 +262,7 @@ class Catch extends Mini:
 		draw_rect(Rect2(p + Vector2(-78, -20), Vector2(156, 10)), Color("c84a40"))
 		text(at + Vector2(630, 40), "%d tender%s   %d s" % [got, "" if got == 1 else "s", maxi(0, ceili(left))], 28, UI.AMBER, Kit.bold)
 		if said_t > 0.0:
-			middle(p + Vector2(0, -60), said, 28, UI.TEXT, Kit.bold)
+			shout(p + Vector2(0, -60), said, 28, UI.TEXT, Kit.bold)
 
 
 # ================================================================ the lids
@@ -452,7 +452,7 @@ class Invaders extends Mini:
 		var up := gnomes.filter(func(q: Array) -> bool: return q[2])
 		if up.is_empty():
 			wave += 1
-			if wave > 2:
+			if wave > int(o.get("waves", 2)):
 				Sound.play("win")
 				end(1.0, 0.8)
 				return

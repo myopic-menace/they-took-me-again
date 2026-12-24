@@ -257,7 +257,7 @@ func _date() -> void:
 class Card extends Mini:
 	## His draft goes by, a line at a time. Keep what's true and wouldn't start a duel. There's not long to read it.
 	const LINES := [["I AM KIND TO BIRDS", 1], ["M'LADY WILL BE REQUIRED TO DUEL", 0], ["I LOOK AT THE SKY A LOT", 1], ["SEEKING: A MAIDEN (WILL ACCEPT A SQUIRE)", 0], ["GOOD WITH A RADIO", 1], ["IQ: 190 (SELF TESTED)", 0], ["I CALL MY MOM EVERY DAY. SHE'S UPSTAIRS", 1], ["NO TIME WASTERS. NO GARYS", 0], ["I CAN COOK ONE THING", 1], ["MY SWORDS HAVE NAMES. YOU'LL LEARN THEM", 0],
-		["I'VE GOT A GOOD COAT", 1], ["YOU MAY SPEAK SECOND", 0], ["I NOTICE THINGS", 1], ["MUST NOT BE A LIZARD (THERE'S A TEST)", 0], ["I'LL SHARE MY TENDERS, IF I LIKE YOU", 1], ["BATHES: SEASONALLY", 0], ["I'VE SEEN SOME STRANGE LIGHTS", 1], ["FEDORA RANK: GRANDMASTER", 0], ["I'M A LITTLE NERVOUS", 1], ["REFERENCES: DENIED TO COMMENT", 0]]
+		["I'VE GOT A GOOD COAT", 1], ["YOU MAY SPEAK SECOND", 0], ["I NOTICE THINGS", 1], ["MUST NOT BE A LIZARD (THERE'S A TEST)", 0], ["I'LL SHARE MY TENDERS, IF I LIKE YOU", 1], ["NO QUESTIONS TILL THE END", 0], ["I'VE SEEN SOME STRANGE LIGHTS", 1], ["FEDORA RANK: GRANDMASTER", 0], ["I'M A LITTLE NERVOUS", 1], ["REFERENCES: DENIED TO COMMENT", 0]]
 	var deck: Array = []
 	var n := 0
 	var right_ := 0
@@ -431,7 +431,7 @@ class Tip extends Mini:
 			draw_rect(g, Color("16161a")); draw_rect(Rect2(g.position + Vector2(0, g.size.y * (1.0 - tip)), Vector2(34, g.size.y * tip)), UI.AMBER)
 			var mid := g.position.y + g.size.y * (1.0 - float(q[1])); var h := wide() * g.size.y
 			if n < 7 or Settings.easy or done_: draw_rect(Rect2(g.position.x - 7, mid - h, 48, h * 2), UI.GREEN, false, 4)
-			else: middle(Vector2(g.position.x + 17, g.position.y - 8), "?", 26, UI.GREEN, Kit.bold)
+			else: shout(Vector2(g.position.x + 17, g.position.y - 8), "?", 26, UI.GREEN, Kit.bold)
 			var sign_ := Rect2(a + Vector2(300, 74), Vector2(360, 66))
 			draw_rect(sign_, Color("16161a")); draw_rect(sign_, UI.AMBER, false, 2)
 			middle(sign_.position + Vector2(180, 29), q[0], 26, UI.TEXT, Kit.bold); middle(sign_.position + Vector2(180, 54), q[2], 20, UI.AMBER)

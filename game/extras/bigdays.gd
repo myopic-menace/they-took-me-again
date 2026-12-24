@@ -768,7 +768,7 @@ class Soup extends Mini:
 		if warn > 0.0: # which side it's coming from
 			var f := a + Vector2(440 - side * (90 + warn * 420), 250)
 			draw_circle(f, 14, Color("d8f040")); draw_line(f, f - Vector2(side * 40, 0), Color(1, 1, 1, 0.5), 8)
-			middle(a + Vector2(440 - side * 330, 220), "!", 54, ConGames.RED, Kit.title)
+			shout(a + Vector2(440 - side * 330, 220), "!", 54, ConGames.RED, Kit.title)
 		if said_t > 0.0: ConGames.bubble(self, a + Vector2(440 - side * 260, 120), said, UI.AMBER, 21)
 		bar(a + Vector2(300, 26), 230, far, UI.GREEN); text(a + Vector2(168, 40), "The King", 20, UI.DIM); text(a + Vector2(570, 40), "Soup", 20, UI.DIM); bar(a + Vector2(630, 26), 220, soup, Color("d8904a"))
 

@@ -25,7 +25,8 @@ const QUIET := 5.0 # and it doesn't talk over anybody
 
 ## What isn't in extras/, and has to be told some time.
 const NEWS := {
-	"more": {"new": true, "when": ["sheriff", 1], "say": ["There's always another case", "They turn up in The Files ({board}) as you go. Follow one there and the arrow leads to it."]},
+	"more": {"new": true, "when": ["sheriff", 1], "say": ["There's always another case", "They turn up in The Files ({board}) as you go. Pick one there and the arrow leads to it."]},
+	"track": {"when": ["parts", 1], "say": ["I can pick what I'm working on", "{board} opens The Files. {use} on the main story, a case or a mission, and the green arrow leads to that one."], "c": "7ddc78"},
 	"hurry": {"when": ["pants", 1], "flag": "hurry_tip", "say": ["Tired of walking?", "Open the map ({map}), then press {use} to skip straight to where you're going."], "c": "7ddc78"},
 	"ch7": {"when": ["after", 999], "case": "ch7", "say": ["You've got mail", "It's on the computer, in the basement. It isn't a coupon."]},
 	"daily": {"when": ["post", 3], "in": "basement", "thing": "daycal", "say": ["The calendar's got a new page", "A conspiracy a day, by the radio. One small case, and a different one every day you play."]}}

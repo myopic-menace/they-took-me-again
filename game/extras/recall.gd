@@ -34,6 +34,7 @@ const EARLY := "It's early days. There's a computer, there's a radio, and there'
 
 static var _of := "" # the save this is about
 static var _wait := 0.0
+static var _owed := false # he's been away, and hasn't seen the page yet
 static var _shut := {} # the cases that were closed when he last looked
 
 
@@ -46,6 +47,8 @@ static func tick(g: Game, dt: float) -> void:
 	if _of == G.path and _wait > 0.0: return
 	var now := Time.get_unix_time_from_system()
 	var gone := now - float(box().get("at", now))
+	if gone > AWAY: _owed = true
+	if _of != G.path and gone <= AWAY: _owed = false
 	if _of != G.path or gone > AWAY: # somebody else's save, or the same one after a long sleep
 		_of = G.path
 		_shut.clear()
@@ -56,7 +59,9 @@ static func tick(g: Game, dt: float) -> void:
 		if int(G.cases[k]) < 0 and not _shut.has(k):
 			_shut[k] = true
 			did(k)
-	if gone > AWAY and G.seconds > 300.0 and g.busy == 0 and g.guards.is_empty(): _show(g)
+	if _owed and G.seconds > 300.0 and g.busy == 0 and g.guards.is_empty(): # not with somebody after him
+		_owed = false
+		_show(g)
 
 
 static func did(k: String) -> void:
@@ -76,9 +81,8 @@ static func open(g: Game) -> bool:
 
 ## What's happened so far, the newest last.
 static func so_far(g: Game, most := 3) -> Array:
-	if Sandbox.on(): return Sandbox.recap()
 	var ids := g.story.steps.map(func(q: Dictionary) -> String: return q.id)
-	var at := ids.find("after") if G.did("files") else ids.find(G.step_id)
+	var at := g.story.at_now() # where the story is, and never a word past it
 	var l: Array = []
 	for q: Array in STORY:
 		var n := ids.find(q[0])
@@ -100,7 +104,7 @@ static func lately() -> Array:
 ## What he was doing: [the thing itself, how].
 static func doing(g: Game) -> Array:
 	var s: Dictionary = g.story.now
-	if str(s.get("goal", "")) != "": return [g.ui.goal_label.text, g.ui.goal_sub.text]
+	if str(s.get("goal", "")) != "" and not Track.on_case(): return [g.ui.goal_label.text, g.ui.goal_sub.text]
 	var c := Cases.find(G.follow)
 	var n := Cases.next(G.follow) if G.follow != "" else {}
 	if not c.is_empty() and not n.is_empty(): return [c.title, str(n.get("hint", ""))]
@@ -201,6 +205,11 @@ static func robot(g: Game) -> void:
 	for k: String in ["ch7", "ch8", "ch9"]:
 		if Cases.find(k).is_empty(): push_error("ROBOT FAILED: there's no case %s" % k)
 	if so_far(g, 99).size() < STORY.size(): push_error("ROBOT FAILED: he's forgotten something: %d" % so_far(g, 99).size())
+	var was := G.step
+	for q: Array in STORY: # part of the way through, with The Files open as they are from the first evening: not a word about what's to come
+		G.step = g.story.index(q[0])
+		if so_far(g, 99).has(q[1]): push_error("ROBOT FAILED: it says too much at %s" % q[0])
+	G.step = was
 	did("pie")
 	did("pump")
 	if lately().size() != 2: push_error("ROBOT FAILED: lately: %s" % [lately()])

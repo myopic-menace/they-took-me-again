@@ -58,7 +58,7 @@ static func museum(p: Place) -> void:
 	for i in hats.size(): p.put("fj_case", 12.4 + i * 3.6, 7.2, 0, {"k": hats[i][0]}, u("fj_hat%d" % i, "A hat", hats[i][1]))
 	p.put("fj_case", 16.0, 13.0, 0, {"k": "cow"}, u("fj_hat8", "A hat", "\"A COW'S HAT. WORN BY A COW.\" That's the best one in here."))
 	p.put("fj_case", 23.4, 12.6, 0, {"k": "none"}, u("hide_case3", "An empty case", "\"RESERVED. ONE HAT, EXTRA LARGE. N.P. TUES.\" Somebody's got a hat COMING.", {"reach": 1.6}))
-	p.put("fj_mannequin", 11.2, 16.2, 90, {}, u("fj_man1", "A mannequin", "\"A GENTLEMAN, 1890.\" He's got no face. He's got a lovely waistcoat."))
+	p.put("fj_mannequin", 11.2, 16.2, 90, {}, u("fj_man1", "A mannequin", "\"A GENTLEMAN, 1890.\" He's got no face. He's got a lovely vest."))
 	p.put("fj_mannequin", 19.6, 16.6, 0, {"c": "7a4a5a"}, {})
 	# ---- the office
 	p.put("fj_key", 36.0, 6.2, 0, {}, u("fj_key", "A key on a hook", "", {"free": true, "reach": 1.7}))
