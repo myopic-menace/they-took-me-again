@@ -246,7 +246,7 @@ func _quiet() -> void:
 	await talk([[null, "chitter"], [ME, "The rain came down. The Don was eating a napkin. I sat on a crate. We'd both had a long night."], ["Norb", "I got the wrong guy, Don."], [null, "chitter"], ["Norb", "..."], ["Norb", "Can I tell you something?"],
 		["Norb", "When I say it like THAT, all low, with the rain and everything... people lean in. Wanda laughed. At the thing about the legs."], ["Norb", "When I say it the other way, they look for their coat."], [null, "chitter"],
 		["Norb", "I know it's the coat closet, Don."], ["Norb", "I know it's the CAR WASH. I'm not stupid."], ["Norb", "It's just nice in here. Somebody walks in, and they need something, and it's ME they need."], ["Norb", "..."], ["Norb", "Don't tell Wanda. She held a candle for me and everything."],
-		[null, "coins"], [ME, "He slid the nickel back."], [ME, "In this town, that's a love letter."], ["Norb", "Yeah. All right. Somebody in there still did it. And I've got a list, and a hat."], ["Norb", "I'm calling everybody IN."]])
+		[null, "item"], [ME, "He slid the nickel back."], [ME, "In this town, that's a love letter."], ["Norb", "Yeah. All right. Somebody in there still did it. And I've got a list, and a hat."], ["Norb", "I'm calling everybody IN."]])
 	g.norb.pose = "stand"
 	g.stage.want_zoom = Game.ZOOM.noir
 	g.loose()

@@ -209,6 +209,7 @@ func compete(cup: int) -> void:
 	Sound.play("win")
 	Sound.play("cheer")
 	G.cred += 2
+	Flyer.tell("cup", {})
 	if open:
 		b["streak"] = run + 1
 		b["best"] = maxi(int(b.get("best", 0)), run + 1)
