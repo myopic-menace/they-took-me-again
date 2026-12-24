@@ -303,7 +303,8 @@ func chat(who: String) -> void:
 	p.face_to(g.norb.position)
 	G.nerve = maxf(0.0, G.nerve - 0.02 * Traits.people())
 	Traits.learn("talk", 1.5)
-	await g.talk(l[mini(n, l.size() - 1)])
+	var more: Array = SmallTalk.next(g.story, who) if n >= l.size() else []
+	await g.talk(l[mini(n, l.size() - 1)] if more.is_empty() else more)
 	if n == l.size() - 1 and is_instance_valid(p):
 		g.ui.toast("Regular: %s" % who, "That's everything they've got to say. For now.", UI.AMBER)
 	if who == "Some Kid" and n == 3 and is_instance_valid(p):

@@ -1432,7 +1432,11 @@ func _hello(who: String) -> void:
 	G.looked[k] = n + 1
 	G.nerve = maxf(0.0, G.nerve - 0.03 * Traits.people())
 	Traits.learn("talk", 1.5)
-	await g.talk([[who, l[n % l.size()]]])
+	var said: Array = [[who, l[n % l.size()]]]
+	if not CHATS.has(who) or n >= l.size() and (not SmallTalk.dry(self, who) or n % 3 > 0): # he's heard all of that
+		var more := SmallTalk.next(self, who)
+		if not more.is_empty(): said = more
+	await g.talk(said)
 
 
 # ---------------------------------------------------------------- the interweb
@@ -2755,6 +2759,16 @@ const CLAIMS := [
 		"That is... I would have to... nobody READS the plaques!"]]
 
 
+const WRONG := ["That proves nothing. Except that you own string.", "Interesting. Irrelevant. But interesting.", "The gallery will stop laughing at the human.", "I have read that twice. It was worse the second time.", "That is evidence. It is evidence of something else.", "Let the record show that I sighed."]
+const AGAIN := ["The charge stands. I am still reading it.", "Again. The same charge. I have all eternity. I have it in the calendar.", "I repeat myself for nobody. ...I will repeat myself."]
+## What they whisper when he's got it wrong, for each claim: Mom, then Zib, then Mom again.
+const HINTS := [
+	["Think, hon. You KNOW this one. Were they ever RUDE to you, up there?", "The sign, Norb. The one about screaming.", "They said \"please\", hon. That's not nothing."],
+	["Think, hon. What have I been sending up there, all these years?", "It's in our fridge. It's in EVERYBODY'S fridge.", "It's got a lid, hon."],
+	["He says nobody ever looked. Who's been up all night looking, hon?", "...Norb. It's me. I'm the thing on the list.", "He's standing right there, hon. He's waving."],
+	["Somebody's been up there properly, hon. With a title and everything.", "There's a picture of her. In the museum. In curlers.", "I'm not one to point at myself, hon. But I'm pointing at myself."]]
+
+
 func _debate() -> void:
 	g.lock()
 	g.norb.position = g.place.spots["podium"]
@@ -2767,9 +2781,11 @@ func _debate() -> void:
 		await say("The Auditor", "The gallery will not speak to the exhibits.")
 	await say("The Auditor", "Noted. Now, the charges. You may respond with EVIDENCE. If you have any. People never do.")
 	var n := 0
+	var wrong := 0
+	var stuck := 0 # on this one
 	while n < CLAIMS.size():
 		var c: Array = CLAIMS[n]
-		await say("The Auditor", c[0])
+		await say("The Auditor", c[0] if stuck == 0 else AGAIN[(stuck - 1) % AGAIN.size()])
 		var names: Array = []
 		for k: String in c[2]:
 			names.append(G.CLUES[k][0])
@@ -2787,10 +2803,13 @@ func _debate() -> void:
 			g.norb.pose = "stand"
 			await say("The Auditor", c[4])
 			n += 1
+			stuck = 0
 		else:
 			Sound.play("bonk")
-			await say("The Auditor", ["That proves nothing. Except that you own string.", "Interesting. Irrelevant. But interesting.", "The gallery will stop laughing at the human."][randi() % 3])
-			await say("Mom, bowling", "Think, hon. You KNOW this one.")
+			await say("The Auditor", WRONG[wrong % WRONG.size()])
+			await say("Mom, bowling" if stuck % 2 == 0 else "Zib", HINTS[n][mini(stuck, HINTS[n].size() - 1)])
+			wrong += 1
+			stuck += 1
 	await say("The Auditor", "Enough! It doesn't matter. The rules are the rules. The file stays open as long as I'm awake, and I have not slept in eleven THOUSAND years.")
 	await say("Zib", "Norb. Norb! Do the thing. The thing you do to people.")
 	await say("Norb", "...Education.")

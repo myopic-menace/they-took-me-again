@@ -37,6 +37,8 @@ A script in `game/extras/` hooks itself in. There's no list to add it to. Give i
 
 What has to be remembered goes in `Extras.box("yourname")`, a dictionary that's saved with everything else. Read it with `.get(key, default)`. After a save, whole numbers come back as 1.0 and keys as text.
 
+Nobody should only say "...". What people say once they've run out is in `smalltalk_town.gd`, and what people on a mission say when it's not about the mission is in `smalltalk_away.gd` (how to write it: `smalltalk.gd`). `tests/mute.tscn -- --part=0` (to 3) talks to everybody at every step and prints who's got nothing.
+
 How somebody in town feels about him is `Astir.likes("Wanda")`, from -3 to 3, and `Astir.nudge("Wanda", 1)` changes it. `Astir.note("...")` puts a line in what Mrs. Hendershot tells him he missed. Sandbox mode's sliders are `Astir.dial("strange")`, `"nosy"` and `"unlucky"`: 1 is ordinary. `Astir.seed_()` is this town's own number, to shuffle with. Something new that can happen to him in the street goes in `trouble.gd`; `tests/trouble.tscn -- --play` has somebody ordinary try each of them twenty times.
 
 Never rename or reuse a step id, case id, flag, hat, prop or place. Start ids, flags and props with your own prefix.

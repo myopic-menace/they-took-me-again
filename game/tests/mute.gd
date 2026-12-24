@@ -1,0 +1,54 @@
+extends Node
+## Who has nothing to say, when he could talk to them? It goes to every step of everything, talks to everybody who hasn't got
+## something particular to say there, and prints whoever only says "...". --part=0 to 3 does a quarter of it. About four minutes.
+
+class Ears extends "res://tests/robot.gd":
+	var heard: Array[String] = []
+	func count(text: String) -> void: heard.append(text)
+
+var g: Game
+
+
+func _ready() -> void:
+	Controls.set_up()
+	g = Game.new()
+	var ears := Ears.new()
+	g._robot = ears
+	add_child(g)
+	g.add_child(ears)
+	ears.set_process(false)
+	g.robot = true # after it's looked at what it was started with
+	for i in 10: await get_tree().process_frame
+	var part := 0
+	for a in OS.get_cmdline_user_args(): if a.begins_with("--part="): part = int(a.get_slice("=", 1))
+	var ids := g.story.steps.map(func(s): return s.id)
+	print("STEPS ", ids.size())
+	for i in ids.size():
+		if i % 4 != part: continue
+		g.busy = 0
+		G.wipe()
+		g.story.jump(ids[i])
+		g.playing = true
+		g.busy = 0
+		g.story.start()
+		var w := 0
+		while w < 900 and (g.busy > 0 or g.story._busy_enter or w < 5):
+			await get_tree().process_frame
+			w += 1
+		if g.place == null or g.norb == null or g.busy > 0: continue # or it's still in the middle of a scene
+		var no := []
+		for who: String in g.place.folk.keys():
+			var id := "@" + who
+			if g.story.now.get("on", {}).has(id) or not g.place.things.has(id) or not g.story.usable(id) or g.story.case_at(id) != "": continue
+			if g.story.now.has("horde"): continue
+			if not g.place.folk.has(who): continue
+			ears.heard.clear()
+			g.story._hello(who)
+			w = 0
+			while w < 400 and (w < 3 or g.busy > 0):
+				await get_tree().process_frame
+				w += 1
+			if ears.heard.all(func(t: String) -> bool: return t == "..."): no.append(who)
+		if not no.is_empty(): print("MUTE %s in %s: %s" % [ids[i], G.place, no])
+	print("MUTED")
+	Game.leave()
