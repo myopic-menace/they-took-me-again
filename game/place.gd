@@ -607,6 +607,11 @@ func path(a: Vector3, b: Vector3) -> PackedVector3Array:
 	return out
 
 
+## The pattern of the floor there.
+func underfoot(p: Vector3) -> int:
+	return _ground_p[clampi(floori(p.z), 0, d - 1) * w + clampi(floori(p.x), 0, w - 1)]
+
+
 func room_of(p: Vector3) -> int:
 	var x := floori(p.x)
 	var z := floori(p.z)

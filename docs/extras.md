@@ -27,3 +27,9 @@ A script in `game/extras/` hooks itself in. There's no list to add it to. Give i
 What has to be remembered goes in `Extras.box("yourname")`, a dictionary that's saved with everything else. Read it with `.get(key, default)`. After a save, whole numbers come back as 1.0 and keys as text.
 
 Never rename or reuse a step id, case id, flag, hat, prop or place. Start ids, flags and props with your own prefix.
+
+A small game opened with `Game.play()` waits 0.7 seconds before it takes a press, so nobody starts it by accident. A page, something to read rather than to win, sets `page_only = true` in its `_init()`: then it opens at once and the pause menu doesn't offer to skip it.
+
+A title row can say what it is: `[label, what to do, 0, "a few words about it"]`. Under 150 letters, and no spoilers.
+
+Write down how your story ends in a file of your own, `docs/spoilers/<name>-SPOILERS.md`. If everybody adds to the end of `story-SPOILERS.md`, every merge gets stuck.
