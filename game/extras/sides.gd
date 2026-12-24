@@ -102,7 +102,7 @@ static func people(p: Place) -> void:
 			return
 
 
-## Somebody's front door. hs_lots.gd asks before anybody in there says one of the usual things.
+## Somebody's front door, or a shut one (closed.gd). They ask before anybody in there says one of the usual things.
 static func door(s: Story, lot: String) -> bool:
 	for f: GDScript in _sorted():
 		if at(f.SIDE.id) >= ON and has(f, "door"):

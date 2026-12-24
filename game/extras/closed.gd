@@ -116,6 +116,7 @@ static func use(s: Story, id: String) -> bool:
 	var g := s.g
 	var t: Dictionary = g.place.things.get(id, {})
 	if not t.has("closed") or G.hero != "Norb": return false
+	if await Sides.door(s, id): return true # somebody was expecting him
 	var o: Dictionary = t.closed
 	var n := int(t.get("tried", 0))
 	t.tried = n + 1
