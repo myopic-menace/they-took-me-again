@@ -39,3 +39,10 @@ he can try again as often as he likes.
 The Loyal Order of the Ladle gives supper to anybody who's short that week. Under a banner nobody came. As a secret society, thirty
 came the first week. He sees somebody he knows in there, and says he didn't see anybody, which is the oath. The door stays shut to him,
 Percy Ludlow comes out. Afterwards every other knock on the slot is Percy's, and the rest are what they always were.
+
+## 4. A Stand For A Stand (sd_stand.gd)
+Some Kid's lemonade stand on Maple Street has been shut for want of a permit, and he's under the table. City Hall (Roberta) wants the
+hospital's stamp, the hospital (Nurse Ginny) wants a stop number from the bus station, and the bus station (Virgil) wants City Hall's
+permit. He sees it goes in a circle once he's asked all three, in any order. Then each can be talked around, by one word on its form:
+people don't STAND at it if there's a chair, it isn't SOLD if it's free with a jar next to it, and nobody WAITS if there's only one chair.
+A wrong answer costs nothing. The stand opens, and stays: he can have a cup there, and the three from the offices have been by.

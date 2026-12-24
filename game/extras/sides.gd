@@ -9,6 +9,7 @@ extends RefCounted
 ##   note() -> Dictionary      what to do next: {"hint": words, "at": a thing's id if there's to be an arrow, "place": where}
 ##   got() -> Array            what he's found out, a line each, for its page
 ##   door(s, lot) -> bool      optional: he knocked at a house that doesn't open, while this one's on, or once it's over. True if it answered. It can await
+##   first(s, id) -> bool      optional: he used something, or talked to somebody ("@Name"), of anybody's. True if this one's dealt with it
 ##   sketch(atlas)             optional: what he's drawn on his map of town (Atlas.spot says where)
 ##   frame() -> Vector3        optional: while he's following it, his map opens on x, z, this big (0: as usual)
 ## The mission puts its own things out in people(), by asking Sides.at("sd_x").
@@ -107,6 +108,14 @@ static func door(s: Story, lot: String) -> bool:
 	for f: GDScript in _sorted():
 		if at(f.SIDE.id) >= ON and has(f, "door"):
 			if await f.call("door", s, lot): return true
+	return false
+
+
+## Anything at all that he uses, and anybody he talks to, before anybody else has a say. For missions that need somebody else's people.
+static func first(s: Story, id: String) -> bool:
+	for f: GDScript in _sorted():
+		if at(f.SIDE.id) >= ON and has(f, "first"):
+			if await f.call("first", s, id): return true
 	return false
 
 
