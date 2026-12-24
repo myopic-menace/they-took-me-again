@@ -1,5 +1,5 @@
 class_name Tv
-extends RefCounted
+extends Verity
 ## SPOILERS. Chapter seven: What Are They Hiding? Somebody has read all eleven thousand posts, and he's got a truck.
 ## It runs from the case ch7 (cases.gd), after the main story, and then puts him back where he was. Steps work as in story.gd.
 ## Chapter eight is cover.gd, and chapter nine is live.gd.
@@ -24,58 +24,10 @@ const CASES := [
 		"after": [["Norb", "Fourteen seasons. Not one light. Not one footprint. Just a drawer, and a note that says \"ONE DAY\"."], ["Norb", "I've found EVERYTHING. I've been to the MOON. And I'm the one nobody believes."], ["Norb", "..."], ["Norb", "And now I've got to make sure he goes home with NOTHING."]],
 		"truth": "Rex Verity's never found a thing. He's got rubber feet, pie tins, and one empty drawer. And tomorrow night he's walking through Lane Thirteen, because of my MOUTH.", "end": "There's a line crossed out on the crew's schedule. \"TUESDAY: DO NOT FILM THE BINGO HALL. WE PROMISED.\" Promised WHO?"},
 ]
-const REX := "Rex Verity"
-const PAM := "Pam"
-const MIKE := "Boom Mike"
 ## Where the crew stands, by how much of the tour is done: Rex, Pam, Mike.
 const STOPS := [[Vector3(49.2, 0, 36.0), Vector3(50.6, 0, 36.4), Vector3(48.6, 0, 37.2)], [Vector3(32.6, 0, 36.0), Vector3(34.0, 0, 36.4), Vector3(32.0, 0, 37.2)], [Vector3(69.8, 0, 63.4), Vector3(71.4, 0, 63.6), Vector3(70.4, 0, 64.4)]]
 const TOUR := [["tv_t_steve", "Show Rex something: Regular Steve", "He's on Maple Street. He's standing NORMALLY.", "@Regular Steve"], ["tv_t_ida", "Show Rex something: the gnomes", "Mrs. Hendershot's front yard. Nine gnomes. They all face EAST.", "@Mrs. Hendershot"], ["tv_t_lanes", "Show Rex something: Pudding Lanes", "It's only bowling. I'll show him the BOWLING.", "lanes"]]
 const DIG := [["tv_l_feet", "Look round the props trailer", "Rex says I can look at anything. ANYTHING.", "tv_feet"], ["tv_l_pie", "Look at the flying saucers", "There's a rack of them. In a TRAILER.", "tv_pies"], ["tv_l_real", "Open the drawer marked REAL EVIDENCE", "This is it. Fourteen seasons of it. My hands are DAMP.", "tv_real"]]
-
-var s: Story
-var g: Game:
-	get: return s.g
-
-
-func _init(story: Story) -> void:
-	s = story
-
-
-func say(who: String, words: String) -> void:
-	await s.say(who, words)
-
-
-## Lines, noises ([null, "bonk"]) and things that happen ([func]).
-func talk(lines: Array) -> void:
-	g.lock()
-	for l: Array in lines:
-		if l[0] is Callable: await l[0].call()
-		elif l[0] == null: Sound.play(l[1])
-		else: await say(l[0], l[1])
-	g.hush()
-	g.loose()
-
-
-## One question, and what he says for each answer. Which one it was is kept.
-func pick(key: String, options: Array) -> int:
-	g.lock()
-	var i := await g.ask(options)
-	g.loose()
-	G.choices[key] = i
-	return i
-
-
-func _put(who: String, x: float, z: float, turn: float, pose := "stand") -> Person:
-	return g.place.person(who, x, z, turn, pose)
-
-
-## The three of them, wherever they've got to.
-func crew(at: Array, face_: Vector3) -> void:
-	for i in 3:
-		var p := _put([REX, PAM, MIKE][i], at[i].x, at[i].z, 0, ["stand", "arms", "hold"][i])
-		var d := face_ - p.position
-		p.turn(atan2(d.x, d.z), true)
-
 
 func toured() -> int:
 	var n := 0

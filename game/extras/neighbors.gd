@@ -1,0 +1,205 @@
+class_name Neighbors
+extends RefCounted
+## Five stories that take their time. Each one goes on a bit further whenever he says hello and a while has gone by.
+## [who tells it, lines, and then maybe a question: what he can say, and what comes of each]
+
+const GAP := 400.0 # seconds between two bits of one story
+const BREATH := 100.0 # and between any two bits at all
+
+const TALES := {
+	"dog": {"title": "Regular Steve's Pet", "parts": [
+		["Regular Steve", [["Regular Steve", "NORBERT. WHAT IS A PET?"], ["Norb", "It's an animal that lives in your house, and it doesn't pay."], ["Regular Steve", "LIKE YOU."], ["Norb", "...Smaller."], ["Regular Steve", "I WOULD LIKE ONE THAT DOES NOT LOOK AT ME."]],
+			["\"Get a fish.\"", "\"Get a rock.\"", "\"Get a cat. Everybody should be disliked by SOMETHING.\""], [[["Regular Steve", "A FISH LOOKS IN TWO DIRECTIONS. NO."]], [["Regular Steve", "A ROCK. WARMER. LESS HARD THAN A ROCK."]], [["Regular Steve", "I HAVE MET YOUR CAT. HE KNOWS WHAT I DID. NO."]]]],
+		["Regular Steve", [["Regular Steve", "I HAVE A PET. HIS NAME IS DOG."], ["Norb", "Where is he?"], ["Regular Steve", "IN MY HAND."], ["Norb", "..."], ["Norb", "Steve. That's a potato."], ["Regular Steve", "HE IS VERY GOOD. HE HAS NOT MOVED SINCE TUESDAY."], ["Norb", "What does he EAT?"], ["Regular Steve", "NOTHING. HE IS THE PERFECT GUEST."]]],
+		["Regular Steve", [["Regular Steve", "DOG IS UNWELL. HE HAS GROWN ARMS."], ["Norb", "Those are sprouts."], ["Regular Steve", "HE IS REACHING FOR ME, NORBERT. IN THE NIGHT."]],
+			["\"He's becoming MORE.\"", "\"Take him to a vet.\"", "\"He needs butter.\""], [[["Regular Steve", "MORE WHAT."], ["Norb", "Nobody KNOWS, Steve. That's the thing about potatoes."]], [["Regular Steve", "YES. A PROFESSIONAL. I WILL PUT HIM IN HIS COAT."], ["Norb", "He's got a COAT?"], ["Regular Steve", "IT IS A JACKET. I AM TOLD THAT IS FUNNY."]], [["Regular Steve", "DOG CANNOT HEAR YOU. I HAVE COVERED HIS EYES."], ["Regular Steve", "THERE ARE ELEVEN."]]]],
+		["Regular Steve", [["Regular Steve", "I TOOK DOG TO THE VET. THE VET WAS QUIET FOR A LONG TIME."], ["Regular Steve", "THEN HE CHARGED ME FORTY DOLLARS."], ["Norb", "What did he SAY?"], ["Regular Steve", "HE SAID, \"YOU COULD BURY IT\"."], ["Norb", "...Oh, Steve."], ["Regular Steve", "WILL YOU COME? I DO NOT KNOW THE WORDS."], ["Norb", "I'll bring my good hat."]]],
+		["Regular Steve", [["Regular Steve", "IT IS TIME."], [null, "shake"], ["Regular Steve", "HE IS IN HIS SHOEBOX. HE HAS HIS JACKET ON."], ["Norb", "I'll say something."]],
+			["\"He was a good boy.\"", "\"He never once BARKED.\"", "\"We come from the ground. HE came from the ground a LOT.\""], [[["Regular Steve", "HE WAS A GOOD BOY."], ["Norb", "..."], ["Norb", "I've got something in my eye. It's STARCH."]], [["Regular Steve", "NOT ONCE. ELEVEN DAYS. I NEVER HAD TO SAY \"DOWN\"."]], [["Regular Steve", "THAT IS TRUE. HE WAS MOSTLY FROM THERE."], ["Norb", "He's gone home, Steve."]]]],
+		["Regular Steve", [["Regular Steve", "NORBERT. SOMETHING IS COMING OUT OF DOG."], ["Norb", "It's got a LEAF on it."], ["Regular Steve", "HE IS WAVING."], ["Norb", "It's a plant, Steve. He's turned into a PLANT."], ["Regular Steve", "I DID NOT KNOW THEY COULD DO THAT. NOBODY TOLD ME THEY COULD DO THAT."], ["Regular Steve", "DOES EVERYBODY DO THAT?"], ["Norb", "...Water him, Steve."]]],
+		["Regular Steve", [["Regular Steve", "NORBERT."], ["Regular Steve", "DOG HAS HAD PUPPIES."], ["Norb", "..."], ["Regular Steve", "THERE ARE FOURTEEN. I HAVE NAMED THEM ALL DOG."], ["Norb", "They've got his EYES."], ["Regular Steve", "THIS ONE IS FOR YOU. HE IS THE QUIET ONE."], ["Norb", "Nobody's ever given me a... Hello, Dog."], ["Regular Steve", "HE LIKES YOU. LOOK. HE IS NOT DOING ANYTHING."]]]]},
+	"soup": {"title": "Soup Of The Day", "parts": [
+		["Wanda", [["Wanda", "Soup of the day's tomato."], ["Norb", "It was tomato YESTERDAY."], ["Wanda", "It was tomato in 1996, hon."], ["Norb", "That's not a soup of the DAY, Wanda. That's a soup of the ERA."], ["Wanda", "Well, what would you have?"]],
+			["\"Tender soup. With a tender in it.\"", "\"Corn. It's OHIO.\"", "\"Cheese. Just hot cheese.\""], [[["Wanda", "In the soup?"], ["Norb", "He's having a BATH, Wanda. He's earned it."], ["Wanda", "I'll try anything once."]], [["Wanda", "Gus'll be pleased. He's got a barn of it."], ["Norb", "He's got a barn of NOTHING else."]], [["Wanda", "That's fondue, sugar."], ["Norb", "Not if you've got a SPOON."]]]],
+		["Wanda", [["Wanda", "I put your soup on. Nine bowls went out."], ["Norb", "And?"], ["Wanda", "Nine came back. One of them came back fuller."], ["Norb", "Somebody ADDED to it?"], ["Wanda", "Gus said it needed something. He put in his toast. And his egg."], ["Norb", "The public isn't READY."]]],
+		["Wanda", [["Wanda", "Tried a cold one. There's a Spanish fella does it cold."], ["Norb", "Cold soup's a SMOOTHIE that gave up."], ["Wanda", "Brad had it. He said it was \"clean\"."], ["Norb", "That's what you say about a FLOOR."], ["Wanda", "Mm. I've put tomato back. Just for now."]]],
+		["Wanda", [["Norb", "Wanda. Why's it always TOMATO?"], ["Wanda", "..."], ["Wanda", "First day I opened, I could do pie. That was all I could do. So my mother came in, and she stood right there, and she made a pot of soup."], ["Wanda", "Tomato. She did it every day till Christmas. And then she wasn't well."], ["Wanda", "I just kept writing it on the board, hon. Feels like she's out the back."], ["Norb", "..."], ["Norb", "I said it was a soup of the ERA."], ["Wanda", "Well. It is."]]],
+		["Wanda", [["Norb", "One tomato soup, please."], ["Wanda", "You don't like tomatoes. You had one taken off a picture."], ["Norb", "ONE. Tomato. Soup."], [null, "munch"], ["Norb", "..."], ["Norb", "It tastes like being off SCHOOL."], ["Wanda", "That's the pepper."], ["Norb", "It tastes like somebody's put a BLANKET on me. How do you put a blanket in a SOUP?"], ["Wanda", "I'll tell her you said so."]]],
+		["Wanda", [["Norb", "I've been thinking about your sign. \"Soup of the day.\" It's not ACCURATE. I've brought a pen."], ["Wanda", "Go on, then. What should it say?"]],
+			["\"SOUP OF EVERY DAY\"", "\"TODAY'S SOUP: HERS\"", "\"TOMATO. ON PURPOSE\""], [[["Wanda", "\"Soup of every day.\" ...Oh, that's just right."], ["Norb", "It's only a CORRECTION."]], [["Wanda", "..."], ["Wanda", "Give me a second, sugar. It's the onions."], ["Norb", "There aren't any onions."], ["Wanda", "Give me a second anyway."]], [["Wanda", "On purpose. Yes. It was. All of it was."], ["Norb", "I underlined it."], ["Wanda", "I can see you did, hon. You've gone through the board."]]]]]},
+	"hedge": {"title": "The Hedge", "parts": [
+		["Mrs. Hendershot", [["Mrs. Hendershot", "Your side's five foot four, Norbert. My side's level."], ["Norb", "My side IS level. It's the GROUND that's wrong."], ["Mrs. Hendershot", "I've got a spirit level."], ["Norb", "I've got a legal PAD."], ["Mrs. Hendershot", "Then I'll see you in the hedge."]]],
+		["Mrs. Hendershot", [["Mrs. Hendershot", "Somebody measured my hedge in the night. They left the tape measure. It's got \"N.P.\" on it."], ["Norb", "That could be ANYBODY."], ["Mrs. Hendershot", "Such as?"]],
+			["\"Nigel. Nigel Pipes.\"", "\"It stands for NO PROBLEM.\"", "\"...Can I have it back?\""], [[["Mrs. Hendershot", "And where does Mr. Pipes live?"], ["Norb", "...Underground. It's a PIPE thing."]], [["Mrs. Hendershot", "It is a problem. It was four in the morning, and you sang."]], [["Mrs. Hendershot", "You can have it back when it's level."]]]],
+		["Mrs. Hendershot", [["Mrs. Hendershot", "I've had a letter. From a lawyer. \"A. Lawyer.\""], ["Norb", "He's very GOOD."], ["Mrs. Hendershot", "It's in green crayon. He's asking for a million dollars, or a cookie."], ["Norb", "He's prepared to SETTLE."], ["Mrs. Hendershot", "They're oatmeal."], ["Norb", "...He'll need to speak to his client."], [null, "munch"], ["Norb", "His client says it's a START."]]],
+		["Mrs. Hendershot", [["Norb", "You've CUT it! It's five foot two! I had it at five foot FOUR!"], ["Mrs. Hendershot", "I wanted to see your window."], ["Norb", "That's SPYING."], ["Mrs. Hendershot", "You didn't put your light on, on Sunday. It's always on by six. I'd got the telephone in my hand."], ["Norb", "I'd fallen asleep in the BEANBAG."], ["Mrs. Hendershot", "Well. I didn't know that, did I?"], ["Norb", "..."], ["Norb", "I'll put it on by six."]]],
+		["Mrs. Hendershot", [["Norb", "I've been counting. It's forty one steps for you to come round by the road. And you've got a hip."], ["Mrs. Hendershot", "I've got two, dear."], ["Norb", "It'd be six if you came THROUGH. I've drawn a plan."]],
+			["\"A gate.\"", "\"A tunnel.\"", "\"A zip line.\""], [[["Mrs. Hendershot", "A gate would be very nice."]], [["Mrs. Hendershot", "Shall we start with a gate, and see how we feel?"]], [["Mrs. Hendershot", "I did that in the war. Let's have a gate."], ["Norb", "You did WHAT in the war?"]]]],
+		["Mrs. Hendershot", [["Norb", "It's done. There's a latch and everything. ...It's not LEVEL."], ["Mrs. Hendershot", "No."], ["Norb", "I can fix it. I've got a wedge. I've got a DIAGRAM."], ["Mrs. Hendershot", "Leave it, Norbert."], ["Norb", "But you've got a spirit LEVEL."], ["Mrs. Hendershot", "I've put it away, dear. 4:06 PM. \"Norbert built me a gate.\" I've underlined it. Twice."]]]]},
+	"ticket": {"title": "Parking Violations", "parts": [
+		["Dot", [["Dot", "I got a parking ticket. At my OWN pump. Read that."], ["Norb", "\"Your truck is red. Its bumper's bent. You're in two spaces. That's four cents.\""], ["Norb", "...It RHYMES."], ["Dot", "They've all rhymed. Since March."]]],
+		["Sheriff Buckley", [["Norb", "You've been writing POEMS, Dale."], ["Sheriff Buckley", "That's official county paperwork."], ["Norb", "\"Its bumper's BENT\"?"], ["Sheriff Buckley", "...You try and find a rhyme for \"violation\"."]],
+			["\"Constellation. Medication. TENDER STATION.\"", "\"You LIKE her.\"", "\"Does she know?\""], [[["Sheriff Buckley", "...Slow down. How are you spelling \"tender\"?"]], [["Sheriff Buckley", "I like all the road users of this county. Equally."], ["Norb", "You drew a FLOWER on it."], ["Sheriff Buckley", "That's a map."]], [["Sheriff Buckley", "She knows she owes the county a dollar sixty."]]]],
+		["Dot", [["Dot", "I've started parking worse."], ["Norb", "On PURPOSE?"], ["Dot", "Tuesday I parked on the roof of the car wash."], ["Norb", "HOW?"], ["Dot", "I've got a tow truck."], ["Dot", "It was a long one. It had three verses. He used the word \"moonlit\"."]]],
+		["Sheriff Buckley", [["Sheriff Buckley", "She's got forty one tickets. I'm running out of ways to say \"red\"."], ["Sheriff Buckley", "You're good with words, Norbert. You've got a lot of them. Could you do me one?"]],
+			["\"Your hubcaps shine like moons I've BEEN to.\"", "\"Roses are red. So is the curb.\"", "\"Dot. I think about your slush machine.\""], [[["Sheriff Buckley", "That's... I don't know what that is. I've got a lump in my throat."], ["Norb", "There's a footnote. It's four pages."]], [["Sheriff Buckley", "It's romantic, AND it's the law."]], [["Sheriff Buckley", "...I do, though."]]]],
+		["Dot", [["Dot", "This one isn't his."], ["Norb", "What? How can you TELL?"], ["Dot", "It's got a footnote."], ["Norb", "..."], ["Dot", "I liked the others. He spells \"bumper\" with two Ps, and then he crosses one out, and then he puts it back."], ["Dot", "Tell him to do his own."]]],
+		["Sheriff Buckley", [["Norb", "She says do your own."], ["Sheriff Buckley", "What do I SAY to her?"], ["Norb", "...I don't know, Dale. I've written eleven thousand posts. I don't think I've ever told anybody ANYTHING."], ["Sheriff Buckley", "..."], [null, "paper"], ["Sheriff Buckley", "\"No violation. I just like it when you're here.\""], ["Norb", "It doesn't rhyme."], ["Sheriff Buckley", "No."]]],
+		["Dot", [["Dot", "He left one on the pump. It says I'm not in violation of anything."], ["Norb", "What are you going to DO?"], ["Dot", "I've stuck it on the hot dog machine. So I can see it from the till."], ["Dot", "I've put two chairs out. I'm taking him a slush, when he clocks off. What color's he like?"], ["Norb", "...Blue. He's a blue."], ["Dot", "Yeah. I thought blue."]]]]},
+	"overdue": {"title": "Overdue", "parts": [
+		["Ms. Quill", [["Ms. Quill", "Mr. Plunkett. I've found a card with your name on it. \"The Little Blue Truck Goes To Sleep.\" Due back on the ninth of March, 2001."], ["Norb", "I've never SEEN that book."], ["Ms. Quill", "It's five cents a day."], ["Norb", "That's... carry the one... that's over four hundred DOLLARS."], ["Ms. Quill", "Yes. I'd stop saying it out loud."]]],
+		["Ms. Quill", [["Norb", "I can explain. It's EVIDENCE. The truck goes to sleep. WHY? Who TOLD it to?"], ["Ms. Quill", "Have you still got it?"], ["Norb", "It's in a secure location."], ["Ms. Quill", "Is it under your pillow?"], ["Norb", "..."], ["Norb", "It's a SECURE pillow."]]],
+		["Ms. Quill", [["Ms. Quill", "You could work it off. Story time, on Saturdays. There are nine of them. The oldest's six."], ["Norb", "CHILDREN? They ask QUESTIONS! They don't STOP!"], ["Ms. Quill", "I thought you'd have that in common. What will you read them?"]],
+			["\"The one about the truck.\"", "\"My report on the Moon.\"", "\"'The Brim: A History.' Volume one.\""], [[["Ms. Quill", "I hoped you'd say that. Bring your own copy."]], [["Ms. Quill", "Has it got pictures?"], ["Norb", "It's got a CHART."], ["Ms. Quill", "Perhaps the truck, Mr. Plunkett."]], [["Ms. Quill", "It's an hour, not a sentence. The truck."]]]],
+		["Ms. Quill", [["Ms. Quill", "And how do you think it went?"], ["Norb", "One of them asked who the truck's MOTHER is. I've read that book four hundred times. I'd never THOUGHT about it."], ["Norb", "I've started a board."], ["Ms. Quill", "They'd like to know if the sweaty man's coming back."], ["Norb", "...They ASKED for me?"]]],
+		["Ms. Quill", [["Ms. Quill", "Little Maisie wouldn't go home until she'd heard the end."], ["Norb", "It goes to SLEEP. That's all it is. It isn't a cover-up. It's had a long day, and somebody turns its lights off."], ["Norb", "I did the voice."], ["Ms. Quill", "I heard the voice. I had to go and stand in Biography."]]],
+		["Ms. Quill", [["Ms. Quill", "That's the last Saturday. You're paid up. I'll take the book now, please."], ["Norb", "...Do I HAVE to?"], ["Ms. Quill", "It belongs to the library, Mr. Plunkett."], ["Norb", "Okay. Okay. Mind his CORNER. It's soft. I used to... it got chewed."], [null, "stamp"], ["Ms. Quill", "There. Look inside."], ["Norb", "\"WITHDRAWN. PROPERTY OF N. PLUNKETT. TO BE READ OUT LOUD.\""], ["Norb", "..."], ["Ms. Quill", "Saturday, then. Ten o'clock. Shh."]]]]}}
+
+const MEDALS := {"neighbors": ["Neighborhood Watch", "Five people. I listened to ALL of it. I hardly corrected anybody.", "See all five neighbors' stories to the end."]}
+
+
+static func box() -> Dictionary:
+	return Extras.box("neighbors")
+
+
+static func at(id: String) -> int:
+	return int(box().get(id, 0))
+
+
+static func over(id: String) -> bool:
+	return at(id) >= TALES[id].parts.size()
+
+
+static func medal(id: String) -> bool:
+	return id == "neighbors" and TALES.keys().all(over)
+
+
+## The story somebody's got the next bit of, if it's time for it.
+static func ready(who: String) -> String:
+	if G.place != "pudding" or G.hero != "Norb" or G.special != "" or G.chapter < 2 or not Game.me.story.cases_open() or G.flags.has("resume"): return ""
+	if G.seconds < float(box().get("breath", 0.0)): return ""
+	for id: String in TALES:
+		if not over(id) and TALES[id].parts[at(id)][0] == who and G.seconds >= float(box().get("t_" + id, 0.0)): return id
+	return ""
+
+
+static func wants(id: String) -> bool:
+	return id.begins_with("@") and ready(id.substr(1)) != ""
+
+
+static func hello(s: Story, who: String) -> bool:
+	var id := ready(who)
+	if id == "": return false
+	var t: Dictionary = TALES[id]
+	var n := at(id)
+	var part: Array = t.parts[n]
+	var g := s.g
+	if id == "dog" and n == 4: await _bury(g)
+	g.face(g.place.folk[who], g.norb)
+	await s._case_talk(part[1])
+	if part.size() > 2:
+		g.lock()
+		var i := await g.ask(part[2])
+		g.hush()
+		g.loose()
+		box()["%s_%d" % [id, n]] = i
+		await s._case_talk(part[3][i])
+	box()[id] = n + 1
+	box()["t_" + id] = G.seconds + GAP
+	box()["breath"] = G.seconds + BREATH
+	G.nerve = minf(1.0, G.nerve + 0.1)
+	if over(id):
+		G.cred += 3
+		Sound.play("win")
+		g.ui.toast("The end: " + t.title, {"dog": "He's in the basement, by the couch. He's settling in. He hasn't moved.", "soup": "There's a new sign outside the diner. It's in my handwriting.", "hedge": "There's a gate in the hedge. It isn't level. Nobody's to touch it.", "ticket": "There are two chairs by the pumps. One of them's reserved. It's police business.", "overdue": "Story time, Saturdays at ten. There's a sign. It's got my HAT on it."}[id], UI.AMBER)
+	elif n == 0: g.ui.toast(t.title, "There's more to this. It'll keep. Say hello again in a while.", UI.AMBER)
+	else: Sound.play("clue", -8.0)
+	people(g.place)
+	G.save()
+	return true
+
+
+static func _bury(g: Game) -> void:
+	g.lock()
+	await g.ui.fade(1.0, 0.5)
+	G.flags["nb_grave"] = true
+	people(g.place)
+	await g.wait(0.3)
+	await g.ui.fade(0.0, 0.6)
+	g.loose()
+
+
+static func people(p: Place) -> void:
+	if p.key == "basement" and G.hero == "Norb" and over("dog") and not p.things.has("nb_pup"):
+		p.put("nb_pup", 3.6, 8.2, 200, {}, Places.u("nb_pup", "Dog", "\"SIT.\" ...Good boy. \"STAY.\" ...He's a GENIUS.", {"reach": 1.4}))
+		p._mark_paths()
+	if p.key != "pudding" or G.hero != "Norb" or G.special != "": return
+	var add := func(id: String, kind: String, x: float, z: float, o: Dictionary, name_: String, look: String) -> void:
+		if p.things.has(id):
+			if p.things[id].get("made", "") == str(o): return
+			p.remove(id)
+		p.put(kind, x, z, 0, o, Places.u(id, name_, look))
+		p.things[id]["made"] = str(o)
+		p._mark_paths()
+	if at("dog") >= 5 or G.did("nb_grave"):
+		var n := clampi(at("dog") - 4, 0, 3)
+		add.call("nb_dog", "nb_dog", 50.9, 33.0, {"n": n}, "Dog", ["\"DOG. HE WAS GOOD.\" There's a lamp on it. Of course there's a lamp on it.", "\"DOG. HE WAS GOOD.\" There's a lamp on it. Of course there's a lamp on it.", "He's waving. It's the wind. ...Hello, Dog.", "Fourteen puppies. They're all called Dog. They all know their NAME."][n])
+	if over("soup"):
+		add.call("nb_soup", "sign", 17.6, 64.5, {"t": ["SOUP OF\nEVERY DAY", "TODAY'S SOUP:\nHERS", "TOMATO.\nON PURPOSE."][int(box().get("soup_5", 0))], "w": 1.7, "h": 0.8, "y": 0.6, "px": 0.24, "c": "8a2f2a"}, "Wanda's sign", "That's MY handwriting. On a SIGN. And nobody's crossed it out.")
+	if over("hedge"): add.call("nb_gate", "nb_gate", 24.2, 35.0, {}, "The gate", "It's an inch and a quarter out. I've been told to LEAVE it.")
+	if over("ticket"):
+		add.call("nb_chair", "lawnchair", 33.4, 63.4, {}, "A chair for Dot", "\"RESERVED: DOT.\" There's a slush in the cup holder.")
+		add.call("nb_chair2", "lawnchair", 34.8, 63.4, {"c": "a8946c"}, "A chair for Dale", "\"RESERVED: POLICE BUSINESS.\" He's got a cushion.")
+	if over("overdue"): add.call("nb_story", "sign", 69.6, 36.2, {"t": "STORY TIME\nSATURDAYS AT 10\nWITH THE MAN IN\nTHE HAT", "w": 1.8, "h": 1.0, "y": 0.6, "px": 0.19, "c": "6a7a4a"}, "Story time", "\"WITH THE MAN IN THE HAT.\" That's ME. I'm the MAN. In the HAT.")
+
+
+static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
+	match kind:
+		"nb_dog":
+			m.size = Vector3(1.4, 0.8, 1.0)
+			var n: int = int(o.get("n", 0))
+			m.ball(Vector3(0, 0, 0), Vector3(0.6, 0.18, 0.42), Color("6a4a30"), 12).box(Vector3(0, 0.4, -0.4), Vector3(0.7, 0.55, 0.07), Color("a8845a"), 1).say(Vector3(0, 0.48, -0.36), Vector3.ZERO, "DOG", 0.2, Color("2a1c10"), "hand").say(Vector3(0, 0.3, -0.36), Vector3.ZERO, "HE WAS GOOD", 0.09, Color("2a1c10"), "hand")
+			m.cyl(Vector3(0.62, 0, -0.3), 0.1, 0.1, 0.03, Color("5a4a3a")).bar(Vector3(0.62, 0, -0.3), Vector3(0.62, 0.6, -0.3), 0.02, Color("8c9296")).cyl(Vector3(0.62, 0.55, -0.3), 0.17, 0.08, 0.2, Color("ffe0a0"), 0, 0.9).light(Vector3(0.62, 0.8, 0), Color("ffe0a0"), 0.6, 2.6)
+			if n >= 2:
+				for i in 7: m.bar(Vector3(0, 0.12, 0), Vector3(cos(i * 0.9) * 0.24, 0.42 + (i % 3) * 0.08, sin(i * 0.9) * 0.2), 0.015, Color("5a8a3a")).ball(Vector3(cos(i * 0.9) * 0.26, 0.44 + (i % 3) * 0.08, sin(i * 0.9) * 0.22), Vector3(0.1, 0.03, 0.07), Color("6aa04a"), 15)
+				m.ball(Vector3(0, 0.66, 0), Vector3(0.06, 0.05, 0.06), Color("e8d8f0"))
+			if n >= 3:
+				for i in 13: m.ball(Vector3(-0.55 + (i % 5) * 0.27, 0.12 + (i / 5) * 0.11, 0.32 - (i / 5) * 0.07), Vector3(0.11, 0.08, 0.085), Color("c8a468").darkened((i % 3) * 0.06), 15)
+		"nb_pup":
+			m.size = Vector3(0.5, 0.3, 0.4)
+			m.ball(Vector3(0, 0.05, 0), Vector3(0.3, 0.07, 0.24), Color("8a4a5a"), 15).ball(Vector3(0, 0.15, 0), Vector3(0.16, 0.11, 0.12), Color("c8a468"), 15).bar(Vector3(0.13, 0.12, 0.08), Vector3(0.13, 0.2, 0.08), 0.03, Color("c8382e")).box(Vector3(0, 0.08, 0.25), Vector3(0.2, 0.08, 0.02), Color("e8e4d8")).say(Vector3(0, 0.08, 0.265), Vector3.ZERO, "DOG", 0.07, Color("2a1c10"), "hand")
+		"nb_gate":
+			m.size = Vector3(0.2, 1.1, 1.2)
+			for z: float in [-0.62, 0.62]: m.box(Vector3(0, 0.6, z), Vector3(0.12, 1.2, 0.12), Color("e8e4d8"), 1).ball(Vector3(0, 1.24, z), Vector3(0.09, 0.09, 0.09), Color("e8e4d8"))
+			m.at(Vector3(0, 0.05, 0), Vector3(3, 0, 0))
+			for i in 5: m.box(Vector3(0, 0.5, -0.42 + i * 0.21), Vector3(0.05, 0.9, 0.13), Color("f0ece0"), 1)
+			for y: float in [0.25, 0.75]: m.box(Vector3(0.03, y, 0), Vector3(0.04, 0.09, 1.08), Color("e0dcd0"), 1)
+			m.ball(Vector3(0.07, 0.6, 0.42), Vector3(0.04, 0.04, 0.04), Color("d8b050")).at()
+		_: return false
+	return true
+
+
+## Every bit of every story, one after the other.
+static func robot(g: Game) -> void:
+	var s := g.story
+	for c: Dictionary in Cases.LIST + Chores.LIST: G.cases[c.id] = -1
+	await g.go("pudding", "square")
+	for id: String in TALES:
+		box()["t_" + id] = 0.0
+		for n: int in TALES[id].parts.size():
+			var who: String = TALES[id].parts[n][0]
+			G.seconds += GAP + 1.0
+			for k: String in TALES: # the others can wait
+				if k != id: box()["t_" + k] = G.seconds + 9999.0
+			if ready(who) != id: push_error("ROBOT FAILED: %s has nothing to say about %s" % [who, id])
+			if not wants("@" + who): push_error("ROBOT FAILED: nobody could tell that %s has" % who)
+			await s.use("@" + who)
+			if at(id) != n + 1: push_error("ROBOT FAILED: %s stuck at %d" % [id, n])
+			if ready(who) != "": push_error("ROBOT FAILED: %s doesn't stop" % who)
+			G.extra = JSON.parse_string(JSON.stringify(G.extra))
+		print("TALE ", id)
+	await g.go("basement", "room")
+	await g.go("pudding", "square")
+	for id: String in ["nb_dog", "nb_soup", "nb_gate", "nb_chair", "nb_story"]:
+		if not g.place.things.has(id): push_error("ROBOT FAILED: no " + id)
+	if not Medals.earned("neighbors"): push_error("ROBOT FAILED: no medal")

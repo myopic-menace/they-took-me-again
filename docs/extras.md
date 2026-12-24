@@ -16,6 +16,7 @@ A script in `game/extras/` hooks itself in. There's no list to add it to. Give i
 | `static func use(s: Story, id: String) -> bool` | He used something, or spoke to somebody (`"@Name"`). True if it was yours. It can `await` |
 | `static func verb(id: String) -> String` | The words on the button. Empty if it isn't yours |
 | `static func wants(id: String) -> bool` | True puts a marker over it |
+| `static func hello(s: Story, who: String) -> bool` | What somebody says when he talks to them outside a mission. True if they were yours. It can `await` |
 | `static func chat(s: Story, who: String) -> Array` | More to say to somebody: `[["Words on the button", func() -> void: ...]]`. Everybody's are in one list, so keep to one or two, and only when they make sense |
 | `const HATS := [["id", "Name", "His words", "won"]]` and `static func hat(which: String, m: Kit.Mesher, y: float) -> bool` | Hats, as in `loot.gd` and `person.gd`. Give one with `s._new_hat("id")` |
 | `const MEDALS := {"id": ["Name", "His words", "How to get it"]}` and `static func medal(id: String) -> bool` | Medals, and whether he has earned one |
@@ -32,3 +33,5 @@ Never rename or reuse a step id, case id, flag, hat, prop or place. Start ids, f
 A small game opened with `Game.play()` waits 0.7 seconds before it takes a press, so nobody starts it by accident. A page, something to read rather than to win, sets `page_only = true` in its `_init()`: then it opens at once and the pause menu doesn't offer to skip it.
 
 A title row can say what it is: `[label, what to do, 0, "a few words about it"]`. Under 150 letters, and no spoilers.
+
+Write down how your story ends in a file of your own, `docs/spoilers/<name>-SPOILERS.md`. If everybody adds to the end of `story-SPOILERS.md`, every merge gets stuck.
