@@ -183,7 +183,7 @@ func _here() -> void:
 	for h: String in place.houses:
 		edge(Rect2(place.houses[h].rect), ink, 3.0)
 	for id: String in place.folk: # everyone he knows the name of
-		if not Life.WHO.has(id):
+		if not Life.WHO.has(id) and not WeeHours.away(place.folk[id]):
 			var f: Vector3 = place.folk[id].position
 			sheet.draw_circle(spot(f.x, f.z), 4, Color("5a7a4a"))
 	var st := Game.me.story

@@ -8,6 +8,7 @@ extends RefCounted
 
 const TURN := 210.0 # seconds
 static var _part := -1 # of the day, when he last looked
+static var _wet := false # and the weather
 const FOLK := ["Mrs. Hendershot", "Sheriff Buckley", "Ms. Quill", "Kiran", "Wanda", "Dot", "Mom"]
 const NEWS := {"astir": {"when": ["card", 4], "in": "pudding", "thing": "@Mrs. Hendershot", "say": ["The town's up to something", "People fall out, and go places, whether I'm looking or not. Ask Mrs. Hendershot what I missed."], "c": "8ad0a0"}}
 const MEDALS := {"astir": ["Justice Of The Peace", "They asked for the truth. I had it WITH me.", "Find the truth in five fallings out."]}
@@ -247,7 +248,9 @@ static func tick(g: Game, _dt: float) -> void:
 		box()["next"] = G.seconds + TURN
 		turn()
 	if g.place.key != "pudding" or g.story.now.get("no_cases", false): return
-	if num("furnished") != num("turn") or _part != Hours.part(): _furnish(g)
+	if num("furnished") != num("turn") or _part != Hours.part() or _wet != wet(g):
+		_wet = wet(g)
+		_furnish(g)
 	_mutter(g)
 
 
@@ -277,24 +280,34 @@ static func free_to_go(g: Game, w: String) -> bool:
 	return g.story.goal_id() != "@" + w and g.story.case_at("@" + w) == "" and not (g.story.now.get("on", {}) as Dictionary).has("@" + w)
 
 
-static func _furnish(g: Game) -> void:
+## He's only just come in, so they can go straight where they'd be by now.
+static func settle(g: Game) -> void:
+	_part = -1
+	_furnish(g, true)
+
+
+static func wet(g: Game) -> bool: return g.weather.kind in ["rain", "storm"]
+
+
+static func _furnish(g: Game, now := false) -> void:
 	var p := g.place
 	var n := num("turn")
 	var all := true
 	for w: String in FOLK + Hours.MORE:
-		if not p.folk.has(w): continue
+		if not p.folk.has(w) or WeeHours.away(p.folk[w]) or int(p.folk[w].get_meta("up", -1)) == Hours.part(): continue
 		var o := Hours.at(w) # what time it is comes first
-		var go := not o.is_empty() and off_duty(g, w)
+		var go := not o.is_empty() and off_duty(g, w) and not (wet(g) and p.room_of(Vector3(o[0], 0, o[1])) < 0) # nobody stands about in the rain
 		if not go and w in FOLK:
 			var r := dice(w, n)
 			o = OUT[w][r.randi() % 2]
-			go = r.randf() < 0.3 and G.hour > 7.0 and G.hour < 20.5 and free_to_go(g, w)
+			go = r.randf() < 0.3 and G.hour > 7.0 and G.hour < 20.5 and not wet(g) and free_to_go(g, w)
 		var who: Person = p.folk[w]
 		if not who.has_meta("home"): who.set_meta("home", [who.position, who.rotation.y, who.pose])
 		var home: Array = who.get_meta("home")
-		var to := p.nearest_free(Vector3(o[0], 0, o[1])) if go else home[0] as Vector3
+		var to := home[0] as Vector3
+		if go: to = Vector3(o[0], 0.5, o[1]) if o[3] == "lie" else p.nearest_free(Vector3(o[0], 0, o[1])) # that's how high a bed is
 		if who.position.distance_to(to) < 0.6: continue
-		if minf(who.position.distance_to(g.norb.position), to.distance_to(g.norb.position)) < 15.0 or p.seen(who.position) and p.seen(to):
+		if not now and (minf(who.position.distance_to(g.norb.position), to.distance_to(g.norb.position)) < 15.0 or p.seen(who.position) and p.seen(to)):
 			all = false
 			continue
 		who.position = to
@@ -323,8 +336,8 @@ static func _mutter(g: Game) -> void:
 	if G.seconds < float(box().get("hush", 0.0)) or g.norb.talking > 0.0: return
 	for w: String in FOLK + Hours.MORE:
 		var who: Person = g.place.folk.get(w)
-		if who == null or not who.has_meta("out") or who.position.distance_to(g.norb.position) > 4.2: continue
-		who.face_to(g.norb.position)
+		if who == null or not who.has_meta("out") or who.position.distance_to(g.norb.position) > 4.2 or WeeHours.away(who) or not g.place.clear(who.position, g.norb.position): continue
+		if who.pose != "lie": who.face_to(g.norb.position)
 		var l: Array = who.get_meta("out")[4]
 		g.bark(l.pick_random(), who)
 		box()["hush"] = G.seconds + 22.0
@@ -380,7 +393,7 @@ static func hello(s: Story, who: String) -> bool:
 			q["told"] = true
 			g.ui.toast("%s and %s" % [q.a, q.b], "They've fallen out, over %s. The truth's somewhere in town." % _row(q.id)[1], UI.AMBER)
 		return true
-	if p.has_meta("out"):
+	if p.has_meta("out") and not Extras.wants("@" + who): # a marker over him means somebody else's file has the words
 		_sub("said")[who] = n
 		g.face(p, g.norb)
 		await g.talk(p.get_meta("out")[5])
