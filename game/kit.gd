@@ -231,6 +231,7 @@ func prop(kind: String, o := {}) -> Node3D:
 	var made: Array = meshes[key]
 	var node := show(made[0])
 	node.set_meta("size", made[1])
+	node.set_meta("kind", kind)
 	for t: Array in made[2]:
 		node.add_child(label(t[0], t[1], t[2], t[3], t[4]))
 	for l: Array in made[3]:

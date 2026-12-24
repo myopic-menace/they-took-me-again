@@ -18,6 +18,8 @@ var only: PackedStringArray = [] # --case=pie,santa plays just these, after the 
 var over := false # playing the missions over, one after the other
 var half := 0 # --half=1 to 4 plays every fourth case, and takes the others as solved, so that four can share the work
 var clumsy := false
+var looking := false # --look: what stands in what, wherever he goes
+var looked := {}
 var film := "" # folder for pictures
 var lines := 0
 var aim := ""
@@ -61,6 +63,7 @@ func _ready() -> void:
 			where = a.get_slice("=", 1).split(",") if "=" in a else PackedStringArray()
 			cases = true
 		if a == "--clumsy": clumsy = true
+		if a == "--look": looking = true
 		if a == "--tips": # the red phone
 			_tips.call_deferred()
 		if a.begins_with("--level="): # how hard he likes it
@@ -902,6 +905,15 @@ func _process(dt: float) -> void:
 			spent[1] += minf(2.0, was_at.distance_to(g.norb.position))
 		was_in = G.place
 		was_at = g.norb.position
+	if looking and g.norb and g.place:
+		var k := "%s %s %d %d %d" % [id, G.place, g.place.things.size(), g.place.folk.size(), g.place._still.get_child_count()]
+		if not looked.has(k):
+			looked[k] = 1
+			var l: Dictionary = load("res://tests/overlap.gd").check(g.place)
+			for s: String in l:
+				if not looked.has(G.place + s):
+					looked[G.place + s] = 1
+					print("LOOK %s, %s: %s" % [G.place, id, s])
 	if news and g.busy == 0 and g.norb and not offered.has("at" + id + G.place):
 		offered["at" + id + G.place] = 1
 		_offers(id)
