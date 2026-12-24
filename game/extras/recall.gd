@@ -34,6 +34,7 @@ const EARLY := "It's early days. There's a computer, there's a radio, and there'
 
 static var _of := "" # the save this is about
 static var _wait := 0.0
+static var _owed := false # he's been away, and hasn't seen the page yet
 static var _shut := {} # the cases that were closed when he last looked
 
 
@@ -46,6 +47,8 @@ static func tick(g: Game, dt: float) -> void:
 	if _of == G.path and _wait > 0.0: return
 	var now := Time.get_unix_time_from_system()
 	var gone := now - float(box().get("at", now))
+	if gone > AWAY: _owed = true
+	if _of != G.path and gone <= AWAY: _owed = false
 	if _of != G.path or gone > AWAY: # somebody else's save, or the same one after a long sleep
 		_of = G.path
 		_shut.clear()
@@ -56,7 +59,9 @@ static func tick(g: Game, dt: float) -> void:
 		if int(G.cases[k]) < 0 and not _shut.has(k):
 			_shut[k] = true
 			did(k)
-	if gone > AWAY and G.seconds > 300.0 and g.busy == 0 and g.guards.is_empty(): _show(g)
+	if _owed and G.seconds > 300.0 and g.busy == 0 and g.guards.is_empty(): # not with somebody after him
+		_owed = false
+		_show(g)
 
 
 static func did(k: String) -> void:

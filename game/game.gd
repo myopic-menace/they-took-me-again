@@ -407,6 +407,10 @@ func pause(why := "") -> void:
 		rows.insert(1, ["Skip this bit", func() -> void:
 			m_.robot = true # it knows how to finish by itself
 			back.call()])
+	elif not guards.is_empty() and story.now.has("caught") and story.tally_now() >= 3 and not story.let_by and G.special in ["", "claus"]:
+		rows.insert(1, ["Skip this bit", func() -> void:
+			back.call()
+			story.let_him_by()])
 	if not midway: rows.append(["Title screen", func() -> void: G.save(); _shut(); title()])
 	rows.append(["Quit", func() -> void:
 		if not midway: G.save()
@@ -1067,16 +1071,16 @@ func _guards(dt: float) -> void:
 				p.position += d.limit_length(minf(d.length(), q.speed * dt))
 				p.speed = q.speed
 				p.turn(atan2(d.x, d.z))
-		var reach: float = q.reach * Settings.by(0.8, 1.0) * (0.72 if norb.sneaking else 1.0) * Traits.noticed()
+		var reach: float = q.reach * Settings.by(0.8, 1.0) * (0.72 if norb.sneaking else 1.0) * Traits.noticed() * story.easier()
 		var sees := false
 		var to_me := norb.position - p.position
-		if locker == "" and busy == 0 and q.bored <= 0.0 and to_me.length() < reach:
+		if locker == "" and busy == 0 and q.bored <= 0.0 and not story.let_by and to_me.length() < reach:
 			var a := absf(angle_difference(p.rotation.y, atan2(to_me.x, to_me.z)))
 			# in beige, only somebody interesting gets noticed: running, sneaking or explaining
 			var dull: bool = G.looks.get("coat", "") == "beige" and not norb.sneaking and norb.speed < 3.2 and norb.pose != "lecture"
 			sees = not dull and (a < 0.62 or to_me.length() < 0.9) and place.clear(p.position, norb.position)
 		if sees:
-			q.saw += dt * (2.4 - to_me.length() / reach * 1.5) * Settings.by(0.65, 1.0)
+			q.saw += dt * (1.75 - to_me.length() / reach * 1.1) * Settings.by(0.65, 1.0) * story.easier() # a second and a half from the far edge, to step back in
 			if q.saw > 0.25 and not q.has("yelled"):
 				q["yelled"] = true
 				Sound.play("alert")
@@ -1102,9 +1106,9 @@ func _guards(dt: float) -> void:
 func _draw_cone(q: Dictionary, reach: float) -> void:
 	var p: Person = q.p
 	var im: ImmediateMesh = q.cone.mesh
-	q.cone.visible = p.visible
+	q.cone.visible = p.visible and not story.let_by
 	im.clear_surfaces()
-	if not p.visible:
+	if not q.cone.visible:
 		return
 	im.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
 	var c := Color(1.0, 0.85, 0.3, 0.30).lerp(Color(1.0, 0.25, 0.2, 0.5), clampf(q.saw * 1.6, 0, 1))
@@ -1138,11 +1142,11 @@ func _lecture(dt: float) -> void:
 		if on and Input.is_action_just_pressed("g_lecture"): Flock.honk(self)
 		return
 	var best: Person = null
-	var far := 2.9
+	var far := 3.6 # a guard can hear him from a little farther off
 	if on:
 		for n: String in place.folk:
 			var p: Person = place.folk[n]
-			if p.pose != "asleep" and p.position.distance_to(norb.position) < far and place.clear(norb.position, p.position):
+			if p.pose != "asleep" and p.position.distance_to(norb.position) < (minf(far, 3.6) if not guards.is_empty() and guards.any(func(q: Dictionary) -> bool: return is_same(q.p, p)) else minf(far, 2.9)) and place.clear(norb.position, p.position):
 				far = p.position.distance_to(norb.position)
 				best = p
 	if not on:

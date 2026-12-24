@@ -65,7 +65,7 @@ const TALK := {
 	},
 }
 ## His own forecasts, once WPUD has given him the job.
-const FORECAST := {"rain": ["Wet. I TOLD you.", "It's coming down. Everything does, in the end.", "Rain. Bag your hats."], "storm": ["Loud, with some very sharp light.", "Stay in. I'm not in. Do as I SAY.", "The sky's having a row with itself."], "fog": ["I can't see it, so I can't say.", "Grey. All the way down.", "Fog. If you can read this, you're too close to the radio."], "nuggets": ["Oh my GOD.", "Golden, with a light breading."]}
+const FORECAST := {"rain": ["Wet. I TOLD you.", "It's coming down. Everything does, in the end.", "Rain. Bag your hats."], "storm": ["Loud, with some very sharp light.", "Stay in. I'm not in. Do as I SAY.", "The sky's having a row with itself."], "fog": ["I can't see it, so I can't say.", "Gray. All the way down.", "Fog. If you can read this, you're too close to the radio."], "nuggets": ["Oh my GOD.", "Golden, with a light breading."]}
 
 static var force := "" # for tests and pictures
 var g: Game
@@ -126,7 +126,7 @@ func _ready() -> void:
 ## What it ought to be doing now.
 func due() -> String:
 	if force != "": return force
-	if G.special != "" or G.hero != "Norb" or Dreams.on != "" or not G.did("files") or g.place == null: return ""
+	if G.special != "" or G.hero != "Norb" or Dreams.on != "" or not G.did("files") or g.place == null or g.place.snow: return ""
 	if g.story.now.get("no_cases", false) or g.story.now.has("tick") or not g.guards.is_empty(): return ""
 	var n := int(G.seconds / SLOT)
 	if fmod(G.seconds, SLOT) > SPELL or n % 5 == 0: return ""

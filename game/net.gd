@@ -104,7 +104,7 @@ static func page(id: String) -> Dictionary:
 				["h", "Recent sightings", "5a2a2a"], ["p", "Pudding Falls: one trilby, black. Rarely in daylight. Do not approach. He'll TALK.\n\nPudding Falls: a goose in a boater. Unconfirmed. Afraid.\n\nCleveland: a hat. That's all we got. The spotter cried."],
 				["a", "The Hat Owner's Pledge", "pledge"]]}
 		"pledge":
-			return {"url": "www.brimwatch.web/pledge", "bg": "e0dcd0", "b": [["h", "THE PLEDGE", "5a2a2a"], ["p", "I will not call it a fedora.\nI will not let others call it a fedora.\nI will correct them gently.\nI will correct them again.\nI will correct them through the letterbox.\n\nI will take it off for funerals, swimming, and Mom."], ["a", "Tip out", "brimwatch"]]}
+			return {"url": "www.brimwatch.web/pledge", "bg": "e0dcd0", "b": [["h", "THE PLEDGE", "5a2a2a"], ["p", "I will not call it a fedora.\nI will not let others call it a fedora.\nI will correct them gently.\nI will correct them again.\nI will correct them through the mail slot.\n\nI will take it off for funerals, swimming, and Mom."], ["a", "Tip out", "brimwatch"]]}
 		"gascast":
 			return {"url": "www.swampgas.gov.web", "bg": "dce8d0", "b": [
 				["h", "SWAMP GAS FORECAST", "4a6a2a"], ["c", "An official website of the gas. Kept up by GasMan_Dale", "4a5a3a"], ["pic", "gas", 150],

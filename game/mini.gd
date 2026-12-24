@@ -626,6 +626,7 @@ class Board extends Mini:
 	var first := -1
 	var said := "Pick two things that go together."
 	var glow_ := 0.0
+	var _at := 0 # which one what he said was about
 	const NOPE := ["No. That's crazy. And I know crazy.", "I pinned it. I stared at it. I unpinned it.", "Those two have never met.", "Even the forum wouldn't buy that.", "My string is wasted on this."]
 
 	func auto() -> void:
@@ -694,6 +695,9 @@ class Board extends Mini:
 
 	func step(dt: float) -> void:
 		glow_ = maxf(0.0, glow_ - dt * 0.6)
+		if at_ != _at: # he's gone on to look at another
+			_at = at_
+			said = ""
 
 	func _draw() -> void:
 		frame("THE BOARD", "%s picks a clue, then another.  %s turns the page.  %s closes.  Thoughts: %d of %d" % [Controls.key("use"), Controls.key("next"), Controls.key("back"), G.thoughts.size(), G.THOUGHTS.size()])
@@ -722,8 +726,7 @@ class Board extends Mini:
 		if G.clues.is_empty():
 			middle(area.get_center(), "Nothing yet. The string is ready.", 26, Color("2a2420"), Kit.hand)
 		var more := said
-		if first < 0 and at_ < G.clues.size() and said.begins_with("Pick"):
-			more = G.CLUES[G.clues[at_]][1]
+		if at_ < G.clues.size() and (said == "" or said.begins_with("Pick")): more = G.CLUES[G.clues[at_]][1]
 		draw_multiline_string(Kit.hand, area.position + Vector2(28, 468), more, HORIZONTAL_ALIGNMENT_CENTER, 824, 22, 2, UI.TEXT)
 
 

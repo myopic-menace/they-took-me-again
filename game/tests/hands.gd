@@ -520,6 +520,21 @@ func sneaking() -> void:
 		check(g.locker != "" and not g.norb.visible, "A hides him in a locker")
 		await press(JOY_BUTTON_A)
 		check(g.locker == "" and g.norb.visible, "and lets him out")
+	for i in 5: # over and over, and it gets kinder
+		var was := g.story.tally_now()
+		g.story.caught()
+		await frames(4)
+		for k in 6:
+			await read_on()
+			await frames(30)
+			if g.busy == 0: break
+		if g.story.tally_now() != was + 1: check(false, "he's counting how often he's caught")
+	check(g.busy == 0 and g.story.easier() < 0.9, "they see less of him after a few times")
+	g.story.let_him_by()
+	q = g.guards[0]
+	g.norb.position = g.place.nearest_free(q.p.position + q.p.facing() * 1.4)
+	await frames(150)
+	check(g.alarm == 0.0 and g.busy == 0, "and once they've let him by, nobody sees him")
 
 
 func saving() -> void:
