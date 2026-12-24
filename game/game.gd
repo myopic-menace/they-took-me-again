@@ -36,7 +36,6 @@ var _light_to := 14.0
 var _mood_t := 0.0
 var _idle := 0.0
 var _bounce := 0.0
-var _peek := 0.0
 var _title: Mini
 var _beam: MeshInstance3D
 var _past := false
@@ -417,6 +416,7 @@ func go(which: String, spot: Variant, turn := 45.0, quick := false) -> void:
 	hold = false
 	ui.banner("", Color.WHITE)
 	norb = Person.make(G.hero, norb_look())
+	norb.show_through()
 	place.add_child(norb)
 	norb.position = place.nearest_free(at)
 	norb.turn(deg_to_rad(turn), true)
@@ -1084,8 +1084,6 @@ func _process(dt: float) -> void:
 		to += norb.facing() * minf(norb.speed, 3.0) * 0.18
 	stage.focus = stage.focus.lerp(to, 1.0 - exp(-dt * 5.0))
 	RenderingServer.global_shader_parameter_set("player_at", norb.position)
-	_peek = move_toward(_peek, 1.0 if place.inside < 0 else 0.0, dt * 4.0)
-	RenderingServer.global_shader_parameter_set("peek", _peek)
 	torch.light_energy = lerpf(torch.light_energy, (3.0 if G.did("torch_on") else 0.0) * (1.0 if sin(Time.get_ticks_msec() * 0.011) > -0.985 else 0.4), 0.3)
 	torch.visible = torch.light_energy > 0.05
 	halo.position = norb.position + Vector3(0, 1.3, 0) + stage.cam.global_basis.z * 1.9

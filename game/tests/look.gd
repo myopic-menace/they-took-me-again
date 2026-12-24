@@ -34,12 +34,12 @@ func _ready() -> void:
 		st.show_place(p)
 		var at := Vector3(f[1].get_slice(",", 0).to_float(), 0, f[1].get_slice(",", 1).to_float())
 		var norb := p.person("Norb", at.x, at.z, 45)
+		norb.show_through()
 		p.enter(at)
 		for k in 14: p.tick(0.1, at)
 		if f.size() > 4: p.reveal()
 		st.light(f[2].to_float())
 		RenderingServer.global_shader_parameter_set("player_at", at)
-		RenderingServer.global_shader_parameter_set("peek", 1.0)
 		st.want_zoom = f[3].to_float(); st.zoom = st.want_zoom; st.focus = at + Vector3(0, 0.8, 0)
 		for k in 4: await get_tree().process_frame
 		await RenderingServer.frame_post_draw
