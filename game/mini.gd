@@ -945,6 +945,7 @@ class Board extends Mini:
 					return
 				G.thoughts.append(th[2])
 				G.cred += 5
+				_wrong = 0
 				said = th[3]
 				glow_ = 1.0
 				Sound.play("clue")

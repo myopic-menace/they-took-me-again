@@ -249,6 +249,7 @@ func _enter(fresh := false) -> void:
 		g.ui.fade(0.0, 0.5)
 	g.ui.goal(s.get("goal", ""), s.get("sub", ""))
 	_busy_enter = false
+	if G.chapter > had and had > 0: Standing.chapter()
 	if away != "" and Clues.away() != away: _got(away) # back from a mission, and now he knows
 	Pace.look_round(self, G.chapter > had and had > 0)
 	if _enough() and not s.has("no_cases"): await _to_the_board() # a save that was there already
@@ -735,17 +736,9 @@ func _case(k: String) -> void:
 	G.cases[k] = -1
 	Plus.shut(k, first)
 	if G.follow == k: G.follow = Pace.after(k)
-	G.cred += 5
 	G.listeners += int(c.get("listeners", 0))
-	if c.has("gift") and c.gift not in G.owned:
-		G.owned.append(c.gift)
-	Sound.play("win")
-	g.ui.toast("CASE CLOSED: " + c.title, c.truth, UI.AMBER)
-	g.ui.toast("Loose end. I know this one" if G.did("party") else "Loose end. That's %d up on The Board" % ends().size() if ENDS.has(k) and not G.cases.has("last") and ends().size() > 1 else "Loose end", c.end, Color("ff8a7a"))
 	G.flags["case_" + k] = true
-	if Cases.closed() == 1:
-		g.ui.toast("You're in the paper", "The Pudding Post prints a front page for every case. The box is on Maple Street, by the town square.")
-	Traits.learn("detect", 10.0)
+	await Standing.close(self, c, first)
 	Pace.look_round(self)
 	if Track.now() == "" and Track.choice(): g.ui.toast("Nothing's being tracked", "%s: pick the next one, in The Files." % Controls.key("board"), UI.GREEN)
 	if _enough(): await _to_the_board()
