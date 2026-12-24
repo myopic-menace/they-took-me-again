@@ -154,7 +154,7 @@ class Page extends Mini:
 		var n := maxi(1, rows().size())
 		if e.is_action_pressed("g_down"): at_ = (at_ + 1) % n
 		elif e.is_action_pressed("g_up"): at_ = (at_ + n - 1) % n
-		elif e.is_action_pressed("g_next") or e.is_action_pressed("g_right") or e.is_action_pressed("g_left"):
+		elif e.is_action_pressed("g_next") or e.is_action_pressed("g_prev") or e.is_action_pressed("g_right") or e.is_action_pressed("g_left"):
 			get_viewport().set_input_as_handled()
 			flip_page()
 		elif e.is_action_pressed("g_use"):
@@ -237,6 +237,7 @@ class Page extends Mini:
 			var on := shop == (k == 1)
 			draw_rect(tab(k), Color("c8b48a") if on else Color("ded4b8"))
 			middle(tab(k).position + Vector2(98, 25), ["Chores", "Rewards"][k], 24, ink if on else ink.lightened(0.35), Kit.bold)
+		out_at("%s%s Turn over     %s Close" % [Controls.key("prev"), Controls.key("next"), Controls.key("back")], area.end - Vector2(20, 16), ink)
 		var l := rows()
 		at_ = mini(at_, maxi(0, l.size() - 1))
 		if top + SHOWN < l.size():
@@ -270,8 +271,13 @@ class Page extends Mini:
 			draw_multiline_string(Kit.ui, x + Vector2(18, 240), n.get("hint", "Thank you, sweetheart. Love, Mom."), HORIZONTAL_ALIGNMENT_LEFT, 374, 22, 4, ink)
 		elif said != "":
 			draw_multiline_string(Kit.hand, x + Vector2(18, 262), said, HORIZONTAL_ALIGNMENT_LEFT, 374, 24, 3, Color("a83028"))
-		var use_ := ("%s puts it on or takes it off" if it[4] == "hat" and it[0] in G.owned else "%s buys it") if shop else "%s tracks the chore, or drops it"
-		middle(Vector2(area.get_center().x, area.end.y - 20), "%s.  Left and right turn the page.  %s closes." % [use_ % Controls.key("use"), Controls.key("back")], 21, ink.lightened(0.2))
+		var use_ := ""
+		if not shop: use_ = "Tracking it. Drop it" if G.follow == it.id else "Track this one" if int(G.cases.get(it.id, 0)) >= 0 else ""
+		elif it[0] not in G.owned: use_ = "Buy it"
+		elif it[4] == "hat": use_ = "Take it off" if G.looks.get("pick", "") == it[0] else "Put it on"
+		if use_ != "":
+			draw_rect(Rect2(x + Vector2(0, 338), Vector2(410, 34)), Color("3a6a3a"))
+			text(x + Vector2(12, 362), "%s %s" % [Controls.key("use"), use_], 21, Color("f4efdc"), Kit.bold)
 
 	func _star(p: Vector2, r: float, c: Color) -> void:
 		var pts := PackedVector2Array()

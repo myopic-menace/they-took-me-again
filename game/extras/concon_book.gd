@@ -103,6 +103,7 @@ class Book extends Mini:
 		get_viewport().set_input_as_handled()
 
 	func _draw() -> void:
+		corner = false # there's something there already
 		frame("THE AUTOGRAPH BOOK", "%s turns the page   %s to leave" % [Controls.key("move"), Controls.key("back")])
 		draw_string(Kit.bold, area.position + Vector2(400, 40), "%d of %d" % [ConBook.got().size(), ConBook.PAGES.size()], HORIZONTAL_ALIGNMENT_RIGHT, 456, 23, UI.AMBER)
 		var paper := Rect2(area.position + Vector2(24, 60), Vector2(832, 436))
