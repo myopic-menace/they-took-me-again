@@ -149,6 +149,7 @@ func _opening() -> void:
 	var s := g.story
 	if not Pace.new_game(): fail("this isn't a new game")
 	G.flags["files"] = true
+	await _trash()
 	var most := 0
 	for i in s.steps.size():
 		if s.steps[i].has("aside") or s.steps[i].get("hero", "Norb") != "Norb": continue
@@ -176,6 +177,24 @@ func _opening() -> void:
 	print("%d cases, %d at once at most" % [n + 1, most])
 	print("ROBOT DONE")
 	Game.leave()
+
+
+## The very first chore, during the very first case: with Mom's chart read, whichever can he's at, followed or not.
+func _trash() -> void:
+	var was := [G.cases.duplicate(), G.follow, G.points, G.looked.duplicate()]
+	G.flags["files"] = true
+	g.story.now = g.story.steps[g.story.index("pie")]
+	G.looked["chart"] = true
+	await g.go("pudding", "porch")
+	for can: String in ["normbin", "x_bin_67_334"]:
+		for follow: String in ["pie", "c_trash"]:
+			G.cases.erase("c_trash")
+			G.follow = follow
+			if g.story.verb(can) != "Take the trash out": fail("%s says %s, following %s" % [can, g.story.verb(can), follow])
+			await g.story._use(can)
+			if int(G.cases.get("c_trash", 0)) != -1: fail("the trash is still there: %s, following %s" % [can, follow])
+			if follow == "pie" and G.follow != "pie": fail("the trash made him forget the pie")
+	G.cases = was[0]; G.follow = was[1]; G.points = was[2]; G.looked = was[3]
 
 
 func _fresh() -> Array:

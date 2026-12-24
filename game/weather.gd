@@ -313,22 +313,33 @@ func _umbrella(p: Person) -> void:
 	p.add_child(n)
 
 
-## A bread bag, over the hat. It's got dots on.
+## A bread bag, over the hat. It's see-through, so nobody takes it for a hat of its own, and there's a twist tie on top.
 func _bag() -> void:
-	var m := Kit.Mesher.new()
-	var tall := 0.5 if g.norb.look.hat == "doublefedora" else 0.36
-	m.at(Vector3(0, 0.255, -0.01), Vector3(-6, 0, 3)).cyl(Vector3.ZERO, 0.25, 0.215, 0.07, Color("e8ecf0"), 15, 0, 14).cyl(Vector3(0, 0.07, 0), 0.2, 0.145, tall - 0.2, Color("f2f5f8"), 15, 0, 14)
-	m.ball(Vector3(0, tall - 0.13, 0), Vector3(0.145, 0.05, 0.145), Color("f2f5f8"), 15).ball(Vector3(0.02, tall - 0.05, -0.02), Vector3(0.035, 0.05, 0.035), Color("c83a3a"))
-	for i in 11:
-		var a := i * 2.4
-		var y := 0.05 + (i % 4) * 0.045
-		var r := lerpf(0.21, 0.15, y / (tall - 0.13))
-		m.ball(Vector3(cos(a) * r, y + 0.02, sin(a) * r), Vector3(0.03, 0.03, 0.03), [Color("d83a3a"), Color("f0c030"), Color("3a6ad8")][i % 3])
-	var n := Kit.show(m.at().done())
+	var tall := 0.42 if g.norb.look.hat == "doublefedora" else 0.27
+	var tilt := Vector3(-6, 0, 3)
+	var film := Kit.Mesher.new()
+	film.at(Vector3(0, 0.235, -0.01), tilt).cyl(Vector3.ZERO, 0.265, 0.25, 0.07, Color.WHITE, 0, 0, 14).cyl(Vector3(0, 0.07, 0), 0.25, 0.19, tall - 0.12, Color.WHITE, 0, 0, 14)
+	film.cyl(Vector3(0, tall - 0.05, 0), 0.19, 0.035, 0.07, Color.WHITE, 0, 0, 14)
+	var n := Kit.show(film.at().done())
+	var m := StandardMaterial3D.new()
+	m.albedo_color = Color(0.86, 0.93, 1.0, 0.34)
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_PER_VERTEX
+	n.material_override = m
+	n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	n.name = "bag"
-	n.set_instance_shader_parameter("dry", 0.94)
+	var knot := Kit.Mesher.new()
+	knot.at(Vector3(0, 0.235, -0.01), tilt).cyl(Vector3(0, tall, 0), 0.045, 0.045, 0.045, Color("f0c030"), 0, 0, 8) # the tie
+	knot.cyl(Vector3(0, tall + 0.045, 0), 0.03, 0.12, 0.1, Color("f2f5f8"), 15, 0, 7) # and the end of the bag, sticking up
+	var k := Kit.show(knot.at().done())
+	k.set_instance_shader_parameter("dry", 0.94)
+	n.add_child(k)
 	g.norb._head.add_child(n)
-	Sound.play("rustle", -10.0)
+	if g.busy == 0 and not g.robot and not G.looked.has("wx_bag"): # it may have begun while he was indoors, where he'd nothing to say about it
+		G.looked["wx_bag"] = 1
+		g.bark("Bread bag's on. It's not a new HAT. It's my hat, in a BAG.")
+	Sound.play("rustle", -14.0)
+
 
 
 # ---------------------------------------------------------------- nuggets
