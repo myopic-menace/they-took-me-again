@@ -33,6 +33,8 @@ A script in `game/extras/` hooks itself in. There's no list to add it to. Give i
 
 What has to be remembered goes in `Extras.box("yourname")`, a dictionary that's saved with everything else. Read it with `.get(key, default)`. After a save, whole numbers come back as 1.0 and keys as text.
 
+How somebody in town feels about him is `Astir.likes("Wanda")`, from -3 to 3, and `Astir.nudge("Wanda", 1)` changes it. `Astir.note("...")` puts a line in what Mrs. Hendershot tells him he missed. Sandbox mode's sliders are `Astir.dial("strange")`, `"nosy"` and `"unlucky"`: 1 is ordinary. `Astir.seed_()` is this town's own number, to shuffle with. Something new that can happen to him in the street goes in `trouble.gd`; `tests/trouble.tscn -- --play` has somebody ordinary try each of them twenty times.
+
 Never rename or reuse a step id, case id, flag, hat, prop or place. Start ids, flags and props with your own prefix.
 
 Nothing new may turn up all at once. `pace.gd` tells him about one thing at a time, when he's free and it's been quiet, with minutes in between, so don't call `toast` to say that a feature exists: put it in `NEWS`. `when` is a step of the main story, or how many closed cases do instead, whichever comes first. Before that `Pace.open("xx")` is false, so ask it in your `ready()`. Leave `when` out if you've got a rule of your own. `in` is the place he has to be in, `thing` is what has to be there to see, and `after` is `[box, key]`, something he has to have done. A save from before `pace.gd` has everything open, as it always did.
