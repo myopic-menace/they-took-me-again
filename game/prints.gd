@@ -136,8 +136,8 @@ const LIST := {
 		"\"Trust no lawn.\" And it's facing STEVE'S. So she knows. Mrs. Hendershot knows about the lawns."],
 }
 
-static var paper: StandardMaterial3D
-static var margin: StandardMaterial3D
+static var paper: ShaderMaterial
+static var margin: ShaderMaterial
 
 
 ## Pins up whatever belongs in this place. Called just before it's finished.
@@ -159,23 +159,12 @@ static func hang(p: Place) -> void:
 
 static func _sheet(r: Rect2) -> MeshInstance3D:
 	if paper == null:
-		paper = StandardMaterial3D.new()
-		paper.albedo_texture = Art.pic("prints")
-		paper.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-		paper.roughness = 1.0
-		paper.metallic_specular = 0.0
-		paper.emission_enabled = true # a little light of its own, or it's only a dark patch on a dark wall
-		paper.emission = Color.WHITE
-		paper.emission_operator = BaseMaterial3D.EMISSION_OP_MULTIPLY
-		paper.emission_texture = paper.albedo_texture
-		paper.emission_energy_multiplier = 0.2
-		margin = StandardMaterial3D.new()
-		margin.albedo_color = Color("e9e2cf")
-		margin.roughness = 1.0
-		margin.metallic_specular = 0.0
-		margin.emission_enabled = true
-		margin.emission = Color("e9e2cf")
-		margin.emission_energy_multiplier = 0.2
+		paper = ShaderMaterial.new()
+		paper.shader = load("res://shaders/paper.gdshader")
+		paper.set_shader_parameter("sheet", Art.pic("prints"))
+		margin = ShaderMaterial.new()
+		margin.shader = paper.shader
+		margin.set_shader_parameter("paint", Color("e9e2cf"))
 	var k := 0.82 / 128.0
 	var w := r.size.x * k / 2
 	var h := r.size.y * k / 2

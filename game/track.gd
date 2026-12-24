@@ -23,6 +23,7 @@ static func now() -> String: return G.follow if G.follow != "" else STORY if sto
 
 
 static func pick(id: String) -> void:
+	if Game.me: Game.me.errand = []
 	G.follow = "" if id == STORY else id
 	if id == STORY: G.flags["track_story"] = true
 	else: G.flags.erase("track_story")
@@ -41,12 +42,11 @@ static func waiting() -> bool:
 ## The case that turned into the mission he's in the middle of.
 static func _mission() -> Dictionary:
 	var s := Game.me.story
-	if not s.now.get("aside", false): return {}
-	var mine := str(s.now.id).get_slice("_", 0)
+	var mine := str(s.now.get("id", "")).get_slice("_", 0) # nothing yet, before the game starts
 	for c: Dictionary in Cases.LIST:
 		for q: Dictionary in c.get("stops", []):
 			if str(q.get("story", "")).get_slice("_", 0) == mine: return c
-	return {"title": "The mission I'm on"}
+	return {"title": "The mission I'm on"} if s.now.get("aside", false) else {}
 
 
 static func title(id: String) -> String:

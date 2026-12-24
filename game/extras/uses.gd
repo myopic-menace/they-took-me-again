@@ -163,29 +163,6 @@ static func thing(id: String) -> Dictionary:
 	return {"name": w[0], "words": w[1], "say": (STORY.get(id, "") as String).format({"photo": Controls.key("photo"), "torch": Controls.key("torch")}), "to": []}
 
 
-# ================================================================ taking it there
-
-## Whether there's a way to it from here, the same way as the map's shortcut.
-static func can_go(to: Array) -> bool:
-	var g := Game.me
-	if to.is_empty() or not g.shortcuts(): return false
-	return g.story.target(to[1]) != null if G.place == to[0] else not g.story.trip_to(to[0], to[1]).is_empty()
-
-
-## He's put the coat away, and he's off.
-static func go(to: Array) -> void:
-	var g := Game.me
-	if not can_go(to): return
-	g.lock()
-	await g.say("Norb", "Go there now?" if to[2] == "there" else "%s. Go there now?" % to[2])
-	var i := await g.ask(["Go there now", "Not yet"])
-	g.hush()
-	g.loose()
-	if i != 0 or not can_go(to): return
-	if G.place == to[0]: await g.hurry(to[1])
-	else: await g.far(to[0], to[1])
-
-
 # ================================================================ the robot
 
 static func robot(g: Game) -> void:
@@ -248,7 +225,7 @@ static func robot(g: Game) -> void:
 		coat.top = maxi(0, i / 4 - 3)
 		for k in 5: await g.get_tree().process_frame # long enough for tools/check_text.sh to read it
 		if coat.does() == "": bad.call("A does nothing on " + str(l[i]))
-		if of(l[i]).kind != "EAT" and coat.does() != "Take it there":
+		if of(l[i]).kind != "EAT" and coat.does() != "Show me the way":
 			await coat.choose()
 			if coat.said == "": bad.call("A says nothing on " + str(l[i]))
 	coat.turn(0)
@@ -270,12 +247,10 @@ static func robot(g: Game) -> void:
 	G.cases = was[2]
 	G.owned = was[3]
 	G.flags = was[4]
-	# and off to the bench with it
+	# and the way to the bench with it
 	G.flags["been_basement"] = true
 	Workshop.people(g.place)
-	if can_go(["basement", "ws_book", "Dad's workbench"]):
-		g.story.right = 0
-		await go(["basement", "ws_book", "Dad's workbench"])
-		g.story.right = -1
-		if G.place != "basement": bad.call("he didn't get to the bench")
+	g.lead(["basement", "ws_book", "Dad's workbench"])
+	if g.errand.is_empty() or not g.place.things.has(g._errand()): bad.call("the arrow doesn't know the way to the bench")
+	g.errand = []
 	print("USES: ", Loot.FINDS.size(), " finds, ", G.ITEMS.size(), " of the story's, every one says what it's for. At ", G.place)

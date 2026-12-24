@@ -927,11 +927,13 @@ class Plan extends Mini:
 		text(at + Vector2(0, y + 34), "%d Good Boy Point%s" % [G.points, "" if G.points == 1 else "s"], 20, UI.AMBER)
 		text(at + Vector2(200, y + 34), "$%d" % Purse.cash(), 22, Purse.GREEN, Kit.bold)
 		var words: String = said if said != "" else l[at_][4]
-		draw_multiline_string(Kit.hand, at + Vector2(0, y + 82), words, HORIZONTAL_ALIGNMENT_LEFT, 270, 23, 6, Color("ff9a8a") if said != "" else Color("f0f4f8"))
+		var px := 23
+		while px > 16 and Kit.hand.get_multiline_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, 270, px).y > (100.0 if l[at_][0] == "paint" else 118.0): px -= 1 # all of it, over what's at the bottom
+		draw_multiline_string(Kit.hand, at + Vector2(0, y + 82), words, HORIZONTAL_ALIGNMENT_LEFT, 270, px, 6, Color("ff9a8a") if said != "" else Color("f0f4f8"))
 		if l[at_][0] == "paint": # a bit of it, to look at
 			var q := Paint.find(l[at_][1])
-			draw_rect(Rect2(area.position + Vector2(574, 424), Vector2(266, 46)), Color(q[3]))
-			middle(area.position + Vector2(707, 454), q[1], 18, Color("1c1a1e") if Color(q[3]).get_luminance() > 0.3 else Color("f0ece0"), Kit.bold)
+			draw_rect(Rect2(area.position + Vector2(574, 444), Vector2(266, 32)), Color(q[3]))
+			middle(area.position + Vector2(707, 466), q[1], 18, Color("1c1a1e") if Color(q[3]).get_luminance() > 0.3 else Color("f0ece0"), Kit.bold)
 		if l[at_][0] in ["thing", "buy", "cash"]:
 			var q := Lair.find(l[at_][1])
 			if q: text(area.position + Vector2(574, 470), "Majesty %d  Comfort %d  Weird %d%s" % [q[4], q[5], q[6], "  Stuffy %+d" % q[7] if q[7] != 0 else ""], 16, Color("a8c4e0"))

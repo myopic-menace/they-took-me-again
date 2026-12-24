@@ -231,7 +231,7 @@ static func _parting(lost: int) -> String:
 # ================================================================ starting one
 
 static func chat(s: Story, who: String) -> Array:
-	if G.hero != "Norb" or G.chapter < 2 or not Pace.open("debate") or not s.g.can_hurry() or not s.g.place.folk.has(who) or who.begins_with("Guard"): return []
+	if G.hero != "Norb" or G.chapter < 2 or not Pace.open("debate") or not s.g.at_large() or not s.g.place.folk.has(who) or who.begins_with("Guard"): return []
 	return [["Well, ACTUALLY... (debate)", Debate.start.bind(s, who)]]
 
 
