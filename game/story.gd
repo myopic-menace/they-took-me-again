@@ -363,7 +363,7 @@ func _use(id: String) -> void:
 			elif at_least("beds"): await _travel("east", "bus")
 			else: g.bark("The Number 9. It goes to Route 9. There's nothing out there but mattresses. That's how they WANT it.")
 		"busback", "mallbus", "hillbus", "lakebus", "fairbus", "schoolbus":
-			if now.has("no_cases") and G.place == "school":
+			if now.has("no_cases") and G.place == "school" and now.place == "school": # another evening he can come and go
 				g.bark("Not until I've got it. I've waited SIXTEEN YEARS.")
 				return
 			if at_least("board"): await _bus()

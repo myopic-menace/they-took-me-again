@@ -188,7 +188,7 @@ func steps() -> Array:
 				g.place.unlock("fj_d5")
 				s.done("fj_keyed")}},
 
-	{"id": "fj_beams", "aside": true, "no_cases": true, "place": "museum", "back": "office", "goal": "Get past the lasers", "sub": "The East Corridor. Five beams. They MOVE. I've trained for this, with a mop.", "at": func() -> String: return "fj_d6x", "need": ["fj_past"],
+	{"id": "fj_beams", "aside": true, "no_cases": true, "place": "museum", "back": "office", "goal": "Get past the lasers", "sub": "The East Corridor. Five beams. They MOVE, and they take turns BLINKING. I've trained for this, with a mop.", "at": func() -> String: return "fj_d6x", "need": ["fj_past"],
 		"cast": func() -> void:
 			folk()
 			_watch(),
@@ -248,13 +248,21 @@ func _beams(dt: float) -> void:
 		var z: float = BEAMS[i][0] + sin(t * BEAMS[i][2]) * BEAMS[i][1]
 		var n: Node3D = g.place.things["fj_beam%d" % i]["node"]
 		n.position.z = z
+		if g.place.things.has("fj_posts%d" % i): g.place.things["fj_posts%d" % i]["node"].position.z = z
+		var left := beam_off(i) # nobody can walk through one that's on, so each one goes out in turn
+		n.visible = left <= 0.0 or (left < 0.35 and fmod(left, 0.14) > 0.07)
 		var me := g.norb.position
-		if hurt <= 0.0 and me.x > 42.2 and me.x < 47.8 and absf(me.z - z) < 0.3 and not G.did("fj_past") and not g.robot:
+		if hurt <= 0.0 and left <= 0.0 and me.x > 42.2 and me.x < 47.8 and absf(me.z - z) < 0.3 and not G.did("fj_past") and not g.robot:
 			hurt = 1.6
 			Sound.play("beepbeep")
 			g.stage.shake = 0.25
 			g.norb.position = g.place.nearest_free(Vector3(43.8, 0, 28.6))
 			g.bark(["It GOT me! ...It tickled.", "Right in the KNEE.", "That's not a burn. That's FLUFF. Is that FLUFF?", "Again. From the top. Like the MOP.", "My shin's been VAPORIZED. ...No. It's there."].pick_random())
+
+
+## How long this beam stays out, or 0 while it's on. The gaps run up the corridor at a walk.
+func beam_off(i: int) -> float:
+	return maxf(0.0, Settings.by(2.4, 1.9) - fposmod(t - i, 4.0))
 
 
 func _label() -> void:

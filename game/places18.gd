@@ -67,7 +67,9 @@ static func museum(p: Place) -> void:
 	p.put("waitbench", 41.2, 12.6, 270)
 	p.put("filing", 31.0, 16.8, 180)
 	# ---- the corridor
-	for i in 5: p.put("fj_beam", 45.1, 26.1 - i * 2.2, 0, {}, u("fj_beam%d" % i, "A beam", "", {"free": true, "reach": 0.0}))
+	for i in 5:
+		p.put("fj_beam", 45.1, 26.1 - i * 2.2, 0, {}, u("fj_beam%d" % i, "A beam", "", {"free": true, "reach": 0.0}))
+		p.put("fj_posts", 45.1, 26.1 - i * 2.2, 0, {}, u("fj_posts%d" % i, "A beam", "", {"free": true, "reach": 0.0}))
 	p.put("rs_none", 46.6, 15.6, 0, {}, u("fj_d6x", "A plaque", "", {"free": true, "reach": 1.8}))
 	p.put("fj_plaque", 47.2, 14.1, 0, {}, {"free": true})
 	p.put("fj_safe", 45.0, 14.35, 0, {}, u("fj_safe", "The vault door", "", {"reach": 2.0}))
