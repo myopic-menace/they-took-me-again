@@ -636,6 +636,7 @@ func _air() -> void:
 			g.story.right = 0
 			await g.story.use("radio")
 			g.story.right = -1
+		if g.busy > 0: fail("he's stuck at the microphone after " + s.id)
 		if not G.did(s.id):
 			fail("the show didn't go on: " + s.id)
 			return
