@@ -210,7 +210,8 @@ const TITLES := [[0, "Unheard"], [1, "Man With A Point"], [3, "Town Pedant"], [6
 const START := 12
 
 
-const MEDALS := {"db_ten": ["The Golden Footnote", "Ten people. I was right at ALL of them.", "Win a debate with ten different people."], "db_combos": ["The Full Repertoire", "Eight ways to say the same thing. The thing's \"no\".", "Find the first eight combos."], "db_mic": ["Headliner", "Ten in a row. They had to turn the LIGHTS off.", "Out-argue ten people in a row at the open mic."]}
+const MEDALS := {"db_ten": ["The Golden Footnote", "Ten people. I was right at ALL of them.", "Win a debate with ten different people."], "db_combos": ["The Full Repertoire", "Eight ways to say the same thing. The thing's \"no\".", "Find the first eight combos."], "db_mic": ["Headliner", "Ten in a row. They had to turn the LIGHTS off.", "Out-argue ten people in a row at the open mic."],
+	"db_cup": ["The County Cup", "The handle's loose. It's ALWAYS been loose.", "Win the cup at the open mic."]}
 
 const FIRST := [["Norb", "Well..."], ["Norb", "...ACTUALLY."]]
 ## What he says walking away: [won, lost].
@@ -339,6 +340,7 @@ static func topic(who: String) -> Dictionary:
 
 static func medal(id: String) -> bool:
 	if id == "db_mic": return int(box().get("mic", 0)) >= 10
+	if id == "db_cup": return int(box().get("cups", 0)) > 0
 	return beaten() >= 10 if id == "db_ten" else COMBOS.slice(0, 8).all(func(q: Array) -> bool: return knows(q[0]))
 
 
@@ -367,6 +369,42 @@ const REGULARS := {
 		"topics": [{"it": "WHAT TIME IT IS", "says": "FOUR O'CLOCK! AND ALL'S WELL!", "well": ["Well, ACTUALLY, it's 4:10, and I can think of THREE things that aren't.", "Well, ACTUALLY, all's NEVER well. Somebody's always got a SPLINTER."], "note": ["My watch has two hands. Yours are full of BELL.", "You said \"four\" at four, and you're STILL saying it. It's MOVED."],
 		"won": "IT'S FOUR TEN! AND HE'S RIGHT! AND I'M GOING HOME!", "lost": "CAN'T HEAR YOU! BELL!"}]},
 }
+## The other one. He turns up at the mic, a round later every time, till there's nothing left to settle but the cup. Then it's most nights.
+## when: which round he's waiting in. before, won and lost: what's said around it.
+const PYM := {"patience": 20, "of": [3, 1, 2, 3], "way": "diary", "note": "He's got footnotes for your footnotes",
+	"ask": ["Technically, is that a question?", "Do you say \"whom\"? You ought to. I'd have noticed.", "And you've measured that, have you? With what?"], "story": ["I once corrected a clock. In a bank. They've kept it the way I left it.", "My aunt says I was born two weeks late, with an explanation."], "shrug": ["Debatable.", "Technically, yes. ...Technically."], "dig": ["That's a stingy brim. I'm not being rude. That's what it's CALLED.", "There's gravy on your argument. No, lower. On the cape."],
+	"topics": [
+		{"it": "WHO SAID IT FIRST", "says": "Well, technically.", "well": ["Well, ACTUALLY, it's \"well, ACTUALLY\". I've been saying it since SCHOOL.", "Well, ACTUALLY, \"technically\" is only \"actually\" with a TIE on."], "note": ["I said it at my own christening. There's a TAPE.", "\"Technically\": from the Greek. \"Actually\": from ME."], "won": "I'll allow it. I won't enjoy it. I'll allow it.", "lost": "Technically, that's a win. I'd have it looked at."},
+		{"it": "TRILBY OR BOWLER", "says": "It's a bowler. It's the last hat anybody finished.", "well": ["Well, ACTUALLY, a bowler's a helmet that lost its NERVE.", "Well, ACTUALLY, you can't TIP a bowler. You can only LIFT it. Like a LID."], "note": ["1849. Made for gamekeepers. So BRANCHES wouldn't get them. Where's your BRANCH, Leonard?", "It's got no dent. A hat with no dent has never been HELD."], "won": "...It has never been held. That's quite right. That's none of your business, and it's quite right.", "lost": "It's domed. Everything slides off. So did that."},
+		{"it": "WHO'S THE COUNTY CHAMPION", "says": "I am. There's a cup. It's in my aunt's cabinet, next to the shepherdess.", "well": ["Well, ACTUALLY, you can't be champion of a thing nobody else ENTERED.", "Well, ACTUALLY, 1988 was a LONG time ago. I've had TEETH since then."], "note": ["County Debating Cup, 1988. Entries: ONE. It's in the PAPER, Leonard.", "They held it the same night as the MOON EGGS finale. Everybody was IN."], "won": "Nobody came. I'd done cards. I'd done them in two colors. I stood there, and they gave it to me, and they turned the lights off.", "lost": "Undefeated. Since 1988. Technically."},
+		{"it": "THE CUP", "says": "I've brought it. If it's going to be won, it ought to be WON.", "well": ["Well, ACTUALLY, I've waited my whole LIFE for somebody to say that.", "Well, ACTUALLY, I'd have come. In 1988. If I'd known. I'd have come in a CAPE."], "note": ["You've used eleven footnotes tonight, Leonard. I checked them. They were all GOOD.", "My mother's saved a shelf. She's had it saved since I was SEVEN."], "won": "Well, technically... no. No, I haven't got one. That was just very good.", "lost": "Mine. Again. ...You'll be here next week, though? You'll come and get it?"},
+		{"it": "WHETHER TOAST IS COOKED TWICE", "says": "Thursday again. I've brought notes. Toast.", "well": ["Well, ACTUALLY, bread's cooked. Toast's CONVINCED.", "Well, ACTUALLY, if it's cooked twice, then what's a CRUMB?"], "note": ["Biscuit. From the Latin. \"Cooked twice.\" So toast's a BISCUIT, and you're WELCOME.", "I asked the toaster. It popped at \"NO\"."], "won": "Yours, then. Mind the handle, it's loose. It's always been loose. See you Thursday.", "lost": "I'll take that home, then. My aunt's kept the gap. See you Thursday."},
+		{"it": "WHICH WAY A DOOR OPENS", "says": "Every door's a pull, from one side or the other. Discuss.", "well": ["Well, ACTUALLY, mine sticks. It's a push AND a pull. It's a RELATIONSHIP.", "Well, ACTUALLY, a door doesn't open. The ROOM does."], "note": ["I've pushed a door that said \"pull\" for eleven years. It gave UP. It's a push now.", "The library's got one that SLIDES. You didn't have a side for THAT."], "won": "I'd never considered the room. I'll have to go home and look at it.", "lost": "And that's shut. Cup, please."}],
+	"when": [2, 3, 4, 6],
+	"before": [
+		[["Leonard Pym", "Well, technically, it's MY turn."], ["Norb", "...What did you say?"], ["Leonard Pym", "\"Technically.\""], ["Norb", "Wanda. WANDA. There's another one."], ["Wanda", "I see him, sugar."]],
+		[["Leonard Pym", "I've been home. I've typed it up. You made two errors on Tuesday."], ["Norb", "I made ONE. The other one was a TRAP."], ["Leonard Pym", "It's a bowler, by the way. You were looking."]],
+		[["Leonard Pym", "I ought to have said. You're arguing with the county champion."], ["Norb", "There's a CHAMPION?"], ["Leonard Pym", "There's a cup."], ["Norb", "There's a CUP?!"]],
+		[["Leonard Pym", "I told my aunt there was somebody. She said \"a girl?\" I said no. Better. He's got SOURCES."], ["Norb", "What's in the bag, Leonard?"], ["Leonard Pym", "It wants a polish. I didn't like to, till I knew who for."]]],
+	"after": [
+		[["Norb", "Who WAS that?"], ["Wanda", "Leonard Pym. Lives with his aunt, over the bridge. He sent back a glass of water once."], ["Norb", "...What was WRONG with it?"], ["Wanda", "He told me, sugar. At length."]],
+		[["Norb", "He's INSUFFERABLE."], ["Wanda", "Mm hm."], ["Norb", "He's got a CARD INDEX, Wanda. In his COAT. It's got TABS."], ["Wanda", "You want me to tell him you're here Thursdays?"], ["Norb", "...I'm here Thursdays."]],
+		[["Norb", "Leonard. I'd have come."], ["Leonard Pym", "You'd have been a child."], ["Norb", "I'd have had NOTES."], ["Leonard Pym", "...I believe you would."]],
+		[["Leonard Pym", "It's yours. Keep it dry. The little man on top comes off, so don't let anybody hold him."], ["Norb", "I'm not KEEPING it."], ["Leonard Pym", "It's a cup. You won it. That's what they're for."], ["Norb", "It's a CUP, Leonard. You've got to come and try and get it BACK. Every WEEK. That's what they're FOR."],
+			["Leonard Pym", "..."], ["Leonard Pym", "Well, technically, that would make it a league."], ["Wanda", "I'll get you boys a booth."]]]}
+
+
+## Which of his it is tonight: how far their story's got, or one of the ordinary Thursdays after it.
+static func pym_topic() -> Dictionary:
+	var at := int(box().get("pym", 0))
+	return PYM.topics[at] if at < 4 else PYM.topics[4 + int(box().get("cups", 0)) % 2]
+
+
+static func pym_due(n: int) -> bool:
+	var at := int(box().get("pym", 0))
+	return n == (int(PYM.when[at]) if at < 4 else 5)
+
+
 ## What's written on the cards, for one night only: [name, what it does].
 const CARDS := {
 	"deep": ["Speak From The Belt", "a \"well\" hits 1 harder"], "sad": ["Think Of The Prequels", "a sigh hits 1 harder"], "ink": ["Smaller Writing", "a footnote hits 1 harder"], "brim": ["A Stiffer Brim", "tipping the hat takes 1 more off"],
@@ -441,19 +479,33 @@ static func mic(s: Story) -> void:
 	while true:
 		n += 1
 		var who := rival(n, seen)
+		var other := pym_due(n)
+		if other: who = "Leonard Pym"
 		seen.append(who)
-		var w: Dictionary = REGULARS.get(who, person(who))
+		var w: Dictionary = PYM if other else REGULARS.get(who, person(who))
 		var p := g.place.person(who, MIC.x + 1.5, MIC.z + 1.0, -90, "stand", "db_foe")
 		g.face(p, g.norb)
 		g.face(g.norb, p)
 		Sound.play("bell" if ResourceLoader.exists("res://sounds/bell.ogg") else "ding")
-		var t_: Dictionary = w.topics[randi() % w.topics.size()]
+		var t_: Dictionary = pym_topic() if other else w.topics[randi() % w.topics.size()]
+		var at := int(b.get("pym", 0))
+		if other and at < 4:
+			for l: Array in PYM.before[at]: await s.say(l[0], l[1])
+			g.hush()
 		var m := Duel.new({"who": who, "them": p, "words": w, "topic": t_, "tougher": n - 4 + n * n / 14, "sharp": n / 6, "perks": cards, "dignity": pride, "round": n})
 		var score := await g.play(m)
 		pride = m.last_pride
 		g.norb.pose = "stand"
 		if score > 0.0: await s.say(who, t_.won)
 		elif score == 0.0: await s.say(who, t_.lost)
+		if other and score > 0.0:
+			if at < 4:
+				for l: Array in PYM.after[at]: await s.say(l[0], l[1])
+			else: await s.say("Norb", "That's %d to me, Leonard." % (int(b.get("cups", 0)) + 1))
+			b["pym"] = mini(at + 1, 4)
+			if at >= 3: b["cups"] = int(b.get("cups", 0)) + 1
+			if at == 3: G.cred += 2
+			G.save()
 		g.hush()
 		g.place.drop("db_foe")
 		if score <= 0.0: break
@@ -493,7 +545,8 @@ static func hat(which: String, m: Kit.Mesher, y: float) -> bool:
 
 
 const LOOKS := {
-	"Gavin The Auctioneer": {"skin": "e0b090", "hair": "6a4a2a", "beard": "stache", "top": "a83a2a", "legs": "2a2a34", "hat": "cap", "hat_c": "d8c8a0", "tall": 1.06},
+	"Leonard Pym": {"skin": "ecc8ac", "hair": "7a6a58", "beard": "tache", "top": "6a6a5a", "coat": "4a4438", "legs": "3a3630", "glasses": "2a2a2a", "hat": "bowler", "hat_c": "2a2622", "tall": 1.0},
+	"Gavin The Auctioneer": {"skin": "e0b090", "hair": "6a4a2a", "beard": "tache", "top": "a83a2a", "legs": "2a2a34", "hat": "cap", "hat_c": "d8c8a0", "tall": 1.06},
 	"Marjorie And Little Pete": {"skin": "e6c0a8", "hair": "c8c0b8", "hair_style": "bun", "dress": "4a7a6a", "pat": 4, "glasses": "3a3a5a", "tall": 0.94},
 	"A Lawyer From Toledo": {"skin": "8a5c40", "hair": "1c1818", "top": "3a3e4a", "legs": "3a3e4a", "glasses": "2a2a2a", "tall": 1.04},
 	"The Town Crier (Retired)": {"skin": "e0a890", "hair": "e8e4dc", "beard": "full", "top": "9a2430", "legs": "2a2420", "belly": 0.7, "tall": 1.0},
@@ -985,5 +1038,18 @@ static func robot(g: Game) -> void:
 	Settings.level = was
 	await g.go("pudding", "booth", 45.0, true)
 	if not g.place.things.has("db_mic"): push_error("ROBOT FAILED: no mic")
-	await use(g.story, "db_mic")
+	for i in 12: # a dozen nights, and how far he's got with the other one
+		await use(g.story, "db_mic")
+	print("DEBATES the other one: ", int(box().get("pym", 0)), ", cups ", int(box().get("cups", 0)))
+	for at in 5: # and all of it's there to be said
+		box()["pym"] = at
+		if not pym_due(int(PYM.when[at]) if at < 4 else 5) or pym_topic().well.size() != 2 or pym_topic().note.size() != 2: push_error("ROBOT FAILED: he's not there at %d" % at)
+		var m := Duel.new({"who": "Leonard Pym", "words": PYM, "topic": pym_topic(), "online": true})
+		m.robot = true
+		m.begin()
+		m.t = 1.0
+		while m.patience > 0 and m.dignity > 0:
+			m.answer(m.wise())
+			if m.patience > 0 and m.dignity > 0: m._their_go()
+		m.free()
 	print("DEBATES ", beaten(), " ", rank_of(beaten()))
