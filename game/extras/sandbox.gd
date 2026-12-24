@@ -135,6 +135,7 @@ static func _begin(s: Story) -> void:
 	g.ui.fade(0.0, 1.0)
 	await g.talk([["Norb", "Two PM. Nobody's abducted me. Nobody's even RUNG."], ["Norb", "So it's just me, and a town, and whatever's WRONG with it."]])
 	_show(g)
+	g.ui.toast("A day of his own", ("What he'd like to get done is in the corner. " if box().get("plans", true) else "") + "Go to bed when you've had enough of it, and see what the paper says.", UI.GREEN)
 
 
 # ================================================================ a day
