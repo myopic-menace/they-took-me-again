@@ -584,9 +584,9 @@ class Tax extends Mini:
 		draw_rect(Rect2(-160, -92, 320, 184), Color("f4efe0", dim))
 		for i in 16: draw_colored_polygon(PackedVector2Array([Vector2(-160 + i * 20, 92), Vector2(-140 + i * 20, 92), Vector2(-150 + i * 20, 101)]), Color("f4efe0", dim))
 		var ink := Color("2a2420", dim)
-		draw_string(Kit.pc, Vector2(-150, -58), "RECEIPT", HORIZONTAL_ALIGNMENT_CENTER, 300, 22, Color("5a5048", dim))
+		draw_string(Kit.pc, Vector2(-150, -58), "RECEIPT", HORIZONTAL_ALIGNMENT_CENTER, 300, 22, Color("4a4038", dim))
 		draw_multiline_string(Kit.bold, Vector2(-150, -12), q[0], HORIZONTAL_ALIGNMENT_CENTER, 300, 30, 2, ink)
-		draw_string(Kit.bold, Vector2(-150, 74), "$%d" % q[1], HORIZONTAL_ALIGNMENT_CENTER, 300, 38, Color("a83028", dim))
+		if dim == 1.0: draw_string(Kit.bold, Vector2(-150, 74), "$%d" % q[1], HORIZONTAL_ALIGNMENT_CENTER, 300, 38, Color("a83028", dim))
 		draw_set_transform(Vector2.ZERO)
 
 	func _draw() -> void:
@@ -604,7 +604,7 @@ class Tax extends Mini:
 				for i in 9: draw_line(b.position + Vector2(26 + i * 15, 50), b.position + Vector2(22 + i * 15 + sin(i * 2.0) * 5, 136), Color("e8e2d0"), 4)
 			middle(Vector2(b.get_center().x, b.end.y + 30), "FILE" if x > 0 else "SHRED", 26, UI.GREEN if x > 0 else Color("ff9a8a"), Kit.bold)
 		if not it.is_empty(): _slip(c + Vector2(0, 6), it, 0.0, 1.0)
-		if not gone.is_empty(): _slip(c + Vector2(330.0 * float(gone[1]) * smoothstep(0.0, 0.35, float(gone[2])), 6), gone[0], float(gone[1]) * float(gone[2]), clampf(1.0 - float(gone[2]) * 2.6, 0.0, 1.0))
+		if not gone.is_empty() and float(gone[2]) < 0.35: _slip(c + Vector2(330.0 * float(gone[1]) * smoothstep(0.0, 0.35, float(gone[2])), 6), gone[0], float(gone[1]) * float(gone[2]), 0.99)
 		bar(Vector2(c.x - 160, area.position.y + 400), 320, clock / full, UI.GREEN if clock > full * 0.35 else Color("ff7a6a"))
 		draw_string(Kit.bold, area.position + Vector2(380, 40), "%d     strikes: %d of 3" % [points, strikes], HORIZONTAL_ALIGNMENT_RIGHT, 472, 27, UI.AMBER)
 		if said_t > 0.0: shout(Vector2(c.x, area.end.y - 60), said, 27, UI.TEXT, Kit.bold)

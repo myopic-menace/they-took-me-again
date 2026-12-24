@@ -458,6 +458,9 @@ static func fruit(m: Mini, at: Vector2, r: float, kind: String, half := 0, ang :
 		shape.append(at + q.rotated(spin))
 		inner.append(at + (q * 0.84).rotated(spin))
 	if half == 0: shape.remove_at(32)
+	if r < 1.0: return
+	if Geometry2D.triangulate_polygon(shape).is_empty(): shape = Geometry2D.convex_hull(shape) # half a banana crosses itself
+	if Geometry2D.triangulate_polygon(inner).is_empty(): inner = Geometry2D.convex_hull(inner)
 	m.draw_colored_polygon(shape, skin)
 	if half != 0:
 		m.draw_colored_polygon(inner, Color(MEAT[kind]))
