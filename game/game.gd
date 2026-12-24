@@ -11,6 +11,7 @@ var ui: UI
 var life: Life
 var weather: Weather
 var story: Story
+var stopper := Callable() # stops for a bit whatever is on that isn't the story: see gamenight.gd
 var place: Place
 var norb: Person
 var places := {}
@@ -91,7 +92,7 @@ func _notification(what: int) -> void:
 
 ## The batteries went, or the cable came out.
 func _pad(_which: int, there: bool) -> void:
-	if not there and Controls.pad and not robot and playing and not get_tree().paused:
+	if not there and Controls.pad and not robot and (playing or stopper.is_valid()) and not get_tree().paused:
 		pause("Your controller's gone quiet. Plug it back in, or use the keyboard.")
 
 
@@ -272,9 +273,9 @@ func more() -> void:
 	var l: Array = [["claus", "The Claus File", _claus, "A Christmas special. One snowy night, and a file on Santa. A whole story by itself, about twenty minutes. It spoils nothing."],
 		["decaf", "The Long Morning", _decaf, "Survival. It's 4 AM, the whole town's asleep on its feet, and all you've got is hot coffee. Three difficulties and a best score."]] + Extras.modes(self)
 	var rows: Array = []
-	for q: Array in l: rows.append([q[1], _mode.bind(q[0], q[1], q[2]), 0, q[3]])
+	for q: Array in l: rows.append([q[1], q[2] if q.size() > 4 else _mode.bind(q[0], q[1], q[2]), 0, q[3]]) # a fifth thing: it has no saves
 	rows.append(["Back", _shut])
-	ui.over.add_child(Mini.Menu.new({"head": "MORE TO PLAY", "sub": "Each has its own saves. None of them touch the story.", "back": _shut, "rows": rows, "shade": 0.85, "wide": 620}))
+	ui.over.add_child(Mini.Menu.new({"head": "MORE TO PLAY", "sub": "None of them touch the story, or its saves.", "back": _shut, "rows": rows, "shade": 0.85, "wide": 620}))
 
 
 ## One of them: straight in the first time, and then the list of saves.
@@ -388,6 +389,9 @@ func _shut_now() -> void:
 
 
 func pause(why := "") -> void:
+	if stopper.is_valid(): # Game Night has its own
+		stopper.call(why)
+		return
 	if not playing or get_tree().paused:
 		return
 	var midway := busy > 0 # somebody's talking, or there's a game on: he can stop, but it isn't a place to save from

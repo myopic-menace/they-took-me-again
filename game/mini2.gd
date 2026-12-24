@@ -452,7 +452,7 @@ class Invaders extends Mini:
 		var up := gnomes.filter(func(q: Array) -> bool: return q[2])
 		if up.is_empty():
 			wave += 1
-			if wave > 2:
+			if wave > int(o.get("waves", 2)):
 				Sound.play("win")
 				end(1.0, 0.8)
 				return

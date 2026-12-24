@@ -828,7 +828,7 @@ class Bottle extends Mini:
 	var pick := 0
 	var extra := 0
 
-	func rounds() -> int: return 5
+	func rounds() -> int: return 5 if not o.get("party", false) else 99
 
 	func auto() -> void: end(1.0)
 
@@ -875,6 +875,9 @@ class Bottle extends Mini:
 	func _wrong() -> void:
 		slips += 1
 		Sound.play("bad", -4.0)
+		if o.get("party", false): # one slip, on Game Night
+			end(0.0, 1.0)
+			return
 		if slips >= 6: # it lets him off
 			state = 4
 			return
