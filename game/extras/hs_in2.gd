@@ -454,4 +454,4 @@ static func _band(s: Story) -> void:
 		HsHomes.done("ball")
 		G.cred += 1
 		g.ui.toast("The ball's name is Norb", "I've had a sandwich named after me. This is BIGGER.", UI.AMBER)
-	elif not GROWN.has(n): g.ui.toast("The ball", "%d rubber bands, and %d of them are mine." % [11000 + n, n], UI.DIM)
+	elif not GROWN.has(n): g.ui.toast("The ball", "%d rubber bands, and %d of them are mine." % [9000 + n, n], UI.DIM)

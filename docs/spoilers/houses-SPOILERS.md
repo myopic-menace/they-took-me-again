@@ -1,7 +1,7 @@
 # SPOILERS: people's houses
 
 The houses along the streets come from `game/extras/hs_*.gd`. A mat and a lit lamp by the door: he can go in. Otherwise he can knock.
-Twelve homes he can go into have nothing to do with the plot. `done_<home>` in `Extras.box("houses")` says he's seen the best of it.
+Eighteen homes he can go into have nothing to do with the plot. `done_<home>` in `Extras.box("houses")` says he's seen the best of it.
 
 | Home | Who | What | How it ends |
 |---|---|---|---|
@@ -17,6 +17,12 @@ Twelve homes he can go into have nothing to do with the plot. `done_<home>` in `
 | show | Candace | A model home. The fridge, the couch and the oven have something real in them | She lives there. She sells it to herself |
 | noises | Mr. Foley | Guess the noise, three a visit, nine in all | The one he never got is somebody in the next room |
 | ball | Arnie | One rubber band a visit. It grows | At ten it won't go through the door, and it's called Norb |
+| polls | Eunice | Votes on things of no importance, five of them | He's all of the turnout. She'd put him down as likely |
+| quiz | Rosalind | Three questions a visit, all of them true. First to three rounds | She was on the show once. She'd buzzed before the question. "Toaster" |
+| jigsaw | Truman | Two thousand pieces of sky. Three to find by their shape | The last one's been on Norb's shoe since the first day |
+| letters | Floyd | Writes to companies to say that things work. Norb picks a word | The third letter's to his brother. He writes back: "So is mine." |
+| paint | Harriet | Can't settle on a color for the wall behind the dresser | It's where her son's heights are marked. She paints up to the edge |
+| fish | Cecil | Pays rent to a goldfish. One question a visit | The house was left to a lawyer of the same name, who doesn't mind |
 
 All of them go on having something to say afterwards.
 
