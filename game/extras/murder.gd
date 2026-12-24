@@ -217,7 +217,7 @@ func book() -> bool:
 	var got := {}
 	m.over.connect(func(_k: float) -> void: got.merge({"said": m.said, "picks": m.picks.duplicate()}))
 	await g.play(m)
-	night.picks = got.get("picks", [0, 0, 0])
+	night.picks = got.get("picks", night.picks)
 	if not got.get("said", false): return false
 	await accuse(WHO[night.picks[0]], things[night.picks[1]], night.picks[2])
 	return true
