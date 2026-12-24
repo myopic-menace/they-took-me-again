@@ -181,6 +181,8 @@ const EXPLAINS := {
 		"There's a stoplight in New York that's upside down. The green's on top. The Irish kept throwing stones at it till they fixed it. That's called a PETITION.",
 		"A cassette's got two sides so there's somewhere for the TRUTH to go.",
 		"The smell of a new book is glue. The smell of an old one is GRASS. Every library's a very quiet LAWN.",
+		"Library books get stamped so they know when to come HOME. I'd have liked a stamp.",
+		"There's a town in every state that says it's the capital of something. We've never picked. I've sent in a LIST.",
 		"VCRs blink twelve because they're waiting. I don't know what for. I've never set mine. I'm not going to be the one who STARTS it.",
 		# theories
 		"Pigeons don't have babies. Have you ever seen one? They have PAPERWORK.",

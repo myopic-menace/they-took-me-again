@@ -1662,7 +1662,7 @@ func _one() -> Array:
 			g.loose(),
 		"on": {"pc": func() -> void:
 			await _computer()
-			await g.talk([["Norb", "Forty-one thousand posts on the board. Not one says \"you were right, Norbert\"."],
+			await g.talk([["Norb", "Forty one thousand posts on the board. Not one says \"you were right, Norbert\"."],
 				["Norb", "But this one's local. Wanda, at the diner. \"MY PIE IS GONE AGAIN. FORTY BAKED. THIRTY NINE LEFT. EVERY SINGLE NIGHT.\""], ["Norb", "Every single night. That's not hunger. That's a PATTERN."], ["Norb", "I'm opening a file."]])
 			G.flags["files"] = true
 			G.follow = "pie"

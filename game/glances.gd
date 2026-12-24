@@ -50,7 +50,7 @@ const LINES := {
 	"h_stake": "A stake. In the ground. There's always something at stake.",
 	"h_stand": "Microphones. Down at BEAK height. I'd have to kneel. I don't kneel.",
 	"h_sign": "\"COMING SOON.\" It doesn't say what. That's a THREAT.",
-	"h_truck": "It's full of hot tar. It's the only thing in town that's stickier than my keyboard.",
+	"h_truck": "It's full of hot tar. Somebody's fixing the road, and nobody asked for my NOTES.",
 	"nbush": "A bush. It's exactly my height. I don't trust it.",
 	# the mystery in the rain
 	"nr_boss": "He was big. He was wet. He wasn't in a mood to be looked at.",

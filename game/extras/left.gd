@@ -31,11 +31,11 @@ static func all() -> Array:
 		["Calendar pages", (G.daily.get("pages", []) as Array).size(), Daily.PAGES.size(), "One a day, on the basement wall, by the radio.", "There's a calendar on the basement wall."],
 		["Dreams", Dreams.dreamed(), Dreams.LIST.size(), "They only come to him in his own bed.", "He hasn't been sleeping. Try the bed."],
 		["The night sky", NightSky.drawn() + NightSky.spotted(), NightSky.SHAPES.size() + NightSky.PASSING.size(), "Some of it's stars, and some of it's only passing. Wait for it.", "There's a telescope. It only works in the dark."],
-		["Odd things, seen", Life.odd_count(), Life.ODD.size(), "Stand about. Something'll happen.", "Stand about outdoors for a while, and keep his eyes open."],
+		["Odd things, seen", Life.odd_count(), Life.ODD.size(), "Stand about outdoors. Something'll happen.", "Stand about outdoors for a while, and keep his eyes open."],
 		["Stakeouts", Stakeout.done(), Stakeout.LIST.size(), "Look for a lawn chair with nobody in it.", "Somebody's left a lawn chair out."],
 		["Things on walls", Prints.found(), Prints.LIST.size(), "Posters, ads, magazines. Even in places he only goes once.", "Read what's on a wall."],
 		["Notices", Notices.settled(), Notices.LIST.size(), "People answer each other. Come back later.", "Two people in town are arguing, by notice."],
-		["Radio stations", OnAir.found(), OnAir.STATIONS.size(), "Turn the dial slowly. Some of them are thin.", "There's a radio in the basement."],
+		["Radio stations", OnAir.found(), OnAir.STATIONS.size(), "Turn the dial slowly. Some stations are only a sliver wide.", "There's a radio in the basement."],
 		["Experiments", Study.learned(), Study.LIST.size(), "There's a mat on the lawn. It says WELCOME.", "It turns up on the lawn, later on."],
 		["Neighbors' stories", told, tales, _tale(), "Stop and say hello to people. Then do it again another time."],
 		["What the town built", Town.ASKS.filter(func(a: Dictionary) -> bool: return int(Town.box().get(a.id, 0)) >= 2).size(), Town.ASKS.size(), "Somebody'll ask him what he thinks. Give them time to build it.", "Sooner or later, somebody will ask him what he thinks."],
@@ -44,7 +44,7 @@ static func all() -> Array:
 		["Trading cards", Mint.found(), Mint.CARDS.size(), "They come in packs. The packs come in shops.", "The Gulp 'n' Go sells something by the register."],
 		["Katana tapes", Blade.done(), Blade.TAPES.size(), "Doug's got more to say. He always has.", "There's a tape that came in the mail."],
 		["Debates won", mini(Debate.beaten(), Debate.PEOPLE.size()), Debate.PEOPLE.size(), "Talk to somebody he hasn't corrected yet.", "Somebody in town is wrong. Talk to them."],
-		["Forum ranks", Forum.rank(), Forum.RANKS.size() - 1, "Post. Be right. Be nodded at.", "There's a forum on the computer."],
+		["Forum ranks", Forum.rank(), Forum.RANKS.size() - 1, "Post on the forum. Be right. Nods move him up.", "There's a forum on the computer."],
 		["Everbrim raids", Realm.downs().values().reduce(func(n: int, v: Variant) -> int: return n + mini(int(v), 2), 0), Realm.RAIDS.size() * 2, "Each one counts twice: once plain, and once heroic.", "It's in his bookmarks, on the Web."],
 		["Private messages", Letters.WHO.keys().reduce(func(n: int, w: String) -> int: return n + Letters.said(w).size(), 0), Letters.WHO.size() * 4, "They write again if he writes back. Give them time.", "On the forum, people write to people with a rank."],
 		["Everbrim errands", Errands.found(), Errands.ALL.size() * 3, "Each one can end three ways. One of them's on purpose.", "It's in Everbrim, between the raids."],
@@ -65,7 +65,7 @@ static func all() -> Array:
 		["Strange nights", Nights.twists(), Nights.all_twists(), "Go back to a job he's done before. It won't be the same night.", "Nobody works the same shift twice. Try it."]]
 	if int(G.cases.get("ch9", 0)) < 0 or not (G.choices.get("endings", []) as Array).is_empty():
 		l.insert(1, ["Endings", (G.choices.get("endings", []) as Array).size(), Live.ENDINGS.size(), "Chapter nine can be played again, from The Files.", ""])
-	l.append(["Snack stand stars", SnackStand.all_stars(), SnackStand.SHIFTS.size() * 3, "It opens whenever he does. Three stars a shift.", "He's got snacks. All he needs is customers."])
+	l.append(["Snack stand stars", SnackStand.all_stars(), SnackStand.SHIFTS.size() * 3, "Work a shift at the snack stand. Up to three stars each.", "He's got snacks. All he needs is customers."])
 	l.append(["The weekend pass", int(ConCon.box().get("wins", 0)), ConCon.LADDER.size(), "Deb's still got the hall. Somebody in it wants a rematch.", "Kiran goes away some weekends. Ask him where."])
 	l.append(["Autographs", (ConCon.box().get("book", []) as Array).size(), ConBook.PAGES.size(), "Everybody at ConCon wants something first.", "Somebody at the convention's got a pen."])
 	l.append(["Swapped for, and kept", SwapMeet.shelf().size(), 20, "There's a different lot in that field every Saturday.", "There's a field where nothing costs money. Bring a spoon."])
