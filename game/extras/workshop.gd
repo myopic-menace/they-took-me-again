@@ -47,7 +47,8 @@ const PLACES := {
 }
 const HATS := [["tinkerfedora", "The Tinkerer", "It's got goggles on, a pencil, and one burn. Dad's had the same burn on his for thirty years.", "won"]]
 const MEDALS := {"ws_open": ["Things Built", "Ten orders. Ten people. NOBODY'S been hurt.", "Build and deliver every order on the spike in the basement."],
-	"ws_lots": ["Sold", "Sixteen units, and one Harold. I didn't get the last one. GOOD.", "Win every unit that was somebody's, at the Stor-Mor auctions."]}
+	"ws_lots": ["Sold", "Sixteen units, and one Harold. I didn't get the last one. GOOD.", "Win every unit that was somebody's, at the Stor-Mor auctions."],
+	"ws_ball": ["Good Boy", "It isn't provisional. It's in the MINUTES.", "Chair the dogs' committee until they find what they've been missing."]}
 const NAMES := {"Buddy": "ffb870", "Princess": "ff9ad0", "Gravy": "c8a080", "Mr. Business": "a8c0ff", "The Clerk": "e0d090", "The Mime, off duty": "f0e8f0", "The Man, up a ladder": "d8b890"}
 const LOOKS := {
 	"Fern, front desk": {"skin": "c88a64", "hair": "3a2a24", "hair_style": "bun", "top": "e0803a", "legs": "4a4a54", "glasses": "2a4a6a", "badge": true, "tall": 0.95},
@@ -70,7 +71,7 @@ const FACES := {"Buddy": ["ws_dog_buddy", 0.72, 0.95], "Princess": ["ws_dog_prin
 
 
 static func medal(id: String) -> bool:
-	return id == "ws_lots" and at("harold_out") > 0 or id == "ws_open" and WsOrders.given() == WsOrders.ORDERS.size()
+	return id == "ws_ball" and WsPack.done() or id == "ws_lots" and at("harold_out") > 0 or id == "ws_open" and WsOrders.given() == WsOrders.ORDERS.size()
 
 
 static func at(k: String) -> int:
@@ -138,6 +139,7 @@ static func people(p: Place) -> void:
 	var s := Game.me.story
 	if PLACES.has(p.key):
 		_folk(p)
+		if p.key == "ws_dogs": WsPack.set_up(p)
 		if p.key == "ws_stor": WsLots.set_up(p)
 		return
 	if not ready(s): return
@@ -217,6 +219,8 @@ static func u(id: String, name_: String, more := {}) -> Dictionary:
 
 
 static func wants(id: String) -> bool:
+	if id == "ws_can" and at("ball") == 5 and at("ball_tin") == 0: return true
+	if id == "ws_minutes": return WsPack.open() and (at("pack") == 0 or at("ball") == 5 and at("ball_tin") > 0)
 	if id == "ws_lots": return WsLots.due() or WsLots.medal_won() and at("harold_out") == 0
 	return id.begins_with("@") and G.special == "" and G.hero == "Norb" and not WsOrders.waiting(id.substr(1)).is_empty()
 
@@ -393,6 +397,7 @@ static func _part(s: Story, k: String) -> void:
 # ================================================================ the bench
 
 static func _can(s: Story) -> void:
+	if await WsPack.tin(s): return
 	var g := s.g
 	if not can_full():
 		g.bark(["Empty. It fills itself. I've never seen it HAPPEN. I've put a sock over it, to give it some privacy.", "Nothing yet. A watched tin never boils.", "I looked away for a second. Still nothing. It KNOWS I'm here."].pick_random())
@@ -631,6 +636,10 @@ static func _dogs(s: Story, id: String) -> void:
 	var g := s.g
 	match id:
 		"ws_minutes":
+			if WsPack.open():
+				var i := await choose(s, ["Take the chair." if at("ball") != 5 else "\"About THE BALL...\"", "Read the minutes.", "Leave it."])
+				if i == 0: await WsPack.session(s)
+				if i != 1: return
 			await say(s, [["Norb", "It's a stump. It's all claw marks, in COLUMNS. I can read it. Why can I READ it?"], ["Norb", "\"ITEM 1. THE MAILMAN. HE CAME BACK. WE TOLD HIM. HE CAME BACK.\""], ["Norb", "\"ITEM 2. WHO IS A GOOD BOY. NO AGREEMENT WAS REACHED. ALL PRESENT CLAIMED IT.\""], ["Norb", "\"ITEM 3. THE VACUUM. WE RISE AT DAWN.\""]])
 		"ws_lost":
 			if at("asked") == 0: g.bark("A shoe. A remote control. MOM'S remote control. She blamed ME. She docked me two POINTS.")
@@ -1314,6 +1323,7 @@ class View extends Mini:
 
 static func play(w: String) -> Mini:
 	match w:
+		"pack0", "pack1", "pack2": return WsPack.shown(int(w.right(1)))
 		"auction": return WsLots.Auction.new({"lots": WsLots.LOTS.slice(5, 8)})
 		"auction1", "auction2", "auction3", "auction4", "auction5": return WsLots.shown(int(w.right(1)))
 		"shelf": return WsLots.Shelf.new({})
@@ -1392,6 +1402,22 @@ static func robot(g: Game) -> void:
 	if not need.call(at("radio") == 1 and at("dad") == 1 and "tinkerfedora" in G.owned, "the radio's not finished"): return
 	await s.use("ws_radio")
 	await s.use("ws_book")
+	# and the chair, till they've found it
+	await g.go("ws_dogs", "ring")
+	g.ui.fade(0.0, 0.0)
+	var lost := 0
+	for i in 60:
+		if at("ball") >= 5: break
+		var was := at("ball")
+		await WsPack.session(s)
+		if at("ball") == was: lost += 1
+	print("GADGET committee: ", at("pack"), " sessions, ", lost, " lost, best ", at("pack_stars"))
+	if not need.call(at("ball") == 5, "never got to the bottom of the ball"): return
+	await WsPack.session(s)
+	if not need.call(await WsPack.tin(s) and wants("ws_minutes"), "no ball in the tin"): return
+	await WsPack.session(s)
+	if not need.call(medal("ws_ball") and g.place.things.has("ws_ball") and g.busy == 0, "never threw it"): return
+	await WsPack.session(s)
 	# and the auctions, till there's nothing left that was anybody's
 	await g.go("ws_stor", "in")
 	g.ui.fade(0.0, 0.0)
