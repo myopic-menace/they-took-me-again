@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs the game: moves Norb, finds what he can use, keeps the guards honest, and gives the story its verbs.
 
-const VERSION := "0.47.3"
+const VERSION := "0.47.4"
 const ZOOM := {"court": 11.5, "ohioland": 12.5, "museum": 12.5, "quest": 13.0, "airport": 13.0, "sim": 12.5, "noir": 10.5, "lint": 12.0, "plant": 12.5, "basement": 10.0, "noelbase": 10.0, "pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "fair": 14.0, "lanes89": 13.0, "dream": 11.5, "school": 12.5, "noel": 12.5, "noelroof": 13.0, "under": 12.0, "ship": 12.0, "audit": 14.0}
 static var me: Game
 
@@ -612,7 +612,7 @@ func talk(lines: Array) -> void:
 			await l[0].call()
 		else:
 			await say(l[0], l[1])
-	ui.hush()
+	hush()
 	loose()
 
 
@@ -626,14 +626,16 @@ func ask(options: Array) -> int:
 	return await ui.picked
 
 
+## If somebody else was still in the middle of a line, they carry on, instead of waiting for a button that's gone.
 func hush() -> void:
 	ui.hush()
+	if playing and not ui.advanced.get_connections().is_empty(): ui.advanced.emit()
 
 
 func play(m: Mini) -> float:
 	lock()
 	game_on = m
-	ui.hush()
+	hush()
 	m.robot = robot
 	if not robot and not is_page(m): m.hold_on(0.7)
 	ui.over.add_child(m)
