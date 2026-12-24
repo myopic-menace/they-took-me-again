@@ -93,8 +93,11 @@ static func pages(s: Story) -> Array:
 		return at("made_" + k) > 0 or there == "pudding" or there == "east" and s.at_least("beds") or there in ["mall", "hill"] and s.at_least("board"))
 
 
+const NEWS := {"shop": {"when": ["card", 6], "in": "basement", "thing": "ws_book", "say": ["On Dad's workbench", "There's a notebook sticking out. It wasn't sticking out YESTERDAY."]}}
+
+
 static func ready(s: Story) -> bool:
-	return G.did("files") and G.special == "" and G.hero == "Norb"
+	return G.did("files") and G.special == "" and G.hero == "Norb" and Pace.open("shop")
 
 
 ## Which of his things would do, the ones he has most of first. "" when he hasn't got any.
@@ -140,9 +143,6 @@ static func people(p: Place) -> void:
 			p.put("ws_book", 12.02, 1.5, 6, {}, {"id": "ws_book", "name": "Dad's notebook", "free": true, "y": 0.93, "reach": 1.7})
 			p.put("ws_can", 12.75, 1.35, 0, {}, {"id": "ws_can", "name": "Dad's tin of bits", "free": true, "y": 0.93, "reach": 1.3})
 			if at("radio") > 0: _radio(p)
-			if at("told") == 0 and G.special == "":
-				put("told")
-				Game.me.ui.toast("On Dad's workbench", "There's a notebook sticking out. It wasn't sticking out YESTERDAY.", UI.AMBER)
 		"pudding":
 			if not p.things.has("wsg_key"):
 				p.put("ws_gate", 75.0, 71.6, 0, {}, {"id": "wsg_key", "name": "Stor-Mor Storage", "reach": 1.9})

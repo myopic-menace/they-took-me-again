@@ -1,0 +1,177 @@
+class_name Pace
+## How the town opens up. A new game doesn't get everything at once: a handful of cases at a time, one thing to
+## try at a time, and somebody tells him about it when there's room to listen. Saves from before this was here
+## keep all they had (`new` is only set at the very first step), but they get the news one at a time too.
+##
+## Something new says when it's his turn in a table of its own, NEWS (see docs/extras.md), and asks Pace.open("id").
+
+## The order cases turn up in. Big ones have small ones in between. Any that aren't here come after these, as they open.
+const ORDER := ["pie", "ch7", "ch8", "ch9", "bingo",
+	"tenders", "fedora", "loaf", "pump", "mayor", "el1", "shower", "crunch", "star",
+	"golden", "birds", "gator", "concon", "knock", "book", "mlady", "ducks", "decaf", "ranch", "littletown", "fedorajob", "snooze",
+	"numbers", "smallhat", "sniper", "truthcon", "tenth", "metro", "realm", "gasman", "falls", "dice", "chain", "hole9", "airport",
+	"room6", "tuesday", "drivein", "rumble",
+	"solder", "el2", "trilby", "deadair", "lasttender", "santa", "dessie", "highscore", "people", "squeeze", "hatgnome", "hangup",
+	"forecast", "knows", "notreal", "brim", "tenderwar", "contest", "hoa", "crow", "shapes",
+	"butter", "geese", "guess", "ohio", "spook", "wheel",
+	"el3", "human", "diploma", "lane89", "vote", "record", "goose", "carton", "postcard", "lost", "todd", "smallstep", "rustle", "socks"]
+## How many he hasn't touched yet can be waiting, by chapter. There's always room for the story's own.
+const ROOM := [3, 3, 5, 6, 7, 7, 7, 10]
+const FRESH := 3 # a new chapter brings at least this many of its own
+const HERE := 2 # and somewhere new has this many that start there
+const MARKS := 6 # how many of them have a marker over them
+const GAP := 100.0 # seconds from one piece of news to the next, at least
+const QUIET := 5.0 # and it doesn't talk over anybody
+
+## What isn't in extras/, and has to be told some time.
+const NEWS := {
+	"more": {"new": true, "when": ["sheriff", 1], "say": ["There's always another case", "They turn up in The Files ({board}) as you go. Follow one there and the arrow leads to it."]},
+	"hurry": {"when": ["pants", 1], "flag": "hurry_tip", "say": ["Tired of walking?", "Open the map ({map}), then press {use} to skip straight to where you're going."], "c": "7ddc78"},
+	"ch7": {"when": ["after", 999], "case": "ch7", "say": ["You've got mail", "It's on the computer, in the basement. It isn't a coupon."]},
+	"daily": {"when": ["post", 3], "in": "basement", "thing": "daycal", "say": ["The calendar's got a new page", "A conspiracy a day, by the radio. One small case, and a different one every day you play."]}}
+
+static var _front: Array = [] # what has a marker
+static var _still := 0.0
+
+
+static func box() -> Dictionary: return Extras.box("pace")
+
+
+static func sub(k: String) -> Dictionary:
+	if not box().get(k) is Dictionary: box()[k] = {}
+	return box()[k]
+
+
+## A game that began with this in it. A test that jumps in somewhere has it all, like an old save.
+static func new_game() -> bool: return G.special == "" and box().get("new", false)
+
+
+static func news() -> Dictionary:
+	var d := NEWS.duplicate()
+	d.merge(Extras.table("NEWS"))
+	return d
+
+
+## Whether something has turned up yet.
+static func open(id: String) -> bool: return not new_game() or sub("on").has(id)
+
+
+## Whether a case has. Once it's there, it stays.
+static func lets(id: String) -> bool:
+	return not new_game() or sub("off").has(id) or int(G.cases.get(id, 0)) != 0 or id.begins_with("c_") or G.follow == id
+
+
+static func rank(id: String) -> int:
+	var i := ORDER.find(id)
+	return i if i >= 0 else 1000
+
+
+## Whether an untouched case is one of the few with a marker.
+static func marks(id: String) -> bool:
+	return id in _front or int(G.cases.get(id, 0)) != 0 or id == G.follow or id in ["tip", "daily", "petty", "last"]
+
+
+## What to follow once a case is closed: the next chapter, or something he'd already started.
+static func after(k: String) -> String:
+	var up: String = {"ch7": "ch8", "ch8": "ch9"}.get(k, "")
+	return up if up != "" and Cases.could(up) and int(G.cases.get(up, 0)) >= 0 else Cases.unfinished()
+
+
+static func _at(c: Dictionary) -> String:
+	if c.stops.is_empty(): return "pudding"
+	var s: Dictionary = c.stops[0]
+	return (s.at as String).get_slice(":", 0) if ":" in s.at else s.get("place", "pudding")
+
+
+## Lets in whatever there's room for. Called at each step of the story, when a case opens or shuts, and in each new place.
+static func look_round(s: Story, chapter := false) -> void:
+	if G.special != "" or not G.did("files"): return
+	if new_game():
+		var w := news()
+		for id: String in w:
+			var q: Array = w[id].get("when", ["", 0])
+			if not sub("on").has(id) and (q[0] == "" or s.at_least(q[0]) or Cases.closed() >= int(q[1])): sub("on")[id] = 1
+	var l: Array = Cases.LIST.filter(func(c: Dictionary) -> bool: return int(G.cases.get(c.id, 0)) == 0 and Cases.could(c.id))
+	l.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return rank(a.id) < rank(b.id))
+	if new_game():
+		var off := sub("off")
+		var just: Array = []
+		var let_in := func(c: Dictionary) -> void:
+			off[c.id] = 1
+			just.append(c)
+		var out := l.filter(func(c: Dictionary) -> bool: return off.has(c.id)).size()
+		for c: Dictionary in l:
+			if not off.has(c.id) and (out < ROOM[clampi(G.chapter, 0, 7)] or rank(c.id) < 5):
+				let_in.call(c)
+				out += 1
+		if chapter:
+			var mine := l.filter(func(c: Dictionary) -> bool: return int(c.get("from", 0)) == G.chapter)
+			var n := mine.filter(func(c: Dictionary) -> bool: return off.has(c.id)).size()
+			for c: Dictionary in mine:
+				if n < FRESH and not off.has(c.id):
+					let_in.call(c)
+					n += 1
+		if G.place != "pudding":
+			var mine := l.filter(func(c: Dictionary) -> bool: return _at(c) == G.place)
+			var n := mine.filter(func(c: Dictionary) -> bool: return off.has(c.id)).size()
+			for c: Dictionary in mine:
+				if n < HERE and not off.has(c.id):
+					let_in.call(c)
+					n += 1
+		if G.did("case_pie"): _tell(s, just, chapter) # not on the way to his very first
+	else: # he can see them all, and hears about the ones that weren't there before: a new chapter, or a new version
+		var had := sub("off")
+		var first := had.is_empty()
+		var just := l.filter(func(c: Dictionary) -> bool: return not had.has(c.id))
+		for c: Dictionary in just: had[c.id] = 1
+		if chapter or not first: _tell(s, just.filter(func(c: Dictionary) -> bool: return not first or int(c.get("from", 1)) == G.chapter), chapter)
+	_front = l.filter(func(c: Dictionary) -> bool: return lets(c.id)).slice(0, MARKS).map(func(c: Dictionary) -> String: return c.id)
+
+
+static func _tell(s: Story, just: Array, at_once: bool) -> void:
+	if just.is_empty(): return
+	var title: String = "New case: " + just[0].title
+	var words: String = just[0].lead
+	if just.size() > 1: # nobody reads a dozen of them, one on top of the other
+		title = "%d new cases" % just.size()
+		words = "\"%s\"%s \"%s\"%s in The Files (%s), for whenever you like." % [just[0].title, " and" if just.size() == 2 else ",", just[1].title, " are" if just.size() == 2 else ", and more. They're", Controls.key("board")]
+	if at_once: s.g.ui.toast(title, words, UI.AMBER)
+	else: later(title, words, UI.AMBER)
+
+
+## Something to say once it's quiet, and not on top of anything else.
+static func later(title: String, words: String, c: Color) -> void:
+	if not box().get("wait") is Array: box()["wait"] = []
+	box()["wait"].append([title, words, c.to_html(false)])
+
+
+## Every frame that he's free to walk: one thing at a time, and never two close together.
+static func tick(g: Game, dt: float) -> void:
+	if not G.did("files") or not g.story.cases_open() or g.ui.toasts.get_child_count() > 0:
+		_still = 0.0
+		return
+	_still += dt
+	if _still < QUIET or G.seconds < float(box().get("next", 0.0)): return
+	_still = QUIET - 1.0 # look again in a second
+	var told := sub("told")
+	var w := news()
+	for id: String in w:
+		var q: Dictionary = w[id]
+		if told.has(id): continue
+		if G.did(q.get("flag", "")) or (G.extra.get(q.get("box", id), {}) as Dictionary).get("told", false) or id == "daily" and Daily.done() > 0: # he knows, from before
+			told[id] = 1
+			continue
+		if q.has("new") and not new_game() or q.has("case") and (int(G.cases.get(q.case, 0)) != 0 or G.follow == q.case):
+			told[id] = 1
+			continue
+		if q.has("case") and Cases.next(q.case).is_empty() or not open(id) or q.has("in") and q["in"] != g.place.key or q.has("thing") and not g.place.things.has(q.thing) or q.has("after") and not (G.extra.get(q.after[0], {}) as Dictionary).get(q.after[1], false): continue
+		if id == "hurry" and not (g.can_hurry() and g.story.now.has("goal")): continue
+		told[id] = 1
+		g.ui.toast(q.say[0], (q.say[1] as String).format({"map": Controls.key("map"), "use": Controls.key("use"), "board": Controls.key("board")}), Color(q.get("c", "ffd166")))
+		box()["next"] = G.seconds + GAP
+		return
+	var l: Variant = box().get("wait")
+	if l is Array and not l.is_empty():
+		var q: Array = l.pop_front()
+		g.ui.toast(q[0], q[1], Color(q[2]))
+		box()["next"] = G.seconds + GAP

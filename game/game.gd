@@ -1070,7 +1070,9 @@ func _process(dt: float) -> void:
 		_bounce = fmod(_bounce + dt * 1.15, 1.0) if norb.speed > 0.4 or _bounce > 0.05 else 0.0
 		norb.position.y = 4.0 * _bounce * (1.0 - _bounce) * clampf(0.2 + norb.speed * 0.09, 0.2, 0.6)
 	life.tick(dt)
-	if busy == 0 and G.hero == "Norb" and G.special == "": Extras.tick(self, dt)
+	if busy == 0 and G.hero == "Norb" and G.special == "":
+		Extras.tick(self, dt)
+		Pace.tick(self, dt)
 	_medal += dt
 	if _medal > 7.0 and busy == 0 and G.special == "":
 		_medal = 0.0

@@ -27,6 +27,7 @@ parts=(
   "sweep3 --sweep=3/4"
   "sweep4 --sweep=4/4"
   "first --until=sneak1"
+  "opening --opening"
   "life --from=after --life"
   "tips --from=after --tips"
   "weather --from=after --weather"

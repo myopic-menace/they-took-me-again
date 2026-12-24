@@ -856,7 +856,7 @@ class Popups extends Mini:
 		next -= dt
 		if next <= 0.0 and made < ALL:
 			spawn()
-			next = maxf(0.34, 1.15 - made * 0.035)
+			next = maxf(0.34, 1.15 - made * 0.035) * Settings.by(1.3, 1.0)
 		if stack.size() >= FULL:
 			_out(false)
 		elif made >= ALL and stack.is_empty():
@@ -946,7 +946,7 @@ class Flame extends Mini:
 		var q := now_
 		while q == now_: q = POSTS[randi() % POSTS.size()]
 		now_ = q
-		full = maxf(1.25, 4.4 - run * 0.15)
+		full = maxf(1.25, 4.4 - run * 0.15) * Settings.by(1.5, 1.0)
 		left = full
 
 	func auto() -> void:

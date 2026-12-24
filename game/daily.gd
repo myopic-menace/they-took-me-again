@@ -107,7 +107,7 @@ static func today() -> String:
 
 
 static func ready() -> bool:
-	return G.did("files") and G.special == ""
+	return G.did("files") and G.special == "" and Pace.open("daily")
 
 
 static func on() -> bool:
@@ -239,9 +239,9 @@ static func furnish(p: Place) -> void:
 	if p.key != "basement" or G.special != "" or G.hero != "Norb": return
 	if not p.things.has("daycal"):
 		p.put("daycal", 4.55, 1.08, 0, {}, Places.u("daycal", "Conspiracy A Day calendar", "", {"reach": 1.7, "free": true}))
-	if fresh() and Game.me.story.cases_open() and G.daily.get("told", "") != today():
+	if done() > 0 and fresh() and Game.me.story.cases_open() and G.daily.get("told", "") != today():
 		G.daily["told"] = today()
-		Game.me.ui.toast("The calendar's got a new page", "A conspiracy a day, by the radio. One small case, and a different one every day you play." if done() == 0 else "Today's: \"%s\"" % page(deal(today(), ["pudding"]).page)[1], Color("ff8a7a"))
+		Game.me.ui.toast("The calendar's got a new page", "Today's: \"%s\"" % page(deal(today(), ["pudding"]).page)[1], Color("ff8a7a"))
 
 
 static func verb() -> String:
