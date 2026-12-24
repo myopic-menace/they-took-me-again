@@ -922,7 +922,8 @@ static func mission(id: String) -> String:
 ## The main story's chapters after the ending are cases, but nobody'd call them that.
 static func part(id: String) -> int:
 	if id in ["ch7", "ch8", "ch9", "ch10", "last"]: return 0
-	if id == Track.STORY: return 0 if Track.kind(id) == "MAIN STORY" else 2
+	if id == Track.STORY: return part(Track._mission().get("id", "")) if Track.kind(id) == "MISSION" else 0 # a mission goes where its case does
+	if id == "": return 2
 	return 2 if id == "hiding" or find(id).get("stops", []).any(func(s: Dictionary) -> bool: return s.has("story")) else 1
 
 

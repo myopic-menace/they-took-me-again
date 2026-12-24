@@ -474,6 +474,11 @@ func parts() -> void:
 		seen = seen and f.on_page(i)
 	check(once.size() == l.size() and seen and f.top == 0, "each is there once, and on the page when he's on it")
 	check(Cases.part("ch8") == 0 and Cases.part("pie") == 1 and Cases.part("fedorajob") == 2, "a chapter, a quick one and a long one")
+	var was := g.story.now
+	for q: Array in [["cu_plan", 0], ["fj_crew", 2]]:
+		g.story.now = {"id": q[0], "aside": true}
+		check(Cases.part(Track.STORY) == q[1], "a mission's filed with its case: " + q[0])
+	g.story.now = was
 	f.queue_free()
 
 
