@@ -46,6 +46,7 @@ const PLACES := {
 	"ws_sky": {"door": "in", "out": "ws_out", "zoom": 11.5},
 }
 const HATS := [["tinkerfedora", "The Tinkerer", "It's got goggles on, a pencil, and one burn. Dad's had the same burn on his for thirty years.", "won"]]
+const MEDALS := {"ws_open": ["Things Built", "Ten orders. Ten people. NOBODY'S been hurt.", "Build and deliver every order on the spike in the basement."]}
 const NAMES := {"Buddy": "ffb870", "Princess": "ff9ad0", "Gravy": "c8a080", "Mr. Business": "a8c0ff", "The Clerk": "e0d090", "The Mime, off duty": "f0e8f0", "The Man, up a ladder": "d8b890"}
 const LOOKS := {
 	"Fern, front desk": {"skin": "c88a64", "hair": "3a2a24", "hair_style": "bun", "top": "e0803a", "legs": "4a4a54", "glasses": "2a4a6a", "badge": true, "tall": 0.95},
@@ -63,6 +64,10 @@ const LOOKS := {
 }
 ## For the little picture by the words, like UI.FACES.
 const FACES := {"Buddy": ["ws_dog_buddy", 0.72, 0.95], "Princess": ["ws_dog_princess", 0.4, 0.5], "Gravy": ["ws_dog_gravy", 0.68, 0.9], "Mr. Business": ["ws_dog_business", 0.45, 0.62], "The Clerk": ["ws_dog_clerk", 0.6, 0.8]}
+
+
+static func medal(id: String) -> bool:
+	return id == "ws_open" and WsOrders.given() == WsOrders.ORDERS.size()
 
 
 static func at(k: String) -> int:
@@ -123,6 +128,7 @@ static func can_full() -> bool:
 # ================================================================ where things are
 
 static func people(p: Place) -> void:
+	if ready(Game.me.story): WsOrders.set_up(p)
 	var s := Game.me.story
 	if PLACES.has(p.key):
 		_folk(p)
@@ -206,12 +212,22 @@ static func u(id: String, name_: String, more := {}) -> Dictionary:
 	return Places.u(id, name_, "", more)
 
 
+static func wants(id: String) -> bool:
+	return id.begins_with("@") and G.special == "" and G.hero == "Norb" and not WsOrders.waiting(id.substr(1)).is_empty()
+
+
+## Somebody who's ordered something. (ws_orders.gd)
+static func hello(s: Story, who: String) -> bool:
+	return await WsOrders.deliver(s, who)
+
+
 static func verb(id: String) -> String:
 	if not id.begins_with("ws_") and not GATES.has(id): return ""
 	var p := Game.me.place
 	match id:
 		"ws_book": return "Read Dad's notebook"
 		"ws_can": return "Look in the tin"
+		"ws_spike": return "Go through the orders"
 		"ws_radio": return "Turn my radio on"
 		"ws_out": return "Go back out"
 		"ws_edge_e", "ws_edge_w": return "Walk the plank"
@@ -282,8 +298,11 @@ static func use(s: Story, id: String) -> bool:
 					break
 		"ws_book": await _book(s)
 		"ws_can": _can(s)
+		"ws_spike": await WsOrders.spike(s)
+		"ws_sign": g.bark("\"PLUNKETT & DAD. THINGS BUILT.\" The \"& DAD\"'s a different pen. ...It was already on the back.")
 		"ws_radio": await _listen(s)
 		_:
+			if id.begins_with("ws_o_"): g.bark(["I made that. It's a one off. So am I.", "It's still going. I only used it wrong ONCE.", "That's my solder. You can tell by the SHAPES."][_next("made", 3)])
 			match g.place.key:
 				"ws_stor": await _stor(s, id)
 				"ws_roof": await _roof(s, id)
@@ -374,6 +393,7 @@ static func _can(s: Story) -> void:
 			var have := pick(k)
 			for i in 3:
 				if have[i] == "": want.append(GADGETS[k].needs[i][1])
+	if want.is_empty() and WsOrders.open(): want = WsOrders.short_of()
 	var got: String = want[0][0] if not want.is_empty() else ["wingnut", "nickel", "rubberband", "key"].pick_random()
 	Extras.box("shop")["can"] = maxf(G.seconds, 1.0)
 	G.finds[got] = int(G.finds.get(got, 0)) + 1
@@ -1284,6 +1304,7 @@ class View extends Mini:
 
 static func play(w: String) -> Mini:
 	match w:
+		"orders": return WsOrders.Bench.new({"slips": WsOrders.slips()})
 		"book": return Book.new({"pages": ORDER})
 		"solder": return Solder.new({"title": "THE KEY TO EVERY KEY", "bits": ["Key to nothing", "Rubber band ball", "A nice spoon"]})
 		"plank": return Balance.new({"title": "THE PLANK", "hint": "stay upright", "far": 9.0, "lines": ["Eyes front. Belly in. ...Belly mostly in."], "oops": "Whoa."})
@@ -1358,3 +1379,31 @@ static func robot(g: Game) -> void:
 	if not need.call(at("radio") == 1 and at("dad") == 1 and "tinkerfedora" in G.owned, "the radio's not finished"): return
 	await s.use("ws_radio")
 	await s.use("ws_book")
+	# and then the orders come in
+	G.finds = {"lint": 40, "nickel": 40, "jerky": 40}
+	await g.go("basement", "room")
+	g.ui.fade(0.0, 0.0)
+	if not need.call(g.place.things.has("ws_spike"), "no orders"): return
+	for i in 60:
+		if WsOrders.slips().is_empty(): break
+		G.seconds += 700.0
+		await s.use("ws_can")
+		await s.use("ws_spike")
+	if not need.call(WsOrders.slips().is_empty(), "stuck on order " + str(WsOrders.slips())): return
+	for i in WsOrders.ORDERS.size():
+		var q: Dictionary = WsOrders.ORDERS[i]
+		put("built_" + q.id, 1 + i % 3)
+		if not need.call(wants("@" + q.who), "nobody's waiting for " + q.id): return
+		if not need.call(await hello(s, q.who) and at("given_" + q.id) == 1, "never delivered " + q.id): return
+	for k: String in ["pudding", "east", "mall", "home", "basement"]:
+		await g.go(k, g.get_place(k).spots.keys()[0])
+		g.ui.fade(0.0, 0.0)
+		for id: String in g.place.things.keys():
+			if id.begins_with("ws_o_") or id == "ws_sign":
+				await s.use(id)
+				print("GADGET set up: ", id, " in ", k)
+				if g._robot.film != "":
+					g.norb.position = g.place.nearest_free(g.place.things[id].at + Vector3(0.8, 0, 0.8))
+					g.place.enter(g.norb.position)
+					await g._robot.snap(id)
+	if not need.call(g.place.things.has("ws_sign") and medal("ws_open"), "no sign up"): return
