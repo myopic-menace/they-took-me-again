@@ -354,6 +354,8 @@ class Vote extends Mini:
 		now[i] = posmod(j, W)
 		Sound.play("tick", -8.0)
 
+	func rolls() -> Array: return ["up", "down", "left", "right"]
+
 	func _input(e: InputEvent) -> void:
 		if ended or t < 0.3: return
 		if e.is_action_pressed("g_right"): col = posmod(col + 1, 4)

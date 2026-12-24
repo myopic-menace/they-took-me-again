@@ -634,7 +634,7 @@ class Slice extends Mini:
 		var r := Rect2(area.position + Vector2(24, 56), Vector2(832, 430))
 		Blade.yard(self, r)
 		ring = r.position + Vector2(r.size.x / 2, 150)
-		Blade.him(self, r.position + Vector2(r.size.x / 2, 418), 0.0, arm if swing > 0.0 else -0.9 + sin(t * 2.0) * 0.05)
+		Blade.him(self, r.position + Vector2(r.size.x / 2, 376), 0.0, arm if swing > 0.0 else -0.9 + sin(t * 2.0) * 0.05)
 		draw_arc(ring, 58, 0, TAU, 40, Color(0, 0, 0, 0.45), 9)
 		draw_arc(ring, 58, 0, TAU, 40, Color("ffe8b0"), 4)
 		for b: Dictionary in bits: Blade.fruit(self, b.p, 30, b.kind, b.half, b.ang, b.r)
@@ -654,7 +654,7 @@ class Slice extends Mini:
 		if swing > 0.0: draw_line(ring - Vector2.from_angle(arm) * 130 * swing, ring + Vector2.from_angle(arm) * 130, Color(1, 1, 1, swing), 6)
 		text(r.position + Vector2(16, 30), "Cut: %d" % cut, 26, Color.WHITE, Kit.bold)
 		if row > 2: text(r.position + Vector2(16, 58), "%d in a row" % row, 22, UI.AMBER)
-		if said_t > 0.0: middle(ring + Vector2(0, 112), said, 34, UI.GREEN if good else Color("ff8a7a"), Kit.title)
+		if said_t > 0.0: shout(ring + Vector2(0, 104), said, 32, UI.GREEN if good else Color("ff8a7a"), Kit.title)
 
 
 # ================================================================ standing still

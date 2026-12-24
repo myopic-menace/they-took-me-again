@@ -197,6 +197,7 @@ class Couch extends Mini:
 		elif e.is_action_pressed("g_back"):
 			said = "I can't put it down HERE. I'd have to live here."
 			said_t = 2.5
+			return # and on to the pause menu, which has the way out
 		else: return
 		get_viewport().set_input_as_handled()
 
@@ -422,6 +423,8 @@ class Bag extends Mini:
 		_sit(held, line[n], up, Vector2(x, H + 0.7 + sin(t * 4.0) * 0.08))
 		if clock >= _long(): let_go()
 
+	func rolls() -> Array: return ["left", "right"]
+
 	func _input(e: InputEvent) -> void:
 		if ended or t < 0.3 or n >= line.size(): return
 		var s := size_of(line[n], up)
@@ -586,7 +589,7 @@ class Wash extends Mini:
 		get_viewport().set_input_as_handled()
 
 	func _draw() -> void:
-		frame("A WALL", "%s: where          %s, held: SPRAY" % [Controls.key("move"), Controls.key("use")])
+		frame("A WALL", "%s: where          hold %s: SPRAY" % [Controls.key("move"), Controls.key("use")])
 		var p := area.position + Vector2(16, 60)
 		var r := Rect2(p, Vector2(W, H) * PX)
 		draw_rect(r, Color("b89a80"))

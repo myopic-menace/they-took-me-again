@@ -27,6 +27,8 @@ class Dial extends Mini:
 		var n: int = o.code.size()
 		return Rect2(area.get_center() + Vector2((i - (n - 1) / 2.0) * 112.0 - 44, -140), Vector2(88, 176))
 
+	func rolls() -> Array: return ["up", "down", "left", "right"]
+
 	func _input(e: InputEvent) -> void:
 		if ended or t < 0.2: return
 		var n: int = o.code.size()
@@ -34,7 +36,7 @@ class Dial extends Mini:
 		elif e.is_action_pressed("g_left"): at_ = (at_ + n - 1) % n
 		elif e.is_action_pressed("g_up"): turn(1)
 		elif e.is_action_pressed("g_down"): turn(-1)
-		elif e.is_action_pressed("g_back") or e.is_action_pressed("g_pause"): end(0.0)
+		elif e.is_action_pressed("g_back"): end(0.0)
 		elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT and range(n).any(func(i: int) -> bool: return _wheel(i).has_point(mouse_at(e))):
 			for i in n:
 				if _wheel(i).has_point(mouse_at(e)):
@@ -163,7 +165,7 @@ class Drums extends Mini:
 			var r := 86.0 if i % 5 == 2 else 58.0
 			draw_arc(c + DRUMS[i % 5], r + maxf(0.0, left) * 110.0, 0, TAU, 44, Color(UI.GREEN if i == n else UI.DIM, 1.0 - clampf(left / LEAD, 0.0, 0.8)), 6.0 if i == n else 3.0)
 		bar(area.position + Vector2(240, 66), 400, n / float(BEATS.size()), UI.GREEN)
-		middle(Vector2(area.get_center().x, area.position.y + 486), said, 26, UI.TEXT, Kit.hand)
+		shout(Vector2(area.get_center().x, area.position.y + 486), said, 26, UI.TEXT, Kit.hand)
 
 
 class Mail extends Mini:

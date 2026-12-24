@@ -666,7 +666,7 @@ class Reply extends Mini:
 		draw_rect(Rect2(q, Vector2(800, 74)), Color("fbf8ec")); draw_rect(Rect2(q, Vector2(800, 74)), Color("8a3a2a") if k > 0.7 else Color("6a6a6a"), false, 3)
 		var words := full.left(int(typed))
 		text(q + Vector2(18, 46), words + ("|" if fmod(t, 0.8) < 0.4 else ""), 27, Color("a02a1a") if k > 0.7 else Color("1a1a1a"))
-		text(q + Vector2(690, 96), "Sent: %d" % sent, 20, UI.DIM if sent == 0 else Color("ff8a6a"), Kit.bold)
+		text(q + Vector2(526, 96), "Sent: %d" % sent, 20, UI.DIM if sent == 0 else Color("ff8a6a"), Kit.bold)
 		text(q + Vector2(0, 96), "THE URGE", 18, UI.DIM)
 		bar(q + Vector2(92, 82), 420, k, Color("ff6a4a") if k > 0.7 else UI.AMBER)
 		# the send key, and the finger
@@ -679,7 +679,7 @@ class Reply extends Mini:
 		for i in 6: draw_circle(area.position + Vector2(70 + i * 30, 470), 8, UI.GREEN if i < n else UI.AMBER if i == n else Color("2a2e30"))
 		draw_rect(Rect2(area.position + Vector2(56, 440), Vector2(180 * clampf(left / LONG, 0, 1), 5)), UI.DIM)
 		if flash > 0.0:
-			draw_rect(Rect2(o, Vector2(800, 244)), Color(0.5, 0.08, 0.04, 0.8 * minf(1.0, flash * 3.0))); middle(o + Vector2(400, 136), "SENT.", 60, Color.WHITE, Kit.title)
+			draw_rect(Rect2(o, Vector2(800, 244)), Color(0.5, 0.08, 0.04, minf(1.0, flash * 3.0))); middle(o + Vector2(400, 136), "SENT.", 60, Color.WHITE, Kit.title)
 
 
 class After extends Mini:

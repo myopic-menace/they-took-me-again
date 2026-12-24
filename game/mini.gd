@@ -102,6 +102,17 @@ func step(_dt: float) -> void:
 	pass
 
 
+## He's just been given extra help. Settings.by() is kinder from now on. This is for whatever was already worked out when it began.
+func helped() -> void:
+	pass
+
+
+## The ways that go on by themselves while they're held, see steady.gd: for picking along a row or a board. A game where
+## a direction answers, throws or turns something over leaves this alone, or holding it down would do it again.
+func rolls() -> Array:
+	return []
+
+
 ## Where the mouse is, in what's drawn. The small games are drawn 880 by 540, and shown bigger, see frame().
 func mouse_at(e: InputEvent) -> Vector2:
 	return get_global_transform().affine_inverse() * e.position
@@ -236,6 +247,8 @@ func _sized(at: Vector2, s: String, px: int, f: Font, mid: bool) -> int:
 func shout(at: Vector2, s: String, px: int, c: Color, f: Font = null) -> void:
 	if Settings.large: px = _sized(at, s, px, f if f else Kit.ui, true)
 	var wide := (f if f else Kit.ui).get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x + 28
+	var half := minf(wide, area.size.x - 8) / 2
+	at.x = clampf(at.x, area.position.x + 4 + half, area.end.x - 4 - half) # said at the very side, it stays on the page
 	draw_rect(Rect2(at.x - wide / 2, at.y - px * 0.98, wide, px * 1.34), Color(0.05, 0.05, 0.06, 0.86))
 	middle(at, s, px, c, f)
 
@@ -251,6 +264,12 @@ static func fit(f: Font, s: String, px: int, w: float, tall := 9999.0) -> int:
 		elif f.get_multiline_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, w, px).y <= tall: break
 		px -= 1
 	return px
+
+
+## Last over a picture that doesn't fill the page: whatever's going in or out at its sides stops at the edge of it.
+func edges(r: Rect2) -> void:
+	draw_rect(Rect2(area.position.x + 1, r.position.y, r.position.x - area.position.x - 1, r.size.y), Color("121416"))
+	draw_rect(Rect2(r.end.x, r.position.y, area.end.x - r.end.x - 1, r.size.y), Color("121416"))
 
 
 func bar(at: Vector2, w: float, k: float, c: Color) -> void:
@@ -430,6 +449,7 @@ class Timing extends Mini:
 	var n := 0
 	var pos := 0.0
 	var hits := 0
+	var went: Array = [] # how each round came out
 	var said := ""
 	var pause := 0.6
 	var good := false
@@ -452,14 +472,14 @@ class Timing extends Mini:
 			pause -= dt
 			if pause <= 0.0 and said != "":
 				if more: more = false
+				elif n + 1 >= o.rounds.size(): # the last one stays up as it was
+					end(float(hits) / o.rounds.size(), 0.2)
+					return
 				else:
 					again = false
 					n += 1
 				said = ""
 				pos = 0.0
-				if n >= o.rounds.size():
-					n = o.rounds.size() - 1
-					end(float(hits) / o.rounds.size(), 0.2)
 			return
 		pos = fmod(pos + dt * float(o.rounds[n][2]) * Settings.by(0.6, 0.82), 2.0)
 
@@ -479,6 +499,7 @@ class Timing extends Mini:
 			more = true
 			Sound.play("bonk")
 			return
+		went.append(good)
 		said = o.get("yes", "PERFECT.") if good else o.get("no", "OW.")
 		pause = 1.1
 		Sound.play("win" if good else "bonk")
@@ -505,7 +526,7 @@ class Timing extends Mini:
 		draw_rect(Rect2(x - 4, r.position.y - 12, 8, r.size.y + 24), c_)
 		draw_colored_polygon([Vector2(x - 12, r.position.y - 24), Vector2(x + 12, r.position.y - 24), Vector2(x, r.position.y - 8)], c_)
 		for i in o.rounds.size():
-			draw_circle(Vector2(c.x + (i - (o.rounds.size() - 1) / 2.0) * 34, c.y + 92), 11, UI.GREEN if i < hits else Color("2a2e30"))
+			draw_circle(Vector2(c.x + (i - (o.rounds.size() - 1) / 2.0) * 34, c.y + 92), 11, Color("2a2e30") if i >= went.size() else UI.GREEN if went[i] else Color("ff6a5a"))
 		if said != "":
 			middle(Vector2(c.x, c.y + 166), said, 40, UI.GREEN if good else Color("ff6a5a"), Kit.title)
 

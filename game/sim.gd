@@ -495,7 +495,7 @@ class Duel extends Mini:
 		for x: float in [-1.0, 1.0]: draw_circle(c + Vector2(x * 22, -10), 13, Color.WHITE); draw_circle(c + Vector2(x * 22 - 5, -9), 5, Color.BLACK)
 		if hurt > 0.0 or its < 0.3: draw_arc(c + Vector2(0, 36), 16, PI, TAU, 12, Color("5a2a10"), 5)
 		else: draw_arc(c + Vector2(0, 14), 20, 0.2, PI - 0.2, 12, Color("5a2a10"), 5)
-		var n := r.position + Vector2(120, 210)
+		var n := r.position + Vector2(108, 238)
 		Noir.man(self, n, 1.25, Color("2b2a30")); draw_circle(n + Vector2(0, -122), 15, Color("ecc4aa")); draw_line(n + Vector2(16, -98), n + Vector2(48, -140 + sin(t * 9.0) * 6), Color("2b2a30"), 11); draw_line(n + Vector2(48, -140 + sin(t * 9.0) * 6), n + Vector2(50, -160 + sin(t * 9.0) * 6), Color("ecc4aa"), 6)
 		draw_rect(Rect2(r.position + Vector2(190, 84), Vector2(400, 74)), Color("fff4c8")); draw_colored_polygon(PackedVector2Array([r.position + Vector2(588, 108), r.position + Vector2(628, 122), r.position + Vector2(588, 136)]), Color("fff4c8"))
 		middle(r.position + Vector2(390, 128), TIPS[round_][0] if said == "" else "\"...\"", 20, Color("3a2a10"))

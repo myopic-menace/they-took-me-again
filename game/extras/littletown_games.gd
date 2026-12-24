@@ -422,7 +422,7 @@ class Changed extends Mini:
 				elif rest > 0.0 and i in diff: draw_arc(p - Vector2(0, 26), 40, 0, TAU, 30, RED, 5)
 			var c := cur.y * W + cur.x
 			draw_rect(Rect2(spot(side, c) + Vector2(-41, -72), Vector2(82, 84)), UI.AMBER if side else Color(UI.AMBER, 0.6), false, 4)
-			if flash > 0.0 and flash_at >= 0 and flash_at not in found: middle(spot(side, flash_at) - Vector2(0, 10), "X", 54, RED, Kit.title)
+			if flash > 0.0 and flash_at >= 0 and flash_at not in found: shout(spot(side, flash_at) - Vector2(0, 10), "X", 54, RED, Kit.title)
 		text(a + Vector2(330, 40), "Found %d of %d" % [found.size(), diff.size()], 23, UI.AMBER, Kit.bold)
 		text(a + Vector2(560, 40), "%d of %d" % [mini(round_ + 1, rounds()), rounds()], 20, UI.DIM); bar(a + Vector2(636, 26), 214, left / all, UI.GREEN if left > 9 else RED)
 
@@ -556,7 +556,7 @@ class Cat extends Mini:
 		draw_circle(h, 21, k)
 		for z: float in [-7.0, 8.0]: draw_circle(h + Vector2(z + 2 * f, -3), 5, Color("f0e060")); draw_circle(h + Vector2(z + 3 * f, -3), 2.5, Color("16161a"))
 		draw_circle(h + Vector2(4 * f, 5), 3, Color("d87a7a"))
-		if c.wait > 0.0: middle(h + Vector2(0, -44), "?", 28, UI.TEXT, Kit.bold)
+		if c.wait > 0.0: shout(Vector2(h.x, maxf(h.y - 44, area.position.y + 88)), "?", 28, UI.TEXT, Kit.bold)
 
 
 # ================================================================ the 4:15

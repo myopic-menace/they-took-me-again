@@ -470,6 +470,8 @@ class Cross extends Mini:
 	func step(dt: float) -> void:
 		red = maxf(0.0, red - dt)
 
+	func rolls() -> Array: return ["up", "down", "left", "right"]
+
 	func _input(e: InputEvent) -> void:
 		if ended or t < 0.4 or won: return
 		if e.is_action_pressed("g_up") or e.is_action_pressed("g_down"):

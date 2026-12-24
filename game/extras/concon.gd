@@ -600,6 +600,8 @@ class Board extends Mini:
 
 	func auto() -> void: end(ConGames.LIST.size() if o.is_empty() else -1.0)
 
+	func rolls() -> Array: return ["up", "down"]
+
 	func _input(e: InputEvent) -> void:
 		if ended or t < 0.3 or (e is InputEventKey and e.echo): return
 		var n := ConGames.LIST.size() + 1

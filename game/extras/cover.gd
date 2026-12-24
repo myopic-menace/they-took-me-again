@@ -576,13 +576,15 @@ class Bland extends Mini:
 		var m := p + Vector2(0, 74)
 		draw_circle(m, 20 + 22 * wide, Color("5a1a20")); draw_circle(m + Vector2(0, 8 + 6 * wide), 11 + 8 * wide, Color("d86a6a"))
 		if gulp <= 0.25 and not ended: # it's on its way
-			var at := (p + Vector2(0, -190)).lerp(m, smoothstep(0.0, 1.0, y))
+			var at := (p + Vector2(0, -138)).lerp(m, smoothstep(0.0, 1.0, y))
 			var px := int(lerpf(24, 40, y))
 			var w := Kit.bold.get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x + 32
 			draw_rect(Rect2(at - Vector2(w / 2, px * 0.8), Vector2(w, px * 1.4)), Color("ffe05a") if good else Color("d8d0bc")); draw_rect(Rect2(at - Vector2(w / 2, px * 0.8), Vector2(w, px * 1.4)), Color("3a2a10"), false, 3)
 			middle(at + Vector2(0, px * 0.3), word, px, Color("1a1610"), Kit.bold)
-		elif gulp > 0.0: middle(p + Vector2(0, 160), "GULP.", 40, Color("ffe08a"), Kit.title)
-		draw_rect(Rect2(r.position + Vector2(10, 10), Vector2(400, 40)), Color(0, 0, 0, 0.7)); text(r.position + Vector2(22, 38), "%s" % Q[mini(2, n / 6)], fit(Kit.bold, Q[mini(2, n / 6)], 23, 250), Color("ffc85a"), Kit.bold)
+		elif gulp > 0.0: shout(p + Vector2(0, 134), "GULP.", 40, Color("ffe08a"), Kit.title)
+		var asks: String = Q[mini(2, n / 6)]
+		var ask_px := fit(Kit.bold, asks, 23, 250)
+		draw_rect(Rect2(r.position + Vector2(10, 10), Vector2(24 + Kit.bold.get_string_size(asks, HORIZONTAL_ALIGNMENT_LEFT, -1, ask_px).x, 40)), Color(0, 0, 0, 0.7)); text(r.position + Vector2(22, 38), asks, ask_px, Color("ffc85a"), Kit.bold)
 		var l: String = " ".join(PackedStringArray(out.slice(-6).map(func(q: String) -> String: return q + ".")))
 		draw_rect(Rect2(r.position + Vector2(10, 376), Vector2(820, 36)), Color(0, 0, 0, 0.75)); text(r.position + Vector2(20, 402), "He said: " + l, mini(22, int(760.0 / maxf(1.0, l.length() + 9) * 2.1 / Kit.large)), UI.TEXT)
 		for i in 7: draw_circle(r.position + Vector2(640 + i * 28, 30), 10, Color("ff6a5a") if i < slips else Color("5a5040"))

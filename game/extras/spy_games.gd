@@ -109,6 +109,8 @@ class Decode extends Mini:
 				hold -= 0.085
 				turn(d)
 
+	func rolls() -> Array: return ["left", "right"]
+
 	func _input(e: InputEvent) -> void:
 		if ended or t < 0.2: return
 		if e.is_action_pressed("g_right"): turn(1)
@@ -293,6 +295,7 @@ class Tail extends Mini:
 		draw_texture_rect(view.get_texture(), r, false)
 		var k := r.size.x / view.size.x
 		var h := cam.unproject_position(him.position + Vector3(0, 2.15, 0)) * k + r.position
+		h.x = clampf(h.x, r.position.x + 24, r.end.x - 24) # he may be out of the picture already
 		if state == "hm": middle(h, "?", 44, UI.AMBER, Kit.bold)
 		elif state == "look": middle(h, "!" if up < 0.6 else "...", 44, Color("ff6a4a") if up < 0.6 else UI.DIM, Kit.bold)
 		if up > 0.02: _paper(r)
@@ -300,7 +303,7 @@ class Tail extends Mini:
 			bar(r.position + Vector2(300, 12), 248, seen, Color("ff6a4a"))
 			draw_rect(Rect2(r.position + Vector2(300, 28), Vector2(248, 28)), Color(0, 0, 0, 0.75))
 			middle(r.position + Vector2(424, 48), "He's looking RIGHT AT ME", 20, Color("ff8a6a"))
-		elif lost > 0.4: middle(r.position + Vector2(424, 34), "He's getting AWAY", 24, UI.AMBER)
+		elif lost > 0.4: shout(r.position + Vector2(424, 34 if up < 0.3 else 90), "He's getting AWAY", 24, UI.AMBER) # under the paper's name
 		if said_t > 0.0:
 			var ls := said
 			draw_rect(Rect2(r.position + Vector2(0, 340), Vector2(848, 52)), Color(0, 0, 0, 0.72))
@@ -450,6 +453,8 @@ class Dusting extends Mini:
 					var dust := 0.08 * ((x * 7 + y * 13) % 5) / 5.0
 					img.set_pixel(x, y, Color("4a3a30").lerp(Color("e8e4dc"), clampf(k * (ridges[y * W + x] * 0.85 + dust), 0.0, 1.0)))
 			tex.update(img)
+
+	func rolls() -> Array: return ["up", "down", "left", "right"] if pick >= 0 else []
 
 	func _input(e: InputEvent) -> void:
 		if ended or t < 0.2: return
@@ -616,7 +621,8 @@ class Listen extends Mini:
 		for k in o.lines.size():
 			var c := area.position + Vector2(40 + k * 34, 452)
 			draw_circle(c, 11.0, UI.GREEN if heard.has(k) else Color(1, 1, 1, 0.16))
-		text(area.position + Vector2(40 + o.lines.size() * 34, 460), "%d of %d heard" % [heard.size(), o.lines.size()] if last == "" or heard.size() == o.lines.size() else last, 20, UI.DIM)
+		var says: String = "%d of %d heard" % [heard.size(), o.lines.size()] if last == "" or heard.size() == o.lines.size() else last
+		draw_multiline_string(Kit.ui, area.position + Vector2(40 + o.lines.size() * 34, 460), says, HORIZONTAL_ALIGNMENT_LEFT, 820 - o.lines.size() * 34, 20, 2, UI.DIM)
 
 	var _said: Array[Rect2] = []
 

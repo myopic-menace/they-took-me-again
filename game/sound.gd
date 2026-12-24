@@ -52,11 +52,13 @@ static func _db(k: float) -> float:
 	return linear_to_db(maxf(k * k, 0.00001))
 
 
+var bad := 0 # how many times something has gone wrong, by the sound of it
 var last := -9 # the frame something was last heard in
 
 
 func play(n: String, db := 0.0, pitch := 1.0) -> void:
 	last = Engine.get_process_frames()
+	if n == "bonk" or n == "bad": bad += 1
 	if Controls.pad and Settings.rumble and not quiet and FELT.has(n) and db > -14.0:
 		for j in Input.get_connected_joypads():
 			Input.start_joy_vibration(j, FELT[n][0], FELT[n][1], FELT[n][2])

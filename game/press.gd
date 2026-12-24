@@ -145,6 +145,8 @@ class Slides extends Mini:
 		show_ = 2.2
 		Sound.play("clue" if hit else "tick")
 
+	func rolls() -> Array: return ["left", "right"]
+
 	func _input(e: InputEvent) -> void:
 		if ended or t < 1.2 or show_ > 0.0: return
 		var way := int(e.is_action_pressed("g_right")) - int(e.is_action_pressed("g_left"))

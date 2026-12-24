@@ -530,6 +530,14 @@ class Hide extends Mini:
 	func face_rect(k: int) -> Rect2: return Rect2(area.position + Vector2(20 + k * 92, 412), Vector2(80, 80))
 	func switch_rect() -> Rect2: return Rect2(area.position + Vector2(676, 412), Vector2(184, 80))
 
+	func helped() -> void: # two fewer of them, and not so fussy
+		while who.size() > 5 and who[-1][2] < 0:
+			who.pop_back()
+			best.pop_back()
+		for q: Array in who: q[1] = q[1].slice(0, 1)
+		held = -1
+		col = mini(col, who.size() - 1) if row == 2 else col
+
 	func step(dt: float) -> void:
 		if ended or dark <= 0.0: return
 		dark -= dt

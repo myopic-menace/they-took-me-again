@@ -95,7 +95,7 @@ class Doors extends Mini:
 		var eyes := [1.0, 1.0, -1.0][look] as float
 		ConGames.body(self, c, 1.35, Color("e8703a"), Color("b07a58"), Color("3a3230"), "", eyes)
 		if look > 0: draw_circle(c + Vector2(0, -214), 30, Color("f4f0e6"))
-		if look == 1: middle(c + Vector2(0, -196), "?", 46, UI.AMBER.darkened(0.25), Kit.bold)
+		if look == 1: middle(c + Vector2(0, -196), "?", 46, UI.AMBER.darkened(0.5), Kit.bold)
 		if look == 2: middle(c + Vector2(0, -196), "!", 52, Color("c8402a"), Kit.bold)
 		var me := a + Vector2(250, 452 - absf(sin(t * (15.0 if fast else 7.0))) * (9.0 if v > 0.1 else 0.0))
 		ConGames.norb(self, me, 1.35, 1.0, v > 0.1, 0.14 if fast else 0.0)

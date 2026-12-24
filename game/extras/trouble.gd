@@ -568,6 +568,8 @@ class Fuses extends Mini:
 		for q: Array in l: n += int(q[1]) if q[2] == side else 0
 		return n
 
+	func helped() -> void: cap += 6
+
 	func step(dt: float) -> void: zap = maxf(0.0, zap - dt)
 
 	func _pull() -> void:
@@ -587,6 +589,8 @@ class Fuses extends Mini:
 		at_ = i
 		l[i][2] = 1 - int(l[i][2])
 		Sound.play("tick")
+
+	func rolls() -> Array: return ["up", "down"]
 
 	func _input(e: InputEvent) -> void:
 		if ended or done_ or t < 0.3: return
@@ -621,7 +625,7 @@ class Fuses extends Mini:
 			text(r.position + Vector2(324, 26), str(l[i][1]), 21, UI.AMBER, Kit.bold)
 		draw_rect(lever(), Color("8a3a32"))
 		middle(lever().get_center() + Vector2(0, 8), "PULL", 24, Color.WHITE, Kit.bold)
-		if quip != "": text(area.position + Vector2(560, 470), quip, 20, Color("fff0c0"), Kit.hand)
+		if quip != "": draw_multiline_string(Kit.hand, area.position + Vector2(560, 470 if quip.length() < 34 else 458), quip, HORIZONTAL_ALIGNMENT_LEFT, 306, 20, 2, Color("fff0c0"))
 		if zap > 0.0:
 			for k in 5:
 				var a := area.position + Vector2(randf() * 880, 60)

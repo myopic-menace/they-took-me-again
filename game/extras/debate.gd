@@ -788,6 +788,11 @@ class Duel extends Mini:
 	func auto() -> void:
 		if stage_ == 0 and hold <= 0.0: answer(wise())
 
+	func helped() -> void:
+		secs = 99.0
+		best += 4
+		dignity += 4
+
 	func step(dt: float) -> void:
 		for i in 2: hurt[i] = maxf(0.0, hurt[i] - dt * 2.0)
 		if ended or t < 0.7: return

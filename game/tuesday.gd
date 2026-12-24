@@ -560,8 +560,9 @@ class Called extends Mini:
 		for i in 7: draw_rect(Rect2(p + Vector2(24 + i * 119, 120 - (i % 3) * 14), Vector2(112, 66 + (i % 3) * 14)), [Color("a87858"), Color("7a8a9a"), Color("b8a878")][i % 3])
 		text(p + Vector2(44, 98), "JUST NOW:", 24, Color("10181e"), Kit.bold)
 		Tuesday.icon(self, last, p + Vector2(270, 160), 1.25)
-		text(p + Vector2(362, 172), WHAT[last], 30, Color("10181e"), Kit.bold)
-		if said > 0.0: middle(p + Vector2(720, 170), "CALLED IT." if good else "...DIFFERENT TUESDAY.", 32 if good else 22, Color("0a5a2a") if good else Color("8a1a1a"), Kit.bold)
+		draw_rect(Rect2(p + Vector2(350, 140), Vector2(Kit.bold.get_string_size(WHAT[last], HORIZONTAL_ALIGNMENT_LEFT, -1, 30).x + 24, 44)), Color(0.05, 0.05, 0.06, 0.86))
+		text(p + Vector2(362, 172), WHAT[last], 30, UI.TEXT, Kit.bold)
+		if said > 0.0: shout(p + Vector2(730, 170), "CALLED IT." if good else "...DIFFERENT TUESDAY.", 32 if good else 22, UI.GREEN if good else Color("ff6a5a"), Kit.bold)
 		text(p + Vector2(36, 350), "AND NEXT", 30, UI.AMBER, Kit.bold)
 		text(p + Vector2(36, 384), "IT'S...", 30, UI.AMBER, Kit.bold)
 		for i in 3:

@@ -97,6 +97,7 @@ func _ready() -> void:
 	parts()
 	await hinted()
 	await small_games()
+	await holding()
 	await sneaking()
 	await photos()
 	await bus()
@@ -756,6 +757,147 @@ func small_games() -> void:
 		await frames(1)
 	await frames(30)
 	check(score[0] >= 0.5, "three frames of bowling finish, score %s" % score[0])
+
+
+## A few misses at a small game, and there's help to be had with that one, for as long as he likes.
+func helped(run: Callable) -> void:
+	var timing := func() -> Mini: return Mini.Timing.new({"title": "A TEST", "rounds": [["Now.", 0.2, 1.0], ["Now.", 0.2, 1.0]]})
+	Settings.level = 1
+	run.call(timing.call())
+	await frames(100)
+	var m := page() as Mini.Timing
+	var plain := m.wide()
+	check(not g.can_help(m), "nobody's offered help before he's missed anything")
+	for i in 4: Sound.play("bonk")
+	await frames(130)
+	check(g.can_help(m), "after a few misses there's help to be had")
+	await press(JOY_BUTTON_START)
+	await frames(4)
+	var menu := page() as Mini.Menu
+	var row := range(menu.rows.size()).filter(func(i: int) -> bool: return menu.rows[i][0] is Callable and str(menu.rows[i][0].call()).begins_with("Extra help"))
+	check(row.size() == 1, "and it's in the pause menu")
+	menu.go(row[0], 1)
+	menu.rows[0][1].call()
+	await frames(4)
+	check(Settings.helping and m.wide() > plain * 1.2 and Settings.level == 1, "it makes the green wider, and leaves the challenge he chose alone")
+	m.end(0.2)
+	await frames(4)
+	check(not Settings.helping, "it goes when the game does")
+	run.call(timing.call())
+	await frames(60)
+	check(Settings.helping, "and it's there for his next go at it")
+	g.lend_hand(page(), false)
+	check(not Settings.helping, "until he turns it off")
+	page().end(1.0)
+	await frames(4)
+	for late: Mini in [Mini2.Mow.new({}), ConGames.Tote.new({}), ConGames.Aisle.new({}), CandleGames.Hide.new({}), Trouble.Fuses.new({})]: # the ones worked out when they begin
+		run.call(late)
+		await frames(60)
+		var had: Variant = late.get("left")
+		g.lend_hand(late, true)
+		g.lend_hand(late, false)
+		g.lend_hand(late, true)
+		await frames(10)
+		check(Settings.helping and (late is not Mini2.Mow or late.left > had + 15.0 and late.left < had + 25.0), "help halfway through one that was worked out when it began")
+		g.lend_hand(late, false)
+		late.end(1.0)
+		await frames(4)
+	run.call(Mini2.Pairs.new({}))
+	await frames(60)
+	check(not Settings.helping and not g.can_help(page()), "and only for that one")
+	page().end(1.0)
+	await frames(4)
+
+
+## Holding a direction, holding the button, and the ways out, in games that each had their own idea of it.
+func holding() -> void:
+	var score := [-1.0]
+	var run := func(m: Mini) -> void:
+		score[0] = -1.0
+		score[0] = await g.play(m)
+	var a := func(down: bool) -> void:
+		var e := InputEventJoypadButton.new()
+		e.button_index = JOY_BUTTON_A
+		e.pressed = down
+		Input.parse_input_event(e)
+	run.call(Chores.play("mustard"))
+	for i in 3000:
+		var m := page() as Kitchen.Dip
+		if m == null or m.ended:
+			break
+		a.call(m.state == "down" and m.t > 0.5 and m.deep < m.line - 0.01)
+		await frames(1)
+	a.call(false)
+	await frames(60)
+	check(score[0] == 1.0, "the last tender takes three dips, score %s" % score[0])
+	run.call(Chores.play("dishes"))
+	for i in 6000:
+		var m := page() as Mini2.Stack
+		if m == null or m.ended:
+			break
+		if m.t > 1.0 and absf(m.x - m.top()[0]) < 8.0:
+			await press(JOY_BUTTON_A)
+		await frames(1)
+	await frames(90)
+	check(score[0] == 1.0, "nine dishes can be stacked, score %s" % score[0])
+	run.call(Mini2.Pairs.new({}))
+	await frames(60)
+	var pairs := page() as Mini2.Pairs
+	pairs.at_ = 0
+	stick(Vector2(1, 0))
+	await frames(4)
+	check(pairs.at_ == 1, "a push of the stick is one card, not %d" % pairs.at_)
+	await frames(46)
+	stick(Vector2.ZERO)
+	await frames(2)
+	check(pairs.at_ > 3, "and held, it goes on along the cards")
+	pairs.end(1.0)
+	await frames(4)
+	var mix := Snacks.Mix.new({})
+	run.call(mix)
+	await frames(60)
+	mix.go()
+	await press(JOY_BUTTON_A)
+	await frames(60)
+	check(mix.level < 0.05 and mix.n == 0, "a tap doesn't go on pouring by itself")
+	a.call(true)
+	await frames(40)
+	check(mix.level > 0.1, "holding pours")
+	a.call(false)
+	await frames(3)
+	check(mix.n == 1, "and letting go stops it")
+	mix.end(1.0)
+	await frames(4)
+	var hat := Mlady.Tip.new({})
+	run.call(hat)
+	await frames(100)
+	a.call(true) # before they've got there
+	for i in 200:
+		if hat.tip > 0.1: break
+		await frames(1)
+	check(hat.tip > 0.1, "the hat tips for anybody who comes along while he's holding it")
+	a.call(false)
+	await frames(3)
+	check(hat.done_ and not hat.held, "and stops when he lets go")
+	hat.end(1.0)
+	await frames(4)
+	await g.ui.fade(1.0, 0.1)
+	run.call(Heist.Rope.new())
+	await frames(60)
+	check(g.ui.black.color.a < 0.05, "a small game between two places isn't played in the dark")
+	page().end(1.0)
+	await frames(4)
+	await helped(run)
+	run.call(OddGames.Couch.new({"plan": OddGames.Couch.PLANS.keys()[0], "who": "Gus"}))
+	await frames(60)
+	await press(JOY_BUTTON_B)
+	await frames(4)
+	var out := page() as Mini.Menu
+	check(get_tree().paused and out != null, "back leads out of the couch too")
+	if out:
+		out.rows[1][1].call()
+		await frames(200)
+	check(score[0] >= 0.0 and g.busy == 0, "and the couch is behind him")
 
 
 ## What counts is what he was told to try: any of the gnomes, and the pond from any side of it.
