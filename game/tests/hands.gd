@@ -93,6 +93,7 @@ func _ready() -> void:
 	paintings()
 	await pausing()
 	await tracks()
+	await hinted()
 	await small_games()
 	await sneaking()
 	await saving()
@@ -321,6 +322,40 @@ func tracks() -> void:
 	await frames(5)
 	check(not g.ui.second and not g.ui.case_box.visible and not Track.choice(), "in the middle of something, that's what he's on")
 	g.story.now.erase("no_cases")
+
+
+## The buttons along the bottom: there while they're new, gone once he knows them, and back when he stands about.
+func hinted() -> void:
+	await jump("sheriff")
+	G.flags["files"] = true
+	G.extra.erase("hints")
+	G.seconds = 10.0
+	await frames(5)
+	check("pockets" in g.ui.hints.text and "run" in g.ui.hints.text, "a new game says what the buttons do")
+	for i in Hints.ENOUGH:
+		await press(JOY_BUTTON_Y)
+		await press(JOY_BUTTON_B)
+	await frames(5)
+	check(not "pockets" in g.ui.hints.text and "run" in g.ui.hints.text, "and stops, for the ones he's used: " + g.ui.hints.text)
+	G.extra.erase("hints")
+	G.seconds = 5000.0
+	Hints._idle = 0.0
+	Hints._help = 0.0
+	await frames(60)
+	check(g.ui.hints.modulate.a == 0.0, "a save that's well along has none")
+	await frames(700)
+	check(g.ui.hints.modulate.a == 1.0 and "files" in g.ui.hints.text, "they come back when he stands about")
+	stick(Vector2(1, 0))
+	await frames(330)
+	stick(Vector2.ZERO)
+	check(g.ui.hints.modulate.a == 0.0, "and go once he's off again")
+	Settings.hints = 1
+	await frames(60)
+	check(g.ui.hints.modulate.a == 1.0, "or always")
+	Settings.hints = 2
+	await frames(800)
+	check(g.ui.hints.modulate.a == 0.0, "or never")
+	Settings.hints = 0
 
 
 ## The controls page, from the top of Settings: what's on it, moving things about, and putting them back.
