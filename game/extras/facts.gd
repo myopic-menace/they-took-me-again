@@ -5,6 +5,25 @@ extends RefCounted
 ## Whatever you're adding to the game, add a few of these. Under 90 letters each. True ones told badly are the best.
 
 const FACTS := [
+	"There's no such thing as a quiet town. There's only a town that's stopped TALKING.",
+	"The first newspaper had one page. They've been padding ever SINCE.",
+	"Sand's mostly very small rocks. People pay to LIE on it.",
+	"A toaster only goes up to six because of what happened at SEVEN.",
+	"The tuba was invented in 1835. Nobody's ever said what FOR.",
+	"If a phone rings and nobody's there to hear it, it's a WARNING.",
+	"A snowman's the only statue you're allowed to put up without a permit.",
+	"If you leave something in the street for long enough, it's HERITAGE.",
+	"There's a town in Ohio with a statue of a bathtub. There ISN'T. But you'd go, wouldn't you.",
+	"Newspaper goes yellow because of what's in it. Not the ink. The NEWS.",
+	"There's more spoons made every year than there are people to go with them. Who's got the SPARES?",
+	"Nobody's ever had an ordinary day. There's always a spoon.",
+	"The word \"sandbox\" is from a box. With SAND in. I looked it up. It took all day.",
+	"In 1939 a man in Pennsylvania got a letter addressed to \"Nobody In Particular\". He was VERY particular about it.",
+	"A day's getting longer by two thousandths of a second every hundred years. I can FEEL it.",
+	"The front page of a newspaper is the only page that knows what happened.",
+	"Every town's got one street that's a bit too quiet, and one that's a bit too loud, and they're never INTRODUCED.",
+	"If you flip a coin ten thousand times, you've got a problem.",
+	["night", "Midnight's not the middle of the night. It's the START of it. Nobody was consulted."],
 	# true, more or less
 	"Octopuses have three hearts. And no RECEIPTS for any of them.",
 	"There's no word for the back of the knee. They don't want you ASKING.",
@@ -109,7 +128,7 @@ const FACTS := [
 	["moon", "It weighs a sixth of what it should up here. My ARGUMENTS still land."],
 	["basement", "A basement's the only room that's holding the others UP."],
 	["basement", "Bread starts to go stale the moment you look at it. That's PHYSICS."],
-	["basement", "A shower wastes seventeen gallons. I'm basically a HERO."],
+	["basement", "The first bug in a computer was a MOTH. They taped it in the book. That's how you keep RECORDS."],
 	["con", "Humans blink fifteen times a minute. It's for PRIVACY."],
 	# somebody
 	["@Mom", "Laundry shrinks because it's SCARED, Mother. Of the big one. With the door."],

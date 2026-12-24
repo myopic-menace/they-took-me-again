@@ -6,7 +6,6 @@ ComicBooks.Rack: HARD TO READ
 DerbyGames.Run: ON TOP
 DerbyGames.Run: TINY
 Loot.Rummage: NO WAY BACK
-Endless.Pick: NO WAY BACK
 Mint.Duel: TINY
 Mint.Open: NO WAY BACK
 Weekender.Hat: NO WAY BACK
