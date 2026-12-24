@@ -2,6 +2,27 @@ extends SceneTree
 ## Checks that every spot and every thing in every place can be walked to. godot --headless --path game -s res://tests/reach.gd
 var failed := false
 func _init(): go.call_deferred()
+
+
+## Walks to a thing by going wherever the arrow says, and nothing else. Says where he got stuck, if he did.
+func by_arrow(p, from: Vector3, id: String) -> String:
+	var way = load("res://way.gd")
+	var t = p.things[id]
+	var me: Vector3 = p.nearest_free(from)
+	var far := 0.0
+	var l = p.path(me, t.at)
+	if l.size() < 2 or l[-1].distance_to(Vector3(t.at.x, 0, t.at.z)) > t.reach + 0.4: return ""
+	for i in range(1, l.size()): far += l[i - 1].distance_to(l[i])
+	for i in int(far * 1.5 / 0.15) + 40:
+		if Vector2(me.x - t.at.x, me.z - t.at.z).length() < t.reach + 0.4: return ""
+		var to = way.next(p, me, t.at)
+		if to == null: to = l[-1] if me.distance_to(l[-1]) < 3.0 else t.at
+		var was := me
+		me = p.slide(me, (to - me).limit_length(0.15))
+		if me.distance_to(was) < 0.03: me = p.slide(me, (p.nearest_free(me) - me).limit_length(0.15)) # caught on the side of a door
+	return "%s, stuck at %.1f, %.1f" % [id, me.x, me.z]
+
+
 func go():
 	await process_frame
 	var named := RegEx.create_from_string("Sound\\.play\\(\"(\\w+)\"\\s*[,)]")
@@ -15,6 +36,9 @@ func go():
 		var p=P.make(n); root.add_child(p)
 		if p.tune != "" and not ResourceLoader.exists("res://music/%s.ogg" % p.tune): print(n, " has no music: ", p.tune); failed = true
 		for dd in p.doors: dd.lock=""
+		for id in load("res://prints.gd").LIST: # pinned to a wall, and not across a door or a window
+			var l = load("res://prints.gd").LIST[id]
+			if l[1] == n and p.edges.get(Vector3i(l[3], l[4], 0 if l[2] == "n" else 1), {}).get("kind", "") != "wall": print(id, " isn't on a wall"); failed = true
 		for q in load("res://stakeout.gd").LIST: # his lawn chairs, all of them
 			if q.place == n: p.put("lawnchair", q.chair[0], q.chair[1], q.chair[2], {}, {"id": "so_" + q.id, "free": true, "reach": 1.3})
 		load("res://notices.gd").furnish(p)
@@ -61,6 +85,11 @@ func go():
 				var at = load("res://loot.gd").where(p, h)
 				if at == "" or not p.things.has(at) or p.things[at].get("shut", false): bad.append("hat " + h[0] + " " + at)
 				else: print("  ", h[0], " is in ", at)
+		if n not in ["dream", "plant", "sim", "lint"]: # those are in pieces
+			var ids = p.things.keys().filter(func(k): return not k.begins_with("x_") and k not in bad)
+			for i in range(0, ids.size(), maxi(1, ids.size() / 4)):
+				var lost := by_arrow(p, start, ids[i])
+				if lost != "": bad.append("by the arrow: " + lost)
 		print(n, ": ", seen.size(), " cells, ", stuckc, " tight, cannot reach ", bad)
 		if bad.size() + stuckc > 0:
 			failed = true

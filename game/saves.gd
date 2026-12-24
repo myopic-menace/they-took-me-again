@@ -12,8 +12,13 @@ static func file(what: String, n: int) -> String:
 	return p if n <= 1 else "%s-%d.%s" % [p.get_basename(), n, p.get_extension()]
 
 
-## The one being played, or the one played last.
+## The one being played, or the one played last. If nobody wrote down which, the newest.
 static func at(what: String) -> int:
+	if not Settings.last_save.has(what):
+		var best_ := 1
+		for n in range(2, MOST + 1):
+			if FileAccess.file_exists(file(what, n)) and when(what, n) > when(what, best_): best_ = n
+		return best_
 	return clampi(int(Settings.last_save.get(what, 1)), 1, MOST)
 
 
@@ -75,27 +80,26 @@ static func scored(what: String, score: int) -> void:
 	note(what, at(what), {"best": maxi(score, best(what)), "at": int(Time.get_unix_time_from_system())})
 
 
-## Gone from the list. The file's kept under another name, in case it was a mistake.
-static func drop(what: String, n: int) -> void:
+## Gone from the list. The file's kept under another name, in case it was a mistake, and so is the one before that.
+## False if it couldn't be moved: then it's still in the list.
+static func drop(what: String, n: int) -> bool:
 	var p := file(what, n)
-	var d := G.saved(p)
-	if not d.is_empty():
-		var f := FileAccess.open(p + ".gone", FileAccess.WRITE)
-		if f: f.store_string(JSON.stringify(d))
+	var good := Disk.find(p, G.whole)
+	if good != "": # moved, not written again, so it works on a full disk too
+		if FileAccess.file_exists(p + ".gone"): DirAccess.rename_absolute(p + ".gone", p + ".gone2")
+		if DirAccess.rename_absolute(good, p + ".gone") != OK: return false
 	G.forget(p)
 	Settings.cards.erase("%s-%d" % [what, n])
 	Settings.save()
 	if what == "story": Photos.forget()
+	return true
 
 
 static func copy(what: String, n: int) -> int:
 	var to := spare(what)
 	var d := G.saved(file(what, n))
 	if to == 0 or d.is_empty(): return 0
-	var f := FileAccess.open(file(what, to), FileAccess.WRITE)
-	if f == null: return 0
-	f.store_string(JSON.stringify(d))
-	f.close()
+	if not Disk.write(file(what, to), JSON.stringify(d), G.whole): return 0
 	if what == "story": Photos.copy(n, to)
 	var c := card(what, n).duplicate()
 	if c.get("name", "") != "": c.name = (str(c.name) + " 2").right(NameIt.LONG)
@@ -142,7 +146,6 @@ static func move_in() -> void:
 		var n := maxi(2, spare("story"))
 		if DirAccess.rename_absolute(old, file("story", n)) == OK: note("story", n, {"name": "OLD GAME"})
 	if Settings.decaf > 0: note("decaf", 1, {"best": Settings.decaf})
-	if Settings.endless > 0: note("endless", 1, {"best": Settings.endless})
 	if Settings.claus: note("claus", 1, {"done": true})
 	Settings.save()
 
@@ -174,10 +177,9 @@ static func words(g: Game, what: String, n: int) -> Array:
 	if what == "story":
 		bits.append(where(g, d))
 		if int(d.get("extra", {}).get("plus", {}).get("n", 1)) > 1: bits.append(["second", "third", "fourth", "fifth"][mini(int(d.extra.plus.n) - 2, 3)] + " time round" if int(d.extra.plus.n) < 6 else "round %d" % int(d.extra.plus.n))
-	elif what == "endless" and d.get("extra", {}).get("endless", {}).has("day"): bits.append("day %d" % int(d.extra.endless.day))
 	elif what == "claus": bits.append("in the middle" if not d.is_empty() else "finished" if c.get("done", false) else "not started")
 	if what == "story" and not d.is_empty(): bits.append(time(float(d.get("seconds", 0.0))))
-	if int(c.get("best", 0)) > 0: bits.append("best: %d%s" % [int(c.best), " days" if what == "endless" else " points"])
+	if int(c.get("best", 0)) > 0: bits.append("best: %d points" % int(c.best))
 	var at_ := when(what, n)
 	return ["%s:  %s" % [called(what, n), ", ".join(bits)] if not bits.is_empty() else called(what, n), "" if at_ == 0 else "Last played " + date(at_)]
 
@@ -200,6 +202,10 @@ static func open(g: Game, what: String, head: String, play: Callable, fresh: Cal
 	g.ui.over.add_child(Mini.Menu.new({"head": head, "sub": "Everybody can have their own.", "back": g._shut, "rows": rows, "at": mini(at_, rows.size() - 1), "wide": 620, "shade": 0.85}))
 
 
+static func _sorry(g: Game, why: String) -> void:
+	g.ui.over.add_child(Mini.Menu.new({"head": "THAT DIDN'T WORK", "sub": why, "back": g._shut, "rows": [["All right", g._shut]], "shade": 0.85}))
+
+
 static func _one(g: Game, what: String, n: int, head: String, play: Callable, fresh: Callable) -> void:
 	var again := func() -> void: # the list, as it is now
 		for i in 2: g._shut_now()
@@ -218,13 +224,15 @@ static func _one(g: Game, what: String, n: int, head: String, play: Callable, fr
 			again.call(), "back": g._shut}))])
 	if not G.saved(file(what, n)).is_empty() and spare(what) > 0:
 		rows.append(["Make a copy", func() -> void:
-			copy(what, n)
-			again.call(), 0, "To try something, and still have this one."])
+			var to := copy(what, n)
+			again.call()
+			if to == 0: _sorry(g, "It couldn't be copied. The disk may be full."), 0, "To try something, and still have this one."])
 	rows.append(["Delete it", func() -> void:
 		g.ui.over.add_child(Mini.Menu.new({"head": "DELETE IT?", "sub": w[0], "back": g._shut, "shade": 0.85, "rows": [["Keep it", g._shut], ["Delete it", func() -> void:
 			g._shut_now()
-			drop(what, n)
-			again.call()]]}))])
+			var gone := drop(what, n)
+			again.call()
+			if not gone: _sorry(g, "It couldn't be deleted, so it's still here.")]]}))])
 	rows.append(["Back", g._shut])
 	g.ui.over.add_child(Mini.Menu.new({"head": called(what, n).to_upper(), "sub": (w[0] as String).trim_prefix(called(what, n) + ":").strip_edges() + (".  " + w[1] if w[1] != "" else ""), "back": g._shut, "rows": rows, "shade": 0.85}))
 

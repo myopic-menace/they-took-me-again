@@ -269,7 +269,7 @@ func _quiz() -> void:
 	var k := await c.event("quiz")
 	mark("quiz", k >= 0.6)
 	if k >= 0.6: await talk([[TRENT, "..."], [TRENT, "The kazoo. I ALWAYS say theremin. I say it in the shower."], ["Norb", "It's a common mistake. For a FEDORA man."], [TRENT, "I haven't enjoyed anything this much since you were wrong about crease depth."], ["Norb", "I was NEVER wrong about crease depth."]])
-	else: await talk([[TRENT, "And that's the Quiz."], ["Norb", "My buzzer was STICKY."], [TRENT, "That was your thumb, Norm. It was cheese."], [TRENT, "...You knew the one about the gravy, though. Nobody ever knows the gravy."]])
+	else: await talk([[TRENT, "And that's the Quiz."], ["Norb", "My buzzer was BROKEN."], [TRENT, "That was your name badge, Norm. You were pressing your name badge."], [TRENT, "...You knew the one about the gravy, though. Nobody ever knows the gravy."]])
 	s.done("cc_quizzed")
 
 
@@ -349,7 +349,7 @@ func _contest() -> void:
 		await say(TRENT, "I WON. With four pieces, and somebody else's TAPE!")
 		await say("Norb", "...A bet's a bet. Where's the microphone.")
 		await say("Norb", "Everybody. My name's... Norm. And this hat, that I'm wearing, on my head. It's a fed... It's a fedo...")
-		await say(TRENT, "Look at him. He's sweating through the FOIL.")
+		await say(TRENT, "Look at him. He's coming apart at the FOIL.")
 	s.right = 0
 	if won:
 		var i := await g.ask(["\"It's a HAT. He's got a HAT on.\"", "Let him finish"])

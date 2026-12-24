@@ -81,7 +81,6 @@ static func open(g: Game) -> bool:
 
 ## What's happened so far, the newest last.
 static func so_far(g: Game, most := 3) -> Array:
-	if Sandbox.on(): return Sandbox.recap()
 	var ids := g.story.steps.map(func(q: Dictionary) -> String: return q.id)
 	var at := g.story.at_now() # where the story is, and never a word past it
 	var l: Array = []
@@ -105,7 +104,7 @@ static func lately() -> Array:
 ## What he was doing: [the thing itself, how].
 static func doing(g: Game) -> Array:
 	var s: Dictionary = g.story.now
-	if str(s.get("goal", "")) != "": return [g.ui.goal_label.text, g.ui.goal_sub.text]
+	if str(s.get("goal", "")) != "" and not Track.on_case(): return [g.ui.goal_label.text, g.ui.goal_sub.text]
 	var c := Cases.find(G.follow)
 	var n := Cases.next(G.follow) if G.follow != "" else {}
 	if not c.is_empty() and not n.is_empty(): return [c.title, str(n.get("hint", ""))]

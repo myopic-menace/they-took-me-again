@@ -51,7 +51,7 @@ class Tiptoe extends Mini:
 			Sound.play("bonk")
 		if x >= LONG:
 			x = LONG
-			said = "LIKE A CAT. A BIG, SWEATY CAT."
+			said = "LIKE A CAT. A BIG CAT, WITH OPINIONS."
 			said_t = 2.0
 			Sound.play("win")
 			end(1.0 if falls == 0 else 0.8, 1.8)

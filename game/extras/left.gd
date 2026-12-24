@@ -65,7 +65,6 @@ static func all() -> Array:
 		["Strange nights", Nights.twists(), Nights.all_twists(), "Go back to a job he's done before. It won't be the same night.", "Nobody works the same shift twice. Try it."]]
 	if int(G.cases.get("ch9", 0)) < 0 or not (G.choices.get("endings", []) as Array).is_empty():
 		l.insert(1, ["Endings", (G.choices.get("endings", []) as Array).size(), Live.ENDINGS.size(), "Chapter nine can be played again, from The Files.", ""])
-	l.append(["Long Sit house rules", Knocks.RULES.keys().filter(func(k: String) -> bool: return Endless.best_of(k) >= 5).size(), Knocks.RULES.size(), "Five days counts. It's on the title screen, under More to play.", "There's another game, under More to play. It's mostly sitting."])
 	l.append(["Snack stand stars", SnackStand.all_stars(), SnackStand.SHIFTS.size() * 3, "It opens whenever he does. Three stars a shift.", "He's got snacks. All he needs is customers."])
 	l.append(["The weekend pass", int(ConCon.box().get("wins", 0)), ConCon.LADDER.size(), "Deb's still got the hall. Somebody in it wants a rematch.", "Kiran goes away some weekends. Ask him where."])
 	l.append(["Autographs", (ConCon.box().get("book", []) as Array).size(), ConBook.PAGES.size(), "Everybody at ConCon wants something first.", "Somebody at the convention's got a pen."])
@@ -97,7 +96,9 @@ static func _badge(missions: Array) -> String:
 
 static func _medal() -> String:
 	var l := Medals.LIST.keys().filter(func(k: String) -> bool: return not G.looked.has("medal_" + k))
-	return "One he hasn't got: \"%s\"" % Medals.LIST[l[int(G.seconds / 60.0) % l.size()]][2] if not l.is_empty() else "All of them."
+	if l.is_empty(): return "All of them."
+	l = l.filter(func(k: String) -> bool: return not Medals.early(k))
+	return "One he hasn't got: \"%s\"" % Medals.LIST[l[int(G.seconds / 60.0) % l.size()]][2] if not l.is_empty() else "The rest come later on."
 
 
 static func _tale() -> String:
@@ -216,6 +217,7 @@ static func robot(g: Game) -> void:
 	var was := percent(l)
 	for c: Dictionary in Cases.LIST: G.cases[c.id] = -1
 	for k: String in Medals.LIST: G.looked["medal_" + k] = 1
+	for k: String in ["en_week", "sb_odd"]: G.looked["medal_" + k] = 1 # from modes that have gone: they don't count
 	for h: Array in Loot.HATS: G.owned.append(h[0])
 	l = all()
 	if percent(l) <= was: push_error("ROBOT FAILED it doesn't add up")

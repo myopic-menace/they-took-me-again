@@ -14,10 +14,10 @@ const SIGNS := {
 		["Slippers. In the DAYTIME.", "That's a slipper. It's SHUFFLED. Nobody shuffles when they're innocent.", "slippers"],
 		["Clogs. Actual clogs.", "A clog. You can tell by the confidence.", "clogs"],
 		["New sneakers. They squeak.", "There's a squeak MARK. That's rubber. That's a new sneaker.", "new sneakers"]],
-	"food": [["Smells of pickles.", "A drop of brine. I've tasted it. That's PICKLE.", "pickles"],
+	"food": [["Smells of pickles.", "A drop of brine. I'd know it in the dark. That's PICKLE.", "pickles"],
 		["There's popcorn in the collar.", "Popcorn. One piece. Buttered. Still WARM.", "popcorn"],
 		["Minty. SUSPICIOUSLY minty.", "A mint wrapper. Somebody had something to hide. On their BREATH.", "mints"],
-		["Chewing. That's jerky.", "Jerky. One end's been chewed. I've compared it with mine. Don't ask.", "jerky"]],
+		["Chewing. That's jerky.", "Jerky. One end's been chewed. It's hickory. I've got a CHART.", "jerky"]],
 	"fluff": [["Red wool, on the sleeve.", "A thread. Red wool. It's caught on the corner.", "red wool"],
 		["Yellow felt. On BOTH elbows.", "A bit of yellow felt. Nobody NEEDS yellow felt. Not at night.", "yellow felt"],
 		["Glitter. They think I can't see it.", "Glitter. You never get it all off. NOBODY has. Ever.", "glitter"],
@@ -333,7 +333,7 @@ static func use(s: Story, id: String) -> void:
 	var g := s.g
 	var c: Dictionary = G.petty.now
 	var q := crime(c.id)
-	if G.follow == "" or int(G.cases.get(G.follow, 0)) <= 0: G.follow = "petty"
+	if not Track.on_story() and (G.follow == "" or int(G.cases.get(G.follow, 0)) <= 0): G.follow = "petty"
 	if id == "@Sheriff Buckley":
 		await _tell(s)
 		return

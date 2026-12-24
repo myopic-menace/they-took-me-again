@@ -127,22 +127,27 @@ func wipe() -> void:
 const KEPT := ["step", "step_id", "flags", "items", "clues", "thoughts", "photos", "looked", "looks", "place", "hour", "stood", "fizz", "nerve", "sun", "clean", "cred", "seconds", "cases", "follow", "points", "owned", "listeners", "hero", "finds", "traits", "skills", "petty", "daily", "extra", "choices"]
 
 
-func save() -> void:
+var _told := -INF # when he was last told it isn't saving
+
+
+## False if it couldn't be written. The one before is still there, then.
+func save() -> bool:
 	var at: Array = Game.me.standing() if Game.me and special == "" else []
 	if not at.is_empty(): stood = at # in the middle of something, the last place he stood will do
 	var d := {}
 	for k: String in KEPT:
 		d[k] = get(k)
-	var f := FileAccess.open(path + ".new", FileAccess.WRITE)
-	if f == null:
-		return
-	f.store_string(JSON.stringify(d))
-	f.close()
-	if _read(path + ".new").is_empty():
-		return # it didn't all get written: what's there already is better
-	if not _read(path).is_empty(): # never let a broken one push out the last good one
-		DirAccess.rename_absolute(path, path + ".bak")
-	DirAccess.rename_absolute(path + ".new", path)
+	var kept := Disk.write(path, JSON.stringify(d), whole)
+	var now := Time.get_ticks_msec() / 1000.0
+	if kept: _told = -INF
+	elif now - _told > 240.0:
+		_told = now
+		if Game.me: Game.me.ui.toast("The game couldn't be saved", "The disk may be full. It keeps trying, and your last save is safe.", UI.AMBER)
+	return kept
+
+
+func whole(from: String) -> bool:
+	return not _read(from).is_empty()
 
 
 ## A saved game, if there's a whole one in that file.
@@ -152,21 +157,21 @@ func _read(from: String) -> Dictionary:
 	var j := JSON.new()
 	if j.parse(FileAccess.get_file_as_string(from)) != OK:
 		return {}
-	return j.data if j.data is Dictionary and j.data.has("step") else {}
+	if not j.data is Dictionary or not (j.data.get("step") is float or j.data.get("step") is int): return {}
+	for k: String in ["flags", "looked", "cases"]: # one from an older version may not have them at all
+		if j.data.has(k) and not j.data[k] is Dictionary: return {}
+	return j.data
 
 
 ## The saved game. If that one's been damaged, the one before it.
 func saved(from := path) -> Dictionary:
-	for end: String in ["", ".new", ".bak"]:
-		var d := _read(from + end)
-		if not d.is_empty():
-			return d
-	return {}
+	var p := Disk.find(from, whole)
+	return _read(p) if p != "" else {}
 
 
 ## Finished with it: the spares go too, or it would come back.
 func forget(which := path) -> void:
-	for end: String in ["", ".new", ".bak"]:
+	for end: String in Disk.SPARES:
 		if FileAccess.file_exists(which + end):
 			DirAccess.remove_absolute(which + end)
 

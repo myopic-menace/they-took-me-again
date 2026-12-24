@@ -25,6 +25,9 @@ var screen: ColorRect
 var ink := 0.0 # how black and white it is
 var rain := 0.0
 var cloud := 0.0 # how much of the sun the weather has taken
+var back := Color.BLACK # what's behind everything
+var indoors := 0.0 # how much he's in a house with an outside, which is then held back
+var _landed := false
 var glitch := 0.0 # how unfinished it is
 
 
@@ -129,6 +132,7 @@ func show_place(p: Place) -> void:
 		world.remove_child(place)
 	place = p
 	glitch = 0.0
+	_landed = true
 	if p.get_parent() != world:
 		world.add_child(p)
 	_hour = -1.0
@@ -161,7 +165,7 @@ func light(hour: float) -> void:
 		sun.light_energy = 1.35 if on else 0.16
 		env.ambient_light_color = Color("7a86a8")
 		env.ambient_light_energy = 0.42 if on else 0.3
-		env.background_color = Color("04050a")
+		back = Color("04050a")
 		fill.light_energy = 0.06
 		_lamps(0.7 if on else 1.0)
 		return
@@ -173,7 +177,7 @@ func light(hour: float) -> void:
 			sun.light_energy = 0.55
 		env.ambient_light_color = place.tint
 		env.ambient_light_energy = place.glow * 1.5
-		env.background_color = Color("1c1430") if sun.visible else Color("050408")
+		back = Color("1c1430") if sun.visible else Color("050408")
 		fill.light_energy = 0.2
 		fill.light_color = place.tint
 		_lamps(1.0)
@@ -199,7 +203,7 @@ func light(hour: float) -> void:
 		env.ambient_light_energy = 0.95 if place.key == "hill" else 0.55 # few lamps up there
 	fill.light_color = env.ambient_light_color
 	fill.light_energy = 0.10 + up * 0.1
-	env.background_color = Color("2c3a2a").lerp(Color("0a0e16"), 1.0 - up)
+	back = Color("2c3a2a").lerp(Color("0a0e16"), 1.0 - up)
 	_lamps(clampf(1.0 - up * 1.4, 0.0, 1.0))
 
 
@@ -228,6 +232,8 @@ func _process(dt: float) -> void:
 		_ink.set_shader_parameter("rain", rain)
 		faces.set_shader_parameter("ink", ink)
 	cam.size = zoom
+	_shelter(dt)
+	env.background_color = back.darkened(0.8 * indoors)
 	var bg := env.background_color.srgb_to_linear()
 	RenderingServer.global_shader_parameter_set("far_off", Vector4(bg.r, bg.g, bg.b, 1.0 if place and place.sky else 0.0))
 	var target := focus
@@ -245,6 +251,21 @@ func _process(dt: float) -> void:
 	var s := size.y / float(get_tree().root.size.y) * _dots
 	_shot.size = Vector2(view.size) * s
 	_shot.position = Vector2(-s - (x - sx) * s, -s + (y - sy) * s)
+
+
+## Eases between out of doors and in. When a scene looks at something outside, the outside is what there is to see.
+func _shelter(dt: float) -> void:
+	if place == null: return
+	var at := place.sheltered(watch.global_position if watch and is_instance_valid(watch) else Vector3.INF)
+	if place.inside != -2 and _landed: # he's only just got here, so there's nothing to ease from
+		_landed = false
+		indoors = 1.0 if at else 0.0
+	indoors = move_toward(indoors, 1.0 if at else 0.0, dt * 3.5)
+	if at:
+		var r: Rect2i = place.houses[place.inside_house].rect
+		RenderingServer.global_shader_parameter_set("home_rect", Vector4(r.position.x, r.position.y, r.end.x, r.end.y))
+	RenderingServer.global_shader_parameter_set("indoors", smoothstep(0.0, 1.0, indoors))
+	place.hush(indoors > 0.5)
 
 
 func to_screen(p: Vector3) -> Vector2:

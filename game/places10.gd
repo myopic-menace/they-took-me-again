@@ -159,7 +159,7 @@ static func school(p: Place) -> void:
 	# the gym
 	p.put("hoop", 5.4, 34.0, 90)
 	p.put("climbrope", 28.6, 27.0, 0, {}, Places.u("n_rope", "The rope", "The rope. We've got HISTORY. It won.", {"reach": 1.6}))
-	p.put("ballcart", 24.0, 25.6, 0, {}, Places.u("n_balls", "Dodgeballs", "They can smell me."))
+	p.put("ballcart", 24.0, 25.6, 0, {}, Places.u("n_balls", "Dodgeballs", "They remember me."))
 	p.put("bleachers", 10.0, 25.6, 0, {"w": 9.0})
 	p.put("spoonsuit", 20.4, 25.4, 0, {}, Places.u("n_spoon", "The Fighting Spoon", "The mascot. He's got gloves. He's got EYEBROWS. Who's he FIGHTING? ...Soup?", {"reach": 1.6}))
 	# the band room

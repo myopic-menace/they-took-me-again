@@ -91,7 +91,7 @@ static func basement(p: Place) -> void:
 	p.put("cans", 2.5, 4.4, 70)
 	p.put("cans", 6.8, 2.7, 160)
 	p.put("clothes", 3.6, 5.9)
-	p.put("clothes", 6.6, 6.2, 80, {"n": 2}, u("clothes", "Clothes", "The floor drobe. Three piles: clean, legal, and Tuesday.", {"free": true}))
+	p.put("clothes", 6.6, 6.2, 80, {"n": 2}, u("clothes", "Clothes", "The floor drobe. It's alphabetical. Coat, other coat, robe.", {"free": true}))
 	p.put("clothes", 3.0, 9.1, 30, {"n": 1})
 	p.put("treadmill", 6.8, 9.2, 90, {}, u("treadmill", "Treadmill", "Lifetime total: 0.4 miles. I was moving it to the other wall."))
 	p.put("stairs_up", 9.3, 4.9, 0, {}, u("up", "Upstairs", "", {"reach": 1.75}))

@@ -31,7 +31,7 @@ const FACTS := [
 	["bd_realm", "A moat wasn't for crocodiles. It was for tunnels. And for the TOILET."],
 	["bd_realm", "A long sword weighed about three pounds. A pool noodle's under one. I'm FASTER than a knight."],
 	["bd_realm", "Jousting's the official sport of Maryland. Since 1962. Look it UP."],
-	["bd_realm", "They put rushes on the floor and swept them out once a year. I've been saying. It's HISTORICAL."],
+	["bd_realm", "They threw herbs on the floor, so it'd smell nice when you walked on it. That's the best idea anybody ever had about FEET."],
 	["bd_realm", "A trebuchet's better than a catapult. That's not an opinion. That's a COUNTERWEIGHT."],
 	["bd_realm", "The visor goes up so your friends can see it's you. That's where a salute comes from. Some say. I say."],
 	["@King Randall", "There was a king of France who was king for twenty minutes, they say. You've got till FIVE, Randall."],
@@ -60,7 +60,7 @@ const FACTS := [
 	["shower", "Your fingers don't wrinkle because they're soggy. It's your NERVES. They're nervous."],
 	["shower", "Echoes make you sound better. It's why I only sing where there's TILE."],
 	["shower", "They tell you to wash behind your ears. They never tell you WHY. Why there? What's THERE?"],
-	["shower", "A cat washes for half the time it's awake. And it's STILL not done. That tells you it doesn't work."],
+	["shower", "A cat washes for half the time it's awake. It isn't dirt. It's THINKING. I know the look."],
 	["shower", "\"Shampoo\" is a Hindi word for a massage. Nobody's massaging. I'm just getting it in my EYE."],
 	["@The Great Shower", "Water always finds the lowest point. You didn't have to look FAR."],
 	# supper

@@ -50,19 +50,20 @@ const CARDS := [
 	["The First Fedora", 3, 9, 7, 9, ["blob", "26262c", 2, 0, "fedora"], "It wasn't made. It was FOUND. On a rock. In the rain."],
 	["Your Mother, 50 Feet Tall", 3, 9, 9, 9, ["tall", "c87a8a", 2, 2, "curl"], "She isn't angry. She's just very, very large."],
 ]
-## Packs, lying about where somebody dropped one: [place, x, z]
-const PACKS := [["basement", 3.4, 6.7], ["pudding", 7.0, 31.0], ["pudding", 26.0, 37.0], ["pudding", 51.0, 36.8], ["pudding", 74.6, 36.6], ["pudding", 95.0, 34.8], ["pudding", 113.0, 37.0], ["pudding", 24.6, 64.0], ["pudding", 62.0, 64.6], ["pudding", 6.0, 58.0],
-	["farm", 11.0, 14.0], ["farm", 43.5, 15.5], ["farm", 34.0, 39.6], ["east", 18.0, 30.6], ["east", 41.0, 28.6], ["east", 72.0, 46.6], ["mall", 42.6, 33.0], ["mall", 12.0, 18.0], ["mall", 60.0, 16.6], ["hill", 12.6, 5.0], ["lake", 26.0, 20.0], ["lake", 50.0, 28.6], ["fair", 39.0, 25.0], ["fair", 57.0, 40.0]]
+## Packs, lying about where somebody would have dropped one: outside where they're sold, under a bench, by the swings. [place, x, z]
+## They're remembered by number, so one can be moved, but not taken out.
+const PACKS := [["basement", 3.4, 6.7], ["pudding", 7.0, 31.0], ["pudding", 31.4, 62.2], ["pudding", 18.4, 46.8], ["pudding", 64.6, 36.8], ["pudding", 94.4, 32.4], ["pudding", 105.0, 36.6], ["pudding", 16.6, 64.4], ["pudding", 62.4, 65.8], ["pudding", 6.4, 57.4],
+	["farm", 11.0, 14.0], ["farm", 43.5, 15.5], ["farm", 34.0, 39.6], ["east", 5.4, 29.8], ["east", 37.6, 18.8], ["east", 72.6, 46.4], ["mall", 42.6, 33.0], ["mall", 40.0, 11.6], ["mall", 60.0, 16.6], ["hill", 12.6, 5.0], ["lake", 26.0, 20.0], ["lake", 50.0, 28.6], ["fair", 39.0, 25.0], ["fair", 57.0, 40.0]]
 ## Loose figures: [id, name, place, x, z, colours, what he thinks]
 const FIGS := [
-	["timmy", "Sidekick Timmy", "pudding", 71.6, 37.0, ["e8c848", "3a6aa8"], "Sidekick Timmy. He's missing an arm. In the show he's missing the OTHER arm."],
-	["accountant", "The Accountant", "pudding", 85.6, 36.6, ["6a6a74", "3a3a44"], "The Accountant! He was in one episode. He did Vex's TAXES. It was the best episode."],
+	["timmy", "Sidekick Timmy", "pudding", 12.4, 47.2, ["e8c848", "3a6aa8"], "Sidekick Timmy. He's missing an arm. In the show he's missing the OTHER arm."],
+	["accountant", "The Accountant", "pudding", 67.8, 36.8, ["6a6a74", "3a3a44"], "The Accountant! He was in one episode. He did Vex's TAXES. It was the best episode."],
 	["gloop", "General Gloop", "farm", 24.0, 31.0, ["6ab84a", "3a6a2a"], "General Gloop. A cow's been at him. He looks BETTER."],
 	["quasar", "Lady Quasar", "east", 25.0, 28.0, ["c84ab8", "e8c8e8"], "Lady Quasar. My first love. She had six points of articulation."],
 	["horse", "Vex's Horse, Horse", "fair", 23.0, 44.0, ["a87848", "6a4428"], "It's called Horse. It's a horse. The writers were tired."],
 	["landlord", "The Moon Landlord", "mall", 25.0, 18.0, ["c8c4b8", "8a4a3a"], "The Moon Landlord. Pull the string, and he raises the RENT."],
 	["mother", "Captain Vex's Mother", "lake", 48.0, 30.0, ["d87a8a", "e8e0d0"], "They made a figure of his MOTHER. She comes with a tiny sandwich."],
-	["lamp", "A Lamp (Rare)", "hill", 30.4, 30.4, ["f0e0a0", "8a6a4a"], "It's just the lamp from his office. They made four. FOUR."],
+	["lamp", "A Lamp (Rare)", "hill", 22.6, 20.6, ["f0e0a0", "8a6a4a"], "It's just the lamp from his office. They made four. FOUR."],
 ]
 ## Who plays, in the order they're hard: [who, what they always go for (or -1), how strong, hello, when he wins, when he doesn't]
 const TABLE := [

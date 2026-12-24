@@ -98,7 +98,7 @@ static func deal(id := "") -> void:
 		"third": g.merge({"ev": "midnight", "n": 16, "at": "The Line", "say": "Be fourth or better when the doors open."})
 		"pals": g.merge({"ev": "midnight", "tens": 2, "at": "The Line", "say": "Get one, with two people saving your place."})
 		"pass": g.merge({"ev": "pass", "at": "ConCon", "say": "Win a weekend off somebody at ConCon."})
-		"tub": g.merge({"ev": "tub", "n": int(Settings.by(170.0, 200.0)), "at": "Home, upstairs", "say": "Have a shower. Get %d out of 300. Dude. Please." % int(Settings.by(170.0, 200.0))})
+		"tub": g.merge({"ev": "tub", "n": int(Settings.by(170.0, 200.0)), "at": "Home, upstairs", "say": "Go another round with the shower. Get %d out of 300. The duck believes in you." % int(Settings.by(170.0, 200.0))})
 		"supper":
 			g.key = Mlady.CLUB.keys().pick_random()
 			g.merge({"ev": "supper", "n": score, "at": "The Greasy Comet", "say": "Have Friday supper with %s. Get %d or better." % [g.key, score]})

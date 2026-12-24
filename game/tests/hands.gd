@@ -92,8 +92,11 @@ func _ready() -> void:
 	await menus()
 	paintings()
 	await pausing()
+	await tracks()
+	await hinted()
 	await small_games()
 	await sneaking()
+	await photos()
 	await saving()
 	await several()
 	await game_night()
@@ -103,6 +106,48 @@ func _ready() -> void:
 		DirAccess.remove_absolute(G.PATH)
 	print("HANDS PASSED" if bad == 0 else "HANDS FAILED: %d" % bad)
 	get_tree().quit(bad)
+
+
+## Closer and farther for as long as the other stick, or a key, is held.
+func zooming() -> void:
+	for way: float in [-1.0, 1.0]:
+		var e := InputEventJoypadMotion.new()
+		e.axis = JOY_AXIS_RIGHT_Y
+		e.axis_value = way
+		Input.parse_input_event(e)
+		await frames(2)
+		var last: float = g.stage.zoom
+		var from := last
+		var most := 0.0
+		var moved := 0
+		for i in 45:
+			await frames(1)
+			most = maxf(most, absf(g.stage.zoom - last))
+			if (g.stage.zoom - last) * way > 0.0: moved += 1
+			last = g.stage.zoom
+		check(moved > 40 and most < 0.4 and absf(last - from) > 2.0, "holding the stick %s goes on smoothly: %.1f to %.1f, %.2f at most in one frame" % ["down" if way > 0 else "up", from, last, most])
+		e = e.duplicate()
+		e.axis_value = 0.0
+		Input.parse_input_event(e)
+		await frames(50)
+		last = g.stage.zoom
+		await frames(20)
+		check(absf(g.stage.zoom - last) < 0.05, "and stops when he lets go")
+	var was: float = g.stage.want_zoom
+	for down: bool in [true, false]:
+		var k := InputEventKey.new()
+		k.physical_keycode = KEY_EQUAL
+		k.pressed = down
+		Input.parse_input_event(k)
+		await frames(30)
+	check(g.stage.want_zoom < was * 0.8, "a held key does the same")
+	was = g.stage.want_zoom
+	var w := InputEventMouseButton.new()
+	w.button_index = MOUSE_BUTTON_WHEEL_DOWN
+	w.pressed = true
+	Input.parse_input_event(w)
+	await frames(3)
+	check(g.stage.want_zoom > was, "and the wheel goes a step at a time")
 
 
 ## Who made it: plays before the title, whatever he holds or presses, and hands over.
@@ -220,6 +265,23 @@ func menus() -> void:
 		for k in 8:
 			if row[0].call() != said: await press(JOY_BUTTON_DPAD_RIGHT)
 		check(row[0].call() == said, "and right puts it back")
+	page().at_ = 1
+	Settings.music = 1.0
+	stick(Vector2(-1, 0))
+	await frames(70)
+	stick(Vector2.ZERO)
+	await frames(2)
+	check(Settings.music < 0.7, "holding left goes on turning the music down: %.1f" % Settings.music)
+	Settings.music = 1.0
+	var shook: bool = Settings.rumble
+	var menu_ := page() as Mini.Menu
+	for i in menu_.rows.size(): if menu_.rows[i][0] is Callable and "umble" in str(menu_.rows[i][0].call()): menu_.at_ = i
+	stick(Vector2(-1, 0))
+	await frames(70)
+	stick(Vector2.ZERO)
+	await frames(2)
+	check(Settings.rumble != shook, "but it flicks a switch only once")
+	Settings.rumble = shook
 	Settings.jolts = false
 	page().at_ = page().rows.size() - 3
 	await press(JOY_BUTTON_A)
@@ -258,6 +320,7 @@ func menus() -> void:
 	await read_on()
 	await frames(5)
 	check(g.story.now.id == "pie" and G.follow == "pie", "the first case opens")
+	await zooming()
 	await press(JOY_BUTTON_LEFT_SHOULDER)
 	check(page() is Cases.Files, "LB opens the case files")
 	await press(JOY_BUTTON_RIGHT_SHOULDER)
@@ -275,6 +338,85 @@ func menus() -> void:
 	await press(JOY_BUTTON_B)
 	await frames(4)
 	check(page() == null and g.busy == 0, "B puts them away")
+
+
+## Picking what he's working on: a case, then the main story, and nothing he walks into takes its place.
+func tracks() -> void:
+	await jump("sheriff")
+	G.flags["files"] = true
+	G.cases["pie"] = -1
+	Track.pick(Track.STORY)
+	await frames(5)
+	check(Track.choice() and g.ui.goal_tag.visible and g.ui.goal_tag.get_child(0).text == "TRACKING: MAIN STORY" and "LB" in g.ui.goal_tag.get_child(1).text, "the corner says he's on the main story, and what changes it")
+	await press(JOY_BUTTON_LEFT_SHOULDER)
+	var p: Cases.Files = page()
+	check(p.ids()[p.at_] == Track.STORY, "The Files open at what he's tracking")
+	while Cases.nth(p.ids()[p.at_]) < 0: await press(JOY_BUTTON_DPAD_DOWN)
+	await press(JOY_BUTTON_A)
+	var k := G.follow
+	check(k != "" and k == p.ids()[p.at_], "A tracks a case: " + k)
+	await press(JOY_BUTTON_B)
+	await frames(5)
+	check(g.ui.case_box.visible and g.ui.case_label.text.begins_with(Track.title(k)) and "TRACKING" in g.ui.case_tag.get_child(0).text and g.ui.second, "the corner says it's the case")
+	check(g.ui.goal_box.visible and g.ui.goal_tag.get_child(0).text == "MAIN STORY" and g.ui.goal_box.position.y > g.ui.case_box.position.y, "and the story's under it")
+	G.save()
+	G.follow = ""
+	G.restore()
+	check(G.follow == k, "it's saved")
+	await press(JOY_BUTTON_LEFT_SHOULDER)
+	p = page()
+	while p.at_ != 0: await press(JOY_BUTTON_DPAD_UP)
+	await press(JOY_BUTTON_A)
+	await press(JOY_BUTTON_B)
+	await frames(5)
+	check(Track.on_story() and not g.ui.case_box.visible and not g.ui.second, "and back to the main story")
+	G.save()
+	G.flags.erase("track_story")
+	G.restore()
+	check(Track.on_story(), "that's saved too")
+	g.story._case.call(k)
+	await frames(5)
+	await read_on()
+	check(int(G.cases.get(k, 0)) != 0 and G.follow == "", "opening another case doesn't take its place: " + k)
+	Track.pick(k)
+	g.story.now["no_cases"] = true
+	await frames(5)
+	check(not g.ui.second and not g.ui.case_box.visible and not Track.choice(), "in the middle of something, that's what he's on")
+	g.story.now.erase("no_cases")
+
+
+## The buttons along the bottom: there while they're new, gone once he knows them, and back when he stands about.
+func hinted() -> void:
+	await jump("sheriff")
+	G.flags["files"] = true
+	G.extra.erase("hints")
+	G.seconds = 10.0
+	await frames(5)
+	check("pockets" in g.ui.hints.text and "run" in g.ui.hints.text, "a new game says what the buttons do")
+	for i in Hints.ENOUGH:
+		await press(JOY_BUTTON_Y)
+		await press(JOY_BUTTON_B)
+	await frames(5)
+	check(not "pockets" in g.ui.hints.text and "run" in g.ui.hints.text, "and stops, for the ones he's used: " + g.ui.hints.text)
+	G.extra.erase("hints")
+	G.seconds = 5000.0
+	Hints._idle = 0.0
+	Hints._help = 0.0
+	await frames(60)
+	check(g.ui.hints.modulate.a == 0.0, "a save that's well along has none")
+	await frames(700)
+	check(g.ui.hints.modulate.a == 1.0 and "files" in g.ui.hints.text, "they come back when he stands about")
+	stick(Vector2(1, 0))
+	await frames(330)
+	stick(Vector2.ZERO)
+	check(g.ui.hints.modulate.a == 0.0, "and go once he's off again")
+	Settings.hints = 1
+	await frames(60)
+	check(g.ui.hints.modulate.a == 1.0, "or always")
+	Settings.hints = 2
+	await frames(800)
+	check(g.ui.hints.modulate.a == 0.0, "or never")
+	Settings.hints = 0
 
 
 ## The controls page, from the top of Settings: what's on it, moving things about, and putting them back.
@@ -347,6 +489,9 @@ func paintings() -> void:
 		check(ResourceLoader.exists("res://art/%s.webp" % id), "the picture of " + id)
 		check(q[6] != "", "his words about " + id)
 		check(Prints.rough(id) != "", "where to look for " + id)
+		check(Atlas.WORLD.any(func(p: Array) -> bool: return p[0] == q[1]), "he can go back for " + id)
+	var home := Prints.LIST.keys().filter(func(id: String) -> bool: return Prints.LIST[id][1] == "basement" or Prints.rough(id).begins_with("Upstairs"))
+	check(home.size() <= 3, "no more than three things to read at home, and there are %d" % home.size())
 	for who: String in Art.FACES:
 		check(Art.face(who, Cast.look(who)) != null, "the face of " + who)
 	for l: Array in Art.VIEWS.values() + [Art.SPOTS.values()]:
@@ -501,6 +646,25 @@ func small_games() -> void:
 	check(score[0] >= 0.5, "three frames of bowling finish, score %s" % score[0])
 
 
+## What counts is what he was told to try: any of the gnomes, and the pond from any side of it.
+func photos() -> void:
+	await jump("photos")
+	var there := func(at: Vector3) -> void:
+		g.norb.position = g.place.nearest_free(at)
+		await frames(4)
+		g.photo()
+		await frames(6)
+		await read_on()
+		for i in 600:
+			if g.busy == 0: break
+			await frames(1)
+	await there.call(g.place.things["gnome8"].at)
+	check(G.photos == ["gnome0"], "the farthest gnome is as odd as the first: %s" % [G.photos])
+	await there.call(Vector3(39.0, 0, 51.5))
+	check("duckpond" in G.photos, "the pond counts from the far side")
+	check("mailbox" in g.story.still_odd() and "pond" not in g.story.still_odd(), "a wrong one says what's left to try")
+
+
 func sneaking() -> void:
 	await jump("sneak1")
 	check(g.guards.size() == 2, "guards are on duty")
@@ -638,15 +802,16 @@ func several() -> void:
 	check(page() is Game.TitlePage and Saves.last() == 1 and G.saved().step_id == his, "backing out of a new game leaves his alone")
 	await pick("More to play")
 	check(page().rows.size() == 3 + Extras.modes(g).size(), "the modes are behind one row")
-	await pick("The Long Sit")
-	check(G.special == "endless" and page().head == "THE LONG SIT", "the first time, a mode opens straight away")
+	check(page().rows.all(func(q: Array) -> bool: return q[0] not in ["Just A Town", "The Long Sit"]), "without the two that have gone")
+	await pick("The Long Morning")
+	check(page().head == "THE LONG MORNING", "the first time, a mode opens straight away")
 	await pick("Not now")
 	check(G.special == "" and page().head == "MORE TO PLAY" and G.path == G.PATH, "and back")
-	Saves.scored("endless", 3)
-	await pick("The Long Sit")
+	Saves.scored("decaf", 3)
+	await pick("The Long Morning")
 	check(page().rows.size() == 3, "then it has a list, too")
 	await pick("Start a new one")
-	check(page().head == "THE LONG SIT" and G.path == Saves.file("endless", 2), "and a second save")
+	check(page().head == "THE LONG MORNING" and Saves.at("decaf") == 2, "and a second save")
 	await pick("Not now")
 	await press(JOY_BUTTON_B)
 	await frames(4)
@@ -669,7 +834,7 @@ func several() -> void:
 	page().queue_free()
 	await frames(4)
 	check(Saves.called("story", 1) == "BA", "and takes no for an answer")
-	Saves.drop("endless", 1)
+	Saves.drop("decaf", 1)
 	Saves.drop("story", 1)
 
 
