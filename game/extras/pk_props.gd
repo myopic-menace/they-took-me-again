@@ -24,7 +24,7 @@ static func v(x: float, y: float, z: float) -> Vector3: return Vector3(x, y, z)
 
 
 static func flower(m: Kit.Mesher, at: Vector3, c: Color, tall := 0.26) -> void:
-	m.bar(at, at + v(0, tall, 0), 0.012, LEAF, 0, 0, 4).ball(at + v(0, tall, 0), v(0.055, 0.045, 0.055), c, 0, 0.05, 4, 6)
+	m.bar(at, at + v(0, tall, 0), 0.012, LEAF, 0, 0, 3).ball(at + v(0, tall, 0), v(0.058, 0.048, 0.058), c, 0, 0.05, 3, 5)
 
 
 static func ring(m: Kit.Mesher, at: Vector3, r: float, thick: float, c: Color, n := 16, pat := 0) -> void:
@@ -322,7 +322,7 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 		"pk_roses":
 			m.size = v(1.8, 0.8, 0.8)
 			for i in 4: m.ball(v(-0.6 + i * 0.4, 0.34, sin(i * 2.0) * 0.12), v(0.34, 0.34, 0.32), LEAF.darkened(0.08 * (i % 2)), 6, 0, 5, 8)
-			for i in 13: m.ball(v(-0.75 + (i * 5 % 13) * 0.125, 0.42 + (i % 4) * 0.07, 0.12 + sin(i * 2.2) * 0.2), v(0.085, 0.08, 0.085), Color(["d8485a", "f0c8d0", "f0d070", "f4eee4"][int(o.get("n", 0))]), 0, 0.05, 5, 7)
+			for i in 13: m.ball(v(-0.75 + (i * 5 % 13) * 0.125, 0.42 + (i % 4) * 0.07, 0.12 + sin(i * 2.2) * 0.2), v(0.085, 0.08, 0.085), Color(["d8485a", "f0c8d0", "f0d070", "f4eee4"][int(o.get("n", 0))]), 0, 0.05, 3, 6)
 		"pk_bin":
 			m.size = v(0.6, 0.95, 0.6)
 			for i in 12: m.box(v(cos(i * TAU / 12) * 0.25, 0.45, sin(i * TAU / 12) * 0.25), v(0.09, 0.82, 0.09), Color("4a6a4a"), 1)
@@ -437,7 +437,7 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.size = v(2.0, 1.0, 0.16)
 			m.box(v(0, 0.12, 0), v(2.0, 0.24, 0.2), STONE.darkened(0.1), 2)
 			for y: float in [0.36, 0.86]: m.bar(v(-1.0, y, 0), v(1.0, y, 0), 0.022, IRON, 0, 0, 4)
-			for i in 8: m.bar(v(-0.88 + i * 0.25, 0.2, 0), v(-0.88 + i * 0.25, 0.98, 0), 0.016, IRON, 0, 0, 4).bar(v(-0.88 + i * 0.25, 0.98, 0), v(-0.88 + i * 0.25, 1.08, 0), 0.03, IRON, 0, 0, 4, 0.0)
+			for i in 8: m.bar(v(-0.88 + i * 0.25, 0.2, 0), v(-0.88 + i * 0.25, 1.0, 0), 0.02, IRON, 0, 0, 3)
 		"pk_lantern":
 			m.size = v(0.4, 1.7, 0.4)
 			m.bar(v(0, 0, 0), v(0, 1.4, 0), 0.04, IRON).box(v(0, 1.55, 0), v(0.22, 0.28, 0.22), Color("ffd890"), 0, 1.1).cyl(v(0, 1.69, 0), 0.2, 0.0, 0.16, IRON, 0, 0, 4)
@@ -460,8 +460,8 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 					for i in 4:
 						var x := -0.72 + i * 0.48
 						m.bar(v(x, 0.3, 0), v(x, 1.25, 0), 0.015, PINE, 0, 0, 4)
-						for j in 5: m.ball(v(x + sin(j * 2.0) * 0.09, 0.5 + j * 0.16, cos(j * 2.4) * 0.09), v(0.13, 0.08, 0.12), LEAF.lightened(0.06 * (j % 2)), 0, 0, 4, 7)
-						for j in 4: m.ball(v(x + sin(j * 2.6) * 0.13, 0.5 + j * 0.18, 0.13), v(0.05, 0.05, 0.05), RED, 0, 0.05, 5, 7)
+						for j in 5: m.ball(v(x + sin(j * 2.0) * 0.09, 0.5 + j * 0.16, cos(j * 2.4) * 0.09), v(0.13, 0.08, 0.12), LEAF.lightened(0.06 * (j % 2)), 0, 0, 3, 6)
+						for j in 4: m.ball(v(x + sin(j * 2.6) * 0.13, 0.5 + j * 0.18, 0.13), v(0.052, 0.052, 0.052), RED, 0, 0.05, 3, 5)
 				"cabbage": for i in 8: m.ball(v(-0.78 + (i % 4) * 0.52, 0.4, -0.25 + i / 4 * 0.5), v(0.17, 0.13, 0.17), Color("8ab86a").lightened(0.08 * (i % 2)), 0, 0, 5, 8).ball(v(-0.78 + (i % 4) * 0.52, 0.34, -0.25 + i / 4 * 0.5), v(0.23, 0.06, 0.23), LEAF, 0, 0, 4, 8)
 				"flowers": for i in 22: flower(m, v(-0.95 + (i % 11) * 0.19, 0.32, -0.28 + i / 11 * 0.5 + sin(i * 3.0) * 0.07), Color(BLOOMS[i % 5]), 0.24 + (i % 3) * 0.08)
 				"zucchini": m.soft(v(0, 0.62, 0.02), v(1.9, 0.62, 0.7), 0.3, Color("5a8a3a"), 8).bar(v(-0.92, 0.66, 0), v(-1.05, 0.85, 0), 0.05, LEAF)

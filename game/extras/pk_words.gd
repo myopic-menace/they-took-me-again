@@ -236,7 +236,7 @@ const FACTS := [
 	["@Woman With Three Leashes", "A dog's nose print is like a fingerprint. There's no two the same. So there could be a FILE."],
 	["@Kid With A Clipboard", "The jungle gym was invented by a man who wanted kids to understand the fourth DIMENSION. It's in the patent."],
 	["@Man With One Tomato", "They thought tomatoes were poison for two hundred years. It was the PLATES."],
-	["@Old Man At The Board", "There are more games of chess than there are atoms in the universe. Somebody COUNTED. Then they lost."],
+	["@Old Man At The Board", "The first chess machine beat everybody in Europe. There was a man inside it. There's ALWAYS a man inside it."],
 	["@Falls Painter", "Niagara's been turned off. Twice. Once by ice, and once by the ARMY."],
 ]
 

@@ -195,7 +195,7 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			for i in 7: # roses, all round the front of her
 				var a := -0.5 + i * 0.43
 				var at := v(sin(a) * 2.42, 3.35 + sin(i * 2.4) * 0.22, cos(a) * 2.42)
-				m.ball(at, v(0.27, 0.27, 0.27), ROSE, 0, 0.1).ball(at + v(sin(a), 0.1, cos(a)) * 0.16, v(0.15, 0.15, 0.15), Color("f0a0b0"), 0, 0.1).ball(at + v(0.28, -0.14, 0), v(0.17, 0.09, 0.14), Color("5a9a5a"))
+				m.ball(at, v(0.27, 0.27, 0.27), ROSE, 0, 0.1, 5, 9).ball(at + v(sin(a), 0.1, cos(a)) * 0.16, v(0.15, 0.15, 0.15), Color("f0a0b0"), 0, 0.1, 4, 7).ball(at + v(0.28, -0.14, 0), v(0.17, 0.09, 0.14), Color("5a9a5a"), 0, 0, 3, 6)
 			for x: float in [-1.0, 1.0]: # somebody's in
 				m.ball(v(x * 1.05, 2.35, 2.2), v(0.34, 0.34, 0.16), Color("d8a848"), 0, 0.1).ball(v(x * 1.05, 2.35, 2.28), v(0.26, 0.26, 0.14), Color("ffd890"), 0, 1.1)
 			m.ball(v(0, 1.85, 2.18), v(0.5, 0.6, 0.12), Color("d8a848"), 0, 0.1).ball(v(0, 1.85, 2.23), v(0.42, 0.52, 0.12), ROSE.darkened(0.25))

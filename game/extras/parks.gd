@@ -172,8 +172,9 @@ static func _path(p: Place, m: Kit.Mesher, c: Vector2, l: Array, wide := 0.85, c
 	var pts := l.duplicate()
 	for i in pts.size(): pts[i] += c.x if i % 2 == 0 else c.y
 	var line := BackPlaces.bend(pts, 0, wide, _wob(7))
-	BackPlaces._stroke(m, 0.006, line, 0.12, col.darkened(0.18), 12)
-	BackPlaces._stroke(m, 0.011, line, 0.0, col, 12)
+	var few := range(0, line.size() - 1, 2).map(func(i: int) -> Array: return line[i]) + [line[-1]]
+	BackPlaces._stroke(m, 0.006, few, 0.12, col.darkened(0.18), 12)
+	BackPlaces._stroke(m, 0.011, few, 0.0, col, 12)
 	for q: Array in line:
 		var i := floori(q[0].x)
 		var j := floori(q[0].y)
