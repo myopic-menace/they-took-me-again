@@ -716,7 +716,7 @@ class Wrap extends Mini:
 		end()
 
 	func zone() -> Vector2:
-		return Vector2(0.5 + sin(job * 2.1) * 0.24, 0.1 - job * 0.007)
+		return Vector2(0.5 + sin(job * 2.1) * 0.24, (0.1 - job * 0.007) * Settings.by(1.5, 1.0))
 
 	func step(dt: float) -> void:
 		if ended: return

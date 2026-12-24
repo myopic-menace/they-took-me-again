@@ -8,11 +8,15 @@ permissions:
   actions: read
 concurrency: release
 jobs:
-  release:
+  look:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 5
     env:
       GH_TOKEN: ${{ github.token }}
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      new: ${{ steps.v.outputs.new }}
+      played: ${{ steps.same.outputs.played }}
     steps:
       - uses: actions/checkout@v4
       - name: Is this version out already?
@@ -21,10 +25,6 @@ jobs:
           V=$(sed -n 's/^config\/version="\(.*\)"/\1/p' game/project.godot)
           echo "version=$V" >> "$GITHUB_OUTPUT"
           if gh release view "v$V" >/dev/null 2>&1; then echo "new=no" >> "$GITHUB_OUTPUT"; else echo "new=yes" >> "$GITHUB_OUTPUT"; fi
-      - if: steps.v.outputs.new == 'yes'
-        uses: ./.github/actions/godot
-      - if: steps.v.outputs.new == 'yes'
-        run: tools/package.sh
       - if: steps.v.outputs.new == 'yes'
         name: Has this very same code been played through already, by the check?
         id: same
@@ -37,10 +37,30 @@ jobs:
               break
             fi
           done
-      - if: steps.v.outputs.new == 'yes' && steps.same.outputs.played != 'yes'
-        name: Play the whole story in the built game
-        run: tools/play_through.sh build/BasementFiles/BasementFiles.x86_64
-      - if: steps.v.outputs.new == 'yes'
-        run: |
-          V=${{ steps.v.outputs.version }}
+  robots: # unless the check has already played these very files
+    needs: look
+    if: needs.look.outputs.new == 'yes' && needs.look.outputs.played != 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/godot
+      - run: tools/package.sh
+      - run: SHARD=${{ matrix.shard }}/6 tools/play_through.sh build/BasementFiles/BasementFiles.x86_64
+  release:
+    needs: [look, robots]
+    if: ${{ !cancelled() && needs.look.outputs.new == 'yes' && (needs.robots.result == 'success' || (needs.robots.result == 'skipped' && needs.look.outputs.played == 'yes')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/godot
+      - run: tools/package.sh
+      - run: |
+          V=${{ needs.look.outputs.version }}
           gh release create "v$V" "build/BasementFiles-$V-Linux.zip" --title "The Basement Files $V" --notes-file "docs/changelog/$V.md" --target "$GITHUB_SHA"

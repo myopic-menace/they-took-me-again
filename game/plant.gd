@@ -425,11 +425,11 @@ class Boat extends Mini:
 		if n < Plant.SONG.size(): line = n
 		next -= dt
 		if next <= 0.0 and t < LEN - 2.5:
-			next = maxf(0.62, 1.15 - t * 0.016)
+			next = maxf(0.62, 1.15 - t * 0.016) * Settings.by(1.35, 1.0)
 			things.append(["ring" if randf() < 0.45 else ["lump", "spoon", "duck"].pick_random(), mid(520.0) + randf_range(-130, 130), 520.0, false])
 		for q: Array in things:
 			q[2] -= dt * 210.0
-			if not q[3] and absf(q[2]) < 26.0 and absf(q[1] - x) < (44.0 if q[0] == "ring" else 58.0):
+			if not q[3] and absf(q[2]) < 26.0 and absf(q[1] - x) < (44.0 if q[0] == "ring" else 58.0 * Settings.by(0.85, 1.0)):
 				q[3] = true
 				if q[0] == "ring":
 					hoops += 1

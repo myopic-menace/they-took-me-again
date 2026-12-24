@@ -384,13 +384,16 @@ class Combo extends Mini:
 		var d := fposmod(at_ - float(want[mini(got, 2)]) + 20.0, 40.0) - 20.0
 		return absf(d)
 
+	func near_() -> float: # how close counts
+		return 1.3 * Settings.by(1.5, 1.0)
+
 	func auto() -> void:
 		at_ = want[mini(got, 2)]
 		press()
 
 	func press() -> void:
 		if ended: return
-		if off() < 1.3:
+		if off() < near_():
 			said = ["Clunk. That's ONE.", "Clunk. I've still GOT it.", "It's OPEN."][got]
 			got += 1
 			Sound.play("good")
@@ -410,7 +413,7 @@ class Combo extends Mini:
 		at_ = fposmod(at_ + spin * dt * (0.45 if off() < 3.0 else 1.0), 40.0)
 		if int(at_) != ticked:
 			ticked = int(at_)
-			Sound.play("tick", lerpf(0.0, -22.0, clampf(off() / 7.0, 0.0, 1.0)), 0.7 if off() < 1.3 else 1.0)
+			Sound.play("tick", lerpf(0.0, -22.0, clampf(off() / 7.0, 0.0, 1.0)), 0.7 if off() < near_() else 1.0)
 
 	func _input(e: InputEvent) -> void:
 		if ended or t < 0.5: return
@@ -486,9 +489,9 @@ class Dodge extends Mini:
 			f[1].y += sin(t * 1.4 + f[1].x) * 40.0 * dt
 			f[2] -= dt
 			if f[2] <= 0.0:
-				f[2] = randf_range(1.3, 2.5) * (0.75 if clock < 12 else 1.0)
+				f[2] = randf_range(1.3, 2.5) * Settings.by(1.3, 1.0) * (0.75 if clock < 12 else 1.0)
 				var to: Vector2 = me if randf() < 0.72 else zib
-				balls.append([f[1], (to - f[1]).normalized() * randf_range(330, 430) * (0.8 if f[0] == "Dot" else 1.0), f[0], 0.0])
+				balls.append([f[1], (to - f[1]).normalized() * randf_range(330, 430) * Settings.by(0.8, 1.0) * (0.8 if f[0] == "Dot" else 1.0), f[0], 0.0])
 				Sound.play("whoosh", -14.0)
 		for b: Array in balls.duplicate():
 			b[0] += b[1] * dt

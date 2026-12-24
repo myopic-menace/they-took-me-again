@@ -75,6 +75,8 @@ const PROMOS := [[],
 		["Admin", "YOU WERE UP SO LATE, TALKING TO NOBODY. I THOUGHT IF THERE WAS A PLACE, SOMEBODY MIGHT COME"], ["TruthHound_88", "..."], ["TruthHound_88", "Mom?"], ["Admin", "HOW DO YOU TURN OFF THE BIG LETTERS ON THIS ONE"], ["TruthHound_88", "Leave them on. ...I like them."]],
 ]
 
+const NEWS := {"forum": {"when": ["trust", 7], "say": ["The forum's been updated", "It's on his computer. Everybody's back to Lurker. Even him."]},
+	"debate": {"box": "forum", "when": ["paid", 3], "in": "pudding", "say": ["He's feeling argumentative", "Say hello to anybody in town, and there's a debate in it."]}}
 ## Once it's all his, there's the matter of getting anybody to come. [how many are on the board, what's said about it]
 const MILES := [
 	[12, [["GusT", "told my cousins. theyre on"], ["GusT", "all four"], ["TruthHound_88", "That only makes THREE new people."], ["GusT", "two of em share a mailbox"]]],
@@ -120,10 +122,6 @@ static var _dark := 0.0
 static func tick(g: Game, dt: float) -> void:
 	if not on() or not g.can_hurry() and not G.extra.has("forum"): return
 	var b := box()
-	if not b.has("told") and g.can_hurry() and g.place.key == "pudding":
-		b["told"] = G.seconds
-		g.ui.toast("The forum's been updated", "It's on his computer. Everybody's back to Lurker. Even him.", UI.AMBER)
-		g.ui.toast("He's feeling argumentative", "Say hello to anybody in town, and there's a debate in it.", UI.AMBER)
 	if b.has("was"): # it's dark, and it's his doing
 		if _dark <= 0.0: _dark = 45.0
 		_dark -= dt
@@ -207,7 +205,7 @@ static func tonight() -> String:
 
 
 static func on() -> bool: # the update came after they'd taken him the first time
-	return G.chapter >= 2 and G.special == ""
+	return G.chapter >= 2 and G.special == "" and Pace.open("forum")
 
 
 static func has(power: String) -> bool:

@@ -836,10 +836,8 @@ static func find(id: String) -> Dictionary:
 		return Daily.now()
 	if id == "petty":
 		return Petty.now()
-	for c: Dictionary in LIST:
-		if c.id == id:
-			return Plus.mix(c)
-	return Chores.find(id)
+	var i := nth(id)
+	return Plus.mix(LIST[i]) if i >= 0 else Chores.find(id)
 
 
 ## Where a case goes next: {at, hint}. Nothing once it is closed.
@@ -873,13 +871,26 @@ static func tally(id: String) -> String:
 
 
 ## Cases turn up as the story goes along.
-static func is_open(id: String) -> bool:
+static func is_open(id: String) -> bool: return Pace.lets(id) and could(id)
+
+
+## Whether the story's got far enough for it. Whether it has turned up yet is for Pace to say.
+static func could(id: String) -> bool:
 	var c := find(id)
 	if id == "last":
 		return true
 	if c.get("needs", []).any(func(k: String) -> bool: return int(G.cases.get(k, 0)) >= 0):
 		return false
 	return Game.me.story.at_least(c.since) if c.has("since") else G.chapter >= int(c.get("from", 1))
+
+
+static var _nth := {}
+
+## Its place in the list, or -1.
+static func nth(id: String) -> int:
+	if _nth.is_empty():
+		for i in LIST.size(): _nth[LIST[i].id] = i
+	return _nth.get(id, -1)
 
 
 static func closed() -> int:
@@ -928,13 +939,24 @@ class Files extends Mini:
 	var tall := 0.0
 	var shown_ := -1
 
+	var ids_: Array = [] # nothing opens or shuts while he's reading
+
 	func ids() -> Array:
+		if ids_.is_empty(): ids_ = _ids()
+		return ids_
+
+	func _ids() -> Array:
 		var l: Array = []
 		for c: Dictionary in Cases.LIST:
 			if Cases.is_open(c.id):
 				l.append(c.id)
+		# what he's in the middle of, then what's new, in the order it turned up
+		l.sort_custom(func(a: String, b: String) -> bool:
+			var x := int(G.cases.get(a, 0)) > 0
+			var y := int(G.cases.get(b, 0)) > 0
+			return x if x != y else Pace.rank(a) * 1000 + Cases.nth(a) < Pace.rank(b) * 1000 + Cases.nth(b))
 		if G.cases.has("last"):
-			l.append("last")
+			l.push_front("last")
 		if Tips.on():
 			l.append("tip")
 		if Daily.on():

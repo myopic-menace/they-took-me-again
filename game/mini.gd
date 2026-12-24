@@ -121,7 +121,7 @@ class Radio extends Mini:
 		vel = move_toward(vel, s.x * 16.0, dt * 40.0)
 		dial = clampf(dial + vel * dt, 0, 100)
 		fine = clampf(fine - s.y * dt * 0.5, 0, 1)
-		if close() > 0.93 and absf(fine - float(o.get("fine", 0.7))) < 0.075:
+		if close() > 1.0 - 0.07 * Settings.by(1.6, 1.0) and absf(fine - float(o.get("fine", 0.7))) < 0.075 * Settings.by(1.6, 1.0):
 			hold += dt
 			if hold > 1.1:
 				Sound.play("lock")
@@ -355,8 +355,8 @@ class Bowl extends Mini:
 		if ended:
 			return
 		match state:
-			0: aim = sin(t * 1.5) * 0.24
-			1: power = absf(sin(t * 2.2))
+			0: aim = sin(t * 1.5 * Settings.by(0.7, 1.0)) * 0.24
+			1: power = absf(sin(t * 2.2 * Settings.by(0.7, 1.0)))
 			2:
 				ball += vel * dt
 				vel.x += spin * dt

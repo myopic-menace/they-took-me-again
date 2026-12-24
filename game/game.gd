@@ -439,9 +439,9 @@ func go(which: String, spot: Variant, turn := 45.0, quick := false) -> void:
 		await ui.fade(1.0, 0.35 if not robot else 0.01)
 	ui.quiet()
 	_leave()
-	if _past != (G.hero == "Barb"): # these look different in 1989
+	if _past != (G.hero in ["Barb", OneMore.KID]): # these look different in 1989, and in 1994
 		_past = not _past
-		for k: String in ["home", "ship"]:
+		for k: String in ["home", "ship", "pudding", "basement"]:
 			if places.has(k):
 				places[k].queue_free()
 				places.erase(k)
@@ -1104,7 +1104,9 @@ func _process(dt: float) -> void:
 		_bounce = fmod(_bounce + dt * 1.15, 1.0) if norb.speed > 0.4 or _bounce > 0.05 else 0.0
 		norb.position.y = 4.0 * _bounce * (1.0 - _bounce) * clampf(0.2 + norb.speed * 0.09, 0.2, 0.6)
 	life.tick(dt)
-	if busy == 0 and G.hero == "Norb" and G.special == "": Extras.tick(self, dt)
+	if busy == 0 and G.hero == "Norb" and G.special == "":
+		Extras.tick(self, dt)
+		Pace.tick(self, dt)
 	_medal += dt
 	if _medal > 7.0 and busy == 0 and G.special == "":
 		_medal = 0.0

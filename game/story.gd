@@ -45,11 +45,15 @@ func _init() -> void:
 
 func _all() -> void:
 	wed = Wednesday.new(self)
+	var sus := Suspect.new(self)
 	var parts := [[1, _one()], [2, _two()], [3, _three() + wed.steps()], [4, _four()], [5, _five()], [6, _six()], [7, Zibs.new(self).steps()], [7, Mayor.new(self).steps()], [7, Moms.new(self).steps()], [7, School.new(self).steps()], [7, Flock.new(self).steps()], [7, Plant.new(self).steps()], [7, Lint.new(self).steps()], [7, Noir.new(self).steps()], [7, Sim.new(self).steps()], [7, Hair.new(self).steps()], [7, Decaf.new(self).steps()], [7, Quest.new(self).steps()], [7, Heist.new(self).steps()], [7, Tuesday.new(self).steps()], [7, Ohio.new(self).steps()], [7, Court.new(self).steps()], [7, Study.new(self).steps()], [7, Extras.steps(self)]]
 	for l: Array in parts:
 		for q: Dictionary in l[1]:
 			q["ch"] = 7 if q.id == "after" else l[0]
 			steps.append(q)
+			for more: Dictionary in {"photos": PressDay.new(self).steps, "board": sus.thursday, "museum": sus.museum}[q.id].call() if q.id in ["photos", "board", "museum"] else []:
+				more["ch"] = l[0]
+				steps.append(more)
 
 
 # ================================================================ the machinery
@@ -60,6 +64,7 @@ func tell(which: String) -> void:
 	var what := "story" if which == "" else which
 	G.path = Saves.file(what, Saves.at(what))
 	steps = []
+	_order = {}
 	if which == "claus":
 		steps = Noel.new(self).steps()
 		for q: Dictionary in steps: q["ch"] = 1
@@ -100,17 +105,25 @@ func jump(id: String) -> void:
 
 
 func index(id: String) -> int:
-	for i in steps.size():
-		if steps[i].id == id:
-			return i
-	return 0
+	return maxi(0, _nth(id))
 
 
 func at_least(id: String) -> bool:
-	for i in steps.size():
-		if steps[i].id == id:
-			return at_now() >= i
-	return false
+	var i := _nth(id)
+	return i >= 0 and at_now() >= i
+
+
+var _order := {} # each step's number, looked up a great many times a second
+var _ordered := []
+
+func _nth(id: String) -> int:
+	if not is_same(_ordered, steps):
+		_ordered = steps
+		_order = {}
+	if _order.is_empty():
+		for i in steps.size():
+			if not _order.has(steps[i].id): _order[steps[i].id] = i
+	return _order.get(id, -1)
 
 
 ## How far he's got. Something that happens on the side doesn't count, however long it takes.
@@ -176,6 +189,7 @@ func _enter(fresh := false) -> void:
 		G.flags.erase("resume_spot")
 	G.hero = now.get("hero", "Norb")
 	var s := now
+	if s.id == "wake": Pace.box()["new"] = true
 	var had := G.chapter
 	G.chapter = chapter()
 	G.step_id = now.id
@@ -206,20 +220,12 @@ func _enter(fresh := false) -> void:
 		g.ui.fade(0.0, 0.5)
 	g.ui.goal(s.get("goal", ""), s.get("sub", ""))
 	_busy_enter = false
-	if G.chapter >= 2 and not G.did("hurry_tip") and G.special == "" and s.has("goal") and g.can_hurry():
-		G.flags["hurry_tip"] = true
-		g.ui.toast("Tired of walking?", "Open the map (%s), then press %s to skip straight to where you're going." % [Controls.key("map"), Controls.key("use")], UI.GREEN)
+	Pace.look_round(self, G.chapter > had and had > 0)
+	if _enough() and not s.has("no_cases"): await _to_the_board() # a save that was there already
 	if G.chapter > had and had > 0 and G.did("files"):
-		var just_in: Array = []
-		for c: Dictionary in Cases.LIST:
-			if int(c.get("from", 1)) == G.chapter: just_in.append(c)
-		if just_in.size() < 3:
-			for c: Dictionary in just_in: g.ui.toast("New case: " + c.title, c.lead, UI.AMBER)
-		else: # nobody reads a dozen of them, one on top of the other
-			g.ui.toast("%d new cases" % just_in.size(), "\"%s\", \"%s\", and more. They're in The Files (%s), for whenever you like." % [just_in[0].title, just_in[1].title, Controls.key("board")], UI.AMBER)
 		for q: Dictionary in OnAir.SHOWS:
 			if int(q.from) == G.chapter and not q.has("place"):
-				g.ui.toast("The Basement Hour", "A new show's ready: \"%s\". Use the radio rig, any time." % q.title, Color("ff8a7a"))
+				Pace.later("The Basement Hour", "A new show's ready: \"%s\". Use the radio rig, any time." % q.title, Color("ff8a7a"))
 	_check()
 
 
@@ -491,31 +497,40 @@ func cases_open() -> bool:
 
 ## The case that wants this thing looked at next: the one he is following first, then any.
 func case_at(id: String) -> String:
-	if not cases_open() or G.place not in ["pudding", "basement", "farm", "east", "home", "moon", "mall", "hill", "lake", "under", "fair", "school"] and not Extras.table("PLACES").get(G.place, {}).get("cases", false):
+	if not cases_open() or G.place not in ["pudding", "basement", "farm", "east", "home", "zib", "moon", "mall", "hill", "lake", "under", "fair", "school"] and not Extras.table("PLACES").get(G.place, {}).get("cases", false):
 		return ""
+	if Petty.on() and G.follow == "petty" and Petty.wants(id): return "petty"
+	return _wanted().get(id, "petty" if Petty.on() and Petty.wants(id) else "")
+
+
+var _want := {}
+var _want_for: Array = []
+
+## Everything here that some case wants looked at, and which case. It's asked for each thing in reach, every frame, so it's
+## only worked out when something has changed.
+func _wanted() -> Dictionary:
+	var for_: Array = [int(G.seconds), G.cases.hash(), G.follow, G.place, G.step, G.looked.size(), G.flags.size(), Tips.on(), Daily.on(), now.get("only_case", "")]
+	if for_ == _want_for: return _want
+	_want_for = for_
+	_want = {}
 	var l: Array = [G.follow] if G.follow != "" else []
 	var fresh: Array = []
 	for c: Dictionary in Cases.LIST: # the ones he's already on come before the ones he's never heard of
-		if G.looked.has("later_" + c.id): continue # not now, he said. It's in The Files
-		if int(G.cases.get(c.id, 0)) > 0: l.append(c.id)
+		var n := int(G.cases.get(c.id, 0))
+		if n < 0 or G.looked.has("later_" + c.id): continue # not now, he said. It's in The Files
+		if n > 0: l.append(c.id)
 		else: fresh.append(c.id)
 	l += fresh
-	if Tips.on():
-		l.append("tip")
-	if Daily.on():
-		l.append("daily")
-	if Petty.on():
-		l.append("petty")
+	if Tips.on(): l.append("tip")
+	if Daily.on(): l.append("daily")
 	l.append("last")
 	for k: String in l:
-		if k == "petty":
-			if Petty.wants(id): return k
-			continue
+		if k == "petty" or k != now.get("only_case", k): continue
 		var n := Cases.next(k)
-		if not n.is_empty() and (n.at as String).get_slice(":", (n.at as String).count(":")) == id and _here(n):
-			if k == now.get("only_case", k) and (k != "last" or id == "cork" or _night()):
-				return k
-	return ""
+		if n.is_empty() or not _here(n): continue
+		var at: String = (n.at as String).get_slice(":", (n.at as String).count(":"))
+		if not _want.has(at): _want[at] = k
+	return _want
 
 
 ## People get about, but there's more than one guestbook.
@@ -572,6 +587,7 @@ func _case(k: String) -> void:
 			G.save()
 			return
 		G.cases[k] = n + 1
+		if n == 0: Pace.look_round(self)
 		if Cases.clues(k).y > 0 and not s.has("beam"):
 			g.ui.toast("%s: %s" % [c.title, Cases.tally(k)], "That's all of them. Time to name names." if n + 1 == c.stops.size() else "", UI.AMBER)
 		if s.has("cast"):
@@ -617,23 +633,20 @@ func _case(k: String) -> void:
 	await _case_talk(c.after)
 	G.cases[k] = -1
 	Plus.shut(k, first)
-	if G.follow == k: G.follow = Cases.unfinished()
+	if G.follow == k: G.follow = Pace.after(k)
 	G.cred += 5
 	G.listeners += int(c.get("listeners", 0))
 	if c.has("gift") and c.gift not in G.owned:
 		G.owned.append(c.gift)
 	Sound.play("win")
 	g.ui.toast("CASE CLOSED: " + c.title, c.truth, UI.AMBER)
-	g.ui.toast("Loose end", c.end, Color("ff8a7a"))
+	g.ui.toast("Loose end" if not G.did("party") else "Loose end. I know this one", c.end, Color("ff8a7a"))
 	G.flags["case_" + k] = true
 	if Cases.closed() == 1:
 		g.ui.toast("You're in the paper", "The Pudding Post prints a front page for every case. The box is on Maple Street, by the town square.")
 	Traits.learn("detect", 10.0)
-	if Cases.closed() == Cases.LIST.size() and not G.cases.has("last"):
-		G.cases["last"] = 0
-		G.follow = "last"
-		await g.wait(1.5)
-		await g.talk([["Norb", "That's every one. Every case closed. And every loose end smells the same."], ["Norb", "Pie. Balloons. Tenders. Hats. Thirty four of EVERYTHING. I need The Board."]])
+	Pace.look_round(self)
+	if _enough(): await _to_the_board()
 	G.save()
 
 
@@ -657,9 +670,30 @@ func _case_talk(lines: Array) -> void:
 	g.loose()
 
 
+## How many cases it takes before he sees it. All of them would be a very long time to wait for the best one.
+const ENOUGH := 45
+## What he's got to pin up, if he closed that one.
+const ENDS := {"pie": "Pie on hold.", "pump": "Two hundred balloons.", "mayor": "A calendar with one day circled.", "book": "A book about AMBUSHES.",
+	"numbers": "Candles.", "birds": "A pigeon that watches one man's door.", "tenders": "A tower of tenders.", "ducks": "Ducks in ceremonial hats.",
+	"fedora": "Thirty four fedoras.", "falls": "A waterfall of honey mustard.", "drivein": "Nine reels of me in a bath.", "truthcon": "A whole town practicing my VOICE."}
+
+
+func _enough() -> bool:
+	return at_least("after") and not G.cases.has("last") and G.special == "" and int(G.cases.get("bingo", 0)) < 0 and Cases.closed() >= ENOUGH
+
+
+func _to_the_board() -> void:
+	G.cases["last"] = 0
+	G.follow = "last"
+	await g.wait(1.0)
+	await g.talk([["Norb", "Hang on. That's %d cases closed. And every loose end smells the same." % Cases.closed()], ["Norb", "Pie. Balloons. Tenders. Hats. Thirty four of EVERYTHING. I need The Board."]])
+
+
 func _theory() -> void:
-	await _case_talk([["Norb", "Pie on hold. Two hundred balloons. A calendar with one day circled. A book about AMBUSHES."], ["Norb", "Candles. A pigeon that watches one man's door. A tower of tenders. Ducks in ceremonial hats. Thirty four fedoras."], ["Norb", "A waterfall of honey mustard. Nine reels of me in a bath. A whole town practicing my VOICE."],
-		["Norb", "And everywhere, two letters. N.P. Who IS he? Who is N.P.?"]])
+	var ends: Array = ENDS.keys().filter(func(k: String) -> bool: return int(G.cases.get(k, 0)) < 0).map(func(k: String) -> String: return ENDS[k])
+	var l: Array = []
+	for i in range(0, ends.size(), 4): l.append(["Norb", " ".join(ends.slice(i, i + 4))])
+	await _case_talk(l + [["Norb", "And everywhere, two letters. N.P. Who IS he? Who is N.P.?"]])
 	g.lock()
 	var i := await g.ask(["It's a COUP", "It's a CULT", "It's a coup BY a cult"])
 	await say("Norb", ["A coup. They're taking over the town. On a TUESDAY. When nobody's looking.", "A cult. With hats. And tenders. Honestly, I'd have joined, if they'd asked.", "Both. It's BOTH. They're going to overthrow the mayor and then have a snack."][i])
@@ -773,7 +807,7 @@ func _decorate() -> void:
 
 ## Whoever he is when he isn't Norb: what they say about things.
 static func other() -> GDScript:
-	return Moms if G.hero == "Barb" else Flock if G.hero == "Goose" else Zibs
+	return OneMore if G.hero == OneMore.KID else Moms if G.hero == "Barb" else Flock if G.hero == "Goose" else Zibs
 
 
 func look(id: String) -> void:
@@ -847,7 +881,8 @@ func usable(id: String) -> bool:
 
 
 func wants(id: String) -> bool:
-	return now.get("on", {}).has(id) or case_at(id) != "" or (id == "radio" and G.did("heard") and not OnAir.next("basement").is_empty()) or (id == "wpudmic" and not OnAir.next("hill").is_empty()) or Extras.wants(id)
+	var c := case_at(id)
+	return now.get("on", {}).has(id) or c != "" and Pace.marks(c) or (id == "radio" and G.did("heard") and not OnAir.next("basement").is_empty()) or (id == "wpudmic" and not OnAir.next("hill").is_empty()) or Extras.wants(id)
 
 
 func verb(id: String) -> String:
@@ -929,6 +964,8 @@ func _way(p: String, a: String) -> String:
 	if p == "con" and G.place != "con":
 		p = "home"
 		if G.place == "home": return "contube"
+	if p == "zib" and G.place not in ["zib", "home"]: # down his stairs, on Mild Street
+		p = "home"
 	if G.place in ["hill", "lake", "fair", "school"] and p != G.place:
 		return G.place + "bus"
 	if p in ["hill", "lake", "fair", "school"] and G.place != p: # the same bus as the mall
@@ -1196,6 +1233,7 @@ func people(p: String) -> void:
 			pl.person("Dad", 12.2, 2.4, 180)
 	if p == "basement" and at_least("signs"):
 		pl.unlock("storage_door")
+	if not _busy_enter: Pace.look_round(self) # and if it's a new step, that does it
 	Extras.people(pl)
 	Stakeout.furnish(pl)
 	Notices.furnish(pl, g.norb.position if g.norb else Vector3(-999, 0, -999))
@@ -1701,7 +1739,7 @@ func _two() -> Array:
 			g.clue("steve")},
 		"photo": func(_id: String) -> void:
 			if G.photos.size() >= 3:
-				await g.talk([["Norb", "Three photos. In focus. The forum's going to lose it. All six of us."]])
+				await g.talk([["Norb", "Three photos. In focus. The forum's going to lose it. All six of us."], ["Norb", "...No. This is bigger than the FORUM."]])
 				done("shot3")
 			else:
 				g.ui.goal(now.goal, "%d of 3. %s" % [G.photos.size(), now.sub])},
@@ -2025,20 +2063,20 @@ func _three() -> Array:
 
 func _four() -> Array:
 	return [
-	{"id": "board", "place": "basement", "spot": "room", "hour": 13.0, "title": ["THURSDAY", "The Board Never Lies"], "goal": "Work it out on The Board", "sub": "Pin together two clues that share something. Who is B.P.?", "at": "basement:cork", "need": ["bp"], "grounded": "Not until I've cracked this. I've got string and I'm not afraid to use it.",
+	{"id": "board", "place": "basement", "spot": "room", "hour": 11.0, "title": ["THURSDAY", "The Board Never Lies"], "goal": "Work it out on The Board", "sub": "Pin together two clues that share something. Who is B.P.?", "at": "basement:cork", "need": ["bp"], "grounded": "Not until I've cracked this. I've got string and I'm not afraid to use it.",
 		"run": func() -> void:
 			g.ui.fade(0.0, 0.8)
-			await g.talk([["Mom", "NORBERT! It's one o'clock! It's THURSDAY!"], ["Norb", "I'm UP, Mother! I've been up for SECONDS!"], ["Norb", "Okay. Think. Enrichment. Snacks. \"B.P.\" I've seen those letters before. On something with a lid."]]),
+			await g.talk([["Mom", "NORBERT! It's eleven o'clock! It's THURSDAY!"], ["Norb", "I'm UP, Mother! I've been up for SECONDS!"], ["Norb", "Okay. Think. Enrichment. Snacks. \"B.P.\" I've seen those letters before. On something with a lid."]]),
 		"on": {"cork": func() -> void:
 			if g.robot: G.thoughts.append("bp")
 			await g.play(Mini.Board.new())
 			if "bp" in G.thoughts:
-				await g.talk([["Norb", "B. P. On the file. On the LID. Barb. Plunkett."], ["Norb", "...MOM?!"], ["Norb", "No. No, no. She's a victim. She's a pawn. She's... upstairs."], ["Norb", "I need evidence. Paper evidence. Mom keeps everything. And the mail comes at one."]])
+				await g.talk([["Norb", "B. P. On the file. On the LID. Barb. Plunkett."], ["Norb", "...MOM?!"], ["Norb", "No. No, no. She's a victim. She's a pawn. She's... upstairs."], ["Norb", "I need evidence. Mom keeps everything. She'll have kept THIS."]])
 				done("bp")
 			else:
 				g.bark("The Tupperware had letters on it. So did my file.")}},
 
-	{"id": "bill", "place": "pudding", "back": "porch", "goal": "Get to the mailbox before Mom does", "sub": "Out front, by the gate.", "at": "pudding:mailbox", "need": ["bill"], "gives": ["phonebill"], "clues": ["phone"],
+	{"id": "bill", "place": "pudding", "back": "porch", "hour": 14.0, "goal": "Get to the mailbox before Mom does", "sub": "Out front, by the gate.", "at": "pudding:mailbox", "need": ["bill"], "gives": ["phonebill"], "clues": ["phone"],
 		"verbs": {"mailbox": "Go through Mom's mail"},
 		"on": {"mailbox": func() -> void:
 				g.lock()
@@ -2456,7 +2494,7 @@ func _six() -> Array:
 				await say("Mrs. Hendershot", "Thirty one years I've watched that house. Every night, one light on. Yours.")
 				await say("Mrs. Hendershot", "I don't sleep so well since Harold. It's nice, knowing somebody else is up.")
 				await say("Norb", "...I didn't know that, Mrs. Hendershot.")
-				await say("Mrs. Hendershot", "Well, you never came over. I had COOKIES. Where do I sign?")
+				await say("Mrs. Hendershot", "Well, you only ever came over to ask me things. I had COOKIES. Where do I sign?")
 				g.hush()
 				g.loose()
 				_sign("@Mrs. Hendershot"),
@@ -2583,6 +2621,7 @@ func _six() -> Array:
 			G.flags["after_in"] = true
 			await g.talk([["Zib", "So this is Earth. It's so... beige. I LOVE it."], ["Norb", "Lane 13's open all week now. And The Files aren't finished. There's one door in this town that's NEVER been open."], ["Zib", "And string. We've got so much string left."]])
 			g.ui.toast("The aliens are explained. The town isn't.", "Town, the farm and Vleem are all open. The last files are waiting.", UI.AMBER)
+			if G.follow == "" and not Cases.next("ch7").is_empty(): G.follow = "ch7"
 			if G.follow == "" and not G.did("party"):
 				for c: Dictionary in Cases.LIST:
 					if not Cases.next(c.id).is_empty():

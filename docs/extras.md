@@ -25,12 +25,17 @@ A script in `game/extras/` hooks itself in. There's no list to add it to. Give i
 | `static func rows(g: Game) -> Array` | Rows for the title screen: `[["Words", func]]`. It's a short list: think twice |
 | `static func modes(g: Game) -> Array` | Games beside the story, on the More to play page: `[["key", "Name", what opens it, "a few words"]]`. The key is the one in `tale`. Each gets eight saves, a list of them, and names; `Saves.scored("key", n)` keeps the best |
 | `static func tale(which: String, s: Story) -> Array` | A game of its own, from a title row: the steps for `g.story.tell("yours")`, or nothing if it isn't yours. It gets its own save, `user://yours.save`. See `endless.gd` |
+| `const NEWS := {"xx": {"when": ["card", 6], "in": "pudding", "thing": "xx_box", "say": ["Title", "A few words"], "c": "ffb070"}}` | The one notice that says it's there. See below |
 | `static func tick(g: Game, dt: float) -> void` | Every frame that he's free to walk. Keep it tiny |
 | `static func robot(g: Game) -> void` | A test. It runs as a part of `tools/play_through.sh`. `push_error("ROBOT FAILED ...")` if something's wrong |
 
 What has to be remembered goes in `Extras.box("yourname")`, a dictionary that's saved with everything else. Read it with `.get(key, default)`. After a save, whole numbers come back as 1.0 and keys as text.
 
 Never rename or reuse a step id, case id, flag, hat, prop or place. Start ids, flags and props with your own prefix.
+
+Nothing new may turn up all at once. `pace.gd` tells him about one thing at a time, when he's free and it's been quiet, with minutes in between, so don't call `toast` to say that a feature exists: put it in `NEWS`. `when` is a step of the main story, or how many closed cases do instead, whichever comes first. Before that `Pace.open("xx")` is false, so ask it in your `ready()`. Leave `when` out if you've got a rule of your own. `in` is the place he has to be in, `thing` is what has to be there to see, and `after` is `[box, key]`, something he has to have done. A save from before `pace.gd` has everything open, as it always did.
+
+A new case waits its turn too: put its id in `Pace.ORDER`, small ones between big ones. In a new game only a handful he hasn't touched are there at a time, and the next few have a marker.
 
 A small game opened with `Game.play()` waits 0.7 seconds before it takes a press, so nobody starts it by accident. A page, something to read rather than to win, sets `page_only = true` in its `_init()`: then it opens at once and the pause menu doesn't offer to skip it.
 
