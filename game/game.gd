@@ -339,7 +339,7 @@ func pause() -> void:
 
 ## Something to read or look through, rather than something to win.
 static func is_page(m: Mini) -> bool:
-	return m is Cases.Files or m is Chores.Page or m is Atlas or m is Loot.Rummage or m is Loot.Pockets or m is Traits.Form or m is Mini.Board or m is Mini.Computer or m is Prints.Page or m is Photos.Page or m is Post.Page or m is NightSky or m is OnAir.Dial
+	return m.o.get("page", false) or m is Cases.Files or m is Chores.Page or m is Atlas or m is Loot.Rummage or m is Loot.Pockets or m is Traits.Form or m is Mini.Board or m is Mini.Computer or m is Prints.Page or m is Photos.Page or m is Post.Page or m is NightSky or m is OnAir.Dial
 
 
 func settings() -> void:
