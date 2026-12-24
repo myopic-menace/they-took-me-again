@@ -224,7 +224,7 @@ static func _furnish(p: Place) -> void:
 				_: p.put("bush", at, z + 8.0 + far * 2.0, 0, {"flowers": ["d87a9a", "e8d05a", "e8e4d8"][n % 3]} if n % 2 else {})
 		if not named.has(q[0]):
 			named[q[0]] = true
-			var x: float = {"u": -58.6, "y": -58.6, "w": -58.6, "m": -58.6, "g": -58.6}.get(q[0], 49.4)
+			var x: float = {"u": -58.6, "y": -58.6, "w": -58.6, "m": -58.6, "g": -58.6}.get(q[0], 46.4)
 			p.put("hydrant", x + 3.0, z - 1.4)
 	for q: Array in _pieces(LANES):
 		for r: Array in _pieces(ROWS): # where they cross

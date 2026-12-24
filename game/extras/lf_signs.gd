@@ -4,6 +4,7 @@ extends RefCounted
 
 const PLATE := {"row": "2f5f4a", "lane": "34506e"} # streets are green and lanes are blue, so he can tell which is which from further off
 const WHITE := "f4f0e0"
+const PLATES := 24
 
 
 static func street(p: Place) -> void:
@@ -14,11 +15,34 @@ static func street(p: Place) -> void:
 		var id := "lf_c_%s_%s" % [q.row.key, q.lane.key]
 		p.put("lf_corner", at.x, at.z, 0, {"a": _word(q.row.name), "b": _word(q.lane.name)}, {"id": id, "name": "%s and %s" % [q.row.name, q.lane.name], "reach": 1.3})
 		p.things[id].lf = [q.row.key, q.lane.key]
+	var l: Array = []
 	for m: Node in p._still.get_children():
-		if m.get_meta("kind", "") != "mailbox" or p.room_of(m.position) >= 0: continue
-		var r := Roads.street_of(p, m.position)
-		if r.is_empty(): continue
-		p.put("lf_number", m.position.x, m.position.z, 0, {"t": str(Roads.number(m.position.x))}, {"free": true})
+		if m.get_meta("kind", "") != "mailbox" or p.room_of(m.position) >= 0 or Roads.street_of(p, m.position).is_empty(): continue
+		l.append([m.position, str(Roads.number(m.position.x))])
+	var plates: Array = [] # there are only a few, and they go on whichever mailboxes he's near
+	for i in mini(PLATES, l.size()):
+		var k := p.put("lf_number", l[i][0].x, l[i][0].z, 0, {"t": l[i][1]}, {"free": true})
+		plates.append([k, k.find_children("*", "Label3D", true, false)[0]])
+	p.set_meta("lf_numbers", l)
+	p.set_meta("lf_plates", plates)
+
+
+static func hang(p: Place, at: Vector3) -> void:
+	var near: Array = p.get_meta("lf_numbers").filter(func(q: Array) -> bool: return absf(q[0].x - at.x) < 48.0 and absf(q[0].z - at.z) < 48.0)
+	if near.size() > PLATES: near.sort_custom(func(a: Array, b: Array) -> bool: return a[0].distance_squared_to(at) < b[0].distance_squared_to(at))
+	var free: Array = []
+	var spots := {}
+	for q: Array in near.slice(0, PLATES): spots[q[0]] = q[1]
+	for k: Array in p.get_meta("lf_plates"):
+		if not is_instance_valid(k[0]): continue
+		k[0].visible = spots.erase(k[0].position)
+		if not k[0].visible: free.append(k)
+	for at_: Vector3 in spots:
+		if free.is_empty(): return
+		var k: Array = free.pop_back()
+		k[0].position = at_
+		k[0].visible = true
+		(k[1] as Label3D).text = spots[at_]
 
 
 ## Whichever corner's got room for a post.
@@ -78,6 +102,7 @@ static var _name: Label
 static var _was := ""
 static var _on := 0.0
 static var _show := 0.0
+static var _wait := 0.0
 
 static func tick(g: Game, dt: float) -> void:
 	if g.place.key != "pudding" or Streets.STAGE < 1:
@@ -90,6 +115,10 @@ static func tick(g: Game, dt: float) -> void:
 		_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_name.modulate.a = 0.0
 		g.ui.add_child(_name)
+	_wait -= dt
+	if _wait <= 0.0:
+		_wait = 0.5
+		hang(g.place, g.norb.position)
 	var r := Roads.under(g.place, g.norb.position, _was)
 	if r.is_empty() or r.name == _was or g.place.inside >= 0: _on = 0.0
 	else:

@@ -78,6 +78,7 @@ static func _pocket(p: Place, x: float, z: float, n: int) -> void:
 ## Who's parked, this time. The engine works out where people can walk again right after this.
 static func people(p: Place) -> void:
 	if not p.has_meta("lf_bays"): return
+	Traffic.legs(p) # while it's loading, rather than when the first car wants it
 	var part := int(G.hour / 3.0)
 	if p.get_meta("lf_part", -1) == part: return
 	p.set_meta("lf_part", part)

@@ -262,7 +262,7 @@ static func rack(k_ := "") -> Array:
 
 static func people(p: Place) -> void:
 	if p.key == "pudding" and ready() and not p.things.has("cx_truck"):
-		p.put("cx_truck", 56.4, 32.3, 180, {}, {"id": "cx_truck", "name": "The Longbox", "reach": 2.4})
+		p.put("cx_truck", 54.4, 31.0, -90, {}, {"id": "cx_truck", "name": "The Longbox", "reach": 2.4})
 		p._mark_paths()
 	if p.key == "longbox" and not p.things.has("@Odette"): p.person("Odette", 11.2, 2.7, 0)
 	if p.key == "basement" and p.things.has("lr_case") and int(box().get("cased", -1)) != toys(): # somebody new's moved in
