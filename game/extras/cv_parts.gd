@@ -75,9 +75,9 @@ static func portico(m: Kit.Mesher, x0: float, x1: float, z: float, deep: float, 
 static func clock(m: Kit.Mesher, x: float, y: float, z: float, r: float, east := false) -> void:
 	m.at(v(x, y, z) + O, v(0, 0, -90) if east else v(90, 0, 0))
 	m.cyl(v(0, -0.02, 0), r + 0.1, r + 0.1, 0.06, DARK, 0, 0, 20).cyl(v(0, 0.02, 0), r, r, 0.06, Color("f0e8d0"), 0, 0.25, 20).at()
-	for q: Array in [[0.0, 0.62, 0.05], [140.0, 0.42, 0.07]]: # twenty to twelve, whenever he looks
+	for q: Array in [[240.0, 0.66, 0.05], [350.0, 0.42, 0.07]]: # twenty to twelve, whenever he looks
 		var a := deg_to_rad(q[0])
-		var tip := v(0, cos(a), 0) * r * q[1] + (v(0, 0, -1) if east else v(1, 0, 0)) * sin(a) * r * q[1]
+		var tip: Vector3 = (v(0, cos(a), 0) + (v(0, 0, -1) if east else v(1, 0, 0)) * sin(a)) * r * float(q[1])
 		var o := v(x, y, z) + O + (v(0.11, 0, 0) if east else v(0, 0, 0.11))
 		m.bar(o, o + tip, q[2], DARK, 0, 0, 5)
 
@@ -107,12 +107,12 @@ static func vents(m: Kit.Mesher, y: float, l: Array) -> void:
 		m.at().cyl(v(q[0] + 0.65, y + 0.75, q[1] + 0.5) + O, 0.36, 0.36, 0.08, DARK, 0, 0, 10)
 
 
-## Everything but the hole in the front of the ground floor, where there's a real room with real walls. `r` is that room.
+## The ground floor, but for the hole in the front where there's a real room with real walls. `r` is that room. The rest is closed off
+## (closed.gd), and this goes a hair outside its walls.
 static func round_room(m: Kit.Mesher, w: float, d: float, r: Array, h: float, c: Color, pat: int) -> void:
-	var s := d + 0.05 # a hair behind the real wall
-	if r[0] > 0: bx(m, 0, r[0], 0, s, 0, h, c, pat)
-	if r[0] + r[2] < w: bx(m, r[0] + r[2], w, 0, s, 0, h, c, pat)
-	if r[1] > 0: bx(m, r[0], r[0] + r[2], 0, r[1], 0, h, c, pat)
+	if r[0] > 0: bx(m, -0.07, r[0] + 0.12, -0.07, d + 0.07, 0, h, c, pat)
+	if r[0] + r[2] < w: bx(m, r[0] + r[2] - 0.12, w + 0.07, -0.07, d + 0.07, 0, h, c, pat)
+	if r[1] > 0: bx(m, r[0], r[0] + r[2], -0.07, r[1], 0, h, c, pat)
 
 
 # ---------------------------------------------------------------- the city's
@@ -121,16 +121,16 @@ static func hall(m: Kit.Mesher) -> void:
 	var c := Color("d2c6a8")
 	var rc := Color("6a6660")
 	round_room(m, 30, 10, CvTown.INFO.hall.room, 2.6, c, 13)
-	bx(m, -0.12, 10.0, 9.9, 10.14, 0, 0.5, c.darkened(0.2), 2)
-	bx(m, 20.0, 30.12, 9.9, 10.14, 0, 0.5, c.darkened(0.2), 2)
-	bx(m, 29.9, 30.14, 0, 10.1, 0, 0.5, c.darkened(0.2), 2)
+	bx(m, -0.18, 10.0, 9.9, 10.2, 0, 0.5, c.darkened(0.2), 2)
+	bx(m, 20.0, 30.18, 9.9, 10.2, 0, 0.5, c.darkened(0.2), 2)
+	bx(m, 29.9, 30.2, 0, 10.1, 0, 0.5, c.darkened(0.2), 2)
 	ledge(m, 0, 30, 0, 10, 2.55, 0.7)
 	mass(m, 0, 30, 0, 10, 3.2, 6.0, c, 13, rc)
 	for x: float in [0.0, 21.0]:
-		wins(m, x + 0.5, x + 8.5, 10.05, 4, 1.0, 1.0, 1.3)
+		wins(m, x + 0.5, x + 8.5, 10.07, 4, 1.0, 1.0, 1.3)
 		wins(m, x + 0.5, x + 8.5, 10.0, 4, 3.7, 1.0, 1.5)
 	wins(m, 9.6, 20.4, 10.0, 5, 3.7, 0.9, 1.0)
-	wins(m, 0.6, 9.4, 30.0, 4, 1.0, 1.0, 1.3, true)
+	wins(m, 0.6, 9.4, 30.07, 4, 1.0, 1.0, 1.3, true)
 	wins(m, 0.6, 9.4, 30.0, 4, 3.7, 1.0, 1.5, true)
 	portico(m, 9.6, 20.4, 10.0, 1.7, 4.9, 6, 1.7, STONE, Color("7a8a80"))
 	words(m, "CITY HALL", 15.0, 5.2, 11.74, 0.56, Color("3a3228"))
@@ -230,9 +230,9 @@ static func hosp(m: Kit.Mesher) -> void:
 	for y: float in [3.6, 5.5]:
 		wins(m, 0.4, 25.6, 12.0, 13, y, 1.1, 1.05)
 		wins(m, 0.4, 11.6, 26.0, 6, y, 1.1, 1.05, true)
-	wins(m, 14.4, 20.0, 12.05, 3, 1.0, 1.1, 1.1)
-	wins(m, 0.4, 11.6, 26.0, 5, 1.0, 1.1, 1.1, true)
-	bay(m, 21.2, 25.0, 12.05, 2.3, Color("c8ccc4"))
+	wins(m, 14.4, 20.0, 12.07, 3, 1.0, 1.1, 1.1)
+	wins(m, 0.4, 11.6, 26.07, 5, 1.0, 1.1, 1.1, true)
+	bay(m, 21.2, 25.0, 12.07, 2.3, Color("c8ccc4"))
 	# somewhere dry to be dropped off
 	bx(m, 5.5, 14.5, 12.0, 15.0, 2.75, 3.05, band, 13)
 	bx(m, 5.4, 14.6, 14.9, 15.1, 2.65, 3.2, Color("f0ece0"))
@@ -257,8 +257,8 @@ static func bus(m: Kit.Mesher) -> void:
 	wins(m, 3.0, 15.4, 7.4, 7, 3.45, 1.3, 0.55)
 	wins(m, 1.0, 6.8, 16.0, 3, 3.45, 1.3, 0.55, true)
 	bx(m, 0, 22, 0, 9, 3.2, 3.27, Color("6e6a64"), 13)
-	wins(m, 18.4, 21.6, 9.05, 2, 1.0, 1.0, 1.1)
-	wins(m, 0.8, 8.2, 22.0, 4, 1.0, 1.1, 1.1, true)
+	wins(m, 18.4, 21.6, 9.07, 2, 1.0, 1.0, 1.1)
+	wins(m, 0.8, 8.2, 22.07, 4, 1.0, 1.1, 1.1, true)
 	# a fin, for no reason
 	bx(m, 16.4, 18.0, 5.4, 9.5, 0, 8.0, red, 14)
 	for i in 3: bx(m, 16.25 - i * 0.02, 16.42, 5.2, 9.62, 3.6 + i * 1.6, 3.72 + i * 1.6, c.lightened(0.1))
@@ -276,7 +276,7 @@ static func rec(m: Kit.Mesher) -> void:
 	ledge(m, 0, 12, 0, 10, 2.5, 0.75, Color("d8d0bc"))
 	bx(m, 0.1, 11.9, 0.1, 9.9, 3.2, 3.3, Color("6a645c"), 13)
 	# the gym, under half a barrel
-	bx(m, 12.0, 22.0, 0, 10, 0, 3.6, c, 2)
+	bx(m, 12.0, 22.07, -0.07, 10.07, 0, 3.6, c, 2)
 	var n := 12
 	for i in n:
 		var a := PI * i / n
@@ -285,22 +285,20 @@ static func rec(m: Kit.Mesher) -> void:
 		m.at().quad(p.call(a, 10.3), p.call(b, 10.3), p.call(b, -0.3), p.call(a, -0.3), Color("5a7a80"), 10)
 		for z: float in [10.05]: m.tri(p.call(a, z), p.call(b, z), v(17.0, 3.5, z) + O, Vector3.BACK, Vector3.BACK, Vector3.BACK, Color("d8c8a0"), Vector2(cos(a) * 5, 0), Vector2(cos(b) * 5, 0), Vector2.ZERO, Vector2(13, 0))
 		m.bar(p.call(a, 10.3), p.call(b, 10.3), 0.1, Color("d8d0bc"), 0, 0, 5)
-	words(m, "THE REC", 17.0, 4.5, 10.1, 0.95, Color("8a3a2a"))
-	wins(m, 0.8, 9.2, 22.0, 4, 2.2, 1.3, 0.9, true)
+	words(m, "THE REC", 17.0, 4.5, 10.12, 0.95, Color("8a3a2a"))
+	wins(m, 0.8, 9.2, 22.07, 4, 2.2, 1.3, 0.9, true)
 	# somebody was let loose with some paint
 	for i in 6:
 		var x := 13.1 + i * 1.45
 		var k: Color = [Color("d86a4a"), Color("e8b84a"), Color("5a9a6a"), Color("4a8ab0"), Color("9a6ab0"), Color("d87a9a")][i]
-		bx(m, x - 0.26, x + 0.26, 10.0, 10.05, 0.95, 1.8, k)
-		m.at().ball(v(x, 2.08, 10.0) + O, v(0.24, 0.24, 0.05), [Color("ecc4aa"), Color("8a5a40"), Color("c89070")][i % 3])
+		bx(m, x - 0.26, x + 0.26, 10.05, 10.12, 0.95, 1.8, k)
+		m.at().ball(v(x, 2.08, 10.08) + O, v(0.24, 0.24, 0.05), [Color("ecc4aa"), Color("8a5a40"), Color("c89070")][i % 3])
 		for s: float in [-1.0, 1.0]:
-			m.bar(v(x + s * 0.24, 1.65, 10.03) + O, v(x + s * 0.68, 1.9, 10.03) + O, 0.06, k, 0, 0, 5)
-			bx(m, x + s * 0.14 - 0.09, x + s * 0.14 + 0.09, 10.0, 10.05, 0.35, 0.95, DARK)
+			m.bar(v(x + s * 0.24, 1.65, 10.1) + O, v(x + s * 0.68, 1.9, 10.1) + O, 0.06, k, 0, 0, 5)
+			bx(m, x + s * 0.14 - 0.09, x + s * 0.14 + 0.09, 10.05, 10.12, 0.35, 0.95, DARK)
 
 
 static func old(m: Kit.Mesher) -> void: # the senior center. The walls and the roof are place.gd's
-	bx(m, 1.6, 9.4, 8.02, 8.2, 2.3, 2.95, Color("7a5a8a"))
-	words(m, "GOLDEN HOURS", 5.5, 2.62, 8.22, 0.42, Color("ffe8a8"))
 	m.at(v(9.0, 3.5, 4.0) + O).cyl(v(0, 0.3, 0), 0.05, 0.05, 1.7, STEEL).at()
 	bx(m, 8.4, 9.6, 3.98, 4.03, 5.1, 5.25, BRASS)
 
@@ -439,7 +437,7 @@ static func pre(m: Kit.Mesher) -> void:
 	bx(m, 2.4, 8.6, 8.55, 8.7, 2.8, 4.5, Color("23305a"))
 	for q: Array in [[0.0, 0.95], [0.75, 1.2], [1.4, 1.0], [2.05, 0.85], [2.15, 0.25], [3.2, 0.2], [3.4, 0.85], [4.6, 1.1]]: m.at().ball(up + v(q[0], q[1], 0), v(0.11, 0.11, 0.05), Color("ffe88a"), 0, 0.6, 5, 8)
 	bx(m, 3.2, 7.8, 8.6, 8.8, 2.34, 2.84, Color("f0e8d0"))
-	words(m, "LITTLE DIPPERS", 5.5, 2.57, 8.82, 0.34, Color("3a4a8a"))
+	words(m, "LITTLE DIPPERS", 5.5, 2.57, 8.83, 0.42, Color("1c2650"))
 
 
 # ---------------------------------------------------------------- smaller things
@@ -557,7 +555,9 @@ static func build(id: String, m: Kit.Mesher, lit := false) -> void:
 	var n := 0
 	for q: Array in _panes:
 		n += 1
-		if (n * 7 + id.length() * 3) % (2 if id in ["hosp", "power"] else 5) != 0: continue # nearly everybody's gone home
+		if id == "high":
+			if n != 3: continue # it's shut. There's just the one
+		elif (n * 7 + id.length() * 3) % (2 if id in ["hosp", "power"] else 5) != 0: continue # nearly everybody's gone home
 		if q[0]: bx(m, q[3] + 0.06, q[3] + 0.082, q[1] - q[4] / 2 + 0.04, q[1] + q[4] / 2 - 0.04, q[2] + 0.04, q[2] + q[5] - 0.04, Color("ffd890"), 0, 0.9)
 		else: bx(m, q[1] - q[4] / 2 + 0.04, q[1] + q[4] / 2 - 0.04, q[3] + 0.06, q[3] + 0.082, q[2] + 0.04, q[2] + q[5] - 0.04, Color("ffd890"), 0, 0.9)
 	m.at()
