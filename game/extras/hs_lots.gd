@@ -278,4 +278,5 @@ static func robot(g: Game) -> void:
 			for h: float in [12.0, 12.0, 12.0, 12.0, 3.0, 3.0]:
 				g.hour = h
 				await g.story.use("hs_k_" + str(n.get_meta("lot")))
+				await g.get_tree().process_frame # or it's one long knock, all over town
 				if g.busy != 0: push_error("ROBOT FAILED, stuck at the door of " + str(n.get_meta("lot")))
