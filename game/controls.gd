@@ -168,7 +168,7 @@ static func name_of(b: int, hand: int) -> String:
 	if hand == 0:
 		if b > MOUSE: return {MOUSE_BUTTON_RIGHT: "Right click", MOUSE_BUTTON_MIDDLE: "Wheel click", MOUSE_BUTTON_XBUTTON1: "Mouse 4", MOUSE_BUTTON_XBUTTON2: "Mouse 5"}.get(b - MOUSE, "Mouse")
 		if b in [KEY_ESCAPE, KEY_PERIOD, KEY_COMMA, KEY_EQUAL, KEY_MINUS, KEY_CTRL, KEY_SLASH, KEY_SEMICOLON, KEY_APOSTROPHE, KEY_BRACKETLEFT, KEY_BRACKETRIGHT, KEY_BACKSLASH, KEY_QUOTELEFT]:
-			return {KEY_ESCAPE: "Esc", KEY_PERIOD: ".", KEY_COMMA: ",", KEY_EQUAL: "+", KEY_MINUS: "-", KEY_CTRL: "Ctrl", KEY_SLASH: "/", KEY_SEMICOLON: ";", KEY_APOSTROPHE: "'", KEY_BRACKETLEFT: "[", KEY_BRACKETRIGHT: "]", KEY_BACKSLASH: "\\", KEY_QUOTELEFT: "`"}[b]
+			return {KEY_ESCAPE: "Esc", KEY_PERIOD: ">", KEY_COMMA: "<", KEY_EQUAL: "+", KEY_MINUS: "-", KEY_CTRL: "Ctrl", KEY_SLASH: "/", KEY_SEMICOLON: ";", KEY_APOSTROPHE: "'", KEY_BRACKETLEFT: "[", KEY_BRACKETRIGHT: "]", KEY_BACKSLASH: "\\", KEY_QUOTELEFT: "`"}[b]
 		var k := DisplayServer.keyboard_get_keycode_from_physical(b) if DisplayServer.get_name() != "headless" else b # as it's printed on his keyboard
 		return OS.get_keycode_string(k if k else b)
 	var own: Dictionary = {"sony": SONY, "nintendo": NINTENDO}.get(_style, {})

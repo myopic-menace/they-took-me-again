@@ -76,7 +76,7 @@ static func plan(turn: int) -> Dictionary:
 	return d
 
 
-static func about(g: Game) -> bool:
+static func out_(g: Game) -> bool:
 	return G.hero == "Norb" and G.special == "" and not g.story.now.get("no_cases", false) and not g.story.now.get("aside", false)
 
 
@@ -88,7 +88,7 @@ static func people(p: Place) -> void:
 	p.set_meta("cats", [])
 	here = {}
 	_at = p
-	if about(Game.me): bring(p, plan(int(G.seconds / TURN)).get(p.key, []), int(G.seconds / TURN))
+	if out_(Game.me): bring(p, plan(int(G.seconds / TURN)).get(p.key, []), int(G.seconds / TURN))
 
 
 static func bring(p: Place, l: Array, turn: int) -> void:

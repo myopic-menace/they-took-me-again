@@ -4,9 +4,16 @@ var failed := false
 func _init(): go.call_deferred()
 func go():
 	await process_frame
+	var named := RegEx.create_from_string("Sound\\.play\\(\"(\\w+)\"\\s*[,)]")
+	for dir in ["res://", "res://extras/"]: # a sound that isn't there makes no noise about it
+		for f in DirAccess.get_files_at(dir):
+			if f.ends_with(".gd"):
+				for m in named.search_all(FileAccess.get_file_as_string(dir + f)):
+					if not ResourceLoader.exists("res://sounds/%s.ogg" % m.get_string(1)): print(f, " plays a sound that isn't there: ", m.get_string(1)); failed = true
 	var P=load("res://places.gd")
 	for n in ["ship","basement","pudding","farm","home","zib","audit","east","bunker","moon","mall","hill","con","lake","fair","office","lanes89","dream","school","under","noel","noelbase","noelroof","plant","lint","noir","sim","airport","quest","museum","ohioland","court"] + load("res://extras.gd").table("PLACES").keys():
 		var p=P.make(n); root.add_child(p)
+		if p.tune != "" and not ResourceLoader.exists("res://music/%s.ogg" % p.tune): print(n, " has no music: ", p.tune); failed = true
 		for dd in p.doors: dd.lock=""
 		for q in load("res://stakeout.gd").LIST: # his lawn chairs, all of them
 			if q.place == n: p.put("lawnchair", q.chair[0], q.chair[1], q.chair[2], {}, {"id": "so_" + q.id, "free": true, "reach": 1.3})
