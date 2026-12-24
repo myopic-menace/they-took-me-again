@@ -607,6 +607,9 @@ func paintings() -> void:
 	check(home.size() <= 3, "no more than three things to read at home, and there are %d" % home.size())
 	for who: String in Art.FACES:
 		check(Art.face(who, Cast.look(who)) != null, "the face of " + who)
+	for h: Array in Loot.HATS: # there was a fedora under all of them, once
+		var worn := Cast.NORB.merged({"hat": h[0]}, true)
+		check(Art.face("Norb", worn) == Art.pic("face-norb" if h[0] == Cast.NORB.hat else "face-norb-bare"), "one hat at a time: " + h[0])
 	for l: Array in Art.VIEWS.values() + [Art.SPOTS.values()]:
 		for v: String in l: check(Art.pic("go-" + v) != null, "the view " + v)
 	for c: Dictionary in Cases.LIST:
@@ -786,6 +789,7 @@ func helped(run: Callable) -> void:
 	run.call(timing.call())
 	await frames(60)
 	check(Settings.helping, "and it's there for his next go at it")
+	check(g.can_help(page()), "and so's the way to turn it off, before he's pressed anything")
 	g.lend_hand(page(), false)
 	check(not Settings.helping, "until he turns it off")
 	page().end(1.0)

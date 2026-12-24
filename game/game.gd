@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs the game: moves Norb, finds what he can use, keeps the guards honest, and gives the story its verbs.
 
-const VERSION := "0.55.0"
+const VERSION := "0.56.0"
 const ZOOM := {"court": 11.5, "ohioland": 12.5, "museum": 12.5, "quest": 13.0, "airport": 13.0, "sim": 12.5, "noir": 10.5, "lint": 12.0, "plant": 12.5, "basement": 10.0, "noelbase": 10.0, "pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "fair": 14.0, "lanes89": 13.0, "dream": 11.5, "school": 12.5, "noel": 12.5, "noelroof": 13.0, "under": 12.0, "ship": 12.0, "audit": 14.0}
 static var me: Game
 
@@ -776,7 +776,7 @@ func _way_out() -> void:
 
 ## It's a small game that can be made easier, and he's had enough trouble with it to want that. Game Night has its own say in how hard things are.
 func can_help(m: Mini) -> bool:
-	return Settings.asked and Settings.lent < 0 and not stopper.is_valid() and (Settings.helping or _offered.has(_kind(m)))
+	return Settings.lent < 0 and not stopper.is_valid() and (Settings.helping or Settings.asked and _offered.has(_kind(m)))
 
 
 func lend_hand(m: Mini, on: bool) -> void:
@@ -816,7 +816,7 @@ func _stuck(m: Mini, secs := 75.0) -> void:
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	m.add_child(p)
 	p.reset_size()
-	p.position = Vector2((m.size.x - p.size.x) / 2.0, (m.get_transform().affine_inverse() * Vector2(0, 14)).y) # small games are drawn closer up, so their own top is off the screen
+	p.position = Vector2((m.size.x - p.size.x) / 2.0, (m.get_transform().affine_inverse() * Vector2(0, 14)).y)
 	p.modulate.a = 0.0
 	var tw := p.create_tween()
 	tw.tween_property(p, "modulate:a", 1.0, 0.3)
