@@ -87,7 +87,9 @@ static func _go(dt: float, g: Game) -> void:
 	if on.is_empty() or n.over: return
 	var asleep := n.list.filter(func(q: Dictionary) -> bool: return q.state != "up")
 	if asleep.is_empty(): return _won(g)
-	var near := asleep.any(func(q: Dictionary) -> bool: return q.p.position.distance_to(g.norb.position) < 32.0)
+	if asleep.size() <= 2: # so he needn't go looking for the last of them
+		for q: Dictionary in asleep: q.sure = 4.0
+	var near := asleep.any(func(q: Dictionary) -> bool: return q.p.position.distance_to(g.norb.position) < 45.0)
 	if n.gone > LIMIT or not near:
 		Astir.note("Half the street nodded off standing up. The sun got in their eyes, and they went home. Nobody's mentioned it.")
 		g.bark("They'll wake up by themselves. PROBABLY." if not near else "The sun's got them. I softened them UP for it.")

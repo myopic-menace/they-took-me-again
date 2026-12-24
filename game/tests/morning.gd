@@ -23,6 +23,10 @@ func _ready() -> void:
 	g = load("res://main.tscn").instantiate()
 	add_child(g)
 	await get_tree().create_timer(1.0).timeout
+	for a: String in ["--shift", "--street"]: # the two ways it turns up in the main game, played by the same somebody
+		if a in OS.get_cmdline_user_args():
+			await _main(a == "--street")
+			return
 	g.story.tell("decaf")
 	G.wipe()
 	G.looks["hard"] = str(hard)
@@ -33,6 +37,35 @@ func _ready() -> void:
 		for i in 4:
 			await get_tree().create_timer([1.5, 1.5, 2.5, 6.0][i]).timeout
 			await _shoot()
+
+
+var main := false
+
+func _main(street: bool) -> void:
+	main = true
+	G.wipe()
+	g.story.jump("after")
+	for f: String in ["files", "after_in"]: G.flags[f] = true
+	G.place = "pudding"
+	G.cases["decaf"] = -1
+	G.save()
+	g._continue()
+	await get_tree().create_timer(3.0).timeout
+	NodOff.box()["hard"] = hard
+	g.norb.position = g.place.nearest_free(Vector3(40, 0, 37))
+	var was := [g.story.now.id, G.points]
+	var n: Decaf.Night
+	if street:
+		NodOff.start(g)
+		n = NodOff.on.n
+		while not NodOff.on.is_empty(): await get_tree().process_frame
+	else:
+		await g.story.go_aside("nd_shift")
+		while g.story.now.id != was[0] or g.story._busy_enter or g.busy > 0: await get_tree().process_frame
+	await get_tree().create_timer(3.0).timeout
+	var ok: bool = g.story.now.id == was[0] and not g.story.now.has("among") and g.busy == 0 and night() == null and g.ui.black.color.a < 0.1 and not G.flags.has("resume") and g.place.things.keys().all(func(k: String) -> bool: return not k.begins_with("dc_pot") and not k.begins_with("lm_"))
+	print("MAIN %s: %s, %d points, %s" % ["PASSED" if ok else "FAILED", "%d of %d woken" % [n.woken, NodOff.num("woken")] if street else "best %d" % NodOff.num("best"), int(G.points) - int(was[1]), [g.story.now.id, g.busy, g.ui.black.color.a, g.place.key]])
+	Game.leave()
 
 
 ## One picture. Nothing's drawn in between, so it's quick without a graphics card too.
@@ -58,6 +91,9 @@ func _process(dt: float) -> void:
 			m.end(0)
 		if m is Mini.Menu and m.head.begins_with("YOU "):
 			print("MORNING %s%s: %s, %s, %d points, %s. Lowest each hour %s. %s, %s" % [Decaf.HARD[hard][0], ", slowly" if slow else "", m.head, m.o.when, m.o.score, Morning.Check.RANKS[Morning.Check.rank(m.o.score)], low.map(func(x: float) -> String: return "%.2f" % x), events, m.o.got])
+			if main:
+				m.rows[-1][1].call()
+				return
 			set_process(false)
 			if shots != "": await _shoot()
 			Game.leave()
@@ -90,7 +126,7 @@ func _process(dt: float) -> void:
 		var far := INF
 		for i in 13:
 			var id := "dc_pot%d" % i
-			if id in n.decaf: continue
+			if id in n.decaf or not g.place.things.has(id): continue
 			var d: float = g.place.things[id].at.distance_to(g.norb.position) + (60.0 if n.empty.has(id) else 0.0)
 			if d < far and d > (0.0 if n.cups < n.cap - 2 else 6.0):
 				far = d
