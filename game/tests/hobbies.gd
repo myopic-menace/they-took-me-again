@@ -62,8 +62,17 @@ func _ready() -> void:
 			g.ui.fade(0.0, 0.0)
 			if q.size() > 5: g.stage.want_zoom = q[5].to_float()
 			if q.size() > 6:
-				if Snacks.find(q[6]): Snacks.drink(g, q[6])
+				if q[6] == "cats": Cats.people(g.place)
+				elif Snacks.find(q[6]): Snacks.drink(g, q[6])
 				else: Lair.arrange(g, q[6]) # with it in his hands
+			if q.size() > 6 and q[6] == "cats": # all five round his feet, each doing what they do
+				for i in 5:
+					Cats.add(g.place, Cats.WHO[i], g.place.nearest_free(g.norb.position + Vector3(cos(i * 1.257) * 1.6, 0, sin(i * 1.257) * 1.6)))
+				Cats._at = g.place
+				Cats.here.chip.merge({"mode": "roll", "t": 2.6}, true)
+				Cats.pose(Cats.here.chip, "lie")
+				Cats.here.magnus.merge({"mode": "spin", "t": 9.0}, true)
+				Cats.pose(Cats.here.magnus, "walk")
 			for k in 40: await get_tree().process_frame
 			await RenderingServer.frame_post_draw
 			get_viewport().get_texture().get_image().save_png("%s-%s.png" % [out, w])
