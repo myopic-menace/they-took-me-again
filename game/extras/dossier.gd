@@ -319,7 +319,7 @@ class Page extends Mini:
 		if tall > sheet.size.y + 4.0:
 			draw_rect(Rect2(page.end.x - 6, sheet.position.y + scroll / tall * sheet.size.y, 4, sheet.size.y * sheet.size.y / tall), Color("a83028", 0.6))
 			var more := "%s: %s" % [Controls.key("read"), "there's more" if scroll < tall - sheet.size.y - 2.0 else "back up"]
-			text(area.position + Vector2(458, 520), more, 20, UI.AMBER)
+			text(area.position + Vector2(458, 520), more, 20, UI.TEXT)
 
 	## A name, on one line if it fits and on two if it doesn't.
 	func _two(k: String, px: int, wide: float) -> Array:

@@ -1093,7 +1093,7 @@ class Files extends Mini:
 			text(page.position + Vector2(24, 397), ("Tracking this one" if id == Track.STORY or Track.on_case() else "Tracking this one, as soon as I can") if on else "%s: track this one" % Controls.key("use"), 21, Color("f4efdc"), Kit.bold)
 		if tall > sheet.size.y + 4.0:
 			var more := scroll < tall - sheet.size.y - 2.0
-			text(area.position + Vector2(410, 490), "%s: %s" % [Controls.key("read"), "there's more" if more else "back up"], 20, UI.AMBER if more else UI.DIM)
+			text(area.position + Vector2(410, 490), "%s: %s" % [Controls.key("read"), "there's more" if more else "back up"], 20, UI.TEXT if more else UI.DIM)
 			draw_rect(Rect2(page.end.x - 6, page.position.y + 6 + scroll / tall * sheet.size.y, 4, sheet.size.y * sheet.size.y / tall), Color("a83028", 0.6))
 
 	## The page itself. It's as long as it needs to be, so it slides.
