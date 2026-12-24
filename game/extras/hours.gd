@@ -63,6 +63,14 @@ static func going(g: Game) -> bool:
 	return absf(g.hour - g._light_to) < 0.02 # nobody else is moving it
 
 
+## How late it can get before the story next says what time it is. It never has to go back.
+static func _till(g: Game) -> float:
+	for i in range(g.story.at_now() + 1, g.story.steps.size()):
+		var q: Dictionary = g.story.steps[i]
+		if q.has("hour"): return minf(19.0, float(q.hour)) if float(q.hour) > g.hour - 0.02 else 19.0 # or else it's another day
+	return 19.0
+
+
 static func dark(h: float) -> bool: return h >= 20.5 or h < 6.0
 
 
@@ -75,8 +83,9 @@ static func pass_(g: Game, dt: float) -> void:
 	var was := g.hour
 	var h := was + dt / (NIGHT if dark(was) else DAY) * Astir.dial("days")
 	if not whole():
-		if was >= 19.0 or was < 6.0: return
-		h = minf(h, 19.0) # it waits there for the story
+		var end := _till(g)
+		if was >= end or was < 6.0: return
+		h = minf(h, end) # it waits there for the story
 	h = fposmod(h, 24.0)
 	g.hour = h
 	g._light_to = h
@@ -136,6 +145,18 @@ static func robot(g: Game) -> void:
 			if near.distance_to(to) > 1.0 or p.path(g.norb.position, near).is_empty(): push_error("ROBOT FAILED: %s can't be at %s, at %s" % [who, to, q[0]])
 			G.hour = float(q[0]) + 0.1
 			if at(who).size() != 6: push_error("ROBOT FAILED: %s isn't due anywhere at %s" % [who, q[0]])
+	var now_ := g.story.now
+	g.story.now = g.story.steps[g.story.index("camera")]
+	var id_ := G.step_id
+	var at_ := G.step
+	G.step_id = "camera"
+	G.step = g.story.index("camera")
+	g.set_hour(8.0, true)
+	for i in 900: pass_(g, 1.4)
+	if g.hour > 12.01 or g.hour < 11.9: push_error("ROBOT FAILED: it's %s, and lunch is at twelve" % g.hour)
+	g.story.now = now_
+	G.step_id = id_
+	G.step = at_
 	var h0 := 14.0
 	g.set_hour(h0, true)
 	for i in 24 * 60: # a day and a night
