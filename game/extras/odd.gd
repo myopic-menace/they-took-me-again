@@ -75,7 +75,7 @@ const JOBS := {
 	"w_dot": ["wash", "Dot", "SIDE WALL WANTS A WASH. YOU CAN'T READ IT. I'D LIKE TO KNOW WHAT I'M ADVERTISING.", {"wall": "dot", "found": "It's an advertisement for what's in there NOW. It's the same PRICE."},
 		[["Dot", "There's writing under there. It was here before I was."], ["Norb", "What does it say?"], ["Dot", "It says \"wash me\". That's a newer one."]],
 		[["Dot", "\"Some cold.\" Well. At least they were honest."]]],
-	"w_wanda": ["wash", "Wanda", "BACK OF THE DINER, HON. IT'S GOT A SMELL. IT'S NOT THE PIE.", {"wall": "wanda", "found": "There's a doctor on it. He's having the third PIE."},
+	"w_wanda": ["wash", "Wanda", "BACK OF THE DINER, HON. THE WALL NEEDS A WASH.", {"wall": "wanda", "found": "There's a doctor on it. He's having the third PIE."},
 		[["Wanda", "My aunt had something painted back there. Nobody remembers what."], ["Norb", "Somebody ALWAYS remembers. They're just not talking."], ["Wanda", "She ran out of wall, hon. That's all I know."]],
 		[["Wanda", "Well, I'm not putting it back to a nickel."]]],
 	"w_quill": ["wash", "Ms. Quill", "THE NORTH WALL OF THE LIBRARY. QUIETLY.", {"wall": "quill", "found": "It doesn't say PLEASE."},

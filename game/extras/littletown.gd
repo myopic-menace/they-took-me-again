@@ -17,7 +17,7 @@ const LOOKS := {
 const PLACES := {HALL: {"door": "door", "zoom": 12.0, "clock": "ALL TRAINS ON TIME", "notes": [[17, 25, "The door"], [17, 12, "Pudding Falls (small)"], [5, 8, "The signal box"], [29, 8, "Pete's bench"], [29, 20, "Tea. Real size"]]}}
 const MEDALS := {"ry_map": ["On The Map", "I'm three quarters of an INCH. I've checked the hat.", "See the open weekend through, at the Little Town."], "ry_shift": ["Station Master", "It's a real whistle. I'm not allowed to BLOW it.", "Work all five shifts in the signal box."]}
 const CASES := [
-	{"id": "littletown", "from": 2, "sticker": "eye", "post": ["ENTIRE TOWN FOUND IN HALL", "It has been there since 1962, says man in cap", "A complete copy of Pudding Falls, the size of a parking space, was opened to visitors this weekend. \"We update it Thursdays,\" said the Society. Residents came to look for themselves. Several asked to be made thinner."], "title": "The Other Pudding Falls", "lead": "There's ANOTHER one. Another whole Pudding Falls. It's got my street. It's got my HOUSE. And somebody's been keeping it up to date.",
+	{"id": "littletown", "from": 2, "sticker": "eye", "post": ["ENTIRE TOWN FOUND IN HALL", "It has been there since 1962, says man in cap", "A complete copy of Pudding Falls, the size of a parking space, opened this weekend. \"We update it Thursdays,\" said the Society. Residents found themselves. Several asked for better parking."], "title": "The Other Pudding Falls", "lead": "There's ANOTHER one. Another whole Pudding Falls. It's got my street. It's got my HOUSE. And somebody's been keeping it up to date.",
 		"stops": [
 			{"at": "@Kiran", "place": "pudding", "hint": "Kiran sold somebody nine hundred very small LIGHT BULBS. He's at Circuit Barn.", "talk": [["Norb", "Nine hundred bulbs, Kiran. The size of a LENTIL. Who's it for?"], ["Kiran", "It's the model railroad guys. They've got, like, the whole town in there."], ["Norb", "WHAT whole town?"], ["Kiran", "This one. It's got the Barn. It's got me out front, with the broom."], ["Norb", "How do they know you've got a BROOM?"], ["Kiran", "...I never thought about that."], ["Norb", "They're WATCHING us, Kiran. They're watching us, and then they're making us very SMALL."], ["Kiran", "It's their open weekend. There's cake."]], "story": "ry_open"}],
 		"at": "cork", "place": "basement", "hint": "It goes on The Board. Next to the MAP. It's a better map.", "talk": [["Norb", "Every street. Every lamp. They've even got the pothole. They've got the pothole in the right MOOD."], ["Norb", "So why would four people build a whole town, that they already LIVE in?"]],
@@ -382,7 +382,7 @@ func shift() -> void:
 	var b := box()
 	var n := int(b.get("shift", 0))
 	var l := range(mini(n + 1, SHIFTS.size())).map(func(i: int) -> String: return SHIFTS[i] + ("" if i < n else "  (next)"))
-	if n >= SHIFTS.size(): l.append("The holiday timetable. It doesn't END")
+	if n >= SHIFTS.size(): l.append("Holiday schedule. It doesn't END")
 	var i := await ask(l + ["Not now"])
 	if i < 0 or i >= l.size(): return
 	var had := bits()
@@ -392,13 +392,13 @@ func shift() -> void:
 		var sent: int = roundi(k * 100.0)
 		var was := int(b.get("holiday", 0))
 		b["holiday"] = maxi(was, sent)
-		g.ui.toast("The holiday timetable: %d trains" % sent, "A record. Lionel's sat DOWN." if sent > was else "Best: %d" % was, UI.AMBER)
+		g.ui.toast("Holiday schedule: %d trains" % sent, "A record. Lionel's sat DOWN." if sent > was else "Best: %d" % was, UI.AMBER)
 	elif k < 0.7: await talk([["Lionel", "%d in a hundred." % roundi(k * 100)], ["Norb", "Is that GOOD?"], ["Lionel", "I'd want seventy. They've got jobs to go to."]])
 	else:
 		await talk([["Lionel", ["A quiet day, well kept.", "The parade wasn't even late.", "Not a drop spilled.", "Everybody's late, but to the RIGHT place.", "...I've nothing to say. That's never happened."][i]]])
 		if i == n:
 			b["shift"] = n + 1
-			g.ui.toast("Shifts worked: %d of %d" % [n + 1, SHIFTS.size()], SHIFTS[n + 1] + " is next." if n + 1 < SHIFTS.size() else "I'm the STATION MASTER. There's a holiday timetable now.", UI.AMBER)
+			g.ui.toast("Shifts worked: %d of %d" % [n + 1, SHIFTS.size()], SHIFTS[n + 1] + " is next." if n + 1 < SHIFTS.size() else "I'm the STATION MASTER. There's a holiday schedule now.", UI.AMBER)
 	_new(had)
 
 

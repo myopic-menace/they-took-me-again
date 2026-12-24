@@ -7,7 +7,7 @@ const PRICE := ["35 CENTS", "35 CENTS, OR A PIE", "FREE IF YOU'RE IN IT", "35 CE
 ## What's in it, by case: the headline, the line under it, and the story.
 const TOWN := {
 	"_first": ["LOCAL MAN SEES LIGHTS AGAIN", "Sheriff: \"Gas\"", "A local man, 34, has seen lights over his mother's house for the four thousandth time. The Post asked him for a photo. He sent us his thumb. It's a good thumb."],
-	"_cows": ["COWS STACKED", "Farmer: \"Good for them\"", "Four cows were found on top of each other at the Hargrove farm on Tuesday. The bottom cow declined to comment. The top cow had a lovely view. Nobody is asking who did it, except one man, and he's asking everybody."],
+	"_cows": ["COWS STACKED", "Farmer: \"Good for them\"", "Four cows were found stacked at Tillery Farm on Tuesday. The bottom cow declined to comment. The top cow had a lovely view. One man has filed a report."],
 	"_bill": ["LEAGUE NIGHT TONIGHT", "Plunkett favored. Again.", "Pudding Lanes hosts the final tonight. Barb Plunkett has won it every year since 1989. \"I just throw the ball, hon,\" says Plunkett, whose ball was last serviced by nobody knows whom."],
 	"_signs": ["LARGE SHADOW OVER TOWN", "Sheriff: \"Large gas\"", "A shadow the size of the county covered the county on Friday. Residents brought in their washing. The Sheriff asks everyone to stay calm, and to stop phoning him about it, Norbert."],
 	"pie": ["PIE COUNT HOLDS AT 39", "Diner denies there was ever a fortieth", "Wanda's Greasy Comet has baked exactly thirty nine pies, says Wanda. Asked about a fortieth, the Sheriff said \"What fortieth,\" and wiped his chin."],
@@ -39,7 +39,7 @@ const TOWN := {
 	"human": ["HUMANS EXIST, SAYS NOBODY", "\"No reason to doubt it,\" adds human", "A reader has written to ask if human is real. The Post is a family paper, and doesn't take a side. If you're reading this, hello."],
 	"knock": ["KNOCKING \"WAS PIPES\"", "Pipes request a thicker rug", "The noise under Spoon Lane has been looked into. It knocks three times for \"quiet\" and once for \"thank you\". The Water Company says pipes can be like that."],
 	"gator": ["DRAINS \"NEVER BETTER\"", "New plumber works nights, takes no calls", "The town's pipes run clear for the first time in years. The plumber is green, twelve feet long, and very punctual. She's asked us to say it's floss that does it."],
-	"metro": ["3:33 ARRIVES ON TIME", "Leaves on time. Arrives again.", "Pudding Falls has the most reliable railway in America, at ninety feet. A passenger rode to the end of the line on Tuesday. He says it hasn't changed since the start of the line."],
+	"metro": ["3:33 ARRIVES ON TIME", "Leaves on time. Arrives again.", "Pudding Falls has America's most reliable railroad, at ninety feet. A passenger rode to the end Tuesday. He says it looks just like the start."],
 	"hoa": ["LAWNS \"UP TO STANDARD\"", "Whose standard, nobody will say", "Every house on Maple Street has had a note about its roots. Gardeners are baffled. They'd all been worrying about the TOP of the lawn."],
 	"lost": ["THIRTY LETTERS FOUND IN DRAIN", "Postmaster: \"They're not THAT late\"", "A bundle of party invitations has turned up after twenty five years. The Post understands that everyone would've come. We asked. Every one of them."],
 	"dessie": ["NO MONSTER SEEN AGAIN", "Tourists delighted", "Nine hundred people came to Lake Disappointment last month not to see the monster. The new toilets are superb. Asked if the two are connected, a ranger dropped a wrench."],

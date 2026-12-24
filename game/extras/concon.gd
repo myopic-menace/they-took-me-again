@@ -70,7 +70,7 @@ const EXHIBITS := [
 const SCRAPS := [["cc_got_cone", "Find a costume: something orange", "There's nobody on the floor. There's just me, and everything they've left BEHIND.", "cc_cones"], ["cc_got_foil", "Find a costume: something shiny", "The nacho counter. Nobody counts the FOIL.", "cc_nachos"], ["cc_got_box", "Find a costume: something brown", "There's a heap of boxes behind the comics. Boxes are just armor that hasn't been ASKED.", "cc_heap"], ["cc_got_hoover", "Find a costume: something that hums", "They've left the vacuum out, by the door to the ballroom. It's looking at me.", "cc_hoover"]]
 ## What people say when there's nothing else going on. They take turns.
 const TALK := {
-	"Linda": [[["Linda", "Wednesday. I got here Wednesday. The doors weren't built."], ["Norb", "The doors weren't LOCKED?"], ["Linda", "Built, sweetheart."]], [["Linda", "I don't go in. I've been in. It's all stalls."], ["Norb", "Then what are you in line FOR?"], ["Linda", "The company."]], [["Linda", "You want thick socks, a hat, and somebody to hold your spot while you pee."], ["Norb", "I've got the hat."], ["Linda", "Then I'll be the somebody."]]],
+	"Linda": [[["Linda", "Wednesday. I got here Wednesday. The doors weren't built."], ["Norb", "The doors weren't LOCKED?"], ["Linda", "Built, sweetheart."]], [["Linda", "I don't go in. I've been in. It's all stalls."], ["Norb", "Then what are you in line FOR?"], ["Linda", "The company."]], [["Linda", "You want thick socks, a hat, and somebody to hold your spot."], ["Norb", "I've got the hat."], ["Linda", "Then I'll be the somebody."]]],
 	"Walt": [[["Walt", "I've been to thirty one of these. I met my wife in a line."], ["Norb", "Is she here?"], ["Walt", "She got in."]], [["Walt", "That's not a fedora, is it. That's a trilby."], ["Norb", "..."], ["Norb", "Can I SIT with you?"]]],
 	"Deb": [[["Deb", "Badge?"], ["Norb", "It says NORM. My name isn't Norm."], ["Deb", "I can reprint it. There's a line."], ["Norb", "...Norm's fine."]], [["Deb", "Lost property's a sword, a sword, a wing, and a grandfather."], ["Norb", "Whose is the wing?"]], [["Deb", "I sell insurance, the rest of the year. Nobody there has ever once hugged me in a cardboard hat."]]],
 	"Nacho Man": [[["Nacho Man", "Cheese?"], ["Norb", "What KIND of cheese?"], ["Nacho Man", "Pump."]], [["Nacho Man", "Don't carry them across the hall, man. I've seen things. I've seen men come back with an empty tray."]]],
@@ -246,7 +246,7 @@ static func place(key: String, p: Place) -> void:
 	p.put("seats", 46.4, 31.4, 90, {"rows": 2, "n": 3}, {"free": true})
 	p.put("seats", 55.6, 34.0, 270, {"rows": 2, "n": 3}, {"free": true})
 	# ---- the chips
-	p.put("cc_chips", 19.4, 28.0, 0, {}, u("cc_chips", "Free chips", "It's a paddling pool. It's a paddling pool of CHIPS. There's a spade."))
+	p.put("cc_chips", 19.4, 28.0, 0, {}, u("cc_chips", "Free chips", "It's a kiddie pool of CHIPS. There's a shovel."))
 	p.put("couch", 16.4, 33.2, 90, {"c": "8a6a9a"})
 	p.put("vending", 22.8, 28.0, 0, {}, u("cc_vend", "A machine", "It only takes exact change. Nobody in this building has EVER had exact change."))
 	# ---- the room

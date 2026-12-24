@@ -22,6 +22,7 @@ var talk_text: Label
 var talk_more: Label
 var face: TextureRect
 var choices: VBoxContainer
+var notes: PanelContainer # what he's got written down, while he's working out whose name to say
 var goal_box: PanelContainer
 var goal_label: Label
 var goal_sub: Label
@@ -262,6 +263,10 @@ func _ready() -> void:
 	view_dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	view.add_child(view_dim)
 	_make_talk()
+	notes = panel(Color("efe8d2"), Color("8a7a58"), 14)
+	notes.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(notes)
+	notes.visible = false
 	card = VBoxContainer.new()
 	card.alignment = BoxContainer.ALIGNMENT_CENTER
 	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -596,6 +601,7 @@ func _too_soon() -> bool:
 func _pick(i: int) -> void:
 	if not _asking:
 		return
+	notes.visible = false
 	if i < _options.size(): Said.note("", "> " + str(_options[i]), DIM)
 	_asking = false
 	Sound.play("pick", -8.0)
@@ -604,8 +610,36 @@ func _pick(i: int) -> void:
 	picked.emit(i)
 
 
+## What he's found out, off to the side for as long as he's being asked. `ringed` is one he ought to look at again.
+func note(lines: Array, ringed := -1) -> void:
+	for c in notes.get_children(): c.free()
+	notes.visible = not lines.is_empty()
+	if lines.is_empty(): return
+	var v := VBoxContainer.new()
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_theme_constant_override("separation", 5)
+	notes.add_child(v)
+	v.add_child(words("WHAT I'VE GOT", 19, Color("a83028"), Kit.bold))
+	for i in lines.size():
+		var l := words(lines[i], 21, Color("23407a"), Kit.hand)
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l.custom_minimum_size.x = 316
+		l.add_theme_constant_override("line_spacing", -2)
+		var p := PanelContainer.new()
+		p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var on := i == ringed
+		var s := box(Color(0.66, 0.19, 0.16, 0.08) if on else Color.TRANSPARENT, Color("a83028") if on else Color.TRANSPARENT, 5, 2)
+		s.shadow_size = 0
+		if on: p.set_meta("ringed", true)
+		p.add_theme_stylebox_override("panel", s)
+		p.add_child(l)
+		v.add_child(p)
+	notes.reset_size()
+
+
 func hush() -> void:
 	talk.visible = false
+	notes.visible = false
 	_asking = false
 	_face_view.render_target_update_mode = SubViewport.UPDATE_DISABLED
 
@@ -922,6 +956,16 @@ func _process(dt: float) -> void:
 	warning.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if beside else TextServer.AUTOWRAP_OFF
 	warning.offset_left = goal_box.offset_right + 12.0 if beside else 0.0
 	warning.offset_right = 0.0 if not beside else -370.0 if low > 60.0 else -270.0 if moods.get_child_count() > 0 else -12.0
+	if notes.visible: # just over the names, out of everybody's way
+		notes.size = notes.get_combined_minimum_size()
+		for c: Control in notes.get_child(0).get_children().slice(1): # a very long list loses its oldest first, and never the one with the ring
+			if notes.size.y <= talk.global_position.y - 24.0: break
+			if c.visible and not c.has_meta("ringed"):
+				c.visible = false
+				notes.size = notes.get_combined_minimum_size()
+		notes.position = Vector2(size.x - notes.size.x - 20.0, maxf(12.0, talk.global_position.y - notes.size.y - 12.0)).round()
+	for b: Control in [clock, moods]:
+		b.modulate.a = 0.0 if notes.visible and notes.get_rect().intersects(b.get_rect()) else 1.0
 	var under := over.get_child_count() > 0
 	var full := under or talk.visible and Settings.large and toasts.get_combined_minimum_size().y > talk.global_position.y - 20.0 # the news waits till there's room for it
 	toasts.visible = not full

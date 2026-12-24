@@ -306,7 +306,7 @@ static func _sell(s: Story, games: bool) -> void:
 		g.bark(GAMES.filter(func(q: Array) -> bool: return q[0] == l[i][0])[0][5][0])
 	else:
 		Lair.sub("own")[l[i][0]] = true
-		g.ui.toast(l[i][1], "It's in the basement. Put it somewhere, with The Master Plan.", Color("ffb070"))
+		g.ui.toast(l[i][1], "It's in the basement. Place it with The Master Plan.", Color("ffb070"))
 		g.bark(Lair.find(l[i][0])[8])
 	G.save()
 

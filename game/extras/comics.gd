@@ -50,7 +50,7 @@ const STORY := {
 	"ham": [
 		["The Glazed Look", "She came into my office like a bill. I'm a ham. I sat there. I'm good at it.", "\"My husband's missing,\" she said. \"And lunch is at one.\" She was holding a fork.", "I've been in this business eleven years. I know when somebody wants a slice."],
 		["Bone In", "The trail led to the docks. A ham can't walk. A kid pushed me there on a cart.", "\"You're asking a lot of questions,\" said the big guy, \"for a ham.\"", "I hadn't said anything. That's how you get them to TALK."],
-		["Honey, Roasted", "They found out where I live. It's a fridge. They'd left the door open. All night.", "I've been sweating ever since. It's not nerves. It's a very serious HYGIENE matter.", "On the shelf, one clue. Mustard. HOT mustard. I only know one woman who takes it hot."],
+		["Honey, Roasted", "They found out where I live. It's a fridge. They'd left the door open. All night.", "I've kept my cool ever since. It was all in the one cooler.", "On the shelf, one clue. Mustard. HOT mustard. I only know one woman who takes it hot."],
 		["The Cold Cut", "\"You're the husband,\" I didn't say. I just sat there, facing him.", "\"All RIGHT!\" he cried. \"I left her! I couldn't take the FORK any more!\"", "Seventeen confessions this year. The Commissioner wants to know how I do it. I'm a HAM."],
 		["Best Before", "The doc looked at my label. He looked at me. He took off his glasses.", "\"How long have I got?\" I'd have said. \"Thursday,\" he said. He was crying. So was the mustard.", "One last case, then. I've always wanted to see the sea."],
 		["The Big Sleep, With Pineapple", "The kid wheeled me down to the beach. He'd solved it himself. He'd just wanted COMPANY.", "\"You never said a word,\" said the kid. \"But you were always THERE.\"", "A gull took me at sunset. I'd do it all again. THE END. The kid's got his own office now. He's got a ham in it."]],
@@ -335,7 +335,7 @@ static func _hello(s: Story) -> void:
 	var l: Array = [
 		[["Odette", "The rack changes every few minutes. I get bored of the covers looking at me."], ["Norb", "Do YOU read them?"], ["Odette", "I hold them. It's a different thing."]],
 		[["Odette", "You can offer me less. People do."], ["Norb", "And you'd TAKE less?"], ["Odette", "Three times, I'll listen. Then I'm deaf until the rack changes."]],
-		[["Odette", "I had a man in yesterday who licked one."], ["Norb", "...Which one?"], ["Odette", "Moon Mom."], ["Norb", "I understand him. I don't FORGIVE him."]],
+		[["Odette", "A man tried to fold one yesterday. I stood UP."], ["Norb", "...Which one?"], ["Odette", "Moon Mom."], ["Norb", "I understand him. I don't FORGIVE him."]],
 		[["Odette", "In the museum we had a spoon. Four thousand years old. People walked straight past it, to the cafe."], ["Norb", "What did they want in the cafe?"], ["Odette", "Spoons."]],
 		[["Norb", "Is there an issue SEVEN? Of any of them?"], ["Odette", "Everything in this truck's got an ending."], ["Norb", "That's the most frightening thing anybody's ever SAID to me."]]]
 	var n := int(box().get("chat", 0))

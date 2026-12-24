@@ -13,7 +13,7 @@ const CASES := [
 		"post": ["TOWN \"VERY NORMAL\", SAYS TOWN", "Residents seen being normal from as early as six", "The Post can confirm that nothing happened on Wednesday night. It didn't happen in four different places, and it took until dawn. A man was seen taking down his own posters. He was crying, but in a normal way."],
 		"stops": [
 			{"at": "@Mom", "place": "pudding", "hint": "Mom's upstairs. She's making sandwiches. That means she's got a PLAN.", "talk": [["Mom", "I've rung round. Dale's coming, and Steve, and that nice beige man from under the mattresses."], ["Norb", "You called the BUREAU?"], ["Mom", "He's in the book, hon. Under \"Nothing\"."], ["Norb", "They've covered things up for SEVENTY YEARS, Mother. They're the ENEMY."], ["Mom", "Well, then they'll know how it's done."]], "story": "cu_plan"}],
-		"at": "cork", "place": "basement", "hint": "Something went wrong at the end. Take it to The Board.", "talk": [["Norb", "It was PERFECT. It was the most boring thing I've ever done. And then Zib walked out and waved."], ["Norb", "Nobody made him. He KNEW. So why'd he DO it?"]],
+		"at": "cork", "place": "basement", "hint": "Something went wrong at the end. Take it to The Board, in the basement.", "talk": [["Norb", "It was PERFECT. It was the most boring thing I've ever done. And then Zib walked out and waved."], ["Norb", "Nobody made him. He KNEW. So why'd he DO it?"]],
 		"q": ["He was HYPNOTIZED", "For the MONEY", "Nobody's ever LOOKED at him before"], "right": 2,
 		"wrong": ["I've tried to hypnotize him. He just gets hungry.", "He thinks money's a kind of lettuce. He had eleven dollars, and he dressed it.", ""],
 		"after": [["Norb", "He's watched that show his whole life. In a basement. In the dark. On his OWN."], ["Norb", "And there was the man. With the scarf. And a CAMERA. Asking if anybody was there."], ["Norb", "..."], ["Norb", "I'd have waved. I'd have waved with both HANDS."], ["Norb", "Hold on, Zib."]],
@@ -194,7 +194,7 @@ func _steps() -> Array:
 			g.lock()
 			g.ui.fade(0.0, 0.9)
 			await g.wait(1.0)
-			await say("Norb", "Look at them. The whole town. In their DRESSING gowns.")
+			await say("Norb", "Look at them. The whole town. In BATHROBES.")
 			await say("Sheriff Buckley", "Your mother called around. Nobody asked what for.")
 			await say("Norb", "...")
 			await say("Norb", "Right. It's got to be hidden, it's got to be NORMAL, and it's got to be done by dawn.")

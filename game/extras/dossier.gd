@@ -141,7 +141,7 @@ class Page extends Mini:
 			shown_ = at_
 			scroll = 0.0
 			Dossier.box()["last"] = who[at_]
-			if not can.has(who[at_]): can[who[at_]] = [] if back.is_valid() else Dossier.trip(who[at_])
+			if not can.has(who[at_]): can[who[at_]] = [] if back.is_valid() and not o.has("go") else Dossier.trip(who[at_])
 		if t > 0.8: Dossier.sub("read")[who[at_]] = got[who[at_]].size()
 		_slide((Input.get_action_strength("g_farther") - Input.get_action_strength("g_near")) * dt * 420.0)
 		sheet.queue_redraw()
@@ -186,6 +186,9 @@ class Page extends Mini:
 	func go() -> void:
 		way = can.get(who[at_], [])
 		if way.is_empty(): return
+		if o.has("go"): # it's over the pause menu, which has to go as well
+			o.go.call(way)
+			return
 		Sound.play("whoosh", -6.0)
 		end()
 

@@ -221,7 +221,7 @@ func _mom_up() -> void:
 	await g.wait(0.7)
 	var m: Person = g.place.folk["Mom"]
 	g.face(m, g.norb)
-	await talk([["Mom", "NORBERT! Why am I WET? What TIME is it?"], ["Norb", "You were one of THEM, Mother. You've been asleep on your feet."], ["Mom", "I've been up all night, hon. We ALL have."], ["Norb", "Who's ALL? Doing WHAT?"], ["Mom", "..."], ["Mom", "Bingo."], ["Norb", "Bingo's been cancelled for SIX YEARS."], ["Mom", "I had three cups of Wanda's this morning, and it didn't touch the sides. Go and see if she's all right. And wear a JACKET."], ["Norb", "I'm WEARING a jacket."]])
+	await talk([["Mom", "NORBERT! Why am I WET? What TIME is it?"], ["Norb", "You were one of THEM, Mother. You've been asleep on your feet."], ["Mom", "I've been up all night, hon. We ALL have."], ["Norb", "Who's ALL? Doing WHAT?"], ["Mom", "..."], ["Mom", "Bingo."], ["Norb", "Bingo's been canceled for SIX YEARS."], ["Mom", "I had three cups of Wanda's this morning, and it didn't touch the sides. Go and see if she's all right. And wear a JACKET."], ["Norb", "I'm WEARING a jacket."]])
 	s.done("dc_momup")
 
 

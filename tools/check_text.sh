@@ -25,7 +25,7 @@ for f in glob.glob(root + "/*.gd") + glob.glob(root + "/extras/*.gd"):
         s = s.replace("func _ready() -> void:\n", "func _ready() -> void:\n	get_window().size = Vector2i(1280, 800)\n" + ("	seed(%d)\n" % int(sys.argv[2]) if sys.argv[2] else "") + ("	Settings.large = true\n	Settings.apply()\n" if sys.argv[3] else ""), 1)
         s = s.replace("		else: m.robot = true\n", "		elif is_page(m): Ink.way_back(m)\n		else: m.robot = true\n", 1)
         s = s.replace('		await _robot.seen("say")\n', '		await _robot.seen("say")\n		Ink.look(ui.talk, "talk")\n', 1)
-        s = s.replace('		await _robot.seen("ask")\n', '		await _robot.seen("ask")\n		Ink.look(ui.talk, "ask")\n		Ink.look(ui.goal_box, "goal")\n		Ink.look(ui.case_box, "case")\n		Ink.look(ui.toasts, "news")\n', 1)
+        s = s.replace('		await _robot.seen("ask")\n', '		await _robot.seen("ask")\n		Ink.look(ui.talk, "ask")\n		Ink.look(ui.notes, "clues")\n		Ink.look(ui.goal_box, "goal")\n		Ink.look(ui.case_box, "case")\n		Ink.look(ui.toasts, "news")\n', 1)
     if s != was: open(f, "w").write(s)
 assert "Ink.look" in open(root + "/mini.gd").read() and all(k in open(root + "/game.gd").read() for k in ("Ink.way_back", "ui.talk", "\"ask\"", "Vector2i(1280, 800)"))
 PY
