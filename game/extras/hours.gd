@@ -53,7 +53,7 @@ static func box() -> Dictionary: return Extras.box("hours")
 
 
 ## Whether there's a night to get to yet.
-static func whole() -> bool: return G.step_id == "after" and Pace.open("hours")
+static func whole() -> bool: return Sandbox.on() or G.step_id == "after" and Pace.open("hours")
 
 
 ## Whether time's going by just now.
@@ -67,7 +67,7 @@ static func dark(h: float) -> bool: return h >= 20.5 or h < 6.0
 
 
 static func tick(g: Game, dt: float) -> void:
-	if g.robot or not going(g): return
+	if g.robot or Sandbox.on() or not going(g): return # the sandbox has a clock of its own
 	pass_(g, dt)
 
 
