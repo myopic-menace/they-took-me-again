@@ -31,7 +31,7 @@ static func noir(p: Place) -> void:
 	p.put("filing", 6.6, 11.0, 90, {}, u("nr_files", "The files", "Every case I'd ever closed. It was a thin drawer. It was mostly NAPKINS."))
 	p.put("mopbucket", 7.0, 19.6, 30, {}, u("nr_bucket", "A bucket", "My partner. He didn't say much. He was full of water, and regret."))
 	p.put("boxes", 8.6, 20.8, 0, {"t": "NAPKINS"})
-	p.put("hatstand", 12.4, 9.0, 0)
+	p.put("hatstand", 11.5, 9.0, 0)
 	p.put("clock", 11.6, 8.0, 0, {}, {"free": true})
 	# the bar
 	p.put("bar", 26.0, 12.4, 0, {"w": 9.0, "till": 1})

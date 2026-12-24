@@ -392,12 +392,12 @@ class Book extends Mini:
 		elif e.is_action_pressed("g_back") or e.is_action_pressed("g_board"): end()
 		elif e is InputEventMouseMotion:
 			for i in 8:
-				if not tell and person(i).has_point(e.position): at_ = i
+				if not tell and person(i).has_point(mouse_at(e)): at_ = i
 			for i in 12:
-				if tell and thing(i).has_point(e.position) and not gone(i): pick = i
+				if tell and thing(i).has_point(mouse_at(e)) and not gone(i): pick = i
 			return
 		elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
-			if tell and thing(pick).has_point(e.position): say_it()
+			if tell and thing(pick).has_point(mouse_at(e)): say_it()
 		else: return
 		get_viewport().set_input_as_handled()
 

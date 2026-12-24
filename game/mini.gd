@@ -124,7 +124,7 @@ func frame(title: String, hint: String) -> void:
 
 
 func text(at: Vector2, s: String, px: int, c: Color, f: Font = null) -> void:
-	draw_string(f if f else Kit.ui, at, s, HORIZONTAL_ALIGNMENT_LEFT, -1, px, c)
+	if s != "" and px > 0: draw_string(f if f else Kit.ui, at, s, HORIZONTAL_ALIGNMENT_LEFT, -1, px, c)
 
 
 func middle(at: Vector2, s: String, px: int, c: Color, f: Font = null) -> void:
