@@ -271,8 +271,8 @@ class Dial extends Mini:
 			dial = clampf(dial + e.relative.x * 0.07, 0, 100)
 		elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 			var d := Rect2(area.position + Vector2(30, 84), Vector2(820, 70))
-			if d.has_point(e.position):
-				dial = (e.position.x - d.position.x) / 8.2
+			if d.has_point(mouse_at(e)):
+				dial = (mouse_at(e).x - d.position.x) / 8.2
 
 	func _draw() -> void:
 		frame("WHAT'S OUT THERE", "%s tunes. %s / %s jump between stations he knows. %s switches off." % [Controls.key("move"), Controls.key("prev"), Controls.key("next"), Controls.key("back")])

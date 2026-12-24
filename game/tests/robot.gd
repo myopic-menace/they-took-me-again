@@ -67,6 +67,7 @@ func _ready() -> void:
 		if a == "--clumsy": clumsy = true
 		if a == "--look": looking = true
 		if a == "--quits": quits = true
+		if a.begins_with("--monkey="): _monkey.call_deferred(int(a.get_slice("=", 1)))
 		if a == "--tips": # the red phone
 			_tips.call_deferred()
 		if a.begins_with("--level="): # how hard he likes it
@@ -337,6 +338,46 @@ func _stops(share: String) -> void:
 			G.cases[q[0]] = -1 if (Cases.LIST + Chores.LIST).any(func(c: Dictionary) -> bool: return q[0] in c.get("needs", [])) else 0
 	print("ROBOT DONE")
 	Game.leave()
+
+
+## --monkey=7: ten minutes of somebody's cat on the controller, a different cat for every number. It mustn't get stuck, or break anything.
+func _monkey(which: int) -> void:
+	set_process(false)
+	while g.busy > 0 or g.norb == null or g.story._busy_enter: await get_tree().process_frame
+	seed(which)
+	g.robot = false # it all takes as long as it takes
+	var ways := ["g_up", "g_down", "g_left", "g_right"]
+	var rest := ["g_use", "g_use", "g_use", "g_back", "g_bag", "g_board", "g_photo", "g_torch", "g_map", "g_sneak", "g_run", "g_lecture", "g_next", "g_prev", "g_pause", "g_near", "g_farther"]
+	var still := 0
+	var been := {}
+	for n in 30 * 600:
+		await get_tree().process_frame
+		if g.norb: been[G.place] = 1
+		var top: Node = g.ui.over.get_child(-1) if g.ui.over.get_child_count() > 0 else null
+		if top is Mini.Menu: # the cat stays
+			top.rows = top.rows.filter(func(q: Array) -> bool: return not q[0] is String or q[0] not in ["Quit", "Title screen"])
+			top.at_ = mini(top.at_, top.rows.size() - 1)
+		if n % 7 == 0:
+			for a: String in ways: Input.action_release(a)
+			_press(ways.pick_random(), randf() < 0.8)
+		if n % 5 == 0:
+			var a: String = rest.pick_random()
+			_press(a, true)
+			_press.call_deferred(a, false)
+		still = still + 1 if g.busy > 0 and top == null and not g.ui.talk.visible and not get_tree().paused else 0
+		if still > 30 * 45:
+			fail("the cat's stuck in %s, busy %d, after %d s" % [G.place, g.busy, n / 30])
+			return
+	print("places: %s, step %s, %d finds" % [", ".join(been.keys()), G.step_id, G.finds.size()])
+	print("ROBOT DONE")
+	Game.leave()
+
+
+func _press(a: String, down: bool) -> void:
+	var e := InputEventAction.new()
+	e.action = a
+	e.pressed = down
+	Input.parse_input_event(e)
 
 
 ## With --quits, he goes back to the title after everything he does, and carries on from the save. Nothing may be lost.

@@ -572,8 +572,8 @@ class Fuses extends Mini:
 	func _gui_input(e: InputEvent) -> void:
 		if ended or done_ or not (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT): return
 		for i in l.size():
-			if spot(i).has_point(e.position): return _flip(i)
-		if lever().has_point(e.position): _pull()
+			if spot(i).has_point(mouse_at(e)): return _flip(i)
+		if lever().has_point(mouse_at(e)): _pull()
 
 	func spot(i: int) -> Rect2: return Rect2(area.position + Vector2(40 if l[i][2] == 0 else 470, 100 + i * 41), Vector2(370, 37))
 

@@ -615,7 +615,7 @@ class Catch extends Mini:
 		if made >= 18 and bits.is_empty(): end(got / 18.0, 0.5)
 
 	func _gui_input(e: InputEvent) -> void:
-		if e is InputEventMouseMotion: x = clampf((e.position.x - area.position.x - 24) / 832.0, 0.06, 0.94)
+		if e is InputEventMouseMotion: x = clampf((mouse_at(e).x - area.position.x - 24) / 832.0, 0.06, 0.94)
 
 	func _draw() -> void:
 		frame("THE TRAY", "%s to be where the tenders are." % Controls.key("move"))

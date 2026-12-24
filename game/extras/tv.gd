@@ -101,7 +101,7 @@ static func place(key: String, p: Place) -> void:
 	p.put("tv_cam", 28.6, 29.6, 160, {}, Places.u("tv_cam", "Camera One", "There's a red light on it. That means it's looking. They're ALWAYS looking."))
 	p.put("tv_cam", 35.8, 29.6, 200)
 	for x: float in [24.6, 39.6]: p.put("tv_light", x, 26.4, 0)
-	for i in 3: p.put("bleachers", 25.4 + i * 6.6, 34.2, 180)
+	for i in 3: p.put("bleachers", 23.6 + i * 8.4, 34.2, 180)
 	p.put("tv_sign", 44.0, 31.0, 330, {}, Places.u("tv_sign", "APPLAUSE", "It tells you when to clap. ...I just clapped."))
 	# ---- round the edges
 	p.put("tv_snacks", 54.0, 22.2, 90, {}, Places.u("tv_snacks", "The snack table", "Celery. Celery. A dip that's ALSO celery."))
