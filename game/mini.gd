@@ -116,8 +116,8 @@ func _process(dt: float) -> void:
 	if robot and t > 0.4 and not ended:
 		auto()
 	step(dt)
-	_clicks()
 	if not page_only and not robot: _hear()
+	_clicks()
 	queue_redraw()
 
 
