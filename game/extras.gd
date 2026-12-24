@@ -107,3 +107,10 @@ static func hat(which: String, m: Kit.Mesher, y: float) -> bool:
 
 static func medal(id: String) -> bool:
 	return having("medal").any(func(f: GDScript) -> bool: return f.call("medal", id))
+
+
+## Hello, to somebody only they know. True if it was said.
+static func hello(s: Story, who: String) -> bool:
+	for f: GDScript in having("hello"):
+		if await f.call("hello", s, who): return true
+	return false
