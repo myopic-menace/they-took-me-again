@@ -838,6 +838,8 @@ static func find(id: String) -> Dictionary:
 		return Petty.now()
 	if id == "hiding":
 		return Secrets.now()
+	if Sides.mine(id):
+		return Sides.now(id)
 	var i := nth(id)
 	return Plus.mix(LIST[i]) if i >= 0 else Chores.find(id)
 
@@ -848,6 +850,8 @@ static func next(id: String) -> Dictionary:
 		return Petty.next()
 	if id == "hiding":
 		return Secrets.next()
+	if Sides.mine(id):
+		return Sides.next(id)
 	if id == "last":
 		if not G.cases.has("last") or G.cases.last < 0:
 			return {}
@@ -863,9 +867,11 @@ static func next(id: String) -> Dictionary:
 static func clues(id: String) -> Vector2i:
 	var c := find(id)
 	var all: int = c.get("stops", []).size()
-	if id == "last" or c.has("chore") or c.has("tip") or id in ["petty", "hiding"]: return Vector2i.ZERO
+	if id == "last" or c.has("chore") or c.has("tip") or id in ["petty", "hiding"] or Sides.mine(id): return Vector2i.ZERO
 	var n := int(G.cases.get(id, 0))
-	return Vector2i(all if n < 0 else mini(n, all), all)
+	if n < 0: return Vector2i(all, all)
+	n = mini(n, all)
+	return Vector2i(n - (1 if n > 0 and Clues.still_on(c.stops[n - 1]) else 0), all) # a mission's clue comes at the end of it
 
 
 ## The same, in words.
@@ -924,12 +930,13 @@ static func part(id: String) -> int:
 	if id in ["ch7", "ch8", "ch9", "ch10", "last"]: return 0
 	if id == Track.STORY: return part(Track._mission().get("id", "")) if Track.kind(id) == "MISSION" else 0 # a mission goes where its case does
 	if id == "": return 2
+	if Sides.mine(id): return 3
 	return 2 if id == "hiding" or find(id).get("stops", []).any(func(s: Dictionary) -> bool: return s.has("story")) else 1
 
 
 ## The page that lists them all.
 class Files extends Mini:
-	const PARTS := ["MAIN STORY", "QUICK CASES", "LONG EPISODES", "CLOSED"]
+	const PARTS := ["MAIN STORY", "QUICK CASES", "LONG EPISODES", "AROUND TOWN", "CLOSED"]
 	const ROOM := 412.0 # how much of the list there's room for
 	var at_ := 0
 	var top := 0 # the first line on the page. A line is a case, or what a few of them come under
@@ -981,13 +988,14 @@ class Files extends Mini:
 			l.append("petty")
 		if Secrets.on() and Secrets.ready():
 			l.push_front("hiding")
+		l += Sides.listed()
 		for c: Dictionary in Chores.open(): # the ones he's on
 			if G.follow == c.id or int(G.cases.get(c.id, 0)) > 0: l.append(c.id)
 		if Track.story_goal() != "": l.push_front(Track.STORY)
 		var out: Array = []
 		lines.clear()
 		for i in PARTS.size():
-			var some := l.filter(func(k: String) -> bool: return (3 if _shut(k) else Cases.part(k)) == i)
+			var some := l.filter(func(k: String) -> bool: return (4 if _shut(k) else Cases.part(k)) == i)
 			if some.is_empty(): continue
 			lines.append("%s: %d" % [PARTS[i], some.size()] if i > 0 else PARTS[i])
 			for k: String in some:
@@ -1080,6 +1088,7 @@ class Files extends Mini:
 	func _draw() -> void:
 		frame("THE BASEMENT FILES", "")
 		folder()
+		_standing()
 		var l := ids()
 		if l.is_empty(): # just a town, on a quiet day
 			middle(area.get_center() + Vector2(0, -14), "Nothing's open. Nothing's even AJAR.", 26, UI.TEXT)
@@ -1171,6 +1180,7 @@ class Files extends Mini:
 		sheet.draw_set_transform(Vector2.ZERO)
 		y = _para(y, Kit.bold, Track.title(id), 28, ink, 300)
 		if not _shut(id) and Track.title(id).to_upper() != "THE " + Track.kind(id): y = _para(y, Kit.bold, _sort(id), 19, Color("3a6a3a"), 300)
+		if not _shut(id) and c.has("q") and not c.has("tip") and not c.has("daily"): y = _para(y, Kit.bold, Standing.offer(id), 18, Color("7a5a20"), 300)
 		y += 6
 		y = maxf(y, 112.0 - scroll)
 		if id == Track.STORY:
@@ -1207,11 +1217,19 @@ class Files extends Mini:
 				for q: String in have: y = _para(y, Kit.hand, q, 22, Color("23407a")) + 5
 		tall = y + scroll
 
+	## What they make of him, along the bottom.
+	func _standing() -> void:
+		var at := area.position + Vector2(410, 516)
+		text(at, "Credibility %d: %s" % [G.cred, Standing.name_of()], 17 if Settings.large else 19, Standing.GOLD, Kit.bold)
+		draw_rect(Rect2(at + Vector2(0, 7), Vector2(300, 5)), Color(UI.DIM, 0.35))
+		draw_rect(Rect2(at + Vector2(0, 7), Vector2(300 * Standing.along(G.cred), 5)), Standing.GOLD)
+
 	## What sort of thing it is, and whether he's got time for it.
 	func _sort(id: String) -> String:
 		if id == Track.STORY or Track.kind(id) == "CHORE": return Track.kind(id)
 		if Cases.part(id) == 0: return "MAIN STORY"
 		if Cases.part(id) == 1: return "QUICK CASE"
+		if Cases.part(id) == 3: return "AROUND TOWN"
 		return "LONG EPISODE" + (". The main story waits." if Track.kind(Track.STORY) == "MAIN STORY" and Track.story_goal() != "" else "")
 
 	## The main story, or the mission he's in the middle of: what he's meant to be doing, and what's happened so far.

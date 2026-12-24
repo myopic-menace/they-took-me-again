@@ -69,11 +69,11 @@ static func uses(s: Story, id: String) -> bool:
 			Shops.box()["fl_holding"] = 1
 			Sound.play("item")
 			g.ui.toast("A bunch of flowers", "They're in the coat. Talk to somebody he knows to give them away.", Color("a8e8a0"))
-			g.bark(["I'm carrying flowers. In PUBLIC. I've never felt so easy to see.", "They're for somebody. I'm not saying who. I don't KNOW who."].pick_random())
+			g.bark(Fresh.of(["I'm carrying flowers. In PUBLIC. I've never felt so easy to see.", "They're for somebody. I'm not saying who. I don't KNOW who."]))
 			G.save()
 		"sh_trap": await Shops.buy(s, "trap")
-		"sh_mufflers": g.bark(["He's put a ribbon on one. I asked who it was for. He said, \"A truck.\"", "\"WHISPER QUIET.\" It's hanging next to one that says \"NOT\". There's a customer for everybody."].pick_random())
-		"lr_trap": g.bark(["I gave Carol a crumb. She thought about it. She's THOUGHTFUL.", "She shut on my sleeve. She let go. We're setting BOUNDARIES.", "She hasn't eaten a fly in weeks. She says she's waiting for something with a STORY."].pick_random())
+		"sh_mufflers": g.bark(Fresh.of(["He's put a ribbon on one. I asked who it was for. He said, \"A truck.\"", "\"WHISPER QUIET.\" It's hanging next to one that says \"NOT\". There's a customer for everybody."]))
+		"lr_trap": g.bark(Fresh.of(["I gave Carol a crumb. She thought about it. She's THOUGHTFUL.", "She shut on my sleeve. She let go. We're setting BOUNDARIES.", "She hasn't eaten a fly in weeks. She says she's waiting for something with a STORY."]))
 		_: return false
 	return true
 

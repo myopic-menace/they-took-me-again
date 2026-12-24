@@ -335,6 +335,10 @@ static func where(p: Place, h: Array) -> String:
 	var good: Array = all.filter(func(k: String) -> bool: return p.things[k].kind in HATTY)
 	if good.is_empty(): good = all
 	if good.is_empty(): return ""
+	if h[0] not in G.owned: # not in the sheriff's cell, or anywhere else that's kept shut
+		var out := func(k: String) -> bool: return not p.pens.any(func(q: Dictionary) -> bool: return (q["in"] as Rect2).has_point(Vector2(p.things[k].at.x, p.things[k].at.z)))
+		if good.any(out): good = good.filter(out)
+		if all.any(out): all = all.filter(out)
 	good.sort()
 	all.sort()
 	var n := absi(NewTown.drawer(h[0]))

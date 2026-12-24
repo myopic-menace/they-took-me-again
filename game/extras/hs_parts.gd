@@ -312,6 +312,51 @@ static func shut(m: Kit.Mesher, o: Dictionary) -> void:
 	trim(m, o)
 
 
+static var _shapes := {} # {style: [its mesher, with the paint left out: which paint each corner has, how much of it, and what's added]}
+
+## One in this paint, for Kit.prop() to find. Every house of a style is the same shape, and only the paint's its own: so the
+## shape is worked out once, from what comes out in black, and in pure red (the siding), green (the roof) and blue (the door).
+static func ready(style: String, paint: int, kind := "hs_house") -> Dictionary:
+	var look := {"style": style, "paint": paint}
+	var key := kind + str(look)
+	if Kit.meshes.has(key): return look
+	if not _shapes.has(style):
+		var none := Kit.Mesher.new()
+		shut(none, plan(style, paint, {"c": "000000", "rc": "000000", "dc": "000000"}))
+		var m := Kit.Mesher.new()
+		shut(m, plan(style, paint, {"c": "ff0000", "rc": "00ff00", "dc": "0000ff"}))
+		var which := PackedInt32Array()
+		var much := PackedFloat32Array()
+		for i in range(0, m.c.size(), 3): # the corners of a triangle are all one color
+			var q := m.c[i] - none.c[i]
+			which.append(0 if q.r > 0.001 else 1 if q.g > 0.001 else 2 if q.b > 0.001 else -1)
+			much.append(maxf(q.r, maxf(q.g, q.b)))
+		m.apart()
+		m.c = none.c
+		_shapes[style] = [m, which, much]
+	var from: Kit.Mesher = _shapes[style][0]
+	var which: PackedInt32Array = _shapes[style][1]
+	var much: PackedFloat32Array = _shapes[style][2]
+	var o := plan(style, paint)
+	var paints: Array[Color] = [Color(o.c), Color(o.rc), Color(o.dc)]
+	var c := from.c.duplicate()
+	for i in which.size():
+		if which[i] < 0: continue
+		var q := c[i * 3] + paints[which[i]] * much[i]
+		q.a = 1.0
+		c[i * 3] = q
+		c[i * 3 + 1] = q
+		c[i * 3 + 2] = q
+	var m := Kit.Mesher.new()
+	m.v = from.v
+	m.n = from.n
+	m.uv = from.uv
+	m.uv2 = from.uv2
+	m.c = c
+	Kit.meshes[key] = [m.done(), Vector3.ZERO, from.texts, from.lights] # no size: the lot sees to what can't be walked through
+	return look
+
+
 ## The same windows with the light on, a hair further out. `kind`: "" a lamp, "tv" a television, "one" only the first of them.
 static func lit(m: Kit.Mesher, o: Dictionary, kind := "") -> void:
 	var l := windows(o)

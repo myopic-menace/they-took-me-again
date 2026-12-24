@@ -46,15 +46,15 @@ static func uses(s: Story, id: String) -> bool:
 		"sh_pegs": await Shops.buy(s, "pegs")
 		"sh_paint":
 			if Shops.num("hw_next") > int(G.seconds) and Shops.num("hw_next") < int(G.seconds) + 91:
-				g.bark(["One at a time. I'm not an ANIMAL.", "I've just had one. I'm letting the pile think it's SAFE."].pick_random())
+				g.bark(Fresh.of(["One at a time. I'm not an ANIMAL.", "I've just had one. I'm letting the pile think it's SAFE."]))
 				return true
 			Shops.box()["hw_next"] = int(G.seconds) + 90
 			var n := Shops.add("hw_sticks")
 			Sound.play("item")
 			g.bark(STICKS[0] if n == 1 else "Twenty. That's a FENCE." if n == 20 else STICKS[1 + n % 5] % n)
 			G.save()
-		"sh_keys": g.bark(["Blank keys. They don't open anything YET. They've got their whole lives ahead of them.", "Every one of these could be to MY house. Nobody's worried about it but me."].pick_random())
-		"lr_pegs": g.bark(["I put a hand on the hammer. It's a drawing of a hammer. It's still the best one I've OWNED.", "Everything's where it should be. There's nothing here. It's PERFECTLY organized.", "Dad looked at it for a long time. He said, \"Good layout.\""].pick_random())
+		"sh_keys": g.bark(Fresh.of(["Blank keys. They don't open anything YET. They've got their whole lives ahead of them.", "Every one of these could be to MY house. Nobody's worried about it but me."]))
+		"lr_pegs": g.bark(Fresh.of(["I put a hand on the hammer. It's a drawing of a hammer. It's still the best one I've OWNED.", "Everything's where it should be. There's nothing here. It's PERFECTLY organized.", "Dad looked at it for a long time. He said, \"Good layout.\""]))
 		_: return false
 	return true
 
