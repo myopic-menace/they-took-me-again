@@ -123,11 +123,13 @@ static func tick(g: Game, dt: float) -> void:
 
 ## The robot can play the story with it always the same time, wherever it's his to choose (--hour=2.5): nobody that he's sent to has gone home.
 static var at_all_hours := -1.0
+static var _lost := 0
 static func _late(g: Game) -> void:
 	if not whole() or not going(g): return
 	if absf(g.hour - at_all_hours) > 0.1: g.set_hour(at_all_hours, true)
-	for id: String in [g.story.goal_id(), g.story.case_id()]:
-		if id.begins_with("@") and WeeHours.away(g.place.folk.get(id.substr(1))): push_error("ROBOT FAILED: %s has gone home, in %s" % [id, G.step_id])
+	var id: String = ([g.story.goal_id(), g.story.case_id()].filter(func(q: String) -> bool: return q.begins_with("@") and WeeHours.away(g.place.folk.get(q.substr(1)))) + [""])[0]
+	_lost = _lost + 1 if id != "" else 0
+	if _lost == 60: push_error("ROBOT FAILED: %s has gone home, in %s, following %s" % [id, G.step_id, G.follow]) # two seconds of it
 
 
 static func pass_(g: Game, dt: float) -> void:

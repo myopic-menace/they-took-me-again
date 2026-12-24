@@ -83,7 +83,7 @@ static func settle(g: Game, now := false) -> void:
 		var go := on() and due(g, who)
 		if go == away(w): continue
 		var at: Vector3 = w.get_meta("away") if away(w) else w.position
-		var back := not go and needed(g, who) and at.distance_to(g.norb.position) > 1.0 # he's picked a case that wants them, right there in the empty shop
+		var back := not go and needed(g, who) # he's picked a case that wants them, right there in the empty shop
 		var near := at.distance_to(g.norb.position) < FAR or p.seen(at)
 		if not now and near and not back: continue
 		if go:
@@ -95,6 +95,11 @@ static func settle(g: Game, now := false) -> void:
 			w.position = Vector3(at.x, UNDER, at.z)
 			p.things["@" + who]["reach"] = 0.0
 		else:
+			for q: Vector3 in [Vector3.ZERO, Vector3(1.3, 0, 0), Vector3(-1.3, 0, 0), Vector3(0, 0, 1.3), Vector3(0, 0, -1.3), Vector3(2.4, 0, 0)]: # he may be standing right there
+				var by := at if q == Vector3.ZERO else p.nearest_free(at + q)
+				if by.distance_to(g.norb.position) < 0.9 or by.distance_to(at) > 3.0: continue
+				at = by
+				break
 			w.remove_meta("away")
 			FolkHomes.put_out(w)
 			w.pose = w.get_meta("stood", "stand")

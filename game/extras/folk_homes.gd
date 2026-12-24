@@ -3,8 +3,8 @@ extends RefCounted
 ## SPOILERS. Where the people he knows live, in among everybody else (hs_homes.gd builds the houses). Once the clock goes round
 ## they're really in them: up for a while, and then asleep. By day there's nobody in.
 ##
-## The streets say which lot, by name: "home:wanda". Without one on the map, nothing here happens, and wee_hours.gd puts them
-## away as it did before. Five more only have a name by the door and a voice behind it: FolkHomes.shut(p, "b4", "lyle").
+## Streets.LOTS says where, by name: "home:wanda". Without one on the map, nothing here happens, and wee_hours.gd puts them
+## away as it did before. Five more ("folk:lyle") only have a name by the door and a voice behind it.
 
 const INSIDES := {
 	"kiran": {"style": "square", "paint": 6, "mat": "BEEP", "room": "Kiran's place", "f": ["5a5a66", 4], "w": ["8a94a8", 0]},
@@ -23,8 +23,8 @@ const WHO := {
 		"zzz": [["Kiran", "Zzz... press start, man..."], ["Norb", "He's asleep. He's still PLAYING."], ["Kiran", "...Zzz... one more life."]],
 		"woken": [["Kiran", "Whoa. Is this the store?"], ["Norb", "It's your house."], ["Kiran", "Okay. Then I'm off the clock, man. But, like, hi."]],
 		"say": [[["Norb", "You LIVE here?"], ["Kiran", "I mostly keep my microwaves here, man. I sleep where there's room."]],
-			[["Norb", "Why ELEVEN microwaves?"], ["Kiran", "One for each thing, man. That one's just soup."]],
-			[["Kiran", "You want popcorn? I can do eleven bags at once. The lights go out, but, like, briefly."]],
+			[["Norb", "Why FOURTEEN microwaves?"], ["Kiran", "One for each thing, man. That one's just gravy."]],
+			[["Kiran", "You want popcorn? I can do fourteen bags at once. The lights go out, but, like, briefly."]],
 			[["Kiran", "The high score's mine. The one under it's mine. I'm really worried about third."]]]},
 	"wanda": {"who": "Wanda", "bed": [6.9, 1.6], "up": [23, 23.8, 2.3, 1.5, 180, "stand"],
 		"zzz": [["Wanda", "Zzz... order up, hon..."], ["Norb", "I didn't order ANYTHING."], ["Wanda", "...Zzz... it comes with fries."]],
@@ -64,7 +64,7 @@ const WHO := {
 	"noreen": {"who": "Noreen", "bed": [6.8, 1.6], "up": [21.8, 23.5, 2.7, 3.4, 180, "stand"], "home": [21.8, 6.7],
 		"zzz": [["Noreen", "Zzz... gentle cycle..."], ["Norb", "I'm being as gentle as I CAN."], ["Noreen", "...Zzz... tumble low."]],
 		"woken": [["Noreen", "Is something shrinking?"], ["Norb", "No. It's only me."], ["Noreen", "Same size as this morning, hon. Go on, then. What is it?"]],
-		"say": [[["Norb", "Where's your WASHER?"], ["Noreen", "I look at forty of them all day, hon. I'm not having one in the house."]],
+		"say": [[["Norb", "Where's your WASHER?"], ["Noreen", "I look at them all day, hon. I'm not having one in the house."]],
 			[["Noreen", "I do mine in the sink. It's quiet. Nobody's got a quarter stuck in a sink."]],
 			[["Norb", "Is that MY sock?"], ["Noreen", "It's a left. Are you missing a left?"], ["Norb", "...I've said too much."]],
 			[["Noreen", "You can tell a lot from a clothesline. I take mine down at dusk. There's no sense telling EVERYBODY."]]]}}
@@ -154,12 +154,13 @@ static func inside(home: String, r: HsHomes.Fit) -> void:
 	match home:
 		"kiran":
 			r.put("bed", 6.7, 1.2, 0, {"c": "4a5a7a"}, "bed", "His bed", "The blanket's got a plug on it. It's not plugged IN. I checked. It's a long way from the wall.")
-			for i in 2: r.put("counter", 0.5, 1.2 + i * 1.02, 90, {"on": "microwave"}, "mw%d" % i, "Microwaves", ["Eleven microwaves. They're all set to a different time. He's got the whole WORLD in here.", "This one says \"SOUP ONLY.\" This is a man with RULES."][i])
+			for i in 2: r.put("counter", 0.5, 1.2 + i * 1.02, 90, {"on": "microwave"}, "mw%d" % i, "Microwaves", ["They're all set to a different time. He's got the whole WORLD in here.", "This one says \"GRAVY ONLY.\" This is a man with RULES."][i])
+			r.put("fk_waves", 0.4, 4.0, 90, {}, "waves", "More microwaves", "Twelve more. They all beep at once, at noon. It's how the neighbors know it's NOON.")
 			r.put("arcade", 4.3, 0.5, 0, {}, "game", "An arcade game", "The top ten's all him. Number ten's called \"KIRAN WHEN HE HAD A COLD.\"")
 			r.put("shelf", 2.4, 0.3, 0, {"of": "books", "n": 3}, "shelf", "His shelf", "Manuals. For things he hasn't GOT. He says he likes the endings.")
 			r.put("rug", 4.6, 3.8, 0, {"w": 2.6, "d": 1.8, "c": "3a4a6a"}, "", "", "", {"free": true})
 			r.put("couch", 5.4, 5.7, 180, {"c": "5a4a6a"}, "couch", "The couch", "It's got a dent the shape of a weekend.")
-			r.put("tv", 7.5, 3.8, 270, {}, "tv", "The TV", "It's on. It's a video of a fish tank. The fish have got a SUBSCRIPTION.")
+			r.put("tv", 0.6, 5.9, 90, {}, "tv", "The TV", "It's a video of a fish tank. The fish have got a SUBSCRIPTION.")
 		"wanda":
 			r.put("bed", 6.8, 1.2, 0, {"c": "d88a7a"}, "bed", "Her bed", "It's made like a napkin. There's a FOLD in it. There's a mint.")
 			r.put("fridge", 0.5, 0.5, 0, {}, "fridge", "Her fridge", "One egg. It's got a ticket on it. \"TABLE ONE.\"")
@@ -167,13 +168,13 @@ static func inside(home: String, r: HsHomes.Fit) -> void:
 			r.put("stove", 2.3, 0.45, 0, {}, "stove", "Her stove", "It's the cleanest stove I've ever seen. It's got a \"CLOSED\" sign on it.")
 			r.put("counter", 3.3, 0.4, 0, {"on": "coffee"}, "coffee", "Coffee", "It's decaf. She's been keeping that very QUIET.")
 			r.put("booth", 0.85, 3.9, 0, {"c": "a04038"}, "booth", "A booth", "It's a booth. From the diner. There's a sign. \"PLEASE WAIT TO BE SEATED.\" She lives ALONE.")
-			r.put("jukebox", 7.4, 3.6, 270, {}, "juke", "A jukebox", "It's only got one song in it. It's rain on a roof. It's eleven minutes.")
+			r.put("jukebox", 0.6, 6.1, 90, {}, "juke", "A jukebox", "It's only got one song in it. It's rain on a roof. It's six minutes long.")
 			r.put("poster", 4.8, 0.07, 0, {"t": "TODAY'S\nSPECIAL:\nEGG", "px": 0.13, "c": "2e4a3a", "tc": "f0e8d0"}, "menu", "A menu", "\"TODAY'S SPECIAL: EGG.\" It's been an egg since 1998. You can see all the other eggs underneath.")
 			r.put("armchair", 5.4, 5.8, 180, {"c": "b86a5a"}, "chair", "Her chair", "There's a footstool. There's a footstool for the FOOTSTOOL. She's earned both.")
 		"dot":
 			r.put("bed", 7.7, 1.2, 0, {"c": "6a7a5a"}, "bed", "Her bed", "\"$1 AN HOUR. $1.50 WITH PILLOW.\" That's very REASONABLE.")
 			r.put("couch", 3.0, 0.7, 0, {"c": "8a7a4a"}, "couch", "The couch", "\"$14.\" It's been crossed out. \"$15.\" She must've had it CLEANED.")
-			r.put("tv", 3.0, 5.6, 180, {}, "tv", "The TV", "There's a coin slot. There's a jar of coins next to it. It's the same coins, going ROUND.")
+			r.put("tv", 3.0, 5.6, 180, {}, "tv", "The TV", "There's a coin slot. There's a jar of coins next to it. It's the same coins, over and OVER.")
 			r.put("rug", 3.0, 3.6, 0, {"w": 3.0, "d": 1.8, "c": "7a4a3a"}, "", "", "", {"free": true})
 			r.put("vending", 0.55, 1.2, 90, {}, "vend", "A vending machine", "It's in her LIVING room. It's got a lamp in it. B6. It's four dollars. It's the only lamp.")
 			r.put("pump", 0.6, 4.2, 90, {}, "pump", "A gas pump", "Pump five. There's no pump five at the Gulp. I've ASKED. Now I know why she went quiet.")
@@ -184,6 +185,7 @@ static func inside(home: String, r: HsHomes.Fit) -> void:
 			r.put("bulb", 8.4, 3.4, 0, {"e": 0.9})
 			r.put("bed", 9.7, 1.2, 0, {"c": "3a4a5a"}, "bed", "His bed", "There's a night light. It's a little moon. I'm not going to say anything. It's a very GOOD moon.")
 			r.put("fk_set", 3.0, 0.3, 0, {}, "set", "His bookshelf", "It's a PAINTING of books. \"SCIENCE.\" \"MORE SCIENCE.\" \"FACTS (SIGNED).\"")
+			r.put("rug", 3.0, 2.2, 0, {"w": 2.6, "d": 1.6, "c": "7a3a3a"}, "", "", "", {"free": true})
 			r.put("desk", 1.0, 1.3, 90, {}, "desk", "His desk", "One side of it's been polished. It's the side the camera sees. The other side's got a sandwich on it.")
 			r.put("fk_cam", 3.0, 4.2, 180, {}, "cam", "His camera", "There's a list taped to it. \"SMILE. NOT LIKE THAT. SMILE LESS. BLINK.\"")
 			r.put("lamp", 1.2, 4.6)
@@ -198,7 +200,7 @@ static func inside(home: String, r: HsHomes.Fit) -> void:
 			r.put("filing", 1.1, 0.5, 0, {}, "files", "Filing cabinets", "\"SPOONS, A TO F.\" She hasn't got any other KIND.")
 			r.put("fk_pig", 2.4, 0.5, 0, {}, "pig", "A piggy bank", "He's got a lock on him. He's got a CAMERA on him. He's the safest pig in the county.")
 			r.put("bar", 6.2, 0.8, 0, {"w": 2.4, "c": "6a4a34", "p": 17, "wood": 1, "till": 1}, "", "", "", {"free": false})
-			r.put("fk_ropes", 4.4, 3.6, 0, {}, "rope", "Velvet ropes", "It goes round twice, and then it goes to the KITCHEN. I've never lined up for a sink before.")
+			r.put("fk_ropes", 4.4, 3.6, 0, {}, "rope", "Velvet ropes", "It goes to the KITCHEN. I've never lined up for a sink before.")
 			r.put("fridge", 3.6, 0.5, 0, {}, "fridge", "Her fridge", "The milk's been signed for.")
 			r.put("clock", 5.0, 0.07, 0)
 			r.put("armchair", 1.2, 5.2, 90, {"c": "4a5a4a"}, "chair", "Her chair", "There's a number on it. It's number ONE. That's nice. She let herself go first.")
@@ -211,7 +213,7 @@ static func inside(home: String, r: HsHomes.Fit) -> void:
 			r.put("fridge", 5.0, 0.5, 0, {}, "fridge", "His fridge", "It's all free samples. He's got nine kinds of cheese, and they're all very SMALL.")
 			r.put("stove", 5.9, 0.45, 0)
 			r.put("up_cart", 0.8, 4.4, 90, {}, "cart", "A shopping cart", "It's got one wheel that doesn't stick. He's RETIRED it. It's in the good corner.")
-			r.put("fk_bell", 5.6, 6.9, 180, {}, "bell", "A doorbell", "It's on the INSIDE. I rang it. It said \"ding\". I said, \"Come in.\" I was already IN.")
+			r.put("fk_bell", 0.03, 5.8, 90, {}, "bell", "A doorbell", "It's on the INSIDE. I rang it. It said \"ding\". I said, \"Come in.\" I was already IN.")
 			r.put("picture", 3.4, 0.07, 0, {"w": 0.8, "c": "9a8a6a"}, "pic", "A photograph", "It's a front door. It's got a ribbon on it. \"OPENING DAY.\" He's the one holding it OPEN.")
 		"noreen":
 			r.put("bed", 6.7, 1.2, 0, {"c": "9ab0c4"}, "bed", "Her bed", "The sheets are so white, I can hear them. I didn't touch it. I put my hands in my POCKETS.")
@@ -219,9 +221,9 @@ static func inside(home: String, r: HsHomes.Fit) -> void:
 			r.put("fridge", 0.5, 0.5, 0)
 			r.put("stove", 1.6, 0.45, 0)
 			r.put("fk_line", 3.6, 2.2, 0, {}, "line", "A clothesline", "It goes across the living room. It's in order. It starts at \"MONDAY\" and it ends at \"BEST\".", {"free": true})
-			r.put("ironboard" if Kit.has_method("ironboard") else "table", 0.8, 3.6, 90, {"w": 1.2, "d": 0.5}, "iron", "Where she irons", "A tea towel. It's been ironed so many times you can see through it. It's the flattest thing I've ever MET.")
+			r.put("ironboard" if Kit.has_method("ironboard") else "table", 0.8, 3.6, 90, {"w": 1.2, "d": 0.5}, "iron", "Where she irons", "A dish towel. It's been ironed so many times you can see through it. It's the flattest thing I've ever MET.")
 			r.put("laundry", 4.6, 0.7, 0, {}, "socks", "A basket", "They're all lefts. They've each got a name tag. \"FOUND: DRYER SIX. SEEMS NICE.\"")
-			r.put("armchair", 5.6, 5.8, 180, {"c": "6a8aa0"}, "chair", "Her chair", "It's got a window in front of it. She must miss watching things go ROUND.")
+			r.put("armchair", 5.6, 5.8, 180, {"c": "6a8aa0"}, "chair", "Her chair", "It's got a window in front of it. She must miss watching things SPIN.")
 
 
 static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
@@ -239,6 +241,16 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 				m.box(Vector3(0, 0.12 + j * 0.48, 0.022), Vector3(2.7, 0.04, 0.01), Color("7a5a44"))
 				for i in 17: m.box(Vector3(-1.24 + i * 0.155, 0.31 + j * 0.48 + (i % 3) * 0.02, 0.022), Vector3(0.12, 0.3 + (i % 3) * 0.04, 0.01), [Color("a84a3a"), Color("4a6a9a"), Color("5a8a5a"), Color("c8a04a"), Color("7a5a8a")][(i * 3 + j) % 5])
 			for x: float in [-1.1, 1.1]: m.bar(Vector3(x, 1.4, -0.02), Vector3(x, 0, -0.2), 0.03, Color("b8966a"))
+		"fk_waves": # twelve of them, on a rack
+			m.size = Vector3(2.0, 1.7, 0.6)
+			for j in 3:
+				m.box(Vector3(0, 0.3 + j * 0.52, 0), Vector3(2.0, 0.04, 0.55), Color("6a6a70"))
+				for i in 4:
+					var at := Vector3(-0.73 + i * 0.487, 0.5 + j * 0.52, 0)
+					m.box(at, Vector3(0.44, 0.34, 0.42), [Color("e4e0d6"), Color("c8c4bc"), Color("b0a48c"), Color("3a3a40")][(i + j * 2) % 4])
+					m.box(at + Vector3(-0.05, 0, 0.215), Vector3(0.26, 0.24, 0.01), Color("16181c"))
+					m.box(at + Vector3(0.15, 0.07, 0.215), Vector3(0.07, 0.05, 0.012), Color("5aff9a"), 0, 1.6)
+			for x: float in [-0.98, 0.98]: for z: float in [-0.25, 0.25]: m.box(Vector3(x, 0.85, z), Vector3(0.04, 1.7, 0.04), Color("5a5a60"))
 		"fk_cam":
 			m.size = Vector3(0.6, 1.5, 0.6)
 			for i in 3:
@@ -315,12 +327,10 @@ static func hello(s: Story, who: String) -> bool:
 	return true
 
 
-## A street of them, for whoever's testing (--extra=folk_homes) while the real ones aren't out.
-static func street(p: Place, x := 0, z := 0) -> void:
-	var i := 0
-	for k: String in INSIDES:
-		HsLots.lot(p, x + i * 15, z, "south", "fk%d" % i, {"home": k})
-		i += 1
+## The names go up once the houses are there (streets.gd says which lots).
+static func street(p: Place) -> void:
+	for id: String in Streets.LOTS:
+		if (Streets.LOTS[id] as String).begins_with("folk:") and Streets.out(id): shut(p, id, Streets.LOTS[id].trim_prefix("folk:"))
 
 
 static func robot(g: Game) -> void:
