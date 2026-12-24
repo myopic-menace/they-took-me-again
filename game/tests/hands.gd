@@ -96,6 +96,7 @@ func _ready() -> void:
 	await hinted()
 	await small_games()
 	await sneaking()
+	await photos()
 	await saving()
 	await several()
 	await game_night()
@@ -643,6 +644,25 @@ func small_games() -> void:
 		await frames(1)
 	await frames(30)
 	check(score[0] >= 0.5, "three frames of bowling finish, score %s" % score[0])
+
+
+## What counts is what he was told to try: any of the gnomes, and the pond from any side of it.
+func photos() -> void:
+	await jump("photos")
+	var there := func(at: Vector3) -> void:
+		g.norb.position = g.place.nearest_free(at)
+		await frames(4)
+		g.photo()
+		await frames(6)
+		await read_on()
+		for i in 600:
+			if g.busy == 0: break
+			await frames(1)
+	await there.call(g.place.things["gnome8"].at)
+	check(G.photos == ["gnome0"], "the farthest gnome is as odd as the first: %s" % [G.photos])
+	await there.call(Vector3(39.0, 0, 51.5))
+	check("duckpond" in G.photos, "the pond counts from the far side")
+	check("mailbox" in g.story.still_odd() and "pond" not in g.story.still_odd(), "a wrong one says what's left to try")
 
 
 func sneaking() -> void:
