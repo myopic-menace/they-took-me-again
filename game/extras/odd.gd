@@ -8,6 +8,10 @@ extends RefCounted
 ## Extras.box("odd"): slip_<kind> (which one's up), wait_<kind> (seconds till there's another), best_<id> (stars, 1 to 3, or
 ## 4 for a mess that he was paid for anyway), jobs (how many he's done), met (he's read his own card).
 
+const FACTS := ["There's a math problem about getting a couch round a corner. It took them fifty eight YEARS. I did it on Tuesday.", "\"Sofa\" is Arabic. \"Couch\" is French. \"Settee\" is my GRANDMOTHER'S.",
+	"A woman named Margaret Knight invented the machine for flat paper bags. A man tried to steal it. She took him to COURT, and she WON.", "Eggs go on top. That isn't a rule. That's GRAVITY.",
+	"A dollar bill's mostly cotton. You can put it through the wash. I've put it through by ACCIDENT, for science.", "I haven't got a job. I've got a CARD.", ["@Dot", "A bag's got five sides, Dot. You're only ever looking at two of them."],
+	["@Gary", "Security's from the Latin for \"without care\", Gary. You could put that on a BADGE."], ["pudding", "That wall's got a wall under it. They ALL have."]]
 const KINDS := ["couch", "bag", "wash"]
 const TITLE := {"couch": "Something to shift", "bag": "Something to pack", "wash": "Something to wash"}
 const WAIT := 150.0 # seconds of play before there's another slip where the last one was
