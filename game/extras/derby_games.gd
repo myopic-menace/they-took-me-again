@@ -321,7 +321,6 @@ class Run extends Mini:
 		var slow: bool = o.get("slow", false)
 		frame(String(h.name).to_upper() if not slow else "VERY, VERY SLOWLY", "%s steers. Up tucks in, down puts your feet out.%s" % [Controls.key("move"), "" if slow else " %s explains something to whoever's nearest." % Controls.key("use")] if clock < 7.0 or slow else "")
 		var a := area.position + Vector2(2, 58)
-		var big := Vector2(876, 420)
 		var sky := Color(h.sky)
 		var grass := Color(h.grass)
 		var hor := a.y + 150.0 + sin(t * 40.0) * shake * 5.0
@@ -334,9 +333,6 @@ class Run extends Mini:
 		_sprites(rows, a)
 		_cart(Vector2(area.get_center().x, a.y + 398) + Vector2(sin(sway * 3.0) * minf(v, 20.0) * 0.05, -maxf(sin(clampf(air / 0.95, 0.0, 1.0) * PI), 0.0) * 84.0 + sin(t * 37.0) * shake * 7.0))
 		_glass(a)
-		# what sticks out of the page
-		var p := Rect2(a, big)
-		draw_rect(Rect2(area.position.x - 260, a.y, 260, 420), Color("0b0c0d")); draw_rect(Rect2(p.end.x, a.y, 262, 420), Color("0b0c0d"))
 		draw_rect(area, UI.LINE, false, 2.0)
 
 	## Where every bit of road is on the page, near to far: [z, y, middle, scale].
@@ -365,11 +361,17 @@ class Run extends Mini:
 			var g := Color(h.grass).darkened(0.07 if odd else 0.0)
 			draw_rect(Rect2(a.x, f[1], 876, n[1] - f[1] + 1), g)
 			var hw := DerbyGames.HALF
-			draw_colored_polygon(_quad(f, n, -hw * 1.1, hw * 1.1), Color("e8e4dc") if odd else Color("c8483a"))
-			draw_colored_polygon(_quad(f, n, -hw, hw), tar.lightened(0.05 if odd else 0.0))
-			if odd: draw_colored_polygon(_quad(f, n, -0.12, 0.12), Color("e8d87a"))
-			if absf(n[0] - h.long) < DerbyGames.BIT * 0.6: draw_colored_polygon(_quad(f, n, -hw, hw), Color.WHITE)
+			_strip(_quad(f, n, -hw * 1.1, hw * 1.1), Color("e8e4dc") if odd else Color("c8483a"))
+			_strip(_quad(f, n, -hw, hw), tar.lightened(0.05 if odd else 0.0))
+			if odd: _strip(_quad(f, n, -0.12, 0.12), Color("e8d87a"))
+			if absf(n[0] - h.long) < DerbyGames.BIT * 0.6: _strip(_quad(f, n, -hw, hw), Color.WHITE)
 		return out
+
+	func _strip(p: PackedVector2Array, c: Color) -> void:
+		var r := Rect2(area.position + Vector2(2, 58), Vector2(876, 420))
+		if p[0].x >= r.position.x and p[3].x >= r.position.x and p[1].x <= r.end.x and p[2].x <= r.end.x: draw_colored_polygon(p, c)
+		else: # the nearest ones are wider than the page
+			for q in Geometry2D.intersect_polygons(p, PackedVector2Array([r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(r.position.x, r.end.y)])): if q.size() > 2: draw_colored_polygon(q, c)
 
 	func _quad(f: Array, n: Array, l: float, r: float) -> PackedVector2Array:
 		return PackedVector2Array([Vector2(f[2] + l * f[3], f[1]), Vector2(f[2] + r * f[3], f[1]), Vector2(n[2] + r * n[3], n[1] + 1), Vector2(n[2] + l * n[3], n[1] + 1)])
@@ -398,7 +400,8 @@ class Run extends Mini:
 			if w.is_empty() or w[1] > 150.0: continue
 			var at: Vector2 = w[0]
 			var k: float = w[1] / 40.0
-			if at.x < a.x - 90 * k or at.x > a.x + 876 + 90 * k: continue
+			var wide: float = {"tree": 54.0, "crowd": 62.0, "finish": 238.0, "ramp": 66.0, "puddle": 64.0, "gravy": 58.0}.get(q[2], 50.0) * k
+			if at.x < a.x + wide or at.x > a.x + 876 - wide: continue
 			_thing(q[2], at, k, q[3])
 
 	func _thing(what: String, at: Vector2, k: float, q: Variant) -> void:
@@ -502,8 +505,8 @@ class Bench extends Mini:
 	func _input(e: InputEvent) -> void:
 		if ended or t < 0.3 or (e is InputEventKey and e.echo): return
 		if e is InputEventMouseMotion:
-			for i in 3: if line(i).has_point(e.position): row = i
-			if go().has_point(e.position): row = 3
+			for i in 3: if line(i).has_point(mouse_at(e)): row = i
+			if go().has_point(mouse_at(e)): row = 3
 			return
 		if e.is_action_pressed("g_up"): row = maxi(row - 1, 0)
 		elif e.is_action_pressed("g_down"): row = mini(row + 1, 3)
@@ -511,8 +514,8 @@ class Bench extends Mini:
 		elif e.is_action_pressed("g_right"): turn(1)
 		elif pressed(e):
 			if e is InputEventMouseButton:
-				if go().has_point(e.position): done()
-				elif row < 3 and line(row).has_point(e.position): turn(-1 if e.position.x < line(row).get_center().x else 1)
+				if go().has_point(mouse_at(e)): done()
+				elif row < 3 and line(row).has_point(mouse_at(e)): turn(-1 if mouse_at(e).x < line(row).get_center().x else 1)
 			elif row == 3: done()
 			else: row += 1
 		else: return
