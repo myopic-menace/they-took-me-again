@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs the game: moves Norb, finds what he can use, keeps the guards honest, and gives the story its verbs.
 
-const VERSION := "0.50.0"
+const VERSION := "0.51.0"
 const ZOOM := {"court": 11.5, "ohioland": 12.5, "museum": 12.5, "quest": 13.0, "airport": 13.0, "sim": 12.5, "noir": 10.5, "lint": 12.0, "plant": 12.5, "basement": 10.0, "noelbase": 10.0, "pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "fair": 14.0, "lanes89": 13.0, "dream": 11.5, "school": 12.5, "noel": 12.5, "noelroof": 13.0, "under": 12.0, "ship": 12.0, "audit": 14.0}
 static var me: Game
 
@@ -15,6 +15,7 @@ var stopper := Callable() # stops for a bit whatever is on that isn't the story:
 var place: Place
 var norb: Person
 var places := {}
+var _stale := false # they're from the game before this one
 var free_at := 0 # the frame he was last let go
 var busy := 0 # above nothing while a scene plays
 var playing := false
@@ -371,6 +372,7 @@ func standing() -> Array:
 func begin() -> void:
 	playing = true
 	busy = 0
+	_stale = true
 	story.start()
 
 
@@ -500,6 +502,11 @@ func go(which: String, spot: Variant, turn := 45.0, quick := false) -> void:
 		await ui.fade(1.0, 0.35 if not robot else 0.01)
 	ui.quiet()
 	_leave()
+	if _stale: # another game, so another town: whatever the last one put down or unlocked isn't in this one
+		_stale = false
+		_past = G.hero in ["Barb", OneMore.KID]
+		for k: String in places: places[k].queue_free()
+		places.clear()
 	if _past != (G.hero in ["Barb", OneMore.KID]): # these look different in 1989, and in 1994
 		_past = not _past
 		for k: String in ["home", "ship", "pudding", "basement"]:

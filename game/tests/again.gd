@@ -220,6 +220,8 @@ func _track() -> void:
 		if g.ui.talk.visible: g.ui.advanced.emit()
 	await _snap("tr_mission", 1.0)
 	await _page(Cases.Files.new(), "tr_files_mission")
+	g.settings()
+	await _snap("tr_settings", 0.4)
 
 
 ## What's left to find, and merit badges on a page of The Files.
