@@ -988,7 +988,7 @@ class Files extends Mini:
 			l.append("petty")
 		if Secrets.on() and Secrets.ready():
 			l.push_front("hiding")
-		l += Sides.rows()
+		l += Sides.listed()
 		for c: Dictionary in Chores.open(): # the ones he's on
 			if G.follow == c.id or int(G.cases.get(c.id, 0)) > 0: l.append(c.id)
 		if Track.story_goal() != "": l.push_front(Track.STORY)

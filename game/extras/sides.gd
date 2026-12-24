@@ -1,6 +1,6 @@
 class_name Sides
 extends RefCounted
-## Side missions round town. They've nothing to do with who runs Pudding Falls, and nothing else ever needs one. One new one
+## Side missions around town. They've nothing to do with who runs Pudding Falls, and nothing else ever needs one. One new one
 ## turns up at a time, and it waits. Most have no arrow: what he knows so far is in the corner and in The Files, in his words.
 ##
 ## One mission, one file, sd_<name>.gd, hooked in by having these (all static). Plans and endings: docs/spoilers/sides-SPOILERS.md
@@ -19,7 +19,7 @@ const ON := 2
 const DONE := 3
 const REST := 200.0 # seconds from the end of one to the start of the next
 const NEWS := {"sides": {"when": ["card", 4], "in": "pudding", "say": ["Small things are going on", "Not CASES. Just people. When I've picked one up, it's in The Files ({board}), under AROUND TOWN."], "c": "9ad0c8"}}
-const MEDALS := {"sd_three": ["Good Neighbor", "I'm not HELPING. I'm investigating people until they feel better.", "See three things round town through to the end."]}
+const MEDALS := {"sd_three": ["Good Neighbor", "I'm not HELPING. I'm investigating people until they feel better.", "See three things around town through to the end."]}
 const FACTS := ["A good deed's the only crime with no motive. So I look into ALL of them.", "Every street's got somebody who takes in everybody's packages. That's not kindness. That's INTELLIGENCE.",
 	"In the old days a town had one telephone, and one person who listened in. We've still got the PERSON."]
 
@@ -123,7 +123,7 @@ static func got(id: String) -> Array: return file(id).call("got") if file(id) !=
 
 
 ## What goes on the list there: what he's on, and what he's seen through.
-static func rows() -> Array: return _sorted().map(func(f: GDScript) -> String: return f.SIDE.id).filter(func(k: String) -> bool: return at(k) >= ON)
+static func listed() -> Array: return _sorted().map(func(f: GDScript) -> String: return f.SIDE.id).filter(func(k: String) -> bool: return at(k) >= ON)
 
 
 static func medal(id: String) -> bool: return id == "sd_three" and done() >= 3
@@ -131,7 +131,7 @@ static func medal(id: String) -> bool: return id == "sd_three" and done() >= 3
 
 static func left() -> Array:
 	if not Pace.open("sides") or _sorted().is_empty(): return []
-	return [["Around town", done(), _sorted().size(), "Somebody's got something small going on. Walk about.", "Have a look round town, on the way to somewhere else."]]
+	return [["Around town", done(), _sorted().size(), "Somebody's got something small going on. Walk about.", "Have a look around town, on the way to somewhere else."]]
 
 
 # ================================================================ for the missions
