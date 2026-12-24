@@ -69,6 +69,22 @@ const PAGES := [
 	["cratewarm", "The Soda Is Coldest At The Back", "WHY is it coldest at the back? What is it so CLOSE to?", "snacks", "A freezer. It's next to a freezer. I wanted it to be more than that, and so did Dot."],
 	["chalk", "Numbers On The Sidewalk", "One. Two. Three. And then a SQUARE. And then numbers that go UP. What are they COUNTING TO?", "newsbox", "Hopscotch. I did the whole thing. In sandals. Two people clapped, and one of them was me."],
 	["crosswalk", "The Button Does Nothing", "You press it. You WAIT. You cross. Did it change because you PRESSED it? Or because it KNEW you would?", "pump", "We haven't got a crossing. It's a doorbell somebody nailed to a post. It rings in the Sheriff's kitchen. He thought he had a lot of friends."],
+	["napkins", "The Napkins Are Getting Smaller", "Measure a napkin. Write it down. Measure one in a YEAR. Somebody is WINNING.", "dinerfridge", "Wanda cuts them in half. She's done it since 1996. She's saved enough for a cruise. She's never gone. She likes the napkins."],
+	["echo", "The Echo Is Late", "Shout in your street. Count. Is that YOUR voice? Would YOU have said it like that?", "statue", "It's Lonesome Lou. He's up on the hill with a microphone. He thought somebody was lonely."],
+	["keyhole", "There Is A Keyhole With No Door", "Look closely at any public building. Somewhere there is a keyhole that opens NOTHING. Who has the key? WHERE ARE THEY GOING?", "copier", "Ms. Quill drew it on. It's a very good drawing. She wanted to see if I'd kneel."],
+	["warmbench", "The Bench Was Warm", "You sat down. It was ALREADY warm. There was nobody there. There was nobody there WHEN?", "newsbox", "It was me. I'd been sitting there. I got up to look at the bench."],
+	["treecount", "The New Tree", "Count the trees. A tree does not MOVE IN. Or DOES IT?", "swing", "The Sheriff planted it. It's for a dog he had. He told me the dog's name, and I'm not writing it down."],
+	["thirdtap", "Hot, Cold, And WHAT?", "Some sinks have a THIRD tap. Nobody has ever turned it. YOU have been looking at it for years.", "sink", "It's soap. It's a soap thing. I turned it. I'm very clean, and I'm very let down."],
+	["samecar", "The Same Car, Every Night", "It goes past at 9:15. Every night. SLOWLY. What does it know about your HOUSE?", "mailbox", "It's Wanda, going home. She slows down to see if the basement light's on. Then she goes home."],
+	["ducksleft", "They Always Swim To The Left", "Ducks. Clockwise. ALWAYS. What are they WINDING UP?", "duckpond", "One of them's got a bad foot. He can only go left. The others go with him."],
+	["labelless", "The Can With No Label", "It's at the back of every cupboard. It has always BEEN there. NOBODY WILL OPEN IT.", "snacks", "Peaches. They were really good peaches. Dot had some. We didn't say much."],
+	["hum", "The Hum", "Stop. LISTEN. Under everything else, there is a HUM. It is in B FLAT. It has been there since 1974.", "watertower", "It's the freezers at the Gulp 'n' Go. They've never been switched off. If they were, nobody'd sleep."],
+	["bookmark", "Somebody Else's Bookmark", "It's in YOUR book. On page 34. You never got to page 34. WHO DID?", "libshelf1", "Mom's been reading what I read. She's nearly caught up. She's got questions about the lizards."],
+	["knock", "Three Knocks, Then Nothing", "It is not the pipes. They TOLD you it was the pipes. Who told the PIPES?", "tapes", "It's Kiran's upstairs neighbor, dancing. She does three steps, and then she remembers she's seventy."],
+	["lostglove", "One Glove On A Railing", "There is ALWAYS one glove. There is NEVER a hand. DO THE MATH.", "newsbox", "Somebody puts them there so they'll be found. It's been the same glove since March. It's Gus's. He's too shy to take it."],
+	["stampface", "The Man On The Stamp Has Moved", "He used to look LEFT. Get out an old letter. What did he HEAR?", "mailbox", "They're two different men. Brothers. They don't talk. I've put them on the same envelope."],
+	["mapedge", "What Is Just Off The Map?", "Every map has an EDGE. Somebody DECIDED that. Somebody STOPPED, and folded it, and never SAID why.", "microfilm", "It's Route 9. It's more of Route 9. The man who drew it had run out of table."],
+	["pumpnine", "The Nine-Tenths Of A Cent", "Gas has cost nine-tenths of a cent since BEFORE YOU WERE BORN. Where are the TENTHS? Who has the TENTHS?", "pump", "Dot keeps them in a jar. It's got four dollars in it. She says it's for emergencies, and to ask if I'm ever short."],
 ]
 const FRESH := ["A new page. It's got my NAME on it. Not literally. ...Not YET.", "Today's is a good one. They're all good ones. Mother got it at a yard sale.", "One conspiracy a day. That's what the doctor DIDN'T say, and I noticed.", "I've torn off yesterday. Yesterday can't hurt us now."]
 const AFTER := ["That's today's. I could look at tomorrow's. That's how you go BLIND.", "Filed. One a day. It's like a vitamin, only it's TRUE.", "Another page for the wall. The wall's starting to AGREE with me."]
@@ -230,7 +246,7 @@ static func furnish(p: Place) -> void:
 
 static func verb() -> String:
 	if on(): return "Name whoever it was" if int(G.cases.daily) >= 3 else "Look at today's page"
-	return "Tear off a page" if fresh() else "The calendar"
+	return "Tear off a page" if fresh() else "Look through the old pages" if ready() else "The calendar"
 
 
 static func use(s: Story) -> void:
@@ -247,15 +263,35 @@ static func use(s: Story) -> void:
 		else: await g.play(Page.new({"look": true}))
 		return
 	if not fresh():
-		g.bark("Today's is done. The next page's for TOMORROW. I've held it up to the light. It didn't help.")
+		if s.g.busy > 0: return
+		g.lock()
+		await g.say("Norb", ["Today's is done. The next page's for TOMORROW. I've held it up to the light. It didn't help.", "That's today's. But there's a PILE. Nobody ever looked into the pile.", "There's a box of old ones. Every one of them's still going ON."][int(G.daily.get("old", 0)) % 3])
+		s.right = 0 if g.robot else -1
+		var i := await g.ask(["Dig out an old page", "Leave the past alone"])
+		s.right = -1
+		g.hush()
+		g.loose()
+		if i == 0: await _start(s, a_day_gone())
 		return
+	await _start(s, today())
+
+
+## Some day before today, any time in ten years.
+static func a_day_gone() -> String:
+	var t := int(Time.get_unix_time_from_datetime_string(today())) - randi_range(1, 3650) * 86400
+	return Time.get_date_string_from_unix_time(t)
+
+
+static func _start(s: Story, day: String) -> void:
+	var g := s.g
 	var places: Array = ["pudding"]
 	var reach := Atlas.reach(s)
 	for k: String in ["farm", "east", "mall", "hill", "lake", "fair"]:
 		if reach.get(k, false) and G.did("been_" + k): places.append(k)
-	var had := {"done": done(), "clean": int(G.daily.get("clean", 0)), "told": today(), "last": today(), "pages": G.daily.get("pages", [])}
-	G.daily = deal(today(), places)
+	var had := {"done": done(), "clean": int(G.daily.get("clean", 0)), "told": today(), "last": today(), "pages": G.daily.get("pages", []), "old": int(G.daily.get("old", 0))}
+	G.daily = deal(day, places)
 	G.daily.merge(had)
+	if day != today(): G.daily["back"] = true # one from the pile
 	G.cases["daily"] = 0
 	G.follow = "daily"
 	Sound.play("paper")
@@ -274,18 +310,22 @@ static func finish(s: Story) -> void:
 	await s._case_talk([["Norb", c[2]], [null, "stamp"], ["Norb", AFTER[done() % AFTER.size()]]])
 	G.cases["daily"] = -1
 	if G.follow == "daily": G.follow = Cases.unfinished()
-	G.daily["done"] = done() + 1
+	var old := bool(G.daily.get("back", false))
+	G.daily.erase("back")
+	if old: G.daily["old"] = int(G.daily.get("old", 0)) + 1
+	else: G.daily["done"] = done() + 1
 	var pages: Array = G.daily.get("pages", [])
 	if p[0] not in pages: pages.append(p[0])
 	G.daily["pages"] = pages
 	G.daily.erase("page")
 	G.cred += 2
 	var first := tries > 0.9
-	G.points += 2 if first else 1
-	if first: G.daily["clean"] = int(G.daily.get("clean", 0)) + 1
+	var pay := 1 if old or not first else 2
+	G.points += pay
+	if first and not old: G.daily["clean"] = int(G.daily.get("clean", 0)) + 1
 	Traits.learn("detect", 6.0)
 	Sound.play("win")
-	g.ui.toast("Page %d, solved%s" % [done(), " in one" if first else ""], "+%d Good Boy Point%s. She's proud. She doesn't know what of." % [2 if first else 1, "s" if first else ""], UI.AMBER)
+	g.ui.toast(("Old page, solved%s" % (" in one" if first else "")) if old else "Page %d, solved%s" % [done(), " in one" if first else ""], "+%d Good Boy Point%s. She's proud. She doesn't know what of." % [pay, "" if pay == 1 else "s"], UI.AMBER)
 	g.ui.toast("What it really was", p[4], Color("ff8a7a"))
 	G.save()
 
