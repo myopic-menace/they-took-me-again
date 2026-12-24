@@ -300,6 +300,7 @@ func _new() -> void:
 		full()
 		return
 	G.wipe()
+	Wind.reset()
 	if not await _form(): # the title's still there, underneath
 		return
 	var several := not robot and Saves.last() > 0
@@ -347,6 +348,7 @@ func _decaf() -> void:
 
 func _begin_claus() -> void:
 	G.wipe()
+	Wind.reset()
 	_from_title()
 
 
@@ -1312,12 +1314,14 @@ func _process(dt: float) -> void:
 		return
 	G.seconds += dt
 	Sound.air(_air(), 1.0 if weather.amount < 0.3 else 0.35)
+	_puffing = false
 	if busy == 0:
 		_move(dt)
 		var by := Input.get_axis("g_near", "g_farther") if ui.over.get_child_count() == 0 else 0.0
 		if by != 0.0: _look_from(exp(by * dt * 0.95)) # for as long as it's held, and a little push goes slowly
 	elif norb.speed > 0.0 and route.is_empty() and not norb.has_meta("led"):
 		norb.speed = 0.0
+	if not robot: Wind.tick(self, dt, _puffing)
 	_let_go(dt)
 	_lights_on(dt)
 	if busy == 0 and story.now.has("tick"):
@@ -1383,6 +1387,7 @@ func _process(dt: float) -> void:
 
 var _going := Vector3.ZERO # he takes a moment to get up to speed, and another to stop
 var _running := false
+var _puffing := false # he ran, this step
 
 
 func _move(dt: float) -> void:
@@ -1400,7 +1405,9 @@ func _move(dt: float) -> void:
 	if Settings.run_on and Input.is_action_just_pressed("g_run"): _running = not _running
 	if s.length() < 0.1 and route.is_empty(): _running = false
 	var run := (_running if Settings.run_on else Input.is_action_pressed("g_run")) and not norb.sneaking
-	var pace := Traits.pace(run and G.fizz > 0.05, norb.sneaking)
+	run = run and G.fizz > 0.05 and Wind.can(self)
+	var pace := Traits.pace(run, norb.sneaking)
+	if run: pace *= Wind.pace(self)
 	if story.now.has("slow"): pace *= float(story.now.slow.call())
 	if robot:
 		pace = 7.0
@@ -1439,7 +1446,8 @@ func _move(dt: float) -> void:
 		if norb.pose in ["sit", "lie", "type"]:
 			norb.pose = "stand"
 		_idle = 0.0
-		if run and norb.speed > 3.0:
+		if run and norb.speed > 2.8:
+			_puffing = true
 			G.fizz = maxf(0.0, G.fizz - dt * 0.006 * Traits.thirst() * Moods.running() * (1.0 - Traits.level("cardio") * 0.05))
 			Traits.learn("cardio", dt * 0.25)
 		if norb.sneaking and norb.speed > 0.5:

@@ -51,6 +51,8 @@ var way_out: Label # what to press to leave a small game, for as long as there's
 var over: Control # minigames and full screens live here
 var barks: Array = []
 var caught: ProgressBar
+var breath: ProgressBar # how much of a run he has left
+var breath_label: Label
 var _face_view: SubViewport
 var _face_root: Node3D
 var _face_who := ""
@@ -191,6 +193,20 @@ func _ready() -> void:
 	caught.add_theme_stylebox_override("fill", box(Color("ff5a4a"), Color("ff5a4a"), 0, 0))
 	_place(caught, [0.5, 0, 0.5, 0], [-110, 26, 110, 40])
 	caught.visible = false
+	breath = ProgressBar.new() # in the same place: when somebody's seen him, he isn't tired
+	breath.show_percentage = false
+	breath.max_value = 1.0
+	breath.step = 0.0
+	breath.add_theme_stylebox_override("background", box(Color(0, 0, 0, 0.7), LINE, 0))
+	breath.add_theme_stylebox_override("fill", box(Color("9ad0ff"), Color("9ad0ff"), 0, 0))
+	_place(breath, [0.5, 0, 0.5, 0], [-80, 28, 80, 38])
+	breath.modulate.a = 0.0
+	breath_label = words("Getting his breath back", 19, TEXT)
+	breath_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	breath_label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+	breath_label.add_theme_constant_override("outline_size", 6)
+	_place(breath_label, [0.5, 0, 0.5, 0], [-200, 40, 200, 66])
+	breath_label.modulate.a = 0.0
 	over = Control.new()
 	over.set_anchors_preset(Control.PRESET_FULL_RECT)
 	over.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -820,6 +836,16 @@ func look_at_view(pic: Texture2D, secs: float) -> void:
 	t.tween_property(view, "modulate:a", 0.0, 0.4)
 	await t.finished
 	view.texture = null
+
+
+## Only while he's used a fair bit of it. A few steps' run isn't worth a bar.
+func show_breath(k: float, spent: bool, on: bool) -> void:
+	var dt := get_process_delta_time()
+	breath.value = k
+	breath.self_modulate = Color("ffb0a0") if spent else Color.WHITE
+	var up := on and (spent or k < 0.7 or breath.modulate.a > 0.0 and k < 0.99)
+	breath.modulate.a = move_toward(breath.modulate.a, 1.0 if up else 0.0, dt * 4.0)
+	breath_label.modulate.a = move_toward(breath_label.modulate.a, 1.0 if on and spent else 0.0, dt * 5.0)
 
 
 func show_moods(list: Array) -> void:
