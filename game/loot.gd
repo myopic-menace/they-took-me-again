@@ -475,18 +475,6 @@ class Pockets extends Mini:
 		said = ""
 		Sound.play("tick")
 
-	## What the button does to the one he's looking at. Nothing, usually.
-	func use_for(l: Array) -> String:
-		if at_ >= l.size(): return ""
-		var id: String = l[at_]
-		match page:
-			1: return "eat it" if Loot.FINDS[id][2] == "food" else ""
-			2: return "" if id not in G.owned else "take it off" if G.looks.get("pick", "") == id else "put it on"
-			4: return "fill in the form" if G.traits.is_empty() else ""
-			5: return "read it" if G.looked.has("pr_" + id) else ""
-			6: return "look at it" if Photos.tex(id) != null else ""
-		return ""
-
 	func choose() -> void:
 		said = ""
 		var l := list()
