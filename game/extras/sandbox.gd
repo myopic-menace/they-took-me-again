@@ -813,7 +813,7 @@ class Papers extends Mini:
 			Sound.play("paper", -8.0)
 		elif Mini.pressed(e) or e.is_action_pressed("g_back"): end(0.0)
 		else: return
-		get_viewport().set_input_as_handled()
+		Game.me.get_viewport().set_input_as_handled()
 
 	func _draw() -> void:
 		var many := pages() > 1

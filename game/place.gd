@@ -152,7 +152,7 @@ func lock(id: String, why: String) -> void:
 ## Puts a prop down. Options: id, name, look (makes it something to use), y, free (does not block), s (size).
 func put(kind: String, x: float, z: float, turn := 0.0, o := {}, use := {}) -> Node3D:
 	if kind in ["tree", "pine"] and not use.has("id"): # two on one spot look like a mistake
-		for q: Node3D in _trees:
+		for q: Variant in _trees:
 			if is_instance_valid(q) and Vector2(q.position.x - x, q.position.z - z).length() < 1.8: return q
 	var n := Kit.prop(kind, o)
 	n.position = Vector3(x, use.get("y", 0.0), z)

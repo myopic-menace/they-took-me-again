@@ -345,6 +345,12 @@ func _monkey(which: int) -> void:
 	set_process(false)
 	while g.busy > 0 or g.norb == null or g.story._busy_enter: await get_tree().process_frame
 	seed(which)
+	if "--just-a-town" in OS.get_cmdline_user_args(): # the sandbox, instead of the story
+		g.story.tell("sandbox")
+		G.wipe()
+		Sandbox.begin({"strange": which % 5, "nosy": which % 5, "unlucky": which % 5, "long": 1, "plans": true, "town": 100 + which})
+		g.begin()
+		while g.busy > 0 or g.story._busy_enter or Sandbox.num("day") == 0: await get_tree().process_frame
 	g.robot = false # it all takes as long as it takes
 	var ways := ["g_up", "g_down", "g_left", "g_right"]
 	var rest := ["g_use", "g_use", "g_use", "g_back", "g_bag", "g_board", "g_photo", "g_torch", "g_map", "g_sneak", "g_run", "g_lecture", "g_next", "g_prev", "g_pause", "g_near", "g_farther"]

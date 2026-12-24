@@ -188,7 +188,7 @@ class Page extends Mini:
 				if on_page(i) and cell(i).has_point(mouse_at(e)): at_ = i
 			if button().has_point(mouse_at(e)): go()
 		else: return
-		get_viewport().set_input_as_handled()
+		Game.me.get_viewport().set_input_as_handled()
 
 	func button() -> Rect2: return Rect2(area.position + Vector2(468, 452), Vector2(380, 34))
 
