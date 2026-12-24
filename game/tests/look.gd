@@ -32,6 +32,9 @@ func _ready() -> void:
 		if G.looked.has("nt_rake"): Notices.furnish(p)
 		Neighbors.people(p)
 		Town.people(p)
+		if p.key in ["pudding", "bk_woods"]:
+			G.hero = "Norb"
+			Back.people(p)
 		if RealDays.now_ != "":
 			RealDays.hang(p)
 			RealDays.put_out(p, RealDays.today())

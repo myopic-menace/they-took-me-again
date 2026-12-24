@@ -33,6 +33,7 @@ const NOTES := {
 
 
 static func notes(which: String) -> Array:
+	if which == "bk_woods": return Back.notes() # as he finds them
 	return NOTES.get(which, Extras.table("PLACES").get(which, {}).get("notes", []))
 ## Everywhere: [place, name, where on the page, how you get there]
 const WORLD := [
@@ -40,6 +41,7 @@ const WORLD := [
 	["under", "Under my basement", Vector2(150, 430), "Through the hatch, by Mom's laundry."],
 	["pudding", "Pudding Falls", Vector2(290, 250), "Up the stairs. Out the door. Sorry."],
 	["up_town", "Upper Pudding", Vector2(395, 222), "The east end of Maple Street, on foot."],
+	["bk_woods", "Out Back", Vector2(212, 206), "The gap in the trees, by the library."],
 	["farm", "Tillery Farm", Vector2(130, 180), "The west end of Maple Street, on foot."],
 	["east", "Route 9", Vector2(470, 330), "The Number 9, from Gravy Boulevard."],
 	["mall", "Pudding Plaza", Vector2(620, 260), "The Number 9."],
@@ -166,7 +168,8 @@ func _here() -> void:
 		if not opened and paper.size.x > 1.0: _open_at(paper, me)
 		mid += look
 	quad(Rect2(0, 0, w, d), Color("dccfae"))
-	for z in range(0, place.d, 2): # roads and water, scribbled in
+	if place.key == "bk_woods": Back.sketch(self) # only what he's walked on
+	for z in range(0, place.d if place.key != "bk_woods" else 0, 2): # roads and water, scribbled in
 		var x0 := -1
 		var was := -1
 		for x in place.w + 1:
@@ -279,7 +282,7 @@ func _everywhere(ink: Color) -> void:
 	var o := area.position
 	var at := {}
 	for p: Array in WORLD: at[p[0]] = o + p[2]
-	for l: Array in [["basement", "pudding"], ["basement", "under"], ["pudding", "farm"], ["pudding", "east"], ["east", "mall"], ["pudding", "hill"], ["east", "lake"], ["east", "fair"], ["pudding", "school"], ["pudding", "home"], ["home", "con"], ["home", "moon"]]:
+	for l: Array in [["basement", "pudding"], ["basement", "under"], ["pudding", "farm"], ["pudding", "bk_woods"], ["pudding", "east"], ["east", "mall"], ["pudding", "hill"], ["east", "lake"], ["east", "fair"], ["pudding", "school"], ["pudding", "home"], ["home", "con"], ["home", "moon"]]:
 		if known(l[0]) and known(l[1]):
 			var a: Vector2 = at[l[0]]
 			var b: Vector2 = at[l[1]]

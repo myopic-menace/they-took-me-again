@@ -1059,6 +1059,9 @@ func _way(p: String, a: String) -> String:
 	if p == "up_town" and G.place != p: # up the end of Maple Street
 		if G.place == "pudding": return "up_way"
 		p = "pudding"
+	if p == "bk_woods" and G.place != p: # through the trees
+		if G.place == "pudding": return "bk_way"
+		p = "pudding"
 	if G.place == "under" and p != "under":
 		return "underup"
 	if p == "under" and G.place != "under":
