@@ -74,7 +74,7 @@ static func put(k: String, n := 1) -> void:
 
 
 static func by(gentle: float, regular: float) -> float:
-	return float(Settings.call("by", gentle, regular)) if Settings.has_method("by") else gentle if Settings.easy else regular
+	return Settings.by(gentle, regular)
 
 
 static func parts() -> int:

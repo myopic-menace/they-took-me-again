@@ -63,6 +63,13 @@ static func use(s: Story, id: String) -> bool:
 	return false
 
 
+## A guard saw him, in a place of somebody's own. True if it's been dealt with.
+static func caught(s: Story) -> bool:
+	for f: GDScript in having("caught"):
+		if await f.call("caught", s): return true
+	return false
+
+
 static func wants(id: String) -> bool:
 	return having("wants").any(func(f: GDScript) -> bool: return f.call("wants", id))
 

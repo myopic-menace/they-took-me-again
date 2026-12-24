@@ -996,7 +996,7 @@ func caught() -> void:
 	g.stage.shake = 0.3
 	if now.has("caught"):
 		await now.caught.call()
-	else:
+	elif not await Extras.caught(self):
 		await g.wait(0.4)
 		await g.go(G.place, now.get("spot", "cell"))
 		g.ui.fade(0.0, 0.4)

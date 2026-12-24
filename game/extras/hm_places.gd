@@ -1,0 +1,266 @@
+class_name HmPlaces
+extends RefCounted
+## Teaspoon Court: seven homes, two streets, and nobody in. SPOILERS. (homes.gd)
+
+const WALK := Color("a8a498")
+const ROAD := Color("55555c")
+const WOODF := Color("8a6a48")
+
+
+static func u(id: String, name_: String, look := "", more := {}) -> Dictionary:
+	return Places.u(id, name_, look, more)
+
+
+static func light(p: Place, x: float, z: float, c := "ffe8c0", e := 0.9, r := 6.0) -> void:
+	p.put("bulb", x, z, 0, {"lc": c, "e": e, "r": r}, {"free": true})
+
+
+static func court(p: Place) -> void:
+	p.size_up("hm_court", 68, 44, Color("55783c"), 6)
+	p.tune = "town"
+	for z: int in [17, 37]:
+		p.ground(0 if z == 17 else 1, z - 1, 66 if z == 17 else 58, 5, WALK, 13)
+		p.ground(0 if z == 17 else 2, z, 66 if z == 17 else 56, 3, ROAD, 7)
+	p.ground(1, 17, 5, 23, WALK, 13)
+	p.ground(2, 18, 3, 22, ROAD, 7)
+	p.put("hm_street", 6.6, 21.6, 0)
+	p.put("hm_way", 1.2, 18.5, 90, {}, u("hm_out", "Back to Maple Street", "", {"reach": 1.7}))
+	p.put("hm_clip", 7.6, 15.4, 0, {}, u("hm_list", "The Neighborhood Watch", "", {"reach": 1.7}))
+	for q: Array in [[21.5, 15.5], [37, 15.5], [52.6, 15.5], [21.0, 35.5], [36.5, 35.5], [55, 35.5]]: p.put("lamppost", q[0], q[1])
+	_petersons(p)
+	_sheriff(p)
+	_quill(p)
+	_seven(p)
+	_duchess(p)
+	_jogger(p)
+	_kid(p)
+	for q: Array in [[2, 4, 3], [21.8, 6, 1], [36.6, 4, 5], [52.4, 5, 2], [65.4, 8, 4], [21, 27, 0], [35.9, 26, 3], [56, 28, 1], [62, 25, 2], [63, 33, 5], [60, 40.5, 4], [10, 2.6, 2], [30, 2.4, 0], [46, 2.6, 3], [60, 2.6, 1]]:
+		p.put("tree", q[0], q[1], 0, {"n": q[2]})
+	for q: Array in [[8, 42.4], [17, 42.8], [27, 42.5], [38, 42.8], [48, 42.4], [66, 20], [66, 24]]: p.put("bush", q[0], q[1], q[0] * 30.0, {"flowers": "e8d8a0"} if int(q[0]) % 2 else {})
+	p.spots = {"in": Vector3(3.4, 0, 18.6), "list": Vector3(7.6, 0, 16.6)}
+	for k: String in Homes.HOMES: p.spots[k] = Homes.HOMES[k].front
+
+
+## A front path, a mailbox and the number.
+static func _front(p: Place, k: String, n: int, x: int, z: int, c := "50687c") -> void:
+	p.ground(x, z, 1, 2, WALK, 13)
+	p.put("mailbox", x + 1.8, z + 1.5, 0, {"c": c})
+	p.put("hm_number", x - 0.6, z + 0.07, 0, {"n": n}, {"free": true})
+	p.put("flowerbed", x + 3.6, z + 0.5, 0, {"w": 2.4})
+
+
+# ---- No. 1: two of everything
+static func _petersons(p: Place) -> void:
+	p.house("pet", 5, 5, 14, 9, {"c": "a8b0a0", "rc": "5a5a62"})
+	var wall := Color("b8b4a0")
+	p.room("pet", "His half", 5, 9, 7, 5, Color("7a8a9a"), 4, wall, 8)
+	p.room("pet", "His half (the other one's)", 12, 9, 7, 5, Color("7a8a9a"), 4, wall, 8)
+	p.room("pet", "A bedroom", 5, 5, 7, 4, WOODF, 1, Color("9aa8b0"), 0)
+	p.room("pet", "The same bedroom", 12, 5, 7, 4, WOODF, 1, Color("9aa8b0"), 0)
+	p.door(10, 14, 0, {"id": "hm_d_pet", "name": "A front door", "c": "3a5a7a", "lock": "Shut."})
+	p.door(13, 14, 0, {"id": "hm_d_pet2", "name": "The other front door", "c": "3a5a7a", "lock": "Shut."})
+	p.gap(12, 10, 1, 3)
+	p.door(8, 9, 0)
+	p.door(15, 9, 0)
+	p.window(6, 14, 0, 2)
+	p.window(16, 14, 0, 2)
+	_front(p, "pet", 1, 11, 14)
+	p.put("hm_mat", 10.5, 14.6, 0, {"t": "WELCOME"}, {"free": true})
+	p.put("hm_mat", 13.5, 14.6, 0, {"t": "WELCOME"}, {"free": true})
+	p.put("hm_tape", 12.0, 11.5, 0, {"d": 4.6}, {"free": true})
+	for i in 2: # everything twice, the other way round
+		var s := -1.0 if i == 0 else 1.0
+		var w := "_%s" % ("a" if i == 0 else "b")
+		var x := func(d: float) -> float: return 12.0 + s * d
+		p.put("couch", x.call(4.2), 12.9, 180, {"c": "6a7a8a"}, u("hm_p_couch" + w, "A couch", ""))
+		p.put("tv", x.call(4.2), 10.3 - 0.4, 0, {}, u("hm_p_tv" + w, "A television", ""))
+		p.put("rug", x.call(4.0), 11.5, 0, {"w": 2.4, "d": 1.8, "c": "8a6a5a"})
+		p.put("clock", x.call(5.9), 9.06, 0, {}, u("hm_p_clock" + w, "A clock", "", {"free": true, "reach": 1.8}))
+		p.put("hm_pot", x.call(6.5), 13.4, 0, {"real": i}, u("hm_p_plant" + w, "A plant", ""))
+		p.put("lamp", x.call(6.5), 11.0)
+		p.put("bed", x.call(5.6), 6.2, 0, {"c": "5a7a9a"}, u("hm_p_bed" + w, "A bed", "", {"reach": 1.7}))
+		if i == 1: p.put("hm_bear", x.call(5.6), 5.5, 0, {}, {"free": true, "y": 0.62})
+		p.put("dresser", x.call(1.6), 5.4, 0, {"lamp": 1}, u("hm_p_dresser" + w, "A dresser", "", {"reach": 1.6}))
+		p.put("locker", x.call(0.65), 7.9, 90.0 * -s, {"c": "7a5a40"}, u("hide_hm_pet" + w, "A closet", "", {"reach": 1.1}))
+		light(p, x.call(3.5), 11.4)
+		light(p, x.call(3.5), 7.0, "fff0d8", 0.7, 5.0)
+
+
+# ---- No. 2: the law, off duty
+static func _sheriff(p: Place) -> void:
+	p.house("cop", 24, 5, 10, 9, {"c": "b89a78", "rc": "6a4a3a"})
+	p.room("cop", "The Sheriff's front room", 24, 9, 10, 5, Color("8a7050"), 1, Color("a89a78"), 8)
+	p.room("cop", "The Sheriff's bedroom", 24, 5, 5, 4, Color("6a7a6a"), 4, Color("a8b098"), 0)
+	p.room("cop", "A room with bars", 29, 5, 5, 4, Color("7a7a74"), 13, Color("8a8a84"), 2)
+	p.door(28, 14, 0, {"id": "hm_d_cop", "name": "The Sheriff's front door", "c": "5a3a2a", "lock": "Shut."})
+	p.door(26, 9, 0)
+	p.door(31, 9, 0, {"id": "hm_cell", "name": "A steel door", "c": "6a7078", "lock": "Shut."})
+	p.window(25, 14, 0, 2)
+	p.window(31, 14, 0, 2)
+	_front(p, "cop", 2, 28, 14, "5a4a3a")
+	p.put("couch", 25.0, 11.8, 90, {"c": "7a5a3a"})
+	p.put("tv", 28.6, 9.6, 0, {}, u("hm_c_tv", "His television", "There's a tape in it. \"CAR CHASES (SLOW).\""))
+	p.put("hm_hats", 33.3, 13.2, 0, {}, u("hm_c_hats", "The hat stand", ""))
+	p.put("fishtank", 24.7, 9.7, 0, {}, u("hm_c_fish", "A fish tank", ""))
+	p.put("table", 31.6, 12.2, 0, {"w": 1.0, "d": 0.8, "set": 1}, u("hm_c_table", "Dinner for one", "One plate. One fork. One napkin, folded into a little BADGE."))
+	p.put("chair", 31.6, 13.1, 180)
+	p.put("picture", 26.6, 9.08, 0, {"c": "c8b878", "w": 0.7}, u("hm_c_award", "A framed award", "\"OFFICER OF THE YEAR. RUNNER UP.\" There's only ONE officer."))
+	p.put("bed", 25.2, 6.4, 0, {"c": "7a6a4a"}, u("hm_c_bed", "The Sheriff's bed", "", {"reach": 1.7}))
+	p.put("dresser", 27.4, 5.4, 0, {"lamp": 1}, u("hm_c_dresser", "His dresser", "Eleven tan shirts. One Hawaiian one. It's still got the tag on. It says \"SOMEDAY\"."))
+	p.put("locker", 24.5, 8.3, 90, {"c": "7a5a40"}, u("hide_hm_cop", "His closet", "", {"reach": 1.1}))
+	p.put("notice", 32.6, 9.08, 0, {"t": "HATS.\nPILLOWS.\nFISH.", "w": 0.7, "h": 0.6, "px": 0.13}, u("hm_c_note", "A note, by the lock", "", {"free": true, "reach": 1.9}))
+	for q: Array in [["a", 28.5, 12.3], ["b", 26.5, 10.2], ["c", 30.4, 10.8]]: p.put("hm_cans", q[1], q[2], 0, {}, {"free": true})
+	for x: float in [29.5, 30.5, 32.5, 33.5]: p.put("cellbars", x, 7.9, 0)
+	p.put("bunk", 33.2, 6.2, 0, {"c": "6a6a6a"}, u("hm_c_bunk", "A cell bed", "", {"reach": 1.9}))
+	p.put("hm_nightlight", 31.4, 5.12, 0, {}, u("hm_c_light", "A night light", "It's a little moon. He's drawn a hat on it.", {"free": true, "reach": 2.0}))
+	p.put("desk", 30.0, 5.5, 0, {}, u("hm_c_book", "The arrest book", "", {"reach": 1.7}))
+	light(p, 29.0, 11.6)
+	light(p, 26.4, 7.0, "fff0d8", 0.6, 5.0)
+	light(p, 31.6, 6.4, "a8c0ff", 0.7, 5.0)
+
+
+# ---- No. 3: shh
+static func _quill(p: Place) -> void:
+	p.house("qui", 39, 5, 11, 9, {"c": "8a7a9a", "rc": "4a4458", "chimney": true})
+	p.room("qui", "The front room (whisper)", 39, 9, 11, 5, Color("6a5a7a"), 4, Color("a898a8"), 17)
+	p.room("qui", "The reading room", 39, 5, 6, 4, WOODF, 1, Color("8a7a68"), 17)
+	p.room("qui", "A room with egg boxes on the walls", 45, 5, 5, 4, Color("4a3a4a"), 4, Color("6a6470"), 5)
+	p.door(44, 14, 0, {"id": "hm_d_qui", "name": "Ms. Quill's front door", "c": "4a3a5a", "lock": "Shut."})
+	p.door(41, 9, 0)
+	p.door(47, 9, 0, {"id": "hm_q_door", "name": "A padded door", "c": "3a3440", "lock": "Shut."})
+	p.window(40, 14, 0, 2)
+	p.window(47, 14, 0, 2)
+	_front(p, "qui", 3, 44, 14, "6a4a7a")
+	p.put("hm_books", 42.6, 15.0, 0, {}, u("hm_q_box", "A library, the size of a birdhouse", "", {"reach": 1.6}))
+	p.put("armchair", 40.4, 11.6, 90, {"c": "7a4a5a"})
+	p.put("lamp", 39.6, 10.3)
+	p.put("rug", 43.2, 11.6, 0, {"w": 3.4, "d": 2.2, "c": "5a4a6a"})
+	p.put("hm_parrot", 44.4, 9.7, 0, {}, u("hm_dewey", "A parrot", "", {"reach": 1.7}))
+	p.put("bigshelf", 48.2, 13.0, 0, {"w": 2.2, "of": "books", "n": 3, "c": "5a4030"}, u("hm_q_shelf", "Her own books", "They're in order. Then they're in order of how good the order is."))
+	p.put("notice", 45.8, 9.08, 0, {"t": "RUNNING IS\nA KIND OF\nSHOUTING", "w": 0.9, "h": 0.6, "px": 0.12}, u("hm_q_rule", "A house rule", "\"RUNNING IS A KIND OF SHOUTING.\" I'm on my TOES. My toes aren't used to it.", {"free": true, "reach": 1.8}))
+	p.put("bed", 40.2, 6.4, 0, {"c": "8a6a9a"})
+	p.put("desk", 43.6, 5.5, 0, {}, u("hm_q_desk", "Her diary", "", {"reach": 1.6}))
+	p.put("locker", 44.4, 7.7, 270, {"c": "5a4030"}, u("hide_hm_qui", "Her closet", "", {"reach": 1.1}))
+	p.put("drumkit", 47.4, 6.3, 0, {}, u("hm_q_drums", "A drum kit", "", {"reach": 1.9}))
+	p.put("poster", 49.0, 5.08, 0, {"c": "2a2030", "t": "THE\nLATE\nFEES", "px": 0.2, "tc": "ff7ab0"}, u("hm_q_poster", "A poster", "", {"free": true, "reach": 2.0}))
+	p.put("hm_eggs", 46.0, 5.06, 0, {}, {"free": true})
+	p.put("locker", 49.5, 8.2, 270, {"c": "3a3440"}, u("hide_hm_qui2", "A flight case", "", {"reach": 1.1}))
+	light(p, 44.0, 11.6, "ffe0d0", 0.8)
+	light(p, 41.6, 7.0, "ffe8c8", 0.7, 5.0)
+	light(p, 47.4, 7.0, "ff9ad0", 0.9, 5.0)
+
+
+# ---- No. 7: nobody lives there
+static func _seven(p: Place) -> void:
+	p.house("sev", 55, 5, 8, 9, {"c": "7a7a78", "rc": "4a4a4c"})
+	p.room("sev", "Number 7", 55, 5, 8, 9, Color("6a5a48"), 1, Color("8a8a80"), 0)
+	p.door(58, 14, 0, {"id": "hm_d_sev", "name": "Number 7", "c": "3a3a3a", "lock": "Shut."})
+	p.window(56, 14, 0)
+	p.window(61, 14, 0)
+	p.window(55, 9, 1, 2)
+	p.put("hm_number", 57.4, 14.07, 0, {"n": 7}, {"free": true})
+	p.ground(58, 14, 1, 2, WALK, 13)
+	p.put("sign", 61.6, 15.0, 0, {"t": "NOBODY\nLIVES HERE", "w": 1.0, "h": 0.6, "y": 0.6, "px": 0.14}, u("hm_7_sign", "A sign", "\"NOBODY LIVES HERE.\" It's been repainted. Who repaints THAT?"))
+	p.put("armchair", 56.6, 10.0, 270, {"c": "5a6a5a"}, u("hm_7_chair", "A chair, by the window", "", {"reach": 1.6}))
+	p.put("scope", 55.9, 8.8, 250, {}, u("hm_7_scope", "Binoculars, on a stand", "", {"reach": 1.6}))
+	p.put("table", 57.0, 11.6, 0, {"w": 0.9, "d": 0.7}, u("hm_7_flask", "Six mugs and a flask", "Six mugs. They've got the days of the week on. There's a seventh one, at the back. It's got a HAT on it."))
+	p.put("desk", 59.4, 5.6, 0, {}, u("hm_7_log", "The log", "", {"reach": 1.8}))
+	p.put("chair", 59.4, 6.6, 180)
+	p.put("filing", 61.0, 5.5, 0, {}, u("hm_7_files", "Thirty years of logs", "It goes back to October, 1994. There's not a night missing. There's not ONE."))
+	p.put("filing", 61.8, 5.5)
+	p.put("hm_rota", 57.2, 5.07, 0, {}, u("hm_7_rota", "The rota", "", {"free": true, "reach": 2.0}))
+	p.put("coatrack", 62.4, 12.9, 0, {}, u("hm_7_coat", "A coat, for whoever's cold", "It's got six people's tissues in it."))
+	p.put("lamp", 62.4, 9.4)
+	light(p, 59.0, 9.4, "ffd8a0", 0.8, 7.0)
+
+
+# ---- No. 4: there's a dog
+static func _duchess(p: Place) -> void:
+	p.house("led", 6, 25, 12, 9, {"c": "8aa8a0", "rc": "5a4a5a"})
+	p.room("led", "The front room", 6, 29, 12, 5, Color("a88a8a"), 4, Color("a8c0b8"), 8)
+	p.room("led", "The kitchen", 6, 25, 6, 4, Color("c8c4b0"), 5, Color("b0c0b0"), 0)
+	p.room("led", "Duchess's room", 12, 25, 6, 4, Color("c89aa8"), 4, Color("d0b0c0"), 8)
+	p.door(11, 34, 0, {"id": "hm_d_led", "name": "A door, with a smaller door in it", "c": "4a8a7a", "lock": "Shut."})
+	p.door(8, 29, 0)
+	p.door(15, 29, 0)
+	p.window(7, 34, 0, 2)
+	p.window(14, 34, 0, 2)
+	_front(p, "led", 4, 11, 34, "4a8a7a")
+	p.put("hm_flap", 11.5, 34.05, 0, {}, {"free": true})
+	p.put("couch", 10.7, 29.7, 0, {"c": "b87a90"}, u("hm_l_couch", "A couch", "It's got a dip in it. The dip's got NO DOG in it. It's looking at me."))
+	p.put("rug", 11.4, 31.6, 0, {"w": 3.6, "d": 2.2, "c": "9a6a8a"})
+	p.put("tv", 6.6, 32.4, 90, {}, u("hm_l_tv", "The television", "It's on. It's a show about squirrels. Somebody's LEFT IT ON for somebody."))
+	p.put("lamp", 17.4, 29.6)
+	p.put("plant", 17.3, 33.3)
+	p.put("locker", 13.0, 29.6, 0, {"c": "7a5a40"}, u("hide_hm_led", "A closet", "", {"reach": 1.1}))
+	p.put("fridge", 6.5, 25.6, 0)
+	p.put("stove", 7.6, 25.5, 0)
+	p.put("sink", 8.6, 25.4, 0)
+	p.put("counter", 9.6, 25.4, 0, {"on": "tupperware"}, u("hm_l_treats", "A jar of treats", "", {"reach": 1.6}))
+	p.put("hm_bowl", 11.3, 27.6, 0, {}, u("hm_l_bowl", "A bowl, with a name on", "", {"free": true, "reach": 1.5}))
+	p.put("hm_dogbed", 16.8, 26.2, 0, {}, u("hm_l_bed", "A four poster bed", "", {"reach": 1.7}))
+	p.put("dresser", 14.6, 25.4, 0, {"lamp": 1}, u("hm_l_album", "A photo album", "", {"reach": 1.6}))
+	p.put("picture", 13.0, 25.08, 0, {"c": "c8b0c0", "w": 0.8}, u("hm_l_ribbon", "A rosette", "\"BEST IN SHOW, 2008.\" And under it, \"BEST NOT IN SHOW, 2012\". They made her a CATEGORY."))
+	light(p, 11.6, 31.4)
+	light(p, 9.0, 27.0, "fff4e0", 0.7, 5.0)
+	light(p, 15.0, 27.2, "ffd0e0", 0.8, 5.0)
+
+
+# ---- No. 5: he's never in
+static func _jogger(p: Place) -> void:
+	p.house("jog", 24, 25, 9, 9, {"c": "c8a878", "rc": "7a5a48"})
+	p.room("jog", "The hall (mail)", 24, 29, 9, 5, WOODF, 1, Color("c0b8a0"), 8)
+	p.room("jog", "The back room", 24, 25, 9, 4, Color("7a8a7a"), 4, Color("b0b8a8"), 0)
+	p.door(27, 34, 0, {"id": "hm_d_jog", "name": "A door that's been left open a bit", "c": "c86a3a", "lock": "Shut."})
+	p.door(28, 29, 0)
+	p.window(30, 34, 0, 2)
+	_front(p, "jog", 5, 27, 34, "c86a3a")
+	p.put("newsbox", 25.6, 35.0)
+	for i in 9: p.put("hm_paper", 26.3 + (i * 0.37), 34.5 + (i * 7 % 5) * 0.28, i * 50.0, {}, {"free": true})
+	p.put("hm_mail", 25.6, 31.4, 0, {}, u("hm_j_mail", "Five years of mail", "", {"reach": 2.0}))
+	p.put("hm_shoes", 31.6, 29.5, 0, {}, u("hm_j_shoes", "Shoes", "Eleven pairs. They're all worn out on the same side. He only ever turns LEFT."))
+	p.put("phone", 30.0, 29.08, 0, {}, u("hm_j_phone", "The answering machine", "", {"reach": 1.7}))
+	p.put("table", 31.4, 32.4, 0, {"w": 1.0, "d": 0.8}, u("hm_j_tea", "A cup of tea", "He'd poured it. He'd put the milk in. It's got a SKIN. I think the skin's got a skin."))
+	p.put("trophies", 26.0, 25.4, 0, {}, u("hm_j_medals", "Medals", "He's come first in a race every year. It's always the same race. He's the only one RUNNING."))
+	p.put("bed", 31.8, 26.4, 0, {"c": "e08a4a"}, u("hm_j_bed", "His bed", "It's made. There's a note on the pillow, from him. \"BACK IN TEN MINS!\""))
+	p.put("treadmill", 28.9, 26.2, 0, {}, u("hm_j_mill", "A treadmill", "There are clothes on it. That's what they're FOR."))
+	p.put("locker", 24.5, 27.6, 90, {"c": "7a5a40"})
+	light(p, 28.4, 31.6)
+	light(p, 28.6, 27.0, "fff0d8", 0.7, 5.0)
+
+
+# ---- No. 6: a case is open
+static func _kid(p: Place) -> void:
+	p.house("kid", 39, 25, 13, 9, {"c": "d8c888", "rc": "8a4a3a", "chimney": true})
+	p.room("kid", "The living room", 39, 29, 8, 5, Color("a89068"), 4, Color("c8c0a0"), 8)
+	p.room("kid", "The kitchen", 47, 29, 5, 5, Color("c8c4b0"), 5, Color("d8c8a0"), 0)
+	p.room("kid", "The laundry", 39, 25, 5, 4, Color("b8b8b0"), 5, Color("b0b8b8"), 0)
+	p.room("kid", "HEADQUARTERS", 44, 25, 8, 4, Color("4a6a8a"), 4, Color("7a98b0"), 0)
+	p.door(42, 34, 0, {"id": "hm_d_kid", "name": "A front door, with a drawing on", "c": "c84a3a", "lock": "Shut."})
+	p.gap(47, 31, 1, 2)
+	p.door(41, 29, 0)
+	p.door(49, 29, 0, {"id": "hm_k_door", "name": "HEADQUARTERS", "c": "3a6a9a", "lock": "Shut."})
+	p.window(39, 31, 1)
+	p.window(45, 34, 0)
+	p.window(49, 34, 0)
+	_front(p, "kid", 6, 42, 34, "c84a3a")
+	p.put("car", 54.2, 30.0, 0, {"c": "7a9aa8"}, u("hm_k_car", "Their car", "There's a sticker. \"MY KID ASKED WHY.\""))
+	p.put("couch", 41.0, 29.7, 0, {"c": "a87a4a"})
+	p.put("tv", 41.0, 33.4, 180)
+	p.put("coffee", 43.6, 30.9, 0)
+	p.put("locker", 39.5, 32.4, 90, {"c": "7a5a40"}, u("hide_hm_kid", "The coat closet", "", {"reach": 1.1}))
+	p.put("locker", 51.5, 30.0, 270, {"c": "e0d8c0"}, u("hide_hm_kid2", "The pantry", "", {"reach": 1.1}))
+	p.put("fridge", 47.6, 33.3, 180, {}, u("hm_k_fridge", "Drawings, on a fridge", "", {"reach": 1.6}))
+	p.put("table", 49.6, 32.0, 0, {"set": 1})
+	p.put("washer", 39.6, 25.6, 0)
+	p.put("laundry", 42.8, 26.0, 0)
+	p.put("broomrack", 41.2, 25.2, 0)
+	p.put("notice", 50.6, 29.08, 0, {"t": "HQ. NO MOMS.\nTHE PASSWORD IS\nWHAT I ALWAYS SAY", "w": 1.1, "h": 0.6, "px": 0.11, "c": "f0e0a0"}, u("hm_k_note", "A sign, in crayon", "\"NO MOMS. THE PASSWORD IS WHAT I ALWAYS SAY.\" That's not secure. ...What DOES he always say?", {"free": true, "reach": 1.9}))
+	p.put("hm_kidboard", 47.0, 25.07, 0, {}, u("hm_k_board", "A board, with yarn on it", "", {"free": true, "reach": 2.0}))
+	p.put("hm_kiddesk", 45.0, 25.8, 0, {}, u("hm_k_desk", "A desk (it's a cooler)", "", {"reach": 1.5}))
+	p.put("bunk", 51.2, 26.4, 0, {"c": "4a8a5a"}, u("hm_k_bunk", "Bunk beds", "The top one's his. The bottom one's got a sign on it. \"RESERVED FOR PARTNER.\""))
+	p.put("hm_dish", 49.0, 25.7, 0, {}, u("hm_k_dish", "A colander, on a stick", "It's aimed at MY house. The angle's good. The angle's very GOOD."))
+	light(p, 43.0, 31.4)
+	light(p, 49.6, 31.4, "fff4e0", 0.8, 5.0)
+	light(p, 41.4, 27.0, "f0f4ff", 0.6, 5.0)
+	light(p, 48.0, 27.0, "ffe8a0", 0.8, 5.0)
