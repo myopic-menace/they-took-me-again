@@ -580,6 +580,13 @@ func go(which: String, spot: Variant, turn := 45.0, quick := false) -> void:
 	place._mark_paths()
 	story.people(which)
 	place._mark_paths()
+	for q: Variant in place.folk.values(): # somebody's there already
+		if not is_instance_valid(q) or not q.visible or norb.position.distance_to(q.position) >= ROUND: continue
+		for i in 8:
+			var by: Vector3 = place.nearest_free(q.position + Vector3(0, 0, 1.1).rotated(Vector3.UP, i * TAU / 8.0))
+			if by.distance_to(q.position) < 0.8 or not place.clear(norb.position, by) or place.folk.values().any(func(o: Variant) -> bool: return is_instance_valid(o) and o.position.distance_to(by) < 0.7): continue
+			norb.position = by
+			break
 	place.enter(norb.position)
 	stage.focus = norb.position + Vector3(0, 0.8, 0)
 	_going = Vector3.ZERO
@@ -1336,6 +1343,7 @@ func _process(dt: float) -> void:
 	_puffing = false
 	if not tied():
 		_move(dt)
+		if norb: _excuse_me(dt)
 		var by := Input.get_axis("g_near", "g_farther") if ui.over.get_child_count() == 0 else 0.0
 		if by != 0.0: _look_from(exp(by * dt * 0.95)) # for as long as it's held, and a little push goes slowly
 	elif norb.speed > 0.0 and route.is_empty() and not norb.has_meta("led"):
@@ -1350,6 +1358,9 @@ func _process(dt: float) -> void:
 	if place.key == "moon" and norb.pose == "stand": # one sixth of everything
 		_bounce = fmod(_bounce + dt * 1.15, 1.0) if norb.speed > 0.4 or _bounce > 0.05 else 0.0
 		norb.position.y = 4.0 * _bounce * (1.0 - _bounce) * clampf(0.2 + norb.speed * 0.09, 0.2, 0.6)
+	elif place.key == "moon" and norb.pose == "lecture" and norb.position.y > 0.0: # he's begun to explain something half way up
+		_bounce = 0.0
+		norb.position.y = maxf(0.0, norb.position.y - dt * 1.2)
 	life.tick(dt)
 	if not tied() and G.hero == "Norb" and G.special == "":
 		Extras.tick(self, dt)
@@ -1437,6 +1448,8 @@ func _move(dt: float) -> void:
 		var dir := (Vector3(1, 0, -1) * s.x + Vector3(1, 0, 1) * s.y).normalized()
 		_going = _going.move_toward(dir * pace * minf(1.0, s.length()), dt * 22.0) if not robot else dir * pace
 		step = _going * dt
+	elif route.size() in [1, 2] and route_use.begins_with("@") and place.things.has(route_use) and _in_reach(route_use) < 90.0 and not robot:
+		route = PackedVector3Array() # near enough to talk to
 	elif not route.is_empty():
 		var d := route[0] - norb.position
 		d.y = 0
@@ -1477,6 +1490,33 @@ func _move(dt: float) -> void:
 		if _idle > (13.0 if Traits.has("mutter") else 26.0) and not robot:
 			_idle = 0.0
 			bark(story.muse())
+
+
+## Nobody gets walked through: he goes round whoever's in the way. If there's no way round, in a doorway or a corner, he
+## squeezes past after a moment, so that nobody can ever shut him in.
+var _squeeze := 0.0
+func _excuse_me(dt: float) -> void:
+	if robot or locker != "" or norb.speed < 0.1 and _going.length() < 0.5: return
+	var met := false
+	for q: Variant in place.folk.values():
+		if not is_instance_valid(q) or q == norb or not q.visible or absf(q.position.y - norb.position.y) > 1.0: continue
+		var off: Vector3 = (norb.position - q.position) * Vector3(1, 0, 1)
+		var far := off.length()
+		if far >= ROUND + 0.12: continue
+		met = true
+		var ahead := norb.facing()
+		if _squeeze > 0.7: # or he's stuck on the door frame
+			if norb.speed < 0.4: norb.position = place.slide(norb.position, -off.slide(ahead).limit_length(dt * 2.0))
+			continue
+		if far >= ROUND: continue
+		var out := off / far if far > 0.02 else -ahead
+		var by := out.cross(Vector3.UP) # and a bit to the side, whichever he's nearer to already
+		if by.dot(ahead) < 0.0: by = -by
+		norb.position = place.slide(norb.position, (out * (ROUND - far) + by * dt * 1.2).limit_length(dt * 5.0))
+	_squeeze = _squeeze + dt if met else maxf(0.0, _squeeze - dt * 3.0)
+
+
+const ROUND := 0.5 # how close he gets to anybody
 
 
 func _in_reach(id: String) -> float:

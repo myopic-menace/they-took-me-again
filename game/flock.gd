@@ -144,7 +144,7 @@ func folk() -> void:
 		p.person("Sheriff Buckley", 30.0, 40.4, 270) # going the other way. He was never here
 	if id in ["h_swim", "h_walk"]:
 		p.person("Gus", 46.4, 36.2, 20)
-		p.person("Dot", 60.6, 36.2, 10)
+		p.person("Dot", 60.6, 36.5, 10)
 		p.person("Some Kid", 73.8, 36.2, 0)
 		p.person("Mrs. Hendershot", 85.6, 36.2, 20)
 	if id == "h_press":

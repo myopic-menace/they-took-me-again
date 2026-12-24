@@ -408,9 +408,34 @@ func _walk(c: Dictionary, dt: float, me: Vector3) -> void:
 		if q.n and is_instance_valid(q.n) and absf(q.n.position.x - p.position.x) < 6.0 and absf(q.n.position.z - p.position.z - signf(d.z) * 1.6) < 0.7 and absf(d.z) > absf(d.x):
 			p.speed = 0.0
 			return
-	p.position += d.limit_length(minf(d.length(), pace * dt))
+	var step := _round(p, d.limit_length(minf(d.length(), pace * dt)), me)
+	c["held"] = float(c.get("held", 0.0)) + dt if step == Vector3.ZERO else 0.0
+	if step == Vector3.ZERO and float(c.held) < 2.0:
+		p.speed = 0.0
+		if d.length() < 0.7: c.path.remove_at(0) # somebody's standing right there: on to the next bit
+		return
+	if step == Vector3.ZERO: step = d.limit_length(minf(d.length(), pace * dt)) # nobody waits for ever
+	p.position += step
 	p.speed = pace
-	p.turn(atan2(d.x, d.z))
+	p.turn(atan2(step.x, step.z))
+
+
+## The way past whoever's standing there, him or anybody else: straight on, a bit to one side, or not at all just now.
+func _round(p: Person, step: Vector3, me: Vector3) -> Vector3:
+	if g.robot: return step
+	var near: Array[Vector3] = []
+	if me.distance_to(p.position) < 1.2 and g.norb.visible: near.append(me)
+	for q: Variant in place.folk.values():
+		if is_instance_valid(q) and q != p and q.visible and q.position.distance_to(p.position) < 1.2: near.append(q.position)
+	if near.is_empty(): return step
+	for turn: float in [0.0, 0.6, -0.6, 1.2, -1.2, 1.7, -1.7]:
+		var by := step.rotated(Vector3.UP, turn)
+		var to := p.position + by
+		if turn != 0.0 and place.hits(to, 0.24): continue
+		if near.all(func(o: Vector3) -> bool:
+			var off := (o - to) * Vector3(1, 0, 1)
+			return off.length() > 0.62 or off.length() > ((o - p.position) * Vector3(1, 0, 1)).length()): return by
+	return Vector3.ZERO
 
 
 ## Something's standing in the road this evening: chairs, a truck. Then nobody drives there.

@@ -626,6 +626,11 @@ func path(a: Vector3, b: Vector3) -> PackedVector3Array:
 	var out := PackedVector3Array()
 	for q in grid.get_point_path(cell(nearest_free(a)), cell(nearest_free(b)), true):
 		out.append(Vector3(q.x, 0, q.y))
+	if out.size() > 2: # not back to the middle of the square he's in, if he can set straight off
+		var way := (out[1] - a) * Vector3(1, 0, 1)
+		var ok := not hits(a, 0.24)
+		for i in 5: ok = ok and not hits(a + way * (i + 1) / 5.0, 0.24)
+		if ok: out.remove_at(0)
 	return out
 
 
