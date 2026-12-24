@@ -357,6 +357,21 @@ func menus() -> void:
 	await press(JOY_BUTTON_B)
 	await frames(4)
 	check(page() == null and g.busy == 0, "B puts them away")
+	# over the pause menu too, and it's him who's looked up, not whoever has the next save
+	G.cases["pie"] = 1 # which takes him to the diner
+	G.flags["been_pudding"] = true
+	await press(JOY_BUTTON_START)
+	var menu: Mini.Menu = page()
+	for row: Array in menu.rows:
+		if row[0] == "The dossier": row[1].call()
+	await frames(3)
+	var about: Dossier.Page = page()
+	about.at_ = about.who.find("Wanda")
+	await frames(3)
+	await press(JOY_BUTTON_A)
+	await frames(6)
+	check(page() == null and not get_tree().paused and not g.errand.is_empty() and g.errand[2] == "Wanda", "the way to somebody, from the pause menu")
+	g.errand = []
 
 
 ## Picking what he's working on: a case, then the main story, and nothing he walks into takes its place.
@@ -887,7 +902,9 @@ func pick(row: String) -> void:
 ## More than one saved game, and the modes, from the title and with a controller only.
 func several() -> void:
 	G.save()
+	g.errand = ["pudding", "@Wanda", "Wanda"]
 	g.title()
+	check(g.errand.is_empty(), "the way he'd looked up isn't there for the next save")
 	await frames(80)
 	var his: String = G.saved().step_id
 	await pick("Saved games")
