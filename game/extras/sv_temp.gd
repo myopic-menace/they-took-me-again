@@ -100,7 +100,7 @@ class Trays extends ShJob:
 
 	func begin() -> void:
 		by_color.shuffle()
-		for i in range(1, 4): TRAY[i] = randi() % 3
+		for i in range(1, 4): TRAY[i] = randi() % 3 if i == 1 else (TRAY[i - 1] + 1 + randi() % 2) % 3 # not the same as the one it beats
 		deal()
 
 	func has(k: int) -> bool: return bool(paper.get(["", "stamp", "ring", "over"][k], false))

@@ -5,7 +5,7 @@ extends RefCounted
 
 const INFO := {"name": "Paws & Effect", "sign": "PAWS & EFFECT", "wide": 6.6, "who": "Dr. Pawlowski", "hours": [8, 18, "\"WALK IN. OR BE CARRIED.\""], "stands": [7.4, 4.0, 0],
 	"wall": "7a9a5a", "brick": 9, "trim": "d87a3a", "floor": "a8b0a4", "floor_p": 5, "paint": "e0dcc0", "light": "fff8e8", "roof": "4a5a3a",
-	"back": ["The back", 2, "\"STAFF AND PATIENTS.\" Something on the other side sneezed. It was a very SMALL sneeze, from very high UP."],
+	"back": ["SHH", 2, ["Something on the other side sneezed. It was a very SMALL sneeze, from very high UP.", "It says \"SHH\". Something in there's asleep. It's SNORING. It's got more than one NOSE.", "I put my ear to it. Something put its ear to the other side."]],
 	"shut": "Shut. There's a sign: \"IF IT'S AN EMERGENCY, HOWL.\" I don't think it's for people.", "poor": "You're $%d short. That's all right. So's the ferret.",
 	"quiet": "That's everybody, for now. They've all gone home to be told they were brave.",
 	"verbs": {"sv_table": "Hold somebody still", "sv_scale": "Get on the scale", "sv_vtwait": "See who's waiting", "sv_vtposter": "Read the poster"}}
@@ -248,10 +248,10 @@ class Still extends ShJob:
 			draw_rect(r, UI.AMBER if on else UI.LINE, false, 4.0 if on else 1.5)
 			middle(r.get_center() + Vector2(0, 7), ANSWERS[i], 21, UI.TEXT, Kit.bold)
 			var d: Vector2 = [Vector2.UP, Vector2.RIGHT, Vector2.DOWN, Vector2.LEFT][i]
-			var tip: Vector2 = r.get_center() - d * (Vector2(136, 42) if i % 2 else Vector2(0, 42)) - d * 8.0
+			var tip: Vector2 = r.get_center() - d * (Vector2(136, 42) if i % 2 else Vector2(0, 34)) - d * 6.0
 			draw_colored_polygon(PackedVector2Array([tip + d * 9, tip + d.orthogonal() * 9 - d * 5, tip - d.orthogonal() * 9 - d * 5]), UI.DIM)
 		if tell >= 0 and wait <= 0.0:
-			middle(a + Vector2(440, 164), q[2][tell][0], 25, UI.AMBER, Kit.bold)
+			middle(a + Vector2(440, 174), q[2][tell][0], 25, UI.AMBER, Kit.bold)
 			bar(a + Vector2(340, 372), 200, left_, OK if left_ > 0.35 else NO)
 		if said != "": middle(a + Vector2(440, 482), said, 21, OK if fine and wait > 0.0 else NO, Kit.hand)
 		for i in 3:

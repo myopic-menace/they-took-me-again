@@ -5,9 +5,10 @@ extends RefCounted
 ## Services.build(p, "ey", x, z) puts one up anywhere: 10 wide, 8 deep, with its door in the middle of the south side. Everything it
 ## puts outside is no farther than two tiles south of that, and leaves the way to the door clear.
 ##
-## INFO, besides what a store has: "back": [name, where its door is, what the door says], a room behind the counter that nobody
-## ever sees into; "size": [wide, deep], for a building that's smaller; "yard": true, if whoever runs it stands outside; and
-## "never": what the door says, if it's never going to open.
+## INFO, besides what a store has: "back": [a word for its door, where the door is, what he says about it], a part that's blacked out
+## (closed.gd); "size": [wide, deep], for a building that's smaller; "yard": true, if whoever runs it stands outside and nobody goes in;
+## "hours_at": how far along the wall the opening hours are, if they'd be behind something;
+## and "never": true, if there's nobody there at all. Those two have "windows" and "doors", as in Closed.building().
 ##
 ## Extras.box("services"): met {place: true}, t_<place> how far through what they say, next_<place> when there's work again, day,
 ## and what each place remembers, with its own letters in front.
@@ -56,22 +57,22 @@ static func build(p: Place, id: String, x: int, z: int) -> void:
 	var w: int = size_of(id)[0]
 	var d: int = size_of(id)[1]
 	var mid := w / 2
-	p.house(h, x, z, w, d, {"c": i.wall, "p": i.get("brick", 2), "rc": i.get("roof", "4a4448"), "roof": "flat"})
-	var from := 0
-	if i.has("back"):
-		from = BACK
-		p.room(h, i.back[0], x, z, w, BACK, Color("6a6a6a"), 5, Color("5a5a60"), 0)
-	p.room(h, i.name, x, z + from, w, d - from, Color(i.get("floor", "8a8a84")), i.get("floor_p", 1), Color(i.get("paint", "8a8a84")), i.get("paint_p", 0))
-	if i.has("back"): p.door(x + i.back[1], z + BACK, 0, {"id": h + "_back", "name": i.back[0], "c": i.trim, "lock": i.back[2]})
-	p.door(x + mid, z + d, 0, {"id": h + "_door", "name": i.name, "c": i.trim, "lock": i.get("never", "")})
-	if w >= W and not i.get("blind", false):
+	var look := {"c": i.wall, "p": i.get("brick", 2), "rc": i.get("roof", "4a4448"), "roof": "flat"}
+	if never(id) or i.has("yard"):
+		look.merge({"windows": i.get("windows", []).map(func(q: Array) -> Array: return [x + q[0], z + q[1], q[2], q[3]]), "doors": i.get("doors", []).map(func(q: Array) -> Array: return [x + q[0], z + q[1], q[2], q[3], q[4]])})
+		Closed.building(p, h, Rect2i(x, z, w, d), look)
+	else:
+		var from := BACK if i.has("back") else 0
+		p.house(h, x, z, w, d, look)
+		p.room(h, i.name, x, z + from, w, d - from, Color(i.floor), i.get("floor_p", 1), Color(i.paint), i.get("paint_p", 0))
+		if i.has("back"): Closed.area(p, h, Rect2i(x, z, w, BACK), {"door": [x + i.back[1], z + BACK, 0], "id": h + "_back", "t": i.back[0], "says": i.back[2], "c": i.trim})
+		p.door(x + mid, z + d, 0, {"id": h + "_door", "name": i.name, "c": i.trim})
 		p.window(x + 1, z + d, 0, 3)
 		p.window(x + 7, z + d, 0, 2)
 		p.window(x + w, z + 5, 1, 2)
-	p.put("board", x + w / 2.0, z + d + 0.1, 0, {"t": i.sign, "w": i.get("wide", 7.0), "c": i.trim, "tc": i.get("ink", "fff4e0"), "px": i.get("px", 0.36), "glow": i.get("glow", "ffe8c0")}, {"free": true})
-	if i.get("top", true): p.put(h + "_top", x + w / 2.0, z + d - 0.25, 0, {}, {"free": true, "y": 3.0})
-	if not never(id) and not i.has("yard"):
 		for at: float in [2.8, 7.4]: p.put("tube", x + at, z + from + (d - from) * 0.5, 0, {"lc": i.get("light", "fff0d8")}, {"free": true})
+	p.put("board", x + w / 2.0, z + d + 0.1, 0, {"t": i.sign, "w": i.get("wide", 7.0), "c": i.trim, "tc": i.get("ink", "fff4e0"), "px": i.get("px", 0.36), "glow": i.get("glow", "ffe8c0")}, {"free": true})
+	p.put(h + "_top", x + w / 2.0, z + d - 0.25, 0, {}, {"free": true, "y": 3.0}) # to be seen from down the street
 	all()[id].inside(p, x, z)
 	p.spots[h] = Vector3(x + mid + 0.5, 0, z + d + 1.4)
 	p.spots[h + "_in"] = p.spots[h] if never(id) or i.has("yard") else Vector3(x + mid + 0.5, 0, z + d - 1.4)
@@ -113,7 +114,7 @@ static func _see_to(p: Place, id: String, here: Vector3) -> void:
 	var sign := "sv_%s_hours" % id
 	if not p.things.has(sign) or p.things[sign].get("open") != is_open:
 		p.remove(sign)
-		p.put("sh_hours", c.x + size_of(id)[0] / 2 - 0.7, c.y + size_of(id)[1] + 0.1, 0, {"open": int(is_open)}, u(sign, "Opening hours", "%s to %s. %s" % [Shops.clock(i.hours[0]), Shops.clock(i.hours[1]), i.hours[2]], 0.9).merged({"free": true}))
+		p.put("sh_hours", c.x + float(i.get("hours_at", size_of(id)[0] / 2 - 0.7)), c.y + size_of(id)[1] + 0.1, 0, {"open": int(is_open)}, u(sign, "Opening hours", "%s to %s. %s" % [Shops.clock(i.hours[0]), Shops.clock(i.hours[1]), i.hours[2]], 0.9).merged({"free": true}))
 		p.things[sign]["open"] = is_open
 		p._find_writing()
 		p.hush(p.inside >= 0)
@@ -257,7 +258,7 @@ static func robot(g: Game) -> void:
 			continue
 		var c: Vector2i = g.place.get_meta("services")[id]
 		for t: String in g.place.things: # everything it's got can be walked to, unless it's behind the door that's always shut
-			if not t.begins_with("sv_") or t.ends_with("_back") or t.ends_with("_top"): continue
+			if not t.begins_with("sv_"): continue
 			var at: Vector3 = g.place.things[t].at
 			if not Rect2(c.x - 1, c.y - 1, W + 2, D + 4).has_point(Vector2(at.x, at.z)): continue
 			var way := g.place.path(g.norb.position, at)

@@ -124,7 +124,7 @@ static func test(s: Story, bad: Callable) -> void:
 # ================================================================ "it's got to be true, and it's got to fit"
 class Heads extends ShJob:
 	const ROOM := 330.0
-	const PX := 31
+	const PX := 26
 	const LONG := ["\"It goes off the PAGE, hon. It goes onto the desk.\"", "\"It's true. It's all true. I haven't got the PAPER.\"", "\"I'd have to fold it.\""]
 	const WRONG := ["\"That's not what HAPPENED.\"", "\"It'd sell. I'd go to JAIL.\"", "\"Read it again. The story, not the headline.\""]
 	const YES := ["\"PRINT it.\"", "\"Oh, that's good. That's going up on the wall.\"", "\"True, and short. Like my uncle.\"", "\"Stop the press. Well, START it.\""]
@@ -167,7 +167,7 @@ class Heads extends ShJob:
 		var h: String = story()[order[at_]]
 		var over := long(h) > ROOM
 		draw_rect(Rect2(a + Vector2(44, 114), Vector2(ROOM + 2, 46)), Color("d8ceb0"))
-		draw_string(Kit.black, a + Vector2(45, 148), h, HORIZONTAL_ALIGNMENT_LEFT, ROOM, PX, ink)
+		draw_string(Kit.black, a + Vector2(45, 146), h, HORIZONTAL_ALIGNMENT_LEFT, ROOM, PX, ink)
 		if over:
 			for i in 6: draw_line(a + Vector2(377, 114 + i * 8), a + Vector2(383, 118 + i * 8), Color("c83a2a"), 2)
 			middle(a + Vector2(210, 180), "(It doesn't fit)", 19, Color("a8322a"), Kit.hand)
