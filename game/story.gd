@@ -447,8 +447,8 @@ func _use(id: String) -> void:
 				g.hush()
 				if i == 0:
 					var left := 8
-					for k: String in G.finds.keys():
-						while left > 0 and Loot.FINDS.has(k) and Loot.FINDS[k][2] == "shiny" and int(G.finds[k]) > 0:
+					for k: String in Uses.to_spare():
+						while left > 0 and int(G.finds[k]) > 0:
 							G.finds[k] = int(G.finds[k]) - 1
 							left -= 1
 					await g.talk([["Norb", "He's biting them. One at a time. He's nodding."], ["Norb", "He's reached behind the log. He's giving me... oh. Oh, it's SMALL."]])
@@ -937,7 +937,7 @@ func _rummage(id: String) -> void:
 	await Extras.searched(self, id)
 	if not G.did("first_finds"):
 		G.flags["first_finds"] = true
-		g.ui.toast("Found things", "They're in the coat. Open it with %s, and there are pages. Food fills up fizz and nerve." % Controls.key("bag"))
+		g.ui.toast("Found things", "They're in the coat. Open it with %s, and turn the page. Each one says what it's for." % Controls.key("bag"))
 	G.save()
 
 
@@ -1911,7 +1911,7 @@ func _two() -> Array:
 			G.looked["brad_told"] = int(G.looked.get("brad_told", 0)) + 1
 			if int(G.looked.brad_told) > 1:
 				await g.talk([["Brad", ["Bro, you're just standing there. I've got the whole BOOTH for this.", "Say something, bro. I'm rolling. I'm literally rolling.", "Is this it? Is this the talk?"][int(G.looked.brad_told) % 3]]])
-				g.bark("Not TALKING to him. EXPLAINING. I hold %s down, and I don't let UP." % Controls.key("lecture"))
+				g.bark("Not TALKING to him. EXPLAINING. I hold %s down, and I don't let UP." % Controls.called("lecture", 1 if Controls.pad else 0))
 				return
 			await g.talk([["Brad", "What's up, Debunkers! I'm here with a REAL LIFE believer. Buddy, say something crazy."], ["Norb", "Oh, Brad. I'm about to say something ACCURATE."]])}},
 

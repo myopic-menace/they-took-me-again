@@ -413,7 +413,7 @@ class Scan extends Mini:
 		draw_rect(Rect2(r.position + Vector2(120, 22), Vector2(600, 62)), Color("0c1014")); draw_rect(Rect2(r.position + Vector2(120, 22), Vector2(600, 62)), UI.LINE, false, 2)
 		middle(r.position + Vector2(420, 62), said if said != "" else ASK[mini(n, 4)][1], 28, UI.AMBER if said != "" else UI.TEXT, Kit.bold)
 		for i in 5: draw_circle(r.position + Vector2(340 + i * 40, 372), 13, UI.GREEN if i < n else Color("2a343c"))
-		sides(r)
+		edges(r)
 
 
 class Level extends Mini:
@@ -582,7 +582,7 @@ class Strut extends Mini:
 			var d: Vector2 = [Vector2.LEFT, Vector2.RIGHT, Vector2.UP, Vector2.DOWN][CUES[k]]
 			var o := d.orthogonal()
 			draw_colored_polygon(PackedVector2Array([m + d * 17, m - d * 9 + o * 14, m - d * 9 - o * 14]), UI.GREEN)
-		sides(r)
+		edges(r)
 		if p >= 0: middle(f + Vector2(0, 116), NAME[p], 24, UI.AMBER, Kit.bold)
 		if said != "":
 			draw_rect(Rect2(r.position + Vector2(130, 380), Vector2(580, 34)), Color(0, 0, 0, 0.78))

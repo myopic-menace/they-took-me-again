@@ -593,6 +593,6 @@ class Table extends Mini:
 			y += 27
 		y = 330
 		for q: Array in [["[%s] [%s]" % [Controls.key("prev"), Controls.key("next")], "the flippers"], [Controls.key("use"), "hold, let go: shoot"], ["Up", "give it a shove"], [Controls.key("back"), "that's enough"]]:
-			text(r + Vector2(0, y), q[0], 18, UI.AMBER, Kit.bold)
+			text(r + Vector2(0, y), q[0], 18, UI.TEXT, Kit.bold)
 			text(r + Vector2(78, y), q[1], 18, UI.DIM)
 			y += 28

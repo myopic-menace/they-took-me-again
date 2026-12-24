@@ -600,7 +600,7 @@ class Hall extends Mini.Computer:
 		for i in TABS.size():
 			_panel(tab(i), i == app)
 			middle(tab(i).get_center() + Vector2(0, 8), TABS[i] + (" (!)" if i == 1 and app != 1 and not Realm.drama().is_empty() else ""), 25, GOLD if i == app else Color("b8b0c0"), Kit.pc)
-		text(Vector2(s.end.x - 236, s.position.y + 76), "%s/%s tabs   %s leaves" % [Controls.key("prev"), Controls.key("next"), Controls.key("back")], 21, Color("9a92a4"), Kit.pc)
+		text(Vector2(s.end.x - 200, s.position.y + 76), "%s/%s   %s leaves" % [Controls.key("prev"), Controls.key("next"), Controls.key("back")], 21, Color("f0ece0"), Kit.pc)
 		if not scene.is_empty():
 			_says(s.position + Vector2(30, 130), 980, scene, mini(upto, scene.size()))
 			text(Vector2(s.position.x + 30, s.end.y - 56), "%s goes on" % Controls.key("use"), 22, Color("9a92a4"), Kit.pc)

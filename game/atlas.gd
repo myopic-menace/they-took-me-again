@@ -142,7 +142,8 @@ func edge(r: Rect2, c: Color, w: float) -> void:
 
 
 func _draw() -> void:
-	frame("NORB'S MAP: " + ("RIGHT HERE" if page == 0 else "EVERYWHERE"), ("%s: skip the walk. " % Controls.key("use") if page == 0 and Game.me.shortcuts() else "") + ("%s looks about. " % Controls.key("move") if page == 0 and place.w + place.d > 110 else "") + "%s and %s: turn it over. %s: fold it, badly" % [Controls.key("prev") if Controls.pad else "[<]", Controls.key("next") if Controls.pad else "[>]", Controls.key("back")])
+	frame("NORB'S MAP: " + ("RIGHT HERE" if page == 0 else "EVERYWHERE"), "")
+	out_at("%s%s Turn it over     %s Fold it, badly" % [Controls.key("prev"), Controls.key("next"), Controls.key("back")])
 	var paper := Rect2(area.position + Vector2(20, 54), Vector2(840, 440))
 	draw_rect(paper, Color("e8dcc0"))
 	for i in 22: # a scalloped place mat
@@ -212,11 +213,16 @@ func _here() -> void:
 		sheet.draw_string(Kit.hand, q, s, HORIZONTAL_ALIGNMENT_LEFT, -1, 21, ink)
 	var c := st.case_id() # what he's tracking is the green one
 	if c != "" and c != st.goal_id(): _flag(st.goal_id(), Color("a83028"), "STORY")
-	_flag(c if c != "" else st.goal_id(), Color("2a7a4a"), "GO HERE")
+	_flag(c if c != "" else st.goal_id(), Color("2a7a4a"), "%s Go here" % Controls.key("use") if Game.me.shortcuts() else "GO HERE")
 	var q := here
 	var r := 11.0 + sin(t * 5.0) * 2.0
 	sheet.draw_line(q + Vector2(-r, -r), q + Vector2(r, r), Color("1a1a1e"), 5)
 	sheet.draw_line(q + Vector2(r, -r), q + Vector2(-r, r), Color("1a1a1e"), 5)
+	if place.w + place.d > 110: # it goes on past the edge of the paper
+		var way := "%s Look around" % Controls.key("move")
+		var long := Kit.ui.get_string_size(way, HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x + 22
+		sheet.draw_rect(Rect2(8, sheet.size.y - 42, long, 34), Color(0.05, 0.05, 0.06, 0.88))
+		sheet.draw_string(Kit.ui, Vector2(18, sheet.size.y - 18), way, HORIZONTAL_ALIGNMENT_LEFT, -1, 20, UI.TEXT)
 	sheet.draw_string(Kit.hand, q + Vector2(14, -8), "ME", HORIZONTAL_ALIGNMENT_LEFT, -1, 26, Color("1a1a1e"))
 
 

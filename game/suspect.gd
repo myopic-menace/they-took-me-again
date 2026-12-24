@@ -246,7 +246,7 @@ class Eaves extends Mini:
 		for k in 3: if close > 0.25 + k * 0.25: draw_arc(Vector2(gx, r.position.y + 111), 36 + k * 13, PI * 0.12, PI * 0.88, 20, Color(UI.GREEN, 0.9 - k * 0.2), 3)
 		draw_circle(Vector2(gx, r.position.y + 204), 34, Color("e8b898")); draw_rect(Rect2(gx - 52, r.position.y + 176, 104, 9), Color("20202a")); draw_rect(Rect2(gx - 32, r.position.y + 150 + 8, 64, 20), Color("20202a")); draw_rect(Rect2(gx - 60, r.position.y + 230, 120, 20), Color("2a2a34"))
 		draw_circle(Vector2(gx - 13, r.position.y + 200), 8, Color.WHITE); draw_circle(Vector2(gx + 13, r.position.y + 200), 8, Color.WHITE); draw_circle(Vector2(gx - 13, r.position.y + 196), 3.5, Color("101014")); draw_circle(Vector2(gx + 13, r.position.y + 196), 3.5, Color("101014"))
-		sides(r)
+		edges(r)
 		var pad := Rect2(area.position + Vector2(20, 318), Vector2(840, 148))
 		draw_rect(pad, Color("f4eec8"))
 		for i in mini(4, notes.size()): text(pad.position + Vector2(18, 30 + i * 28), "\"%s\"" % notes[notes.size() - mini(4, notes.size()) + i], 22, Color("2a3a6a"), Kit.hand)

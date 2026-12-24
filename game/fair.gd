@@ -406,7 +406,7 @@ class Race extends Mini:
 			if l == int(roundf(y)):
 				if gap < 1.05: _goose(a + Vector2(maxf(66.0, 292.0 - gap * 300.0), 232 + y * 76), 1.05, Color("5ab05a"), true, t * 17.0)
 				_goose(a + Vector2(330, 232 + y * 76), 0.86, Color("3a6ac8"), false, t * 20.0)
-		sides(Rect2(a + Vector2(20, 56), Vector2(840, 420)))
+		edges(Rect2(a + Vector2(20, 56), Vector2(840, 420)))
 		bar(a + Vector2(330, 76), 220, went, UI.GREEN)
 		text(a + Vector2(44, 92), "BITTEN: %d" % bites, 24, UI.TEXT, Kit.bold)
 		if said_t > 0.0:

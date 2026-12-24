@@ -225,6 +225,7 @@ class Lock extends Mini:
 
 	func page() -> void: # the frame, and what's the same on every one
 		var q: Array = LockGames.SORTS[p.sort]
+		corner = false # there's something there already
 		frame(q[0].to_upper(), q[1] % [Controls.key("move"), Controls.key("use")] + "   %s to leave it" % Controls.key("back"))
 		top()
 
@@ -488,6 +489,7 @@ class Pad extends Lock:
 		super(e)
 
 	func _draw() -> void:
+		corner = false # there's something there already
 		frame("THE KEYPAD", "%s to choose and change, %s to try it   %s to leave it" % [Controls.key("move"), Controls.key("use"), Controls.key("back")])
 		top()
 		var a := area.position
