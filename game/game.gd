@@ -274,7 +274,7 @@ class TitlePage extends Mini.Menu:
 ## The games beside the story.
 func more() -> void:
 	var l: Array = [["claus", "The Claus File", _claus, "A Christmas special. One snowy night, and a file on Santa. A whole story by itself, about twenty minutes. It spoils nothing."],
-		["decaf", "The Long Morning", _decaf, "Survival. It's 4 AM, the whole town's asleep on its feet, and all you've got is hot coffee. Three difficulties and a best score."]] + Extras.modes(self)
+		["decaf", "The Long Morning", _decaf, "Survival. It's 4 AM, the whole town's asleep on its feet, and all you've got is hot coffee. No two mornings are the same. Three difficulties and a best score."]] + Extras.modes(self)
 	var rows: Array = []
 	for q: Array in l: rows.append([q[1], q[2] if q.size() > 4 else _mode.bind(q[0], q[1], q[2]), 0, q[3]]) # a fifth thing: it has no saves
 	rows.append(["Back", _shut])

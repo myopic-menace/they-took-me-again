@@ -324,6 +324,11 @@ func _held(it: String, was: int, at: int) -> void:
 	push_error("ROBOT FAILED: he can't move after \"%s\" (%d, and it was %d)" % [it, g.busy, was])
 
 
+## Out on their feet, and all he can do is shove them. With "among", there are other people about who are awake.
+func _asleep(id: String) -> bool:
+	return now.has("horde") and id.begins_with("@") and not now.get("on", {}).has(id) and (not now.has("among") or id.begins_with(NodOff.ASLEEP))
+
+
 func _use(id: String) -> void:
 	if Dreams.on != "":
 		await Dreams.use(self, id)
@@ -332,7 +337,7 @@ func _use(id: String) -> void:
 		await Prints.read(self, id)
 		return
 	var on: Dictionary = now.get("on", {})
-	if now.has("horde") and id.begins_with("@") and not on.has(id):
+	if _asleep(id):
 		now.horde.call(id)
 		return
 	if G.special != "" and not on.has(id) and id in Noel.SHUT:
@@ -981,7 +986,7 @@ func verb(id: String) -> String:
 	var v: Dictionary = now.get("verbs", {})
 	if v.has(id):
 		return v[id]
-	if now.has("horde") and id.begins_with("@") and not now.get("on", {}).has(id): return "Shove"
+	if _asleep(id): return "Shove"
 	if id.begins_with("dc_pot"): return "Fill up"
 	if id.begins_with("so_"): return Stakeout.verb(id)
 	if id.begins_with("nt_"): return {"nt_mom": "Read Mom's note", "nt_jigsaw": "Look at the jigsaw"}.get(id, "Read the sign")
