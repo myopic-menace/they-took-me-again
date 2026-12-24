@@ -16,6 +16,10 @@ func _ready() -> void:
 	g.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	for i in 5: await get_tree().process_frame
 	for c in g.ui.over.get_children(): c.queue_free()
+	if "--endless" in OS.get_cmdline_user_args():
+		await _endless()
+		Game.leave()
+		return
 	G.wipe()
 	g.story.jump("after")
 	G.traits = ["magpie", "breather", "hathair"]
@@ -68,3 +72,44 @@ func _snap(name_: String, secs: float) -> void:
 	await get_tree().create_timer(secs).timeout
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png("%s/%s.png" % [out, name_])
+
+
+## The Long Sit: a busy evening, the kitchen at night, a page of three things, and how it ends.
+func _endless() -> void:
+	Endless._open(g)
+	await _snap("sit_open", 0.4)
+	for c in g.ui.over.get_children(): c.queue_free()
+	G.wipe()
+	g._hover(Vector3.INF)
+	g.robot = true
+	g.begin()
+	await get_tree().create_timer(1.0).timeout
+	g.robot = false
+	var e := Endless._on
+	e.d.merge({"day": 6, "h": 20.0, "food": 0.6, "fizz": 0.18, "web": 0.5, "conv": 0.45, "piles": 2, "points": 9, "perks": {"dryer": 1, "straw": 1}, "plan": []}, true)
+	e._cast()
+	await _snap("sit_quiet", 6.0)
+	e._arrive("Brad")
+	e._arrive("Sheriff Buckley")
+	for v in e.here: v.t = 0.1
+	await get_tree().create_timer(4.0).timeout
+	Input.action_press("g_lecture")
+	await _snap("sit_people", 1.0)
+	Input.action_release("g_lecture")
+	for v in e.here: v.t = 0.0
+	for who: String in g.place.folk.keys(): g.place.drop(who)
+	e.here.clear()
+	e.d.conv = 0.1
+	e.d.h = 23.0
+	e._up()
+	await get_tree().create_timer(2.0).timeout
+	g.norb.position = g.place.nearest_free(Vector3(15.9, 0, 29.6))
+	g.guards[0].p.position = Vector3(10.0, 0, 32.0)
+	e._take("fridge")
+	await _snap("sit_kitchen", 0.8)
+	var m := Endless.Pick.new({"from": ["fridge", "biscuits", "goodside"], "day": 6, "e": e})
+	await _page(m, "sit_pick")
+	g.guards.clear()
+	e.act = {}
+	e.d.conv = 1.0
+	await _snap("sit_end", 9.0)
