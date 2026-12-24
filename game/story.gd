@@ -26,6 +26,7 @@ var steps: Array = []
 var now := {}
 var _busy_enter := false
 var _leaving := false
+var parting := false # it's all done, and the scene's fading out: too late to press anything
 var _been := {} # where he's been since the game was started
 var picks: Array = []
 var wed: Wednesday
@@ -186,6 +187,7 @@ func _open_at(which: String) -> bool:
 func _enter(fresh := false) -> void:
 	_busy_enter = true
 	_leaving = false
+	parting = false
 	now = steps[G.step]
 	if now.id in ["after", Sandbox.STEP] and G.did("after_in"): # he has been here before: carry on where he was
 		now = now.duplicate()
@@ -277,6 +279,7 @@ func _check() -> void:
 						break
 			return
 	_leaving = true
+	parting = true
 	_next.call_deferred()
 
 
@@ -287,6 +290,7 @@ func _next() -> void:
 	if now.has("after"):
 		await now.after.call()
 	if not is_same(was, steps) or G.step >= steps.size() - 1: # that was the end of it
+		parting = false
 		return
 	G.step += 1
 	_enter()
@@ -297,6 +301,7 @@ var _doing := "" # what he's in the middle of
 ## The same thing twice at once would tell the same scene twice, one on top of the other. There's a moment, between two bits
 ## of a scene, when he's free to press the button again.
 func use(id: String) -> void:
+	if parting: return
 	var it := str(now.get("id", "")) + " " + id
 	if it == _doing and Engine.get_process_frames() - g.free_at < 150: return
 	_doing = it

@@ -15,6 +15,7 @@ var step := ""
 var pushed := 0
 var part := "" # --cases=1/8: every town case after the story, an eighth of them at a time
 var only := "" # --case=vote: just the one
+var shared := false
 var tried := {}
 var last := Vector3.ZERO
 var last_to := Vector3.INF
@@ -77,7 +78,8 @@ func _process(_dt: float) -> void:
 		if step != "": print("PLAYER %s took %.0f s" % [step, G.seconds - began])
 		step = id
 		began = G.seconds
-		if step == "after" and part != "" and not G.did("files"):
+		if step == "after" and part != "" and not shared:
+			shared = true
 			G.flags["files"] = true
 			var all: Array = Cases.LIST + Chores.LIST
 			for i in all.size():
@@ -90,7 +92,7 @@ func _process(_dt: float) -> void:
 			print("PLAYER DONE at ", step)
 			Game.leave()
 			return
-	if part != "" and id == "after" and G.did("files") and (G.follow == "" or Cases.next(G.follow).is_empty()):
+	if part != "" and id == "after" and G.did("files") and g.busy == 0 and (G.follow == "" or Cases.next(G.follow).is_empty()):
 		if G.follow != "": print("PLAYER closed %s in %.0f s" % [G.follow, G.seconds - began])
 		began = G.seconds
 		G.follow = ""
@@ -99,6 +101,7 @@ func _process(_dt: float) -> void:
 			if c.id != "last" and Cases.is_open(c.id) and not Cases.next(c.id).is_empty() and not tried.has(c.id):
 				tried[c.id] = true
 				G.follow = c.id
+				print("PLAYER takes up ", c.id)
 				break
 		if G.follow == "" and g.busy == 0:
 			print("PLAYER DONE with %d cases" % tried.size())
@@ -142,6 +145,7 @@ func _process(_dt: float) -> void:
 		return
 	var to := g.story.goal_id()
 	if part != "" and id == "after": to = g.story.case_id()
+	if id == "dc_siege": to = "dc_pot_in" # nobody nods off next to the coffee
 	var spot: Variant = g.place.things[to].at if g.place.things.has(to) else g.place.spots.get(to)
 	if spot == null:
 		stick(Vector2.ZERO)
