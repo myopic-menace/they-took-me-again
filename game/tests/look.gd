@@ -9,6 +9,7 @@ func _ready() -> void:
 		if a.begins_with("--notes="): # the signs and the jigsaw, this far along
 			for id: String in Notices.LIST: G.looked["nt_" + id] = int(a.get_slice("=", 1))
 		if a == "--tales": # the neighbors' stories, all told
+			G.hero = "Norb"
 			for k: String in Neighbors.TALES: Neighbors.box()[k] = 9
 		if a.begins_with("--town="): # what the town did, with all his first, second or third answers
 			for q: Dictionary in Town.ASKS: Town.box().merge({q.id: 2, q.id + "_a": int(a.substr(7)), q.id + "_b": 1 + int(a.substr(7)) % 2})
