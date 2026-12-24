@@ -50,7 +50,7 @@ func tick(dt: float) -> void:
 	g.ui.banner(["NOBODY'S LOOKING", "SOMEBODY'S TURNING ROUND...", "EARTH IS LOOKING. BE A ROCK."][phase], [UI.GREEN, UI.AMBER, Color("ff6a5a")][phase])
 	if phase == 2 and g.norb.speed > 0.2:
 		slip += dt
-		if slip > (0.55 if Settings.easy else 0.32):
+		if slip > Settings.by(0.55, 0.32):
 			_spotted()
 
 

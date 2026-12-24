@@ -863,7 +863,7 @@ class Battle extends Mini:
 				skip = 1
 				_hurt(at, 5)
 			0:
-				if randf() < (0.7 if Settings.easy else 0.55):
+				if randf() < Settings.by(0.7, 0.55):
 					_hurt(at, 20)
 					words = "\"From BEHIND! He says 'freeze' first, but STILL!\""
 				else: words = "\"He trips on his own badge. It's very LOUD.\""
@@ -891,7 +891,7 @@ class Battle extends Mini:
 			return
 		var i := randi() % HEROES.size()
 		var n := randi_range(5, 9) if foe == "badgers" else randi_range(8, 13)
-		if Settings.easy: n = n * 2 / 3
+		n = int(n * Settings.by(0.67, 1.0))
 		hp[i] -= n
 		hurt = i
 		var w: String = BITES[foe][bite % 4] % HEROES[i].n.capitalize()

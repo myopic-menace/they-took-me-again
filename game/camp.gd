@@ -29,7 +29,7 @@ class Row extends Mini:
 		vel = lerpf(vel, Controls.stick().x * 330.0, 1.0 - exp(-dt * 2.2))
 		x = clampf(x + vel * dt, -330, 330)
 		var fast := 0.25 if bump > 0.0 else 1.0
-		went += dt * 0.045 * fast * (1.2 if Settings.easy else 1.0)
+		went += dt * 0.045 * fast * Settings.by(1.2, 1.0)
 		next -= dt * fast
 		if next <= 0.0 and went < 0.92:
 			next = randf_range(0.8, 1.25)
@@ -184,7 +184,7 @@ class Tip extends Mini:
 				Sound.play("hoot")
 			return
 		since += dt
-		if since > float(FOES[n][2]) * (1.6 if Settings.easy else 1.0):
+		if since > float(FOES[n][2]) * Settings.by(1.6, 1.0):
 			theirs = 1.0
 			lose("TOO SLOW. HE TIPPED. HE TIPPED SO SMOOTHLY.")
 
@@ -307,7 +307,7 @@ class Cups extends Mini:
 					swap = [a, (a + 1 + randi() % 2) % 3]
 					k = 0.0
 					Sound.play("tick", -8.0, 0.8)
-				k += dt * (2.0 + n * 0.75) * (0.7 if Settings.easy else 1.0)
+				k += dt * (2.0 + n * 0.75) * Settings.by(0.7, 1.0)
 				var a: int = swap[0]
 				var b: int = swap[1]
 				var e := smoothstep(0.0, 1.0, minf(k, 1.0))
@@ -413,7 +413,7 @@ class Marsh extends Mini:
 		for i in 8:
 			var down := cos(turn + i * TAU / 8.0) # 1 is facing the fire
 			if down > 0.0:
-				done[i] = minf(1.6, done[i] + dt * heat * down * (0.75 if Settings.easy else 1.0))
+				done[i] = minf(1.6, done[i] + dt * heat * down * Settings.by(0.75, 1.0))
 		if done.any(func(d: float) -> bool: return d > 1.45) and lit <= 0.0:
 			lit = 0.01
 			Sound.play("whoosh")

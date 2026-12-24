@@ -28,7 +28,7 @@ class Dip extends Mini:
 				if press and t > 0.4:
 					held = true
 					hold_t += dt
-					deep += dt * (0.34 + hold_t * 0.5 + marks.size() * 0.05) * (0.75 if Settings.easy else 1.0)
+					deep += dt * (0.34 + hold_t * 0.5 + marks.size() * 0.05) * Settings.by(0.75, 1.0)
 					if deep >= 1.0:
 						_mark(0, ["It's GONE. It belongs to the ranch now.", "I lost it. I lost a GOOD one.", "Tell its family it was delicious."].pick_random())
 						state = "gone"
@@ -128,7 +128,7 @@ class Line extends Mini:
 		left -= dt
 		said_t -= dt
 		for i in 4: flash[i] = maxf(0.0, flash[i] - dt * 3.0)
-		var pace := (120.0 + (32.0 - left) * 5.5) * (0.75 if Settings.easy else 1.0)
+		var pace := (120.0 + (32.0 - left) * 5.5) * Settings.by(0.75, 1.0)
 		next -= dt * pace
 		if next <= 0.0 and left > 3.0:
 			next = 118.0

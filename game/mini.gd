@@ -194,7 +194,7 @@ class Eyes extends Mini:
 		if next <= 0.0:
 			next = randf_range(1.6, 2.6)
 			word = randi() % PULLS.size()
-			pull = Vector2.from_angle(randf() * TAU) * (105.0 + fill * 70.0) * (0.7 if Settings.easy else 1.0)
+			pull = Vector2.from_angle(randf() * TAU) * (105.0 + fill * 70.0) * Settings.by(0.7, 1.0)
 		gaze += (Controls.stick() * 285.0 + pull) * dt
 		gaze = gaze.limit_length(260.0)
 		var good := gaze.length() < 74.0
@@ -259,7 +259,7 @@ class Timing extends Mini:
 
 	## The green. It's wider the second time round.
 	func wide() -> float:
-		return minf(0.6, float(o.rounds[n][1]) * (1.7 if Settings.easy else 1.3) * (1.3 if again else 1.0))
+		return minf(0.6, float(o.rounds[n][1]) * Settings.by(1.7, 1.3) * (1.3 if again else 1.0))
 
 	func begin() -> void:
 		for r in o.rounds:
@@ -281,7 +281,7 @@ class Timing extends Mini:
 					n = o.rounds.size() - 1
 					end(float(hits) / o.rounds.size(), 0.2)
 			return
-		pos = fmod(pos + dt * float(o.rounds[n][2]) * (0.6 if Settings.easy else 0.82), 2.0)
+		pos = fmod(pos + dt * float(o.rounds[n][2]) * Settings.by(0.6, 0.82), 2.0)
 
 	func at() -> float:
 		return pos if pos < 1.0 else 2.0 - pos

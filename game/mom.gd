@@ -663,7 +663,7 @@ class Eleven extends Mini:
 		clock = _time()
 
 	func _time() -> float:
-		return (2.7 - turn * 0.1) * (1.5 if Settings.easy else 1.0)
+		return (2.7 - turn * 0.1) * Settings.by(1.5, 1.0)
 
 	func step(dt: float) -> void:
 		if ended:

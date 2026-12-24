@@ -664,7 +664,7 @@ class Night extends RefCounted:
 					q.t = 1.2
 					q.p.pose = "ground"
 				else: n += 1
-		awake -= dt * calm * (0.0025 + n * 0.08 * (0.6 if Settings.easy else 1.0))
+		awake -= dt * calm * (0.0025 + n * 0.08 * Settings.by(0.6, 1.0))
 		if Input.is_action_pressed("g_lecture") and cool <= 0.0: squirt()
 		if g.robot:
 			awake = 1.0

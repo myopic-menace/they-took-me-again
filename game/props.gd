@@ -45,6 +45,9 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 	var col: Color = Color(o.get("c", "ffffff"))
 	var has: bool = o.has("c")
 	var tag: String = o.get("t", "")
+	if kind.begins_with("daycal"):
+		Props40.build(kind, m, o)
+		return
 	match kind:
 		# ---------------------------------------------------------------- home
 		"bed":

@@ -45,7 +45,7 @@ class Toss extends Mini:
 		var press := Input.is_action_pressed("g_use") or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
 		if press and t > 0.4:
 			held = true
-			power = minf(1.0, power + dt * (0.55 if Settings.easy else 0.75))
+			power = minf(1.0, power + dt * Settings.by(0.55, 0.75))
 		elif held:
 			held = false
 			fly = 0.0
@@ -55,7 +55,7 @@ class Toss extends Mini:
 			power = 0.0
 			Sound.play("whoosh", -8.0, 1.3)
 			for q: Array in gnomes: # number three has quick knees
-				if not q[2] and _near(q) and gnomes.filter(func(r: Array) -> bool: return r[2]).size() < 2 and randf() < (0.15 if Settings.easy else 0.35):
+				if not q[2] and _near(q) and gnomes.filter(func(r: Array) -> bool: return r[2]).size() < 2 and randf() < Settings.by(0.15, 0.35):
 					q[3] = 1.1
 
 	func _near(q: Array) -> bool:
@@ -176,7 +176,7 @@ class Eat extends Mini:
 		if s != 0.0 and s != last and stuck <= 0.0:
 			last = s
 			jaw = 1.0
-			chew = minf(1.25, chew + (0.2 if Settings.easy else 0.165))
+			chew = minf(1.25, chew + Settings.by(0.2, 0.165))
 			Sound.play("pick", -12.0, randf_range(0.9, 1.2))
 		if left <= 0.0:
 			Sound.play("win")
@@ -304,10 +304,10 @@ class Race extends Mini:
 			Sound.play("tick", -10.0)
 		was = s
 		y = lerpf(y, lane, 1.0 - exp(-dt * 14.0))
-		gap = clampf(gap + dt * (-0.42 if slow > 0.0 else (0.075 if Settings.easy else 0.045)), 0.0, 1.0)
+		gap = clampf(gap + dt * (-0.42 if slow > 0.0 else Settings.by(0.075, 0.045)), 0.0, 1.0)
 		next -= dt
 		if next <= 0.0 and went < 0.94:
-			next = lerpf(1.0, 0.5, went) * randf_range(0.8, 1.2) * (1.3 if Settings.easy else 1.0)
+			next = lerpf(1.0, 0.5, went) * randf_range(0.8, 1.2) * Settings.by(1.3, 1.0)
 			var l := lane if randf() < 0.55 else randi() % LANES
 			things.append([940.0, l, randi() % 4])
 			if went > 0.35 and randf() < 0.45:
@@ -433,7 +433,7 @@ class Hands extends Mini:
 	func _new() -> void:
 		kind = [0, 1, 2, 3].pick_random() if n > 2 else n
 		clock = 0.0
-		time = lerpf(2.4, 1.15, float(n) / WANT) * (1.4 if Settings.easy else 1.0)
+		time = lerpf(2.4, 1.15, float(n) / WANT) * Settings.by(1.4, 1.0)
 
 	func step(dt: float) -> void:
 		if ended or t < 0.7:

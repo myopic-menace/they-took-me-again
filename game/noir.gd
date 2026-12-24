@@ -286,9 +286,9 @@ class Lamp extends Mini:
 		x = clampf(x, 90, 750)
 		next -= dt
 		if next <= 0.0:
-			next = randf_range(0.5, 1.5) * (1.25 if Settings.easy else 1.0)
+			next = randf_range(0.5, 1.5) * Settings.by(1.25, 1.0)
 			to = clampf(him + randf_range(120, 330) * (1 if randf() > 0.5 else -1), 130, 710)
-		him = move_toward(him, to, dt * (250.0 + heat * 190.0) * (0.75 if Settings.easy else 1.0))
+		him = move_toward(him, to, dt * (250.0 + heat * 190.0) * Settings.by(0.75, 1.0))
 		var on := absf(x - him) < 62.0
 		heat = clampf(heat + (dt * 0.115 if on else -dt * 0.03), 0.0, 1.0)
 		if int(heat * 5.0) > level:
@@ -340,7 +340,7 @@ class Bass extends Mini:
 		for i in WALK.size(): hit.append(0)
 
 	func when(i: int) -> float:
-		return 2.4 + i * BEAT * (1.2 if Settings.easy else 1.0)
+		return 2.4 + i * BEAT * Settings.by(1.2, 1.0)
 
 	func step(dt: float) -> void:
 		wob = maxf(0.0, wob - dt * 4.0)
@@ -447,7 +447,7 @@ class Tail extends Mini:
 			match turned:
 				0: left = randf_range(1.9, 3.3)
 				1:
-					left = 1.05 if Settings.easy else 0.8
+					left = Settings.by(1.05, 0.8)
 					Sound.play("honk", -14.0, 0.7)
 				2:
 					left = 1.1

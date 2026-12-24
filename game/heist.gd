@@ -351,7 +351,7 @@ class Rope extends Mini:
 		v = move_toward(v, 0.115 if held else 0.0, dt * (0.5 if held else 0.9))
 		if on > 0.0:
 			on -= dt
-			if v > 0.012 and on < (0.9 if Settings.easy else 1.15):
+			if v > 0.012 and on < Settings.by(0.9, 1.15):
 				seen += 1
 				on = 0.0
 				beam = 2.2
@@ -439,7 +439,7 @@ class Safe extends Mini:
 
 	func _input(e: InputEvent) -> void:
 		if ended or t < 0.6 or n >= 3 or not Mini.pressed(e): return
-		if off() < (0.75 if Settings.easy else 0.55):
+		if off() < Settings.by(0.75, 0.55):
 			said = ["\"ONE. The first number's ONE.\"", "\"TWO. ...Huh.\"", "\"THREE.\""][n]
 			n += 1
 			flash = 0.6
