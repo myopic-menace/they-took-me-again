@@ -259,6 +259,7 @@ func _sweep(share: String) -> void:
 		g.story.now = s
 		G.chapter = g.story.chapter()
 		if s.has("hour"): g.set_hour(s.hour, true)
+		for f: String in s.get("need", []): G.flags.erase(f) # or the story goes on by itself, with him in the middle of this
 		G.flags["files"] = true
 		G.hero = s.get("hero", "Norb")
 		g.guards.clear()
