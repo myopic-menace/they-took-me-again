@@ -175,14 +175,14 @@ class Card extends Mini:
 	func _input(e: InputEvent) -> void:
 		if ended or t < 0.25 or (e is InputEventKey and e.echo): return
 		if e is InputEventMouseMotion:
-			for i in 2: if but(i).has_point(e.position): pick = i
+			for i in 2: if but(i).has_point(mouse_at(e)): pick = i
 			return
 		if e.is_action_pressed("g_left") or e.is_action_pressed("g_right"):
 			pick = 1 - pick
 			Sound.play("tick", -10.0)
 		elif e.is_action_pressed("g_back"): end(1.0)
 		elif pressed(e):
-			if e is InputEventMouseButton and not but(pick).has_point(e.position): return
+			if e is InputEventMouseButton and not but(pick).has_point(mouse_at(e)): return
 			Sound.play("paper")
 			end(1.0 if pick == 0 else 0.5)
 		else: return
