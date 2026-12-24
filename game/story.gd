@@ -2164,7 +2164,7 @@ func _four() -> Array:
 			"@Mom": func() -> void:
 				await g.talk([["Mom", "Don't get the mail, hon. I'll get the mail. I like the mail."], ["Norb", "...I bet you do."]])}},
 
-	{"id": "tail", "no_cases": true, "place": "pudding", "spot": "table", "turn": 180.0, "hour": 19.4, "goal": "Follow Mom to the bowling alley", "at": "lanesdoor", "need": ["tailed"], "mom_away": true,
+	{"id": "tail", "no_cases": true, "place": "pudding", "spot": "table", "turn": 180.0, "hour": 19.4, "goal": "Follow Mom to the bowling alley", "at": func() -> String: return "@Mom, bowling" if g.place.folk.has("Mom, bowling") and not g.robot else "lanesdoor", "need": ["tailed"], "mom_away": true,
 		"cast": func() -> void: _mom_walk(),
 		"run": func() -> void:
 			g.norb.position = g.place.spots["porch"] + Vector3(-2.2, 0, -0.2)
@@ -2264,8 +2264,9 @@ func _mom_walk() -> void:
 					if g.busy > 0 or q.saw > 0.05:
 						p.speed = 0.0
 						continue
-					# she slows down if he falls too far behind
-					var pace := 2.3 if p.position.distance_to(g.norb.position) < 17.0 else 0.0
+					# she slows down if he falls too far behind, but not if he's gone on ahead: that way she'd never get there
+					var ahead := g.norb.position.distance_to(stops[-1]) < p.position.distance_to(stops[-1])
+					var pace := 2.3 if ahead or p.position.distance_to(g.norb.position) < 17.0 else 0.0
 					if g.robot: pace = 9.0
 					q.wait = 0.2
 					var d := w - p.position
