@@ -676,7 +676,7 @@ func pausing() -> void:
 	var had: int = many.call()
 	var drawer := ""
 	for id: String in g.place.things:
-		if g.place.things[id].has("kind") and Loot.full(g.place, id): drawer = id
+		if g.place.things[id].has("kind") and Loot.full(g.place, id) and not Loot.inside(g.place, id).is_empty(): drawer = id
 	if drawer != "":
 		var list := Loot.inside(g.place, drawer)
 		g.story._rummage(drawer)
