@@ -5,24 +5,19 @@ extends RefCounted
 ## longer, needs nothing here. A road is 4 wide: its first metre row (z, or x for a lane) is the number it's known by.
 
 const ASPHALT := 7
-## The old town's own, which aren't in streets.gd.
-const OLD_ROWS := {"m": ["Maple Street", 38], "g": ["Gravy Boulevard", 66]}
 
 
 ## How far the map goes.
-static func edge(p: Place) -> Rect2: return Rect2(0, 0, p.w, p.d)
+static func edge(p: Place) -> Rect2: return Rect2(p.x0, p.z0, p.w, p.d)
 
 
 ## {"rows": [{"key", "name", "at" (z), "a", "b" (from x to x)}], "lanes": [the same, the other way round], "cross": [{"x", "z", "row", "lane"}]}
 static func net(p: Place) -> Dictionary:
 	if p.has_meta("lf_net"): return p.get_meta("lf_net")
 	var rows := {}
-	for k: String in OLD_ROWS: rows[OLD_ROWS[k][1]] = [k, OLD_ROWS[k][0]]
-	for k: String in Streets.rows():
-		var q: Array = Streets.ROWS[k]
-		if not rows.has(int(q[1])): rows[int(q[1])] = [k, q[0]]
-	var lanes := {52: ["spoon", "Spoon Lane"]}
-	for k: String in Streets.lanes(): lanes[int(Streets.LANES[k][1])] = [k, Streets.LANES[k][0]]
+	for k: String in Streets.ROWS: rows[int(Streets.ROWS[k][1])] = [k, Streets.ROWS[k][0]]
+	var lanes := {}
+	for k: String in Streets.LANES: lanes[int(Streets.LANES[k][1])] = [k, Streets.LANES[k][0]]
 	var n := {"rows": _runs(p, rows, true), "lanes": _runs(p, lanes, false), "cross": []}
 	for r: Dictionary in n.rows:
 		for l: Dictionary in n.lanes:

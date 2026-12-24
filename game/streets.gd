@@ -152,10 +152,10 @@ static func _pieces(of: Dictionary) -> Array:
 	return l
 
 
-## Everything but the old town. places.gd calls it, once that's up.
+## Everything but the old town, which starts at 0: the streets go straight on into it. places.gd calls it, once that's up.
 static func build(p: Place) -> void:
 	if STAGE < 1: return
-	for q: Array in _pieces(ROWS): p.ground(q[2] - (2 if q[2] > edge().position.x and q[2] < 118 else 0), q[1] - 2, q[3] - q[2] + (2 if q[3] < edge().end.x else 0) + (2 if q[2] > edge().position.x and q[2] < 118 else 0), 8, WALK, 13)
+	for q: Array in _pieces(ROWS): p.ground(q[2] - (2 if q[2] > edge().position.x and q[2] < 118 else 0), q[1] - 2, q[3] - q[2] + (2 if q[3] < edge().end.x and q[3] != 0 else 0) + (2 if q[2] > edge().position.x and q[2] < 118 else 0), 8, WALK, 13)
 	for q: Array in _pieces(LANES): p.ground(q[1] - 2, q[2], 8, q[3] - q[2] + (2 if q[3] > 60 else 0), WALK, 13)
 	for q: Array in _pieces(ROWS):
 		p.ground(q[2], q[1], q[3] - q[2], 4, ROAD, 7)
@@ -226,17 +226,12 @@ static func _furnish(p: Place) -> void:
 		if not named.has(q[0]):
 			named[q[0]] = true
 			var x: float = {"u": -58.6, "y": -58.6, "w": -58.6, "m": -58.6, "g": -58.6}.get(q[0], 49.4)
-			p.put("sign", x, z - 2.6, 0, {"t": (ROWS[q[0]][0] as String).to_upper(), "w": 2.8, "h": 0.5, "y": 1.5, "px": 0.26}, u("st_sign_" + q[0], ROWS[q[0]][0], SIGNS[q[0]]))
 			p.put("hydrant", x + 3.0, z - 1.4)
 	for q: Array in _pieces(LANES):
 		for r: Array in _pieces(ROWS): # where they cross
 			if r[1] < q[2] or r[1] > q[3] or q[1] + 4 <= r[2] or q[1] >= r[3]: continue
 			if q[1] + 8 < r[3]: p.put("stop", q[1] + 6.6, r[1] - 1.4)
 			if q[1] - 4 > r[2]: p.put("zebra", q[1] - 3.0, r[1] + 2.0, 0)
-		if named.has(q[0]): continue
-		named[q[0]] = true
-		var z: float = {"whisk": 46.0, "farm": 28.0, "ladle": 46.0}.get(q[0], 74.0)
-		p.put("sign", q[1] + 7.4 if q[0] != "farm" else q[1] - 3.6, z, 0, {"t": (LANES[q[0]][0] as String).to_upper(), "w": 2.0, "h": 0.5, "y": 1.5, "px": 0.26}, u("st_sign_" + q[0], LANES[q[0]][0], SIGNS[q[0]]))
 	# where nobody lives, there are trees
 	var e := Rect2(edge())
 	for r: Rect2 in [Rect2(e.position.x + 2, e.end.y - 11.5, e.size.x - 4, 10), Rect2(e.position.x + 2, e.position.y + 1, e.size.x - 4, 4), Rect2(e.position.x + 1, e.position.y, 3, e.size.y), Rect2(e.end.x - 6, e.position.y, 5, e.size.y),

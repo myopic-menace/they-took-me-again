@@ -58,7 +58,7 @@ func go() -> void:
 				var q: Dictionary = l[randi() % l.size()]
 				var to: Vector2 = q.a.lerp(q.b, randf())
 				if to.distance_to(Vector2(g.norb.position.x, g.norb.position.z)) < 90.0:
-					path = p.path(g.norb.position, Vector3(clampf(to.x, 2, p.w - 2), 0, clampf(to.y, 2, p.d - 2)))
+					path = p.path(g.norb.position, Vector3(clampf(to.x, p.x0 + 2, p.x0 + p.w - 2), 0, clampf(to.y, p.z0 + 2, p.z0 + p.d - 2)))
 				if randf() < 0.3: stand = randf_range(1.0, 25.0)
 			else:
 				var d: Vector3 = (path[0] - g.norb.position) * Vector3(1, 0, 1)
@@ -95,7 +95,7 @@ func go() -> void:
 			for j in i:
 				if not Geometry2D.intersect_polygons(b, _box(l[j].n)).is_empty(): bad["two cars touch at %s, %s and %s" % [c.n.position.snapped(Vector3.ONE), c.why, l[j].why]] = t
 			if Geometry2D.is_point_in_polygon(me, _box(c.n, -0.15)) and c.v > 1.0: bad["he's run over at %s" % c.n.position.snapped(Vector3.ONE)] = t
-			if Rect2(2, 2, p.w - 4, p.d - 4).has_point(Vector2(c.n.position.x, c.n.position.z)) and p.hits(c.n.position, 0.6): bad["it drives over something at %s" % c.n.position.snapped(Vector3.ONE)] = t
+			if Roads.edge(p).grow(-2.0).has_point(Vector2(c.n.position.x, c.n.position.z)) and p.hits(c.n.position, 0.6): bad["it drives over something at %s" % c.n.position.snapped(Vector3.ONE)] = t
 			stuck[id] = stuck.get(id, 0.0) + dt if c.v < 0.1 and c.why != "him" else 0.0
 			if stuck[id] > 90.0:
 				bad["it's been standing at %s for 90 seconds, for %s" % [c.n.position.snapped(Vector3.ONE), c.why]] = t

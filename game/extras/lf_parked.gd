@@ -17,11 +17,11 @@ static func street(p: Place) -> void:
 	var net := Roads.net(p)
 	var bays: Array = []
 	for r: Dictionary in net.rows:
-		if r.at < 60 and r.b <= 126: continue # the old town has its own ways of doing it
 		var x: float = r.a + 8.0
 		var dice := RandomNumberGenerator.new()
 		dice.seed = hash(r.name) + 11
 		while x < r.b - 8.0:
+			if r.at == 38 and x > -8.0 and x < 112.0: x = 118.0 # the old town has its own ways of doing it
 			var shops := busy(p, Vector3(x, 0, r.at))
 			var many := dice.randi_range(2, 4) if shops else dice.randi_range(1, 2)
 			var want := many if shops or dice.randf() < 0.45 else 0
@@ -38,12 +38,12 @@ static func street(p: Place) -> void:
 
 ## A street of shops, as against a street of people.
 static func busy(p: Place, at: Vector3) -> bool:
-	for id: String in Streets.LOTS:
-		var what: String = Streets.LOTS[id]
-		if what.begins_with("home") or what in ["locked", "green"] or not Streets.out(id): continue
-		var c := Streets.corner(id)
+	if not p.has_meta("lf_shops"):
+		p.set_meta("lf_shops", Streets.lots().filter(func(q: Array) -> bool: return Streets.BUILDERS.has(q[1].get_slice(":", 0))).map(func(q: Array) -> Vector2i: return Streets.corner(q[0])))
+	if at.x > 0.0 and at.x < 118.0 and at.z < 70.0: return p.key == "pudding"
+	for c: Vector2i in p.get_meta("lf_shops"):
 		if at.z - c.y > 0.0 and at.z - c.y < 20.0 and absf(at.x - c.x - 7.0) < 26.0: return true
-	return p.key == "pudding" and at.x < 118.0 and at.z < 70.0
+	return false
 
 
 ## Nothing there, and no corner too near to see round.

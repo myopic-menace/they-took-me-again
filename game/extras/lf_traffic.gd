@@ -30,7 +30,7 @@ static func on(p: Place) -> bool: return p != null and p.key == "pudding"
 static func want(p: Place, at: Vector3, h: float) -> int:
 	if Extras.having("no_cars").any(func(f: GDScript) -> bool: return f.call("no_cars", p, at)): return 0
 	var n := 1 if h < 5.5 or h >= 23.0 else 2 if h >= 21.0 or h < 6.5 else 5 if h >= 7.5 and h < 9.0 or h >= 16.5 and h < 18.5 else 4
-	return n if p.w < 130 or not quiet(p, at) else maxi(1, n - 1)
+	return n if not quiet(p, at) else maxi(1, n - 1)
 
 
 ## Houses, and nothing else, for a way around.
