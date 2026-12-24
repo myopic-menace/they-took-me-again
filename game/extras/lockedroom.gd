@@ -177,7 +177,7 @@ static func use(st: Story, id: String) -> bool:
 	if live.is_empty():
 		if id == "lk_door" and not G.step_id.begins_with("lk_"): await st._travel("pudding", "circuit")
 		elif id == "lk_door": c.g.bark("Not yet. I've paid ELEVEN DOLLARS. Mom has.")
-		else: c.g.bark(["Tasha says not to touch it till the clock's going.", "It's between professors.", "I'm not LOOKING. I'm warming my eyes up."].pick_random())
+		else: c.g.bark(Fresh.of(["Tasha says not to touch it till the clock's going.", "It's between professors.", "I'm not LOOKING. I'm warming my eyes up."]))
 		return true
 	if _over: return true
 	if id == "lk_door": await c._door()
@@ -353,7 +353,7 @@ func _end(won: bool) -> void:
 	b["last"] = th
 	live = {}
 	await _again("door")
-	await talk([["Tasha", ["You did it. Yay.", "Okay that was actually kind of fast.", "You can keep the pencil."].pick_random()]] if won else [["Tasha", ["Time's up. Did you try the thing with the thing?", "So close. I mean, no. But, like, you were near the door.", "That's fine. The police didn't get it either."].pick_random()]])
+	await talk([["Tasha", Fresh.of(["You did it. Yay.", "Okay that was actually kind of fast.", "You can keep the pencil."])]] if won else [["Tasha", Fresh.of(["Time's up. Did you try the thing with the thing?", "So close. I mean, no. But, like, you were near the door.", "That's fine. The police didn't get it either."])]])
 	G.save()
 
 

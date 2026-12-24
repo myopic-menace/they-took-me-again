@@ -75,7 +75,7 @@ func steps() -> Array:
 		"verbs": {"bed1": "Lie on The Budget", "bed2": "Lie on The Baron", "bed3": "Lie on The Duke", "bed4": "Lie on The Agent", "bed5": "Lie on The King Himself"},
 		"on": {"@The Mattress King": func() -> void:
 				if G.did("king"):
-					await g.talk([["The Mattress King", ["The sale is still on, sir. It can't stop. We've tried.", "Please don't tell the Queen I'm afraid of her."].pick_random()]])
+					await g.talk([["The Mattress King", Fresh.of(["The sale is still on, sir. It can't stop. We've tried.", "Please don't tell the Queen I'm afraid of her."])]])
 					return
 				g.lock()
 				await say("The Mattress King", "Welcome. To Mattress King. I am a salesman. I sell the beds.")
@@ -92,7 +92,7 @@ func steps() -> Array:
 				s.done("king"),
 			"@The Mattress Queen": func() -> void:
 				if G.did("queen"):
-					await g.talk([["The Mattress Queen", ["No dust. That's all I'm saying. NO dust.", "He wears that crown at HOME, you know."].pick_random()]])
+					await g.talk([["The Mattress Queen", Fresh.of(["No dust. That's all I'm saying. NO dust.", "He wears that crown at HOME, you know."])]])
 					return
 				g.lock()
 				await say("The Mattress Queen", "Did HE send you? What did he say about my prices?")

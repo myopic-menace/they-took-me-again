@@ -450,7 +450,7 @@ func _use(id: String) -> void:
 			if int(G.cases.get("rustle", 0)) < 0 and Loot.count() >= 8 and "raccoonhat" not in G.owned:
 				await g.talk([["Norb", "He's looking at my pockets. He can HEAR the shiny things."]])
 				right = 0
-				var i := await g.ask(["Give him eight shiny things", "Keep walking"])
+				var i := await g.ask(["Give him eight shiny things. The ones I don't need go first", "Keep walking"])
 				right = -1
 				g.hush()
 				if i == 0:
@@ -488,8 +488,8 @@ func _use(id: String) -> void:
 			elif now_ > best and best >= 0:
 				g.bark("That's a personal best. I've got a personal BEST.")
 			else:
-				g.bark(["So CLOSE. That's one gnome, or one tender, or one LEG.", "I nearly had it. I could see it from HERE."].pick_random() if best > 0 and best - now_ <= 21 and now_ < best
-					else ["The game's rigged. I'd like to go again.", "I had a hair in my eye. It was my OWN hair.", "I've done better. I've got WITNESSES.", "It's the wind. It's always the wind.", "That one was for the crowd. I play to the CROWD.", "I'm letting it think it's winning."].pick_random())
+				g.bark(Fresh.of(["So CLOSE. That's one gnome, or one tender, or one LEG.", "I nearly had it. I could see it from HERE."]) if best > 0 and best - now_ <= 21 and now_ < best
+					else Fresh.of(["The game's rigged. I'd like to go again.", "I had a hair in my eye. It was my OWN hair.", "I've done better. I've got WITNESSES.", "It's the wind. It's always the wind.", "That one was for the crowd. I play to the CROWD.", "I'm letting it think it's winning."]))
 		"minifridge", "fizz":
 			G.fizz = 1.0
 			Traits.learn("snack", 1.0)
@@ -538,9 +538,10 @@ func _bus() -> void:
 	var n := Cases.next(G.follow) if case_id() != "" else {}
 	var want: String = n.get("place", "pudding") if not n.is_empty() else now.place
 	var on := stops.map(func(q: Array) -> String: return q[0])
+	if not g.errand.is_empty(): want = g.errand[0]
 	if want not in on and want != G.place: want = "east" if want == "bunker" else "pudding" # it doesn't go there, but that's where he'd get off
 	right = maxi(0, on.find(want))
-	var names := stops.map(func(q: Array) -> String: return q[1] + ("  (for what you're tracking)" if q[0] == want else ""))
+	var names := stops.map(func(q: Array) -> String: return q[1] + ("  (where you're headed)" if q[0] == want else ""))
 	names.append("(Stay here)")
 	await say("Norb", "The Number 9. Everywhere there is. No bathroom.")
 	var i := await g.ask(names, right)
@@ -746,6 +747,7 @@ func _case(k: String) -> void:
 		g.ui.toast("You're in the paper", "The Pudding Post prints a front page for every case. The box is on Maple Street, by the town square.")
 	Traits.learn("detect", 10.0)
 	Pace.look_round(self)
+	if Track.now() == "" and Track.choice(): g.ui.toast("Nothing's being tracked", "%s: pick the next one, in The Files." % Controls.key("board"), UI.GREEN)
 	if _enough(): await _to_the_board()
 	G.save()
 
@@ -934,7 +936,7 @@ func look(id: String) -> void:
 func _rummage(id: String) -> void:
 	if not Loot.full(g.place, id):
 		if id.begins_with("x_") or g.place.things.has(id) and g.place.things[id].has("kind") and g.place.things[id].look == "":
-			g.bark(["Empty. I've already kept it all safe.", "Just my own fingerprints. ...I should wipe those.", "Nothing left but dust. I've got dust at home."].pick_random())
+			g.bark(Fresh.of(["Empty. I've already kept it all safe.", "Just my own fingerprints. ...I should wipe those.", "Nothing left but dust. I've got dust at home."]))
 		else:
 			look(id)
 		return
@@ -973,7 +975,7 @@ func _new_hat(k: String) -> void:
 	if Loot.hats_found() == Loot.HATS.size():
 		await g.talk([["Norb", "That's all of them. That's every hat there IS."], ["Norb", "I've got one head. I've made some mistakes."]])
 	else:
-		g.bark(["A HAT. A hat I haven't GOT.", "It fits. Hats always fit me. It's my one gift.", "Hello, gorgeous.", "This was in a DRAWER? Monsters."].pick_random())
+		g.bark(Fresh.of(["A HAT. A hat I haven't GOT.", "It fits. Hats always fit me. It's my one gift.", "Hello, gorgeous.", "This was in a DRAWER? Monsters."]))
 
 
 func usable(id: String) -> bool:
@@ -1253,11 +1255,11 @@ func say(who: String, words: String) -> void:
 var _mused: Array = [] # so he doesn't say the same thing twice in an evening
 func muse() -> String:
 	if G.hero != "Norb":
-		return other().SHRUGS.pick_random()
+		return Fresh.of(other().SHRUGS)
 	if G.place == "east":
-		return ["Nine miles from my chair. I can feel it from here.", "The fork's watching me.", "This is the furthest I've ever been from a couch."].pick_random()
+		return Fresh.of(["Nine miles from my chair. I can feel it from here.", "The fork's watching me.", "This is the furthest I've ever been from a couch."])
 	if G.place == "bunker":
-		return ["I'm fitting in. I hate it.", "Everything's beige. I can taste it.", "Don't explain things. Don't explain things. Don't explain things."].pick_random()
+		return Fresh.of(["I'm fitting in. I hate it.", "Everything's beige. I can taste it.", "Don't explain things. Don't explain things. Don't explain things."])
 	var l := ["I check behind me every ninety seconds. So far it's been fine. That's how you know it WORKS.", "Is that a drone or a bird? Is there a difference?", "I could go for a cold meatloaf.", "Eleven years I've trained for this. Mostly sitting.",
 		"I'm not lost. I'm letting it come to ME.", "If I stand still for long enough, I'm SCENERY. It's how the pros do it.", "My left knee's picking something up. It's either rain or Cleveland.", "I had a thought. It was a good one. It had a HAT on.",
 		"I'm not tired. I'm conserving EVIDENCE.", "There's a pocket in this robe I've never found the BOTTOM of.", "Somebody's got to stand here. It might as well be somebody QUALIFIED.", "I've been practicing my signature. For when they need it. On the TREATY.",
@@ -1285,7 +1287,7 @@ func _paper() -> void:
 	await g.play(Post.Page.new())
 	G.save()
 	if about_me:
-		g.bark(["\"LOCAL MAN.\" I've got a NAME.", "They got it wrong. That's how I know I'm CLOSE.", "My thumb's in the paper. MOTHER! MY THUMB'S IN THE PAPER!", "I'm writing a letter to the editor. It's my ninetieth.", "I'm keeping this one. I'm keeping ALL of them."].pick_random())
+		g.bark(Fresh.of(["\"LOCAL MAN.\" I've got a NAME.", "They got it wrong. That's how I know I'm CLOSE.", "My thumb's in the paper. MOTHER! MY THUMB'S IN THE PAPER!", "I'm writing a letter to the editor. It's my ninetieth.", "I'm keeping this one. I'm keeping ALL of them."]))
 	else:
 		g.bark(_news())
 	if first:

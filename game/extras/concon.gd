@@ -153,7 +153,7 @@ func event(id: String, o := {}) -> float:
 	var b: Dictionary = box().get_or_add("best", {})
 	var was := ribbon(best(id))
 	if k > best(id): b[id] = snappedf(k, 0.001)
-	if ribbon(k) > was: g.ui.toast("Ribbon: " + ["", "YOU CAME", "NOT BAD", "BEST IN SHOW"][ribbon(k)], [ "", ["It's green. Everybody gets a green one. Mine's GREENER.", "Green again. They're going to think it's my COLOR."].pick_random(), ["It's red. It's a real ribbon. It's got a SAFETY PIN.", "Red. That's the color of WARNINGS. They're warning the others.", "It's red, and it's only a bit chewed."].pick_random(), BLUES[(ConGames.LIST.filter(func(q: Array) -> bool: return ribbon(best(q[0])) == 3).size() + 6) % 7] if ribbon(k) == 3 else ""][ribbon(k)], UI.AMBER)
+	if ribbon(k) > was: g.ui.toast("Ribbon: " + ["", "YOU CAME", "NOT BAD", "BEST IN SHOW"][ribbon(k)], [ "", Fresh.of(["It's green. Everybody gets a green one. Mine's GREENER.", "Green again. They're going to think it's my COLOR."]), Fresh.of(["It's red. It's a real ribbon. It's got a SAFETY PIN.", "Red. That's the color of WARNINGS. They're warning the others.", "It's red, and it's only a bit chewed."]), BLUES[(ConGames.LIST.filter(func(q: Array) -> bool: return ribbon(best(q[0])) == 3).size() + 6) % 7] if ribbon(k) == 3 else ""][ribbon(k)], UI.AMBER)
 	return k
 
 
