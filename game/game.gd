@@ -152,13 +152,30 @@ func _ready() -> void:
 	elif robot:
 		G.wipe()
 		begin.call_deferred()
-	else:
+	elif DisplayServer.get_name() == "headless" or get_parent() != get_tree().root: # tests
 		title.call_deferred()
+	else:
+		studio.call_deferred()
 
 
 # ================================================================ title and menus
 
-func title() -> void:
+## Who made it, five seconds long, every time the game is started. The title is ready behind it before it begins, so nothing
+## stutters when it comes into focus. The files in studio/ are the same in all the games: don't change them here.
+func studio() -> void:
+	title(false)
+	ui.black.color.a = 0.0
+	var page := _title
+	page.process_mode = Node.PROCESS_MODE_DISABLED # a stick held down, or a mouse, would move about in it
+	var intro: CanvasLayer = load("res://studio/intro.gd").new()
+	intro.volume_db = Sound._db(Settings.sound)
+	intro.opening.connect(Sound.music.bind("title"))
+	add_child(intro)
+	await intro.done
+	page.process_mode = Node.PROCESS_MODE_INHERIT
+
+
+func title(shown := true) -> void:
 	playing = false
 	busy = 0
 	get_tree().paused = false
@@ -185,13 +202,13 @@ func title() -> void:
 	stage.want_zoom = 17.0
 	stage.zoom = 17.0
 	stage.focus = Vector3(18, 0, 30)
-	Sound.music("title")
+	if shown: Sound.music("title")
 	_hover(Vector3(15.5, 7.2, 27.5))
 	story.tell("")
 	Saves.move_in()
 	_title = TitlePage.new({"rows": _rows(), "left": true, "shade": 0.0})
 	ui.over.add_child(_title)
-	ui.fade(0.0, 1.0)
+	if shown: ui.fade(0.0, 1.0)
 
 
 func _rows() -> Array:
