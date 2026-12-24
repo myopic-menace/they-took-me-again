@@ -50,7 +50,7 @@ static func met() -> Array:
 		elif k.begins_with("w_"): have[k.substr(2)] = 1
 	var s: Story = Game.me.story
 	for k: String in STORY:
-		if not Sandbox.on() and s.at_least(STORY[k]) and G.step_id != STORY[k]: have[k] = 1 # there's no story in the sandbox
+		if s.at_least(STORY[k]) and G.step_id != STORY[k]: have[k] = 1
 	for c: Dictionary in Cases.LIST + Chores.LIST: # and they were in a case, as far as he's got with it
 		var n := int(G.cases.get(c.id, 0))
 		if n == 0: continue
