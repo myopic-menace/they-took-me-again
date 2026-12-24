@@ -55,7 +55,16 @@ func _ready() -> void:
 	g.ui.ask(["It was the government. They came back for the pie. The soup was a cover, and so was the tip.", "Regular Steve. Look at his chin.", "I don't know yet. I'm building up to it.", "Can I have some pie?"])
 	await _snap("ask", 0.6)
 	g.ui.hush()
+	for id: String in ["tenders", "forecast", "tenth"]: # the names, with what he's got beside them
+		G.cases[id] = Cases.find(id).stops.size()
+		g.ui.say(str(Cases.find(id).at).trim_prefix("@"), "Well? What have you got?")
+		g.ui.note(Clues.got(id), Clues.tell(id))
+		g.ui.ask(Ways.options(Cases.find(id)))
+		await _snap("clues_" + id, 0.6)
+		g.ui.hush()
 	g.loose()
+	for q: Dictionary in Cases.LIST.slice(0, 14): G.cases[q.id] = 0
+	await _page(Cases.Files.new(), "files")
 	g.settings()
 	await _snap("settings", 0.4)
 	for q: Array in [["controls", ButtonsPage], ["about", About], ["said_page", Said]]:
