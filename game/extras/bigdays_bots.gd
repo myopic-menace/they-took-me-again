@@ -109,7 +109,7 @@ static func place(key: String, p: Place) -> void:
 	p.put("bleachers", 20.0, 4.6, 0, {}, u("bdb_seats", "The seats", "There's sixty people, on a Saturday, watching a TOASTER. I've never felt so at home."))
 	p.put("vending", 3.0, 8.0, 90, {}, u("bdb_vend", "Vending machine", "I've told it to stay CALM. I've told it it's not its fight."))
 	for q: Array in [[8, 6, "ff8ad0", 1.0], [20, 12, "fff0d0", 1.7], [32, 6, "8ad0ff", 1.0], [8, 21, "ffe0b0", 0.9], [32, 21, "c0a0ff", 0.9], [20, 22, "ffd0a0", 0.9]]: p.put("tube", q[0], q[1], 0, {"lc": q[2], "e": q[3], "r": 9.0}, {"free": true})
-	for q: Array in [[6.0, 28.4], [30.0, 28.4]]: p.put("car", q[0], q[1], 90, {"c": "5a6a7a"}, {"free": true})
+	for q: Array in [[6.0, 28.4], [30.0, 28.4]]: p.put("car", q[0], q[1], 90, {"c": "5a6a7a"})
 
 
 static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
