@@ -829,7 +829,8 @@ class Paper extends Mini:
 		draw_rect(r.grow(6), Color(0, 0, 0, 0.45))
 		draw_rect(r, c)
 
-	func hand(p: Vector2, s: String, px: int, c := INK, w := -1.0) -> void:
+	func hand(p: Vector2, s: String, px: int, c := INK, w := -1.0, tall := 9999.0) -> void: # `tall`: how much room there is for it
+		if tall < 9000.0: px = fit(Kit.hand, s, px, w, tall)
 		draw_multiline_string(Kit.hand, p, s, HORIZONTAL_ALIGNMENT_LEFT, w, px, -1, c)
 
 

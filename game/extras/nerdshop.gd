@@ -886,7 +886,8 @@ class Grade extends Mini:
 			var at := b + Vector2(28 + (i % 3) * 150, 88 + (i / 3) * 62)
 			draw_rect(Rect2(at - Vector2(24, 24), Vector2(48, 48)), Color("8a7a9a"))
 			flaw([Vector2(40, 40), KINDS[i], false], at, 1.2, 1.0)
-			text(at + Vector2(32, 6), ["crease", "thumbprint", "crumbs", "coffee", "tear", "a pen"][i], 18, UI.TEXT)
+			var flaw_name: String = ["crease", "thumbprint", "crumbs", "coffee", "tear", "a pen"][i]
+			text(at + Vector2(32, 6), flaw_name, fit(Kit.ui, flaw_name, 18, 84), UI.TEXT)
 		text(b + Vector2(0, 232), "Found: %d" % flaws.filter(func(f: Array) -> bool: return f[2]).size(), 21, UI.TEXT, Kit.bold)
 		text(b + Vector2(120, 232), "Smudges: %d" % smudges.size(), 21, Color("ff9a8a") if smudges else UI.DIM, Kit.bold)
 		text(b + Vector2(290, 232), "Earned: $%d" % int(o.out.pay), 21, Color("9ad07a"), Kit.bold)
