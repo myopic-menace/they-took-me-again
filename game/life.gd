@@ -113,7 +113,7 @@ const TALKS := {
 		[["Norb", "Do a trick."], ["Clown On A Break", "I'm on my break."], ["Norb", "When does it end?"], ["Clown On A Break", "It started in March."]],
 		[["Clown On A Break", "I'm not sad. This is just how they paint it."]],
 		[["Norb", "How many of you came in that car?"], ["Clown On A Break", "Just me, now. I get the front seat. It's awful."]],
-		[["Clown On A Break", "Kid asked me for a balloon dog. I made him a balloon mortgage."], ["Norb", "Did he like it?"], ["Clown On A Break", "He cried. That's how you know it's accurate."]]],
+		[["Clown On A Break", "Kid asked me for a balloon dog. I made him a balloon mortgage."], ["Norb", "Did he like it?"], ["Clown On A Break", "He cried. He's asked for a copy."]]],
 	"Goldfish Winner": [
 		[["Goldfish Winner", "I won him. His name's Kenneth."], ["Norb", "Why Kenneth?"], ["Goldfish Winner", "He told me."]],
 		[["Goldfish Winner", "Kenneth says you walk like a detective."], ["Norb", "...I LIKE Kenneth."]],
@@ -394,6 +394,16 @@ func _walk(c: Dictionary, dt: float, me: Vector3) -> void:
 	p.turn(atan2(d.x, d.z))
 
 
+## Something's standing in the road this evening: chairs, a truck. Then nobody drives there.
+func _shut(z: float) -> bool:
+	for n: Node3D in place._still.get_children():
+		if absf(n.position.z - z) < 2.6 and not n.is_queued_for_deletion():
+			var s: Vector3 = n.get_meta("size", Vector3.ZERO)
+			var deep := s.x if absf(n.basis.z.x) > 0.7 else s.z
+			if s.y > 0.25 and n.position.y < 1.0 and absf(n.position.z - z) < 0.9 + deep * 0.5: return true
+	return false
+
+
 func _drive(c: Dictionary, dt: float, me: Vector3) -> void:
 	var way: float = c.r[1]
 	if c.n == null:
@@ -402,6 +412,9 @@ func _drive(c: Dictionary, dt: float, me: Vector3) -> void:
 			var x0 := 2.5 if way > 0 else float(c.r[2]) - 2.5
 			if absf(me.x - x0) < 13.0 and absf(me.z - c.r[0]) < 12.0:
 				c.t = 3.0 # not while he is watching the end of the world
+				return
+			if _shut(c.r[0]):
+				c.t = 6.0
 				return
 			c.n = Kit.prop("car", {"c": CARS[randi() % CARS.size()]})
 			place.add_child(c.n)
@@ -424,6 +437,11 @@ func _drive(c: Dictionary, dt: float, me: Vector3) -> void:
 			var a: float = (w.p.position.x - n.position.x) * way
 			if a > 0.0 and a < 5.0 and absf(w.p.position.z - n.position.z) < 1.3:
 				want = 0.0
+	for who: String in place.folk: # and for everybody else
+		var q: Person = place.folk[who]
+		if is_instance_valid(q) and q.visible and absf(q.position.z - n.position.z) < 1.3:
+			var a := (q.position.x - n.position.x) * way
+			if a > 0.0 and a < 5.0: want = 0.0
 	c.v = move_toward(c.v, want, dt * (9.0 if want == 0.0 else 3.0))
 	n.position.x += way * c.v * dt
 	n.visible = place.inside < 0 or place.seen(n.position)
@@ -790,7 +808,7 @@ func happen(id: String) -> void:
 						g.bark("NOTHING TO SEE.", c.n)
 						await g.wait(2.4)
 						c.top = 7.0
-						g.bark("It's got a very nice VOICE. That's how they GET you.")
+						g.bark("It's got a very nice VOICE. I've told it my BIRTHDAY.")
 		"gnome":
 			var n := _bit(Kit.prop("gnome", {}), _near(2.4))
 			n.rotation.y = atan2(me.x - n.position.x, me.z - n.position.z)

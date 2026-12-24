@@ -21,7 +21,7 @@ static func east(p: Place) -> void:
 	p.ground(0, 30, W, 4, ROAD, 7)
 	for i in range(2, W, 6):
 		p.put("zebra", i + 1.0, 32.0, 90, {"w": 0.12, "c": "b8ac5a"}, {"free": true, "s": 0.3})
-	Places.lampposts(p, 28.6, [3.0, 18.4, 35.0, 58.6, 68.0, 90.0])
+	Places.lampposts(p, 28.6, [1.2, 18.4, 35.0, 58.6, 68.0, 90.0])
 	Places.lampposts(p, 35.5, [10.0, 29.4, 48.0, 64.4, 82.0], 180)
 	_beds(p)
 	_motel(p)
@@ -40,7 +40,7 @@ static func east(p: Place) -> void:
 	p.put("bench", 63.2, 28.7, 0)
 	p.put("bin", 34.2, 28.6)
 	p.put("sign", 92.0, 29.0, 0, {"t": "YOU ARE LEAVING\nPUDDING FALLS\n(WHY?)", "w": 2.6, "h": 1.3, "px": 0.28, "y": 1.1}, u("leaving", "Town line", "I've never been past this sign. There's nothing on the other side. I checked the map. It's just more map."))
-	p.put("car", 25.4, 32.9, 90, {"c": "4a6a7a"})
+	p.put("car", 10.4, 26.8, 90, {"c": "4a6a7a"})
 	p.spots.merge({"bus": Vector3(5.6, 0, 29.4), "road": Vector3(18.0, 0, 29.4)})
 
 
@@ -221,7 +221,7 @@ static func _drive_in(p: Place) -> void:
 	p.put("shelf", 45.5, 56.6, 90, {"of": "books", "n": 5}, u("reels", "Film reels", "\"ATTACK OF THE LARGE MAN.\" \"SON OF LARGE MAN.\" \"LARGE MAN GOES TO CAMP.\""))
 	p.put("chair", 48.8, 57.4, 0)
 	p.put("bulb", 47.6, 57.4, 0, {"e": 0.8, "r": 4.0}, {"free": true})
-	p.put("vending", 52.2, 56.0, 0, {"t": "CORN", "c": "a83a2a"}, u("popcorn", "Popcorn machine", "It's just corn. They skipped the pop."))
+	p.put("vending", 50.9, 57.6, 0, {"t": "CORN", "c": "a83a2a"}, u("popcorn", "Popcorn machine", "It's just corn. They skipped the pop."))
 	p.spots.merge({"drivein": Vector3(46.0, 0, 46.6), "booth": Vector3(47.6, 0, 58.2)})
 
 

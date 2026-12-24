@@ -480,6 +480,7 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 			m.size = v(2.0, 0.9, 0.5)
 			m.box(v(0, 0.44, 0.03), v(2.0, 0.06, 0.45), WOOD, 1)
 			m.box(v(0, 0.7, -0.2), v(2.0, 0.5, 0.05), WOOD, 1)
+			for x: float in [-0.97, 0.97]: m.box(v(x, 0.32, 0.0), v(0.07, 0.64, 0.42), WOOD.darkened(0.12), 1).box(v(x, 0.74, -0.18), v(0.08, 0.6, 0.12), WOOD.darkened(0.12), 1)
 		# ---------------------------------------------------------------- farm
 		"cow":
 			m.size = v(0.8, 1.5, 1.8)

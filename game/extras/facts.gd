@@ -16,7 +16,7 @@ const FACTS := [
 	"A day on Venus is longer than its year. That's why nobody finishes anything there.",
 	"There are more fake flamingos than real ones. And the real ones KNOW.",
 	"Scotland's national animal is a unicorn. They had a VOTE. They had all the animals.",
-	"Bananas are slightly radioactive. That's how you know they're ON.",
+	"Bananas are slightly radioactive. It's why they come with a HANDLE.",
 	"You can't hum while you hold your nose. ...Go on. I'll wait.",
 	"A group of crows is a murder. ONE crow is just a person of interest.",
 	"The dot on an \"i\" has a name. It's a TITTLE. I'm allowed to say it. It's science.",

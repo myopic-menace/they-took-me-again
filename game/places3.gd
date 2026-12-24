@@ -102,8 +102,8 @@ static func _near(p: Place) -> void:
 		var x := 1.8 + i * 3.6
 		if x < 19.0 or x > 27.0:
 			p.put("ridge", x, 30.4 + sin(i * 1.7) * 0.4, 0, {"n": i % 7})
-	p.put("ridge", 18.8, 30.4, 0, {"n": 2})
-	p.put("ridge", 27.2, 30.4, 0, {"n": 5})
+	p.put("ridge", 18.0, 30.4, 0, {"n": 2})
+	p.put("ridge", 28.0, 30.4, 0, {"n": 5})
 	p.house("hut", 21, 28, 4, 5, {"c": "9a9080", "p": 9, "roof": "flat", "rc": "6a6458"})
 	p.room("hut", "Staff only", 21, 28, 4, 5, Color("7a766a"), 13, Color("b0a890"), 0)
 	p.door(22, 28, 0, {"id": "staffin", "name": "Staff only", "c": "a83a32", "lock": "\"NEAR SIDE. STAFF ONLY. KEEP IT LOOKING EMPTY.\""})

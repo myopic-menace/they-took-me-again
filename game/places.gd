@@ -98,7 +98,7 @@ static func basement(p: Place) -> void:
 	p.put("bulb", 5.0, 5.0, 0, {}, {"free": true})
 	p.put("boxes", 9.1, 9.2, 0, {"t": "COMICS\nDO NOT\nBREATHE"}, u("comics", "Comics", "First issues, all of them. Second issues are for people who need closure."))
 	p.put("cat", 2.1, 7.6, 40, {}, u("cat", "Commander Biscuits", "Commander Biscuits. He outranks me.", {"y": 0.58, "free": true, "reach": 1.6}))
-	p.put("filing", 8.75, 1.45, 0, {}, u("cabinet", "The Basement Files", "", {"reach": 1.4}))
+	p.put("filing", 8.38, 1.45, 0, {}, u("cabinet", "The Basement Files", "", {"reach": 1.4}))
 	p.put("litter", 14.4, 5.4, 90, {}, u("litter", "Litter box", "Biological evidence. Not the good kind."))
 	p.put("washer", 10.65, 1.45, 0, {}, u("washer", "Washing machine", "It walks across the floor on spin. I've clocked it at two miles an hour."))
 	p.put("workbench", 12.2, 1.45, 0, {}, u("workbench", "Workbench", "Dad's old workbench. He went out for solder in 1994."))
@@ -492,7 +492,7 @@ static func _outskirts(p: Place) -> void:
 				p.block(Vector3(i + 0.5, 0, j + 0.5), Vector3(1, 1, 1))
 	p.put("sign", 33.0, 44.8, 0, {"t": "DUCK POND\nNO DUCKS", "w": 1.7, "h": 0.8, "y": 0.8, "px": 0.26}, u("duckpond", "Duck Pond", "There used to be ducks. Then one night, no ducks. The Sheriff wrote \"MIGRATED (GAS)\"."))
 	p.put("swing", 18.0, 45.4, 0, {}, u("swing", "Swings", "I hold the record. It was not a height record."))
-	p.put("slide", 13.4, 45.6, 0)
+	p.put("slide", 11.2, 46.0, 0)
 	p.put("bench", 22.5, 45.0, 0)
 	p.put("bench", 30.5, 48.6, 180)
 	var trees := [Vector2(9, 46), Vector2(29.0, 45.4), Vector2(24.4, 50.2), Vector2(16.4, 50.0), Vector2(46.8, 45.6), Vector2(46.4, 49.8), Vector2(5.4, 47.6)]
@@ -524,7 +524,7 @@ static func _outskirts(p: Place) -> void:
 	p.put("hydrant", 84.6, 64.4, 0)
 	for x: float in [14.0, 34.0, 62.0, 82.0, 104.0]:
 		p.put("pole", x, 44.4, 0, {"t": "LOST CAT\nMOOD: ALSO\nLOST" if x == 34.0 else ("MISSING:\nMY FAITH IN\nTHE SHERIFF" if x == 82.0 else "")})
-	for q: Array in [[66.0, 41.0, 90, "5a7a8a"], [84.0, 39.0, 270, "8a8a84"], [30.0, 41.0, 90, "a89a7a"], [94.0, 69.0, 90, "6a4a4a"], [38.0, 67.0, 270, "4a6a5a"]]:
+	for q: Array in [[53.0, 47.4, 0, "5a7a8a"], [55.0, 52.8, 180, "a89a7a"], [53.0, 58.2, 0, "6a4a4a"]]: # on Spoon Lane, where nobody drives
 		p.put("car", q[0], q[1], q[2], {"c": q[3]})
 	# trees round the edges, so that the town has an end
 	var rng := RandomNumberGenerator.new()
@@ -534,7 +534,7 @@ static func _outskirts(p: Place) -> void:
 		p.put("pine" if rng.randf() < 0.55 else "tree", at.x, at.y, 0, {"n": i % 5, "s": [0.9, 1.05, 1.2][i % 3]})
 	for i in 26:
 		p.put("pine" if i % 2 else "tree", 2.0 + i * 4.5 + rng.randf() * 2.0, rng.randf_range(72.8, 77.0), 0, {"n": i % 5, "s": 0.95})
-	for q: Vector2 in [Vector2(62, 46), Vector2(70, 45.6), Vector2(78, 46.2), Vector2(88, 46), Vector2(100, 46.4), Vector2(112, 46), Vector2(83.6, 52), Vector2(84.4, 58), Vector2(99.6, 55), Vector2(74.6, 22), Vector2(88.4, 22), Vector2(101.4, 22)]:
+	for q: Vector2 in [Vector2(64.4, 46), Vector2(70, 45.6), Vector2(78, 46.2), Vector2(88, 46), Vector2(100, 46.4), Vector2(112, 46), Vector2(83.6, 52), Vector2(84.4, 58), Vector2(99.6, 55), Vector2(74.6, 22), Vector2(88.4, 22), Vector2(101.4, 22)]:
 		p.put("tree", q.x, q.y, 0, {"n": int(q.x) % 7, "s": 1.0})
 	for i in 18:
 		p.put("bush", rng.randf_range(60, 114), rng.randf_range(45.6, 48.4), 0, {"flowers": ["d87a9a", "e8d05a", "e8e4d8"][i % 3]} if i % 2 else {})

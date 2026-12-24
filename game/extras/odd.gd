@@ -78,7 +78,7 @@ const JOBS := {
 	"w_wanda": ["wash", "Wanda", "BACK OF THE DINER, HON. IT'S GOT A SMELL. IT'S NOT THE PIE.", {"wall": "wanda", "found": "There's a doctor on it. He's having the third PIE."},
 		[["Wanda", "My aunt had something painted back there. Nobody remembers what."], ["Norb", "Somebody ALWAYS remembers. They're just not talking."], ["Wanda", "She ran out of wall, hon. That's all I know."]],
 		[["Wanda", "Well, I'm not putting it back to a nickel."]]],
-	"w_quill": ["wash", "Ms. Quill", "THE NORTH WALL OF THE LIBRARY. QUIETLY.", {"wall": "quill", "found": "That's not a slogan. That's an ORDER."},
+	"w_quill": ["wash", "Ms. Quill", "THE NORTH WALL OF THE LIBRARY. QUIETLY.", {"wall": "quill", "found": "It doesn't say PLEASE."},
 		[["Ms. Quill", "Could you do it quietly?"], ["Norb", "It's a PRESSURE WASHER."], ["Ms. Quill", "Could you do it quietly for a pressure washer?"]],
 		[["Ms. Quill", "The first librarian painted that herself. She only lent out four books."], ["Norb", "In a YEAR?"], ["Ms. Quill", "She got them all back, though."]]],
 	"w_dale": ["wash", "Sheriff Buckley", "OUTSIDE WALL. THERE'S AN OLD POSTER. I'VE BEEN MEANING TO FOLLOW IT UP.", {"wall": "dale", "found": "It wasn't a poster of a CRIMINAL. It was a job."},

@@ -127,7 +127,7 @@ func _hall() -> void:
 
 
 func _raid() -> void:
-	await talk([[null, "alert"], ["Guard", "ATTENTION. ROUTINE ELBOW INSPECTION. EVERYBODY PLEASE HAVE ALL FOUR ELBOWS READY."], ["Norb", "I've got TWO. I've got two, and one of them CLICKS."], ["Guard", "WE WILL NOT BE INSPECTING THE EXHIBITS. THEY HAVE BEEN THROUGH ENOUGH."], ["Norb", "..."], ["Norb", "There's an armchair over there. \"HUMAN AT REST.\" And it's EMPTY."], ["Norb", "I've been training for this my whole LIFE."]])
+	await talk([[null, "alert"], ["Guard", "ATTENTION. ROUTINE ELBOW INSPECTION. EVERYBODY PLEASE HAVE ALL FOUR ELBOWS READY."], ["Norb", "I've got TWO. I've got two, and one of them CLICKS."], ["Guard", "WE WILL NOT BE INSPECTING THE EXHIBITS. THEY HAVE BEEN THROUGH ENOUGH."], ["Norb", "..."], ["Norb", "There's an armchair over there. \"HUMAN AT REST.\" And it's EMPTY."], ["Norb", "I've done ELEVEN YEARS of this. For NOTHING. I'd have done it for a FRAME."]])
 
 
 func _exhibit() -> void:

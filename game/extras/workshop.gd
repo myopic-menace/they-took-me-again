@@ -153,7 +153,7 @@ static func people(p: Place) -> void:
 			if not p.things.has("wsg_key"):
 				p.put("ws_gate", 75.0, 71.6, 0, {}, {"id": "wsg_key", "name": "Stor-Mor Storage", "reach": 1.9})
 				for x: float in [71.9, 72.9, 77.1, 78.1]: p.put("chainlink", x, 71.6)
-				p.put("ws_storsign", 70.0, 72.6, 0)
+				p.put("ws_storsign", 72.1, 72.6, 0)
 				p.put("ws_pipe", 38.25, 54.6, 90, {}, {"id": "wsg_hook", "name": "A drainpipe", "reach": 1.7})
 				p.put("ws_hole", 3.8, 46.0, 0, {}, {"id": "wsg_whistle", "name": "A hole in the hedge", "reach": 1.7})
 				p.put("hedge", 2.1, 46.0, 0)
