@@ -723,19 +723,19 @@ class Desk extends Mini.Computer:
 		elif e.is_action_pressed("g_use"):
 			if not _busy_queue(): _press()
 		elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
-			if shut().has_point(e.position):
+			if shut().has_point(mouse_at(e)):
 				end()
 				return
 			for i in TABS.size():
-				if tab(i).has_point(e.position):
+				if tab(i).has_point(mouse_at(e)):
 					_turn(i - app)
 					return
 			if _busy_queue():
 				for k in 2:
-					if side(k).has_point(e.position): sort((k == 1) != (night == "wires"))
+					if side(k).has_point(mouse_at(e)): sort((k == 1) != (night == "wires"))
 				return
 			for i in _rows():
-				if spot(i).has_point(e.position):
+				if spot(i).has_point(mouse_at(e)):
 					row = i
 					_press()
 					return

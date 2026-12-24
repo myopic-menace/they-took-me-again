@@ -159,7 +159,7 @@ class Line extends Mini:
 				put(i)
 		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 			for i in 4:
-				if box(i).has_point(e.position): put(i)
+				if box(i).has_point(mouse_at(e)): put(i)
 
 	func put(i: int) -> void:
 		if belt.is_empty() or belt[0][0] < 90.0:

@@ -402,7 +402,7 @@ class Pipes extends Mini:
 				at_ = Vector2i(posmod(at_.x + DIRS[k[1]].x, W), posmod(at_.y + DIRS[k[1]].y, H))
 		if e is InputEventMouseMotion:
 			for i in W * H:
-				if cell(Vector2i(i % W, i / W)).has_point(e.position): at_ = Vector2i(i % W, i / W)
+				if cell(Vector2i(i % W, i / W)).has_point(mouse_at(e)): at_ = Vector2i(i % W, i / W)
 		elif Mini.pressed(e):
 			get_viewport().set_input_as_handled()
 			turn_piece()

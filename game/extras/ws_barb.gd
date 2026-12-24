@@ -326,15 +326,15 @@ class Blank extends Workshop.Paper:
 		if e is InputEventMouseButton:
 			if not e.pressed or e.button_index != MOUSE_BUTTON_LEFT: return
 			for i in spots.size():
-				if spots[i].grow(6).has_point(e.position):
+				if spots[i].grow(6).has_point(mouse_at(e)):
 					n = i
 					Sound.play("tick", -8.0)
 			for c: Array in chips:
-				if c[0].grow(3).has_point(e.position):
+				if c[0].grow(3).has_point(mouse_at(e)):
 					gaps[n] = c[1]
 					_changed()
 					if "" in gaps: n = gaps.find("")
-			if done_at().has_point(e.position): check()
+			if done_at().has_point(mouse_at(e)): check()
 		elif e.is_action_pressed("g_right"): n = posmod(n + 1, gaps.size())
 		elif e.is_action_pressed("g_left"): n = posmod(n - 1, gaps.size())
 		elif e.is_action_pressed("g_down"): turn(1)
@@ -348,6 +348,7 @@ class Blank extends Workshop.Paper:
 		return Rect2(area.position + Vector2(640, 474), Vector2(200, 40))
 
 	func _draw() -> void:
+		grow(660)
 		draw_rect(Rect2(Vector2.ZERO, size), Color(0, 0, 0, 0.66))
 		var a := area.position
 		sheet(Rect2(a + Vector2(20, -20), Vector2(840, 550)), Color("f6ecc6"))

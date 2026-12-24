@@ -549,15 +549,16 @@ class Rack extends Workshop.Paper:
 		elif e.is_action_pressed("g_back") or e.is_action_pressed("g_pause"): end(0.0)
 		elif e is InputEventMouseMotion:
 			for i in 6:
-				if _spot(i).has_point(e.position): n = i
+				if _spot(i).has_point(mouse_at(e)): n = i
 		elif Mini.pressed(e):
-			if e is InputEventMouseButton and not _spot(n).has_point(e.position): return
+			if e is InputEventMouseButton and not _spot(n).has_point(mouse_at(e)): return
 			Sound.play("key")
 			end(n + 1.0)
 		else: return
 		get_viewport().set_input_as_handled()
 
 	func _draw() -> void:
+		grow(660)
 		draw_rect(Rect2(Vector2.ZERO, size), Color(0, 0, 0, 0.66))
 		var r := Rect2(area.position + Vector2(30, -10), Vector2(820, 560))
 		draw_rect(r.grow(6), Color(0, 0, 0, 0.45))
@@ -578,7 +579,7 @@ class Rack extends Workshop.Paper:
 			draw_rect(b, tag)
 			if i == n: draw_rect(b.grow(3), UI.AMBER, false, 3.0)
 			hand(b.position + Vector2(12, 26), "%d. %s" % [h.n, "Some Kid" if k == "kid" else h.who if k != "jog" else "Miles"], 20, Color("8a2a2a"), 204)
-			hand(b.position + Vector2(12, 54), HmSits.SITS[k].how, 17, INK, 200)
+			hand(b.position + Vector2(12, 54), HmSits.SITS[k].how, 18, INK, 204)
 			var st := HmSits.stars(k)
 			for d in 3: draw_colored_polygon(_star(b.position + Vector2(170 + d * 18, 110), 8.0), Color("d8942a") if d < st else Color(0, 0, 0, 0.15))
 		middle(Vector2(r.get_center().x, r.end.y + 34), "%s: take the key     %s: leave them" % [Controls.key("use"), Controls.key("back")], 21, UI.DIM)

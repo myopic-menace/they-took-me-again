@@ -602,7 +602,7 @@ class Board extends Mini:
 		var n := ConGames.LIST.size() + 1
 		if e is InputEventMouseMotion:
 			for i in n:
-				if row(i).has_point(e.position): at_ = i
+				if row(i).has_point(mouse_at(e)): at_ = i
 			return
 		if e.is_action_pressed("g_back"): end(-1.0)
 		elif e.is_action_pressed("g_right") or e.is_action_pressed("g_left"): end(99.0)

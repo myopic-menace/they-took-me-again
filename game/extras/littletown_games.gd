@@ -161,7 +161,7 @@ class Points extends Mini:
 		elif e.is_action_pressed("g_down"): i = 2
 		elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 			for k in 3:
-				if (e.position - area.position).distance_to([A, B, C][k]) < 70: i = k
+				if (mouse_at(e) - area.position).distance_to([A, B, C][k]) < 70: i = k
 		if i < 0: return
 		get_viewport().set_input_as_handled()
 		throw(i)
@@ -401,7 +401,7 @@ class Changed extends Mini:
 		if e is InputEventMouseMotion:
 			for i in W * H:
 				for side in 2:
-					if e.position.distance_to(spot(side, i) - Vector2(0, 30)) < 42: cur = Vector2i(i % W, i / W)
+					if mouse_at(e).distance_to(spot(side, i) - Vector2(0, 30)) < 42: cur = Vector2i(i % W, i / W)
 			return
 		if not pressed(e): return
 		get_viewport().set_input_as_handled()
