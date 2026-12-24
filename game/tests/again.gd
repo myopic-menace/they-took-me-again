@@ -20,6 +20,10 @@ func _ready() -> void:
 		await _endless()
 		Game.leave()
 		return
+	if "--pages" in OS.get_cmdline_user_args():
+		await _pages()
+		Game.leave()
+		return
 	if "--plus" in OS.get_cmdline_user_args():
 		await _plus()
 		Game.leave()
@@ -145,3 +149,41 @@ func _plus() -> void:
 	await get_tree().create_timer(2.5).timeout
 	g.ui.advanced.emit()
 	await _snap("plus_recall", 1.0)
+
+
+## What's left to find, and merit badges on a page of The Files.
+func _pages() -> void:
+	G.wipe()
+	g.story.jump("after")
+	G.flags["after_in"] = true
+	G.flags["files"] = true
+	G.place = "basement"
+	g.begin()
+	await get_tree().create_timer(1.5).timeout
+	var n := 0
+	for c: Dictionary in Cases.LIST:
+		n += 1
+		if n % 3 != 0 or Cases.mission(c.id) != "": G.cases[c.id] = -1
+	for i in 9: G.looked["medal_" + Medals.LIST.keys()[i]] = 1
+	G.owned.append_array(["sleuthfedora", "bg_ranger"])
+	G.finds = {"wingnut": 2, "nickel": 5, "key": 1}
+	for k in 12: G.looked["odd_" + Life.ODD[k][0]] = 1
+	Badges.sub("had")["fj"] = {"games": true, "guards": true}
+	Badges.sub("won")["fj"] = {"hands": true, "walked": true, "quick": true}
+	Badges.sub("best")["fj"] = 312.4
+	for c: Dictionary in Cases.LIST:
+		if Cases.mission(c.id).begins_with("fj_"): G.follow = c.id
+	var l := Left.Page.new()
+	g.play(l)
+	await _snap("left", 0.6)
+	l.end()
+	await get_tree().create_timer(0.2).timeout
+	var f := Cases.Files.new()
+	g.play(f)
+	await _snap("badges_files", 0.6)
+	f.scroll = 400.0
+	await _snap("badges_files2", 0.4)
+	f.end()
+	await get_tree().create_timer(0.2).timeout
+	g.dress("pick", "bg_ranger")
+	await _snap("badges_hat", 1.0)

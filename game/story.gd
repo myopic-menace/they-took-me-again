@@ -997,6 +997,7 @@ func target(a := goal_id()) -> Variant:
 
 func caught() -> void:
 	g.lock()
+	Badges.seen()
 	g.stage.shake = 0.3
 	if now.has("caught"):
 		await now.caught.call()

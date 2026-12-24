@@ -329,6 +329,7 @@ func pause() -> void:
 		_shut()
 	Settings.save()
 	var rows: Array = [["Back to it", back], ["Settings", func() -> void: settings()], ["What was said", func() -> void: ui.over.add_child(_awake(Said.new({"back": _shut})))]]
+	if G.did("files") and G.special == "" and G.hero == "Norb": rows.insert(rows.size() - 1, ["What's left to find", func() -> void: ui.over.add_child(_awake(Left.Page.new({"back": _shut})))])
 	if game_on and not game_on.ended and not is_page(game_on):
 		var m_ := game_on
 		rows.insert(1, ["Skip this bit", func() -> void:
@@ -558,6 +559,7 @@ func play(m: Mini) -> float:
 		await _robot.seen("play")
 		m.robot = true
 	var s: float = await m.over
+	Badges.played(m, s, m.robot and not robot)
 	game_on = null
 	m.queue_free()
 	Sound.static_noise(0.0)
