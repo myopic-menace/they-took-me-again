@@ -15,6 +15,7 @@ const MARKS := [ # his bookmarks: [page, what he calls it, from which chapter]
 	["skyeye", "SkyEye, live from Gus's roof", 1],
 	["bidbarn", "BidBarn. DON'T LOOK. You'll bid", 1],
 	["pet", "My tender. FEED HIM", 1],
+	["everbrim", "EVERBRIM ONLINE. I'm somebody in here", 2],
 	["gnomes", "Gnomespotters of Ohio", 2],
 	["debunk", "Brad. Know your enemy", 2],
 	["lonely", "Kindred Skies (for RESEARCH)", 3],
@@ -49,6 +50,13 @@ static func page(id: String) -> Dictionary:
 				["h", "ABOUT ME", "ff6ad5"], ["p", "Name: classified.\nReal name: Norbert.\nAge: old enough to know. Young enough to ask Mom for a ride.\nHeight: with hat.\nLikes: tenders, truth, string.\nDislikes: Dale."],
 				["h", "MY PROOF", "ff6ad5"], ["pic", "blur", 170], ["c", "Fig. 1. A craft. Or my thumb. I've had it looked at. (The thumb.)", "a0a0ff"],
 				["a", "Sign the guestbook", "guest"], ["hr"], ["c", "You are visitor number", "8affc8"], ["count", n], ["c", "(they're all me. hello, me.)", "a0a0ff"]]}
+		"everbrim":
+			return {"url": "www.everbrim-online.web", "bg": "241a30", "ink": "e8dcc0", "b": [
+				["c", "EVERBRIM ONLINE", "f0c860", 44], ["c", "Est. 2003. Eleven races. One of them's Dwarf.", "a89fb4"], ["hr"],
+				["h", "PLAYERS IN THE WORLD RIGHT NOW: 6", "ff9a8a"], ["p", "Thank you for your loyalty!\n\nReminder: the server lives in a closet in Dayton. If it goes quiet, somebody's hung a coat on it."],
+				["a", "LOG IN as Norbius_the_Tall (level 60)", "play:realm"], ["hr"],
+				["h", "NEWS", "f0c860"], ["p", "The last five raids have STILL never been beaten. We've stopped checking.\n\nThe horse has been fixed.\n\nThe horse has been unfixed."],
+				["p", "HELP LINE: ask for Kevin. There's only Kevin.", "a89fb4"]]}
 		"guest":
 			var g := [["h", "GUESTBOOK", "ff6ad5"], ["p", "TruthHound_88: First!\nTruthHound_88: Great site. Very brave.\nTruthHound_88: I agree with the above.\nMOM: HOW DO I GET BACK TO THE RECIPES\nTruthHound_88: MOM. This is a BUSINESS.\nBrad_Debunks: lol nice counter\nBelieverInSurface: HELLO. I AM A NORMAL GUEST. I LIKE YOUR THUMB."]]
 			var s := int(G.looked.get("guest", 0))
@@ -748,6 +756,7 @@ static func play(which: String) -> Mini:
 		"bid1": return Bid.new({"id": "won_string", "what": "BOX OF STRING (MIXED)", "pic": "pie", "start": 4, "wild": 0.8})
 		"bid2": return Bid.new({"id": "won_rock", "what": "\"MOON ROCK\"", "pic": "saucer", "start": 14, "wild": 1.2})
 		"forum": return Forum.Desk.new({})
+		"realm": return Realm.Hall.new({})
 		"snipe": return Bid.new({"id": "", "what": "STRATOLINER, 1958. ONE OWNER. ONE HEAD", "pic": "fedora", "start": 38, "wild": 1.0, "cursed": true})
 	return Mini.new()
 
