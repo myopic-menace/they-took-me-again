@@ -938,6 +938,8 @@ func _process(dt: float) -> void:
 		G.flags["files"] = true
 		var more := false
 		for k in only:
+			if G.did("case_" + k) or int(G.cases.get(k, 0)) < 0: continue
+			for q: String in Cases.find(k).get("needs", []): G.cases[q] = -1 # whatever it waits for is done
 			if not Cases.next(k).is_empty():
 				G.follow = k
 				more = true
