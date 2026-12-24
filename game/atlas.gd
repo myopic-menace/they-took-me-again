@@ -85,7 +85,7 @@ func _input(e: InputEvent) -> void:
 	elif page == 1 and (e.is_action_pressed("g_left") or e.is_action_pressed("g_up")): at_ = go(-1)
 	elif page == 1 and e is InputEventMouseMotion:
 		for i in WORLD.size():
-			if known(WORLD[i][0]) and e.position.distance_to(area.position + WORLD[i][2]) < 34: at_ = i
+			if known(WORLD[i][0]) and mouse_at(e).distance_to(area.position + WORLD[i][2]) < 34: at_ = i
 	elif page == 0 and e.is_action_pressed("g_use") and Game.me.shortcuts():
 		off = true
 		Sound.play("whoosh", -6.0)

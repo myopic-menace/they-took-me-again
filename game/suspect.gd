@@ -127,7 +127,7 @@ func _hall() -> void:
 
 
 func _raid() -> void:
-	await talk([[null, "alarm"], ["Guard", "ATTENTION. ROUTINE ELBOW INSPECTION. EVERYBODY PLEASE HAVE ALL FOUR ELBOWS READY."], ["Norb", "I've got TWO. I've got two, and one of them CLICKS."], ["Guard", "WE WILL NOT BE INSPECTING THE EXHIBITS. THEY HAVE BEEN THROUGH ENOUGH."], ["Norb", "..."], ["Norb", "There's an armchair over there. \"HUMAN AT REST.\" And it's EMPTY."], ["Norb", "I've been training for this my whole LIFE."]])
+	await talk([[null, "alert"], ["Guard", "ATTENTION. ROUTINE ELBOW INSPECTION. EVERYBODY PLEASE HAVE ALL FOUR ELBOWS READY."], ["Norb", "I've got TWO. I've got two, and one of them CLICKS."], ["Guard", "WE WILL NOT BE INSPECTING THE EXHIBITS. THEY HAVE BEEN THROUGH ENOUGH."], ["Norb", "..."], ["Norb", "There's an armchair over there. \"HUMAN AT REST.\" And it's EMPTY."], ["Norb", "I've been training for this my whole LIFE."]])
 
 
 func _exhibit() -> void:
@@ -159,7 +159,7 @@ func _exhibit() -> void:
 	await talk([["Little Vleem", "YOU BLINKED."], ["Norb", "..."], ["Little Vleem", "ARE YOU REAL?"]])
 	var i := await pick("exhibit", ["\"No.\"", "\"Are YOU?\"", "\"It's a TRILBY.\""])
 	await talk([[["Little Vleem", "OKAY."], ["Little Vleem", "I AM NOT SUPPOSED TO TALK TO REAL ONES. SO THAT IS GOOD."]], [["Little Vleem", "I THINK SO. I HAVE A LUNCHBOX."], ["Norb", "That's better proof than I'VE got."]], [["Little Vleem", "I KNOW. THE BRIM IS NARROW."], ["Norb", "...You're going to go FAR, kid."]]][i])
-	await talk([["Little Vleem", "THERE IS A SLOT. IT SAYS \"PLEASE GIVE\"."], [null, "coins"], ["Little Vleem", "THAT IS FOR YOUR LUNCH."], ["Norb", "..."], ["Norb", "I did a whole shift for Wanda, for eleven dollars. This one, I did SITTING DOWN."], ["Norb", "Right. Mild Street. There WAS a Mild Street. It just wasn't on MY map."]])
+	await talk([["Little Vleem", "THERE IS A SLOT. IT SAYS \"PLEASE GIVE\"."], [null, "item"], ["Little Vleem", "THAT IS FOR YOUR LUNCH."], ["Norb", "..."], ["Norb", "I did a whole shift for Wanda, for eleven dollars. This one, I did SITTING DOWN."], ["Norb", "Right. Mild Street. There WAS a Mild Street. It just wasn't on MY map."]])
 	g.norb.pose = "stand"
 	g.norb.position = Vector3(17.6, 0, 19.0)
 	s.done("exhibited")

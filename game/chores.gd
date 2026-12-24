@@ -167,12 +167,12 @@ class Page extends Mini:
 			at_ = clampi(at_ + (1 if e.button_index == MOUSE_BUTTON_WHEEL_DOWN else -1), 0, n - 1)
 		elif e is InputEventMouseMotion:
 			for i in n:
-				if on_page(i) and row(i).has_point(e.position): at_ = i
+				if on_page(i) and row(i).has_point(mouse_at(e)): at_ = i
 		elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 			for k in 2:
-				if tab(k).has_point(e.position) and shop != (k == 1): flip_page()
+				if tab(k).has_point(mouse_at(e)) and shop != (k == 1): flip_page()
 			for i in n:
-				if on_page(i) and row(i).has_point(e.position):
+				if on_page(i) and row(i).has_point(mouse_at(e)):
 					at_ = i
 					choose()
 
@@ -225,6 +225,7 @@ class Page extends Mini:
 		G.save()
 
 	func _draw() -> void:
+		grow(640)
 		draw_rect(Rect2(Vector2.ZERO, size), Color(0, 0, 0, 0.62))
 		draw_rect(area.grow(6), Color("8a6a4a"))
 		draw_rect(area, Color("f0ead6"))

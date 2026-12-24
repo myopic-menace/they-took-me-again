@@ -352,7 +352,7 @@ class Rush extends Mini:
 		if e is InputEventMouseMotion or (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT):
 			for i in 3:
 				for k in int(q[4]):
-					if cell(i, k).has_point(e.position):
+					if cell(i, k).has_point(mouse_at(e)):
 						tray = i
 						at_[i] = k
 						if e is InputEventMouseButton: put(i, k)

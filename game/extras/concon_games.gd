@@ -354,7 +354,7 @@ class Tote extends Mini:
 	func _input(e: InputEvent) -> void:
 		if ended or t < 0.6 or (e is InputEventKey and e.echo): return
 		if e is InputEventMouseMotion:
-			cur = Vector2i(((e.position - grid().position) / 62.0).floor())
+			cur = Vector2i(((mouse_at(e) - grid().position) / 62.0).floor())
 			shift(Vector2i.ZERO)
 			return
 		if e is InputEventMouseButton and e.pressed:
@@ -363,11 +363,11 @@ class Tote extends Mini:
 			elif e.button_index == MOUSE_BUTTON_WHEEL_UP: cycle(-1)
 			elif e.button_index == MOUSE_BUTTON_LEFT:
 				for i in bits.size():
-					if bits[i].at == null and slot(i).has_point(e.position):
+					if bits[i].at == null and slot(i).has_point(mouse_at(e)):
 						hand = i
 						Sound.play("pick", -8.0)
 						return
-				if grid().has_point(e.position): _use()
+				if grid().has_point(mouse_at(e)): _use()
 			return
 		if e.is_action_pressed("g_next"): cycle(1)
 		elif e.is_action_pressed("g_prev"): cycle(-1)
@@ -539,12 +539,12 @@ class Comment extends Mini:
 			if absf(x - 440) > 60: draw_circle(a + Vector2(x, 338 + (i % 3) * 6), 24, Color("241f2a")); draw_rect(Rect2(a + Vector2(x - 34, 352 + (i % 3) * 6), Vector2(68, 20)), Color("241f2a"))
 		ConGames.norb(self, a + Vector2(440, 398), 0.9)
 		draw_line(a + Vector2(476, 392), a + Vector2(466, 306), Color("a8a8b0"), 5); draw_circle(a + Vector2(466, 304), 9, Color("3a3a42"))
-		var box := Rect2(a + Vector2(30, 378), Vector2(820, 96))
+		var box := Rect2(a + Vector2(30, 372), Vector2(820, 96))
 		draw_rect(box, Color(0.05, 0.05, 0.06, 0.95)); draw_rect(box, UI.GREEN if held else UI.LINE, false, 2)
 		var words := SPEECH.left(int(n))
 		draw_multiline_string(Kit.ui, box.position + Vector2(14, 28), words.right(190) if words.length() > 190 else words, HORIZONTAL_ALIGNMENT_LEFT, 790, 22, 3, UI.TEXT)
-		bar(a + Vector2(30, 482), 380, n / SPEECH.length(), UI.GREEN)
-		text(a + Vector2(420, 497), "the comment", 18, UI.DIM)
+		bar(a + Vector2(30, 474), 380, n / SPEECH.length(), UI.GREEN)
+		text(a + Vector2(420, 489), "the comment", 18, UI.DIM)
 		for i in most(): draw_circle(a + Vector2(850 - i * 28, 32), 9, RED if i < strikes else Color("2a2e30"))
 		text(a + Vector2(590, 40), "her patience", 19, UI.DIM)
 		if flash > 0.0: ConGames.bubble(self, a + Vector2(440, 96), LOOKS[look] if held or state != 0 else OTHERS[strikes % 3], RED, 26)
@@ -800,12 +800,12 @@ class Quiz extends Mini:
 		if state != 1: return
 		if e is InputEventMouseMotion:
 			for i in 4:
-				if box(i).has_point(e.position) and not gone.has(i): pick = i
+				if box(i).has_point(mouse_at(e)) and not gone.has(i): pick = i
 			return
 		if e.is_action_pressed("g_down"): _go(1)
 		elif e.is_action_pressed("g_up"): _go(-1)
 		elif pressed(e):
-			if e is InputEventMouseButton and not box(pick).has_point(e.position): return
+			if e is InputEventMouseButton and not box(pick).has_point(mouse_at(e)): return
 			_answer(pick)
 		else: return
 		get_viewport().set_input_as_handled()
@@ -922,10 +922,10 @@ class Costume extends Mini:
 		if ended or t < 0.5 or (e is InputEventKey and e.echo): return
 		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 			for i in 5:
-				if row(i).has_point(e.position):
+				if row(i).has_point(mouse_at(e)):
 					at_ = i
 					if i == 4: _show()
-					else: _turn(-1 if e.position.x < row(i).get_center().x else 1)
+					else: _turn(-1 if mouse_at(e).x < row(i).get_center().x else 1)
 			return
 		if e.is_action_pressed("g_down"): at_ = (at_ + 1) % 5
 		elif e.is_action_pressed("g_up"): at_ = (at_ + 4) % 5

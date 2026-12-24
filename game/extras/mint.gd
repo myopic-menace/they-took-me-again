@@ -806,9 +806,9 @@ class Binder extends Mini:
 		elif e.is_action_pressed("g_prev"): at_ = maxi(0, page - 1) * 12
 		elif e is InputEventMouseMotion:
 			for i in 12:
-				if spot(i).has_point(e.position): at_ = page * 12 + i
+				if spot(i).has_point(mouse_at(e)): at_ = page * 12 + i
 			return
-		elif e.is_action_pressed("g_use") or (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT and spot(at_ % 12).has_point(e.position)):
+		elif e.is_action_pressed("g_use") or (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT and spot(at_ % 12).has_point(mouse_at(e))):
 			if t > 0.3: go()
 			get_viewport().set_input_as_handled()
 			return
@@ -878,15 +878,15 @@ class Loupe extends Mini:
 	func _input(e: InputEvent) -> void:
 		if ended or t < 0.3: return
 		if e is InputEventMouseMotion:
-			lens = (e.position - area.position).clamp(Vector2(40, 60), Vector2(430, 480))
+			lens = (mouse_at(e) - area.position).clamp(Vector2(40, 60), Vector2(430, 480))
 			for i in 2:
-				if button(i).has_point(e.position):
+				if button(i).has_point(mouse_at(e)):
 					asking = true
 					at_ = i
 			return
 		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 			for i in 2:
-				if button(i).has_point(e.position): say(i)
+				if button(i).has_point(mouse_at(e)): say(i)
 			return
 		if e.is_action_pressed("g_back"):
 			if asking: asking = false
@@ -1051,14 +1051,14 @@ class Duel extends Mini:
 			return
 		if e is InputEventMouseMotion:
 			for i in hand.size():
-				if spot(i).has_point(e.position) and stage_ == 0: at_ = i
+				if spot(i).has_point(mouse_at(e)) and stage_ == 0: at_ = i
 			for i in 3:
-				if stage_ == 1 and pick(i).has_point(e.position): stat = i
+				if stage_ == 1 and pick(i).has_point(mouse_at(e)): stat = i
 			return
 		if stage_ == 0:
 			if e.is_action_pressed("g_right"): at_ = (at_ + 1) % hand.size()
 			elif e.is_action_pressed("g_left"): at_ = (at_ + hand.size() - 1) % hand.size()
-			elif e.is_action_pressed("g_use") or (click and spot(at_).has_point(e.position)):
+			elif e.is_action_pressed("g_use") or (click and spot(at_).has_point(mouse_at(e))):
 				if call_ >= 0: _put(hand[at_])
 				elif twist() == "one": _put([hand[at_], 1])
 				else: stage_ = 1
@@ -1067,7 +1067,7 @@ class Duel extends Mini:
 		else:
 			if e.is_action_pressed("g_down"): stat = (stat + 1) % 3
 			elif e.is_action_pressed("g_up"): stat = (stat + 2) % 3
-			elif e.is_action_pressed("g_use") or (click and pick(stat).has_point(e.position)): _put([hand[at_], stat])
+			elif e.is_action_pressed("g_use") or (click and pick(stat).has_point(mouse_at(e))): _put([hand[at_], stat])
 			elif e.is_action_pressed("g_back"): stage_ = 0
 			else: return
 		get_viewport().set_input_as_handled()
@@ -1106,9 +1106,10 @@ class Duel extends Mini:
 				draw_rect(pick(i), UI.GREEN if on else UI.LINE, false, 2)
 				text(pick(i).position + Vector2(18, 33), "%s: %d" % [STATS_[i], value(hand[at_], i)], 25, UI.TEXT if on else UI.DIM)
 		else:
-			middle(area.position + Vector2(540, 150), "%s calls" % o.who if call_ >= 0 else "Your call.", 26, UI.DIM)
-			if call_ >= 0: middle(area.position + Vector2(540, 204), STATS_[call_].to_upper() + "!", 48, UI.AMBER, Kit.title)
-			middle(area.position + Vector2(540, 246), "Answer it. Or throw away your worst one." if call_ >= 0 else "Lead with something they can't beat.", 21, UI.DIM)
+			middle(area.position + Vector2(480, 150), "%s calls" % o.who if call_ >= 0 else "Your call.", 26, UI.DIM)
+			if call_ >= 0: middle(area.position + Vector2(480, 204), STATS_[call_].to_upper() + "!", 48, UI.AMBER, Kit.title)
+			middle(area.position + Vector2(480, 246), "Answer it. Or throw away your worst one." if call_ >= 0 else "Lead with something they can't beat.", 21, UI.DIM)
+		if stage_ < 2 and at_ < hand.size(): Mint.card(self, area.position + Vector2(676, 52), 1.2, hand[at_]) # big enough to read
 		for i in hand.size():
 			var on := i == at_ and stage_ < 2
 			Mint.card(self, spot(i).position - Vector2(0, 14 if on else 0), 0.76, hand[i])

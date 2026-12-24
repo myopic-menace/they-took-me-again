@@ -726,7 +726,7 @@ class Still extends Mini:
 			var x := signf(push)
 			for i in 3: draw_line(foot + Vector2(-x * (190 - i * 26), -130 + i * 12), foot + Vector2(-x * (140 - i * 26), -130 + i * 12), Color(1, 1, 1, 0.6), 4)
 		if float(o.long) > 0.0: bar(r.position + Vector2(24, 396), 300, stood / float(o.long), UI.GREEN)
-		text(r.position + Vector2(24 if float(o.long) == 0.0 else 336, 412), "%.1f seconds" % stood, 24, Color.WHITE, Kit.bold)
+		text(r.position + Vector2(24, 412 if float(o.long) == 0.0 else 386), "%.1f seconds" % stood, 24, Color.WHITE, Kit.bold)
 
 
 # ================================================================ the draw

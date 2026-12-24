@@ -160,10 +160,10 @@ class Form extends Mini:
 			var hit := false
 			for k in 2:
 				for i in 8:
-					if row(k, i).has_point(e.position):
+					if row(k, i).has_point(mouse_at(e)):
 						side = k; at_ = i; hit = true
 			for i in 3:
-				if low(i).has_point(e.position):
+				if low(i).has_point(mouse_at(e)):
 					side = 2; at_ = i; hit = true
 			if e is InputEventMouseMotion or not hit:
 				return

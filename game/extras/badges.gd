@@ -20,6 +20,7 @@ const LIST := {
 	"quick": ["AHEAD OF HIMSELF", "Beat his own best time.", "Faster than last time. Last time's FURIOUS."]}
 const GOOD := 0.8 # how well is well
 const WATCHED := ["fj", "cu"] # the missions with somebody to hide from
+const KEEPS := ["badges"] # they come along when he starts the story again
 const IDLE := ["dc", "lk"] # and the ones with no small games
 
 

@@ -335,7 +335,7 @@ class Cups extends Mini:
 		if ended or phase != "pick":
 			return
 		if e is InputEventMouseMotion:
-			pick = clampi(int((e.position.x - area.position.x - 140) / 200), 0, 2)
+			pick = clampi(int((mouse_at(e).x - area.position.x - 140) / 200), 0, 2)
 		elif e.is_action_pressed("ui_left") or e.is_action_pressed("g_left"):
 			pick = maxi(0, pick - 1)
 		elif e.is_action_pressed("ui_right") or e.is_action_pressed("g_right"):

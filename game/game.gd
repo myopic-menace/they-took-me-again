@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs the game: moves Norb, finds what he can use, keeps the guards honest, and gives the story its verbs.
 
-const VERSION := "0.43.0"
+const VERSION := "0.44.0"
 const ZOOM := {"court": 11.5, "ohioland": 12.5, "museum": 12.5, "quest": 13.0, "airport": 13.0, "sim": 12.5, "noir": 10.5, "lint": 12.0, "plant": 12.5, "basement": 10.0, "noelbase": 10.0, "pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "fair": 14.0, "lanes89": 13.0, "dream": 11.5, "school": 12.5, "noel": 12.5, "noelroof": 13.0, "under": 12.0, "ship": 12.0, "audit": 14.0}
 static var me: Game
 
@@ -589,10 +589,13 @@ func play(m: Mini) -> float:
 	m.robot = robot
 	if not robot and not is_page(m): m.hold_on(0.7)
 	ui.over.add_child(m)
+	if not robot and not is_page(m) and not G.did("stuck_tip"): _stuck(m)
 	if robot:
 		m.t = 1.5
 		m.robot = false
+		m.set_process_input(false) # what was pressed in the last one doesn't count
 		await _robot.seen("play")
+		m.set_process_input(true)
 		if _robot.clumsy and not is_page(m): _robot.flail(m)
 		else: m.robot = true
 	var s: float = await m.over
@@ -602,6 +605,25 @@ func play(m: Mini) -> float:
 	Sound.static_noise(0.0)
 	loose()
 	return s
+
+
+## More than a minute at one small game: say, once ever, that there's a way past it.
+func _stuck(m: Mini, secs := 75.0) -> void:
+	await get_tree().create_timer(secs, false).timeout
+	if not is_instance_valid(m) or m.ended or m != game_on or G.did("stuck_tip"): return
+	G.flags["stuck_tip"] = true
+	var p := ui.panel(Color(0.045, 0.045, 0.055, 0.94), UI.AMBER, 9)
+	p.add_child(ui.words("Stuck? Press %s and choose Skip this bit. The story carries on just the same." % Controls.key("pause"), 22, UI.AMBER, Kit.bold))
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	m.add_child(p)
+	p.reset_size()
+	p.position = Vector2((m.size.x - p.size.x) / 2.0, 22.0)
+	p.modulate.a = 0.0
+	var tw := p.create_tween()
+	tw.tween_property(p, "modulate:a", 1.0, 0.3)
+	tw.tween_interval(9.0)
+	tw.tween_property(p, "modulate:a", 0.0, 0.6)
+	tw.tween_callback(p.queue_free)
 
 
 ## The Board and the case files, two sides of one folder.

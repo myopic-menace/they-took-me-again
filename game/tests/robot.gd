@@ -399,6 +399,7 @@ func flail(m: Mini) -> void:
 		await get_tree().process_frame
 		n += 1
 	for a: String in keys: Input.action_release(a)
+	stuck = 0.0 # he's getting nowhere, but he's getting there: at the swap meet it can take a few goes
 	print("CLUMSY %s: %s after %d s, %.2f" % [what, "over" if n < 30 * 60 else "skipped", n / 30.0, score[0]])
 
 

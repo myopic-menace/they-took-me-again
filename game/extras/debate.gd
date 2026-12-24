@@ -7,7 +7,7 @@ const SIGH := 0
 const WELL := 1
 const NOTE := 2
 const HAT := 3
-const MOVES := [["SIGH", "+2 breath. The next \"well\" hits harder"], ["WELL, ACTUALLY", "2 breath. The big one"], ["FOOTNOTE", "1 breath. Makes everything after it sharper"], ["TIP THE HAT", "Dignity. Takes the edge off anything"]]
+const MOVES := [["SIGH", "+2 breath. Next \"well\" is harder"], ["WELL, ACTUALLY", "2 breath. The big one"], ["FOOTNOTE", "1 breath. The rest gets sharper"], ["TIP THE HAT", "Dignity. Softens anything"]]
 const KEYS := ["g_left", "g_up", "g_right", "g_down"]
 const LETTER := ["S", "W", "F", "H"]
 
@@ -811,7 +811,7 @@ class Duel extends Mini:
 			end(-1.0)
 		elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 			for k in 4:
-				if slot(k).has_point(e.position):
+				if slot(k).has_point(mouse_at(e)):
 					answer(k)
 					return
 			if stage_ == 1: hold = 0.0
@@ -820,7 +820,7 @@ class Duel extends Mini:
 
 	func slot(k: int) -> Rect2:
 		var w := minf(290.0, (size.x - 60.0) / 4.0 - 10.0)
-		return Rect2(size.x / 2 + (k - 2) * (w + 10.0) + 5.0, size.y - 86, w, 62)
+		return Rect2(size.x / 2 + (k - 2) * (w + 10.0) + 5.0, size.y - 88, w, 66)
 
 	func _hatrow(at: Vector2, n: int, of: int, col: Color, right := false) -> void:
 		for i in of:
@@ -854,7 +854,7 @@ class Duel extends Mini:
 		draw_rect(Rect2(0, 0, size.x, 74), dark)
 		draw_line(Vector2(0, 74), Vector2(size.x, 74), UI.LINE, 2)
 		middle(Vector2(size.x / 2, 34), str(top.it), 25, UI.AMBER, Kit.bold)
-		middle(Vector2(size.x / 2, 60), words.note if words.note != "" else "A stranger. No notes.", 18, UI.DIM)
+		middle(Vector2(size.x / 2, 60), words.note if words.note != "" else "A stranger. No notes.", 20, UI.DIM)
 		text(Vector2(24, 30), "HIS DIGNITY", 19, UI.GREEN.lerp(Color.RED, hurt[0]), Kit.bold)
 		_hatrow(Vector2(34, 56), dignity, best, UI.GREEN.lerp(Color("ff5a4a"), hurt[0]))
 		var name_ := (who + "'S PATIENCE").to_upper()
@@ -864,7 +864,7 @@ class Duel extends Mini:
 		var head := Vector2(size.x * 0.66, 150)
 		if online: head = Vector2(size.x / 2 + 210, 192)
 		if is_instance_valid(them) and Game.me: head = Game.me.stage.to_screen(them.position + Vector3(0, 2.25, 0))
-		head = head.clamp(Vector2(220, 172), Vector2(size.x - 420, size.y - 330))
+		head = head.clamp(Vector2(400, 172), Vector2(size.x - 430, size.y - 350))
 		if stage_ == 0 and t > 0.5:
 			var tell: String = DOES[plan[0]][0] if plain(0) else "???"
 			var w := Kit.bold.get_string_size(tell, HORIZONTAL_ALIGNMENT_LEFT, -1, 24).x + 36
@@ -874,23 +874,24 @@ class Duel extends Mini:
 			middle(r.get_center() + Vector2(0, 8), tell, 24, Color("ffd8b0"), Kit.bold)
 			if plain(1):
 				var next_ := "then: " + str(DOES[plan[1]][0]).to_lower()
-				var long := Kit.ui.get_string_size(next_, HORIZONTAL_ALIGNMENT_LEFT, -1, 18).x + 20
-				draw_rect(Rect2(r.get_center() + Vector2(-long / 2, 20), Vector2(long, 25)), dark)
-				middle(r.get_center() + Vector2(0, 38), next_, 18, UI.TEXT)
+				var long := Kit.ui.get_string_size(next_, HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x + 20
+				draw_rect(Rect2(r.get_center() + Vector2(-long / 2, 20), Vector2(long, 27)), dark)
+				middle(r.get_center() + Vector2(0, 39), next_, 20, UI.TEXT)
 		# what's been said
 		var b := Rect2(size.x / 2 - 460, size.y - 226, 920, 126)
 		draw_rect(b, dark)
 		draw_rect(b, UI.LINE, false, 2)
+		var past := maxf(196.0, Kit.bold.get_string_size(who + ":", HORIZONTAL_ALIGNMENT_LEFT, -1, 21).x + 34.0)
 		text(b.position + Vector2(20, 32), who + ":", 21, Color("ffb070"), Kit.bold)
-		_wrap(b.position + Vector2(196, 32), 706, their_line, 23, UI.TEXT if stage_ == 0 else UI.DIM, Kit.pc if online else Kit.ui, 2)
+		_wrap(b.position + Vector2(past, 32), 902 - past, their_line, 23, UI.TEXT if stage_ == 0 else UI.DIM, Kit.pc if online else Kit.ui, 2)
 		if his_line != "":
 			text(b.position + Vector2(20, 92), ("TruthHound_88" if online else "Norb") + ":", 21, UI.GREEN, Kit.bold)
-			_wrap(b.position + Vector2(196, 92), 706, his_line, 23, UI.TEXT, Kit.pc if online else Kit.ui, 2)
+			_wrap(b.position + Vector2(past, 92), 902 - past, his_line, 23, UI.TEXT, Kit.pc if online else Kit.ui, 2)
 		elif stage_ == 0 and secs < 90.0:
 			bar(b.position + Vector2(196, 88), 706, left, UI.GREEN if left > 0.35 else Color("ff6a5a"))
 		if news != "":
 			var w := Kit.title.get_string_size(news, HORIZONTAL_ALIGNMENT_LEFT, -1, 38).x + 50
-			var at := Vector2(size.x / 2, b.position.y - 22)
+			var at := Vector2(size.x / 2, b.position.y - 56)
 			draw_rect(Rect2(at - Vector2(w / 2, 38), Vector2(w, 52)), Color(0, 0, 0, 0.72))
 			middle(at, news, 38, news_c, Kit.title)
 		# breath, and how sharp he is
@@ -909,18 +910,18 @@ class Duel extends Mini:
 			draw_rect(r, UI.AMBER if shows else UI.GREEN if can else Color("3a3e40"), false, 2)
 			middle(r.position + Vector2(r.size.x / 2 + 11, 27), MOVES[k][0], 23, UI.TEXT if can else UI.DIM, Kit.bold)
 			_arrow(r.position + Vector2(r.size.x / 2 - 10 - Kit.bold.get_string_size(MOVES[k][0], HORIZONTAL_ALIGNMENT_LEFT, -1, 23).x / 2, 19), k, UI.AMBER if can else UI.DIM)
-			middle(r.position + Vector2(r.size.x / 2, 50), makes[2] if shows else MOVES[k][1], 14 if not shows else 16, UI.AMBER if shows else UI.DIM)
+			middle(r.position + Vector2(r.size.x / 2, 54), makes[2] if shows else MOVES[k][1], 20, UI.AMBER if shows else UI.DIM)
 		# the combos he knows, and how far along each one is
 		var known := COMBOS.filter(func(q: Array) -> bool: return Debate.knows(q[0]))
-		var x := size.x - 292
+		var x := size.x - 296
 		var y := 92.0
-		draw_rect(Rect2(x - 12, y, 292, 34 + COMBOS.size() * 25), Color(0.045, 0.045, 0.055, 0.8))
-		text(Vector2(x, y + 24), "COMBOS  %d of %d" % [known.size(), COMBOS.size()], 18, UI.DIM, Kit.bold)
+		draw_rect(Rect2(x - 12, y, 296, 34 + COMBOS.size() * 27), Color(0.045, 0.045, 0.055, 0.8))
+		text(Vector2(x, y + 24), "COMBOS  %d of %d" % [known.size(), COMBOS.size()], 20, UI.DIM, Kit.bold)
 		for i in COMBOS.size():
 			var q: Array = COMBOS[i]
-			var yy := y + 50 + i * 25
+			var yy := y + 50 + i * 27
 			if not Debate.knows(q[0]):
-				text(Vector2(x, yy), "?  ?  ?", 17, Color(1, 1, 1, 0.22), Kit.bold)
+				text(Vector2(x, yy), "?  ?  ?", 19, Color(1, 1, 1, 0.22), Kit.bold)
 				continue
 			var on := 0
 			for n in [2, 1]:
@@ -928,20 +929,20 @@ class Duel extends Mini:
 					on = n
 					break
 			for j in 3:
-				var c := Rect2(x + j * 23, yy - 15, 20, 20)
+				var c := Rect2(x + j * 22, yy - 15, 20, 20)
 				draw_rect(c, UI.AMBER if j < on else Color("33383c"))
 				_arrow(c.get_center(), q[1][j], Color("1a1408") if j < on else UI.TEXT)
-			text(Vector2(x + 76, yy), (q[2] as String).capitalize(), 16, UI.AMBER if on > 0 else UI.DIM)
-		if o.has("round"): text(Vector2(24, 276), "ROUND %d" % int(o.round), 22, UI.AMBER, Kit.bold)
-		draw_rect(Rect2(12, 92, 262, 158), Color(0.045, 0.045, 0.055, 0.8))
-		text(Vector2(24, 116), "WHAT WORKS ON WHAT", 18, UI.DIM, Kit.bold)
+			text(Vector2(x + 72, yy), (q[2] as String).capitalize(), 19, UI.AMBER if on > 0 else UI.DIM)
+		if o.has("round"): text(Vector2(24, 296), "ROUND %d" % int(o.round), 22, UI.AMBER, Kit.bold)
+		draw_rect(Rect2(12, 92, 284, 178), Color(0.045, 0.045, 0.055, 0.8))
+		text(Vector2(24, 116), "WHAT WORKS ON WHAT", 20, UI.DIM, Kit.bold)
 		for i in 4:
 			var kind: String = ["ask", "story", "shrug", "dig"][i]
 			var lit: bool = stage_ == 0 and plan[0] == kind and plain(0)
-			text(Vector2(24, 140 + i * 22), ["A question", "A story", "A shrug", "Personal"][i], 17, UI.TEXT if lit else UI.DIM)
-			_arrow(Vector2(134, 134 + i * 22), DOES[kind][1], UI.AMBER if lit else UI.DIM)
-			text(Vector2(150, 140 + i * 22), ["Footnote", "Well, actually", "Sigh", "Tip the hat"][i], 17, UI.AMBER if lit else UI.DIM)
-		text(Vector2(24, 238), "%s: read on   %s: walk away" % [Controls.key("use"), Controls.key("back")], 16, UI.TEXT)
+			text(Vector2(24, 144 + i * 26), ["A question", "A story", "A shrug", "Personal"][i], 20, UI.TEXT if lit else UI.DIM)
+			_arrow(Vector2(142, 137 + i * 26), DOES[kind][1], UI.AMBER if lit else UI.DIM)
+			text(Vector2(160, 144 + i * 26), ["Footnote", "Well, actually", "Sigh", "Tip the hat"][i], 20, UI.AMBER if lit else UI.DIM)
+		text(Vector2(24, 256), "%s: read on   %s: walk away" % [Controls.key("use"), Controls.key("back")], 19, UI.TEXT)
 
 	func _arrow(c: Vector2, k: int, col: Color) -> void:
 		var d: Vector2 = [Vector2.LEFT, Vector2.UP, Vector2.RIGHT, Vector2.DOWN][k]

@@ -68,13 +68,13 @@ func _input(e: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		choose()
 	elif e is InputEventMouse:
-		var hit := reset_at().has_point(e.position)
+		var hit := reset_at().has_point(mouse_at(e))
 		if hit and row != LIST.size():
 			row = LIST.size()
 			_moved()
 		for i in LIST.size():
 			for h in 2:
-				if cell(i, h).has_point(e.position):
+				if cell(i, h).has_point(mouse_at(e)):
 					hit = true
 					if row != i or hand != h:
 						row = i

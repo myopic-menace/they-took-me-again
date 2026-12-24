@@ -341,11 +341,12 @@ class Exam extends Mini:
 		elif e.is_action_pressed("g_use"): choose(pick)
 		elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 			for i in 3:
-				if row(i).has_point(e.position): choose(i); break
+				if row(i).has_point(mouse_at(e)): choose(i); break
 		else: used = false
 		if used: get_viewport().set_input_as_handled()
 
 	func _draw() -> void:
+		grow(640)
 		draw_rect(Rect2(Vector2.ZERO, size), Color(0, 0, 0, 0.62))
 		var p := Rect2(area.position + Vector2(90, -30), Vector2(700, 600))
 		draw_rect(Rect2(p.position + Vector2(8, 8), p.size), Color(0, 0, 0, 0.4))
