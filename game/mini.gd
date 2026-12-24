@@ -132,6 +132,13 @@ func middle(at: Vector2, s: String, px: int, c: Color, f: Font = null) -> void:
 	draw_string(ff, at - Vector2(ff.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x / 2, 0), s, HORIZONTAL_ALIGNMENT_LEFT, -1, px, c)
 
 
+## The same, on a dark strip of its own, for what turns up over something light.
+func shout(at: Vector2, s: String, px: int, c: Color, f: Font = null) -> void:
+	var wide := (f if f else Kit.ui).get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x + 28
+	draw_rect(Rect2(at.x - wide / 2, at.y - px * 0.98, wide, px * 1.34), Color(0.05, 0.05, 0.06, 0.86))
+	middle(at, s, px, c, f)
+
+
 func bar(at: Vector2, w: float, k: float, c: Color) -> void:
 	draw_rect(Rect2(at, Vector2(w, 16)), Color(0, 0, 0, 0.8))
 	draw_rect(Rect2(at + Vector2(2, 2), Vector2((w - 4) * clampf(k, 0, 1), 12)), c)
@@ -511,7 +518,7 @@ class Bowl extends Mini:
 			bar(area.position + Vector2(640, 250), 200, power, UI.AMBER)
 			text(area.position + Vector2(640, 240), "POWER", 20, UI.DIM)
 		if said != "":
-			middle(Vector2(c.x, c.y - 20), said, 30, Color("ffffff"), Kit.title)
+			shout(Vector2(c.x, c.y - 20), said, 30, Color("ffffff"), Kit.title)
 
 
 # ================================================================ a page of choices: pause, title, settings
