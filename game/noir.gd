@@ -388,8 +388,8 @@ class Lamp extends Mini:
 		draw_line(top, top + Vector2((x - 420) * 0.1, 40), Color("5a5a62"), 6)
 		draw_colored_polygon(PackedVector2Array([top + Vector2(-16 + (x - 420) * 0.1, 34), top + Vector2(16 + (x - 420) * 0.1, 34), top + Vector2(38 + (x - 420) * 0.13, 62), top + Vector2(-38 + (x - 420) * 0.13, 62)]), Color("8a8a92"))
 		draw_rect(Rect2(r.position + Vector2(0, 372), Vector2(840, 48)), Color("0a0a0c"))
-		bar(r.position + Vector2(20, 14), 330, heat, Color("ff4a3a"))
-		text(r.position + Vector2(362, 28), "SWEAT", 18, UI.DIM, Kit.bold)
+		text(r.position + Vector2(20, 28), "SWEAT", 18, UI.DIM, Kit.bold)
+		bar(r.position + Vector2(80, 14), 270, heat, Color("ff4a3a"))
 		middle(r.position + Vector2(420, 403), said, 23, Color("f4f0e0"))
 
 
@@ -700,6 +700,8 @@ class Lineup extends Mini:
 			said = NO[2] if i == 2 else NO[tries % 2]
 			wait = 1.7
 			Sound.play("bonk", -6.0)
+
+	func rolls() -> Array: return ["left", "right"]
 
 	func _input(e: InputEvent) -> void:
 		if ended or t < 0.5: return

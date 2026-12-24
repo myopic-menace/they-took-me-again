@@ -421,7 +421,7 @@ class Commute extends Mini:
 		draw_rect(r, Color("b89ad8"))
 		draw_rect(Rect2(r.position + Vector2(0, 190), Vector2(832, 230)), Color("4a4a54"))
 		for i in 8: draw_rect(Rect2(r.position + Vector2(fposmod(i * 120.0 - roll * 60.0, 900.0) - 30, 300), Vector2(46, 8)).intersection(r), Color("e8d060"))
-		for i in 5: draw_circle(r.position + Vector2(80 + i * 170, 186), 34, Color("6a9a5a")); draw_rect(Rect2(r.position + Vector2(74 + i * 170, 172), Vector2(12, 20)), Color("6a4a30"))
+		for i in 5: draw_rect(Rect2(r.position + Vector2(74 + i * 170, 160), Vector2(12, 30)), Color("6a4a30")); draw_circle(r.position + Vector2(80 + i * 170, 140), 34, Color("6a9a5a"))
 		var l := r.position + Vector2(690, 26)
 		draw_rect(Rect2(l + Vector2(38, 150), Vector2(14, 120)), Color("2a2a30")); draw_rect(Rect2(l, Vector2(90, 160)), Color("2a2a30"))
 		draw_circle(l + Vector2(45, 40), 28, Color("ff4a3a") if not green and fake < 0 else Color("4a1a1a"))
@@ -481,7 +481,7 @@ class Slouch extends Mini:
 		frame("THE SLOUCH", "Up and down to slump. Hold it in the green, and they'll copy you.")
 		var r := Rect2(area.position + Vector2(24, 60), Vector2(832, 420))
 		draw_rect(r, Color("5a4630"))
-		for i in 21: draw_line(r.position + Vector2(i * 42, 0), r.position + Vector2(i * 42, 340), Color("4a3826"), 3)
+		for i in 20: draw_line(r.position + Vector2(i * 42, 0), r.position + Vector2(i * 42, 340), Color("4a3826"), 3)
 		draw_rect(Rect2(r.position + Vector2(0, 340), Vector2(832, 80)), Color("6f6a64"))
 		var c := [Color("c8a870"), Color("8aa878"), Color("a88ac8")]
 		for i in 3: _him(r.position + Vector2(330 + i * 160, 350), clampf(lerpf(0.05, a, clampf(good / 6.0 * 1.4 - i * 0.12, 0, 1)), 0, 1), 0.78, c[i], true)

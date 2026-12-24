@@ -349,6 +349,8 @@ class Rush extends Mini:
 		var w := (264.0 - (n - 1) * 5.0) / n
 		return Rect2(area.position + Vector2(24 + i * 284 + k * (w + 5.0), 372), Vector2(w, 88))
 
+	func rolls() -> Array: return ["left", "right"]
+
 	func _input(e: InputEvent) -> void:
 		if ended or over_: return
 		if e is InputEventMouseMotion or (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT):
@@ -398,7 +400,7 @@ class Rush extends Mini:
 	func _draw() -> void:
 		if q.is_empty(): return
 		var a := area.position
-		frame("THE SNACK STAND: " + (q[1] as String).to_upper(), "%s: left and right to pick, up to take one out. %s: in it goes" % [Controls.key("move"), Controls.key("use")])
+		frame("THE SNACK STAND: " + (q[1] as String).to_upper(), "%s: left and right to pick, up to take one out. %s: in it goes. %s: close up" % [Controls.key("move"), Controls.key("use"), Controls.key("back")])
 		draw_rect(Rect2(a + Vector2(22, 56), Vector2(836, 210)), Color("5a86a8"))
 		draw_rect(Rect2(a + Vector2(22, 206), Vector2(836, 60)), Color("6a9a50"))
 		for i in 12: draw_colored_polygon(PackedVector2Array([a + Vector2(22 + i * 69.7, 56), a + Vector2(22 + (i + 1) * 69.7, 56), a + Vector2(22 + (i + 0.5) * 69.7, 74)]), Color("d8484a") if i % 2 else Color("f0ece0"))
@@ -435,7 +437,7 @@ class Rush extends Mini:
 		text(a + Vector2(842 - w, 316), info, 28, UI.TEXT, Kit.bold)
 		var need: Array = q[7].filter(func(n: int) -> bool: return n > money)
 		var words := "Next star: $%d" % need[0] if not need.is_empty() else "Three stars!"
-		text(a + Vector2(842 - Kit.ui.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, 19).x, 346), words, 19, UI.DIM)
+		text(a + Vector2(842 - Kit.ui.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, 19).x, 346), words, 19, Color("d8c8b0"))
 		for i in 3:
 			for k in int(q[4]):
 				var r := cell(i, k)

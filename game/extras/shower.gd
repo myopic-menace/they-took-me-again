@@ -589,7 +589,7 @@ class Knobs extends Mini:
 		var ang := -2.4 + knob * 4.8 - PI / 2
 		for i in 4: draw_line(k, k + Vector2.from_angle(ang + i * PI / 2) * 74, Color("8a969c"), 20)
 		draw_line(k, k + Vector2.from_angle(ang) * 78, Color("d8483a"), 12); draw_circle(k, 20, Color("f4f4ee"))
-		text(a + Vector2(476, 330), "COLD", 24, Color("2a5ab8"), Kit.bold); text(a + Vector2(692, 330), "HOT", 24, Color("b83a2a"), Kit.bold)
+		text(a + Vector2(460, 330), "COLD", 24, Color("2a5ab8"), Kit.bold); text(a + Vector2(692, 330), "HOT", 24, Color("b83a2a"), Kit.bold)
 		bar(a + Vector2(360, 424), 480, good / need(), UI.GREEN)
 		text(a + Vector2(360, 462), "Getting used to it", 20, Color("22343a"), Kit.bold)
 		if line_t > 0.0: ConGames.bubble(self, a + Vector2(600, 226), line, UI.AMBER, 22)

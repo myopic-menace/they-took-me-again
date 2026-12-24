@@ -394,6 +394,8 @@ class Pipes extends Mini:
 	func cell(c: Vector2i) -> Rect2:
 		return Rect2(area.position + Vector2(132 + c.x * 88, 86 + c.y * 88), Vector2(86, 86))
 
+	func rolls() -> Array: return ["up", "down", "left", "right"]
+
 	func _input(e: InputEvent) -> void:
 		if ended:
 			return

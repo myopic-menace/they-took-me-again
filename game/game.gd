@@ -415,10 +415,11 @@ func pause(why := "") -> void:
 		return
 	var midway := busy > 0 # somebody's talking, or there's a game on: he can stop, but it isn't a place to save from
 	get_tree().paused = true
+	var was := ui.over.z_index
 	ui.over.z_index = 1 # over whatever's being said, and over a title card
 	var back := func() -> void:
 		get_tree().paused = false
-		ui.over.z_index = 0
+		ui.over.z_index = was
 		_shut()
 	Settings.save()
 	var rows: Array = [["Back to it", back], ["Settings", func() -> void: settings()], ["What was said", func() -> void: ui.over.add_child(_awake(Said.new({"back": _shut})))]]
@@ -714,6 +715,9 @@ func play(m: Mini) -> float:
 	hush()
 	m.robot = robot
 	if not robot and not is_page(m): m.hold_on(0.7)
+	var blind := ui.fading > 0.9 # it's between two places, and gone black: the game goes on top, or he'd play it in the dark
+	if blind: ui.over.z_index = 1
+	ui.way_out.z_index = int(blind)
 	ui.over.add_child(m)
 	ui.way_out.visible = not is_page(m)
 	ui.way_out.text = "%s: a breather, or skip this" % Controls.key("pause")
@@ -731,6 +735,7 @@ func play(m: Mini) -> float:
 	Badges.played(m, s, m.robot and not robot)
 	game_on = null
 	ui.way_out.visible = false
+	if blind: ui.over.z_index = 0
 	m.queue_free()
 	Sound.static_noise(0.0)
 	loose()

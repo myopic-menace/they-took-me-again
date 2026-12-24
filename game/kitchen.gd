@@ -101,7 +101,7 @@ class Dip extends Mini:
 			if i < marks.size():
 				draw_circle(p, 12, [Color("a83a32"), Color("a8803a"), Color("7aa84a"), Color("8affc8")][marks[i]])
 		if said_t > 0.0:
-			middle(Vector2(cx, at.y + 460), said, 28, UI.TEXT, Kit.bold)
+			shout(Vector2(cx, at.y + 462), said, 28, UI.TEXT, Kit.bold)
 
 
 # ================================================================ the line

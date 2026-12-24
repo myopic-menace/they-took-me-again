@@ -598,7 +598,7 @@ class Duel extends Mini:
 			var c: Color = (ConGames.RED if state == 1 else UI.GREEN) if on else UI.LINE
 			var p := Vector2(a.x + 445, me.y + hs[i]) if state != 2 else Vector2(you.x, me.y + hs[i])
 			if on:
-				draw_circle(p, 30, Color(c, 0.3)); draw_arc(p, 30, -PI / 2, -PI / 2 + TAU * clampf(clock / full, 0, 1), 30, c, 7)
+				draw_circle(p, 30, Color(0.05, 0.05, 0.06).lerp(c, 0.3)); draw_arc(p, 30, -PI / 2, -PI / 2 + TAU * clampf(clock / full, 0, 1), 30, c, 7)
 				middle(p + Vector2(0, 9), ["^", ">", "v"][i], 28, UI.TEXT, Kit.bold)
 		for w in 2:
 			var n: int = mine if w == 0 else theirs
@@ -888,7 +888,7 @@ class Death extends Mini:
 			var i := clampi(int((t - from) / (beat() * 3.2)), 0, 3)
 			if state == 0 and t > from - 0.6: ConGames.bubble(self, a + Vector2(440, 112), w[i], UI.TEXT, 25)
 			elif state == 1 and act == 2: ConGames.bubble(self, a + Vector2(440, 112), "...He's GONE.", UI.AMBER, 26)
-		if word_t > 0.0: middle(a + Vector2(440, 196), word, 32, word_c.darkened(0.55) if word_c != UI.DIM else Color("5a3020"), Kit.title)
+		if word_t > 0.0: shout(a + Vector2(440, 196), word, 32, word_c, Kit.title)
 		text(a + Vector2(640, 40), "Applause", 20, UI.DIM); bar(a + Vector2(726, 26), 130, hits / maxf(all, 1.0), UI.GREEN)
 
 

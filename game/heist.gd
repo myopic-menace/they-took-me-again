@@ -393,7 +393,7 @@ class Rope extends Mini:
 			var c := r.position + Vector2(100 + i * 212, 190)
 			draw_circle(c, 18, Color("5a4a40")); draw_rect(Rect2(c + Vector2(-26, -20), Vector2(52, 5)), Color("1a1a20")); draw_rect(Rect2(c + Vector2(-14, -36), Vector2(28, 17)), Color("1a1a20"))
 		draw_rect(Rect2(r.position + Vector2(0, 372), Vector2(840, 48)), Color("2a2430"))
-		for i in 14: draw_line(r.position + Vector2(i * 62, 372), r.position + Vector2(i * 62 - 30, 420), Color("201c26"), 3)
+		for i in range(1, 14): draw_line(r.position + Vector2(i * 62, 372), r.position + Vector2(i * 62 - 30, 420), Color("201c26"), 3)
 		draw_colored_polygon(PackedVector2Array([r.position + Vector2(340, 0), r.position + Vector2(500, 0), r.position + Vector2(620, 372), r.position + Vector2(220, 372)]), Color("8ab0e0", 0.07))
 		draw_rect(Rect2(r.position + Vector2(330, 0), Vector2(180, 14)), Color("4a5a6a"))
 		var x := r.position.x + 420 + sin(t * 1.4) * (6 + v * 90)
@@ -416,8 +416,8 @@ class Rope extends Mini:
 			draw_circle(p + Vector2(sx * 7, -28), 5, Color.WHITE); draw_circle(p + Vector2(sx * 7, -26), 2.4, Color.BLACK)
 		bar(r.position + Vector2(20, 398), 800, y, UI.GREEN)
 		if on > 0.0 or talk > 0.0:
-			draw_rect(Rect2(r.position + Vector2(200, 20), Vector2(440, 40)), Color(0, 0, 0, 0.8))
-			middle(r.position + Vector2(420, 47), said if talk > 0.0 else "DON'T. MOVE.", 24, UI.AMBER, Kit.bold)
+			draw_rect(Rect2(r.position + Vector2(16, 284), Vector2(350, 40)), Color(0, 0, 0, 0.8)) # beside him, however far down he's got
+			middle(r.position + Vector2(191, 311), said if talk > 0.0 else "DON'T. MOVE.", 24, UI.AMBER, Kit.bold)
 
 
 class Safe extends Mini:

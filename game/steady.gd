@@ -1,7 +1,7 @@
 class_name Steady
 extends Node
 ## First to see every button. A stick sends word each time it moves a hair, and a page would take each of those for another
-## push: only the first one past halfway gets through. And in a list, holding a direction goes on down it.
+## push: only the first one past halfway gets through. And in a list, holding a direction goes on down it. So it does in a small game that says so: Mini.rolls().
 
 const WAYS := ["up", "down", "left", "right"]
 const FIRST := 0.42 # held this long, it starts to go by itself
@@ -46,13 +46,14 @@ func _slides(m: Mini) -> bool:
 
 func _process(dt: float) -> void:
 	var m := _page()
-	if m == null or m.ended or not (m is Mini.Menu or m is ButtonsPage and not m.asking or Game.is_page(m)):
+	var page: bool = m != null and (m is Mini.Menu or m is ButtonsPage and not m.asking or Game.is_page(m))
+	if m == null or m.ended or not page and (m._soon > 0.0 or m.rolls().is_empty()):
 		_held = ""
 		return
 	var way := ""
 	var most := 0.0
 	for a: String in WAYS: # whichever way it's pushed the most
-		if Input.is_action_pressed("g_" + a) and Input.get_action_strength("g_" + a) > most and not (a in ["left", "right"] and not _slides(m)):
+		if Input.is_action_pressed("g_" + a) and Input.get_action_strength("g_" + a) > most and (a in m.rolls() if not page else a in ["up", "down"] or _slides(m)):
 			way = a
 			most = Input.get_action_strength("g_" + a)
 	if way == "" or way != _held:

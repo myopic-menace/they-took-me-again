@@ -581,8 +581,8 @@ class Bland extends Mini:
 			var w := Kit.bold.get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x + 32
 			draw_rect(Rect2(at - Vector2(w / 2, px * 0.8), Vector2(w, px * 1.4)), Color("ffe05a") if good else Color("d8d0bc")); draw_rect(Rect2(at - Vector2(w / 2, px * 0.8), Vector2(w, px * 1.4)), Color("3a2a10"), false, 3)
 			middle(at + Vector2(0, px * 0.3), word, px, Color("1a1610"), Kit.bold)
-		elif gulp > 0.0: middle(p + Vector2(0, 160), "GULP.", 40, Color("ffe08a"), Kit.title)
-		draw_rect(Rect2(r.position + Vector2(10, 10), Vector2(400, 40)), Color(0, 0, 0, 0.7)); text(r.position + Vector2(22, 38), "%s" % Q[mini(2, n / 6)], 23, Color("ffc85a"), Kit.bold)
+		elif gulp > 0.0: shout(p + Vector2(0, 134), "GULP.", 40, Color("ffe08a"), Kit.title)
+		draw_rect(Rect2(r.position + Vector2(10, 10), Vector2(24 + Kit.bold.get_string_size(Q[mini(2, n / 6)], HORIZONTAL_ALIGNMENT_LEFT, -1, 23).x, 40)), Color(0, 0, 0, 0.7)); text(r.position + Vector2(22, 38), "%s" % Q[mini(2, n / 6)], 23, Color("ffc85a"), Kit.bold)
 		var l: String = " ".join(PackedStringArray(out.slice(-6).map(func(q: String) -> String: return q + ".")))
 		draw_rect(Rect2(r.position + Vector2(10, 376), Vector2(820, 36)), Color(0, 0, 0, 0.75)); text(r.position + Vector2(20, 402), "He said: " + l, mini(22, int(760.0 / maxf(1.0, l.length() + 9) * 2.1)), UI.TEXT)
 		for i in 7: draw_circle(r.position + Vector2(640 + i * 28, 30), 10, Color("ff6a5a") if i < slips else Color("5a5040"))

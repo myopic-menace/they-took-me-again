@@ -911,7 +911,7 @@ class Loupe extends Mini:
 		end(1.0)
 
 	func _draw() -> void:
-		frame("IS IT REAL?", ("%s: move the glass. %s: decide" % [Controls.key("move"), Controls.key("use")]) if not asking else "%s: say so. %s: look again" % [Controls.key("use"), Controls.key("back")])
+		frame("IS IT REAL?", ("%s: move the glass. %s: decide. %s: leave it" % [Controls.key("move"), Controls.key("use"), Controls.key("back")]) if not asking else "%s: say so. %s: look again" % [Controls.key("use"), Controls.key("back")])
 		var reach := 62.0 * Blade.by(1.35, 1.0)
 		Mint.card(self, area.position + Vector2(84, 62), 1.98, o.card, {"bad": bad, "lens": area.position + lens, "reach": reach * 1.15})
 		var c := area.position + lens
@@ -1045,6 +1045,8 @@ class Duel extends Mini:
 			end(1.0 if mine > his else 0.0)
 		else: stage_ = 0
 
+	func rolls() -> Array: return ["up", "down", "left", "right"]
+
 	func _input(e: InputEvent) -> void:
 		if ended or t < 0.3: return
 		var click: bool = e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT
@@ -1080,7 +1082,7 @@ class Duel extends Mini:
 	func pick(i: int) -> Rect2: return Rect2(area.position + Vector2(330, 112 + i * 56), Vector2(220, 48))
 
 	func _draw() -> void:
-		var tip := "%s: which card? %s: play it" % [Controls.key("move"), Controls.key("use")]
+		var tip := "%s: which card? %s: play it. %s: leave it" % [Controls.key("move"), Controls.key("use"), Controls.key("back")]
 		if stage_ == 1: tip = "%s: which number? %s: call it. %s: another card" % [Controls.key("move"), Controls.key("use"), Controls.key("back")]
 		if stage_ == 2: tip = "%s: carry on" % Controls.key("use")
 		frame("WHO'D WIN?" if twist() == "" else "%s: %s" % [(Mint.TWISTS[twist()][0] as String).to_upper(), Mint.TWISTS[twist()][1]], tip)

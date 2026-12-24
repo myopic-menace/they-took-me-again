@@ -95,6 +95,7 @@ func _ready() -> void:
 	await tracks()
 	await hinted()
 	await small_games()
+	await holding()
 	await sneaking()
 	await photos()
 	await bus()
@@ -645,6 +646,83 @@ func small_games() -> void:
 		await frames(1)
 	await frames(30)
 	check(score[0] >= 0.5, "three frames of bowling finish, score %s" % score[0])
+
+
+## Holding a direction, holding the button, and the ways out, in games that each had their own idea of it.
+func holding() -> void:
+	var score := [-1.0]
+	var run := func(m: Mini) -> void:
+		score[0] = -1.0
+		score[0] = await g.play(m)
+	var a := func(down: bool) -> void:
+		var e := InputEventJoypadButton.new()
+		e.button_index = JOY_BUTTON_A
+		e.pressed = down
+		Input.parse_input_event(e)
+	run.call(Mini2.Pairs.new({}))
+	await frames(60)
+	var pairs := page() as Mini2.Pairs
+	pairs.at_ = 0
+	stick(Vector2(1, 0))
+	await frames(4)
+	check(pairs.at_ == 1, "a push of the stick is one card, not %d" % pairs.at_)
+	await frames(46)
+	stick(Vector2.ZERO)
+	await frames(2)
+	check(pairs.at_ > 3, "and held, it goes on along the cards")
+	pairs.end(1.0)
+	await frames(4)
+	var mix := Snacks.Mix.new({})
+	run.call(mix)
+	await frames(60)
+	mix.go()
+	await press(JOY_BUTTON_A)
+	await frames(60)
+	check(mix.level < 0.05 and mix.n == 0, "a tap doesn't go on pouring by itself")
+	a.call(true)
+	await frames(40)
+	check(mix.level > 0.1, "holding pours")
+	a.call(false)
+	await frames(3)
+	check(mix.n == 1, "and letting go stops it")
+	mix.end(1.0)
+	await frames(4)
+	var hat := Mlady.Tip.new({})
+	run.call(hat)
+	await frames(100)
+	a.call(true) # before they've got there
+	for i in 200:
+		if hat.tip > 0.1: break
+		await frames(1)
+	check(hat.tip > 0.1, "the hat tips for anybody who comes along while he's holding it")
+	a.call(false)
+	await frames(3)
+	check(hat.done_ and not hat.held, "and stops when he lets go")
+	hat.end(1.0)
+	await frames(4)
+	await g.ui.fade(1.0, 0.1)
+	run.call(Heist.Rope.new())
+	await frames(60)
+	check(g.ui.over.z_index > g.ui.black.z_index and g.ui.way_out.z_index > g.ui.black.z_index, "a small game between two places isn't played in the dark")
+	await press(JOY_BUTTON_START)
+	await frames(4)
+	(page() as Mini.Menu).rows[0][1].call()
+	await frames(4)
+	check(g.ui.over.z_index == 1, "nor after the pause menu")
+	page().end(1.0)
+	await frames(4)
+	check(g.ui.over.z_index == 0, "and it's dark again after")
+	await g.ui.fade(0.0, 0.1)
+	run.call(OddGames.Couch.new({"plan": OddGames.Couch.PLANS.keys()[0], "who": "Gus"}))
+	await frames(60)
+	await press(JOY_BUTTON_B)
+	await frames(4)
+	var out := page() as Mini.Menu
+	check(get_tree().paused and out != null, "back leads out of the couch too")
+	if out:
+		out.rows[1][1].call()
+		await frames(200)
+	check(score[0] >= 0.0 and g.busy == 0, "and the couch is behind him")
 
 
 ## What counts is what he was told to try: any of the gnomes, and the pond from any side of it.

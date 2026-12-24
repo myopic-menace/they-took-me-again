@@ -217,7 +217,7 @@ class Catch extends Mini:
 		left -= dt
 		said_t -= dt
 		next -= dt
-		x = clampf(x + Controls.stick().x * dt * 760.0, 80.0, 800.0)
+		x = clampf(x + Controls.stick().x * dt * 760.0, 98.0, 782.0)
 		if next <= 0.0 and left > 2.0:
 			next = randf_range(0.32, 0.62)
 			bits.append([randf_range(70, 810), 60.0, randf_range(170, 270) * Settings.by(0.8, 1.0) * float(o.get("fast", 1.0)), 0 if randf() < 0.72 else 1, randf() * 6.0])
@@ -243,7 +243,7 @@ class Catch extends Mini:
 
 	func _gui_input(e: InputEvent) -> void:
 		if e is InputEventMouseMotion:
-			x = clampf(mouse_at(e).x - area.position.x, 80.0, 800.0)
+			x = clampf(mouse_at(e).x - area.position.x, 98.0, 782.0)
 
 	func _draw() -> void:
 		frame("THE FRYER", "%s moves the basket. Tenders only." % Controls.key("move"))
@@ -295,6 +295,8 @@ class Pairs extends Mini:
 
 	func spot(i: int) -> Rect2:
 		return Rect2(area.position + Vector2(60 + (i % 4) * 194, 66 + (i / 4) * 128), Vector2(178, 114))
+
+	func rolls() -> Array: return ["up", "down", "left", "right"]
 
 	func _input(e: InputEvent) -> void:
 		if ended or wait > 0.0:

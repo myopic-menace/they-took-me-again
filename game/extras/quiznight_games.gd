@@ -118,8 +118,8 @@ class Round extends Mini:
 			point(mouse_at(e) - area.position)
 			return
 		if e.is_action_pressed("g_run"): ask()
-		elif e.is_action_pressed("g_left", true): move(Vector2i.LEFT)
-		elif e.is_action_pressed("g_right", true): move(Vector2i.RIGHT)
+		elif e.is_action_pressed("g_left"): move(Vector2i.LEFT)
+		elif e.is_action_pressed("g_right"): move(Vector2i.RIGHT)
 		elif e.is_action_pressed("g_up"): move(Vector2i.UP)
 		elif e.is_action_pressed("g_down"): move(Vector2i.DOWN)
 		elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
@@ -135,7 +135,7 @@ class Round extends Mini:
 		var a := area.position
 		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 420)), QuizGames.BLUE)
 		for x in 9: draw_circle(a + Vector2(40 + x * 100, 66), 5, QuizGames.GOLD if (x + int(t * 3.0)) % 3 == 0 else Color("7a6a3a"))
-		draw_string(Kit.title, a + Vector2(560, 44), "%d points" % pts if o.kind != "last" else "for %d" % int(o.get("bet", 0)), HORIZONTAL_ALIGNMENT_RIGHT, 296, 32, UI.AMBER)
+		draw_string(Kit.title, a + Vector2(560, 44), "%d point%s" % [pts, "" if pts == 1 else "s"] if o.kind != "last" else "for %d" % int(o.get("bet", 0)), HORIZONTAL_ALIGNMENT_RIGHT, 296, 32, UI.AMBER)
 		if n() > 1: for j in n(): draw_circle(a + Vector2(440 + (j - (n() - 1) / 2.0) * 20, 34), 6, UI.AMBER if j == i else UI.GREEN if j < i else Color("3a4048"))
 		var c := UI.GREEN if clock > full * 0.4 else UI.AMBER if clock > 4.0 else QuizGames.RED
 		bar(a + Vector2(200, 454), 480, clock / full, c)
@@ -334,7 +334,7 @@ class Sorted extends Round:
 			draw_rect(Rect2(r.position + Vector2(5, 6), r.size), Color(0, 0, 0, 0.35))
 			draw_rect(r, QuizGames.PAPER if not told else Color("bfe8c0") if good else Color("f0b8a8"))
 			draw_rect(r, QuizGames.GOLD if on else Color("8a94c0"), false, 6 if on else 2)
-			text(r.position + Vector2(10, 26), str(j + 1), 20, Color("8a8070"), Kit.bold)
+			text(r.position + Vector2(10, 26), str(j + 1), 20, Color("5a5040"), Kit.bold)
 			draw_multiline_string(Kit.bold, r.position + Vector2(8, 64), l[j], HORIZONTAL_ALIGNMENT_CENTER, 174, 22, 3, QuizGames.INK)
 			if told and not good: middle(r.position + Vector2(95, 120), "goes %s" % ["1st", "2nd", "3rd", "4th"][q()[1].find(l[j])], 18, Color("a83a2a"), Kit.bold)
 		if not told:

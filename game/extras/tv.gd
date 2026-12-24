@@ -631,12 +631,12 @@ class Telly extends Mini:
 			"norb":
 				draw_rect(r, Color("24140e"))
 				var p := m + Vector2(0, 10)
-				draw_circle(p + Vector2(0, 230) , 180, Color("15141a")); draw_circle(p, 110 * z, Color("c89a80")); draw_circle(p + Vector2(0, 80), 76 * z, Color("4a3018")); draw_circle(p + Vector2(0, 40), 78 * z, Color("c89a80")); draw_rect(Rect2(p + Vector2(-165, -112) * z, Vector2(330, 24) * z), Color("17161c")); draw_rect(Rect2(p + Vector2(-90, -205) * z, Vector2(180, 96) * z), Color("17161c"))
+				_bust(r, p + Vector2(0, 230), 180, Color("15141a")); draw_circle(p, 110 * z, Color("c89a80")); draw_circle(p + Vector2(0, 80), 76 * z, Color("4a3018")); draw_circle(p + Vector2(0, 40), 78 * z, Color("c89a80")); draw_rect(Rect2(p + Vector2(-165, -112) * z, Vector2(330, 24) * z), Color("17161c")); draw_rect(Rect2(p + Vector2(-90, -205) * z, Vector2(180, 96) * z), Color("17161c"))
 				for sx: float in [-1.0, 1.0]: draw_circle(p + Vector2(sx * 44, -20), 32, Color("17161c")); draw_circle(p + Vector2(sx * 44, -20), 27, Color.WHITE); draw_circle(p + Vector2(sx * 44 + sin(since * 6) * 8, -20), 8, Color.BLACK)
 				draw_circle(p + Vector2(0, 56), 14 + absf(sin(since * 8)) * 12, Color("4a1418"))
 			"steve":
 				draw_rect(r, Color("2a3a2a"))
-				draw_circle(m + Vector2(0, 260), 190, Color("b09a70")); draw_circle(m, 105 * z, Color("a48cc4")); draw_rect(Rect2(m + Vector2(-135, -96) * z, Vector2(270, 18) * z), Color("201a18")); draw_circle(m + Vector2(0, -110) * z, 66 * z, Color("201a18"))
+				_bust(r, m + Vector2(0, 260), 190, Color("b09a70")); draw_circle(m, 105 * z, Color("a48cc4")); draw_rect(Rect2(m + Vector2(-135, -96) * z, Vector2(270, 18) * z), Color("201a18")); draw_circle(m + Vector2(0, -110) * z, 66 * z, Color("201a18"))
 				for sx: float in [-1.0, 1.0]: draw_circle(m + Vector2(sx * 42, -10), 28, Color.WHITE); draw_circle(m + Vector2(sx * 42, -10), 9, Color.BLACK)
 				draw_rect(Rect2(m + Vector2(-46, 40), Vector2(92, 14)), Color("3a2418"))
 			"ida":
@@ -646,7 +646,7 @@ class Telly extends Mini:
 			"lane":
 				draw_rect(r, Color("0e0c14")); draw_rect(Rect2(m + Vector2(-90, -150) * z, Vector2(180, 320) * z), Color("4a3a2a")); draw_circle(m + Vector2(64, 20) * z, 10, Color("d8b050")); middle(m + Vector2(0, -60), "13", int(76 * z), Color("e8d8a0"), Kit.bold)
 			"rex":
-				draw_rect(r, Color("1a1430")); draw_circle(m + Vector2(0, 260), 190, Color("b89a60")); draw_circle(m + Vector2(-6, -60) * z, 100 * z, Color("e8e8ec")); draw_circle(m + Vector2(0, 14) * z, 98 * z, Color("d89a68")); draw_colored_polygon(PackedVector2Array([m + Vector2(-70, 110), m + Vector2(70, 110), m + Vector2(12, 190)]), Color("c8382e"))
+				draw_rect(r, Color("1a1430")); _bust(r, m + Vector2(0, 260), 190, Color("b89a60")); draw_circle(m + Vector2(-6, -60) * z, 100 * z, Color("e8e8ec")); draw_circle(m + Vector2(0, 14) * z, 98 * z, Color("d89a68")); draw_colored_polygon(PackedVector2Array([m + Vector2(-70, 110), m + Vector2(70, 110), m + Vector2(12, 190)]), Color("c8382e"))
 				for sx: float in [-1.0, 1.0]: draw_circle(m + Vector2(sx * 38, 0), 11, Color.BLACK); draw_line(m + Vector2(sx * 60, -34), m + Vector2(sx * 20, -26), Color("c8c8cc"), 9)
 				draw_line(m + Vector2(-26, 58), m + Vector2(26, 54), Color("6a2a20"), 7)
 		draw_rect(Rect2(r.position + Vector2(0, 396), Vector2(720, 86)), Color("a8241c")); draw_rect(Rect2(r.position + Vector2(0, 390), Vector2(720, 6)), Color.WHITE)
@@ -654,6 +654,13 @@ class Telly extends Mini:
 		for y in range(0, 520, 4): draw_rect(Rect2(r.position + Vector2(0, y), Vector2(720, 1)), Color(0, 0, 0, 0.22))
 		if since < 0.18:
 			for i in 90: draw_rect(Rect2(r.position + Vector2(randf() * 680, randf() * 510), Vector2(40, 6)), Color(1, 1, 1, randf() * 0.6))
+
+	## Somebody's shoulders, as far down as the screen goes, and not out over the front of the set.
+	func _bust(r: Rect2, at: Vector2, big: float, c: Color) -> void:
+		var low := asin(clampf((r.end.y - at.y) / big, 0.0, 1.0))
+		var l := PackedVector2Array()
+		for i in 33: l.append(at + Vector2.from_angle(lerpf(PI - low, TAU + low, i / 32.0)) * big)
+		draw_colored_polygon(l, c)
 
 	func _wood() -> StyleBoxFlat:
 		var b := StyleBoxFlat.new()

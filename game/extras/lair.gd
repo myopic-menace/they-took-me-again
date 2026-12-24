@@ -1117,7 +1117,7 @@ class Sniff extends Mini:
 		get_viewport().set_input_as_handled()
 
 	func _draw() -> void:
-		frame("WHAT IS THAT", "%s: sniff about. %s: dig" % [Controls.key("move"), Controls.key("use")])
+		frame("WHAT IS THAT", "%s: sniff about. %s: dig. %s: leave it" % [Controls.key("move"), Controls.key("use"), Controls.key("back")])
 		var a := area.position
 		draw_rect(Rect2(a + ROOM_.position, ROOM_.size), Color("5a5048"))
 		draw_rect(Rect2(a + Vector2(210, 190), Vector2(210, 160)), Color("4a5a6a"))

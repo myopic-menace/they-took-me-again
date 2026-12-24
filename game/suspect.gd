@@ -246,6 +246,7 @@ class Eaves extends Mini:
 		for k in 3: if close > 0.25 + k * 0.25: draw_arc(Vector2(gx, r.position.y + 111), 36 + k * 13, PI * 0.12, PI * 0.88, 20, Color(UI.GREEN, 0.9 - k * 0.2), 3)
 		draw_circle(Vector2(gx, r.position.y + 204), 34, Color("e8b898")); draw_rect(Rect2(gx - 52, r.position.y + 176, 104, 9), Color("20202a")); draw_rect(Rect2(gx - 32, r.position.y + 150 + 8, 64, 20), Color("20202a")); draw_rect(Rect2(gx - 60, r.position.y + 230, 120, 20), Color("2a2a34"))
 		draw_circle(Vector2(gx - 13, r.position.y + 200), 8, Color.WHITE); draw_circle(Vector2(gx + 13, r.position.y + 200), 8, Color.WHITE); draw_circle(Vector2(gx - 13, r.position.y + 196), 3.5, Color("101014")); draw_circle(Vector2(gx + 13, r.position.y + 196), 3.5, Color("101014"))
+		sides(r)
 		var pad := Rect2(area.position + Vector2(20, 318), Vector2(840, 148))
 		draw_rect(pad, Color("f4eec8"))
 		for i in mini(4, notes.size()): text(pad.position + Vector2(18, 30 + i * 28), "\"%s\"" % notes[notes.size() - mini(4, notes.size()) + i], 22, Color("2a3a6a"), Kit.hand)
@@ -325,13 +326,17 @@ class Tongue extends Mini:
 			for e: float in [-11.0, 11.0]:
 				if look or cry > 0.0: draw_circle(v + Vector2(e, -6), 9, Color.WHITE); draw_circle(v + Vector2(e + (3 if k < 2 else -3), -6), 4, Color("101014"))
 				else: draw_line(v + Vector2(e - 6, -20), v + Vector2(e, -30), Color("5a8a4a"), 4)
+		draw_rect(Rect2(r.position + Vector2(6, 4), Vector2(290, 30)), Color(0.05, 0.05, 0.06, 0.86))
 		text(r.position + Vector2(16, 26), "THEY'RE LOOKING." if look else "They're looking at the sign.", 20, Color("e8604a") if look else UI.GREEN, Kit.bold)
 		var line: String = SAYS[n]
 		var shown := line.substr(0, int(line.length() * minf(1.0, at * 1.8)))
 		draw_rect(Rect2(area.position + Vector2(20, 366), Vector2(840, 44)), Color("14181c")); middle(area.position + Vector2(440, 396), shown, 21, Color("b8f0a0"), Kit.bold)
 		if urge > 0.35 or cry > 0.0:
 			var w: String = word if cry > 0.0 else ITCH[n]
-			middle(r.position + Vector2(420, 32), w, 24, Color("fff0a0", 1.0 if cry > 0.0 else clampf(urge * 1.4 - 0.3, 0.0, 1.0)), Kit.hand)
+			var seen := 1.0 if cry > 0.0 else clampf(urge * 1.4 - 0.3, 0.0, 1.0)
+			var wide := Kit.hand.get_string_size(w, HORIZONTAL_ALIGNMENT_LEFT, -1, 24).x + 24
+			draw_rect(Rect2(r.position + Vector2(568 - wide / 2, 4), Vector2(wide, 32)), Color(0.05, 0.05, 0.06, 0.86 * seen))
+			middle(r.position + Vector2(568, 28), w, 24, Color("fff0a0", seen), Kit.hand)
 		for q: Array in [["THE URGE", urge, Color("e8604a") if urge > 0.7 else UI.AMBER, 20], ["AIR", air, Color("8ac8f0") if air > 0.3 else Color("e8604a"), 450]]:
 			var b := Rect2(area.position + Vector2(q[3] + 96, 424), Vector2(314, 22))
 			text(area.position + Vector2(q[3], 442), q[0], 19, UI.TEXT, Kit.bold); draw_rect(b, Color("22262a")); draw_rect(Rect2(b.position, Vector2(b.size.x * clampf(q[1], 0, 1), 22)), q[2])

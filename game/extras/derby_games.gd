@@ -438,8 +438,12 @@ class Run extends Mini:
 				draw_rect(Rect2(-32, -44, 64, 32), q.c); draw_rect(Rect2(-32, -44, 64, 6), q.c.lightened(0.25))
 				var l: Dictionary = Cast.look(q.n)
 				draw_rect(Rect2(-17, -66, 34, 24), Color(l.get("top", l.get("dress", "5a5a6a")))); draw_circle(Vector2(0, -78), 15, Color(l.get("hair", "3a2e28"))); draw_rect(Rect2(-16, -90, 32, 10), q.c)
-				if q.nap > 0.0: draw_string(Kit.bold, Vector2(18, -92), "Z z", HORIZONTAL_ALIGNMENT_LEFT, -1, 26, Color.WHITE)
-				if k > 0.5: draw_string(Kit.bold, Vector2(-Kit.bold.get_string_size(q.n, HORIZONTAL_ALIGNMENT_LEFT, -1, 17).x / 2, -100), q.n, HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Color.WHITE)
+				if q.nap > 0.0 and at.y - 160 * k > area.position.y + 60: draw_string(Kit.bold, Vector2(24, -132), "Z z", HORIZONTAL_ALIGNMENT_LEFT, -1, 26, Color.WHITE)
+				if k > 0.5 and clock > 1.0: # not under the counting down
+					var px := maxi(17, roundi(17.0 / k)) # as big as that on the page, however far ahead they are
+					var at_ := Vector2(-Kit.bold.get_string_size(q.n, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x / 2, -100)
+					draw_rect(Rect2(at_.x - px * 0.35, at_.y - px * 0.95, -at_.x * 2.0 + px * 0.7, px * 1.3), Color(0.05, 0.05, 0.06, 0.7))
+					draw_string(Kit.bold, at_, q.n, HORIZONTAL_ALIGNMENT_LEFT, -1, px, Color.WHITE)
 		draw_set_transform(Vector2.ZERO)
 
 	## Him, from behind.
@@ -461,13 +465,14 @@ class Run extends Mini:
 			text(a + Vector2(24, 366), "Elmer's back", 22, Color.WHITE, Kit.bold)
 			bar(a + Vector2(24, 380), 190, fear, DerbyGames.RED if fear > 0.6 else UI.AMBER)
 		else:
+			draw_rect(Rect2(a + Vector2(12, 352), Vector2(126, 56)), Color(0, 0, 0, 0.55))
 			text(a + Vector2(22, 398), ["1st", "2nd", "3rd", "4th"][mini(rank() - 1, 3)] if not ended else ["1st!", "2nd", "3rd", "4th"][mini(place - 1, 3)], 52, UI.AMBER, Kit.title)
 			for i in maxi(left, 0) + 1: draw_circle(a + Vector2(34 + i * 22, 336), 7, UI.GREEN if left > 0 else DerbyGames.RED)
 			draw_rect(Rect2(a + Vector2(780, 2), Vector2(90, 32)), Color(0, 0, 0, 0.55))
 			draw_string(Kit.title, a + Vector2(766, 26), "%.1f" % maxf(clock, 0.0), HORIZONTAL_ALIGNMENT_RIGHT, 96, 26, Color.WHITE)
 			if talkt > 0.0: bar(a + Vector2(150, 384), 90, 1.0 - talkt / 6.5, UI.DIM)
 			else: text(a + Vector2(150, 398), "%s: Actually..." % Controls.key("use"), 21, UI.GREEN)
-		if said_t > 0.0: ConGames.bubble(self, a + Vector2(438, 118 if air <= 0.0 else 84), said, UI.AMBER, 24)
+		if said_t > 0.0 and clock > 1.0: ConGames.bubble(self, a + Vector2(438, 118 if air <= 0.0 else 84), said, UI.AMBER, 24)
 		if clock < 0.0: middle(a + Vector2(438, 170), str(ceili(-clock)), 110, Color.WHITE, Kit.title)
 		elif clock < 1.0: middle(a + Vector2(438, 170), "GO!", 110, UI.GREEN, Kit.title)
 		if ended and not slow: middle(a + Vector2(438, 170), ["FIRST!", "SECOND", "THIRD", "FOURTH"][mini(place - 1, 3)], 90, UI.AMBER, Kit.title)

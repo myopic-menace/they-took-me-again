@@ -1,12 +1,12 @@
 class_name Ink
 extends RefCounted
 ## Watches words being drawn. tools/check_text.sh makes a copy of the game in which every draw_string goes through here, looks at
-## every page and small game, and says which words are tiny, cut off, off the edge, on top of each other or hard to read.
+## every page and small game, and says which words are tiny, cut off, off the edge, on top of each other, painted over or hard to read.
 
 const SMALL := 15.0 # the height of the letters on a screen 1280 wide. The Steam Deck's is exactly that
 const EDGE := Rect2(4, 4, 1272, 792)
 
-static var drawn: Array = [] # [page, words, where, size, color, cut off, half turned, how well it stands out]
+static var drawn: Array = [] # [page, words, where, size, color, cut off, half turned, how well it stands out, painted over]
 static var _when := {}
 static var _under := {} # what each page has drawn: [where, color, or nothing if it's a picture]
 static var _of: RegEx
@@ -59,7 +59,7 @@ static func _note(c: CanvasItem, words: String, r: Rect2, px: float, col: Color,
 		var seen := hole.get_global_rect()
 		if (g * r).position.y < seen.position.y or (g * r).end.y > seen.end.y: return
 		cut = cut or (g * r).position.x < seen.position.x or (g * r).end.x > seen.end.x
-	drawn.append([c, words, g * r, px * g.get_scale().y, col, cut, absf(sin(g.get_rotation())) > 0.12, _stands_out(c, g * r, col)])
+	drawn.append([c, words, g * r, px * g.get_scale().y, col, cut, absf(sin(g.get_rotation())) > 0.12, _stands_out(c, g * r, col), false])
 
 
 ## A page that's started drawing itself again starts with nothing on it.
@@ -112,6 +112,7 @@ static func wrong(root: Node, called: String) -> Array[String]:
 			if o[1] == q[1] or q[6] or o[6]: continue # a shadow, or a stamp
 			var both: Rect2 = r.grow(-1).intersection((o[2] as Rect2).grow(-1))
 			if both.size.x > 5.0 and both.size.y > minf(r.size.y, o[2].size.y) * 0.3: bad.append('%s: ON TOP %s and "%s"' % [called, words, str(o[1]).left(60)])
+		if q.size() > 8 and q[8] and all.slice(0, i).filter(func(z: Array) -> bool: return z[0] == q[0]).size() < 2 and not all.slice(i + 1).any(func(z: Array) -> bool: return z[0] == q[0] and z[1] == q[1]): bad.append("%s: PAINTED OVER %s" % [called, words])
 		if q.size() > 7 and q[7] < 2.6: bad.append("%s: HARD TO READ (%.1f) %s" % [called, q[7], words])
 	return bad
 
@@ -196,7 +197,11 @@ static func _lay(c: CanvasItem, r: Rect2, col: Variant, round_ := false) -> void
 	_fresh(c)
 	var id := c.get_instance_id()
 	if not _under.has(id): _under[id] = []
-	_under[id].append([c.get_global_transform() * (_at.get(id, Transform2D.IDENTITY) as Transform2D) * r.abs(), col, round_])
+	var where: Rect2 = c.get_global_transform() * (_at.get(id, Transform2D.IDENTITY) as Transform2D) * r.abs()
+	_under[id].append([where, col, round_])
+	if round_ or col == null or col.a * c.modulate.a < 0.9: return
+	for q_: Array in drawn: # painted over what had been written
+		if q_[0] == c and where.encloses(q_[2]): q_[8] = true
 
 
 static func r(c: CanvasItem, at: Rect2, col: Color, full := true, w := -1.0, soft := false) -> void:

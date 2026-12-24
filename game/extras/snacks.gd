@@ -461,6 +461,9 @@ class Mix extends Mini:
 
 	func step(dt: float) -> void:
 		if stage_ == 1:
+			if held and not (Input.is_action_pressed("g_use") or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)): # let go, maybe with the menu up
+				held = false
+				if level > 0.02: poured() # and a tap isn't a pour
 			if held: level += dt * [0.42, 0.3, 0.52][n] * Blade.by(0.75, 1.0) * (1.0 + 0.35 * sin(t * 7.0 + n)) # the dip comes in lumps
 			if level > 1.0: poured()
 		elif stage_ == 2:
@@ -502,13 +505,14 @@ class Mix extends Mini:
 		said = "Hold it to pour. Let go at the line."
 		Sound.play("clunk", -8.0)
 
+	func rolls() -> Array: return ["up", "down", "left", "right"] if stage_ == 0 else []
+
 	func _input(e: InputEvent) -> void:
 		if ended or t < 0.25: return
 		var click: bool = e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT
 		if stage_ == 0: _choosing(e, click and e.pressed)
 		elif stage_ == 1:
 			if e.is_action_pressed("g_use") or (click and e.pressed): held = true
-			elif (e.is_action_released("g_use") or (click and not e.pressed)) and held and level > 0.02: poured()
 			elif e.is_action_pressed("g_back"): end(-1.0)
 			else: return
 			get_viewport().set_input_as_handled()
@@ -557,7 +561,7 @@ class Mix extends Mini:
 		else: said = "It's out there. In a town that doesn't know what it's HOLDING."
 
 	func _draw() -> void:
-		frame("THE SNACK LABORATORY", ["%s: choose. [%s] [%s]: the book. %s: mix it" % [Controls.key("move"), Controls.key("prev"), Controls.key("next"), Controls.key("use")], "%s: hold to pour, let go at the line" % Controls.key("use"), "Left, right, left, right. Not too hard.", ""][stage_])
+		frame("THE SNACK LABORATORY", ["%s: choose. [%s] [%s]: the book. %s: mix it. %s: leave it" % [Controls.key("move"), Controls.key("prev"), Controls.key("next"), Controls.key("use"), Controls.key("back")], "%s: hold to pour, let go at the line. %s: leave it" % [Controls.key("use"), Controls.key("back")], "Left, right, left, right. Not too hard.", ""][stage_])
 		if stage_ == 0: _shelves()
 		else: _bench()
 

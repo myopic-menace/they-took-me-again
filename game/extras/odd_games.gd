@@ -197,6 +197,7 @@ class Couch extends Mini:
 		elif e.is_action_pressed("g_back"):
 			said = "I can't put it down HERE. I'd have to live here."
 			said_t = 2.5
+			return # and on to the pause menu, which has the way out
 		else: return
 		get_viewport().set_input_as_handled()
 
@@ -421,6 +422,8 @@ class Bag extends Mini:
 		clock += dt
 		_sit(held, line[n], up, Vector2(x, H + 0.7 + sin(t * 4.0) * 0.08))
 		if clock >= _long(): let_go()
+
+	func rolls() -> Array: return ["left", "right"]
 
 	func _input(e: InputEvent) -> void:
 		if ended or t < 0.3 or n >= line.size(): return

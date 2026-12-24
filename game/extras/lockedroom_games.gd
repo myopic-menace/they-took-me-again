@@ -206,6 +206,8 @@ class Lock extends Mini:
 	func press() -> void: pass
 	func point(_at: Vector2) -> void: pass
 
+	func rolls() -> Array: return ["up", "down", "left", "right"]
+
 	func _input(e: InputEvent) -> void:
 		if ended or t < 0.25 or (e is InputEventKey and e.echo): return
 		if e is InputEventMouseMotion:

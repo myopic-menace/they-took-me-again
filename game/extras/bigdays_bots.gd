@@ -339,6 +339,8 @@ class Build extends Mini:
 
 	func begin() -> void: w = Bots.worn()
 
+	func rolls() -> Array: return ["up", "down", "left", "right"]
+
 	func _input(e: InputEvent) -> void:
 		if ended or t < 0.3 or (e is InputEventKey and e.echo): return
 		if e.is_action_pressed("g_up") or e.is_action_pressed("g_down"): row = posmod(row + (1 if e.is_action_pressed("g_down") else -1), 3)
