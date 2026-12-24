@@ -848,11 +848,12 @@ func _point(at: Vector3, col: Color) -> void:
 		_arrow.draw_polyline(PackedVector2Array([tri[0], tri[1], tri[2], tri[0]]), Color(0, 0, 0, 0.8), 2.0)
 	else:
 		var c := size / 2
-		var d := (p - c).normalized()
+		var d := Way.toward(stage, at, p - c)
 		var k := minf((r.size.x / 2) / maxf(absf(d.x), 0.001), (r.size.y / 2) / maxf(absf(d.y), 0.001))
-		var q := c + d * k + d * sin(t * 4.0) * 4.0
-		var s := d.orthogonal() * 12
-		var tri := PackedVector2Array([q - d * 10 + s, q - d * 10 - s, q + d * 10])
+		var q := c + d * k
+		q = Way.sits(q, r, [goal_box, case_box]) + d * sin(t * 4.0) * 4.0
+		var s := d.orthogonal() * 10.5
+		var tri := PackedVector2Array([q - d * 10 + s, q - d * 10 - s, q + d * 17]) # long enough to see which end's the front
 		_arrow.draw_colored_polygon(tri, col)
 		_arrow.draw_polyline(PackedVector2Array([tri[0], tri[1], tri[2], tri[0]]), Color(0, 0, 0, 0.8), 2.0)
 

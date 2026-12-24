@@ -1175,6 +1175,27 @@ func caught() -> void:
 	await _helped()
 
 
+## Everywhere an oddity can be photographed from: any of the gnomes will do, and any side of the pond.
+func sights(id: String) -> Array:
+	var l: Array = []
+	if not g.place.things.has(id): return l
+	l.append(g.place.things[id].at)
+	if G.place != "pudding": return l
+	if id == "gnome0":
+		for i in range(1, 9):
+			if g.place.things.has("gnome%d" % i): l.append(g.place.things["gnome%d" % i].at)
+	elif id == "duckpond": # the sign's at one end of it
+		for q: Vector2 in [Vector2(38.5, 47.5), Vector2(35.5, 47.5), Vector2(41.5, 47.5)]: l.append(Vector3(q.x, 0, q.y))
+	return l
+
+
+## What he hasn't got yet of the three they tell him to try.
+func still_odd() -> String:
+	var l: Array = [["duckpond", "the duck pond"], ["stevebox", "Steve's mailbox"], ["gnome0", "the gnomes next door"]].filter(func(q: Array) -> bool: return q[0] not in G.photos).map(func(q: Array) -> String: return q[1])
+	var s := ", ".join(l)
+	return "Get close to one of these: %s." % s if l.size() > 1 else "Get close to %s, or anything else that isn't RIGHT." % (s if s != "" else "the jukebox")
+
+
 func photographed(id: String) -> void:
 	if now.has("photo"):
 		await now.photo.call(id)
@@ -1885,7 +1906,7 @@ func _two() -> Array:
 
 	{"id": "photos", "place": "pudding", "hour": 13.0, "back": "diner", "cast": _lunch, "goal": "Photograph three odd things in town", "need": ["shot3"], "at": func() -> String: return "duckpond" if "duckpond" not in G.photos else ("stevebox" if "stevebox" not in G.photos else ("gnome0" if "gnome0" not in G.photos else "jukebox")),
 		"run": func() -> void:
-			now["sub"] = "Get close and press {photo}. Try the duck pond, Regular Steve's place and the gnomes. They're all on the way home."
+			now["sub"] = "Get close and press {photo}. Try the duck pond, Regular Steve's mailbox and the gnomes. They're all on the way home."
 			if G.photos.size() >= 3: G.flags["shot3"] = true,
 		"on": {"@Regular Steve": func() -> void:
 			if "steve" in G.clues:
