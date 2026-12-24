@@ -214,7 +214,9 @@ func steps() -> Array:
 					s.now["at"] = "fj_first"
 					g.ui.goal(s.now.goal, s.now.sub),
 			"fj_first": func() -> void:
-				if not G.did("fj_open"): return
+				if not G.did("fj_open"):
+					g.bark("I can FEEL it, through the door. First I've got to get the vault open.")
+					return
 				await talk([["Norb", "There it is. The First Fedora. It's... it's so SMALL."], ["Norb", "If I lift it, the pad goes off. It needs something the same weight. It needs... six chicken tenders."], ["Norb", "I've got six chicken tenders. I've ALWAYS got six chicken tenders."]])
 				await g.play(Mini.Timing.new({"title": "THE SWAP", "yes": "NOT A WHISPER.", "no": "IT WOBBLED.", "rounds": [["Weigh the tenders in your hand. Feel the crumb.", 0.22, 0.9], ["Slide them in. Slide the hat out. Breathe.", 0.16, 1.1], ["Now let GO of the tenders. You've got to let GO.", 0.12, 1.35]]}))
 				await talk([["Norb", "..."], ["Norb", "Nothing. No alarm. Goodbye, tenders. You were the best of us."], ["Norb", "Now. The LABEL. Forty years of secrets. It's inside the band. It says..."]])

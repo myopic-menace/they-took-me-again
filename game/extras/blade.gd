@@ -134,7 +134,7 @@ static func use(s: Story, id: String) -> bool:
 			g.near = ""
 			Sound.play("item")
 			g.ui.toast(TAPES[k].name, "It plays on the television in the yard, up past the car.", UI.AMBER)
-			g.bark(["", "Somebody's written \"DO NOT TAPE OVER\" on it. And then taped over it. And then apologized.", "It was in the clearance bin. It WAS the clearance bin.", "It's sticky. It's milk. I'm choosing for it to be milk.", "There's hay in it. That's probably the soundtrack.", "It's got a ticket on it. It paid its own FARE.", "It's addressed to me. In pen. How does he know my NAME?"][k])
+			g.bark(["", "Somebody's written \"DO NOT TAPE OVER\" on it. And then taped over it. And then apologized.", "It was in the clearance bin. It WAS the clearance bin.", "The first half's somebody's wedding. He comes in on the CAKE.", "There's hay in it. That's probably the soundtrack.", "It's got a ticket on it. It paid its own FARE.", "It's addressed to me. In pen. How does he know my NAME?"][k])
 			G.save()
 		"bl_tv": await _television(s)
 		"bl_stand":

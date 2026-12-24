@@ -105,7 +105,7 @@ static func found() -> int:
 ## What using the rig does, once the story has no plans for it.
 static func rig(s: Story) -> void:
 	var g := s.g
-	if not G.did("heard") and not Sandbox.on(): # nobody's out there yet, and there's nothing to find: he can listen, and go
+	if not G.did("heard"): # nobody's out there yet, and there's nothing to find: he can listen, and go
 		await g.play(Mini.Radio.new({"free": true}))
 		return
 	var show := next("basement")

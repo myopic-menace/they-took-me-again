@@ -15,11 +15,11 @@ const MEDALS := {"sc_all": ["Soul Of Discretion", "I know everything about every
 
 ## What it leaves behind: [the word for it, what's in the drawer, what the neighbors say]
 const TRACES := {
-	"wet": ["WET", ["There's a towel in here. It's DAMP. It hasn't rained since Tuesday.", "Everything in here's a bit wet. I've licked it. It's not tears."], ["%s went by, dripping. It hadn't RAINED.", "Every time I see %s, there's a puddle left where they were."]],
+	"wet": ["WET", ["There's a towel in here. It's DAMP. It hasn't rained since Tuesday.", "Everything in here's a bit wet. I've held it up to the light. It's not TEARS."], ["%s went by, dripping. It hadn't RAINED.", "Every time I see %s, there's a puddle left where they were."]],
 	"feathers": ["FEATHERS", ["A feather. And under it, another feather. That's not a feather, that's a PATTERN.", "Feathers. No bird. That's either very good news for a bird or very BAD news."], ["%s had a feather in their hair. They said it was a coupon.", "I saw %s buying birdseed. They haven't got a bird."]],
 	"sparkles": ["SPARKLES", ["Glitter. In the SEAMS. You can wash a crime. You can't wash glitter.", "It's a sequin. Somebody's shed a SEQUIN."], ["The sun caught %s this morning. It caught them in about forty places.", "%s left a sparkle on my doorknob. I haven't got a sparkly life."]],
 	"paint": ["PAINT", ["There's paint on the handle. It's still a bit tacky. So am I. I respect it.", "A brush. It's been cleaned. Who cleans a brush, if they're PROUD of it?"], ["%s had paint on one elbow. Just the one. It was a very good color.", "%s asked me what dries fastest. I said toast."]],
-	"crumbs": ["CRUMBS", ["Crumbs. In with the PAPERWORK. I've had two of them. They're fresh.", "There's flour in here. It's either baking, or it's a very bad ghost."], ["%s buys more flour than a person has a mouth for.", "I shook hands with %s, and I came away with a crumb."]],
+	"crumbs": ["CRUMBS", ["Crumbs. In with the PAPERWORK. I've put two in an envelope. They're FRESH.", "There's flour in here. It's either baking, or it's a very bad ghost."], ["%s buys more flour than a person has a mouth for.", "I shook hands with %s, and I came away with a crumb."]],
 	"hair": ["HAIR", ["There's hair in here. It isn't attached. It's got a little LABEL.", "A mustache. In a box. It's resting."], ["%s had a different forehead on Monday.", "The wind got up, and %s held on to their hair with both hands."]],
 	"music": ["MUSIC", ["It's sheet music. It's got a coffee ring on the sad part.", "Something in here just went \"plink\". I didn't TOUCH it."], ["There's music coming out of %s's place. It stops if you clap.", "%s was humming. Not like a person hums. Like a person PRACTICES."]],
 	"late": ["UP LATE", ["A flashlight. A thermos. A list of times, and they're all AM.", "There's a night-light, a nightcap, and a map with one little X. That's a NIGHT person."], ["%s's shoes go past my window at three in the morning. %s is in them.", "I got up for a glass of water at four. %s was already having one. OUTSIDE."]],
@@ -200,7 +200,11 @@ static func searched(s: Story, id: String) -> void:
 	if t in got(who): t = _nth(who, n + 1)
 	if t in got(who): return
 	var l: Array = TRACES[t][1]
-	await s.g.talk([["Norb", l[(int(box().seed) + WHO.find(who)) % l.size()]]])
+	var i := (int(box().seed) + WHO.find(who)) % l.size() # somebody else's may have been the same: not in the same words
+	var said: Dictionary = box().get_or_add("said", {})
+	if said.has(t): i = (int(said[t]) + 1) % l.size()
+	said[t] = i
+	await s.g.talk([["Norb", l[i]]])
 	learn(s, who, t)
 
 

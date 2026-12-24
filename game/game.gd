@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs the game: moves Norb, finds what he can use, keeps the guards honest, and gives the story its verbs.
 
-const VERSION := "0.51.0"
+const VERSION := "0.52.0"
 const ZOOM := {"court": 11.5, "ohioland": 12.5, "museum": 12.5, "quest": 13.0, "airport": 13.0, "sim": 12.5, "noir": 10.5, "lint": 12.0, "plant": 12.5, "basement": 10.0, "noelbase": 10.0, "pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "fair": 14.0, "lanes89": 13.0, "dream": 11.5, "school": 12.5, "noel": 12.5, "noelroof": 13.0, "under": 12.0, "ship": 12.0, "audit": 14.0}
 static var me: Game
 
@@ -15,7 +15,7 @@ var stopper := Callable() # stops for a bit whatever is on that isn't the story:
 var place: Place
 var norb: Person
 var places := {}
-var _stale := false # they're from the game before this one
+var _gone: Array = [] # the ones from the game before this one: the last of them is on the screen until he goes somewhere
 var free_at := 0 # the frame he was last let go
 var busy := 0 # above nothing while a scene plays
 var playing := false
@@ -225,7 +225,7 @@ func _rows() -> Array:
 	rows.append(["New game", _new, 0, "The whole story: Norb, his mother's basement, and a town that's hiding something." + (" It gets a save of its own." if last > 0 else "")])
 	if last > 0: rows.append(["Saved games", func() -> void: Saves.open(self, "story", "SAVED GAMES", _continue, _new), 0, "All of them. One for everybody who plays, or for every time you change your mind."])
 	rows += Extras.rows(self)
-	rows.append(["More to play", more, 0, "A Christmas special, a long morning, a long sit, and a sandbox. Each one is by itself."])
+	rows.append(["More to play", more, 0, "A Christmas special, a long morning, and a game night. Each one is by itself."])
 	rows.append(["Settings", func() -> void: settings(), 0, "Controls, sound, how fast people talk, the picture, and how hard it is."])
 	rows.append(["Quit", func() -> void: leave(), 0, "The game saves by itself."])
 	return rows
@@ -302,8 +302,20 @@ func _new() -> void:
 	G.wipe()
 	if not await _form(): # the title's still there, underneath
 		return
+	var several := not robot and Saves.last() > 0
 	Saves.take("story", n)
+	if several: await _whose(n)
 	_from_title()
+
+
+## The second one somebody starts here. It's only a name, and they needn't.
+func _whose(n: int) -> void:
+	var name_ := [null]
+	var m := Saves.NameIt.new({"was": "", "no": "never mind", "done": func(s: String) -> void: name_[0] = s, "back": func() -> void: name_[0] = ""})
+	ui.over.add_child(m)
+	while name_[0] == null: await get_tree().process_frame
+	m.ended = true
+	if name_[0] != "": Saves.note("story", n, {"name": name_[0]})
 
 
 ## One night in December.
@@ -361,6 +373,7 @@ func _from_title() -> void:
 	for c in ui.over.get_children(): c.queue_free()
 	_hover(Vector3.INF)
 	begin()
+	if not robot: Saves.wear.call_deferred(self)
 
 
 ## Where he is, if he's free to go anywhere: what a save comes back to.
@@ -372,7 +385,9 @@ func standing() -> Array:
 func begin() -> void:
 	playing = true
 	busy = 0
-	_stale = true
+	_gone += places.values() # another game, so another town: whatever the last one put down or unlocked isn't in this one
+	places = {}
+	_past = G.hero in ["Barb", OneMore.KID]
 	story.start()
 
 
@@ -419,11 +434,20 @@ func pause(why := "") -> void:
 		rows.insert(1, ["Skip this bit", func() -> void:
 			back.call()
 			story.let_him_by()])
-	if not midway: rows.append(["Title screen", func() -> void: G.save(); _shut(); title()])
+	if not midway: rows.append(["Title screen", func() -> void:
+		if G.save(): _shut(); title()
+		else: _not_kept(func() -> void: _shut(); _shut_now(); title())])
 	rows.append(["Quit", func() -> void:
-		if not midway: G.save()
-		leave()])
+		if midway or G.save(): leave()
+		else: _not_kept(leave)])
 	var m := Mini.Menu.new({"head": "TAKING A BREATHER", "sub": why if why else "The game saves by itself." if not midway else "He'll hold that thought. If you quit, it picks up from just before this.", "back": back, "rows": rows})
+	m.process_mode = Node.PROCESS_MODE_ALWAYS
+	ui.over.add_child(m)
+
+
+## It couldn't be saved, and he's on his way out.
+func _not_kept(out: Callable) -> void:
+	var m := Mini.Menu.new({"head": "IT ISN'T SAVED", "sub": "The disk may be full. If you go now, you'll be back at your last save next time.", "back": _shut, "shade": 0.85, "rows": [["Stay here", _shut], ["Go anyway", out]]})
 	m.process_mode = Node.PROCESS_MODE_ALWAYS
 	ui.over.add_child(m)
 
@@ -449,7 +473,9 @@ func settings() -> void:
 		return [func() -> String: return "%s: %d%%" % [name_, roundi(float(Settings.get(k)) * 100)], func(way: int) -> void:
 			Settings.set(k, clampf(float(Settings.get(k)) + way * 0.1, 0.0, 1.0))
 			Settings.save(), 1]
-	var back := _shut
+	var back := func() -> void:
+		Saves.keep(self)
+		_shut()
 	var sure := [0] # asked, and then done
 	var m := Mini.Menu.new({"head": "SETTINGS", "shade": 0.8, "back": back, "rows": [
 		["Controls", func() -> void: ui.over.add_child(_awake(ButtonsPage.new({"back": _shut}))), 0, "Every button, on a controller and a keyboard. You can move any of them."],
@@ -502,11 +528,8 @@ func go(which: String, spot: Variant, turn := 45.0, quick := false) -> void:
 		await ui.fade(1.0, 0.35 if not robot else 0.01)
 	ui.quiet()
 	_leave()
-	if _stale: # another game, so another town: whatever the last one put down or unlocked isn't in this one
-		_stale = false
-		_past = G.hero in ["Barb", OneMore.KID]
-		for k: String in places: places[k].queue_free()
-		places.clear()
+	for p: Place in _gone: p.queue_free()
+	_gone.clear()
 	if _past != (G.hero in ["Barb", OneMore.KID]): # these look different in 1989, and in 1994
 		_past = not _past
 		for k: String in ["home", "ship", "pudding", "basement"]:
@@ -669,8 +692,8 @@ func talk(lines: Array) -> void:
 	loose()
 
 
-func ask(options: Array) -> int:
-	ui.ask(options)
+func ask(options: Array, first := 0) -> int:
+	ui.ask(options, first)
 	if robot:
 		await _robot.seen("ask")
 		var i := story.robot_pick(options)
@@ -846,6 +869,7 @@ func bark(text: String, who: Node3D = null) -> void:
 	if p == null:
 		return
 	var c := UI.TEXT if p == norb else Color(UI.NAMES.get(p.who if p is Person else "", "d8d4c4"))
+	if p == norb or p is Person: Said.note(G.hero if p == norb else p.who, text, UI.AMBER if p == norb else c)
 	ui.bark(p, text, c, 2.05 * (p.scale.y if p is Person else 1.0))
 	if p is Person:
 		p.talking = 0.6 + text.length() * 0.05
@@ -1357,7 +1381,7 @@ func _move(dt: float) -> void:
 			norb.pose = "stand"
 		_idle = 0.0
 		if run and norb.speed > 3.0:
-			G.fizz = maxf(0.0, G.fizz - dt * 0.012 * Traits.thirst() * (1.0 - Traits.level("cardio") * 0.05))
+			G.fizz = maxf(0.0, G.fizz - dt * 0.006 * Traits.thirst() * (1.0 - Traits.level("cardio") * 0.05))
 			Traits.learn("cardio", dt * 0.25)
 		if norb.sneaking and norb.speed > 0.5:
 			Traits.learn("sneak", dt * 0.4)
@@ -1577,10 +1601,13 @@ func photo() -> void:
 	snap_flash()
 	var hit := ""
 	var far := 5.5
+	var at := Vector3.ZERO
 	for id: String in Story.ODDITIES:
-		if place.things.has(id) and place.things[id].at.distance_to(norb.position) < far and place.clear(norb.position, place.things[id].at + (norb.position - place.things[id].at).limit_length(0.8)):
-			far = place.things[id].at.distance_to(norb.position)
-			hit = id
+		for q: Vector3 in story.sights(id):
+			if q.distance_to(norb.position) < far and place.clear(norb.position, q + (norb.position - q).limit_length(0.8)):
+				far = q.distance_to(norb.position)
+				hit = id
+				at = q
 	var them: Person = null
 	if hit == "" or hit in G.photos and Photos.tex(hit) != null: # he's got that one, so whoever's nearest will do
 		far = 3.6
@@ -1592,7 +1619,7 @@ func photo() -> void:
 	norb.visible = false # he's behind the camera, and it's all white anyway
 	await get_tree().process_frame
 	await get_tree().process_frame
-	var im := Photos.look(stage, place.things[hit].at if hit != "" else them.position if them else norb.position)
+	var im := Photos.look(stage, at if hit != "" else them.position if them else norb.position)
 	norb.visible = true
 	var new := hit != "" and Photos.tex(hit) == null
 	if im:
@@ -1608,8 +1635,10 @@ func photo() -> void:
 			await get_tree().create_timer(2.2, false).timeout
 			if is_instance_valid(them) and them.is_inside_tree() and busy == 0:
 				bark(back, them)
+		if story.now.get("id", "") == "photos": ui.toast("People don't count, for this", story.still_odd(), UI.AMBER)
 	elif hit == "":
 		bark(["Nothing weird. Which is weird.", "A photo of normal. For comparison.", "My thumb. A classic."][randi() % 3])
+		if story.now.get("id", "") == "photos": ui.toast("Something ODDER than that", story.still_odd(), UI.AMBER)
 	elif hit in G.photos:
 		bark("That one never came out. NOW it's come out." if new and im else "I have that one. From the same angle. With the same thumb.")
 	else:

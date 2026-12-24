@@ -148,6 +148,8 @@ func _ready() -> void:
 	case_box.visible = false
 	# clock and moods, top right
 	clock = words("", 26, AMBER, Kit.pc)
+	clock.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9)) # amber on snow isn't a time, it's a rumor
+	clock.add_theme_constant_override("outline_size", 7)
 	clock.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_place(clock, [1, 0, 1, 0], [-300, 14, -22, 46])
 	moods = VBoxContainer.new()
@@ -502,14 +504,15 @@ func line_done() -> bool:
 	return _full
 
 
-func ask(options: Array) -> void:
+## `first` is the one that's picked out to begin with.
+func ask(options: Array, first := 0) -> void:
 	_asking = true
 	_asked_at = Time.get_ticks_msec()
 	_options = options
 	talk.visible = true
 	finish_line()
 	talk_more.text = ""
-	_choice = 0
+	_choice = first
 	for c in choices.get_children():
 		c.queue_free()
 	for i in options.size():
@@ -679,6 +682,7 @@ func _next_news() -> void:
 
 
 func _show_news(text: String, small: String, c: Color) -> void:
+	Said.note("Notice", text + (": " if small != "" and text[-1] not in ".!?" else " ") + small, c)
 	var p := panel(Color(0.045, 0.045, 0.055, 0.88), c, 9)
 	p.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	var v := VBoxContainer.new()
@@ -694,7 +698,7 @@ func _show_news(text: String, small: String, c: Color) -> void:
 	p.modulate.a = 0
 	var t := p.create_tween()
 	t.tween_property(p, "modulate:a", 1.0, 0.2)
-	t.tween_interval(2.6 + small.length() * 0.045)
+	t.tween_interval((2.6 + small.length() * 0.045) * linger())
 	t.tween_property(p, "modulate:a", 0.0, 0.5)
 	t.tween_callback(p.queue_free)
 
@@ -719,7 +723,11 @@ func bark(who: Node3D, text: String, c := TEXT, lift := 2.05) -> void:
 	move_child(l, 1)
 	var long := l.get_theme_font("font").get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, l.get_theme_font_size("font_size")).x + 12.0
 	l.custom_minimum_size.x = long if long <= 420.0 else minf(420.0, long / ceilf(long / 400.0) * 1.1 + 20.0) # lines about as long as each other, not one word left over
-	barks.append([who, l, 1.6 + text.length() * 0.062, lift])
+	barks.append([who, l, (1.6 + text.length() * 0.062) * linger(), lift])
+
+
+## How long what isn't waited for stays up. Unhurried is for everything, not only for talks.
+func linger() -> float: return 1.6 if Settings.reading == 0 else 1.0
 
 
 func quiet() -> void:
@@ -888,13 +896,13 @@ func _point(at: Vector3, col: Color) -> void:
 		_arrow.draw_polyline(PackedVector2Array([tri[0], tri[1], tri[2], tri[0]]), Color(0, 0, 0, 0.8), 2.0)
 	else:
 		var c := size / 2
-		var d := (p - c).normalized()
+		var d := Way.toward(stage, at, p - c)
 		var k := minf((r.size.x / 2) / maxf(absf(d.x), 0.001), (r.size.y / 2) / maxf(absf(d.y), 0.001))
 		if r.has_point(p): k = minf(k, p.distance_to(c))
 		while k > 60.0 and under.call(c + d * k): k -= 6.0 # not behind what it says in the corner
-		var q := c + d * k + d * sin(t * 4.0) * 4.0
-		var s := d.orthogonal() * 12
-		var tri := PackedVector2Array([q - d * 10 + s, q - d * 10 - s, q + d * 10])
+		var q := Way.sits(c + d * k, r, under) + d * sin(t * 4.0) * 4.0
+		var s := d.orthogonal() * 10.5
+		var tri := PackedVector2Array([q - d * 10 + s, q - d * 10 - s, q + d * 17]) # long enough to see which end's the front
 		_arrow.draw_colored_polygon(tri, col)
 		_arrow.draw_polyline(PackedVector2Array([tri[0], tri[1], tri[2], tri[0]]), Color(0, 0, 0, 0.8), 2.0)
 

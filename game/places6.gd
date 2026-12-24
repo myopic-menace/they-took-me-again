@@ -67,7 +67,7 @@ static func _camp(p: Place) -> void:
 		p.put("picnic", q[0], q[1], 0, {})
 	p.put("counter", 54.0, 6.7, 0, {"w": 3.4}, u("messhatch", "Serving hatch", "\"TODAY'S MENU: BEANS. TOMORROW'S MENU: YOU'LL SEE.\"", {"reach": 1.7}))
 	p.put("stove", 56.9, 6.7, 0)
-	p.put("notice", 47.2, 6.1, 0, {"t": "CAMP SONG\nVERSE 1 OF 90", "w": 1.4, "h": 1.0, "px": 0.18}, u("campsong", "The camp song", "\"Oh, Soggy Bottom, Soggy Bottom, we're damp and we're proud...\" There's a verse about a boy with a rash. It's got a NAME in it. It's MY name.", {"reach": 1.8}))
+	p.put("notice", 47.2, 6.1, 0, {"t": "CAMP SONG\nVERSE 1 OF 90", "w": 1.4, "h": 1.0, "px": 0.18}, u("campsong", "The camp song", "\"Oh, Soggy Bottom, Soggy Bottom, we're damp and we're proud...\" There's a verse about a boy who talked through the whole hike. It's got a NAME in it. It's MY name.", {"reach": 1.8}))
 	p.put("picture", 50.4, 6.1, 0, {}, u("campphoto", "Camp photo, 1986", "Forty kids and nine counselors. One of the counselors is only half in the picture. He's behind a bush. He's GRINNING."))
 	p.put("piano", 45.0, 13.4, 90, {}, u("messpiano", "Piano", "Every key's a different kind of damp."))
 	p.put("bulb", 51.0, 11.0, 0, {"lc": "ffc070", "e": 1.4, "r": 8.0}, {"free": true})

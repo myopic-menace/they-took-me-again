@@ -51,6 +51,12 @@ jobs:
           wait
           grep -h "MUTE" mute*.log
           [ "$(cat mute*.log | grep -c '^MUTED$')" = 4 ] && ! grep -q "^MUTE " mute*.log
+      - name: Nothing ignores the button
+        run: |
+          for p in 0 1 2 3; do HOME=$(mktemp -d) timeout 600 godot --headless --fixed-fps 30 --path game res://tests/silent.tscn -- --part=$p --quick > silent$p.log 2>&1 & done
+          wait
+          grep -h "SILENT\|HIDDEN" silent*.log
+          [ "$(cat silent*.log | grep -c '^SILENT$')" = 4 ] && ! grep -q "SCRIPT ERROR" silent*.log
       - name: A spoiled save comes back
         run: |
           HOME=$(mktemp -d) timeout 100 godot --headless --path game -s res://tests/saves.gd 2>&1 | tee saves.log

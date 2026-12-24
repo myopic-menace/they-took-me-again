@@ -20,6 +20,8 @@ var half := 0 # --half=1 to 4 plays every fourth case, and takes the others as s
 var clumsy := false
 var looking := false # --look: what stands in what, wherever he goes
 var looked := {}
+var boxes: Array = []
+var standing_in := {} # who's in what, and for how many frames
 var quits := false
 var quit_at := ""
 var film := "" # folder for pictures
@@ -422,12 +424,6 @@ func _monkey(which: int) -> void:
 	set_process(false)
 	while g.busy > 0 or g.norb == null or g.story._busy_enter: await get_tree().process_frame
 	seed(which)
-	if "--just-a-town" in OS.get_cmdline_user_args(): # the sandbox, instead of the story
-		g.story.tell("sandbox")
-		G.wipe()
-		Sandbox.begin({"strange": which % 5, "nosy": which % 5, "unlucky": which % 5, "long": 1, "plans": true, "town": 100 + which})
-		g.begin()
-		while g.busy > 0 or g.story._busy_enter or Sandbox.num("day") == 0: await get_tree().process_frame
 	var at := "" # --at=up_town: a cat with money, that's let loose there, and keeps being put back. --at=here: wherever it is
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--at="): at = a.get_slice("=", 1)
@@ -1102,6 +1098,13 @@ func _process(dt: float) -> void:
 			var l: Dictionary = load("res://tests/overlap.gd").check(g.place)
 			for s: String in l:
 				if not looked.has(G.place + s):
+					looked[G.place + s] = 1
+					print("LOOK %s, %s: %s" % [G.place, id, s])
+			boxes = load("res://tests/overlap.gd").boxes(g.place)
+		if g.busy > 0: # where the story stands them
+			for s: String in load("res://tests/overlap.gd").people(g.place, boxes, g.norb, 0.2):
+				standing_in[s] = int(standing_in.get(s, 0)) + 1
+				if standing_in[s] == 20 and not looked.has(G.place + s):
 					looked[G.place + s] = 1
 					print("LOOK %s, %s: %s" % [G.place, id, s])
 	if news and g.busy == 0 and g.norb and not offered.has("at" + id + G.place):

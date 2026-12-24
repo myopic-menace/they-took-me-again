@@ -4,7 +4,13 @@ extends Node3D
 
 var look := {}
 var alien := false
-var pose := "stand" # stand sit lie float panic cower point hold cheer bored asleep type carry
+var pose := "stand": # stand sit lie float panic cower point hold cheer bored asleep type carry
+	set(v):
+		_sat = v in ["cheer", "point"] and (_sat or pose == "sit")
+		pose = v
+var _skirt: Node3D
+var _lap: Node3D
+var _sat := false # cheering in his chair, and not up through it
 var speed := 0.0 # metres a second, for the legs
 var sneaking := false
 var talking := 0.0
@@ -89,6 +95,62 @@ func _tuck(m: Kit.Mesher) -> void:
 		m.v[i] = p
 
 
+## How far out he comes in front, at a spot on his chest, belly or lap. Nothing there: far behind him.
+func _front(x: float, y: float) -> float:
+	var out := -1.0
+	if alien:
+		var w: float = look.get("wide", 1.0)
+		if look.has("coat"): return _round(x, lerpf(0.42 * w, 0.24, clampf((y + 0.14) / 0.94, 0.0, 1.0)), -0.02)
+		out = maxf(_bulge(x, y, Vector3(0, 0.2, 0), Vector3(0.36 * w, 0.34, 0.33 * w)), _bulge(x, y, Vector3(0, 0.18, 0.09), Vector3(0.27 * w, 0.25, 0.27 * w)))
+		if y > 0.28: out = maxf(out, _round(x, lerpf(0.34 * w, 0.17, minf((y - 0.28) / 0.52, 1.0)), 0.0))
+		return out
+	var b: float = look.get("belly", 0.0)
+	out = maxf(_slab(x, y - 0.27, Vector3(0.42 + b * 0.08, 0.54, 0.25 + b * 0.06), 0.12), _slab(x, y + 0.06, Vector3(0.36 + b * 0.12, 0.22, 0.24 + b * 0.1), 0.1))
+	if b > 0.0: out = maxf(out, _bulge(x, y, Vector3(0, 0.14, 0.05), Vector3(0.235 + b * 0.08, 0.21, 0.13 + b * 0.16)))
+	if look.has("dress") and y < -0.02: out = maxf(out, _round(x, lerpf(0.27 + b * 0.05, 0.18 + b * 0.06, clampf((y + 0.44) / 0.42, 0.0, 1.0)), 0.0))
+	return out
+
+
+static func _bulge(x: float, y: float, p: Vector3, r: Vector3) -> float: # a ball
+	var k := 1.0 - pow((x - p.x) / r.x, 2) - pow((y - p.y) / r.y, 2)
+	return p.z + r.z * sqrt(k) if k > 0.0 else -1.0
+
+
+static func _round(x: float, r: float, z: float) -> float: # a cone
+	return z + sqrt(r * r - x * x) if absf(x) < r else -1.0
+
+
+static func _slab(x: float, y: float, s: Vector3, r: float) -> float: # a rounded box
+	var k := 1.0 - pow(maxf(absf(x) - s.x / 2 + r, 0.0) / r, 2) - pow(maxf(absf(y) - s.y / 2 + r, 0.0) / r, 2)
+	return s.z / 2 - r + r * sqrt(k) if k > 0.0 else -1.0
+
+
+## Cloth that lies on his front and hangs from wherever he sticks out the most: an apron, a tie, a strap, a print.
+func _drape(m: Kit.Mesher, mid: Vector2, s: Vector2, col: Color, pat := 0, lift := 0.014) -> void:
+	var nx := maxi(1, ceili(s.x / 0.05))
+	var ny := maxi(1, ceili(s.y / 0.04))
+	var rows: Array[PackedVector3Array] = []
+	for j in ny + 1:
+		var row := PackedVector3Array()
+		for i in nx + 1:
+			var x := mid.x + s.x * (float(i) / nx - 0.5)
+			var y := mid.y + s.y * (0.5 - float(j) / ny)
+			var z := _front(x, y) + lift
+			if j > 0: z = maxf(z, rows[j - 1][i].z - 0.012)
+			row.append(Vector3(x, y, z))
+		rows.append(row)
+	var back := Vector3(0, 0, -0.035)
+	for j in ny:
+		for i in nx:
+			var a := rows[j + 1][i]
+			m.quad(a, rows[j + 1][i + 1], rows[j][i + 1], rows[j][i], col, pat, 0.0, Vector2(a.x, a.y))
+		m.quad(rows[j + 1][0] + back, rows[j + 1][0], rows[j][0], rows[j][0] + back, col)
+		m.quad(rows[j + 1][nx], rows[j + 1][nx] + back, rows[j][nx] + back, rows[j][nx], col)
+	for i in nx:
+		m.quad(rows[ny][i] + back, rows[ny][i + 1] + back, rows[ny][i + 1], rows[ny][i], col)
+		m.quad(rows[0][i], rows[0][i + 1], rows[0][i + 1] + back, rows[0][i] + back, col)
+
+
 func _c(k: String, d: String) -> Color:
 	return Color(look.get(k, d))
 
@@ -106,9 +168,15 @@ func _build_human() -> void:
 	_hip_y = 0.78
 	_hips = _part(self, Vector3(0, _hip_y, 0), func(m: Kit.Mesher) -> void:
 		m.soft(Vector3(0, 0.02, 0), Vector3(0.36 + belly * 0.12, 0.22, 0.24 + belly * 0.1), 0.1, _c("dress", "5a6a7a") if dress else pants, 15)
-		if dress:
-			m.cyl(Vector3(0, -0.36, 0), 0.27 + belly * 0.05, 0.18 + belly * 0.06, 0.42, _c("dress", "5a6a7a"), pat, 0, 14)
 		_tuck(m))
+	if dress:
+		_skirt = _part(_hips, Vector3.ZERO, func(m: Kit.Mesher) -> void:
+			m.cyl(Vector3(0, -0.36, 0), 0.27 + belly * 0.05, 0.18 + belly * 0.06, 0.42, _c("dress", "5a6a7a"), pat, 0, 14)
+			_tuck(m))
+		_lap = _part(_hips, Vector3.ZERO, func(m: Kit.Mesher) -> void: # it goes over the knees when she sits, and not through the chair
+			m.soft(Vector3(0, -0.01, 0.17), Vector3(0.42 + belly * 0.08, 0.22, 0.52), 0.1, _c("dress", "5a6a7a"), pat)
+			m.soft(Vector3(0, -0.14, 0.39), Vector3(0.4 + belly * 0.07, 0.34, 0.14), 0.06, _c("dress", "5a6a7a"), pat))
+		_lap.visible = false
 	_torso = _part(_hips, Vector3(0, 0.08, 0), func(m: Kit.Mesher) -> void:
 		var tc := _c("dress", "5a6a7a") if dress else top
 		m.soft(Vector3(0, 0.27, 0), Vector3(0.42 + belly * 0.08, 0.54, 0.25 + belly * 0.06), 0.12, tc, pat)
@@ -116,8 +184,9 @@ func _build_human() -> void:
 			m.ball(Vector3(0, 0.14, 0.05), Vector3(0.235 + belly * 0.08, 0.21, 0.13 + belly * 0.16), tc, pat)
 		_tuck(m)
 		if look.has("print"):
-			m.box(Vector3(0, 0.31, 0.127 + belly * 0.045), Vector3(0.18, 0.13, 0.02), _c("print", "8affc8"))
-			m.ball(Vector3(0, 0.32, 0.14 + belly * 0.045), Vector3(0.05, 0.06, 0.01), Color("2a3a34"))
+			_drape(m, Vector2(0, 0.31), Vector2(0.18, 0.13), _c("print", "8affc8"))
+			_drape(m, Vector2(0, 0.33), Vector2(0.09, 0.05), Color("2a3a34"), 0, 0.02)
+			_drape(m, Vector2(0, 0.315), Vector2(0.05, 0.1), Color("2a3a34"), 0, 0.022)
 		if look.has("coat"):
 			var cc := _c("coat", "2a2a2e")
 			m.soft(Vector3(0, 0.28, -0.035), Vector3(0.5 + belly * 0.1, 0.6, 0.27 + belly * 0.06), 0.12, cc, 15)
@@ -125,14 +194,14 @@ func _build_human() -> void:
 				m.at(Vector3(x * (0.17 + belly * 0.05), 0.2, 0.1 + belly * 0.05), Vector3(0, x * 16, x * -4)).soft(Vector3(0, 0, 0), Vector3(0.12, 0.62, 0.08), 0.04, cc, 15).at()
 			m.cyl(Vector3(0, -0.52, -0.05), 0.32 + belly * 0.06, 0.22 + belly * 0.06, 0.56, cc, 15, 0, 14)
 		if look.has("apron"):
-			m.soft(Vector3(0, 0.12, 0.1 + belly * 0.1), Vector3(0.3, 0.5, 0.1), 0.05, _c("apron", "e8e0d0"), 15)
+			_drape(m, Vector2(0, 0.12), Vector2(0.3, 0.5), _c("apron", "e8e0d0"), 15, 0.024)
 		if look.has("badge"):
-			m.ball(Vector3(0.11, 0.38, 0.13 + belly * 0.05), Vector3(0.035, 0.045, 0.012), Color("d8b83a"), 0, 0.3)
+			m.ball(Vector3(0.11, 0.38, _front(0.11, 0.38) + 0.006), Vector3(0.035, 0.045, 0.02), Color("d8b83a"), 0, 0.3)
 		if look.has("tie"):
-			m.box(Vector3(0, 0.3, 0.13 + belly * 0.07), Vector3(0.06, 0.32, 0.02), _c("tie", "a83a32"))
+			_drape(m, Vector2(0, 0.33), Vector2(0.06, 0.32), _c("tie", "a83a32"), 0, 0.018)
 		if look.has("straps"):
 			for x: float in [-0.12, 0.12]:
-				m.box(Vector3(x, 0.33, 0.12 + belly * 0.07), Vector3(0.05, 0.4, 0.02), _c("straps", "3a4a6a")))
+				_drape(m, Vector2(x, 0.3), Vector2(0.05, 0.42), _c("straps", "3a4a6a")))
 	_head = _part(_torso, Vector3(0, 0.58, 0), func(m: Kit.Mesher) -> void:
 		var jowl: float = look.get("jowl", 0.0)
 		m.cyl(Vector3(0, -0.08, 0), 0.075 + jowl * 0.03, 0.07, 0.12, skin)
@@ -701,23 +770,31 @@ func _build_vleem() -> void:
 	_hip_y = 0.34
 	_hips = _part(self, Vector3(0, _hip_y, 0), func(_m: Kit.Mesher) -> void: pass)
 	_torso = _part(_hips, Vector3(0, 0, 0), func(m: Kit.Mesher) -> void:
-		m.ball(Vector3(0, 0.2, 0), Vector3(0.36 * wide, 0.34, 0.33 * wide), skin)
-		m.cyl(Vector3(0, 0.28, 0), 0.34 * wide, 0.17, 0.52, skin, 0, 0, 14)
-		m.ball(Vector3(0, 0.18, 0.09), Vector3(0.27 * wide, 0.25, 0.27 * wide), skin.lightened(0.22))
+		var in_ := 0.88 if look.has("coat") else 1.0 # all of it goes in under the coat
+		m.ball(Vector3(0, 0.2, 0), Vector3(0.36 * wide * in_, 0.34, 0.33 * wide * in_), skin)
+		m.cyl(Vector3(0, 0.28, 0), 0.34 * wide * in_, 0.17, 0.52 if in_ == 1.0 else 0.53, skin, 0, 0, 14)
+		if not look.has("coat"): m.ball(Vector3(0, 0.18, 0.09), Vector3(0.27 * wide, 0.25, 0.27 * wide), skin.lightened(0.22))
 		if look.has("coat"):
 			var cc := _c("coat", "b09a70")
 			m.cyl(Vector3(0, -0.14, -0.02), 0.42 * wide, 0.24, 0.94, cc, 15, 0, 14)
-			m.box(Vector3(0, 0.3, 0.33 * wide), Vector3(0.03, 0.7, 0.05), cc.darkened(0.3))
+			_drape(m, Vector2(0, 0.32), Vector2(0.03, 0.86), cc.darkened(0.3), 0, 0.01)
 			m.cyl(Vector3(0, 0.22, -0.02), 0.41 * wide, 0.40 * wide, 0.06, cc.darkened(0.35), 0, 0, 14)
 		if look.has("apron"):
-			m.soft(Vector3(0, 0.26, 0.22 * wide), Vector3(0.42 * wide, 0.5, 0.24), 0.1, _c("apron", "e8e0d0"), 16)
+			_drape(m, Vector2(0, 0.26), Vector2(0.42 * wide, 0.5), _c("apron", "e8e0d0"), 16)
 		if look.has("tie"):
-			m.at(Vector3(0, 0.42, 0.27 * wide), Vector3(-14, 0, 0)).box(Vector3(0, 0, 0), Vector3(0.09, 0.34, 0.02), _c("tie", "c84a42")).box(Vector3(0, 0.19, 0), Vector3(0.12, 0.07, 0.04), _c("tie", "c84a42")).at()
+			_drape(m, Vector2(0, 0.42), Vector2(0.09, 0.34), _c("tie", "c84a42"), 0, 0.02)
+			_drape(m, Vector2(0, 0.61), Vector2(0.12, 0.07), _c("tie", "c84a42"), 0, 0.034)
 		if look.has("lanyard"):
 			var lc := _c("lanyard", "e8c84a")
-			m.bar(Vector3(-0.17, 0.68, 0.08), Vector3(0, 0.33, 0.31 * wide), 0.012, lc, 0, 0, 4)
-			m.bar(Vector3(0.17, 0.68, 0.08), Vector3(0, 0.33, 0.31 * wide), 0.012, lc, 0, 0, 4)
-			m.at(Vector3(0, 0.27, 0.33 * wide), Vector3(-6, 0, 0)).box(Vector3(0, 0, 0), Vector3(0.13, 0.17, 0.015), Color("f0ece0")).box(Vector3(-0.0, 0.02, 0.01), Vector3(0.07, 0.07, 0.01), skin.darkened(0.2)).at()
+			for x: float in [-1.0, 1.0]:
+				var last := Vector3.ZERO
+				for i in 8:
+					var at := Vector2(x * 0.14, 0.7).lerp(Vector2(0, 0.35), i / 7.0)
+					var p := Vector3(at.x, at.y, _front(at.x, at.y) + 0.008)
+					if i > 0: m.bar(last, p, 0.012, lc, 0, 0, 4)
+					last = p
+			_drape(m, Vector2(0, 0.27), Vector2(0.13, 0.17), Color("f0ece0"))
+			_drape(m, Vector2(0, 0.29), Vector2(0.07, 0.07), skin.darkened(0.2), 0, 0.022)
 		if look.has("belt"):
 			m.cyl(Vector3(0, 0.14, 0), 0.37 * wide, 0.365 * wide, 0.08, Color("4a4a56"), 0, 0, 14)
 			m.box(Vector3(0, 0.18, 0.36 * wide), Vector3(0.12, 0.09, 0.03), Color("d8b83a"))
@@ -831,6 +908,12 @@ func _process(dt: float) -> void:
 		head.x = -0.35
 		l0.x -= 0.6; l1.x -= 0.6; s0.x += 1.0; s1.x += 1.0
 		a0.x -= 0.6; a1.x -= 0.6; f0.x = -1.4; f1.x = -1.4
+	if _lap:
+		_lap.visible = _sat or pose in ["sit", "type"]
+		_skirt.visible = not _lap.visible
+	if _sat: # his legs are staying where they are
+		hip.y = 0.52 if not alien else 0.42
+		l0 = Vector3(-1.5, 0, -0.12); l1 = Vector3(-1.5, 0, 0.12); s0 = Vector3(1.45, 0, 0); s1 = Vector3(1.45, 0, 0)
 	match pose:
 		"shamble": # up, but not awake
 			var sh := sin(_t * 2.1 + tall * 40.0)

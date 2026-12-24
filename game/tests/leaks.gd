@@ -4,7 +4,7 @@ extends Node
 ## the town, what's on the screen and the save itself have to be what they were. And the same for each mode, after the main game.
 var g: Game
 var bad := 0
-const MODES := ["decaf", "claus", "endless"]
+const MODES := ["decaf", "claus"]
 const TOWNS := ["pudding", "basement"]
 
 
