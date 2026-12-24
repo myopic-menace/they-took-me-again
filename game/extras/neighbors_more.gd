@@ -58,7 +58,7 @@ static func furnish(p: Place, add: Callable, over: Callable, said: Callable) -> 
 		add.call("nb_denise", "cow", 6.6, 9.2, {"t": "47"}, "Denise", "She does 46's flies. 46 does hers. There aren't any FLIES.")
 		add.call("nb_park", "sign", 8.6, 8.6, {"t": "RESERVED\nDENISE\nTUES.", "w": 0.9, "h": 0.7, "y": 0.5, "px": 0.16, "c": "3a5a8a"}, "A parking spot", "\"RESERVED: DENISE.\" She's parked very WELL. I'd have gone in backwards.")
 	if p.key == "pudding":
-		if over.call("tape"): add.call("nb_tape", "sign", 112.0, 35.0, {"t": "NOW PLAYING:\nTRACK ONE\nBY " + ["KIRAN", "THE\nDISPLAY MODELS", "KIRAN AND\nTHE MICROWAVES"][said.call("tape_4")], "w": 1.7, "h": 1.0, "y": 0.6, "px": 0.18, "c": "4a3a6a"}, "Kiran's sign", "There's a little speaker. You've got to get right up CLOSE. There's the sneeze.")
+		if over.call("tape"): add.call("nb_tape", "sign", 112.4, 35.9, {"t": "NOW PLAYING:\nTRACK ONE\nBY " + ["KIRAN", "THE\nDISPLAY MODELS", "KIRAN AND\nTHE MICROWAVES"][said.call("tape_4")], "w": 1.7, "h": 1.0, "y": 0.6, "px": 0.18, "c": "4a3a6a"}, "Kiran's sign", "There's a little speaker. You've got to get right up CLOSE. There's the sneeze.")
 		if over.call("kale"): add.call("nb_kale", "nb_kale", 98.6, 34.4, {}, "Kale", "\"HI. I'M KALE. PLEASE DON'T.\" ...Hi, Kale. You're CRUSHING it.")
 
 
