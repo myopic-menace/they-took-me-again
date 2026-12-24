@@ -77,7 +77,9 @@ func _mode(m: String) -> Dictionary:
 	if m == "decaf": G.looks["hard"] = "1"
 	seed(7)
 	g._from_title()
-	return await _look_and_leave([])
+	var d := await _look_and_leave([])
+	if Weather.force != "": _no("%s left its weather behind" % m)
+	return d
 
 
 func _look_and_leave(towns: Array) -> Dictionary:
