@@ -63,7 +63,7 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 		"sh_hours": # turned round when they shut
 			m.size = v.call(0, 0, 0)
 			var on := int(o.get("open", 1)) == 1
-			m.box(v.call(0, 1.5, 0.02), v.call(0.62, 0.3, 0.03), Color("2a8a5a") if on else Color("a83a34")).say(v.call(0, 1.5, 0.04), Vector3.ZERO, "OPEN" if on else "SHUT", 0.17, Color.WHITE, "bold")
+			m.box(v.call(0, 1.5, 0.02), v.call(0.84, 0.42, 0.03), Color("2a8a5a") if on else Color("a83a34")).say(v.call(0, 1.5, 0.04), Vector3.ZERO, "OPEN" if on else "SHUT", 0.27, Color.WHITE, "bold")
 		# ---------------------------------------------------------------- up on the roofs
 		"sh_hw_top": # a hammer the size of a car
 			m.size = v.call(0, 0, 0)

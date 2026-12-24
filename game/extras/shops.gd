@@ -48,7 +48,7 @@ static func build(p: Place, id: String, x: int, z: int) -> void:
 	p.window(x + 7, z + D, 0, 2)
 	p.window(x + W, z + 5, 1, 2)
 	p.put("board", x + 5.0, z + D + 0.1, 0, {"t": i.sign, "w": i.get("wide", 7.0), "c": i.trim, "tc": i.get("ink", "fff4e0"), "px": i.get("px", 0.36), "glow": i.get("glow", "ffe8c0")}, {"free": true})
-	p.put(h + "_top", x + 5.0, z + D - 0.6, 0, {}, {"free": true, "y": 3.0}) # to be seen from down the street
+	p.put(h + "_top", x + 5.0, z + D - 0.25, 0, {}, {"free": true, "y": 3.0}) # to be seen from down the street. Any farther back and it counts as something in the room
 	p.put("tube", x + 2.8, z + 4.0, 0, {"lc": i.get("light", "fff0d8")}, {"free": true})
 	p.put("tube", x + 7.4, z + 4.0, 0, {"lc": i.get("light", "fff0d8")}, {"free": true})
 	all()[id].inside(p, x, z)

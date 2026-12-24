@@ -46,7 +46,7 @@ static func inside(p: Place, x: int, z: int) -> void:
 	p.put("bar", x + 7.6, z + 2.9, 0, {"w": 2.6, "c": "6ab07a", "till": 1, "wood": 1})
 	p.put("sh_bunch", x + 2.0, z + 4.0, 0, {}, Shops.u("sh_bunch", "Bunches, made up"))
 	p.put("sh_trap", x + 0.6, z + 6.6, 90, {}, Shops.u("sh_trap", "The one with teeth"))
-	p.put("sh_mufflers", x + 9.6, z + 4.4, 270, {}, Shops.u("sh_mufflers", "Mufflers"))
+	p.put("sh_mufflers", x + 0.4, z + 3.4, 90, {}, Shops.u("sh_mufflers", "Mufflers"))
 	p.put("sh_ferns", x + 8.4, z + 7.0, 180, {}, Shops.u("sh_ferns", "Ferns", "There's a fern in here that's leaning on another fern. They've worked something OUT."))
 
 
@@ -150,14 +150,14 @@ class Say extends ShJob:
 		["A woman with two casserole dishes", "My neighbor cooked for me all week. She looks worn out. She should put her feet up.", ["tulip", "poppy"]],
 		["A boy, on tiptoe", "It's for a girl in my class. She can't know it's from me. NOBODY can know. I think she's great.", ["rose", "fern"]],
 		["A woman in a very good suit", "My brother-in-law's got my ladder. And my drill. I'm not angry. I just want him to know that I can see his garage from here.", ["mari", "ivy"]],
-		["A man with a trophy", "It's my mother's first marathon. She's eighty. She lives a long way off now, and the house is very quiet.", ["sun", "lily"]],
+		["A man with a trophy", "It's for my mother. She's eighty, and she just ran her first marathon. She lives a long way off, and the house is very quiet.", ["sun", "lily"]],
 		["A man holding a parking ticket", "It's for the fella who parks in my spot. I'd like him to stop. I'd like him to be somewhere else.", ["thistle"]],
 		["A woman with a cast on her arm", "My surgeon did a beautiful job. And I still haven't paid for lunch, so it's me who's grateful. That's all.", ["tulip", "sun"]],
 		["A man who keeps looking behind him", "I told somebody's secret. I feel awful. And I'd like THEM to keep quiet about it now.", ["daisy", "fern"]],
 		["A grandfather", "She's at college. I don't want to make a fuss. I set her place at the table on Sunday, by mistake.", ["lily", "rose"]],
 		["A woman with a clipboard", "It's for the homeowners' association. I know what they're up to. And they can keep off my lawn.", ["ivy", "thistle"]],
 		["A tired man", "My wife's had twins. She did all of it. I fainted. She should sleep for a year.", ["sun", "poppy", "daisy"]],
-		["Somebody's boss", "He worked all weekend and he saved the whole account. He ought to go home and lie down. He's a good lad, but it's not LOVE.", ["sun", "poppy", "tulip"]],
+		["Somebody's boss", "He worked all weekend and he saved the whole account. He ought to go home and lie down. He's a good kid, but it's not LOVE.", ["sun", "poppy", "tulip"]],
 		["A woman with a chess clock", "I beat him in six moves. He bet me a dinner. I'd like my dinner.", ["mari"]],
 		["A man with one glove", "She moved to Toledo with the other one. I think about it. The glove. I think about the glove.", ["lily"]]]
 	var them: Array = []

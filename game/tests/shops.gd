@@ -38,12 +38,15 @@ func _ready() -> void:
 				m = Shops.all()[id].job()
 				m.o["out"] = {"pay": 4, "good": 1, "done": 1}
 				g.play(m)
-				if what == "job2": m.n = 2; m.deal()
+				if what == "job2": m.n = 2
 			for i in 45: await get_tree().process_frame
 			if what == "job2":
 				if m.has_method("choose") and id in ["do", "fl"]:
-					for i in 3: m.at_ = i; if id == "do": m.heard = 99.0; m.choose()
-					m.other()
+					for i in 3:
+						m.at_ = i
+						if id == "do": m.heard = 99.0
+						m.choose()
+					if id == "do" or "--ribbon" in OS.get_cmdline_user_args(): m.other()
 				else: m.choose()
 				for i in 6: await get_tree().process_frame
 			await RenderingServer.frame_post_draw
