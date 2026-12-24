@@ -509,11 +509,11 @@ func steps() -> Array:
 			await say("Barb", "From HERE?")
 			await say("Glorna", "It's a door, Barb. It's open. It's only four light years. And it's downhill.")
 			g.hush()
-			g.loose()
-			while await g.play(Mini.Timing.new({"title": "THE TWELFTH BALL", "yes": "KEEP GOING.", "no": "BACK IT COMES.", "rounds": [["Past the customs desk.", 0.24, 0.9], ["Round Jupiter. Mind the paint.", 0.21, 1.05], ["Down through Ohio.", 0.18, 1.15], ["And in at the head pin.", 0.15, 1.3]]})) < 0.5:
-				g.bark("It's come back. It's got FROST on it. Again.")
+			var goes := 0
+			while goes < 3 and await g.play(Mini.Timing.new({"title": "THE TWELFTH BALL", "yes": "KEEP GOING.", "no": "BACK IT COMES.", "rounds": [["Past the customs desk.", 0.24, 0.9], ["Round Jupiter. Mind the paint.", 0.21, 1.05], ["Down through Ohio.", 0.18, 1.15], ["And in at the head pin.", 0.15, 1.3]]})) < 0.5:
+				goes += 1
+				if goes < 3: g.bark("It's come back. It's got FROST on it. Again.")
 				await g.wait(1.2)
-			g.lock()
 			Sound.play("roll")
 			await say("Glorna", "...Did it go in?")
 			await say("Barb", "I don't look, love. It's rude to look.")
