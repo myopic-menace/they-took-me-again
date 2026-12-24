@@ -117,8 +117,8 @@ func _draw() -> void:
 		var f := Kit.title
 		var w := f.get_string_size(q[1], HORIZONTAL_ALIGNMENT_LEFT, -1, q[3]).x
 		var a := clampf((0.9 - q[4]) * 3.5, 0.0, 1.0)
-		var at := Vector2(clampf(q[0].x - w / 2, m.area.position.x + 8, maxf(m.area.position.x + 8, m.area.end.x - w - 8)), q[0].y - 46.0 * q[4])
-		draw_string_outline(f, at, q[1], HORIZONTAL_ALIGNMENT_LEFT, -1, q[3], 8, Color(0.04, 0.04, 0.05, a))
+		var at := Vector2(clampf(q[0].x - w / 2, m.area.position.x + 8, maxf(m.area.position.x + 8, m.area.end.x - w - 8)), maxf(q[0].y - 46.0 * q[4], m.area.position.y + 58 + q[3]))
+		draw_rect(Rect2(at + Vector2(-9, -q[3] * 0.98), Vector2(w + 18, q[3] * 1.32)), Color(0.05, 0.05, 0.06, 0.86 * a))
 		draw_string(f, at, q[1], HORIZONTAL_ALIGNMENT_LEFT, -1, q[3], Color(q[2], a))
 	if said_t > 0.0: # a ribbon over the line at the bottom, which has nothing more to say
 		var k := 1.0 - pow(1.0 - minf(said_t / 0.22, 1.0), 3.0)
