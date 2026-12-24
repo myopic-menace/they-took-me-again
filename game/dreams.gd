@@ -118,10 +118,15 @@ static func bed(s: Story) -> void:
 		g.bark("Bed. Not NOW. History's happening.")
 		return
 	s.right = 0
-	var i := await g.ask(["Go to sleep. See who's in there", "No. Something might happen without me"])
+	var l := ["Go to sleep. See who's in there", "No. Something might happen without me"]
+	if Hours.whole(): l.insert(1, Hours.nap()[0])
+	var i := await g.ask(l)
 	s.right = -1
 	g.hush()
-	if i == 1:
+	if i == 1 and l.size() == 3:
+		await Hours.lie_down(g)
+		return
+	if i > 0:
 		g.bark("I'll sleep when I'm RIGHT.")
 		return
 	var next := LIST.filter(func(d: Dictionary) -> bool: return not G.looked.has("dream_" + d.id))

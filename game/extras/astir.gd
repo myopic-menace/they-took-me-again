@@ -8,6 +8,7 @@ extends RefCounted
 ## Sandbox mode turns it up or down: dial("nosy"), dial("strange"), dial("unlucky"). 1 is ordinary, 0 is none.
 
 const TURN := 210.0 # seconds
+static var _part := -1 # of the day, when he last looked
 const FOLK := ["Mrs. Hendershot", "Sheriff Buckley", "Ms. Quill", "Kiran", "Wanda", "Dot", "Mom"]
 const NEWS := {"astir": {"when": ["card", 4], "in": "pudding", "thing": "@Mrs. Hendershot", "say": ["The town's up to something", "People fall out, and go places, whether I'm looking or not. Ask Mrs. Hendershot what I missed."], "c": "8ad0a0"}}
 const MEDALS := {"astir": ["Justice Of The Peace", "They asked for the truth. I had it WITH me.", "Find the truth in five fallings out."]}
@@ -248,7 +249,7 @@ static func tick(g: Game, _dt: float) -> void:
 		box()["next"] = G.seconds + TURN
 		turn()
 	if g.place.key != "pudding" or g.story.now.get("no_cases", false): return
-	if num("furnished") != num("turn"): _furnish(g)
+	if num("furnished") != num("turn") or _part != Hours.part(): _furnish(g)
 	_mutter(g)
 
 
@@ -261,16 +262,35 @@ static func people(p: Place) -> void:
 
 
 ## Puts everybody where they are this turn, but only where he can't see it happen.
+## Whether somebody can go where the time of day wants him: not if he's in the middle of anything with Norb.
+static func off_duty(g: Game, w: String) -> bool:
+	if g.story.goal_id() == "@" + w or (g.story.now.get("on", {}) as Dictionary).has("@" + w): return false
+	if Petty.on() and Petty.wants("@" + w): return false
+	for c: Dictionary in Cases.LIST:
+		var n := int(G.cases.get(c.id, 0))
+		if n < 0 or not Cases.is_open(c.id): continue
+		var next := Cases.next(c.id)
+		if next.get("at", "") == "@" + w and (n > 0 or G.follow == c.id or next.has("run")): return false
+	return true
+
+
+## Nobody wanders off who's wanted for something.
+static func free_to_go(g: Game, w: String) -> bool:
+	return g.story.goal_id() != "@" + w and g.story.case_at("@" + w) == "" and not (g.story.now.get("on", {}) as Dictionary).has("@" + w)
+
+
 static func _furnish(g: Game) -> void:
 	var p := g.place
 	var n := num("turn")
 	var all := true
-	var goal := g.story.goal_id()
-	for w: String in FOLK:
+	for w: String in FOLK + Hours.MORE:
 		if not p.folk.has(w): continue
-		var r := dice(w, n)
-		var o: Array = OUT[w][r.randi() % 2]
-		var go := r.randf() < 0.3 and G.hour > 7.0 and G.hour < 20.5 and goal != "@" + w and g.story.case_at("@" + w) == "" and not (g.story.now.get("on", {}) as Dictionary).has("@" + w)
+		var o := Hours.at(w) # what time it is comes first
+		var go := not o.is_empty() and off_duty(g, w)
+		if not go and w in FOLK:
+			var r := dice(w, n)
+			o = OUT[w][r.randi() % 2]
+			go = r.randf() < 0.3 and G.hour > 7.0 and G.hour < 20.5 and free_to_go(g, w)
 		var who: Person = p.folk[w]
 		if not who.has_meta("home"): who.set_meta("home", [who.position, who.rotation.y, who.pose])
 		var home: Array = who.get_meta("home")
@@ -296,12 +316,14 @@ static func _furnish(g: Game) -> void:
 			var at := p.nearest_free(Vector3(c[0], 0, c[1]))
 			p.put("as_clue", at.x, at.z, 0, {}, {"id": id, "name": "Something about %s" % _row(q.id)[1], "look": "", "reach": 1.5, "free": true})
 			p.things[id]["row"] = q.id
-	if all: box()["furnished"] = n
+	if all:
+		box()["furnished"] = n
+		_part = Hours.part()
 
 
 static func _mutter(g: Game) -> void:
 	if G.seconds < float(box().get("hush", 0.0)) or g.norb.talking > 0.0: return
-	for w: String in FOLK:
+	for w: String in FOLK + Hours.MORE:
 		var who: Person = g.place.folk.get(w)
 		if who == null or not who.has_meta("out") or who.position.distance_to(g.norb.position) > 4.2: continue
 		who.face_to(g.norb.position)
@@ -341,12 +363,12 @@ static func use(s: Story, id: String) -> bool:
 # ================================================================ talking
 
 static func hello(s: Story, who: String) -> bool:
-	if not on() or who not in FOLK or s.g.place.key != "pudding" or not s.cases_open(): return false
+	if not on() or who not in FOLK + Hours.MORE or s.g.place.key != "pudding" or not s.cases_open(): return false
 	var g := s.g
 	var p: Person = g.place.folk[who]
 	var n := num("turn")
 	if _sub("said").get(who, -1) == n or int(_sub("said").get(who, -1)) == n: return false
-	var q := row_of(who)
+	var q := row_of(who) if who in FOLK else {}
 	if not q.is_empty() and not q.get("in_" + ("a" if q.a == who else "b"), false):
 		var mine: bool = q.a == who
 		q["in_" + ("a" if mine else "b")] = true
@@ -365,7 +387,7 @@ static func hello(s: Story, who: String) -> bool:
 		g.face(p, g.norb)
 		await g.talk(p.get_meta("out")[5])
 		return true
-	if likes(who) <= -2:
+	if who in FOLK and likes(who) <= -2:
 		_sub("said")[who] = n
 		g.face(p, g.norb)
 		await g.talk([[who, VOICE[who].b[0]]])
