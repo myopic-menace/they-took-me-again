@@ -32,6 +32,10 @@ func _ready() -> void:
 		await _full()
 		Game.leave()
 		return
+	if "--breath" in OS.get_cmdline_user_args():
+		await _breath()
+		Game.leave()
+		return
 	if "--town" in OS.get_cmdline_user_args():
 		await _town()
 		Game.leave()
@@ -323,3 +327,26 @@ func _buttons() -> void:
 			m.flip = false
 			m.end()
 			await get_tree().create_timer(1.2).timeout
+
+
+## Running, puffed and walking, puffed and standing still.
+func _breath() -> void:
+	G.wipe()
+	g.story.jump("after")
+	for f: String in ["after_in", "files"]: G.flags[f] = true
+	G.place = "pudding"
+	g.begin()
+	await get_tree().create_timer(2.0).timeout
+	g.set_hour(14.0)
+	g.norb.position = g.place.nearest_free(Vector3(68.5, 0, 66.0))
+	await get_tree().create_timer(1.5).timeout
+	for q: Array in [["run", 0.45, false, true, true], ["tired", 0.2, true, true, false], ["knees", 0.2, true, false, false]]:
+		Wind.left = q[1]
+		Wind.spent = q[2]
+		if q[3]: Input.action_press("g_right")
+		if q[4]: Input.action_press("g_run")
+		for i in 40:
+			Wind.left = q[1]
+			await get_tree().process_frame
+		await _snap("breath_" + q[0], 0.05)
+		for a: String in ["g_right", "g_run"]: Input.action_release(a)
