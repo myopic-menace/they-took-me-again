@@ -4,7 +4,7 @@ A comedy adventure for PC and Steam Deck. Norb Plunkett, 34, lives in his mother
 everything: the pies, the pigeons, the mayor, the tenders. Then the thing he was right about comes and gets him.
 
 Made with Godot 4.8. The look is real 3D, drawn small and shown large. Every object, person, sound and tune
-is made by code in this repository; there are no image files.
+is made by code in this repository, apart from painted pictures and thirteen recorded sounds (`art/sounds`).
 
 **Spoilers:** both mysteries are written down in `game/story.gd`, `game/cases.gd` and `docs/story-SPOILERS.md`.
 

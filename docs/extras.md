@@ -41,6 +41,8 @@ Nobody should only say "...". What people say once they've run out is in `smallt
 
 How somebody in town feels about him is `Astir.likes("Wanda")`, from -3 to 3, and `Astir.nudge("Wanda", 1)` changes it. `Astir.note("...")` puts a line in what Mrs. Hendershot tells him he missed. Sandbox mode's sliders are `Astir.dial("strange")`, `"nosy"` and `"unlucky"`: 1 is ordinary. `Astir.seed_()` is this town's own number, to shuffle with. Something new that can happen to him in the street goes in `trouble.gd`; `tests/trouble.tscn -- --play` has somebody ordinary try each of them twenty times.
 
+What he's working on is one thing at a time, and he picks it in The Files: `Track.pick("yourcase")` when he takes something on himself, never because he walked past it (`Track.on_story()` says he asked for the main story). A button worth knowing goes in `hints.gd`, which shows it while it's new.
+
 Never rename or reuse a step id, case id, flag, hat, prop or place. Start ids, flags and props with your own prefix.
 
 Nothing new may turn up all at once. `pace.gd` tells him about one thing at a time, when he's free and it's been quiet, with minutes in between, so don't call `toast` to say that a feature exists: put it in `NEWS`. `when` is a step of the main story, or how many closed cases do instead, whichever comes first. Before that `Pace.open("xx")` is false, so ask it in your `ready()`. Leave `when` out if you've got a rule of your own. `in` is the place he has to be in, `thing` is what has to be there to see, and `after` is `[box, key]`, something he has to have done. A save from before `pace.gd` has everything open, as it always did.

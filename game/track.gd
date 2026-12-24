@@ -1,0 +1,75 @@
+class_name Track
+## What he's working on: the main story, or whichever case, mission or chore he picks in The Files. There's one at a time,
+## it has the arrow, and the corner of the screen always says which it is. A case is G.follow. The main story is no
+## case at all, and G.flags.track_story when he asked for it himself, so that nothing he walks into takes its place.
+
+const STORY := "story" # its row in The Files
+
+
+static func here() -> bool: return G.did("files") and G.special == "" and G.hero == "Norb" and Dreams.on == ""
+
+
+## Whether the main story, or a mission he's in the middle of, has something for him to do.
+static func story_goal() -> String:
+	return str(Game.me.story.now.get("goal", "")) if Game.me and Game.me.story else ""
+
+
+## He said the main story, and it still has something for him.
+static func on_story() -> bool: return G.follow == "" and G.did("track_story") and story_goal() != ""
+
+
+## What he's picked, as a row in The Files.
+static func now() -> String: return G.follow if G.follow != "" else STORY if story_goal() != "" else ""
+
+
+static func pick(id: String) -> void:
+	G.follow = "" if id == STORY else id
+	if id == STORY: G.flags["track_story"] = true
+	else: G.flags.erase("track_story")
+
+
+## Whether the case he picked is what the arrow is on. In the middle of a mission, that has it, and while a case has to
+## wait (he's in space, and it isn't), the story does.
+static func on_case() -> bool: return G.follow != "" and Game.me.story.case_id() != ""
+
+
+static func waiting() -> bool:
+	var s := Game.me.story
+	return G.follow != "" and s.cases_open() and s.case_wait(G.follow) != ""
+
+
+## The case that turned into the mission he's in the middle of.
+static func _mission() -> Dictionary:
+	var s := Game.me.story
+	if not s.now.get("aside", false): return {}
+	var mine := str(s.now.id).get_slice("_", 0)
+	for c: Dictionary in Cases.LIST:
+		for q: Dictionary in c.get("stops", []):
+			if str(q.get("story", "")).get_slice("_", 0) == mine: return c
+	return {"title": "The mission I'm on"}
+
+
+static func title(id: String) -> String:
+	if id != STORY: return Cases.find(id).get("title", "Who Runs Pudding Falls?")
+	return _mission().get("title", "The Main Story")
+
+
+## What sort of thing it is. A case is only a mission once he's got to that part of it.
+static func kind(id: String) -> String:
+	if id == STORY: return "MAIN STORY" if _mission().is_empty() else "MISSION"
+	if Cases.find(id).has("chore"): return "CHORE"
+	return "MISSION" if Cases.next(id).has("story") else "CASE"
+
+
+## Whether there's anything else he could pick.
+static func choice() -> bool:
+	if not here() or not Game.me.story.cases_open(): return false
+	var n := 1 if story_goal() != "" and not Game.me.story.now.has("only_case") else 0
+	for c: Dictionary in Cases.LIST:
+		if Cases.is_open(c.id) and not Cases.next(c.id).is_empty(): n += 1
+		if n > 1: return true
+	return n + (1 if G.follow != "" and Cases.nth(G.follow) < 0 else 0) > 1
+
+
+## These two have a notebook of their own, and it opens before The Files do. The Files are the next page.
+static func book() -> bool: return Petty.on() and G.follow == "petty" or Secrets.on() and G.follow == "hiding"

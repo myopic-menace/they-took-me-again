@@ -24,6 +24,10 @@ func _ready() -> void:
 		await _pages()
 		Game.leave()
 		return
+	if "--track" in OS.get_cmdline_user_args():
+		await _track()
+		Game.leave()
+		return
 	if "--full" in OS.get_cmdline_user_args():
 		await _full()
 		Game.leave()
@@ -189,6 +193,33 @@ func _plus() -> void:
 	await get_tree().create_timer(2.5).timeout
 	g.ui.advanced.emit()
 	await _snap("plus_recall", 1.0)
+
+
+## What he's tracking, in the corner and in The Files: the main story, a case, and one that has to wait.
+func _track() -> void:
+	Controls.pad = true
+	G.wipe()
+	g.story.jump("sheriff")
+	G.flags["files"] = true
+	G.cases["pie"] = -1
+	g.begin()
+	await get_tree().create_timer(1.5).timeout
+	Controls.pad = true
+	await _snap("tr_story", 1.5)
+	await _page(Cases.Files.new(), "tr_files_story")
+	var k: String = Cases.LIST.filter(func(c: Dictionary) -> bool: return Cases.is_open(c.id) and not Cases.next(c.id).is_empty())[0].id
+	Track.pick(k)
+	await _snap("tr_case", 1.0)
+	await _page(Cases.Files.new(), "tr_files_case")
+	var m := Atlas.new()
+	await _page(m, "tr_map")
+	Track.pick(Track.STORY)
+	g.story.go_aside(str(g.story.steps.filter(func(q: Dictionary) -> bool: return str(q.id).begins_with("fj_") and q.has("goal"))[0].id))
+	for i in 40: # through whatever's said first
+		await get_tree().create_timer(0.3).timeout
+		if g.ui.talk.visible: g.ui.advanced.emit()
+	await _snap("tr_mission", 1.0)
+	await _page(Cases.Files.new(), "tr_files_mission")
 
 
 ## What's left to find, and merit badges on a page of The Files.
