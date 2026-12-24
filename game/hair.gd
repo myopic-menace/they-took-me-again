@@ -287,7 +287,7 @@ func _letter() -> void:
 	await say("Captain Marcel", "Mr. Olmstead. He's got lovely layers. We tried to tell him, in '98. He said he'd wait.")
 	await say("Norb", "...")
 	await say("Norb", "I've still never been on a plane.")
-	await say("Captain Marcel", "Would you like a go of the chair, sir? It goes up AND down.")
+	await say("Captain Marcel", "Would you like a turn in the chair, sir? It goes up AND down.")
 	await g.ui.fade(1.0, 0.8)
 	g.norb.position = Vector3(41.6, 0.12, 7.6)
 	g.norb.turn(0.0, true)

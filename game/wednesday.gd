@@ -282,7 +282,7 @@ func steps() -> Array:
 			g.loose()
 			s.done("read_out")}},
 
-	{"id": "busride", "place": "east", "spot": "road", "turn": 45.0, "hour": 19.0, "goal": "Catch the bus home", "sub": "Or have a look round first. Route 9's got files of its own now.", "at": "east:busback", "need": ["bused"], "verbs": {"busback": "Take the bus home to bed"},
+	{"id": "busride", "place": "east", "spot": "road", "turn": 45.0, "hour": 19.0, "goal": "Catch the bus home", "sub": "Or have a look around first. Route 9's got files of its own now.", "at": "east:busback", "need": ["bused"], "verbs": {"busback": "Take the bus home to bed"},
 		"run": func() -> void:
 			g.ui.fade(0.0, 0.8)
 			await g.talk([["Norb", "They clapped. People CLAPPED. Beige people. But people."], ["Norb", "1989. Pudding Lanes. Something happened on a Thursday. And tomorrow's Thursday."], ["Norb", "Bed first. In a bed that's a BED."]]),
