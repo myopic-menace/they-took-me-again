@@ -159,7 +159,7 @@ class Round extends Mini:
 		draw_circle(a + Vector2(54, 470), 24, top); draw_rect(Rect2(a + Vector2(30, 470), Vector2(48, 8)), top)
 		draw_circle(a + Vector2(54, 436), 17, Color(look.get("hair", "4a3a30"))); draw_circle(a + Vector2(54, 440), 14, skin)
 		draw_circle(a + Vector2(49, 438), 2, QuizGames.INK); draw_circle(a + Vector2(59, 438), 2, QuizGames.INK)
-		if not asked: text(a + Vector2(86, 458), "%s to ask" % Controls.key("run"), 19, UI.GREEN)
+		if not asked: text(a + Vector2(86, 458), "%s to ask" % Controls.key("run"), 19, UI.TEXT)
 		if tip != "" and not told:
 			var f := Kit.ui
 			var w := f.get_string_size(tip, HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x + 26

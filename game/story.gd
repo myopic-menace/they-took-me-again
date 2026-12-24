@@ -447,8 +447,8 @@ func _use(id: String) -> void:
 				g.hush()
 				if i == 0:
 					var left := 8
-					for k: String in G.finds.keys():
-						while left > 0 and Loot.FINDS.has(k) and Loot.FINDS[k][2] == "shiny" and int(G.finds[k]) > 0:
+					for k: String in Uses.to_spare():
+						while left > 0 and int(G.finds[k]) > 0:
 							G.finds[k] = int(G.finds[k]) - 1
 							left -= 1
 					await g.talk([["Norb", "He's biting them. One at a time. He's nodding."], ["Norb", "He's reached behind the log. He's giving me... oh. Oh, it's SMALL."]])
@@ -529,14 +529,13 @@ func _bus() -> void:
 	g.lock()
 	var n := Cases.next(G.follow) if case_id() != "" else {}
 	var want: String = n.get("place", "pudding") if not n.is_empty() else now.place
-	right = 0
-	for i in stops.size():
-		if stops[i][0] == want:
-			right = i
-	var names := stops.map(func(q: Array) -> String: return q[1])
+	var on := stops.map(func(q: Array) -> String: return q[0])
+	if want not in on and want != G.place: want = "east" if want == "bunker" else "pudding" # it doesn't go there, but that's where he'd get off
+	right = maxi(0, on.find(want))
+	var names := stops.map(func(q: Array) -> String: return q[1] + ("  (for what you're tracking)" if q[0] == want else ""))
 	names.append("(Stay here)")
 	await say("Norb", "The Number 9. Everywhere there is. No bathroom.")
-	var i := await g.ask(names)
+	var i := await g.ask(names, right)
 	right = -1
 	g.hush()
 	g.loose()
@@ -910,21 +909,20 @@ func look(id: String) -> void:
 		var shrugs: Array = other().SHRUGS
 		g.bark(other().LOOKS.get(id, shrugs[absi(id.hash()) % shrugs.size()]))
 		return
-	if q.look != "":
-		g.bark(q.look)
-		if not G.looked.has(id):
-			G.looked[id] = true
+	g.bark(q.look if q.look != "" else Glances.of(id))
+	if q.look != "" and not G.looked.has(id):
+		G.looked[id] = true
 
 
 ## Goes through somebody's things, the first time. After that it is just a drawer.
 func _rummage(id: String) -> void:
 	if not Loot.full(g.place, id):
-		if id.begins_with("x_"):
+		if id.begins_with("x_") or g.place.things.has(id) and g.place.things[id].has("kind") and g.place.things[id].look == "":
 			g.bark(["Empty. I've already kept it all safe.", "Just my own fingerprints. ...I should wipe those.", "Nothing left but dust. I've got dust at home."].pick_random())
 		else:
 			look(id)
 		return
-	if not id.begins_with("x_"):
+	if not id.begins_with("x_") and g.place.things[id].look != "":
 		look(id)
 	var list := Loot.inside(g.place, id)
 	G.looked["got_%s_%s" % [g.place.key, id]] = 1
@@ -939,7 +937,7 @@ func _rummage(id: String) -> void:
 	await Extras.searched(self, id)
 	if not G.did("first_finds"):
 		G.flags["first_finds"] = true
-		g.ui.toast("Found things", "They're in the coat. Open it with %s, and there are pages. Food fills up fizz and nerve." % Controls.key("bag"))
+		g.ui.toast("Found things", "They're in the coat. Open it with %s, and turn the page. Each one says what it's for." % Controls.key("bag"))
 	G.save()
 
 
@@ -965,6 +963,7 @@ func usable(id: String) -> bool:
 		return g.place.folk.has(id.substr(1)) and g.place.folk[id.substr(1)].pose != "asleep" and not id.begins_with("@Guard")
 	if id.begins_with("hide"):
 		return not g.guards.is_empty()
+	if Glances.scenery(id): return false
 	var q: Dictionary = g.place.things[id]
 	if q.has("door"):
 		return q.door.lock != ""
@@ -1912,11 +1911,11 @@ func _two() -> Array:
 			G.looked["brad_told"] = int(G.looked.get("brad_told", 0)) + 1
 			if int(G.looked.brad_told) > 1:
 				await g.talk([["Brad", ["Bro, you're just standing there. I've got the whole BOOTH for this.", "Say something, bro. I'm rolling. I'm literally rolling.", "Is this it? Is this the talk?"][int(G.looked.brad_told) % 3]]])
-				g.bark("Not TALKING to him. EXPLAINING. I hold %s down, and I don't let UP." % Controls.key("lecture"))
+				g.bark("Not TALKING to him. EXPLAINING. I hold %s down, and I don't let UP." % Controls.called("lecture", 1 if Controls.pad else 0))
 				return
 			await g.talk([["Brad", "What's up, Debunkers! I'm here with a REAL LIFE believer. Buddy, say something crazy."], ["Norb", "Oh, Brad. I'm about to say something ACCURATE."]])}},
 
-	{"id": "paid", "place": "pudding", "back": "diner", "goal": "Collect your wages from Wanda", "at": "@Wanda", "need": ["paid"], "gives": ["cash"], "cast": func() -> void: _brad_booth("asleep"),
+	{"id": "paid", "place": "pudding", "back": "diner", "goal": "Collect your wages from Wanda", "sub": "She's behind the counter, at the diner.", "at": "@Wanda", "need": ["paid"], "gives": ["cash"], "cast": func() -> void: _brad_booth("asleep"),
 		"on": {"@Wanda": func() -> void:
 			await g.talk([["Wanda", "Well, he didn't leave."], ["Norb", "But he's not TALKING."], ["Wanda", "Best eleven dollars I ever spent."], ["Norb", "My first paycheck. I should frame it. I should spend it immediately."]])
 			g.give("cash")
@@ -2136,7 +2135,7 @@ func _three() -> Array:
 			g.loose()
 			done("stack")}},
 
-	{"id": "cow_plan", "place": "farm", "hour": 12.0, "back": "gus", "goal": "Ask Gus how they pick the cows", "at": "@Gus", "need": ["plan"],
+	{"id": "cow_plan", "place": "farm", "hour": 12.0, "back": "gus", "goal": "Ask Gus how they pick the cows", "sub": "He's about the farm somewhere. He's never far from a cow.", "at": "@Gus", "need": ["plan"],
 		"on": {"@Gus": func() -> void:
 			await g.talk([["Norb", "Gus, I've got to get back up there. They've got my mother's Tupperware."], ["Gus", "Barb's? Well, sure they do. She's a generous woman."], ["Norb", "What?"], ["Gus", "What?"],
 				["Gus", "They come for a cow most nights. From the circle in the corn. They only want cows, though. One of 'em's still missin'. Forty Seven."], ["Norb", "Then tonight... I'll be a cow."], ["Gus", "Got half a costume in the barn, from the Christmas play. By my bench."], ["Norb", "Which half?"], ["Gus", "The good half."]])
@@ -2510,7 +2509,7 @@ func _five() -> Array:
 			g.loose()
 			done("glorna")}},
 
-	{"id": "meet_zib", "place": "home", "back": "parlor", "goal": "Go down and meet Zib", "at": "zibdown", "need": ["zib"], "clues": ["zib"],
+	{"id": "meet_zib", "place": "home", "back": "parlor", "goal": "Go down and meet Zib", "sub": "There are stairs. It's a basement. Of COURSE it's a basement.", "at": "zibdown", "need": ["zib"], "clues": ["zib"],
 		"cast": func() -> void:
 			if G.place == "home": g.place.person("Glorna", 64.6, 16.6, 30),
 		"arrive": func(p: String) -> void:

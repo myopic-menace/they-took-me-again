@@ -135,6 +135,7 @@ class Page extends Mini:
 		sheet.clip_contents = true
 		sheet.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		sheet.draw.connect(_page)
+		sheet.draw.connect(func() -> void: trails_off(sheet, tall, scroll))
 		add_child(sheet)
 
 	func auto() -> void: end()
@@ -169,9 +170,10 @@ class Page extends Mini:
 	func _input(e: InputEvent) -> void:
 		if ended or get_index() != get_parent().get_child_count() - 1: return
 		var n := who.size()
-		if e.is_action_pressed("g_back") or e.is_action_pressed("g_board") or e.is_action_pressed("g_pause"): shut()
-		elif not back.is_valid() and e.is_action_pressed("g_next"):
+		if e.is_action_pressed("g_back") or e.is_action_pressed("g_board") and not (e.is_action_pressed("g_prev") and not back.is_valid()) or e.is_action_pressed("g_pause"): shut()
+		elif not back.is_valid() and (e.is_action_pressed("g_next") or e.is_action_pressed("g_prev")):
 			flip = true
+			leaf = 1 if e.is_action_pressed("g_next") else -1
 			end()
 		elif n == 0: return
 		elif e.is_action_pressed("g_right"): at_ = (at_ + 1) % n
@@ -259,10 +261,10 @@ class Page extends Mini:
 	# ---------------------------------------------------------------- what's on it
 
 	func _draw() -> void:
-		var turns := "" if back.is_valid() else "%s turns the page.   " % (Controls.key("next") if Controls.pad else "[%s]" % Controls.key("next"))
-		frame("THE DOSSIER", "%s: look at somebody.   %s%s closes." % [Controls.key("move"), turns, Controls.key("back")])
+		frame("THE DOSSIER", "")
+		folder()
 		var words := "%d %s on file" % [who.size(), "person" if who.size() == 1 else "people"]
-		text(Vector2(area.end.x - 24 - Kit.bold.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x, area.position.y + 38), words, 22, UI.AMBER, Kit.bold)
+		text(area.position + Vector2(196, 39), words, 20, UI.DIM)
 		if who.is_empty():
 			middle(area.get_center(), "Nobody yet. I should go UPSTAIRS.", 26, UI.TEXT, Kit.hand)
 			sheet.hide()
@@ -318,7 +320,7 @@ class Page extends Mini:
 		if tall > sheet.size.y + 4.0:
 			draw_rect(Rect2(page.end.x - 6, sheet.position.y + scroll / tall * sheet.size.y, 4, sheet.size.y * sheet.size.y / tall), Color("a83028", 0.6))
 			var more := "%s: %s" % [Controls.key("read"), "there's more" if scroll < tall - sheet.size.y - 2.0 else "back up"]
-			text(area.position + Vector2(24, 522), more, 20, UI.AMBER)
+			text(area.position + Vector2(458, 520), more, 20, UI.TEXT)
 
 	## A name, on one line if it fits and on two if it doesn't.
 	func _two(k: String, px: int, wide: float) -> Array:

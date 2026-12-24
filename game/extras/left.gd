@@ -176,6 +176,7 @@ class Page extends Mini:
 		Sound.play("tick", -14.0)
 
 	func _draw() -> void:
+		corner = false # there's something there already
 		frame("WHAT'S LEFT TO FIND", "%s: close" % Controls.key("back"))
 		var words := "%d%% of everything" % share
 		text(Vector2(area.end.x - 24 - Kit.bold.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, 26).x, area.position.y + 39), words, 26, UI.AMBER, Kit.bold)
