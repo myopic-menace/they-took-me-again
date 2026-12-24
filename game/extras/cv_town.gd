@@ -528,7 +528,9 @@ static func tick(g: Game, dt: float) -> void:
 	if _next > 0.0 or g.place == null or not g.place.has_meta("civic") or g.norb == null or G.hero != "Norb": return
 	_next = 1.0
 	for id: String in g.place.get_meta("civic"):
-		if INFO.has(id) and INFO[id].has("who"): _see_to(g.place, id, g.norb.position)
+		if not INFO.has(id) or not INFO[id].has("who"): continue
+		var c: Vector2i = g.place.get_meta("civic")[id]
+		if Vector2(g.norb.position.x - c.x, g.norb.position.z - c.y).length() < 60.0: _see_to(g.place, id, g.norb.position)
 	_lights(g.place)
 
 
