@@ -31,6 +31,42 @@ static func roll(what: String) -> int: return absi(("%s#%d" % [what, number()]).
 static func drawer(what: String) -> int: return what.hash() if number() == 0 else roll(what)
 
 
+## Where each sort of thing is sure to be. Everywhere else it's up to chance, and chance leaves things out.
+const SURE := {"kitchen": ["pudding"], "clothes": ["basement", "lake", "pudding"], "paper": ["pudding"], "garage": ["farm", "pudding"], "trash": ["basement", "fair", "pudding"], "couch": ["pudding"], "junk": ["mall", "pudding"], "shop": ["mall", "east"],
+	"alien": ["ship"], "moon": ["moon"], "bureau": ["bunker"], "woods": ["lake"], "below": ["under"]}
+
+static var _sure := {} # place: {drawer: [things]}, for the town it was worked out for
+
+
+## What's got to be in this drawer, so that every last thing's in this town somewhere.
+static func sure(p: Place, id: String) -> Array:
+	if number() == 0: return []
+	if _sure.get("town") != number(): _sure = {"town": number()}
+	if not _sure.has(p.key):
+		var out := {}
+		var dealt := {}
+		for sort: String in Loot.WHERE:
+			var l: Array = []
+			for k: String in Loot.WHERE[sort]:
+				if not dealt.has(k):
+					dealt[k] = 1
+					l.append(k)
+			var at: Array = SURE[sort]
+			if p.key not in at: continue
+			l.sort_custom(func(a: String, b: String) -> bool: return roll("sure" + a) < roll("sure" + b))
+			var all: Array = p.things.keys().filter(func(x: String) -> bool: return x.begins_with("x_") and Loot.KINDS.has(p.things[x].get("kind", "")))
+			var mine: Array = all.filter(func(x: String) -> bool: return Loot.KINDS[p.things[x].kind] == sort)
+			if mine.size() < 3: mine = all
+			mine.sort()
+			var n := 0
+			for j in l.size():
+				if at[j % at.size()] != p.key: continue
+				out.get_or_add(mine[(n + roll("deal" + sort)) % mine.size()], []).append(l[j])
+				n += 1
+		_sure[p.key] = out
+	return _sure[p.key].get(id, [])
+
+
 ## Now and then there's something in a drawer that's got no business being there.
 static func stray(what: String) -> bool: return number() != 0 and roll("stray" + what) % 6 == 0
 
@@ -58,6 +94,7 @@ static func tick(g: Game, _dt: float) -> void:
 
 
 static func robot(g: Game) -> void:
+	await _all_there(g)
 	await g.go("pudding", "square")
 	var p := g.place
 	var was: Variant = G.extra.get("newtown")
@@ -90,3 +127,30 @@ static func robot(g: Game) -> void:
 	if was == null: G.extra.erase("newtown")
 	else: G.extra["newtown"] = was
 	print("40 towns, %d drawers, and no two the same" % boxes.size())
+
+
+## Whichever town it is, every last thing is in a drawer somewhere.
+static func _all_there(g: Game) -> void:
+	var was: Variant = G.extra.get("newtown")
+	var ps: Array = ["basement", "pudding", "farm", "east", "mall", "hill", "bunker", "lake", "fair", "under", "con", "ship", "home", "moon", "zib"].map(func(k: String) -> Place: return g.get_place(k))
+	var short := {}
+	for n in 60:
+		begin(2000 + n)
+		var got := {}
+		for p: Place in ps:
+			for id: String in p.things:
+				if p.things[id].has("kind") and Loot.KINDS.has(p.things[id].kind):
+					var l := Loot.inside(p, id)
+					if l.size() > 5: push_error("ROBOT FAILED %d things in one drawer: %s %s" % [l.size(), p.key, id])
+					for k: String in l: got[k] = 1
+		for k: String in Loot.FINDS:
+			if not got.has(k): short[k] = int(short.get(k, 0)) + 1
+	if not short.is_empty(): push_error("ROBOT FAILED not in every town: %s" % [short])
+	if "--count" in OS.get_cmdline_user_args():
+		for p: Place in ps:
+			var c := {}
+			for id: String in p.things:
+				if p.things[id].has("kind"): c[Loot.KINDS.get(p.things[id].kind, "?")] = int(c.get(Loot.KINDS.get(p.things[id].kind, "?"), 0)) + 1
+			print("COUNT ", p.key, c)
+	if was == null: G.extra.erase("newtown")
+	else: G.extra["newtown"] = was

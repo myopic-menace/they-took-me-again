@@ -123,6 +123,7 @@ static func reach(_s: Story) -> Dictionary:
 ## A place is on the page once he could have been there.
 static func known(p: String) -> bool:
 	var s := Game.me.story
+	if Sandbox.on(): return p in ["basement", "pudding"] or Sandbox.ELSEWHERE.has(p)
 	return {"basement": true, "pudding": true, "under": G.did("case_knock") or int(G.cases.get("knock", 0)) != 0, "farm": s.at_least("cows_look"), "east": s.at_least("busride"), "mall": G.chapter >= 4, "hill": G.chapter >= 4, "lake": G.chapter >= 4, "fair": G.chapter >= 4,
 		"home": s.at_least("arrive"), "moon": s.at_least("after") or G.did("moon_left"), "con": s.at_least("after"), "school": G.did("diploma")}.get(p, false) or Game.me.place.key == p
 
@@ -141,7 +142,7 @@ func edge(r: Rect2, c: Color, w: float) -> void:
 
 
 func _draw() -> void:
-	frame("NORB'S MAP: " + ("RIGHT HERE" if page == 0 else "EVERYWHERE"), ("%s: skip the walk. " % Controls.key("use") if page == 0 and Game.me.shortcuts() else "") + ("%s looks about. " % Controls.key("move") if page == 0 and place.w + place.d > 110 else "") + "%s and %s: turn it over. %s: fold it, badly" % [Controls.key("prev") if Controls.pad else "[,]", Controls.key("next") if Controls.pad else "[.]", Controls.key("back")])
+	frame("NORB'S MAP: " + ("RIGHT HERE" if page == 0 else "EVERYWHERE"), ("%s: skip the walk. " % Controls.key("use") if page == 0 and Game.me.shortcuts() else "") + ("%s looks about. " % Controls.key("move") if page == 0 and place.w + place.d > 110 else "") + "%s and %s: turn it over. %s: fold it, badly" % [Controls.key("prev") if Controls.pad else "[<]", Controls.key("next") if Controls.pad else "[>]", Controls.key("back")])
 	var paper := Rect2(area.position + Vector2(20, 54), Vector2(840, 440))
 	draw_rect(paper, Color("e8dcc0"))
 	for i in 22: # a scalloped place mat

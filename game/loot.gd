@@ -234,7 +234,9 @@ static func inside(p: Place, id: String) -> Array:
 	for h: Array in HATS:
 		if where(p, h) == id:
 			out.append(h[0])
-	for i in int([1, 1, 2, 2, 3][rng.randi() % 5]) + (1 if Traits.has("magpie") else 0) + (1 if absi(rng.seed) % 12 < Traits.level("rummage") else 0):
+	var sure := NewTown.sure(p, id) # instead of as many of the others
+	out += sure
+	for i in -sure.size() + int([1, 1, 2, 2, 3][rng.randi() % 5]) + (1 if Traits.has("magpie") else 0) + (1 if absi(rng.seed) % 12 < Traits.level("rummage") else 0):
 		var k: String = pool[rng.randi() % pool.size()]
 		if k not in out:
 			out.append(k)
@@ -484,8 +486,6 @@ class Pockets extends Mini:
 		for k in PAGES.size():
 			draw_rect(tab(k), Color("24352d") if k == page else Color("1b1e20"))
 			middle(tab(k).get_center() + Vector2(0, 7), PAGES[k], 17, UI.GREEN if k == page else UI.DIM, Kit.bold)
-		if l.is_empty():
-			middle(area.position + Vector2(280, 280), "Lint. High quality lint." if page == 0 else "Nothing yet. Try other people's drawers.", 22, UI.DIM)
 		for i in 16:
 			var r := spot(i)
 			var j := i + top * 4
@@ -501,7 +501,7 @@ class Pockets extends Mini:
 				if Photos.tex(id) == null: middle(r.position + Vector2(60, 52), "?", 30, UI.DIM, Kit.bold)
 			elif page == 3:
 				var has := G.looked.has("medal_" + id)
-				Medals.icon(self, r.position + Vector2(60, 34), 0.8, id, has)
+				Medals.icon(self, r.position + Vector2(60, 26), 0.62, id, has)
 				label(r, Medals.LIST[id][0] if has else "?", UI.TEXT if has else UI.DIM, 82.0)
 			elif page == 4 and id == "dreams":
 				label(r, "%d of %d" % [Dreams.dreamed(), Dreams.LIST.size()], Color("c0a8ff"), 28.0)
@@ -526,6 +526,7 @@ class Pockets extends Mini:
 				var mine: bool = id in G.owned
 				label(r, name_of(id) if mine else "?", (UI.GREEN if G.looks.get("pick", "") == id else UI.TEXT) if mine else UI.DIM, 60.0)
 		var x := area.position + Vector2(562, 122)
+		if l.is_empty(): draw_multiline_string(Kit.ui, x, "Lint. High quality lint." if page == 0 else "Nothing yet. Try other people's drawers.", HORIZONTAL_ALIGNMENT_LEFT, 296, 22, 4, UI.TEXT)
 		if at_ < l.size():
 			var it: Array
 			var id: String = l[at_]

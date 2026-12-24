@@ -42,7 +42,7 @@ static func lake(p: Place) -> void:
 
 static func _water(p: Place) -> void:
 	p.put("dockposts", 26.0, 15.0, 0, {}, {"free": true})
-	p.put("rowboat", 23.6, 16.4, 12, {}, u("rowboat", "Rowboat", "\"THE UNSINKABLE III\".", {"reach": 2.7, "free": true}))
+	p.put("rowboat", 22.7, 16.4, 12, {}, u("rowboat", "Rowboat", "\"THE UNSINKABLE III\".", {"reach": 2.7, "free": true}))
 	p.put("swanboat", 30.6, 15.4, 200, {}, {"free": true})
 	p.put("swanboat", 33.2, 12.6, 160, {"c": "e8a8c0"}, {"free": true})
 	p.put("dessie", 10.6, 7.4, 60, {}, {"free": true})

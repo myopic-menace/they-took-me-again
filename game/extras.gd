@@ -22,7 +22,7 @@ static func files() -> Array:
 ## The files that have a function of this name.
 static func having(what: String) -> Array:
 	if not _with.has(what):
-		_with[what] = files().filter(func(f: GDScript) -> bool: return f.get_script_method_list().any(func(m: Dictionary) -> bool: return m.name == what))
+		_with[what] = files().filter(func(f: GDScript) -> bool: return f.get_script_method_list().any(func(m: Dictionary) -> bool: return m.name == what and m.flags & METHOD_FLAG_STATIC != 0)) # a small game's own functions aren't for this
 	return _with[what]
 
 
