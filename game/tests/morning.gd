@@ -87,7 +87,9 @@ func _process(dt: float) -> void:
 	if g == null: return
 	for m in g.ui.over.get_children():
 		if m is Morning.Pick and m._soon <= 0.0 and not m.ended:
-			if shots != "": await _shoot()
+			if shots != "":
+				await _shoot()
+				if not is_instance_valid(m) or m.ended: return # it's a few frames, and each of them comes through here
 			m.end(0)
 		if m is Mini.Menu and m.head.begins_with("YOU "):
 			print("MORNING %s%s: %s, %s, %d points, %s. Lowest each hour %s. %s, %s" % [Decaf.HARD[hard][0], ", slowly" if slow else "", m.head, m.o.when, m.o.score, Morning.Check.RANKS[Morning.Check.rank(m.o.score)], low.map(func(x: float) -> String: return "%.2f" % x), events, m.o.got])
