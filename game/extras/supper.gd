@@ -108,7 +108,7 @@ static func next_menu() -> int:
 	return i
 
 
-static func here(g: Game) -> bool: return g.place.folk.has("Mom") and not g.story.now.get("mom_away", false)
+static func here(g: Game) -> bool: return g.place.folk.has("Mom") and not WeeHours.abed(g.place.folk["Mom"]) and not g.story.now.get("mom_away", false)
 
 
 static func verb_(id: String) -> String:

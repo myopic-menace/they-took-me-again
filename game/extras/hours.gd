@@ -65,7 +65,7 @@ static func whole() -> bool: return G.step_id in ROUND
 
 
 ## When the sun comes up and goes down.
-static func sun() -> Array: return [6.0, 19.5]
+static func sun() -> Array: return Seasons.day()
 
 
 static func light(h: float) -> bool: return h > float(sun()[0]) and h < float(sun()[1])
