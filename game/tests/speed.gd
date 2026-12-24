@@ -10,7 +10,7 @@ func go() -> void:
 	G.wipe()
 	g.story.jump("after")
 	await g.begin()
-	for k: String in ["pudding", "farm", "mall", "home", "under", "lake", "fair"]:
+	for k: String in ["pudding", "up_town", "farm", "mall", "home", "under", "lake", "fair"]:
 		await g.go(k, g.get_place(k).spots.values()[0])
 		g.ui.fade(0.0, 0.0)
 		var sum := 0
