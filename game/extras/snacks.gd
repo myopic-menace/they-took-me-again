@@ -1,6 +1,6 @@
 class_name Snacks
 extends RefCounted
-## Snack science: a soda, a dip and a crunch. Twenty four of the ways to do it have a name, a small power, and a side
+## Snack science: a soda, a dip and a crunch. Thirty six of the ways to do it have a name, a small power, and a side
 ## effect that's worse. Kept in Extras.box("snacks"): "got" {ingredient found}, "made" {recipe: how many}, "browns",
 ## "fed" {who}, "asked" {who}, "carry" the one he's saving, "on" what he's under, "until" and "rest" in seconds played.
 ##
@@ -43,11 +43,23 @@ const RECIPES := [
 	["browner", "Three Browns", "cola", "gravy", "jerky", "Brown. Brown. BROWN. They said it couldn't be done. They said it SHOULDN'T.", "food", "burp", "It's got notes of brown. And then, at the end, a sort of brown."],
 	["diplomat", "The Diplomat", "ginger", "onion", "pickle", "A calm drink, a good cry, and something sour, passed politely.", "people", "truth", "I see both sides. They're both WRONG. But I see them."],
 	["abductee", "The Abductee", "grape", "jam", "puffs", "Purple, blue, and lighter than air.", "find", "float", "I'm not worried. I've been higher. By FORCE."],
+	["tube", "The Lava Tube", "cola", "queso", "pretzel", "Black, then gold, then a twist. Don't touch the sides.", "bores", "sparks", "I've got pressure. I've got DEPTH. I've got a rumble."],
+	["nurse", "School Nurse", "ginger", "onion", "chips", "\"Sip this. Have a cry. Eat something plain. Go back to class.\"", "food", "yawn", "I'm not sick. I'm just LOVED."],
+	["envelope", "Sealed Envelope", "grape", "ranch", "chips", "Purple wax, white paper, and nothing inside.", "learn", "echo", "I know something. I know something. ...I'm not allowed to say WHAT."],
+	["phone", "Party Line", "fizz", "queso", "puffs", "Green light, orange light, orange light. Somebody's calling.", "people", "ring", "Hello? HELLO? It's for me. It's from me."],
+	["tide", "Low Tide", "swamp", "onion", "chips", "The lake's gone out. It's left a smell, and some flat things.", "find", "splash", "You can see what's on the BOTTOM of everything."],
+	["attic", "Attic Floor", "expired", "jam", "puffs", "Old, and sticky, and mostly insulation.", "find", "clunk", "There's something up there. There's something up THERE, in my HEAD."],
+	["purring", "The Commander's Reserve", "ginger", "gravy", "jerky", "What a cat would order, if a cat had a wallet.", "people", "purr", "I could knock a glass off a table. I could look right AT you, while I did it."],
+	["birthday", "Somebody's Birthday", "fizz", "fluff", "candy", "Loud, then soft, then a handful of something orange. Make a wish.", "pace", "bubbles", "It's MY birthday. It isn't. It's got the FEELING, though."],
+	["museum", "Gift Shop Only", "expired", "ranch", "pickle", "From behind the glass. A relic, some marble, and a little green souvenir.", "learn", "olden", "I've learned so much. I've learned where the EXIT is."],
+	["wizard", "The Wizard's Lunchbox", "grape", "gravy", "candy", "Purple robe, brown bread, and a pointy orange hat.", "bores", "green", "I've got LORE. It's coming out whether you want it or not."],
+	["canoe", "Two In A Canoe", "swamp", "jam", "jerky", "On the lake, all day, with a sandwich and something your uncle dried.", "thirst", "hiccup", "I paddled on one side. I've been here before. I've been HERE before."],
+	["quiet", "The Quiet Car", "cola", "fluff", "chips", "Nothing in it makes a noise. Not even the bubbles. Not even the CRUNCH.", "learn", "echo", "Shh. ...Shh. That was the drink."],
 	["last", "Everything Must Go", "expired", "fluff", "candy", "The oldest can, the softest jar, and the worst corn.", "pace", "all", "I regret the order. I'd do it again in the SAME order."],
 ]
 ## [what it says it does, on the card]
 const POWERS := {"people": "People tire you out a bit less", "pace": "You walk and run a bit faster", "learn": "You get better at things a bit sooner", "food": "Food does a bit more good", "thirst": "Fizz lasts a bit longer", "bores": "You explain people to sleep a bit quicker", "find": "You feel it when there's something left to find", "none": "Nothing. It's just brown"}
-const SIDES := {"burp": "Burping. Loudly", "squeak": "Your shoes squeak", "hiccup": "Hiccups", "truth": "Honesty", "yawn": "Yawning", "orange": "Everything's orange", "numbers": "Counting", "tall": "Slightly too tall", "green": "Glowing", "olden": "Speaking like it's 1880", "sparks": "Smoking", "cluck": "Clucking", "small": "Slightly too small", "moo": "Mooing", "bubbles": "Bubbles", "clunk": "Clunking", "error": "Errors", "splash": "Sloshing", "float": "Not quite touching the floor", "all": "All of them"}
+const SIDES := {"burp": "Burping. Loudly", "squeak": "Your shoes squeak", "hiccup": "Hiccups", "truth": "Honesty", "yawn": "Yawning", "orange": "Everything's orange", "numbers": "Counting", "tall": "Slightly too tall", "green": "Glowing", "olden": "Speaking like it's 1880", "sparks": "Smoking", "cluck": "Clucking", "small": "Slightly too small", "moo": "Mooing", "bubbles": "Bubbles", "clunk": "Clunking", "error": "Errors", "splash": "Sloshing", "float": "Not quite touching the floor", "echo": "An echo", "ring": "Ringing", "purr": "Purring", "all": "All of them"}
 ## What comes out of him: [sound, lines]
 const NOISES := {
 	"burp": ["groan", ["BRRRAAAP. ...Pardon you.", "BWORP. That one had a VOWEL in it.", "Brrp. It's a compliment, in some basements."]],
@@ -65,6 +77,9 @@ const NOISES := {
 	"clunk": ["clunk", ["Clunk. That was my KNEE.", "Something's come loose. I'll find out what when I sit down.", "I need a quarter turn to the left. All of me."]],
 	"error": ["beep", ["NORB HAS STOPPED RESPONDING. ...I'm back.", "Forty percent. Forty percent. Forty one.", "Are you sure you want to walk? YES. NO. CANCEL."]],
 	"splash": ["splash", ["I sloshed. I turned left, and it turned LATER.", "There's a tide in me. It's going OUT.", "Don't shake me."]],
+	"echo": ["hoot", ["Hello. Hello. hello.", "I said it once. Said it once. It once.", "I'm not repeating myself. Repeating myself."]],
+	"ring": ["ring", ["Is anybody going to GET that? ...It's me.", "I'm ringing. I'll call me back.", "Leave a message. After the burp."]],
+	"purr": ["purr", ["Prrrrr. Don't. Don't say ANYTHING.", "I saw a sunbeam. I got in it.", "Somebody scratched behind my ear. It was me."]],
 	"tall": ["whir", ["I can see on top of the fridge. From OUT here.", "Is it cold up there? It's cold up HERE."]],
 	"small": ["squeak", ["The curb's gotten ambitious.", "I'm still me. I'm just me from further AWAY."]],
 	"green": ["hum", ["I'm lit. I'm actually lit. I'm a NIGHT LIGHT.", "A moth landed on me. We had a moment."]],
@@ -226,7 +241,7 @@ static func _mixed(s: Story, pick: Array, score: float) -> void:
 	elif i == 0:
 		if rest > 0.0: g.bark("Not yet. The last one's still DECIDING.")
 		else: drink(g, id, score)
-	if made() == RECIPES.size() and first: await g.talk([["Norb", "That's the last one. That's the whole BOOK."], ["Norb", "They said I'd never amount to anything. I've amounted to TWENTY FOUR things."]])
+	if made() == RECIPES.size() and first: await g.talk([["Norb", "That's the last one. That's the whole BOOK."], ["Norb", "They said I'd never amount to anything. I've amounted to THIRTY SIX things."]])
 	G.save()
 
 
@@ -442,7 +457,7 @@ class Mix extends Mini:
 
 	func book() -> Rect2: return Rect2(area.position + Vector2(626, 58), Vector2(230, 424))
 
-	func entry() -> Array: return Snacks.RECIPES[posmod(page, 24)]
+	func entry() -> Array: return Snacks.RECIPES[posmod(page, Snacks.RECIPES.size())]
 
 	func step(dt: float) -> void:
 		if stage_ == 1:
@@ -517,14 +532,14 @@ class Mix extends Mini:
 				for i in 6:
 					if cell(c, i).has_point(e.position): choose(c, i)
 			if col == 3 or Rect2(area.position + Vector2(24, 460), Vector2(578, 44)).has_point(e.position): go()
-			elif book().has_point(e.position): page = posmod(page + (1 if e.position.x > book().get_center().x else -1), 24)
+			elif book().has_point(e.position): page = posmod(page + (1 if e.position.x > book().get_center().x else -1), Snacks.RECIPES.size())
 			return
 		if e.is_action_pressed("g_right"): col = (col + 1) % 3
 		elif e.is_action_pressed("g_left"): col = (col + 2) % 3
 		elif e.is_action_pressed("g_down"): choose(col, at_[col] + 1, 1)
 		elif e.is_action_pressed("g_up"): choose(col, at_[col] - 1, -1)
-		elif e.is_action_pressed("g_next"): page = posmod(page + 1, 24)
-		elif e.is_action_pressed("g_prev"): page = posmod(page - 1, 24)
+		elif e.is_action_pressed("g_next"): page = posmod(page + 1, Snacks.RECIPES.size())
+		elif e.is_action_pressed("g_prev"): page = posmod(page - 1, Snacks.RECIPES.size())
 		elif e.is_action_pressed("g_use"): go()
 		elif e.is_action_pressed("g_back"): end(-1.0)
 		else: return
@@ -565,14 +580,14 @@ class Mix extends Mini:
 		draw_rect(b, Color("e8dfc4"))
 		draw_rect(Rect2(b.position, Vector2(12, b.size.y)), Color("8a2f2a"))
 		var at := b.position + Vector2(26, 36)
-		text(at, "Recipes: %d of 24" % Snacks.made(), 22, Color("8a2f2a"), Kit.bold)
+		text(at, "Recipes: %d of %d" % [Snacks.made(), Snacks.RECIPES.size()], 22, Color("8a2f2a"), Kit.bold)
 		if page < 0:
 			draw_multiline_string(Kit.hand, at + Vector2(0, 44), "Every page is a clue. I wrote them in my SLEEP.\n\n[%s] and [%s] turn the page." % [Controls.key("prev"), Controls.key("next")], HORIZONTAL_ALIGNMENT_LEFT, 192, 21, 9, Color("3a342c"))
 			return
 		var q := entry()
 		var known := Snacks.sub("made").has(q[0])
 		var able := Snacks.has(row_of(0, q[2])) and Snacks.has(row_of(1, q[3])) and Snacks.has(row_of(2, q[4]))
-		draw_multiline_string(Kit.bold, at + Vector2(0, 40), "%d. %s" % [posmod(page, 24) + 1, q[1] if known else "?????"], HORIZONTAL_ALIGNMENT_LEFT, 192, 21, 2, Color("2a2420"))
+		draw_multiline_string(Kit.bold, at + Vector2(0, 40), "%d. %s" % [posmod(page, Snacks.RECIPES.size()) + 1, q[1] if known else "?????"], HORIZONTAL_ALIGNMENT_LEFT, 192, 21, 2, Color("2a2420"))
 		if known:
 			for i in 3: text(at + Vector2(0, 98 + i * 26), "- " + row_of(i, q[2 + i])[1], 18, Color("3a342c"))
 			draw_multiline_string(Kit.ui, at + Vector2(0, 198), Snacks.POWERS[q[6]] + ".", HORIZONTAL_ALIGNMENT_LEFT, 192, 18, 3, Color("2a6a3a"))
