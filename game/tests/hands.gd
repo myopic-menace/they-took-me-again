@@ -458,6 +458,7 @@ func clued() -> void:
 	var was := g.story.now
 	g.story.now = {"id": "gt_river"}
 	check(Clues.got("golden").size() == 1, "nothing about a mission till he's back from it")
+	check(Clues.away() == "golden" and Cases.clues("golden").x == 1, "and it isn't counted as a clue yet")
 	g.story.now = was
 	check(Clues.got("golden").size() == 2, "and then there is")
 	for q: Dictionary in Cases.LIST:

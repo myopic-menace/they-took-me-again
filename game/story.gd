@@ -187,6 +187,7 @@ func _enter(fresh := false) -> void:
 	_busy_enter = true
 	_leaving = false
 	parting = false
+	var away := Clues.away()
 	now = steps[G.step]
 	if now.id == "after" and G.did("after_in"): # he has been here before: carry on where he was
 		now = now.duplicate()
@@ -248,6 +249,7 @@ func _enter(fresh := false) -> void:
 		g.ui.fade(0.0, 0.5)
 	g.ui.goal(s.get("goal", ""), s.get("sub", ""))
 	_busy_enter = false
+	if away != "" and Clues.away() != away: _got(away) # back from a mission, and now he knows
 	Pace.look_round(self, G.chapter > had and had > 0)
 	if _enough() and not s.has("no_cases"): await _to_the_board() # a save that was there already
 	if G.chapter > had and had > 0 and G.did("files"):
@@ -677,10 +679,7 @@ func _case(k: String) -> void:
 			return
 		G.cases[k] = n + 1
 		if n == 0: Pace.look_round(self)
-		if Cases.clues(k).y > 0 and not s.has("beam"):
-			var words: Array = [] if s.has("story") else [Clues.line(k, n)] # what a mission's going to tell him, he doesn't know yet
-			if n + 1 == c.stops.size(): words.append("That's all of them. Time to name names.")
-			g.ui.toast("%s: %s" % [c.title, Cases.tally(k)], " ".join(words), UI.AMBER)
+		if Cases.clues(k).y > 0 and not s.has("story"): _got(k)
 		if s.has("cast"):
 			people(G.place)
 		if s.has("story"): # it is somebody else's turn for a while
@@ -744,6 +743,13 @@ func _case(k: String) -> void:
 	if Track.now() == "" and Track.choice(): g.ui.toast("Nothing's being tracked", "%s: pick the next one, in The Files." % Controls.key("board"), UI.GREEN)
 	if _enough(): await _to_the_board()
 	G.save()
+
+
+## He's found something out. What it was, how many that makes, and whether that's all there is.
+func _got(k: String) -> void:
+	var n := Cases.clues(k)
+	if n.y == 0 or n.x == 0: return
+	g.ui.toast("%s: %s" % [Cases.find(k).title, Cases.tally(k)], Clues.line(k, n.x - 1) + (" That's all of them. Time to name names." if n.x == n.y else ""), UI.AMBER)
 
 
 ## Case talk: like any talk, but a line with nobody saying it is a sound.
