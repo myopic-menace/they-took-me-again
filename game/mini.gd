@@ -511,6 +511,8 @@ class Bowl extends Mini:
 			bar(area.position + Vector2(640, 250), 200, power, UI.AMBER)
 			text(area.position + Vector2(640, 240), "POWER", 20, UI.DIM)
 		if said != "":
+			var wide := Kit.title.get_string_size(said, HORIZONTAL_ALIGNMENT_LEFT, -1, 30).x + 28.0
+			draw_rect(Rect2(c.x - wide / 2.0, c.y - 54, wide, 48), Color(0.05, 0.05, 0.06, 0.92)) # white on pale wood can't be read
 			middle(Vector2(c.x, c.y - 20), said, 30, Color("ffffff"), Kit.title)
 
 
