@@ -107,7 +107,7 @@ static func tick(g: Game, dt: float) -> void:
 	if not on() or not g.can_hurry() and not G.extra.has("forum"): return
 	var b := box()
 	if not b.has("told") and g.can_hurry() and g.place.key == "pudding":
-		b["told"] = 1
+		b["told"] = G.seconds
 		g.ui.toast("The forum's been updated", "It's on his computer. Everybody's back to Lurker. Even him.", UI.AMBER)
 		g.ui.toast("He's feeling argumentative", "Say hello to anybody in town, and there's a debate in it.", UI.AMBER)
 	if b.has("was"): # it's dark, and it's his doing
@@ -398,6 +398,10 @@ class Desk extends Mini.Computer:
 	var filling := false # in an argument, on top of this
 	var got_cases := 0
 	const SHIFT := 12
+
+	func _init(opts := {}) -> void:
+		super(opts)
+		page_only = true
 
 	func begin() -> void:
 		o["apps"] = [["DoYourOwn", []]]
