@@ -85,7 +85,7 @@ static func tick(g: Game, dt: float) -> void:
 		return
 	var r := _run(k)
 	r.t = float(r.t) + dt
-	if g.norb.speed > 3.4 and not g.norb.has_meta("led"): r.walked = false
+	if (g.norb.speed > 3.4 or g._puffing) and not g.norb.has_meta("led"): r.walked = false
 	if Settings.level < 2: r.spicy = false
 	if not g.guards.is_empty(): r["guards"] = true
 
@@ -155,7 +155,7 @@ static func draw(c: Control, id: String, y: float, wide := 410.0) -> float:
 		var got := mine.has(b)
 		patch(c, Vector2(37, y + 19), 15.0, b, got)
 		c.draw_string(Kit.bold, Vector2(62, y + 16), LIST[b][0], HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Color(ink, 1.0 if got else 0.6))
-		c.draw_string(Kit.hand, Vector2(62, y + 35), LIST[b][1], HORIZONTAL_ALIGNMENT_LEFT, wide - 44, 18, Color(ink, 1.0 if got else 0.75))
+		c.draw_string(Kit.hand, Vector2(62, y + 35), LIST[b][1], HORIZONTAL_ALIGNMENT_LEFT, wide - 44, Mini.fit(Kit.hand, LIST[b][1], 18, wide - 46), Color(ink, 1.0 if got else 0.75))
 		y += 42
 	return y + 8
 
