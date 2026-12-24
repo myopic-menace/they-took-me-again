@@ -265,6 +265,8 @@ class Browser extends Mini.Computer:
 	const RAILS := ["DIALING...", "THE NOISE...", "THE OTHER NOISE...", "HERE IT COMES..."]
 
 	func begin() -> void:
+		if Forum.on() and not robot and not o.apps[0][1].is_empty(): # the story's own comes first
+			o.apps[0][1].insert(1 if o.apps[0][1][0].has("act") else 0, Forum.thread())
 		if o.has("where"):
 			app = 3
 			_visit(o.where)
@@ -332,6 +334,8 @@ class Browser extends Mini.Computer:
 	func _input(e: InputEvent) -> void:
 		if ended or t < 0.5:
 			return
+		if app == 0: where = "" # so that whatever's opened from the board comes back to the board
+		elif where == "": where = "marks"
 		if phone > 0.0:
 			if e.is_action_pressed("g_use") or e.is_action_pressed("g_back"): get_viewport().set_input_as_handled()
 			return
@@ -743,6 +747,7 @@ static func play(which: String) -> Mini:
 		"bid0": return Bid.new({"id": "won_hat54", "what": "HAT, 1954. ONE CAREFUL HEAD", "pic": "fedora", "start": 9, "wild": 0.5})
 		"bid1": return Bid.new({"id": "won_string", "what": "BOX OF STRING (MIXED)", "pic": "pie", "start": 4, "wild": 0.8})
 		"bid2": return Bid.new({"id": "won_rock", "what": "\"MOON ROCK\"", "pic": "saucer", "start": 14, "wild": 1.2})
+		"forum": return Forum.Desk.new({})
 		"snipe": return Bid.new({"id": "", "what": "STRATOLINER, 1958. ONE OWNER. ONE HEAD", "pic": "fedora", "start": 38, "wild": 1.0, "cursed": true})
 	return Mini.new()
 
