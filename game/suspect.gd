@@ -194,7 +194,7 @@ class Eaves extends Mini:
 		elif Input.get_last_mouse_velocity().length() > 4.0: x = move_toward(x, clampf((get_local_mouse_position().x - area.position.x - 70.0) / 740.0, 0.0, 1.0), dt * 0.95)
 		if rest > 0.0: rest -= dt
 		else:
-			mom = move_toward(mom, aim, dt * Settings.by(0.17, 0.26))
+			mom = move_toward(mom, aim, dt * Settings.by(0.15, 0.21))
 			foot += dt
 			if foot > 0.34:
 				foot = 0.0
@@ -209,7 +209,7 @@ class Eaves extends Mini:
 			gap -= dt
 			return
 		at += dt / 4.2
-		near += dt / 4.2 * float(absf(x - mom) < Settings.by(0.13, 0.095))
+		near += dt / 4.2 * float(absf(x - mom) < Settings.by(0.17, 0.125))
 		if at >= 1.0:
 			var got := near > 0.5
 			good += int(got)
@@ -250,7 +250,7 @@ class Eaves extends Mini:
 		draw_rect(pad, Color("f4eec8"))
 		for i in mini(4, notes.size()): text(pad.position + Vector2(18, 30 + i * 28), "\"%s\"" % notes[notes.size() - mini(4, notes.size()) + i], 22, Color("2a3a6a"), Kit.hand)
 		if gap <= 0.0 and not ended:
-			var line: String = SAID[n][0 if absf(x - mom) < Settings.by(0.13, 0.095) else 1]
+			var line: String = SAID[n][0 if absf(x - mom) < Settings.by(0.17, 0.125) else 1]
 			text(pad.position + Vector2(18, 142), line.substr(0, int(line.length() * at)) + "_", 22, Color("1a1a20") if close > 0.35 else Color("9a907a"), Kit.hand)
 
 
@@ -281,7 +281,7 @@ class Tongue extends Mini:
 			look = not look
 			turn = randf_range(1.6, 2.6) if look else randf_range(1.2, 2.0)
 		at += dt / 4.4
-		urge += dt * ((-0.42 if air > 0.0 else 0.1) if hold else Settings.by(0.2, 0.27) + n * 0.022)
+		urge += dt * ((-0.42 if air > 0.0 else 0.1) if hold else Settings.by(0.2, 0.3) + n * 0.03)
 		air = clampf(air + dt * (-0.26 if hold else 0.62), 0.0, 1.0)
 		urge = maxf(0.0, urge)
 		if urge >= 1.0: _burst("Well, ACTUALLY...")
