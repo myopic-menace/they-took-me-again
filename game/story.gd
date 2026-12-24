@@ -393,7 +393,14 @@ func _use(id: String) -> void:
 				if "plushcow" not in G.owned:
 					G.owned.append("plushcow")
 					G.save()
-				g.bark("A COW. I won a COW. She's going straight in the Command Center.")
+					g.bark("A COW. I won a COW. She's going straight in the Command Center.")
+				else: # and every one after that goes to somebody
+					var cows := int(G.looked.get("claw_cows", 0)) + 1
+					G.looked["claw_cows"] = cows
+					G.points += 1
+					G.save()
+					g.bark(["Another cow. I've given her to a kid by the fountain. He SALUTED.", "That's a second one for the kid. He's got a HERD.", "This one's for Wanda. She's put it by the register. It's watching the TIPS.", "I left her on Mrs. Hendershot's step. She'll think it's a WARNING.", "Mother's got one now. She's knitted it a coat."][(cows - 1) % 5])
+					g.ui.toast("A cow for somebody", "One Good Boy Point. That's %d he's given away." % cows, UI.AMBER)
 			else:
 				g.bark("It's rigged. It's got the grip of a wet sock. ...One more go.")
 		"room6":
@@ -462,8 +469,10 @@ func _use(id: String) -> void:
 		"cabinet": await g.papers("files" if G.did("files") else "board")
 		"toss", "eattable", "race": # for fun, once the reason to is over
 			var game: String = {"eattable": "eat"}.get(id, id)
-			var how: float = await g.play(Chores.play(game))
 			var best := int(G.looked.get("best_" + game, -1))
+			var m := Chores.play(game)
+			if best >= 0: m.o["best"] = roundi(best / 20.0) if game == "toss" else roundi(best * 0.16) if game == "eat" else best
+			var how: float = await g.play(m)
 			var now_ := roundi(how * 100.0)
 			G.looked["best_" + game] = maxi(best, now_)
 			if now_ == 100:
@@ -471,7 +480,8 @@ func _use(id: String) -> void:
 			elif now_ > best and best >= 0:
 				g.bark("That's a personal best. I've got a personal BEST.")
 			else:
-				g.bark("The game's rigged. I'd like to go again.")
+				g.bark(["So CLOSE. That's one gnome, or one tender, or one LEG.", "I nearly had it. I could see it from HERE."].pick_random() if best > 0 and best - now_ <= 21 and now_ < best
+					else ["The game's rigged. I'd like to go again.", "I had a hair in my eye. It was my OWN hair.", "I've done better. I've got WITNESSES.", "It's the wind. It's always the wind.", "That one was for the crowd. I play to the CROWD.", "I'm letting it think it's winning."].pick_random())
 		"minifridge", "fizz":
 			G.fizz = 1.0
 			Traits.learn("snack", 1.0)

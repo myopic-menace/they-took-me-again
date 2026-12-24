@@ -819,6 +819,21 @@ func several() -> void:
 	await frames(90)
 	await read_on()
 	check(g.playing and G.path == G.PATH and G.special == "", "and the story carries on")
+	Settings.level = 2
+	Saves.keep(g)
+	Settings.level = 0 # somebody else had a go, and liked it gentler
+	Saves.wear(g)
+	check(Settings.level == 2, "how hard it is belongs to the save")
+	Settings.level = 1
+	Saves.keep(g)
+	g._whose.call_deferred(1)
+	await frames(6)
+	check(page() is Saves.NameIt, "a second new game asks whose it is")
+	await press(JOY_BUTTON_B)
+	await frames(4)
+	page().queue_free()
+	await frames(4)
+	check(Saves.called("story", 1) == "BA", "and takes no for an answer")
 	Saves.drop("decaf", 1)
 	Saves.drop("story", 1)
 

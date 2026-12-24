@@ -200,7 +200,11 @@ static func searched(s: Story, id: String) -> void:
 	if t in got(who): t = _nth(who, n + 1)
 	if t in got(who): return
 	var l: Array = TRACES[t][1]
-	await s.g.talk([["Norb", l[(int(box().seed) + WHO.find(who)) % l.size()]]])
+	var i := (int(box().seed) + WHO.find(who)) % l.size() # somebody else's may have been the same: not in the same words
+	var said: Dictionary = box().get_or_add("said", {})
+	if said.has(t): i = (int(said[t]) + 1) % l.size()
+	said[t] = i
+	await s.g.talk([["Norb", l[i]]])
 	learn(s, who, t)
 
 
