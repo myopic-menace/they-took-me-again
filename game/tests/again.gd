@@ -167,6 +167,15 @@ func _track() -> void:
 		g.ui.hush()
 	var m := Atlas.new()
 	await _page(m, "tr_map")
+	for p: Array in Atlas.WORLD: G.flags["been_" + p[0]] = true
+	var w_ := Atlas.new()
+	await _page(w_, "tr_world", func() -> void: w_.page = 1)
+	g.errand = ["lake", "thedon", "The Don"]
+	await _page(Atlas.new(), "tr_map_errand")
+	w_ = Atlas.new()
+	await _page(w_, "tr_world_errand", func() -> void: w_.page = 1)
+	await _page(Cases.Files.new(), "tr_files_errand")
+	g.errand = []
 	Track.pick(Track.STORY)
 	g.story.go_aside(str(g.story.steps.filter(func(q: Dictionary) -> bool: return str(q.id).begins_with("fj_") and q.has("goal"))[0].id))
 	for i in 40: # through whatever's said first

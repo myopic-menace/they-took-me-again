@@ -95,6 +95,7 @@ func _ready() -> void:
 	await tracks()
 	await clued()
 	parts()
+	await bound()
 	await hinted()
 	await moods()
 	await small_games()
@@ -498,6 +499,58 @@ func parts() -> void:
 		check(Cases.part(Track.STORY) == q[1], "a mission's filed with its case: " + q[0])
 	g.story.now = was
 	f.queue_free()
+
+
+## The map, The Files and the arrow all say the same place, and the d-pad goes where it's pushed.
+func bound() -> void:
+	await jump("after")
+	G.flags["after_in"] = true
+	G.flags["files"] = true
+	for c: Dictionary in Cases.LIST: G.cases[c.id] = 0
+	for p: Array in Atlas.WORLD: G.flags["been_" + p[0]] = true
+	await read_on()
+	await g.go("pudding", "busstop")
+	g.ui.fade(0.0, 0.0)
+	await frames(5)
+	var m := Atlas.new()
+	g.ui.over.add_child(m)
+	var got := [m.at_]
+	for i in Atlas.WORLD.size():
+		for j: int in got.duplicate():
+			m.at_ = j
+			for d: Vector2 in [Vector2.UP, Vector2.DOWN, Vector2.LEFT, Vector2.RIGHT]:
+				var to := m.go(d)
+				if to not in got: got.append(to)
+	check(got.size() == Atlas.WORLD.size(), "the d-pad gets to every place on the map: %d of %d" % [got.size(), Atlas.WORLD.size()])
+	m.free()
+	var far := ""
+	var near := ""
+	for c: Dictionary in Cases.LIST:
+		if not Cases.is_open(c.id): continue
+		if Track.where(c.id) == "lake" and far == "": far = c.id
+		if Track.where(c.id) == "pudding" and near == "": near = c.id
+	check(far != "" and near != "", "there's a case at the lake, and one in town")
+	Track.pick(far)
+	m = Atlas.new()
+	g.ui.over.add_child(m)
+	check(Atlas.WORLD[m.at_][0] == "lake" and m._aim() == g.story.case_id() and Track.bound() == "lake", "the map opens on where he's going")
+	check(near in Atlas.here_too() and far not in Atlas.here_too(), "and has a dot for what else is here")
+	m.free()
+	g.errand = ["farm", "townsign", "there"]
+	m = Atlas.new()
+	g.ui.over.add_child(m)
+	check(Track.bound() == "farm" and Atlas.WORLD[m.at_][0] == "farm" and m._aim() == "farmsign", "or on what he's asked the way to: " + m._aim())
+	m.free()
+	var f := Cases.Files.new()
+	g.ui.over.add_child(f)
+	f.at_ = f.ids().find(far)
+	check("back to" in f.does(far), "The Files say how to drop that")
+	f.choose()
+	check(g.errand.is_empty() and G.follow == far, "and it's back to the case he had")
+	check("Tracking" in f.does(far) and Controls.key("use") in f.does(far), "and how to stop: " + f.does(far))
+	f.choose()
+	check(G.follow == "", "which stops")
+	f.free()
 
 
 ## The buttons along the bottom: there while they're new, gone once he knows them, and back when he stands about.
@@ -1023,7 +1076,7 @@ func bus() -> void:
 			await press(JOY_BUTTON_A)
 			await frames(4)
 		var there: String = g.ui._options[g.ui._choice] if g.ui._asking else ""
-		check(there.begins_with(q[1]) and "tracking" in there, "the bus points out the stop for %s: %s" % [G.follow, there])
+		check(there.begins_with(q[1]) and "headed" in there, "the bus points out the stop for %s: %s" % [G.follow, there])
 		g.ui._pick(g.ui._options.size() - 1)
 		await frames(10)
 	Track.pick(Track.STORY)
