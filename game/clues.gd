@@ -166,6 +166,7 @@ static func line(id: String, n: int) -> String:
 
 ## Everything he's got so far, in the order he got it.
 static func got(id: String) -> Array:
+	if Sides.mine(id): return Sides.got(id)
 	var c := Cases.find(id)
 	var out: Array = []
 	for i in Cases.clues(id).x:

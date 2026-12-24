@@ -606,7 +606,7 @@ func _wanted() -> Dictionary:
 	if Daily.on(): l.append("daily")
 	l.append("last")
 	for k: String in l:
-		if k in ["petty", "hiding"] or not _lets_in(k): continue
+		if k in ["petty", "hiding"] or Sides.mine(k) or not _lets_in(k): continue
 		var n := Cases.next(k)
 		if n.is_empty() or not _here(n): continue
 		var at: String = (n.at as String).get_slice(":", (n.at as String).count(":"))
