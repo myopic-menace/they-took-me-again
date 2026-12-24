@@ -255,7 +255,7 @@ class Tip extends Mini:
 		man(r.position + Vector2(170, 210), 1.0, Color("2b2a30"), mine, true)
 		man(r.position + Vector2(630, 210), -1.0, [Color("5a3a2a"), Color("2a4a4a"), Color("3a2250")][n], theirs, false)
 		var foe := "%s. %s" % [FOES[n][0], FOES[n][1]]
-		if Settings.large: draw_string(Kit.ui, r.position + Vector2(446, 400), foe, HORIZONTAL_ALIGNMENT_RIGHT, 344, fit(Kit.ui, foe, 20, 344), UI.TEXT)
+		if Settings.large: draw_string(Kit.ui, r.position + Vector2(406, 400), foe, HORIZONTAL_ALIGNMENT_RIGHT, 384, fit(Kit.ui, foe, 20, 380), UI.TEXT)
 		else: middle(r.position + Vector2(630, 400), foe, 20, UI.TEXT)
 		for i in 3:
 			draw_circle(r.position + Vector2((330 if Settings.large else 374) + i * 26, 390), 8, UI.GREEN if i < n or won and i == n else Color("3a4042"))

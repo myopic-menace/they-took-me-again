@@ -685,7 +685,7 @@ class Cross extends Shift:
 
 	func _draw() -> void:
 		frame("THE CROSSING", "%s left or right: stop that side, and again to let it go. %s: send somebody over." % [Controls.key("move"), Controls.key("use")])
-		head("near misses: %d of 3" % strikes, "%d points    %d s" % [points, maxi(0, int(ceilf(secs() - clock)))])
+		head("near misses: %d of 3" % strikes, "%d point%s    %d s" % [points, "" if points == 1 else "s", maxi(0, int(ceilf(secs() - clock)))])
 		done_draw()
 
 	func paint(c: Control) -> void:
