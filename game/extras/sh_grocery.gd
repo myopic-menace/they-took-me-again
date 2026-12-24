@@ -58,9 +58,10 @@ static func street(p: Place) -> void:
 	var x := r.position.x + 11
 	build(p, x, r.end.y - 3 - D)
 	for q: Array in [[r.position.x + 1, 9], [x + W + 1, r.end.x - x - W - 2]]: # room to park, on both sides of it
-		p.ground(q[0], r.position.y + 6, q[1], 9, Color("6a6a70"), 7)
-		for i in range(0, q[1] + 1, 3): p.put("zebra", q[0] + i, r.position.y + 9.0, 90, {"w": 0.12, "c": "d8d4c0"}, {"free": true})
-	p.put("car", r.position.x + 5.5, r.position.y + 9.0, 0, {"c": "7a4a5a"}, Shops.u("gr_car", "A parked car", "There's a list on the dashboard. \"EGGS. BREAD. TELL HIM.\" Tell him WHAT?"))
+		p.ground(q[0], r.position.y + 4, q[1], r.size.y - 4, Color("6a6a70"), 7)
+		p.put("gr_lines", q[0] + q[1] / 2.0, r.position.y + 7.5, 0, {"n": q[1] / 3}, {"free": true})
+	p.ground(x, r.end.y - 3, W, 3, Places.WALK, 13)
+	p.put("car", r.position.x + 5.5, r.position.y + 7.6, 0, {"c": "7a4a5a"}, Shops.u("gr_car", "A parked car", "There's a list on the dashboard. \"EGGS. BREAD. TELL HIM.\" Tell him WHAT?"))
 
 
 static func build(p: Place, x: int, z: int) -> void:
@@ -267,6 +268,10 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			for q: Array in [[0.3, 0.62, 0.42], [-0.3, -0.62, 0.36]]: for z: float in [-0.12, 0.12]: m.bar(v.call(q[0], 0.7, z), v.call(q[1], q[2], z), 0.06, c.darkened(0.1), 0, 0.0, 5, 0.04)
 			m.box(v.call(0.34, 1.12, 0), v.call(0.12, 0.42, 0.06), ShProps.CREAM).cyl(v.call(0.5, 1.28, 0.06), 0.03, 0.01, 0.1, c, 0, 0.0, 4).cyl(v.call(0.5, 1.28, -0.06), 0.03, 0.01, 0.1, c, 0, 0.0, 4).bar(v.call(-0.42, 0.88, 0), v.call(-0.62, 0.5, 0), 0.06, ShProps.CREAM, 0, 0.0, 5, 0.02).box(v.call(-0.02, 1.0, 0), v.call(0.36, 0.08, 0.38), Color("3a6ab0"))
 			m.box(v.call(0.78, 0.55, 0.42), v.call(0.2, 0.66, 0.16), Color("e8c040")).box(v.call(0.78, 0.7, 0.505), v.call(0.12, 0.05, 0.01), ShProps.DARK)
+		"gr_lines": # where they park
+			m.size = Vector3.ZERO
+			var n := int(o.get("n", 3))
+			for i in n + 1: m.box(v.call((i - n / 2.0) * 3.0, 0.012, 0), v.call(0.1, 0.01, 5.0), ShProps.CREAM)
 		"gr_carts":
 			m.size = v.call(2.6, 1.0, 0.7)
 			for i in 5:

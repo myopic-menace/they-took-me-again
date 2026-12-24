@@ -17,7 +17,7 @@ const PAGES := {
 	"A Knight": ["ev:costume", [["A Knight", "I'd love to. I can't get the glove off. If you could sew, you could let me out of it."]], [["A Knight", "You've got clever hands. Mine are hot. Look at them. I haven't seen them since Thursday."]], "X (his mark)"],
 	"Photographer": ["ev:runway", [["Photographer", "Walk the runway. Give me shoulders. Then we'll talk."]], [["Photographer", "There. Signed it."], ["Norb", "It's BLANK."], ["Photographer", "It's got to develop."]], ""],
 	"Ms. Quill": ["ex", [["Ms. Quill", "There are six exhibits in the next room, Norbert, with a sign on each. When you've read them ALL, you may ask me again."]], [["Ms. Quill", "You read every word."], ["Norb", "I read the back of one."], ["Ms. Quill", "I've never been prouder. I'm going to stamp it as well."]], "Due back THURSDAY. A. Quill"],
-	"Wing Lady": ["got:A Knight", [["Wing Lady", "I can't reach round them. Ask the knight, he's got the reach. If he signs it, I'll see how he did it."]], [["Wing Lady", "Hold it there. No, there. No, I've turned round. THERE."]], "Sorry about your eye!"],
+	"Wing Lady": ["got:A Knight", [["Wing Lady", "I can't reach around them. Ask the knight, he's got the reach. If he signs it, I'll see how he did it."]], [["Wing Lady", "Hold it there. No, there. No, I've turned around. THERE."]], "Sorry about your eye!"],
 	"The Dinosaur": ["got:An Elf", [["The Dinosaur", "Arms. Look at them. Has the tall nurse signed yet? They could hold it down for me."]], [["The Dinosaur", "Rar. Is this the page? I'm going by smell."]], "rar"],
 	"Lieutenant Colander": ["got:Hal Brandt", [["Lieutenant Colander", "Beep."], ["Norb", "He says the captain signs FIRST. It's PROTOCOL."]], [["Lieutenant Colander", "Beep."], ["Norb", "He's put a KISS on it."]], "Beep. x"],
 	"Doug": ["got:Some Kid", [["Doug", "Emperor Doug signs LAST! After the smallest of his subjects. That one, with the laser."]], [["Doug", "BEHOLD, my seal."], ["Norb", "It's a potato print."], ["Doug", "We did them at home."]], "DOUG, R. (weekdays)"],
@@ -27,7 +27,7 @@ const PAGES := {
 	"Other Kyle": ["win:2", [["Other Kyle", "It'd be on the page after Kyle's, wouldn't it. Win a weekend off me, and I'll think about it."]], [["Other Kyle", "Can mine be bigger?"], ["Norb", "It can be HIGHER."], ["Other Kyle", "...That's better than bigger."]], "KYLE"],
 	"Kyle With A Cane": ["win:3", [["Kyle With A Cane", "Best the cane."], ["Norb", "How do I..."], ["Kyle With A Cane", "The board. By the desk. Best it there."]], [["Kyle With A Cane", "There's a pen in it."], ["Norb", "In the PEN?"], ["Kyle With A Cane", "In the cane."]], "Kyle, With A Cane, With A Pen"],
 	"Trent": ["win:4", [["Trent", "You want MY autograph. Say that again, for Kyle. He's not getting it either, until you've beaten me at something."]], [["Trent", "I've put the date on. It'll be worth something."], ["Norb", "Yours or MINE?"], ["Trent", "...Do you want to get some nachos?"]], "You were WRONG on Christmas. Trent"],
-	"Linda": ["win:5", [["Linda", "I've got one rule, sweetheart. I sign for whoever's beaten me. It's a very clean pen."]], [["Linda", "Move up. I need to put my glasses on. I've not had to do this before."]], "Well now. Love, Linda"]}
+	"Linda": ["win:5", [["Linda", "I've got one rule, sweetheart. I sign for whoever's beaten me. It's a very clean pen."]], [["Linda", "Move up. I need to put my glasses on. I haven't had to do this before."]], "Well now. Love, Linda"]}
 
 
 static func got() -> Array: return ConCon.box().get_or_add("book", [])
