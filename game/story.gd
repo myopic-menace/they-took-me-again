@@ -2242,6 +2242,8 @@ func _mom_walk() -> void:
 		for i in range(1, stops.size()):
 			while is_instance_valid(p) and g.busy > 0:
 				await get_tree().process_frame
+			if not is_instance_valid(p) or now.id != mine:
+				return
 			for w in g.place.path(p.position, stops[i]):
 				while is_instance_valid(p) and p.position.distance_to(w) > 0.1:
 					await get_tree().process_frame

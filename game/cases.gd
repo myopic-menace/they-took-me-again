@@ -871,7 +871,7 @@ static func clues(id: String) -> Vector2i:
 ## The same, in words.
 static func tally(id: String) -> String:
 	var n := clues(id)
-	return "" if n.y == 0 else "%d of %d clue%s" % [n.x, n.y, "" if n.y == 1 else "s"]
+	return "" if n.y == 0 else "%d of %d clue%s" % [n.x, n.y, "" if n.y == 1 else "s"]
 
 
 ## Cases turn up as the story goes along.
