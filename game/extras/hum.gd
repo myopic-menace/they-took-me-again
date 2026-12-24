@@ -14,7 +14,7 @@ const MEDALS := {"hu_all": ["Curator", "Eight exhibits. One GIFT SHOP. The gift 
 const FACTS := [
 	"Two lines cross in one place. That's not me saying it. That's been true since GREECE.",
 	"A telephone pole's a tree that got a JOB.",
-	["night", "Everything hums at night. The fridge. The street lights. DOUG."],
+	["night", "Everything hums at night. The fridge. The street lights. MOM."],
 	["alone", "A coat hanger gets better reception than a radio does. I've stopped hanging up COATS."],
 	"There are thirty poles on Maple Street and Gravy. I know them all. I've LEANED on them.",
 ]
@@ -30,7 +30,7 @@ const FINDS := [
 	["open", -104.0, 62.0, "Open", [["Norb", "It's a sign. It says \"OPEN\". It's lit up. It's in the GRASS."], ["Norb", "What's open? Is the grass open?"], ["Norb", "I stood on it. I bought nothing. I felt very WELCOME."]],
 		["We're open. It says so. I can't get it to say anything ELSE.", "A man knocked at our door because of that sign. Mom sold him a LAMP."]],
 	["juke", 58.0, 238.0, "The One Song", [["Norb", "A jukebox. Out HERE. It's got one button."], ["Norb", "It says \"THE SONG\"."], ["Norb", "I pressed it. It cleared its THROAT. It's a hum. It's just somebody humming, for three minutes."], ["Norb", "...It's really catchy."]],
-		["I pressed it again. It's still in my head from LAST time.", "Doug came round to hear it. He said it's better LIVE."]],
+		["I pressed it again. It's still in my head from LAST time.", "Gus came round to hear it. He nodded. That's a STANDING OVATION."]],
 	["brush", 304.0, 120.0, "The Toothbrush", [["Norb", "That's a toothbrush. That's a toothbrush for a HOUSE."], ["Norb", "It's electric. It's been left on. Since when? Since WHO?"], ["Norb", "It's off some dentist's roof. That's what they want you to think. The bristles are WORN."]],
 		["Somebody used that. I've put up a rope. I don't want anybody getting CLEANED.", "Two minutes. Twice a day. I turn it on, and I back AWAY."]],
 	["booth", 184.0, -28.0, "Hold, Please", [["Norb", "It's a phone booth. The phone's off the hook. There's MUSIC."], ["Norb", "It's hold music. Somebody's on HOLD. They've gone, and the hold's still going."], ["Norb", "I picked it up. \"YOU ARE CALLER NUMBER TWO.\""], ["Norb", "I'm going to need this at HOME. I might be next."]],

@@ -32,6 +32,18 @@ const HOMES := {
 	"noises": {"style": "trailer", "paint": 0, "mat": "SHHHHH", "room": "The sound department", "f": ["6a6a70", 4], "w": ["8a7a6a", 0]},
 	"ball": {"style": "square", "paint": 11, "mat": "BOING", "room": "The ball's room", "f": ["7e6248", 1], "w": ["c0b498", 0],
 		"side": {"z": 6, "name": "The kitchen", "verb": "Knock", "says": ["He's in there every night, with a cot and a can opener. The BALL'S got the front room.", "It used to be a bigger door. He's had to give up some of the WALL."]}},
+	"polls": {"style": "colonial", "paint": 12, "mat": "VOTE", "room": "The polling place", "f": ["84684c", 1], "w": ["a4b0bc", 8],
+		"side": {"z": 5, "name": "The count", "verb": "Knock", "says": ["\"COUNTING IN PROGRESS.\" It's been in progress since SPRING.", "There's a lock on it. It's a very small count. It's a very serious LOCK."]}},
+	"quiz": {"style": "farm", "paint": 13, "mat": "COME ON\nDOWN", "room": "The studio", "f": ["6a5a7a", 4], "w": ["c89a7a", 8],
+		"side": {"z": 5, "name": "The green room", "verb": "Knock", "says": ["\"GREEN ROOM.\" I looked under the door. It's BEIGE.", "That's where the contestants wait. There's a sandwich out. It's been waiting as well."]}},
+	"jigsaw": {"style": "cape", "paint": 14, "mat": "MIND THE\nEDGES", "room": "Truman's front room", "f": ["7a5e44", 1], "w": ["b0bcc0", 0],
+		"side": {"z": 6, "name": "The bedroom", "verb": "Knock", "says": ["He says it's got a skylight. I didn't ask what's IN it.", "It's shut, so the breeze won't get at the pieces. He's thought about WIND. That's a professional."]}},
+	"letters": {"style": "cabin", "paint": 2, "mat": "NICE MAT", "room": "Floyd's study", "f": ["765638", 1], "w": ["a89c7c", 0],
+		"side": {"z": 5, "name": "The stop", "verb": "Knock", "says": ["The door's stopped. It really has. It's doing a very good JOB.", "It isn't locked. It's STOPPED. He won't have it touched."]}},
+	"paint": {"style": "bungalow", "paint": 15, "mat": "WET\n(MAYBE)", "room": "Harriet's front room", "f": ["927452", 1], "w": ["d8d2c2", 0],
+		"side": {"z": 5, "name": "The hall", "verb": "Knock", "says": ["\"WET PAINT.\" The sign's dry. The sign's been PAINTED.", "There's a brush balanced on top of it. That's either a trap or a very busy WOMAN."]}},
+	"fish": {"style": "salt", "paint": 7, "mat": "WIPE\nYOUR FINS", "room": "Mr. Prentiss's front room", "f": ["5e6e6a", 4], "w": ["8ab0b0", 8],
+		"side": {"z": 5, "name": "The owner's rooms", "verb": "Knock", "says": ["\"MR. PRENTISS. PRIVATE.\" He's got the best room in the house, and he can't get to it.", "Cecil's never been in. He says it's in the LEASE."]}},
 }
 const LOOKS := {
 	"Hollis": {"skin": "e0b090", "hair": "8a6a4a", "hair_style": "short", "beard": "full", "top": "6a8a9a", "pat": 16, "legs": "4a4a58", "tall": 1.02, "belly": 0.3},
@@ -56,7 +68,7 @@ const NAMES := {"Hollis": "a8c4d4", "Augie": "ff9a78", "Posy": "ffd460", "Moe": 
 const FACTS := ["Moving house is the third most stressful thing there is. I've never DONE it. I'm not CHANCING it.",
 	"Lava's about two thousand degrees. Carpet's about seventy. You can't tell by LOOKING.",
 	"A stopped clock's right twice a day. That's better than the NEWS.",
-	"The average house has three hundred thousand things in it. I've COUNTED the basement. We're over.",
+	"The average house has three hundred thousand things in it. The basement's doing its share of that by ITSELF.",
 	["@Ivy", "Plants breathe out what we breathe in. We're in a LOOP with them. Nobody signed anything."],
 	["@Miss Delphine", "A piano's got two hundred and thirty strings. That's two hundred and thirty OPINIONS."],
 	["@Mortimer", "They added a second to the year once. They never said where they GOT it."],
@@ -144,7 +156,9 @@ static func build(p: Place, x: int, z: int, id: String, o := {}) -> void:
 	p.set_meta("hs_homes", all)
 	var r := Fit.new(p, home, x0 + side, z0)
 	if HsIn1.fit(home, r): return
-	if HOMES.has(home): HsIn2.fit(home, r)
+	if HOMES.has(home):
+		HsIn2.fit(home, r)
+		HsIn3.fit(home, r)
 	for f: GDScript in Extras.having("inside"):
 		if f.get_script_constant_map().get("INSIDES", {}).has(home): f.call("inside", home, r)
 
@@ -212,6 +226,7 @@ static func people(p: Place) -> void:
 		var r := at_home(p, home)
 		HsIn1.fill(home, r)
 		HsIn2.fill(home, r)
+		HsIn3.fill(home, r)
 
 
 static func tick(g: Game, dt: float) -> void:
@@ -227,18 +242,22 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 
 static func verb(id: String) -> String:
 	if not id.begins_with("hs_"): return ""
-	return HsIn1.VERBS.get(id, HsIn2.VERBS.get(id, ""))
+	return HsIn1.VERBS.get(id, HsIn2.VERBS.get(id, HsIn3.VERBS.get(id, "")))
 
 
 static func use(s: Story, id: String) -> bool:
 	if not id.begins_with("hs_"): return false
-	return await HsIn1.go(s, id) or await HsIn2.go(s, id)
+	return await HsIn1.go(s, id) or await HsIn2.go(s, id) or await HsIn3.go(s, id)
+
+
+## Whether it's somebody who lives in one of these.
+static func mine(who: String) -> bool: return LOOKS.has(who) or HsIn3.LOOKS.has(who)
 
 
 static func hello(s: Story, who: String) -> bool:
-	if not LOOKS.has(who): return false
+	if not mine(who): return false
 	s.g.face(s.g.place.folk[who], s.g.norb)
-	return await HsIn1.meet(s, who) or await HsIn2.meet(s, who)
+	return await HsIn1.meet(s, who) or await HsIn2.meet(s, who) or await HsIn3.meet(s, who)
 
 
 ## The next thing somebody has to say. The first is only said once, and the others come round again.
@@ -266,13 +285,13 @@ static func _visit(g: Game, home: String) -> void:
 	var bad := func(what: String) -> void: push_error("ROBOT FAILED, the %s house: %s" % [home, what])
 	var rect: Rect2 = Rect2(p.houses[h.id].rect)
 	var from := p.nearest_free(Vector3(rect.position.x + rect.size.x / 2.0 + h.plan.door, 0, rect.end.y - 0.6))
-	var mine := func() -> Array: return p.things.keys().filter(func(k: String) -> bool: return k.begins_with("hs_%s_" % home) or k.begins_with("@") and LOOKS.has(k.substr(1)) and rect.has_point(Vector2(p.things[k].at.x, p.things[k].at.z)))
+	var here := func() -> Array: return p.things.keys().filter(func(k: String) -> bool: return k.begins_with("hs_%s_" % home) or k.begins_with("@") and mine(k.substr(1)) and rect.has_point(Vector2(p.things[k].at.x, p.things[k].at.z)))
 	if p.path(p.nearest_free(Vector3(from.x, 0, rect.end.y + 3.0)), from).is_empty(): bad.call("he can't get in")
 	for go in 14:
 		g.norb.position = from
 		p.enter(from)
 		await g.get_tree().process_frame
-		for id: String in mine.call():
+		for id: String in here.call():
 			if not p.things.has(id): continue
 			var way := p.path(from, p.nearest_free(p.things[id].at))
 			if go < 2 and (way.is_empty() or way[-1].distance_to(p.things[id].at) > float(p.things[id].reach) + 0.6): bad.call("can't walk to " + id)
@@ -285,4 +304,4 @@ static func _visit(g: Game, home: String) -> void:
 			g.norb.position = p.nearest_free(Vector3(from.x, 0, rect.end.y + 3.0))
 			for i in 40: await g.get_tree().process_frame
 	if home == "lava": await HsIn1.cross(g, bad)
-	if num("done_" + home) == 0: bad.call("never got to the best of it")
+	if HOMES.has(home) and num("done_" + home) == 0: bad.call("never got to the best of it")
