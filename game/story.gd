@@ -552,6 +552,7 @@ func _case(k: String) -> void:
 		G.follow = k
 	if n < c.stops.size():
 		var s: Dictionary = c.stops[n]
+		if n == 0 and await Plus.recall(self, c): return
 		if n == 0 and not c.has("chore") and not c.has("tip"):
 			Sound.play("clue")
 			g.ui.toast("Case opened: " + c.title, c.lead if G.follow == k else "It's in The Files. I'm still on \"%s\"." % Cases.find(G.follow).get("title", "the big one"), UI.AMBER)
@@ -597,6 +598,7 @@ func _case(k: String) -> void:
 	await _case_talk(c.talk)
 	g.lock()
 	var by := (c.at as String).substr(1) if (c.at as String).begins_with("@") else "Norb"
+	var first := true
 	while true:
 		right = c.right
 		var i := await g.ask(Ways.options(c)) # and there may be one that only he'd think of
@@ -606,12 +608,14 @@ func _case(k: String) -> void:
 			break
 		if i == c.right:
 			break
+		first = false
 		await say(by, c.wrong[i])
 	Sound.play("slam")
 	g.stage.shake = 0.35
 	g.loose()
 	await _case_talk(c.after)
 	G.cases[k] = -1
+	Plus.shut(k, first)
 	if G.follow == k: G.follow = Cases.unfinished()
 	G.cred += 5
 	G.listeners += int(c.get("listeners", 0))
@@ -996,7 +1000,7 @@ func caught() -> void:
 	g.stage.shake = 0.3
 	if now.has("caught"):
 		await now.caught.call()
-	else:
+	elif not await Extras.caught(self):
 		await g.wait(0.4)
 		await g.go(G.place, now.get("spot", "cell"))
 		g.ui.fade(0.0, 0.4)

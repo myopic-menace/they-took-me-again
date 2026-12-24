@@ -55,8 +55,8 @@ static func body(m: Mini, at: Vector2, k: float, top: Color, skin: Color, hair: 
 
 
 ## Him, from the side, with his ponytail.
-static func norb(m: Mini, at: Vector2, k: float, face := 1.0, hat := true) -> void:
-	m.draw_set_transform(at, 0.0, Vector2(k, k))
+static func norb(m: Mini, at: Vector2, k: float, face := 1.0, hat := true, turn := 0.0) -> void:
+	m.draw_set_transform(at, turn, Vector2(k, k))
 	for z: float in [-1.0, 1.0]:
 		m.draw_line(Vector2(z * 12, -6), Vector2(z * 11, -40), SKIN, 14)
 		m.draw_rect(Rect2(z * 12 - 9, -14, 18, 12), Color("e8e4d8"))
