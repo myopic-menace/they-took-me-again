@@ -65,6 +65,12 @@ jobs:
         run: |
           HOME=$(mktemp -d) timeout 280 godot --headless --fixed-fps 30 --path game res://tests/leaks.tscn 2>&1 | tee leaks.log
           grep -q "LEAKS: none" leaks.log && ! grep -q "SCRIPT ERROR" leaks.log
+      - name: The Long Morning, and what there is of it in the main game
+        run: |
+          for a in "" --shift --street; do HOME=$(mktemp -d) timeout 280 godot --headless --fixed-fps 30 --path game res://tests/morning.tscn -- --hard=0 $a > morning$a.log 2>&1 & done
+          wait
+          cat morning*.log | grep "MORNING\|MAIN\|SCRIPT ERROR"
+          grep -q "^MORNING" morning.log && grep -q "MAIN PASSED" morning--shift.log && grep -q "MAIN PASSED" morning--street.log && ! grep -q "SCRIPT ERROR" morning*.log
       - name: Try the installer
         run: |
           export HOME=$(mktemp -d)

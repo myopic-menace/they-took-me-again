@@ -42,6 +42,14 @@ func _ready() -> void:
 		ui.add_child(m)
 		m.size = Vector2(1280, 800)
 		await get_tree().process_frame
+		if w == "candle:drum": m.mode = "set"; m.at_ = 4; m.goes = 1; m.ok[1] = true; m.pins[1] = m.tune[1]; m.tip[2] = 1; m.tip[6] = -1
+		if w == "candle:calls": m.ring = 0.0
+		if w == "candle:quiet": m.clock = 2.0; m.breath = 0.5
+		if w == "candle:hide":
+			for i in 3: m.who[i][2] = m.best[i]
+			m.row = 0; m.held = 4
+		if w == "candle:sit":
+			for i in 160: m.step(0.05)
 		if w == "bowl": m.mine = 6; m.his = 7; m.turn = 1; m.t = 0.8
 		if w == "board": G.clues = G.CLUES.keys(); G.thoughts = [G.THOUGHTS[0][2], G.THOUGHTS[1][2]]
 		if w == "ex_reply": m.n = 4; m.typed = 24.0; m.t = 2.0; m.sent = 1

@@ -164,8 +164,12 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 		"dc_pot": # a pot, and a little light to find it by
 			m.size = v(0.7, 0.9, 0.7)
 			m.box(v(0, 0.35, 0), v(0.7, 0.7, 0.6), Color("7a5a3a"), 1).box(v(0, 0.72, 0), v(0.76, 0.05, 0.66), Color("8a6a48"), 1).cyl(v(0, 0.75, 0), 0.16, 0.18, 0.05, BLACK, 0, 0, 14).cyl(v(0, 0.8, 0), 0.17, 0.12, 0.24, Color("3a2010"), 0, 0.15, 14).cyl(v(0, 1.04, 0), 0.12, 0.14, 0.05, Color("d8dce0"), 0, 0, 14).bar(v(0.15, 1.0, 0), v(0.27, 0.95, 0), 0.02, BLACK).bar(v(0.27, 0.95, 0), v(0.2, 0.84, 0), 0.02, BLACK)
-			m.bar(v(-0.3, 0.7, -0.25), v(-0.3, 1.9, -0.25), 0.025, STEEL).box(v(0, 1.9, -0.25), v(1.0, 0.42, 0.05), Color("e8902a"), 0, 0.5).say(v(0, 1.9, -0.21), v(0, 0, 0), "HOT", 0.32, WHITE).light(v(0, 1.4, 0.4), Color("ffb060"), 1.8, 5.0)
-			for i in 3: m.ball(v(sin(i * 2.0) * 0.04, 1.2 + i * 0.14, 0), v(0.05 + i * 0.015, 0.06, 0.05), Color("f0f0f0"), 0, 0.4)
+			var how: String = o.get("how", "")
+			var board: Color = {"": Color("b8481c"), "dry": Color("3a3e44"), "decaf": Color("2a5ab8")}[how]
+			m.bar(v(-0.3, 0.7, -0.25), v(-0.3, 1.9, -0.25), 0.025, STEEL).box(v(0, 1.9, -0.25), v(1.0 if how != "decaf" else 1.2, 0.42, 0.05), board, 0, 0.12 if how != "dry" else 0.0).say(v(0, 1.9, -0.21), v(0, 0, 0), {"": "HOT", "dry": "WAIT", "decaf": "DECAF"}[how], 0.3, WHITE if how != "dry" else Color("8a8e94"))
+			if how != "dry":
+				m.light(v(0, 1.4, 0.4), Color("ffb060") if how == "" else Color("7ab0ff"), 1.8, 5.0)
+				for i in 3: m.ball(v(sin(i * 2.0) * 0.04, 1.2 + i * 0.14, 0), v(0.05 + i * 0.015, 0.06, 0.05), Color("f0f0f0"), 0, 0.4)
 		"dc_urn": # forty gallons
 			m.size = v(1.3, 1.6, 1.3)
 			for i in 4: m.ball(v(cos(i * TAU / 4 + 0.78) * 0.5, 0.12, sin(i * TAU / 4 + 0.78) * 0.5), v(0.12, 0.12, 0.08), BLACK)

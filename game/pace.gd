@@ -64,7 +64,7 @@ static func lets(id: String) -> bool:
 
 
 static func rank(id: String) -> int:
-	var i := ORDER.find(id)
+	var i := 3 if id == "ch10" else ORDER.find(id) # a chapter goes first. It isn't in the list, since NewTown counts from its places
 	return i if i in range(5) else NewTown.order(i if i >= 0 else 1000, id)
 
 
