@@ -41,7 +41,7 @@ const PARTS := [
 	["THE THIRTEENTH FLOOR", [["Dr. Lance", "The elevator's stopped at thirteen. We've only GOT twelve."], ["Nurse Vivian", "It's so quiet. There's a carpet. There's a little bowl of soaps."], ["The Voice", "Will you be wanting a wake up call?"], ["Dr. Lance", "Why? What HAPPENS?"]],
 		"What's up on the thirteenth floor?", ["The MOON", "A dungeon", "A hotel"], 2,
 		[["Dr. Lance", "It's a HOTEL! I'd like to check out."], ["Nurse Vivian", "You checked in, Doctor. In March."], ["Dr. Lance", "Was it nice?"]]],
-	["THE SOUP", [["Captain Drake", "Something's wrong with this soup! My moustache has gone STIFF!"], ["Nurse Vivian", "I made it, just like my mother's. I only left it for a moment, with the Doctor."], ["The Baroness", "I never touch soup, darling. It's wet."], ["Dr. Lance", "I helped! It wanted salt. I used the jar with the little skull on it."]],
+	["THE SOUP", [["Captain Drake", "Something's wrong with this soup! My mustache has gone STIFF!"], ["Nurse Vivian", "I made it, just like my mother's. I only left it for a moment, with the Doctor."], ["The Baroness", "I never touch soup, darling. It's wet."], ["Dr. Lance", "I helped! It wanted salt. I used the jar with the little skull on it."]],
 		"Who poisoned the Captain?", ["Nurse Vivian", "Dr. LANCE", "The Baroness"], 1,
 		[["Dr. Lance", "It WASN'T salt?"], ["Nurse Vivian", "It had a skull on it, Doctor."], ["Dr. Lance", "I thought that was the brand."]]],
 	["THE WEDDING", [["The Baroness", "What a beautiful bride you make, Vivian. But where IS he?"], ["Nurse Vivian", "He'll come. He forgets, that's all. He does always come."], ["Dr. Lance", "What a lot of flowers! Who's getting married?"], ["Captain Drake", "You've got one in your buttonhole, old man."]],
