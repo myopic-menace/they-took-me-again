@@ -7,7 +7,7 @@ extends RefCounted
 
 const KEEPS := ["wanderers"]
 ## Where they go, and what's not to be interrupted there.
-const WHERE := {"concon": ["curb", "cc_", "ConCon"], "bd_realm": ["gate", "bd_", "the Realm"], "bd_rumble": ["door", "bdb_", "Robot Rumble"], "ry_hall": ["door", "ry_", "the Little Town"], "sw_lot": ["gate", "sw_", "the swap meet"], "tr_lodge": ["door", "tr_", "quiz night"], "dy_hill": ["gate", "dy_", "Gravy Hill"], "ca_inn": ["door", "ca_", "the Plumley Arms"]}
+const WHERE := {"concon": ["curb", "cc_", "ConCon"], "bd_realm": ["gate", "bd_", "the Realm"], "bd_rumble": ["door", "bdb_", "Robot Rumble"], "ry_hall": ["door", "ry_", "the Little Town"], "sw_lot": ["gate", "sw_", "the swap meet"], "tr_lodge": ["door", "tr_", "quiz night"], "dy_hill": ["gate", "dy_", "Gravy Hill"], "ca_inn": ["door", "ca_", "the Plumley Arms"], "mn_lot": ["gate", "mn_", "the line"]}
 const NAMES := {"Alvin": "c8d8a0", "Gail": "9ad8e8", "Roz": "ff9ac0", "Maxine": "e8c890", "Paula": "ffb8a0", "Ralph": "a8c0e8", "Duncan": "d8d8e0", "Beryl": "e8d8ff", "Milo": "ffe070"}
 const LOOKS := {
 	"Alvin": {"skin": "e0b898", "hair": "8a7a6a", "hair_style": "ring", "top": "9a9a72", "coat": "b0a888", "legs": "5a5a62", "glasses": "4a4a4a", "belly": 0.4, "tall": 0.98},
@@ -19,7 +19,7 @@ const LOOKS := {
 	"Duncan": {"skin": "e8c0a0", "hair": "3a2a20", "hair_style": "short", "top": "f0f0f4", "tie": "3a6ac8", "legs": "2a2a34", "badge": true, "tall": 1.06},
 	"Beryl": {"skin": "6a4632", "hair": "e8e4e0", "hair_style": "short", "dress": "6a4a8a", "coat": "8a6ab0", "glasses": "ffd86a", "lanyard": "ffd86a", "belly": 0.5, "tall": 0.88},
 	"Milo": {"skin": "d8a080", "hair": "4a3020", "hair_style": "short", "top": "f0c040", "print": "3a7ac8", "legs": "3a5a8a", "tall": 0.62}}
-const HATS := [["wa_pins", "The Pin Hat", "Eight pins. It rattles when I think.", "won"]]
+const HATS := [["wa_pins", "The Pin Hat", "Nine pins. It rattles when I think.", "won"]]
 const MEDALS := {"wa_all": ["Oh, It's YOU Again", "I know EVERYBODY. At all of it. They all know my hat.", "See every weekend regular's story to the end."]}
 const FACTS := [["@Alvin", "The most common color for a car is white, Alvin. It's also the most common color for a car to be when you can't FIND it."], ["@Gail", "The front of a boat's the bow. The back's the stern. The middle's where you say SORRY, Gail."], ["@Roz", "A bass is only a guitar that's calmed DOWN, Roz."],
 	["@Maxine", "Four out of five people will say \"four out of five\", Maxine."], ["@Ralph", "North wasn't always at the top. On the old maps it was EAST. That's why it's called \"orienting\", Ralph."], ["@Duncan", "The cup holder was on wagons first, Duncan. It was called a LAP."],
@@ -141,7 +141,7 @@ const TALES := {
 		{"hi": [["Milo", "I'm seven now. I don't get lost."], ["Norb", "So what do you DO here?"], ["Milo", "I help. There was a grown up who couldn't find his CAR."], ["Norb", "That's ALVIN."], ["Milo", "I told him to stand still and yell."], ["Norb", "...You've got a real future in this."]]}],
 		"after": [[["Milo", "I found four moms today."]], [["Milo", "You look a bit lost. It's all right."]], [["Milo", "I've got a whistle now. I only blow it if it's a DAD."]]]}}
 ## Beryl's pins: one for each place, and what's on it.
-const PINS := {"concon": "It's a badge, with a badge on it.", "bd_realm": "It's a tiny noodle. It says \"HIT\".", "bd_rumble": "It's a robot. It's been HIT. They've enameled the smoke.", "ry_hall": "It's a train. It's life size, for them.", "sw_lot": "It says \"SWAP\". You're not allowed to swap it.", "tr_lodge": "It's an otter with a very small hat.", "dy_hill": "It's a bathtub going down a line. The line's the hill.", "ca_inn": "It's two shoes, sticking out from under a sheet. They're very POLISHED."}
+const PINS := {"concon": "It's a badge, with a badge on it.", "bd_realm": "It's a tiny noodle. It says \"HIT\".", "bd_rumble": "It's a robot. It's been HIT. They've enameled the smoke.", "ry_hall": "It's a train. It's life size, for them.", "sw_lot": "It says \"SWAP\". You're not allowed to swap it.", "tr_lodge": "It's an otter with a very small hat.", "dy_hill": "It's a bathtub going down a line. The line's the hill.", "ca_inn": "It's two shoes, sticking out from under a sheet. They're very POLISHED.", "mn_lot": "It's a very small line. It's eleven pins long. I got the LAST one."}
 const TRUE_ := ["A wombat's droppings are cubes", "Venus spins the wrong way round", "Sharks are older than trees", "Oxford's older than the Aztecs", "Honey can keep for thousands of years", "Koalas have fingerprints", "Bubble wrap was going to be wallpaper", "Scotland's animal is the unicorn", "The first computer mouse was wooden", "A cloud can weigh a million pounds", "Carrots used to be purple", "Ohio's flag isn't a rectangle", "Cows have best friends", "Hot water can sound different from cold"]
 const FALSE_ := ["Bats are completely blind", "You can see the Great Wall from the Moon", "We only use a tenth of our brains", "Goldfish forget after three seconds", "Vikings had horns on their helmets", "Bulls get angry at red", "Lightning never strikes twice", "Napoleon was four feet tall", "Hair grows back thicker if you shave it", "Chameleons match any wallpaper", "Penguins fall over looking at planes", "Swallowed gum stays for seven years", "Ostriches bury their heads in sand", "The Sun is on fire, like a log"]
 
@@ -279,7 +279,7 @@ func go(who: String) -> void:
 func beryl() -> void:
 	var key: String = s.g.place.key
 	if key in pins():
-		await talk([["Beryl", ["One of each, dear. That's the rule. It's my rule.", "You've got this one. Go somewhere ELSE.", "Look at them all, on your hat." if "wa_pins" in G.owned else "There's eight, dear. Have you been everywhere?"].pick_random()]])
+		await talk([["Beryl", ["One of each, dear. That's the rule. It's my rule.", "You've got this one. Go somewhere ELSE.", "Look at them all, on your hat." if "wa_pins" in G.owned else "There's nine, dear. Have you been everywhere?"].pick_random()]])
 		return
 	if "Beryl" in s.g.place.get_meta("wa_said", []):
 		await talk([["Beryl", "Next time, dear. I'll be about. I'm always about."]])
@@ -296,7 +296,7 @@ func beryl() -> void:
 		await talk([["Beryl", "So it is. Here you are."], ["Norb", PINS[key]]])
 		if pins().size() >= PINS.size() and "wa_pins" not in G.owned:
 			G.owned.append("wa_pins")
-			s.g.ui.toast("All eight pins", "They're on a hat now. It's in the wardrobe.", UI.GREEN)
+			s.g.ui.toast("All nine pins", "They're on a hat now. It's in the wardrobe.", UI.GREEN)
 			await talk([["Beryl", "That's the lot. Nobody's ever got the lot."], ["Norb", "What do I DO now?"], ["Beryl", "You wear the hat, dear. And people ask."]])
 		else: s.g.ui.toast("A pin: %d of %d" % [pins().size(), PINS.size()], "Beryl's got one for every weekend there is.", UI.GREEN)
 	else: await talk([["Beryl", "Ooh. No, dear. Everybody thinks that one."], ["Norb", "I've got it in a BOOK."], ["Beryl", "Try me next time."]])
@@ -347,4 +347,4 @@ static func robot(g: Game) -> void:
 		if "wa_pins" in G.owned: break
 		g.place.set_meta("wa_said", [])
 		await Wanderers.new(g.story).beryl()
-	if "wa_pins" not in G.owned: push_error("ROBOT FAILED: eight pins, and no hat")
+	if "wa_pins" not in G.owned: push_error("ROBOT FAILED: nine pins, and no hat")

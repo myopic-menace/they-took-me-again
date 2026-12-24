@@ -1,0 +1,393 @@
+class_name Cats
+extends RefCounted
+## Five cats who live round about, and none of them is his. They move on every few minutes: there's always one in the
+## basement, always a couple on Maple Street, and one further out. Nothing depends on them. They're just nice to see.
+## Ash can't stand it if somebody else gets the attention, Margot yells, Magnus chases string (and his tail), Chip rolls
+## about, and Alice gets into things.
+## Kept in Extras.box("cats"): "met" {who: how many times he's said hello}, "pile" how often he's seen them all at once.
+
+const KEEPS := ["cats"]
+const WHO := ["ash", "margot", "magnus", "chip", "alice"]
+const NAMES := {"Ash": "a8b8d0", "Margot": "f0f0f0", "Magnus": "e8d4b0", "Chip": "c8a888", "Alice": "b8a0e0"}
+## What to call them before he's read the tag
+const STRANGER := {"ash": "A gray cat", "margot": "A cat in a tuxedo", "magnus": "A cat with a dark face", "chip": "A tabby cat", "alice": "A black cat"}
+const HELLO := {
+	"ash": [["Norb", "The tag says \"ASH\"."], ["Norb", "He's a Russian blue. He's gray. It's a CODE."], ["Norb", "He's looking at me as if I was late."]],
+	"margot": [["Norb", "The tag says \"MARGOT\"."], ["Margot", "MRRROWWW."], ["Norb", "I'm standing right HERE."], ["Margot", "MRRRROWWWWW."], ["Norb", "...She makes some very good points."]],
+	"magnus": [["Norb", "The tag says \"MAGNUS\"."], ["Norb", "He's been following somebody. It's his own tail."], ["Norb", "I've had investigations like that."]],
+	"chip": [["Norb", "The tag says \"CHIP\"."], ["Norb", "I said hello, and she fell over."], ["Norb", "She's not hurt. She's just very WELCOMING."]],
+	"alice": [["Norb", "The tag says \"ALICE\"."], ["Norb", "She looked me in the eye. And she did it ANYWAY."], ["Norb", "I've never respected anybody so much."]],
+}
+const AGAIN := {
+	"ash": ["He's purring. He's checking who SAW.", "I stopped for one second. He's put my hand BACK.", "He's not jealous. He'd just like the others to LEAVE.", "He's got green eyes. He KNOWS he's got green eyes."],
+	"margot": ["She's dressed for the opera. She's also the opera.", "I petted her. She yelled. I stopped. She yelled LOUDER.", "She's telling me about her day. It's all in CAPITALS.", "White gloves. A black coat. She's here to report a CRIME."],
+	"magnus": ["He's seen the cord on my robe. It's OVER for the cord.", "He nearly had it that time. He was one tail away.", "Blue eyes. No thoughts. One string.", "He's caught it! ...He doesn't know what to DO with it."],
+	"chip": ["Over she goes. And over. And over. She's in the next COUNTY.", "She's got little light brown spots. It's as if somebody was holding toast.", "I rubbed her belly. I've still got the hand. This is a TRUSTED cat.", "You can't knock her down. She's already THERE."],
+	"alice": ["It was on the box. Now it's not on the box. She's solved it.", "Don't. Alice. Don't. ...She did.", "She's got something in her mouth. It's my PEN. It's my GOOD pen.", "She's been in my pocket. She's left me the lint."],
+}
+const YELLS := ["MRROWWW.", "MROW. MROW. MROW.", "MRRRAAAOW?", "WOW. WOWWW.", "MEH. MEHHHH."]
+const MEDALS := {"cats_all": ["Known To The Cats", "Five of them. I didn't choose them. They held a MEETING.", "Say hello to all five cats."], "cats_pile": ["No Room On The Rug", "I stood very still for eleven minutes. My foot's asleep. So's EVERYBODY.", "Find all five cats in the basement at once."]}
+const FACTS := [
+	"A cat's got thirty two muscles in each ear. It uses all of them not to LISTEN.",
+	"A group of cats is called a clowder. Or a \"glaring\". I've been IN a glaring.",
+	"Siamese kittens are born white. They go dark where they're cold. They're a THERMOMETER.",
+	"A cat only meows at people. They don't do it to each other. It's CUSTOMER SERVICE.",
+	["basement", "Never make eye contact with a cat. Blink slowly. That's how you sign the CONTRACT."],
+]
+## Where they like to be: [x, z]. They end up on the nearest bit of floor.
+const SPOTS := {
+	"basement": [[4.2, 5.4], [6.4, 4.6], [6.2, 7.2], [3.9, 3.9], [7.6, 6.8]],
+	"pudding": [[19.5, 36.9], [27.0, 37.2], [36.0, 37.2], [47.0, 37.2], [22.0, 43.4], [34.0, 43.6], [60.0, 37.2], [68.0, 43.6]],
+	"mall": [[41, 20], [58, 26]], "lake": [[36, 28], [30, 24]], "fair": [[31, 22.4], [48, 22.4]], "farm": [[24, 32], [40, 20]], "east": [[24, 30], [46, 30]], "longbox": [[5.4, 3.4], [7.8, 3.4]],
+}
+const FAR := ["mall", "lake", "fair", "farm", "east", "longbox"]
+const TURN := 420.0 # how long they stay in one place
+
+static var here := {} # who's in this place now: {who: {node, body, mode, t, ...}}
+static var _at: Place
+
+
+static func box() -> Dictionary: return Extras.box("cats")
+
+
+static func met() -> Dictionary:
+	if not box().get("met") is Dictionary: box()["met"] = {}
+	return box()["met"]
+
+
+static func medal(id: String) -> bool: return (id == "cats_all" and met().size() >= 5) or (id == "cats_pile" and int(box().get("pile", 0)) > 0)
+static func left() -> Array: return [["Cats he's met", met().size(), 5, "They move about. There's always one near home.", "Somebody's cat is on Maple Street."]]
+static func called(who: String) -> String: return who.capitalize() if met().has(who) else STRANGER[who]
+
+
+## Who's where, for these few minutes: {place: [who, ...]}
+static func plan(turn: int) -> Dictionary:
+	var r := RandomNumberGenerator.new()
+	r.seed = hash([turn, "cats"])
+	if met().size() >= 5 and turn % 4 == 3: return {"basement": WHO.duplicate()} # all of them, at his
+	var l := ["margot", "magnus", "chip", "alice"]
+	for i in range(3, 0, -1):
+		var j := r.randi_range(0, i)
+		var k: String = l[i]
+		l[i] = l[j]
+		l[j] = k
+	var d := {"basement": [l[0]], "pudding": [l[1], l[2]], FAR[r.randi_range(0, FAR.size() - 1)]: [l[3]]}
+	d["basement" if r.randf() < 0.35 else "pudding"].append("ash") # wherever somebody might get petted
+	return d
+
+
+static func about(g: Game) -> bool:
+	return G.hero == "Norb" and G.special == "" and not g.story.now.get("no_cases", false) and not g.story.now.get("aside", false)
+
+
+static func people(p: Place) -> void:
+	if Game.me == null or not SPOTS.has(p.key): return
+	for who: String in WHO: p.remove("cats_" + who)
+	if p.has_meta("cats"):
+		for n: Variant in p.get_meta("cats"): if is_instance_valid(n): n.queue_free()
+	p.set_meta("cats", [])
+	here = {}
+	_at = p
+	if about(Game.me): bring(p, plan(int(G.seconds / TURN)).get(p.key, []), int(G.seconds / TURN))
+
+
+static func bring(p: Place, l: Array, turn: int) -> void:
+	var from := absi(hash([turn, p.key]))
+	var pile := l.size() == 5
+	var spot := Vector3.ZERO
+	for i in l.size():
+		var who: String = l[i]
+		var q: Array = SPOTS[p.key][(from + i * 3) % SPOTS[p.key].size()]
+		var at := Vector3(q[0], 0, q[1])
+		if who == "ash" and i > 0 and not pile: at = spot + Vector3(1.1, 0, 0.4) # next to whoever's here
+		at = p.nearest_free(at)
+		spot = at
+		add(p, who, at)
+	if pile: box()["pile"] = int(box().get("pile", 0)) + 1
+
+
+static func add(p: Place, who: String, at: Vector3) -> void:
+	var id := "cats_" + who
+	p.remove(id) # there's only one of each
+	var up := 0.36 if who == "alice" else 0.0
+	var n := p.put("cats_none", at.x, at.z, 35, {}, {"id": id, "name": called(who), "free": true, "y": up, "reach": 1.35})
+	n.scale = Vector3.ONE * 1.2
+	var poses := {}
+	for k: String in ["sit", "walk", "lie"]:
+		var q := Kit.prop("cats_cat", {"who": who, "pose": k})
+		q.visible = k == "sit"
+		n.add_child(q)
+		poses[k] = q
+	var c := {"node": n, "poses": poses, "pose": "sit", "home": Vector3(at.x, up, at.z), "mode": "", "t": randf_range(1.0, 4.0), "path": PackedVector3Array(), "look": 0.0}
+	if who == "alice": # she's on a box, with something of somebody's
+		var b := p.put("cats_box", at.x, at.z, 35, {}, {"free": true})
+		var mug := p.put("cats_mug", at.x, at.z, 0, {}, {"free": true})
+		mug.position = Vector3(at.x, 0.36, at.z) + Vector3(0.2, 0, 0.16)
+		c["mug"] = mug
+		p.get_meta("cats").append_array([b, mug])
+	here[who] = c
+
+
+static func pose(c: Dictionary, k: String) -> void:
+	if c.pose == k: return
+	c.pose = k
+	for q: String in c.poses: (c.poses[q] as Node3D).visible = q == k
+
+
+static func tick(g: Game, dt: float) -> void:
+	if here.is_empty() or _at != g.place: return
+	for who: String in here:
+		var c: Dictionary = here[who]
+		if not is_instance_valid(c.node):
+			here = {}
+			return
+		c.t -= dt
+		live(g, who, c, dt)
+		if g.place.things.has("cats_" + who): g.place.things["cats_" + who]["at"] = c.node.position
+
+
+static func live(g: Game, who: String, c: Dictionary, dt: float) -> void:
+	var n: Node3D = c.node
+	var off := (g.norb.position - n.position) * Vector3(1, 0, 1)
+	var far := off.length()
+	match c.mode:
+		"go": # to somebody's feet
+			if walk(c, dt, 3.4):
+				c.mode = ""
+				pose(c, "sit")
+				c.t = 3.0
+			return
+		"follow": # there's a cord hanging off that robe
+			if c.t <= 0.0:
+				c.mode = ""
+				c.t = 2.0
+				pose(c, "sit")
+				if g.place.things.has("cats_magnus"): g.place.things["cats_magnus"].reach = 1.35
+				return
+			c["again"] = float(c.get("again", 0.0)) - dt
+			if far > 1.0 and c.again <= 0.0:
+				c.again = 0.4
+				c.path = g.place.path(n.position, g.norb.position)
+			if far > 0.8:
+				pose(c, "walk")
+				walk(c, dt, minf(4.4, 1.4 + far))
+			else: # a paw at it
+				pose(c, "sit")
+				face(n, off, dt)
+				n.rotation.x = -absf(sin(c.t * 9.0)) * 0.22
+			return
+		"spin":
+			n.rotation.y += dt * 9.5
+			n.position = c.home + Vector3(sin(n.rotation.y), 0, cos(n.rotation.y)) * 0.12
+			if c.t <= 0.0:
+				c.mode = ""
+				c.t = randf_range(2.5, 5.0)
+				pose(c, "sit")
+			return
+		"roll": # over, and over, and back again
+			var a: float = 1.0 - maxf(0.0, c.t) / 3.6
+			var k: float = sin(a * PI)
+			var side := Vector3(cos(c.look), 0, -sin(c.look))
+			n.position = c.home + side * k * 0.9 + Vector3(0, 0.14 * absf(sin(k * TAU)), 0)
+			c.poses.lie.rotation.z = -k * TAU * 1.0
+			if c.t <= 0.0:
+				c.mode = ""
+				c.t = randf_range(3.0, 6.0)
+				c.poses.lie.rotation.z = 0.0
+				n.position = c.home
+			return
+	n.rotation.x = 0.0
+	match who:
+		"ash": if far < 6.0: face(n, off, dt) # is anybody looking?
+		"margot":
+			if far < 7.0: face(n, off, dt)
+			if c.t <= 0.0 and far < 8.0 and g.busy == 0:
+				c.t = randf_range(9.0, 16.0)
+				Sound.play("meow", -9.0 - far, 0.85)
+				g.bark(YELLS.pick_random(), n)
+		"magnus":
+			if c.t <= 0.0:
+				c.mode = "spin"
+				c.t = randf_range(1.6, 3.2)
+				c.home = n.position
+				pose(c, "walk")
+		"chip":
+			pose(c, "lie")
+			if c.t <= 0.0 and far < 5.5:
+				c.mode = "roll"
+				c.t = 3.6
+				c.look = n.rotation.y
+		"alice":
+			face(n, off, dt)
+			if c.has("mug") and is_instance_valid(c.mug) and not c.has("fell") and far < 3.0: c["fell"] = 0.0
+			if c.has("fell") and float(c.fell) < 1.0 and is_instance_valid(c.mug): # looking right at him
+				if float(c.fell) == 0.0: Sound.play("tick", -8.0)
+				c.fell = minf(1.0, float(c.fell) + dt * 1.1)
+				var a: float = c.fell
+				c.mug.position = Vector3(c.home.x, 0, c.home.z) + Vector3(0.2 + a * 0.32, 0.36 * (1.0 - maxf(0.0, a - 0.55) / 0.45) + 0.05 * float(a >= 1.0), 0.16 + a * 0.16)
+				c.mug.rotation.z = -maxf(0.0, a - 0.5) * 3.2
+				if a >= 1.0: Sound.play("clunk", -8.0, 1.4)
+
+
+static func face(n: Node3D, off: Vector3, dt: float) -> void:
+	if off.length() > 0.1: n.rotation.y = lerp_angle(n.rotation.y, atan2(off.x, off.z), minf(1.0, dt * 5.0))
+
+
+## True once it's there.
+static func walk(c: Dictionary, dt: float, fast: float) -> bool:
+	var n: Node3D = c.node
+	if c.path.is_empty(): return true
+	pose(c, "walk")
+	var d: Vector3 = (c.path[0] - n.position) * Vector3(1, 0, 1)
+	if d.length() < 0.14:
+		c.path.remove_at(0)
+	else:
+		n.position += d.limit_length(fast * dt)
+		n.rotation.y = lerp_angle(n.rotation.y, atan2(d.x, d.z), minf(1.0, dt * 12.0))
+	c["step"] = float(c.get("step", 0.0)) + dt * fast * 4.0
+	n.position.y = absf(sin(c.step)) * 0.05
+	c.home = n.position * Vector3(1, 0, 1)
+	return c.path.is_empty()
+
+
+static func verb(id: String) -> String:
+	if not id.begins_with("cats_"): return ""
+	var who := id.trim_prefix("cats_")
+	return "Pet %s" % (who.capitalize() if met().has(who) else (STRANGER[who] as String).to_lower().replace("a ", "the ")) if who in WHO else ""
+
+
+static func use(s: Story, id: String) -> bool:
+	var who := id.trim_prefix("cats_")
+	if not id.begins_with("cats_") or who not in WHO: return false
+	var g := s.g
+	var first := not met().has(who)
+	met()[who] = int(met().get(who, 0)) + 1
+	Sound.play("purr", -4.0)
+	G.nerve = minf(1.0, G.nerve + 0.2)
+	if here.has(who) and is_instance_valid(here[who].node): g.norb.face_to(here[who].node.position)
+	if first:
+		if g.place.things.has(id): g.place.things[id].name = who.capitalize()
+		if who == "margot": Sound.play("meow", -4.0, 0.85)
+		await g.talk(HELLO[who])
+		if met().size() == 5:
+			G.points += 1
+			g.ui.toast("That's all five cats", "Ash, Margot, Magnus, Chip and Alice. A Good Boy Point, from somebody with fur on their cardigan.", Color("ffb070"))
+			if not g.robot: Sound.play("win")
+		Medals.give(g)
+		G.save()
+	else: g.bark(AGAIN[who][int(met()[who]) % 4])
+	react(g, who)
+	return true
+
+
+## Somebody's been petted, and somebody else has seen it.
+static func react(g: Game, who: String) -> void:
+	if not here.has(who): return
+	var c: Dictionary = here[who]
+	match who:
+		"magnus":
+			c.mode = "follow"
+			c.t = 14.0
+			if g.place.things.has("cats_magnus"): g.place.things["cats_magnus"].reach = 0.0 # he's not to get in the way of a door
+		"chip":
+			if c.mode == "":
+				c.t = 0.0
+	if who != "ash" and here.has("ash"):
+		var a: Dictionary = here.ash
+		var to := g.place.nearest_free(g.norb.position + Vector3(0.7, 0, 0.5))
+		a.path = g.place.path(a.node.position, to)
+		if not a.path.is_empty(): a.mode = "go"
+		if met().has("ash") and not g.robot: g.bark("Mrp.", a.node)
+
+
+# ================================================================ what they look like
+
+static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
+	var v := func(x: float, y: float, z: float) -> Vector3: return Vector3(x, y, z)
+	match kind:
+		"cats_none": # nothing yet. The three ways a cat can be go on top of it
+			m.size = Vector3.ZERO
+			m.ball(v.call(0, 0.02, 0), v.call(0.02, 0.01, 0.02), Color("1b1a22"))
+			return true
+		"cats_box":
+			m.size = Vector3.ZERO
+			m.box(v.call(0, 0.17, 0), v.call(0.72, 0.34, 0.56), Color("b48d5c")).box(v.call(0, 0.345, 0), v.call(0.72, 0.01, 0.07), Color("d8c49a")).box(v.call(0, 0.2, 0.283), v.call(0.3, 0.12, 0.004), Color("f0e8d4"))
+			return true
+		"cats_mug":
+			m.size = Vector3.ZERO
+			m.cyl(v.call(0, 0, 0), 0.05, 0.055, 0.11, Color("4a9ad8"), 0, 0, 10).cyl(v.call(0, 0.1, 0), 0.043, 0.043, 0.012, Color("3a2418"), 0, 0, 10).bar(v.call(0.05, 0.03, 0), v.call(0.085, 0.055, 0), 0.012, Color("4a9ad8")).bar(v.call(0.085, 0.055, 0), v.call(0.05, 0.085, 0), 0.012, Color("4a9ad8"))
+			return true
+		"cats_cat": pass
+		_: return false
+	m.size = Vector3.ZERO
+	var who: String = o.get("who", "ash")
+	## [coat, chest and muzzle, face, paws, tail, ears, eyes, collar]
+	var c: Array = {
+		"ash": ["7f8ca2", "8b98ad", "7f8ca2", "76839a", "74819a", "76839a", "8ae05a", "d8484a"],
+		"margot": ["25252d", "f6f6f2", "25252d", "f6f6f2", "25252d", "25252d", "d8d84a", "e85a9a"],
+		"magnus": ["ecdfc6", "f4ead6", "5a4032", "5a4032", "4e372b", "4a3428", "5ab8ff", "3a8a5a"],
+		"chip": ["94826c", "cbb498", "94826c", "b49c80", "6e5d4c", "7a6856", "b8d05a", "e8a03a"],
+		"alice": ["1b1a22", "1f1e28", "1b1a22", "1b1a22", "1b1a22", "1b1a22", "ffd03a", "9a5ae0"]}[who].map(func(h: String) -> Color: return Color(h))
+	var head: Vector3
+	match str(o.get("pose", "sit")):
+		"sit":
+			m.ball(v.call(0, 0.13, -0.07), v.call(0.14, 0.13, 0.15), c[0]).ball(v.call(0, 0.23, 0.02), v.call(0.1, 0.17, 0.1), c[0]).ball(v.call(0, 0.23, 0.075), v.call(0.062, 0.11, 0.055), c[1])
+			for x: float in [-0.05, 0.05]: m.bar(v.call(x, 0.2, 0.08), v.call(x, 0.03, 0.11), 0.03, c[0]).ball(v.call(x, 0.025, 0.125), v.call(0.034, 0.026, 0.045), c[3])
+			m.bar(v.call(0.04, 0.05, -0.19), v.call(0.18, 0.04, -0.1), 0.03, c[4]).bar(v.call(0.18, 0.04, -0.1), v.call(0.19, 0.045, 0.06), 0.028, c[4])
+			head = v.call(0, 0.42, 0.06)
+		"walk":
+			m.ball(v.call(0, 0.22, -0.02), v.call(0.1, 0.1, 0.22), c[0]).ball(v.call(0, 0.22, 0.14), v.call(0.075, 0.085, 0.08), c[1])
+			for q: Array in [[-0.055, 0.12, 0.04], [0.055, 0.12, -0.03], [-0.055, -0.15, -0.04], [0.055, -0.15, 0.03]]: m.bar(v.call(q[0], 0.18, q[1]), v.call(q[0], 0.03, q[1] + q[2]), 0.028, c[0]).ball(v.call(q[0], 0.025, q[1] + q[2] + 0.01), v.call(0.032, 0.025, 0.042), c[3])
+			m.bar(v.call(0, 0.26, -0.22), v.call(0, 0.42, -0.32), 0.026, c[4]).bar(v.call(0, 0.42, -0.32), v.call(0.03, 0.54, -0.3), 0.024, c[4])
+			head = v.call(0, 0.33, 0.24)
+		_: # on her back, with everything in the air
+			m.ball(v.call(0, 0.11, -0.02), v.call(0.13, 0.11, 0.24), c[0]).ball(v.call(0, 0.165, 0.0), v.call(0.09, 0.07, 0.18), c[1])
+			for q: Array in [[-0.06, 0.14, 0.03], [0.07, 0.12, 0.05], [-0.07, -0.14, -0.05], [0.06, -0.15, -0.02]]: m.bar(v.call(q[0], 0.17, q[1]), v.call(q[0] * 1.5, 0.29, q[1] + q[2]), 0.028, c[0]).ball(v.call(q[0] * 1.55, 0.3, q[1] + q[2]), v.call(0.033, 0.033, 0.033), c[3])
+			m.bar(v.call(0, 0.08, -0.24), v.call(0.16, 0.04, -0.36), 0.03, c[4])
+			head = v.call(0, 0.13, 0.27)
+	m.ball(head, v.call(0.098, 0.088, 0.088), c[0]).ball(head + v.call(0, -0.012, 0.03), v.call(0.075, 0.066, 0.068), c[2]).ball(head + v.call(0, -0.032, 0.078), v.call(0.036, 0.026, 0.024), c[1] if who != "magnus" else c[2]).ball(head + v.call(0, -0.018, 0.1), v.call(0.011, 0.008, 0.008), Color("e89a9a") if who in ["chip", "margot"] else Color("3a3238"))
+	for x: float in [-1.0, 1.0]:
+		m.cyl(head + v.call(x * 0.056, 0.055, 0.0), 0.04, 0.0, 0.085, c[5], 0, 0, 5)
+		m.ball(head + v.call(x * 0.036, 0.012, 0.086), v.call(0.021, 0.022, 0.012), c[6], 0, 0.5).ball(head + v.call(x * 0.036, 0.012, 0.097), v.call(0.007, 0.016, 0.005), Color("101014"))
+	m.ball(head + v.call(0, -0.075, -0.01 if o.get("pose") != "walk" else -0.05), v.call(0.072, 0.018, 0.068), c[7]).ball(head + v.call(0, -0.088, 0.06 if o.get("pose") != "walk" else 0.02), v.call(0.014, 0.016, 0.01), Color("e8c848"))
+	if who == "chip": # stripes, and the little light brown spots
+		var y: float = {"sit": 0.24, "walk": 0.31}.get(o.get("pose", "sit"), 0.0)
+		for i in 3:
+			if y > 0.0: m.ball(v.call(0, y - i * (0.035 if y < 0.3 else 0.0), -0.06 - i * 0.06 + (0.12 if y > 0.3 else 0.0)), v.call(0.09, 0.022, 0.016), Color("5c4c3e"))
+			m.ball(head + v.call((i - 1) * 0.03, 0.076, 0.03), v.call(0.008, 0.012, 0.03), Color("5c4c3e"))
+		for q: Array in [[0.115, 0.15, -0.02], [-0.12, 0.13, -0.08], [0.09, 0.18, -0.13], [-0.085, 0.2, 0.0]]: m.ball(v.call(q[0], q[1] + (0.08 if y > 0.3 else 0.0), q[2]) * (Vector3.ONE if y < 0.3 else Vector3(0.78, 1, 1)), v.call(0.026, 0.028, 0.032), Color("d8ae78"))
+	return true
+
+
+static func robot(g: Game) -> void:
+	var seen := {}
+	for turn in 60: # everybody turns up, and there's always somebody near home
+		var d := plan(turn)
+		if d.get("basement", []).is_empty(): push_error("ROBOT FAILED no cat in the basement")
+		if d.get("pudding", []).size() < 2: push_error("ROBOT FAILED no cats on the street")
+		for k: String in d: for who: String in d[k]: seen[who + k] = true
+		if d.values().reduce(func(n: int, l: Array) -> int: return n + l.size(), 0) != 5: push_error("ROBOT FAILED lost a cat: %s" % d)
+	for who: String in WHO: if not seen.has(who + "pudding") or not seen.has(who + "basement"): push_error("ROBOT FAILED %s never comes" % who)
+	for k: String in SPOTS:
+		if k == "longbox" and not g.places.has("pudding"): await g.go("pudding", "porch")
+		await g.go(k, g.get_place(k).spots.keys()[0])
+		g.ui.fade(0.0, 0.0)
+		for i in SPOTS[k].size():
+			people(g.place)
+			for who: String in WHO: g.place.remove("cats_" + who)
+			here = {}
+			bring(g.place, ["chip", "margot", "ash"] if i % 2 else ["alice", "magnus", "ash"], i)
+			for who: String in here:
+				var way := g.place.path(g.norb.position, here[who].home)
+				if way.is_empty() or way[-1].distance_to(here[who].home * Vector3(1, 0, 1)) > 1.2: push_error("ROBOT FAILED can't walk to %s in %s, at %s" % [who, k, here[who].home])
+			for t in 300: tick(g, 0.05)
+			for who: String in here.keys():
+				await use(g.story, "cats_" + who)
+				for t in 100: tick(g, 0.05)
+				if here[who].node.position.y > 0.6: push_error("ROBOT FAILED %s has taken off" % who)
+	if not medal("cats_all"): push_error("ROBOT FAILED he hasn't met them all: %s" % [met()])
+	if plan(3).basement.size() != 5: push_error("ROBOT FAILED they never all come")
+	await g.go("basement", "room")
+	for who: String in WHO: g.place.remove("cats_" + who)
+	bring(g.place, WHO, 3)
+	if not medal("cats_pile") or here.size() != 5: push_error("ROBOT FAILED no pile")
