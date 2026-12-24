@@ -96,11 +96,13 @@ func _ready() -> void:
 	await clued()
 	parts()
 	await hinted()
+	await moods()
 	await small_games()
 	await holding()
 	await sneaking()
 	await photos()
 	await bus()
+	await bars()
 	await saving()
 	await several()
 	await game_night()
@@ -532,6 +534,76 @@ func hinted() -> void:
 	Settings.hints = 0
 
 
+## The squares in the corner: each one says what it does, it's true, and it steps back once it's been read.
+func moods() -> void:
+	await jump("sheriff")
+	G.extra.erase("hints")
+	G.fizz = 1.0
+	G.nerve = 1.0
+	G.sun = 0.4
+	Moods._for = {}
+	await frames(60)
+	var row := func(id: String) -> Array:
+		var l := Moods.now(g).filter(func(m: Array) -> bool: return m[0] == id)
+		return l[0] if not l.is_empty() else []
+	check(not row.call("sun").is_empty() and "fizz" in Moods.small("sun"), "a bit of sun says what it does")
+	var small: Label = g.ui.moods.get_child(0).get_child(0).get_child(1)
+	check(small.visible and small.text == Moods.small("sun"), "the corner says so while it's new: " + small.text)
+	stick(Vector2(1, 0))
+	for i in 7:
+		G.sun = 0.4
+		await frames(90)
+	Hints._help = 0.0
+	G.sun = 0.4
+	await frames(40)
+	check(not small.visible, "and then it's only the name")
+	stick(Vector2.ZERO)
+	G.sun = 0.0
+	G.looks["pants"] = "" # he has somebody else's on, that morning
+	var plain := [Moods.running(), Traits.bores(), Traits.people(), Traits.noticed(), Traits.pace(true, false)]
+	check(plain[0] == 1.0, "nothing's up with him, and nothing changes")
+	for q: Array in [["sun", 0, 1], ["damp", 0, -1], ["nerve", 1, -1], ["pants", 2, 1], ["cow", 3, -1], ["foil", 2, -1]]: # [mood, what it changes, more or less]
+		G.sun = 1.0 if q[0] == "sun" else 0.0
+		G.nerve = 0.0 if q[0] == "nerve" else 1.0
+		g._damp = 1.0 if q[0] == "damp" else 0.0
+		G.looks["pants"] = "wrong" if q[0] == "pants" else ""
+		G.looks["hat"] = q[0] if q[0] in ["cow", "foil"] else "fedora"
+		var is_ := [Moods.running(), Traits.bores(), Traits.people(), Traits.noticed(), Traits.pace(true, false)]
+		var ok: bool = not row.call(q[0]).is_empty()
+		for i in 5: ok = ok and (signf(is_[i] - plain[i]) == (q[2] if i == q[1] else 0)) and absf(is_[i] / plain[i] - 1.0) < 0.26
+		check(ok, "it does what it says, a little, and nothing else: " + q[0])
+	G.nerve = 1.0
+	g._damp = 0.0
+	for k: String in ["pants", "hat"]: G.looks.erase(k)
+	G.fizz = 0.0
+	check(not row.call("dry").is_empty() and "can't run" in row.call("dry")[1], "out of fizz says he can't run")
+	G.fizz = 0.3
+	check(not row.call("fizz").is_empty() and row.call("dry").is_empty(), "low on fizz is only a warning")
+	G.fizz = 1.0
+	for k: String in ["hat", "coat", "pants"]:
+		G.looks[k] = {"hat": "cow", "coat": "beige", "pants": "wrong"}[k]
+	check(Moods.now(g).all(func(m: Array) -> bool: return Moods.small(m[0]) != ""), "every one of them has its words")
+	for k: String in ["hat", "coat", "pants"]: G.looks.erase(k)
+	for s: Dictionary in g.story.steps:
+		var beige: String = s.get("wears", {}).get("coat", "")
+		if beige != "": check(beige == "beige", "the only coat with a mood is the beige one")
+	Snacks.drink(g, "mile")
+	if g.story.cases_open(): check(not row.call("snack").is_empty() and "faster" in Moods.small("snack") and "min left" in Moods.small("snack"), "a snack's power is up there while it lasts: " + Moods.small("snack"))
+	G.extra.erase("snacks")
+	g.pause()
+	await frames(3)
+	var m: Mini.Menu = page()
+	for i in m.rows.size():
+		if m.rows[i][0] is String and m.rows[i][0] == "How he's doing": m.rows[i][1].call()
+	await frames(3)
+	check(page() is Moods.Page and Moods.DAILY.all(func(q: Array) -> bool: return page().l.any(func(w: Array) -> bool: return w[0] == q[0])), "the pause menu has a page with all the everyday ones")
+	await press(JOY_BUTTON_B)
+	check(page() == m, "and back leads to the menu")
+	await press(JOY_BUTTON_B)
+	await frames(3)
+	check(not get_tree().paused, "and out")
+
+
 ## The controls page, from the top of Settings: what's on it, moving things about, and putting them back.
 func buttons() -> void:
 	await press(JOY_BUTTON_A)
@@ -679,7 +751,7 @@ func pausing() -> void:
 	var had: int = many.call()
 	var drawer := ""
 	for id: String in g.place.things:
-		if g.place.things[id].has("kind") and Loot.full(g.place, id): drawer = id
+		if g.place.things[id].has("kind") and Loot.full(g.place, id) and not Loot.inside(g.place, id).is_empty(): drawer = id
 	if drawer != "":
 		var list := Loot.inside(g.place, drawer)
 		g.story._rummage(drawer)
@@ -921,6 +993,22 @@ func photos() -> void:
 	await there.call(Vector3(39.0, 0, 51.5))
 	check("duckpond" in G.photos, "the pond counts from the far side")
 	check("mailbox" in g.story.still_odd() and "pond" not in g.story.still_odd(), "a wrong one says what's left to try")
+
+
+## The bars are bars. A game that was saved in there, from before they were, comes back outside them.
+func bars() -> void:
+	await jump("photos")
+	g.norb.position = Vector3(84.6, 0, 32.4)
+	stick(Vector2(0.7, -0.7)) # north
+	await frames(60)
+	stick(Vector2(-0.7, -0.7))
+	await frames(60)
+	stick(Vector2.ZERO)
+	check(g.norb.position.z > 31.0, "he can't walk through the bars: %s" % g.norb.position)
+	G.stood = ["pudding", "photos", 85.0, 29.0, 0.0]
+	await g.go("pudding", Vector3(85.0, 0, 29.0))
+	var way: PackedVector3Array = g.place.path(g.norb.position, g.place.spots.copshop)
+	check(g.norb.position.z > 31.0 and way[-1].distance_to(g.place.spots.copshop) < 1.0, "and nobody comes back inside them")
 
 
 ## The bus says which stop he wants, and starts there.

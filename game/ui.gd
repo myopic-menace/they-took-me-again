@@ -191,7 +191,7 @@ func _ready() -> void:
 	moods = VBoxContainer.new()
 	moods.alignment = BoxContainer.ALIGNMENT_BEGIN
 	moods.add_theme_constant_override("separation", 6)
-	_place(moods, [1, 0, 1, 0], [-280, 54, -20, 400])
+	_place(moods, [1, 0, 1, 0], [-360, 54, -20, 400])
 	warning = words("", 30, DIM)
 	warning.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	warning.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9))
@@ -855,7 +855,7 @@ func look_at_view(pic: Texture2D, secs: float) -> void:
 
 
 func show_moods(list: Array) -> void:
-	# list of [name, words, colour, glyph]
+	# list of [name, words, colour, glyph, small print or ""]
 	while moods.get_child_count() > list.size():
 		var c := moods.get_child(moods.get_child_count() - 1)
 		moods.remove_child(c)
@@ -868,9 +868,22 @@ func show_moods(list: Array) -> void:
 			var l := words("", 19, Color("d2d8cf"))
 			l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
 			l.add_theme_constant_override("outline_size", 7)
-			h.add_child(l)
+			l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+			var both := VBoxContainer.new()
+			both.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			both.add_theme_constant_override("separation", 0)
+			both.add_child(l)
+			var small := words("", 17, Color("d2d8cf"))
+			small.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+			small.add_theme_constant_override("outline_size", 7)
+			small.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+			small.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			small.custom_minimum_size.x = 292
+			both.add_child(small)
+			h.add_child(both)
 			var p := PanelContainer.new()
 			p.custom_minimum_size = Vector2(38, 38)
+			p.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 			var g := words("", 24, TEXT, Kit.bold)
 			g.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			g.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -879,8 +892,11 @@ func show_moods(list: Array) -> void:
 			moods.add_child(h)
 		var row := moods.get_child(i)
 		var m: Array = list[i]
-		if row.get_child(0).text != m[1]:
-			row.get_child(0).text = m[1]
+		var small: Label = row.get_child(0).get_child(1)
+		small.text = m[4]
+		small.visible = m[4] != ""
+		if row.get_child(0).get_child(0).text != m[1]:
+			row.get_child(0).get_child(0).text = m[1]
 			row.get_child(1).get_child(0).text = m[3]
 			var s := box(Color(m[2]).darkened(0.45), Color(m[2]), 0, 2)
 			s.shadow_size = 0
