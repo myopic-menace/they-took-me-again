@@ -89,10 +89,34 @@ static func words(t: String, px := 22, c := TEXT, f: Font = null) -> Label:
 	var l := Label.new()
 	l.text = t
 	l.add_theme_font_override("font", f if f else Kit.ui)
-	l.add_theme_font_size_override("font_size", px)
+	size_of(l, px)
 	l.add_theme_color_override("font_color", c)
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return l
+
+
+## With large text, what's over the world grows a little more than the letters do: no page is there to fill the screen.
+static func size_of(l: Control, px: int) -> void:
+	l.set_meta("px", px)
+	l.add_theme_font_size_override("font_size", roundi(px * 1.1) if Settings.large else px)
+
+
+## Everything that's here all the time, for the size the text is now.
+func _refit() -> void:
+	var k := 1.25 if Settings.large else 1.0
+	for l: Control in find_children("*", "Control", true, false):
+		if l.has_meta("px"): size_of(l, l.get_meta("px"))
+	for b: Control in [goal_box, case_box]: b.offset_right = 20 + 380 * k
+	for l: Control in [goal_tag, goal_label]: l.custom_minimum_size.x = 380 * k - 24
+	for l: Control in [case_tag, case_label, case_sub]: l.custom_minimum_size.x = 380 * k - 18
+	for b: Control in [goal_box, case_box]: b.set_deferred("size", Vector2.ZERO)
+	clock.offset_left = -300 * k
+	moods.offset_top = 54 if k == 1.0 else 60
+	toasts.offset_right = 20 + 420 * k
+	way_out.offset_left = -520 * k
+	talk.offset_left = -520 if k == 1.0 else -620
+	talk.offset_right = -talk.offset_left
+	talk_text.custom_minimum_size.x = talk.offset_right * 2 - 260
 
 
 static func panel(c := BACK, line := LINE, pad := 12) -> PanelContainer:
@@ -241,6 +265,8 @@ func _ready() -> void:
 	card.add_child(card_big)
 	card.modulate.a = 0
 	add_child(card)
+	_refit()
+	Settings.changed.connect(_refit)
 
 
 func _make_talk() -> void:
@@ -528,7 +554,8 @@ func ask(options: Array, first := 0) -> void:
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.focus_mode = Control.FOCUS_NONE
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		b.add_theme_font_size_override("font_size", 24)
+		b.add_theme_font_override("font", Kit.ui)
+		size_of(b, 24)
 		b.mouse_entered.connect(func() -> void: _choice = i; _mark())
 		b.pressed.connect(func() -> void: if not _too_soon(): _pick(i))
 		choices.add_child(b)
@@ -655,7 +682,7 @@ func tracking(what: String, how: String, case: bool, story: bool) -> void:
 	_say_tag(case_tag, "TRACKING: " + what if case else "LATER" if what != "" else "", how if case or not goal_box.visible else "")
 	_say_tag(goal_tag, "MAIN STORY" if case else "TRACKING: " + what if what != "" else "", "" if case else how)
 	(goal_tag.get_child(0) as Label).add_theme_color_override("font_color", DIM if case else GREEN)
-	goal_label.add_theme_font_size_override("font_size", 19 if case else 22)
+	size_of(goal_label, 19 if case else 22)
 	goal_label.add_theme_color_override("font_color", Color("b8b6aa") if case else TEXT)
 	goal_sub.visible = goal_sub.text != "" and not case
 	goal_box.position.y = case_box.position.y + case_box.size.y + 8 if case else 18.0
@@ -699,7 +726,7 @@ func _show_news(text: String, small: String, c: Color) -> void:
 	if small != "":
 		var s := words(small, 19, TEXT)
 		s.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		s.custom_minimum_size.x = 380
+		s.custom_minimum_size.x = 475 if Settings.large else 380
 		v.add_child(s)
 	toasts.add_child(p)
 	p.modulate.a = 0
@@ -729,7 +756,8 @@ func bark(who: Node3D, text: String, c := TEXT, lift := 2.05) -> void:
 	add_child(l)
 	move_child(l, 1)
 	var long := l.get_theme_font("font").get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, l.get_theme_font_size("font_size")).x + 12.0
-	l.custom_minimum_size.x = long if long <= 420.0 else minf(420.0, long / ceilf(long / 400.0) * 1.1 + 20.0) # lines about as long as each other, not one word left over
+	var most := 540.0 if Settings.large else 420.0
+	l.custom_minimum_size.x = long if long <= most else minf(most, long / ceilf(long / (most - 20.0)) * 1.1 + 20.0) # lines about as long as each other, not one word left over
 	barks.append([who, l, (1.6 + text.length() * 0.062) * linger(), lift])
 
 
@@ -868,13 +896,14 @@ func _process(dt: float) -> void:
 		l.position = Vector2(clampf(p.x - l.size.x / 2, 8, size.x - l.size.x - 8), clampf(p.y - l.size.y, 8, size.y - l.size.y - 8)).round()
 		if prompt.visible and Rect2(l.position, l.size).intersects(prompt.get_rect().grow(6)):
 			l.position.y = maxf(8.0, prompt.position.y - l.size.y - 2.0)
-	var under := over.get_child_count() > 0 # the news waits till there's room for it
-	toasts.visible = not under
+	var under := over.get_child_count() > 0
+	var full := under or talk.visible and Settings.large and toasts.get_combined_minimum_size().y > talk.global_position.y - 20.0 # the news waits till there's room for it
+	toasts.visible = not full
 	for b: Control in [goal_box, case_box]: # a tall question pushes the news up over these
 		var covered := talk.visible and toasts.get_children().any(func(t: Control) -> bool: return t.get_global_rect().intersects(b.get_global_rect()))
 		b.modulate.a = 0.0 if under else move_toward(b.modulate.a, 0.0 if covered else 1.0, dt * 6.0)
-	toasts.process_mode = Node.PROCESS_MODE_DISABLED if under else Node.PROCESS_MODE_INHERIT
-	if not _later.is_empty() and not under: _next_news()
+	toasts.process_mode = Node.PROCESS_MODE_DISABLED if full else Node.PROCESS_MODE_INHERIT
+	if not _later.is_empty() and not full: _next_news()
 	if goal_box.visible and goal_box.size.y > goal_box.get_combined_minimum_size().y:
 		goal_box.size.y = 0
 	toasts.offset_bottom = move_toward(toasts.offset_bottom, minf(-60.0, talk.global_position.y - size.y - 14.0) if talk.visible else -60.0, dt * 2600.0)
@@ -919,6 +948,6 @@ func banner(text: String, c: Color) -> void:
 	if warning.text != text:
 		warning.text = text
 		var px := 30
-		while px > 22 and goal_box.visible and Kit.ui.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > 460.0: px -= 1 # beside the box, and not over it
-		warning.add_theme_font_size_override("font_size", px)
+		while px > 22 and goal_box.visible and Kit.ui.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x * (1.1 if Settings.large else 1.0) > size.x - 2 * goal_box.offset_right - 20.0: px -= 1 # beside the box, and not over it
+		size_of(warning, px)
 		warning.add_theme_color_override("font_color", c)

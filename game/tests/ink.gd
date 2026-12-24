@@ -38,7 +38,8 @@ static func s(c: CanvasItem, f: Font, at: Vector2, words: String, align := HORIZ
 	var x0 := at.x
 	if w > 0.0 and align == HORIZONTAL_ALIGNMENT_CENTER: x0 += maxf(0.0, (w - wide) / 2)
 	if w > 0.0 and align == HORIZONTAL_ALIGNMENT_RIGHT: x0 += maxf(0.0, w - wide)
-	_note(c, words, Rect2(x0, at.y - px * 0.72, minf(wide, w) if w > 0.0 else wide, px * 0.74), px, col, w > 0.0 and wide > w + 1.0)
+	var tall := px * Kit.grown(f) # with large text, letters are bigger than their size says
+	_note(c, words, Rect2(x0, at.y - tall * 0.72, minf(wide, w) if w > 0.0 else wide, tall * 0.74), tall, col, w > 0.0 and wide > w + 1.0)
 
 
 static func m(c: CanvasItem, f: Font, at: Vector2, words: String, align := HORIZONTAL_ALIGNMENT_LEFT, w := -1.0, px := 16, lines := -1, col := Color.WHITE, brk := 3, how := 3) -> void:
@@ -47,7 +48,8 @@ static func m(c: CanvasItem, f: Font, at: Vector2, words: String, align := HORIZ
 	var full := f.get_multiline_string_size(words, align, w, px, -1, brk, how)
 	var shown := f.get_multiline_string_size(words, align, w, px, lines, brk, how) if lines > 0 else full
 	var x0 := at.x + (maxf(0.0, (w - shown.x) / 2) if align == HORIZONTAL_ALIGNMENT_CENTER and w > 0.0 else 0.0)
-	_note(c, words, Rect2(x0, at.y - px * 0.72, shown.x, maxf(px * 0.74, shown.y - px * 0.5)), px, col, lines > 0 and full.y > shown.y + 2.0)
+	var tall := px * Kit.grown(f)
+	_note(c, words, Rect2(x0, at.y - tall * 0.72, shown.x, maxf(tall * 0.74, shown.y - tall * 0.5)), tall, col, lines > 0 and full.y > shown.y + 2.0)
 
 
 static func _note(c: CanvasItem, words: String, r: Rect2, px: float, col: Color, cut: bool) -> void:
@@ -59,7 +61,7 @@ static func _note(c: CanvasItem, words: String, r: Rect2, px: float, col: Color,
 		var seen := hole.get_global_rect()
 		if (g * r).position.y < seen.position.y or (g * r).end.y > seen.end.y: return
 		cut = cut or (g * r).position.x < seen.position.x or (g * r).end.x > seen.end.x
-	drawn.append([c, words, g * r, px * g.get_scale().y, col, cut, absf(sin(g.get_rotation())) > 0.12, _stands_out(c, g * r, col)])
+	drawn.append([c, words, g * r, px * g.get_scale().y, col, cut, absf(sin(g.get_rotation())) > 0.12, _stands_out(c, g * r, col), _sticks_out(c, g * r)])
 
 
 ## A page that's started drawing itself again starts with nothing on it.
@@ -107,6 +109,7 @@ static func wrong(root: Node, called: String) -> Array[String]:
 		if sum != "": bad.append("%s: %s %s" % [called, sum, words])
 		if q[5]: bad.append("%s: CUT OFF %s" % [called, words])
 		if not EDGE.encloses(r) and EDGE.grow(-2).intersects(r) and not q[6]: bad.append("%s: OFF THE EDGE %s %s" % [called, words, r])
+		if q.size() > 8 and q[8] and not q[6]: bad.append("%s: OUT OF ITS BOX %s" % [called, words])
 		for j in i:
 			var o: Array = all[j]
 			if o[1] == q[1] or q[6] or o[6]: continue # a shadow, or a stamp
@@ -189,6 +192,17 @@ static func _stands_out(c: CanvasItem, r: Rect2, col: Color) -> float:
 	var x_ := _light(back)
 	var y := _light(back.blend(col))
 	return (maxf(x_, y) + 0.05) / (minf(x_, y) + 0.05)
+
+
+## Out of the button or the card it's written on: the smallest thing drawn under the middle of it.
+static func _sticks_out(c: CanvasItem, r: Rect2) -> bool:
+	if Settings.large == false: return false # the boxes were made for the words as they come, by eye
+	var on := Rect2()
+	for q: Array in _under.get(c.get_instance_id(), []):
+		var b: Rect2 = q[0]
+		if q[2] or q[1] is Color and q[1].a < 0.1 or not b.has_point(r.get_center()) or b.size.y < r.size.y * 0.9 or b.size.x < 60.0: continue
+		if on.size == Vector2.ZERO or b.get_area() < on.get_area(): on = b
+	return on.size != Vector2.ZERO and not on.grow(1.5).encloses(r)
 
 
 static func _lay(c: CanvasItem, r: Rect2, col: Variant, round_ := false) -> void:

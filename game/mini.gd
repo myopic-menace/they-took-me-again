@@ -3,6 +3,8 @@ extends Control
 ## The base of every small game and full screen page. `over` says it is finished, with how well it went.
 
 const CLOSER := 1.27
+const LARGE := 1.4 # with large text
+const UNDER := 16.0 # and that much higher up, for the line underneath
 signal over(score: float)
 var t := 0.0
 var o := {}
@@ -107,8 +109,9 @@ func mouse_at(e: InputEvent) -> Vector2:
 
 ## As big as fits, so that it can be read on a small screen. For a page with no frame(), the first thing in _draw(). `tall`: with what hangs over.
 func grow(tall := 600.0) -> void:
-	pivot_offset = size / 2
 	var k := minf(CLOSER, minf(size.x / 940.0, size.y / tall))
+	if Settings.large: k = minf(LARGE, minf(size.x / 900.0, size.y / (tall * 0.95)))
+	pivot_offset = size / 2 + (Vector2(0, UNDER / (k - 1.0)) if Settings.large and tall <= 600.0 and k > 1.05 else Vector2.ZERO)
 	if not is_equal_approx(scale.x, k):
 		scale = Vector2(k, k)
 		self_modulate.a = 0.0 # till the next frame, or it's seen growing
@@ -175,17 +178,63 @@ static func trails_off(on: Control, tall: float, scroll: float) -> void:
 
 func text(at: Vector2, s: String, px: int, c: Color, f: Font = null) -> void:
 	s = Controls.tidy(s)
+	if Settings.large: px = _sized(at, s, px, f if f else Kit.ui, false)
 	if s != "" and px > 0: draw_string(f if f else Kit.ui, at, s, HORIZONTAL_ALIGNMENT_LEFT, -1, px, c)
 
 
 func middle(at: Vector2, s: String, px: int, c: Color, f: Font = null) -> void:
 	s = Controls.tidy(s)
 	var ff := f if f else Kit.ui
+	if Settings.large: px = _sized(at, s, px, ff, true)
 	draw_string(ff, at - Vector2(ff.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x / 2, 0), s, HORIZONTAL_ALIGNMENT_LEFT, -1, px, c)
+
+
+## With large text, words that would run into the next ones along, or off the page, are only as big as there's room for, and
+## never smaller than they'd be without it. Everything in one column is the size of whatever in it has the least room.
+var _lines := {} # what was drawn in the last picture: {[words, where]: [its box, where it's measured from]}
+var _lines_now := {}
+var _least := {} # {a column: [how much of its size it gets, the least that's been asked for lately, and since when]}
+var _drew := -1
+
+func _sized(at: Vector2, s: String, px: int, f: Font, mid: bool) -> int:
+	var k := Kit.grown(f)
+	if s == "" or px <= 0 or k <= 1.0: return px
+	var now := Engine.get_process_frames()
+	if now != _drew:
+		_drew = now
+		_lines = _lines_now
+		_lines_now = {}
+	var wide := f.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
+	var x := at.x - wide / 2 if mid else at.x
+	var tall := px * k * 0.74
+	var box := Rect2(x, at.y - tall, wide, tall)
+	_lines_now[[s, at.round()]] = box
+	var page := area.grow(-8) if area.has_point(at) else Rect2(-1000, 0, 9000, 0)
+	var room := minf(at.x - page.position.x, page.end.x - at.x) * 2 if mid else page.end.x - at.x
+	if not _least.has([mid, roundi(at.x), px, f]) or wide / k < room + 2.0: # or it isn't meant to stay on the page
+		for q: Array in _lines:
+			if q[0] == s: continue
+			var o: Rect2 = _lines[q]
+			if minf(o.end.y, box.end.y) - maxf(o.position.y, box.position.y) < minf(tall, o.size.y) * 0.25: continue
+			if mid:
+				var gap := maxf(o.position.x - at.x, at.x - o.end.x)
+				if gap > 0.0: room = minf(room, (gap - 6.0) * 2)
+			elif o.position.x > at.x + 12.0: room = minf(room, o.position.x - at.x - 10.0)
+	var want := clampf(room / maxf(wide, 1.0), 1.0 / k, 1.0)
+	var col := [mid, roundi(at.x), px, f]
+	var l: Array = _least.get_or_add(col, [want, 1.0, now])
+	l[1] = minf(l[1], want)
+	if want < l[0]: l[0] = want
+	elif now - int(l[2]) > 40: # there's been more room for a while
+		l[0] = l[1]
+		l[1] = 1.0
+		l[2] = now
+	return maxi(1, floori(px * float(l[0])))
 
 
 ## The same, on a dark strip of its own, for what turns up over something light.
 func shout(at: Vector2, s: String, px: int, c: Color, f: Font = null) -> void:
+	if Settings.large: px = _sized(at, s, px, f if f else Kit.ui, true)
 	var wide := (f if f else Kit.ui).get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x + 28
 	draw_rect(Rect2(at.x - wide / 2, at.y - px * 0.98, wide, px * 1.34), Color(0.05, 0.05, 0.06, 0.86))
 	middle(at, s, px, c, f)
@@ -617,10 +666,11 @@ class Menu extends Mini:
 	func row_rect(i: int) -> Rect2:
 		if left: # under the title, with room for a few words below
 			var tall := minf(46.0, (size.y * 0.56 - 95.0) / rows.size())
-			return Rect2(90, size.y * 0.44 + i * tall, 460, tall - 5)
-		var h := minf(46.0, (size.y - 200) / rows.size()) # room for the name above and a few words below
+			if Settings.large: tall = minf(54.0, (size.y * 0.56 - 125.0) / rows.size())
+			return Rect2(90, size.y * 0.44 + i * tall, 560 if Settings.large else 460, tall - 5)
+		var h := minf(54.0 if Settings.large else 46.0, (size.y - 200) / rows.size()) # room for the name above and a few words below
 		var top := size.y / 2 - rows.size() * h / 2 + 40
-		var wide: float = o.get("wide", 460)
+		var wide: float = maxf(o.get("wide", 460), 580.0 if Settings.large else 0.0)
 		return Rect2(size.x / 2 - wide / 2, top + i * h, wide, h - 5)
 
 	func _input(e: InputEvent) -> void:
@@ -673,21 +723,22 @@ class Menu extends Mini:
 			else:
 				middle(Vector2(size.x / 2, top.y - 52), head, 40, UI.TEXT, Kit.title)
 				middle(Vector2(size.x / 2, top.y - 18), sub, 22, UI.DIM)
+		var px := 27 if row_rect(0).size.y > 40.0 and Settings.large else 24
 		for i in rows.size():
 			var r := row_rect(i)
 			var on := i == at_
 			draw_rect(r, Color(0.54, 1.0, 0.78, 0.17) if on else Color(0.05, 0.05, 0.06, 0.8))
 			draw_rect(r, UI.GREEN if on else UI.LINE, false, 1.0)
 			var s: String = rows[i][0].call() if rows[i][0] is Callable else rows[i][0]
-			text(r.position + Vector2(18, r.size.y / 2 + 8), s, 24, UI.TEXT if on else UI.DIM)
+			text(r.position + Vector2(18, r.size.y / 2 + px * Kit.large / 3.0), s, px, UI.TEXT if on else UI.DIM)
 			if turns(i):
-				text(r.position + Vector2(r.size.x - 54, r.size.y / 2 + 8), "<  >", 24, UI.GREEN if on else UI.DIM)
+				text(r.position + Vector2(r.size.x - 54 * Kit.large, r.size.y / 2 + px * Kit.large / 3.0), "<  >", px, UI.GREEN if on else UI.DIM)
 		if rows[at_].size() > 3:
 			var under := row_rect(rows.size() - 1).end.y
 			if left:
-				var words := Rect2(90, under + 10, 460, 78)
+				var words := Rect2(90, under + 10, row_rect(0).size.x, 106 if Settings.large else 78)
 				draw_rect(words, Color(0.05, 0.05, 0.06, 0.8))
-				draw_multiline_string(Kit.ui, words.position + Vector2(18, 25), rows[at_][3], HORIZONTAL_ALIGNMENT_LEFT, 430, 19, 3, UI.TEXT)
+				draw_multiline_string(Kit.ui, words.position + Vector2(18, 25 * Kit.large), rows[at_][3], HORIZONTAL_ALIGNMENT_LEFT, words.size.x - 30, 21 if Settings.large else 19, 3, UI.TEXT)
 			else: middle(Vector2(size.x / 2, under + 32), rows[at_][3], 21, UI.DIM)
 
 
