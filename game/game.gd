@@ -589,6 +589,7 @@ func play(m: Mini) -> float:
 	m.robot = robot
 	if not robot and not is_page(m): m.hold_on(0.7)
 	ui.over.add_child(m)
+	if not robot and not is_page(m) and not G.did("stuck_tip"): _stuck(m)
 	if robot:
 		m.t = 1.5
 		m.robot = false
@@ -602,6 +603,25 @@ func play(m: Mini) -> float:
 	Sound.static_noise(0.0)
 	loose()
 	return s
+
+
+## More than a minute at one small game: say, once ever, that there's a way past it.
+func _stuck(m: Mini, secs := 75.0) -> void:
+	await get_tree().create_timer(secs, false).timeout
+	if not is_instance_valid(m) or m.ended or m != game_on or G.did("stuck_tip"): return
+	G.flags["stuck_tip"] = true
+	var p := ui.panel(Color(0.045, 0.045, 0.055, 0.94), UI.AMBER, 9)
+	p.add_child(ui.words("Stuck? Press %s and choose Skip this bit. The story carries on just the same." % Controls.key("pause"), 22, UI.AMBER, Kit.bold))
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	m.add_child(p)
+	p.reset_size()
+	p.position = Vector2((m.size.x - p.size.x) / 2.0, 22.0)
+	p.modulate.a = 0.0
+	var tw := p.create_tween()
+	tw.tween_property(p, "modulate:a", 1.0, 0.3)
+	tw.tween_interval(9.0)
+	tw.tween_property(p, "modulate:a", 0.0, 0.6)
+	tw.tween_callback(p.queue_free)
 
 
 ## The Board and the case files, two sides of one folder.
