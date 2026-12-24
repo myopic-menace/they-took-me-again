@@ -532,7 +532,7 @@ class Pit extends Mini:
 			it.v += n * 90.0 * Bots.stat(4)
 		if his: _hurt(me, k * (0.03 + float(q[5]) * 0.06) * hard / sqrt(me.w), me.at + n * me.r)
 		if k > 0.55:
-			said = SAYS.pick_random()
+			said = Fresh.of(SAYS)
 			said_t = 0.8
 		Sound.play("thud", -8.0 + k * 8.0, randf_range(0.8, 1.2))
 

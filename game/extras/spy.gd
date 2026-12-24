@@ -326,7 +326,7 @@ static func work(s: Story, k: String) -> void:
 	var g := s.g
 	var j: Array = JOBS[k]
 	var first := at("best_" + k) == 0
-	await Workshop.say(s, j[4] if first else [["Norb", AGAIN.pick_random()]])
+	await Workshop.say(s, j[4] if first else [["Norb", Fresh.of(AGAIN)]])
 	var o: Dictionary = (j[3] as Dictionary).duplicate()
 	o["glasses"] = has("specs")
 	g.lock()

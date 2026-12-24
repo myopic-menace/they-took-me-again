@@ -163,7 +163,7 @@ static func use(s: Story, id: String) -> void:
 	var d := find(on)
 	if d.is_empty() or id != at():
 		var q: Dictionary = g.place.things[id]
-		g.bark(q.look if q.look != "" else ["I'll get to that. It's a dream. It'll WAIT.", "It's just looking at me.", "Not yet. There's an ORDER to these things."].pick_random())
+		g.bark(q.look if q.look != "" else Fresh.of(["I'll get to that. It's a dream. It'll WAIT.", "It's just looking at me.", "Not yet. There's an ORDER to these things."]))
 		return
 	var t: Dictionary = d.stops[stop]
 	if id.begins_with("@"):

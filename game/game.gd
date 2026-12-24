@@ -889,7 +889,7 @@ func leads(to: Array) -> bool:
 func lead(to: Array) -> void:
 	if not leads(to): return
 	errand = to
-	bark(["The arrow knows. I've had a WORD with it.", "Right. I've got a heading. I've got a PURPOSE.", "On foot. It's how the pigeons did it."].pick_random())
+	bark(Fresh.of(["The arrow knows. I've had a WORD with it.", "Right. I've got a heading. I've got a PURPOSE.", "On foot. It's how the pigeons did it."]))
 
 
 ## What the arrow's on for that, from here.
@@ -903,7 +903,7 @@ func _errand() -> String:
 	var there: Variant = story.target(errand[1])
 	if there == null:
 		if busy > 0: return ""
-		bark(["Not here. That's SUSPICIOUS.", "Gone OUT. Nobody said anything about going out."].pick_random())
+		bark(Fresh.of(["Not here. That's SUSPICIOUS.", "Gone OUT. Nobody said anything about going out."]))
 	if there == null or Vector2(there.x - norb.position.x, there.z - norb.position.z).length() < 2.6:
 		errand = []
 		return ""
@@ -1256,7 +1256,7 @@ func _lecture(dt: float) -> void:
 	if speaking == 0.0:
 		if G.hero != "Norb":
 			var said: Array = Story.other().ACTUALLYS
-			bark(said[randi() % said.size()])
+			bark(Fresh.of(said))
 		if best == null:
 			G.flags["alone"] = true
 	speaking += dt * Traits.bores()
@@ -1287,7 +1287,7 @@ func _lecture(dt: float) -> void:
 					var one: Person = napping.get_ref()
 					if one and one.pose == "asleep":
 						one.pose = "stand"
-						ui.bark(one, ["Huh? Yes. Fascinating.", "Mm? Is it over?", "I was resting my whole head."][randi() % 3]))
+						ui.bark(one, Fresh.of(["Huh? Yes. Fascinating.", "Mm? Is it over?", "I was resting my whole head."])))
 
 
 # ================================================================ every frame
@@ -1597,7 +1597,7 @@ func _unhandled_input(e: InputEvent) -> void:
 	elif e.is_action_pressed("g_pause"):
 		pause()
 	elif G.special != "" and (e.is_action_pressed("g_board") or e.is_action_pressed("g_photo") or e.is_action_pressed("g_bag") or e.is_action_pressed("g_map")):
-		bark(["Not tonight. Tonight there's only ONE file.", "I don't need that. I need COCOA. I mean COFFEE."].pick_random())
+		bark(Fresh.of(["Not tonight. Tonight there's only ONE file.", "I don't need that. I need COCOA. I mean COFFEE."]))
 	elif G.hero != "Norb" and (e.is_action_pressed("g_board") or e.is_action_pressed("g_photo") or e.is_action_pressed("g_bag") or e.is_action_pressed("g_map")):
 		bark(Story.other().FILES)
 	elif e.is_action_pressed("g_map") and not Atlas.notes(place.key).is_empty():
@@ -1681,7 +1681,7 @@ func photo() -> void:
 	loose()
 	if them:
 		G.looked["shot_" + them.who] = true
-		bark(["Got you. For the FILE.", "Don't move. Too late. You moved.", "Say \"disclosure\".", "That's going on the line.", "Hold still. Holding still is ALSO suspicious."][randi() % 5])
+		bark(Fresh.of(["Got you. For the FILE.", "Don't move. Too late. You moved.", "Say \"disclosure\".", "That's going on the line.", "Hold still. Holding still is ALSO suspicious."]))
 		var back: String = Photos.SAYS.get(them.who.get_slice(",", 0), "")
 		if back != "":
 			await get_tree().create_timer(2.2, false).timeout
@@ -1689,7 +1689,7 @@ func photo() -> void:
 				bark(back, them)
 		if story.now.get("id", "") == "photos": ui.toast("People don't count, for this", story.still_odd(), UI.AMBER)
 	elif hit == "":
-		bark(["Nothing weird. Which is weird.", "A photo of normal. For comparison.", "My thumb. A classic."][randi() % 3])
+		bark(Fresh.of(["Nothing weird. Which is weird.", "A photo of normal. For comparison.", "My thumb. A classic."]))
 		if story.now.get("id", "") == "photos": ui.toast("Something ODDER than that", story.still_odd(), UI.AMBER)
 	elif hit in G.photos:
 		bark("That one never came out. NOW it's come out." if new and im else "I have that one. From the same angle. With the same thumb.")
