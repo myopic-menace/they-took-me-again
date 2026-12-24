@@ -758,6 +758,7 @@ class Computer extends Mini:
 			G.looked["pc_" + items()[row].title] = true
 		elif answering():
 			G.looked["re_" + items()[row].title] = pick + 1
+			if Forum.on(): Forum.box()["nods"] = Forum.nods() + 1
 			scroll = 9999
 		elif items()[row].has("act"):
 			did = items()[row].act
