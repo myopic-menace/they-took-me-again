@@ -36,9 +36,13 @@ var claus := false # The Claus File is finished, and there is a hat in it
 
 func _ready() -> void:
 	var f := ConfigFile.new()
-	if f.load(PATH) == OK:
+	var from := Disk.find(PATH, _whole)
+	if from == "" and FileAccess.file_exists(PATH): from = PATH # from before there was an end to look for, or whatever can be read of it
+	if from != "":
+		f.load(from)
 		for k: String in KEPT:
-			set(k, f.get_value("game", k, get(k)))
+			var v: Variant = f.get_value("game", k, get(k))
+			if typeof(v) == typeof(get(k)) or (v is float and get(k) is int) or (v is int and get(k) is float): set(k, v)
 		if not f.has_section_key("game", "level") and f.get_value("game", "easy", false): level = 0 # it used to be on or off
 	level = clampi(level, 0, LEVELS.size() - 1)
 	apply()
@@ -70,11 +74,18 @@ func by(gentle: float, regular: float) -> float:
 	return regular * pow(regular / gentle, 0.5 if level == 2 else 1.0)
 
 
+## The last thing in the file is there, so all of it is.
+func _whole(path: String) -> bool:
+	var f := ConfigFile.new()
+	return f.load(path) == OK and f.get_value("end", "whole", false)
+
+
 func save() -> void:
 	var f := ConfigFile.new()
 	for k: String in KEPT:
 		f.set_value("game", k, lent if k == "level" and lent >= 0 else get(k))
-	f.save(PATH)
+	f.set_value("end", "whole", true)
+	Disk.write(PATH, f.encode_to_text(), _whole)
 	apply()
 
 
