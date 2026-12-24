@@ -109,7 +109,7 @@ static func _near(p: Place) -> void:
 	p.door(22, 28, 0, {"id": "staffin", "name": "Staff only", "c": "a83a32", "lock": "\"NEAR SIDE. STAFF ONLY. KEEP IT LOOKING EMPTY.\""})
 	p.door(22, 33, 0, {"id": "staffout", "name": "Near side", "c": "a83a32"})
 	p.put("bulb", 23.0, 30.4, 0, {"lc": "ffe8b8", "e": 1.0}, {"free": true})
-	p.put("dustbag", 24.3, 28.8, 0, {}, u("dustbags", "Dust", "\"MOON DUST, GREY, 40 LB.\" They bring it IN.", {"reach": 1.4}))
+	p.put("dustbag", 24.3, 28.8, 0, {}, u("dustbags", "Dust", "\"MOON DUST, GRAY, 40 LB.\" They bring it IN.", {"reach": 1.4}))
 	p.put("notice", 26.6, 33.8, 0, {"t": "RED LIGHT:\nEARTH LOOKING.\nBE A ROCK.", "w": 2.0, "h": 1.0, "px": 0.19}, u("redsign", "Notice", "\"RED LIGHT: EARTH LOOKING. BE A ROCK.\" I've been training for this. I've been a rock since 1998.", {"reach": 1.9}))
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 11

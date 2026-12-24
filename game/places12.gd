@@ -70,7 +70,7 @@ static func plant(p: Place) -> void:
 	p.put("tenderbelt", 60.6, 18.4, 0, {"w": 9.0})
 	p.put("fryer", 67.4, 18.4, 0, {}, u("gt_fryer2", "The big fryer", "It goes in white, and it comes out GOLD. That's alchemy. That's the only kind that ever WORKED."))
 	p.put("filing", 55.0, 12.4, 90)
-	p.put("goldmould", 76.4, 20.0, 0, {}, u("gt_mould", "The first mould", "1961. It's gold. It's two thumbs long. It's ALWAYS been two thumbs long. I don't want to TALK about it."))
+	p.put("goldmould", 76.4, 20.0, 0, {}, u("gt_mould", "The first mold", "1961. It's gold. It's two thumbs long. It's ALWAYS been two thumbs long. I don't want to TALK about it."))
 	p.put("pipes", 60.0, 8.0, 0, {"w": 8.0}, {"free": true})
 	p.put("pipes", 72.0, 8.0, 0, {"w": 9.0}, {"free": true})
 	p.put("mixer", 77.6, 11.2, 0, {"t": "DOUGH", "c": "f0dca0"})

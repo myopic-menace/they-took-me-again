@@ -28,7 +28,7 @@ const FILES := "I didn't keep notes. I just REMEMBER it."
 
 const CASES := [
 	{"id": "tookme", "from": 4, "sticker": "saucer", "title": "They Took Me Too", "lead": "There's a poster up at the library. \"HAVE YOU BEEN TAKEN?\" It's got a phone number, and a drawing of a CAKE. There's more of us. Or it's a TRAP.",
-		"post": ["TUESDAY GROUP LOSES A MEMBER", "He missed the washing up", "A discussion group that meets on Tuesdays reported a bright light, a breeze, and one empty chair. The chair was filled again by nine. There is a waiting list for the chair."],
+		"post": ["TUESDAY GROUP LOSES A MEMBER", "He missed the dishes", "A discussion group that meets on Tuesdays reported a bright light, a breeze, and one empty chair. The chair was filled again by nine. There is a waiting list for the chair."],
 		"stops": [
 			{"at": "@Ms. Quill", "place": "pudding", "hint": "The poster's in the library, on Maple Street. Ask Ms. Quill who put it up.", "talk": [["Norb", "Ms. Quill. \"HAVE YOU BEEN TAKEN?\" WHO wants to know?"], ["Ms. Quill", "They meet in the reading annex. On Tuesdays. They're very quiet, and they wipe down the table."], ["Norb", "How many ARE there?"], ["Ms. Quill", "Four. They always put out five chairs."], ["Norb", "...Who's the fifth chair FOR?"], ["Ms. Quill", "I've had a poster up for six years, Mr. Plunkett. You've looked at it four hundred times. You kept telling me the FONT was wrong."]], "story": "tt_meet"}],
 		"at": "@Ms. Quill", "place": "pudding", "hint": "Tell Ms. Quill what goes on in her annex.", "talk": [["Ms. Quill", "There was a light. I've had to reshelve Geography. What do they DO in there?"]],

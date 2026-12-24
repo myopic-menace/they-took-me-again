@@ -304,7 +304,7 @@ func _steps() -> Array:
 	{"id": "bdb_final", "aside": true, "no_cases": true, "place": RINK, "spot": "pit", "turn": 90.0, "hour": 20.4, "title": ["THE FINAL.", "Murder Triangle"], "goal": "Face Dolores", "sub": "She's knitted it a HAT.", "at": "@Dolores", "need": ["bdb_won"],
 		"run": func() -> void:
 			g.ui.fade(0.0, 0.8)
-			await talk([["Neville", "She's beaten everyone since the spring. He threw my cousin's rice cooker into the car park."], ["Norb", "Susan. Look at me. You've done the STAIRS. There's thirteen of them. You can do this."]]),
+			await talk([["Neville", "She's beaten everyone since the spring. He threw my cousin's rice cooker into the parking lot."], ["Norb", "Susan. Look at me. You've done the STAIRS. There's thirteen of them. You can do this."]]),
 		"on": {
 			"@Marv": func() -> void: await talk([["Marv", "Go for the back wheels. That's what I'd do, if I still had a toaster."]]),
 			"@Dolores": func() -> void:

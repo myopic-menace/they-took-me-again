@@ -81,7 +81,7 @@ static func place(key: String, p: Place) -> void:
 	p.put("tv_pies", 26.6, 5.7, 0, {}, Places.u("tv_pies", "Flying saucers", "\"NEAR.\" \"FAR.\" \"WOBBLY.\""))
 	p.put("tv_real", 31.6, 6.0, 0, {}, Places.u("tv_real", "A drawer marked REAL EVIDENCE", "\"ONE DAY.\" It's a nice drawer, though."))
 	p.put("sm_racks", 21.4, 9.4, 90)
-	p.put("tv_bigfoot", 31.8, 9.6, 300, {}, Places.u("tv_bigfoot", "Half a Bigfoot", "It's only the top half. There's a ZIP. There's a name in the neck. \"PROPERTY OF GREG\"."))
+	p.put("tv_bigfoot", 31.8, 9.6, 300, {}, Places.u("tv_bigfoot", "Half a Bigfoot", "It's only the top half. There's a ZIPPER. There's a name in the neck. \"PROPERTY OF GREG\"."))
 	p.put("boxes", 28.8, 10.8, 0)
 	# ---- editing
 	p.put("tv_edit", 41.0, 5.8, 0, {}, Places.u("tv_edit", "The edit desk", "Nine screens. I'm on six of them. I look GUILTY on all six."))

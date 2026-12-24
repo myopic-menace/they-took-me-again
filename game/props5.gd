@@ -172,7 +172,7 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 			m.size = v(0.8, 0.7, 0.5)
 			for i in 3:
 				m.soft(v(0, 0.14 + i * 0.22, 0), v(0.78 - i * 0.05, 0.24, 0.48), 0.09, Color("c8c2ae"), 15)
-			m.say(v(0, 0.36, 0.25), v(0, 0, 0), "DUST, GREY", 0.1, BLACK)
+			m.say(v(0, 0.36, 0.25), v(0, 0, 0), "DUST, GRAY", 0.1, BLACK)
 		"cheese": # it is, in the shop
 			m.size = v(1.3, 1.1, 0.7)
 			m.box(v(0, 0.4, 0), v(1.3, 0.8, 0.7), Color("5a5a72"))
