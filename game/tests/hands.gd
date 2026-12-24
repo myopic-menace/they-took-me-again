@@ -92,6 +92,7 @@ func _ready() -> void:
 	await menus()
 	paintings()
 	await pausing()
+	await tracks()
 	await small_games()
 	await sneaking()
 	await saving()
@@ -274,6 +275,51 @@ func menus() -> void:
 	await press(JOY_BUTTON_B)
 	await frames(4)
 	check(page() == null and g.busy == 0, "B puts them away")
+
+
+## Picking what he's working on: a case, then the main story, and nothing he walks into takes its place.
+func tracks() -> void:
+	await jump("sheriff")
+	G.flags["files"] = true
+	G.cases["pie"] = -1
+	Track.pick(Track.STORY)
+	await frames(5)
+	check(Track.choice() and g.ui.goal_tag.visible and g.ui.goal_tag.get_child(0).text == "TRACKING: MAIN STORY" and "LB" in g.ui.goal_tag.get_child(1).text, "the corner says he's on the main story, and what changes it")
+	await press(JOY_BUTTON_LEFT_SHOULDER)
+	var p: Cases.Files = page()
+	check(p.ids()[p.at_] == Track.STORY, "The Files open at what he's tracking")
+	while Cases.nth(p.ids()[p.at_]) < 0: await press(JOY_BUTTON_DPAD_DOWN)
+	await press(JOY_BUTTON_A)
+	var k := G.follow
+	check(k != "" and k == p.ids()[p.at_], "A tracks a case: " + k)
+	await press(JOY_BUTTON_B)
+	await frames(5)
+	check(g.ui.case_box.visible and g.ui.case_label.text.begins_with(Track.title(k)) and "TRACKING" in g.ui.case_tag.get_child(0).text and g.ui.second, "the corner says it's the case")
+	check(g.ui.goal_box.visible and g.ui.goal_tag.get_child(0).text == "MAIN STORY" and g.ui.goal_box.position.y > g.ui.case_box.position.y, "and the story's under it")
+	G.save()
+	G.follow = ""
+	G.restore()
+	check(G.follow == k, "it's saved")
+	await press(JOY_BUTTON_LEFT_SHOULDER)
+	p = page()
+	while p.at_ != 0: await press(JOY_BUTTON_DPAD_UP)
+	await press(JOY_BUTTON_A)
+	await press(JOY_BUTTON_B)
+	await frames(5)
+	check(Track.on_story() and not g.ui.case_box.visible and not g.ui.second, "and back to the main story")
+	G.save()
+	G.flags.erase("track_story")
+	G.restore()
+	check(Track.on_story(), "that's saved too")
+	g.story._case.call(k)
+	await frames(5)
+	await read_on()
+	check(int(G.cases.get(k, 0)) != 0 and G.follow == "", "opening another case doesn't take its place: " + k)
+	Track.pick(k)
+	g.story.now["no_cases"] = true
+	await frames(5)
+	check(not g.ui.second and not g.ui.case_box.visible and not Track.choice(), "in the middle of something, that's what he's on")
+	g.story.now.erase("no_cases")
 
 
 ## The controls page, from the top of Settings: what's on it, moving things about, and putting them back.

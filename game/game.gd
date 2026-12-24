@@ -767,12 +767,12 @@ func _map() -> void:
 		else:
 			lock()
 			await say("Norb", "Right. Shortcut. Which way?")
-			var i := await ask([story.now.get("goal", "Where I'm meant to be"), Cases.find(G.follow).get("title", "The case"), "Stay here"])
+			var i := await ask([Track.title(G.follow), story.now.get("goal", "Where I'm meant to be"), "Stay here"]) # what he's tracking comes first
 			hush()
 			loose()
 			if i == 2: return
-			if i == 0: trip = []
-			if i == 1: to = other
+			if i == 1: trip = []
+			if i == 0: to = other
 	else: trip = []
 	if trip.is_empty(): await hurry(to)
 	else: await far(trip[0], trip[1])
@@ -1253,8 +1253,10 @@ func _process(dt: float) -> void:
 	ui.target = m if not Otherwise.lost(self) else null
 	var c := story.case_id()
 	_aims = [story.goal_id(), c]
-	ui.target_case = story.target(c) if c != "" and c != story.goal_id() and not Otherwise.lost(self) else null
-	ui.case_line(Cases.find(G.follow).get("title", "Who Runs Pudding Falls?") + ("   " + Cases.tally(G.follow) if Cases.clues(G.follow).y > 0 else "") if story.case_id() != "" or (story.cases_open() and story.case_wait(G.follow) != "") else "", story.case_hint(G.follow))
+	var on_case := Track.on_case()
+	ui.target_case = story.target(c) if c != "" and not Otherwise.lost(self) else null
+	ui.case_line(Track.title(G.follow) + ("   " + Cases.tally(G.follow) if Cases.clues(G.follow).y > 0 else "") if on_case or Track.waiting() else "", story.case_hint(G.follow) if on_case or Track.waiting() else "")
+	ui.tracking(Track.kind(G.follow if on_case else Track.STORY) if Track.here() else "", ("%s: the notebook" if Track.book() else "%s to change") % Controls.key("board") if Track.choice() else "", on_case, story.now.get("only_case", "") == "" or not on_case)
 	var hh := int(hour) % 24
 	ui.clock.text = "%d:%02d %s" % [(hh + 11) % 12 + 1, int(fmod(hour, 1.0) * 60), "AM" if hh < 12 else "PM"] if place.sky and place.key not in ["home", "hill", "lake", "fair"] or place.key == "basement" else {"home": "HALF PAST GOO", "moon": "STILL THURSDAY", "mall": "ALWAYS NOON", "hill": "LATE", "lake": "BUG O'CLOCK", "fair": "TENDER O'CLOCK", "office": "OFFICE HOURS", "plant": "TOUR TIME", "airport": "NOW BOARDING", "sim": "12:00 12:00", "noir": "8:14, STILL", "lint": "LAUNDRY DAY", "dream": "ZZZ O'CLOCK", "school": "PAST THE BELL", "under": "3:33 AM", "zib": "HALF PAST GOO", "con": "HUMAN O'CLOCK"}.get(place.key, Extras.table("PLACES").get(place.key, {}).get("clock", "??:??"))
 	if busy == 0 and ui.over.get_child_count() == 0:

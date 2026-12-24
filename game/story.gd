@@ -624,14 +624,14 @@ func _case(k: String) -> void:
 			G.looked["later_" + k] = 1
 			g.ui.toast("It'll keep: " + c.title, "It's in The Files, for when I've got a while.", UI.AMBER)
 			return
-	if Cases.next(G.follow).is_empty() or (n == 0 and int(G.cases.get(G.follow, 0)) == 0) or (n < c.stops.size() and c.stops[n].has("story")):
-		G.follow = k
+	if n < c.stops.size() and c.stops[n].has("story"): Track.pick(k)
+	elif not Track.on_story() and (Cases.next(G.follow).is_empty() or (n == 0 and int(G.cases.get(G.follow, 0)) == 0)): G.follow = k
 	if n < c.stops.size():
 		var s: Dictionary = c.stops[n]
 		if n == 0 and await Plus.recall(self, c): return
 		if n == 0 and not c.has("chore") and not c.has("tip"):
 			Sound.play("clue")
-			g.ui.toast("Case opened: " + c.title, c.lead if G.follow == k else "It's in The Files. I'm still on \"%s\"." % Cases.find(G.follow).get("title", "the big one"), UI.AMBER)
+			g.ui.toast("Case opened: " + c.title, c.lead if G.follow == k else "It's in The Files. I'm still on \"%s\". %s to switch." % [Track.title(Track.now()), Controls.key("board")], UI.AMBER)
 		await _case_talk(s.talk)
 		if s.has("play") or s.has("mini"):
 			await g.play(Mini.Timing.new(s.play) if s.has("play") else Chores.play(s.mini))

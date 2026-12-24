@@ -100,7 +100,7 @@ static func lately() -> Array:
 ## What he was doing: [the thing itself, how].
 static func doing(g: Game) -> Array:
 	var s: Dictionary = g.story.now
-	if str(s.get("goal", "")) != "": return [g.ui.goal_label.text, g.ui.goal_sub.text]
+	if str(s.get("goal", "")) != "" and not Track.on_case(): return [g.ui.goal_label.text, g.ui.goal_sub.text]
 	var c := Cases.find(G.follow)
 	var n := Cases.next(G.follow) if G.follow != "" else {}
 	if not c.is_empty() and not n.is_empty(): return [c.title, str(n.get("hint", ""))]

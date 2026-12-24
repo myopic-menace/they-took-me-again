@@ -935,7 +935,7 @@ class Files extends Mini:
 		sheet.draw.connect(_page)
 		add_child(sheet)
 		var rows := ids()
-		at_ = maxi(0, rows.find(G.follow))
+		at_ = maxi(0, rows.find(Track.now()))
 
 	func auto() -> void:
 		end()
@@ -971,8 +971,10 @@ class Files extends Mini:
 			l.append("petty")
 		if Secrets.on() and Secrets.ready():
 			l.push_front("hiding")
-		# what's still open comes first
-		return l.filter(func(k: String) -> bool: return not Cases.next(k).is_empty()) + l.filter(func(k: String) -> bool: return Cases.next(k).is_empty())
+		for c: Dictionary in Chores.open(): # the ones he's on
+			if G.follow == c.id or int(G.cases.get(c.id, 0)) > 0: l.append(c.id)
+		# the main story, then what's still open
+		return ([Track.STORY] if Track.story_goal() != "" else []) + l.filter(func(k: String) -> bool: return not Cases.next(k).is_empty()) + l.filter(func(k: String) -> bool: return Cases.next(k).is_empty())
 
 	func row(i: int) -> Rect2:
 		return Rect2(area.position + Vector2(20, 62 + (i - top) * 37), Vector2(370, 33))
@@ -1024,17 +1026,23 @@ class Files extends Mini:
 	func choose() -> void:
 		if ids().is_empty(): return
 		var id: String = ids()[at_]
-		if Cases.next(id).is_empty():
+		if _shut(id):
 			again = Cases.mission(id)
 			if again != "":
 				Sound.play("clue")
 				end()
 			return
-		G.follow = "" if G.follow == id else id
-		Sound.play("item" if G.follow != "" else "tick")
+		if id != Track.now(): Sound.play("item")
+		elif id == Track.STORY: return
+		else:
+			Sound.play("tick")
+			id = Track.STORY
+		Track.pick(id)
+
+	func _shut(id: String) -> bool: return id != Track.STORY and Cases.next(id).is_empty()
 
 	func _draw() -> void:
-		frame("THE BASEMENT FILES", "%s follows a case, or drops it. Right turns to The Dossier, left to The Board. %s closes." % [Controls.key("use"), Controls.key("back")])
+		frame("THE BASEMENT FILES", "%s picks what to track. Right turns to The Dossier, left to The Board. %s closes." % [Controls.key("use"), Controls.key("back")])
 		var l := ids()
 		if l.is_empty(): # just a town, on a quiet day
 			middle(area.get_center() + Vector2(0, -14), "Nothing's open. Nothing's even AJAR.", 26, UI.TEXT)
@@ -1042,14 +1050,13 @@ class Files extends Mini:
 			return
 		for i in range(top, mini(l.size(), top + SHOWN)):
 			var id: String = l[i]
-			var c := Cases.find(id)
-			var shut := Cases.next(id).is_empty()
+			var shut := _shut(id)
 			var r := row(i)
 			draw_rect(r, Color("d8bf8a").darkened(0.5 if shut else (0.0 if i == at_ else 0.18)))
 			draw_rect(Rect2(r.position + Vector2(0, -3), Vector2(90, 3)), Color("d8bf8a").darkened(0.5 if shut else (0.0 if i == at_ else 0.18))) # the folder's tab
 			if i == at_:
 				draw_rect(r.grow(2), UI.GREEN, false, 3)
-			var name_: String = c.get("title", "Who Runs Pudding Falls?")
+			var name_ := Track.title(id)
 			var px := 23
 			while px > 17 and Kit.bold.get_string_size(name_, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > (340.0 if shut else 268.0): px -= 1
 			text(r.position + Vector2(12, 24), name_, px, Color("efe2c0") if shut else Color("2a2018"), Kit.bold)
@@ -1057,28 +1064,30 @@ class Files extends Mini:
 			if got.y > 0 and not shut:
 				var words := "%d of %d" % [got.x, got.y]
 				text(r.position + Vector2(r.size.x - 34 - Kit.bold.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, 19).x, 23), words, 19, Color("6a3a20"), Kit.bold)
-			if G.follow == id:
+			if Track.now() == id:
 				draw_circle(r.position + Vector2(r.size.x - 17, 16), 8, Color("d8322a"))
-		var shut_ := l.filter(func(k: String) -> bool: return Cases.next(k).is_empty()).size()
-		text(area.position + Vector2(32, 490), "%d open, %d closed.%s" % [l.size() - shut_, shut_, " More will turn up." if l.size() < Cases.LIST.size() else ""], 20, UI.DIM)
+		var shut_ := l.filter(_shut).size()
+		var all_ := l.filter(func(k: String) -> bool: return k != Track.STORY).size()
+		text(area.position + Vector2(32, 490), "%d open, %d closed.%s" % [all_ - shut_, shut_, " More will turn up." if all_ < Cases.LIST.size() else ""], 20, UI.DIM)
 		if top > 0:
 			draw_colored_polygon(PackedVector2Array([area.position + Vector2(370, 54), area.position + Vector2(390, 54), area.position + Vector2(380, 42)]), UI.AMBER)
 		if top + SHOWN < l.size():
 			draw_colored_polygon(PackedVector2Array([area.position + Vector2(370, 476), area.position + Vector2(390, 476), area.position + Vector2(380, 488)]), UI.AMBER)
 		var id: String = l[at_]
-		var c := Cases.find(id)
 		var page := Rect2(area.position + Vector2(410, 58), Vector2(450, 414))
 		draw_rect(page, Color("efe8d2"))
 		sheet.position = page.position + Vector2(0, 6)
 		sheet.size = Vector2(450, page.size.y - 48)
-		if Cases.next(id).is_empty():
+		if _shut(id):
 			if Cases.mission(id) != "":
 				draw_rect(Rect2(page.position + Vector2(12, 374), Vector2(426, 32)), Color("3a6a3a"))
 				text(page.position + Vector2(24, 397), "%s: play this one again" % Controls.key("use"), 21, Color("f4efdc"), Kit.bold)
 				var b := "%d of %d badges" % Badges.count(id)
 				text(page.position + Vector2(428 - Kit.bold.get_string_size(b, HORIZONTAL_ALIGNMENT_LEFT, -1, 18).x, 396), b, 18, Color("ffd05a"), Kit.bold)
 		else:
-			text(page.position + Vector2(20, 398), "Following this one." if G.follow == id else "", 20, Color("a83028"), Kit.bold)
+			var on := Track.now() == id
+			draw_rect(Rect2(page.position + Vector2(12, 374), Vector2(426, 32)), Color("a83028") if on else Color("3a6a3a"))
+			text(page.position + Vector2(24, 397), "Tracking this one" if on else "%s: track this one" % Controls.key("use"), 21, Color("f4efdc"), Kit.bold)
 		if tall > sheet.size.y + 4.0:
 			var more := scroll < tall - sheet.size.y - 2.0
 			text(area.position + Vector2(410, 490), "%s: %s" % [Controls.key("read"), "there's more" if more else "back up"], 20, UI.AMBER if more else UI.DIM)
@@ -1095,8 +1104,13 @@ class Files extends Mini:
 		sheet.draw_set_transform(Vector2(384, 58 - scroll), (absi(id.hash()) % 7 - 3) * 0.05)
 		sheet.draw_texture_rect_region(stickers, Rect2(-52, -52, 104, 104), Art.sticker(id))
 		sheet.draw_set_transform(Vector2.ZERO)
-		y = _para(y, Kit.bold, c.get("title", "Who Runs Pudding Falls?"), 28, ink, 300) + 6
+		y = _para(y, Kit.bold, Track.title(id), 28, ink, 300)
+		if not _shut(id) and Track.title(id).to_upper() != "THE " + Track.kind(id): y = _para(y, Kit.bold, Track.kind(id), 19, Color("3a6a3a"), 300)
+		y += 6
 		y = maxf(y, 112.0 - scroll)
+		if id == Track.STORY:
+			_story(y, ink)
+			return
 		y = _para(y, Kit.hand, c.get("lead", "The pie. The balloons. The hats. The TENDERS. It's all ONE thing. It's always been one thing."), 22, Color("23407a")) + 12
 		var n := Cases.next(id)
 		if n.is_empty():
@@ -1118,6 +1132,16 @@ class Files extends Mini:
 				y = _para(y, Kit.bold, Cases.tally(id).to_upper() + (": TIME TO NAME NAMES" if got.x == got.y else ""), 19, red) + 10
 			y = _para(y, Kit.bold, "NEXT", 19, Color("3a6a3a"))
 			y = _para(y, Kit.hand, Game.me.story.case_hint(id), 22, ink) + 6
+		tall = y + scroll
+
+	## The main story, or the mission he's in the middle of: what he's meant to be doing, and what's happened so far.
+	func _story(y: float, ink: Color) -> void:
+		var ui := Game.me.ui
+		y = _para(y, Kit.bold, "NEXT", 19, Color("3a6a3a"))
+		y = _para(y, Kit.bold, ui.goal_label.text, 23, ink) + 2
+		if ui.goal_sub.text != "": y = _para(y, Kit.hand, ui.goal_sub.text, 22, ink)
+		y = _para(y + 12, Kit.bold, "SO FAR", 19, Color("a83028"))
+		for q: String in Recall.so_far(Game.me): y = _para(y, Kit.hand, q, 22, Color("23407a")) + 4
 		tall = y + scroll
 
 	func _para(y: float, f: Font, s: String, px: int, c: Color, wide := 410) -> float:
