@@ -166,7 +166,9 @@ func _here() -> void:
 		k *= 1.75
 		var me := Game.me.norb.position
 		mid = Vector2.ZERO
-		mid = paper.get_center() - spot(lerpf(w / 2, me.x, 0.8), lerpf(d / 2, me.z, 0.8)) + look
+		mid = paper.get_center() - spot(lerpf(w / 2, me.x, 0.8), lerpf(d / 2, me.z, 0.8))
+		if not opened and paper.size.x > 1.0: _open_at(paper, me)
+		mid += look
 	quad(Rect2(0, 0, w, d), Color("dccfae"))
 	for z in range(0, place.d, 2): # roads and water, scribbled in
 		var x0 := -1
@@ -194,7 +196,10 @@ func _here() -> void:
 	taken = [Rect2(here + Vector2(-14, -32), Vector2(58, 46))] # these three go on last, and on top
 	for id: String in [st.goal_id(), st.case_id()]:
 		var a: Variant = st.target(id) if id != "" else null
-		if a != null: taken.append(Rect2(spot(a.x, a.z) + Vector2(-17, -17), Vector2(110, 42)))
+		if a != null:
+			var o := spot(a.x, a.z)
+			var long := 110.0
+			taken.append(Rect2(o + Vector2(-17 if o.x + long < sheet.size.x else 17 - long, -17), Vector2(long, 42)))
 	for n: Array in notes(place.key):
 		var s: String = n[2]
 		var q := spot(n[0], n[1])
@@ -228,6 +233,20 @@ func room_for(q: Vector2, wide: float) -> Vector2:
 	return q
 
 
+## It's opened so that where he's going is on it, as long as he still is too.
+var opened := false
+
+func _open_at(paper: Rect2, me: Vector3) -> void:
+	opened = true
+	var a: Variant = Game.me.story.target(Game.me.story.goal_id())
+	if a == null or Otherwise.lost(Game.me): return
+	var room := paper.grow(-60)
+	var to := spot(a.x, a.z)
+	var here := spot(me.x, me.z)
+	var by := to.clamp(room.position, room.end) - to
+	look = (here + by).clamp(room.position, room.end) - here
+
+
 func _flag(id: String, c: Color, words: String) -> void:
 	if Otherwise.lost(Game.me): return
 	var a: Variant = Game.me.story.target(id)
@@ -235,7 +254,8 @@ func _flag(id: String, c: Color, words: String) -> void:
 		return
 	var q := spot(a.x, a.z)
 	sheet.draw_arc(q, 15 + sin(t * 4.0) * 2, 0, TAU, 24, c, 4)
-	sheet.draw_string(Kit.hand, q + Vector2(18, 20), words, HORIZONTAL_ALIGNMENT_LEFT, -1, 24, c)
+	var wide := Kit.hand.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, 24).x
+	sheet.draw_string(Kit.hand, q + Vector2(18 if q.x + 26 + wide < sheet.size.x else -18 - wide, 20), words, HORIZONTAL_ALIGNMENT_LEFT, -1, 24, c)
 
 
 func _everywhere(ink: Color) -> void:

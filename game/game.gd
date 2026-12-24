@@ -1585,10 +1585,13 @@ func photo() -> void:
 	snap_flash()
 	var hit := ""
 	var far := 5.5
+	var at := Vector3.ZERO
 	for id: String in Story.ODDITIES:
-		if place.things.has(id) and place.things[id].at.distance_to(norb.position) < far and place.clear(norb.position, place.things[id].at + (norb.position - place.things[id].at).limit_length(0.8)):
-			far = place.things[id].at.distance_to(norb.position)
-			hit = id
+		for q: Vector3 in story.sights(id):
+			if q.distance_to(norb.position) < far and place.clear(norb.position, q + (norb.position - q).limit_length(0.8)):
+				far = q.distance_to(norb.position)
+				hit = id
+				at = q
 	var them: Person = null
 	if hit == "" or hit in G.photos and Photos.tex(hit) != null: # he's got that one, so whoever's nearest will do
 		far = 3.6
@@ -1600,7 +1603,7 @@ func photo() -> void:
 	norb.visible = false # he's behind the camera, and it's all white anyway
 	await get_tree().process_frame
 	await get_tree().process_frame
-	var im := Photos.look(stage, place.things[hit].at if hit != "" else them.position if them else norb.position)
+	var im := Photos.look(stage, at if hit != "" else them.position if them else norb.position)
 	norb.visible = true
 	var new := hit != "" and Photos.tex(hit) == null
 	if im:
@@ -1616,8 +1619,10 @@ func photo() -> void:
 			await get_tree().create_timer(2.2, false).timeout
 			if is_instance_valid(them) and them.is_inside_tree() and busy == 0:
 				bark(back, them)
+		if story.now.get("id", "") == "photos": ui.toast("People don't count, for this", story.still_odd(), UI.AMBER)
 	elif hit == "":
 		bark(["Nothing weird. Which is weird.", "A photo of normal. For comparison.", "My thumb. A classic."][randi() % 3])
+		if story.now.get("id", "") == "photos": ui.toast("Something ODDER than that", story.still_odd(), UI.AMBER)
 	elif hit in G.photos:
 		bark("That one never came out. NOW it's come out." if new and im else "I have that one. From the same angle. With the same thumb.")
 	else:
