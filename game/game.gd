@@ -575,6 +575,16 @@ func lock() -> void:
 	ui.prompt.visible = false
 
 
+## And another. If he can walk about, he ought to be able to see where: somebody went through a door and never put the lights on.
+var _black := 0.0
+func _lights_on(dt: float) -> void:
+	_black = _black + dt if busy == 0 and ui.black.color.a > 0.9 and ui.fading > 0.9 and not story._busy_enter and not robot else 0.0
+	if _black < 0.7: return
+	_black = 0.0
+	push_warning("nobody put the lights on: in %s, at %s, %s" % [G.step_id, place.key, story._doing])
+	ui.fade(0.0, 0.4)
+
+
 ## A safety net. If a scene's over and forgot to let go of him, nobody should have to quit to get out of it. Every scene says
 ## something, moves somebody or has a page up long before this runs out.
 var _held := 0.0
@@ -1203,6 +1213,7 @@ func _process(dt: float) -> void:
 	elif norb.speed > 0.0 and route.is_empty() and not norb.has_meta("led"):
 		norb.speed = 0.0
 	_let_go(dt)
+	_lights_on(dt)
 	if busy == 0 and story.now.has("tick"):
 		story.now.tick.call(dt)
 		if norb == null or place == null:
