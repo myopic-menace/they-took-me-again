@@ -15,7 +15,7 @@ const LOOKS := {
 	"Greg": {"skin": "e0b090", "hair": "5a4030", "top": "9ab0b8", "legs": "7a8a92", "tall": 1.0},
 }
 const PLACES := {REALM: {"door": "gate", "zoom": 14.0, "clock": "THE REALM. PARKING UNTIL 5", "notes": [[28, 39, "The gate"], [28, 7, "The castle. It's PALLETS"], [44, 18, "The ring"], [11, 16, "The lists"], [12, 31, "Ye soup"], [28, 20, "The battle"]]}}
-const MEDALS := {"bd_death": ["Best Death", "It's a little gold man, lying DOWN.", "Die well, in the Realm."], "bd_squire": ["Sworn Sword", "It's a foam one. I've sworn it's a REAL one.", "Beat all five in the ring."]}
+const MEDALS := {"bd_death": ["Best Death", "It's a little gold man, lying DOWN.", "Die well, in the Realm."], "bd_bridge": ["None Shall Pass", "Nobody passed. One of them went ROUND.", "Hold the bridge in the Realm against eight in a row."], "bd_squire": ["Sworn Sword", "It's a foam one. I've sworn it's a REAL one.", "Beat all five in the ring."]}
 const CASES := [
 	{"id": "realm", "from": 2, "sticker": "cow", "post": ["BATTLE ENDS", "First casualty in eleven years", "The war in Upper Field is over. It began over a parking space. \"Somebody finally fell down,\" said the King, a dentist. \"It was beautiful. He went on for about four minutes.\" The field will be returned to the cows on Monday."], "title": "The Battle Of Upper Field", "lead": "There's been a WAR on, north of town. Every other weekend. For eleven years. And nobody's been hurt, and nobody's WON. That's not a war. That's a cover up.",
 		"stops": [
@@ -35,6 +35,14 @@ const RING := [
 	["Wizard Keith", 1.08, 0.2, 5, "I CAST \"SWORD\".", "I'm out of spells, son. And breath."],
 	["King Randall", 1.2, 0.28, 5, "Rinse. Then we'll begin.", "You've been flossing."],
 	["Sir Brenda", 1.34, 0.36, 6, "Eleven years, I've been waiting for somebody to try.", "Now THAT got me."]]
+## Who comes over the bridge, after that. They only have to be hit twice. Then there's another one.
+const BRIDGE := [
+	["A Peasant", "I've got turnips to deliver."], ["The Other Peasant", "Did he get past? He's got my turnips."],
+	["A Tax Collector", "It's four percent. It's only FOUR PERCENT."], ["Somebody's Dad", "I'm just looking for the bathroom."],
+	["The Bard", "I'll be doing this in SONG."], ["The Front Of A Horse", "We're a horse."], ["The Back Of A Horse", "He went without me."],
+	["The King's Accountant", "This bridge has never made a penny."], ["A Dragon", "Roar. Mind the wing. It's rented."],
+	["A Man Selling Swords", "Take that. Now, how did it FEEL? Fourteen dollars."], ["Three Goblins, One Coat", "We are one tall man."],
+	["Death", "It's Gary. From the parking."]]
 const TALK := {
 	"King Randall": [[["King Randall", "Hark! And when did you last have a cleaning?"], ["Norb", "I'm a PEASANT."], ["King Randall", "So, never."]], [["King Randall", "Heavy lies the crown. Porcelain lies better. I can do you a deal."]]],
 	"Sir Brenda": [[["Sir Brenda", "I drive the number nineteen. Forty kids. This is how I relax."]], [["Sir Brenda", "Nobody's ever knocked me down. I don't mean here. I mean GENERALLY."], ["Norb", "Is that good?"], ["Sir Brenda", "It gets samey."]]],
@@ -54,7 +62,7 @@ func _init(story: Story) -> void: s = story
 
 
 static func box() -> Dictionary: return Extras.box("bigdays")
-static func medal(id: String) -> bool: return box().get("died", false) if id == "bd_death" else id == "bd_squire" and int(box().get("ring", 0)) >= RING.size()
+static func medal(id: String) -> bool: return box().get("died", false) if id == "bd_death" else int(box().get("bridge", 0)) >= 8 if id == "bd_bridge" else id == "bd_squire" and int(box().get("ring", 0)) >= RING.size()
 static func by(gentle: float, regular: float) -> float: return ConGames.by(gentle, regular)
 static func steps(st: Story) -> Array: return BigDays.new(st)._steps()
 static func u(id: String, name_: String, look := "", more := {}) -> Dictionary: return Places.u(id, name_, look, more)
@@ -284,8 +292,12 @@ func ring() -> void:
 	var b := box()
 	var n := int(b.get("ring", 0))
 	var l := range(mini(n + 1, RING.size())).map(func(i: int) -> String: return "%s%s" % [RING[i][0], "" if i < n else "  (next)"])
+	if n >= 3: l.append("Hold the bridge%s" % ("  (best: %d)" % int(b.get("bridge", 0)) if int(b.get("bridge", 0)) > 0 else ""))
 	var i := await ask(l + ["Not now"])
 	if i < 0 or i >= l.size(): return
+	if n >= 3 and i == l.size() - 1:
+		await bridge()
+		return
 	var q: Array = RING[i]
 	await talk([[q[0], q[4]]])
 	var k := await g.play(Duel.new({"i": i}))
@@ -427,6 +439,29 @@ func _fall() -> void:
 
 # ================================================================ foam
 
+## They come over one at a time, a bit quicker each. Five hits in all, and it's anybody's bridge.
+func bridge() -> void:
+	var b := box()
+	var n := 0
+	var hits := 0
+	var who: Array = BRIDGE.duplicate()
+	who.shuffle()
+	await talk([["King Randall", "It's only a plank, lad. But it's MY plank."], ["Norb", "None shall PASS."], ["King Randall", "Some of them'll need the bathroom."]])
+	while hits < 5:
+		var q: Array = who[n % who.size()]
+		var d := Duel.new({"q": [q[0], 0.84 + 0.05 * minf(n, 14), clampf(n * 0.04, 0.0, 0.4), 2, "", ""], "held": n, "hits": hits, "says": q[1]})
+		var k: float = await g.play(d)
+		hits += d.theirs
+		if k >= 0.5: n += 1
+		if g.robot and n >= 9: break
+	var was := int(b.get("bridge", 0))
+	b["bridge"] = maxi(was, n)
+	Sound.play("win" if n > was else "good")
+	await talk([["Norb", ["The plank's GONE. They've taken the PLANK.", "I let that one past. He looked like he NEEDED to.", "I held it. For a bit. That's all anybody can say about a BRIDGE."].pick_random()]])
+	g.ui.toast("The bridge: %d turned back" % n, "A record. The plank's going to be NAMED after me." if n > was else "Best: %d" % was, UI.AMBER)
+	G.save()
+
+
 class Duel extends Mini:
 	## High, middle or low. Meet it where it's coming, and then there's a moment when they're open.
 	const KEYS := ["g_up", "g_right", "g_down"]
@@ -449,7 +484,9 @@ class Duel extends Mini:
 
 	func auto() -> void: end(1.0)
 
-	func begin() -> void: q = BigDays.RING[int(o.get("i", 0))]
+	func begin() -> void:
+		q = o.get("q", BigDays.RING[int(o.get("i", 0))])
+		out = o.get("says", "")
 
 	func step(dt: float) -> void:
 		if ended or t < 0.9: return
@@ -534,7 +571,10 @@ class Duel extends Mini:
 		for i in 12: draw_circle(a + Vector2(42 + i * 72, 306), 34, Color("5a7a42"))
 		for i in 9: ConGames.body(self, a + Vector2(56 + i * 96, 336 + (sin(t * 6 + i) * 4 if state == 3 else 0.0)), 0.5, Color(["a83a4a", "4a3a8a", "6a4a32", "7a5aa8", "9ab0b8"][i % 5]), Color("d8a888"), Color("5a4030"))
 		draw_colored_polygon(PackedVector2Array([a + Vector2(120, 470), a + Vector2(200, 380), a + Vector2(680, 380), a + Vector2(760, 470)]), Color("a88a5c"))
-		var l: Dictionary = BigDays.LOOKS.get(q[0], {})
+		var l: Dictionary = BigDays.LOOKS.get(q[0], {"dress": ["8a5a3a", "5a7a4a", "7a4a7a", "3a5a8a", "a88a3a", "6a6a72"][absi(q[0].hash()) % 6]})
+		if o.has("held"):
+			middle(a + Vector2(440, 100), "Turned back: %d" % int(o.held), 24, Color("16302a"), Kit.bold)
+			for i in 5: draw_rect(Rect2(a + Vector2(370 + i * 30, 112), Vector2(22, 9)), Color("8a5a2a") if i < 5 - int(o.hits) - theirs else Color(0, 0, 0, 0.2))
 		var lunge := 26.0 if swing > 0.0 else 0.0
 		var me := a + Vector2(330 + lunge * (1 if state != 3 or not whose else -1), 452); var you := a + Vector2(560 - (lunge if whose else -lunge * 0.6 if state == 3 else 0.0), 452)
 		ConGames.norb(self, me, 1.45)
@@ -865,5 +905,7 @@ static func robot(g: Game) -> void:
 	if G.place != REALM: push_error("ROBOT FAILED: the van didn't go")
 	for id: String in ["bd_lists", "bd_soup", "bd_ringboard"]: await g.story.use(id)
 	if box().get("best", {}).size() != 2: push_error("ROBOT FAILED: nothing kept")
+	await BigDays.new(g.story).bridge()
+	if not medal("bd_bridge"): push_error("ROBOT FAILED: the bridge")
 	await g.story.use("bd_vanhome")
 	if G.place != "pudding": push_error("ROBOT FAILED: stuck in the Realm")
