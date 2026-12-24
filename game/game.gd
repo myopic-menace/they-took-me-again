@@ -716,6 +716,7 @@ func play(m: Mini) -> float:
 	m.robot = robot
 	if not robot and not is_page(m): m.hold_on(0.7)
 	ui.over.add_child(m)
+	if ui.black.color.a > 0.0: ui.fade(0.0, 0.4) # whatever led up to it ended in the dark, and this is behind that
 	ui.way_out.visible = not is_page(m)
 	ui.way_out.text = Controls.tidy("%s: a breather, or skip this" % Controls.key("pause"))
 	if not robot and not is_page(m) and not G.did("stuck_tip"): _stuck(m)
