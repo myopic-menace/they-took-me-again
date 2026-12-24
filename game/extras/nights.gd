@@ -275,6 +275,7 @@ static func finish(k: String, slips: int) -> void:
 	on = null
 	g.ui.banner("", Color.WHITE)
 	g.set_hour(6.0)
+	if Hours.whole(): Extras.box("nights")["hour"] = 6.0 # and it's the next morning when he gets home
 	if twist != "" and n >= 2 and at("was_%s_%s" % [k, twist]) == 0:
 		put("was_%s_%s" % [k, twist])
 		G.points += 2
@@ -397,7 +398,7 @@ static func robot(g: Game) -> void:
 			for who: String in g.place.folk.keys():
 				for i in 3: await s.use("@" + who)
 			await s.use("nw_out")
-			if not need.call(G.place == "pudding" and absf(g.hour - 15.0) < 0.1, "the wrong place, or the wrong time, after " + k): return
+			if not need.call(G.place == "pudding" and absf(g.hour - (6.0 if Hours.whole() else 15.0)) < 0.1, "the wrong place, or the wrong time, after " + k): return
 		if g._robot.film != "" and round == 0:
 			for q: Vector3 in [Vector3(40.4, 0, 63.4), Vector3(63.0, 0, 37.4), Vector3(48.6, 0, 48.4)]:
 				g.norb.position = g.place.nearest_free(q)

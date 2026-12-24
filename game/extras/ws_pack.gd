@@ -155,7 +155,7 @@ static func _throw(s: Story) -> void:
 	Sound.play("win")
 	g.ui.toast("FOUND: THE BALL", "Good Boy. It isn't provisional any more.", Color("ff9ad8"))
 	set_up(g.place)
-	g.set_hour(was)
+	if not Hours.whole(): g.set_hour(was) # once days and nights go by, it just stays dark
 	G.save()
 
 
