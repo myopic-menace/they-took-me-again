@@ -144,7 +144,7 @@ static func fit(home: String, r: HsHomes.Fit) -> bool:
 			r.put("hs_in_piano", 4.5, 0.55, 0, {}, "keys", "The piano", "", {"reach": 1.5})
 			r.put("stool", 4.5, 1.4, 0)
 			r.put("hs_in_metronome", 6.0, 0.5, 0, {}, "tick", "A metronome", "Tick. Tick. Tick. It's not counting UP to anything. I asked.")
-			r.put("shelf", 0.35, 1.6, 90, {"of": "books", "n": 3}, "books", "Sheet music", "\"SCALES.\" \"MORE SCALES.\" \"SCALES: THE RECKONING.\"")
+			r.put("shelf", 0.35, 1.2, 90, {"of": "books", "n": 3}, "books", "Sheet music", "\"SCALES.\" \"MORE SCALES.\" \"SCALES: THE RECKONING.\"")
 			r.put("chair", 0.6, 3.6, 90, {}, "wait", "The waiting chair", "It's where the mothers sit. Somebody's scratched \"HOW LONG\" on the arm.")
 			r.put("chair", 0.6, 4.3, 90)
 			r.put("poster", 2.4, 0.07, 0, {"t": "PRACTICE.\nI CAN TELL.", "px": 0.16}, "sign", "A sign", "She CAN tell. I haven't even touched it, and she can tell.")
