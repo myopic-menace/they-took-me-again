@@ -502,14 +502,15 @@ func line_done() -> bool:
 	return _full
 
 
-func ask(options: Array) -> void:
+## `first` is the one that's picked out to begin with.
+func ask(options: Array, first := 0) -> void:
 	_asking = true
 	_asked_at = Time.get_ticks_msec()
 	_options = options
 	talk.visible = true
 	finish_line()
 	talk_more.text = ""
-	_choice = 0
+	_choice = first
 	for c in choices.get_children():
 		c.queue_free()
 	for i in options.size():

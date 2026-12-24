@@ -519,14 +519,13 @@ func _bus() -> void:
 	g.lock()
 	var n := Cases.next(G.follow) if case_id() != "" else {}
 	var want: String = n.get("place", "pudding") if not n.is_empty() else now.place
-	right = 0
-	for i in stops.size():
-		if stops[i][0] == want:
-			right = i
-	var names := stops.map(func(q: Array) -> String: return q[1])
+	var on := stops.map(func(q: Array) -> String: return q[0])
+	if want not in on and want != G.place: want = "east" if want == "bunker" else "pudding" # it doesn't go there, but that's where he'd get off
+	right = maxi(0, on.find(want))
+	var names := stops.map(func(q: Array) -> String: return q[1] + ("  (for what you're tracking)" if q[0] == want else ""))
 	names.append("(Stay here)")
 	await say("Norb", "The Number 9. Everywhere there is. No bathroom.")
-	var i := await g.ask(names)
+	var i := await g.ask(names, right)
 	right = -1
 	g.hush()
 	g.loose()
@@ -1890,7 +1889,7 @@ func _two() -> Array:
 				return
 			await g.talk([["Brad", "What's up, Debunkers! I'm here with a REAL LIFE believer. Buddy, say something crazy."], ["Norb", "Oh, Brad. I'm about to say something ACCURATE."]])}},
 
-	{"id": "paid", "place": "pudding", "back": "diner", "goal": "Collect your wages from Wanda", "at": "@Wanda", "need": ["paid"], "gives": ["cash"], "cast": func() -> void: _brad_booth("asleep"),
+	{"id": "paid", "place": "pudding", "back": "diner", "goal": "Collect your wages from Wanda", "sub": "She's behind the counter, at the diner.", "at": "@Wanda", "need": ["paid"], "gives": ["cash"], "cast": func() -> void: _brad_booth("asleep"),
 		"on": {"@Wanda": func() -> void:
 			await g.talk([["Wanda", "Well, he didn't leave."], ["Norb", "But he's not TALKING."], ["Wanda", "Best eleven dollars I ever spent."], ["Norb", "My first paycheck. I should frame it. I should spend it immediately."]])
 			g.give("cash")
@@ -2110,7 +2109,7 @@ func _three() -> Array:
 			g.loose()
 			done("stack")}},
 
-	{"id": "cow_plan", "place": "farm", "hour": 12.0, "back": "gus", "goal": "Ask Gus how they pick the cows", "at": "@Gus", "need": ["plan"],
+	{"id": "cow_plan", "place": "farm", "hour": 12.0, "back": "gus", "goal": "Ask Gus how they pick the cows", "sub": "He's about the farm somewhere. He's never far from a cow.", "at": "@Gus", "need": ["plan"],
 		"on": {"@Gus": func() -> void:
 			await g.talk([["Norb", "Gus, I've got to get back up there. They've got my mother's Tupperware."], ["Gus", "Barb's? Well, sure they do. She's a generous woman."], ["Norb", "What?"], ["Gus", "What?"],
 				["Gus", "They come for a cow most nights. From the circle in the corn. They only want cows, though. One of 'em's still missin'. Forty Seven."], ["Norb", "Then tonight... I'll be a cow."], ["Gus", "Got half a costume in the barn, from the Christmas play. By my bench."], ["Norb", "Which half?"], ["Gus", "The good half."]])
@@ -2484,7 +2483,7 @@ func _five() -> Array:
 			g.loose()
 			done("glorna")}},
 
-	{"id": "meet_zib", "place": "home", "back": "parlor", "goal": "Go down and meet Zib", "at": "zibdown", "need": ["zib"], "clues": ["zib"],
+	{"id": "meet_zib", "place": "home", "back": "parlor", "goal": "Go down and meet Zib", "sub": "There are stairs. It's a basement. Of COURSE it's a basement.", "at": "zibdown", "need": ["zib"], "clues": ["zib"],
 		"cast": func() -> void:
 			if G.place == "home": g.place.person("Glorna", 64.6, 16.6, 30),
 		"arrive": func(p: String) -> void:

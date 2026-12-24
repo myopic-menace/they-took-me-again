@@ -662,8 +662,8 @@ func talk(lines: Array) -> void:
 	loose()
 
 
-func ask(options: Array) -> int:
-	ui.ask(options)
+func ask(options: Array, first := 0) -> int:
+	ui.ask(options, first)
 	if robot:
 		await _robot.seen("ask")
 		var i := story.robot_pick(options)
