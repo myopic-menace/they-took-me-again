@@ -63,6 +63,7 @@ static func _pocket(p: Place, x: float, z: float, n: int) -> void:
 	var long := ceili(n * BAY) + 1
 	p.ground(a, int(z) + 4, long, 2, Places.ROAD, 7)
 	p.ground(a - 2, int(z) + 6, long + 4, 2, Places.WALK, 13)
+	p.set_meta("lf_pockets", p.get_meta("lf_pockets", []) + [[a, a + long, z]])
 	var gone := {}
 	for i in range(a - 2, a + long + 2):
 		for j in range(4, 9):

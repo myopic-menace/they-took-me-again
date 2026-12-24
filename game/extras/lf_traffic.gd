@@ -205,6 +205,11 @@ static func out_of_sight(g: Game, at: Vector3, by := 150.0) -> bool:
 	return not Rect2(Vector2.ZERO, g.size).grow(by).has_point(g.stage.to_screen(at + Vector3(0, 0.8, 0))) and at.distance_to(g.norb.position) > 15.0
 
 
+## Whether there's a car there.
+static func busy_at(g: Game, at: Vector3) -> bool:
+	return g.life.cars.any(func(c: Dictionary) -> bool: return c.n != null and is_instance_valid(c.n) and c.n.position.distance_to(at) < 3.0)
+
+
 ## A spot on a road near him that he can't see: [leg, how far along]. Most of the time it's one that leads to him.
 static func _somewhere(g: Game) -> Array:
 	var me := Vector2(g.norb.position.x, g.norb.position.z)
@@ -231,6 +236,7 @@ static func _somewhere(g: Game) -> Array:
 
 static func tick(g: Game, dt: float) -> void:
 	var p := g.place
+	Walks.step(g, dt)
 	var me := g.norb.position
 	var folk: Array = [] # whoever's near enough to a road to matter
 	for who: String in p.folk:
