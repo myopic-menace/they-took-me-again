@@ -2461,7 +2461,7 @@ func _six() -> Array:
 				await say("Mrs. Hendershot", "Thirty one years I've watched that house. Every night, one light on. Yours.")
 				await say("Mrs. Hendershot", "I don't sleep so well since Harold. It's nice, knowing somebody else is up.")
 				await say("Norb", "...I didn't know that, Mrs. Hendershot.")
-				await say("Mrs. Hendershot", "Well, you never came over. I had COOKIES. Where do I sign?")
+				await say("Mrs. Hendershot", "Well, you only ever came over to ask me things. I had COOKIES. Where do I sign?")
 				g.hush()
 				g.loose()
 				_sign("@Mrs. Hendershot"),
