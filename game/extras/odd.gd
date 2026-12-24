@@ -1,0 +1,380 @@
+class_name OddJobs
+extends RefCounted
+## Odd jobs. SPOILERS: docs/spoilers/odd-SPOILERS.md
+## Norb hasn't got a job. He's got a card in the window of the Gulp 'n' Go, and now and then somebody puts a slip under it:
+## a couch to move, a bag to pack, a wall to wash. Three slips at a time, one of each. What it pays goes in his purse
+## (purse.gd), and nothing ever needs it. The games themselves are in odd_games.gd.
+##
+## Extras.box("odd"): slip_<kind> (which one's up), wait_<kind> (seconds till there's another), best_<id> (stars, 1 to 3, or
+## 4 for a mess that he was paid for anyway), jobs (how many he's done), met (he's read his own card).
+
+const KINDS := ["couch", "bag", "wash"]
+const TITLE := {"couch": "Something to shift", "bag": "Something to pack", "wash": "Something to wash"}
+const WAIT := 150.0 # seconds of play before there's another slip where the last one was
+const NEWS := {"odd": {"when": ["card", 6], "in": "pudding", "thing": "od_board", "after": ["shop", "book"], "say": ["Odd jobs", "I put a card up outside the Gulp 'n' Go. \"ODD JOBS. ODD IS FINE.\" Somebody's put a slip under it."], "c": "9ad07a"}}
+const MEDALS := {"od_all": ["Self-Employed", "Every wall, every couch and every bag. He hasn't got a boss. He's got TWENTY FOUR.", "Do every odd job on the board."],
+	"od_best": ["Odd Is Fine", "Three stars on the lot. He's put it on the card.", "Do every odd job on the board as well as it can be done."]}
+const HATS := [["od_bag", "The Sack Cap", "It's a paper bag. I folded it. It's got a BRIM. It says \"THANK YOU\" on the inside, to me.", "won"]]
+
+## kind, who wants it done, what's on the slip, the game's own options, what gets said before, and after
+const JOBS := {
+	"c_gus": ["couch", "Gus", "COUCH TO GO IN THE BARN. ONE OF THEM KEEPS STANDING UP FOR THE NEWS.", {"plan": "straight", "c": "8a5a3a"},
+		[["Gus", "It's got to go through to the end. It's for Geraldine."], ["Norb", "You're giving a COW a couch?"], ["Gus", "I'm giving her the use of it."]],
+		[["Gus", "She's looking at it."], ["Norb", "Does she like it?"], ["Gus", "She's looking at it."]]],
+	"c_carl": ["couch", "Carl", "COUCH. THERE'S A CORNER. THERE'S A PLANT IN THE CORNER. MIND PHIL.", {"plan": "ell", "c": "4a7a5a"},
+		[["Carl", "There's one corner. I'd have moved the plant, only he's settled."], ["Norb", "The plant's called PHIL?"], ["Carl", "He came with it."]],
+		[["Carl", "That's lovely, that. That's the same distance from the wall at both ends."], ["Norb", "You MEASURED it?"], ["Carl", "I haven't yet."]]],
+	"c_wanda": ["couch", "Wanda", "COUCH, BACK ROOM. PLEASE NOTE THE VASE.", {"plan": "ess", "c": "c84a5a"},
+		[["Wanda", "It's for the back room, hon. I've been on my feet since 1988."], ["Norb", "What's wrong with the vase?"], ["Wanda", "Nothing. That's what I'd like you to note."]],
+		[["Wanda", "Look at that. I could sit down."], ["Norb", "ARE you going to sit down?"], ["Wanda", "Oh, I shouldn't think so, hon."]]],
+	"c_ida": ["couch", "Mrs. Hendershot", "ONE SETTEE. THE CAT IN THE HALL IS NOT TO BE DISTURBED. IT IS NOT MY CAT.", {"plan": "stairs", "c": "a88aa8"},
+		[["Mrs. Hendershot", "You'll go round the cat, Norbert."], ["Norb", "Whose cat IS it?"], ["Mrs. Hendershot", "I haven't liked to ask it."]],
+		[["Mrs. Hendershot", "Very good. It'll want to go back next week."], ["Norb", "WHY?"], ["Mrs. Hendershot", "So that I can see if I miss it."]]],
+	"c_gary": ["couch", "Gary", "COUCH, TWO DOORWAYS. SECURITY WILL BE PRESENT (ME).", {"plan": "doors", "c": "4a5a7a"},
+		[["Gary", "Two doorways. I've stood in them both. They're the same width as each other."], ["Norb", "And the couch?"], ["Gary", "I didn't stand in the couch."]],
+		[["Gary", "I'll sign for that."], ["Norb", "You're signing for your OWN couch."], ["Gary", "Somebody's got to."]]],
+	"c_quill": ["couch", "Ms. Quill", "ONE READING COUCH, THROUGH THE POTTERY. THERE ARE TEN. THERE SHOULD STILL BE TEN.", {"plan": "museum", "c": "7a6a4a"},
+		[["Ms. Quill", "It's an exhibition of vases, Norbert. We've had one visitor."], ["Norb", "What did they think?"], ["Ms. Quill", "It was the man delivering the vases."]],
+		[["Ms. Quill", "People can sit, and look at the pottery."], ["Norb", "Or read a book?"], ["Ms. Quill", "One thing at a time."]]],
+	"c_steve": ["couch", "Regular Steve", "HELLO. I HAVE A COUCH, LIKE EVERYBODY. IT IS AT THE WRONG END OF MY HOUSE.", {"plan": "u", "c": "7a8a9a"},
+		[["Regular Steve", "It is a long way round. I had the house done that way."], ["Norb", "On PURPOSE?"], ["Regular Steve", "I was asked if I wanted a hall. I said how much hall is regular."]],
+		[["Regular Steve", "Now I'll sit on it, for the time that people do."], ["Norb", "How long's THAT?"], ["Regular Steve", "I was hoping you'd know."]]],
+	"c_brad": ["couch", "Brad", "need a couch in the bathroom, don't make it weird", {"plan": "bath", "c": "c8a84a"},
+		[["Brad", "Okay, so it's going in the bathroom."], ["Norb", "WHY'S it going in the bathroom?"], ["Brad", "Because I've got a TV in the bathroom. There's a perfectly rational explanation, Norbert. That was it."]],
+		[["Brad", "See? Totally normal."], ["Norb", "You can't open the DOOR now."], ["Brad", "I can open it a bit."]]],
+	"b_steve": ["bag", "Regular Steve", "MY WEEKLY SHOPPING. IT IS THE SAME AS LAST WEEK. IT IS THE SAME AS EVERYBODY'S.", {"list": ["can", "can", "can", "can", "can", "can", "can", "can", "bread", "bread", "chips", "milk", "milk", "eggs"]},
+		[["Regular Steve", "I've got a list. It says \"groceries\"."], ["Norb", "That's eight cans of BEANS."], ["Regular Steve", "Is it more than eight? I can put one in the car for next time."]],
+		[["Regular Steve", "Thank you. I'll carry it in the arms that I have."]]],
+	"b_ida": ["bag", "Mrs. Hendershot", "GROCERIES. TWO BAGS OF CAT LITTER. NO REMARKS.", {"list": ["litter", "litter", "peach", "peach", "peach", "peach", "cake", "milk", "jar", "jar", "eggs"]},
+		[["Mrs. Hendershot", "Not one word, Norbert."], ["Norb", "You haven't GOT a cat."], ["Mrs. Hendershot", "That was five words."]],
+		[["Mrs. Hendershot", "It's for the driveway. It's the best thing there is, for ice."], ["Norb", "There hasn't BEEN any ice."], ["Mrs. Hendershot", "You see? It's very good."]]],
+	"b_gus": ["bag", "Gus", "EGGS. DON'T TELL THE HENS.", {"list": ["eggs", "eggs", "eggs", "eggs", "eggs", "milk", "milk", "melon", "bread", "bread", "noodle"]},
+		[["Norb", "You've got CHICKENS, Gus. You've got about thirty."], ["Gus", "They're having a week off."], ["Norb", "And the milk?"], ["Gus", "I don't like to ask twice in one day."]],
+		[["Gus", "If anybody with feathers stops you, that's a bag of nails."]]],
+	"b_brad": ["bag", "Brad", "party stuff. it's a party of like a lot of people. not just me", {"list": ["soda", "soda", "soda", "soda", "soda", "chips", "chips", "chips", "noodle", "noodle"]},
+		[["Norb", "Who's coming to the party?"], ["Brad", "Loads of people. It's more of an online thing. They bring their own."], ["Norb", "So this is all for YOU."], ["Brad", "It's for the EVENT."]],
+		[["Brad", "...You can come, if you want. It's just me and the chips."], ["Norb", "I'm busy. I'm REALLY busy. What time?"]]],
+	"b_gary": ["bag", "Gary", "SUPPLIES. ONE BAG. I NEED THE OTHER HAND FREE.", {"list": ["bulb", "bulb", "bulb", "bulb", "bulb", "can", "can", "can", "roll", "roll", "stick", "turkey"]},
+		[["Gary", "One bag. The other hand's for the flashlight."], ["Norb", "What are all the BULBS for?"], ["Gary", "The flashlight."]],
+		[["Gary", "Good, tight bag. If you ever want to work in a mall, don't. There's only one of us, and it's me."]]],
+	"b_carl": ["bag", "Carl", "FIVE PIZZAS, FLAT. THEY'VE GOT TO STAY FLAT.", {"list": ["pizza", "pizza", "pizza", "pizza", "pizza", "soda", "soda", "cake", "peach", "peach", "jar"]},
+		[["Carl", "It's hole five. The windmill's gone. I thought, what else is round?"], ["Norb", "You're making a windmill out of PIZZA?"], ["Carl", "Only the sails."]],
+		[["Carl", "They've gone in lovely. That's a shame, really, I'll have to take them out again."]]],
+	"b_lou": ["bag", "Lonesome Lou", "THIS ONE GOES OUT TO WHOEVER'S ON THE REGISTER. HEAVY ON THE BREAD.", {"list": ["stick", "stick", "bread", "bread", "turkey", "jar", "jar", "jar", "eggs", "eggs", "can"]},
+		[["Lonesome Lou", "That's a long, long bread, friends. It's coming up on the belt now."], ["Norb", "Who are you talking to?"], ["Lonesome Lou", "I've been on my own a good while."]],
+		[["Lonesome Lou", "And that was \"One Bag\", by Norbert. We'll be hearing more from him."], ["Norb", "...WILL we?"]]],
+	"b_mom": ["bag", "Mom", "Norbert, it's your groceries. You can pack them yourself this once. Mom x", {"list": ["chips", "chips", "soda", "soda", "soda", "pizza", "pizza", "cereal", "bulb", "peach", "bread"]},
+		[["Mom", "It's all yours, sweetheart. There's a peach in there."], ["Norb", "I didn't ask for a PEACH."], ["Mom", "No, you didn't, did you?"]],
+		[["Norb", "You're PAYING me? For packing my own chips?"], ["Mom", "Well, you did it very nicely."], ["Mom", "Don't sit on the peach."]]],
+	"w_dot": ["wash", "Dot", "SIDE WALL WANTS A WASH. YOU CAN'T READ IT. I'D LIKE TO KNOW WHAT I'M ADVERTISING.", {"wall": "dot", "found": "It's an advertisement for what's in there NOW. It's the same PRICE."},
+		[["Dot", "There's writing under there. It was here before I was."], ["Norb", "What does it say?"], ["Dot", "It says \"wash me\". That's a newer one."]],
+		[["Dot", "\"Some cold.\" Well. At least they were honest."]]],
+	"w_wanda": ["wash", "Wanda", "BACK OF THE DINER, HON. IT'S GOT A SMELL. IT'S NOT THE PIE.", {"wall": "wanda", "found": "There's a doctor on it. He's having the third PIE."},
+		[["Wanda", "My aunt had something painted back there. Nobody remembers what."], ["Norb", "Somebody ALWAYS remembers. They're just not talking."], ["Wanda", "She ran out of wall, hon. That's all I know."]],
+		[["Wanda", "Well, I'm not putting it back to a nickel."]]],
+	"w_quill": ["wash", "Ms. Quill", "THE NORTH WALL OF THE LIBRARY. QUIETLY.", {"wall": "quill", "found": "That's not a slogan. That's an ORDER."},
+		[["Ms. Quill", "Could you do it quietly?"], ["Norb", "It's a PRESSURE WASHER."], ["Ms. Quill", "Could you do it quietly for a pressure washer?"]],
+		[["Ms. Quill", "The first librarian painted that herself. She only lent out four books."], ["Norb", "In a YEAR?"], ["Ms. Quill", "She got them all back, though."]]],
+	"w_dale": ["wash", "Sheriff Buckley", "OUTSIDE WALL. THERE'S AN OLD POSTER. I'VE BEEN MEANING TO FOLLOW IT UP.", {"wall": "dale", "found": "It wasn't a poster of a CRIMINAL. It was a job."},
+		[["Sheriff Buckley", "There's a WANTED on there, under the moss. It's an open case."], ["Norb", "Since WHEN?"], ["Sheriff Buckley", "Since before me. I'd sure like to bring somebody in for it."]],
+		[["Sheriff Buckley", "Well, I'll be. That's how I got here. I saw that wall."], ["Norb", "So you're the GUY."], ["Sheriff Buckley", "I've closed it, then. That's four this year."]]],
+	"w_carl": ["wash", "Carl", "WALL BY HOLE NINE. PEOPLE KEEP HITTING IT. I'D LIKE IT TO BE A NICER WALL.", {"wall": "carl", "found": "It's a hole. It's PAINTED. How many people have aimed at that?"},
+		[["Carl", "It's a good wall. It's only that it's never been looked after."], ["Norb", "There's about two hundred DENTS in it. They're all in the same place."], ["Carl", "Are they? That's good shooting."]],
+		[["Carl", "Oh, that's my dad's. He did love a joke. He never told anybody it was one."]]],
+	"w_gary": ["wash", "Gary", "MALL, LOADING DOCK. THERE'S A FACE ON THE WALL. I DON'T LIKE HOW IT'S LOOKING AT ME.", {"wall": "gary", "found": "It's GARY. It's Gary with FIVE different mustaches."},
+		[["Gary", "There's an eye, by the drainpipe. It follows you."], ["Norb", "ALL eyes follow you, Gary. That's what they're FOR."]],
+		[["Gary", "1985, 1986, 1987... I'd forgotten 1987."], ["Norb", "What happened in 1988?"], ["Gary", "They ran out of paint. I kept the mustache in case."]]],
+	"w_gus": ["wash", "Gus", "NORTH SIDE OF THE BARN. THERE'S A COW UNDER THERE. A PAINTED ONE.", {"wall": "gus", "found": "It's a wanted poster for a COW. It's got the wrong number of legs."},
+		[["Gus", "My granddad painted it. So folks'd know who to bring back."], ["Norb", "Did it work?"], ["Gus", "They brought back everybody else's."]],
+		[["Gus", "Five legs. He always said that one was the tail. We never liked to say."]]],
+	"w_mom": ["wash", "Mom", "The side of the garage, sweetheart. Take your time over it. Mom x", {"wall": "mom", "found": "That's MINE. I did that. I was SIX. I'd got the lights right and EVERYTHING."},
+		[["Mom", "It's only the garage, Norbert. It's gone a bit green."], ["Norb", "I'm a PROFESSIONAL. I'll be the judge of how green it is."], ["Mom", "Go gently at the bottom. It's only chalk paint."]],
+		[["Norb", "You never painted OVER it."], ["Mom", "Well, no. I had the ladder out once."], ["Mom", "You'd put your hat on me. In the picture. I've always liked that."], ["Norb", "...That's so they couldn't read your MIND."], ["Mom", "I know, sweetheart."]]]}
+const AGAIN := {"couch": ["It's got to go back. I've changed my mind. It was better there. I THINK it was.", "It's the same couch. It's a new CARPET. Nobody moves twice for a carpet, I said. They're moving twice.", "They've sat on it. They've had a think. It's facing the wrong WAY."],
+	"bag": ["It's the same groceries. They've EATEN the other ones.", "Same list as before. I know this list. I've SEEN this list. I'm going to pack it better.", "They asked for me. By NAME. Well, by \"him\"."],
+	"wash": ["It's gone green again. It's a wall. It's OUTSIDE.", "There's been weather. There's been a BIRD. I'm needed.", "It's the same wall, and I've got a fresh tank, and I know where the WINDOW is."]}
+const PAID := ["It's a mess. They paid me ANYWAY. I think it was to stop.", "It's done. Nobody said it was GOOD. Somebody said \"oh\".", "That's a good job, that. I'd have had ME back.", "PERFECT. They don't make them like me. There was only the one."]
+const PAY := [4, 8, 11, 15] # by stars
+const FIRST := 5 # and that much more the first time
+
+
+static func box() -> Dictionary:
+	return Extras.box("odd")
+
+
+static func at(k: String) -> int:
+	return int(box().get(k, 0))
+
+
+static func put(k: String, n := 1) -> void:
+	box()[k] = n
+
+
+static func of(kind: String) -> Array:
+	return JOBS.keys().filter(func(k: String) -> bool: return JOBS[k][0] == kind)
+
+
+static func done() -> int:
+	return JOBS.keys().filter(func(k: String) -> bool: return at("best_" + k) > 0).size()
+
+
+static func stars(k: String) -> int:
+	return at("best_" + k) % 4
+
+
+static func medal(id: String) -> bool:
+	return id == "od_all" and done() == JOBS.size() or id == "od_best" and JOBS.keys().all(func(k: String) -> bool: return stars(k) == 3)
+
+
+static func hat(which: String, m: Kit.Mesher, y: float) -> bool:
+	if which != "od_bag": return false
+	var c := Color("c8a070")
+	m.box(Vector3(0, y + 0.09, 0), Vector3(0.36, 0.2, 0.34), c, 15).box(Vector3(0, y + 0.0, 0.02), Vector3(0.52, 0.03, 0.5), c.darkened(0.12), 15).box(Vector3(0, y + 0.03, 0), Vector3(0.38, 0.05, 0.36), Color("3a6a4a"))
+	return true
+
+
+static func ready() -> bool:
+	return G.did("files") and G.special == "" and G.hero == "Norb" and Pace.open("odd")
+
+
+## What he did before anybody thought to pay him for it.
+static func owed() -> int:
+	var n := 0
+	for k: String in Nights.ORDER: if Nights.at("paid_" + k) == 0: n += Nights.stars(k) * Nights.WAGE
+	for k: String in HmSits.SITS: if Homes.at("paid_" + k) == 0: n += HmSits.stars(k) * HmSits.WAGE
+	return n
+
+
+## Which slip of that kind is up, or "".
+static func slip(kind: String) -> String:
+	if float(box().get("wait_" + kind, 0.0)) > 0.0: return ""
+	var k := str(box().get("slip_" + kind, ""))
+	if JOBS.has(k): return k
+	var all := of(kind)
+	var fresh := all.filter(func(q: String) -> bool: return at("best_" + q) == 0)
+	if fresh.is_empty(): fresh = all.filter(func(q: String) -> bool: return q != str(box().get("last_" + kind, "")))
+	k = fresh[0] if done() < 3 else fresh.pick_random() # an easy one of each to begin with
+	box()["slip_" + kind] = k
+	return k
+
+
+static func tick(_g: Game, dt: float) -> void:
+	for k: String in KINDS:
+		var w := float(box().get("wait_" + k, 0.0))
+		if w > 0.0: box()["wait_" + k] = maxf(0.0, w - dt)
+
+
+static func people(p: Place) -> void:
+	if p.key == "pudding" and ready() and not p.things.has("od_board"): p.put("od_board", 35.7, 61.6, 0, {}, {"id": "od_board", "name": "Norb's card", "free": true, "reach": 1.7})
+
+
+static func wants(id: String) -> bool:
+	return id == "od_board" and (at("met") == 0 or KINDS.any(func(k: String) -> bool: return slip(k) != "" and at("best_" + slip(k)) == 0))
+
+
+static func verb(id: String) -> String:
+	return "" if id != "od_board" else "Read it" if at("met") == 0 else "Look at the slips"
+
+
+static func use(s: Story, id: String) -> bool:
+	if id != "od_board": return false
+	if at("met") == 0:
+		await Workshop.say(s, [["Norb", "\"ODD JOBS. ODD IS FINE. ASK FOR NORBERT. NO MORNINGS.\""], ["Norb", "That's my card. That's been up since MARCH. It's had one reply, and it was the gas bill."], ["Norb", "...There's slips under it. There's THREE. With MONEY on them."],
+			["Norb", "I'm not getting a JOB. I want that understood. A job's every day. This is only NOW and THEN."]])
+		put("met")
+		var back := owed()
+		if back > 0:
+			await Workshop.say(s, [["Norb", "And there's an ENVELOPE. \"FOR ALL THE NIGHTS, AND THE HOUSES. WE HAD A WHIP ROUND. YOU NEVER ASKED.\""], ["Norb", "You're supposed to ASK?"]])
+			Purse.earn(s.g, back, "Back pay. Everybody chipped in. There's a button in there too.")
+			for k: String in Nights.ORDER: if Nights.stars(k) > 0: Nights.put("paid_" + k)
+			for k: String in HmSits.SITS: if HmSits.stars(k) > 0: Homes.put("paid_" + k)
+	var up := KINDS.map(func(k: String) -> String: return slip(k))
+	if up.all(func(k: String) -> bool: return k == ""):
+		s.g.bark("Nothing. The town's couches are all where it WANTS them. Somebody'll change their mind.")
+		return true
+	var m := Slips.new({"up": up})
+	await s.g.play(m)
+	if m.chosen != "": await work(s, m.chosen)
+	return true
+
+
+## Whoever wants it done will tell him so.
+static func chat(s: Story, who: String) -> Array:
+	if not ready() or at("met") == 0 or not s.g.can_hurry(): return []
+	for kind: String in KINDS:
+		var k := slip(kind)
+		if k != "" and JOBS[k][1] == who: return [["Do that odd job", func() -> void: await OddJobs.work(s, k)]]
+	return []
+
+
+static func work(s: Story, k: String) -> void:
+	var g := s.g
+	var j: Array = JOBS[k]
+	var kind: String = j[0]
+	var first := at("best_" + k) == 0
+	if first: await Workshop.say(s, j[4])
+	else: await Workshop.say(s, [["Norb", AGAIN[kind].pick_random()]])
+	var opts: Dictionary = j[3].duplicate()
+	opts["who"] = j[1]
+	g.lock()
+	await g.ui.fade(1.0, 0.3)
+	var m: Mini = OddGames.Couch.new(opts) if kind == "couch" else OddGames.Bag.new(opts) if kind == "bag" else OddGames.Wash.new(opts)
+	g.ui.fade(0.0, 0.3)
+	var n := clampi(int(await g.play(m)), 0, 3)
+	g.loose()
+	put("best_" + k, 4 if n == 0 and first else at("best_" + k) if n < stars(k) or n == 0 else n)
+	put("jobs", at("jobs") + 1)
+	box()["last_" + kind] = k
+	box().erase("slip_" + kind)
+	box()["wait_" + kind] = WAIT
+	if first or n > 1: await Workshop.say(s, j[5] if first and n > 0 else [["Norb", PAID[n]]])
+	Purse.earn(g, PAY[n] + (FIRST if first else 0), "★".repeat(n) + "☆".repeat(3 - n) + "  " + PAID[n])
+	G.points += 1 + (2 if first else 0)
+	if done() == JOBS.size() and "od_bag" not in G.owned: await s._new_hat("od_bag")
+	G.save()
+
+
+static func play(w: String) -> Mini:
+	if w == "od_slips":
+		put("best_c_gus", 2)
+		return Slips.new({"up": ["c_gus", "b_ida", "w_dale"]})
+	if w.begins_with("od_couch"): return OddGames.Couch.new({"plan": OddGames.Couch.PLANS.keys()[int(w.substr(8))], "who": "Gus"})
+	if w.begins_with("od_bag"): return OddGames.Bag.new(JOBS[of("bag")[int(w.substr(6))]][3].merged({"show": 1}))
+	if w.begins_with("od_wash"): return OddGames.Wash.new(JOBS[of("wash")[int(w.substr(7))]][3].merged({"show": 1}))
+	return null
+
+
+class Slips extends Workshop.Paper:
+	## His card, and what's under it.
+	var chosen := ""
+	var n := 0
+	var no := 0.0
+
+	func _init(options := {}) -> void:
+		super(options)
+		page_only = true
+
+	func begin() -> void:
+		while n < 2 and o.up[n] == "": n += 1
+
+	func auto() -> void:
+		chosen = o.up[n]
+		end(1.0)
+
+	func step(dt: float) -> void: no -= dt
+
+	func card(i: int) -> Rect2:
+		return Rect2(area.position + Vector2(16 + i * 292, 176), Vector2(264, 322))
+
+	func _input(e: InputEvent) -> void:
+		if ended or t < 0.2: return
+		var was := n
+		if e.is_action_pressed("g_right"): n = posmod(n + 1, 3)
+		elif e.is_action_pressed("g_left"): n = posmod(n - 1, 3)
+		elif e.is_action_pressed("g_back") or e.is_action_pressed("g_pause"): end(0.0)
+		elif e is InputEventMouseMotion: for i in 3: if card(i).has_point(mouse_at(e)): n = i
+		elif Mini.pressed(e):
+			if e is InputEventMouseButton and not card(n).has_point(mouse_at(e)): return
+			if o.up[n] != "":
+				chosen = o.up[n]
+				Sound.play("paper")
+				end(1.0)
+			else:
+				no = 0.5
+				Sound.play("bonk", -8.0)
+		else: return
+		if was != n: Sound.play("pick", -10.0)
+		get_viewport().set_input_as_handled()
+
+	func _draw() -> void:
+		grow()
+		draw_rect(Rect2(Vector2.ZERO, size), Color(0, 0, 0, 0.66))
+		draw_rect(area.grow(18), Color("4a5a50"))
+		draw_rect(area.grow(4), Color("a88a60"))
+		for i in 60: draw_circle(area.position + Vector2((i * 173) % 880, (i * 97) % 540), 2.0, Color(0.3, 0.18, 0.08, 0.25))
+		var top := Rect2(area.position + Vector2(200, 10), Vector2(480, 148))
+		sheet(top, Color("fff6c8"))
+		middle(Vector2(top.get_center().x, top.position.y + 50), "ODD JOBS", 40, Color("8a2a2a"), Kit.hand)
+		middle(Vector2(top.get_center().x, top.position.y + 86), "ODD IS FINE. ASK FOR NORBERT.", 25, INK, Kit.hand)
+		middle(Vector2(top.get_center().x, top.position.y + 120), "NO MORNINGS.", 25, INK, Kit.hand)
+		text(area.position + Vector2(708, 40), "He's got $%d" % Purse.cash(), 22, Color("2a1a0a"), Kit.bold)
+		text(area.position + Vector2(8, 40), "%d of %d done" % [OddJobs.done(), OddJobs.JOBS.size()], 22, Color("2a1a0a"), Kit.bold)
+		for i in 3:
+			var r := card(i)
+			if i == n: r.position.x += sin(t * 60.0) * 5.0 * maxf(0.0, no)
+			if o.up[i] == "":
+				draw_rect(r, Color(0, 0, 0, 0.12))
+				if i == n: draw_rect(r.grow(4), UI.AMBER, false, 3.0)
+				hand(r.position + Vector2(24, 140), "(Nothing here. Somebody'll want something %s by and by.)" % ["shifted", "packed", "washed"][i], 22, Color("3a2414"), 216)
+				continue
+			var k: String = o.up[i]
+			var j: Array = OddJobs.JOBS[k]
+			if i == n: draw_rect(r.grow(7), UI.AMBER)
+			sheet(r, [Color("f6f0dc"), Color("cfe4f0"), Color("e4f0c8")][i])
+			draw_circle(r.position + Vector2(132, 12), 6.0, Color("b8443a"))
+			hand(r.position + Vector2(18, 48), OddJobs.TITLE[j[0]], 25, Color("8a2a2a"), 236)
+			hand(r.position + Vector2(18, 84), j[2], 21, INK, 232)
+			hand(r.position + Vector2(18, 262), "signed, " + (j[1] as String), 19, Color("4a4a5a"), 232)
+			var got := OddJobs.stars(k)
+			if OddJobs.at("best_" + k) == 0: hand(r.position + Vector2(18, 298), "$%d to $%d" % [OddJobs.PAY[1] + OddJobs.FIRST, OddJobs.PAY[3] + OddJobs.FIRST], 24, Color("2a6a3a"), 232)
+			else:
+				hand(r.position + Vector2(18, 298), "$%d to $%d" % [OddJobs.PAY[1], OddJobs.PAY[3]], 24, Color("2a6a3a"), 140)
+				for q in 3: _star(r.position + Vector2(166 + q * 30, 292), 11.0, q < got)
+
+	func _star(c: Vector2, r: float, on: bool) -> void:
+		var pts := PackedVector2Array()
+		for i in 10: pts.append(c + Vector2.from_angle(-PI / 2 + i * PI / 5) * (r if i % 2 == 0 else r * 0.45))
+		draw_colored_polygon(pts, Color("d89a2a") if on else Color(0, 0, 0, 0.15))
+
+
+static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
+	return OddProps.prop(kind, m, o)
+
+
+static func robot(g: Game) -> void:
+	var s := g.story
+	var need := func(ok: bool, what: String) -> bool:
+		if not ok: push_error("ROBOT FAILED the odd jobs: " + what)
+		return ok
+	while s.now.get("id", "") != "after" or g.busy > 0: await g.get_tree().process_frame
+	box().clear()
+	Extras.box("purse").clear()
+	Extras.box("nights").clear()
+	Extras.box("homes").clear()
+	Nights.put("stars_farm", 2)
+	need.call(owed() == 16, "owed the wrong amount")
+	await g.go("pudding", "gulp")
+	g.ui.fade(0.0, 0.0)
+	if not need.call(g.place.things.has("od_board") and wants("od_board"), "no card"): return
+	var q: Dictionary = g.place.things["od_board"]
+	var way := g.place.path(g.place.nearest_free(g.norb.position), q.at)
+	if not need.call(not way.is_empty() and way[-1].distance_to(q.at) < 1.8, "can't get to the card"): return
+	if g._robot.film != "":
+		g.norb.position = g.place.nearest_free(q.at + Vector3(0.9, 0, 1.0))
+		g.place.enter(g.norb.position)
+		await g._robot.snap("card")
+	for plan: String in OddGames.Couch.PLANS: # it starts in the clear, and it's not there already
+		var c := OddGames.Couch.new({"plan": plan, "who": "Gus"})
+		g.ui.over.add_child(c)
+		await g.get_tree().process_frame
+		need.call(c.hits(c.a, c.b) == 0 and not c.home(), "a couch that starts in a wall: " + plan)
+		c.queue_free()
+	for i in 8:
+		for kind: String in KINDS:
+			box().erase("wait_" + kind)
+			var k := slip(kind)
+			if i == 0: # off his card, by hand. After that it's quicker to be told
+				for o: String in KINDS: if o != kind: box()["wait_" + o] = 9.0
+				await s.use("od_board")
+				for o: String in KINDS: if o != kind: box().erase("wait_" + o)
+			else: await work(s, k)
+			print("GADGET ", k, ": ", at("best_" + k), " stars, $", Purse.cash())
+			if not need.call(g.busy == 0, "still busy after " + k): return
+			if not need.call(at("best_" + k) > 0 and slip(kind) == "", "it's still up: " + k): return
+	need.call(medal("od_all") and "od_bag" in G.owned, "never did them all: %d" % done())
+	need.call(Purse.cash() >= 24 * 9 and Purse.cash() <= 24 * 20 + 16 and owed() == 0, "paid wrong: %d" % Purse.cash())
+
+
+static func _one(s: Story, kind: String) -> void:
+	box().erase("wait_" + kind)
+	await work(s, slip(kind))

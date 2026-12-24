@@ -155,6 +155,7 @@ float fogged() {
 
 // Past the edge of the map things go off into the dark.
 void fade_out(inout vec3 paint, inout vec3 light) {
+	if (world_at.y > 500.0) return; // a small game, with a world of its own
 	vec2 past = max(vision_rect.xy - world_at.xz, world_at.xz - vision_rect.xy - vision_rect.zw);
 	float left = 1.0 - clamp(length(max(past, vec2(0.0))) / 12.5, 0.0, 1.0);
 	float gone = (1.0 - left * left) * far_off.a; // quick at first, so that the edge can be told
