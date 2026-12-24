@@ -240,7 +240,7 @@ class Page extends Mini:
 		draw_rect(Rect2(Vector2.ZERO, size), Color(0, 0, 0, 0.8))
 		var on := 1.0 - pow(1.0 - clampf(t * 4.0, 0.0, 1.0), 3.0)
 		var q: Array = all[at_]
-		var it: Array = Post.LIST[q[0]]
+		var it: Array = Plus.paper(q[0], Post.LIST[q[0]])
 		var h := absi((q[0] as String).hash())
 		var r := Rect2(size / 2 - Vector2(440, 364) + Vector2(0, (1.0 - on) * 80.0 + (1.0 - turned) * 6.0), Vector2(880, 690))
 		draw_rect(Rect2(r.position + Vector2(8, 10), r.size), Color(0, 0, 0, 0.45))
