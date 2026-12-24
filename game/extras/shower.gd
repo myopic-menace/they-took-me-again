@@ -318,7 +318,7 @@ func _steps() -> Array:
 	{"id": "sh_dry", "aside": true, "no_cases": true, "place": "pudding", "spot": "porch", "turn": 90.0, "hour": 21.6, "title": ["TWO HOURS LATER. THERE'S NO HOT WATER LEFT ON SPOON LANE.", "Squeaky"], "goal": "See what the noise is", "sub": "There's people in the street. They've brought CHAIRS.", "at": "@Mrs. Hendershot", "need": ["sh_done"],
 		"cast": func() -> void:
 			if G.place != "pudding": return
-			for q: Array in [[MOM, 12.9, 35.4, 220], ["Mrs. Hendershot", 14.0, 38.2, 320], ["Regular Steve", 12.4, 38.8, 0], ["Sheriff Buckley", 15.6, 38.0, 310], ["Ms. Quill", 10.6, 38.6, 30], ["Kiran", 9.2, 38.0, 40]]: g.place.person(q[0], q[1], q[2], q[3], "cheer" if q[0] == "Regular Steve" else "stand"),
+			for q: Array in [[MOM, 12.9, 34.9, 220], ["Mrs. Hendershot", 14.0, 38.2, 320], ["Regular Steve", 12.4, 38.8, 0], ["Sheriff Buckley", 15.6, 38.0, 310], ["Ms. Quill", 10.6, 38.6, 30], ["Kiran", 9.2, 38.0, 40]]: g.place.person(q[0], q[1], q[2], q[3], "cheer" if q[0] == "Regular Steve" else "stand"),
 		"run": func() -> void:
 			g.norb.wear(Game.norb_look())
 			g.ui.fade(0.0, 0.9)

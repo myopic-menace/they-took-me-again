@@ -103,7 +103,7 @@ static func tick(g: Game, dt: float) -> void:
 			return
 		_go(g, dt)
 		return
-	if g.robot or not free_(g): return
+	if g.robot or not free_(g) or Pace.hush(g.story): return
 	if not box().has("next"): box()["next"] = G.seconds + 70.0
 	if G.seconds < float(box().next) or g.ui.toasts.get_child_count() > 0: return
 	box()["next"] = G.seconds + randf_range(250.0, 420.0)

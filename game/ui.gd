@@ -844,13 +844,23 @@ func quiet() -> void:
 
 
 var fading := 0.0 # where it's going
+var _dimming: Tween
+var _fades := 0 # how many there have been: only the last one says how dark it is
 
 func fade(to: float, secs := 0.5, c := Color.BLACK) -> void:
 	fading = to
+	_fades += 1
+	var mine := _fades
 	black.color = Color(c, black.color.a)
 	var t := create_tween()
-	t.tween_property(black, "color:a", to, secs)
+	t.tween_method(func(a: float) -> void: if mine == _fades: black.color.a = a, black.color.a, to, secs)
+	_dimming = t
 	await t.finished
+
+
+## Whether it's getting dark, or is: something's over, or he's on his way out.
+func going_dark() -> bool:
+	return fading > 0.9 and (_dimming != null and _dimming.is_running() or black.color.a > 0.9)
 
 
 ## A few words on black, or under a painting.

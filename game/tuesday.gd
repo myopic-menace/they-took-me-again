@@ -76,7 +76,7 @@ func _set_up() -> void:
 		p.things["lo_balloon"]["node"].show()
 	if d in [2, 3, 4, 5]: _put("Ms. Quill", 57.4, 44.9, 160, "cower")
 	if d == 4: _put("Kiran", 57.2, 36.9, 0)
-	if d == 5: _put("Mom", 13.0, 35.5, 0)
+	if d == 5: _put("Mom", 13.0, 34.9, 0)
 	if G.did("lo_w_car"): _sink()
 	if G.did("lo_w_tache"): _thing("lo_tache", "lo_tache", 96.5, 29.5)
 	p._mark_paths()

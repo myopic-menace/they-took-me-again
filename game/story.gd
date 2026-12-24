@@ -26,6 +26,7 @@ var steps: Array = []
 var now := {}
 var _busy_enter := false
 var _leaving := false
+var arriving := false # the next step's here, and he's on his way to where it begins
 var parting := false # it's all done, and the scene's fading out: too late to press anything
 var _been := {} # where he's been since the game was started
 var picks: Array = []
@@ -62,6 +63,9 @@ func _all() -> void:
 ## The main story, or the Christmas one.
 func tell(which: String) -> void:
 	G.special = which
+	_doing = ""
+	parting = false
+	arriving = false
 	var what := "story" if which == "" else which
 	G.path = Saves.file(what, Saves.at(what))
 	steps = []
@@ -185,6 +189,7 @@ func _open_at(which: String) -> bool:
 
 func _enter(fresh := false) -> void:
 	_busy_enter = true
+	arriving = true
 	_leaving = false
 	parting = false
 	var away := Clues.away()
@@ -237,12 +242,14 @@ func _enter(fresh := false) -> void:
 	else:
 		people(G.place) # somebody may have moved
 	if s.has("title"):
+		if not s.has("aside") and G.special == "": Pace.card(fresh)
 		g.lock()
 		g.ui.black.color.a = 1.0
 		var view: Texture2D = Art.view(s.place, str(s.get("spot", ""))) if G.special != "claus" else null # a spot can be a name, or just where he stands
 		if not g.robot: await g.ui.title(s.title[0], s.title[1], 2.6, view)
 		g.loose()
 	g.ui.goal("")
+	arriving = false
 	if s.has("run"):
 		await s.run.call()
 	if g.ui.black.color.a > 0.5:
@@ -300,12 +307,17 @@ func _next() -> void:
 
 var _doing := "" # what he's in the middle of
 
-## The same thing twice at once would tell the same scene twice, one on top of the other. There's a moment, between two bits
-## of a scene, when he's free to press the button again.
+## What he used isn't over: there's a moment, between two bits of a scene, when nothing's holding him. The same thing twice
+## would tell it twice, one on top of the other, and a door would leave it talking to nobody. After a while it's him that's
+## being waited for.
+func between() -> bool:
+	return _doing != "" and g.busy == 0 and g.free_for < 3.5
+
+
 func use(id: String) -> void:
 	if parting: return
 	var it := str(now.get("id", "")) + " " + id
-	if it == _doing and Engine.get_process_frames() - g.free_at < 150: return
+	if between(): return
 	_doing = it
 	var was := g.busy
 	var at := G.step
@@ -534,8 +546,9 @@ func _use(id: String) -> void:
 		"lab_door", "cell_door": look(id)
 		_: await _rummage(id)
 
+
 ## What he says at the bus sign, once he's said what it is.
-const BUS := ["The Number 9. It's never the 8.", "The driver nods. I nod. That's the whole RELATIONSHIP.", "I like the seat over the wheel. You can feel the CONSPIRACIES.", "It's early. It's never early. What do they KNOW?", "Exact change. I've been saving it since the last time.", "I've timed it. It's always eleven minutes away, until it ISN'T."]
+const BUS := ["The Number 9.", "My usual seat. It's got my SHAPE.", "He nodded. We've got an understanding, me and the driver.", "Exact change. I've been SAVING it.", "Nine again. It's never been the 8. Nobody asks about the 8.", "I sit by the door. In case.", "On time. SUSPICIOUSLY on time.", "\"Good afternoon, driver.\" I say it whatever time it is.", "I always thank him when I get off. He's never said what FOR.", "I like the seat over the wheel. You can feel the CONSPIRACIES.", "It's early. It's never early. What do they KNOW?", "I've timed it. It's always eleven minutes away, until it ISN'T."]
 
 
 ## The Number 9 goes everywhere there is. There are six stops.
@@ -796,7 +809,9 @@ func _enough() -> bool:
 func _to_the_board() -> void:
 	G.cases["last"] = 0
 	G.follow = "last"
+	g.lock()
 	await g.wait(1.0)
+	g.loose()
 	await g.talk([["Norb", "Hang on. That's %d cases closed. And every loose end smells the same." % Cases.closed()], ["Norb", "Pie. Balloons. Tenders. Hats. Thirty four of EVERYTHING. I need The Board."]])
 
 

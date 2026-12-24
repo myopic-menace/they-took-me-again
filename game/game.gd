@@ -16,7 +16,7 @@ var place: Place
 var norb: Person
 var places := {}
 var _gone: Array = [] # the ones from the game before this one: the last of them is on the screen until he goes somewhere
-var free_at := 0 # the frame he was last let go
+var free_for := 0.0 # how long it is since he was last let go
 var busy := 0 # above nothing while a scene plays
 var playing := false
 var hold := false # something is watching: the robot should stand still
@@ -38,6 +38,8 @@ var _light_to := 14.0
 var _mood_t := 0.0
 var _idle := 0.0
 var _bounce := 0.0
+var _sitting := 0 # how many times he's been out to the title
+signal _never
 var _title: Mini
 var _beam: MeshInstance3D
 var _past := false
@@ -83,7 +85,7 @@ static func norb_look() -> Dictionary:
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
-		if playing and busy == 0: # in the middle of a scene, the last save is the one to come back to
+		if playing and not tied(): # in the middle of a scene, the last save is the one to come back to
 			G.save()
 		leave()
 	elif what == NOTIFICATION_APPLICATION_FOCUS_OUT and not robot: # he's looking at something else
@@ -181,6 +183,7 @@ func studio() -> void:
 func title(shown := true) -> void:
 	playing = false
 	busy = 0
+	_sitting += 1
 	errand = []
 	get_tree().paused = false
 	ui.over.z_index = 0
@@ -381,7 +384,7 @@ func _from_title() -> void:
 
 ## Where he is, if he's free to go anywhere: what a save comes back to.
 func standing() -> Array:
-	if not playing or busy > 0 or norb == null or place == null or place.key != G.place or story._busy_enter: return []
+	if not playing or tied() or norb == null or place == null or place.key != G.place or story._busy_enter: return []
 	return [G.place, G.step_id, norb.position.x, norb.position.z, rad_to_deg(norb.rotation.y)]
 
 
@@ -416,7 +419,7 @@ func pause(why := "") -> void:
 		return
 	if not playing or get_tree().paused:
 		return
-	var midway := busy > 0 # somebody's talking, or there's a game on: he can stop, but it isn't a place to save from
+	var midway := tied() # somebody's talking, or there's a game on: he can stop, but it isn't a place to save from
 	get_tree().paused = true
 	ui.over.z_index = 1 # over whatever's being said, and over a title card
 	ui.hints.modulate.a = 0.0 # those buttons do nothing in here
@@ -430,7 +433,7 @@ func pause(why := "") -> void:
 	if G.did("files") and G.special == "" and G.hero == "Norb": rows.insert(rows.size() - 1, ["What's left to find", func() -> void: ui.over.add_child(_awake(Left.Page.new({"back": _shut}))), 0, "How far along everything is, with a hint for each."])
 	if Dossier.on():
 		var with := {"back": _shut}
-		if busy == 0: with["go"] = func(way: Array) -> void:
+		if not midway: with["go"] = func(way: Array) -> void:
 			_shut()
 			back.call()
 			lead(way)
@@ -582,6 +585,13 @@ func go(which: String, spot: Variant, turn := 45.0, quick := false) -> void:
 	place._mark_paths()
 	story.people(which)
 	place._mark_paths()
+	for q: Variant in place.folk.values(): # somebody's there already
+		if not is_instance_valid(q) or not q.visible or norb.position.distance_to(q.position) >= ROUND: continue
+		for i in 8:
+			var by: Vector3 = place.nearest_free(q.position + Vector3(0, 0, 1.1).rotated(Vector3.UP, i * TAU / 8.0))
+			if by.distance_to(q.position) < 0.8 or not place.clear(norb.position, by) or place.folk.values().any(func(o: Variant) -> bool: return is_instance_valid(o) and o.position.distance_to(by) < 0.7): continue
+			norb.position = by
+			break
 	place.enter(norb.position)
 	stage.focus = norb.position + Vector3(0, 0.8, 0)
 	_going = Vector3.ZERO
@@ -652,6 +662,12 @@ func lock() -> void:
 	ui.prompt.visible = false
 
 
+## Whether he's got to wait: a scene's on, one step of the story is turning into the next, or it's going dark. Whatever he
+## started then would land in the middle of it, and whatever's looking for him would find him somewhere he's already left.
+func tied() -> bool:
+	return busy > 0 or story.parting or story.arriving or ui.going_dark() or story.between()
+
+
 ## And another. If he can walk about, he ought to be able to see where: somebody went through a door and never put the lights on.
 var _black := 0.0
 func _lights_on(dt: float) -> void:
@@ -679,18 +695,20 @@ func _let_go(dt: float) -> void:
 	hold = false
 	cam_back()
 	norb.pose = "stand"
-	free_at = Engine.get_process_frames()
+	free_for = 0.0
 
 
 func loose() -> void:
 	busy = maxi(0, busy - 1)
-	free_at = Engine.get_process_frames()
+	free_for = 0.0
 
 
 func wait(s: float) -> void:
 	if robot:
 		s = minf(s, 0.05)
+	var then := _sitting
 	await get_tree().create_timer(s, false).timeout
+	if then != _sitting: await _never # he's gone out to the title since, and this belongs to the game before it
 
 
 func say(who: String, text: String, alias := "") -> void:
@@ -707,7 +725,9 @@ func say(who: String, text: String, alias := "") -> void:
 		_robot.count(text)
 		await _robot.seen("say")
 	else:
+		var then := _sitting
 		await ui.advanced
+		if then != _sitting: await _never
 	if p and is_instance_valid(p):
 		p.talking = 0.0
 
@@ -952,7 +972,7 @@ func _errand() -> String:
 	if G.place != errand[0]: return id
 	var there: Variant = story.target(errand[1])
 	if there == null:
-		if busy > 0: return ""
+		if tied(): return ""
 		bark(Fresh.of(["Not here. That's SUSPICIOUS.", "Gone OUT. Nobody said anything about going out."]))
 	if there == null or Vector2(there.x - norb.position.x, there.z - norb.position.z).length() < 2.6:
 		errand = []
@@ -1218,7 +1238,7 @@ func _guards(dt: float) -> void:
 		var reach: float = q.reach * Settings.by(0.8, 1.0) * (0.72 if norb.sneaking else 1.0) * Traits.noticed() * story.easier()
 		var sees := false
 		var to_me := norb.position - p.position
-		if locker == "" and busy == 0 and q.bored <= 0.0 and not story.let_by and to_me.length() < reach:
+		if locker == "" and not tied() and q.bored <= 0.0 and not story.let_by and to_me.length() < reach:
 			var a := absf(angle_difference(p.rotation.y, atan2(to_me.x, to_me.z)))
 			# in beige, only somebody interesting gets noticed: running, sneaking or explaining
 			var dull: bool = G.looks.get("coat", "") == "beige" and not norb.sneaking and norb.speed < 3.2 and norb.pose != "lecture"
@@ -1240,7 +1260,7 @@ func _guards(dt: float) -> void:
 	alarm = worst
 	ui.caught.visible = worst > 0.02
 	ui.caught.value = worst
-	if worst >= 1.0 and busy == 0 and not robot:
+	if worst >= 1.0 and not tied() and not robot:
 		for q in guards:
 			q.saw = 0.0
 		Sound.play("caught")
@@ -1281,7 +1301,7 @@ func _draw_cone(q: Dictionary, reach: float) -> void:
 
 func _lecture(dt: float) -> void:
 	if story.now.has("horde"): return # it squirts, on mornings like that
-	var on := Input.is_action_pressed("g_lecture") and busy == 0 and locker == ""
+	var on := Input.is_action_pressed("g_lecture") and not tied() and locker == ""
 	if G.hero == "Goose":
 		if on and Input.is_action_just_pressed("g_lecture"): Flock.honk(self)
 		return
@@ -1355,10 +1375,12 @@ func _process(dt: float) -> void:
 	if not playing or norb == null or place == null:
 		return
 	G.seconds += dt
+	free_for += dt
 	Sound.air(_air(), 1.0 if weather.amount < 0.3 else 0.35)
 	_puffing = false
-	if busy == 0:
+	if not tied():
 		_move(dt)
+		if norb: _excuse_me(dt)
 		var by := Input.get_axis("g_near", "g_farther") if ui.over.get_child_count() == 0 else 0.0
 		if by != 0.0: _look_from(exp(by * dt * 0.95)) # for as long as it's held, and a little push goes slowly
 	elif norb.speed > 0.0 and route.is_empty() and not norb.has_meta("led"):
@@ -1366,23 +1388,26 @@ func _process(dt: float) -> void:
 	if not robot: Wind.tick(self, dt, _puffing)
 	_let_go(dt)
 	_lights_on(dt)
-	if busy == 0 and story.now.has("tick"):
+	if not tied() and story.now.has("tick"):
 		story.now.tick.call(dt)
 		if norb == null or place == null:
 			return
 	if place.key == "moon" and norb.pose == "stand": # one sixth of everything
 		_bounce = fmod(_bounce + dt * 1.15, 1.0) if norb.speed > 0.4 or _bounce > 0.05 else 0.0
 		norb.position.y = 4.0 * _bounce * (1.0 - _bounce) * clampf(0.2 + norb.speed * 0.09, 0.2, 0.6)
+	elif place.key == "moon" and norb.pose == "lecture" and norb.position.y > 0.0: # he's begun to explain something half way up
+		_bounce = 0.0
+		norb.position.y = maxf(0.0, norb.position.y - dt * 1.2)
 	life.tick(dt)
-	if busy == 0 and G.hero == "Norb" and G.special == "":
+	if not tied() and G.hero == "Norb" and G.special == "":
 		Extras.tick(self, dt)
 		Pace.tick(self, dt)
 	_kept += dt
-	if _kept > 60.0 and busy == 0 and G.special == "" and not story._busy_enter: # in case the lights go out
+	if _kept > 60.0 and not tied() and G.special == "" and not story._busy_enter: # in case the lights go out
 		_kept = 0.0
 		G.save()
 	_medal += dt
-	if _medal > 7.0 and busy == 0 and G.special == "":
+	if _medal > 7.0 and not tied() and G.special == "":
 		_medal = 0.0
 		if G.hero == "Norb": Medals.give(self)
 	place.tick(dt, norb.position)
@@ -1462,6 +1487,8 @@ func _move(dt: float) -> void:
 		var dir := (Vector3(1, 0, -1) * s.x + Vector3(1, 0, 1) * s.y).normalized()
 		_going = _going.move_toward(dir * pace * minf(1.0, s.length()), dt * 22.0) if not robot else dir * pace
 		step = _going * dt
+	elif route.size() in [1, 2] and route_use.begins_with("@") and place.things.has(route_use) and _in_reach(route_use) < 90.0 and not robot:
+		route = PackedVector3Array() # near enough to talk to
 	elif not route.is_empty():
 		var d := route[0] - norb.position
 		d.y = 0
@@ -1504,6 +1531,33 @@ func _move(dt: float) -> void:
 			bark(story.muse())
 
 
+## Nobody gets walked through: he goes round whoever's in the way. If there's no way round, in a doorway or a corner, he
+## squeezes past after a moment, so that nobody can ever shut him in.
+var _squeeze := 0.0
+func _excuse_me(dt: float) -> void:
+	if robot or locker != "" or norb.speed < 0.1 and _going.length() < 0.5: return
+	var met := false
+	for q: Variant in place.folk.values():
+		if not is_instance_valid(q) or q == norb or not q.visible or absf(q.position.y - norb.position.y) > 1.0: continue
+		var off: Vector3 = (norb.position - q.position) * Vector3(1, 0, 1)
+		var far := off.length()
+		if far >= ROUND + 0.12: continue
+		met = true
+		var ahead := norb.facing()
+		if _squeeze > 0.7: # or he's stuck on the door frame
+			if norb.speed < 0.4: norb.position = place.slide(norb.position, -off.slide(ahead).limit_length(dt * 2.0))
+			continue
+		if far >= ROUND: continue
+		var out := off / far if far > 0.02 else -ahead
+		var by := out.cross(Vector3.UP) # and a bit to the side, whichever he's nearer to already
+		if by.dot(ahead) < 0.0: by = -by
+		norb.position = place.slide(norb.position, (out * (ROUND - far) + by * dt * 1.2).limit_length(dt * 5.0))
+	_squeeze = _squeeze + dt if met else maxf(0.0, _squeeze - dt * 3.0)
+
+
+const ROUND := 0.5 # how close he gets to anybody
+
+
 func _in_reach(id: String) -> float:
 	var q: Dictionary = place.things[id]
 	var d: Vector3 = (q.at - norb.position) * Vector3(1, 0, 1)
@@ -1519,7 +1573,7 @@ func _in_reach(id: String) -> float:
 
 func _reach() -> void:
 	near = ""
-	if busy == 0 and locker == "":
+	if not tied() and locker == "":
 		var best := 90.0
 		for id: String in place.things:
 			var d := _in_reach(id)
@@ -1534,7 +1588,7 @@ func _reach() -> void:
 		if n:
 			_tint(n, 0.16)
 	if locker != "":
-		ui.prompt.visible = busy == 0
+		ui.prompt.visible = not tied()
 		ui.prompt_label.text = "%s  Step out" % Controls.key("use")
 		_prompt_at(norb.position + Vector3(0, 2.3, 0))
 	elif near != "":
@@ -1578,7 +1632,7 @@ func _tint(n: Node3D, a: float) -> void:
 
 
 func use(id: String) -> void:
-	if busy > 0 or not place.things.has(id):
+	if tied() or not place.things.has(id):
 		return
 	var q: Dictionary = place.things[id]
 	norb.face_to(q.at)
@@ -1611,7 +1665,7 @@ func _moods(dt: float) -> void:
 
 func _unhandled_input(e: InputEvent) -> void:
 	Controls.note(e)
-	if e.is_action_pressed("g_pause") and playing and (busy > 0 or ui.over.get_child_count() > 0):
+	if e.is_action_pressed("g_pause") and playing and (tied() or ui.over.get_child_count() > 0):
 		get_viewport().set_input_as_handled()
 		pause()
 		return
@@ -1622,7 +1676,7 @@ func _unhandled_input(e: InputEvent) -> void:
 	if ui.handle(e):
 		get_viewport().set_input_as_handled()
 		return
-	if not playing or busy > 0 or norb == null or ui.over.get_child_count() > 0:
+	if not playing or tied() or norb == null or ui.over.get_child_count() > 0:
 		return
 	Hints.pressed(e, self)
 	if e.is_action_pressed("g_use"):
@@ -1712,7 +1766,7 @@ func photo() -> void:
 	await get_tree().process_frame
 	await get_tree().process_frame
 	var im := Photos.look(stage, at if hit != "" else them.position if them else norb.position)
-	norb.visible = true
+	norb.visible = locker == "" # through the slats, he's still in there
 	var new := hit != "" and Photos.tex(hit) == null
 	if im:
 		Photos.keep(im, hit if hit != "" else Photos.own_name(place.key, them.who.get_slice(",", 0) if them else ""))

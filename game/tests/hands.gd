@@ -1014,6 +1014,7 @@ func winded() -> void:
 	G.flags["files"] = true
 	await g.go("pudding", "porch")
 	Extras.box("trouble")["next"] = G.seconds + 9000.0 # with something going on in the street he'd forget he's tired
+	await g.ui.fade(0.0, 0.0) # nobody else will, and he waits for the lights
 	await read_on()
 	var was := Settings.level
 	var at := g.place.nearest_free(Vector3(40.0, 0, 37.2))
@@ -1222,7 +1223,7 @@ func bars() -> void:
 	var way: PackedVector3Array = g.place.path(g.norb.position, g.place.spots.copshop)
 	check(g.norb.position.z > 31.0 and way[-1].distance_to(g.place.spots.copshop) < 1.0, "and nobody comes back inside them")
 	g.give("cellkey", true)
-	g.free_at = -1000
+	g.free_for = 99.0
 	await g.story.use("celldoor")
 	way = g.place.path(g.norb.position, Vector3(85.0, 0, 29.0))
 	check(way[-1].distance_to(Vector3(85.0, 0, 29.0)) < 1.0, "with the key, he can get in")

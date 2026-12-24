@@ -452,7 +452,7 @@ static func crowd(p: Place, step := "") -> void:
 	p.person(OTHER, 48.2, 25.2, 160)
 	p.person(CANE, 54.6, 22.6, 220)
 	if step == "cc_sunday":
-		for q: Array in [["Reginald", 44.8, 29.2, 60], ["Ms. Quill", 57.4, 30.0, 300], ["Some Kid", 57.4, 31.6, 280], ["Hal Brandt", 44.2, 30.4, 90], ["Kiran", 45.4, 34.4, 60], ["Regular Steve", 47.0, 34.8, 50], ["Doug", 55.6, 35.0, 320], ["The Dinosaur", 58.4, 34.4, 300], ["An Elf", 57.0, 35.2, 310], ["Photographer", 53.8, 34.6, 330]]: p.person(q[0], q[1], q[2], q[3], "cheer" if q[0] == "Regular Steve" else "stand")
+		for q: Array in [["Reginald", 44.8, 29.2, 60], ["Ms. Quill", 57.4, 30.0, 300], ["Some Kid", 57.4, 31.6, 280], ["Hal Brandt", 44.2, 30.4, 90], ["Kiran", 45.4, 34.4, 60], ["Regular Steve", 47.0, 34.8, 50], ["Doug", 55.7, 35.4, 320], ["The Dinosaur", 58.4, 34.4, 300], ["An Elf", 57.0, 35.2, 310], ["Photographer", 53.8, 34.6, 330]]: p.person(q[0], q[1], q[2], q[3], "cheer" if q[0] == "Regular Steve" else "stand")
 		for n: String in [TRENT, KYLE, OTHER, CANE]: p.drop(n)
 
 
