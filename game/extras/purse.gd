@@ -8,7 +8,7 @@ extends RefCounted
 const GREEN := Color("9ad07a")
 
 
-static func have() -> int:
+static func cash() -> int:
 	return int(Extras.box("purse").get("cash", 0))
 
 
@@ -21,20 +21,20 @@ static func spent() -> int:
 
 
 ## Pays him. `why` goes under it in the notice, or leave it out to say so yourself.
-static func earn(n: int, why := "") -> void:
+static func earn(g: Game, n: int, why := "") -> void:
 	if n <= 0: return
 	var b := Extras.box("purse")
-	b["cash"] = have() + n
+	b["cash"] = cash() + n
 	b["earned"] = earned() + n
 	if why != "":
 		Sound.play("item")
-		Game.me.ui.toast("$%d  (he's got $%d)" % [n, have()], why, GREEN)
+		g.ui.toast("$%d  (he's got $%d)" % [n, cash()], why, GREEN)
 
 
 ## True if he had it. Then it's gone.
 static func spend(n: int) -> bool:
-	if n > have(): return false
+	if n > cash(): return false
 	var b := Extras.box("purse")
-	b["cash"] = have() - n
+	b["cash"] = cash() - n
 	b["spent"] = spent() + n
 	return true
