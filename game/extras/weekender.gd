@@ -1,7 +1,7 @@
 class_name Weekender
 extends RefCounted
 ## The Everything Cup: five events drawn from every weekend he's been on, against four people he met there. No two are the same.
-## It's on a folding table outside Circuit Barn once he's finished two of the weekends (concon, shower, mlady, bigdays, bots, littletown, swapmeet, quiznight).
+## It's on a folding table outside Circuit Barn once he's finished two of the weekends (concon, shower, mlady, bigdays, bots, littletown, swapmeet, quiznight, derby).
 ## Some events have something wrong with them (see TWISTS), and he can double one of the five, before any of them start.
 ## Extras.box("weekender"): cups (how many he's won, of five), streak and best (The Open, afterwards).
 
@@ -14,7 +14,8 @@ const EVENTS := [
 	["pit", "The Pit", "bots", "nerve"],
 	["box", "The Signal Box", "littletown", "brains"], ["people", "Pete's People", "littletown", "hands"], ["changed", "What's Changed", "littletown", "brains"], ["cat", "A Weather Event", "littletown", "hands"], ["cab", "The 4:15", "littletown", "hands"],
 	["walk", "Walking Away", "swapmeet", "nerve"], ["dig", "The Bin", "swapmeet", "hands"],
-	["norb", "True, Or Norb?", "quiznight", "brains"], ["near", "Nearest Wins", "quiznight", "brains"], ["look", "The Picture Round", "quiznight", "brains"]]
+	["norb", "True, Or Norb?", "quiznight", "brains"], ["near", "Nearest Wins", "quiznight", "brains"], ["look", "The Picture Round", "quiznight", "brains"],
+	["derby", "Gravy Hill", "derby", "nerve"]]
 const READ := ["comment", "quiz", "dinner", "tote", "changed", "norb", "near", "look"] # not upside down: there are words in these, or it needs a mouse
 const TAKES := {"people": ["Charm", "ffb0c8"], "brains": ["Brains", "8ad0f0"], "nerve": ["Nerve", "ff9a7a"], "hands": ["Steady hands", "a8e0a0"]}
 const TWISTS := {"": ["", ""], "fast": ["IN A HURRY", "They've got the hall till four."], "dark": ["BAD BULB", "It's been like that since 1994."], "cat": ["CAT", "He lives here. We're the guests."], "over": ["UPSIDE DOWN", "Somebody hung it wrong. It's staying."]}
@@ -33,6 +34,7 @@ const RIVALS := [
 	["Lionel", "littletown", {"people": 0.32, "brains": 0.86, "nerve": 0.4, "hands": 0.76}, "I've read the rules. There weren't any. I've written some.", "Correct.", "I'd like that measured again."],
 	["Merle", "swapmeet", {"people": 0.76, "brains": 0.58, "nerve": 0.78, "hands": 0.44}, "I brought a bell.", "ONE FOR MERLE!", "Fair's fair. What do you want for it?"],
 	["Agnes", "quiznight", {"people": 0.6, "brains": 0.9, "nerve": 0.46, "hands": 0.4}, "Take your time, dear. I've got all afternoon.", "I remember when that was invented, dear.", "Well DONE. Have a nut."],
+	["Mavis", "derby", {"people": 0.66, "brains": 0.56, "nerve": 0.8, "hands": 0.62}, "There's two rules. Go. Stop.", "And I didn't even bring my clipboard.", "Well, look at YOU, twenty four."],
 	["Joyce", "mlady", {"people": 0.78, "brains": 0.6, "nerve": 0.7, "hands": 0.55}, "I've got a cousin who won one of these. She's insufferable.", "Ha! Did you see that?", "Go ON, Norb!"]]
 const HATS := [["wk_stack", "All Of Them", "It's every hat. It's EVERY HAT. My neck's never been so proud.", "won"]]
 const MEDALS := {"wk_all": ["Good At Everything", "In one afternoon. In front of PEOPLE.", "Win all five of the Everything Cups."], "wk_open": ["Undefeated", "Five in a row. I've had to sit in the VAN.", "Win The Open five times running."]}
@@ -51,7 +53,7 @@ static func medal(id: String) -> bool: return int(box().get("cups", 0)) >= CUPS.
 
 ## Which weekends he's been on.
 static func been() -> Array:
-	return ["concon", "shower", "mlady", "bigdays", "bots", "littletown", "swapmeet", "quiznight"].filter(func(k: String) -> bool:
+	return ["concon", "shower", "mlady", "bigdays", "bots", "littletown", "swapmeet", "quiznight", "derby"].filter(func(k: String) -> bool:
 		if k in ["shower", "mlady"]: return int(G.cases.get(k, 0)) == -1 or Extras.box(k).get("open", false)
 		return Extras.box(k).get("open", false) or k == "concon" and ConCon.open())
 
@@ -67,6 +69,7 @@ static func make(id: String, cup: int) -> Mini:
 		"walk": return SwapGames.Walk.new({"who": SwapMeet.SELLERS.keys().pick_random(), "short": 2})
 		"dig": return SwapGames.Dig.new({"find": SwapMeet.ITEMS.keys().pick_random()})
 		"norb", "near", "look": return QuizNight.round_(id)
+		"derby": return Derby.run(mini(cup, 4), [], {"short": 0.6})
 		"box": return LittleGames.play(id, {"i": mini(cup, 4)})
 	return LittleGames.play(id)
 

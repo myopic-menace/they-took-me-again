@@ -36,6 +36,9 @@ static func could() -> Array:
 	if opened("swapmeet"): l.append("swap")
 	if opened("lockedroom"): l += ["room", "alone", "early"]
 	if opened("quiznight"): l += ["quiz", "ten", "points"]
+	if opened("derby"):
+		l += ["hill", "cart"]
+		if Derby.firsts().size() >= 2: l.append("long")
 	if ConCon.open(): l.append("pass")
 	if int(G.cases.get("shower", 0)) == -1: l.append("tub")
 	if "mlady" in Weekender.been(): l.append("supper")
@@ -74,6 +77,13 @@ static func deal(id := "") -> void:
 			g.merge({"ev": "quiz", "at": "Quiz Night", "say": "Win quiz night, with %s in the other chair." % g.who})
 		"ten": g.merge({"ev": "quiz", "tens": 1, "at": "Quiz Night", "say": "Get ten out of ten in a round. Any round."})
 		"points": g.merge({"ev": "quiz", "n": int(Settings.by(22.0, 28.0)), "at": "Quiz Night", "say": "Finish quiz night with %d points or more." % int(Settings.by(22.0, 28.0))})
+		"hill":
+			g.key = str(randi() % Derby.hills())
+			g.merge({"ev": "derby", "n": 4, "at": "Gravy Hill", "say": "Win on %s." % DerbyGames.HILLS[int(g.key)][0]})
+		"cart":
+			g.who = Derby.have()[0].pick_random()
+			g.merge({"ev": "derby", "n": 3, "at": "Gravy Hill", "say": "Come first or second at the derby, in %s." % DerbyGames.TUBS[g.who][0].to_lower().replace("giant trilby", "Giant Trilby")})
+		"long": g.merge({"ev": "long", "at": "Gravy Hill", "say": "Win the Long Way Down. That's three hills. There's no bathroom."})
 		"pass": g.merge({"ev": "pass", "at": "ConCon", "say": "Win a weekend off somebody at ConCon."})
 		"tub": g.merge({"ev": "tub", "n": int(Settings.by(170.0, 200.0)), "at": "Home, upstairs", "say": "Have a shower. Get %d out of 300. Dude. Please." % int(Settings.by(170.0, 200.0))})
 		"supper":
@@ -220,8 +230,9 @@ class Card extends Mini:
 # ================================================================ the robot
 
 static func robot(g: Game) -> void:
-	for k: String in ["bigdays", "littletown", "swapmeet", "lockedroom", "quiznight", "concon"]: Extras.box(k)["open"] = true
+	for k: String in ["bigdays", "littletown", "swapmeet", "lockedroom", "quiznight", "derby", "concon"]: Extras.box(k)["open"] = true
 	Extras.box("bigdays")["ring"] = 3
+	Extras.box("derby")["firsts"] = [0, 1]
 	Extras.box("bots")["won"] = Bots.LADDER.size()
 	for k: String in ["shower", "mlady"]: G.cases[k] = -1
 	if could().size() < 15: push_error("ROBOT FAILED: only %s on the flyer" % [could()])
