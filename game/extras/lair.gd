@@ -62,13 +62,18 @@ const THINGS := [
 	["fog", "Fog machine", "floor", -3, 1, 0, 4, 0, "It's only on low. It's only ever on LOW."],
 	["cooler", "Water cooler", "floor", -3, 0, 2, 1, 0, "It's where people talk at work. I stand here. I'm READY."],
 	["pinball", "Pinball table", "floor", -3, 1, 5, 3, 0, "It's called THE TRUTH IS UP HERE. It's down here. That's the first CLUE."],
+	["tall", "The Tall Shelf", "floor", -4, 2, 0, 2, 0, "It's for the ones that don't fit in the CASE. Socially."],
+	["bigdie", "A die, to sit on", "floor", -4, 0, 2, 3, 0, "It's got twenty sides. I've sat on eleven of them. Seventeen's the COMFY one."],
+	["tapes", "Tower of tapes", "floor", -4, 0, 1, 2, 0, "Forty hours of a show that ran for thirty. There's a lot of WEATHER on them."],
+	["vexman", "Captain Vex, in cardboard", "floor", -4, 3, 0, 3, 0, "He's life size. We don't know what size his life IS."],
+	["grail", "The Grail", "wall", -4, 8, 0, 1, 0, "Captain Vex, number one. The first printing. I've got to sit down. I'm SITTING down."],
 ]
 ## The ones he pays for with his own money (extras/paint.gd has what they look like, and what they do)
 const PRICES := {"case": 35, "neon": 40, "fizz": 90, "massage": 60, "gong": 45, "tank": 40, "swing": 55, "chandelier": 50, "goodrug": 30, "foosball": 45, "bust": 60, "fog": 25, "cooler": 20, "pinball": 100}
 ## Things from elsewhere that he can move about: [thing in the basement, name, majesty, comfort, weirdness]
 const OTHERS := [["own_beanbag", "Bean bag", 0, 3, 0], ["own_fish", "Roswell the fish", 1, 1, 1], ["own_lava", "Lava lamp", 0, 1, 2], ["own_cabinet9", "Arcade cabinet", 1, 2, 1], ["own_plushcow", "Plush cow", 0, 1, 2], ["mt_binder", "The Collection", 3, 0, 1], ["sn_table", "Snack Laboratory", 0, 0, 2]]
 ## Left out for the trash: [thing, place, x, z]
-const CURB := [["couch", "pudding", 22.0, 36.8], ["cone", "pudding", 58.0, 64.4], ["barrel", "pudding", 88.0, 64.4], ["sign", "pudding", 108.0, 37.2], ["brenda", "mall", 52.0, 33.0], ["fishy", "lake", 34.0, 25.0], ["stain", "east", 30.0, 29.0], ["signal", "east", 60.0, 46.6], ["tub", "farm", 20.0, 24.0], ["jukebox", "fair", 48.0, 30.0], ["meter", "east", 40.0, 46.6], ["gator", "lake", 44.0, 26.0], ["clock", "pudding", 66.0, 37.0]]
+const CURB := [["couch", "pudding", 22.0, 36.8], ["cone", "pudding", 58.0, 64.4], ["barrel", "pudding", 88.0, 64.4], ["sign", "pudding", 108.0, 37.2], ["brenda", "mall", 52.0, 33.0], ["fishy", "lake", 34.0, 25.0], ["stain", "east", 30.0, 29.0], ["signal", "east", 60.0, 46.6], ["tub", "farm", 17.0, 20.6], ["jukebox", "fair", 48.0, 30.0], ["meter", "east", 40.0, 46.6], ["gator", "lake", 44.0, 26.0], ["clock", "pudding", 66.0, 37.0]]
 const LAMPS := ["candle", "cone", "lights", "signal", "strip", "normal", "disco", "bubble", "neon", "chandelier"]
 ## Things that belong together: [id, name, which, what it adds, what he says]
 const SETS := [
@@ -317,7 +322,7 @@ static func _throne(p: Place) -> void:
 static func _put(p: Place, id: String, x: float, z: float, turn: float) -> void:
 	if p.things.has("lr_" + id): p.remove("lr_" + id)
 	var q := find(id)
-	p.put("lr_" + id if id != "sword" else "bl_sword", x, z, turn, {"n": num("fort")} if id == "fort" else ({"figs": ",".join(ComicBooks.sub("figs").keys())} if id == "case" else {}), {"id": "lr_" + id, "name": q[1] if q else "Fort Crunch", "free": q and q[2] != "floor", "reach": 1.9 if id == "fort" else (0.5 if q[2] == "flat" else 1.5)})
+	p.put("lr_" + id if id != "sword" else "bl_sword", x, z, turn, {"n": num("fort")} if id == "fort" else ({"figs": ",".join(ComicBooks.TOYS.map(func(t: Array) -> String: return t[0]).filter(func(t: String) -> bool: return ComicBooks.sub("figs").has(t)))} if id == "case" else ({"on": NerdShop.on_shelf()} if id == "tall" else {})), {"id": "lr_" + id, "name": q[1] if q else "Fort Crunch", "free": q and q[2] != "floor", "reach": 1.9 if id == "fort" else (0.5 if q[2] == "flat" else 1.5)})
 	p._mark_paths()
 
 
@@ -775,6 +780,8 @@ class Plan extends Mini:
 				if not Lair.has(q[0]) and q[3] > 0: l.append(["buy", q[0], q[1], "%d point%s" % [q[3], "" if q[3] == 1 else "s"], "Mom's catalog has it. Page 212."])
 			for q: Array in Lair.THINGS:
 				if not Lair.has(q[0]) and q[3] == -3: l.append(["cash", q[0], q[1], "$%d" % Lair.PRICES[q[0]], "It takes real money. They won't take a chart with STARS on it. I've asked."])
+			for q: Array in Lair.THINGS:
+				if not Lair.has(q[0]) and q[3] == -4: l.append(["none", q[0], q[1], "in the comic shop", "It's $%d, at The Longest Box. They won't POST it. I've asked." % NerdShop.PRICES[q[0]]])
 			for q: Array in Lair.THINGS:
 				if not Lair.has(q[0]) and q[3] <= 0 and q[3] > -3: l.append(["none", q[0], "???", "on a curb" if q[3] == 0 else ("from a guest" if q[3] == -1 else "from the yard"), ["It's out there. By the side of a road. In the RAIN, probably.", "Somebody'll bring it. If they like it down here.", "It has to be EARNED. With tapes."][-q[3]]])
 		elif page == 1: l = Paint.page()

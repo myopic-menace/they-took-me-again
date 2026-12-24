@@ -52,6 +52,7 @@ static func build(p: Place) -> void:
 	_lot(p)
 	_edges(p)
 	p.spots = {"in": Vector3(3.0, 0, 24.8), "store": Vector3(60.5, 0, 47.4), "bus": Vector3(24.0, 0, 57.0), "fountain": Vector3(14.6, 0, 42.4), "inn": Vector3(102.6, 0, 17.2), "comics": Vector3(10.5, 0, 17.4), "lot": Vector3(66.0, 0, 52.0), "till": Vector3(60.4, 0, 43.4), "counter": Vector3(73.4, 0, 41.0)}
+	NerdShop.build(p) # the comic shop, on its lot
 
 
 static func _barber(p: Place) -> void:

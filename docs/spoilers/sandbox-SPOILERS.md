@@ -4,7 +4,7 @@ Sandbox mode, under More to play. `game/extras/sandbox.gd` runs the days, `sandb
 what people say, `sandbox_who.gd` who's behind it.
 
 - A save of its own. The town's number settles what's in the drawers, who's hiding what (`newtown.gd`, `secrets.gd`) and who's behind it all.
-- **Strange**: one to four strange things a morning, 20 in all, three things to do with each. They're gone the next day.
+- **Strange**: one to four strange things a morning, 36 in all, three things to do with each. They're gone the next day.
 - **Nosy**: how likely he is to be caught in a drawer (sneaking makes it a third as likely), how much people gossip and fall out.
 - **Unlucky**: how often trouble turns up in the street (`trouble.gd`).
 - Kinds of day: an ordinary one, everybody in a good mood, everybody cross, free tenders, new things in every drawer, flat Fizz, and so on. Two are never alike in a row.

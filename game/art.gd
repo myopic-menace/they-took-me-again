@@ -1,10 +1,14 @@
 class_name Art
 ## The paintings: the title screen, places to look at on the way somewhere, and faces for the people who talk.
-## They were painted by ChatGPT and picked by Everett. art/src/build_art.py makes them ready for the game.
+## They were painted by ChatGPT and picked by Everett. art/src/build_art.py and build_faces.py make them ready for the game.
 
 const FACES := {"Norb": "norb", "Mom": "mom", "Sheriff Buckley": "sheriff-buckley", "Mrs. Hendershot": "mrs-hendershot", "Gus": "gus", "Wanda": "wanda", "Kiran": "kiran", "Ms. Quill": "ms-quill", "Brad": "brad", "Dot": "dot",
 	"Regular Steve": "regular-steve", "Plorb": "plorb", "Guard": "guard", "Glorna": "glorna", "Blurna": "blurna", "Zib": "zib", "Desmond": "desmond", "Ranger Pip": "ranger-pip", "Carl": "carl", "Bird Man": "bird-man", "Soup Man": "soup-man",
-	"Moon Lady": "moon-lady", "The Mattress King": "mattress-king", "The Mattress Queen": "mattress-queen"}
+	"Moon Lady": "moon-lady", "The Mattress King": "mattress-king", "The Mattress Queen": "mattress-queen",
+	"Lonesome Lou": "lonesome-lou", "Some Kid": "some-kid", "Mr. Batterby": "mr-batterby", "Judge Pike": "judge-pike", "Jogging Man": "jogging-man", "Mr. Moss": "mr-moss", "Joyce": "joyce", "Pete": "pete", "Kevin": "kevin", "Curtis": "curtis",
+	"One Peterson": "peterson", "The Other Peterson": "peterson", "A Third Peterson": "peterson", "Mr. Fabrice": "mr-fabrice", "Captain Marcel": "captain-marcel", "Weatherman Dell": "weatherman-dell", "Weatherman Nell": "weatherman-nell",
+	"Lady With A Leash": "lady-with-a-leash", "Gordon": "gordon", "Walt": "walt", "King Randall": "king-randall", "Paperboy": "paperboy", "Professor Gloob": "professor-gloob", "Reginald": "reginald", "Lionel": "lionel", "Goblin Phil": "goblin-phil",
+	"Big Lorraine": "big-lorraine", "Gary": "gary", "Sir Brenda": "sir-brenda", "Hank": "hank", "Mr. Paverly": "mr-paverly", "Leonard Pym": "leonard-pym"}
 
 ## What there is to look at on the way to each place. It takes turns.
 const VIEWS := {"basement": ["spin-cycle"], "pudding": ["crossing"], "farm": ["fieldwork"], "ship": ["waiting-room", "zero-gravity"]}

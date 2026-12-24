@@ -793,7 +793,7 @@ func _process(dt: float) -> void:
 		var p := stage.to_screen((b[0] as Node3D).global_position + Vector3(0, b[3], 0))
 		l.reset_size()
 		l.position = Vector2(clampf(p.x - l.size.x / 2, 8, size.x - l.size.x - 8), clampf(p.y - l.size.y, 8, size.y - l.size.y - 8)).round()
-		if prompt.visible and Rect2(l.position, l.size).intersects(prompt.get_rect()):
+		if prompt.visible and Rect2(l.position, l.size).intersects(prompt.get_rect().grow(6)):
 			l.position.y = maxf(8.0, prompt.position.y - l.size.y - 2.0)
 	var under := over.get_child_count() > 0 # the news waits till there's room for it
 	toasts.visible = not under
