@@ -80,6 +80,12 @@ func go():
 			if not ok:
 				if id.begins_with("x_"): t.shut = true
 				else: bad.append(id)
+		for pen in p.pens: # and nobody's put down where they can't get out
+			for j in range(int(pen["in"].position.y * 2), int(pen["in"].end.y * 2)):
+				for i in range(int(pen["in"].position.x * 2), int(pen["in"].end.x * 2)):
+					if pen.shut and not seen.has(p.cell(p.nearest_free(Vector3(i * .5 + .25, 0, j * .5 + .25)))): bad.append("shut in at %d, %d" % [i, j])
+		for k in p._still.get_children(): # bars and fences stop him
+			if k.has_meta("kind") and k.get_meta("kind") in p.BARS and not p.hits(k.position, 0.1): bad.append("walks through " + k.get_meta("kind"))
 		for h in load("res://loot.gd").HATS:
 			if h[3].get_slice(":", 0) == n:
 				var at = load("res://loot.gd").where(p, h)

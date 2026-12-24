@@ -243,8 +243,8 @@ class Casebook extends Mini:
 		for i in o.clues.size():
 			var r := Rect2(a + Vector2(20 + i * 212, 62), Vector2(204, 52))
 			draw_rect(r, Color("dccfae"))
-			text(r.position + Vector2(10, 19), o.clues[i][0], 14, Color("8a3a32"), Kit.bold)
-			text(r.position + Vector2(10, 43), o.clues[i][1], 21, INK, Kit.hand)
+			text(r.position + Vector2(10, 19), o.clues[i][0], fit(Kit.bold, o.clues[i][0], 14, 188), Color("8a3a32"), Kit.bold)
+			text(r.position + Vector2(10, 43), o.clues[i][1], fit(Kit.hand, o.clues[i][1], 21, 188), INK, Kit.hand)
 		for i in 4: text(a + Vector2([24, 176, 408, 612][i], 136), ["WHO", "WHAT I'VE NOTICED", "WHERE THEY SAY THEY WERE", "WHY THEY'D DO IT"][i], 13, Color("8a3a32"), Kit.bold)
 		for i in o.rows.size():
 			var q: Array = o.rows[i]
@@ -252,7 +252,7 @@ class Casebook extends Mini:
 			if i % 2 == 0: draw_rect(Rect2(a + Vector2(12, y), Vector2(856, 41)), Color(0, 0, 0, 0.05))
 			var fit: int = q[4] if o.get("help", false) else 0 # 1 fits so far, -1 can't be
 			text(a + Vector2(24, y + 28), q[0], 21, [INK, Color("1a6a3a"), Color("85766a")][fit], Kit.bold)
-			for j in 3: text(a + Vector2([176, 408, 612][j], y + 28), q[j + 1], 18, INK if fit >= 0 else Color("85766a"), Kit.hand)
+			for j in 3: text(a + Vector2([176, 408, 612][j], y + 28), q[j + 1], fit(Kit.hand, q[j + 1], 18, [224, 196, 250][j]), INK if fit >= 0 else Color("85766a"), Kit.hand)
 			if fit < 0: draw_line(a + Vector2(22, y + 21), a + Vector2(164, y + 21), Color("a8988a"), 2)
 		for i in 3:
 			var r := cell(i)

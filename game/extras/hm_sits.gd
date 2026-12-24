@@ -268,7 +268,7 @@ func _cans(dt: float) -> void:
 		Sound.play("clunk")
 		Sound.play("bonk")
 		g.stage.shake = 0.1
-		g.ui.bark(g.place.folk["Regular Steve"], ["IS IT MORNING. I AM READY TO CONFESS.", "WHO GOES THERE. IS IT ME.", "I HEARD A CAN. I HAVE A LOT TO SAY ABOUT CANS."].pick_random())
+		g.ui.bark(g.place.folk["Regular Steve"], Fresh.of(["IS IT MORNING. I AM READY TO CONFESS.", "WHO GOES THERE. IS IT ME.", "I HEARD A CAN. I HAVE A LOT TO SAY ABOUT CANS."]))
 		_again()
 
 
@@ -284,7 +284,7 @@ func _parrot(dt: float) -> void:
 	if bother <= 0.0 and not (odd and odd.id == "honest"): # he's promised
 		bother = randf_range(6.0, 9.0)
 		Sound.play("chitter", -10.0)
-		g.ui.bark(d, LIES.pick_random(), Color("a8e08a"), 2.1)
+		g.ui.bark(d, Fresh.of(LIES), Color("a8e08a"), 2.1)
 
 
 func _dog(dt: float) -> void:
@@ -314,7 +314,7 @@ func _after_him(who: String, rest: Vector3, dt: float) -> void:
 	if hand != "" and busy_dog <= 0.0 and d.position.distance_to(g.norb.position) < 0.8:
 		if who == "Baron": g.bark("That was the OTHER one. He's got %s. He's very well BEHAVED about it." % hand)
 		else:
-			var _said: String = ["She's got %s! She's got it, and she's under the COUCH!", "HEY! That's not... give me %s! It's just GOING! Across the ROOM!", "%s's gone out of my hand. It's gone round the corner. It's got a WAG."].pick_random() % hand
+			var _said: String = Fresh.of(["She's got %s! She's got it, and she's under the COUCH!", "HEY! That's not... give me %s! It's just GOING! Across the ROOM!", "%s's gone out of my hand. It's gone round the corner. It's got a WAG."]) % hand
 			g.bark(_said.left(1).to_upper() + _said.substr(1))
 		hand = ""
 		busy_dog = by(9.0, 6.0)
@@ -403,7 +403,7 @@ func used(id: String) -> bool:
 			if q.a != q.b:
 				q.pair = by(15.0, 11.0)
 				Sound.play("item", -4.0)
-				g.bark(["That's one. Now the SAME, over THERE.", "Done. Now his brother's.", "Half done. Quick. Before the other side NOTICES."].pick_random())
+				g.bark(Fresh.of(["That's one. Now the SAME, over THERE.", "Done. Now his brother's.", "Half done. Quick. Before the other side NOTICES."]))
 				return true
 		want.erase(q)
 		did += 1
@@ -421,7 +421,7 @@ func used(id: String) -> bool:
 			return true
 		hand = f.what
 		Sound.play("item")
-		g.bark("Got %s. %s" % [hand, "Now, before she HEARS." if k == "led" else ["It was right THERE.", "He's GOOD.", "That's where I'd have put it."].pick_random()])
+		g.bark("Got %s. %s" % [hand, "Now, before she HEARS." if k == "led" else Fresh.of(["It was right THERE.", "He's GOOD.", "That's where I'd have put it."])])
 		return true
 	if id == "hm_l_treats":
 		busy_dog = by(14.0, 10.0)
@@ -430,12 +430,12 @@ func used(id: String) -> bool:
 		return true
 	if id.begins_with("hm_n_"):
 		Sound.play("rustle", -8.0)
-		g.bark(["Nothing. A coin. A raisin. I'm putting the raisin BACK.", "Nope. There's a sock. It's not on the list.", "Nothing but crumbs. Good ones."].pick_random())
+		g.bark(Fresh.of(["Nothing. A coin. A raisin. I'm putting the raisin BACK.", "Nope. There's a sock. It's not on the list.", "Nothing but crumbs. Good ones."]))
 		return true
 	if id == "hm_dewey" and odd and odd.id == "honest" and not want.is_empty():
 		odd.tells()
 		return true
-	g.bark(["That's fine as it is.", "It's not on the note. I'm sticking to the NOTE.", "Nobody's asked me to do that."].pick_random())
+	g.bark(Fresh.of(["That's fine as it is.", "It's not on the note. I'm sticking to the NOTE.", "Nobody's asked me to do that."]))
 	return true
 
 
@@ -522,6 +522,16 @@ class Note extends Control:
 	var sit: HmSits
 	var t := 0.0
 
+	func _init() -> void:
+		add_to_group("corner") # what's up with him goes under it
+
+	func low() -> float:
+		if sit == null or not visible: return 0.0
+		var y := 64.0 + tall() + 14.0
+		return 56.0 + (y - 56.0) * 1.2 if Settings.large else y
+
+	func tall() -> float: return 58.0 + maxi(1, sit.want.size()) * 62.0 + (34.0 if sit.odd and sit.odd.heard != "" else 0.0)
+
 	func _process(dt: float) -> void:
 		t += dt
 		visible = Game.me.busy == 0
@@ -529,16 +539,17 @@ class Note extends Control:
 
 	func _draw() -> void:
 		if sit == null: return
+		UI.closer(self, Vector2(size.x - 18, 56), 1.2)
 		var l: Array = sit.want
 		var w := 356.0
-		var r := Rect2(size.x - w - 18.0, 64.0, w, 58.0 + maxi(1, l.size()) * 62.0 + (34.0 if sit.odd and sit.odd.heard != "" else 0.0))
+		var r := Rect2(size.x - w - 18.0, 64.0, w, tall())
 		draw_rect(r.grow(4), Color(0, 0, 0, 0.4))
 		draw_rect(r, Color("f4eed8"))
 		draw_rect(Rect2(r.position + Vector2(w / 2 - 34, -8), Vector2(68, 16)), Color(0.85, 0.8, 0.55, 0.85))
-		draw_string(Kit.hand, r.position + Vector2(16, 32), "No. %d: %s" % [Homes.HOMES[sit.k].n, "nearly done" if sit.clock >= sit.long else "please"], HORIZONTAL_ALIGNMENT_LEFT, 200, 24, Color("8a2a2a"))
-		if sit.hand != "": draw_string(Kit.hand, r.position + Vector2(140, 32), "(I've got %s)" % sit.hand, HORIZONTAL_ALIGNMENT_RIGHT, w - 154, 18, Color("2a6a3a"))
-		if l.is_empty(): draw_string(Kit.hand, r.position + Vector2(16, 76), "All done. For NOW.", HORIZONTAL_ALIGNMENT_LEFT, w - 30, 21, Color("7a7a7a"))
-		if sit.odd and sit.odd.heard != "": draw_string(Kit.hand, Vector2(r.position.x + 16, r.end.y - 14), "Dewey: " + sit.odd.heard, HORIZONTAL_ALIGNMENT_LEFT, w - 30, 18, Color("2a7a3a"))
+		draw_string(Kit.plain(Kit.hand), r.position + Vector2(16, 32), "No. %d: %s" % [Homes.HOMES[sit.k].n, "nearly done" if sit.clock >= sit.long else "please"], HORIZONTAL_ALIGNMENT_LEFT, 200, 24, Color("8a2a2a"))
+		if sit.hand != "": draw_string(Kit.plain(Kit.hand), r.position + Vector2(140, 32), "(I've got %s)" % sit.hand, HORIZONTAL_ALIGNMENT_RIGHT, w - 154, 18, Color("2a6a3a"))
+		if l.is_empty(): draw_string(Kit.plain(Kit.hand), r.position + Vector2(16, 76), "All done. For NOW.", HORIZONTAL_ALIGNMENT_LEFT, w - 30, 21, Color("7a7a7a"))
+		if sit.odd and sit.odd.heard != "": draw_string(Kit.plain(Kit.hand), Vector2(r.position.x + 16, r.end.y - 14), "Dewey: " + sit.odd.heard, HORIZONTAL_ALIGNMENT_LEFT, w - 30, 18, Color("2a7a3a"))
 		for i in l.size():
 			var q: Dictionary = l[i]
 			var y := r.position.y + 72.0 + i * 62.0
@@ -547,8 +558,8 @@ class Note extends Control:
 			var words: String = sit.odd.written(q) if sit.odd else q.w[1]
 			if q.a != q.b: words = "(half done) " + words
 			var px := 21
-			while px > 14 and Kit.hand.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > w - 32: px -= 1
-			draw_string(Kit.hand, Vector2(r.position.x + 16 + (sin(t * 40.0) * 1.5 if f < 0.25 else 0.0), y), words, HORIZONTAL_ALIGNMENT_LEFT, w - 30, px, Color("2a3a6a"))
+			while px > 14 and Kit.plain(Kit.hand).get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > w - 32: px -= 1
+			draw_string(Kit.plain(Kit.hand), Vector2(r.position.x + 16 + (sin(t * 40.0) * 1.5 if f < 0.25 else 0.0), y), words, HORIZONTAL_ALIGNMENT_LEFT, w - 30, px, Color("2a3a6a"))
 			draw_rect(Rect2(r.position.x + 16, y + 12, w - 32, 8), Color(0, 0, 0, 0.12))
 			draw_rect(Rect2(r.position.x + 16, y + 12, (w - 32) * f, 8), c)
 
@@ -607,8 +618,8 @@ class Rack extends Workshop.Paper:
 			var b := Rect2(q.position + Vector2(8, 72), Vector2(220, 122))
 			draw_rect(b, tag)
 			if i == n: draw_rect(b.grow(3), UI.AMBER, false, 3.0)
-			hand(b.position + Vector2(12, 26), "%d. %s" % [h.n, "Some Kid" if k == "kid" else h.who if k != "jog" else "Miles"], 20, Color("8a2a2a"), 204)
-			hand(b.position + Vector2(12, 54), HmSits.SITS[k].how, 18, INK, 204)
+			hand(b.position + Vector2(12, 26), "%d. %s" % [h.n, "Some Kid" if k == "kid" else h.who if k != "jog" else "Miles"], 20, Color("8a2a2a"), 204, 34)
+			hand(b.position + Vector2(12, 54), HmSits.SITS[k].how, 18, INK, 204, 62)
 			var st := HmSits.stars(k)
 			if st >= 2: # the odd evenings that have gone well
 				for d in 2:

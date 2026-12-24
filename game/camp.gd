@@ -41,7 +41,7 @@ class Row extends Mini:
 				bumps += 1
 				q[1] += 60
 				Sound.play("bonk" if q[2] != 3 else "squeak")
-				say(DUCKS[mini(q[2], 3)] if q[2] == 3 else ["It hit ME!", "Ow! My BOW! ...My front!", "Who puts a LOG in a LAKE?"].pick_random())
+				say(DUCKS[mini(q[2], 3)] if q[2] == 3 else Fresh.of(["It hit ME!", "Ow! My BOW! ...My front!", "Who puts a LOG in a LAKE?"]))
 		things = things.filter(func(q: Array) -> bool: return q[1] < 640)
 		if went >= 1.0:
 			Sound.play("whoosh", -6.0, 0.5)
@@ -221,9 +221,7 @@ class Tip extends Mini:
 			draw_line(at + Vector2(side * -12, 6), at + Vector2(side * 16, 6), Color("8a8078"), 9)
 		var lift := Vector2(side * 26, -34) * tip
 		draw_set_transform(at + Vector2(0, -44) + lift, side * tip * 0.5)
-		draw_line(Vector2(-56, 0), Vector2(56, 0), Color("2e2c34"), 12)
-		draw_rect(Rect2(-32, -36, 64, 34), Color("2e2c34"))
-		draw_rect(Rect2(-32, -12, 64, 9), Color("8a2f36"))
+		if not norb or not Worn.on(self, Vector2(0, 6), 112): draw_line(Vector2(-56, 0), Vector2(56, 0), Color("2e2c34"), 12); draw_rect(Rect2(-32, -36, 64, 34), Color("2e2c34")); draw_rect(Rect2(-32, -12, 64, 9), Color("8a2f36"))
 		draw_set_transform(Vector2.ZERO)
 		var hand := at + Vector2(side * 44, -44) + lift if tip > 0.5 else at + Vector2(side * 56, 96)
 		draw_line(at + Vector2(side * 44, 40), hand, robe.darkened(0.15), 22)
@@ -254,9 +252,11 @@ class Tip extends Mini:
 			middle(branch + Vector2(0, -88), "RIBBIT.", 32, Color("8aca7a"), Kit.title)
 		man(r.position + Vector2(170, 210), 1.0, Color("2b2a30"), mine, true)
 		man(r.position + Vector2(630, 210), -1.0, [Color("5a3a2a"), Color("2a4a4a"), Color("3a2250")][n], theirs, false)
-		middle(r.position + Vector2(630, 400), "%s. %s" % [FOES[n][0], FOES[n][1]], 20, UI.TEXT)
+		var foe := "%s. %s" % [FOES[n][0], FOES[n][1]]
+		if Settings.large: draw_string(Kit.ui, r.position + Vector2(406, 400), foe, HORIZONTAL_ALIGNMENT_RIGHT, 384, fit(Kit.ui, foe, 20, 380), UI.TEXT)
+		else: middle(r.position + Vector2(630, 400), foe, 20, UI.TEXT)
 		for i in 3:
-			draw_circle(r.position + Vector2(374 + i * 26, 390), 8, UI.GREEN if i < n or won and i == n else Color("3a4042"))
+			draw_circle(r.position + Vector2((330 if Settings.large else 374) + i * 26, 390), 8, UI.GREEN if i < n or won and i == n else Color("3a4042"))
 		if said != "":
 			shout(r.position + Vector2(400, 300), said, 30, UI.GREEN if won else Color("ff8a6a"), Kit.title)
 
@@ -343,7 +343,7 @@ class Cups extends Mini:
 			pick = mini(2, pick + 1)
 		elif Mini.pressed(e):
 			right = where[tender] == pick
-			said = SAY[n] if right else ["EMPTY. HE'S LAUGHING. IT'S A TERRIBLE LAUGH.", "A BOTTLE CAP. HE'S SELLING ME A BOTTLE CAP.", "NOTHING. HE'S ALREADY EATING IT."].pick_random()
+			said = SAY[n] if right else Fresh.of(["EMPTY. HE'S LAUGHING. IT'S A TERRIBLE LAUGH.", "A BOTTLE CAP. HE'S SELLING ME A BOTTLE CAP.", "NOTHING. HE'S ALREADY EATING IT."])
 			Sound.play("win" if right else "bonk")
 			phase = "tell"
 			clock = 0.0

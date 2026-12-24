@@ -755,7 +755,7 @@ class Roll extends Mini:
 		# a bowl, a sheet, and a ring where a soda was
 		draw_arc(r.position + Vector2(770, 350), 44, 0, TAU, 32, Color("3a2414", 0.6), 6)
 		draw_set_transform(r.position + Vector2(702, 60), 0.05); draw_rect(Rect2(0, 0, 120, 150), Color("f0e8d4")); for i in 6: draw_line(Vector2(12, 34 + i * 18), Vector2(106 - i * 9 % 30, 34 + i * 18), Color("8a8272"), 2)
-		draw_string(Kit.hand, Vector2(12, 24), "ME, BUT TALL", HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color("4a2a2a")); draw_set_transform(Vector2.ZERO)
+		draw_string(Kit.hand, Vector2(12, 24), "ME, BUT TALL", HORIZONTAL_ALIGNMENT_LEFT, -1, Mini.fit(Kit.hand, "ME, BUT TALL", 15, 98), Color("4a2a2a")); draw_set_transform(Vector2.ZERO)
 		var c := r.position + at
 		draw_circle(c + Vector2(8, 16), 52, Color(0, 0, 0, 0.3))
 		die(c, 56 if state != 0 else 52, spin, n if state != 0 else 20)
@@ -887,7 +887,7 @@ class Battle extends Mini:
 	func _bite() -> void:
 		if skip > 0:
 			skip -= 1
-			_say(["\"The badger's looking for its pen.\"", "\"It's thinking about what Brad said.\""][randi() % 2] if foe == "badgers" else "\"Mittens has gone a bit quiet.\"", func() -> void: state = "pick")
+			_say(Fresh.of(["\"The badger's looking for its pen.\"", "\"It's thinking about what Brad said.\""]) if foe == "badgers" else "\"Mittens has gone a bit quiet.\"", func() -> void: state = "pick")
 			return
 		var i := randi() % HEROES.size()
 		var n := randi_range(5, 9) if foe == "badgers" else randi_range(8, 13)

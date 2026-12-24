@@ -26,6 +26,7 @@ var things := {} # id -> Dictionary(node, at, name, reach, look)
 var folk := {} # name -> Person
 var spots := {} # name -> Vector3
 var doors: Array[Dictionary] = []
+var pens: Array[Dictionary] = [] # somewhere shut up with nobody meant to be in it: {"in": Rect2, "out": where they're put down instead, "shut": bool}
 var grid := AStarGrid2D.new()
 var inside := -2
 var inside_house := ""
@@ -154,6 +155,10 @@ func lock(id: String, why: String) -> void:
 # ---------------------------------------------------------------- props and people
 
 ## Puts a prop down. Options: id, name, look (makes it something to use), y, free (does not block), s (size).
+## As thin as a poster, and nobody walks through them all the same.
+const BARS := ["cellbars", "chainlink", "picket"]
+
+
 func put(kind: String, x: float, z: float, turn := 0.0, o := {}, use := {}) -> Node3D:
 	if kind in ["tree", "pine"] and not use.has("id"): # two on one spot look like a mistake
 		for q: Variant in _trees:
@@ -168,8 +173,11 @@ func put(kind: String, x: float, z: float, turn := 0.0, o := {}, use := {}) -> N
 	var s: Vector3 = n.get_meta("size")
 	if kind in ["poster", "picture", "clock", "notice", "nowserving", "window", "board", "cork", "phone", "curtain", "eaves", "wreath", "hp_sign", "hp_board", "hp_poster", "jd_plaque", "jd_eagle", "jd_scratch", "up_oodle", "up_marquee"]:
 		n.set_meta("wall", true)
-	if not use.get("free", false) and s.x > 0.0 and s.z > 0.15 and use.get("y", 0.0) < 0.8:
+	if not use.get("free", false) and s.x > 0.0 and (s.z > 0.15 or kind in BARS) and use.get("y", 0.0) < 0.8:
 		block(n.position, s, turn, n)
+	if kind == "seats": # a row at a time
+		for r in int(o.get("rows", 4)): block(n.position + Vector3(0, 0, r * 0.95).rotated(Vector3.UP, n.rotation.y), Vector3(int(o.get("n", 8)) * 0.8 - 0.3, 1.0, 0.42), turn, n)
+	elif kind == "cc_rope": block(n.position + Vector3(1.5, 0, 0).rotated(Vector3.UP, n.rotation.y), Vector3(3.1, 1.0, 0.12), turn, n)
 	if use.has("id"):
 		add_thing(use["id"], n, use.get("name", kind.capitalize()), use.get("look", ""), use.get("reach", 0.75 + maxf(s.x, s.z) * 0.5))
 		if kind in Loot.KINDS:
@@ -593,6 +601,8 @@ func cell(p: Vector3) -> Vector2i:
 
 
 func nearest_free(p: Vector3) -> Vector3:
+	for q in pens:
+		if q.shut and (q["in"] as Rect2).has_point(Vector2(p.x, p.z)): p = q.out
 	var c := cell(p)
 	if not grid.is_point_solid(c):
 		return Vector3(c.x * 0.5 + 0.25, 0, c.y * 0.5 + 0.25)

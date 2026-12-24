@@ -68,11 +68,11 @@ static func norb(m: Mini, at: Vector2, k: float, face := 1.0, hat := true, turn 
 	for z: float in [-6.0, 7.0]:
 		m.draw_arc(Vector2(7 * face + z, -110), 6, 0, TAU, 12, Color("20202a"), 2.5)
 		m.draw_circle(Vector2(8 * face + z, -110), 2.2, Color("1c1a1c"))
-	if hat:
+	if hat and not Worn.on(m, Vector2(0, -120), 66):
 		m.draw_rect(Rect2(-33, -126, 66, 6), Color("16161a"))
 		m.draw_rect(Rect2(-20, -146, 40, 21), Color("26262e"))
 		m.draw_rect(Rect2(-20, -132, 40, 6), Color("4a2a5a"))
-	else: m.draw_arc(Vector2(0, -109), 20, PI + 0.5, TAU - 0.5, 12, HAIR, 7)
+	elif not hat: m.draw_arc(Vector2(0, -109), 20, PI + 0.5, TAU - 0.5, 12, HAIR, 7)
 	m.draw_set_transform(Vector2.ZERO)
 
 
@@ -390,7 +390,7 @@ class Tote extends Mini:
 		if hand >= 0 and fits():
 			bits[hand].at = cur
 			Sound.play("thump", -4.0)
-			said = ["It's IN.", "That's coming home with me.", "I don't know what it is. It's MINE.", "Free."].pick_random()
+			said = Fresh.of(["It's IN.", "That's coming home with me.", "I don't know what it is. It's MINE.", "Free."])
 			said_t = 1.4
 			hand = -1
 			if full() == W * H:
@@ -658,7 +658,7 @@ class Aisle extends Mini:
 			var c := Color("6a4a7a") if r == 0 or r == 5 or r == ROWS + 1 else Color("5a5a62") if r % 2 else Color("535359")
 			draw_rect(Rect2(a + Vector2(2, _y(r) - 27), Vector2(876, 43)), c)
 		for i in 9: draw_rect(Rect2(a + Vector2(20 + i * 98, _y(ROWS + 1) - 24), Vector2(60, 26)), Color("8a7a9a") if i != 4 else UI.GREEN.darkened(0.3))
-		middle(a + Vector2(442, _y(ROWS + 1) - 4), "MINE", 18, Color("0e2018"), Kit.bold)
+		middle(a + Vector2(442, _y(ROWS + 1) - 4), "MINE", 15 if Settings.large else 18, Color("0e2018"), Kit.bold)
 		text(a + Vector2(24, _y(0) + 8), "NACHOS", 22, Color("ffd86a"), Kit.bold)
 		for r in range(ROWS + 1, -1, -1):
 			for w: Dictionary in went:
@@ -846,7 +846,7 @@ class Quiz extends Mini:
 		ConGames.norb(self, a + Vector2(96, 470), 1.05)
 		ConGames.body(self, a + Vector2(786, 470), 1.05, Color("3a2f3a"), Color("e4bca4"), Color("3a2a1c"), "fedora", -1.0)
 		for i in goal:
-			draw_circle(a + Vector2(330 + i * 20 - goal * 10, 32), 7, UI.GREEN if i < mine else Color("2a2e30"))
+			draw_circle(a + Vector2((370 if Settings.large else 330) + i * 20 - goal * 10, 32), 7, UI.GREEN if i < mine else Color("2a2e30"))
 			draw_circle(a + Vector2(790 - i * 20, 32), 7, RED if i < his else Color("2a2e30"))
 		middle(a + Vector2(96, 316), "NORM", 20, UI.GREEN, Kit.bold); middle(a + Vector2(786, 316), "TRENT", 20, RED, Kit.bold)
 
@@ -989,12 +989,12 @@ class Costume extends Mini:
 		var y := 74.0
 		for r: Array in rules:
 			var ok: bool = r[2].call(pick)
-			var b := Rect2(area.position + Vector2(556, y), Vector2(300, 69))
+			var b := Rect2(area.position + Vector2(556, y), Vector2(300, 84 if Settings.large else 69))
 			draw_rect(b, Color("efe8d2"))
 			text(b.position + Vector2(12, 20), r[0], 16, Color("8a3a32"), Kit.bold)
-			draw_multiline_string(Kit.hand, b.position + Vector2(12, 41), r[1], HORIZONTAL_ALIGNMENT_LEFT, 282, 19, 2, Color("2a2420"))
+			draw_multiline_string(Kit.hand, b.position + Vector2(12, 42 if Settings.large else 41), r[1], HORIZONTAL_ALIGNMENT_LEFT, 282, fit(Kit.hand, r[1], 19, 282, 60), 2, Color("2a2420"))
 			if told or Settings.easy: draw_circle(b.position + Vector2(284, 13), 8, Color("3a9a5a") if ok else Color("c83a32"))
-			y += 73.0
+			y += 88.0 if Settings.large else 73.0
 		middle(area.position + Vector2(300, 474), said, 19, UI.TEXT)
 
 	## Him, in all of it.
@@ -1101,7 +1101,7 @@ class Runway extends Mini:
 		n[2] = 2
 		run = 0
 		crowd = maxf(0.05, crowd - 0.07)
-		said = NO.pick_random()
+		said = Fresh.of(NO)
 		said_t = 0.9
 
 	func _input(e: InputEvent) -> void:
@@ -1150,7 +1150,7 @@ class Runway extends Mini:
 			if n[2] == 1 or y < -46 or y > 330: continue
 			_arrow(o_ + Vector2(n[1] * 70, y), n[1], [Color("ff6a9a"), Color("6ac8ff"), Color("8affc8"), Color("ffc864")][n[1]] if n[2] == 0 else Color("4a2a30"), false)
 		bar(a + Vector2(24, 70), 220, crowd, UI.AMBER)
-		text(a + Vector2(24, 106), "the room", 18, UI.DIM)
+		text(a + (Vector2(254, 84) if Settings.large else Vector2(24, 106)), "the room", 18, UI.DIM)
 		if run > 2: text(a + Vector2(400, 90), "%d in a row" % run, 24, UI.GREEN, Kit.bold)
 		if said_t > 0.0: shout(a + Vector2(280, 130), said, 28, UI.TEXT, Kit.title)
 

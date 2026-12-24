@@ -338,7 +338,8 @@ static func _sheriff(p: Place) -> void:
 	p.put("poster", 81.4, 26.08, 0, {"c": "d8ceb0", "t": "WANTED\nA NAP", "px": 0.16, "tc": "3a2a20"}, u("wanted", "Wanted poster", "\"WANTED: A MAN.\" The Sheriff drew it himself. He's had four calls. All about me."))
 	p.put("counter", 82.3, 26.5, 0, {"on": "coffee"}, u("copcoffee", "Coffee", "Decaf, made at 6:05 this morning. By 6:10 they'd done all the crime."))
 	for i in 4:
-		p.put("cellbars", 83.5 + i, 31.0, 0)
+		p.put("cellbars", 83.5 + i, 31.0, 0, {}, u("celldoor", "Cell door", "Locked. There's a bed in there, with a PILLOW. That's nicer than mine.") if i == 1 else {})
+	p.pens.append({"in": Rect2(83, 26, 4, 5.1), "out": Vector3(85.0, 0, 32.4), "shut": true}) # a save from when anybody could walk in
 	p.put("bed", 86.2, 27.6, 0, {"c": "6a6a6a"})
 	p.put("toilet", 83.8, 26.6, 0)
 	p.put("tube", 80.0, 30.5, 0, {}, {"free": true})
@@ -535,7 +536,7 @@ static func _outskirts(p: Place) -> void:
 		p.put("pine" if rng.randf() < 0.55 else "tree", at.x, at.y, 0, {"n": i % 5, "s": [0.9, 1.05, 1.2][i % 3]})
 	for i in 26:
 		var at := Vector2(2.0 + i * 4.5 + rng.randf() * 2.0, rng.randf_range(73.4, 77.0))
-		if i % 3 != 1 and (at.x < 49 or at.x > 59): p.put("pine" if i % 2 else "tree", at.x, at.y, 0, {"n": i % 5, "s": 0.8}) # not a hedge of them: there's a street behind
+		if Streets.STAGE < 1 or i % 3 != 1 and (at.x < 49 or at.x > 59): p.put("pine" if i % 2 else "tree", at.x, at.y, 0, {"n": i % 5, "s": 0.8}) # not a hedge of them: there's a street behind
 	for q: Vector2 in [Vector2(64.4, 46), Vector2(70, 45.6), Vector2(78, 46.2), Vector2(88, 46), Vector2(100, 46.4), Vector2(112, 46), Vector2(83.6, 52), Vector2(84.4, 58), Vector2(99.6, 55), Vector2(74.6, 22), Vector2(88.4, 22), Vector2(101.4, 22)]:
 		p.put("tree", q.x, q.y, 0, {"n": int(q.x) % 7, "s": 1.0})
 	for i in 18:
