@@ -472,7 +472,7 @@ class Gauge extends Mini:
 		else:
 			said = "IT ALWAYS GOES OVER." if off > 0.0 else "UNDER. NOBODY'S EVER GONE UNDER."
 			Sound.play("bonk")
-		if cash != GOAL and absf(off) < 1.0: poof(area.position + Vector2(140 + 600.0 * minf(cash / 22.0, 1.0), 330), "%d CENT%s %s" % [maxi(1, roundi(absf(off) * 100.0)), "" if roundi(absf(off) * 100.0) <= 1 else "S", "OVER" if off > 0.0 else "UNDER"], Color("ff8a7a"), 4)
+		if cash != GOAL and absf(off) < 1.0: poof(area.position + Vector2(140 + 600.0 * minf(cash / 22.0, 1.0), 446), "%d CENT%s %s" % [maxi(1, roundi(absf(off) * 100.0)), "" if roundi(absf(off) * 100.0) <= 1 else "S", "OVER" if off > 0.0 else "UNDER"], Color("ff8a7a"), 4)
 		pause = 1.8
 
 	func _draw() -> void:

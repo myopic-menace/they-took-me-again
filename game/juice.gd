@@ -19,7 +19,7 @@ var ups: Array = [] # [where, words, color, size, how long it's been up]
 var shake := 0.0
 var glow := 0.0 # round the edge of the page
 var glow_c := UI.GREEN
-var said := "" # over the page, at the end
+var said := "" # at the bottom of the page, at the end
 var under := ""
 var said_t := 0.0
 var _home := Vector2.ZERO
@@ -120,17 +120,17 @@ func _draw() -> void:
 		var at := Vector2(clampf(q[0].x - w / 2, m.area.position.x + 8, maxf(m.area.position.x + 8, m.area.end.x - w - 8)), q[0].y - 46.0 * q[4])
 		draw_string_outline(f, at, q[1], HORIZONTAL_ALIGNMENT_LEFT, -1, q[3], 8, Color(0.04, 0.04, 0.05, a))
 		draw_string(f, at, q[1], HORIZONTAL_ALIGNMENT_LEFT, -1, q[3], Color(q[2], a))
-	if said_t > 0.0: # a ribbon along the top edge of the page, so that it's never over anything
+	if said_t > 0.0: # a ribbon over the line at the bottom, which has nothing more to say
 		var k := 1.0 - pow(1.0 - minf(said_t / 0.22, 1.0), 3.0)
-		var px := 27
-		var w := maxf(300.0, Kit.title.get_string_size(said, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x + 56 + (Kit.bold.get_string_size(under, HORIZONTAL_ALIGNMENT_LEFT, -1, 19).x + 26 if under != "" else 0.0)) * k
-		var r := Rect2(m.area.get_center().x - w / 2, m.area.position.y - 25, w, 38)
-		draw_rect(r.grow(3), Color(0.04, 0.04, 0.05))
+		var px := 28
+		var r := Rect2(m.area.get_center().x - m.area.size.x / 2 * k, m.area.end.y - 41, m.area.size.x * k, 39)
 		draw_rect(r, UI.AMBER)
 		if k > 0.95:
-			var x := r.position.x + 28
-			draw_string(Kit.title, Vector2(x, r.end.y - 9), said, HORIZONTAL_ALIGNMENT_LEFT, -1, px, Color("1c1814"))
-			if under != "": draw_string(Kit.bold, Vector2(r.end.x - 24 - Kit.bold.get_string_size(under, HORIZONTAL_ALIGNMENT_LEFT, -1, 19).x, r.end.y - 12), under, HORIZONTAL_ALIGNMENT_LEFT, -1, 19, Color("8a2f26"))
+			var one := Kit.title.get_string_size(said, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
+			var two := Kit.bold.get_string_size(under, HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x + 28 if under != "" else 0.0
+			var x := r.get_center().x - (one + two) / 2
+			draw_string(Kit.title, Vector2(x, r.end.y - 10), said, HORIZONTAL_ALIGNMENT_LEFT, -1, px, Color("1c1814"))
+			if under != "": draw_string(Kit.bold, Vector2(x + one + 28, r.end.y - 11), under, HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Color("8a2f26"))
 
 
 # ================================================================ how he's done before
