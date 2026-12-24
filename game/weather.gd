@@ -155,6 +155,7 @@ func small_talk(who: String) -> Array:
 func _process(dt: float) -> void:
 	if g.stage == null: return
 	if g.place != _where: _moved()
+	if g.place and g.place.snow and force == "" and (kind != "" or _wet > 0.0): _clear()
 	var want := due() if g.playing and g.place else ""
 	if want != kind and amount > 0.0:
 		amount = maxf(0.0, amount - dt / 7.0)
@@ -225,6 +226,15 @@ func _begin() -> void:
 	if int(G.cases.get("forecast", 0)) < 0 and outside():
 		var f: Array = FORECAST[kind]
 		g.ui.toast("WPUD weather, with Norb", "\"%s\"" % f[n % f.size()], UI.AMBER)
+
+
+## It's snowing instead: no rain coming down through it, no puddles on top of it, and the umbrellas go away.
+func _clear() -> void:
+	kind = ""
+	amount = 0.0
+	_wet = 0.0
+	_drop_shape()
+	if outside() and g.norb: _dress(false)
 
 
 func _end() -> void:
