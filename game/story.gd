@@ -276,6 +276,9 @@ func use(id: String) -> void:
 		await on[id].call()
 		_check()
 		return
+	if c == "petty":
+		await Petty.use(self, id)
+		return
 	if c != "":
 		await _case(c)
 		_check()
@@ -349,6 +352,7 @@ func use(id: String) -> void:
 		"radio":
 			await OnAir.rig(self)
 		"redphone": await Tips.answer(self)
+		"swampfile": await Petty.open(self)
 		"exmat": await Study.stand(self)
 		_ when id.begins_with("so_"): await Stakeout.sit(self, id)
 		_ when id.begins_with("nt_"): await Notices.use(self, id)
@@ -493,8 +497,13 @@ func case_at(id: String) -> String:
 	l += fresh
 	if Tips.on():
 		l.append("tip")
+	if Petty.on():
+		l.append("petty")
 	l.append("last")
 	for k: String in l:
+		if k == "petty":
+			if Petty.wants(id): return k
+			continue
 		var n := Cases.next(k)
 		if not n.is_empty() and (n.at as String).get_slice(":", (n.at as String).count(":")) == id and _here(n):
 			if k == now.get("only_case", k) and (k != "last" or id == "cork" or _night()):
@@ -847,6 +856,7 @@ func verb(id: String) -> String:
 		"underup": return "Climb up to the basement"
 		"bed": return "Go to bed"
 		"scope": return "Look at the sky"
+		"swampfile": return "The Petty Drawer" if Petty.ready() else "Filing cabinet"
 		"redphone": return "The Tip Line" if Tips.on() or not Tips.ready() else "Answer the Tip Line"
 		"campfire": return "Toast a marshmallow"
 		"wpudmic": return "Look at the microphone" if OnAir.next("hill").is_empty() else "Go on the air. For real."
@@ -1148,6 +1158,7 @@ func people(p: String) -> void:
 	if p == "pudding":
 		Mayor.square(pl)
 		Mayor.sign_(pl)
+		Petty.people(pl)
 		Study.furnish(pl)
 	if p == "basement":
 		Chores.furnish(pl)
@@ -1225,6 +1236,11 @@ const CHATS := {
 func _chat(who: String) -> void:
 	var wx := g.weather.small_talk(who)
 	if wx.is_empty() and G.hero == "Norb": wx = Gossip.next(who)
+	if who == "Sheriff Buckley" and Petty.ready() and cases_open() and not G.petty.has("solved") and not G.did("petty_told"):
+		G.flags["petty_told"] = true
+		await g.talk([["Sheriff Buckley", "You've got time on your hands, son. I've got a drawer."], ["Norb", "What KIND of drawer?"], ["Sheriff Buckley", "The petty kind. Bottom of the filing cabinet. Little things. Nobody ever solves them."], ["Norb", "...NOBODY?"], ["Sheriff Buckley", "Help yourself."]])
+		g.ui.toast("The Petty Drawer", "The filing cabinet, in the Sheriff's office. There's a different one in there every time.", UI.AMBER)
+		return
 	if not wx.is_empty():
 		g.face(g.place.folk[who], g.norb)
 		await g.talk(wx)

@@ -78,6 +78,7 @@ var cases := {} # case id: which stop is next, or -1 when closed
 var points := 0 # Good Boy Points
 var owned: Array = [] # what they bought
 var traits: Array = [] # traits.gd: what he said about himself at the start
+var petty := {} # petty.gd: the Sheriff's small crimes, and the one he's on
 var skills := {} # and what he has got better at
 var finds := {} # what he has found in other people's drawers, and how many
 var hero := "Norb" # who is being played
@@ -112,9 +113,10 @@ func wipe() -> void:
 	finds = {}
 	traits = []
 	skills = {}
+	petty = {}
 
 
-const KEPT := ["step", "step_id", "flags", "items", "clues", "thoughts", "photos", "looked", "looks", "place", "hour", "fizz", "nerve", "sun", "clean", "cred", "seconds", "cases", "follow", "points", "owned", "listeners", "hero", "finds", "traits", "skills"]
+const KEPT := ["step", "step_id", "flags", "items", "clues", "thoughts", "photos", "looked", "looks", "place", "hour", "fizz", "nerve", "sun", "clean", "cred", "seconds", "cases", "follow", "points", "owned", "listeners", "hero", "finds", "traits", "skills", "petty"]
 
 
 func save() -> void:
