@@ -237,8 +237,8 @@ func _enter(fresh := false) -> void:
 	if s.has("title"):
 		g.lock()
 		g.ui.black.color.a = 1.0
-		if not g.robot:
-			await g.ui.title(s.title[0], s.title[1], 2.6, Art.view(s.place, s.get("spot", "")) if G.special != "claus" else null)
+		var view: Texture2D = Art.view(s.place, str(s.get("spot", ""))) if G.special != "claus" else null # a spot can be a name, or just where he stands
+		if not g.robot: await g.ui.title(s.title[0], s.title[1], 2.6, view)
 		g.loose()
 	g.ui.goal("")
 	if s.has("run"):
@@ -1116,6 +1116,7 @@ func say(who: String, words: String) -> void:
 	await g.say(who, words)
 
 
+var _mused: Array = [] # so he doesn't say the same thing twice in an evening
 func muse() -> String:
 	if G.hero != "Norb":
 		return other().SHRUGS.pick_random()
@@ -1123,12 +1124,24 @@ func muse() -> String:
 		return ["Nine miles from my chair. I can feel it from here.", "The fork's watching me.", "This is the furthest I've ever been from a couch."].pick_random()
 	if G.place == "bunker":
 		return ["I'm fitting in. I hate it.", "Everything's beige. I can taste it.", "Don't explain things. Don't explain things. Don't explain things."].pick_random()
-	var l := ["I've told the forum I'd be back by four. Nobody asked. I like to be CLEAR.", "It's 2:40. I'm normally on my second sit.", "I check behind me every ninety seconds. So far it's been fine. That's how you know it WORKS.", "Is that a drone or a bird? Is there a difference?", "I could go for a cold meatloaf.", "Eleven years I've trained for this. Mostly sitting."]
+	var l := ["I check behind me every ninety seconds. So far it's been fine. That's how you know it WORKS.", "Is that a drone or a bird? Is there a difference?", "I could go for a cold meatloaf.", "Eleven years I've trained for this. Mostly sitting.",
+		"I'm not lost. I'm letting it come to ME.", "If I stand still for long enough, I'm SCENERY. It's how the pros do it.", "My left knee's picking something up. It's either rain or Cleveland.", "I had a thought. It was a good one. It had a HAT on.",
+		"I'm not tired. I'm conserving EVIDENCE.", "There's a crumb in this robe from before the robe.", "Somebody's got to stand here. It might as well be somebody QUALIFIED.", "I've been practicing my signature. For when they need it. On the TREATY.",
+		"I could be in my chair right now. My chair could be wondering.", "I've counted the windows. There's one more than YESTERDAY.", "I wonder if the chair's still warm. I wonder if it's TOO warm.", "I'll just rest my eyes. One at a time. In SHIFTS."]
+	var now_ := fposmod(G.hour, 24.0)
+	if now_ > 12.0 and now_ < 16.0: l += ["I've told the forum I'd be back by four. Nobody asked. I like to be CLEAR."]
+	if now_ > 14.4 and now_ < 15.0: l += ["It's 2:40. I'm normally on my second sit."]
+	if now_ > 21.0 or now_ < 4.0: l += ["This is my best time of day. Nobody's up to tell me it ISN'T.", "The dark's just the light with its back turned."]
 	if G.place == "ship":
 		l = ["It smells like a dentist's fish tank.", "Best day of my life. Worst day of my life. Tuesday.", "Nobody on the forum is going to believe the carpet."]
 	elif G.place == "home":
 		l = ["Another planet, and there's STILL a gift shop.", "My knees feel great here.", "I wish I'd charged something. Anything."]
-	return l[randi() % l.size()]
+	var fresh := l.filter(func(t: String) -> bool: return t not in _mused)
+	if fresh.is_empty():
+		_mused.clear()
+		fresh = l
+	_mused.append(fresh.pick_random())
+	return _mused.back()
 
 
 ## He reads the paper, and then he tells it what he thinks.
@@ -2164,7 +2177,7 @@ func _four() -> Array:
 			G.looked["mom_saw"] = int(G.looked.get("mom_saw", 0)) + 1
 			await say("Norb", "I'm... taking the trash for a walk.")
 			g.hush()
-			await g.go("pudding", g.place.spots["porch"] + Vector3(-2.2, 0, -0.2))
+			await g.go("pudding", g.get_place("pudding").spots["porch"] + Vector3(-2.2, 0, -0.2))
 			g.ui.fade(0.0, 0.5),
 		},
 
@@ -2242,8 +2255,7 @@ func _mom_walk() -> void:
 		for i in range(1, stops.size()):
 			while is_instance_valid(p) and g.busy > 0:
 				await get_tree().process_frame
-			if not is_instance_valid(p) or now.id != mine:
-				return
+			if not is_instance_valid(p) or now.id != mine: return
 			for w in g.place.path(p.position, stops[i]):
 				while is_instance_valid(p) and p.position.distance_to(w) > 0.1:
 					await get_tree().process_frame

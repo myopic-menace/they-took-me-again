@@ -351,6 +351,10 @@ func _monkey(which: int) -> void:
 		Sandbox.begin({"strange": which % 5, "nosy": which % 5, "unlucky": which % 5, "long": 1, "plans": true, "town": 100 + which})
 		g.begin()
 		while g.busy > 0 or g.story._busy_enter or Sandbox.num("day") == 0: await get_tree().process_frame
+	var at := "" # --at=up_town: a cat with money, that's let loose there, and keeps being put back
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--at="): at = a.get_slice("=", 1)
+	if at != "": Purse.earn(g, 300)
 	g.robot = false # it all takes as long as it takes
 	var ways := ["g_up", "g_down", "g_left", "g_right"]
 	var rest := ["g_use", "g_use", "g_use", "g_back", "g_bag", "g_board", "g_photo", "g_torch", "g_map", "g_sneak", "g_run", "g_lecture", "g_next", "g_prev", "g_pause", "g_near", "g_farther"]
@@ -363,7 +367,12 @@ func _monkey(which: int) -> void:
 		if top is Mini.Menu: # the cat stays
 			top.rows = top.rows.filter(func(q: Array) -> bool: return not q[0] is String or q[0] not in ["Quit", "Title screen"])
 			top.at_ = mini(top.at_, top.rows.size() - 1)
-		if n % 7 == 0:
+		if at != "" and g.busy == 0 and top == null and n % 100 == 0 and g.place and g.norb and not g.place.things.is_empty():
+			if G.place != at and g.story.cases_open(): await g.go(at, g.get_place(at).spots.values()[0])
+			var t: Dictionary = g.place.things[g.place.things.keys().pick_random()]
+			var p := g.place.path(g.norb.position, g.place.nearest_free(t.at))
+			if not p.is_empty(): g.norb.position = p[-1]
+		if n % 7 == 0 and (at == "" or n % 100 > 70 or top != null):
 			for a: String in ways: Input.action_release(a)
 			_press(ways.pick_random(), randf() < 0.8)
 		if n % 5 == 0:
