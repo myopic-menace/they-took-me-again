@@ -8,6 +8,7 @@ var o := {}
 var ended := false
 var area := Rect2()
 var robot := false
+var page_only := false # something to read, rather than something to win: it opens at once, and there is no skipping it
 var _soon := 0.0 # till it starts
 var flip := false # turned over to the other side, rather than closed
 

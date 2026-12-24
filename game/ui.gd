@@ -321,7 +321,7 @@ func _set_face(who: String) -> void:
 		_face_root.add_child(n)
 		cam.size = 1.1
 		cam.look_at_from_position(up + Vector3(1.1, 1.75, 3.2), up + Vector3(0, 1.22, 0.7))
-	elif Cast.LOOKS.has(who) or who == "Norb" or who.begins_with("Agent"):
+	elif Cast.LOOKS.has(who) or Extras.table("LOOKS").has(who) or who == "Norb" or who.begins_with("Agent"):
 		var l: Dictionary = Game.norb_look() if who == G.hero else here.look if here else Cast.look(who)
 		_face_person = Person.make(who, l)
 		_face_root.add_child(_face_person)
@@ -451,7 +451,7 @@ func say(who: String, text: String, alias := "") -> void:
 	_set_face(who)
 	_face_view.render_target_update_mode = SubViewport.UPDATE_DISABLED if painted.visible else SubViewport.UPDATE_ALWAYS
 	talk_name.text = alias if alias != "" else "The mayor" if who == "Goose" else who.get_slice(",", 0)
-	talk_name.add_theme_color_override("font_color", Color(NAMES.get(who, "c8d0c8")))
+	talk_name.add_theme_color_override("font_color", Color(NAMES.get(who, Extras.table("NAMES").get(who, "c8d0c8"))))
 	talk_text.text = text
 	Said.note(talk_name.text, text, Color(NAMES.get(who, "c8d0c8")))
 	talk_text.visible_characters = 0

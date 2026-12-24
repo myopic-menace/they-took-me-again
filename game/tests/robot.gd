@@ -54,6 +54,8 @@ func _ready() -> void:
 			cases = true
 		if a == "--tips": # the red phone
 			_tips.call_deferred()
+		if a.begins_with("--extra="): # the test in one file of extras/
+			_extra.call_deferred(a.get_slice("=", 1))
 		if a == "--petty": # the Sheriff's drawer
 			_petty.call_deferred()
 		if a == "--chairs": # every stakeout
@@ -544,6 +546,15 @@ func _tips() -> void:
 	if Tips.closed() != Tips.LIST.size() or Tips.on():
 		fail("the phone's still ringing")
 		return
+	print("ROBOT DONE")
+	Game.leave()
+
+
+## The test one feature brought along with it.
+func _extra(which: String) -> void:
+	set_process(false)
+	while g.busy > 0 or g.place == null: await get_tree().process_frame
+	await load("res://extras/%s.gd" % which).call("robot", g)
 	print("ROBOT DONE")
 	Game.leave()
 

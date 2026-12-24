@@ -223,7 +223,7 @@ func paintings() -> void:
 	for l: Array in Art.VIEWS.values() + [Art.SPOTS.values()]:
 		for v: String in l: check(Art.pic("go-" + v) != null, "the view " + v)
 	for c: Dictionary in Cases.LIST:
-		check(Art.CASES.get(c.id, "") in Art.STICKERS, "a sticker for " + c.id)
+		check(Art.CASES.get(c.id, c.get("sticker", "")) in Art.STICKERS, "a sticker for " + c.id)
 
 
 func pausing() -> void:
