@@ -90,10 +90,23 @@ static func use(s: Story, id: String) -> bool:
 
 
 ## One new thing from each of them, after.
+## Whatever anybody else has going on comes first. These will keep.
 static func hello(s: Story, who: String) -> bool:
+	if not _has(who): return false
+	for f: GDScript in Extras.having("hello"):
+		if f != Candle and await f.call("hello", s, who): return true
+	return await _told(s, who)
+
+
+## Whether there's a line of theirs he hasn't heard.
+static func _has(who: String) -> bool:
 	if G.hero != "Norb": return false
+	if over(): return who in ["Wanda", "Sheriff Buckley", "Mrs. Hendershot", "Dad", "Kiran"] and not box().get("said_" + who, false)
+	return who == "Wanda" and int(G.cases.get("last", 0)) < 0 and int(G.cases.get("solder", 0)) < 0 and not box().get("nudge", false)
+
+
+static func _told(s: Story, who: String) -> bool:
 	if not over():
-		if who != "Wanda" or int(G.cases.get("last", 0)) >= 0 or int(G.cases.get("solder", 0)) < 0 or box().get("nudge", false): return false
 		box()["nudge"] = true
 		await s._case_talk([["Wanda", "It was a lovely party, sugar. Everybody was there."], ["Wanda", "...Well. Nearly everybody."], ["Norb", "Who WASN'T?"], ["Wanda", "Your daddy, hon. Did you ever look on that bench of his?"]])
 		return true
@@ -103,7 +116,6 @@ static func hello(s: Story, who: String) -> bool:
 		"Mrs. Hendershot": [["Mrs. Hendershot", "11:26 PM. One small flame. Two of them, this time."], ["Norb", "Two FLAMES?"], ["Mrs. Hendershot", "No, dear. One flame."]],
 		"Dad": [["Dad", "Thirty years, for eight pins."], ["Norb", "You could've done it with a PAPER CLIP."], ["Dad", "..."], ["Dad", "Don't tell me that, champ."]],
 		"Kiran": [["Kiran", "I called my mom, man. At breakfast. I asked her what she'd like."], ["Norb", "What'd she SAY?"], ["Kiran", "She cried for like ten minutes. And then she said a cable."]]}
-	if not says.has(who) or box().get("said_" + who, false): return false
 	box()["said_" + who] = true
 	await s._case_talk(says[who])
 	return true
@@ -533,7 +545,7 @@ static func robot(g_: Game) -> void:
 	await use(st, "cn_toaster")
 	for q: Array in chat(st, "Mom"): await q[1].call()
 	for who: String in ["Wanda", "Sheriff Buckley", "Mrs. Hendershot", "Dad", "Kiran"]:
-		if not await hello(st, who): push_error("ROBOT FAILED: %s has nothing to say about it" % who)
+		if not _has(who) or not await _told(st, who) or _has(who): push_error("ROBOT FAILED: %s has nothing to say about it" % who)
 	for i in 40: # whoever turns up, and wherever they'd like to be, it can be done
 		var m := CandleGames.play("hide")
 		m.begin()
