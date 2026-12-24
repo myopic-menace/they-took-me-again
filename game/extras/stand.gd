@@ -206,9 +206,15 @@ class Rush extends Mini:
 	var said_t := 0.0
 	var pay: Array = [] # money floating off
 	var over_ := false
+	var menu: Array = [] # drinks he's worked out at the laboratory that these trays can make: [name, [i, i, i]]
 
 	func begin() -> void:
 		q = SnackStand.SHIFTS[o.shift]
+		for r: Array in Snacks.RECIPES:
+			if not Snacks.sub("made").has(r[0]): continue
+			var l: Array = []
+			for i in 3: for k in int(q[4]): if shelf(i)[k][0] == r[2 + i]: l.append(k)
+			if l.size() == 3: menu.append([r[1], l])
 		for i in 3: at_[i] = int(q[4]) / 2
 
 	func noise(n: String, db := 0.0) -> void:
@@ -231,9 +237,14 @@ class Rush extends Mini:
 		for i in 3: want.append(randi() % int(q[4]))
 		var usual: bool = usuals.has(who) and randf() < 0.6
 		if usual: want = usuals[who]
+		var name_ := "" # asks for it by name, and pays more for it
+		if not usual and not menu.is_empty() and randf() < 0.28:
+			var m: Array = menu.pick_random()
+			name_ = m[0]
+			want = m[1]
 		usuals[who] = want
 		var all := lerpf(17.0, 11.5, along()) * Blade.by(1.35, 1.0)
-		line.append({"who": who, "want": want, "left": all, "all": all, "usual": usual, "t": 0.0})
+		line.append({"who": who, "want": want, "left": all, "all": all, "usual": usual, "name": name_, "t": 0.0})
 		noise("ding", -14.0)
 
 	func step(dt: float) -> void:
@@ -298,7 +309,7 @@ class Rush extends Mini:
 			return
 		for c: Dictionary in line:
 			if c.want == cup:
-				var tip := 1 + int(ceilf(2.0 * c.left / c.all)) + mini(streak / 4, 3) + int(c.usual)
+				var tip := 1 + int(ceilf(2.0 * c.left / c.all)) + mini(streak / 4, 3) + int(c.usual) + 2 * int(c.name != "")
 				money += tip
 				served += 1
 				streak += 1
@@ -405,6 +416,7 @@ class Rush extends Mini:
 			if c.usual and c.t < 4.5:
 				middle(r.position + Vector2(63 + slide, 46), "\"The usual.\"", 18, Color("2a2420"), Kit.hand)
 				middle(r.position + Vector2(63 + slide, 68), "?  ?  ?", 19, Color("8a8478"), Kit.bold)
+			elif c.name != "" and c.t < 4.5: draw_multiline_string(Kit.hand, r.position + Vector2(8 + slide, 46 if Kit.hand.get_string_size(c.name, HORIZONTAL_ALIGNMENT_LEFT, -1, 17).x > 106 else 56), c.name, HORIZONTAL_ALIGNMENT_CENTER, 110, 17, 2, Color("8a2f2a"))
 			else: for j in 3: icon(r.position + Vector2(24 + j * 39 + slide, 51), j, c.want[j], 1.15)
 			draw_rect(Rect2(r.position + Vector2(8, 188), Vector2(110, 8)), Color(0, 0, 0, 0.5))
 			draw_rect(Rect2(r.position + Vector2(8, 188), Vector2(110 * left, 8)), Color("5ad87a").lerp(Color("ff5a4a"), 1.0 - left))
@@ -421,6 +433,7 @@ class Rush extends Mini:
 		text(a + Vector2(42, 346), "Streak %d" % streak if streak > 1 else "", 20, UI.GREEN)
 		var info := "%d s" % maxi(0, ceili(q[3] - clock)) if q[3] > 0.0 else "%d walked off" % gone
 		var w := Kit.bold.get_string_size(info, HORIZONTAL_ALIGNMENT_LEFT, -1, 28).x
+		if clock < 7.0 and not menu.is_empty(): middle(a + Vector2(440, 484 if said_t <= 0.0 else 9999), "They can ask for your own recipes by name. Those pay $2 more.", 20, UI.DIM)
 		text(a + Vector2(842 - w, 316), info, 28, UI.TEXT, Kit.bold)
 		var need: Array = q[7].filter(func(n: int) -> bool: return n > money)
 		var words := "Next star: $%d" % need[0] if not need.is_empty() else "Three stars!"
