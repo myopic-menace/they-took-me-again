@@ -2480,6 +2480,7 @@ func _six() -> Array:
 				await say("Sheriff Buckley", "Two hundred and twelve reports you filed, Norbert. You know I read every one?")
 				await say("Norb", "You wrote \"swamp gas\" on all of them.")
 				await say("Sheriff Buckley", "Quiet town. Not a lot of mail. I looked forward to those.")
+				if G.did("cf_shown"): await say("Sheriff Buckley", ["You put on a slide show. You said we were in DENIAL. I've thought about that, son. In several chairs.", "You put on a slide show. You asked if anybody believed it. I should've put my hand up.", "You put on a slide show, and you said thank you after. I went home and told my dog."][int(G.choices.get("press", 0))])
 				await say("Sheriff Buckley", "...It isn't gas, is it?")
 				await say("Norb", "No, Dale. It's not gas.")
 				await say("Sheriff Buckley", "Well. Give me the pen.")
@@ -2494,6 +2495,7 @@ func _six() -> Array:
 				await say("Mrs. Hendershot", "Thirty one years I've watched that house. Every night, one light on. Yours.")
 				await say("Mrs. Hendershot", "I don't sleep so well since Harold. It's nice, knowing somebody else is up.")
 				await say("Norb", "...I didn't know that, Mrs. Hendershot.")
+				if G.did("bp_ida"): await say("Mrs. Hendershot", ["You asked me where all those casseroles went. Up there, was it? Well. I hope they send the dishes back.", "You asked me why nobody told you. I'm telling you now, dear. She looked back at your window every single time.", "You asked me if she ever looks back. She's looking down now, dear. I'd wave."][int(G.choices.get("bp_ida", 0))])
 				await say("Mrs. Hendershot", "Well, you only ever came over to ask me things. I had COOKIES. Where do I sign?")
 				g.hush()
 				g.loose()
@@ -2671,6 +2673,9 @@ func _debate() -> void:
 	g.cam(Vector3(16, 0, 9.4), 11.5)
 	Sound.music("tense")
 	await say("Norb", "I've got a form. 88-B. Five signatures. And one horse.")
+	if G.did("exhibited"):
+		await say("Little Vleem", "THAT IS THE MAN FROM THE MUSEUM. " + ["HE SAID HE WAS NOT REAL. I BELIEVED HIM.", "HE ASKED ME IF I WAS REAL. NOBODY ELSE HAS.", "IT IS A TRILBY."][int(G.choices.get("exhibit", 0))])
+		await say("The Auditor", "The gallery will not speak to the exhibits.")
 	await say("The Auditor", "Noted. Now, the charges. You may respond with EVIDENCE. If you have any. People never do.")
 	var n := 0
 	while n < CLAIMS.size():
