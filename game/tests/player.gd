@@ -1,7 +1,7 @@
 extends Node
 ## Plays the story the way a person does: with the stick and the buttons, at walking pace, reading as he goes, with none of the
 ## robot's shortcuts. It only follows the arrow. It tells you where it got to, how long that took, and where it stood still.
-## godot --headless --path game --fixed-fps 30 res://tests/player.tscn -- [--from=pants] [--until=cows_look] [--december] [--seed=3]
+## godot --headless --path game --fixed-fps 30 res://tests/player.tscn -- [--from=pants] [--until=cows_look] [--december] [--seed=3] [--cases=1/8 or --case=vote]
 var g: Game
 var n := 0
 var still := 0 # frames since anything was found out
@@ -13,6 +13,10 @@ var held := {}
 var began := 0.0
 var step := ""
 var pushed := 0
+var part := "" # --cases=1/8: every town case after the story, an eighth of them at a time
+var only := "" # --case=vote: just the one
+var shared := false
+var tried := {}
 var last := Vector3.ZERO
 var last_to := Vector3.INF
 
@@ -21,6 +25,10 @@ func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--until="): until = a.get_slice("=", 1)
 		if a.begins_with("--from="): from = a.get_slice("=", 1)
+		if a.begins_with("--cases="): part = a.get_slice("=", 1)
+		if a.begins_with("--case="):
+			only = a.get_slice("=", 1)
+			part = "1/1"
 	Controls.set_up()
 	get_window().size = Vector2i(1280, 800)
 	g = Game.new()
@@ -70,11 +78,36 @@ func _process(_dt: float) -> void:
 		if step != "": print("PLAYER %s took %.0f s" % [step, G.seconds - began])
 		step = id
 		began = G.seconds
-		if step == until or G.step_id == "after":
+		if step == "after" and part != "" and not shared:
+			shared = true
+			G.flags["files"] = true
+			var all: Array = Cases.LIST + Chores.LIST
+			for i in all.size():
+				if only == "" and i % int(part.get_slice("/", 1)) == int(part.get_slice("/", 0)) - 1 and all[i].id != "last": continue
+				if all[i].id == only: continue
+				G.cases[all[i].id] = -1
+				G.flags["case_" + all[i].id] = true
+				if all[i].id == "diploma": G.flags["diploma"] = true
+		elif part == "" and (step == until or G.step_id == "after"):
 			print("PLAYER DONE at ", step)
 			Game.leave()
 			return
-	var know := "%s %s %s %s" % [id, G.place, G.flags.size(), G.items.size()]
+	if part != "" and id == "after" and G.did("files") and g.busy == 0 and (G.follow == "" or Cases.next(G.follow).is_empty()):
+		if G.follow != "": print("PLAYER closed %s in %.0f s" % [G.follow, G.seconds - began])
+		began = G.seconds
+		G.follow = ""
+		for c: Dictionary in Cases.LIST + Chores.LIST:
+			if only != "" and c.id != only: continue
+			if c.id != "last" and Cases.is_open(c.id) and not Cases.next(c.id).is_empty() and not tried.has(c.id):
+				tried[c.id] = true
+				G.follow = c.id
+				print("PLAYER takes up ", c.id)
+				break
+		if G.follow == "" and g.busy == 0:
+			print("PLAYER DONE with %d cases" % tried.size())
+			Game.leave()
+			return
+	var know := "%s %s %s %s %s" % [id, G.place, G.flags.size(), G.items.size(), G.cases]
 	if know != knew:
 		knew = know
 		still = 0
@@ -83,6 +116,11 @@ func _process(_dt: float) -> void:
 	if still == 30 * 100: tell("STANDING STILL")
 	if still > 30 * 220:
 		tell("PLAYER STUCK")
+		if part != "" and id == "after" and g.busy == 0 and G.follow != "": # on to the next one
+			print("PLAYER GAVE UP on ", G.follow)
+			G.cases[G.follow] = -1
+			still = 0
+			return
 		Game.leave(1)
 		return
 	if g.ui.over.get_child_count() > 0:
@@ -106,6 +144,8 @@ func _process(_dt: float) -> void:
 		stick(Vector2.ZERO)
 		return
 	var to := g.story.goal_id()
+	if part != "" and id == "after": to = g.story.case_id()
+	if id == "dc_siege": to = "dc_pot_in" # nobody nods off next to the coffee
 	var spot: Variant = g.place.things[to].at if g.place.things.has(to) else g.place.spots.get(to)
 	if spot == null:
 		stick(Vector2.ZERO)
@@ -139,11 +179,16 @@ func _process(_dt: float) -> void:
 	var d: Vector3 = (route[0] if not route.is_empty() else spot as Vector3) - me
 	if G.fizz > 0.3 and route.size() > 12: Input.action_press("g_run")
 	elif G.fizz < 0.08 or route.size() < 5: Input.action_release("g_run")
+	if g.story.now.get("id", "") == "fj_beams" and me.x > 42.2: # a beam that's on: wait for it, or step back
+		for i in 5:
+			var beam: Node3D = g.place.things["fj_beam%d" % i]["node"]
+			var away: float = me.z - beam.position.z
+			if beam.visible and away > 0.0 and away < 1.1: d = Vector3(0, 0, 1) if away < 0.7 else Vector3.ZERO
 	stick(Vector2((d.x - d.z) / 2.0, (d.x + d.z) / 2.0).normalized() if Vector2(d.x, d.z).length() > 0.1 else Vector2.ZERO)
 
 
 func tell(what: String) -> void:
-	print("%s in %s, %s, at %.1f %.1f. Goal %s, near '%s', busy %d, over %s, talk %s, black %.1f, way %s to %s" % [what, g.story.now.get("id", ""), G.place, g.norb.position.x if g.norb else 0.0, g.norb.position.z if g.norb else 0.0, g.story.goal_id() if g.place else "", g.near, g.busy, g.ui.over.get_children(), g.ui.talk.visible, g.ui.black.color.a, route.slice(0, 3), g.story.target()])
+	print("%s in %s, %s, at %.1f %.1f. Case %s, goal %s, near '%s', busy %d, over %s, talk %s, black %.1f, way %s to %s" % [what, g.story.now.get("id", ""), G.place, g.norb.position.x if g.norb else 0.0, g.norb.position.z if g.norb else 0.0, G.follow, g.story.goal_id() if g.place else "", g.near, g.busy, g.ui.over.get_children(), g.ui.talk.visible, g.ui.black.color.a, route.slice(0, 3), g.story.target()])
 	if g.norb == null: return
 	print("  pose %s, stick %s, locker '%s', fizz %.2f, speed %.1f, lecture %s, photo %s" % [g.norb.pose, Controls.stick(), g.locker, G.fizz, g.norb.speed, Input.is_action_pressed("g_lecture"), Input.is_action_pressed("g_photo")])
 	for x in range(-2, 3):
