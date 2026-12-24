@@ -73,8 +73,11 @@ func go():
 			if p.hits(Vector3(c.x*.5+.25,0,c.y*.5+.25),0.24): stuckc+=1
 		for id in p.things:
 			var t=p.things[id]; var ok=false
-			for c in seen:
-				if Vector2(c.x*.5+.25-t.at.x,c.y*.5+.25-t.at.z).length()<t.reach+0.35: 
+			var r := int(ceilf((t.reach + 0.35) * 2)) + 1
+			var mid := Vector2i(floori(t.at.x * 2), floori(t.at.z * 2))
+			for i in (2 * r + 1) * (2 * r + 1): # the bits of floor round it
+				var c := mid + Vector2i(i % (2 * r + 1) - r, i / (2 * r + 1) - r)
+				if seen.has(c) and Vector2(c.x*.5+.25-t.at.x,c.y*.5+.25-t.at.z).length()<t.reach+0.35: 
 					var a=Vector3(c.x*.5+.25,0,c.y*.5+.25)
 					if t.has("door") or p.clear(a,t.at+(a-t.at).limit_length(t.get("near",.1))): ok=true;break
 			if not ok:

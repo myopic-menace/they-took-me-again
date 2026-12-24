@@ -2,7 +2,7 @@ class_name Streets
 extends RefCounted
 ## The rest of Pudding Falls: the streets that were always there, all the way round the ones he knew. It's all one map with the
 ## old town ("pudding"), which hasn't moved: what's west and north of it is below nought. The roads, the lots and what's on each
-## are here, in districts. A picture of it all is made by docs/town/draw_map.py.
+## are here, in districts. How a building gets onto it: docs/town.md.
 ## What's on a lot comes from somebody else: stores from extras/shops.gd, houses and homes from extras/hs_lots.gd, and what's
 ## between them (and the schools, the parks and the rest) from any file in extras/ with a `static func street(p: Place)`.
 ##
@@ -84,6 +84,8 @@ const GROUNDS := {
 	"middle": [Rect2i(306, 184, 60, 20), 3, "Middle school"], "preschool": [Rect2i(306, 232, 24, 28), 3, "Preschool"], "water_tower": [Rect2i(336, 232, 20, 28), 3, "Water tower"],
 	"power": [Rect2i(130, 270, 50, 16), 3, "Power station"], "water": [Rect2i(186, 270, 48, 16), 3, "Water works"], "factory2": [Rect2i(246, 270, 60, 16), 3, "Factory"], "radio": [Rect2i(312, 270, 40, 16), 3, "Radio station"],
 }
+## Bits of open ground that somebody else's story needs, kept clear: [x, z, stage]. Ask before moving one.
+const SPOTS := {"bi_hedge": [22.5, 28.5, 1], "bi_home": [20.8, 36.0, 1], "bi_wheel": [-98.0, 65.0, 1], "bi_chain": [182.0, 120.0, 2], "bi_seat": [242.0, 232.0, 3]}
 ## Who builds what: each has a `static func build(p: Place, key: String, x: int, z: int)`, for a building of 10 by 8 with its door
 ## in the south side, and does nothing for a key it hasn't got.
 const BUILDERS := {"shop": "res://extras/shops.gd", "food": "res://extras/eats.gd", "service": "res://extras/services.gd"}
@@ -161,6 +163,8 @@ static func build(p: Place) -> void:
 		for i in range(q[2] + 2, q[3], 6): p.put("zebra", i + 1.0, q[1] + 2.0, 90, {"w": 0.12, "c": "b8ac5a"}, {"free": true, "s": 0.3})
 	for q: Array in _pieces(LANES): p.ground(q[1], q[2], 4, q[3] - q[2], ROAD, 7)
 	_furnish(p)
+	for k: String in SPOTS:
+		if SPOTS[k][2] <= STAGE: p.spots[k] = Vector3(SPOTS[k][0], 0, SPOTS[k][1])
 	for q: Array in lots(): _lot(p, q[0], q[1])
 	for f: GDScript in Extras.having("street"): f.call("street", p)
 	for k: String in STANDING: # until somebody's built it
@@ -255,4 +259,11 @@ static func notes() -> Array:
 	for k: String in GROUNDS:
 		var at: Vector2i = GROUNDS[k][0].get_center()
 		if out(k): l.append([at.x, at.y, GROUNDS[k][2]])
+	for q: Array in lots(): # the shops
+		if FRONTS.has(q[1]): l.append([corner(q[0]).x + 6, corner(q[0]).y + 6, (FRONTS[q[1]] as String).capitalize()])
 	return l
+
+
+## The parts of town, for the page of his map with all of it on: what he calls them, not what they're called.
+static func parts() -> Array:
+	return [[52, 27, "HOME BASE"], [-100, -10, "Our side"], [212, 84, "Downtown"], [212, -20, "The nice end"], [336, 110, "The far end"], [30, 160, "Down the hill"], [-100, 150, "SCHOOL"], [-90, 208, "Graves"], [184, 238, "Big park"], [90, 238, "Factory"], [-6, 238, "Trailers"], [270, 26, "Hospital"], [270, 194, "Motel"]]

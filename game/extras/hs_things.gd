@@ -133,8 +133,8 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 				var out := (0.25 + (i % 4) * 0.16) * s
 				var up := (1.55 - (i % 4) * 0.28) * s
 				var tip := v(cos(a) * out * 1.5, up, sin(a) * out * 1.5)
-				m.bar(v(0, 0.3 * s, 0), tip * v(0.55, 1, 0.55), 0.018 * s, g.darkened(0.25), 0, 0, 5)
-				m.at(tip * v(0.8, 0.97, 0.8), v(0, -rad_to_deg(a), -35)).ball(v(0, 0, 0), v(0.3 * s, 0.022, 0.13 * s), g.lightened((i % 3) * 0.08), 0, 0.0, 5, 10).at()
+				m.bar(v(0, 0.3 * s, 0), tip * v(0.55, 1, 0.55), 0.018 * s, g.darkened(0.25), 0, 0, 4)
+				m.at(tip * v(0.8, 0.97, 0.8), v(0, -rad_to_deg(a), -35)).ball(v(0, 0, 0), v(0.3 * s, 0.022, 0.13 * s), g.lightened((i % 3) * 0.08), 0, 0.0, 4, 8).at()
 			if o.has("bloom"):
 				for i in 4: m.ball(v(cos(i * 1.7) * 0.3 * s, (1.2 + i * 0.1) * s, sin(i * 1.7) * 0.3 * s + 0.1), v(0.08, 0.07, 0.08), Color(o.bloom))
 		"hs_in_lectern": # a book on a stand
@@ -148,7 +148,7 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 				var x := (i - (n - 1) / 2.0) * 0.5
 				var low := 1.5 + sin(i * 2.1) * 0.45
 				m.bar(v(x, 2.5, 0.05), v(x + 0.06, low, 0.07), 0.014, Color("4a6a38"), 0, 0, 5)
-				for j in 5: m.ball(v(x + (0.07 if j % 2 else -0.06), lerpf(2.45, low, j / 4.0), 0.09), v(0.08, 0.06, 0.03), Color("5a8a48").lightened((j + i) % 3 * 0.07))
+				for j in 5: m.ball(v(x + (0.07 if j % 2 else -0.06), lerpf(2.45, low, j / 4.0), 0.09), v(0.08, 0.06, 0.03), Color("5a8a48").lightened((j + i) % 3 * 0.07), 0, 0, 3, 6)
 		"hs_in_fruit": # and a bowl of it on a table
 			m.size = v(1.4, 0.78, 0.8)
 			m.box(v(0, 0.75, 0), v(1.4, 0.06, 0.8), Color("d8cdb8"), 1)

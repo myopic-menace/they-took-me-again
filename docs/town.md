@@ -35,3 +35,8 @@ there's a house (`p.house` or `Closed.building`) inside it.
   just south of something he needs to see.
 - A mat and a lit lamp by the door: he can go in, now or later. Without them it's shut for good, and all he can do is knock.
 - What he can't get into is black, and nobody promises that it'll open. Plenty of it is only there.
+
+## A spot for a story
+
+Something that has to turn up somewhere in the new streets gets a place in `Streets.SPOTS`, by its own name, and finds it as
+`p.spots["its_name"]`. Nothing else goes there. `res://tests/reach.gd` fails if he can't walk to one.
