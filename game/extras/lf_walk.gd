@@ -242,7 +242,7 @@ static func _walk(g: Game, w: Dictionary, dt: float) -> void:
 	if Roads.on_road(g.place, q.position): # somebody's going by right in front of them
 		var to := q.position + d.normalized() * 0.4
 		if w.held < 3.0 and g.life.cars.any(func(c: Dictionary) -> bool: return c.n != null and is_instance_valid(c.n) and Traffic._touches(c.n, Vector2(to.x, to.z), 1.4)):
-			w.held += dt if g.life.cars.all(func(c: Dictionary) -> bool: return c.v < 0.2 or c.n.position.distance_to(q.position) > 5.0) else 0.0
+			w.held += dt if g.life.cars.all(func(c: Dictionary) -> bool: return c.n == null or c.v < 0.2 or c.n.position.distance_to(q.position) > 5.0) else 0.0
 			q.speed = 0.0
 			return
 	else: w.held = 0.0
