@@ -18,8 +18,8 @@ const LEVELS := {
 const DIAL := [0.0, 0.5, 1.0, 1.5, 2.0]
 const DAYS := [[8, "SHORT (8 MINUTES)"], [14, "ORDINARY (14 MINUTES)"], [25, "LONG (25 MINUTES)"], [0, "TILL HE GOES TO BED"]]
 const STAY := "Ask it to stay"
-const MEDALS := {"sb_stay": ["Town Planner", "Five landmarks. It's my town now. It's a MESS. It's BEAUTIFUL.", "Ask five strange things to stay, in one sandbox town."], "sb_week": ["A Week In The Life", "Seven days. Nothing happened. EVERYTHING happened.", "Live seven days in a sandbox town."], "sb_good": ["Man With A Plan", "Five good days. Not in a ROW. Let's not get silly.", "Do all three things, on five days in one sandbox town."], "sb_odd": ["I'm Not Even Surprised", "I've looked into all twenty of them. They've looked into ME.", "Look into twenty strange things in a sandbox."]}
-const FACTS := ["If you leave something in the street for long enough, it's HERITAGE.", "There's a town in Ohio with a statue of a bathtub. There ISN'T. But you'd go, wouldn't you.", "Newspaper goes yellow because of what's in it. Not the ink. The NEWS.", "There's more spoons made every year than there are people to go with them. Who's got the SPARES?", "Nobody's ever had an ordinary day. There's always a spoon.", "The word \"sandbox\" is from a box. With SAND in. I looked it up. It took all day.", "In 1939 a man in Pennsylvania got a letter addressed to \"Nobody In Particular\". He was VERY particular about it.",
+const MEDALS := {"sb_stay": ["Town Planner", "Five landmarks. It's my town now. It's a MESS. It's BEAUTIFUL.", "Ask five strange things to stay, in one sandbox town."], "sb_week": ["A Week In The Life", "Seven days. Nothing happened. EVERYTHING happened.", "Live seven days in a sandbox town."], "sb_good": ["Man With A Plan", "Five good days. Not in a ROW. Let's not get silly.", "Do all three things, on five days in one sandbox town."], "sb_odd": ["I'm Not Even Surprised", "I've looked into twenty of them. They've looked into ME.", "Look into twenty strange things in a sandbox."]}
+const FACTS := ["A toaster only goes up to six because of what happened at SEVEN.", "The tuba was invented in 1835. Nobody's ever said what FOR.", "If a phone rings and nobody's there to hear it, it's a WARNING.", "A snowman's the only statue you're allowed to put up without a permit.", "If you leave something in the street for long enough, it's HERITAGE.", "There's a town in Ohio with a statue of a bathtub. There ISN'T. But you'd go, wouldn't you.", "Newspaper goes yellow because of what's in it. Not the ink. The NEWS.", "There's more spoons made every year than there are people to go with them. Who's got the SPARES?", "Nobody's ever had an ordinary day. There's always a spoon.", "The word \"sandbox\" is from a box. With SAND in. I looked it up. It took all day.", "In 1939 a man in Pennsylvania got a letter addressed to \"Nobody In Particular\". He was VERY particular about it.",
 	"A day's getting longer by two thousandths of a second every hundred years. I can FEEL it.", "The front page of a newspaper is the only page that knows what happened.", "Every town's got one street that's a bit too quiet, and one that's a bit too loud, and they're never INTRODUCED.",
 	"If you flip a coin ten thousand times, you've got a problem.", ["night", "Midnight's not the middle of the night. It's the START of it. Nobody was consulted."]]
 
@@ -449,7 +449,7 @@ static func _stay(s: Story, id: String, it: Array) -> void:
 	await g.talk([["Norb", ["I've asked. It didn't say NO.", "I said, \"You can stop here, if you like.\" It's got nowhere to BE.", "I've told it it's got a home. I got a bit EMOTIONAL.", "I've done the paperwork. It's a napkin. It's BINDING."][n % 4]], ["Norb", ["So that's there now. That's a LANDMARK.", "People are going to give directions with that.", "This town's starting to look like the inside of my HEAD."][n % 3]]])
 	Sound.play("win", -4.0)
 	g.ui.toast("%s: here to stay" % it[1], "Town number %d is the only one that's got it there." % num("town"), UI.AMBER)
-	news(8, "%s TO REMAIN" % (it[1] as String).to_upper(), "\"It asked nicely,\" says man. It didn't", "The council has met, and has agreed that %s can stay where it is, because nobody wants to be the one to lift it. A man in a hat cut a ribbon. He'd brought his own ribbon." % _small(it[1]))
+	news(8, "HERE TO STAY: %s" % (it[1] as String).to_upper(), "\"It asked nicely,\" says man. It didn't", "The council has met, and has agreed that %s can stay where it is, because nobody wants to be the one to lift it. A man in a hat cut a ribbon. He'd brought his own ribbon." % _small(it[1]))
 	G.cred += 2
 	await Behind.learn(s, it[0])
 	Medals.give(g)
@@ -607,6 +607,10 @@ static func end_day(s: Story, dropped: bool) -> void:
 	Medals.give(g)
 
 
+## The same news isn't always put the same way.
+static func _head(l: Array) -> String: return l[(num("day") * 3 + num("town")) % l.size()]
+
+
 ## What happened, going by what's changed since this morning. The biggest thing goes first.
 static func _write() -> void:
 	var b := box()
@@ -615,25 +619,25 @@ static func _write() -> void:
 	if by.call("filed") > 0:
 		var who: String = Secrets.out().keys().filter(func(w: String) -> bool: return Secrets.out()[w] == "filed")[-1]
 		news(9, "%s %s" % [who.to_upper(), Secrets.find(Secrets.box().who[who])[1]], "\"It's true,\" says man with notebook", "%s has a secret, and now everybody does. It was put on the internet on %s, with a photo. \"It's a relief, honestly,\" said a friend of the family, who had also been hiding it." % [who, day])
-	if by.call("kept") > 0: news(7, "MAN KNOWS SOMETHING", "\"I'm not saying,\" he says, to everybody", "A man in a hat knows something about somebody on Maple Street, and he isn't going to tell. He told this newspaper that he isn't going to tell. He was in the office for an hour and ten minutes.")
-	if by.call("petty") > 0: news(6, "SMALL CRIME SOLVED", "Sheriff \"has a whole drawer of them\"", "A very small crime was solved on %s. The culprit has said sorry. The Sheriff has thanked a member of the public, and has asked him to go home." % day)
-	if by.call("rows") > 0: news(6, "NEIGHBORS SPEAKING AGAIN", "It was somebody else's fault", "Two people who weren't speaking are speaking. A third had drawn a diagram. All parties agree that the diagram didn't help, but that the drawing of them was quite good.")
-	if by.call("help") > 0: news(5 + mini(by.call("help"), 3), "HERO IN SANDALS" if by.call("help") < 3 else "HERO IN SANDALS, AGAIN", "\"He ran,\" say witnesses. \"HIM.\"", "Something got loose on Maple Street on %s, and a man went after it. He was seen to run. He has asked that the photo be printed large." % day)
-	if by.call("hats") > 0: news(5, "MAN FINDS ANOTHER HAT", "\"I've only the one head,\" he admits", "A hat has been found, and is being worn. It is understood that there are more. A spokesman for the head said it was \"holding up\".")
-	if by.call("jobs") > 0: news(5, "MAN HAS JOB, BRIEFLY", "\"It was an odd one,\" he says", "Work was done on %s, by hand, for money. The man who did it would like it known that he isn't employed. He was just nearby." % day)
-	if by.call("books") > 0: news(4, "COMIC BOUGHT, READ, BAGGED", "\"It's an INVESTMENT,\" says man of thirty four", "Money changed hands at a truck on Maple Street on %s. The buyer turned the pages with tweezers. He's asked us to say \"graphic literature\". We've said comic." % day)
-	if by.call("page") > 0: news(4, "CALENDAR PROVED RIGHT", "Page torn off with some force", "A mystery off a novelty calendar was cleared up on %s. The calendar cost a dollar. \"It's the best dollar anybody ever spent on me,\" said a man of thirty four." % day)
+	if by.call("kept") > 0: news(7, _head(["MAN KNOWS SOMETHING", "MAN SMILES, WON'T SAY WHY", "SECRET SAFE WITH MAN WHO TELLS EVERYBODY HE HAS ONE"]), "\"I'm not saying,\" he says, to everybody", "A man in a hat knows something about somebody on Maple Street, and he isn't going to tell. He told this newspaper that he isn't going to tell. He was in the office for an hour and ten minutes.")
+	if by.call("petty") > 0: news(6, _head(["SMALL CRIME SOLVED", "SMALL CULPRIT, SMALL SORRY", "IT WAS THE OTHER ONE, SAYS MAN", "CRIME DOWN BY ONE", "MAN POINTS. MAN CORRECT."]), "Sheriff \"has a whole drawer of them\"", "A very small crime was solved on %s. The culprit has said sorry. The Sheriff has thanked a member of the public, and has asked him to go home." % day)
+	if by.call("rows") > 0: news(6, _head(["NEIGHBORS SPEAKING AGAIN", "FEUD ENDS IN CAKE", "BOTH SAY SORRY, AT ONCE", "HANDS SHAKEN, SLOWLY"]), "It was somebody else's fault", "Two people who weren't speaking are speaking. A third had drawn a diagram. All parties agree that the diagram didn't help, but that the drawing of them was quite good.")
+	if by.call("help") > 0: news(5 + mini(by.call("help"), 3), _head(["HERO IN SANDALS", "MAN RUNS", "IT GOT OUT. HE GOT IT."]) if by.call("help") < 3 else "HERO IN SANDALS, AGAIN", "\"He ran,\" say witnesses. \"HIM.\"", "Something got loose on Maple Street on %s, and a man went after it. He was seen to run. He has asked that the photo be printed large." % day)
+	if by.call("hats") > 0: news(5, _head(["MAN FINDS ANOTHER HAT", "HAT COUNT RISES", "HEAD FINDS HAT", "HAT REPORTED MISSING FROM DRAWER"]), "\"I've only the one head,\" he admits", "A hat has been found, and is being worn. It is understood that there are more. A spokesman for the head said it was \"holding up\".")
+	if by.call("jobs") > 0: news(5, _head(["MAN HAS JOB, BRIEFLY", "JOB DONE. BY WHOM? BY HIM.", "MAN PAID, IN MONEY", "WORK \"FINE,\" SAYS MAN DOING IT"]), "\"It was an odd one,\" he says", "Work was done on %s, by hand, for money. The man who did it would like it known that he isn't employed. He was just nearby." % day)
+	if by.call("books") > 0: news(4, _head(["COMIC BOUGHT, READ, BAGGED", "MAN READS, LIPS MOVING", "NUMBER FOUR FOUND, WEPT ON"]), "\"It's an INVESTMENT,\" says man of thirty four", "Money changed hands at a truck on Maple Street on %s. The buyer turned the pages with tweezers. He's asked us to say \"graphic literature\". We've said comic." % day)
+	if by.call("page") > 0: news(4, _head(["CALENDAR PROVED RIGHT", "PAGE TORN, TRUTH OUT", "CALENDAR WAS ONTO SOMETHING"]), "Page torn off with some force", "A mystery off a novelty calendar was cleared up on %s. The calendar cost a dollar. \"It's the best dollar anybody ever spent on me,\" said a man of thirty four." % day)
 	if by.call("facts") >= 5: news(4, "TOWN LEARNS %d THINGS" % by.call("facts"), "\"I only asked the time,\" says resident", "%d separate facts were explained on %s. Four of them were about hats. Nobody has been able to say whether any of them were true, and nobody wants to ask." % [by.call("facts"), day])
-	if by.call("finds") >= 10: news(4, "DRAWERS \"LIGHTER\"", "Coat \"heavier\"", "%d items have gone from drawers across town. A man in a clanking coat said that he hadn't noticed anything, and that he had to go." % by.call("finds"))
+	if by.call("finds") >= 10: news(4, _head(["DRAWERS \"LIGHTER\"", "COAT RATTLES THROUGH TOWN", "MISSING: SEVERAL SMALL THINGS", "TOWN SEEKS SPOON"]), "Coat \"heavier\"", "%d items have gone from drawers across town. A man in a clanking coat said that he hadn't noticed anything, and that he had to go." % by.call("finds"))
 	if (b.been as Dictionary).size() > 0: news(3, "MAN SEEN AT %s" % (ELSEWHERE[b.been.keys()[0]] as String).to_upper(), "\"He just stood there,\" say staff", "A resident left town on %s, on purpose. He went to %s. He came back. He says it was \"fine\", and that the bus smells of soup." % [day, " and ".join(b.been.keys().map(func(k: String) -> String: return ELSEWHERE[k]))])
-	if by.call("chore") > 0: news(3, "SON DOES CHORE", "Mother \"had to sit down\"", "A chore was done on %s, in a house on Maple Street. There was a star involved. Mrs. Plunkett has asked us not to make a fuss, and has bought eleven copies." % day)
+	if by.call("chore") > 0: news(3, _head(["SON DOES CHORE", "DISH WASHED", "STAR AWARDED ON MAPLE STREET"]), "Mother \"had to sit down\"", "A chore was done on %s, in a house on Maple Street. There was a star involved. Mrs. Plunkett has asked us not to make a fuss, and has bought eleven copies." % day)
 	news(1, ["MAN STAYS IN", "NOTHING HAPPENS", "QUIET DAY \"SUSPICIOUS\"", "LOCAL MAN SEEN, BRIEFLY", "WEATHER CONTINUES"][num("day") % 5], "Residents \"relieved\"", "Nothing happened on %s. It went on happening until about four in the morning. This newspaper sent a man to look at it, and he has come back with a sandwich." % day)
 	(b.news as Array).sort_custom(func(x: Array, y: Array) -> bool: return int(x[0]) > int(y[0]))
 
 
 static func medal(id: String) -> bool:
 	if not on(): return false
-	return {"sb_stay": box().get("stay", []).size() >= 5, "sb_week": num("day") > 7, "sb_good": num("good") >= 5, "sb_odd": (box().get("seen", {}) as Dictionary).size() >= Odd.LIST.size()}.get(id, false)
+	return {"sb_stay": box().get("stay", []).size() >= 5, "sb_week": num("day") > 7, "sb_good": num("good") >= 5, "sb_odd": (box().get("seen", {}) as Dictionary).size() >= 20}.get(id, false)
 
 
 static func left() -> Array: return [["Strange things looked into", (box().get("seen", {}) as Dictionary).size(), Odd.LIST.size(), "They turn up overnight. They're gone by the next.", ""]] if on() else []
