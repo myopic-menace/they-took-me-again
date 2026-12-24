@@ -375,7 +375,7 @@ func _call() -> void:
 	await g.wait(0.6)
 	await say(REX, "No, Ma. No. Not yet.")
 	await say("Rex's Ma", "Well, it's only a Wednesday.")
-	await say(REX, "I think this is the one. There's a door. There's a fella here who KNOWS things, Ma. You can see it on him. He's all sweaty with it.")
+	await say(REX, "I think this is the one. There's a door. There's a fella here who KNOWS things, Ma. You can see it on him. He's all lit up with it.")
 	await say("Rex's Ma", "You said that about Utah.")
 	await say(REX, "...I know I did.")
 	await say("Rex's Ma", "Greg's here. Do you want to talk to Greg?")

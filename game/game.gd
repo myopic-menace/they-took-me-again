@@ -15,7 +15,7 @@ var stopper := Callable() # stops for a bit whatever is on that isn't the story:
 var place: Place
 var norb: Person
 var places := {}
-var _stale := false # they're from the game before this one
+var _gone: Array = [] # the ones from the game before this one: the last of them is on the screen until he goes somewhere
 var free_at := 0 # the frame he was last let go
 var busy := 0 # above nothing while a scene plays
 var playing := false
@@ -225,7 +225,7 @@ func _rows() -> Array:
 	rows.append(["New game", _new, 0, "The whole story: Norb, his mother's basement, and a town that's hiding something." + (" It gets a save of its own." if last > 0 else "")])
 	if last > 0: rows.append(["Saved games", func() -> void: Saves.open(self, "story", "SAVED GAMES", _continue, _new), 0, "All of them. One for everybody who plays, or for every time you change your mind."])
 	rows += Extras.rows(self)
-	rows.append(["More to play", more, 0, "A Christmas special, a long morning, a long sit, and a sandbox. Each one is by itself."])
+	rows.append(["More to play", more, 0, "A Christmas special, a long morning, and a game night. Each one is by itself."])
 	rows.append(["Settings", func() -> void: settings(), 0, "Controls, sound, how fast people talk, the picture, and how hard it is."])
 	rows.append(["Quit", func() -> void: leave(), 0, "The game saves by itself."])
 	return rows
@@ -372,7 +372,9 @@ func standing() -> Array:
 func begin() -> void:
 	playing = true
 	busy = 0
-	_stale = true
+	_gone += places.values() # another game, so another town: whatever the last one put down or unlocked isn't in this one
+	places = {}
+	_past = G.hero in ["Barb", OneMore.KID]
 	story.start()
 
 
@@ -419,11 +421,20 @@ func pause(why := "") -> void:
 		rows.insert(1, ["Skip this bit", func() -> void:
 			back.call()
 			story.let_him_by()])
-	if not midway: rows.append(["Title screen", func() -> void: G.save(); _shut(); title()])
+	if not midway: rows.append(["Title screen", func() -> void:
+		if G.save(): _shut(); title()
+		else: _not_kept(func() -> void: _shut(); _shut_now(); title())])
 	rows.append(["Quit", func() -> void:
-		if not midway: G.save()
-		leave()])
+		if midway or G.save(): leave()
+		else: _not_kept(leave)])
 	var m := Mini.Menu.new({"head": "TAKING A BREATHER", "sub": why if why else "The game saves by itself." if not midway else "He'll hold that thought. If you quit, it picks up from just before this.", "back": back, "rows": rows})
+	m.process_mode = Node.PROCESS_MODE_ALWAYS
+	ui.over.add_child(m)
+
+
+## It couldn't be saved, and he's on his way out.
+func _not_kept(out: Callable) -> void:
+	var m := Mini.Menu.new({"head": "IT ISN'T SAVED", "sub": "The disk may be full. If you go now, you'll be back at your last save next time.", "back": _shut, "shade": 0.85, "rows": [["Stay here", _shut], ["Go anyway", out]]})
 	m.process_mode = Node.PROCESS_MODE_ALWAYS
 	ui.over.add_child(m)
 
@@ -502,11 +513,8 @@ func go(which: String, spot: Variant, turn := 45.0, quick := false) -> void:
 		await ui.fade(1.0, 0.35 if not robot else 0.01)
 	ui.quiet()
 	_leave()
-	if _stale: # another game, so another town: whatever the last one put down or unlocked isn't in this one
-		_stale = false
-		_past = G.hero in ["Barb", OneMore.KID]
-		for k: String in places: places[k].queue_free()
-		places.clear()
+	for p: Place in _gone: p.queue_free()
+	_gone.clear()
 	if _past != (G.hero in ["Barb", OneMore.KID]): # these look different in 1989, and in 1994
 		_past = not _past
 		for k: String in ["home", "ship", "pudding", "basement"]:
