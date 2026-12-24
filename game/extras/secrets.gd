@@ -425,13 +425,13 @@ class Book extends Mini:
 			var w: String = Secrets.WHO[i]
 			if i == at_: draw_rect(r, Color("ffe08a", 0.65))
 			elif tell: draw_rect(r, Color(1, 1, 1, 0.0))
-			var col := Color(ink, 0.4) if tell and i != at_ else ink
+			var col := Color(ink, 0.62) if tell and i != at_ else ink
 			text(r.position + Vector2(8, 20), w, 21, col, Kit.bold)
 			if Secrets.out().has(w):
 				text(r.position + Vector2(8, 41), (Secrets.find(Secrets.box().who[w])[1] as String).to_lower(), 18, Color(red, col.a), Kit.hand)
 				continue
 			var got := Secrets.got(w)
-			text(r.position + Vector2(8, 41), "nothing yet" if got.is_empty() else ", ".join(got.map(func(k: String) -> String: return (Secrets.TRACES[k][0] as String).to_lower())), 19, Color(ink, 0.45 * col.a) if got.is_empty() else Color(Color("23407a"), col.a), Kit.hand)
+			text(r.position + Vector2(8, 41), "nothing yet" if got.is_empty() else ", ".join(got.map(func(k: String) -> String: return (Secrets.TRACES[k][0] as String).to_lower())), 19, Color(ink, 0.7 * col.a) if got.is_empty() else Color(Color("23407a"), col.a), Kit.hand)
 		var mine := Secrets.got(who)
 		for i in 12:
 			var r := thing(i)
@@ -441,12 +441,12 @@ class Book extends Mini:
 			if tell and i == pick: draw_rect(r, Color("ffe08a", 0.8))
 			var px := 19
 			while Kit.bold.get_string_size(it[1], HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > 288: px -= 1
-			text(r.position + Vector2(8, 22), it[1], px, red if his else Color(ink, 0.32) if x else ink, Kit.bold)
+			text(r.position + Vector2(8, 22), it[1], px, red if his else Color(ink, 0.58) if x else ink, Kit.bold)
 			var at := r.position + Vector2(304, 22)
 			for k: String in it[2]:
 				var word: String = (Secrets.TRACES[k][0] as String).to_lower()
 				var hit := k in mine
-				text(at, word, 18, Color(red, 0.4 if x and not his else 1.0) if hit else Color(Color("5a6a7a"), 0.45 if x and not his else 1.0), Kit.hand)
+				text(at, word, 18, Color(red, 0.65 if x and not his else 1.0) if hit else Color(Color("4a5866"), 0.72 if x and not his else 1.0), Kit.hand)
 				at.x += Kit.hand.get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, 18).x + 10
 			if x and not his: draw_line(r.position + Vector2(6, 16), r.position + Vector2(8 + Kit.bold.get_string_size(it[1], HORIZONTAL_ALIGNMENT_LEFT, -1, px).x, 15), Color(red, 0.55), 2.0)
 

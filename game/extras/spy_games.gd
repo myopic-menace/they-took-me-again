@@ -133,7 +133,7 @@ class Decode extends Mini:
 			for k in s.length():
 				var c := s[k]
 				if c == "*": draw_circle(at + Vector2(k * 34 + 14, -13), 13.0, Color(0.25, 0.22, 0.3, 0.75))
-				else: middle(at + Vector2(k * 34 + 14, 0), c, 38, Color("2a7a3a") if i < n else Color("8a2a2a") if i == n else Color(0.2, 0.2, 0.3, 0.45), Kit.bold)
+				else: middle(at + Vector2(k * 34 + 14, 0), c, 38, Color("2a7a3a") if i < n else Color("8a2a2a") if i == n else Color(0.2, 0.2, 0.3, 0.72), Kit.bold)
 			at.x += wide + 30.0
 		var c := area.position + Vector2(440, 366)
 		draw_circle(c, 118.0, Color("8a6418"))
@@ -601,6 +601,7 @@ class Listen extends Mini:
 		frame("THE BIG EAR", "%s: point it at whoever's talking" % Controls.key("move"))
 		var r := Rect2(area.position + Vector2(16, 60), Vector2(848, 360))
 		draw_texture_rect(view.get_texture(), r, false)
+		_said.clear()
 		for k in 2:
 			var f := cam.unproject_position(folk[k].position + Vector3(0, 2.05, 0)) * SCALE + r.position
 			draw_colored_polygon(PackedVector2Array([f + Vector2(-9, -12), f + Vector2(9, -12), f + Vector2(0, 2)]), UI.AMBER)
@@ -617,10 +618,14 @@ class Listen extends Mini:
 			draw_circle(c, 11.0, UI.GREEN if heard.has(k) else Color(1, 1, 1, 0.16))
 		text(area.position + Vector2(40 + o.lines.size() * 34, 460), "%d of %d heard" % [heard.size(), o.lines.size()] if last == "" or heard.size() == o.lines.size() else last, 20, UI.DIM)
 
+	var _said: Array[Rect2] = []
+
 	func _words(at: Vector2, s: String, c: Color, r: Rect2) -> void:
 		var w := Kit.ui.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x
 		var p := Vector2(clampf(at.x - w / 2, r.position.x + 8, r.end.x - w - 8), maxf(at.y - 44.0, r.position.y + 26))
-		draw_rect(Rect2(p + Vector2(-6, -20), Vector2(w + 12, 28)), Color(0, 0, 0, 0.62))
+		while _said.any(func(q: Rect2) -> bool: return q.intersects(Rect2(p + Vector2(-6, -20), Vector2(w + 12, 28)))): p.y += 30.0 # two at once
+		_said.append(Rect2(p + Vector2(-6, -20), Vector2(w + 12, 28)))
+		draw_rect(_said[-1], Color(0, 0, 0, 0.62))
 		text(p, s, 20, c)
 
 

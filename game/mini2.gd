@@ -90,7 +90,11 @@ class Mow extends Mini:
 		draw_set_transform(Vector2.ZERO)
 		text(area.position + Vector2(650, 40), "%d%%   %d s" % [roundi(100.0 * cut.size() / total()), maxi(0, ceili(left))], 28, UI.AMBER, Kit.bold)
 		if said_t > 0.0:
-			middle(o_ + pos * k + Vector2(0, -44), said, 26, UI.TEXT, Kit.bold)
+			var half := Kit.bold.get_string_size(said, HORIZONTAL_ALIGNMENT_LEFT, -1, 26).x / 2 + 14
+			var by := o_ + pos * k + Vector2(0, -44 if pos.y > 0.7 else 58) # not over the title, or off the side
+			by.x = clampf(by.x, area.position.x + half, area.end.x - half)
+			draw_rect(Rect2(by.x - half, by.y - 27, half * 2, 38), Color(0, 0, 0, 0.7))
+			middle(by, said, 26, UI.TEXT, Kit.bold)
 
 
 # ================================================================ a tower

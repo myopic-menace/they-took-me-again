@@ -126,7 +126,7 @@ class Book extends Mini:
 				continue
 			var words: String = ConBook.PAGES[who][3]
 			if words == "": middle(r.position + Vector2(192, 82), "(still developing)", 18, Color(0.5, 0.45, 0.4, 0.75))
-			else: _sign(r, words, 32, Color("d8901a") if who == "Nacho Man" else [INK, Color("26242c"), Color("8a2a3a"), Color("2a6a4a")][n % 4], fmod(n * 2.3, 7.0) - 3.5)
+			else: _sign(r, words, 32, Color("a0600a") if who == "Nacho Man" else [INK, Color("26242c"), Color("8a2a3a"), Color("2a6a4a")][n % 4], fmod(n * 2.3, 7.0) - 3.5)
 			if who == "Ms. Quill":
 				draw_set_transform(r.position + Vector2(300, 36), -0.12)
 				draw_rect(Rect2(-60, -18, 120, 32), Color("c83a32"), false, 3)

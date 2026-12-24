@@ -206,6 +206,19 @@ func menus() -> void:
 	check(Settings.pixels != was, "right changes a setting")
 	while Settings.pixels != was:
 		await press(JOY_BUTTON_DPAD_RIGHT)
+	for i in page().rows.size(): # and so does every other row that has something to change
+		var row: Array = page().rows[i]
+		if not row[0] is Callable or row.size() < 3 or row[2] != 1: continue
+		page().at_ = i
+		var said: String = row[0].call()
+		await press(JOY_BUTTON_DPAD_LEFT)
+		check(row[0].call() != said, "left changes \"%s\"" % said)
+		var kept := ConfigFile.new()
+		kept.load(Settings.PATH)
+		check(Settings.KEPT.all(func(k: String) -> bool: return str(kept.get_value("game", k)) == str(Settings.get(k))), "and it's kept for next time")
+		for k in 8:
+			if row[0].call() != said: await press(JOY_BUTTON_DPAD_RIGHT)
+		check(row[0].call() == said, "and right puts it back")
 	Settings.jolts = false
 	page().at_ = page().rows.size() - 3
 	await press(JOY_BUTTON_A)

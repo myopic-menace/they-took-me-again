@@ -230,11 +230,14 @@ class Casebook extends Mini:
 				said = at == 3
 				Sound.play("stamp" if said else "paper")
 				end(1.0)
+		elif e.is_action_pressed("g_back") and many() == 5: # another look
+			Sound.play("paper")
+			end(1.0)
 		else: return
 		get_viewport().set_input_as_handled()
 
 	func _draw() -> void:
-		frame("THE CASEBOOK", "%s to look along and to change it. %s to pick." % [Controls.key("move"), Controls.key("use")])
+		frame("THE CASEBOOK", "%s to look along and to change it. %s to pick.%s" % [Controls.key("move"), Controls.key("use"), "  %s for another look" % Controls.key("back") if many() == 5 else ""])
 		var a := area.position
 		draw_rect(Rect2(a + Vector2(2, 54), Vector2(876, 336)), PAPER)
 		for i in o.clues.size():
@@ -248,8 +251,8 @@ class Casebook extends Mini:
 			var y: float = 144.0 + i * 41
 			if i % 2 == 0: draw_rect(Rect2(a + Vector2(12, y), Vector2(856, 41)), Color(0, 0, 0, 0.05))
 			var fit: int = q[4] if o.get("help", false) else 0 # 1 fits so far, -1 can't be
-			text(a + Vector2(24, y + 28), q[0], 21, [INK, Color("1a6a3a"), Color("a8988a")][fit], Kit.bold)
-			for j in 3: text(a + Vector2([176, 408, 612][j], y + 28), q[j + 1], 18, INK if fit >= 0 else Color("a8988a"), Kit.hand)
+			text(a + Vector2(24, y + 28), q[0], 21, [INK, Color("1a6a3a"), Color("85766a")][fit], Kit.bold)
+			for j in 3: text(a + Vector2([176, 408, 612][j], y + 28), q[j + 1], 18, INK if fit >= 0 else Color("85766a"), Kit.hand)
 			if fit < 0: draw_line(a + Vector2(22, y + 21), a + Vector2(164, y + 21), Color("a8988a"), 2)
 		for i in 3:
 			var r := cell(i)

@@ -932,7 +932,7 @@ class Hud extends Control:
 		draw_rect(Rect2(c + Vector2(-1, -2), Vector2(26, 26 * (1.0 - a) * 0.85)), Color("ecc4aa"))
 		draw_rect(Rect2(c + Vector2(36, 3), Vector2(180, 15)), Color("2a2e34"))
 		draw_rect(Rect2(c + Vector2(36, 3), Vector2(180 * a, 15)), Color("8affc8") if a > 0.5 else Color("ffc85a") if a > 0.25 else Color("ff6a5a"))
-		draw_string(Kit.bold, c + Vector2(42, 16), "AWAKE", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(0, 0, 0, 0.7))
+		draw_string(Kit.bold, c + Vector2(42, 16), "AWAKE", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(0, 0, 0, 0.8) if a > 0.4 else UI.TEXT)
 		if n.cap > 0:
 			for i in n.cap: # cups
 				var x := c + Vector2(4 + i * minf(21.0, 216.0 / n.cap), 38)

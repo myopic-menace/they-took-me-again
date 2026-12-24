@@ -1,0 +1,16 @@
+Under.Tiptoe: HARD TO READ
+Bots.Pit: HARD TO READ (1.2) "RUMBLE"
+QuizGames.Board: NO WAY BACK
+ComicBooks.Rack: TINY
+ComicBooks.Rack: HARD TO READ
+DerbyGames.Run: ON TOP
+DerbyGames.Run: TINY
+Loot.Rummage: NO WAY BACK
+Endless.Pick: NO WAY BACK
+Mint.Duel: TINY
+Mint.Open: NO WAY BACK
+Weekender.Hat: NO WAY BACK
+WsMime.Show: NO WAY BACK
+"READY?" and "RUMBLE"
+MurderGames.Casebook: NO WAY BACK
+LockGames.Safe: ON TOP

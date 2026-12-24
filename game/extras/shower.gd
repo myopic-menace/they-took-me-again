@@ -787,7 +787,6 @@ class Spray extends Mini:
 					var p := a + Vector2(2 + i * 19.91, 58 + k * 20)
 					var far := clampf((minf(p.distance_to(a + me), p.distance_to(h) + 40.0) - 110.0) / 190.0, 0.0, 0.8)
 					if far > 0.0: draw_rect(Rect2(p, Vector2(19.91, 20)), Color(0.02, 0.03, 0.05, far))
-		if mood != "": draw_string(Kit.bold, a + Vector2(600, 470), MOODS[mood][0], HORIZONTAL_ALIGNMENT_RIGHT, 262, 18, Color(1, 1, 1, 0.45))
 		if safe <= 0.0 or fmod(safe, 0.2) < 0.12:
 			_man(a + me + Vector2(0, 40))
 			draw_rect(Rect2(a + me + Vector2(-21, -48), Vector2(42, 22)), UI.GREEN, false, 2)
@@ -802,6 +801,10 @@ class Spray extends Mini:
 			var p := a + Vector2(700 + i * 34, 30)
 			var c := Color("d8d0e0") if i < hat else Color("2a2e30")
 			draw_rect(Rect2(p + Vector2(-14, 6), Vector2(28, 4)), c); draw_rect(Rect2(p + Vector2(-8, -6), Vector2(16, 12)), c)
+		if mood != "": # over the drops
+			var w := Kit.bold.get_string_size(MOODS[mood][0], HORIZONTAL_ALIGNMENT_LEFT, -1, 18).x
+			draw_rect(Rect2(a + Vector2(854 - w, 450), Vector2(w + 16, 26)), Color("14262e"))
+			text(a + Vector2(862 - w, 470), MOODS[mood][0], 18, Color("b8ccd4"), Kit.bold)
 		if said_t > 0.0: ConGames.bubble(self, a + me + Vector2(0, -92), said, Color("ffc8e0") if scrub > 0.0 else UI.AMBER)
 
 

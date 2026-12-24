@@ -461,7 +461,7 @@ class Board extends Mini:
 				end(bets()[pick] / 10.0)
 			else: return
 			Sound.play("tick", -10.0)
-		elif pressed(e): end(1.0)
+		elif pressed(e) or e.is_action_pressed("g_back"): end(1.0)
 		else: return
 		get_viewport().set_input_as_handled()
 

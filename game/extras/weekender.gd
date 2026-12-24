@@ -327,7 +327,7 @@ class Hat extends Mini:
 			var tk: Array = TAKES[e.takes]
 			draw_rect(r, Color("f0e8d4")); draw_rect(r, UI.AMBER if on else Color("8a8070"), false, 5 if on else 2)
 			draw_rect(Rect2(r.position, Vector2(160, 34)), Color(tk[1])); middle(r.position + Vector2(80, 25), tk[0], 20, Color("20201c"), Kit.bold)
-			middle(r.position + Vector2(80, 72), str(i + 1), 30, Color("a89a80"), Kit.title)
+			middle(r.position + Vector2(80, 72), str(i + 1), 30, Color("7a6c54"), Kit.title)
 			draw_multiline_string(Kit.bold, r.position + Vector2(10, 108), e.name, HORIZONTAL_ALIGNMENT_CENTER, 140, 23, 3, Color("20201c"))
 			var w: Array = TWISTS[e.twist]
 			if e.twist != "":
@@ -348,7 +348,7 @@ class Table extends Mini:
 	func auto() -> void: end(1.0)
 
 	func _input(e: InputEvent) -> void:
-		if ended or t < 1.0 or (e is InputEventKey and e.echo) or not pressed(e): return
+		if ended or t < 1.0 or (e is InputEventKey and e.echo) or not (pressed(e) or e.is_action_pressed("g_back")): return
 		get_viewport().set_input_as_handled()
 		end(1.0)
 
