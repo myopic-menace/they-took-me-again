@@ -113,8 +113,9 @@ static func robot(g: Game) -> void:
 		for id: String in Prints.LIST:
 			if Prints.rough(id) == "": bad.call("no hint for " + id)
 		print("PUT UP: ", easy.size(), " in town on the first day, of ", Prints.LIST.size(), " ", easy)
-	for id: String in Prints.LIST: # and there's a way to every one of them, from where he comes in
+	for id: String in Prints.LIST: # and there's a way to every one of them, from where he comes in. He has the keys by now
 		var p := g.get_place(Prints.LIST[id][1])
+		if p.key == "pudding": Keys._swing(p)
 		p._mark_paths()
 		var from: Vector3 = p.spots.values()[0]
 		var n: Node3D = p.things["pr_" + id].node if p.things.has("pr_" + id) else _off["pr_" + id].node
