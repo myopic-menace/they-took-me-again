@@ -632,7 +632,7 @@ func _tag(wide: int) -> HBoxContainer:
 	var a := words("", 18, GREEN, Kit.bold)
 	a.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	h.add_child(a)
-	h.add_child(words("", 18, AMBER))
+	h.add_child(words("", 18, TEXT))
 	h.visible = false
 	return h
 

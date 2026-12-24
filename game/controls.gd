@@ -159,7 +159,7 @@ static func key(a: String) -> String:
 
 static var _marks: RegEx
 
-## "A: eat it" was right for a letter. After a picture, it's "Eat it".
+## "A: eat it" was right for a letter. After a picture, it's "Eat it", or "then (A) eat it" in the middle of a sentence.
 static func tidy(s: String) -> String:
 	if not _marks:
 		_marks = RegEx.create_from_string("[\\x{E000}-\\x{E07F}]")
@@ -169,7 +169,8 @@ static func tidy(s: String) -> String:
 		s = s.replace("[" + c + "]", c)
 		var i := s.find(c + ": ")
 		while i >= 0:
-			s = s.left(i + 1) + " " + s.substr(i + 3, 1).to_upper() + s.substr(i + 4)
+			var amid := i > 1 and s[i - 1] == " " and s[i - 2] not in " .!?" and s.unicode_at(i - 2) < 0xE000
+			s = s.left(i + 1) + " " + (s.substr(i + 3, 1) if amid else s.substr(i + 3, 1).to_upper()) + s.substr(i + 4)
 			i = s.find(c + ": ")
 		s = s.replace(c + "/", c)
 	return s
