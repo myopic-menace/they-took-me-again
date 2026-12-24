@@ -228,6 +228,17 @@ func menus() -> void:
 		turned[coat.page] = true
 		await press(JOY_BUTTON_RIGHT_SHOULDER)
 	check(turned.size() == Loot.Pockets.PAGES.size() and coat.page == 0, "every page of the coat can be turned to")
+	var had_finds := G.finds.duplicate()
+	G.finds = {"dentures": 1, "tender": 2, "bottlecap": 1}
+	await press(JOY_BUTTON_RIGHT_SHOULDER)
+	check(coat.list()[0] == "tender" and coat.does() == "eat it", "food comes first in his coat")
+	await press(JOY_BUTTON_A)
+	check(int(G.finds.tender) == 1 and coat.said != "", "A eats it")
+	await press(JOY_BUTTON_DPAD_RIGHT)
+	check(coat.said == "" and Uses.of(coat.list()[coat.at_]).say != "", "the next thing says what it's for")
+	await press(JOY_BUTTON_A)
+	check(coat.said != "" and G.finds.size() == 3 and page() == coat, "A has something to say about what can't be eaten")
+	G.finds = had_finds
 	await press(JOY_BUTTON_B)
 	await frames(4)
 	check(page() == null and not g.norb.sneaking and g.busy == 0, "B shuts them, and only that")
