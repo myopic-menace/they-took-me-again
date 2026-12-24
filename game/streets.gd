@@ -53,7 +53,7 @@ const LOTS := {
 	"c": ["home:table", "locked", "locked", "green", "locked", "locked", "locked"],
 	"n": ["locked", "home:lost", "locked", "green", "home:piano", "locked", "locked", "locked", "locked", "home:brad"],
 	"p": ["home:heat", "locked", "green", "locked", "locked", "home:clocks", "locked", "service:fu", "folk:tilly", "locked"],
-	"l": ["locked", "folk:barnaby", "home:show", "green", "locked", "locked", "home:noises", "open", "locked", "home"],
+	"l": ["locked", "folk:barnaby", "home:show", "green", "locked", "locked", "home:noises", "locked", "locked", "home"],
 	"U": ["locked", "home", "locked", "folk:gladys", "locked", "home", "locked", "locked", "home", "locked", "locked", "locked", "home"],
 	"Y": ["locked", "locked", "home:noreen", "locked", "home", "locked", "locked", "home", "locked", "locked", "home", "locked", "locked"],
 	"W": ["home:marlene", "locked", "locked", "folk:lyle", "locked", "home", "locked", "locked", "locked", "home", "locked", "locked", "locked"],
