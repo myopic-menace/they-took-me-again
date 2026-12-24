@@ -639,14 +639,14 @@ func _case(k: String) -> void:
 			G.looked["later_" + k] = 1
 			g.ui.toast("It'll keep: " + c.title, "It's in The Files, for when I've got a while.", UI.AMBER)
 			return
-	if Cases.next(G.follow).is_empty() or (n == 0 and int(G.cases.get(G.follow, 0)) == 0 and not c.has("chore")) or (n < c.stops.size() and c.stops[n].has("story")):
-		G.follow = k
+	if n < c.stops.size() and c.stops[n].has("story"): Track.pick(k)
+	elif not Track.on_story() and (Cases.next(G.follow).is_empty() or (n == 0 and int(G.cases.get(G.follow, 0)) == 0 and not c.has("chore"))): G.follow = k
 	if n < c.stops.size():
 		var s: Dictionary = c.stops[n]
 		if n == 0 and await Plus.recall(self, c): return
 		if n == 0 and not c.has("chore") and not c.has("tip"):
 			Sound.play("clue")
-			g.ui.toast("Case opened: " + c.title, c.lead if G.follow == k else "It's in The Files. I'm still on \"%s\"." % Cases.find(G.follow).get("title", "the big one"), UI.AMBER)
+			g.ui.toast("Case opened: " + c.title, c.lead if G.follow == k else "It's in The Files. I'm still on \"%s\". %s to switch." % [Track.title(Track.now()), Controls.key("board")], UI.AMBER)
 		await _case_talk(s.talk)
 		if s.has("play") or s.has("mini"):
 			await g.play(Mini.Timing.new(s.play) if s.has("play") else Chores.play(s.mini))
@@ -1565,7 +1565,7 @@ func _computer(extra := {}) -> String:
 	var spot: Array = []
 	var did := ""
 	while true:
-		var q := {"apps": [["DoYourOwn", f + OpenLine.posts() + Net.threads()], ["Mail", _mail()], ["Shop", _shop()], ["Web", []], ["Buddies (%d)" % Net.unread() if Net.unread() > 0 else "Buddies", []]]}
+		var q := {"apps": [["DoYourOwn", f + OpenLine.posts() + Net.threads()], ["Mail", _mail()], ["Shop", _shop()], ["Web", []], ["Buddies", []]]}
 		if where != "": # back on the page he was on, where he was on it
 			q.merge({"where": where, "been": been, "spot": spot})
 		var m := Net.Browser.new(q)

@@ -110,7 +110,10 @@ func _ready() -> void:
 			for i in m.items().size():
 				m.row = i
 				m.use()
-				await frames(3)
+				if m.answering():
+					m.use()
+					check(m.answering(), "a quick second press answers for him: " + m.items()[i].title)
+				await frames(35)
 				var said: bool = not m.answering()
 				for again in 2:
 					for k in 60:
@@ -123,9 +126,33 @@ func _ready() -> void:
 				check(m.open, "%s: shut by itself" % m.items()[i].title)
 				m.open = false
 	G.chapter = 7
+	await tabs()
 	await ways(empty)
 	print("WEB PASSED" if bad == 0 else "WEB FAILED: %d" % bad)
 	get_tree().quit(bad)
+
+
+## From one to the next and back, without losing his place in any of them.
+func tabs() -> void:
+	G.looked = {}
+	await sit([["DoYourOwn", g.story._forum() + Net.threads()], ["Mail", g.story._mail()], ["Shop", g.story._shop()], ["Web", []], ["Buddies", []]])
+	while m.app != 0: await pad(JOY_BUTTON_LEFT_SHOULDER)
+	for i in 3: await pad(JOY_BUTTON_DPAD_DOWN)
+	await pad(JOY_BUTTON_A, 40)
+	check(m.open and m.row == 3, "A opens the fourth post")
+	await pad(JOY_BUTTON_RIGHT_SHOULDER)
+	var all := m.items().size()
+	check(m.app == 1 and not m.open and m.called(1) == "Mail (%d)" % all, "the next tab, from inside a post: " + m.called(1))
+	await pad(JOY_BUTTON_A, 40)
+	check(m.open and m.called(1) == "Mail (%d)" % (all - 1), "a letter read is one fewer: " + m.called(1))
+	await pad(JOY_BUTTON_B)
+	await pad(JOY_BUTTON_DPAD_LEFT)
+	check(m.app == 0 and m.row == 3 and not m.open, "and back to the post he was on")
+	var e := InputEventMouseMotion.new()
+	e.position = get_viewport().get_screen_transform() * m.get_global_transform_with_canvas() * m.line(1).get_center()
+	e.relative = Vector2(3, 0)
+	await push(e)
+	check(m.row == 1, "the pointer picks what it's over")
 
 
 ## Holding it, the other stick, the keyboard, the wheel, and all the ways back.
@@ -203,5 +230,6 @@ func ways(empty: Array) -> void:
 	check(m.with != "" and G.looked.has("im_%d" % m.talk), "he can chat with only a mouse")
 	await pad(JOY_BUTTON_B)
 	check(m.with == "" and not m.ended, "B shuts the chat")
+	check(m.called(4) == "Buddies (%d)" % Net.unread() and m.row == 0, "back to who he was talking to")
 	await pad(JOY_BUTTON_B)
 	check(m.ended, "and then gets him up")

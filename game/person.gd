@@ -78,6 +78,17 @@ func _build() -> void:
 	scale = Vector3.ONE * tall
 
 
+## What's worn under a coat stays inside it: everything so far is taken in at the back and the sides. The front is open.
+func _tuck(m: Kit.Mesher) -> void:
+	if not look.has("coat"): return
+	for i in m.v.size():
+		var p := m.v[i]
+		var back := clampf((0.12 - p.z) / 0.12, 0.0, 1.0) # none of it in front, all of it from his middle back
+		p.x *= lerpf(1.0, 0.8, back)
+		if p.z < 0.0: p.z *= 0.6
+		m.v[i] = p
+
+
 func _c(k: String, d: String) -> Color:
 	return Color(look.get(k, d))
 
@@ -96,12 +107,14 @@ func _build_human() -> void:
 	_hips = _part(self, Vector3(0, _hip_y, 0), func(m: Kit.Mesher) -> void:
 		m.soft(Vector3(0, 0.02, 0), Vector3(0.36 + belly * 0.12, 0.22, 0.24 + belly * 0.1), 0.1, _c("dress", "5a6a7a") if dress else pants, 15)
 		if dress:
-			m.cyl(Vector3(0, -0.36, 0), 0.27 + belly * 0.05, 0.18 + belly * 0.06, 0.42, _c("dress", "5a6a7a"), pat, 0, 14))
+			m.cyl(Vector3(0, -0.36, 0), 0.27 + belly * 0.05, 0.18 + belly * 0.06, 0.42, _c("dress", "5a6a7a"), pat, 0, 14)
+		_tuck(m))
 	_torso = _part(_hips, Vector3(0, 0.08, 0), func(m: Kit.Mesher) -> void:
 		var tc := _c("dress", "5a6a7a") if dress else top
 		m.soft(Vector3(0, 0.27, 0), Vector3(0.42 + belly * 0.08, 0.54, 0.25 + belly * 0.06), 0.12, tc, pat)
 		if belly > 0.0:
 			m.ball(Vector3(0, 0.14, 0.05), Vector3(0.235 + belly * 0.08, 0.21, 0.13 + belly * 0.16), tc, pat)
+		_tuck(m)
 		if look.has("print"):
 			m.box(Vector3(0, 0.31, 0.127 + belly * 0.045), Vector3(0.18, 0.13, 0.02), _c("print", "8affc8"))
 			m.ball(Vector3(0, 0.32, 0.14 + belly * 0.045), Vector3(0.05, 0.06, 0.01), Color("2a3a34"))
