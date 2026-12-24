@@ -11,7 +11,7 @@ extends RefCounted
 ## "found" [0, 1], "seen" he's been told about this part, "said" [what people have told him], "ends" {id: ending}, "all" [id + ending]
 
 const NEWS := {"goings": {"when": ["card", 8], "in": "pudding", "say": ["Something's always going on", "Things turn up in this town, and stay a while. What becomes of them depends on ME. That's a lot of PRESSURE."], "c": "c8b0ff"}}
-const MEDALS := {"go_all": ["Man About Town", "Eight things went on. I was in the WAY of all of them.", "See how all eight goings on in town turn out."], "go_truth": ["There's Always A Reason", "It's never the reason you'd LIKE.", "Get to the truth of five goings on."]}
+const MEDALS := {"go_all": ["Man About Town", "Twelve things went on. I was in the WAY of all of them.", "See how all twelve goings on in town turn out."], "go_truth": ["There's Always A Reason", "It's never the reason you'd LIKE.", "Get to the truth of five goings on."]}
 const REST := 240.0 # seconds between one thing and the next
 const LATER := 170.0 # and between one part and the next
 const LONG := 1500.0 # it gets on without him after this
@@ -21,7 +21,8 @@ const SPOTS := [[28.6, 43.4], [40.6, 46.2], [66.8, 45.0], [58.6, 36.8], [84.0, 3
 const FACTS := ["A hole's the only thing that gets bigger the more you take AWAY from it. Except a pizza BOX.", "Every door's got two sides. Somebody's always on the WRONG one.", "The British are the best in the world at standing in lines. They had an EMPIRE. It was mostly waiting.",
 	"The deepest hole anybody ever dug is seven and a half miles. It's nine inches across. They dug the whole way to nothing, and put a LID on it.", "A sign's only a wall that's got OPINIONS.",
 	"An ostrich egg's the biggest cell there is. It's ONE cell. I've had apartments described to me as smaller.", "Statues used to be painted. All of them. Bright colors. History was a MINIATURE GOLF COURSE.",
-	["pudding", "Sorry's the hardest word. No, it isn't. It's \"Worcestershire\"."], ["pudding", "There used to be two million pay phones in America. Where did they GO? Who's CALLING them?"], ["night", "If something turns up overnight, somebody was UP."]]
+	["pudding", "Sorry's the hardest word. No, it isn't. It's \"Worcestershire\"."], ["pudding", "There used to be two million pay phones in America. Where did they GO? Who's CALLING them?"], "A clock that's stopped is right twice a day. A clock that's SLOW is never right. There's a lesson in that. It's: STOP.", "The average couch has got a dollar fifty six down it. That's why they're so EXPENSIVE. It's in there already.", "Parrots don't know what they're saying. Neither does anybody on the RADIO.",
+	["night", "If something turns up overnight, somebody was UP."]]
 
 const ALL := {
 	"hole": {"name": "The Hole", "at": [73.0, 45.0], "prop": "go_hole", "look": ["Look down it", "Look down it", "Look at it"],
@@ -168,6 +169,78 @@ const ALL := {
 			[["Norb", "I knocked. She looked out. She looked at me like I was from the BANK."], ["Norb", "It's got two rooms. She's hung a picture. It's of an EGG."], ["Norb", "I've put her name on the door. It's nice, that. It's a chicken who's got out of her mother's... it's a chicken with her own PLACE."]]],
 		"left": ["It's half an egg. Brad's still doing the video. It's called \"EGG: DEBUNKED\".", "There's a nest, and a rota, and a flask. I've got Tuesdays. I LIKE Tuesdays.", "\"ON THIS SPOT, AN EGG. FIFTY YEARS LATE.\" It's got a little rosette.", "She's got a window box now. She's better at this than ME."],
 		"after": [["Mrs. Hendershot", "That boy was in the egg for three days, Norbert. I had him down as \"breakfast\"."], ["Sheriff Buckley", "I still go and sit there, son. There's no egg to speak of. I just like the shift."], ["Mom", "I was at that parade, sweetie! I was on the bus shelter! I told people there was an EGG, and nobody believed me."], ["Dot", "There's a hen in there paying more rent than you."]]},
+	"clock": {"name": "The Grandfather Clock", "at": [88.6, 36.7], "prop": "go_clock", "look": ["Ask it the time", "Ask it the time", "Look at the clock"],
+		"new": ["There's a grandfather clock", "It's on the sidewalk, on Maple Street. It's got the time. It's got the WRONG time."],
+		"one": [["Norb", "It's a grandfather clock. It's outdoors. Somebody's grandfather is LATE."], ["Norb", "It says ten to four. It's an hour fast. Or everything else in the world is an hour SLOW. I'm not ruling that out."]],
+		"ask": ["Put it right.", "Put my own watch to IT."],
+		"did": [[["Norb", "There. Ten to three. I've changed the TIME. I've got that kind of finger."]], [["Norb", "I'm an hour ahead now. I can see what's coming. It's SUPPER."]]],
+		"gossip": [["Sheriff Buckley", "Fella told me I was late, son. I said for what? He said he'd know in an hour."], ["Wanda", "I've got people wanting lunch at breakfast, sugar. I've got pancakes in a PANIC."]],
+		"two": [[["Norb", "It's an hour fast AGAIN. I put it right, and somebody's put it WRONG. On purpose. With a KEY."], ["Norb", "I've put it back six times now. We're taking turns. It's the closest I've been to a TENNIS match."]], [["Norb", "Everybody's gone by it. The whole street's in the FUTURE. The other side of the road's still back THERE."], ["Norb", "A man waved at me from an hour ago. I didn't know what to TELL him."]]],
+		"clues": [[["A sign, half painted", "\"QUIET HOUR: 4 TO 5.\" And under it, in pencil: \"it isn't four until SOMEBODY says so.\""], ["A clock key, in a book", "It's a winding key. It's being used as a BOOKMARK. It's in \"Silence, And How To Get Some\"."]],
+			[["A birthday card", "\"HAPPY 90TH, ARTHUR!\" It's been returned to sender. It says \"NOT IF I CAN HELP IT\"."], ["A cake box", "It's empty. There's a candle in it, and a note. \"Tell them it was YESTERDAY. Tell them I had a lovely time.\""]]],
+		"then": ["Stop it. Nobody needs to know.", "Put it an hour SLOW, to even it out."],
+		"truth": ["It's Ms. Quill. She wants the QUIET hour sooner.", "It's a man called Arthur. He's skipping his BIRTHDAY."],
+		"ends": [
+			[["Norb", "I've stopped it. It says twelve. It'll be right twice a day, which is better than ME."], ["Norb", "Nobody's late now. Nobody's early. There's a man over there who's been about to go home since TUESDAY."]],
+			[["Norb", "It's an hour slow. So the ones who were early are on time, and the ones who were on time have got an hour to KILL."], ["Norb", "They've started a band. This is what happens. This is why there are CLOCKS."]],
+			[["Ms. Quill", "An hour is an hour, Mr. Plunkett. I only wanted mine a little nearer."], ["Norb", "You moved TIME."], ["Ms. Quill", "I moved a clock. The town did the rest. It was so quiet. I read a whole page."], ["Norb", "The Sheriff's given her a second quiet hour. A real one. She's gone and sat DOWN."]],
+			[["Arthur", "If it's never four o'clock, they can't come in with the cake."], ["Norb", "What's the matter with the cake?"], ["Arthur", "Everybody I'd have asked is on the wall, in frames."], ["Norb", "...I'd come. I'd have to bring my MOTHER."], ["Norb", "He's put it right himself. It struck four. There were sixty people. He cried on the ICING."]]],
+		"left": ["It's twelve o'clock. It's always been twelve o'clock. I find it RESTFUL.", "It's an hour slow. The band meets here. They're never on time, and they're never LATE.", "\"QUIET HOUR: 4 TO 5. ALSO 5 TO 6.\" It's ticking in a whisper.", "It's right. To the second. There's a paper hat on it. Arthur winds it on Sundays."],
+		"after": [["Kiran", "My shift hasn't ended, man. That clock's stopped. I'm gonna be so RICH."], ["Dot", "That band asked me what time they were on. I said, \"Which clock?\" They wrote it DOWN. It's a song now."], ["Mrs. Hendershot", "Two quiet hours, Norbert. I heard a leaf land. I've logged the leaf."], ["Mom", "I danced with Arthur, sweetie. He's ninety. He's got lovely hands. He led."]]},
+	"couch": {"name": "The Couch", "at": [70.0, 36.7], "prop": "go_couch", "look": ["Sit on it", "Sit on it", "Look at the couch"],
+		"new": ["There's a couch", "It's on the sidewalk, facing the road. It isn't anybody's."],
+		"one": [["Norb", "It's a couch. It's outside. It's facing the TRAFFIC."], ["Norb", "I sat on it. It knows me. We've never MET, and it knows me."]],
+		"ask": ["Look down the back of it.", "Bring it a cushion."],
+		"did": [[["Norb", "There's a dollar six, a pen, and another, smaller couch. No. It's a WALLET."], ["Norb", "It's got no name in it. It's got a picture of a STAIRCASE."]], [["Norb", "There. That's my second best cushion. It's been to COURT."]]],
+		"gossip": [["Wanda", "I sat down for one minute, hon. My minute's up. I could see it from there."], ["Mrs. Hendershot", "A couch, Norbert. In the open. People are being COMFORTABLE where anybody can see."]],
+		"two": [[["Norb", "Everybody's looked down the back of it now. They've found eleven remotes. None of them work anything. One of them stopped a BUS."], ["Norb", "There's a queue for the left cushion. The left cushion's where the money is."]], [["Norb", "Somebody's brought a lamp. Somebody's brought a rug. There's a coffee table, with a COASTER on it."], ["Norb", "It's a living room. There's traffic in it. A man came by in a truck, and he wiped his FEET."]]],
+		"clues": [[["A tape measure", "It's pulled out to seven feet two. There's a note on it. \"STAIRS: SEVEN FEET ONE.\" Somebody's CRIED on the one."], ["A moving company's cap", "\"GENTLE BROS. WE'LL GET IT IN.\" There's a sweat mark on it from 1998. There's a sweat mark on it from TODAY."]],
+			[["A list, on the fridge side of a magnet", "\"BRAD'S ROOM: 1. COUCH OUT. 2. TREADMILL IN. 3. TELL BRAD.\" There's no tick on the three."], ["A video camera", "It's Brad's. The last thing on it's his mom, and she's saying \"Hold the other end, honey.\" He thinks it's for a VIDEO."]]],
+		"then": ["Take it home. To the BASEMENT.", "Point it at something better."],
+		"truth": ["It wouldn't go up the STAIRS. They went for help. In 1998.", "It's BRAD'S. His mom wants the room."],
+		"ends": [
+			[["Norb", "I got it as far as our stairs. It doesn't bend. Neither do I."], ["Mom", "You're not bringing that in here, sweetie. We HAVE a couch. You're ON it."], ["Norb", "I've dragged it back. It took all night. I had to keep stopping, to sit on it."]],
+			[["Norb", "I've turned it round. It's facing the hill now. You can see the whole SKY."], ["Norb", "Nobody's talked for an hour. A man came by to fetch his kid, and now there's TWO of them."]],
+			[["A Gentle Brother", "Seven feet two. Into seven feet one. I see it when I shut my eyes."], ["Norb", "Have you tried the WINDOW?"], ["A Gentle Brother", "..."], ["The Other Gentle Brother", "..."], ["Norb", "They've gone. They were RUNNING. I've ended a war with one WORD."]],
+			[["Brad", "It's called minimalism, bro. I'm living without a couch. It was MY idea."], ["Norb", "Where are you sleeping?"], ["Brad", "...On the treadmill. It's OFF. Mostly."], ["Norb", "I've told his mother. She'd thought he was thirty one and might be going. He'd thought she'd thrown him OUT. They've both been so POLITE."], ["Norb", "He's back in. The couch stays here. It's for anybody whose mom needs the room."]]],
+		"left": ["It's still facing the road. I know every inch of it now. I know its WEIGHT.", "It's facing the sky. I sat down on Monday. It's a good COUCH.", "There's a cushion on a stand. \"SEVEN FEET TWO. NEVER FORGET.\"", "\"BRAD'S COUCH. SIT DOWN. CALL YOUR MOTHER.\" I did. She could SEE me."],
+		"after": [["Kiran", "I heard you two on the stairs, man. You and the couch. You said \"please\" to it."], ["Sheriff Buckley", "Eight people looking up, son. I came to move 'em along. That was Tuesday."], ["Dot", "They got it in through the window. The house has got no stairs now. They took 'em out, for SPITE."], ["Mom", "Brad's mother rang me, sweetie. We talked for two hours. You're both staying."]]},
+	"snow": {"name": "The Snowman", "at": [47.6, 47.6], "prop": "go_snow", "look": ["Touch it", "Touch it", "Look at it"],
+		"new": ["There's a snowman", "It's on the grass. It hasn't snowed. Nobody's said anything."],
+		"one": [["Norb", "It's a snowman. There's no SNOW. There's no snow anywhere but HIM."], ["Norb", "He's cold. He's smiling. That's what I'd do, if I was the only one left."]],
+		"ask": ["Give him a hat.", "Ask him where the REST of it is."],
+		"did": [[["Norb", "It's my spare. He's got a better head for it than me. It's ROUNDER."]], [["Norb", "He won't talk. He's got a carrot where his ALIBI should be."]]],
+		"gossip": [["Mom", "Has he got anywhere to go, hon? He looks like he's waiting to be picked up."], ["Ms. Quill", "Nobody's checked out \"Snow\", Mr. Plunkett. I looked twice."]],
+		"two": [[["Norb", "He's got a scarf, and gloves, and a coat. He's got a hot water bottle. They're trying to be KIND."], ["Norb", "He's wearing more than I am. He's the only one in town who shouldn't be, and he can't SAY."]], [["Norb", "He's MOVED. He was facing the road. He's facing MY HOUSE."], ["Norb", "Nobody saw it. I asked everybody. They said, \"Who?\" They're all in on it. Or they weren't LOOKING."]]],
+		"clues": [[["An extension cord", "It's orange. It goes under the grass for sixty yards. It goes into the back of CIRCUIT BARN."], ["A freezer manual", "\"DISPLAY MODEL. DO NOT LEAVE OPEN.\" It's been left open. There's a carrot shaped GAP in the packaging."]],
+			[["A bag of cement", "\"WHITE. SETS IN AN HOUR.\" It's empty. There's a corn cob pipe in the bottom, with a PRICE on it."], ["A farm receipt", "\"1 CARROT. 2 COAL. 1 SCARECROW, RETURNED: TOO SCARY.\" It's got a hoofprint on it, for a signature."]]],
+		"then": ["Build him a friend.", "Let him go. Put him in the sun."],
+		"truth": ["It's Kiran. He left the FREEZER open.", "It's Gus. He's CONCRETE. He's a nice SCARECROW."],
+		"ends": [
+			[["Norb", "I hadn't got any snow. I used mashed potato. I used MOTHER'S mashed potato."], ["Norb", "They look good together. He's cold, and she's got butter in. The birds only like ONE of them."]],
+			[["Norb", "I moved him into the sun. I held his stick. I said, \"It's all right. It's only WATER.\""], ["Norb", "He's a puddle. There's a carrot in it. I'm not upset. I've got WET EYES. It's him. It's EVAPORATION."]],
+			[["Kiran", "I leaned on it, man. It was open all weekend. I came in, and there was WEATHER."], ["Norb", "So you built a MAN."], ["Kiran", "It was that, or tell my boss. I gave him a name tag. He's got a better one than me."], ["Norb", "They've plugged him in. He's Employee Of The MONTH."]],
+			[["Gus", "Birds weren't scared of the other one. They were scared FOR him."], ["Norb", "So you made one out of CEMENT."], ["Gus", "Smiles all year. Doesn't take a day off. The crows bring him things."], ["Norb", "He can't get him home. He's four hundred pounds. He's ours now. He's the only one of us who'll never LEAVE."]]],
+		"left": ["He's got a friend. She's gone a bit brown on top. Haven't we ALL.", "It's a carrot, on the grass. I've put a little fence round it.", "\"HI, I'M FROSTY. ASK ME ABOUT WARRANTIES.\" He's sold more than Kiran.", "He's concrete. There's a crow on him, and a button that isn't his. He's doing WELL."],
+		"after": [["Mom", "That was supper, sweetie. That was supper for two DAYS."], ["Wanda", "I kept his scarf, sugar. It's on the hook by the door. In case."], ["Sheriff Buckley", "Bought a toaster off a snowman, son. I felt rushed."], ["Mrs. Hendershot", "He's in at six every morning, Norbert. He doesn't move, he doesn't gossip. I may have to marry again."]]},
+	"lost": {"name": "The Missing Poster", "at": [37.2, 43.3], "prop": "go_lost", "look": ["Read the poster", "Read the poster", "Read the poster"],
+		"new": ["Somebody's missing", "There's a poster up on Maple Street. You'd better have a look at the NAME."],
+		"one": [["Norb", "\"MISSING. ANSWERS TO NORBERT. LAST SEEN IN A BASEMENT. REWARD.\""], ["Norb", "I'm MISSING. I didn't KNOW. How long have I been GONE?"]],
+		"ask": ["Turn myself in.", "Go out and look for me."],
+		"did": [[["Norb", "I went to the Sheriff. I said, \"I've found him.\" He said, \"Where?\" I said, \"HERE.\""], ["Norb", "He's asked me to come back with some identification. Or with NORBERT."]], [["Norb", "I looked in all the places I go. I'd just LEFT. Every time. I'm very GOOD."]]],
+		"gossip": [["Kiran", "Dude. They're looking for you. You want me to say I haven't seen you? I'm looking right at you, so it'd be, like, a skill."], ["Mrs. Hendershot", "Missing? You've been past my window six times, Norbert. If you're missing, I'd like to know who THAT was."]],
+		"two": [[["Norb", "There's a second poster. \"NOT HIM.\" With my PHOTO."], ["Norb", "I've been ruled OUT. I've been ruled out of being ME."]], [["Norb", "There's a search party. I've joined it. I'm in charge of the south side. Nobody knows me like I do."], ["Norb", "They've all got whistles. They're shouting my NAME. It's the nicest thing that's ever happened to me, and I can't ANSWER."]]],
+		"clues": [[["A green feather", "It's bright green. It's on a windowsill, with a cracker. The cracker's got a bite out of it, in the shape of an OPINION."], ["A small brass perch", "It's engraved. \"NORBERT. HE REPEATS THINGS.\" I've been called that. But not on a PERCH."]],
+			[["An old receipt", "\"200 POSTERS. RUSH.\" It's from Oodlemart. It's from when I was SEVEN. It's been paid for in quarters."], ["A small red mitten", "It's got my name sewn in it. I lost that at the FAIR. I lost it the same day I lost my MOTHER."]]],
+		"then": ["Take it down. I'm not lost.", "Put the reward UP."],
+		"truth": ["It's a PARROT. He's called Norbert.", "It's Mother's. It's from when I was SEVEN."],
+		"ends": [
+			[["Norb", "I took it down. And then I thought, what if he comes back, and there's nothing here to say they were LOOKING?"], ["Norb", "I've put it up again. I've drawn a door on it."]],
+			[["Norb", "I've made it twelve dollars. I've had calls. There's a man in Ohio who says he's ME."], ["Norb", "He knew my shoe size. He knew about the HAMSTER. I've sent him two dollars, to stop."]],
+			[["Norb", "He was on the library roof. He's green. He looked at me, and he said, \"They're LISTENING.\""], ["Norb", "I said, \"Who's listening?\" He said, \"WHO'S LISTENING?\" We went on till dark. Nobody's ever UNDERSTOOD me like that."], ["Norb", "I took him home to his lady. She said, \"Thank you, Norbert.\" We both said, \"You're WELCOME.\""]],
+			[["Mom", "I had two hundred made, sweetie. You were only gone twenty minutes. You were under the coats."], ["Norb", "Then why's there one up NOW?"], ["Mom", "I never could throw the last one away. It blew off the fridge. Somebody kind must've thought I still needed it."], ["Norb", "...I was in the COATS because I was looking for YOU."], ["Mom", "I know, love."]]],
+		"left": ["\"MISSING.\" And a little door. I check it on Sundays. In case I'm IN.", "\"REWARD: $12.\" I walk past it slowly. Nobody's TRIED.", "\"FOUND.\" There's a feather on it. He writes to me. It's mostly my own letters, but LOUDER.", "\"FOUND. UNDER THE COATS.\" It's her writing. She's put the date."],
+		"after": [["Ms. Quill", "I walked by the poster with the door, Mr. Plunkett. I knocked. I don't know what came over me."], ["Sheriff Buckley", "I've had six Norberts in this week, son. One of 'em was very convincing. He complained about the chair."], ["Dot", "That parrot came by for gas money. He says you sent him. He says you say hi. He says you say hi."], ["Mrs. Hendershot", "I helped put those posters up, Norbert. In the rain. Harold held the ladder. We did all two hundred, and you were in the coats."]]},
 }
 
 static var _put := "" # what's been put out, in this place
@@ -471,6 +544,72 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			if e == 1: post.call(0.9, 0.0, "ROTA\nTUES: NORB", 0.7, 0.45, 0.11)
 			if e == 2: post.call(0.0, 0.0, "ON THIS SPOT, AN EGG.\nFIFTY YEARS LATE.", 1.5, 0.5, 0.12, "3a5a8a", "fff0c0")
 			if e == 3: m.box(Vector3(0, 0.42, 0.46), Vector3(0.28, 0.42, 0.06), Color("b83a34")).ball(Vector3(0.08, 0.42, 0.51), Vector3(0.025, 0.025, 0.025), Color("e8c050")).box(Vector3(0, 0.88, 0.42), Vector3(0.22, 0.17, 0.05), Color("ffe08a"), 0, 0.9).box(Vector3(0, 0.76, 0.5), Vector3(0.3, 0.07, 0.1), Color("8a5a3a"))
+		"go_clock":
+			m.box(Vector3(0, 0.2, 0), Vector3(0.62, 0.4, 0.42), Color("6a4028"), 1).box(Vector3(0, 0.95, 0), Vector3(0.44, 1.2, 0.32), Color("7a4a2e"), 1).box(Vector3(0, 1.78, 0), Vector3(0.62, 0.56, 0.42), Color("6a4028"), 1).box(Vector3(0, 2.1, 0), Vector3(0.7, 0.08, 0.48), Color("5a3420"))
+			m.box(Vector3(0, 0.95, 0.165), Vector3(0.28, 0.95, 0.01), Color("2a1c14")).bar(Vector3(0, 1.38, 0.18), Vector3(0.05, 0.72, 0.18), 0.012, Color("d8b850")).ball(Vector3(0.05, 0.68, 0.18), Vector3(0.08, 0.08, 0.02), Color("e8c860"), 0, 0.3)
+			m.at(Vector3(0, 1.78, 0.215), Vector3(90, 0, 0)).cyl(Vector3.ZERO, 0.22, 0.22, 0.015, Color("f8f2e0"), 0, 0, 20).at()
+			var hr := PI / 2 if e == 0 else PI / 2 - TAU * (4.0 if e != 1 else 2.0) / 12.0
+			m.bar(Vector3(0, 1.78, 0.24), Vector3(cos(hr) * 0.11, 1.78 + sin(hr) * 0.11, 0.24), 0.014, Color("1c1a1e")).bar(Vector3(0, 1.78, 0.24), Vector3(0, 1.95, 0.24), 0.01, Color("1c1a1e"))
+			if n == 1: m.box(Vector3(0.0, 0.44, 0.24), Vector3(0.5, 0.16, 0.02), Color("fff6dc")).say(Vector3(0, 0.44, 0.255), Vector3.ZERO, "IT'S RIGHT" if a == 1 else "LEAVE IT", 0.08, Color("a83a30"))
+			if e == 1: m.cyl(Vector3(0.65, 0, 0.1), 0.2, 0.2, 0.26, Color("c83a36"), 0, 0, 16).cyl(Vector3(0.65, 0.26, 0.1), 0.2, 0.2, 0.02, Color("f0ece0"), 0, 0, 16)
+			if e == 2: post.call(0.75, 0.0, "QUIET HOUR\n4 TO 5\nALSO 5 TO 6", 0.9, 0.55, 0.12)
+			if e == 3: m.cyl(Vector3(0, 2.13, 0), 0.16, 0.0, 0.36, Color("e86a9a"), 0, 0, 12).ball(Vector3(0, 2.5, 0), Vector3(0.05, 0.05, 0.05), Color("ffe04a"), 0, 0.5)
+		"go_couch":
+			var cloth := Color("6a8a5a")
+			var turned := e == 1
+			m.at(Vector3.ZERO, Vector3(0, 180 if turned else 0, 0))
+			if e != 2:
+				m.box(Vector3(0, 0.26, 0), Vector3(2.1, 0.32, 0.8), cloth.darkened(0.15), 10).box(Vector3(0, 0.66, -0.34), Vector3(2.1, 0.7, 0.2), cloth, 10)
+				for x: float in [-1.0, 1.0]: m.box(Vector3(x, 0.45, 0.02), Vector3(0.2, 0.5, 0.82), cloth.darkened(0.08), 10)
+				for x: float in [-0.44, 0.44]: m.box(Vector3(x, 0.47, 0.06), Vector3(0.84, 0.12, 0.62), cloth.lightened(0.1), 10)
+				if n > 0: m.box(Vector3(-0.68, 0.68, -0.12), Vector3(0.36, 0.34, 0.12), Color("c86a4a"), 10)
+			m.at()
+			if n == 1 and a == 1:
+				m.box(Vector3(0, 0.015, 0.7), Vector3(1.9, 0.02, 0.9), Color("a8483a")).box(Vector3(0, 0.32, 0.75), Vector3(0.8, 0.05, 0.4), Color("8a6240"), 1)
+				for x: float in [-0.35, 0.35]: m.box(Vector3(x, 0.16, 0.75), Vector3(0.05, 0.3, 0.34), Color("6a4a30"))
+				m.cyl(Vector3(1.35, 0, -0.1), 0.14, 0.12, 0.04, Color("3a3a40")).cyl(Vector3(1.35, 0.04, -0.1), 0.02, 0.02, 1.35, Color("b8a060")).cyl(Vector3(1.35, 1.36, -0.1), 0.24, 0.14, 0.3, Color("ffe8b0"), 0, 1.0, 14)
+			if n == 1 and a == 0: for i in 6: m.box(Vector3(-0.7 + i * 0.27, 0.04, 0.66 + (i % 2) * 0.16), Vector3(0.08, 0.04, 0.22), Color("26262c"))
+			if e == 2:
+				m.cyl(Vector3.ZERO, 0.28, 0.24, 0.08, Color("4a4a50")).cyl(Vector3(0, 0.08, 0), 0.05, 0.05, 0.7, Color("b8a060")).box(Vector3(0, 0.86, 0), Vector3(0.55, 0.16, 0.5), cloth.lightened(0.1), 10)
+				m.box(Vector3(0, 0.55, 0.12), Vector3(0.9, 0.26, 0.03), Color("fff6dc")).say(Vector3(0, 0.55, 0.14), Vector3.ZERO, "7 FEET 2\nNEVER FORGET", 0.09, Color("3a2a20"))
+			if e == 3: post.call(1.45, 0.0, "BRAD'S COUCH.\nSIT DOWN.\nCALL YOUR MOTHER.", 1.15, 0.55, 0.11)
+		"go_snow":
+			var ice := Color("f2f6fa") if e != 3 else Color("d8d8d2")
+			if e != 1:
+				m.ball(Vector3(0, 0.42, 0), Vector3(0.5, 0.45, 0.5), ice, 0, 0, 10, 16).ball(Vector3(0, 1.05, 0), Vector3(0.36, 0.34, 0.36), ice, 0, 0, 10, 16).ball(Vector3(0, 1.52, 0), Vector3(0.25, 0.25, 0.25), ice, 0, 0, 10, 16)
+				for x: float in [-0.09, 0.09]: m.ball(Vector3(x, 1.58, 0.22), Vector3(0.032, 0.032, 0.02), Color("1c1a1e"))
+				m.bar(Vector3(0, 1.51, 0.22), Vector3(0.03, 1.49, 0.46), 0.03, Color("f08a2a"))
+				for y: float in [0.95, 1.1, 1.24]: m.ball(Vector3(0, y, 0.34 - (y - 0.95) * 0.12), Vector3(0.032, 0.032, 0.02), Color("1c1a1e"))
+				for x: float in [-1.0, 1.0]: m.bar(Vector3(x * 0.32, 1.12, 0), Vector3(x * 0.78, 1.38, 0.08), 0.022, Color("6a4a30"))
+			if n == 1 and a == 0 or n == 2 and e in [0, 2]: m.cyl(Vector3(0, 1.7, 0), 0.32, 0.32, 0.025, Color("3a3030")).cyl(Vector3(0, 1.72, 0), 0.19, 0.16, 0.18, Color("3a3030"))
+			if n == 1 and a == 0: m.cyl(Vector3(0, 1.26, 0), 0.27, 0.23, 0.12, Color("c83a4a"), 10, 0, 14).soft(Vector3(0, 1.0, 0), Vector3(0.82, 0.42, 0.8), 0.14, Color("4a6a9a"), 10)
+			if n == 1 and a == 1: for i in 3: m.ball(Vector3(-0.3 + i * 0.28, 0.02, 0.8 + i * 0.16), Vector3(0.12, 0.015, 0.09), Color("dcecf4"))
+			if e == 0: # she's potato
+				m.ball(Vector3(1.05, 0.34, 0.1), Vector3(0.42, 0.36, 0.42), Color("f0dca0"), 0, 0, 10, 16).ball(Vector3(1.05, 0.84, 0.1), Vector3(0.3, 0.28, 0.3), Color("f0dca0"), 0, 0, 10, 16).ball(Vector3(1.05, 1.22, 0.1), Vector3(0.2, 0.2, 0.2), Color("f0dca0"), 0, 0, 10, 16)
+				for x: float in [-0.07, 0.07]: m.ball(Vector3(1.05 + x, 1.26, 0.28), Vector3(0.026, 0.026, 0.02), Color("4a8a3a"))
+				m.box(Vector3(1.05, 1.41, 0.1), Vector3(0.14, 0.05, 0.14), Color("ffe060"))
+			if e == 1:
+				m.cyl(Vector3.ZERO, 0.6, 0.56, 0.015, Color("a8cfe4"), 0, 0, 18).bar(Vector3(-0.1, 0.05, 0.1), Vector3(0.16, 0.05, 0.18), 0.035, Color("f08a2a"))
+				for i in 8: m.box(Vector3(cos(i * PI / 4) * 0.85, 0.15, sin(i * PI / 4) * 0.85), Vector3(0.05, 0.3, 0.05), Color("f4f0e6"))
+				for i in 8: m.bar(Vector3(cos(i * PI / 4) * 0.85, 0.22, sin(i * PI / 4) * 0.85), Vector3(cos((i + 1) * PI / 4) * 0.85, 0.22, sin((i + 1) * PI / 4) * 0.85), 0.018, Color("f4f0e6"))
+			if e == 2:
+				m.box(Vector3(0.18, 1.16, 0.33), Vector3(0.24, 0.12, 0.02), Color("fff6dc")).say(Vector3(0.18, 1.16, 0.345), Vector3.ZERO, "FROSTY", 0.055, Color("2a5a9a"))
+				m.bar(Vector3(0.4, 0.03, 0.2), Vector3(1.3, 0.03, 0.5), 0.02, Color("f07a2a")).box(Vector3(-0.85, 0.2, 0.2), Vector3(0.42, 0.4, 0.34), Color("3a6ab8")).say(Vector3(-0.85, 0.22, 0.38), Vector3.ZERO, "SALE", 0.13, Color("ffe04a"))
+			if e == 3: m.ball(Vector3(0, 1.84, 0), Vector3(0.12, 0.09, 0.17), Color("1e1e26")).ball(Vector3(0.0, 1.93, 0.13), Vector3(0.07, 0.07, 0.07), Color("1e1e26")).bar(Vector3(0, 1.93, 0.18), Vector3(0, 1.91, 0.27), 0.018, Color("d8a040"))
+		"go_lost":
+			m.box(Vector3(0, 0.95, 0), Vector3(0.1, 1.9, 0.1), Color("6a5238"), 1)
+			m.box(Vector3(0, 1.5, 0.06), Vector3(0.78, 1.0, 0.03), Color("fff8e4"))
+			m.say(Vector3(0, 1.88, 0.08), Vector3.ZERO, "FOUND" if e in [2, 3] else "MISSING", 0.17, Color("2a7a4a") if e in [2, 3] else Color("b83a30"))
+			m.box(Vector3(0, 1.53, 0.08), Vector3(0.44, 0.42, 0.01), Color("a8c0c8"))
+			if e == 2: m.ball(Vector3(0, 1.5, 0.09), Vector3(0.1, 0.15, 0.02), Color("4ab85a")).ball(Vector3(0.02, 1.64, 0.09), Vector3(0.07, 0.07, 0.02), Color("5ac86a")).ball(Vector3(0.09, 1.63, 0.09), Vector3(0.03, 0.03, 0.02), Color("f0a030"))
+			else:
+				m.ball(Vector3(0, 1.52, 0.09), Vector3(0.11, 0.13, 0.02), Color("f0c8a8")).box(Vector3(0, 1.36, 0.09), Vector3(0.28, 0.08, 0.02), Color("4a3a5a"))
+				if e != 3: m.box(Vector3(0, 1.45, 0.1), Vector3(0.16, 0.08, 0.02), Color("5a3a24")).box(Vector3(0, 1.63, 0.1), Vector3(0.34, 0.03, 0.02), Color("3a3030")).box(Vector3(0, 1.68, 0.1), Vector3(0.2, 0.08, 0.02), Color("3a3030"))
+				else: m.ball(Vector3(0, 1.62, 0.09), Vector3(0.12, 0.05, 0.03), Color("6a4028"))
+			m.say(Vector3(0, 1.16, 0.08), Vector3.ZERO, "REWARD: $12" if e == 1 else "UNDER THE COATS" if e == 3 else "NORBERT", 0.1 if e != 3 else 0.075, Color("2a2420"))
+			if n == 1 and a == 0: m.box(Vector3(0, 0.72, 0.07), Vector3(0.62, 0.36, 0.03), Color("fff0a8")).say(Vector3(0, 0.72, 0.09), Vector3.ZERO, "NOT HIM", 0.13, Color("b83a30"))
+			if n == 1 and a == 1: m.box(Vector3(0, 0.72, 0.07), Vector3(0.7, 0.36, 0.03), Color("cfe8ff")).say(Vector3(0, 0.72, 0.09), Vector3.ZERO, "SEARCH PARTY\nMEET HERE", 0.085, Color("2a4a7a"))
+			if e == 0: m.box(Vector3(0.52, 1.5, 0.05), Vector3(0.2, 0.42, 0.03), Color("b83a34")).ball(Vector3(0.58, 1.48, 0.075), Vector3(0.015, 0.015, 0.015), Color("e8c050"))
 		_: return false
 	return true
 

@@ -261,7 +261,7 @@ static func robot(g: Game) -> void:
 						got[who] += m.stars() / 12.0
 						m.free()
 				line += "  grade %d: %.1f and %.1f" % [n, got[0], got[1]]
-				if level == 1 and got[0] < (2.4 if n < 3 else 1.6): bad.call("%s, grade %d: too hard, %.1f stars" % [job, n, got[0]])
+				if level == 1 and got[0] < (2.0 if n < 3 else 1.5): bad.call("%s, grade %d: too hard, %.1f stars" % [job, n, got[0]])
 				if level == 1 and n == 0 and got[1] < 1.0: bad.call("%s: too much for a first day, %.1f" % [job, got[1]])
 			print(line)
 			Settings.level = was

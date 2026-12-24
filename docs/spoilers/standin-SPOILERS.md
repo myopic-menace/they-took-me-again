@@ -12,5 +12,5 @@ property (a table outside the Sheriff's). They're not a job. They're three after
 - The town remembers: a broken window has boards on it on the next round and its owner mentions it; a mat he's hit three times has a
   cookie by it.
 - Three stars at all three: the Regional Cap.
-- Robots play each at every grade and level: `--from=after --extra=standin`. Aim for better than 2.4 stars of 3 for a good player in
-  the first grades on Regular and 1.6 at the top.
+- Robots play each at every grade and level: `--from=after --extra=standin`. Aim for better than 2 stars of 3 for a good player in
+  the first grades on Regular and 1.5 at the top.

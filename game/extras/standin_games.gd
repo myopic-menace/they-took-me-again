@@ -242,6 +242,7 @@ class Round extends Shift:
 			pop_(at, "in the road", Color("c8c0b0"))
 			return
 		var off := Vector2(p.x - lot.x - lot.mat, p.y - MAT)
+		var soft := 1.3 if grade == 0 else 1.0 # a first day
 		if p.y < 134.0: # the house itself
 			var wx: float = win(lot)
 			if p.y > 58.0 and p.y < 122.0 and absf(p.x - lot.x - wx) < 30.0 and not lot.boards and not lot.broke:
@@ -271,7 +272,7 @@ class Round extends Shift:
 		if lot.got > 0:
 			pop_(at, "they've had one", Color("c8c0b0"))
 			return
-		if absf(off.x) < AIM * Settings.by(1.3, 1.0) and absf(off.y) < AIM * Settings.by(1.2, 1.0):
+		if absf(off.x) < AIM * soft * Settings.by(1.3, 1.0) and absf(off.y) < AIM * soft * Settings.by(1.2, 1.0):
 			lot.got = 3
 			points += 3
 			streak += 1
