@@ -50,6 +50,7 @@ var clock: Label
 var way_out: Label # what to press to leave a small game, for as long as there's one on
 var over: Control # minigames and full screens live here
 var barks: Array = []
+var heads: Control ## the layer they're on. It goes away while there's a page to read
 var caught: ProgressBar
 var _face_view: SubViewport
 var _face_root: Node3D
@@ -191,6 +192,11 @@ func _ready() -> void:
 	caught.add_theme_stylebox_override("fill", box(Color("ff5a4a"), Color("ff5a4a"), 0, 0))
 	_place(caught, [0.5, 0, 0.5, 0], [-110, 26, 110, 40])
 	caught.visible = false
+	heads = Control.new()
+	heads.set_anchors_preset(Control.PRESET_FULL_RECT)
+	heads.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(heads)
+	move_child(heads, 1)
 	over = Control.new()
 	over.set_anchors_preset(Control.PRESET_FULL_RECT)
 	over.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -767,8 +773,7 @@ func bark(who: Node3D, text: String, c := TEXT, lift := 2.05) -> void:
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	add_child(l)
-	move_child(l, 1)
+	heads.add_child(l)
 	var long := l.get_theme_font("font").get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, l.get_theme_font_size("font_size")).x + 12.0
 	l.custom_minimum_size.x = long if long <= 420.0 else minf(420.0, long / ceilf(long / 400.0) * 1.1 + 20.0) # lines about as long as each other, not one word left over
 	barks.append([who, l, (1.6 + text.length() * 0.062) * linger(), lift])
@@ -911,8 +916,9 @@ func _process(dt: float) -> void:
 			talk_text.visible_characters = int(_shown)
 		if _shown >= talk_text.text.length():
 			finish_line()
+	heads.visible = not over.get_children().any(func(m: Node) -> bool: return m is Mini and Game.is_page(m))
 	for b: Array in barks.duplicate():
-		b[2] -= dt
+		if heads.visible: b[2] -= dt # they wait, too
 		var l: Label = b[1]
 		if b[2] <= 0.0 or not is_instance_valid(b[0]):
 			l.queue_free()

@@ -418,6 +418,7 @@ func pause(why := "") -> void:
 	get_tree().paused = true
 	ui.over.z_index = 1 # over whatever's being said, and over a title card
 	ui.hints.modulate.a = 0.0 # those buttons do nothing in here
+	ui.heads.hide() # or it's read through the rows. ui.gd puts it back
 	var back := func() -> void:
 		get_tree().paused = false
 		ui.over.z_index = 0

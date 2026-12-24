@@ -644,8 +644,12 @@ func moods() -> void:
 	Snacks.drink(g, "mile")
 	if g.story.cases_open(): check(not row.call("snack").is_empty() and "faster" in Moods.small("snack") and "min left" in Moods.small("snack"), "a snack's power is up there while it lasts: " + Moods.small("snack"))
 	G.extra.erase("snacks")
+	g.bark("I'm nearly out of fizz.")
+	await frames(2)
+	check(g.ui.heads.is_visible_in_tree() and g.ui.barks.size() == 1, "words over his head show")
 	g.pause()
 	await frames(3)
+	check(not g.ui.heads.visible, "and not through the pause menu")
 	var m: Mini.Menu = page()
 	for i in m.rows.size():
 		if m.rows[i][0] is String and m.rows[i][0] == "How he's doing": m.rows[i][1].call()
@@ -656,6 +660,7 @@ func moods() -> void:
 	await press(JOY_BUTTON_B)
 	await frames(3)
 	check(not get_tree().paused, "and out")
+	check(g.ui.heads.visible, "and what he was saying is back")
 
 
 ## The controls page, from the top of Settings: what's on it, moving things about, and putting them back.
