@@ -56,7 +56,7 @@ static func plant(p: Place) -> void:
 	for i in Plant.DRIFTS.size():
 		var q: Array = [[53.0, 30.0], [60.0, 29.4], [56.0, 35.0], [59.6, 37.6], [52.4, 39.0]][i]
 		p.put("crumbpile", q[0], q[1], i * 40.0 if i != 3 else 0.0, {"man": 1} if i == 3 else {}, u("gt_drift%d" % i, "A breadman" if i == 3 else "A drift of crumbs", "", {"reach": 1.7}))
-	for q: Array in [[63.8, 28.0], [49.8, 27.6], [64.4, 40.4], [56.6, 40.6], [49.6, 41.0]]: p.put("crumbpile", q[0], q[1], q[0] * 31.0, {}, {"free": true})
+	for q: Array in [[63.8, 28.0], [49.8, 27.6], [64.4, 40.4], [56.6, 40.6], [50.2, 40.6]]: p.put("crumbpile", q[0], q[1], q[0] * 31.0, {}, {"free": true})
 	# sauce
 	p.put("saucewall", 71.0, 26.3, 0, {"w": 1.6})
 	p.put("saucewall", 76.8, 26.3, 0, {"w": 5.8}, u("gt_wall", "Four hundred and twelve sauces", "\"212. KETCHUP, BUT SAD.\" \"213. KETCHUP, BUT BETTER NOW.\" It's a STORY."))
