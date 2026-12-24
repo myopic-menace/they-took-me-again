@@ -41,6 +41,8 @@ var _mix := 1.0
 var _trees: Array[Node3D] = []
 var _still: Node3D # props that never move, by the hundred
 var _outdoors: Array = [] # shop signs, which go when their house is opened up
+var _writing: Array = [] # words and paper out of doors, which don't go dark by themselves
+var _hushed := false
 var _indoors: Array = [] # props under a roof, hidden until their spot has been seen
 var _tufts: Array[Transform3D] = []
 
@@ -822,9 +824,33 @@ func look_round(at: Vector3) -> void:
 	for i in 8: _look(0.2, at)
 
 
+## Whether he's in a house, with an outside to keep out. `eye` is what a scene is looking at, if it isn't him.
+func sheltered(eye := Vector3.INF) -> bool:
+	if not sky or key == "quest" or inside < 0 or not houses.has(inside_house): return false
+	return eye == Vector3.INF or Rect2(houses[inside_house].rect).grow(0.3).has_point(Vector2(eye.x, eye.z))
+
+
+## Signs outside can't be read from in here.
+func hush(on: bool) -> void:
+	if on == _hushed: return
+	_hushed = on
+	for n: Variant in _writing:
+		if is_instance_valid(n): (n as VisualInstance3D).layers = 0 if on else 1
+
+
+func _find_writing() -> void:
+	hush(false)
+	_writing.clear()
+	if not sky: return
+	for n: Node3D in find_children("*", "Label3D", true, false) + find_children("*", "MeshInstance3D", true, false):
+		if n is MeshInstance3D and (Prints.paper == null or n.material_override != Prints.paper): continue
+		if room_of(n.global_position + n.global_basis.z.normalized() * 0.3) < 0: _writing.append(n)
+
+
 ## Shows this place: its vision map takes over from the last one.
 func enter(at: Vector3) -> void:
 	inside = -2
+	_find_writing()
 	for id: String in houses:
 		_open_house(id, false)
 	inside_house = ""
