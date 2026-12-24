@@ -19,8 +19,6 @@ const LAWNS := [Color("5f7340"), Color("66793f"), Color("587243"), Color("6e7a48
 const GRAVEL := Color("7c7a74")
 const VOICE := "Behind The Door"
 const NAMES := {VOICE: "e8d0a0"}
-## Behind any door that nobody's written anything better for.
-const ANY := ["We're having our dinner!", "Nobody's in! ...Nobody else, either!", "Is that the paper? We've GOT a paper!", "Just a minute! ...No, it's gone.", "Leave it on the step! ...Whatever it is!", "Wrong house, hon! I don't know which one's the right one!"]
 
 
 static func _roll(id: String, what: String, n: int) -> int:
@@ -57,12 +55,14 @@ static func lot(p: Place, x: int, z: int, _facing: String, id: String, o := {}) 
 	var mid := Vector3(x0 + w / 2.0, 0, z0 + d / 2.0)
 	var n := p.put("hs_house", mid.x, mid.z, 0, {"style": style, "paint": paint}, {"free": true})
 	n.set_meta("lot", id)
+	p.set_meta("hs_fronts", p.get_meta("hs_fronts", []) + [n])
 	solid(p, x0, z0, w, d, n)
 	p.houses[id] = {"rect": Rect2i(x0, z0, w, d), "o": {"roof": "none"}, "lines": [], "roof": null} # for his map
 	lamps(p, id, mid, {"style": style, "paint": paint})
 	var door := Vector3(mid.x + q.door, 0, z0 + d)
 	var u := {"id": "hs_k_" + id, "name": "A front door", "reach": 1.5}
 	p.put("hs_spot", door.x, door.z + 0.2, 0, {}, u.merged({"free": true}))
+	p.things["hs_k_" + id].who = _deal(p, id, "who", HsDoors.DOORS.keys())
 	yard(p, x, z, id, q, door, o)
 
 
@@ -99,6 +99,7 @@ static var _wait := 0.0
 static var _in := ""
 
 static func tick(g: Game, dt: float) -> void:
+	if g.place.has_meta("hs_fronts"): _murmur(g, dt)
 	_wait = _wait - dt if g.place.inside_house == _in else 0.0
 	_in = g.place.inside_house
 	if _wait > 0.0 or not g.place.has_meta("hs_lamps"): return
@@ -219,18 +220,64 @@ static func use(s: Story, id: String) -> bool:
 
 
 ## He knocks. Whoever writes a street can say what's heard there: const HEARD := {"b3": ["a line", "another"]}, in any file here.
+## Otherwise it's whoever hs_doors.gd says it is.
 static func knock(s: Story, at: String) -> void:
 	var g := s.g
-	var l: Array = Extras.table("HEARD").get(at, [])
-	if l.is_empty(): l = ANY
-	var box := Extras.box("houses")
-	var n := int(box.get("k_" + at, 0 if l != ANY else _roll(at, "any", ANY.size())))
-	box["k_" + at] = n + 1
+	var own: Array = Extras.table("HEARD").get(at, [])
 	g.lock()
 	Sound.play("thud", -8.0, 1.5)
 	await g.wait(0.18)
 	Sound.play("thud", -8.0, 1.5)
 	await g.wait(0.7)
-	await g.say(VOICE, l[n % l.size()])
+	if not own.is_empty():
+		var box := Extras.box("houses")
+		var n := int(box.get("k_" + at, 0))
+		box["k_" + at] = n + 1
+		await g.say(VOICE, own[n % own.size()])
+	else: await HsDoors.hear(s, HsDoors.knocks(at, g.place.things["hs_k_" + at].who, up(g.place, at, g.hour)))
 	g.hush()
 	g.loose()
+
+
+## Whether anybody's still up in there. In the daytime they always are.
+static func up(p: Place, at: String, h: float) -> bool:
+	if h > 7.0 and h < 21.0: return true
+	return p.get_meta("hs_lamps", []).any(func(q: Array) -> bool: return q[0] == at and awake(q, h) != "")
+
+
+static var _hush := 6.0
+
+## Now and then, going past, something can be heard in there.
+static func _murmur(g: Game, dt: float) -> void:
+	_hush -= dt
+	if _hush > 0.0: return
+	_hush = 2.0
+	if g.place.inside_house != "" or not g.guards.is_empty(): return
+	for n: Node3D in g.place.get_meta("hs_fronts", []):
+		var k := "hs_k_" + str(n.get_meta("lot"))
+		if not g.place.things.has(k) or n.position.distance_to(g.norb.position) > 8.0: continue
+		var what: String = HsDoors.DOORS[g.place.things[k].who]["in"]
+		if what == "" or not up(g.place, n.get_meta("lot"), g.hour): continue
+		HsDoors.noise(what, -19.0)
+		_hush = 14.0
+		return
+
+
+static func robot(g: Game) -> void:
+	while g.story.now.get("id", "") != "after" or g.busy > 0: await g.get_tree().process_frame
+	for who: String in HsDoors.DOORS:
+		var q: Dictionary = HsDoors.DOORS[who]
+		for l: Array in q.knocks + [["~" + q["in"]]]:
+			await HsDoors.hear(g.story, l)
+			for t: String in l:
+				if t.begins_with("~") and t != "~" and not ResourceLoader.exists("res://sounds/%s.ogg" % HsDoors.SOUNDS.get(t.substr(1), t.substr(1))): push_error("ROBOT FAILED, no such sound: %s, behind %s" % [t, who])
+	g.hush()
+	for key: String in ["pudding", "zz_shut"]: # and a street that's only there while somebody's building one
+		if key != "pudding" and not Extras.table("PLACES").has(key) or not g.get_place(key).has_meta("hs_fronts"): continue
+		await g.go(key, g.get_place(key).spots.keys()[0])
+		g.ui.fade(0.0, 0.0)
+		for n: Node3D in g.place.get_meta("hs_fronts"):
+			for h: float in [12.0, 12.0, 12.0, 12.0, 3.0, 3.0]:
+				g.hour = h
+				await g.story.use("hs_k_" + str(n.get_meta("lot")))
+				if g.busy != 0: push_error("ROBOT FAILED, stuck at the door of " + str(n.get_meta("lot")))
