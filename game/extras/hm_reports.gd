@@ -158,13 +158,13 @@ class Sheet extends Workshop.Paper:
 		draw_rect(r.grow(14), Color("2a3a30"))
 		sheet(r)
 		for i in 15: draw_line(r.position + Vector2(20, 84 + i * 30), r.position + Vector2(720, 84 + i * 30), Color(0.4, 0.55, 0.8, 0.22), 1.0)
-		hand(r.position + Vector2(30, 50), "REPORT %d. %s" % [HmReports.at("report") + 1, c.title], 30, Color("8a2a2a"))
-		hand(r.position + Vector2(30, 92), c.report, 21, INK, 690)
+		hand(r.position + Vector2(30, 50), "REPORT %d. %s" % [HmReports.at("report") + 1, c.title], fit(Kit.hand, "REPORT 9. " + c.title, 30, 690), Color("8a2a2a"))
+		hand(r.position + Vector2(30, 92), c.report, 21, INK, 690, 116)
 		hand(r.position + Vector2(480, 222), c.by, 21, Color("6a3a7a"), 240)
 		for i in 4:
 			var y := 256.0 + i * 70.0
 			var got := HmReports.at("clue_%d" % i) > 0
 			draw_rect(Rect2(r.position + Vector2(30, y - 22), Vector2(30, 30)), Color("e8c040"))
 			middle(r.position + Vector2(45, y + 2), str(i + 1), 22, Color("2a2020"), Kit.bold)
-			hand(r.position + Vector2(76, y - 4), c.clues[i][3] if got else "(I haven't looked yet)", 19, Color("4a4a5a") if got else Color("6e6654"), 640)
+			hand(r.position + Vector2(76, y - 4), c.clues[i][3] if got else "(I haven't looked yet)", 19, Color("4a4a5a") if got else Color("6e6654"), 640, 60)
 		middle(Vector2(area.get_center().x, r.end.y + 40), "%s: put it back" % Controls.key("use"), 21, UI.DIM)

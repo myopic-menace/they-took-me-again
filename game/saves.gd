@@ -221,14 +221,14 @@ static func _one(g: Game, what: String, n: int, head: String, play: Callable, fr
 		g.ui.over.add_child(NameIt.new({"was": card(what, n).get("name", ""), "done": func(s: String) -> void:
 			g._shut_now()
 			note(what, n, {"name": s})
-			again.call(), "back": g._shut}))])
+			again.call(), "back": g._shut})), 0, "So you know whose it is."])
 	if not G.saved(file(what, n)).is_empty() and spare(what) > 0:
 		rows.append(["Make a copy", func() -> void:
 			var to := copy(what, n)
 			again.call()
 			if to == 0: _sorry(g, "It couldn't be copied. The disk may be full."), 0, "To try something, and still have this one."])
 	rows.append(["Delete it", func() -> void:
-		g.ui.over.add_child(Mini.Menu.new({"head": "DELETE IT?", "sub": w[0], "back": g._shut, "shade": 0.85, "rows": [["Keep it", g._shut], ["Delete it", func() -> void:
+		g.ui.over.add_child(Mini.Menu.new({"head": "DELETE IT?", "sub": (w[0] as String) + ".  There's no getting it back from here.", "back": g._shut, "shade": 0.85, "rows": [["Keep it", g._shut], ["Delete it", func() -> void:
 			g._shut_now()
 			var gone := drop(what, n)
 			again.call()

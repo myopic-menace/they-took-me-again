@@ -168,7 +168,7 @@ static func answer(s: Story, which := "") -> void:
 	Sound.play("ring")
 	g.lock()
 	await g.wait(0.5)
-	await s.say("Norb", HELLOS.pick_random())
+	await s.say("Norb", Fresh.of(HELLOS))
 	await s.say(q[2], q[3])
 	await s.say("Norb", q[4])
 	g.hush()
@@ -191,7 +191,7 @@ static func finish(s: Story) -> void:
 	await s.say("Norb", l[i][1])
 	Sound.play("slam")
 	g.stage.shake = 0.3
-	await s.say("Norb", DONE.pick_random())
+	await s.say("Norb", Fresh.of(DONE))
 	g.hush()
 	g.loose()
 	var title: String = now().get("title", "")

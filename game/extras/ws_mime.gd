@@ -453,7 +453,7 @@ class Show extends Mini:
 			draw_rect(r, UI.GREEN if i == pick and rest <= 0.0 else Color("4a5654"), false, 2.0)
 			text(r.position + Vector2(16, 37), opts[i], 23, UI.TEXT)
 		if rest > 0.0 or ended:
-			draw_multiline_string(Kit.hand, a + Vector2(496, 394), said, HORIZONTAL_ALIGNMENT_LEFT, 372, 24, -1, UI.TEXT if ok else Color("ffb09a"))
+			draw_multiline_string(Kit.hand, a + Vector2(496, 394), said, HORIZONTAL_ALIGNMENT_LEFT, 372, fit(Kit.hand, said, 24, 372, 112), -1, UI.TEXT if ok else Color("ffb09a"))
 		else:
 			var left := clampf(1.0 - on / long(), 0.0, 1.0)
 			bar(a + Vector2(496, 378), 364.0, left, UI.GREEN if left > 0.5 else UI.AMBER)
