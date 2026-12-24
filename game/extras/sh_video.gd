@@ -168,7 +168,7 @@ class Picks extends ShJob:
 			draw_rect(q.grow(-5), c.darkened(0.12))
 			draw_rect(Rect2(q.position + Vector2(5, 98), Vector2(94, 37)), Color("1c1a22"))
 			for x: float in [30.0, 74.0]: draw_arc(q.position + Vector2(x, 116), 9, 0, TAU, 18, Color("c8c4d0"), 3)
-			words(Rect2(r.position + Vector2(11, 10), Vector2(86, 84)), FILMS[shelf[i]][0], 18, Color("fff8e8"), Kit.bold)
+			words(Rect2(r.position + Vector2(11, 10), Vector2(86, 84)), FILMS[shelf[i]][0], 18, Color("fff8e8") if c.get_luminance() < 0.5 else Color("1c1620"), Kit.bold)
 			if wait > 0.0 and marks(i) == 3: draw_rect(q, UI.AMBER, false, 5)
 		ring(box_(at_))
 		var b := Rect2(a + Vector2(530, 166), Vector2(310, 292)) # the back of it

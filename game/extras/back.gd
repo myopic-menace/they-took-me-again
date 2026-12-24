@@ -684,3 +684,10 @@ static func robot(g: Game) -> void:
 	if again.path(again.spots["truck"], again.spots["bank"]).size() > long / 3: bad.call("the plank's gone back up after a save")
 	again.free()
 	print("OUT BACK all right")
+
+
+## For the list of what there is to do today.
+static func todo() -> Dictionary:
+	return {"id": "bk", "kind": "town", "words": "Find something NEW past the edge of town.", "at": "Past the last house. Bring a PENCIL.", "n": found(), "can": Pace.open("back") and found() < SIGHTS.size(),
+		"to": ["bk_woods", "bk_parks"] if G.place == "bk_woods" else ["pudding", "bk_way"], "name": "the way out of town",
+		"mom": [[["Norb", "I went past the last house today."], ["Mom", "Did you have your coat on?"], ["Norb", "I had TWO."]], [["Norb", "There's more of it, Mother. Out there."], ["Mom", "There always was, hon."]]]}
