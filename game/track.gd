@@ -39,6 +39,21 @@ static func waiting() -> bool:
 	return G.follow != "" and s.cases_open() and s.case_wait(G.follow) != ""
 
 
+## The place the next bit of it is in, if there is a next bit.
+static func where(id: String) -> String:
+	var n: Dictionary = Game.me.story.now if id == STORY else Cases.next(id)
+	var at: Variant = n.get("at", "")
+	if at is Callable: at = at.call()
+	if str(at) == "": return ""
+	return str(at).get_slice(":", 0) if ":" in str(at) else str(n.get("place", "pudding"))
+
+
+## The place he's headed for: where he's asked the way to, or else the next bit of what he's tracking.
+static func bound() -> String:
+	if not Game.me.errand.is_empty(): return Game.me.errand[0]
+	return where(G.follow if on_case() else STORY)
+
+
 ## The case that turned into the mission he's in the middle of.
 static func _mission() -> Dictionary:
 	var s := Game.me.story

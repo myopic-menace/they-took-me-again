@@ -274,6 +274,8 @@ static func robot(g: Game) -> void:
 	m.choose()
 	if has("w_cow"): push_error("ROBOT FAILED he got a cow for nothing")
 	Purse.earn(g, 20)
-	m.choose()
+	m.press() # and it asks, before any money goes
+	if has("w_cow") or Purse.cash() != 20: push_error("ROBOT FAILED he bought a cow without being asked")
+	m.press()
 	if not has("w_cow") or Purse.cash() != 0: push_error("ROBOT FAILED he couldn't buy a cow")
 	m.free()

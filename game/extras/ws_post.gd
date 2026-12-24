@@ -281,7 +281,7 @@ class Round extends Mini:
 			said_t = 9.0
 			Sound.play("good")
 		else:
-			_say(["That's a TREE'S letter now.", "It's gone on the roof. They'll get it in the spring.", "Somebody's dog has got it. He's READING it.", "That's the wrong house. They'll be so CONFUSED."][randi() % 4], false)
+			_say(Fresh.of(["That's a TREE'S letter now.", "It's gone on the roof. They'll get it in the spring.", "Somebody's dog has got it. He's READING it.", "That's the wrong house. They'll be so CONFUSED."]), false)
 			Sound.play("bonk", -8.0)
 
 	func _say(w: String, ok: bool) -> void:

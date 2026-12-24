@@ -380,7 +380,7 @@ static func _read(s: Story) -> void:
 		await g.play(Reader.new({"id": pick}))
 		G.nerve = minf(1.0, G.nerve + 0.15)
 		if first: Traits.learn("sit", 1.0)
-		if first and pick.ends_with("6"): g.bark(["I'm not crying. It's the INK.", "And that's IT? That's how it ENDS? ...It's perfect. I'm FURIOUS.", "I need to go and stand somewhere."].pick_random())
+		if first and pick.ends_with("6"): g.bark(Fresh.of(["I'm not crying. It's the INK.", "And that's IT? That's how it ENDS? ...It's perfect. I'm FURIOUS.", "I need to go and stand somewhere."]))
 		if g.robot: return
 
 
@@ -421,12 +421,12 @@ static func _case(s: Story) -> void:
 	var n := int(box().get("scenes", 0))
 	box()["scenes"] = n + 1
 	Sound.play("paper")
-	var l: Array = [["Norb", "\"%s.\" A play. In one act. By me." % ["The %s Affair" % c[0][0].trim_prefix("The "), "%s, Alone" % c[1][0], "A Night With %s" % c[2][0]].pick_random()], ["Norb", WHERE.pick_random()]]
+	var l: Array = [["Norb", "\"%s.\" A play. In one act. By me." % Fresh.of(["The %s Affair" % c[0][0].trim_prefix("The "), "%s, Alone" % c[1][0], "A Night With %s" % c[2][0]])], ["Norb", Fresh.of(WHERE)]]
 	l.append(["Norb", "%s: %s" % [c[0][0], c[0][1]]])
 	l.append(["Norb", "Enter %s: %s" % [c[1][0], c[1][1]]])
 	l.append(["Norb", "%s: %s" % [c[0][0], c[0][2]]])
 	l.append(["Norb", "And from behind the sock, %s: %s" % [c[2][0], c[2][1] if randf() < 0.5 else c[2][2]]])
-	l.append(["Norb", TWIST.pick_random() % c.pick_random()[0]])
+	l.append(["Norb", Fresh.of(TWIST) % c.pick_random()[0]])
 	if n % 3 == 2: l += [["Mom", "Who's down there with you, hon?"], ["Norb", "NOBODY, Mother. It's a TABLE READ."], ["Mom", "Well, the horse was very good."]] if c.any(func(q: Array) -> bool: return "Horse" in q[0]) else [["Mom", "I liked the ending, sweetie!"], ["Norb", "It's a CLOSED REHEARSAL, Mother!"]]
 	await g.talk(l)
 	if n + 1 <= 5: Traits.learn("talk", 2.0)

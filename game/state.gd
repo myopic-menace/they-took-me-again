@@ -23,6 +23,10 @@ const ITEMS := {
 	"pumpkey": ["Pump key", "Found under forty thousand socks. It was on a hook the whole time. A SOCK hook."],
 	"postcard": ["Kevin's postcard", "\"Running late.\" No stamp. It's from the Moon. How much IS that?"],
 	"form": ["Form 88-B, signed", "Signed by everyone in Pudding Falls. One of them drew a horse."],
+	"cellkey": ["Key to the cell", "It's got a tag. \"KEY TO THE CELL\". That's not a clue. That's a CONFESSION."],
+	"libkey": ["Library key", "It was in a rock. It's due back in 1997."],
+	"boothkey": ["Projection booth key", "It smells of corn. Just corn. No pop."],
+	"transkey": ["Transmitter room key", "It hums. It's humming the ACCORDION one."],
 }
 const CLUES := {
 	"signal": ["The voice on the radio", "Someone out there asked: \"IS HUMAN REAL?\""],

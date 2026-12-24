@@ -666,7 +666,7 @@ static func use(s: Story, id: String) -> bool:
 		G.save()
 		return true
 	if box().get("done", false):
-		g.bark(["I've had my say. It's up to the TOWN now.", "Give it time. It's THINKING.", "Nothing yet. I'll come back when it's not EXPECTING me."].pick_random() if part() < 2 else d.left[clampi(num("e"), 0, 3)])
+		g.bark(Fresh.of(["I've had my say. It's up to the TOWN now.", "Give it time. It's THINKING.", "Nothing yet. I'll come back when it's not EXPECTING me."]) if part() < 2 else d.left[clampi(num("e"), 0, 3)])
 		return true
 	match part():
 		0: await _ask(s, d.one, d.ask, d.did)

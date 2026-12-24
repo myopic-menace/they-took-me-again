@@ -115,7 +115,7 @@ static func rig(s: Story) -> void:
 	g.norb.pose = "type"
 	var pick := 0
 	if not show.is_empty():
-		await s.say("Norb", ["The rig's warm. The hat's straight. The people are waiting.", "Testing. Testing. Is this... that's a hairbrush.", "Okay, world. Hold still."].pick_random())
+		await s.say("Norb", Fresh.of(["The rig's warm. The hat's straight. The people are waiting.", "Testing. Testing. Is this... that's a hairbrush.", "Okay, world. Hold still."]))
 		pick = await g.ask(["Go on the air: \"%s\"" % show.title, "See what's out there tonight", "(Leave it)"])
 		g.hush()
 	else:
@@ -504,7 +504,7 @@ class Climb extends Mini:
 			wind = 2.6
 			side = [-1.0, 1.0].pick_random()
 			Sound.play("whoosh", -8.0, 0.7)
-			say(["Gust! HOLD ON!", "Here it comes!", "Wind! WIND!"].pick_random())
+			say(Fresh.of(["Gust! HOLD ON!", "Here it comes!", "Wind! WIND!"]))
 		wind = maxf(0.0, wind - dt)
 		var blowing := wind > 0.0 and wind < 1.9
 		var go := -Controls.stick().y > 0.3
@@ -513,7 +513,7 @@ class Climb extends Mini:
 			up = maxf(0.0, up - dt * 0.12)
 		elif go and blowing:
 			slip = 0.8
-			say(["NOPE. NOPE. NOPE.", "My HAT!", "Mother was right!"].pick_random())
+			say(Fresh.of(["NOPE. NOPE. NOPE.", "My HAT!", "Mother was right!"]))
 			Sound.play("bonk")
 		elif go:
 			up += dt * Settings.by(0.055, 0.042)
