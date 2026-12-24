@@ -460,7 +460,7 @@ class Tote extends Mini:
 
 class Comment extends Mini:
 	## Hold to talk. Let go before she looks up. Leave it too long and somebody else will have a question.
-	const SPEECH := "Hi, yes, thank you. Big fan. First time, long time. So this isn't so much a question, it's more of a comment. I've actually written something. In episode four, at eleven minutes and six seconds, the Captain opens a door with his LEFT hand. But he lost the left hand in episode three. So either the show has made a mistake, or, and hear me out, he has a second, smaller hand that he doesn't talk about. I've drawn it. I've got copies. I'll wait while they go round. Now, part two."
+	const SPEECH := "Hi, yes, thank you. Big fan. First time, long time. So this isn't so much a question, it's more of a comment. I've actually written something. In episode four, at eleven minutes and six seconds, the Captain opens a door with his LEFT hand. But he lost the left hand in episode three. So either the show has made a mistake, or, and hear me out, he has a second, smaller hand that he doesn't talk about. I've drawn it. I've got copies. I'll wait while they go around. Now, part two."
 	const LOOKS := ["Is there a question?", "Mm hm.", "There's a line behind you, sir.", "Shh. No. Sorry. Habit."]
 	const OTHERS := ["Somebody behind me is INHALING.", "A man's got his hand up. A man with a FOLDER.", "They're reaching for the mic!"]
 	var n := 0.0

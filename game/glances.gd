@@ -10,7 +10,7 @@ const LINES := {
 	"ap_board": "Departures. There's a lot of them. Nobody's ever told me what an ARRIVAL looks like here.",
 	"ap_bush": "It's a hedge. It's a hedge with a SHAPE in it. I'm not ready to talk about the shape.",
 	"ap_engines": "They're off. They're still warm. That's what I'd be, too, if I were hiding something.",
-	"ap_heads": "Heads. They're looking over my shoulder. I'm not turning round.",
+	"ap_heads": "Heads. They're looking over my shoulder. I'm not turning around.",
 	"ap_sign": "It's a big sign for a small word.",
 	"ap_sweep": "Somebody swept that up and LEFT it. That's not cleaning. That's FILING.",
 	# the museum

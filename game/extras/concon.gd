@@ -49,7 +49,7 @@ const LADDER := [
 	["Trent", 2.3, "I've cleared my afternoon.", "Best of five. Best of NINE. What are you doing next weekend?"],
 	["Linda", 2.6, "I've been at this since before you had a hat, sweetheart.", "Well, now. I haven't lost since the carpet was new."]]
 ## What he says about a blue ribbon: the first, the second, and so on.
-const BLUES := ["It's BLUE. I've never had a blue one. I'm going to need a bigger COAT.", "Two blues. That's a PATTERN. I know about patterns.", "Three. I've had to move the green ones round the back.", "Four. I rustle now, when I turn round.", "Five. Somebody asked if I was a PRIZE COW. I said \"best in show\".", "Six. The coat's leaning.", "All seven. I can't sit down. I've never been so HAPPY."]
+const BLUES := ["It's BLUE. I've never had a blue one. I'm going to need a bigger COAT.", "Two blues. That's a PATTERN. I know about patterns.", "Three. I've had to move the green ones around the back.", "Four. I rustle now, when I turn around.", "Five. Somebody asked if I was a PRIZE COW. I said \"best in show\".", "Six. The coat's leaning.", "All seven. I can't sit down. I've never been so HAPPY."]
 const MEDALS := {"cc_book": ["Twenty Two Famous People", "One of them's a dinosaur.", "Get everybody at ConCon to sign the autograph book."], "cc_reign": ["Best Of Nine", "Trent's asked for best of eleven.", "Defend the ConCon weekend pass three times running."]}
 ## Once he's the champion they come back for him, all of them, and they've been practicing.
 const BACK := {
@@ -76,7 +76,7 @@ const TALK := {
 	"Nacho Man": [[["Nacho Man", "Cheese?"], ["Norb", "What KIND of cheese?"], ["Nacho Man", "Pump."]], [["Nacho Man", "Don't carry them across the hall, man. I've seen things. I've seen men come back with an empty tray."]]],
 	"Swag Lady": [[["Swag Lady", "Take one. Take two. I'm not allowed to bring any home. My husband's put his foot down, and it was on a stress cube."]], [["Swag Lady", "The tote's free. The tote inside the tote is a surprise."]]],
 	"Doug": [[["Doug", "KNEEL before Emperor Doug!"], ["Norb", "That's a very good Emperor Doug."], ["Doug", "Thanks. My name's Doug. It saved on the badge."]], [["Doug", "I rule the Evil Galaxy on weekdays. Weekends I've got the kids. That's them, in the asteroid."]]],
-	"Wing Lady": [[["Wing Lady", "Did I just hit you?"], ["Norb", "Twice."], ["Wing Lady", "I'm so sorry. I'll turn round."], [null, "bonk"], ["Wing Lady", "Was that you as well?"]], [["Wing Lady", "Four hundred hours. Every feather's a bank statement."]]],
+	"Wing Lady": [[["Wing Lady", "Did I just hit you?"], ["Norb", "Twice."], ["Wing Lady", "I'm so sorry. I'll turn around."], [null, "bonk"], ["Wing Lady", "Was that you as well?"]], [["Wing Lady", "Four hundred hours. Every feather's a bank statement."]]],
 	"A Knight": [[["A Knight", "Good morrow."], ["Norb", "Is that REAL metal?"], ["A Knight", "It's real metal, it's real hot, and I've really needed the bathroom since ten."]], [["A Knight", "I can't sit down. I mean I CAN. But then that's where I live."]]],
 	"The Dinosaur": [[["The Dinosaur", "..."], ["Norb", "He's got a zipper. I'm not going to say anything. He KNOWS he's got a zipper."]], [["The Dinosaur", "Roar. Sorry. Is there a step? I can't see down."]]],
 	"Photographer": [[["Photographer", "Can I get one of you? Great. Now one with the costume ON."], ["Norb", "..."], ["Norb", "This is my COAT."]], [["Photographer", "Look like you're not cold."]]],
@@ -570,7 +570,7 @@ func weekend() -> void:
 	G.cred += 2
 	if n + 1 == LADDER.size():
 		_hat()
-		await talk([["Linda", "That's yours, sweetheart. We had a whip round. We've all been calling you it for so long."]])
+		await talk([["Linda", "That's yours, sweetheart. We passed the hat. We've all been calling you it for so long."]])
 	elif n + 1 < LADDER.size(): g.ui.toast("Weekend pass: %d of %d" % [n + 1, LADDER.size()], "Next up: %s. %d to beat." % [LADDER[n + 1][0], roundi(LADDER[n + 1][1] * 100)], UI.AMBER)
 	else:
 		b["reign"] = int(b.get("reign", 0)) + 1

@@ -179,7 +179,7 @@ const OWN_HATS := [
 	["hivisfedora", "The Safety Fedora", "You can see it from space. I ASKED.", "under:"],
 	["tenderfedora", "The Breaded Fedora", "Buttermilk. Panko. Three hundred and fifty degrees. Do not wear near raccoons.", "lake:"],
 	["pizzafedora", "The Corrugated Fedora", "Handmade, from one extra large pepperoni. It's still a bit warm.", "basement:"],
-	["mothership", "The Mothership", "The lights go round. Mine is the only head with a landing PAD.", "ship:"],
+	["mothership", "The Mothership", "The lights go around. Mine is the only head with a landing PAD.", "ship:"],
 	["woolfedora", "The Knitted Fedora", "Mom made it. She says it's a hat, hon, not a \"statement\".", "pudding:"],
 	["goofedora", "The Goo Fedora", "It's alive. It LIKES me.", "home:"],
 	["moonfedora", "The Crater Fedora", "One small brim for man.", "moon:"],

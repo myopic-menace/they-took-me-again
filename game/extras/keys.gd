@@ -18,7 +18,7 @@ const LOCKS := {
 		"got": "\"BOOTH\". It was on a nail, under a visor. That's where I'd keep a SECRET.", "open": "Nobody's in. It's just me and the Large Man."},
 	"transdoor": {"place": "hill", "in": Rect2(36, 13, 9, 8), "key": "transkey", "at": ["ky_trans", "ky_hook", 24.09, 11.6, 90, "Nail on the wall"],
 		"shut": "\"1,000 WATTS. KEEP OUT. KEY'S IN WITH THE RECORDS, LOU, WHERE YOU ALWAYS LEAVE IT.\" He writes to himself. I respect that.",
-		"got": "It's warm. Everything in here's a bit WARM.", "open": "A thousand watts, and one lock. I'd have gone the other way round."},
+		"got": "It's warm. Everything in here's a bit WARM.", "open": "A thousand watts, and one lock. I'd have gone the other way around."},
 }
 const MEDALS := {"ky_all": ["Key Witness", "Four locks. Four keys. I put them all back. ...I put ONE back.", "Open every locked door in town that's got a key."]}
 const FACTS := ["Most locks only keep out people who'd have KNOCKED.", "There are only so many shapes a key can be. Somewhere, there's a stranger who could open my HOUSE. I think about him.",

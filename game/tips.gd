@@ -47,7 +47,7 @@ const LIST := [
 		["lake", "canoes", "The canoe rack, at Lake Disappointment.", "Eight. And there's a gap, and a note in the gap. \"GONE OVER THE FALLS. WORTH IT.\""],
 		["lake", "lakescope", "Scan the water. There's a pair of pay binoculars.", "There it is. Upside down, in the middle. There's a family of ducks living in it. They've got a DECK."]],
 	["bigprint", "Something Big Is Shy", "Night driver", "I saw it cross the road. Eight foot tall. It put its hand up and said \"sorry\".", "...It said SORRY? Then it's CANADIAN.",
-		["lake", "bigprint", "There's a footprint in the woods, at the lake.", "It's enormous. And it's gone round the flowers. It's TIPTOED."],
+		["lake", "bigprint", "There's a footprint in the woods, at the lake.", "It's enormous. And it's gone around the flowers. It's TIPTOED."],
 		["lake", "outhouse", "Everything out there uses the same outhouse. Check it.", "Somebody very tall's been in here. They've knocked the lamp. They've left a five dollar bill, and \"FOR LAMP\"."]],
 	["fishstare", "The Goldfish Are Watching", "Worried caller", "I won a goldfish. It's been staring at my husband for a week. It's never once blinked at him.", "Fish can't BLINK, ma'am. ...That we KNOW of.",
 		["fair", "fishgame", "The fish stall, at the Harvest Fair.", "Forty of them. I moved left. They moved left. I tipped my hat. ONE of them tipped something back."],

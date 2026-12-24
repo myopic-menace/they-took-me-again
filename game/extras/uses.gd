@@ -158,7 +158,7 @@ static func thing(id: String) -> Dictionary:
 				if q.id == k: return {"name": q.name, "words": "\"%s\"" % q.ask, "say": "I built it for %s. Take it over, and say hello." % q.who, "to": [G.place, "@" + q.who, q.who] if Game.me.place.things.has("@" + q.who) else []}
 		"made":
 			var q: Dictionary = Workshop.GADGETS[k]
-			var there: String = {"key": "Stor-Mor Storage, across from the bowling.", "hook": "the drainpipe on the side of the Gulp 'n' Go.", "whistle": "the hole in the hedge, in the park behind the diner.", "goggles": "Route 9, round the back of the falls.", "badge": "the beige door, at the far end of the mall.", "balloon": "the winch by the mast, up on WPUD Hill."}[k]
+			var there: String = {"key": "Stor-Mor Storage, across from the bowling.", "hook": "the drainpipe on the side of the Gulp 'n' Go.", "whistle": "the hole in the hedge, in the park behind the diner.", "goggles": "Route 9, around the back of the falls.", "badge": "the beige door, at the far end of the mall.", "balloon": "the winch by the mast, up on WPUD Hill."}[k]
 			return {"name": q.name, "words": q.norb, "say": ("It's for " if Workshop.at("part_" + k) == 0 else "It's done its job. It still works, at ") + there, "to": [q.at, q.gate, "there"]}
 		"jar":
 			return {"name": Snacks.find(k)[1], "words": "It's in a jar. It's moving.", "say": "Somebody in town has a craving for one of these. Ask people about snacks.", "to": []}

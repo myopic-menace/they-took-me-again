@@ -18,7 +18,7 @@ const SITS := {
 		"wants": [["tv", "Channel six. Both of them.", "Six and six. If I'd left one on five, there'd have been a SITUATION.", "One of them was on channel five. They'll have to TALK about it."],
 			["clock", "Wind the clocks. Don't FIX them.", "Three minutes apart. Exactly how they left it. Exactly how they LIKE it.", "The clocks agree now. That's going to cause a row."],
 			["plant", "Water the plants. Yes, both.", "One drink for the living, and one for the PLASTIC.", "The plastic one's drooping. How's it DROOPING?"],
-			["couch", "Plump the cushions. Leave the dents.", "You go round the dent. You RESPECT the dent.", "I've lost a dent. That took him eleven years."],
+			["couch", "Plump the cushions. Leave the dents.", "You go around the dent. You RESPECT the dent.", "I've lost a dent. That took him eleven years."],
 			["bed", "Turn the beds down. Same corner.", "It's like a hotel, for one man, twice.", "One bed's down. He'll think he's being hurried."],
 			["dresser", "One clean shirt each. The gray.", "Gray, and the other gray.", "They're going to go out in different GRAYS."]],
 		"end": [["One Peterson", "How was it?"], ["Norb", "I've been in the same room fourteen times, and I've only been in it SEVEN."], ["One Peterson", "Did he ask about me?"], ["Norb", "He wasn't HERE."], ["One Peterson", "No. ...But he would've."]],
@@ -40,7 +40,7 @@ const SITS := {
 		"note": "\"MR. PLUNKETT. THE LATE FEES HAVE A SHOW. DEWEY WILL TELL YOU WHAT NEEDS DOING. HE WILL BE LYING. THE LIST IS CORRECT. I WROTE IT.\"",
 		"first": [["Dewey", "SHE SAID I'M IN CHARGE!"], ["Norb", "She said you'd SAY that."], ["Dewey", "FEED THE COUCH!"], ["Norb", "She said you'd say that, TOO."], ["Norb", "I've got to go by the LIST. Nothing's going to light up and help me."]],
 		"wants": [["hm_q_desk", "Desk: close my diary. Don't read it.", "It's shut. I only read the word \"Plunkett\". That could be ANYBODY.", "It's been open the whole time. I've seen a whole PARAGRAPH."],
-			["hm_q_shelf", "Shelf: one book is in backwards.", "Got him. A book about knots. He'd got himself turned round.", "She'll know. She'll walk in, and she'll KNOW."],
+			["hm_q_shelf", "Shelf: one book is in backwards.", "Got him. A book about knots. He'd got himself turned around.", "She'll know. She'll walk in, and she'll KNOW."],
 			["hm_q_drums", "Drums: loosen the snare. QUIETLY.", "Half a turn. It went \"ting\". It was a very RESPECTFUL ting.", "The snare's too tight. If a moth lands on it, we'll all go DEAF."],
 			["hm_q_poster", "Poster: it's lost a corner.", "It's back up. She's in the middle. She's got her tongue out. It's a very QUIET tongue.", "The poster's come off. It's facing the wall. It's sulking."],
 			["hm_q_rule", "The rule, on the wall: dust it.", "\"RUNNING IS A KIND OF SHOUTING.\" You could eat off it. In SILENCE.", "The rule's dusty. That's how RULES go."],
@@ -77,7 +77,7 @@ const SITS := {
 		"wants": [["@Some Kid", "He wants his cape.", "\"It's not a cape. It's a COAT.\" I know, kid. I know it is.", "He's cold. He says he's not. He says it's \"field conditions\".", "?", "the cape"],
 			["@Some Kid", "He wants the GOOD crayon.", "Burnt orange. For the yarn. He holds it like a man who's SEEN things.", "He's had to use the green one. The whole BOARD'S green. It's compromised.", "?", "the good crayon"],
 			["@Some Kid", "He wants the walkie talkie.", "\"Over.\" I'm right HERE. \"You have to say over.\" ...Over.", "He's talking into a banana. He's getting through to SOMEBODY.", "?", "the walkie talkie"],
-			["@Some Kid", "He wants the true book about owls.", "\"They can turn their heads all the way round.\" \"Can YOU?\" I tried. I heard a click.", "There's no story. So he's told ME one. I won't sleep.", "?", "the owl book"],
+			["@Some Kid", "He wants the true book about owls.", "\"They can turn their heads all the way around.\" \"Can YOU?\" I tried. I heard a click.", "There's no story. So he's told ME one. I won't sleep.", "?", "the owl book"],
 			["@Some Kid", "He wants his magnifying glass.", "He's looking at my nose. He's writing something DOWN.", "He's had to look at things the ordinary size. It's put him right off.", "?", "the magnifying glass"],
 			["@Some Kid", "He wants Exhibit C.", "It's a rock. \"It was in our yard. It's not from our yard.\" ...Good WORK.", "Exhibit C's gone missing. That's how it STARTS.", "?", "Exhibit C"]],
 		"end": [["Some Kid's Mom", "Was he any trouble?"], ["Norb", "He hid a rock from me for four minutes, and I've never respected anybody more."], ["Some Kid's Mom", "He asked if you'd got anyone to look after YOU."], ["Norb", "What did you tell him?"], ["Some Kid's Mom", "I told him you'd got a whole street, hon."]],
@@ -134,7 +134,7 @@ static func set_out(p: Place) -> void:
 static func rack(st: Story) -> void:
 	if at("sits") == 0:
 		Homes.put("sits")
-		await Homes.say(st, [["Norb", "There's a rack. Six hooks. Six KEYS. There's a note."], ["Norb", "\"NORBERT. WE'RE ALL OUT A LOT. YOU KNOW YOUR WAY ROUND OUR HOUSES. SO WE THOUGHT YOU MIGHT AS WELL HAVE THE KEYS.\""], ["Norb", "They're ASKING me to go in. With a key. Through the DOOR."], ["Norb", "It's going to take all the skill out of it."]])
+		await Homes.say(st, [["Norb", "There's a rack. Six hooks. Six KEYS. There's a note."], ["Norb", "\"NORBERT. WE'RE ALL OUT A LOT. YOU KNOW YOUR WAY AROUND OUR HOUSES. SO WE THOUGHT YOU MIGHT AS WELL HAVE THE KEYS.\""], ["Norb", "They're ASKING me to go in. With a key. Through the DOOR."], ["Norb", "It's going to take all the skill out of it."]])
 	if good() == 6 and at("seventh") == 0:
 		await _seventh(st)
 		return
@@ -314,7 +314,7 @@ func _after_him(who: String, rest: Vector3, dt: float) -> void:
 	if hand != "" and busy_dog <= 0.0 and d.position.distance_to(g.norb.position) < 0.8:
 		if who == "Baron": g.bark("That was the OTHER one. He's got %s. He's very well BEHAVED about it." % hand)
 		else:
-			var _said: String = Fresh.of(["She's got %s! She's got it, and she's under the COUCH!", "HEY! That's not... give me %s! It's just GOING! Across the ROOM!", "%s's gone out of my hand. It's gone round the corner. It's got a WAG."]) % hand
+			var _said: String = Fresh.of(["She's got %s! She's got it, and she's under the COUCH!", "HEY! That's not... give me %s! It's just GOING! Across the ROOM!", "%s's gone out of my hand. It's gone around the corner. It's got a WAG."]) % hand
 			g.bark(_said.left(1).to_upper() + _said.substr(1))
 		hand = ""
 		busy_dog = by(9.0, 6.0)
@@ -447,7 +447,7 @@ func _rings() -> void:
 	if i == 1: g.bark("He only DOES left. If you say right, he's got to go left three times.")
 	else:
 		clock = maxf(0.0, clock - 6.0)
-		g.bark("I shouldn't have said that. He doesn't DO that. He's going to go round the whole COUNTY.")
+		g.bark("I shouldn't have said that. He doesn't DO that. He's going to go around the whole COUNTY.")
 
 
 # ================================================================ and then they're back
@@ -495,7 +495,7 @@ func _over() -> void:
 	g.ui.toast("No. %d. %s" % [Homes.HOMES[home].n, "★".repeat(n) + "☆".repeat(3 - n)], STARS[n], UI.GREEN)
 	Purse.earn(g, n * WAGE, "There was an envelope under the mat, with his name on it. Most of his name.")
 	if odd: await odd.stamp(n)
-	elif was < 2 and n >= 2: g.ui.toast("They'll be out again", "It won't be the same evening. It never IS, round here.", UI.AMBER)
+	elif was < 2 and n >= 2: g.ui.toast("They'll be out again", "It won't be the same evening. It never IS, around here.", UI.AMBER)
 	await leave()
 	if good() == 6 and at("seventh") == 0: g.ui.toast("There's another hook on the rack", "It wasn't there this MORNING. It's got a key on it. I know that key.", UI.AMBER)
 	G.save()

@@ -56,7 +56,7 @@ static func wants(id: String) -> bool:
 
 
 static func verb(id: String) -> String:
-	return "" if id != "wf_sack" else "Look in the sack" if at("rounds") == 0 else "Read the last one" if wants(id) else "Take the post round"
+	return "" if id != "wf_sack" else "Look in the sack" if at("rounds") == 0 else "Read the last one" if wants(id) else "Take the mail route"
 
 
 static func use(s: Story, id: String) -> bool:
@@ -77,7 +77,7 @@ static func use(s: Story, id: String) -> bool:
 	put("rounds", at("rounds") + 1)
 	put("best", maxi(at("best"), stars))
 	G.points += stars
-	g.ui.toast("The post round: " + ("%d stars" % stars if stars != 1 else "one star") if stars > 0 else "The post round", "%d of %d letters have got there." % [got(), LETTERS.size()] if got() < LETTERS.size() else "The sack's empty. There's one stuck to the bottom." if at("mine") == 0 else "They've written the same ones again. They MEANT it.", UI.GREEN if stars > 1 else UI.AMBER)
+	g.ui.toast("The mail route: " + ("%d stars" % stars if stars != 1 else "one star") if stars > 0 else "The mail route", "%d of %d letters have got there." % [got(), LETTERS.size()] if got() < LETTERS.size() else "The sack's empty. There's one stuck to the bottom." if at("mine") == 0 else "They've written the same ones again. They MEANT it.", UI.GREEN if stars > 1 else UI.AMBER)
 	if stars == 0: g.bark("The wind had other ideas. I respect that. I've got other ideas TOO.")
 	G.save()
 	return true
@@ -308,7 +308,7 @@ class Round extends Mini:
 			drop()
 
 	func _draw() -> void:
-		frame("THE POST ROUND", "%s: up, down          %s: let one go" % [Controls.key("move"), Controls.key("use")])
+		frame("THE MAIL ROUTE", "%s: up, down          %s: let one go" % [Controls.key("move"), Controls.key("use")])
 		var a := area.position
 		var r := Rect2(a + Vector2(16, 54), Vector2(848, 424))
 		texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
