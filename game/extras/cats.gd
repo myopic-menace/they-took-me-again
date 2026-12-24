@@ -128,6 +128,32 @@ static func add(p: Place, who: String, at: Vector3) -> void:
 	here[who] = c
 
 
+## How far up she has to be, part of the way around, for the lowest bit of her to touch the floor. She used to go through it.
+static func off_floor(c: Dictionary, k: float) -> float:
+	if not c.has("ups"):
+		var l: Array[float] = []
+		var all := PackedVector2Array()
+		for q: MeshInstance3D in (c.poses.lie as Node3D).find_children("*", "MeshInstance3D", true, false) + ([c.poses.lie] if c.poses.lie is MeshInstance3D else []):
+			var to := Transform3D.IDENTITY
+			var up: Node3D = q
+			while up != c.poses.lie:
+				to = up.transform * to
+				up = up.get_parent()
+			for s in q.mesh.get_surface_count():
+				for v: Vector3 in q.mesh.surface_get_arrays(s)[Mesh.ARRAY_VERTEX]:
+					v = to * v
+					all.append(Vector2(v.x, v.y))
+		if not all.is_empty(): all = Geometry2D.convex_hull(all)
+		for i in 33:
+			var a := -i / 32.0 * TAU
+			var low := 0.0
+			for v in all: low = minf(low, v.x * sin(a) + v.y * cos(a))
+			l.append(-low)
+		c["ups"] = l
+	var at := clampf(k, 0.0, 1.0) * 32.0
+	return lerpf(c.ups[int(at)], c.ups[mini(32, int(at) + 1)], fmod(at, 1.0))
+
+
 static func pose(c: Dictionary, k: String) -> void:
 	if c.pose == k: return
 	c.pose = k
@@ -188,12 +214,14 @@ static func live(g: Game, who: String, c: Dictionary, dt: float) -> void:
 			var a: float = 1.0 - maxf(0.0, c.t) / 3.6
 			var k: float = sin(a * PI)
 			var side := Vector3(cos(c.look), 0, -sin(c.look))
-			n.position = c.home + side * k * 0.9 + Vector3(0, 0.14 * absf(sin(k * TAU)), 0)
-			c.poses.lie.rotation.z = -k * TAU * 1.0
+			n.position = c.home + side * k * 0.9
+			c.poses.lie.rotation.z = -k * TAU
+			c.poses.lie.position.y = off_floor(c, k)
 			if c.t <= 0.0:
 				c.mode = ""
 				c.t = randf_range(3.0, 6.0)
 				c.poses.lie.rotation.z = 0.0
+				c.poses.lie.position.y = 0.0
 				n.position = c.home
 			return
 	n.rotation.x = 0.0

@@ -431,7 +431,7 @@ class Tip extends Mini:
 			draw_rect(g, Color("16161a")); draw_rect(Rect2(g.position + Vector2(0, g.size.y * (1.0 - tip)), Vector2(34, g.size.y * tip)), UI.AMBER)
 			var mid := g.position.y + g.size.y * (1.0 - float(q[1])); var h := wide() * g.size.y
 			if n < 7 or Settings.easy or done_: draw_rect(Rect2(g.position.x - 7, mid - h, 48, h * 2), UI.GREEN, false, 4)
-			else: middle(Vector2(g.position.x + 17, g.position.y - 8), "?", 26, UI.GREEN, Kit.bold)
+			else: shout(Vector2(g.position.x + 17, g.position.y - 8), "?", 26, UI.GREEN, Kit.bold)
 			var sign_ := Rect2(a + Vector2(300, 74), Vector2(360, 66))
 			draw_rect(sign_, Color("16161a")); draw_rect(sign_, UI.AMBER, false, 2)
 			middle(sign_.position + Vector2(180, 29), q[0], 26, UI.TEXT, Kit.bold); middle(sign_.position + Vector2(180, 54), q[2], 20, UI.AMBER)

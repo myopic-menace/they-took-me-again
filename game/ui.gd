@@ -28,6 +28,7 @@ var goal_sub: Label
 var prompt: PanelContainer
 var prompt_label: Label
 var toasts: VBoxContainer
+var _news_at := 0
 var black: ColorRect
 var card: VBoxContainer
 var card_big: Label
@@ -44,6 +45,7 @@ var moods: VBoxContainer
 var hints: Label
 var warning: Label
 var clock: Label
+var way_out: Label # what to press to leave a small game, for as long as there's one on
 var over: Control # minigames and full screens live here
 var barks: Array = []
 var caught: ProgressBar
@@ -175,6 +177,13 @@ func _ready() -> void:
 	over.set_anchors_preset(Control.PRESET_FULL_RECT)
 	over.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(over)
+	way_out = words("", 20, TEXT.lerp(DIM, 0.4), Kit.bold)
+	way_out.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	way_out.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	way_out.add_theme_constant_override("outline_size", 6)
+	way_out.add_theme_color_override("font_outline_color", Color(0.04, 0.04, 0.05))
+	_place(way_out, [1, 1, 1, 1], [-520, -34, -22, -6])
+	way_out.visible = false
 	black = ColorRect.new()
 	black.color = Color(0, 0, 0, 0)
 	black.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -625,6 +634,8 @@ func toast(text: String, small := "", c := GREEN) -> void:
 
 func _next_news() -> void:
 	while not _later.is_empty() and toasts.get_child_count() < (2 if talk.visible else 3):
+		if toasts.get_child_count() > 0 and Time.get_ticks_msec() < _news_at: return # one at a time, so each can be read
+		_news_at = Time.get_ticks_msec() + 1500
 		_show_news.callv(_later.pop_front())
 
 

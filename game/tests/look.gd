@@ -13,6 +13,7 @@ func _ready() -> void:
 			for k: String in Neighbors.TALES: Neighbors.box()[k] = 9
 		if a.begins_with("--town="): # what the town did, with all his first, second or third answers
 			for q: Dictionary in Town.ASKS: Town.box().merge({q.id: 2, q.id + "_a": int(a.substr(7)), q.id + "_b": 1 + int(a.substr(7)) % 2})
+		if a.begins_with("--day="): RealDays.now_ = a.get_slice("=", 1) # as it is on that day
 		if a.begins_with("--shots="): spec = a.get_slice("=", 1).split(":")
 	var i := 0
 	var places := {}
@@ -31,6 +32,9 @@ func _ready() -> void:
 		if G.looked.has("nt_rake"): Notices.furnish(p)
 		Neighbors.people(p)
 		Town.people(p)
+		if RealDays.now_ != "":
+			RealDays.hang(p)
+			RealDays.put_out(p, RealDays.today())
 		var t1 := Time.get_ticks_msec()
 		st.show_place(p)
 		var at := Vector3(f[1].get_slice(",", 0).to_float(), 0, f[1].get_slice(",", 1).to_float())

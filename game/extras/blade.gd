@@ -715,7 +715,7 @@ class Still extends Mini:
 		for x in [-18, 4]: draw_rect(Rect2(foot + Vector2(x, 10), Vector2(14, 20)), Color("5a5850"))
 		if down > 0.0:
 			Blade.him(self, foot + Vector2(signf(lean) * 90, 44), signf(lean) * 1.45, signf(lean) * 0.3 + (PI if lean < 0 else 0.0))
-			middle(foot + Vector2(0, -210), ["DOWN.", "DOWN AGAIN.", "THE BLOCK WINS."][clampi(falls - 1, 0, 2)], 40, Color("ff8a7a"), Kit.title)
+			shout(foot + Vector2(0, -210), ["DOWN.", "DOWN AGAIN.", "THE BLOCK WINS."][clampi(falls - 1, 0, 2)], 40, Color("ff8a7a"), Kit.title)
 		else:
 			Blade.him(self, foot, lean, -PI / 2 + lean * 2.0, true, 1.2)
 			draw_arc(foot, 250, -PI / 2 - 0.62, -PI / 2 + 0.62, 24, Color(0, 0, 0, 0.35), 10)

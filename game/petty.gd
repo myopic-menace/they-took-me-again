@@ -58,7 +58,7 @@ const CRIMES := [
 		["balls", "\"SUSAN.\" \"BIG SUSAN.\" \"NOT SUSAN.\" This one's just called \"WHY\"."], ["lanepad", "There's an engraving pen by lane thirteen. It's still warm. It's got \"SUSAN\" on it."],
 		"You wouldn't throw something you hadn't been introduced to. Would you?"],
 	["tractor", "The Mayor's Moustache", "Somebody's been at the mayor's face with a marker. He looks distinguished. It's a disgrace.",
-		["mayor", "I can see where it was. It's been wiped off since. It was a very GOOD moustache. It had ENDS."], ["parts", "There's a gap in the parts, at Circuit Barn. \"MARKERS, PERMANENT, BLACK.\" One gone. A dollar left in its place."],
+		["mayor", "I can see where it was. It's been wiped off since. It was a very GOOD mustache. It had ENDS."], ["parts", "There's a gap in the parts, at Circuit Barn. \"MARKERS, PERMANENT, BLACK.\" One gone. A dollar left in its place."],
 		"He's got a very bare face. He looked cold. I gave him something for his lip."],
 	["bus", "The Bus Was On Time", "The Number 9 was on time on Monday. It's never been on time. Somebody's done something to the clock.",
 		["busstop", "Somebody's changed the timetable. They've crossed out \"9:00\" and written \"WHENEVER HE GETS HERE\". Now he's ALWAYS on time."], ["gassign", "They did the gas station sign as well. \"GAS: SOME.\""],

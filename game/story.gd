@@ -1108,8 +1108,61 @@ func target(a := goal_id()) -> Variant:
 	return null
 
 
+## How often he's been caught in this step, and whether they've stopped looking.
+var tally := 0
+var let_by := false
+var _tally_of := ""
+const LET_BY := 5 # after this many, somebody offers
+
+
+## How far they can see, and how quickly they're sure. A bit less every time, from the third on.
+func easier() -> float: return 1.0 - clampf((tally_now() - 2) * 0.09, 0.0, 0.45) if G.special in ["", "claus"] else 1.0
+
+
+func tally_now() -> int:
+	if _tally_of != str(now.get("id", "")):
+		_tally_of = str(now.get("id", ""))
+		tally = 0
+		let_by = false
+	return tally
+
+
+## Whether there's anybody to be let past here, and he's had a fair go at it.
+func skippable() -> bool:
+	if tally_now() < 3 or let_by or G.special not in ["", "claus"]: return false
+	return G.place == "moon" and not G.did("moon_off") if g.guards.is_empty() else now.has("caught")
+
+
+## From the pause menu, or because he's been sent back enough times. The story carries on just the same.
+func let_him_by() -> void:
+	tally_now()
+	let_by = true
+	if g.guards.is_empty(): return # the Moon: it clouds over
+	for q: Dictionary in g.guards: q.saw = 0.0
+	if g.guards.any(func(q: Dictionary) -> bool: return is_instance_valid(q.p) and q.p.who.begins_with("Mom")): g.bark("She's started HUMMING. She won't look back now. She never looks back when she's humming.")
+	else: g.bark("He's shut his EYES. He's still walking. I respect it." if g.guards.size() == 1 else "They've all shut their EYES. That's not in the TRAINING.")
+
+
+## A few times in, something that helps. A few more, and a way past.
+func _helped() -> void:
+	if not now.has("caught") or now.has("horde") or G.special not in ["", "claus"]: return
+	if tally == 2: await g.talk([["Norb", "They walk to the end, they stop, and they turn AROUND. So I go when I can see the BACK of somebody's head."]])
+	elif tally == 3: g.ui.toast("The yellow's what they can see", "Walk behind it, not in front. A \"?\" means step back, there's still time. From behind, hold %s and he'll nod right off." % Controls.key("lecture"), UI.AMBER)
+	elif tally >= LET_BY and (tally - LET_BY) % 3 == 0:
+		g.lock()
+		await say("Norb", "That's %d times. There's no shame in a professional courtesy." % tally)
+		right = 1 if g.robot else -1
+		var i := await g.ask(["Once more. I've nearly got it.", "Let me by. Just this once."])
+		right = -1
+		g.hush()
+		g.loose()
+		if i == 1: let_him_by()
+
+
 func caught() -> void:
 	g.lock()
+	tally_now()
+	if now.has("caught"): tally += 1 # out in town, somebody else sees to it
 	Badges.seen()
 	g.stage.shake = 0.3
 	if now.has("caught"):
@@ -1119,6 +1172,7 @@ func caught() -> void:
 		await g.go(G.place, now.get("spot", "cell"))
 		g.ui.fade(0.0, 0.4)
 	g.loose()
+	await _helped()
 
 
 func photographed(id: String) -> void:
@@ -1490,14 +1544,18 @@ func _computer(extra := {}) -> String:
 	g.norb.turn(PI, true)
 	g.norb.pose = "type"
 	var where := ""
+	var been: Array = []
+	var spot: Array = []
 	var did := ""
 	while true:
 		var q := {"apps": [["DoYourOwn", f + OpenLine.posts() + Net.threads()], ["Mail", _mail()], ["Shop", _shop()], ["Web", []], ["Buddies (%d)" % Net.unread() if Net.unread() > 0 else "Buddies", []]]}
-		if where != "":
-			q.where = where
+		if where != "": # back on the page he was on, where he was on it
+			q.merge({"where": where, "been": been, "spot": spot})
 		var m := Net.Browser.new(q)
 		await g.play(m)
 		did = m.did
+		been = m.been
+		spot = [m.scroll, m.at_]
 		if did.begins_with("play:"): # a game somebody's put on a page
 			where = m.where
 			await g.play(Net.play(did.substr(5)))
@@ -1804,6 +1862,11 @@ func _two() -> Array:
 			now["sub"] = "Stand near him and hold {lecture}. Don't stop until he does."
 			_wait_asleep("Brad", "brad_out"),
 		"on": {"@Brad": func() -> void:
+			G.looked["brad_told"] = int(G.looked.get("brad_told", 0)) + 1
+			if int(G.looked.brad_told) > 1:
+				await g.talk([["Brad", ["Bro, you're just standing there. I've got the whole BOOTH for this.", "Say something, bro. I'm rolling. I'm literally rolling.", "Is this it? Is this the talk?"][int(G.looked.brad_told) % 3]]])
+				g.bark("Not TALKING to him. EXPLAINING. I hold %s down, and I don't let UP." % Controls.key("lecture"))
+				return
 			await g.talk([["Brad", "What's up, Debunkers! I'm here with a REAL LIFE believer. Buddy, say something crazy."], ["Norb", "Oh, Brad. I'm about to say something ACCURATE."]])}},
 
 	{"id": "paid", "place": "pudding", "back": "diner", "goal": "Collect your wages from Wanda", "at": "@Wanda", "need": ["paid"], "gives": ["cash"], "cast": func() -> void: _brad_booth("asleep"),
@@ -1977,10 +2040,16 @@ func _wait_asleep(who: String, flag: String) -> void:
 				return).call()
 
 
+## What the guards on the ship say, once they've said what goes with where he was going.
+const MARCHED := ["Sir. I've got a form for this now. It's got your name PRINTED on it.", "You were nearly there. I'm not supposed to say that.", "I did hear you, sir. You were humming.",
+	"My wife asked about you last night. I said, \"still walking into me\".", "I counted to ten that time, sir. I'm trying to HELP.", "Is it the sandals? They squeak. I say it as a friend.",
+	"We could just meet here every day at this time. I'd like that.", "I look left, and then I look right, sir. It's never been a secret."]
+
+
 func _march(spot: String, lines: Array) -> void:
 	var n := int(G.looked.get("caught", 0))
 	G.looked["caught"] = n + 1
-	await say("Guard", lines[n % lines.size()][1])
+	await say("Guard", (lines.map(func(l: Array) -> String: return l[1]) + (MARCHED if G.place == "ship" else []))[n % (lines.size() + (MARCHED.size() if G.place == "ship" else 0))])
 	g.hush()
 	await g.go(G.place, spot, 180.0)
 	g.ui.fade(0.0, 0.4)

@@ -118,6 +118,7 @@ class Form extends Mini:
 	var side := 0 # 0 good points, 1 known issues, 2 the job and the button
 	var got: Array = []
 	var job := 0
+	var _sure := false
 	var said := "Good points have to be paid for. In issues."
 
 	func begin() -> void:
@@ -170,8 +171,15 @@ class Form extends Mini:
 			_pick()
 		elif e.is_action_pressed("g_use"):
 			_pick()
-		elif e.is_action_pressed("g_back") or e.is_action_pressed("g_pause"):
-			end(-1.0)
+		elif e.is_action_pressed("g_pause"): # on a controller that's how you say you're done
+			side = 2
+			at_ = 2
+			said = "Ready? Then sign it. %s." % Controls.key("use")
+		elif e.is_action_pressed("g_back"):
+			if not got.is_empty() and not _sure:
+				_sure = true
+				said = "Throw the form away? %s again, and it's in the trash." % Controls.key("back")
+			else: end(-1.0)
 		else:
 			return
 		get_viewport().set_input_as_handled()
@@ -179,6 +187,7 @@ class Form extends Mini:
 		Sound.play("tick", -14.0)
 
 	func _pick() -> void:
+		_sure = false
 		if side == 2:
 			match at_:
 				0:
