@@ -64,7 +64,7 @@ func _glove() -> void:
 	if G.did("bp_glove"):
 		g.bark("I'm not opening that drawer again. It's just CARDIGANS. They go all the way DOWN.")
 		return
-	await talk([["Norb", "Jewelry. Coupons. A bowling glove. With only three fingers."], ["Norb", "Mother's got FIVE. I've counted. So it's not HERS."], ["Norb", "And a photo. It's face down. There's a note stuck to the back."], ["Norb", "\"NORBERT. PUT IT DOWN, LOVE.\""], ["Norb", "..."], ["Norb", "I'm putting it down. How did she KNOW?"], [null, "steps"], ["Mom", "Are you in my room, hon?"], ["Norb", "NO."], ["Mom", "All right, sweetheart."]])
+	await talk([["Norb", "Jewelry. Coupons. And there's that bowling glove again. With three fingers."], ["Norb", "Mother's got FIVE. I've counted. So it's not HERS."], ["Norb", "And a photo. It's face down. There's a note stuck to the back."], ["Norb", "\"NORBERT. PUT IT DOWN, LOVE.\""], ["Norb", "..."], ["Norb", "I'm putting it down. How did she KNOW?"], [null, "steps"], ["Mom", "Are you in my room, hon?"], ["Norb", "NO."], ["Mom", "All right, sweetheart."]])
 	_found("bp_glove")
 
 
@@ -72,7 +72,7 @@ func _car() -> void:
 	if G.did("bp_car"):
 		g.bark("It smells of tuna, and pine, and somewhere ELSE.")
 		return
-	await talk([["Norb", "Two hundred and fourteen miles. Since 1991. And they're all to the hairdresser."], ["Norb", "So how does she get to a friend who lives \"out of TOWN\"?"], ["Norb", "There's something under the visor. It's a parking permit. It's round. It's PURPLE."], ["Norb", "\"MILD STREET. GUEST. NO HOVERING.\""], ["Norb", "There's no Mild Street in Pudding Falls. I've got every street on a MAP. Both of them."]])
+	await talk([["Norb", "Two hundred and fourteen miles. Since 1991. And they're all to the hairdresser."], ["Norb", "So how's she getting to BOWLING? It's every WEEK."], ["Norb", "There's something under the visor. It's a parking permit. It's round. It's PURPLE."], ["Norb", "\"MILD STREET. GUEST. NO HOVERING.\""], ["Norb", "There's no Mild Street in Pudding Falls. I've got every street on a MAP. Both of them."]])
 	_found("bp_car")
 
 
@@ -80,7 +80,7 @@ func _ida() -> void:
 	if G.did("bp_ida"):
 		g.bark("She's already gone back to her page. I'm ON it.")
 		return
-	await talk([["Norb", "Mrs. Hendershot. I need everything you've got on Barbara Plunkett."], ["Mrs. Hendershot", "That's your mother, dear."], ["Norb", "That's what she'd WANT us to think."], ["Mrs. Hendershot", "Thursdays. Eight minutes to seven, she goes out, with a casserole. Twenty past ten, she's back. No casserole."], ["Norb", "And where does it GO?"], ["Mrs. Hendershot", "I've always assumed somebody eats it."]])
+	await talk([["Norb", "Mrs. Hendershot. I need everything you've got on Barbara Plunkett."], ["Mrs. Hendershot", "That's your mother, dear."], ["Norb", "That's what she'd WANT us to think."], ["Mrs. Hendershot", "Thursdays. Twenty four minutes past seven, she goes out, with a casserole. Twenty past ten, she's back. No casserole."], ["Norb", "And where does it GO?"], ["Mrs. Hendershot", "I've always assumed somebody eats it."]])
 	var i := await pick("bp_ida", ["\"For THIRTY YEARS?\"", "\"Why did nobody TELL me?\"", "\"Does she ever look back?\""])
 	await talk([[["Mrs. Hendershot", "She's a very good cook."]], [["Mrs. Hendershot", "You'd have had to come outside, dear."]], [["Mrs. Hendershot", "Every time. At your window. Then she goes."], ["Norb", "...Checking she's not being FOLLOWED."], ["Mrs. Hendershot", "I expect that's it, dear."]]][i])
 	_found("bp_ida")
@@ -159,7 +159,7 @@ func _exhibit() -> void:
 	await talk([["Little Vleem", "YOU BLINKED."], ["Norb", "..."], ["Little Vleem", "ARE YOU REAL?"]])
 	var i := await pick("exhibit", ["\"No.\"", "\"Are YOU?\"", "\"It's a TRILBY.\""])
 	await talk([[["Little Vleem", "OKAY."], ["Little Vleem", "I AM NOT SUPPOSED TO TALK TO REAL ONES. SO THAT IS GOOD."]], [["Little Vleem", "I THINK SO. I HAVE A LUNCHBOX."], ["Norb", "That's better proof than I'VE got."]], [["Little Vleem", "I KNOW. THE BRIM IS NARROW."], ["Norb", "...You're going to go FAR, kid."]]][i])
-	await talk([["Little Vleem", "THERE IS A SLOT. IT SAYS \"PLEASE GIVE\"."], [null, "coins"], ["Little Vleem", "THAT IS FOR YOUR LUNCH."], ["Norb", "..."], ["Norb", "Eleven years on the internet. That's the first money I've ever MADE."], ["Norb", "Right. Mild Street. There WAS a Mild Street. It just wasn't on MY map."]])
+	await talk([["Little Vleem", "THERE IS A SLOT. IT SAYS \"PLEASE GIVE\"."], [null, "coins"], ["Little Vleem", "THAT IS FOR YOUR LUNCH."], ["Norb", "..."], ["Norb", "I did a whole shift for Wanda, for eleven dollars. This one, I did SITTING DOWN."], ["Norb", "Right. Mild Street. There WAS a Mild Street. It just wasn't on MY map."]])
 	g.norb.pose = "stand"
 	g.norb.position = Vector3(17.6, 0, 19.0)
 	s.done("exhibited")

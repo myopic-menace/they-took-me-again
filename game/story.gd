@@ -1532,6 +1532,7 @@ func _one() -> Array:
 			await say("The Radio", "...IS... HUMAN... REAL...")
 			await say("Norb", "Oh my gosh. OH my gosh. Okay. Be cool.")
 			var i := await g.ask(["\"Yes. Human real. Human VERY real.\"", "\"Who is this? Identify yourself!\"", "\"Is this the pizza place?\""])
+			G.choices["radio"] = i # somebody remembers it word for word
 			await say("Norb", ["Yes! Human real! Human very real! Human has a TRILBY!", "This is TruthHound_88! Identify yourself, or I'll... keep listening!", "Hi, yes, is this... is this the pizza place?"][i])
 			await say("The Radio", ["HUMAN REAL. HUMAN REAL! MOTHER! MOTHER, COME DOWN HERE! IT SPOKE!", "IT HAS A NAME. IT HAS NUMBERS IN THE NAME. MOTHER! MOTHER!", "WHAT IS PIZZA. IT IS A CODE. MOTHER! MOTHER, THEY HAVE CODES!"][i])
 			await say("The Radio", "...sorry, I have to go, she wants the line...")
@@ -2122,7 +2123,7 @@ func _four() -> Array:
 					return
 				g.lock()
 				await say("Norb", "\"League Champions, 1989. The Abductees.\" There's a team photo.")
-				await say("Norb", "Mom, front row. Next to a very short lady with a perm. And six... no. SEVEN fingers. On one hand.")
+				await say("Norb", "Mom, front row. Next to a very short lady with a perm. And two... no. THREE fingers. On one hand. It's a very LONG hand.")
 				g.hush()
 				g.clue("trophy")
 				g.loose()
@@ -2322,7 +2323,7 @@ func _five() -> Array:
 			z.pose = "stand"
 			g.norb.pose = "stand"
 			await say("Norb", "...You're the first person who's ever got that right.")
-			await say("Zib", "Your voice. Eats loudly. \"HUMAN HAS A TRILBY.\" You're the voice on the radio! You're TruthHound_88!")
+			await say("Zib", "Your voice. Eats loudly. \"%s\" You're the voice on the radio! You're TruthHound_88!" % ["HUMAN HAS A TRILBY.", "IDENTIFY YOURSELF, OR I'LL KEEP LISTENING.", "IS THIS THE PIZZA PLACE."][int(G.choices.get("radio", 0))])
 			await say("Norb", "And you're... BelieverInSurface?!")
 			await say("Zib", "I've been looking for proof of you for NINE YEARS. Nobody believes me! The Sheriff says you're cave gas!")
 			await say("Norb", "WE HAVE THE SAME SHERIFF.")
@@ -2602,7 +2603,7 @@ func _six() -> Array:
 			await g.ui.fade(1.0, 1.4)
 			if not g.robot:
 				Sound.music("title")
-				for l: Array in [["AND SO", "They took him again."], ["THIS TIME", "He'd packed a snack."], ["THEY TOOK ME AGAIN", "For everyone with one light on"], ["THANK YOU", "For playing"]]:
+				for l: Array in [["AND SO", "They took him again."], ["THIS TIME", "He'd packed a snack."], ["THE BASEMENT FILES", "For everyone with one light on"], ["THANK YOU", "For playing"]]:
 					await g.ui.title(l[0], l[1], 2.6)
 			g.take("form")
 			g.loose()

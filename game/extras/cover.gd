@@ -1,6 +1,6 @@
 class_name Cover
 extends Verity
-## SPOILERS. Chapter eight: The Cover-Up. He's spent six years getting the truth out. He's got one night to put it back.
+## SPOILERS. Chapter eight: The Cover-Up. He's spent eleven years getting the truth out. He's got one night to put it back.
 ## It runs from the case ch8, once ch7 is closed. Chapter seven is tv.gd, and chapter nine is live.gd.
 
 const ASIDES := ["cu"]
@@ -24,7 +24,7 @@ const GUARDED := "Gate Guard"
 const ROOM := ["A MOP CLOSET", "A ROOM FOR TIRED HUSBANDS", "THE COUNTY'S SMALLEST MUSEUM"]
 const POLES := [[13.4, 36.4], [39.2, 36.6], [61.0, 36.6], [84.6, 36.4], [100.6, 36.6]]
 const TORN := ["\"THE SHERIFF IS A HOLOGRAM.\" He's not. I've been hugged by him.", "\"WAKE UP, PUDDING FALLS.\" They ARE awake. They're all helping. In their SLIPPERS.", "\"THEY WALK AMONG US.\" They do. One of them's holding my LADDER.", "\"HAVE YOU SEEN THIS LIGHT?\" Yes. I've been IN that light. It's quite warm.", "\"NOBODY LISTENS TO NORB.\" ...I'll keep this one. It's out of date."]
-const JOBS := [["cu_j_ship", "Hide the flying saucer", "Glorna parked by the Sheriff's. It's forty feet of SAUCER. It's got its hazards on.", "cu_ship"], ["cu_j_steve", "Teach Regular Steve to be regular", "He's outside his house. He's been practicing BLINKING.", "@Regular Steve"], ["cu_j_wigs", "Do something about the tourists", "There are three of them in the diner. They've got eleven eyes between them.", "@Vleem"], ["cu_j_poles", "Take down all my posters", "Five poles. Six years of work. I used the GOOD tape.", "cu_pole"]]
+const JOBS := [["cu_j_ship", "Hide the flying saucer", "Glorna parked by the Sheriff's. It's forty feet of SAUCER. It's got its hazards on.", "cu_ship"], ["cu_j_steve", "Teach Regular Steve to be regular", "He's outside his house. He's been practicing BLINKING.", "@Regular Steve"], ["cu_j_wigs", "Do something about the tourists", "There are three of them in the diner. They've got eleven eyes between them.", "@Vleem"], ["cu_j_poles", "Take down all my posters", "Five poles. Eleven years of work. I used the GOOD tape.", "cu_pole"]]
 const TAPES := ["\"The Brim: A History\", by me. Four hours", "Mom's answering machine, 1994 to now", "Zib opening a box. There's nothing in it"]
 
 
@@ -255,7 +255,7 @@ func _steps() -> Array:
 			g.lock()
 			g.ui.fade(0.0, 0.9)
 			await g.wait(1.0)
-			await say("Norb", "Six years, I've waited for a camera to come and look at this place. And I hope it falls ASLEEP.")
+			await say("Norb", "Eleven years, I've waited for a camera to come and look at this place. And I hope it falls ASLEEP.")
 			await say("Sheriff Buckley", "What a normal morning. I'm having one.")
 			await say("Wanda", "Same as yesterday, Dale. That was normal too.")
 			await say("Norb", "They've been REHEARSING. They're terrible. I love them.")
