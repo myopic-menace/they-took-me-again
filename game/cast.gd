@@ -178,4 +178,5 @@ const LOOKS := {
 static func look(who: String) -> Dictionary:
 	if who == "Norb":
 		return NORB
+	if Extras.table("LOOKS").has(who): return Extras.table("LOOKS")[who]
 	return LOOKS.get(who, LOOKS["Agent"] if who.begins_with("Agent") else LOOKS["Vleem"])

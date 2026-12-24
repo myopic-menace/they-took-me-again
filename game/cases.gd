@@ -3,7 +3,7 @@ class_name Cases
 ## Each case is a few stops in order, then a question with one right answer. `end` is the bit that does not
 ## fit, and every one of them is a piece of the last case.
 
-const LIST := [
+const TOWN := [
 	{"id": "pie", "from": 1, "title": "The Fortieth Pie", "lead": "Wanda bakes forty pies a night. Every morning there are thirty nine.",
 		"stops": [
 			{"at": "@Wanda", "hint": "Ask Wanda at The Greasy Comet. Out the front door, south on Spoon Lane, then west.", "talk": [
@@ -821,6 +821,14 @@ const LIST := [
 ]
 
 
+static var _all: Array = []
+## Every case there is, with the ones from extras/.
+static var LIST: Array:
+	get:
+		if _all.is_empty(): _all = TOWN + Extras.lists("CASES")
+		return _all
+
+
 static func find(id: String) -> Dictionary:
 	if id == "tip":
 		return Tips.now()
@@ -889,7 +897,7 @@ static func unfinished() -> String:
 ## The first step of the mission a case turns into, for the ones that can be played over.
 static func mission(id: String) -> String:
 	for s: Dictionary in find(id).get("stops", []):
-		if s.has("story") and Story.ASIDES.has((s.story as String).get_slice("_", 0)): return s.story
+		if s.has("story") and (Story.ASIDES + Extras.lists("ASIDES")).has((s.story as String).get_slice("_", 0)): return s.story
 	return ""
 
 
@@ -920,7 +928,7 @@ class Files extends Mini:
 
 	func ids() -> Array:
 		var l: Array = []
-		for c: Dictionary in LIST:
+		for c: Dictionary in Cases.LIST:
 			if Cases.is_open(c.id):
 				l.append(c.id)
 		if G.cases.has("last"):
@@ -1012,7 +1020,7 @@ class Files extends Mini:
 			if G.follow == id:
 				draw_circle(r.position + Vector2(r.size.x - 17, 16), 8, Color("d8322a"))
 		var shut_ := l.filter(func(k: String) -> bool: return Cases.next(k).is_empty()).size()
-		text(area.position + Vector2(32, 490), "%d open, %d closed.%s" % [l.size() - shut_, shut_, " More will turn up." if l.size() < LIST.size() else ""], 20, UI.DIM)
+		text(area.position + Vector2(32, 490), "%d open, %d closed.%s" % [l.size() - shut_, shut_, " More will turn up." if l.size() < Cases.LIST.size() else ""], 20, UI.DIM)
 		if top > 0:
 			draw_colored_polygon(PackedVector2Array([area.position + Vector2(370, 54), area.position + Vector2(390, 54), area.position + Vector2(380, 42)]), UI.AMBER)
 		if top + SHOWN < l.size():

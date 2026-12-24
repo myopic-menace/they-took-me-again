@@ -181,6 +181,7 @@ func title() -> void:
 	rows.append(["New game", _new])
 	rows.append(["The Claus File: a Christmas special", _claus])
 	rows.append(["The Long Morning: stay awake till breakfast", _decaf])
+	rows += Extras.rows(self)
 	rows.append(["Settings", func() -> void: settings()])
 	rows.append(["Quit", func() -> void: leave()])
 	_title = TitlePage.new({"rows": rows, "left": true, "shade": 0.0})
@@ -417,7 +418,7 @@ func go(which: String, spot: Variant, turn := 45.0, quick := false) -> void:
 	place.enter(norb.position)
 	stage.focus = norb.position + Vector3(0, 0.8, 0)
 	stage.watch = null
-	stage.want_zoom = ZOOM.get(which, 11.0) - (2.5 if G.hero == "Goose" else 0.0)
+	stage.want_zoom = _zoom(which) - (2.5 if G.hero == "Goose" else 0.0)
 	stage.zoom = stage.want_zoom
 	stage.light(hour)
 	Sound.music(place.tune if which != "pudding" or hour < 19.5 and hour > 6 else "night")
@@ -552,8 +553,12 @@ func papers(which: String) -> void:
 
 
 ## Skipping the walk is for when he's only walking: not on a mission, and not with somebody after him.
+func _zoom(which: String) -> float:
+	return ZOOM.get(which, Extras.table("PLACES").get(which, {}).get("zoom", 11.0))
+
+
 func can_hurry() -> bool:
-	return G.hero == "Norb" and G.special == "" and Dreams.on == "" and guards.is_empty() and not story.now.has("no_cases") and place.key in Atlas.NOTES
+	return G.hero == "Norb" and G.special == "" and Dreams.on == "" and guards.is_empty() and not story.now.has("no_cases") and not Atlas.notes(place.key).is_empty()
 
 
 ## The map, and wherever he points at on it.
@@ -666,7 +671,7 @@ func cam(what: Variant, zoom := 0.0) -> void:
 
 func cam_back(zoom := 0.0) -> void:
 	stage.watch = null
-	stage.want_zoom = zoom if zoom > 0.0 else ZOOM.get(place.key, 11.0) - (2.5 if G.hero == "Goose" else 0.0)
+	stage.want_zoom = zoom if zoom > 0.0 else _zoom(place.key) - (2.5 if G.hero == "Goose" else 0.0)
 
 
 ## Walks somebody somewhere and comes back when they are there.
@@ -1007,6 +1012,7 @@ func _process(dt: float) -> void:
 		_bounce = fmod(_bounce + dt * 1.15, 1.0) if norb.speed > 0.4 or _bounce > 0.05 else 0.0
 		norb.position.y = 4.0 * _bounce * (1.0 - _bounce) * clampf(0.2 + norb.speed * 0.09, 0.2, 0.6)
 	life.tick(dt)
+	if busy == 0 and G.hero == "Norb" and G.special == "": Extras.tick(self, dt)
 	_medal += dt
 	if _medal > 7.0 and busy == 0 and G.special == "":
 		_medal = 0.0
@@ -1036,7 +1042,7 @@ func _process(dt: float) -> void:
 	ui.target_case = story.target(c) if c != "" and c != story.goal_id() else null
 	ui.case_line(Cases.find(G.follow).get("title", "Who Runs Pudding Falls?") + ("   " + Cases.tally(G.follow) if Cases.clues(G.follow).y > 0 else "") if story.case_id() != "" or (story.cases_open() and story.case_wait(G.follow) != "") else "", story.case_hint(G.follow))
 	var hh := int(hour) % 24
-	ui.clock.text = "%d:%02d %s" % [(hh + 11) % 12 + 1, int(fmod(hour, 1.0) * 60), "AM" if hh < 12 else "PM"] if place.sky and place.key not in ["home", "hill", "lake", "fair"] or place.key == "basement" else {"home": "HALF PAST GOO", "moon": "STILL THURSDAY", "mall": "ALWAYS NOON", "hill": "LATE", "lake": "BUG O'CLOCK", "fair": "TENDER O'CLOCK", "office": "OFFICE HOURS", "plant": "TOUR TIME", "airport": "NOW BOARDING", "sim": "12:00 12:00", "noir": "8:14, STILL", "lint": "LAUNDRY DAY", "dream": "ZZZ O'CLOCK", "school": "PAST THE BELL", "under": "3:33 AM", "zib": "HALF PAST GOO", "con": "HUMAN O'CLOCK"}.get(place.key, "??:??")
+	ui.clock.text = "%d:%02d %s" % [(hh + 11) % 12 + 1, int(fmod(hour, 1.0) * 60), "AM" if hh < 12 else "PM"] if place.sky and place.key not in ["home", "hill", "lake", "fair"] or place.key == "basement" else {"home": "HALF PAST GOO", "moon": "STILL THURSDAY", "mall": "ALWAYS NOON", "hill": "LATE", "lake": "BUG O'CLOCK", "fair": "TENDER O'CLOCK", "office": "OFFICE HOURS", "plant": "TOUR TIME", "airport": "NOW BOARDING", "sim": "12:00 12:00", "noir": "8:14, STILL", "lint": "LAUNDRY DAY", "dream": "ZZZ O'CLOCK", "school": "PAST THE BELL", "under": "3:33 AM", "zib": "HALF PAST GOO", "con": "HUMAN O'CLOCK"}.get(place.key, Extras.table("PLACES").get(place.key, {}).get("clock", "??:??"))
 	if busy == 0 and ui.over.get_child_count() == 0:
 		var bits := PackedStringArray()
 		bits.append("%s run" % Controls.key("run"))
@@ -1047,7 +1053,7 @@ func _process(dt: float) -> void:
 		if him and G.has("camera"): bits.append("%s photo" % Controls.key("photo"))
 		if him and G.has("torch"): bits.append("%s light" % Controls.key("torch"))
 		if him: bits.append("%s pockets" % Controls.key("bag"))
-		if place.key in Atlas.NOTES and him: bits.append("%s map" % Controls.key("map"))
+		if not Atlas.notes(place.key).is_empty() and him: bits.append("%s map" % Controls.key("map"))
 		ui.hints.text = "     ".join(bits) if not story.now.has("hints") else story.now.hints.call()
 	else:
 		ui.hints.text = ""
@@ -1259,7 +1265,7 @@ func _unhandled_input(e: InputEvent) -> void:
 		bark(["Not tonight. Tonight there's only ONE file.", "I don't need that. I need COCOA. I mean COFFEE."].pick_random())
 	elif G.hero != "Norb" and (e.is_action_pressed("g_board") or e.is_action_pressed("g_photo") or e.is_action_pressed("g_bag") or e.is_action_pressed("g_map")):
 		bark(Story.other().FILES)
-	elif e.is_action_pressed("g_map") and place.key in Atlas.NOTES:
+	elif e.is_action_pressed("g_map") and not Atlas.notes(place.key).is_empty():
 		_map()
 	elif e.is_action_pressed("g_bag"):
 		play(Loot.Pockets.new())

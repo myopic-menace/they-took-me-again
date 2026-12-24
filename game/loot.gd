@@ -138,7 +138,7 @@ const CALLED := {"fridge": "Fridge", "stove": "Oven", "sink": "Under the sink", 
 	"filepod": "File pod", "goodesk": "Desk drawer", "blobseat": "Under the seat", "beigebox": "Beige box", "heap": "Heap", "hatchback": "Trunk of a car", "bed": "Under the bed", "bunk": "Under the bunk", "gifts": "Gifts", "coatrack": "Coat pockets", "shelf": "Shelf"}
 
 ## Hats to find: [id, name, words, where it is]
-const HATS := [
+const OWN_HATS := [
 	["dayfedora", "The Day Fedora", "Cream. For weddings, boats, and lying.", "pudding:momdresser"],
 	["camofedora", "The Camo Fedora", "I put it down once. It took me a WEEK.", "farm:"],
 	["denimfedora", "The Denim Fedora", "It's got a pocket. On the HAT.", "east:"],
@@ -187,6 +187,14 @@ const HATS := [
 	["boater", "The Campaign Boater", "Two hundred and six people voted for what's under this.", "won"],
 	["raccoonhat", "The Don's Spare", "It's tiny. It's on an elastic. It's the greatest honor of my life.", "trade"],
 ]
+
+static var _all_hats: Array = []
+## All of them, with the ones from extras/.
+static var HATS: Array:
+	get:
+		if _all_hats.is_empty(): _all_hats = OWN_HATS + Extras.lists("HATS")
+		return _all_hats
+
 
 
 static func words(id: String) -> Array:

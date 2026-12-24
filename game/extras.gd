@@ -1,0 +1,109 @@
+class_name Extras
+## Everything in extras/ hooks itself in. One feature, one file, and nobody else's lines to change.
+## docs/extras.md says what a file can have. All of it is optional.
+
+const DIR := "res://extras/"
+
+static var _files: Array = []
+static var _with := {}
+
+
+static func files() -> Array:
+	if _files.is_empty():
+		var names := {}
+		for f: String in ResourceLoader.list_directory(DIR):
+			if f.ends_with(".gd"): names[f] = true
+		var l := names.keys()
+		l.sort()
+		for f: String in l: _files.append(load(DIR + f))
+	return _files
+
+
+## The files that have a function of this name.
+static func having(what: String) -> Array:
+	if not _with.has(what):
+		_with[what] = files().filter(func(f: GDScript) -> bool: return f.get_script_method_list().any(func(m: Dictionary) -> bool: return m.name == what))
+	return _with[what]
+
+
+## Every file's list of this name, one after the other.
+static func lists(what: String) -> Array:
+	var l: Array = []
+	for f: GDScript in files(): l += f.get_script_constant_map().get(what, [])
+	return l
+
+
+## Every file's table of this name, put together.
+static func table(what: String) -> Dictionary:
+	if not _with.has("=" + what):
+		var d := {}
+		for f: GDScript in files(): d.merge(f.get_script_constant_map().get(what, {}))
+		_with["=" + what] = d
+	return _with["=" + what]
+
+
+## Where a feature keeps what has to be remembered. It's saved with everything else, and it's empty in a new game.
+static func box(name_: String) -> Dictionary:
+	if not G.extra.has(name_): G.extra[name_] = {}
+	return G.extra[name_]
+
+
+static func people(p: Place) -> void:
+	for f: GDScript in having("people"): f.call("people", p)
+
+
+static func tick(g: Game, dt: float) -> void:
+	for f: GDScript in having("tick"): f.call("tick", g, dt)
+
+
+## True if one of them had something to do with it.
+static func use(s: Story, id: String) -> bool:
+	for f: GDScript in having("use"):
+		if await f.call("use", s, id): return true
+	return false
+
+
+static func wants(id: String) -> bool:
+	return having("wants").any(func(f: GDScript) -> bool: return f.call("wants", id))
+
+
+static func verb(id: String) -> String:
+	for f: GDScript in having("verb"):
+		var v: String = f.call("verb", id)
+		if v != "": return v
+	return ""
+
+
+## What else he could say to somebody, once they've said hello: [[what it says, what to do], ...]
+static func chat(s: Story, who: String) -> Array:
+	var l: Array = []
+	for f: GDScript in having("chat"): l += f.call("chat", s, who)
+	return l
+
+
+static func steps(s: Story) -> Array:
+	var l: Array = []
+	for f: GDScript in having("steps"): l += f.call("steps", s)
+	return l
+
+
+static func rows(g: Game) -> Array:
+	var l: Array = []
+	for f: GDScript in having("rows"): l += f.call("rows", g)
+	return l
+
+
+static func place(key: String, p: Place) -> void:
+	for f: GDScript in having("place"): f.call("place", key, p)
+
+
+static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
+	return having("prop").any(func(f: GDScript) -> bool: return f.call("prop", kind, m, o))
+
+
+static func hat(which: String, m: Kit.Mesher, y: float) -> bool:
+	return having("hat").any(func(f: GDScript) -> bool: return f.call("hat", which, m, y))
+
+
+static func medal(id: String) -> bool:
+	return having("medal").any(func(f: GDScript) -> bool: return f.call("medal", id))
