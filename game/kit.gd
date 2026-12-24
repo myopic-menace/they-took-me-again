@@ -5,15 +5,20 @@ var solid: ShaderMaterial
 var ghost: ShaderMaterial
 var meshes := {}
 var sizes := {}
-var bold: Font = preload("res://fonts/bold.ttf")
-var hand: Font = preload("res://fonts/hand.ttf")
-var ui: Font = preload("res://fonts/ui.ttf")
-var pc: Font = preload("res://fonts/pc.ttf")
-var title: Font = preload("res://fonts/title.ttf")
-var black: Font = preload("res://fonts/black.ttf") # the newspaper's name, and its news
-var post: Font = preload("res://fonts/post.ttf")
-var post_bold: Font = preload("res://fonts/post-bold.ttf")
-var post_italic: Font = preload("res://fonts/post-italic.ttf")
+var bold: Font = _letters(preload("res://fonts/bold.ttf"))
+var hand: Font = _letters(preload("res://fonts/hand.ttf"))
+var ui: Font = _letters(preload("res://fonts/ui.ttf"))
+var pc: Font = _letters(preload("res://fonts/pc.ttf"))
+var title: Font = _letters(preload("res://fonts/title.ttf"))
+var black: Font = _letters(preload("res://fonts/black.ttf")) # the newspaper's name, and its news
+var post: Font = _letters(preload("res://fonts/post.ttf"))
+var post_bold: Font = _letters(preload("res://fonts/post-bold.ttf"))
+var post_italic: Font = _letters(preload("res://fonts/post-italic.ttf"))
+## Large text. The letters themselves are cut bigger in a copy of the font, so whatever measures its words before it draws
+## them finds room for them, and nothing has to ask. Headlines are large already.
+const LARGE := 1.2
+var large := 1.0 # how much bigger they are now
+var _cut := {} # the fonts as they come, and their big copies
 var seen_a: ImageTexture
 var seen_b: ImageTexture
 
@@ -48,6 +53,46 @@ func _enter_tree() -> void:
 	line.set_shader_parameter("grow", 0.035)
 	line.set_shader_parameter("paint", Color(0.54, 1.0, 0.78, 0.9))
 	ghost.next_pass = line
+
+
+static func _letters(f: Font) -> FontVariation:
+	var v := FontVariation.new()
+	v.base_font = f
+	return v
+
+
+## Everything that's written on the screen, bigger or as it was, there and then. Signs in the world have a size of their own.
+func grow_text(on: bool) -> void:
+	if (large > 1.0) == on: return
+	large = LARGE if on else 1.0
+	for v: FontVariation in [bold, hand, ui, pc, post, post_bold, post_italic]:
+		if not _cut.has(v): _cut[v] = [v.base_font, _bigger(v.base_font, LARGE)]
+		v.base_font = _cut[v][1 if on else 0]
+	Caps.again()
+
+
+## This one as it comes, large text or not: for what's drawn bigger as a whole, words and all.
+func plain(f: Font) -> Font: return _cut[f][0] if _cut.has(f) else f
+
+
+## How much bigger this one is than its size says.
+func grown(f: Font) -> float: return 1.0 if f in [title, black] else large
+
+
+## The same font, drawn on a smaller square: how many units go in one is in its "head" table.
+static func _bigger(f: FontFile, k: float) -> FontFile:
+	var d := f.data
+	for i in d[4] * 256 + d[5]:
+		var o := 12 + i * 16
+		if d.slice(o, o + 4).get_string_from_ascii() != "head": continue
+		var at := (d[o + 8] << 24) | (d[o + 9] << 16) | (d[o + 10] << 8) | d[o + 11]
+		var units := roundi((d[at + 18] * 256 + d[at + 19]) / k)
+		d[at + 18] = units >> 8
+		d[at + 19] = units & 255
+	var big := FontFile.new()
+	for p: String in ["antialiasing", "hinting", "subpixel_positioning", "keep_rounding_remainders", "disable_embedded_bitmaps", "allow_system_fallback", "generate_mipmaps"]: big.set(p, f.get(p))
+	big.data = d
+	return big
 
 
 static func h(hex: String) -> Color:
@@ -287,7 +332,8 @@ func prop(kind: String, o := {}) -> Node3D:
 func label(xf: Transform3D, words: String, px: float, col: Color, font := "bold") -> Label3D:
 	var l := Label3D.new()
 	l.text = words
-	l.font = {"bold": bold, "hand": hand, "title": title, "pc": pc}.get(font, bold)
+	var f: Font = {"bold": bold, "hand": hand, "title": title, "pc": pc}.get(font, bold)
+	l.font = _cut[f][0] if _cut.has(f) else (f as FontVariation).base_font
 	l.font_size = 48
 	l.pixel_size = px / 48.0
 	l.modulate = col

@@ -494,7 +494,7 @@ class Dusting extends Mini:
 			draw_rect(r, Color("f4eed8"))
 			draw_texture_rect(cards[i][1], Rect2(r.position + Vector2(25, 8), Vector2(96, 123)), false)
 			var name_: String = cards[i][0][0]
-			middle(Vector2(r.get_center().x, r.end.y - 28), name_, 21 if name_.length() < 14 else 17, Color("2a3a6a"), Kit.hand)
+			middle(Vector2(r.get_center().x, r.end.y - 28), name_, fit(Kit.hand, name_, 21 if name_.length() < 14 else 17, r.size.x - 10), Color("2a3a6a"), Kit.hand)
 			if i in out_:
 				draw_rect(r, Color(0.07, 0.08, 0.09, 0.62))
 				draw_line(r.position + Vector2(20, 20), r.end - Vector2(20, 20), Color("c83a2a"), 6.0)

@@ -387,7 +387,7 @@ static func _tell(s: Story) -> void:
 		return
 	g.lock()
 	await s.say("Sheriff Buckley", "Got a name for me, son?")
-	var i := await g.ask(["I know who did it", "Not yet", "It's too petty. Put it back"])
+	var i := await g.ask(["I know who did it", "Not yet", "It's too petty. Drop it, and my notes on it"])
 	g.hush()
 	g.loose()
 	if i == 1: return

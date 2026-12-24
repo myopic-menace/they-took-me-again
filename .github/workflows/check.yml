@@ -45,6 +45,10 @@ jobs:
           HOME=$(mktemp -d) timeout 300 godot --headless --fixed-fps 30 --path game res://tests/shelter.tscn > shelter.log 2>&1 || true
           grep "SHELTER\|FAILED" shelter.log
           grep -q "SHELTER OK" shelter.log && ! grep -q "SCRIPT ERROR" shelter.log
+      - name: It doesn't rain all the time
+        run: |
+          HOME=$(mktemp -d) timeout 200 godot --headless --path game res://tests/skies.tscn 2>&1 | tee skies.log
+          grep -q "SKIES OK" skies.log && ! grep -q "SCRIPT ERROR" skies.log
       - name: Nobody only says "..."
         run: |
           for p in 0 1 2 3; do HOME=$(mktemp -d) timeout 300 godot --headless --fixed-fps 30 --path game res://tests/mute.tscn -- --part=$p > mute$p.log 2>&1 & done

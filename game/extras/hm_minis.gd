@@ -99,7 +99,8 @@ class List extends Workshop.Paper:
 			var who: String = h.who if k != "jog" or not done else "Miles"
 			hand(r.position + Vector2(64, y), "%d. %s" % [h.n, who], 25, c)
 			if done and k != "sev": hand(r.position + Vector2(560, y), "%s: %d" % [h.night, h.no], 24, Color("8a2a2a"))
-			hand(r.position + Vector2(84, y + 26), h.found if done else h.how, 18, Color("5a5a6a"), 616)
+			var about: String = h.found if done else h.how
+			hand(r.position + Vector2(84, y + 26), about, fit(Kit.hand, about, 18, 600), Color("5a5a6a"), 616)
 			y += 63.0
 		middle(Vector2(area.get_center().x, r.end.y + 40), "%s: put it back" % Controls.key("use"), 21, UI.DIM)
 
@@ -351,7 +352,7 @@ class Album extends Pages:
 				collar(c + Vector2(90, 52), 1.2)
 				for i in 4: draw_circle(c + Vector2(80 + i * 24, 128 - (i % 2) * 10), 5, Color("5a7a40")) # prints in the grass
 		hand(b.position + Vector2(76, 446), P[n][0], 24, Color("f0a8c8"))
-		hand(b.position + Vector2(76, 486), P[n][1], 27, Color("f0ece0"))
+		hand(b.position + Vector2(76, 486), P[n][1], fit(Kit.hand, P[n][1], 27, 556), Color("f0ece0"))
 		middle(Vector2(b.end.x - 40, b.end.y - 18), "%d/%d" % [n + 1, P.size()], 18, UI.DIM)
 		foot()
 
@@ -386,13 +387,13 @@ class Crayon extends Pages:
 		w.call([Vector2(-34, 10), Vector2(-82, -20)], Color("3a3a48"), 9.0)
 		w.call([Vector2(34, 10), Vector2(84, -34)], Color("3a3a48"), 9.0)
 		draw_circle(c + Vector2(88, -44), 11, Color("e8c040"))
-		hand(c + Vector2(-92, -160), "WHO IS HE???", 27, Color("c83a3a"))
+		hand(c + Vector2(-92, -160), "WHO IS HE???", fit(Kit.hand, "WHO IS HE???", 27, 190), Color("c83a3a"))
 		for i in 5:
 			var q := Rect2(c + at_[i] + Vector2(-120, -44), Vector2(240, 92))
 			draw_rect(q.grow(2), Color(0, 0, 0, 0.25))
 			draw_rect(q, col[i])
 			draw_circle(q.position + Vector2(120, 8), 6, Color("c83a3a"))
-			hand(q.position + Vector2(14, 42), "%s\n%s" % N[i], 23, Color("2a4a9a"))
+			hand(q.position + Vector2(14, 42), "%s\n%s" % N[i], mini(fit(Kit.hand, N[i][0], 23, 212), fit(Kit.hand, N[i][1], 23, 212)), Color("2a4a9a"))
 		foot()
 
 
@@ -419,7 +420,10 @@ class Log extends Pages:
 		draw_line(r.position + Vector2(76, 0), r.position + Vector2(76, 540), Color(0.8, 0.3, 0.3, 0.35), 2.0)
 		hand(r.position + Vector2(92, 54), P[n][0], 30, Color("8a2a2a"))
 		var y := 112.0
+		var px := 27 # all of it has to go on the page
+		var deep := func(s: String, k: int) -> float: return Kit.hand.get_multiline_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, 560, k).y + 26.0
+		while Settings.large and px > 23 and P[n][1].reduce(func(sum: float, q: Array) -> float: return sum + deep.call(q[0], px), 0.0) > 440.0: px -= 1
 		for q: Array in P[n][1]:
-			hand(r.position + Vector2(92, y), q[0], 27, Color(q[1]), 560)
-			y += Kit.hand.get_multiline_string_size(q[0], HORIZONTAL_ALIGNMENT_LEFT, 560, 27).y + 26.0
+			hand(r.position + Vector2(92, y), q[0], px, Color(q[1]), 560)
+			y += deep.call(q[0], px)
 		foot()

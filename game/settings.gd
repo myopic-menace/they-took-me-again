@@ -2,7 +2,7 @@ extends Node
 ## Choices the player makes about the game itself, kept between runs.
 signal changed
 const PATH := "user://settings.cfg"
-const KEPT := ["music", "sound", "pixels", "outlines", "level", "full", "claus", "decaf", "decaf_hard", "title", "speed", "reading", "run_on", "hints", "rumble", "jolts", "near", "endless", "buttons", "last_save", "cards", "moved_in", "sits", "party"]
+const KEPT := ["music", "sound", "pixels", "outlines", "level", "full", "claus", "decaf", "decaf_hard", "title", "speed", "reading", "run_on", "hints", "rumble", "jolts", "near", "endless", "buttons", "last_save", "cards", "moved_in", "sits", "party", "large"]
 var music := 0.6
 var sound := 0.8
 var pixels := 2 # screen dots to one drawn dot, on an 800 line screen
@@ -20,6 +20,7 @@ var full := true
 var speed := 0 # pictures a second, at most. 0 is as many as it can. Fewer is kinder to a battery.
 var reading := 1 # how fast people talk: 0 unhurried, 1 as they do, 2 quick, 3 all at once
 var run_on := false # one press and he keeps running, till he stops
+var large := false # the words, a third bigger, on pages that fill the screen. See Kit.grow_text
 var hints := 0 # the buttons along the bottom: 0 while they're new, 1 always, 2 never. See hints.gd
 var rumble := true
 var jolts := true # the picture shakes, and there are bright flashes
@@ -61,6 +62,7 @@ func fresh() -> void:
 	speed = 0
 	reading = 1
 	run_on = false
+	large = false
 	hints = 0
 	rumble = true
 	jolts = true
@@ -97,6 +99,7 @@ func save() -> void:
 
 
 func apply() -> void:
+	Kit.grow_text(large)
 	if DisplayServer.get_name() != "headless" and not OS.has_feature("editor") and not OS.get_cmdline_user_args().has("--window"):
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if full else DisplayServer.WINDOW_MODE_WINDOWED)
 	pace(true)

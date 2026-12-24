@@ -143,7 +143,7 @@ func used(id: String) -> bool:
 			g.ui.bark(door, r[1], Color("e8d8b8"), 2.2)
 		elif hand != r[2]:
 			q.left = maxf(1.0, q.left - by(4.0, 8.0))
-			g.ui.bark(door, ["What would I do with THAT?", "No! But I'll think about it!", "That's the OPPOSITE of what I said!"][randi() % 3], Color("ffb0a0"), 2.2)
+			g.ui.bark(door, Fresh.of(["What would I do with THAT?", "No! But I'll think about it!", "That's the OPPOSITE of what I said!"]), Color("ffb0a0"), 2.2)
 			Sound.play("bonk", -6.0)
 			hand = ""
 		else:

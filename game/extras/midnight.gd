@@ -115,7 +115,7 @@ static func deal() -> void:
 	var deck: Array = range(HAPPENS.size())
 	deck.shuffle()
 	l.insert(12, "Norb")
-	night = {"turn": 0, "line": l, "why": why, "tell": tell, "met": [], "pals": [], "no": {}, "warm": 4, "full": 4, "cheer": 4, "few": few(), "deck": deck, "what": THINGS.pick_random(), "low": 0}
+	night = {"turn": 0, "line": l, "why": why, "tell": tell, "met": [], "pals": [], "no": {}, "warm": 4, "full": 4, "cheer": 4, "few": few(), "deck": deck, "what": Fresh.of(THINGS), "low": 0}
 
 
 static func few() -> int: return [8, 7, 6, 5][clampi(Settings.level, 0, 3)]
@@ -211,7 +211,7 @@ func chat(who: String) -> void:
 		await pass_time()
 		return
 	if who in night.pals:
-		await talk([[who, ["Go on. I've got your place.", "If anybody asks, you're my cousin.", "I've told them you're COMING BACK."].pick_random()]])
+		await talk([[who, Fresh.of(["Go on. I've got your place.", "If anybody asks, you're my cousin.", "I've told them you're COMING BACK."])]])
 		return
 	var tell: String = night.tell[who]
 	if night.why[who] == "fan":
@@ -234,13 +234,13 @@ func chat(who: String) -> void:
 		l.push_front(night.why[who])
 		var k: String = l[await pick(l.map(func(q: String) -> String: return WHY[q][0]))]
 		if k == night.why[who]:
-			await talk([["Norb", WHY[k][0].replace("could just go and", "could just go home and") + "."], [who, YES.pick_random()]])
+			await talk([["Norb", WHY[k][0].replace("could just go and", "could just go home and") + "."], [who, Fresh.of(YES)]])
 			leave(who)
 			Sound.play("good")
 			g.ui.toast("%s has gone home" % who, "I'm %s." % nth(at()), UI.GREEN)
 		else:
 			night.no[who] = no + [k]
-			await talk([[who, NO.pick_random()]])
+			await talk([[who, Fresh.of(NO)]])
 	await pass_time()
 
 
@@ -277,14 +277,14 @@ func doors() -> void:
 		o["best"] = maxi(num("best"), num("run"))
 		if num("got") <= 3: G.cred += 2
 		Sound.play("cheer")
-		await talk([["Clyde", "%s! There you go, sir. It's %s." % [nth(n), night.what]], ["Norb", ["I've GOT one. I don't know what it IS. I've GOT one!", "It's so much SMALLER than the line.", "I'm going to keep it in the box. I'm going to keep the box in a BOX."].pick_random()]])
+		await talk([["Clyde", "%s! There you go, sir. It's %s." % [nth(n), night.what]], ["Norb", Fresh.of(["I've GOT one. I don't know what it IS. I've GOT one!", "It's so much SMALLER than the line.", "I'm going to keep it in the box. I'm going to keep the box in a BOX."])]])
 		if num("got") >= 3 and "mn_tent" not in G.owned:
 			G.owned.append("mn_tent")
 			g.ui.toast("The hat I slept in", "It's a tent. It's in the wardrobe.", UI.GREEN)
 	else:
 		o["run"] = 0
 		Sound.play("groan")
-		await talk([["Clyde", "That was the last one! Sorry, folks! %s in line, sir. So close." % nth(n)], ["Norb", ["I was SO close. I could smell the CARDBOARD.", "I touched the bag. The man in front had a bag, and I TOUCHED it."].pick_random()]])
+		await talk([["Clyde", "That was the last one! Sorry, folks! %s in line, sir. So close." % nth(n)], ["Norb", Fresh.of(["I was SO close. I could smell the CARDBOARD.", "I touched the bag. The man in front had a bag, and I TOUCHED it."])]])
 	Flyer.tell("midnight", {"won": got, "n": 20 - n, "tens": night.pals.size()})
 	night = {}
 	_busy = false
@@ -438,7 +438,7 @@ static func hello(st: Story, who: String) -> bool:
 	if G.place != LOT or not NAMES.has(who) or G.step_id.begins_with("mn_"): return false
 	var c := Midnight.new(st)
 	if who != "Clyde":
-		await c.talk([[who, ["Shh. Get in line.", "It's better if there's only a few. There's ALWAYS only a few.", "See you at midnight.", "I've got one of these at home. I've got nine."].pick_random()]])
+		await c.talk([[who, Fresh.of(["Shh. Get in line.", "It's better if there's only a few. There's ALWAYS only a few.", "See you at midnight.", "I've got one of these at home. I've got nine."])]])
 		return true
 	if on():
 		await c.talk([["Clyde", "There's %d of them, sir, and it's %d hours till midnight." % [night.few, ceili((TURNS - int(night.turn)) / 2.0)]]])

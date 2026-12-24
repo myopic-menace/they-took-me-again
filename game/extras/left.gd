@@ -25,7 +25,7 @@ static func all() -> Array:
 		["Small crimes", mini(Petty.solved(), 30), 30, "There's always another one in the Sheriff's drawer.", "The Sheriff's got a drawer he doesn't like opening."],
 		["Merit badges", Badges.total(), badges, _badge(missions), "Close a case that turns into a mission. Then look at its page in The Files."],
 		["Hats", Loot.hats_found(), Loot.HATS.size(), "They're in drawers, in prizes, and once in a while on somebody else.", "Look in things. ANY things."],
-		["Finds", G.finds.size(), Loot.FINDS.size(), "A drawer that's been empty for a while isn't always empty.", "Other people's drawers. Nobody's looking."],
+		["Finds", G.finds.size(), Loot.FINDS.size(), "It's in a drawer you haven't been through yet.", "Other people's drawers. Nobody's looking."],
 		["Medals", Medals.won(), Medals.LIST.size(), _medal(), "He awards them to himself. Do ANYTHING."],
 		["Front pages", _posts(), Post.LIST.size(), "Every case that's closed makes the paper. Read it at the newsbox.", "The Pudding Post. Newsbox in the town square."],
 		["Calendar pages", (G.daily.get("pages", []) as Array).size(), Daily.PAGES.size(), "One a day, on the basement wall, by the radio.", "There's a calendar on the basement wall."],

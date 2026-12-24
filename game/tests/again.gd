@@ -32,6 +32,10 @@ func _ready() -> void:
 		await _full()
 		Game.leave()
 		return
+	if "--breath" in OS.get_cmdline_user_args():
+		await _breath()
+		Game.leave()
+		return
 	if "--town" in OS.get_cmdline_user_args():
 		await _town()
 		Game.leave()
@@ -167,6 +171,15 @@ func _track() -> void:
 		g.ui.hush()
 	var m := Atlas.new()
 	await _page(m, "tr_map")
+	for p: Array in Atlas.WORLD: G.flags["been_" + p[0]] = true
+	var w_ := Atlas.new()
+	await _page(w_, "tr_world", func() -> void: w_.page = 1)
+	g.errand = ["lake", "thedon", "The Don"]
+	await _page(Atlas.new(), "tr_map_errand")
+	w_ = Atlas.new()
+	await _page(w_, "tr_world_errand", func() -> void: w_.page = 1)
+	await _page(Cases.Files.new(), "tr_files_errand")
+	g.errand = []
 	Track.pick(Track.STORY)
 	g.story.go_aside(str(g.story.steps.filter(func(q: Dictionary) -> bool: return str(q.id).begins_with("fj_") and q.has("goal"))[0].id))
 	for i in 40: # through whatever's said first
@@ -176,6 +189,31 @@ func _track() -> void:
 	await _page(Cases.Files.new(), "tr_files_mission")
 	g.settings()
 	await _snap("tr_settings", 0.4)
+	while g.ui.over.get_child_count() > 0:
+		g.ui.over.get_child(0).free()
+	await _moods()
+
+
+## The squares in the corner, new and read, and their page.
+func _moods() -> void:
+	G.wipe()
+	g.story.jump("sheriff")
+	G.flags["files"] = true
+	g.begin()
+	await get_tree().create_timer(2.5).timeout
+	G.sun = 0.5
+	G.nerve = 0.4
+	G.fizz = 0.3
+	g._damp = 0.5
+	Moods._for = {}
+	await _snap("mood_new", 1.2)
+	G.fizz = 0.0
+	G.looks["coat"] = "beige"
+	Snacks.drink(g, "feast")
+	await _snap("mood_many", 1.2)
+	await _page(Moods.Page.new({"back": func() -> void: pass}), "mood_page")
+	g.pause()
+	await _snap("mood_pause", 0.5)
 
 
 ## What's left to find, and merit badges on a page of The Files.
@@ -323,3 +361,26 @@ func _buttons() -> void:
 			m.flip = false
 			m.end()
 			await get_tree().create_timer(1.2).timeout
+
+
+## Running, puffed and walking, puffed and standing still.
+func _breath() -> void:
+	G.wipe()
+	g.story.jump("after")
+	for f: String in ["after_in", "files"]: G.flags[f] = true
+	G.place = "pudding"
+	g.begin()
+	await get_tree().create_timer(2.0).timeout
+	g.set_hour(14.0)
+	g.norb.position = g.place.nearest_free(Vector3(68.5, 0, 66.0))
+	await get_tree().create_timer(1.5).timeout
+	for q: Array in [["run", 0.45, false, true, true], ["tired", 0.2, true, true, false], ["knees", 0.2, true, false, false]]:
+		Wind.left = q[1]
+		Wind.spent = q[2]
+		if q[3]: Input.action_press("g_right")
+		if q[4]: Input.action_press("g_run")
+		for i in 40:
+			Wind.left = q[1]
+			await get_tree().process_frame
+		await _snap("breath_" + q[0], 0.05)
+		for a: String in ["g_right", "g_run"]: Input.action_release(a)

@@ -8,7 +8,7 @@ class Hud extends Control:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 		add_to_group("corner")
 
-	func low() -> float: return 0.0 if Midnight.night.is_empty() else 220.0
+	func low() -> float: return 0.0 if Midnight.night.is_empty() else UI.lower(220.0)
 
 	func _process(_dt: float) -> void:
 		if Midnight.night.is_empty() or G.place != Midnight.LOT or not Game.me.playing:
@@ -20,20 +20,21 @@ class Hud extends Control:
 		var g := Game.me
 		if Midnight.night.is_empty() or g.ui.black.color.a > 0.5 or g.ui.over.get_child_count() > 0: return
 		var n := Midnight.night
+		UI.closer(self, Vector2(size.x - 20, 48))
 		var c := Vector2(size.x - 262, 58)
 		draw_rect(Rect2(c + Vector2(-14, -10), Vector2(256, 164)), Color(0.05, 0.06, 0.07, 0.82))
 		var ok: bool = Midnight.at() <= int(n.few)
-		draw_string(Kit.bold, c + Vector2(0, 30), Midnight.nth(Midnight.at()), HORIZONTAL_ALIGNMENT_LEFT, -1, 38, UI.GREEN if ok else UI.AMBER)
-		draw_string(Kit.bold, c + Vector2(92, 12), "IN THE LINE", HORIZONTAL_ALIGNMENT_LEFT, -1, 15, UI.TEXT)
-		draw_string(Kit.ui, c + Vector2(92, 32), "There's only %d" % int(n.few), HORIZONTAL_ALIGNMENT_LEFT, -1, 16, UI.DIM)
+		draw_string(Kit.plain(Kit.bold), c + Vector2(0, 30), Midnight.nth(Midnight.at()), HORIZONTAL_ALIGNMENT_LEFT, -1, 38, UI.GREEN if ok else UI.AMBER)
+		draw_string(Kit.plain(Kit.bold), c + Vector2(92, 12), "IN THE LINE", HORIZONTAL_ALIGNMENT_LEFT, -1, 15, UI.TEXT)
+		draw_string(Kit.plain(Kit.ui), c + Vector2(92, 32), "There's only %d" % int(n.few), HORIZONTAL_ALIGNMENT_LEFT, -1, 16, UI.DIM)
 		var y := 0
 		for id: String in Midnight.NEEDS:
-			draw_string(Kit.bold, c + Vector2(0, 62 + y * 24), Midnight.NEEDS[id][0], HORIZONTAL_ALIGNMENT_LEFT, -1, 16, UI.TEXT if n[id] > 1 or fmod(Time.get_ticks_msec() * 0.001, 0.6) < 0.35 else Color("ff6a5a"))
+			draw_string(Kit.plain(Kit.bold), c + Vector2(0, 62 + y * 24), Midnight.NEEDS[id][0], HORIZONTAL_ALIGNMENT_LEFT, -1, 16, UI.TEXT if n[id] > 1 or fmod(Time.get_ticks_msec() * 0.001, 0.6) < 0.35 else Color("ff6a5a"))
 			for i in 5: draw_rect(Rect2(c + Vector2(92 + i * 28, 49 + y * 24), Vector2(24, 15)), Color(Midnight.NEEDS[id][1]) if i < int(n[id]) else Color("2a2e34"))
 			y += 1
 		var left := (Midnight.TURNS - int(n.turn)) * 30
-		draw_string(Kit.bold, c + Vector2(0, 140), "%d:%02d till midnight" % [left / 60, left % 60], HORIZONTAL_ALIGNMENT_LEFT, -1, 17, UI.AMBER)
-		if not n.pals.is_empty(): draw_string(Kit.ui, c + Vector2(168, 140), "Pals: %d" % n.pals.size(), HORIZONTAL_ALIGNMENT_LEFT, -1, 16, UI.GREEN)
+		draw_string(Kit.plain(Kit.bold), c + Vector2(0, 140), "%d:%02d till midnight" % [left / 60, left % 60], HORIZONTAL_ALIGNMENT_LEFT, -1, 17, UI.AMBER)
+		if not n.pals.is_empty(): draw_string(Kit.plain(Kit.ui), c + Vector2(168, 140), "Pals: %d" % n.pals.size(), HORIZONTAL_ALIGNMENT_LEFT, -1, 16, UI.GREEN)
 
 
 class Doors extends Mini:

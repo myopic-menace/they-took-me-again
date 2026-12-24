@@ -40,10 +40,12 @@ static func face(who: String, look: Dictionary) -> Texture2D:
 	if not FACES.has(who):
 		return null
 	var usual: Dictionary = Cast.NORB if who == "Norb" else Cast.look(who)
+	var bare := ""
 	for k: String in ["hat", "coat", "top", "dress", "alien", "beard"]:
 		if str(look.get(k, "")) != str(usual.get(k, "")):
-			return null
-	return pic("face-" + FACES[who])
+			if who == "Norb" and k == "hat": bare = "-bare" # there's one of him without it. ui.gd puts the other hat on
+			else: return null
+	return pic("face-" + FACES[who] + bare)
 
 
 static func sticker(case_: String) -> Rect2:

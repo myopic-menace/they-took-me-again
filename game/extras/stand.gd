@@ -84,7 +84,7 @@ static func use(s: Story, id: String) -> bool:
 	if id != "st_stand": return false
 	var g := s.g
 	g.lock()
-	await g.say("Norb", ["Welcome to Norb's. It's not a restaurant. It's a HYPOTHESIS.", "Open for business. No refunds. No napkins. No QUESTIONS."].pick_random())
+	await g.say("Norb", Fresh.of(["Welcome to Norb's. It's not a restaurant. It's a HYPOTHESIS.", "Open for business. No refunds. No napkins. No QUESTIONS."]))
 	var rows: Array = []
 	for k in SHIFTS.size():
 		var q: Array = SHIFTS[k]
@@ -121,7 +121,7 @@ static func paid(s: Story, i: int, money: int, served: int) -> void:
 	elif money > was: g.ui.toast("Best yet: $%d" % money, "At the snack stand.", Color("ffb070"))
 	var kept := mini(30, money / 5) # what's left once he's paid for the ingredients
 	Purse.earn(g, kept, "From the snack stand, after costs.")
-	g.bark(["$%d. In COINS. I'm a businessman. I can hardly walk." % money, "$%d! I'm going to invest it. In chips." % money, "$%d. After costs, that's... I don't know what costs are." % money].pick_random() if money >= int(SHIFTS[i][7][0]) else ["$%d. The market's not ready." % money, "It's a soft launch. It was very SOFT."].pick_random())
+	g.bark(Fresh.of(["$%d. In COINS. I'm a businessman. I can hardly walk." % money, "$%d! I'm going to invest it. In chips." % money, "$%d. After costs, that's... I don't know what costs are." % money]) if money >= int(SHIFTS[i][7][0]) else Fresh.of(["$%d. The market's not ready." % money, "It's a soft launch. It was very SOFT."]))
 	if all_stars() >= 6 and "st_paper" not in G.owned: await s._new_hat("st_paper")
 	G.save()
 

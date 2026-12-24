@@ -95,9 +95,12 @@ func _ready() -> void:
 	await tracks()
 	await clued()
 	parts()
+	await bound()
 	await hinted()
+	await moods()
 	await small_games()
 	await holding()
+	await winded()
 	await sneaking()
 	await photos()
 	await bus()
@@ -287,7 +290,7 @@ func menus() -> void:
 		for k in 8:
 			if row[0].call() != said: await press(JOY_BUTTON_DPAD_RIGHT)
 		check(row[0].call() == said, "and right puts it back")
-	page().at_ = 1
+	page().at_ = page().rows.find_custom(func(row: Array) -> bool: return row[0] is Callable and str(row[0].call()).begins_with("Music"))
 	Settings.music = 1.0
 	stick(Vector2(-1, 0))
 	await frames(70)
@@ -500,6 +503,58 @@ func parts() -> void:
 	f.queue_free()
 
 
+## The map, The Files and the arrow all say the same place, and the d-pad goes where it's pushed.
+func bound() -> void:
+	await jump("after")
+	G.flags["after_in"] = true
+	G.flags["files"] = true
+	for c: Dictionary in Cases.LIST: G.cases[c.id] = 0
+	for p: Array in Atlas.WORLD: G.flags["been_" + p[0]] = true
+	await read_on()
+	await g.go("pudding", "busstop")
+	g.ui.fade(0.0, 0.0)
+	await frames(5)
+	var m := Atlas.new()
+	g.ui.over.add_child(m)
+	var got := [m.at_]
+	for i in Atlas.WORLD.size():
+		for j: int in got.duplicate():
+			m.at_ = j
+			for d: Vector2 in [Vector2.UP, Vector2.DOWN, Vector2.LEFT, Vector2.RIGHT]:
+				var to := m.go(d)
+				if to not in got: got.append(to)
+	check(got.size() == Atlas.WORLD.size(), "the d-pad gets to every place on the map: %d of %d" % [got.size(), Atlas.WORLD.size()])
+	m.free()
+	var far := ""
+	var near := ""
+	for c: Dictionary in Cases.LIST:
+		if not Cases.is_open(c.id): continue
+		if Track.where(c.id) == "lake" and far == "": far = c.id
+		if Track.where(c.id) == "pudding" and near == "": near = c.id
+	check(far != "" and near != "", "there's a case at the lake, and one in town")
+	Track.pick(far)
+	m = Atlas.new()
+	g.ui.over.add_child(m)
+	check(Atlas.WORLD[m.at_][0] == "lake" and m._aim() == g.story.case_id() and Track.bound() == "lake", "the map opens on where he's going")
+	check(near in Atlas.here_too() and far not in Atlas.here_too(), "and has a dot for what else is here")
+	m.free()
+	g.errand = ["farm", "townsign", "there"]
+	m = Atlas.new()
+	g.ui.over.add_child(m)
+	check(Track.bound() == "farm" and Atlas.WORLD[m.at_][0] == "farm" and m._aim() == "farmsign", "or on what he's asked the way to: " + m._aim())
+	m.free()
+	var f := Cases.Files.new()
+	g.ui.over.add_child(f)
+	f.at_ = f.ids().find(far)
+	check("back to" in f.does(far), "The Files say how to drop that")
+	f.choose()
+	check(g.errand.is_empty() and G.follow == far, "and it's back to the case he had")
+	check("Tracking" in f.does(far) and Controls.key("use") in f.does(far), "and how to stop: " + f.does(far))
+	f.choose()
+	check(G.follow == "", "which stops")
+	f.free()
+
+
 ## The buttons along the bottom: there while they're new, gone once he knows them, and back when he stands about.
 func hinted() -> void:
 	await jump("sheriff")
@@ -532,6 +587,76 @@ func hinted() -> void:
 	await frames(800)
 	check(g.ui.hint_box.modulate.a == 0.0, "or never")
 	Settings.hints = 0
+
+
+## The squares in the corner: each one says what it does, it's true, and it steps back once it's been read.
+func moods() -> void:
+	await jump("sheriff")
+	G.extra.erase("hints")
+	G.fizz = 1.0
+	G.nerve = 1.0
+	G.sun = 0.4
+	Moods._for = {}
+	await frames(60)
+	var row := func(id: String) -> Array:
+		var l := Moods.now(g).filter(func(m: Array) -> bool: return m[0] == id)
+		return l[0] if not l.is_empty() else []
+	check(not row.call("sun").is_empty() and "fizz" in Moods.small("sun"), "a bit of sun says what it does")
+	var small: Label = g.ui.moods.get_child(0).get_child(0).get_child(1)
+	check(small.visible and small.text == Moods.small("sun"), "the corner says so while it's new: " + small.text)
+	stick(Vector2(1, 0))
+	for i in 7:
+		G.sun = 0.4
+		await frames(90)
+	Hints._help = 0.0
+	G.sun = 0.4
+	await frames(40)
+	check(not small.visible, "and then it's only the name")
+	stick(Vector2.ZERO)
+	G.sun = 0.0
+	G.looks["pants"] = "" # he has somebody else's on, that morning
+	var plain := [Moods.running(), Traits.bores(), Traits.people(), Traits.noticed(), Traits.pace(true, false)]
+	check(plain[0] == 1.0, "nothing's up with him, and nothing changes")
+	for q: Array in [["sun", 0, 1], ["damp", 0, -1], ["nerve", 1, -1], ["pants", 2, 1], ["cow", 3, -1], ["foil", 2, -1]]: # [mood, what it changes, more or less]
+		G.sun = 1.0 if q[0] == "sun" else 0.0
+		G.nerve = 0.0 if q[0] == "nerve" else 1.0
+		g._damp = 1.0 if q[0] == "damp" else 0.0
+		G.looks["pants"] = "wrong" if q[0] == "pants" else ""
+		G.looks["hat"] = q[0] if q[0] in ["cow", "foil"] else "fedora"
+		var is_ := [Moods.running(), Traits.bores(), Traits.people(), Traits.noticed(), Traits.pace(true, false)]
+		var ok: bool = not row.call(q[0]).is_empty()
+		for i in 5: ok = ok and (signf(is_[i] - plain[i]) == (q[2] if i == q[1] else 0)) and absf(is_[i] / plain[i] - 1.0) < 0.26
+		check(ok, "it does what it says, a little, and nothing else: " + q[0])
+	G.nerve = 1.0
+	g._damp = 0.0
+	for k: String in ["pants", "hat"]: G.looks.erase(k)
+	G.fizz = 0.0
+	check(not row.call("dry").is_empty() and "can't run" in row.call("dry")[1], "out of fizz says he can't run")
+	G.fizz = 0.3
+	check(not row.call("fizz").is_empty() and row.call("dry").is_empty(), "low on fizz is only a warning")
+	G.fizz = 1.0
+	for k: String in ["hat", "coat", "pants"]:
+		G.looks[k] = {"hat": "cow", "coat": "beige", "pants": "wrong"}[k]
+	check(Moods.now(g).all(func(m: Array) -> bool: return Moods.small(m[0]) != ""), "every one of them has its words")
+	for k: String in ["hat", "coat", "pants"]: G.looks.erase(k)
+	for s: Dictionary in g.story.steps:
+		var beige: String = s.get("wears", {}).get("coat", "")
+		if beige != "": check(beige == "beige", "the only coat with a mood is the beige one")
+	Snacks.drink(g, "mile")
+	if g.story.cases_open(): check(not row.call("snack").is_empty() and "faster" in Moods.small("snack") and "min left" in Moods.small("snack"), "a snack's power is up there while it lasts: " + Moods.small("snack"))
+	G.extra.erase("snacks")
+	g.pause()
+	await frames(3)
+	var m: Mini.Menu = page()
+	for i in m.rows.size():
+		if m.rows[i][0] is String and m.rows[i][0] == "How he's doing": m.rows[i][1].call()
+	await frames(3)
+	check(page() is Moods.Page and Moods.DAILY.all(func(q: Array) -> bool: return page().l.any(func(w: Array) -> bool: return w[0] == q[0])), "the pause menu has a page with all the everyday ones")
+	await press(JOY_BUTTON_B)
+	check(page() == m, "and back leads to the menu")
+	await press(JOY_BUTTON_B)
+	await frames(3)
+	check(not get_tree().paused, "and out")
 
 
 ## The controls page, from the top of Settings: what's on it, moving things about, and putting them back.
@@ -604,11 +729,14 @@ func paintings() -> void:
 		check(ResourceLoader.exists("res://art/%s.webp" % id), "the picture of " + id)
 		check(q[6] != "", "his words about " + id)
 		check(Prints.rough(id) != "", "where to look for " + id)
-		check(Atlas.WORLD.any(func(p: Array) -> bool: return p[0] == q[1]), "he can go back for " + id)
+		check(Atlas.WORLD.any(func(p: Array) -> bool: return p[0] == q[1]) or PutUp.BEHIND.has(q[1]), "he can go back for " + id)
 	var home := Prints.LIST.keys().filter(func(id: String) -> bool: return Prints.LIST[id][1] == "basement" or Prints.rough(id).begins_with("Upstairs"))
 	check(home.size() <= 3, "no more than three things to read at home, and there are %d" % home.size())
 	for who: String in Art.FACES:
 		check(Art.face(who, Cast.look(who)) != null, "the face of " + who)
+	for h: Array in Loot.HATS: # there was a fedora under all of them, once
+		var worn := Cast.NORB.merged({"hat": h[0]}, true)
+		check(Art.face("Norb", worn) == Art.pic("face-norb" if h[0] == Cast.NORB.hat else "face-norb-bare"), "one hat at a time: " + h[0])
 	for l: Array in Art.VIEWS.values() + [Art.SPOTS.values()]:
 		for v: String in l: check(Art.pic("go-" + v) != null, "the view " + v)
 	for c: Dictionary in Cases.LIST:
@@ -678,7 +806,7 @@ func pausing() -> void:
 	var had: int = many.call()
 	var drawer := ""
 	for id: String in g.place.things:
-		if g.place.things[id].has("kind") and Loot.full(g.place, id): drawer = id
+		if g.place.things[id].has("kind") and Loot.full(g.place, id) and not Loot.inside(g.place, id).is_empty(): drawer = id
 	if drawer != "":
 		var list := Loot.inside(g.place, drawer)
 		g.story._rummage(drawer)
@@ -813,6 +941,93 @@ func helped(run: Callable) -> void:
 
 
 ## Holding a direction, holding the button, and the ways out, in games that each had their own idea of it.
+## Running, and getting tired of it. He's on the spot: put back every step, so there's nothing to run into.
+func winded() -> void:
+	await jump("after")
+	G.flags["files"] = true
+	await g.go("pudding", "porch")
+	await read_on()
+	var was := Settings.level
+	var at := g.place.nearest_free(Vector3(40.0, 0, 37.2))
+	var run := func(secs: float) -> Dictionary: # the slowest he went once he'd got going, and when he'd had enough
+		var r := {"slow": 9.0, "spent": -1.0, "again": -1.0}
+		var quiet := 0 # since somebody last wanted a word
+		var ran := 0
+		stick(Vector2(1, 0))
+		Input.action_press("g_run")
+		for i in int(secs * 60.0):
+			g.norb.position = at
+			await frames(1)
+			if g.busy:
+				if i % 10 == 0: await press(JOY_BUTTON_A)
+				stick(Vector2(1, 0))
+				quiet = 0
+				if r.spent < 0.0: # he's had a rest: from the beginning, then
+					ran = 0
+					Wind.reset()
+				continue
+			quiet += 1
+			ran += 1
+			if quiet > 30: r.slow = minf(r.slow, g.norb.speed)
+			if Wind.spent and r.spent < 0.0: r.spent = ran / 60.0
+			if not Wind.spent and r.spent >= 0.0 and r.again < 0.0: r.again = ran / 60.0
+		Input.action_release("g_run")
+		stick(Vector2.ZERO)
+		await frames(20)
+		return r
+	var undisturbed := func() -> void: # somebody always wants a word
+		for i in 6:
+			await read_on()
+			if page() == null and g.busy == 0: return
+			await press(JOY_BUTTON_B if i % 2 else JOY_BUTTON_A)
+			await frames(20)
+	for k in 4:
+		Settings.level = k
+		G.fizz = 1.0
+		await undisturbed.call()
+		Wind.reset()
+		var r: Dictionary = await run.call(60.0)
+		check(r.spent > 7.0 and r.spent < 18.0, "level %d: he's out of breath after %.1f s of running" % [k, r.spent])
+		check(r.again > 0.0 and r.again - r.spent < 7.0, "level %d: and even walking on, he can run again %.1f s later" % [k, r.again - r.spent])
+		check(r.slow > 2.4, "level %d: he's never slower than a walk, %.2f" % [k, r.slow])
+		Wind.left = 0.0
+		Wind.spent = true
+		await frames(60 * 4)
+		check(not Wind.spent and Wind.left > 0.6, "level %d: a short stop gets it back" % k)
+		check(not g.norb.puffed, "level %d: and he stands up straight" % k)
+		for what: String in ["tick", "trouble", "alarm"]: # whatever's after him, or has a clock on it
+			Wind.left = 0.0
+			Wind.spent = true
+			if what == "tick": g.story.now["tick"] = func(_dt: float) -> void: pass
+			if what == "trouble": Trouble.ev = {"kind": "none", "g": g, "at": g.place, "t": 0.0, "limit": 999.0, "nodes": [], "say": 0.0, "won": false, "q": []}
+			var going := 9.0
+			var quiet := 0
+			stick(Vector2(1, 0))
+			Input.action_press("g_run")
+			for i in 60 * 20:
+				if what == "alarm": g.alarm = 0.3
+				g.norb.position = at
+				await frames(1)
+				if g.busy:
+					if i % 10 == 0: await press(JOY_BUTTON_A)
+					stick(Vector2(1, 0))
+					quiet = 0
+				else: quiet += 1
+				if quiet > 60: going = minf(going, g.norb.speed)
+			Input.action_release("g_run")
+			stick(Vector2.ZERO)
+			g.story.now.erase("tick")
+			Trouble.ev = {}
+			g.alarm = 0.0
+			check(going > 4.2, "level %d: with %s going on he doesn't tire, %.2f" % [k, what, going])
+			await frames(4)
+			await undisturbed.call()
+	Settings.level = was
+	Wind.reset()
+	G.save()
+	check(not FileAccess.get_file_as_string(G.PATH).contains("wind"), "breath isn't in the save")
+
+
 func holding() -> void:
 	var score := [-1.0]
 	var run := func(m: Mini) -> void:
@@ -989,7 +1204,7 @@ func bus() -> void:
 			await press(JOY_BUTTON_A)
 			await frames(4)
 		var there: String = g.ui._options[g.ui._choice] if g.ui._asking else ""
-		check(there.begins_with(q[1]) and "tracking" in there, "the bus points out the stop for %s: %s" % [G.follow, there])
+		check(there.begins_with(q[1]) and "headed" in there, "the bus points out the stop for %s: %s" % [G.follow, there])
 		g.ui._pick(g.ui._options.size() - 1)
 		await frames(10)
 	Track.pick(Track.STORY)
