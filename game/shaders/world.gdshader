@@ -12,7 +12,7 @@ void fragment() {
 	vec3 c = pattern(int(UV2.x + 0.5), COLOR.rgb, UV);
 	vec2 at = (world_at.xz + world_n.xz * 0.35 - vision_rect.xy) / vision_rect.zw;
 	if (snow > 0.0 && UV2.y < 0.01) { // it lies on whatever faces up, out of doors
-		float open = world_at.y > 2.3 ? 1.0 : texture(snow_mask, (world_at.xz + world_n.xz * 0.2) / vision_rect.zw).r;
+		float open = roofless();
 		vec2 grit = floor(world_at.xz * 14.0);
 		float lie = smoothstep(0.42, 0.62, world_n.y + (hash(grit) - 0.5) * 0.22) * open * (1.0 - dry);
 		int k = int(UV2.x + 0.5);
@@ -25,7 +25,10 @@ void fragment() {
 	}
 	if (wet > 0.01 && UV2.y < 0.01) c = rained_on(c, int(UV2.x + 0.5));
 	float seen = sight(at);
+	float away = indoors > 0.0 && world_at.y < 500.0 ? indoors * (1.0 - at_home()) : 0.0;
+	float dim = away > 0.0 ? held_back(seen) : 1.0;
 	if (world_at.y > 2.62) seen = max(seen, open_sky);
+	seen = mix(seen, dim, away);
 	if (world_at.y > 500.0) seen = 1.0; // portraits live far above the world
 	c = mix(c, flash.rgb, flash.a);
 	float grey = dot(c, vec3(0.3, 0.5, 0.2));
@@ -34,7 +37,7 @@ void fragment() {
 	if (mist > 0.01 && world_at.y < 500.0) {
 		float thick = fogged();
 		ALBEDO *= 1.0 - thick;
-		EMISSION = mix(EMISSION, fog_colour.rgb * (0.35 + 0.65 * seen), thick);
+		EMISSION = mix(EMISSION, fog_colour.rgb * mix(0.35 + 0.65 * seen, seen, away), thick);
 	}
 	fade_out(ALBEDO, EMISSION);
 	ROUGHNESS = 1.0;
