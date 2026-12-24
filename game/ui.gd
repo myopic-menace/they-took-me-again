@@ -335,7 +335,7 @@ static func light_face(v: SubViewport) -> void:
 
 func _set_face(who: String) -> void:
 	var here: Person = Game.me.place.folk.get(who) if Game.me.place else null # as they're dressed today
-	var sig := who + str(G.looks if who == "Norb" else str(G.did("z_suited"))) + G.hero + ("quest" if G.place == "quest" else "") + (str(here.look.hash()) if here else "")
+	var sig := who + str(Game.norb_look() if who == "Norb" else str(G.did("z_suited"))) + G.hero + ("quest" if G.place == "quest" else "") + (str(here.look.hash()) if here else "")
 	if sig == _face_who:
 		return
 	_face_who = sig
@@ -391,7 +391,9 @@ func _heat(text: String) -> float:
 
 
 ## Hats that need his whole head, not just the top of it.
-const NO_ROOM := ["fishbowl", "cow", "santa", "nightcap", "wigfedora", "lampshade", "colander", "duckfedora"]
+const NO_ROOM := ["fishbowl", "cow"]
+## And the ones that would slide down over his face, if nobody held them up.
+const LIFT := {"petder": 0.04, "raccoonhat": 0.05, "colander": 0.045, "sp_nose": 0.05}
 
 
 func _hat_shot() -> void:
@@ -404,9 +406,9 @@ func _hat_shot() -> void:
 	var c := Camera3D.new()
 	c.projection = Camera3D.PROJECTION_ORTHOGONAL
 	c.size = 0.54
-	c.look_at_from_position(Vector3(0.55, 999.72, 2.0), Vector3(0, 1000.0, 0))
+	c.look_at_from_position(Vector3(-0.75, 999.72, 2.0), Vector3(0, 1000.0, 0))
 	c.h_offset = -0.008
-	c.v_offset = -0.093
+	c.v_offset = -0.13
 	_hat_view.add_child(c)
 	var e := Environment.new()
 	e.background_mode = Environment.BG_CLEAR_COLOR
@@ -425,7 +427,7 @@ func _hat_shot() -> void:
 	n.name = "Hat"
 	n.position.y = 1000.0
 	n.rotation_degrees = Vector3(0, 0, 8)
-	n.scale = Vector3(1.04, 1.32, 1.04)
+	n.scale = Vector3(1.04, 1.04, 1.04)
 	_hat_view.add_child(n)
 	_hat_on = TextureRect.new()
 	_hat_on.texture = _hat_view.get_texture()
@@ -447,7 +449,7 @@ func _hat_shot() -> void:
 	pink.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	pink.albedo_color = Color(1, 0, 1)
 	head.material_override = pink
-	head.position = Vector3(0, 999.69, 0)
+	head.position = Vector3(0, 999.665, 0)
 	_hat_view.add_child(head)
 
 
@@ -461,7 +463,7 @@ func _over_hat(who: String) -> void:
 	var p := Person.new()
 	p.look = Game.norb_look()
 	var m := Kit.Mesher.new()
-	p._hat(m, hat, 0.0)
+	p._hat(m, hat, LIFT.get(hat, 0.0))
 	p.free()
 	n.add_child(Kit.show(m.done()))
 	_hat_view.render_target_update_mode = SubViewport.UPDATE_ONCE
@@ -471,10 +473,9 @@ func _over_hat(who: String) -> void:
 func _painting(who: String, here: Person) -> Texture2D:
 	if G.place in ["quest", "dream", "noir"] or G.special == "claus" or who == "Norb" and G.hero != "Norb":
 		return null
-	if who == "Norb": # another hat goes on top of the painted one. It's still under there.
+	if who == "Norb": # in any other hat, it's him without one, and the hat goes on top
 		var l := Game.norb_look()
-		if l.get("hat", "") != "" and l.hat not in NO_ROOM: l.hat = Cast.NORB.hat
-		return Art.face(who, l)
+		return null if l.get("hat", "") in NO_ROOM else Art.face(who, l)
 	return Art.face(who, here.look if here else Cast.look(who))
 
 
