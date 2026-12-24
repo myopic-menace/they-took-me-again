@@ -133,7 +133,7 @@ class Decode extends Mini:
 			for k in s.length():
 				var c := s[k]
 				if c == "*": draw_circle(at + Vector2(k * 34 + 14, -13), 13.0, Color(0.25, 0.22, 0.3, 0.75))
-				else: middle(at + Vector2(k * 34 + 14, 0), c, 38, Color("2a7a3a") if i < n else Color("8a2a2a") if i == n else Color(0.2, 0.2, 0.3, 0.45), Kit.bold)
+				else: middle(at + Vector2(k * 34 + 14, 0), c, 38, Color("2a7a3a") if i < n else Color("8a2a2a") if i == n else Color(0.2, 0.2, 0.3, 0.72), Kit.bold)
 			at.x += wide + 30.0
 		var c := area.position + Vector2(440, 366)
 		draw_circle(c, 118.0, Color("8a6418"))
