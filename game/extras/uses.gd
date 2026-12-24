@@ -107,7 +107,7 @@ static func of(id: String) -> Dictionary:
 		it.say = "It isn't for anything special. Every order has room for one thing I pick myself, though, and this would do."
 	if food:
 		var also: String = {"BUILD": " It's a part for %s, too." % (Workshop.GADGETS[build[0]].name if not build.is_empty() else ""), "ORDER": " It'd do for %s's order, too." % (orders[0].who if not orders.is_empty() else "")}.get(it.kind, "")
-		it = {"kind": "EAT", "say": "It fills up fizz and nerve." + (" Both are full just now, so it'll keep." if G.fizz > 0.98 and G.nerve > 0.98 else "") + also, "to": []}
+		it = {"kind": "EAT", "say": "It fills up fizz, for running. It helps if I'm socially tired, too." + (" I'm full just now, so it'll keep." if G.fizz > 0.98 and G.nerve > 0.98 else "") + also, "to": []}
 	return it
 
 
