@@ -303,7 +303,7 @@ class Counter extends Mini:
 
 	func _draw() -> void:
 		frame("PRIZES", "%s: that one   %s: not today" % [Controls.key("use"), Controls.key("back")])
-		draw_string(Kit.bold, area.position + Vector2(560, 40), "%d tickets" % Quarters.tickets(), HORIZONTAL_ALIGNMENT_RIGHT, 290, 27, UI.AMBER)
+		draw_string(Kit.bold, area.position + Vector2(190, 40), "%s tickets" % Quarters.commas(Quarters.tickets()), HORIZONTAL_ALIGNMENT_LEFT, 290, 27, UI.AMBER)
 		for i in Quarters.PRIZES.size():
 			var p: Array = Quarters.PRIZES[i]
 			var r := row(i)
