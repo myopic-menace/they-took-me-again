@@ -151,8 +151,16 @@ const AGAIN := {
 
 
 ## Whether he's off on the mission that this stop turned into. He hasn't found anything out till he's back.
-static func _still_on(s: Dictionary) -> bool:
+static func still_on(s: Dictionary) -> bool:
 	return s.has("story") and Game.me != null and str(Game.me.story.now.get("id", "")).get_slice("_", 0) == str(s.story).get_slice("_", 0)
+
+
+## The case he's off on a mission for, if it's one of those.
+static func away() -> String:
+	for c: Dictionary in Cases.LIST:
+		var n := int(G.cases.get(c.id, 0)) - 1
+		if n >= 0 and n < c.get("stops", []).size() and still_on(c.stops[n]): return c.id
+	return ""
 
 
 ## What one stop told him, or nothing.
@@ -170,7 +178,7 @@ static func got(id: String) -> Array:
 	var c := Cases.find(id)
 	var out: Array = []
 	for i in Cases.clues(id).x:
-		if not _still_on(c.stops[i]) and line(id, i) != "": out.append(line(id, i))
+		if line(id, i) != "": out.append(line(id, i))
 	return out
 
 
