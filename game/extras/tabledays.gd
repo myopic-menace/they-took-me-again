@@ -216,7 +216,7 @@ static func _turn(k: String, n: int) -> int:
 
 ## Everybody's got something to say about it, once.
 static func hello(s: Story, who: String) -> bool:
-	if not open_() or who == "Norb": return false
+	if not open_() or who == "Norb" or Extras.wants("@" + who): return false
 	var said: Array = box().get_or_add("said", [])
 	if who in said or not DAYS[on()].folk.has(who): return false
 	said.append(who)
@@ -308,7 +308,10 @@ static func robot(g: Game) -> void:
 		people(g.place)
 		if not g.place.things.has("fd_table") or not g.place.folk.has("Lloyd"): bad.call("nobody's brought the table")
 		if not wants("fd_table"): bad.call("it doesn't say it's there")
-		for w: String in d.folk: if not await hello(s, w) or await hello(s, w): bad.call("%s should say it once" % w)
+		for w: String in d.folk:
+			if Extras.wants("@" + w): # they've got something more important to say first
+				if await hello(s, w): bad.call("%s talked over something" % w)
+			elif not await hello(s, w) or await hello(s, w): bad.call("%s should say it once" % w)
 		await s.use("fd_table")
 		if num("went") != 1: bad.call("he didn't get to " + on())
 		await s.use("fd_table")
