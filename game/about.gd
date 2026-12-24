@@ -2,7 +2,7 @@ class_name About
 extends Mini
 ## What it's made with.
 
-const LINES := [["The Basement Files", "Version %s"], ["Made with the Godot Engine", "Free, and made by a great many people. godotengine.org"],
+const LINES := [["The Basement Files", "By Everett, at Myopic Menace. Version %s"], ["Made with the Godot Engine", "Free, and made by a great many people. godotengine.org"],
 	["Lettering", "Barlow, VT323, Kalam, Bowlby One, Old Standard and UnifrakturCook, all under the SIL Open Font License"],
 	["The licenses", "All of them are in LICENSES.txt, next to the game"], ["The hats", "His own"]]
 

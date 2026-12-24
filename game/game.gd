@@ -342,6 +342,12 @@ func _from_title() -> void:
 	begin()
 
 
+## Where he is, if he's free to go anywhere: what a save comes back to.
+func standing() -> Array:
+	if not playing or busy > 0 or norb == null or place == null or place.key != G.place or story._busy_enter: return []
+	return [G.place, G.step_id, norb.position.x, norb.position.z, rad_to_deg(norb.rotation.y)]
+
+
 func begin() -> void:
 	playing = true
 	busy = 0
@@ -1130,12 +1136,13 @@ func _lecture(dt: float) -> void:
 # ================================================================ every frame
 
 var _damp := 0.0
+var _kept := 0.0 # since the last time it saved by itself
 var _medal := 0.0 # since he last looked in the mirror
 
 
 func _process(dt: float) -> void:
 	if absf(hour - _light_to) > 0.01:
-		hour = move_toward(hour, _light_to, dt * 1.6)
+		hour = move_toward(hour, _light_to, dt * 1.6) if ui.black.color.a < 0.99 else _light_to # nobody sees the hands go round in the dark
 	stage.light(hour)
 	if not playing or norb == null or place == null:
 		return
@@ -1156,6 +1163,10 @@ func _process(dt: float) -> void:
 	if busy == 0 and G.hero == "Norb" and G.special == "":
 		Extras.tick(self, dt)
 		Pace.tick(self, dt)
+	_kept += dt
+	if _kept > 60.0 and busy == 0 and G.special == "" and not story._busy_enter: # in case the lights go out
+		_kept = 0.0
+		G.save()
 	_medal += dt
 	if _medal > 7.0 and busy == 0 and G.special == "":
 		_medal = 0.0
@@ -1186,6 +1197,9 @@ func _process(dt: float) -> void:
 	ui.clock.text = "%d:%02d %s" % [(hh + 11) % 12 + 1, int(fmod(hour, 1.0) * 60), "AM" if hh < 12 else "PM"] if place.sky and place.key not in ["home", "hill", "lake", "fair"] or place.key == "basement" else {"home": "HALF PAST GOO", "moon": "STILL THURSDAY", "mall": "ALWAYS NOON", "hill": "LATE", "lake": "BUG O'CLOCK", "fair": "TENDER O'CLOCK", "office": "OFFICE HOURS", "plant": "TOUR TIME", "airport": "NOW BOARDING", "sim": "12:00 12:00", "noir": "8:14, STILL", "lint": "LAUNDRY DAY", "dream": "ZZZ O'CLOCK", "school": "PAST THE BELL", "under": "3:33 AM", "zib": "HALF PAST GOO", "con": "HUMAN O'CLOCK"}.get(place.key, Extras.table("PLACES").get(place.key, {}).get("clock", "??:??"))
 	if busy == 0 and ui.over.get_child_count() == 0:
 		var bits := PackedStringArray()
+		if G.hero == "Norb" and not G.did("files"): # the first minutes
+			bits.append("%s walk" % Controls.key("move"))
+			bits.append("%s use" % Controls.key("use"))
 		bits.append("%s run" % Controls.key("run"))
 		bits.append("%s sneak" % Controls.key("sneak"))
 		bits.append(("%s honk" if G.hero == "Goose" else "%s explain things") % Controls.key("lecture"))

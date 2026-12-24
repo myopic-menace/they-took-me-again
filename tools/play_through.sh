@@ -28,6 +28,9 @@ parts=(
   "sweep4 --sweep=4/4"
   "first --until=sneak1"
   "opening --opening"
+  "quits1 --quits --until=trust" # back to the title after everything he does, and on from the save
+  "quits2 --quits --from=trust --until=tail"
+  "quits3 --quits --from=tail"
   "clumsy --clumsy --until=after" # the story and the cases, played by somebody who presses everything in every small game
   "clumsy1 --clumsy --from=after --cases --half=1"
   "clumsy2 --clumsy --from=after --cases --half=2"
