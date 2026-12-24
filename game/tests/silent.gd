@@ -82,7 +82,7 @@ func _all(step: String, p: String) -> void:
 	if not await _at(step, p): return
 	var where := G.place
 	for id: String in g.place.things.keys():
-		if quick and (id.begins_with("x_") or g.place.things[id].look != "" and not g.story.now.get("on", {}).has(id)): continue
+		if not g.place.things.has(id) or quick and (id.begins_with("x_") or g.place.things[id].look != "" and not g.story.now.get("on", {}).has(id)): continue
 		for n in 3:
 			if not g.place.things.has(id) or not g.story.usable(id): break
 			if g.story.now.get("on", {}).has(id) and n == 0 and g.story.now.get("need", []).size() > 0 and id == g.story.goal_id(): break # the robot has done those
