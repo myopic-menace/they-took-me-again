@@ -46,10 +46,13 @@ const PLACES := {
 	"ws_sky": {"door": "in", "out": "ws_out", "zoom": 11.5},
 }
 const HATS := [["tinkerfedora", "The Tinkerer", "It's got goggles on, a pencil, and one burn. Dad's had the same burn on his for thirty years.", "won"]]
-const MEDALS := {"ws_open": ["Things Built", "Ten orders. Ten people. NOBODY'S been hurt.", "Build and deliver every order on the spike in the basement."]}
+const MEDALS := {"ws_open": ["Things Built", "Ten orders. Ten people. NOBODY'S been hurt.", "Build and deliver every order on the spike in the basement."],
+	"ws_lots": ["Sold", "Sixteen units, and one Harold. I didn't get the last one. GOOD.", "Win every unit that was somebody's, at the Stor-Mor auctions."]}
 const NAMES := {"Buddy": "ffb870", "Princess": "ff9ad0", "Gravy": "c8a080", "Mr. Business": "a8c0ff", "The Clerk": "e0d090", "The Mime, off duty": "f0e8f0", "The Man, up a ladder": "d8b890"}
 const LOOKS := {
 	"Fern, front desk": {"skin": "c88a64", "hair": "3a2a24", "hair_style": "bun", "top": "e0803a", "legs": "4a4a54", "glasses": "2a4a6a", "badge": true, "tall": 0.95},
+	"Harold": {"skin": "e6b498", "hair": "e8e4dc", "beard": "full", "top": "6a7a5a", "pat": 16, "legs": "5a4a3a", "shoes": "a8684a", "belly": 0.7, "tall": 1.0},
+	"Maureen": {"skin": "e8bc9c", "hair": "c8c4bc", "hair_style": "bun", "top": "3a5a7a", "legs": "4a4a5a", "tall": 0.94},
 	"Harold, Unit 1": {"skin": "e6b498", "hair": "e8e4dc", "beard": "full", "top": "6a7a5a", "pat": 16, "legs": "5a4a3a", "shoes": "a8684a", "belly": 0.7, "tall": 1.0},
 	"A Third Peterson": {"skin": "e0b498", "hair": "4a3a2a", "hair_style": "short", "top": "7a90a8", "tie": "8a3a3a", "legs": "4a4438", "glasses": "2a2a2a", "tall": 1.0},
 	"The Mime, off duty": {"skin": "f8f4f0", "hair": "1a1a1e", "hair_style": "short", "dress": "8a4a6a", "pat": 15, "shoes": "d890a8", "tall": 0.99},
@@ -67,7 +70,7 @@ const FACES := {"Buddy": ["ws_dog_buddy", 0.72, 0.95], "Princess": ["ws_dog_prin
 
 
 static func medal(id: String) -> bool:
-	return id == "ws_open" and WsOrders.given() == WsOrders.ORDERS.size()
+	return id == "ws_lots" and at("harold_out") > 0 or id == "ws_open" and WsOrders.given() == WsOrders.ORDERS.size()
 
 
 static func at(k: String) -> int:
@@ -135,6 +138,7 @@ static func people(p: Place) -> void:
 	var s := Game.me.story
 	if PLACES.has(p.key):
 		_folk(p)
+		if p.key == "ws_stor": WsLots.set_up(p)
 		return
 	if not ready(s): return
 	match p.key:
@@ -213,6 +217,7 @@ static func u(id: String, name_: String, more := {}) -> Dictionary:
 
 
 static func wants(id: String) -> bool:
+	if id == "ws_lots": return WsLots.due() or WsLots.medal_won() and at("harold_out") == 0
 	return id.begins_with("@") and G.special == "" and G.hero == "Norb" and not WsOrders.waiting(id.substr(1)).is_empty()
 
 
@@ -228,6 +233,8 @@ static func verb(id: String) -> String:
 		"ws_book": return "Read Dad's notebook"
 		"ws_can": return "Look in the tin"
 		"ws_spike": return "Go through the orders"
+		"ws_lots": return "Go to the auction" if WsLots.due() else "Read the notice"
+		"ws_kept": return "Look through it"
 		"ws_radio": return "Turn my radio on"
 		"ws_out": return "Go back out"
 		"ws_edge_e", "ws_edge_w": return "Walk the plank"
@@ -299,6 +306,8 @@ static func use(s: Story, id: String) -> bool:
 		"ws_book": await _book(s)
 		"ws_can": _can(s)
 		"ws_spike": await WsOrders.spike(s)
+		"ws_lots": await WsLots.notice(s)
+		"ws_kept": await WsLots.kept(s)
 		"ws_sign": g.bark("\"PLUNKETT & DAD. THINGS BUILT.\" The \"& DAD\"'s a different pen. ...It was already on the back.")
 		"ws_radio": await _listen(s)
 		_:
@@ -319,6 +328,7 @@ static func _chat(s: Story, who: String) -> bool:
 	if not LOOKS.has(who): return false
 	match who:
 		"Fern, front desk": await _fern(s)
+		"Harold", "Maureen": return await WsLots.chat_with(s, who)
 		"Harold, Unit 1": await _harold(s)
 		"A Third Peterson": await _third(s)
 		"The Mime, off duty": await _mime(s)
@@ -1304,6 +1314,9 @@ class View extends Mini:
 
 static func play(w: String) -> Mini:
 	match w:
+		"auction": return WsLots.Auction.new({"lots": WsLots.LOTS.slice(5, 8)})
+		"auction1", "auction2", "auction3", "auction4", "auction5": return WsLots.shown(int(w.right(1)))
+		"shelf": return WsLots.Shelf.new({})
 		"orders": return WsOrders.Bench.new({"slips": WsOrders.slips()})
 		"book": return Book.new({"pages": ORDER})
 		"solder": return Solder.new({"title": "THE KEY TO EVERY KEY", "bits": ["Key to nothing", "Rubber band ball", "A nice spoon"]})
@@ -1379,6 +1392,20 @@ static func robot(g: Game) -> void:
 	if not need.call(at("radio") == 1 and at("dad") == 1 and "tinkerfedora" in G.owned, "the radio's not finished"): return
 	await s.use("ws_radio")
 	await s.use("ws_book")
+	# and the auctions, till there's nothing left that was anybody's
+	await g.go("ws_stor", "in")
+	g.ui.fade(0.0, 0.0)
+	for i in 60:
+		if at("harold_out") > 0: break
+		Extras.box("shop")["lots_at"] = -1000.0
+		await s.use("ws_lots")
+		if not need.call(g.busy == 0, "stuck at the auction"): return
+	print("GADGET auctions: ", at("lots"), " for ", WsLots.won(), ", best ", at("lots_best"))
+	if not need.call(medal("ws_lots") and WsLots.won() == WsLots.LOTS.size(), "never won it all"): return
+	await s.use("ws_lots")
+	await s.use("ws_kept")
+	for who: String in ["Harold", "Maureen"]:
+		for i in 3: await s.use("@" + who)
 	# and then the orders come in
 	G.finds = {"lint": 40, "nickel": 40, "jerky": 40}
 	await g.go("basement", "room")

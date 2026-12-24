@@ -87,8 +87,17 @@ static func ready(who: String) -> String:
 	return ""
 
 
+## Two of them have a marker at a time. The others have something to say too, to anybody who says hello.
 static func wants(id: String) -> bool:
-	return id.begins_with("@") and ready(id.substr(1)) != ""
+	var mine := ready(id.substr(1)) if id.begins_with("@") else ""
+	if mine == "": return false
+	var ahead := 0
+	for k: String in TALES:
+		if k == mine: break
+		if over(k): continue
+		var who: String = TALES[k].parts[at(k)][0]
+		if ready(who) == k and Game.me.place.folk.has(who): ahead += 1
+	return ahead < 2
 
 
 static func hello(s: Story, who: String) -> bool:

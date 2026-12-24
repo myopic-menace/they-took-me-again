@@ -478,7 +478,7 @@ func curtain() -> void:
 	await g.wait(1.6)
 	await g.ui.fade(1.0, 1.6)
 	Settings.claus = true
-	Settings.save()
+	Saves.note("claus", Saves.at("claus"), {"done": true, "at": int(Time.get_unix_time_from_system())})
 	if not g.robot:
 		await g.ui.title("THE CLAUS FILE", "Unsolved. Merry Christmas from Pudding Falls", 4.0)
 		await g.ui.title("NEW HAT", "The Claus. It's waiting for him, in his coat, in the main game", 3.0)

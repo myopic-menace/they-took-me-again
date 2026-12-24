@@ -51,7 +51,7 @@ func _all() -> void:
 		for q: Dictionary in l[1]:
 			q["ch"] = 7 if q.id == "after" else l[0]
 			steps.append(q)
-			for more: Dictionary in {"board": sus.thursday, "museum": sus.museum}[q.id].call() if q.id in ["board", "museum"] else []:
+			for more: Dictionary in {"photos": PressDay.new(self).steps, "board": sus.thursday, "museum": sus.museum}[q.id].call() if q.id in ["photos", "board", "museum"] else []:
 				more["ch"] = l[0]
 				steps.append(more)
 
@@ -61,7 +61,8 @@ func _all() -> void:
 ## The main story, or the Christmas one.
 func tell(which: String) -> void:
 	G.special = which
-	G.path = Noel.PATH if which == "claus" else Decaf.PATH if which == "decaf" else G.PATH if which == "" else "user://%s.save" % which
+	var what := "story" if which == "" else which
+	G.path = Saves.file(what, Saves.at(what))
 	steps = []
 	_order = {}
 	if which == "claus":
@@ -1738,7 +1739,7 @@ func _two() -> Array:
 			g.clue("steve")},
 		"photo": func(_id: String) -> void:
 			if G.photos.size() >= 3:
-				await g.talk([["Norb", "Three photos. In focus. The forum's going to lose it. All six of us."]])
+				await g.talk([["Norb", "Three photos. In focus. The forum's going to lose it. All six of us."], ["Norb", "...No. This is bigger than the FORUM."]])
 				done("shot3")
 			else:
 				g.ui.goal(now.goal, "%d of 3. %s" % [G.photos.size(), now.sub])},
@@ -2493,7 +2494,7 @@ func _six() -> Array:
 				await say("Mrs. Hendershot", "Thirty one years I've watched that house. Every night, one light on. Yours.")
 				await say("Mrs. Hendershot", "I don't sleep so well since Harold. It's nice, knowing somebody else is up.")
 				await say("Norb", "...I didn't know that, Mrs. Hendershot.")
-				await say("Mrs. Hendershot", "Well, you never came over. I had COOKIES. Where do I sign?")
+				await say("Mrs. Hendershot", "Well, you only ever came over to ask me things. I had COOKIES. Where do I sign?")
 				g.hush()
 				g.loose()
 				_sign("@Mrs. Hendershot"),
