@@ -73,19 +73,19 @@ class Toss extends Mini:
 		for q: Array in gnomes:
 			if not q[2] and _near(q):
 				if q[3] > 0.0:
-					say(["He DUCKED! Did you SEE that?", "That gnome's got KNEES.", "Ref! REF! He MOVED!"].pick_random())
+					say(Fresh.of(["He DUCKED! Did you SEE that?", "That gnome's got KNEES.", "Ref! REF! He MOVED!"]))
 					Sound.play("squeak")
 				else:
 					q[2] = true
 					poof(spot(q[0], 0.35 + q[1] * 0.25) + Vector2(0, -80), "", UI.AMBER, 14, "star")
-					say(["HATTED.", "M'gnome.", "It suits him. It suits him SO much.", "He looks distinguished."].pick_random())
+					say(Fresh.of(["HATTED.", "M'gnome.", "It suits him. It suits him SO much.", "He looks distinguished."]))
 					Sound.play("item")
 				hit = true
 				break
 		if not hit:
 			if gnomes.any(func(q: Array) -> bool: return not q[2] and absf(q[0] - to.x) < 0.2 and absf(0.35 + q[1] * 0.25 - to.y) < 0.19): poof(spot(to.x, to.y) + Vector2(0, -60), "BY A BRIM", Color("ff8a7a"), 4)
 			litter.append(to)
-			say(["That was a warm up.", "The wind. INDOORS. Suspicious.", "I've hatted a FISH.", "My wrist slipped. Both of them."].pick_random())
+			say(Fresh.of(["That was a warm up.", "The wind. INDOORS. Suspicious.", "I've hatted a FISH.", "My wrist slipped. Both of them."]))
 			Sound.play("bonk", -6.0)
 		var n := gnomes.filter(func(q: Array) -> bool: return q[2]).size()
 		if n == 5 or left <= 0:
@@ -214,7 +214,7 @@ class Eat extends Mini:
 		elif chew < 0.6:
 			stuck = 1.3
 			running = 0
-			say(["It's SIDEWAYS.", "Hhhk. I'm fine. Hhhk.", "Too SOON."].pick_random())
+			say(Fresh.of(["It's SIDEWAYS.", "Hhhk. I'm fine. Hhhk.", "Too SOON."]))
 			Sound.play("bonk")
 		else:
 			eaten += 1
@@ -246,7 +246,7 @@ class Eat extends Mini:
 				draw_circle(c + Vector2(sx * 26, -10), 21, Color("20202a"))
 				draw_circle(c + Vector2(sx * 26, -10), 17, Color("cfe4e8"))
 				draw_circle(c + Vector2(sx * 26 + last * 4, -8), 6, Color("1b1a1e"))
-			Toss.fedora(self, c + Vector2(0, -46), 2.5)
+			if not Worn.on(self, c + Vector2(0, -46), 170): Toss.fedora(self, c + Vector2(0, -46), 2.5)
 			draw_colored_polygon(PackedVector2Array([c + Vector2(-44, 80), c + Vector2(44, 80), c + Vector2(30, 150), c + Vector2(-30, 150)]), Color("f4f0e6"))
 			middle(c + Vector2(0, 122), "GOOD BIB", 15, Color("a83a32"), Kit.bold)
 		else:
@@ -345,7 +345,7 @@ class Race extends Mini:
 				Sound.play("honk", -4.0, 1.3)
 		things = things.filter(func(q: Array) -> bool: return q[0] > -60.0)
 		if said_t < -2.4:
-			say(CALLS.pick_random())
+			say(Fresh.of(CALLS))
 		if gap <= 0.0:
 			bites += 1
 			gap = 0.6
@@ -501,7 +501,7 @@ class Hands extends Mini:
 		if ok:
 			var quick := clock < time * 0.4 and kind != 3
 			poof(area.position + Vector2(380, 230), "QUICK!" if quick else "", UI.AMBER if quick else UI.GREEN, 12 if quick else 6, "star" if quick else "dot")
-			said = WHO[kind].pick_random()
+			said = Fresh.of(WHO[kind])
 			Sound.play("item" if kind != 3 else "tick", -6.0)
 		else:
 			said = ["I shook his ELBOW.", "I high fived a WIDOW.", "I bowed. I BOWED. Why did I BOW?", "I left her hanging. I'm a MONSTER."][what]
@@ -572,7 +572,7 @@ class Hands extends Mini:
 			draw_circle(me + Vector2(sx, -8), 14, Color("cfe4e8"))
 			draw_circle(me + Vector2(sx + 4, -7), 5, Color("1b1a1e"))
 		draw_rect(Rect2(me + Vector2(-16, 26), Vector2(34, 7)), Color("f4f0e6"))
-		Toss.fedora(self, me + Vector2(0, -40 - (30 if gap > 0.0 and last and kind == 2 else 0)), 2.1)
+		if not Worn.on(self, me + Vector2(0, -40 - (30 if gap > 0.0 and last and kind == 2 else 0)), 143): Toss.fedora(self, me + Vector2(0, -40 - (30 if gap > 0.0 and last and kind == 2 else 0)), 2.1)
 		var paw := me + (Vector2(150, 96) if kind == 0 and gap > 0.0 else (Vector2(150, -6) if kind == 1 and gap > 0.0 else Vector2(90, 130)))
 		draw_line(me + Vector2(40, 100), paw, Color("2b2a30"), 32)
 		draw_circle(paw, 21, Color("ecc4aa"))

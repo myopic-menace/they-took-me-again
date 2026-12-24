@@ -75,7 +75,7 @@ class Mow extends Mini:
 					if hid.erase(c):
 						left += 2.0
 						Sound.play("item", -6.0)
-						poof(area.position + Vector2(50, 62) + (Vector2(c) + Vector2(0.5, 0.5)) * 52.0, HID.pick_random(), UI.AMBER, 10, "star")
+						poof(area.position + Vector2(50, 62) + (Vector2(c) + Vector2(0.5, 0.5)) * 52.0, Fresh.of(HID), UI.AMBER, 10, "star")
 		if cut.size() >= total() or left <= 0.0:
 			Sound.play("win" if left > 0.0 or cut.size() > total() * 0.9 else "bonk")
 			end(float(cut.size()) / total(), 0.9)

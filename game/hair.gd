@@ -576,7 +576,7 @@ class Strut extends Mini:
 		draw_line(Vector2(14, -40), Vector2(34 + sin(t * 5.4) * 12, 14), Color("6a4a2c"), 11)
 		draw_circle(Vector2(0, -44), 27, Color("7a5434")); draw_circle(Vector2(0, -54), 25, skin)
 		for x: float in [-1.0, 1.0]: draw_circle(Vector2(x * 10, -58), 8, Color.WHITE); draw_circle(Vector2(x * 10, -58), 3, Color.BLACK); draw_arc(Vector2(x * 10, -58), 8, 0, TAU, 14, Color("20202a"), 2.5)
-		draw_rect(Rect2(-42, -80, 84, 8), Color("2c2a32")); draw_rect(Rect2(-25, -108, 50, 30), Color("2c2a32")); draw_rect(Rect2(-25, -87, 50, 7), Color("8a2f36"))
+		if not Worn.on(self, Vector2(0, -72), 84): draw_rect(Rect2(-42, -80, 84, 8), Color("2c2a32")); draw_rect(Rect2(-25, -108, 50, 30), Color("2c2a32")); draw_rect(Rect2(-25, -87, 50, 7), Color("8a2f36"))
 		draw_set_transform(Vector2.ZERO)
 		var lane := r.position + Vector2(0, 52)
 		draw_rect(Rect2(r.position + Vector2(0, 16), Vector2(840, 72)), Color(0, 0, 0, 0.55))

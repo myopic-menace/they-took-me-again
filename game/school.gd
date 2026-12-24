@@ -404,7 +404,7 @@ class Combo extends Mini:
 			Sound.play("good")
 			if got == 3: end(1.0, 1.2)
 		else:
-			said = ["That's not it. It SCOFFED.", "No. Listen. LISTEN.", "Wrong. It's laughing at the coat."][randi() % 3]
+			said = Fresh.of(["That's not it. It SCOFFED.", "No. Listen. LISTEN.", "Wrong. It's laughing at the coat."])
 			Sound.play("bad", -6.0)
 		said_t = 2.0
 
@@ -523,11 +523,11 @@ class Dodge extends Mini:
 				if hits < 3:
 					speak(LOST[hits])
 					hits += 1
-				else: speak(["OW.", "OW! Same PLACE!", "I'm telling my MOTHER!"][randi() % 3])
+				else: speak(Fresh.of(["OW.", "OW! Same PLACE!", "I'm telling my MOTHER!"]))
 			elif b[0].distance_to(zib) < 26 and hurt <= 1.1:
 				balls.erase(b)
 				Sound.play("chitter", -8.0)
-				speak(["ZIB: AGAIN!", "ZIB: IT TOUCHED ME! I AM PART OF IT!", "ZIB: SPORTS!"][randi() % 3])
+				speak(Fresh.of(["ZIB: AGAIN!", "ZIB: IT TOUCHED ME! I AM PART OF IT!", "ZIB: SPORTS!"]))
 			elif not BOX.grow(30).has_point(b[0]): balls.erase(b)
 		if foes.all(func(f: Array) -> bool: return not f[3]): # nobody left. They come back. It's gym
 			for f: Array in foes: f[3] = true; f[2] = randf_range(1.0, 2.6)

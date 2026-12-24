@@ -382,7 +382,7 @@ class Creep extends Mini:
 			match state:
 				0:
 					left = randf_range(1.3, 2.9)
-					line = NAPS.pick_random()
+					line = Fresh.of(NAPS)
 				1:
 					left = Settings.by(0.95, 0.62)
 					line = "The EAR."

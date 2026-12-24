@@ -427,7 +427,7 @@ class Wiggle extends Mini:
 		draw_circle(Vector2(0, 40), 70, Color("5a6a7a")); draw_rect(Rect2(-72, -30, 144, 120), Color("2b2a30")); draw_rect(Rect2(-30, -30, 60, 110), Color("5a6a7a"))
 		draw_circle(Vector2(0, -70), 42, Color("ecc4aa")); draw_circle(Vector2(0, -44), 30, Color("7a5434")); draw_circle(Vector2(0, -60), 28, Color("ecc4aa"))
 		for x: float in [-1.0, 1.0]: draw_circle(Vector2(x * 16, -74), 12, Color.WHITE); draw_circle(Vector2(x * 16 + 4, -74), 4, Color.BLACK); draw_arc(Vector2(x * 16, -74), 12, 0, TAU, 16, Color("20202a"), 3)
-		draw_rect(Rect2(-62, -112, 124, 10), Color("2c2a32")); draw_rect(Rect2(-36, -150, 72, 40), Color("2c2a32")); draw_rect(Rect2(-36, -120, 72, 9), Color("8a2f36"))
+		if not Worn.on(self, Vector2(0, -102), 124): draw_rect(Rect2(-62, -112, 124, 10), Color("2c2a32")); draw_rect(Rect2(-36, -150, 72, 40), Color("2c2a32")); draw_rect(Rect2(-36, -120, 72, 9), Color("8a2f36"))
 		draw_set_transform(Vector2.ZERO)
 		draw_rect(Rect2(r.position + Vector2(400, 0), Vector2(26, 420)), Color("c85a4a"))
 		for i in 21: draw_rect(Rect2(r.position + Vector2(400 + (i % 2) * 13, i * 20), Vector2(12, 18)), Color("b84a3c"))

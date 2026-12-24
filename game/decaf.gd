@@ -61,7 +61,7 @@ func _nodded() -> void:
 	Sound.play("sleep")
 	await g.wait(0.8)
 	await g.ui.fade(1.0, 0.6)
-	if not g.robot: await g.ui.title("YOU NODDED OFF", ["It Was Quite Nice, Actually.", "Somebody Leaned On You, And You Leaned Back.", "You Dreamed About Toast."].pick_random(), 1.8)
+	if not g.robot: await g.ui.title("YOU NODDED OFF", Fresh.of(["It Was Quite Nice, Actually.", "Somebody Leaned On You, And You Leaned Back.", "You Dreamed About Toast."]), 1.8)
 	var at: Variant = g.place.spots.get(s.now.get("back", s.now.get("spot", "porch")))
 	g.norb.position = g.place.nearest_free(at)
 	g.norb.pose = "stand"
@@ -735,7 +735,7 @@ class Night extends RefCounted:
 			list[-1].v = 2.3
 			list[-1].jog = true
 			list[-1].sure = 9.0
-			list[-1].line = ["Nine miles! ...What? WHERE?", "Did we WIN?", "I don't even LIKE running.", "Is this still the warm-up?"].pick_random()
+			list[-1].line = Fresh.of(["Nine miles! ...What? WHERE?", "Did we WIN?", "I don't even LIKE running.", "Is this still the warm-up?"])
 
 	func _event(dt: float) -> void:
 		since += dt
@@ -847,7 +847,7 @@ class Night extends RefCounted:
 						far = q.p.position.distance_to(me)
 						best = q
 				if not best.is_empty():
-					best.line = ["She HIT me!", "Ow! It's got BRISTLES!", "All right, all RIGHT!"].pick_random()
+					best.line = Fresh.of(["She HIT me!", "Ow! It's got BRISTLES!", "All right, all RIGHT!"])
 					Sound.play("bonk", -8.0)
 					_wake(best)
 		if is_instance_valid(truck): _road(dt, me)
@@ -867,7 +867,7 @@ class Night extends RefCounted:
 		if not bus:
 			for q in list:
 				if q.state != "up" and q.p.position.distance_to(truck.position) < 5.0:
-					q.line = ["Is it TRASH day?", "I haven't put the BLUE one out!", "It's THURSDAY? Since WHEN?"].pick_random()
+					q.line = Fresh.of(["Is it TRASH day?", "I haven't put the BLUE one out!", "It's THURSDAY? Since WHEN?"])
 					_wake(q)
 		if absf(truck.position.x - me.x) < 3.0 and absf(truck.position.z - me.z) < 1.5:
 			g.norb.position = g.place.nearest_free(Vector3(me.x, 0, truck.position.z + (3.0 if me.z >= truck.position.z else -3.0)))
@@ -1071,7 +1071,7 @@ class Night extends RefCounted:
 			q.moan = randf_range(5.0, 13.0)
 			if far < 13.0:
 				Sound.play("groan", -8.0 - far * 1.1, randf_range(0.75, 1.3))
-				if randf() < 0.5 and p.visible: g.bark(MOAN.pick_random(), p)
+				if randf() < 0.5 and p.visible: g.bark(Fresh.of(MOAN), p)
 		match q.state:
 			"down": # shoved
 				p.speed = 0.0
@@ -1135,7 +1135,7 @@ class Night extends RefCounted:
 					q.state = "lean"
 					q.side = atan2(p.position.z - me.z, p.position.x - me.x)
 					Sound.play("thump", -6.0)
-					if leaning() == 1 and randf() < 0.5: g.bark(["Get OFF. You're so WARM.", "No! No LEANING!", "He's DROOLING. On the COAT."].pick_random())
+					if leaning() == 1 and randf() < 0.5: g.bark(Fresh.of(["Get OFF. You're so WARM.", "No! No LEANING!", "He's DROOLING. On the COAT."]))
 
 	func _along(q: Dictionary, v: float, dt: float) -> void:
 		var p: Person = q.p
@@ -1168,7 +1168,7 @@ class Night extends RefCounted:
 		if cap == 0 or over: return
 		if cups <= 0:
 			if Input.is_action_just_pressed("g_lecture"):
-				g.bark(["Empty. EMPTY! I need a pot!", "It just WHEEZED.", "That's the last drop. Good to the... no. It's GONE."].pick_random())
+				g.bark(Fresh.of(["Empty. EMPTY! I need a pot!", "It just WHEEZED.", "That's the last drop. Good to the... no. It's GONE."]))
 				Sound.play("fizz", -10.0)
 			return
 		var q := aim()
@@ -1237,11 +1237,11 @@ class Night extends RefCounted:
 		if q.has("front"):
 			for o in list.duplicate():
 				if is_same(o.get("behind"), q):
-					o.line = ["Whose SHOULDERS are these?", "Is it over?", "I was only holding on."].pick_random()
+					o.line = Fresh.of(["Whose SHOULDERS are these?", "Is it over?", "I was only holding on."])
 					_wake.call_deferred(o)
 		if q.has("big"): ring.call_deferred(q.p.position, 9.0, 99, false)
 		Sound.play("pop", -6.0, randf_range(0.9, 1.3))
-		g.bark(q.line if q.line != "" else WOKE.pick_random(), q.p)
+		g.bark(q.line if q.line != "" else Fresh.of(WOKE), q.p)
 		if long > 0.0 and FRIENDS.has(q.p.who): _friend(q.p.who)
 		g.place.things["@" + q.p.who]["reach"] = 0.0
 		if on_wake.is_valid(): on_wake.call(q.p)
@@ -1285,7 +1285,7 @@ class Night extends RefCounted:
 			_pot(id, true, "dry")
 		Sound.play("item", -4.0)
 		Sound.play("fizz", -8.0)
-		g.bark(["Full. And one for ME.", "Black. Like my COAT.", "That's hot. That's HOT. That's perfect."].pick_random())
+		g.bark(Fresh.of(["Full. And one for ME.", "Black. Like my COAT.", "That's hot. That's HOT. That's perfect."]))
 
 	func nail() -> void:
 		if boards >= 8:

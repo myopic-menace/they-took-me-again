@@ -13,7 +13,6 @@ const WELL := ["A PROFESSIONAL.", "THAT'LL DO. THAT'LL MORE THAN DO.", "I MEANT 
 ## And when it didn't, and he can have another go
 const WORSE := [["NOT MY FINEST WORK", "I had a hair in my eye. It was my OWN hair."], ["THAT WAS THE PRACTICE ONE", "Everybody gets a practice one. It's in the Constitution."], ["THE WIND GOT IT", "Indoors. I KNOW. That's what makes it suspicious."],
 	["NOBODY SAW THAT", "I've looked round. Nobody saw. We could just... go again."], ["I WAS BEING MODEST", "I didn't want to show off. I'm ready to show off now."], ["IT'S RIGGED", "I can't prove it's rigged. I'd need to have another go."]]
-static var _last := {} # which of each he said last
 
 var bits: Array = [] # [where, how fast, color, how long it's got, what it is, how it's turned, how fast it turns]
 var ups: Array = [] # [where, words, color, size, how long it's been up]
@@ -33,14 +32,6 @@ func _init() -> void:
 
 func _ready() -> void:
 	_home = (get_parent() as Control).position
-
-
-## One of a list, and not the one from last time.
-static func one_of(l: Array, k: String) -> Variant:
-	var i := randi() % l.size()
-	if i == int(_last.get(k, -1)): i = (i + 1) % l.size()
-	_last[k] = i
-	return l[i]
 
 
 ## Bits, flying out of somewhere. `what`: "dot", "hat", "crumb", "star" or "paper".
@@ -71,7 +62,7 @@ func flash(good: bool) -> void:
 ## He's finished, and it went well.
 func fuss(score: float, best: bool) -> void:
 	var all := score >= 0.995
-	said = one_of(PERFECT if all else WELL, "all" if all else "well")
+	said = Fresh.of(PERFECT if all else WELL)
 	under = "Best yet!" if best else ""
 	said_t = 0.001
 	var m: Mini = get_parent()
@@ -164,7 +155,7 @@ static func keep(name_: String, score: float) -> bool:
 
 ## Another go? True if he'd like one.
 static func again(g: Game, name_: String, score: float) -> bool:
-	var l: Array = one_of(WORSE, "worse")
+	var l: Array = Fresh.of(WORSE)
 	var yes := [false]
 	var now := "This time: %d%%." % roundi(score * 100.0)
 	if best(name_) > roundi(score * 100.0): now += "  Best: %d%%." % best(name_)

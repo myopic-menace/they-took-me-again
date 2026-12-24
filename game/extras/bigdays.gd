@@ -464,7 +464,7 @@ func bridge() -> void:
 	b["bridge"] = maxi(was, n)
 	Flyer.tell("bridge", {"n": n})
 	Sound.play("win" if n > was else "good")
-	await talk([["Norb", ["The plank's GONE. They've taken the PLANK.", "I let that one past. He looked like he NEEDED to.", "I held it. For a bit. That's all anybody can say about a BRIDGE."].pick_random()]])
+	await talk([["Norb", Fresh.of(["The plank's GONE. They've taken the PLANK.", "I let that one past. He looked like he NEEDED to.", "I held it. For a bit. That's all anybody can say about a BRIDGE."])]])
 	g.ui.toast("The bridge: %d turned back" % n, "A record. The plank's going to be NAMED after me." if n > was else "Best: %d" % was, UI.AMBER)
 	G.save()
 
@@ -540,7 +540,7 @@ class Duel extends Mini:
 		whose = not me
 		if me: mine += 1
 		else: theirs += 1
-		out = NO.pick_random() if me else HAD.pick_random()
+		out = Fresh.of(NO) if me else Fresh.of(HAD)
 		state = 3
 		clock = 0.95
 		swing = 0.3
@@ -733,7 +733,7 @@ class Soup extends Mini:
 			next = randf_range(1.8, 3.1) - far * 0.6
 			warn = 0.75
 			side = 1.0 if randf() < 0.5 else -1.0
-			said = OW.pick_random()
+			said = Fresh.of(OW)
 			said_t = 1.3
 		for d: Array in drops:
 			d[1].y += 700 * dt

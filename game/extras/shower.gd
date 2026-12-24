@@ -210,7 +210,7 @@ func rematch() -> void:
 	Flyer.tell("tub", {"n": roundi(sum * 100)})
 	Sound.play("win" if sum > was else "good")
 	g.ui.toast("Clean: %d out of 300" % roundi(sum * 100), "My best EVER. Somebody should be told." if sum > was else "Best: %d. I left a bit behind the ears." % roundi(was * 100), UI.AMBER)
-	g.bark(["I SQUEAK. Listen. I squeak!", "I smell of a small pink shell. It's very DIGNIFIED.", "I'm pruney. I've got the hands of a WIZARD.", "I had another idea in there. It's gone. It was about HATS."].pick_random())
+	g.bark(Fresh.of(["I SQUEAK. Listen. I squeak!", "I smell of a small pink shell. It's very DIGNIFIED.", "I'm pruney. I've got the hands of a WIZARD.", "I had another idea in there. It's gone. It was about HATS."]))
 	G.save()
 
 
@@ -461,7 +461,7 @@ class Downwind extends Mini:
 		var was := nose
 		nose = clampf(nose + (0.55 * k if hit else -0.13) * dt + (0.8 * dt if me.distance_to(mom) < 44.0 else 0.0), 0.0, 1.0)
 		if nose > 0.5 and was <= 0.5:
-			said = ["...Is something ON?", "...Walter?", "Hello?"].pick_random()
+			said = Fresh.of(["...Is something ON?", "...Walter?", "Hello?"])
 			said_t = 1.5
 			Sound.play("alert", -6.0)
 		for i in PLATES.size():
@@ -580,7 +580,7 @@ class Knobs extends Mini:
 		draw_circle(a + Vector2(205, 330) + shiver, 58, Color("ecc4aa").lerp(Color("e8583a"), clampf(temp * 2.0 - 1.1, 0, 0.7)).lerp(Color("8ab0e8"), clampf(0.8 - temp * 2.2, 0, 0.6)))
 		draw_arc(a + Vector2(205, 340) + shiver, 48, 0.3, PI - 0.3, 18, Color("6a4a2c"), 18)
 		for x: float in [-20.0, 20.0]: draw_arc(a + Vector2(205 + x, 324) + shiver, 15, 0, TAU, 16, Color("20202a"), 4); draw_circle(a + Vector2(205 + x, 324) + shiver, 4, Color("1c1a1c"))
-		draw_rect(Rect2(a + Vector2(123, 274) + shiver, Vector2(164, 13)), Color("16161a")); draw_rect(Rect2(a + Vector2(155, 226) + shiver, Vector2(100, 50)), Color("26262e"))
+		if not Worn.on(self, a + Vector2(205, 287) + shiver, 164): draw_rect(Rect2(a + Vector2(123, 274) + shiver, Vector2(164, 13)), Color("16161a")); draw_rect(Rect2(a + Vector2(155, 226) + shiver, Vector2(100, 50)), Color("26262e"))
 		draw_colored_polygon(PackedVector2Array([a + Vector2(110, 476), a + Vector2(140, 392), a + Vector2(270, 392), a + Vector2(300, 476)]), Color("ecc4aa"))
 		var g := Rect2(a + Vector2(360, 120), Vector2(480, 54)) # the gauge
 		for i in 48: draw_rect(Rect2(g.position + Vector2(i * 10, 0), Vector2(10, 54)), Color("4a8ae8").lerp(Color("f0f8ff"), i / 24.0) if i < 24 else Color("f0f8ff").lerp(Color("f0583a"), (i - 24) / 24.0))
@@ -711,7 +711,7 @@ class Spray extends Mini:
 				hat -= 1
 				wet += 1
 				safe = 1.6
-				said = HIT.pick_random()
+				said = Fresh.of(HIT)
 				said_t = 1.2
 				Sound.play("splash")
 				if hat <= 0:
@@ -756,8 +756,7 @@ class Spray extends Mini:
 		draw_circle(f + Vector2(0, -61), 14, skin)
 		draw_arc(f + Vector2(0, -59), 11, 0.3, PI - 0.3, 12, Color("6a4a2c"), 6)
 		for z: float in [-5.0, 5.0]: draw_arc(f + Vector2(z, -63), 4, 0, TAU, 10, Color("20202a"), 2)
-		draw_rect(Rect2(f + Vector2(-21, -72), Vector2(42, 5)), Color("16161a"))
-		draw_rect(Rect2(f + Vector2(-13, -86), Vector2(26, 15)), Color("34343e"))
+		if not Worn.on(self, f + Vector2(0, -67), 42): draw_rect(Rect2(f + Vector2(-21, -72), Vector2(42, 5)), Color("16161a")); draw_rect(Rect2(f + Vector2(-13, -86), Vector2(26, 15)), Color("34343e"))
 
 	func _draw() -> void:
 		frame("THE GREAT SHOWER", "%s dodges, %s for small steps. Keep the HAT dry. Three suds, then %s to SCRUB." % [Controls.key("move"), Controls.key("run"), Controls.key("use")])

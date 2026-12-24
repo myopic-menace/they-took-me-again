@@ -68,11 +68,11 @@ static func norb(m: Mini, at: Vector2, k: float, face := 1.0, hat := true, turn 
 	for z: float in [-6.0, 7.0]:
 		m.draw_arc(Vector2(7 * face + z, -110), 6, 0, TAU, 12, Color("20202a"), 2.5)
 		m.draw_circle(Vector2(8 * face + z, -110), 2.2, Color("1c1a1c"))
-	if hat:
+	if hat and not Worn.on(m, Vector2(0, -120), 66):
 		m.draw_rect(Rect2(-33, -126, 66, 6), Color("16161a"))
 		m.draw_rect(Rect2(-20, -146, 40, 21), Color("26262e"))
 		m.draw_rect(Rect2(-20, -132, 40, 6), Color("4a2a5a"))
-	else: m.draw_arc(Vector2(0, -109), 20, PI + 0.5, TAU - 0.5, 12, HAIR, 7)
+	elif not hat: m.draw_arc(Vector2(0, -109), 20, PI + 0.5, TAU - 0.5, 12, HAIR, 7)
 	m.draw_set_transform(Vector2.ZERO)
 
 
@@ -394,7 +394,7 @@ class Tote extends Mini:
 		if hand >= 0 and fits():
 			bits[hand].at = cur
 			Sound.play("thump", -4.0)
-			said = ["It's IN.", "That's coming home with me.", "I don't know what it is. It's MINE.", "Free."].pick_random()
+			said = Fresh.of(["It's IN.", "That's coming home with me.", "I don't know what it is. It's MINE.", "Free."])
 			said_t = 1.4
 			hand = -1
 			if full() == W * H:
@@ -1115,7 +1115,7 @@ class Runway extends Mini:
 		n[2] = 2
 		run = 0
 		crowd = maxf(0.05, crowd - 0.07)
-		said = NO.pick_random()
+		said = Fresh.of(NO)
 		said_t = 0.9
 
 	func _input(e: InputEvent) -> void:

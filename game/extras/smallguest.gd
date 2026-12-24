@@ -175,7 +175,7 @@ static func _leave(g: Game) -> void:
 		G.nerve = minf(1.0, G.nerve + 0.2)
 		if num("rocks") <= 5: G.cred += 1
 	if num("n") == 1: await g.talk([["Mom", "Who was that, sweetie?"], ["Norb", "I thought YOU let him in."], ["Mom", "I thought he was one of yours."]])
-	else: g.bark(["He never wipes his FEET. ...Neither do I.", "He's shorter than last time. Or I'm TALLER.", "I should lock that door. ...I'm not GOING to."].pick_random())
+	else: g.bark(Fresh.of(["He never wipes his FEET. ...Neither do I.", "He's shorter than last time. Or I'm TALLER.", "I should lock that door. ...I'm not GOING to."]))
 	if gift: g.ui.toast("A present" if num("rocks") <= 5 else "Another rock", "It's by the little fridge. It's a rock." if num("rocks") <= 5 else "I've put it with the others. It's a QUARRY.", UI.AMBER)
 	Medals.give(g)
 

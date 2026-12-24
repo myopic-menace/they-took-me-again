@@ -48,7 +48,7 @@ func _deal() -> void:
 	herd(g.place, all)
 	him = (him + 3 + randi() % 9) % all
 	pal = (him + 1 + randi() % (all - 1)) % all if twist == "friend" else -1
-	pal_tell = FRIEND.pick_random()
+	pal_tell = Fresh.of(FRIEND)
 	tell = (TELLS[round_] as Array).pick_random()
 	lines = COWS.duplicate()
 	lines.shuffle()

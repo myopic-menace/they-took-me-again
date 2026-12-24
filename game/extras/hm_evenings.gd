@@ -150,7 +150,7 @@ func each(dt: float, out: bool) -> void:
 				var free := range(HmSits.NOOKS.size()).filter(func(i: int) -> bool: return not sit.want.any(func(o: Dictionary) -> bool: return o.from == "hm_n_%d" % i))
 				q.from = "hm_n_%d" % free.pick_random()
 				Sound.play("rustle")
-				g.ui.bark(g.place.folk["Some Kid"], ["I've MOVED %s.", "Forget where you were looking for %s.", "Intel's old. %s's gone somewhere else."].pick_random() % q.what, Color("ffd080"))
+				g.ui.bark(g.place.folk["Some Kid"], Fresh.of(["I've MOVED %s.", "Forget where you were looking for %s.", "Intel's old. %s's gone somewhere else."]) % q.what, Color("ffd080"))
 				sit.bother = 2.5
 				return
 
@@ -202,12 +202,12 @@ func _walks(dt: float) -> void:
 	still -= dt
 	if still <= 0.0:
 		still = 5.0
-		g.ui.bark(who, ["ZZZ. MOVE ALONG. ZZZ.", "ZZZ. NOTHING TO SEE. MY EYES ARE SHUT.", "ZZZ. LICENSE AND REGISTRATION, COUCH.", "ZZZ. I AM IN THE CORN."].pick_random(), Color("a8c0ff"))
+		g.ui.bark(who, Fresh.of(["ZZZ. MOVE ALONG. ZZZ.", "ZZZ. NOTHING TO SEE. MY EYES ARE SHUT.", "ZZZ. LICENSE AND REGISTRATION, COUCH.", "ZZZ. I AM IN THE CORN."]), Color("a8c0ff"))
 	if who.position.distance_to(g.norb.position) < by(0.8, 1.0) and not g.norb.sneaking:
 		left = by(13.0, 9.0)
 		still = left
 		Sound.play("bonk")
-		g.ui.bark(who, ["I AM AWAKE. I DID IT. WHAT WAS IT.", "WHO PUT THIS HOUSE HERE. WAS IT ME."].pick_random())
+		g.ui.bark(who, Fresh.of(["I AM AWAKE. I DID IT. WHAT WAS IT.", "WHO PUT THIS HOUSE HERE. WAS IT ME."]))
 		sit._again()
 
 
@@ -261,12 +261,12 @@ func stops(q: Dictionary, thing: String) -> bool:
 	if id == "sides" and q.a == q.b and not thing.ends_with("_" + q.get("first", "a")):
 		q.left -= 3.0
 		Sound.play("bonk", -6.0)
-		g.bark(["Wrong Peterson. He'd have been THRILLED. That's the problem.", "No. It's the OTHER one's turn. It says so.", "That's cutting in LINE. In his own HOUSE."].pick_random())
+		g.bark(Fresh.of(["Wrong Peterson. He'd have been THRILLED. That's the problem.", "No. It's the OTHER one's turn. It says so.", "That's cutting in LINE. In his own HOUSE."]))
 		return true
 	if id == "home" and thing.ends_with("_b"):
 		var who: Person = g.place.folk["The Other Peterson"]
 		if who.position.distance_to(g.place.things[thing].at) < 1.5 and den == thing:
-			g.ui.bark(who, ["Oh! Sorry. After you.", "Am I in the way? He always says I'm in the way.", "I was only looking at it."].pick_random(), UI.AMBER)
+			g.ui.bark(who, Fresh.of(["Oh! Sorry. After you.", "Am I in the way? He always says I'm in the way.", "I was only looking at it."]), UI.AMBER)
 			den = ["hm_p_couch_b", "hm_p_tv_b", "hm_p_bed_b"].filter(func(o: String) -> bool: return o != thing).pick_random()
 			left = by(9.0, 7.0)
 			if q.a != q.b: q.pair += 3.0
@@ -282,7 +282,7 @@ func sorts() -> void:
 	var l: Array = m.slice(1)
 	l.shuffle()
 	await Homes.say(sit.s, [["Norb", m[0]]])
-	if l[await Workshop.choose(sit.s, l)] == m[1]: sit.g.bark(["That's them. That's them ALL over.", "Obviously. I'd know that person ANYWHERE.", "In the pile. That's what they get for having a PERSONALITY."].pick_random())
+	if l[await Workshop.choose(sit.s, l)] == m[1]: sit.g.bark(Fresh.of(["That's them. That's them ALL over.", "Obviously. I'd know that person ANYWHERE.", "In the pile. That's what they get for having a PERSONALITY."]))
 	else: _longer("It isn't, is it? It's for %s. I've got to go and get it BACK." % m[1])
 
 
@@ -292,7 +292,7 @@ func turns() -> void:
 	Sound.play("beep")
 	await Homes.say(sit.s, [["Jogging Man", q[0]]])
 	var i := await Workshop.choose(sit.s, ["\"One left, Miles.\"", "\"Two lefts, Miles.\"", "\"Three lefts, Miles.\"", "\"Four lefts, Miles.\""])
-	if i + 1 == q[1]: sit.g.bark(["He's done it. I heard him LEAN.", "That's right. I mean it's LEFT. You know what I mean.", "He says thank you. He's saying it going round a CORNER."].pick_random())
+	if i + 1 == q[1]: sit.g.bark(Fresh.of(["He's done it. I heard him LEAN.", "That's right. I mean it's LEFT. You know what I mean.", "He says thank you. He's saying it going round a CORNER."]))
 	else: _longer("That was %d, wasn't it? He's facing a HEDGE. He says it's a very nice hedge." % q[1])
 
 

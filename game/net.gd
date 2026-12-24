@@ -928,7 +928,7 @@ class Popups extends Mini:
 
 	func spawn() -> void:
 		made += 1
-		stack.append([Vector2(randf_range(40, 420), randf_range(70, 300)), randi() % 4, SAY[randi() % SAY.size()], Color.from_hsv(randf(), 0.5, 0.95), 0.0])
+		stack.append([Vector2(randf_range(40, 420), randf_range(70, 300)), randi() % 4, Fresh.of(SAY), Color.from_hsv(randf(), 0.5, 0.95), 0.0])
 		Sound.play("tick", -4.0)
 
 	func auto() -> void:

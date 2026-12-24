@@ -139,9 +139,9 @@ static func _sit(s: Story, id: String) -> void:
 		var again := await g.play(Board.new({"id": id, "score": score, "won": won, "was": was})) > 0.5
 		if again and not g.robot: continue
 		if above.is_empty() and score > was: g.bark("I beat MOTHER. ...I'll have to tell her. I'll have to tell her GENTLY." if list("beat").size() == 1 else "Mother's second. MOTHER'S SECOND. I feel TERRIBLE. I feel AMAZING.")
-		elif score > was: g.bark(NORB.record.pick_random())
-		elif not above.is_empty() and above[-1][1] - score < above[-1][1] * 0.12: g.bark(NORB.close.pick_random() % (above[-1][1] - score))
-		else: g.bark(NORB["else"].pick_random())
+		elif score > was: g.bark(Fresh.of(NORB.record))
+		elif not above.is_empty() and above[-1][1] - score < above[-1][1] * 0.12: g.bark(Fresh.of(NORB.close) % (above[-1][1] - score))
+		else: g.bark(Fresh.of(NORB["else"]))
 		break
 	G.save()
 
@@ -389,7 +389,7 @@ class Raccoon extends Mini:
 				c[1] = true
 				points += 50
 				Sound.play("item", -8.0)
-				_say(["TRASH!", "Half a burrito. In SPACE.", "Somebody threw this AWAY?", "It's still warm."].pick_random())
+				_say(Fresh.of(["TRASH!", "Half a burrito. In SPACE.", "Somebody threw this AWAY?", "It's still warm."]))
 		cam = lerpf(cam, minf(float(list[on].p.y) - 60.0, cam), 1.0 - exp(-dt * 4.0))
 
 	func _land(i: int) -> void:
@@ -708,7 +708,7 @@ class Pigeon extends Mini:
 					streak += 1
 					points += 100 + 10 * mini(streak, 20)
 					Sound.play("whoosh", -6.0)
-				else: _hurt(["RIGHT IN THE COO.", "THAT WAS MY GOOD EYE.", "FEATHERS. EVERYWHERE."].pick_random())
+				else: _hurt(Fresh.of(["RIGHT IN THE COO.", "THAT WAS MY GOOD EYE.", "FEATHERS. EVERYWHERE."]))
 				if not ended: _rest(0.4)
 			CRUMB:
 				if did != "peck": _rest(0.25)

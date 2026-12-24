@@ -414,7 +414,7 @@ class Commute extends Mini:
 			said = "%.2f seconds. %s" % [held, "RUTHLESS." if held < 0.35 else "That's Ohio." if held < 0.65 else "A bit polite."]
 			roll = 1.0
 		else:
-			said = ["That's not a COLOR here.", "It wasn't green. He's looking in his MIRROR.", "Too soon. Now it's PERSONAL."][randi() % 3]
+			said = Fresh.of(["That's not a COLOR here.", "It wasn't green. He's looking in his MIRROR.", "Too soon. Now it's PERSONAL."])
 		pause = 1.3
 
 	func _draw() -> void:
@@ -445,7 +445,8 @@ class Commute extends Mini:
 			draw_circle(at + Vector2(26, -14), 13, Color("a48cc4"))
 			for x: float in [-6.0, 6.0]: draw_line(at + Vector2(26 + x, -24), at + Vector2(26 + x * 1.6, -48), Color("a48cc4"), 4); draw_circle(at + Vector2(26 + x * 1.6, -50), 6, Color.WHITE); draw_circle(at + Vector2(24 + x * 1.6, -50), 2.5, Color.BLACK)
 		else:
-			draw_circle(at + Vector2(26, -12), 14, Color("ecc4aa")); draw_rect(Rect2(at + Vector2(6, -27), Vector2(40, 4)), Color("33313a")); draw_rect(Rect2(at + Vector2(15, -40), Vector2(23, 14)), Color("33313a"))
+			draw_circle(at + Vector2(26, -12), 14, Color("ecc4aa"))
+			if not Worn.on(self, at + Vector2(26, -23), 40): draw_rect(Rect2(at + Vector2(6, -27), Vector2(40, 4)), Color("33313a")); draw_rect(Rect2(at + Vector2(15, -40), Vector2(23, 14)), Color("33313a"))
 
 
 class Slouch extends Mini:
@@ -516,4 +517,4 @@ class Slouch extends Mini:
 		else:
 			for x: float in [-7.0, 9.0]: draw_circle(head + Vector2(x, -2) * z, 6 * z, Color.WHITE); draw_circle(head + Vector2(x + 1, -1) * z, 2.4 * z, Color.BLACK)
 		draw_circle(head + Vector2(2, 13) * z, 13 * z, Color("8a5a34"))
-		draw_rect(Rect2(head + Vector2(-32, -21) * z, Vector2(64, 6) * z), Color("33313a")); draw_rect(Rect2(head + Vector2(-18, -40) * z, Vector2(36, 21) * z), Color("33313a")); draw_rect(Rect2(head + Vector2(-18, -25) * z, Vector2(36, 5) * z), Color("8a2f36"))
+		if not Worn.on(self, head + Vector2(0, -15) * z, 64 * z): draw_rect(Rect2(head + Vector2(-32, -21) * z, Vector2(64, 6) * z), Color("33313a")); draw_rect(Rect2(head + Vector2(-18, -40) * z, Vector2(36, 21) * z), Color("33313a")); draw_rect(Rect2(head + Vector2(-18, -25) * z, Vector2(36, 5) * z), Color("8a2f36"))

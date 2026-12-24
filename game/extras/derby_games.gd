@@ -92,7 +92,7 @@ static func cart(on: CanvasItem, at: Vector2, c: Dictionary, q := {}, big := 1.7
 	var x := -13.0 if q.get("two", false) else 0.0
 	if not q.get("empty", false):
 		on.draw_rect(Rect2(x - 20, -68 + low, 40, 34), Color("26242a")); on.draw_circle(Vector2(x, -78 + low), 15, Color("6a4a2c")); on.draw_line(Vector2(x, -76 + low), Vector2(x - float(q.get("lean", 0.0)) * 1.2, -52 + low), Color("6a4a2c"), 7)
-		on.draw_rect(Rect2(x - 25, -88 + low, 50, 5), Color("16161a")); on.draw_rect(Rect2(x - 15, -103 + low, 30, 16), Color("26262e")); on.draw_rect(Rect2(x - 15, -92 + low, 30, 5), Color("6a2f36"))
+		if not Worn.on(on, Vector2(x, -83 + low), 50): on.draw_rect(Rect2(x - 25, -88 + low, 50, 5), Color("16161a")); on.draw_rect(Rect2(x - 15, -103 + low, 30, 16), Color("26262e")); on.draw_rect(Rect2(x - 15, -92 + low, 30, 5), Color("6a2f36"))
 	match c.get("tub", "tub"):
 		"trolley":
 			on.draw_rect(Rect2(-32, -48, 64, 32), Color(0.7, 0.75, 0.8, 0.35)); on.draw_rect(Rect2(-34, -52, 68, 6), Color("d8483a"))
@@ -225,12 +225,12 @@ class Run extends Mini:
 			"ramp":
 				air = 0.95
 				Sound.play("whoosh")
-				tell(["I'm FLYING.", "This isn't in the MANUAL.", "Hello, birds."].pick_random())
+				tell(Fresh.of(["I'm FLYING.", "This isn't in the MANUAL.", "Hello, birds."]))
 				return
 			"gravy":
 				boost = 1.5
 				Sound.play("splash")
-				tell(["GRAVY!", "It's LUBRICATED.", "Go go go GRAVY."].pick_random())
+				tell(Fresh.of(["GRAVY!", "It's LUBRICATED.", "Go go go GRAVY."]))
 				return
 			"puddle":
 				slick = 0.9
@@ -242,13 +242,13 @@ class Run extends Mini:
 		shake = 1.0
 		if what == "duck":
 			Sound.play("honk")
-			tell(["SORRY. Sorry. SORRY.", "He's fine! He's FURIOUS!", "He was in the ROAD."].pick_random())
+			tell(Fresh.of(["SORRY. Sorry. SORRY.", "He's fine! He's FURIOUS!", "He was in the ROAD."]))
 		elif what == "cone":
 			Sound.play("bonk")
-			tell(["It was like that ALREADY.", "I'm wearing a cone.", "They JUMP out."].pick_random(), 1.1)
+			tell(Fresh.of(["It was like that ALREADY.", "I'm wearing a cone.", "They JUMP out."]), 1.1)
 		else:
 			Sound.play("thud")
-			tell(["My TEETH.", "That was load bearing.", "Is that my wheel?"].pick_random())
+			tell(Fresh.of(["My TEETH.", "That was load bearing.", "Is that my wheel?"]))
 			left -= DerbyGames.THINGS[what][2]
 			if left < 0:
 				left = 1
@@ -303,7 +303,7 @@ class Run extends Mini:
 			return
 		near[0].nap = 2.4
 		Sound.play("ring", -6.0)
-		tell("Actually, %s" % DerbyGames.ACTUALLY.pick_random(), 2.6)
+		tell("Actually, %s" % Fresh.of(DerbyGames.ACTUALLY), 2.6)
 
 	func _home() -> void:
 		place = rank() if not o.get("slow", false) else 9

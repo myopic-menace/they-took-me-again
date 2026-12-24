@@ -400,7 +400,7 @@ class Tip extends Mini:
 
 	func _release() -> void:
 		var d := tip - float(row[n][1])
-		if absf(d) <= wide(): _mark(true, ["Afternoon.", "Good day.", "Evening."].pick_random())
+		if absf(d) <= wide(): _mark(true, Fresh.of(["Afternoon.", "Good day.", "Evening."]))
 		elif d > 0.0: _mark(false, "M'LADY. ...M'MAILMAN." if n % 2 else "M'LAAAADY.")
 		else: _mark(false, "They didn't even SEE it.")
 
@@ -419,7 +419,7 @@ class Tip extends Mini:
 		ConGames.norb(self, m, 1.5, 1.0, false)
 		var c := m + Vector2(-40, -168)
 		draw_set_transform(c, -tip * 1.15, Vector2.ONE)
-		draw_rect(Rect2(-22, -20 - tip * 26, 118, 12), Color("16161a")); draw_rect(Rect2(4, -78 - tip * 26, 72, 60), Color("2c2c34")); draw_rect(Rect2(4, -32 - tip * 26, 72, 12), Color("5a4a7a"))
+		if not Worn.on(self, Vector2(37, -8 - tip * 26), 118): draw_rect(Rect2(-22, -20 - tip * 26, 118, 12), Color("16161a")); draw_rect(Rect2(4, -78 - tip * 26, 72, 60), Color("2c2c34")); draw_rect(Rect2(4, -32 - tip * 26, 72, 12), Color("5a4a7a"))
 		draw_set_transform(Vector2.ZERO)
 		if n < row.size():
 			var q: Array = row[n]
@@ -654,7 +654,7 @@ class Dinner extends Mini:
 				smile = 0.0
 				catch += 1
 				mood = minf(mood + 0.12, 1.0)
-				_say(["I did it BACK.", "Teeth. I used TEETH.", "A small one. NATURAL."].pick_random())
+				_say(Fresh.of(["I did it BACK.", "Teeth. I used TEETH.", "A small one. NATURAL."]))
 				Sound.play("good", -4.0)
 			elif smile > 0.0: _say("I smiled at the SOUP.")
 
@@ -684,7 +684,7 @@ class Dinner extends Mini:
 		draw_circle(b, 44, Color("f0ece0")); draw_circle(b, 35, Color("c8783a").lerp(Color("8a4a2a"), 1.0 - m[1])); draw_line(b + Vector2(30, -4), b + Vector2(92, -34 + (sin(t * 8) * 12 if on == 1 else 0.0)), Color("a8b0b4"), 7)
 		var h := a + Vector2(690, 316) # the hat's on the seat, and wants to be on his head
 		draw_set_transform(h, (0.5 - m[2]) * 0.9 + (sin(t * 20) * 0.05 if m[2] < 0.3 else 0.0), Vector2.ONE)
-		draw_rect(Rect2(-54, 10, 108, 11), Color("16161a")); draw_rect(Rect2(-33, -36, 66, 48), Color("2c2c34")); draw_rect(Rect2(-33, 0, 66, 10), Color("5a4a7a"))
+		if not Worn.on(self, Vector2(0, 21), 108): draw_rect(Rect2(-54, 10, 108, 11), Color("16161a")); draw_rect(Rect2(-33, -36, 66, 48), Color("2c2c34")); draw_rect(Rect2(-33, 0, 66, 10), Color("5a4a7a"))
 		draw_set_transform(Vector2.ZERO)
 		for i in 3:
 			var r := Rect2(a + Vector2(70 + i * 254, 396), Vector2(232, 66))

@@ -551,7 +551,7 @@ class Filibuster extends Mini:
 		var p := r.position + Vector2(420, 130)
 		var bob := sin(t * 13.0) * 3.0 if hush > 0.0 and good else 0.0
 		draw_circle(p + Vector2(0, 118), 74, Color("2b2a30")); draw_circle(p + Vector2(0, bob), 52, Color("ecc4aa")); draw_circle(p + Vector2(0, 38 + bob), 35, Color("6a4a2c")); draw_circle(p + Vector2(0, 21 + bob), 35, Color("ecc4aa"))
-		draw_rect(Rect2(p + Vector2(-78, -48 + bob), Vector2(156, 12)), Color("2a2830")); draw_rect(Rect2(p + Vector2(-42, -88 + bob), Vector2(84, 42)), Color("2a2830"))
+		if not Worn.on(self, p + Vector2(0, -36 + bob), 156): draw_rect(Rect2(p + Vector2(-78, -48 + bob), Vector2(156, 12)), Color("2a2830")); draw_rect(Rect2(p + Vector2(-42, -88 + bob), Vector2(84, 42)), Color("2a2830"))
 		for sx: float in [-1.0, 1.0]: draw_circle(p + Vector2(sx * 20, -8 + bob), 14, Color("20202a")); draw_circle(p + Vector2(sx * 20, -8 + bob), 11.5, Color.WHITE); draw_circle(p + Vector2(sx * 20 + (at - 1) * 4, -4 + bob), 4, Color.BLACK)
 		draw_circle(p + Vector2(0, 28 + bob), 6 + (absf(sin(t * 14)) * 9 if hush > 0.0 and good else 0.0), Color("5a1a20"))
 		draw_line(p + Vector2(70, 160), p + Vector2(40, 52), Color("8c9296"), 5); draw_circle(p + Vector2(38, 48), 11, Color("3a3a42"))

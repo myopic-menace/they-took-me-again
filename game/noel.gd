@@ -544,7 +544,7 @@ class Awake extends Mini:
 			if what == "sheep":
 				lids = minf(0.98, lids + 0.13)
 				Sound.play("sleep", -8.0)
-				speak(["That WAS a sheep. It's so FLUFFY. It's so...", "Sheep. Soft. Soft sheep. Shheeep.", "No. That's a sheep. They GOT me."].pick_random())
+				speak(Fresh.of(["That WAS a sheep. It's so FLUFFY. It's so...", "Sheep. Soft. Soft sheep. Shheeep.", "No. That's a sheep. They GOT me."]))
 			else:
 				lids = maxf(0.0, lids - 0.3)
 				Sound.play("good", -6.0)
@@ -775,7 +775,7 @@ class Wrap extends Mini:
 
 	func _did(ok: bool) -> void:
 		good.append(ok)
-		said = ["Oh, that's NICE.", "Look at that. Look at that EDGE.", "I should do this for a LIVING."].pick_random() if ok else JOBS[job][1]
+		said = Fresh.of(["Oh, that's NICE.", "Look at that. Look at that EDGE.", "I should do this for a LIVING."]) if ok else JOBS[job][1]
 		Sound.play("item" if ok else "bonk")
 		if ok: poof(area.position + Vector2(440, 330), "", Color("f0ead8"), 14, "paper")
 		pause = 1.0
@@ -891,7 +891,7 @@ class Chimney extends Mini:
 					if was <= q[0] - 26 or stuck > 0.0 or true:
 						y = minf(y, maxf(was, q[0] - 26)) if was < q[0] else was + 26.0 * dt
 						speed = 0.0
-						if said_t < -1.0: speak(["I'm STUCK. This is how it ends. As a CORK.", "Breathe IN. In! There's no more IN!", "It's the tenders. It's ALL the tenders."].pick_random() if absf(x - q[2]) < 40.0 else "The gap's over THERE.")
+						if said_t < -1.0: speak(Fresh.of(["I'm STUCK. This is how it ends. As a CORK.", "Breathe IN. In! There's no more IN!", "It's the tenders. It's ALL the tenders."]) if absf(x - q[2]) < 40.0 else "The gap's over THERE.")
 		for b: Array in bits:
 			if not b[2] and b[0].distance_to(Vector2(x, y)) < 46:
 				b[2] = true
