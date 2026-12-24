@@ -16,10 +16,11 @@ static func _table(m: Kit.Mesher, w: float, d: float, c := WOOD) -> void:
 
 
 static func _shelves(m: Kit.Mesher, w: float, rows: int, c: Color, step := 0.45) -> void:
+	var grain := 0 if c.v > 0.8 else 1
 	m.size = Vector3(w, rows * step + 0.2, 0.42)
-	m.box(Vector3(0, rows * step / 2 + 0.1, -0.18), Vector3(w, rows * step + 0.2, 0.04), c.darkened(0.3), 1)
-	for y in rows: m.box(Vector3(0, 0.16 + y * step, 0), Vector3(w, 0.04, 0.38), c, 1)
-	for x: float in [-w / 2 + 0.02, w / 2 - 0.02]: m.box(Vector3(x, rows * step / 2 + 0.1, 0), Vector3(0.05, rows * step + 0.2, 0.4), c.darkened(0.15), 1)
+	m.box(Vector3(0, rows * step / 2 + 0.1, -0.18), Vector3(w, rows * step + 0.2, 0.04), c.darkened(0.3), grain)
+	for y in rows: m.box(Vector3(0, 0.16 + y * step, 0), Vector3(w, 0.04, 0.38), c, grain)
+	for x: float in [-w / 2 + 0.02, w / 2 - 0.02]: m.box(Vector3(x, rows * step / 2 + 0.1, 0), Vector3(0.05, rows * step + 0.2, 0.4), c.darkened(0.15), grain)
 
 
 static func _wheel(m: Kit.Mesher, at: Vector3, r: float, c := DARK, spokes := 6) -> void:
@@ -28,9 +29,9 @@ static func _wheel(m: Kit.Mesher, at: Vector3, r: float, c := DARK, spokes := 6)
 	for i in spokes: m.bar(at, at + Vector3(cos(TAU * i / spokes), sin(TAU * i / spokes), 0) * r, r * 0.02, STEEL, 0, 0.0, 3)
 
 
-static func _bike(m: Kit.Mesher, at: Vector3, c: Color, k := 1.0) -> void:
-	_wheel(m, at + Vector3(-0.42, 0.33, 0) * k, 0.31 * k)
-	_wheel(m, at + Vector3(0.42, 0.33, 0) * k, 0.31 * k)
+static func _bike(m: Kit.Mesher, at: Vector3, c: Color, k := 1.0, tire := DARK) -> void:
+	_wheel(m, at + Vector3(-0.42, 0.33, 0) * k, 0.31 * k, tire)
+	_wheel(m, at + Vector3(0.42, 0.33, 0) * k, 0.31 * k, tire)
 	for q: Array in [[-0.42, 0.33, -0.12, 0.72], [-0.12, 0.72, 0.3, 0.74], [0.3, 0.74, 0.42, 0.33], [-0.42, 0.33, 0.0, 0.32], [0.0, 0.32, -0.12, 0.72], [0.0, 0.32, 0.3, 0.7], [0.3, 0.74, 0.26, 0.95]]:
 		m.bar(at + Vector3(q[0], q[1], 0) * k, at + Vector3(q[2], q[3], 0) * k, 0.022 * k, c, 0, 0.05, 5)
 	m.box(at + Vector3(-0.15, 0.82, 0) * k, Vector3(0.22, 0.05, 0.1) * k, DARK).bar(at + Vector3(0.26, 0.95, -0.18) * k, at + Vector3(0.26, 0.95, 0.18) * k, 0.018 * k, DARK, 0, 0.0, 5)
@@ -53,7 +54,7 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.light(v.call(0, 1.1, 1.3), Color("e0f8ff"), 0.9, 4.5)
 		"sh_an_top": # a horn that a dog could sit in front of
 			m.size = Vector3.ZERO
-			m.box(v.call(-0.3, 0.3, 0), v.call(1.1, 0.6, 0.6), WOOD, 1).bar(v.call(-0.4, 0.6, 0), v.call(-0.1, 1.2, 0.05), 0.08, BRASS).bar(v.call(-0.1, 1.2, 0.05), v.call(0.75, 1.65, 0.3), 0.1, BRASS, 0, 0.1, 14, 0.62)
+			m.box(v.call(-0.3, 0.3, 0), v.call(1.1, 0.6, 0.6), WOOD, 1).bar(v.call(-0.4, 0.6, 0), v.call(-0.1, 1.2, 0.05), 0.08, BRASS).bar(v.call(-0.1, 1.2, 0.05), v.call(0.75, 1.65, 0.3), 0.1, BRASS, 0, 0.1, 14, 0.62).bar(v.call(0.75, 1.65, 0.3), v.call(0.76, 1.655, 0.304), 0.54, Color("6a4418"), 0, 0.0, 14, 0.54).bar(v.call(0.76, 1.655, 0.304), v.call(0.77, 1.66, 0.308), 0.16, DARK, 0, 0.0, 12, 0.16)
 			m.light(v.call(0, 1.4, 1.2), Color("ffe0a0"), 0.8, 4.5)
 		"sh_cr_top": # an eye, with a lid
 			m.size = Vector3.ZERO
@@ -85,7 +86,7 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.ball(v.call(0, 0.98, 0.12), v.call(0.09, 0.09, 0.04), DARK).light(v.call(0, 1.2, 1.2), Color("ffd0e8"), 0.9, 4.5)
 		"sh_bi_top":
 			m.size = Vector3.ZERO
-			_bike(m, Vector3.ZERO, Color("e8503a"), 2.0)
+			_bike(m, Vector3.ZERO, Color("e8503a"), 2.0, CREAM)
 			m.light(v.call(0, 1.2, 1.3), Color("e8f8ff"), 0.8, 4.5)
 		"sh_ph_top": # a mortar, and what goes in it
 			m.size = Vector3.ZERO
@@ -144,7 +145,7 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			for i in 3: m.box(v.call(-0.84 + i * 0.84, 0.66, 0.285), v.call(0.74, 0.3, 0.02), WOOD.darkened(0.15), 1).ball(v.call(-0.84 + i * 0.84, 0.66, 0.31), v.call(0.03, 0.03, 0.02), BRASS)
 		"sh_gramo":
 			m.size = v.call(0.8, 1.6, 0.7)
-			m.box(v.call(0, 0.4, 0), v.call(0.7, 0.8, 0.6), WOOD.darkened(0.2), 1).box(v.call(0, 0.86, 0), v.call(0.5, 0.14, 0.46), WOOD, 1).cyl(v.call(0, 0.93, 0), 0.2, 0.2, 0.02, DARK, 0, 0.0, 14).bar(v.call(0.1, 0.95, -0.18), v.call(0.1, 1.2, -0.16), 0.03, BRASS).bar(v.call(0.1, 1.2, -0.16), v.call(-0.05, 1.42, 0.22), 0.04, BRASS, 0, 0.08, 12, 0.3)
+			m.box(v.call(0, 0.4, 0), v.call(0.7, 0.8, 0.6), WOOD.darkened(0.2), 1).box(v.call(0, 0.86, 0), v.call(0.5, 0.14, 0.46), WOOD, 1).cyl(v.call(0, 0.93, 0), 0.2, 0.2, 0.02, DARK, 0, 0.0, 14).bar(v.call(0.1, 0.95, -0.18), v.call(0.1, 1.2, -0.16), 0.03, BRASS).bar(v.call(0.1, 1.2, -0.16), v.call(-0.05, 1.42, 0.22), 0.04, BRASS, 0, 0.08, 12, 0.3).bar(v.call(-0.05, 1.42, 0.22), v.call(-0.053, 1.425, 0.23), 0.25, Color("6a4418"), 0, 0.0, 12, 0.25)
 		"sh_chairs":
 			m.size = v.call(1.0, 1.8, 0.8)
 			for i in 3:

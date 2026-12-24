@@ -102,6 +102,7 @@ static func _see_to(p: Place, id: String, here: Vector3) -> void:
 		p.remove(sign)
 		p.put("sh_hours", c.x + 4.3, c.y + D + 0.1, 0, {"open": int(is_open)}, u(sign, "Opening hours", "%s to %s. %s" % [clock(i.hours[0]), clock(i.hours[1]), i.hours[2]], 0.9).merged({"free": true}))
 		p.things[sign]["open"] = is_open
+		p.remove_meta("shops_in")
 		p._find_writing()
 		p.hush(p.inside >= 0)
 	var in_ := is_open or _within(p, id, here)
@@ -120,8 +121,18 @@ static func people(p: Place) -> void:
 	for id: String in p.get_meta("shops"): _see_to(p, id, Vector3.INF if Game.me == null or Game.me.norb == null or Game.me.place != p else Game.me.norb.position)
 
 
+## From inside, the back of the sign on the door would hang in the air where the wall's cut away.
+static func _signs(p: Place) -> void:
+	if p.get_meta("shops_in", -9) == p.inside: return
+	p.set_meta("shops_in", p.inside)
+	for id: String in p.get_meta("shops"):
+		var t: Dictionary = p.things.get("sh_%s_hours" % id, {})
+		if t.has("node") and is_instance_valid(t.node): t.node.visible = p.inside < 0
+
+
 static var _next := 0.0
 static func tick(g: Game, dt: float) -> void:
+	if g.place and g.place.has_meta("shops"): _signs(g.place)
 	_next -= dt
 	if _next > 0.0 or g.place == null or not g.place.has_meta("shops") or g.norb == null or G.hero != "Norb": return
 	_next = 1.0

@@ -14,7 +14,7 @@ static func build(p: Place, id: String, x: int, z: int) -> void:
 		Closed.building(p, "sh_bn", r, BANK.merged({"windows": [[x + 1, z + 8, 0, 2], [x + 7, z + 8, 0, 2], [x + 10, z + 3, 1, 3]], "doors": [[x + 4, z + 8, 0, "sh_bn_door", {"wide": 2, "name": "First Pudding Savings", "c": "4a3a2a", "verb": "Knock",
 			"says": ["\"BANKING HOURS: 10 TO 10:15.\" I got here at 10:16. The blind went DOWN.", "There's a line painted on the sidewalk. \"WAIT HERE.\" I waited. It's a very good LINE.", "It's got a time lock. So does my mother's cookie tin. I respect them both.", "\"YOUR MONEY IS SAFE WITH US.\" I haven't got any in there. So that's one LESS thing."]}]]}))
 		p.put("sh_pillars", x + 5.0, z + 8.35, 0, {}, {"free": true})
-		p.put("board", x + 5.0, z + 8.12, 0, {"t": "FIRST PUDDING SAVINGS", "w": 9.0, "c": "4a5a4a", "tc": "e8d8a0", "px": 0.34, "glow": "ffe8b0"}, {"free": true, "y": 0.55})
+		p.put("board", x + 5.0, z + 8.62, 0, {"t": "FIRST PUDDING SAVINGS", "y": 3.3, "h": 0.5, "w": 9.0, "c": "4a5a4a", "tc": "e8d8a0", "px": 0.34, "glow": "ffe8b0"}, {"free": true})
 	else:
 		Closed.building(p, "sh_cm", r, COMICS.merged({"windows": [[x + 1, z + 8, 0, 3], [x + 7, z + 8, 0, 2]], "doors": [[x + 5, z + 8, 0, "sh_cm_door", {"name": "Issue One", "c": "3a3448", "t": "MOVED", "says": ["\"WE'VE MOVED. SEE US AT THE LONGEST BOX, IN UPPER PUDDING.\" It's the same three guys. They've just got a longer BOX.",
 			"There's one comic left in the window. The sun's gotten to it. He used to be RED.", "\"ISSUE ONE.\" It shut after issue one. That's what they CALLED it. Nobody can say they weren't warned."]}]]}))

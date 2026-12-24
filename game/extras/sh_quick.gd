@@ -11,7 +11,7 @@ const LOOKS := {
 	"Irma": {"skin": "ecc8b0", "hair": "e0dce0", "hair_style": "curlers", "top": "e8c860", "pat": 16, "legs": "8a7a6a", "tall": 0.84},
 	"Tilda": {"skin": "f0ccb0", "hair": "9a4a2a", "hair_style": "short", "top": "7a5a40", "pat": 13, "legs": "4a4038", "glasses": "8a6a3a", "tall": 0.98},
 	"Ramona": {"skin": "c09070", "hair": "2a1e22", "hair_style": "long", "top": "6a4a9a", "legs": "3a2a4a", "tall": 1.0},
-	"Roscoe": {"skin": "e0a088", "hair": "6a4430", "hair_style": "short", "beard": "full", "top": "b8303a", "legs": "3a3a44", "tie": "e8c040", "hat": "partyfedora", "belly": 0.6, "tall": 1.1},
+	"Roscoe": {"skin": "e0a088", "hair": "6a4430", "hair_style": "short", "beard": "full", "top": "b8303a", "legs": "3a3a44", "tie": "e8c040", "hat": "crown", "belly": 0.6, "tall": 1.1},
 	"Quincy": {"skin": "7a5040", "hair": "2a2024", "hair_style": "none", "top": "8a8f98", "legs": "6a6f78", "tie": "3a4a6a", "tall": 1.02},
 	"Edith": {"skin": "ecc8b0", "hair": "f0f0f0", "hair_style": "short", "top": "5a6a3a", "pat": 14, "legs": "4a5030", "wide": 1.12, "tall": 0.82},
 	"Mabel": {"skin": "f4c8b0", "hair": "e8c870", "hair_style": "pony", "top": "4a7ac0", "sleeves": "f8f0f0", "legs": "4a7ac0", "belly": 0.4, "tall": 0.95},
