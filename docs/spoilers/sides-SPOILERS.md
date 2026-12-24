@@ -17,3 +17,15 @@ two wrong doors (one on Gentle) he works out which way it is, and how far.
 It's been going around since October 1994, never once empty. It's Mom's. She made it for a neighbor with a bad back, the week Dad
 went out for solder. He gives it back, not empty (three ways), and she sends it straight out again. From then on it's on somebody's
 step, a different one every fifteen minutes.
+
+## 2. Somebody's Painting The Hydrants (sd_hydrants.gd)
+Six hydrants painted as a duck, a bee, an astronaut, a cat, a penguin and the Sheriff, all within a few minutes of home. The paint on
+the road goes toward the nearest one he hasn't seen. Each is a dot on his map. The sixth opens the map, and the dots are a face with
+one eye. The other eye goes on the plain hydrant on Butter Street, and nobody says so unless he's slow (45 seconds on Gentle, else 110).
+
+He waits there till dark. It's Gladys, 91, the whole fire department. Tansy, 11, on Biscuit Street, came off a trampoline and has eight
+weeks in bed by the window. Asked what she could see from it, she said "hydrants". Gladys's hand is stiff, so he paints the last (three to
+pick from). In the morning he tells her "the Department" did it. She keeps a log, and he's in it. After that she has reports for
+him, two knocks in three. The dots stay on his map, and the hydrants stay painted.
+
+The places only make a face on his map, which is seen from the corner. The robot checks that they still do.
