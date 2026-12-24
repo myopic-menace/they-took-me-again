@@ -174,7 +174,7 @@ class Form extends Mini:
 		elif e.is_action_pressed("g_pause"): # on a controller that's how you say you're done
 			side = 2
 			at_ = 2
-			said = "Ready? Then sign it. %s." % Controls.key("use")
+			said = "Ready? Then sign it. %s" % Controls.key("use")
 		elif e.is_action_pressed("g_back"):
 			if not got.is_empty() and not _sure:
 				_sure = true

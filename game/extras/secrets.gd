@@ -386,7 +386,7 @@ class Book extends Mini:
 		elif e.is_action_pressed("g_use"):
 			if tell: say_it()
 			else: end()
-		elif not tell and (e.is_action_pressed("g_next") or e.is_action_pressed("g_right") or e.is_action_pressed("g_left")):
+		elif not tell and (e.is_action_pressed("g_next") or e.is_action_pressed("g_prev") or e.is_action_pressed("g_right") or e.is_action_pressed("g_left")):
 			flip = true
 			end()
 		elif e.is_action_pressed("g_back") or e.is_action_pressed("g_board"): end()
@@ -409,8 +409,10 @@ class Book extends Mini:
 
 	func _draw() -> void:
 		var tell: bool = o.has("tell")
-		var u := Controls.key("use")
-		frame("", "%s says it to their face. %s thinks about it." % [u, Controls.key("back")] if tell else "Up and down: somebody else. Left or right turns to The Files. %s closes." % Controls.key("back"))
+		corner = false # the paper goes all the way up
+		frame("", "")
+		if tell: text(area.position + Vector2(22, 525), "%s Say it to their face" % Controls.key("use"), 21, UI.TEXT)
+		out_at(("%s Files     " % Controls.key("next") if sides[1] != "" and not tell else "") + "%s %s" % [Controls.key("back"), "Think about it" if tell else "Close"], area.end - Vector2(22, 15))
 		var ink := Color("2a2a3a")
 		var red := Color("a83028")
 		var paper := Rect2(area.position + Vector2(10, 10), Vector2(860, 488))

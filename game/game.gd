@@ -686,7 +686,7 @@ func play(m: Mini) -> float:
 	if not robot and not is_page(m): m.hold_on(0.7)
 	ui.over.add_child(m)
 	ui.way_out.visible = not is_page(m)
-	ui.way_out.text = "%s: a breather, or skip this" % Controls.key("pause")
+	ui.way_out.text = Controls.tidy("%s: a breather, or skip this" % Controls.key("pause"))
 	if not robot and not is_page(m) and not G.did("stuck_tip"): _stuck(m)
 	if robot and _robot.ways and not is_page(m): _robot.way_out(m)
 	elif robot:
@@ -745,6 +745,11 @@ static func leave(code := 0) -> void:
 func papers(which: String) -> void:
 	while true:
 		var m: Mini = Mini.Board.new() if which == "board" else Petty.Book.new() if which == "book" else Secrets.Book.new() if which == "secrets" else Dossier.Page.new() if which == "people" else Cases.Files.new()
+		var all := ["files", "people", "board"].filter(func(k: String) -> bool: return G.did("files") if k == "files" else k == "board" or Dossier.on())
+		var called := {"files": "Files", "people": "Dossier", "board": "Board"}
+		if which in ["book", "secrets"]: m.sides = ["", "Files"]
+		elif all.size() == 2: m.sides = ["", called[all[1 - all.find(which)]]]
+		elif all.size() > 2: m.sides = [called[all[posmod(all.find(which) - 1, all.size())]], called[all[posmod(all.find(which) + 1, all.size())]]]
 		await play(m)
 		if m is Dossier.Page and not m.way.is_empty():
 			await Dossier.visit(m.way)
@@ -755,9 +760,7 @@ func papers(which: String) -> void:
 		if not m.flip:
 			return
 		if which in ["book", "secrets"]: which = "files"
-		else:
-			var all := ["files", "people", "board"].filter(func(k: String) -> bool: return G.did("files") if k == "files" else k == "board" or Dossier.on())
-			which = all[posmod(all.find(which) + m.leaf, all.size())]
+		else: which = all[posmod(all.find(which) + m.leaf, all.size())]
 
 
 ## Skipping the walk is for when he's only walking: not on a mission, and not with somebody after him.
@@ -1276,17 +1279,21 @@ func _process(dt: float) -> void:
 	var on_case := Track.on_case()
 	ui.target_case = story.target(c) if c != "" and not Otherwise.lost(self) else null
 	ui.case_line(Track.title(G.follow) + ("   " + Cases.tally(G.follow) if Cases.clues(G.follow).y > 0 else "") if on_case or Track.waiting() else "", story.case_hint(G.follow) if on_case or Track.waiting() else "")
-	ui.tracking(Track.kind(G.follow if on_case else Track.STORY) if Track.here() else "", ("%s: the notebook" if Track.book() else "%s to change") % Controls.key("board") if Track.choice() and Hints.wanted("track", self) else "", on_case, story.now.get("only_case", "") == "" or not on_case)
+	ui.tracking(Track.kind(G.follow if on_case else Track.STORY) if Track.here() else "", ("%s The notebook" if Track.book() else "%s Change") % Controls.key("board") if Track.choice() and Hints.wanted("track", self) else "", on_case, story.now.get("only_case", "") == "" or not on_case)
 	var hh := int(hour) % 24
 	ui.clock.text = "%d:%02d %s" % [(hh + 11) % 12 + 1, int(fmod(hour, 1.0) * 60), "AM" if hh < 12 else "PM"] if place.sky and place.key not in ["home", "hill", "lake", "fair"] or place.key == "basement" else {"home": "HALF PAST GOO", "moon": "STILL THURSDAY", "mall": "ALWAYS NOON", "hill": "LATE", "lake": "BUG O'CLOCK", "fair": "TENDER O'CLOCK", "office": "OFFICE HOURS", "plant": "TOUR TIME", "airport": "NOW BOARDING", "sim": "12:00 12:00", "noir": "8:14, STILL", "lint": "LAUNDRY DAY", "dream": "ZZZ O'CLOCK", "school": "PAST THE BELL", "under": "3:33 AM", "zib": "HALF PAST GOO", "con": "HUMAN O'CLOCK"}.get(place.key, Extras.table("PLACES").get(place.key, {}).get("clock", "??:??"))
 	if busy == 0 and ui.over.get_child_count() == 0:
 		Hints.tick(self, dt)
-		var bits := Hints.line(self)
-		if bits != "": ui.hints.text = bits
-		ui.hints.modulate.a = move_toward(ui.hints.modulate.a, 1.0 if bits != "" else 0.0, dt * 3.0)
+		var bit := Hints.one(self, dt)
+		if bit != "" and ui.hints.text != bit:
+			ui.hints.text = bit
+			ui.hint_box.reset_size()
+		ui.hint_box.modulate.a = move_toward(ui.hint_box.modulate.a, 1.0 if bit != "" else 0.0, dt * 4.0)
+		var feet := stage.to_screen(norb.position) + Vector2(-ui.hint_box.size.x / 2, 22)
+		ui.hint_box.position = feet.clamp(Vector2(8, 8), size - ui.hint_box.size - Vector2(8, 8)).round()
 	else:
 		ui.hints.text = ""
-		ui.hints.modulate.a = 0.0
+		ui.hint_box.modulate.a = 0.0
 
 
 var _going := Vector3.ZERO # he takes a moment to get up to speed, and another to stop

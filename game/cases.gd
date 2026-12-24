@@ -1002,7 +1002,7 @@ class Files extends Mini:
 		elif e.is_action_pressed("g_use"):
 			get_viewport().set_input_as_handled()
 			choose()
-		elif e.is_action_pressed("g_next") or e.is_action_pressed("g_right") or e.is_action_pressed("g_left"):
+		elif e.is_action_pressed("g_next") or e.is_action_pressed("g_prev") or e.is_action_pressed("g_right") or e.is_action_pressed("g_left"):
 			flip = true
 			leaf = 1 if e.is_action_pressed("g_next") or e.is_action_pressed("g_right") else -1
 			get_viewport().set_input_as_handled()
@@ -1044,7 +1044,8 @@ class Files extends Mini:
 	func _shut(id: String) -> bool: return id != Track.STORY and Cases.next(id).is_empty()
 
 	func _draw() -> void:
-		frame("THE BASEMENT FILES", "%s picks what to track. Right turns to The Dossier, left to The Board. %s closes." % [Controls.key("use"), Controls.key("back")])
+		frame("THE BASEMENT FILES", "")
+		folder()
 		var l := ids()
 		if l.is_empty(): # just a town, on a quiet day
 			middle(area.get_center() + Vector2(0, -14), "Nothing's open. Nothing's even AJAR.", 26, UI.TEXT)

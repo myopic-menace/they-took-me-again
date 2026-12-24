@@ -43,6 +43,7 @@ var _loud := 0.0 # how worked up this line is, from nothing to one
 var _pop := 0.0
 var moods: VBoxContainer
 var hints: Label
+var hint_box: PanelContainer # one button and a word, under his feet
 var warning: Label
 var clock: Label
 var way_out: Label # what to press to leave a small game, for as long as there's one on
@@ -159,11 +160,16 @@ func _ready() -> void:
 	warning.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9))
 	warning.add_theme_constant_override("shadow_outline_size", 8)
 	_place(warning, [0, 0, 1, 0], [0, 92, 0, 132])
-	hints = words("", 19, Color("d2d8cf"))
-	hints.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	hints.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9)) # it's often over a sunny pavement
-	hints.add_theme_constant_override("outline_size", 7)
-	_place(hints, [0, 1, 1, 1], [0, -38, 0, -10])
+	hint_box = panel(Color(0.045, 0.045, 0.055, 0.86), Color(GREEN, 0.5), 5)
+	var round_: StyleBoxFlat = hint_box.get_theme_stylebox("panel")
+	round_.set_corner_radius_all(24)
+	round_.content_margin_left = 14
+	round_.content_margin_right = 16
+	hint_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hints = words("", 23, TEXT)
+	hint_box.add_child(hints)
+	add_child(hint_box)
+	hint_box.modulate.a = 0.0
 	prompt = panel(Color(0.03, 0.03, 0.04, 0.86), Color(0.54, 1.0, 0.78, 0.6), 7)
 	prompt_label = words("", 21)
 	prompt.add_child(prompt_label)

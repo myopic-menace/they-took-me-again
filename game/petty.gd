@@ -477,7 +477,7 @@ class Book extends Mini:
 		elif e.is_action_pressed("g_use"):
 			get_viewport().set_input_as_handled()
 			choose()
-		elif not o.get("tell", false) and (e.is_action_pressed("g_next") or e.is_action_pressed("g_right") or e.is_action_pressed("g_left")):
+		elif not o.get("tell", false) and (e.is_action_pressed("g_next") or e.is_action_pressed("g_prev") or e.is_action_pressed("g_right") or e.is_action_pressed("g_left")):
 			flip = true
 			get_viewport().set_input_as_handled()
 			end()
@@ -508,7 +508,9 @@ class Book extends Mini:
 	func _draw() -> void:
 		var tell: bool = o.get("tell", false)
 		var c: Dictionary = G.petty.now
-		frame("", "%s names them to the Sheriff. %s goes back." % [Controls.key("use"), Controls.key("back")] if tell else "%s crosses somebody out. Left or right turns to The Files. %s closes." % [Controls.key("use"), Controls.key("back")])
+		corner = false # the paper goes all the way up
+		frame("", "")
+		out_at(("%s Files     " % Controls.key("next") if sides[1] != "" and not tell else "") + "%s %s" % [Controls.key("back"), "Go back" if tell else "Close"], area.end - Vector2(22, 15))
 		var paper := Rect2(area.position + Vector2(10, 10), Vector2(860, 488))
 		draw_rect(paper, Color("f0ecd8"))
 		for i in 13: draw_line(Vector2(paper.position.x, paper.position.y + 46 + i * 34), Vector2(paper.end.x, paper.position.y + 46 + i * 34), Color("b8c8d8", 0.35))
@@ -530,7 +532,10 @@ class Book extends Mini:
 			var r := row(i)
 			var who: String = l[i]
 			var out: bool = who in c.out
-			if i == at_: draw_rect(r, Color("ffe08a", 0.65))
+			if i == at_:
+				draw_rect(r, Color("ffe08a", 0.65))
+				var does := "%s %s" % [Controls.key("use"), "Name them" if tell else "Put back" if out else "Cross out"]
+				text(r.position + Vector2(832 - Kit.ui.get_string_size(does, HORIZONTAL_ALIGNMENT_LEFT, -1, 19).x, 28), does, 19, ink)
 			var col := Color(ink, 0.38) if out else ink
 			text(r.position + Vector2(6, 28), who, 22 if who != "Mrs. Hendershot" else 20, col, Kit.bold)
 			if who == Petty.NOBODY_FITS:
