@@ -98,6 +98,7 @@ func _ready() -> void:
 			cases = true
 		if a.begins_with("--sweep"): # every stop of every case, from every step of the story. --sweep=2/4 does a quarter of it
 			_sweep.call_deferred(a.get_slice("=", 1) if "=" in a else "1/1")
+		if a == "--lost": _lost.call_deferred()
 		if a.begins_with("--in="): # --in=hill,under films only there
 			where = a.get_slice("=", 1).split(",")
 		if a.begins_with("--stops"): # with --film: one picture at every stop of every case. --stops=2/4 for a quarter
@@ -295,6 +296,62 @@ func _sweep(share: String) -> void:
 		return
 	print("ROBOT DONE")
 	Game.leave()
+
+
+## Wherever a bus or a road can take him in the middle of something, there must be a way back to it.
+func _lost() -> void:
+	set_process(false)
+	while g.busy > 0 or g.norb == null or g.story._busy_enter: await get_tree().process_frame
+	var bad := 0
+	var tried := 0
+	for s: Dictionary in g.story.steps:
+		if s.get("hero", "Norb") != "Norb" or s.has("tick") or s.has("horde"): continue
+		g.story.jump(s.id)
+		if G.step < g.story.index("board"): continue # no bus before that
+		g.story.now = s
+		G.chapter = g.story.chapter()
+		for f: String in s.get("need", []): G.flags.erase(f)
+		G.flags["files"] = true
+		G.flags["diploma"] = true
+		G.follow = ""
+		g.guards.clear()
+		var a: Variant = s.get("at", "")
+		if a is Callable:
+			await g.go(s.place, g.story._door_of(s.place))
+			a = a.call()
+		if a == "": continue
+		var there: String = a.get_slice(":", 0) if ":" in a else s.place
+		if there not in ["pudding", "basement", "farm", "east", "mall", "hill", "lake", "fair", "school", "up_town"]: continue
+
+		for from: String in ["pudding", "farm", "east", "mall", "hill", "lake", "fair", "school", "up_town"]:
+			if from == there: continue
+			await g.go(from, g.story._door_of(from))
+			tried += 1
+			var been := from
+			for hop in 6:
+				if G.place == there: break
+				var to := g.story.goal_id()
+				var was := G.place
+				var waited := 0
+				if g.place.things.has(to): g.story.use(to)
+				while waited < 900 and (g.busy > 0 or waited < 3):
+					await get_tree().process_frame
+					waited += 1
+				if waited == 900: print("LOST? %s: %s in %s never ends" % [s.id, to, was])
+				g.busy = 0
+				if G.place == was: break
+				been += ", " + G.place
+			if g.story.now != s:
+				print("LOST? %s from %s: went on to %s" % [s.id, from, g.story.now.get("id", "")])
+				g.story.now = s
+			elif G.place != there:
+				bad += 1
+				print("LOST %s: no way back to %s: %s, by %s" % [s.id, there, been, g.story.goal_id()])
+	print("LOST: %d ways tried, %d bad" % [tried, bad])
+	if bad > 0: fail("there's no way back")
+	else:
+		print("ROBOT DONE")
+		Game.leave()
 
 
 ## What a player sees as he gets to each stop: the thing, and what the button would do.

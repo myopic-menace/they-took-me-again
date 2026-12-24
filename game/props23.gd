@@ -119,6 +119,8 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 		"fj_beam": # it isn't what he thinks it is
 			m.size = v(0, 0, 0)
 			m.box(v(0, 0.55, 0), v(5.8, 0.035, 0.035), Color("ff2a2a"), 0, 2.4).box(v(0, 0.02, 0), v(5.8, 0.01, 0.12), Color("ff4a3a"), 0, 0.7)
+		"fj_posts": # what it comes out of
+			m.size = v(0, 0, 0)
 			for x: float in [-2.9, 2.9]: m.box(v(x, 0.55, 0), v(0.12, 0.24, 0.2), Color("4a4a54")).ball(v(x, 0.72, 0), v(0.05, 0.05, 0.05), Color("ff4a3a"), 0, 1.5)
 		"fj_plaque":
 			m.size = v(0, 0, 0)
