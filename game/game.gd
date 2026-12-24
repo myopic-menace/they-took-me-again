@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs the game: moves Norb, finds what he can use, keeps the guards honest, and gives the story its verbs.
 
-const VERSION := "0.42.0"
+const VERSION := "0.43.0"
 const ZOOM := {"court": 11.5, "ohioland": 12.5, "museum": 12.5, "quest": 13.0, "airport": 13.0, "sim": 12.5, "noir": 10.5, "lint": 12.0, "plant": 12.5, "basement": 10.0, "noelbase": 10.0, "pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "fair": 14.0, "lanes89": 13.0, "dream": 11.5, "school": 12.5, "noel": 12.5, "noelroof": 13.0, "under": 12.0, "ship": 12.0, "audit": 14.0}
 static var me: Game
 
@@ -36,7 +36,6 @@ var _light_to := 14.0
 var _mood_t := 0.0
 var _idle := 0.0
 var _bounce := 0.0
-var _peek := 0.0
 var _title: Mini
 var _beam: MeshInstance3D
 var _past := false
@@ -177,20 +176,26 @@ func title() -> void:
 	Sound.music("title")
 	_hover(Vector3(15.5, 7.2, 27.5))
 	story.tell("")
-	var rows: Array = []
-	var kept := G.saved()
-	if not kept.is_empty():
-		var mins := int(float(kept.get("seconds", 0.0)) / 60.0)
-		rows.append(["Continue" + ("  (%s in)" % ("%d h %d min" % [mins / 60, mins % 60] if mins >= 60 else "%d min" % mins) if mins > 0 else ""), _continue, 0, "Right where you left it."])
-	rows.append(["New game", _new, 0, "The whole story: Norb, his mother's basement, and a town that's hiding something." + (" Your saved game is kept to one side." if not kept.is_empty() else "")])
-	rows.append(["The Claus File: a Christmas special", _claus, 0, "One snowy night, and a file on Santa. A whole story by itself, about twenty minutes. It has its own save, and spoils nothing."])
-	rows.append(["The Long Morning: stay awake till breakfast", _decaf, 0, "Survival. It's 4 AM, the whole town's asleep on its feet, and all you've got is hot coffee. Three difficulties and a best score. It has its own save."])
-	rows += Extras.rows(self)
-	rows.append(["Settings", func() -> void: settings(), 0, "Sound, how fast people talk, the picture, the buttons, and how hard it is."])
-	rows.append(["Quit", func() -> void: leave(), 0, "The game saves by itself."])
-	_title = TitlePage.new({"rows": rows, "left": true, "shade": 0.0})
+	Saves.move_in()
+	_title = TitlePage.new({"rows": _rows(), "left": true, "shade": 0.0})
 	ui.over.add_child(_title)
 	ui.fade(0.0, 1.0)
+
+
+func _rows() -> Array:
+	var last := Saves.last()
+	if last > 0 and last != Saves.at("story"): Saves.take("story", last)
+	var rows: Array = []
+	if last > 0:
+		var mins := float(G.saved(Saves.file("story", last)).get("seconds", 0.0))
+		rows.append(["Continue" + (": " + Saves.called("story", last) if Saves.all("story").size() > 1 else "") + ("  (%s in)" % Saves.time(mins) if mins >= 60.0 else ""), _continue, 0, "Right where you left it."])
+	rows.append(["New game", _new, 0, "The whole story: Norb, his mother's basement, and a town that's hiding something." + (" It gets a save of its own." if last > 0 else "")])
+	if last > 0: rows.append(["Saved games", func() -> void: Saves.open(self, "story", "SAVED GAMES", _continue, _new), 0, "All of them. One for everybody who plays, or for every time you change your mind."])
+	rows += Extras.rows(self)
+	rows.append(["More to play", more, 0, "The Claus File, The Long Morning and The Long Sit. Three smaller games, each by itself."])
+	rows.append(["Settings", func() -> void: settings(), 0, "Controls, sound, how fast people talk, the picture, and how hard it is."])
+	rows.append(["Quit", func() -> void: leave(), 0, "The game saves by itself."])
+	return rows
 
 
 class TitlePage extends Mini.Menu:
@@ -233,19 +238,42 @@ class TitlePage extends Mini.Menu:
 		text(Vector2(size.x - 80, size.y - 18), Game.VERSION, 19, UI.DIM)
 
 
+## The games beside the story.
+func more() -> void:
+	var l: Array = [["claus", "The Claus File", _claus, "A Christmas special. One snowy night, and a file on Santa. A whole story by itself, about twenty minutes. It spoils nothing."],
+		["decaf", "The Long Morning", _decaf, "Survival. It's 4 AM, the whole town's asleep on its feet, and all you've got is hot coffee. Three difficulties and a best score."]] + Extras.modes(self)
+	var rows: Array = []
+	for q: Array in l: rows.append([q[1], _mode.bind(q[0], q[1], q[2]), 0, q[3]])
+	rows.append(["Back", _shut])
+	ui.over.add_child(Mini.Menu.new({"head": "MORE TO PLAY", "sub": "Each has its own saves. None of them touch the story.", "back": _shut, "rows": rows, "shade": 0.85, "wide": 620}))
+
+
+## One of them: straight in the first time, and then the list of saves.
+func _mode(what: String, head: String, play_: Callable) -> void:
+	var fresh := func() -> void:
+		Saves.take(what, maxi(1, Saves.spare(what)))
+		play_.call()
+	if Saves.all(what).is_empty(): fresh.call()
+	else: Saves.open(self, what, head.to_upper(), play_, fresh)
+
+
+func full() -> void:
+	ui.over.add_child(Mini.Menu.new({"head": "NO ROOM", "sub": "There are %d saves already. Delete one in \"Saved games\" first." % Saves.MOST, "back": _shut, "rows": [["Right", _shut]], "shade": 0.85}))
+
+
 func _new() -> void:
-	if not G.saved().is_empty() and not robot:
-		var shut := _shut
-		var rows: Array = [["Keep my game", shut], ["Start over", func() -> void: _shut(); G.put_by(); _begin_new()]]
-		if not G.old().is_empty():
-			rows.append(["Swap to my old game", func() -> void: _shut(); G.swap_old(); _continue()])
-		var m := Mini.Menu.new({"head": "START OVER?", "sub": "Your saved game is put to one side. You can swap back to it from here.", "back": shut, "rows": rows})
-		ui.over.add_child(m)
-	else:
-		_begin_new()
+	var n := Saves.spare("story") if not robot else 1
+	if n == 0:
+		full()
+		return
+	G.wipe()
+	if not await _form(): # the title's still there, underneath
+		return
+	Saves.take("story", n)
+	_from_title()
 
 
-## One night in December. It's got its own saved game, so it can be played at any time.
+## One night in December.
 func _claus() -> void:
 	story.tell("claus")
 	if G.saved().is_empty() or robot:
@@ -254,7 +282,7 @@ func _claus() -> void:
 	var shut := func() -> void:
 		story.tell("")
 		_shut()
-	ui.over.add_child(Mini.Menu.new({"head": "THE CLAUS FILE", "sub": "He was in the middle of something.", "back": shut, "rows": [["Carry on", func() -> void: _shut(); G.restore(); _from_title()], ["From the start", func() -> void: _shut(); _begin_claus()], ["Not now", shut]]}))
+	ui.over.add_child(Mini.Menu.new({"head": "THE CLAUS FILE", "sub": "He was in the middle of something.", "back": shut, "shade": 0.85, "rows": [["Carry on", func() -> void: G.restore(); _from_title()], ["From the start", func() -> void: _begin_claus()], ["Not now", shut]]}))
 
 
 ## The Decaf Incident, without the story: how long can he stay up?
@@ -262,7 +290,6 @@ func _decaf() -> void:
 	var rows := []
 	for i in 3:
 		rows.append(["%s.  %s" % [Decaf.HARD[i][0], Decaf.HARD[i][1]], func() -> void:
-			_shut()
 			Settings.decaf_hard = i
 			Settings.save()
 			story.tell("decaf")
@@ -270,18 +297,11 @@ func _decaf() -> void:
 			G.looks["hard"] = str(i)
 			_from_title()])
 	rows.append(["Not now", _shut])
-	ui.over.add_child(Mini.Menu.new({"head": "THE LONG MORNING", "sub": "The whole town's asleep on its feet. Breakfast's at nine. Best so far: %d" % Settings.decaf, "back": _shut, "rows": rows, "at": Settings.decaf_hard}))
+	ui.over.add_child(Mini.Menu.new({"head": "THE LONG MORNING", "sub": "The whole town's asleep on its feet. Breakfast's at nine. Best so far: %d" % Saves.best("decaf"), "back": _shut, "rows": rows, "at": Settings.decaf_hard, "shade": 0.85}))
 
 
 func _begin_claus() -> void:
 	G.wipe()
-	_from_title()
-
-
-func _begin_new() -> void:
-	G.wipe()
-	if not await _form(): # the title's still there, underneath
-		return
 	_from_title()
 
 
@@ -296,14 +316,16 @@ func _form() -> bool:
 
 
 func _continue() -> void:
+	Settings.save()
 	G.restore()
 	_from_title()
 
 
 func _from_title() -> void:
-	_title.ended = true
+	Settings.save()
+	for c in ui.over.get_children(): c.ended = true
 	await ui.fade(1.0, 0.6)
-	_title.queue_free()
+	for c in ui.over.get_children(): c.queue_free()
 	_hover(Vector3.INF)
 	begin()
 
@@ -316,7 +338,18 @@ func begin() -> void:
 
 ## Closes the page on top.
 func _shut() -> void:
-	ui.over.get_child(-1).queue_free()
+	_shut_now()
+
+
+## And it's off the pile already, so the next one down is on top.
+func _shut_now() -> void:
+	var m := ui.over.get_child(-1)
+	ui.over.remove_child(m)
+	m.queue_free()
+	if ui.over.get_child_count() > 0 and ui.over.get_child(-1) is TitlePage and G.special == "": # the saves may have changed
+		var t: TitlePage = ui.over.get_child(-1)
+		t.rows = _rows()
+		t.at_ = mini(t.at_, t.rows.size() - 1)
 
 
 func pause() -> void:
@@ -362,6 +395,7 @@ func settings() -> void:
 			Settings.save(), 1]
 	var back := _shut
 	var m := Mini.Menu.new({"head": "SETTINGS", "shade": 0.8, "back": back, "rows": [
+		["Controls", func() -> void: ui.over.add_child(_awake(ButtonsPage.new({"back": _shut}))), 0, "Every button, on a controller and a keyboard. You can move any of them."],
 		pct.call("music", "Music"), pct.call("sound", "Sounds"),
 		[func() -> String: return "People talk: " + ["unhurried", "as they do", "quickly", "all at once"][Settings.reading], func(way: int) -> void: Settings.reading = posmod(Settings.reading + way, 4); Settings.save(), 1, "How fast the words come up."],
 		[func() -> String: return "Run: " + ("one press" if Settings.run_on else "hold the button"), func(_w: int) -> void: Settings.run_on = not Settings.run_on; Settings.save(), 1, "With one press, he runs until he stops walking."],
@@ -371,7 +405,6 @@ func settings() -> void:
 		[func() -> String: return "Smoothness: " + {30: "30 a second (best for the battery)", 40: "40 a second", 45: "45 a second", 60: "60 a second", 0: "all of it"}.get(Settings.speed, "all of it"), func(way: int) -> void: Settings.speed = [0, 60, 45, 40, 30][posmod([0, 60, 45, 40, 30].find(Settings.speed) + way, 5)]; Settings.save(), 1],
 		[func() -> String: return "Challenge: " + Settings.LEVELS[Settings.level][0], func(way: int) -> void: Settings.level = wrapi(Settings.level + way, 0, Settings.LEVELS.size()); Settings.save(), 1, "Small games, sneaking and clocks. Change it whenever you like."],
 		[func() -> String: return "Full screen: " + ("on" if Settings.full else "off"), func(_w: int) -> void: Settings.full = not Settings.full; Settings.save(), 1],
-		["Buttons", func() -> void: ui.over.add_child(_awake(Said.Buttons.new({"back": _shut})))],
 		["Done", back]]})
 	m.process_mode = Node.PROCESS_MODE_ALWAYS
 	ui.over.add_child(m)
@@ -418,6 +451,7 @@ func go(which: String, spot: Variant, turn := 45.0, quick := false) -> void:
 	hold = false
 	ui.banner("", Color.WHITE)
 	norb = Person.make(G.hero, norb_look())
+	norb.show_through()
 	place.add_child(norb)
 	norb.position = place.nearest_free(at)
 	norb.turn(deg_to_rad(turn), true)
@@ -1088,8 +1122,6 @@ func _process(dt: float) -> void:
 		to += norb.facing() * minf(norb.speed, 3.0) * 0.18
 	stage.focus = stage.focus.lerp(to, 1.0 - exp(-dt * 5.0))
 	RenderingServer.global_shader_parameter_set("player_at", norb.position)
-	_peek = move_toward(_peek, 1.0 if place.inside < 0 else 0.0, dt * 4.0)
-	RenderingServer.global_shader_parameter_set("peek", _peek)
 	torch.light_energy = lerpf(torch.light_energy, (3.0 if G.did("torch_on") else 0.0) * (1.0 if sin(Time.get_ticks_msec() * 0.011) > -0.985 else 0.4), 0.3)
 	torch.visible = torch.light_energy > 0.05
 	halo.position = norb.position + Vector3(0, 1.3, 0) + stage.cam.global_basis.z * 1.9

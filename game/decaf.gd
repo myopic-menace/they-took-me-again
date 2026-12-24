@@ -357,10 +357,11 @@ func _over(won: bool) -> void:
 	await g.wait(1.2)
 	await g.ui.fade(1.0, 0.7)
 	var score := n.woken * 10 + int(n.gone / 6.0) + (250 if won else 0)
-	var best: int = Settings.decaf
+	var best := Saves.best("decaf")
 	if score > best:
-		Settings.decaf = score
+		Settings.decaf = maxi(score, Settings.decaf)
 		Settings.save()
+	if not g.robot: Saves.scored("decaf", score)
 	var clock := "%d:%02d AM" % [int(g.hour), int(fmod(g.hour, 1.0) * 60)]
 	var rank: String = ["Pillow", "Snoozer", "Early bird", "Barista", "Percolator", "The Night Manager", "The Bean Himself"][clampi(score / 330, 0, 6)]
 	night.stop()
