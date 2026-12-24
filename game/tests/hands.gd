@@ -347,6 +347,9 @@ func paintings() -> void:
 		check(ResourceLoader.exists("res://art/%s.webp" % id), "the picture of " + id)
 		check(q[6] != "", "his words about " + id)
 		check(Prints.rough(id) != "", "where to look for " + id)
+		check(Atlas.WORLD.any(func(p: Array) -> bool: return p[0] == q[1]), "he can go back for " + id)
+	var home := Prints.LIST.keys().filter(func(id: String) -> bool: return Prints.LIST[id][1] == "basement" or Prints.rough(id).begins_with("Upstairs"))
+	check(home.size() <= 3, "no more than three things to read at home, and there are %d" % home.size())
 	for who: String in Art.FACES:
 		check(Art.face(who, Cast.look(who)) != null, "the face of " + who)
 	for l: Array in Art.VIEWS.values() + [Art.SPOTS.values()]:
