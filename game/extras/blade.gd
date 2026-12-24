@@ -8,7 +8,7 @@ const SPOT := Vector3(22.2, 0, 19.8)
 const NAMES := {"Master Doug": "9ad8a8", "Carol, off camera": "e8b0c8", "Gerald": "7ac87a"}
 const LOOKS := {"Master Doug": {"skin": "e0b090", "hair": "b8b4ac", "hair_style": "long", "beard": "full", "top": "f0ece0", "coat": "e8e0c8", "legs": "8a7a5a", "belly": 0.5, "tall": 1.02}}
 const HATS := [["bl_headband", "The Headband", "It's a towel. Doug says it always was.", "won"]]
-const MEDALS := {"bl_way": ["The Way of the Blade", "I beat a melon. By not. It's hard to explain.", "Watch all of somebody's tapes."], "bl_two": ["Two Car Garage", "There's nothing above it. There's a ROOF above it.", "Practice until the fruit writes to its family."]}
+const MEDALS := {"bl_way": ["The Way of the Blade", "I beat a melon. By not. It's hard to explain.", "Watch all of somebody's tapes."], "bl_rivals": ["Undefeated On This Street", "I bowed eight times. My back's gone. I'd do it AGAIN.", "Beat everybody who turns up with a pool noodle."], "bl_two": ["Two Car Garage", "There's nothing above it. There's a ROOF above it.", "Practice until the fruit writes to its family."]}
 
 ## [the drill, the name of the tape, where the next one is (place, x, z, turn), and what he's told about that]
 const TAPES := [
@@ -26,6 +26,19 @@ const FOES := {
 	"draw2": [["The Pineapple", 0.6, "It came dressed for this.", "pineapple"], ["The Grape", 0.54, "It's small. So was the last man who said that.", "grape"], ["The Coconut", 0.5, "It's done time.", "coconut"]],
 	"practice": [["The Cantaloupe", 0.8, "It's back. It brought a cousin.", "cantaloupe"], ["The Lemon", 0.68, "It's thought about last time.", "lemon"], ["The Pineapple", 0.58, "New haircut.", "pineapple"], ["The Grape", 0.52, "It asked for you.", "grape"], ["The Coconut", 0.46, "It's out on good behavior.", "coconut"]],
 }
+## Once he's seen every tape, they come to him. With pool noodles. Mom's rule.
+## [who, how long they take, what it says, how they look (as in SnackStand.FOLK), how they fight, before, when they lose, when they win]
+## How: "fakes" what they shout, "word" what it says when it's time, "late" the longest wait, "small", "side" (it isn't in the middle), "mute" (no sound), "busy" more fakes
+const RIVALS := [
+	["Kiran", 0.66, "He's filming it. Ironically.", ["", "a87850", "1c1a1e", "mop", "4a7ab8"], {"fakes": ["WAIT.", "HANG ON.", "NO WAY.", "DUDE."]}, "I'm only here because the store's dead.", "I dropped my phone. That's why. That's the ONLY why.", "Did I just win? At YOUR thing?"],
+	["Wanda", 0.62, "She's carried nine plates in one hand.", ["", "e8b898", "c86a3a", "bun", "e87a9a"], {"fakes": ["ORDER UP!", "TABLE SIX!", "COFFEE?", "HOT, HOT!"], "busy": true}, "I've got twenty minutes, sugar. I'll give you two.", "Well, I'll be. You're quicker than you eat.", "Oh, hon. I've been dodging a fryer since '88."],
+	["Gus", 0.6, "He doesn't hurry. The corn doesn't hurry.", ["", "c89070", "d8d4cc", "cap", "8a4a3a"], {"fakes": ["HM.", "RAIN.", "NOPE."], "late": 9.5}, "I'll wait.", "Hm. Didn't see that coming. Saw it going.", "You've got to let it ripen, son."],
+	["Sheriff Buckley", 0.56, "Fastest hands in the county. It's a small county.", ["", "d8a888", "8a6a4a", "hat", "a88a58"], {"fakes": ["FREEZE!", "HANDS UP!", "AT EASE.", "SWAMP GAS."], "word": "GO AHEAD"}, "I'm off duty. The noodle's on duty. When I say 'go ahead', son, you go ahead.", "I'll have to write that up. I'll leave me out of it.", "That's the long arm of the noodle."],
+	["Town Mime", 0.6, "He hasn't said a word. He's got a lot to say.", ["", "f4f0ec", "1c1a1e", "flat", "e8e8ec"], {"fakes": ["(A WALL.)", "(A ROPE.)", "(WIND.)"], "mute": true, "word": "!"}, "...", "(He's in a box. He's put himself in a box.)", "(He's leaning on nothing. He's leaning on it SMUGLY.)"],
+	["Ms. Quill", 0.56, "Quiet, please.", ["", "e8d0b8", "b8b4ac", "bun", "6a5a7a"], {"fakes": ["shh.", "overdue.", "not yet, mr. plunkett."], "small": true, "word": "now, please"}, "I shall say it once, Mr. Plunkett. In my inside voice.", "I have never been outdrawn. I've been outshouted.", "You were listening for something louder. People do."],
+	["Regular Steve", 0.52, "HE HAS READ ABOUT FIGHTING.", ["", "e8c8a8", "4a3a2a", "flat", "c8b48a"], {"fakes": ["NOW-ISH.", "N0T YET.", "KNOW.", "NOON.", "NEW."], "side": true, "busy": true}, "I WILL STRIKE YOU WITH THE FOAM OF FRIENDSHIP.", "MY FOAM IS BENT. IS MY FOAM ALL RIGHT.", "I HAVE DEFEATED THE HOST. IS THERE CAKE."],
+	["Mom", 0.47, "She's got the washing under one arm.", ["", "e8b898", "a8a09a", "curls", "c87a8a"], {"fakes": ["DINNER!", "SHOES!", "IS THAT CLEAN?", "NORBERT.", "SOCKS!"], "busy": true, "late": 7.0}, "Oh, is it my turn? Hold the pegs, hon.", "Well done, sweetie. Now wash that. It's been on the GROUND.", "I raised you, hon. I know when you're going to do things."],
+]
 const RANKS := [[0, "Person With Sword"], [8, "Fruit Acquaintance"], [14, "Junior Carport"], [20, "Carport"], [26, "Senior Carport"], [32, "Two Car Garage"]]
 
 
@@ -35,7 +48,6 @@ static func box() -> Dictionary:
 
 ## A number for how hard he likes it. The hobbies all ask here.
 static func by(gentle: float, regular: float) -> float:
-	if Settings.has_method("by"): return Settings.call("by", gentle, regular)
 	return Settings.by(gentle, regular)
 
 
@@ -45,6 +57,10 @@ static func ready() -> bool:
 
 static func done() -> int:
 	return int(box().get("done", 0))
+
+
+static func beaten() -> int:
+	return int(box().get("rivals", 0))
 
 
 static func has_tape(k: int) -> bool:
@@ -138,7 +154,10 @@ static func wants(id: String) -> bool:
 
 
 static func medal(id: String) -> bool:
-	return box().get("master", false) if id == "bl_way" else id == "bl_two" and rank() == RANKS[-1][1]
+	match id:
+		"bl_way": return box().get("master", false)
+		"bl_rivals": return beaten() >= RIVALS.size()
+	return id == "bl_two" and rank() == RANKS[-1][1]
 
 
 static func hat(which: String, m: Kit.Mesher, y: float) -> bool:
@@ -279,12 +298,17 @@ static func _practice(s: Story) -> void:
 	var l := all.filter(func(q: Array) -> bool: return done() >= q[2])
 	while true:
 		var names: Array = l.map(func(q: Array) -> String: return "%s (%s)" % [q[1], ("best: " + q[3] % best(q[0])) if best(q[0]) > 0 else "never scored"])
+		var rival := done() >= TAPES.size()
+		if rival: names.append("Take on %s" % RIVALS[beaten()][0] if beaten() < RIVALS.size() else "Take on all eight, one after the other%s" % ("" if best("gauntlet") == 0 else " (best: %d)" % best("gauntlet")))
 		names.append("(Bow, and leave)")
 		g.lock()
 		await g.say("Norb", "Rank: %s. What does the blade want today?" % rank())
 		var i := await g.ask(names)
 		g.hush()
 		g.loose()
+		if rival and i == l.size():
+			await _rival(s)
+			return
 		if i >= l.size() or i < 0: return
 		var was := best(l[i][0])
 		var old := rank()
@@ -298,6 +322,37 @@ static func _practice(s: Story) -> void:
 			g.ui.toast("New rank: " + rank(), "There's no certificate. He's making one.", Color("ffd27a"))
 		G.save()
 		if g.robot: return
+
+
+## The next one along. Or, when he's beaten them all, the lot of them, till he's lost three.
+static func _rival(s: Story) -> void:
+	var g := s.g
+	var k := beaten()
+	if k >= RIVALS.size():
+		var l: Array = RIVALS.duplicate()
+		l.shuffle()
+		var m := Duel.new({"foes": l, "title": "THE WHOLE STREET"})
+		await g.play(m)
+		var was := best("gauntlet")
+		_keep("gauntlet", m.won)
+		if m.won == l.size(): g.bark("ALL of them. In a ROW. I'm going to need a sit down, and a statue.")
+		else: g.bark("%d of eight%s. They brought SNACKS. It's hard to focus." % [m.won, ", and that's my best" if m.won > was else ""])
+		G.save()
+		return
+	var q: Array = RIVALS[k]
+	await g.talk([[q[0], q[5]], ["Norb", "Three rounds. Only the NOODLE gets hurt. My mother's WATCHING." if q[0] != "Mom" else "Three rounds. Only the NOODLE gets hurt. It's YOUR rule."]])
+	var m := Duel.new({"foes": [q, q, q], "title": "%s, WITH A NOODLE" % (q[0] as String).to_upper(), "once": true})
+	await g.play(m)
+	if m.won < 2:
+		await g.talk([[q[0], q[7]], ["Norb", "Best of five. ...Best of FIFTY."]])
+		return
+	box()["rivals"] = k + 1
+	Sound.play("win")
+	Traits.learn("cardio", 3.0)
+	await g.talk([[q[0], q[6]]])
+	g.ui.toast("Beat %s" % q[0], "%d of %d on the street." % [k + 1, RIVALS.size()] if k + 1 < RIVALS.size() else "That's everybody. There's a rack of bent noodles for the lair.", Color("ffd27a"))
+	if k + 1 == RIVALS.size(): G.points += 3
+	G.save()
 
 
 static func _keep(drill: String, n: int) -> void:
@@ -355,6 +410,12 @@ static func play(which: String) -> Mini:
 
 
 ## Opens the box, finds every tape, watches them all, and then has a go at each drill.
+static func _street(g: Game) -> void:
+	for i in RIVALS.size(): await _rival(g.story)
+	await _rival(g.story)
+	if not medal("bl_rivals") or best("gauntlet") < 3: push_error("ROBOT FAILED the street's still standing")
+
+
 static func robot(g: Game) -> void:
 	await g.go("pudding", "porch")
 	g.ui.fade(0.0, 0.0)
@@ -378,6 +439,7 @@ static func robot(g: Game) -> void:
 		await use(g.story, "bl_tv")
 	g.story.right = -1
 	if not medal("bl_way") or best("draw") == 0: push_error("ROBOT FAILED the Way has no end")
+	await _street(g)
 
 
 # ================================================================ drawing fruit
@@ -691,10 +753,13 @@ class Duel extends Mini:
 
 	func begin() -> void: stand()
 
+	func how(k: String, else_: Variant) -> Variant:
+		return o.foes[n][4].get(k, else_) if o.foes[n].size() > 4 else else_
+
 	func stand() -> void:
 		state = 0
 		clock = -0.9
-		at = randf_range(2.2, 5.5)
+		at = randf_range(2.2, how("late", 5.5))
 		fakes = []
 		if o.get("never", false):
 			at = 1.0e9
@@ -702,8 +767,8 @@ class Duel extends Mini:
 		else:
 			var f := randf_range(0.8, 1.6)
 			while f < at - 0.75:
-				if n > 0 or o.foes.size() > 3: fakes.append(f)
-				f += randf_range(1.0, 1.7)
+				if n > 0 or o.foes.size() > 3 or o.foes[n].size() > 4: fakes.append(f)
+				f += randf_range(1.0, 1.7) * (0.65 if how("busy", false) else 1.0)
 		fake = ""
 		fake_t = 0.0
 
@@ -732,18 +797,25 @@ class Duel extends Mini:
 						end(1.0)
 					else: stand()
 				elif lost >= 3: end(float(won) / o.foes.size())
+				elif o.has("once"): # three rounds, and that's that
+					n += 1
+					early = false
+					if n >= o.foes.size() or lost >= 2:
+						n = mini(n, o.foes.size() - 1)
+						end(float(won) / o.foes.size())
+					else: stand()
 				else: stand()
 			return
 		if state == 0:
 			if not fakes.is_empty() and clock > fakes[0]:
 				fakes.pop_front()
-				fake = "NOW? NO." if o.get("never", false) and fakes.size() == 0 else FAKES.pick_random()
+				fake = "NOW? NO." if o.get("never", false) and fakes.size() == 0 else (how("fakes", FAKES) as Array).pick_random()
 				fake_t = 0.7
-				Sound.play({"HONK.": "honk", "A BIRD.": "hoot"}.get(fake, "pop"), -6.0)
+				if not how("mute", false): Sound.play({"HONK.": "honk", "A BIRD.": "hoot"}.get(fake, "pop"), -6.0)
 			if clock >= at:
 				state = 1
 				took = 0.0
-				Sound.play("alert")
+				if not how("mute", false): Sound.play("alert", -10.0 if how("small", false) else 0.0)
 			elif o.get("never", false) and clock > 12.5: # he's outwaited a melon
 				state = 2
 				ok = true
@@ -754,7 +826,7 @@ class Duel extends Mini:
 			if took > limit():
 				lost += 1
 				ok = false
-				said = ["IT DIDN'T EVEN BLINK.", "THE FRUIT WAS READY.", "YOU'VE BEEN OUTDRAWN BY PRODUCE."][mini(lost - 1, 2)]
+				said = ["IT DIDN'T EVEN BLINK.", "THE FRUIT WAS READY.", "YOU'VE BEEN OUTDRAWN BY PRODUCE."][mini(lost - 1, 2)] if o.foes[n].size() <= 4 else ["BONKED.", "BONKED AGAIN.", "FOAM. RIGHT ON THE NOSE."][mini(lost - 1, 2)]
 				state = 2
 				Sound.play("bonk")
 
@@ -788,7 +860,7 @@ class Duel extends Mini:
 			at = maxf(at, clock + 1.6)
 
 	func _draw() -> void:
-		frame("THE DRAW", "%s: draw. But only when it says NOW." % Controls.key("use"))
+		frame(o.get("title", "THE DRAW"), "%s: draw. But only when it says NOW." % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(24, 56), Vector2(832, 430))
 		Blade.yard(self, r)
 		var foe: Array = o.foes[n]
@@ -796,12 +868,14 @@ class Duel extends Mini:
 		var never: bool = o.get("never", false)
 		Blade.him(self, r.position + Vector2(200 if not cutting or never else 560, 400), 0.06, 0.0 if cutting and not never else 2.5, false, 1.15)
 		var f := r.position + Vector2(640, 300)
-		draw_rect(Rect2(f + Vector2(-46, 52), Vector2(92, 60)), Color("7a5a3a"))
-		draw_rect(Rect2(f + Vector2(-56, 46), Vector2(112, 12)), Color("9a7448"))
-		var big := 54.0 if foe[3] != "grape" else 24.0
-		if foe[3] == "melon": big = 66.0
+		var them := foe.size() > 4
+		if not them: draw_rect(Rect2(f + Vector2(-46, 52), Vector2(92, 60)), Color("7a5a3a"))
+		if not them: draw_rect(Rect2(f + Vector2(-56, 46), Vector2(112, 12)), Color("9a7448"))
+		var big := 24.0 if not them and foe[3] == "grape" else 54.0
+		if not them and foe[3] == "melon": big = 66.0
 		var y := 46.0 - big * 0.92
-		if cutting:
+		if them: _rival(f, foe, cutting)
+		elif cutting:
 			var k := minf(split, 0.9)
 			if never:
 				if split < 0.8: Blade.fruit(self, f + Vector2(split * 110, y + split * split * 60), big, foe[3], 0, 0.0, split * 2.4, 2)
@@ -818,11 +892,36 @@ class Duel extends Mini:
 		for i in 3: draw_circle(r.position + Vector2(24 + i * 26, 72), 8, Color(0.1, 0.1, 0.1, 0.8) if i < lost else Color("ff8a7a"))
 		var c := r.position + Vector2(r.size.x / 2, 130)
 		if state == 1:
-			draw_rect(Rect2(r.position + Vector2(0, 74), Vector2(r.size.x, 84)), Color("8affc8"))
-			middle(c + Vector2(0, 12), "NOW", 70, Color("10201a"), Kit.title)
+			var word: String = how("word", "NOW")
+			var where := c + Vector2(sin(at * 7.0) * 250.0 if how("side", false) else 0.0, 12)
+			if how("small", false):
+				draw_rect(Rect2(where + Vector2(-90, -26), Vector2(180, 38)), Color("8affc8"))
+				middle(where, word, 26, Color("10201a"), Kit.hand)
+			else:
+				draw_rect(Rect2(r.position + Vector2(0, 74), Vector2(r.size.x, 84)) if not how("side", false) else Rect2(where + Vector2(-110, -56), Vector2(220, 74)), Color("8affc8"))
+				middle(where, word, 70, Color("10201a"), Kit.title)
 		elif state == 2: middle(c, said, 40, UI.GREEN if ok else Color("ff8a7a"), Kit.title)
-		elif clock < 0.0: middle(c, "%d of %d. Bow." % [n + 1, o.foes.size()], 36, Color.WHITE, Kit.title)
+		elif clock < 0.0: middle(c, ("Round %d. Bow." % (n + 1)) if o.has("once") else "%d of %d. Bow." % [n + 1, o.foes.size()], 36, Color.WHITE, Kit.title)
 		elif fake_t > 0.0: middle(c + Vector2(sin(n + at) * 90, 0), fake, 38, Color("e8e4d8"), Kit.title)
+
+	## Somebody from down the street, with a pool noodle.
+	func _rival(f: Vector2, foe: Array, cutting: bool) -> void:
+		var top := Color(foe[3][4])
+		var hit := state == 2 and not ok
+		var lean := Vector2(-60 if hit else 0, 0) + Vector2(minf(split, 0.5) * 40, 0) * float(cutting)
+		for x: float in [-13.0, 13.0]: draw_line(f + lean + Vector2(x, 48), f + Vector2(x * 1.5, 112), Color("3a4458"), 17)
+		draw_rect(Rect2(f + lean + Vector2(-31, -20), Vector2(62, 76)), top)
+		SnackStand.bust(self, f + lean + Vector2(0, -42), 1.15, foe[3], -0.6 if cutting else (0.6 if hit else 0.0))
+		var c := [Color("ff7ac8"), Color("5ad8d0"), Color("ffd040"), Color("8ae05a")][absi(hash(foe[0])) % 4] as Color
+		var h := f + lean + Vector2(-34, 6)
+		draw_line(f + lean + Vector2(-24, -8), h, top.darkened(0.2), 13)
+		if cutting:
+			var k := minf(split, 0.9)
+			draw_line(h, h + Vector2(-22, -52), c, 15)
+			draw_line(h + Vector2(-60 - k * 90, -70 + k * k * 210), h + Vector2(-20 - k * 90, -130 + k * k * 250), c, 15)
+			if split < 0.15: draw_line(f + Vector2(-240, 90), f + Vector2(180, -130), Color.WHITE, 7)
+		elif hit: draw_line(h, h + Vector2(-170, 20), c, 15)
+		else: draw_line(h, h + Vector2(-46, -124 + sin(t * 2.0) * 4), c, 15)
 
 
 # ================================================================ the forms
