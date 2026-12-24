@@ -17,7 +17,7 @@ const CASES := {"pie": "donut", "tenders": "drumstick", "fedora": "hat", "pump":
 	"santa": "footprint", "highscore": "television", "solder": "charge", "chain": "locked", "deadair": "broadcast", "squeeze": "dish", "hangup": "broadcast", "human": "visitor", "lane89": "pin", "diploma": "idea", "record": "print", "carton": "eye", "vote": "print", "golden": "drumstick", "smallhat": "hat", "lasttender": "drumstick", "notreal": "television",
 	"airport": "saucer", "dice": "question", "fedorajob": "hat", "tuesday": "toaster", "people": "print", "tenth": "saucer", "forecast": "dish", "ohio": "visitor", "decaf": "charge", "goose": "footprint", "knock": "question", "gator": "slime", "metro": "key", "hoa": "gnome", "lost": "key", "dessie": "eye", "brim": "pyramid", "todd": "footprint", "rustle": "drumstick", "postcard": "saucer",
 	"smallstep": "footprint", "socks": "question", "loaf": "slime", "hatgnome": "gnome", "contest": "drumstick", "butter": "cow", "geese": "camera", "guess": "idea", "spook": "eye", "wheel": "question", "star": "pyramid", "ranch": "pickle", "sniper": "hat", "crunch": "drumstick", "knows": "eye", "gasman": "print", "snooze": "toaster", "shapes": "idea",
-	"crow": "hat", "last": "pin", "tip": "broadcast", "petty": "pin"}
+	"crow": "hat", "last": "pin", "tip": "broadcast", "petty": "pin", "hiding": "pin"}
 
 ## The title screen has four, and they take turns.
 const TITLES := ["curbside", "refrigeration", "sunset", "string"]

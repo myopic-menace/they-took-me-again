@@ -205,11 +205,11 @@ class Page extends Mini:
 		if r[0] in G.owned:
 			said = "\"You've got one, hon. It's in the basement.\""
 			return
-		if G.points < int(r[2]):
+		if G.points < NewTown.price(r[0]):
 			said = "\"Not yet, sweetie. Do a chore.\""
 			Sound.play("bonk", -8.0)
 			return
-		G.points -= int(r[2])
+		G.points -= NewTown.price(r[0])
 		Sound.play("win")
 		if r[4] == "food":
 			G.fizz = 1.0
@@ -249,7 +249,7 @@ class Page extends Mini:
 				draw_rect(r, Color("ffe89a"))
 				draw_rect(r, Color("a83028"), false, 2)
 			text(r.position + Vector2(8, 21), name_, 23, ink.lightened(0.45) if done and not (shop and l[i][4] == "hat") else ink, Kit.hand)
-			var cost: int = int(l[i][2]) if shop else int(l[i].chore)
+			var cost: int = NewTown.price(l[i][0]) if shop else int(l[i].chore)
 			if done:
 				text(r.position + Vector2(300, 21), ("wearing" if G.looks.get("pick", "") == l[i][0] else "owned") if shop else "done!", 21, Color("3a7a3a"), Kit.hand)
 			else:

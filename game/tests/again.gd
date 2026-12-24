@@ -24,6 +24,10 @@ func _ready() -> void:
 		await _pages()
 		Game.leave()
 		return
+	if "--town" in OS.get_cmdline_user_args():
+		await _town()
+		Game.leave()
+		return
 	if "--plus" in OS.get_cmdline_user_args():
 		await _plus()
 		Game.leave()
@@ -231,3 +235,30 @@ func _pages() -> void:
 		await _snap("post_" + id, 0.6)
 		q.end()
 		await get_tree().create_timer(0.2).timeout
+
+
+## Another town: the notebook, the chart's prices, and somebody with something to hide.
+func _town() -> void:
+	G.wipe()
+	g.story.jump("after")
+	G.flags["after_in"] = true
+	G.flags["files"] = true
+	G.place = "pudding"
+	g.begin()
+	await get_tree().create_timer(1.5).timeout
+	NewTown.begin(4321)
+	Secrets.start()
+	var b := Secrets.box()
+	b.got = {"Kiran": [Secrets.find(b.who.Kiran)[2][0], Secrets.find(b.who.Kiran)[2][1]], "Mom": [Secrets.find(b.who.Mom)[2][2]], "Dot": Secrets.find(b.who.Dot)[2].duplicate()}
+	b.out = {"Wanda": "kept"}
+	var m := Secrets.Book.new({})
+	await _page(m, "book", func() -> void: m.at_ = 4)
+	await _page(Secrets.Book.new({"tell": "Mom"}), "tell")
+	await _page(Chores.Page.new({"shop": true}), "chart")
+	G.follow = "hiding"
+	var c := Cases.Files.new()
+	await _page(c, "filed", func() -> void: c.at_ = c.ids().find("hiding"))
+	g.dress("pick", "sc_vault")
+	await g.go("pudding", "kiran", 45.0)
+	g.ui.fade(0.0, 0.0)
+	await _snap("vault", 1.2)
