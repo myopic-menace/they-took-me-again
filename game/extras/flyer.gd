@@ -18,6 +18,11 @@ func _init(story: Story) -> void: s = story
 
 static func box() -> Dictionary: return Extras.box("flyer")
 static func stamps() -> int: return int(box().get("stamps", 0))
+static func left() -> Array:
+	var most := {"derby": 5, "murder": 5, "midnight": 5, "weekender": 5} # hills, murderers, launches and cups
+	var n := 0
+	for k: String in most: n += mini(Derby.firsts().size() if k == "derby" else int(Extras.box(k).get({"murder": "solved", "midnight": "got", "weekender": "cups"}[k], 0)), most[k])
+	return [["Weekend wins", n, 20, "Five hills, five murderers, five midnights and five cups.", "Kiran's van knows some places. Ask him about a bathtub."]]
 static func medal(id: String) -> bool: return stamps() >= (10 if id == "fl_ten" else 25)
 static func opened(k: String) -> bool: return Extras.box(k).get("open", false)
 static func goal() -> Dictionary:
