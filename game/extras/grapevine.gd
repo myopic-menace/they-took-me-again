@@ -86,7 +86,7 @@ static func hello(s: Story, who: String) -> bool:
 	var mine: Array = box().get("did", {}).get(who, [])
 	if helped(who) >= 3 and GIFTS.has(who) and who not in box().get("gave", []):
 		box().get_or_add("gave", []).append(who)
-		await g.talk([[who, GIFTS[who][0]], ["Norb", ["I didn't do it for the money. I'll take the money.", "I'd have done it for nothing. I nearly DID.", "I'm putting this toward something. I don't know what. It's got LIGHTS on it."].pick_random()]])
+		await g.talk([[who, GIFTS[who][0]], ["Norb", Fresh.of(["I didn't do it for the money. I'll take the money.", "I'd have done it for nothing. I nearly DID.", "I'm putting this toward something. I don't know what. It's got LIGHTS on it."])]])
 		G.points += 1
 		Purse.earn(g, GIFTS[who][1], "From %s. For the third time." % who)
 		G.save()
@@ -172,7 +172,7 @@ static func go(g: Game, ev: Dictionary, dt: float) -> void:
 			w.face_to(me)
 			if ev.say <= 0.0 and w.position.distance_to(me) < 9.0 and g.norb.talking <= 0.0:
 				ev.say = 11.0
-				g.bark(["Excuse me! Yoo-hoo!", "Is this Main Street? Is ANYTHING Main Street?", "I've got a map! It's of BELGIUM!"].pick_random(), w)
+				g.bark(Fresh.of(["Excuse me! Yoo-hoo!", "Is this Main Street? Is ANYTHING Main Street?", "I've got a map! It's of BELGIUM!"]), w)
 			if ev.t > ev.limit: _gone(g, "There was a tourist. He asked me the way. I told him it depends what he's DONE.", "He's asked a mailbox. It's more help than I'd have been.")
 		"parade":
 			var lead: Person = ev.walkers[0]
@@ -190,7 +190,7 @@ static func go(g: Game, ev: Dictionary, dt: float) -> void:
 			if on: ev.with += dt
 			if ev.say <= 0.0 and on:
 				ev.say = 4.6
-				g.bark(["Left. Left. The OTHER left.", "I don't know what it's FOR. I've never felt so INCLUDED.", "Wave. You've got to WAVE. Nobody's there. Wave ANYWAY.", "I can hear a tuba. There isn't a tuba. I'm the TUBA."].pick_random())
+				g.bark(Fresh.of(["Left. Left. The OTHER left.", "I don't know what it's FOR. I've never felt so INCLUDED.", "Wave. You've got to WAVE. Nobody's there. Wave ANYWAY.", "I can hear a tuba. There isn't a tuba. I'm the TUBA."]))
 			if ev.with > MARCH:
 				box()["parade"] = num("parade") + 1
 				var n := num("parade")

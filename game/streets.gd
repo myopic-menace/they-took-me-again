@@ -11,11 +11,11 @@ extends RefCounted
 ## taller than about 1.2 goes along the south side of a street. A door with a mat and a lamp can be got into some day. One
 ## without is somebody's, and all he can do is knock.
 
-## How many of the streets are out. 1: Biscuit, Custard and Fork Lane. 2: Noodle and Pickle too. 3: all of it, to the east as well.
+## How many of the streets are out. 0: none, it's the old town. 1: Biscuit, Custard and Fork Lane. 2: Noodle and Pickle too. 3: all of it, to the east as well.
 ## The map's only as big as that. Try 3 to see what's being worked on.
-const STAGE := 1
-const W := 138 if STAGE < 3 else 222
-const D := 142 if STAGE < 2 else 198 if STAGE < 3 else 226
+const STAGE := 0
+const W := 118 if STAGE < 1 else 138 if STAGE < 3 else 222
+const D := 78 if STAGE < 1 else 142 if STAGE < 2 else 198 if STAGE < 3 else 226
 const WALK := Places.WALK
 const ROAD := Places.ROAD
 ## East to west: [name, where the road starts, from x, which stage it comes in]. They go on to the edge of the map. Roads are 4
@@ -27,18 +27,16 @@ const LANES := {"spoon": ["Spoon Lane", 52, 68, 1], "fork": ["Fork Lane", 122, 0
 ## Where the lots are along a street, from the west. The third one on Biscuit Street is "b3". Saucer Street and the new end of
 ## Gravy Boulevard only have the last five, so "s1" is at the eighth of these.
 const ALONG := [3, 19, 35, 59, 74, 89, 104, 130, 145, 160, 186, 202]
-## What's on each: "shop:<its key>", "home" for one he can get into, "green" for no building at all, or "locked".
+## What's on each: "shop:<its key>", "home:<its name>" for one he can get into ("home" is kept for one that isn't picked yet), "green" for no building at all, or "locked".
 const LOTS := {
-	"b1": "locked", "b2": "shop:do", "b3": "home", "b4": "locked", "b5": "shop:hw", "b6": "locked", "b7": "home", "b8": "locked", "b9": "home", "b10": "locked", "b11": "green", "b12": "locked",
-	"c1": "home", "c2": "locked", "c3": "shop:vi", "c4": "green", "c5": "locked", "c6": "shop:fl", "c7": "locked", "c8": "home", "c9": "locked", "c10": "locked", "c11": "home", "c12": "locked",
-	"n1": "locked", "n2": "home", "n3": "shop:th", "n4": "green", "n5": "home", "n6": "locked", "n7": "shop:ck", "n8": "locked", "n9": "home", "n10": "locked", "n11": "locked", "n12": "home",
-	"p1": "home", "p2": "locked", "p3": "green", "p4": "shop:pt", "p5": "locked", "p6": "home", "p7": "shop:mu", "p8": "locked", "p9": "locked", "p10": "home", "p11": "locked", "p12": "locked",
-	"l1": "locked", "l2": "locked", "l3": "home", "l4": "green", "l5": "shop:s9", "l6": "locked", "l7": "home", "l8": "locked", "l9": "shop:s10", "l10": "locked", "l11": "home", "l12": "locked",
-	"s1": "home", "s2": "shop:s11", "s3": "green", "s4": "locked", "s5": "home",
-	"g1": "locked", "g2": "shop:s12", "g3": "home", "g4": "locked", "g5": "green",
+	"b1": "locked", "b2": "locked", "b3": "home:boxes", "b4": "locked", "b5": "locked", "b6": "locked", "b7": "home:lava", "b8": "locked", "b9": "home:plants", "b10": "locked", "b11": "green", "b12": "locked",
+	"c1": "home:table", "c2": "locked", "c3": "locked", "c4": "green", "c5": "locked", "c6": "locked", "c7": "locked", "c8": "home", "c9": "locked", "c10": "locked", "c11": "home", "c12": "locked",
+	"n1": "locked", "n2": "home:lost", "n3": "locked", "n4": "green", "n5": "home:piano", "n6": "locked", "n7": "locked", "n8": "locked", "n9": "home", "n10": "locked", "n11": "locked", "n12": "home",
+	"p1": "home:heat", "p2": "locked", "p3": "green", "p4": "locked", "p5": "locked", "p6": "home:clocks", "p7": "locked", "p8": "locked", "p9": "locked", "p10": "home", "p11": "locked", "p12": "locked",
+	"l1": "locked", "l2": "locked", "l3": "home:show", "l4": "green", "l5": "locked", "l6": "locked", "l7": "home:noises", "l8": "locked", "l9": "shop:s10", "l10": "locked", "l11": "home", "l12": "locked",
+	"s1": "home:hide", "s2": "shop:s11", "s3": "green", "s4": "locked", "s5": "home",
+	"g1": "locked", "g2": "shop:s12", "g3": "home:ball", "g4": "locked", "g5": "green",
 }
-const PAINT := ["9aa58c", "b89a7a", "8a94a8", "c0a888", "a88a8a", "b8b49a", "7f9a98", "c4b0a0", "94889a"]
-const ROOFS := ["5c4640", "4a4a52", "6a5a48", "5a3a38", "44545a"]
 const SIGNS := {
 	"b": ["\"BISCUIT STREET.\" Seven doors. I've got a pin for every one of them. I need more PINS.", "It's called Biscuit Street because of Mr. Biscuit. He sold SHOES."],
 	"c": ["\"CUSTARD STREET.\" There was a vote. It beat \"Second Biscuit Street\" by ONE.", "It's a long street. It's got a bend in it, if you walk it with your eyes shut."],
@@ -71,6 +69,7 @@ static func last() -> int: return D - 20
 
 ## Everything south of Gravy Boulevard and east of Maple Street. places.gd calls it, once the old town's up.
 static func build(p: Place) -> void:
+	if STAGE < 1: return
 	p.ground(118, 36, 8, 8, WALK, 13)
 	p.ground(118, 38, 4, 4, ROAD, 7)
 	for k: String in rows(): p.ground(ROWS[k][2], ROWS[k][1] - 2, W - ROWS[k][2], 8, WALK, 13)
@@ -93,37 +92,7 @@ static func _lot(p: Place, id: String, what: String) -> void:
 	if what == "green": return
 	if what.begins_with("shop:") and ResourceLoader.exists("res://extras/shops.gd"):
 		load("res://extras/shops.gd").call("build", p, what.trim_prefix("shop:"), at.x + 2, at.y + 3)
-	elif not what.begins_with("shop:") and ResourceLoader.exists("res://extras/hs_lots.gd"):
-		load("res://extras/hs_lots.gd").call("lot", p, at.x, at.y, "south", id, {"is": what})
-	else: _plain(p, id, at)
-
-
-## A house with nobody's name on it yet. Solid, with no rooms, so it costs next to nothing.
-static func _plain(p: Place, id: String, at: Vector2i) -> void:
-	var rng := RandomNumberGenerator.new()
-	rng.seed = hash(id) * 31 # or the houses next door come out the same
-	var n := absi(rng.randi() + rng.randi())
-	var ww := 9 + n % 3
-	var dd := 8 + n / 3 % 2
-	var x := at.x + 1 + n / 7 % maxi(1, 13 - ww)
-	var z := at.y + 11 - dd
-	var h := "st_" + id
-	p.house(h, x, z, ww, dd, {"c": PAINT[n / 5 % PAINT.size()], "rc": ROOFS[n / 11 % ROOFS.size()], "p": [9, 9, 2, 8][n / 13 % 4], "chimney": n % 2 == 0})
-	for i in ww:
-		p._edge(x + i, z, 0, h)
-		p._edge(x + i, z + dd, 0, h)
-	for i in dd:
-		p._edge(x, z + i, 1, h)
-		p._edge(x + ww, z + i, 1, h)
-	var door := x + 2 + n / 17 % (ww - 4)
-	p.door(door, z + dd, 0, {"id": "st_d_" + id, "name": "Somebody's front door", "c": ["6a3a32", "3a5a4a", "3a4a6a", "7a6a3a"][n / 19 % 4], "lock": ["I knocked. There's somebody IN there. They're standing as still as I am.", "\"NO SOLICITORS.\" I'm not a solicitor. I'm not even a LAWYER.", "The TV went quiet. We're all being very POLITE about this."][n / 23 % 3]})
-	for i: int in [x + 1, x + ww - 3]:
-		if absi(i - door) > 1 and absi(i + 1 - door) > 1: p.window(i, z + dd, 0, 2)
-	p.window(x + ww, z + 3, 1, 2)
-	p.ground(door, z + dd, 1, 14 - 11, WALK, 13)
-	p.put("mailbox", door + 1.6, at.y + 13.2, 0, {"c": PAINT[n / 29 % PAINT.size()]})
-	p.put("bush", x + 0.6, z + dd + 0.8, 0, {})
-	if n % 3 == 0: p.put("tree", at.x + 12.6, at.y + 2.6, 0, {"n": n % 7})
+	else: HsLots.lot(p, at.x, at.y, "south", id, {"home": what.trim_prefix("home:")} if what.begins_with("home:") else {})
 
 
 ## Lamps, signs, wires, and something green to look at on the other side.
@@ -175,6 +144,7 @@ static func _furnish(p: Place) -> void:
 ## The names, for his map.
 static func notes() -> Array:
 	var l: Array = []
+	if STAGE < 1: return l
 	for k: String in lanes(): l.append([LANES[k][1] + 2, 82 if LANES[k][2] < 60 or k == "spoon" else 54, LANES[k][0]])
 	for k: String in rows():
 		for x: int in [30, 96, 150, 200]:

@@ -797,7 +797,7 @@ class LastOne extends Mini:
 		else: real = randf() < 0.55
 		fakes = 0 if real else fakes + 1
 		fake = randi() % FAKES.size()
-		said = ["Wait for it.", "Hands where we can see them.", "Nobody BREATHE.", "Is it...", "Steady."].pick_random()
+		said = Fresh.of(["Wait for it.", "Hands where we can see them.", "Nobody BREATHE.", "Is it...", "Steady."])
 
 	func step(dt: float) -> void:
 		if ended or state == 0: return

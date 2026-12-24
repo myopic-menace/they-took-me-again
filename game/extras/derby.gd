@@ -313,8 +313,8 @@ func race(i: int) -> int:
 	g.loose()
 	_on = false
 	var who: String = ["Some Kid", "Dolores"].pick_random()
-	if at == 1: await talk([["Mavis", ["First! In THAT!", "Well, I'll be. The bath wins.", "He's done it! Somebody stop him, he can't!"].pick_random() if cart().tub == "tub" else "First! What IS that thing?"], [who, RACERS[who][4]]])
-	else: await talk([["Mavis", ["Second! Lovely! Mind the pond!", "Third! That's a ribbon! It's a small ribbon.", "Fourth. But look who's behind you."][at - 2]], ["Norb", ["The hill was LEANING.", "I was carrying more HAT than they were.", "I'd have won if it had been UP."].pick_random()]])
+	if at == 1: await talk([["Mavis", Fresh.of(["First! In THAT!", "Well, I'll be. The bath wins.", "He's done it! Somebody stop him, he can't!"]) if cart().tub == "tub" else "First! What IS that thing?"], [who, RACERS[who][4]]])
+	else: await talk([["Mavis", ["Second! Lovely! Mind the pond!", "Third! That's a ribbon! It's a small ribbon.", "Fourth. But look who's behind you."][at - 2]], ["Norb", Fresh.of(["The hill was LEANING.", "I was carrying more HAT than they were.", "I'd have won if it had been UP."])]])
 	if hills() > all: g.ui.toast("Another hill's open", "%s. %s" % [DerbyGames.HILLS[hills() - 1][0], DerbyGames.HILLS[hills() - 1][8]], UI.AMBER)
 	G.save()
 	return at
@@ -362,7 +362,7 @@ func long_way() -> bool:
 ## Bringing Thirteen down, last and very gently.
 func thirteen(first := false) -> float:
 	if not first and await ask(["Bring Thirteen down, with Elmer", "Leave it be"]) != 0: return 0.0
-	var says: Array = SAYS if first else [[0.1, "Elmer: Like soup."], [0.4, "Elmer: %s" % ["My wife knitted that cushion.", "You've got a good slow foot.", "I had a nap here in '88."].pick_random()], [0.75, "Norb: They're WAVING."]]
+	var says: Array = SAYS if first else [[0.1, "Elmer: Like soup."], [0.4, "Elmer: %s" % Fresh.of(["My wife knitted that cushion.", "You've got a good slow foot.", "I had a nap here in '88."])], [0.75, "Norb: They're WAVING."]]
 	var m := DerbyGames.Run.new({"hill": 0, "short": 0.38, "slow": true, "cart": {"tub": "13", "wheels": "pram", "nose": "x"}, "says": says})
 	var got := {}
 	m.over.connect(func(_k: float) -> void: got.merge({"hits": m.hits, "whole": m.d >= float(m.h.get("long", 1e9))}))

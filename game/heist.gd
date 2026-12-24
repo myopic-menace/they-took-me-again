@@ -259,7 +259,7 @@ func _beams(dt: float) -> void:
 			Sound.play("beepbeep")
 			g.stage.shake = 0.25
 			g.norb.position = g.place.nearest_free(Vector3(43.8, 0, 28.6))
-			g.bark(["It GOT me! ...It tickled.", "Right in the KNEE.", "That's not a burn. That's FLUFF. Is that FLUFF?", "Again. From the top. Like the MOP.", "My shin's been VAPORIZED. ...No. It's there."].pick_random())
+			g.bark(Fresh.of(["It GOT me! ...It tickled.", "Right in the KNEE.", "That's not a burn. That's FLUFF. Is that FLUFF?", "Again. From the top. Like the MOP.", "My shin's been VAPORIZED. ...No. It's there."]))
 
 
 ## How long this beam stays out, or 0 while it's on. The gaps run up the corridor at a walk.
@@ -457,7 +457,7 @@ class Safe extends Mini:
 			if n >= 3: end(1.0, 1.1)
 		else:
 			bad = 0.5
-			said = ["\"Nothing. It's ignoring me. I know how that FEELS.\"", "\"No. Louder. It should be LOUDER.\""][randi() % 2]
+			said = Fresh.of(["\"Nothing. It's ignoring me. I know how that FEELS.\"", "\"No. Louder. It should be LOUDER.\""])
 			Sound.play("bad", -8.0)
 
 	func _draw() -> void:

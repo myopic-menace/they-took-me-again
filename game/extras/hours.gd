@@ -130,7 +130,7 @@ static func lie_down(g: Game) -> void:
 	g.norb.pose = "stand"
 	g.norb.position = g.place.nearest_free(Vector3(3.2, 0, 7.2))
 	g.loose()
-	g.bark(["Nine PM. Good MORNING.", "I didn't sleep. I PATROLLED, lying down.", "It's dark. I feel PRESENTABLE."].pick_random() if to > 12.0 else ["Eight AM. I've never seen it from this SIDE.", "Morning. It smells of toast, and OTHER people.", "I was awake the whole time. My eyes were just INSIDE."].pick_random())
+	g.bark(Fresh.of(["Nine PM. Good MORNING.", "I didn't sleep. I PATROLLED, lying down.", "It's dark. I feel PRESENTABLE."]) if to > 12.0 else Fresh.of(["Eight AM. I've never seen it from this SIDE.", "Morning. It smells of toast, and OTHER people.", "I was awake the whole time. My eyes were just INSIDE."]))
 
 
 static func robot(g: Game) -> void:

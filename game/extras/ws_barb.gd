@@ -216,7 +216,7 @@ static func _box(s: Story) -> void:
 	var g := s.g
 	var l := active()
 	if l.is_empty():
-		g.bark(["Eight cases. All closed. It's the only box in this basement with NOTHING in it to worry about.", "I put my name under hers. \"AND N.\" She'd left ROOM."].pick_random())
+		g.bark(Fresh.of(["Eight cases. All closed. It's the only box in this basement with NOTHING in it to worry about.", "I put my name under hers. \"AND N.\" She'd left ROOM."]))
 		return
 	var names: Array = l.map(func(q: Dictionary) -> String: return q.ask)
 	var i := await Workshop.choose(s, names + ["Put the lid back on."])
@@ -353,9 +353,9 @@ class Blank extends Workshop.Paper:
 		var a := area.position
 		sheet(Rect2(a + Vector2(20, -20), Vector2(840, 550)), Color("f6ecc6"))
 		for i in 17: draw_line(a + Vector2(34, 26 + i * 30), a + Vector2(846, 26 + i * 30), Color(0.4, 0.6, 0.9, 0.22), 1.0)
-		hand(a + Vector2(48, 30), q.ask, 31, CRAYON, 780)
+		hand(a + Vector2(48, 30), q.ask, fit(Kit.hand, q.ask, 31, 776), CRAYON, 780)
 		_drawing(a + Vector2(130, 138))
-		hand(a + Vector2(256, 86), q.note, 24, Color("3a5ab0"), 570)
+		hand(a + Vector2(256, 86), q.note, 24, Color("3a5ab0"), 570, 100)
 		var i := 0
 		for k: String in ["a", "b", "c"]: # what there is to go on
 			var got: bool = WsBarb.at(k + "_" + q.id) > 0 or o.has("words")

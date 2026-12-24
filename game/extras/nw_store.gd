@@ -108,7 +108,7 @@ func nobody() -> bool:
 
 func used(id: String) -> bool:
 	if id.begins_with("nw_dum"):
-		g.bark(["It's fiberglass. It's looking at my HAT.", "\"STYLE 7. DO NOT DRESS IN HASTE.\"", "It's got no eyes. So why am I the one who BLINKED?"][randi() % 3])
+		g.bark(Fresh.of(["It's fiberglass. It's looking at my HAT.", "\"STYLE 7. DO NOT DRESS IN HASTE.\"", "It's got no eyes. So why am I the one who BLINKED?"]))
 		return true
 	if id.begins_with("nw_k"):
 		if got.has(id):
