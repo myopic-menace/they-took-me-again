@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs the game: moves Norb, finds what he can use, keeps the guards honest, and gives the story its verbs.
 
-const VERSION := "0.40.0"
+const VERSION := "0.41.0"
 const ZOOM := {"court": 11.5, "ohioland": 12.5, "museum": 12.5, "quest": 13.0, "airport": 13.0, "sim": 12.5, "noir": 10.5, "lint": 12.0, "plant": 12.5, "basement": 10.0, "noelbase": 10.0, "pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "fair": 14.0, "lanes89": 13.0, "dream": 11.5, "school": 12.5, "noel": 12.5, "noelroof": 13.0, "under": 12.0, "ship": 12.0, "audit": 14.0}
 static var me: Game
 
@@ -328,6 +328,7 @@ func pause() -> void:
 		_shut()
 	Settings.save()
 	var rows: Array = [["Back to it", back], ["Settings", func() -> void: settings()], ["What was said", func() -> void: ui.over.add_child(_awake(Said.new({"back": _shut})))]]
+	if G.did("files") and G.special == "" and G.hero == "Norb": rows.insert(rows.size() - 1, ["What's left to find", func() -> void: ui.over.add_child(_awake(Left.Page.new({"back": _shut})))])
 	if game_on and not game_on.ended and not is_page(game_on):
 		var m_ := game_on
 		rows.insert(1, ["Skip this bit", func() -> void:
@@ -558,6 +559,7 @@ func play(m: Mini) -> float:
 		await _robot.seen("play")
 		m.robot = true
 	var s: float = await m.over
+	Badges.played(m, s, m.robot and not robot)
 	game_on = null
 	m.queue_free()
 	Sound.static_noise(0.0)

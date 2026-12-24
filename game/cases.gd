@@ -1039,6 +1039,8 @@ class Files extends Mini:
 			if Cases.mission(id) != "":
 				draw_rect(Rect2(page.position + Vector2(12, 374), Vector2(426, 32)), Color("3a6a3a"))
 				text(page.position + Vector2(24, 397), "%s: play this one again" % Controls.key("use"), 21, Color("f4efdc"), Kit.bold)
+				var b := "%d of %d badges" % Badges.count(id)
+				text(page.position + Vector2(428 - Kit.bold.get_string_size(b, HORIZONTAL_ALIGNMENT_LEFT, -1, 18).x, 396), b, 18, Color("ffd05a"), Kit.bold)
 		else:
 			text(page.position + Vector2(20, 398), "Following this one." if G.follow == id else "", 20, Color("a83028"), Kit.bold)
 		if tall > sheet.size.y + 4.0:
@@ -1066,6 +1068,7 @@ class Files extends Mini:
 			if c.has("end"):
 				y = _para(y, Kit.bold, "LOOSE END", 19, red)
 				y = _para(y, Kit.hand, c.end, 21, red) + 6
+			y = Badges.draw(sheet, id, y)
 			sheet.draw_set_transform(Vector2(180, 88 - scroll), -0.12)
 			sheet.draw_rect(Rect2(-66, -24, 150, 40), Color(red, 0.45), false, 4)
 			sheet.draw_string(Kit.title, Vector2(-58, 6), "CLOSED", HORIZONTAL_ALIGNMENT_LEFT, -1, 30, Color(red, 0.45))

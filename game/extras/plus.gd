@@ -10,9 +10,9 @@ const MEDALS := {
 	"np_mixed": ["It's Different Now", "I had ten of them RIGHT, and they went and changed.", "Close ten cases that aren't how he remembers them."]}
 
 ## What comes along that isn't in the story: whole boxes of extras/ that don't lean on it.
-const BOXES := ["mint", "blade", "debate", "realm", "forum", "shop", "lair", "snacks"]
+const BOXES := ["mint", "blade", "debate", "realm", "forum", "shop", "lair", "snacks", "stand"]
 ## But not what's timed by the old game's clock.
-const LEFT := {"lair": ["cleaned"], "snacks": ["on", "until", "rest"], "forum": ["tired", "tired_at"], "shop": ["can"]}
+const LEFT := {"lair": ["cleaned", "post"], "snacks": ["on", "until", "rest"], "forum": ["tired", "tired_at"], "shop": ["can"]}
 
 ## A case that isn't how he remembers it. `clue` is which stop says something else, and what. `post` is the front page.
 const MIXED := {

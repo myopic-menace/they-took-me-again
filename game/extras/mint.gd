@@ -2,11 +2,12 @@ class_name Mint
 extends RefCounted
 ## Mint in box: thirty six cards, eight figures, some very bad fakes, and one toy he must never open.
 ## Kept in Extras.box("mint"): "cards" {number: how many}, "packs" opened, "figs" found, "beat" who he's beaten,
-## "swaps" done with whom, "fakes" he's stuck with, "vex" the legendary one, "tries" how often he's nearly opened it.
+## "swaps" done with whom, "fakes" he's stuck with, "vex" the legendary one, "tries" how often he's nearly opened it,
+## "five" the hand he's picked, "cups" tournaments won, "gilt" cards with a gold edge.
 
 const NAMES := {"The Box": "ffb0b0"}
 const HATS := [["mt_cardhelm", "The Captain's Helmet", "Made of the box a second box came in. Not THE box. Obviously not THE box.", "won"]]
-const MEDALS := {"mt_set": ["All Thirty Six", "In order. In sleeves. In a DRAWER.", "Find every Monster of the Midwest."], "mt_shut": ["Never Opened", "I have wanted things before. I've never NOT had them this hard.", "Leave something shut. Repeatedly."], "mt_wins": ["Who'd Win", "Me. I would.", "Beat everybody in town at cards."]}
+const MEDALS := {"mt_set": ["All Thirty Six", "In order. In sleeves. In a DRAWER.", "Find every Monster of the Midwest."], "mt_shut": ["Never Opened", "I have wanted things before. I've never NOT had them this hard.", "Leave something shut. Repeatedly."], "mt_wins": ["Who'd Win", "Me. I would.", "Beat everybody in town at cards."], "mt_cup": ["Kitchen Table Champion", "It's a mug. It's got a handle. It COUNTS.", "Win the Kitchen Table Open."], "mt_gold": ["Gilt Trip", "I've got a dozen gold ones. I've got gold on my FACE.", "Put a gold edge on twelve cards."]}
 const RARE := ["Common", "Odd", "Rare", "Foil"]
 const TINT := ["8a9a7a", "c8963a", "8a5ab8", "4ab8c8"]
 const STATS := ["Dread", "Appetite", "Paperwork"]
@@ -88,6 +89,15 @@ const SWAPS := [
 	["Regular Steve", 31, "I MADE IT. I MEAN I FOUND IT. WHICH IS BETTER.", "IT IS A NORMAL SWAP BETWEEN TWO MEN."],
 	["Wanda", 34, "This was my mother's. She drove a school bus. In STORMS.", "You look after her, hon."],
 ]
+## What the five he picks may add up to: a common one is 1, an odd one 2, a rare one 3, a foil one 4.
+const MOST := 8
+## House rules, one to a round: id: [name, what it means]
+const TWISTS := {
+	"small": ["Small Is Big", "The LOWER number wins."],
+	"swap": ["Pass To The Left", "You play their five. They play yours."],
+	"one": ["Hungry Only", "It's always Appetite. Nobody calls anything."],
+	"under": ["Underdogs", "Every common card gets 3 more."],
+	"open": ["Nothing Up My Sleeve", "Their cards are face up. So is their face."]}
 const VEX := {
 	"look": ["Captain Vex. First run. 1989. He's got a cape. I can see a CORNER of the cape.", "There's a sticker. \"PRESS HERE TO HEAR VEX.\" Through the PLASTIC. Nobody's ever pressed it. Nobody EVER will.", "His little hand's up against the window. He isn't waving. It's the packaging.", "The back says there's a secret compartment. It doesn't say what's IN it. It just says there's ONE."],
 	"shake": ["Something rattled. Something in there's LOOSE. Is it him? Is it an accessory? Is it his FOOT?", "I'm not shaking it. I'm holding it, and I'M shaking.", "It rattled twice. There are supposed to be THREE accessories.", "It's stopped rattling. That's WORSE."],
@@ -133,6 +143,27 @@ static func spare() -> int: # doubles
 	return n
 
 
+## The five he's picked, if he's still got them.
+static func five() -> Array:
+	return (box().get("five", []) as Array).map(func(n: Variant) -> int: return int(n)).filter(func(n: int) -> bool: return have(n) > 0)
+
+
+static func cost(l: Array) -> int:
+	var n := 0
+	for c: int in l: n += CARDS[c - 1][1] + 1
+	return n
+
+
+static func gild(n: int) -> bool: # three doubles, to GenuineGerry, in a sock
+	if have(n) == 0 or sub("gilt").has(str(n)) or spare() < 3: return false
+	for i in 3:
+		var give := 0
+		for k in range(1, CARDS.size() + 1): if have(k) > 1 and (give == 0 or have(k) > have(give)): give = k
+		sub("cards")[str(give)] = have(give) - 1
+	sub("gilt")[str(n)] = true
+	return true
+
+
 static func figs() -> int:
 	return sub("figs").size()
 
@@ -175,6 +206,8 @@ static func medal(id: String) -> bool:
 		"mt_set": return found() == CARDS.size()
 		"mt_shut": return int(box().get("tries", 0)) >= NEARLY.size()
 		"mt_wins": return beaten() == TABLE.size()
+		"mt_cup": return int(box().get("cups", 0)) > 0
+		"mt_gold": return sub("gilt").size() >= 12
 	return false
 
 
@@ -202,7 +235,7 @@ static func _shelf(p: Place) -> void:
 	if p.things.has("mt_binder"): p.remove("mt_binder")
 	var got: Array = FIGS.filter(func(q: Array) -> bool: return sub("figs").has(q[0])).map(func(q: Array) -> String: return q[0])
 	var at := Lair.spot_of("mt_binder", [1.72, 1.4, 0.0])
-	p.put("mt_shelf", at[0], at[1], at[2], {"figs": got, "vex": int(box().get("vex", 0))}, {"id": "mt_binder", "name": "The Collection", "reach": 1.5})
+	p.put("mt_shelf", at[0], at[1], at[2], {"figs": got, "vex": int(box().get("vex", 0)), "cup": int(box().get("cups", 0)) > 0}, {"id": "mt_binder", "name": "The Collection", "reach": 1.5})
 	p._mark_paths()
 
 
@@ -289,7 +322,7 @@ static func _cards(s: Story, who: String) -> void:
 	var g := s.g
 	var q: Array = TABLE.filter(func(r: Array) -> bool: return r[0] == who)[0]
 	var of := offer(who)
-	var rows := ["Play Who'd Win"]
+	var rows := ["Play Who'd Win", "Pick my five first"]
 	if not of.is_empty(): rows.append("Swap for %s" % CARDS[of[2] - 1][0])
 	rows.append("(Put the cards away)")
 	g.lock()
@@ -298,7 +331,8 @@ static func _cards(s: Story, who: String) -> void:
 	g.hush()
 	g.loose()
 	if i == rows.size() - 1: return
-	if i == 0: await duel(s, q)
+	if i == 1: await g.play(Binder.new({"pick": true}))
+	if i <= 1: await duel(s, q)
 	else: await _swap(s, of)
 
 
@@ -369,7 +403,52 @@ static func duel(s: Story, q: Array) -> void:
 		gain(l[0])
 		Sound.play("win")
 		g.ui.toast("%s (%d of %d)" % [CARDS[l[0] - 1][0], found(), CARDS.size()], "Won from %s." % q[0], Color("ffb070"))
+	elif not first:
+		var d := 1 + randi() % 28
+		gain(d)
+		g.ui.toast("A spare %s" % CARDS[d - 1][0], "Won from %s. Three spares put a gold edge on a card: see the binder." % q[0], Color("ffb070"))
 	elif first: g.ui.toast("Beat %s" % q[0], "%d of %d people in town." % [beaten(), TABLE.size()], Color("ffb070"))
+	_all(s)
+	G.save()
+
+
+## The Kitchen Table Open: four of them, one after the other, and somebody's made up a rule for each.
+static func open_(s: Story) -> void:
+	var g := s.g
+	var field: Array = [TABLE[randi() % 3], TABLE[3 + randi() % 3], TABLE[6 + randi() % 2], TABLE[8]]
+	var rules: Array = TWISTS.keys()
+	rules.shuffle()
+	if int(box().get("cups", 0)) == 0: await g.talk([["Norb", "Welcome to the Kitchen Table Open. It's in the basement. The kitchen table's got LAUNDRY on it."], ["Mom", "I made little sandwiches, hon. They're cut into the suits."], ["Norb", "There aren't any SUITS, Mother."], ["Mom", "This one's a shoe."]])
+	for k in field.size():
+		var q: Array = field[k]
+		var rule: String = rules[k] if k < 3 else ""
+		while true:
+			g.lock()
+			await g.say("Norb", "Round %d: %s. %s" % [k + 1, q[0], "\"%s.\" %s" % TWISTS[rule] if rule != "" else "The final. No special rules. She doesn't need any."])
+			var i := await g.ask(["Sit down", "Pick my five first", "(Call it off)"])
+			g.hush()
+			g.loose()
+			if i == 1:
+				await g.play(Binder.new({"pick": true}))
+				if g.robot: break
+			elif i == 0: break
+			else: return
+		var m := Duel.new({"who": q[0], "likes": q[1], "strong": q[2], "twist": rule})
+		if await g.play(m) < 1.0:
+			await g.talk([[q[0], q[5]], ["Norb", ["Out in the first round. To somebody I INVITED.", "Two rounds. I peaked at ONE.", "One off the final. I could smell the MUG.", "Second. Second's just first, for people who've got a MOTHER."][k]]])
+			return
+		Sound.play("good")
+	var first := int(box().get("cups", 0)) == 0
+	box()["cups"] = int(box().get("cups", 0)) + 1
+	for i in 3: gain(1 + randi() % 28)
+	if first:
+		G.points += 2
+		G.cred += 2
+		await g.talk([["Mom", "And the winner is my little boy! I've got you a mug, hon."], ["Norb", "It says \"WORLD'S OKAYEST GOLFER\"."], ["Mom", "It was that or the one with the chip."], ["Norb", "I'll treasure it. I'll never drink from it. I might drink from it ONCE."]])
+	else: g.bark(["Still the champion. The sandwiches were stale. VICTORY wasn't.", "They keep coming back. I keep having better RECTANGLES.", "I'd like to thank me."].pick_random())
+	Sound.play("win")
+	g.ui.toast("Kitchen Table Champion", "Three spare cards%s." % (", two Good Boy Points, and a mug" if first else ""), Color("ffb070"))
+	if g.place.key == "basement": _shelf(g.place)
 	_all(s)
 	G.save()
 
@@ -403,6 +482,7 @@ static func _collection(s: Story) -> void:
 	while true:
 		var rows := ["Open the binder (%d of %d)" % [found(), CARDS.size()], "Look at the figures (%d of %d)" % [figs(), FIGS.size()]]
 		var vex := int(box().get("vex", 0))
+		if beaten() >= 4: rows.append("Hold the Kitchen Table Open%s" % ("" if int(box().get("cups", 0)) == 0 else " (won: %d)" % int(box().cups)))
 		if vex > 0: rows.append("Captain Vex")
 		rows.append("(Step back. Slowly.)")
 		g.lock()
@@ -416,7 +496,10 @@ static func _collection(s: Story) -> void:
 				var l := FIGS.filter(func(q: Array) -> bool: return sub("figs").has(q[0]))
 				g.bark(l.pick_random()[6])
 			return
-		elif i == 2 and vex > 0:
+		elif i < rows.size() - 1 and i >= 0 and rows[i].begins_with("Hold"):
+			await open_(s)
+			return
+		elif i < rows.size() - 1 and i >= 0:
 			await _vex(s)
 			return
 		else: return
@@ -486,17 +569,35 @@ static func robot(g: Game) -> void:
 	s.right = 4
 	for i in NEARLY.size(): await _vex(s)
 	s.right = -1
+	s.right = 0
+	await open_(s)
+	s.right = -1
+	for i in 60: gain(1 + i % 18)
+	for n in range(1, 13): gild(n)
+	if not medal("mt_cup") or not medal("mt_gold"): push_error("ROBOT FAILED no mug, or no gold")
 	if not medal("mt_set") or not medal("mt_shut") or not medal("mt_wins"): push_error("ROBOT FAILED a medal's missing")
-	# a great many games between two players who both know what they're doing, to see that it's fair
+	odds("")
+	for l: Array in [[36, 9, 14, 16, 5], [34, 21, 14, 16, 9], [20, 23, 28, 9, 16], [14, 7, 16, 3, 17]]: # as good as eight points gets
+		if cost(l) > MOST: continue
+		box()["five"] = l
+		odds("")
+	box().erase("five")
+	for k: String in TWISTS: odds(k)
+
+
+## A great many games between two players who both know what they're doing, to see that it's fair.
+static func odds(rule: String) -> void:
+	var l: Array = []
 	for lv in 4:
 		var won := 0
-		for i in 300:
-			var m := Duel.new({"who": "Mom", "likes": -1, "strong": lv})
+		for i in 200:
+			var m := Duel.new({"who": "Mom", "likes": -1, "strong": lv, "twist": rule})
 			m.deal()
 			while m.mine < 3 and m.his < 3 and not m.hand.is_empty(): m.settle(m.think(m.hand, m.call_, 3) if m.call_ >= 0 else m.think(m.hand, -1, 3))
 			won += int(m.mine > m.his)
 			m.free()
-		print("WHO'D WIN against ", lv, ": ", won / 3, " in 100")
+		l.append(won / 2)
+	print("WHO'D WIN in 100, rule '", rule, "', his five ", five(), ": ", l)
 
 
 # ================================================================ drawing a card
@@ -513,6 +614,7 @@ static func card(m: Mini, at: Vector2, k: float, n: int, o := {}) -> void:
 	m.draw_rect(Rect2(r.position + Vector2(3, 4) * k, r.size), Color(0, 0, 0, 0.35))
 	m.draw_rect(r, Color("f0e8d4"))
 	var edge := Color(TINT[q[1]])
+	if sub("gilt").has(str(n)) and bad == "" and not o.has("lens"): m.draw_rect(r.grow(1.5 * k), Color("e8b830").lerp(Color("fff4c0"), 0.5 + 0.5 * sin(m.t * 2.0 + n)), false, 5 * k)
 	m.draw_rect(Rect2(at + Vector2(6, 6) * k, (WIDE - Vector2(12, 12)) * k), edge)
 	if q[1] == 3:
 		for i in 7: m.draw_line(at + Vector2(10 + i * 20, 8) * k, at + Vector2(6, 12 + i * 28) * k if i < 7 else at, Color(1, 1, 1, 0.16 + 0.1 * sin(m.t * 3.0 + i)), 5 * k)
@@ -621,6 +723,10 @@ class Open extends Mini:
 	var shown := 0
 	var clock := 0.0
 
+	func _init(opts := {}) -> void:
+		super(opts)
+		page_only = true
+
 	func auto() -> void: end()
 
 	func step(dt: float) -> void:
@@ -653,13 +759,41 @@ class Open extends Mini:
 
 # ================================================================ the binder
 class Binder extends Mini:
-	## Twelve to a page.
+	## Twelve to a page. With `o.pick`, it's where he chooses the five he'll play.
 	var at_ := 0
+	var five: Array = []
+	var said := ""
+
+	func begin() -> void: five = Mint.five()
+
+	func _init(opts := {}) -> void:
+		super(opts)
+		page_only = true
 
 	func auto() -> void: end()
 
 	func spot(i: int) -> Rect2:
 		return Rect2(area.position + Vector2(26 + (i % 6) * 92, 72 + (i / 6) * 196), Vector2(84, 118))
+
+	## The green button: into the five and out again, or a gold edge.
+	func go() -> void:
+		var n := at_ + 1
+		said = ""
+		if Mint.have(n) == 0: return
+		if o.has("pick"):
+			if n in five: five.erase(n)
+			elif five.size() >= 5: said = "Five's the most. I've only got the ONE hand."
+			elif Mint.cost(five + [n]) > Mint.MOST: said = "That's over %d. She's too GOOD for them." % Mint.MOST if n == 36 else "That's over %d points." % Mint.MOST
+			else: five.append(n)
+			Sound.play("bonk" if said != "" else "paper", -8.0)
+			Mint.box()["five"] = five.duplicate()
+		elif Mint.gild(n):
+			Sound.play("win")
+			said = "GOLD. He did it with a pen. It's a very GOOD pen."
+			G.save()
+		elif not Mint.sub("gilt").has(str(n)):
+			said = "I need three spares for a gold edge. I've got %d." % Mint.spare()
+			Sound.play("bonk", -8.0)
 
 	func _input(e: InputEvent) -> void:
 		if ended: return
@@ -674,7 +808,11 @@ class Binder extends Mini:
 			for i in 12:
 				if spot(i).has_point(e.position): at_ = page * 12 + i
 			return
-		elif e.is_action_pressed("g_back") or (e.is_action_pressed("g_use") and t > 0.3):
+		elif e.is_action_pressed("g_use") or (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT and spot(at_ % 12).has_point(e.position)):
+			if t > 0.3: go()
+			get_viewport().set_input_as_handled()
+			return
+		elif e.is_action_pressed("g_back"):
 			get_viewport().set_input_as_handled()
 			end()
 			return
@@ -683,7 +821,11 @@ class Binder extends Mini:
 		Sound.play("paper" if at_ / 12 != page else "tick", -12.0)
 
 	func _draw() -> void:
-		frame("THE BINDER: %d of %d" % [Mint.found(), Mint.CARDS.size()], "[%s] and [%s]: turn the page. %s: close it" % [Controls.key("prev"), Controls.key("next"), Controls.key("back")])
+		var pick := o.has("pick")
+		frame("PICK YOUR FIVE" if pick else "THE BINDER: %d of %d" % [Mint.found(), Mint.CARDS.size()], "[%s] [%s]: turn the page. %s: %s. %s: %s" % [Controls.key("prev"), Controls.key("next"), Controls.key("use"), "in or out" if pick else "gold edge (3 spares)", Controls.key("back"), "done" if pick else "close it"])
+		if pick: text(area.position + Vector2(596, 58), "%d of 5 cards, %d of %d points" % [five.size(), Mint.cost(five), Mint.MOST], 21, UI.AMBER, Kit.bold)
+		elif Mint.spare() > 0: text(area.position + Vector2(596, 58), "Spares: %d. Gold: %d" % [Mint.spare(), Mint.sub("gilt").size()], 21, UI.AMBER, Kit.bold)
+		if said != "": middle(area.position + Vector2(300, 470), said, 21, UI.AMBER, Kit.hand)
 		for i in 12:
 			var n := at_ / 12 * 12 + i + 1
 			var r := spot(i)
@@ -691,9 +833,12 @@ class Binder extends Mini:
 			else:
 				draw_rect(r, Color("1b1e20"))
 				middle(r.get_center() + Vector2(0, 10), str(n), 28, Color("3a3f42"), Kit.bold)
+			if pick and n in five:
+				draw_rect(r, Color(1, 0.75, 0.2, 0.22))
+				draw_rect(r.grow(2), UI.AMBER, false, 4)
 			if n == at_ + 1: draw_rect(r.grow(4), UI.GREEN, false, 3)
 			middle(Vector2(r.get_center().x, r.end.y + 24), "x%d" % Mint.have(n) if Mint.have(n) > 1 else "", 18, UI.AMBER)
-			middle(Vector2(r.get_center().x, r.end.y + 44), Mint.RARE[Mint.CARDS[n - 1][1]], 16, UI.DIM)
+			middle(Vector2(r.get_center().x, r.end.y + 44), Mint.RARE[Mint.CARDS[n - 1][1]] + (": %d" % (Mint.CARDS[n - 1][1] + 1) if pick else ""), 16, UI.DIM)
 		var at := area.position + Vector2(596, 72)
 		if Mint.have(at_ + 1) > 0: Mint.card(self, at, 1.72, at_ + 1)
 		else:
@@ -772,7 +917,7 @@ class Loupe extends Mini:
 		draw_arc(c + Vector2(-8, -8), reach * 0.75, PI, PI * 1.5, 12, Color(1, 1, 1, 0.5), 4)
 		var g := area.position + Vector2(470, 66)
 		draw_rect(Rect2(g, Vector2(376, 316)), Color("e8dfc4"))
-		text(g + Vector2(18, 38), "The Collector's Guide", 27, Color("8a2f2a"), Kit.title)
+		text(g + Vector2(18, 38), "The Collector's Guide", 25, Color("8a2f2a"), Kit.title)
 		text(g + Vector2(18, 68), "On a REAL one:", 21, Color("3a342c"), Kit.bold)
 		var i := 0
 		for k: String in TELLS:
@@ -807,7 +952,9 @@ class Duel extends Mini:
 	func deal() -> void:
 		var l: Array = range(1, Mint.CARDS.size() + 1).filter(func(n: int) -> bool: return Mint.have(n) > 0)
 		l.shuffle()
-		hand = l.slice(0, 5)
+		hand = Mint.five()
+		if not hand.is_empty(): l = l.filter(func(n: int) -> bool: return Mint.CARDS[n - 1][1] == 0) # he picked some: common ones make it up
+		for n: int in l: if hand.size() < 5 and n not in hand: hand.append(n)
 		while hand.size() < 5: hand.append(1 + randi() % 18)
 		# somebody who plays a lot has better ones
 		var pool: Array = range(1, 35)
@@ -817,6 +964,10 @@ class Duel extends Mini:
 		for n: int in pool:
 			if them.size() < 5 and Mint.CARDS[n - 1][1] <= [0, 1, 1, 2][strong]: them.append(n)
 		if strong >= 2: them[0] = [19, 22, 28][randi() % 3] if strong == 2 else [29, 31, 34][randi() % 3]
+		if twist() == "swap":
+			var was := hand
+			hand = them
+			them = was
 		turn = randi() % 2 == 0
 		_call()
 
@@ -824,21 +975,25 @@ class Duel extends Mini:
 		mine = 3
 		end(1.0)
 
-	func value(n: int, s: int) -> int: return Mint.CARDS[n - 1][2 + s]
+	func twist() -> String: return o.get("twist", "")
+
+	func value(n: int, s: int) -> int: return Mint.CARDS[n - 1][2 + s] + (3 if twist() == "under" and Mint.CARDS[n - 1][1] == 0 else 0)
+
+	func worth(n: int, s: int) -> int: return 10 - value(n, s) if twist() == "small" else value(n, s)
 
 	## Which card, for this number. Or, with nothing called, the card he'd lead with: [card, number].
 	func think(l: Array, s: int, clever: int) -> Variant:
 		if s < 0:
-			var best: Array = [l[0], 0]
+			var best: Array = [l[0], 1 if twist() == "one" else 0]
 			for n: int in l:
-				for k in 3:
+				for k in ([1] if twist() == "one" else [0, 1, 2]):
 					var liked: float = 1.5 if int(o.likes) == k and l == them else 0.0
-					if value(n, k) + liked + randf() * [3.0, 1.5, 0.6, 0.2][clever] > value(best[0], best[1]) + (1.5 if int(o.likes) == best[1] and l == them else 0.0): best = [n, k]
+					if worth(n, k) + liked + randf() * [3.0, 1.5, 0.6, 0.2][clever] > worth(best[0], best[1]) + (1.5 if int(o.likes) == best[1] and l == them else 0.0): best = [n, k]
 			return best
 		var c: Array = l.duplicate()
-		c.sort_custom(func(a: int, b: int) -> bool: return value(a, s) > value(b, s))
+		c.sort_custom(func(a: int, b: int) -> bool: return worth(a, s) > worth(b, s))
 		if clever == 0 and randf() < 0.45: return l.pick_random()
-		if value(c[0], s) < 7 and clever >= 2: return c[-1] # not worth fighting for
+		if worth(c[0], s) < 7 and clever >= 2: return c[-1] # not worth fighting for
 		return c[0]
 
 	func _call() -> void:
@@ -860,7 +1015,7 @@ class Duel extends Mini:
 		down = [a, b, s]
 		hand.erase(a)
 		them.erase(b)
-		var d := value(a, s) - value(b, s)
+		var d := worth(a, s) - worth(b, s)
 		mine += int(d > 0)
 		his += int(d < 0)
 		said = "%s wins." % Mint.CARDS[(a if d > 0 else b) - 1][0] if d != 0 else "Nobody wins. It's the most honest answer."
@@ -871,7 +1026,7 @@ class Duel extends Mini:
 		settle(with)
 		stage_ = 2
 		clock = 0.0
-		var d := value(down[0], down[2]) - value(down[1], down[2])
+		var d := worth(down[0], down[2]) - worth(down[1], down[2])
 		Sound.play("good" if d > 0 else ("bonk" if d < 0 else "tick"))
 
 	func step(dt: float) -> void: clock += dt
@@ -905,6 +1060,7 @@ class Duel extends Mini:
 			elif e.is_action_pressed("g_left"): at_ = (at_ + hand.size() - 1) % hand.size()
 			elif e.is_action_pressed("g_use") or (click and spot(at_).has_point(e.position)):
 				if call_ >= 0: _put(hand[at_])
+				elif twist() == "one": _put([hand[at_], 1])
 				else: stage_ = 1
 			elif e.is_action_pressed("g_back"): end(-1.0)
 			else: return
@@ -923,18 +1079,25 @@ class Duel extends Mini:
 		var tip := "%s: which card? %s: play it" % [Controls.key("move"), Controls.key("use")]
 		if stage_ == 1: tip = "%s: which number? %s: call it. %s: another card" % [Controls.key("move"), Controls.key("use"), Controls.key("back")]
 		if stage_ == 2: tip = "%s: carry on" % Controls.key("use")
-		frame("WHO'D WIN?", tip)
+		frame("WHO'D WIN?" if twist() == "" else "%s: %s" % [(Mint.TWISTS[twist()][0] as String).to_upper(), Mint.TWISTS[twist()][1]], tip)
 		text(area.position + Vector2(24, 84), o.who, 24, UI.AMBER, Kit.bold)
 		text(area.position + Vector2(24, 300), "Norb", 24, UI.GREEN, Kit.bold)
 		for i in 3:
 			draw_circle(area.position + Vector2(34 + i * 28, 108), 9, UI.AMBER if i < his else Color("2a2e30"))
 			draw_circle(area.position + Vector2(100 + i * 28, 292), 9, UI.GREEN if i < mine else Color("2a2e30"))
-		for i in them.size(): Mint.back(self, area.position + Vector2(24 + i * 26, 130), 0.5)
+		if twist() == "open":
+			for i in 3: text(area.position + Vector2(212 + i * 34, 136), ["D", "A", "P"][i], 17, UI.DIM, Kit.bold)
+			for i in them.size():
+				var n: int = them[i]
+				var called: bool = stage_ < 2 and not _lead.is_empty() and not turn and n == _lead[0]
+				text(area.position + Vector2(24, 160 + i * 26), Mint.CARDS[n - 1][0], 18 if (Mint.CARDS[n - 1][0] as String).length() < 21 else 14, UI.AMBER if called else UI.TEXT)
+				for j in 3: text(area.position + Vector2(212 + j * 34, 160 + i * 26), str(value(n, j)), 19, UI.AMBER if called else UI.TEXT, Kit.bold)
+		else: for i in them.size(): Mint.back(self, area.position + Vector2(24 + i * 26, 130), 0.5)
 		if stage_ == 2:
 			var s: int = down[2]
 			for i in 2: Mint.card(self, area.position + Vector2(318 + i * 172, 64), 1.02, down[i])
-			middle(area.position + Vector2(728, 130), STATS_[s], 28, Color.WHITE, Kit.title)
-			middle(area.position + Vector2(728, 190), "%d - %d" % [value(down[0], s), value(down[1], s)], 48, UI.GREEN if value(down[0], s) > value(down[1], s) else Color("ff8a7a"), Kit.title)
+			middle(area.position + Vector2(748, 130), STATS_[s], 24, Color.WHITE, Kit.title)
+			middle(area.position + Vector2(748, 190), "%d - %d" % [value(down[0], s), value(down[1], s)], 48, UI.GREEN if worth(down[0], s) > worth(down[1], s) else Color("ff8a7a"), Kit.title)
 			middle(area.position + Vector2(440, 306), said, 24, UI.TEXT, Kit.hand)
 		elif stage_ == 1:
 			for i in 3:
@@ -1006,6 +1169,7 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			var got: Array = o.get("figs", [])
 			for i in got.size(): figure(m, Vector3(-0.39 + (i % 4) * 0.26, 0.055 + (0.44 if i < 4 else 0.0), 0.06), got[i], 0.85)
 			m.at(Vector3(-0.3, 0.94, 0.02), Vector3(0, 12, 0)).box(Vector3(0, 0.03, 0), Vector3(0.36, 0.06, 0.3), Color("6a2a34")).box(Vector3(0, 0.065, 0), Vector3(0.2, 0.006, 0.1), Color("f0d890")).at()
+			if o.get("cup", false): m.cyl(Vector3(0.03, 0.93, 0.08), 0.05, 0.05, 0.12, Color("f0ece0")).box(Vector3(0.03, 0.99, 0.13), Vector3(0.05, 0.03, 0.005), Color("3a8a4a")).box(Vector3(0.095, 0.99, 0.08), Vector3(0.03, 0.07, 0.015), Color("f0ece0"))
 			var vex := int(o.get("vex", 0))
 			if vex == 1:
 				m.box(Vector3(0.28, 1.18, -0.02), Vector3(0.36, 0.5, 0.2), Color("2a3a7a")).box(Vector3(0.28, 1.14, 0.082), Vector3(0.26, 0.32, 0.006), Color("a8d8e8"), 0, 0.5).say(Vector3(0.28, 1.36, 0.09), Vector3.ZERO, "VEX", 0.11, Color("ffd040"), "title")

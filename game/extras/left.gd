@@ -1,0 +1,181 @@
+class_name Left
+extends RefCounted
+## What's left to find, for the pause menu. Everything the game counts, how much of it he's got, and a push toward the next
+## bit. No spoilers: a thing he hasn't come across yet only says where to start looking, not what it is.
+## To add a line: [what it's called, how many he's got, out of how many, what to say about it, where to start if he's got none].
+
+## Everything there is to count.
+static func all() -> Array:
+	var s: Story = Game.me.story
+	var tales := 0
+	var told := 0
+	for k: String in Neighbors.TALES:
+		tales += Neighbors.TALES[k].parts.size()
+		told += mini(Neighbors.at(k), Neighbors.TALES[k].parts.size())
+	var badges := 0
+	var missions := Cases.LIST.map(func(c: Dictionary) -> String: return Cases.mission(c.id).get_slice("_", 0)).filter(func(k: String) -> bool: return k != "")
+	for k: String in missions: badges += Badges.of(k).size()
+	var l := [
+		["Town cases", Cases.closed(), Cases.LIST.size(), _case(), "Somebody in town always wants something looked into."],
+		["Small crimes", mini(Petty.solved(), 30), 30, "There's always another one in the Sheriff's drawer.", "The Sheriff's got a drawer he doesn't like opening."],
+		["Merit badges", Badges.total(), badges, _badge(missions), "Close a case that turns into a mission. Then look at its page in The Files."],
+		["Hats", Loot.hats_found(), Loot.HATS.size(), "They're in drawers, in prizes, and once in a while on somebody else.", "Look in things. ANY things."],
+		["Finds", G.finds.size(), Loot.FINDS.size(), "A drawer that's been empty for a while isn't always empty.", "Other people's drawers. Nobody's looking."],
+		["Medals", Medals.won(), Medals.LIST.size(), _medal(), "He awards them to himself. Do ANYTHING."],
+		["Front pages", _posts(), Post.LIST.size(), "Every case that's closed makes the paper. Read it at the newsbox.", "The Pudding Post. There's a box of them on Main."],
+		["Calendar pages", (G.daily.get("pages", []) as Array).size(), Daily.PAGES.size(), "One a day, on the basement wall, by the radio.", "There's a calendar on the basement wall."],
+		["Dreams", Dreams.dreamed(), Dreams.LIST.size(), "They only come to him in his own bed.", "He hasn't been sleeping. Try the bed."],
+		["The night sky", NightSky.drawn() + NightSky.spotted(), NightSky.SHAPES.size() + NightSky.PASSING.size(), "Some of it's stars, and some of it's only passing. Wait for it.", "There's a telescope. It only works in the dark."],
+		["Odd things, seen", Life.odd_count(), Life.ODD.size(), "Stand about. Something'll happen.", "Stand about outdoors for a while, and keep his eyes open."],
+		["Stakeouts", Stakeout.done(), Stakeout.LIST.size(), "Look for a lawn chair with nobody in it.", "Somebody's left a lawn chair out."],
+		["Things on walls", Prints.found(), Prints.LIST.size(), "Posters, ads, magazines. Even in places he only goes once.", "Read what's on a wall."],
+		["Notices", Notices.settled(), Notices.LIST.size(), "People answer each other. Come back later.", "Two people in town are arguing, by notice."],
+		["Radio stations", OnAir.found(), OnAir.STATIONS.size(), "Turn the dial slowly. Some of them are thin.", "There's a radio in the basement."],
+		["Experiments", Study.learned(), Study.LIST.size(), "There's a mat on the lawn. It says WELCOME.", "It turns up on the lawn, later on."],
+		["Neighbors' stories", told, tales, _tale(), "Stop and say hello to people. Then do it again another time."],
+		["What the town built", Town.ASKS.filter(func(a: Dictionary) -> bool: return int(Town.box().get(a.id, 0)) >= 2).size(), Town.ASKS.size(), "Somebody'll ask him what he thinks. Give them time to build it.", "Sooner or later, somebody will ask him what he thinks."],
+		["Snack recipes", Snacks.made(), Snacks.RECIPES.size(), "Three things in a bowl. The table's got clues.", "There's a table in the basement with a bowl on it."],
+		["Things for the lair", Lair.THINGS.filter(func(q: Array) -> bool: return Lair.has(q[0])).size(), Lair.THINGS.size(), "Some are bought, some are on the curb, and some are from guests.", "People leave good furniture on the curb."],
+		["Trading cards", Mint.found(), Mint.CARDS.size(), "They come in packs. The packs come in shops.", "The Gulp 'n' Go sells something by the register."],
+		["Katana tapes", Blade.done(), Blade.TAPES.size(), "Doug's got more to say. He always has.", "There's a tape that came in the mail."],
+		["Debates won", mini(Debate.beaten(), Debate.PEOPLE.size()), Debate.PEOPLE.size(), "Talk to somebody he hasn't corrected yet.", "Somebody in town is wrong. Talk to them."],
+		["Forum ranks", Forum.rank(), Forum.RANKS.size() - 1, "Post. Be right. Be nodded at.", "There's a forum on the computer."],
+		["Everbrim raids", Realm.downs().values().reduce(func(n: int, v: Variant) -> int: return n + mini(int(v), 2), 0), Realm.RAIDS.size() * 2, "Each one counts twice: once plain, and once heroic.", "It's in his bookmarks, on the Web."],
+		["Gadgets", Workshop.ORDER.filter(func(k: String) -> bool: return Workshop.at("made_" + k) > 0).size(), Workshop.ORDER.size(), "The notebook's on Dad's workbench. The parts are in drawers.", "There's a notebook on Dad's workbench."],
+		["Houses looked round", Homes.cards(), Homes.ORDER.size(), "There's a street full of people who are out.", "Somebody needs a house watched. It isn't his."]]
+	if int(G.cases.get("ch9", 0)) < 0 or not (G.choices.get("endings", []) as Array).is_empty():
+		l.insert(1, ["Endings", (G.choices.get("endings", []) as Array).size(), Live.ENDINGS.size(), "Chapter nine can be played again, from The Files.", ""])
+	for q: Array in l: q[1] = clampi(int(q[1]), 0, int(q[2]))
+	return l
+
+
+static func _posts() -> int:
+	return Post.LIST.keys().filter(func(k: String) -> bool: return G.looked.has("post_" + k)).size()
+
+
+static func _case() -> String:
+	var open_ := Cases.LIST.filter(func(c: Dictionary) -> bool: return Cases.is_open(c.id) and int(G.cases.get(c.id, 0)) >= 0)
+	return "\"%s\" is still open. It's in The Files." % open_[0].title if not open_.is_empty() else "Nothing's open now. More turns up as the story goes on."
+
+
+static func _badge(missions: Array) -> String:
+	for c: Dictionary in Cases.LIST:
+		var k := Cases.mission(c.id).get_slice("_", 0)
+		if k not in missions or int(G.cases.get(c.id, 0)) >= 0: continue
+		for b: String in Badges.of(k):
+			if not Badges.won(k).has(b): return "\"%s\": %s" % [c.title, Badges.LIST[b][1]]
+	return "One for every way of doing a mission well."
+
+
+static func _medal() -> String:
+	var l := Medals.LIST.keys().filter(func(k: String) -> bool: return not G.looked.has("medal_" + k))
+	return "One he hasn't got: \"%s\"" % Medals.LIST[l[int(G.seconds / 60.0) % l.size()]][2] if not l.is_empty() else "All of them."
+
+
+static func _tale() -> String:
+	for k: String in Neighbors.TALES:
+		if Neighbors.at(k) > 0 and not Neighbors.over(k): return "Somebody he's been listening to hasn't finished. Say hello again."
+	return "There's somebody who hasn't started yet. Say hello to everyone."
+
+
+## All of it, out of a hundred. Every kind of thing counts the same. It's only a hundred when it's ALL of it.
+static func percent(l: Array) -> int:
+	var k := 0.0
+	for q: Array in l: k += float(q[1]) / float(q[2])
+	return mini(100, floori(k / l.size() * 100.0 + 0.0001))
+
+
+# ================================================================ the page
+
+class Page extends Mini:
+	var at_ := 0
+	var list: Array = []
+	var back := Callable()
+
+	func _init(options := {}) -> void:
+		super(options)
+		page_only = true
+
+	func begin() -> void:
+		back = o.get("back", Callable())
+		list = Left.all()
+
+	func auto() -> void:
+		end()
+
+	func half() -> int:
+		return ceili(list.size() / 2.0)
+
+	func cell(i: int) -> Rect2:
+		return Rect2(area.position + Vector2(24 + (i / half()) * 421, 60 + (i % half()) * 25.5), Vector2(411, 24))
+
+	func _input(e: InputEvent) -> void:
+		if ended or get_index() != get_parent().get_child_count() - 1: return
+		var n := list.size()
+		if e.is_action_pressed("g_down"): at_ = (at_ + 1) % n
+		elif e.is_action_pressed("g_up"): at_ = (at_ + n - 1) % n
+		elif e.is_action_pressed("g_right") or e.is_action_pressed("g_left"): at_ = clampi(at_ + (half() if at_ < half() else -half()), 0, n - 1)
+		elif e.is_action_pressed("g_back") or e.is_action_pressed("g_pause") or e.is_action_pressed("g_use"):
+			get_viewport().set_input_as_handled()
+			Sound.play("pick", -10.0)
+			if back.is_valid():
+				ended = true
+				back.call()
+			else: end()
+			return
+		elif e is InputEventMouseMotion:
+			for i in n:
+				if cell(i).has_point(e.position): at_ = i
+			return
+		else: return
+		get_viewport().set_input_as_handled()
+		Sound.play("tick", -14.0)
+
+	func _draw() -> void:
+		var all_ := Left.percent(list)
+		frame("WHAT'S LEFT TO FIND", "%s: close" % Controls.key("back"))
+		var words := "%d%% of everything" % all_
+		text(Vector2(area.end.x - 24 - Kit.bold.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, 26).x, area.position.y + 39), words, 26, UI.AMBER, Kit.bold)
+		for i in list.size():
+			var q: Array = list[i]
+			var r := cell(i)
+			var full: bool = q[1] >= q[2]
+			var new: bool = q[1] == 0
+			if i == at_:
+				draw_rect(r, Color("24352d"))
+				draw_rect(r, UI.GREEN, false, 1.5)
+			text(r.position + Vector2(8, 18), "?  ?  ?" if new else q[0], 18, UI.DIM if new else UI.AMBER if full else UI.TEXT, Kit.bold)
+			var b := Rect2(r.position + Vector2(206, 7), Vector2(118, 10))
+			draw_rect(b, Color("2a2e34"))
+			draw_rect(Rect2(b.position, Vector2(b.size.x * q[1] / float(q[2]), b.size.y)), UI.AMBER if full else UI.GREEN)
+			var n := "" if new else "%d of %d" % [q[1], q[2]]
+			text(Vector2(r.end.x - 8 - Kit.ui.get_string_size(n, HORIZONTAL_ALIGNMENT_LEFT, -1, 17).x, r.position.y + 18), n, 17, UI.DIM if not full else UI.AMBER)
+		var q: Array = list[at_]
+		var say: String = q[4] if q[1] == 0 else "That's all of them. ALL of them. He'd like somebody to say something." if q[1] >= q[2] else q[3]
+		var px := 23
+		while px > 16 and Kit.hand.get_string_size(say, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > area.size.x - 60: px -= 1
+		middle(Vector2(area.get_center().x, area.end.y - 54), say, px, UI.TEXT, Kit.hand)
+
+
+# ================================================================ the robot
+
+## With nothing, with everything there is to have in a save like this one, and one step at a time in between.
+static func robot(g: Game) -> void:
+	var l := all()
+	if l.size() < 20 or l.any(func(q: Array) -> bool: return int(q[2]) <= 0 or str(q[3]) == "" or str(q[4]) == "" and q[1] == 0): push_error("ROBOT FAILED a line that says nothing: %s" % [l])
+	var was := percent(l)
+	for c: Dictionary in Cases.LIST: G.cases[c.id] = -1
+	for k: String in Medals.LIST: G.looked["medal_" + k] = 1
+	for h: Array in Loot.HATS: G.owned.append(h[0])
+	l = all()
+	if percent(l) <= was: push_error("ROBOT FAILED it doesn't add up")
+	for q: Array in l:
+		if q[0] in ["Town cases", "Medals", "Hats"] and q[1] != q[2]: push_error("ROBOT FAILED not all of them: %s" % [q])
+	var m := Page.new()
+	m.size = Vector2(1280, 800)
+	for q: Array in l:
+		for words: String in [q[3], q[4]]:
+			if Kit.hand.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x > 820: push_error("ROBOT FAILED too long: " + words)
+	m.free()
+	await g.play(Page.new())
+	print("%d things to count, %d%% to %d%%" % [l.size(), was, percent(l)])
