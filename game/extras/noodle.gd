@@ -191,11 +191,13 @@ static func street(p: Place) -> void:
 	if Streets.out(P): _pickle(p)
 
 
-## Something's going here, so whatever was growing here isn't.
+## Something's going here, so whatever was growing here isn't, and nor are the trees he'd be looking at it through.
 static func _room(p: Place, x: float, z: float, wide: float, deep := 1.0) -> void:
 	for n: Node3D in p._still.get_children():
 		if n.is_queued_for_deletion() or str(n.get_meta("kind", "")) not in ["tree", "pine", "bush", "bench"]: continue
-		if absf(n.position.x - x) > wide / 2 + 0.9 or absf(n.position.z - z) > deep / 2 + 0.6: continue
+		var d := Vector2(absf(n.position.x - x) - wide / 2, absf(n.position.z - z) - deep / 2)
+		var tall: bool = n.get_meta("kind") in ["tree", "pine"]
+		if d.x > (5.0 if tall and n.position.x > x else 0.9) or d.y > (6.6 if tall and n.position.z > z else 0.6): continue
 		p.unblock(n)
 		p._trees.erase(n)
 		for id: String in p.things.keys():
@@ -238,14 +240,14 @@ static func _pickle(p: Place) -> void:
 	p.ground(at.x + 5, at.y + 4, 4, 10, Color("8a7a5a"), 12)
 	for q: Array in [[1.0, 2.0, 2], [12.8, 2.2, 4], [0.9, 8.4, 0]]: p.put("tree", at.x + q[0], at.y + q[1], 0, {"n": q[2], "s": 0.75})
 	p.put("bench", at.x + 11.2, at.y + 7.6, 0)
-	p.put("nk_stand", at.x + 3.2, at.y + 11.4, 0, {}, _look("nk_stand", "An empty shelf"))
+	p.put("nk_stand", at.x + 4.0, at.y + 8.0, 0, {}, _look("nk_stand", "An empty shelf"))
 	_lay(p, "nk_birds", 14.0, z + 8.6, 4.4, {}, _look("nk_birds", "Flamingos", {"reach": 2.1}))
 	_lay(p, "nk_paint", 28.0, z + 9.0, 4.2, {}, _look("nk_paint", "A painted deck", {"reach": 2.5, "free": true}), 0, 3.0)
 	_lay(p, "couch", 73.1, z + 7.6, 5.0, {"c": "8a5a7a"}, {"id": "nk_couch", "name": "The couch", "look": "It's a nice couch. It's got a very good view of two houses it isn't in.", "reach": 1.2})
 	_lay(p, "nk_mower", 87.0, z + 9.2, 5.4, {}, _look("nk_mower", "A lawn mower", {"reach": 2.5, "free": true}), 0, 3.4)
-	_room(p, 99.0, z + 7.6, 6.0)
+	_room(p, 99.8, z + 7.6, 6.0)
 	p.put("lawnchair", 99.0, z + 7.7, 180, {}, {"free": true})
-	_lay(p, "nk_half", 115.0, z + 8.6, 1.4, {}, {"id": "nk_half", "name": "Something small, by a stump", "look": "It's a front door. It's as big as a playing CARD.", "reach": 1.2})
+	_lay(p, "nk_half", 115.0, z + 8.6, 1.4, {}, {"id": "nk_half", "name": "Something small, by a stump", "look": "It's a front door. It's as big as a playing CARD.", "reach": 1.2}, 40)
 	_lay(p, "nk_gate", -20.0, z + 8.2, 2.4, {}, _look("nk_gate", "A gate", {"reach": 1.7}))
 	_lay(p, "nk_saw", -42.0, z + 8.6, 4.4, {}, _look("nk_saw", "A seesaw", {"reach": 2.2}))
 
@@ -292,7 +294,7 @@ static func _changed(p: Place) -> void:
 	z = edge("p")
 	at = Streets.corner(P)
 	_swap(p, "nk_crank", "nk_crank", at.x + 7, at.y + 6.5, {}, {"name": "A crank", "reach": 1.6})
-	_swap(p, "nk_bill", "sign", at.x + 11.0, at.y + 11.8, {"t": "GRAND OPENING\nSATURDAY", "w": 2.6, "h": 0.9, "y": 0.7, "px": 0.27, "c": "4a6a3a", "face": num("face")}, {"name": "A poster for something", "reach": 1.7})
+	_swap(p, "nk_bill", "sign", at.x + 2.6, at.y + 11.8, {"t": "GRAND OPENING\nSATURDAY", "w": 2.6, "h": 0.9, "y": 0.7, "px": 0.27, "c": "4a6a3a", "face": num("face")}, {"name": "A poster for something", "reach": 1.7})
 	if not p.things.has("nk_pickle"): p.put("nk_pickle", at.x + 7, at.y + 6.5, 45 if num("face") else 225, {}, {"id": "nk_pickle", "name": "The balloon", "free": true, "reach": 0.0, "y": 12.6})
 	p.things.nk_pickle.node.rotation.y = deg_to_rad(45 if num("face") else 225)
 	_swap(p, "nk_jar", "nk_jar", 101.6, z + 7.6, {"open": num("jar")}, {"name": "THE JAR", "reach": 1.2})

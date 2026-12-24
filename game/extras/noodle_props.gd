@@ -10,7 +10,7 @@ const GREEN := Color("6f9a3c")
 const PASTA := Color("e8c878")
 const INKY := Color("26222a")
 const WHITE := Color("efe9d8")
-const LAMPS := ["ffcf7a", "ff9a7a", "a8e08a", "8ac8ff", "ffa0d0"]
+const LAMPS := ["ffb83a", "f0603a", "6ac84a", "4a9cf0", "f068b0"]
 
 
 static func v(x: float, y: float, z: float) -> Vector3: return Vector3(x, y, z)
@@ -65,14 +65,14 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 				var r := 1.15 + sin(up * PI) * 0.75 + sin(i * 0.9) * 0.08
 				var at := v(cos(a) * r, 9.35 + up * 2.3 + sin(i * 0.55) * 0.12, sin(a) * r * 0.8)
 				if i > 0: m.bar(last, at, 0.17, PASTA.darkened((i / 14 % 2) * 0.07), 0, 0.22 if on else 0.02, 6)
-				if i % 5 == 2: m.ball(at + v(cos(a), 0.1, sin(a) * 0.8) * 0.2, v(0.12, 0.12, 0.12), Color(LAMPS[i % 5 if i % 2 else (i / 5) % 5]) if on else Color("6a665e"), 0, 2.2 if on else 0.0, 5, 8)
+				if i % 5 == 2: m.ball(at + v(cos(a), 0.1, sin(a) * 0.8) * 0.2, v(0.12, 0.12, 0.12), Color(LAMPS[i % 5 if i % 2 else (i / 5) % 5]) if on else Color("6a665e"), 0, 0.85 if on else 0.0, 5, 8)
 				last = at
 			# and the end of it, which comes all the way down
 			var was := v(1.2, 9.4, 0.4)
 			for i in 20:
 				var at := v(1.45 + sin(i * 0.8) * 0.28, 9.0 - i * 0.41, 0.5 + cos(i * 0.6) * 0.2)
 				m.bar(was, at, 0.15, PASTA, 0, 0.22 if on else 0.02, 6)
-				if i % 3 == 1: m.ball(at + v(0.16, 0, 0.12), v(0.11, 0.11, 0.11), Color(LAMPS[i % 5]) if on else Color("6a665e"), 0, 2.2 if on else 0.0, 5, 8)
+				if i % 3 == 1: m.ball(at + v(0.16, 0, 0.12), v(0.11, 0.11, 0.11), Color(LAMPS[i % 5]) if on else Color("6a665e"), 0, 0.85 if on else 0.0, 5, 8)
 				was = at
 			m.ball(v(-0.1, 12.0, 0.1), v(0.95, 0.85, 0.9), Color("7a4228"), 12)
 			if on: m.light(v(0, 8.0, 3.4), Color("ffd08a"), 4.0, 16.0).light(v(0, 3.0, 4.2), Color("ffb87a"), 2.4, 9.0)
@@ -83,7 +83,7 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			for i in range(3, l.size() - 1, 6):
 				var c := Color(LAMPS[(i / 6 + int(o.from)) % 5])
 				var side := 0.12 if i % 4 < 2 else -0.12
-				m.bar(l[i], l[i] + v(0, 0.1, side), 0.03, INKY, 0, 0, 5).ball(l[i] + v(0, 0.17, side), v(0.085, 0.1, 0.085), c if on else c.darkened(0.45).lerp(Color("6a665e"), 0.5), 0, 2.0 if on else 0.0, 5, 8)
+				m.bar(l[i], l[i] + v(0, 0.1, side), 0.03, INKY, 0, 0, 5).ball(l[i] + v(0, 0.17, side), v(0.085, 0.1, 0.085), c if on else c.darkened(0.45).lerp(Color("6a665e"), 0.5), 0, 0.85 if on else 0.0, 5, 8)
 			if on: m.light(l[l.size() / 2] + v(0, 0.9, 0), Color("ffc48a"), 1.4, 7.0)
 		"nk_gnome":
 			m.size = v(0.5, 0.9, 0.5)
