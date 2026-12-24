@@ -917,7 +917,7 @@ class Loupe extends Mini:
 		draw_arc(c + Vector2(-8, -8), reach * 0.75, PI, PI * 1.5, 12, Color(1, 1, 1, 0.5), 4)
 		var g := area.position + Vector2(470, 66)
 		draw_rect(Rect2(g, Vector2(376, 316)), Color("e8dfc4"))
-		text(g + Vector2(18, 38), "The Collector's Guide", 27, Color("8a2f2a"), Kit.title)
+		text(g + Vector2(18, 38), "The Collector's Guide", 25, Color("8a2f2a"), Kit.title)
 		text(g + Vector2(18, 68), "On a REAL one:", 21, Color("3a342c"), Kit.bold)
 		var i := 0
 		for k: String in TELLS:
@@ -1096,8 +1096,8 @@ class Duel extends Mini:
 		if stage_ == 2:
 			var s: int = down[2]
 			for i in 2: Mint.card(self, area.position + Vector2(318 + i * 172, 64), 1.02, down[i])
-			middle(area.position + Vector2(728, 130), STATS_[s], 28, Color.WHITE, Kit.title)
-			middle(area.position + Vector2(728, 190), "%d - %d" % [value(down[0], s), value(down[1], s)], 48, UI.GREEN if worth(down[0], s) > worth(down[1], s) else Color("ff8a7a"), Kit.title)
+			middle(area.position + Vector2(748, 130), STATS_[s], 24, Color.WHITE, Kit.title)
+			middle(area.position + Vector2(748, 190), "%d - %d" % [value(down[0], s), value(down[1], s)], 48, UI.GREEN if worth(down[0], s) > worth(down[1], s) else Color("ff8a7a"), Kit.title)
 			middle(area.position + Vector2(440, 306), said, 24, UI.TEXT, Kit.hand)
 		elif stage_ == 1:
 			for i in 3:

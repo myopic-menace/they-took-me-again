@@ -70,6 +70,7 @@ func _ready() -> void:
 			"rush0", "rush1", "rush2", "rush3":
 				seed(4)
 				for k in 260: m.step(0.05)
+				for c: Dictionary in m.line.slice(0, 2): c.merge({"name": "The Green Mile An Hour", "t": 1.0, "usual": false}, true)
 				m.put(0, 1)
 				m.money = 23
 				m.streak = 5
