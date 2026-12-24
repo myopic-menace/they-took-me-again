@@ -106,7 +106,7 @@ const DAYS := {
 			"Sheriff Buckley": "I hear it's Christmas Eve. I've put the lights on the car, son. They were already on the car. But now they're FESTIVE.", "Regular Steve": "IT IS THE NIGHT THE FAT MAN COMES DOWN THE PIPE. I HAVE LEFT HIM A SANDWICH AND A WAY OUT.",
 			"Mrs. Hendershot": "I had October down, Norbert. I've crossed it out. I used PEN. I hope you're sure.", "Kiran": "Dude, it's Christmas Eve? I haven't got anybody anything. ...Do you want a cable?",
 			"Dot": "Christmas Eve. That's when they all come in for batteries. I'd better find the batteries.", "Ms. Quill": "Merry Christmas Eve, Mr. Plunkett. You may talk at a normal volume. Until five.",
-			"Gus": "Cows know. They've gone all quiet.", "Brad": "Christmas Eve? It's October, bro. ...Okay, it's snowing. I can explain the snow. Give me a minute."}},
+			"Gus": "Cows know. They've gone all quiet.", "Brad": "Christmas Eve? It's nowhere near, bro. ...Okay, it's snowing. I can explain the snow. Give me a minute."}},
 	"xmas": {"note": "Christmas. There was one under the tree with my name on.", "say": ["It's December twenty fifth. It's CHRISTMAS.", "I'm not getting excited. I'm thirty four. I'm just going to look under the tree. For SECURITY reasons."],
 		"town": {"Mom": "Merry Christmas, sweetie! There's something under the tree down there. Go on. I'm not looking. I'm looking.", "Wanda": "Merry Christmas, sugar. Pie's free today. Don't tell the pie.",
 			"Sheriff Buckley": "Merry Christmas, son. I got slippers. I'm wearing them. Don't look down.", "Regular Steve": "MERRY CHRISTMAS. I HAVE BEEN GIVEN A SWEATER WITH A DEER ON IT. I HAVE NAMED HIM. HE IS WARM.",
