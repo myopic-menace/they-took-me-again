@@ -10,6 +10,7 @@ static var _kept := {} # pictures already read from the disk
 
 ## Each save has its own.
 static func dir(n := 0) -> String:
+	if n == 0 and Sandbox.on(): return "user://photos-town-%d" % Saves.at("sandbox")
 	if n == 0: n = Saves.at("story")
 	return "user://photos" if n == 1 else "user://photos-%d" % n
 
