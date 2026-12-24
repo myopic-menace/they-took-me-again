@@ -41,7 +41,6 @@ func _ready() -> void:
 	p.tick(0.1, Vector3(12.4, 0, 37.4))
 	p.reveal()
 	RenderingServer.global_shader_parameter_set("player_at", Vector3(12.4, 0, 37.4))
-	RenderingServer.global_shader_parameter_set("peek", 1.0)
 	RenderingServer.render_loop_enabled = false
 	for n: String in SHOTS:
 		if only != "" and n != only:

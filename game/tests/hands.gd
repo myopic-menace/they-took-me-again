@@ -65,17 +65,22 @@ func _ready() -> void:
 	process_mode = PROCESS_MODE_ALWAYS
 	var was := FileAccess.get_file_as_string(G.PATH) if FileAccess.file_exists(G.PATH) else ""
 	DirAccess.remove_absolute(G.PATH)
+	Controls.reset() # a test that was stopped halfway leaves its own
+	for k: String in ["cards", "last_save"]: Settings.set(k, {})
+	for n in range(2, Saves.MOST + 1): G.forget(Saves.file("story", n))
+	Settings.moved_in = true
 	g = load("res://main.tscn").instantiate()
 	g.process_mode = PROCESS_MODE_PAUSABLE # as it is without this test round it
 	add_child(g)
 	await frames(70)
-	check(page() is Game.TitlePage and page().rows.size() == 5 + Extras.rows(g).size(), "title is showing, with nothing to continue")
+	check(page() is Game.TitlePage and page().rows.size() == 4 + Extras.rows(g).size(), "title is showing, with nothing to continue")
 	await menus()
 	paintings()
 	await pausing()
 	await small_games()
 	await sneaking()
 	await saving()
+	await several()
 	if was != "":
 		FileAccess.open(G.PATH, FileAccess.WRITE).store_string(was)
 	else:
@@ -153,7 +158,8 @@ func menus() -> void:
 	await press(JOY_BUTTON_DPAD_DOWN)
 	await press(JOY_BUTTON_A)
 	check(page().head == "SETTINGS", "settings open")
-	while not str(page().rows[page().at_][0].call()).begins_with("Pixels"):
+	await buttons()
+	while not (page().rows[page().at_][0] is Callable and str(page().rows[page().at_][0].call()).begins_with("Pixels")):
 		await press(JOY_BUTTON_DPAD_DOWN)
 	var was: int = Settings.pixels
 	await press(JOY_BUTTON_DPAD_RIGHT)
@@ -190,6 +196,50 @@ func menus() -> void:
 	await press(JOY_BUTTON_B)
 	await frames(4)
 	check(page() == null and g.busy == 0, "B puts them away")
+
+
+## The controls page, from the top of Settings: what's on it, moving things about, and putting them back.
+func buttons() -> void:
+	await press(JOY_BUTTON_A)
+	await frames(3)
+	check(page() is ButtonsPage, "the controls are at the top of settings")
+	var p: ButtonsPage = page()
+	for a: String in Controls.KEYS:
+		check(a in ButtonsPage.WALK or ButtonsPage.LIST.any(func(l: Array) -> bool: return l[0] == a), "the controls page has " + a)
+	while ButtonsPage.LIST[p.row][0] != "sneak": await press(JOY_BUTTON_DPAD_DOWN)
+	await press(JOY_BUTTON_A)
+	check(p.asking, "A asks for the new button")
+	await press(JOY_BUTTON_DPAD_LEFT)
+	check(p.asking, "the d-pad can't be had")
+	await press(JOY_BUTTON_X)
+	check(not p.asking and Controls.button("sneak", 1) == JOY_BUTTON_X and Controls.button("lecture", 1) == JOY_BUTTON_B, "sneak moves to X, and what was there gets B")
+	check(Controls.button("back", 1) == JOY_BUTTON_B and Controls.key("sneak") == "X", "B still goes back, and the words on screen follow")
+	var e := InputEventJoypadButton.new()
+	e.button_index = JOY_BUTTON_X
+	e.pressed = true
+	check(e.is_action_pressed("g_sneak") and not e.is_action_pressed("g_lecture"), "X does it")
+	Controls.put("use", 1, JOY_BUTTON_Y)
+	Controls.put("run", 1, JOY_BUTTON_LEFT_SHOULDER)
+	Controls.put("sneak", 0, KEY_SPACE)
+	var on := {}
+	for a: String in Controls.KEYS:
+		if Controls.button(a, 1) >= 0 and a not in Controls.PAGES:
+			check(not on.has(Controls.button(a, 1)), a + " has a button to itself")
+			on[Controls.button(a, 1)] = a
+	var k := InputEventKey.new()
+	k.physical_keycode = KEY_SPACE
+	k.pressed = true
+	check(k.is_action_pressed("g_sneak") and not k.is_action_pressed("g_use"), "a spare key goes to whoever asks for it")
+	k.physical_keycode = KEY_ENTER
+	check(k.is_action_pressed("g_use"), "Enter always works")
+	Settings._ready()
+	Controls.set_up()
+	check(Controls.button("sneak", 1) == JOY_BUTTON_X, "it's kept for next time")
+	while p.row != ButtonsPage.LIST.size(): await press(JOY_BUTTON_DPAD_DOWN)
+	for i in 2: await press(JOY_BUTTON_Y)
+	check(Controls.button("sneak", 1) == JOY_BUTTON_B and Controls.button("use", 1) == JOY_BUTTON_A and Settings.buttons.is_empty(), "and it can all be put back")
+	await press(JOY_BUTTON_B)
+	await frames(3)
 
 
 ## Start works anywhere, and nothing goes on without him.
@@ -393,3 +443,66 @@ func saving() -> void:
 	check(page().at_ == page().rows.size() - 1, "the menu wraps round")
 	await press(JOY_BUTTON_B)
 	await frames(4)
+
+
+## Down to a row, by the start of its words.
+func pick(row: String) -> void:
+	for i in 20:
+		if str(page().rows[page().at_][0]).begins_with(row): break
+		await press(JOY_BUTTON_DPAD_DOWN)
+	check(str(page().rows[page().at_][0]).begins_with(row), "there's a row for " + row)
+	await press(JOY_BUTTON_A)
+	await frames(4)
+
+
+## More than one saved game, and the modes, from the title and with a controller only.
+func several() -> void:
+	G.save()
+	g.title()
+	await frames(80)
+	var his: String = G.saved().step_id
+	await pick("Saved games")
+	check(page().rows.size() == 3, "his save, a new one, and back")
+	await pick("Save 1")
+	await pick("Name it")
+	check(page() is Saves.NameIt, "it can have a name")
+	for i in 2: await press(JOY_BUTTON_DPAD_UP)
+	await press(JOY_BUTTON_DPAD_RIGHT)
+	await press(JOY_BUTTON_DPAD_UP)
+	await press(JOY_BUTTON_A)
+	await frames(4)
+	check(Saves.called("story", 1) == "BA", "spelled with a controller")
+	await pick("BA")
+	await pick("Make a copy")
+	check(Saves.all("story") == [1, 2] and page().rows.size() == 4, "a copy's on the list")
+	await pick("BA 2")
+	await pick("Delete it")
+	await pick("Delete it")
+	check(Saves.all("story") == [1], "and it can go again")
+	await press(JOY_BUTTON_B)
+	await frames(4)
+	check(page() is Game.TitlePage, "B is the title")
+	await pick("New game")
+	await press(JOY_BUTTON_B)
+	await frames(80)
+	check(page() is Game.TitlePage and Saves.last() == 1 and G.saved().step_id == his, "backing out of a new game leaves his alone")
+	await pick("More to play")
+	check(page().rows.size() == 3 + Extras.modes(g).size(), "the modes are behind one row")
+	await pick("The Long Sit")
+	check(G.special == "endless" and page().head == "THE LONG SIT", "the first time, a mode opens straight away")
+	await pick("Not now")
+	check(G.special == "" and page().head == "MORE TO PLAY" and G.path == G.PATH, "and back")
+	Saves.scored("endless", 3)
+	await pick("The Long Sit")
+	check(page().rows.size() == 3, "then it has a list, too")
+	await pick("Start a new one")
+	check(page().head == "THE LONG SIT" and G.path == Saves.file("endless", 2), "and a second save")
+	await pick("Not now")
+	await press(JOY_BUTTON_B)
+	await frames(4)
+	await pick("Continue")
+	await frames(90)
+	await read_on()
+	check(g.playing and G.path == G.PATH and G.special == "", "and the story carries on")
+	Saves.drop("endless", 1)
+	Saves.drop("story", 1)

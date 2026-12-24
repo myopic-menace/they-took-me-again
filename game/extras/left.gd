@@ -52,7 +52,7 @@ static func all() -> Array:
 		["Strange nights", Nights.twists(), Nights.all_twists(), "Go back to a job he's done before. It won't be the same night.", "Nobody works the same shift twice. Try it."]]
 	if int(G.cases.get("ch9", 0)) < 0 or not (G.choices.get("endings", []) as Array).is_empty():
 		l.insert(1, ["Endings", (G.choices.get("endings", []) as Array).size(), Live.ENDINGS.size(), "Chapter nine can be played again, from The Files.", ""])
-	l.append(["Long Sit house rules", Knocks.RULES.keys().filter(func(k: String) -> bool: return Endless.best_of(k) >= 5).size(), Knocks.RULES.size(), "Five days counts. It's on the title screen.", "There's another game on the title screen. It's mostly sitting."])
+	l.append(["Long Sit house rules", Knocks.RULES.keys().filter(func(k: String) -> bool: return Endless.best_of(k) >= 5).size(), Knocks.RULES.size(), "Five days counts. It's on the title screen, under More to play.", "There's another game, under More to play. It's mostly sitting."])
 	l.append(["Snack stand stars", SnackStand.all_stars(), SnackStand.SHIFTS.size() * 3, "It opens whenever he does. Three stars a shift.", "He's got snacks. All he needs is customers."])
 	l.append(["The weekend pass", int(ConCon.box().get("wins", 0)), ConCon.LADDER.size(), "Deb's still got the hall. Somebody in it wants a rematch.", "Kiran goes away some weekends. Ask him where."])
 	l.append(["Autographs", (ConCon.box().get("book", []) as Array).size(), ConBook.PAGES.size(), "Everybody at ConCon wants something first.", "Somebody at the convention's got a pen."])
