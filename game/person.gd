@@ -14,6 +14,7 @@ var _sat := false # cheering in his chair, and not up through it
 var speed := 0.0 # metres a second, for the legs
 var sneaking := false
 var talking := 0.0
+var puffed := false # out of breath: hands on his knees, if he stops
 var who := ""
 var tall := 1.0
 
@@ -908,6 +909,14 @@ func _process(dt: float) -> void:
 		head.x = -0.35
 		l0.x -= 0.6; l1.x -= 0.6; s0.x += 1.0; s1.x += 1.0
 		a0.x -= 0.6; a1.x -= 0.6; f0.x = -1.4; f1.x = -1.4
+	if puffed and pose == "stand" and not sneaking and not _sat:
+		var still := 1.0 - walk
+		var pant := sin(_t * 7.0)
+		tor.x += 0.16 * walk + (0.62 + pant * 0.05) * still
+		head.x += (0.12 + pant * 0.05) * walk - (0.12 + pant * 0.06) * still
+		hip.y -= 0.05 * still
+		l0.x -= 0.32 * still; l1.x -= 0.32 * still; s0.x += 0.5 * still; s1.x += 0.5 * still
+		a0.x -= 0.75 * still; a1.x -= 0.75 * still; f0.x -= 0.25 * still; f1.x -= 0.25 * still
 	if _lap:
 		_lap.visible = _sat or pose in ["sit", "type"]
 		_skirt.visible = not _lap.visible
