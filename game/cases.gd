@@ -1104,7 +1104,7 @@ class Files extends Mini:
 				draw_rect(r.grow(2), UI.GREEN, false, 3)
 			var name_ := Track.title(id)
 			var px := 23
-			while px > 17 and Kit.bold.get_string_size(name_, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > (340.0 if shut else 268.0): px -= 1
+			while px > 17 / Kit.large and Kit.bold.get_string_size(name_, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > (340.0 if shut else 268.0): px -= 1
 			text(r.position + Vector2(12, 24), name_, px, Color("efe2c0") if shut else Color("2a2018"), Kit.bold)
 			var got := Cases.clues(id)
 			if got.y > 0 and not shut:
@@ -1116,11 +1116,11 @@ class Files extends Mini:
 				draw_circle(r.position + Vector2(r.size.x - 17, 16), 8, Color("d8322a"))
 		var shut_ := l.filter(_shut).size()
 		var all_ := l.filter(func(k: String) -> bool: return k != Track.STORY).size()
-		text(area.position + Vector2(32, 490), "%d open, %d closed.%s" % [all_ - shut_, shut_, " More will turn up." if all_ < Cases.LIST.size() else ""], 20, UI.DIM)
+		text(area.position + Vector2(32, 490), "%d open, %d closed.%s" % [all_ - shut_, shut_, " More will turn up." if all_ < Cases.LIST.size() else ""], 17 if Settings.large else 20, UI.DIM)
 		if l.any(func(k: String) -> bool: return not _shut(k) and Track.where(k) == Game.me.place.key):
 			var o := area.position + Vector2(32, 516)
 			draw_colored_polygon(PackedVector2Array([o + Vector2(0, -14), o + Vector2(7, -7), o]), UI.GREEN)
-			text(o + Vector2(14, 0), "next bit's right here", 20, UI.DIM)
+			text(o + Vector2(14, 0), "next bit's right here", 17 if Settings.large else 20, UI.DIM)
 		if top > 0:
 			draw_colored_polygon(PackedVector2Array([area.position + Vector2(370, 54), area.position + Vector2(390, 54), area.position + Vector2(380, 42)]), UI.AMBER)
 		if not spot(lines.size() - 1).has_area():
