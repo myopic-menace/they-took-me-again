@@ -414,7 +414,7 @@ class Tally extends Mini:
 			if e is InputEventMouseButton:
 				var hit := -1
 				for i in 4:
-					if rect(i).has_point(e.position): hit = i
+					if rect(i).has_point(mouse_at(e)): hit = i
 				if hit < 0: return
 				at = hit
 			var good := at + 9 == int(ROUNDS[n][1])

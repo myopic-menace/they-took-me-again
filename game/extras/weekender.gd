@@ -209,6 +209,7 @@ func compete(cup: int) -> void:
 	Sound.play("win")
 	Sound.play("cheer")
 	G.cred += 2
+	Flyer.tell("cup", {})
 	if open:
 		b["streak"] = run + 1
 		b["best"] = maxi(int(b.get("best", 0)), run + 1)
@@ -292,7 +293,7 @@ class Hat extends Mini:
 	func _input(e: InputEvent) -> void:
 		if ended or t < 0.3 or (e is InputEventKey and e.echo): return
 		if e is InputEventMouseMotion:
-			for i in o.five.size(): if card(i).has_point(e.position): at_ = i
+			for i in o.five.size(): if card(i).has_point(mouse_at(e)): at_ = i
 			return
 		if e.is_action_pressed("g_right"): at_ = (at_ + 1) % o.five.size()
 		elif e.is_action_pressed("g_left"): at_ = posmod(at_ - 1, o.five.size())

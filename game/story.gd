@@ -825,7 +825,7 @@ func _decorate() -> void:
 
 ## Whoever he is when he isn't Norb: what they say about things.
 static func other() -> GDScript:
-	return OneMore if G.hero == OneMore.KID else Moms if G.hero == "Barb" else Flock if G.hero == "Goose" else Zibs
+	return OneMore if G.hero == OneMore.KID else TookToo if G.hero in TookToo.HEROES else Moms if G.hero == "Barb" else Flock if G.hero == "Goose" else Zibs
 
 
 func look(id: String) -> void:

@@ -243,7 +243,7 @@ class Session extends Mini:
 		if e.is_action_pressed("g_left"): _lean(-1)
 		elif e.is_action_pressed("g_right"): _lean(1)
 		elif e is InputEventMouseMotion:
-			pick = 0 if absf(e.position.x - size.x / 2) < 60.0 else 1 if e.position.x > size.x / 2 else -1
+			pick = 0 if absf(mouse_at(e).x - size.x / 2) < 60.0 else 1 if mouse_at(e).x > size.x / 2 else -1
 		elif Mini.pressed(e) and pick != 0: _say(pick)
 		else: return
 		get_viewport().set_input_as_handled()

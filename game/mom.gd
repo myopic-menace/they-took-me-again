@@ -719,7 +719,7 @@ class Eleven extends Mini:
 			Sound.play("roll")
 		elif not jobs.is_empty() and e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 			get_viewport().set_input_as_handled()
-			var d: Vector2 = e.position - _middle()
+			var d: Vector2 = mouse_at(e) - _middle()
 			_answer(("left" if d.x < 0 else "right") if absf(d.x) > absf(d.y) else ("up" if d.y < 0 else "down"))
 
 	func _middle() -> Vector2:

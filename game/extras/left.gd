@@ -157,7 +157,7 @@ class Page extends Mini:
 			return
 		elif e is InputEventMouseMotion:
 			for i in n:
-				if cell(i).has_point(e.position): at_ = i
+				if cell(i).has_point(mouse_at(e)): at_ = i
 			return
 		else: return
 		get_viewport().set_input_as_handled()

@@ -365,12 +365,12 @@ class Hall extends Mini.Computer:
 		elif e.is_action_pressed("g_lecture") and app == 0: _harder()
 		elif e.is_action_pressed("g_use"): _press()
 		elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
-			if shut().has_point(e.position): end()
+			if shut().has_point(mouse_at(e)): end()
 			for i in TABS.size():
-				if tab(i).has_point(e.position): _turn(i - app)
-			if app == 0 and _hard().has_point(e.position): _harder()
+				if tab(i).has_point(mouse_at(e)): _turn(i - app)
+			if app == 0 and _hard().has_point(mouse_at(e)): _harder()
 			for i in _rows():
-				if spot(i).has_point(e.position):
+				if spot(i).has_point(mouse_at(e)):
 					row = i
 					_press()
 					break
@@ -1081,8 +1081,8 @@ class Raid extends Mini:
 		elif e.is_action_pressed("g_photo"):
 			if ask > 0.0: _drop(true)
 		elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
-			if ask > 0.0 and _said_button(0).has_point(e.position): _shout()
-			elif ask > 0.0 and _said_button(1).has_point(e.position): _drop(true)
+			if ask > 0.0 and _said_button(0).has_point(mouse_at(e)): _shout()
+			elif ask > 0.0 and _said_button(1).has_point(mouse_at(e)): _drop(true)
 			else: _button()
 		else: done = false
 		if done and is_inside_tree(): get_viewport().set_input_as_handled()
@@ -1384,8 +1384,8 @@ class Raid extends Mini:
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 		if not flat: _hat(q + Vector2(0, -54), k, c)
 		if name_ != "":
-			middle(q + Vector2(1, 19), name_, 17, Color(0, 0, 0, 0.7), Kit.pc)
-			middle(q + Vector2(0, 18), name_, 17, Color(1, 1, 1, 0.9), Kit.pc)
+			middle(q + Vector2(1, 21), name_, 20, Color(0, 0, 0, 0.7), Kit.pc)
+			middle(q + Vector2(0, 20), name_, 20, Color(1, 1, 1, 0.9), Kit.pc)
 
 	func _draw() -> void:
 		draw_rect(Rect2(Vector2.ZERO, size), Color("0a0a0c"))
@@ -1459,7 +1459,7 @@ class Raid extends Mini:
 					elif stuck > 0.0: middle(f.position + p + Vector2(0, -62), "...", 28, Color("c86ad8"), Kit.pc)
 				"mate": _who(f, q[2].p, Realm.pic(q[2].look, q[2].col), "afk" if q[2].afk > 0.0 and q[2].hp > 0.0 else q[2].n, q[2].hp / 100.0, Color("6ab0f0"), q[2].hp <= 0.0)
 				"bunny": draw_texture_rect(Realm.pic("bunny", "6a6a88") if idx not in [4, 7] or "fluff" in twists else Realm.pic("archer", "d8a040"), Rect2(f.position + q[2].p + Vector2(-17, -36 + absf(sin(t * 9.0 + q[2].p.x)) * -7), Vector2(34, 42)), false)
-		if idx in [4, 7] and "fluff" not in twists and not bunnies.is_empty(): middle(f.position + bunnies[0].p + Vector2(0, -44), "\"so what do you DO?\"" if idx == 4 else "\"big fan, bro\"", 18, Color.WHITE, Kit.pc)
+		if idx in [4, 7] and "fluff" not in twists and not bunnies.is_empty(): middle(f.position + bunnies[0].p + Vector2(0, -44), "\"so what do you DO?\"" if idx == 4 else "\"big fan, bro\"", 20, Color.WHITE, Kit.pc)
 		if not _slow().is_empty() and over_ == 0 and off <= 0.0:
 			for m: Dictionary in _slow(): middle(f.position + m.p + Vector2(0, -62), "!", 36, Color("ff5a4a"), Kit.pc)
 		if said_t > 0.0 or over_ != 0:
@@ -1503,7 +1503,7 @@ class Raid extends Mini:
 		text(Vector2(x, y + 10), "KNIGHTS", 22, Color("f0c860"), Kit.pc)
 		y += 22
 		for m: Dictionary in mates:
-			text(Vector2(x, y + 14), m.n, 19, Color("f0ece0") if m.hp > 0.0 else Color("8a5a5a"), Kit.pc)
+			text(Vector2(x, y + 14), m.n, 20, Color("f0ece0") if m.hp > 0.0 else Color("8a5a5a"), Kit.pc)
 			_hat(Vector2(s.end.x - 52, y + 6), m.hp / 100.0, Color("6ab0f0"), 76)
 			y += 22
 		y += 10

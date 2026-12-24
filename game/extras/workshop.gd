@@ -866,8 +866,8 @@ class Book extends Paper:
 		if e.is_action_pressed("g_right"): flip_to(1)
 		elif e.is_action_pressed("g_left"): flip_to(-1)
 		elif e.is_action_pressed("g_back") or e.is_action_pressed("g_pause"): end(0.0)
-		elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT and (e.position.x < area.position.x or e.position.x > area.end.x):
-			flip_to(1 if e.position.x > area.end.x else -1)
+		elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT and (mouse_at(e).x < area.position.x or mouse_at(e).x > area.end.x):
+			flip_to(1 if mouse_at(e).x > area.end.x else -1)
 		elif Mini.pressed(e):
 			if Workshop.can_make(o.pages[n]):
 				chosen = o.pages[n]
@@ -880,6 +880,7 @@ class Book extends Paper:
 		get_viewport().set_input_as_handled()
 
 	func _draw() -> void:
+		grow(640)
 		draw_rect(Rect2(Vector2.ZERO, size), Color(0, 0, 0, 0.66))
 		var k: String = o.pages[n]
 		var q: Dictionary = Workshop.GADGETS[k]
@@ -1034,7 +1035,9 @@ class Solder extends Mini:
 			draw_circle(p, 30, Color("8a6a3a"))
 			draw_circle(p, 22, Color("d8dce0") if i < n else Color("4a4a50").lerp(Color("ff8a3a"), hot))
 			if i < n: draw_circle(p + Vector2(-7, -7), 6, Color.WHITE)
-			middle(p + Vector2(0, -54), o.bits[i], 20, UI.TEXT if i <= n else UI.DIM)
+			var wide_ := Kit.ui.get_string_size(o.bits[i], HORIZONTAL_ALIGNMENT_LEFT, -1, 21).x + 16
+			draw_rect(Rect2(p + Vector2(-wide_ / 2, -76), Vector2(wide_, 30)), Color(0.05, 0.12, 0.08, 0.85)) # over the tracks, or it can't be read
+			middle(p + Vector2(0, -54), o.bits[i], 21, UI.TEXT if i <= n else UI.DIM)
 		if n < 3: # the iron
 			var tip := _joint(n) + (Vector2(6, 6) if on else Vector2(34, 40))
 			draw_line(tip, tip + Vector2(70, 80), Color("a8b0b8"), 9.0)
@@ -1153,7 +1156,7 @@ class Dig extends Mini:
 		if ended or t < 0.3: return
 		if e is InputEventMouseMotion or e is InputEventMouseButton:
 			for i in W * H:
-				if at_(Vector2i(i % W, i / W)).has_point(e.position): me = Vector2i(i % W, i / W)
+				if at_(Vector2i(i % W, i / W)).has_point(mouse_at(e)): me = Vector2i(i % W, i / W)
 		if Mini.pressed(e):
 			get_viewport().set_input_as_handled()
 			if dug.has(me): return

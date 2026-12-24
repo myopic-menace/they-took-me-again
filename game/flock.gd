@@ -639,7 +639,7 @@ class Press extends Mini:
 		elif e.is_action_pressed("g_use"): choose(pick)
 		elif e is InputEventMouse:
 			for i in 4:
-				if box(i).has_point(e.position):
+				if box(i).has_point(mouse_at(e)):
 					pick = i
 					if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT: choose(i)
 
@@ -742,7 +742,7 @@ class Budget extends Mini:
 		if ended or t < 0.8 or state != 0: return
 		if e.is_action_pressed("g_left"): deal(-1)
 		elif e.is_action_pressed("g_right"): deal(1)
-		elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT: deal(-1 if e.position.x < area.get_center().x else 1)
+		elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT: deal(-1 if mouse_at(e).x < area.get_center().x else 1)
 
 	func _draw() -> void:
 		frame("THE TOWN BUDGET", "Left: BITE it. It's bad for the town.        Right: SIT on it. It's good for the town.")

@@ -434,9 +434,9 @@ class Jobs extends Workshop.Paper:
 		elif e.is_action_pressed("g_back") or e.is_action_pressed("g_pause"): end(0.0)
 		elif e is InputEventMouseMotion:
 			for i in 6:
-				if card(i).has_point(e.position): n = i
+				if card(i).has_point(mouse_at(e)): n = i
 		elif Mini.pressed(e):
-			if e is InputEventMouseButton and not card(n).has_point(e.position): return
+			if e is InputEventMouseButton and not card(n).has_point(mouse_at(e)): return
 			if Nights.posted(Nights.ORDER[n]):
 				chosen = Nights.ORDER[n]
 				Sound.play("paper")
@@ -449,6 +449,7 @@ class Jobs extends Workshop.Paper:
 		get_viewport().set_input_as_handled()
 
 	func _draw() -> void:
+		grow(690)
 		draw_rect(Rect2(Vector2.ZERO, size), Color(0, 0, 0, 0.66))
 		draw_rect(area.grow(18), Color("6a4a34"))
 		draw_rect(area.grow(4), Color("b88a58"))

@@ -364,6 +364,7 @@ func again(which: String, called: String, game := "", o := {}) -> void:
 	var k: float = snappedf(await g.play(LittleGames.play(which if game == "" else game, o)), 0.01)
 	var was := float(b["best"].get(which, 0.0))
 	b["best"][which] = maxf(was, k)
+	Flyer.tell("town", {"key": which, "n": roundi(k * 100)})
 	Sound.play("win" if k > was else "good")
 	g.ui.toast("%s: %d" % [called, roundi(k * 100)], "A record! Gordon's written it in the BOOK." if k > was else "Best: %d" % roundi(was * 100), UI.AMBER)
 	_new(had)

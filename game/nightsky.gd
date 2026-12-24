@@ -144,11 +144,11 @@ func _input(e: InputEvent) -> void:
 	if ended or t < 0.4: return
 	if e.is_action_pressed("g_back"): end()
 	elif e is InputEventMouseMotion:
-		var m: Vector2 = e.position - area.position - Vector2(20, 56)
+		var m: Vector2 = mouse_at(e) - area.position - Vector2(20, 56)
 		if Rect2(Vector2.ZERO, VIEW).has_point(m) and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT): eye -= e.relative * 1.3; return
 		return
 	elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
-		var m: Vector2 = e.position - area.position - Vector2(20, 56)
+		var m: Vector2 = mouse_at(e) - area.position - Vector2(20, 56)
 		if Rect2(Vector2.ZERO, VIEW).has_point(m):
 			var w := eye + m - VIEW / 2
 			for q: Array in SHAPES:

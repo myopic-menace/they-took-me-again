@@ -300,6 +300,7 @@ func sundown() -> void:
 	var b := box()
 	var was := int(b.get("best", 0))
 	b["best"] = maxi(was, worth(it))
+	Flyer.tell("swap", {"n": worth(it)})
 	var new: bool = it not in shelf()
 	if new: b["shelf"] = shelf() + [it]
 	Sound.play("win" if worth(it) > was else "good")
@@ -308,6 +309,12 @@ func sundown() -> void:
 
 
 func merle() -> void:
+	if G.step_id == "sw_trade" and _next_stall() == "@Merle": # there's nobody left who'd take what he's got
+		await talk([["Norb", "Nobody WANTS it. I've asked everybody. One of them LAUGHED."]])
+		new_day(today().get("have", "spoon"))
+		await talk([["Merle", "SECOND WAVE! NEW TABLES! SAME FIELD!"], ["Norb", "There's a second WAVE."]])
+		G.save()
+		return
 	if G.step_id.begins_with("sw_"):
 		await talk([["Merle", "One thing in, one thing out. Find out what they WANT, son. It's never what you've got."]])
 		return
