@@ -55,7 +55,7 @@ const PAPER := [
 	["Nan", "the recipe cards", "My recipes! Don\'t let anybody READ them!", "\"Step one. Buy a pie.\" ...Nan. NAN.", "You didn\'t read any, did you, dear? You\'ve got a look on you."],
 	["Gus", "a year\'s milk labels", "Labels.", "\"MILK.\" \"MILK.\" \"MILK.\" \"MILK?\" He wasn\'t SURE about that one.", "Obliged. I\'d have had to guess."]]
 ## What can happen where, and the open stretch that things roll along: [z, how far east it goes].
-const KINDS := {"pudding": ["goose", "roll", "paper", "duchess", "power", "cow", "row"], "farm": ["roll", "chicks", "paper"], "east": ["goose", "roll", "paper"], "lake": ["goose", "roll", "paper"], "fair": ["goose", "roll", "paper", "chicks"], "up_town": ["goose", "roll", "paper"]}
+const KINDS := {"pudding": ["goose", "roll", "paper", "duchess", "power", "cow", "row", "tourist", "parade", "balloon"], "farm": ["roll", "chicks", "paper"], "east": ["goose", "roll", "paper"], "lake": ["goose", "roll", "paper", "balloon"], "fair": ["goose", "roll", "paper", "chicks", "parade", "balloon"], "up_town": ["goose", "roll", "paper", "parade"]}
 const LINES := {"pudding": [[38.9, 118], [66.9, 118]], "farm": [[43.0, 66]], "east": [[30.5, 98]], "lake": [[48.0, 76]], "fair": [[24.0, 80]], "up_town": [[58.4, 112]]}
 ## Where there's a fuse box. It's the nearest.
 const FUSES := [[63.0, 43.2], [22.4, 43.2], [89.0, 43.2], [49.0, 64.2], [84.0, 63.4]]
@@ -84,6 +84,7 @@ static func _over() -> void:
 	if is_instance_valid(g) and g.place:
 		for id: String in ["tb_fuse"]:
 			if g.place.things.has(id): g.place.remove(id)
+		if ev.kind == "tourist" and g.place.folk.has("The Tourist"): g.place.drop("The Tourist")
 		if ev.kind == "power": g.stage.relight()
 		if ev.kind == "row": Astir.box()["furnished"] = -1
 	ev = {}
@@ -146,6 +147,12 @@ static func start(g: Game, kind: String) -> void:
 			_mark(b.n, 1.45)
 			ev.breath = 2.4
 			ev.nodes.append(b.n)
+			if Grapevine.num("goose") >= 5 and not Grapevine.box().has("friend"): # it's come to see him
+				ev.friend = true
+				Sound.play("honk")
+				g.ui.toast("The goose is here", "It isn't running. It's looking for somebody. Stand still.", Color("ffb070"))
+				g.bark("It's seen me. It's coming OVER. It's got something in its BEAK.")
+				return
 			Sound.play("honk")
 			_shout(g, ev.q[2], "A goose has got %s" % ev.q[1], "Run it down. It's fast, but it's got no STAMINA.")
 		"roll":
@@ -254,6 +261,7 @@ static func start(g: Game, kind: String) -> void:
 				w.turn(PI / 2 if i == 0 else -PI / 2, true)
 			_shout(g, "", "There's shouting", "%s and %s, in the street. The whole street's got its curtains OPEN." % [ev.q.a, ev.q.b])
 			g.bark("Somebody's SHOUTING. It isn't even about ME.")
+		_: if not Grapevine.start(g, ev): _over()
 
 
 ## A marker over it, so it can be seen from across the street.
@@ -267,6 +275,7 @@ static func _mark(n: Node3D, y: float) -> void:
 
 
 static func _shout(g: Game, words: String, title: String, small: String) -> void:
+	if words != "" and typeof(ev.get("q")) == TYPE_ARRAY: words = Grapevine.shout(ev.q[0], ev.kind, words)
 	Sound.play("alert", -8.0)
 	if words != "" and g.place.folk.has(ev.q[0]): g.bark(words, g.place.folk[ev.q[0]] if g.place.folk[ev.q[0]].position.distance_to(g.norb.position) < 9.0 else null)
 	g.ui.toast(title, small, Color("ffb070"))
@@ -274,6 +283,7 @@ static func _shout(g: Game, words: String, title: String, small: String) -> void
 
 ## He's done it.
 static func won(g: Game, who: String, title: String, small: String) -> void:
+	Grapevine.note(ev, true)
 	box()["n"] = num("n") + 1
 	if num("n") <= 12: G.cred += 1
 	G.nerve = minf(1.0, G.nerve + 0.12)
@@ -286,6 +296,7 @@ static func won(g: Game, who: String, title: String, small: String) -> void:
 
 ## It's too late, or he walked on. No harm done, but it's in the book.
 static func missed(g: Game, words: String, bark := "") -> void:
+	Grapevine.note(ev, false)
 	Astir.note(words)
 	if bark != "": g.bark(bark)
 	_over()
@@ -357,6 +368,7 @@ static func _go(g: Game, dt: float) -> void:
 						break
 			if ev.t > ev.limit: missed(g, "The power went out. The Sheriff hit the box with a shoe, and it came back on. He's kept the shoe.", "It's back on. I did that. With my MIND.")
 		"cow": _cow(g, dt, me)
+		"tourist", "parade", "balloon": Grapevine.go(g, ev, dt)
 		"row":
 			if ev.q not in Astir._list("rows"): return won(g, "", "That's the shouting over", "The curtains have closed. All of them, at ONCE.")
 			if ev.say <= 0.0 and g.norb.talking <= 0.0:
@@ -371,6 +383,14 @@ static func _goose(g: Game, dt: float, me: Vector3) -> void:
 	var b: Dictionary = ev.b
 	var n: Node3D = b.n
 	var far := Vector2(n.position.x - me.x, n.position.z - me.z).length()
+	if ev.has("friend"):
+		g.life._go(b, me, 1.7, dt)
+		if far > 1.25 and ev.t < ev.limit: return
+		Grapevine.box()["friend"] = true
+		Sound.play("honk", -4.0, 1.3)
+		g.bark("It's seven dollars. In NICKELS. It's put them on my shoe. ...We've got an UNDERSTANDING.")
+		Purse.earn(g, 7, "From the goose. It didn't want a receipt.")
+		return won(g, "", "The goose respects him", "It'll still take things. But it'll look sorry. No, it won't.")
 	if far < 0.95:
 		Sound.play("honk", 0.0, 0.8)
 		g.bark("Give it. GIVE it. That's not YOURS. ...Thank you.")
