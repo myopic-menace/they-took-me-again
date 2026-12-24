@@ -156,7 +156,7 @@ static func box() -> Dictionary:
 
 
 static func open_() -> bool:
-	return G.chapter >= 2
+	return G.chapter >= 2 and Pace.open("realm")
 
 
 static func downs() -> Dictionary: # raid: the best there's been, 1 plain, 2 heroic
@@ -248,10 +248,7 @@ static func drama() -> Array:
 
 # ================================================================ how it gets into the game
 
-static func tick(g: Game, _dt: float) -> void:
-	if not open_() or box().has("told") or not Forum.box().has("told") or G.seconds - float(Forum.box()["told"]) < 240.0 or g.place.key != "pudding" or not g.can_hurry(): return
-	box()["told"] = 1
-	g.ui.toast("The guild needs its leader", "Everbrim Online's in his bookmarks. On the Web. He's level 60 in there.", UI.AMBER)
+const NEWS := {"realm": {"when": ["board", 10], "say": ["The guild needs its leader", "Everbrim Online's in his bookmarks. On the Web. He's level 60 in there."]}}
 
 
 # ================================================================ pictures, a letter to a square

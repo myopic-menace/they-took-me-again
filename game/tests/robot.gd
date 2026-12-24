@@ -26,6 +26,8 @@ var on_case := "" # how much there is to each case: steps walked, doors and buse
 var toll := [0.0, 0, 0]
 var pace := false # --pace says how long each step of the story takes somebody who reads every line
 var pace_of := ""
+var news := false
+var offered := {} # everything that has had a marker over it, or been in the list, so far
 var spent := [0.0, 0.0, 0] # seconds of reading, metres walked, lines
 var was_at := Vector3.ZERO
 var was_in := ""
@@ -38,6 +40,11 @@ func _ready() -> void:
 			until = a.get_slice("=", 1)
 		if a == "--pace":
 			pace = true
+		if a == "--opening": # a new game opens up a bit at a time, and all the way in the end
+			_opening.call_deferred()
+		if a == "--news": # what a first time player is told and offered, and when
+			news = true
+			_tell_news.call_deferred()
 		if a == "--cases":
 			cases = true
 		if a.begins_with("--case="):
@@ -115,6 +122,63 @@ func snap(what: String) -> void:
 	get_viewport().get_texture().get_image().save_png("%s/%02d-%s-%02d-%s.png" % [film, G.step, g.story.now.get("id", ""), shots, what])
 	RenderingServer.render_loop_enabled = false
 	shots += 1
+
+
+## A new game: never too much at once, and nothing left out in the end.
+func _opening() -> void:
+	set_process(false)
+	while g.busy > 0 or g.norb == null or g.story._busy_enter: await get_tree().process_frame
+	var s := g.story
+	if not Pace.new_game(): fail("this isn't a new game")
+	G.flags["files"] = true
+	var most := 0
+	for i in s.steps.size():
+		if s.steps[i].has("aside") or s.steps[i].get("hero", "Norb") != "Norb": continue
+		G.step = i
+		s.now = s.steps[i]
+		var had := G.chapter
+		G.chapter = s.chapter()
+		G.flags["case_pie"] = i > 1
+		if i > 1: G.cases["pie"] = -1
+		Pace.look_round(s, G.chapter > had)
+		most = maxi(most, _fresh().size())
+		if i == 1 and (_fresh().size() > 5 or Pace.open("lair") or Pace.open("shop") or Pace.open("blade")): fail("too much at the start: %s" % [_fresh()])
+		if s.steps[i].id == "after": break
+	if most > 24: fail("%d new cases at once" % most)
+	for id: String in Pace.news():
+		if not Pace.open(id): fail("never told about " + id)
+	var n := 0
+	while not _fresh().is_empty() and n < 500: # and every case turns up, whatever he does first
+		G.cases[_fresh().pick_random()] = -1
+		Pace.look_round(s)
+		n += 1
+	for c: Dictionary in Cases.LIST:
+		if int(G.cases.get(c.id, 0)) >= 0: fail("never turns up: " + c.id)
+	if not s._enough(): fail("he never goes to The Board")
+	print("%d cases, %d at once at most" % [n + 1, most])
+	print("ROBOT DONE")
+	Game.leave()
+
+
+func _fresh() -> Array:
+	return Cases.LIST.map(func(c: Dictionary) -> String: return c.id).filter(func(k: String) -> bool: return Cases.is_open(k) and int(G.cases.get(k, 0)) == 0)
+
+
+func _tell_news() -> void:
+	while g.ui == null: await get_tree().process_frame
+	g.ui.toasts.child_entered_tree.connect(func(p: Node) -> void: print("  NEWS %4.0f s [%s]" % [G.seconds, " / ".join(p.find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text))]))
+
+
+## Everything on offer that wasn't before: cases, and markers in the place he's in.
+func _offers(id: String) -> void:
+	var l: Array = []
+	for c: Dictionary in Cases.LIST + Chores.LIST:
+		if g.story.cases_open() and Cases.is_open(c.id) and int(G.cases.get(c.id, 0)) >= 0 and not offered.has(c.id): l.append(c.id)
+	var up: Array = g.place.things.keys().filter(func(q: String) -> bool: return g.story.wants(q))
+	for q: String in up:
+		if not offered.has(G.place + q): l.append("!" + q)
+	for q: String in l: offered[q if not q.begins_with("!") else G.place + q.substr(1)] = 1
+	print("  OFFER %4.0f s %s in %s: %d markers up. New: %s" % [G.seconds, id, G.place, up.size(), ", ".join(l)])
 
 
 ## How much there is to read, and how long that takes.
@@ -795,6 +859,9 @@ func _process(dt: float) -> void:
 			spent[1] += minf(2.0, was_at.distance_to(g.norb.position))
 		was_in = G.place
 		was_at = g.norb.position
+	if news and g.busy == 0 and g.norb and not offered.has("at" + id + G.place):
+		offered["at" + id + G.place] = 1
+		_offers(id)
 	if pace and id != pace_of:
 		if pace_of != "":
 			print("PACE %s: %d s of reading in %d lines, %d m walked" % [pace_of, spent[0], spent[2], spent[1]])
@@ -865,12 +932,15 @@ func _process(dt: float) -> void:
 			Game.leave()
 			return
 	var to := g.story.goal_id()
+	if cases and G.follow == "last" and not party and G.cases.get("last", 0) == 0: # there's more to do first
+		if (Cases.LIST + Chores.LIST).any(func(c: Dictionary) -> bool: return not Cases.next(c.id).is_empty()): G.follow = ""
 	if cases and id != "pie" and g.story.case_id() == "" and g.story.cases_open():
 		for c: Dictionary in Cases.LIST + Chores.LIST:
 			if not Cases.next(c.id).is_empty():
 				G.follow = c.id
 				print("CASE ", c.id)
 				break
+		if G.follow == "" and G.cases.get("last", -1) == 0: G.follow = "last"
 	if cases and g.story.case_id() != "":
 		to = g.story.case_id()
 	elif cases and id == "after" and G.did("party"):

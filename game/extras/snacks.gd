@@ -107,7 +107,7 @@ static func sub(k: String) -> Dictionary:
 
 
 static func ready() -> bool:
-	return G.did("files") and G.hero == "Norb" and G.special == ""
+	return G.did("files") and G.hero == "Norb" and G.special == "" and Pace.open("snacks")
 
 
 static func find(id: String) -> Array:

@@ -95,7 +95,7 @@ static func set_up(p: Place) -> void:
 		if not p.things.has("ws_spike"): p.put("ws_spike", 11.4, 1.5, 0, {}, {"id": "ws_spike", "name": "Orders", "free": true, "y": 0.93, "reach": 1.5})
 		if at("orders") == 0:
 			Workshop.put("orders")
-			Game.me.ui.toast("There's a spike on Dad's bench", "There's slips on it. It's people. They want things BUILT.", UI.AMBER)
+			Pace.later("There's a spike on Dad's bench", "There's slips on it. It's people. They want things BUILT.", UI.AMBER)
 		if given() == ORDERS.size() and not p.things.has("ws_sign"): p.put("ws_sign", 12.4, 1.06, 0, {}, {"id": "ws_sign", "name": "A sign", "free": true, "reach": 1.9})
 	for i in ORDERS.size():
 		var q: Dictionary = ORDERS[i]
