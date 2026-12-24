@@ -349,7 +349,7 @@ func _made_up(i: int) -> void:
 	var then: Array = [
 		[[[PRIS, "Ooh. We never had a robot."], [NEIL, "It was a DIFFERENT ship."]], [[RON, "Nine?"], [NEIL, "Ten."]], [[MAUREEN, "Your boss, love? From the carpet warehouse?"], [NEIL, "It was an alien that LOOKED like him. It had his... it had his sigh."]]],
 		[[[RON, "Who did you say?"], [NEIL, "I said I'd have to look it up."]], [[NEIL, "I don't think it had thought it through."], [PRIS, "They don't always, dear."]], [[NEIL, "Nobody'd said it in a while. So I went with it."], [MAUREEN, "..."], [MAUREEN, "Go on, love."]]],
-		[[[NEIL, "With a... chair. I've got a bad shoulder, so I used the other one."], [RON, "The other chair?"], [NEIL, "...Yes."]], [[NEIL, "In a cupboard. I'm good at it. You'd be surprised how long before anybody looks."]], [[NEIL, "They said there'd been a restructure."], [MAUREEN, "The ALIENS did?"], [NEIL, "..."], [NEIL, "With LASERS."]]]]
+		[[[NEIL, "With a... chair. I've got a bad shoulder, so I used the other one."], [RON, "The other chair?"], [NEIL, "...Yes."]], [[NEIL, "In a closet. I'm good at it. You'd be surprised how long before anybody looks."]], [[NEIL, "They said there'd been a restructure."], [MAUREEN, "The ALIENS did?"], [NEIL, "..."], [NEIL, "With LASERS."]]]]
 	await talk(then[i][c])
 	g.loose()
 	G.flags["tt_n%d" % (i + 1)] = true

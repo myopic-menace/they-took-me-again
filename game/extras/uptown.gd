@@ -44,7 +44,7 @@ const GOODS := [
 	["strap", "An accordion strap", 11, 10, "Lonesome Lou", "Why's an accordion strap in ELECTRIC? ...Because it's for somebody on the RADIO."],
 	["plugs", "Earplugs. Pack of forty", 5, 5, "", "\"BLOCKS ALL KNOWN SNORES.\" I don't need these. I don't snore. I've got a whole STREET that says I do."],
 	["insoles", "Insoles. \"WALK LIKE A MAN HALF YOUR FEET\"", 30, 5, "", "They're going IN. Right now. In the aisle."],
-	["machine", "An answering machine", 40, 10, "", "People could ring me, and I wouldn't have to be THERE. That's the DREAM."],
+	["machine", "An answering machine", 40, 10, "", "People could call me, and I wouldn't have to be THERE. That's the DREAM."],
 ]
 ## What happens when he gives it to them.
 const THANKS := {
@@ -140,7 +140,7 @@ const MESSAGES := [
 	["Mom", "Hi, hon. It's Mom. I'm upstairs. ...I just wanted to see if it worked. Love you. Bye. ...How do I hang up? NORBERT! HOW DO I HANG UP?"],
 	["Sheriff Buckley", "Norbert, it's Sheriff Buckley. That light you reported. It was the sun. ...It's gas. The sun's gas. I looked it UP. So I was right."],
 	["Mrs. Hendershot", "It's Ida, dear. I can see you're out. I can see you're out because I can see you. Turn round. ...No, the other way."],
-	["Lonesome Lou", "This is Lou, up on the hill. Nobody rang in tonight. So I thought I'd ring out."],
+	["Lonesome Lou", "This is Lou, up on the hill. Nobody called in tonight. So I thought I'd call out."],
 	["Kiran", "Hey, man. It's Kiran. The microwaves say hi. ...Actually just the one."],
 	["Regular Steve", "HELLO, NORBERT'S BOX. I AM SPEAKING TO A BOX. THIS IS A VERY REGULAR THING TO DO. HOW ARE YOUR LAMPS."],
 	["Ms. Quill", "Mr. Plunkett. \"Saucers And You\" is now six thousand days overdue. I'm not angry. I'm just going to breathe for a minute."],
@@ -149,7 +149,7 @@ const MESSAGES := [
 	["Brad", "Bro. It's Brad. If you hear a noise, that's not me. I'm not scared. I'm just calling to check YOU'RE not scared. Bro? ...Bro?"],
 	["Gus", "...Yep."],
 	["Odell", "Welcome to Oodlemart! ...Sorry, son. Habit. It's Odell. There's a cart in the pond."],
-	["Marlene", "Good morning, this is First Pudding Savings. Your balance is one dollar and twelve cents. I'm just ringing round everybody. That's everybody."],
+	["Marlene", "Good morning, this is First Pudding Savings. Your balance is one dollar and twelve cents. I'm just calling everybody. That's everybody."],
 	["Gladys", "This is the FIRE DEPARTMENT. There's no fire. I'm testing the LINE. ...If there WAS a fire, this is how I'd sound. FIRE!! ...See? Anyway."],
 	["Somebody At The Door", "This is The Last Inn. We could hear you snoring last night. You were in your own bed. It's four miles."],
 	["Mom", "It's Mom again, hon. I've made too much meatloaf. I've made the right amount of meatloaf. I've made meatloaf. Come up."],
@@ -334,7 +334,7 @@ static func use(s: Story, id: String) -> bool:
 		"up_fountain":
 			put("wish", num("wish") + 1)
 			Sound.play("splash", -8.0)
-			g.bark(["I wished for the TRUTH. And a tender. In that order.", "I can't say what I wished for. Or it goes to somebody ELSE. There's a QUEUE.", "I wished that everybody'd be all right. ...And a tender.", "There's a dollar eighty in there. That's a hundred and eighty people who WANTED something."][(num("wish") - 1) % 4])
+			g.bark(["I wished for the TRUTH. And a tender. In that order.", "I can't say what I wished for. Or it goes to somebody ELSE. There's a LINE.", "I wished that everybody'd be all right. ...And a tender.", "There's a dollar eighty in there. That's a hundred and eighty people who WANTED something."][(num("wish") - 1) % 4])
 		_:
 			if not UpPlaces.says.has(id): return false
 			var l: Array = UpPlaces.says[id]
@@ -391,7 +391,7 @@ static func _buy(g: Game, q: Array) -> void:
 			put("machine", 1)
 			put("since", G.seconds - 390.0)
 		_: got().append(q[0])
-	g.ui.toast(q[1], {"insoles": "He walks a bit quicker, from now on.", "machine": "It's by the stairs, in the basement. People will ring.", "plugs": "Somebody in Upper Pudding's been complaining about noise."}.get(q[0], "It's for somebody. Talk to people to give it to them."), Color("8ad8d0"))
+	g.ui.toast(q[1], {"insoles": "He walks a bit quicker, from now on.", "machine": "It's by the stairs, in the basement. People will call.", "plugs": "Somebody in Upper Pudding's been complaining about noise."}.get(q[0], "It's for somebody. Talk to people to give it to them."), Color("8ad8d0"))
 	g.bark(q[5])
 
 
@@ -570,7 +570,7 @@ static func _play(g: Game) -> void:
 	for i in waiting():
 		var q: Array = MESSAGES[num("heard") % MESSAGES.size()]
 		put("heard", num("heard") + 1)
-		l.append(["Norb", "*BEEP*"] if i else ["Norb", "I've got MESSAGES. Plural. Like a DENTIST."] if waiting() > 1 else ["Norb", "There's a light. Somebody RANG."])
+		l.append(["Norb", "*BEEP*"] if i else ["Norb", "I've got MESSAGES. Plural. Like a DENTIST."] if waiting() > 1 else ["Norb", "There's a light. Somebody CALLED."])
 		l.append(q)
 	put("since", G.seconds)
 	Sound.play("beep")

@@ -275,6 +275,9 @@ func finish() -> void:
 			if back >= 0:
 				_outdoors.append([n, rooms[back].house])
 		var big: Vector3 = n.get_meta("size", Vector3.ZERO)
+		if sky and n.position.y >= 2.9 and not n.has_meta("wall"): # up over the door, and gone when the roof is
+			for id: String in houses:
+				if houses[id].roof != null and Rect2(houses[id].rect).grow(0.6).has_point(Vector2(n.position.x, n.position.z)): _outdoors.append([n, id])
 		if sky and big.x >= 2.0 and big.y >= 2.0 and room_of(n.position) < 0: # a stall by the front wall would hide the rooms behind it
 			for id: String in houses:
 				var f := Rect2(houses[id].rect)
@@ -455,7 +458,7 @@ func _make_house(id: String) -> void:
 				m.box(Vector3(long * 0.28, span * 0.3, -span * 0.2), Vector3(0.6, 1.5, 0.6), Color("8a5a4a"), 2)
 			m.at()
 		else:
-			m.box(mid + Vector3(0, 0.08, 0), Vector3(r.size.x + 0.3, 0.16, r.size.y + 0.3), rc, 13)
+			m.box(mid + Vector3(0, 0.08, 0), Vector3(r.size.x + 0.1, 0.16, r.size.y + 0.1), rc, 13) # inside the edge, or the two show through each other
 			for q: Array in [[0, -1], [0, 1], [-1, 0], [1, 0]]:
 				var along: bool = q[0] == 0
 				m.box(mid + Vector3(q[0] * (r.size.x / 2.0 + 0.05), 0.3, q[1] * (r.size.y / 2.0 + 0.05)), Vector3(r.size.x + 0.4 if along else 0.2, 0.55, 0.2 if along else r.size.y + 0.4), Color(o.get("c", "a8a090")).darkened(0.1), 13)

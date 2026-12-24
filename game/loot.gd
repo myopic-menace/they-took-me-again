@@ -105,7 +105,7 @@ const FINDS := {
 	"magnet": ["Fridge magnet", "I've had it on the fridge, the boiler, and one of Brad's fillings. It held.", "shiny"],
 	"wingnut": ["Wing nut", "Righty tighty. I've been turning it since Thursday.", "shiny"],
 	"deposit": ["Deposit slip", "Four dollars and eleven cents. Under \"purpose\", I'd put \"WAR CHEST\".", ""],
-	"sardines": ["Tin of sardines", "I've shaken it. There's six. They've got more room than I have.", "food"],
+	"sardines": ["Can of sardines", "I've shaken it. There's six. They've got more room than I have.", "food"],
 	"tidetable": ["Tide table", "For Ohio. It's just the word \"no\", 365 times.", ""],
 	"ruler": ["Eleven inch ruler", "Somebody's got the other inch. And they're MEASURING with it.", ""],
 }
@@ -486,6 +486,10 @@ class Pockets extends Mini:
 		for k in PAGES.size():
 			draw_rect(tab(k), Color("24352d") if k == page else Color("1b1e20"))
 			middle(tab(k).get_center() + Vector2(0, 7), PAGES[k], 17, UI.GREEN if k == page else UI.DIM, Kit.bold)
+		var deep := ceili(l.size() / 4.0)
+		if deep > 4: # there's more of it further down
+			draw_rect(Rect2(area.position + Vector2(541, 98), Vector2(4, 386)), Color(1, 1, 1, 0.08))
+			draw_rect(Rect2(area.position + Vector2(541, 98 + 386.0 * top / deep), Vector2(4, 386.0 * 4 / deep)), UI.GREEN)
 		for i in 16:
 			var r := spot(i)
 			var j := i + top * 4

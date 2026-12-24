@@ -47,7 +47,7 @@ const MOM := [
 	"You left the kitchen light on for three nights. Whatever's coming can see the house number just fine.",
 	"Please stop putting a glass to the ceiling. If you want to know how bowling went, ask. I got a 212. Ask anyway.",
 	"Your hat's drying on the salad spinner. Do NOT get ideas. I barely caught it the first time.",
-	"I signed for the parcel marked \"EYES ONLY\". I told the driver it was socks. He said it usually is.",
+	"I signed for the package marked \"EYES ONLY\". I told the driver it was socks. He said it usually is.",
 	"I've had a headache since four. Could you investigate quietly, till supper? You can yell your findings at six.",
 	"If you take my good pan out again, bring it home facing UP. We lost a whole lasagna learning that.",
 	"I found your other sandal. Tell the Sheriff thank you, and that you were wrong. In that order, or he'll hang up.",

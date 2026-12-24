@@ -198,7 +198,7 @@ static func _oodle(p: Place) -> void:
 	p.put("armchair", 76.4, 29.4, 330, {"c": "7a8a4a"}, u("up_mychair", "The ninth chair", ["There's tape on the back. \"N.P. (CUSTOMER).\" It's the good one. They gave me the one with ARMS.", "I sat in it for ten minutes. Nobody said \"can I help you\". They said \"budge UP\"."]))
 	p.put("coffee", 73.2, 30.8, 0)
 	p.put("up_kettle", 77.6, 31.4, 0, {}, {"free": true, "y": 0.92})
-	p.put("counter", 77.8, 31.6, 270, {}, u("up_kettle", "The kettle", "It's got a rota. Everybody's on it. Somebody's added me. In PEN."))
+	p.put("counter", 77.8, 31.6, 270, {}, u("up_kettle", "The kettle", "It's got a schedule. Everybody's on it. Somebody's added me. In PEN."))
 	p.put("lamp", 71.6, 29.0, 0)
 	p.put("rug", 74.0, 31.0, 0, {"w": 3.0, "d": 2.0, "c": "8a4a3a"})
 

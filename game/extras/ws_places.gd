@@ -66,7 +66,7 @@ static func storage(p: Place) -> void:
 	p.put("bed", 5.0, 6.7, 90, {"c": "5a6a7a"})
 	# ---- two: there's a rota
 	p.put("ws_ties", 11.6, 3.7, 0, {}, u("wl_ties", "The same outfit, six times", "Three for the week. Three for the wash. It's a UNIFORM. They're a TEAM."))
-	p.put("board", 10.0, 3.1, 0, {"t": "MON: A   TUE: B\nWED: C   THU: A", "w": 1.4, "h": 0.8, "px": 0.12, "c": "f0ece0", "tc": "3a3a5a"}, u("ws_rota", "A rota", "", {"free": true, "reach": 1.8}))
+	p.put("board", 10.0, 3.1, 0, {"t": "MON: A   TUE: B\nWED: C   THU: A", "w": 1.4, "h": 0.8, "px": 0.12, "c": "f0ece0", "tc": "3a3a5a"}, u("ws_rota", "A schedule", "", {"free": true, "reach": 1.8}))
 	p.put("table", 11.6, 6.0, 0, {"w": 1.0, "d": 0.8})
 	p.put("bunk", 9.7, 5.8, 0)
 	# ---- three: they're his

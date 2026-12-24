@@ -109,7 +109,7 @@ const LIST := {
 	"catalog-dusk": ["Hat catalog, The Dusk", "mall", "w", 68, 8, Rect2(96, 256, 96, 99),
 		"The Dusk. \"Feather trim, distinctive style.\" The feather's extra. The style's extra. I'm out of money at the brim."],
 	"poster-lunar-line": ["Lunar Line radio poster", "hill", "w", 24, 17, Rect2(480, 640, 91, 128),
-		"\"Tell us what you saw before it sees you.\" I rang. I was on for three hours. It was a wrong number."],
+		"\"Tell us what you saw before it sees you.\" I called. I was on for three hours. It was a wrong number."],
 	"catalog-gale": ["Hat catalog, The Gale", "hill", "n", 33, 21, Rect2(288, 256, 96, 98),
 		"The Gale. It's got a chin strap. A hat with a SEAT BELT. Somebody up here understands me."],
 	"mag-crust": ["Crust magazine", "lake", "n", 48, 6, Rect2(672, 256, 91, 128),

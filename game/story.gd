@@ -1341,7 +1341,7 @@ const CHATS := {
 	"Carl": [["Windmill's on hole four's side. It takes sides.", "No refunds. No regrets.", "Hole four's a par three. The course record's nineteen. You're looking at him."]],
 	"Bird Man": [["Ever seen a baby pigeon? EXACTLY.", "I left a double A on the windowsill last night. This morning? GONE."]],
 	"Soup Man": [["Is it food? Is it a drink? Nobody will put it in writing.", "I asked for it in a glass, once. The waiter went and got another waiter."]],
-	"Kevin": [["Tiny moon? Tea towel? Tiny moon on a tea towel?", "We close at Thursday. We open at Thursday.", "If you see a duck, no you didn't.", "We don't sell many magnets up here, sir. There's nothing to stick them to but me."]],
+	"Kevin": [["Tiny moon? Dish towel? Tiny moon on a dish towel?", "We close at Thursday. We open at Thursday.", "If you see a duck, no you didn't.", "We don't sell many magnets up here, sir. There's nothing to stick them to but me."]],
 	"Reginald": [["Sir's brim is showing.", "We don't sell caps, sir. We don't say the word.", "If sir is going to weep, the handkerchiefs are felt.", "Sir may try it on. Sir may not do that face while he does."]],
 	"Tammy": [["Tenders, hon? Four sauces. Five if you count tears.", "Did he look over here? Don't look. Did he LOOK?", "I've wiped this counter eleven times today. He's wiped his twice. Somebody ought to TELL him."]],
 	"Hank": [["Nugget? Go on. It's a circle. It's infinity.", "What's she saying about me? Is it mean? ...Good.", "She's wiped that counter eleven times. I've done two. I'm SAVING it."]],

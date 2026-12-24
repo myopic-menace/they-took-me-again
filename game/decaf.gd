@@ -102,7 +102,7 @@ func steps() -> Array:
 			_props(),
 		"run": func() -> void: _fresh(0),
 		"on": {"dc_kit": func() -> void:
-			await talk([["Norb", "\"IN CASE OF END.\" One water cannon. One thermos. One hat, spare. One tin of coffee, best before 1999."], ["Norb", "They're groaning for coffee. So we GIVE them coffee. In the face. From a DISTANCE."], [null, "item"], [func() -> void:
+			await talk([["Norb", "\"IN CASE OF END.\" One water cannon. One thermos. One hat, spare. One can of coffee, best before 1999."], ["Norb", "They're groaning for coffee. So we GIVE them coffee. In the face. From a DISTANCE."], [null, "item"], [func() -> void:
 				g.place.remove("dc_kit")
 				_fresh(8)
 				g.norb.pose = "hold"

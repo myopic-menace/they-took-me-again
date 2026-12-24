@@ -31,7 +31,7 @@ const ROWS := [
 		{"a": "It's a receipt. {b} bought a TUBA. In the SALE.", "b": "It's a washing machine, with one shoe in it. It's {a}'s shoe.", "n": "It's a frog. He's in the drain. The drain makes him sound like a much bigger FROG."},
 		"They've agreed on ten o'clock. After that it's got to be a \"wib\"."],
 	["birthday", "the birthday", "It was my birthday. {b} said, \"Oh, is it?\" And then walked OFF.", "I walked off to get the CAKE. And when I came back, there was nobody there.", "I signed a card. I don't know whose it was. I put \"Sorry\", to be safe.",
-		{"a": "{b}'s calendar. The day's got a ring round it. \"{a}'S BIRTHDAY. BE OUT.\"", "b": "There's a cake, in a box, in the hedge. \"HAPPY BIRTHDAY {a}\". It's been here for DAYS. ...It's still good.", "n": "I've checked the records. It wasn't {a}'s birthday. It's in MARCH. It's always been in March."},
+		{"a": "{b}'s calendar. The day's got a ring around it. \"{a}'S BIRTHDAY. BE OUT.\"", "b": "There's a cake, in a box, in the hedge. \"HAPPY BIRTHDAY {a}\". It's been here for DAYS. ...It's still good.", "n": "I've checked the records. It wasn't {a}'s birthday. It's in MARCH. It's always been in March."},
 		"There's been a cake. I got a corner. The corner's the BEST bit."],
 	["ladder", "the borrowed rake", "{b} borrowed my rake. I got one back. It wasn't my rake. It was a rake LIKE my rake.", "It's the same rake! It's got a new head. And a new handle.", "I saw a man with a rake. It could've been anybody's rake. It could've been anybody's MAN.",
 		{"a": "Two rakes. One's got \"{a}\" on it, in marker. It's been hidden behind the OTHER one.", "b": "There's a receipt. New head, and a new handle. {b} paid for both. It's the same rake. PHILOSOPHICALLY.", "n": "There's a hole in the ground, with a rake in it. A raccoon's holding the other end."},
@@ -497,7 +497,7 @@ static func about(who: String) -> Array:
 	var q := row_of(who)
 	if q.get("heard", false): l.append("Not speaking to %s. It's about %s.%s" % [q.b if q.a == who else q.a, _row(q.id)[1], " I know what HAPPENED." if q.get("clue", false) else ""])
 	var n := likes(who)
-	if n != 0: l.append({3: "Thinks I'm all right. MORE than all right. I've asked for it in writing.", 2: "Likes me. I'm looking into it.", 1: "Nodded at me. On PURPOSE.", -1: "A bit cross with me. I was only being ACCURATE.", -2: "Cross with me. There may have been an accusation.", -3: "Not speaking to me. LOUDLY."}[n])
+	if n != 0: l.append({3: "Thinks I'm all right. MORE than all right. I've asked for it in writing.", 2: "Likes me. I'm looking into it.", 1: "Nodded at me. On PURPOSE.", -1: "A little mad at me. I was only being ACCURATE.", -2: "Mad at me. There may have been an accusation.", -3: "Not speaking to me. LOUDLY."}[n])
 	return l
 
 

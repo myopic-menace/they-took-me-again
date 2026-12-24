@@ -26,7 +26,7 @@ const TWISTS := {
 	"lib": [["two", "THE OTHER BUFFER", "They've bought a second one. It's got a second EYE. I mean, it's got its own."], ["dark", "LIGHTS OUT", "The lights are on a timer. The timer's gone to BED. I've got a flashlight."]],
 	"store": [["sale", "MIDNIGHT SALE", "It's the sale. They're ALL awake. From the first box."], ["order", "IN THAT ORDER", "The boxes have to go in order tonight. One to five. Or it rings, and it starts AGAIN."]],
 	"farm": [["restless", "A FULL MOON", "There's a full moon. The herd won't settle. They've been walking about since TEN."], ["friend", "FOURTEEN", "I've counted fourteen. He's brought somebody. There's TWO of them."]],
-	"inn": [["full", "NO VACANCY", "Every room's taken. There's a convention. It's for bell people."], ["shy", "SHY GUESTS", "They'll ring. They won't shout. I've got to go to the door, and ASK."]],
+	"inn": [["full", "NO VACANCY", "Every room's taken. There's a convention. It's for bell people."], ["shy", "SHY GUESTS", "They'll call. They won't shout. I've got to go to the door, and ASK."]],
 	"phone": [["storm", "CROSSED LINES", "There's a storm on the wires. Everybody's in a hurry, and nobody can HEAR."], ["blank", "NO LABELS", "Somebody's washed the board. The labels came off. I'll have to go from MEMORY."]],
 }
 const PLACES := {
@@ -325,7 +325,7 @@ static func _said(s: Story, who: String) -> bool:
 				[["Mr. Fabrice", "A woman stopped. In the street. She put her bags DOWN."], ["Mr. Fabrice", "Forty years. It was worth it for the bags."]]]
 		"Mr. Hobb":
 			l = [[["Mr. Hobb", "Front desk. ...That's what she used to say. I've got her voice for it, nearly."]],
-				[["Mr. Hobb", "Somebody rang at three. I answered it. Do you know how good that is? Being the one who ANSWERS?"]],
+				[["Mr. Hobb", "Somebody called at three. I answered it. Do you know how good that is? Being the one who ANSWERS?"]],
 				[["Mr. Hobb", "I've put you down for Room 11. Whenever you like. The bell works."], ["Norb", "What if nobody comes?"], ["Mr. Hobb", "I'm right downstairs, son."]]]
 		"Opal":
 			l = [[["Opal", "At the tone, the time will be... oh, it's you. It'll be five past YOU."]],
@@ -333,7 +333,7 @@ static func _said(s: Story, who: String) -> bool:
 				[["Opal", "You said \"three seventeen\" like you were telling on it."], ["Norb", "It KNEW what it did."]]]
 		"Regular Steve":
 			if G.place != "nw_farm": return false
-			l = [[["Regular Steve", "SHH. DEBORAH HAS JUST GONE OFF."], ["Norb", "Which one's Deborah?"], ["Regular Steve", "THE ONE WHO SNORES IN A CIRCLE."]],
+			l = [[["Regular Steve", "SHH. DEBORAH HAS JUST DROPPED OFF."], ["Norb", "Which one's Deborah?"], ["Regular Steve", "THE ONE WHO SNORES IN A CIRCLE."]],
 				[["Regular Steve", "I HAVE SLEPT FOR AN ENTIRE HOUR. I HAD A PICTURE IN MY HEAD. IT MOVED."], ["Norb", "That's a dream, Steve."], ["Regular Steve", "THERE WAS A LAMP IN IT."]],
 				[["Regular Steve", "GUS COUNTED THIRTEEN TODAY. HE SAID \"GOOD\"."]]]
 	if l.is_empty(): return false

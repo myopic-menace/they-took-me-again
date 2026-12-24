@@ -26,7 +26,7 @@ const FACTS := [
 const JOBS := [
 	["Lean on the witnesses", "bump", 12, "They ALL talked. They said \"ding\"."],
 	["Find the paperwork", "drop", 5, "It was filed under T. For TRUTH."],
-	["Follow that car", "spin", 3, "It went round and round. It was a ROUNDABOUT."],
+	["Follow that car", "spin", 3, "It went round and round. It was a TRAFFIC CIRCLE."],
 	["Check the perimeter", "ufo", 4, "It's all still there. It's a GOOD perimeter."],
 	["Shake something loose", "sling", 6, "Something came loose. I think it was the table."],
 	["Look in the saucer", "hole", 2, "There's nobody in there. That's what they'd WANT it to look like."],

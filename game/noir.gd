@@ -126,7 +126,7 @@ func steps() -> Array:
 			"@Sheriff Buckley": func() -> void: await talk([[ME, "Buckley. Dirtiest cop in the city. He'd been on the take for years. Mostly he took pie."], ["Sheriff Buckley", "I paid for this pie, Norbert."], [ME, "That's what they all say. He had a receipt. The good ones always do."]]),
 			"@Gus": func() -> void: await talk([[ME, "The piano man knew one note. He played it like it owed him money."], ["Gus", "...Is this on?"]]),
 			"@Mrs. Hendershot": func() -> void: await talk([["Mrs. Hendershot", "I saw the whole thing, young man."], ["Norb", "WHAT did you see?"], ["Mrs. Hendershot", "Nothing. It was dark. I saw ALL of it."]]),
-			"nr_don": func() -> void: await talk([[ME, "The Don. He ran the alley. Nothing went in a bin in this town without him hearing about it."], ["Norb", "I'll be back, Don. When I've got something SHINY."]])}},
+			"nr_don": func() -> void: await talk([[ME, "The Don. He ran the alley. Nothing went in a trash can in this town without him hearing about it."], ["Norb", "I'll be back, Don. When I've got something SHINY."]])}},
 
 	{"id": "nr_tail", "aside": true, "no_cases": true, "place": "noir", "back": "street", "goal": "Tail the big man", "sub": "White coat. Orange shoes. He's out in the rain, by the lamppost.", "at": "nr_boss", "need": ["nr_flag"],
 		"cast": folk,
@@ -137,7 +137,7 @@ func steps() -> Array:
 		"on": {"@Gus": _wrong,
 			"@Wanda": func() -> void: await talk([["Wanda", "Any luck, hon?"], [ME, "I told her it was nearly over. It was. For SOMEBODY."]])}},
 
-	{"id": "nr_quiet", "aside": true, "no_cases": true, "place": "noir", "back": "club", "goal": "Go and think, in the rain", "sub": "The alley, out past the club. The Don's a good listener. He's got no choice. He's in a bin.", "at": "nr_don", "need": ["nr_told"], "cast": folk, "verbs": {"nr_don": "Talk to the Don"},
+	{"id": "nr_quiet", "aside": true, "no_cases": true, "place": "noir", "back": "club", "goal": "Go and think, in the rain", "sub": "The alley, out past the club. The Don's a good listener. He's got no choice. He's in a trash can.", "at": "nr_don", "need": ["nr_told"], "cast": folk, "verbs": {"nr_don": "Talk to the Don"},
 		"on": {"nr_don": _quiet}},
 
 	{"id": "nr_lineup", "aside": true, "no_cases": true, "place": "noir", "spot": "club", "turn": 180.0, "goal": "Name the thief", "sub": "They're all here. There's a line of shapes behind the sheet.", "at": "nr_sheet", "need": ["nr_solved"],

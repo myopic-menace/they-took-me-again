@@ -216,7 +216,7 @@ func steps() -> Array:
 			await say("Professor Gloob", ["To a SANDWICH, perhaps.", "We tried. It kept asking for the manager.", "..."][i])
 			if i == 2:
 				await say("Professor Gloob", "In thirty years, nobody's ever said that one.")
-			await say("Professor Gloob", ["Nought out of three. We're short of contestants. You're in.", "One out of three. That's a professorship, where I'm from. You're in.", "Two out of three. You're in.", "Full marks. Have you considered leaving the house more?"][ok])
+			await say("Professor Gloob", ["Zero out of three. We're short of contestants. You're in.", "One out of three. That's a professorship, where I'm from. You're in.", "Two out of three. You're in.", "Full marks. Have you considered leaving the house more?"][ok])
 			await say("Zib", "In WHAT?")
 			await say("Professor Gloob", "The Human Lookalike Contest, dear boy. You're contestant two.")
 			g.hush()

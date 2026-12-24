@@ -73,7 +73,7 @@ const CRIMES := [
 		["normbin", "I've got one. \"THAT'S A LOT OF TENDERS. YOU KEEP GOING.\" ...I'm going to frame it."], ["cooler", "There's a pad behind the cooler at the gas station. Same paper. The top one says \"BE NICE TO WANDA'S COFFEE GROUNDS\"."],
 		"Nobody ever says anything nice to anybody's trash. You do your best with it, all week, and then it's just GONE."],
 	["shed", "The Shed's Got A Doorbell", "Your shed, son. Somebody's fitted it with a doorbell. It's wired up properly and everything.",
-		["shed", "I rang it. It went \"ding dong\". It's a SHED. ...I waited. I don't know what for."], ["dish", "They ran the wire off my satellite dish. It's very neat. It's neater than MINE."],
+		["shed", "I called it. It went \"ding dong\". It's a SHED. ...I waited. I don't know what for."], ["dish", "They ran the wire off my satellite dish. It's very neat. It's neater than MINE."],
 		"You can't just walk in on a shed. It might be busy."],
 	["tapes", "All The Blank Tapes Are Full", "Kiran sells blank tapes. They're not blank. Somebody's recorded on every one of them. It's humming.",
 		["tapes", "I've got one here. It's humming. It's a tune. It's nearly a tune. It stops, and it says \"no\", and it starts again."], ["arcade", "There's a tape recorder on top of Space Raccoon. It's still running. It's got ME on it now."],

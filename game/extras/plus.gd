@@ -15,7 +15,7 @@ const BOXES := ["mint", "blade", "debate", "realm", "errands", "forum", "letters
 const SOME := {"concon": ["best", "book"], "littletown": ["best"], "swapmeet": ["best", "shelf"], "weekender": ["best", "cups"],
 	"derby": ["best", "firsts", "wins"], "murder": ["best", "whole"], "midnight": ["best", "front", "got"], "quiznight": ["best", "wins"], "lockedroom": ["best"], "mime": ["best"]}
 ## But not what's timed by the old game's clock.
-const LEFT := {"lair": ["cleaned", "post"], "snacks": ["on", "until", "rest"], "forum": ["tired", "tired_at"], "shop": ["can", "lots_at"], "badges": ["run"], "nights": ["hour"], "comics": ["until"]}
+const LEFT := {"lair": ["cleaned", "post"], "snacks": ["on", "until", "rest"], "forum": ["tired", "tired_at"], "shop": ["can", "lots_at"], "badges": ["run"], "nights": ["hour"], "comics": ["until", "s_until"]}
 
 ## A case that isn't how he remembers it. `clue` is which stop says something else, and what. `post` is the front page.
 const MIXED := {
@@ -25,7 +25,7 @@ const MIXED := {
 		"truth": "Mom's been reviewing the pie. Four stars. It was the nutmeg.", "post": ["LOCAL PIE GETS FOUR STARS", "\"More nutmeg,\" says woman in curlers", "An unnamed critic has reviewed the cherry pie at the Greasy Comet. Wanda has had it framed. The critic has been back, and says the frame wants dusting."]},
 	"tenders": {"clue": [2, [["Norb", "One bag. ONE. With a padlock on it."], ["Norb", "There's a chart taped to the lid. It's got days on it. It's got a little drawing of a man in a hat, and he's WAVING."]]],
 		"q": ["You're building something. AGAIN.", "The dinosaurs came back for them", "You're hiding them from ME"], "right": 2, "wrong": ["I'm not building a thing, sugar. Not till October.", "They'd have taken the sauce.", ""],
-		"after": [["Wanda", "You had eleven baskets on Saturday. Your doctor rang me."], ["Norb", "Why would he ring YOU?"], ["Wanda", "It's on your form, hon. Next of kin: \"the diner\"."], ["Norb", "So you bought every tender in TOWN."], ["Wanda", "You can have two a day. If you finish your peas, you get a sticker."], ["Norb", "...What KIND of sticker?"]],
+		"after": [["Wanda", "You had eleven baskets on Saturday. Your doctor called me."], ["Norb", "Why would he call YOU?"], ["Wanda", "It's on your form, hon. Next of kin: \"the diner\"."], ["Norb", "So you bought every tender in TOWN."], ["Wanda", "You can have two a day. If you finish your peas, you get a sticker."], ["Norb", "...What KIND of sticker?"]],
 		"truth": "Wanda bought every tender in town, to keep me off them. I'm on a chart. I've got three stickers.", "end": "The rest are in her freezer. \"HOLD FOR TUESDAY.\" It's a LOT of tenders for a Tuesday.",
 		"post": ["MAN PLACED ON CHART", "Two a day, \"and he's to finish his peas\"", "The tender shortage was deliberate, a diner has admitted. It was for one man's own good. He has asked the Post to print that the peas are touching."]},
 	"fedora": {"clue": [2, [["Norb", "Here's the order form. \"QUANTITY.\" And somebody's typed \"3-4\"."], ["Norb", "Three to four. Three TO four. And then the machine's printed... oh, no."]]],
@@ -438,7 +438,7 @@ static func robot(g: Game) -> void:
 	G.extra["concon"] = {"best": {"panel": 0.9}, "open": true, "wins": 3}
 	G.extra["pace"] = {"new": true, "told": {"shop": 1, "ch7": 1}}
 	G.extra["purse"] = {"cash": 40, "earned": 90}
-	G.extra["comics"] = {"own": {"cap1": 1}, "until": 90000.0}
+	G.extra["comics"] = {"own": {"cap1": 1}, "until": 90000.0, "s_until": 90000.0}
 	G.extra["derby"] = {"open": true, "firsts": 3}
 	G.save()
 	var was := G.saved()

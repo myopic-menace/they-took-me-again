@@ -43,7 +43,7 @@ const ASKED := [
 	[["Norb", "Hypothetically. Where am I?"], ["@", "Here."], ["Norb", "And where should I BE?"]]]
 const ENOUGH := {
 	"hats": [["Norb", "Mother. Make them all take it OFF."], ["Mom", "Did you ask nicely?"], ["Norb", "I asked LOUDLY."], ["Mom", "I'll ring around."]],
-	"goose": [["Norb", "Mother. The goose has got to go."], ["Mom", "Oh, but he's just had his tea."], ["Norb", "He had MY tea."], ["Mom", "...I'll have a word with him."]],
+	"goose": [["Norb", "Mother. The goose has got to go."], ["Mom", "Oh, but he's just had his supper."], ["Norb", "He had MY supper."], ["Mom", "...I'll have a word with him."]],
 	"map": [["Norb", "Mother. Where IS everything?"], ["Mom", "Where it was, hon. Here. I drew you a map."], ["Norb", "This is just an arrow."], ["Mom", "It's the RIGHT arrow."]],
 	"sure": [["Norb", "Mother. What if I'm wrong TWICE?"], ["Mom", "Then you try again, sweetie. Everybody does."], ["Norb", "Everybody? Even the ALIENS?"], ["Mom", "Especially them."]]}
 
