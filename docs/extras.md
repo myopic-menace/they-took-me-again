@@ -32,6 +32,8 @@ A script in `game/extras/` hooks itself in. There's no list to add it to. Give i
 | `static func tick(g: Game, dt: float) -> void` | Every frame that he's free to walk. Keep it tiny |
 | `static func robot(g: Game) -> void` | A test. It runs as a part of `tools/play_through.sh`. `push_error("ROBOT FAILED ...")` if something's wrong |
 
+**Whatever you make, add a few things for Norb to explain** (a standing rule: he never runs out). `const FACTS := ["A line.", ["@Wanda", "Only near Wanda."], ["mall", "Only at the mall."], ["night", "Only at night."]]` in any file here, or straight into `extras/explain.gd`. Besides people and places there's `alone`, `night`, `morning`, `rain` and `fog`. For something he says in two or three goes, use `const EXPLAINS := {"any": [["First this.", "Then THIS."]]}`. Under 120 letters if you can. No line may be there twice.
+
 What has to be remembered goes in `Extras.box("yourname")`, a dictionary that's saved with everything else. Read it with `.get(key, default)`. After a save, whole numbers come back as 1.0 and keys as text.
 
 How somebody in town feels about him is `Astir.likes("Wanda")`, from -3 to 3, and `Astir.nudge("Wanda", 1)` changes it. `Astir.note("...")` puts a line in what Mrs. Hendershot tells him he missed. Sandbox mode's sliders are `Astir.dial("strange")`, `"nosy"` and `"unlucky"`: 1 is ordinary. `Astir.seed_()` is this town's own number, to shuffle with. Something new that can happen to him in the street goes in `trouble.gd`; `tests/trouble.tscn -- --play` has somebody ordinary try each of them twenty times.

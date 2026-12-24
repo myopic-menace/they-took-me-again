@@ -145,7 +145,7 @@ class Mow extends Mini:
 		way = d
 		along = 0.0
 		goes += 1
-		Sound.play("engine", -14.0)
+		Sound.play("whir", -14.0)
 
 	func left() -> int: return tall.size() - cut.size()
 
@@ -317,7 +317,7 @@ class Knot extends Mini:
 		if held < 0: return
 		if robot or (ends[held] as Vector2).distance_to(was) > 6.0: moved += 1
 		held = -1
-		Sound.play("click", -8.0)
+		Sound.play("pin", -8.0)
 		look()
 		if bad.is_empty() and not ended:
 			said = "It's a STRING. It's one string! It was only ever UPSET."

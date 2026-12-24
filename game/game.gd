@@ -1045,9 +1045,6 @@ func _draw_cone(q: Dictionary, reach: float) -> void:
 	im.surface_end()
 
 
-const ACTUALLYS := ["Well, ACTUALLY, it's a trilby.", "A common misconception. Let me explain.", "There are fourteen kinds of saucer. One:", "First, some background on the Roswell filing system.", "You'd know this if you'd read my pamphlet.", "I'll keep it brief. It began in 1947.", "No, see, a tomato is legally a vegetable.", "It's pronounced \"jif\". I have a chart.", "Technically, Frankenstein was the landlord.", "I timed it. It's four minutes, if you hold your questions.", "Page one. There are sixty one pages.", "You're nodding. That's good. Keep NODDING.", "I'll do the short version. The long one's got an intermission.", "Napoleon was average height. His hat was SHORT.", "A strawberry isn't a berry. A banana IS. Sleep on THAT."]
-
-
 func _lecture(dt: float) -> void:
 	if story.now.has("horde"): return # it squirts, on mornings like that
 	var on := Input.is_action_pressed("g_lecture") and busy == 0 and locker == ""
@@ -1072,9 +1069,11 @@ func _lecture(dt: float) -> void:
 	norb.pose = "lecture"
 	norb.speed = 0.0
 	norb.talking = 0.2
+	if G.hero == "Norb": Explain.go(self, best, dt, Input.is_action_just_pressed("g_lecture"))
 	if speaking == 0.0:
-		var said: Array = ACTUALLYS if G.hero == "Norb" else Story.other().ACTUALLYS
-		bark(said[randi() % said.size()])
+		if G.hero != "Norb":
+			var said: Array = Story.other().ACTUALLYS
+			bark(said[randi() % said.size()])
 		if best == null:
 			G.flags["alone"] = true
 	speaking += dt * Traits.bores()

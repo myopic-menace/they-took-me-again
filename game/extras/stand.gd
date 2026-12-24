@@ -119,6 +119,8 @@ static func paid(s: Story, i: int, money: int, served: int) -> void:
 		Sound.play("win")
 		g.ui.toast("%d star%s: %s" % [now, "" if now == 1 else "s", SHIFTS[i][1]], "%d Good Boy Point%s, for earning your own money." % [now - had, "" if now - had == 1 else "s"], Color("ffb070"))
 	elif money > was: g.ui.toast("Best yet: $%d" % money, "At the snack stand.", Color("ffb070"))
+	var kept := mini(30, money / 5) # what's left once he's paid for the ingredients
+	Purse.earn(g, kept, "From the snack stand, after costs.")
 	g.bark(["$%d. In COINS. I'm a businessman. I can hardly walk." % money, "$%d! I'm going to invest it. In chips." % money, "$%d. After costs, that's... I don't know what costs are." % money].pick_random() if money >= int(SHIFTS[i][7][0]) else ["$%d. The market's not ready." % money, "It's a soft launch. It was very SOFT."].pick_random())
 	if all_stars() >= 6 and "st_paper" not in G.owned: await s._new_hat("st_paper")
 	G.save()
