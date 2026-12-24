@@ -995,8 +995,8 @@ class Files extends Mini:
 		if ended:
 			return
 		var n := ids().size()
-		if e.is_action_pressed("g_down"): at_ = (at_ + 1) % n
-		elif e.is_action_pressed("g_up"): at_ = (at_ + n - 1) % n
+		if e.is_action_pressed("g_down"): at_ = (at_ + 1) % maxi(1, n)
+		elif e.is_action_pressed("g_up"): at_ = (at_ + maxi(1, n) - 1) % maxi(1, n)
 		elif e.is_action_pressed("g_use"):
 			get_viewport().set_input_as_handled()
 			choose()
@@ -1011,7 +1011,7 @@ class Files extends Mini:
 		elif e is InputEventMouseButton and e.pressed and e.button_index in [MOUSE_BUTTON_WHEEL_DOWN, MOUSE_BUTTON_WHEEL_UP] and mouse_at(e).x > area.position.x + 400:
 			_slide(44.0 if e.button_index == MOUSE_BUTTON_WHEEL_DOWN else -44.0)
 		elif e is InputEventMouseButton and e.pressed and e.button_index in [MOUSE_BUTTON_WHEEL_DOWN, MOUSE_BUTTON_WHEEL_UP]:
-			at_ = clampi(at_ + (1 if e.button_index == MOUSE_BUTTON_WHEEL_DOWN else -1), 0, n - 1)
+			at_ = clampi(at_ + (1 if e.button_index == MOUSE_BUTTON_WHEEL_DOWN else -1), 0, maxi(0, n - 1))
 		elif e is InputEventMouseMotion:
 			for i in n:
 				if on_page(i) and row(i).has_point(mouse_at(e)): at_ = i
@@ -1022,6 +1022,7 @@ class Files extends Mini:
 					choose()
 
 	func choose() -> void:
+		if ids().is_empty(): return
 		var id: String = ids()[at_]
 		if Cases.next(id).is_empty():
 			again = Cases.mission(id)
@@ -1035,6 +1036,10 @@ class Files extends Mini:
 	func _draw() -> void:
 		frame("THE BASEMENT FILES", "%s follows a case, or drops it. Right turns to The Dossier, left to The Board. %s closes." % [Controls.key("use"), Controls.key("back")])
 		var l := ids()
+		if l.is_empty(): # just a town, on a quiet day
+			middle(area.get_center() + Vector2(0, -14), "Nothing's open. Nothing's even AJAR.", 26, UI.TEXT)
+			middle(area.get_center() + Vector2(0, 22), "That's the most suspicious thing I've ever seen.", 21, UI.DIM)
+			return
 		for i in range(top, mini(l.size(), top + SHOWN)):
 			var id: String = l[i]
 			var c := Cases.find(id)
@@ -1081,6 +1086,7 @@ class Files extends Mini:
 
 	## The page itself. It's as long as it needs to be, so it slides.
 	func _page() -> void:
+		if ids().is_empty(): return
 		var id: String = ids()[at_]
 		var c := Cases.find(id)
 		var ink := Color("2a2420")
