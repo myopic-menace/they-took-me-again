@@ -10,7 +10,9 @@ const MEDALS := {
 	"np_mixed": ["It's Different Now", "I had ten of them RIGHT, and they went and changed.", "Close ten cases that aren't how he remembers them."]}
 
 ## What comes along that isn't in the story: whole boxes of extras/ that don't lean on it.
-const BOXES := ["mint", "blade", "debate", "realm", "forum", "shop"]
+const BOXES := ["mint", "blade", "debate", "realm", "forum", "shop", "lair", "snacks"]
+## But not what's timed by the old game's clock.
+const LEFT := {"lair": ["cleaned"], "snacks": ["on", "until", "rest"], "forum": ["tired", "tired_at"], "shop": ["can"]}
 
 ## A case that isn't how he remembers it. `clue` is which stop says something else, and what. `post` is the front page.
 const MIXED := {
@@ -107,6 +109,12 @@ const AGAIN := {
 	"Carl": [["Norb", "I'm going to miss the windmill. By four inches. To the left."], ["Carl", "You haven't picked up a club."], ["Norb", "I don't NEED to."]],
 	"Desmond": [["Norb", "We've met, haven't we?"], ["Desmond", "You'd know, sir. You've got a very complete website."]]}
 
+## What's stayed with him, from the way chapter nine came out last time.
+const LAST := {
+	"truth": "I've got a feeling I told somebody something. EVERYBODY. And they all said \"nice hat\".",
+	"hoax": "I've got a feeling I told a lie once. ONE. My mustache has never recovered.",
+	"camera": "I keep wanting to open a box. I don't know what BOX. I looked in the fridge. It wasn't that box.",
+	"dark": "I keep looking at the plugs. I want to pull one OUT. A big one."}
 ## The first time he's somewhere, this time around.
 const BACK_AT := {"pudding": "Eleven steps to the mailbox. I didn't count. I just KNEW.", "farm": "There's going to be a cow on another cow. Any minute. I'm not going to act surprised.", "ship": "Ah. The corridor. I'll want the second door. I'll take the FIRST one, so they don't suspect.", "home": "Last time I cried here. I've brought a napkin.", "mall": "I know where Santa is. I know what he WANTS. I've got batteries.",
 	"east": "Route 9. The fork's still looking at me.", "hill": "I can hear the accordion. I've had it in my head for a YEAR.", "lake": "It's bug o'clock. It was bug o'clock LAST time.", "fair": "The corn dog's on the left. The regret's on the right.", "under": "It's 3:33. It's going to stay 3:33. Don't wait up for it.", "zib": "This room smells like MY room. I said that last time, too.", "con": "I've still got the sticker. Nobody's going to ask to see the sticker."}
@@ -146,7 +154,9 @@ static func begin(was: Dictionary) -> void:
 	G.daily.erase("on")
 	var x: Dictionary = was.get("extra", {})
 	for k: String in BOXES:
-		if x.has(k): G.extra[k] = x[k].duplicate(true)
+		if x.has(k):
+			G.extra[k] = x[k].duplicate(true)
+			for t: String in LEFT.get(k, []): G.extra[k].erase(t)
 	var c: Dictionary = was.get("choices", {})
 	if c.has("endings"): G.choices["endings"] = c.endings.duplicate()
 	var old: Dictionary = x.get("plus", {})
@@ -252,8 +262,9 @@ static func tick(g: Game, _dt: float) -> void:
 	var said: Dictionary = G.extra.plus.said
 	if not said.has("_first"):
 		said["_first"] = 1
-		g.talk([["Norb", "..."], ["Norb", "I've sat in this chair before."], ["Norb", "I mean, I've ALWAYS sat in this chair. But I've sat in it like THIS. In this ORDER."],
-			["Norb", "There's going to be a light. Then a cow. Then I'm going to lose my pants. I'd better put on GOOD ones."]] if times() == 2 else [["Norb", "Time number %d. I'm not even going to stand UP till it gets interesting." % times()], ["Norb", "...It's a very good chair. I'll say that every time."]])
+		var last: String = LAST.get(G.extra.plus.get("ending", ""), "")
+		g.talk(([["Norb", "..."], ["Norb", "I've sat in this chair before."], ["Norb", "I mean, I've ALWAYS sat in this chair. But I've sat in it like THIS. In this ORDER."],
+			["Norb", "There's going to be a light. Then a cow. Then I'm going to lose my pants. I'd better put on GOOD ones."]] if times() == 2 else [["Norb", "Time number %d. I'm not even going to stand UP till it gets interesting." % times()], ["Norb", "...It's a very good chair. I'll say that every time."]]) + ([["Norb", last]] if last != "" else []))
 	elif BACK_AT.has(G.place) and not said.has("at_" + G.place) and g.norb.speed > 0.5:
 		said["at_" + G.place] = 1
 		g.bark(BACK_AT[G.place])
@@ -270,12 +281,13 @@ static func robot(g: Game) -> void:
 	G.looked["medal_pie"] = 1
 	G.looked["chat_Mom_0"] = 3
 	G.extra["mint"] = {"have": {"1": 2}}
+	G.extra["snacks"] = {"made": {"a": 1}, "until": 900.0}
 	G.save()
 	var was := G.saved()
 	for n in 2:
 		G.wipe()
 		begin(was)
-		if times() != n + 2 or G.points != 12 or "sleuthfedora" not in G.owned or not G.looked.has("medal_pie") or G.looked.has("chat_Mom_0") or not G.extra.has("mint") or not G.cases.is_empty(): push_error("ROBOT FAILED what he kept: %s" % G.extra)
+		if times() != n + 2 or G.points != 12 or "sleuthfedora" not in G.owned or not G.looked.has("medal_pie") or G.looked.has("chat_Mom_0") or not G.extra.has("mint") or G.extra.snacks != {"made": {"a": 1.0}} or not G.cases.is_empty(): push_error("ROBOT FAILED what he kept: %s" % G.extra)
 		was = JSON.parse_string(JSON.stringify({"owned": G.owned, "skills": G.skills, "points": G.points, "looked": G.looked, "extra": G.extra, "choices": {"ending": "truth", "endings": ["truth"]}}))
 	G.extra.plus.n = 2
 	for c: Dictionary in Cases.LIST:
@@ -302,6 +314,8 @@ static func robot(g: Game) -> void:
 	if int(b.mixed) != MIXED.size() * 2 or int(b.hunches) != MIXED.size(): push_error("ROBOT FAILED counted wrong: %s" % b)
 	for id: String in MIXED:
 		if not Post.LIST.has(id) or paper(id, Post.LIST[id])[0] != MIXED[id].post[0] or MIXED[id].post.size() != 3: push_error("ROBOT FAILED it's not in the paper: " + id)
+	for e: String in LAST: await g.talk([["Norb", LAST[e]]])
+	if LAST.keys() != Live.ENDINGS.keys(): push_error("ROBOT FAILED an ending he doesn't remember")
 	await g.play(Post.Page.new())
 	for who: String in AGAIN: await g.talk(AGAIN[who])
 	print("%d cases aren't how he remembers them" % MIXED.size())
