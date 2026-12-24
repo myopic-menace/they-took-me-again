@@ -36,7 +36,7 @@ const FINDS := {
 	"password": ["A password", "\"password\". It's genius. Nobody'd ever THINK of it.", ""],
 	"mousetrap": ["Mousetrap, sprung", "There's a tiny note in it. \"NICE TRY.\"", ""],
 	"rubberband": ["Rubber band ball", "The size of a fist. The weight of a SECRET.", ""],
-	"batterydead": ["Dead battery", "I licked it. It's dead. I'm not.", ""],
+	"batterydead": ["Dead battery", "I put it in the radio. Nothing. I took my hat OFF to it.", ""],
 	"diary": ["Page from a diary", "\"Saw N. outside today. He looked surprised too.\"", ""],
 	"photo": ["Blurry photo", "It's a thumb. Or it's a very tall man, a long way away, who LOOKS like a thumb.", ""],
 	"yoyo": ["Yo-yo", "It goes down. It doesn't come back. That's just a ROCK, on a string.", ""],
@@ -504,7 +504,7 @@ class Pockets extends Mini:
 			G.nerve = minf(1.0, G.nerve + 0.35 * Traits.food())
 			Traits.learn("snack", 3.0)
 			Sound.play("fizz")
-			said = ["Crunch.", "I regret nothing.", "It's got a second flavor. Under the first one.", "That's going to be in my beard for a WEEK."].pick_random()
+			said = ["Crunch.", "I regret nothing.", "It's got a second flavor. Under the first one.", "That's the best thing I've ever eaten standing UP."].pick_random()
 			at_ = clampi(at_, 0, maxi(0, list().size() - 1))
 		elif id in G.owned:
 			G.looks["pick"] = "" if G.looks.get("pick", "") == id else id

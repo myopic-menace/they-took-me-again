@@ -53,13 +53,13 @@ static func box() -> Dictionary: return Extras.box("hours")
 
 
 ## Whether there's a night to get to yet.
-static func whole() -> bool: return Sandbox.on() or G.step_id == "after" and Pace.open("hours")
+static func whole() -> bool: return G.step_id == "after" and Pace.open("hours")
 
 
 ## Whether time's going by just now.
 static func going(g: Game) -> bool:
 	if G.special != "" or G.hero != "Norb" or Dreams.on != "" or g.place == null or g.place.key not in WHERE or not g.story.cases_open(): return false
-	if g.story.now.has("aside") or g.story.now.get("id", "") in HOLD or Extras.box("forum").has("was") or Astir.dial("days") <= 0.0: return false
+	if g.story.now.has("aside") or g.story.now.get("id", "") in HOLD or Extras.box("forum").has("was"): return false
 	return absf(g.hour - g._light_to) < 0.02 # nobody else is moving it
 
 
@@ -75,13 +75,13 @@ static func dark(h: float) -> bool: return h >= 20.5 or h < 6.0
 
 
 static func tick(g: Game, dt: float) -> void:
-	if g.robot or Sandbox.on() or not going(g): return # the sandbox has a clock of its own
+	if g.robot or not going(g): return
 	pass_(g, dt)
 
 
 static func pass_(g: Game, dt: float) -> void:
 	var was := g.hour
-	var h := was + dt / (NIGHT if dark(was) else DAY) * Astir.dial("days")
+	var h := was + dt / (NIGHT if dark(was) else DAY)
 	if not whole():
 		var end := _till(g)
 		if was >= end or was < 6.0: return

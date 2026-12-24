@@ -16,10 +16,6 @@ func _ready() -> void:
 	g.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	for i in 5: await get_tree().process_frame
 	for c in g.ui.over.get_children(): c.queue_free()
-	if "--endless" in OS.get_cmdline_user_args():
-		await _endless()
-		Game.leave()
-		return
 	if "--pages" in OS.get_cmdline_user_args():
 		await _pages()
 		Game.leave()
@@ -38,10 +34,6 @@ func _ready() -> void:
 		return
 	if "--town" in OS.get_cmdline_user_args():
 		await _town()
-		Game.leave()
-		return
-	if "--sandbox" in OS.get_cmdline_user_args():
-		await _sandbox()
 		Game.leave()
 		return
 	if "--plus" in OS.get_cmdline_user_args():
@@ -100,61 +92,6 @@ func _snap(name_: String, secs: float) -> void:
 	await get_tree().create_timer(secs).timeout
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png("%s/%s.png" % [out, name_])
-
-
-## The Long Sit: a busy evening, the kitchen at night, a page of three things, and how it ends.
-func _endless() -> void:
-	Settings.endless = 5
-	Settings.sits = {"open": 4}
-	Endless._open(g)
-	await _snap("sit_open", 0.4)
-	g.ui.over.get_child(-1).rows[0][1].call()
-	g.ui.over.get_child(-1).at_ = 1
-	await _snap("sit_rules", 0.4)
-	for c in g.ui.over.get_children(): c.queue_free()
-	G.wipe()
-	g._hover(Vector3.INF)
-	g.robot = true
-	g.begin()
-	await get_tree().create_timer(1.0).timeout
-	g.robot = false
-	var e := Endless._on
-	e.d.merge({"day": 6, "h": 20.0, "food": 0.6, "fizz": 0.18, "web": 0.5, "conv": 0.45, "piles": 2, "points": 9, "perks": {"dryer": 1, "straw": 1}, "plan": []}, true)
-	e._cast()
-	await _snap("sit_quiet", 6.0)
-	e.d.card = 1
-	e._decide("raccoon")
-	await get_tree().create_timer(3.5).timeout
-	g.ui.advanced.emit()
-	await _snap("sit_choice", 1.0)
-	g.ui._pick(0)
-	await get_tree().create_timer(3.0).timeout
-	g.ui.advanced.emit()
-	await _snap("sit_so", 1.0)
-	e._arrive("Brad")
-	e._arrive("Sheriff Buckley")
-	for v in e.here: v.t = 0.1
-	await get_tree().create_timer(4.0).timeout
-	Input.action_press("g_lecture")
-	await _snap("sit_people", 1.0)
-	Input.action_release("g_lecture")
-	for v in e.here: v.t = 0.0
-	for who: String in g.place.folk.keys(): g.place.drop(who)
-	e.here.clear()
-	e.d.conv = 0.1
-	e.d.h = 23.0
-	e._up()
-	await get_tree().create_timer(2.0).timeout
-	g.norb.position = g.place.nearest_free(Vector3(15.9, 0, 29.6))
-	g.guards[0].p.position = Vector3(10.0, 0, 32.0)
-	e._take("fridge")
-	await _snap("sit_kitchen", 0.8)
-	var m := Endless.Pick.new({"from": ["fridge", "biscuits", "goodside"], "day": 6, "e": e})
-	await _page(m, "sit_pick")
-	g.guards.clear()
-	e.act = {}
-	e.d.conv = 1.0
-	await _snap("sit_end", 9.0)
 
 
 ## The title once he's finished, what it asks, and a case he thinks he knows.
@@ -339,63 +276,6 @@ func _town() -> void:
 	await g.go("pudding", "kiran", 45.0)
 	g.ui.fade(0.0, 0.0)
 	await _snap("vault", 1.2)
-
-
-## The sandbox: making a town, a day in it, and the paper.
-func _sandbox() -> void:
-	Sandbox._open(g)
-	await _snap("sb_make", 0.6)
-	for c in g.ui.over.get_children(): c.queue_free()
-	g.story.tell("sandbox")
-	G.wipe()
-	Sandbox.begin({"strange": 3, "nosy": 3, "unlucky": 2, "long": 1, "plans": true, "town": 77})
-	g.begin()
-	await get_tree().create_timer(4.5).timeout
-	await _snap("sb_first", 0.3)
-	g.busy = 0
-	g.ui.hush()
-	Sandbox._morning(g)
-	await _snap("sb_room", 0.6)
-	var s := g.story
-	await g.go("pudding", "square", 45.0)
-	g.ui.fade(0.0, 0.0)
-	await _snap("sb_town", 0.8)
-	for i in Odd.LIST.size():
-		if "--odd" not in OS.get_cmdline_user_args() and i > 2: break
-		Odd.clear(g.place)
-		Sandbox.box()["odd"] = [[Odd.LIST[i][0], i]]
-		s.people("pudding")
-		var at: Vector3 = g.place.things.sb_odd0.at
-		print("ODD ", i, " ", at)
-		g.norb.position = g.place.nearest_free(at + Vector3(1.6, 0, 1.4))
-		g.stage.focus = g.norb.position
-		await _snap("odd_%02d_%s" % [i, Odd.LIST[i][0]], 0.5)
-	g.set_hour(23.0, true)
-	await _snap("sb_night", 0.6)
-	Sandbox.box()["stay"] = [["bath", 72.0, 39.8], ["gnomes", 56.0, 37.0]]
-	Sandbox.box()["odd"] = []
-	Odd.clear(g.place)
-	g.set_hour(16.0, true)
-	s.people("pudding")
-	g.norb.position = g.place.nearest_free(Vector3(58, 0, 38.5))
-	g.stage.focus = g.norb.position
-	await _snap("sb_stay", 0.6)
-	Sandbox.box()["pages"] = [[1, "MAN STAYS IN"], [2, "HAT SEEN IN DRAWER"], [3, "SIX CHAIRS, AND A BETTER CHAIR TO REMAIN"]]
-	await _page(Sandbox.Papers.new(), "sb_papers")
-	Sandbox.box()["week"] = {}
-	Sandbox.box()["good"] = 5
-	for k: String in ["n_drawers", "n_odd", "n_caught"]: Sandbox.box()[k] = 14 if k == "n_drawers" else 1
-	Astir.nudge("Wanda", 2)
-	Astir.nudge(Astir.FOLK[3], -2)
-	await _page(Sandbox.Week.new({}), "sb_week")
-	Sandbox.news(6, "HAT SEEN IN DRAWER", "Wanda has bought a padlock.", "A man in a hat was found going through the furniture at Wanda's on Tuesday. He said he was tidying. Nothing is missing, except one thing, and it has been described as \"not much of a loss\".")
-	Sandbox.news(8, "SLAB ARRIVES, SAYS NOTHING, LEAVES", "\"Touch it,\" says man in hat", "A tall black slab turned up on Tuesday. A man in a hat was seen to touch it. By the time this newspaper arrived there was nothing there but Wanda, who had seen the whole thing and had views.")
-	Sandbox._write()
-	await _page(Sandbox.Front.new({"page": Sandbox.box().news, "day": 1, "want": Sandbox.box().want}), "sb_paper")
-	Behind.box().signs = [0, 2, 3]
-	await _page(Behind.Who.new({}), "sb_who")
-	Sandbox._dials(g)
-	await _snap("sb_dials", 0.4)
 
 
 ## The pictures of buttons: under his feet, beside somebody, in the news, and on the pages of the folder.

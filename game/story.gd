@@ -61,7 +61,7 @@ func _all() -> void:
 
 ## The main story, or the Christmas one.
 func tell(which: String) -> void:
-	G.special = "" if which == "sandbox" else which # that one's the town as it always is (sandbox.gd)
+	G.special = which
 	var what := "story" if which == "" else which
 	G.path = Saves.file(what, Saves.at(what))
 	steps = []
@@ -110,7 +110,6 @@ func index(id: String) -> int:
 
 
 func at_least(id: String) -> bool:
-	if Sandbox.on(): return id in ["beds", "board", "cows_look"] # the buses run, and that's all there is to know
 	var i := _nth(id)
 	return i >= 0 and at_now() >= i
 
@@ -189,7 +188,7 @@ func _enter(fresh := false) -> void:
 	_leaving = false
 	parting = false
 	now = steps[G.step]
-	if now.id in ["after", Sandbox.STEP] and G.did("after_in"): # he has been here before: carry on where he was
+	if now.id == "after" and G.did("after_in"): # he has been here before: carry on where he was
 		now = now.duplicate()
 		for k: String in ["title", "spot", "run", "hour"]:
 			now.erase(k)
@@ -1192,6 +1191,27 @@ func caught() -> void:
 	await _helped()
 
 
+## Everywhere an oddity can be photographed from: any of the gnomes will do, and any side of the pond.
+func sights(id: String) -> Array:
+	var l: Array = []
+	if not g.place.things.has(id): return l
+	l.append(g.place.things[id].at)
+	if G.place != "pudding": return l
+	if id == "gnome0":
+		for i in range(1, 9):
+			if g.place.things.has("gnome%d" % i): l.append(g.place.things["gnome%d" % i].at)
+	elif id == "duckpond": # the sign's at one end of it
+		for q: Vector2 in [Vector2(38.5, 47.5), Vector2(35.5, 47.5), Vector2(41.5, 47.5)]: l.append(Vector3(q.x, 0, q.y))
+	return l
+
+
+## What he hasn't got yet of the three they tell him to try.
+func still_odd() -> String:
+	var l: Array = [["duckpond", "the duck pond"], ["stevebox", "Steve's mailbox"], ["gnome0", "the gnomes next door"]].filter(func(q: Array) -> bool: return q[0] not in G.photos).map(func(q: Array) -> String: return q[1])
+	var s := ", ".join(l)
+	return "Get close to one of these: %s." % s if l.size() > 1 else "Get close to %s, or anything else that isn't RIGHT." % (s if s != "" else "the jukebox")
+
+
 func photographed(id: String) -> void:
 	if now.has("photo"):
 		await now.photo.call(id)
@@ -1218,7 +1238,7 @@ func muse() -> String:
 		return ["I'm fitting in. I hate it.", "Everything's beige. I can taste it.", "Don't explain things. Don't explain things. Don't explain things."].pick_random()
 	var l := ["I check behind me every ninety seconds. So far it's been fine. That's how you know it WORKS.", "Is that a drone or a bird? Is there a difference?", "I could go for a cold meatloaf.", "Eleven years I've trained for this. Mostly sitting.",
 		"I'm not lost. I'm letting it come to ME.", "If I stand still for long enough, I'm SCENERY. It's how the pros do it.", "My left knee's picking something up. It's either rain or Cleveland.", "I had a thought. It was a good one. It had a HAT on.",
-		"I'm not tired. I'm conserving EVIDENCE.", "There's a crumb in this robe from before the robe.", "Somebody's got to stand here. It might as well be somebody QUALIFIED.", "I've been practicing my signature. For when they need it. On the TREATY.",
+		"I'm not tired. I'm conserving EVIDENCE.", "There's a pocket in this robe I've never found the BOTTOM of.", "Somebody's got to stand here. It might as well be somebody QUALIFIED.", "I've been practicing my signature. For when they need it. On the TREATY.",
 		"I could be in my chair right now. My chair could be wondering.", "I've counted the windows. There's one more than YESTERDAY.", "I wonder if the chair's still warm. I wonder if it's TOO warm.", "I'll just rest my eyes. One at a time. In SHIFTS."]
 	var now_ := fposmod(G.hour, 24.0)
 	if now_ > 12.0 and now_ < 16.0: l += ["I've told the forum I'd be back by four. Nobody asked. I like to be CLEAR."]
@@ -1536,7 +1556,7 @@ func _mail() -> Array:
 	if at_least("bill"):
 		l.append({"title": "Your order has shipped", "from": "Circuit Barn", "text": "1x lamp\n1x lamp\n1x lamp\n\nBill to: REGULAR STEVE\nShip to: REGULAR STEVE\nNotes: \"LAMP FOR LOOKING AT. NOT FOR EATING. AGAIN.\"\n\nYou are receiving this because Kiran typed the wrong address and is not sorry."})
 	l.append({"title": "Dinner", "from": "Mom (from upstairs)", "text": "NORBERT\n\nI KNOW YOU READ THESE FASTER THAN YOU ANSWER ME\n\nMEATLOAF AT SIX\n\nLOVE MOM\n\nPS HOW DO I TURN OFF THE BIG LETTERS"})
-	l.append({"title": "Congratulations, valued sky watcher", "from": "Bureau of Not Aliens", "text": "Thank you for your 212 reports.\n\nWe have looked into each one with great care and have decided it was a balloon.\n\nPlease stop sending us your toenails."})
+	l.append({"title": "Congratulations, valued sky watcher", "from": "Bureau of Not Aliens", "text": "Thank you for your 212 reports.\n\nWe have looked into each one with great care and have decided it was a balloon.\n\nPlease stop sending us jars of night air. They get here in the day."})
 	l.append({"title": "RE: RE: RE: your application", "from": "Pudding Post", "text": "Dear Mr. Plunkett,\n\nWe do not have a \"Truth Desk\". If we did, it would not be paid. If it were paid, it would not be you.\n\nWarmly, the Editor"})
 	return l
 
@@ -1902,7 +1922,7 @@ func _two() -> Array:
 
 	{"id": "photos", "place": "pudding", "hour": 13.0, "back": "diner", "cast": _lunch, "goal": "Photograph three odd things in town", "need": ["shot3"], "at": func() -> String: return "duckpond" if "duckpond" not in G.photos else ("stevebox" if "stevebox" not in G.photos else ("gnome0" if "gnome0" not in G.photos else "jukebox")),
 		"run": func() -> void:
-			now["sub"] = "Get close and press {photo}. Try the duck pond, Regular Steve's place and the gnomes. They're all on the way home."
+			now["sub"] = "Get close and press {photo}. Try the duck pond, Regular Steve's mailbox and the gnomes. They're all on the way home."
 			if G.photos.size() >= 3: G.flags["shot3"] = true,
 		"on": {"@Regular Steve": func() -> void:
 			if "steve" in G.clues:
