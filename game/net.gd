@@ -349,10 +349,10 @@ class Browser extends Mini.Computer:
 			return
 		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 			for i in o.apps.size():
-				if tab(i).has_point(e.position):
+				if tab(i).has_point(mouse_at(e)):
 					talk = -1; with = ""
 		var tabs: bool = e.is_action_pressed("g_right") or e.is_action_pressed("g_left") or e.is_action_pressed("g_next") or e.is_action_pressed("g_prev")
-		if app < 3 or (tabs and with == "") or (e is InputEventMouseButton and (shut().has_point(e.position) or e.position.y < screen().position.y + 88)):
+		if app < 3 or (tabs and with == "") or (e is InputEventMouseButton and (shut().has_point(mouse_at(e)) or mouse_at(e).y < screen().position.y + 88)):
 			if app == 3 and tabs: open = false
 			super(e)
 			return
@@ -362,7 +362,7 @@ class Browser extends Mini.Computer:
 		var hit := -1
 		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 			for i in links.size():
-				if (links[i][0] as Rect2).has_point(e.position): hit = i
+				if (links[i][0] as Rect2).has_point(mouse_at(e)): hit = i
 			if hit < 0: return
 			use_ = true
 		elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_WHEEL_DOWN: scroll += 50
@@ -812,7 +812,7 @@ class Hats extends Mini:
 				return
 		if e is InputEventMouseButton and e.pressed:
 			for k in 3:
-				if slot(k).has_point(e.position): answer(k); return
+				if slot(k).has_point(mouse_at(e)): answer(k); return
 
 	func slot(k: int) -> Rect2:
 		return Rect2(area.position + Vector2(60 + k * 260, 400), Vector2(240, 70))
@@ -891,10 +891,10 @@ class Popups extends Mini:
 		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 			for i in range(stack.size() - 1, -1, -1):
 				var r := box(stack[i])
-				if Rect2(r.end.x - 40, r.position.y, 40, 36).has_point(e.position):
+				if Rect2(r.end.x - 40, r.position.y, 40, 36).has_point(mouse_at(e)):
 					stack.remove_at(i); shut_ += 1; Sound.play("key", -2.0)
 					return
-				if r.has_point(e.position): return
+				if r.has_point(mouse_at(e)): return
 
 	func _draw() -> void:
 		frame("MATTRESS KINGDOM", "Press the way the top one points. Don't let them pile up.")
@@ -988,7 +988,7 @@ class Flame extends Mini:
 				get_viewport().set_input_as_handled(); press(k); return
 		if e is InputEventMouseButton and e.pressed:
 			for k in 4:
-				if slot(k).has_point(e.position): press(k); return
+				if slot(k).has_point(mouse_at(e)): press(k); return
 
 	func slot(k: int) -> Rect2:
 		return Rect2(area.get_center() + [Vector2(-400, 90), Vector2(-120, 34), Vector2(160, 90), Vector2(-120, 146)][k], Vector2(240, 78))

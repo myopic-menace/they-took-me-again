@@ -182,9 +182,9 @@ class Board extends Mini:
 		elif e.is_action_pressed("g_up"): at = posmod(at - 4, 12)
 		elif e is InputEventMouseMotion:
 			for i in 12:
-				if hole(i).distance_to(e.position) < 48.0: at = i
+				if hole(i).distance_to(mouse_at(e)) < 48.0: at = i
 		elif Mini.pressed(e):
-			if e is InputEventMouseButton and hole(at).distance_to(e.position) > 70.0: return
+			if e is InputEventMouseButton and hole(at).distance_to(mouse_at(e)) > 70.0: return
 			if told <= 0.0 and n < lines.size(): _plug(at)
 		else: return
 		if was != at: Sound.play("pick", -14.0)

@@ -478,7 +478,7 @@ class Duel extends Mini:
 		elif e.is_action_pressed("g_use"): answer(pick)
 		elif e is InputEventMouse:
 			for i in 3:
-				if box(i).has_point(e.position):
+				if box(i).has_point(mouse_at(e)):
 					pick = i
 					if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT: answer(i)
 

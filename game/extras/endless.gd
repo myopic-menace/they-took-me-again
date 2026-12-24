@@ -973,11 +973,11 @@ class Pick extends Mini:
 		elif e.is_action_pressed("g_use"): _take()
 		elif e is InputEventMouseMotion:
 			for i in n:
-				if card(i).has_point(e.position): at_ = i
+				if card(i).has_point(mouse_at(e)): at_ = i
 			return
 		elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 			for i in n:
-				if card(i).has_point(e.position):
+				if card(i).has_point(mouse_at(e)):
 					at_ = i
 					_take()
 					break

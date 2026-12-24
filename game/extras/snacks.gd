@@ -525,14 +525,14 @@ class Mix extends Mini:
 		if e is InputEventMouseMotion:
 			for c in 3:
 				for i in 6:
-					if cell(c, i).has_point(e.position): col = c
+					if cell(c, i).has_point(mouse_at(e)): col = c
 			return
 		if click:
 			for c in 3:
 				for i in 6:
-					if cell(c, i).has_point(e.position): choose(c, i)
-			if col == 3 or Rect2(area.position + Vector2(24, 460), Vector2(578, 44)).has_point(e.position): go()
-			elif book().has_point(e.position): page = posmod(page + (1 if e.position.x > book().get_center().x else -1), Snacks.RECIPES.size())
+					if cell(c, i).has_point(mouse_at(e)): choose(c, i)
+			if col == 3 or Rect2(area.position + Vector2(24, 460), Vector2(578, 44)).has_point(mouse_at(e)): go()
+			elif book().has_point(mouse_at(e)): page = posmod(page + (1 if mouse_at(e).x > book().get_center().x else -1), Snacks.RECIPES.size())
 			return
 		if e.is_action_pressed("g_right"): col = (col + 1) % 3
 		elif e.is_action_pressed("g_left"): col = (col + 2) % 3

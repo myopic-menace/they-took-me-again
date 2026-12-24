@@ -653,7 +653,7 @@ class Ring extends Mini:
 			else: turn(1)
 		elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 			for i in 9:
-				if rect(i).has_point(e.position):
+				if rect(i).has_point(mouse_at(e)):
 					row = i
 					if i == 8: check()
 					else: turn(1)
@@ -674,8 +674,8 @@ class Ring extends Mini:
 				middle(r.get_center() + Vector2(0, 8), "PIN IT UP, AND STAND BACK", 21, UI.GREEN, Kit.bold)
 				continue
 			var q: Array = Noel.RING[i]
-			text(r.position + Vector2(10, 17), q[0] + " does...", 17, UI.AMBER, Kit.bold)
-			text(r.position + Vector2(10, 36), q[2], 16, UI.TEXT)
+			text(r.position + Vector2(10, 17), q[0] + " does...", 18, UI.AMBER, Kit.bold)
+			text(r.position + Vector2(10, 38), q[2], 18, UI.TEXT)
 			var w: String = pick[q[0]]
 			var name_ := "?" if w == "" else ("Me?" if w == "Norb" else w)
 			text(r.position + Vector2(510 - Kit.bold.get_string_size(name_, HORIZONTAL_ALIGNMENT_LEFT, -1, 19).x, 18), name_, 19, UI.GREEN if ok.has(q[0]) else Color("9ad0ff"), Kit.bold)
@@ -698,7 +698,7 @@ class Ring extends Mini:
 			draw_rect(Rect2(c + Vector2(-15, -20), Vector2(30, 8)), Color(l.get("hair", l.get("coat", "3a3a3a"))))
 			if n == "Norb" or n == "Regular Steve": draw_rect(Rect2(c + Vector2(-20, -15), Vector2(40, 4)), Color("2a2a30"))
 			draw_circle(c + Vector2(-5, -3), 2, Color.BLACK); draw_circle(c + Vector2(5, -3), 2, Color.BLACK)
-			middle(c + Vector2(0, 25), {"Mrs. Hendershot": "Ida H.", "Sheriff Buckley": "Sheriff", "Regular Steve": "Steve", "Ms. Quill": "Quill", "Norb": "ME"}.get(n, n), 14, Color.BLACK, Kit.bold)
+			middle(c + Vector2(0, 25), {"Mrs. Hendershot": "Ida H.", "Sheriff Buckley": "Sheriff", "Regular Steve": "Steve", "Ms. Quill": "Quill", "Norb": "ME"}.get(n, n), 16, Color.BLACK, Kit.bold)
 			draw_circle(c + Vector2(0, -24), 4, Color("c83a2a"))
 		middle(area.position + Vector2(440, 498), said, 21, UI.TEXT)
 

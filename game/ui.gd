@@ -775,7 +775,11 @@ func _process(dt: float) -> void:
 		l.position = Vector2(clampf(p.x - l.size.x / 2, 8, size.x - l.size.x - 8), clampf(p.y - l.size.y, 8, size.y - l.size.y - 8)).round()
 		if prompt.visible and Rect2(l.position, l.size).intersects(prompt.get_rect()):
 			l.position.y = maxf(8.0, prompt.position.y - l.size.y - 2.0)
-	if not _later.is_empty(): _next_news()
+	var under := over.get_child_count() > 0 # the news waits till there's room for it
+	toasts.visible = not under
+	for b: Control in [goal_box, case_box]: b.modulate.a = 0.0 if under else 1.0
+	toasts.process_mode = Node.PROCESS_MODE_DISABLED if under else Node.PROCESS_MODE_INHERIT
+	if not _later.is_empty() and not under: _next_news()
 	if goal_box.visible and goal_box.size.y > goal_box.get_combined_minimum_size().y:
 		goal_box.size.y = 0
 	toasts.offset_bottom = move_toward(toasts.offset_bottom, minf(-60.0, talk.global_position.y - size.y - 14.0) if talk.visible else -60.0, dt * 2600.0)

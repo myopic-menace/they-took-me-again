@@ -486,10 +486,10 @@ class Book extends Mini:
 			end()
 		elif e is InputEventMouseMotion:
 			for i in n:
-				if row(i).has_point(e.position): at_ = i
+				if row(i).has_point(mouse_at(e)): at_ = i
 		elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 			for i in n:
-				if row(i).has_point(e.position):
+				if row(i).has_point(mouse_at(e)):
 					at_ = i
 					choose()
 

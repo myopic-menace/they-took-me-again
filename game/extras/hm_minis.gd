@@ -35,11 +35,11 @@ class Dial extends Mini:
 		elif e.is_action_pressed("g_up"): turn(1)
 		elif e.is_action_pressed("g_down"): turn(-1)
 		elif e.is_action_pressed("g_back") or e.is_action_pressed("g_pause"): end(0.0)
-		elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT and range(n).any(func(i: int) -> bool: return _wheel(i).has_point(e.position)):
+		elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT and range(n).any(func(i: int) -> bool: return _wheel(i).has_point(mouse_at(e))):
 			for i in n:
-				if _wheel(i).has_point(e.position):
+				if _wheel(i).has_point(mouse_at(e)):
 					at_ = i
-					turn(1 if e.position.y < _wheel(i).get_center().y else -1)
+					turn(1 if mouse_at(e).y < _wheel(i).get_center().y else -1)
 		elif Mini.pressed(e):
 			if set_ == o.code:
 				Sound.play("lock")
@@ -80,6 +80,7 @@ class List extends Workshop.Paper:
 			end(1.0)
 
 	func _draw() -> void:
+		grow(660)
 		draw_rect(Rect2(Vector2.ZERO, size), Color(0, 0, 0, 0.66))
 		var r := Rect2(area.position + Vector2(90, -20), Vector2(700, 556))
 		draw_rect(r.grow(16), Color("8a6440"))
@@ -96,7 +97,7 @@ class List extends Workshop.Paper:
 			var who: String = h.who if k != "jog" or not done else "Miles"
 			hand(r.position + Vector2(64, y), "%d. %s" % [h.n, who], 25, c)
 			if done and k != "sev": hand(r.position + Vector2(560, y), "%s: %d" % [h.night, h.no], 24, Color("8a2a2a"))
-			hand(r.position + Vector2(84, y + 26), h.found if done else h.how, 20, Color("5a5a6a"), 600)
+			hand(r.position + Vector2(84, y + 26), h.found if done else h.how, 18, Color("5a5a6a"), 616)
 			y += 63.0
 		middle(Vector2(area.get_center().x, r.end.y + 40), "%s: put it back" % Controls.key("use"), 21, UI.DIM)
 
@@ -213,7 +214,7 @@ class Mail extends Mini:
 		if ended or way != 0.0 or t < 0.6: return
 		if e.is_action_pressed("g_right"): sort(1.0)
 		elif e.is_action_pressed("g_left"): sort(-1.0)
-		elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT: sort(1.0 if e.position.x > size.x / 2 else -1.0)
+		elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT: sort(1.0 if mouse_at(e).x > size.x / 2 else -1.0)
 		else: return
 		get_viewport().set_input_as_handled()
 
@@ -302,6 +303,7 @@ class Album extends Pages:
 		draw_arc(c + Vector2(0, -36) * s, 9 * s, 0.3, PI - 0.3, 10, Color("8a3a4a"), 3 * s)
 
 	func _draw() -> void:
+		grow(660)
 		draw_rect(Rect2(Vector2.ZERO, size), Color(0, 0, 0, 0.68))
 		var b := Rect2(area.position + Vector2(110, 0), Vector2(660, 530))
 		draw_rect(b.grow(12), Color("8a3a5a"))
@@ -357,6 +359,7 @@ class Crayon extends Pages:
 	const N := [["HE LIVES UNDER", "THE GROUND"], ["HE SHOUTS SOME", "WORDS. WHY?"], ["HE HAS A CAT WHO", "IS THE BOSS"], ["HE LOOKS AT THE", "SKY. SO DO I NOW"], ["HE SAID WRITE", "EVERYTHING DOWN"]]
 
 	func _draw() -> void:
+		grow(660)
 		draw_rect(Rect2(Vector2.ZERO, size), Color(0, 0, 0, 0.66))
 		draw_rect(area.grow(12), Color("8a6440"))
 		draw_rect(area, Color("c89a64"))
@@ -387,7 +390,7 @@ class Crayon extends Pages:
 			draw_rect(q.grow(2), Color(0, 0, 0, 0.25))
 			draw_rect(q, col[i])
 			draw_circle(q.position + Vector2(120, 8), 6, Color("c83a3a"))
-			hand(q.position + Vector2(14, 42), "%s\n%s" % N[i], 25, Color("2a4a9a"))
+			hand(q.position + Vector2(14, 42), "%s\n%s" % N[i], 23, Color("2a4a9a"))
 		foot()
 
 
@@ -405,6 +408,7 @@ class Log extends Pages:
 		return P.size()
 
 	func _draw() -> void:
+		grow(660)
 		draw_rect(Rect2(Vector2.ZERO, size), Color(0, 0, 0, 0.7))
 		var r := Rect2(area.position + Vector2(100, -6), Vector2(680, 540))
 		draw_rect(r.grow(14), Color("2a3a30"))

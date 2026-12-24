@@ -291,6 +291,7 @@ class Rummage extends Mini:
 
 	func _draw() -> void:
 		var h := 124.0 + list.size() * 92.0
+		grow(h + 40)
 		var r := Rect2(size / 2 - Vector2(330, h / 2), Vector2(660, h))
 		draw_rect(Rect2(Vector2.ZERO, size), Color(0, 0, 0, 0.45))
 		draw_rect(r, Color("121416"))
@@ -380,9 +381,9 @@ class Pockets extends Mini:
 		elif e.is_action_pressed("g_up"): at_ = maxi(at_ - 4, 0)
 		elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 			for k in PAGES.size():
-				if tab(k).has_point(e.position): turn(k)
+				if tab(k).has_point(mouse_at(e)): turn(k)
 			for i in 16:
-				if spot(i).has_point(e.position) and i + top * 4 < list().size():
+				if spot(i).has_point(mouse_at(e)) and i + top * 4 < list().size():
 					if at_ == i + top * 4: choose()
 					at_ = i + top * 4
 		elif e.is_action_pressed("g_use"): choose()

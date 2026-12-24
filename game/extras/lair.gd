@@ -798,13 +798,13 @@ class Plan extends Mini:
 		var n := rows().size()
 		if e is InputEventMouseMotion:
 			for i in range(top, mini(n, top + SHOWN)):
-				if row(i).has_point(e.position): at_ = i
+				if row(i).has_point(mouse_at(e)): at_ = i
 			return
 		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 			for i in 4:
-				if tab(i).has_point(e.position): turn(i)
+				if tab(i).has_point(mouse_at(e)): turn(i)
 			for i in range(top, mini(n, top + SHOWN)):
-				if row(i).has_point(e.position):
+				if row(i).has_point(mouse_at(e)):
 					at_ = i
 					choose()
 			return
@@ -1059,7 +1059,7 @@ class Sniff extends Mini:
 	func _input(e: InputEvent) -> void:
 		if ended or over_ or t < 0.3: return
 		if e is InputEventMouseMotion:
-			at = (e.position - area.position).clamp(ROOM_.position + Vector2(14, 14), ROOM_.end - Vector2(14, 14))
+			at = (mouse_at(e) - area.position).clamp(ROOM_.position + Vector2(14, 14), ROOM_.end - Vector2(14, 14))
 			return
 		if pressed(e): dig()
 		elif e.is_action_pressed("g_back"): finish("Some things are better left.")

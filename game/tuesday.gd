@@ -545,9 +545,9 @@ class Called extends Mini:
 		elif e.is_action_pressed("g_right"): on = mini(2, on + 1)
 		elif e is InputEventMouseMotion:
 			for i in 3:
-				if card(i).has_point(e.position): on = i
+				if card(i).has_point(mouse_at(e)): on = i
 		elif Mini.pressed(e):
-			if e is InputEventMouseButton and not card(on).has_point(e.position): return
+			if e is InputEventMouseButton and not card(on).has_point(mouse_at(e)): return
 			get_viewport().set_input_as_handled()
 			call_it(on)
 

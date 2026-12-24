@@ -999,16 +999,16 @@ class Files extends Mini:
 		elif e.is_action_pressed("g_back") or e.is_action_pressed("g_board"):
 			get_viewport().set_input_as_handled()
 			end()
-		elif e is InputEventMouseButton and e.pressed and e.button_index in [MOUSE_BUTTON_WHEEL_DOWN, MOUSE_BUTTON_WHEEL_UP] and e.position.x > area.position.x + 400:
+		elif e is InputEventMouseButton and e.pressed and e.button_index in [MOUSE_BUTTON_WHEEL_DOWN, MOUSE_BUTTON_WHEEL_UP] and mouse_at(e).x > area.position.x + 400:
 			_slide(44.0 if e.button_index == MOUSE_BUTTON_WHEEL_DOWN else -44.0)
 		elif e is InputEventMouseButton and e.pressed and e.button_index in [MOUSE_BUTTON_WHEEL_DOWN, MOUSE_BUTTON_WHEEL_UP]:
 			at_ = clampi(at_ + (1 if e.button_index == MOUSE_BUTTON_WHEEL_DOWN else -1), 0, n - 1)
 		elif e is InputEventMouseMotion:
 			for i in n:
-				if on_page(i) and row(i).has_point(e.position): at_ = i
+				if on_page(i) and row(i).has_point(mouse_at(e)): at_ = i
 		elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 			for i in n:
-				if on_page(i) and row(i).has_point(e.position):
+				if on_page(i) and row(i).has_point(mouse_at(e)):
 					at_ = i
 					choose()
 
