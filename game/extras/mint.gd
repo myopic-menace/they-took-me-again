@@ -891,6 +891,7 @@ class Loupe extends Mini:
 				if button(i).has_point(mouse_at(e)): say(i)
 			return
 		if e.is_action_pressed("g_back"):
+			get_viewport().set_input_as_handled()
 			if asking: asking = false
 			else: end()
 		elif e.is_action_pressed("g_use"):

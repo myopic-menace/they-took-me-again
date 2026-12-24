@@ -444,6 +444,11 @@ static func is_page(m: Mini) -> bool:
 	return m.page_only or m is Cases.Files or m is Petty.Book or m is Chores.Page or m is Atlas or m is Loot.Rummage or m is Loot.Pockets or m is Traits.Form or m is Mini.Board or m is Mini.Computer or m is Prints.Page or m is Photos.Page or m is Post.Page or m is NightSky or m is OnAir.Dial
 
 
+## A small game, that he's in the middle of. A page shuts by itself.
+func in_a_game() -> bool:
+	return playing and is_instance_valid(game_on) and not game_on.ended and not is_page(game_on) and ui.over.get_child_count() > 0 and ui.over.get_child(-1) == game_on
+
+
 ## Pages over the pause menu go on while everything else is stopped.
 func _awake(m: Mini) -> Mini:
 	m.process_mode = Node.PROCESS_MODE_ALWAYS
@@ -694,8 +699,11 @@ func play(m: Mini) -> float:
 	m.robot = robot
 	if not robot and not is_page(m): m.hold_on(0.7)
 	ui.over.add_child(m)
+	ui.way_out.visible = not is_page(m)
+	ui.way_out.text = "%s: a breather, or skip this" % Controls.key("pause")
 	if not robot and not is_page(m) and not G.did("stuck_tip"): _stuck(m)
-	if robot:
+	if robot and _robot.ways and not is_page(m): _robot.way_out(m)
+	elif robot:
 		m.t = 1.5
 		m.robot = false
 		m.set_process_input(false) # what was pressed in the last one doesn't count
@@ -706,6 +714,7 @@ func play(m: Mini) -> float:
 	var s: float = await m.over
 	Badges.played(m, s, m.robot and not robot)
 	game_on = null
+	ui.way_out.visible = false
 	m.queue_free()
 	Sound.static_noise(0.0)
 	loose()
@@ -1500,6 +1509,10 @@ func _moods(dt: float) -> void:
 func _unhandled_input(e: InputEvent) -> void:
 	Controls.note(e)
 	if e.is_action_pressed("g_pause") and playing and (busy > 0 or ui.over.get_child_count() > 0):
+		get_viewport().set_input_as_handled()
+		pause()
+		return
+	if e.is_action_pressed("g_back") and in_a_game(): # back leads out of everything
 		get_viewport().set_input_as_handled()
 		pause()
 		return

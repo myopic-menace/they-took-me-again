@@ -67,6 +67,7 @@ func _ready() -> void:
 		if a == "--clumsy": clumsy = true
 		if a == "--look": looking = true
 		if a == "--quits": quits = true
+		if a == "--ways": ways = true
 		if a.begins_with("--monkey="): _monkey.call_deferred(int(a.get_slice("=", 1)))
 		if a == "--tips": # the red phone
 			_tips.call_deferred()
@@ -526,6 +527,31 @@ func _fumble() -> void:
 
 ## With --clumsy, every small game on the way is played by somebody who presses everything. After a minute he gives up, and
 ## skips it from the pause page.
+## With --ways, he plays none of it: he presses back, and skips it, the way somebody would who's had enough. It has to let him.
+var ways := false
+func way_out(m: Mini) -> void:
+	var what := "%s, in %s" % [(m.get_script() as Script).resource_path.get_file() + " " + str(m.o.get("title", m.o)).left(60), G.step_id]
+	for i in 45: await get_tree().process_frame
+	if not is_instance_valid(m) or m.ended: return
+	var was := m
+	_press("g_back", true)
+	await get_tree().process_frame
+	_press("g_back", false)
+	for i in 5: await get_tree().process_frame
+	if not is_instance_valid(was) or was.ended: return # it does that by itself
+	if not get_tree().paused: # it has another use for it
+		g.pause()
+		print("WAYS back does something else in " + what)
+	var menu := g.ui.over.get_child(-1) as Mini.Menu
+	var row: Array = menu.rows.filter(func(q: Array) -> bool: return q[0] is String and q[0] == "Skip this bit") if menu else []
+	if row.is_empty(): return fail("no way out of " + what)
+	row[0][1].call()
+	for i in 30 * 90:
+		await get_tree().process_frame
+		if not is_instance_valid(was) or was.ended: return
+	fail("skipping it does nothing: " + what)
+
+
 func flail(m: Mini) -> void:
 	var what: String = "during %s," % G.step_id + " " + str(m.o.get("title", ""))
 	var keys := ["g_use", "g_left", "g_right", "g_up", "g_down"]
