@@ -41,7 +41,7 @@ class Row extends Mini:
 				bumps += 1
 				q[1] += 60
 				Sound.play("bonk" if q[2] != 3 else "squeak")
-				say(DUCKS[mini(q[2], 3)] if q[2] == 3 else ["It hit ME!", "Ow! My BOW! ...My front!", "Who puts a LOG in a LAKE?"].pick_random())
+				say(DUCKS[mini(q[2], 3)] if q[2] == 3 else Fresh.of(["It hit ME!", "Ow! My BOW! ...My front!", "Who puts a LOG in a LAKE?"]))
 		things = things.filter(func(q: Array) -> bool: return q[1] < 640)
 		if went >= 1.0:
 			Sound.play("whoosh", -6.0, 0.5)
@@ -221,9 +221,7 @@ class Tip extends Mini:
 			draw_line(at + Vector2(side * -12, 6), at + Vector2(side * 16, 6), Color("8a8078"), 9)
 		var lift := Vector2(side * 26, -34) * tip
 		draw_set_transform(at + Vector2(0, -44) + lift, side * tip * 0.5)
-		draw_line(Vector2(-56, 0), Vector2(56, 0), Color("2e2c34"), 12)
-		draw_rect(Rect2(-32, -36, 64, 34), Color("2e2c34"))
-		draw_rect(Rect2(-32, -12, 64, 9), Color("8a2f36"))
+		if not norb or not Worn.on(self, Vector2(0, 6), 112): draw_line(Vector2(-56, 0), Vector2(56, 0), Color("2e2c34"), 12); draw_rect(Rect2(-32, -36, 64, 34), Color("2e2c34")); draw_rect(Rect2(-32, -12, 64, 9), Color("8a2f36"))
 		draw_set_transform(Vector2.ZERO)
 		var hand := at + Vector2(side * 44, -44) + lift if tip > 0.5 else at + Vector2(side * 56, 96)
 		draw_line(at + Vector2(side * 44, 40), hand, robe.darkened(0.15), 22)
@@ -343,7 +341,7 @@ class Cups extends Mini:
 			pick = mini(2, pick + 1)
 		elif Mini.pressed(e):
 			right = where[tender] == pick
-			said = SAY[n] if right else ["EMPTY. HE'S LAUGHING. IT'S A TERRIBLE LAUGH.", "A BOTTLE CAP. HE'S SELLING ME A BOTTLE CAP.", "NOTHING. HE'S ALREADY EATING IT."].pick_random()
+			said = SAY[n] if right else Fresh.of(["EMPTY. HE'S LAUGHING. IT'S A TERRIBLE LAUGH.", "A BOTTLE CAP. HE'S SELLING ME A BOTTLE CAP.", "NOTHING. HE'S ALREADY EATING IT."])
 			Sound.play("win" if right else "bonk")
 			phase = "tell"
 			clock = 0.0

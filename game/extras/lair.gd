@@ -420,7 +420,7 @@ static func use(s: Story, id: String) -> bool:
 		g.near = ""
 		Sound.play("item")
 		g.ui.toast(q[1], "It's in the basement. Place it with The Master Plan.", Color("ffb070"))
-		g.bark(["Somebody threw this OUT. Somebody's got no vision.", "I'll carry it home under the coat. It's a big coat.", "One man's trash is ALSO mine."].pick_random())
+		g.bark(Fresh.of(["Somebody threw this OUT. Somebody's got no vision.", "I'll carry it home under the coat. It's a big coat.", "One man's trash is ALSO mine."]))
 		G.save()
 	elif id.begins_with("lr_crate"):
 		var k := int(id.substr(8))
@@ -618,7 +618,7 @@ static func guest(s: Story, who: String) -> void:
 		if who == "Regular Steve": line = line.to_upper()
 		elif who != "Mom" and who != "Wanda": line = line.replace(", hon", "")
 		await g.say(who, line)
-		await g.say("Norb", ["It's a WORK IN PROGRESS. So's the pyramids.", "I'll be taking that to the committee. I'm the committee.", "Noted. And RESENTED."].pick_random())
+		await g.say("Norb", Fresh.of(["It's a WORK IN PROGRESS. So's the pyramids.", "I'll be taking that to the committee. I'm the committee.", "Noted. And RESENTED."]))
 	elif who == "Mom":
 		for l: Array in [["Mom", "Oh, Norbert."], ["Mom", "When your father left all his boxes down here, I thought, well, that's what it is now. It's where things go."], ["Mom", "And you went and made it a PLACE."], ["Norb", "It's a lair, Mother."], ["Mom", "It's a lovely lair, hon."], ["Mom", "I've got something. You had it on for three days, when you were little. You wouldn't take it off in the bath."]]: await g.say(l[0], l[1])
 	else: await g.say(who, q[4])
@@ -1104,7 +1104,7 @@ class Sniff extends Mini:
 			digs -= 1
 			holes.append(at)
 			Sound.play("bonk", -6.0)
-			said = ["Carpet. More carpet. CARPET.", "A quarter. It's not what I'm here for. I've kept it.", "That's structural.", "Nothing. And now there's a hole."].pick_random()
+			said = Fresh.of(["Carpet. More carpet. CARPET.", "A quarter. It's not what I'm here for. I've kept it.", "That's structural.", "Nothing. And now there's a hole."])
 		if found.size() == list.size(): finish(said)
 		elif digs <= 0: finish("I've run out of floor.")
 

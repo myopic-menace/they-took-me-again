@@ -1029,7 +1029,7 @@ class Raid extends Mini:
 		if off > 0.0:
 			off -= dt
 			if off <= 0.0:
-				_log(["GusT", "FirstGuy", "k1ran"].pick_random(), ["wb", "did ur mom need the phone", "wb boss"].pick_random())
+				_log(["GusT", "FirstGuy", "k1ran"].pick_random(), Fresh.of(["wb", "did ur mom need the phone", "wb boss"]))
 				Sound.play("beepbeep", -10.0)
 		elif ask > 0.0:
 			ask -= dt
@@ -1057,13 +1057,13 @@ class Raid extends Mini:
 				if m.hp > 0.0: m.hp = minf(100.0, m.hp + 25.0)
 				else: m.hp = 45.0
 			hp = minf(most, hp + 18.0)
-			_big(Realm.SPEECH.pick_random())
+			_big(Fresh.of(Realm.SPEECH))
 			Sound.play("horn" if ResourceLoader.exists("res://sounds/horn.ogg") else "win", -4.0)
 		elif yelled <= 0.0 and not slow.is_empty():
 			yelled = 0.5
 			for m: Dictionary in slow: m.told = 1.6
 			_log("Norbius_the_Tall", "%s, MOVE!" % (slow[0].n if slow.size() == 1 else "EVERYBODY"))
-			if randf() < 0.6: _log(slow[0].n, Realm.MOVES.pick_random() if slow[0].n != "BelieverInSurface" else "I AM MOVING IN THE USUAL WAY")
+			if randf() < 0.6: _log(slow[0].n, Fresh.of(Realm.MOVES) if slow[0].n != "BelieverInSurface" else "I AM MOVING IN THE USUAL WAY")
 			Sound.play("honk", -12.0)
 
 	## Whoever's standing in it, and hasn't been told.
@@ -1228,7 +1228,7 @@ class Raid extends Mini:
 			if pea_in <= 0.0:
 				pea_in = 12.0 - 3.0 * Realm.mom() / 60.0 if with_mom() else 16.0
 				peas.append({"c": (p + boss) / 2.0 + Vector2(randf_range(-90, 90), 60), "t": 7.0})
-				_log("BARB_55" if with_mom() else "(a note on the plate)", ["I'VE PUT SOME PEAS DOWN", "EAT SOMETHING, ALL OF YOU", "NORBERT. PEAS", "WHO'S THE THIN ONE. HERE, HON"].pick_random())
+				_log("BARB_55" if with_mom() else "(a note on the plate)", Fresh.of(["I'VE PUT SOME PEAS DOWN", "EAT SOMETHING, ALL OF YOU", "NORBERT. PEAS", "WHO'S THE THIN ONE. HERE, HON"]))
 			for q: Dictionary in peas:
 				q.t -= dt
 				if p.distance_to(q.c) < 60.0: hp = minf(most, hp + 13.0 * dt)

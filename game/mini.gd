@@ -785,7 +785,7 @@ class Board extends Mini:
 				glow_ = 1.0
 				Sound.play("clue")
 				return
-		said = NOPE[randi() % NOPE.size()]
+		said = Fresh.of(NOPE)
 		Sound.play("bonk", -8.0)
 
 	func step(dt: float) -> void:

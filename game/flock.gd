@@ -183,7 +183,7 @@ func bush(dt: float) -> void:
 		if fmod(me._t, 0.42) < dt: Sound.play("step", -20.0, 1.6)
 	else:
 		if n.position.y > 0.01 and d.length() < 9.0 and seen:
-			g.bark(["I'm a bush.", "Rustle. Rustle rustle.", "Don't mind me. I'm DECIDUOUS."].pick_random(), n)
+			g.bark(Fresh.of(["I'm a bush.", "Rustle. Rustle rustle.", "Don't mind me. I'm DECIDUOUS."]), n)
 		n.position.y = 0.0
 		n.rotation.z = 0.0
 	p.things.nbush.at = n.position
