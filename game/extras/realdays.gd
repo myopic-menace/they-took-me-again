@@ -294,7 +294,7 @@ static func people(p: Place) -> void:
 	var g := Game.me
 	if g == null: return
 	if p.key == "basement" and G.special == "" and (g.story.at_least("sheriff") or g.robot): hang(p)
-	if p.key not in ["basement", "pudding"]: return
+	if p.key != "basement" and p.key not in Weather.PLACES: return
 	var k := today() if told() and G.special == "" and G.hero == "Norb" else ""
 	put_out(p, k if k in ["eve", "xmas"] else "")
 
@@ -311,8 +311,8 @@ static func put_out(p: Place, want: String) -> void:
 	for n: Variant in p.get_meta("realday_things", []): if is_instance_valid(n): n.queue_free()
 	for id: String in ["rd_tree", "rd_gift", "rd_square"]: p.remove(id)
 	p.set_meta("realday_things", [])
-	if p.key == "pudding": _snow(p, want != "")
-	if want == "": return
+	if p.key != "basement": _snow(p, want != "") # it isn't only on Spoon Lane
+	if want == "" or p.key not in ["basement", "pudding"]: return
 	var l: Array = p.get_meta("realday_things")
 	if p.key == "basement":
 		var at := p.nearest_free(Vector3(7.4, 0, 4.4))

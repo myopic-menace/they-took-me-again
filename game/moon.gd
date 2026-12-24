@@ -215,6 +215,7 @@ func steps() -> Array:
 			await say("Kevin", "Is it still Monday down there?")
 			await say("Norb", "One day out of seven.")
 			await say("Kevin", "...I'll stay. Thursdays, up here. Every day.")
+			await say("Kevin", ["On a THURSDAY?", "Tell them the view's good. Tell them somebody's got the lights.", "Huh. That's the first one of those since 1972. It's a good one."][await g.ask(["\"Won't you get lonely?\"", "\"What do I tell them down there?\"", "(Shake his hand.)"])])
 			await say("Kevin", "But take this. It's a postcard, for my mom. I've been meaning to send it since 1972.")
 			await say("Norb", "What does it say?")
 			await say("Kevin", "\"Running late.\"")

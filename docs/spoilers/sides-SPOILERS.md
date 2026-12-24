@@ -17,3 +17,32 @@ two wrong doors (one on Gentle) he works out which way it is, and how far.
 It's been going around since October 1994, never once empty. It's Mom's. She made it for a neighbor with a bad back, the week Dad
 went out for solder. He gives it back, not empty (three ways), and she sends it straight out again. From then on it's on somebody's
 step, a different one every fifteen minutes.
+
+## 2. Somebody's Painting The Hydrants (sd_hydrants.gd)
+Six hydrants painted as a duck, a bee, an astronaut, a cat, a penguin and the Sheriff, all within a few minutes of home. The paint on
+the road goes toward the nearest one he hasn't seen. Each is a dot on his map. The sixth opens the map, and the dots are a face with
+one eye. The other eye goes on the plain hydrant on Butter Street, and nobody says so unless he's slow (45 seconds on Gentle, else 110).
+
+He waits there till dark. It's Gladys, 91, the whole fire department. Tansy, 11, on Biscuit Street, came off a trampoline and has eight
+weeks in bed by the window. Asked what she could see from it, she said "hydrants". Gladys's hand is stiff, so he paints the last (three to
+pick from). In the morning he tells her "the Department" did it. She keeps a log, and he's in it. After that she has reports for
+him, two knocks in three. The dots stay on his map, and the hydrants stay painted.
+
+The places only make a face on his map, which is seen from the corner. The robot checks that they still do.
+
+## 3. The Handle Points The Way (sd_ladles.gd)
+Nine chalk ladles on the sidewalks, from Gravy Boulevard to Last Street. The handle points at the next one, a street or more off, and
+there's something in every bowl. One has a pickle in it and is crossed out. At the end is the lodge, and the slot in its inside door
+(landmarks.gd) asks two things: what goes in first (the onion), and what never does (the pickle). It's all on the mission's page, and
+he can try again as often as he likes.
+
+The Loyal Order of the Ladle gives supper to anybody who's short that week. Under a banner nobody came. As a secret society, thirty
+came the first week. He sees somebody he knows in there, and says he didn't see anybody, which is the oath. The door stays shut to him,
+Percy Ludlow comes out. Afterwards every other knock on the slot is Percy's, and the rest are what they always were.
+
+## 4. A Stand For A Stand (sd_stand.gd)
+Some Kid's lemonade stand on Maple Street has been shut for want of a permit, and he's under the table. City Hall (Roberta) wants the
+hospital's stamp, the hospital (Nurse Ginny) wants a stop number from the bus station, and the bus station (Virgil) wants City Hall's
+permit. He sees it goes in a circle once he's asked all three, in any order. Then each can be talked around, by one word on its form:
+people don't STAND at it if there's a chair, it isn't SOLD if it's free with a jar next to it, and nobody WAITS if there's only one chair.
+A wrong answer costs nothing. The stand opens, and stays: he can have a cup there, and the three from the offices have been by.

@@ -48,21 +48,21 @@ const TALK := {
 	"Roberta": [
 		[["Norb", "I'd like to speak to whoever's in CHARGE."], ["Roberta", "Of what?"], ["Norb", "All of it."], ["Roberta", "That's Thursdays."]],
 		[["Norb", "What's down that hallway?"], ["Roberta", "Zoning."], ["Norb", "It's DARK."], ["Roberta", "It's residential."]],
-		[["Roberta", "I've been at this window for thirty one years. I've seen nine flags."], ["Norb", "Who changes the FLAGS?"], ["Roberta", "Wind, mostly."]],
+		[["Roberta", "I've been at this window for twenty six years. I've seen nine flags."], ["Norb", "Who changes the FLAGS?"], ["Roberta", "Wind, mostly."]],
 		[["Norb", "The clock on the roof says twenty to twelve."], ["Roberta", "It's right twice a day."], ["Norb", "I've checked. It's right ONCE. It's got no idea about the other one."], ["Roberta", "...There's a form for that."]]],
 	"Nurse Ginny": [
-		[["Nurse Ginny", "What seems to be the trouble?"], ["Norb", "Nothing. I came to see if YOU'RE all right."], ["Nurse Ginny", "...Nobody's ever asked that."], ["Norb", "And?"], ["Nurse Ginny", "My feet hurt."]],
+		[["Nurse Ginny", "What seems to be the trouble?"], ["Norb", "Nothing. I came to see if YOU'RE all right."], ["Nurse Ginny", "...That's not on the form."], ["Norb", "And?"], ["Nurse Ginny", "My feet hurt."]],
 		[["Norb", "How long's the wait?"], ["Nurse Ginny", "Are you sick?"], ["Norb", "No."], ["Nurse Ginny", "Then it's very long."]],
 		[["Norb", "Do you get many people who've been TAKEN?"], ["Nurse Ginny", "Taken sick?"], ["Norb", "Taken UP."], ["Nurse Ginny", "We had a man fall off a roof."], ["Norb", "That's the wrong DIRECTION."]],
 		[["Nurse Ginny", "You're the boy who swallowed the radio dial."], ["Norb", "I was SIX. It was for the RECEPTION."], ["Nurse Ginny", "Your mother still brings us a pie on the day."]]],
 	"Virgil": [
 		[["Virgil", "Where to?"], ["Norb", "Where does it GO?"], ["Virgil", "Route 9."], ["Norb", "And from HERE?"], ["Virgil", "Oh, it doesn't stop here. You want the stop on Gravy Boulevard."], ["Norb", "Then what's THIS?"], ["Virgil", "This is the station."]],
 		[["Norb", "Those two buses never move."], ["Virgil", "Those are the spares."], ["Norb", "There's only ONE bus. You've got more SPARES than BUSES."], ["Virgil", "That's what makes it reliable."]],
-		[["Virgil", "Lost and found's in the back. We've got twenty three umbrellas and a left ski."], ["Norb", "Anybody ever come for the SKI?"], ["Virgil", "Fella came in with the right one. Said it wasn't his."]],
+		[["Virgil", "Lost and found's in the back. We've got nine umbrellas and a left ski."], ["Norb", "Anybody ever come for the SKI?"], ["Virgil", "Fella came in with the right one. Said it wasn't his."]],
 		[["Virgil", "I drove the Number 9 for twenty two years. Then they gave me a chair."], ["Norb", "Do you miss it?"], ["Virgil", "I lean, on the corners."]]],
 	"Lucille": [
 		[["Lucille", "Hi! Are you here for beginners' kayak?"], ["Norb", "There's no WATER."], ["Lucille", "That's what makes it beginners'."]],
-		[["Norb", "What have you got for somebody who doesn't like groups?"], ["Lucille", "There's a club for that. Tuesdays."], ["Norb", "How many people go?"], ["Lucille", "Nobody's ever shown up. It's going really well."]],
+		[["Norb", "What have you got for somebody who doesn't like groups?"], ["Lucille", "There's a group for that. Thursdays."], ["Norb", "How many people go?"], ["Lucille", "None, so far. It's going really well."]],
 		[["Lucille", "Do you have a skill you could teach?"], ["Norb", "I can tell what's wrong with a radio by the SMELL."], ["Lucille", "I'll put you down for \"Other\"."], ["Norb", "...Who else is in Other?"], ["Lucille", "A man who does owls."]],
 		[["Lucille", "Your mom's in my Friday class."], ["Norb", "What class?"], ["Lucille", "\"Letting Go.\" It's pottery."], ["Norb", "...What's she MAKING?"], ["Lucille", "A very big mug. She says you'll know."]]],
 	"Morty": [
@@ -78,37 +78,37 @@ const TALK := {
 const SAYS := {
 	"cv_hall_number": ["", 1.2, []], "cv_hall_clerk": ["", 1.2, []],
 	"cv_hall_founders": ["Things made of brass", 1.8, ["It's a list of everybody who's ever given the town a BENCH. There's fourteen names, and nine benches.", "\"IN MEMORY OF THE FIRST CITY HALL. AND THE SECOND.\" They're not going to say what HAPPENED."]],
-	"cv_hall_dark": ["A hallway", 2.6, ["There's no light on down there. That's not an outage. That's a POLICY.", "It just goes BLACK. Either it's a very long hallway, or it's a very short one, painted."]],
-	"cv_hall_fountain": ["The fountain", 3.0, ["It's a pudding, with water coming out of it. It's five feet high. That's a foot more than the actual FALLS.", "Thirty one cents, a button, and a token for a car wash. People want things. It's all in THERE."]],
+	"cv_hall_dark": ["A hallway", 2.6, ["There's no light on down there. I asked for the switch. She said there's a form.", "It just goes BLACK. Either it's a very long hallway, or it's a very short one, painted."]],
+	"cv_hall_fountain": ["The fountain", 3.0, ["It's a pudding, with water coming out of it. It's five feet high. That's a foot more than the actual FALLS.", "Thirty four cents, a button, and a token for a car wash. People want things. It's all in THERE."]],
 	"cv_hall_out": ["City Hall", 2.4, ["Two floors, a dome, and six columns. Two of the columns aren't touching anything. I put my HAND in.", "Twenty to twelve. It's ALWAYS twenty to twelve. That's twenty minutes to lunch, forever. Somebody planned that."]],
-	"cv_court_out": ["The courthouse", 2.6, ["It's got two people waiting on the steps and one of them's the LAWYER. I can't tell which. That's the point.", "\"JUSTICE FOR ALL, 9 TO 12.\" I'm a two o'clock person. There's nothing for me here.", "I got a jury letter once. I wrote back forty pages. They wrote back one WORD."]],
+	"cv_court_out": ["The courthouse", 2.6, ["People sit on those steps with a folder and look at their SHOES. I brought a folder once, to fit in.", "\"JUSTICE FOR ALL, 9 TO 12.\" I'm a two o'clock person. There's nothing for me here.", "I got a jury letter once. I wrote back forty pages. They wrote back one WORD."]],
 	"cv_court_jail": ["The lockup", 2.2, ["It's the county's. The Sheriff's got one cell. They've got a whole ROW. He's never said he's jealous.", "The windows are nine feet up. You can't see out. You can't see IN. That's just a wall with ideas."]],
 	"cv_court_park": ["No parking", 1.6, ["\"NO PARKING. THIS MEANS THE JUDGE.\" There's oil on the ground. There's a LOT of oil.", "It's the only sign in town with a second sign under it. The second one says \"REALLY\"."]],
-	"cv_fire_out": ["The fire engine", 3.4, ["That's the engine. It's got a hose, a bell, and a ladder. It hasn't got any FIREMEN. Upper Pudding's got the fireman. She's got a bicycle.", "It's got its nose out of the door, like a dog in a car. It wants to GO.", "\"STATION 1.\" There isn't a two. I've asked where two IS. They said, \"What two?\""]],
+	"cv_fire_out": ["The fire engine", 3.4, ["That's the engine. It's got a hose, a bell, and a hatchet. It hasn't got any FIREMEN. Upper Pudding's got the fireman. She's got a bicycle.", "It's got its nose out of the door, like a dog in a car. It wants to GO.", "\"STATION 1.\" There isn't a two. I've asked where two IS. They said, \"What two?\""]],
 	"cv_fire_tower": ["The tall bit", 2.2, ["That's for drying the hoses. Forty feet of tower, for LAUNDRY. And they call ME odd.", "You could see my house from up there. You could see everybody's. They SAY it's hoses."]],
 	"cv_hosp_out": ["The ambulance", 2.6, ["It says \"OW\" on it. Not \"AMBULANCE\". They had to pay by the LETTER.", "There's a plaid blanket in it. And a very small second blanket. I think they do cats."]],
-	"cv_hosp_dark": ["The way to the rooms", 2.4, ["It's lights out down there. People are getting BETTER. I'm going to stand here and be quiet about it.", "I was in there once, for a night. They gave me pudding at FIVE in the MORNING. That's not a hospital. That's a miracle."]],
+	"cv_hosp_dark": ["The way to the rooms", 2.4, ["It's lights out down there. People are getting BETTER. I'm going to stand here and be quiet about it.", "I was in there once, for a night. They woke me up at 5 a.m. to give me gelatin. I've never felt so LOOKED after."]],
 	"cv_hosp_eyes": ["An eye chart", 1.8, ["E. F, P. T, O, Z. ...It's not a WORD. I've had people on it for years.", "I can read the bottom line. It says \"PRINTED IN OHIO\"."]],
-	"cv_hosp_mag": ["Magazines", 1.6, ["The newest one's from 1994. \"WILL COMPUTERS CATCH ON?\" The crossword's done. In GREEN.", "\"TEN SIGNS YOU MAY BE A HYPOCHONDRIAC.\" I've got eleven."]],
-	"cv_bus_board": ["Departures", 2.2, ["\"9. ROUTE 9. LEAVES FROM: NOT HERE.\" At least they're HONEST.", "There are twelve lines on it. Eleven are blank. That's not empty. That's eleven places they don't want us to GO."]],
+	"cv_hosp_mag": ["Magazines", 1.6, ["The newest one's from 1994. \"WILL COMPUTERS CATCH ON?\" The crossword's done. In GREEN.", "\"TEN SIGNS YOU MAY BE A HYPOCHONDRIAC.\" I've got nine. I'm not WORRIED about nine."]],
+	"cv_bus_board": ["Departures", 2.2, ["\"9. ROUTE 9. LEAVES FROM: NOT HERE.\" At least they're HONEST.", "There's room for twelve buses on it. They've used one line. The rest is places they don't want us to GO."]],
 	"cv_bus_spares": ["The spare buses", 3.2, ["They're both the Number 9. Neither of them's the one I GET. So there's THREE nines. That's twenty seven.", "They've got cobwebs on the wheels. The spider's got a bus. I haven't got a BUS."]],
 	"cv_bus_clock": ["Two clocks", 1.8, ["\"HERE.\" \"THERE.\" They say the same time. So where's THERE?", "The one that says \"THERE\" has moved. By a minute. I'm writing down which MINUTE."]],
-	"cv_rec_board": ["What's on", 1.8, ["\"MONDAY: KAYAK, DRY. TUESDAY: PEOPLE WHO DON'T LIKE GROUPS. WEDNESDAY: OWLS.\" That's three things I'd nearly go to.", "\"LOST: ONE YOGA. IF FOUND, STAY CALM.\"", "\"BEGINNERS' YODELING HAS MOVED. FURTHER AWAY.\""]],
-	"cv_rec_kayak": ["A kayak, for beginners", 2.2, ["It's a rowboat. On a floor. There's tape marks around it, where the lake would be.", "Somebody's put a rubber fish by it. For the REALISM."]],
+	"cv_rec_board": ["Bulletin board", 1.8, ["\"MONDAY: KAYAK, DRY. THURSDAY: PEOPLE WHO DON'T LIKE GROUPS. SATURDAY: OWLS.\" That's three things I'd nearly go to.", "\"LOST: ONE YOGA. IF FOUND, STAY CALM.\"", "\"BEGINNERS' YODELING HAS MOVED. FURTHER AWAY.\""]],
+	"cv_rec_kayak": ["A kayak, for beginners", 2.2, ["It's a rowboat. On a floor. There's tape around it, where the lake would be.", "Somebody's put a rubber fish by it. For the REALISM."]],
 	"cv_rec_gym": ["The gym", 2.4, ["It's dark in there. I can hear a ball. ...It's stopped. Now it knows I'M here.", "Gyms. I know what goes on in gyms. ROPE goes on."]],
-	"cv_rec_wall": ["A mural", 2.6, ["Six people, holding hands. The one on the end's got nobody to hold. I stood next to him for a bit.", "None of them have got faces. That's either ART, or it was time to go home."]],
+	"cv_rec_wall": ["A mural", 2.6, ["Six people, holding hands. The one on the end's got nobody to hold. I stood next to him for a bit.", "None of them have got faces. That's either ART, or the bell rang."]],
 	"cv_old_tv": ["The television", 1.7, ["It's a show about people who fix up houses. Everybody in here's shouting at the GROUT.", "The volume goes up to forty. It's on forty one."]],
 	"cv_old_puzzle": ["A jigsaw puzzle", 1.6, ["It's a thousand pieces, and it's all SKY. I put one in. There was a gasp.", "There's one piece missing. Nobody's looking at anybody."]],
-	"cv_old_porch": ["Rocking chairs", 1.8, ["Two chairs. They're both still going. There's nobody IN them. ...They only just went in. It's FINE.", "You can see the whole street from here. This isn't a porch. This is a CONTROL ROOM."]],
-	"cv_water_gate": ["The water works", 2.6, ["Everything we drink goes around in there, very slowly, being LOOKED at. I drink soda. Nobody's looked at that at all.", "There's a sign. \"CLEAR ENOUGH.\" That's not a promise. That's a SHRUG.", "It's shut. It's always shut. If a door's never open, that's not a door. That's a wall with a HABIT."]],
+	"cv_old_porch": ["Rocking chairs", 1.8, ["Two chairs. They're both still going. There's nobody IN them. ...They only just went in. It's FINE.", "You can see the whole street from here. I'd get a lot DONE on this porch."]],
+	"cv_water_gate": ["The water works", 2.6, ["Everything we drink goes around in there, very slowly, being LOOKED at. I drink soda. I don't know who's watching that.", "There's a sign. \"CLEAR ENOUGH.\" I've never seen a sign SHRUG before.", "It's shut. It's always shut. At some point that stops being a door and it's just a wall with a HANDLE."]],
 	"cv_power_gate": ["The power station", 2.6, ["It hums. It's a B flat. So's the streetlight outside my window. They're TALKING.", "\"DANGER OF DEATH.\" You can't argue with that. That's just LIFE, on a sign.", "Three chimneys. Only two of them smoke. So what's the third one FOR? It's for balance. They TOLD me that. They told me QUICKLY."]],
 	"cv_tower_gate": ["The other water tower", 2.6, ["There's TWO. That one's for the water. So what's in the one by the bowling?", "It's got \"SPARE\" on it. Nobody's that worried about WATER."]],
-	"cv_elem_gate": ["The elementary school", 2.4, ["I went here. It was bigger. EVERYTHING was bigger. I'm going to look at it from the sidewalk, like a normal person.", "They've put their pictures up in the windows. It's all suns. With FACES. They've noticed it too.", "It's shut to people my size. Quite right. I never liked it when somebody tall came in."]],
+	"cv_elem_gate": ["The elementary school", 2.4, ["I went here. It was bigger. EVERYTHING was bigger. I'm going to look at it from the sidewalk, like a normal person.", "They've put their pictures in the windows. It's all suns. With FACES. They've noticed it too.", "It's shut to people my size. That's how it SHOULD be. I never liked it when somebody tall came in."]],
 	"cv_mid_gate": ["The middle school", 2.4, ["Three years. I ate lunch with the school bell. Next to it. We had an understanding.", "\"CRUMBLE MIDDLE.\" It's named after Mr. Crumble. It's also a DESCRIPTION.", "I'm not going in. There's nothing in there I left behind. There's a hat. They can KEEP it."]],
 	"cv_high_gate": ["The high school", 2.6, ["It's shut. It's been shut for years. Nobody's told the football team.", "\"CLOSED. GO SPOONS.\" It's the only school I know with no students and a MASCOT."]],
-	"cv_high_spoon": ["Spoony", 3.0, ["That's Spoony. He's the mascot. He's got FISTS. I don't know what soup did to him.", "His eyes follow you. That's just good PAINTING. ...He's got better eyebrows than me."]],
+	"cv_high_spoon": ["Spoony", 3.0, ["That's Spoony. He's the mascot. He's got FISTS. I don't know what cereal did to him.", "His eyes follow you. That's just good PAINTING. ...He's got better eyebrows than me."]],
 	"cv_pre_gate": ["The preschool", 2.2, ["\"LITTLE DIPPERS.\" There's eight stars up there. The Big Dipper's got SEVEN. Somebody that small, and they've already found another one.", "They have a nap at two. All of them. On PURPOSE. It's the best run place in town."]],
-	"cv_field_score": ["The scoreboard", 3.6, ["\"SPOONS 0, THEM 61.\" They've never changed it. They say it's broken. It's never been WRONG, either.", "Nobody's ever beaten that. That's a RECORD. They should be PROUD."]],
+	"cv_field_score": ["The scoreboard", 3.6, ["\"SPOONS 0, THEM 61.\" They've never changed it. They say it's stuck. It's never been WRONG, either.", "Nobody's come close to that since. That's a RECORD. They should be PROUD."]],
 	"cv_field_mid": ["The fifty", 1.8, ["I've never been out here. It's a lot of LAWN. You can hear yourself being looked at.", "I ran a yard. I did it in about a second. There's ninety nine more. I'll let somebody else have those."]],
 	"cv_field_seat": ["The bleachers", 2.4, ["I came to one game. I'd brought a book. A man asked me who I was here for. I said the BOOK.", "Four rows. There's gum under the third. It's older than Kiran."]]}
 
@@ -116,13 +116,13 @@ const SAYS := {
 const FORMS := [
 	["A request to see the sky budget", [["Roberta", "Number %d. ...That's you, hon. What have you got?"], ["Norb", "One request. To see the SKY budget."], ["Roberta", "Four dollars."], ["Norb", "To SEE it?"], ["Roberta", "No, hon. That's the budget."]]],
 	["A complaint about a bird", [["Roberta", "Number %d."], ["Norb", "It's about a bird. It's been outside my window since APRIL."], ["Roberta", "Is it doing anything?"], ["Norb", "That's the COMPLAINT."], ["Roberta", "I'll put \"loitering\"."]]],
-	["A change of address", [["Roberta", "Number %d. Moving house?"], ["Norb", "No. I want it to say \"Lower Level\". It says \"c/o his mother\"."], ["Roberta", "...Well, I can do \"Garden Suite\"."], ["Norb", "There's a GARDEN?"], ["Roberta", "There's a window. That's how they do it in the city."]]],
+	["A change of address", [["Roberta", "Number %d. Moving?"], ["Norb", "No. I want it to say \"Lower Level\". It says \"c/o his mother\"."], ["Roberta", "...Well, I can do \"Garden Suite\"."], ["Norb", "There's a GARDEN?"], ["Roberta", "There's a window. That's how they do it in the city."]]],
 	["A form asking for more forms", [["Roberta", "Number %d."], ["Norb", "I've run out of forms. This is a form for that."], ["Roberta", "Now, where did you get THIS one?"], ["Norb", "I'd kept it BACK."], ["Roberta", "Hon, I've worked with people for thirty years who couldn't think of that."]]],
 	["A thank you letter", [["Roberta", "Number %d. What's this one?"], ["Norb", "It isn't a form. It's just a letter. It says you've been very fast."], ["Roberta", "..."], ["Roberta", "I've got to file that. I don't know where that GOES."], ["Norb", "What do you usually do with them?"], ["Roberta", "I've never had one."], ["Roberta", "I'm putting it on the wall, hon."]]]]
 const WAIT := 45.0 # seconds till his number's up
 const NEWS := {"civic": {"when": ["card", 8], "in": "pudding", "thing": "cv_hall_out", "say": ["City Hall", "It's got a dome and a waiting room. You can take a NUMBER. I've got some things I'd like to RAISE."], "c": "e8b878"}}
 const FACTS := ["Every city hall's got a clock on it, so that you know how long you've been WAITING.", "There's more water in a water tower than in a cloud. That's why the tower's on LEGS. A cloud's only got to hold a bit.", "Firemen used to have horses. When there was a fire, the horses knew the way. They KNEW. Before anybody TOLD them.",
-	"They took the word \"terminal\" and they put it on a BUILDING, and they told people to go and WAIT in it.", ["@Roberta", "She's got nine stamps. One of them just says \"HM\"."], ["@Virgil", "He's punched a hole in every ticket for ten years. Nobody's asked where the HOLES go."], ["@Nurse Ginny", "Nurses walk five miles a day. Indoors. That's how you know it's not about the EXERCISE."],
+	"They took the word \"terminal\" and they put it on a BUILDING, and they told people to go and WAIT in it.", ["@Roberta", "She's got nine stamps. One of them just says \"HM\"."], ["@Virgil", "He's punched a hole in every ticket for ten years. Nobody's asked where the HOLES go."], ["@Nurse Ginny", "Nurses walk five miles a day. Indoors. They never get anywhere. It's the same as ME."],
 	["@Lucille", "A community center's just a basement with a SIGN."], ["@Morty", "There are more ways to shuffle a deck of cards than there are atoms in the world. And he's STILL got the same hand."]]
 const PLACES := {"cv_row": {"door": "cv_hall", "notes": []}} # only for the tests: one of each, three streets of them
 
@@ -249,7 +249,7 @@ static func _fence(p: Place, x0: float, z0: float, x1: float, z1: float, o := {}
 static func _hedge(p: Place, x: float, z: float, n: float) -> void: p.put("hs_fence", x, z, 0, {"kind": "hedge", "n": n, "c": "45613a"})
 
 
-## Fenced all the way round, with a spot at the gate to look in from. The two by Skillet Road are looked at from the north.
+## Fenced all the way around, with a spot at the gate to look in from. The two by Skillet Road are looked at from the north.
 static func _yard(p: Place, id: String, x: int, z: int, more := {}, all := Rect2i()) -> void:
 	var q: Vector2i = PLOTS[id]
 	var north := id in ["water", "power"]
@@ -528,7 +528,9 @@ static func tick(g: Game, dt: float) -> void:
 	if _next > 0.0 or g.place == null or not g.place.has_meta("civic") or g.norb == null or G.hero != "Norb": return
 	_next = 1.0
 	for id: String in g.place.get_meta("civic"):
-		if INFO.has(id) and INFO[id].has("who"): _see_to(g.place, id, g.norb.position)
+		if not INFO.has(id) or not INFO[id].has("who"): continue
+		var c: Vector2i = g.place.get_meta("civic")[id]
+		if Vector2(g.norb.position.x - c.x, g.norb.position.z - c.y).length() < 60.0: _see_to(g.place, id, g.norb.position)
 	_lights(g.place)
 
 
@@ -597,7 +599,7 @@ static func _form(s: Story) -> void:
 	G.save()
 
 
-static func left() -> Array: return [["City Hall forms", num("form"), FORMS.size(), "Take a number at City Hall, have a look around, and hand it in when it's his turn.", "There's a City Hall downtown. You can take a number."]] if Game.me and Game.me.place and (num("form") > 0 or Streets.out("city_hall")) else []
+static func left() -> Array: return [["City Hall forms", num("form"), FORMS.size(), "Take a number at City Hall, look around, and hand it in when it's his turn.", "There's a City Hall downtown. You can take a number."]] if Game.me and Game.me.place and (num("form") > 0 or Streets.out("city_hall")) else []
 
 
 static func robot(g: Game) -> void:

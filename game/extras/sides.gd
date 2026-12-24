@@ -8,7 +8,10 @@ extends RefCounted
 ##   can(p) -> bool            whether everything it needs is on the map. Until then it isn't offered
 ##   note() -> Dictionary      what to do next: {"hint": words, "at": a thing's id if there's to be an arrow, "place": where}
 ##   got() -> Array            what he's found out, a line each, for its page
-##   door(s, lot) -> bool      optional: he knocked at a house that doesn't open, while this one's on. True if it answered. It can await
+##   door(s, lot) -> bool      optional: he knocked at a house that doesn't open, while this one's on, or once it's over. True if it answered. It can await
+##   first(s, id) -> bool      optional: he used something, or talked to somebody ("@Name"), of anybody's. True if this one's dealt with it
+##   sketch(atlas)             optional: what he's drawn on his map of town (Atlas.spot says where)
+##   frame() -> Vector3        optional: while he's following it, his map opens on x, z, this big (0: as usual)
 ## The mission puts its own things out in people(), by asking Sides.at("sd_x").
 ##
 ## Extras.box("sides"): at {id: WAITING, ON or DONE}, next (when another can turn up), and a table for each mission under its id.
@@ -96,16 +99,38 @@ static func people(p: Place) -> void:
 	for f: GDScript in l:
 		if at(f.SIDE.id) == NONE:
 			put(f.SIDE.id, WAITING)
-			if f.get_script_method_list().any(func(m: Dictionary) -> bool: return m.name == "people"): f.call("people", p) # it may have had its turn already
+			if has(f, "people"): f.call("people", p) # it may have had its turn already
 			return
 
 
-## Somebody's front door. hs_lots.gd asks before anybody in there says one of the usual things.
+## Somebody's front door, or a shut one (closed.gd). They ask before anybody in there says one of the usual things.
 static func door(s: Story, lot: String) -> bool:
 	for f: GDScript in _sorted():
-		if on(f.SIDE.id) and f.get_script_method_list().any(func(m: Dictionary) -> bool: return m.name == "door"):
+		if at(f.SIDE.id) >= ON and has(f, "door"):
 			if await f.call("door", s, lot): return true
 	return false
+
+
+## Anything at all that he uses, and anybody he talks to, before anybody else has a say. For missions that need somebody else's people.
+static func first(s: Story, id: String) -> bool:
+	for f: GDScript in _sorted():
+		if at(f.SIDE.id) >= ON and has(f, "first"):
+			if await f.call("first", s, id): return true
+	return false
+
+
+static func sketch(a: Atlas) -> void:
+	for f: GDScript in _sorted():
+		if has(f, "sketch"): f.call("sketch", a)
+
+
+## When it's the whole of what he's drawn that matters, the map opens on that: x, z and how big. Nothing to do with it if z is 0.
+static func frame() -> Vector3:
+	var f := file(G.follow) if on(G.follow) else null
+	return f.call("frame") if f != null and has(f, "frame") else Vector3.ZERO
+
+
+static func has(f: GDScript, what: String) -> bool: return f.get_script_method_list().any(func(m: Dictionary) -> bool: return m.name == what)
 
 
 # ================================================================ in The Files

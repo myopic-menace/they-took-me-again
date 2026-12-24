@@ -84,7 +84,7 @@ static func start(g: Game) -> void:
 	box()["used"] = used
 	now = {"g": g, "at": p, "l": l, "i": -1, "wait": 3.2, "path": PackedVector3Array(), "shown": 0, "said": false, "kid": null}
 	Sound.play("ding")
-	g.bark("That's the front door. Mom'll get it." if num("n") == 0 else "That's the front door. That's a very LOW knock.")
+	g.bark(Fresh.of(["That's the front door. Mom'll get it.", "That's the door. It's not for me. It's NEVER for me.", "Somebody's knocking. Mother's got her shoes on. She'll go."]) if num("n") == 0 else "That's the front door. That's a very LOW knock.")
 
 
 static func _go(g: Game, dt: float) -> void:

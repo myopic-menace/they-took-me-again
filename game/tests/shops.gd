@@ -29,6 +29,7 @@ func _ready() -> void:
 	for id: String in Shops.all():
 		for what: String in ["front", "inside", "job", "job2"]:
 			if not only.is_empty() and id not in only and "%s:%s" % [id, what] not in only: continue
+			if what != "front" and (id in Shops.SHUT or what != "inside" and Shops.all()[id].job() == null): continue
 			G.hour = hour
 			await g.go("sh_row", "sh_" + id + ("" if what == "front" else "_in"), 200.0, true)
 			g.set_hour(hour, true)

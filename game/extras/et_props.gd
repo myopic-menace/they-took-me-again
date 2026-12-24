@@ -78,6 +78,10 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.size = Vector3.ZERO
 			m.box(v(0, 0.95, 0), v(1.1, 1.9, 0.3), Color("8a1a2a")).box(v(0, 0.95, 0), v(1.22, 2.02, 0.18), Color("ffd070"), 0, 0.9)
 			m.ball(v(0, 2.15, 0), v(0.2, 0.2, 0.2), Color("fff0b0"), 0, 1.5).say(v(0, 0.95, 0.17), Vector3.ZERO, "ISH", 0.62, Color("fff0c8"), "title")
+		"et_mat": # and a lamp, by every door that opens
+			m.size = Vector3.ZERO
+			m.box(v(0, 0.02, 0.55), v(0.95, 0.03, 0.6), Color(o.get("c", "6a4a3a")).darkened(0.25), 4).box(v(0, 0.036, 0.55), v(0.75, 0.01, 0.42), Color(o.get("c", "6a4a3a")).lightened(0.35), 4)
+			m.box(v(0.78, 1.75, 0.06), v(0.12, 0.3, 0.1), DARK).ball(v(0.78, 1.72, 0.17), v(0.1, 0.13, 0.09), Color("ffe0a0"), 0, 1.8, 6, 9)
 		"et_marquee":
 			m.size = Vector3.ZERO
 			m.box(v(0, 2.36, 0.4), v(7.4, 0.86, 0.9), Color("8a1a2a")).box(v(0, 2.36, 0.86), v(7.1, 0.62, 0.02), Color("fff4d8"), 0, 0.55).say(v(0, 2.36, 0.89), Vector3.ZERO, "THE BIJOU-ISH", 0.52, Color("5a1420"), "title")
@@ -272,7 +276,9 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			for i in 18:
 				var at := v(-2.2 + (i % 9) * 0.55, 1.95 - (i / 9) * 0.55 - (i % 2) * 0.12, 0.02)
 				var r := 0.2 + (i * 7 % 4) * 0.02
-				m.at(at, v(90, 0, 0)).cyl(Vector3.ZERO, r, r, 0.012, Color.WHITE, 0, 0.05, 12).cyl(v(0, 0.013, 0), r * 0.55, r * 0.55, 0.004, Color("d8b0d0"), 0, 0.0, 10).cyl(v(0, 0.018, 0), r * 0.35, r * 0.35, 0.004, Color.WHITE, 0, 0.05, 8).at()
-				for k in 10: m.ball(at + v(cos(k * TAU / 10) * r, sin(k * TAU / 10) * r, 0.006), v(0.045, 0.045, 0.008), Color.WHITE, 0, 0.05, 3, 6)
+				m.at(at, v(90, 0, 0)).cyl(Vector3.ZERO, r, r, 0.012, Color.WHITE, 0, 0.05, 12).cyl(v(0, 0.013, 0), r * 0.55, r * 0.55, 0.004, Color("d8b0d0"), 0, 0.0, 8).cyl(v(0, 0.018, 0), r * 0.35, r * 0.35, 0.004, Color.WHITE, 0, 0.05, 6).at()
+				for k in 12: # the points, flat: there are 216 of them
+					var c := at + v(cos(k * TAU / 12) * r, sin(k * TAU / 12) * r, 0.006)
+					m.quad(c + v(-0.045, 0, 0), c + v(0, -0.045, 0), c + v(0.045, 0, 0), c + v(0, 0.045, 0), Color.WHITE, 0, 0.05)
 		_: return false
 	return true

@@ -7,7 +7,7 @@ const VERBS := {"hs_lava_jar": "Get a cookie", "hs_piano_keys": "Look for the ba
 
 ## [what's written on it, what turns out to be in it (a prop), its name, what he says about that afterwards, the talk]
 const BOXES := [
-	["KITCHEN", "coatrack", "A coat rack", "It said KITCHEN. It's a coat rack. That box LIED for eleven years.",
+	["KITCHEN", "coatrack", "A coat rack", "It said KITCHEN. It's a coat rack. That box LIED for nine years.",
 		[["Hollis", "Here we go! Plates! I've been eating off a map."], ["Norb", "It's a coat rack."], ["Hollis", "...Where have my coats been?"], ["Norb", "You're wearing them. You're wearing FOUR."]]],
 	["MISC.", "lavalamp", "A lava lamp", "\"MISC.\" That's the most honest box in here.",
 		[["Norb", "It says MISC."], ["Hollis", "That's how you know I was tired."], ["Norb", "It's a lava lamp. ...It's still WARM."], ["Hollis", "Oh, THAT'S what the electric bill is."]]],
@@ -22,10 +22,10 @@ const BOXES := [
 	["GARAGE", "fishtank", "A fish tank", "There's a note taped inside. \"GONE TO THE LAKE. NO HARD FEELINGS.\" It's very neat, for a fish.",
 		[["Norb", "It's a fish tank. There's no fish in it."], ["Hollis", "He rode up front with me."], ["Norb", "Where is he NOW?"], ["Hollis", "He got his own place. He did it inside a week, too. I've never heard the end of it."]]],
 	["PAPERS", "picture", "The lease, framed", "\"The tenant agrees to live at the house NEXT DOOR.\" He's put it up. He says it's the only thing he's ever hung.",
-		[["Norb", "Papers. It's just papers. Electric. A pizza menu. ...This is your lease."], ["Hollis", "Great! I've been wondering who to call about the faucet."], ["Norb", "Hollis. What NUMBER is this house?"], ["Hollis", "Why?"], ["Norb", "..."], ["Norb", "You've been in the wrong house for eleven YEARS."],
+		[["Norb", "Papers. It's just papers. Electric. A pizza menu. ...This is your lease."], ["Hollis", "Great! I've been wondering who to call about the faucet."], ["Norb", "Hollis. What NUMBER is this house?"], ["Hollis", "Why?"], ["Norb", "..."], ["Norb", "You've been in the wrong house for nine YEARS."],
 		["Hollis", "Well, that explains the lady."], ["Norb", "What LADY?"], ["Hollis", "She came by the first night. She had a key. She was very nice about it. She said, \"You look settled.\""], ["Norb", "You had EIGHT BOXES in the hall."], ["Hollis", "I know! It's the kindest thing anybody's ever said to me."], ["Hollis", "...I'm not moving again. I'll have it FRAMED."]]]]
 const HOLLIS := [
-	[["Hollis", "Come in, come in! Excuse the boxes. I've only just moved in."], ["Norb", "When?"], ["Hollis", "Eleven years ago in March."], ["Norb", "..."], ["Norb", "That's not \"just.\" That's a RESIDENT."], ["Hollis", "I do one box, and I have to lie down. You pick. I can't look at them all at once."]],
+	[["Hollis", "Come in, come in! Excuse the boxes. I've only just moved in."], ["Norb", "When?"], ["Hollis", "Nine years ago in March."], ["Norb", "..."], ["Norb", "That's not \"just.\" That's a RESIDENT."], ["Hollis", "I do one box, and I have to lie down. You pick. I can't look at them all at once."]],
 	[["Hollis", "The trick is not to rush it."], ["Norb", "You're averaging NO boxes a year."], ["Hollis", "And I haven't broken anything."]],
 	[["Hollis", "People say a house isn't a home till you've unpacked."], ["Norb", "Who says that?"], ["Hollis", "It's printed on the boxes."]],
 	[["Norb", "What are you sleeping on?"], ["Hollis", "There's one that says BEDDING."], ["Norb", "Is it bedding?"], ["Hollis", "I haven't opened it. I sleep on TOP of it. It's very supportive."]],
@@ -61,7 +61,7 @@ const NOT_THERE := ["Nobody. That's what she WANTS me to think.", "Dust. And a t
 const DISHES := [
 	["The Bread, With Company", [["Luis", "The bread. With company."], ["Norb", "It's a sandwich."], ["Luis", "It is now that you've SAID it."], ["Norb", "What's the company?"], ["Luis", "Cheese. They've known each other for years."]]],
 	["A Noodle", [["Luis", "Tonight, sir. A noodle."], ["Norb", "One noodle?"], ["Luis", "ONE noodle. It's nineteen feet long. I made it in the hall."], ["Norb", "..."], ["Norb", "Where does it START?"], ["Luis", "That's between you and it."]]],
-	["Soup of Tuesday", [["Norb", "What's in the Soup of Tuesday?"], ["Luis", "Monday."], ["Norb", "That's very good. ...That's VERY good. What's in the Soup of Wednesday?"], ["Luis", "We're closed Wednesdays."]]],
+	["Stew of Friday", [["Norb", "What's in the Stew of Friday?"], ["Luis", "Thursday."], ["Norb", "That's very good. ...That's VERY good. What's in the Stew of Saturday?"], ["Luis", "We're closed Saturdays."]]],
 	["Eggs, Unannounced", [["Luis", "Eggs."], ["Norb", "I didn't hear anything."], ["Luis", "No."], ["Norb", "How do you want them eaten?"], ["Luis", "...Nobody has ever ASKED me that."]]],
 	["The Potato", [["Luis", "I have cooked a potato. I did nothing to it. I stood next to it."], ["Norb", "It's got a CONFIDENCE."], ["Luis", "I told it things."]]],
 	["What I'm Having", [["Luis", "I made this for me. But you came."], ["Norb", "What is it?"], ["Luis", "Cereal."], ["Norb", "It's the good kind. It's got the SHAPES."], ["Luis", "Leave the marshmallows for last. That's the whole of what I know."]]]]
@@ -95,7 +95,7 @@ static func fit(home: String, r: HsHomes.Fit) -> bool:
 			r.put("rug", 4.6, 4.0, 0, {"w": 3.0, "d": 2.0, "c": "5a6a70"}, "", "", "", {"free": true})
 			r.put("hs_in_box", 7.9, 0.6, 0, {"t": "BEDDING", "n": 1}, "bed", "BEDDING", "There's a pillow on top of it. The pillow's from the CAR.")
 			r.put("hs_in_box", 7.05, 0.6, 0, {"t": "BEDDING 2", "n": 2})
-			r.put("lawnchair", 1.2, 1.5, 40, {}, "chair", "A lawn chair", "It's a lawn chair. He's worn a HOLLOW in it. That's eleven years of sitting.")
+			r.put("lawnchair", 1.2, 1.5, 40, {}, "chair", "A lawn chair", "It's a lawn chair. He's worn a HOLLOW in it. That's nine years of sitting.")
 			r.put("phone", 0.1, 3.2, 90, {}, "phone", "The phone", "There's a number on it. It's not HIS number. He's been taking somebody's messages.")
 		"lava":
 			r.put("bulb", 4, 3.2, 0, {"lc": "ffb080"})
@@ -386,7 +386,7 @@ static func _box(s: Story, i: int) -> void:
 	if n + 1 == BOXES.size():
 		HsHomes.done("boxes")
 		G.cred += 1
-		g.ui.toast("Unpacked", "It only took eleven years, and somebody to hold the other end.", UI.AMBER)
+		g.ui.toast("Unpacked", "It only took nine years, and somebody to hold the other end.", UI.AMBER)
 	else: g.ui.toast("%d down, %d to go" % [n + 1, BOXES.size() - n - 1], "He's going to need a minute.", UI.DIM)
 
 

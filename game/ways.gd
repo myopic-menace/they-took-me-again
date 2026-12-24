@@ -143,6 +143,7 @@ static func used(k: String) -> int:
 
 ## Which one he'd use for this case, or nothing. Never a scene he's seen, and somebody has to be there to crack.
 static func pick(c: Dictionary) -> String:
+	if Cases.closed() == 0: return "" # the first time, he finds out what naming somebody's like
 	if G.hero != "Norb" or not str(c.get("at", "")).begins_with("@"): return ""
 	var l := mine().filter(func(k: String) -> bool: return used(k) < HOW[k][1].size())
 	if l.is_empty(): return ""

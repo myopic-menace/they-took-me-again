@@ -8,8 +8,8 @@ const NIGHT := 60.0
 ## Places where time goes by. Everywhere else has a time of its own.
 const WHERE := ["pudding", "basement", "farm", "east", "mall", "under", "school", "longbox", "up_town", "bk_woods"]
 ## Steps of the story with a time of day in them.
-const HOLD := ["cf_ask", "cf_show", "post", "cows_look", "cow_plan", "suit", "card", "plate", "bus", "beds", "busride", "board", "bp_home", "bp_ask", "bp_glass", "bill", "tail", "bowl", "signs"]
-const NEWS := {"hours": {"when": ["after", 999], "in": "pudding", "say": ["It gets dark now", "The day goes around by itself, and people have places to be. Lie down in the basement to skip some of it."], "c": "8a9ae8"}}
+const HOLD := ["cf_ask", "cf_show", "post", "cows_look", "cow_plan", "suit", "busride", "bp_glass", "bill", "tail", "bowl", "signs"]
+const NEWS := {"hours": {"when": ["after", 999], "in": "pudding", "say": ["It gets dark now", "The day goes round by itself, and people have places to be. Lie down in the basement to skip some of it."], "c": "8a9ae8"}}
 
 ## Who's where, and when: [from, till, x, z, turn, how he stands, [what he says as you pass], a few words if you stop].
 const MORE := ["Regular Steve", "Brad", "Gus"] # and everybody in Astir.FOLK
@@ -45,7 +45,7 @@ const TURNS := [[5.5, 6.5, ["It's getting LIGHT. Who authorized this?", "The sun
 	[19.5, 20.4, ["Here it comes. The good half.", "The sun's going down. I didn't even have to ASK.", "Getting dark. My eyes have stopped shouting."]],
 	[0.0, 0.8, ["Midnight. It's nobody's day at all.", "It's tomorrow. They changed it while I was looking right AT it."]],
 	[2.0, 2.6, ["Two in the morning. Finally. Office hours.", "Two AM. The TRUTH keeps the same hours I do."]]]
-const FACTS := ["Midday's not at twelve. It's hardly ever at twelve. They ROUND it.", "There's no such thing as the crack of dawn. It doesn't crack. I've LISTENED.", "The day's getting longer. By about two thousandths of a second every hundred years. I can FEEL it.",
+const FACTS := ["A bus is only late if somebody's WAITING. That's why I don't look at it.", "You can't look around a room. You can only look around IN it. Nobody's been able to tell me why.", "Snow falls on everybody's street at once. Nobody's ever explained how it gets the WORD out.", "A suspect's never first on the list. People KNOW you check the first one.", "Most pens run out on the second to last letter. Watch for it. It's always the second to LAST.", "Midday's not at twelve. It's hardly ever at twelve. They ROUND it.", "There's no such thing as the crack of dawn. It doesn't crack. I've LISTENED.", "The day's getting longer. By about two thousandths of a second every hundred years. I can FEEL it.",
 	"Owls can't move their eyes. They've got to turn the whole HEAD. I've got a chair like that.", "In the old days they slept in two goes, with a bit in the middle for visiting. I've kept that UP. Nobody visits.", "Some flowers shut at night. So does the library. It's all the same PEOPLE."]
 
 
