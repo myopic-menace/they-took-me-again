@@ -9,6 +9,7 @@ extends RefCounted
 ## end_<job> (what he chose), was_<job>_<twist> (a night with a twist that went well), hour (what time it was when he set off), runs. A shift that's walked out on isn't
 ## remembered at all. He clocks in again.
 
+const FACTS := [["night", "There used to be a man who knocked on your window to wake you up. With a STICK. It was a whole job. Who woke HIM up?"], ["night", "Cows only lie down about half the night. The other half, they're THINKING."]]
 const JOBS := {
 	"gulp": {"name": "Gulp 'n' Go", "place": "nw_gulp", "boss": "Dot", "want": "MIND THE STORE", "how": "Somebody wants something. Find out WHAT. Bring it to the register.", "pay": "All the hot dogs that are left", "found": "Five customers. One mustache."},
 	"lib": {"name": "The Library", "place": "nw_lib", "boss": "Ms. Quill", "want": "SHELVE THE BOOKS", "how": "Quietly. There's an automatic floor polisher. It has the right of way.", "pay": "One (1) fine, forgiven", "found": "Two people, in one margin."},

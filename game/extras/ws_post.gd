@@ -7,6 +7,7 @@ extends RefCounted
 ##
 ## Extras.box("post"): rounds, best (stars), got_<id> (it's been delivered), mine (he's had his).
 
+const FACTS := ["The first passengers in a hot air balloon were a sheep, a duck and a rooster. Nobody asked the DUCK.", "You can't steer a balloon. You can only AGREE with the wind.", "There's a village in the Grand Canyon that gets its mail by MULE. It's never lost one letter. It's lost its temper."]
 const WHO := "Weatherman Nell"
 ## who, whose door it is, what it's like (wall, roof), and what she wrote
 const LETTERS := [

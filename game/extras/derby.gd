@@ -424,7 +424,7 @@ func _steps() -> Array:
 				if not G.did("dy_seen"):
 					await talk([["Elmer", "Nice run. You want to lean before the bend, not during."]])
 					return
-				await talk([["Norb", "You LIE DOWN in it."], ["Elmer", "..."], ["Elmer", "Forty six years. You're the first one who's looked in the cushion."], ["Norb", "I'm THOROUGH. WHY?"], ["Elmer", "Can't talk now, son. There's the second heat, and Thirteen's down for it. And my back's gone. I can't work the brake."], ["Norb", "So it doesn't RACE."], ["Elmer", "It's got to. It's got to come last."], ["Norb", "..."], ["Elmer", "I don't suppose you can go SLOWLY?"], ["Norb", "I've been training for this my whole LIFE."]])
+				await talk([["Norb", "You LIE DOWN in it."], ["Elmer", "..."], ["Elmer", "Forty six years. You're the first one who's looked in the cushion."], ["Norb", "I'm THOROUGH. WHY?"], ["Elmer", "Can't talk now, son. There's the second heat, and Thirteen's down for it. And my back's gone. I can't work the brake."], ["Norb", "So it doesn't RACE."], ["Elmer", "It's got to. It's got to come last."], ["Norb", "..."], ["Elmer", "I don't suppose you can go SLOWLY?"], ["Norb", "I've been sitting DOWN for eleven years. For THIS."]])
 				s.done("dy_elmer")}},
 
 	{"id": "dy_slow", "aside": true, "no_cases": true, "place": HILL, "back": "gate", "goal": "Get in Cart 13", "sub": "With Elmer. All the way down, and not a bit faster than we have to.", "at": "dy_13", "need": ["dy_last"],

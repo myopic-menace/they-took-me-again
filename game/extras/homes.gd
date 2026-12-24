@@ -9,6 +9,7 @@ extends RefCounted
 ## there is to do there afterwards hm_reports.gd. It remembers things in Extras.box("homes"):
 ## open_<home>, done_<home>, seen_<thing>, swap, jail, tick, home (the jogger's), log, treats.
 
+const FACTS := [["hm_court", "Seven houses. I know what day every one of them puts its trash out. That's not SPYING. That's Thursday."], "It takes a parrot about a month to learn a word. It takes it one DAY if it's a bad one."]
 const HOMES := {
 	"pet": {"n": 1, "who": "The Petersons", "front": Vector3(12.0, 0, 16.0), "door": Vector3(10.5, 0, 14), "night": "TUE", "no": 8,
 		"how": "Two brothers. Two front doors. Two mats. They're never both IN.", "found": "They've each got a card from their mom. It's the same card."},
@@ -136,7 +137,7 @@ static func people(p: Place) -> void:
 	_duchess(p)
 	HmReports.set_out(p)
 	HmSits.set_out(p)
-	if HmReports.due(): Game.me.ui.toast("There's a report at Number 7", "It's in the log. It's got my NAME on it.", UI.AMBER)
+	if HmReports.due(): Game.me.ui.toast("There's a report at Number 7", "It's in the log. I'm in there more than the WEATHER.", UI.AMBER)
 	if at("done_kid") == 0:
 		var mom := Game.me.guard("Some Kid's Mom", "Some Kid's Mom", [Vector3(41.6, 0, 31.8), Vector3(45.6, 0, 32.6), Vector3(48.2, 0, 30.4), Vector3(48.4, 0, 33.0), Vector3(45.4, 0, 30.6), Vector3(41.6, 0, 27.6)], {"reach": by(3.6, 4.6), "speed": by(1.0, 1.35)})
 		mom.add_child(Kit.prop("hm_vac", {}))

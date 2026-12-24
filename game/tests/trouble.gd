@@ -1,5 +1,5 @@
 extends Control
-## The troubles in the street, in the real game. Pictures: res://tests/trouble.tscn -- --window --out=/tmp/tb [--only=goose,cow]
+## The troubles in the street, in the real game. Pictures: res://tests/trouble.tscn -- --window --out=/tmp/tb [--only=goose,cow] [--at=farm] (--only=visitor is the one indoors)
 ## Or somebody quite ordinary has a go at each of them, and says how often it works: headless, -- --play [--level=0..2]
 func _ready() -> void:
 	Controls.set_up()
@@ -10,12 +10,14 @@ func _ready() -> void:
 	g.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	await get_tree().process_frame
 	var out := "/tmp/tb"
-	var only := ["goose", "roll", "paper", "duchess", "power", "cow", "row"]
+	var only := ["goose", "roll", "paper", "duchess", "power", "cow", "row", "chicks"]
 	var play := false
+	var at := "pudding"
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--out="): out = a.get_slice("=", 1)
 		if a.begins_with("--only="): only = Array(a.get_slice("=", 1).split(","))
 		if a == "--play": play = true
+		if a.begins_with("--at="): at = a.get_slice("=", 1)
 		if a.begins_with("--level="): Settings.level = int(a.get_slice("=", 1))
 	G.chapter = 4
 	G.step_id = "after"
@@ -29,7 +31,11 @@ func _ready() -> void:
 	for kind: String in only:
 		var hour := 21.5 if kind == "power" else 15.0
 		G.hour = hour
-		await g.go("pudding", Vector3(60.0, 0, 37.2), 45.0, true)
+		if kind == "visitor":
+			await _visitor(g, out)
+			continue
+		if at == "pudding": await g.go("pudding", Vector3(60.0, 0, 37.2), 45.0, true)
+		else: await g.go(at, "arrive" if at == "farm" else "road" if at == "east" else "bus", 45.0, true)
 		g.hour = hour
 		g._light_to = hour
 		g.stage.light(hour)
@@ -57,6 +63,12 @@ func _ready() -> void:
 									if q.position.distance_to(g.norb.position) < best:
 										best = q.position.distance_to(g.norb.position)
 										to = q.position
+							"chicks":
+								var best := 99.0
+								for q: Dictionary in ev.birds:
+									if q.n.position.distance_to(g.norb.position) < best:
+										best = q.n.position.distance_to(g.norb.position)
+										to = q.n.position
 							"duchess": to = ev.dog + Vector3(sin(t * 0.7), 0, cos(t * 0.9)) * 2.0
 					var d := (to - g.norb.position) * Vector3(1, 0, 1)
 					g.norb.position = g.place.slide(g.norb.position, d.limit_length((4.5 if fmod(t, 9.0) < 5.0 else 2.55) * 0.033))
@@ -76,5 +88,23 @@ func _ready() -> void:
 			if not Trouble.ev.is_empty(): Trouble._go(g, 0.033)
 		g.ui.black.color.a = 0.0
 		await RenderingServer.frame_post_draw
-		get_viewport().get_texture().get_image().save_png("%s-%s.png" % [out, kind])
+		get_viewport().get_texture().get_image().save_png("%s-%s-%s.png" % [out, at, kind])
 	get_tree().quit()
+
+
+## Somebody small, looking at the first two things on his tour, and what he leaves behind.
+func _visitor(g: Game, out: String) -> void:
+	SmallGuest.box()["rocks"] = 5
+	await g.go("basement", "room", 45.0, true)
+	SmallGuest.start(g)
+	var n := 0
+	for i in 3000:
+		await get_tree().process_frame
+		if SmallGuest.now.is_empty() or n > 2: return
+		SmallGuest._go(g, 0.02)
+		if SmallGuest.wants("@" + SmallGuest.KID):
+			SmallGuest.now.said = true
+			for k in 12: await get_tree().process_frame
+			await RenderingServer.frame_post_draw
+			get_viewport().get_texture().get_image().save_png("%s-visitor-%d.png" % [out, n])
+			n += 1

@@ -8,7 +8,7 @@ extends RefCounted
 ## A thing never goes down where it would stop him getting to anything else, so no arrangement can block the story.
 
 const HATS := [["lr_crown", "The Paper Crown", "From a children's meal. Mom kept it since 1991. It still fits. THAT'S the sad part.", "won"]]
-const MEDALS := {"lr_king": ["Lord Of The Basement", "I've had seven guests. SEVEN. That's six more than ever.", "Impress everybody who comes to see the lair."], "lr_fort": ["Fort Crunch", "It'll stand for a thousand years. Or until somebody wants a chip.", "Finish the snack fort."], "lr_sets": ["Interior Decorator", "It's all about the FLOW. The flow's blocked by a tub.", "Put out every matching set, one time or another."], "lr_cover": ["Cover Star", "Ten covers. My mother's got them ALL. The mailman's got one.", "Be on the front of Modern Basement, every issue."], "lr_air": ["Fresh Air", "I can't smell ANYTHING. Is this what it's like for YOU people?", "Get the smell down to nothing."]}
+const MEDALS := {"lr_king": ["Lord Of The Basement", "I've had seven guests. SEVEN. That's six more than ever.", "Impress everybody who comes to see the lair."], "lr_fort": ["Fort Crunch", "It'll stand for a thousand years. Or until somebody wants a chip.", "Finish the snack fort."], "lr_sets": ["Interior Decorator", "It's all about the FLOW. The flow's blocked by a tub.", "Put out seven matching sets, one time or another."], "lr_cover": ["Cover Star", "Ten covers. My mother's got them ALL. The mailman's got one.", "Be on the front of Modern Basement, every issue."], "lr_air": ["Fresh Air", "I can't smell ANYTHING. Is this what it's like for YOU people?", "Get the smell down to nothing."]}
 const ROOM := Rect2(1, 1, 9, 9)
 ## Everything: [id, name, where ("floor", "wall", "flat"), points (0 if it's found), majesty, comfort, weirdness, smell, what he says about it]
 const THINGS := [
@@ -48,12 +48,27 @@ const THINGS := [
 	["drawers", "Card catalog", "floor", -1, 4, 1, 1, 0, "Every thought I've ever had, by subject. There's a lot under \"HAM\"."],
 	["lookout", "Binoculars on a stand", "floor", -1, 1, 0, 4, 0, "She gave me her SECOND best ones. They're still pointing at our house."],
 	["sword", "The Blade, on its stand", "floor", -2, 6, 0, 1, 0, "It rests. It has earned it. It's cut a MELON."],
+	["case", "Display case", "floor", -3, 3, 0, 1, 0, "They can see OUT. I hadn't thought about that."],
+	["neon", "Neon sign: LAIR", "wall", -3, 2, 0, 3, 0, "It buzzes. It buzzes the word \"LAIR\"."],
+	["fizz", "Fizz machine", "floor", -3, 1, 4, 1, 0, "My own machine. In my own ROOM."],
+	["massage", "Massage chair", "floor", -3, 1, 6, 0, 0, "It's got five settings. They're all \"FISTS\"."],
+	["gong", "The Gong", "floor", -3, 4, 0, 2, 0, "It's for announcements. I've got a LOT of announcements."],
+	["tank", "Castle, in a fish tank", "floor", -3, 2, 1, 2, 0, "There's a castle. There's no fish. They're under SIEGE."],
+	["swing", "Bookcase that swings", "floor", -3, 3, 0, 3, 0, "You pull the third book, and it swings open. Behind it, there's a wall."],
+	["chandelier", "Chandelier", "flat", -3, 6, 1, 0, 0, "It's got eight bulbs. I've got a nine foot ceiling and an eight foot HAT situation."],
+	["goodrug", "The Good Rug", "flat", -3, 3, 3, 0, 0, "It's not for STEPPING on. It's a rug that's LOOKED at."],
+	["foosball", "Foosball table", "floor", -3, 0, 4, 1, 0, "Me against me. I know all my MOVES."],
+	["bust", "Bust of himself", "floor", -3, 6, 0, 1, 0, "He's ten percent larger than me. He's what I'm growing INTO."],
+	["fog", "Fog machine", "floor", -3, 1, 0, 4, 0, "It's only on low. It's only ever on LOW."],
+	["cooler", "Water cooler", "floor", -3, 0, 2, 1, 0, "It's where people talk at work. I stand here. I'm READY."],
 ]
+## The ones he pays for with his own money (extras/paint.gd has what they look like, and what they do)
+const PRICES := {"case": 35, "neon": 40, "fizz": 90, "massage": 60, "gong": 45, "tank": 40, "swing": 55, "chandelier": 50, "goodrug": 30, "foosball": 45, "bust": 60, "fog": 25, "cooler": 20}
 ## Things from elsewhere that he can move about: [thing in the basement, name, majesty, comfort, weirdness]
 const OTHERS := [["own_beanbag", "Bean bag", 0, 3, 0], ["own_fish", "Roswell the fish", 1, 1, 1], ["own_lava", "Lava lamp", 0, 1, 2], ["own_cabinet9", "Arcade cabinet", 1, 2, 1], ["own_plushcow", "Plush cow", 0, 1, 2], ["mt_binder", "The Collection", 3, 0, 1], ["sn_table", "Snack Laboratory", 0, 0, 2]]
 ## Left out for the trash: [thing, place, x, z]
 const CURB := [["couch", "pudding", 22.0, 36.8], ["cone", "pudding", 58.0, 64.4], ["barrel", "pudding", 88.0, 64.4], ["sign", "pudding", 108.0, 37.2], ["brenda", "mall", 52.0, 33.0], ["fishy", "lake", 34.0, 25.0], ["stain", "east", 30.0, 29.0], ["signal", "east", 60.0, 46.6], ["tub", "farm", 20.0, 24.0], ["jukebox", "fair", 48.0, 30.0], ["meter", "east", 40.0, 46.6], ["gator", "lake", 44.0, 26.0], ["clock", "pudding", 66.0, 37.0]]
-const LAMPS := ["candle", "cone", "lights", "signal", "strip", "normal", "disco", "bubble"]
+const LAMPS := ["candle", "cone", "lights", "signal", "strip", "normal", "disco", "bubble", "neon", "chandelier"]
 ## Things that belong together: [id, name, which, what it adds, what he says]
 const SETS := [
 	["court", "The Royal Court", ["rope", "knight", "tapestry", "portrait"], {"m": 4}, "I've got a court. It's one knight and some string. That's how FRANCE started."],
@@ -63,6 +78,8 @@ const SETS := [
 	["water", "The Water Feature", ["tub", "fishy", "moat", "gator"], {"c": 2, "w": 2}, "It's a whole ecosystem. There's no water. That's what makes it SAFE."],
 	["watch", "The Watch Room", ["map", "globe", "periscope", "lookout"], {"w": 2, "m": 2}, "Nothing gets past me. Nothing's TRIED."],
 	["club", "Club Basement", ["lights", "strip", "disco", "bubble"], {"c": 2, "w": 2}, "There's a dress code. I'm the only one who meets it. I'm the only one HERE."],
+	["office", "The Executive Floor", ["cooler", "massage", "bust", "fizz"], {"m": 2, "c": 2}, "I've promoted myself. I had to let some people GO. It was the cat."],
+	["palace", "The Palace", ["chandelier", "goodrug", "gong", "tank"], {"m": 4}, "All it needs is a servant. ...She says she'll be down in a MINUTE."],
 ]
 ## "Modern Basement", and what it wants to see on the cover: [the issue, what it wants, the letter, what they print]
 const ISSUES := [
@@ -247,7 +264,7 @@ static func medal(id: String) -> bool:
 	match id:
 		"lr_king": return sub("guests").size() >= GUESTS.size()
 		"lr_fort": return num("fort") >= 5
-		"lr_sets": return sub("sets").size() >= SETS.size()
+		"lr_sets": return sub("sets").size() >= 7
 		"lr_cover": return num("issue") >= ISSUES.size()
 		"lr_air": return box().get("fresh", false)
 	return false
@@ -299,7 +316,7 @@ static func _throne(p: Place) -> void:
 static func _put(p: Place, id: String, x: float, z: float, turn: float) -> void:
 	if p.things.has("lr_" + id): p.remove("lr_" + id)
 	var q := find(id)
-	p.put("lr_" + id if id != "sword" else "bl_sword", x, z, turn, {"n": num("fort")} if id == "fort" else {}, {"id": "lr_" + id, "name": q[1] if q else "Fort Crunch", "free": q and q[2] != "floor", "reach": 1.9 if id == "fort" else (0.5 if q[2] == "flat" else 1.5)})
+	p.put("lr_" + id if id != "sword" else "bl_sword", x, z, turn, {"n": num("fort")} if id == "fort" else ({"figs": ",".join(ComicBooks.sub("figs").keys())} if id == "case" else {}), {"id": "lr_" + id, "name": q[1] if q else "Fort Crunch", "free": q and q[2] != "floor", "reach": 1.9 if id == "fort" else (0.5 if q[2] == "flat" else 1.5)})
 	p._mark_paths()
 
 
@@ -465,6 +482,9 @@ static func _plans(s: Story) -> void:
 		var id: String = m.pick[1]
 		match m.pick[0]:
 			"thing": await arrange(g, id)
+			"paint":
+				await Paint.put_up(g, id)
+				break
 			"throne":
 				G.points -= int(THRONE[num("throne")][0])
 				box()["throne"] = num("throne") + 1
@@ -655,7 +675,7 @@ static func robot(g: Game) -> void:
 				g.place.remove("lr_" + k)
 				sub("at").erase(k)
 		if q[5] != "": await arrange(g, q[5])
-	if sub("sets").size() < SETS.size(): push_error("ROBOT FAILED only these sets came together: %s" % [sub("sets").keys()])
+	if sub("sets").size() < 7: push_error("ROBOT FAILED only these sets came together: %s" % [sub("sets").keys()])
 	while num("issue") < ISSUES.size():
 		var want: Dictionary = ISSUES[num("issue")][1]
 		if want.has("few"):
@@ -688,7 +708,7 @@ static func robot(g: Game) -> void:
 
 
 static func _do(what: Array) -> Mini:
-	return Plan.new({"page": 1, "row": 0, "pick": what})
+	return Plan.new({"page": 2, "row": 0, "pick": what})
 
 
 ## How far he's got with everything he calls a hobby, and where to look next: rows for the plan.
@@ -713,7 +733,7 @@ static func hobbies() -> Array:
 		add.call("Cravings", Snacks.fed(), Snacks.WANTS.size(), "Somebody in town's got a craving. They'll say so, if I've got something in my HAND.")
 		if SnackStand.open(): add.call("Snack stand stars", SnackStand.all_stars(), SnackStand.SHIFTS.size() * 3, "It's at the end of the driveway. The people are HUNGRY. Some of them are people.")
 		else: l.append(["look", "", "???", "three recipes", "I've got a business idea. I need three things to SELL first."])
-	add.call("The lair: guests", sub("guests").size(), GUESTS.size(), "Somebody still hasn't been impressed. They're on the next page.")
+	add.call("The lair: guests", sub("guests").size(), GUESTS.size(), "Somebody still hasn't been impressed. They're on their own page.")
 	add.call("The lair: matching sets", sub("sets").size(), SETS.size(), "Some things belong together. It's under Plans.")
 	add.call("Modern Basement covers", num("issue"), ISSUES.size(), "They want a picture. It's under Plans.")
 	return l
@@ -722,7 +742,7 @@ static func hobbies() -> Array:
 # ================================================================ the page
 class Plan extends Mini:
 	## What he's got, what it could be, and who's coming.
-	const TABS := ["Things", "Plans", "Guests", "Hobbies"]
+	const TABS := ["Things", "Paint", "Plans", "Guests", "Hobbies"]
 	const SHOWN := 11
 	var page := 0
 	var at_ := 0
@@ -752,8 +772,11 @@ class Plan extends Mini:
 			for q: Array in Lair.THINGS:
 				if not Lair.has(q[0]) and q[3] > 0: l.append(["buy", q[0], q[1], "%d point%s" % [q[3], "" if q[3] == 1 else "s"], "Mom's catalog has it. Page 212."])
 			for q: Array in Lair.THINGS:
-				if not Lair.has(q[0]) and q[3] <= 0: l.append(["none", q[0], "???", "on a curb" if q[3] == 0 else ("from a guest" if q[3] == -1 else "from the yard"), ["It's out there. By the side of a road. In the RAIN, probably.", "Somebody'll bring it. If they like it down here.", "It has to be EARNED. With tapes."][-q[3]]])
-		elif page == 1:
+				if not Lair.has(q[0]) and q[3] == -3: l.append(["cash", q[0], q[1], "$%d" % Lair.PRICES[q[0]], "It takes real money. They won't take a chart with STARS on it. I've asked."])
+			for q: Array in Lair.THINGS:
+				if not Lair.has(q[0]) and q[3] <= 0 and q[3] > -3: l.append(["none", q[0], "???", "on a curb" if q[3] == 0 else ("from a guest" if q[3] == -1 else "from the yard"), ["It's out there. By the side of a road. In the RAIN, probably.", "Somebody'll bring it. If they like it down here.", "It has to be EARNED. With tapes."][-q[3]]])
+		elif page == 1: l = Paint.page()
+		elif page == 2:
 			var n := Lair.num("throne")
 			if n < 5: l.append(["throne", "", "The Throne: " + Lair.THRONE[n][1], "%d point%s" % [Lair.THRONE[n][0], "" if Lair.THRONE[n][0] == 1 else "s"], "%d of 5 done. It began as a chair. We all began as SOMETHING." % n])
 			else: l.append(["none", "", "The Throne", "finished", "There's nothing left to add. I've added the NOTHING."])
@@ -777,7 +800,7 @@ class Plan extends Mini:
 				var names := ""
 				for id: String in q[2]: names += ("" if names == "" else ", ") + ((Lair.find(id)[1] as String) if Lair.has(id) or Lair.find(id)[3] > 0 else "???")
 				l.append(["look", "", "Set: " + q[1], "out" if Lair.whole(q) else ("%d of %d%s" % [in_, q[2].size(), ", done once" if Lair.sub("sets").has(q[0]) else ""]), names + "."])
-		elif page == 3:
+		elif page == 4:
 			l = Lair.hobbies()
 		else:
 			for q: Array in Lair.GUESTS:
@@ -791,7 +814,7 @@ class Plan extends Mini:
 
 	func row(i: int) -> Rect2: return Rect2(area.position + Vector2(22, 104 + (i - top) * 31), Vector2(514, 29))
 
-	func tab(i: int) -> Rect2: return Rect2(area.position + Vector2(22 + i * 129, 58), Vector2(122, 34))
+	func tab(i: int) -> Rect2: return Rect2(area.position + Vector2(22 + i * 103, 58), Vector2(98, 34))
 
 	func _input(e: InputEvent) -> void:
 		if ended or t < 0.2: return
@@ -801,7 +824,7 @@ class Plan extends Mini:
 				if row(i).has_point(mouse_at(e)): at_ = i
 			return
 		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
-			for i in 4:
+			for i in TABS.size():
 				if tab(i).has_point(mouse_at(e)): turn(i)
 			for i in range(top, mini(n, top + SHOWN)):
 				if row(i).has_point(mouse_at(e)):
@@ -810,8 +833,8 @@ class Plan extends Mini:
 			return
 		if e.is_action_pressed("g_down"): at_ = (at_ + 1) % n
 		elif e.is_action_pressed("g_up"): at_ = (at_ + n - 1) % n
-		elif e.is_action_pressed("g_next") or e.is_action_pressed("g_right"): turn((page + 1) % 4)
-		elif e.is_action_pressed("g_prev") or e.is_action_pressed("g_left"): turn((page + 3) % 4)
+		elif e.is_action_pressed("g_next") or e.is_action_pressed("g_right"): turn((page + 1) % 5)
+		elif e.is_action_pressed("g_prev") or e.is_action_pressed("g_left"): turn((page + 4) % 5)
 		elif e.is_action_pressed("g_use"): choose()
 		elif e.is_action_pressed("g_back"): end(-1.0)
 		else: return
@@ -841,6 +864,19 @@ class Plan extends Mini:
 					pick = ["thing", q[0]]
 					end(1.0)
 					return
+			"cash":
+				if not Purse.spend(Lair.PRICES[r[1]]): said = "He's got $%d. Somebody in town needs something doing. Somebody ALWAYS does." % Purse.cash()
+				else:
+					Lair.sub("own")[r[1]] = true
+					Sound.play("win")
+					pick = ["thing", r[1]]
+					end(1.0)
+					return
+			"paint":
+				if Paint.up(r[1]): said = "That's what's there NOW."
+				elif not Paint.has(r[1]):
+					if not Purse.spend(Paint.find(r[1])[2]): said = "He's got $%d. Somebody in town needs something doing. Somebody ALWAYS does." % Purse.cash()
+					else: Paint.sub("own")[r[1]] = true
 			"throne":
 				if G.points < Lair.THRONE[Lair.num("throne")][0]: said = "Not enough Good Boy Points. Mom's chart has chores on it."
 			"cover":
@@ -857,7 +893,7 @@ class Plan extends Mini:
 		frame("THE MASTER PLAN", "[%s] [%s]: another page. %s: do it. %s: roll it up" % [Controls.key("prev"), Controls.key("next"), Controls.key("use"), Controls.key("back")])
 		draw_rect(Rect2(area.position + Vector2(554, 58), Vector2(306, 426)), Color("1c3a5a"))
 		for i in 11: draw_line(area.position + Vector2(554, 58 + i * 42), area.position + Vector2(860, 58 + i * 42), Color(1, 1, 1, 0.05), 1)
-		for i in 4:
+		for i in TABS.size():
 			draw_rect(tab(i), Color("24352d") if i == page else Color("1b1e20"))
 			middle(tab(i).get_center() + Vector2(0, 8), TABS[i], 21, UI.GREEN if i == page else UI.DIM, Kit.bold)
 		var l := rows()
@@ -867,7 +903,7 @@ class Plan extends Mini:
 			var dull: bool = l[i][0] == "none"
 			text(r.position + Vector2(12, 22), l[i][2], 21, UI.DIM if dull else UI.TEXT)
 			var w := Kit.ui.get_string_size(l[i][3], HORIZONTAL_ALIGNMENT_LEFT, -1, 18).x
-			text(r.position + Vector2(r.size.x - 12 - w, 21), l[i][3], 18, UI.GREEN if l[i][3] in ["out", "impressed", "take the picture", "done"] else (UI.AMBER if l[i][0] in ["buy", "throne", "fort"] else UI.DIM))
+			text(r.position + Vector2(r.size.x - 12 - w, 21), l[i][3], 18, UI.GREEN if l[i][3] in ["on the walls", "on the floor", "out", "impressed", "take the picture", "done"] else (UI.AMBER if l[i][0] in ["buy", "throne", "fort", "cash"] or l[i][3].begins_with("$") else UI.DIM))
 		if l.size() > SHOWN: draw_rect(Rect2(area.position + Vector2(540, 104 + 341.0 * top / l.size()), Vector2(4, 341.0 * SHOWN / l.size())), UI.LINE)
 		var at := area.position + Vector2(574, 96)
 		text(at, "The lair so far", 25, Color("d8e8f8"), Kit.hand)
@@ -880,9 +916,14 @@ class Plan extends Mini:
 			y += 34
 		text(at + Vector2(0, y), "\"%s\"" % Lair.smell(d.s), 21, Color("8ab84a"), Kit.hand)
 		text(at + Vector2(0, y + 34), "%d Good Boy Point%s" % [G.points, "" if G.points == 1 else "s"], 20, UI.AMBER)
+		text(at + Vector2(200, y + 34), "$%d" % Purse.cash(), 22, Purse.GREEN, Kit.bold)
 		var words: String = said if said != "" else l[at_][4]
 		draw_multiline_string(Kit.hand, at + Vector2(0, y + 82), words, HORIZONTAL_ALIGNMENT_LEFT, 270, 23, 6, Color("ff9a8a") if said != "" else Color("f0f4f8"))
-		if l[at_][0] in ["thing", "buy"]:
+		if l[at_][0] == "paint": # a bit of it, to look at
+			var q := Paint.find(l[at_][1])
+			draw_rect(Rect2(area.position + Vector2(574, 424), Vector2(266, 46)), Color(q[3]))
+			middle(area.position + Vector2(707, 454), q[1], 18, Color("1c1a1e") if Color(q[3]).get_luminance() > 0.3 else Color("f0ece0"), Kit.bold)
+		if l[at_][0] in ["thing", "buy", "cash"]:
 			var q := Lair.find(l[at_][1])
 			if q: text(area.position + Vector2(574, 470), "Majesty %d  Comfort %d  Weird %d%s" % [q[4], q[5], q[6], "  Smell %+d" % q[7] if q[7] != 0 else ""], 16, Color("a8c4e0"))
 
