@@ -994,7 +994,7 @@ class Files extends Mini:
 			choose()
 		elif e.is_action_pressed("g_next") or e.is_action_pressed("g_right") or e.is_action_pressed("g_left"):
 			flip = true
-			turn = 1 if e.is_action_pressed("g_next") or e.is_action_pressed("g_right") else -1
+			leaf = 1 if e.is_action_pressed("g_next") or e.is_action_pressed("g_right") else -1
 			get_viewport().set_input_as_handled()
 			end()
 		elif e.is_action_pressed("g_back") or e.is_action_pressed("g_board"):
@@ -1025,7 +1025,7 @@ class Files extends Mini:
 		Sound.play("item" if G.follow != "" else "tick")
 
 	func _draw() -> void:
-		frame("THE BASEMENT FILES", "%s follows a case, or drops it. Right turns to Who's Who, left to The Board. %s closes." % [Controls.key("use"), Controls.key("back")])
+		frame("THE BASEMENT FILES", "%s follows a case, or drops it. Right turns to The Dossier, left to The Board. %s closes." % [Controls.key("use"), Controls.key("back")])
 		var l := ids()
 		for i in range(top, mini(l.size(), top + SHOWN)):
 			var id: String = l[i]

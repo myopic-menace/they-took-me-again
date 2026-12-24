@@ -1,12 +1,12 @@
 class_name Dossier
 extends RefCounted
-## Who's who. A page for everybody in town he's spoken to: their face, what they do, where they are, and what he's found out.
+## The dossier. A page for everybody in town he's spoken to: their face, what they do, where they are, and what he's found out.
 ## It only ever shows what he knows by now, so it can't give anything away.
 ##
 ## Who there is, and what they do, is in folk.gd. What he has learned comes from every file with an about(who), see docs/extras.md.
 
 const FOLK := "res://extras/folk.gd"
-const NEWS := {"dossier": {"when": ["camera", 2], "say": ["I'm keeping files on EVERYONE", "Everybody I've met, and what I've got on them. Open The Files ({board}) and turn the page."], "c": "7ddc78"}}
+const NEWS := {"dossier": {"when": ["camera", 2], "say": ["I've started a DOSSIER", "Everybody I've met, and what I've got on them. Open The Files ({board}) and turn the page."], "c": "7ddc78"}}
 
 ## When the story introduces somebody. A save from before there was a dossier only has this to go by, and the cases.
 const STORY := {"Mom": "wake", "Wanda": "pie", "Sheriff Buckley": "pie", "Mrs. Hendershot": "pants", "Kiran": "camera", "Regular Steve": "cf_show",
@@ -259,8 +259,8 @@ class Page extends Mini:
 	# ---------------------------------------------------------------- what's on it
 
 	func _draw() -> void:
-		var turns := "" if back.is_valid() else "%s turns the page.   " % Controls.key("next")
-		frame("WHO'S WHO", "%s: look at somebody.   %s%s closes." % [Controls.key("move"), turns, Controls.key("back")])
+		var turns := "" if back.is_valid() else "%s turns the page.   " % (Controls.key("next") if Controls.pad else "[%s]" % Controls.key("next"))
+		frame("THE DOSSIER", "%s: look at somebody.   %s%s closes." % [Controls.key("move"), turns, Controls.key("back")])
 		var words := "%d %s on file" % [who.size(), "person" if who.size() == 1 else "people"]
 		text(Vector2(area.end.x - 24 - Kit.bold.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x, area.position.y + 38), words, 22, UI.AMBER, Kit.bold)
 		if who.is_empty():
@@ -304,7 +304,8 @@ class Page extends Mini:
 		while big > 20 and Kit.title.get_string_size(k, HORIZONTAL_ALIGNMENT_LEFT, -1, big).x > 250: big -= 1
 		text(x + Vector2(0, 44), k, big, ink, Kit.title)
 		draw_multiline_string(Kit.bold, x + Vector2(0, 70), f.get("job", ""), HORIZONTAL_ALIGNMENT_LEFT, 252, 21, 2, Color("a83028"))
-		if f.has("at"): draw_multiline_string(Kit.ui, x + Vector2(0, 118), f.at[1], HORIZONTAL_ALIGNMENT_LEFT, 252, 20, 1, Color("4a443c"))
+		var under := 70 + Kit.bold.get_multiline_string_size(f.get("job", ""), HORIZONTAL_ALIGNMENT_LEFT, 252, 21, 2).y + 2
+		if f.has("at"): draw_multiline_string(Kit.ui, x + Vector2(0, under), f.at[1], HORIZONTAL_ALIGNMENT_LEFT, 252, 20, 1, Color("4a443c"))
 		var going: bool = not (can.get(k, []) as Array).is_empty()
 		sheet.position = page.position + Vector2(0, 140)
 		sheet.size = Vector2(page.size.x, 246 if going else 284)
@@ -314,7 +315,7 @@ class Page extends Mini:
 		if tall > sheet.size.y + 4.0:
 			draw_rect(Rect2(page.end.x - 6, sheet.position.y + scroll / tall * sheet.size.y, 4, sheet.size.y * sheet.size.y / tall), Color("a83028", 0.6))
 			var more := "%s: %s" % [Controls.key("read"), "there's more" if scroll < tall - sheet.size.y - 2.0 else "back up"]
-			text(area.position + Vector2(24, 516), more, 20, UI.AMBER)
+			text(area.position + Vector2(24, 522), more, 20, UI.AMBER)
 
 	## A name, on one line if it fits and on two if it doesn't.
 	func _two(k: String, px: int, wide: float) -> Array:
@@ -365,3 +366,12 @@ static func robot(g: Game) -> void:
 	if met().size() != folk().size(): push_error("ROBOT FAILED: somebody's missing")
 	for k: String in folk(): lines(k)
 	await g.play(Page.new())
+	# and he can go and see them, from here and from somewhere else
+	await g.go("basement", "stairs")
+	G.flags["been_pudding"] = true
+	var way := trip("Wanda")
+	if way != ["pudding", "@Wanda"]: push_error("ROBOT FAILED: no way to Wanda from the basement: %s" % [way])
+	else:
+		await visit(way)
+		if G.place != "pudding" or g.place.folk.has("Wanda") and g.norb.position.distance_to(g.place.things["@Wanda"].at) > 6.0: push_error("ROBOT FAILED: he never got to Wanda")
+	if g.busy != 0: push_error("ROBOT FAILED: something's still going on")

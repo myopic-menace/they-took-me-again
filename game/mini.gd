@@ -13,7 +13,7 @@ var page_only := false # something to read, rather than something to win: it ope
 var _soon := 0.0 # till it starts
 var _was: Variant = null
 var flip := false # turned over to the next page of the folder, rather than closed
-var turn := 1 # or back to the one before
+var leaf := 1 # or -1, back to the one before
 
 
 func _init(opts := {}) -> void:
