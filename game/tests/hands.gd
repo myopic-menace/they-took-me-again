@@ -1188,7 +1188,11 @@ func locks() -> void:
 		await frames(90)
 		check(shut.call() and Keys.closed(id), "but it does once he's gone")
 		g.set_hour(float(q.hours[1]) + 0.5, true)
-		await frames(90)
+		for i in 12: # somebody may be having a word with him, and doors wait for that
+			await frames(45)
+			if not shut.call(): break
+			if g.busy > 0: print("      busy, ", id)
+			await read_on()
 		check(not shut.call() and not Keys.closed(id), "and opens again in time")
 
 
