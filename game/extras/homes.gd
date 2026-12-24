@@ -5,7 +5,8 @@ extends RefCounted
 ## the six cards open Number 7, where nobody lives. It's the real Neighborhood Watch, and it's been watching him:
 ## six neighbors, taking turns, since the week his dad didn't come home. And he's on the rota himself. He never knew.
 ##
-## The map is hm_places.gd, the props hm_props.gd, the small games hm_minis.gd. It remembers things in Extras.box("homes"):
+## The map is hm_places.gd, the props hm_props.gd, the small games hm_minis.gd, and what
+## there is to do there afterwards hm_reports.gd. It remembers things in Extras.box("homes"):
 ## open_<home>, done_<home>, seen_<thing>, swap, jail, tick, home (the jogger's), log, treats.
 
 const HOMES := {
@@ -28,7 +29,8 @@ const ORDER := ["pet", "cop", "qui", "led", "jog", "kid"]
 const WEEK := ["MON", "TUE", "WED", "THU", "FRI", "SAT"]
 const PLACES := {"hm_court": {"door": "in", "out": "hm_out", "zoom": 11.5, "notes": [[12, 10, "1. BOTH Petersons"], [29, 10, "2. The LAW"], [44.5, 10, "3. Shh"], [59, 10, "7. NOBODY"], [12, 30, "4. (dog)"], [28.5, 30, "5. ???"], [45.5, 30, "6. The kid"]]}}
 const HATS := [["watchfedora", "The Night Watchman", "There's a flashlight on the front, and a badge on the band. It says \"SUNDAYS\".", "won"]]
-const MEDALS := {"hm_watch": ["Good Neighbor", "Seven doors. I only got stuck in ONE.", "See inside every house on Teaspoon Court."]}
+const MEDALS := {"hm_watch": ["Good Neighbor", "Seven doors. I only got stuck in ONE.", "See inside every house on Teaspoon Court."],
+	"hm_street": ["The Man In The Hat", "Eight reports. I solved EVERY one. One of them was me.", "Close all eight Neighborhood Watch reports."]}
 const NAMES := {"Dewey": "a8e08a", "Some Kid's Mom": "f0b8c8"}
 const FACES := {"Dewey": ["hm_parrot", 1.45, 0.62]}
 const LOOKS := {"Some Kid's Mom": {"skin": "e8b898", "hair": "a85a2a", "hair_style": "bun", "top": "d88aa0", "legs": "4a5a7a", "apron": "f0ece0", "tall": 0.98}}
@@ -72,7 +74,7 @@ static func cards() -> int:
 
 
 static func medal(id: String) -> bool:
-	return id == "hm_watch" and at("done_sev") > 0
+	return id == "hm_watch" and at("done_sev") > 0 or id == "hm_street" and at("report") == HmReports.REPORTS.size()
 
 
 static func say(s: Story, lines: Array) -> void:
@@ -130,6 +132,8 @@ static func people(p: Place) -> void:
 		p.person("Jogging Man", 50.0, 36.6, 270)
 		_lap = 0
 	_duchess(p)
+	HmReports.set_out(p)
+	if HmReports.due(): Game.me.ui.toast("There's a report at Number 7", "It's in the log. It's got my NAME on it.", UI.AMBER)
 	if at("done_kid") == 0:
 		var mom := Game.me.guard("Some Kid's Mom", "Some Kid's Mom", [Vector3(41.6, 0, 31.8), Vector3(45.6, 0, 32.6), Vector3(48.2, 0, 30.4), Vector3(48.4, 0, 33.0), Vector3(45.4, 0, 30.6), Vector3(41.6, 0, 27.6)], {"reach": by(3.6, 4.6), "speed": by(1.0, 1.35)})
 		mom.add_child(Kit.prop("hm_vac", {}))
@@ -288,6 +292,7 @@ static func verb(id: String) -> String:
 	if id.begins_with("hide_hm"): return "Get in the closet"
 	if not id.begins_with("hm_"): return ""
 	var p := Game.me.place
+	if id.begins_with("hm_r_"): return "Look at marker " + str(int(id.right(1)) + 1)
 	if id.begins_with("hm_d_"): return "Knock on: " + p.things[id].name
 	match id:
 		"hm_lane": return "Walk up Teaspoon Court"
@@ -298,7 +303,8 @@ static func verb(id: String) -> String:
 		"hm_dewey": return "Talk to the parrot"
 		"hm_q_drums": return "Hit it. Just ONCE"
 		"hm_j_mail": return "Go through the mail"
-		"hm_7_log": return "Read the log" if at("log") == 0 else "Write in the log"
+		"hm_7_log": return "Read the log" if at("log") == 0 else "Read the new report" if HmReports.due() else "Write down who it was" if at("open_report") > 0 and HmReports.clues() == 4 else "Look at the report" if at("open_report") > 0 else "Write in the log"
+		"hm_party": return "Have some potato salad"
 		"hm_l_treats": return "Take a treat"
 		"hm_l_bowl": return "Fill the bowl" if at("treats") > 0 else "Look at: " + p.things[id].name
 		"hm_7_chair": return "Sit down"
@@ -306,7 +312,7 @@ static func verb(id: String) -> String:
 
 
 static func wants(id: String) -> bool:
-	return id == "hm_list" and at("list") == 0 or id == "hm_d_sev" and at("open_sev") == 0 and cards() == 6 or id == "hm_7_log" and at("log") == 0 or id == "@Jogging Man" and G.place == "hm_court" and at("home") == 1
+	return id == "hm_list" and at("list") == 0 or id == "hm_d_sev" and at("open_sev") == 0 and cards() == 6 or id == "hm_7_log" and (at("log") == 0 or HmReports.due() or at("open_report") > 0 and HmReports.clues() == 4) or id.begins_with("hm_r_") and at("clue_" + id.right(1)) == 0 or id == "@Jogging Man" and G.place == "hm_court" and at("home") == 1
 
 
 static func use(s: Story, id: String) -> bool:
@@ -341,6 +347,8 @@ static func use(s: Story, id: String) -> bool:
 			"j": await _jogs(s, id)
 			"k": await _kid(s, id)
 			"7": await _sev(s, id)
+			"r": HmReports.looked(s, id)
+			"party": await HmReports.party(s)
 	G.save()
 	return true
 
@@ -631,6 +639,7 @@ static func _sev(s: Story, id: String) -> void:
 		"hm_7_rota": g.bark("\"MON, DALE. TUE, A PETERSON.\" It goes all the way round. \"SUN\" just says \"...\"" if at("log") == 0 else "\"SUN: NORBERT.\" I've filled it in. In PEN.")
 		"hm_7_log":
 			if at("log") == 0: await _finale(s)
+			elif await HmReports.log_book(s): pass
 			else:
 				var due := G.seconds - float(Extras.box("homes").get("logged", 0.0)) > 300.0
 				if not due:
@@ -672,6 +681,11 @@ static func _chat(s: Story, who: String) -> bool:
 	elif who == "Lady With A Leash": await say(s, [[["Lady With A Leash", "She says she's met you."], ["Norb", "She sat on my foot."], ["Lady With A Leash", "She doesn't sit on just ANYBODY'S foot, hon."]], [["Lady With A Leash", "People ask me if I know."], ["Norb", "Know what?"], ["Lady With A Leash", "Exactly, hon. Exactly."]], [["Lady With A Leash", "The jar's down three. And she's put on a pound."], ["Norb", "How can you TELL?"], ["Lady With A Leash", "The LEASH, hon."]]][Workshop._next("leash", 3)])
 	elif who == "Duchess": s.g.bark("Who's a good girl? ...I can't see. But I bet it's YOU.")
 	elif who.ends_with("Peterson"): await say(s, [[["One Peterson", "Somebody's been in our drawers."], ["The Other Peterson", "Best thing that ever happened to us."], ["Norb", "You're standing next to each OTHER."], ["One Peterson", "So we are."], ["The Other Peterson", "He's taller. Did you know he's TALLER?"]], [["The Other Peterson", "I'm her favorite."], ["One Peterson", "I'm her favorite."], ["Norb", "You've been saying that all day, haven't you?"], ["One Peterson", "It's GREAT."]], [["One Peterson", "He's giving me one of his plants."], ["The Other Peterson", "It's plastic."], ["One Peterson", "I know. I've ALWAYS known."]]][Workshop._next("twins", 3)])
+	elif at("report") < HmReports.REPORTS.size(): return false
+	elif who == "Sheriff Buckley": await say(s, [[["Sheriff Buckley", "Somebody's put a lamp on my step. So I can find my way back in. From where?"], ["Norb", "No idea, Dale."]], [["Sheriff Buckley", "I've slept right through. Six pillows. I didn't know which one to START on."]]][Workshop._next("hmdale", 2)])
+	elif who == "Ms. Quill": await say(s, [[["Ms. Quill", "Your reports have been catalogued, Mr. Plunkett."], ["Norb", "Under what?"], ["Ms. Quill", "Fact."]], [["Ms. Quill", "Dewey would like it known that he's sorry."], ["Norb", "Is he?"], ["Ms. Quill", "He did it in my voice. So, no."]]][Workshop._next("hmquill", 2)])
+	elif who == "Regular Steve": await say(s, [[["Regular Steve", "I HAVE BROUGHT THE POTATOES. THEY SAID \"SALAD\". I TOLD THE POTATOES."]], [["Regular Steve", "MY MOTHER HAS WRITTEN BACK. IT IS ON A FIELD IN IOWA."], ["Norb", "What's it say?"], ["Regular Steve", "\"WEAR A COAT\"."]]][Workshop._next("hmsteve", 2)])
+	elif who == "Some Kid's Mom": await say(s, [[["Some Kid's Mom", "He's out till half past eight. He's got a BADGE. I don't know what to do with the evening."], ["Norb", "You could sit down."], ["Some Kid's Mom", "...On the CARPET?"]], [["Some Kid's Mom", "I kept that page. It's on the fridge. It's the only thing up there he didn't draw."]]][Workshop._next("hmmom", 2)])
 	else: return false
 	G.save()
 	return true
@@ -749,5 +763,31 @@ static func robot(g: Game) -> void:
 			g.norb.position = g.place.nearest_free(g.place.spots[k])
 			g.place.enter(g.norb.position)
 			await g._robot.snap("out-" + k)
+	# and then he's on the Watch
+	for n in HmReports.REPORTS.size():
+		Extras.box("homes")["reported"] = -1000.0
+		await g.go("hm_court", "in")
+		g.ui.fade(0.0, 0.0)
+		if not need.call(HmReports.due() or at("open_report") > 0, "no report"): return
+		await s.use("hm_7_log")
+		for i in 4:
+			if not there.call("hm_r_%d" % i): return
+			if g._robot.film != "":
+				g.norb.position = g.place.nearest_free(g.place.things["hm_r_%d" % i].at + Vector3(0.6, 0, 0.6))
+				g.place.enter(g.norb.position)
+				await g._robot.snap("marker-%d-%d" % [n + 1, i + 1])
+			await s.use("hm_r_%d" % i)
+		if not need.call(HmReports.clues() == 4, "a marker's missing"): return
+		await s.use("hm_7_log")
+		if not need.call(at("report") == n + 1, "never closed report %d" % (n + 1)): return
+	for i in 4: await s.use("hm_party")
+	if g._robot.film != "":
+		g.norb.position = g.place.nearest_free(Vector3(34.0, 0, 20.4))
+		g.place.enter(g.norb.position)
+		await g._robot.snap("party")
+	for who: String in g.place.folk.keys():
+		for i in 3: await s.use("@" + who)
+	if not need.call(medal("hm_street"), "no medal for the Watch"): return
+	print("HOUSE reports ", at("report"))
 	await s.use("hm_out")
 	need.call(G.place == "pudding", "never got back to town")
