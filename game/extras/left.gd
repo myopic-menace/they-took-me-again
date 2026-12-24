@@ -133,22 +133,26 @@ class Page extends Mini:
 	func auto() -> void:
 		end()
 
-	func half() -> int:
-		return maxi(7, ceili(list.size() / 2.0))
+	## Two columns of these to a page. Any more, and nobody could read it from a couch.
+	const HALF := 13
+	const TALL := 27.5
 
-	## They get closer together when there are a lot of them.
-	func tall() -> float:
-		return minf(28.0, 364.0 / half())
+	func pages() -> int: return ceili(list.size() / float(HALF * 2))
+	func page() -> int: return at_ / (HALF * 2)
+
+	func half() -> int: return HALF if pages() > 1 else maxi(7, ceili(list.size() / 2.0))
 
 	func cell(i: int) -> Rect2:
-		return Rect2(area.position + Vector2(24 + (i / half()) * 421, 60 + (i % half()) * tall()), Vector2(411, tall() - 1.5))
+		var k := i % (HALF * 2)
+		return Rect2(area.position + Vector2(24 + (k / half()) * 421, 60 + (k % half()) * TALL), Vector2(411, TALL - 1.5))
 
 	func _input(e: InputEvent) -> void:
 		if ended or get_index() != get_parent().get_child_count() - 1: return
 		var n := list.size()
 		if e.is_action_pressed("g_down"): at_ = (at_ + 1) % n
 		elif e.is_action_pressed("g_up"): at_ = (at_ + n - 1) % n
-		elif e.is_action_pressed("g_right") or e.is_action_pressed("g_left"): at_ = clampi(at_ + (half() if at_ < half() else -half()), 0, n - 1)
+		elif e.is_action_pressed("g_right"): at_ = mini(at_ + half(), n - 1) if at_ / half() < (n - 1) / half() else at_ % half() # round to the front again
+		elif e.is_action_pressed("g_left"): at_ = at_ - half() if at_ >= half() else mini(at_ + (n - 1) / half() * half(), n - 1)
 		elif e.is_action_pressed("g_back") or e.is_action_pressed("g_pause") or e.is_action_pressed("g_use"):
 			get_viewport().set_input_as_handled()
 			Sound.play("pick", -10.0)
@@ -158,7 +162,7 @@ class Page extends Mini:
 			else: end()
 			return
 		elif e is InputEventMouseMotion:
-			for i in n:
+			for i in range(page() * HALF * 2, mini(n, (page() + 1) * HALF * 2)):
 				if cell(i).has_point(mouse_at(e)): at_ = i
 			return
 		else: return
@@ -169,8 +173,9 @@ class Page extends Mini:
 		frame("WHAT'S LEFT TO FIND", "%s: close" % Controls.key("back"))
 		var words := "%d%% of everything" % share
 		text(Vector2(area.end.x - 24 - Kit.bold.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, 26).x, area.position.y + 39), words, 26, UI.AMBER, Kit.bold)
-		var px_ := clampi(int(tall()) - 2, 13, 18)
-		for i in list.size():
+		var px_ := 18
+		if pages() > 1: middle(Vector2(area.get_center().x, area.position.y + 38), "%s  %d of %d  %s" % [Controls.key("left"), page() + 1, pages(), Controls.key("right")], 20, UI.DIM, Kit.ui)
+		for i in range(page() * HALF * 2, mini(list.size(), (page() + 1) * HALF * 2)):
 			var q: Array = list[i]
 			var r := cell(i)
 			var full: bool = q[1] >= q[2]
@@ -178,12 +183,12 @@ class Page extends Mini:
 			if i == at_:
 				draw_rect(r, Color("24352d"))
 				draw_rect(r, UI.GREEN, false, 1.5)
-			text(r.position + Vector2(8, tall() / 2 + 5.5), "?  ?  ?" if new else q[0], px_, UI.DIM if new else UI.AMBER if full else UI.TEXT, Kit.bold)
-			var b := Rect2(r.position + Vector2(206, tall() / 2 - 5), Vector2(118, 10))
+			text(r.position + Vector2(8, TALL / 2 + 5.5), "?  ?  ?" if new else q[0], px_, UI.DIM if new else UI.AMBER if full else UI.TEXT, Kit.bold)
+			var b := Rect2(r.position + Vector2(206, TALL / 2 - 5), Vector2(118, 10))
 			draw_rect(b, Color("2a2e34"))
 			draw_rect(Rect2(b.position, Vector2(b.size.x * q[1] / float(q[2]), b.size.y)), UI.AMBER if full else UI.GREEN)
 			var n := "" if new else "%d of %d" % [q[1], q[2]]
-			text(Vector2(r.end.x - 8 - Kit.ui.get_string_size(n, HORIZONTAL_ALIGNMENT_LEFT, -1, px_ - 1).x, r.position.y + tall() / 2 + 5.5), n, px_ - 1, UI.DIM if not full else UI.AMBER)
+			text(Vector2(r.end.x - 8 - Kit.ui.get_string_size(n, HORIZONTAL_ALIGNMENT_LEFT, -1, px_ - 1).x, r.position.y + TALL / 2 + 5.5), n, px_ - 1, UI.DIM if not full else UI.AMBER)
 		if more > 0: middle(Vector2(area.get_center().x, area.end.y - 90), "And %d more kind%s of thing he hasn't even heard of." % [more, "" if more == 1 else "s"], 17, UI.DIM, Kit.ui)
 		var q: Array = list[at_]
 		var say: String = q[4] if q[1] == 0 else "That's all of them. ALL of them. He'd like somebody to say something." if q[1] >= q[2] else q[3]

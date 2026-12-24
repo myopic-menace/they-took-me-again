@@ -789,7 +789,7 @@ func happen(id: String) -> void:
 						g.bark("Nine ducks. In STEP. That last one's got a LANYARD.")
 				if gone > (way.size() - 1) * 0.5 + (l.size() - 1) * 0.55: break
 				await get_tree().process_frame
-			for n: Node3D in l:
+			for n: Variant in l:
 				if is_instance_valid(n): n.queue_free()
 		"beige":
 			var r: Array = ROADS[place.key][0]

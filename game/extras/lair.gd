@@ -398,7 +398,7 @@ static func _reach(p: Place) -> Array:
 
 
 static func verb(id: String) -> String:
-	if id.begins_with("lr_curb_"): return "Rescue it"
+	if id.begins_with("lr_curb_"): return "Rescue: " + find(id.trim_prefix("lr_curb_"))[1]
 	if id.begins_with("lr_crate"): return "Take the snacks"
 	return {"lr_plans": "Unroll The Master Plan", "lr_fort": "Get in the fort", "lr_tub": "Sit in the tub", "lr_brenda": "Ask Brenda", "lr_fishy": "Look at the fish"}.get(id, "")
 
