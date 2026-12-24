@@ -157,7 +157,7 @@ static func robot(g: Game) -> void:
 
 
 # ================================================================ somebody, drawn flat
-static func bust(m: Mini, at: Vector2, k: float, q: Array, mood := 0.0) -> void:
+static func bust(m: CanvasItem, at: Vector2, k: float, q: Array, mood := 0.0) -> void:
 	var skin := Color(q[1])
 	var hair := Color(q[2])
 	var top := Color(q[4])

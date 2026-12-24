@@ -1209,6 +1209,36 @@ def places():
         put('sounds', k, np.tanh(x))
 
 
+def candle():
+    """The tune in the toaster (extras/candle.gd): one pin of it, the way somebody hums it, and all of it. In three, by nobody famous."""
+    def pin(f, s):
+        t = tt(s)
+        return (np.sin(2 * np.pi * f * t) + 0.35 * np.sin(2 * np.pi * f * 3.01 * t) * np.exp(-t * 6) + 0.12 * np.sin(2 * np.pi * f * 6.2 * t) * np.exp(-t * 16)) * np.minimum(1, t / 0.002) * np.exp(-t * 2.6)
+
+    def mm(f, s):
+        t = tt(s)
+        ph = 2 * np.pi * np.cumsum(f * (1 + 0.006 * np.sin(2 * np.pi * 5.0 * t) * np.minimum(1, t * 4))) / R
+        x = np.sin(ph) + 0.3 * np.sin(2 * ph) + 0.1 * np.sin(3 * ph)
+        return low(x, 1500) * np.minimum(1, t / 0.06) * np.minimum(1, (s - t) / 0.12)
+
+    x = pin(hz('C5'), 1.6)
+    put('sounds', 'cn_pin', .7 * x / np.abs(x).max())
+    x = mm(hz('C4'), 0.62)
+    put('sounds', 'cn_hum', .5 * x / np.abs(x).max())
+    t = Tune(54, 100)
+    long = (1, 1, 1, 2, 1, 2, 1, 3)
+    k = 0
+    for line in ('E5 G5 C6 A5 G5 E5 D5 G5', 'E5 G5 C6 A5 G5 E5 G5 D5', 'F5 A5 C6 B5 A5 G5 A5 E5', 'A5 C6 A5 G5 E5 G5 D5 C5'):
+        for n, d in zip(line.split(), long):
+            t.add(pin(hz(n), min(3.0, d * t.beat + 1.4)), k, 0.16, 0.1)
+            k += d
+    for i, c in enumerate('C3+G3+E4 C3+G3+E4 G2+D3+B3 G2+D3+B3 C3+G3+E4 F2+C3+A3 C3+G3+E4 G2+D3+B3 F2+C3+A3 G2+D3+B3 A2+E3+C4 C3+G3+E4 F2+C3+A3 C3+G3+E4 G2+D3+B3 C3+G3+E4'.split()):
+        t.line(pad, f'{c}:3', 0.04, i * 3)
+        for q, n in enumerate(c.split('+')):
+            t.add(pin(hz(midi(n) + 12), 1.4), i * 3 + q, 0.05, -0.25)
+    t.save('cn_tune', 0.45, 0.16)
+
+
 def loudness(x, whole):
     """The weighting that broadcasters use, done on the spectrum. whole: all of it, not only the loudest third of a second."""
     f = np.fft.rfftfreq(len(x), 1 / R)
@@ -1237,7 +1267,7 @@ def picked():
         put('sounds', name, x, True)
 
 
-ALL = [title, town, night, basement, farm, ship, homeworld, tense, audit, moon, mall, hill, lake, under, fair, lanes, cozy, dream, school, plant, lint, noir, sim, airport, decaf, quest, heist, tuesday, ohio, court, carol, silent, sounds, floors, two_more, places, picked]
+ALL = [title, town, night, basement, farm, ship, homeworld, tense, audit, moon, mall, hill, lake, under, fair, lanes, cozy, dream, school, plant, lint, noir, sim, airport, decaf, quest, heist, tuesday, ohio, court, carol, silent, sounds, floors, two_more, places, candle, picked]
 if __name__ == '__main__':
     want = sys.argv[1:]
     for f in ALL:

@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs the game: moves Norb, finds what he can use, keeps the guards honest, and gives the story its verbs.
 
-const VERSION := "0.52.0"
+const VERSION := "0.53.0"
 const ZOOM := {"court": 11.5, "ohioland": 12.5, "museum": 12.5, "quest": 13.0, "airport": 13.0, "sim": 12.5, "noir": 10.5, "lint": 12.0, "plant": 12.5, "basement": 10.0, "noelbase": 10.0, "pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "fair": 14.0, "lanes89": 13.0, "dream": 11.5, "school": 12.5, "noel": 12.5, "noelroof": 13.0, "under": 12.0, "ship": 12.0, "audit": 14.0}
 static var me: Game
 
@@ -274,7 +274,7 @@ class TitlePage extends Mini.Menu:
 ## The games beside the story.
 func more() -> void:
 	var l: Array = [["claus", "The Claus File", _claus, "A Christmas special. One snowy night, and a file on Santa. A whole story by itself, about twenty minutes. It spoils nothing."],
-		["decaf", "The Long Morning", _decaf, "Survival. It's 4 AM, the whole town's asleep on its feet, and all you've got is hot coffee. Three difficulties and a best score."]] + Extras.modes(self)
+		["decaf", "The Long Morning", _decaf, "Survival. It's 4 AM, the whole town's asleep on its feet, and all you've got is hot coffee. No two mornings are the same. Three difficulties and a best score."]] + Extras.modes(self)
 	var rows: Array = []
 	for q: Array in l: rows.append([q[1], q[2] if q.size() > 4 else _mode.bind(q[0], q[1], q[2]), 0, q[3]]) # a fifth thing: it has no saves
 	rows.append(["Back", _shut])

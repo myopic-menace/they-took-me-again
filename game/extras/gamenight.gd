@@ -38,6 +38,9 @@ const GAMES := {
 	"toss": ["Hat A Gnome", "Eight hats, five gnomes. One of them ducks.", 0, 1.0, 5.4],
 	"marsh": ["Marshmallow", "Golden all over. Press when it's done. Don't be proud.", 50, 42.0, 93.0],
 	"bowl": ["League Night", "Three frames. Aim, then power.", 0, 11.0, 27.0],
+	"raccoon": ["Space Raccoon", "Let go, and hope the next planet catches him.", 60, 1500.0, 12000.0],
+	"tax": ["Tax Return 2", "File it or shred it. The rule changes. The rule always changes.", 60, 2500.0, 19000.0],
+	"pigeon": ["Pigeon Fighter", "High: down. Low: up. When there's a crumb, PECK.", 50, 3500.0, 15000.0],
 }
 
 static var _pics := {} # held on to, or they'd be gone before they're drawn
@@ -96,6 +99,7 @@ static func make(id: String) -> Mini:
 		"bottle": return Shower.Bottle.new({"party": true})
 		"toss": return Fair.Toss.new()
 		"marsh": return Camp.Marsh.new()
+		"raccoon", "tax", "pigeon": return Quarters.make(id)
 	return Mini.Bowl.new({})
 
 
@@ -104,7 +108,7 @@ static func measure(id: String, m: Mini) -> float:
 	match id:
 		"stack": return m.layers.size() - 1 + float(m.top()[1]) / 1000.0
 		"catch": return m.got
-		"invaders": return m.points
+		"invaders", "raccoon", "tax", "pigeon": return m.points
 		"eat": return m.eaten
 		"mow": return floorf(100.0 * m.cut.size() / m.total()) + (maxf(m.left, 0.0) if m.cut.size() >= m.total() else 0.0)
 		"slice": return maxi(0, m.cut - m.hurt)
@@ -128,7 +132,7 @@ static func says(id: String, v: float) -> String:
 	match id:
 		"stack": return "%d high, %d across" % [int(v + 0.0001), roundi(fposmod(v + 0.0001, 1.0) * 1000)]
 		"catch": return "1 tender" if v == 1 else "%d tenders" % v
-		"invaders": return "%d points" % v
+		"invaders", "raccoon", "tax", "pigeon": return "%s points" % Quarters.commas(int(v))
 		"eat": return "%d eaten" % v
 		"mow": return "%d%% cut" % v if v < 100.0 else "All of it, %d seconds left" % (v - 100.0)
 		"slice": return "%d cut" % v
@@ -147,7 +151,7 @@ static func town(id: String, who: String, level := 1) -> float: # and it goes ea
 	var q: Array = GAMES[id]
 	var v := lerpf(q[3], q[4], clampf(float(WHO[who][0]) + [-0.2, 0.0, 0.08, 0.15][clampi(level, 0, 3)] + randf_range(-0.38, 0.24), 0.0, 1.0))
 	match id:
-		"invaders": return snappedf(v, 100.0)
+		"invaders", "raccoon", "tax", "pigeon": return snappedf(v, 100.0 if id == "invaders" else 10.0)
 		"still": return snappedf(v, 0.1)
 		"stack": return minf(floorf(v), 8.0) + randi_range(24, 190) / 1000.0
 		"toss": return snappedf(v, 0.1) if v >= 5.0 else floorf(v)
@@ -442,6 +446,24 @@ static func badge(c: CanvasItem, id: String, m: Vector2, k := 1.0) -> void:
 			c.draw_line(m + Vector2(-52, 40) * k, m + Vector2(20, -10) * k, Color("8a6a4a"), 5 * k)
 			c.draw_circle(m + Vector2(16, -10) * k, 26 * k, Color("e8b060"))
 			c.draw_circle(m + Vector2(22, -16) * k, 16 * k, Color("fff0dc"))
+		"raccoon":
+			c.draw_circle(m + Vector2(-8, 10) * k, 28 * k, Color("7a5ab8"))
+			c.draw_arc(m + Vector2(-8, 10) * k, 42 * k, 0, TAU, 32, Color(1, 1, 1, 0.3), 2 * k)
+			c.draw_circle(m + Vector2(26, -18) * k, 15 * k, Color("8a8a92"))
+			for x: float in [-1.0, 1.0]:
+				c.draw_circle(m + Vector2(26 + 10 * x, -31) * k, 6 * k, Color("5a5a62"))
+				c.draw_circle(m + Vector2(26 + 6 * x, -19) * k, 5 * k, Color("1c1c22"))
+				c.draw_circle(m + Vector2(26 + 6 * x, -20) * k, 2 * k, Color.WHITE)
+		"tax":
+			c.draw_rect(Rect2(m + Vector2(-32, -42) * k, Vector2(64, 82) * k), Color("f4efe0"))
+			for i in 4: c.draw_rect(Rect2(m + Vector2(-22, -30 + i * 13) * k, Vector2([44, 30, 38, 24][i], 5) * k), Color("8a8074"))
+			c.draw_rect(Rect2(m + Vector2(2, 22) * k, Vector2(22, 9) * k), Color("a83028"))
+		"pigeon":
+			c.draw_circle(m + Vector2(-8, 12) * k, 30 * k, Color("8a94a6"))
+			c.draw_circle(m + Vector2(16, -20) * k, 17 * k, Color("9aa4b6"))
+			c.draw_colored_polygon(PackedVector2Array([m + Vector2(31, -26) * k, m + Vector2(52, -18) * k, m + Vector2(31, -12) * k]), Color("e8b040"))
+			c.draw_circle(m + Vector2(20, -24) * k, 5 * k, Color.WHITE)
+			c.draw_circle(m + Vector2(21, -24) * k, 2.6 * k, Color("c8382e"))
 		"bowl":
 			for i in 3:
 				c.draw_circle(m + Vector2(-32 + i * 32, 14) * k, 13 * k, Color("f4f0e6"))

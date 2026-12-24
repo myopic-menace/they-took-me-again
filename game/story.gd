@@ -324,6 +324,11 @@ func _held(it: String, was: int, at: int) -> void:
 	push_error("ROBOT FAILED: he can't move after \"%s\" (%d, and it was %d)" % [it, g.busy, was])
 
 
+## Out on their feet, and all he can do is shove them. With "among", there are other people about who are awake.
+func _asleep(id: String) -> bool:
+	return now.has("horde") and id.begins_with("@") and not now.get("on", {}).has(id) and (not now.has("among") or id.begins_with(NodOff.ASLEEP))
+
+
 func _use(id: String) -> void:
 	if Dreams.on != "":
 		await Dreams.use(self, id)
@@ -332,7 +337,7 @@ func _use(id: String) -> void:
 		await Prints.read(self, id)
 		return
 	var on: Dictionary = now.get("on", {})
-	if now.has("horde") and id.begins_with("@") and not on.has(id):
+	if _asleep(id):
 		now.horde.call(id)
 		return
 	if G.special != "" and not on.has(id) and id in Noel.SHUT:
@@ -981,7 +986,7 @@ func verb(id: String) -> String:
 	var v: Dictionary = now.get("verbs", {})
 	if v.has(id):
 		return v[id]
-	if now.has("horde") and id.begins_with("@") and not now.get("on", {}).has(id): return "Shove"
+	if _asleep(id): return "Shove"
 	if id.begins_with("dc_pot"): return "Fill up"
 	if id.begins_with("so_"): return Stakeout.verb(id)
 	if id.begins_with("nt_"): return {"nt_mom": "Read Mom's note", "nt_jigsaw": "Look at the jigsaw"}.get(id, "Read the sign")
@@ -2562,7 +2567,7 @@ func _five() -> Array:
 		"cast": func() -> void:
 			g.place.person("Glorna", 65.4, 12.7, 150)
 			g.place.person("Mom, bowling", 67.8, 12.7, 200)
-			g.place.person("Zib", 64.6, 11.2, 60),
+			g.place.person("Zib", 63.7, 12.5, 60),
 		"run": func() -> void:
 			g.lock()
 			g.ui.fade(0.0, 0.6)
@@ -2574,7 +2579,7 @@ func _five() -> Array:
 			await say("Loudspeaker", "ATTENTION, MILD STREET. THIS IS THE OFFICE OF PLANETARY AUDIT.")
 			var a := g.place.person("The Auditor", 68.4, 15.6, 200)
 			a.set_meta("always", true)
-			await g.walk(a, Vector3(67.0, 0, 13.8), 1.6, 200)
+			await g.walk(a, Vector3(69.3, 0, 12.8), 1.6, 270) # where he can be seen, and everybody else can too
 			await say("The Auditor", "Unlicensed friendship. Undeclared casseroles. And a HUMAN, out of its box.")
 			await say("Glorna", "It's a PLAYDATE, Mister Auditor!")
 			await say("The Auditor", "I checked your planet's file, Mrs. Plunkett. \"Earth. Purpose: unclear. Renewal: OVERDUE SINCE 1989.\"")
