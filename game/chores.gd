@@ -47,7 +47,7 @@ const LIST := [
 
 ## [id, name, cost, words, kind]
 const REWARDS := [
-	["tenders", "Basket of tenders", 1, "Hot, golden, and shaped like dinosaurs. Fills up fizz and nerve. Buy as many as you like.", "food"],
+	["tenders", "Basket of tenders", 1, "Hot, golden, and shaped like dinosaurs. Fills up fizz, and he isn't socially tired any more. Buy as many as you like.", "food"],
 	["propeller", "Propeller beanie", 2, "Lift: none. Drag: considerable.", "hat"],
 	["deerstalker", "Detective hat", 3, "Elementary. That's the school I got it from.", "hat"],
 	["wizard", "Wizard hat", 3, "I cast LOCKED DOOR.", "hat"],

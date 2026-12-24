@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs the game: moves Norb, finds what he can use, keeps the guards honest, and gives the story its verbs.
 
-const VERSION := "0.55.0"
+const VERSION := "0.56.0"
 const ZOOM := {"court": 11.5, "ohioland": 12.5, "museum": 12.5, "quest": 13.0, "airport": 13.0, "sim": 12.5, "noir": 10.5, "lint": 12.0, "plant": 12.5, "basement": 10.0, "noelbase": 10.0, "pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "fair": 14.0, "lanes89": 13.0, "dream": 11.5, "school": 12.5, "noel": 12.5, "noelroof": 13.0, "under": 12.0, "ship": 12.0, "audit": 14.0}
 static var me: Game
 
@@ -432,6 +432,7 @@ func pause(why := "") -> void:
 			back.call()
 			lead(way)
 		rows.insert(rows.size() - 1, ["The dossier", func() -> void: ui.over.add_child(_awake(Dossier.Page.new(with)))])
+	if G.hero == "Norb": rows.insert(rows.size() - 1, ["How he's doing", func() -> void: ui.over.add_child(_awake(Moods.Page.new({"back": _shut})))])
 	if Recall.open(self): rows.insert(2, ["Where was I?", func() -> void: ui.over.add_child(_awake(Recall.Page.new({"back": _shut})))])
 	if game_on and not game_on.ended and not is_page(game_on):
 		var m_ := game_on
@@ -1433,7 +1434,7 @@ func _move(dt: float) -> void:
 			norb.pose = "stand"
 		_idle = 0.0
 		if run and norb.speed > 3.0:
-			G.fizz = maxf(0.0, G.fizz - dt * 0.006 * Traits.thirst() * (1.0 - Traits.level("cardio") * 0.05))
+			G.fizz = maxf(0.0, G.fizz - dt * 0.006 * Traits.thirst() * Moods.running() * (1.0 - Traits.level("cardio") * 0.05))
 			Traits.learn("cardio", dt * 0.25)
 		if norb.sneaking and norb.speed > 0.5:
 			Traits.learn("sneak", dt * 0.4)
@@ -1545,26 +1546,7 @@ func _moods(dt: float) -> void:
 	if _mood_t > 0.0:
 		return
 	_mood_t = 0.5
-	var l: Array = []
-	if G.fizz < 0.45:
-		l.append(["fizz", "Low on fizz" if G.fizz > 0.2 else ("Dangerously hydrated" if G.fizz > 0.05 else "Out of fizz: can't run"), "6fbf5f", "F"])
-	if G.sun > 0.3:
-		l.append(["sun", "Mild sun exposure" if G.sun < 0.65 else ("Sun exposure" if G.sun < 0.95 else "Medium rare"), "e8a040", "S"])
-	if _damp > 0.25:
-		l.append(["damp", "Damp" if _damp < 0.6 else ("Moist" if _damp < 0.95 else "Soggy, below the hat"), "6a9ad8", "W"])
-	if G.nerve < 0.6:
-		l.append(["nerve", "Socially tired" if G.nerve > 0.3 else "Peopled out", "c86ad0", "N"])
-	if place.inside >= 0 and place.key == "ship":
-		l.append(["probed", "Abducted", "8affc8", "A"])
-	if G.looks.get("pants", "") == "wrong":
-		l.append(["pants", "Someone else's pants", "e86ab0", "P"])
-	if G.looks.get("coat", "") == "beige":
-		l.append(["beige", "Beige: walk, don't run or sneak", "c8b48a", "B"])
-	if G.looks.get("hat", "") == "foil":
-		l.append(["foil", "Thoughts: shielded", "c8d2d8", "T"])
-	if G.looks.get("hat", "") == "cow":
-		l.append(["cow", "Partly cow", "e8e4d8", "C"])
-	ui.show_moods(l if busy == 0 else [])
+	ui.show_moods(Moods.corner(self, 0.5) if busy == 0 else [])
 
 
 # ================================================================ buttons

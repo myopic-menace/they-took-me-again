@@ -4,8 +4,8 @@ extends Node
 ## places with a sky, and never in the middle of a mission. Everybody has something to say about it, once.
 
 const PLACES := ["pudding", "up_town", "farm", "hill", "lake", "fair", "east"]
-const SLOT := 420.0 # a spell lasts most of this, and then it clears up
-const SPELL := 290.0
+const SLOT := 420.0
+const LASTS := {"rain": 170.0, "storm": 200.0, "fog": 260.0, "nuggets": 290.0} # and then it clears up
 ## Hats a bread bag won't go over.
 const NO_BAG := ["", "fishbowl", "cow", "santa", "nightcap", "wigfedora", "lampshade", "colander", "duckfedora", "cone", "cornfedora", "ladyfedora", "toque", "partyfedora", "rainfedora"]
 
@@ -128,11 +128,24 @@ func due() -> String:
 	if force != "": return force
 	if G.special != "" or G.hero != "Norb" or Dreams.on != "" or not G.did("files") or g.place == null or g.place.snow: return ""
 	if g.story.now.get("no_cases", false) or g.story.now.has("tick") or not g.guards.is_empty(): return ""
-	var n := int(G.seconds / SLOT)
-	if fmod(G.seconds, SLOT) > SPELL or n % 5 == 0: return ""
-	if not G.looked.has("wx_rain"): return "rain" # it always starts with that
-	var h := absi(("weather%d" % n).hash()) % 100
-	return "" if h < 38 else "rain" if h < 62 else "fog" if h < 77 else "storm" if h < 94 else "nuggets"
+	var k := drawn(int(G.seconds / SLOT))
+	if k != "" and not G.looked.has("wx_rain"): k = "rain" # it always starts with that
+	return "" if k == "" or fmod(G.seconds, SLOT) > LASTS[k] else k
+
+
+## Most of the time it's nothing much. Out of every ten slots, one's a shower and one's fog, and one's a storm, or now and then
+## the other thing. They're dealt, not rolled: there's always a dry slot in between, and none of them can stay away for long.
+static func drawn(n: int) -> String:
+	@warning_ignore("integer_division")
+	var ten := n / 10
+	var r := RandomNumberGenerator.new()
+	r.seed = hash([ten, "weather", NewTown.drawer("weather")])
+	var three := ["rain", "fog", "nuggets" if ten % 3 == 2 else "storm"]
+	if r.randf() < 0.5: three.reverse()
+	three.append(three.pop_at(r.randi() % 3))
+	for i in 3:
+		if n % 10 == 1 + i * 3 + r.randi() % 2 + (1 if ten == 0 else 0): return three[i] # and a quarter of an hour's peace to begin with
+	return ""
 
 
 func outside() -> bool:
