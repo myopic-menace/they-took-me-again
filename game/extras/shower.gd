@@ -632,7 +632,8 @@ class Spray extends Mini:
 	func pace() -> float:
 		match mood:
 			"drip": return 0.62
-			"steam", "dark", "soap": return 0.85
+			"steam", "dark": return 0.85
+			"soap": return 0.66
 			"flush": return 0.55 if fmod(t, 7.0) < 4.5 else 1.35
 			"side": return 0.88
 		return 1.0
@@ -647,7 +648,7 @@ class Spray extends Mini:
 		safe -= dt
 		scrub -= dt
 		var slow := 0.5 if Input.is_action_pressed("g_run") else 1.0
-		going = going.lerp(Controls.stick() * (310.0 if mood == "soap" else 285.0) * slow, 1.0 - exp(-dt * (6.0 if mood == "soap" else 60.0)))
+		going = going.lerp(Controls.stick() * (310.0 if mood == "soap" else 285.0) * slow, 1.0 - exp(-dt * (8.0 if mood == "soap" else 60.0)))
 		me = (me + going * dt).clamp(Vector2(30, 190), Vector2(850, 440))
 		head = 440.0 + sin(t * (0.5 + layer * 0.09)) * 280.0
 		var from := Vector2(head, 124)
