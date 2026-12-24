@@ -45,11 +45,15 @@ func _init() -> void:
 
 func _all() -> void:
 	wed = Wednesday.new(self)
+	var sus := Suspect.new(self)
 	var parts := [[1, _one()], [2, _two()], [3, _three() + wed.steps()], [4, _four()], [5, _five()], [6, _six()], [7, Zibs.new(self).steps()], [7, Mayor.new(self).steps()], [7, Moms.new(self).steps()], [7, School.new(self).steps()], [7, Flock.new(self).steps()], [7, Plant.new(self).steps()], [7, Lint.new(self).steps()], [7, Noir.new(self).steps()], [7, Sim.new(self).steps()], [7, Hair.new(self).steps()], [7, Decaf.new(self).steps()], [7, Quest.new(self).steps()], [7, Heist.new(self).steps()], [7, Tuesday.new(self).steps()], [7, Ohio.new(self).steps()], [7, Court.new(self).steps()], [7, Study.new(self).steps()], [7, Extras.steps(self)]]
 	for l: Array in parts:
 		for q: Dictionary in l[1]:
 			q["ch"] = 7 if q.id == "after" else l[0]
 			steps.append(q)
+			for more: Dictionary in {"board": sus.thursday, "museum": sus.museum}[q.id].call() if q.id in ["board", "museum"] else []:
+				more["ch"] = l[0]
+				steps.append(more)
 
 
 # ================================================================ the machinery
@@ -2026,20 +2030,20 @@ func _three() -> Array:
 
 func _four() -> Array:
 	return [
-	{"id": "board", "place": "basement", "spot": "room", "hour": 13.0, "title": ["THURSDAY", "The Board Never Lies"], "goal": "Work it out on The Board", "sub": "Pin together two clues that share something. Who is B.P.?", "at": "basement:cork", "need": ["bp"], "grounded": "Not until I've cracked this. I've got string and I'm not afraid to use it.",
+	{"id": "board", "place": "basement", "spot": "room", "hour": 11.0, "title": ["THURSDAY", "The Board Never Lies"], "goal": "Work it out on The Board", "sub": "Pin together two clues that share something. Who is B.P.?", "at": "basement:cork", "need": ["bp"], "grounded": "Not until I've cracked this. I've got string and I'm not afraid to use it.",
 		"run": func() -> void:
 			g.ui.fade(0.0, 0.8)
-			await g.talk([["Mom", "NORBERT! It's one o'clock! It's THURSDAY!"], ["Norb", "I'm UP, Mother! I've been up for SECONDS!"], ["Norb", "Okay. Think. Enrichment. Snacks. \"B.P.\" I've seen those letters before. On something with a lid."]]),
+			await g.talk([["Mom", "NORBERT! It's eleven o'clock! It's THURSDAY!"], ["Norb", "I'm UP, Mother! I've been up for SECONDS!"], ["Norb", "Okay. Think. Enrichment. Snacks. \"B.P.\" I've seen those letters before. On something with a lid."]]),
 		"on": {"cork": func() -> void:
 			if g.robot: G.thoughts.append("bp")
 			await g.play(Mini.Board.new())
 			if "bp" in G.thoughts:
-				await g.talk([["Norb", "B. P. On the file. On the LID. Barb. Plunkett."], ["Norb", "...MOM?!"], ["Norb", "No. No, no. She's a victim. She's a pawn. She's... upstairs."], ["Norb", "I need evidence. Paper evidence. Mom keeps everything. And the mail comes at one."]])
+				await g.talk([["Norb", "B. P. On the file. On the LID. Barb. Plunkett."], ["Norb", "...MOM?!"], ["Norb", "No. No, no. She's a victim. She's a pawn. She's... upstairs."], ["Norb", "I need evidence. Mom keeps everything. She'll have kept THIS."]])
 				done("bp")
 			else:
 				g.bark("The Tupperware had letters on it. So did my file.")}},
 
-	{"id": "bill", "place": "pudding", "back": "porch", "goal": "Get to the mailbox before Mom does", "sub": "Out front, by the gate.", "at": "pudding:mailbox", "need": ["bill"], "gives": ["phonebill"], "clues": ["phone"],
+	{"id": "bill", "place": "pudding", "back": "porch", "hour": 14.0, "goal": "Get to the mailbox before Mom does", "sub": "Out front, by the gate.", "at": "pudding:mailbox", "need": ["bill"], "gives": ["phonebill"], "clues": ["phone"],
 		"verbs": {"mailbox": "Go through Mom's mail"},
 		"on": {"mailbox": func() -> void:
 				g.lock()

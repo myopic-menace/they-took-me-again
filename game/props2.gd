@@ -321,6 +321,13 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 			m.bar(v(-0.32, 2.35, 0), v(-0.3, 1.9, 0.35), 0.08, b)
 			m.cyl(v(-0.2, 1.92, 0.42), 0.12, 0.19, 0.14, b)
 		# ---------------------------------------------------------------- shops
+		"bp_cup": # a step, and a glass to put to the ceiling
+			m.size = v(0.6, 0.6, 0.5)
+			for x: float in [-0.22, 0.22]:
+				for z: float in [-0.16, 0.16]:
+					m.bar(v(x * 1.2, 0, z * 1.2), v(x, 0.36, z), 0.035, Color("8a6844"))
+			m.box(v(0, 0.38, 0), v(0.62, 0.05, 0.46), Color("a07c50"), 1)
+			m.cyl(v(0.08, 0.41, 0), 0.06, 0.075, 0.17, Color("c4ecf4"), 0, 0.3)
 		"stool":
 			m.size = v(0.4, 0.75, 0.4)
 			m.cyl(v(0, 0, 0), 0.17, 0.15, 0.04, STEEL)
