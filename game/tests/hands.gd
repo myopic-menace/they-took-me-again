@@ -104,6 +104,7 @@ func _ready() -> void:
 	await photos()
 	await bus()
 	await bars()
+	await locks()
 	await saving()
 	await several()
 	await game_night()
@@ -1062,6 +1063,40 @@ func bars() -> void:
 	await g.go("pudding", Vector3(85.0, 0, 29.0))
 	var way: PackedVector3Array = g.place.path(g.norb.position, g.place.spots.copshop)
 	check(g.norb.position.z > 31.0 and way[-1].distance_to(g.place.spots.copshop) < 1.0, "and nobody comes back inside them")
+	g.give("cellkey", true)
+	g.free_at = -1000
+	await g.story.use("celldoor")
+	way = g.place.path(g.norb.position, Vector3(85.0, 0, 29.0))
+	check(way[-1].distance_to(Vector3(85.0, 0, 29.0)) < 1.0, "with the key, he can get in")
+	await g.go("pudding", Vector3(85.0, 0, 29.0))
+	way = g.place.path(g.norb.position, g.place.spots.copshop)
+	check(g.norb.position.z < 31.0 and way[-1].distance_to(g.place.spots.copshop) < 1.0, "and come back in there, and walk out")
+
+
+## Every lock there is, tried from the outside, with him in there, and at the hours it's open.
+func locks() -> void:
+	await jump("after")
+	for id: String in Keys.LOCKS:
+		var q: Dictionary = Keys.LOCKS[id]
+		if not q.has("hours"): continue
+		G.items.erase(q.key)
+		Extras.box("keys").clear()
+		var mid := Vector3((q["in"] as Rect2).get_center().x, 0, (q["in"] as Rect2).get_center().y)
+		var shut := func() -> bool: return g.place.doors.any(func(d: Dictionary) -> bool: return d.id == id and d.lock != "")
+		g.set_hour(float(q.hours[0]) - 0.5, true)
+		await g.go(q.place, mid)
+		g.set_hour(float(q.hours[0]) + 0.5, true)
+		await frames(90)
+		check(not shut.call(), "%s doesn't shut with him in there" % id)
+		await g.go(q.place, mid) # a save in there, at an hour when it's shut
+		await frames(90)
+		check(not shut.call(), "nor when he comes back in there")
+		g.norb.position = g.place.nearest_free(g.place.things[q.at[0]].at)
+		await frames(90)
+		check(shut.call() and Keys.closed(id), "but it does once he's gone")
+		g.set_hour(float(q.hours[1]) + 0.5, true)
+		await frames(90)
+		check(not shut.call() and not Keys.closed(id), "and opens again in time")
 
 
 ## The bus says which stop he wants, and starts there.
