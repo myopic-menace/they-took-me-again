@@ -520,7 +520,7 @@ func _travel(p: String, spot: String) -> void:
 	if not g.robot and not _been.has(p) and G.special != "claus": # the first time today, there's something to look at
 		_been[p] = true
 		var seen := Art.view(p, spot)
-		if seen: await g.ui.look_at_view(seen, 1.7)
+		if seen: await g.ui.look_at_view(seen, 2.6)
 	g.ui.fade(0.0, 0.4)
 	g.loose()
 	if now.has("arrive"):

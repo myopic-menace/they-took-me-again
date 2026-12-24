@@ -848,6 +848,15 @@ class Computer extends Mini:
 	func on_page(i: int) -> bool:
 		return i >= first() and i < first() + 8
 
+	## Who posted it: their picture, or the first letter of their name, for everybody who hasn't worked out how.
+	func _poster(at: Vector2, big: float, from: String) -> void:
+		var me := Art.avatar(from)
+		if me:
+			draw_texture_rect(me, Rect2(at, Vector2(big, big)), false)
+		elif app == 0 and from != "":
+			draw_rect(Rect2(at, Vector2(big, big)), Color.from_hsv(fmod(absi(from.get_slice(",", 0).hash()) * 0.013, 1.0), 0.35, 0.62))
+			middle(at + Vector2(big / 2, big * 0.72), from.left(1).to_upper(), int(big * 0.7), Color("f4f0e4"), Kit.pc)
+
 	func bevel(r: Rect2, c: Color, up := true) -> void:
 		draw_rect(r, c)
 		var a := c.lightened(0.6) if up else c.darkened(0.5)
@@ -908,8 +917,7 @@ class Computer extends Mini:
 				var fresh: bool = not G.looked.has("pc_" + q.title)
 				text(r.position + Vector2(14, 25), ("* " if fresh else "  ") + q.title, 27, Color("1a2a8a") if not q.has("act") else Color("a02020"), Kit.pc)
 				text(r.position + Vector2(34, 47), q.from, 22, Color("6a665a"), Kit.pc)
-				var me := Art.avatar(q.from)
-				if me: draw_texture_rect(me, Rect2(r.end - Vector2(56, 52), Vector2(48, 48)), false)
+				_poster(r.end - Vector2(56, 52), 48.0, q.from)
 			if items().size() > 8: # where in the list he is
 				var bar := Rect2(page.end.x - 6, page.position.y + 4, 4, page.size.y - 8)
 				draw_rect(bar, Color("c8c4b4"))
@@ -917,8 +925,7 @@ class Computer extends Mini:
 		else:
 			text(page.position + Vector2(20, 34), it.title, 30, Color("1a2a8a"), Kit.pc)
 			text(page.position + Vector2(20, 60), it.from, 22, Color("6a665a"), Kit.pc)
-			var me := Art.avatar(it.from)
-			if me: draw_texture_rect(me, Rect2(page.position + Vector2(page.size.x - 76, 8), Vector2(58, 58)), false)
+			_poster(page.position + Vector2(page.size.x - 76, 8), 58.0, it.from)
 			var wide := page.size.x - 40
 			if it.has("art"):
 				if art_of != it.art:

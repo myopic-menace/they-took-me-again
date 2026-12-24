@@ -68,7 +68,7 @@ const PRICES := {"case": 35, "neon": 40, "fizz": 90, "massage": 60, "gong": 45, 
 ## Things from elsewhere that he can move about: [thing in the basement, name, majesty, comfort, weirdness]
 const OTHERS := [["own_beanbag", "Bean bag", 0, 3, 0], ["own_fish", "Roswell the fish", 1, 1, 1], ["own_lava", "Lava lamp", 0, 1, 2], ["own_cabinet9", "Arcade cabinet", 1, 2, 1], ["own_plushcow", "Plush cow", 0, 1, 2], ["mt_binder", "The Collection", 3, 0, 1], ["sn_table", "Snack Laboratory", 0, 0, 2]]
 ## Left out for the trash: [thing, place, x, z]
-const CURB := [["couch", "pudding", 22.0, 36.8], ["cone", "pudding", 58.0, 64.4], ["barrel", "pudding", 88.0, 64.4], ["sign", "pudding", 108.0, 37.2], ["brenda", "mall", 52.0, 33.0], ["fishy", "lake", 34.0, 25.0], ["stain", "east", 30.0, 29.0], ["signal", "east", 60.0, 46.6], ["tub", "farm", 20.0, 24.0], ["jukebox", "fair", 48.0, 30.0], ["meter", "east", 40.0, 46.6], ["gator", "lake", 44.0, 26.0], ["clock", "pudding", 66.0, 37.0]]
+const CURB := [["couch", "pudding", 22.0, 36.8], ["cone", "pudding", 58.0, 64.4], ["barrel", "pudding", 88.0, 64.4], ["sign", "pudding", 108.0, 37.2], ["brenda", "mall", 52.0, 33.0], ["fishy", "lake", 34.0, 25.0], ["stain", "east", 30.0, 29.0], ["signal", "east", 60.0, 46.6], ["tub", "farm", 17.0, 20.6], ["jukebox", "fair", 48.0, 30.0], ["meter", "east", 40.0, 46.6], ["gator", "lake", 44.0, 26.0], ["clock", "pudding", 66.0, 37.0]]
 const LAMPS := ["candle", "cone", "lights", "signal", "strip", "normal", "disco", "bubble", "neon", "chandelier"]
 ## Things that belong together: [id, name, which, what it adds, what he says]
 const SETS := [
