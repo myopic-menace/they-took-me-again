@@ -25,8 +25,8 @@ static func ohioland(p: Place) -> void:
 	p.put("oh_sign", 5.6, 36.6, 0, {"t": "YOU MUST BE\nTHIS TIRED\nTO RIDE"}, u("oh_tired", "A sign", "I'm TALLER than that tired."))
 	# ---- the commute
 	p.ground(12, 14, 16, 10, Color("4a4a54"), 7)
-	for i in 4: p.put("car", 14.0 + i * 3.6, 17.0, 90, {"c": ["8a5a4a", "5a7a8a", "a89a4a", "7a4a6a"][i]}, u("oh_car%d" % i, "A car", "There's no engine. There's a sign on the dash. \"SIGH HERE.\"") if i == 1 else {})
-	for i in 4: p.put("car", 14.4 + i * 3.6, 21.0, 270, {"c": ["4a6a4a", "c8c0b0", "3a3a4a", "9a4a3a"][i]})
+	for i in 3: p.put("car", 14.6 + i * 4.7, 17.0, 90, {"c": ["8a5a4a", "5a7a8a", "a89a4a", "7a4a6a"][i]}, u("oh_car%d" % i, "A car", "There's no engine. There's a sign on the dash. \"SIGH HERE.\"") if i == 1 else {})
+	for i in 3: p.put("car", 15.2 + i * 4.7, 21.0, 270, {"c": ["4a6a4a", "c8c0b0", "3a3a4a", "9a4a3a"][i]})
 	p.put("oh_light", 27.2, 19.0, 270)
 	p.put("oh_sign", 12.6, 26.0, 0, {"t": "THE\nCOMMUTE", "c": "8a3a3a"}, {})
 	for i in 3: p.put("ropeline", 17.4 + i * 2.2, 25.6, 0)

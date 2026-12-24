@@ -84,7 +84,7 @@ const LIST := [
 			["The straw's LOAD BEARING", "You put it back. EXACTLY. What happens if somebody moves it?", "Mess, mostly."],
 			["He's waiting for a SIGNAL", "Twenty one minutes. Nobody leans for twenty one minutes without ORDERS.", "I was done after four. You looked comfortable."]],
 		"after": [["Gus", "Folks think farmin's the doin'. It's mostly lookin'. You look till somethin's wrong. Most days, nothin' is. That's a good day."], ["Norb", "I've been doing that for eleven years. I'm a FARMER."]]},
-	{"id": "king", "place": "east", "who": "The Mattress King", "chair": [13.2, 21.4, 250], "title": "A Dollar Off", "at": "2:45",
+	{"id": "king", "place": "east", "who": "The Mattress King", "chair": [12.0, 22.2, 250], "title": "A Dollar Off", "at": "2:45",
 		"from": "Mattress King. 2:45 PM. I've brought my own chair. In here. That's called a power MOVE.",
 		"log": [["2:46", "He's punched a pillow. Now he's said sorry to it.", {"pose": "point", "talk": 1.5, "sound": "bonk"}],
 			["2:50", "He's changed a price. 399 to 398. He's had to turn AWAY.", {"pose": "arms", "turn": 180}],
