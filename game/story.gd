@@ -901,21 +901,20 @@ func look(id: String) -> void:
 		var shrugs: Array = other().SHRUGS
 		g.bark(other().LOOKS.get(id, shrugs[absi(id.hash()) % shrugs.size()]))
 		return
-	if q.look != "":
-		g.bark(q.look)
-		if not G.looked.has(id):
-			G.looked[id] = true
+	g.bark(q.look if q.look != "" else Glances.of(id))
+	if q.look != "" and not G.looked.has(id):
+		G.looked[id] = true
 
 
 ## Goes through somebody's things, the first time. After that it is just a drawer.
 func _rummage(id: String) -> void:
 	if not Loot.full(g.place, id):
-		if id.begins_with("x_"):
+		if id.begins_with("x_") or g.place.things.has(id) and g.place.things[id].has("kind") and g.place.things[id].look == "":
 			g.bark(["Empty. I've already kept it all safe.", "Just my own fingerprints. ...I should wipe those.", "Nothing left but dust. I've got dust at home."].pick_random())
 		else:
 			look(id)
 		return
-	if not id.begins_with("x_"):
+	if not id.begins_with("x_") and g.place.things[id].look != "":
 		look(id)
 	var list := Loot.inside(g.place, id)
 	G.looked["got_%s_%s" % [g.place.key, id]] = 1
@@ -956,6 +955,7 @@ func usable(id: String) -> bool:
 		return g.place.folk.has(id.substr(1)) and g.place.folk[id.substr(1)].pose != "asleep" and not id.begins_with("@Guard")
 	if id.begins_with("hide"):
 		return not g.guards.is_empty()
+	if Glances.scenery(id): return false
 	var q: Dictionary = g.place.things[id]
 	if q.has("door"):
 		return q.door.lock != ""

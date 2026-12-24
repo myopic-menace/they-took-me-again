@@ -227,7 +227,9 @@ func _steps() -> Array:
 				s.now["sub"] = "It's the blue one. \"REALITY IN PROGRESS.\" Not on MY watch."
 				g.ui.goal(s.now.goal, s.now.sub),
 			"tv_edit": func() -> void:
-				if not G.did("cu_keyed"): return
+				if not G.did("cu_keyed"):
+					g.bark("It wants a password. It's got a little lock on the screen. Somebody here must have the KEY.")
+					return
 				await talk([["Norb", "Nine screens. And I'm on all of them. My mouth's open on every ONE."], ["Norb", "There it is. \"THIR (CLEAN)\". He's put a little heart on it. That's CRAFTSMANSHIP."], ["Norb", "What do I leave behind? It's got to be something nobody could sit through."]])
 				var i := await pick("cu_tape", TAPES)
 				await talk([[null, "clunk"], ["Norb", ["Four hours. I never thought I'd use it as a WEAPON.", "Eleven hundred messages. All of them say \"it's only me\".", "He opens it. He says \"oh\". He closes it. It's forty minutes."][i]], ["Norb", "Done. Now I walk out of here like a man with nothing in his COAT."]])
