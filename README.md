@@ -25,6 +25,7 @@ is made by code in this repository; there are no image files.
 | `game/ways.gd` | How each kind of Norb closes a case his own way, and what only he'd notice |
 | `game/daily.gd` | The Conspiracy A Day calendar: one small case for every real day, dealt from the date |
 | `game/extras/endless.gd` | The Long Sit: how many days he can go without leaving the house |
+| `game/extras/plus.gd` | Again, From The Top: the story a second time, with cases that have changed |
 | `game/settings.gd` | What the player likes, with `by(gentle, regular)`: every small game's numbers go through it, for the four challenge levels |
 | `game/traits.gd` | Good points, known issues, and skills: the form at the start and what each one does |
 | `game/tips.gd` | The Tip Line: the red phone, eighteen calls, and who gets the blame |

@@ -20,6 +20,10 @@ func _ready() -> void:
 		await _endless()
 		Game.leave()
 		return
+	if "--plus" in OS.get_cmdline_user_args():
+		await _plus()
+		Game.leave()
+		return
 	G.wipe()
 	g.story.jump("after")
 	G.traits = ["magpie", "breather", "hathair"]
@@ -113,3 +117,31 @@ func _endless() -> void:
 	e.act = {}
 	e.d.conv = 1.0
 	await _snap("sit_end", 9.0)
+
+
+## The title once he's finished, what it asks, and a case he thinks he knows.
+func _plus() -> void:
+	G.path = G.PATH
+	G.wipe()
+	g.story.jump("after")
+	G.flags["after_in"] = true
+	G.seconds = 5000.0
+	G.save()
+	g.title()
+	g._title.at_ = g._title.rows.size() - 3
+	await _snap("plus_title", 1.5)
+	Plus._ask(g)
+	await _snap("plus_ask", 0.3)
+	for c in g.ui.over.get_children(): c.queue_free()
+	Plus.begin(G.saved())
+	G.extra.plus.said["_first"] = 1
+	G.flags["files"] = true
+	g._hover(Vector3.INF)
+	g.playing = true
+	g.story.jump("after")
+	await g.go("pudding", "diner", 45.0)
+	g.ui.fade(0.0, 0.0)
+	g.story._case("pie")
+	await get_tree().create_timer(2.5).timeout
+	g.ui.advanced.emit()
+	await _snap("plus_recall", 1.0)

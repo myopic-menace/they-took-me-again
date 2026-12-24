@@ -838,7 +838,7 @@ static func find(id: String) -> Dictionary:
 		return Petty.now()
 	for c: Dictionary in LIST:
 		if c.id == id:
-			return c
+			return Plus.mix(c)
 	return Chores.find(id)
 
 
