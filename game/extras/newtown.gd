@@ -8,6 +8,8 @@ class_name NewTown
 const FEEL := ["Something's different. They've MOVED things. They think I won't notice.", "Same streets. Same faces. Different DRAWERS. I can feel it.", "It's a normal day. That's the first thing that's wrong with it.", "Everybody's smiling. In a different ORDER.",
 	"The town's hiding something. It's hiding it somewhere NEW.", "I had a dream that all the hats swapped places. I woke up, and I had a hat on."]
 
+const FACTS := ["Most drawers are empty. The other ones are the ones they WANT you to open.", "The average house has got eleven drawers and one battery. The battery's always DEAD.", "An empty box isn't empty. It's got a box's worth of nothing in it. They SHIP it like that."]
+
 
 static func box() -> Dictionary: return Extras.box("newtown")
 
@@ -27,23 +29,35 @@ static func begin(n := 0) -> void:
 static func roll(what: String) -> int: return absi(("%s#%d" % [what, number()]).hash())
 
 
+## The same, for putting things in order. roll() by itself puts them in nearly the same order in every town.
+static func _turn(what: String) -> int: return roll(what) if number() == 0 else rand_from_seed(roll(what))[0]
+
+
 ## The same things are always in the same places, until it's a different town.
 static func drawer(what: String) -> int: return what.hash() if number() == 0 else roll(what)
 
 
 ## Where each sort of thing is sure to be. Everywhere else it's up to chance, and chance leaves things out.
-const SURE := {"kitchen": ["pudding"], "clothes": ["basement", "lake", "pudding"], "paper": ["pudding"], "garage": ["farm", "pudding"], "trash": ["basement", "fair", "pudding"], "couch": ["pudding"], "junk": ["mall", "pudding", "basement"], "shop": ["pudding", "east"],
+const SURE := {"kitchen": ["pudding", "lake", "fair", "hill"], "clothes": ["basement", "lake", "pudding", "under"], "paper": ["pudding", "mall", "under"], "garage": ["farm", "pudding"], "trash": ["basement", "fair", "pudding", "mall", "east", "under"],
+	"couch": ["pudding", "mall", "hill", "fair", "east"], "junk": ["mall", "pudding", "basement", "hill"], "shop": ["pudding", "east"], "alien": ["ship"], "moon": ["moon"], "bureau": ["bunker"], "woods": ["lake"], "below": ["under"]}
+## The same, for the town everybody had before there was a new one each game: what's in it stays where it was.
+const SURE_FIRST := {"kitchen": ["pudding"], "clothes": ["basement", "lake", "pudding"], "paper": ["pudding"], "garage": ["farm", "pudding"], "trash": ["basement", "fair", "pudding"], "couch": ["pudding"], "junk": ["mall", "pudding", "basement"], "shop": ["pudding", "east"],
 	"alien": ["ship"], "moon": ["moon"], "bureau": ["bunker"], "woods": ["lake"], "below": ["under"]}
 ## What there is to go through in those, so that a thing's only sent where there's somewhere it would really be. The robot says if this is out of date.
-const HOLDS := {"basement": ["pizza", "cans", "clothes", "boxes"], "pudding": ["bin", "armchair", "couch", "stove", "sink", "fridge", "filing", "shelf", "mailbox", "bigshelf", "desk", "bed", "workbench", "booth", "counter", "bags", "crate", "boxes"],
-	"farm": ["hay", "trough", "mailbox"], "mall": ["bin", "couch", "gifts", "showbed", "desk"], "lake": ["picnic", "stove", "bunk"], "fair": ["bin", "picnic", "hay", "counter", "armchair"]}
+const HOLDS := {"basement": {"pizza": 1, "cans": 3, "clothes": 2, "boxes": 1},
+	"pudding": {"bin": 1, "armchair": 1, "couch": 1, "stove": 3, "sink": 2, "fridge": 1, "filing": 3, "shelf": 1, "mailbox": 1, "bigshelf": 3, "desk": 1, "bed": 1, "workbench": 2, "booth": 4, "counter": 1, "bags": 1, "crate": 2, "boxes": 1},
+	"farm": {"hay": 2, "trough": 2, "mailbox": 1}, "mall": {"bin": 1, "couch": 1, "gifts": 1, "showbed": 3, "desk": 1}, "lake": {"picnic": 3, "stove": 1, "bunk": 1}, "fair": {"bin": 5, "picnic": 2, "hay": 1, "counter": 1, "armchair": 1},
+	"east": {"mattstack": 1, "couch": 1, "bin": 1}, "hill": {"counter": 1, "armchair": 1, "recordshelf": 1, "picnic": 1}, "under": {"mailbox": 1, "bin": 1, "counter": 4, "filing": 1, "coatrack": 1}}
 
+static var _plan := {} # thing: place, for a town with a number
 static var _sure := {} # place: {drawer: [things]}, for the town it was worked out for
 
 
 ## What's got to be in this drawer, so that every last thing's in this town somewhere.
 static func sure(p: Place, id: String) -> Array:
-	if _sure.get("town") != number() or not is_same(_sure.get("save"), G.extra): _sure = {"town": number(), "save": G.extra}
+	if _sure.get("town") != number() or not is_same(_sure.get("save"), G.extra):
+		_sure = {"town": number(), "save": G.extra}
+		_plan = {} if number() == 0 else _deal()
 	if not _sure.has(p.key):
 		var out := {}
 		var dealt := {}
@@ -53,20 +67,23 @@ static func sure(p: Place, id: String) -> Array:
 				if not dealt.has(k):
 					dealt[k] = 1
 					l.append(k)
-			var at: Array = SURE[sort]
-			if p.key not in at: continue
-			l.sort_custom(func(a: String, b: String) -> bool: return roll("sure" + a) < roll("sure" + b))
+			var at: Array = (SURE if number() != 0 else SURE_FIRST)[sort]
+			if p.key not in at and number() == 0: continue
+			l.sort_custom(func(a: String, b: String) -> bool: return _turn("sure" + a) < _turn("sure" + b))
 			var all: Array = p.things.keys().filter(func(x: String) -> bool: return x.begins_with("x_") and Loot.KINDS.has(p.things[x].get("kind", "")))
 			all.sort()
 			for j in l.size():
-				if _town_for(l[j], sort, at, j) != p.key: continue
+				if (_town_for(l[j], sort, at, j) if number() == 0 else _plan[l[j]]) != p.key or G.finds.has(l[j]): continue # he has had one: it needn't be anywhere now
 				var room := func(x: String) -> bool: return out.get(x, []).size() < 4 and l[j] in Loot.pool(p, x) # somewhere it would really be
 				var mine: Array = all.filter(func(x: String) -> bool: return Loot.sort(p, x) == sort and room.call(x))
 				if mine.is_empty(): mine = all.filter(room)
+				if mine.is_empty(): mine = all.filter(func(x: String) -> bool: return l[j] in Loot.pool(p, x))
 				if mine.is_empty(): mine = all.duplicate()
-				if not G.finds.has(l[j]) and mine.any(func(x: String) -> bool: return Loot.full(p, x)): # not in one he's already been through
+				if mine.any(func(x: String) -> bool: return Loot.full(p, x)): # not in one he's already been through
 					mine = mine.filter(func(x: String) -> bool: return Loot.full(p, x))
-				mine.sort_custom(func(a: String, b: String) -> bool: return out.get(a, []).size() < out.get(b, []).size() or out.get(a, []).size() == out.get(b, []).size() and roll("deal" + a) < roll("deal" + b))
+				elif all.any(func(x: String) -> bool: return Loot.full(p, x)): # better in an odd place than nowhere
+					mine = all.filter(func(x: String) -> bool: return Loot.full(p, x))
+				mine.sort_custom(func(a: String, b: String) -> bool: return out.get(a, []).size() < out.get(b, []).size() or out.get(a, []).size() == out.get(b, []).size() and _turn("deal" + a) < _turn("deal" + b))
 				out.get_or_add(mine[0], []).append(l[j])
 		_sure[p.key] = out
 	return _sure[p.key].get(id, [])
@@ -76,8 +93,51 @@ static func sure(p: Place, id: String) -> Array:
 static func _town_for(what: String, sort: String, at: Array, turn: int) -> String:
 	for i in at.size():
 		var key: String = at[(turn + i) % at.size()]
-		if sort == "shop" or not HOLDS.has(key) or HOLDS[key].any(func(k: String) -> bool: return Loot.KINDS[k] == sort and what in Loot.ONLY.get(k, Loot.WHERE[sort])): return key
+		if sort == "shop" or not HOLDS.has(key) or HOLDS[key].keys().any(func(k: String) -> bool: return Loot.KINDS[k] == sort and what in Loot.ONLY.get(k, Loot.WHERE[sort])): return key
 	return at[turn % at.size()]
+
+
+## Where everything goes in a town with a number: spread out, so that no one drawer ends up with a pile of it.
+static func _deal() -> Dictionary:
+	var out := {}
+	var load := {} # [place, kind]: how many it's got to hold
+	var left := _left()
+	for sort: String in Loot.WHERE:
+		var at: Array = SURE[sort]
+		var l: Array = Loot.WHERE[sort].filter(func(k: String) -> bool: return not out.has(k))
+		l.sort_custom(func(a: String, b: String) -> bool: return roll("sure" + a) < roll("sure" + b))
+		for j in l.size():
+			var fits: Array = []
+			if sort != "shop": fits = _fits(left, at, func(k: String) -> bool: return Loot.KINDS[k] == sort and l[j] in Loot.ONLY.get(k, Loot.WHERE[sort]))
+			if fits.is_empty() and HOLDS.keys().any(func(k: String) -> bool: return k in at) and sort not in ["shop", "woods", "below"]: # wherever else somebody might really have left one
+				fits = _fits(left, HOLDS.keys(), func(k: String) -> bool: return l[j] in Loot.ONLY.get(k, []))
+			if fits.is_empty():
+				out[l[j]] = at[j % at.size()]
+				continue
+			var much := func(f: Array) -> float: return float(load.get(f, 0)) / left[f[0]][f[1]]
+			fits.sort_custom(func(a: Array, b: Array) -> bool: return much.call(a) < much.call(b) if much.call(a) != much.call(b) else _turn(l[j] + str(a)) < _turn(l[j] + str(b)))
+			if not G.finds.has(l[j]): load[fits[0]] = int(load.get(fits[0], 0)) + 1
+			out[l[j]] = fits[0][0]
+	return out
+
+
+## What he hasn't been through yet, so that nothing he's missing is only ever somewhere he's already looked.
+static func _left() -> Dictionary:
+	var l := HOLDS.duplicate(true)
+	for k: String in G.looked:
+		if not k.begins_with("got_"): continue
+		var b := k.split("_") # got, place, x, kind, where
+		if b.size() > 4 and b[2] == "x" and l.has(b[1]) and l[b[1]].has(b[3]): l[b[1]][b[3]] -= 1
+	return l
+
+
+static func _fits(left: Dictionary, places: Array, ok: Callable) -> Array:
+	var l: Array = []
+	for key: String in places:
+		if left.has(key):
+			for k: String in left[key]:
+				if left[key][k] > 0 and ok.call(k): l.append([key, k])
+	return l
 
 
 ## What a thing on Mom's chart costs here. The same prices, on different things. Food's always one, and something's always a bargain.
@@ -156,6 +216,11 @@ static func _all_there(g: Game) -> void:
 	var ps: Array = ["basement", "pudding", "farm", "east", "mall", "hill", "bunker", "lake", "fair", "under", "con", "ship", "home", "moon", "zib"].map(func(k: String) -> Place: return g.get_place(k))
 	var short := {}
 	var odd := {}
+	var many := 0
+	var none := 0
+	var boxes := 0
+	var first: Variant = G.flags.get("first_finds")
+	G.flags["first_finds"] = true
 	for n in 60:
 		begin(2000 + n)
 		var got := {}
@@ -164,12 +229,40 @@ static func _all_there(g: Game) -> void:
 				if p.things[id].has("kind") and Loot.KINDS.has(p.things[id].kind):
 					var l := Loot.inside(p, id)
 					if l.any(func(k: String) -> bool: return Loot.FINDS.has(k) and k not in Loot.pool(p, id)): odd[id] = l
+					many += l.size()
+					none += int(l.is_empty())
+					boxes += 1
 					if l.size() > 5: push_error("ROBOT FAILED %d things in one drawer: %s %s" % [l.size(), p.key, id])
 					for k: String in l: got[k] = 1
 		for k: String in Loot.FINDS:
 			if not got.has(k): short[k] = int(short.get(k, 0)) + 1
 	if not short.is_empty(): push_error("ROBOT FAILED not in every town: %s" % [short])
 	if not odd.is_empty(): push_error("ROBOT FAILED things that don't belong where they are: %s" % [odd])
+	print("%.2f things in a drawer, and %d in 100 of them empty" % [float(many) / boxes, none * 100 / boxes])
+	if many > boxes * 0.75 or none < boxes * 0.4 or none > boxes * 0.75: push_error("ROBOT FAILED there's too much in the drawers, or too little") # he said there was far too much
+	var looked := G.looked
+	var finds := G.finds
+	for n in 20: # a game that's half played, with some of everything found and some of the drawers empty
+		G.looked = {}
+		G.finds = {}
+		for k: String in Loot.FINDS:
+			if rand_from_seed(("%s%d" % [k, n]).hash())[0] % 2: G.finds[k] = 1
+		for p: Place in ps:
+			for id: String in p.things.keys().filter(func(x: String) -> bool: return x.begins_with("x_")).slice(1):
+				if rand_from_seed(("%s%s%d" % [p.key, id, n]).hash())[0] % 2: G.looked["got_%s_%s" % [p.key, id]] = 1
+		begin(3000 + n)
+		var got := {}
+		for p: Place in ps:
+			for id: String in p.things:
+				if Loot.full(p, id) and Loot.KINDS.has(p.things[id].kind):
+					for k: String in Loot.inside(p, id): got[k] = 1
+		for k: String in Loot.FINDS:
+			if not G.finds.has(k) and not got.has(k): push_error("ROBOT FAILED %s is only where he's already looked" % k)
+	G.looked = looked
+	G.finds = finds
+	_sure = {}
+	if first == null: G.flags.erase("first_finds")
+	else: G.flags["first_finds"] = first
 	if "--count" in OS.get_cmdline_user_args():
 		for p: Place in ps:
 			var c := {}

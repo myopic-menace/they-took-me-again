@@ -102,6 +102,7 @@ func _ready() -> void:
 	await sneaking()
 	await photos()
 	await bus()
+	await bars()
 	await saving()
 	await several()
 	await game_night()
@@ -750,7 +751,7 @@ func pausing() -> void:
 	var had: int = many.call()
 	var drawer := ""
 	for id: String in g.place.things:
-		if g.place.things[id].has("kind") and Loot.full(g.place, id): drawer = id
+		if g.place.things[id].has("kind") and Loot.full(g.place, id) and not Loot.inside(g.place, id).is_empty(): drawer = id
 	if drawer != "":
 		var list := Loot.inside(g.place, drawer)
 		g.story._rummage(drawer)
@@ -992,6 +993,22 @@ func photos() -> void:
 	await there.call(Vector3(39.0, 0, 51.5))
 	check("duckpond" in G.photos, "the pond counts from the far side")
 	check("mailbox" in g.story.still_odd() and "pond" not in g.story.still_odd(), "a wrong one says what's left to try")
+
+
+## The bars are bars. A game that was saved in there, from before they were, comes back outside them.
+func bars() -> void:
+	await jump("photos")
+	g.norb.position = Vector3(84.6, 0, 32.4)
+	stick(Vector2(0.7, -0.7)) # north
+	await frames(60)
+	stick(Vector2(-0.7, -0.7))
+	await frames(60)
+	stick(Vector2.ZERO)
+	check(g.norb.position.z > 31.0, "he can't walk through the bars: %s" % g.norb.position)
+	G.stood = ["pudding", "photos", 85.0, 29.0, 0.0]
+	await g.go("pudding", Vector3(85.0, 0, 29.0))
+	var way: PackedVector3Array = g.place.path(g.norb.position, g.place.spots.copshop)
+	check(g.norb.position.z > 31.0 and way[-1].distance_to(g.place.spots.copshop) < 1.0, "and nobody comes back inside them")
 
 
 ## The bus says which stop he wants, and starts there.

@@ -340,7 +340,8 @@ static func _sheriff(p: Place) -> void:
 	p.put("poster", 81.4, 26.08, 0, {"c": "d8ceb0", "t": "WANTED\nA NAP", "px": 0.16, "tc": "3a2a20"}, u("wanted", "Wanted poster", "\"WANTED: A MAN.\" The Sheriff drew it himself. He's had four calls. All about me."))
 	p.put("counter", 82.3, 26.5, 0, {"on": "coffee"}, u("copcoffee", "Coffee", "Decaf, made at 6:05 this morning. By 6:10 they'd done all the crime."))
 	for i in 4:
-		p.put("cellbars", 83.5 + i, 31.0, 0)
+		p.put("cellbars", 83.5 + i, 31.0, 0, {}, u("celldoor", "Cell door", "Locked. There's a bed in there, with a PILLOW. That's nicer than mine.") if i == 1 else {})
+	p.pens.append({"in": Rect2(83, 26, 4, 5.1), "out": Vector3(85.0, 0, 32.4), "shut": true}) # a save from when anybody could walk in
 	p.put("bed", 86.2, 27.6, 0, {"c": "6a6a6a"})
 	p.put("toilet", 83.8, 26.6, 0)
 	p.put("tube", 80.0, 30.5, 0, {}, {"free": true})
