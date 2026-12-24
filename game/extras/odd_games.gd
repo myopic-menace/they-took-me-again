@@ -15,7 +15,7 @@ class Couch extends Mini:
 		"straight": {"rooms": [[1, 5, 14, 4], [15, 4, 3, 3], [15, 6, 6, 2], [18, 2, 11, 11], [15, 5, 3, 3]], "in": [], "from": [3.4, 7.0, 0.0], "to": [23, 4, 5, 7], "par": 26.0},
 		"ell": {"rooms": [[1, 2, 17, 3], [15, 2, 3, 11], [15, 10, 14, 3], [23, 4, 6, 9]], "in": [["plant", 16.5, 12.4]], "from": [3.0, 3.5, 0.0], "to": [24, 5, 4, 6], "par": 32.0},
 		"ess": {"rooms": [[1, 1, 9, 4], [8, 1, 3, 8], [8, 6, 13, 3], [18, 6, 3, 8], [18, 10, 11, 4]], "in": [["vase", 9.0, 8.5]], "from": [3.0, 3.0, 0.0], "to": [24, 10, 5, 4], "par": 34.0},
-		"stairs": {"rooms": [[1, 10, 8, 4], [6, 7, 6, 4], [9, 4, 6, 5], [12, 1, 8, 5], [17, 1, 3, 9], [17, 7, 12, 3], [23, 4, 6, 10]], "in": [["cat", 18.5, 8.5]], "from": [3.8, 12.0, 0.0], "to": [24, 9, 5, 5], "par": 38.0},
+		"stairs": {"rooms": [[1, 10, 8, 4], [6, 7, 6, 4], [9, 4, 6, 5], [12, 1, 8, 5], [17, 1, 3, 9], [17, 7, 12, 3], [23, 4, 6, 10]], "in": [["cat", 18.5, 9.0]], "from": [3.8, 12.0, 0.0], "to": [24, 9, 5, 5], "par": 38.0},
 		"doors": {"rooms": [[1, 1, 8, 13], [9, 2, 1, 3], [10, 1, 8, 13], [18, 10, 1, 3], [19, 1, 10, 13]], "in": [["table", 13.8, 7.5], ["lamp", 11.0, 13.0]], "from": [3.5, 11.0, 90.0], "to": [24, 1, 5, 5], "par": 40.0},
 		"museum": {"rooms": [[1, 1, 28, 13]], "in": [["vase", 7, 3], ["vase", 7, 7], ["vase", 7, 11.5], ["vase", 12, 5], ["vase", 12, 9.5], ["vase", 17, 3], ["vase", 17, 7.2], ["vase", 17, 11.5], ["vase", 22, 5], ["vase", 22, 9.5]], "from": [3.0, 7.5, 90.0], "to": [25, 5, 4, 5], "par": 34.0},
 		"u": {"rooms": [[1, 1, 3, 13], [1, 11, 14, 3], [12, 3, 3, 11], [12, 3, 10, 3], [19, 3, 3, 11], [19, 11, 10, 3], [25, 5, 4, 9]], "in": [], "from": [2.5, 3.2, 90.0], "to": [25, 5, 4, 4], "par": 50.0},
@@ -23,6 +23,7 @@ class Couch extends Mini:
 	const OW := ["My FINGERS!", "That wall wasn't there a second ago.", "It's fine. That's a design FEATURE now.", "PIVOT!", "Left! My left! YOUR left! The COUCH'S left!", "It went IN like this. It has to come OUT like this.", "Was that the couch, or my KNEE?"]
 	var plan := {}
 	var free: Array = []
+	var corners: Array = [] # where a wall sticks out
 	var a := Vector2.ZERO # his end
 	var b := Vector2.ZERO # theirs
 	var mine := true
@@ -45,6 +46,7 @@ class Couch extends Mini:
 			var row: Array = []
 			for x in 30: row.append(plan.rooms.any(func(r: Array) -> bool: return x >= r[0] and x < r[0] + r[2] and y >= r[1] and y < r[1] + r[3]))
 			free.append(row)
+		for y in range(1, 15): for x in range(1, 30): if int(free[y][x]) + int(free[y - 1][x]) + int(free[y][x - 1]) + int(free[y - 1][x - 1]) == 3: corners.append(Vector2(x, y) * C)
 		var at := Vector2(plan.from[0], plan.from[1]) * C
 		var along := Vector2.from_angle(deg_to_rad(plan.from[2]))
 		a = at + along * LONG / 2.0
@@ -115,6 +117,9 @@ class Couch extends Mini:
 			for s: float in [-1.0, 1.0]:
 				var at := (mid + x * HALF.x * (i - 4) / 4.0 + y * HALF.y * s) / C
 				if at.x < 0 or at.y < 0 or at.x >= 30 or at.y >= 15 or not free[int(at.y)][int(at.x)]: return -1
+		for k: Vector2 in corners: # the corner of a wall can get in between those
+			var d := k - mid
+			if absf(d.dot(x)) < HALF.x and absf(d.dot(y)) < HALF.y: return -1
 		for i: int in bits:
 			var d := Vector2(plan["in"][i][1], plan["in"][i][2]) * C - mid
 			var l := Vector2(maxf(absf(d.dot(x)) - HALF.x, 0.0), maxf(absf(d.dot(y)) - HALF.y, 0.0))
