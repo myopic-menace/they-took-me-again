@@ -952,7 +952,7 @@ func locks() -> void:
 	for id: String in Keys.LOCKS:
 		var q: Dictionary = Keys.LOCKS[id]
 		if not q.has("hours"): continue
-		G.items.erase(q.key)
+		G.items.erase(q.get("key", ""))
 		Extras.box("keys").clear()
 		var mid := Vector3((q["in"] as Rect2).get_center().x, 0, (q["in"] as Rect2).get_center().y)
 		var shut := func() -> bool: return g.place.doors.any(func(d: Dictionary) -> bool: return d.id == id and d.lock != "")
@@ -964,7 +964,12 @@ func locks() -> void:
 		await g.go(q.place, mid) # a save in there, at an hour when it's shut
 		await frames(90)
 		check(not shut.call(), "nor when he comes back in there")
-		g.norb.position = g.place.nearest_free(g.place.things[q.at[0]].at)
+		g.norb.position = g.place.nearest_free(g.place.spots.values()[0])
+		if q.has("empty"): # once they've all gone home
+			for who: String in g.place.folk.keys():
+				if (q["in"] as Rect2).has_point(Vector2(g.place.folk[who].position.x, g.place.folk[who].position.z)):
+					g.place.folk[who].set_meta("away", true) # that's how somebody's at home: they're under the floor
+					g.place.folk[who].position.y = -40.0
 		await frames(90)
 		check(shut.call() and Keys.closed(id), "but it does once he's gone")
 		g.set_hour(float(q.hours[1]) + 0.5, true)

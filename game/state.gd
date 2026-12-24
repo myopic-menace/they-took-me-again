@@ -27,6 +27,10 @@ const ITEMS := {
 	"libkey": ["Library key", "It was in a rock. It's due back in 1997."],
 	"boothkey": ["Projection booth key", "It smells of corn. Just corn. No pop."],
 	"transkey": ["Transmitter room key", "It hums. It's humming the ACCORDION one."],
+	"barnkey": ["Circuit Barn key", "It was by the dish. It gets a better signal there."],
+	"lylekey": ["Barber shop key", "There's one hair on it. It's not mine. I CHECKED."],
+	"washkey": ["Laundry key", "It's very clean."],
+	"comickey": ["Comic shop key", "It's in a little plastic bag. With a little board behind it."],
 }
 const CLUES := {
 	"signal": ["The voice on the radio", "Someone out there asked: \"IS HUMAN REAL?\""],
