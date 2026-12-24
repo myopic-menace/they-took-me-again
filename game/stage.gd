@@ -24,6 +24,7 @@ var _hour := -1.0
 var screen: ColorRect
 var ink := 0.0 # how black and white it is
 var rain := 0.0
+var cloud := 0.0 # how much of the sun the weather has taken
 var glitch := 0.0 # how unfinished it is
 
 
@@ -186,6 +187,10 @@ func light(hour: float) -> void:
 		sun.light_energy = 0.5 + up * 1.15
 		env.ambient_light_color = Color("a8b4c8").lerp(Color("a08aa0"), low)
 		env.ambient_light_energy = 0.6 + up * 0.3
+		sun.light_energy *= 1.0 - 0.86 * cloud
+		env.ambient_light_energy *= 1.0 - 0.12 * cloud
+		env.ambient_light_color = env.ambient_light_color.lerp(Color("8a9cb8"), cloud * 0.7)
+		up *= 1.0 - 0.45 * cloud # and the street lamps come on
 	else:
 		sun.rotation_degrees = Vector3(-46, -25, 0)
 		sun.light_color = Color("8aa6e0")
@@ -202,7 +207,7 @@ func light(hour: float) -> void:
 func gloom() -> float:
 	if place == null or place.key in ["noir", "moon"]:
 		return 0.0
-	return 0.0 if sun.visible and sun.light_energy > 0.7 and place.inside < 0 else 2.0
+	return 0.0 if sun.visible and sun.light_energy > 0.7 * (1.0 - 0.86 * cloud) and place.inside < 0 else 2.0
 
 
 func _lamps(on: float) -> void:

@@ -153,7 +153,7 @@ func menus() -> void:
 	await press(JOY_BUTTON_DPAD_DOWN)
 	await press(JOY_BUTTON_A)
 	check(page().head == "SETTINGS", "settings open")
-	for i in 3:
+	for i in 2:
 		await press(JOY_BUTTON_DPAD_DOWN)
 	var was: int = Settings.pixels
 	await press(JOY_BUTTON_DPAD_RIGHT)
@@ -203,7 +203,7 @@ func paintings() -> void:
 	for id: String in Story.ODDITIES:
 		check(Photos.REPLIES.has(id), "what the forum says about " + id)
 	for who: String in Photos.SAYS:
-		check(ResourceLoader.exists("res://voices/%s.ogg" % Sound.voice_key(who, Photos.SAYS[who])), who + "'s words to the camera")
+		check(Photos.SAYS[who] == "" or Cast.LOOKS.has(who), who + " can be photographed")
 	var im := Image.create(200, 160, false, Image.FORMAT_RGB8)
 	Photos.keep(im, "duckpond")
 	check(Photos.tex("duckpond") != null, "a photo is kept")
@@ -216,7 +216,7 @@ func paintings() -> void:
 	for id: String in Prints.LIST:
 		var q: Array = Prints.LIST[id]
 		check(ResourceLoader.exists("res://art/%s.webp" % id), "the picture of " + id)
-		check(ResourceLoader.exists("res://voices/%s.ogg" % Sound.voice_key("Norb", q[6])), "his words about " + id)
+		check(q[6] != "", "his words about " + id)
 		check(Prints.rough(id) != "", "where to look for " + id)
 	for who: String in Art.FACES:
 		check(Art.face(who, Cast.look(who)) != null, "the face of " + who)

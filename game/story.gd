@@ -45,7 +45,7 @@ func _init() -> void:
 
 func _all() -> void:
 	wed = Wednesday.new(self)
-	var parts := [[1, _one()], [2, _two()], [3, _three() + wed.steps()], [4, _four()], [5, _five()], [6, _six()], [7, Zibs.new(self).steps()], [7, Mayor.new(self).steps()], [7, Moms.new(self).steps()], [7, School.new(self).steps()], [7, Flock.new(self).steps()], [7, Plant.new(self).steps()], [7, Lint.new(self).steps()], [7, Noir.new(self).steps()], [7, Sim.new(self).steps()], [7, Hair.new(self).steps()], [7, Decaf.new(self).steps()], [7, Quest.new(self).steps()], [7, Heist.new(self).steps()], [7, Tuesday.new(self).steps()], [7, Ohio.new(self).steps()], [7, Court.new(self).steps()]]
+	var parts := [[1, _one()], [2, _two()], [3, _three() + wed.steps()], [4, _four()], [5, _five()], [6, _six()], [7, Zibs.new(self).steps()], [7, Mayor.new(self).steps()], [7, Moms.new(self).steps()], [7, School.new(self).steps()], [7, Flock.new(self).steps()], [7, Plant.new(self).steps()], [7, Lint.new(self).steps()], [7, Noir.new(self).steps()], [7, Sim.new(self).steps()], [7, Hair.new(self).steps()], [7, Decaf.new(self).steps()], [7, Quest.new(self).steps()], [7, Heist.new(self).steps()], [7, Tuesday.new(self).steps()], [7, Ohio.new(self).steps()], [7, Court.new(self).steps()], [7, Study.new(self).steps()]]
 	for l: Array in parts:
 		for q: Dictionary in l[1]:
 			q["ch"] = 7 if q.id == "after" else l[0]
@@ -169,7 +169,8 @@ func _enter(fresh := false) -> void:
 			now.hour = float(G.flags.resume_hour)
 			G.flags.erase("resume_hour")
 		now.place = home
-		now.spot = "gulp" if home == "pudding" else _door_of(home)
+		now.spot = str(G.flags.get("resume_spot", "gulp")) if home == "pudding" else _door_of(home)
+		G.flags.erase("resume_spot")
 	G.hero = now.get("hero", "Norb")
 	var s := now
 	var had := G.chapter
@@ -206,9 +207,13 @@ func _enter(fresh := false) -> void:
 		G.flags["hurry_tip"] = true
 		g.ui.toast("Tired of walking?", "Open the map (%s), then press %s to skip straight to where you're going." % [Controls.key("map"), Controls.key("use")], UI.GREEN)
 	if G.chapter > had and had > 0 and G.did("files"):
+		var just_in: Array = []
 		for c: Dictionary in Cases.LIST:
-			if int(c.get("from", 1)) == G.chapter:
-				g.ui.toast("New case: " + c.title, c.lead, UI.AMBER)
+			if int(c.get("from", 1)) == G.chapter: just_in.append(c)
+		if just_in.size() < 3:
+			for c: Dictionary in just_in: g.ui.toast("New case: " + c.title, c.lead, UI.AMBER)
+		else: # nobody reads a dozen of them, one on top of the other
+			g.ui.toast("%d new cases" % just_in.size(), "\"%s\", \"%s\", and more. They're in The Files (%s), for whenever you like." % [just_in[0].title, just_in[1].title, Controls.key("board")], UI.AMBER)
 		for q: Dictionary in OnAir.SHOWS:
 			if int(q.from) == G.chapter and not q.has("place"):
 				g.ui.toast("The Basement Hour", "A new show's ready: \"%s\". Use the radio rig, any time." % q.title, Color("ff8a7a"))
@@ -344,6 +349,7 @@ func use(id: String) -> void:
 		"radio":
 			await OnAir.rig(self)
 		"redphone": await Tips.answer(self)
+		"exmat": await Study.stand(self)
 		_ when id.begins_with("so_"): await Stakeout.sit(self, id)
 		_ when id.begins_with("nt_"): await Notices.use(self, id)
 		"campfire":
@@ -547,11 +553,14 @@ func _case(k: String) -> void:
 			G.save()
 			return
 		G.cases[k] = n + 1
-		if Cases.clues(k).y > 0:
+		if Cases.clues(k).y > 0 and not s.has("beam"):
 			g.ui.toast("%s: %s" % [c.title, Cases.tally(k)], "That's all of them. Time to name names." if n + 1 == c.stops.size() else "", UI.AMBER)
 		if s.has("cast"):
 			people(G.place)
 		if s.has("story"): # it is somebody else's turn for a while
+			if s.has("beam"): # they come and get him
+				await g.taken()
+				G.flags["resume_spot"] = "exmat"
 			if steps[index(s.story)].has("aside"): await go_aside(s.story)
 			else:
 				G.step = index(s.story)
@@ -568,9 +577,6 @@ func _case(k: String) -> void:
 	await _case_talk(c.talk)
 	g.lock()
 	var by := (c.at as String).substr(1) if (c.at as String).begins_with("@") else "Norb"
-	if g._robot: # it never gets one wrong, so it only checks the words are there
-		for w: String in c.wrong:
-			g._robot.check_voice(by, w)
 	while true:
 		right = c.right
 		var i := await g.ask(c.q)
@@ -845,6 +851,7 @@ func verb(id: String) -> String:
 		"campfire": return "Toast a marshmallow"
 		"wpudmic": return "Look at the microphone" if OnAir.next("hill").is_empty() else "Go on the air. For real."
 		"cork": return "Look at The Board"
+		"exmat": return "Stand on the mat"
 		"cabinet": return "Open the case files"
 		"chart": return "Look at Mom's chart"
 		"toss": return "Hat a gnome"
@@ -1141,6 +1148,7 @@ func people(p: String) -> void:
 	if p == "pudding":
 		Mayor.square(pl)
 		Mayor.sign_(pl)
+		Study.furnish(pl)
 	if p == "basement":
 		Chores.furnish(pl)
 		Photos.line(pl)
@@ -1215,10 +1223,21 @@ const CHATS := {
 
 
 func _chat(who: String) -> void:
+	var wx := g.weather.small_talk(who)
+	if wx.is_empty() and G.hero == "Norb": wx = Gossip.next(who)
+	if not wx.is_empty():
+		g.face(g.place.folk[who], g.norb)
+		await g.talk(wx)
+		return
 	if Life.WHO.has(who):
 		await g.life.chat(who)
 		return
 	g.face(g.place.folk[who], g.norb)
+	if who == "Regular Steve" and Study.gossip() >= 0: # word gets back
+		var k := Study.gossip()
+		G.looked["heard_%d" % k] = 1
+		await g.talk(Study.HEARD[k])
+		return
 	var all: Array = CHATS.get(who, [["..."]])
 	var ch := clampi(chapter() - 1, 0, all.size() - 1)
 	var l: Array = all[ch]

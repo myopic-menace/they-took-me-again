@@ -351,7 +351,7 @@ func _heat(text: String) -> float:
 
 
 ## Hats that need his whole head, not just the top of it.
-const NO_ROOM := ["fishbowl", "cow", "santa", "nightcap", "wigfedora", "lampshade", "colander"]
+const NO_ROOM := ["fishbowl", "cow", "santa", "nightcap", "wigfedora", "lampshade", "colander", "duckfedora"]
 
 
 func _hat_shot() -> void:

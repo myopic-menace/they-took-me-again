@@ -22,8 +22,11 @@ var lines := 0
 var aim := ""
 var shots := 0
 var walked := 0
-var on_case := "" # how much there is to each case: steps walked, doors and buses, words heard
+var on_case := "" # how much there is to each case: steps walked, doors and buses, words read
 var toll := [0.0, 0, 0]
+var pace := false # --pace says how long each step of the story takes somebody who reads every line
+var pace_of := ""
+var spent := [0.0, 0.0, 0] # seconds of reading, metres walked, lines
 var was_at := Vector3.ZERO
 var was_in := ""
 
@@ -33,6 +36,8 @@ func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--until="):
 			until = a.get_slice("=", 1)
+		if a == "--pace":
+			pace = true
 		if a == "--cases":
 			cases = true
 		if a.begins_with("--case="):
@@ -54,6 +59,8 @@ func _ready() -> void:
 		if a == "--again": # every mission, from its page in The Files, a second time
 			over = true
 			_again.call_deferred()
+		if a == "--weather": # all of it, everywhere, and what everybody says about it
+			_weather.call_deferred()
 		if a == "--web": # the whole internet
 			_web.call_deferred()
 		if a == "--dreams": # every dream
@@ -102,11 +109,12 @@ func snap(what: String) -> void:
 	shots += 1
 
 
-## Every spoken line should have its recording.
-func check_voice(who: String, words: String) -> void:
+## How much there is to read, and how long that takes.
+func count(words: String) -> void:
 	toll[2] += words.split(" ").size()
-	if who != "Goose" and words.trim_prefix("...") != "" and not FileAccess.file_exists("res://voices/%s.ogg" % Sound.voice_key(who, words)) and not ResourceLoader.exists("res://voices/%s.ogg" % Sound.voice_key(who, words)):
-		print("NO VOICE ", who, " | ", words)
+	if pace:
+		spent[0] += words.length() * 0.06
+		spent[2] += 1
 
 
 func fail(why: String) -> void:
@@ -283,6 +291,46 @@ func _fumble() -> void:
 	Game.leave()
 
 
+## Every kind of weather in every place that has any.
+func _weather() -> void:
+	set_process(false)
+	while g.busy > 0 or g.place == null: await get_tree().process_frame
+	for q: Array in Gossip.LIST: # and what everybody says about the rest of it
+		if Cases.find(q[1]).is_empty() or not (Cast.look(q[0]) as Dictionary).size() > 0: fail("gossip about " + q[1])
+		await g.talk(q[2])
+	G.cases["forecast"] = -1
+	for kind: String in ["rain", "storm", "fog", "nuggets"]:
+		var said := 0
+		for where: String in Weather.PLACES:
+			Weather.force = kind
+			await g.go(where, (Places.make(where).spots.values() as Array)[0], 45.0, true)
+			for i in 330: await get_tree().process_frame # eleven seconds
+			if g.weather.kind != kind or g.weather.amount < 0.9:
+				fail("no %s in %s" % [kind, where])
+				return
+			var up := g.place.folk.values().filter(func(p: Person) -> bool: return p.has_node("brolly")).size()
+			if kind == "rain" and where == "pudding" and (up == 0 or not g.norb._head.has_node("bag")):
+				fail("nobody minds the rain in %s" % where)
+				return
+			Weather.force = ""
+			G.special = "none" # and it stops
+			for i in 240: await get_tree().process_frame
+			G.special = ""
+			if g.weather.kind != "":
+				fail("the %s in %s won't stop" % [kind, where])
+				return
+		g.weather.kind = kind
+		g.weather.amount = 1.0
+		for who: String in Weather.TALK[kind]:
+			await g.talk(Weather.TALK[kind][who])
+			said += 1
+		g.weather.amount = 0.0
+		g.weather.kind = ""
+		print("WEATHER ", kind, " ", said)
+	print("ROBOT DONE")
+	Game.leave()
+
+
 ## Every mission he's finished, played over.
 func _again() -> void:
 	while g.story.now.get("id", "") != "after" or g.busy > 0: await get_tree().process_frame
@@ -305,6 +353,11 @@ func _again() -> void:
 	if n != Story.ASIDES.size():
 		fail("only %d missions" % n)
 		return
+	G.cases["tenth"] = -1
+	for k in 4: # and four goes on the mat
+		await Study.stand(g.story)
+		while G.flags.has("resume") or g.busy > 0 or g.story.now.id != "after": await get_tree().process_frame
+		print("MAT ", k, " ", G.place)
 	print("ROBOT DONE")
 	Game.leave()
 
@@ -313,13 +366,9 @@ func _again() -> void:
 func _air() -> void:
 	set_process(false)
 	G.flags["heard"] = true
-	for k: String in ["deadair", "squeeze"]:
+	for k: String in ["deadair", "squeeze", "forecast"]:
 		G.cases[k] = -1
 	for s: Dictionary in OnAir.SHOWS:
-		for c: Dictionary in s.calls:
-			for a: Array in c.get("a", []):
-				for l: Array in a[1]:
-					check_voice(l[0], l[1])
 		if s.has("place"):
 			await g.go("hill", "booth")
 			g.ui.fade(0.0, 0.0)
@@ -356,8 +405,6 @@ func _life() -> void:
 		g.ui.fade(0.0, 0.0)
 		for c: Dictionary in g.life.crew.duplicate():
 			g.norb.position = p.nearest_free(c.p.position + Vector3(0.8, 0, 0.8))
-			for l: String in Life.PASSING.get(c.who, []):
-				check_voice(c.who, l)
 			for i in Life.TALKS[c.who].size() if film == "" else 0:
 				await g.life.chat(c.who)
 		for c: Dictionary in g.life.crew if film != "" else []:
@@ -450,7 +497,6 @@ func _dreams(only_one := "") -> void:
 	for d: Dictionary in Dreams.LIST:
 		if only_one not in ["", d.id]:
 			continue
-		check_voice("Norb", d.wake)
 		await g.go("basement", "room")
 		await Dreams.sleep(g.story, d.id)
 		await seen("dream " + d.id)
@@ -478,8 +524,6 @@ func _tips() -> void:
 	G.cases["knock"] = -1
 	G.flags["case_knock"] = true
 	G.owned.append("operator") # it's a good moment, but it isn't what this is about
-	for l: String in Tips.HELLOS + Tips.DONE: check_voice("Norb", l)
-	for c: Array in Tips.CULPRITS: check_voice("Norb", c[1])
 	for q: Array in Tips.LIST:
 		await g.go("basement", "room")
 		g.ui.fade(0.0, 0.0)
@@ -579,9 +623,16 @@ func _process(dt: float) -> void:
 	var id: String = g.story.now.id
 	if g.norb:
 		if G.place != was_in: toll[1] += 1
-		elif g.busy == 0: toll[0] += minf(2.0, was_at.distance_to(g.norb.position))
+		elif g.busy == 0:
+			toll[0] += minf(2.0, was_at.distance_to(g.norb.position))
+			spent[1] += minf(2.0, was_at.distance_to(g.norb.position))
 		was_in = G.place
 		was_at = g.norb.position
+	if pace and id != pace_of:
+		if pace_of != "":
+			print("PACE %s: %d s of reading in %d lines, %d m walked" % [pace_of, spent[0], spent[2], spent[1]])
+		pace_of = id
+		spent = [0.0, 0.0, 0]
 	if on_case != "" and int(G.cases.get(on_case, 0)) < 0:
 		print("TOLL %s: walked %d, %d changes of place, %d words" % [on_case, toll[0], toll[1], toll[2]])
 		on_case = ""

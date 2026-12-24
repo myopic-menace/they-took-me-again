@@ -405,7 +405,6 @@ class Boat extends Mini:
 	var said_t := 0.0
 
 	func auto() -> void:
-		for l: Array in Plant.SONG: Game.me._robot.check_voice(l[0], l[1])
 		end()
 
 	func mid(y: float) -> float: # where the river goes
@@ -423,9 +422,7 @@ class Boat extends Mini:
 			x = mid(0.0) + signf(x - mid(0.0)) * bank
 			if shake <= 0.0: bump("That's the SIDE! That's not batter, that's PIPE!")
 		var n := int(t / LEN * Plant.SONG.size())
-		if n != line and n < Plant.SONG.size():
-			line = n
-			Sound.voice(Plant.SONG[n][0], Plant.SONG[n][1])
+		if n < Plant.SONG.size(): line = n
 		next -= dt
 		if next <= 0.0 and t < LEN - 2.5:
 			next = maxf(0.62, 1.15 - t * 0.016)
@@ -440,7 +437,6 @@ class Boat extends Mini:
 				else: bump({"lump": "Lump! It's a LUMP!", "spoon": "Who left a SPOON in here?", "duck": "It's a duck. He's fine. He's CRISPY."}[q[0]])
 		things = things.filter(func(q: Array) -> bool: return q[2] > -160.0)
 		if t >= LEN:
-			Sound.stop_voice()
 			end(clampf(1.0 - spill * 0.1, 0.2, 1.0), 0.4)
 
 	func bump(w: String) -> void:

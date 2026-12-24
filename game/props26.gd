@@ -151,6 +151,30 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 			m.soft(v(0, 0.16, 0), v(1.7, 0.16, 0.7), 0.06, Color("e8e4d8"), 15).ball(v(0.1, 0.235, 0), v(0.34, 0.02, 0.26), Color("c8c0a8"), 15)
 			for i in 9: m.bar(v(-0.1 + (i * 37 % 10) * 0.05, 0.255, -0.15 + i * 0.035), v(0.0 + (i * 37 % 10) * 0.05, 0.26, -0.13 + i * 0.035), 0.005, Color("c58a4a"))
 			m.at(v(0.55, 0.55, 0.45), v(0, 0, -8)).box(v(0, 0, 0), v(0.3, 0.2, 0.01), Color("e8d060")).say(v(0, 0, 0.008), v(0, 0, 0), "EXHIBIT A", 0.07, BLACK).at()
+		"skycam": # it's seen some weather. One sort.
+			m.size = v(0.3, 2.6, 0.3)
+			m.bar(v(0, 0, 0), v(0, 2.5, 0), 0.045, STEEL).box(v(0, 0.05, 0), v(0.34, 0.1, 0.34), Color("8a8a86"), 13)
+			m.at(v(0, 2.5, 0.08), v(38, 0, 0)).box(v(0, 0, 0.08), v(0.2, 0.18, 0.42), Color("e8e4d8")).cyl(v(0, 0, 0), 0.02, 0.02, 0.01, BLACK).box(v(0, 0, 0.3), v(0.13, 0.12, 0.05), BLACK).ball(v(0.07, 0.07, 0.3), v(0.02, 0.02, 0.02), Color("ff4a3a"), 0, 2.0).at()
+			m.box(v(0, 1.5, 0.05), v(0.5, 0.3, 0.02), Color("3a2a6a")).say(v(0, 1.55, 0.065), v(0, 0, 0), "WPUD", 0.13, Color("ffe08a")).say(v(0, 1.42, 0.065), v(0, 0, 0), "SKYCAM 1", 0.09, Color("ffe08a"))
+		"sprinkler":
+			m.size = v(0, 0, 0)
+			m.cyl(v(0, 0, 0), 0.12, 0.08, 0.06, Color("4a8a4a")).cyl(v(0, 0.06, 0), 0.03, 0.03, 0.16, GOLD).bar(v(-0.12, 0.22, 0), v(0.12, 0.22, 0), 0.02, GOLD)
+			m.bar(v(0.1, 0.03, 0), v(0.7, 0.03, -0.5), 0.02, Color("4a8a4a")).bar(v(0.7, 0.03, -0.5), v(1.1, 0.03, -1.4), 0.02, Color("4a8a4a"))
+			for i in 16:
+				var a := i * TAU / 16
+				m.bar(v(cos(a) * 0.3, 0.5, sin(a) * 0.3), v(cos(a) * 0.52, 0.62, sin(a) * 0.52), 0.007, Color("a8d0f0"), 0, 0.3, 3).bar(v(cos(a + 0.2) * 0.8, 0.5, sin(a + 0.2) * 0.8), v(cos(a + 0.2) * 0.95, 0.26, sin(a + 0.2) * 0.95), 0.007, Color("a8d0f0"), 0, 0.3, 3)
+		"wxset": # a whole weather department
+			m.size = v(1.1, 1.3, 0.55)
+			m.box(v(0, 0.36, 0), v(1.1, 0.72, 0.5), Color("6a4a30"), 1).soft(v(0, 1.02, 0), v(0.72, 0.58, 0.46), 0.05, Color("3a3a40"))
+			m.box(v(-0.04, 1.03, 0.225), v(0.52, 0.42, 0.02), Color("7ab88a"), 0, 0.8).box(v(-0.04, 0.92, 0.238), v(0.52, 0.18, 0.01), Color("4a8a3a"), 0, 0.6)
+			for i in 7: m.bar(v(-0.26 + i * 0.07, 1.22, 0.242), v(-0.29 + i * 0.07, 1.0 + (i % 3) * 0.06, 0.242), 0.006, Color("d8f0ff"), 0, 1.4, 3)
+			m.say(v(0, 0.5, 0.26), v(0, 0, 0), "WEATHER", 0.15, Color("ffe08a")).light(v(0, 1.0, 0.7), Color("9affc0"), 0.5, 2.5)
+		"exmat": # somebody's gone to a lot of trouble over the wording
+			m.size = v(0, 0, 0)
+			m.box(v(0, 0.02, 0), v(1.5, 0.04, 1.0), Color("7a5a8a"), 15).box(v(0, 0.035, 0), v(1.36, 0.03, 0.86), Color("c8b0d8"), 15)
+			m.say(v(0, 0.056, -0.2), v(-90, 0, 0), "WELCOME", 0.26, Color("3a2448")).say(v(0, 0.056, 0.16), v(-90, 0, 0), "PLEASE STAND STILL", 0.125, Color("3a2448"))
+			for x: float in [-0.66, 0.66]: m.ball(v(x, 0.05, 0.38), v(0.05, 0.03, 0.05), Color("9affd0"), 0, 1.6)
+			for x: float in [-0.66, 0.66]: m.ball(v(x, 0.05, -0.38), v(0.05, 0.03, 0.05), Color("9affd0"), 0, 1.6)
 		_:
 			m.size = v(1, 1, 1)
 			m.box(v(0, 0.5, 0), v(1, 1, 1), Color.MAGENTA)

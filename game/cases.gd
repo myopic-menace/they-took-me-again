@@ -281,6 +281,19 @@ const LIST := [
 			["Lonesome Lou", "You should see my forearms."], ["Norb", "...Do you even LIKE the accordion?"], ["Lonesome Lou", "Son, I can't stand it."], ["Lonesome Lou", "But there's a lady on Maple who can't sleep without it. So."]],
 		"truth": "There's no record. Lou's been playing it live, by hand, for forty years, so nobody'd have to sit in the quiet.", "end": "There's one request pinned to the desk. \"TUESDAY. 'HAPPY BIRTHDAY'. THE FORTY MINUTE VERSION. N.P.\""},
 
+	{"id": "forecast", "from": 4, "gift": "rainfedora", "title": "Forty Years Of Showers", "lead": "Lonesome Lou's given the same forecast every morning since 1983. \"Showers.\" It's bone dry out there. He's not PREDICTING the weather. He's ORDERING it.",
+		"stops": [
+			{"at": "radio", "place": "basement", "hint": "Listen to the forecast, on the rig in the basement.", "talk": [["Lonesome Lou, radio", "And now the weather. Showers, starting at six. Clearing up by ten past."], ["Norb", "Ten PAST? Nobody knows that. Nobody knows when rain's going to STOP."], ["Norb", "Unless he's the one with his hand on the TAP."]]},
+			{"at": "wxset", "place": "hill", "hint": "WPUD, up on the hill. Studio A. Find out where he keeps the weather.", "talk": [["Norb", "It's a TV. It says \"WEATHER\" on it. It's raining. On the TV."], ["Norb", "I just walked across that parking lot. I'm DRY. So where's THIS?"], ["Norb", "There's a gnome in it. There's a gnome in the corner of the WEATHER."]]},
+			{"at": "skycam", "place": "pudding", "hint": "The picture had a gnome in it. There's only one house with a gnome PROBLEM.", "talk": [["Norb", "\"WPUD SKYCAM 1.\" It's slipped. There's one screw left in it. It's been looking DOWN."], ["Norb", "It's not looking at the sky at all. It's looking at..."]]},
+			{"at": "sprinkler", "place": "pudding", "hint": "See what the camera sees.", "talk": [["Norb", "Every morning, at six. For ten minutes. Then it clears UP."], ["Norb", "Oh, Lou. Oh, LOU."]]}],
+		"at": "@Lonesome Lou", "place": "hill", "hint": "Go and tell Lou. Gently. He's on.", "talk": [["Lonesome Lou", "Shh. I've got ninety seconds, and then it's the weather."], ["Norb", "It's the weather I've come about, Lou."]],
+		"q": ["\"You've got a machine that makes RAIN.\"", "\"It's not the SKY you've been looking at.\"", "\"Who's PAYING you to say showers?\""], "right": 1,
+		"wrong": ["Son, I haven't got a machine that makes COFFEE.", "", "Nobody's paid me since 1991."],
+		"after": [["Norb", "It's a sprinkler, Lou. It's Mrs. Hendershot's sprinkler. It's on a timer."], ["Lonesome Lou", "..."], ["Lonesome Lou", "I called off the Fourth of July, son. ELEVEN times."], ["Norb", "I know."], ["Lonesome Lou", "I've not been outside since '96. I didn't want to get wet."],
+			["Norb", "You could look out of the window."], ["Lonesome Lou", "What window?"], ["Norb", "...Tell you what. I'm out there all the time. I've got a HAT. I could do it."], ["Lonesome Lou", "You'd go outside? Every day? And look UP?"], ["Norb", "I've been doing it for thirty years. Nobody's ever ASKED."]],
+		"truth": "The WPUD weather is one sprinkler. It's been right about that sprinkler for forty years. I do the weather now. I look up, and I say what I see. Nobody can stop me. It's my JOB.", "end": "Lou's got next week's forecast written down already. \"TUESDAY. DRY, INDOORS. BRING A CHAIR. N.P.\""},
+
 	{"id": "hangup", "from": 4, "title": "You Hang Up", "lead": "Two people breathing, on the radio. \"You hang up.\" \"No, you hang up.\" It never stops. It's a CODE. Hang WHAT up?",
 		"stops": [
 			{"at": "steamcar", "place": "hill", "hint": "The signal's coming from the parking spot on WPUD Hill. Take the Number 9.", "talk": [["Norb", "Knock knock. Truth Hounds. Come out with your hands where I can... Oh."], ["Norb", "You're not teenagers."], ["June", "We were when we parked, dear."]], "cast": true},
@@ -429,6 +442,22 @@ const LIST := [
 		"wrong": ["If time had broken, Norbert, I'd have caught up on my reading.", "", "Brad was hit with a ladder five times. If it were his idea, he'd have worn a helmet."],
 		"after": [["Ms. Quill", "Practicing? What on earth for?"], ["Norb", "I don't KNOW. That's why it's a mystery. Who needs to practice saying HELLO?"], ["Ms. Quill", "Some of us are very bad at it."], ["Norb", "...Yeah."], ["Norb", "Did it help?"], ["Ms. Quill", "I think it did, Norbert. I think it helped quite a lot."]],
 		"truth": "Time's fine. It was them. The whole town did the same morning, five days running, off a clipboard. Nobody'll say what it was FOR. I had five perfect chances to be a better person. I used one. That's twenty percent.", "end": "There was a page in the gutter, by one of the crosses. \"FIFTH GO. MUCH BETTER. SHERIFF: STOP SAYING IT EARLY. N.P. MUSTN'T GUESS.\""},
+
+	{"id": "tenth", "from": 3, "gift": "duckfedora", "title": "The Tenth One's Free", "lead": "There's a card in the mailbox. It's got ten little squares on it, and three of them are STAMPED. Eye contact. Small talk. A snack. ...Somebody's keeping COUNT.",
+		"stops": [
+			{"at": "mailbox", "place": "pudding", "hint": "It came in the mail. No stamp. It was STILL WARM.", "talk": [["Norb", "\"FREQUENT GUEST CARD. TEN VISITS, AND THE TENTH ONE'S FREE.\""], ["Norb", "They've got a loyalty program. I've been ABDUCTED, and I've got a LOYALTY program."], ["Norb", "\"TO BOOK: PLEASE STAND ON THE MAT.\" ...What mat?"]]},
+			{"at": "exmat", "place": "pudding", "hint": "There's a mat on the lawn, by my satellite dish. It wasn't there this MORNING.", "talk": [["Norb", "\"WELCOME. PLEASE STAND STILL.\" I'm not going to just STAND here. I've got my DIGNITY."], ["Norb", "...Seven more, though. And then it's FREE."]], "beam": true, "story": "ex_laugh"},
+			{"at": "exmat", "place": "pudding", "hint": "Four stamps. Stand on the mat again.", "talk": [["Norb", "Table for one."]], "beam": true, "story": "ex_wrong"},
+			{"at": "exmat", "place": "pudding", "hint": "Five stamps. Back on the mat.", "talk": [["Norb", "Halfway. I've never been halfway to ANYTHING."]], "beam": true, "story": "ex_door"},
+			{"at": "exmat", "place": "pudding", "hint": "Six stamps. The mat's warm.", "talk": [["Norb", "I wiped my feet. On the mat. Before I stood on it. I don't know how mats WORK."]], "beam": true, "story": "ex_fetch"},
+			{"at": "exmat", "place": "pudding", "hint": "Seven stamps. You know where the mat is.", "talk": [["Norb", "Mrs. Hendershot's watching. I'm just a man, on a MAT, Ida."]], "beam": true, "story": "ex_leave"},
+			{"at": "exmat", "place": "pudding", "hint": "Eight stamps. The mat's got a dent in it now. It's ME.", "talk": [["Norb", "I've brought snacks. Last time, there was only green."]], "beam": true, "story": "ex_hide"},
+			{"at": "exmat", "place": "pudding", "hint": "Nine stamps. The next one's FREE.", "talk": [["Norb", "This is it. Number ten. I've never finished a punch card in my LIFE. The sandwich place closed on purpose."]], "beam": true, "story": "ex_free"}],
+		"at": "pc", "place": "basement", "hint": "Write it up. The world's got a right to KNOW.", "talk": [["Norb", "Ten experiments. I've seen the clipboard. I've HELD the clipboard. I know what they're after."]],
+		"q": ["Our secrets, for the INVASION", "Our tenders", "They just wanted to know what it's LIKE"], "right": 2,
+		"wrong": ["Secrets? They asked me how to leave a BARBECUE.", "He only ate ONE. And he asked to have the bag framed.", ""],
+		"after": [["Norb", "They're not studying our weaknesses. They're studying our DOORS. And our knees. And how you stand in a driveway."], ["Norb", "Nobody goes four light years for THAT. Unless they think it's... good."], ["Norb", "..."], ["Norb", "I'm putting it under \"Threats\". But in PENCIL."]],
+		"truth": "Seven experiments, and one finding. They don't know how we do it, and they'd quite like to. I told them we don't know either. They wrote that down TWICE.", "end": "The card's got an eleventh square. Somebody's drawn it on, by hand. \"TUESDAY. NOT AN EXPERIMENT. N.P.\""},
 
 	{"id": "people", "from": 4, "gift": "wigfedora", "title": "The People V. My Cat", "lead": "They've arrested Commander Biscuits. A forty one pound fish has gone missing from the courthouse, and he was asleep in its box. He's got no alibi. He's got no lawyer. He's got ME.",
 		"stops": [

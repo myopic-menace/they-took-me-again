@@ -33,6 +33,7 @@ void fragment() {
 		vec3 white = vec3(0.62, 0.70, 0.86) * (0.93 + 0.09 * hash(floor(world_at.xz * 28.0)) + 0.05 * hash(floor(world_at.xz * 0.8)));
 		c = mix(c, white, clamp(lie, 0.0, 1.0) * snow);
 	}
+	if (wet > 0.01 && UV2.y < 0.01) c = rained_on(c, int(UV2.x + 0.5));
 	float seen = sight(at);
 	if (world_at.y > 2.62) seen = max(seen, open_sky);
 	if (world_at.y > 500.0) seen = 1.0; // portraits live far above the world
@@ -40,6 +41,11 @@ void fragment() {
 	float grey = dot(c, vec3(0.3, 0.5, 0.2));
 	ALBEDO = mix(vec3(grey), c, 0.35 + 0.65 * seen) * seen;
 	EMISSION = c * UV2.y * seen + flash.rgb * flash.a * 0.35;
+	if (mist > 0.01 && world_at.y < 500.0) {
+		float thick = fogged();
+		ALBEDO *= 1.0 - thick;
+		EMISSION = mix(EMISSION, fog_colour.rgb * (0.35 + 0.65 * seen), thick);
+	}
 	fade_out(ALBEDO, EMISSION);
 	ROUGHNESS = 1.0;
 }

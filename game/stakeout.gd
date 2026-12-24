@@ -214,12 +214,6 @@ static func sit(s: Story, id: String) -> void:
 	g.norb.position = Vector3(q.chair[0], 0, q.chair[1])
 	g.norb.turn(deg_to_rad(q.chair[2]), true)
 	g.norb.pose = "sit"
-	if g._robot:
-		for l: Array in q.log: g._robot.check_voice("Mom" if q.id == "norb" else "Norb", l[1])
-		for l: Array in q.says:
-			g._robot.check_voice("Norb", l[1])
-			g._robot.check_voice("Mom" if q.id == "norb" else q.who, l[2])
-		for l: String in BLINKED + DRY + [PERFECT, ALL_SHUT]: g._robot.check_voice("Norb", l)
 	await s.say("Norb", q.from)
 	g.hush()
 	var lens := Node3D.new() # what the camera follows: a little to one side of them, so there's room for the notebook
@@ -293,7 +287,6 @@ var turn_to := -999.0
 var line := "" # what he's muttering
 var line_t := 0.0
 var saw := 0
-var given := "" # the voice that goes with the notebook
 
 
 func begin() -> void:
@@ -301,7 +294,6 @@ func begin() -> void:
 	p = o.p
 	lens = o.lens
 	home = p.position
-	given = "Mom" if q.id == "norb" else "Norb"
 	aim(1.0)
 
 
@@ -331,7 +323,6 @@ func _input(e: InputEvent) -> void:
 
 ## Enough: what he's seen so far will have to do.
 func _leave_it() -> void:
-	Sound.stop_voice()
 	end(0.5 if saw > 0 else 0.0)
 
 
@@ -363,21 +354,18 @@ func step(dt: float) -> void:
 		saw += 1
 		noted.append([l[0], l[1], true])
 		Sound.play("clue", -12.0)
-		Sound.voice(given, l[1])
 	else:
 		var b: String = BLINKED[(n + saw) % BLINKED.size()]
 		noted.append([l[0], b, false])
 		Sound.play("bonk", -12.0)
-		Sound.voice("Norb", b)
 	line_t = 0.0
-	clock = maxf(3.4, Sound.voice_length() + 1.5) + randf_range(0.0, 0.9)
+	clock = maxf(3.4, 1.6 + noted[-1][1].length() * 0.055) + randf_range(0.0, 0.9)
 	if n >= q.log.size(): clock += 0.6
 
 
 func mutter(s: String) -> void:
 	line = s
 	line_t = 2.2
-	Sound.voice("Norb", s)
 
 
 func _act(a: Dictionary) -> void:

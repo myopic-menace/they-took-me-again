@@ -4,7 +4,6 @@ signal changed
 const PATH := "user://settings.cfg"
 var music := 0.6
 var sound := 0.8
-var voice := 0.9
 var pixels := 2 # screen dots to one drawn dot, on an 800 line screen
 var outlines := true
 var easy := false # experiments and sneaking forgive more
@@ -19,14 +18,14 @@ var claus := false # The Claus File is finished, and there is a hat in it
 func _ready() -> void:
 	var f := ConfigFile.new()
 	if f.load(PATH) == OK:
-		for k: String in ["music", "sound", "voice", "pixels", "outlines", "easy", "full", "claus", "decaf", "decaf_hard", "title", "speed"]:
+		for k: String in ["music", "sound", "pixels", "outlines", "easy", "full", "claus", "decaf", "decaf_hard", "title", "speed"]:
 			set(k, f.get_value("game", k, get(k)))
 	apply()
 
 
 func save() -> void:
 	var f := ConfigFile.new()
-	for k: String in ["music", "sound", "voice", "pixels", "outlines", "easy", "full", "claus", "decaf", "decaf_hard", "title", "speed"]:
+	for k: String in ["music", "sound", "pixels", "outlines", "easy", "full", "claus", "decaf", "decaf_hard", "title", "speed"]:
 		f.set_value("game", k, get(k))
 	f.save(PATH)
 	apply()

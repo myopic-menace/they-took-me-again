@@ -3,7 +3,7 @@
 A comedy adventure for PC and Steam Deck. Norb Plunkett, 34, lives in his mother's basement and investigates
 everything: the pies, the pigeons, the mayor, the tenders. Then the thing he was right about comes and gets him.
 
-Made with Godot 4.8. The look is real 3D, drawn small and shown large. Every object, person, sound, tune and voice
+Made with Godot 4.8. The look is real 3D, drawn small and shown large. Every object, person, sound and tune
 is made by code in this repository; there are no image files.
 
 **Spoilers:** both mysteries are written down in `game/story.gd`, `game/cases.gd` and `docs/story-SPOILERS.md`.
@@ -36,9 +36,11 @@ is made by code in this repository; there are no image files.
 | `game/game.gd` | the game itself: walking, guards, photos, menus, and the verbs the story uses |
 | `game/mini.gd`, `mini2.gd` | small games and full pages: radio, eye contact, bowling, computer, The Board, pockets |
 | `game/ui.gd`, `stage.gd`, `shaders/` | panels and talking; camera, light and the pixel look |
-| `game/sound.gd` | sounds, tunes and voices |
+| `game/sound.gd` | sounds and tunes |
 | `art/src/build_audio.py` | makes every sound and tune |
-| `art/src/build_voices.py` | speaks every line (run it after changing any words) |
+
+Nobody speaks out loud: everything people say is read. Up to 0.35 there were recorded voices; the clips and the script
+that made them are in the git history.
 
 ## Checking it
 

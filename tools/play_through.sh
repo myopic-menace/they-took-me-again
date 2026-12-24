@@ -6,8 +6,8 @@ if [ -n "${1:-}" ]; then RUN=("$PWD/$1"); else RUN=(godot --path game); fi
 part() { # name, options
   local home; home=$(mktemp -d); SECONDS=0
   HOME=$home XDG_DATA_HOME=$home timeout 480 "${RUN[@]}" --headless --fixed-fps 30 -- --robot "${@:2}" > "build/robot-$1.log" 2>&1
-  if grep -q "ROBOT DONE" "build/robot-$1.log" && ! grep -q "SCRIPT ERROR\|NO VOICE\|ROBOT FAILED" "build/robot-$1.log"; then echo "$1: finished in ${SECONDS}s"; else
-    echo "$1: FAILED after ${SECONDS}s"; tail -3 "build/robot-$1.log"; grep -A3 "SCRIPT ERROR\|NO VOICE\|ROBOT FAILED\|STEP" "build/robot-$1.log" | tail -30; return 1; fi
+  if grep -q "ROBOT DONE" "build/robot-$1.log" && ! grep -q "SCRIPT ERROR\|ROBOT FAILED" "build/robot-$1.log"; then echo "$1: finished in ${SECONDS}s"; else
+    echo "$1: FAILED after ${SECONDS}s"; tail -3 "build/robot-$1.log"; grep -A3 "SCRIPT ERROR\|ROBOT FAILED\|STEP" "build/robot-$1.log" | tail -30; return 1; fi
 }
 mkdir -p build
 # One part to a processor, and the longest ones first: all at once, each is so slow that it runs out of time.
@@ -28,6 +28,7 @@ parts=(
   "first --until=sneak1"
   "life --from=after --life"
   "tips --from=after --tips"
+  "weather --from=after --weather"
   "chairs --from=after --chairs"
   "third --from=card --until=arrive"
   "drawers --from=after --loot"
