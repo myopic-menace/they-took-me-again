@@ -928,6 +928,8 @@ func _way(p: String, a: String) -> String:
 	if p == "con" and G.place != "con":
 		p = "home"
 		if G.place == "home": return "contube"
+	if p == "zib" and G.place not in ["zib", "home"]: # down his stairs, on Mild Street
+		p = "home"
 	if G.place in ["hill", "lake", "fair", "school"] and p != G.place:
 		return G.place + "bus"
 	if p in ["hill", "lake", "fair", "school"] and G.place != p: # the same bus as the mall
