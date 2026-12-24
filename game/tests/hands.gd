@@ -93,6 +93,8 @@ func _ready() -> void:
 	paintings()
 	await pausing()
 	await tracks()
+	await clued()
+	parts()
 	await hinted()
 	await small_games()
 	await sneaking()
@@ -400,6 +402,84 @@ func tracks() -> void:
 	await frames(5)
 	check(not g.ui.second and not g.ui.case_box.visible and not Track.choice(), "in the middle of something, that's what he's on")
 	g.story.now.erase("no_cases")
+
+
+## What he's found out is on the page of the case, and beside the names when it's time to say one. A wrong one puts a ring round a clue.
+func clued() -> void:
+	await jump("sheriff")
+	G.flags["files"] = true
+	var c := Cases.find("tenders")
+	G.cases["tenders"] = c.stops.size() - 1
+	G.follow = "tenders"
+	check(Clues.got("tenders").size() == c.stops.size() - 1, "a clue for every stop he's been to, and none for the rest")
+	G.cases["tenders"] = c.stops.size()
+	g.story._case("tenders")
+	for i in 200:
+		if g.ui._asking: break
+		if g.ui.talk.visible: await press(JOY_BUTTON_A)
+		await frames(3)
+	check(g.ui._asking and g.ui.notes.is_visible_in_tree(), "his clues are there when he's asked for a name")
+	await frames(3)
+	check(not g.ui.notes.get_rect().intersects(g.ui.talk.get_rect()) and Rect2(Vector2.ZERO, g.ui.size).encloses(g.ui.notes.get_rect()), "beside the names, not over them")
+	await _think()
+	await press(JOY_BUTTON_DPAD_DOWN)
+	await press(JOY_BUTTON_A)
+	check(not g.ui.notes.visible, "and gone when he's said one")
+	for i in 200:
+		if g.ui._asking: break
+		await press(JOY_BUTTON_A)
+		await frames(3)
+	check(int(G.cases.tenders) == c.stops.size() and g.ui.notes.visible, "a wrong name, and he can look at them again")
+	await _think()
+	await press(JOY_BUTTON_A)
+	await read_on()
+	check(int(G.cases.tenders) == -1 and not g.ui.notes.visible, "the right one closes it")
+	G.cases["golden"] = 2
+	var was := g.story.now
+	g.story.now = {"id": "gt_river"}
+	check(Clues.got("golden").size() == 1, "nothing about a mission till he's back from it")
+	g.story.now = was
+	check(Clues.got("golden").size() == 2, "and then there is")
+	for q: Dictionary in Cases.LIST:
+		if q.has("q"):
+			var bad_ := range(q.stops.size()).filter(func(i: int) -> bool: return Clues.line(q.id, i).length() not in range(8, 111))
+			if not bad_.is_empty() or Clues.tell(q.id) not in range(q.stops.size()): check(false, "%s has a line for each clue, and one that gives it away" % q.id)
+	for k: String in Plus.MIXED:
+		if not Clues.AGAIN.has(k): check(false, "%s has its other clue" % k)
+
+
+## A name isn't taken till he's had time to see it, and that's by the clock on the wall.
+func _think() -> void:
+	var at := Time.get_ticks_msec()
+	while Time.get_ticks_msec() - at < 450: await frames(1)
+
+
+## The main story, quick ones, long ones, and what's closed, each under its own name, and every one of them can be got to.
+func parts() -> void:
+	for c: Dictionary in Cases.LIST:
+		G.cases[c.id] = -1 if Cases.nth(c.id) % 5 == 0 else 1 if Cases.nth(c.id) % 7 == 0 else 0
+	G.cases["last"] = 0
+	G.chapter = 7
+	var f := Cases.Files.new()
+	g.ui.over.add_child(f)
+	var l := f.ids()
+	var heads := f.lines.filter(func(q: Variant) -> bool: return q is String)
+	check(heads.size() == 4 and heads[0] == "MAIN STORY" and heads[3].begins_with("CLOSED"), "four parts to The Files: %s" % [heads])
+	var once := {}
+	for k: String in l: once[k] = true
+	var seen := true
+	for i in range(l.size()) + range(l.size() - 1, -1, -1):
+		f.at_ = i
+		f._turn()
+		seen = seen and f.on_page(i)
+	check(once.size() == l.size() and seen and f.top == 0, "each is there once, and on the page when he's on it")
+	check(Cases.part("ch8") == 0 and Cases.part("pie") == 1 and Cases.part("fedorajob") == 2, "a chapter, a quick one and a long one")
+	var was := g.story.now
+	for q: Array in [["cu_plan", 0], ["fj_crew", 2]]:
+		g.story.now = {"id": q[0], "aside": true}
+		check(Cases.part(Track.STORY) == q[1], "a mission's filed with its case: " + q[0])
+	g.story.now = was
+	f.queue_free()
 
 
 ## The buttons along the bottom: there while they're new, gone once he knows them, and back when he stands about.

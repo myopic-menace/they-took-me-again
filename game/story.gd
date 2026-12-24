@@ -677,7 +677,9 @@ func _case(k: String) -> void:
 		G.cases[k] = n + 1
 		if n == 0: Pace.look_round(self)
 		if Cases.clues(k).y > 0 and not s.has("beam"):
-			g.ui.toast("%s: %s" % [c.title, Cases.tally(k)], "That's all of them. Time to name names." if n + 1 == c.stops.size() else "", UI.AMBER)
+			var words: Array = [] if s.has("story") else [Clues.line(k, n)] # what a mission's going to tell him, he doesn't know yet
+			if n + 1 == c.stops.size(): words.append("That's all of them. Time to name names.")
+			g.ui.toast("%s: %s" % [c.title, Cases.tally(k)], " ".join(words), UI.AMBER)
 		if s.has("cast"):
 			people(G.place)
 		if s.has("story"): # it is somebody else's turn for a while
@@ -703,6 +705,7 @@ func _case(k: String) -> void:
 	var first := true
 	while true:
 		right = c.right
+		if not first or not Clues.from_memory(k): g.ui.note(Clues.got(k), -1 if first else Clues.tell(k))
 		var i := await g.ask(Ways.options(c)) # and there may be one that only he'd think of
 		right = -1
 		if i >= c.q.size():
