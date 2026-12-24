@@ -93,7 +93,7 @@ static func hello(s: Story, who: String) -> bool:
 
 
 static func people(p: Place) -> void:
-	if p.key != "pudding" or G.special != "": return
+	if p.key != "pudding" or G.special != "" or G.hero == OneMore.KID: return
 	for a: Dictionary in ASKS:
 		if int(box().get(a.id, 0)) < 1: continue
 		var o := {"k": int(box().get(a.id + "_a", 0)), "b": int(box().get(a.id + "_b", 0))}
