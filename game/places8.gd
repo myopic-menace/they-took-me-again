@@ -42,7 +42,7 @@ static func _gate(p: Place) -> void:
 	p.block(Vector3(41.1, 0, 47.4), Vector3(0.6, 1, 0.6))
 	p.put("stop", 43.4, 50.0, 0, {}, u("fairbus", "Bus stop"))
 	p.put("bench", 45.8, 49.8, 0)
-	p.put("ticketbooth", 31.6, 47.6, 0, {}, u("fairtickets", "Ticket booth", "\"ADULTS $4. CHILDREN $2. NORBERT: FREE.\" ...Why? What do they WANT?", {"reach": 1.8}))
+	p.put("ticketbooth", 46.6, 46.4, 0, {}, u("fairtickets", "Ticket booth", "\"ADULTS $4. CHILDREN $2. NORBERT: FREE.\" ...Why? What do they WANT?", {"reach": 1.8}))
 	p.put("cornstook", 33.6, 48.0)
 	p.put("cornstook", 42.4, 48.0)
 	p.put("pumpkins", 43.6, 47.4, 0, {}, u("fairpumpkins", "Pumpkins", "One of them's been carved to look like me. It's got better posture."))

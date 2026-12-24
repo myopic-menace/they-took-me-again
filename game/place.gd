@@ -38,6 +38,7 @@ var _tex: Array[ImageTexture] = []
 var _flip := 0
 var _ray := 0
 var _mix := 1.0
+var _trees: Array[Node3D] = []
 var _still: Node3D # props that never move, by the hundred
 var _outdoors: Array = [] # shop signs, which go when their house is opened up
 var _indoors: Array = [] # props under a roof, hidden until their spot has been seen
@@ -150,12 +151,16 @@ func lock(id: String, why: String) -> void:
 
 ## Puts a prop down. Options: id, name, look (makes it something to use), y, free (does not block), s (size).
 func put(kind: String, x: float, z: float, turn := 0.0, o := {}, use := {}) -> Node3D:
+	if kind in ["tree", "pine"] and not use.has("id"): # two on one spot look like a mistake
+		for q: Node3D in _trees:
+			if is_instance_valid(q) and Vector2(q.position.x - x, q.position.z - z).length() < 1.8: return q
 	var n := Kit.prop(kind, o)
 	n.position = Vector3(x, use.get("y", 0.0), z)
 	n.rotation.y = deg_to_rad(turn)
 	if use.has("s"):
 		n.scale = Vector3.ONE * float(use["s"])
 	_still.add_child(n)
+	if kind in ["tree", "pine"]: _trees.append(n)
 	var s: Vector3 = n.get_meta("size")
 	if kind in ["poster", "picture", "clock", "notice", "nowserving", "window", "board", "cork", "phone", "curtain", "eaves", "wreath", "hp_sign", "hp_board", "hp_poster", "jd_plaque", "jd_eagle", "jd_scratch"]:
 		n.set_meta("wall", true)

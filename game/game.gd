@@ -82,13 +82,14 @@ static func norb_look() -> Dictionary:
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
-		if playing:
+		if playing and busy == 0: # in the middle of a scene, the last save is the one to come back to
 			G.save()
 		leave()
 
 
 func _ready() -> void:
 	get_window().window_input.connect(Controls.note) # before any page takes it
+	get_tree().root.add_child.call_deferred(Steady.new()) # the last one in is the first to hear
 	get_tree().auto_accept_quit = false
 	me = self
 	Controls.set_up()
