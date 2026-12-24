@@ -784,6 +784,8 @@ class Computer extends Mini:
 	var did := ""
 	var pick := 0
 	var top := 0
+	var rows := {} # where he was in each of the lists
+	var since := 0.0 # when he opened this one
 	var art: Texture2D # a picture of what's for sale
 	var art_of := ""
 
@@ -895,18 +897,23 @@ class Computer extends Mini:
 			elif answering() and pick > 0: pick -= 1
 			else: roll(-far(e))
 			Sound.play("key", -12.0)
-		elif (e.is_action_pressed("g_right") or e.is_action_pressed("g_next")) and not open:
-			app = (app + 1) % o.apps.size(); row = 0
-			Sound.play("key", -8.0)
-		elif (e.is_action_pressed("g_left") or e.is_action_pressed("g_prev")) and not open:
-			app = (app + o.apps.size() - 1) % o.apps.size(); row = 0
-			Sound.play("key", -8.0)
+		elif e.is_action_pressed("g_next") or (e.is_action_pressed("g_right") and not open): go_to(app + 1)
+		elif e.is_action_pressed("g_prev") or (e.is_action_pressed("g_left") and not open): go_to(app - 1)
 		elif e.is_action_pressed("g_use"):
 			get_viewport().set_input_as_handled()
 			use()
 		elif e.is_action_pressed("g_back"):
 			get_viewport().set_input_as_handled()
 			back()
+		elif e is InputEventMouseMotion: # what the pointer's over is what he's on
+			if answering():
+				for i in items()[row].re.size():
+					if choice(i).has_point(mouse_at(e)): pick = i
+			elif not open:
+				for i in n:
+					if on_page(i) and line(i).has_point(mouse_at(e)):
+						row = i
+						break
 		elif e is InputEventMouseButton and e.pressed:
 			if e.button_index == MOUSE_BUTTON_WHEEL_DOWN:
 				if open: roll(70)
@@ -917,7 +924,7 @@ class Computer extends Mini:
 			elif e.button_index == MOUSE_BUTTON_LEFT:
 				for i in o.apps.size():
 					if tab(i).has_point(mouse_at(e)):
-						app = i; row = 0; open = false
+						go_to(i)
 						return
 				if shut().has_point(mouse_at(e)):
 					back()
@@ -936,10 +943,23 @@ class Computer extends Mini:
 							use()
 							break
 
+	func go_to(i: int) -> void:
+		rows[app] = row
+		app = posmod(i, o.apps.size())
+		row = clampi(int(rows.get(app, 0)), 0, maxi(0, items().size() - 1))
+		open = false
+		Sound.play("key", -8.0)
+
+	func called(i: int) -> String:
+		return o.apps[i][0]
+
 	func use() -> void:
+		if open and t - since < 0.5 and (answering() or items()[row].has("act")): return # a quick second press isn't an answer: he hasn't read it
+		if not open and items().is_empty(): return
 		Sound.play("key", -4.0)
 		if not open:
 			open = true
+			since = t
 			turn_to(0.0)
 			pick = 0
 			G.looked["pc_" + items()[row].title] = true
@@ -1009,12 +1029,12 @@ class Computer extends Mini:
 		draw_rect(s, Color("2f6f74"))
 		bevel(Rect2(s.position + Vector2(4, 4), s.size - Vector2(8, 8)), grey)
 		draw_rect(Rect2(s.position + Vector2(8, 8), Vector2(s.size.x - 16, 28)), Color("23306e"))
-		text(s.position + Vector2(18, 30), str(o.apps[app][0]) + " - Interweb Navigator", 26, Color.WHITE, Kit.pc)
+		text(s.position + Vector2(18, 30), called(app) + " - Interweb Navigator", 26, Color.WHITE, Kit.pc)
 		bevel(shut(), grey)
 		middle(shut().get_center() + Vector2(0, 8), "x", 26, Color.BLACK, Kit.pc)
 		for i in o.apps.size():
 			bevel(tab(i), grey.lightened(0.25) if i == app else grey.darkened(0.08), i == app)
-			middle(tab(i).get_center() + Vector2(0, 8), o.apps[i][0], 26, Color("1a1a22"), Kit.pc)
+			middle(tab(i).get_center() + Vector2(0, 8), called(i), 26, Color("1a1a22"), Kit.pc)
 		body(Rect2(s.position + Vector2(14, 90), s.size - Vector2(28, 132)))
 		var act: bool = open and row < items().size() and items()[row].has("act")
 		text(Vector2(s.position.x + 20, s.end.y - 16), foot(), 24, Color("1a1a22") if not act else Color("a02020"), Kit.pc)
@@ -1022,10 +1042,14 @@ class Computer extends Mini:
 			draw_line(Vector2(s.position.x, y), Vector2(s.end.x, y), Color(0, 0, 0, 0.07), 1)
 
 	func foot() -> String:
-		if answering(): return "%s replies   %s goes back" % [Controls.key("use"), Controls.key("back")]
-		if not open: return "%s/%s switch tabs   %s opens   %s leaves" % [Controls.key("prev"), Controls.key("next"), Controls.key("use"), Controls.key("back")]
+		var more := "There's more   " if open and scroll < deep - 1.0 else ""
+		if answering(): return more + "%s replies   %s goes back" % [Controls.key("use"), Controls.key("back")]
+		if not open: return "%s   %s opens   %s leaves" % [tabs_are(), Controls.key("use"), Controls.key("back")]
 		var it: Dictionary = items()[row]
-		return "%s: %s" % [Controls.key("use"), it.get("do", "SEND")] if it.has("act") else "%s goes back" % Controls.key("back")
+		return more + ("%s: %s   %s goes back" % [Controls.key("use"), it.get("do", "SEND"), Controls.key("back")] if it.has("act") else "%s goes back" % Controls.key("back"))
+
+	func tabs_are() -> String:
+		return "%s and %s switch tabs" % [Controls.key("prev"), Controls.key("next")]
 
 	## He's got a thread open, and he hasn't had his say yet.
 	func answering() -> bool:

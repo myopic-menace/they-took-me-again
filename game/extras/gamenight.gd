@@ -109,7 +109,7 @@ static func measure(id: String, m: Mini) -> float:
 		"mow": return floorf(100.0 * m.cut.size() / m.total()) + (maxf(m.left, 0.0) if m.cut.size() >= m.total() else 0.0)
 		"slice": return maxi(0, m.cut - m.hurt)
 		"still": return snappedf(m.stood, 0.1)
-		"soup": return roundf(m.soup * 100.0)
+		"soup": return roundf(m.soup * 100.0 * minf(m.far, 1.0)) # what he got across with it. Stopping early is no way to win
 		"joust": return m.you
 		"tip": return m.hits
 		"bottle": return m.seq.size() - 1 if m.n > 0 else 0
@@ -143,9 +143,9 @@ static func says(id: String, v: float) -> String:
 
 
 ## What the town does with it: near how good they are, never the same twice.
-static func town(id: String, who: String) -> float:
+static func town(id: String, who: String, level := 1) -> float: # and it goes easy on somebody who does
 	var q: Array = GAMES[id]
-	var v := lerpf(q[3], q[4], clampf(float(WHO[who][0]) + randf_range(-0.38, 0.24), 0.0, 1.0))
+	var v := lerpf(q[3], q[4], clampf(float(WHO[who][0]) + [-0.2, 0.0, 0.08, 0.15][clampi(level, 0, 3)] + randf_range(-0.38, 0.24), 0.0, 1.0))
 	match id:
 		"invaders": return snappedf(v, 100.0)
 		"still": return snappedf(v, 0.1)
@@ -204,7 +204,7 @@ func leave() -> void:
 func _remember() -> void:
 	var p: Dictionary = Settings.party
 	rounds = int(p.get("rounds", 5))
-	for q: Array in p.get("people", [["Norb", 0, _level], ["Mom", 1, 1], ["Sheriff Buckley", 1, 1], ["Wanda", 2, 1]]):
+	for q: Array in p.get("people", [["Norb", 0, _level], ["Sheriff Buckley", 1, 1], ["Dot", 1, 1], ["Mom", 2, 1]]):
 		if WHO.has(q[0]): line_up.append(_one(q[0], int(q[1]), int(q[2])))
 	for k: String in WHO:
 		if line_up.size() < 4 and not line_up.any(func(q: Dictionary) -> bool: return q.who == k): line_up.append(_one(k, 2, 1))
@@ -251,7 +251,7 @@ func _evening() -> void:
 			var q: Dictionary = here[(i + n) % here.size()]
 			var v := 0.0
 			if q.kind == 1:
-				v = town(id, q.who)
+				v = town(id, q.who, people.map(func(p: Dictionary) -> int: return p.level).min())
 				await _page(Pass.new({"who": q, "id": id, "town": v, "best": best}))
 			else:
 				await _page(Pass.new({"who": q, "id": id, "pass": people.size() > 1, "best": best, "mine": record(id)}))

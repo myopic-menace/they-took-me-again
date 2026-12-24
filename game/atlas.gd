@@ -199,7 +199,7 @@ func _here() -> void:
 		var a: Variant = st.target(id) if id != "" else null
 		if a != null:
 			var o := spot(a.x, a.z)
-			var long := 110.0 if id == st.goal_id() else 85.0
+			var long := 110.0
 			taken.append(Rect2(o + Vector2(-17 if o.x + long < sheet.size.x else 17 - long, -17), Vector2(long, 42)))
 	for n: Array in notes(place.key):
 		var s: String = n[2]
@@ -211,10 +211,9 @@ func _here() -> void:
 		q = room_for(q, wide)
 		sheet.draw_rect(Rect2(q + Vector2(-3, -16), Vector2(wide + 6, 21)), Color("e8dcc0", 0.75))
 		sheet.draw_string(Kit.hand, q, s, HORIZONTAL_ALIGNMENT_LEFT, -1, 21, ink)
-	_flag(st.goal_id(), Color("2a7a4a"), "GO HERE")
-	var c := st.case_id()
-	if c != "" and c != st.goal_id():
-		_flag(c, Color("a83028"), "CASE")
+	var c := st.case_id() # what he's tracking is the green one
+	if c != "" and c != st.goal_id(): _flag(st.goal_id(), Color("a83028"), "STORY")
+	_flag(c if c != "" else st.goal_id(), Color("2a7a4a"), "GO HERE")
 	var q := here
 	var r := 11.0 + sin(t * 5.0) * 2.0
 	sheet.draw_line(q + Vector2(-r, -r), q + Vector2(r, r), Color("1a1a1e"), 5)

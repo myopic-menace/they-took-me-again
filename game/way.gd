@@ -40,10 +40,10 @@ static func toward(st: Stage, at: Vector3, straight: Vector2) -> Vector2:
 	return d
 
 
-## Where it goes: at the edge, or right there in the doorway, when that's on the screen. `room` is the screen, less the edges.
-static func sits(edge: Vector2, room: Rect2, boxes: Array) -> Vector2:
+## Where it goes: at the edge, or right there in the doorway, when that's on the screen. `room` is the screen, less the edges, and `under` says what's behind the boxes in the corners.
+static func sits(edge: Vector2, room: Rect2, under: Callable) -> Vector2:
 	var q := edge
-	if _next != null and room.has_point(_next) and not boxes.any(func(b: Control) -> bool: return b.visible and b.get_global_rect().grow(16).has_point(_next)): q = _next
+	if _next != null and room.has_point(_next) and not under.call(_next): q = _next
 	var a: Array = _at.get(_key, [])
 	if a.is_empty(): return q
 	var was: Variant = a[3]

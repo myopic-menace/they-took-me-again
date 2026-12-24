@@ -5,6 +5,8 @@ extends Node3D
 
 const TALL := 2.6
 const CUT := 0.32
+const SHUT := 14 # a room he has never seen into, in a house with its roof off
+const UNSEEN := 66 # of 255: the ground round the far side of a building, and past what he can make out
 
 var key := ""
 var w := 40
@@ -41,6 +43,8 @@ var _mix := 1.0
 var _trees: Array[Node3D] = []
 var _still: Node3D # props that never move, by the hundred
 var _outdoors: Array = [] # shop signs, which go when their house is opened up
+var _writing: Array = [] # words and paper out of doors, which don't go dark by themselves
+var _hushed := false
 var _indoors: Array = [] # props under a roof, hidden until their spot has been seen
 var _tufts: Array[Transform3D] = []
 
@@ -763,7 +767,7 @@ func _look(dt: float, at: Vector3) -> void:
 				_seen_now[(me.y + j) * ww + me.x + i] = 1
 	_old = _img.duplicate()
 	var r := int(reach) * 2 + 8
-	var out := 105 if sky else 0
+	var out := UNSEEN if sky else 0
 	for j in range(maxi(0, me.y - r), mini(d * 2, me.y + r)):
 		var row := j * ww
 		for i in range(maxi(0, me.x - r), mini(ww, me.x + r)):
@@ -780,7 +784,7 @@ func _look(dt: float, at: Vector3) -> void:
 				elif _seen_ever[c]:
 					v = 46
 				elif sky and _open_top(rooms[room_at[(j >> 1) * w + (i >> 1)]].house):
-					v = 28 # a room he hasn't been in: there, but only just
+					v = SHUT # a room he hasn't been in: there, but only just
 			else:
 				_seen_ever[c] = 1
 			_img[c] = v
@@ -822,19 +826,43 @@ func look_round(at: Vector3) -> void:
 	for i in 8: _look(0.2, at)
 
 
+## Whether he's in a house, with an outside to keep out. `eye` is what a scene is looking at, if it isn't him.
+func sheltered(eye := Vector3.INF) -> bool:
+	if not sky or key == "quest" or inside < 0 or not houses.has(inside_house): return false
+	return eye == Vector3.INF or Rect2(houses[inside_house].rect).grow(0.3).has_point(Vector2(eye.x, eye.z))
+
+
+## Signs outside can't be read from in here.
+func hush(on: bool) -> void:
+	if on == _hushed: return
+	_hushed = on
+	for n: Variant in _writing:
+		if is_instance_valid(n): (n as VisualInstance3D).layers = 0 if on else 1
+
+
+func _find_writing() -> void:
+	hush(false)
+	_writing.clear()
+	if not sky: return
+	for n: Node3D in find_children("*", "Label3D", true, false) + find_children("*", "MeshInstance3D", true, false):
+		if n is MeshInstance3D and (Prints.paper == null or n.material_override != Prints.paper): continue
+		if room_of(n.global_position + n.global_basis.z.normalized() * 0.3) < 0: _writing.append(n)
+
+
 ## Shows this place: its vision map takes over from the last one.
 func enter(at: Vector3) -> void:
 	inside = -2
+	_find_writing()
 	for id: String in houses:
 		_open_house(id, false)
 	inside_house = ""
 	if sky:
-		_img.fill(105)
+		_img.fill(UNSEEN)
 		for z in d * 2:
 			for x in w * 2:
 				var q := room_at[(z >> 1) * w + (x >> 1)]
 				if q >= 0:
-					_img[z * w * 2 + x] = 28 if _open_top(rooms[q].house) else 0
+					_img[z * w * 2 + x] = SHUT if _open_top(rooms[q].house) else 0
 	else:
 		_img.fill(0)
 	for t in _tex:

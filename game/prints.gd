@@ -2,31 +2,33 @@ class_name Prints
 ## Things to read, pinned up all over town: magazines, ads, radio posters, tender cartons, hat catalogs and old evidence photos.
 ## The pictures were painted by ChatGPT and picked by Everett. art/src/build_art.py makes them ready for the game.
 
+## At home there's only what he or his mom would have put up themselves. The rest hang where somebody would have hung them, and only in places
+## he can go back to. tests/prints.tscn measures how well each one can be seen.
 ## id: [name, place, which wall it's on ("n" or "w"), that wall's tile, where it is on the sheet of small ones, what he says]
 const LIST := {
-	"mag-below": ["Below magazine", "basement", "w", 10, 8, Rect2(480, 256, 91, 128),
+	"mag-below": ["Below magazine", "up_town", "w", 4, 9, Rect2(480, 256, 91, 128),
 		"\"The exposed pipe returns.\" Mine never LEFT. I'm fourteen years ahead of this magazine."],
-	"poster-moon": ["Moon Rent poster", "basement", "n", 1, 1, Rect2(576, 640, 96, 95),
+	"poster-moon": ["Moon Rent poster", "up_town", "n", 41, 16, Rect2(576, 640, 96, 95),
 		"\"$9.99 per month.\" For the MOON. I pay nothing, and I do dishes. I've got the better deal."],
-	"poster-corn": ["Check Your Corn poster", "basement", "w", 1, 2, Rect2(0, 640, 96, 96),
+	"poster-corn": ["Check Your Corn poster", "farm", "n", 7, 17, Rect2(0, 640, 96, 96),
 		"I check my corn. Twice across, once down. In eleven years it's blinked ONCE."],
 	"mag-the-single": ["The Single magazine", "basement", "w", 10, 3, Rect2(864, 384, 91, 128),
 		"A magazine about one sock. It's sad. I've read it four times. I subscribe."],
-	"box-cluck": ["Tender carton, flattened", "basement", "n", 10, 6, Rect2(576, 128, 96, 97),
+	"box-cluck": ["Tender carton, flattened", "basement", "n", 1, 1, Rect2(576, 128, 96, 97),
 		"Cluck. Nine tenders to a box. I keep the boxes flat, in order. This one's number 212."],
-	"mag-chairman": ["Chairman magazine", "pudding", "n", 12, 28, Rect2(576, 256, 91, 128),
+	"mag-chairman": ["Chairman magazine", "pudding", "n", 79, 26, Rect2(576, 256, 91, 128),
 		"\"The art of sitting perfectly still.\" Page one, the feet. I don't need page one."],
-	"mag-on-hold": ["On Hold magazine", "pudding", "n", 11, 24, Rect2(384, 384, 91, 128),
+	"mag-on-hold": ["On Hold magazine", "hill", "n", 29, 13, Rect2(384, 384, 91, 128),
 		"They rate hold music out of ten. Nothing's ever got a ten. There was a four, once. In Dayton."],
 	"mag-dip": ["Dip magazine", "pudding", "w", 12, 27, Rect2(768, 256, 96, 111),
 		"\"Twelve new sauce ideas.\" It's Mom's. She's crossed out eleven of them. In PEN."],
-	"ad-gulp-plumbing": ["Gulp Plumbing ad", "pudding", "w", 17, 27, Rect2(384, 0, 91, 128),
+	"ad-gulp-plumbing": ["Gulp Plumbing ad", "pudding", "w", 38, 57, Rect2(384, 0, 91, 128),
 		"\"We bring our own towel.\" That's what a man says when it's gone wrong before."],
-	"mag-postmark": ["Postmark magazine", "pudding", "n", 12, 34, Rect2(480, 384, 91, 128),
+	"mag-postmark": ["Postmark magazine", "pudding", "n", 46, 34, Rect2(480, 384, 91, 128),
 		"\"Special delivery from the sky.\" FINALLY. Somebody in the mail is talking."],
 	"ad-goose-works": ["Goose Works ad", "pudding", "w", 33, 32, Rect2(288, 0, 91, 128),
 		"Concrete geese. \"Half the noise, twice the weight.\" So she's not buying them. She's keeping FILES on them."],
-	"photo-silo": ["Evidence photo", "pudding", "n", 36, 25, Rect2(576, 512, 96, 95),
+	"photo-silo": ["Evidence photo", "pudding", "n", 30, 25, Rect2(576, 512, 96, 95),
 		"October 14, 1997, 9:26 PM. That's a saucer. Or a lid. I've got both on my list."],
 	"photo-track": ["Evidence photo", "pudding", "n", 28, 34, Rect2(672, 512, 96, 95),
 		"One bare foot. In the flower bed. 7:42 AM. That's not Bigfoot. That's a man who's locked himself out."],
@@ -74,7 +76,7 @@ const LIST := {
 		"Bowling. On the RADIO. Forty minutes of a rumble, and then somebody says \"Oh.\""],
 	"ad-second-smile": ["Second Smile ad", "pudding", "n", 103, 51, Rect2(96, 128, 91, 128),
 		"\"Teeth to go.\" Try them on a corn cob, in the store. It's one cob. I ASKED. It's one cob."],
-	"poster-tight-line": ["Tight Line radio poster", "pudding", "n", 108, 51, Rect2(192, 768, 91, 128),
+	"poster-tight-line": ["Tight Line radio poster", "pudding", "w", 28, 58, Rect2(192, 768, 91, 128),
 		"You call in, with a can. On a STRING. It can't be tapped. It can be tripped over."],
 	"ad-cat-rinse": ["Cat Rinse ad", "pudding", "n", 108, 61, Rect2(96, 0, 91, 128),
 		"\"One wash only.\" The Commander's been. He came home clean. The van didn't come home."],
@@ -86,7 +88,7 @@ const LIST := {
 		"August 30, 1958. Cow. Roof. So it's been going on for YEARS, and they've always been this tidy."],
 	"mag-husk": ["Husk magazine", "farm", "n", 13, 17, Rect2(0, 384, 91, 128),
 		"Formal wear, for corn. He looks better in that than I did at my prom. I didn't go to my prom."],
-	"mag-silo": ["Silo magazine", "farm", "n", 17, 5, Rect2(672, 384, 96, 113),
+	"mag-silo": ["Silo magazine", "farm", "w", 18, 13, Rect2(672, 384, 96, 113),
 		"\"Silos for a stronger tomorrow.\" It's from 1958. It IS tomorrow. I don't feel stronger."],
 	"ad-regal-rest": ["Regal Rest ad", "east", "n", 10, 13, Rect2(864, 0, 91, 128),
 		"\"Someone else broke it in.\" WHO? They never say who. It's always \"someone\"."],
@@ -130,11 +132,12 @@ const LIST := {
 		"\"Who owns fog?\" The bank. It says so in the picture. They just let us walk IN it."],
 	"photo-disk": ["Evidence photo", "moon", "n", 63, 3, Rect2(192, 512, 96, 94),
 		"October 14, 1957. A saucer, crashed in the woods. It's in the lost property. Nobody's claimed it. I'd be embarrassed too."],
-	"poster-lawn": ["Trust No Lawn poster", "bunker", "n", 8, 14, Rect2(384, 640, 96, 96),
-		"\"Trust no lawn.\" It's in a BUREAU stairwell. So they know. They know about the lawns."],
+	"poster-lawn": ["Trust No Lawn poster", "pudding", "w", 37, 33, Rect2(384, 640, 96, 96),
+		"\"Trust no lawn.\" And it's facing STEVE'S. So she knows. Mrs. Hendershot knows about the lawns."],
 }
 
 static var paper: StandardMaterial3D
+static var margin: StandardMaterial3D
 
 
 ## Pins up whatever belongs in this place. Called just before it's finished.
@@ -161,6 +164,18 @@ static func _sheet(r: Rect2) -> MeshInstance3D:
 		paper.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 		paper.roughness = 1.0
 		paper.metallic_specular = 0.0
+		paper.emission_enabled = true # a little light of its own, or it's only a dark patch on a dark wall
+		paper.emission = Color.WHITE
+		paper.emission_operator = BaseMaterial3D.EMISSION_OP_MULTIPLY
+		paper.emission_texture = paper.albedo_texture
+		paper.emission_energy_multiplier = 0.2
+		margin = StandardMaterial3D.new()
+		margin.albedo_color = Color("e9e2cf")
+		margin.roughness = 1.0
+		margin.metallic_specular = 0.0
+		margin.emission_enabled = true
+		margin.emission = Color("e9e2cf")
+		margin.emission_energy_multiplier = 0.2
 	var k := 0.82 / 128.0
 	var w := r.size.x * k / 2
 	var h := r.size.y * k / 2
@@ -177,6 +192,14 @@ static func _sheet(r: Rect2) -> MeshInstance3D:
 	m.mesh = s.commit()
 	m.material_override = paper
 	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var back := MeshInstance3D.new() # the white edge of the paper, so that it looks like paper on any wall
+	var q := QuadMesh.new()
+	q.size = Vector2(w, h) * 2.0 + Vector2.ONE * 0.1
+	back.mesh = q
+	back.position = Vector3(0, 1.5, -0.012)
+	back.material_override = margin
+	back.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	m.add_child(back)
 	return m
 
 
@@ -196,9 +219,13 @@ static func small(c: CanvasItem, sheet: Texture2D, r: Rect2, id: String, have: b
 		c.draw_rect(to, Color(1, 1, 1, 0.12), false, 1.0)
 
 
-## Where one he hasn't found is. Not exactly. That'd be telling.
+## Where one he hasn't found is. The street, and which end of it. The wall would be telling.
 static func rough(id: String) -> String:
-	return {"basement": "Very close to the chair.", "pudding": "Somewhere in town. On a wall.", "farm": "On a farm.", "east": "Out on Route 9.", "mall": "In a mall with no shops.", "hill": "Up a hill.", "lake": "By a lake.", "fair": "At a fair.", "under": "Underneath.", "moon": "Somewhere with no weather.", "bunker": "Somewhere very beige."}[LIST[id][1]]
+	var q: Array = LIST[id]
+	if q[1] == "pudding":
+		if Rect2(8, 24, 12, 10).has_point(Vector2(q[3], q[4])): return "Upstairs, at home. Don't tell Mom."
+		return "%s, %s." % ["On Maple Street" if q[4] < 45 else "On Gravy Boulevard", "the west end" if q[3] < 40 else "somewhere in the middle" if q[3] < 80 else "the east end"]
+	return {"basement": "Very close to the chair.", "up_town": "In Upper Pudding, past the end of Maple Street.", "farm": "On a farm.", "east": "Out on Route 9.", "mall": "In a mall with no shops.", "hill": "Up a hill.", "lake": "By a lake.", "fair": "At a fair.", "under": "Underneath.", "moon": "Somewhere with no weather."}[q[1]]
 
 
 ## He reads it, there on the wall. The first time, it's one more for the collection.
