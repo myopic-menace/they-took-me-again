@@ -756,6 +756,7 @@ class Plan extends Mini:
 	var top := 0
 	var pick: Array = []
 	var said := ""
+	var sure := "" # what he's been asked about, before anything's paid for
 
 	func _init(opts := {}) -> void:
 		super(opts)
@@ -830,7 +831,9 @@ class Plan extends Mini:
 		var n := rows().size()
 		if e is InputEventMouseMotion:
 			for i in range(top, mini(n, top + SHOWN)):
-				if row(i).has_point(mouse_at(e)): at_ = i
+				if row(i).has_point(mouse_at(e)) and i != at_:
+					at_ = i
+					_never_mind()
 			return
 		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 			for i in TABS.size():
@@ -838,23 +841,52 @@ class Plan extends Mini:
 			for i in range(top, mini(n, top + SHOWN)):
 				if row(i).has_point(mouse_at(e)):
 					at_ = i
-					choose()
+					press()
 			return
+		if e.is_action_pressed("g_down") or e.is_action_pressed("g_up"): _never_mind()
 		if e.is_action_pressed("g_down"): at_ = (at_ + 1) % n
 		elif e.is_action_pressed("g_up"): at_ = (at_ + n - 1) % n
 		elif e.is_action_pressed("g_next") or e.is_action_pressed("g_right"): turn((page + 1) % 5)
 		elif e.is_action_pressed("g_prev") or e.is_action_pressed("g_left"): turn((page + 4) % 5)
-		elif e.is_action_pressed("g_use"): choose()
+		elif e.is_action_pressed("g_use"): press()
 		elif e.is_action_pressed("g_back"): end(-1.0)
 		else: return
 		get_viewport().set_input_as_handled()
 		Sound.play("tick", -12.0)
 
+	## What was said was about the one he was on.
+	func _never_mind() -> void:
+		sure = ""
+		said = ""
+
+	## What the button does to the one he's on. Nothing, for the ones that are only there to be read.
+	func does() -> String:
+		var r: Array = rows()[at_]
+		if sure == r[0] + str(r[1]): return "yes, buy it"
+		if r[0] == "paint": return "" if Paint.up(r[1]) else "put it up" if Paint.has(r[1]) else "buy it, and put it up"
+		return {"thing": "move it" if r[3] == "out" else "put it out", "buy": "buy it", "cash": "buy it", "throne": "build it", "fort": "build it", "move": "move it", "nose": "go and look", "cover": "send it in", "clear": "clear it", "back": "put it back", "guest": "ask them down"}.get(r[0], "")
+
+	## Whatever costs something asks once more first. If he can't pay, choose() says so.
+	func press() -> void:
+		var r: Array = rows()[at_]
+		var cost := ""
+		match r[0]:
+			"buy": if G.points >= int(Lair.find(r[1])[3]): cost = r[3]
+			"cash": if Purse.cash() >= Lair.PRICES[r[1]]: cost = r[3]
+			"paint": if not Paint.has(r[1]) and Purse.cash() >= int(Paint.find(r[1])[2]): cost = r[3]
+			"throne": if G.points >= int(Lair.THRONE[Lair.num("throne")][0]): cost = r[3]
+		if cost != "" and sure != r[0] + str(r[1]):
+			sure = r[0] + str(r[1])
+			said = "That's %s, and they don't do refunds. %s again if I'm SURE." % [cost, Controls.key("use")]
+			return
+		sure = ""
+		choose()
+
 	func turn(i: int) -> void:
 		page = i
 		at_ = 0
 		top = 0
-		said = ""
+		_never_mind()
 
 	func choose() -> void:
 		if ended: return
@@ -899,7 +931,8 @@ class Plan extends Mini:
 		end(1.0)
 
 	func _draw() -> void:
-		frame("THE MASTER PLAN", "[%s] [%s]: another page. %s: do it. %s: roll it up" % [Controls.key("prev"), Controls.key("next"), Controls.key("use"), Controls.key("back")])
+		var it := does()
+		frame("THE MASTER PLAN", "[%s] [%s]: another page. %s%s: roll it up" % [Controls.key("prev"), Controls.key("next"), "%s: %s. " % [Controls.key("use"), it] if it != "" else "", Controls.key("back")])
 		draw_rect(Rect2(area.position + Vector2(554, 58), Vector2(306, 426)), Color("1c3a5a"))
 		for i in 11: draw_line(area.position + Vector2(554, 58 + i * 42), area.position + Vector2(860, 58 + i * 42), Color(1, 1, 1, 0.05), 1)
 		for i in TABS.size():

@@ -611,7 +611,7 @@ class Bowl extends Mini:
 # ================================================================ a page of choices: pause, title, settings
 class Menu extends Mini:
 	## `rows` is a list of [label, what to do, whether left and right change it, a few words about it]. The last two can be left out.
-	## A label may be a Callable, for rows that show a value.
+	## A label may be a Callable, for rows that show a value, and so may the few words.
 	var at_ := 0
 	var rows: Array = []
 	var head := ""
@@ -672,7 +672,7 @@ class Menu extends Mini:
 			for i in rows.size():
 				if row_rect(i).has_point(mouse_at(e)):
 					get_viewport().set_input_as_handled()
-					go(i, 1)
+					go(i, -1 if turns(i) and Rect2(row_rect(i).end - Vector2(60, row_rect(i).size.y), Vector2(28, row_rect(i).size.y)).has_point(mouse_at(e)) else 1) # on the "<", it goes back
 					break
 
 	func go(i: int, way: int) -> void:
@@ -704,12 +704,13 @@ class Menu extends Mini:
 			if turns(i):
 				text(r.position + Vector2(r.size.x - 54, r.size.y / 2 + 8), "<  >", 24, UI.GREEN if on else UI.DIM)
 		if rows[at_].size() > 3:
+			var about: String = rows[at_][3].call() if rows[at_][3] is Callable else rows[at_][3]
 			var under := row_rect(rows.size() - 1).end.y
 			if left:
 				var words := Rect2(90, under + 10, 460, 78)
 				draw_rect(words, Color(0.05, 0.05, 0.06, 0.8))
-				draw_multiline_string(Kit.ui, words.position + Vector2(18, 25), rows[at_][3], HORIZONTAL_ALIGNMENT_LEFT, 430, 19, 3, UI.TEXT)
-			else: middle(Vector2(size.x / 2, under + 32), rows[at_][3], 21, UI.DIM)
+				draw_multiline_string(Kit.ui, words.position + Vector2(18, 25), about, HORIZONTAL_ALIGNMENT_LEFT, 430, 19, 3, UI.TEXT)
+			else: middle(Vector2(size.x / 2, under + 32), about, 21, UI.DIM)
 
 
 # ================================================================ the bag

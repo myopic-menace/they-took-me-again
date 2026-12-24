@@ -1131,7 +1131,7 @@ class Files extends Mini:
 		else:
 			var on := Track.now() == id
 			draw_rect(Rect2(page.position + Vector2(12, 374), Vector2(426, 32)), Color("a83028") if on else Color("3a6a3a"))
-			text(page.position + Vector2(24, 397), ("Tracking this one" if id == Track.STORY or Track.on_case() else "Tracking this one, as soon as I can") if on else "%s: track this one" % Controls.key("use"), 21, Color("f4efdc"), Kit.bold)
+			text(page.position + Vector2(24, 397), ("Tracking this one" if id == Track.STORY else ("Tracking it. " if Track.on_case() else "Up next. ") + "%s: main story instead" % Controls.key("use")) if on else "%s: track this one" % Controls.key("use"), 21, Color("f4efdc"), Kit.bold)
 		if tall > sheet.size.y + 4.0:
 			var more := scroll < tall - sheet.size.y - 2.0
 			text(area.position + Vector2(410, 490), "%s: %s" % [Controls.key("read"), "there's more" if more else "back up"], 20, UI.TEXT if more else UI.DIM)
