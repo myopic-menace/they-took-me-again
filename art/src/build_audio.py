@@ -1,4 +1,5 @@
-"""Makes every sound and tune in the game from arithmetic. No samples.
+"""Makes every tune in the game, and most of its sounds, from arithmetic. Thirteen sounds are takes that
+Everett picked by ear: they live in art/sounds, and picked() sets how loud they are.
 
     python art/src/build_audio.py [name ...]      (needs numpy and soundfile)
 
@@ -259,7 +260,14 @@ class Tune:
         put('music', name, x)
 
 
-def put(folder, name, x):
+# How loud each picked take is at its loudest (for the two that loop: on the whole), in decibels as ears weigh them.
+# Close to the sound each one took over from, except that the animals and the groan used to shout.
+PICKED = {'airnight': -23.5, 'rain': -14.5, 'thunder': -14, 'door': -21, 'creak': -15, 'paper': -17.5, 'splash': -18, 'munch': -18.5, 'cheer': -16.5, 'groan': -11, 'cluck': -16, 'moo': -11, 'hoot': -11}
+
+
+def put(folder, name, x, take=False):
+    if folder == 'sounds' and name in PICKED and not take:
+        return  # a take was picked instead
     os.makedirs(os.path.join(ROOT, folder), exist_ok=True)
     x = np.asarray(x, dtype=np.float32)
     path = os.path.join(ROOT, folder, name + '.ogg')
@@ -1231,7 +1239,35 @@ def candle():
     t.save('cn_tune', 0.45, 0.16)
 
 
-ALL = [title, town, night, basement, farm, ship, homeworld, tense, audit, moon, mall, hill, lake, under, fair, lanes, cozy, dream, school, plant, lint, noir, sim, airport, decaf, quest, heist, tuesday, ohio, court, carol, silent, sounds, floors, two_more, places, candle]
+def loudness(x, whole):
+    """The weighting that broadcasters use, done on the spectrum. whole: all of it, not only the loudest third of a second."""
+    f = np.fft.rfftfreq(len(x), 1 / R)
+    z = np.exp(-2j * np.pi * f / 48000)
+    h = (1.53512485958697 - 2.69169618940638 * z + 1.19839281085285 * z ** 2) / (1 - 1.69065929318241 * z + .73248077421585 * z ** 2)
+    h *= (1 - 2 * z + z ** 2) / (1 - 1.99004745483398 * z + .99007225036621 * z ** 2)
+    k = np.fft.irfft(np.fft.rfft(x) * h, len(x)) ** 2
+    if not whole:
+        n = min(len(k), int(.35 * R))
+        c = np.cumsum(np.r_[0, k])
+        k = (c[n:] - c[:-n]).max() / n
+    return -.691 + 10 * np.log10(np.mean(k) + 1e-12)
+
+
+def picked():
+    """The takes in art/sounds, at the right loudness. What pokes out over the top is rounded off, not cut."""
+    for name, goal in PICKED.items():
+        x, r = soundfile.read(os.path.join(ROOT, '../art/sounds', name + '.flac'))
+        # to our rate on the spectrum, which takes the end as joined to the beginning: just right for a loop
+        n = round(len(x) * R / r)
+        x = np.fft.irfft(np.fft.rfft(x)[:n // 2 + 1], n) * n / len(x)
+        for _ in range(6):  # rounding off costs a little loudness, so go round again
+            x = x * 10 ** ((goal - loudness(x, name in ('airnight', 'rain'))) / 20)
+            a = np.abs(x)
+            x = np.where(a > .6, np.sign(x) * (.6 + .28 * np.tanh((a - .6) / .28)), x)
+        put('sounds', name, x, True)
+
+
+ALL = [title, town, night, basement, farm, ship, homeworld, tense, audit, moon, mall, hill, lake, under, fair, lanes, cozy, dream, school, plant, lint, noir, sim, airport, decaf, quest, heist, tuesday, ohio, court, carol, silent, sounds, floors, two_more, places, candle, picked]
 if __name__ == '__main__':
     want = sys.argv[1:]
     for f in ALL:
