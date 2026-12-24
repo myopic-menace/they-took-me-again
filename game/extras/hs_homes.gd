@@ -138,7 +138,7 @@ static func build(p: Place, x: int, z: int, id: String, o := {}) -> void:
 	var lamp := p.put("hs_lamp", door.x + 0.78, z0 + d + 0.06, 0, {}, {"free": true})
 	for n: Node3D in [trim, lamp]: p._outdoors.append([n, id]) # or they'd hide the room, when he's in it
 	p.put("hs_mat", door.x, z0 + d + 0.5, 0, {"t": q.get("mat", ""), "c": "7a5236"}, {"free": true, "y": 0.0 if plan.porch == "none" else 0.09})
-	HsLots.lamps(p, id, mid, {"style": q.style, "paint": q.paint, "more": _wider(q.style, side) if side else {}})
+	HsLots.lamps(p, id, mid, {"style": q.style, "more": _wider(q.style, side) if side else {}})
 	var all: Dictionary = p.get_meta("hs_homes", {})
 	all[home] = {"id": id, "at": Vector2i(x0 + side, z0), "plan": plan}
 	p.set_meta("hs_homes", all)

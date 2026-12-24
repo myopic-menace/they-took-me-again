@@ -53,12 +53,12 @@ static func lot(p: Place, x: int, z: int, _facing: String, id: String, o := {}) 
 	var x0 := x + (SIZE - w) / 2
 	var z0 := z + 9 - d
 	var mid := Vector3(x0 + w / 2.0, 0, z0 + d / 2.0)
-	var n := p.put("hs_house", mid.x, mid.z, 0, {"style": style, "paint": paint}, {"free": true})
+	var n := p.put("hs_house", mid.x, mid.z, 0, HsParts.ready(style, paint), {"free": true})
 	n.set_meta("lot", id)
 	p.set_meta("hs_fronts", p.get_meta("hs_fronts", []) + [n])
 	solid(p, x0, z0, w, d, n)
 	p.houses[id] = {"rect": Rect2i(x0, z0, w, d), "o": {"roof": "none"}, "lines": [], "roof": null} # for his map
-	lamps(p, id, mid, {"style": style, "paint": paint})
+	lamps(p, id, mid, {"style": style})
 	var door := Vector3(mid.x + q.door, 0, z0 + d)
 	var u := {"id": "hs_k_" + id, "name": "A front door", "reach": 1.5}
 	p.put("hs_spot", door.x, door.z + 0.2, 0, {}, u.merged({"free": true}))
@@ -169,17 +169,14 @@ static func yard(p: Place, x: int, z: int, id: String, q: Dictionary, door: Vect
 
 static func _run(p: Place, kind: String, a: float, b: float, z: float, c: String) -> void:
 	var n := snappedf(b - a, 0.5)
-	if n >= 1.0: p.put("hs_fence", (a + b) / 2.0, z, 0, {"kind": kind, "n": n, "c": c})
+	if n >= 1.0: p.put("hs_fence", (a + b) / 2.0, z, 0, {"kind": kind, "n": n, "c": c if kind == "picket" else "ffffff"}) # nobody paints a hedge
 
 
 static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 	if not kind.begins_with("hs_"): return false
 	match kind:
-		"hs_house":
-			HsParts.shut(m, HsParts.plan(o.style, o.paint))
-			m.size = Vector3.ZERO # the lot sees to it
 		"hs_lit":
-			HsParts.lit(m, HsParts.plan(o.style, o.paint, o.get("more", {})), o.get("kind", ""))
+			HsParts.lit(m, HsParts.plan(o.style, 0, o.get("more", {})), o.get("kind", ""))
 			m.size = Vector3.ZERO
 		"hs_trim":
 			HsParts.trim(m, o.plan)
