@@ -756,7 +756,7 @@ class Night extends RefCounted:
 		bus = happening == "bus"
 		truck = g.place.put("bus" if bus else "lm_truck", 3.0, 40.0, 90, {}, {"free": true, "y": 0.0})
 		full = 8 if bus else 0
-		stop_at = clampf(g.norb.position.x + randf_range(-6.0, 6.0), 16.0, g.place.w - 16.0)
+		stop_at = clampf(g.norb.position.x + randf_range(-6.0, 6.0), 16.0, g.place.x0 + g.place.w - 16.0)
 		Sound.play("honk", 0.0, 0.5)
 
 	func lock_door(on: bool) -> void:
@@ -874,7 +874,7 @@ class Night extends RefCounted:
 			g.stage.shake = 0.4
 			awake = maxf(0.05, awake - 0.1)
 			g.bark("I'm WALKING here!")
-		if truck.position.x > g.place.w - 4:
+		if truck.position.x > g.place.x0 + g.place.w - 4:
 			truck.queue_free()
 			truck = null
 
@@ -882,7 +882,7 @@ class Night extends RefCounted:
 		for i in 14:
 			var r := randf() * TAU
 			var at := me + Vector3(cos(r), 0, sin(r)) * randf_range(a, b)
-			if at.x < 3 or at.z < 3 or at.x > g.place.w - 3 or at.z > g.place.d - 3: continue
+			if at.x < g.place.x0 + 3 or at.z < g.place.z0 + 3 or at.x > g.place.x0 + g.place.w - 3 or at.z > g.place.z0 + g.place.d - 3: continue
 			at = g.place.nearest_free(at)
 			if g.place.room_of(at) < 0 and g.place.path(me, at).size() > 1: return at
 		return Vector3.INF
@@ -1027,7 +1027,7 @@ class Night extends RefCounted:
 				var a := randf() * TAU
 				at = me + Vector3(cos(a), 0, sin(a)) * randf_range(12, 19)
 			else: at = around.pick_random() + Vector3(randf_range(-2, 2), 0, randf_range(-2, 2))
-			if at.x < 1 or at.z < 1 or at.x > g.place.w - 1 or at.z > g.place.d - 1: continue
+			if at.x < g.place.x0 + 1 or at.z < g.place.z0 + 1 or at.x > g.place.x0 + g.place.w - 1 or at.z > g.place.z0 + g.place.d - 1: continue
 			at = g.place.nearest_free(at)
 			if g.place.room_of(at) >= 0 or at.distance_to(me) < 10.0 or g.place.path(at, me).size() < 3: continue
 			spawn(at)
