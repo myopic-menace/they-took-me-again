@@ -17,6 +17,12 @@ func _ready() -> void:
 	Mint.sub("packs")["0"] = true
 	Mint.box()["vex"] = 1
 	for q: Array in Mint.FIGS.slice(1, 7): Mint.sub("figs")[q[0]] = true
+	for q: Array in Lair.THINGS: if q[0] not in ["globe", "strip"]: Lair.sub("own")[q[0]] = true
+	Lair.box().merge({"throne": 5, "fort": 5, "told": true})
+	Lair.sub("at").merge({"fort": [6.9, 6.6, 0.0], "couch": [4.0, 4.0, 90.0], "tub": [3.75, 6.75, 90.0], "normal": [6.0, 3.5, 0.0], "knight": [7.5, 4.0, 0.0], "cone": [1.4, 9.0, 0.0], "brenda": [7.0, 1.5, 0.0], "stain": [5.2, 4.9, 0.0], "lights": [1.08, 6.4, 90.0], "fishy": [1.08, 7.6, 90.0], "signal": [2.0, 4.5, 0.0]})
+	G.points = 4
+	for q: Array in Snacks.RECIPES.slice(0, 7): Snacks.sub("made")[q[0]] = 1
+	for k: String in ["ginger", "gravy", "pickle", "swamp"]: Snacks.sub("got")[k] = true
 	var out := "/tmp/hob"
 	var only: Array = []
 	for a in OS.get_cmdline_user_args():
@@ -40,13 +46,16 @@ func _ready() -> void:
 			g.set_hour(q[4].to_float() if q.size() > 4 else 14.0, true)
 			g.ui.fade(0.0, 0.0)
 			if q.size() > 5: g.stage.want_zoom = q[5].to_float()
+			if q.size() > 6:
+				if Snacks.find(q[6]): Snacks.drink(g, q[6])
+				else: Lair.arrange(g, q[6]) # with it in his hands
 			for k in 40: await get_tree().process_frame
 			await RenderingServer.frame_post_draw
 			get_viewport().get_texture().get_image().save_png("%s-%s.png" % [out, w])
 			g.playing = false
 			ui.visible = true
 			continue
-		var m: Mini = Mint.Open.new({"cards": [6, 36, 23], "new": [true, true, false]}) if w == "open" else Mint.Binder.new() if w == "binder" else Mint.Loupe.new({"card": 34, "real": false}) if w == "loupe" else Mint.Duel.new({"who": "Wanda", "likes": 1, "strong": 1}) if w.begins_with("who") else Blade.play({"odd": "slice2", "duel": "draw2", "now": "draw", "won": "practice", "never": "gerald3"}.get(w, w))
+		var m: Mini = Mint.Open.new({"cards": [6, 36, 23], "new": [true, true, false]}) if w == "open" else Mint.Binder.new() if w == "binder" else Mint.Loupe.new({"card": 34, "real": false}) if w == "loupe" else Mint.Duel.new({"who": "Wanda", "likes": 1, "strong": 1}) if w.begins_with("who") else Lair.Plan.new({"page": int(w.right(1)), "row": 2}) if w.begins_with("plan") else Lair.Sniff.new({"what": Lair.NOSE.keys()}) if w == "sniff" else Snacks.Mix.new() if w.begins_with("mix") else Blade.play({"odd": "slice2", "duel": "draw2", "now": "draw", "won": "practice", "never": "gerald3"}.get(w, w))
 		ui.add_child(m)
 		m.size = Vector2(1280, 800)
 		await get_tree().process_frame
@@ -55,6 +64,10 @@ func _ready() -> void:
 			"open": m.shown = 3; m.clock = 2.0
 			"binder": m.at_ = 19
 			"loupe": m.lens = Vector2(180, 455)
+			"mix0": m.page = 1; m.at_ = [3, 0, 3]; m.col = 1; m.said = Snacks.DIPS[0][4]
+			"mix1": m.page = 12; m.col = 2; m.go(); m.pours = [0.7, 0.5]; m.n = 2; m.level = 0.4; m.held = true
+			"mix2": m.at_ = [2, 1, 1]; m.go(); m.pours = [0.7, 0.5, 0.6]; m.stage_ = 2; m.froth = 0.6; m.shake = 0.35; m.last = 1; m.said = "Now shake it. Keep it in the green."
+			"sniff": m.at = m.list[0][1] + Vector2(40, 30); m.list[1][2] = true; m.found = ["cat"]; m.holes = [Vector2(300, 300)]; m.said = Lair.NOSE.cat[1]
 			"who1": m.at_ = 2
 			"who2": m._put(m.hand[1] if m.call_ >= 0 else [m.hand[1], 0])
 			"slice":
