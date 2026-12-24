@@ -73,10 +73,10 @@ func say(who: String, words: String) -> void: await s.say(who, words)
 func talk(l: Array) -> void: await ConCon.new(s).talk(l)
 
 
-func ask(l: Array) -> int:
+func ask(l: Array, first := 0) -> int:
 	g.lock()
-	s.right = 0
-	var i := await g.ask(l)
+	s.right = first
+	var i := await g.ask(l, first)
 	s.right = -1
 	g.hush()
 	g.loose()
@@ -431,7 +431,7 @@ func _fall() -> void:
 	await talk([["Sir Brenda", "Peasant."], ["Norb", "RAIN'S COMING."], ["Sir Brenda", "So am I."], [null, "whoosh"], [null, "pop"], ["Norb", "Oof. Right in the TURNIP."]])
 	var said := false
 	while true:
-		if await ask(["\"I BLOCKED it.\"", "\"...That got me.\""]) != 0 or g.robot: break
+		if await ask(["\"I BLOCKED it.\"", "\"...That got me.\""], 1 if said else 0) != 0 or g.robot: break
 		await talk([["Sir Brenda", "Did you."], ["Norb", "It's a very fast block. You wouldn't have SEEN it."], ["Sir Brenda", "No. That's what they all say."], [null, "whoosh"], [null, "pop"], ["Norb", "Ow."]] if not said else [["Sir Brenda", "Fair enough. We'll go again."], [null, "pop"], ["Norb", "It could go on like this for YEARS."], ["Sir Brenda", "Eleven."]])
 		said = true
 	await talk([["Norb", "...That got me."], [null, "tick"], ["Sir Brenda", "What?"], ["Norb", "You got me. Fair and square. I'm... I think I'm DEAD."], ["Goblin Phil", "Somebody's dead?"], ["King Randall", "Who? WHO?"], ["Greg", "Give him some room! He's doing it!"], ["Norb", "They're all LOOKING. I'd better do this properly."]])
