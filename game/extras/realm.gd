@@ -111,7 +111,7 @@ const DRAMAS := [
 const DRAMAS2 := [
 	["GusT", "i been offered a job. in the game. at a inn", [["Is it good money?", "4 gold a week. more than corn", 1], ["You're a KNIGHT, Gus.", "innkeep gets a hat tho", 0], ["Take it. Weekends only.", "best boss i ever had. both jobs", 2]]],
 	["FirstGuy", "someone else said first. before me. in MY zone", [["We'll find him.", "it was my other account. false alarm", 1], ["How does it feel?", "bad. i see it now. ive been a monster", 2], ["Second's a kind of first.", "no it isnt", -1]]],
-	["SourceGuy", "I've corrected your speech. It had no verbs in it.", [["Verbs slow people DOWN.", "That's... Citation needed. But I like it.", 1], ["Read it to me.", "\"We fight. We win. We go home.\" I'm sorry. I got something in my eye.", 2], ["It was perfect.", "It was \"GLORY. STAIRS. NOW.\"", 0]]],
+	["SourceGuy", "I've corrected your speech. It had no verbs in it.", [["Verbs slow people DOWN.", "That's... Citation needed. But I like it.", 1], ["Read it to me.", "\"We fight. We win. We go home.\" I'm sorry. I've fogged my GLASSES.", 2], ["It was perfect.", "It was \"GLORY. STAIRS. NOW.\"", 0]]],
 	["k1ran", "my manager made an account. hes in the raid finder", [["Invite him.", "NO. ...ok he did 3 damage. hes thrilled", 2], ["Hide.", "im behind the slushies", 1], ["Is he any good?", "he asked where the refund button is", 0]]],
 	["BelieverInSurface", "I HAVE A QUESTION ABOUT THE HORSE. WHERE DOES IT END", [["At the tail.", "THEN WHAT IS THE PART AFTER THAT", 1], ["Nobody knows.", "I KNEW IT. THANK YOU FOR YOUR HONESTY", 2], ["Don't look at the horse.", "IT IS TOO LATE. WE HAVE LOOKED AT EACH OTHER", 0]]],
 	["GusT", "is it ok if i just fish today", [["It's a raid night, Gus.", "ok. can the raid be near water", 0], ["Catch one for all of us.", "got 6. named them after yall", 2], ["Tanks don't fish.", "this one does", -1]]],
@@ -480,7 +480,7 @@ class Hall extends Mini.Computer:
 		if c.is_empty():
 			b["climb"] = c
 			Realm.next_floor(c)
-			news = "One floor at a time. That's how they GET you."
+			news = "One floor at a time. It's how STAIRS work."
 			G.save()
 			return
 		if not c.get("offer", []).is_empty():

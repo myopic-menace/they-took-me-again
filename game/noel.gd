@@ -360,7 +360,7 @@ func steps() -> Array:
 			await say("Norb", "It's... binoculars. They're HER binoculars. The old ones. There's a card.")
 			await say("Mrs. Hendershot", "\"So you can wave back.\"")
 			await say("Norb", "...")
-			await say("Norb", "There's something in my eye. It's the binoculars. They're ON my eye.")
+			await say("Norb", "It's gone all BLURRY. It's the binoculars. They're CRYING.")
 			await say("Norb", "...She's at her window. She's WAVING.")
 			await say("Norb", "Case closed. There's no man. There's no bag. It's nine people in cheap beards, and not one of them told anybody. It's the best kept secret in Ohio, and I'm not going to SAY anything.")
 			await say("Norb", "...That's never happened before.")

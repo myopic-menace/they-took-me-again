@@ -51,6 +51,24 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.cyl(v.call(0, 0.5, 0), 0.52, 0.52, 0.06, Color("8a5a38"), 1, 0, 18).cyl(Vector3.ZERO, 0.2, 0.08, 0.5, Color("6a4228"))
 			m.cyl(v.call(0.1, 0.56, 0.1), 0.06, 0.07, 0.1, Color("f0ece0")).box(v.call(-0.16, 0.58, -0.05), v.call(0.26, 0.04, 0.2), Color("3a5a8a"))
 		"od_lamp": m.cyl(Vector3.ZERO, 0.16, 0.14, 0.04, Color("3a3430")).bar(v.call(0, 0.04, 0), v.call(0, 0.95, 0), 0.025, Color("3a3430")).cyl(v.call(0, 0.9, 0), 0.21, 0.13, 0.26, Color("ffe0a0"), 0, 1.2).light(v.call(0, 1.1, 0), Color("ffd090"), 0.8, 2.5)
+		"od_lawn":
+			var w: float = o.wide
+			var d: float = o.deep
+			m.box(v.call(0, -0.12, 0), v.call(w + 0.1, 0.2, d + 0.1), Color("5a4a34")) # and a fence round it, or it'd never stop
+			for z: float in [-d / 2 - 0.14, d / 2 + 0.14]:
+				for y: float in ([0.24, 0.5] if z < 0 else [0.2]): m.box(v.call(0, y, z), v.call(w + 0.4, 0.07, 0.05), Color("f0ece0"))
+				for i in int(w * 2) + 1: m.box(v.call(-w / 2 + i * 0.5, 0.32 if z < 0 else 0.15, z), v.call(0.14, 0.64 if z < 0 else 0.3, 0.05), Color("f8f4e8"))
+			for x: float in [-w / 2 - 0.14, w / 2 + 0.14]: for i in int(d * 2) + 1: m.box(v.call(x, 0.26, -d / 2 + i * 0.5), v.call(0.05, 0.52, 0.14), Color("f8f4e8"))
+		"od_grass":
+			m.box(v.call(0, 0, 0), v.call(1, 0.06, 1), Color("4a7a3a"), 6)
+			for i in 13:
+				var q := Vector3(sin(i * 5.1 + int(o.n)) * 0.42, 0, cos(i * 3.7 + int(o.n) * 2) * 0.42)
+				m.bar(q, q + v.call(sin(i * 2.0) * 0.1, 0.24 + (i % 4) * 0.05, cos(i * 1.7) * 0.06), 0.06, [Color("5c9a44"), Color("6cae4e"), Color("4c8a3c")][i % 3], 0, 0, 4, 0.01)
+			if int(o.n) == 2: m.ball(v.call(0.1, 0.36, 0.1), v.call(0.06, 0.06, 0.06), Color("f4e060"))
+		"od_cut": m.box(v.call(0, 0, 0), v.call(1, 0.06, 1), Color(str(o.c)), 6)
+		"od_bed":
+			m.box(v.call(0, 0.06, 0), v.call(0.94, 0.12, 0.94), Color("5a4030"))
+			for i in 9: m.bar(v.call(-0.3 + (i % 3) * 0.3, 0.1, -0.3 + (i / 3) * 0.3), v.call(-0.3 + (i % 3) * 0.3, 0.34, -0.3 + (i / 3) * 0.3), 0.025, Color("4a8a3a")).ball(v.call(-0.3 + (i % 3) * 0.3, 0.4, -0.3 + (i / 3) * 0.3), v.call(0.1, 0.09, 0.1), [Color("e8587a"), Color("f0c040"), Color("e87a3a")][i % 3])
 		"od_till": _till(m)
 		"od_item": _item(m, o.k)
 		_: return false

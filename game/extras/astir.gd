@@ -468,6 +468,17 @@ static func sorry(s: Story, who: String) -> void:
 	Sound.play("good")
 
 
+## For the dossier: only what he has seen, or been told.
+static func about(who: String) -> Array:
+	var l: Array = []
+	if who not in FOLK: return l
+	var q := row_of(who)
+	if q.get("heard", false): l.append("Not speaking to %s. It's about %s.%s" % [q.b if q.a == who else q.a, _row(q.id)[1], " I know what HAPPENED." if q.get("clue", false) else ""])
+	var n := likes(who)
+	if n != 0: l.append({3: "Thinks I'm all right. MORE than all right. I've asked for it in writing.", 2: "Likes me. I'm looking into it.", 1: "Nodded at me. On PURPOSE.", -1: "A bit cross with me. I was only being ACCURATE.", -2: "Cross with me. There may have been an accusation.", -3: "Not speaking to me. LOUDLY."}[n])
+	return l
+
+
 static func medal(id: String) -> bool: return id == "astir" and num("solved") >= 5
 
 

@@ -507,7 +507,7 @@ class Bass extends Mini:
 				good += 1
 				wob = 1.0
 				Sound.play("bassnote", -2.0, pow(2.0, WALK[i] / 12.0))
-				if good % 8 == 0: said = ["Smooth. Like a buttered banister.", "They're SWAYING. Mrs. Hendershot's SWAYING.", "I'm so cool, I need a second COAT.", "My fingers hurt. That's how you know it's ART."][good / 8 % 4]
+				if good % 8 == 0: said = ["Smooth. Like a buttered banister.", "They're SWAYING. Mrs. Hendershot's SWAYING.", "I'm so cool, I need a second COAT.", "My fingers hurt. So do the ears of everybody in the room."][good / 8 % 4]
 				return
 		Sound.play("bonk", -14.0)
 

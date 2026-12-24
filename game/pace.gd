@@ -64,7 +64,7 @@ static func lets(id: String) -> bool:
 
 static func rank(id: String) -> int:
 	var i := ORDER.find(id)
-	return i if i >= 0 else 1000
+	return i if i in range(5) else NewTown.order(i if i >= 0 else 1000, id)
 
 
 ## Whether an untouched case is one of the few with a marker.

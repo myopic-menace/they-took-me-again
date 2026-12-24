@@ -153,7 +153,7 @@ func steps() -> Array:
 			await say("Some Kid", "What's your slogan?")
 			var i := await g.ask(["\"Ask questions. Tip hats.\"", "\"He's already looked into it.\"", "\"Less sun. More tenders.\""])
 			G.looked["slogan"] = i
-			await say("Some Kid", ["It's got manners. Old people are going to cry.", "It sounds like a threat. I love it.", "That's not a slogan. That's a MOVEMENT."][i])
+			await say("Some Kid", ["It's got manners. Old people are going to cry.", "It sounds like a threat. I love it.", "You could put that on a HAT."][i])
 			await say("Some Kid", "I charge two tenders an hour. Here's four signs and a hammer.")
 			await say("Norb", "Who gave you a HAMMER?")
 			await say("Some Kid", "Why?")

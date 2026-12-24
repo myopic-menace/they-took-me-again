@@ -314,7 +314,7 @@ func _jobs() -> Dictionary:
 
 func _hide() -> void:
 	if G.did("cu_j_ship"):
-		g.bark(["It's a fountain. It's an old one. There's a PLAQUE.", "It's a bouncy castle. Nobody's allowed on it. That's how you know it's the COUNTY'S.", "It's a hat. It's just a big hat. ...I'd wear it."][int(G.choices.get("cu_ship", 0))])
+		g.bark(["It's a fountain. It's an old one. There's a PLAQUE.", "It's a bouncy castle. Nobody's allowed on it. The COUNTY owns it.", "It's a hat. It's just a big hat. ...I'd wear it."][int(G.choices.get("cu_ship", 0))])
 		return
 	await talk([["Norb", "Forty feet of flying saucer. And it's on a YELLOW line."], ["Glorna", "I put my hazards on, dear."], ["Norb", "We can't move it. So we've got to make it into something ELSE. What's round, and big, and nobody'd ask about?"]])
 	var i := await pick("cu_ship", ["A water feature", "A bouncy castle", "The biggest hat in Ohio"])

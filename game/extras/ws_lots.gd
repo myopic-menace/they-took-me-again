@@ -9,6 +9,7 @@ extends RefCounted
 ##
 ## Extras.box("shop"): lot_<id>, lost_<id> (how often somebody else got it), lots (how many evenings), lots_at (when the last was), lots_best, harold_out.
 
+const FACTS := ["Somebody once bought a storage unit for a hundred dollars, and there was a SUBMARINE in it. It was a car. It was a car that was a submarine."]
 const JAR := 45
 const REST := 150.0 # seconds of play till there are more units to sell
 ## who: whose it was, says Fern. in: what it looks like in the dark, what it is, and what somebody would give him for it.

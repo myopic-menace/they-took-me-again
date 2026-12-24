@@ -123,7 +123,7 @@ func steps() -> Array:
 				if G.did("oh_r_lawn"):
 					g.bark("He's doing the edges. He's gone SOMEWHERE. I'm not going to wake him.")
 					return
-				await talk([["Lawn Vleem", "I mowed a STRIPE! And then a stranger went past, and I looked at the sky, and I said \"SUPPOSED TO RAIN LATER\"!"], ["Norb", "And what did the stranger say?"], ["Lawn Vleem", "He said \"WE NEED IT\"!"], ["Norb", "..."], ["Norb", "That's the most Ohio thing I've ever heard. I've got something in my EYE."], ["Lawn Vleem", "What's rain?"]])
+				await talk([["Lawn Vleem", "I mowed a STRIPE! And then a stranger went past, and I looked at the sky, and I said \"SUPPOSED TO RAIN LATER\"!"], ["Norb", "And what did the stranger say?"], ["Lawn Vleem", "He said \"WE NEED IT\"!"], ["Norb", "..."], ["Norb", "That's the most Ohio thing I've ever heard. I need to hold on to the BUS."], ["Lawn Vleem", "What's rain?"]])
 				s.done("oh_r_lawn"),
 			"@Fry Vleem": func() -> void:
 				if G.did("oh_r_food"):

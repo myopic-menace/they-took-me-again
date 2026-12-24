@@ -22,7 +22,7 @@ const HATTED := [
 	[["Norb", "I wore it first."], ["@", "It suits you."], ["Norb", "It suits me BECAUSE I wore it first."], ["@", "It's a bit small on you."]],
 	[["Norb", "Take it off."], ["@", "It's keeping my head warm."], ["Norb", "That isn't what it's FOR."], ["@", "What's it for?"], ["Norb", "...Presence."]],
 	[["@", "There was a fella on the bus with two on."], ["Norb", "TWO? At ONCE?"], ["@", "He seemed very sure of himself."]]]
-const HATS_ON := ["Eleven hats. I've counted eleven. That's not a TREND. That's an INVASION.", "I used to be the only one. I used to be SOMEBODY.", "Is this what it's like? Being NORMAL? I hate it.", "They're wearing it too far BACK. All of them."]
+const HATS_ON := ["Eleven hats. I've counted eleven. Two more and it's a COUNTRY.", "I used to be the only one. I used to be SOMEBODY.", "Is this what it's like? Being NORMAL? I hate it.", "They're wearing it too far BACK. All of them."]
 const HONKS := [
 	[["The goose", "HONK."], ["Norb", "I'm THINKING."], ["The goose", "Honk."], ["Norb", "That's what I was thinking."]],
 	[["Norb", "Report."], ["The goose", "HONK."], ["Norb", "Four of them? By the MAILBOX?"], ["The goose", "..."], ["Norb", "Good work."]],

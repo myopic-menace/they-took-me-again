@@ -113,7 +113,7 @@ const TALKS := {
 		[["Norb", "Do a trick."], ["Clown On A Break", "I'm on my break."], ["Norb", "When does it end?"], ["Clown On A Break", "It started in March."]],
 		[["Clown On A Break", "I'm not sad. This is just how they paint it."]],
 		[["Norb", "How many of you came in that car?"], ["Clown On A Break", "Just me, now. I get the front seat. It's awful."]],
-		[["Clown On A Break", "Kid asked me for a balloon dog. I made him a balloon mortgage."], ["Norb", "Did he like it?"], ["Clown On A Break", "He cried. That's how you know it's accurate."]]],
+		[["Clown On A Break", "Kid asked me for a balloon dog. I made him a balloon mortgage."], ["Norb", "Did he like it?"], ["Clown On A Break", "He cried. He's asked for a copy."]]],
 	"Goldfish Winner": [
 		[["Goldfish Winner", "I won him. His name's Kenneth."], ["Norb", "Why Kenneth?"], ["Goldfish Winner", "He told me."]],
 		[["Goldfish Winner", "Kenneth says you walk like a detective."], ["Norb", "...I LIKE Kenneth."]],
@@ -790,7 +790,7 @@ func happen(id: String) -> void:
 						g.bark("NOTHING TO SEE.", c.n)
 						await g.wait(2.4)
 						c.top = 7.0
-						g.bark("It's got a very nice VOICE. That's how they GET you.")
+						g.bark("It's got a very nice VOICE. I've told it my BIRTHDAY.")
 		"gnome":
 			var n := _bit(Kit.prop("gnome", {}), _near(2.4))
 			n.rotation.y = atan2(me.x - n.position.x, me.z - n.position.z)

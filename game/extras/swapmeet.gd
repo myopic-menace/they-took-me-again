@@ -32,7 +32,7 @@ const CASES := [
 const ITEMS := {
 	"spoon": ["A spoon", 1, "useful", "It's my best spoon. It's done SOUP."],
 	"button": ["A big button", 1, "shiny", "It came off something. Something IMPORTANT."],
-	"potholder": ["A potholder", 2, "soft", "It's been on fire. That's how you know it WORKS."],
+	"potholder": ["A potholder", 2, "soft", "It's been on fire. So it's had its fire."],
 	"candle": ["Half a candle", 2, "old", "It's the good half."],
 	"whistle": ["A whistle", 2, "loud", "I'm not going to blow it. ...I'm going to blow it."],
 	"globe": ["A snow globe", 3, "shiny", "There's no snow in it. It's a GLOBE."],

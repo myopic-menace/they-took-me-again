@@ -68,7 +68,7 @@ const FACTS := [
 	["@Joyce", "There's a day of the year when everybody's supposed to swap hats. I made it up. I think about it a LOT."],
 	["@Bernard", "Longitude was the hard one. Latitude you could do with a STICK. You know that, Bernard. I like saying it."],
 	["@Bernard", "A lighthouse keeper's called a wickie. After the wick. You could've been a Wickie, Bernard."],
-	["@Philippa", "Beethoven counted out sixty beans for every cup of coffee. EVERY cup. That's not a composer. That's a friend."],
+	["@Philippa", "Beethoven counted out sixty beans for every cup of coffee. EVERY cup. I'd have LENT him some."],
 	["@Ozzie", "Black's got a lot of words. Raven. Jet. Ink. \"Very dark GRAY\". You know them all, Ozzie."],
 	["@Philippa", "The fork goes on the left. It's the only thing on the left that I TRUST."],
 	["@Ozzie", "They put ketchup on sale as a medicine once. The 1830s. I've been taking it as a PRECAUTION."],

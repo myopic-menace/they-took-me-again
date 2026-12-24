@@ -66,7 +66,9 @@ static func basement(p: Place) -> void:
 	p.glow = 0.42
 	p.tune = "basement"
 	p.house("base", 1, 1, 14, 10, {"roof": "none", "c": "141012", "p": 0})
-	p.room("base", "The Command Center", 1, 1, 9, 9, Color("6f6a64"), 13, Color("7a5a3e"), 17)
+	var walls := Paint.now("wall") # he can do it up
+	var floor_ := Paint.now("floor")
+	p.room("base", "The Command Center", 1, 1, 9, 9, Color(floor_[3]), floor_[4], Color(walls[3]), walls[4])
 	p.room("base", "Laundry", 10, 1, 5, 5, Color("77736c"), 13, Color("8a8a80"), 2)
 	p.room("base", "Mom's Storage", 10, 6, 5, 4, Color("6a665e"), 13, Color("7f7a72"), 2)
 	p.door(10, 2, 1, {})

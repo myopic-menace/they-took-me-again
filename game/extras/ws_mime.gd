@@ -6,6 +6,7 @@ extends RefCounted
 ##
 ## Extras.box("mime"): shows, best (stars), got_<id> (guessed), last (the finale's done).
 
+const FACTS := ["A mime can talk. He's just WINNING.", ["@The Mime", "I'll do the talking. That's how this works. That's how it's ALWAYS worked."]]
 const WHO := "The Mime, off duty"
 const BOX := "He's trapped in a box"
 ## which, what it is, what it isn't, and what he says when he's allowed to
