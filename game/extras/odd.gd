@@ -300,6 +300,7 @@ static func work(s: Story, k: String) -> void:
 	if first or n > 1: await Workshop.say(s, j[5] if first and n > 0 else [["Norb", PAID[n]]])
 	Purse.earn(g, PAY[n] + (FIRST if first else 0), "★".repeat(n) + "☆".repeat(3 - n) + "  " + PAID[n])
 	G.points += 1 + (2 if first else 0)
+	if j[1] in Astir.FOLK and (n == 3 or n == 0): Astir.nudge(j[1], 1 if n == 3 else -1) # they talk
 	if done() == JOBS.size() and "od_bag" not in G.owned: await s._new_hat("od_bag")
 	G.save()
 
