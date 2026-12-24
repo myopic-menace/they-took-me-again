@@ -492,7 +492,8 @@ class Menu extends Mini:
 			return Rect2(90, size.y * 0.44 + i * tall, 460, tall - 5)
 		var h := 46.0
 		var top := size.y / 2 - rows.size() * h / 2 + 40
-		return Rect2(size.x / 2 - 230, top + i * h, 460, h - 5)
+		var wide: float = o.get("wide", 460)
+		return Rect2(size.x / 2 - wide / 2, top + i * h, wide, h - 5)
 
 	func _input(e: InputEvent) -> void:
 		if ended or not is_visible_in_tree() or get_index() != get_parent().get_child_count() - 1:

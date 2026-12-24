@@ -57,7 +57,8 @@ func _all() -> void:
 ## The main story, or the Christmas one.
 func tell(which: String) -> void:
 	G.special = which
-	G.path = Noel.PATH if which == "claus" else Decaf.PATH if which == "decaf" else G.PATH if which == "" else "user://%s.save" % which
+	var what := "story" if which == "" else which
+	G.path = Saves.file(what, Saves.at(what))
 	steps = []
 	if which == "claus":
 		steps = Noel.new(self).steps()

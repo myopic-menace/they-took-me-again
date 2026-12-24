@@ -176,20 +176,26 @@ func title() -> void:
 	Sound.music("title")
 	_hover(Vector3(15.5, 7.2, 27.5))
 	story.tell("")
-	var rows: Array = []
-	var kept := G.saved()
-	if not kept.is_empty():
-		var mins := int(float(kept.get("seconds", 0.0)) / 60.0)
-		rows.append(["Continue" + ("  (%s in)" % ("%d h %d min" % [mins / 60, mins % 60] if mins >= 60 else "%d min" % mins) if mins > 0 else ""), _continue, 0, "Right where you left it."])
-	rows.append(["New game", _new, 0, "The whole story: Norb, his mother's basement, and a town that's hiding something." + (" Your saved game is kept to one side." if not kept.is_empty() else "")])
-	rows.append(["The Claus File: a Christmas special", _claus, 0, "One snowy night, and a file on Santa. A whole story by itself, about twenty minutes. It has its own save, and spoils nothing."])
-	rows.append(["The Long Morning: stay awake till breakfast", _decaf, 0, "Survival. It's 4 AM, the whole town's asleep on its feet, and all you've got is hot coffee. Three difficulties and a best score. It has its own save."])
-	rows += Extras.rows(self)
-	rows.append(["Settings", func() -> void: settings(), 0, "Sound, how fast people talk, the picture, the buttons, and how hard it is."])
-	rows.append(["Quit", func() -> void: leave(), 0, "The game saves by itself."])
-	_title = TitlePage.new({"rows": rows, "left": true, "shade": 0.0})
+	Saves.move_in()
+	_title = TitlePage.new({"rows": _rows(), "left": true, "shade": 0.0})
 	ui.over.add_child(_title)
 	ui.fade(0.0, 1.0)
+
+
+func _rows() -> Array:
+	var last := Saves.last()
+	if last > 0 and last != Saves.at("story"): Saves.take("story", last)
+	var rows: Array = []
+	if last > 0:
+		var mins := float(G.saved(Saves.file("story", last)).get("seconds", 0.0))
+		rows.append(["Continue" + (": " + Saves.called("story", last) if Saves.all("story").size() > 1 else "") + ("  (%s in)" % Saves.time(mins) if mins >= 60.0 else ""), _continue, 0, "Right where you left it."])
+	rows.append(["New game", _new, 0, "The whole story: Norb, his mother's basement, and a town that's hiding something." + (" It gets a save of its own." if last > 0 else "")])
+	if last > 0: rows.append(["Saved games", func() -> void: Saves.open(self, "story", "SAVED GAMES", _continue, _new), 0, "All of them. One for everybody who plays, or for every time you change your mind."])
+	rows += Extras.rows(self)
+	rows.append(["More to play", more, 0, "The Claus File, The Long Morning and The Long Sit. Three smaller games, each by itself."])
+	rows.append(["Settings", func() -> void: settings(), 0, "Controls, sound, how fast people talk, the picture, and how hard it is."])
+	rows.append(["Quit", func() -> void: leave(), 0, "The game saves by itself."])
+	return rows
 
 
 class TitlePage extends Mini.Menu:
@@ -232,19 +238,42 @@ class TitlePage extends Mini.Menu:
 		text(Vector2(size.x - 80, size.y - 18), Game.VERSION, 19, UI.DIM)
 
 
+## The games beside the story.
+func more() -> void:
+	var l: Array = [["claus", "The Claus File", _claus, "A Christmas special. One snowy night, and a file on Santa. A whole story by itself, about twenty minutes. It spoils nothing."],
+		["decaf", "The Long Morning", _decaf, "Survival. It's 4 AM, the whole town's asleep on its feet, and all you've got is hot coffee. Three difficulties and a best score."]] + Extras.modes(self)
+	var rows: Array = []
+	for q: Array in l: rows.append([q[1], _mode.bind(q[0], q[1], q[2]), 0, q[3]])
+	rows.append(["Back", _shut])
+	ui.over.add_child(Mini.Menu.new({"head": "MORE TO PLAY", "sub": "Each has its own saves. None of them touch the story.", "back": _shut, "rows": rows, "shade": 0.85, "wide": 620}))
+
+
+## One of them: straight in the first time, and then the list of saves.
+func _mode(what: String, head: String, play_: Callable) -> void:
+	var fresh := func() -> void:
+		Saves.take(what, maxi(1, Saves.free(what)))
+		play_.call()
+	if Saves.all(what).is_empty(): fresh.call()
+	else: Saves.open(self, what, head.to_upper(), play_, fresh)
+
+
+func full() -> void:
+	ui.over.add_child(Mini.Menu.new({"head": "NO ROOM", "sub": "There are %d saves already. Delete one in \"Saved games\" first." % Saves.MOST, "back": _shut, "rows": [["Right", _shut]], "shade": 0.85}))
+
+
 func _new() -> void:
-	if not G.saved().is_empty() and not robot:
-		var shut := _shut
-		var rows: Array = [["Keep my game", shut], ["Start over", func() -> void: _shut(); G.put_by(); _begin_new()]]
-		if not G.old().is_empty():
-			rows.append(["Swap to my old game", func() -> void: _shut(); G.swap_old(); _continue()])
-		var m := Mini.Menu.new({"head": "START OVER?", "sub": "Your saved game is put to one side. You can swap back to it from here.", "back": shut, "rows": rows})
-		ui.over.add_child(m)
-	else:
-		_begin_new()
+	var n := Saves.free("story") if not robot else 1
+	if n == 0:
+		full()
+		return
+	G.wipe()
+	if not await _form(): # the title's still there, underneath
+		return
+	Saves.take("story", n)
+	_from_title()
 
 
-## One night in December. It's got its own saved game, so it can be played at any time.
+## One night in December.
 func _claus() -> void:
 	story.tell("claus")
 	if G.saved().is_empty() or robot:
@@ -253,7 +282,7 @@ func _claus() -> void:
 	var shut := func() -> void:
 		story.tell("")
 		_shut()
-	ui.over.add_child(Mini.Menu.new({"head": "THE CLAUS FILE", "sub": "He was in the middle of something.", "back": shut, "rows": [["Carry on", func() -> void: _shut(); G.restore(); _from_title()], ["From the start", func() -> void: _shut(); _begin_claus()], ["Not now", shut]]}))
+	ui.over.add_child(Mini.Menu.new({"head": "THE CLAUS FILE", "sub": "He was in the middle of something.", "back": shut, "shade": 0.85, "rows": [["Carry on", func() -> void: G.restore(); _from_title()], ["From the start", func() -> void: _begin_claus()], ["Not now", shut]]}))
 
 
 ## The Decaf Incident, without the story: how long can he stay up?
@@ -261,7 +290,6 @@ func _decaf() -> void:
 	var rows := []
 	for i in 3:
 		rows.append(["%s.  %s" % [Decaf.HARD[i][0], Decaf.HARD[i][1]], func() -> void:
-			_shut()
 			Settings.decaf_hard = i
 			Settings.save()
 			story.tell("decaf")
@@ -269,18 +297,11 @@ func _decaf() -> void:
 			G.looks["hard"] = str(i)
 			_from_title()])
 	rows.append(["Not now", _shut])
-	ui.over.add_child(Mini.Menu.new({"head": "THE LONG MORNING", "sub": "The whole town's asleep on its feet. Breakfast's at nine. Best so far: %d" % Settings.decaf, "back": _shut, "rows": rows, "at": Settings.decaf_hard}))
+	ui.over.add_child(Mini.Menu.new({"head": "THE LONG MORNING", "sub": "The whole town's asleep on its feet. Breakfast's at nine. Best so far: %d" % Saves.best("decaf"), "back": _shut, "rows": rows, "at": Settings.decaf_hard, "shade": 0.85}))
 
 
 func _begin_claus() -> void:
 	G.wipe()
-	_from_title()
-
-
-func _begin_new() -> void:
-	G.wipe()
-	if not await _form(): # the title's still there, underneath
-		return
 	_from_title()
 
 
@@ -295,14 +316,16 @@ func _form() -> bool:
 
 
 func _continue() -> void:
+	Settings.save()
 	G.restore()
 	_from_title()
 
 
 func _from_title() -> void:
-	_title.ended = true
+	Settings.save()
+	for c in ui.over.get_children(): c.ended = true
 	await ui.fade(1.0, 0.6)
-	_title.queue_free()
+	for c in ui.over.get_children(): c.queue_free()
 	_hover(Vector3.INF)
 	begin()
 
@@ -315,7 +338,18 @@ func begin() -> void:
 
 ## Closes the page on top.
 func _shut() -> void:
-	ui.over.get_child(-1).queue_free()
+	_shut_now()
+
+
+## And it's off the pile already, so the next one down is on top.
+func _shut_now() -> void:
+	var m := ui.over.get_child(-1)
+	ui.over.remove_child(m)
+	m.queue_free()
+	if ui.over.get_child_count() > 0 and ui.over.get_child(-1) is TitlePage and G.special == "": # the saves may have changed
+		var t: TitlePage = ui.over.get_child(-1)
+		t.rows = _rows()
+		t.at_ = mini(t.at_, t.rows.size() - 1)
 
 
 func pause() -> void:

@@ -131,15 +131,23 @@ static func rows(g: Game) -> Array:
 
 static func _ask(g: Game) -> void:
 	var shut := g._shut
-	g.ui.over.add_child(Mini.Menu.new({"head": "AGAIN, FROM THE TOP", "sub": "The game you finished is kept to one side. You can swap back to it, under \"New game\".", "back": shut, "rows": [
+	g.ui.over.add_child(Mini.Menu.new({"head": "AGAIN, FROM THE TOP", "sub": "The game you finished stays as it is, under \"Saved games\".", "back": shut, "rows": [
 		["He's done this before", func() -> void:
 			shut.call()
 			var was := G.saved()
-			G.put_by()
+			var n := Saves.free("story")
+			if n == 0:
+				g.full()
+				return
 			G.wipe()
 			if await g._form():
+				Saves.take("story", n)
 				begin(was)
 				g._from_title()], ["Not now", shut]]}))
+
+
+static func forget() -> void:
+	_was.clear()
 
 
 ## A new game, with what comes along from the old one. Traits are on the form, so he can be somebody else this time.

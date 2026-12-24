@@ -102,8 +102,8 @@ var pulled := "" # what's been doing the most to get him outside
 
 # ================================================================ hooks
 
-static func rows(g_: Game) -> Array:
-	return [["The Long Sit: how long can he stay in?", func() -> void: _open(g_), 0, "Keep Norb going, day after day, without him leaving the house. Tenders, fizz, visitors, and a kitchen to raid at night. It has its own save."]]
+static func modes(g_: Game) -> Array:
+	return [["endless", "The Long Sit", _open.bind(g_), "Keep Norb going, day after day, without him leaving the house. Tenders, fizz, visitors, and a kitchen to raid at night."]]
 
 
 static func tale(which: String, story: Story) -> Array:
@@ -138,8 +138,8 @@ static func _open(g_: Game) -> void:
 	if not kept.is_empty() and kept.get("extra", {}).get("endless", {}).has("day"):
 		l.append(["Carry on from day %d" % int(kept.extra.endless.day), func() -> void: g_._shut(); G.restore(); g_._from_title()])
 	l += [["Start from the first day", fresh], ["Not now", shut]]
-	g_.ui.over.add_child(Mini.Menu.new({"head": "THE LONG SIT", "back": shut, "rows": l,
-		"sub": "The world's out there. He's in HERE.   Challenge: %s.   %s" % [Settings.LEVELS[Settings.level][0], "Best so far: %d day%s." % [Settings.endless, "" if Settings.endless == 1 else "s"] if Settings.endless > 0 else "Nobody's ever tried."]}))
+	g_.ui.over.add_child(Mini.Menu.new({"head": "THE LONG SIT", "back": shut, "rows": l, "shade": 0.85,
+		"sub": "The world's out there. He's in HERE.   Challenge: %s.   %s" % [Settings.LEVELS[Settings.level][0], "Best so far: %d day%s." % [Saves.best("endless"), "" if Saves.best("endless") == 1 else "s"] if Saves.best("endless") > 0 else "Nobody's ever tried."]}))
 
 
 func its_steps() -> Array:
@@ -733,10 +733,11 @@ func _lost() -> void:
 	var n := day()
 	var why := pulled if ENDS.has(pulled) else "talk"
 	last = {"day": n, "why": why}
-	var best := Settings.endless
+	var best := Saves.best("endless")
 	if n > best and not g.robot:
-		Settings.endless = n
+		Settings.endless = maxi(n, Settings.endless)
 		Settings.save()
+	if not g.robot: Saves.scored("endless", n)
 	for v: Dictionary in here:
 		if v.has("p") and is_instance_valid(v.p): v.p.pose = "cheer"
 	g.locker = ""

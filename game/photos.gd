@@ -2,15 +2,29 @@ class_name Photos
 ## His photographs, kept as real pictures: whatever was on the screen, with his thumb in the corner.
 ## Odd things are kept under their own name. The rest are "own" ones, and only the newest stay.
 
-const DIR := "user://photos"
 const KEEP := 12
 const SKIN := Color("cf957b")
 
 static var _kept := {} # pictures already read from the disk
 
 
+## Each save has its own.
+static func dir(n := 0) -> String:
+	if n == 0: n = Saves.at("story")
+	return "user://photos" if n == 1 else "user://photos-%d" % n
+
+
 static func path(id: String) -> String:
-	return "%s/%s.png" % [DIR, id]
+	return "%s/%s.png" % [dir(), id]
+
+
+static func forget() -> void:
+	_kept.clear()
+
+
+static func copy(from: int, to: int) -> void:
+	DirAccess.make_dir_recursive_absolute(dir(to))
+	for f in DirAccess.get_files_at(dir(from)): DirAccess.copy_absolute(dir(from) + "/" + f, dir(to) + "/" + f)
 
 
 ## What the camera sees, as a small picture. Null when nothing is being drawn.
@@ -55,7 +69,7 @@ static func thumb(im: Image, seed_: int) -> void:
 
 
 static func keep(im: Image, id: String) -> void:
-	DirAccess.make_dir_recursive_absolute(DIR)
+	DirAccess.make_dir_recursive_absolute(dir())
 	thumb(im, absi(id.hash()))
 	im.save_png(path(id))
 	_kept.erase(id)
