@@ -97,6 +97,7 @@ func _ready() -> void:
 	await small_games()
 	await sneaking()
 	await photos()
+	await bus()
 	await saving()
 	await several()
 	await game_night()
@@ -210,7 +211,7 @@ func menus() -> void:
 	check(g.playing and g.story.now.id == "wake", "new game starts")
 	await read_on()
 	check(g.busy == 0 and g.ui.goal_label.text == "Check the forum", "first goal is given after the talking")
-	check("A" in Controls.key("use"), "hints name the controller's buttons")
+	check(Controls.called("use", 1) == "A" and Controls.key("use") == Caps.letter("use", 1), "hints name the controller's buttons")
 	var from := g.norb.position
 	stick(Vector2(0.7, 0.7))
 	await frames(30)
@@ -229,6 +230,17 @@ func menus() -> void:
 		turned[coat.page] = true
 		await press(JOY_BUTTON_RIGHT_SHOULDER)
 	check(turned.size() == Loot.Pockets.PAGES.size() and coat.page == 0, "every page of the coat can be turned to")
+	var had_finds := G.finds.duplicate()
+	G.finds = {"dentures": 1, "tender": 2, "bottlecap": 1}
+	await press(JOY_BUTTON_RIGHT_SHOULDER)
+	check(coat.list()[0] == "tender" and coat.does() == "Eat", "food comes first in his coat")
+	await press(JOY_BUTTON_A)
+	check(int(G.finds.tender) == 1 and coat.said != "", "A eats it")
+	await press(JOY_BUTTON_DPAD_RIGHT)
+	check(coat.said == "" and Uses.of(coat.list()[coat.at_]).say != "", "the next thing says what it's for")
+	await press(JOY_BUTTON_A)
+	check(coat.said != "" and G.finds.size() == 3 and page() == coat, "A has something to say about what can't be eaten")
+	G.finds = had_finds
 	await press(JOY_BUTTON_B)
 	await frames(4)
 	check(page() == null and not g.norb.sneaking and g.busy == 0, "B shuts them, and only that")
@@ -347,7 +359,7 @@ func tracks() -> void:
 	G.cases["pie"] = -1
 	Track.pick(Track.STORY)
 	await frames(5)
-	check(Track.choice() and g.ui.goal_tag.visible and g.ui.goal_tag.get_child(0).text == "TRACKING: MAIN STORY" and "LB" in g.ui.goal_tag.get_child(1).text, "the corner says he's on the main story, and what changes it")
+	check(Track.choice() and g.ui.goal_tag.visible and g.ui.goal_tag.get_child(0).text == "TRACKING: MAIN STORY" and Controls.key("board") in g.ui.goal_tag.get_child(1).text, "the corner says he's on the main story, and what changes it")
 	await press(JOY_BUTTON_LEFT_SHOULDER)
 	var p: Cases.Files = page()
 	check(p.ids()[p.at_] == Track.STORY, "The Files open at what he's tracking")
@@ -391,31 +403,31 @@ func hinted() -> void:
 	G.flags["files"] = true
 	G.extra.erase("hints")
 	G.seconds = 10.0
-	await frames(5)
-	check("pockets" in g.ui.hints.text and "run" in g.ui.hints.text, "a new game says what the buttons do")
+	await frames(30)
+	check(g.ui.hint_box.modulate.a == 1.0 and "pockets" in Hints.line(g) and "run" in Hints.line(g), "a new game says what the buttons do")
 	for i in Hints.ENOUGH:
 		await press(JOY_BUTTON_Y)
 		await press(JOY_BUTTON_B)
 	await frames(5)
-	check(not "pockets" in g.ui.hints.text and "run" in g.ui.hints.text, "and stops, for the ones he's used: " + g.ui.hints.text)
+	check(not "pockets" in Hints.line(g) and "run" in Hints.line(g), "and stops, for the ones he's used: " + Hints.line(g))
 	G.extra.erase("hints")
 	G.seconds = 5000.0
 	Hints._idle = 0.0
 	Hints._help = 0.0
 	await frames(60)
-	check(g.ui.hints.modulate.a == 0.0, "a save that's well along has none")
+	check(g.ui.hint_box.modulate.a == 0.0, "a save that's well along has none")
 	await frames(700)
-	check(g.ui.hints.modulate.a == 1.0 and "files" in g.ui.hints.text, "they come back when he stands about")
+	check(g.ui.hint_box.modulate.a == 1.0 and "files" in Hints.line(g), "they come back when he stands about")
 	stick(Vector2(1, 0))
 	await frames(330)
 	stick(Vector2.ZERO)
-	check(g.ui.hints.modulate.a == 0.0, "and go once he's off again")
+	check(g.ui.hint_box.modulate.a == 0.0, "and go once he's off again")
 	Settings.hints = 1
 	await frames(60)
-	check(g.ui.hints.modulate.a == 1.0, "or always")
+	check(g.ui.hint_box.modulate.a == 1.0, "or always")
 	Settings.hints = 2
 	await frames(800)
-	check(g.ui.hints.modulate.a == 0.0, "or never")
+	check(g.ui.hint_box.modulate.a == 0.0, "or never")
 	Settings.hints = 0
 
 
@@ -434,7 +446,7 @@ func buttons() -> void:
 	check(p.asking, "the d-pad can't be had")
 	await press(JOY_BUTTON_X)
 	check(not p.asking and Controls.button("sneak", 1) == JOY_BUTTON_X and Controls.button("lecture", 1) == JOY_BUTTON_B, "sneak moves to X, and what was there gets B")
-	check(Controls.button("back", 1) == JOY_BUTTON_B and Controls.key("sneak") == "X", "B still goes back, and the words on screen follow")
+	check(Controls.button("back", 1) == JOY_BUTTON_B and Controls.called("sneak", 1) == "X", "B still goes back, and the words on screen follow")
 	var e := InputEventJoypadButton.new()
 	e.button_index = JOY_BUTTON_X
 	e.pressed = true
@@ -665,6 +677,24 @@ func photos() -> void:
 	check("mailbox" in g.story.still_odd() and "pond" not in g.story.still_odd(), "a wrong one says what's left to try")
 
 
+## The bus says which stop he wants, and starts there.
+func bus() -> void:
+	await jump("bowl")
+	for q: Array in [["hill", "WPUD Hill"], ["lake", "Lake Disappointment"], ["mall", "Pudding Plaza"]]:
+		for c: Dictionary in Cases.LIST:
+			if Cases.could(c.id) and Cases.next(c.id).get("place", "") == q[0]: Track.pick(c.id)
+		g.story._bus()
+		for i in 40:
+			if g.ui._asking: break
+			await press(JOY_BUTTON_A)
+			await frames(4)
+		var there: String = g.ui._options[g.ui._choice] if g.ui._asking else ""
+		check(there.begins_with(q[1]) and "tracking" in there, "the bus points out the stop for %s: %s" % [G.follow, there])
+		g.ui._pick(g.ui._options.size() - 1)
+		await frames(10)
+	Track.pick(Track.STORY)
+
+
 func sneaking() -> void:
 	await jump("sneak1")
 	check(g.guards.size() == 2, "guards are on duty")
@@ -819,6 +849,21 @@ func several() -> void:
 	await frames(90)
 	await read_on()
 	check(g.playing and G.path == G.PATH and G.special == "", "and the story carries on")
+	Settings.level = 2
+	Saves.keep(g)
+	Settings.level = 0 # somebody else had a go, and liked it gentler
+	Saves.wear(g)
+	check(Settings.level == 2, "how hard it is belongs to the save")
+	Settings.level = 1
+	Saves.keep(g)
+	g._whose.call_deferred(1)
+	await frames(6)
+	check(page() is Saves.NameIt, "a second new game asks whose it is")
+	await press(JOY_BUTTON_B)
+	await frames(4)
+	page().queue_free()
+	await frames(4)
+	check(Saves.called("story", 1) == "BA", "and takes no for an answer")
 	Saves.drop("decaf", 1)
 	Saves.drop("story", 1)
 

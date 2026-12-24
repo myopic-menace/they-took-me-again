@@ -466,7 +466,7 @@ class Run extends Mini:
 			draw_rect(Rect2(a + Vector2(780, 2), Vector2(90, 32)), Color(0, 0, 0, 0.55))
 			draw_string(Kit.title, a + Vector2(766, 26), "%.1f" % maxf(clock, 0.0), HORIZONTAL_ALIGNMENT_RIGHT, 96, 26, Color.WHITE)
 			if talkt > 0.0: bar(a + Vector2(150, 384), 90, 1.0 - talkt / 6.5, UI.DIM)
-			else: text(a + Vector2(150, 398), "%s: Actually..." % Controls.key("use"), 21, UI.GREEN)
+			else: text(a + Vector2(150, 398), "%s: Actually..." % Controls.key("use"), 21, UI.TEXT)
 		if said_t > 0.0: ConGames.bubble(self, a + Vector2(438, 118 if air <= 0.0 else 84), said, UI.AMBER, 24)
 		if clock < 0.0: middle(a + Vector2(438, 170), str(ceili(-clock)), 110, Color.WHITE, Kit.title)
 		elif clock < 1.0: middle(a + Vector2(438, 170), "GO!", 110, UI.GREEN, Kit.title)

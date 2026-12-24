@@ -582,7 +582,7 @@ class Mix extends Mini:
 		var at := b.position + Vector2(26, 36)
 		text(at, "Recipes: %d of %d" % [Snacks.made(), Snacks.RECIPES.size()], 22, Color("8a2f2a"), Kit.bold)
 		if page < 0:
-			draw_multiline_string(Kit.hand, at + Vector2(0, 44), "Every page is a clue. I wrote them in my SLEEP.\n\n[%s] and [%s] turn the page." % [Controls.key("prev"), Controls.key("next")], HORIZONTAL_ALIGNMENT_LEFT, 192, 21, 9, Color("3a342c"))
+			draw_multiline_string(Kit.hand, at + Vector2(0, 44), "Every page is a clue. I wrote them in my SLEEP.\n\n%s and %s turn the page." % [Controls.key("prev"), Controls.key("next")], HORIZONTAL_ALIGNMENT_LEFT, 192, 21, 9, Color("3a342c"))
 			return
 		var q := entry()
 		var known := Snacks.sub("made").has(q[0])

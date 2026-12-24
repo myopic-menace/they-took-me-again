@@ -11,6 +11,7 @@ func _ready() -> void:
 	G.points = 7
 	G.cases["c_trash"] = -1
 	G.owned = ["propeller", "lava"]
+	Controls.pad = "--pad" in OS.get_cmdline_user_args()
 	var out := "/tmp/minis"
 	var only: Array = [] # --only=dip,line
 	for a in OS.get_cmdline_user_args():

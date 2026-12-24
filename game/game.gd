@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs the game: moves Norb, finds what he can use, keeps the guards honest, and gives the story its verbs.
 
-const VERSION := "0.51.0"
+const VERSION := "0.52.0"
 const ZOOM := {"court": 11.5, "ohioland": 12.5, "museum": 12.5, "quest": 13.0, "airport": 13.0, "sim": 12.5, "noir": 10.5, "lint": 12.0, "plant": 12.5, "basement": 10.0, "noelbase": 10.0, "pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "fair": 14.0, "lanes89": 13.0, "dream": 11.5, "school": 12.5, "noel": 12.5, "noelroof": 13.0, "under": 12.0, "ship": 12.0, "audit": 14.0}
 static var me: Game
 
@@ -302,8 +302,20 @@ func _new() -> void:
 	G.wipe()
 	if not await _form(): # the title's still there, underneath
 		return
+	var several := not robot and Saves.last() > 0
 	Saves.take("story", n)
+	if several: await _whose(n)
 	_from_title()
+
+
+## The second one somebody starts here. It's only a name, and they needn't.
+func _whose(n: int) -> void:
+	var name_ := [null]
+	var m := Saves.NameIt.new({"was": "", "no": "never mind", "done": func(s: String) -> void: name_[0] = s, "back": func() -> void: name_[0] = ""})
+	ui.over.add_child(m)
+	while name_[0] == null: await get_tree().process_frame
+	m.ended = true
+	if name_[0] != "": Saves.note("story", n, {"name": name_[0]})
 
 
 ## One night in December.
@@ -361,6 +373,7 @@ func _from_title() -> void:
 	for c in ui.over.get_children(): c.queue_free()
 	_hover(Vector3.INF)
 	begin()
+	if not robot: Saves.wear.call_deferred(self)
 
 
 ## Where he is, if he's free to go anywhere: what a save comes back to.
@@ -403,6 +416,7 @@ func pause(why := "") -> void:
 	var midway := busy > 0 # somebody's talking, or there's a game on: he can stop, but it isn't a place to save from
 	get_tree().paused = true
 	ui.over.z_index = 1 # over whatever's being said, and over a title card
+	ui.hints.modulate.a = 0.0 # those buttons do nothing in here
 	var back := func() -> void:
 		get_tree().paused = false
 		ui.over.z_index = 0
@@ -460,7 +474,9 @@ func settings() -> void:
 		return [func() -> String: return "%s: %d%%" % [name_, roundi(float(Settings.get(k)) * 100)], func(way: int) -> void:
 			Settings.set(k, clampf(float(Settings.get(k)) + way * 0.1, 0.0, 1.0))
 			Settings.save(), 1]
-	var back := _shut
+	var back := func() -> void:
+		Saves.keep(self)
+		_shut()
 	var sure := [0] # asked, and then done
 	var m := Mini.Menu.new({"head": "SETTINGS", "shade": 0.8, "back": back, "rows": [
 		["Controls", func() -> void: ui.over.add_child(_awake(ButtonsPage.new({"back": _shut}))), 0, "Every button, on a controller and a keyboard. You can move any of them."],
@@ -677,8 +693,8 @@ func talk(lines: Array) -> void:
 	loose()
 
 
-func ask(options: Array) -> int:
-	ui.ask(options)
+func ask(options: Array, first := 0) -> int:
+	ui.ask(options, first)
 	if robot:
 		await _robot.seen("ask")
 		var i := story.robot_pick(options)
@@ -701,7 +717,7 @@ func play(m: Mini) -> float:
 	if not robot and not is_page(m): m.hold_on(0.7)
 	ui.over.add_child(m)
 	ui.way_out.visible = not is_page(m)
-	ui.way_out.text = "%s: a breather, or skip this" % Controls.key("pause")
+	ui.way_out.text = Controls.tidy("%s: a breather, or skip this" % Controls.key("pause"))
 	if not robot and not is_page(m) and not G.did("stuck_tip"): _stuck(m)
 	if robot and _robot.ways and not is_page(m): _robot.way_out(m)
 	elif robot:
@@ -760,6 +776,11 @@ static func leave(code := 0) -> void:
 func papers(which: String) -> void:
 	while true:
 		var m: Mini = Mini.Board.new() if which == "board" else Petty.Book.new() if which == "book" else Secrets.Book.new() if which == "secrets" else Dossier.Page.new() if which == "people" else Cases.Files.new()
+		var all := ["files", "people", "board"].filter(func(k: String) -> bool: return G.did("files") if k == "files" else k == "board" or Dossier.on())
+		var called := {"files": "Files", "people": "Dossier", "board": "Board"}
+		if which in ["book", "secrets"]: m.sides = ["", "Files"]
+		elif all.size() == 2: m.sides = ["", called[all[1 - all.find(which)]]]
+		elif all.size() > 2: m.sides = [called[all[posmod(all.find(which) - 1, all.size())]], called[all[posmod(all.find(which) + 1, all.size())]]]
 		await play(m)
 		if m is Dossier.Page and not m.way.is_empty():
 			await Dossier.visit(m.way)
@@ -770,9 +791,7 @@ func papers(which: String) -> void:
 		if not m.flip:
 			return
 		if which in ["book", "secrets"]: which = "files"
-		else:
-			var all := ["files", "people", "board"].filter(func(k: String) -> bool: return G.did("files") if k == "files" else k == "board" or Dossier.on())
-			which = all[posmod(all.find(which) + m.leaf, all.size())]
+		else: which = all[posmod(all.find(which) + m.leaf, all.size())]
 
 
 ## Skipping the walk is for when he's only walking: not on a mission, and not with somebody after him.
@@ -787,6 +806,13 @@ func can_hurry() -> bool:
 ## A shortcut, off the map.
 func shortcuts() -> bool:
 	return can_hurry() and not Otherwise.lost(self)
+
+
+## What's in his coat, and off to wherever he's taking some of it.
+func _coat() -> void:
+	var m := Loot.Pockets.new()
+	await play(m)
+	if not m.off.is_empty(): await Uses.go(m.off)
 
 
 ## The map, and wherever he points at on it.
@@ -854,6 +880,7 @@ func bark(text: String, who: Node3D = null) -> void:
 	if p == null:
 		return
 	var c := UI.TEXT if p == norb else Color(UI.NAMES.get(p.who if p is Person else "", "d8d4c4"))
+	if p == norb or p is Person: Said.note(G.hero if p == norb else p.who, text, UI.AMBER if p == norb else c)
 	ui.bark(p, text, c, 2.05 * (p.scale.y if p is Person else 1.0))
 	if p is Person:
 		p.talking = 0.6 + text.length() * 0.05
@@ -1293,17 +1320,21 @@ func _process(dt: float) -> void:
 	var on_case := Track.on_case()
 	ui.target_case = story.target(c) if c != "" and not Otherwise.lost(self) else null
 	ui.case_line(Track.title(G.follow) + ("   " + Cases.tally(G.follow) if Cases.clues(G.follow).y > 0 else "") if on_case or Track.waiting() else "", story.case_hint(G.follow) if on_case or Track.waiting() else "")
-	ui.tracking(Track.kind(G.follow if on_case else Track.STORY) if Track.here() else "", ("%s: the notebook" if Track.book() else "%s to change") % Controls.key("board") if Track.choice() and Hints.wanted("track", self) else "", on_case, story.now.get("only_case", "") == "" or not on_case)
+	ui.tracking(Track.kind(G.follow if on_case else Track.STORY) if Track.here() else "", ("%s The notebook" if Track.book() else "%s Change") % Controls.key("board") if Track.choice() and Hints.wanted("track", self) else "", on_case, story.now.get("only_case", "") == "" or not on_case)
 	var hh := int(hour) % 24
 	ui.clock.text = "%d:%02d %s" % [(hh + 11) % 12 + 1, int(fmod(hour, 1.0) * 60), "AM" if hh < 12 else "PM"] if place.sky and place.key not in ["home", "hill", "lake", "fair"] or place.key == "basement" else {"home": "HALF PAST GOO", "moon": "STILL THURSDAY", "mall": "ALWAYS NOON", "hill": "LATE", "lake": "BUG O'CLOCK", "fair": "TENDER O'CLOCK", "office": "OFFICE HOURS", "plant": "TOUR TIME", "airport": "NOW BOARDING", "sim": "12:00 12:00", "noir": "8:14, STILL", "lint": "LAUNDRY DAY", "dream": "ZZZ O'CLOCK", "school": "PAST THE BELL", "under": "3:33 AM", "zib": "HALF PAST GOO", "con": "HUMAN O'CLOCK"}.get(place.key, Extras.table("PLACES").get(place.key, {}).get("clock", "??:??"))
 	if busy == 0 and ui.over.get_child_count() == 0:
 		Hints.tick(self, dt)
-		var bits := Hints.line(self)
-		if bits != "": ui.hints.text = bits
-		ui.hints.modulate.a = move_toward(ui.hints.modulate.a, 1.0 if bits != "" else 0.0, dt * 3.0)
+		var bit := Hints.one(self, dt)
+		if bit != "" and ui.hints.text != bit:
+			ui.hints.text = bit
+			ui.hint_box.reset_size()
+		ui.hint_box.modulate.a = move_toward(ui.hint_box.modulate.a, 1.0 if bit != "" else 0.0, dt * 4.0)
+		var feet := stage.to_screen(norb.position) + Vector2(-ui.hint_box.size.x / 2, 22)
+		ui.hint_box.position = feet.clamp(Vector2(8, 8), size - ui.hint_box.size - Vector2(8, 8)).round()
 	else:
 		ui.hints.text = ""
-		ui.hints.modulate.a = 0.0
+		ui.hint_box.modulate.a = 0.0
 
 
 var _going := Vector3.ZERO # he takes a moment to get up to speed, and another to stop
@@ -1365,7 +1396,7 @@ func _move(dt: float) -> void:
 			norb.pose = "stand"
 		_idle = 0.0
 		if run and norb.speed > 3.0:
-			G.fizz = maxf(0.0, G.fizz - dt * 0.012 * Traits.thirst() * (1.0 - Traits.level("cardio") * 0.05))
+			G.fizz = maxf(0.0, G.fizz - dt * 0.006 * Traits.thirst() * (1.0 - Traits.level("cardio") * 0.05))
 			Traits.learn("cardio", dt * 0.25)
 		if norb.sneaking and norb.speed > 0.5:
 			Traits.learn("sneak", dt * 0.4)
@@ -1535,7 +1566,7 @@ func _unhandled_input(e: InputEvent) -> void:
 	elif e.is_action_pressed("g_map") and not Atlas.notes(place.key).is_empty():
 		_map()
 	elif e.is_action_pressed("g_bag"):
-		play(Loot.Pockets.new())
+		_coat()
 	elif e.is_action_pressed("g_board"):
 		papers("board" if story.now.id == "board" or not G.did("files") else "book" if Petty.on() and G.follow == "petty" else "secrets" if Secrets.on() and G.follow == "hiding" else "files")
 	elif e.is_action_pressed("g_torch") and G.has("torch") and G.hero == "Norb":

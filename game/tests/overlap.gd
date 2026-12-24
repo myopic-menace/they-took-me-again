@@ -28,6 +28,7 @@ func _ready() -> void:
 
 class Box:
 	var kind := ""
+	var n: Node3D
 	var at := Vector3.ZERO
 	var c := Vector2.ZERO
 	var x := Vector2.RIGHT
@@ -54,6 +55,7 @@ static func box(n: Node3D) -> Box:
 		first = false
 	if first: return null
 	var b := Box.new()
+	b.n = n
 	b.kind = str(n.get_meta("kind", n.name))
 	b.wall = n.has_meta("wall")
 	var mid := n.transform * ab.get_center()
@@ -105,15 +107,34 @@ static func check(p: Place) -> Dictionary:
 	for r: Array in Life.ROADS.get(p.key, []):
 		for a in l:
 			if a.hi > 0.25 and a.lo < 1.4 and absf(a.c.y - float(r[0])) < maxf(absf(a.x.y) * a.h.x + absf(a.z.y) * a.h.y, 0.0) + 0.85: out.append("ROAD %s at %.1f %.1f" % [a.kind, a.at.x, a.at.z])
-	for who: String in p.folk: # somebody standing in the furniture
-		var q: Person = p.folk[who]
-		if not is_instance_valid(q) or not q.visible or q.pose not in ["stand", "point", "hold", "bored", "cheer", "lecture", "carry"] or q.position.y > 0.3: continue
-		var at := Vector2(q.position.x, q.position.z)
-		for a in l:
-			if a.hi - maxf(a.lo, 0.0) > 0.35 and a.lo < 1.2 and a.hi < 3.4 and absf((at - a.c).dot(a.x)) < a.h.x - 0.08 and absf((at - a.c).dot(a.z)) < a.h.y - 0.08: out.append("PERSON %s in %s at %.1f %.1f" % [who, a.kind, a.at.x, a.at.z])
+	out.append_array(people(p, l))
 	var seen := {}
 	for s in out: seen[s] = true
 	return seen
+
+
+static func boxes(p: Place) -> Array:
+	var l: Array = []
+	for n: Node in p._still.get_children():
+		if n is Node3D and n.visible and not n.is_queued_for_deletion() and not str(n.get_meta("kind", "")).begins_with("corn"):
+			var b := box(n)
+			if b: l.append(b)
+	return l
+
+
+## Somebody standing in the furniture, or in a cow.
+static func people(p: Place, l: Array, norb: Person = null, thick := 0.0) -> PackedStringArray:
+	var out: PackedStringArray = []
+	var all := p.folk.duplicate()
+	if norb: all["Norb"] = norb
+	for who: String in all:
+		if not is_instance_valid(all[who]): continue
+		var q: Person = all[who]
+		if not q.visible or q.pose not in ["stand", "point", "hold", "bored", "cheer", "lecture", "carry"] or q._sat or absf(q.position.y) > 0.3: continue
+		var at := Vector2(q.position.x, q.position.z)
+		for a: Box in l:
+			if is_instance_valid(a.n) and not a.n.is_queued_for_deletion() and a.hi - maxf(a.lo, 0.0) > 0.35 and a.lo < 1.2 and a.hi < 3.4 and absf((at - a.c).dot(a.x)) < a.h.x - 0.08 + thick and absf((at - a.c).dot(a.z)) < a.h.y - 0.08 + thick: out.append("PERSON %s in %s at %.1f %.1f" % [who, a.kind, a.at.x, a.at.z])
+	return out
 
 
 static func wall(p: Place, a: Vector2, b: Vector2) -> String:

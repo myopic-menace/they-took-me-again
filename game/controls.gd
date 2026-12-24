@@ -59,6 +59,7 @@ static func set_up() -> void:
 				InputMap.action_add_event(act, e)
 		if AXES.has(a) and AXES[a][0] < JOY_AXIS_TRIGGER_LEFT: # the sticks, which can change places
 			_axis(act, AXES[a][0] ^ 2 if picked.get("stick", 0) else AXES[a][0], AXES[a][1])
+	Caps.set_up()
 
 
 static func _axis(act: String, axis: int, way: float) -> void:
@@ -129,7 +130,10 @@ static func taken(to: int, hand: int) -> bool:
 
 static func note(e: InputEvent) -> void:
 	if e is InputEventJoypadButton or (e is InputEventJoypadMotion and absf(e.axis_value) > 0.5):
-		if not pad or _style == "": _style = _maker(Input.get_joy_name(e.device))
+		if not pad or _style == "":
+			var was := _style
+			_style = _maker(Input.get_joy_name(e.device))
+			if _style != was: Caps.set_up()
 		pad = true
 	elif e is InputEventKey or e is InputEventMouseButton:
 		pad = false
@@ -145,11 +149,31 @@ static func _maker(name_: String) -> String:
 static func words(s: String) -> String:
 	if "{" in s:
 		for a: String in ["move", "read"] + KEYS.keys(): s = s.replace("{%s}" % a, key(a))
-	return s
+	return tidy(s)
 
 
+## A button, as a picture that goes in with the words. See caps.gd. called() has its name.
 static func key(a: String) -> String:
-	return called(a, 1 if pad else 0)
+	return Caps.letter(a, 1 if pad else 0)
+
+
+static var _marks: RegEx
+
+## "A: eat it" was right for a letter. After a picture, it's "Eat it", or "then (A) eat it" in the middle of a sentence.
+static func tidy(s: String) -> String:
+	if not _marks:
+		_marks = RegEx.create_from_string("[\\x{E000}-\\x{E07F}]")
+	if _marks.search(s) == null: return s
+	for m: RegExMatch in _marks.search_all(s):
+		var c := m.get_string()
+		s = s.replace("[" + c + "]", c)
+		var i := s.find(c + ": ")
+		while i >= 0:
+			var amid := i > 1 and s[i - 1] == " " and s[i - 2] not in " .!?" and s.unicode_at(i - 2) < 0xE000
+			s = s.left(i + 1) + " " + (s.substr(i + 3, 1) if amid else s.substr(i + 3, 1).to_upper()) + s.substr(i + 4)
+			i = s.find(c + ": ")
+		s = s.replace(c + "/", c)
+	return s
 
 
 ## What's written on the button that does something.
