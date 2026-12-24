@@ -230,7 +230,7 @@ func _sweep(share: String) -> void:
 		g.guards.clear()
 		if G.hero == "Norb" and s.place in ["ship", "bunker", "audit"]:
 			await g.go(s.place, s.get("spot", s.get("back", g.get_place(s.place).spots.keys()[0])))
-		if i % int(share.get_slice("/", 1)) == int(share.get_slice("/", 0)) - 1 and s.id != "pie" and G.hero == "Norb" and g.story.cases_open() and not s.has("aside"):
+		if i % int(share.get_slice("/", 1)) == int(share.get_slice("/", 0)) - 1 and G.hero == "Norb" and g.story.cases_open() and not s.has("aside"):
 			var ways := {}
 			var by := {} # the place: [case, which stop]
 			for c: Dictionary in Cases.LIST + Chores.LIST:

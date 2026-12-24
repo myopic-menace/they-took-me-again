@@ -585,12 +585,18 @@ func _wanted() -> Dictionary:
 	if Daily.on(): l.append("daily")
 	l.append("last")
 	for k: String in l:
-		if k in ["petty", "hiding"] or k != now.get("only_case", k): continue
+		if k in ["petty", "hiding"] or not _lets_in(k): continue
 		var n := Cases.next(k)
 		if n.is_empty() or not _here(n): continue
 		var at: String = (n.at as String).get_slice(":", (n.at as String).count(":"))
 		if not _want.has(at): _want[at] = k
 	return _want
+
+
+## While he's on his very first case, no other one gets in the way by itself. But what he has picked, and has an arrow to, always
+## answers, and so does whatever he's begun, and Mom's chores.
+func _lets_in(k: String) -> bool:
+	return k in [now.get("only_case", k), G.follow] or k.begins_with("c_") or int(G.cases.get(k, 0)) > 0
 
 
 ## People get about, but there's more than one guestbook.
