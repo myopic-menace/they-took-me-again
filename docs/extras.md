@@ -59,3 +59,16 @@ A small game opened with `Game.play()` waits 0.7 seconds before it takes a press
 A title row can say what it is: `[label, what to do, 0, "a few words about it"]`. Under 150 letters, and no spoilers.
 
 Write down how your story ends in a file of your own, `docs/spoilers/<name>-SPOILERS.md`. If everybody adds to the end of `story-SPOILERS.md`, every merge gets stuck.
+
+## The time of year
+
+`seasons.gd` turns the year over: about seven hours of walking about, from late summer. `Seasons.now()` is "spring", "summer", "autumn" or
+"winter", `Seasons.at()` goes from 0.0 (spring begins) to 4.0 and round again, and `Seasons.day()` is when the sun comes up and goes down.
+Hold it still for tests and pictures with `Seasons.hold = 2.7`.
+
+- The look is in the world shader, so it costs nothing extra however big the place is. It's on in every place in `Weather.PLACES`, unless the
+  place has a snow of its own (`p.snow`) or he's in another story.
+- Greenery from `Props` ("tree", "bush", "flowerbed", "tuft") joins in by itself, and so does ground with pattern 6. For leaves of your own use
+  pattern 20 for ones that fall and 22 for petals. The paint's alpha says how far they draw in when they're gone, in half metres: a ball
+  0.3 across the middle is `Color(green, 0.15)`. Pattern 6 stays green all year, for hedges and pines.
+- Nothing he needs should wait for one season, and nobody says what month it is: some cases do, and they'd disagree.

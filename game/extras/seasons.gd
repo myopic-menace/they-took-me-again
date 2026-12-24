@@ -97,7 +97,7 @@ const THING := {
 const MEDALS := {"sn_year": ["All Four Of Them", "Spring, summer, autumn and winter. I was OUTSIDE for all of it. Some of it was on purpose.", "Finish the thing in the front yard in every season."]}
 const HATS := [["sn_wreath", "The Year Hat", "It's got a bit of each season in the band. The snow's cotton wool. I'm not a WIZARD.", "won"]]
 const FACTS := ["Leaves don't turn orange. They were orange all ALONG. The green goes, and there it is. It's the biggest cover-up in the WOODS.",
-	["out", "The seasons aren't about how close the sun is. It's closest in JANUARY. It's all in the tilt. Everything's all in the TILT."],
+	["pudding", "The seasons aren't about how close the sun is. It's closest in JANUARY. It's all in the tilt. Everything's all in the TILT."],
 	"One tree can drop two hundred thousand leaves. Nobody's ever charged it with ANYTHING.", "Snow isn't white. It's clear. It just won't let you see it that way.",
 	["@Mrs. Hendershot", "Crickets chirp faster when it's hot. You can count them and work out the TEMPERATURE. She does."]]
 

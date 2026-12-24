@@ -59,7 +59,8 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 				var big := (0.6 + rng.randf() * 0.35) * s
 				m.ball(to, v(1, 0.8, 1) * big, Color(leaf.lightened(rng.randf() * 0.1).darkened(rng.randf() * 0.14), big * 0.4), 20, 0, 5, 9)
 				var out := v(cos(a), 0, sin(a)) * big * 0.7 # what's under the leaves, for when there aren't any
-				m.bar(v(0.06, (1.7 + i * 0.06) * s, 0.02), to, 0.055 * s, DARK, 1, 0, 4, 0.03).bar(to, to + out + v(0, big * 0.5, 0), 0.03, DARK, 1, 0, 3, 0.008).bar(to, to - out * 0.4 + v(0, big * 0.7, 0), 0.028, DARK, 1, 0, 3, 0.008)
+				m.bar(v(0.06, (1.7 + i * 0.06) * s, 0.02), to, 0.055 * s, DARK, 1, 0, 3, 0.03).bar(to, to + out * (1.0 if i % 2 else 0.6) + v(0, big * 0.6, 0), 0.032, DARK, 1, 0, 3, 0.008)
+				if i % 3 == 0: m.bar(to, to - out * 0.4 + v(0, big * 0.7, 0), 0.028, DARK, 1, 0, 3, 0.008)
 		"pine":
 			var s: float = o.get("s", 1.0)
 			m.size = v(0.5, 5, 0.5)
