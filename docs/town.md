@@ -1,0 +1,42 @@
+# The town, and how something new goes into it
+
+Pudding Falls is one map (`"pudding"`). The old town hasn't moved: everything round it is in `game/streets.gd`, and what's west
+and north of the old town is **below nought** (x from -136, z from -68). `Place.x0` and `z0` are its north west corner.
+
+- `Streets.STAGE` says how much of it is out. It stays at 0 on a branch until a stage is ready, and only whoever keeps the map turns
+  it up. In a copy of your own, set it to 3 to see everything. 1: Norb's neighborhood, Biscuit and Custard Street, the elementary
+  school, the small park. 2: downtown. 3: the south, the north side and the east side.
+- `Streets.ROWS` and `LANES` are the roads, `LOTS` what's on each lot, `GROUNDS` the bigger pieces: where, which stage, and the name on
+  his map. Change your own line there, or ask. Read your place from there, never type it in.
+- `Streets.out("b3")` or `Streets.out("hospital")`: whether it's there yet. Check it before you put anything down.
+
+## Three ways in
+1. **On a lot**: `"shop:hw"` calls `build(p, "hw", x, z)` in `extras/shops.gd`; `food:` goes to `eats.gd`, `service:` to `services.gd`. 10 wide, 8 deep (up to 10, to the north),
+   door in the south wall, three clear tiles in front.
+2. **On one of the GROUNDS**: a `static func street(p: Place)` in any file in `extras/`. It's called before the map is finished, so walls and doors work.
+3. **People, and what changes with the hour or the day**: `people(p, g)` and the other hooks in `extras.md`.
+
+## So that it stays fast
+Leaving the basement builds the whole town, so everything counts.
+- At most 20 ms to build one building, and about 25 props with the inside, 10 without one. What never moves and can't be used goes
+  into ONE mesh (`Kit.Mesher`), at most about 1,500 triangles.
+- Keep a mesh that's used more than once in a static dictionary.
+- At most two people to a building and six to a park, all through `people()`. Nothing in `tick` for what's more than 40 metres from him.
+- No lights of your own out of doors but a sign's. Signs: one short word, big.
+- Measure it: `godot --headless --path game res://tests/bigtime.tscn`.
+
+## What isn't built yet
+A lot or one of the GROUNDS with nothing on it gets a plain front with one word on it (Streets.FRONTS and STANDING). A `BUILDERS` file has a
+`static func all() -> Dictionary` with the keys it can build; once yours is in there, the plain front goes. One of the GROUNDS counts as built once
+there's a house (`p.house` or `Closed.building`) inside it.
+
+## So that it looks right
+- Everything faces south, which is where it's seen from. Nothing taller than 1.2 within 4 metres of the south side of a street, and nothing tall
+  just south of something he needs to see.
+- A mat and a lit lamp by the door: he can go in, now or later. Without them it's shut for good, and all he can do is knock.
+- What he can't get into is black, and nobody promises that it'll open. Plenty of it is only there.
+
+## A spot for a story
+
+Something that has to turn up somewhere in the new streets gets a place in `Streets.SPOTS`, by its own name, and finds it as
+`p.spots["its_name"]`. Nothing else goes there. `res://tests/reach.gd` fails if he can't walk to one.

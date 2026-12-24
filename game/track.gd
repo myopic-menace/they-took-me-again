@@ -31,7 +31,7 @@ static func pick(id: String) -> void:
 
 ## Whether the case he picked is what the arrow is on. In the middle of a mission, that has it, and while a case has to
 ## wait (he's in space, and it isn't), the story does.
-static func on_case() -> bool: return G.follow != "" and Game.me.story.case_id() != ""
+static func on_case() -> bool: return G.follow != "" and (Game.me.story.case_id() != "" or Sides.on(G.follow) and Game.me.story.cases_open()) # those have no arrow, only words
 
 
 static func waiting() -> bool:
@@ -73,6 +73,7 @@ static func title(id: String) -> String:
 static func kind(id: String) -> String:
 	if id == STORY: return "MAIN STORY" if _mission().is_empty() else "MISSION"
 	if Cases.find(id).has("chore"): return "CHORE"
+	if Sides.mine(id): return "AROUND TOWN"
 	return "MISSION" if Cases.next(id).has("story") else "CASE"
 
 

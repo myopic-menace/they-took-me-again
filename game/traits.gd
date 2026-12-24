@@ -29,7 +29,7 @@ const SKILLS := [
 	["rummage", "Rummaging", "There's more in the drawers.", ["I know what's in it by the SQUEAK.", "Every sock tells a story. Usually the same one.", "I've got the fingers of a much worse person."]],
 	["talk", "Small Talk", "People wear him out less.", ["I said \"how are you\". And then I WAITED.", "I made it all the way to the weather.", "Somebody laughed. I'd made a joke. It was on PURPOSE."]],
 	["snack", "Snacking", "Food does more good.", ["I can taste the YEAR.", "I've started bringing my own NAPKIN. It's got my initials on.", "I've stopped chewing the easy ones."]],
-	["detect", "Detecting", "Nothing. But he NARROWS his eyes.", ["I'm starting to see how it all fits. It doesn't. But I can SEE it.", "I've got a feeling about this. It's in my neck.", "Everybody's hiding something. Some of it's nice."]],
+	["detect", "Detecting", "Each case he closes is worth 1 more credibility.", ["I'm starting to see how it all fits. It doesn't. But I can SEE it.", "I've got a feeling about this. It's in my neck.", "Everybody's hiding something. Some of it's nice."]],
 	["sit", "Sitting", "Nothing. He just gets better at it.", ["Lower back: loose. Mind: sharp. Chair: warm.", "I've found a new part of the chair.", "There are only four men alive who can sit like this."]],
 ]
 const TOP := 10
@@ -68,13 +68,13 @@ static func level(id: String) -> int:
 
 
 ## He's done a bit of something. `xp` is about one for each thing anybody would notice.
-static func learn(id: String, xp: float) -> void:
+static func learn(id: String, xp: float, says := true) -> void:
 	if G.hero != "Norb" or Game.me == null or not Game.me.playing:
 		return
 	var was := level(id)
 	G.skills[id] = float(G.skills.get(id, 0.0)) + xp * Snacks.k("learn")
 	var now := level(id)
-	if now == was:
+	if now == was or not says:
 		return
 	Sound.play("clue", -6.0)
 	for q: Array in SKILLS:

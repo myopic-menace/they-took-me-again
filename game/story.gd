@@ -187,6 +187,7 @@ func _enter(fresh := false) -> void:
 	_busy_enter = true
 	_leaving = false
 	parting = false
+	var away := Clues.away()
 	now = steps[G.step]
 	if now.id == "after" and G.did("after_in"): # he has been here before: carry on where he was
 		now = now.duplicate()
@@ -248,6 +249,8 @@ func _enter(fresh := false) -> void:
 		g.ui.fade(0.0, 0.5)
 	g.ui.goal(s.get("goal", ""), s.get("sub", ""))
 	_busy_enter = false
+	if G.chapter > had and had > 0: Standing.chapter()
+	if away != "" and Clues.away() != away: _got(away) # back from a mission, and now he knows
 	Pace.look_round(self, G.chapter > had and had > 0)
 	if _enough() and not s.has("no_cases"): await _to_the_board() # a save that was there already
 	if G.chapter > had and had > 0 and G.did("files"):
@@ -613,7 +616,7 @@ func _wanted() -> Dictionary:
 	if Daily.on(): l.append("daily")
 	l.append("last")
 	for k: String in l:
-		if k in ["petty", "hiding"] or not _lets_in(k): continue
+		if k in ["petty", "hiding"] or Sides.mine(k) or not _lets_in(k): continue
 		var n := Cases.next(k)
 		if n.is_empty() or not _here(n): continue
 		var at: String = (n.at as String).get_slice(":", (n.at as String).count(":"))
@@ -684,10 +687,7 @@ func _case(k: String) -> void:
 			return
 		G.cases[k] = n + 1
 		if n == 0: Pace.look_round(self)
-		if Cases.clues(k).y > 0 and not s.has("beam") and not (s.has("story") and n + 1 == c.stops.size()): # with nobody to name before it's over, that isn't news
-			var words: Array = [] if s.has("story") else [Clues.line(k, n)] # what a mission's going to tell him, he doesn't know yet
-			if n + 1 == c.stops.size(): words.append("That's all of them. Time to name names.")
-			g.ui.toast("%s: %s" % [c.title, Cases.tally(k)], " ".join(words), UI.AMBER)
+		if Cases.clues(k).y > 0 and not s.has("story"): _got(k)
 		if s.has("cast"):
 			people(G.place)
 		if s.has("story"): # it is somebody else's turn for a while
@@ -739,21 +739,20 @@ func _case(k: String) -> void:
 	G.cases[k] = -1
 	Plus.shut(k, first)
 	if G.follow == k: G.follow = Pace.after(k)
-	G.cred += 5
 	G.listeners += int(c.get("listeners", 0))
-	if c.has("gift") and c.gift not in G.owned:
-		G.owned.append(c.gift)
-	Sound.play("win")
-	g.ui.toast("CASE CLOSED: " + c.title, c.truth, UI.AMBER)
-	g.ui.toast("Loose end. I know this one" if G.did("party") else "Loose end. That's %d up on The Board" % ends().size() if ENDS.has(k) and not G.cases.has("last") and ends().size() > 1 else "Loose end", c.end, Color("ff8a7a"))
 	G.flags["case_" + k] = true
-	if Cases.closed() == 1:
-		g.ui.toast("You're in the paper", "The Pudding Post prints a front page for every case. The box is on Maple Street, by the town square.")
-	Traits.learn("detect", 10.0)
+	await Standing.close(self, c, first)
 	Pace.look_round(self)
 	if Track.now() == "" and Track.choice(): g.ui.toast("Nothing's being tracked", "%s: pick the next one, in The Files." % Controls.key("board"), UI.GREEN)
 	if _enough(): await _to_the_board()
 	G.save()
+
+
+## He's found something out. What it was, how many that makes, and whether that's all there is.
+func _got(k: String) -> void:
+	var n := Cases.clues(k)
+	if n.y == 0 or n.x == 0: return
+	g.ui.toast("%s: %s" % [Cases.find(k).title, Cases.tally(k)], Clues.line(k, n.x - 1) + (" That's all of them. Time to name names." if n.x == n.y else ""), UI.AMBER)
 
 
 ## Case talk: like any talk, but a line with nobody saying it is a sound.
@@ -1076,6 +1075,9 @@ func _way(p: String, a: String) -> String:
 	if back != "" and p != G.place: return back
 	if p == "up_town" and G.place != p: # up the end of Maple Street
 		if G.place == "pudding": return "up_way"
+		p = "pudding"
+	if p == "bk_woods" and G.place != p: # through the trees
+		if G.place == "pudding": return "bk_way"
 		p = "pudding"
 	if G.place == "under" and p != "under":
 		return "underup"
@@ -1909,7 +1911,7 @@ func _two() -> Array:
 			g.loose()
 			done("told")}},
 
-	{"id": "camera", "place": "pudding", "back": "copshop", "goal": "Get a camera from Circuit Barn", "sub": "Far east end of Maple Street. Follow the sign that buzzes.", "at": "@Kiran", "need": ["asked_kiran"],
+	{"id": "camera", "place": "pudding", "back": "copshop", "goal": "Get a camera from Circuit Barn", "sub": "East on Maple Street, past the square. Follow the sign that buzzes.", "at": "@Kiran", "need": ["asked_kiran"],
 		"on": {"@Kiran": func() -> void:
 			await g.talk([["Kiran", "Norbert. We talked about the staring."], ["Norb", "Kiran, my good man. I require a camera. For first contact."], ["Kiran", "Instant camera, eleven dollars."], ["Norb", "I can offer you EXPOSURE. The forum has six active users."], ["Kiran", "Eleven dollars."], ["Norb", "Four of them are me."],
 				["Kiran", "Wanda's hiring at the diner. Just for today. I'm told it's an emergency."], ["Norb", "A JOB? In my CONDITION?"], ["Kiran", "What condition?"], ["Norb", "I had one in 2006. Four hours. I still can't look at a mop."], ["Kiran", "I'm driving over there for my lunch. Get in. Don't touch the tapes."], ["Norb", "I'll touch ONE."]])
