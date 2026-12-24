@@ -10,11 +10,12 @@ const MEDALS := {
 	"np_mixed": ["It's Different Now", "I had ten of them RIGHT, and they went and changed.", "Close ten cases that aren't how he remembers them."]}
 
 ## What comes along that isn't in the story: whole boxes of extras/ that don't lean on it. A new file says so itself, with KEEPS.
-const BOXES := ["mint", "blade", "debate", "realm", "errands", "forum", "letters", "shop", "lair", "snacks", "stand", "nights"]
+const BOXES := ["mint", "blade", "debate", "realm", "errands", "forum", "letters", "shop", "lair", "snacks", "stand", "nights", "purse", "odd"]
 ## Only the records, where the rest of the box is story.
-const SOME := {"concon": ["best", "book"], "littletown": ["best"], "swapmeet": ["best", "shelf"], "weekender": ["best", "cups"]}
+const SOME := {"concon": ["best", "book"], "littletown": ["best"], "swapmeet": ["best", "shelf"], "weekender": ["best", "cups"],
+	"derby": ["best", "firsts", "wins"], "murder": ["best", "whole"], "midnight": ["best", "front", "got"], "quiznight": ["best", "wins"], "lockedroom": ["best"], "mime": ["best"]}
 ## But not what's timed by the old game's clock.
-const LEFT := {"lair": ["cleaned", "post"], "snacks": ["on", "until", "rest"], "forum": ["tired", "tired_at"], "shop": ["can", "lots_at"], "badges": ["run"], "nights": ["hour"]}
+const LEFT := {"lair": ["cleaned", "post"], "snacks": ["on", "until", "rest"], "forum": ["tired", "tired_at"], "shop": ["can", "lots_at"], "badges": ["run"], "nights": ["hour"], "comics": ["until"]}
 
 ## A case that isn't how he remembers it. `clue` is which stop says something else, and what. `post` is the front page.
 const MIXED := {
@@ -436,6 +437,9 @@ static func robot(g: Game) -> void:
 	G.extra["shop"] = {"lots": 2, "lots_at": 9000.0}
 	G.extra["concon"] = {"best": {"panel": 0.9}, "open": true, "wins": 3}
 	G.extra["pace"] = {"new": true, "told": {"shop": 1, "ch7": 1}}
+	G.extra["purse"] = {"cash": 40, "earned": 90}
+	G.extra["comics"] = {"own": {"cap1": 1}, "until": 90000.0}
+	G.extra["derby"] = {"open": true, "firsts": 3}
 	G.save()
 	var was := G.saved()
 	for n in 2:
@@ -445,6 +449,7 @@ static func robot(g: Game) -> void:
 		Extras.box("pace")["new"] = true # as it is from the first step
 		if G.extra.concon != {"best": {"panel": 0.9}} or G.extra.pace.told != {"shop": 1.0} or Pace.new_game() or not Pace.open("lair"): push_error("ROBOT FAILED what he's had already: %s %s" % [G.extra.concon, G.extra.pace])
 		if Badges.total() != 1 or G.extra.badges.has("run") or G.extra.shop.has("lots_at"): push_error("ROBOT FAILED badges and auctions: %s %s" % [G.extra.badges, G.extra.shop])
+		if Purse.cash() != 40 or G.extra.comics != {"own": {"cap1": 1.0}} or G.extra.derby != {"firsts": 3.0}: push_error("ROBOT FAILED his money, his comics and his cart: %s %s %s" % [G.extra.purse, G.extra.comics, G.extra.derby])
 		was = JSON.parse_string(JSON.stringify({"owned": G.owned, "skills": G.skills, "points": G.points, "looked": G.looked, "extra": G.extra, "choices": {"ending": "truth", "endings": ["truth"]}}))
 	G.extra.plus.n = 2
 	for c: Dictionary in Cases.LIST:
