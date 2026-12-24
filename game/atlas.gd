@@ -196,6 +196,7 @@ func _here() -> void:
 			var o := spot(a.x, a.z)
 			var long := 110.0
 			taken.append(Rect2(o + Vector2(-17 if o.x + long < sheet.size.x else 17 - long, -17), Vector2(long, 42)))
+	_compass(ink)
 	for n: Array in notes(place.key):
 		var s: String = n[2]
 		var q := spot(n[0], n[1])
@@ -219,6 +220,21 @@ func _here() -> void:
 		sheet.draw_rect(Rect2(8, sheet.size.y - 42, long, 34), Color(0.05, 0.05, 0.06, 0.88))
 		sheet.draw_string(Kit.ui, Vector2(18, sheet.size.y - 18), way, HORIZONTAL_ALIGNMENT_LEFT, -1, 20, UI.TEXT)
 	sheet.draw_string(Kit.hand, q + Vector2(14, -8), "ME", HORIZONTAL_ALIGNMENT_LEFT, -1, 26, Color("1a1a1e"))
+
+
+## People say "south of the lake", so here's which way that is. North is up and to the right, the way he folds it.
+func _compass(ink: Color) -> void:
+	var o := Vector2(sheet.size.x - 46, 50)
+	var up := (spot(0, -1) - spot(0, 0)).normalized()
+	var over := (spot(1, 0) - spot(0, 0)).normalized()
+	taken.append(Rect2(o - Vector2(46, 46), Vector2(92, 92)))
+	sheet.draw_circle(o, 42, Color("e8dcc0", 0.9))
+	sheet.draw_line(o - over * 20, o + over * 20, Color(ink, 0.6), 2, true)
+	sheet.draw_line(o - up * 20, o + up * 20, ink, 3, true)
+	sheet.draw_colored_polygon(PackedVector2Array([o + up * 26, o + up * 15 + up.orthogonal() * 6, o + up * 15 - up.orthogonal() * 6]), ink)
+	for l: Array in [["N", up], ["S", -up], ["E", over], ["W", -over]]:
+		var at: Vector2 = o + l[1] * 33 + Vector2(-Kit.hand.get_string_size(l[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 19).x / 2, 6)
+		sheet.draw_string(Kit.hand, at, l[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 19, ink)
 
 
 var taken: Array = [] # where there's writing already
