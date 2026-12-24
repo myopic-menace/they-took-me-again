@@ -132,6 +132,38 @@ const KINDS := {"fridge": "kitchen", "stove": "kitchen", "sink": "kitchen", "cou
 	"bin": "trash", "bags": "trash", "dumpster": "trash", "pizza": "trash", "cans": "trash", "heap": "trash", "couch": "couch", "armchair": "couch", "waitbench": "couch", "booth": "couch", "showbed": "couch", "mattstack": "couch",
 	"boxes": "junk", "crate": "junk", "partycrate": "junk", "gifts": "junk", "lostheap": "junk", "hatchback": "garage", "stall": "shop", "conbooth": "shop", "kiosk": "shop", "shoprack": "shop",
 	"filepod": "alien", "goodesk": "alien", "nestbed": "alien", "blobseat": "alien", "cubicle": "bureau", "beigebox": "bureau", "canoerack": "woods", "rover": "moon", "lander": "moon"}
+## Where the sort of place is too wide: what's really in this one. Nobody keeps a birthday candle in the fridge.
+const ONLY := {
+	"fridge": ["cheese", "lemonbar", "grape", "tender", "mildsauce", "creamer", "magnet", "batterydead"],
+	"icebox": ["cheese", "grape", "tender", "creamer", "sardines"],
+	"stove": ["tender", "lemonbar", "eggtimer", "mousetrap", "spoon"],
+	"sink": ["rubberband", "mousetrap", "batterydead", "spoon", "eggtimer", "soup"],
+	"counter": ["spoon", "spork", "coupon", "rubberband", "batterydead", "candle", "eggtimer", "soup", "sardines", "magnet"],
+	"picnic": ["spork", "spoon", "cheese", "tender", "mildsauce", "grape", "sardines", "lemonbar", "candle"],
+	"washer": ["sock", "button", "nickel", "lint", "glove", "receipt", "dresssock"],
+	"dresser": ["sock", "glove", "tie", "button", "ring", "diary", "earplug", "felt", "hatmirror", "dresssock", "comb"],
+	"bed": ["sock", "lint", "earplug", "diary", "nickel", "glove", "lunchbag", "dresssock", "hatmirror"],
+	"bunk": ["sock", "lint", "earplug", "diary", "nickel", "glove", "lunchbag", "ring", "comb"],
+	"clothes": ["sock", "glove", "tie", "lint", "button", "nickel", "receipt", "dresssock", "felt", "lunchbag", "comb", "ring"],
+	"coatrack": ["glove", "button", "nickel", "ring", "receipt", "earplug", "comb", "lunchbag", "tie"],
+	"bigshelf": ["manual", "map", "instructions", "townmap", "phonebook", "modem", "horoscope", "libcard", "graphpaper", "photo", "golfpencil", "lenscloth"],
+	"mailbox": ["flyer", "dogflyer", "horoscope", "townmap", "phonebook", "instructions", "photo", "coupon", "receipt", "cdrom", "libcard"],
+	"recordshelf": ["cassette", "sideb", "tape", "photo"],
+	"hay": ["tooth", "cowbell", "whistle", "mousetrap", "gatekey", "key"],
+	"trough": ["tooth", "cowbell", "key", "bell", "wingnut"],
+	"tractor": ["key", "wingnut", "gatekey", "cowbell", "manual", "batterydead"],
+	"workbench": ["key", "batterydead", "manual", "compass", "bell", "rubberband", "redyarn", "padlock", "wingnut", "tape", "tripod", "modem", "mousetrap"],
+	"hatchback": ["tripod", "manual", "batterydead", "key", "whistle", "tape", "compass"],
+	"pizza": ["tender", "mildsauce", "receipt", "coupon", "ketchup"],
+	"cans": ["bottlecap", "foilball", "fizzcan"],
+	"gifts": ["yoyo", "doll", "pog", "glitter", "ring", "cookie", "candle"],
+	"lostheap": ["glove", "earplug", "dentures", "key", "ring", "doll", "yoyo", "button"],
+}
+## Rooms where whatever's on the shelves is for sale.
+const SHOPS := ["Gulp 'n' Go", "Circuit Barn", "Oodlemart", "The Restless Inn", "Everything's $1.50"]
+## Where somebody might really have left a hat.
+const HATTY := ["dresser", "locker", "clothes", "bed", "bunk", "coatrack", "tent", "couch", "armchair", "waitbench", "boxes", "crate", "partycrate", "gifts", "lostheap", "shelf", "shoprack", "stall", "conbooth", "showbed", "hatchback",
+	"washer", "filepod", "nestbed", "blobseat", "rover", "lander", "canoerack"]
 const PLACE := {"ship": "alien", "home": "alien", "zib": "alien", "con": "alien", "moon": "moon", "bunker": "bureau", "lake": "woods", "under": "below"}
 const CALLED := {"fridge": "Fridge", "stove": "Oven", "sink": "Under the sink", "counter": "Drawer", "bigshelf": "Shelves", "recordshelf": "Records", "waitbench": "Under the seats", "stall": "Under the stall", "conbooth": "Under the table", "shoprack": "Rack",
 	"mattstack": "Between the mattresses", "showbed": "Under the pillow", "booth": "Under the cushions", "couch": "Down the back of the couch", "armchair": "Down the side of the chair", "bin": "Trash can", "bags": "Trash bags", "boxes": "Box", "cans": "Empty cans", "clothes": "Pile of clothes",
@@ -221,29 +253,46 @@ static func full(p: Place, id: String) -> bool:
 	return p.things.has(id) and p.things[id].has("kind") and not G.looked.has("got_%s_%s" % [p.key, id])
 
 
+## What sort of place this drawer is. A shelf in a shop isn't a shelf in a library.
+static func sort(p: Place, id: String) -> String:
+	var kind: String = p.things[id].get("kind", "")
+	if kind in ["bigshelf", "shelf"]:
+		var r := p.room_of(p.things[id].at)
+		if r >= 0 and p.rooms[r].name in SHOPS: return "shop"
+	return KINDS.get(kind, "")
+
+
+## Everything that might be in it, because it's the kind of thing that would be.
+static func pool(p: Place, id: String) -> Array:
+	var kind: String = p.things[id].get("kind", "")
+	var in_ := sort(p, id)
+	if in_ == "": return []
+	var l: Array = (WHERE[in_] if in_ == "shop" else ONLY.get(kind, WHERE[in_]) as Array).duplicate()
+	if PLACE.has(p.key): # somewhere with things of its own. Nobody keeps an arrowhead in a fridge, though
+		l += WHERE[PLACE[p.key]].filter(func(k: String) -> bool: return kind not in ["fridge", "icebox", "stove"] or FINDS[k][2] == "food")
+	return l
+
+
 ## The same things are always in the same places, all through a game (newtown.gd).
 static func inside(p: Place, id: String) -> Array:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = NewTown.drawer("%s/%s" % [p.key, id])
-	var kind: String = KINDS[p.things[id].kind]
-	var pool: Array = (WHERE[kind] as Array).duplicate()
-	if PLACE.has(p.key): # somewhere with things of its own
-		pool += WHERE[PLACE[p.key]]
-	elif NewTown.stray(id): pool = WHERE[WHERE.keys()[NewTown.roll(id) % 8]]
+	var l := pool(p, id)
 	var out: Array = []
 	for h: Array in HATS:
-		if where(p, h) == id:
+		if h[0] not in G.owned and where(p, h) == id:
 			out.append(h[0])
 	var sure := NewTown.sure(p, id) # instead of as many of the others
 	out += sure
 	for i in -sure.size() + int([1, 1, 2, 2, 3][rng.randi() % 5]) + (1 if Traits.has("magpie") else 0) + (1 if absi(rng.seed) % 12 < Traits.level("rummage") else 0):
-		var k: String = pool[rng.randi() % pool.size()]
+		var k: String = l[rng.randi() % l.size()]
 		if k not in out:
 			out.append(k)
 	return out
 
 
-## Which container a hat is in: the one it names, or else one picked for good.
+## Which container a hat is in: the one it names, or else one picked for good. If he'd been through that one before the hat
+## was in it (an older version kept hats in odder places), it's in the next one along.
 static func where(p: Place, h: Array) -> String:
 	var at: String = h[3]
 	if at.get_slice(":", 0) != p.key:
@@ -251,12 +300,18 @@ static func where(p: Place, h: Array) -> String:
 	var id := at.get_slice(":", 1)
 	if id != "" and NewTown.number() == 0:
 		return id
-	var all: Array = []
-	for k: String in p.things:
-		if p.things[k].has("kind") and k.begins_with("x_"):
-			all.append(k)
+	var all: Array = p.things.keys().filter(func(k: String) -> bool: return k.begins_with("x_") and p.things[k].has("kind"))
+	var good: Array = all.filter(func(k: String) -> bool: return p.things[k].kind in HATTY)
+	if good.is_empty(): good = all
+	if good.is_empty(): return ""
+	good.sort()
 	all.sort()
-	return all[absi(NewTown.drawer(h[0])) % all.size()] if not all.is_empty() else ""
+	var n := absi(NewTown.drawer(h[0]))
+	if h[0] not in G.owned:
+		for l: Array in [good, all]:
+			for i in l.size():
+				if full(p, l[(n + i) % l.size()]): return l[(n + i) % l.size()]
+	return good[n % good.size()]
 
 
 # ================================================================ going through it
