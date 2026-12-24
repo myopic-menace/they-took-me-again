@@ -7,7 +7,7 @@ extends RefCounted
 const DAY := 100.0 # seconds to an hour, while it's light
 const NIGHT := 60.0
 ## Places where time goes by. Everywhere else has a time of its own.
-const WHERE := ["pudding", "basement", "farm", "east", "mall", "under", "school", "longbox", "up_town"]
+const WHERE := ["pudding", "basement", "farm", "east", "mall", "under", "school", "longbox", "up_town", "bk_woods"]
 ## Steps of the story with a time of day in them.
 const HOLD := ["cf_ask", "cf_show", "post", "cows_look", "circle", "card", "plate", "bus", "beds", "busride", "board", "bp_home", "bp_ask", "bp_glass", "tail", "bowl", "lane13", "signs"]
 ## Steps where the day goes all the way round. In the rest of them it waits in the evening, for what happens next.

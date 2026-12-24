@@ -184,11 +184,12 @@ const GOES := {
 	"mall": [[24, 26], [41, 20], [58, 26], [58, 40], [41, 44], [24, 40]],
 }
 ## Traffic: [the road's line, which way along x, how far the road runs]
-const ROADS := {"pudding": [[39.1, 1, 118], [41.0, -1, 118], [67.1, 1, 118], [69.0, -1, 118]], "up_town": [[59.1, 1, 116], [61.0, -1, 116]], "east": [[31.1, 1, 92], [33.0, -1, 92]]}
+const ROADS := {"pudding": [[39.1, 1, 118], [41.0, -1, 118], [67.1, 1, 222], [69.0, -1, 222], [95.1, 1, 222], [125.0, -1, 222], [151.1, 1, 222], [181.0, -1, 222], [207.1, 1, 222]], "up_town": [[59.1, 1, 116], [61.0, -1, 116]], "east": [[31.1, 1, 92], [33.0, -1, 92]]}
 ## Animals: [kind, how many, x, z, spread]
 const BEASTS := {
 	"pudding": [["bird", 6, 96, 35, 6], ["bird", 5, 60, 48, 8], ["bird", 4, 28, 45, 7], ["squirrel", 2, 24, 40, 12], ["squirrel", 2, 92, 46, 10], ["raccoon", 2, 40, 62, 10], ["goose", 1, 84, 47, 5]],
 	"up_town": [["bird", 6, 18, 48, 6], ["bird", 5, 62, 50, 9], ["squirrel", 2, 26, 32, 8], ["goose", 1, 9, 44, 5], ["raccoon", 1, 80, 48, 6]],
+	"bk_woods": [["bird", 5, 70, 60, 5], ["bird", 4, 36, 61, 5], ["squirrel", 2, 74, 66, 6], ["squirrel", 2, 40, 17, 5]],
 	"farm": [["chicken", 6, 16, 24, 6], ["bird", 6, 30, 30, 9], ["bird", 4, 52, 42, 7]],
 	"east": [["bird", 6, 46, 46, 10], ["bird", 4, 14, 34, 7], ["squirrel", 2, 70, 28, 7]],
 	"lake": [["goose", 2, 30, 20, 7], ["bird", 5, 44, 36, 9], ["squirrel", 3, 40, 40, 14], ["raccoon", 2, 62, 40, 5]],
@@ -249,7 +250,9 @@ func fill() -> void:
 			if place.room_of(at) < 0 or not place.sky:
 				beasts.append(_beast(b[0], at))
 	if ROADS.has(place.key):
-		for r: Array in ROADS[place.key]:
+		for road: Array in ROADS[place.key]:
+			if road[0] > place.d: continue # that street isn't there yet
+			var r: Array = [road[0], road[1], mini(road[2], place.w)]
 			cars.append({"n": null, "r": r, "t": randf_range(2.0, 25.0), "v": 0.0, "honk": 0.0})
 
 
