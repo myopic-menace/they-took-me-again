@@ -539,7 +539,7 @@ class Bland extends Mini:
 		gulp = maxf(0.0, gulp - dt)
 		said = maxf(0.0, said - dt)
 		if ended or t < 1.2 or gulp > 0.25: return
-		y += dt * (0.34 if Settings.easy else 0.5) * (1.0 + n * 0.045)
+		y += dt * Settings.by(0.34, 0.5) * (1.0 + n * 0.045)
 		if y >= 1.0:
 			out.append(word)
 			said = 0.7

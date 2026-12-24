@@ -492,7 +492,7 @@ class Filibuster extends Mini:
 			if hush <= 0.0: _on()
 			return
 		if ended or t < 1.0: return
-		left -= dt / ((7.0 if Settings.easy else 5.2) - n * 0.2)
+		left -= dt / (Settings.by(7.0, 5.2) - n * 0.2)
 		for i in 3:
 			if rect(i).has_point(get_local_mouse_position()) and Input.get_last_mouse_velocity().length() > 1.0: at = i
 		if left <= 0.0: _say(-1)
