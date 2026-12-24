@@ -306,8 +306,9 @@ func steps() -> Array:
 			await say("Zib", "...IS... HUMAN... REAL...")
 			g.hush()
 			await g.wait(1.4)
-			await say("A human", "Yes! Human real! Human very real! Human has a TRILBY!")
-			await say("Zib", "HUMAN REAL. HUMAN REAL! MOTHER! MOTHER, COME DOWN HERE! IT SPOKE!")
+			var said := int(G.choices.get("radio", 0)) # whatever he said that night
+			await say("A human", ["Yes! Human real! Human very real! Human has a TRILBY!", "This is TruthHound_88! Identify yourself, or I'll... keep listening!", "Hi, yes, is this... is this the pizza place?"][said])
+			await say("Zib", ["HUMAN REAL. HUMAN REAL! MOTHER! MOTHER, COME DOWN HERE! IT SPOKE!", "IT HAS A NAME. IT HAS NUMBERS IN THE NAME. MOTHER! MOTHER!", "WHAT IS PIZZA. IT IS A CODE. MOTHER! MOTHER, THEY HAVE CODES!"][said])
 			await say("Glorna", "That's nice, love! Get off the line! I need to ring Barb!")
 			await say("Zib", "...sorry, I have to go, she wants the line...")
 			await say("A human", "Wait! WAIT!")
@@ -316,7 +317,7 @@ func steps() -> Array:
 			await g.wait(1.6)
 			g.norb.pose = "stand"
 			await say("Zib", "...")
-			await say("Zib", "A TRILBY. It's called a TRILBY.")
+			await say("Zib", ["A TRILBY. It's called a TRILBY.", "Eighty EIGHT. There could be eighty seven MORE of them.", "PIZZA. It's called PIZZA."][said])
 			g.hush()
 			await g.wait(0.8)
 			await g.go("home", "parlor", 45.0)

@@ -260,7 +260,7 @@ func _truth(z: Person) -> void:
 	g.norb.pose = "lecture"
 	await say("Norb", "His name's Zib. He's from Vleem. It's four point three light years away, it smells like a dentist's, and he's my best friend.")
 	await say("Norb", "There's a door in our bowling alley. My mother found it. The swamp gas comes from under a MATTRESS SHOP. I've been to the MOON. It's got a SWITCH.")
-	await say("Norb", "I've been saying it for six years. It's all TRUE.")
+	await say("Norb", "I've been saying it for eleven years. It's all TRUE.")
 	z.pose = "cheer"
 	await say("Zib", "Hello!")
 	g.norb.pose = "stand"
