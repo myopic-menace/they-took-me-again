@@ -34,7 +34,7 @@ const THINGS := [
 	["map", "Map of the county, with string", "wall", 1, 1, 0, 2, 0, "The red string means it's connected. The blue string means I ran out of red."],
 	["disco", "Mirror ball", "flat", 2, 1, 1, 3, 0, "Sixty little mirrors. I'm in ALL of them."],
 	["moat", "The Moat", "flat", 1, 3, 1, 1, 0, "It's a blue rug. You have to go AROUND. I can't stop you. But you'd KNOW."],
-	["popcorn", "Popcorn cart", "floor", 2, 0, 3, 0, -4, "It's from a cinema that closed. There's one piece left in it, from the last show."],
+	["popcorn", "Popcorn cart", "floor", 2, 0, 3, 0, -4, "It's from a movie theater that closed. There's one piece left in it, from the last show."],
 	["bubble", "Bubble lamp", "floor", 1, 0, 2, 2, 0, "It's just water that's had some good NEWS."],
 	["periscope", "Periscope", "floor", 1, 1, 0, 3, 0, "It goes up through the flowerbed. I can see a snail. The snail can see ME."],
 	["jukebox", "Jukebox", "floor", 0, 1, 3, 1, 0, "It's got one record. It's the B side. It's the B side on BOTH sides."],

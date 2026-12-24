@@ -109,7 +109,7 @@ func _yard(i: int) -> void:
 	_plant(i)
 	match i:
 		0: await g.talk([["Mrs. Hendershot", "Norbert. What's that on my verge?"], ["Norb", "It's DEMOCRACY, Mrs. Hendershot."], ["Mrs. Hendershot", "It's crooked. 11:52 AM. Democracy is crooked."]])
-		1: await g.talk([["Ms. Quill", "I've corrected your sign, Mr. Plunkett."], ["Norb", "There wasn't anything WRONG with it."], ["Ms. Quill", "It was missing a full stop. Now it means it."]])
+		1: await g.talk([["Ms. Quill", "I've corrected your sign, Mr. Plunkett."], ["Norb", "There wasn't anything WRONG with it."], ["Ms. Quill", "It was missing a period. Now it means it."]])
 		2: await g.talk([["Norb", "\"BRAD. PROBABLY NOTHING.\" That's his SLOGAN? That's not a slogan. That's a DIAGNOSIS."]])
 		3: await g.talk([["Norb", "And who's THIS? There's no name. There's no slogan. It's just a picture of a goose."], ["Norb", "...It's very good."]])
 	s.done(f)

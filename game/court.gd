@@ -12,7 +12,7 @@ const LOOT := [["jd_robe_", "Look at the robe", "It's on the hook. It SMELLS.", 
 const EVIDENCE := {
 	"screws": ["Four screws", "Undone with a screwdriver. And put in a neat little ROW."],
 	"box": ["The fish's box", "Three feet long. One cat, asleep. There's a dent the exact SHAPE of him."],
-	"book": ["Visitors' book", "2:14 AM. \"A. CAT.\" In fountain pen. With a full stop."],
+	"book": ["Visitors' book", "2:14 AM. \"A. CAT.\" In fountain pen. With a PERIOD."],
 	"glasses": ["A pair of glasses", "Mrs. Hendershot's. In the lost and found since noon the day BEFORE."],
 	"receipt": ["A receipt", "Signed this MORNING. \"ONE BASS, LARGE. DROPPED OFF IN PERSON.\""],
 }

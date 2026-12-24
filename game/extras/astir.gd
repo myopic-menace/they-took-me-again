@@ -98,7 +98,7 @@ const OUT := {
 ## What went on while nobody was looking, and how it left them: [words, better or worse]
 const WENT := [
 	["{a} and {b} split a pie. It wasn't even. Nobody's said anything.", -1], ["{a} held a door for {b}. {b} was a long way off. It went on for some time.", -1], ["{a} laughed at something {b} said. It wasn't meant to be funny.", -1],
-	["{a} and {b} got the same hat. They've agreed to do alternate days.", 1], ["{a} gave {b} a lift. Neither of them has a car.", 1], ["{b} dropped a glove. {a} ran after them with it. It wasn't their glove. They kept it, to be kind.", 1],
+	["{a} and {b} got the same hat. They've agreed to do alternate days.", 1], ["{a} gave {b} a ride. Neither of them has a car.", 1], ["{b} dropped a glove. {a} ran after them with it. It wasn't their glove. They kept it, to be kind.", 1],
 	["{a} sang to {b}'s plants. They've come on.", 1], ["{a} told {b} they looked tired. {b} went home and lay down, and it's got around.", -1], ["{a} and {b} sat on the same bench. They both said \"well\". Then they both went home.", 1],
 	["{a} returned {b}'s umbrella. It was the first anybody'd heard of it.", 1], ["{a} beat {b} at checkers. {b} says it was chess.", -1], ["{b} sneezed. {a} said \"bless you\" from across the street. I heard it through glass.", 1],
 	["{a} was seen looking at {b}'s lawn. With an expression.", -1], ["{a} and {b} pushed a car. It was parked.", 1], ["{a} guessed {b}'s age. OUT LOUD.", -1], ["{a} taught {b} to whistle. I've asked them both to stop.", 1],

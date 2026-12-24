@@ -139,7 +139,7 @@ static func store(p: Place) -> void:
 	for i in WATCH.size(): p.put("nw_box", WATCH[i].x, WATCH[i].z, 0, {"n": i + 1}, u("nw_k%d" % (i + 1), "Watch box %d" % (i + 1), "", {"reach": 1.6}))
 	# ---- the floor
 	for q: Array in [[5.4, 7.0], [9.6, 8.6], [15.4, 5.2]]: p.put("coatrack", q[0], q[1], 0)
-	p.put("bar", 5.8, 10.8, 0, {"w": 2.4, "c": "6a4a34", "till": 1, "p": 17, "wood": 1}, u("nw_tills", "A till", "The last sale was a hat. Good. GOOD."))
+	p.put("bar", 5.8, 10.8, 0, {"w": 2.4, "c": "6a4a34", "till": 1, "p": 17, "wood": 1}, u("nw_tills", "A register", "The last sale was a hat. Good. GOOD."))
 	for q: Array in [[23.0, 4.4], [27.0, 6.0], [34.4, 4.6]]: p.put("coatrack", q[0], q[1], 0)
 	p.put("couch", 37.2, 6.6, 270, {"c": "a86a8a"})
 	for q: Array in [[23.4, 12.0, "6a8aa8"], [34.0, 15.6, "a88a5a"]]: p.put("showbed", q[0], q[1], 0, {"c": q[2]}, u("nw_bed%d" % int(q[0]), "A bed", "\"PLEASE DO NOT SLEEP HERE.\" Somebody's slept here. They've made it again, really WELL."))

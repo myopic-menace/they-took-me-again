@@ -38,7 +38,7 @@ const WHO := {
 
 ## What goes wrong, or needs doing: [where, the button, seconds, hours he's got (0 is for ever), the news, a few more words, when it's done]
 const CHORES := {
-	"wash": ["laundry", "Put a wash on", 3.4, 3.5, "NORBERT! The WASHING!", "The basket's by the hatch. Do it before she comes down to ask why you haven't.", "It's on spin. It's coming THIS way."],
+	"wash": ["laundry", "Put a wash on", 3.4, 3.5, "NORBERT! The LAUNDRY!", "The basket's by the hatch. Do it before she comes down to ask why you haven't.", "It's on spin. It's coming THIS way."],
 	"plate": ["up", "Get the plate", 1.0, 3.0, "DINNER!", "Mom's left a plate at the top of the stairs. Two tenders. It won't stay hot. It wasn't hot.", "Tenders. She's cut them up. I'm THIRTY FOUR."],
 	"router": ["radio", "Turn it off and on again", 4.2, 0.0, "The internet's gone", "The box is by the radio. Turn it off. Count to ten. Don't CRY.", "It's back. I've got four hundred notifications. They're all from me."],
 	"boiler": ["boiler", "Hit the boiler", 2.6, 0.0, "The boiler's boiling", "That's its job. It's TOO good at it. Fizz goes faster till you've hit it.", "I hit it in B flat."],
@@ -620,7 +620,7 @@ func _jobs() -> void:
 		d.jobs.erase(k)
 		match k:
 			"wash", "plate", "cat":
-				g.ui.toast({"wash": "The washing's not done", "plate": "The plate's gone cold", "cat": "She can smell it from UPSTAIRS"}[k], "Mom's coming down.", Color("ff9a7a"))
+				g.ui.toast({"wash": "The laundry's not done", "plate": "The plate's gone cold", "cat": "She can smell it from UPSTAIRS"}[k], "Mom's coming down.", Color("ff9a7a"))
 				_arrive("Mom")
 			"phone":
 				g.ui.toast("They took that as a yes", "Somebody's on their way.", Color("ff9a7a"))
@@ -734,7 +734,7 @@ func _pile() -> void:
 		d.piles = mini(6, int(d.piles) + 1)
 		_heap()
 		Sound.play("rustle")
-		g.bark(["It's a wall. It's a wall of TROUSERS.", "Nobody's ever crossed this much corduroy.", "That'll hold them. That's my GYM kit. It's never been anywhere."].pick_random()))
+		g.bark(["It's a wall. It's a wall of PANTS.", "Nobody's ever crossed this much corduroy.", "That'll hold them. That's my GYM kit. It's never been anywhere."].pick_random()))
 
 
 func _up() -> void:

@@ -72,8 +72,8 @@ const PEOPLE := {
 			{"it": "WHETHER A MOWER'S A VEHICLE", "says": "It's got a seat and you were doing four miles an hour, son. In the drive-thru.", "well": ["Well, ACTUALLY, it's a CHAIR with ambitions.", "Well, ACTUALLY, if it was a vehicle, it'd have a HORN. I do the horn MYSELF."], "note": ["State code, section 12: \"motor carriage\". There's no CARRIAGE. There's a BAG.", "I signaled. With my ARM. For six BLOCKS."],
 		"won": "Fine. It's a chair. Then you were loitering, at speed.", "lost": "That's a citation, son. The paper kind. You like those."}]},
 	"Mrs. Hendershot": {"patience": 18, "of": [3, 3, 1, 2], "way": "diary", "note": "Her diary cancels a footnote now and then",
-		"ask": ["At what time was that, dear? I'll check.", "And were you wearing trousers?"], "story": ["In 1983, a man leaned on that fence. He's never been back.", "I had a budgerigar who made the same point. Better."],
-		"shrug": ["Noted, dear.", "I've put \"mumbled\"."], "dig": ["2:14 AM, Norbert. The dressing gown. The bin. Shall I go on?", "I've seen you wave at a car that wasn't waving at you.", "You sang, on the fourth. To the hedge."],
+		"ask": ["At what time was that, dear? I'll check.", "And were you wearing PANTS?"], "story": ["In 1983, a man leaned on that fence. He's never been back.", "I had a budgerigar who made the same point. Better."],
+		"shrug": ["Noted, dear.", "I've put \"mumbled\"."], "dig": ["2:14 AM, Norbert. The robe. The trash can. Shall I go on?", "I've seen you wave at a car that wasn't waving at you.", "You sang, on the fourth. To the hedge."],
 		"topics": [
 			{"it": "WHOSE HEDGE IT IS", "says": "The trunk's on my side, dear. The rest is visiting.", "well": ["Well, ACTUALLY, a hedge belongs to whoever's hiding in it. That's ME.", "Well, ACTUALLY, it leans toward US. It's made its CHOICE."], "note": ["Survey of 1961: \"hedge, mutual\". MUTUAL.", "I've got a leaf in my pocket. It doesn't have your NAME on it."],
 				"won": "Then you'll be the one trimming it. I've got the shears here, dear. I've had them behind my back.", "lost": "I planted it the day your mother moved in, dear. I've got the receipt. It says \"tall\"."},

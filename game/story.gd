@@ -316,7 +316,7 @@ func _use(id: String) -> void:
 	match id:
 		"contube":
 			if at_least("after"): await _travel("con", "door")
-			else: g.bark("\"CIVIC DOME.\" There's a queue. It's a queue for the QUEUE.")
+			else: g.bark("\"CIVIC DOME.\" There's a line. It's a line for the LINE.")
 		"hatch":
 			if G.did("case_knock") or int(G.cases.get("knock", 0)) > 0: await _travel("under", "ladder")
 			elif chapter() < 2: g.bark("There's a hatch. Under the laundry basket. It's locked, or I'm weak. Probably locked.")

@@ -321,6 +321,33 @@ func pausing() -> void:
 	await read_on()
 	await frames(10)
 	check(g.busy == 0, "to the end")
+	var long: Array = []
+	for i in 12: long.append(["Norb", "This one goes on for quite a while, and so does the next. And the one after THAT."])
+	g.talk(long)
+	await frames(30)
+	var hold := InputEventJoypadButton.new()
+	hold.button_index = JOY_BUTTON_A
+	hold.pressed = true
+	Input.parse_input_event(hold)
+	await frames(260)
+	check(g.busy == 0, "holding the button hurries a talk along")
+	hold = hold.duplicate()
+	hold.pressed = false
+	Input.parse_input_event(hold)
+	await frames(4)
+	check(Recall.open(g), "he can ask where he was")
+	await press(JOY_BUTTON_START)
+	check(page().rows.any(func(q: Array) -> bool: return q[0] is String and q[0] == "Where was I?"), "and it's in the pause menu")
+	await press(JOY_BUTTON_DPAD_DOWN)
+	await press(JOY_BUTTON_DPAD_DOWN)
+	await press(JOY_BUTTON_A)
+	await frames(30)
+	check(page() is Recall.Page, "it opens")
+	await press(JOY_BUTTON_A)
+	await frames(6)
+	check(page() is Mini.Menu, "and shuts")
+	await press(JOY_BUTTON_B)
+	await frames(4)
 	g.play(Mini.Timing.new({"title": "T", "rounds": [["a", 0.2, 1.0]]}))
 	await frames(90)
 	var m := page() as Mini.Timing
