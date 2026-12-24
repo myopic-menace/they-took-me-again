@@ -46,6 +46,7 @@ static func all() -> Array:
 		["Gadgets", Workshop.ORDER.filter(func(k: String) -> bool: return Workshop.at("made_" + k) > 0).size(), Workshop.ORDER.size(), "The notebook's on Dad's workbench. The parts are in drawers.", "There's a notebook on Dad's workbench."],
 		["Houses looked round", Homes.cards(), Homes.ORDER.size(), "There's a street full of people who are out.", "Somebody needs a house watched. It isn't his."],
 		["Workbench orders", WsOrders.given(), WsOrders.ORDERS.size(), "There's a spike on Dad's workbench, with slips on it.", "Build something. Word gets round."],
+		["The Mime's act", WsMime.got(), WsMime.ACTS.size(), "He's got twenty four of them. He does six at a time.", "Somebody up on the roofs has nobody to talk to."],
 		["B.'s cases", WsBarb.done(), WsBarb.FILES.size(), "Look for pink wool. Then ask whoever was there.", "Somebody left a box behind the falls. It's older than he is."],
 		["The Ball", mini(WsPack.at("ball"), 6), 6, "There's an empty chair behind the hedge. It's a stump.", "Something's been missing since 1994. Only some of the town knows."],
 		["Units won", WsLots.won(), WsLots.LOTS.size(), "Watch how the others are standing. It says when they'll stop.", "The storage place sells what nobody comes back for."],
