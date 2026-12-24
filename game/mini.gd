@@ -8,6 +8,8 @@ var o := {}
 var ended := false
 var area := Rect2()
 var robot := false
+var page_only := false # something to read, rather than something to win: it opens at once, and there is no skipping it
+var _soon := 0.0 # till it starts
 var flip := false # turned over to the other side, rather than closed
 
 
@@ -34,9 +36,26 @@ func end(score := 1.0, wait := 0.0) -> void:
 	over.emit(score)
 
 
+## A moment to see what's what. Nothing moves yet, and the press that ended the last sentence doesn't count.
+func hold_on(secs: float) -> void:
+	_soon = secs
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+
+func _enter_tree() -> void:
+	if _soon > 0.0: set_process_input.call_deferred(false)
+
+
 func _process(dt: float) -> void:
-	t += dt
 	area = Rect2(size / 2 - Vector2(440, 270), Vector2(880, 540))
+	if _soon > 0.0:
+		_soon -= dt
+		if _soon <= 0.0:
+			set_process_input(true)
+			mouse_filter = Control.MOUSE_FILTER_STOP
+		queue_redraw()
+		return
+	t += dt
 	if robot and t > 0.4 and not ended:
 		auto()
 	step(dt)
@@ -57,7 +76,7 @@ func frame(title: String, hint: String) -> void:
 	draw_rect(area, Color("121416"))
 	draw_rect(area, UI.LINE, false, 2.0)
 	text(area.position + Vector2(24, 40), title, 30, UI.GREEN, Kit.bold)
-	middle(Vector2(area.get_center().x, area.end.y - 18), hint, 21, UI.DIM)
+	middle(Vector2(area.get_center().x, area.end.y - 18), hint, 21, UI.TEXT.lerp(UI.DIM, clampf(t - 5.0, 0.0, 1.0))) # brighter while it's news
 
 
 func text(at: Vector2, s: String, px: int, c: Color, f: Font = null) -> void:
@@ -442,7 +461,8 @@ class Bowl extends Mini:
 
 # ================================================================ a page of choices: pause, title, settings
 class Menu extends Mini:
-	## `rows` is a list of [label, what to do]. A label may be a Callable, for rows that show a value.
+	## `rows` is a list of [label, what to do, whether left and right change it, a few words about it]. The last two can be left out.
+	## A label may be a Callable, for rows that show a value.
 	var at_ := 0
 	var rows: Array = []
 	var head := ""
@@ -463,10 +483,16 @@ class Menu extends Mini:
 	func auto() -> void:
 		pass
 
+	func turns(i: int) -> bool:
+		return rows[i].size() > 2 and int(rows[i][2]) == 1
+
 	func row_rect(i: int) -> Rect2:
+		if left: # under the title, with room for a few words below
+			var tall := minf(46.0, (size.y * 0.56 - 95.0) / rows.size())
+			return Rect2(90, size.y * 0.44 + i * tall, 460, tall - 5)
 		var h := 46.0
-		var top := size.y / 2 - rows.size() * h / 2 + (40 if not left else 110)
-		return Rect2(90 if left else size.x / 2 - 230, top + i * h, 460, h - 5)
+		var top := size.y / 2 - rows.size() * h / 2 + 40
+		return Rect2(size.x / 2 - 230, top + i * h, 460, h - 5)
 
 	func _input(e: InputEvent) -> void:
 		if ended or not is_visible_in_tree() or get_index() != get_parent().get_child_count() - 1:
@@ -480,9 +506,9 @@ class Menu extends Mini:
 		elif e.is_action_pressed("g_use"):
 			get_viewport().set_input_as_handled()
 			go(at_, 1)
-		elif e.is_action_pressed("g_right") and rows[at_].size() > 2:
+		elif e.is_action_pressed("g_right") and turns(at_):
 			go(at_, 1)
-		elif e.is_action_pressed("g_left") and rows[at_].size() > 2:
+		elif e.is_action_pressed("g_left") and turns(at_):
 			go(at_, -1)
 		elif (e.is_action_pressed("g_back") or e.is_action_pressed("g_pause")) and on_back.is_valid():
 			get_viewport().set_input_as_handled()
@@ -501,7 +527,7 @@ class Menu extends Mini:
 
 	func go(i: int, way: int) -> void:
 		Sound.play("pick", -8.0)
-		if rows[i].size() > 2:
+		if turns(i):
 			rows[i][1].call(way)
 		else:
 			rows[i][1].call()
@@ -509,6 +535,7 @@ class Menu extends Mini:
 	func _draw() -> void:
 		if shade > 0:
 			draw_rect(Rect2(Vector2.ZERO, size), Color(0, 0, 0, shade))
+		if get_index() != get_parent().get_child_count() - 1: return # something's on top of it
 		var top := row_rect(0).position
 		if head != "":
 			if left:
@@ -522,9 +549,16 @@ class Menu extends Mini:
 			draw_rect(r, Color(0.54, 1.0, 0.78, 0.17) if on else Color(0.05, 0.05, 0.06, 0.8))
 			draw_rect(r, UI.GREEN if on else UI.LINE, false, 1.0)
 			var s: String = rows[i][0].call() if rows[i][0] is Callable else rows[i][0]
-			text(r.position + Vector2(18, 29), s, 24, UI.TEXT if on else UI.DIM)
-			if rows[i].size() > 2:
+			text(r.position + Vector2(18, r.size.y / 2 + 8), s, 24, UI.TEXT if on else UI.DIM)
+			if turns(i):
 				text(r.position + Vector2(r.size.x - 54, 29), "<  >", 24, UI.GREEN if on else UI.DIM)
+		if rows[at_].size() > 3:
+			var under := row_rect(rows.size() - 1).end.y
+			if left:
+				var words := Rect2(90, under + 10, 460, 78)
+				draw_rect(words, Color(0.05, 0.05, 0.06, 0.8))
+				draw_multiline_string(Kit.ui, words.position + Vector2(18, 25), rows[at_][3], HORIZONTAL_ALIGNMENT_LEFT, 430, 19, 3, UI.TEXT)
+			else: middle(Vector2(size.x / 2, under + 32), rows[at_][3], 21, UI.DIM)
 
 
 # ================================================================ the bag

@@ -1085,7 +1085,73 @@ def sounds():
         put('sounds', k, x)
 
 
-ALL = [title, town, night, basement, farm, ship, homeworld, tense, audit, moon, mall, hill, lake, under, dream, school, plant, lint, noir, sim, airport, decaf, quest, heist, tuesday, ohio, court, carol, silent, sounds]
+def floors():
+    """What he walks on: one short scuff for each kind of floor."""
+    def scuff(d, lo, hi, fall, heel=0.0, f=120, soft=60):
+        t = tt(d)
+        x = low(high(noise(len(t)), lo), hi) * np.exp(-t * fall) * np.minimum(1, t * soft)
+        return x / (np.abs(x).max() + 1e-9) + heel * np.sin(2 * np.pi * f * t) * np.exp(-t * 45)
+    s = {
+        'stepgrass': seq((scuff(.13, 700, 4200, 30, .25, 80, 40) * .8, 0), (scuff(.08, 1800, 6500, 45, 0, 80, 60) * .35, .045)),
+        'stepwood': scuff(.12, 120, 1100, 48, 1.3, 170, 300),
+        'stepsoft': scuff(.11, 80, 620, 36, .7, 90, 70),
+        'stepmetal': scuff(.2, 500, 3200, 50, .7, 150, 300) + .28 * np.sin(2 * np.pi * 610 * tt(.2)) * np.exp(-tt(.2) * 26) + .16 * np.sin(2 * np.pi * 987 * tt(.2)) * np.exp(-tt(.2) * 30),
+        'stepdirt': seq((scuff(.12, 300, 2600, 34, .4, 85, 50), 0), (scuff(.05, 1500, 5000, 70) * .4, .05)),
+        'stepwet': seq((scuff(.12, 400, 3000, 32, .3, 90, 60) * .7, 0), (sweep(520, 900, .07) * np.hanning(int(.07 * R)) * .22, .03)),
+    }
+    for k, x in s.items():
+        x = x / (np.abs(x).max() + 1e-9) * .8
+        x[-160:] *= np.linspace(1, 0, 160)
+        put('sounds', k, x)
+
+
+def places():
+    """The sound of nobody saying anything, one for each kind of place. They go round and round."""
+    def ring(x, over=1.0):  # the end melts into the beginning
+        k = int(over * R)
+        x = x.copy()
+        up = np.linspace(0, 1, k) ** .5
+        x[:k] = x[:k] * up + x[-k:] * up[::-1]
+        return x[:-k]
+    def drop(x, at, y, vol):
+        i = int(at * R)
+        m = min(len(y), len(x) - i)
+        if m > 0: x[i:i + m] += y[:m] * vol
+    def wind(s, f, slow):
+        t = tt(s)
+        return low(noise(len(t)), f) * (.6 + .4 * np.sin(2 * np.pi * slow * t + rng.uniform(0, 6)))
+    L = 25.0
+    t = tt(L)
+    s = {}
+    day = wind(L, 420, .08) * .5
+    for i in range(15):  # a few birds, none of them in a hurry
+        at, base = rng.uniform(.5, L - 2.5), rng.uniform(2300, 3900)
+        for j in range(int(rng.integers(2, 6))):
+            d = rng.uniform(.05, .11)
+            drop(day, at + j * rng.uniform(.11, .17), sweep(base * rng.uniform(.9, 1.15), base * rng.uniform(.8, 1.25), d) * np.hanning(int(d * R)), rng.uniform(.06, .22))
+    s['airday'] = day
+    night = wind(L, 300, .06) * .35
+    for f, rate, vol in ((4150, 2.6, .09), (4420, 2.15, .06), (3890, 3.1, .045)):  # crickets
+        on = np.clip(np.sin(2 * np.pi * rate * t) * 3 - 1.2, 0, 1) * np.abs(np.sin(2 * np.pi * 27 * t))
+        night += np.sin(2 * np.pi * f * t) * on * vol * (.6 + .4 * np.sin(2 * np.pi * t / L * rng.integers(1, 4)))
+    s['airnight'] = night
+    s['airroom'] = wind(L, 170, .04) * .8 + (.05 * np.sin(2 * np.pi * 60 * t) + .028 * np.sin(2 * np.pi * 120 * t) + .012 * np.sin(2 * np.pi * 180 * t)) * (1 + .15 * np.sin(2 * np.pi * .12 * t))
+    s['airship'] = wind(L, 240, .1) + .07 * np.sin(2 * np.pi * 48 * t + 1.4 * np.sin(2 * np.pi * .08 * t)) + .04 * np.sin(2 * np.pi * 72.3 * t) + .012 * np.sin(2 * np.pi * 384 * t) * (.5 + .5 * np.sin(2 * np.pi * .16 * t))
+    cave = wind(L, 210, .05)
+    for i in range(11):
+        f = rng.uniform(900, 1700)
+        n = tt(.5)
+        at = rng.uniform(.3, L - 2)
+        for echo, v in ((0, 1), (.19, .4), (.38, .16)):
+            drop(cave, at + echo, np.sin(2 * np.pi * (f * n + 260 * n * n)) * np.exp(-n * 16), .3 * v)
+    s['aircave'] = cave
+    for k, x in s.items():
+        x = ring(x)
+        x = x / (np.sqrt((x ** 2).mean()) + 1e-9) * .06
+        put('sounds', k, np.tanh(x))
+
+
+ALL = [title, town, night, basement, farm, ship, homeworld, tense, audit, moon, mall, hill, lake, under, dream, school, plant, lint, noir, sim, airport, decaf, quest, heist, tuesday, ohio, court, carol, silent, sounds, floors, places]
 if __name__ == '__main__':
     want = sys.argv[1:]
     for f in ALL:
