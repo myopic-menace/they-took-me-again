@@ -1,0 +1,160 @@
+class_name Hours
+extends RefCounted
+## The clock goes round, in between things. In the first chapters it only gets as far as the evening, and the story puts it where
+## it needs it. After that it's a whole day and a whole night, and people have places to be. Astir._furnish() puts them there.
+
+const DAY := 100.0 # seconds to an hour, while it's light
+const NIGHT := 60.0
+## Places where time goes by. Everywhere else has a time of its own.
+const WHERE := ["pudding", "basement", "farm", "east", "mall", "under", "school", "longbox"]
+## Steps of the story with a time of day in them.
+const HOLD := ["cf_ask", "cf_show", "post", "cows_look", "cow_plan", "suit", "card", "plate", "bus", "beds", "busride", "board", "bp_home", "bp_ask", "bp_glass", "bill", "tail", "bowl", "signs"]
+const NEWS := {"hours": {"when": ["after", 999], "in": "pudding", "say": ["It gets dark now", "The day goes round by itself, and people have places to be. Lie down in the basement to skip some of it."], "c": "8a9ae8"}}
+
+## Who's where, and when: [from, till, x, z, turn, how he stands, [what he says as you pass], a few words if you stop].
+const MORE := ["Regular Steve", "Brad", "Gus"] # and everybody in Astir.FOLK
+const SHIFTS := {
+	"Mrs. Hendershot": [
+		[6, 8.5, 34.0, 36.0, 0, "stand", ["Good morning, gnomes. Good morning, gnome. Good morning, gnome.", "Six fourteen. The sun was late."], [["Norb", "Are you TALKING to them?"], ["Mrs. Hendershot", "It's roll call, dear."], ["Norb", "Do they ANSWER?"], ["Mrs. Hendershot", "Forty of them do."]]],
+		[21, 24, 31.0, 26.8, 180, "stand", ["Nine PM. Everybody's in. Except you, dear.", "Shh. I'm writing up Wednesday."], [["Mrs. Hendershot", "I write it up at night, while it's fresh."], ["Norb", "What happened TODAY?"], ["Mrs. Hendershot", "You did, dear. Page four, and most of page five."]]]],
+	"Sheriff Buckley": [
+		[20.5, 23.5, 57.4, 37.0, 90, "stand", ["Evening, Norbert. Nothing to report. I've reported it.", "All quiet. I don't like to say it too LOUD."], [["Norb", "Night patrol?"], ["Sheriff Buckley", "I walk up to the library, and then I walk back."], ["Norb", "What are you looking FOR?"], ["Sheriff Buckley", "Bedtime, mostly."]]],
+		[1, 4, 13.6, 56.0, 180, "stand", ["I'm not here, son. This isn't pie.", "It's... evidence. It's cherry evidence."], [["Sheriff Buckley", "Couldn't sleep."], ["Norb", "How's the PIE?"], ["Sheriff Buckley", "What pie?"], ["Norb", "It's on your BADGE again, Dale."], ["Sheriff Buckley", "...It's very good. Sit down, if you want. There's two forks. I don't know why there's always two forks."]]]],
+	"Ms. Quill": [
+		[20.5, 23, 95.0, 34.6, 200, "stand", ["They're in no ORDER. Look at them. Any old where.", "Shh. I'm reading the sky. It's overdue."], [["Norb", "You're STARGAZING?"], ["Ms. Quill", "I'm shelving, Mr. Plunkett. In my head. It's very relaxing."], ["Norb", "Where does the Big Dipper go?"], ["Ms. Quill", "Kitchenware."]]]],
+	"Kiran": [
+		[12, 13.2, 17.4, 58.2, 0, "stand", ["Lunch, man. It's grilled cheese. It's always grilled cheese.", "This jukebox only plays the B sides. I fixed it that way."], [["Norb", "Lunch AGAIN? You had it yesterday."], ["Kiran", "It's kind of a series, man."]]],
+		[21, 24, 113.6, 27.6, 90, "stand", ["One more life. ONE more, man.", "The raccoon can smell fear."], [["Norb", "The store's SHUT."], ["Kiran", "The store is. The raccoon isn't."], ["Norb", "What's the high score?"], ["Kiran", "It says \"N.P.\", man. It's, like, haunted me for six years."], ["Norb", "...Wow. Whoever that is, he must be VERY good with his hands."]]]],
+	"Wanda": [
+		[5, 7, 22.0, 64.6, 180, "stand", ["Forty in, sugar. Ask me in the morning. It IS the morning.", "Best part of the day, hon. Nobody's hungry yet."], [["Norb", "You're up EARLY."], ["Wanda", "Pies don't bake themselves, sugar. I've left them alone with the oven and everything."], ["Norb", "How early?"], ["Wanda", "I passed you going to bed."]]]],
+	"Dot": [
+		[21, 23, 37.6, 54.6, 200, "stand", ["Pump four's quieter at night. It's got nobody to show off to.", "Twenty five cents to stand there after nine."], [["Norb", "What are you DOING out here?"], ["Dot", "Tucking them in."], ["Norb", "The PUMPS?"], ["Dot", "They get cold. Then it's all ice, and then it's all complaints."]]]],
+	"Mom": [
+		[7, 9, 12.6, 36.4, 0, "stand", ["Norbert! It's MORNING! Are you coming or going?", "Look at that. The sun and everything."], [["Mom", "You're up with the birds, sweetie!"], ["Norb", "I haven't been to bed, Mother."], ["Mom", "Well, neither have the owls, and look how nice THEY are."]]],
+		[19.5, 22, 10.4, 30.8, 0, "stand", ["Shh, hon. Dr. Lance is taking his mask off.", "It's a two parter, sweetie. Somebody's in the wrong BODY."], [["Norb", "What's happened?"], ["Mom", "He's woken up, and he's his own brother."], ["Norb", "AGAIN?"], ["Mom", "The other brother, sweetie."]]]],
+	"Regular Steve": [
+		[21, 24, 50.6, 36.8, 0, "stand", ["I AM ENJOYING THE LACK OF SUN. AS WE DO.", "THIS LAMP IS NOT MINE. I AM VISITING IT."], [["Norb", "Steve. It's the middle of the NIGHT. Why are you under a streetlight?"], ["Regular Steve", "IT WAS ON. I THOUGHT IT WAS LONELY."]]],
+		[1, 5, 44.6, 35.8, 0, "stand", ["I AM ASLEEP. THIS IS HOW I SLEEP. GOOD NIGHT.", "SNORE. SNORE. HELLO, NORB HUMAN. SNORE."], [["Norb", "Are you sleeping STANDING UP?"], ["Regular Steve", "THE BOOK SAID \"UPRIGHT CITIZEN\"."]]]],
+	"Brad": [
+		[21, 24, 91.0, 35.8, 0, "point", ["What's UP, Debunkers! It's dark! It's FAKE dark!", "Night. Debunked. It's just day with the lights off."], [["Norb", "Who's WATCHING at this hour?"], ["Brad", "Night crew, bro. There's nine of them."], ["Norb", "Nine THOUSAND?"], ["Brad", "...They're super engaged."]]]],
+	"Gus": [
+		[4, 6.5, 91.8, 37.0, 180, "stand", ["Mornin'. Nearly.", "Quiet. Even the cows ain't up."], [["Norb", "Gus? It's four in the MORNING."], ["Gus", "Yep. Slept in."]]]]}
+## What he makes of it, as it gets there: [from the hour of, till, the things he says].
+const TURNS := [[5.5, 6.5, ["It's getting LIGHT. Who authorized this?", "The sun. It's found me again.", "Birds. That's the day shift. They'll be wanting my REPORT."]],
+	[12.0, 12.6, ["Noon. That's the middle of the NIGHT, where I'm from.", "Twelve o'clock. Breakfast."]],
+	[19.5, 20.4, ["Here it comes. The good half.", "The sun's going down. I didn't even have to ASK.", "Getting dark. My eyes have stopped shouting."]],
+	[0.0, 0.8, ["Midnight. It's nobody's day at all.", "It's tomorrow. They changed it while I was looking right AT it."]],
+	[2.0, 2.6, ["Two in the morning. Finally. Office hours.", "Two AM. The TRUTH keeps the same hours I do."]]]
+const FACTS := ["Midday's not at twelve. It's hardly ever at twelve. They ROUND it.", "There's no such thing as the crack of dawn. It doesn't crack. I've LISTENED.", "The day's getting longer. By about two thousandths of a second every hundred years. I can FEEL it.",
+	"Owls can't move their eyes. They've got to turn the whole HEAD. I've got a chair like that.", "In the old days they slept in two goes, with a bit in the middle for visiting. I've kept that UP. Nobody visits.", "Some flowers shut at night. So does the library. It's all the same PEOPLE."]
+
+
+static func box() -> Dictionary: return Extras.box("hours")
+
+
+## Whether there's a night to get to yet.
+static func whole() -> bool: return G.step_id == "after" and Pace.open("hours")
+
+
+## Whether time's going by just now.
+static func going(g: Game) -> bool:
+	if G.special != "" or G.hero != "Norb" or Dreams.on != "" or g.place == null or g.place.key not in WHERE or not g.story.cases_open(): return false
+	if g.story.now.has("aside") or g.story.now.get("id", "") in HOLD or Extras.box("forum").has("was") or Astir.dial("days") <= 0.0: return false
+	return absf(g.hour - g._light_to) < 0.02 # nobody else is moving it
+
+
+static func dark(h: float) -> bool: return h >= 20.5 or h < 6.0
+
+
+static func tick(g: Game, dt: float) -> void:
+	if g.robot or not going(g): return
+	pass_(g, dt)
+
+
+static func pass_(g: Game, dt: float) -> void:
+	var was := g.hour
+	var h := was + dt / (NIGHT if dark(was) else DAY) * Astir.dial("days")
+	if not whole():
+		if was >= 19.0 or was < 6.0: return
+		h = minf(h, 19.0) # it waits there for the story
+	h = fposmod(h, 24.0)
+	g.hour = h
+	g._light_to = h
+	G.hour = h
+	for q: Array in TURNS:
+		if h >= q[0] and h < q[1] and int(box().get("said", -1)) != int(q[0]):
+			box()["said"] = int(q[0])
+			if G.place != "basement" or q[0] in [0.0, 2.0]: g.bark(q[2][(int(G.seconds) / 7) % q[2].size()])
+
+
+## Which part of the day it is, for whoever has to be somewhere.
+static func part() -> int: return int(G.hour * 2.0)
+
+
+## Where they've got to be now, as [x, z, turn, how he stands, what he says, a few words], or nothing.
+static func at(who: String) -> Array:
+	if not whole(): return []
+	for q: Array in SHIFTS.get(who, []):
+		if G.hour >= float(q[0]) and G.hour < float(q[1]): return q.slice(2)
+	return []
+
+
+## Lying down till later: what it's called, and what time it is then.
+static func nap() -> Array: return ["Lie here till the sun goes away", 21.0] if G.hour >= 5.0 and G.hour < 20.0 else ["Lie here till it's light. If I MUST", 8.0]
+
+
+static func lie_down(g: Game) -> void:
+	var to: float = nap()[1]
+	g.lock()
+	g.norb.position = Vector3(1.95, 0.5, 7.5)
+	g.norb.turn(0.0, true)
+	g.norb.pose = "lie"
+	Sound.play("sleep")
+	await g.wait(0.9)
+	await g.ui.fade(1.0, 0.8)
+	g.set_hour(to, true)
+	G.nerve = 1.0
+	Astir.turn()
+	await g.wait(0.5)
+	g.ui.fade(0.0, 0.8)
+	await g.wait(0.5)
+	g.norb.pose = "stand"
+	g.norb.position = g.place.nearest_free(Vector3(3.2, 0, 7.2))
+	g.loose()
+	g.bark(["Nine PM. Good MORNING.", "I didn't sleep. I PATROLLED, lying down.", "It's dark. I feel PRESENTABLE."].pick_random() if to > 12.0 else ["Eight AM. I've never seen it from this SIDE.", "Morning. It smells of toast, and OTHER people.", "I was awake the whole time. My eyes were just INSIDE."].pick_random())
+
+
+static func robot(g: Game) -> void:
+	await g.go("pudding", "porch")
+	var p := g.place
+	if not whole(): push_error("ROBOT FAILED: there's no night")
+	for who: String in SHIFTS:
+		if who not in Astir.FOLK and who not in MORE: push_error("ROBOT FAILED: nobody moves %s" % who)
+		for q: Array in SHIFTS[who]:
+			var to := Vector3(q[2], 0, q[3])
+			var near := p.nearest_free(to)
+			if near.distance_to(to) > 1.0 or p.path(g.norb.position, near).is_empty(): push_error("ROBOT FAILED: %s can't be at %s, at %s" % [who, to, q[0]])
+			G.hour = float(q[0]) + 0.1
+			if at(who).size() != 6: push_error("ROBOT FAILED: %s isn't due anywhere at %s" % [who, q[0]])
+	var h0 := 14.0
+	g.set_hour(h0, true)
+	for i in 24 * 60: # a day and a night
+		pass_(g, 1.4)
+	if g.hour > 23.0 or g.hour < 6.0: push_error("ROBOT FAILED: it's got stuck at %s" % g.hour)
+	for h: float in [2.0, 6.5, 12.5, 21.5]:
+		g.set_hour(h, true)
+		g.norb.position = Vector3(3.0, 0, 41.0)
+		Astir._furnish(g)
+		for who: String in SHIFTS:
+			var q := at(who)
+			var here: Person = p.folk.get(who)
+			if q.is_empty() or here == null: continue
+			if here.position.distance_to(Vector3(q[0], 0, q[1])) > 1.0 and Astir.off_duty(g, who) and here.position.distance_to(g.norb.position) > 15.0 and Vector3(q[0], 0, q[1]).distance_to(g.norb.position) > 15.0: push_error("ROBOT FAILED: %s isn't where he should be at %s" % [who, h])
+			if here.has_meta("out"): await g.talk(here.get_meta("out")[5])
+	g.set_hour(15.0, true)
+	await g.go("basement", "room")
+	await lie_down(g)
+	if absf(g.hour - 21.0) > 0.3: push_error("ROBOT FAILED: he got up at %s" % g.hour)
+	await lie_down(g)
+	if absf(g.hour - 8.0) > 0.3: push_error("ROBOT FAILED: he got up at %s" % g.hour)
+	g.set_hour(14.0, true)
