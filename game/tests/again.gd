@@ -218,7 +218,7 @@ func _pages() -> void:
 	# front pages of a second time around, and an old day from the pile
 	Plus.begin({"owned": [], "choices": {}, "extra": {}})
 	G.flags["files"] = true
-	for id: String in ["shapes", "knock", "forecast"]:
+	for id: String in ["contest", "star", "chain", "spook"]:
 		for k: String in Plus.MIXED: G.cases[k] = -1
 		var q := Post.Page.new()
 		g.play(q)
