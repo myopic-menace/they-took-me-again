@@ -492,6 +492,9 @@ func go(which: String, spot: Variant, turn := 45.0, quick := false) -> void:
 				places.erase(k)
 	place = get_place(which)
 	stage.show_place(place)
+	if spot is String and not place.spots.has(spot): # better in the wrong spot than nowhere at all
+		push_error("ROBOT FAILED: no spot %s in %s" % [spot, which])
+		spot = place.spots.keys()[0]
 	var at: Vector3 = place.spots[spot] if spot is String else spot
 	hold = false
 	ui.banner("", Color.WHITE)

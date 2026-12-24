@@ -351,7 +351,7 @@ func _monkey(which: int) -> void:
 		Sandbox.begin({"strange": which % 5, "nosy": which % 5, "unlucky": which % 5, "long": 1, "plans": true, "town": 100 + which})
 		g.begin()
 		while g.busy > 0 or g.story._busy_enter or Sandbox.num("day") == 0: await get_tree().process_frame
-	var at := "" # --at=up_town: a cat with money, that's let loose there, and keeps being put back
+	var at := "" # --at=up_town: a cat with money, that's let loose there, and keeps being put back. --at=here: wherever it is
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--at="): at = a.get_slice("=", 1)
 	if at != "": Purse.earn(g, 300)
@@ -368,7 +368,7 @@ func _monkey(which: int) -> void:
 			top.rows = top.rows.filter(func(q: Array) -> bool: return not q[0] is String or q[0] not in ["Quit", "Title screen"])
 			top.at_ = mini(top.at_, top.rows.size() - 1)
 		if at != "" and g.busy == 0 and top == null and n % 100 == 0 and g.place and g.norb and not g.place.things.is_empty():
-			if G.place != at and g.story.cases_open(): await g.go(at, g.get_place(at).spots.values()[0])
+			if at != "here" and G.place != at and g.story.cases_open(): await g.go(at, g.get_place(at).spots.values()[0])
 			var t: Dictionary = g.place.things[g.place.things.keys().pick_random()]
 			var p := g.place.path(g.norb.position, g.place.nearest_free(t.at))
 			if not p.is_empty(): g.norb.position = p[-1]
