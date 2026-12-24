@@ -41,7 +41,7 @@ static func waiting() -> bool:
 ## The case that turned into the mission he's in the middle of.
 static func _mission() -> Dictionary:
 	var s := Game.me.story
-	var mine := str(s.now.id).get_slice("_", 0)
+	var mine := str(s.now.get("id", "")).get_slice("_", 0) # nothing yet, before the game starts
 	for c: Dictionary in Cases.LIST:
 		for q: Dictionary in c.get("stops", []):
 			if str(q.get("story", "")).get_slice("_", 0) == mine: return c
