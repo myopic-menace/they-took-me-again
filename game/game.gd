@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs the game: moves Norb, finds what he can use, keeps the guards honest, and gives the story its verbs.
 
-const VERSION := "0.48.1"
+const VERSION := "0.49.0"
 const ZOOM := {"court": 11.5, "ohioland": 12.5, "museum": 12.5, "quest": 13.0, "airport": 13.0, "sim": 12.5, "noir": 10.5, "lint": 12.0, "plant": 12.5, "basement": 10.0, "noelbase": 10.0, "pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "fair": 14.0, "lanes89": 13.0, "dream": 11.5, "school": 12.5, "noel": 12.5, "noelroof": 13.0, "under": 12.0, "ship": 12.0, "audit": 14.0}
 static var me: Game
 
@@ -11,6 +11,7 @@ var ui: UI
 var life: Life
 var weather: Weather
 var story: Story
+var stopper := Callable() # stops for a bit whatever is on that isn't the story: see gamenight.gd
 var place: Place
 var norb: Person
 var places := {}
@@ -91,7 +92,9 @@ func _notification(what: int) -> void:
 
 ## The batteries went, or the cable came out.
 func _pad(_which: int, there: bool) -> void:
-	if not there and Controls.pad and not robot and playing and not get_tree().paused:
+	if not there:
+		for a in InputMap.get_actions(): if Input.is_action_pressed(a): Input.action_release(a) # whatever was held when it went
+	if not there and Controls.pad and not robot and (playing or stopper.is_valid()) and not get_tree().paused:
 		pause("Your controller's gone quiet. Plug it back in, or use the keyboard.")
 
 
@@ -272,9 +275,9 @@ func more() -> void:
 	var l: Array = [["claus", "The Claus File", _claus, "A Christmas special. One snowy night, and a file on Santa. A whole story by itself, about twenty minutes. It spoils nothing."],
 		["decaf", "The Long Morning", _decaf, "Survival. It's 4 AM, the whole town's asleep on its feet, and all you've got is hot coffee. Three difficulties and a best score."]] + Extras.modes(self)
 	var rows: Array = []
-	for q: Array in l: rows.append([q[1], _mode.bind(q[0], q[1], q[2]), 0, q[3]])
+	for q: Array in l: rows.append([q[1], q[2] if q.size() > 4 else _mode.bind(q[0], q[1], q[2]), 0, q[3]]) # a fifth thing: it has no saves
 	rows.append(["Back", _shut])
-	ui.over.add_child(Mini.Menu.new({"head": "MORE TO PLAY", "sub": "Each has its own saves. None of them touch the story.", "back": _shut, "rows": rows, "shade": 0.85, "wide": 620}))
+	ui.over.add_child(Mini.Menu.new({"head": "MORE TO PLAY", "sub": "None of them touch the story, or its saves.", "back": _shut, "rows": rows, "shade": 0.85, "wide": 620}))
 
 
 ## One of them: straight in the first time, and then the list of saves.
@@ -388,6 +391,9 @@ func _shut_now() -> void:
 
 
 func pause(why := "") -> void:
+	if stopper.is_valid(): # Game Night has its own
+		stopper.call(why)
+		return
 	if not playing or get_tree().paused:
 		return
 	var midway := busy > 0 # somebody's talking, or there's a game on: he can stop, but it isn't a place to save from
@@ -407,6 +413,10 @@ func pause(why := "") -> void:
 		rows.insert(1, ["Skip this bit", func() -> void:
 			m_.robot = true # it knows how to finish by itself
 			back.call()])
+	elif story.skippable():
+		rows.insert(1, ["Skip this bit", func() -> void:
+			back.call()
+			story.let_him_by()])
 	if not midway: rows.append(["Title screen", func() -> void: G.save(); _shut(); title()])
 	rows.append(["Quit", func() -> void:
 		if not midway: G.save()
@@ -419,6 +429,11 @@ func pause(why := "") -> void:
 ## Something to read or look through, rather than something to win.
 static func is_page(m: Mini) -> bool:
 	return m.page_only or m is Cases.Files or m is Petty.Book or m is Chores.Page or m is Atlas or m is Loot.Rummage or m is Loot.Pockets or m is Traits.Form or m is Mini.Board or m is Mini.Computer or m is Prints.Page or m is Photos.Page or m is Post.Page or m is NightSky or m is OnAir.Dial
+
+
+## A small game, that he's in the middle of. A page shuts by itself.
+func in_a_game() -> bool:
+	return playing and is_instance_valid(game_on) and not game_on.ended and not is_page(game_on) and ui.over.get_child_count() > 0 and ui.over.get_child(-1) == game_on
 
 
 ## Pages over the pause menu go on while everything else is stopped.
@@ -669,8 +684,11 @@ func play(m: Mini) -> float:
 	m.robot = robot
 	if not robot and not is_page(m): m.hold_on(0.7)
 	ui.over.add_child(m)
+	ui.way_out.visible = not is_page(m)
+	ui.way_out.text = "%s: a breather, or skip this" % Controls.key("pause")
 	if not robot and not is_page(m) and not G.did("stuck_tip"): _stuck(m)
-	if robot:
+	if robot and _robot.ways and not is_page(m): _robot.way_out(m)
+	elif robot:
 		m.t = 1.5
 		m.robot = false
 		m.set_process_input(false) # what was pressed in the last one doesn't count
@@ -681,6 +699,7 @@ func play(m: Mini) -> float:
 	var s: float = await m.over
 	Badges.played(m, s, m.robot and not robot)
 	game_on = null
+	ui.way_out.visible = false
 	m.queue_free()
 	Sound.static_noise(0.0)
 	loose()
@@ -1067,16 +1086,16 @@ func _guards(dt: float) -> void:
 				p.position += d.limit_length(minf(d.length(), q.speed * dt))
 				p.speed = q.speed
 				p.turn(atan2(d.x, d.z))
-		var reach: float = q.reach * Settings.by(0.8, 1.0) * (0.72 if norb.sneaking else 1.0) * Traits.noticed()
+		var reach: float = q.reach * Settings.by(0.8, 1.0) * (0.72 if norb.sneaking else 1.0) * Traits.noticed() * story.easier()
 		var sees := false
 		var to_me := norb.position - p.position
-		if locker == "" and busy == 0 and q.bored <= 0.0 and to_me.length() < reach:
+		if locker == "" and busy == 0 and q.bored <= 0.0 and not story.let_by and to_me.length() < reach:
 			var a := absf(angle_difference(p.rotation.y, atan2(to_me.x, to_me.z)))
 			# in beige, only somebody interesting gets noticed: running, sneaking or explaining
 			var dull: bool = G.looks.get("coat", "") == "beige" and not norb.sneaking and norb.speed < 3.2 and norb.pose != "lecture"
 			sees = not dull and (a < 0.62 or to_me.length() < 0.9) and place.clear(p.position, norb.position)
 		if sees:
-			q.saw += dt * (2.4 - to_me.length() / reach * 1.5) * Settings.by(0.65, 1.0)
+			q.saw += dt * (1.75 - to_me.length() / reach * 1.1) * Settings.by(0.65, 1.0) * story.easier() # a second and a half from the far edge, to step back in
 			if q.saw > 0.25 and not q.has("yelled"):
 				q["yelled"] = true
 				Sound.play("alert")
@@ -1102,9 +1121,9 @@ func _guards(dt: float) -> void:
 func _draw_cone(q: Dictionary, reach: float) -> void:
 	var p: Person = q.p
 	var im: ImmediateMesh = q.cone.mesh
-	q.cone.visible = p.visible
+	q.cone.visible = p.visible and not story.let_by
 	im.clear_surfaces()
-	if not p.visible:
+	if not q.cone.visible:
 		return
 	im.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
 	var c := Color(1.0, 0.85, 0.3, 0.30).lerp(Color(1.0, 0.25, 0.2, 0.5), clampf(q.saw * 1.6, 0, 1))
@@ -1138,11 +1157,11 @@ func _lecture(dt: float) -> void:
 		if on and Input.is_action_just_pressed("g_lecture"): Flock.honk(self)
 		return
 	var best: Person = null
-	var far := 2.9
+	var far := 3.6 # a guard can hear him from a little farther off
 	if on:
 		for n: String in place.folk:
 			var p: Person = place.folk[n]
-			if p.pose != "asleep" and p.position.distance_to(norb.position) < far and place.clear(norb.position, p.position):
+			if p.pose != "asleep" and p.position.distance_to(norb.position) < (minf(far, 3.6) if not guards.is_empty() and guards.any(func(q: Dictionary) -> bool: return is_same(q.p, p)) else minf(far, 2.9)) and place.clear(norb.position, p.position):
 				far = p.position.distance_to(norb.position)
 				best = p
 	if not on:
@@ -1476,6 +1495,10 @@ func _moods(dt: float) -> void:
 func _unhandled_input(e: InputEvent) -> void:
 	Controls.note(e)
 	if e.is_action_pressed("g_pause") and playing and (busy > 0 or ui.over.get_child_count() > 0):
+		get_viewport().set_input_as_handled()
+		pause()
+		return
+	if e.is_action_pressed("g_back") and in_a_game(): # back leads out of everything
 		get_viewport().set_input_as_handled()
 		pause()
 		return

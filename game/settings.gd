@@ -2,7 +2,7 @@ extends Node
 ## Choices the player makes about the game itself, kept between runs.
 signal changed
 const PATH := "user://settings.cfg"
-const KEPT := ["music", "sound", "pixels", "outlines", "level", "full", "claus", "decaf", "decaf_hard", "title", "speed", "reading", "run_on", "rumble", "jolts", "near", "endless", "buttons", "last_save", "cards", "moved_in", "sits"]
+const KEPT := ["music", "sound", "pixels", "outlines", "level", "full", "claus", "decaf", "decaf_hard", "title", "speed", "reading", "run_on", "rumble", "jolts", "near", "endless", "buttons", "last_save", "cards", "moved_in", "sits", "party"]
 var music := 0.6
 var sound := 0.8
 var pixels := 2 # screen dots to one drawn dot, on an 800 line screen
@@ -27,6 +27,8 @@ var endless := 0 # the most days of The Long Sit
 var sits := {} # and under each of the house rules
 var decaf := 0 # the best Long Morning
 var decaf_hard := 1
+var party := {} # Game Night: who played last time, and the house records
+var lent := -1 # his own difficulty, while somebody else has a go at theirs: it's his that is kept
 var title := 0 # which title painting is next
 var claus := false # The Claus File is finished, and there is a hat in it
 
@@ -69,7 +71,7 @@ func by(gentle: float, regular: float) -> float:
 func save() -> void:
 	var f := ConfigFile.new()
 	for k: String in KEPT:
-		f.set_value("game", k, get(k))
+		f.set_value("game", k, lent if k == "level" and lent >= 0 else get(k))
 	f.save(PATH)
 	apply()
 

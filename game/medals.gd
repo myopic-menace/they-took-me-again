@@ -9,7 +9,7 @@ const OWN_LIST := {
 	"case50": ["The Golden Trilby", "Fifty. There aren't any classes above First. I've MADE one.", "Close fifty."],
 	"taken": ["The Purple Lanyard", "Wounded in the line of duty. By a HUG.", "Get abducted."],
 	"moon": ["One Small Sandal", "For walking on the Moon in socks.", "Go somewhere with no weather."],
-	"end": ["Saviour Of Ohio", "And the rest of it. But mostly Ohio.", "Finish the story."],
+	"end": ["Savior Of Ohio", "And the rest of it. But mostly Ohio.", "Finish the story."],
 	"tenders": ["The Crumbed Cross", "For eating a tender off the ground. With dignity.", "Eat something you found."],
 	"hats5": ["Brim Bronze", "Five hats. One head. It's a START.", "Find five hats."],
 	"hats15": ["Brim Silver", "Fifteen. I've had to number them.", "Find fifteen."],

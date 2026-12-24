@@ -50,7 +50,7 @@ func read_on(limit := 60) -> void:
 
 
 func page() -> Mini:
-	return g.ui.over.get_child(-1) if g.ui.over.get_child_count() else null
+	return g.ui.over.get_child(-1) as Mini if g.ui.over.get_child_count() else null
 
 
 func jump(id: String) -> void:
@@ -97,6 +97,7 @@ func _ready() -> void:
 	await sneaking()
 	await saving()
 	await several()
+	await game_night()
 	if was != "":
 		FileAccess.open(G.PATH, FileAccess.WRITE).store_string(was)
 	else:
@@ -492,6 +493,26 @@ func small_games() -> void:
 	stick(Vector2.ZERO)
 	await frames(60)
 	check(score[0] == 1.0, "the radio can be tuned with the stick")
+	run.call(Mini.Radio.new({"at": 64.0, "fine": 0.7, "from": 62.5}))
+	(page() as Mini.Radio).fine = 0.6
+	await frames(60 * 6)
+	check(score[0] == 1.0, "and near enough, it settles by itself")
+	run.call(Mini.Radio.new({"free": true}))
+	await frames(60)
+	await press(JOY_BUTTON_B)
+	await frames(10)
+	check(score[0] == 1.0 and g.busy == 0, "a radio with nothing on it can be left")
+	run.call(Mini.Eyes.new())
+	await frames(60)
+	check(g.ui.way_out.visible, "it says there's a way out")
+	await press(JOY_BUTTON_B)
+	await frames(4)
+	var out := page() as Mini.Menu
+	check(get_tree().paused and out != null and out.rows[1][0] == "Skip this bit", "back leads out of a small game")
+	if out and out.rows.size() > 1 and out.rows[1][0] == "Skip this bit":
+		out.rows[1][1].call()
+		await frames(200)
+	check(score[0] >= 0.0 and g.busy == 0 and not get_tree().paused and not g.ui.way_out.visible, "and he's back where he was")
 	run.call(Mini.Eyes.new())
 	var t := 0
 	for i in 3600:
@@ -566,6 +587,30 @@ func sneaking() -> void:
 		check(g.locker != "" and not g.norb.visible, "A hides him in a locker")
 		await press(JOY_BUTTON_A)
 		check(g.locker == "" and g.norb.visible, "and lets him out")
+	for i in 5: # over and over, and it gets kinder
+		var was := g.story.tally_now()
+		g.story.caught()
+		await frames(4)
+		for k in 6:
+			await read_on()
+			await frames(30)
+			if g.busy == 0: break
+		if g.story.tally_now() != was + 1: check(false, "he's counting how often he's caught")
+	check(g.busy == 0 and g.story.easier() < 0.9, "they see less of him after a few times")
+	g.story.let_him_by()
+	q = g.guards[0]
+	g.norb.position = g.place.nearest_free(q.p.position + q.p.facing() * 1.4)
+	await frames(150)
+	check(g.alarm == 0.0 and g.busy == 0, "and once they've let him by, nobody sees him")
+	await jump("moonswitch")
+	for i in 3:
+		g.story.tally_now()
+		g.story.tally += 1
+	check(g.story.skippable(), "the Moon can be skipped after three tries")
+	g.story.let_him_by()
+	g.norb.position = g.place.nearest_free(Vector3(g.norb.position.x, 0, 36))
+	await frames(400)
+	check(not g.hold and g.busy == 0, "and then it's cloudy, and nobody's looking")
 
 
 func saving() -> void:
@@ -657,3 +702,74 @@ func several() -> void:
 	check(g.playing and G.path == G.PATH and G.special == "", "and the story carries on")
 	Saves.drop("endless", 1)
 	Saves.drop("story", 1)
+
+
+## Two people on one controller, and the town.
+func game_night() -> void:
+	Settings.party = {}
+	Settings.level = 2
+	g.title()
+	await frames(80)
+	await pick("More to play")
+	await pick("Game Night")
+	await frames(4)
+	check(page() is GameNight.Setup, "Game Night opens from the title")
+	var s: GameNight.Setup = page()
+	for i in 3: await press(JOY_BUTTON_DPAD_UP) # from Start: the fourth, the third, the second
+	await press(JOY_BUTTON_DPAD_RIGHT)
+	check(s.at_ == 1 and s.l[1].who not in ["Mom", "Norb", "Sheriff Buckley", "Wanda"], "he can be somebody nobody else is")
+	for i in 2: await press(JOY_BUTTON_A)
+	check(s.l[1].kind == 0, "and here in person")
+	await press(JOY_BUTTON_X)
+	check(s.l[1].level == 2, "with a difficulty of his own")
+	for i in 2: await press(JOY_BUTTON_X)
+	for i in 3: await press(JOY_BUTTON_DPAD_DOWN)
+	await press(JOY_BUTTON_A)
+	await press(JOY_BUTTON_A)
+	check(s.rounds == 3, "and how long it goes on")
+	await press(JOY_BUTTON_DPAD_RIGHT)
+	await press(JOY_BUTTON_A)
+	await frames(30)
+	var saw := {}
+	var levels := {}
+	var paused := 0
+	for i in 900:
+		var m := page()
+		var n: GameNight = GameNight.last
+		if n == null or m is GameNight.Podium: break # over it, while somebody plays, is only the strip with their name
+		if n.turn != null and not n.turn is GameNight.LastOne:
+			saw["game"] = int(saw.get("game", 0)) + (0 if n.turn.has_meta("seen") else 1)
+			n.turn.set_meta("seen", true)
+			levels[Settings.level] = true
+			await frames(50)
+			if n.turn != null and not n.turn.ended:
+				await press(JOY_BUTTON_START)
+				if get_tree().paused:
+					paused += 1
+					if paused == 1: g.pause("again")
+					await press(JOY_BUTTON_DPAD_DOWN)
+					await press(JOY_BUTTON_A)
+					if get_tree().paused: check(false, "and going back to it carries on")
+		elif m is GameNight.LastOne:
+			if m.state == 0:
+				await frames(20)
+				await press(JOY_BUTTON_A)
+			elif m.state == 1 and not saw.has("soon"):
+				await press(JOY_BUTTON_RIGHT_SHOULDER)
+				saw["soon"] = m.hurt[1]
+			elif m.state == 2 and m.real: await press(JOY_BUTTON_LEFT_SHOULDER)
+		elif m != null:
+			saw[m.get_script()] = true
+			await press(JOY_BUTTON_A)
+		await frames(4)
+	check(page() is GameNight.Podium, "it gets to the end")
+	check(saw.get("game", 0) == 6, "two people, three rounds, six goes (%d)" % saw.get("game", 0))
+	check(paused > 0 and levels.size() == 2 and Settings.level == 2, "it can be stopped for a bit, and everybody has their own difficulty")
+	check(saw.get("soon", false), "whoever grabs too soon sits out")
+	await frames(60)
+	await press(JOY_BUTTON_B)
+	await frames(6)
+	check(GameNight.last == null and page() is Mini.Menu and not get_tree().paused and Settings.level == 2 and G.special == "", "and B says good night")
+	Settings.level = 1
+	Settings.party = {}
+	Settings.save()

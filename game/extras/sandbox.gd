@@ -130,10 +130,12 @@ static func begin(set_: Dictionary) -> void:
 static func _begin(s: Story) -> void:
 	var g := s.g
 	G.flags["after_in"] = true
+	g.lock() # nobody walks about under a title card
 	await g.ui.title("JUST A TOWN", "No. %d" % num("town"), 0.1 if g.robot else 2.6, Art.view("pudding", "square"))
 	new_day(s)
 	g.ui.fade(0.0, 1.0)
 	await g.talk([["Norb", "Two PM. Nobody's abducted me. Nobody's even RUNG."], ["Norb", "So it's just me, and a town, and whatever's WRONG with it."]])
+	g.loose()
 	_show(g)
 	g.ui.toast("A day of his own", ("What he'd like to get done is in the corner. " if box().get("plans", true) else "") + "Go to bed when you've had enough of it, and see what the paper says.", UI.GREEN)
 
