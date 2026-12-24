@@ -473,7 +473,10 @@ func _make_house(id: String) -> void:
 			add_child(n)
 		h.lines.append({"dir": lk.x, "at": lk.y, "full": f, "low": c})
 	var o: Dictionary = h.o
-	if o.get("roof", "gable") != "none":
+	if o.has("roof_by"): # made somewhere else, see hs_homes.gd
+		h.roof = o.roof_by.call()
+		add_child(h.roof)
+	elif o.get("roof", "gable") != "none":
 		var r: Rect2i = h.rect
 		var m := Kit.Mesher.new()
 		var rc := Color(o.get("rc", "5a4a48"))
