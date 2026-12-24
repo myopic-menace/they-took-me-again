@@ -168,17 +168,14 @@ const TITLES := [[0, "Unheard"], [1, "Man With A Point"], [3, "Town Pedant"], [6
 const START := 12
 
 
+const MEDALS := {"db_ten": ["The Golden Footnote", "Ten people. I was right at ALL of them.", "Win a debate with ten different people."], "db_combos": ["The Full Repertoire", "Eight ways to say the same thing. The thing's \"no\".", "Find every combo."]}
+
 const FIRST := [["Norb", "Well..."], ["Norb", "...ACTUALLY."]]
 ## What he says walking away: [won, lost].
 const AFTER := [["I'd like that in WRITING.", "Another one. I've got a gift. It's mostly BREATH.", "Education. It's like helping, but they don't THANK you.", "I'll put that on the forum. TWICE."], ["I LET that happen.", "I've thought of something. I've just thought of it. It's PERFECT. It's too LATE.", "They'll be up all night. Thinking about how they WON.", "I wasn't warmed up. You've got to warm the JAW up."]]
 
 
 # ================================================================ starting one
-
-## A level of challenge, as a number: the gentle one, and the regular one.
-static func by(gentle: float, regular: float) -> float:
-	return Settings.call("by", gentle, regular) if Settings.has_method("by") else gentle if Settings.easy else regular
-
 
 static func chat(s: Story, who: String) -> Array:
 	if G.hero != "Norb" or G.chapter < 2 or not s.g.can_hurry() or not s.g.place.folk.has(who) or who.begins_with("Guard"): return []
@@ -298,6 +295,10 @@ static func topic(who: String) -> Dictionary:
 	return ANY_TOPICS[(absi(who.hash()) + n) % ANY_TOPICS.size()]
 
 
+static func medal(id: String) -> bool:
+	return beaten() >= 10 if id == "db_ten" else COMBOS.all(func(q: Array) -> bool: return knows(q[0]))
+
+
 static func final_due() -> bool:
 	return beaten() >= 10 and not box().get("final", false)
 
@@ -342,11 +343,11 @@ class Duel extends Mini:
 		top = o.topic
 		them = o.get("them")
 		online = o.get("online", false)
-		most = maxi(6, roundi((int(words.patience) + int(o.get("tougher", 0))) / Debate.by(1.25, 1.0)))
+		most = maxi(6, roundi((int(words.patience) + int(o.get("tougher", 0))) / Settings.by(1.25, 1.0)))
 		patience = most
-		best = roundi(START * Debate.by(1.3, 1.0)) + mini(1, Traits.level("explain") / 5)
+		best = roundi(START * Settings.by(1.3, 1.0)) + mini(1, Traits.level("explain") / 5)
 		dignity = best
-		secs = 99.0 if Settings.easy else Debate.by(20.0, 9.0) * (0.75 if words.way == "hurry" else 1.0)
+		secs = 99.0 if Settings.easy else Settings.by(13.0, 9.0) * (0.75 if words.way == "hurry" else 1.0)
 		plan = [_next(), _next()]
 		their_line = top.says
 		his_line = ""
@@ -716,23 +717,27 @@ static func robot(g: Game) -> void:
 		await start(g.story, "Mom")
 		if not box().get("final", false): push_error("ROBOT FAILED: no final")
 	# everybody who can be argued with, a great many times: a sensible player mostly wins, and it always ends
+	var was := Settings.level
 	for who: String in PEOPLE.keys() + Forum.RIVALS.keys():
 		var w: Dictionary = PEOPLE[who] if PEOPLE.has(who) else Forum.RIVALS[who]
-		var won_ := 0
-		var long := 0
-		for i in 60:
-			var m := Duel.new({"who": who, "words": w, "topic": w.topic if w.has("topic") else w.topics[i % w.topics.size()], "online": true})
-			m.robot = true
-			m.begin()
-			m.t = 1.0
-			var n := 0
-			while m.patience > 0 and m.dignity > 0 and n < 200:
-				m.answer(m.wise() if randf() < 0.8 else randi() % 4)
-				if m.patience > 0 and m.dignity > 0: m._their_go()
-				n += 1
-			if m.patience <= 0: won_ += 1
-			long = maxi(long, n)
-			m.free()
-		print("DEBATE %s: won %d of 60, longest %d" % [who, won_, long])
-		if won_ < 24 or long >= 200: push_error("ROBOT FAILED: too hard: " + who)
+		for level in 4:
+			Settings.level = level
+			var won_ := 0
+			var long := 0
+			for i in 40:
+				var m := Duel.new({"who": who, "words": w, "topic": w.topic if w.has("topic") else w.topics[i % w.topics.size()], "online": true})
+				m.robot = true
+				m.begin()
+				m.t = 1.0
+				var n := 0
+				while m.patience > 0 and m.dignity > 0 and n < 200:
+					m.answer(m.wise() if randf() < 0.8 else randi() % 4)
+					if m.patience > 0 and m.dignity > 0: m._their_go()
+					n += 1
+				if m.patience <= 0: won_ += 1
+				long = maxi(long, n)
+				m.free()
+			print("DEBATE level %d %s: won %d of 40, longest %d" % [level, who, won_, long])
+			if won_ < [26, 17, 8, 1][level] or long >= 200: push_error("ROBOT FAILED: too hard: " + who)
+	Settings.level = was
 	print("DEBATES ", beaten(), " ", rank_of(beaten()))
