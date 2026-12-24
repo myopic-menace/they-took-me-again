@@ -364,6 +364,7 @@ func pause() -> void:
 	Settings.save()
 	var rows: Array = [["Back to it", back], ["Settings", func() -> void: settings()], ["What was said", func() -> void: ui.over.add_child(_awake(Said.new({"back": _shut})))]]
 	if G.did("files") and G.special == "" and G.hero == "Norb": rows.insert(rows.size() - 1, ["What's left to find", func() -> void: ui.over.add_child(_awake(Left.Page.new({"back": _shut})))])
+	if Dossier.on(): rows.insert(rows.size() - 1, ["Who's who", func() -> void: ui.over.add_child(_awake(Dossier.Page.new({"back": _shut})))])
 	if game_on and not game_on.ended and not is_page(game_on):
 		var m_ := game_on
 		rows.insert(1, ["Skip this bit", func() -> void:
@@ -541,6 +542,7 @@ func wait(s: float) -> void:
 
 func say(who: String, text: String, alias := "") -> void:
 	ui.say(who, text, alias)
+	Dossier.heard(who)
 	ui.face.material = stage.faces if stage.ink > 0.0 else null
 	if who == "Goose": Flock.call_out(text)
 	var p: Person = norb if who == G.hero else (place.folk.get(who) if place else null)
@@ -626,7 +628,6 @@ func _stuck(m: Mini, secs := 75.0) -> void:
 	tw.tween_callback(p.queue_free)
 
 
-## The Board and the case files, two sides of one folder.
 ## Quit, tidily: everything goes first, then the program. Quitting mid sentence used to crash it on the way out.
 static func leave(code := 0) -> void:
 	var tree: SceneTree = Engine.get_main_loop()
@@ -642,16 +643,23 @@ static func leave(code := 0) -> void:
 	tree.quit(code)
 
 
+## The case files, who's who, and The Board: three pages of one folder.
 func papers(which: String) -> void:
 	while true:
-		var m: Mini = Mini.Board.new() if which == "board" else Petty.Book.new() if which == "book" else Cases.Files.new()
+		var m: Mini = Mini.Board.new() if which == "board" else Petty.Book.new() if which == "book" else Dossier.Page.new() if which == "people" else Cases.Files.new()
 		await play(m)
+		if m is Dossier.Page and not m.way.is_empty():
+			await Dossier.visit(m.way)
+			return
 		if m is Cases.Files and m.again != "":
 			await story.again(m.again)
 			return
 		if not m.flip:
 			return
-		which = "board" if which == "files" else "files"
+		if which == "book": which = "files"
+		else:
+			var all := ["files", "people", "board"].filter(func(k: String) -> bool: return G.did("files") if k == "files" else k == "board" or Dossier.on())
+			which = all[posmod(all.find(which) + m.turn, all.size())]
 
 
 ## Skipping the walk is for when he's only walking: not on a mission, and not with somebody after him.

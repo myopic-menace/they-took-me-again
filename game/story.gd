@@ -1029,18 +1029,23 @@ func case_trip() -> Array:
 	if to == "" or now.has("arrive"):
 		return []
 	var n := Cases.next(G.follow)
-	var there: String = (n.at as String).get_slice(":", 0) if ":" in n.at else n.get("place", "pudding")
+	return trip_to((n.at as String).get_slice(":", 0) if ":" in n.at else n.get("place", "pudding"), n.at)
+
+
+## The same, to anything in another place: [the place, the thing], or nothing if he'd have to find his own way.
+func trip_to(there: String, at: String) -> Array:
 	if there == G.place or not G.did("been_" + there):
 		return []
+	var to := _way(there, at)
 	var from := G.place
 	for i in 7: # every door on the way has to be one that's only a door
 		if to == "" or now.get("on", {}).has(to): break
 		G.place = GATES.get(to, there if there in ["pudding", "east", "mall", "hill", "lake", "fair", "school"] else "pudding")
 		if G.place == there: break
-		to = _way(there, n.at)
+		to = _way(there, at)
 	var ok := G.place == there
 	G.place = from
-	return [there, (n.at as String).get_slice(":", (n.at as String).count(":"))] if ok else []
+	return [there, at.get_slice(":", at.count(":"))] if ok else []
 
 
 func target(a := goal_id()) -> Variant:
