@@ -102,6 +102,7 @@ func wipe() -> void:
 	looks = {"hat": "fedora", "pants": ""}
 	place = "basement"
 	hour = 14.0
+	stood = []
 	fizz = 1.0
 	nerve = 1.0
 	sun = 0.0
