@@ -5,10 +5,10 @@ extends RefCounted
 ## fa_on (the day he was put on the list), fa_been, bb_n.
 
 static var ALL := {"br": Bar, "po": Pool, "mo": Pictures, "fa": Fancy, "mt": Motel, "bb": Doilies}
-const NAMES := {"Hattie": "e8b070", "Merle": "b8c890", "Chalky": "8ac0f0", "Slim": "d0a8e8", "Imogen": "ffa0b0", "Anton": "e8e4d0", "Cal": "a8d8c0", "Mrs. Crimm": "f0c8e0"}
+const NAMES := {"Hattie": "e8b070", "Amos": "b8c890", "Chalky": "8ac0f0", "Slim": "d0a8e8", "Imogen": "ffa0b0", "Anton": "e8e4d0", "Cal": "a8d8c0", "Mrs. Crimm": "f0c8e0"}
 const LOOKS := {
 	"Hattie": {"skin": "8a5c40", "hair": "4a4040", "hair_style": "bun", "top": "5a2a34", "legs": "2a2628", "apron": "2a2628", "belly": 0.3, "tall": 1.0},
-	"Merle": {"skin": "e0b090", "hair": "d8d4cc", "hair_style": "ring", "beard": "full", "top": "5a6a4a", "pat": 16, "legs": "4a4438", "belly": 0.7, "hat": "cap", "hat_c": "4a5a3a", "tall": 0.97},
+	"Amos": {"skin": "e0b090", "hair": "d8d4cc", "hair_style": "ring", "beard": "full", "top": "5a6a4a", "pat": 16, "legs": "4a4438", "belly": 0.7, "hat": "cap", "hat_c": "4a5a3a", "tall": 0.97},
 	"Chalky": {"skin": "c89070", "hair": "f0ece4", "hair_style": "short", "beard": "tache", "top": "2a4a6a", "legs": "2a2a34", "glasses": "2a2a2a", "tall": 1.02},
 	"Slim": {"skin": "7a5038", "hair": "1e1a1c", "hair_style": "short", "top": "6a4a7a", "legs": "2a2a30", "belly": 1.0, "tall": 1.08},
 	"Imogen": {"skin": "ecc8b4", "hair": "a83a3a", "hair_style": "long", "top": "8a1a2a", "legs": "1e1a20", "tie": "c8a040", "tall": 0.96},
@@ -22,27 +22,27 @@ const FACTS := ["Pool balls used to be made of elephant. People complained. Most
 
 # ================================================================ The Last Drop
 class Bar:
-	const INFO := {"name": "The Last Drop", "sign": "THE LAST DROP", "wide": 5.8, "d": 10, "who": "Hattie", "hours": [16, 26, "\"WE KNOW WHERE YOU LIVE. WE'LL WALK YOU.\""], "stands": [6.0, 4.4, 0], "too": [["Merle", [2.6, 6.0, 120], 17, 26]],
+	const INFO := {"name": "The Last Drop", "sign": "THE LAST DROP", "wide": 5.8, "d": 10, "who": "Hattie", "hours": [16, 26, "\"WE KNOW WHERE YOU LIVE. WE'LL WALK YOU.\""], "stands": [6.0, 4.4, 0], "too": [["Amos", [2.6, 6.0, 120], 17, 26]],
 		"back": {"d": 3, "at": 1, "name": "The cellar door", "t": "BARRELS", "says": ["\"BARRELS.\" I put my ear on it. It's just DRIPPING. It's called The Last Drop. They're COUNTING them.", "It's shut. It's cold. There's a draft. No, that's what's IN there. That's what it's called."]},
 		"wall": "4a3a34", "trim": "3a1a1e", "ink": "f0c870", "floor": "4a3428", "paint": "6a3a34", "paint_p": 1, "roof": "2a2426", "light": "ffb060", "bright": 1.0, "glow": "ffb060",
 		"shut": "Shut till four. There's a light on. It's the one that says \"SHUT\".", "poor": "You're $%d short, baby. The water's free. So's the listening.",
 		"quiet": "", "verbs": {"et_bottles": "Order a drink", "et_tunes": "Look at the jukebox", "et_stool": "Look at the empty stool"}}
-	const HELLO := [["Hattie", "Evening. What'll it be?"], ["Norb", "A milk. In a dirty glass."], ["Hattie", "..."], ["Norb", "...Could you CLEAN the glass?"], ["Hattie", "I like you. Sit anywhere. Not there, that's Merle's elbow."], ["Norb", "Do people tell you things, in here?"], ["Hattie", "Baby, people tell me EVERYTHING."],
+	const HELLO := [["Hattie", "Evening. What'll it be?"], ["Norb", "A milk. In a dirty glass."], ["Hattie", "..."], ["Norb", "...Could you CLEAN the glass?"], ["Hattie", "I like you. Sit anywhere. Not there, that's Amos's elbow."], ["Norb", "Do people tell you things, in here?"], ["Hattie", "Baby, people tell me EVERYTHING."],
 		["Norb", "I run a forum. It's the same, but nobody BUYS anything."]]
 	const TALK := [
 		[["Norb", "What's the strangest thing you've ever HEARD?"], ["Hattie", "\"I'll just have the one.\""]],
 		[["Hattie", "You've got the face of a man who doesn't get out."], ["Norb", "I'm out NOW."], ["Hattie", "That's the face."]],
 		[["Norb", "How do you know when somebody's had ENOUGH?"], ["Hattie", "They start telling me I should open a bar."]],
 		[["Hattie", "My grandmother opened this place on the day it was allowed again."], ["Norb", "What did she do the day BEFORE?"], ["Hattie", "Same thing, baby. Quieter."]]]
-	## Merle's got one story, and it's long. A piece of it at a time, one a night.
+	## Amos's got one story, and it's long. A piece of it at a time, one a night.
 	const TALE := [
-		[["Merle", "I was forty years on the ferry. Did I ever tell you about the ferry?"], ["Norb", "There isn't a FERRY."], ["Merle", "Not NOW there isn't."], ["Merle", "That's the story. Come back tomorrow. I'm slow, but I'm thorough."]],
-		[["Merle", "So. It went from this side of the falls to the other side. Eleven cents."], ["Norb", "ELEVEN?"], ["Merle", "Ten for you, and one for the goat."], ["Norb", "What GOAT?"], ["Merle", "...I'm getting ahead of myself."]],
-		[["Merle", "The goat had a ticket. Every day. Same time. On its own."], ["Norb", "Where was it GOING?"], ["Merle", "I asked. It's a goat."], ["Norb", "And it came BACK?"], ["Merle", "Every night, on the six fifteen. Wearing a scarf."]],
-		[["Merle", "One day, no goat."], ["Norb", "..."], ["Merle", "I held the boat. Twenty minutes. Forty people on it. Nobody said a word. They all looked at the hill."], ["Norb", "And THEN?"], ["Merle", "And then it's late, son, and that's my glass."]],
-		[["Merle", "She came over the hill at a run. No scarf. There was a little one behind her."], ["Norb", "A little GOAT?"], ["Merle", "A little goat. It was wearing it."], ["Norb", "..."], ["Norb", "I've got something in my EYE."], ["Merle", "So did I. I nearly hit the dock."]],
-		[["Norb", "What happened to the FERRY?"], ["Merle", "They built the bridge. You could walk it, for nothing. Last trip, there were three of us on it. Me, and two goats."], ["Norb", "Did you charge them?"], ["Merle", "Eleven cents."], ["Merle", "Then I gave them the change. One, for the goat."], ["Norb", "..."], ["Norb", "I believe every WORD of that. I'd like that written down."]]]
-	const THEIRS := {"Merle": TALE}
+		[["Amos", "I was forty years on the ferry. Did I ever tell you about the ferry?"], ["Norb", "There isn't a FERRY."], ["Amos", "Not NOW there isn't."], ["Amos", "That's the story. Come back tomorrow. I'm slow, but I'm thorough."]],
+		[["Amos", "So. It went from this side of the falls to the other side. Eleven cents."], ["Norb", "ELEVEN?"], ["Amos", "Ten for you, and one for the goat."], ["Norb", "What GOAT?"], ["Amos", "...I'm getting ahead of myself."]],
+		[["Amos", "The goat had a ticket. Every day. Same time. On its own."], ["Norb", "Where was it GOING?"], ["Amos", "I asked. It's a goat."], ["Norb", "And it came BACK?"], ["Amos", "Every night, on the six fifteen. Wearing a scarf."]],
+		[["Amos", "One day, no goat."], ["Norb", "..."], ["Amos", "I held the boat. Twenty minutes. Forty people on it. Nobody said a word. They all looked at the hill."], ["Norb", "And THEN?"], ["Amos", "And then it's late, son, and that's my glass."]],
+		[["Amos", "She came over the hill at a run. No scarf. There was a little one behind her."], ["Norb", "A little GOAT?"], ["Amos", "A little goat. It was wearing it."], ["Norb", "..."], ["Norb", "I've got something in my EYE."], ["Amos", "So did I. I nearly hit the dock."]],
+		[["Norb", "What happened to the FERRY?"], ["Amos", "They built the bridge. You could walk it, for nothing. Last trip, there were three of us on it. Me, and two goats."], ["Norb", "Did you charge them?"], ["Amos", "Eleven cents."], ["Amos", "Then I gave them the change. One, for the goat."], ["Norb", "..."], ["Norb", "I believe every WORD of that. I'd like that written down."]]]
+	const THEIRS := {"Amos": TALE}
 	const DRINKS := [["Milk", 1, "It's milk. In a bar. I've never felt so DANGEROUS."], ["Ginger ale", 2, "I had it neat. It went up my nose. I told her it was EMOTION."], ["\"The usual\"", 2, "I haven't GOT a usual. She made me one anyway. It's got a cherry in it. I've got a USUAL."]]
 
 	static func inside(p: Place, x: int, z: int) -> void:
@@ -61,26 +61,26 @@ class Bar:
 				var i := await Eats.pick(g, ["Hattie", "What'll it be, baby?"], DRINKS.map(func(q: Array) -> String: return "%s: $%d" % [q[0], q[1]]), "(Just lean on it)")
 				if i < 0 or await Eats.short(s, "br", DRINKS[i][1]): return true
 				Eats.had(g, DRINKS[i][2], "fizz")
-			"et_tunes": g.bark(["Every song on it's about LEAVING. Everybody here's been sitting down since 1980.", "\"OUT OF ORDER.\" Under it: \"SO AM I. M.\" Merle's a POET.", "Somebody's paid for the same song nine times. It's still going. It's got a very long SAD bit."].pick_random())
+			"et_tunes": g.bark(["Every song on it's about LEAVING. Everybody here's been sitting down since 1980.", "\"OUT OF ORDER.\" Under it: \"SO AM I. M.\" Amos's a POET.", "Somebody's paid for the same song nine times. It's still going. It's got a very long SAD bit."].pick_random())
 			"et_stool": g.bark(["There's a little brass plate on it. \"LEN. BACK IN FIVE MINUTES.\" It's worn SMOOTH.", "Nobody sits there. Nobody says why. I took my hat off to it."].pick_random())
 		return true
 
 	## One piece a night. After that he starts again: it's a good story.
 	static func tale(s: Story) -> void:
 		if int(Eats.box().get("br_day", -1)) == Eats.day():
-			await s.g.talk([["Merle", "That's all of it for tonight. I've got to leave you wanting more. It's how you get a drink bought."]])
+			await s.g.talk([["Amos", "That's all of it for tonight. I've got to leave you wanting more. It's how you get a drink bought."]])
 			return
 		Eats.box()["br_day"] = Eats.day()
 		var n := Eats.add("br_tale")
 		await s.g.talk(TALE[(n - 1) % TALE.size()])
-		if n == TALE.size(): s.g.ui.toast("One, for the goat", "He's heard all of Merle's story. Merle says it's a different one if you hear it twice.", Color("b8c890"))
+		if n == TALE.size(): s.g.ui.toast("One, for the goat", "He's heard all of Amos's story. Amos says it's a different one if you hear it twice.", Color("b8c890"))
 		G.save()
 
 	static func test(s: Story, bad: Callable) -> void:
 		for i in TALE.size() + 1:
 			Eats.add("day")
 			await tale(s)
-		if Eats.num("br_tale") < TALE.size(): bad.call("Merle lost his place")
+		if Eats.num("br_tale") < TALE.size(): bad.call("Amos lost his place")
 
 
 # ================================================================ Behind the Eight
@@ -106,7 +106,7 @@ class Pool:
 		p.put("et_table", x + 5.0, z + 2.0, 0, {"cloth": "7a2a3a"}, {})
 		p.put("et_cues", x + 0.1, z + 6.8, 90, {}, Eats.hung("et_cues", "Cues"))
 		p.put("picture", x + 8.4, z + 0.1, 0, {"w": 0.9, "h": 0.6}, Eats.hung("et_photo", "A photograph"))
-		p.put("sh_order", x + 0.7, z + 1.2, 90)
+		p.put("clubtable", x + 1.0, z + 1.2)
 		p.put("stool", x + 9.2, z + 7.4)
 		p.put("stool", x + 9.2, z + 8.4)
 		p.put("et_shade", x + 5.0, z + 5.6, 0, {}, {"free": true, "y": 2.0})
@@ -183,7 +183,7 @@ class Pictures:
 		p.put("bar", x + 2.4, z + 8.2, 0, {"w": 1.8, "c": "8a1a2a", "till": 1}, Eats.u("et_ticket", "Tickets"))
 		p.put("up_popcorn", x + 8.8, z + 7.0, 0, {}, Eats.u("et_corn", "Popcorn machine"))
 		p.put("poster", x + 0.1, z + 8.6, 90, {"c": "1c2440", "tc": "ffe0a0", "t": "NOW\nSHOWING:\nIT\nVARIES", "px": 0.16}, Eats.hung("et_poster", "What's on"))
-		p.put("et_marquee", x + 5.0, z + 10.1, 0, {}, {"free": true})
+		p.put("et_marquee", x + 5.0, z + 10.1, 0, {}, {"free": true}).set_meta("wall", true) # it goes when he's inside
 
 	static func on() -> int:
 		var clean := Eats.sub("mo_clean")
@@ -319,7 +319,7 @@ class Motel:
 		"wall": "c8b088", "brick": 9, "trim": "2a7a70", "floor": "7a6a50", "floor_p": 4, "paint": "a8c0b0", "roof": "7a4a34", "light": "ffe0b0",
 		"shut": "\"OFFICE SHUT. OUT CATCHING MY BREATH.\" It's in the NAME.", "poor": "You're $%d short, man. You want to just sit for a bit? Sitting's free.",
 		"quiet": "", "verbs": {"et_rooms": "Look at the board", "et_postcards": "Read a postcard", "et_ice": "Get some ice"}}
-	const HELLO := [["Cal", "Hey, man. Need a room?"], ["Norb", "I live four streets AWAY."], ["Cal", "Yeah. We get a lot of that."], ["Norb", "What do they DO here?"], ["Cal", "They lie on a bed that nobody they know has ever sat on. Then they go home, and they're nicer."], ["Norb", "..."], ["Norb", "That's the first thing anybody's said all day that I couldn't ARGUE with."]]
+	const HELLO := [["Cal", "Hey, man. Need a room?"], ["Norb", "I live in this TOWN."], ["Cal", "Yeah. We get a lot of that."], ["Norb", "What do they DO here?"], ["Cal", "They lie on a bed that nobody they know has ever sat on. Then they go home, and they're nicer."], ["Norb", "..."], ["Norb", "That's the first thing anybody's said all day that I couldn't ARGUE with."]]
 	const TALK := [
 		[["Norb", "What time's CHECKOUT?"], ["Cal", "Whenever, man. There's a place out on the highway that's really strict about it."]],
 		[["Cal", "The ice machine's been making the same noise since I started."], ["Norb", "What NOISE?"], ["Cal", "Like it's about to say something."]],
@@ -370,12 +370,12 @@ class Doilies:
 
 	static func inside(p: Place, x: int, z: int) -> void:
 		p.put("et_tea", x + 6.6, z + 5.8, 0, {}, Eats.u("et_tea", "The tea table"))
-		p.put("et_doilies", x + 3.6, z + 3.15, 0, {}, Eats.hung("et_doily", "Doilies", "", 2.2))
+		p.put("et_doilies", x + 4.5, z + 3.15, 0, {}, Eats.hung("et_doily", "Doilies", "", 2.2))
 		p.put("guestbook", x + 9.2, z + 6.6, 270, {}, Eats.u("et_gbook", "Guest book"))
 		p.put("armchair", x + 1.0, z + 6.6, 90, {"c": "c8a0c0"})
 		p.put("rug", x + 3.0, z + 6.4, 0, {"c": "a878a0"})
 		p.put("dresser", x + 9.0, z + 3.6, 0, {"lamp": 1})
-		p.put("clock", x + 6.6, z + 3.1, 0, {}, {"free": true})
+		p.put("clock", x + 7.8, z + 3.1, 0, {}, {"free": true})
 
 	static func uses(s: Story, id: String) -> bool:
 		var g := s.g

@@ -17,7 +17,7 @@ class Pool extends Mini:
 		["the Jury", Vector2(350, 175), [[200, 80, 1], [500, 80, 2], [200, 270, 3], [500, 270, 4]], 4, "All four, and they never agreed on anything before."],
 		["Behind the Eight", Vector2(90, 175), [[135, 175, 8], [610, 230, 9], [350, 60, 6]], 3, "That one's got my name on it. Well. The building's name. That's the hardest table I know."]]
 	## A way to clear each of them, for the tests: [[which way, how hard], ...]
-	const KNOWN := [[[5.8687, 0.4]], [[3.6434, 0.4], [6.2265, 1.0]], [[5.4672, 1.0], [6.2396, 0.8]], [[5.8425, 1.0]], [[0.8421, 0.6]], [[3.3292, 1.0]], [[0.5978, 0.7], [2.6049, 1.0], [5.4018, 0.6], [0.5672, 1.0]], [[0.4407, 0.5], [0.3578, 0.4]]]
+	const KNOWN := [[[5.8687, 0.4]], [[3.6434, 0.4], [6.2265, 1.0]], [[5.4642, 1.0], [0.1789, 0.3], [3.2463, 0.5]], [[5.8425, 1.0]], [[0.8421, 0.6]], [[3.3292, 1.0]], [[0.5978, 0.7], [2.6079, 1.0], [5.3958, 0.6], [0.5672, 1.0]], [[0.4407, 0.5], [0.3578, 0.4]]]
 	const R := 13.0
 	const STEP := 1.0 / 240.0
 	const HARD := 1150.0
@@ -154,7 +154,7 @@ class Pool extends Mini:
 		aim += _spin * absf(_spin) * dt * 2.2 + s.x * dt * 0.05
 		power = clampf(power - s.y * dt * 0.55, 0.12, 1.0)
 
-	func table() -> Vector2: return area.position + Vector2(90, 92)
+	func table() -> Vector2: return area.position + Vector2(90, 85)
 
 	func _input(e: InputEvent) -> void:
 		if ended or t < 0.2 or rolling or wait > 0.0: return
@@ -199,7 +199,7 @@ class Pool extends Mini:
 		if rack.is_empty(): return
 		frame((rack[0] as String).to_upper(), "%s: turn. %s: how hard. %s: hit it. %s: put it down" % ["Left, right", "Up, down", Controls.key("use"), Controls.key("back")])
 		var a := table()
-		draw_rect(Rect2(a - Vector2(34, 34), Vector2(768, 418)), Color("4a2a1a"))
+		draw_rect(Rect2(a - Vector2(32, 32), Vector2(764, 414)), Color("4a2a1a"))
 		draw_rect(Rect2(a - Vector2(30, 30), Vector2(760, 410)), Color("6a3e24"))
 		draw_rect(Rect2(a - Vector2(12, 12), Vector2(724, 374)), Color("1e5a44"))
 		draw_rect(Rect2(a, Vector2(700, 350)), Color("2a7a5a"))
@@ -231,8 +231,8 @@ class Pool extends Mini:
 				draw_circle(at, 7.0, Color.WHITE)
 				draw_string(Kit.bold, at + Vector2(-3.6, 4.6), str(b[2]), HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color("18181c"))
 			else: draw_circle(at + Vector2(-4, -4), 3.0, Color.WHITE)
-		text(area.position + Vector2(90, 508 - 18), "Shots: %d" % shots, 21, UI.AMBER, Kit.bold)
-		middle(area.position + Vector2(470, 508 - 18), "Don't sink the eight" if balls.any(func(b: Array) -> bool: return b[2] == 8) else "Sink them all", 19, UI.DIM)
+		text(area.position + Vector2(90, 491), "Shots: %d" % shots, 21, UI.AMBER, Kit.bold)
+		middle(area.position + Vector2(470, 491), "Don't sink the eight" if balls.any(func(b: Array) -> bool: return b[2] == 8) else "Sink them all", 19, UI.DIM)
 		bar(area.position + Vector2(650, 478), 140, power, Color("f0a040"))
 		if said != "" and not rolling: shout(a + Vector2(350, 182), said, 30 if wait > 0.0 and o.out.get("won", false) else 24, UI.TEXT, Kit.hand)
 

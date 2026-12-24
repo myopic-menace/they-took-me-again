@@ -2,10 +2,12 @@ class_name Eats
 extends RefCounted
 ## Somewhere to eat, and somewhere to go at night. What's inside each, who's in it and what there is to do are in et_day.gd and
 ## et_night.gd, the small games are in et_games.gd, and what it's all made of is in et_props.gd. This is what they share: the
-## building, the hours, who's in, and paying. Eats.build(p, "po", x, z) puts one up anywhere, with its north west corner there
+## building, the hours, who's in, and paying. Eats.put_up(p, "po", x, z) puts one up anywhere, with its north west corner there
 ## and its door in the south side. How wide and deep each is: Eats.size("po").
 ##
 ## A place's INFO can have "back": somewhere behind it that he never gets into, see closed.gd.
+##
+## In town each has a lot of its own (Streets.LOTS, "food:po"), and the motel has the ground at the end of Last Street.
 ##
 ## Extras.box("eats"): met {place: true}, t_<somebody> how far through what they say, next_<place> when there's work again, day,
 ## tips {who: true} (who has told him one of Bunny's passwords), and what each place remembers, with its own letters in front.
@@ -42,7 +44,18 @@ static func hung(id: String, name_: String, look := "", reach := 1.9) -> Diction
 
 # ================================================================ the building
 
-static func build(p: Place, id: String, x: int, z: int) -> void:
+## On a lot, from Streets. The door's always 8 south of that, so the deeper ones go further back.
+static func build(p: Place, id: String, x: int, z: int) -> void: put_up(p, id, x - (1 if size(id).x > 10 else 0), z + 8 - size(id).y)
+
+
+static func street(p: Place) -> void:
+	if not Streets.out("motel"): return
+	var r: Rect2i = Streets.GROUNDS.motel[0]
+	p.ground(r.position.x + 1, r.end.y - 4, r.size.x - 2, 4, Places.ROAD, 7)
+	put_up(p, "mt", r.position.x + (r.size.x - size("mt").x) / 2, r.end.y - 4 - size("mt").y)
+
+
+static func put_up(p: Place, id: String, x: int, z: int) -> void:
 	var i := info(id)
 	var h := "et_" + id
 	var s := size(id)
@@ -79,7 +92,7 @@ static func place(key: String, p: Place) -> void:
 	p.ground(0, 16, w, 8, Places.WALK, 13)
 	var x := 4
 	for id: String in all():
-		build(p, id, x, 15 - size(id).y)
+		put_up(p, id, x, 15 - size(id).y)
 		x += size(id).x + 4
 
 
@@ -105,9 +118,11 @@ static func _see_to(p: Place, id: String, here: Vector3) -> void:
 	var sign := "et_%s_hours" % id
 	if not p.things.has(sign) or p.things[sign].get("open") != is_open:
 		var at: Array = i.get("hang", [size(id).x - i.get("front", size(id).x) + i.get("front", size(id).x) / 2 - 0.75, size(id).y + 0.1])
+		if p.things.has(sign): p._outdoors = p._outdoors.filter(func(q: Array) -> bool: return q[0] != p.things[sign].node)
 		p.remove(sign)
 		p.put("sh_hours", c.x + at[0], c.y + at[1], 0, {"open": int(is_open)}, hung(sign, "Opening hours", "%s to %s. %s" % [clock(i.hours[0]), clock(i.hours[1]), i.hours[2]], 0.9))
 		p.things[sign]["open"] = is_open
+		p._outdoors.append([p.things[sign].node, "et_" + id]) # it goes when he's inside
 		p._find_writing()
 		p.hush(p.inside >= 0)
 	var he := _in(p, id, here)
@@ -196,7 +211,7 @@ static func chatter(s: Story, id: String, name_: String) -> void:
 		sub("tips")[name_] = true
 		await s.g.talk(EtDay.TIPS[name_])
 		G.save()
-	elif name_ == "Merle": await EtNight.Bar.tale(s)
+	elif name_ == "Amos": await EtNight.Bar.tale(s)
 	else: await s.g.talk(l[(n - 1) % l.size()])
 
 

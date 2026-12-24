@@ -22,7 +22,7 @@ const FACTS := ["The first pizza delivery was to a QUEEN. She didn't tip. It's n
 const TIPS := {
 	"Juan": [["Juan", "You eat next door too, my friend? It's OK. I'm not hurt."], ["Norb", "I'm keeping an eye on BOTH of you."], ["Juan", "Then ask her for one \"on the roof\". She'll know. You didn't hear it from the truck."]],
 	"Juniper": [["Juniper", "Do you ever go to Bunny's? The burger stand?"], ["Norb", "I've been SEEN there."], ["Juniper", "Say \"make it weep\". Just that. Then stand back a little."]],
-	"Merle": [["Merle", "I had a burger once. Changed me."], ["Norb", "Changed you HOW?"], ["Merle", "I ordered it \"like Tuesday\". Go to Bunny. Say it just like that. Don't smile."]],
+	"Amos": [["Amos", "I had a burger once. Changed me."], ["Norb", "Changed you HOW?"], ["Amos", "I ordered it \"like Tuesday\". Go to Bunny. Say it just like that. Don't smile."]],
 	"Chalky": [["Chalky", "After closing, I get a burger. There's a word."], ["Norb", "A PASSWORD?"], ["Chalky", "\"Gone fishing.\" She'll look left. Then she'll look right. Then you eat."]]}
 
 
@@ -133,7 +133,7 @@ class Coffee:
 		p.put("table", x + 7.8, z + 5.8, 0, {"w": 1.0, "d": 0.8})
 		p.put("chair", x + 8.8, z + 5.8, 270)
 		p.put("plant", x + 0.7, z + 0.7)
-		p.put("et_menu", x + 5.6, z + 0.1, 0, {"t": "SMALL. MEDIUM.\nWHY.", "c": "26302a"}, {"free": true})
+		p.put("et_menu", x + 5.6, z + 0.1, 0, {"t": "ASK LESS", "c": "26302a"}, {"free": true})
 
 	static func uses(s: Story, id: String) -> bool:
 		var g := s.g
@@ -189,9 +189,9 @@ class Cones:
 
 	static func inside(p: Place, x: int, z: int) -> void:
 		p.put("et_tubs", x + 5.6, z + 2.8, 0, {}, Eats.u("et_tubs", "The flavors", "", 2.2))
-		p.put("sh_order", x + 8.4, z + 2.8, 0)
+		p.put("et_cones", x + 8.2, z + 2.8, 0)
 		p.put("et_bell", x + 0.1, z + 4.6, 90, {}, Eats.hung("et_bell", "A bell"))
-		p.put("et_menu", x + 5.6, z + 0.1, 0, {"t": "ONE SCOOP.\nTWO. DON'T.", "c": "d8688a"}, {"free": true})
+		p.put("et_menu", x + 5.6, z + 0.1, 0, {"t": "SCOOPS", "c": "d8688a"}, {"free": true})
 		for i in 2:
 			p.put("table", x + 2.0 + i * 5.8, z + 6.2, 0, {"w": 0.9, "d": 0.8, "c": "f8f4ec"})
 			p.put("stool", x + 1.1 + i * 5.8, z + 6.2, 0, {"c": "f0a8c8"})
@@ -253,7 +253,7 @@ class Bread:
 		p.put("et_loafcase", x + 4.3, z + 5.6, 0, {}, Eats.u("et_loaves", "The bread"))
 		p.put("sack", x + 0.8, z + 4.4, 0, {}, Eats.u("et_flour", "Flour"))
 		p.put("sack", x + 0.8, z + 5.4, 30)
-		p.put("et_menu", x + 5.6, z + 3.1, 0, {"t": "BREAD.", "c": "6a4428"}, {"free": true})
+		p.put("et_menu", x + 5.6, z + 3.1, 0, {"t": "BREAD", "c": "6a4428"}, {"free": true})
 
 	static func uses(s: Story, id: String) -> bool:
 		var g := s.g
@@ -396,7 +396,7 @@ class Soda:
 		for i in 6: p.put("stool", x + 1.8 + i * 1.3, z + 4.0, 0, {"c": "c83a3a"} if i % 2 else {"c": "3aa0a8"}, {"free": true})
 		p.put("jukebox", x + 0.6, z + 6.2, 90, {}, Eats.u("et_box", "Jukebox"))
 		p.put("booth", x + 8.2, z + 6.2, 90, {"c": "3aa0a8"})
-		p.put("et_menu", x + 5.0, z + 0.1, 0, {"t": "TWO SQUIRTS.\nTWO DOLLARS.", "c": "c83a3a"}, {"free": true})
+		p.put("et_menu", x + 5.0, z + 0.1, 0, {"t": "SQUIRTS", "c": "c83a3a"}, {"free": true})
 
 	static func uses(s: Story, id: String) -> bool:
 		var g := s.g
@@ -456,7 +456,7 @@ class Yard:
 		[["Norb", "Does the truck still GO?"], ["Juan", "Every night, at ten. I drive it home, and I park it, and I go in the house, and I miss it."]]]}
 	## [the words, what they get him, what he says]
 	const SECRET := {"Juan": ["On the roof", "It's the same burger, but she's put it on top of the bun. There's no top BUN. It's just out there, in the OPEN."], "Juniper": ["Make it weep", "It's all onion. It's onion the whole way down. I'm not crying. I'm being CLEANED."],
-		"Merle": ["Like Tuesday", "It's got no onions, no pickle, no sauce, and she handed it over without a word. That IS like Tuesday."], "Chalky": ["Gone fishing", "It's a fish. It's been a fish the entire TIME. She winked. I'm IN something."]}
+		"Amos": ["Like Tuesday", "It's got no onions, no pickle, no sauce, and she handed it over without a word. That IS like Tuesday."], "Chalky": ["Gone fishing", "It's a fish. It's been a fish the entire TIME. She winked. I'm IN something."]}
 	const HEAT := ["One. It's a tomato. It's a tomato that's had a nice DAY.", "Two. There's something at the back. It's knocking. It's being POLITE about it.", "Three. My hat's got warm. From the INSIDE.", "Four. I can hear colors. I can only hear the ONE. It's red.", "Five. I said a word. I don't know what LANGUAGE it was. Juan did. He took his cap off.", "Six. I've met my grandfather. He said it wasn't my time. He said to try a LIME.", "Seven. ...It's gone quiet. I can see the whole town. It's all connected. It's ALL CONNECTED. ...And then I had some milk."]
 
 	static func inside(p: Place, x: int, z: int) -> void:

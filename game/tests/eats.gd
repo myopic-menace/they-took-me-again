@@ -50,7 +50,7 @@ func _ready() -> void:
 					m.shh = 1
 					m.turned = 9.0
 					m.ate = 0.4
-			for i in 45: await get_tree().process_frame
+			for i in 12: await get_tree().process_frame
 			await RenderingServer.frame_post_draw
 			get_viewport().get_texture().get_image().save_png("%s/%s-%s.png" % [out, id, what])
 			if m:

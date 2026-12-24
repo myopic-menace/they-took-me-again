@@ -72,7 +72,7 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.bar(v(-0.3, 0.1, -0.1), v(-0.3, 1.1, -0.1), 0.05, DARK).ball(v(0.72, 0.42, 0), v(0.1, 0.16, 0.1), Color("ffc860"), 0, 1.2).light(v(0.2, 0.9, 1.2), Color("ffb050"), 1.0, 5.0)
 		"et_po_top":
 			m.size = Vector3.ZERO
-			m.box(v(0, 0.08, 0), v(1.0, 0.16, 0.5), DARK).ball(v(0, 1.05, 0), v(0.95, 0.95, 0.6), Color("141418"), 0, 0.0, 10, 18).ball(v(0, 1.05, 0.34), v(0.5, 0.5, 0.3), Color.WHITE, 0, 0.35, 8, 16).say(v(0, 1.05, 0.66), Vector3.ZERO, "8", 0.8, Color("141418"), "title")
+			m.box(v(0, 0.08, 0), v(1.0, 0.16, 0.5), DARK).ball(v(0, 1.05, 0), v(0.95, 0.95, 0.6), Color("141418"), 0, 0.0, 10, 18).at(v(0, 1.05, 0.5), v(90, 0, 0)).cyl(Vector3.ZERO, 0.58, 0.54, 0.14, Color.WHITE, 0, 0.35, 18).at().say(v(0, 1.05, 0.67), Vector3.ZERO, "8", 0.95, Color("141418"), "title")
 			m.light(v(0, 1.1, 1.6), Color("a0d0ff"), 1.1, 5.5)
 		"et_mo_top":
 			m.size = Vector3.ZERO
@@ -101,7 +101,7 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 		"et_menu": # on the wall behind the counter
 			m.size = Vector3.ZERO
 			var w: float = o.get("w", 2.6)
-			m.box(v(0, 1.85, 0.03), v(w, 0.9, 0.05), WOOD).box(v(0, 1.85, 0.06), v(w - 0.14, 0.76, 0.02), Color(o.get("c", "26302a"))).say(v(0, 1.85, 0.08), Vector3.ZERO, o.get("t", "MENU"), 0.27, CREAM, "hand")
+			m.box(v(0, 1.85, 0.03), v(w, 0.9, 0.05), WOOD).box(v(0, 1.85, 0.06), v(w - 0.14, 0.76, 0.02), Color(o.get("c", "26302a"))).say(v(0, 1.85, 0.08), Vector3.ZERO, o.get("t", "MENU"), 0.46, CREAM, "title")
 		# ---------------------------------------------------------------- pizza
 		"et_oven":
 			m.size = v(2.6, 2.0, 1.3)
@@ -136,6 +136,10 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.box(v(0, 0.42, 0), v(3.4, 0.84, 0.8), Color("f0a8c8"), 9).box(v(0, 0.86, 0), v(3.44, 0.06, 0.84), STEEL.lightened(0.2))
 			for i in 10: m.cyl(v(-1.36 + (i % 5) * 0.68, 0.88, -0.2 + (i / 5) * 0.4), 0.17, 0.17, 0.04, Color(["f8f0d0", "6a4028", "b0e8c8", "e8d0a8", "c8b0e8", "d8a868", "f890c0", "c88a48", "f4e070", "4a90f0"][i]), 0, 0.12, 12).ball(v(-1.36 + (i % 5) * 0.68, 0.93, -0.2 + (i / 5) * 0.4), v(0.14, 0.05, 0.13), Color(["f8f0d0", "6a4028", "b0e8c8", "e8d0a8", "c8b0e8", "d8a868", "f890c0", "c88a48", "f4e070", "4a90f0"][i]).lightened(0.1), 0, 0.12, 4, 9)
 			m.light(v(0, 1.5, 0.3), Color("f0f4ff"), 0.8, 3.0)
+		"et_cones": # stood in a rack
+			m.size = v(0.9, 1.2, 0.7)
+			m.box(v(0, 0.45, 0), v(0.9, 0.9, 0.66), Color("f0a8c8"), 9).box(v(0, 0.92, 0), v(0.94, 0.05, 0.7), STEEL.lightened(0.2)).box(v(0, 1.1, 0), v(0.8, 0.03, 0.5), STEEL)
+			for i in 6: m.cyl(v(-0.27 + (i % 3) * 0.27, 0.96, -0.13 + (i / 3) * 0.26), 0.02, 0.1, 0.3, Color("d8a058"), 12, 0.05, 9)
 		"et_bell":
 			m.size = Vector3.ZERO
 			m.box(v(0, 1.5, 0.02), v(0.5, 0.7, 0.03), Color("3a8a9a")).bar(v(0, 1.65, 0.03), v(0, 1.65, 0.2), 0.02, WOOD).cyl(v(0, 1.4, 0.2), 0.12, 0.05, 0.2, Color("e0b040"), 0, 0.1, 10).ball(v(0, 1.38, 0.2), v(0.035, 0.035, 0.035), DARK)
