@@ -225,7 +225,7 @@ static func crowd(p: Place, war := false) -> void:
 
 static func people(p: Place) -> void:
 	if p.key == REALM and G.step_id != "bd_battle": crowd(p)
-	elif p.key == "pudding" and (box().get("open", false) or Extras.box("bots").get("open", false) or Extras.box("littletown").get("open", false) or Extras.box("swapmeet").get("open", false) or Extras.box("lockedroom").get("open", false) or Extras.box("quiznight").get("open", false) or Extras.box("derby").get("open", false)) and G.hero == "Norb" and G.special == "" and not p.things.has("bd_van"):
+	elif p.key == "pudding" and (box().get("open", false) or Extras.box("bots").get("open", false) or Extras.box("littletown").get("open", false) or Extras.box("swapmeet").get("open", false) or Extras.box("lockedroom").get("open", false) or Extras.box("quiznight").get("open", false) or Extras.box("derby").get("open", false) or Extras.box("murder").get("open", false)) and G.hero == "Norb" and G.special == "" and not p.things.has("bd_van"):
 		p.put("bd_van", 112.6, 37.0, 90, {}, u("bd_van", "Kiran's van", "", {"reach": 2.6}))
 		p._mark_paths()
 
@@ -247,6 +247,7 @@ static func use(st: Story, id: String) -> bool:
 			if Extras.box("lockedroom").get("open", false): to.append(["Locked In", LockedRoom.ROOM, "door"])
 			if Extras.box("quiznight").get("open", false): to.append(["Quiz Night", QuizNight.ROOM, "door"])
 			if Extras.box("derby").get("open", false): to.append(["Gravy Hill", Derby.HILL, "gate"])
+			if Extras.box("murder").get("open", false): to.append(["The Plumley Arms", Murder.INN, "door"])
 			var i := 0 if to.size() == 1 else await c.ask(to.map(func(q: Array) -> String: return q[0]) + ["Not now"])
 			if i >= 0 and i < to.size(): await st._travel(to[i][1], to[i][2])
 		"bd_vanhome":
