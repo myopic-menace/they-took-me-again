@@ -11,7 +11,7 @@ class Pool extends Mini:
 		["the Handshake", Vector2(300, 200), [[610, 60, 1]], 1, "There you go. Table, meet String. String, table."],
 		["the Neighbors", Vector2(350, 230), [[60, 60, 2], [640, 60, 3]], 2, "Never spoke to each other in their lives, those two. Now look. Same place."],
 		["the Conga Line", Vector2(180, 240), [[420, 150, 4], [500, 105, 5], [580, 62, 6]], 3, "They always go in one after the other. It's the music."],
-		["the Hallway", Vector2(200, 175), [[420, 60, 7], [420, 175, 8], [640, 290, 1]], 2, "You walked right round him. Most people say hello to the eight."],
+		["the Hallway", Vector2(200, 175), [[420, 60, 7], [420, 175, 8], [640, 290, 1]], 2, "You walked right around him. Most people say hello to the eight."],
 		["the Bounce", Vector2(150, 90), [[330, 90, 8], [331, 60, 8], [331, 120, 8], [640, 90, 2]], 1, "Off the wall! Nobody ASKED for that. I love it."],
 		["Two Birds", Vector2(497, 209), [[361, 35, 3], [423, 209, 5]], 1, "Both of them. In one. I'm going to have to tell Brenda."],
 		["the Jury", Vector2(350, 175), [[200, 80, 1], [500, 80, 2], [200, 270, 3], [500, 270, 4]], 4, "All four, and they never agreed on anything before."],

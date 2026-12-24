@@ -17,7 +17,7 @@ const KEEPS := ["eats"]
 const PLACES := {"et_row": {"door": "et_pz", "notes": []}} # only for the tests: one of each, side by side
 const NEWS := {
 	"et_food": {"when": ["card", 5], "in": "pudding", "thing": "et_pz_door", "say": ["Places to eat", "There's more than one place to eat in this town. Wanda NEVER said."], "c": "ffb070"},
-	"et_night": {"when": ["card", 10], "in": "pudding", "thing": "et_po_door", "say": ["Places to be at night", "A pool hall, a bar and a picture house. They wait till it's dark. I RESPECT that."], "c": "9ab0ff"}}
+	"et_night": {"when": ["card", 10], "in": "pudding", "thing": "et_po_door", "say": ["Places to be at night", "A pool hall, a bar and a movie theater. They wait till it's dark. I RESPECT that."], "c": "9ab0ff"}}
 
 
 static func all() -> Dictionary: return EtDay.ALL.merged(EtNight.ALL)
@@ -265,7 +265,7 @@ const MEDALS := {
 	"et_rack": ["Behind No Eight", "I've cleared every table he's got. It's only ANGLES. I've been saying that about everything.", "Clear every one of Chalky's tables at Behind the Eight."],
 	"et_fizz": ["Fully Carbonated", "Fifteen sodas. I've gone up a hat size.", "Try every mix at Fizzy's."],
 	"et_menu": ["Off The Menu", "I know all four words. I can't tell you. It took me MONTHS to be somebody who can't tell you.", "Order everything on the secret menu at Bun Intended."],
-	"et_films": ["Silent Movie", "Four films. Four whole bags. Nobody turned ROUND.", "Finish your popcorn at every film at The Bijou-ish, without being shushed."]}
+	"et_films": ["Silent Movie", "Four films. Four whole bags. Nobody turned AROUND.", "Finish your popcorn at every film at The Bijou-ish, without being shushed."]}
 
 
 static func left() -> Array:

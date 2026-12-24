@@ -59,7 +59,7 @@ static func uses(s: Story, id: String) -> bool:
 	match id:
 		"sh_bags": await Shops.work(s, "th", Sort.new(), ["You've put a lamp in with the pants. Somebody's going to try it ON.", "That's a good clean pile, sugar. I'll fish the spoon out of the books.", "Not one thing out of place. You've got a gift. I'd have thought it was the hat."])
 		"sh_recline": await Shops.buy(s, "recline")
-		"sh_mugs": g.bark(Fresh.of(["\"WORLD'S BEST DAD.\" There's eleven of them. There can't be eleven. Somebody's LYING.", "\"I HATE MONDAYS.\" It doesn't say why. It's scared to.", "This one says \"TODD\". Just \"TODD\". He gave it away. What happened, TODD?", "\"WORLD'S OKAYEST GOLFER.\" That's a man who's looked at the EVIDENCE."]))
+		"sh_mugs": g.bark(Fresh.of(["\"WORLD'S BEST DAD.\" There's seven of them. There can't be seven. Somebody's LYING.", "\"I HATE MONDAYS.\" It doesn't say why. It's scared to.", "This one says \"TODD\". Just \"TODD\". He gave it away. What happened, TODD?", "\"WORLD'S OKAYEST GOLFER.\" That's a man who's looked at the EVIDENCE."]))
 		"sh_coat": await _coat(s)
 		"lr_recline": g.bark(Fresh.of(["I leaned back. I can see the ceiling. It's been up there this whole TIME.", "It's got a lever. I'm not lazy. I'm being OPERATED.", "Whoever had this before me had very good opinions. I can feel them."]))
 		_: return false
@@ -109,7 +109,7 @@ class Sort extends ShJob:
 	const PILES := [["Clothes", "g_left"], ["Books", "g_up"], ["Kitchen", "g_right"], ["Give it back", "g_down"]]
 	const THINGS := [["A sweater with a duck on it", 0], ["One glove", 0], ["Very loud pants", 0], ["A bow tie", 0], ["A robe, nearly new", 0], ["A raincoat for a dog", 0], ["Bowling shoes", 0], ["A scarf, still being knitted", 0],
 		["\"Soup For One\"", 1], ["\"Know Your Moss\"", 1], ["A phone book from 1986", 1], ["\"So You've Bought A Boat\"", 1], ["A diary with nothing in it", 1], ["Half of an encyclopedia. A to M", 1], ["\"Teach Yourself Silence\"", 1], ["An atlas with Ohio torn out", 1],
-		["A colander", 2], ["Eleven spoons, tied up with string", 2], ["A gravy boat", 2], ["A waffle iron", 2], ["An egg timer that's given up", 2], ["A mug that says \"TODD\"", 2], ["A cake tin", 2], ["A very serious ladle", 2],
+		["A colander", 2], ["Nineteen spoons, tied up with string", 2], ["A gravy boat", 2], ["A waffle iron", 2], ["An egg timer that's given up", 2], ["A mug that says \"TODD\"", 2], ["A cake tin", 2], ["A very serious ladle", 2],
 		["Somebody's car keys", 3], ["A wedding ring, in a sock", 3], ["A wallet, with a man in it", 3], ["A cat. She's fine", 3], ["Somebody's homework", 3], ["A hearing aid", 3], ["The TV remote", 3], ["A casserole. There's still dinner in it", 3]]
 	var bag: Array = []
 	var left_ := 3.0

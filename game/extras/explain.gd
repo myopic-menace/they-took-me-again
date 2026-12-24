@@ -16,6 +16,8 @@ const TELL := 25
 
 const EXPLAINS := {
 	"any": [
+		"A sourdough starter gets fed every day, and it never leaves the house. Nobody calls IT a shut in.",
+		"A street sign tells you where you are. It never says how it KNOWS.",
 		"Ring toss is just PARKING. For rings.",
 		"A sign-up sheet's only a sheet till the first name. Then it's a TREATY.",
 		"Clouds have been seeded since 1946. They'll TELL you that. It's in the library. Nobody ever checks it out.",

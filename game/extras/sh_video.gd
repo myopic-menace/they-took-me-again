@@ -62,7 +62,7 @@ static func uses(s: Story, id: String) -> bool:
 		"sh_demo": await _demo(s)
 		"sh_slot": await Shops.buy(s, "slot")
 		"sh_back": g.bark(Fresh.of(["Behind the curtain. I braced myself. It's documentaries.", "It's the documentaries. There's a man in there. He's holding one about SOIL. We didn't make eye contact."]))
-		"lr_slot": g.bark(Fresh.of(["I dropped a sock in. It went \"thunk\". It's somebody else's sock now.", "Mom's started leaving notes in it. The last one said \"IS THIS A HAMPER? LOVE, MOM.\"", "I've returned eleven things. I never borrowed them. I feel WONDERFUL."]))
+		"lr_slot": g.bark(Fresh.of(["I dropped a sock in. It went \"thunk\". It's somebody else's sock now.", "Mom's started leaving notes in it. The last one said \"IS THIS A HAMPER? LOVE, MOM.\"", "I've returned fourteen things. I never borrowed them. I feel WONDERFUL."]))
 		_: return false
 	return true
 
