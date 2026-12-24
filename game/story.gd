@@ -1548,7 +1548,7 @@ func _computer(extra := {}) -> String:
 	var spot: Array = []
 	var did := ""
 	while true:
-		var q := {"apps": [["DoYourOwn", f + OpenLine.posts() + Net.threads()], ["Mail", _mail()], ["Shop", _shop()], ["Web", []], ["Buddies (%d)" % Net.unread() if Net.unread() > 0 else "Buddies", []]]}
+		var q := {"apps": [["DoYourOwn", f + OpenLine.posts() + Net.threads()], ["Mail", _mail()], ["Shop", _shop()], ["Web", []], ["Buddies", []]]}
 		if where != "": # back on the page he was on, where he was on it
 			q.merge({"where": where, "been": been, "spot": spot})
 		var m := Net.Browser.new(q)
