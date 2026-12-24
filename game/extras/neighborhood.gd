@@ -96,7 +96,7 @@ const HEARD := {
 	"u9": ["\"Seven across. \"Man who won't leave basement\". Four letters.\"", "\"It's a hobby, he says. He's got four thousand of them, he says. In MY bath.\""],
 	"y1": ["\"Did you wind the clock?\" \"It's electric.\" \"Did you wind it ANYWAY?\"", "\"It's five o'clock somewhere.\" \"It's five o'clock HERE, Irving.\" \"...Then it's true.\""],
 	"y2": ["\"One lump or two?\" \"I'm the plumber.\"", "\"It's coming up through the sink again.\" \"What is?\" \"NEXT DOOR.\""],
-	"y4": ["\"How do I get down?\" \"How did you get UP?\" \"I was younger.\"", "\"I can see the bowling from here.\" \"Come down, Eugene.\" \"Somebody got a SPARE.\""],
+	"y4": ["\"How do I get down?\" \"How did you get UP?\" \"I was younger.\"", "\"I can see the bowling from here.\" \"Come down, Percy.\" \"Somebody got a SPARE.\""],
 	"y5": ["\"I'm thinking of an animal.\" \"Is it an otter?\" \"...How do you always DO that?\"", "\"I'm thinking of another one.\" \"Is it the same otter?\""],
 	"y6": ["\"Smile! ...Okay. One where nobody's crying.\"", "\"Everybody say cheese.\" \"Dad's allergic.\" \"Everybody say HAM.\""],
 	"y8": ["\"It's a very nice sweater, Grandma.\" \"It's got three arms.\" \"It's a very GENEROUS sweater.\"", "\"Try it on.\" \"I'm IN it.\" \"Then who's that?\""],
