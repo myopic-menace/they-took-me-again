@@ -101,7 +101,7 @@ const FINDS := {
 	"modem": ["Modem manual", "Page one says to go online for help. I'll wait HERE.", ""],
 	"padlock": ["Padlock", "Still locked. They took the SHED.", "shiny"],
 	"comb": ["Beard comb", "It's got 31 teeth. It had 32 before the beard.", ""],
-	"ketchup": ["Nineteen ketchup packets", "I've got a system. One a month. I'm good till the summer after next.", "food"],
+	"ketchup": ["19 ketchup packets", "I've got a system. One a month. I'm good till the summer after next.", "food"],
 	"magnet": ["Fridge magnet", "I've had it on the fridge, the boiler, and one of Brad's fillings. It held.", "shiny"],
 	"wingnut": ["Wing nut", "Righty tighty. I've been turning it since Thursday.", "shiny"],
 	"deposit": ["Deposit slip", "Four dollars and eleven cents. Under \"purpose\", I'd put \"WAR CHEST\".", ""],
@@ -414,7 +414,7 @@ class Pockets extends Mini:
 	var filling := false # in the form about himself
 	var _sorted: Array = []
 	var _known := -1
-	var off: Array = [] # where he's taking something, once this is shut: see Uses.go()
+	var off: Array = [] # where he's taking something, once this is shut: see Game.lead()
 
 	func begin() -> void:
 		page = int(o.get("page", 0))
@@ -481,7 +481,7 @@ class Pockets extends Mini:
 		if at_ >= l.size():
 			return
 		var id: String = l[at_]
-		if does() == "Take it there":
+		if does() == "Show me the way":
 			off = Uses.thing(id).to if page == 0 else Uses.of(id).to
 			end()
 			return
@@ -520,6 +520,9 @@ class Pockets extends Mini:
 				said = Uses.fiddle(id)
 				Sound.play("item", -8.0)
 				return
+			if G.fizz > 0.98 and G.nerve > 0.98:
+				said = "I couldn't. I'm FULL. It can wait in there with the others."
+				return
 			G.finds[id] = int(G.finds[id]) - 1
 			G.fizz = minf(1.0, G.fizz + 0.35 * Traits.food())
 			G.nerve = minf(1.0, G.nerve + 0.35 * Traits.food())
@@ -544,10 +547,10 @@ class Pockets extends Mini:
 		match page:
 			0:
 				if id == "torch": return "Turn it off" if G.did("torch_on") else "Turn it on"
-				return "Take it there" if Uses.can_go(Uses.thing(id).to) else ""
+				return "Show me the way" if Game.me.leads(Uses.thing(id).to) else ""
 			1:
 				var u := Uses.of(id)
-				return "Eat" if u.kind == "EAT" else "Take it there" if Uses.can_go(u.to) else "Have a look at it"
+				return "Eat" if u.kind == "EAT" else "Show me the way" if Game.me.leads(u.to) else "Have a look at it"
 			2: return "" if id not in G.owned else "Take off" if G.looks.get("pick", "") == id else "Wear"
 			4: return "Fill in the form" if G.traits.is_empty() else ""
 			5: return "Read" if G.looked.has("pr_" + id) else ""

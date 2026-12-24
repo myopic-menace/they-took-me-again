@@ -79,22 +79,11 @@ static func left() -> Array:
 	return [["People in town", met().size(), maxi(1, folk().size()), "Say hello to somebody I haven't got a page on.", "Talk to people. They KNOW things."]]
 
 
-## He puts the folder down and goes to see them. They have to be about, or be somewhere he's been.
+## The way to them, for the arrow. They have to be about, or be somewhere he's been.
 static func trip(who: String) -> Array:
 	var g := Game.me
-	if not g.shortcuts(): return []
-	if g.place.folk.has(who): return [G.place, "@" + who]
-	if G.place in Story.SPACE + ["ship"]: return []
-	return g.story.trip_to(folk()[who].at[0], "@" + who) if folk()[who].has("at") else []
-
-
-static func visit(way: Array) -> void:
-	var g := Game.me
-	if way[0] == G.place:
-		await g.hurry(way[1])
-		return
-	await g.far(way[0], way[1])
-	if not g.place.folk.has(way[1].substr(1)): g.bark(["Not here. That's SUSPICIOUS.", "They've gone OUT. They never said they were going out."].pick_random())
+	var to: Array = [G.place, "@" + who, who] if g.place.folk.has(who) else [folk()[who].at[0], "@" + who, who] if folk()[who].has("at") and G.place not in Story.SPACE + ["ship"] else []
+	return to if g.leads(to) else []
 
 
 # ================================================================ the page
@@ -316,7 +305,7 @@ class Page extends Mini:
 		sheet.size = Vector2(page.size.x, 246 if going else 284)
 		if going:
 			draw_rect(button(), Color("3a6a3a"))
-			middle(button().get_center() + Vector2(0, 8), "%s: go and see them" % Controls.key("use"), 21, Color("f4efdc"), Kit.bold)
+			middle(button().get_center() + Vector2(0, 8), "%s: show me the way" % Controls.key("use"), 21, Color("f4efdc"), Kit.bold)
 		if tall > sheet.size.y + 4.0:
 			draw_rect(Rect2(page.end.x - 6, sheet.position.y + scroll / tall * sheet.size.y, 4, sheet.size.y * sheet.size.y / tall), Color("a83028", 0.6))
 			var more := "%s: %s" % [Controls.key("read"), "there's more" if scroll < tall - sheet.size.y - 2.0 else "back up"]
@@ -375,8 +364,15 @@ static func robot(g: Game) -> void:
 	await g.go("basement", "stairs")
 	G.flags["been_pudding"] = true
 	var way := trip("Wanda")
-	if way != ["pudding", "@Wanda"]: push_error("ROBOT FAILED: no way to Wanda from the basement: %s" % [way])
+	if way != ["pudding", "@Wanda", "Wanda"]: push_error("ROBOT FAILED: no way to Wanda from the basement: %s" % [way])
 	else:
-		await visit(way)
-		if G.place != "pudding" or g.place.folk.has("Wanda") and g.norb.position.distance_to(g.place.things["@Wanda"].at) > 6.0: push_error("ROBOT FAILED: he never got to Wanda")
+		g.lead(way)
+		var door := g._errand()
+		if not g.place.things.has(door): push_error("ROBOT FAILED: the arrow doesn't know the way out: '%s'" % door)
+		await g.go("pudding", "porch")
+		if g.place.folk.has("Wanda"):
+			if g._errand() != "@Wanda": push_error("ROBOT FAILED: the arrow isn't on Wanda")
+			g.norb.position = g.place.nearest_free(g.place.things["@Wanda"].at + Vector3(1.0, 0, 1.0))
+			if g._errand() != "" or not g.errand.is_empty(): push_error("ROBOT FAILED: he's there, and the arrow doesn't know")
+		g.errand = []
 	if g.busy != 0: push_error("ROBOT FAILED: something's still going on")

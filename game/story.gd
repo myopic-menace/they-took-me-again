@@ -692,9 +692,6 @@ func _case(k: String) -> void:
 				await _enter()
 			return
 		G.save()
-		if not G.did("far_tip") and not case_trip().is_empty():
-			G.flags["far_tip"] = true
-			g.ui.toast("The map goes further", "I've been there before, so %s then %s takes me all the way." % [Controls.key("map"), Controls.key("use")], UI.GREEN)
 		return
 	if c.has("daily"):
 		await Daily.finish(self)
@@ -737,7 +734,7 @@ func _case(k: String) -> void:
 		G.owned.append(c.gift)
 	Sound.play("win")
 	g.ui.toast("CASE CLOSED: " + c.title, c.truth, UI.AMBER)
-	g.ui.toast("Loose end" if not G.did("party") else "Loose end. I know this one", c.end, Color("ff8a7a"))
+	g.ui.toast("Loose end. I know this one" if G.did("party") else "Loose end. That's %d up on The Board" % ends().size() if ENDS.has(k) and not G.cases.has("last") and ends().size() > 1 else "Loose end", c.end, Color("ff8a7a"))
 	G.flags["case_" + k] = true
 	if Cases.closed() == 1:
 		g.ui.toast("You're in the paper", "The Pudding Post prints a front page for every case. The box is on Maple Street, by the town square.")
@@ -767,16 +764,21 @@ func _case_talk(lines: Array) -> void:
 	g.loose()
 
 
-## How many cases it takes before he sees it. All of them would be a very long time to wait for the best one.
-const ENOUGH := 45
+## How many of these it takes before he sees it. It's what he's found that counts, and not how many cases he's closed.
+const ENOUGH := 9
 ## What he's got to pin up, if he closed that one.
 const ENDS := {"pie": "Pie on hold.", "pump": "Two hundred balloons.", "mayor": "A calendar with one day circled.", "book": "A book about AMBUSHES.",
 	"numbers": "Candles.", "birds": "A pigeon that watches one man's door.", "tenders": "A tower of tenders.", "ducks": "Ducks in ceremonial hats.",
 	"fedora": "Thirty four fedoras.", "falls": "A waterfall of honey mustard.", "drivein": "Nine reels of me in a bath.", "truthcon": "A whole town practicing my VOICE."}
 
 
+## The loose ends he's found so far, in the order they're written.
+func ends() -> Array:
+	return ENDS.keys().filter(func(k: String) -> bool: return int(G.cases.get(k, 0)) < 0).map(func(k: String) -> String: return ENDS[k])
+
+
 func _enough() -> bool:
-	return at_least("after") and not G.cases.has("last") and G.special == "" and int(G.cases.get("bingo", 0)) < 0 and Cases.closed() >= ENOUGH
+	return at_least("after") and not G.cases.has("last") and G.special == "" and int(G.cases.get("bingo", 0)) < 0 and ends().size() >= ENOUGH
 
 
 func _to_the_board() -> void:
@@ -787,9 +789,9 @@ func _to_the_board() -> void:
 
 
 func _theory() -> void:
-	var ends: Array = ENDS.keys().filter(func(k: String) -> bool: return int(G.cases.get(k, 0)) < 0).map(func(k: String) -> String: return ENDS[k])
+	var found := ends()
 	var l: Array = []
-	for i in range(0, ends.size(), 4): l.append(["Norb", " ".join(ends.slice(i, i + 4))])
+	for i in range(0, found.size(), 4): l.append(["Norb", " ".join(found.slice(i, i + 4))])
 	await _case_talk(l + [["Norb", "And everywhere, two letters. N.P. Who IS he? Who is N.P.?"]])
 	g.lock()
 	var i := await g.ask(["It's a COUP", "It's a CULT", "It's a coup BY a cult"])
@@ -1108,16 +1110,7 @@ func case_hint(k: String) -> String:
 	return why if why != "" else Cases.next(k).get("hint", "")
 
 
-## [place, thing] if the case he's following leads somewhere else, and he knows the way by now.
-func case_trip() -> Array:
-	var to := case_id()
-	if to == "" or now.has("arrive"):
-		return []
-	var n := Cases.next(G.follow)
-	return trip_to((n.at as String).get_slice(":", 0) if ":" in n.at else n.get("place", "pudding"), n.at)
-
-
-## The same, to anything in another place: [the place, the thing], or nothing if he'd have to find his own way.
+## The way to something in another place, if he knows it by now: [the place, the thing], or nothing if he'd have to find his own way.
 func trip_to(there: String, at: String) -> Array:
 	if there == G.place or not G.did("been_" + there):
 		return []

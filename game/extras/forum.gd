@@ -100,7 +100,7 @@ static func thread() -> Dictionary:
 
 
 static func chat(s: Story, who: String) -> Array:
-	if G.hero != "Norb" or not on() or not s.g.can_hurry() or menu(who).is_empty() or who.begins_with("Guard"): return []
+	if G.hero != "Norb" or not on() or not s.g.at_large() or menu(who).is_empty() or who.begins_with("Guard"): return []
 	return [["Moderate %s..." % who, Forum.pick.bind(s, who)]]
 
 
@@ -120,7 +120,7 @@ static var _dark := 0.0
 
 ## The two that are for everybody at once. They wait until he's outdoors, and the dark one wears off.
 static func tick(g: Game, dt: float) -> void:
-	if not on() or not g.can_hurry() and not G.extra.has("forum"): return
+	if not on() or not g.at_large() and not G.extra.has("forum"): return
 	var b := box()
 	if b.has("was"): # it's dark, and it's his doing
 		if _dark <= 0.0: _dark = 45.0
@@ -131,7 +131,7 @@ static func tick(g: Game, dt: float) -> void:
 			b.erase("was")
 			g.bark("And... back to light mode. Ow. OW.")
 		return
-	if b.get("armed", "") == "" or not g.place.sky or not g.can_hurry(): return
+	if b.get("armed", "") == "" or not g.place.sky or not g.at_large(): return
 	var p: String = b["armed"]
 	b.erase("armed")
 	if p == "dark":

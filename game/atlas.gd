@@ -57,7 +57,6 @@ var k := 6.0
 var mid := Vector2.ZERO
 var place: Place
 var sheet: Control # the paper, which cuts off whatever runs over its edge
-var off := false # he's going to where it says GO HERE
 var look := Vector2.ZERO # how far he has dragged it
 
 
@@ -87,10 +86,6 @@ func _input(e: InputEvent) -> void:
 	elif page == 1 and e is InputEventMouseMotion:
 		for i in WORLD.size():
 			if known(WORLD[i][0]) and mouse_at(e).distance_to(area.position + WORLD[i][2]) < 34: at_ = i
-	elif page == 0 and e.is_action_pressed("g_use") and Game.me.shortcuts():
-		off = true
-		Sound.play("whoosh", -6.0)
-		end()
 	elif e.is_action_pressed("g_back") or e.is_action_pressed("g_map") or e.is_action_pressed("g_use"):
 		end()
 	else:
@@ -213,7 +208,7 @@ func _here() -> void:
 		sheet.draw_string(Kit.hand, q, s, HORIZONTAL_ALIGNMENT_LEFT, -1, 21, ink)
 	var c := st.case_id() # what he's tracking is the green one
 	if c != "" and c != st.goal_id(): _flag(st.goal_id(), Color("a83028"), "STORY")
-	_flag(c if c != "" else st.goal_id(), Color("2a7a4a"), "%s Go here" % Controls.key("use") if Game.me.shortcuts() else "GO HERE")
+	_flag(c if c != "" else st.goal_id(), Color("2a7a4a"), "GO HERE")
 	var q := here
 	var r := 11.0 + sin(t * 5.0) * 2.0
 	sheet.draw_line(q + Vector2(-r, -r), q + Vector2(r, r), Color("1a1a1e"), 5)

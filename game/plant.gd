@@ -62,7 +62,7 @@ func folk() -> void:
 				_put("Mr. Batterby", 22.8 + x, 31.6, 90)
 				_put("Brad", 20.0 + x, 30.0, 90)
 				_put("Regular Steve", 21.8 + x * 0.93, 36.6, 90)
-				_put("Some Kid", 21.6 + x, 38.4, 90)
+				_put("Some Kid", 21.6 + x, 37.6, 90)
 				_put("Mrs. Hendershot", 19.8 + x, 35.0, 90)
 		"gt_crumbs":
 			_put("Mr. Batterby", 64.2, 32.4, 250)

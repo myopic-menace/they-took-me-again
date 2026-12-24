@@ -8,7 +8,7 @@ const WAYS := {
 	"": ["The way it was", "Nothing's different. That he KNOWS of."],
 	"hats": ["Everybody's got the hat", "The whole town's wearing it. He was first. Nobody believes him."],
 	"goose": ["The goose is coming, too", "It follows him about. It's a very bad partner. People tell it things."],
-	"map": ["He's lost his bearings", "No arrow to follow and no shortcuts, in town. He'll have to ASK somebody. Harder."],
+	"map": ["He's lost his bearings", "No arrow to follow, in town. He'll have to ASK somebody. Harder."],
 	"sure": ["No second guesses", "Name the wrong name, and it's back for the last clue. Harder."]}
 const LOOKS := {"The goose": {"goose": true, "tall": 0.95}}
 const NAMES := {"The goose": "f4f0e6"}
@@ -109,7 +109,7 @@ static func wrong(s: Story, c: Dictionary) -> String:
 
 ## Nothing points the way, in town. On a mission, it still does.
 static func lost(g: Game) -> bool:
-	return is_("map") and g.place.sky and g.can_hurry()
+	return is_("map") and g.place.sky and g.at_large()
 
 
 ## Which way that is, the way the picture's turned: up the screen is north.
@@ -199,7 +199,7 @@ static func _shoo(g: Game) -> void:
 ## Out of doors, in town, and never on a mission. It walks where he's walked, so it can't get stuck on anything.
 static func _follow(g: Game, dt: float) -> void:
 	var at := g.norb.position
-	if not g.place.sky or not g.can_hurry():
+	if not g.place.sky or not g.at_large():
 		_shoo(g)
 		return
 	if not g.place.folk.has("The goose"):
@@ -210,7 +210,7 @@ static func _follow(g: Game, dt: float) -> void:
 			g.place.things["@The goose"].reach = 0.9 # it doesn't get between him and what he's after
 		return
 	var it: Person = g.place.folk["The goose"]
-	if _trail.is_empty() or at.distance_to(_trail[-1]) > 14.0: _trail = [at] # he's taken a shortcut
+	if _trail.is_empty() or at.distance_to(_trail[-1]) > 14.0: _trail = [at] # he's somewhere else all at once
 	elif at.distance_to(_trail[-1]) > 0.35: _trail.append(at)
 	if it.position.distance_to(_trail[0]) > 14.0: it.position = _trail[0]
 	var far := it.position.distance_to(at)
