@@ -7,9 +7,9 @@ extends RefCounted
 ## It's kept in Extras.box("parks") with the rest: tea (he's in), due (the next cup), black (the next coffee), cups.
 
 const HATS := [["teacozy", "The Cozy", "It was knitted for a teapot. There's a hole for the SPOUT. I'm keeping my options open.", "won"]]
-const MEDALS := {"es_tea": ["Second Largest Society", "I'm a MEMBER. We meet in a pot.", "Be let in at the teapot in Custard Park."]}
+const MEDALS := {"tp_tea": ["Second Largest Society", "I'm a MEMBER. We meet in a pot.", "Be let in at the teapot in Custard Park."]}
 const NAMES := {"The Tube": "ffd8a8"}
-const FACES := {"The Tube": ["es_tube", 1.25, 1.2]}
+const FACES := {"The Tube": ["tp_tube", 1.25, 1.2]}
 const FACTS := [
 	"The first man who saw flying saucers never said they LOOKED like saucers. He said they flew like one would, if you skipped it. The paper did the REST.",
 	"The tea bag was an accident. It was a sample. People put the whole BAG in. That's how all the big decisions get made.",
@@ -41,29 +41,29 @@ static func num(k: String) -> int: return Parks.num(k)
 static func put(k: String, v: Variant) -> void: Parks.put(k, v)
 static func u(id: String, name_: String, look: Variant = "", more := {}) -> Dictionary: return UpPlaces.u(id, name_, look, more)
 static func v(x: float, y: float, z: float) -> Vector3: return Vector3(x, y, z)
-static func medal(id: String) -> bool: return id == "es_tea" and num("tea") > 0
+static func medal(id: String) -> bool: return id == "tp_tea" and num("tea") > 0
 
 
 ## The pot's middle is there, and the rest is in front of it.
 static func build(p: Place, mid: Vector3) -> void:
-	p.put("es_pot", mid.x, mid.z, 40, {}, {"free": true})
+	p.put("tp_pot", mid.x, mid.z, 40, {}, {"free": true})
 	for q: Array in [[8.6, 3.4], [7.0, 6.4], [3.6, 8.6]]: p.block(mid, Vector3(q[0], 1, q[1]))
-	p.put("es_pottable", mid.x + 1.9, mid.z + 5.4, 0, {}, u("es_plaque", "The plaque", ["\"WORLD'S SECOND LARGEST TEAPOT. ERECTED 1958.\" On a SAUCER. With LIGHTS on it. In MY town.", "I've walked all the way round it. There's no STRINGS. There's a spout. That's EXHAUST.", "\"SOCIETY MEETS DAILY. INSIDE.\" Inside WHAT?"]))
-	p.put("es_tube", mid.x - 1.4, mid.z + 5.5, 0, {}, u("es_tube", "A speaking tube", ""))
-	p.put("es_watch", mid.x - 6.6, mid.z + 5.0, 0, {}, u("es_watch", "The sign", ["\"NEIGHBORHOOD SAUCER WATCH.\" ...", "\"THIS PARK LOOKS OUT FOR SAUCERS.\" I've been alone for TWENTY YEARS. They've had a SIGN.", "I took my hat off to it. I put it back on. It's a sign."]))
-	p.put("es_party", mid.x - 6.2, mid.z + 14.6, 0, {}, u("es_party", "A table, laid for eleven", ["Eleven cups. Eleven chairs. NOBODY. The tea's still hot. They didn't leave. They were COLLECTED.", "There's a name card at every place. They ALL say \"You\". I didn't sit down. That's how it STARTS.", "Somebody's taken a bite out of every sandwich. The SAME bite."]))
-	p.put("es_cups", mid.x + 0.4, mid.z + 14.8, 0, {}, u("es_cups", "The flower bed", "They've planted CUPS. In a row. One of them's come up."))
-	p.put("es_sugar", mid.x - 6.4, mid.z - 1.0, 0, {}, u("es_sugar", "Sugar lumps", ["They're three feet across. It's a delivery. It says \"FOR THE OLD GIRL\".", "There's a line of ants. There's an ant at the front, looking at it. He's waited his whole LIFE for this. He's got no PLAN."]))
-	p.put("es_rack", mid.x - 6.4, mid.z - 6.4, 0, {}, u("es_rack", "The dish rack", ["Four dishes. Pointing at the SKY. I've got ONE. I had to climb on the roof. They just left theirs out to DRY.", "I tapped one. It went \"ting\". Something, a long way up, went \"ting\"."]))
-	p.put("es_stir", mid.x + 4.6, mid.z + 15.2, 0, {}, u("es_stir", "A hole, with a spoon in it", ["There's a hole. There's a spoon in it. It's as tall as ME, and most of it's UNDERGROUND. What are they STIRRING?", "I gave it one turn. A drain gurgled. In a different STREET."]))
-	for i in 2: p.put("es_spoons", mid.x - 1.2 + i * 2.6, mid.z + 8.4, 0)
+	p.put("tp_pottable", mid.x + 1.9, mid.z + 5.4, 0, {}, u("tp_plaque", "The plaque", ["\"WORLD'S SECOND LARGEST TEAPOT. ERECTED 1958.\" On a SAUCER. With LIGHTS on it. In MY town.", "I've walked all the way round it. There's no STRINGS. There's a spout. That's EXHAUST.", "\"SOCIETY MEETS DAILY. INSIDE.\" Inside WHAT?"]))
+	p.put("tp_tube", mid.x - 1.4, mid.z + 5.5, 0, {}, u("tp_tube", "A speaking tube", ""))
+	p.put("tp_watch", mid.x - 6.6, mid.z + 5.0, 0, {}, u("tp_watch", "The sign", ["\"NEIGHBORHOOD SAUCER WATCH.\" ...", "\"THIS PARK LOOKS OUT FOR SAUCERS.\" I've been alone for TWENTY YEARS. They've had a SIGN.", "I took my hat off to it. I put it back on. It's a sign."]))
+	p.put("tp_party", mid.x - 6.2, mid.z + 14.6, 0, {}, u("tp_party", "A table, laid for eleven", ["Eleven cups. Eleven chairs. NOBODY. The tea's still hot. They didn't leave. They were COLLECTED.", "There's a name card at every place. They ALL say \"You\". I didn't sit down. That's how it STARTS.", "Somebody's taken a bite out of every sandwich. The SAME bite."]))
+	p.put("tp_cups", mid.x + 0.4, mid.z + 14.8, 0, {}, u("tp_cups", "The flower bed", "They've planted CUPS. In a row. One of them's come up."))
+	p.put("tp_sugar", mid.x - 6.4, mid.z - 1.0, 0, {}, u("tp_sugar", "Sugar lumps", ["They're three feet across. It's a delivery. It says \"FOR THE OLD GIRL\".", "There's a line of ants. There's an ant at the front, looking at it. He's waited his whole LIFE for this. He's got no PLAN."]))
+	p.put("tp_rack", mid.x - 6.4, mid.z - 6.4, 0, {}, u("tp_rack", "The dish rack", ["Four dishes. Pointing at the SKY. I've got ONE. I had to climb on the roof. They just left theirs out to DRY.", "I tapped one. It went \"ting\". Something, a long way up, went \"ting\"."]))
+	p.put("tp_stir", mid.x + 4.6, mid.z + 15.2, 0, {}, u("tp_stir", "A hole, with a spoon in it", ["There's a hole. There's a spoon in it. It's as tall as ME, and most of it's UNDERGROUND. What are they STIRRING?", "I gave it one turn. A drain gurgled. In a different STREET."]))
+	for i in 2: p.put("tp_spoons", mid.x - 1.2 + i * 2.6, mid.z + 8.4, 0)
 
 
 static func start(p: Place, mid: Vector3) -> void:
 	_rims = []
 	_puffs = []
 	for i in 2:
-		var n := p.put("es_rim", mid.x, mid.z, 0, {"n": i}, {"free": true})
+		var n := p.put("tp_rim", mid.x, mid.z, 0, {"n": i}, {"free": true})
 		n.visible = false
 		_rims.append(n)
 	for i in 5:
@@ -146,7 +146,7 @@ static func tube(s: Story, n: int) -> void:
 	g.loose()
 	if not right:
 		Sound.play("bad")
-		await g.talk([["The Tube", "Oh, no. No, dear. She'd be up all night."], ["Norb", "The whole PARK knows how she takes it. They say so, walking PAST."]] if num("n_es_tube") % 2 else [["The Tube", "That's how you'd take it, dear. That's not how SHE takes it."]])
+		await g.talk([["The Tube", "Oh, no. No, dear. She'd be up all night."], ["Norb", "The whole PARK knows how she takes it. They say so, walking PAST."]] if num("n_tp_tube") % 2 else [["The Tube", "That's how you'd take it, dear. That's not how SHE takes it."]])
 		G.save()
 		return
 	await let_in(s)
@@ -178,9 +178,9 @@ static func hat(which: String, m: Kit.Mesher, y: float) -> bool:
 
 
 static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
-	if kind not in ["es_pot", "es_rim", "es_tube", "es_pottable", "es_watch", "es_party", "es_cups", "es_sugar", "es_rack", "es_spoons", "es_stir"]: return false
+	if kind not in ["tp_pot", "tp_rim", "tp_tube", "tp_pottable", "tp_watch", "tp_party", "tp_cups", "tp_sugar", "tp_rack", "tp_spoons", "tp_stir"]: return false
 	match kind:
-		"es_pot": # five yards of it, on a saucer
+		"tp_pot": # five yards of it, on a saucer
 			m.size = v(0, 0, 0)
 			m.cyl(v(0, 0.12, 0), 2.6, 4.3, 0.55, CHINA, 0, 0, 36).cyl(v(0, 0.67, 0), 4.3, 4.3, 0.06, Color("d8a848"), 0, 0.1, 36).cyl(v(0, 0.69, 0), 4.12, 3.0, 0.05, CHINA.darkened(0.06), 0, 0, 36)
 			m.cyl(v(0, 0.7, 0), 1.6, 1.75, 0.3, Color("d8a848"), 0, 0.1, 28)
@@ -202,25 +202,25 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.ball(v(0.24, 1.85, 2.36), v(0.05, 0.05, 0.05), BRASS)
 			for i in 4: m.box(v(0, 0.12 + i * 0.16, 4.75 - i * 0.55), v(1.15, 0.24 + i * 0.32, 0.55), WOOD.lightened(i * 0.05), 1)
 			m.light(v(0, 2.2, 3.6), Color("ffd890"), 1.0, 6.0)
-		"es_rim":
+		"tp_rim":
 			m.size = v(0, 0, 0)
 			for i in 12:
 				var a := (i * 2 + int(o.get("n", 0))) * TAU / 24
 				m.ball(v(cos(a) * 4.3, 0.72, sin(a) * 4.3), v(0.17, 0.13, 0.17), [Color("ff6a7a"), Color("ffd05a"), Color("6affc0")][i % 3], 0, 2.4, 4, 8)
 			m.light(v(3.0, 1.2, 3.4), Color("ffc0a0") if o.get("n", 0) else Color("a0ffd8"), 0.9, 6.0)
-		"es_tube":
+		"tp_tube":
 			m.size = v(0.5, 1.3, 0.5)
 			m.box(v(0, 0.08, 0), v(0.5, 0.16, 0.5), Color("a8a49a"), 13).bar(v(0, 0.1, 0), v(0, 1.05, 0), 0.06, BRASS, 0, 0, 10).bar(v(0, 1.05, 0), v(0, 1.2, 0.12), 0.06, BRASS, 0, 0, 10).bar(v(0, 1.2, 0.12), v(0, 1.28, 0.32), 0.07, BRASS, 0, 0, 14, 0.2)
 			m.bar(v(0, 1.279, 0.31), v(0, 1.281, 0.325), 0.16, Color("3a2a1a"), 0, 0, 14).box(v(0, 0.6, 0.08), v(0.46, 0.24, 0.03), CHINA).say(v(0, 0.6, 0.1), v(0, 0, 0), "SPEAK\nNICELY", 0.09, ROSE.darkened(0.3))
-		"es_pottable":
+		"tp_pottable":
 			m.size = v(1.3, 1.0, 0.4)
 			m.box(v(0, 0.4, 0), v(0.9, 0.8, 0.28), Color("a8a49a"), 13).at(v(0, 0.86, 0.06), v(-35, 0, 0)).box(v(0, 0, 0), v(1.25, 0.6, 0.06), BRASS).say(v(0, 0, 0.035), v(0, 0, 0), "WORLD'S\nSECOND LARGEST\nTEAPOT", 0.13, Color("3a2a1a")).at()
-		"es_watch":
+		"tp_watch":
 			m.size = v(1.4, 1.9, 0.2)
 			m.bar(v(0, 0, -0.04), v(0, 1.9, -0.04), 0.05, GREY).box(v(0, 1.35, 0.01), v(1.35, 1.0, 0.05), WHITE).box(v(0, 1.72, 0.04), v(1.35, 0.26, 0.02), Color("5a4a8a"))
 			m.say(v(0, 1.72, 0.055), v(0, 0, 0), "NEIGHBORHOOD", 0.15, WHITE).say(v(0, 1.0, 0.045), v(0, 0, 0), "SAUCER WATCH", 0.17, Color("5a4a8a"))
 			m.ball(v(0, 1.34, 0.045), v(0.34, 0.07, 0.02), Color("5a4a8a")).ball(v(0, 1.42, 0.045), v(0.16, 0.1, 0.02), Color("8a7ab8"))
-		"es_party":
+		"tp_party":
 			m.size = v(3.4, 0.9, 1.5)
 			m.box(v(0, 0.72, 0), v(3.0, 0.06, 0.8), WHITE, 16).box(v(0, 0.6, 0.41), v(3.0, 0.24, 0.02), WHITE, 16).box(v(1.51, 0.6, 0), v(0.02, 0.24, 0.8), WHITE, 16)
 			for x: float in [-1.35, 1.35]: for z: float in [-0.33, 0.33]: m.bar(v(x, 0, z), v(x, 0.7, z), 0.04, WOOD)
@@ -230,7 +230,7 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 				for z: float in [-0.68, 0.68]: m.cyl(v(-1.2 + i * 0.6, 0.38, z), 0.16, 0.16, 0.05, ROSE, 0, 0, 12).bar(v(-1.2 + i * 0.6, 0, z), v(-1.2 + i * 0.6, 0.38, z), 0.03, WOOD)
 			cup(m, v(1.36, 0.75, 0), 0.9, CHINA)
 			m.ball(v(0, 0.88, 0), v(0.16, 0.13, 0.16), ROSE).bar(v(-0.12, 0.86, 0), v(-0.28, 0.96, 0), 0.03, ROSE).ball(v(0, 1.02, 0), v(0.03, 0.03, 0.03), WHITE)
-		"es_cups":
+		"tp_cups":
 			m.size = v(2.6, 0.5, 0.6)
 			m.box(v(0, 0.05, 0), v(2.6, 0.1, 0.6), Color("5a4432"), 12)
 			for i in 5:
@@ -239,22 +239,22 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 					m.bar(at, at + v(0.02, 0.42, 0), 0.02, Color("4f7a43")).ball(at + v(0.12, 0.2, 0), v(0.1, 0.03, 0.05), Color("4f7a43"))
 					cup(m, at + v(0.02, 0.42, 0), 1.0, Color("f0a8b8"))
 				else: cup(m, at, 1.4, [CHINA, Color("c8e0e8"), Color("f0e0b0")][i % 3], Color("5a4432"))
-		"es_sugar":
+		"tp_sugar":
 			m.size = v(1.8, 1.5, 1.1)
 			for q: Array in [[-0.42, 0.4, 0.0, 6.0], [0.44, 0.4, 0.05, -4.0], [0.02, 1.16, 0.0, 14.0]]: m.at(v(q[0], q[1], q[2]), v(0, q[3], 0)).soft(v(0, 0, 0), v(0.78, 0.76, 0.78), 0.07, Color("f8f4ec"), 13).at()
 			for i in 9: m.ball(v(-0.85 + i * 0.19, 0.025, 0.72 + sin(i * 1.1) * 0.06), v(0.04, 0.025, 0.022), Color("2a2022"), 0, 0, 4, 6)
-		"es_rack":
+		"tp_rack":
 			m.size = v(2.2, 1.4, 0.8)
 			for z: float in [-0.3, 0.3]: m.bar(v(-1.05, 0.3, z), v(1.05, 0.3, z), 0.03, GREY)
 			for x: float in [-1.05, 1.05]: for z: float in [-0.3, 0.3]: m.bar(v(x, 0, z), v(x, 0.6, z), 0.03, GREY)
 			for i in 4: m.at(v(-0.84 + i * 0.56, 0.78, 0), v(58, 38, 0)).cyl(v(0, 0, 0), 0.24, 0.42, 0.09, [CHINA, Color("c8e0e8")][i % 2], 0, 0.02, 20).cyl(v(0, 0.092, 0), 0.33, 0.33, 0.004, ROSE if i % 2 else Color("5a8ab8"), 0, 0, 20).cyl(v(0, 0.098, 0), 0.28, 0.28, 0.004, CHINA, 0, 0.02, 20).at()
-		"es_spoons":
+		"tp_spoons":
 			m.size = v(2.4, 0.95, 0.15)
 			for i in 8:
 				var x := -1.05 + i * 0.3
 				m.bar(v(x, 0, 0), v(x, 0.66, 0), 0.022, Color("b8c0c4"), 0, 0.02, 6).ball(v(x, 0.8, 0), v(0.085, 0.14, 0.03), Color("c8d0d4"), 0, 0.03, 6, 10)
 			m.bar(v(-1.15, 0.45, -0.02), v(1.15, 0.45, -0.02), 0.02, ROSE)
-		"es_stir":
+		"tp_stir":
 			m.size = v(0.9, 1.15, 0.9)
 			for i in 12: m.ball(v(cos(i * TAU / 12) * 0.42, 0.05, sin(i * TAU / 12) * 0.42), v(0.13, 0.09, 0.1), Color("9a968c"), 13, 0, 4, 7)
 			m.cyl(v(0, 0.01, 0), 0.38, 0.38, 0.03, Color("7a4a26"), 19, 0, 16).bar(v(0, 0, 0), v(0.22, 1.0, -0.1), 0.05, Color("b8c0c4"), 0, 0.02, 8).ball(v(0.24, 1.06, -0.11), v(0.09, 0.12, 0.05), Color("c8d0d4"), 0, 0.03)

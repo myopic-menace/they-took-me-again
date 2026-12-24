@@ -211,10 +211,10 @@ static func _bench(p: Place, c: Vector2, x: float, z: float, turn: float, id := 
 # ---------------------------------------------------------------- Custard Park
 
 static func _big(p: Place, c: Vector2, m: Kit.Mesher) -> void:
-	_path(p, m, c, [25, 0, 24.8, 8, 24.4, 17, 25, 27.6, 26.4, 37, 25, 46], 1.0)
-	_path(p, m, c, [0, 27, 12, 26.4, 25, 27.6, 38, 28.6, 50, 27.4, 64, 26.6, 78, 28.0, 92, 27.4, 104, 27.8], 1.0)
+	_path(p, m, c, [25, -1.2, 24.8, 8, 24.4, 17, 25, 27.6, 26.4, 37, 25, 46], 1.0)
+	_path(p, m, c, [-1.2, 27, 12, 26.4, 25, 27.6, 38, 28.6, 50, 27.4, 64, 26.6, 78, 28.0, 92, 27.4, 105, 27.8], 1.0)
 	_path(p, m, c, [50, 27.4, 54, 23.2, 60.4, 22.4, 67, 23.2, 69.6, 26.8], 0.75)
-	_path(p, m, c, [78, 28, 80.4, 19, 79.4, 9, 80, 0], 0.8)
+	_path(p, m, c, [78, 28, 80.4, 19, 79.4, 9, 80, -1.4], 0.8)
 	_path(p, m, c, [26.4, 37, 40, 38.6, 54, 37, 66, 38.8, 78, 36.4, 78, 28.0], 0.75)
 	_path(p, m, c, [66, 38.8, 67, 46], 0.75)
 	_pond(p, m, c, POND)
@@ -272,9 +272,9 @@ static func _dogs_end(p: Place, c: Vector2, _m: Kit.Mesher) -> void:
 # ---------------------------------------------------------------- Pocket Park
 
 static func _small(p: Place, c: Vector2, m: Kit.Mesher) -> void:
-	_path(p, m, c, [23, 0, 23.4, 8, 22.6, 16, 14.6, 20, 13.6, 26, 16.4, 33.6, 23, 36.6, 23.6, 46], 0.85)
+	_path(p, m, c, [23, -1.3, 23.4, 8, 22.6, 16, 14.6, 20, 13.6, 26, 16.4, 33.6, 23, 36.6, 23.6, 46], 0.85)
 	_path(p, m, c, [22.6, 16, 31, 18.6, 34.6, 25, 32, 32.6, 23, 36.6], 0.75)
-	_path(p, m, c, [-2, 21.4, 7, 21, 14.6, 20], 0.75)
+	_path(p, m, c, [-3.4, 21.4, 7, 21, 14.6, 20], 0.75)
 	_path(p, m, c, [48, 24, 40, 25.4, 34.6, 25], 0.75)
 	_pond(p, m, c, DUCKS)
 	_gate(p, c, 23, 1.4, "POCKET PARK", 4.6, "7a5a8a", 0.4)
@@ -319,7 +319,7 @@ static func _small(p: Place, c: Vector2, m: Kit.Mesher) -> void:
 
 static func _rest(p: Place, c: Vector2, m: Kit.Mesher) -> void:
 	var stone := Color("98937f")
-	_path(p, m, c, [19.5, 0, 19.5, 7.6, 19.5, 10.8], 1.0, stone)
+	_path(p, m, c, [19.5, -1.2, 19.5, 7.6, 19.5, 10.8], 1.0, stone)
 	_path(p, m, c, [19.5, 19.6, 19.5, 28.5, 19.2, 36.1], 0.9, stone)
 	_path(p, m, c, [19.5, 11, 15.4, 12.7, 15.1, 16.7, 19.5, 19.4, 24, 16.7, 23.6, 12.7, 19.5, 11], 0.8, stone)
 	_path(p, m, c, [14.9, 14.8, 7.4, 15.6, 6, 20.9, 8.9, 27.2], 0.6, stone)
@@ -349,7 +349,7 @@ static func _rest(p: Place, c: Vector2, m: Kit.Mesher) -> void:
 # ---------------------------------------------------------------- the community garden
 
 static func _plot(p: Place, c: Vector2, m: Kit.Mesher) -> void:
-	_path(p, m, c, [25, 0, 25, 4, 24.8, 8.4], 0.85)
+	_path(p, m, c, [25, -1.3, 25, 4, 24.8, 8.4], 0.85)
 	_path(p, m, c, [1.6, 8.4, 11, 8.6, 24.8, 8.4, 37, 8.6, 48.4, 8.4], 0.85)
 	_gate(p, c, 25, 1.0, "THE PLOT THICKENS", 5.2, "5a7a3a", 0.36)
 	for i in 25:
@@ -432,8 +432,8 @@ static func _glade(p: Place) -> void:
 	p.put("pk_moss", 95, 35.2, 0, {}, u("pk_sit_glade", "A soft bit", "", {"free": true, "reach": 0.9}))
 
 
-static func _flicker(p: Place, g: Game) -> void:
-	var dark := g.hour > 19.6 or g.hour < 5.2
+static func _flicker(p: Place, hour: float) -> void:
+	var dark := hour > 19.6 or hour < 5.2
 	if _flies.is_empty() or not is_instance_valid(_flies[0]):
 		_flies = []
 		var m := Kit.Mesher.new().ball(Vector3.ZERO, Vector3.ONE * 0.045, Color("e8ff9a"), 0, 1.4, 4, 6).done()
@@ -587,8 +587,8 @@ static func tick(g: Game, dt: float) -> void:
 		_skimming(g, dt)
 		_band(g, dt)
 	if "dogs" in near: _fetching(g, dt)
-	if "glade" in near: _flicker(p, g)
-	_glow(p, g)
+	if "glade" in near: _flicker(p, g.hour)
+	if Engine.get_process_frames() % 20 == 0: _glow(p, g.hour, me)
 	if "small" in near and g.busy == 0:
 		for i in 2: _seats[i].rotation.x = sin(_t * 1.3 + i * 2.0) * 0.045
 	if "small" in near and _kite.visible:
@@ -609,11 +609,10 @@ static func tick(g: Game, dt: float) -> void:
 		return
 
 
-static func _glow(p: Place, g: Game) -> void:
-	var dark := g.hour > 19.3 or g.hour < 6.3
+static func _glow(p: Place, hour: float, me: Vector3) -> void:
+	var dark := hour > 19.3 or hour < 6.3
 	if dark != _lights[0].visible: for l: Node3D in _lights: l.visible = dark
-	if not dark or Engine.get_process_frames() % 20 > 0 or not p.has_meta("pk_lamps"): return
-	var me := g.norb.position
+	if not dark or not p.has_meta("pk_lamps"): return
 	var l: Array = p.get_meta("pk_lamps").duplicate()
 	l.sort_custom(func(a: Vector3, b: Vector3) -> bool: return a.distance_squared_to(me) < b.distance_squared_to(me))
 	var new := l.slice(0, 3)
@@ -986,8 +985,8 @@ static func verb(id: String) -> String:
 		"pk_end2": return "Wind it in"
 		"pk_honest": return "Look at the vegetables"
 		"pk_book": return "Sign the book"
-		"es_tube": return "Have a cup of tea" if num("tea") else "Speak into the tube"
-		"es_stir": return "Give it a stir"
+		"tp_tube": return "Have a cup of tea" if num("tea") else "Speak into the tube"
+		"tp_stir": return "Give it a stir"
 		"pk_nine": return ["Plant something", "Water it", "See how it's doing", "Pick it"][_state()]
 	if id.begins_with("pk_ivy"): return "Read it" if sub("ivy").has(id.right(1)) else "Clear the ivy"
 	if id.begins_with("pk_dog_"): return "Say hello"
@@ -1007,11 +1006,11 @@ static func use(s: Story, id: String) -> bool:
 		if not ParkWords.TALKS.has(who): return false
 		await _chat(g, who)
 		return true
-	if not id.begins_with("pk_") and id not in ["es_tube", "es_plaque", "es_watch", "es_party", "es_cups", "es_sugar", "es_rack", "es_stir"]: return false
+	if not id.begins_with("pk_") and id not in ["tp_tube", "tp_plaque", "tp_watch", "tp_party", "tp_cups", "tp_sugar", "tp_rack", "tp_stir"]: return false
 	var n := num("n_" + id)
 	put("n_" + id, n + 1)
 	match id:
-		"es_tube": await ParkTea.tube(s, n)
+		"tp_tube": await ParkTea.tube(s, n)
 		"pk_stones": _skip(g)
 		"pk_balls": _throw(g)
 		"pk_swing": await _swing(g, n)
@@ -1167,7 +1166,7 @@ static func robot(g: Game) -> void:
 			g.hour = h
 			people(p)
 			for id: String in p.things.keys():
-				if not (id.begins_with("pk_") or id.begins_with("es_") or id.begins_with("@") and ParkWords.OUT.has(id.substr(1))) or seen.has(id): continue
+				if not (id.begins_with("pk_") or id.begins_with("tp_") or id.begins_with("@") and ParkWords.OUT.has(id.substr(1))) or seen.has(id): continue
 				seen[id] = 1
 				var q := p.path(from, p.things[id].at)
 				if q.is_empty() or q[-1].distance_to(p.things[id].at * Vector3(1, 0, 1)) > float(p.things[id].reach) + 0.35: bad.call("can't get to %s in %s" % [id, which])
@@ -1192,7 +1191,7 @@ static func robot(g: Game) -> void:
 		g.hour = 12.0
 		people(p)
 		for i in 3: for id: String in p.things.keys():
-			if (id.begins_with("pk_") or id.begins_with("es_")) and id not in ["es_tube", "pk_nine", "pk_end2", "pk_balls", "pk_stones"] and not id.begins_with("pk_ivy"): await s.use(id)
+			if (id.begins_with("pk_") or id.begins_with("tp_")) and id not in ["tp_tube", "pk_nine", "pk_end2", "pk_balls", "pk_stones"] and not id.begins_with("pk_ivy"): await s.use(id)
 		if sub("rode").size() < 4: bad.call("he can't get on all four rides")
 		for i in 9:
 			g.norb.position = p.nearest_free(at(p, "dogs", [20.4, 8.6]))
@@ -1220,12 +1219,12 @@ static func robot(g: Game) -> void:
 		await s.use("pk_nine")
 		await s.use("pk_end2")
 		if not _kite.visible or p.things.has("pk_end2"): bad.call("it's still in the tree")
-		for i in 2: await s.use("es_tube")
+		for i in 2: await s.use("tp_tube")
 		if not num("tea"): await ParkTea.let_in(s)
 		for i in 5:
 			put("due", 0.0)
-			await s.use("es_tube")
-		await s.use("es_tube")
+			await s.use("tp_tube")
+		await s.use("tp_tube")
 		G.extra["parks"] = JSON.parse_string(JSON.stringify(box())) # put down for the night, and picked up again
 		var again: Place = Places.make("pk_lab")
 		people(again)
