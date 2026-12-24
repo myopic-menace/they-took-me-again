@@ -12,7 +12,8 @@ var robot := false
 var page_only := false # something to read, rather than something to win: it opens at once, and there is no skipping it
 var _soon := 0.0 # till it starts
 var _was: Variant = null
-var flip := false # turned over to the other side, rather than closed
+var flip := false # turned over to the next page of the folder, rather than closed
+var leaf := 1 # or -1, back to the one before
 
 
 func _init(opts := {}) -> void:
@@ -654,7 +655,7 @@ class Board extends Mini:
 					at_ = i
 					choose(i)
 					break
-		elif e.is_action_pressed("g_next") and G.did("files"):
+		elif e.is_action_pressed("g_next"):
 			get_viewport().set_input_as_handled()
 			flip = true
 			end()
@@ -695,7 +696,7 @@ class Board extends Mini:
 		glow_ = maxf(0.0, glow_ - dt * 0.6)
 
 	func _draw() -> void:
-		frame("THE BOARD", "%s picks a clue, then another.  %s turns to the case files.  %s closes.  Thoughts: %d of %d" % [Controls.key("use"), Controls.key("next"), Controls.key("back"), G.thoughts.size(), G.THOUGHTS.size()])
+		frame("THE BOARD", "%s picks a clue, then another.  %s turns the page.  %s closes.  Thoughts: %d of %d" % [Controls.key("use"), Controls.key("next"), Controls.key("back"), G.thoughts.size(), G.THOUGHTS.size()])
 		draw_rect(Rect2(area.position + Vector2(16, 54), Vector2(848, 388)), Color("8a6338").lerp(Color("c8a068"), glow_ * 0.5))
 		for i in 60:
 			draw_circle(area.position + Vector2(20 + fmod(i * 137.5, 838), 58 + fmod(i * 71.3, 380)), 2, Color(0, 0, 0, 0.12))

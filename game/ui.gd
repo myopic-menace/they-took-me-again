@@ -242,20 +242,7 @@ func _make_talk() -> void:
 	_face_root.position.y = 1000.0
 	_face_view.add_child(_face_root)
 	_face_view.add_child(c)
-	var e := Environment.new()
-	e.background_mode = Environment.BG_COLOR
-	e.background_color = Color("1d2628")
-	e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	e.ambient_light_color = Color("9ab0c0")
-	e.ambient_light_energy = 0.7
-	var we := WorldEnvironment.new()
-	we.environment = e
-	_face_view.add_child(we)
-	var s := DirectionalLight3D.new()
-	s.rotation_degrees = Vector3(-32, 60, 0)
-	s.light_color = Color("ffe4c0")
-	s.light_energy = 1.5
-	_face_view.add_child(s)
+	light_face(_face_view)
 	face = TextureRect.new()
 	face.texture = _face_view.get_texture()
 	face.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -293,6 +280,24 @@ func _make_talk() -> void:
 	talk_more.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	v.add_child(talk_more)
 	talk.visible = false
+
+
+## The light in the booth where faces have their picture taken.
+static func light_face(v: SubViewport) -> void:
+	var e := Environment.new()
+	e.background_mode = Environment.BG_COLOR
+	e.background_color = Color("1d2628")
+	e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	e.ambient_light_color = Color("9ab0c0")
+	e.ambient_light_energy = 0.7
+	var we := WorldEnvironment.new()
+	we.environment = e
+	v.add_child(we)
+	var s := DirectionalLight3D.new()
+	s.rotation_degrees = Vector3(-32, 60, 0)
+	s.light_color = Color("ffe4c0")
+	s.light_energy = 1.5
+	v.add_child(s)
 
 
 # ---------------------------------------------------------------- talking
