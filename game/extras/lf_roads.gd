@@ -53,6 +53,15 @@ static func _road(p: Place, i: int, k: int, along: bool) -> bool:
 	return p.underfoot(Vector3(i + 0.5, 0, k + 0.5) if along else Vector3(k + 0.5, 0, i + 0.5)) == ASPHALT
 
 
+## Out where the cars go.
+static func on_road(p: Place, at: Vector3) -> bool:
+	for r: Dictionary in net(p).rows:
+		if at.z > r.at and at.z < r.at + 4 and at.x >= r.a and at.x <= r.b: return true
+	for r: Dictionary in net(p).lanes:
+		if at.x > r.at and at.x < r.at + 4 and at.z >= r.a and at.z <= r.b: return true
+	return false
+
+
 ## The street a house is on: the first road to the south of it.
 static func street_of(p: Place, at: Vector3) -> Dictionary:
 	for r: Dictionary in net(p).rows:
