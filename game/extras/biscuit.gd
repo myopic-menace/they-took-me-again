@@ -8,6 +8,7 @@ extends RefCounted
 ##
 ## Extras.box("biscuit"): box (he's found it), dug {hour: 1}, d_<lot> (how much he's heard there), t_<who> (how much they've said)
 
+const OUT := Streets.STAGE > 0 # whether these two streets are in the game yet
 const ROW_B := 94.0
 const ROW_C := 122.0
 const SPOON := Vector2(66.0, 116.6)
@@ -16,7 +17,7 @@ const STONES := [7, 9, 11, 13, 15, 17, 19]
 const FIVE := 17
 const FAR := 42.0 # past here nobody's drawn, or moves
 
-const HATS := [["swingfedora", "The Swing Vote", "It's got a ballot in the band. It's not filled in. I'm keeping my OPTIONS open.", "won"]]
+const HATS := [["swingfedora", "The Swing Vote", "It's got a ballot in the band. It's not filled in. I'm keeping my OPTIONS open.", "won"]] if OUT else []
 const NAMES := {"Casserole Lady": "ffc890", "Census Man": "b8d0e8", "Biscuit Street Dale": "e8b878", "Custard Street Pam": "ffe28a"}
 const LOOKS := {
 	"Casserole Lady": {"skin": "e0ac8c", "hair": "a8a098", "hair_style": "bun", "top": "b86a5a", "pat": 16, "legs": "6a5a6a", "belly": 0.4, "tall": 0.93},
@@ -114,7 +115,7 @@ static var _reply: Array = [] # [how long till, what]
 static func box() -> Dictionary: return Extras.box("biscuit")
 static func num(k: String) -> int: return int(box().get(k, 0))
 static func u(id: String, name_: String, look: Variant = "", more := {}) -> Dictionary: return UpPlaces.u(id, name_, look, more)
-static func left() -> Array: return [["Custard Street's secret", num("box"), 1, "Pam on Custard Street has got a story about her grandad.", "South of the bowling, there are two more streets. One's got a SPOON."]]
+static func left() -> Array: return [["Custard Street's secret", num("box"), 1, "Pam on Custard Street has got a story about her grandad.", "South of the bowling, there are two more streets. One's got a SPOON."]] if OUT else []
 
 
 # ================================================================ the yards
@@ -321,7 +322,7 @@ static func _out(g: Game) -> bool: return G.hero == "Norb" and G.special == "" a
 
 
 static func people(p: Place) -> void:
-	if p.key != "pudding": return
+	if p.key != "pudding" or not OUT: return
 	if not _out(Game.me):
 		for who: String in LOOKS: p.drop(who)
 		return
@@ -391,26 +392,23 @@ static func hello(s: Story, who: String) -> bool:
 
 # ================================================================ through the doors
 
-## The shut ones, as they've been built: whoever's put a house there, it's the door on the street.
+## The shut ones. hs_lots.gd puts them there, and it's what answers when he knocks: this is what gets out by itself.
 static func _find(p: Place) -> void:
 	_in = p
 	_doors = {}
 	for id: String in HEARD:
-		var c := Streets.corner(id)
-		var r := Rect2(c.x, c.y, 14, 14.5)
-		for dd: Dictionary in p.doors:
-			if dd.edge.z == 0 and r.has_point(Vector2(dd.at.x, dd.at.z)) and (not _doors.has(id) or dd.at.z > _doors[id].at.z): _doors[id] = dd
+		if p.things.has("hs_k_" + id): _doors[id] = p.things["hs_k_" + id]
 
 
 static func tick(g: Game, dt: float) -> void:
-	if g.place == null or g.place.key != "pudding" or g.norb.position.z < 74.0: return
+	if not OUT or g.place == null or g.place.key != "pudding" or g.norb.position.z < 74.0: return
 	if not _reply.is_empty():
 		_reply[0] -= dt
 		if _reply[0] <= 0.0:
 			g.bark(_reply[1])
 			_reply = []
 	_rest -= dt
-	if _rest > 0.0 or g.robot or g.norb.talking > 0.0 or not g.guards.is_empty() or not _out(g): return
+	if _rest > 0.0 or g.busy > 0 or g.robot or g.norb.talking > 0.0 or not g.guards.is_empty() or not _out(g): return
 	_rest = 0.25
 	if _in != g.place: _find(g.place)
 	for who: String in PASSING:
@@ -427,14 +425,14 @@ static func tick(g: Game, dt: float) -> void:
 
 static func hear(g: Game, id: String) -> bool:
 	var dd: Dictionary = _doors[id]
-	if dd.lock == "" or not is_instance_valid(dd.leaf): return false # he can see for himself
+	if not is_instance_valid(dd.node): return false
 	if Hours.dark(g.hour):
-		g.bark((NIGHTS as Array).pick_random(), dd.leaf)
+		g.bark((NIGHTS as Array).pick_random(), dd.node)
 		return true
 	var l: Array = HEARD[id]
 	var n := num("d_" + id)
 	box()["d_" + id] = (n + 1) % l.size()
-	g.bark(l[n % l.size()], dd.leaf)
+	g.bark(l[n % l.size()], dd.node)
 	if MINDS[id][n % l.size()] != "": _reply = [3.4, MINDS[id][n % l.size()]]
 	return true
 
@@ -473,6 +471,9 @@ static func use(s: Story, id: String) -> bool:
 
 static func robot(g: Game) -> void:
 	var bad := func(t: String) -> void: push_error("ROBOT FAILED: Biscuit Street, " + t)
+	if not OUT:
+		print("ROBOT BISCUIT the street isn't there yet")
+		return
 	var s := g.story
 	await g.go("pudding", Vector3(66.0, 0, 110.0))
 	var p := g.place
@@ -481,10 +482,7 @@ static func robot(g: Game) -> void:
 		if not _doors.has(id): bad.call("%s hasn't got a door" % id)
 	if _doors.has("b1"):
 		for i in HEARD.b1.size():
-			var lock: String = _doors.b1.lock
-			_doors.b1.lock = "Shut."
 			if not hear(g, "b1"): bad.call("nothing's heard through a door")
-			_doors.b1.lock = lock
 	_reply = []
 	for who: String in LOOKS:
 		if not p.folk.has(who): bad.call("no " + who)
