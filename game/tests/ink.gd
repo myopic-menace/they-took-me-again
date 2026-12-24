@@ -125,7 +125,7 @@ static func look(root: Node, called: String) -> void:
 ## Every page has to shut when he goes back. Once for each: the rest of the time the robot's done with it when it's done.
 static func way_back(m_: Mini) -> void:
 	var n := name_of(m_)
-	if told.has("back " + n) or n.begins_with("Lair."): # the test there needs what he's arranged
+	if told.has("back " + n) or n.begins_with("Lair.") or n == "OnAir.Dial": # the test there needs what he's arranged
 		m_.robot = true
 		return
 	told["back " + n] = 1

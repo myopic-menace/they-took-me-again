@@ -537,7 +537,7 @@ class Book extends Mini:
 				text(r.position + Vector2(190, 28), "Nobody on the list fits. It was something else.", 20, col, Kit.hand)
 				continue
 			if who not in c.met:
-				text(r.position + Vector2(170, 28), "Haven't talked to them yet.", 20, Color(ink, 0.45), Kit.hand)
+				text(r.position + Vector2(170, 28), "Haven't talked to them yet.", 20, Color(ink, 0.7), Kit.hand)
 				continue
 			for k: String in x:
 				var v := int(c.signs[who][k])

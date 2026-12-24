@@ -631,7 +631,7 @@ class Notes extends Workshop.Paper:
 			draw_line(r.position + Vector2(0, 128), r.position + Vector2(264, 128), Color(0, 0, 0, 0.12), 2.0)
 			var j: Array = Spy.JOBS[k]
 			hand(r.position + Vector2(16, 38), Spy.TITLE[j[0]], 23, Color("8a2a2a"), 236)
-			hand(r.position + Vector2(16, 82), "With: %s" % Spy.GEAR[j[0]][0], 18, Color("4a4a5a"), 236)
+			hand(r.position + Vector2(16, 104), "With: %s" % Spy.GEAR[j[0]][0], 18, Color("4a4a5a"), 236)
 			hand(r.position + Vector2(16, 160), j[2], 20, INK, 236)
 			hand(r.position + Vector2(16, 334), "(%s)" % j[1], 18, Color("4a4a5a"), 236)
 			for q in 3: _star(r.position + Vector2(30 + q * 28, 362), 11.0, q < Spy.stars(k))

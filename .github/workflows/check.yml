@@ -64,7 +64,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/godot
-      - run: SHARD=${{ matrix.shard }}/3 tools/check_text.sh
+      - run: SHARD=${{ matrix.shard }}/3 DEAL=1 tools/check_text.sh
   check: # the one to wait for: green when everything above is
     needs: [robots, hands, words]
     if: always()

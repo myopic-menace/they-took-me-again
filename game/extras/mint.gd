@@ -631,7 +631,9 @@ static func card(m: Mini, at: Vector2, k: float, n: int, o := {}) -> void:
 		m.text(at + Vector2(15, 133 + i * 12.5) * k, STATS[i], roundi(11 * k), Color("4a4238"), Kit.ui)
 		if show.call(Vector2(112, 130 + i * 12.5)) or not o.has("lens"): m.text(at + Vector2(118, 133 + i * 12.5) * k, str(v), roundi(12 * k), Color("8a2f2a"), Kit.bold)
 		m.draw_rect(Rect2(at + Vector2(66, 126 + i * 12.5) * k, Vector2(minf(v, 9) * 5.0, 6) * k), edge.darkened(0.15))
-	m.draw_multiline_string(Kit.hand, at + Vector2(13, 173) * k, q[6], HORIZONTAL_ALIGNMENT_LEFT, 124 * k, roundi(9 * k), 2, Color("2a2420"))
+	var fit := roundi(9 * k)
+	while fit > 5 and Kit.hand.get_multiline_string_size(q[6], HORIZONTAL_ALIGNMENT_LEFT, 124 * k, fit).y > Kit.hand.get_height(fit) * 2.5: fit -= 1
+	m.draw_multiline_string(Kit.hand, at + Vector2(13, 173) * k, q[6], HORIZONTAL_ALIGNMENT_LEFT, 124 * k, fit, 2, Color("2a2420"))
 	# the small print, and the pudding
 	if show.call(Vector2(45, 198)):
 		m.text(at + Vector2(12, 201) * k, "%s  %s  %d/36" % [{"name": "GRUB & SONS"}.get(bad, "GRUBB & SONS"), {"year": "(C)1998"}.get(bad, "(C)1989"), n], roundi(7.5 * k), Color("1c1a1e"), Kit.ui)
@@ -1114,7 +1116,9 @@ class Duel extends Mini:
 			var on := i == at_ and stage_ < 2
 			Mint.card(self, spot(i).position - Vector2(0, 14 if on else 0), 0.76, hand[i])
 			if on: draw_rect(Rect2(spot(i).position - Vector2(3, 17), Vector2(120, 166)), UI.GREEN, false, 3)
-			if stage_ == 0 and call_ >= 0: middle(spot(i).position + Vector2(57, -22), str(value(hand[i], call_)), 24, UI.AMBER if on else UI.DIM, Kit.bold)
+			if stage_ == 0 and call_ >= 0:
+				draw_rect(Rect2(spot(i).position + Vector2(38, -44), Vector2(38, 28)), Color("14181a")) # the big card's behind the last one
+				middle(spot(i).position + Vector2(57, -22), str(value(hand[i], call_)), 24, UI.AMBER if on else UI.TEXT, Kit.bold)
 
 	const STATS_ := ["Dread", "Appetite", "Paperwork"]
 
