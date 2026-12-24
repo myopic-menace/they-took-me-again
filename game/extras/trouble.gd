@@ -102,7 +102,7 @@ static func tick(g: Game, dt: float) -> void:
 			return
 		_go(g, dt)
 		return
-	if g.robot or not free_(g): return
+	if g.robot or not free_(g) or Pace.hush(g.story): return
 	if not box().has("next"): box()["next"] = G.seconds + 70.0
 	if G.seconds < float(box().next) or g.ui.toasts.get_child_count() > 0: return
 	box()["next"] = G.seconds + randf_range(250.0, 420.0)
@@ -364,7 +364,7 @@ static func _go(g: Game, dt: float) -> void:
 				ev.say = 14.0
 				for w: String in g.place.folk:
 					if w in Astir.FOLK and g.place.folk[w].position.distance_to(me) < 7.0:
-						g.bark(["Who turned that OFF?", "I was in the middle of something.", "I can hear the fridge NOT humming."].pick_random(), g.place.folk[w])
+						g.bark(Fresh.of(["Who turned that OFF?", "I was in the middle of something.", "I can hear the fridge NOT humming."]), g.place.folk[w])
 						break
 			if ev.t > ev.limit: missed(g, "The power went out. The Sheriff hit the box with a shoe, and it came back on. He's kept the shoe.", "It's back on. I did that. With my MIND.")
 		"cow": _cow(g, dt, me)
@@ -375,7 +375,7 @@ static func _go(g: Game, dt: float) -> void:
 				ev.say = 4.5
 				ev.turn = not ev.get("turn", false)
 				var w: Person = g.place.folk.get(ev.q.a if ev.turn else ev.q.b)
-				if w and w.position.distance_to(me) < 14.0: g.bark(["And ANOTHER thing!", "Oh, that's RICH!", "I'm not shouting! THIS is shouting!", "Everybody KNOWS!", "Ask ANYBODY!", "Well, I NEVER!", "You always DO this!"].pick_random(), w)
+				if w and w.position.distance_to(me) < 14.0: g.bark(Fresh.of(["And ANOTHER thing!", "Oh, that's RICH!", "I'm not shouting! THIS is shouting!", "Everybody KNOWS!", "Ask ANYBODY!", "Well, I NEVER!", "You always DO this!"]), w)
 			if ev.t > ev.limit: missed(g, "%s and %s had it out, in the street. I had to get a second pen." % [ev.q.a, ev.q.b])
 
 
@@ -481,7 +481,7 @@ static func _cow(g: Game, dt: float, me: Vector3) -> void:
 		n.position.y = absf(sin(ev.t * 6.0)) * 0.03
 	if ev.with and ev.say <= 0.0 and ev.t > 6.0:
 		ev.say = 13.0
-		g.bark(["She says it's nice to get out. I'm PARAPHRASING.", "Slow down. She's reading a SIGN.", "People are looking. Let them LOOK. We look GOOD.", "She's telling me about the barn. It's all politics."].pick_random())
+		g.bark(Fresh.of(["She says it's nice to get out. I'm PARAPHRASING.", "Slow down. She's reading a SIGN.", "People are looking. Let them LOOK. We look GOOD.", "She's telling me about the barn. It's all politics."]))
 	if n.position.x < 6.5 and absf(n.position.z - 40.0) < 5.0:
 		Sound.play("moo")
 		return won(g, "", "She knows the way from here", "Gus says she does it for the walk. He says they ALL do it for the walk.")

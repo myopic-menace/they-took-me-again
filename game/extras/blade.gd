@@ -138,10 +138,10 @@ static func use(s: Story, id: String) -> bool:
 			G.save()
 		"bl_tv": await _television(s)
 		"bl_stand":
-			g.bark(["That melon hasn't blinked since Tuesday.", "One of them's a tomato. We don't talk about it. It's a long argument.", "I nodded at the pineapple. It didn't nod back. RESPECT.", "The grape's got a look about it."].pick_random())
+			g.bark(Fresh.of(["That melon hasn't blinked since Tuesday.", "One of them's a tomato. We don't talk about it. It's a long argument.", "I nodded at the pineapple. It didn't nod back. RESPECT.", "The grape's got a look about it."]))
 		"bl_dummy":
 			Sound.play("squeak", -6.0)
-			g.bark(["Mom's old dressmaking dummy. She's undefeated.", "I bowed. She didn't. That's how you know who's the master.", "She's a size eight. In COMBAT.", "I've apologized to her twice. It's called honor."].pick_random())
+			g.bark(Fresh.of(["Mom's old dressmaking dummy. She's undefeated.", "I bowed. She didn't. That's how you know who's the master.", "She's a size eight. In COMBAT.", "I've apologized to her twice. It's called honor."]))
 		_: return false
 	return true
 
@@ -313,7 +313,7 @@ static func _practice(s: Story) -> void:
 		if best(l[i][0]) > was:
 			g.bark("%d! That's a RECORD. It's not a big sport, but I'm winning it." % best(l[i][0]))
 		else:
-			g.bark(["The fruit had the sun behind it.", "I LET it win. That's called hospitality.", "Again. Tomorrow. When my arm's back."].pick_random())
+			g.bark(Fresh.of(["The fruit had the sun behind it.", "I LET it win. That's called hospitality.", "Again. Tomorrow. When my arm's back."]))
 		if rank() != old:
 			Sound.play("win")
 			g.ui.toast("New rank: " + rank(), "There's no certificate. He's making one.", Color("ffd27a"))
@@ -519,6 +519,10 @@ static func him(m: Mini, at: Vector2, tilt: float, blade: float, leg := false, k
 	m.draw_line(hand, hand + Vector2.from_angle(blade) * 96 * k, Color("e8eef4"), 5 * k)
 	m.draw_line(hand - Vector2.from_angle(blade) * 12 * k, hand + Vector2.from_angle(blade) * 8 * k, Color("8a2f36"), 8 * k)
 	m.draw_circle(at + up * 122, 19 * k, Color("6a4a34"))
+	m.draw_set_transform(at + up * 130, tilt, Vector2(k, k))
+	var his := Worn.on(m, Vector2(0, 4), 68)
+	m.draw_set_transform(Vector2.ZERO)
+	if his: return
 	m.draw_line(at + up * 130 - side * 34, at + up * 130 + side * 34, Color("1c1a20"), 8 * k)
 	m.draw_colored_polygon(PackedVector2Array([at + up * 130 - side * 20, at + up * 130 + side * 20, at + up * 154 + side * 15, at + up * 154 - side * 15]), Color("1c1a20"))
 	m.draw_line(at + up * 134 - side * 19, at + up * 134 + side * 19, Color("e8e4d8"), 5 * k)
@@ -611,7 +615,7 @@ class Slice extends Mini:
 		if hit.dir != w:
 			row = 0
 			Sound.play("bonk")
-			_say(NO.pick_random(), false)
+			_say(Fresh.of(NO), false)
 			bits.append({"p": where(hit), "v": Vector2(randf_range(-300, 300), -420), "r": 0.0, "w": 9.0, "half": 0, "kind": hit.kind, "ang": 0.0})
 			return
 		cut += 1
@@ -620,7 +624,7 @@ class Slice extends Mini:
 		Sound.play("snip", 0.0, 1.0 + minf(row, 10) * 0.04)
 		for h in [-1, 1]:
 			bits.append({"p": where(hit), "v": Vector2.from_angle(arm + h * PI / 2) * 210.0 + Vector2(0, -190), "r": 0.0, "w": 5.0 * h, "half": h, "kind": hit.kind, "ang": arm})
-		_say(YES.pick_random() if absf(clock - hit.at) < window() * 0.45 or row < 5 else "%d IN A ROW." % row, true)
+		_say(Fresh.of(YES) if absf(clock - hit.at) < window() * 0.45 or row < 5 else "%d IN A ROW." % row, true)
 
 	func _say(w: String, ok: bool) -> void:
 		said = w

@@ -768,8 +768,7 @@ class After extends Mini:
 		draw_colored_polygon(PackedVector2Array([at + Vector2(-78, 0), at + Vector2(-56, -110), at + Vector2(56, -110), at + Vector2(78, 0)]), coat)
 		draw_line(at + Vector2(0, -100), at + Vector2(0, 0), Color("1a1a20"), 3)
 		draw_circle(at + Vector2(0, -124), 34, Color("6a3e22")); draw_line(at + Vector2(0, -112), at + Vector2(3, -66), Color("6a3e22"), 15)
-		draw_colored_polygon(PackedVector2Array([at + Vector2(-60, -138), at + Vector2(60, -138), at + Vector2(48, -148), at + Vector2(-48, -148)]), Color("16161a"))
-		draw_rect(Rect2(at + Vector2(-34, -182), Vector2(68, 38)), Color("1e1e24")); draw_rect(Rect2(at + Vector2(-34, -156), Vector2(68, 10)), Color("4a2a5a"))
+		if not Worn.on(self, at + Vector2(0, -138), 120): draw_colored_polygon(PackedVector2Array([at + Vector2(-60, -138), at + Vector2(60, -138), at + Vector2(48, -148), at + Vector2(-48, -148)]), Color("16161a")); draw_rect(Rect2(at + Vector2(-34, -182), Vector2(68, 38)), Color("1e1e24")); draw_rect(Rect2(at + Vector2(-34, -156), Vector2(68, 10)), Color("4a2a5a"))
 
 
 static func play(which: String) -> Mini:

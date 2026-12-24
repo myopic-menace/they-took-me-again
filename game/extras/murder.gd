@@ -252,7 +252,7 @@ func accuse(who: String, thing: String, why: int) -> void:
 	else:
 		o["run"] = 0
 		Sound.play("groan")
-		await talk([[who, "ME? I never TOUCHED him!"], [night.did, CAUGHT[night.did]], ["Mrs. Applegate", "It was %s all along! With %s!" % [night.did.replace("The ", "the "), THINGS[night.thing][0]]], ["Norb", ["I was CLOSE. I was in the right HOUSE.", "I knew that. I was testing the ROOM.", "It's always the one I didn't POINT at."].pick_random()]])
+		await talk([[who, "ME? I never TOUCHED him!"], [night.did, CAUGHT[night.did]], ["Mrs. Applegate", "It was %s all along! With %s!" % [night.did.replace("The ", "the "), THINGS[night.thing][0]]], ["Norb", Fresh.of(["I was CLOSE. I was in the right HOUSE.", "I knew that. I was testing the ROOM.", "It's always the one I didn't POINT at."])]])
 	Flyer.tell("murder", {"won": a, "n": (1 if a else 0) + (1 if a and b else 0) + (1 if a and c else 0), "tens": minutes()})
 	night = {}
 	G.save()
@@ -482,13 +482,13 @@ static func hello(st: Story, who: String) -> bool:
 		"Lester": await c.talk([[["Lester", "Don't tell me. Tell me AFTER. I've got it down to two."]], [["Lester", "I do my own falling, you know."], ["Norb", "I've SEEN it. It's got a real thud."]], [["Lester", "I heard the whole thing last week. Through the sheet. It was the FISH."]]][n % 3])
 		_:
 			if not WHO.has(who): return false
-			await c.talk([[who, MANNER[who]], [who, ["I didn't do it. It hasn't HAPPENED yet.", "I might do it tonight. We draw straws.", "I've done it four times. Never the same way twice."].pick_random()]])
+			await c.talk([[who, MANNER[who]], [who, Fresh.of(["I didn't do it. It hasn't HAPPENED yet.", "I might do it tonight. We draw straws.", "I've done it four times. Never the same way twice."])]])
 	return true
 
 
 ## Telling the dead man.
 func over() -> void:
-	await talk([["Lester", ["Well? WELL? Who was it?", "I'm dying to know. That's... I'm sorry. I say it every week."].pick_random()], ["Norb", "Sit DOWN, Lester. It starts with a footprint."], ["Lester", ["*gasp*", "In the FLOUR?", "Not the FISH."].pick_random()]])
+	await talk([["Lester", Fresh.of(["Well? WELL? Who was it?", "I'm dying to know. That's... I'm sorry. I say it every week."])], ["Norb", "Sit DOWN, Lester. It starts with a footprint."], ["Lester", Fresh.of(["*gasp*", "In the FLOUR?", "Not the FISH."])]])
 
 
 # ================================================================ how it goes

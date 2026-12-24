@@ -568,7 +568,7 @@ class Swallow extends Mini:
 		var j := Vector2(randf_range(-1, 1), randf_range(-1, 1)) * urge * 6.0
 		var skin := Color("ecc4aa").lerp(Color("e8584a") if urge > 1.0 - air else Color("9a7ad0"), hot * 0.8)
 		draw_circle(p + Vector2(0, 130), 84, Color("2b2a30")); draw_circle(p + j, 62 + hot * 8, skin); draw_circle(p + j + Vector2(0, 46), 42, Color("6a4a2c")); draw_circle(p + j + Vector2(0, 26), 42, skin)
-		draw_rect(Rect2(p + j + Vector2(-92, -56), Vector2(184, 14)), Color("2a2830")); draw_rect(Rect2(p + j + Vector2(-50, -108 - urge * 12), Vector2(100, 54)), Color("2a2830"))
+		if not Worn.on(self, p + j + Vector2(0, -42), 184): draw_rect(Rect2(p + j + Vector2(-92, -56), Vector2(184, 14)), Color("2a2830")); draw_rect(Rect2(p + j + Vector2(-50, -108 - urge * 12), Vector2(100, 54)), Color("2a2830"))
 		for sx: float in [-1.0, 1.0]:
 			draw_circle(p + j + Vector2(sx * 24, -10), 17, Color("20202a")); draw_circle(p + j + Vector2(sx * 24, -10), 14, Color.WHITE); draw_circle(p + j + Vector2(sx * 24 - 6, -10), 5, Color.BLACK)
 		if burst > 0.0: draw_circle(p + j + Vector2(0, 32), 19, Color("5a1a20"))

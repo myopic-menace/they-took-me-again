@@ -40,7 +40,7 @@ static func free_(g: Game) -> bool:
 static func tick(g: Game, _dt: float) -> void:
 	if not on.is_empty() or g.robot or not ready(): return
 	if not box().has("next") or float(box().next) > G.seconds + 4000.0: box()["next"] = G.seconds + FIRST # or the clock's been started over
-	if G.seconds >= float(box().next) and free_(g): start(g)
+	if G.seconds >= float(box().next) and free_(g) and not Pace.hush(g.story): start(g)
 
 
 ## Half a street of them, and enough coffee.
@@ -72,7 +72,7 @@ static func start(g: Game) -> void:
 	g.place._mark_paths()
 	Sound.play("alert", -8.0)
 	Sound.music("decaf")
-	g.bark("They've gone. They're all ASLEEP. Standing UP." if nth == 0 else ["Not AGAIN.", "They're leaning. I can see them LEANING.", "I've got a flask for this."].pick_random())
+	g.bark("They've gone. They're all ASLEEP. Standing UP." if nth == 0 else Fresh.of(["Not AGAIN.", "They're leaning. I can see them LEANING.", "I've got a flask for this."]))
 	g.ui.toast("Half the street's nodded off", "%s %s throws coffee, in the face. Or walk away. They'll be all right." % [WHY[nth % WHY.size()], Controls.key("lecture")], Color("ffb070"))
 	box()["times"] = nth + 1
 

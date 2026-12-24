@@ -139,25 +139,36 @@ const TALKS := {
 
 ## Said in passing, when he is close.
 const PASSING := {
-	"Jogging Man": ["On your left!", "Is it behind me? Don't tell me!"],
-	"Lady With A Leash": ["Duchess, heel.", "Don't jump up, Duchess. He's shy."],
-	"Paperboy": ["Extra! Extra! Not much!", "Mind your windows!"],
-	"Some Kid": ["Why?", "But WHY, though?", "What's that? What's THAT?", "Where are we going?"],
-	"One Peterson": ["Morning.", "Have you seen my brother?"],
-	"The Other Peterson": ["Morning.", "You've met my brother."],
-	"Man With A Ladder": ["Mind your head.", "Ladder coming through."],
-	"Big Lorraine": ["Ten four, hat.", "Eleven gears. I use six."],
-	"Bev": ["Nine hundred and one!", "Swing those arms, Lorna!"],
-	"Lorna": ["Pretzel lap!", "I'm right behind you, Bev!"],
-	"Birdwatcher": ["Shh!", "It's reloading.", "Don't look at it. LOG it."],
-	"Stargazer": ["Deep, man. It's all so deep.", "That's a worm. ...That's another worm."],
-	"Lost Dad": ["Kids? KIDS?", "Has anyone lost a pumpkin?"],
-	"Clown On A Break": ["Honk. There. That's your lot.", "The flower's off duty as well."],
-	"Goldfish Winner": ["Kenneth says hi.", "He's remembering something."],
-	"Balloon Lady": ["Balloons! Get your balloons off me!", "I'm a hundred and forty pounds, sir. TODAY."],
-	"Tour Guide": ["KEEP UP, PLEASE. HOLD A TENTACLE.", "ON YOUR RIGHT: THE SAME WALL."],
-	"Late Vleem": ["LATE LATE LATE.", "MOVE, PLEASE. I AM VERY BEHIND."],
-	"Definitely A Human": ["HA HA. TAXES.", "I MUST GO HOME TO MY WIFE AND MY LAWN."],
+	"Jogging Man": ["On your left!", "Is it behind me? Don't tell me!", "Four thousand and one! Four thousand and two!", "I've got a second wind! It's a different wind!", "Love the hat! Can't stop!", "Which way did I come from?", "These are new shoes! They're FAST!", "If I stop, I'll have to go home!"],
+	"Lady With A Leash": ["Duchess, heel.", "Don't jump up, Duchess. He's shy.", "She's only sniffing, dear.", "Duchess, leave the squirrel. He's got a family.", "Somebody wants a biscuit.", "Sit. ...Good girl. Did you see that?", "She's pulling today. It's the weather.", "Not on the lawn, Duchess. We've been written to."],
+	"Paperboy": ["Extra! Extra! Not much!", "Mind your windows!", "Read all about it! It's short!", "Sports! Somebody lost!", "I'm four houses behind. Since Tuesday.", "Coupons on page two! Page two's all coupons!", "Weather: some!", "I had a paper for you. It's on your roof."],
+	"Some Kid": ["Why?", "But WHY, though?", "What's that? What's THAT?", "Where are we going?", "Do you know any spies?", "I can hold my breath for a whole street.", "Is it a big secret, or a little one?", "My mom says hi. She doesn't. But she WOULD."],
+	"One Peterson": ["Morning.", "Have you seen my brother?", "If he asks, I was never here.", "He's borrowed my rake. Again.", "Nice day. He'll say it isn't.", "People keep waving at me. It's him they know.", "I'm the one with the hedge.", "We flipped a coin for this side of the street."],
+	"The Other Peterson": ["Morning.", "You've met my brother.", "It was always MY rake.", "I'm the one WITHOUT the hedge.", "Don't tell him you saw me smile.", "I had this walk first.", "Somebody waved at me. I waved back. No idea.", "Nice day. He won't have noticed."],
+	"Man With A Ladder": ["Mind your head.", "Ladder coming through.", "It's lighter on the way back.", "Which way's up? No, don't tell me.", "It's got nine rungs. I've met one of them.", "Don't walk under it. It gets nervous.", "Can't wave. I've only got two hands."],
+	"Big Lorraine": ["Ten four, hat.", "Eleven gears. I use six.", "Coffee's fresh. It WAS fresh.", "That's my rig. Don't lean on her, she leans back.", "Two hundred miles by supper. Or I could have supper.", "Watch your toes. She's got eighteen wheels.", "I've got a bobblehead who looks like you."],
+	"Bev": ["Nine hundred and one!", "Swing those arms, Lorna!", "On your right, hon! No, your OTHER right!", "I can smell the finish line! It's cinnamon!", "She's gaining! Don't tell her she's gaining!", "Look at that floor! Not a BUMP in it!"],
+	"Lorna": ["Pretzel lap!", "I'm right behind you, Bev!", "She cuts the corner by the fountain. I've got it written down.", "My step counter's asked if I'm all right.", "That's a lap. That's a REAL lap.", "Lift your knees, Bev!"],
+	"Birdwatcher": ["Shh!", "It's reloading.", "Don't look at it. LOG it.", "That's the third time that one's gone past.", "Two short, one long. It's calling it IN.", "You've scared off a wren. Or it's changing shifts."],
+	"Stargazer": ["Deep, man. It's all so deep.", "That's a worm. ...That's another worm.", "There's an ant down here with PLANS.", "You're standing on the good part.", "Grass is just the ground's hair, man.", "Whoa. Gravel."],
+	"Lost Dad": ["Kids? KIDS?", "Has anyone lost a pumpkin?", "I had a map. One of them's got the map.", "If you hear somebody asking for ten dollars, that's them.", "I've been past that goat three times. He KNOWS.", "I said five minutes. That was at noon."],
+	"Clown On A Break": ["Honk. There. That's your lot.", "The flower's off duty as well.", "These shoes were a mistake. In 1998.", "Don't make me juggle.", "I used to be in insurance. THAT was funny.", "Somebody's sitting on my nose. Not this one. The good one."],
+	"Goldfish Winner": ["Kenneth says hi.", "He's remembering something.", "Don't tap the bag. He's thinking.", "Kenneth likes your hat. He'd like one.", "He's been all the way around. He says it's nice there.", "Shh. He's doing his numbers."],
+	"Balloon Lady": ["Balloons! Get your balloons off me!", "I'm a hundred and forty pounds, sir. TODAY.", "Don't let the red one hear you.", "If the wind gets up, tell my sister.", "Buy two, sir! I'd like to feel my heels!", "I can see the parking lot from here. I shouldn't."],
+	"Tour Guide": ["KEEP UP, PLEASE. HOLD A TENTACLE.", "ON YOUR RIGHT: THE SAME WALL.", "NO QUESTIONS UNTIL THE QUESTION AREA.", "THIS WAY TO THE OTHER WAY.", "PLEASE DO NOT FEED THE GUIDE. UNLESS IT IS SOUP.", "WE HAVE LOST GARY. WE LOSE GARY EVERY TOUR."],
+	"Late Vleem": ["LATE LATE LATE.", "MOVE, PLEASE. I AM VERY BEHIND.", "THE MEETING WAS YESTERDAY. I CAN STILL MAKE IT.", "I HAVE THREE WATCHES. THEY DISAGREE.", "IF ANYONE ASKS, I WAS HERE AT NINE.", "NO TIME. I LEFT IT ON THE BUS."],
+	"Definitely A Human": ["HA HA. TAXES.", "I MUST GO HOME TO MY WIFE AND MY LAWN.", "I SLEPT EIGHT HOURS. IN A ROW. LYING DOWN.", "WHAT A NICE DAY TO HAVE ELBOWS.", "I ENJOY SPORTS. MY TEAM IS THE BLUE ONE.", "EXCUSE ME WHILE I BLINK."],
+}
+
+## And once, by whoever's nearest, in the minutes after he's closed a case.
+const HEARD := {
+	"Jogging Man": ["I heard you cracked it! I heard it while PASSING!", "Good work! Can't clap! Need my arms!"],
+	"Lady With A Leash": ["Duchess heard you solved it. She hears everything.", "Well done, dear. Duchess would shake your hand."],
+	"Paperboy": ["You're in the paper, mister! Page one! There's a page one!", "Case closed! I've got forty of these to throw!"],
+	"Some Kid": ["You solved it! Did you use a magnifying glass?", "Can I help with the next one? I've got a flashlight."],
+	"One Peterson": ["Heard you closed one. My brother'll say he knew."],
+	"The Other Peterson": ["Heard you closed one. I knew."],
+	"Man With A Ladder": ["Heard you got to the bottom of it. That's where I like it."],
 }
 
 ## Things with no explanation. [id, name, words, where it can happen]
@@ -206,6 +217,8 @@ var crew: Array = [] # {p, path, wait, bark, say}
 var cars: Array = []
 var beasts: Array = []
 var next := 75.0
+var _closed := 0 # how many cases he'd closed when somebody last said something about it
+var _closed_in := -1 # and which sitting that was
 var frozen := 0.0
 var going := false # something odd is happening
 var _bits: Array = [] # what it left lying about
@@ -213,6 +226,9 @@ var _bits: Array = [] # what it left lying about
 
 ## Everyone is put out again whenever the place is peopled.
 func fill() -> void:
+	if _closed_in != g._sitting or _closed > Cases.closed(): # another save, or another day
+		_closed_in = g._sitting
+		_closed = Cases.closed()
 	var off: bool = G.hero != "Norb" or g.place == null or g.story.now.get("no_cases", false)
 	var same := place == g.place and place != null and not off
 	var were := {}
@@ -335,7 +351,7 @@ func tick(dt: float) -> void:
 			_drive(c, dt, me)
 		for b: Dictionary in beasts:
 			_live(b, dt, me)
-	if g.busy > 0 or g.robot or going or not g.guards.is_empty() or g.story.now.has("tick"):
+	if g.tied() or g.robot or going or not g.guards.is_empty() or g.story.now.has("tick"):
 		return
 	next -= dt
 	if next <= 0.0 and (place.inside < 0 or not place.sky):
@@ -352,11 +368,11 @@ func _walk(c: Dictionary, dt: float, me: Vector3) -> void:
 	if g.busy > 0 and far < 2.4:
 		p.speed = 0.0
 		return
-	if far < 3.2 and c.said <= 0.0 and g.busy == 0 and PASSING.has(c.who) and not g.robot and g.guards.is_empty() and g.norb.talking <= 0.0:
+	if far < 3.2 and c.said <= 0.0 and not g.tied() and PASSING.has(c.who) and not g.robot and g.guards.is_empty() and g.norb.talking <= 0.0:
 		c.said = randf_range(14.0, 30.0)
-		var l: Array = PASSING[c.who]
-		var t: String = l[randi() % l.size()]
-		g.bark(t, p)
+		var just := Cases.closed() > _closed and HEARD.has(c.who)
+		if just: _closed = Cases.closed()
+		g.bark(Fresh.of((HEARD if just else PASSING)[c.who]), p)
 		if c.w.get("follows", false):
 			c.with = 18.0
 	if c.w.speed == 0.0:
