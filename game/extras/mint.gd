@@ -826,7 +826,7 @@ class Binder extends Mini:
 	func _draw() -> void:
 		var pick := o.has("pick")
 		frame("PICK YOUR FIVE" if pick else "THE BINDER: %d of %d" % [Mint.found(), Mint.CARDS.size()], "[%s] [%s]: turn the page. %s: %s. %s: %s" % [Controls.key("prev"), Controls.key("next"), Controls.key("use"), "in or out" if pick else "gold edge (it takes 3 spares)", Controls.key("back"), "done" if pick else "close it"])
-		if pick: text(area.position + Vector2(596, 58), "%d of 5 cards, %d of %d points" % [five.size(), Mint.cost(five), Mint.MOST], 21, UI.AMBER, Kit.bold)
+		if pick: text(area.position + Vector2(596, 62), "%d of 5 cards, %d of %d points" % [five.size(), Mint.cost(five), Mint.MOST], 21, UI.AMBER, Kit.bold)
 		elif Mint.spare() > 0: text(area.position + Vector2(596, 58), "Spares: %d. Gold: %d" % [Mint.spare(), Mint.sub("gilt").size()], 21, UI.AMBER, Kit.bold)
 		if said != "": middle(area.position + Vector2(300, 470), said, 21, UI.AMBER, Kit.hand)
 		for i in 12:
@@ -925,9 +925,9 @@ class Loupe extends Mini:
 		text(g + Vector2(18, 68), "On a REAL one:", 21, Color("3a342c"), Kit.bold)
 		var i := 0
 		for k: String in TELLS:
-			text(g + Vector2(18, 108 + i * 38), "- " + TELLS[k][0], 21, Color("3a342c"))
+			text(g + Vector2(18, 108 + i * 38), "- " + TELLS[k][0], fit(Kit.ui, "- " + TELLS[k][0], 21, 346), Color("3a342c"))
 			i += 1
-		text(g + Vector2(18, 304), "The small print only shows through the glass.", 17, Color("7a7260"))
+		text(g + Vector2(18, 304), "The small print only shows through the glass.", fit(Kit.ui, "The small print only shows through the glass.", 17, 346), Color("7a7260"))
 		for j in 2:
 			var on := asking and at_ == j
 			draw_rect(button(j), Color("24352d") if on else Color("1b1e20"))
@@ -1096,7 +1096,7 @@ class Duel extends Mini:
 			for i in them.size():
 				var n: int = them[i]
 				var called: bool = stage_ < 2 and not _lead.is_empty() and not turn and n == _lead[0]
-				text(area.position + Vector2(24, 160 + i * 26), Mint.CARDS[n - 1][0], 18 if (Mint.CARDS[n - 1][0] as String).length() < 21 else 14, UI.AMBER if called else UI.TEXT)
+				text(area.position + Vector2(24, 160 + i * 26), Mint.CARDS[n - 1][0], fit(Kit.ui, Mint.CARDS[n - 1][0], 18 if (Mint.CARDS[n - 1][0] as String).length() < 21 else 14, 180), UI.AMBER if called else UI.TEXT)
 				for j in 3: text(area.position + Vector2(212 + j * 34, 160 + i * 26), str(value(n, j)), 19, UI.AMBER if called else UI.TEXT, Kit.bold)
 		else: for i in them.size(): Mint.back(self, area.position + Vector2(24 + i * 26, 130), 0.5)
 		if stage_ == 2:
@@ -1114,7 +1114,8 @@ class Duel extends Mini:
 		else:
 			middle(area.position + Vector2(480, 150), "%s calls" % o.who if call_ >= 0 else "Your call.", 26, UI.DIM)
 			if call_ >= 0: middle(area.position + Vector2(480, 204), STATS_[call_].to_upper() + "!", 48, UI.AMBER, Kit.title)
-			middle(area.position + Vector2(480, 246), "Answer it. Or throw away your worst one." if call_ >= 0 else "Lead with something they can't beat.", 21, UI.DIM)
+			var asks := "Answer it. Or throw away your worst one." if call_ >= 0 else "Lead with something they can't beat."
+			middle(area.position + Vector2(480, 246), asks, fit(Kit.ui, asks, 21, 380), UI.DIM)
 		if stage_ < 2 and at_ < hand.size(): Mint.card(self, area.position + Vector2(676, 52), 1.2, hand[at_]) # big enough to read
 		for i in hand.size():
 			var on := i == at_ and stage_ < 2

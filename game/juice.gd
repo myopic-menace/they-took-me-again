@@ -124,13 +124,13 @@ func _draw() -> void:
 		var k := 1.0 - pow(1.0 - minf(said_t / 0.22, 1.0), 3.0)
 		var px := 27
 		var w := maxf(300.0, Kit.title.get_string_size(said, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x + 56 + (Kit.bold.get_string_size(under, HORIZONTAL_ALIGNMENT_LEFT, -1, 19).x + 26 if under != "" else 0.0)) * k
-		var r := Rect2(m.area.get_center().x - w / 2, m.area.position.y - 32, w, 40)
+		var r := Rect2(m.area.get_center().x - w / 2, m.area.position.y - 25, w, 38)
 		draw_rect(r.grow(3), Color(0.04, 0.04, 0.05))
 		draw_rect(r, UI.AMBER)
 		if k > 0.95:
 			var x := r.position.x + 28
-			draw_string(Kit.title, Vector2(x, r.end.y - 10), said, HORIZONTAL_ALIGNMENT_LEFT, -1, px, Color("1c1814"))
-			if under != "": draw_string(Kit.bold, Vector2(r.end.x - 24 - Kit.bold.get_string_size(under, HORIZONTAL_ALIGNMENT_LEFT, -1, 19).x, r.end.y - 13), under, HORIZONTAL_ALIGNMENT_LEFT, -1, 19, Color("8a2f26"))
+			draw_string(Kit.title, Vector2(x, r.end.y - 9), said, HORIZONTAL_ALIGNMENT_LEFT, -1, px, Color("1c1814"))
+			if under != "": draw_string(Kit.bold, Vector2(r.end.x - 24 - Kit.bold.get_string_size(under, HORIZONTAL_ALIGNMENT_LEFT, -1, 19).x, r.end.y - 12), under, HORIZONTAL_ALIGNMENT_LEFT, -1, 19, Color("8a2f26"))
 
 
 # ================================================================ how he's done before

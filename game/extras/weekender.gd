@@ -329,11 +329,11 @@ class Hat extends Mini:
 			draw_rect(r, Color("f0e8d4")); draw_rect(r, UI.AMBER if on else Color("8a8070"), false, 5 if on else 2)
 			draw_rect(Rect2(r.position, Vector2(160, 34)), Color(tk[1])); middle(r.position + Vector2(80, 25), tk[0], 20, Color("20201c"), Kit.bold)
 			middle(r.position + Vector2(80, 72), str(i + 1), 30, Color("7a6c54"), Kit.title)
-			draw_multiline_string(Kit.bold, r.position + Vector2(10, 108), e.name, HORIZONTAL_ALIGNMENT_CENTER, 140, 23, 3, Color("20201c"))
+			draw_multiline_string(Kit.bold, r.position + Vector2(10, 108), e.name, HORIZONTAL_ALIGNMENT_CENTER, 140, fit(Kit.bold, e.name, 23, 140, 66), 3, Color("20201c"))
 			var w: Array = TWISTS[e.twist]
 			if e.twist != "":
-				draw_rect(Rect2(r.position + Vector2(8, 172), Vector2(144, 28)), Color("c83a32")); middle(r.position + Vector2(80, 193), w[0], 19, Color("fff4e0"), Kit.bold)
-				draw_multiline_string(Kit.hand, r.position + Vector2(10, 220), w[1], HORIZONTAL_ALIGNMENT_CENTER, 140, 16, 3, Color("5a4a40"))
+				draw_rect(Rect2(r.position + Vector2(8, 172), Vector2(144, 28)), Color("c83a32")); middle(r.position + Vector2(80, 193), w[0], fit(Kit.bold, w[0], 19, 138), Color("fff4e0"), Kit.bold)
+				draw_multiline_string(Kit.hand, r.position + Vector2(10, 220), w[1], HORIZONTAL_ALIGNMENT_CENTER, 140, fit(Kit.hand, w[1], 16, 140, 72), 3, Color("5a4a40"))
 			if on:
 				draw_circle(r.position + Vector2(146, 50), 25, UI.AMBER); middle(r.position + Vector2(146, 59), "x2", 24, Color("20201c"), Kit.title)
 		var e: Dictionary = o.five[at_]

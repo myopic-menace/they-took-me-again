@@ -330,7 +330,8 @@ class Catch extends Mini:
 		text(at + Vector2(570, 40), "%d of %d tenders   %d s" % [got, need(), maxi(0, ceili(left))], 28, UI.AMBER, Kit.bold)
 		if left < 8.0 and left > 6.0: shout(at + Vector2(440, 130), "DINNER RUSH!", 40, UI.AMBER, Kit.title)
 		if said_t > 0.0:
-			shout(p + Vector2(0, -60), said, 28, UI.TEXT, Kit.bold)
+			var half := Kit.bold.get_string_size(said, HORIZONTAL_ALIGNMENT_LEFT, -1, 28).x / 2 + 16.0
+			shout(Vector2(clampf(p.x, at.x + half, at.x + 880 - half) if half < 440.0 else at.x + 440, p.y - 60), said, 28, UI.TEXT, Kit.bold)
 
 
 # ================================================================ the lids
