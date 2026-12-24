@@ -5,7 +5,8 @@ class_name Kitchen
 # ================================================================ the dip
 class Dip extends Mini:
 	## Hold to lower the tender into the ranch. Let go when it's in up to the line. Too deep, and it belongs to the ranch now.
-	const WANT := 6
+	## o: title, want, sauce, color, words (a line for each one). Nothing's the ranch, six times.
+	var want := 6
 	var deep := 0.0 # 0 is out, 1 is gone
 	var line := 0.55
 	var held := false
@@ -16,6 +17,7 @@ class Dip extends Mini:
 	var said_t := 0.0
 
 	func begin() -> void:
+		want = o.get("want", 6)
 		line = randf_range(0.4, 0.75)
 
 	func step(dt: float) -> void:
@@ -30,7 +32,7 @@ class Dip extends Mini:
 					hold_t += dt
 					deep += dt * (0.34 + hold_t * 0.5 + marks.size() * 0.05) * Settings.by(0.75, 1.0)
 					if deep >= 1.0:
-						_mark(0, ["It's GONE. It belongs to the ranch now.", "I lost it. I lost a GOOD one.", "Tell its family it was delicious."].pick_random())
+						_mark(0, ["It's GONE. It belongs to the %s now." % str(o.get("sauce", "ranch")).to_lower(), "I lost it. I lost a GOOD one.", "Tell its family it was delicious."].pick_random())
 						state = "gone"
 						Sound.play("fizz", -4.0, 0.7)
 				elif held:
@@ -45,11 +47,11 @@ class Dip extends Mini:
 					deep = maxf(0.0, deep - dt * 1.4)
 				hold_t += dt
 				if said_t < 0.3 and not press:
-					if marks.size() >= WANT:
+					if marks.size() >= want:
 						var sum := 0
 						for m: int in marks: sum += m
 						Sound.play("win")
-						end(clampf(sum / 12.0, 0.0, 1.0), 0.6)
+						end(clampf(sum / (want * 2.0), 0.0, 1.0), 0.6)
 						return
 					state = "down"
 					deep = 0.0
@@ -62,8 +64,9 @@ class Dip extends Mini:
 		said_t = 1.7
 
 	func _draw() -> void:
-		frame("THE DIP", "Hold %s to lower it. Let go at the line." % Controls.key("use"))
+		frame(o.get("title", "THE DIP"), "Hold %s to lower it. Let go at the line." % Controls.key("use"))
 		var at := area.position
+		var sauce := Color(o.get("color", "f4f0e2"))
 		var cx := area.get_center().x
 		draw_rect(Rect2(at + Vector2(20, 56), Vector2(840, 420)), Color("2a2420"))
 		for i in 9: draw_rect(Rect2(at + Vector2(20 + i * 98, 56), Vector2(46, 420)), Color("2f2822"))
@@ -81,25 +84,28 @@ class Dip extends Mini:
 			for i in 3: draw_line(Vector2(cx - 60 - i * 9, ly), Vector2(cx - 54 - i * 9, ly), Color("ff5a4a"), 4)
 			if state == "up" and not marks.is_empty(): # what stuck
 				var wet: float = clampf(line * 176.0, 20, 176)
-				draw_rect(Rect2(cx - 30, y + 190 - wet, 60, wet - 14), Color("f4f0e2"))
-				draw_circle(Vector2(cx, y + 172), 30, Color("f4f0e2"))
+				draw_rect(Rect2(cx - 30, y + 190 - wet, 60, wet - 14), sauce)
+				draw_circle(Vector2(cx, y + 172), 30, sauce)
 			draw_circle(Vector2(cx + 6, y - 40), 24, Color("ecc4aa")) # his fingers
 			draw_circle(Vector2(cx - 22, y - 30), 14, Color("ecc4aa"))
-			draw_rect(Rect2(cx - 16, at.y + 56, 44, maxf(0.0, y - 60 - at.y)), Color("2b2a30"))
+			draw_rect(Rect2(cx - 16, at.y + 56, 44, maxf(0.0, y - 110 - at.y)), Color("2b2a30"))
+			draw_rect(Rect2(cx - 50, at.y + 24, 100, 32), Color("121416")) # his hand stops at the edge of the picture
 		# the pot, in front
 		draw_colored_polygon(PackedVector2Array([Vector2(cx - 150, top + 16), Vector2(cx + 150, top + 16), Vector2(cx + 120, top + 196), Vector2(cx - 120, top + 196)]), Color("5a7a9a"))
 		var wave := PackedVector2Array([Vector2(cx - 140, top + 66)])
 		for i in 15: wave.append(Vector2(cx - 140 + i * 20, top + 18 + sin(t * 3.0 + i) * (3 + hold_t * 3)))
 		wave.append(Vector2(cx + 140, top + 66))
-		draw_colored_polygon(wave, Color("f4f0e2"))
-		for i in 12: draw_circle(Vector2(cx - 120 + i * 21, top + 32 + (i * 7) % 22), 3, Color("5a9a4a"))
+		draw_colored_polygon(wave, sauce)
+		if not o.has("sauce"): # chives
+			for i in 12: draw_circle(Vector2(cx - 120 + i * 21, top + 32 + (i * 7) % 22), 3, Color("5a9a4a"))
 		draw_rect(Rect2(cx - 156, top + 60, 312, 14), Color("6a8aaa"))
-		middle(Vector2(cx, top + 142), "RANCH", 44, Color("f4f0e2"), Kit.title)
-		for i in WANT:
+		middle(Vector2(cx, top + 142), o.get("sauce", "RANCH"), 24 if o.has("sauce") else 44, Color("f4f0e2"), Kit.title)
+		for i in want:
 			var p := at + Vector2(60 + i * 40, 92)
 			draw_circle(p, 14, Color("1b1e20"))
 			if i < marks.size():
 				draw_circle(p, 12, [Color("a83a32"), Color("a8803a"), Color("7aa84a"), Color("8affc8")][marks[i]])
+		if o.has("words"): middle(at + Vector2(664, 98), o.words[clampi(marks.size() - (0 if state == "down" else 1), 0, o.words.size() - 1)], 20, UI.TEXT, Kit.hand)
 		if said_t > 0.0:
 			shout(Vector2(cx, at.y + 462), said, 28, UI.TEXT, Kit.bold)
 

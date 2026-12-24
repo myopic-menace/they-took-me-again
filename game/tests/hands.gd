@@ -725,6 +725,26 @@ func holding() -> void:
 		e.button_index = JOY_BUTTON_A
 		e.pressed = down
 		Input.parse_input_event(e)
+	run.call(Chores.play("mustard"))
+	for i in 3000:
+		var m := page() as Kitchen.Dip
+		if m == null or m.ended:
+			break
+		a.call(m.state == "down" and m.t > 0.5 and m.deep < m.line - 0.01)
+		await frames(1)
+	a.call(false)
+	await frames(60)
+	check(score[0] == 1.0, "the last tender takes three dips, score %s" % score[0])
+	run.call(Chores.play("dishes"))
+	for i in 6000:
+		var m := page() as Mini2.Stack
+		if m == null or m.ended:
+			break
+		if m.t > 1.0 and absf(m.x - m.top()[0]) < 8.0:
+			await press(JOY_BUTTON_A)
+		await frames(1)
+	await frames(90)
+	check(score[0] == 1.0, "nine dishes can be stacked, score %s" % score[0])
 	run.call(Mini2.Pairs.new({}))
 	await frames(60)
 	var pairs := page() as Mini2.Pairs
