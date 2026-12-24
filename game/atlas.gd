@@ -33,7 +33,10 @@ const NOTES := {
 
 
 static func notes(which: String) -> Array:
-	return NOTES.get(which, Extras.table("PLACES").get(which, {}).get("notes", []))
+	var l: Array = NOTES.get(which, Extras.table("PLACES").get(which, {}).get("notes", []))
+	return l if l.is_empty() else l + Bike.notes(which)
+
+
 ## Everywhere: [place, name, where on the page, how you get there]
 const WORLD := [
 	["basement", "My basement", Vector2(150, 330), "You're never far from it. In your heart."],

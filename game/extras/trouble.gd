@@ -91,7 +91,7 @@ static func _over() -> void:
 
 
 static func free_(g: Game) -> bool:
-	return G.hero == "Norb" and G.special == "" and Pace.open("trouble") and KINDS.has(g.place.key) and g.story.cases_open() and g.place.inside < 0 \
+	return not Bike.on and G.hero == "Norb" and G.special == "" and Pace.open("trouble") and KINDS.has(g.place.key) and g.story.cases_open() and g.place.inside < 0 \
 		and g.guards.is_empty() and not g.story.now.get("no_cases", false) and not g.story.now.has("tick") and not g.story.now.has("horde")
 
 
