@@ -97,6 +97,7 @@ func _ready() -> void:
 	await small_games()
 	await sneaking()
 	await photos()
+	await bus()
 	await saving()
 	await several()
 	await game_night()
@@ -663,6 +664,24 @@ func photos() -> void:
 	await there.call(Vector3(39.0, 0, 51.5))
 	check("duckpond" in G.photos, "the pond counts from the far side")
 	check("mailbox" in g.story.still_odd() and "pond" not in g.story.still_odd(), "a wrong one says what's left to try")
+
+
+## The bus says which stop he wants, and starts there.
+func bus() -> void:
+	await jump("bowl")
+	for q: Array in [["hill", "WPUD Hill"], ["lake", "Lake Disappointment"], ["mall", "Pudding Plaza"]]:
+		for c: Dictionary in Cases.LIST:
+			if Cases.could(c.id) and Cases.next(c.id).get("place", "") == q[0]: Track.pick(c.id)
+		g.story._bus()
+		for i in 40:
+			if g.ui._asking: break
+			await press(JOY_BUTTON_A)
+			await frames(4)
+		var there: String = g.ui._options[g.ui._choice] if g.ui._asking else ""
+		check(there.begins_with(q[1]) and "tracking" in there, "the bus points out the stop for %s: %s" % [G.follow, there])
+		g.ui._pick(g.ui._options.size() - 1)
+		await frames(10)
+	Track.pick(Track.STORY)
 
 
 func sneaking() -> void:
