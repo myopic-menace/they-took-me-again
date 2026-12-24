@@ -210,11 +210,11 @@ func _here() -> void:
 		mid = Vector2.ZERO
 		mid = paper.get_center() - spot(lerpf(place.x0 + w / 2, me.x, 0.8 if w + d < 200.0 else 1.0), lerpf(place.z0 + d / 2, me.z, 0.8 if w + d < 200.0 else 1.0))
 		if not opened and paper.size.x > 1.0: _open_at(paper, me)
-		var all := Sides.frame() if place.key == "pudding" else Vector3.ZERO
-		if all.z > 0.0: # what he's marked on it, all at once
-			k = all.z
+		var drawn := Sides.frame() if place.key == "pudding" else Vector3.ZERO
+		if drawn.z > 0.0: # what he's marked on it, all at once
+			k = drawn.z
 			mid = Vector2.ZERO
-			mid = paper.get_center() - spot(all.x, all.y)
+			mid = paper.get_center() - spot(drawn.x, drawn.y)
 		mid += look
 	quad(Rect2(place.x0, place.z0, w, d), Color("dccfae"))
 	if place.key == "bk_woods": Back.sketch(self) # only what he's walked on
