@@ -49,6 +49,14 @@ Never rename or reuse a step id, case id, flag, hat, prop or place. Start ids, f
 
 Nothing new may turn up all at once. `pace.gd` tells him about one thing at a time, when he's free and it's been quiet, with minutes in between, so don't call `toast` to say that a feature exists: put it in `NEWS`. `when` is a step of the main story, or how many closed cases do instead, whichever comes first. Before that `Pace.open("xx")` is false, so ask it in your `ready()`. Leave `when` out if you've got a rule of your own. `in` is the place he has to be in, `thing` is what has to be there to see, and `after` is `[box, key]`, something he has to have done. A save from before `pace.gd` has everything open, as it always did.
 
+**Not everything opens.** Plenty of buildings never do, and in one that does, he doesn't get to see all of it. `closed.gd` does both, in any place, between its rooms and `finish()`:
+
+- `Closed.area(p, "house id", Rect2i(x, z, w, d), {"door": [x, z, 0], "id": "xx_staff", "t": "STAFF", "says": ["A line.", "Another."]})` blacks out a part of a house. Put it to the north or the west of the room he's in, where the wall between is one he can see. With `"open": true` there's no wall, only the dark. It takes the tiles over, so don't make a room there yourself.
+- `Closed.building(p, "xx_id", Rect2i(x, z, w, d), {"c": "8a5a4a", "p": 2, "roof": "flat", "windows": [[x, z, 0, 4]], "doors": [[x, z, 0, "xx_door", {...}]]})` is a building nobody gets into. `"tall"` is how high its walls are, 2.6 if you don't say and 5 at most, because it hides what's behind it.
+- `Closed.door(p, "xx_door", x, z, 0, {...})` is a door on any wall, only for looking at. `"style"` is `steel` or `shutter`, `"bricked": true` is one that used to be a door, `"wide"` is how many tiles, and `"verb": "Knock"` with `"answer": [...]` is for when somebody's in.
+
+There's no key to any of them, and nobody mentions one: `tests/reach.gd` fails if a line does, if anything he's meant to use is in there, or if there's a way in. A door that does have a key is an entry in `keys.gd`, and has a padlock.
+
 A new case needs its clues written down, too: `"got": "A line"` on each stop, in his words, and `"tell": 1` on the case for which of them gives it away. They're on its page in The Files and beside the names when he has to say one, with a ring round that one after a wrong guess. Under 110 letters, and never the answer. The ones that were here before are in `clues.gd`. The Files put a case under Quick Cases, or under Long Episodes if a stop turns into a mission.
 
 A new case waits its turn too: put its id in `Pace.ORDER`, small ones between big ones. In a new game only a handful he hasn't touched are there at a time, and the next few have a marker.
