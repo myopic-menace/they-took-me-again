@@ -147,7 +147,7 @@ static func store(p: Place) -> void:
 	p.put("toilet", 36.4, 10.0, 0, {}, u("nw_loo", "A display toilet", "\"NOT CONNECTED.\" It's got a lot of signatures. It's got a lot of APOLOGIES."))
 	for q: Array in [[13.6, 15.4], [16.4, 20.4], [12.6, 25.2]]: p.put("bar", q[0], q[1], 0, {"w": 2.0, "c": "d8c8d0", "p": 0}, u("nw_perf%d" % int(q[1]), "Perfume", ["\"MIDNIGHT IN DAYTON.\" It's mostly bus.", "\"EAU DE BODKIN.\" It's lavender, and carpet.", "\"REGRET, FOR MEN.\" ...I'll take two."][int(q[0]) % 3]))
 	for q: Array in [[22.4, 20.8], [28.6, 25.6]]: p.put("shelf", q[0], q[1], 0, {"of": "boxes", "n": int(q[0])})
-	p.put("rowboat", 28.0, 19.8, 70, {}, u("nw_boat", "A rowboat", "It's marked down. It's been marked down since the RIVER went."))
+	p.put("rowboat", 28.8, 20.4, 70, {}, u("nw_boat", "A rowboat", "It's marked down. It's been marked down since the RIVER went."))
 	# ---- the back of the windows
 	p.put("workbench", 35.0, 19.0, 0, {}, u("nw_sewing", "A sewing table", "Pins. Chalk. A cup of tea, in a proper saucer. There's steam coming off it."))
 	p.put("mannequin", 38.4, 21.4, 270)
