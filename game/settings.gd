@@ -2,7 +2,7 @@ extends Node
 ## Choices the player makes about the game itself, kept between runs.
 signal changed
 const PATH := "user://settings.cfg"
-const KEPT := ["music", "sound", "pixels", "outlines", "level", "full", "claus", "decaf", "decaf_hard", "title", "speed", "reading", "run_on", "rumble", "near", "endless", "sits"]
+const KEPT := ["music", "sound", "pixels", "outlines", "level", "full", "claus", "decaf", "decaf_hard", "title", "speed", "reading", "run_on", "rumble", "near", "endless", "buttons", "last_save", "cards", "moved_in", "sits"]
 var music := 0.6
 var sound := 0.8
 var pixels := 2 # screen dots to one drawn dot, on an 800 line screen
@@ -17,6 +17,10 @@ var speed := 0 # pictures a second, at most. 0 is as many as it can. Fewer is ki
 var reading := 1 # how fast people talk: 0 unhurried, 1 as they do, 2 quick, 3 all at once
 var run_on := false # one press and he keeps running, till he stops
 var rumble := true
+var buttons := {} # what he has moved, see controls.gd
+var last_save := {} # which save of each game was played last, see saves.gd
+var cards := {} # and what goes with each save: a name, the best score
+var moved_in := false
 var near := 1.0 # how much closer or farther than usual he likes to look
 var endless := 0 # the most days of The Long Sit
 var sits := {} # and under each of the house rules

@@ -61,7 +61,8 @@ func _all() -> void:
 ## The main story, or the Christmas one.
 func tell(which: String) -> void:
 	G.special = which
-	G.path = Noel.PATH if which == "claus" else Decaf.PATH if which == "decaf" else G.PATH if which == "" else "user://%s.save" % which
+	var what := "story" if which == "" else which
+	G.path = Saves.file(what, Saves.at(what))
 	steps = []
 	_order = {}
 	if which == "claus":
@@ -626,6 +627,12 @@ func _case(k: String) -> void:
 			break
 		first = false
 		await say(by, c.wrong[i])
+		var then := await Otherwise.wrong(self, c)
+		if then == "told": break
+		if then == "back":
+			g.hush()
+			g.loose()
+			return
 	Sound.play("slam")
 	g.stage.shake = 0.35
 	g.loose()

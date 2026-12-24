@@ -108,6 +108,13 @@ static func rows(g: Game) -> Array:
 	return l
 
 
+## Games beside the story: [[key, "Name", what opens it, "a few words"]]. The key's what it's called in tale() and saves.gd.
+static func modes(g: Game) -> Array:
+	var l: Array = []
+	for f: GDScript in having("modes"): l += f.call("modes", g)
+	return l
+
+
 static func place(key: String, p: Place) -> void:
 	for f: GDScript in having("place"): f.call("place", key, p)
 

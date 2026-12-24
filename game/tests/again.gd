@@ -151,12 +151,26 @@ func _plus() -> void:
 	Plus._ask(g)
 	await _snap("plus_ask", 0.3)
 	for c in g.ui.over.get_children(): c.queue_free()
+	Otherwise.pick(g, func(_k: String) -> void: pass)
+	await _snap("plus_pick", 0.3)
+	for c in g.ui.over.get_children(): c.queue_free()
 	Plus.begin(G.saved())
 	G.extra.plus.said["_first"] = 1
 	G.flags["files"] = true
 	g._hover(Vector3.INF)
 	g.playing = true
 	g.story.jump("after")
+	await g.go("pudding", "diner", 45.0)
+	g.ui.fade(0.0, 0.0)
+	for k: String in ["hats", "goose"]:
+		G.extra.plus["way"] = k
+		await g.go("pudding", "square", 45.0)
+		g.ui.fade(0.0, 0.0)
+		for i in 60:
+			g.norb.position.x -= 0.05
+			await get_tree().process_frame
+		await _snap("plus_" + k, 1.0)
+	G.extra.plus["way"] = ""
 	await g.go("pudding", "diner", 45.0)
 	g.ui.fade(0.0, 0.0)
 	g.story._case("pie")
@@ -190,6 +204,10 @@ func _pages() -> void:
 	var l := Left.Page.new()
 	g.play(l)
 	await _snap("left", 0.6)
+	l.list = Left.all() # as it is once he's found some of everything
+	for q: Array in l.list: q[1] = maxi(q[1], ceili(q[2] * 0.4))
+	l.more = 0
+	await _snap("left_all", 0.3)
 	l.end()
 	await get_tree().create_timer(0.2).timeout
 	var f := Cases.Files.new()
@@ -201,3 +219,15 @@ func _pages() -> void:
 	await get_tree().create_timer(0.2).timeout
 	g.dress("pick", "bg_ranger")
 	await _snap("badges_hat", 1.0)
+	# front pages of a second time around, and an old day from the pile
+	Plus.begin({"owned": [], "choices": {}, "extra": {}})
+	G.flags["files"] = true
+	for id: String in ["contest", "star", "chain", "spook"]:
+		for k: String in Plus.MIXED: G.cases[k] = -1
+		var q := Post.Page.new()
+		g.play(q)
+		for i in q.all.size():
+			if q.all[i][0] == id: q.at_ = i
+		await _snap("post_" + id, 0.6)
+		q.end()
+		await get_tree().create_timer(0.2).timeout

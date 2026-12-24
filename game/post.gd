@@ -2,7 +2,7 @@ class_name Post
 ## SPOILERS. The Pudding Post: a front page for every case he closes, and one for each big night. The paper never quite
 ## gets it right. The pictures are his own (photos.gd), and the captions never match.
 
-const PRICE := ["35 CENTS", "35 CENTS, OR A GOOD STORY", "FREE IF YOU'RE IN IT", "35 CENTS. PLEASE."]
+const PRICE := ["35 CENTS", "35 CENTS, OR A PIE", "FREE IF YOU'RE IN IT", "35 CENTS. PLEASE."]
 
 ## What's in it, by case: the headline, the line under it, and the story.
 const TOWN := {

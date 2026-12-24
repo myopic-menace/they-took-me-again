@@ -54,7 +54,7 @@ const THOUGHTS := [
 ]
 const PATH := "user://save.json"
 
-var path := PATH # or the Christmas one
+var path := PATH # which file, see saves.gd
 var special := "" # a story of its own, told apart from the main one: "claus"
 var chapter := 0 # which chapter the story is in, 7 after the end
 var step := 0
@@ -152,39 +152,19 @@ func _read(from: String) -> Dictionary:
 
 
 ## The saved game. If that one's been damaged, the one before it.
-func saved() -> Dictionary:
+func saved(from := path) -> Dictionary:
 	for end: String in ["", ".new", ".bak"]:
-		var d := _read(path + end)
+		var d := _read(from + end)
 		if not d.is_empty():
 			return d
 	return {}
 
 
 ## Finished with it: the spares go too, or it would come back.
-func forget() -> void:
+func forget(which := path) -> void:
 	for end: String in ["", ".new", ".bak"]:
-		if FileAccess.file_exists(path + end):
-			DirAccess.remove_absolute(path + end)
-
-
-## Starting over puts the old game to one side, and this swaps the two.
-func put_by() -> void:
-	var d := saved()
-	if d.is_empty(): return
-	var f := FileAccess.open(path + ".old", FileAccess.WRITE)
-	if f != null: f.store_string(JSON.stringify(d))
-
-
-func old() -> Dictionary:
-	return _read(path + ".old")
-
-
-func swap_old() -> void:
-	var was := old()
-	if was.is_empty(): return
-	put_by()
-	var f := FileAccess.open(path, FileAccess.WRITE)
-	if f != null: f.store_string(JSON.stringify(was))
+		if FileAccess.file_exists(which + end):
+			DirAccess.remove_absolute(which + end)
 
 
 func restore() -> bool:

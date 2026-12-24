@@ -22,8 +22,11 @@ A script in `game/extras/` hooks itself in. There's no list to add it to. Give i
 | `const HATS := [["id", "Name", "His words", "won"]]` and `static func hat(which: String, m: Kit.Mesher, y: float) -> bool` | Hats, as in `loot.gd` and `person.gd`. Give one with `s._new_hat("id")` |
 | `const MEDALS := {"id": ["Name", "His words", "How to get it"]}` and `static func medal(id: String) -> bool` | Medals, and whether he has earned one |
 | `static func steps(s: Story) -> Array` | A mission's steps, marked `"aside": true`, as in `court.gd` |
-| `static func rows(g: Game) -> Array` | Rows for the title screen: `[["Words", func]]` |
+| `static func rows(g: Game) -> Array` | Rows for the title screen: `[["Words", func]]`. It's a short list: think twice |
+| `static func modes(g: Game) -> Array` | Games beside the story, on the More to play page: `[["key", "Name", what opens it, "a few words"]]`. The key is the one in `tale`. Each gets eight saves, a list of them, and names; `Saves.scored("key", n)` keeps the best |
 | `static func tale(which: String, s: Story) -> Array` | A game of its own, from a title row: the steps for `g.story.tell("yours")`, or nothing if it isn't yours. It gets its own save, `user://yours.save`. See `endless.gd` |
+| `static func left() -> Array` | Lines for "What's left to find", in the pause menu: `[["Raids", how many he's got, out of how many, "A nudge toward the next one", "Where to start, if he hasn't got any. No spoilers"]]`. Four words at most for the name, and one or two lines a file |
+| `const KEEPS := ["xx"]` | Boxes that come along when he starts the story again (plus.gd): collections and records, not story. Anything in them that's timed by `G.seconds` starts over with the clock |
 | `const NEWS := {"xx": {"when": ["card", 6], "in": "pudding", "thing": "xx_box", "say": ["Title", "A few words"], "c": "ffb070"}}` | The one notice that says it's there. See below |
 | `static func tick(g: Game, dt: float) -> void` | Every frame that he's free to walk. Keep it tiny |
 | `static func robot(g: Game) -> void` | A test. It runs as a part of `tools/play_through.sh`. `push_error("ROBOT FAILED ...")` if something's wrong |
