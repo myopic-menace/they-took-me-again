@@ -3,7 +3,7 @@ extends RefCounted
 ## City hall, the courthouse and its lockup, the fire station, the hospital, the bus station, the community center, the senior
 ## center, the power station, the water plant, four schools and a football field. What they look like is in cv_parts.gd.
 ##
-## CvTown.build(p, "hall", x, z) puts one down, grounds and all: (x, z) is the north west corner of its plot, and the south edge of the
+## street() puts them where the map wants them. CvTown.build(p, "hall", x, z) puts one down, grounds and all: (x, z) is the north west corner of its plot, and the south edge of the
 ## plot is the sidewalk. How big the plots are is CvTown.PLOTS. It goes before p.finish().
 ##
 ## Five of them have a room he can go into, with somebody in it, and opening hours. All the rest of those is closed off, and so are
@@ -23,7 +23,7 @@ const INFO := {
 	"hosp": {"name": "The hospital", "body": [1, 2, 26, 12], "c": "d4d6cc", "p": 14, "room": [5, 5, 10, 7], "floor": ["a8b8b4", 14], "paint": ["c0d0c8", 0], "doors": [9, 10], "door_c": "5a9a9a", "windows": [[6, 2], [12, 2]],
 		"who": {"Nurse Ginny": [8.0, 6.0, 0]}, "hours": [0, 24], "shut": ""},
 	"bus": {"name": "The bus station", "body": [1, 3, 22, 9], "c": "d8ccb0", "p": 14, "room": [3, 2, 12, 7], "floor": ["a89a88", 5], "paint": ["c8a878", 14], "doors": [8, 9], "door_c": "b04a3a", "windows": [[4, 3], [11, 3]],
-		"who": {"Hollis": [5.4, 3.0, 0]}, "hours": [5, 24], "shut": "\"TERMINAL.\" It's shut. It said that on the DOOR and I still came."},
+		"who": {"Virgil": [5.4, 3.0, 0]}, "hours": [5, 24], "shut": "\"TERMINAL.\" It's shut. It said that on the DOOR and I still came."},
 	"rec": {"name": "The Rec", "body": [1, 2, 22, 10], "c": "b8885c", "p": 2, "room": [1, 3, 10, 7], "floor": ["b0844e", 1], "paint": ["d0b888", 0], "doors": [5, 6], "door_c": "3a6a7a", "windows": [[2, 2], [8, 2]],
 		"who": {"Lucille": [8.6, 5.4, 330]}, "hours": [9, 21], "shut": "\"THE REC. BACK AT NINE.\" There's a kayak class in there somewhere. In the DARK."},
 	"old": {"name": "Golden Hours", "body": [1, 1, 11, 8], "c": "c8b8a8", "p": 9, "rc": "6a5a6a", "roof": "gable", "room": [0, 0, 11, 8], "floor": ["9a7a5a", 4], "paint": ["d0b0a0", 8], "doors": [5], "door_c": "7a5a8a", "windows": [[1, 3], [7, 3]],
@@ -32,11 +32,14 @@ const INFO := {
 	"water": {"name": "The water works", "body": [1, 1, 30, 10]}, "power": {"name": "Pudding Power & Light", "body": [1, 1, 29, 10]},
 	"elem": {"name": "Tapioca Elementary", "body": [1, 1, 32, 10]}, "mid": {"name": "Crumble Middle", "body": [1, 2, 26, 10]}, "high": {"name": "The high school", "body": [2, 1, 38, 12]}, "pre": {"name": "Little Dippers", "body": [1, 1, 11, 8]},
 }
-const NAMES := {"Roberta": "e8b878", "Nurse Ginny": "8ad8d0", "Hollis": "e8907a", "Lucille": "a8d878", "Morty": "a8b8e8", "Alma": "e8a8d0"}
+## Whose ground each is on, and how far along.
+const GROUND := {"hall": ["city_hall", 5], "hosp": ["hospital", 11], "court": ["courthouse", 8], "fire": ["fire", 2], "rec": ["community", 1], "old": ["senior", 1], "bus": ["buses", -10], "mid": ["middle", 16], "pre": ["preschool", 5],
+	"water": ["water", 8], "power": ["power", 9], "elem": ["elementary", 13], "high": ["high", 9]}
+const NAMES := {"Roberta": "e8b878", "Nurse Ginny": "8ad8d0", "Virgil": "e8907a", "Lucille": "a8d878", "Morty": "a8b8e8", "Alma": "e8a8d0"}
 const LOOKS := {
 	"Roberta": {"skin": "7a5038", "hair": "4a4448", "hair_style": "bun", "top": "8a5a3a", "pat": 4, "legs": "3a3634", "glasses": "c8a040", "tie": "e8dcc0", "tall": 0.95},
 	"Nurse Ginny": {"skin": "e0ac90", "hair": "b86a3a", "hair_style": "bun", "dress": "5a9a9a", "badge": true, "tall": 0.97},
-	"Hollis": {"skin": "c89070", "hair": "c8c4bc", "hair_style": "ring", "beard": "tache", "top": "8a3a34", "legs": "2a2c38", "tie": "2a2c38", "belly": 0.6, "hat": "cap", "hat_c": "8a3a34", "tall": 1.0},
+	"Virgil": {"skin": "c89070", "hair": "c8c4bc", "hair_style": "ring", "beard": "tache", "top": "8a3a34", "legs": "2a2c38", "tie": "2a2c38", "belly": 0.6, "hat": "cap", "hat_c": "8a3a34", "tall": 1.0},
 	"Lucille": {"skin": "8a5c40", "hair": "2a2224", "hair_style": "pony", "top": "4a8a6a", "print": "ffe08a", "legs": "3a4a6a", "shoes": "f0f0f0", "tall": 0.96},
 	"Morty": {"skin": "e6c0a6", "hair": "e0dcd6", "hair_style": "ring", "top": "5a6a9a", "pat": 16, "legs": "8a7a5a", "glasses": "3a3a44", "belly": 0.5, "tall": 0.93},
 	"Alma": {"skin": "c89a78", "hair": "e8e4e8", "hair_style": "curlers", "dress": "a85a8a", "pat": 4, "glasses": "e8c84a", "tall": 0.88}}
@@ -52,11 +55,11 @@ const TALK := {
 		[["Norb", "How long's the wait?"], ["Nurse Ginny", "Are you ill?"], ["Norb", "No."], ["Nurse Ginny", "Then it's very long."]],
 		[["Norb", "Do you get many people who've been TAKEN?"], ["Nurse Ginny", "Taken ill?"], ["Norb", "Taken UP."], ["Nurse Ginny", "We had a man fall off a roof."], ["Norb", "That's the wrong DIRECTION."]],
 		[["Nurse Ginny", "You're the boy who swallowed the radio dial."], ["Norb", "I was SIX. It was for the RECEPTION."], ["Nurse Ginny", "Your mother still brings us a pie on the day."]]],
-	"Hollis": [
-		[["Hollis", "Where to?"], ["Norb", "Where does it GO?"], ["Hollis", "Route 9."], ["Norb", "And from HERE?"], ["Hollis", "Oh, it doesn't stop here. You want the stop on Gravy Boulevard."], ["Norb", "Then what's THIS?"], ["Hollis", "This is the station."]],
-		[["Norb", "Those two buses never move."], ["Hollis", "Those are the spares."], ["Norb", "There's only ONE bus. You've got more SPARES than BUSES."], ["Hollis", "That's what makes it reliable."]],
-		[["Hollis", "Lost property's in the back. We've got eleven umbrellas and a left ski."], ["Norb", "Anybody ever come for the SKI?"], ["Hollis", "Fella came in with the right one. Said it wasn't his."]],
-		[["Hollis", "I drove the Number 9 for twenty two years. Then they gave me a chair."], ["Norb", "Do you miss it?"], ["Hollis", "I lean, on the corners."]]],
+	"Virgil": [
+		[["Virgil", "Where to?"], ["Norb", "Where does it GO?"], ["Virgil", "Route 9."], ["Norb", "And from HERE?"], ["Virgil", "Oh, it doesn't stop here. You want the stop on Gravy Boulevard."], ["Norb", "Then what's THIS?"], ["Virgil", "This is the station."]],
+		[["Norb", "Those two buses never move."], ["Virgil", "Those are the spares."], ["Norb", "There's only ONE bus. You've got more SPARES than BUSES."], ["Virgil", "That's what makes it reliable."]],
+		[["Virgil", "Lost property's in the back. We've got eleven umbrellas and a left ski."], ["Norb", "Anybody ever come for the SKI?"], ["Virgil", "Fella came in with the right one. Said it wasn't his."]],
+		[["Virgil", "I drove the Number 9 for twenty two years. Then they gave me a chair."], ["Norb", "Do you miss it?"], ["Virgil", "I lean, on the corners."]]],
 	"Lucille": [
 		[["Lucille", "Hi! Are you here for beginners' kayak?"], ["Norb", "There's no WATER."], ["Lucille", "That's what makes it beginners'."]],
 		[["Norb", "What have you got for somebody who doesn't like groups?"], ["Lucille", "There's a club for that. Tuesdays."], ["Norb", "How many people go?"], ["Lucille", "Nobody's ever turned up. It's going really well."]],
@@ -99,6 +102,7 @@ const SAYS := {
 	"cv_old_porch": ["Rocking chairs", 1.8, ["Two chairs. They're both still going. There's nobody IN them. ...They only just went in. It's FINE.", "You can see the whole street from here. This isn't a porch. This is a CONTROL ROOM."]],
 	"cv_water_gate": ["The water works", 2.6, ["Everything we drink goes round in there, very slowly, being LOOKED at. I drink soda. Nobody's looked at that at all.", "There's a sign. \"CLEAR ENOUGH.\" That's not a promise. That's a SHRUG.", "It's shut. It's always shut. If a door's never open, that's not a door. That's a wall with a HABIT."]],
 	"cv_power_gate": ["The power station", 2.6, ["It hums. It's a B flat. My refrigerator's a B flat. They're TALKING.", "\"DANGER OF DEATH.\" You can't argue with that. That's just LIFE, on a sign.", "Three chimneys. Only two of them smoke. So what's the third one FOR? It's for balance. They TOLD me that. They told me QUICKLY."]],
+	"cv_tower_gate": ["The other water tower", 2.6, ["There's TWO. That one's for the water. So what's in the one by the bowling?", "It's got \"SPARE\" on it. Nobody's that worried about WATER."]],
 	"cv_elem_gate": ["The elementary school", 2.4, ["I went here. It was bigger. EVERYTHING was bigger. I'm going to look at it from the sidewalk, like a normal person.", "They've put their pictures up in the windows. It's all suns. With FACES. They've noticed it too.", "It's shut to people my size. Quite right. I never liked it when somebody tall came in."]],
 	"cv_mid_gate": ["The middle school", 2.4, ["Three years. I ate lunch with the school bell. Next to it. We had an understanding.", "\"CRUMBLE MIDDLE.\" It's named after Mr. Crumble. It's also a DESCRIPTION.", "I'm not going in. There's nothing in there I left behind. There's a hat. They can KEEP it."]],
 	"cv_high_gate": ["The high school", 2.6, ["It's shut. It's been shut for years. Nobody's told the football team.", "\"CLOSED. GO SPOONS.\" It's the only school I know with no pupils and a MASCOT."]],
@@ -118,7 +122,7 @@ const FORMS := [
 const WAIT := 45.0 # seconds till his number's up
 const NEWS := {"civic": {"when": ["card", 8], "in": "pudding", "thing": "cv_hall_out", "say": ["City Hall", "It's got a dome and a waiting room. You can take a NUMBER. I've got some things I'd like to RAISE."], "c": "e8b878"}}
 const FACTS := ["Every city hall's got a clock on it, so that you know how long you've been WAITING.", "There's more water in a water tower than in a cloud. That's why the tower's on LEGS. A cloud's only got to hold a bit.", "Firemen used to have horses. When there was a fire, the horses knew the way. They KNEW. Before anybody TOLD them.",
-	"They took the word \"terminal\" and they put it on a BUILDING, and they told people to go and WAIT in it.", ["@Roberta", "She's got nine stamps. One of them just says \"HM\"."], ["@Hollis", "He's punched a hole in every ticket for ten years. Nobody's asked where the HOLES go."], ["@Nurse Ginny", "Nurses walk five miles a day. Indoors. That's how you know it's not about the EXERCISE."],
+	"They took the word \"terminal\" and they put it on a BUILDING, and they told people to go and WAIT in it.", ["@Roberta", "She's got nine stamps. One of them just says \"HM\"."], ["@Virgil", "He's punched a hole in every ticket for ten years. Nobody's asked where the HOLES go."], ["@Nurse Ginny", "Nurses walk five miles a day. Indoors. That's how you know it's not about the EXERCISE."],
 	["@Lucille", "A community center's just a basement with a SIGN."], ["@Morty", "There are more ways to shuffle a deck of cards than there are atoms in the world. And he's STILL got the same hand."]]
 const PLACES := {"cv_row": {"door": "cv_hall", "notes": []}} # only for the tests: one of each, three streets of them
 
@@ -130,12 +134,12 @@ static func u(id: String, more := {}) -> Dictionary: return {"id": id, "name": S
 
 # ================================================================ putting one down
 
-static func build(p: Place, id: String, x: int, z: int) -> void:
+static func build(p: Place, id: String, x: int, z: int, yard := Rect2i()) -> void:
 	var here: Dictionary = p.get_meta("civic", {})
 	here[id] = Vector2i(x, z)
 	p.set_meta("civic", here)
 	if INFO.has(id): _building(p, id, x + int(INFO[id].body[0]), z + int(INFO[id].body[1]))
-	_grounds(p, id, x, z)
+	_grounds(p, id, x, z, yard)
 
 
 static func _building(p: Place, id: String, x: int, z: int) -> void:
@@ -231,7 +235,7 @@ static func _inside(p: Place, id: String, x: int, z: int) -> void:
 			p.put("cv_cards", x + 4.0, z + 4.3)
 			p.put("table", x + 9.4, z + 5.6, 0, {"w": 1.6, "d": 1.0}, u("cv_old_puzzle"))
 			p.put("piano", x + 2.4, z + 0.6, 0)
-			p.put("bigshelf", x + 5.2, z + 0.5, 0, {"w": 2.0, "of": "books", "n": 3, "c": "6a4a34"})
+			p.put("bigshelf", x + 5.2, z + 0.5, 0, {"w": 1.2, "of": "books", "n": 2, "c": "6a4a34"})
 			p.put("plant", x + 0.6, z + 7.4)
 
 
@@ -245,20 +249,24 @@ static func _fence(p: Place, x0: float, z0: float, x1: float, z1: float, o := {}
 static func _hedge(p: Place, x: float, z: float, n: float) -> void: p.put("hs_fence", x, z, 0, {"kind": "hedge", "n": n, "c": "45613a"})
 
 
-## Fenced all the way round, with a spot at the gate to look in from.
-static func _yard(p: Place, id: String, x: int, z: int, more := {}) -> void:
+## Fenced all the way round, with a spot at the gate to look in from. The two by Skillet Road are looked at from the north.
+static func _yard(p: Place, id: String, x: int, z: int, more := {}, all := Rect2i()) -> void:
 	var q: Vector2i = PLOTS[id]
-	var a := x + 0.2
-	var b := x + q.x - 0.2
-	_fence(p, a, z + q.y - 0.3, b, z + q.y - 0.3, more)
-	_fence(p, a, z + 0.3, b, z + 0.3, more)
-	for k: float in [a, b]: _fence(p, k, z + 0.3, k, z + q.y - 0.3, more)
-	p.pens.append({"in": Rect2(x, z, q.x, q.y), "out": Vector3(x + q.x / 2.0, 0, z + q.y + 0.8), "shut": true})
-	p.put("cv_spot", x + q.x / 2.0, z + q.y + 0.1, 0, {}, u("cv_%s_gate" % id, {"free": true}))
-	p.spots["cv_" + id] = Vector3(x + q.x / 2.0, 0, z + q.y + 0.9)
+	var north := id in ["water", "power"]
+	_fenced(p, Rect2(x, z, q.x, q.y) if all.size.x == 0 else Rect2(all), Vector3(x + q.x / 2.0, 0, z - 0.8 if north else z + q.y + 0.8), more)
+	p.put("cv_spot", x + q.x / 2.0, z - 0.1 if north else z + q.y + 0.1, 0, {}, u("cv_%s_gate" % id, {"free": true}))
+	p.spots["cv_" + id] = Vector3(x + q.x / 2.0, 0, z - 0.9 if north else z + q.y + 0.9)
 
 
-static func _grounds(p: Place, id: String, x: int, z: int) -> void:
+static func _fenced(p: Place, r: Rect2, out: Vector3, more := {}) -> void:
+	var a := r.position + Vector2(0.2, 0.3)
+	var b := r.end - Vector2(0.2, 0.3)
+	for k: float in [a.y, b.y]: _fence(p, a.x, k, b.x, k, more)
+	for k: float in [a.x, b.x]: _fence(p, k, a.y, k, b.y, more)
+	p.pens.append({"in": r, "out": out, "shut": true})
+
+
+static func _grounds(p: Place, id: String, x: int, z: int, yard := Rect2i()) -> void:
 	var w: int = PLOTS[id].x
 	var d: int = PLOTS[id].y
 	var walk := Places.WALK
@@ -269,7 +277,6 @@ static func _grounds(p: Place, id: String, x: int, z: int) -> void:
 			for i in 6: _post(p, x + 14.0 + i * 2.0, z + 13.3)
 			p.put("cv_fountain", x + 7.4, z + 15.0, 0, {}, u("cv_hall_fountain"))
 			p.put("cv_flag", x + 28.4, z + 15.0)
-			for k: float in [11.6, 26.4]: p.put("lamppost", x + k, z + 16.6)
 			p.put("bench", x + 31.6, z + 13.2, 0)
 			p.put("bench", x + 35.0, z + 13.2, 0)
 			for k: float in [2.0, 36.2]: p.put("tree", x + k, z + 14.4, 0, {"n": int(k) % 7, "s": 0.85})
@@ -283,7 +290,6 @@ static func _grounds(p: Place, id: String, x: int, z: int) -> void:
 			p.put("sign", x + 18.0, z + 13.8, 0, {"t": "NO PARKING", "w": 1.9, "h": 0.6, "y": 1.1, "px": 0.3, "c": "a83a30"}, u("cv_court_park"))
 			p.put("bush", x + 2.4, z + 12.0)
 			p.put("bush", x + 15.6, z + 12.0)
-			p.put("lamppost", x + 14.8, z + 14.0)
 			p.put("car", x + 24.0, z + 12.8, 90, {"c": "d8d4c4", "police": 1})
 			p.spots["cv_court"] = Vector3(x + 9.0, 0, z + 14.0)
 		"fire":
@@ -320,20 +326,20 @@ static func _grounds(p: Place, id: String, x: int, z: int) -> void:
 			p.put("cv_rocker", x + 9.0, z + 10.0, 0, {}, u("cv_old_porch"))
 			p.put("cv_rocker", x + 10.4, z + 10.0, 0, {"c": "a8b8a8"})
 			p.put("flowerbed", x + 3.4, z + 9.7, 0, {"w": 3.0})
-			p.put("sign", x + 3.4, z + 12.2, 0, {"t": "GOLDEN\nHOURS", "w": 1.9, "h": 1.0, "y": 0.9, "px": 0.42, "c": "7a5a8a"})
+			p.put("sign", x + 1.7, z + 12.2, 0, {"t": "GOLDEN\nHOURS", "w": 1.9, "h": 1.0, "y": 0.9, "px": 0.42, "c": "7a5a8a"})
 			p.put("mailbox", x + 7.8, z + 12.4, 0, {"c": "7a5a8a"})
-			p.put("bush", x + 1.0, z + 11.8, 0, {"flowers": "d87a9a"})
+			p.put("bush", x + 4.6, z + 11.6, 0, {"flowers": "d87a9a"})
 		"water", "power":
 			p.ground(x, z, w, d, Color("84807a") if id == "power" else Color("8c8c84"), 13)
 			_yard(p, id, x, z, {"sharp": 1})
-			p.put("sign", x + w / 2.0 + 3.0, z + d + 0.4, 0, {"t": "DANGER" if id == "power" else "KEEP OUT", "w": 1.7, "h": 0.6, "y": 1.0, "px": 0.34, "c": "a83a30"})
+			p.put("sign", x + w - 5.0, z - 0.5, 0, {"t": "DANGER" if id == "power" else "KEEP OUT", "w": 1.7, "h": 0.6, "y": 1.0, "px": 0.34, "c": "a83a30"})
 		"elem":
 			p.ground(x, z + 10, w, d - 10, Color("6e8a48"), 6)
 			p.ground(x + 15, z + 10, 4, d - 10, walk, 13)
 			p.ground(x + 21, z + 12, 10, 6, Color("5a5a5e"), 7)
-			_yard(p, id, x, z, {"c": "7a9ab0"})
+			_yard(p, id, x, z, {"c": "7a9ab0"}, yard)
 			p.put("cv_flag", x + 12.6, z + 14.0, 0, {"c": "3a6a9a"})
-			for i in 8: p.put("cv_line", x + 22.0 + i, z + (14.6 if i % 3 else 14.0), 0, {"w": 0.9, "d": 0.08, "c": "e8d86a"}, {"free": true})
+			p.put("cv_court", x + 22.0, z + 14.0, 0, {}, {"free": true})
 			p.put("swing", x + 4.6, z + 15.4)
 			p.put("hoop", x + 30.0, z + 12.6, 0)
 			p.put("bench", x + 9.0, z + 12.0, 0)
@@ -377,10 +383,7 @@ static func _field(p: Place, x: int, z: int) -> void:
 	p.ground(x, z, 56, 23, Color("6a8446"), 6)
 	for i in 10: p.ground(x + 8 + i * 4, z + 5, 4, 14, Color("6f9348") if i % 2 else Color("5f8440"), 6)
 	for k: int in [4, 48]: p.ground(x + k, z + 5, 4, 14, Color("9a4a3a"), 6)
-	for i in 11: p.put("cv_line", x + 8.0 + i * 4, z + 12.0, 0, {"w": 0.14, "d": 14.0}, {"free": true})
-	for k: float in [5.0, 19.0]: p.put("cv_line", x + 28.0, z + k, 0, {"w": 48.0, "d": 0.18}, {"free": true})
-	for k: float in [4.0, 52.0]: p.put("cv_line", x + k, z + 12.0, 0, {"w": 0.18, "d": 14.0}, {"free": true})
-	for i in 9: p.put("cv_num", x + 12.0 + i * 4, z + 16.9, 0, {"t": str([10, 20, 30, 40, 50, 40, 30, 20, 10][i])}, {"free": true})
+	p.put("cv_pitch", x, z, 0, {}, {"free": true})
 	p.put("cv_goal", x + 3.4, z + 12.0)
 	p.put("cv_goal", x + 52.6, z + 12.0)
 	for k: float in [18.6, 28.0, 37.4]: p.put("bleachers", x + k, z + 2.0, 0, {"w": 9.0}, u("cv_field_seat") if k == 28.0 else {})
@@ -390,6 +393,66 @@ static func _field(p: Place, x: int, z: int) -> void:
 	p.put("bench", x + 24.0, z + 20.6, 180)
 	p.put("bench", x + 32.0, z + 20.6, 180)
 	p.spots["cv_field"] = Vector3(x + 28.0, 0, z + 14.0)
+
+
+## In town. Where each of them goes on the ground it's been given (Streets.GROUNDS), from the north west corner of that. What's left over
+## is lawn, trees and parking.
+static func street(p: Place) -> void:
+	for id: String in ["hall", "hosp", "court", "fire", "rec", "old", "bus", "mid", "pre", "water", "power", "elem", "high"]:
+		var name_: String = GROUND[id][0]
+		if not Streets.out(name_): continue
+		var r: Rect2i = Streets.GROUNDS[name_][0]
+		_round(p, id, r)
+		var at := Vector2i(r.position.x + int(GROUND[id][1]), r.end.y - PLOTS[id].y)
+		build(p, id, at.x, at.y, r if id == "elem" else Rect2i())
+		if id == "high": build(p, "field", r.position.x + 2, r.position.y)
+	if Streets.out("water_tower"): _tower(p, Streets.GROUNDS.water_tower[0])
+
+
+## What's beside it and behind it.
+static func _round(p: Place, id: String, r: Rect2i) -> void:
+	var x := r.position.x
+	var z := r.position.y
+	var s := r.end.y
+	match id:
+		"hall":
+			for k: float in [2.4, 45.4]: p.put("tree", x + k, s - 6.0, 0, {"n": int(k) % 7})
+		"hosp": # somewhere to leave a car
+			p.ground(x + 39, z + 2, 11, 16, Color("4a4a4e"), 7)
+			for k: float in [4.6, 10.6]: p.put("car", x + 45.0, z + k, 90, {"c": "a84a3a" if k < 5 else "c8b878"})
+			for k: float in [2.6, 7.6]: p.put("tree", x + k, s - 5.0, 0, {"n": int(k)})
+			p.put("bench", x + 5.0, s - 2.6, 0)
+		"court":
+			for k: float in [2.4, 6.0]: p.put("tree", x + k, s - 5.0, 0, {"n": int(k) + 2, "s": 0.9})
+			var y := Rect2(x + 36, s - 14, 13, 11) # the yard the lockup's got
+			p.ground(x + 36, s - 14, 13, 11, Color("8a867c"), 13)
+			_fenced(p, y, Vector3(y.get_center().x, 0, s - 1.6), {"sharp": 1})
+			p.put("hoop", x + 42.4, s - 12.4, 0)
+			p.put("bench", x + 46.0, s - 8.0, 270)
+		"fire": p.put("tree", x + 23.4, s - 8.0, 0, {"n": 3})
+		"elem": # behind it, where they play kickball
+			p.ground(x + 1, z + 1, r.size.x - 2, r.size.y - 2, Color("6e8a48"), 6)
+			p.put("cv_diamond", x + 12.0, z + 12.0, 0, {}, {"free": true})
+			for q: Array in [[4.0, 40.0], [50.0, 38.0], [56.0, 30.0], [52.0, 12.0], [28.0, 5.0], [5.0, 28.0]]: p.put("tree", x + q[0], z + q[1], 0, {"n": int(q[0]) % 7})
+		"mid":
+			for q: Array in [[4.0, 9.0], [10.0, 14.0], [49.0, 13.0], [55.0, 8.0]]: p.put("tree", x + q[0], z + q[1], 0, {"n": int(q[0]) % 7})
+			p.put("bench", x + 7.0, s - 2.0, 0)
+		"pre":
+			for q: Array in [[4.0, 6.0], [12.0, 9.0], [20.0, 5.0], [21.6, 20.0]]: p.put("tree", x + q[0], z + q[1], 0, {"n": int(q[0]) % 7, "s": 0.9})
+		"high":
+			for q: Array in [[3.0, 40.0], [55.0, 38.0]]: p.put("tree", x + q[0], z + q[1], 0, {"n": int(q[0]) % 7})
+
+
+## The other water tower. The one everybody knows is in the old town.
+static func _tower(p: Place, r: Rect2i) -> void:
+	var mid := Vector3(r.get_center().x, 0, r.end.y - 9.0)
+	var y := Rect2(mid.x - 6, mid.z - 5, 12, 10)
+	p.ground(int(y.position.x), int(y.position.y), 12, 10, Color("8c8c84"), 13)
+	p.put("cv_tower", mid.x, mid.z)
+	_fenced(p, y, Vector3(mid.x, 0, y.end.y + 0.8), {"sharp": 1})
+	p.put("cv_spot", mid.x, y.end.y + 0.1, 0, {}, u("cv_tower_gate", {"free": true}))
+	for q: Array in [[2.4, 6.0], [17.6, 9.0], [3.0, 23.0]]: p.put("tree", r.position.x + q[0], r.position.y + q[1], 0, {"n": int(q[0])})
+	p.spots["cv_tower"] = Vector3(mid.x, 0, y.end.y + 0.9)
 
 
 ## One of each, for the tests.
@@ -402,6 +465,7 @@ static func place(key: String, p: Place) -> void:
 		for id: String in q[1]:
 			build(p, id, x, q[0] - 4 - PLOTS[id].y)
 			x += PLOTS[id].x + 3
+	_tower(p, Rect2i(104, 82, 20, 28))
 
 
 static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
@@ -533,7 +597,7 @@ static func _form(s: Story) -> void:
 	G.save()
 
 
-static func left() -> Array: return [["City Hall forms", num("form"), FORMS.size(), "Take a number at City Hall, have a look round, and hand it in when it's his turn.", "There's a City Hall downtown. You can take a number."]] if Game.me and Game.me.place and (num("form") > 0 or Streets.STAGE >= 3) else []
+static func left() -> Array: return [["City Hall forms", num("form"), FORMS.size(), "Take a number at City Hall, have a look round, and hand it in when it's his turn.", "There's a City Hall downtown. You can take a number."]] if Game.me and Game.me.place and (num("form") > 0 or Streets.out("city_hall")) else []
 
 
 static func robot(g: Game) -> void:

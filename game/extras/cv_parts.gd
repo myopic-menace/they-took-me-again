@@ -39,12 +39,21 @@ static func ledge(m: Kit.Mesher, x0: float, x1: float, z0: float, z1: float, y: 
 
 
 ## `n` windows between two points, along the south side (east = false) or up the east side. `out` is the wall they're in.
+## The same, but only the three sides that anybody ever sees: the south, the east and the top. For all the small stuff.
+static func chip(m: Kit.Mesher, x0: float, x1: float, z0: float, z1: float, y0: float, y1: float, c: Color, pat := 0, glow := 0.0) -> void:
+	var a := O + v(x0, y0, z0)
+	var b := O + v(x1, y1, z1)
+	m.at().quad(v(a.x, a.y, b.z), v(b.x, a.y, b.z), b, v(a.x, b.y, b.z), c, pat, glow)
+	m.quad(v(b.x, a.y, b.z), v(b.x, a.y, a.z), v(b.x, b.y, a.z), b, c, pat, glow)
+	m.quad(v(a.x, b.y, b.z), b, v(b.x, b.y, a.z), v(a.x, b.y, a.z), c, pat, glow)
+
+
 static func wins(m: Kit.Mesher, a: float, b: float, out: float, n: int, y: float, w: float, h: float, east := false, trim := TRIM, bars := 1) -> void:
 	for i in n:
 		var at := a + (b - a) * (i + 0.5) / n
 		var put := func(along: float, yy: float, ww: float, hh: float, from: float, to: float, c: Color, glow := 0.0) -> void:
-			if east: bx(m, out + from, out + to, along - ww / 2, along + ww / 2, yy, yy + hh, c, 0, glow)
-			else: bx(m, along - ww / 2, along + ww / 2, out + from, out + to, yy, yy + hh, c, 0, glow)
+			if east: chip(m, out + from, out + to, along - ww / 2, along + ww / 2, yy, yy + hh, c, 0, glow)
+			else: chip(m, along - ww / 2, along + ww / 2, out + from, out + to, yy, yy + hh, c, 0, glow)
 		put.call(at, y - 0.1, w + 0.22, h + 0.2, -0.02, 0.05, trim)
 		put.call(at, y, w, h, 0.0, 0.07, PANE, 0.1)
 		for k in bars: put.call(at - w / 2 + w * (k + 1) / (bars + 1), y, 0.05, h, 0.0, 0.09, trim)
@@ -457,6 +466,14 @@ static func small(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 					m.quad(a + v(0, y[0], 0), b + v(0, y[0], 0), b + v(0, y[1], 0), a + v(0, y[1], 0), y[2], 15)
 					m.quad(b + v(0, y[0], -0.01), a + v(0, y[0], -0.01), a + v(0, y[1], -0.01), b + v(0, y[1], -0.01), y[2], 15)
 			m.ball(v(1.0, 6.2, 0.1), v(0.3, 0.24, 0.05), Color("e8c890"))
+		"cv_tower": # a ball on a stick. The one in the old town's got legs
+			m.size = v(2.6, 9.0, 2.6)
+			var pale := Color("b8ccd0")
+			m.cyl(v(0, 0, 0), 1.3, 0.7, 1.4, pale, 10, 0, 14).cyl(v(0, 1.4, 0), 0.7, 0.6, 5.2, pale, 10, 0, 14).cyl(v(0, 6.2, 0), 0.6, 2.0, 1.3, pale, 0, 0, 18)
+			m.ball(v(0, 8.3, 0), v(2.7, 1.7, 2.7), pale, 10, 0, 12, 24).cyl(v(0, 8.2, 0), 2.74, 2.74, 0.28, Color("4a7a94"), 0, 0, 24)
+			m.box(v(0, 1.0, 1.12), v(0.8, 1.9, 0.2), Color("4a6a7a"), 1)
+			m.say(v(0, 8.98, 2.58), v(-16, 0, 0), "SPARE", 0.62, Color("a84a3a"), "title")
+			m.ball(v(0, 10.1, 0), v(0.12, 0.12, 0.12), Color("ff3a2a"), 0, 3.0)
 		"cv_fence":
 			var n: float = o.n
 			m.size = v(n, 1.9, 0.2)
@@ -466,7 +483,8 @@ static func small(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			for y: float in [0.1, 1.86]: m.bar(v(-n / 2, y, 0), v(n / 2, y, 0), 0.025, c, 0, 0, 4)
 			for i in int(n / 0.42):
 				var x := -n / 2 + i * 0.42
-				m.bar(v(x, 0.1, 0), v(minf(x + 0.6, n / 2), 1.86, 0), 0.009, c, 0, 0, 3).bar(v(minf(x + 0.6, n / 2), 0.1, 0), v(x, 1.86, 0), 0.009, c, 0, 0, 3)
+				var to := minf(x + 0.6, n / 2)
+				m.quad(v(x, 0.1, 0), v(x + 0.02, 0.1, 0), v(to + 0.02, 1.86, 0), v(to, 1.86, 0), c).quad(v(to, 0.1, 0.01), v(to + 0.02, 0.1, 0.01), v(x + 0.02, 1.86, 0.01), v(x, 1.86, 0.01), c)
 			if o.get("sharp", 0):
 				for i in int(n / 0.3): m.bar(v(-n / 2 + i * 0.3, 1.95, -0.08), v(-n / 2 + i * 0.3 + 0.28, 2.12, 0.08), 0.014, c.lightened(0.1), 0, 0, 3)
 		"cv_fountain":
@@ -504,9 +522,22 @@ static func small(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.size = v(0.4, 9, 0.4)
 			m.bar(v(0, 0, 0), v(0, 9.0, 0), 0.13, STEEL, 0, 0, 8, 0.08).box(v(0, 9.1, 0), v(2.2, 0.12, 0.12), STEEL)
 			for i in 4: m.at(v(-0.84 + i * 0.56, 9.35, 0.1), v(35, 0, 0)).box(v(0, 0, 0), v(0.44, 0.4, 0.2), DARK).box(v(0, 0, 0.11), v(0.36, 0.32, 0.02), Color("fff4d0"), 0, 0.7).at()
-		"cv_line": # paint, on grass
-			m.box(v(0, 0.006, 0), v(o.w, 0.012, o.d), Color(o.get("c", "e8ecd8")))
-		"cv_num": m.say(v(0, 0.03, 0), v(-90, 0, 0), o.t, 1.6, Color("e8ecd8"), "title")
+		"cv_pitch": # all the paint on the field, from its north west corner
+			var white := Color("e8ecd8")
+			for i in 11: m.box(v(8.0 + i * 4, 0.006, 12.0), v(0.14, 0.012, 14.0), white)
+			for z: float in [5.0, 19.0]: m.box(v(28.0, 0.008, z), v(48.0, 0.016, 0.18), white)
+			for x: float in [4.0, 52.0]: m.box(v(x, 0.006, 12.0), v(0.18, 0.012, 14.0), white)
+			for i in 9: m.at(v(12.0 + i * 4, 0.03, 16.9), v(-90, 0, 0)).say(Vector3.ZERO, Vector3.ZERO, str(50 - absi(i - 4) * 10), 1.6, white, "title")
+			m.at()
+			m.size = Vector3.ZERO
+		"cv_court": # a playground's, half worn off
+			for i in 8: m.box(v(i, 0.006, 0.6 if i % 3 else 0.0), v(0.9, 0.012, 0.08), Color("e8d86a"))
+			m.size = Vector3.ZERO
+		"cv_diamond": # where they play kickball
+			for q: Array in [[0.0, 3.6], [3.6, 0.0], [0.0, -3.6], [-3.6, 0.0]]: m.at(v(q[0], 0, q[1]), v(0, 45, 0)).box(v(0, 0.03, 0), v(0.5, 0.06, 0.5), Color("e8e4d8"))
+			for a: float in [45.0, -45.0]: m.at(v(3.6 if a > 0 else -3.6, 0, 0), v(0, a, 0)).box(v(0, 0.006, 0), v(7.0, 0.012, 0.1), Color("e8ecd8"))
+			m.at()
+			m.size = Vector3.ZERO
 		"cv_letters": # the sort with letters that come off
 			m.size = v(3.0, 2.3, 0.4)
 			m.box(v(0, 0.35, 0), v(3.0, 0.7, 0.4), Color("8a4a40"), 2).box(v(0, 1.45, 0), v(3.0, 1.5, 0.24), Color("3a3a40")).box(v(0, 1.45, 0.11), v(2.8, 1.3, 0.04), Color("f0ecdc"), 0, 0.12)
@@ -541,24 +572,26 @@ static func small(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 	return true
 
 
+static var _where := {} # the windows of each
 ## A whole building, or only its windows with the light on: `lit` is which of them.
 static func build(id: String, m: Kit.Mesher, lit := false) -> void:
-	_panes.clear()
 	var f := {"hall": hall, "court": court, "fire": fire, "hosp": hosp, "bus": bus, "rec": rec, "old": old, "water": water_works, "power": power, "elem": elem, "mid": mid, "high": high, "pre": pre}
 	m.size = Vector3.ZERO
+	if not lit or not _where.has(id):
+		_panes = []
+		(f[id] as Callable).call(Kit.Mesher.new() if lit else m)
+		_where[id] = _panes
 	if not lit:
-		(f[id] as Callable).call(m)
 		m.at()
 		m.size = Vector3.ZERO
 		return
-	(f[id] as Callable).call(Kit.Mesher.new())
 	var n := 0
-	for q: Array in _panes:
+	for q: Array in _where[id]:
 		n += 1
 		if id == "high":
 			if n != 3: continue # it's shut. There's just the one
 		elif (n * 7 + id.length() * 3) % (2 if id in ["hosp", "power"] else 5) != 0: continue # nearly everybody's gone home
-		if q[0]: bx(m, q[3] + 0.06, q[3] + 0.082, q[1] - q[4] / 2 + 0.04, q[1] + q[4] / 2 - 0.04, q[2] + 0.04, q[2] + q[5] - 0.04, Color("ffd890"), 0, 0.9)
-		else: bx(m, q[1] - q[4] / 2 + 0.04, q[1] + q[4] / 2 - 0.04, q[3] + 0.06, q[3] + 0.082, q[2] + 0.04, q[2] + q[5] - 0.04, Color("ffd890"), 0, 0.9)
+		if q[0]: chip(m, q[3] + 0.06, q[3] + 0.082, q[1] - q[4] / 2 + 0.04, q[1] + q[4] / 2 - 0.04, q[2] + 0.04, q[2] + q[5] - 0.04, Color("ffd890"), 0, 0.9)
+		else: chip(m, q[1] - q[4] / 2 + 0.04, q[1] + q[4] / 2 - 0.04, q[3] + 0.06, q[3] + 0.082, q[2] + 0.04, q[2] + q[5] - 0.04, Color("ffd890"), 0, 0.9)
 	m.at()
 	m.size = Vector3.ZERO
