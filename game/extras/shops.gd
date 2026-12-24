@@ -14,10 +14,15 @@ const KEEPS := ["shops"]
 ## The big things they sell, for the basement. The rows are in lair.gd (THINGS with -5).
 const PRICES := {"pegs": 25, "ring": 30, "slot": 20, "trap": 15, "recline": 35, "tall": 45, "tank": 30, "wail": 45}
 const SOLD_AT := {"pegs": "hw", "ring": "do", "slot": "vi", "trap": "fl", "recline": "th", "tall": "ck", "tank": "pt", "wail": "mu"}
+const SHUT := ["bn", "cm"] # these never open
 const PLACES := {"sh_row": {"door": "sh_hw", "notes": []}} # only for the tests: one of each, side by side
 
 
-static func all() -> Dictionary: return {"hw": ShHardware, "do": ShDonuts, "vi": ShVideo, "fl": ShFlowers, "th": ShThrift, "ck": ShClocks, "pt": ShPets, "mu": ShMusic}
+static func all() -> Dictionary: return {"hw": ShHardware, "do": ShDonuts, "vi": ShVideo, "fl": ShFlowers, "th": ShThrift, "ck": ShClocks, "pt": ShPets, "mu": ShMusic,
+	"ta": ShQuick.Tailor, "la": ShQuick.Laundry, "an": ShQuick.Antiques, "cr": ShQuick.Cards, "mt": ShQuick.Beds, "pw": ShQuick.Pawn, "ar": ShQuick.Surplus, "ct": ShQuick.Crafts, "bi": ShQuick.Bikes, "ph": ShQuick.Drugs, "bu": ShQuick.Butcher, "po": ShQuick.Mail,
+	"bn": ShShut, "cm": ShShut}
+## Every one that he can go in.
+static func inside() -> Array: return all().keys().filter(func(id: String) -> bool: return id not in SHUT)
 static func info(id: String) -> Dictionary: return all()[id].INFO
 static func box() -> Dictionary: return Extras.box("shops")
 static func num(k: String) -> int: return int(box().get(k, 0))
@@ -39,6 +44,9 @@ static func u(id: String, name_: String, look := "", reach := 1.7) -> Dictionary
 # ================================================================ the building
 
 static func build(p: Place, id: String, x: int, z: int) -> void:
+	if id in SHUT:
+		ShShut.build(p, id, x, z)
+		return
 	var i := info(id)
 	var h := "sh_" + id
 	p.house(h, x, z, W, D, {"c": i.wall, "p": i.get("brick", 2), "rc": i.get("roof", "4a4448"), "roof": "flat"})
@@ -123,12 +131,12 @@ static func tick(g: Game, dt: float) -> void:
 # ================================================================ what goes on in them
 
 static func who(name_: String) -> String:
-	for id: String in all(): if info(id).who == name_: return id
+	for id: String in inside(): if info(id).who == name_: return id
 	return ""
 
 
 static func verb(id: String) -> String:
-	for k: String in all():
+	for k: String in inside():
 		var v: Dictionary = info(k).verbs
 		if v.has(id): return v[id]
 	return ""
@@ -140,7 +148,7 @@ static func use(s: Story, id: String) -> bool:
 		if k == "" or G.hero != "Norb": return false
 		if not await meet(s, k): await chatter(s, k)
 		return true
-	for k: String in all():
+	for k: String in inside():
 		if info(k).verbs.has(id):
 			await meet(s, k)
 			return await all()[k].uses(s, id)
@@ -169,6 +177,14 @@ static func pick(g: Game, said: Array, l: Array, no: String) -> int:
 	g.hush()
 	g.loose()
 	return i if i >= 0 and i < l.size() else -1
+
+
+## Whether that long's gone by since the last time, and if it has, it starts again.
+static func rested(k: String, secs: float) -> bool:
+	var next := float(box().get(k, 0.0))
+	if G.seconds < next and next < G.seconds + secs + 1.0: return false
+	box()[k] = G.seconds + secs
+	return true
 
 
 static func short(s: Story, id: String, cost: int) -> bool:
@@ -217,7 +233,7 @@ static func work(s: Story, id: String, m: ShJob, after: Array) -> void:
 	G.save()
 
 
-static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool: return ShProps.prop(kind, m, o) or ShProps2.prop(kind, m, o)
+static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool: return ShProps.prop(kind, m, o) or ShProps2.prop(kind, m, o) or ShProps3.prop(kind, m, o)
 
 
 static func robot(g: Game) -> void:
@@ -227,7 +243,7 @@ static func robot(g: Game) -> void:
 	var key := "pudding" if g.get_place("pudding").has_meta("shops") else "sh_row"
 	G.hour = 10.0
 	g.set_hour(10.0, true)
-	for id: String in all():
+	for id: String in inside():
 		var i := info(id)
 		g.set_hour(float(i.hours[0]) + 1.0, true)
 		if g.get_place(key).get_meta("shops").has(id): await g.go(key, "sh_" + id)

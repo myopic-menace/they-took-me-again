@@ -6,7 +6,7 @@ extends RefCounted
 const INFO := {"name": "Fur The Time Being", "sign": "FUR THE TIME BEING", "wide": 7.2, "who": "Marlow", "hours": [9, 19, "\"FED AT 8. DON'T BELIEVE THEM.\""], "stands": [7.6, 2.0, 0],
 	"wall": "5a9a9a", "brick": 9, "trim": "e8803a", "floor": "b8b0a0", "floor_p": 5, "paint": "c8e0d0", "glow": "ffe0b0", "light": "f0fff0", "roof": "3a5a5a",
 	"shut": "Shut. Something in there barked, and something else said \"shh\".", "poor": "You're $%d short. They'll wait for you. That one won't, he's a mayfly. He's sorry.",
-	"quiet": "The fish need a minute. They've been chased round a castle.", "wants": "It's a tank. He's in there. He's behind the castle, and he's not coming OUT. I've never related to a fish before.",
+	"quiet": "The fish need a minute. They've been chased around a castle.", "wants": "It's a tank. He's in there. He's behind the castle, and he's not coming OUT. I've never related to a fish before.",
 	"verbs": {"sh_tank": "Catch a fish for somebody", "sh_pen": "Name somebody", "sh_shy": "Look at the tank with nobody in it", "sh_book": "See who's been named", "lr_tank": "Talk to Witness"}}
 const NAMES := {"Marlow": "ffb878"}
 const LOOKS := {"Marlow": {"skin": "b07850", "hair": "3a2620", "hair_style": "short", "top": "e8803a", "legs": "5a5a48", "apron": "4a8a8a", "badge": true, "tall": 1.0}}
@@ -15,7 +15,7 @@ const MEDALS := {"sh_names": ["What's In A Name", "Eight of them. They all went 
 const FACTS := ["A guinea pig's not a pig, and it's not from Guinea. It's got the most successful cover story in the ANIMAL KINGDOM.", "Hamsters run five miles a night. They're not going nowhere. They're going the SAME PLACE, very thoroughly.",
 	"A rabbit can see behind itself. You've never once snuck up on a rabbit. It was being POLITE.", ["@Marlow", "They talk to every animal by its first name. If it hasn't got one, they say \"friend\". It's a good SYSTEM."], ["@Marlow", "They only sell to people who look at the animal before they look at the price."]]
 const HELLO := [["Marlow", "Hi! Are you here for somebody?"], ["Norb", "I'm just looking."], ["Marlow", "So are they."], ["Norb", "..."], ["Norb", "They're ALL looking."], ["Marlow", "You've got a good face. They like a hat."],
-	["Marlow", "Are you any good with names? I've got a hamster I've been calling \"the hamster\" since Tuesday, and I can feel him minding."]]
+	["Marlow", "Are you any good with names? I've got a hamster I've been calling \"the hamster\" since last week, and I can feel him minding."]]
 const TALK := [
 	[["Marlow", "A man wanted something that wouldn't need feeding, walking or looking at."], ["Norb", "What did you sell him?"], ["Marlow", "I drew him a cat."]],
 	[["Norb", "Do they know what we're saying?"], ["Marlow", "They know the word \"dinner\". The rest is just weather."], ["Norb", "That's how I get through FAMILY EVENTS."]],
@@ -25,12 +25,12 @@ const TALK := [
 ## [id, what it is, the names on offer, who takes it home. %s is the name]
 const PETS := [
 	["ham", "It's a hamster. He's got one cheek full, and he's not saying what's in it.", ["Agent Cheeks", "Kevin", "The Accountant"], "\"%s\" went home with a dentist. He says they've got a lot to talk about."],
-	["rab", "It's a rabbit. One of her ears is up. The other one's off duty.", ["Antenna", "Margaret", "Half Past"], "%s went home with twins. They've got an ear each."],
+	["rab", "It's a rabbit. One of her ears is up. The other one's off duty.", ["Antenna", "Margaret", "Sideways"], "%s went home with twins. They've got an ear each."],
 	["tor", "It's a tortoise. He's looking at you. He started on Wednesday.", ["Lightning", "Mr. Henderson", "Eventually"], "%s went home with a man of eighty. He said, \"At last, somebody my own AGE.\""],
 	["gui", "It's a guinea pig. Her hair's going in every direction at once. She's fine about it.", ["Static", "Your Honor", "Brenda"], "%s went to the school. She's in the third grade. She's doing WELL."],
-	["liz", "It's a lizard. He hasn't blinked. You've blinked eleven times.", ["The Witness's Brother", "Gary", "Stare Master"], "%s went home with a woman who does poker nights. She's stopped losing."],
+	["liz", "It's a lizard. He hasn't blinked. You've blinked four times.", ["The Witness's Brother", "Gary", "Stare Master"], "%s went home with a woman who does poker nights. She's stopped losing."],
 	["kit", "It's a kitten. She's asleep in the food. She fell asleep EATING.", ["Lunch", "Professor Nap", "Doris"], "%s went to the fire station. She sleeps in a boot. Nobody's allowed to have a fire near that boot."],
-	["cra", "It's a hermit crab. He's between houses.", ["Landlord", "Studio Apartment", "Walter"], "%s went home with a real estate agent. He's moved twice."],
+	["cra", "It's a hermit crab. He's between houses.", ["Landlord", "Studio Apartment", "Walter"], "%s went home with a man who sells houses. He's moved twice."],
 	["pup", "It's a puppy. He's brought you a shoe. It's YOUR shoe.", ["Detective Biscuit", "Return To Sender", "Dave"], "%s went home with the mailman. I know. They sat down and TALKED about it."]]
 
 
@@ -59,7 +59,7 @@ static func uses(s: Story, id: String) -> bool:
 			else:
 				var q: Array = PETS[(Shops.add("pt_read") - 1) % l.size()]
 				g.bark(q[3] % l.get(q[0], "The hamster"))
-		"lr_tank": g.bark(Fresh.of(["I said, \"You don't have to say anything.\" He didn't. That's RIGHTS.", "There was a bubble. It was one bubble. It means YES.", "I saw a fin. I'm not going to make a big thing of it. I SAW A FIN."]))
+		"lr_tank": g.bark(Fresh.of(["I said, \"You've got the right to remain silent.\" He WAS. That's RIGHTS.", "There was a bubble. It was one bubble. It means YES.", "I saw a fin. He knows I saw it. Neither of us said ANYTHING."]))
 		_: return false
 	return true
 
