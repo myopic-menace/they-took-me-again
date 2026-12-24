@@ -2,6 +2,7 @@ class_name Mini
 extends Control
 ## The base of every small game and full screen page. `over` says it is finished, with how well it went.
 
+const CLOSER := 1.27
 signal over(score: float)
 var t := 0.0
 var o := {}
@@ -10,6 +11,7 @@ var area := Rect2()
 var robot := false
 var page_only := false # something to read, rather than something to win: it opens at once, and there is no skipping it
 var _soon := 0.0 # till it starts
+var _was: Variant = null
 var flip := false # turned over to the other side, rather than closed
 
 
@@ -20,7 +22,31 @@ func _init(opts := {}) -> void:
 
 
 func _ready() -> void:
+	_fit()
 	begin()
+	_was = _where()
+	if not robot and not self is Menu and Game.is_page(self) and Engine.get_process_frames() - Sound.last > 3: Sound.play("paper", -14.0)
+
+
+func _fit() -> void:
+	area = Rect2(size / 2 - Vector2(440, 270), Vector2(880, 540))
+
+
+## Which one he's looking at, in a list or on a board. Most games call it one of these.
+func _where() -> Variant:
+	for k: String in ["at_", "pick", "row"]:
+		var v: Variant = get(k)
+		if v is int or v is Vector2i: return v
+	return null
+
+
+## Going from one to the next clicks, if the game itself has nothing to say about it.
+func _clicks() -> void:
+	var v: Variant = _where()
+	if v == null or v == _was: return
+	_was = v
+	if robot or ended or Engine.get_process_frames() - Sound.last <= 3: return
+	if Controls.stick() != Vector2.ZERO or Input.get_last_mouse_velocity().length() > 1.0 or ["g_up", "g_down", "g_left", "g_right"].any(func(a: String) -> bool: return Input.is_action_pressed(a)): Sound.play("tick", -14.0)
 
 
 func begin() -> void:
@@ -47,7 +73,8 @@ func _enter_tree() -> void:
 
 
 func _process(dt: float) -> void:
-	area = Rect2(size / 2 - Vector2(440, 270), Vector2(880, 540))
+	_fit()
+	self_modulate.a = 1.0
 	if _soon > 0.0:
 		_soon -= dt
 		if _soon <= 0.0:
@@ -59,6 +86,7 @@ func _process(dt: float) -> void:
 	if robot and t > 0.4 and not ended:
 		auto()
 	step(dt)
+	_clicks()
 	queue_redraw()
 
 
@@ -70,7 +98,22 @@ func step(_dt: float) -> void:
 	pass
 
 
+## Where the mouse is, in what's drawn. The small games are drawn 880 by 540, and shown bigger, see frame().
+func mouse_at(e: InputEvent) -> Vector2:
+	return get_global_transform().affine_inverse() * e.position
+
+
+## As big as fits, so that it can be read on a small screen. For a page with no frame(), the first thing in _draw(). `tall`: with what hangs over.
+func grow(tall := 600.0) -> void:
+	pivot_offset = size / 2
+	var k := minf(CLOSER, minf(size.x / 940.0, size.y / tall))
+	if not is_equal_approx(scale.x, k):
+		scale = Vector2(k, k)
+		self_modulate.a = 0.0 # till the next frame, or it's seen growing
+
+
 func frame(title: String, hint: String) -> void:
+	grow()
 	draw_rect(Rect2(Vector2.ZERO, size), Color(0, 0, 0, 0.62))
 	draw_rect(area.grow(4), Color(0, 0, 0, 0.5))
 	draw_rect(area, Color("121416"))
@@ -307,16 +350,27 @@ class Timing extends Mini:
 		frame(o.title, "%s when the needle is in the green." % Controls.key("use"))
 		var c := area.get_center()
 		middle(Vector2(c.x, area.position.y + 110), o.rounds[n][0], 28, UI.TEXT)
-		var r := Rect2(c.x - 340, c.y - 26, 680, 64)
+		var shake := sin(t * 70.0) * 9.0 * maxf(0.0, pause - 0.7) if said != "" and not good else 0.0
+		var r := Rect2(c.x - 360 + shake, c.y - 40, 720, 84)
+		draw_rect(r.grow(8), Color("24282b"))
 		draw_rect(r, Color("0a0c0d"))
 		var w: float = wide()
-		draw_rect(Rect2(r.position + Vector2((places[n] - w / 2) * 680, 0), Vector2(w * 680, 64)), Color(0.3, 0.8, 0.5, 0.75))
+		for k in 5: # brighter towards the middle
+			var ww := w * (1.0 - k * 0.2)
+			draw_rect(Rect2(r.position + Vector2((places[n] - ww / 2) * r.size.x, 0), Vector2(ww * r.size.x, r.size.y)), Color(0.3, 0.8, 0.5, 0.42 if k == 0 else 0.16))
+		for k in range(1, 20): draw_rect(Rect2(r.position + Vector2(k * r.size.x / 20.0 - 1, r.size.y - (22 if k % 5 == 0 else 12)), Vector2(2, 22 if k % 5 == 0 else 12)), Color(1, 1, 1, 0.13))
 		draw_rect(r, UI.LINE, false, 2)
-		draw_rect(Rect2(r.position + Vector2(at() * 680 - 4, -10), Vector2(8, 84)), UI.AMBER)
+		var x := r.position.x + at() * r.size.x
+		var way := 1.0 if pos < 1.0 else -1.0
+		if pause <= 0.0:
+			for k in 6: draw_rect(Rect2(minf(x, x - way * (k + 1) * 7.0), r.position.y, (k + 1) * 7.0, r.size.y).intersection(r), Color(UI.AMBER, 0.05))
+		var c_ := UI.AMBER if said == "" else UI.GREEN if good else Color("ff6a5a")
+		draw_rect(Rect2(x - 4, r.position.y - 12, 8, r.size.y + 24), c_)
+		draw_colored_polygon([Vector2(x - 12, r.position.y - 24), Vector2(x + 12, r.position.y - 24), Vector2(x, r.position.y - 8)], c_)
 		for i in o.rounds.size():
-			draw_circle(Vector2(c.x + (i - (o.rounds.size() - 1) / 2.0) * 34, c.y + 84), 10, UI.GREEN if i < hits else Color("2a2e30"))
+			draw_circle(Vector2(c.x + (i - (o.rounds.size() - 1) / 2.0) * 34, c.y + 92), 11, UI.GREEN if i < hits else Color("2a2e30"))
 		if said != "":
-			middle(Vector2(c.x, c.y + 150), said, 38, UI.GREEN if good else Color("ff6a5a"), Kit.title)
+			middle(Vector2(c.x, c.y + 166), said, 40, UI.GREEN if good else Color("ff6a5a"), Kit.title)
 
 
 # ================================================================ bowling
@@ -517,11 +571,11 @@ class Menu extends Mini:
 			on_back.call()
 		elif e is InputEventMouseMotion:
 			for i in rows.size():
-				if row_rect(i).has_point(e.position):
+				if row_rect(i).has_point(mouse_at(e)):
 					at_ = i
 		elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 			for i in rows.size():
-				if row_rect(i).has_point(e.position):
+				if row_rect(i).has_point(mouse_at(e)):
 					get_viewport().set_input_as_handled()
 					go(i, 1)
 					break
@@ -593,10 +647,10 @@ class Board extends Mini:
 			choose(at_)
 		elif e is InputEventMouseMotion:
 			for i in G.clues.size():
-				if spot(i).has_point(e.position): at_ = i
+				if spot(i).has_point(mouse_at(e)): at_ = i
 		elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 			for i in G.clues.size():
-				if spot(i).has_point(e.position):
+				if spot(i).has_point(mouse_at(e)):
 					at_ = i
 					choose(i)
 					break
@@ -731,14 +785,14 @@ class Computer extends Mini:
 				else: row = maxi(row - 1, 0)
 			elif e.button_index == MOUSE_BUTTON_LEFT:
 				for i in o.apps.size():
-					if tab(i).has_point(e.position):
+					if tab(i).has_point(mouse_at(e)):
 						app = i; row = 0; open = false
 						return
-				if shut().has_point(e.position):
+				if shut().has_point(mouse_at(e)):
 					back()
 				elif answering():
 					for i in items()[row].re.size():
-						if choice(i).has_point(e.position):
+						if choice(i).has_point(mouse_at(e)):
 							pick = i
 							use()
 							break
@@ -746,7 +800,7 @@ class Computer extends Mini:
 					use()
 				else:
 					for i in n:
-						if on_page(i) and line(i).has_point(e.position):
+						if on_page(i) and line(i).has_point(mouse_at(e)):
 							row = i
 							use()
 							break

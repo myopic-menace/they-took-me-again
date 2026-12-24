@@ -253,7 +253,7 @@ class NameIt extends Mini:
 			(o.back as Callable).call()
 		elif e is InputEventMouseButton and e.pressed and e.button_index in [MOUSE_BUTTON_LEFT, MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
 			for i in LONG:
-				if not box(i).has_point(e.position): continue
+				if not box(i).has_point(mouse_at(e)): continue
 				at_ = i
 				if e.button_index != MOUSE_BUTTON_LEFT: put(LETTERS[posmod(LETTERS.find(letter(i)) + (1 if e.button_index == MOUSE_BUTTON_WHEEL_UP else -1), LETTERS.length())])
 		else: return

@@ -315,7 +315,7 @@ class Auction extends Mini:
 	func _input(e: InputEvent) -> void:
 		if ended or t < 0.3: return
 		if part == "look" and e is InputEventMouseMotion:
-			beam = (e.position - area.position).clamp(Vector2(20, 90), Vector2(860, 470))
+			beam = (mouse_at(e) - area.position).clamp(Vector2(20, 90), Vector2(860, 470))
 			return
 		if part == "bid":
 			var more := 5 if e.is_action_pressed("g_right") or e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_RIGHT else 1 if Mini.pressed(e) else 0
@@ -493,12 +493,13 @@ class Shelf extends Workshop.Paper:
 		elif e.is_action_pressed("g_up", true): n = (n + all - 2) % all
 		elif e is InputEventMouseMotion:
 			for i in all:
-				if _at(i).has_point(e.position): n = i
+				if _at(i).has_point(mouse_at(e)): n = i
 		elif Mini.pressed(e) or e.is_action_pressed("g_back") or e.is_action_pressed("g_pause"): end(1.0)
 		else: return
 		get_viewport().set_input_as_handled()
 
 	func _draw() -> void:
+		grow(660)
 		draw_rect(Rect2(Vector2.ZERO, size), Color(0, 0, 0, 0.66))
 		var r := Rect2(area.position + Vector2(0, -20), Vector2(880, 570))
 		sheet(r)

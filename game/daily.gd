@@ -364,11 +364,11 @@ class Page extends Mini:
 		elif e.is_action_pressed("g_use"): _pick(at_)
 		elif e is InputEventMouseMotion:
 			for i in 6:
-				if card(i).has_point(e.position): at_ = i
+				if card(i).has_point(mouse_at(e)): at_ = i
 			return
 		elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 			for i in 6:
-				if card(i).has_point(e.position):
+				if card(i).has_point(mouse_at(e)):
 					at_ = i
 					_pick(i)
 					break

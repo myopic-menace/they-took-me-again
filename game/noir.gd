@@ -707,8 +707,8 @@ class Lineup extends Mini:
 		elif e.is_action_pressed("g_right"): pick = (pick + 1) % 5
 		elif e.is_action_pressed("g_use"): out(pick)
 		elif e is InputEventMouse:
-			var i := int((e.position.x - area.position.x - 60) / 152.0)
-			if i >= 0 and i < 5 and e.position.y > area.position.y + 130 and e.position.y < area.position.y + 460:
+			var i := int((mouse_at(e).x - area.position.x - 60) / 152.0)
+			if i >= 0 and i < 5 and mouse_at(e).y > area.position.y + 130 and mouse_at(e).y < area.position.y + 460:
 				pick = i
 				if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT: out(i)
 

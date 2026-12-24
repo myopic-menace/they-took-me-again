@@ -12,9 +12,9 @@ const MEDALS := {
 ## What comes along that isn't in the story: whole boxes of extras/ that don't lean on it. A new file says so itself, with KEEPS.
 const BOXES := ["mint", "blade", "debate", "realm", "errands", "forum", "letters", "shop", "lair", "snacks", "stand", "nights"]
 ## Only the records, where the rest of the box is story.
-const SOME := {"concon": ["best", "book"], "littletown": ["best"], "swapmeet": ["best", "shelf"]}
+const SOME := {"concon": ["best", "book"], "littletown": ["best"], "swapmeet": ["best", "shelf"], "weekender": ["best", "cups"]}
 ## But not what's timed by the old game's clock.
-const LEFT := {"lair": ["cleaned", "post"], "snacks": ["on", "until", "rest"], "forum": ["tired", "tired_at"], "shop": ["can"], "nights": ["hour"]}
+const LEFT := {"lair": ["cleaned", "post"], "snacks": ["on", "until", "rest"], "forum": ["tired", "tired_at"], "shop": ["can", "lots_at"], "badges": ["run"], "nights": ["hour"]}
 
 ## A case that isn't how he remembers it. `clue` is which stop says something else, and what. `post` is the front page.
 const MIXED := {
@@ -432,6 +432,8 @@ static func robot(g: Game) -> void:
 	G.looked["chat_Mom_0"] = 3
 	G.extra["mint"] = {"have": {"1": 2}}
 	G.extra["snacks"] = {"made": {"a": 1}, "until": 900.0}
+	G.extra["badges"] = {"won": {"fj": {"hands": true}}, "run": {"of": "fj"}}
+	G.extra["shop"] = {"lots": 2, "lots_at": 9000.0}
 	G.extra["concon"] = {"best": {"panel": 0.9}, "open": true, "wins": 3}
 	G.extra["pace"] = {"new": true, "told": {"shop": 1, "ch7": 1}}
 	G.save()
@@ -442,6 +444,7 @@ static func robot(g: Game) -> void:
 		if times() != n + 2 or G.points != 12 or "sleuthfedora" not in G.owned or not G.looked.has("medal_pie") or G.looked.has("chat_Mom_0") or not G.extra.has("mint") or G.extra.snacks != {"made": {"a": 1.0}} or not G.cases.is_empty(): push_error("ROBOT FAILED what he kept: %s" % G.extra)
 		Extras.box("pace")["new"] = true # as it is from the first step
 		if G.extra.concon != {"best": {"panel": 0.9}} or G.extra.pace.told != {"shop": 1.0} or Pace.new_game() or not Pace.open("lair"): push_error("ROBOT FAILED what he's had already: %s %s" % [G.extra.concon, G.extra.pace])
+		if Badges.total() != 1 or G.extra.badges.has("run") or G.extra.shop.has("lots_at"): push_error("ROBOT FAILED badges and auctions: %s %s" % [G.extra.badges, G.extra.shop])
 		was = JSON.parse_string(JSON.stringify({"owned": G.owned, "skills": G.skills, "points": G.points, "looked": G.looked, "extra": G.extra, "choices": {"ending": "truth", "endings": ["truth"]}}))
 	G.extra.plus.n = 2
 	for c: Dictionary in Cases.LIST:

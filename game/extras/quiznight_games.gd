@@ -115,7 +115,7 @@ class Round extends Mini:
 				get_viewport().set_input_as_handled()
 			return
 		if e is InputEventMouseMotion:
-			point(e.position - area.position)
+			point(mouse_at(e) - area.position)
 			return
 		if e.is_action_pressed("g_run"): ask()
 		elif e.is_action_pressed("g_left", true): move(Vector2i.LEFT)
@@ -123,8 +123,8 @@ class Round extends Mini:
 		elif e.is_action_pressed("g_up"): move(Vector2i.UP)
 		elif e.is_action_pressed("g_down"): move(Vector2i.DOWN)
 		elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
-			if Rect2(24, 412, 160, 60).has_point(e.position - area.position): ask()
-			else: touch(e.position - area.position)
+			if Rect2(24, 412, 160, 60).has_point(mouse_at(e) - area.position): ask()
+			else: touch(mouse_at(e) - area.position)
 		elif e.is_action_pressed("g_use"): press()
 		else: return
 		get_viewport().set_input_as_handled()
@@ -451,12 +451,12 @@ class Board extends Mini:
 		if ended or t < 0.5 or (e is InputEventKey and e.echo): return
 		if not bets().is_empty():
 			if e is InputEventMouseMotion:
-				for j in bets().size(): if chip(j).has_point(e.position): pick = j
+				for j in bets().size(): if chip(j).has_point(mouse_at(e)): pick = j
 				return
 			if e.is_action_pressed("g_left"): pick = maxi(pick - 1, 0)
 			elif e.is_action_pressed("g_right"): pick = mini(pick + 1, bets().size() - 1)
 			elif pressed(e):
-				if e is InputEventMouseButton and not chip(pick).has_point(e.position): return
+				if e is InputEventMouseButton and not chip(pick).has_point(mouse_at(e)): return
 				Sound.play("stamp")
 				end(bets()[pick] / 10.0)
 			else: return

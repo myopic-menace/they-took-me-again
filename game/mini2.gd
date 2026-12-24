@@ -294,7 +294,7 @@ class Pairs extends Mini:
 		elif e.is_action_pressed("g_up"): at_ = (at_ + N - 4) % N
 		elif e is InputEventMouseMotion:
 			for i in N:
-				if spot(i).has_point(e.position): at_ = i
+				if spot(i).has_point(mouse_at(e)): at_ = i
 		elif pressed(e):
 			get_viewport().set_input_as_handled()
 			if gone.has(at_) or at_ in up:

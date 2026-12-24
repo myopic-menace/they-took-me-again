@@ -85,7 +85,7 @@ class Deal extends Mini:
 		if ended or t < 0.25 or (e is InputEventKey and e.echo): return
 		var n: int = o.items.size()
 		if e is InputEventMouseMotion:
-			for i in n: if card(i).has_point(e.position): at_ = i
+			for i in n: if card(i).has_point(mouse_at(e)): at_ = i
 			return
 		if e.is_action_pressed("g_back"): end(-1)
 		elif e.is_action_pressed("g_right"): at_ = (at_ + 1) % n
@@ -253,7 +253,7 @@ class Dig extends Mini:
 	func _input(e: InputEvent) -> void:
 		if ended or t < 0.8 or (e is InputEventKey and e.echo): return
 		if e is InputEventMouseMotion:
-			hand = (e.position - area.position).clamp(Vector2(80, 90), Vector2(800, 450))
+			hand = (mouse_at(e) - area.position).clamp(Vector2(80, 90), Vector2(800, 450))
 			return
 		if not pressed(e): return
 		get_viewport().set_input_as_handled()
@@ -311,7 +311,7 @@ class Shelf extends Mini:
 		if ended or t < 0.25 or (e is InputEventKey and e.echo): return
 		var n := SwapMeet.ITEMS.size()
 		if e is InputEventMouseMotion:
-			for i in n: if e.position.distance_to(spot(i)) < 38: at_ = i
+			for i in n: if mouse_at(e).distance_to(spot(i)) < 38: at_ = i
 			return
 		if e.is_action_pressed("g_back") or pressed(e): end(1.0)
 		elif e.is_action_pressed("g_right"): at_ = (at_ + 1) % n
