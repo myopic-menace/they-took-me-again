@@ -119,7 +119,7 @@ class Form extends Mini:
 	var got: Array = []
 	var job := 0
 	var _sure := false
-	var said := "Good points have to be paid for. In issues."
+	var said := "You only fill this in once. Good points are paid for in issues."
 
 	func begin() -> void:
 		job = randi() % JOBS.size()
