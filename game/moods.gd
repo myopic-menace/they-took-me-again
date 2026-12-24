@@ -35,7 +35,7 @@ static func on(id: String) -> bool:
 static func running() -> float: return (1.15 if on("sun") else 1.0) * (0.85 if on("damp") else 1.0) # the fizz it takes
 static func bores() -> float: return 0.88 if on("nerve") else 1.0
 static func pace() -> float: return 1.05 if on("probed") else 1.0
-static func people() -> float: return (1.25 if on("pants") else 1.0) * (0.8 if on("foil") else 1.0)
+static func people() -> float: return Standing.people_() * (1.25 if on("pants") else 1.0) * (0.8 if on("foil") else 1.0)
 static func noticed() -> float: return 0.92 if on("cow") else 1.0
 
 

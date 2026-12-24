@@ -791,6 +791,7 @@ class Board extends Mini:
 	var said := "Pick two things that go together."
 	var glow_ := 0.0
 	var _at := 0 # which one what he said was about
+	var _wrong := 0 # in a row
 	const NOPE := ["No. That's crazy. And I know crazy.", "I pinned it. I stared at it. I unpinned it.", "Those two have never met.", "Even the forum wouldn't buy that.", "My string is wasted on this."]
 
 	func auto() -> void:
@@ -851,11 +852,14 @@ class Board extends Mini:
 					return
 				G.thoughts.append(th[2])
 				G.cred += 5
+				_wrong = 0
 				said = th[3]
 				glow_ = 1.0
 				Sound.play("clue")
 				return
+		_wrong += 1
 		said = Fresh.of(NOPE)
+		if _wrong % 3 == 0 and G.step_id == "board" and "bp" not in G.thoughts: said = "Letters. \"B.P.\" The Tupperware had letters on it. So did my FILE." # he can't leave till he's got it
 		Sound.play("bonk", -8.0)
 
 	func step(dt: float) -> void:

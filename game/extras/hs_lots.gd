@@ -219,6 +219,7 @@ static func use(s: Story, id: String) -> bool:
 ## He knocks. Whoever writes a street can say what's heard there: const HEARD := {"b3": ["a line", "another"]}, in any file here.
 ## Otherwise it's whoever hs_doors.gd says it is.
 static func knock(s: Story, at: String) -> void:
+	if await Sides.door(s, at): return
 	var g := s.g
 	var own: Array = Extras.table("HEARD").get(at, [])
 	g.lock()
