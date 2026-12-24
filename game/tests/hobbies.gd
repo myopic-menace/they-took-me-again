@@ -45,7 +45,7 @@ func _ready() -> void:
 		if w.begins_with("own_"): # own_moat_disco: those too, wherever they fit
 			for id: String in w.trim_prefix("own_").split("_"):
 				Lair.sub("own")[id] = true
-				Lair.sub("at").clear() if id == "none" else Lair.sub("at").merge({id: {"tapestry": [3.6, 1.08, 0.0], "portrait": [1.08, 8.0, 90.0], "map": [1.08, 5.6, 90.0], "clock": [1.08, 3.0, 90.0], "disco": [5.5, 5.2, 0.0], "moat": [5.0, 7.2, 0.0], "popcorn": [6.5, 3.6, 0.0], "bubble": [3.0, 4.4, 0.0], "periscope": [7.2, 5.4, 0.0], "jukebox": [4.6, 3.4, 0.0], "meter": [6.4, 7.6, 0.0], "gator": [4.4, 5.6, 0.0], "case": [5.0, 6.4, 0.0], "neon": [3.4, 1.08, 0.0], "fizz": [7.9, 3.6, 0.0], "massage": [6.6, 7.4, 180.0], "gong": [4.2, 3.7, 0.0], "tank": [2.6, 4.9, 0.0], "swing": [6.4, 3.4, 0.0], "chandelier": [5.2, 4.9, 0.0], "goodrug": [5.2, 4.9, 0.0], "foosball": [7.4, 6.0, 0.0], "bust": [3.2, 5.9, 0.0], "fog": [4.4, 8.6, 0.0], "cooler": [8.4, 6.6, 0.0]}.get(id, [5, 5, 0])}, true)
+				Lair.sub("at").clear() if id == "none" else Lair.sub("at").merge({id: {"tapestry": [3.6, 1.08, 0.0], "portrait": [1.08, 8.0, 90.0], "map": [1.08, 5.6, 90.0], "clock": [1.08, 3.0, 90.0], "disco": [5.5, 5.2, 0.0], "moat": [5.0, 7.2, 0.0], "popcorn": [6.5, 3.6, 0.0], "bubble": [3.0, 4.4, 0.0], "periscope": [7.2, 5.4, 0.0], "jukebox": [4.6, 3.4, 0.0], "meter": [6.4, 7.6, 0.0], "gator": [4.4, 5.6, 0.0], "case": [5.0, 6.4, 0.0], "neon": [3.4, 1.08, 0.0], "fizz": [7.9, 3.6, 0.0], "massage": [6.6, 7.4, 180.0], "gong": [4.2, 3.7, 0.0], "tank": [2.6, 4.9, 0.0], "swing": [6.4, 3.4, 0.0], "chandelier": [5.2, 4.9, 0.0], "goodrug": [5.2, 4.9, 0.0], "foosball": [7.4, 6.0, 0.0], "bust": [3.2, 5.9, 0.0], "fog": [4.4, 8.6, 0.0], "cooler": [8.4, 6.6, 0.0], "pinball": [6.5, 4.5, 0.0]}.get(id, [5, 5, 0])}, true)
 			continue
 		if w.begins_with("walls_"): # walls_w_cow_f_shag
 			Paint.box().merge({"wall": w.substr(6, w.find("_f_") - 6), "floor": w.substr(w.find("_f_") + 1)}, true)
@@ -70,12 +70,21 @@ func _ready() -> void:
 			g.playing = false
 			ui.visible = true
 			continue
-		var m: Mini = ComicBooks.Rack.new({"at": 7 if w == "rack1" else 1, "bag": []}) if w.begins_with("rack") else ComicBooks.Longbox.new({"at": 7, "out": {}}) if w == "longbox" else ComicBooks.Reader.new({"id": w.trim_prefix("read_")}) if w.begins_with("read_") else SnackStand.Rush.new({"shift": int(w.right(1)), "quiet": true}) if w.begins_with("rush") else Blade.Duel.new({"foes": [Blade.RIVALS[int(w.right(1))], Blade.RIVALS[int(w.right(1))], Blade.RIVALS[int(w.right(1))]], "once": true, "title": "THE DRAW"}) if w.begins_with("rival") else Mint.Binder.new({"pick": true}) if w == "five" else Mint.Duel.new({"who": "Gus", "likes": 1, "strong": 1, "twist": "open"}) if w == "twist" else Mint.Open.new({"cards": [6, 36, 23], "new": [true, true, false]}) if w == "open" else Mint.Binder.new() if w == "binder" else Mint.Loupe.new({"card": 34, "real": false}) if w == "loupe" else Mint.Duel.new({"who": "Wanda", "likes": 1, "strong": 1}) if w.begins_with("who") else Lair.Plan.new({"page": int(w.right(1)), "row": 2}) if w.begins_with("plan") else Lair.Sniff.new({"what": Lair.NOSE.keys()}) if w == "sniff" else Snacks.Mix.new() if w.begins_with("mix") else Blade.play({"odd": "slice2", "duel": "draw2", "now": "draw", "won": "practice", "never": "gerald3"}.get(w, w))
+		var m: Mini = Pinball.Table.new({"out": {}}) if w.begins_with("pin") else ComicBooks.Rack.new({"at": 7 if w == "rack1" else 1, "bag": []}) if w.begins_with("rack") else ComicBooks.Longbox.new({"at": 7, "out": {}}) if w == "longbox" else ComicBooks.Reader.new({"id": w.trim_prefix("read_")}) if w.begins_with("read_") else SnackStand.Rush.new({"shift": int(w.right(1)), "quiet": true}) if w.begins_with("rush") else Blade.Duel.new({"foes": [Blade.RIVALS[int(w.right(1))], Blade.RIVALS[int(w.right(1))], Blade.RIVALS[int(w.right(1))]], "once": true, "title": "THE DRAW"}) if w.begins_with("rival") else Mint.Binder.new({"pick": true}) if w == "five" else Mint.Duel.new({"who": "Gus", "likes": 1, "strong": 1, "twist": "open"}) if w == "twist" else Mint.Open.new({"cards": [6, 36, 23], "new": [true, true, false]}) if w == "open" else Mint.Binder.new() if w == "binder" else Mint.Loupe.new({"card": 34, "real": false}) if w == "loupe" else Mint.Duel.new({"who": "Wanda", "likes": 1, "strong": 1}) if w.begins_with("who") else Lair.Plan.new({"page": int(w.right(1)), "row": 2}) if w.begins_with("plan") else Lair.Sniff.new({"what": Lair.NOSE.keys()}) if w == "sniff" else Snacks.Mix.new() if w.begins_with("mix") else Blade.play({"odd": "slice2", "duel": "draw2", "now": "draw", "won": "practice", "never": "gerald3"}.get(w, w))
 		ui.add_child(m)
 		m.size = Vector2(1280, 800)
 		await get_tree().process_frame
 		m.t = 2.0
 		if w.begins_with("read_"): m.shown = 3
+		if w == "pin1":
+			m.launch()
+			seed(3)
+			for k in 300: m.run(1.0 / 60.0)
+			m.press[0] = true
+			m.run(0.05)
+			m.down[1] = true
+			m.ufo[2] = true
+			m.open = false
 		match w:
 			"rush0", "rush1", "rush2", "rush3":
 				seed(4)
