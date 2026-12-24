@@ -183,8 +183,10 @@ const GOES := {
 	"fair": [[8, 22.4], [23, 22.4], [31, 22.4], [48, 22.4], [62, 21], [71, 22.4], [38, 30], [38, 44], [56, 26], [55.6, 37.6], [16.6, 41], [27, 41]],
 	"mall": [[24, 26], [41, 20], [58, 26], [58, 40], [41, 44], [24, 40]],
 }
-## Traffic: [the road's line, which way along x, how far the road runs]
-const ROADS := {"pudding": [[39.1, 1, 118], [41.0, -1, 118], [67.1, 1, 222], [69.0, -1, 222], [95.1, 1, 222], [125.0, -1, 222], [151.1, 1, 222], [181.0, -1, 222], [207.1, 1, 222]], "up_town": [[59.1, 1, 116], [61.0, -1, 116]], "east": [[31.1, 1, 92], [33.0, -1, 92]]}
+## Traffic: [the road's line, which way along x, how far the road runs]. It starts where the map does. On a long road, only the
+## stretch he's on has cars: they turn in from a side street, out of sight.
+const NEAR := 60.0
+const ROADS := {"pudding": [[39.1, 1, 378], [41.0, -1, 378], [67.1, 1, 378], [69.0, -1, 378], [-16.9, 1, 48], [95.1, 1, 378], [125.0, -1, 378], [151.1, 1, 378], [181.0, -1, 378], [207.1, 1, 378]], "up_town": [[59.1, 1, 116], [61.0, -1, 116]], "east": [[31.1, 1, 92], [33.0, -1, 92]]}
 ## Animals: [kind, how many, x, z, spread]
 const BEASTS := {
 	"pudding": [["bird", 6, 96, 35, 6], ["bird", 5, 60, 48, 8], ["bird", 4, 28, 45, 7], ["squirrel", 2, 24, 40, 12], ["squirrel", 2, 92, 46, 10], ["raccoon", 2, 40, 62, 10], ["goose", 1, 84, 47, 5]],
@@ -251,8 +253,8 @@ func fill() -> void:
 				beasts.append(_beast(b[0], at))
 	if ROADS.has(place.key):
 		for road: Array in ROADS[place.key]:
-			if road[0] > place.d: continue # that street isn't there yet
-			var r: Array = [road[0], road[1], mini(road[2], place.w)]
+			if road[0] > place.z0 + place.d: continue # that street isn't there yet
+			var r: Array = [road[0], road[1], mini(road[2], place.x0 + place.w), place.x0]
 			cars.append({"n": null, "r": r, "t": randf_range(2.0, 25.0), "v": 0.0, "honk": 0.0})
 
 
@@ -452,9 +454,9 @@ func _walk(c: Dictionary, dt: float, me: Vector3) -> void:
 
 
 ## Something's standing in the road this evening: chairs, a truck. Then nobody drives there.
-func _shut(z: float) -> bool:
+func _shut(z: float, x: float) -> bool:
 	for n: Node3D in place._still.get_children():
-		if absf(n.position.z - z) < 2.6 and not n.is_queued_for_deletion():
+		if absf(n.position.z - z) < 2.6 and absf(n.position.x - x) < NEAR + 5.0 and not n.is_queued_for_deletion():
 			var s: Vector3 = n.get_meta("size", Vector3.ZERO)
 			var deep := s.x if absf(n.basis.z.x) > 0.7 else s.z
 			if s.y > 0.25 and n.position.y < 1.0 and absf(n.position.z - z) < 0.9 + deep * 0.5: return true
@@ -475,11 +477,14 @@ func _drive(c: Dictionary, dt: float, me: Vector3) -> void:
 	if c.n == null:
 		c.t -= dt
 		if c.t <= 0.0:
-			var x0 := 2.5 if way > 0 else float(c.r[2]) - 2.5
+			if me.x < c.r[3] - NEAR or me.x > c.r[2] + NEAR or absf(me.z - c.r[0]) > 45.0:
+				c.t = 2.0
+				return
+			var x0 := maxf(c.r[3] + 2.5, me.x - NEAR) if way > 0 else minf(c.r[2] - 2.5, me.x + NEAR)
 			if absf(me.x - x0) < 13.0 and absf(me.z - c.r[0]) < 12.0:
 				c.t = 3.0 # not while he is watching the end of the world
 				return
-			if _shut(c.r[0]):
+			if _shut(c.r[0], me.x):
 				c.t = 6.0
 				return
 			c.n = Kit.prop("car", {"c": CARS[randi() % CARS.size()]})
@@ -514,7 +519,7 @@ func _drive(c: Dictionary, dt: float, me: Vector3) -> void:
 	n.visible = place.inside < 0 or place.seen(n.position)
 	if side < 1.15 and absf(ahead) < 2.3 and not g.robot and g.busy == 0: # nobody walks through a car
 		g.norb.position = place.slide(g.norb.position, Vector3(0, 0, (1.0 if me.z >= n.position.z else -1.0) * dt * 5.0))
-	if n.position.x < 2.0 or n.position.x > c.r[2] - 2.0:
+	if n.position.x < c.r[3] + 2.0 or n.position.x > c.r[2] - 2.0 or absf(n.position.x - me.x) > NEAR + 10.0 or absf(n.position.z - me.z) > 60.0:
 		if absf(me.x - n.position.x) > 13.0 or c.v > 3.0:
 			n.queue_free()
 			c.n = null
@@ -721,7 +726,7 @@ static func odd_count() -> int:
 func _near(far: float) -> Vector3:
 	for i in 24:
 		var at := g.norb.position + Vector3(far, 0, 0).rotated(Vector3.UP, randf() * TAU)
-		if at.x < 2 or at.z < 2 or at.x > place.w - 2 or at.z > place.d - 2:
+		if at.x < place.x0 + 2 or at.z < place.z0 + 2 or at.x > place.x0 + place.w - 2 or at.z > place.z0 + place.d - 2:
 			continue
 		at = place.nearest_free(at)
 		if place.clear(g.norb.position, at) and (not place.sky or place.room_of(at) < 0):
@@ -866,7 +871,7 @@ func happen(id: String) -> void:
 					if c.n: c.n.queue_free()
 					c.n = Kit.prop("car", {"c": "b8a684"})
 					place.add_child(c.n)
-					c.n.position = Vector3(clampf(me.x - 11.0 * r[1], 3, r[2] - 3), 0, r[0])
+					c.n.position = Vector3(clampf(me.x - 11.0 * r[1], place.x0 + 3, r[2] - 3), 0, r[0])
 					c.n.rotation.y = PI / 2 * r[1]
 					c.v = 2.0
 					c.top = 2.0

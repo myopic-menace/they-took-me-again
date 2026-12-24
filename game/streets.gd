@@ -1,51 +1,116 @@
 class_name Streets
 extends RefCounted
-## The rest of Pudding Falls: the streets that were always there, south and east of the ones he knew. It's all one map with the
-## old town ("pudding"), which it's added on to without moving any of it. The roads, the lots and what's on each are here.
-## What's built on a lot comes from somebody else: stores from extras/shops.gd, houses and homes from extras/hs_lots.gd, and
-## what's between them from any file in extras/ with a `static func street(p: Place)`.
+## The rest of Pudding Falls: the streets that were always there, all the way round the ones he knew. It's all one map with the
+## old town ("pudding"), which hasn't moved: what's west and north of it is below nought. The roads, the lots and what's on each
+## are here, in districts. A picture of it all is made by docs/town/draw_map.py.
+## What's on a lot comes from somebody else: stores from extras/shops.gd, houses and homes from extras/hs_lots.gd, and what's
+## between them (and the schools, the parks and the rest) from any file in extras/ with a `static func street(p: Place)`.
 ##
 ## What's heard through a door goes in `const HEARD := {"n2": ["A line."]}` in a street's own file, by lot.
 ##
-## A lot is 14 by 14, and its south side is on the sidewalk. Everything faces south, which is where it's seen from, so nothing
-## taller than about 1.2 goes along the south side of a street. A door with a mat and a lamp can be got into some day. One
-## without is somebody's, and all he can do is knock.
+## A lot is 14 by 14 (12 wide downtown), and its south side is on the sidewalk. Everything faces south, which is where it's seen
+## from, so nothing taller than about 1.2 goes along the south side of a street. A door with a mat and a lamp can be got into
+## some day. One without is somebody's, and all he can do is knock.
 
-## How many of the streets are out. 0: none, it's the old town. 1: Biscuit, Custard and Fork Lane. 2: Noodle and Pickle too. 3: all of it, to the east as well.
-## The map's only as big as that. Try 3 to see what's being worked on.
+## How much of it is out. 0: none, it's the old town. 1: Norb's neighborhood, west and north, and Biscuit and Custard Street.
+## 2: downtown as well. 3: the south, the north side and the east side too, which is all of it. The map's only as big as that. Try 3 to see what's being worked on.
 const STAGE := 0
-const W := 118 if STAGE < 1 else 138 if STAGE < 3 else 222
-const D := 78 if STAGE < 1 else 142 if STAGE < 2 else 198 if STAGE < 3 else 226
+## Where the map's corners are, at each.
+const EDGES := [Rect2i(0, 0, 118, 78), Rect2i(-136, -72, 274, 214), Rect2i(-136, -72, 442, 298), Rect2i(-136, -72, 514, 368)]
 const WALK := Places.WALK
 const ROAD := Places.ROAD
-## East to west: [name, where the road starts, from x, which stage it comes in]. They go on to the edge of the map. Roads are 4
-## wide, with 2 of sidewalk on each side.
-const ROWS := {"b": ["Biscuit Street", 94, 0, 1], "c": ["Custard Street", 122, 0, 1], "n": ["Noodle Street", 150, 0, 2], "p": ["Pickle Street", 178, 0, 2],
-	"l": ["Last Street", 206, 0, 3], "s": ["Saucer Street", 38, 122, 3], "g": ["Gravy Boulevard", 66, 118, 1]}
-## The lanes that cross them: [name, where the road starts, from z, which stage]. They end at the last street.
-const LANES := {"spoon": ["Spoon Lane", 52, 68, 1], "fork": ["Fork Lane", 122, 0, 1], "ladle": ["Ladle Lane", 178, 36, 3]}
-## Where the lots are along a street, from the west. The third one on Biscuit Street is "b3". Saucer Street and the new end of
-## Gravy Boulevard only have the last five, so "s1" is at the eighth of these.
-const ALONG := [3, 19, 35, 59, 74, 89, 104, 130, 145, 160, 186, 202]
-## What's on each: "shop:<its key>", "home:<its name>" for one he can get into ("home" is kept for one that isn't picked yet), "green" for no building at all, or "locked".
-const LOTS := {
-	"b1": "locked", "b2": "locked", "b3": "home:boxes", "b4": "locked", "b5": "locked", "b6": "locked", "b7": "home:lava", "b8": "locked", "b9": "home:plants", "b10": "locked", "b11": "green", "b12": "locked",
-	"c1": "home:table", "c2": "locked", "c3": "locked", "c4": "green", "c5": "locked", "c6": "locked", "c7": "locked", "c8": "home", "c9": "locked", "c10": "locked", "c11": "home", "c12": "locked",
-	"n1": "locked", "n2": "home:lost", "n3": "locked", "n4": "green", "n5": "home:piano", "n6": "locked", "n7": "locked", "n8": "locked", "n9": "home", "n10": "locked", "n11": "locked", "n12": "home",
-	"p1": "home:heat", "p2": "locked", "p3": "green", "p4": "locked", "p5": "locked", "p6": "home:clocks", "p7": "locked", "p8": "locked", "p9": "locked", "p10": "home", "p11": "locked", "p12": "locked",
-	"l1": "locked", "l2": "locked", "l3": "home:show", "l4": "green", "l5": "locked", "l6": "locked", "l7": "home:noises", "l8": "locked", "l9": "shop:s10", "l10": "locked", "l11": "home", "l12": "locked",
-	"s1": "home:hide", "s2": "shop:s11", "s3": "green", "s4": "locked", "s5": "home",
-	"g1": "locked", "g2": "shop:s12", "g3": "home:ball", "g4": "locked", "g5": "green",
+## East to west: [name, where the road starts, and each piece of it: from x, to x, which stage]. Roads are 4 wide, with 2 of
+## sidewalk on each side.
+const ROWS := {
+	"u": ["Butter Street", -46, [[-136, 50, 1], [122, 378, 3]]], "y": ["Syrup Street", -18, [[-136, 50, 1], [122, 378, 3]]], "w": ["Waffle Street", 10, [[-136, -2, 1], [122, 378, 3]]],
+	"m": ["Maple Street", 38, [[-136, 0, 1], [118, 126, 1], [126, 306, 2], [306, 378, 3]]], "g": ["Gravy Boulevard", 66, [[-136, 0, 1], [118, 126, 1], [126, 306, 2], [306, 378, 3]]],
+	"b": ["Biscuit Street", 94, [[-6, 126, 1], [126, 306, 2], [306, 378, 3]]], "c": ["Custard Street", 122, [[-136, 126, 1], [126, 306, 2], [306, 378, 3]]],
+	"n": ["Noodle Street", 150, [[126, 306, 2], [306, 378, 3], [-68, 126, 3]]], "p": ["Pickle Street", 178, [[126, 306, 2], [306, 378, 3], [-136, 126, 3]]], "l": ["Last Street", 206, [[126, 306, 2], [306, 378, 3], [-68, 126, 3]]],
+	"k": ["Skillet Road", 262, [[-136, 378, 3]]],
 }
+## The lanes that cross them, the same way round: from z, to z.
+const LANES := {"whisk": ["Whisk Lane", -68, [[-46, 126, 1], [126, 266, 3]]], "farm": ["Farm Lane", -6, [[-46, 38, 1], [70, 98, 1]]], "spoon": ["Spoon Lane", 52, [[70, 126, 1], [126, 266, 3]]],
+	"fork": ["Fork Lane", 122, [[16, 126, 1], [126, 210, 2], [-46, 16, 3], [210, 266, 3]]], "ladle": ["Ladle Lane", 178, [[42, 210, 2], [-46, 38, 3]]],
+	"colander": ["Colander Lane", 238, [[42, 210, 2], [-46, 38, 3], [210, 266, 3]]], "grater": ["Grater Lane", 298, [[42, 210, 2], [-46, 38, 3], [210, 266, 3]]]}
+## Where the lots are along each, by number: [from x, ...]. A capital letter is the downtown end of a street, or the
+## north side for Butter, Syrup and Waffle. "me", "ge" and so on are the east side.
+const WEST := [-131, -116, -101, -86, -56, -41, -26, 4, 19, 34]
+const SOUTH := [3, 19, 35, 59, 74, 89, 104, -56, -41, -26]
+const DOWN := [128, 140, 152, 164, 186, 198, 210, 222]
+const NORTH := [128, 143, 158, 186, 201, 216, 246, 261, 276, 306, 321, 336, 351]
+const EAST := [306, 321, 336, 351]
+## What's on each: "home:<its name>" for one he can get into ("home" is kept for one that isn't picked yet), "green"
+## for no building at all, "open" for one that's waiting for something, "locked", "folk:<who>" for
+## somebody he knows who never asks him in, or one of BUILDERS and its key: "shop:hw".
+## A key that isn't built yet gets a plain front.
+const LOTS := {
+	"u1": "locked", "u2": "home", "u3": "locked", "u4": "locked", "u5": "locked", "u6": "home:plants", "u7": "locked", "u8": "locked", "u9": "locked", "u10": "food:bb",
+	"y1": "locked", "y2": "locked", "y3": "home:ball", "y4": "locked", "y5": "locked", "y6": "locked", "y7": "home:dot", "y8": "locked", "y9": "locked", "y10": "locked",
+	"w1": "locked", "w2": "locked", "w3": "locked", "w4": "home:kiran", "w5": "locked", "w6": "home:hide", "w7": "locked",
+	"m1": "home", "m2": "locked", "m3": "locked", "m4": "locked", "m5": "home:wanda", "m6": "locked", "m7": "locked",
+	"g1": "locked", "g2": "home", "g3": "locked", "g4": "locked", "g5": "locked", "g6": "home", "g7": "locked",
+	"b1": "locked", "b2": "locked", "b3": "home:boxes", "b4": "locked", "b5": "locked", "b6": "locked", "b7": "home:lava",
+	"c1": "home:table", "c2": "locked", "c3": "locked", "c4": "green", "c5": "locked", "c6": "locked", "c7": "locked",
+	"n1": "locked", "n2": "home:lost", "n3": "locked", "n4": "green", "n5": "home:piano", "n6": "locked", "n7": "locked", "n8": "locked", "n9": "locked", "n10": "home:brad",
+	"p1": "home:heat", "p2": "locked", "p3": "green", "p4": "locked", "p5": "locked", "p6": "home:clocks", "p7": "locked", "p8": "service:fu", "p9": "folk:tilly", "p10": "locked",
+	"l1": "locked", "l2": "folk:barnaby", "l3": "home:show", "l4": "green", "l5": "locked", "l6": "locked", "l7": "home:noises", "l8": "locked", "l9": "locked", "l10": "home",
+	"U1": "locked", "U2": "home", "U3": "locked", "U4": "folk:gladys", "U5": "locked", "U6": "home", "U7": "locked", "U8": "locked", "U9": "home", "U10": "locked", "U11": "locked", "U12": "locked", "U13": "home",
+	"Y1": "locked", "Y2": "locked", "Y3": "home:noreen", "Y4": "locked", "Y5": "home", "Y6": "locked", "Y7": "locked", "Y8": "home", "Y9": "locked", "Y10": "locked", "Y11": "home", "Y12": "locked", "Y13": "locked",
+	"W1": "home:marlene", "W2": "locked", "W3": "locked", "W4": "folk:lyle", "W5": "locked", "W6": "home", "W7": "locked", "W8": "locked", "W9": "locked", "W10": "home", "W11": "locked", "W12": "locked", "W13": "locked",
+	"me1": "locked", "me2": "home", "me3": "locked", "me4": "locked",
+	"ge1": "locked", "ge2": "folk:rhonda", "ge3": "locked", "ge4": "home",
+	"be1": "home", "be2": "locked", "be3": "locked", "be4": "locked",
+	"ce1": "locked", "ce2": "locked", "ce3": "home:odell", "ce4": "locked",
+	"ne1": "locked", "ne2": "home", "ne3": "locked", "ne4": "locked",
+	"pe1": "locked", "pe2": "locked", "pe3": "locked", "pe4": "home",
+	"M1": "shop:hw", "M2": "shop:do", "M3": "shop:vi", "M4": "shop:mu", "M5": "shop:th", "M6": "shop:ck", "M7": "shop:pt", "M8": "shop:fl",
+	"G1": "shop:bn", "G2": "shop:po", "G3": "shop:ph", "G4": "service:br", "G5": "shop:bu", "G6": "food:ba", "G7": "food:gr", "G8": "food:ic",
+	"B5": "food:pz", "B6": "food:mo", "B7": "food:br", "B8": "food:po",
+	"C1": "shop:cm", "C2": "shop:an", "C3": "shop:pw", "C4": "shop:ar", "C5": "shop:ct", "C6": "shop:cr", "C7": "shop:bi", "C8": "shop:ta",
+	"N1": "service:nw", "N2": "service:ey", "N3": "service:dn", "N4": "service:vt",
+	"P1": "food:ch", "P2": "food:fa", "P3": "food:so", "P4": "food:bu", "P5": "shop:la", "P6": "shop:mt", "P7": "service:tt", "P8": "service:tm",
+}
+## Bigger things: where, which stage they're in, and what they're called on his map. Whoever builds one keeps inside it, and
+## nothing else is put there. The south side of each is on a sidewalk.
+const GROUNDS := {
+	"elementary": [Rect2i(-132, 74, 60, 46), 1, "Elementary school"], "small_park": [Rect2i(-60, 74, 50, 46), 1, "Little park"],
+	"city_hall": [Rect2i(128, 74, 48, 18), 2, "City Hall"], "grocery": [Rect2i(186, 130, 48, 18), 2, "Groceries"],
+	"used_cars": [Rect2i(128, 186, 24, 18), 2, "Used cars"], "car_wash": [Rect2i(152, 186, 12, 18), 2, "Car wash"], "lodge": [Rect2i(164, 186, 12, 18), 2, "The lodge"], "storage": [Rect2i(186, 186, 48, 18), 2, "Storage"],
+	"hospital": [Rect2i(246, 18, 50, 18), 2, "Hospital"], "courthouse": [Rect2i(246, 46, 25, 18), 2, "Courthouse"], "jail": [Rect2i(271, 46, 25, 18), 2, "Jail"],
+	"fire": [Rect2i(246, 74, 25, 18), 2, "Fire station"], "community": [Rect2i(271, 74, 25, 18), 2, "Community center"], "senior": [Rect2i(246, 102, 25, 18), 2, "Senior center"], "buses": [Rect2i(271, 102, 25, 18), 2, "Bus station"],
+	"market": [Rect2i(246, 130, 25, 18), 2, "Market lot"], "dog_park": [Rect2i(271, 130, 25, 18), 2, "Dog park"], "garden": [Rect2i(246, 158, 50, 18), 2, "Community garden"], "motel": [Rect2i(246, 186, 50, 18), 2, "Motel"],
+	"high": [Rect2i(-132, 130, 60, 46), 3, "High school"], "church": [Rect2i(-132, 186, 20, 40), 3, "Church"], "graveyard": [Rect2i(-111, 186, 39, 40), 3, "Graveyard"], "farm_stand": [Rect2i(-132, 240, 20, 20), 3, "Farm stand"], "crops": [Rect2i(-111, 232, 39, 28), 3, "Somebody's corn"],
+	"trailers": [Rect2i(-60, 216, 108, 44), 3, "Trailer park"], "factory": [Rect2i(60, 216, 58, 44), 3, "Factory"], "big_park": [Rect2i(130, 214, 104, 46), 3, "Big park"], "old_works": [Rect2i(246, 216, 50, 44), 3, "The old works"],
+	"middle": [Rect2i(306, 184, 60, 20), 3, "Middle school"], "preschool": [Rect2i(306, 232, 24, 28), 3, "Preschool"], "water_tower": [Rect2i(336, 232, 20, 28), 3, "Water tower"],
+	"power": [Rect2i(130, 270, 50, 16), 3, "Power station"], "water": [Rect2i(186, 270, 48, 16), 3, "Water works"], "factory2": [Rect2i(246, 270, 60, 16), 3, "Factory"], "radio": [Rect2i(312, 270, 40, 16), 3, "Radio station"],
+}
+## Who builds what: each has a `static func build(p: Place, key: String, x: int, z: int)`, for a building of 10 by 8 with its door
+## in the south side, and does nothing for a key it hasn't got.
+const BUILDERS := {"shop": "res://extras/shops.gd", "food": "res://extras/eats.gd", "service": "res://extras/services.gd"}
+## What it says on the front of one that isn't built yet: a lot, and one of the GROUNDS.
+const FRONTS := {"shop:hw": "HARDWARE", "shop:do": "DONUTS", "shop:vi": "VIDEO", "shop:mu": "MUSIC", "shop:th": "THRIFT", "shop:ck": "CLOCKS", "shop:pt": "PETS", "shop:fl": "FLOWERS", "shop:bn": "BANK", "shop:po": "POST OFFICE", "shop:ph": "DRUGS",
+	"shop:bu": "MEAT", "shop:cm": "COMICS", "shop:an": "ANTIQUES", "shop:pw": "PAWN", "shop:ar": "SURPLUS", "shop:ct": "CRAFTS", "shop:cr": "TAROT", "shop:bi": "BICYCLES", "shop:ta": "TAILOR", "shop:la": "LAUNDRY", "shop:mt": "MATTRESSES",
+	"service:br": "BARBER", "service:nw": "NEWS", "service:ey": "EYES", "service:dn": "DENTIST", "service:vt": "VET", "service:tt": "TATTOOS", "service:tm": "TEMPS", "service:fu": "FUNERALS",
+	"food:ba": "BAKERY", "food:gr": "COFFEE", "food:ic": "ICE CREAM", "food:pz": "PIZZA", "food:mo": "MOVIES", "food:br": "BAR", "food:po": "POOL", "food:ch": "NOODLES", "food:fa": "DINING", "food:so": "SODA", "food:bu": "BURGERS", "food:bb": "ROOMS"}
+const STANDING := {"elementary": "SCHOOL", "city_hall": "CITY HALL", "grocery": "GROCERIES", "lodge": "LODGE", "storage": "STORAGE", "hospital": "HOSPITAL", "courthouse": "COURTHOUSE", "jail": "JAIL", "fire": "FIRE", "community": "COMMUNITY CENTER",
+	"senior": "SENIORS", "buses": "BUSES", "motel": "MOTEL", "high": "HIGH SCHOOL", "church": "CHURCH", "factory": "WORKS", "old_works": "PUDDING", "middle": "SCHOOL", "preschool": "PRESCHOOL", "power": "POWER", "water": "WATER", "factory2": "WORKS", "radio": "RADIO"}
 const SIGNS := {
-	"b": ["\"BISCUIT STREET.\" Seven doors. I've got a pin for every one of them. I need more PINS.", "It's called Biscuit Street because of Mr. Biscuit. He sold SHOES."],
+	"b": ["\"BISCUIT STREET.\" Six doors and a hedge. I've got a pin for every one of them. I need more PINS.", "It's called Biscuit Street because of Mr. Biscuit. He sold SHOES."],
 	"c": ["\"CUSTARD STREET.\" There was a vote. It beat \"Second Biscuit Street\" by ONE.", "It's a long street. It's got a bend in it, if you walk it with your eyes shut."],
 	"n": ["\"NOODLE STREET.\" It's the straightest one we've got. Nobody's going to TALK about that.", "Noodle Street's got two ends. I've checked. I had to do it TWICE."],
 	"p": ["\"PICKLE STREET.\" I can't walk down it without getting hungry. I can't walk down ANYTHING without getting hungry.", "It used to be Cucumber Street. They left it too LONG."],
-	"l": ["\"LAST STREET.\" There's nothing after it. They're very SURE about that.", "\"LAST STREET.\" It was the first one built. So somebody KNEW."],
-	"s": ["\"SAUCER STREET.\" They put up a SIGN. They're not even HIDING it.", "It's for the cups. That's what the Sheriff said. He said it very FAST."],
+	"l": ["\"LAST STREET.\" There's another one after it. NOBODY'S fixed the sign.", "\"LAST STREET.\" It was the first one built. So somebody KNEW."],
+	"u": ["\"BUTTER STREET.\" It's the top one. Everything ends up below it. Think about THAT.", "It was going to be Margarine Street. There was a LAWSUIT."],
+	"y": ["\"SYRUP STREET.\" The paper's always late here. It's in the NAME.", "Six people on Syrup Street have the same doormat. SIX. That's not a sale. That's a UNIFORM."],
+	"w": ["\"WAFFLE STREET.\" It's all little squares, from above. They don't want you to know that.", "I had a paper round here. For a DAY. I had questions about the paper."],
+	"m": ["It's still Maple Street. It goes on west. Nobody TOLD me.", "\"MAPLE STREET.\" There's one maple. I've counted it."],
+	"whisk": ["\"WHISK LANE.\" You're meant to go down it fast. In CIRCLES.", "\"WHISK LANE.\" The school bus takes it at eleven miles an hour. I've clocked it."],
+	"farm": ["\"FARM LANE.\" The farm's the other way. That's how you know it's a LANE.", "It runs right past our house. We've lived here thirty years and I'm still getting used to it."],
 	"g": ["It's still Gravy Boulevard. It goes on. Gravy DOES.", "This end of it hasn't got a town in it. It's just got people."],
 	"ladle": ["\"LADLE LANE.\" It's like Spoon Lane. But for more PEOPLE.", "Spoon, fork, ladle. There's no knife. I asked. They changed the SUBJECT."],
+	"k": ["\"SKILLET ROAD.\" It's the last road with a name. After that they're just NUMBERS.", "It's all chimneys, down here. I like to know what's coming OUT of them. Nobody will say."],
+	"grater": ["\"GRATER LANE.\" There's a Lesser Lane somewhere. They won't say WHERE.", "\"GRATER LANE.\" It's got a rough SURFACE. Somebody was very pleased with that."],
+	"colander": ["\"COLANDER LANE.\" Somebody on the council thinks he's FUNNY.", "It's full of holes. I've written to them. They said, \"Well, yes.\""],
 	"spoon": ["Spoon Lane goes ALL the way down. I'd always turned round at the bowling.", "\"SPOON LANE.\" It stirs."],
 	"fork": ["\"FORK LANE.\" There isn't one. It's STRAIGHT. I've written to them.", "\"FORK LANE.\" North, it's Upper Pudding. South, it's more. It's the \"MORE\" that bothers me."],
 }
@@ -54,99 +119,145 @@ const SIGNS := {
 static func u(id: String, name_: String, look: Variant = "", more := {}) -> Dictionary: return UpPlaces.u(id, name_, look, more)
 
 
-## The north west corner of a lot.
+static func edge() -> Rect2i: return EDGES[STAGE]
+
+
+static func _along(row: String) -> Array: return EAST if row.length() > 1 else NORTH if row in ["U", "Y", "W"] else DOWN if row != row.to_lower() else WEST if row in ["u", "y", "w", "m", "g"] else SOUTH
+
+
+## The north west corner of a lot: "b3" is the third one on Biscuit Street.
 static func corner(id: String) -> Vector2i:
-	return Vector2i(ALONG[int(id.substr(1)) - 1 + (7 if id[0] in ["s", "g"] else 0)], int(ROWS[id[0]][1]) - 16)
+	var row := id.rstrip("0123456789")
+	return Vector2i(_along(row)[int(id.trim_prefix(row)) - 1], int(ROWS[id[0].to_lower()][1]) - 16)
 
 
-## Whether it's there yet.
-static func out(id: String) -> bool: return ROWS[id[0]][3] <= STAGE and corner(id).x + 14 < W
-static func rows() -> Array: return ROWS.keys().filter(func(k: String) -> bool: return ROWS[k][3] <= STAGE)
-static func lanes() -> Array: return LANES.keys().filter(func(k: String) -> bool: return LANES[k][3] <= STAGE)
-## The road that's furthest south.
-static func last() -> int: return D - 20
+## Whether it's there yet, a lot ("b3") or one of the GROUNDS.
+static func out(id: String) -> bool:
+	if GROUNDS.has(id): return GROUNDS[id][1] <= STAGE
+	var x := corner(id).x
+	return ROWS[id[0].to_lower()][2].any(func(q: Array) -> bool: return q[2] <= STAGE and x >= q[0] and x < q[1])
 
 
-## Everything south of Gravy Boulevard and east of Maple Street. places.gd calls it, once the old town's up.
+## Every lot that's out: [id, what's on it].
+static func lots() -> Array: return LOTS.keys().filter(out).map(func(id: String) -> Array: return [id, LOTS[id]])
+
+
+## The pieces of road that are out: [which, where it starts, from, to].
+static func _pieces(of: Dictionary) -> Array:
+	var l: Array = []
+	for k: String in of:
+		for q: Array in of[k][2]:
+			if q[2] <= STAGE: l.append([k, of[k][1], q[0], q[1]])
+	return l
+
+
+## Everything but the old town. places.gd calls it, once that's up.
 static func build(p: Place) -> void:
 	if STAGE < 1: return
-	p.ground(118, 36, 8, 8, WALK, 13)
-	p.ground(118, 38, 4, 4, ROAD, 7)
-	for k: String in rows(): p.ground(ROWS[k][2], ROWS[k][1] - 2, W - ROWS[k][2], 8, WALK, 13)
-	for k: String in lanes():
-		var from: int = LANES[k][2] + (4 if k == "spoon" else 0)
-		p.ground(LANES[k][1] - 2, from, 8, last() + 6 - from, WALK, 13)
-	for k: String in rows():
-		var q: Array = ROWS[k]
-		p.ground(q[2], q[1], W - q[2], 4, ROAD, 7)
-		for i in range(q[2] + 2, W, 6): p.put("zebra", i + 1.0, q[1] + 2.0, 90, {"w": 0.12, "c": "b8ac5a"}, {"free": true, "s": 0.3})
-	for k: String in lanes(): p.ground(LANES[k][1], LANES[k][2], 4, last() + 4 - LANES[k][2], ROAD, 7)
+	for q: Array in _pieces(ROWS): p.ground(q[2] - (2 if q[2] > edge().position.x and q[2] < 118 else 0), q[1] - 2, q[3] - q[2] + (2 if q[3] < edge().end.x else 0) + (2 if q[2] > edge().position.x and q[2] < 118 else 0), 8, WALK, 13)
+	for q: Array in _pieces(LANES): p.ground(q[1] - 2, q[2], 8, q[3] - q[2] + (2 if q[3] > 60 else 0), WALK, 13)
+	for q: Array in _pieces(ROWS):
+		p.ground(q[2], q[1], q[3] - q[2], 4, ROAD, 7)
+		for i in range(q[2] + 2, q[3], 6): p.put("zebra", i + 1.0, q[1] + 2.0, 90, {"w": 0.12, "c": "b8ac5a"}, {"free": true, "s": 0.3})
+	for q: Array in _pieces(LANES): p.ground(q[1], q[2], 4, q[3] - q[2], ROAD, 7)
 	_furnish(p)
-	for id: String in LOTS:
-		if out(id): _lot(p, id, LOTS[id])
+	for q: Array in lots(): _lot(p, q[0], q[1])
 	for f: GDScript in Extras.having("street"): f.call("street", p)
+	for k: String in STANDING: # until somebody's built it
+		var r: Rect2i = GROUNDS[k][0]
+		if not out(k) or p.houses.values().any(func(h: Dictionary) -> bool: return r.intersects(h.rect)): continue
+		var deep := mini(r.size.y - 5, 16)
+		_front(p, k, Rect2i(r.position.x + 1, r.end.y - 3 - deep, r.size.x - 2, deep), STANDING[k])
 
 
 static func _lot(p: Place, id: String, what: String) -> void:
 	var at := corner(id)
-	if what == "green": return
-	if what.begins_with("shop:") and ResourceLoader.exists("res://extras/shops.gd"):
-		load("res://extras/shops.gd").call("build", p, what.trim_prefix("shop:"), at.x + 2, at.y + 3)
+	var by := what.get_slice(":", 0)
+	if what in ["green", "open"]: return
+	if BUILDERS.has(by):
+		var key := what.get_slice(":", 1)
+		var x := at.x + (2 if id[0] == id[0].to_lower() else 1)
+		var g: GDScript = load(BUILDERS[by]) if ResourceLoader.exists(BUILDERS[by]) else null
+		if g != null and g.call("all").has(key): g.call("build", p, key, x, at.y + 3)
+		else: _front(p, id, Rect2i(x, at.y + 3, 10, 8), FRONTS[what])
 	else: HsLots.lot(p, at.x, at.y, "south", id, {"home": what.trim_prefix("home:")} if what.begins_with("home:") else {})
+
+
+## A building with a sign on it, and that's all it is.
+static func _front(p: Place, id: String, r: Rect2i, words: String) -> void:
+	var n := absi(hash(id))
+	var mid := r.position.x + r.size.x / 2
+	var windows: Array = []
+	for x in range(r.position.x + 1, r.end.x - 2, 4):
+		if absi(x + 1 - mid) > 1: windows.append([x, r.end.y, 0, 2])
+	Closed.building(p, "st_" + id, r, {"c": ["8a6a5a", "6a7a7a", "9a8a6a", "7a5a4a", "8a8f94"][n % 5], "p": 2 if n % 3 else 9, "rc": "4a4448", "roof": "flat", "windows": windows,
+		"doors": [[mid, r.end.y, 0, "st_door_" + id, {"name": words.capitalize(), "c": ["6a3a32", "3a5a4a", "3a4a6a"][n / 5 % 3], "says": ["Shut. There's somebody in there. I can hear them being QUIET.", "It says \"BACK SOON.\" It doesn't say whose BACK."]}]]})
+	p.put("board", mid + 0.5, r.end.y + 0.1, 0, {"t": words, "w": minf(r.size.x - 1.0, 1.6 + words.length() * 0.42), "c": "2f3a3a", "tc": "f0e6c8", "px": 0.36}, {"free": true})
+
+
+## How far that is from the nearest lane.
+static func _clear(x: float, z: float) -> bool:
+	return _pieces(LANES).all(func(q: Array) -> bool: return absf(x - q[1] - 2.0) > 5.5 or z < q[2] - 4 or z > q[3] + 8)
 
 
 ## Lamps, signs, wires, and something green to look at on the other side.
 static func _furnish(p: Place) -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 4242
-	var clear := func(x: float) -> bool: return LANES.values().all(func(q: Array) -> bool: return absf(x - q[1] - 2.0) > 5.5)
-	for k: String in rows():
-		var q: Array = ROWS[k]
+	var named := {}
+	for q: Array in _pieces(ROWS):
 		var z: float = q[1]
-		for i in 12:
-			var x: float = 10.0 + i * 18.5
-			if clear.call(x) and x > q[2] + 8 and x < W - 4: p.put("lamppost", x, z - 1.4)
-		for i in 7:
-			var x: float = 18.0 + i * 33.0
-			if clear.call(x) and x > q[2] + 8 and x < W - 4: p.put("pole", x, z + 6.4, 0, {})
-		for x in range(maxi(3, q[2] + 12), W - 3, 7):
+		if q[3] - q[2] < 20: continue
+		for i in range(ceili((q[2] + 6) / 18.0), floori((q[3] - 3) / 18.0) + 1):
+			if _clear(i * 18.0, z): p.put("lamppost", i * 18.0, z - 1.4)
+		for i in range(ceili((q[2] + 6) / 36.0), floori((q[3] - 3) / 36.0) + 1):
+			if _clear(i * 36.0 + 8.0, z): p.put("pole", i * 36.0 + 8.0, z + 6.4, 0, {})
+		for x in range(q[2] + 8, q[3] - 3, 7):
 			var at := x + rng.randf() * 4.0
 			var what := rng.randi() % 5
 			var far := rng.randf()
 			var n := rng.randi()
-			if not clear.call(at): continue
+			if not _clear(at, z) or GROUNDS.values().any(func(r: Array) -> bool: return Rect2(r[0]).grow(1.0).has_point(Vector2(at, z + 9.0))): continue
 			match what:
 				0: p.put("tree", at, z + 10.4, 0, {"n": n % 8, "s": 0.85})
 				1: p.put("bench", at, z + 7.0, 180)
 				_: p.put("bush", at, z + 8.0 + far * 2.0, 0, {"flowers": ["d87a9a", "e8d05a", "e8e4d8"][n % 3]} if n % 2 else {})
-		for l: String in lanes():
-			var x: int = LANES[l][1]
-			if x < q[2] or k == "s" and l == "fork": continue
-			p.put("stop", x + 6.6, z - 1.4)
-			p.put("zebra", x - 3.0, z + 2.0, 0)
-		var sign := 49.0 if q[2] == 0 else 130.4
-		p.put("hydrant", 47.0 if k in ["b", "n"] else 112.0 if q[2] == 0 else 158.6, z - 1.4)
-		p.put("sign", sign, z - 2.6, 0, {"t": (q[0] as String).to_upper(), "w": 2.8, "h": 0.5, "y": 1.5, "px": 0.26}, u("st_sign_" + k, q[0], SIGNS[k]))
-	for q: Array in [["spoon", 59.4, 73.0], ["fork", 129.2, 73.0], ["ladle", 185.2, 73.0]]:
-		if q[0] in lanes(): p.put("sign", q[1], q[2], 0, {"t": (LANES[q[0]][0] as String).to_upper(), "w": 2.0, "h": 0.5, "y": 1.5, "px": 0.26}, u("st_sign_" + q[0], LANES[q[0]][0], SIGNS[q[0]]))
-	for q: Array in [[20.0, "b", 1.0, "8a7a5a"], [82.0, "b", 3.0, "4a6a7a"], [30.0, "c", 3.0, "7a3b38"], [96.0, "c", 1.0, "5a6a4a"], [12.0, "n", 1.0, "6a5a7a"], [100.0, "n", 3.0, "a8a498"], [66.0, "p", 1.0, "c8a84a"], [38.0, "p", 3.0, "4a6a7a"], [90.0, "l", 1.0, "7a3b38"],
-		[150.0, "b", 1.0, "a8a498"], [194.0, "c", 3.0, "c8a84a"], [164.0, "n", 1.0, "7a3b38"], [206.0, "p", 3.0, "5a6a4a"], [140.0, "s", 3.0, "4a6a7a"], [170.0, "g", 1.0, "6a5a7a"]]:
-		if q[1] in rows() and q[0] < W - 4: p.put("car", q[0], ROWS[q[1]][1] + q[2], 90 if q[2] < 2.0 else 270, {"c": q[3]})
-	# where it stops, there are trees
-	for i in W / 3:
-		var at := Vector2(rng.randf_range(1.0, W - 1.0), rng.randf_range(D - 12.5, D - 1.5))
-		if STAGE < 3 or absf(at.x - 40.0) > 5.0: p.put("pine" if i % 2 else "tree", at.x, at.y, 0, {"n": i % 5, "s": [0.9, 1.05, 1.2][i % 3]})
-	for i in 40 if STAGE < 3 else 60:
-		var at := Vector2(rng.randf_range(130.0, 137.0), rng.randf_range(2.0, last())) if STAGE < 3 else Vector2(rng.randf_range(128.0, W - 1.5), rng.randf_range(1.5, 19.0))
-		if rows().all(func(k: String) -> bool: return absf(at.y - ROWS[k][1] - 2.0) > 6.0): p.put("pine" if rng.randf() < 0.5 else "tree", at.x, at.y, 0, {"n": i % 5, "s": 1.05})
+		if not named.has(q[0]):
+			named[q[0]] = true
+			var x: float = {"u": -58.6, "y": -58.6, "w": -58.6, "m": -58.6, "g": -58.6}.get(q[0], 49.4)
+			p.put("sign", x, z - 2.6, 0, {"t": (ROWS[q[0]][0] as String).to_upper(), "w": 2.8, "h": 0.5, "y": 1.5, "px": 0.26}, u("st_sign_" + q[0], ROWS[q[0]][0], SIGNS[q[0]]))
+			p.put("hydrant", x + 3.0, z - 1.4)
+	for q: Array in _pieces(LANES):
+		for r: Array in _pieces(ROWS): # where they cross
+			if r[1] < q[2] or r[1] > q[3] or q[1] + 4 <= r[2] or q[1] >= r[3]: continue
+			if q[1] + 8 < r[3]: p.put("stop", q[1] + 6.6, r[1] - 1.4)
+			if q[1] - 4 > r[2]: p.put("zebra", q[1] - 3.0, r[1] + 2.0, 0)
+		if named.has(q[0]): continue
+		named[q[0]] = true
+		var z: float = {"whisk": 46.0, "farm": 28.0, "ladle": 46.0}.get(q[0], 74.0)
+		p.put("sign", q[1] + 7.4 if q[0] != "farm" else q[1] - 3.6, z, 0, {"t": (LANES[q[0]][0] as String).to_upper(), "w": 2.0, "h": 0.5, "y": 1.5, "px": 0.26}, u("st_sign_" + q[0], LANES[q[0]][0], SIGNS[q[0]]))
+	# where nobody lives, there are trees
+	var e := Rect2(edge())
+	for r: Rect2 in [Rect2(e.position.x + 2, e.end.y - 11.5, e.size.x - 4, 10), Rect2(e.position.x + 2, e.position.y + 1, e.size.x - 4, 4), Rect2(e.position.x + 1, e.position.y, 3, e.size.y), Rect2(e.end.x - 6, e.position.y, 5, e.size.y),
+		Rect2(3, -9, 46, 28), Rect2(54, -70, 64, 88)] + ([Rect2(130, 2, 172, 14)] if STAGE < 3 else []):
+		for i in int(r.get_area() / (34.0 if minf(r.size.y, r.size.x) < 40 else 60.0)):
+			var at := Vector2(rng.randf_range(r.position.x, r.end.x), rng.randf_range(r.position.y, r.end.y))
+			var pine := rng.randf() < 0.5
+			if at.x > 48 and at.y > 0 and at.x < 120 and at.y < 22: continue # there are some there already
+			if GROUNDS.values().any(func(q: Array) -> bool: return Rect2(q[0]).grow(1.5).has_point(at)): continue
+			if p.underfoot(Vector3(at.x, 0, at.y)) != 6 or p.underfoot(Vector3(at.x, 0, at.y + 2.0)) != 6 or p.hits(Vector3(at.x, 0, at.y), 0.7): continue
+			p.put("pine" if pine else "tree", at.x, at.y, 0, {"n": i % 5, "s": [0.9, 1.05, 1.2][i % 3]})
 
 
 ## The names, for his map.
 static func notes() -> Array:
 	var l: Array = []
-	if STAGE < 1: return l
-	for k: String in lanes(): l.append([LANES[k][1] + 2, 82 if LANES[k][2] < 60 or k == "spoon" else 54, LANES[k][0]])
-	for k: String in rows():
-		for x: int in [30, 96, 150, 200]:
-			if x > ROWS[k][2] and x < W - 8: l.append([x, ROWS[k][1] + 4, ROWS[k][0]])
+	for q: Array in _pieces(LANES):
+		if q[3] - q[2] > 40: l.append([q[1] + 2, (q[2] + q[3]) / 2, LANES[q[0]][0]])
+	for q: Array in _pieces(ROWS):
+		for x in range(q[2] + 24, q[3] - 8, 66):
+			if not (q[0] in ["m", "g"] and x > 0 and x < 118): l.append([x, q[1] + 4, ROWS[q[0]][0]])
+	for k: String in GROUNDS:
+		var at: Vector2i = GROUNDS[k][0].get_center()
+		if out(k): l.append([at.x, at.y, GROUNDS[k][2]])
 	return l
