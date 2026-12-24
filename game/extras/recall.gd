@@ -83,7 +83,7 @@ static func open(g: Game) -> bool:
 static func so_far(g: Game, most := 3) -> Array:
 	if Sandbox.on(): return Sandbox.recap()
 	var ids := g.story.steps.map(func(q: Dictionary) -> String: return q.id)
-	var at := ids.find("after") if G.did("files") else ids.find(G.step_id)
+	var at := g.story.at_now() # where the story is, and never a word past it
 	var l: Array = []
 	for q: Array in STORY:
 		var n := ids.find(q[0])
@@ -206,6 +206,11 @@ static func robot(g: Game) -> void:
 	for k: String in ["ch7", "ch8", "ch9"]:
 		if Cases.find(k).is_empty(): push_error("ROBOT FAILED: there's no case %s" % k)
 	if so_far(g, 99).size() < STORY.size(): push_error("ROBOT FAILED: he's forgotten something: %d" % so_far(g, 99).size())
+	var was := G.step
+	for q: Array in STORY: # part of the way through, with The Files open as they are from the first evening: not a word about what's to come
+		G.step = g.story.index(q[0])
+		if so_far(g, 99).has(q[1]): push_error("ROBOT FAILED: it says too much at %s" % q[0])
+	G.step = was
 	did("pie")
 	did("pump")
 	if lately().size() != 2: push_error("ROBOT FAILED: lately: %s" % [lately()])
