@@ -517,7 +517,7 @@ static func _outskirts(p: Place) -> void:
 	p.put("podium", 108.0, 52.6, 0)
 	# road out to the farm
 	p.put("sign", 2.4, 36.2, 0, {"t": "< TILLERY FARM\n  SPACE, NONE", "w": 2.4, "h": 0.8, "y": 1.1, "px": 0.24}, u("farmsign", "Road to Tillery Farm", "", {"reach": 1.8}))
-	p.put("sign", 135.0, 62.6, 0, {"t": "NOW LEAVING\nPUDDING FALLS\nWHY", "w": 2.2, "h": 1.1, "y": 1.0, "px": 0.24}, u("leaving", "Town line", "I've never been past this sign. There's nothing out there but Ohio."))
+	p.put("sign", Streets.W - 3.0, 62.6, 0, {"t": "NOW LEAVING\nPUDDING FALLS\nWHY", "w": 2.2, "h": 1.1, "y": 1.0, "px": 0.24}, u("leaving", "Town line", "I've never been past this sign. There's nothing out there but Ohio."))
 	p.put("stop", 50.6, 42.8, 0)
 	p.put("stop", 57.4, 64.4, 0)
 	p.put("busstop", 60.6, 65.0, 0, {}, u("busstop", "Bus stop", "The Number 9. It goes to Route 9. Nobody's ever told me what else is on it.", {"reach": 2.2}))

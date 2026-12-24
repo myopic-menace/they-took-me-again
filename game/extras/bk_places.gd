@@ -273,5 +273,5 @@ static func _things(p: Place) -> void:
 	for id: String in Prints.LIST: # on boards, which he can see past
 		var q: Array = Prints.LIST[id]
 		if q[1] != p.key: continue
-		p.edges[Vector3i(q[3], q[4], 0)] = {"kind": "window", "house": ""}
+		p.edges[Vector3i(q[3], q[4], 0)] = {"kind": "board", "house": "", "shut": false}
 		p.put("bk_board", q[3] + 0.5, q[4], 0, {}, {"free": true})
