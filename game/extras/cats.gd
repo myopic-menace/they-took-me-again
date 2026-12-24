@@ -335,7 +335,7 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 	match kind:
 		"cats_none": # nothing yet. The three ways a cat can be go on top of it
 			m.size = Vector3.ZERO
-			m.ball(v.call(0, 0.02, 0), v.call(0.02, 0.01, 0.02), Color("1b1a22"))
+			m.ball(v.call(0, 0.02, 0), v.call(0.0005, 0.0005, 0.0005), Color("1b1a22")) # too small to see
 			return true
 		"cats_box":
 			m.size = Vector3.ZERO
