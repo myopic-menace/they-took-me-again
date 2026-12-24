@@ -215,7 +215,7 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			for i in 5: m.at(v(0, 0.05 + i * 0.03, 0), v(0, i * 47, 3 - (i % 3) * 3)).box(v(0.02, 0, 0), v(0.16, 0.004, 0.11), [Color("f6f0dc"), Color("f4e8a8"), Color("cfe4f0")][i % 3]).at()
 		"ws_sign": # over the bench
 			m.size = v(0, 0, 0)
-			m.box(v(0, 2.05, 0.03), v(1.9, 0.44, 0.05), Color("8a6440"), 1).box(v(0, 2.05, 0.058), v(1.8, 0.35, 0.01), Color("2f5a4a")).say(v(0, 2.12, 0.07), v(0, 0, 0), "PLUNKETT & DAD", 0.17, Color("ffe8b0")).say(v(0, 1.95, 0.07), v(0, 0, 0), "THINGS BUILT", 0.1, Color("c8e0c0"))
+			m.box(v(0, 2.42, 0.03), v(1.9, 0.38, 0.05), Color("8a6440"), 1).box(v(0, 2.42, 0.058), v(1.8, 0.31, 0.01), Color("2f5a4a")).say(v(0, 2.48, 0.07), v(0, 0, 0), "PLUNKETT & DAD", 0.17, Color("ffe8b0")).say(v(0, 2.33, 0.07), v(0, 0, 0), "THINGS BUILT", 0.1, Color("c8e0c0"))
 		"ws_made": # whatever he's built for them, on a little stand
 			m.size = v(0, 0, 0)
 			m.box(v(0, 0.3, 0), v(0.34, 0.6, 0.3), Color("8a6440"), 1).box(v(0, 0.61, 0), v(0.4, 0.03, 0.36), Color("6a4a34"), 1)
