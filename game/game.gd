@@ -360,6 +360,7 @@ func settings() -> void:
 			Settings.save(), 1]
 	var back := _shut
 	var m := Mini.Menu.new({"head": "SETTINGS", "shade": 0.8, "back": back, "rows": [
+		["Controls", func() -> void: ui.over.add_child(_awake(ButtonsPage.new({"back": _shut}))), 0, "Every button, on a controller and a keyboard. You can move any of them."],
 		pct.call("music", "Music"), pct.call("sound", "Sounds"),
 		[func() -> String: return "People talk: " + ["unhurried", "as they do", "quickly", "all at once"][Settings.reading], func(way: int) -> void: Settings.reading = posmod(Settings.reading + way, 4); Settings.save(), 1, "How fast the words come up."],
 		[func() -> String: return "Run: " + ("one press" if Settings.run_on else "hold the button"), func(_w: int) -> void: Settings.run_on = not Settings.run_on; Settings.save(), 1, "With one press, he runs until he stops walking."],
@@ -369,7 +370,6 @@ func settings() -> void:
 		[func() -> String: return "Smoothness: " + {30: "30 a second (best for the battery)", 40: "40 a second", 45: "45 a second", 60: "60 a second", 0: "all of it"}.get(Settings.speed, "all of it"), func(way: int) -> void: Settings.speed = [0, 60, 45, 40, 30][posmod([0, 60, 45, 40, 30].find(Settings.speed) + way, 5)]; Settings.save(), 1],
 		[func() -> String: return "Challenge: " + Settings.LEVELS[Settings.level][0], func(way: int) -> void: Settings.level = wrapi(Settings.level + way, 0, Settings.LEVELS.size()); Settings.save(), 1, "Small games, sneaking and clocks. Change it whenever you like."],
 		[func() -> String: return "Full screen: " + ("on" if Settings.full else "off"), func(_w: int) -> void: Settings.full = not Settings.full; Settings.save(), 1],
-		["Buttons", func() -> void: ui.over.add_child(_awake(Said.Buttons.new({"back": _shut})))],
 		["Done", back]]})
 	m.process_mode = Node.PROCESS_MODE_ALWAYS
 	ui.over.add_child(m)

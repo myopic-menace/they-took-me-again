@@ -153,7 +153,8 @@ func menus() -> void:
 	await press(JOY_BUTTON_DPAD_DOWN)
 	await press(JOY_BUTTON_A)
 	check(page().head == "SETTINGS", "settings open")
-	while not str(page().rows[page().at_][0].call()).begins_with("Pixels"):
+	await buttons()
+	while not (page().rows[page().at_][0] is Callable and str(page().rows[page().at_][0].call()).begins_with("Pixels")):
 		await press(JOY_BUTTON_DPAD_DOWN)
 	var was: int = Settings.pixels
 	await press(JOY_BUTTON_DPAD_RIGHT)
@@ -190,6 +191,50 @@ func menus() -> void:
 	await press(JOY_BUTTON_B)
 	await frames(4)
 	check(page() == null and g.busy == 0, "B puts them away")
+
+
+## The controls page, from the top of Settings: what's on it, moving things about, and putting them back.
+func buttons() -> void:
+	await press(JOY_BUTTON_A)
+	await frames(3)
+	check(page() is ButtonsPage, "the controls are at the top of settings")
+	var p: ButtonsPage = page()
+	for a: String in Controls.KEYS:
+		check(a in ButtonsPage.WALK or ButtonsPage.LIST.any(func(l: Array) -> bool: return l[0] == a), "the controls page has " + a)
+	while ButtonsPage.LIST[p.row][0] != "sneak": await press(JOY_BUTTON_DPAD_DOWN)
+	await press(JOY_BUTTON_A)
+	check(p.asking, "A asks for the new button")
+	await press(JOY_BUTTON_DPAD_LEFT)
+	check(p.asking, "the d-pad can't be had")
+	await press(JOY_BUTTON_X)
+	check(not p.asking and Controls.button("sneak", 1) == JOY_BUTTON_X and Controls.button("lecture", 1) == JOY_BUTTON_B, "sneak moves to X, and what was there gets B")
+	check(Controls.button("back", 1) == JOY_BUTTON_B and Controls.key("sneak") == "X", "B still goes back, and the words on screen follow")
+	var e := InputEventJoypadButton.new()
+	e.button_index = JOY_BUTTON_X
+	e.pressed = true
+	check(e.is_action_pressed("g_sneak") and not e.is_action_pressed("g_lecture"), "X does it")
+	Controls.put("use", 1, JOY_BUTTON_Y)
+	Controls.put("run", 1, JOY_BUTTON_LEFT_SHOULDER)
+	Controls.put("sneak", 0, KEY_SPACE)
+	var on := {}
+	for a: String in Controls.KEYS:
+		if Controls.button(a, 1) >= 0 and a not in Controls.PAGES:
+			check(not on.has(Controls.button(a, 1)), a + " has a button to itself")
+			on[Controls.button(a, 1)] = a
+	var k := InputEventKey.new()
+	k.physical_keycode = KEY_SPACE
+	k.pressed = true
+	check(k.is_action_pressed("g_sneak") and not k.is_action_pressed("g_use"), "a spare key goes to whoever asks for it")
+	k.physical_keycode = KEY_ENTER
+	check(k.is_action_pressed("g_use"), "Enter always works")
+	Settings._ready()
+	Controls.set_up()
+	check(Controls.button("sneak", 1) == JOY_BUTTON_X, "it's kept for next time")
+	while p.row != ButtonsPage.LIST.size(): await press(JOY_BUTTON_DPAD_DOWN)
+	for i in 2: await press(JOY_BUTTON_Y)
+	check(Controls.button("sneak", 1) == JOY_BUTTON_B and Controls.button("use", 1) == JOY_BUTTON_A and Settings.buttons.is_empty(), "and it can all be put back")
+	await press(JOY_BUTTON_B)
+	await frames(3)
 
 
 ## Start works anywhere, and nothing goes on without him.
