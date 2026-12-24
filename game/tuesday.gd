@@ -511,6 +511,8 @@ class Called extends Mini:
 	var said := 0.0
 	var good := false
 
+	func matters() -> int: return 2
+
 	func auto() -> void:
 		end(1.0)
 
@@ -586,6 +588,8 @@ class Catch extends Mini:
 	var next := 0.0
 	var made := 0
 	var face := 0.0
+
+	func matters() -> int: return 2
 
 	func auto() -> void:
 		end(1.0)

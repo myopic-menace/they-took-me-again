@@ -506,6 +506,8 @@ class Awake extends Mini:
 	var said_t := 3.0
 	var fast := 0.62
 
+	func matters() -> int: return 1
+
 	func auto() -> void:
 		end()
 
@@ -610,6 +612,8 @@ class Ring extends Mini:
 	var ok := {}
 	var glow := 0.0
 
+	func matters() -> int: return 1
+
 	func begin() -> void:
 		for q: Array in Noel.RING: pick[q[0]] = ""
 
@@ -707,17 +711,27 @@ class Ring extends Mini:
 
 class Wrap extends Mini:
 	## Fold, fold, tape, bow. The tape has its own ideas.
-	const JOBS := [["CUT THE PAPER", "Straight. STRAIGHT. ...Straight-ish."], ["FOLD THE LEFT SIDE", "Crisp. Like a tender."], ["FOLD THE RIGHT SIDE", "It doesn't reach. Why doesn't it REACH?"], ["TAPE IT", "It's on the box. It's on ME."], ["TAPE IT AGAIN", "It's on my BEARD."], ["TIE THE BOW", "It's a knot. It's a festive knot."]]
+	const JOBS := [["CUT THE PAPER", "Straight. STRAIGHT. ...Straight-ish."], ["FOLD THE LEFT SIDE", "Crisp. Like a tender."], ["FOLD THE RIGHT SIDE", "It doesn't reach. Why doesn't it REACH?"], ["TAPE IT", "It's on the box. It's on ME."], ["PULL THE TAPE", "It's on my BEARD."], ["TIE THE BOW", "It's a knot. It's a festive knot."]]
 	var job := 0
 	var x := 0.0
 	var good: Array = []
 	var said := "One coupon. One box. One roll of tape. ELEVEN fingers. Ten."
 	var pause := 0.0
+	## What each job wants: a press at the right moment, a side to hold and let go of, the button to hold and let go of, or left, right, left
+	const WAY := ["press", "left", "right", "press", "pull", "bow"]
+	var held := false
+	var ready_ := false # whatever was held in the last one doesn't count
+	var last := 0
+	var clock := 0.0
+
+	func matters() -> int: return 2
 
 	func auto() -> void:
 		end()
 
 	func zone() -> Vector2:
+		if WAY[job] == "bow": return Vector2(1.0, 0.0)
+		if WAY[job] != "press": return Vector2([0.0, 0.62, 0.74, 0.0, 0.56][job], 0.075 * Settings.by(1.5, 1.0))
 		return Vector2(0.5 + sin(job * 2.1) * 0.24, (0.1 - job * 0.007) * Settings.by(1.5, 1.0))
 
 	func step(dt: float) -> void:
@@ -726,26 +740,54 @@ class Wrap extends Mini:
 			pause -= dt
 			if pause <= 0.0:
 				job += 1
+				x = 0.0
+				last = 0
+				clock = 0.0
+				held = false
+				ready_ = false
 				if job >= JOBS.size():
 					end(float(good.filter(func(b: bool) -> bool: return b).size()) / JOBS.size(), 1.6)
 					said = "Done. Nobody look at it from the LEFT."
 					Sound.play("win")
 			return
-		x = 0.5 + 0.48 * sin(t * (1.9 + job * 0.28))
+		clock += dt
+		var s := Controls.stick().x
+		match WAY[job]:
+			"press": x = 0.5 + 0.48 * sin(t * (1.9 + job * 0.28))
+			"bow":
+				x = maxf(0.0, x - dt * 0.05)
+				var d := int(signf(s)) if absf(s) > 0.5 else 0
+				if d != 0 and d != last and t > 0.6:
+					last = d
+					x += 0.105
+					Sound.play("tick", -8.0, 0.8 + x * 0.5)
+				if x >= 1.0: _did(true)
+				elif clock > Settings.by(8.0, 5.5): _did(false)
+			_:
+				var mouse := Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
+				var on := mouse or (s < -0.5 if WAY[job] == "left" else s > 0.5 if WAY[job] == "right" else Input.is_action_pressed("g_use"))
+				if not on: ready_ = true
+				if on and ready_:
+					held = true
+					x += dt * Settings.by(0.42, 0.58)
+					if x > 1.0: _did(false)
+				elif held: _did(absf(x - zone().x) < zone().y)
+
+	func _did(ok: bool) -> void:
+		good.append(ok)
+		said = Fresh.of(["Oh, that's NICE.", "Look at that. Look at that EDGE.", "I should do this for a LIVING."]) if ok else JOBS[job][1]
+		Sound.play("item" if ok else "bonk")
+		if ok: poof(area.position + Vector2(440, 330), "", Color("f0ead8"), 14, "paper")
+		pause = 1.0
 
 	func _input(e: InputEvent) -> void:
-		if ended or t < 0.6 or pause > 0.0 or job >= JOBS.size(): return
+		if ended or t < 0.6 or pause > 0.0 or job >= JOBS.size() or WAY[job] != "press": return
 		if e.is_action_pressed("g_use") or e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
-			var z := zone()
-			var ok := absf(x - z.x) < z.y
-			good.append(ok)
-			said = Fresh.of(["Oh, that's NICE.", "Look at that. Look at that EDGE.", "I should do this for a LIVING."]) if ok else JOBS[job][1]
-			Sound.play("item" if ok else "bonk")
-			pause = 1.1
+			_did(absf(x - zone().x) < zone().y)
 			get_viewport().set_input_as_handled()
 
 	func _draw() -> void:
-		frame("WRAP IT", "%s, when the scissors are over the green." % Controls.key("use"))
+		frame("WRAP IT", {"press": "%s, when it's over the green." % Controls.key("use"), "left": "Hold left. Let go in the green.", "right": "Hold right. Let go in the green.", "pull": "Hold %s. Let go in the green." % Controls.key("use"), "bow": "Left, right, left, right! Quick, before it slips!"}[WAY[mini(job, 5)]])
 		var c := area.position + Vector2(440, 210)
 		draw_rect(Rect2(area.position + Vector2(60, 66), Vector2(760, 280)), Color("6a4a2c"))
 		for i in 9: draw_line(area.position + Vector2(60, 90 + i * 30), area.position + Vector2(820, 90 + i * 30), Color(0, 0, 0, 0.12), 2)
@@ -778,10 +820,14 @@ class Wrap extends Mini:
 		draw_rect(b, Color(0, 0, 0, 0.8))
 		if job < JOBS.size():
 			var z := zone()
-			draw_rect(Rect2(b.position + Vector2((z.x - z.y) * 600, 0), Vector2(z.y * 1200, 30)), Color("3a8a5a"))
+			if WAY[job] != "press": draw_rect(Rect2(b.position + Vector2(2, 4), Vector2(596 * clampf(x, 0.0, 1.0), 22)), UI.AMBER.darkened(0.2))
+			if z.y > 0.0: draw_rect(Rect2(b.position + Vector2((z.x - z.y) * 600, 0), Vector2(z.y * 1200, 30)), Color(0.23, 0.6, 0.38, 1.0 if WAY[job] == "press" else 0.6))
 		draw_rect(b, UI.LINE, false, 2)
-		var s := b.position + Vector2(x * 600, 15)
+		var s := b.position + Vector2(clampf(x, 0.0, 1.0) * 600, 15)
 		for q: float in [-1.0, 1.0]:
+			if job > 0: # his thumbs, once the scissors are down
+				draw_circle(s + Vector2(q * 7, 6), 10, Color("ecc4aa"))
+				continue
 			draw_line(s + Vector2(-q * 7, -18), s + Vector2(q * 6, 14), Color("e8ecf0"), 4)
 			draw_circle(s + Vector2(q * 8, 20), 6, Color("e8503a"), false, 3)
 		middle(area.position + Vector2(440, 474), said, 23, UI.TEXT)
@@ -803,6 +849,8 @@ class Chimney extends Mini:
 	var said := "It's snug. It's VERY snug. It's like a hug from a BUILDING."
 	var said_t := 4.0
 	const MET := {"nest": ["There's a NEST. It's OCCUPIED.", "Sorry! Sorry, madam!"], "brick": ["Who LEFT that there?", "OW. My other knee."], "web": ["Pfff. Pfffft. It's in my MOUTH.", "That's not a web. That's a HAMMOCK."], "boot": ["A boot. A big, red... that's OLD. That's been here YEARS."]}
+
+	func matters() -> int: return 1
 
 	func begin() -> void:
 		var r := RandomNumberGenerator.new()

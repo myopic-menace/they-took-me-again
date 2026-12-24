@@ -267,6 +267,8 @@ class Card extends Mini:
 	var kept: Array = []
 	var good := true
 
+	func matters() -> int: return 1
+
 	func many() -> int: return 14
 
 	func auto() -> void: end(1.0)
@@ -348,6 +350,8 @@ class Tip extends Mini:
 	var out := "" # what came out
 	var good := false
 	var word := 0.0
+
+	func matters() -> int: return 1
 
 	func many() -> int: return 12
 
@@ -462,6 +466,8 @@ class Talk extends Mini:
 	var ok := false
 	var hits := 0.0
 	var pause := 0.0
+
+	func matters() -> int: return 1
 
 	func auto() -> void: end(1.0)
 
@@ -586,6 +592,8 @@ class Dinner extends Mini:
 	var bad_t := 0.0
 	var catch := 0
 	var sum := 0.0
+
+	func matters() -> int: return 1
 
 	func long_() -> float: return 38.0
 

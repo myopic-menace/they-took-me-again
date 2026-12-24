@@ -830,6 +830,7 @@ func small_games() -> void:
 	var score := [-1.0]
 	var run := func(m: Mini) -> void:
 		score[0] = -1.0
+		m.set_meta("once", true) # however it went, that's it
 		score[0] = await g.play(m)
 	run.call(Mini.Radio.new({"at": 64.0, "fine": 0.7, "from": 22.0}))
 	for i in 3000:
@@ -839,7 +840,7 @@ func small_games() -> void:
 		stick(Vector2(clampf((64.0 - m.dial) * 0.5, -1, 1), clampf((m.fine - 0.7) * 8.0, -1, 1)))
 		await frames(1)
 	stick(Vector2.ZERO)
-	await frames(60)
+	await frames(110)
 	check(score[0] == 1.0, "the radio can be tuned with the stick")
 	run.call(Mini.Radio.new({"at": 64.0, "fine": 0.7, "from": 62.5}))
 	(page() as Mini.Radio).fine = 0.6
@@ -871,17 +872,17 @@ func small_games() -> void:
 		stick((-m.gaze / 60.0).limit_length(1.0) if i % 24 > 8 else Vector2.ZERO) # a slow hand
 		await frames(1)
 	stick(Vector2.ZERO)
-	await frames(60)
+	await frames(110)
 	check(score[0] == 1.0, "eye contact can be held, in %d seconds" % (t / 60))
 	run.call(Mini.Timing.new({"title": "T", "rounds": [["a", 0.2, 1.0], ["b", 0.1, 1.2]]}))
 	for i in 1200:
 		var m := page() as Mini.Timing
 		if m == null or m.ended:
 			break
-		if m.pause <= 0.0 and absf(m.at() - m.places[m.n]) < 0.03:
+		if m.pause <= 0.0 and absf(m.at() - m.spot()) < 0.03:
 			await press(JOY_BUTTON_A)
 		await frames(1)
-	await frames(60)
+	await frames(110)
 	check(score[0] == 1.0, "the needle can be stopped in the green")
 	run.call(Mini.Bowl.new())
 	for i in 4000:
@@ -891,8 +892,33 @@ func small_games() -> void:
 		if (m.state == 0 and absf(m.aim) < 0.02) or (m.state == 1 and m.power > 0.95):
 			await press(JOY_BUTTON_A)
 		await frames(1)
-	await frames(30)
+	await frames(110)
 	check(score[0] >= 0.5, "three frames of bowling finish, score %s" % score[0])
+
+
+## One that went badly can be had again, there and then, and it's the better go that counts.
+func another() -> void:
+	var score := [-1.0]
+	var run := func() -> void: score[0] = await g.play(Mini.Timing.new({"title": "A TEST", "rounds": [["Now.", 0.2, 1.0], ["Now.", 0.2, 1.0]]}))
+	run.call()
+	await frames(60)
+	page().end(0.5)
+	await frames(60)
+	check(page() is Mini.Menu and page().has_meta("again") and score[0] < 0.0, "a small game that went badly offers another go")
+	await press(JOY_BUTTON_A)
+	await frames(60)
+	check(page() is Mini.Timing, "and it's the same one again")
+	page().end(0.0)
+	await frames(60)
+	await press(JOY_BUTTON_B)
+	await frames(6)
+	check(score[0] == 0.5 and g.busy == 0 and page() == null, "back is good enough, and the better go counts")
+	run.call()
+	await frames(60)
+	page().end(1.0)
+	await frames(100)
+	check(score[0] == 1.0 and page() == null and Juice.best("A TEST") == 100, "one that went well is over, and remembered")
+	Juice.bests().erase("A TEST")
 
 
 ## A few misses at a small game, and there's help to be had with that one, for as long as he likes.
@@ -926,7 +952,7 @@ func helped(run: Callable) -> void:
 	g.lend_hand(page(), false)
 	check(not Settings.helping, "until he turns it off")
 	page().end(1.0)
-	await frames(4)
+	await frames(100)
 	for late: Mini in [Mini2.Mow.new({}), ConGames.Tote.new({}), ConGames.Aisle.new({}), CandleGames.Hide.new({}), Trouble.Fuses.new({})]: # the ones worked out when they begin
 		run.call(late)
 		await frames(60)
@@ -938,12 +964,12 @@ func helped(run: Callable) -> void:
 		check(Settings.helping and (late is not Mini2.Mow or late.left > had + 15.0 and late.left < had + 25.0), "help halfway through one that was worked out when it began")
 		g.lend_hand(late, false)
 		late.end(1.0)
-		await frames(4)
+		await frames(100)
 	run.call(Mini2.Pairs.new({}))
 	await frames(60)
 	check(not Settings.helping and not g.can_help(page()), "and only for that one")
 	page().end(1.0)
-	await frames(4)
+	await frames(100)
 
 
 ## Holding a direction, holding the button, and the ways out, in games that each had their own idea of it.
@@ -1038,6 +1064,7 @@ func holding() -> void:
 	var score := [-1.0]
 	var run := func(m: Mini) -> void:
 		score[0] = -1.0
+		m.set_meta("once", true) # however it went, that's it
 		score[0] = await g.play(m)
 	var a := func(down: bool) -> void:
 		var e := InputEventJoypadButton.new()
@@ -1052,7 +1079,7 @@ func holding() -> void:
 		a.call(m.state == "down" and m.t > 0.5 and m.deep < m.line - 0.01)
 		await frames(1)
 	a.call(false)
-	await frames(60)
+	await frames(110)
 	check(score[0] == 1.0, "the last tender takes three dips, score %s" % score[0])
 	run.call(Chores.play("dishes"))
 	for i in 6000:
@@ -1076,7 +1103,7 @@ func holding() -> void:
 	await frames(2)
 	check(pairs.at_ > 3, "and held, it goes on along the cards")
 	pairs.end(1.0)
-	await frames(4)
+	await frames(100)
 	var mix := Snacks.Mix.new({})
 	run.call(mix)
 	await frames(60)
@@ -1091,7 +1118,7 @@ func holding() -> void:
 	await frames(3)
 	check(mix.n == 1, "and letting go stops it")
 	mix.end(1.0)
-	await frames(4)
+	await frames(100)
 	var hat := Mlady.Tip.new({})
 	run.call(hat)
 	await frames(100)
@@ -1104,13 +1131,14 @@ func holding() -> void:
 	await frames(3)
 	check(hat.done_ and not hat.held, "and stops when he lets go")
 	hat.end(1.0)
-	await frames(4)
+	await frames(100)
 	await g.ui.fade(1.0, 0.1)
 	run.call(Heist.Rope.new())
 	await frames(60)
 	check(g.ui.black.color.a < 0.05, "a small game between two places isn't played in the dark")
 	page().end(1.0)
-	await frames(4)
+	await frames(100)
+	await another()
 	await helped(run)
 	run.call(OddGames.Couch.new({"plan": OddGames.Couch.PLANS.keys()[0], "who": "Gus"}))
 	await frames(60)
