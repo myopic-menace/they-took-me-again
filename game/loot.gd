@@ -159,6 +159,7 @@ const HATS := [
 	["operator", "The Operator", "It's got a headset. For taking calls. And for looking like I've got SOMEBODY to call.", "won"],
 	["partyfedora", "The Fifth Birthday Fedora", "It's pointy. It's got a pompom. I'm thirty four, and I've EARNED this.", "won"],
 	["gradfedora", "The Graduate", "It's a trilby with a mortarboard on. It's the most qualified hat I own.", "won"],
+	["sleuthfedora", "The Small Print", "It's got a brim at the front, a brim at the back, and flaps. It's a fedora that's looked into things.", "won"],
 	["rainfedora", "The Forecaster", "It's yellow. It's waterproof. It's the only hat I own that WANTS to go outside.", "won"],
 	["duckfedora", "The Procedure", "There's a rubber duck on it. The duck's part of the procedure. Nobody will say which part.", "won"],
 	["wigfedora", "The Barrister", "It's a fedora with a WIG in it. It's a hat that's got its own hair. It's further ahead than I am.", "won"],

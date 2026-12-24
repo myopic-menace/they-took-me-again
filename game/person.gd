@@ -466,6 +466,11 @@ func _hat(m: Kit.Mesher, hat: String, y: float) -> void:
 			_brim(m, y, Color("f0c020"), Color("d89a10"), 0, 0.06)
 			m.at(Vector3(0, y - 0.015, -0.16), Vector3(-24, 0, 0)).cyl(Vector3.ZERO, 0.19, 0.17, 0.02, Color("f0c020"), 0, 0.06, 16).at()
 			m.bar(Vector3(-0.15, y, 0.02), Vector3(-0.09, y - 0.3, 0.1), 0.008, Color("d89a10")).bar(Vector3(0.15, y, 0.02), Vector3(0.09, y - 0.3, 0.1), 0.008, Color("d89a10"))
+		"sleuthfedora": # it looks both ways
+			_brim(m, y, Color("8a6a48"), Color("5a3f2a"), 15)
+			for z: float in [-1.0, 1.0]: m.at(Vector3(0, y - 0.005, z * 0.17), Vector3(z * 20, 0, 0)).cyl(Vector3.ZERO, 0.15, 0.13, 0.022, Color("7a5a3a"), 15, 0, 14).at()
+			for x: float in [-1.0, 1.0]: m.at(Vector3(x * 0.145, y + 0.1, -0.01), Vector3(0, 0, x * 12)).box(Vector3.ZERO, Vector3(0.025, 0.17, 0.13), Color("9a7a54"), 15).at()
+			m.box(Vector3(0, y + 0.2, -0.01), Vector3(0.09, 0.03, 0.04), Color("a83028")).ball(Vector3(0, y + 0.2, -0.01), Vector3(0.025, 0.025, 0.03), Color("7a1f18"))
 		"duckfedora": # part of the procedure
 			_brim(m, y, Color("4a5a78"), Color("c8a8ff"))
 			m.ball(Vector3(0, y + 0.24, -0.01), Vector3(0.12, 0.08, 0.145), Color("f0d03a"), 0, 0.1).ball(Vector3(0, y + 0.36, 0.07), Vector3(0.072, 0.07, 0.072), Color("f0d03a"), 0, 0.1).box(Vector3(0, y + 0.35, 0.152), Vector3(0.056, 0.024, 0.06), Color("e87a2a"))
