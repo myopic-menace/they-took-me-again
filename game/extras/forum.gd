@@ -51,6 +51,13 @@ const RIVALS := {
 			"won": "ALL RIGHT. IT'S YOURS. YOU'VE EARNED IT", "lost": "NOT TONIGHT. GET SOME SLEEP. TRY ME AGAIN TOMORROW"}},
 }
 
+const MEDALS := {"fo_five": ["Trusted Source", "It says so under my NAME. It also says disputed.", "Get halfway up the forum."], "fo_top": ["Supreme Moderator", "I've got every power there is. I mostly use MUTE.", "Get to the top of the forum."]}
+
+
+static func medal(id: String) -> bool:
+	return rank() >= (5 if id == "fo_five" else RANKS.size() - 1)
+
+
 ## What's said when he goes up, by rank.
 const PROMOS := [[],
 	[["SYSTEM", "Welcome, REGISTERED LURKER! You may now have a signature."], ["TruthHound_88", "I've got one. It's on eleven letters to the Governor."], ["SYSTEM", "You may have ONE signature."]],
@@ -428,7 +435,7 @@ class Desk extends Mini.Computer:
 		right = 0
 		wrong = 0
 		why = ""
-		full = Debate.by(13.0, 8.0) - Forum.rank() * 0.2
+		full = Settings.by(13.0, 8.0) - Forum.rank() * 0.2
 		clock = full
 
 	func auto() -> void:
