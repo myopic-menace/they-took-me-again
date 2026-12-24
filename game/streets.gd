@@ -162,6 +162,8 @@ static func build(p: Place) -> void:
 		p.ground(q[2], q[1], q[3] - q[2], 4, ROAD, 7)
 		for i in range(q[2] + 2, q[3], 6): p.put("zebra", i + 1.0, q[1] + 2.0, 90, {"w": 0.12, "c": "b8ac5a"}, {"free": true, "s": 0.3})
 	for q: Array in _pieces(LANES): p.ground(q[1], q[2], 4, q[3] - q[2], ROAD, 7)
+	for q: Array in lots(): # it's all sidewalk, downtown
+		if q[0] == (q[0] as String).to_upper() and q[0][0] not in ["U", "Y", "W"]: p.ground(corner(q[0]).x, corner(q[0]).y + 11, 12, 3, WALK, 13)
 	_furnish(p)
 	for k: String in SPOTS:
 		if SPOTS[k][2] <= STAGE: p.spots[k] = Vector3(SPOTS[k][0], 0, SPOTS[k][1])
