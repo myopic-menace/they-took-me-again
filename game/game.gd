@@ -399,6 +399,7 @@ func pause(why := "") -> void:
 	var midway := busy > 0 # somebody's talking, or there's a game on: he can stop, but it isn't a place to save from
 	get_tree().paused = true
 	ui.over.z_index = 1 # over whatever's being said, and over a title card
+	ui.hints.modulate.a = 0.0 # those buttons do nothing in here
 	var back := func() -> void:
 		get_tree().paused = false
 		ui.over.z_index = 0

@@ -459,6 +459,18 @@ class Pockets extends Mini:
 		said = ""
 		Sound.play("tick")
 
+	## What the button does to the one he's looking at. Nothing, usually.
+	func use_for(l: Array) -> String:
+		if at_ >= l.size(): return ""
+		var id: String = l[at_]
+		match page:
+			1: return "eat it" if Loot.FINDS[id][2] == "food" else ""
+			2: return "" if id not in G.owned else "take it off" if G.looks.get("pick", "") == id else "put it on"
+			4: return "fill in the form" if G.traits.is_empty() else ""
+			5: return "read it" if G.looked.has("pr_" + id) else ""
+			6: return "look at it" if Photos.tex(id) != null else ""
+		return ""
+
 	func choose() -> void:
 		said = ""
 		var l := list()
@@ -537,7 +549,8 @@ class Pockets extends Mini:
 
 	func _draw() -> void:
 		var l := list()
-		frame("HIS COAT", {0: "[%s] and [%s]: turn the page. %s: close", 1: "[%s] and [%s]: turn the page. %s: close. %s: eat it", 2: "[%s] and [%s]: turn the page. %s: close. %s: put it on", 3: "[%s] and [%s]: turn the page. %s: close", 5: "[%s] and [%s]: turn the page. %s: close. %s: read it", 6: "[%s] and [%s]: turn the page. %s: close. %s: look at it", 4: "[%s] and [%s]: turn the page. %s: close. %s: fill in the form" if G.traits.is_empty() else "[%s] and [%s]: turn the page. %s: close"}[page] % ([Controls.key("prev"), Controls.key("next"), Controls.key("back")] + ([Controls.key("use")] if page in [1, 2, 5, 6] or (page == 4 and G.traits.is_empty()) else [])))
+		var does := use_for(l)
+		frame("HIS COAT", "[%s] and [%s]: turn the page. %s: close" % [Controls.key("prev"), Controls.key("next"), Controls.key("back")] + (". %s: %s" % [Controls.key("use"), does] if does != "" else ""))
 		for k in PAGES.size():
 			draw_rect(tab(k), Color("24352d") if k == page else Color("1b1e20"))
 			middle(tab(k).get_center() + Vector2(0, 7), PAGES[k], 17, UI.GREEN if k == page else UI.DIM, Kit.bold)

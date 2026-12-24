@@ -135,6 +135,7 @@ class Page extends Mini:
 		sheet.clip_contents = true
 		sheet.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		sheet.draw.connect(_page)
+		sheet.draw.connect(func() -> void: trails_off(sheet, tall, scroll))
 		add_child(sheet)
 
 	func auto() -> void: end()
@@ -260,7 +261,8 @@ class Page extends Mini:
 
 	func _draw() -> void:
 		var turns := "" if back.is_valid() else "%s turns the page.   " % (Controls.key("next") if Controls.pad else "[%s]" % Controls.key("next"))
-		frame("THE DOSSIER", "%s: look at somebody.   %s%s closes." % [Controls.key("move"), turns, Controls.key("back")])
+		var more := "" if tall <= sheet.size.y + 4.0 or who.is_empty() else "%s: %s.   " % [Controls.key("read"), "there's more" if scroll < tall - sheet.size.y - 2.0 else "back up"]
+		frame("THE DOSSIER", "%s: look at somebody.   %s%s%s closes." % [Controls.key("move"), more, turns, Controls.key("back")])
 		var words := "%d %s on file" % [who.size(), "person" if who.size() == 1 else "people"]
 		text(Vector2(area.end.x - 24 - Kit.bold.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x, area.position.y + 38), words, 22, UI.AMBER, Kit.bold)
 		if who.is_empty():
@@ -317,8 +319,6 @@ class Page extends Mini:
 			middle(button().get_center() + Vector2(0, 8), "%s: go and see them" % Controls.key("use"), 21, Color("f4efdc"), Kit.bold)
 		if tall > sheet.size.y + 4.0:
 			draw_rect(Rect2(page.end.x - 6, sheet.position.y + scroll / tall * sheet.size.y, 4, sheet.size.y * sheet.size.y / tall), Color("a83028", 0.6))
-			var more := "%s: %s" % [Controls.key("read"), "there's more" if scroll < tall - sheet.size.y - 2.0 else "back up"]
-			text(area.position + Vector2(24, 522), more, 20, UI.AMBER)
 
 	## A name, on one line if it fits and on two if it doesn't.
 	func _two(k: String, px: int, wide: float) -> Array:
