@@ -9,6 +9,8 @@ const MEDALS := {"trouble": ["Neighborhood Watch", "I didn't go looking for it. 
 
 ## A goose has got it: [whose, what, what they shout, what he says, what they say when it's back]
 const GOOSE := [
+	["Otis", "the black queen", "That goose has got the QUEEN!", "It's got the queen. It's three moves from WINNING.", "It played her on a bench. ...That's mate. That's mate in one. I never saw it."],
+	["Gladys", "the fire bell", "It's got the BELL! That's the whole ALARM!", "It's ringing it. It's ringing it for ITSELF.", "It rang it eleven times, son. I went to eleven fires. There was one duck, and he was fine."],
 	["Wanda", "a pie", "SUGAR! That goose has got a PIE!", "It's got the pie by the RIM. It's a PROFESSIONAL.", "It's got a beak mark in it. I'll call it \"rustic\". That's another fifty cents."],
 	["Sheriff Buckley", "the Sheriff's badge", "Officer down! Badge down! BADGE!", "It's got a badge. It's got more AUTHORITY than me.", "Thank you, son. It made two arrests. They're both good ones."],
 	["Mrs. Hendershot", "the binoculars", "NORBERT! It's got my EYES!", "It's looking at me through them. It's looking at me CLOSE UP.", "It's been watching the street with them, Norbert. It's left them on a better setting."],
@@ -24,6 +26,8 @@ const GOOSE := [
 	["Nan", "a prize jar of jam", "That\'s my BLUE RIBBON! That\'s the JAM!", "It\'s got the jam. It\'s left the RIBBON. It\'s only here for the JAM.", "There\'s none left in it, dear. But the lid\'s all right. The lid was second place."]]
 ## It's rolling away: [whose, what, its shape, how big, colour, what they shout, what he says when he's stopped it, when he hasn't]
 const ROLL := [
+	["Odell", "a watermelon, on special", 0.4, 0.5, "4a8a3a", "Welcome to... STOP THAT MELON!", "I've got the melon. It said nothing. It's got a BARCODE.", "It went right down the hill, son. We've marked it down. It was already marked down."],
+	["Noreen", "a drum out of a dryer", 0.5, 0.6, "a8b0b4", "That's number THREE! It's gone on SPIN!", "It's still WARM. There's a sock in it. ...It's MINE.", "It's gone to live on its own. They do, once they've had a taste of outside."],
 	["Wanda", "a wheel of cheese", 0.42, 0.3, "e8b83a", "It's the CHEESE! Somebody stop the CHEESE!", "I've got it. It's got a PULSE. No, that's mine.", "It went out past the town line. It's somebody else's cheese now."],
 	["Dot", "a tire", 0.4, 0.24, "2a2a2e", "TIRE! That's a loose TIRE!", "Stopped it. With my STOMACH. It's a good stomach for it.", "It's gone. It was going faster than the car it came off."],
 	["Kiran", "a very big speaker", 0.38, 0.4, "3a3a44", "The subwoofer! It's got AWAY from me, man!", "It's still playing. I can feel it in my TEETH.", "It's still going. You can hear it. You can hear it in OHIO."],
@@ -38,6 +42,8 @@ const ROLL := [
 	["Nan", "a prize pumpkin", 0.46, 0.75, "e0782a", "The PUMPKIN! It\'s going for the GATE!", "It weighs more than me. It\'s got a better RIBBON than me.", "It went out through the gate. It didn\'t even stop for the photograph."]]
 ## Blown all over the road: [whose, what, what they shout, what he says, thanks]
 const PAPER := [
+	["Marlene", "the bank statement", "That's the STATEMENT! That's the only ONE!", "\"$1.12.\" \"$1.12.\" \"$1.12.\" It's eleven years of $1.12. It's a good, STEADY number.", "Every penny. I counted them twice, dear. It took no time at all."],
+	["Monty", "the script", "Sir! That's the SCRIPT! That's the only COPY!", "\"PAGE ONE. AAAAAAAAH.\" \"PAGE TWO. (More quietly.) AAAH.\"", "All ninety pages, sir. You've put them back in a different order. It's a comedy now."],
 	["Mom", "coupons", "My COUPONS! That's forty cents a PIECE!", "They're EXPIRED. Some of them expired before I was BORN. Save them ALL.", "You're a good boy. That's nine dollars off a ham."],
 	["Mrs. Hendershot", "the notes on everybody", "Don't READ them, Norbert! Just pick them UP!", "\"Plunkett, N. Same robe.\" \"Plunkett, N. SAME ROBE.\" There's a lot of me.", "There were thirty. There are twenty nine. I'll know which, Norbert."],
 	["Sheriff Buckley", "parking tickets", "Tickets! Those are LIVE tickets, son!", "This one's for a horse. This one's for a man, STANDING.", "Much obliged. You can keep one. It's yours. It's for the cape."],
@@ -49,8 +55,8 @@ const PAPER := [
 	["Nan", "the recipe cards", "My recipes! Don\'t let anybody READ them!", "\"Step one. Buy a pie.\" ...Nan. NAN.", "You didn\'t read any, did you, dear? You\'ve got a look on you."],
 	["Gus", "a year\'s milk labels", "Labels.", "\"MILK.\" \"MILK.\" \"MILK.\" \"MILK?\" He wasn\'t SURE about that one.", "Obliged. I\'d have had to guess."]]
 ## What can happen where, and the open stretch that things roll along: [z, how far east it goes].
-const KINDS := {"pudding": ["goose", "roll", "paper", "duchess", "power", "cow", "row"], "farm": ["roll", "chicks", "paper"], "east": ["goose", "roll", "paper"], "lake": ["goose", "roll", "paper"], "fair": ["goose", "roll", "paper", "chicks"]}
-const LINES := {"pudding": [[38.9, 118], [66.9, 118]], "farm": [[43.0, 66]], "east": [[30.5, 98]], "lake": [[48.0, 76]], "fair": [[24.0, 80]]}
+const KINDS := {"pudding": ["goose", "roll", "paper", "duchess", "power", "cow", "row"], "farm": ["roll", "chicks", "paper"], "east": ["goose", "roll", "paper"], "lake": ["goose", "roll", "paper"], "fair": ["goose", "roll", "paper", "chicks"], "up_town": ["goose", "roll", "paper"]}
+const LINES := {"pudding": [[38.9, 118], [66.9, 118]], "farm": [[43.0, 66]], "east": [[30.5, 98]], "lake": [[48.0, 76]], "fair": [[24.0, 80]], "up_town": [[58.4, 112]]}
 ## Where there's a fuse box. It's the nearest.
 const FUSES := [[63.0, 43.2], [22.4, 43.2], [89.0, 43.2], [49.0, 64.2], [84.0, 63.4]]
 const COLD := ["Cold.", "Nothing here. Nothing that'll ADMIT to it.", "Cold. There's a cold SPOT. No, that's just October."]
@@ -605,7 +611,7 @@ static func robot(g: Game) -> void:
 	await g.go("pudding", "porch")
 	g.norb.position = Vector3(40, 0, 37.2)
 	for q: Array in GOOSE + ROLL + PAPER:
-		if not Cast.LOOKS.has(q[0]): push_error("ROBOT FAILED: who's %s?" % q[0])
+		if not Cast.LOOKS.has(q[0]) and not Extras.table("LOOKS").has(q[0]): push_error("ROBOT FAILED: who's %s?" % q[0])
 	for key: String in KINDS: # everywhere else, once
 		if key == "pudding": continue
 		await g.go(key, Places.make(key).spots.keys()[0], 45.0, true)

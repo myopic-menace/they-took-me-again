@@ -518,7 +518,7 @@ func go(which: String, spot: Variant, turn := 45.0, quick := false) -> void:
 	stage.want_zoom = _closeness()
 	stage.zoom = stage.want_zoom
 	stage.light(hour)
-	Sound.music(place.tune if which != "pudding" or hour < 19.5 and hour > 6 else "night")
+	Sound.music(place.tune if which not in ["pudding", "up_town"] or hour < 19.5 and hour > 6 else "night")
 	route = PackedVector3Array()
 	near = ""
 
