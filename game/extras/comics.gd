@@ -210,7 +210,7 @@ static func price(id: String) -> int:
 
 static func title(id: String) -> String:
 	for q: Array in TOYS + TOYS2: if q[0] == id: return q[1]
-	return "%s No. %s" % [SERIES[id.left(-1)][0], id.right(1)]
+	return "%s No. %s" % [SERIES[id.left(-1)][0], id.right(1)]
 
 
 static func toy(id: String) -> Array:

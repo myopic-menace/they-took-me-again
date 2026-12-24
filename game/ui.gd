@@ -658,12 +658,17 @@ func bark(who: Node3D, text: String, c := TEXT, lift := 2.05) -> void:
 	var l := words(text, 23, c)
 	l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.92))
 	l.add_theme_constant_override("outline_size", 7)
+	l.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.45)) # so it can be read over a white shop sign
+	l.add_theme_constant_override("shadow_outline_size", 20)
+	l.add_theme_constant_override("shadow_offset_x", 0)
+	l.add_theme_constant_override("shadow_offset_y", 0)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l.custom_minimum_size.x = minf(420.0, 40.0 + text.length() * 11.0)
 	add_child(l)
 	move_child(l, 1)
+	var long := l.get_theme_font("font").get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, l.get_theme_font_size("font_size")).x + 12.0
+	l.custom_minimum_size.x = long if long <= 420.0 else minf(420.0, long / ceilf(long / 400.0) * 1.1 + 20.0) # lines about as long as each other, not one word left over
 	barks.append([who, l, 1.6 + text.length() * 0.062, lift])
 
 
@@ -797,7 +802,9 @@ func _process(dt: float) -> void:
 			l.position.y = maxf(8.0, prompt.position.y - l.size.y - 2.0)
 	var under := over.get_child_count() > 0 # the news waits till there's room for it
 	toasts.visible = not under
-	for b: Control in [goal_box, case_box]: b.modulate.a = 0.0 if under else 1.0
+	for b: Control in [goal_box, case_box]: # a tall question pushes the news up over these
+		var covered := talk.visible and toasts.get_children().any(func(t: Control) -> bool: return t.get_global_rect().intersects(b.get_global_rect()))
+		b.modulate.a = 0.0 if under else move_toward(b.modulate.a, 0.0 if covered else 1.0, dt * 6.0)
 	toasts.process_mode = Node.PROCESS_MODE_DISABLED if under else Node.PROCESS_MODE_INHERIT
 	if not _later.is_empty() and not under: _next_news()
 	if goal_box.visible and goal_box.size.y > goal_box.get_combined_minimum_size().y:
