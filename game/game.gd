@@ -775,7 +775,7 @@ func _way_out() -> void:
 
 ## It's a small game that can be made easier, and he's had enough trouble with it to want that. Game Night has its own say in how hard things are.
 func can_help(m: Mini) -> bool:
-	return Settings.asked and Settings.lent < 0 and not stopper.is_valid() and (Settings.helping or _offered.has(_kind(m)))
+	return Settings.lent < 0 and not stopper.is_valid() and (Settings.helping or Settings.asked and _offered.has(_kind(m)))
 
 
 func lend_hand(m: Mini, on: bool) -> void:

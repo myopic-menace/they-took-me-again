@@ -786,6 +786,7 @@ func helped(run: Callable) -> void:
 	run.call(timing.call())
 	await frames(60)
 	check(Settings.helping, "and it's there for his next go at it")
+	check(g.can_help(page()), "and so's the way to turn it off, before he's pressed anything")
 	g.lend_hand(page(), false)
 	check(not Settings.helping, "until he turns it off")
 	page().end(1.0)

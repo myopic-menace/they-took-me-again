@@ -201,7 +201,7 @@ const TOWN := [
 			{"at": "@Tammy", "place": "mall", "hint": "Talk to Tammy at Tender Is The Night, Pudding Plaza.", "talk": [["Tammy", "Don't you look at HIM. You look at ME. Tenders. Hand cut."], ["Norb", "What's wrong with nuggets?"], ["Tammy", "A nugget's a tender that gave UP."]]},
 			{"at": "@Hank", "place": "mall", "hint": "Talk to Hank at Nugget Nation. Keep your hands visible.", "talk": [["Hank", "Nugget's the perfect shape. No corners. No tears."], ["Norb", "She says you gave up."], ["Hank", "She say anything else? She say how she's doing?"], ["Norb", "...No."], ["Hank", "Tell her the sauce was good today. Tell her I said it ANGRY."]]},
 			{"at": "tenderbox", "place": "mall", "hint": "There's a delivery box, exactly half way between them. Do a blind tasting.", "talk": [["Norb", "One tender. One nugget. One blindfold. I've trained my whole life for this. I've got the body for it."]],
-				"play": {"title": "BLIND TASTING", "yes": "NOTES OF PEPPER.", "no": "THAT'S A NAPKIN.", "rounds": [["Chew on the left. That's the scientific side. Don't swallow yet. DON'T swallow yet.", 0.17, 1.1]]},
+				"play": {"title": "BLIND TASTING", "yes": "NOTES OF PEPPER.", "no": "THAT'S A NAPKIN.", "rounds": [["Chew on the left. That's the SCIENTIFIC side. Don't swallow yet.", 0.17, 1.1]]},
 				"then": [["Norb", "Pepper. Paprika. A hint of lemon. And the nugget's... pepper. Paprika. A hint of..."], ["Norb", "It's the SAME CHICKEN. It's the same BOX. It's been the same box for NINE YEARS."]]}],
 		"at": "@Tammy", "place": "mall", "hint": "Confront Tammy. Bring the box.", "talk": [["Norb", "One supplier, Tammy. One recipe. Explain."], ["Tammy", "You keep your voice down."]],
 		"q": ["You're both working for BIG CHICKEN", "You're the same PERSON", "You're MARRIED"], "right": 2,
@@ -1171,9 +1171,12 @@ class Files extends Mini:
 		else:
 			var got := Cases.clues(id)
 			if got.y > 0:
+				var words := Cases.tally(id).to_upper() + (": TIME TO NAME NAMES" if got.x == got.y else "")
+				var under: bool = 40.0 + Kit.bold.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, 19).x > 418.0 - got.y * 24 # a lot of them get a line of their own
+				var down := y + (39.0 if under else 13.0)
 				for i in got.y:
-					sheet.draw_circle(Vector2(418 - (got.y - 1 - i) * 24, y + 13), 8, red if i < got.x else Color(red, 0.2))
-				y = _para(y, Kit.bold, Cases.tally(id).to_upper() + (": TIME TO NAME NAMES" if got.x == got.y else ""), 19, red) + 10
+					sheet.draw_circle(Vector2(28 + i * 24 if under else 418 - (got.y - 1 - i) * 24, down), 8, red if i < got.x else Color(red, 0.2))
+				y = _para(y, Kit.bold, words, 19, red) + (36 if under else 10)
 			y = _para(y, Kit.bold, "NEXT", 19, Color("3a6a3a"))
 			y = _para(y, Kit.hand, Game.me.story.case_hint(id), 22, ink) + 12
 			var have := [] if Clues.from_memory(id) else Clues.got(id)
