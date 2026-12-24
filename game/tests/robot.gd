@@ -58,6 +58,8 @@ func _ready() -> void:
 			Settings.level = int(a.get_slice("=", 1))
 		if a == "--daily": # weeks of the calendar, and everything only he would do
 			_daily.call_deferred()
+		if a == "--petty": # the Sheriff's drawer
+			_petty.call_deferred()
 		if a == "--chairs": # every stakeout
 			_chairs.call_deferred()
 		if a == "--again": # every mission, from its page in The Files, a second time
@@ -626,6 +628,63 @@ func _daily() -> void:
 		for i in Ways.SAW.get(k, []).size() * 40: Ways.aside(g.story, "tip", i)
 		if int(G.looked.get("saw_" + k, 0)) != Ways.SAW.get(k, []).size(): fail("he didn't see it all: " + k)
 	print("%d ways to close a case" % closed)
+	print("ROBOT DONE")
+	Game.leave()
+
+
+## Every crime in the Sheriff's drawer, the way anybody would work it out: from the notebook. And a great many deals, to see that they all can be.
+func _petty() -> void:
+	set_process(false)
+	while g.busy > 0 or g.place == null: await get_tree().process_frame
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 7
+	for i in 6000:
+		var lv := 1 + i % 3
+		var c := Petty.deal(Petty.CRIMES[i % Petty.CRIMES.size()][0], lv, i % 7 == 0, rng)
+		var s := Petty.suspects(c)
+		if s != ([c.by] if c.by != "" else []):
+			fail("nobody could work this out: %s" % c)
+			return
+		var fit: Array = c.them.filter(func(w: String) -> bool: return Petty.fits(c, w))
+		var loose: Array = c.them.filter(func(w: String) -> bool: return not Petty.backed(c, w))
+		if c.by != "" and (fit.size() != lv or loose.size() != (2 if lv == 3 else 1)) or c.by == "" and not (fit.is_empty() and loose.is_empty()):
+			fail("too easy, or too hard: %s" % c)
+			return
+		for w: String in c.them:
+			if Petty.alibi(c, w).contains("{"): fail("alibi: " + Petty.alibi(c, w))
+	G.special = ""
+	for c: Dictionary in Cases.LIST + Chores.LIST: G.cases[c.id] = -1 # somebody else might want the cabinet
+	for n in Petty.CRIMES.size() + 2:
+		await g.go("pudding", "copshop")
+		g.ui.fade(0.0, 0.0)
+		await g.story.use("swampfile")
+		if not Petty.on():
+			fail("the drawer's stuck")
+			return
+		if n % 3 == 1: # saved, and picked up again
+			G.save()
+			G.petty = {}
+			G.petty = G.saved().petty
+		var tries := 0
+		while Petty.on():
+			var at := Cases.next("petty")
+			var id: String = at.at
+			tries += 1
+			if tries > 20 or g.story.case_at(id) != "petty" or g.story.target(id) == null or not (id.begins_with("@") or g.place.things.has(id)):
+				fail("nothing at %s for %s" % [id, G.petty.now.id])
+				return
+			if id == "@Sheriff Buckley":
+				var c: Dictionary = G.petty.now
+				var s := Petty.suspects(c)
+				if n % 5 == 4: # he gets it wrong first, and once in a while twice
+					await Petty.name_(g.story, (c.them as Array).filter(func(w: String) -> bool: return w not in s)[0])
+				if n % 10 == 9: await Petty.name_(g.story, (c.them as Array).filter(func(w: String) -> bool: return w not in s)[0])
+				if not Petty.on(): break
+				await Petty.name_(g.story, Petty.NOBODY_FITS if s.is_empty() else s[0])
+			else: await g.story.use(id)
+	if Petty.solved() != Petty.CRIMES.size() or int(G.petty.gone) != 2 or "sleuthfedora" not in G.owned or not Medals.earned("petty"):
+		fail("the drawer won't shut: %s" % G.petty)
+		return
 	print("ROBOT DONE")
 	Game.leave()
 

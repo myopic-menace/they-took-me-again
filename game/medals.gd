@@ -49,6 +49,8 @@ const LIST := {
 	"daily": ["Employee Of The Day", "Seven pages. I tore them off MYSELF.", "Solve seven days of the calendar."],
 	"dailyone": ["The Calendar Year (Abridged)", "Twenty pages, first guess. The calendar's afraid of ME now.", "Solve twenty days of the calendar, first go."],
 	"ways": ["A Man Of Many Methods", "Ten cases closed MY way. There isn't a manual. I'd BE the manual.", "Close ten cases your own way."],
+	"petty": ["The Petty Cross", "Ten small crimes. Somebody had to CARE.", "The Sheriff's got a drawer."],
+	"streak": ["Never Wrong", "Five in a row, first go. I've told everyone. I've told STEVE.", "Name the right name, first time, five times running."],
 	"medal": ["The Medal Medal", "For having every other medal. It's a picture of the other medals.", "Get the rest."],
 }
 
@@ -109,6 +111,8 @@ static func earned(id: String) -> bool:
 		"daily": return Daily.done() >= 7
 		"dailyone": return int(G.daily.get("clean", 0)) >= 20
 		"ways": return count("way_") >= 10
+		"petty": return Petty.solved() >= 10
+		"streak": return int(G.petty.get("best", 0)) >= 5
 		"medal": return won() >= LIST.size() - 1
 	return false
 

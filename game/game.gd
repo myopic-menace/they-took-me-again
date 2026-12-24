@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs the game: moves Norb, finds what he can use, keeps the guards honest, and gives the story its verbs.
 
-const VERSION := "0.36.0"
+const VERSION := "0.37.0"
 const ZOOM := {"court": 11.5, "ohioland": 12.5, "museum": 12.5, "quest": 13.0, "airport": 13.0, "sim": 12.5, "noir": 10.5, "lint": 12.0, "plant": 12.5, "basement": 10.0, "noelbase": 10.0, "pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "fair": 14.0, "lanes89": 13.0, "dream": 11.5, "school": 12.5, "noel": 12.5, "noelroof": 13.0, "under": 12.0, "ship": 12.0, "audit": 14.0}
 static var me: Game
 
@@ -541,14 +541,14 @@ static func leave(code := 0) -> void:
 
 func papers(which: String) -> void:
 	while true:
-		var m: Mini = Mini.Board.new() if which == "board" else Cases.Files.new()
+		var m: Mini = Mini.Board.new() if which == "board" else Petty.Book.new() if which == "book" else Cases.Files.new()
 		await play(m)
 		if m is Cases.Files and m.again != "":
 			await story.again(m.again)
 			return
 		if not m.flip:
 			return
-		which = "files" if which == "board" else "board"
+		which = "board" if which == "files" else "files"
 
 
 ## Skipping the walk is for when he's only walking: not on a mission, and not with somebody after him.
@@ -1264,7 +1264,7 @@ func _unhandled_input(e: InputEvent) -> void:
 	elif e.is_action_pressed("g_bag"):
 		play(Loot.Pockets.new())
 	elif e.is_action_pressed("g_board"):
-		papers("board" if story.now.id == "board" or not G.did("files") else "files")
+		papers("board" if story.now.id == "board" or not G.did("files") else "book" if Petty.on() and G.follow == "petty" else "files")
 	elif e.is_action_pressed("g_torch") and G.has("torch") and G.hero == "Norb":
 		G.flags["torch_on"] = not G.did("torch_on")
 		Sound.play("tick")
