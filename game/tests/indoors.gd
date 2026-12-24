@@ -16,7 +16,7 @@ func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--out="): out = a.get_slice("=", 1)
 		if a.begins_with("--shots="): shots = a.get_slice("=", 1).split(":")
-	G.chapter = 7
+	G.chapter = 2 # nothing given away
 	G.step_id = "after"
 	G.flags["files"] = true
 	for i in 3: await get_tree().process_frame

@@ -5,6 +5,8 @@ extends Node3D
 
 const TALL := 2.6
 const CUT := 0.32
+const SHUT := 14 # a room he has never seen into, in a house with its roof off
+const UNSEEN := 66 # of 255: the ground round the far side of a building, and past what he can make out
 
 var key := ""
 var w := 40
@@ -765,7 +767,7 @@ func _look(dt: float, at: Vector3) -> void:
 				_seen_now[(me.y + j) * ww + me.x + i] = 1
 	_old = _img.duplicate()
 	var r := int(reach) * 2 + 8
-	var out := 105 if sky else 0
+	var out := UNSEEN if sky else 0
 	for j in range(maxi(0, me.y - r), mini(d * 2, me.y + r)):
 		var row := j * ww
 		for i in range(maxi(0, me.x - r), mini(ww, me.x + r)):
@@ -782,7 +784,7 @@ func _look(dt: float, at: Vector3) -> void:
 				elif _seen_ever[c]:
 					v = 46
 				elif sky and _open_top(rooms[room_at[(j >> 1) * w + (i >> 1)]].house):
-					v = 28 # a room he hasn't been in: there, but only just
+					v = SHUT # a room he hasn't been in: there, but only just
 			else:
 				_seen_ever[c] = 1
 			_img[c] = v
@@ -855,12 +857,12 @@ func enter(at: Vector3) -> void:
 		_open_house(id, false)
 	inside_house = ""
 	if sky:
-		_img.fill(105)
+		_img.fill(UNSEEN)
 		for z in d * 2:
 			for x in w * 2:
 				var q := room_at[(z >> 1) * w + (x >> 1)]
 				if q >= 0:
-					_img[z * w * 2 + x] = 28 if _open_top(rooms[q].house) else 0
+					_img[z * w * 2 + x] = SHUT if _open_top(rooms[q].house) else 0
 	else:
 		_img.fill(0)
 	for t in _tex:

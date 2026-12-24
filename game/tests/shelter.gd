@@ -39,6 +39,7 @@ func _ready() -> void:
 					if p.room_at[z * p.w + x] < 0: bare += 1
 			if bare > 0: print("  %s/%s has %d of %d metres with no room on them" % [key, id, bare, r.get_area()])
 			houses += 1
+			print("HOUSE ", key, "/", id)
 			var where := "%s/%s" % [key, id]
 			for q: Dictionary in p.rooms:
 				if q.house != id: continue
