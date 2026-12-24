@@ -28,6 +28,7 @@ var goal_sub: Label
 var prompt: PanelContainer
 var prompt_label: Label
 var toasts: VBoxContainer
+var _news_at := 0
 var black: ColorRect
 var card: VBoxContainer
 var card_big: Label
@@ -625,6 +626,8 @@ func toast(text: String, small := "", c := GREEN) -> void:
 
 func _next_news() -> void:
 	while not _later.is_empty() and toasts.get_child_count() < (2 if talk.visible else 3):
+		if toasts.get_child_count() > 0 and Time.get_ticks_msec() < _news_at: return # one at a time, so each can be read
+		_news_at = Time.get_ticks_msec() + 1500
 		_show_news.callv(_later.pop_front())
 
 

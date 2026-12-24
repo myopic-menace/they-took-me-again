@@ -1127,10 +1127,17 @@ func tally_now() -> int:
 	return tally
 
 
+## Whether there's anybody to be let past here, and he's had a fair go at it.
+func skippable() -> bool:
+	if tally_now() < 3 or let_by or G.special not in ["", "claus"]: return false
+	return G.place == "moon" and not G.did("moon_off") if g.guards.is_empty() else now.has("caught")
+
+
 ## From the pause menu, or because he's been sent back enough times. The story carries on just the same.
 func let_him_by() -> void:
 	tally_now()
 	let_by = true
+	if g.guards.is_empty(): return # the Moon: it clouds over
 	for q: Dictionary in g.guards: q.saw = 0.0
 	if g.guards.any(func(q: Dictionary) -> bool: return is_instance_valid(q.p) and q.p.who.begins_with("Mom")): g.bark("She's started HUMMING. She won't look back now. She never looks back when she's humming.")
 	else: g.bark("He's shut his EYES. He's still walking. I respect it." if g.guards.size() == 1 else "They've all shut their EYES. That's not in the TRAINING.")

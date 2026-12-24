@@ -535,6 +535,15 @@ func sneaking() -> void:
 	g.norb.position = g.place.nearest_free(q.p.position + q.p.facing() * 1.4)
 	await frames(150)
 	check(g.alarm == 0.0 and g.busy == 0, "and once they've let him by, nobody sees him")
+	await jump("moonswitch")
+	for i in 3:
+		g.story.tally_now()
+		g.story.tally += 1
+	check(g.story.skippable(), "the Moon can be skipped after three tries")
+	g.story.let_him_by()
+	g.norb.position = g.place.nearest_free(Vector3(g.norb.position.x, 0, 36))
+	await frames(400)
+	check(not g.hold and g.busy == 0, "and then it's cloudy, and nobody's looking")
 
 
 func saving() -> void:
