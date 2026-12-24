@@ -3,11 +3,12 @@ extends RefCounted
 ## The lair: his end of the basement, done up. Things to find and buy, put down wherever he likes, a throne that
 ## grows, a fort made of snacks, a smell with a rating, and seven guests who all want something different.
 ## Kept in Extras.box("lair"): "own" {thing: true}, "at" {thing: [x, z, turn]}, "throne" and "fort" 0 to 5,
-## "crates" {number: true}, "cleaned" {what: the second he did it}, "sniffs" how many times, "guests" {who: true}.
+## "crates" {number: true}, "cleaned" {what: the second he did it}, "sniffs" how many times, "guests" {who: true},
+## "sets" {set: true} once they've been out together, "issue" magazine covers so far, "post" the second the next one comes.
 ## A thing never goes down where it would stop him getting to anything else, so no arrangement can block the story.
 
 const HATS := [["lr_crown", "The Paper Crown", "From a children's meal. Mom kept it since 1991. It still fits. THAT'S the sad part.", "won"]]
-const MEDALS := {"lr_king": ["Lord Of The Basement", "I've had seven guests. SEVEN. That's six more than ever.", "Impress everybody who comes to see the lair."], "lr_fort": ["Fort Crunch", "It'll stand for a thousand years. Or until somebody wants a chip.", "Finish the snack fort."], "lr_air": ["Fresh Air", "I can't smell ANYTHING. Is this what it's like for YOU people?", "Get the smell down to nothing."]}
+const MEDALS := {"lr_king": ["Lord Of The Basement", "I've had seven guests. SEVEN. That's six more than ever.", "Impress everybody who comes to see the lair."], "lr_fort": ["Fort Crunch", "It'll stand for a thousand years. Or until somebody wants a chip.", "Finish the snack fort."], "lr_sets": ["Interior Decorator", "It's all about the FLOW. The flow's blocked by a tub.", "Put out every matching set, one time or another."], "lr_cover": ["Cover Star", "Ten covers. My mother's got them ALL. The mailman's got one.", "Be on the front of Modern Basement, every issue."], "lr_air": ["Fresh Air", "I can't smell ANYTHING. Is this what it's like for YOU people?", "Get the smell down to nothing."]}
 const ROOM := Rect2(1, 1, 9, 9)
 ## Everything: [id, name, where ("floor", "wall", "flat"), points (0 if it's found), majesty, comfort, weirdness, smell, what he says about it]
 const THINGS := [
@@ -28,6 +29,18 @@ const THINGS := [
 	["stain", "Rug in the shape of a stain", "flat", 0, 0, 3, 1, 0, "It's covering a stain. In the shape of a RUG."],
 	["signal", "Traffic light", "floor", 0, 1, 0, 3, 0, "It still works. I waited eleven minutes to get to bed."],
 	["tub", "A bathtub", "floor", 0, 1, 3, 2, -6, "I don't WASH in it. I'm not a duke. I THINK in it."],
+	["tapestry", "Tapestry of a hunt", "wall", 2, 4, 1, 0, 0, "Six men and a dog, chasing a pig. If you look closely, the pig's WINNING."],
+	["portrait", "Portrait of him", "wall", 3, 5, 0, 1, 0, "I posed for it. The painter asked me to stop EATING. I said that's how he'll know me."],
+	["map", "Map of the county, with string", "wall", 1, 1, 0, 2, 0, "The red string means it's connected. The blue string means I ran out of red."],
+	["disco", "Mirror ball", "flat", 2, 1, 1, 3, 0, "Sixty little mirrors. I'm in ALL of them."],
+	["moat", "The Moat", "flat", 1, 3, 1, 1, 0, "It's a blue rug. You have to go AROUND. I can't stop you. But you'd KNOW."],
+	["popcorn", "Popcorn cart", "floor", 2, 0, 3, 0, -4, "It's from a cinema that closed. There's one piece left in it, from the last show."],
+	["bubble", "Bubble lamp", "floor", 1, 0, 2, 2, 0, "It's just water that's had some good NEWS."],
+	["periscope", "Periscope", "floor", 1, 1, 0, 3, 0, "It goes up through the flowerbed. I can see a snail. The snail can see ME."],
+	["jukebox", "Jukebox", "floor", 0, 1, 3, 1, 0, "It's got one record. It's the B side. It's the B side on BOTH sides."],
+	["meter", "Parking meter", "floor", 0, 0, 0, 3, 0, "I put a quarter in it every hour. I'd get a TICKET otherwise. From me."],
+	["gator", "Inflatable alligator", "floor", 0, 0, 2, 3, 0, "He leaks. So do I. We top each other up."],
+	["clock", "Cuckoo clock", "wall", 0, 1, 1, 2, 0, "It's eleven minutes slow. The bird's doing its BEST."],
 	["booth", "Booth from the Greasy Comet", "floor", -1, 1, 5, 0, 2, "Booth 6. I've cried in it twice. Now I can do it at HOME."],
 	["strip", "Glowing strips", "wall", -1, 2, 2, 2, 0, "They change color with my MOOD. They've been on beige for a week."],
 	["normal", "A NORMAL LAMP", "floor", -1, 0, 1, 5, 0, "Steve gave it to me. It's warm. It isn't plugged in."],
@@ -39,7 +52,32 @@ const THINGS := [
 ## Things from elsewhere that he can move about: [thing in the basement, name, majesty, comfort, weirdness]
 const OTHERS := [["own_beanbag", "Bean bag", 0, 3, 0], ["own_fish", "Roswell the fish", 1, 1, 1], ["own_lava", "Lava lamp", 0, 1, 2], ["own_cabinet9", "Arcade cabinet", 1, 2, 1], ["own_plushcow", "Plush cow", 0, 1, 2], ["mt_binder", "The Collection", 3, 0, 1], ["sn_table", "Snack Laboratory", 0, 0, 2]]
 ## Left out for the trash: [thing, place, x, z]
-const CURB := [["couch", "pudding", 22.0, 36.8], ["cone", "pudding", 58.0, 64.4], ["barrel", "pudding", 88.0, 64.4], ["sign", "pudding", 108.0, 37.2], ["brenda", "mall", 52.0, 33.0], ["fishy", "lake", 34.0, 25.0], ["stain", "east", 30.0, 29.0], ["signal", "east", 60.0, 46.6], ["tub", "farm", 20.0, 24.0]]
+const CURB := [["couch", "pudding", 22.0, 36.8], ["cone", "pudding", 58.0, 64.4], ["barrel", "pudding", 88.0, 64.4], ["sign", "pudding", 108.0, 37.2], ["brenda", "mall", 52.0, 33.0], ["fishy", "lake", 34.0, 25.0], ["stain", "east", 30.0, 29.0], ["signal", "east", 60.0, 46.6], ["tub", "farm", 20.0, 24.0], ["jukebox", "fair", 48.0, 30.0], ["meter", "east", 40.0, 46.6], ["gator", "lake", 44.0, 26.0], ["clock", "pudding", 66.0, 37.0]]
+const LAMPS := ["candle", "cone", "lights", "signal", "strip", "normal", "disco", "bubble"]
+## Things that belong together: [id, name, which, what it adds, what he says]
+const SETS := [
+	["court", "The Royal Court", ["rope", "knight", "tapestry", "portrait"], {"m": 4}, "I've got a court. It's one knight and some string. That's how FRANCE started."],
+	["road", "The Road Home", ["cone", "sign", "signal", "meter"], {"w": 4}, "You could drive through here. You'd have to STOP a lot."],
+	["garage", "Grandpa's Garage", ["candle", "barrel", "trees", "fan"], {"s": -10}, "It smells of a man who knows where his wrench is."],
+	["diner", "The Late Shift", ["booth", "jukebox", "popcorn"], {"c": 4}, "All I need's a waitress who's disappointed in me. MOTHER?"],
+	["water", "The Water Feature", ["tub", "fishy", "moat", "gator"], {"c": 2, "w": 2}, "It's a whole ecosystem. There's no water. That's what makes it SAFE."],
+	["watch", "The Watch Room", ["map", "globe", "periscope", "lookout"], {"w": 2, "m": 2}, "Nothing gets past me. Nothing's TRIED."],
+	["club", "Club Basement", ["lights", "strip", "disco", "bubble"], {"c": 2, "w": 2}, "There's a dress code. I'm the only one who meets it. I'm the only one HERE."],
+]
+## "Modern Basement", and what it wants to see on the cover: [the issue, what it wants, the letter, what they print]
+const ISSUES := [
+	["Cozy Corners", {"c": 12}, "Dear reader: is your basement SOFT? Send a picture of somewhere to sit.", "\"We could not tell which part was the owner.\""],
+	["Found Objects", {"curb": 4}, "Dear reader: one man's curb is another man's cover.", "\"All of this was free. You can tell. It's wonderful.\""],
+	["The Glow Issue", {"lamps": 4}, "Dear reader: show us your lamps. All your lamps.", "\"Our photographer has asked for the afternoon off, and an eye test.\""],
+	["Less Is Less", {"few": 3, "c": 5}, "Dear reader: three things. No more. Still comfortable, please.", "\"He let go of so much. You can see it in the pile behind the door.\""],
+	["Walls: The Other Floor", {"walls": 5}, "Dear reader: have you looked at your walls? Put something on them.", "\"At last, a room you can bump into on purpose.\""],
+	["Breathe", {"s": 25}, "Dear reader: this issue is scented. Yours should not be.", "\"We smelled nothing. We've framed it.\""],
+	["Castles Of The Midwest", {"m": 24}, "Dear reader: is there a KING down there?", "\"There is a man in a chair. We bowed. We don't know why.\""],
+	["Weird Is The New Beige", {"w": 26}, "Dear reader: frighten us.", "\"We've sent the picture to a professional.\""],
+	["A Matching Set", {"sets": 2}, "Dear reader: two whole sets, at once. Anybody can own a cone.", "\"It all goes together. We don't know where, but it goes together.\""],
+	["The Big One", {"many": 22}, "Dear reader: EVERYTHING. We've got a fold-out page.", "\"There's a floor in there somewhere. Congratulations to everybody.\""],
+]
+const ASKS := {"m": "Majesty %d", "c": "Comfort %d", "w": "Weirdness %d", "s": "Smell %d or less", "curb": "%d things off a curb", "lamps": "%d things that glow", "few": "%d things out, at the most", "many": "%d things out", "walls": "%d things on the walls", "sets": "%d whole sets"}
 const CRATES := [["pudding", 16.0, 64.4], ["pudding", 46.0, 37.0], ["pudding", 100.0, 64.0], ["pudding", 80.0, 37.2], ["farm", 38.0, 20.0], ["east", 50.0, 29.0], ["east", 10.0, 46.4], ["mall", 20.0, 33.0], ["mall", 70.0, 33.0], ["fair", 30.0, 30.0]]
 const FLAVORS := ["Ranch Regret", "Extra Beige", "Cheese (Alleged)", "Sour Cream And Sorrow", "Barbecue, 4 PM", "Dill Or Nothing", "Pizza, Remembered", "Hot Lawn", "Plain, But Angry", "Mystery (It's Plain)"]
 const THRONE := [
@@ -112,11 +150,87 @@ static func score() -> Dictionary:
 			d.m += q[4]; d.c += q[5]; d.w += q[6]; d.s += q[7]
 	for q: Array in OTHERS:
 		if _got(q[0]): d.m += q[2]; d.c += q[3]; d.w += q[4]
+	for q: Array in SETS:
+		if whole(q): for k: String in q[3]: d[k] += q[3][k]
 	for k: String in NOSE:
 		var was := float(sub("cleaned").get(k, -99999.0))
 		d.s += NOSE[k][0] * clampf(0.2 + (G.seconds - was) / 5400.0, 0.2, 1.0)
 	d.s = clampi(roundi(d.s), 0, 100)
 	return d
+
+
+static func whole(q: Array) -> bool:
+	return q[2].all(func(id: String) -> bool: return has(id) and sub("at").has(id))
+
+
+static func out_() -> Array:
+	return THINGS.filter(func(q: Array) -> bool: return has(q[0]) and sub("at").has(q[0]))
+
+
+## What the magazine counts.
+static func count(k: String) -> int:
+	match k:
+		"curb": return out_().filter(func(q: Array) -> bool: return q[3] == 0).size()
+		"lamps": return out_().filter(func(q: Array) -> bool: return q[0] in LAMPS).size()
+		"walls": return out_().filter(func(q: Array) -> bool: return q[2] == "wall").size()
+		"few", "many": return out_().size()
+		"sets": return SETS.filter(whole).size()
+	return score()[k]
+
+
+static func short_of(want: Dictionary) -> Array:
+	return want.keys().filter(func(k: String) -> bool: return count(k) > want[k] if k in ["s", "few"] else count(k) < want[k])
+
+
+## Something went down: is that a set? The first time, it's worth a point.
+static func matched(g: Game) -> void:
+	for q: Array in SETS:
+		if whole(q) and not sub("sets").has(q[0]):
+			sub("sets")[q[0]] = true
+			G.points += 1
+			Sound.play("win")
+			g.ui.toast("A matching set: " + q[1], "%d of %d. A Good Boy Point, for sticking at something." % [sub("sets").size(), SETS.size()], Color("ffb070"))
+			g.bark(q[4])
+
+
+## Everything into the pile, or everything back where it was.
+static func clear(p: Place) -> void:
+	box()["kept"] = {}
+	for q: Array in out_():
+		box().kept[q[0]] = sub("at")[q[0]]
+		sub("at").erase(q[0])
+		if p.things.has("lr_" + q[0]): p.remove("lr_" + q[0])
+	p._mark_paths()
+
+
+static func back_again(p: Place) -> void:
+	var was: Dictionary = box().get("kept", {})
+	box().erase("kept")
+	for q: Array in out_(): # whatever he put out for the picture goes back to its old place too
+		if was.has(q[0]):
+			p.remove("lr_" + q[0])
+			sub("at").erase(q[0])
+	for q: Array in THINGS:
+		if not was.has(q[0]) or not has(q[0]): continue
+		var a: Array = was[q[0]]
+		_put(p, q[0], a[0], a[1], a[2])
+		if fits(p, "lr_" + q[0], Vector3(a[0], 0, a[1]), a[2], q[2]): sub("at")[q[0]] = a
+		else: p.remove("lr_" + q[0])
+	p._mark_paths()
+
+
+static func _cover(s: Story) -> void:
+	var g := s.g
+	var q: Array = ISSUES[num("issue")]
+	Sound.play("camera")
+	await g.ui.fade(0.7, 0.08)
+	await g.ui.fade(0.0, 0.3)
+	box()["issue"] = num("issue") + 1
+	box()["post"] = G.seconds + 600.0
+	G.points += 1
+	await g.talk([["Norb", "I'm on the COVER. It says:"], ["Norb", q[3]]])
+	Sound.play("win")
+	g.ui.toast("Modern Basement: %s" % q[0], "%d of %d covers. Mom bought six copies, and gave him a Good Boy Point." % [num("issue"), ISSUES.size()], Color("ffb070"))
 
 
 static func _got(id: String) -> bool:
@@ -133,6 +247,8 @@ static func medal(id: String) -> bool:
 	match id:
 		"lr_king": return sub("guests").size() >= GUESTS.size()
 		"lr_fort": return num("fort") >= 5
+		"lr_sets": return sub("sets").size() >= SETS.size()
+		"lr_cover": return num("issue") >= ISSUES.size()
 		"lr_air": return box().get("fresh", false)
 	return false
 
@@ -378,6 +494,16 @@ static func _plans(s: Story) -> void:
 			"nose":
 				await _sniff(g)
 				break
+			"clear", "back":
+				if m.pick[0] == "clear": clear(g.place)
+				else: back_again(g.place)
+				if g.norb and g.place.grid.is_point_solid(g.place.cell(g.norb.position)): g.norb.position = g.place.nearest_free(g.norb.position)
+				Sound.play("thump")
+				g.bark("It's all in the pile. It echoes. I don't like what it's SAYING." if m.pick[0] == "clear" else "Everything's back. I missed it. I missed the CONE.")
+				break
+			"cover":
+				await _cover(s)
+				break
 			"guest":
 				await guest(s, id)
 				break
@@ -426,6 +552,7 @@ static func arrange(g: Game, id: String) -> void:
 		sub("at")[id] = [m.at.x, m.at.z, m.turn]
 		move(p, real, m.at.x, m.at.z, m.turn)
 		Sound.play("thump")
+		matched(g)
 	elif other or (id == "fort" and was): move(p, real, was[0], was[1], was[2]) # that one can't be put away
 	else:
 		sub("at").erase(id)
@@ -526,7 +653,24 @@ static func robot(g: Game) -> void:
 	for q: Array in GUESTS: # everything there is to buy and find, and then what they bring
 		if not meets(q[1]).is_empty(): push_error("ROBOT FAILED %s can't be pleased: %s of %s" % [q[0], meets(q[1]), score()])
 		await guest(s, q[0])
+		if q[5] == "strip": # the walls are full by now
+			for k: String in ["tapestry", "trees"]:
+				g.place.remove("lr_" + k)
+				sub("at").erase(k)
 		if q[5] != "": await arrange(g, q[5])
+	if sub("sets").size() < SETS.size(): push_error("ROBOT FAILED only these sets came together: %s" % [sub("sets").keys()])
+	while num("issue") < ISSUES.size():
+		var want: Dictionary = ISSUES[num("issue")][1]
+		if want.has("few"):
+			var n_: int = out_().size()
+			clear(g.place)
+			for k: String in ["couch", "booth"]: await arrange(g, k)
+			if not short_of(want).is_empty(): push_error("ROBOT FAILED the small issue: %s" % [score()])
+			back_again(g.place)
+			if out_().size() < n_ - 2: push_error("ROBOT FAILED only %d of %d things came back" % [out_().size(), n_])
+		elif not short_of(want).is_empty(): push_error("ROBOT FAILED %s wants %s" % [ISSUES[num("issue")][0], short_of(want)])
+		await _cover(s)
+	if hobbies().size() < 8: push_error("ROBOT FAILED hobbies are missing")
 	if spare() != 0: push_error("ROBOT FAILED %d crates over" % spare())
 	print("LAIR ", score(), " with ", sub("at").size(), " things out")
 	var after := _reach(g.place)
@@ -543,23 +687,55 @@ static func robot(g: Game) -> void:
 	for id: String in ["lr_brenda", "lr_fishy", "lr_tub", "lr_couch", "lr_signal"]:
 		if g.place.things.has(id): await use(s, id)
 	await _plans(s)
-	if not medal("lr_king") or not medal("lr_fort") or not medal("lr_air"): push_error("ROBOT FAILED a medal's missing")
+	if not medal("lr_king") or not medal("lr_fort") or not medal("lr_air") or not medal("lr_sets") or not medal("lr_cover"): push_error("ROBOT FAILED a medal's missing")
 
 
 static func _do(what: Array) -> Mini:
 	return Plan.new({"page": 1, "row": 0, "pick": what})
 
 
+## How far he's got with everything he calls a hobby, and where to look next: rows for the plan.
+static func hobbies() -> Array:
+	var l: Array = []
+	var add := func(name: String, n: int, of: int, next: String, after := "That's all of it. I don't know who I AM now.") -> void:
+		l.append(["look", "", name, "done" if n >= of else "%d of %d" % [n, of], next if n < of else after])
+	if Blade.ready():
+		if not Blade.box().get("got", false): l.append(["look", "", "The Blade", "not yet", "There's a long box out in the yard. I ordered it myself. I signed for it as \"A Warlord\"."])
+		else:
+			add.call("The Blade: lessons", Blade.done(), Blade.TAPES.size(), "The next tape's out there. The Way is long, and it's on VHS.")
+			if Blade.done() >= Blade.TAPES.size(): add.call("The Blade: rivals", Blade.beaten(), Blade.RIVALS.size(), "%s wants a go. At the TV in the yard." % Blade.RIVALS[mini(Blade.beaten(), Blade.RIVALS.size() - 1)][0], "I'll take on the whole street at once, if they ask NICELY.")
+	if Mint.ready():
+		var left: int = Mint.PACKS.size() - Mint.sub("packs").size()
+		add.call("Cards", Mint.found(), Mint.CARDS.size(), "%d pack%s still lying about. After that it's swaps, and beating people." % [left, "" if left == 1 else "s"] if left > 0 else "The packs are all found. The rest are in people's drawers. Talk to them about CARDS.")
+		add.call("Small plastic people", Mint.figs(), Mint.FIGS.size(), "They're on the ground somewhere. In eight different kinds of danger.")
+		add.call("Who'd Win", Mint.beaten(), Mint.TABLE.size(), "Somebody in town still thinks they're better than me at RECTANGLES.")
+		if Mint.beaten() >= 4: add.call("The Kitchen Table Open", mini(1, int(Mint.box().get("cups", 0))), 1, "It's held at The Collection. I'm the host. I'm also the FAVORITE.", "I've won it %d time%s. The mug's full of smaller mugs." % [int(Mint.box().get("cups", 0)), "" if int(Mint.box().get("cups", 0)) == 1 else "s"])
+		if Mint.spare() >= 3 or Mint.sub("gilt").size() > 0: add.call("Gold edges", Mint.sub("gilt").size(), Mint.CARDS.size(), "Three spare cards make one gold edge. It's in the binder.")
+	if Snacks.ready():
+		add.call("Snack recipes", Snacks.made(), Snacks.RECIPES.size(), "The notebook at the laboratory has a clue for every one of them. In my HANDWRITING, sadly.")
+		add.call("Cravings", Snacks.fed(), Snacks.WANTS.size(), "Somebody in town's got a craving. They'll say so, if I've got something in my HAND.")
+		if SnackStand.open(): add.call("Snack stand stars", SnackStand.all_stars(), SnackStand.SHIFTS.size() * 3, "It's at the end of the driveway. The people are HUNGRY. Some of them are people.")
+		else: l.append(["look", "", "???", "three recipes", "I've got a business idea. I need three things to SELL first."])
+	add.call("The lair: guests", sub("guests").size(), GUESTS.size(), "Somebody still hasn't been impressed. They're on the next page.")
+	add.call("The lair: matching sets", sub("sets").size(), SETS.size(), "Some things belong together. It's under Plans.")
+	add.call("Modern Basement covers", num("issue"), ISSUES.size(), "They want a picture. It's under Plans.")
+	return l
+
+
 # ================================================================ the page
 class Plan extends Mini:
 	## What he's got, what it could be, and who's coming.
-	const TABS := ["Things", "Bigger plans", "Guests"]
+	const TABS := ["Things", "Plans", "Guests", "Hobbies"]
 	const SHOWN := 11
 	var page := 0
 	var at_ := 0
 	var top := 0
 	var pick: Array = []
 	var said := ""
+
+	func _init(opts := {}) -> void:
+		super(opts)
+		page_only = true
 
 	func begin() -> void:
 		page = o.page
@@ -589,6 +765,23 @@ class Plan extends Mini:
 			if f > 0: l.append(["move", "", "Move the snack fort", "", "It's never moved in its LIFE. I'll need you to be brave."])
 			var s: int = Lair.score().s
 			l.append(["nose", "", "Find out what that smell is", "%d, %s" % [s, Lair.smell(s)], "Follow the nose. It's the only part of me that's TRAINED."])
+			var i := Lair.num("issue")
+			if i < Lair.ISSUES.size():
+				var q: Array = Lair.ISSUES[i]
+				if G.seconds < float(Lair.box().get("post", 0.0)): l.append(["none", "", "Modern Basement", "in the mail", "The next issue's on its way. I've told the mailman to HURRY. He's told me things too."])
+				else:
+					var want := ""
+					for k: String in q[1]: want += ("" if want == "" else ", ") + Lair.ASKS[k] % q[1][k] + (" (it's %d)" % Lair.count(k) if k not in ["m", "c", "w"] else "")
+					l.append(["cover", "", "Modern Basement: " + q[0], "take the picture" if Lair.short_of(q[1]).is_empty() else "not yet", "%s It wants: %s." % [q[2], want]])
+			if not (Lair.box().get("kept", {}) as Dictionary).is_empty(): l.append(["back", "", "Put it all back", "%d things" % Lair.box().kept.size(), "Just how it was. I took a picture. In my MIND."])
+			elif Lair.out_().size() > 3: l.append(["clear", "", "Clear the room", "%d things" % Lair.out_().size(), "It all goes in the pile, and I'll remember where it was. I've got a gift."])
+			for q: Array in Lair.SETS:
+				var in_: int = q[2].filter(func(id: String) -> bool: return Lair.sub("at").has(id)).size()
+				var names := ""
+				for id: String in q[2]: names += ("" if names == "" else ", ") + ((Lair.find(id)[1] as String) if Lair.has(id) or Lair.find(id)[3] > 0 else "???")
+				l.append(["look", "", "Set: " + q[1], "out" if Lair.whole(q) else ("%d of %d%s" % [in_, q[2].size(), ", done once" if Lair.sub("sets").has(q[0]) else ""]), names + "."])
+		elif page == 3:
+			l = Lair.hobbies()
 		else:
 			for q: Array in Lair.GUESTS:
 				var last: bool = q[0] == "Mom" and Lair.sub("guests").size() < 6
@@ -601,7 +794,7 @@ class Plan extends Mini:
 
 	func row(i: int) -> Rect2: return Rect2(area.position + Vector2(22, 104 + (i - top) * 31), Vector2(514, 29))
 
-	func tab(i: int) -> Rect2: return Rect2(area.position + Vector2(22 + i * 172, 58), Vector2(164, 34))
+	func tab(i: int) -> Rect2: return Rect2(area.position + Vector2(22 + i * 129, 58), Vector2(122, 34))
 
 	func _input(e: InputEvent) -> void:
 		if ended or t < 0.2: return
@@ -611,7 +804,7 @@ class Plan extends Mini:
 				if row(i).has_point(e.position): at_ = i
 			return
 		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
-			for i in 3:
+			for i in 4:
 				if tab(i).has_point(e.position): turn(i)
 			for i in range(top, mini(n, top + SHOWN)):
 				if row(i).has_point(e.position):
@@ -620,8 +813,8 @@ class Plan extends Mini:
 			return
 		if e.is_action_pressed("g_down"): at_ = (at_ + 1) % n
 		elif e.is_action_pressed("g_up"): at_ = (at_ + n - 1) % n
-		elif e.is_action_pressed("g_next") or e.is_action_pressed("g_right"): turn((page + 1) % 3)
-		elif e.is_action_pressed("g_prev") or e.is_action_pressed("g_left"): turn((page + 2) % 3)
+		elif e.is_action_pressed("g_next") or e.is_action_pressed("g_right"): turn((page + 1) % 4)
+		elif e.is_action_pressed("g_prev") or e.is_action_pressed("g_left"): turn((page + 3) % 4)
 		elif e.is_action_pressed("g_use"): choose()
 		elif e.is_action_pressed("g_back"): end(-1.0)
 		else: return
@@ -639,6 +832,7 @@ class Plan extends Mini:
 		var r: Array = rows()[at_]
 		said = ""
 		match r[0]:
+			"look": return
 			"none": said = "Not yet." if r[3] != "finished" else "It's perfect. Don't TOUCH it."
 			"buy":
 				var q := Lair.find(r[1])
@@ -652,6 +846,8 @@ class Plan extends Mini:
 					return
 			"throne":
 				if G.points < Lair.THRONE[Lair.num("throne")][0]: said = "Not enough Good Boy Points. Mom's chart has chores on it."
+			"cover":
+				if not Lair.short_of(Lair.ISSUES[Lair.num("issue")][1]).is_empty(): said = "It's not what they're after. YET."
 			"fort":
 				if Lair.spare() < 2: said = "Not enough snacks. I never thought I'd say that."
 		if said != "":
@@ -664,7 +860,7 @@ class Plan extends Mini:
 		frame("THE MASTER PLAN", "[%s] [%s]: another page. %s: do it. %s: roll it up" % [Controls.key("prev"), Controls.key("next"), Controls.key("use"), Controls.key("back")])
 		draw_rect(Rect2(area.position + Vector2(554, 58), Vector2(306, 426)), Color("1c3a5a"))
 		for i in 11: draw_line(area.position + Vector2(554, 58 + i * 42), area.position + Vector2(860, 58 + i * 42), Color(1, 1, 1, 0.05), 1)
-		for i in 3:
+		for i in 4:
 			draw_rect(tab(i), Color("24352d") if i == page else Color("1b1e20"))
 			middle(tab(i).get_center() + Vector2(0, 8), TABS[i], 21, UI.GREEN if i == page else UI.DIM, Kit.bold)
 		var l := rows()
@@ -674,7 +870,7 @@ class Plan extends Mini:
 			var dull: bool = l[i][0] == "none"
 			text(r.position + Vector2(12, 22), l[i][2], 21, UI.DIM if dull else UI.TEXT)
 			var w := Kit.ui.get_string_size(l[i][3], HORIZONTAL_ALIGNMENT_LEFT, -1, 18).x
-			text(r.position + Vector2(r.size.x - 12 - w, 21), l[i][3], 18, UI.GREEN if l[i][3] in ["out", "impressed"] else (UI.AMBER if l[i][0] in ["buy", "throne", "fort"] else UI.DIM))
+			text(r.position + Vector2(r.size.x - 12 - w, 21), l[i][3], 18, UI.GREEN if l[i][3] in ["out", "impressed", "take the picture", "done"] else (UI.AMBER if l[i][0] in ["buy", "throne", "fort"] else UI.DIM))
 		if l.size() > SHOWN: draw_rect(Rect2(area.position + Vector2(540, 104 + 341.0 * top / l.size()), Vector2(4, 341.0 * SHOWN / l.size())), UI.LINE)
 		var at := area.position + Vector2(574, 96)
 		text(at, "The lair so far", 25, Color("d8e8f8"), Kit.hand)
@@ -682,7 +878,7 @@ class Plan extends Mini:
 		var y := 38
 		for k: String in ["m", "c", "w", "s"]:
 			text(at + Vector2(0, y), Lair.NEED[k][0], 20, Color("a8c4e0"))
-			bar(at + Vector2(100, y - 14), 126, d[k] / (100.0 if k == "s" else 26.0), Color("8ab84a") if k == "s" else Color("e8c040"))
+			bar(at + Vector2(100, y - 14), 126, d[k] / (100.0 if k == "s" else 55.0), Color("8ab84a") if k == "s" else Color("e8c040"))
 			text(at + Vector2(238, y), str(d[k]), 21, Color.WHITE, Kit.bold)
 			y += 34
 		text(at + Vector2(0, y), "\"%s\"" % Lair.smell(d.s), 21, Color("8ab84a"), Kit.hand)
@@ -704,6 +900,10 @@ class Decor extends Mini:
 	var hand_ := Vector3(5, 0, 5) # where he's holding it, before it's lined up
 	var seen := Vector3.INF
 	var seen_turn := -1.0
+
+	func _init(opts := {}) -> void:
+		super(opts)
+		page_only = true
 
 	func begin() -> void:
 		g = o.g
@@ -1023,6 +1223,73 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			for x: float in [-0.5, 0.5]:
 				for z: float in [-0.22, 0.22]: m.ball(v.call(x, 0.08, z), v.call(0.06, 0.09, 0.06), GOLD)
 			m.soft(v.call(-0.46, 0.76, 0), v.call(0.3, 0.16, 0.4), 0.07, Color("e8c848"), 16).bar(v.call(0.68, 0.6, 0), v.call(0.68, 0.9, 0), 0.025, GOLD).bar(v.call(0.68, 0.9, 0), v.call(0.54, 0.86, 0), 0.025, GOLD)
+		"lr_tapestry":
+			m.size = v.call(1.5, 0, 0.1)
+			m.bar(v.call(-0.8, 2.15, 0.05), v.call(0.8, 2.15, 0.05), 0.025, GOLD).box(v.call(0, 1.6, 0.03), v.call(1.4, 1.05, 0.03), Color("7a2a34"), 16).box(v.call(0, 1.62, 0.05), v.call(1.2, 0.84, 0.01), Color("4a6a4a"), 16)
+			for i in 6: m.ball(v.call(-0.5 + i * 0.13, 1.68, 0.06), v.call(0.035, 0.04, 0.01), Color("e0b090")).box(v.call(-0.5 + i * 0.13, 1.57, 0.06), v.call(0.06, 0.14, 0.01), [Color("c8a040"), Color("4a6ab8"), Color("b84a3a")][i % 3])
+			m.ball(v.call(0.42, 1.5, 0.06), v.call(0.12, 0.08, 0.012), Color("e8a0a0")).ball(v.call(0.54, 1.53, 0.06), v.call(0.05, 0.05, 0.014), Color("e8a0a0"))
+			for i in 9: m.box(v.call(-0.64 + i * 0.16, 1.03, 0.03), v.call(0.05, 0.1, 0.02), GOLD)
+		"lr_portrait":
+			m.size = v.call(1.0, 0, 0.1)
+			m.box(v.call(0, 1.7, 0.03), v.call(0.92, 1.12, 0.06), GOLD).box(v.call(0, 1.7, 0.065), v.call(0.74, 0.94, 0.01), Color("3a2a28"))
+			m.soft(v.call(0, 1.42, 0.075), v.call(0.56, 0.34, 0.02), 0.08, Color("26262c")).ball(v.call(0, 1.76, 0.08), v.call(0.15, 0.18, 0.02), Color("e0b090")).ball(v.call(0, 1.64, 0.09), v.call(0.11, 0.09, 0.015), Color("6a4a30"))
+			m.box(v.call(0, 1.9, 0.095), v.call(0.44, 0.03, 0.012), DARK).box(v.call(0, 1.97, 0.095), v.call(0.26, 0.13, 0.012), DARK)
+			for x: float in [-0.055, 0.055]: m.ball(v.call(x, 1.79, 0.1), v.call(0.018, 0.018, 0.006), DARK)
+			m.ball(v.call(0.2, 1.5, 0.09), v.call(0.05, 0.03, 0.012), Color("e8b850"))
+		"lr_map":
+			m.size = v.call(1.4, 0, 0.08)
+			m.box(v.call(0, 1.6, 0.02), v.call(1.36, 0.96, 0.03), Color("b48d5c")).box(v.call(0, 1.6, 0.04), v.call(1.2, 0.8, 0.008), Color("e8dfc0")).box(v.call(-0.3, 1.7, 0.046), v.call(0.5, 0.4, 0.004), Color("a8c090")).box(v.call(0.36, 1.42, 0.046), v.call(0.36, 0.3, 0.004), Color("8ab8d0"))
+			var pins := [Vector3(-0.45, 1.8, 0.06), Vector3(0.1, 1.9, 0.06), Vector3(0.45, 1.5, 0.06), Vector3(-0.1, 1.35, 0.06), Vector3(-0.5, 1.45, 0.06)]
+			for i in 5: m.ball(pins[i], v.call(0.025, 0.025, 0.025), Color("d8383a")).bar(pins[i], pins[(i + 2) % 5], 0.006, Color("d8383a") if i < 4 else Color("3a6ad8"))
+		"lr_disco": # it hangs, over nothing in particular
+			m.size = v.call(0.5, 0, 0.5)
+			m.bar(v.call(0, 3.2, 0), v.call(0, 2.75, 0), 0.01, DARK).ball(v.call(0, 2.55, 0), v.call(0.22, 0.22, 0.22), Color("c8d4e0"), 0, 0.7)
+			for i in 16: m.ball(v.call(sin(i * 2.4) * (0.3 + (i % 5) * 0.2), 0.02, cos(i * 2.4) * (0.3 + (i % 5) * 0.2)), v.call(0.07, 0.004, 0.05), [Color("ffd0f0"), Color("d0f0ff"), Color("fff0c0")][i % 3], 0, 1.0)
+			m.light(v.call(0, 2.0, 0), Color("e0d0ff"), 1.0, 3.6)
+		"lr_moat":
+			m.size = v.call(2.0, 0, 1.0)
+			m.soft(v.call(0, 0.012, 0), v.call(2.0, 0.024, 1.0), 0.01, Color("3a7ab0"), 15)
+			for i in 7: m.box(v.call(-0.8 + i * 0.27, 0.027, 0.2 * sin(i * 2.0)), v.call(0.18, 0.004, 0.03), Color("a8d8f0"))
+			m.box(v.call(0.5, 0.028, -0.2), v.call(0.26, 0.005, 0.1), Color("4a8a4a")).box(v.call(0.66, 0.028, -0.2), v.call(0.06, 0.005, 0.16), Color("4a8a4a"))
+		"lr_popcorn":
+			m.size = v.call(0.8, 1.6, 0.6)
+			for x: float in [-0.34, 0.34]: m.at(v.call(x, 0.2, 0.24), v.call(90, 0, 0)).cyl(Vector3.ZERO, 0.2, 0.2, 0.03, GOLD, 0, 0, 14).at()
+			m.box(v.call(0, 0.5, 0), v.call(0.74, 0.5, 0.5), Color("c8343a")).box(v.call(0, 0.5, 0.253), v.call(0.6, 0.26, 0.01), Color("f4ecd8")).say(v.call(0, 0.5, 0.262), Vector3.ZERO, "POPCORN", 0.12, Color("c8343a"), "title")
+			m.box(v.call(0, 1.06, 0), v.call(0.66, 0.6, 0.44), Color("d8e8f0"), 0, 0.15).soft(v.call(0, 0.9, 0), v.call(0.68, 0.26, 0.46), 0.08, Color("fff0b0"), 0, 0.3)
+			for x: float in [-0.35, 0.35]: m.box(v.call(x, 1.06, 0.22), v.call(0.05, 0.62, 0.05), Color("c8343a"))
+			m.box(v.call(0, 1.42, 0), v.call(0.8, 0.12, 0.56), Color("c8343a")).soft(v.call(0, 1.52, 0), v.call(0.6, 0.12, 0.42), 0.05, Color("f4ecd8")).light(v.call(0, 1.1, 0.4), Color("ffe0a0"), 0.9, 2.4)
+		"lr_bubble":
+			m.size = v.call(0.4, 1.6, 0.4)
+			m.cyl(v.call(0, 0, 0), 0.19, 0.17, 0.16, DARK).cyl(v.call(0, 0.16, 0), 0.12, 0.12, 1.3, Color("5ab8e0"), 0, 0.8).cyl(v.call(0, 1.46, 0), 0.15, 0.13, 0.08, DARK)
+			for i in 9: m.ball(v.call(sin(i * 2.1) * 0.08, 0.26 + i * 0.13, 0.09), v.call(0.03, 0.035, 0.03), Color("e8faff"), 0, 1.4)
+			m.light(v.call(0, 0.9, 0.2), Color("6ac8ff"), 1.0, 3.0)
+		"lr_periscope":
+			m.size = v.call(0.44, 1.9, 0.44)
+			m.cyl(v.call(0, 0, 0), 0.2, 0.18, 0.06, STEEL.darkened(0.3)).cyl(v.call(0, 1.1, 0), 0.07, 0.07, 1.5, Color("6a7a84")).soft(v.call(0, 1.1, 0), v.call(0.22, 0.32, 0.2), 0.05, Color("4a5a64")).cyl(v.call(0, 0.06, 0), 0.03, 0.03, 0.9, STEEL.darkened(0.2))
+			for x: float in [-1.0, 1.0]: m.bar(v.call(x * 0.1, 1.06, 0), v.call(x * 0.26, 1.02, 0.04), 0.022, DARK).ball(v.call(x * 0.05, 1.18, 0.11), v.call(0.035, 0.035, 0.03), DARK)
+		"lr_jukebox":
+			m.size = v.call(0.85, 1.5, 0.55)
+			m.box(v.call(0, 0.55, 0), v.call(0.82, 1.1, 0.5), WOOD, 1).at(v.call(0, 1.08, -0.25), v.call(90, 0, 0)).cyl(Vector3.ZERO, 0.41, 0.41, 0.5, WOOD, 1, 0, 18).at()
+			m.at(v.call(0, 1.08, 0.25), v.call(90, 0, 0)).cyl(Vector3.ZERO, 0.36, 0.36, 0.012, Color("ffb040"), 0, 1.0, 18).cyl(v.call(0, 0.012, 0), 0.26, 0.26, 0.008, Color("3a2a3a"), 0, 0, 18).at()
+			for x: float in [-0.35, 0.35]: m.box(v.call(x, 0.56, 0.256), v.call(0.07, 1.0, 0.02), Color("ff6a8a"), 0, 1.3)
+			for i in 5: m.box(v.call(0, 0.24 + i * 0.09, 0.258), v.call(0.5, 0.04, 0.012), STEEL)
+			m.box(v.call(0, 0.84, 0.27), v.call(0.5, 0.12, 0.04), Color("f4ecd8")).light(v.call(0, 1.0, 0.6), Color("ff9a5a"), 1.2, 3.0)
+		"lr_meter":
+			m.size = v.call(0.36, 1.45, 0.36)
+			m.ball(v.call(0, 0.04, 0), v.call(0.2, 0.1, 0.2), Color("a8a49a")).cyl(v.call(0, 0.1, 0), 0.03, 0.03, 0.95, STEEL).soft(v.call(0, 1.16, 0), v.call(0.2, 0.26, 0.14), 0.05, Color("5a6a78")).ball(v.call(0, 1.29, 0), v.call(0.1, 0.1, 0.07), Color("5a6a78")).box(v.call(0, 1.3, 0.066), v.call(0.12, 0.05, 0.012), Color("e8e4d8")).box(v.call(0, 1.13, 0.074), v.call(0.06, 0.02, 0.008), DARK).box(v.call(0.02, 1.3, 0.074), v.call(0.008, 0.05, 0.008), Color("d8383a"))
+		"lr_gator":
+			m.size = v.call(1.5, 0.6, 0.55)
+			var c := Color("5ab85a")
+			m.ball(v.call(0, 0.24, 0), v.call(0.42, 0.22, 0.25), c).ball(v.call(0.44, 0.26, 0), v.call(0.2, 0.17, 0.18), c).soft(v.call(0.62, 0.19, 0), v.call(0.32, 0.12, 0.24), 0.05, c).soft(v.call(0.62, 0.11, 0), v.call(0.3, 0.05, 0.22), 0.02, Color("f0e8a0")).bar(v.call(-0.36, 0.22, 0), v.call(-0.74, 0.3, 0.06), 0.13, c, 0, 0, 8, 0.03)
+			for i in 5: m.ball(v.call(-0.32 + i * 0.16, 0.45 - 0.02 * absi(i - 2), 0), v.call(0.05, 0.06, 0.03), Color("e8d040"))
+			for z: float in [-1.0, 1.0]: m.ball(v.call(0.46, 0.43, z * 0.09), v.call(0.055, 0.06, 0.055), Color.WHITE).ball(v.call(0.5, 0.44, z * 0.1), v.call(0.025, 0.03, 0.03), DARK).ball(v.call(0.2, 0.09, z * 0.25), v.call(0.11, 0.08, 0.08), c).ball(v.call(-0.24, 0.09, z * 0.25), v.call(0.11, 0.08, 0.08), c)
+		"lr_clock":
+			m.size = v.call(0.6, 0, 0.16)
+			m.box(v.call(0, 1.75, 0.07), v.call(0.36, 0.38, 0.14), WOOD, 1)
+			for x: float in [-1.0, 1.0]: m.at(v.call(x * 0.12, 1.99, 0.08), v.call(0, 0, -x * 38)).box(Vector3.ZERO, v.call(0.36, 0.04, 0.22), WOOD.darkened(0.25), 1).at()
+			m.at(v.call(0, 1.7, 0.14), v.call(90, 0, 0)).cyl(Vector3.ZERO, 0.11, 0.11, 0.01, Color("f0ece0"), 0, 0, 14).at().bar(v.call(0, 1.7, 0.155), v.call(0.05, 1.76, 0.155), 0.008, DARK).bar(v.call(0, 1.7, 0.155), v.call(-0.02, 1.62, 0.155), 0.008, DARK)
+			m.box(v.call(0, 1.88, 0.142), v.call(0.08, 0.09, 0.006), DARK).ball(v.call(0, 1.88, 0.2), v.call(0.035, 0.035, 0.05), Color("4a8ad8")).ball(v.call(0, 1.88, 0.255), v.call(0.012, 0.012, 0.025), Color("e8a030"))
+			for x: float in [-0.08, 0.08]: m.bar(v.call(x, 1.56, 0.08), v.call(x, 1.16 + x, 0.08), 0.006, GOLD).ball(v.call(x, 1.12 + x, 0.08), v.call(0.03, 0.06, 0.03), WOOD.darkened(0.2))
 		"lr_booth":
 			m.size = v.call(1.3, 1.1, 1.0)
 			m.box(v.call(0, 0.2, -0.24), v.call(1.3, 0.4, 0.5), DARK).soft(v.call(0, 0.45, -0.22), v.call(1.28, 0.16, 0.54), 0.06, Color("c8343a")).soft(v.call(0, 0.8, -0.44), v.call(1.28, 0.62, 0.14), 0.05, Color("c8343a"))
