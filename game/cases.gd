@@ -175,7 +175,7 @@ const TOWN := [
 		"stops": [
 			{"at": "bradcar9", "place": "east", "hint": "Brad's yellow hatchback is outside The Restless Inn, on Route 9.", "talk": [["Norb", "Brad's car. Parking slip: Room 6. A blanket. Nine empty batteries. And a book: \"So You've Seen A Light\"."], ["Norb", "Research, Brad? Know thy enemy?"]]},
 			{"at": "room6", "place": "east", "hint": "Knock on Room 6.", "cast": true, "talk": [["Norb", "Room service."], ["Brad", "I didn't order anything."], ["Norb", "It's... tenders."], ["Brad", "...What kind?"], ["Norb", "DINO."], ["Brad", "Hang on. Hang on, I'm coming."]]},
-			{"at": "bradcam", "place": "east", "hint": "Look round Brad's room.", "talk": [["Norb", "A camera. Pointed at the sky. Nine hundred hours of SKY."], ["Brad", "Dude. Where are the tenders?"], ["Norb", "There are no tenders, Brad. There never WERE. What's all this?"]]}],
+			{"at": "bradcam", "place": "east", "hint": "Look around Brad's room.", "talk": [["Norb", "A camera. Pointed at the sky. Nine hundred hours of SKY."], ["Brad", "Dude. Where are the tenders?"], ["Norb", "There are no tenders, Brad. There never WERE. What's all this?"]]}],
 		"at": "@Brad", "place": "east", "hint": "Ask Brad what he's doing here.", "talk": [["Brad", "It's for a video. It's a bit. It's a debunking bit."]],
 		"q": ["You're a spy for the Bureau", "You're behind on rent", "You BELIEVE"], "right": 2,
 		"wrong": ["I sent them my CV. They sent back a sticker.", "I mean, yeah. But that's not why.", ""],
@@ -546,7 +546,7 @@ const TOWN := [
 	{"id": "lost", "from": 7, "title": "Lost And Found", "lead": "Things I've lost: nine umbrellas, a retainer, and most of 2003. They didn't stop EXISTING. They went SOMEWHERE.",
 		"stops": [
 			{"at": "lostdesk", "place": "under", "hint": "Lower Maple Street, under the basement. Right at the far end. \"Lost Property\".", "talk": [["Norb", "\"RING ONCE. IF YOU'VE LOST THE BELL, SHOUT.\""], ["Norb", "HELLO?"], ["Doris", "Take a number, hon."], ["Norb", "It says nine thousand and four."], ["Doris", "You're next."]]},
-			{"at": "lostshelf3", "place": "under", "hint": "Doris says have a look round. Try the far shelf.", "talk": [["Norb", "That's my retainer. That's my library card. That's my imaginary FRIEND. Hello, Gary."], ["Norb", "It's ALL here. Everything anybody in this town ever dropped, or left, or gave up on."]]},
+			{"at": "lostshelf3", "place": "under", "hint": "Doris says have a look around. Try the far shelf.", "talk": [["Norb", "That's my retainer. That's my library card. That's my imaginary FRIEND. Hello, Gary."], ["Norb", "It's ALL here. Everything anybody in this town ever dropped, or left, or gave up on."]]},
 			{"at": "lostbox", "place": "under", "hint": "There's a box at the back, on its own. Somebody's been dusting it.", "talk": [["Norb", "There's no name on it. Just a date. My birthday. The year I turned nine."], ["Norb", "It's envelopes. Forty of them. They've got WATER on them. They've been down a drain."], ["Norb", "...That's my handwriting."]]}],
 		"at": "@Doris", "place": "under", "hint": "Ask Doris about the box.", "talk": [["Doris", "Ah. You found the box."], ["Norb", "What IS this place, Doris? What's it FOR?"]],
 		"q": ["\"You STEAL them. In the night.\"", "\"It's a PORTAL. Isn't it? Things fall THROUGH.\"", "\"You keep them. In case somebody comes back.\""], "right": 2,
@@ -874,6 +874,19 @@ static func clues(id: String) -> Vector2i:
 static func tally(id: String) -> String:
 	var n := clues(id)
 	return "" if n.y == 0 else "%d of %d clue%s" % [n.x, n.y, "" if n.y == 1 else "s"]
+
+
+## The answers to a case, in the order they're offered. Every town has its own, or the right one's nearly always in the middle.
+static func dealt(c: Dictionary) -> Array:
+	var l: Array = range(c.q.size())
+	var r := RandomNumberGenerator.new() # what's left over when a hash is divided by three only goes by its last letter
+	r.seed = hash([NewTown.number(), "answers", str(c.id)])
+	for i in range(l.size() - 1, 0, -1):
+		var n := r.randi() % (i + 1)
+		var was: int = l[i]
+		l[i] = l[n]
+		l[n] = was
+	return l
 
 
 ## Cases turn up as the story goes along.

@@ -1,6 +1,6 @@
 class_name Ways
 ## Every kind of Norb has his own ways. What he ticked on Form 1-A, what he put down as his job, and whatever he's got good at
-## by doing it, each turn up twice over: as another way to close a case, and as something only he would have noticed on the way.
+## by doing it, each turn up twice over: as a way to rule out a name when it's time to say one, and as something only he would have noticed on the way.
 
 ## What each is called when it's offered, and how it goes. "@" is whoever he's talking to. A line with nobody saying it is a
 ## sound, and "*" is how he's standing. The last word before the answer always goes to the other one.
@@ -143,6 +143,7 @@ static func used(k: String) -> int:
 
 ## Which one he'd use for this case, or nothing. Never a scene he's seen, and somebody has to be there to crack.
 static func pick(c: Dictionary) -> String:
+	if Cases.closed() == 0: return "" # the first time, he finds out what naming somebody's like
 	if G.hero != "Norb" or not str(c.get("at", "")).begins_with("@"): return ""
 	var l := mine().filter(func(k: String) -> bool: return used(k) < HOW[k][1].size())
 	if l.is_empty(): return ""
@@ -165,8 +166,8 @@ static func options(c: Dictionary) -> Array:
 	return c.q if k == "" else c.q + ["%s: %s" % [name_of(k), HOW[k][0]]]
 
 
-## His way. They crack, and he's right.
-static func solve(s: Story, c: Dictionary) -> void:
+## His way. They crack, and that's one name fewer. Which one it was, he still has to work out for himself.
+static func solve(s: Story, c: Dictionary, out := -1) -> void:
 	var k := pick(c)
 	var g := s.g
 	var by := str(c.at).substr(1)
@@ -180,10 +181,11 @@ static func solve(s: Story, c: Dictionary) -> void:
 		elif l[0] == "*": g.norb.pose = l[1]
 		else: await s.say(by if l[0] == "@" else l[0], l[1])
 	g.norb.pose = "stand"
-	await s.say("Norb", str(c.q[c.right]).trim_prefix("\"").trim_suffix("\"") + ("" if str(c.q[c.right])[-1] in "!?.\"" else "."))
+	if out < 0: out = 1 if int(c.right) == 0 else 0
+	await s.say("Norb", Fresh.of(["%s? No. That's one off the list.", "I can cross out %s. In PEN.", "Not %s. It was all in the EYEBROWS."]) % ("\"%s\"" % str(c.q[out]).replace("\"", "")))
 	if not G.did("ways_tip"):
 		G.flags["ways_tip"] = true
-		g.ui.toast("That was HIS way", "What he ticked on Form 1-A, his job, and what he's good at all turn into ways to close a case.", Color("9ad0ff"))
+		g.ui.toast("That was HIS way", "What he ticked on Form 1-A, his job, and what he's good at all turn into ways to rule a name out.", Color("9ad0ff"))
 
 
 ## How a closed case was closed, for its page. Nothing, if he just worked it out.

@@ -94,6 +94,7 @@ func _ready() -> void:
 	await pausing()
 	await tracks()
 	await clued()
+	await own_way()
 	parts()
 	await bound()
 	await hinted()
@@ -454,6 +455,31 @@ func standing() -> void:
 	G.extra.erase("standing")
 
 
+## His own way rules out one name, and he still has to say one.
+func own_way() -> void:
+	await jump("sheriff")
+	G.flags["files"] = true
+	G.traits = ["lecturer"]
+	G.cases["pie"] = -1
+	G.cases["tenders"] = Cases.find("tenders").stops.size()
+	G.follow = "tenders"
+	g.story._case("tenders")
+	var asked := 0
+	for i in 400:
+		if g.ui._asking:
+			var n: int = g.ui.choices.get_child_count()
+			asked += 1
+			if asked == 1:
+				check(n == 4, "three names, and his own way (%d)" % n)
+				g.ui._pick(3)
+			else:
+				check(n == 2 and int(G.cases.tenders) > 0, "his own way leaves two, and he has to say which (%d)" % n)
+				break
+		elif g.ui.talk.visible: await press(JOY_BUTTON_A)
+		await frames(3)
+	check(asked == 2, "and he's asked again")
+
+
 func clued() -> void:
 	await jump("sheriff")
 	G.flags["files"] = true
@@ -471,7 +497,7 @@ func clued() -> void:
 	await frames(3)
 	check(not g.ui.notes.get_rect().intersects(g.ui.talk.get_rect()) and Rect2(Vector2.ZERO, g.ui.size).encloses(g.ui.notes.get_rect()), "beside the names, not over them")
 	await _think()
-	await press(JOY_BUTTON_DPAD_DOWN)
+	for i in (Cases.dealt(c).find(int(c.right)) + 1) % c.q.size(): await press(JOY_BUTTON_DPAD_DOWN) # one that's wrong, wherever this town has it
 	await press(JOY_BUTTON_A)
 	check(not g.ui.notes.visible, "and gone when he's said one")
 	for i in 200:

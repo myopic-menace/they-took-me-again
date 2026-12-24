@@ -35,7 +35,7 @@ static func herd(p: Place, n: int) -> void:
 
 
 func began() -> void:
-	await say([["Norb", "Twelve cows. I'll count them. One, two, that's a trough, three..."], ["Norb", "..."], ["Norb", "Thirteen."], ["Norb", "One of these isn't a cow. One of these is somebody who WANTS me to think it's a cow. I've been waiting for this my whole LIFE."]] if not again else [["Norb", "One, two, three... thirteen. That's RIGHT now. But he's asked me to have a go anyway. He says it keeps him SHARP."]])
+	await say([["Norb", "Twelve cows. I'll count them. One, two, that's a trough, three..."], ["Norb", "..."], ["Norb", "Thirteen."], ["Norb", "One of these isn't a cow. One of these is somebody who WANTS me to think it's a cow. I've been waiting for this my whole LIFE."]] if not again else [["Norb", "One, two, three... thirteen. That's RIGHT now. But he's asked me to try anyway. He says it keeps him SHARP."]])
 	if twist == "friend": all = 14
 	await _deal()
 
