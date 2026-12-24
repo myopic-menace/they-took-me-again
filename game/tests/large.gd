@@ -75,6 +75,10 @@ func _ready() -> void:
 	await _corners()
 	g.pause()
 	await _snap("pause", 0.4)
+	for c in g.ui.over.get_children(): c.queue_free()
+	get_tree().paused = false
+	await get_tree().process_frame
+	await _help()
 	Game.leave()
 
 
@@ -116,6 +120,19 @@ func _corners() -> void:
 	await _snap("corner_note", 0.5)
 	note.queue_free()
 	g.ui.quiet()
+
+
+## A small game he's having trouble with: what it says about that, and the pause menu with everything in it.
+func _help() -> void:
+	var m := Mini.Timing.new({"title": "PULL THE LEVER", "hint": "%s when it's in the green." % Controls.key("use"), "rounds": [["PULL", 0.2, 0.9], ["PULL AGAIN", 0.2, 0.9]]})
+	g.play(m)
+	await get_tree().create_timer(1.0).timeout
+	for i in Game.FEW: Sound.play("bad")
+	await _snap("help_offer", 2.5)
+	g.lend_hand(m, true)
+	await _snap("help_on", 0.3)
+	g.pause()
+	await _snap("help_pause", 0.4)
 
 
 func _page(m: Mini, name_: String) -> void:

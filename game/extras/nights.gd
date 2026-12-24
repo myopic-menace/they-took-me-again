@@ -486,7 +486,7 @@ class Jobs extends Workshop.Paper:
 					var ok := Nights.at("was_%s_%s" % [k, Nights.TWISTS[k][q][0]]) > 0
 					draw_circle(c, 13.0, Color("7a3a8a") if ok else Color(0, 0, 0, 0.12))
 					if ok: draw_circle(c + Vector2(5, -3), 10.0, [Color("f6f0dc"), Color("f4e8a8"), Color("cfe4f0"), Color("e4f0c8"), Color("f4d4dc"), Color("e0d4f4")][i])
-			if got == 0: hand(r.position + Vector2(112, 216), "signed, " + (j.boss as String), fit(Kit.hand, "signed, " + (j.boss as String), 17, 138), Color("4a4a5a"), 140)
+			if got == 0: hand(r.position + Vector2(112, 216), "signed, " + (j.boss as String), fit(Kit.hand, "signed, " + (j.boss as String), 17, 126), Color("4a4a5a"), 140)
 		middle(Vector2(area.get_center().x, area.end.y + 48), "%s: take the job     %s: leave it" % [Controls.key("use"), Controls.key("back")], 21, UI.DIM)
 
 	func _star(c: Vector2, r: float, full: bool) -> void:

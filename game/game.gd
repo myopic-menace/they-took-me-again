@@ -811,12 +811,12 @@ func _stuck(m: Mini, secs := 75.0) -> void:
 	var l := ui.words(tip % Controls.key("pause"), 22, UI.AMBER, Kit.bold)
 	if Settings.large:
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		l.custom_minimum_size.x = 640
+		l.custom_minimum_size.x = 745
 	p.add_child(l)
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	m.add_child(p)
 	p.reset_size()
-	p.position = Vector2((m.size.x - p.size.x) / 2.0, 22.0)
+	p.position = Vector2((m.size.x - p.size.x) / 2.0, (m.get_transform().affine_inverse() * Vector2(0, 14)).y) # small games are drawn closer up, so their own top is off the screen
 	p.modulate.a = 0.0
 	var tw := p.create_tween()
 	tw.tween_property(p, "modulate:a", 1.0, 0.3)

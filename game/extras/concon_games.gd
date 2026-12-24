@@ -1150,7 +1150,7 @@ class Runway extends Mini:
 			if n[2] == 1 or y < -46 or y > 330: continue
 			_arrow(o_ + Vector2(n[1] * 70, y), n[1], [Color("ff6a9a"), Color("6ac8ff"), Color("8affc8"), Color("ffc864")][n[1]] if n[2] == 0 else Color("4a2a30"), false)
 		bar(a + Vector2(24, 70), 220, crowd, UI.AMBER)
-		text(a + Vector2(24, 106), "the room", 18, UI.DIM)
+		text(a + (Vector2(254, 84) if Settings.large else Vector2(24, 106)), "the room", 18, UI.DIM)
 		if run > 2: text(a + Vector2(400, 90), "%d in a row" % run, 24, UI.GREEN, Kit.bold)
 		if said_t > 0.0: shout(a + Vector2(280, 130), said, 28, UI.TEXT, Kit.title)
 

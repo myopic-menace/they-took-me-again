@@ -1114,7 +1114,8 @@ class Duel extends Mini:
 		else:
 			middle(area.position + Vector2(480, 150), "%s calls" % o.who if call_ >= 0 else "Your call.", 26, UI.DIM)
 			if call_ >= 0: middle(area.position + Vector2(480, 204), STATS_[call_].to_upper() + "!", 48, UI.AMBER, Kit.title)
-			middle(area.position + Vector2(480, 246), "Answer it. Or throw away your worst one." if call_ >= 0 else "Lead with something they can't beat.", 21, UI.DIM)
+			var asks := "Answer it. Or throw away your worst one." if call_ >= 0 else "Lead with something they can't beat."
+			middle(area.position + Vector2(480, 246), asks, fit(Kit.ui, asks, 21, 380), UI.DIM)
 		if stage_ < 2 and at_ < hand.size(): Mint.card(self, area.position + Vector2(676, 52), 1.2, hand[at_]) # big enough to read
 		for i in hand.size():
 			var on := i == at_ and stage_ < 2
