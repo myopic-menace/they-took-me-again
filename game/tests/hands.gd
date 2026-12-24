@@ -1183,7 +1183,7 @@ func locks() -> void:
 		if q.has("empty"): # once they've all gone home
 			for who: String in g.place.folk.keys():
 				if (q["in"] as Rect2).has_point(Vector2(g.place.folk[who].position.x, g.place.folk[who].position.z)):
-					g.place.folk[who].set_meta("away", true) # that's how somebody's at home: they're under the floor
+					g.place.folk[who].set_meta("away", g.place.folk[who].position) # that's how somebody's at home: they're under the floor
 					g.place.folk[who].position.y = -40.0
 		await frames(90)
 		check(shut.call() and Keys.closed(id), "but it does once he's gone")
