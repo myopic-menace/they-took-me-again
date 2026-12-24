@@ -83,6 +83,13 @@ const GROUNDS := {
 ## Who builds what: each has a `static func build(p: Place, key: String, x: int, z: int)`, for a building of 10 by 8 with its door
 ## in the south side, and does nothing for a key it hasn't got.
 const BUILDERS := {"shop": "res://extras/shops.gd", "food": "res://extras/eats.gd", "service": "res://extras/services.gd"}
+## What it says on the front of one that isn't built yet: a lot, and one of the GROUNDS.
+const FRONTS := {"shop:hw": "HARDWARE", "shop:do": "DONUTS", "shop:vi": "VIDEO", "shop:mu": "MUSIC", "shop:th": "THRIFT", "shop:ck": "CLOCKS", "shop:pt": "PETS", "shop:fl": "FLOWERS", "shop:bn": "BANK", "shop:po": "POST OFFICE", "shop:ph": "DRUGS",
+	"shop:bu": "MEAT", "shop:cm": "COMICS", "shop:an": "ANTIQUES", "shop:pw": "PAWN", "shop:ar": "SURPLUS", "shop:ct": "CRAFTS", "shop:cr": "TAROT", "shop:bi": "BICYCLES", "shop:ta": "TAILOR", "shop:la": "LAUNDRY", "shop:mt": "MATTRESSES",
+	"service:br": "BARBER", "service:nw": "NEWS", "service:ey": "EYES", "service:dn": "DENTIST", "service:vt": "VET", "service:tt": "TATTOOS", "service:tm": "TEMPS", "service:fu": "FUNERALS",
+	"food:ba": "BAKERY", "food:gr": "COFFEE", "food:ic": "ICE CREAM", "food:pz": "PIZZA", "food:mo": "MOVIES", "food:br": "BAR", "food:po": "POOL", "food:ch": "NOODLES", "food:fa": "DINING", "food:so": "SODA", "food:bu": "BURGERS", "food:bb": "ROOMS"}
+const STANDING := {"elementary": "SCHOOL", "city_hall": "CITY HALL", "grocery": "GROCERIES", "lodge": "LODGE", "storage": "STORAGE", "hospital": "HOSPITAL", "courthouse": "COURTHOUSE", "jail": "JAIL", "fire": "FIRE", "community": "COMMUNITY CENTER",
+	"senior": "SENIORS", "buses": "BUSES", "motel": "MOTEL", "high": "HIGH SCHOOL", "church": "CHURCH", "factory": "WORKS", "old_works": "PUDDING", "middle": "SCHOOL", "preschool": "PRESCHOOL", "power": "POWER", "water": "WATER", "factory2": "WORKS", "radio": "RADIO"}
 const SIGNS := {
 	"b": ["\"BISCUIT STREET.\" Six doors and a hedge. I've got a pin for every one of them. I need more PINS.", "It's called Biscuit Street because of Mr. Biscuit. He sold SHOES."],
 	"c": ["\"CUSTARD STREET.\" There was a vote. It beat \"Second Biscuit Street\" by ONE.", "It's a long street. It's got a bend in it, if you walk it with your eyes shut."],
@@ -157,6 +164,11 @@ static func build(p: Place) -> void:
 	_furnish(p)
 	for q: Array in lots(): _lot(p, q[0], q[1])
 	for f: GDScript in Extras.having("street"): f.call("street", p)
+	for k: String in STANDING: # until somebody's built it
+		var r: Rect2i = GROUNDS[k][0]
+		if not out(k) or p.houses.values().any(func(h: Dictionary) -> bool: return r.intersects(h.rect)): continue
+		var deep := mini(r.size.y - 5, 16)
+		_front(p, k, Rect2i(r.position.x + 1, r.end.y - 3 - deep, r.size.x - 2, deep), STANDING[k])
 
 
 static func _lot(p: Place, id: String, what: String) -> void:
@@ -164,8 +176,24 @@ static func _lot(p: Place, id: String, what: String) -> void:
 	var by := what.get_slice(":", 0)
 	if what in ["green", "open"]: return
 	if BUILDERS.has(by):
-		if ":" in what and ResourceLoader.exists(BUILDERS[by]): load(BUILDERS[by]).call("build", p, what.get_slice(":", 1), at.x + (2 if id[0] == id[0].to_lower() else 1), at.y + 3)
+		var key := what.get_slice(":", 1)
+		var x := at.x + (2 if id[0] == id[0].to_lower() else 1)
+		var g: GDScript = load(BUILDERS[by]) if ResourceLoader.exists(BUILDERS[by]) else null
+		if g != null and g.call("all").has(key): g.call("build", p, key, x, at.y + 3)
+		else: _front(p, id, Rect2i(x, at.y + 3, 10, 8), FRONTS[what])
 	else: HsLots.lot(p, at.x, at.y, "south", id, {"home": what.trim_prefix("home:")} if what.begins_with("home:") else {})
+
+
+## A building with a sign on it, and that's all it is.
+static func _front(p: Place, id: String, r: Rect2i, words: String) -> void:
+	var n := absi(hash(id))
+	var mid := r.position.x + r.size.x / 2
+	var windows: Array = []
+	for x in range(r.position.x + 1, r.end.x - 2, 4):
+		if absi(x + 1 - mid) > 1: windows.append([x, r.end.y, 0, 2])
+	Closed.building(p, "st_" + id, r, {"c": ["8a6a5a", "6a7a7a", "9a8a6a", "7a5a4a", "8a8f94"][n % 5], "p": 2 if n % 3 else 9, "rc": "4a4448", "roof": "flat", "windows": windows,
+		"doors": [[mid, r.end.y, 0, "st_door_" + id, {"name": words.capitalize(), "c": ["6a3a32", "3a5a4a", "3a4a6a"][n / 5 % 3], "says": ["Shut. There's somebody in there. I can hear them being QUIET.", "It says \"BACK SOON.\" It doesn't say whose BACK."]}]]})
+	p.put("board", mid + 0.5, r.end.y + 0.1, 0, {"t": words, "w": minf(r.size.x - 1.0, 1.6 + words.length() * 0.42), "c": "2f3a3a", "tc": "f0e6c8", "px": 0.36}, {"free": true})
 
 
 ## How far that is from the nearest lane.
