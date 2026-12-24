@@ -137,6 +137,14 @@ static func ready() -> bool:
 	return G.did("files") and G.special == "" and G.hero == "Norb" and Pace.open("odd")
 
 
+## What he did before anybody thought to pay him for it.
+static func owed() -> int:
+	var n := 0
+	for k: String in Nights.ORDER: if Nights.at("paid_" + k) == 0: n += Nights.stars(k) * Nights.WAGE
+	for k: String in HmSits.SITS: if Homes.at("paid_" + k) == 0: n += HmSits.stars(k) * HmSits.WAGE
+	return n
+
+
 ## Which slip of that kind is up, or "".
 static func slip(kind: String) -> String:
 	if float(box().get("wait_" + kind, 0.0)) > 0.0: return ""
@@ -174,6 +182,12 @@ static func use(s: Story, id: String) -> bool:
 		await Workshop.say(s, [["Norb", "\"ODD JOBS. ODD IS FINE. ASK FOR NORBERT. NO MORNINGS.\""], ["Norb", "That's my card. That's been up since MARCH. It's had one reply, and it was the gas bill."], ["Norb", "...There's slips under it. There's THREE. With MONEY on them."],
 			["Norb", "I'm not getting a JOB. I want that understood. A job's every day. This is only NOW and THEN."]])
 		put("met")
+		var back := owed()
+		if back > 0:
+			await Workshop.say(s, [["Norb", "And there's an ENVELOPE. \"FOR ALL THE NIGHTS, AND THE HOUSES. WE HAD A WHIP ROUND. YOU NEVER ASKED.\""], ["Norb", "You're supposed to ASK?"]])
+			Purse.earn(s.g, back, "Back pay. Everybody chipped in. There's a button in there too.")
+			for k: String in Nights.ORDER: if Nights.stars(k) > 0: Nights.put("paid_" + k)
+			for k: String in HmSits.SITS: if HmSits.stars(k) > 0: Homes.put("paid_" + k)
 	var up := KINDS.map(func(k: String) -> String: return slip(k))
 	if up.all(func(k: String) -> bool: return k == ""):
 		s.g.bark("Nothing. The town's couches are all where it WANTS them. Somebody'll change their mind.")
@@ -325,6 +339,10 @@ static func robot(g: Game) -> void:
 	while s.now.get("id", "") != "after" or g.busy > 0: await g.get_tree().process_frame
 	box().clear()
 	Extras.box("purse").clear()
+	Extras.box("nights").clear()
+	Extras.box("homes").clear()
+	Nights.put("stars_farm", 2)
+	need.call(owed() == 16, "owed the wrong amount")
 	await g.go("pudding", "gulp")
 	g.ui.fade(0.0, 0.0)
 	if not need.call(g.place.things.has("od_board") and wants("od_board"), "no card"): return
@@ -354,7 +372,7 @@ static func robot(g: Game) -> void:
 			if not need.call(g.busy == 0, "still busy after " + k): return
 			if not need.call(at("best_" + k) > 0 and slip(kind) == "", "it's still up: " + k): return
 	need.call(medal("od_all") and "od_bag" in G.owned, "never did them all: %d" % done())
-	need.call(Purse.cash() >= 24 * 9 and Purse.cash() <= 24 * 20 + 40, "paid wrong: %d" % Purse.cash())
+	need.call(Purse.cash() >= 24 * 9 and Purse.cash() <= 24 * 20 + 16 and owed() == 0, "paid wrong: %d" % Purse.cash())
 
 
 static func _one(s: Story, kind: String) -> void:

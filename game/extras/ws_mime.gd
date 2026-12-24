@@ -357,12 +357,12 @@ class Show extends Mini:
 		if e.is_action_pressed("g_down"): pick = posmod(pick + 1, 4)
 		elif e.is_action_pressed("g_up"): pick = posmod(pick - 1, 4)
 		elif e is InputEventMouseMotion:
-			for i in 4: if _slot(i).has_point(e.position): pick = i
+			for i in 4: if _slot(i).has_point(mouse_at(e)): pick = i
 			return
 		elif e is InputEventMouseButton:
 			if not e.pressed or e.button_index != MOUSE_BUTTON_LEFT: return
 			for i in 4:
-				if _slot(i).has_point(e.position):
+				if _slot(i).has_point(mouse_at(e)):
 					pick = i
 					_answer()
 					break
