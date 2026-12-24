@@ -125,7 +125,7 @@ const KNOCKS := [
 const PLUGS := [["Norb", "I've brought you EARPLUGS. For the snoring. Forty pairs."], ["Somebody At The Door", "...Oh. Oh, that's so thoughtful."], ["Somebody At The Door", "Hold on."], ["Norb", "What's HAPPENING?"], ["Somebody At The Door", "They've gone straight through. They're on the floor. All eighty."], ["Norb", "Through your EARS?"], ["Somebody At The Door", "Through everything, dear. But nobody's ever TRIED. We'll put you down for a room with a window."]]
 
 ## The van. One visit each, and then they only ever drive by.
-const VAN_AT := [[24.0, 50.4, 90], [18.4, 41.8, 25], [66.0, 52.4, 100]]
+const VAN_AT := [[24.0, 50.4, 90], [18.4, 41.8, 25], [62.2, 52.6, 96]]
 const VISITS := [
 	[[DRIVER, "It said \"NEXT EXIT\"."], [MAPS, "It said \"EXIT\". You added the \"NEXT\"."], [DRIVER, "Sir! Sir. Is this Ohio?"], ["Norb", "That's a very BIG question."], [MAPS, "I've got us on a lake."], [DRIVER, "The map's upside down."], [MAPS, "..."], [MAPS, "I've got us on a CLOUD."], ["Norb", "Which way are you GOING?"]],
 	[[DRIVER, "Don't say it."], [MAPS, "I didn't say anything."], [DRIVER, "You were going to say \"fountain\"."], [MAPS, "I said \"left at the fountain\". I didn't say \"left, AT the fountain\"."], ["Norb", "You're IN the pudding."], [DRIVER, "We KNOW we're in the pudding."], [MAPS, "It's actually very refreshing."], ["Norb", "I'll push. On three. I don't do three. On FOUR."]],
@@ -176,7 +176,7 @@ const CASES := [
 
 static var pushing: Node3D = null # the cart he's got hold of
 static var wonky := false
-static var car := {} # the van, driving by: {"n": node, "x": where}
+static var car := {} # the van, driving by: {"n": node, "said": he has heard them}
 
 
 static func box() -> Dictionary: return Extras.box("uptown")
@@ -243,7 +243,7 @@ static func _van(p: Place) -> void:
 	var q: Array = VAN_AT[n]
 	p.put("up_van", q[0], q[1], q[2], {}, {"id": "up_van", "name": "A van with everything on it", "look": "It's got a door off another van. It's got a cooler, a flamingo, and a sleeping bag with something ASLEEP in it. The license plate says \"OOPS\".", "reach": 2.6, "free": n == 1, "y": 0.35 if n == 1 else 0.0})
 	if n == 2: p.put("up_jackalope", q[0], q[1] + 0.2, 60, {}, {"free": true, "y": 3.0})
-	var to: Array = [[26.0, 53.0, 200], [15.0, 44.8, 60], [63.8, 54.8, 0]][n]
+	var to: Array = [[26.0, 53.0, 200], [15.0, 44.8, 60], [59.6, 54.9, 0]][n]
 	p.person(DRIVER, to[0], to[1], to[2])
 	p.person(MAPS, to[0] + 1.5, to[1] + 0.3, to[2] - 60)
 
@@ -485,25 +485,24 @@ static func tick(g: Game, dt: float) -> void:
 	if g.place.key != "up_town": return
 	if pushing and wonky and g.norb.speed > 0.6:
 		g.norb.position = g.place.slide(g.norb.position, g.norb.basis.x * dt * 0.75 * (1.0 if sin(G.seconds * 0.9) > -0.3 else -0.4))
-	if car.is_empty():
-		if num("van") >= VISITS.size() and not g.robot and G.seconds > float(box().get("next_van", 0.0)):
-			put("next_van", G.seconds + 700.0)
-			var n := Kit.prop("up_van", {})
-			g.place.add_child(n)
-			n.position = Vector3(-6, 0, 61.0)
-			n.rotation.y = PI / 2
-			car = {"n": n, "said": false}
-	elif not is_instance_valid(car.n): car = {}
-	else:
-		var n: Node3D = car.n
-		n.position.x += dt * 7.5
-		if not car.said and absf(n.position.x - g.norb.position.x) < 9.0:
+	if not car.is_empty():
+		if not is_instance_valid(car.n): car = {}
+		elif not car.said and car.n.position.distance_to(g.norb.position) < 11.0:
 			car.said = true
 			Sound.play("honk")
-			g.bark(PASSING[randi() % PASSING.size()], n)
-		if n.position.x > UpPlaces.W + 6:
-			n.queue_free()
-			car = {}
+			g.bark(PASSING[randi() % PASSING.size()], car.n)
+	elif num("van") >= VISITS.size() and G.seconds > float(box().get("next_van", 0.0)):
+		for c: Dictionary in g.life.cars: # it's traffic like any other, so it stops for people, and nobody drives through it
+			if c.n != null or c.r[1] < 0: continue
+			c.n = Kit.prop("up_van", {})
+			g.place.add_child(c.n)
+			c.n.position = Vector3(-4, 0, c.r[0])
+			c.n.rotation.y = PI / 2
+			c.v = 6.0
+			c.top = 6.5
+			car = {"n": c.n, "said": false}
+			put("next_van", G.seconds + 700.0)
+			return
 
 
 # ---------------------------------------------------------------- people
@@ -621,6 +620,12 @@ static func robot(g: Game) -> void:
 		if not g.place.folk.has(DRIVER): bad.call("the van isn't here, visit %d" % n)
 		else: await s.use("@" + DRIVER)
 		if num("van") != n + 1 or g.place.things.has("up_van"): bad.call("the van won't leave")
+	for c: Dictionary in g.life.cars:
+		if c.n: c.n.queue_free()
+		c.n = null
+	put("next_van", 0.0)
+	tick(g, 0.1)
+	if car.is_empty(): bad.call("they never drive by again")
 	put("machine", 1)
 	for i in 6:
 		put("since", G.seconds - 1300.0)

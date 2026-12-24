@@ -2,7 +2,7 @@ extends Control
 ## Upper Pudding with everybody in it. Pictures: res://tests/uptown.tscn -- --window --out=/tmp/ut [--only=barber,store]
 const SHOTS := [["way", "pudding", 113.0, 39.0, 14.0], ["comics", "up_town", 11.0, 18.0, 14.0], ["barber", "up_town", 24.5, 13.0, 14.0], ["bank", "up_town", 38.5, 13.4, 14.0], ["bijou", "up_town", 55.5, 13.6, 14.0], ["film", "up_town", 55.5, 8.0, 14.0], ["wash", "up_town", 73.0, 13.0, 14.0], ["fire", "up_town", 87.0, 14.0, 14.0],
 	["store", "up_town", 61.0, 42.6, 14.0], ["aisle", "up_town", 55.2, 40.6, 14.0], ["case", "up_town", 73.4, 41.0, 14.0], ["nine", "up_town", 74.4, 32.4, 14.0], ["lot", "up_town", 62.0, 51.0, 14.0], ["park", "up_town", 26.0, 40.0, 14.0],
-	["van0", "up_town", 25.0, 54.0, 14.0], ["van1", "up_town", 16.0, 45.6, 14.0], ["van2", "up_town", 65.0, 55.0, 14.0], ["inn", "up_town", 102.4, 16.0, 22.0], ["night", "up_town", 60.0, 26.0, 22.0], ["cart", "up_town", 78.0, 53.0, 14.0], ["machine", "basement", 8.0, 7.6, 14.0]]
+	["van0", "up_town", 25.0, 54.0, 14.0], ["van1", "up_town", 16.0, 45.6, 14.0], ["van2", "up_town", 60.4, 55.8, 14.0], ["van3", "up_town", 30.0, 56.4, 14.0], ["inn", "up_town", 102.4, 16.0, 22.0], ["night", "up_town", 60.0, 26.0, 22.0], ["cart", "up_town", 78.0, 53.0, 14.0], ["machine", "basement", 8.0, 7.6, 14.0]]
 
 
 func _ready() -> void:
@@ -47,7 +47,7 @@ func _ready() -> void:
 				if id.begins_with("up_cart"):
 					Uptown._take_cart(g, id)
 					break
-		for i in 40: await get_tree().process_frame
+		for i in (40 if q[0] != "van3" else 200): await get_tree().process_frame
 		await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_png("%s/%s.png" % [out, q[0]])
 	get_tree().quit()
