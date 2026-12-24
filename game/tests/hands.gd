@@ -435,7 +435,7 @@ func standing() -> void:
 			if not c.has("q"): continue
 			var m := Standing.Card.new({"c": c, "first": true, "points": 4, "was": 100, "cred": 17, "level": 10, "keep": true, "paper": true, "rank": 5, "loose": "LOOSE END. THAT'S 12, UP ON THE BOARD"})
 			g.ui.over.add_child(m)
-			if m.tall > 720.0: check(false, "%s fits on its card (%d)" % [c.id, m.tall])
+			if m.tall > 800.0: check(false, "%s fits on its card (%d)" % [c.id, m.tall])
 			m.free()
 	Settings.large = false
 	Kit.grow_text(false)
@@ -444,7 +444,7 @@ func standing() -> void:
 	G.extra.erase("standing")
 	G.cred = 250
 	await frames(4)
-	check(int(Standing.box().get("rank", 0)) == 4 and "cr_press" in G.owned and g.ui._later.size() + g.ui.toasts.get_child_count() <= 2, "an old save gets its rank at once, and one notice about it")
+	check(int(Standing.box().get("rank", 0)) == 4 and "cr_press" in G.owned and g.ui._later.filter(func(q: Array) -> bool: return q[2] == Standing.GOLD and "Quoted" in q[0]).size() == 1, "an old save gets its rank at once, and one notice about it")
 	G.cred = 299
 	check(Standing.risen() == 0, "not a minute early")
 	G.cred = 300

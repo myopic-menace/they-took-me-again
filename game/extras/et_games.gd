@@ -301,7 +301,7 @@ class Hush extends Mini:
 				rude = 0.0
 				shh += 1
 				turned = 1.5
-				Sound.play("puff", 0.0, 1.5)
+				Sound.play("rustle", 0.0, 1.5)
 				Sound.play("bad", -14.0)
 				if shh >= 3: finish()
 		elif not chewing: rude = maxf(0.0, rude - dt * 0.4)
