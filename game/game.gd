@@ -593,7 +593,9 @@ func play(m: Mini) -> float:
 	if robot:
 		m.t = 1.5
 		m.robot = false
+		m.set_process_input(false) # what was pressed in the last one doesn't count
 		await _robot.seen("play")
+		m.set_process_input(true)
 		if _robot.clumsy and not is_page(m): _robot.flail(m)
 		else: m.robot = true
 	var s: float = await m.over
