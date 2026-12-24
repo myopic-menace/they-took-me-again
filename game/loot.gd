@@ -591,7 +591,7 @@ class Pockets extends Mini:
 			var id: String = l[at_]
 			if page == 5: it = [Prints.LIST[id][0], "%d of %d found" % [Prints.found(), Prints.LIST.size()]] if G.looked.has("pr_" + id) else ["Something to read", Prints.rough(id)]
 			elif page == 6: it = Photos.words(id)
-			elif page == 3: it = [Medals.LIST[id][0], Medals.LIST[id][1]] if G.looked.has("medal_" + id) else ["Not yet", Medals.LIST[id][2]]
+			elif page == 3: it = [Medals.LIST[id][0], Medals.LIST[id][1]] if G.looked.has("medal_" + id) else ["Not yet", Medals.hint(id)]
 			elif page == 4 and id == "dreams": it = ["Dream journal", "\n".join(Dreams.LIST.filter(func(d: Dictionary) -> bool: return G.looked.has("dream_" + d.id)).map(func(d: Dictionary) -> String: return d.title.replace("The One ", "... ")))]
 			elif page == 4 and id == "study": it = ["\"Humans: A First Draft\"", "\n".join(range(Study.LIST.size()).filter(Study.known).map(func(k: int) -> String: return Study.LIST[k][2]))]
 			elif page == 4 and at_ < Traits.SKILLS.size(): it = ["%s: %d" % [Traits.SKILLS[at_][1], Traits.level(id)], Traits.SKILLS[at_][2]]

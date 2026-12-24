@@ -273,7 +273,8 @@ func menus() -> void:
 	check(Settings.music < 0.7, "holding left goes on turning the music down: %.1f" % Settings.music)
 	Settings.music = 1.0
 	var shook: bool = Settings.rumble
-	page().at_ = 5
+	var menu_ := page() as Mini.Menu
+	for i in menu_.rows.size(): if menu_.rows[i][0] is Callable and "umble" in str(menu_.rows[i][0].call()): menu_.at_ = i
 	stick(Vector2(-1, 0))
 	await frames(70)
 	stick(Vector2.ZERO)
