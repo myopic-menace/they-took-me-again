@@ -1255,9 +1255,9 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.size = v.call(0.8, 1.6, 0.6)
 			for x: float in [-0.34, 0.34]: m.at(v.call(x, 0.2, 0.24), v.call(90, 0, 0)).cyl(Vector3.ZERO, 0.2, 0.2, 0.03, GOLD, 0, 0, 14).at()
 			m.box(v.call(0, 0.5, 0), v.call(0.74, 0.5, 0.5), Color("c8343a")).box(v.call(0, 0.5, 0.253), v.call(0.6, 0.26, 0.01), Color("f4ecd8")).say(v.call(0, 0.5, 0.262), Vector3.ZERO, "POPCORN", 0.12, Color("c8343a"), "title")
-			m.box(v.call(0, 1.06, 0), v.call(0.66, 0.6, 0.44), Color("d8e8f0"), 0, 0.15).soft(v.call(0, 0.9, 0), v.call(0.68, 0.26, 0.46), 0.08, Color("fff0b0"), 0, 0.3)
+			m.box(v.call(0, 1.06, 0), v.call(0.66, 0.6, 0.44), Color("b8ccd8")).soft(v.call(0, 0.9, 0), v.call(0.68, 0.26, 0.46), 0.08, Color("f8e090"))
 			for x: float in [-0.35, 0.35]: m.box(v.call(x, 1.06, 0.22), v.call(0.05, 0.62, 0.05), Color("c8343a"))
-			m.box(v.call(0, 1.42, 0), v.call(0.8, 0.12, 0.56), Color("c8343a")).soft(v.call(0, 1.52, 0), v.call(0.6, 0.12, 0.42), 0.05, Color("f4ecd8")).light(v.call(0, 1.1, 0.4), Color("ffe0a0"), 0.9, 2.4)
+			m.box(v.call(0, 1.42, 0), v.call(0.8, 0.12, 0.56), Color("c8343a")).soft(v.call(0, 1.52, 0), v.call(0.6, 0.12, 0.42), 0.05, Color("f4ecd8")).light(v.call(0, 1.1, 0.4), Color("ffe0a0"), 0.2, 1.6)
 		"lr_bubble":
 			m.size = v.call(0.4, 1.6, 0.4)
 			m.cyl(v.call(0, 0, 0), 0.19, 0.17, 0.16, DARK).cyl(v.call(0, 0.16, 0), 0.12, 0.12, 1.3, Color("5ab8e0"), 0, 0.8).cyl(v.call(0, 1.46, 0), 0.15, 0.13, 0.08, DARK)
