@@ -61,7 +61,7 @@ const PASSING := {
 	"Piano Tuner": ["That's a B flat.", "Hear that? That mailbox is sharp.", "Somebody should look at that gate."],
 	"Grandpa With A Thermos": ["Still warm.", "Twenty minutes left in this coffee.", "Good day for a lid."],
 	"Night Nurse": ["Morning. Or evening. One of those.", "Quiet night. You didn't hear that from me.", "Almost home."],
-	"Man Walking Backwards": ["Is there anything behind me?", "I can see where I've been.", "Oh! Hello. You were in front of me."],
+	"Man Walking Backwards": ["Is there anything behind me?", "I like a street better from this end.", "Oh! Hello. I didn't see you coming."],
 	"Girl With A Clipboard": ["Please don't stand in my data.", "Excuse me. Are you a red car?", "That one was maroon. Maroon doesn't count."],
 	"Woman In Gardening Gloves": ["That lawn's been cut by a stranger.", "Somebody's overwatering.", "Watch the edging, please."],
 	"Boy Selling Candy Bars": ["Candy bars. Two dollars. It's for band.", "I've got forty left. I started with forty.", "The box is heavy. I'm only mentioning it."],
@@ -93,7 +93,7 @@ const TALKS := {
 		["I've had every class in this town for one day each.", ">What did you TEACH them?", "That I'm not their real teacher. They pick it up fast."]],
 	"Man In An Interview Suit": [
 		["I've got an interview in two hours. I like to be early.", ">Where IS it?", "That's one of my questions for them."],
-		["Where do you see yourself in five years?", ">Right HERE.", "That's strong. Can I use that?"],
+		["What would you say is your biggest weakness?", ">DAYLIGHT.", "That's strong. Can I use that?"],
 		["They asked if I work well with others.", ">What did you SAY?", "I asked the man next to me. He said yes. We're both through to the next round."],
 		["I got the job.", ">Which ONE?", "They're going to call me back about that part."]],
 	"Woman Who's New Here": [
@@ -164,7 +164,7 @@ const TALKS := {
 }
 ## What's going around: each is told five times, by five people. [what's said, what Norb says]
 const RUMORS := [
-	[["Somebody on Syrup Street bought a second mop.", "What happened to the FIRST one?"], ["There are four mops in that house on Syrup Street. Nobody's seen the floor.", "That's a mop for every CORNER."], ["They're opening a mop store on Syrup Street. The sign's been ordered.", "Who's going to buy ALL those mops?"],
+	[["Somebody on Syrup Street bought a second mop.", "What's wrong with the one they HAD?"], ["There are four mops in that house on Syrup Street. Nobody's seen the floor.", "That's a mop for every CORNER."], ["They're opening a mop store on Syrup Street. The sign's been ordered.", "Who's going to buy ALL those mops?"],
 		["The mop store on Syrup Street is closing. It's a shame. It was a landmark.", "It never OPENED."], ["The last mop went to a man on Butter Street. He's got two now.", "...It's starting AGAIN."]],
 	[["The bench on Custard Street has moved six inches.", "Which WAY?"], ["That bench is halfway down Custard Street by now. It only goes at night.", "I'd do the SAME."], ["They want the bench to run for council. It's a good listener.", "I'd have to hear where it stands on the ISSUES."],
 		["The bench lost by two votes. It took it very well.", "It's hard to TELL, with a bench."], ["The bench never moved. Somebody measured. It was the sidewalk.", "That's what I'd have said. If I'd THOUGHT of it."]],

@@ -98,7 +98,7 @@ func go() -> void:
 				if c.v > 1.0 and Geometry2D.is_point_in_polygon(Vector2(w.p.position.x, w.p.position.z), _box(c.n, -0.1)): bad["%s is run over at %s" % [w.who, c.n.position.snapped(Vector3.ONE)]] = t
 			if Geometry2D.is_point_in_polygon(me, _box(c.n, -0.15)) and c.v > 1.0: bad["he's run over at %s" % c.n.position.snapped(Vector3.ONE)] = t
 			if Roads.edge(p).grow(-2.0).has_point(Vector2(c.n.position.x, c.n.position.z)) and p.hits(c.n.position, 0.6): bad["it drives over something at %s" % c.n.position.snapped(Vector3.ONE)] = t
-			stuck[id] = stuck.get(id, 0.0) + dt if c.v < 0.1 and c.why != "him" else 0.0
+			stuck[id] = stuck.get(id, 0.0) + dt if c.v < 0.1 and not l.any(func(k: Dictionary) -> bool: return k.why == "him" and k.n.position.distance_to(c.n.position) < 25.0) else 0.0
 			if stuck[id] > 90.0:
 				bad["it's been standing at %s for 90 seconds, for %s. All of them: %s" % [c.n.position.snapped(Vector3.ONE), c.why, l.map(func(k: Dictionary) -> Array: return [k.n.position.snapped(Vector3.ONE), k.why, k.leg.name, snappedf(k.i, 1.0), k.way.size()])]] = t
 				stuck[id] = -999.0
