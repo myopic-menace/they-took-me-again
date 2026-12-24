@@ -363,7 +363,7 @@ func long_way() -> bool:
 func thirteen(first := false) -> float:
 	if not first and await ask(["Bring Thirteen down, with Elmer", "Leave it be"]) != 0: return 0.0
 	var says: Array = SAYS if first else [[0.1, "Elmer: Like soup."], [0.4, "Elmer: %s" % ["My wife knitted that cushion.", "You've got a good slow foot.", "I had a nap here in '88."].pick_random()], [0.75, "Norb: They're WAVING."]]
-	var m := DerbyGames.Run.new({"hill": 0, "short": 0.5, "slow": true, "cart": {"tub": "13", "wheels": "pram", "nose": "x"}, "says": says})
+	var m := DerbyGames.Run.new({"hill": 0, "short": 0.38, "slow": true, "cart": {"tub": "13", "wheels": "pram", "nose": "x"}, "says": says})
 	var got := {}
 	m.over.connect(func(_k: float) -> void: got.merge({"hits": m.hits, "whole": m.d >= float(m.h.get("long", 1e9))}))
 	var k: float = await g.play(m)

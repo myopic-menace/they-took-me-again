@@ -258,7 +258,7 @@ class Run extends Mini:
 		for q: Dictionary in them:
 			q.nap -= dt
 			var b := bit(q.d)
-			var top: float = (25.0 + (b[1] - 0.09) * 90.0) * q.k * DerbyGames.by(0.9, 1.0) * (1.0 - minf(absf(b[0]) * 0.06, 0.12))
+			var top: float = (25.0 + (b[1] - 0.09) * 90.0) * q.k * DerbyGames.by(0.9, 1.0) * (1.0 - minf(absf(b[0]) * 0.075, 0.15))
 			top *= 1.0 + clampf((d - q.d) / 900.0, -0.05, 0.06) # nobody's ever quite out of it
 			if q.nap > 0.0: top *= 0.6
 			q.v = move_toward(q.v, top, (4.2 if q.v < top else 9.0) * dt)
