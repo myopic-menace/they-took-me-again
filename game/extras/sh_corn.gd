@@ -5,7 +5,7 @@ extends RefCounted
 ## In the shops' box: corn_n notes answered, corn_a what he wrote last, corn_next, corn_ate.
 
 const MEDALS := {"sh_corn": ["Honest Corn", "We've never met. It's the best conversation I've had all YEAR.", "Answer every note at the farm stand."]}
-const FACTS := ["Corn has an even number of rows. Always. Count one. Then try to think about something ELSE.", "An honor box works because you think somebody's watching. Nobody IS. I looked for an hour."]
+const FACTS := ["There's one bit of silk for every bit of corn. EVERY one. That's not a plant. That's a SWITCHBOARD.", "An honor box works because you think somebody's watching. Nobody IS. I looked for an hour."]
 const NEWS := {"sh_corn": {"when": ["card", 16], "in": "pudding", "thing": "corn_box", "say": ["Somebody's selling corn", "There's a table at the end of town. No people. Just corn, and a box, and a NOTE."], "c": "f0d860"}}
 ## [the note, the two things he can write, what comes back]
 const NOTES := [["CORN, $1. PUT IT IN THE BOX. WE TRUST YOU.", ["Who's WE?", "You shouldn't trust ANYBODY."], ["IT'S JUST ME. \"WE\" SOUNDED LIKE MORE CORN.", "TOO LATE. I'VE STARTED."]],
