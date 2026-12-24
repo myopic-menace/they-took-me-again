@@ -114,6 +114,7 @@ class Round extends Shift:
 	var v := 0.0
 	var mv := Vector2.ZERO
 	var hold := false
+	var let_go := false
 	var power := -1.0
 	var lots: Array = [] # {who, sub, x, mat, win, c, got, broke, boards, cookie}
 	var flying: Array = [] # {from, to, t, all}
@@ -162,13 +163,14 @@ class Round extends Shift:
 
 	func step(dt: float) -> void:
 		if ended or over_: return
-		if t < 0.0: return
 		aged(dt)
 		wind += dt * 0.55
 		if ai >= 0.0: _think(dt)
 		elif not robot:
 			mv = Controls.stick()
 			hold = Input.is_action_pressed("g_use") or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
+			if not hold: let_go = true
+			hold = hold and let_go # not the press that said yes to the job
 		dizzy = maxf(0.0, dizzy - dt)
 		v = move_toward(v, pace() * (1.0 + clampf(mv.x, -1, 1) * 0.42) * (0.35 if dizzy > 0.6 else 1.0), dt * 260.0)
 		x += v * dt
