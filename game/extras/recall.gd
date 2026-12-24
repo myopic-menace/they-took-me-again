@@ -76,6 +76,7 @@ static func open(g: Game) -> bool:
 
 ## What's happened so far, the newest last.
 static func so_far(g: Game, most := 3) -> Array:
+	if Sandbox.on(): return Sandbox.recap()
 	var ids := g.story.steps.map(func(q: Dictionary) -> String: return q.id)
 	var at := ids.find("after") if G.did("files") else ids.find(G.step_id)
 	var l: Array = []

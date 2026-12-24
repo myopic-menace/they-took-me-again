@@ -234,7 +234,9 @@ static func inside(p: Place, id: String) -> Array:
 	for h: Array in HATS:
 		if where(p, h) == id:
 			out.append(h[0])
-	for i in int([1, 1, 2, 2, 3][rng.randi() % 5]) + (1 if Traits.has("magpie") else 0) + (1 if absi(rng.seed) % 12 < Traits.level("rummage") else 0):
+	var sure := NewTown.sure(p, id) # instead of as many of the others
+	out += sure
+	for i in -sure.size() + int([1, 1, 2, 2, 3][rng.randi() % 5]) + (1 if Traits.has("magpie") else 0) + (1 if absi(rng.seed) % 12 < Traits.level("rummage") else 0):
 		var k: String = pool[rng.randi() % pool.size()]
 		if k not in out:
 			out.append(k)

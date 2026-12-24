@@ -124,6 +124,7 @@ static func reach(_s: Story) -> Dictionary:
 ## A place is on the page once he could have been there.
 static func known(p: String) -> bool:
 	var s := Game.me.story
+	if Sandbox.on(): return p in ["basement", "pudding"] or Sandbox.ELSEWHERE.has(p)
 	return {"basement": true, "pudding": true, "under": G.did("case_knock") or int(G.cases.get("knock", 0)) != 0, "farm": s.at_least("cows_look"), "east": s.at_least("busride"), "mall": G.chapter >= 4, "hill": G.chapter >= 4, "lake": G.chapter >= 4, "fair": G.chapter >= 4,
 		"home": s.at_least("arrive"), "moon": s.at_least("after") or G.did("moon_left"), "con": s.at_least("after"), "school": G.did("diploma")}.get(p, false) or Game.me.place.key == p
 
