@@ -75,7 +75,7 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 				if i % 3 == 1: m.ball(at + v(0.16, 0, 0.12), v(0.11, 0.11, 0.11), Color(LAMPS[i % 5]) if on else Color("6a665e"), 0, 0.85 if on else 0.0, 5, 8)
 				was = at
 			m.ball(v(-0.1, 12.0, 0.1), v(0.95, 0.85, 0.9), Color("7a4228"), 12)
-			if on: m.light(v(0, 8.0, 3.4), Color("ffd08a"), 4.0, 16.0).light(v(0, 3.0, 4.2), Color("ffb87a"), 2.4, 9.0)
+			if on: m.light(v(0, 8.0, 3.4), Color("ffd08a"), 4.0, 16.0)
 		"nk_cord":
 			var on := int(o.get("lit", 0))
 			var l := line(o.from, o.to)
@@ -84,7 +84,6 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 				var c := Color(LAMPS[(i / 6 + int(o.from)) % 5])
 				var side := 0.12 if i % 4 < 2 else -0.12
 				m.bar(l[i], l[i] + v(0, 0.1, side), 0.03, INKY, 0, 0, 5).ball(l[i] + v(0, 0.17, side), v(0.085, 0.1, 0.085), c if on else c.darkened(0.45).lerp(Color("6a665e"), 0.5), 0, 0.85 if on else 0.0, 5, 8)
-			if on: m.light(l[l.size() / 2] + v(0, 0.9, 0), Color("ffc48a"), 1.4, 7.0)
 		"nk_gnome":
 			m.size = v(0.5, 0.9, 0.5)
 			m.at(v(0, 0, 0), Vector3.ZERO, Vector3.ONE * 1.35)
@@ -229,7 +228,7 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.cyl(v(0, 0, -0.1), 0.42, 0.36, 0.5, WOOD.darkened(0.2), 1, 0, 11).cyl(v(0, 0.5, -0.1), 0.33, 0.33, 0.02, Color("b89a6a"), 1, 0, 11)
 			m.at(v(0, 0, 0.31), v(-6, 0, 0)).box(v(0, 0.13, 0), v(0.16, 0.26, 0.03), Color("a83a4a")).box(v(0, 0.28, 0), v(0.24, 0.03, 0.06), WHITE).ball(v(0.05, 0.13, 0.02), v(0.012, 0.012, 0.012), BRASS).box(v(-0.17, 0.2, -0.01), v(0.08, 0.09, 0.03), Color("ffd890"), 0, 1.3).at()
 			m.box(v(0, 0.01, 0.43), v(0.18, 0.015, 0.1), Color("6a8a5a"), 15).bar(v(0.2, 0, 0.42), v(0.2, 0.13, 0.42), 0.01, WOOD).box(v(0.2, 0.15, 0.42), v(0.05, 0.05, 0.09), Color("4a6a9a"))
-			m.say(v(0, 0.34, 0.31), v(0, 0, 0), "41½", 0.11, WHITE).light(v(0, 0.3, 0.6), Color("ffd890"), 0.5, 1.8)
+			m.say(v(0, 0.34, 0.31), v(0, 0, 0), "41½", 0.11, WHITE)
 		"nk_gate":
 			m.size = v(2.0, 1.15, 0.2)
 			for x: float in [-0.95, 0.95]: m.box(v(x, 0.58, 0), v(0.16, 1.16, 0.16), WHITE)

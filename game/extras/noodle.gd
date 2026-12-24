@@ -49,8 +49,8 @@ const HEARD := {
 	"n8": ["Don't ring the bell! It's got four verses! ...Now we have to stand up!", "Ding dong, ding dong... Sorry! It gets in your HEAD!"],
 	"n9": ["Do you want the short version? ...There isn't one! Goodnight!", "It's a long story! ...It's about a short man!"],
 	"n10": ["We're watching Doug's slides! We've got to the parking lot!", "Help! ...I mean, hello! ...There are two more carousels!"],
-	"n11": ["Who is it? ...And who's THAT? ...And who's behind HIM?", "Knock knock! ...No, you go. ...No, I insist."],
-	"n12": ["We're only on the soup! ...It's a nine course breakfast!"],
+	"ne1": ["Who is it? ...And who's THAT? ...And who's behind HIM?", "Knock knock! ...No, you go. ...No, I insist."],
+	"ne3": ["We're only on the soup! ...It's a nine course breakfast!"],
 	"p1": ["I can't come to the door! I'm holding the shelf! ...I've been holding it since Tuesday!", "If I let go, it falls! If SHE lets go, it falls! ...Have you got the pizza?"],
 	"p2": ["Don't push it! It's leaning on it! ...What do you mean, what is? EVERYTHING is!", "Is it still up? ...Then don't KNOCK!"],
 	"p4": ["Don't knock! It's cards! It's forty floors of CARDS!", "...Thirty nine."],
@@ -60,8 +60,8 @@ const HEARD := {
 	"p8": ["I told her I'd been to France! So she's bringing a FRENCHMAN! ...Bonjour! ...Go away!", "Baguette! ...Baguette. ...How do I sound?"],
 	"p9": ["He's glued it! ...Come and shake his hand! ...No, don't!", "There's three of us! We can all come, or none of us can!"],
 	"p10": ["It says to insert tab A! ...I think I'm SITTING on tab A!", "It was supposed to be a crib! ...It's got OARS!"],
-	"p11": ["I can't open it! I painted it shut! ...Then I painted the WINDOWS!", "Is it Thursday? ...Then it's nearly dry!"],
-	"p12": ["I said I'd be five minutes! ...Is she still in the car? ...How does she LOOK?", "Tell her I went out the back! ...There isn't a back!"],
+	"pe1": ["I can't open it! I painted it shut! ...Then I painted the WINDOWS!", "Is it Thursday? ...Then it's nearly dry!"],
+	"pe2": ["I said I'd be five minutes! ...Is she still in the car? ...How does she LOOK?", "Tell her I went out the back! ...There isn't a back!"],
 }
 
 const TALKS := {
@@ -169,7 +169,9 @@ const SNAGS := {"nk_snag0": [45.6, 8.5], "nk_snag1": [34.4, 8.7], "nk_snag2": [2
 const WAYS := ["Twist it HARD", "Say something NICE to it", "Twist it the WRONG way", "(Not yet)"]
 
 static var crew := {} # who's out: {p, to, wait, said, trail, bits}
+static var _due := [] # who hasn't been brought out yet. They come one at a time, and only once he's on his way there
 static var _in: Place
+static var _wanted := [] # the spots that have to be clear: x, z, half as wide, half as deep
 static var _last := {} # where they'd got to
 static var _awake := false
 static var _next := 0.0
@@ -196,26 +198,44 @@ static func left() -> Array:
 static func street(p: Place) -> void:
 	if Streets.out(N): _noodle(p)
 	if Streets.out(P): _pickle(p)
+	_clear_out(p)
 
 
-## Something's going here, so whatever was growing here isn't, and nor are the trees he'd be looking at it through.
-static func _room(p: Place, x: float, z: float, wide: float, deep := 1.0) -> void:
+## Something's going here, so whatever was growing here can't be, and nor can the trees he'd be looking at it through.
+static func _room(x: float, z: float, wide: float, deep := 1.0) -> void: _wanted.append([x, z, wide / 2, deep / 2])
+
+
+## Like Place.unblock, but it only looks near by: the town's a big place, and going through all of it takes a tenth of a second. What
+## comes back in the same spot is as big as what went, or very nearly, so the paths stay as they are.
+static func _unblock(p: Place, n: Node3D) -> void:
+	var at := Vector2i(floori(n.position.x), floori(n.position.z))
+	for x in range(at.x - 4, at.x + 5):
+		for z in range(at.y - 4, at.y + 5):
+			var t := Vector2i(x, z)
+			if p.blocks.has(t): p.blocks[t] = p.blocks[t].filter(func(b: Array) -> bool: return b[1] != n)
+
+
+## All of it in one go, since there's a whole town to look through.
+static func _clear_out(p: Place) -> void:
 	for n: Node3D in p._still.get_children():
-		if n.is_queued_for_deletion() or str(n.get_meta("kind", "")) not in ["tree", "pine", "bush", "bench"]: continue
-		var d := Vector2(absf(n.position.x - x) - wide / 2, absf(n.position.z - z) - deep / 2)
-		var tall: bool = n.get_meta("kind") in ["tree", "pine"]
-		if d.x > (5.0 if tall and n.position.x > x else 0.9) or d.y > (6.6 if tall and n.position.z > z else 0.6): continue
-		p.unblock(n)
-		p._trees.erase(n)
-		for id: String in p.things.keys():
-			if p.things[id].node == n: p.things.erase(id)
-		p._still.remove_child(n)
-		n.queue_free()
+		if n.position.z < edge("n") or n.position.z > edge("p") + 18.0 or absf(n.position.x - 30.0) > 95.0: continue
+		var kind := str(n.get_meta("kind", ""))
+		if kind not in ["tree", "pine", "bush", "bench"]: continue
+		var tall := kind in ["tree", "pine"]
+		for q: Array in _wanted:
+			var d := Vector2(n.position.x - q[0], n.position.z - q[1])
+			if absf(d.x) - q[2] > (5.0 if tall and d.x > 0 else 0.9) or absf(d.y) - q[3] > (6.6 if tall and d.y > 0 else 0.6): continue
+			_unblock(p, n)
+			p._trees.erase(n)
+			for id: String in p.things.keys():
+				if p.things[id].node == n: p.things.erase(id)
+			n.queue_free()
+			break
+	_wanted.clear()
 
 
 static func _lay(p: Place, kind: String, x: float, z: float, wide: float, o := {}, use_ := {}, turn := 0.0, deep := 1.0) -> void:
-	if x - wide / 2 < Streets.ROWS.n[2] + 1: return # that end of the street isn't out yet
-	_room(p, x, z, wide, deep)
+	_room(x, z, wide, deep)
 	p.put(kind, x, z, turn, o, use_)
 
 
@@ -228,7 +248,7 @@ static func _noodle(p: Place) -> void:
 	p.ground(at.x + 2, at.y + 2, 10, 12, Places.WALK, 14)
 	for q: Array in [[0.9, 3.0, 3], [13.0, 3.4, 5], [1.0, 9.6, 1], [13.1, 9.8, 6]]: p.put("tree", at.x + q[0], at.y + q[1], 0, {"n": q[2], "s": 0.75})
 	for x: float in [3.2, 10.8]: p.put("bench", at.x + x, at.y + 11.6, 180)
-	for s: Array in CORD.slice(4): _room(p, s[0], z + s[1], 2.4)
+	for s: Array in CORD.slice(4): _room(s[0], z + s[1], 2.4)
 	_lay(p, "nk_hop", 71.0, z + 4.9, 20.0, {}, {"free": true})
 	p.put("nk_mark", 62.0, z + 5.0, 0, {}, _look("nk_hop", "Hopscotch", {"free": true, "reach": 1.1}))
 	p.put("nk_mark", 80.0, z + 5.0, 0, {}, _look("nk_hop2", "The end of the hopscotch", {"free": true, "reach": 1.1}))
@@ -252,7 +272,7 @@ static func _pickle(p: Place) -> void:
 	_lay(p, "nk_paint", 28.0, z + 9.0, 4.2, {}, _look("nk_paint", "A painted deck", {"reach": 2.5, "free": true}), 0, 3.0)
 	_lay(p, "couch", 73.1, z + 7.6, 5.0, {"c": "8a5a7a"}, {"id": "nk_couch", "name": "The couch", "look": "It's a nice couch. It's got a very good view of two houses it isn't in.", "reach": 1.2})
 	_lay(p, "nk_mower", 87.0, z + 9.2, 5.4, {}, _look("nk_mower", "A lawn mower", {"reach": 2.5, "free": true}), 0, 3.4)
-	_room(p, 99.8, z + 7.6, 6.0)
+	_room(99.8, z + 7.6, 6.0)
 	p.put("lawnchair", 99.0, z + 7.7, 180, {}, {"free": true})
 	_lay(p, "nk_half", 115.0, z + 8.6, 1.4, {}, {"id": "nk_half", "name": "Something small, by a stump", "look": "It's a front door. It's as big as a playing CARD.", "reach": 1.2}, 40)
 	_lay(p, "nk_gate", -20.0, z + 8.2, 2.4, {}, _look("nk_gate", "A gate", {"reach": 1.7}))
@@ -265,11 +285,12 @@ static func people(p: Place) -> void:
 	if p.key != "pudding" or not Streets.out(P): return
 	_changed(p)
 	_clear()
+	if p != _in: _awake = false
 	_in = p
 	if G.hero != "Norb" or G.special != "": return
-	for who: String in WALKERS.keys() + STANDERS.keys(): _bring(p, who)
-	_awake = true
-	_rest(false)
+	_due = WALKERS.keys() + STANDERS.keys()
+	if _awake: # he's standing there
+		while not _due.is_empty(): _bring(p, _due.pop_back())
 
 
 ## The same thing in the same place, looking the way it does by now. What's only there to be looked at from a distance is kept to
@@ -280,7 +301,10 @@ static func _swap(p: Place, id: String, kind: String, x: float, z: float, o: Dic
 	if big.has(id) and not p.things.has(id): return
 	if p.things.has(id):
 		if p.things[id].get("as", {}) == o: return
-		p.remove(id)
+		var n: Node3D = p.things[id].node
+		_unblock(p, n)
+		p.things.erase(id)
+		n.queue_free()
 	p.put(kind, x, z, turn, o, use_.merged({"id": id}))
 	p.things[id]["as"] = o
 	if use_.get("reach", 1.0) == 0.0:
@@ -426,11 +450,14 @@ static func _rest(awake: bool) -> void:
 
 
 static func tick(g: Game, dt: float) -> void:
-	if _in == null or g.place != _in or crew.is_empty(): return
+	if _in == null or g.place != _in or crew.is_empty() and _due.is_empty(): return
 	var me := g.norb.position
 	var near := me.z > edge("n") - 34.0 and me.z < edge("p") + 34.0
 	_rest(near)
 	if not near: return
+	if not _due.is_empty():
+		_bring(_in, _due.pop_back())
+		return
 	_t += dt
 	_hang(g, dt, me)
 	_next -= dt
@@ -762,6 +789,8 @@ static func robot(g: Game) -> void:
 				if q[1].length() > 150: bad.call("too much to say: " + q[1])
 	for id: String in SAYS:
 		if id.right(1) != "2" and p.things.has(id) and p.path(g.norb.position, p.things[id].at).is_empty(): bad.call("can't walk to %s" % id)
+	if not crew.is_empty(): bad.call("they're out, and he's across town")
+	_all_out(g)
 	# there and back again, and nobody walks through anything
 	for who: String in WALKERS:
 		if not crew.has(who): bad.call("%s isn't out" % who); continue
@@ -810,10 +839,17 @@ static func robot(g: Game) -> void:
 	G.extra["noodle"] = JSON.parse_string(JSON.stringify(box()))
 	g.set_hour(23.0, true)
 	await g.go("pudding", "porch")
+	_all_out(g)
 	if num("lit") != 1 or p.things.nk_plug["as"].in != 1: bad.call("it's gone out again")
 	if crew.has("Herb") or not crew.has("Lyman") or crew.Gene.p.pose != "sit": bad.call("the wrong people are out at night: %s" % [crew.keys()])
 	await s.use("@Gene")
 	g.set_hour(9.0, true)
+	g.norb.position = Vector3(20, 0, 100)
 	_change_over(g, g.norb.position)
 	if not crew.has("Herb") or crew.Gene.p.pose == "sit" or not crew.has("Ned"): bad.call("nobody's got up: %s" % [crew.keys()])
 	print("Noodle Street and Pickle Street: %d out" % crew.size())
+
+
+static func _all_out(g: Game) -> void:
+	g.norb.position = Vector3(66.0, 0, edge("n") + 5.0)
+	for i in 12: tick(g, 0.01)
