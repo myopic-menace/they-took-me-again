@@ -791,6 +791,8 @@ class Board extends Mini:
 	var said := "Pick two things that go together."
 	var glow_ := 0.0
 	var _at := 0 # which one what he said was about
+	static var _missed := 0 # pairs that were wrong, while the story's waiting for the right one
+	const NUDGE := "The Tupperware had letters on it. So did my FILE."
 	const NOPE := ["No. That's crazy. And I know crazy.", "I pinned it. I stared at it. I unpinned it.", "Those two have never met.", "Even the forum wouldn't buy that.", "My string is wasted on this."]
 
 	func auto() -> void:
@@ -832,6 +834,9 @@ class Board extends Mini:
 			else:
 				end()
 
+	## The story can't go on until he's pinned the two that say B.P.
+	func stuck() -> bool: return Game.me.story.now.get("id", "") == "board" and "bp" not in G.thoughts
+
 	func choose(i: int) -> void:
 		if first < 0:
 			first = i
@@ -856,6 +861,7 @@ class Board extends Mini:
 				Sound.play("clue")
 				return
 		said = Fresh.of(NOPE)
+		if stuck(): _missed += 1
 		Sound.play("bonk", -8.0)
 
 	func step(dt: float) -> void:
@@ -867,6 +873,7 @@ class Board extends Mini:
 	func _draw() -> void:
 		frame("THE BOARD", "")
 		text(area.position + Vector2(168, 39), "Thoughts: %d of %d" % [G.thoughts.size(), G.THOUGHTS.size()], 20, UI.DIM)
+		if stuck() and _missed >= 3: text(area.position + Vector2(348, 39), NUDGE, 20, UI.AMBER)
 		folder("Close" if first < 0 else "Never mind")
 		draw_rect(Rect2(area.position + Vector2(16, 54), Vector2(848, 388)), Color("8a6338").lerp(Color("c8a068"), glow_ * 0.5))
 		for i in 60:
@@ -875,6 +882,7 @@ class Board extends Mini:
 			var r := spot(i)
 			draw_rect(Rect2(r.position + Vector2(4, 5), r.size), Color(0, 0, 0, 0.3))
 			draw_rect(r, Color("efe8d2") if i % 3 else Color("dbe6ea"))
+			if stuck() and _missed >= 6 and G.clues[i] in ["tupperware", "file"]: draw_rect(r.grow(5), Color(UI.AMBER, 0.75 + 0.25 * sin(t * 4.0)), false, 4)
 			if i == at_ or i == first:
 				draw_rect(r.grow(2), UI.GREEN if i == at_ else Color("d8322a"), false, 4)
 			var c: Array = G.CLUES[G.clues[i]]

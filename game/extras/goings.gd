@@ -165,7 +165,7 @@ const ALL := {
 		"ask": ["Sit on it.", "Draw a face on it."],
 		"did": [[["Norb", "I'm sitting on it. This is what they don't tell you about nature. It's BORING, and it's got a DRAFT."]], [["Norb", "There. He's called Gregory. He looks worried. He's got a lot ahead of him."]]],
 		"gossip": [["Ms. Quill", "I've looked under \"Eggs, large\", Mr. Plunkett. It says \"see: Run\"."], ["Wanda", "I'd need a bigger pan, hon."]],
-		"two": [[["Norb", "They've done a ROTA. I've got Tuesdays. The Sheriff did four hours, and he says he's never been so CALM."], ["Norb", "It moved. It moved when I sang. I've stopped singing. I'm not ready to be a FATHER."]], [["Norb", "Everybody's brought Gregory something. A hat. A rattle. A LEASE."], ["Norb", "He's leaning. He's leaning toward the LIBRARY. He's going to be a reader."]]],
+		"two": [[["Norb", "They've made a SIGN-UP SHEET. I've got Tuesdays. The Sheriff did four hours, and he says he's never been so CALM."], ["Norb", "It moved. It moved when I sang. I've stopped singing. I'm not ready to be a FATHER."]], [["Norb", "Everybody's brought Gregory something. A hat. A rattle. A LEASE."], ["Norb", "He's leaning. He's leaning toward the LIBRARY. He's going to be a reader."]]],
 		"clues": [[["A tub of plaster", "\"PARADE FLOAT, PUDDING FALLS, 1974.\" There's a list. \"EGG. BIGGER EGG. HEN (NO MONEY LEFT).\""], ["An old photo", "It's 1974. It's a truck, with an egg on it, going round a corner too FAST. The next photo's just the truck."]],
 			[["Some very big feathers", "They're real. They're HUGE. No, they're normal. There's just a LOT of them. There's one hen's worth, and she's been here all WEEK."], ["A tiny door", "It's round the back. It's got straw behind it. There's a hen in there. She's not hatching it. She's RENTING it."]]],
 		"then": ["Crack it.", "Keep it warm. However long it takes."],
@@ -560,7 +560,7 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			if n == 1 and a == 1: for x: float in [-0.15, 0.15]: m.ball(Vector3(x, 0.8, 0.46), Vector3(0.05, 0.07, 0.03), Color("1c1a1e"))
 			if n == 1 and a == 1: m.box(Vector3(0, 0.6, 0.5), Vector3(0.18, 0.03, 0.03), Color("1c1a1e"))
 			if e == 0: m.cyl(Vector3(0, 0.06, 0), 0.3, 0.5, 0.42, shell, 0, 0, 16).cyl(Vector3(0, 0.47, 0), 0.44, 0.44, 0.012, Color("b8ac94"), 0, 0, 16)
-			if e == 1: post.call(0.9, 0.0, "ROTA\nTUES: NORB", 0.7, 0.45, 0.11)
+			if e == 1: post.call(0.9, 0.0, "SIGN UP\nTUES: NORB", 0.7, 0.45, 0.11)
 			if e == 2: post.call(0.0, 0.0, "ON THIS SPOT, AN EGG.\nFIFTY YEARS LATE.", 1.5, 0.5, 0.12, "3a5a8a", "fff0c0")
 			if e == 3: m.box(Vector3(0, 0.42, 0.46), Vector3(0.28, 0.42, 0.06), Color("b83a34")).ball(Vector3(0.08, 0.42, 0.51), Vector3(0.025, 0.025, 0.025), Color("e8c050")).box(Vector3(0, 0.88, 0.42), Vector3(0.22, 0.17, 0.05), Color("ffe08a"), 0, 0.9).box(Vector3(0, 0.76, 0.5), Vector3(0.3, 0.07, 0.1), Color("8a5a3a"))
 		"go_clock":

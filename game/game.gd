@@ -1611,7 +1611,7 @@ func _moods(dt: float) -> void:
 	if norb.pose in ["sit", "type"]:
 		Traits.learn("sit", dt * 0.4)
 	G.fizz = maxf(0.0, G.fizz - dt / 1500.0 * Traits.thirst())
-	var out := place.sky and place.key == "pudding" and place.inside < 0 and hour > 8 and hour < 18.5 and weather.amount < 0.3
+	var out := place.sky and not place.snow and place.key == "pudding" and place.inside < 0 and hour > 8 and hour < 18.5 and weather.amount < 0.3
 	if weather.soaked(): _damp = minf(1.0, _damp + dt / 25.0)
 	else: _damp = maxf(0.0, _damp - dt / 40.0)
 	G.sun = clampf(G.sun + (dt / (75.0 if Traits.has("pale") else 150.0) if out else -dt / 60.0), 0.0, 1.0)
