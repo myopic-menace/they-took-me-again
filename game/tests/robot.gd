@@ -1080,7 +1080,12 @@ func _loot() -> void:
 	Game.leave()
 
 
+var behind := 0 # how long a page has been open where nobody can see it
+
+
 func _process(dt: float) -> void:
+	behind = behind + 1 if g.ui.black.color.a > 0.95 and g.ui.over.get_child_count() > 0 and g.ui.over.z_index == 0 and g.ui.over.get_child(-1) is Mini and not g.ui.over.get_child(-1).ended else 0
+	if behind == 8: fail("%s is open behind the black" % str(g.ui.over.get_child(-1).o.get("head", g.ui.over.get_child(-1).get_script().resource_path)))
 	if not g.playing or g.story.now.is_empty():
 		return
 	var id: String = g.story.now.id

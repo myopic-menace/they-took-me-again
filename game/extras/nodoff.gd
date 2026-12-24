@@ -72,7 +72,7 @@ static func start(g: Game) -> void:
 	Sound.play("alert", -8.0)
 	Sound.music("decaf")
 	g.bark("They've gone. They're all ASLEEP. Standing UP." if nth == 0 else ["Not AGAIN.", "They're leaning. I can see them LEANING.", "I've got a flask for this."].pick_random())
-	g.ui.toast("Half the street's nodded off", "%s %s: coffee, in the face. Or walk away. They'll be all right." % [WHY[nth % WHY.size()], Controls.key("lecture")], Color("ffb070"))
+	g.ui.toast("Half the street's nodded off", "%s %s throws coffee, in the face. Or walk away. They'll be all right." % [WHY[nth % WHY.size()], Controls.key("lecture")], Color("ffb070"))
 	box()["times"] = nth + 1
 
 

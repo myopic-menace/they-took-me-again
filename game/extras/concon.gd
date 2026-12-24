@@ -619,6 +619,7 @@ class Board extends Mini:
 	func row(i: int) -> Rect2: return Rect2(area.position + Vector2(24, 60 + i * 52), Vector2(832, 47))
 
 	func _draw() -> void:
+		corner = false # there's something there already
 		frame("WHAT'S ON", "%s to play   Left or right: the autograph book   %s to leave" % [Controls.key("use"), Controls.key("back")])
 		draw_string(Kit.bold, area.position + Vector2(400, 40), "Autographs: %d of %d" % [ConCon.box().get("book", []).size(), ConBook.PAGES.size()], HORIZONTAL_ALIGNMENT_RIGHT, 456, 23, UI.AMBER)
 		for i in ConGames.LIST.size() + 1:

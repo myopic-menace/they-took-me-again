@@ -797,7 +797,7 @@ class Desk extends Mini.Computer:
 				3: _power_page(page)
 				4: _letters_page(page)
 		text(Vector2(s.position.x + 20, s.end.y - 16), news if news != "" else "", 23, Color("1a2a8a"), Kit.pc)
-		var k := "%s/%s tabs   %s leaves" % [Controls.key("prev"), Controls.key("next"), Controls.key("back")]
+		var k := "%s/%s   %s leaves" % [Controls.key("prev"), Controls.key("next"), Controls.key("back")]
 		text(Vector2(s.end.x - 20 - Kit.pc.get_string_size(k, HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x, s.position.y + 76), k, 22, Color("4a4a4a"), Kit.pc)
 		for y in range(int(s.position.y), int(s.end.y), 4):
 			draw_line(Vector2(s.position.x, y), Vector2(s.end.x, y), Color(0, 0, 0, 0.07), 1)

@@ -91,7 +91,7 @@ class Pick extends Mini:
 			_icon(l[i], r.position + Vector2(r.size.x / 2, 72), on)
 			middle(r.position + Vector2(r.size.x / 2, 152), PICKS[l[i]][0], 23, UI.GREEN if on else UI.TEXT, Kit.bold)
 			draw_multiline_string(Kit.ui, r.position + Vector2(20, 184), PICKS[l[i]][1], HORIZONTAL_ALIGNMENT_CENTER, r.size.x - 40, 20, 4, UI.TEXT if on else UI.DIM)
-		middle(Vector2(size.x / 2, y + 196), "%s: take it" % Controls.key("use"), 21, UI.DIM)
+		middle(Vector2(size.x / 2, y + 196), "%s Take it" % Controls.key("use"), 21, UI.DIM)
 
 	## A small drawing of each.
 	func _icon(k: String, c: Vector2, on: bool) -> void:
