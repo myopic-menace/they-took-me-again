@@ -151,12 +151,26 @@ func _plus() -> void:
 	Plus._ask(g)
 	await _snap("plus_ask", 0.3)
 	for c in g.ui.over.get_children(): c.queue_free()
+	Otherwise.pick(g, func(_k: String) -> void: pass)
+	await _snap("plus_pick", 0.3)
+	for c in g.ui.over.get_children(): c.queue_free()
 	Plus.begin(G.saved())
 	G.extra.plus.said["_first"] = 1
 	G.flags["files"] = true
 	g._hover(Vector3.INF)
 	g.playing = true
 	g.story.jump("after")
+	await g.go("pudding", "diner", 45.0)
+	g.ui.fade(0.0, 0.0)
+	for k: String in ["hats", "goose"]:
+		G.extra.plus["way"] = k
+		await g.go("pudding", "square", 45.0)
+		g.ui.fade(0.0, 0.0)
+		for i in 60:
+			g.norb.position.x -= 0.05
+			await get_tree().process_frame
+		await _snap("plus_" + k, 1.0)
+	G.extra.plus["way"] = ""
 	await g.go("pudding", "diner", 45.0)
 	g.ui.fade(0.0, 0.0)
 	g.story._case("pie")

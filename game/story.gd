@@ -610,6 +610,12 @@ func _case(k: String) -> void:
 			break
 		first = false
 		await say(by, c.wrong[i])
+		var then := await Otherwise.wrong(self, c)
+		if then == "told": break
+		if then == "back":
+			g.hush()
+			g.loose()
+			return
 	Sound.play("slam")
 	g.stage.shake = 0.35
 	g.loose()

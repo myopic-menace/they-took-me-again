@@ -194,12 +194,19 @@ static func _ask(g: Game) -> void:
 	g.ui.over.add_child(Mini.Menu.new({"head": "AGAIN, FROM THE TOP", "sub": "The game you finished is kept to one side. You can swap back to it, under \"New game\".", "back": shut, "rows": [
 		["He's done this before", func() -> void:
 			shut.call()
-			var was := G.saved()
-			G.put_by()
-			G.wipe()
-			if await g._form():
-				begin(was)
-				g._from_title()], ["Not now", shut]]}))
+			Otherwise.pick(g, _go.bind(g))], ["Not now", shut]]}))
+
+
+## `way` is what's different about it (plus_more.gd).
+static func _go(way: String, g: Game) -> void:
+	g._shut()
+	var was := G.saved()
+	G.put_by()
+	G.wipe()
+	if await g._form():
+		begin(was)
+		G.extra.plus["way"] = way
+		g._from_title()
 
 
 ## A new game, with what comes along from the old one. Traits are on the form, so he can be somebody else this time.
