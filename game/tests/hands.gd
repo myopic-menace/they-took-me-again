@@ -978,6 +978,7 @@ func winded() -> void:
 	await jump("after")
 	G.flags["files"] = true
 	await g.go("pudding", "porch")
+	Extras.box("trouble")["next"] = G.seconds + 9000.0 # with something going on in the street he'd forget he's tired
 	await read_on()
 	var was := Settings.level
 	var at := g.place.nearest_free(Vector3(40.0, 0, 37.2))
