@@ -10,8 +10,10 @@ const LINE := Color("b8b2a0")
 
 
 static func street(p: Place) -> void:
+	var used := {} # what the things are, which stays
+	for q: Dictionary in p.things.values(): used[q.node] = true
 	for n: Node3D in p._still.get_children(): # nobody leaves it in the middle of the road any more
-		if n.get_meta("kind", "") == "car" and Roads.on_road(p, n.position) and not p.things.values().any(func(q: Dictionary) -> bool: return q.node == n):
+		if n.get_meta("kind", "") == "car" and Roads.on_road(p, n.position) and not used.has(n):
 			p.unblock(n)
 			n.free()
 	var net := Roads.net(p)
@@ -27,10 +29,10 @@ static func street(p: Place) -> void:
 			var want := many if shops or dice.randf() < 0.45 else 0
 			var had := 0
 			for i in want:
-				if not _room(p, net, x + i * BAY, r.at): break
+				if not _room(p, net, used, x + i * BAY, r.at): break
 				had += 1
 			if had > 0:
-				_pocket(p, x, r.at, had)
+				_pocket(p, used, x, r.at, had)
 				for i in had: bays.append([x + (i + 0.5) * BAY, r.at + 5.05, shops, dice.randi()])
 			x += maxf(had, 1) * BAY + (dice.randf_range(5.0, 11.0) if shops else dice.randf_range(12.0, 26.0))
 	p.set_meta("lf_bays", bays)
@@ -47,18 +49,18 @@ static func busy(p: Place, at: Vector3) -> bool:
 
 
 ## Nothing there, and no corner too near to see round.
-static func _room(p: Place, net: Dictionary, x: float, z: float) -> bool:
+static func _room(p: Place, net: Dictionary, used: Dictionary, x: float, z: float) -> bool:
 	for l: Dictionary in net.lanes:
 		if x < l.at + 11.0 and x + BAY > l.at - 7.0: return false
 	for i in range(floori(x), ceili(x + BAY)):
 		for j in range(4, 9):
 			for b: Array in p.blocks.get(Vector2i(i, int(z) + j), []):
-				if not b[1] is Node3D or not b[1].get_meta("kind", "") in MOVE or p.things.values().any(func(q: Dictionary) -> bool: return is_same(q.node, b[1])): return false
+				if not b[1] is Node3D or not b[1].get_meta("kind", "") in MOVE or used.has(b[1]): return false
 			if j < 8 and p.room_of(Vector3(i + 0.5, 0, z + j + 0.5)) >= 0: return false
 	return true
 
 
-static func _pocket(p: Place, x: float, z: float, n: int) -> void:
+static func _pocket(p: Place, used: Dictionary, x: float, z: float, n: int) -> void:
 	var a := floori(x)
 	var long := ceili(n * BAY) + 1
 	p.ground(a, int(z) + 4, long, 2, Places.ROAD, 7)
@@ -69,7 +71,7 @@ static func _pocket(p: Place, x: float, z: float, n: int) -> void:
 			for b: Array in p.blocks.get(Vector2i(i, int(z) + j), []):
 				if b[1] is Node3D and b[1].get_meta("kind", "") in MOVE: gone[b[1]] = true
 	for k: Node3D in gone:
-		if p.things.values().any(func(q: Dictionary) -> bool: return is_same(q.node, k)): continue
+		if used.has(k): continue
 		p.unblock(k)
 		k.free()
 	for i in n + 1: p.put("lf_line", x + i * BAY, z + 5.0, 0, {}, {"free": true})
