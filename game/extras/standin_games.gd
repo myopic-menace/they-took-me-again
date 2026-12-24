@@ -89,7 +89,7 @@ class Shift extends Mini:
 		c.draw_circle(at + Vector2(0, -40) * k, 9 * k, skin)
 		c.draw_circle(at + Vector2(0, -44) * k, 8 * k, hair)
 		c.draw_rect(Rect2(at + Vector2(-7, -41) * k, Vector2(14, 7) * k), skin)
-		if hat_ == "fedora":
+		if hat_ == "trilby":
 			c.draw_line(at + Vector2(-14, -45) * k, at + Vector2(14, -45) * k, Color("3a3030"), 4 * k)
 			c.draw_rect(Rect2(at + Vector2(-8, -55) * k, Vector2(16, 10) * k), Color("3a3030"))
 			c.draw_rect(Rect2(at + Vector2(-7, -36) * k, Vector2(14, 7) * k), Color("6a4a30")) # that's a beard
@@ -352,7 +352,7 @@ class Round extends Shift:
 		if dizzy <= 0.0 or fmod(dizzy, 0.2) > 0.07:
 			c.draw_circle(me + Vector2(0, 6), 25, Color(0, 0, 0, 0.2))
 			for wx: float in [-20.0, 20.0]: c.draw_circle(me + Vector2(wx, 4), 7, Color("26262a"))
-			body(c, me + Vector2(-2, -6 + wob * 0.5), 0.95, Color("e8b898"), Color("7a4a5a"), Color("7a4a5a"), Color("5a3a24"), 0.0, "fedora")
+			body(c, me + Vector2(-2, -6 + wob * 0.5), 0.95, Color("e8b898"), Color("7a4a5a"), Color("7a4a5a"), Color("5a3a24"), 0.0, "trilby")
 			c.draw_rect(Rect2(me + Vector2(-29, -14 + wob * 0.4), Vector2(58, 16)), Color("c83a36"))
 			c.draw_line(me + Vector2(29, -8), me + Vector2(46, -20), Color("26262a"), 3)
 			for i in mini(papers, 6): c.draw_rect(Rect2(me + Vector2(8 + (i % 3) * 7, -20 - (i / 3) * 5 + wob * 0.4), Vector2(6, 6)), Color("ece6d6"))
@@ -718,7 +718,7 @@ class Cross extends Shift:
 			elif q[1] == "out": _who(c, q[2].kind, Vector2(q[2].x, q[2].y), t * 11.0 if q[2].back <= 0.0 else 0.0, 1.0 if q[2].side == 0 else -1.0, false)
 			else:
 				var at := Vector2(508, 224)
-				body(c, at, 1.0, Color("e8b898"), Color("e8e83a"), Color("7a4a5a"), Color("5a3a24"), 0.0, "fedora")
+				body(c, at, 1.0, Color("e8b898"), Color("e8e83a"), Color("7a4a5a"), Color("5a3a24"), 0.0, "trilby")
 				for i in 2: # an arm for each side
 					var way := 1.0 if i == 0 else -1.0
 					var hand_ := at + (Vector2(26 * way, -40) if stop[i] else Vector2(16 * way, -12))

@@ -16,7 +16,15 @@ const REST := 240.0 # seconds between one thing and the next
 const LATER := 170.0 # and between one part and the next
 const LONG := 1500.0 # it gets on without him after this
 ## Where the two things to be found are: x, z.
-const SPOTS := [[28.6, 43.4], [40.6, 46.2], [66.8, 45.0], [58.6, 36.8], [84.0, 36.8], [104.6, 43.4], [8.4, 48.8], [24.8, 63.6], [50.0, 63.6], [86.2, 64.2], [100.6, 63.4], [73.4, 47.4]]
+const SPOTS := { # where a clue can have been left: [across, down, how he'd put it]
+	"home": [11.7, 36.5, "by our own mailbox"], "ida": [32.0, 36.5, "by Mrs. Hendershot's mailbox"], "steve": [48.0, 36.5, "by Regular Steve's mailbox"],
+	"library": [66.2, 36.4, "outside the library"], "libbench": [64.8, 36.7, "by the bench outside the library"], "egg": [55.8, 34.8, "right next to the egg"],
+	"sheriff": [77.6, 36.5, "outside the Sheriff's"], "post": [91.4, 36.3, "by the newspaper box, near the square"], "square": [94.5, 29.4, "by a bench in the square"],
+	"barn": [110.4, 36.5, "outside Circuit Barn"], "fizz": [102.0, 36.4, "by the Fizz machine at Circuit Barn"], "farm": [4.2, 37.0, "by the sign for the farm road"],
+	"crosswalk": [52.0, 36.8, "by the crosswalk on Maple Street"], "swings": [15.4, 46.4, "by the swings in the park"], "bench": [31.6, 47.4, "by the bench near the duck pond"],
+	"pond": [31.6, 44.6, "by the duck pond sign"], "behind": [57.4, 42.4, "right next to the sign"], "front": [93.7, 44.6, "right at the front of the line"], "back": [86.4, 44.6, "at the very back of the line"],
+	"diner": [17.6, 64.4, "outside the Greasy Comet"], "gulp": [35.4, 62.4, "outside the Gulp 'n' Go"], "pumps": [46.8, 59.6, "by the gas pumps"],
+	"lanes": [70.4, 64.4, "outside Pudding Lanes"], "tower": [90.0, 62.7, "by the water tower fence"], "bingo": [105.2, 62.4, "outside the bingo hall"]}
 
 const FACTS := ["A hole's the only thing that gets bigger the more you take AWAY from it. Except a pizza BOX.", "Every door's got two sides. Somebody's always on the WRONG one.", "The British are the best in the world at standing in lines. They had an EMPIRE. It was mostly waiting.",
 	"The deepest hole anybody ever dug is seven and a half miles. It's nine inches across. They dug the whole way to nothing, and put a LID on it.", "A sign's only a wall that's got OPINIONS.",
@@ -25,7 +33,7 @@ const FACTS := ["A hole's the only thing that gets bigger the more you take AWAY
 	["night", "If something turns up overnight, somebody was UP."]]
 
 const ALL := {
-	"hole": {"name": "The Hole", "at": [73.0, 45.0], "prop": "go_hole", "look": ["Look down it", "Look down it", "Look at it"],
+	"hole": {"name": "The Hole", "where": "on the grass, across from the library", "near": [["steve", "library"], ["swings", "crosswalk"]], "at": [73.0, 45.0], "prop": "go_hole", "look": ["Look down it", "Look down it", "Look at it"],
 		"new": ["There's a hole", "On the grass, across from the library. It wasn't there yesterday."],
 		"one": [["Norb", "That's a hole. It's the right SHAPE for a hole."], ["Norb", "There's no dirt. Where's the DIRT? You can't have a hole without a heap. That's CONSERVATION."]],
 		"ask": ["Shout down it.", "Put a cone on it."],
@@ -43,7 +51,7 @@ const ALL := {
 			[["Norb", "The Sheriff's stopped him at nine feet. He'd packed a sandwich, and a tie."], ["Some Kid", "Is it far?"], ["Norb", "It's all DOWNHILL, kid. That's what they don't tell you."], ["Norb", "He's putting in a slide. That's what you do with a dream. You put a SLIDE in it."]]],
 		"left": ["Hole. It was here. I've stood on it. It feels like a floor with a SECRET.", "It's still going down. I asked it how it was. It said \"how it was\".", "Steve's basement. It's got a doormat. It says \"DOWN\".", "It's a slide, into a hole. There's a line of adults."],
 		"after": [["Mrs. Hendershot", "I've a line in the log that says \"hole: closed\". I've never felt so in charge, Norbert."], ["Wanda", "I take my break at the hole now, sugar. It's the only one round here that LISTENS."], ["Mom", "That nice Steve asked me how damp a basement ought to be, sweetie. I said, \"Ask my son. He's an expert.\""], ["Sheriff Buckley", "Boy asked me for a passport, son. For a hole. I stamped his hand."]]},
-	"door": {"name": "The Door", "at": [19.2, 48.0], "prop": "go_door", "look": ["Try the door", "Try the door", "Look at the door"],
+	"door": {"name": "The Door", "where": "in the park, by the swings", "near": [["bench", "diner"], ["square", "post"]], "at": [19.2, 48.0], "prop": "go_door", "look": ["Try the door", "Try the door", "Look at the door"],
 		"new": ["There's a door in the park", "It's by the swings. There's no house on it. There's nothing on it. It's only a door."],
 		"one": [["Norb", "It's a door. It's got a frame, and a knob. It hasn't got a BUILDING."], ["Norb", "I've been round the back. It's the back of a door. That's EXACTLY what they'd want me to find."]],
 		"ask": ["Knock.", "Go through it."],
@@ -61,7 +69,7 @@ const ALL := {
 			[["Norb", "He's opened it. He's gone up to it, and felt for the knob, and there WAS one."], ["Norb", "He's come out. He's looking at his hands. He's got so much ROOM."], ["Town Mime", "...Oh, that's better."], ["Norb", "I'm not crying. There's a draft. It's from the DOOR."]]],
 		"left": ["It's still locked. I've still got the key. I've never felt so RESPONSIBLE for a view.", "It's open. Come in. You ARE in.", "There's a mat, and a chair, and a man's name on the bell. It says \"PULL UP A LADDER\".", "It's the mime's old door. He comes by and shuts it. He does it for REAL."],
 		"after": [["Sheriff Buckley", "Had a call about a break in, at the door. Fella went round."], ["Kiran", "I said \"close the door, were you born in a barn\", man. To a guy in a park. He said YES."], ["Ms. Quill", "He's asked for a book on roofs, Mr. Plunkett. I said, \"Start with walls.\" He said, \"That's the middle.\""], ["Wanda", "The mime came in, hon. He leaned on the counter. He looked so pleased that it was there."]]},
-	"sorry": {"name": "The Sorry Pies", "at": [24.4, 46.3], "prop": "go_pie", "look": ["Look at the pie", "Look at the pies", "Look at the bench"],
+	"sorry": {"name": "The Sorry Pies", "where": "by the bench, in the park", "near": [["gulp", "pumps"], ["ida", "bench"]], "at": [24.4, 46.3], "prop": "go_pie", "look": ["Look at the pie", "Look at the pies", "Look at the bench"],
 		"new": ["Somebody's left a pie", "It's by the bench, in the park. There's a note on it."],
 		"one": [["Norb", "It's a pie. It's still got its FOIL on. There's a note. It says \"SORRY\"."], ["Norb", "Sorry for WHAT? It's not signed. That's not an apology. That's a CONFESSION with a crust."]],
 		"ask": ["Eat it. (It's evidence.)", "Leave a note: \"WHO IS THIS?\""],
@@ -77,9 +85,9 @@ const ALL := {
 			[["Norb", "I left a note. \"SORRY TOO.\" Then somebody else did. The whole bench is notes."], ["Norb", "\"Sorry about your fence.\" \"Sorry about the song.\" \"Sorry, I thought you were somebody else, for a YEAR.\" It's the best thing this town's ever written."]],
 			[["Dot", "All right. It works. It's always worked. I just like the quiet."], ["Norb", "You baked nine PIES."], ["Dot", "Took me an hour each. I did 'em in the restroom. It's a good room."], ["Norb", "She's hung the key up. On a HOOK. Where people can REACH it."]],
 			[["Mrs. Hendershot", "I read them back, Norbert. All thirty years. I'd put \"alone again\" next to a good many people."], ["Mrs. Hendershot", "And there was I at the window. Alone again. Writing it down."], ["Norb", "...Do you want to come to the BENCH?"], ["Mrs. Hendershot", "I'd have to log it."], ["Norb", "Log it."]]],
-		"left": ["\"HERE SAT NORBERT, WHO WAS SORRY.\" It's a PLAQUE. I didn't ask for the comma.", "It's all notes. There's one for me. \"Sorry I laughed at the cape. It was a good cape.\"", "There's an empty pie dish. \"RESTROOM'S OPEN. D.\"", "Two cups, and a logbook. The last page says \"Not alone. Nice day.\""],
+		"left": ["\"HERE SAT NORBERT, WHO WAS SORRY.\" It's a PLAQUE. I didn't ask for the comma.", "It's all notes. There's one for me. \"Sorry I laughed at the hat. It's a good hat.\"", "There's an empty pie dish. \"RESTROOM'S OPEN. D.\"", "Two cups, and a logbook. The last page says \"Not alone. Nice day.\""],
 		"after": [["Mom", "I heard about the pies, sweetie. I forgave you for the drapes. You didn't mention the drapes. We'll come back to the drapes."], ["Ms. Quill", "Somebody left \"sorry, I turned the corners down\" on that bench, Mr. Plunkett. I've had to sit in the stacks for a while."], ["Kiran", "The restroom's OPEN, man. I went in. I didn't need to. I just stood there."], ["Wanda", "Ida came in and SAT, hon. Facing the ROOM. I gave her the good spoon."]]},
-	"line": {"name": "The Line", "at": [94.3, 43.3], "prop": "go_rope", "crowd": 5, "look": ["Join the line", "Join the line", "Look at the spot"],
+	"line": {"name": "The Line", "where": "on Maple Street, across from the square", "near": [["front", "post"], ["front", "back"]], "at": [94.3, 43.3], "prop": "go_rope", "crowd": 5, "look": ["Join the line", "Join the line", "Look at the spot"],
 		"new": ["There's a line", "It's on Maple Street, across from the square. There's nothing at the front of it."],
 		"one": [["Norb", "It's a line. There's nothing at the END of it. There's only a man, looking confident."], ["Norb", "I asked what it's for. They said, \"You'll have to wait like everybody else.\""]],
 		"ask": ["Get in it.", "Go to the FRONT and look official."],
@@ -92,13 +100,13 @@ const ALL := {
 		"truth": ["He was tying his SHOE.", "It's the Petersons. They're waiting for EACH OTHER."],
 		"ends": [
 			[["Norb", "\"SOLD OUT.\" They took it very well. They said it was worth it for the ATMOSPHERE."], ["Norb", "One man wants to know when there'll be more. I said Thursday. Why did I say THURSDAY?"]],
-			[["Norb", "It's worked. The second one's longer. People are leaving the first line because it's \"gone downhill\"."], ["Norb", "I'm at the front of both of them. I've never been first at ANYTHING. I've been first at NOTHING, TWICE."]],
+			[["Norb", "It's worked. The second one's longer. People are leaving the first line because it's \"gone downhill\"."], ["Norb", "I'm at the front of both of them. I let a lady go ahead of me. I let her go ahead of me in BOTH."]],
 			[["Norb", "He'd finished tying it on Monday. He turned around, and there were four people there. He didn't like to LEAVE."], ["Norb", "I told him he could go. He shook my hand. He'd missed a WEDDING."], ["Norb", "It was his. She'd waited. She was ninth."]],
 			[["One Peterson", "You were BEHIND me?"], ["The Other Peterson", "You were in FRONT of me?"], ["Norb", "They've had forty people between them since Monday, and the same LUNCH."], ["Norb", "They've gone home. Side by side. In a line."]]],
 		"left": ["\"LINE STARTS HERE.\" It's Thursday tomorrow. I'm not going to be here. I'm going to be SICK.", "Two signs. \"LINE STARTS HERE.\" \"NO, HERE.\"", "It's a shoelace, in a frame. \"ON THIS SPOT, NOTHING HAPPENED, FOR A WEEK.\"", "There's a bench now. It's for two. It says \"PETERSON\" on both ends."],
 		"after": [["Kiran", "I asked my boss to stock the thing from the line, man. He's ordered forty."], ["Sheriff Buckley", "I was in both of 'em, son. I liked the first one better, before it got big."], ["Wanda", "I did the cake for that wedding, hon. It said \"FINALLY\"."], ["Mrs. Hendershot", "They walked past TOGETHER, Norbert. I've been counting that as one man since 1987."]]},
-	"no": {"name": "The Sign", "at": [58.8, 43.0], "prop": "go_no", "look": ["Read the sign", "Read the sign", "Read the sign"],
-		"new": ["There's a new sign", "It's on the corner of Spoon Lane. It isn't a street name."],
+	"no": {"name": "The Sign", "where": "on the corner of Spoon Lane", "near": [["diner", "sheriff"], ["library", "behind"]], "at": [58.8, 43.0], "prop": "go_no", "look": ["Read the sign", "Read the sign", "Read the sign"],
+		"new": ["There's a new sign", "It's on the corner of Spoon Lane. It ISN'T a street name."],
 		"one": [["Norb", "It says \"NO\"."], ["Norb", "No WHAT? No parking? No stopping? No HOPE? It's an official sign. It's got the RIVETS."]],
 		"ask": ["Obey it.", "Write \"WHY?\" on it."],
 		"did": [[["Norb", "All right. I won't."], ["Norb", "I don't know what I'm not doing. But I've STOPPED."]], [["Norb", "\"WHY?\" There. In pencil. That's the oldest question there is, and I've put it on a POST."]]],
@@ -115,14 +123,14 @@ const ALL := {
 			[["Ms. Quill", "One leaf blower, Mr. Plunkett. Eleven years. I had a budget for one sign."], ["Norb", "And it only stretched to \"NO\"?"], ["Ms. Quill", "I found I only needed the two letters."], ["Norb", "They've stopped. The whole street's stopped. It's so quiet that I can hear my HAT."]]],
 		"left": ["It's saying no to a hedge. The hedge hasn't grown SINCE.", "\"NO.\" \"YES?\" It's the best conversation on this street.", "\"SLOW. (ALSO: PIE? YES.)\" I'm slow. I'm ALSO pie.", "\"NO.\" And under it, very small: \"thank you\". That's how you know it's a LIBRARIAN."],
 		"after": [["Dot", "Somebody turned that sign around. There's a hedge out there with a complex."], ["Wanda", "She said yes, in the end, sugar. He'd have to ask at the RIGHT sign, she said."], ["Wanda", "I only asked the man did he want pie, hon. I didn't know it was going on a POLE."], ["Mrs. Hendershot", "It's so quiet now that I can hear what they're saying in the diner. I've had to buy a second book."]]},
-	"knit": {"name": "The Statue's Scarf", "at": [96.5, 31.3], "prop": "go_scarf", "look": ["Look at the scarf", "Look at the sweater", "Look at the statue"],
+	"knit": {"name": "The Statue's Scarf", "where": "in the square, at the statue", "near": [["farm", "tower"], ["diner", "square"]], "at": [96.5, 31.3], "prop": "go_scarf", "look": ["Look at the scarf", "Look at the sweater", "Look at the statue"],
 		"new": ["The statue's got a scarf on", "Ezekiel Pudding, in the square. It's been knitted. It FITS."],
 		"one": [["Norb", "He's bronze. He's been out here since 1911. And somebody's decided he's COLD."], ["Norb", "It's a good scarf. It's got a P on it. You don't knit a P for a STRANGER."]],
 		"ask": ["Leave some wool out.", "Stake it out. In a bush."],
 		"did": [[["Norb", "That's a ball of wool. It's off my own robe. I'm a bit SHORTER now."]], [["Norb", "I was in that bush for four hours. I shut my eyes ONCE. He's got a HAT."]]],
 		"gossip": [["Ms. Quill", "It's a moss stitch, Mr. Plunkett. That's not a beginner. That's somebody with something on their mind."], ["Sheriff Buckley", "He's better dressed than me, son. I'm looking into it."]],
 		"two": [[["Norb", "They used it. There's a sweater. It's got my ROBE in it. I'm part of HISTORY now."], ["Norb", "The pigeons have moved in under it. He's got a warm, moving CHEST."]], [["Norb", "Hat, scarf, mittens. He's had to be MEASURED for those mittens."], ["Norb", "Somebody's put a little one on the pigeon. It isn't ENJOYING it."]]],
-		"clues": [[["A knitting pattern", "\"SWEATER, LADIES'.\" The word LADIES' has been crossed out. It says \"HEIFER'S\". There are four SLEEVES."], ["A tuft of wool, with hay in", "There's hay in it. It's been wound round a fence post. It smells of BARN, and of trying very hard."]],
+		"clues": [[["A knitting pattern", "\"SWEATER, LADIES'.\" The word LADIES' has been crossed out. It says \"HEIFER'S\". There are four SLEEVES."], ["A tuft of wool, with hay in", "There's hay in it. It's been wound round a fence post. Somebody's been practicing on a FENCE."]],
 			[["A box of mittens", "It's got a tag. \"FOR WHOEVER'S LEFT OUT.\" There's twenty pairs. There's one shaped like a PIGEON."], ["A photo, in a frame", "It's a young man, in a bad sweater, by the statue. \"HE FELT THE COLD.\" It's got a lipstick kiss on it, and it's from the DINER."]]],
 		"then": ["Tell them it's a crime against bronze.", "Wear the one that's left over."],
 		"truth": ["It's Gus. He's practicing, for a COW.", "It's Wanda. He felt the COLD."],
@@ -133,14 +141,14 @@ const ALL := {
 			[["Wanda", "My Ray proposed right there, sugar. November. In a sweater I'd made him. It was awful, that sweater."], ["Wanda", "He wore it every day. He'd have worn it to the moon."], ["Norb", "...Can you make a bigger one?"], ["Wanda", "Arms up, hon."]]],
 		"left": ["He's got my second best hat. It's bronze under there. It's hat on TOP.", "We match. I nodded. He was very NATURAL about it.", "He's got a sweater with four arms. He's told people it's a VEST.", "It's a new scarf. It says \"R + W\". He's looking after it for them."],
 		"after": [["Mom", "Whose hat is that on Ezekiel, sweetie? It's got your LEAN."], ["Kiran", "You and the statue, man. Twins. Don't tell him I said he wears it better."], ["Ms. Quill", "A cow in a turtleneck looked in at my window, Mr. Plunkett. I felt I ought to have more poetry."], ["Dot", "Wanda made me gloves. For the pumps. Nobody's made me anything since the lawsuit."]]},
-	"phone": {"name": "The Pay Phone", "at": [103.5, 37.0], "prop": "go_phone", "look": ["Answer it", "Answer it", "Look at the phone"],
+	"phone": {"name": "The Pay Phone", "where": "outside Circuit Barn", "near": [["home", "post"], ["barn", "fizz"]], "at": [106.0, 36.9], "prop": "go_phone", "look": ["Answer it", "Answer it", "Look at the phone"],
 		"new": ["A phone's ringing", "There's a pay phone, by Circuit Barn. Nobody remembers it being there. It won't stop."],
 		"one": [["Norb", "That phone's not on any of my MAPS. It's ringing. It's ringing for ME. I'm the only one here."], ["Norb", "Hello?"], [null, "beep"], ["Norb", "...Breathing. Somebody's BREATHING. Then a click. That's a professional."]],
 		"ask": ["Say \"WHO IS THIS?\"", "Breathe back."],
 		"did": [[["Norb", "WHO IS THIS? WHO DO YOU WORK FOR? DO THEY PROVIDE DENTAL?"], ["Norb", "It's hung up. It hung up POLITELY."]], [["Norb", "..."], ["Norb", "We went on for a minute. It was the best phone call I've had all YEAR."]]],
 		"gossip": [["Kiran", "That's not one of ours, man. Ours don't work."], ["Mrs. Hendershot", "It rings at ten past, Norbert. On the dot. I've set my egg by it."]],
 		"two": [[["Norb", "It's ringing again. Hello?"], [null, "beep"], ["Norb", "It said, \"...Is it cold out?\" And then it hung UP."], ["Norb", "How does it know I'm OUT?"]], [["Norb", "It's ringing again. I breathed. IT breathed."], ["Norb", "Then it said, \"One moment, please,\" and there was MUSIC. I've been put on HOLD by a BREATHER."]]],
-		"clues": [[["A telephone bill", "It's four hundred calls. All to the same number. All from OUR HOUSE. I've been bugged by my own PHONE."], ["A coat, on a railing", "It's got a label in it. It says \"NORBERT\". It's MY coat. Somebody's left it here. In my SIZE."]],
+		"clues": [[["A telephone bill", "It's four hundred calls. All to the same number. All from OUR HOUSE. I've been bugged by my own PHONE."], ["A coat, folded up", "It's got a label in it. It says \"NORBERT\". It's MY coat. Somebody's left it here. In my SIZE."]],
 			[["A pizza menu", "\"CALL US ANY TIME.\" The number's got a smudge on it. That seven could be a ONE."], ["A cold pizza", "It's in a box. \"FOR: THE GENTLEMAN AT THE BARN. NO ANSWER. TRIED NINE TIMES.\""]]],
 		"then": ["Take it off the hook.", "Give it an ANSWERING MACHINE."],
 		"truth": ["...Mother?", "I'd like to order a PIZZA."],
@@ -148,10 +156,10 @@ const ALL := {
 			[["Norb", "It's stopped. It's quiet. I've beaten a PHONE."], ["Norb", "...I went back at ten past. I held it to my ear for a bit. In case it was SORRY."]],
 			[["Norb", "\"You've reached a phone. Nobody lives here. Leave your name, and what you KNOW.\""], ["Norb", "There's forty messages. Thirty nine of them are the town. They only wanted somebody to TELL. One of them's a goose."]],
 			[["Mom", "Well, you won't carry a phone, sweetie. So I had one put where you walk."], ["Norb", "You BREATHED at me!"], ["Mom", "I was listening to see if you'd got a cough."], ["Norb", "I'm THIRTY FOUR, Mother."], ["Mom", "I know, love. It's ten past. Have you got your coat?"]],
-			[["Norb", "They'd been trying to deliver one since SPRING. The man was so happy that he cried on the pepperoni."], ["Norb", "I've got nineteen pizzas. They're all cold. They're all MINE. This is the best case I've EVER had."]]],
+			[["Norb", "They'd been trying to deliver one since SPRING. The man was so happy that he cried on the pepperoni."], ["Norb", "I've got nineteen pizzas. I've kept one. I've taken the rest up and down the street, and nobody asked me a single QUESTION."]]],
 		"left": ["It's off the hook. If you lean in, it says, \"If you'd like to make a call...\" I WOULD. That's the sad part.", "\"You have forty two new messages.\" The goose has called BACK.", "There's a sticker on it. \"NORBERT: PRESS ANY BUTTON FOR MOM.\" I've pressed them all.", "There's a slice taped to it. \"FOR EMERGENCIES.\" It's an emergency."],
-		"after": [["Wanda", "Phone's gone quiet, sugar. I'd got used to somebody wanting somebody."], ["Sheriff Buckley", "I left a tip on your machine, son. It's me that did the bins."], ["Mrs. Hendershot", "Your mother rings that phone at ten past, Norbert. And at eleven past she looks out of the window. I've never put that in the log."], ["Kiran", "Nineteen pizzas, dude. And you walked right past my window with ALL of them."]]},
-	"egg": {"name": "The Egg", "at": [57.4, 33.9], "prop": "go_egg", "look": ["Listen to the egg", "Listen to the egg", "Look at the nest"],
+		"after": [["Wanda", "Phone's gone quiet, sugar. I'd got used to somebody wanting somebody."], ["Sheriff Buckley", "I left a tip on your machine, son. It's me that did the bins."], ["Mrs. Hendershot", "Your mother rings that phone at ten past, Norbert. And at eleven past she looks out of the window. I've never put that in the log."], ["Kiran", "You brought me a pizza, dude. No reason. I've been trying to work out the reason all WEEK."]]},
+	"egg": {"name": "The Egg", "where": "on the grass, by the library", "near": [["gulp", "post"], ["library", "egg"]], "at": [57.4, 33.9], "prop": "go_egg", "look": ["Listen to the egg", "Listen to the egg", "Look at the nest"],
 		"new": ["There's an egg", "It's on the grass by the library. It's up to my WAIST."],
 		"one": [["Norb", "It's an egg. It's three feet high. Whatever laid that is walking around RELIEVED."], ["Norb", "It's warm. It's in the SUN. I'm not ruling out the sun."]],
 		"ask": ["Sit on it.", "Draw a face on it."],
@@ -169,8 +177,8 @@ const ALL := {
 			[["Norb", "I knocked. She looked out. She looked at me like I was from the BANK."], ["Norb", "It's got two rooms. She's hung a picture. It's of an EGG."], ["Norb", "I've put her name on the door. It's nice, that. It's a chicken who's got out of her mother's... it's a chicken with her own PLACE."]]],
 		"left": ["It's half an egg. Brad's still doing the video. It's called \"EGG: DEBUNKED\".", "There's a nest, and a rota, and a flask. I've got Tuesdays. I LIKE Tuesdays.", "\"ON THIS SPOT, AN EGG. FIFTY YEARS LATE.\" It's got a little rosette.", "She's got a window box now. She's better at this than ME."],
 		"after": [["Mrs. Hendershot", "That boy was in the egg for three days, Norbert. I had him down as \"breakfast\"."], ["Sheriff Buckley", "I still go and sit there, son. There's no egg to speak of. I just like the shift."], ["Mom", "I was at that parade, sweetie! I was on the bus shelter! I told people there was an EGG, and nobody believed me."], ["Dot", "There's a hen in there paying more rent than you."]]},
-	"clock": {"name": "The Grandfather Clock", "at": [88.6, 36.7], "prop": "go_clock", "look": ["Ask it the time", "Ask it the time", "Look at the clock"],
-		"new": ["There's a grandfather clock", "It's on the sidewalk, on Maple Street. It's got the time. It's got the WRONG time."],
+	"clock": {"name": "The Grandfather Clock", "where": "on Maple Street, by the Sheriff's", "near": [["library", "libbench"], ["bingo", "diner"]], "at": [88.6, 36.7], "prop": "go_clock", "look": ["Ask it the time", "Ask it the time", "Look at the clock"],
+		"new": ["There's a grandfather clock", "It's on Maple Street, by the Sheriff's. It's got the time. It's got the WRONG time."],
 		"one": [["Norb", "It's a grandfather clock. It's outdoors. Somebody's grandfather is LATE."], ["Norb", "It says ten to four. It's an hour fast. Or everything else in the world is an hour SLOW. I'm not ruling that out."]],
 		"ask": ["Put it right.", "Put my own watch to IT."],
 		"did": [[["Norb", "There. Ten to three. I've changed the TIME. I've got that kind of finger."]], [["Norb", "I'm an hour ahead now. I can see what's coming. It's SUPPER."]]],
@@ -181,20 +189,20 @@ const ALL := {
 		"then": ["Stop it. Nobody needs to know.", "Put it an hour SLOW, to even it out."],
 		"truth": ["It's Ms. Quill. She wants the QUIET hour sooner.", "It's a man called Arthur. He's skipping his BIRTHDAY."],
 		"ends": [
-			[["Norb", "I've stopped it. It says twelve. It'll be right twice a day, which is better than ME."], ["Norb", "Nobody's late now. Nobody's early. There's a man over there who's been about to go home since TUESDAY."]],
+			[["Norb", "I've stopped it. It says twelve. It'll be right twice a day, which is twice more than most of US."], ["Norb", "Nobody's late now. Nobody's early. There's a man over there who's been about to go home since TUESDAY."]],
 			[["Norb", "It's an hour slow. So the ones who were early are on time, and the ones who were on time have got an hour to KILL."], ["Norb", "They've started a band. This is what happens. This is why there are CLOCKS."]],
 			[["Ms. Quill", "An hour is an hour, Mr. Plunkett. I only wanted mine a little nearer."], ["Norb", "You moved TIME."], ["Ms. Quill", "I moved a clock. The town did the rest. It was so quiet. I read a whole page."], ["Norb", "The Sheriff's given her a second quiet hour. A real one. She's gone and sat DOWN."]],
 			[["Arthur", "If it's never four o'clock, they can't come in with the cake."], ["Norb", "What's the matter with the cake?"], ["Arthur", "Everybody I'd have asked is on the wall, in frames."], ["Norb", "...I'd come. I'd have to bring my MOTHER."], ["Norb", "He's put it right himself. It struck four. There were sixty people. He cried on the ICING."]]],
 		"left": ["It's twelve o'clock. It's always been twelve o'clock. I find it RESTFUL.", "It's an hour slow. The band meets here. They're never on time, and they're never LATE.", "\"QUIET HOUR: 4 TO 5. ALSO 5 TO 6.\" It's ticking in a whisper.", "It's right. To the second. There's a paper hat on it. Arthur winds it on Sundays."],
 		"after": [["Kiran", "My shift hasn't ended, man. That clock's stopped. I'm gonna be so RICH."], ["Dot", "That band asked me what time they were on. I said, \"Which clock?\" They wrote it DOWN. It's a song now."], ["Mrs. Hendershot", "Two quiet hours, Norbert. I heard a leaf land. I've logged the leaf."], ["Mom", "I danced with Arthur, sweetie. He's ninety. He's got lovely hands. He led."]]},
-	"couch": {"name": "The Couch", "at": [70.0, 36.7], "prop": "go_couch", "look": ["Sit on it", "Sit on it", "Look at the couch"],
-		"new": ["There's a couch", "It's on the sidewalk, facing the road. It isn't anybody's."],
+	"couch": {"name": "The Couch", "where": "on Maple Street, outside the library", "near": [["crosswalk", "pumps"], ["gulp", "lanes"]], "at": [70.0, 36.7], "prop": "go_couch", "look": ["Sit on it", "Sit on it", "Look at the couch"],
+		"new": ["There's a couch", "It's outside the library, facing the road. It isn't anybody's."],
 		"one": [["Norb", "It's a couch. It's outside. It's facing the TRAFFIC."], ["Norb", "I sat on it. It knows me. We've never MET, and it knows me."]],
 		"ask": ["Look down the back of it.", "Bring it a cushion."],
 		"did": [[["Norb", "There's a dollar six, a pen, and another, smaller couch. No. It's a WALLET."], ["Norb", "It's got no name in it. It's got a picture of a STAIRCASE."]], [["Norb", "There. That's my second best cushion. It's been to COURT."]]],
 		"gossip": [["Wanda", "I sat down for one minute, hon. My minute's up. I could see it from there."], ["Mrs. Hendershot", "A couch, Norbert. In the open. People are being COMFORTABLE where anybody can see."]],
 		"two": [[["Norb", "Everybody's looked down the back of it now. They've found eleven remotes. None of them work anything. One of them stopped a BUS."], ["Norb", "There's a queue for the left cushion. The left cushion's where the money is."]], [["Norb", "Somebody's brought a lamp. Somebody's brought a rug. There's a coffee table, with a COASTER on it."], ["Norb", "It's a living room. There's traffic in it. A man came by in a truck, and he wiped his FEET."]]],
-		"clues": [[["A tape measure", "It's pulled out to seven feet two. There's a note on it. \"STAIRS: SEVEN FEET ONE.\" Somebody's CRIED on the one."], ["A moving company's cap", "\"GENTLE BROS. WE'LL GET IT IN.\" There's a sweat mark on it from 1998. There's a sweat mark on it from TODAY."]],
+		"clues": [[["A tape measure", "It's pulled out to seven feet two. There's a note on it. \"STAIRS: SEVEN FEET ONE.\" Somebody's CRIED on the one."], ["A moving company's cap", "\"GENTLE BROS. WE'LL GET IT IN.\" There's a dent in it from 1998. There's the same dent, from TODAY."]],
 			[["A list, on the fridge side of a magnet", "\"BRAD'S ROOM: 1. COUCH OUT. 2. TREADMILL IN. 3. TELL BRAD.\" There's no tick on the three."], ["A video camera", "It's Brad's. The last thing on it's his mom, and she's saying \"Hold the other end, honey.\" He thinks it's for a VIDEO."]]],
 		"then": ["Take it home. To the BASEMENT.", "Point it at something better."],
 		"truth": ["It wouldn't go up the STAIRS. They went for help. In 1998.", "It's BRAD'S. His mom wants the room."],
@@ -205,13 +213,13 @@ const ALL := {
 			[["Brad", "It's called minimalism, bro. I'm living without a couch. It was MY idea."], ["Norb", "Where are you sleeping?"], ["Brad", "...On the treadmill. It's OFF. Mostly."], ["Norb", "I've told his mother. She'd thought he was thirty one and might be going. He'd thought she'd thrown him OUT. They've both been so POLITE."], ["Norb", "He's back in. The couch stays here. It's for anybody whose mom needs the room."]]],
 		"left": ["It's still facing the road. I know every inch of it now. I know its WEIGHT.", "It's facing the sky. I sat down on Monday. It's a good COUCH.", "There's a cushion on a stand. \"SEVEN FEET TWO. NEVER FORGET.\"", "\"BRAD'S COUCH. SIT DOWN. CALL YOUR MOTHER.\" I did. She could SEE me."],
 		"after": [["Kiran", "I heard you two on the stairs, man. You and the couch. You said \"please\" to it."], ["Sheriff Buckley", "Eight people looking up, son. I came to move 'em along. That was Tuesday."], ["Dot", "They got it in through the window. The house has got no stairs now. They took 'em out, for SPITE."], ["Mom", "Brad's mother rang me, sweetie. We talked for two hours. You're both staying."]]},
-	"snow": {"name": "The Snowman", "at": [47.6, 47.6], "prop": "go_snow", "look": ["Touch it", "Touch it", "Look at it"],
-		"new": ["There's a snowman", "It's on the grass. It hasn't snowed. Nobody's said anything."],
+	"snow": {"name": "The Snowman", "where": "on the grass, by the duck pond", "near": [["barn", "fizz"], ["farm", "gulp"]], "at": [47.6, 47.6], "prop": "go_snow", "look": ["Touch it", "Touch it", "Look at it"],
+		"new": ["There's a snowman", "It's on the grass, by the duck pond. It hasn't snowed. Nobody's said anything."],
 		"one": [["Norb", "It's a snowman. There's no SNOW. There's no snow anywhere but HIM."], ["Norb", "He's cold. He's smiling. That's what I'd do, if I was the only one left."]],
 		"ask": ["Give him a hat.", "Ask him where the REST of it is."],
 		"did": [[["Norb", "It's my spare. He's got a better head for it than me. It's ROUNDER."]], [["Norb", "He won't talk. He's got a carrot where his ALIBI should be."]]],
 		"gossip": [["Mom", "Has he got anywhere to go, hon? He looks like he's waiting to be picked up."], ["Ms. Quill", "Nobody's checked out \"Snow\", Mr. Plunkett. I looked twice."]],
-		"two": [[["Norb", "He's got a scarf, and gloves, and a coat. He's got a hot water bottle. They're trying to be KIND."], ["Norb", "He's wearing more than I am. He's the only one in town who shouldn't be, and he can't SAY."]], [["Norb", "He's MOVED. He was facing the road. He's facing MY HOUSE."], ["Norb", "Nobody saw it. I asked everybody. They said, \"Who?\" They're all in on it. Or they weren't LOOKING."]]],
+		"two": [[["Norb", "He's got a scarf, and gloves, and a coat. He's got a hot water bottle. They're trying to be KIND."], ["Norb", "He's the only one in town who shouldn't be WARM, and he's too polite to say."]], [["Norb", "He's MOVED. He was facing the road. He's facing MY HOUSE."], ["Norb", "Nobody saw it. I asked everybody. They said, \"Who?\" They're all in on it. Or they weren't LOOKING."]]],
 		"clues": [[["An extension cord", "It's orange. It goes under the grass for sixty yards. It goes into the back of CIRCUIT BARN."], ["A freezer manual", "\"DISPLAY MODEL. DO NOT LEAVE OPEN.\" It's been left open. There's a carrot shaped GAP in the packaging."]],
 			[["A bag of cement", "\"WHITE. SETS IN AN HOUR.\" It's empty. There's a corn cob pipe in the bottom, with a PRICE on it."], ["A farm receipt", "\"1 CARROT. 2 COAL. 1 SCARECROW, RETURNED: TOO SCARY.\" It's got a hoofprint on it, for a signature."]]],
 		"then": ["Build him a friend.", "Let him go. Put him in the sun."],
@@ -223,14 +231,14 @@ const ALL := {
 			[["Gus", "Birds weren't scared of the other one. They were scared FOR him."], ["Norb", "So you made one out of CEMENT."], ["Gus", "Smiles all year. Doesn't take a day off. The crows bring him things."], ["Norb", "He can't get him home. He's four hundred pounds. He's ours now. He's the only one of us who'll never LEAVE."]]],
 		"left": ["He's got a friend. She's gone a bit brown on top. Haven't we ALL.", "It's a carrot, on the grass. I've put a little fence round it.", "\"HI, I'M FROSTY. ASK ME ABOUT WARRANTIES.\" He's sold more than Kiran.", "He's concrete. There's a crow on him, and a button that isn't his. He's doing WELL."],
 		"after": [["Mom", "That was supper, sweetie. That was supper for two DAYS."], ["Wanda", "I kept his scarf, sugar. It's on the hook by the door. In case."], ["Sheriff Buckley", "Bought a toaster off a snowman, son. I felt rushed."], ["Mrs. Hendershot", "He's in at six every morning, Norbert. He doesn't move, he doesn't gossip. I may have to marry again."]]},
-	"lost": {"name": "The Missing Poster", "at": [37.2, 43.3], "prop": "go_lost", "look": ["Read the poster", "Read the poster", "Read the poster"],
-		"new": ["Somebody's missing", "There's a poster up on Maple Street. You'd better have a look at the NAME."],
+	"lost": {"name": "The Missing Poster", "where": "on Maple Street, by the duck pond", "near": [["libbench", "pond"], ["home", "swings"]], "at": [37.2, 43.3], "prop": "go_lost", "look": ["Read the poster", "Read the poster", "Read the poster"],
+		"new": ["Somebody's missing", "There's a poster on Maple Street, by the duck pond. You'd better have a look at the NAME."],
 		"one": [["Norb", "\"MISSING. ANSWERS TO NORBERT. LAST SEEN IN A BASEMENT. REWARD.\""], ["Norb", "I'm MISSING. I didn't KNOW. How long have I been GONE?"]],
 		"ask": ["Turn myself in.", "Go out and look for me."],
 		"did": [[["Norb", "I went to the Sheriff. I said, \"I've found him.\" He said, \"Where?\" I said, \"HERE.\""], ["Norb", "He's asked me to come back with some identification. Or with NORBERT."]], [["Norb", "I looked in all the places I go. I'd just LEFT. Every time. I'm very GOOD."]]],
 		"gossip": [["Kiran", "Dude. They're looking for you. You want me to say I haven't seen you? I'm looking right at you, so it'd be, like, a skill."], ["Mrs. Hendershot", "Missing? You've been past my window six times, Norbert. If you're missing, I'd like to know who THAT was."]],
 		"two": [[["Norb", "There's a second poster. \"NOT HIM.\" With my PHOTO."], ["Norb", "I've been ruled OUT. I've been ruled out of being ME."]], [["Norb", "There's a search party. I've joined it. I'm in charge of the south side. Nobody knows me like I do."], ["Norb", "They've all got whistles. They're shouting my NAME. It's the nicest thing that's ever happened to me, and I can't ANSWER."]]],
-		"clues": [[["A green feather", "It's bright green. It's on a windowsill, with a cracker. The cracker's got a bite out of it, in the shape of an OPINION."], ["A small brass perch", "It's engraved. \"NORBERT. HE REPEATS THINGS.\" I've been called that. But not on a PERCH."]],
+		"clues": [[["A green feather", "It's bright green. It's next to a cracker. The cracker's got a bite out of it, in the shape of an OPINION."], ["A small brass perch", "It's engraved. \"NORBERT. HE REPEATS THINGS.\" I've been called that. But not on a PERCH."]],
 			[["An old receipt", "\"200 POSTERS. RUSH.\" It's from Oodlemart. It's from when I was SEVEN. It's been paid for in quarters."], ["A small red mitten", "It's got my name sewn in it. I lost that at the FAIR. I lost it the same day I lost my MOTHER."]]],
 		"then": ["Take it down. I'm not lost.", "Put the reward UP."],
 		"truth": ["It's a PARROT. He's called Norbert.", "It's Mother's. It's from when I was SEVEN."],
@@ -281,7 +289,7 @@ static func medal(id: String) -> bool: return truths() >= 5 if id == "go_truth" 
 
 
 static func left() -> Array:
-	return [["Goings on in town", ends().size(), ALL.size(), "Something's always turning up in town. Give it a few minutes, and go and look." if now() == "" else "There's something going on now: %s." % (ALL[now()].name as String).to_lower(), "Things turn up in town, and stay a while."]] if on() else []
+	return [["Goings on in town", ends().size(), ALL.size(), "Something's always turning up in town. Give it a few minutes, and go and look." if now() == "" else "There's something going on now: %s. It's %s." % [(ALL[now()].name as String).to_lower(), ALL[now()].where] + ("" if part() != 1 or box().get("done", false) else " " + _look()), "Things turn up in town, and stay a while."]] if on() else []
 
 
 # ================================================================ time goes by
@@ -315,7 +323,7 @@ static func step(g: Game) -> void:
 	var d: Dictionary = ALL[now()]
 	Sound.play("alert", -10.0)
 	if part() == 0: g.ui.toast(d.new[0], d.new[1], Color("c8b0ff"))
-	else: g.ui.toast(d.name, "There's been a development. Go and look." if part() == 1 else "It's come to something. Go and see what.", Color("c8b0ff"))
+	else: g.ui.toast(d.name, ("There's been a development. It's %s." if part() == 1 else "It's come to something. Go and see what. It's %s.") % d.where, Color("c8b0ff"))
 
 
 static func _next() -> void:
@@ -383,6 +391,15 @@ static func want() -> Dictionary:
 	return d
 
 
+static func _spot(id: String, i: int) -> Array: return SPOTS[ALL[id].near[why(id)][i]]
+
+
+## Where the clues he hasn't got are, in his words.
+static func _look() -> String:
+	var l := range(2).filter(func(i: int) -> bool: return i not in list("found") and float(i) not in list("found")).map(func(i: int) -> String: return _spot(now(), i)[2])
+	return "There's something %s." % " and something ".join(l) if not l.is_empty() else ""
+
+
 static func _furnish(g: Game, p: Place = null) -> void:
 	var first := p != null
 	if p == null: p = g.place
@@ -405,11 +422,9 @@ static func _furnish(g: Game, p: Place = null) -> void:
 		var at := Vector3(d.at[0], 0, d.at[1])
 		var o: Dictionary = w[t].o
 		if t.begins_with("go_clue"):
-			var r := Astir.dice("clue " + w[t].id, num("round"))
-			var k := r.randi() % SPOTS.size()
-			var q: Array = SPOTS[(k + int(o.i) * (1 + r.randi() % (SPOTS.size() - 1))) % SPOTS.size()]
+			var q: Array = _spot(w[t].id, int(o.i))
 			at = p.nearest_free(Vector3(q[0], 0, q[1]))
-			p.put("go_clue", at.x, at.z, r.randf() * 360.0, o, {"id": t, "name": d.clues[why(w[t].id)][o.i][0], "reach": 1.6, "free": true})
+			p.put("go_clue", at.x, at.z, 24.0 + int(o.i) * 130.0, o, {"id": t, "name": d.clues[why(w[t].id)][o.i][0], "reach": 1.6, "free": true})
 		else:
 			if not first and not _unseen(g, p, at):
 				all = false
@@ -418,6 +433,10 @@ static func _furnish(g: Game, p: Place = null) -> void:
 			if t == "go_it" and o.n < 2: _crowd(p, int(d.get("crowd", 0)) * (1 + int(o.n)))
 		p.things[t]["go"] = str(w[t])
 	if all: _put = key
+	if not first: # and if he's indoors, he can't read the new signs through the wall
+		var shut := p._hushed
+		p._find_writing()
+		p.hush(shut)
 
 
 static func _unseen(g: Game, p: Place, at: Vector3) -> bool: return g.robot or at.distance_to(g.norb.position) > 15.0 or not p.seen(at)
@@ -642,8 +661,8 @@ static func use(s: Story, id: String) -> bool:
 		await _say(s, [["Norb", d.clues[why(now())][i][1]]])
 		if list("found").size() >= 2:
 			await _say(s, [["Norb", ["I know what this is. I KNOW what this is.", "Oh. OH. It all fits. It fits like a SMALL SHOE.", "That's both of them. I've got the TRUTH. I'm going to go and STAND next to it."][d.name.length() % 3]]])
-			g.ui.toast(d.name, "You know what's going on now. Go back, and say so.", UI.GREEN)
-		else: g.ui.toast("One more thing like that", "It's somewhere in town, and it's about the same thing.", UI.AMBER)
+			g.ui.toast(d.name, "You know what's going on now. Go back and say so, %s." % d.where, UI.GREEN)
+		else: g.ui.toast("One more thing like that", _look(), UI.AMBER)
 		G.save()
 		return true
 	if box().get("done", false):
@@ -654,14 +673,15 @@ static func use(s: Story, id: String) -> bool:
 		1:
 			var known := list("found").size() >= 2
 			var opts: Array = d.then.duplicate()
-			if known: opts.append(d.truth[why(now())])
-			else: opts.append("I'm not SURE yet. I'll look around.")
+			if known: opts += [d.truth[why(now())], "Not yet. I want to stand here a bit."]
+			else: opts.append("I'm not SURE yet. I'll look for clues.")
 			await _say(s, d.two[clampi(num("a"), 0, 1)] if not box().get("heard", "") == now() else [["Norb", "All right. What are we going to do about YOU?"]])
 			box()["heard"] = now()
 			var i := await _choose(s, opts, 2 if known else 0)
 			if i == 2 and not known:
-				if not g.robot: g.ui.toast(d.name, "Somebody in town knows what this is. They'll have left something lying about.", UI.AMBER)
+				g.ui.toast("What's this about?", _look(), UI.AMBER)
 				return true
+			if i >= 2 + int(known): return true # not now
 			await _say(s, [["Norb", ["Right. That's settled. I'll see how it TAKES it.", "That's my decision. I've made it. It's OUT there now.", "I've SAID it. Out loud. In a STREET."][(d.name.length() + i) % 3]]])
 			_answer(i)
 			if i == 2: g.ui.toast("The truth", "Give it a while, and see what comes of it.", UI.GREEN)
@@ -682,7 +702,8 @@ static func use(s: Story, id: String) -> bool:
 
 static func _ask(s: Story, lines: Array, opts: Array, did: Array) -> void:
 	await _say(s, lines)
-	var i := clampi(await _choose(s, opts, 0), 0, 1)
+	var i := await _choose(s, opts + ["Leave it, for now."], 0)
+	if i < 0 or i > 1: return
 	await _say(s, did[i])
 	_answer(i)
 

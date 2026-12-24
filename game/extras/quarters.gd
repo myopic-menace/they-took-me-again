@@ -275,7 +275,9 @@ class Counter extends Mini:
 	var at_ := 0
 	var no := 0.0
 
-	func begin() -> void: page_only = true
+	func begin() -> void:
+		page_only = true
+		corner = false # his tickets are there
 
 	func auto() -> void: end(-1.0)
 
