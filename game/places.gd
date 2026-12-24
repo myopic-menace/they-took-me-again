@@ -536,7 +536,7 @@ static func _outskirts(p: Place) -> void:
 		p.put("pine" if rng.randf() < 0.55 else "tree", at.x, at.y, 0, {"n": i % 5, "s": [0.9, 1.05, 1.2][i % 3]})
 	for i in 26:
 		var at := Vector2(2.0 + i * 4.5 + rng.randf() * 2.0, rng.randf_range(73.4, 77.0))
-		if i % 3 != 1 and (at.x < 49 or at.x > 59): p.put("pine" if i % 2 else "tree", at.x, at.y, 0, {"n": i % 5, "s": 0.8}) # not a hedge of them: there's a street behind
+		if Streets.STAGE < 1 or i % 3 != 1 and (at.x < 49 or at.x > 59): p.put("pine" if i % 2 else "tree", at.x, at.y, 0, {"n": i % 5, "s": 0.8}) # not a hedge of them: there's a street behind
 	for q: Vector2 in [Vector2(64.4, 46), Vector2(70, 45.6), Vector2(78, 46.2), Vector2(88, 46), Vector2(100, 46.4), Vector2(112, 46), Vector2(83.6, 52), Vector2(84.4, 58), Vector2(99.6, 55), Vector2(74.6, 22), Vector2(88.4, 22), Vector2(101.4, 22)]:
 		p.put("tree", q.x, q.y, 0, {"n": int(q.x) % 7, "s": 1.0})
 	for i in 18:

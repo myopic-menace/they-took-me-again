@@ -11,11 +11,11 @@ extends RefCounted
 ## taller than about 1.2 goes along the south side of a street. A door with a mat and a lamp can be got into some day. One
 ## without is somebody's, and all he can do is knock.
 
-## How many of the streets are out. 1: Biscuit, Custard and Fork Lane. 2: Noodle and Pickle too. 3: all of it, to the east as well.
+## How many of the streets are out. 0: none, it's the old town. 1: Biscuit, Custard and Fork Lane. 2: Noodle and Pickle too. 3: all of it, to the east as well.
 ## The map's only as big as that. Try 3 to see what's being worked on.
-const STAGE := 1
-const W := 138 if STAGE < 3 else 222
-const D := 142 if STAGE < 2 else 198 if STAGE < 3 else 226
+const STAGE := 0
+const W := 118 if STAGE < 1 else 138 if STAGE < 3 else 222
+const D := 78 if STAGE < 1 else 142 if STAGE < 2 else 198 if STAGE < 3 else 226
 const WALK := Places.WALK
 const ROAD := Places.ROAD
 ## East to west: [name, where the road starts, from x, which stage it comes in]. They go on to the edge of the map. Roads are 4
@@ -71,6 +71,7 @@ static func last() -> int: return D - 20
 
 ## Everything south of Gravy Boulevard and east of Maple Street. places.gd calls it, once the old town's up.
 static func build(p: Place) -> void:
+	if STAGE < 1: return
 	p.ground(118, 36, 8, 8, WALK, 13)
 	p.ground(118, 38, 4, 4, ROAD, 7)
 	for k: String in rows(): p.ground(ROWS[k][2], ROWS[k][1] - 2, W - ROWS[k][2], 8, WALK, 13)
@@ -175,6 +176,7 @@ static func _furnish(p: Place) -> void:
 ## The names, for his map.
 static func notes() -> Array:
 	var l: Array = []
+	if STAGE < 1: return l
 	for k: String in lanes(): l.append([LANES[k][1] + 2, 82 if LANES[k][2] < 60 or k == "spoon" else 54, LANES[k][0]])
 	for k: String in rows():
 		for x: int in [30, 96, 150, 200]:
