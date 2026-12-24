@@ -297,6 +297,10 @@ class Page extends Mini:
 	var said := ""
 	var look := false
 
+	func _init(options := {}) -> void:
+		super(options)
+		page_only = true
+
 	func begin() -> void:
 		look = o.get("look", false)
 
