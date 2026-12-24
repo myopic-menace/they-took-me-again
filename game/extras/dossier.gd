@@ -303,8 +303,11 @@ class Page extends Mini:
 		var big := 30
 		while big > 20 and Kit.title.get_string_size(k, HORIZONTAL_ALIGNMENT_LEFT, -1, big).x > 250: big -= 1
 		text(x + Vector2(0, 44), k, big, ink, Kit.title)
-		draw_multiline_string(Kit.bold, x + Vector2(0, 70), f.get("job", ""), HORIZONTAL_ALIGNMENT_LEFT, 252, 21, 2, Color("a83028"))
-		var under := 70 + Kit.bold.get_multiline_string_size(f.get("job", ""), HORIZONTAL_ALIGNMENT_LEFT, 252, 21, 2).y + 2
+		var job: String = f.get("job", "")
+		var px_ := 21
+		while px_ > 16 and Kit.bold.get_multiline_string_size(job, HORIZONTAL_ALIGNMENT_LEFT, 252, px_).y > Kit.bold.get_height(px_) * 2.5: px_ -= 1
+		draw_multiline_string(Kit.bold, x + Vector2(0, 70), job, HORIZONTAL_ALIGNMENT_LEFT, 252, px_, 2, Color("a83028"))
+		var under := 72 + Kit.bold.get_multiline_string_size(job, HORIZONTAL_ALIGNMENT_LEFT, 252, px_, 2).y
 		if f.has("at"): draw_multiline_string(Kit.ui, x + Vector2(0, under), f.at[1], HORIZONTAL_ALIGNMENT_LEFT, 252, 20, 1, Color("4a443c"))
 		var going: bool = not (can.get(k, []) as Array).is_empty()
 		sheet.position = page.position + Vector2(0, 140)
