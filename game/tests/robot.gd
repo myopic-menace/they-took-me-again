@@ -64,6 +64,8 @@ func _ready() -> void:
 			_petty.call_deferred()
 		if a == "--chairs": # every stakeout
 			_chairs.call_deferred()
+		if a.begins_with("--second"): # the second time around. --second=goose picks what's different
+			_second.call_deferred(a.get_slice("=", 1) if "=" in a else "")
 		if a == "--again": # every mission, from its page in The Files, a second time
 			over = true
 			_again.call_deferred()
@@ -92,6 +94,11 @@ func _ready() -> void:
 		if a.begins_with("--film="):
 			film = a.get_slice("=", 1)
 			RenderingServer.render_loop_enabled = false
+
+
+func _second(way: String) -> void:
+	Plus.begin({"owned": G.owned.duplicate()})
+	G.extra.plus["way"] = way
 
 
 ## Something is on screen that a player would read. With --film, take its picture.
