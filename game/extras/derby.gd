@@ -418,7 +418,7 @@ func _steps() -> Array:
 		"cast": cast,
 		"on": {
 			"dy_13": func() -> void:
-				await talk([["Norb", "There's a cushion. A LONG one. Somebody's knitted it."], ["Norb", "There's a flask. It's still hot. Ghosts don't have TEA. I've looked into it."], ["Norb", "And the brakes are worn right through. New ones, on top of old ones, on top of OLD ones. It's been braked ALL THE WAY DOWN."], ["Norb", "And there's hay. In the cushion. In the shape of a MAN."], ["Norb", "...Who's got hay on him?"]])
+				await talk([["Norb", "There's a cushion. A LONG one. Somebody's knitted it."], ["Norb", "There's a thermos. It's still hot. Ghosts don't have TEA. I've looked into it."], ["Norb", "And the brakes are worn right through. New ones, on top of old ones, on top of OLD ones. It's been braked ALL THE WAY DOWN."], ["Norb", "And there's hay. In the cushion. In the shape of a MAN."], ["Norb", "...Who's got hay on him?"]])
 				s.done("dy_seen"),
 			"@Elmer": func() -> void:
 				if not G.did("dy_seen"):

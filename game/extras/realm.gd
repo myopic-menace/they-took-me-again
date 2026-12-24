@@ -29,7 +29,7 @@ const RAIDS := [
 		"about": "Forty thousand words. He clicked it in 2003.", "tip": "Three boxes. Only one of them says AGREE. Read them, for once.",
 		"says": ["SECTION 14, PARAGRAPH 9.", "BY STANDING THERE, YOU ACCEPT.", "\"YOU\" MEANS YOU, NORBERT.", "THIS HAS BEEN UPDATED."], "dies": "THIS AGREEMENT IS... TERMINATED...",
 		"loot": ["pen", "clause"]},
-	{"id": "coon", "name": "The Raccoon Who Knows", "where": "BY THE BINS", "hp": 2000, "tile": ["3a3a34", "34342e"], "col": "8a8890", "moves": ["dash", "dash", "notes", "aim", "dash", "stomp", "bunnies"], "gap": 2.3,
+	{"id": "coon", "name": "The Raccoon Who Knows", "where": "BY THE TRASH CANS", "hp": 2000, "tile": ["3a3a34", "34342e"], "col": "8a8890", "moves": ["dash", "dash", "notes", "aim", "dash", "stomp", "bunnies"], "gap": 2.3,
 		"about": "He's read the diary. He's got the DIARY.", "tip": "He runs where the red goes. Get off the line, then chase him.",
 		"says": ["I KNOW WHAT YOU THREW AWAY.", "TUESDAY. THREE TRAYS.", "THESE HANDS HAVE SEEN THINGS.", "YOU SHOULD CLOSE THE LID."], "dies": "TELL THEM... ABOUT THE YOGURT...",
 		"loot": ["lid", "mask"]},
@@ -46,13 +46,13 @@ const GEAR := {
 	"sock": ["The Other Sock", "hand", "speed", 0.10, "+10% speed. It's been looking for you too"],
 	"crown": ["Crown Of Static", "head", "hit", 0.08, "+8% damage. The hat goes UNDER it"],
 	"key": ["Key To Every Unit", "hand", "speech", 0.25, "Speeches come 25% sooner. People have to listen"],
-	"robe": ["Dressing Gown Of Ownership", "back", "hp", 20, "+20 health. It's got somebody else's initials on"],
+	"robe": ["Bathrobe Of Ownership", "back", "hp", 20, "+20 health. It's got somebody else's initials on"],
 	"modem": ["Helm Of The Handshake", "head", "phone", 1.0, "Back online 2 seconds sooner. It screams when worn"],
 	"ghost": ["Cloak Of Being Elsewhere", "back", "speed", 0.10, "+10% speed. He's left already"],
 	"sun": ["Hat Of Mild Tanning", "head", "hp", 25, "+25 health. SPF 60. Level 60. Coincidence?"],
 	"pen": ["Pen That Still Works", "hand", "speech", 0.35, "Speeches come 35% sooner. It's on a little chain"],
 	"clause": ["Escape Clause", "back", "speed", 0.14, "+14% speed. Section 31"],
-	"lid": ["Lid Of The Good Bin", "hand", "hp", 30, "+30 health. It's got his name on, in marker"],
+	"lid": ["Lid Of The Good Trash Can", "hand", "hp", 30, "+30 health. It's got his name on, in marker"],
 	"mask": ["Mask Of Bandit Knowledge", "head", "speed", 0.12, "+12% speed. It's just the eyes. It's always been the eyes"],
 	"ring": ["Ring Light Of Truth", "head", "hit", 0.12, "+12% damage. He looks AMAZING"],
 	"abs": ["Breastplate, With Abs On", "back", "hp", 35, "+35 health. They're painted. So were Brad's"],
@@ -661,7 +661,7 @@ class Hall extends Mini.Computer:
 		text(s.position + Vector2(136, 126), "Norbius_the_Tall, level 60", 29, GOLD, Kit.pc)
 		text(s.position + Vector2(136, 154), "XP: full. It's been full since 2004.", 23, Color("a89fb4"), Kit.pc)
 		bar(s.position + Vector2(136, 168), 400, 1.0, Color("8a5ac0"))
-		if Realm.got().is_empty(): text(s.position + Vector2(30, 260), "One robe. Grey. It came with the account.", 26, Color("a89fb4"), Kit.pc)
+		if Realm.got().is_empty(): text(s.position + Vector2(30, 260), "One robe. Gray. It came with the account.", 26, Color("a89fb4"), Kit.pc)
 		for i in Realm.got().size():
 			var g: Array = Realm.GEAR[Realm.got()[i]]
 			var on: bool = Realm.worn().get(g[1], "") == Realm.got()[i]

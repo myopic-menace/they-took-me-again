@@ -54,7 +54,7 @@ const LIST := [
 		["fair", "cider", "One of them mentioned the cider. Don't ask how. Check the barrel.", "It's got a scale in it. A FISH scale. ...It weighs three ounces. It's quite accurate."]],
 	["pumpkin", "It's The Same Pumpkin", "Old timer", "Six years running, same pumpkin wins. Same SCAR on it. I grow pumpkins. They don't come BACK.", "Unless something's keeping it ALIVE.",
 		["fair", "bigpumpkin", "The Big Pumpkin, at the Harvest Fair.", "I knocked. It's hollow. I knocked twice. Something knocked THREE times."],
-		["farm", "farmbench", "Pumpkins that big need a farmer. Try where Gus sits.", "There's a trowel, a flask, and a birthday card. \"TO MY BIG GIRL. SEVEN TODAY.\""]],
+		["farm", "farmbench", "Pumpkins that big need a farmer. Try where Gus sits.", "There's a trowel, a thermos, and a birthday card. \"TO MY BIG GIRL. SEVEN TODAY.\""]],
 	["ladder", "There's Music Under The Street", "Bored teenager", "So I dropped my phone down a drain? And somebody, like, picked it up and changed my ringtone?", "To WHAT? Was it a FOLK song?",
 		["under", "canalsign", "Down the hatch. The drain's under everything. Follow the canal.", "\"NO DIVING. NO DUMPING. CHOIR PRACTICE: THURSDAY.\""],
 		["under", "turnstile", "Sound carries down here. Listen at the metro.", "It goes click, click, click, DING. That's not a turnstile. That's PERCUSSION."]],

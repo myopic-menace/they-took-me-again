@@ -16,7 +16,7 @@ const RULES := {
 ## What it does: cans, tend, points and clothes are how many; fizz, food, web, rest and conv are how full;
 ## "visit" is who comes, "job" what goes wrong, "cat" (2 is a raccoon) and "card" somebody who deals with the next visitor.
 const LIST := {
-	"parcel": [["Norb", "There's a parcel on the stairs. It's for next door. It's HUMMING."],
+	"parcel": [["Norb", "There's a package on the stairs. It's for next door. It's HUMMING."],
 		["Open it. For SAFETY", [["It's an electric blanket. It was on. It's on ME now.", {"rest": 0.35}], ["It's forty eight cans of cat food, and a card. The Commander's reading the card.", {"cat": 1}], ["It's a clock. It's EARLY. So am I, now.", {"rest": -0.15, "points": 4}]]],
 		["Send it back up", [["She's come to say thank you. In PERSON. That's what you get.", {"visit": "Mrs. Hendershot", "tend": 2}]]]],
 	"vacuum": [["Mom", "I'm coming down to vacuum, hon!"],

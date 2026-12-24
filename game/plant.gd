@@ -320,7 +320,7 @@ func _shapes() -> void:
 	await g.play(Belt.new())
 	g.norb.face_to(g.place.folk["Mr. Batterby"].position)
 	await talk([["Norb", "Mr. Batterby. I've got to say something. I've got CHARTS."], ["Norb", "They're getting SHORTER. When I was nine, a tender was three thumbs long. I measured. Now it's TWO. Where's the other THUMB?"],
-		["Mr. Batterby", "That's the mould, right there. 1961. It's never been touched. Go on. Measure it."], ["Norb", "One thumb. Two thumbs. See? TWO."], ["Mr. Batterby", "And how big was your thumb, my boy? When you were nine?"],
+		["Mr. Batterby", "That's the mold, right there. 1961. It's never been touched. Go on. Measure it."], ["Norb", "One thumb. Two thumbs. See? TWO."], ["Mr. Batterby", "And how big was your thumb, my boy? When you were nine?"],
 		["Norb", "..."], ["Norb", "...Oh, no."], ["Norb", "I've got a nine part SERIES about this."], ["Mrs. Hendershot", "This line's a disgrace, Crispin. Give me that clipboard. I'm staying till five."],
 		["Mr. Batterby", "Well! That's the tour! Mind the step! Don't go through that door."], ["Norb", "What's through that door?"], ["Mr. Batterby", "Nothing. It's a wall. It's a wall with a handle."], [null, "cluck"], ["Norb", "What was THAT?"], ["Mr. Batterby", "That was the wall."]])
 	await g.ui.fade(1.0, 0.3)

@@ -362,7 +362,7 @@ func _knobs() -> void:
 
 func _spray() -> void:
 	if not G.did("sh_f_knobs"):
-		g.bark("Not till I've done the handles. It'd be SUICIDE. It'd be BRISK.")
+		g.bark("Not till I've done the handles. It'd be RECKLESS. It'd be BRISK.")
 		return
 	if G.did("sh_f_spray"):
 		g.bark("It's just water now. It's just falling DOWN.")

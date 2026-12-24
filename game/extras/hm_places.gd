@@ -163,7 +163,7 @@ static func _seven(p: Place) -> void:
 	p.put("sign", 61.6, 15.0, 0, {"t": "NOBODY\nLIVES HERE", "w": 1.0, "h": 0.6, "y": 0.6, "px": 0.14}, u("hm_7_sign", "A sign", "\"NOBODY LIVES HERE.\" It's been repainted. Who repaints THAT?"))
 	p.put("armchair", 56.6, 10.0, 270, {"c": "5a6a5a"}, u("hm_7_chair", "A chair, by the window", "", {"reach": 1.6}))
 	p.put("scope", 55.9, 8.8, 250, {}, u("hm_7_scope", "Binoculars, on a stand", "", {"reach": 1.6}))
-	p.put("table", 57.0, 11.6, 0, {"w": 0.9, "d": 0.7}, u("hm_7_flask", "Six mugs and a flask", "Six mugs. They've got the days of the week on. There's a seventh one, at the back. It's got a HAT on it."))
+	p.put("table", 57.0, 11.6, 0, {"w": 0.9, "d": 0.7}, u("hm_7_flask", "Six mugs and a thermos", "Six mugs. They've got the days of the week on. There's a seventh one, at the back. It's got a HAT on it."))
 	p.put("desk", 59.4, 5.6, 0, {}, u("hm_7_log", "The log", "", {"reach": 1.8}))
 	p.put("chair", 59.4, 6.6, 180)
 	p.put("filing", 61.0, 5.5, 0, {}, u("hm_7_files", "Thirty years of logs", "It goes back to October, 1994. There's not a night missing. There's not ONE."))

@@ -18,7 +18,7 @@ const TAPES := [
 	{"name": "Tape 4: The Forms", "drill": "forms", "tape": "green tape", "place": "pudding", "at": [35.6, 62.6], "hint": "\"Tape 4 is free with any gallon of milk.\" The Gulp 'n' Go, on Gravy Boulevard."},
 	{"name": "Tape 5: More Fruit", "drill": "slice2", "tape": "blue tape", "place": "farm", "at": [20.0, 29.4], "hint": "\"Tape 5 is where the fruit comes from.\" Tillery Farm."},
 	{"name": "Tape 6: The Second Draw", "drill": "draw2", "tape": "brown tape", "place": "pudding", "at": [58.6, 64.4], "hint": "\"Tape 6 was left on a bus.\" The Number 9 stops on Gravy Boulevard."},
-	{"name": "Tape 7: Untitled", "drill": "gerald", "tape": "duct tape", "place": "pudding", "at": [11.9, 35.7], "hint": "\"Tape 7 isn't for sale.\" There's a parcel by our front path."},
+	{"name": "Tape 7: Untitled", "drill": "gerald", "tape": "duct tape", "place": "pudding", "at": [11.9, 35.7], "hint": "\"Tape 7 isn't for sale.\" There's a package by our front path."},
 ]
 ## Who he draws against: [name, seconds he's got, what it says, how it's drawn]
 const FOES := {
@@ -37,7 +37,7 @@ const RIVALS := [
 	["Town Mime", 0.6, "He hasn't said a word. He's got a lot to say.", ["", "f4f0ec", "1c1a1e", "flat", "e8e8ec"], {"fakes": ["(A WALL.)", "(A ROPE.)", "(WIND.)"], "mute": true, "word": "!"}, "...", "(He's in a box. He's put himself in a box.)", "(He's leaning on nothing. He's leaning on it SMUGLY.)"],
 	["Ms. Quill", 0.56, "Quiet, please.", ["", "e8d0b8", "b8b4ac", "bun", "6a5a7a"], {"fakes": ["shh.", "overdue.", "not yet, mr. plunkett."], "small": true, "word": "now, please"}, "I shall say it once, Mr. Plunkett. In my inside voice.", "I have never been outdrawn. I've been outshouted.", "You were listening for something louder. People do."],
 	["Regular Steve", 0.52, "HE HAS READ ABOUT FIGHTING.", ["", "e8c8a8", "4a3a2a", "flat", "c8b48a"], {"fakes": ["NOW-ISH.", "N0T YET.", "KNOW.", "NOON.", "NEW."], "side": true, "busy": true}, "I WILL STRIKE YOU WITH THE FOAM OF FRIENDSHIP.", "MY FOAM IS BENT. IS MY FOAM ALL RIGHT.", "I HAVE DEFEATED THE HOST. IS THERE CAKE."],
-	["Mom", 0.47, "She's got the washing under one arm.", ["", "e8b898", "a8a09a", "curls", "c87a8a"], {"fakes": ["DINNER!", "SHOES!", "IS THAT CLEAN?", "NORBERT.", "SOCKS!"], "busy": true, "late": 7.0}, "Oh, is it my turn? Hold the pegs, hon.", "Well done, sweetie. Now wash that. It's been on the GROUND.", "I raised you, hon. I know when you're going to do things."],
+	["Mom", 0.47, "She's got the laundry under one arm.", ["", "e8b898", "a8a09a", "curls", "c87a8a"], {"fakes": ["DINNER!", "SHOES!", "IS THAT CLEAN?", "NORBERT.", "SOCKS!"], "busy": true, "late": 7.0}, "Oh, is it my turn? Hold the pegs, hon.", "Well done, sweetie. Now wash that. It's been on the GROUND.", "I raised you, hon. I know when you're going to do things."],
 ]
 const RANKS := [[0, "Person With Sword"], [8, "Fruit Acquaintance"], [14, "Junior Carport"], [20, "Carport"], [26, "Senior Carport"], [32, "Two Car Garage"]]
 
@@ -179,7 +179,7 @@ static func _open(s: Story) -> void:
 		["Norb", "There's a video tape. And a stand. And a coupon for a second katana."],
 		["Mom", "Norbert? Is that a sword, hon?"],
 		["Norb", "It's a DISCIPLINE, Mother!"],
-		["Mom", "Well, do it out past the car, where it won't get on the washing."]])
+		["Mom", "Well, do it out past the car, where it won't get on the laundry."]])
 	Sound.play("clue")
 	g.ui.toast("The Way of the Blade", "There's a television at the top of the driveway now. Seven tapes. One of them's in it.", UI.AMBER)
 	G.save()
