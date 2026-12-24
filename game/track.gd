@@ -23,6 +23,7 @@ static func now() -> String: return G.follow if G.follow != "" else STORY if sto
 
 
 static func pick(id: String) -> void:
+	if Game.me: Game.me.errand = []
 	G.follow = "" if id == STORY else id
 	if id == STORY: G.flags["track_story"] = true
 	else: G.flags.erase("track_story")
