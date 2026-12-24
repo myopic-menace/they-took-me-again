@@ -22,8 +22,8 @@ const LOOKS := {
 const FACTS := [
 	"A maple's leaves are always red. It's the GREEN that goes away. They've been hiding it all year.",
 	"The first password was \"halt\". The answer was a spear.",
-	"The average person moves house eleven times. I've done NONE. So somebody out there's done twenty two.",
-	["@Craig From School", "They say school's the best days of your life, Craig. They say that so you won't ask about the REST."],
+	"A house has about sixty doors in it, if you include the cupboards. I've only got a KEY for one.",
+	["@Craig From School", "They say school's the best days of your life, Craig. They say that while you're still IN it. It's a threat."],
 	["@Man With A Leash", "A dog can hear a potato chip through three walls. So he heard you. He CHOSE."],
 	["@Jogging Janice", "Nobody jogged before 1960. If you were running, people wanted to know from WHAT."],
 ]
@@ -74,7 +74,7 @@ const SAYS := {
 		[["Norb", "What's he called?"], ["Man With A Leash", "Stay."], ["Norb", "...So when you call him."], ["Man With A Leash", "I see it now. I didn't see it then."]],
 		[["Man With A Leash", "He's not lost. He sends cards."], ["Norb", "WHO writes them?"], ["Man With A Leash", "It's paw prints. I don't pry."]],
 		[["Norb", "So why do you still WALK him?"], ["Man With A Leash", "Well. The doctor says it's good for one of us."]],
-		[["Man With A Leash", "If you see him, tell him it's Tuesday. He'll know."]]],
+		[["Man With A Leash", "If you see him, tell him it's bath day. That's why he left, but tell him."]]],
 }
 const AFTER := {
 	"Mrs. Pruitt": [
@@ -87,17 +87,17 @@ const AFTER := {
 
 ## Behind the doors, by lot. They all know who he is.
 const HEARD := {
-	"u1": ["\"It's Norbert. From Maple Street.\" \"What does he want?\" \"He's just LOOKING at things.\"", "\"Don't stand at the curtain, Phil. He'll see the curtain.\"", "\"He's writing something down.\" \"Is it about us?\" \"...I HOPE so.\""],
+	"u1": ["\"It's Norbert. From Maple Street.\" \"What does he want?\" \"He's just LOOKING at things.\"", "\"Don't stand at the curtain, Russ. He'll see the curtain.\"", "\"He's writing something down.\" \"Is it about us?\" \"...I HOPE so.\""],
 	"u3": ["\"I said I'd fix it, and I'm fixing it.\" *a long crash* \"I'm fixing two of them.\"", "\"Where does this bit go?\" \"Which bit?\" \"The bit it NEEDS.\""],
-	"u4": ["\"And up, two, three. And down, two, three.\" \"I'm on the couch, Barbara.\" \"I can TELL.\"", "\"Feel the burn!\" \"That's the oven.\""],
+	"u4": ["\"And up, two, three. And down, two, three.\" \"I'm on the couch, Yvonne.\" \"I can TELL.\"", "\"Feel the burn!\" \"That's the oven.\""],
 	"u5": ["*thump* \"That's the paper.\" *thump* \"That's me throwing it BACK.\"", "\"Forty one, thirty eight. I'm WINNING.\""],
 	"u7": ["\"We're not in.\" \"Don't SAY it, Roy.\"", "\"If it's Norbert, tell him the lights in the sky were our barbecue.\"", "\"...It was a big barbecue.\""],
-	"u8": ["*a kazoo, played with great feeling*", "\"That's Beethoven.\" \"It's a kazoo, Greg.\" \"He'd have WANTED one.\""],
+	"u8": ["*a kazoo, played with great feeling*", "\"That's Beethoven.\" \"It's a kazoo, Elliott.\" \"He'd have WANTED one.\""],
 	"u9": ["\"Seven across. \"Man who won't leave basement\". Four letters.\"", "\"It's a hobby, he says. He's got four thousand of them, he says. In MY bath.\""],
-	"y1": ["\"Did you wind the clock?\" \"It's electric.\" \"Did you wind it ANYWAY?\"", "\"It's five o'clock somewhere.\" \"It's five o'clock HERE, Len.\" \"...Then it's true.\""],
+	"y1": ["\"Did you wind the clock?\" \"It's electric.\" \"Did you wind it ANYWAY?\"", "\"It's five o'clock somewhere.\" \"It's five o'clock HERE, Irving.\" \"...Then it's true.\""],
 	"y2": ["\"One lump or two?\" \"I'm the plumber.\"", "\"It's coming up through the sink again.\" \"What is?\" \"NEXT DOOR.\""],
-	"y4": ["\"Who left the ladder out?\" \"Who left the roof UP there?\"", "\"I can see the bowling from here.\" \"Come down, Hal.\" \"Somebody got a SPARE.\""],
-	"y5": ["\"I'm thinking of an animal.\" \"Is it a goose?\" \"...How do you always DO that?\"", "\"I'm thinking of another one.\" \"Is it the same goose?\""],
+	"y4": ["\"How do I get down?\" \"How did you get UP?\" \"I was younger.\"", "\"I can see the bowling from here.\" \"Come down, Eugene.\" \"Somebody got a SPARE.\""],
+	"y5": ["\"I'm thinking of an animal.\" \"Is it an otter?\" \"...How do you always DO that?\"", "\"I'm thinking of another one.\" \"Is it the same otter?\""],
 	"y6": ["\"Smile! ...Okay. One where nobody's crying.\"", "\"Everybody say cheese.\" \"Dad's allergic.\" \"Everybody say HAM.\""],
 	"y8": ["\"It's a very nice sweater, Grandma.\" \"It's got three arms.\" \"It's a very GENEROUS sweater.\"", "\"Try it on.\" \"I'm IN it.\" \"Then who's that?\""],
 	"y9": ["\"We could move.\" \"We could.\" \"...We could move the COUCH.\"", "\"It looked better over there.\" \"It's BEEN over there.\""],
@@ -105,7 +105,7 @@ const HEARD := {
 	"w1": ["\"Butter, or syrup?\" \"That's where we USED to live.\"", "\"It's all squares, Diane. The whole street. I'm telling you. From ABOVE.\""],
 	"w2": ["*a vacuum cleaner* \"I SAID, HE'S AT THE DOOR.\" *it stops* \"WHO'S AT THE...\"", "\"HE CAN PROBABLY HEAR US.\" \"WHAT?\""],
 	"w3": ["\"Once upon a time there was a princess.\" \"Was she armed?\" \"...Once upon a time there was an ARMED princess.\"", "\"And they all lived.\" \"Happily?\" \"They all LIVED. Go to sleep.\""],
-	"w5": ["\"That's not a mouse, that's a slipper.\" \"It's MOVING.\" \"...It's a slipper with a mouse in.\"", "\"He's kind of cute.\" \"He's wearing it, Joan. He's WEARING it.\""],
+	"w5": ["\"That's not a mouse, that's a slipper.\" \"It's MOVING.\" \"...It's a slipper with a mouse in.\"", "\"He's kind of cute.\" \"He's wearing it, Claudia. He's WEARING it.\""],
 	"w7": ["\"There goes Janice.\" \"That's twelve.\" \"There goes Janice.\" \"That's thirteen.\"", "\"She waved!\" \"She waves every time.\" \"She waved DIFFERENT.\""],
 	"m2": ["\"It's not a drum kit. It's a table, with ambitions.\"", "*drums* \"...I liked it better as a table.\""],
 	"m3": ["\"He's out there again.\" \"Who?\" \"Craig. He's just standing on the LAWN.\"", "\"Let him, Mom. It's his only time.\""],
@@ -117,17 +117,17 @@ const HEARD := {
 	"g5": ["\"He's home from the moon at last, folks, and his first words are...\" *click* \"I wanted to HEAR that.\"", "\"There's nothing on.\" \"There's SEVEN channels.\" \"There's nothing on seven TIMES.\""],
 	"g7": ["\"Is it the Comet I can smell?\" \"It's always the Comet.\" \"I'm not hungry.\" \"...I'm getting my COAT.\"", "\"Two breakfasts?\" \"One's for the walk back.\""],
 }
-const NIGHTS := ["*snoring* \"...no, YOU'RE a goose...\" *snoring*", "\"What was that?\" \"It's Norbert.\" \"Oh. Good.\"", "*a TV, very low. somebody's laughing at it, very low.*", "\"It's got to be the hat. Who'd wear that hat at NIGHT?\""]
+const NIGHTS := ["*snoring* \"...put it on the BLUE shelf...\" *snoring*", "\"What was that?\" \"It's Norbert.\" \"Oh. Good.\"", "*a TV, very low. somebody's laughing at it, very low.*", "\"It's got to be the hat. Who'd wear that hat at NIGHT?\""]
 
 ## What's in the back yards: what it's called, and what he says, a bit at a time.
 const YARDS := {
 	"nb_tent": ["A tent", ["Somebody's camping. Four yards from their own BED. That's the best kind.", "There's a flashlight on in there. And a sandwich. I'm not going to TELL anybody."]],
-	"nb_train": ["A very small railroad", ["It goes round, and it comes back. Nobody gets on. Nobody gets OFF.", "It's got a station. \"WAFFLE STREET, NORTH.\" There's a man waiting. He's been waiting since they GLUED him."]],
+	"nb_train": ["A very small railroad", ["It goes out, and it comes back. Nobody gets on. Nobody gets OFF.", "It's got a station. \"WAFFLE STREET, NORTH.\" There's a man waiting. He's been waiting since they GLUED him."]],
 	"nb_bees": ["Beehives", ["\"PLEASE KNOCK.\" On a BEEHIVE. ...I'm not going to.", "Sixty thousand of them, and they've all got a JOB. And they all know what it IS."]],
 	"nb_canoe": ["A canoe, upside down", ["It's upside down. So it's a very good boat, for AIR.", "It's called \"DRY RUN\". It's never been in the water. It's never been in the WAY of any."]],
 	"nb_golf": ["A golf hole", ["One hole. With a windmill. I'd have started with the HOLE as well.", "\"PAR 9.\" It's six feet. So something HAPPENS in the middle."]],
 	"nb_fire": ["A fire pit", ["Four stumps, and one's got a cushion. So that's who's in CHARGE.", "There's a marshmallow on a stick. Somebody LEFT it. I don't know what could make a person do that."]],
-	"nb_topiary": ["A hedge. It's a hat", ["Somebody's cut a hedge into a FEDORA. I don't know who you are. But I know who you ARE.", "It wants a trim. Round the brim. ...I'm not going to touch it. You don't touch a man's HAT."]],
+	"nb_topiary": ["A hedge. It's a hat", ["Somebody's cut a hedge into a FEDORA. I don't know who you are. But I know who you ARE.", "It needs a trim. Along the brim. ...I'm not going to touch it. You don't touch a man's HAT."]],
 	"nb_drums": ["A drum kit", ["\"BY REQUEST.\" It doesn't say who asked for it to be OUTSIDE.", "I hit it. Once. ...Every curtain on the street MOVED."]],
 	"nb_croquet": ["Croquet", ["Six little gates, and nothing's keeping anything IN.", "There's a scorecard. \"GRANDMA 41. EVERYBODY ELSE.\" It just stops."]],
 	"nb_pumpkin": ["A pumpkin", ["That's a big one. It's got its own BLANKET.", "There's a chart on a stick. \"HIM. DAY 90.\" They've stopped calling it a pumpkin."]],
@@ -149,7 +149,7 @@ static func num(k: String) -> int: return int(box().get(k, 0))
 static func v(x: float, y: float, z: float) -> Vector3: return Vector3(x, y, z)
 static func u(id: String, name_: String, look: Variant = "", more := {}) -> Dictionary: return UpPlaces.u(id, name_, look, more)
 static func words() -> int: return CHALK.keys().filter(func(k: String) -> bool: return num("m_" + k) > 0).size()
-static func left() -> Array: return [["The club up the maple", words() + mini(num("up"), 1), 6, "There's a chalk hat on every street round here. Butter, Syrup, Waffle, Maple, Gravy.", "There's one maple on Maple Street. It's west of home. There's somebody UP it."]] if OUT else []
+static func left() -> Array: return [["The club up the maple", words() + mini(num("up"), 1), 6, "There's a chalk hat on every street west of the bowling. Butter, Syrup, Waffle, Maple, Gravy.", "There's one maple on Maple Street. It's west of home. There's somebody UP it."]] if OUT else []
 ## The middle of the trunk.
 static func tree() -> Vector2: return Vector2(Streets.corner("m7")) + Vector2(7.0, 9.0)
 
@@ -162,7 +162,7 @@ static func street(p: Place) -> void:
 	p.put("nb_maple", t.x, t.y, 0, {}, u("nb_maple", "The maple", "", {"reach": 2.6}))
 	_crown = p.put("nb_crown", t.x, t.y, 0, {}, {"free": true}) as MeshInstance3D
 	_open = false
-	p.put("nb_rules", t.x + 3.0, t.y + 3.0, 0, {}, u("nb_rules", "The club rules", ["\"CLUB. PASSWORD ONLY. THE HATS KNOW IT. ONE ON EVERY STREET. READ THEM FROM THE TOP OF TOWN TO THE BOTTOM.\"", "\"RULE 1. NO TELLING. RULE 2. SEE RULE 1. RULE 3. BRING SNACKS.\" ...That's my SPELLING."]))
+	p.put("nb_rules", t.x + 3.0, t.y + 3.0, 0, {}, u("nb_rules", "The club rules", ["\"CLUB. PASSWORD ONLY. THE HATS KNOW IT. ONE ON EVERY STREET. READ THEM FROM THE TOP OF TOWN TO THE BOTTOM.\"", "\"NO TELLING. NO SHOES. BRING SNACKS.\" ...That's my SPELLING."]))
 	for q: Array in [[-4.6, 2.4, 200.0], [4.6, 0.4, 250.0]]:
 		if Biscuit._free(p, t.x + q[0], t.y + q[1], 0.7): p.put("bench", t.x + q[0], t.y + q[1], q[2])
 	p.put("bi_stone", CHALK.g[1], CHALK.g[2], 0, {"n": 0}, {"free": true, "s": 2.2})
@@ -458,7 +458,7 @@ static func use(s: Story, id: String) -> bool:
 		box()["m_" + k] = 1
 		if first: Sound.play("item")
 		var n := words()
-		g.bark("It's a hat. In chalk. And a word. \"%s\"." % CHALK[k][0] + ("" if not first else " That's all five. From the top of town to the BOTTOM." if n == 5 else " That's %s of five." % ["one", "two", "three", "four"][n - 1]))
+		g.bark("It's a hat. In chalk. And a word. \"%s\"." % CHALK[k][0] + ("" if not first else " That's all five. Now they need putting in ORDER." if n == 5 else " That's %s of five." % ["one", "two", "three", "four"][n - 1]))
 		if first: G.save()
 		return true
 	if id != "nb_maple": return false
@@ -488,18 +488,18 @@ static func _shout(s: Story) -> void:
 	var pick := await g.ask(["\"Five more minutes, Mom says.\"", "\"Mom says five more minutes.\"", "\"More Mom! Says five minutes!\""])
 	g.loose()
 	if pick != 1:
-		await g.talk([[UPTHERE, "Those are the words. That's not the PASSWORD."], ["Norb", "From the top of town to the bottom. Butter Street's the TOP."]])
+		await g.talk([[UPTHERE, "Those are the words. That's not the PASSWORD."], ["Norb", "It goes by STREETS. Butter's at the top."]])
 		return
 	box().up = 1
 	Sound.play("item")
-	await g.talk([[UPTHERE, "..."], [UPTHERE, "Nobody's ever GOT it."], ["Norb", "I WROTE it."], [UPTHERE, "Are you the FOUNDER? There's a picture of him. He's got a colander on."], ["Norb", "It's a HELMET."]])
+	await g.talk([[UPTHERE, "..."], [UPTHERE, "That's... that's IT."], ["Norb", "I WROTE it."], [UPTHERE, "Are you the FOUNDER? There's a picture of him. He's got a colander on."], ["Norb", "It's a HELMET."]])
 	g.lock()
 	await g.ui.fade(1.0, 0.6 if not g.robot else 0.01)
 	Sound.play("step", -4.0, 0.7)
 	g.loose()
 	await g.talk([["Norb", "It's smaller than it was. ...No. It's EXACTLY the same. I measured it."],
 		["Norb", "My chart's still up. \"SUSPICIOUS THINGS SEEN. BIRD. BIRD. OTHER BIRD.\" Somebody's carried it ON. There's nine hundred birds."],
-		["Norb", "And the list of members. It just said \"NORB\", when I left it. It goes all the way down the WALL now."],
+		["Norb", "And the list of members. It just said \"NORB\", when I left it. It's covered the whole WALL now."],
 		[UPTHERE, "It's thirty years of us. You're at the top. Founders get the hat. It's in the rules."],
 		["Norb", "Who wrote the rules?"], [UPTHERE, "YOU did."]])
 	g.lock()

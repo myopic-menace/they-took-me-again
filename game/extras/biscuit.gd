@@ -18,78 +18,78 @@ const FIVE := 17
 const FAR := 42.0 # past here nobody's drawn, or moves
 
 const HATS := [["swingfedora", "The Swing Vote", "It's got a ballot in the band. It's not filled in. I'm keeping my OPTIONS open.", "won"]] if OUT else []
-const NAMES := {"Casserole Lady": "ffc890", "Census Man": "b8d0e8", "Biscuit Street Dale": "e8b878", "Custard Street Pam": "ffe28a"}
+const NAMES := {"Welcome Basket Lady": "ffc890", "Census Man": "b8d0e8", "Biscuit Street Vince": "e8b878", "Custard Street Pam": "ffe28a"}
 const LOOKS := {
-	"Casserole Lady": {"skin": "e0ac8c", "hair": "a8a098", "hair_style": "bun", "top": "b86a5a", "pat": 16, "legs": "6a5a6a", "belly": 0.4, "tall": 0.93},
+	"Welcome Basket Lady": {"skin": "e0ac8c", "hair": "a8a098", "hair_style": "bun", "top": "b86a5a", "pat": 16, "legs": "6a5a6a", "belly": 0.4, "tall": 0.93},
 	"Census Man": {"skin": "8a5c40", "hair": "2a2422", "hair_style": "short", "top": "e8e4d8", "tie": "3a5a7a", "legs": "4a4a52", "glasses": "2a2a2a", "tall": 1.03},
-	"Biscuit Street Dale": {"skin": "e8b898", "hair": "8a5a3a", "beard": "tache", "top": "c89a5a", "legs": "5a6a7a", "hat": "bucket", "hat_c": "8a7a4a", "belly": 0.6, "tall": 1.0},
+	"Biscuit Street Vince": {"skin": "e8b898", "hair": "8a5a3a", "beard": "tache", "top": "c89a5a", "legs": "5a6a7a", "hat": "bucket", "hat_c": "8a7a4a", "belly": 0.6, "tall": 1.0},
 	"Custard Street Pam": {"skin": "d8a080", "hair": "d8b85a", "hair_style": "long", "top": "f0d060", "legs": "4a6a5a", "tall": 0.97}}
 const FACTS := [
 	"A sundial's the only clock that's never wound up. It's also the only one that's no use in the DARK. That's when I need it.",
 	"There's a fork, a knife and a spoon. The spoon came first. It's a hand that got TIRED.",
 	"A street's just a very long yard that nobody will admit is THEIRS.",
 	["@Census Man", "The first census was to find out who owed money. So was the second. They're still at it."],
-	["@Casserole Lady", "Casserole's the dish AND what's in it. That's how they get you to eat the DISH."],
+	["@Welcome Basket Lady", "The pineapple used to be so expensive that people RENTED them. For parties. Somebody had to give theirs back."],
 ]
 
 ## Who goes round, and where they stop: [x, z]. They keep to the sidewalk.
 const ROUNDS := {
-	"Casserole Lady": {"speed": 1.15, "wait": 4.0, "at": [[10.4, 93.3], [26.4, 93.3], [42.0, 93.3], [48.9, 93.3], [48.9, 99.1], [30.0, 99.1], [7.0, 99.1], [7.0, 93.3]]},
+	"Welcome Basket Lady": {"speed": 1.15, "wait": 4.0, "at": [[10.4, 93.3], [26.4, 93.3], [42.0, 93.3], [48.9, 93.3], [48.9, 99.1], [30.0, 99.1], [7.0, 99.1], [7.0, 93.3]]},
 	"Census Man": {"speed": 1.4, "wait": 2.6, "at": [[80.6, 121.3], [95.6, 121.3], [110.8, 121.3], [119.0, 121.3], [119.0, 127.1], [92.0, 127.1], [70.0, 127.1], [70.0, 121.3]]},
 }
 ## Who's in the yard: [x, z, turn]
-const STAY := {"Biscuit Street Dale": [80.6, 99.2, 150.0], "Custard Street Pam": [71.2, 119.4, 235.0]}
+const STAY := {"Biscuit Street Vince": [80.6, 99.2, 150.0], "Custard Street Pam": [71.2, 119.4, 235.0]}
 const PASSING := {
-	"Casserole Lady": ["It's tuna, dear. It was hot when I set out.", "They're not in. They're NEVER in. The curtains moved.", "I'll just try one more door."],
-	"Census Man": ["Six. Seven. ...Did that one just CLOSE?", "How many of you are there? Just the one? Good.", "I had eleven doors this morning."],
-	"Biscuit Street Dale": ["You've come from CUSTARD, haven't you. I can tell.", "Fine street, this. Straight. Not like some.", "We had the hydrant first."],
+	"Welcome Basket Lady": ["There's a pineapple in it, dear. It's getting heavy.", "They're not in. They're NEVER in. The curtains moved.", "I'll just try one more door."],
+	"Census Man": ["Six. Seven. ...Did that one just CLOSE?", "How many of you are there? Just the one? Good.", "I had nine doors this morning."],
+	"Biscuit Street Vince": ["You've come from CUSTARD, haven't you. I can tell.", "Fine street, this. Straight. Not like some.", "We had the hydrant first."],
 	"Custard Street Pam": ["Watch the grass, hon. It's Custard Street grass.", "Is Dale looking? Don't look. Is he?", "Biggest spoon in three counties. They've got a HYDRANT."]}
 const SAYS := {
-	"Casserole Lady": [
-		[["Casserole Lady", "New neighbors. Third door along. I made them a casserole."], ["Norb", "That's nice. When did they move in?"], ["Casserole Lady", "1988."]],
-		[["Norb", "Nobody's answered?"], ["Casserole Lady", "I heard them turn the TV down, dear."], ["Norb", "I do that. It means we LIKE you. From a distance."]],
-		[["Casserole Lady", "Would you take it, dear?"], ["Norb", "What's in it?"], ["Casserole Lady", "It depends which end."], ["Norb", "I'm going to let you keep looking."]],
-		[["Casserole Lady", "If I ever put it down, I shan't know what to do with my hands."], ["Norb", "...That's the most sensible thing anybody's said to me all day."]],
-		[["Casserole Lady", "I'll do one more lap, dear. Somebody's bound to be hungry."]]],
+	"Welcome Basket Lady": [
+		[["Welcome Basket Lady", "New neighbors. Third door along. I made them up a basket."], ["Norb", "That's nice. When did they move in?"], ["Welcome Basket Lady", "1988."]],
+		[["Norb", "Nobody's answered?"], ["Welcome Basket Lady", "I heard them turn the TV down, dear."], ["Norb", "I do that. It means we LIKE you. From a distance."]],
+		[["Welcome Basket Lady", "Would you take it, dear?"], ["Norb", "What's in it?"], ["Welcome Basket Lady", "Jam. A map. A coupon for the bowling, from when it was a roller rink."], ["Norb", "I'd just be worried about the PINEAPPLE."]],
+		[["Welcome Basket Lady", "If I ever put this down, I won't know where my hands go."], ["Norb", "...That's the most sensible thing anybody's said to me all day."]],
+		[["Welcome Basket Lady", "I'll do one more lap, dear. Somebody has to be new here."]]],
 	"Census Man": [
 		[["Census Man", "Sir. How many people live at your address?"], ["Norb", "Who's ASKING?"], ["Census Man", "The county."], ["Norb", "Then it's between none and four."]],
 		[["Census Man", "I count the doors going up, and I count them coming back. It's never the same."], ["Norb", "How far out?"], ["Census Man", "One. It's always ONE."], ["Norb", "I've got a chair by a radio. You should come and sit in it."]],
 		[["Norb", "Have you tried counting the houses?"], ["Census Man", "I'm not in Houses. Houses is Linda."]],
 		[["Census Man", "I've found it. It was me. I kept counting the door I'd come out of."], ["Norb", "That's how they GET you."], ["Census Man", "I've got to do the whole county again."]],
 		[["Census Man", "Four hundred and six. Don't talk to me. Four hundred and seven."]]],
-	"Biscuit Street Dale": [
-		[["Biscuit Street Dale", "Welcome to Biscuit Street. Best street in town."], ["Norb", "What's wrong with the others?"], ["Biscuit Street Dale", "They're not THIS one."]],
-		[["Biscuit Street Dale", "They voted, you know. In '61. That street was going to be SECOND BISCUIT."], ["Norb", "What happened?"], ["Biscuit Street Dale", "Lost it by one. ONE. And nobody's ever owned up."]],
-		[["Norb", "You could go over there. It's twenty steps."], ["Biscuit Street Dale", "I went once. They had a spoon up. They were all so... PLEASED."]],
-		[["Biscuit Street Dale", "Pam's my sister. I don't talk about it."], ["Norb", "You just did."], ["Biscuit Street Dale", "I said it to the hydrant. You were standing in the way."]],
-		[["Biscuit Street Dale", "Forty one to forty. Every night I count sheep, and there's always one EXTRA."]]],
+	"Biscuit Street Vince": [
+		[["Biscuit Street Vince", "Welcome to Biscuit Street. Best street in town."], ["Norb", "What's wrong with the others?"], ["Biscuit Street Vince", "They're not THIS one."]],
+		[["Biscuit Street Vince", "They voted, you know. In '61. That street was going to be SECOND BISCUIT."], ["Norb", "What happened?"], ["Biscuit Street Vince", "Lost it by one. ONE. And not one person's owned up."]],
+		[["Norb", "You could go over there. It's twenty steps."], ["Biscuit Street Vince", "I went once. They had a spoon up. They were all so... PLEASED."]],
+		[["Biscuit Street Vince", "Pam's my sister. I don't talk about it."], ["Norb", "You just did."], ["Biscuit Street Vince", "I said it to the hydrant. You were standing in the way."]],
+		[["Biscuit Street Vince", "Forty one to forty. Every night I count sheep, and there's always one EXTRA."]]],
 	"Custard Street Pam": [
-		[["Custard Street Pam", "Isn't she lovely? Eleven yards of solid spoon."], ["Norb", "What's it FOR?"], ["Custard Street Pam", "Hon. It's for looking at. And it's never been late."]],
+		[["Custard Street Pam", "Isn't she lovely? Thirty four feet of solid spoon."], ["Norb", "What's it FOR?"], ["Custard Street Pam", "Hon. It's for looking at. And it's never been late."]],
 		[["Norb", "Never been late for WHAT?"], ["Custard Street Pam", "My grandad put it up. He said, \"Pamela, that spoon knows what time it is, and it knows what we did.\""], ["Norb", "What did you DO?"], ["Custard Street Pam", "He never said. He looked at his shoes, though."]],
 		[["Custard Street Pam", "He used to come out here at five, and stand there. Every day. Not at the spoon. By where it POINTS."], ["Norb", "Spoons don't point."], ["Custard Street Pam", "They do if there's sun, hon."]],
 		[["Custard Street Pam", "Is my brother still telling people it was fixed?"], ["Norb", "He says one of you never owned up."], ["Custard Street Pam", "Forty one of us never owned up. We thought it was FUNNY."]],
-		[["Custard Street Pam", "Five o'clock, he'd say. Then he'd go in for his supper."]]]}
+		[["Custard Street Pam", "Five o'clock, he'd say. Then he'd go in and have his dinner."]]]}
 ## What those two say once they've been told.
 const AFTER := {
-	"Biscuit Street Dale": [
-		[["Norb", "I found it. The extra vote. It was a dog."], ["Biscuit Street Dale", "...A DOG?"], ["Norb", "There's a paw on it. He was called Biscuit."], ["Biscuit Street Dale", "Biscuit voted for CUSTARD?"], ["Norb", "He'd have known what was in it."]],
-		[["Biscuit Street Dale", "I rang Pam. First time since the hydrant. We didn't say much. It was nice."]]],
+	"Biscuit Street Vince": [
+		[["Norb", "I found it. The extra vote. It was a dog."], ["Biscuit Street Vince", "...A DOG?"], ["Norb", "There's a paw on it. He was called Biscuit."], ["Biscuit Street Vince", "Biscuit voted for CUSTARD?"], ["Norb", "He'd have known what was in it."]],
+		[["Biscuit Street Vince", "I called Pam. First time since the hydrant. She asked about my gutters. It was nice."]]],
 	"Custard Street Pam": [
 		[["Norb", "Your grandad let the dog vote."], ["Custard Street Pam", "He NEVER."], ["Norb", "It's got a paw print. It's very neat. He stayed inside the BOX."], ["Custard Street Pam", "...He was a very good dog, hon."]],
-		[["Custard Street Pam", "Dale called. He asked how the spoon was. I nearly fell over."]]]}
+		[["Custard Street Pam", "Vince called. He asked how the spoon was. I nearly fell over."]]]}
 
 ## Through the doors that are shut, by lot. One bit each time he goes by, and then round again.
 const HEARD := {
-	"b2": ["\"It's a puzzle of the SEA, Doug. It's all blue.\"", "\"That's an edge.\" \"That's a cracker.\"", "\"There's one piece missing.\" \"...Is it the cracker?\"", "\"It's done. It's finally done.\" \"The dog's on it.\""],
+	"b2": ["\"It's a puzzle of the SEA, Lowell. It's all blue.\"", "\"That's an edge.\" \"That's a cracker.\"", "\"There's one piece missing.\" \"...Is it the cracker?\"", "\"It's done. It's finally done.\" \"The dog's on it.\""],
 	"b5": ["*one note on a trombone*", "*the same note on a trombone, but sadder*", "\"That was lovely, Denny.\" \"I was cleaning it.\"", "*a whole tune* \"...Did anybody HEAR that?\""],
 	"c3": ["\"Left a bit. Up. No. Now it looks drunk.\"", "\"It's level. I used a level.\" \"Then the HOUSE is wrong.\"", "*hammering* \"That was the good wall.\"", "\"We could just stand it on the floor.\" \"...For twenty years, you've let me do this.\""],
-	"c6": ["\"Good morning, Beatrice. Good morning, Fern. You're looking LEAFY.\"", "\"Who's had too much water? Was it you? It was YOU.\"", "\"Don't listen to the radio, Fern. It's only the news.\"", "\"I'm going out for ten minutes. Beatrice, you're in charge.\""],
+	"c6": ["\"Good morning, Beatrice. Good morning, Clementine. You're looking LEAFY.\"", "\"Who's had too much water? Was it you? It was YOU.\"", "\"Don't listen to the radio, Clementine. It's only the news.\"", "\"I'm going out for ten minutes. Beatrice, you're in charge.\""],
 	"b1": ["\"It was on the ARM of the couch, Ray.\"", "\"Well, it's not on the arm NOW, is it.\"", "\"Stand up, Ray.\" \"I've stood up.\" \"Stand up PROPERLY.\"", "\"...Were you sitting on it the whole time?\"", "\"There's nothing on.\""],
-	"b4": ["\"Ladies and gentlemen. No. Friends. No.\"", "\"I've known the groom for... Kevin, how long have I known you?\"", "\"And that's when the boat caught fire.\" ...\"Too much?\"", "\"To the happy couple.\" *clink* \"That was a mug.\""],
-	"b6": ["\"Everybody HIDE. He's coming up the path.\"", "\"That's not him. It's the man in the hat.\"", "\"Shh. SHH. Who's got the cake?\" \"...I sat on it.\"", "\"Surprise!\" \"It's Tuesday.\" \"It's WEDNESDAY, Glen.\""],
-	"c2": ["\"Who's a pretty boy?\" \"You are.\" \"No, YOU are.\"", "\"Did you do the dishes?\" \"Pretty boy.\" \"That's not an ANSWER.\"", "\"Say 'hello'.\" \"Say 'hello'.\" \"No. You say it.\"", "\"Rent's due.\" \"Squawk.\" \"Don't you squawk at me, Gerald.\""],
-	"c5": ["\"Have you got any threes?\" \"Go fish.\"", "\"You've got a three. I can SEE it. It's in your glasses.\"", "\"Go fish.\" \"I've fished, Marjorie. I've got the whole SEA in here.\"", "\"...Fine. It was a three.\" \"FORTY YEARS I've waited for that.\""],
-	"c7": ["\"Where. Is. The. Library.\" \"DONDE. ESTA...\"", "\"My uncle is a pencil. Mi tio es... that can't be right.\"", "\"Two tickets, please. One way.\" \"Harold? Who's the other one for?\"", "\"It was for YOU, Jean.\" \"...Oh, Harold.\""]}
+	"b4": ["\"Ladies and gentlemen. No. Friends. No.\"", "\"I've known the groom for... Warren, how long have I known you?\"", "\"And that's when the boat caught fire.\" ...\"Too much?\"", "\"To the happy couple.\" *clink* \"That was a mug.\""],
+	"b6": ["\"Everybody HIDE. He's coming up the path.\"", "\"That's not him. It's the man in the hat.\"", "\"Shh. SHH. Who's got the cake?\" \"...I sat on it.\"", "\"Surprise!\" \"It's the ninth.\" \"It's the TENTH, Glen.\""],
+	"c2": ["\"Who's a pretty boy?\" \"You are.\" \"No, YOU are.\"", "\"Did you do the dishes?\" \"Pretty boy.\" \"That's not an ANSWER.\"", "\"Say 'hello'.\" \"Say 'hello'.\" \"No. You say it.\"", "\"Rent's due.\" \"Squawk.\" \"Don't you squawk at me, Horace.\""],
+	"c5": ["\"Have you got any threes?\" \"Go fish.\"", "\"You've got a three. I can SEE it. It's in your glasses.\"", "\"Go fish.\" \"I've fished, Ethel. I've got the whole SEA in here.\"", "\"...Fine. It was a three.\" \"FORTY YEARS I've waited for that.\""],
+	"c7": ["\"Where. Is. The. Library.\" \"DONDE. ESTA...\"", "\"My uncle is a pencil. Mi tio es... that can't be right.\"", "\"Two tickets, please. One way.\" \"Virgil? Who's the other one for?\"", "\"It was for YOU, Jean.\" \"...Oh, Virgil.\""]}
 ## What he makes of each of those, if anything.
 const MINDS := {
 	"b2": ["I've done that one. You start with the sky. The sky's ALSO blue.", "", "", "I felt that. Through the DOOR."],
@@ -99,11 +99,11 @@ const MINDS := {
 	"b1": ["", "They've lost the remote. It's a day one situation.", "", "He was. They always are.", "All that. For NOTHING."],
 	"b4": ["Somebody's practicing a speech.", "", "Leave the boat IN.", "I'd have cried. If I did that."],
 	"b6": ["I'm not even going IN there.", "I've ruined a surprise party. From OUTSIDE.", "", "It's Thursday. I'm not telling them."],
-	"c2": ["One of those is a parrot. I can't tell which.", "", "That could go on for YEARS.", "So Gerald's NOT the parrot."],
+	"c2": ["One of those is a parrot. I can't tell which.", "", "That could go on for YEARS.", "So Horace's NOT the parrot."],
 	"c5": ["It's cards. It's always the quiet ones.", "Never play cards in glasses. I've got a whole PAGE on it.", "", "Justice. In a kitchen."],
 	"c7": ["Somebody's learning a language. To get AWAY from here.", "I wouldn't rule it out.", "...I'm going to keep walking.", "I wasn't listening. My HAT was."]}
 const NIGHTS := ["*snoring* ...*different snoring*", "\"Did you lock it?\" \"I locked it.\" \"Did you, though.\"", "\"There's a man outside. He's got a hat on.\" \"There's always a man outside, dear.\""]
-const WRONG := {7: "Worms. They looked at me like I should've KNOCKED.", 9: "There's a note. \"TOO EARLY.\" ...That's not even a clue. That's just RUDE.", 11: "Nothing. It's a stone, and then it's just PLANET.", 13: "A bottle cap. From 1961. No. From lunch. It's MINE.",
+const WRONG := {7: "Worms. I put it back. It's their ROOF.", 9: "There's a note. \"TOO EARLY.\" ...That's not even a clue. That's just RUDE.", 11: "Nothing. It's a stone, and then it's just PLANET.", 13: "A bottle cap. From 1961. No. From lunch. It's MINE.",
 	15: "There's a note. \"NEARLY.\" Somebody had a lovely time doing this.", 19: "There's a note. \"TOO LATE. HE'S HAVING HIS SUPPER.\" WHO is?"}
 
 static var _doors := {} # lot: the door that's on the street
@@ -299,8 +299,11 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.ball(v(0.1, 1.22, 0.05), v(0.07, 0.07, 0.09), Color("4a7ab8"), 0, 0, 5, 8).ball(v(0.1, 1.31, 0.1), v(0.05, 0.05, 0.05), Color("4a7ab8"), 0, 0, 5, 8).box(v(0.1, 1.31, 0.16), v(0.02, 0.02, 0.05), Color("e8a83a")).box(v(-0.06, 1.18, 0.12), v(0.1, 0.07, 0.05), Color("7a3b38"))
 		"bi_dish":
 			m.size = v(0, 0, 0)
-			m.cyl(v(0, 0, 0), 0.17, 0.2, 0.11, Color("c8583a"), 0, 0, 14).cyl(v(0, 0.1, 0), 0.18, 0.18, 0.03, Color("e8c06a"), 14, 0.05, 14)
-			for x: float in [-0.22, 0.22]: m.box(v(x, 0.08, 0), v(0.07, 0.03, 0.12), Color("c8583a"))
+			var cane := Color("b88a4e")
+			m.cyl(v(0, 0, 0), 0.16, 0.22, 0.16, cane, 15, 0, 14).cyl(v(0, 0.15, 0), 0.235, 0.235, 0.035, cane.darkened(0.15), 15, 0, 14)
+			for i in 8: m.bar(v(cos(i * PI / 8) * 0.21, 0.15 + sin(i * PI / 8) * 0.34, 0), v(cos((i + 1) * PI / 8) * 0.21, 0.15 + sin((i + 1) * PI / 8) * 0.34, 0), 0.018, cane, 0, 0, 5)
+			m.ball(v(0.05, 0.25, 0), v(0.085, 0.12, 0.085), Color("d8a03a"), 0, 0, 6, 9).cyl(v(0.05, 0.34, 0), 0.05, 0.09, 0.13, Color("4a7a3a"), 0, 0, 6)
+			m.cyl(v(-0.1, 0.14, 0.05), 0.05, 0.05, 0.11, Color("b03a4a"), 0, 0.05, 8).box(v(-0.06, 0.2, -0.08), v(0.1, 0.13, 0.03), Color("f0ece0"))
 		"bi_board":
 			m.size = v(0, 0, 0)
 			m.box(v(0, 0, 0), v(0.26, 0.03, 0.34), Color("8a6a42"), 1).box(v(0, 0.02, 0.01), v(0.22, 0.01, 0.28), Color("f0ece0")).box(v(0, 0.03, -0.14), v(0.1, 0.02, 0.04), Color("b8bcc0"))
@@ -332,9 +335,9 @@ static func people(p: Place) -> void:
 		if p.folk.has(who): continue
 		var from: Array = ROUNDS[who].at[0]
 		var q := p.person(who, from[0], from[1], 90.0)
-		var held := Kit.prop("bi_dish" if who == "Casserole Lady" else "bi_board", {})
+		var held := Kit.prop("bi_dish" if who == "Welcome Basket Lady" else "bi_board", {})
 		held.position = v(0, 0.92, 0.36)
-		held.rotation.x = 0.0 if who == "Casserole Lady" else 0.5
+		held.rotation.x = 0.0 if who == "Welcome Basket Lady" else 0.5
 		q.add_child(held)
 		var a := Amble.new()
 		a.p = q
@@ -459,7 +462,7 @@ static func use(s: Story, id: String) -> bool:
 	Sound.play("item")
 	await g.talk([["Norb", "There's a tin. \"THE FORTY ONE. OPEN AT FIVE.\" It's been open at five since 1961. Nobody LOOKED."],
 		["Norb", "It's ballots. Forty for Second Biscuit Street. Forty for Custard. And one more for Custard, on its own, in an envelope."],
-		["Norb", "It hasn't got a name on it. It's got a PAW."],
+		["Norb", "There's no signature. There's a PAW."],
 		["Norb", "\"BISCUIT. AGE 6. GOOD BOY.\" ...They let the dog vote. The dog was called BISCUIT. And he voted CUSTARD."],
 		["Norb", "I've cracked it. The biggest scandal on two streets. I'm going to have to tell people GENTLY."]])
 	await s._new_hat("swingfedora")
