@@ -45,7 +45,7 @@ func _init() -> void:
 
 func _all() -> void:
 	wed = Wednesday.new(self)
-	var parts := [[1, _one()], [2, _two()], [3, _three() + wed.steps()], [4, _four()], [5, _five()], [6, _six()], [7, Zibs.new(self).steps()], [7, Mayor.new(self).steps()], [7, Moms.new(self).steps()], [7, School.new(self).steps()], [7, Flock.new(self).steps()], [7, Plant.new(self).steps()], [7, Lint.new(self).steps()], [7, Noir.new(self).steps()], [7, Sim.new(self).steps()], [7, Hair.new(self).steps()], [7, Decaf.new(self).steps()], [7, Quest.new(self).steps()], [7, Heist.new(self).steps()], [7, Tuesday.new(self).steps()], [7, Ohio.new(self).steps()], [7, Court.new(self).steps()], [7, Study.new(self).steps()]]
+	var parts := [[1, _one()], [2, _two()], [3, _three() + wed.steps()], [4, _four()], [5, _five()], [6, _six()], [7, Zibs.new(self).steps()], [7, Mayor.new(self).steps()], [7, Moms.new(self).steps()], [7, School.new(self).steps()], [7, Flock.new(self).steps()], [7, Plant.new(self).steps()], [7, Lint.new(self).steps()], [7, Noir.new(self).steps()], [7, Sim.new(self).steps()], [7, Hair.new(self).steps()], [7, Decaf.new(self).steps()], [7, Quest.new(self).steps()], [7, Heist.new(self).steps()], [7, Tuesday.new(self).steps()], [7, Ohio.new(self).steps()], [7, Court.new(self).steps()], [7, Study.new(self).steps()], [7, Extras.steps(self)]]
 	for l: Array in parts:
 		for q: Dictionary in l[1]:
 			q["ch"] = 7 if q.id == "after" else l[0]
@@ -221,7 +221,7 @@ func _enter(fresh := false) -> void:
 
 
 func _door_of(p: String) -> String:
-	return {"plant": "door", "noir": "bar", "sim": "street", "airport": "curb", "quest": "village", "museum": "lawn", "ohioland": "gate", "court": "lobby", "lint": "drop", "basement": "room", "noelbase": "room", "noelroof": "ladder", "noel": "living", "pudding": "hall", "farm": "arrive", "ship": "corridor", "home": "arrive", "zib": "stairs", "audit": "door", "moon": "parking", "mall": "bus", "hill": "bus", "east": "bus", "lanes89": "door", "dream": "agree", "school": "door", "bunker": "landing", "con": "door", "lake": "bus", "under": "ladder", "fair": "bus", "office": "door"}[p]
+	return {"plant": "door", "noir": "bar", "sim": "street", "airport": "curb", "quest": "village", "museum": "lawn", "ohioland": "gate", "court": "lobby", "lint": "drop", "basement": "room", "noelbase": "room", "noelroof": "ladder", "noel": "living", "pudding": "hall", "farm": "arrive", "ship": "corridor", "home": "arrive", "zib": "stairs", "audit": "door", "moon": "parking", "mall": "bus", "hill": "bus", "east": "bus", "lanes89": "door", "dream": "agree", "school": "door", "bunker": "landing", "con": "door", "lake": "bus", "under": "ladder", "fair": "bus", "office": "door"}.get(p, Extras.table("PLACES").get(p, {}).get("door", "door"))
 
 
 func done(flag: String) -> void:
@@ -289,6 +289,7 @@ func use(id: String) -> void:
 	if G.hero in ["Barb", "Goose"] or G.hero != "Norb" and id not in ["zup", "zibdown", "contube", "conexit"]:
 		look(id)
 		return
+	if await Extras.use(self, id): return
 	match id:
 		"contube":
 			if at_least("after"): await _travel("con", "door")
@@ -839,7 +840,7 @@ func usable(id: String) -> bool:
 
 
 func wants(id: String) -> bool:
-	return now.get("on", {}).has(id) or case_at(id) != "" or (id == "radio" and G.did("heard") and not OnAir.next("basement").is_empty()) or (id == "wpudmic" and not OnAir.next("hill").is_empty())
+	return now.get("on", {}).has(id) or case_at(id) != "" or (id == "radio" and G.did("heard") and not OnAir.next("basement").is_empty()) or (id == "wpudmic" and not OnAir.next("hill").is_empty()) or Extras.wants(id)
 
 
 func verb(id: String) -> String:
@@ -853,6 +854,8 @@ func verb(id: String) -> String:
 	if id.begins_with("so_"): return Stakeout.verb(id)
 	if id.begins_with("nt_"): return {"nt_mom": "Read Mom's note", "nt_jigsaw": "Look at the jigsaw"}.get(id, "Read the sign")
 	if id == "daycal": return Daily.verb()
+	var more := Extras.verb(id)
+	if more != "" and case_at(id) == "": return more
 	if case_at(id) != "" and not id.begins_with("@"):
 		return "Investigate: " + g.place.things[id].name
 	if id.begins_with("@"):
@@ -1183,6 +1186,7 @@ func people(p: String) -> void:
 			pl.person("Dad", 12.2, 2.4, 180)
 	if p == "basement" and at_least("signs"):
 		pl.unlock("storage_door")
+	Extras.people(pl)
 	Stakeout.furnish(pl)
 	Notices.furnish(pl, g.norb.position if g.norb else Vector3(-999, 0, -999))
 	g.life.fill()
@@ -1247,6 +1251,19 @@ const CHATS := {
 
 
 func _chat(who: String) -> void:
+	await _hello(who)
+	var more: Array = Extras.chat(self, who) if cases_open() and G.place != "dream" else []
+	if more.is_empty() or not g.place.folk.has(who): return
+	g.lock()
+	right = more.size() if g.robot else -1
+	var i := await g.ask(more.map(func(q: Array) -> String: return q[0]) + ["Bye"])
+	right = -1
+	g.hush()
+	g.loose()
+	if i < more.size(): await more[i][1].call()
+
+
+func _hello(who: String) -> void:
 	var wx := g.weather.small_talk(who)
 	if wx.is_empty() and G.hero == "Norb": wx = Gossip.next(who)
 	if who == "Sheriff Buckley" and Petty.ready() and cases_open() and not G.petty.has("solved") and not G.did("petty_told"):

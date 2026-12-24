@@ -153,7 +153,7 @@ func menus() -> void:
 	await press(JOY_BUTTON_DPAD_DOWN)
 	await press(JOY_BUTTON_A)
 	check(page().head == "SETTINGS", "settings open")
-	for i in 2:
+	while not str(page().rows[page().at_][0].call()).begins_with("Pixels"):
 		await press(JOY_BUTTON_DPAD_DOWN)
 	var was: int = Settings.pixels
 	await press(JOY_BUTTON_DPAD_RIGHT)
@@ -223,7 +223,7 @@ func paintings() -> void:
 	for l: Array in Art.VIEWS.values() + [Art.SPOTS.values()]:
 		for v: String in l: check(Art.pic("go-" + v) != null, "the view " + v)
 	for c: Dictionary in Cases.LIST:
-		check(Art.CASES.get(c.id, "") in Art.STICKERS, "a sticker for " + c.id)
+		check(Art.CASES.get(c.id, c.get("sticker", "")) in Art.STICKERS, "a sticker for " + c.id)
 
 
 func pausing() -> void:
@@ -231,7 +231,7 @@ func pausing() -> void:
 	await frames(30)
 	await press(JOY_BUTTON_START)
 	check(get_tree().paused and page() is Mini.Menu, "start pauses a conversation")
-	check(page().rows.size() == 3, "and doesn't offer the title screen halfway through")
+	check(not page().rows.any(func(q: Array) -> bool: return q[0] is String and q[0] == "Title screen"), "and doesn't offer the title screen halfway through")
 	var line: String = g.ui.talk_text.text
 	await frames(200)
 	check(g.ui.talk_text.text == line, "nobody talks while it's paused")
@@ -371,7 +371,14 @@ func saving() -> void:
 	await jump("buy")
 	check(G.has("cash"), "jumping ahead brings the right things")
 	await press(JOY_BUTTON_START)
-	await press(JOY_BUTTON_DPAD_DOWN)
+	while not (page().rows[page().at_][0] is String and page().rows[page().at_][0] == "What was said"):
+		await press(JOY_BUTTON_DPAD_DOWN)
+	await press(JOY_BUTTON_A)
+	await frames(2)
+	check(page() is Said, "what was said can be read back")
+	await press(JOY_BUTTON_B)
+	await frames(2)
+	check(page() is Mini.Menu and get_tree().paused, "B goes back from there")
 	await press(JOY_BUTTON_DPAD_DOWN)
 	await press(JOY_BUTTON_A)
 	await frames(80)
@@ -383,6 +390,6 @@ func saving() -> void:
 	check(g.playing and g.story.now.id == "buy" and G.has("cash") and G.place == "pudding", "continue picks up where he was")
 	await press(JOY_BUTTON_START)
 	await press(JOY_BUTTON_DPAD_UP)
-	check(page().at_ == 3, "the menu wraps round")
+	check(page().at_ == page().rows.size() - 1, "the menu wraps round")
 	await press(JOY_BUTTON_B)
 	await frames(4)

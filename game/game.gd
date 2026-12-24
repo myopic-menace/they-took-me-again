@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs the game: moves Norb, finds what he can use, keeps the guards honest, and gives the story its verbs.
 
-const VERSION := "0.37.0"
+const VERSION := "0.38.0"
 const ZOOM := {"court": 11.5, "ohioland": 12.5, "museum": 12.5, "quest": 13.0, "airport": 13.0, "sim": 12.5, "noir": 10.5, "lint": 12.0, "plant": 12.5, "basement": 10.0, "noelbase": 10.0, "pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "fair": 14.0, "lanes89": 13.0, "dream": 11.5, "school": 12.5, "noel": 12.5, "noelroof": 13.0, "under": 12.0, "ship": 12.0, "audit": 14.0}
 static var me: Game
 
@@ -162,6 +162,8 @@ func title() -> void:
 	ui.black.color.a = 1.0
 	guards.clear()
 	_leave()
+	Said.lines.clear()
+	Sound.air("")
 	place = get_place("pudding")
 	stage.show_place(place)
 	place.enter(Vector3(11.5, 0, 36.5))
@@ -176,13 +178,16 @@ func title() -> void:
 	_hover(Vector3(15.5, 7.2, 27.5))
 	story.tell("")
 	var rows: Array = []
-	if not G.saved().is_empty():
-		rows.append(["Continue", _continue])
-	rows.append(["New game", _new])
-	rows.append(["The Claus File: a Christmas special", _claus])
-	rows.append(["The Long Morning: stay awake till breakfast", _decaf])
-	rows.append(["Settings", func() -> void: settings()])
-	rows.append(["Quit", func() -> void: leave()])
+	var kept := G.saved()
+	if not kept.is_empty():
+		var mins := int(float(kept.get("seconds", 0.0)) / 60.0)
+		rows.append(["Continue" + ("  (%s in)" % ("%d h %d min" % [mins / 60, mins % 60] if mins >= 60 else "%d min" % mins) if mins > 0 else ""), _continue, 0, "Right where you left it."])
+	rows.append(["New game", _new, 0, "The whole story: Norb, his mother's basement, and a town that's hiding something." + (" Your saved game is kept to one side." if not kept.is_empty() else "")])
+	rows.append(["The Claus File: a Christmas special", _claus, 0, "One snowy night, and a file on Santa. A whole story by itself, about twenty minutes. It has its own save, and spoils nothing."])
+	rows.append(["The Long Morning: stay awake till breakfast", _decaf, 0, "Survival. It's 4 AM, the whole town's asleep on its feet, and all you've got is hot coffee. Three difficulties and a best score. It has its own save."])
+	rows += Extras.rows(self)
+	rows.append(["Settings", func() -> void: settings(), 0, "Sound, how fast people talk, the picture, the buttons, and going easier."])
+	rows.append(["Quit", func() -> void: leave(), 0, "The game saves by itself."])
 	_title = TitlePage.new({"rows": rows, "left": true, "shade": 0.0})
 	ui.over.add_child(_title)
 	ui.fade(0.0, 1.0)
@@ -214,6 +219,7 @@ class TitlePage extends Mini.Menu:
 			var a := Color(dark, q[2])
 			var b := Color(dark, q[3])
 			draw_polygon(PackedVector2Array([Vector2(q[0], 0), Vector2(q[1], 0), Vector2(q[1], size.y), Vector2(q[0], size.y)]), PackedColorArray([a, b, b, a]))
+		if get_index() != get_parent().get_child_count() - 1: return
 		var x := 86.0
 		var y := size.y * 0.135
 		for l: Array in [["THE", 0], ["BASEMENT", 1], ["FILES", 2]]:
@@ -321,7 +327,8 @@ func pause() -> void:
 	var back := func() -> void:
 		get_tree().paused = false
 		_shut()
-	var rows: Array = [["Back to it", back], ["Settings", func() -> void: settings()]]
+	Settings.save()
+	var rows: Array = [["Back to it", back], ["Settings", func() -> void: settings()], ["What was said", func() -> void: ui.over.add_child(_awake(Said.new({"back": _shut})))]]
 	if game_on and not game_on.ended and not is_page(game_on):
 		var m_ := game_on
 		rows.insert(1, ["Skip this bit", func() -> void:
@@ -338,7 +345,13 @@ func pause() -> void:
 
 ## Something to read or look through, rather than something to win.
 static func is_page(m: Mini) -> bool:
-	return m is Cases.Files or m is Chores.Page or m is Atlas or m is Loot.Rummage or m is Loot.Pockets or m is Traits.Form or m is Mini.Board or m is Mini.Computer or m is Prints.Page or m is Photos.Page or m is Post.Page or m is NightSky or m is OnAir.Dial
+	return m.page_only or m is Cases.Files or m is Petty.Book or m is Chores.Page or m is Atlas or m is Loot.Rummage or m is Loot.Pockets or m is Traits.Form or m is Mini.Board or m is Mini.Computer or m is Prints.Page or m is Photos.Page or m is Post.Page or m is NightSky or m is OnAir.Dial
+
+
+## Pages over the pause menu go on while everything else is stopped.
+func _awake(m: Mini) -> Mini:
+	m.process_mode = Node.PROCESS_MODE_ALWAYS
+	return m
 
 
 func settings() -> void:
@@ -349,11 +362,15 @@ func settings() -> void:
 	var back := _shut
 	var m := Mini.Menu.new({"head": "SETTINGS", "shade": 0.8, "back": back, "rows": [
 		pct.call("music", "Music"), pct.call("sound", "Sounds"),
-		[func() -> String: return "Pixels: " + ["", "fine", "chunky", "very chunky"][Settings.pixels], func(way: int) -> void: Settings.pixels = wrapi(Settings.pixels + way, 1, 4); Settings.save(), 1],
+		[func() -> String: return "People talk: " + ["unhurried", "as they do", "quickly", "all at once"][Settings.reading], func(way: int) -> void: Settings.reading = posmod(Settings.reading + way, 4); Settings.save(), 1, "How fast the words come up."],
+		[func() -> String: return "Run: " + ("one press" if Settings.run_on else "hold the button"), func(_w: int) -> void: Settings.run_on = not Settings.run_on; Settings.save(), 1, "With one press, he runs until he stops walking."],
+		[func() -> String: return "Rumble: " + ("on" if Settings.rumble else "off"), func(_w: int) -> void: Settings.rumble = not Settings.rumble; Settings.save(); Sound.play("bonk", -10.0), 1, "Thunder, bonks and abductions, in a controller."],
+		[func() -> String: return "Pixels: " + ["", "fine", "chunky", "very chunky"][Settings.pixels], func(way: int) -> void: Settings.pixels = wrapi(Settings.pixels + way, 1, 4); Settings.save(), 1, "How big the dots are that everything's drawn in."],
 		[func() -> String: return "Outlines: " + ("on" if Settings.outlines else "off"), func(_w: int) -> void: Settings.outlines = not Settings.outlines; Settings.save(), 1],
 		[func() -> String: return "Smoothness: " + {30: "30 a second (best for the battery)", 40: "40 a second", 45: "45 a second", 60: "60 a second", 0: "all of it"}.get(Settings.speed, "all of it"), func(way: int) -> void: Settings.speed = [0, 60, 45, 40, 30][posmod([0, 60, 45, 40, 30].find(Settings.speed) + way, 5)]; Settings.save(), 1],
-		[func() -> String: return "Challenge: " + Settings.LEVELS[Settings.level][0], func(way: int) -> void: Settings.level = wrapi(Settings.level + way, 0, Settings.LEVELS.size()); Settings.save(), 1],
+		[func() -> String: return "Challenge: " + Settings.LEVELS[Settings.level][0], func(way: int) -> void: Settings.level = wrapi(Settings.level + way, 0, Settings.LEVELS.size()); Settings.save(), 1, "Small games, sneaking and clocks. Change it whenever you like."],
 		[func() -> String: return "Full screen: " + ("on" if Settings.full else "off"), func(_w: int) -> void: Settings.full = not Settings.full; Settings.save(), 1],
+		["Buttons", func() -> void: ui.over.add_child(_awake(Said.Buttons.new({"back": _shut})))],
 		["Done", back]]})
 	m.process_mode = Node.PROCESS_MODE_ALWAYS
 	ui.over.add_child(m)
@@ -403,7 +420,7 @@ func go(which: String, spot: Variant, turn := 45.0, quick := false) -> void:
 	place.add_child(norb)
 	norb.position = place.nearest_free(at)
 	norb.turn(deg_to_rad(turn), true)
-	norb.stepped.connect(func() -> void: Sound.play("step", -20.0 if norb.speed < 3.0 else -14.0, randf_range(0.85, 1.15)))
+	norb.stepped.connect(_footstep)
 	if torch.get_parent():
 		torch.get_parent().remove_child(torch)
 	norb.add_child(torch)
@@ -416,13 +433,36 @@ func go(which: String, spot: Variant, turn := 45.0, quick := false) -> void:
 	place._mark_paths()
 	place.enter(norb.position)
 	stage.focus = norb.position + Vector3(0, 0.8, 0)
+	_going = Vector3.ZERO
 	stage.watch = null
-	stage.want_zoom = ZOOM.get(which, 11.0) - (2.5 if G.hero == "Goose" else 0.0)
+	stage.want_zoom = _closeness()
 	stage.zoom = stage.want_zoom
 	stage.light(hour)
 	Sound.music(place.tune if which != "pudding" or hour < 19.5 and hour > 6 else "night")
 	route = PackedVector3Array()
 	near = ""
+
+
+## What he walks on, by the pattern it's drawn with. Anything else is hard.
+const UNDERFOOT := {1: "stepwood", 4: "stepsoft", 15: "stepsoft", 11: "stepsoft", 6: "stepgrass", 12: "stepdirt", 10: "stepmetal"}
+
+const SCUFF := {"stepgrass": -6.0, "stepdirt": -5.0, "stepwet": -5.0, "stepmetal": -4.0} # these carry
+
+
+func _footstep() -> void:
+	if place == null or norb == null: return
+	var n: String = UNDERFOOT.get(place.underfoot(norb.position), "step")
+	if place.sky and place.inside < 0 and weather.amount > 0.4: n = "stepwet"
+	Sound.play(n, SCUFF.get(n, 0.0) + (-24.0 if norb.sneaking else -19.0 if norb.speed < 3.0 else -13.0), randf_range(0.88, 1.12))
+
+
+## What's to be heard there, behind the music.
+func _air() -> String:
+	if place.key in ["quest", "sim", "dream", "moon"]: return ""
+	if place.key in ["ship", "audit", "home", "noelbase"]: return "airship"
+	if place.key in ["under", "bunker"]: return "aircave"
+	if not place.sky or place.inside >= 0: return "airroom"
+	return "airday" if hour > 6.5 and hour < 19.5 and place.key not in ["noel", "noelroof"] else "airnight"
 
 
 func dress(k: String, v: String) -> void:
@@ -447,6 +487,7 @@ func set_hour(h: float, now := false) -> void:
 
 func lock() -> void:
 	busy += 1
+	_going = Vector3.ZERO
 	route = PackedVector3Array()
 	ui.prompt.visible = false
 
@@ -509,6 +550,7 @@ func play(m: Mini) -> float:
 	game_on = m
 	ui.hush()
 	m.robot = robot
+	if not robot and not is_page(m): m.hold_on(0.7)
 	ui.over.add_child(m)
 	if robot:
 		m.t = 1.5
@@ -552,8 +594,12 @@ func papers(which: String) -> void:
 
 
 ## Skipping the walk is for when he's only walking: not on a mission, and not with somebody after him.
+func _zoom(which: String) -> float:
+	return ZOOM.get(which, Extras.table("PLACES").get(which, {}).get("zoom", 11.0))
+
+
 func can_hurry() -> bool:
-	return G.hero == "Norb" and G.special == "" and Dreams.on == "" and guards.is_empty() and not story.now.has("no_cases") and place.key in Atlas.NOTES
+	return G.hero == "Norb" and G.special == "" and Dreams.on == "" and guards.is_empty() and not story.now.has("no_cases") and not Atlas.notes(place.key).is_empty()
 
 
 ## The map, and wherever he points at on it.
@@ -664,9 +710,23 @@ func cam(what: Variant, zoom := 0.0) -> void:
 		stage.want_zoom = zoom
 
 
+## How much of a place to show. If he's moved in or out, it stays how he likes it.
+func _usual() -> float:
+	return _zoom(place.key) - (2.5 if G.hero == "Goose" else 0.0)
+
+
+func _closeness() -> float:
+	return clampf(_usual() * Settings.near, 6.0, 22.0)
+
+
+func _look_from(k: float) -> void:
+	stage.want_zoom = clampf(stage.want_zoom * k, 6.0, 22.0)
+	Settings.near = clampf(stage.want_zoom / _usual(), 0.6, 1.6)
+
+
 func cam_back(zoom := 0.0) -> void:
 	stage.watch = null
-	stage.want_zoom = zoom if zoom > 0.0 else ZOOM.get(place.key, 11.0) - (2.5 if G.hero == "Goose" else 0.0)
+	stage.want_zoom = zoom if zoom > 0.0 else _closeness()
 
 
 ## Walks somebody somewhere and comes back when they are there.
@@ -995,6 +1055,7 @@ func _process(dt: float) -> void:
 	if not playing or norb == null or place == null:
 		return
 	G.seconds += dt
+	Sound.air(_air(), 1.0 if weather.amount < 0.3 else 0.35)
 	if busy == 0:
 		_move(dt)
 	elif norb.speed > 0.0 and route.is_empty() and not norb.has_meta("led"):
@@ -1007,6 +1068,7 @@ func _process(dt: float) -> void:
 		_bounce = fmod(_bounce + dt * 1.15, 1.0) if norb.speed > 0.4 or _bounce > 0.05 else 0.0
 		norb.position.y = 4.0 * _bounce * (1.0 - _bounce) * clampf(0.2 + norb.speed * 0.09, 0.2, 0.6)
 	life.tick(dt)
+	if busy == 0 and G.hero == "Norb" and G.special == "": Extras.tick(self, dt)
 	_medal += dt
 	if _medal > 7.0 and busy == 0 and G.special == "":
 		_medal = 0.0
@@ -1036,7 +1098,7 @@ func _process(dt: float) -> void:
 	ui.target_case = story.target(c) if c != "" and c != story.goal_id() else null
 	ui.case_line(Cases.find(G.follow).get("title", "Who Runs Pudding Falls?") + ("   " + Cases.tally(G.follow) if Cases.clues(G.follow).y > 0 else "") if story.case_id() != "" or (story.cases_open() and story.case_wait(G.follow) != "") else "", story.case_hint(G.follow))
 	var hh := int(hour) % 24
-	ui.clock.text = "%d:%02d %s" % [(hh + 11) % 12 + 1, int(fmod(hour, 1.0) * 60), "AM" if hh < 12 else "PM"] if place.sky and place.key not in ["home", "hill", "lake", "fair"] or place.key == "basement" else {"home": "HALF PAST GOO", "moon": "STILL THURSDAY", "mall": "ALWAYS NOON", "hill": "LATE", "lake": "BUG O'CLOCK", "fair": "TENDER O'CLOCK", "office": "OFFICE HOURS", "plant": "TOUR TIME", "airport": "NOW BOARDING", "sim": "12:00 12:00", "noir": "8:14, STILL", "lint": "LAUNDRY DAY", "dream": "ZZZ O'CLOCK", "school": "PAST THE BELL", "under": "3:33 AM", "zib": "HALF PAST GOO", "con": "HUMAN O'CLOCK"}.get(place.key, "??:??")
+	ui.clock.text = "%d:%02d %s" % [(hh + 11) % 12 + 1, int(fmod(hour, 1.0) * 60), "AM" if hh < 12 else "PM"] if place.sky and place.key not in ["home", "hill", "lake", "fair"] or place.key == "basement" else {"home": "HALF PAST GOO", "moon": "STILL THURSDAY", "mall": "ALWAYS NOON", "hill": "LATE", "lake": "BUG O'CLOCK", "fair": "TENDER O'CLOCK", "office": "OFFICE HOURS", "plant": "TOUR TIME", "airport": "NOW BOARDING", "sim": "12:00 12:00", "noir": "8:14, STILL", "lint": "LAUNDRY DAY", "dream": "ZZZ O'CLOCK", "school": "PAST THE BELL", "under": "3:33 AM", "zib": "HALF PAST GOO", "con": "HUMAN O'CLOCK"}.get(place.key, Extras.table("PLACES").get(place.key, {}).get("clock", "??:??"))
 	if busy == 0 and ui.over.get_child_count() == 0:
 		var bits := PackedStringArray()
 		bits.append("%s run" % Controls.key("run"))
@@ -1047,10 +1109,14 @@ func _process(dt: float) -> void:
 		if him and G.has("camera"): bits.append("%s photo" % Controls.key("photo"))
 		if him and G.has("torch"): bits.append("%s light" % Controls.key("torch"))
 		if him: bits.append("%s pockets" % Controls.key("bag"))
-		if place.key in Atlas.NOTES and him: bits.append("%s map" % Controls.key("map"))
+		if not Atlas.notes(place.key).is_empty() and him: bits.append("%s map" % Controls.key("map"))
 		ui.hints.text = "     ".join(bits) if not story.now.has("hints") else story.now.hints.call()
 	else:
 		ui.hints.text = ""
+
+
+var _going := Vector3.ZERO # he takes a moment to get up to speed, and another to stop
+var _running := false
 
 
 func _move(dt: float) -> void:
@@ -1060,7 +1126,14 @@ func _move(dt: float) -> void:
 	var s := Controls.stick()
 	if norb.pose == "lecture":
 		return
-	var run := Input.is_action_pressed("g_run") and not norb.sneaking
+	if _led and not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT): _led = false
+	if _led and Time.get_ticks_msec() > _led_at:
+		_led_at = Time.get_ticks_msec() + 160
+		route = place.path(norb.position, stage.to_ground(get_viewport().get_mouse_position()))
+		_still_t = 0.0
+	if Settings.run_on and Input.is_action_just_pressed("g_run"): _running = not _running
+	if s.length() < 0.1 and route.is_empty(): _running = false
+	var run := (_running if Settings.run_on else Input.is_action_pressed("g_run")) and not norb.sneaking
 	var pace := Traits.pace(run and G.fizz > 0.05, norb.sneaking)
 	if story.now.has("slow"): pace *= float(story.now.slow.call())
 	if robot:
@@ -1070,7 +1143,8 @@ func _move(dt: float) -> void:
 		route = PackedVector3Array()
 		route_use = ""
 		var dir := (Vector3(1, 0, -1) * s.x + Vector3(1, 0, 1) * s.y).normalized()
-		step = dir * pace * minf(1.0, s.length()) * dt
+		_going = _going.move_toward(dir * pace * minf(1.0, s.length()), dt * 22.0) if not robot else dir * pace
+		step = _going * dt
 	elif not route.is_empty():
 		var d := route[0] - norb.position
 		d.y = 0
@@ -1082,6 +1156,9 @@ func _move(dt: float) -> void:
 			_still_t += dt
 			if _still_t > 1.2:
 				route = PackedVector3Array()
+	elif _going.length() > 0.3 and route_use == "":
+		_going = _going.move_toward(Vector3.ZERO, dt * 26.0)
+		step = _going * dt
 	elif route_use != "":
 		var id := route_use
 		route_use = ""
@@ -1092,7 +1169,7 @@ func _move(dt: float) -> void:
 		var before := norb.position
 		norb.position = place.slide(norb.position, step)
 		norb.speed = (norb.position - before).length() / maxf(dt, 0.0001)
-		norb.turn(atan2(step.x, step.z))
+		if norb.speed > 0.4: norb.turn(atan2(step.x, step.z))
 		if norb.pose in ["sit", "lie", "type"]:
 			norb.pose = "stand"
 		_idle = 0.0
@@ -1259,7 +1336,7 @@ func _unhandled_input(e: InputEvent) -> void:
 		bark(["Not tonight. Tonight there's only ONE file.", "I don't need that. I need COCOA. I mean COFFEE."].pick_random())
 	elif G.hero != "Norb" and (e.is_action_pressed("g_board") or e.is_action_pressed("g_photo") or e.is_action_pressed("g_bag") or e.is_action_pressed("g_map")):
 		bark(Story.other().FILES)
-	elif e.is_action_pressed("g_map") and place.key in Atlas.NOTES:
+	elif e.is_action_pressed("g_map") and not Atlas.notes(place.key).is_empty():
 		_map()
 	elif e.is_action_pressed("g_bag"):
 		play(Loot.Pockets.new())
@@ -1271,11 +1348,15 @@ func _unhandled_input(e: InputEvent) -> void:
 	elif e.is_action_pressed("g_photo") and G.has("camera"):
 		photo()
 	elif e.is_action_pressed("g_near") or (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_WHEEL_UP):
-		stage.want_zoom = clampf(stage.want_zoom * 0.88, 6.0, 22.0)
+		_look_from(0.88)
 	elif e.is_action_pressed("g_farther") or (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_WHEEL_DOWN):
-		stage.want_zoom = clampf(stage.want_zoom * 1.14, 6.0, 22.0)
+		_look_from(1.14)
 	elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT and locker == "":
 		_click(e.position)
+
+
+var _led := false # still held down, on open ground: he follows the pointer
+var _led_at := 0
 
 
 func _click(at: Vector2) -> void:
@@ -1291,6 +1372,8 @@ func _click(at: Vector2) -> void:
 			best = id
 	var to: Vector3 = place.things[best].at if best != "" else stage.to_ground(at)
 	route_use = best
+	_led = best == ""
+	_led_at = Time.get_ticks_msec() + 200
 	if best != "" and _in_reach(best) < 90.0:
 		route = PackedVector3Array()
 		return

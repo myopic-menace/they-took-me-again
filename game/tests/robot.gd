@@ -58,6 +58,8 @@ func _ready() -> void:
 			Settings.level = int(a.get_slice("=", 1))
 		if a == "--daily": # weeks of the calendar, and everything only he would do
 			_daily.call_deferred()
+		if a.begins_with("--extra="): # the test in one file of extras/
+			_extra.call_deferred(a.get_slice("=", 1))
 		if a == "--petty": # the Sheriff's drawer
 			_petty.call_deferred()
 		if a == "--chairs": # every stakeout
@@ -628,6 +630,15 @@ func _daily() -> void:
 		for i in Ways.SAW.get(k, []).size() * 40: Ways.aside(g.story, "tip", i)
 		if int(G.looked.get("saw_" + k, 0)) != Ways.SAW.get(k, []).size(): fail("he didn't see it all: " + k)
 	print("%d ways to close a case" % closed)
+	print("ROBOT DONE")
+	Game.leave()
+
+
+## The test one feature brought along with it.
+func _extra(which: String) -> void:
+	set_process(false)
+	while g.busy > 0 or g.place == null: await get_tree().process_frame
+	await load("res://extras/%s.gd" % which).call("robot", g)
 	print("ROBOT DONE")
 	Game.leave()
 

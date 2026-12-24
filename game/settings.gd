@@ -2,6 +2,7 @@ extends Node
 ## Choices the player makes about the game itself, kept between runs.
 signal changed
 const PATH := "user://settings.cfg"
+const KEPT := ["music", "sound", "pixels", "outlines", "level", "full", "claus", "decaf", "decaf_hard", "title", "speed", "reading", "run_on", "rumble", "near"]
 var music := 0.6
 var sound := 0.8
 var pixels := 2 # screen dots to one drawn dot, on an 800 line screen
@@ -13,6 +14,10 @@ var easy: bool: # the gentlest
 	get: return level == 0
 var full := true
 var speed := 0 # pictures a second, at most. 0 is as many as it can. Fewer is kinder to a battery.
+var reading := 1 # how fast people talk: 0 unhurried, 1 as they do, 2 quick, 3 all at once
+var run_on := false # one press and he keeps running, till he stops
+var rumble := true
+var near := 1.0 # how much closer or farther than usual he likes to look
 var decaf := 0 # the best Long Morning
 var decaf_hard := 1
 var title := 0 # which title painting is next
@@ -22,7 +27,7 @@ var claus := false # The Claus File is finished, and there is a hat in it
 func _ready() -> void:
 	var f := ConfigFile.new()
 	if f.load(PATH) == OK:
-		for k: String in ["music", "sound", "pixels", "outlines", "level", "full", "claus", "decaf", "decaf_hard", "title", "speed"]:
+		for k: String in KEPT:
 			set(k, f.get_value("game", k, get(k)))
 		if not f.has_section_key("game", "level") and f.get_value("game", "easy", false): level = 0 # it used to be on or off
 	level = clampi(level, 0, LEVELS.size() - 1)
@@ -39,7 +44,7 @@ func by(gentle: float, regular: float) -> float:
 
 func save() -> void:
 	var f := ConfigFile.new()
-	for k: String in ["music", "sound", "pixels", "outlines", "level", "full", "claus", "decaf", "decaf_hard", "title", "speed"]:
+	for k: String in KEPT:
 		f.set_value("game", k, get(k))
 	f.save(PATH)
 	apply()
