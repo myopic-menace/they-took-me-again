@@ -599,7 +599,7 @@ static func farm(p: Place) -> void:
 	p.put("tree", 2.0, 46.0, 0, {"n": 1})
 	for i in 14:
 		p.put("tree" if i % 3 else "pine", 3.0 + i * 4.6, 47.5 + (i % 3) * 1.4, 0, {"n": i % 6})
-	for q: Vector2 in [Vector2(2, 3), Vector2(20.5, 3.0), Vector2(24, 14), Vector2(28.0, 17), Vector2(2.0, 20)]:
+	for q: Vector2 in [Vector2(2, 3), Vector2(20.5, 3.0), Vector2(24, 14), Vector2(30.6, 20.4), Vector2(2.0, 20)]:
 		p.put("tree", q.x, q.y, 0, {"n": int(q.x) % 5, "s": 1.1})
 	p.spots = {"arrive": Vector3(62.0, 0, 41.5), "gus": Vector3(18.6, 0, 26.0), "stack": Vector3(24.0, 0, 29.6), "circle": Vector3(43.5, 0, 13.5), "maze": Vector3(34.0, 0, 38.6), "barn": Vector3(11.0, 0, 12.8), "field": Vector3(9.0, 0, 32.0)}
 

@@ -226,7 +226,7 @@ static func crowd(p: Place, war := false) -> void:
 static func people(p: Place) -> void:
 	if p.key == REALM and G.step_id != "bd_battle": crowd(p)
 	elif p.key == "pudding" and (box().get("open", false) or Extras.box("bots").get("open", false) or Extras.box("littletown").get("open", false) or Extras.box("swapmeet").get("open", false) or Extras.box("lockedroom").get("open", false) or Extras.box("quiznight").get("open", false) or Extras.box("derby").get("open", false) or Extras.box("murder").get("open", false)) and G.hero == "Norb" and G.special == "" and not p.things.has("bd_van"):
-		p.put("bd_van", 112.6, 37.0, 90, {}, u("bd_van", "Kiran's van", "", {"reach": 2.6}))
+		p.put("bd_van", 117.6, 37.0, 90, {}, u("bd_van", "Kiran's van", "", {"reach": 2.6}))
 		p._mark_paths()
 
 

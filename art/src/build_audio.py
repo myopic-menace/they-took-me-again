@@ -607,6 +607,42 @@ def fair():
     t.save('fair', 0.4, 0.16)
 
 
+def lanes():
+    # a bowling alley's own cassette, 1989: hair spray, a keytar, and somebody's older brother on drums
+    t = Tune(64, 112)
+    for i, (b, c) in enumerate([('F2', 'F3+A3+C4+E4'), ('G2', 'F3+B3+D4'), ('E2', 'G3+B3+D4'), ('A2', 'E3+A3+C4')] * 2 + [('D2', 'F3+A3+C4'), ('G2', 'F3+B3+D4'), ('C2', 'E3+G3+B3'), ('A2', 'G3+C#4+E4')] * 2):
+        k = i * 4
+        lo = midi(b)
+        for q, d in ((0, 0), (.5, 12), (1.5, 0), (2, 12), (2.5, 0), (3, 7), (3.5, 12)):
+            t.add(bass(hz(lo + d), .22), k + q, .42)
+        t.line(ep, f'{c}:1.5 {c}:1 -:.5 {c}:1', .085, k, .3)
+        t.line(pad, f'{c}:3.6', .02, k, -.35)
+    t.line(organ, 'C5:1.5 A4:.5 C5:1 E5:1 D5:2 B4:1 -:1 B4:1.5 G4:.5 B4:1 D5:1 C5:3 -:1 C5:.5 C5:.5 A4:.5 C5:.5 E5:1 F5:1 G5:1.5 F5:.5 D5:2 E5:1 D5:.5 B4:.5 G4:1 B4:1 C5:.5 B4:.5 A4:2 -:1 '
+                  'F5:1.5 E5:.5 D5:1 C5:1 D5:1 F5:.5 D5:.5 B4:2 E5:1.5 D5:.5 C5:1 B4:1 C#5:1 E5:1 G5:2 F5:.5 F5:.5 E5:.5 F5:.5 A5:2 G5:1 F5:.5 G5:.5 D5:2 E5:1.5 G5:.5 E5:2 C#5:1 E5:1 A4:2', .075, 0, -.15)
+    t.line(chip, '-:14 E5:.25 G5:.25 A5:.25 C6:.25 A5:1 -:15 A5:.25 G5:.25 E5:.25 C5:.25 A4:1 -:14 B5:.25 G5:.25 E5:.25 D5:.25 C5:1 -:15', .018, 0, .45)
+    t.beat_(kick, 'x--xx---', .5, .5)
+    t.beat_(snare, '--x---x-', .5, .3)
+    t.beat_(hat, 'xxxxxxxX', .5, .1, .35)
+    t.save('lanes', .3, .15)
+
+
+def cozy():
+    # a small room with the lamps on. Everybody in it knows something
+    t = Tune(64, 92)
+    ch = ['C3+E3+G3+B3', 'E3+G3+A3+C4', 'F3+A3+C4+E4', 'F3+G3+B3+D4', 'E3+G3+B3+D4', 'E3+G3+A3+C#4', 'F3+A3+C4+D4', 'F3+G3+B3+D4',
+          'F3+A3+C4+E4', 'F#3+A3+C4+D#4', 'E3+G3+B3+C4', 'E3+G3+A3+C#4', 'F3+A3+C4+D4', 'F3+G3+B3+D4', 'C3+E3+G3+A3', 'F3+G3+B3+D4']
+    lo = ['C2 E2 G2 B2', 'A2 G2 E2 C2', 'D2 F2 A2 F2', 'G2 F2 D2 B1', 'E2 G2 B2 G2', 'A2 E2 C#2 E2', 'D2 F2 A2 C3', 'B2 A2 G2 G1',
+          'F2 A2 C3 A2', 'F#2 A2 C3 A2', 'G2 E2 C2 E2', 'A2 G2 E2 C#2', 'D2 E2 F2 A2', 'G2 F2 E2 D2', 'C2 G2 E2 C2', 'G2 A2 B2 G2']
+    for i in range(16):
+        t.line(pizz, ' '.join(f'{x}:1' for x in lo[i].split()), .4, i * 4)
+        t.line(ep, f'-:1 {ch[i]}:.5 -:1 {ch[i]}:1 -:.5' if i % 2 else f'{ch[i]}:1.5 -:1 {ch[i]}:.5 -:1', .06, i * 4, .3, swing=.12)
+    t.line(reed, '-:1 G4:.5 A4:.5 B4:1 D5:1 C5:1.5 A4:.5 E4:2 -:1 F4:.5 G4:.5 A4:1 C5:1 B4:1.5 G4:.5 D4:2 -:1 E4:.5 G4:.5 B4:1 E5:1 D5:.5 C#5:.5 A4:1 G4:2 F4:1 A4:.5 C5:.5 D5:2 B4:1 A4:1 G4:2', .06, 0, -.25, swing=.12)
+    t.line(mar, 'C5:.5 E5:.5 A5:1 G5:.5 E5:.5 C5:1 D#5:1 F#5:.5 A5:.5 C6:2 B5:.5 G5:.5 E5:1 G5:2 E5:.5 C#5:.5 A4:1 C#5:1 E5:1 F5:1 D5:.5 A4:.5 F4:2 G4:.5 B4:.5 D5:1 F5:2 E5:1 G5:1 C5:2 -:1 B4:1 D5:1 -:1', .17, 32, -.2, swing=.12)
+    t.beat_(brush, 'x-x-', 1, .1, .2)
+    t.beat_(brush, '-x-x', 1, .2, .2)
+    t.save('cozy', .35, .13)
+
+
 # ------------------------------------------------------------ the sounds
 
 def sweep(a, b, s, curve=1.0):
@@ -1105,6 +1141,20 @@ def floors():
         put('sounds', k, x)
 
 
+def two_more():
+    """The bell between rounds of an argument, and a horn for a raid."""
+    x = bell(hz('E5'), 1) + .6 * bell(hz('B5'), 1)
+    put('sounds', 'bell', .8 * x / np.abs(x).max())
+    n = int(1.5 * R)
+    x = np.zeros(n)
+    for f, at, s in (('A2', 0, .35), ('E3', .38, .9)):
+        for d in (1, 1.006, .5):
+            h = brass(hz(f) * d, s)[:n - int(at * R)]
+            x[int(at * R):int(at * R) + len(h)] += h * (.5 if d == .5 else 1)
+    x = low(x, 2200)
+    put('sounds', 'horn', .8 * x / np.abs(x).max())
+
+
 def places():
     """The sound of nobody saying anything, one for each kind of place. They go round and round."""
     def ring(x, over=1.0):  # the end melts into the beginning
@@ -1151,7 +1201,7 @@ def places():
         put('sounds', k, np.tanh(x))
 
 
-ALL = [title, town, night, basement, farm, ship, homeworld, tense, audit, moon, mall, hill, lake, under, dream, school, plant, lint, noir, sim, airport, decaf, quest, heist, tuesday, ohio, court, carol, silent, sounds, floors, places]
+ALL = [title, town, night, basement, farm, ship, homeworld, tense, audit, moon, mall, hill, lake, under, fair, lanes, cozy, dream, school, plant, lint, noir, sim, airport, decaf, quest, heist, tuesday, ohio, court, carol, silent, sounds, floors, two_more, places]
 if __name__ == '__main__':
     want = sys.argv[1:]
     for f in ALL:
