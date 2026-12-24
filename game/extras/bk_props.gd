@@ -83,6 +83,10 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			if kind == "bk_way":
 				m.bar(v(-1.46, 1.1, 0), v(-0.35, 0.05, 0.25), 0.05, WOOD, 1, 0, 6)
 				m.box(v(1.46, 1.34, 0.11), v(0.7, 0.3, 0.03), WOOD, 1).say(v(1.46, 1.34, 0.135), v(0, 0, 0), "TRAIL. PROBABLY", 0.09, WHITE, "hand")
+		"bk_board":
+			m.size = v(0, 0, 0)
+			for x: float in [-0.52, 0.52]: m.bar(v(x, 0, 0), v(x, 2.12, 0), 0.05, DARK, 1, 0, 6)
+			m.box(v(0, 1.5, 0), v(1.0, 1.1, 0.06), WOOD, 1).gable(v(0, 2.08, 0), v(1.3, 0.22, 0.4), DARK)
 		"bk_parks":
 			m.size = v(2.2, 2.0, 0.3)
 			for x: float in [-0.95, 0.95]: m.bar(v(x, 0, 0), v(x, 2.0, 0), 0.08, DARK, 1, 0, 7)

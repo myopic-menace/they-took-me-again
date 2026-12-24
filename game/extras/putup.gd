@@ -5,17 +5,7 @@ extends RefCounted
 
 ## id: {"step": the first step of the story it's up for, "from" and "till": the hours it's up}
 const WHEN := {
-	"photo-silo": {"step": "circle"},
-	"photo-track": {"step": "beds", "from": 5.0, "till": 12.0},
-	"mag-postmark": {"step": "beds"},
-	"mag-mossback": {"step": "beds"},
-	"poster-pot-luck": {"step": "beds"},
-	"poster-big-ears": {"step": "board"},
-	"poster-tight-line": {"step": "board"},
-	"poster-tape-delay": {"step": "board"},
-	"ad-goose-works": {"step": "circle", "from": 17.0, "till": 6.0},
 	"poster-pin-drop": {"step": "circle", "from": 17.0, "till": 6.0},
-	"mag-nerve": {"step": "board", "from": 20.5, "till": 6.0},
 	"poster-lawn": {"step": "circle", "from": 20.5, "till": 6.0},
 	"ad-hush-cases": {"step": "board", "from": 20.5, "till": 6.0},
 }

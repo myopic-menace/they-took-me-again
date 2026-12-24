@@ -118,7 +118,7 @@ static func build(p: Place) -> void:
 			if k == 2: p.ground(x, z, 1, 1, FLOOR, 6)
 			elif k == 3: p.ground(x, z, 1, 1, MUD, 12)
 			elif k == 4: p.ground(x, z, 1, 1, Places.ROAD, 7)
-			if k == 0 or k == 3: p.block(Vector3(x + 0.5, 0, z + 0.5), Vector3(0.98, 1, 0.98), 0.0, _over(p, x, z) if k == 3 else null)
+			if k == 0 or k == 3 and over(x, z) == "": p.block(Vector3(x + 0.5, 0, z + 0.5), Vector3(0.98, 1, 0.98))
 
 	_shade(p, kind)
 	_grow(p, kind, rng)
@@ -127,24 +127,23 @@ static func build(p: Place) -> void:
 	for q: Array in lines[0]: p.ground(floori(q[0].x), clampi(floori(q[0].y), 0, D - 1), 1, 1, FLOOR, 12) # so no tree's put across the way in
 
 
-## Whoever holds this bit of water back: nobody, unless something can be put over it.
-static var plank: Node
-static var arm: Node
+## The two ways over the water: under the bridge, and where the plank goes. They're clear here, and back.gd shuts them
+## till he's paid, or pushed.
+static func over(x: int, z: int) -> String:
+	if absf(x + 0.5 - BRIDGE[0]) < 4.2 and absf(z + 0.5 - BRIDGE[1]) < 1.0: return "arm"
+	if absf(x + 0.5 - CREEK_AT[0]) < 0.6 and absf(z + 0.5 - CREEK_AT[1]) < 4.0: return "plank"
+	return ""
 
-static func _over(p: Place, x: int, z: int) -> Node:
-	if absf(x + 0.5 - BRIDGE[0]) < 4.2 and absf(z + 0.5 - BRIDGE[1]) < 1.0:
-		if p.get_node_or_null("arm") == null:
-			arm = Node.new()
-			arm.name = "arm"
-			p.add_child(arm)
-		return arm
-	if absf(x + 0.5 - CREEK_AT[0]) < 0.6 and absf(z + 0.5 - CREEK_AT[1]) < 4.0:
-		if p.get_node_or_null("plank") == null:
-			plank = Node.new()
-			plank.name = "plank"
-			p.add_child(plank)
-		return plank
-	return null
+
+## Whoever holds that bit of water back, till it's let go of.
+static func shut(p: Place, which: String) -> void:
+	if p.has_node(which): return
+	var n := Node.new()
+	n.name = which
+	p.add_child(n)
+	for z in D:
+		for x in W:
+			if over(x, z) == which and p._ground_c[z * W + x] == MUD: p.block(Vector3(x + 0.5, 0, z + 0.5), Vector3(0.98, 1, 0.98), 0.0, n)
 
 
 ## He can see two steps in among the trees, and no further.
@@ -271,3 +270,8 @@ static func _things(p: Place) -> void:
 	p.put("stumpseat", 93.8, 20.6)
 	p.put("lawnchair", 47.6, 33.0, 0, {"c": "d8a03a"}, u("bk_lawn", "A lawn chair", ["It's facing the creek. There's a sign on the back. \"LIFEGUARD\". The water's eight inches DEEP.", "I sat in it for a minute. I didn't see anybody drown. I'm GOOD at this."]))
 	p.put("hydrant", 58.2, 76.8, 0, {}, u("bk_hydrant", "A fire hydrant", ["It's a fire hydrant. There's no pipe. There's no STREET. There's a dog bowl.", "The bowl's been filled. Today. So there's a dog who KNOWS about this, and he hasn't told ANYBODY."]))
+	for id: String in Prints.LIST: # on boards, which he can see past
+		var q: Array = Prints.LIST[id]
+		if q[1] != p.key: continue
+		p.edges[Vector3i(q[3], q[4], 0)] = {"kind": "window", "house": ""}
+		p.put("bk_board", q[3] + 0.5, q[4], 0, {}, {"free": true})
