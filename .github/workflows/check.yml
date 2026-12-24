@@ -40,16 +40,31 @@ jobs:
         run: |
           timeout 200 godot --headless --path game -s res://tests/reach.gd 2>&1 | tee reach.log
           grep -q "REACH PASSED" reach.log
+      - name: The weather stays out of every house
+        run: |
+          HOME=$(mktemp -d) timeout 300 godot --headless --fixed-fps 30 --path game res://tests/shelter.tscn > shelter.log 2>&1 || true
+          grep "SHELTER\|FAILED" shelter.log
+          grep -q "SHELTER OK" shelter.log && ! grep -q "SCRIPT ERROR" shelter.log
       - name: Nobody only says "..."
         run: |
           for p in 0 1 2 3; do HOME=$(mktemp -d) timeout 300 godot --headless --fixed-fps 30 --path game res://tests/mute.tscn -- --part=$p > mute$p.log 2>&1 & done
           wait
           grep -h "MUTE" mute*.log
           [ "$(cat mute*.log | grep -c '^MUTED$')" = 4 ] && ! grep -q "^MUTE " mute*.log
+      - name: Nothing ignores the button
+        run: |
+          for p in 0 1 2 3; do HOME=$(mktemp -d) timeout 600 godot --headless --fixed-fps 30 --path game res://tests/silent.tscn -- --part=$p --quick > silent$p.log 2>&1 & done
+          wait
+          grep -h "SILENT\|HIDDEN" silent*.log
+          [ "$(cat silent*.log | grep -c '^SILENT$')" = 4 ] && ! grep -q "SCRIPT ERROR" silent*.log
       - name: A spoiled save comes back
         run: |
           HOME=$(mktemp -d) timeout 100 godot --headless --path game -s res://tests/saves.gd 2>&1 | tee saves.log
           grep -q "SAVES PASSED" saves.log
+      - name: Nothing from one game turns up in another
+        run: |
+          HOME=$(mktemp -d) timeout 280 godot --headless --fixed-fps 30 --path game res://tests/leaks.tscn 2>&1 | tee leaks.log
+          grep -q "LEAKS: none" leaks.log && ! grep -q "SCRIPT ERROR" leaks.log
       - name: Try the installer
         run: |
           export HOME=$(mktemp -d)

@@ -44,7 +44,7 @@ const TOWN := [
 			{"at": "stevebox", "hint": "Thirty four hats have to be delivered somewhere. Check Regular Steve's mailbox.", "talk": [["Norb", "\"ONE FEDORA, FOR HUMAN HEAD. DELIVER TO: ALL RESIDENTS.\" ALL residents?"], ["Norb", "Sent by Circuit Barn. Kiran. You sold me out. You sold my SILHOUETTE."]]}],
 		"at": "@Kiran", "hint": "Have it out with Kiran at Circuit Barn.", "talk": [["Norb", "Thirty four fedoras, Kiran."], ["Kiran", "I thought it was a trilby."], ["Norb", "MINE'S a trilby. YOURS are fedoras."]],
 		"q": ["You want to steal my identity", "Everybody in town is getting one", "Hats are an investment"], "right": 1,
-		"wrong": ["Norbert, your identity smells of soup.", "", "Not these hats."],
+		"wrong": ["Norbert, your identity's been overdue since 1998.", "", "Not these hats."],
 		"after": [["Kiran", "Yeah. Everybody. It's a... theme."], ["Norb", "A theme for WHAT?"], ["Kiran", "For a Tuesday."], ["Norb", "They're all going to dress as ME. The whole town. And then what? They replace me? They sit in my CHAIR?"], ["Kiran", "Nobody wants to sit in your chair, man."]],
 		"truth": "The whole town bought fedoras. Nobody will say why. Everybody giggles.", "end": "Thirty four fedoras, one for every resident. The slip says: \"FOR THE BIG MOMENT. N.P. MUST NOT KNOW.\""},
 
@@ -379,9 +379,9 @@ const TOWN := [
 		"after": [["Norb", "I signed a form, Dot."], ["Dot", "That good, huh?"], ["Norb", "Four out of four."], ["Dot", "Well. They're on the house today. You look like a man who's seen something."], ["Norb", "I've seen a CARDIGAN, Dot. That's all I can say."]],
 		"truth": "I know what's in the tenders. I've got nine hundred files, and that's the only page I've ever left blank. Some things, people need to believe in. Also, they never got shorter. I got bigger. I don't want to talk about it.", "end": "It was on the order board. \"ONE TENDER. SIX FEET LONG. TUESDAY. N.P.\" Who eats a SIX FOOT TENDER? Besides me."},
 
-	{"id": "smallhat", "from": 3, "gift": "thimble", "title": "The Small Hat", "lead": "It was on the hook. It's ALWAYS on the hook. Now there's just a hook, and a smell. A CLEAN smell.",
+	{"id": "smallhat", "from": 3, "gift": "thimble", "title": "The Small Hat", "lead": "It was on the hook. It's ALWAYS on the hook. Now there's just a hook, and a smell. LAVENDER.",
 		"stops": [
-			{"at": "laundry", "place": "basement", "hint": "Something smells of lavender. The laundry basket, by the washer.", "talk": [["Norb", "It's a note. \"NORBERT. I washed your hat. It stood up by itself. Love, Mom.\""], ["Norb", "She WASHED it. You don't WASH a fedora. You AIR it. Once a DECADE. There's NINE YEARS of thinking in that hat."]]},
+			{"at": "laundry", "place": "basement", "hint": "Something smells of lavender. The laundry basket, by the washer.", "talk": [["Norb", "It's a note. \"NORBERT. I washed your hat, for a surprise. Love, Mom.\""], ["Norb", "She WASHED it. You don't WASH a hat. You BRUSH it. On Sundays. With the NAP. There's NINE YEARS of thinking in that hat."]]},
 			{"at": "washer", "place": "basement", "hint": "It's still in there. The washing machine.", "talk": [["Norb", "\"DO NOT CLIMB IN.\" I'm not climbing. I'm LEANING."], ["Norb", "I can see it. It's right at the back. It looks... far AWAY. It looks... SMALL."], ["Norb", "I'll just lean a bit more. It's fine. I've got excellent..."], [null, "meow"], ["Norb", "Biscuits. No. Biscuits, that's the DIAL. Don't SIT on the..."], [null, "splash"]], "story": "lt_town"}],
 		"at": "@Mom", "hint": "Mom's got a sock in her hand. ONE sock. She'll be in the kitchen.", "talk": [["Mom", "That's another odd one. Where do they all GO, Norbert?"], ["Norb", "..."]],
 		"q": ["\"The dryer eats them.\"", "\"They're waiting for somebody.\"", "\"It's the GOVERNMENT.\""], "right": 1,
@@ -883,8 +883,6 @@ static func could(id: String) -> bool:
 	var c := find(id)
 	if id == "last":
 		return true
-	if Sandbox.on() and nth(id) >= 0: # those are for the story
-		return false
 	if c.get("needs", []).any(func(k: String) -> bool: return int(G.cases.get(k, 0)) >= 0):
 		return false
 	return Game.me.story.at_least(c.since) if c.has("since") else G.chapter >= int(c.get("from", 1))

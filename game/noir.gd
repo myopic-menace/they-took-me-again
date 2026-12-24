@@ -286,7 +286,7 @@ func _lineup() -> void:
 			g.place.things["@" + ME].reach = 0.0
 			me.scale.z *= 0.03
 			await g.wait(1.6)],
-		["Norb", "Look at him. LOOK at him. Shifty. Sweaty. There's ranch on his LAPEL. He's got crumbs in his..."], ["Norb", "..."], ["Norb", "He's doing everything I'm doing."], ["Sheriff Buckley", "That's the mirror, Norbert."], ["Norb", "..."],
+		["Norb", "Look at him. LOOK at him. Shifty. Narrow brim. He's taking NOTES. He's got crumbs in his..."], ["Norb", "..."], ["Norb", "He's doing everything I'm doing."], ["Sheriff Buckley", "That's the mirror, Norbert."], ["Norb", "..."],
 		[ME, "And then it hit me. Like a tender, in the dark."], ["Norb", "It was ME. It was me the WHOLE TIME. I ate it. In the dark. I didn't even TASTE it. I've been following myself around in the RAIN."],
 		[func() -> void:
 			g.norb.pose = "cower"

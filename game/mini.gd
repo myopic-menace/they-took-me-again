@@ -285,7 +285,7 @@ class Eyes extends Mini:
 			gaze = (gaze + e.relative * 0.7).limit_length(260.0)
 
 	func _draw() -> void:
-		frame("EXPERIMENT 1: MAKE EYE CONTACT", "%s: keep looking. Do not look at %s." % [Controls.key("move"), PULLS[word]])
+		frame("EXPERIMENT 1: MAKE EYE CONTACT", "%s: hold the ring on his eyes. Do not look at %s." % [Controls.key("move"), PULLS[word]])
 		var c := area.get_center() + Vector2(0, -14)
 		var skin := Color("a48cc4")
 		var body := PackedVector2Array()

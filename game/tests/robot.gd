@@ -151,6 +151,7 @@ func _opening() -> void:
 	var s := g.story
 	if not Pace.new_game(): fail("this isn't a new game")
 	G.flags["files"] = true
+	await _trash()
 	var most := 0
 	for i in s.steps.size():
 		if s.steps[i].has("aside") or s.steps[i].get("hero", "Norb") != "Norb": continue
@@ -178,6 +179,24 @@ func _opening() -> void:
 	print("%d cases, %d at once at most" % [n + 1, most])
 	print("ROBOT DONE")
 	Game.leave()
+
+
+## The very first chore, during the very first case: with Mom's chart read, whichever can he's at, followed or not.
+func _trash() -> void:
+	var was := [G.cases.duplicate(), G.follow, G.points, G.looked.duplicate()]
+	G.flags["files"] = true
+	g.story.now = g.story.steps[g.story.index("pie")]
+	G.looked["chart"] = true
+	await g.go("pudding", "porch")
+	for can: String in ["normbin", "x_bin_67_334"]:
+		for follow: String in ["pie", "c_trash"]:
+			G.cases.erase("c_trash")
+			G.follow = follow
+			if g.story.verb(can) != "Take the trash out": fail("%s says %s, following %s" % [can, g.story.verb(can), follow])
+			await g.story._use(can)
+			if int(G.cases.get("c_trash", 0)) != -1: fail("the trash is still there: %s, following %s" % [can, follow])
+			if follow == "pie" and G.follow != "pie": fail("the trash made him forget the pie")
+	G.cases = was[0]; G.follow = was[1]; G.points = was[2]; G.looked = was[3]
 
 
 func _fresh() -> Array:
@@ -232,7 +251,7 @@ func _sweep(share: String) -> void:
 		g.guards.clear()
 		if G.hero == "Norb" and s.place in ["ship", "bunker", "audit"]:
 			await g.go(s.place, s.get("spot", s.get("back", g.get_place(s.place).spots.keys()[0])))
-		if i % int(share.get_slice("/", 1)) == int(share.get_slice("/", 0)) - 1 and s.id != "pie" and G.hero == "Norb" and g.story.cases_open() and not s.has("aside"):
+		if i % int(share.get_slice("/", 1)) == int(share.get_slice("/", 0)) - 1 and G.hero == "Norb" and g.story.cases_open() and not s.has("aside"):
 			var ways := {}
 			var by := {} # the place: [case, which stop]
 			for c: Dictionary in Cases.LIST + Chores.LIST:
@@ -405,12 +424,6 @@ func _monkey(which: int) -> void:
 	set_process(false)
 	while g.busy > 0 or g.norb == null or g.story._busy_enter: await get_tree().process_frame
 	seed(which)
-	if "--just-a-town" in OS.get_cmdline_user_args(): # the sandbox, instead of the story
-		g.story.tell("sandbox")
-		G.wipe()
-		Sandbox.begin({"strange": which % 5, "nosy": which % 5, "unlucky": which % 5, "long": 1, "plans": true, "town": 100 + which})
-		g.begin()
-		while g.busy > 0 or g.story._busy_enter or Sandbox.num("day") == 0: await get_tree().process_frame
 	var at := "" # --at=up_town: a cat with money, that's let loose there, and keeps being put back. --at=here: wherever it is
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--at="): at = a.get_slice("=", 1)

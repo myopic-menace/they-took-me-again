@@ -96,6 +96,8 @@ func _ready() -> void:
 	await hinted()
 	await small_games()
 	await sneaking()
+	await photos()
+	await bus()
 	await saving()
 	await several()
 	await game_night()
@@ -645,6 +647,43 @@ func small_games() -> void:
 	check(score[0] >= 0.5, "three frames of bowling finish, score %s" % score[0])
 
 
+## What counts is what he was told to try: any of the gnomes, and the pond from any side of it.
+func photos() -> void:
+	await jump("photos")
+	var there := func(at: Vector3) -> void:
+		g.norb.position = g.place.nearest_free(at)
+		await frames(4)
+		g.photo()
+		await frames(6)
+		await read_on()
+		for i in 600:
+			if g.busy == 0: break
+			await frames(1)
+	await there.call(g.place.things["gnome8"].at)
+	check(G.photos == ["gnome0"], "the farthest gnome is as odd as the first: %s" % [G.photos])
+	await there.call(Vector3(39.0, 0, 51.5))
+	check("duckpond" in G.photos, "the pond counts from the far side")
+	check("mailbox" in g.story.still_odd() and "pond" not in g.story.still_odd(), "a wrong one says what's left to try")
+
+
+## The bus says which stop he wants, and starts there.
+func bus() -> void:
+	await jump("bowl")
+	for q: Array in [["hill", "WPUD Hill"], ["lake", "Lake Disappointment"], ["mall", "Pudding Plaza"]]:
+		for c: Dictionary in Cases.LIST:
+			if Cases.could(c.id) and Cases.next(c.id).get("place", "") == q[0]: Track.pick(c.id)
+		g.story._bus()
+		for i in 40:
+			if g.ui._asking: break
+			await press(JOY_BUTTON_A)
+			await frames(4)
+		var there: String = g.ui._options[g.ui._choice] if g.ui._asking else ""
+		check(there.begins_with(q[1]) and "tracking" in there, "the bus points out the stop for %s: %s" % [G.follow, there])
+		g.ui._pick(g.ui._options.size() - 1)
+		await frames(10)
+	Track.pick(Track.STORY)
+
+
 func sneaking() -> void:
 	await jump("sneak1")
 	check(g.guards.size() == 2, "guards are on duty")
@@ -782,15 +821,16 @@ func several() -> void:
 	check(page() is Game.TitlePage and Saves.last() == 1 and G.saved().step_id == his, "backing out of a new game leaves his alone")
 	await pick("More to play")
 	check(page().rows.size() == 3 + Extras.modes(g).size(), "the modes are behind one row")
-	await pick("The Long Sit")
-	check(G.special == "endless" and page().head == "THE LONG SIT", "the first time, a mode opens straight away")
+	check(page().rows.all(func(q: Array) -> bool: return q[0] not in ["Just A Town", "The Long Sit"]), "without the two that have gone")
+	await pick("The Long Morning")
+	check(page().head == "THE LONG MORNING", "the first time, a mode opens straight away")
 	await pick("Not now")
 	check(G.special == "" and page().head == "MORE TO PLAY" and G.path == G.PATH, "and back")
-	Saves.scored("endless", 3)
-	await pick("The Long Sit")
+	Saves.scored("decaf", 3)
+	await pick("The Long Morning")
 	check(page().rows.size() == 3, "then it has a list, too")
 	await pick("Start a new one")
-	check(page().head == "THE LONG SIT" and G.path == Saves.file("endless", 2), "and a second save")
+	check(page().head == "THE LONG MORNING" and Saves.at("decaf") == 2, "and a second save")
 	await pick("Not now")
 	await press(JOY_BUTTON_B)
 	await frames(4)
@@ -798,7 +838,22 @@ func several() -> void:
 	await frames(90)
 	await read_on()
 	check(g.playing and G.path == G.PATH and G.special == "", "and the story carries on")
-	Saves.drop("endless", 1)
+	Settings.level = 2
+	Saves.keep(g)
+	Settings.level = 0 # somebody else had a go, and liked it gentler
+	Saves.wear(g)
+	check(Settings.level == 2, "how hard it is belongs to the save")
+	Settings.level = 1
+	Saves.keep(g)
+	g._whose.call_deferred(1)
+	await frames(6)
+	check(page() is Saves.NameIt, "a second new game asks whose it is")
+	await press(JOY_BUTTON_B)
+	await frames(4)
+	page().queue_free()
+	await frames(4)
+	check(Saves.called("story", 1) == "BA", "and takes no for an answer")
+	Saves.drop("decaf", 1)
 	Saves.drop("story", 1)
 
 

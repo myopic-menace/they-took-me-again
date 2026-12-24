@@ -334,7 +334,7 @@ func steps() -> Array:
 			"locker2": func() -> void: g.bark("Somebody's lunch. ...No. It wasn't lunch. It's ALWAYS lunch. But it wasn't."),
 			"locker3": func() -> void: g.bark("\"HANG IN THERE.\" I'm TRYING."),
 			"locker4": func() -> void: g.bark("An empty hook. That's exactly what my HEAD feels like."),
-			"locker5": func() -> void: g.bark("Deodorant. ...Is somebody trying to TELL me something?"),
+			"locker5": func() -> void: g.bark("A comb. ...No. I've got a HAT."),
 			"@Plorb": func() -> void:
 				if not G.did("ex_umb"):
 					if trick >= 0: await talk([["Plorb", "The umbrella. It is in the first one. You are doing so well."]])
