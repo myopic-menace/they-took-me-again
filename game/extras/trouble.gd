@@ -51,7 +51,7 @@ const PAPER := [
 	["Kiran", "flyers", "Dude, no! It's four hundred FLYERS!", "\"SALE. SOME THINGS. SOME MONEY.\" That's good WRITING.", "Thanks, man. It's fine. That's, like, how they're meant to work."],
 	["Desmond", "the guest book", "The guest book! That\'s everybody who\'s ever PANICKED here!", "\"J. Smith.\" \"J. Smith.\" \"A Smith, J.\" It\'s one GUY.", "There\'s one missing. It\'s the one I\'d have liked to be missing."],
 	["Ranger Pip", "the maps", "The trail maps! People will be FOUND!", "It\'s a map of a rock. There\'s an arrow. \"ROCK.\"", "Thank you. Three people have come back already. They\'d been following an ad."],
-	["Ranger Peg", "the fishing permits", "Permits! Nobody move! Especially the FISH!", "There\'s one made out to a FISH.", "All there. The fish\'s has expired. I\'ll have to have a word."],
+	["Ranger Peg", "the fishing permits", "Permits! Nobody move! Especially the FISH!", "There\'s one made out to a FISH.", "All there. The fish\'s permit has expired. I\'ll have to have a word."],
 	["Nan", "the recipe cards", "My recipes! Don\'t let anybody READ them!", "\"Step one. Buy a pie.\" ...Nan. NAN.", "You didn\'t read any, did you, dear? You\'ve got a look on you."],
 	["Gus", "a year\'s milk labels", "Labels.", "\"MILK.\" \"MILK.\" \"MILK.\" \"MILK?\" He wasn\'t SURE about that one.", "Obliged. I\'d have had to guess."]]
 ## What can happen where, and the open stretch that things roll along: [z, how far east it goes].

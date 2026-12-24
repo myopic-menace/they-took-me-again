@@ -31,7 +31,7 @@ static func moon(p: Place) -> void:
 	p.put("hatchback", 6.4, 16.6, 90, {"c": "8ac08a"})
 	Places.lampposts(p, 12.6, [4.0, 14.0, 24.4])
 	p.put("bin", 25.6, 14.0, 0, {}, u("moonbin", "Trash can", "Napkins, a juice box, and a ham sandwich from 1969. It's still good. Nothing goes off up here."))
-	p.put("pylon", 30.0, 17.6, 0, {}, u("moonwaysign", "Moonway Services", "A rest stop. The Moon's a REST STOP. A quarter of a million miles of mystery, and it's a place to pee.", {"reach": 1.8}))
+	p.put("pylon", 30.0, 17.6, 0, {}, u("moonwaysign", "Moonway Services", "A rest stop. The Moon's a REST STOP. A quarter of a million miles of mystery, and it's got a VENDING machine.", {"reach": 1.8}))
 	_shop(p)
 	# the pumps
 	for i in 2:

@@ -677,7 +677,9 @@ func _case(k: String) -> void:
 		G.cases[k] = n + 1
 		if n == 0: Pace.look_round(self)
 		if Cases.clues(k).y > 0 and not s.has("beam"):
-			g.ui.toast("%s: %s" % [c.title, Cases.tally(k)], "That's all of them. Time to name names." if n + 1 == c.stops.size() else "", UI.AMBER)
+			var words: Array = [] if s.has("story") else [Clues.line(k, n)] # what a mission's going to tell him, he doesn't know yet
+			if n + 1 == c.stops.size(): words.append("That's all of them. Time to name names.")
+			g.ui.toast("%s: %s" % [c.title, Cases.tally(k)], " ".join(words), UI.AMBER)
 		if s.has("cast"):
 			people(G.place)
 		if s.has("story"): # it is somebody else's turn for a while
@@ -703,6 +705,7 @@ func _case(k: String) -> void:
 	var first := true
 	while true:
 		right = c.right
+		if not first or not Clues.from_memory(k): g.ui.note(Clues.got(k), -1 if first else Clues.tell(k))
 		var i := await g.ask(Ways.options(c)) # and there may be one that only he'd think of
 		right = -1
 		if i >= c.q.size():
@@ -1027,7 +1030,7 @@ func verb(id: String) -> String:
 		"cat", "zcat": return "Pet " + g.place.things[id].name
 		"farmsign": return "Walk to Tillery Farm"
 		"townsign": return "Walk back to town"
-		"busstop": return "Take the Number 9" if at_least("beds") else "Read the timetable"
+		"busstop": return "Take the Number 9" if at_least("beds") else "Read the schedule"
 		"busback": return "Take the bus back to town"
 	if G.hero == "Norb" and Loot.full(g.place, id):
 		return "Go through: " + g.place.things[id].name
@@ -1654,12 +1657,12 @@ func _one() -> Array:
 			g.cam_back(10.0)
 			await g.wait(0.7)
 			await say("Norb", "Another day on the front line. The skies. The birds. The mattress stores. Somebody has to watch ALL of it.")
-			await say("Norb", "From down here. The truth gives me a rash.")
+			await say("Norb", "From down here. You'd be surprised how much you can see from UNDER something.")
 			g.hush()
 			g.loose(),
 		"on": {"pc": func() -> void:
 			await _computer()
-			await g.talk([["Norb", "Nothing. Forty one thousand posts and not one of them says \"you were right, Norbert\"."],
+			await g.talk([["Norb", "Forty one thousand posts on the board. Not one says \"you were right, Norbert\"."],
 				["Norb", "But this one's local. Wanda, at the diner. \"MY PIE IS GONE AGAIN. FORTY BAKED. THIRTY NINE LEFT. EVERY SINGLE NIGHT.\""], ["Norb", "Every single night. That's not hunger. That's a PATTERN."], ["Norb", "I'm opening a file."]])
 			G.flags["files"] = true
 			G.follow = "pie"

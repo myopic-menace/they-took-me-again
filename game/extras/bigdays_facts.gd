@@ -115,7 +115,7 @@ const FACTS := [
 	["tr_lodge", "If you don't know, it's Belgium. If it's a composer, it's Bach. If it's a fish, STAY CALM."],
 	["tr_lodge", "Otters have got a favorite rock. They keep it in an ARMPIT. This one's got a hat instead."],
 	["tr_lodge", "A secret handshake isn't secret if there's a LAMINATED CARD."],
-	["tr_lodge", "Pencils don't have lead in them. They never did. We've been LICKING them for nothing."],
+	["tr_lodge", "Pencils don't have lead in them. Never did. A whole school supply wrongly ACCUSED."],
 	["@Agnes", "Sliced bread's only from 1928, Agnes. You're the best thing since. NEARLY since."],
 	["@Gordy", "The bow tie came from Croatian soldiers, Gordy. That's what \"cravat\" means. You're wearing a small WAR."],
 	["@Reginald", "The top hat caused a riot. 1797. Women fainted. They say. I've never had that, Reginald. I've had COUGHING."],

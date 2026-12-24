@@ -71,7 +71,7 @@ const NEIGHBORS := {
 		["I dropped a battery last week. I still hear it rolling."],
 		["Somebody asked for the manager. I went in the back, took my hat off, and came out again."]],
 	"Wanda": [
-		["Somebody left a set of teeth on table four.", ">What did they ORDER?", "Soup, hon. So that adds up."],
+		["Somebody left a spoon on table four. A wooden one.", ">What did they ORDER?", "Soup, hon. Came prepared."],
 		["You want a refill?", ">I haven't got a drink.", "That's never stopped anybody."],
 		["I had a trucker cry over my mashed potatoes. Big fella.", ">Were they bad?", "They were his mother's, hon. I got the recipe from her."],
 		["#night", "It's all pie and secrets after nine."],
@@ -207,7 +207,7 @@ const NEIGHBORS := {
 		["#rain", "This is our busy season. It's twice as tall in the rain. It's nearly up to my HIP."],
 		["We do a guided walk. It's this bit here. Thank you for coming."]],
 	"Carl": [
-		["Somebody got a hole in one on six. I had to sit him down. He'd never been happy before."],
+		["Somebody got a hole in one on six. I had to sit him down. He kept asking for WITNESSES."],
 		["The clown on nine's not broken. He's just making up his mind."],
 		["#rain", "We stay open in the rain. Hole three gets better. It's a lake now. It always WANTED to be."],
 		["I've got four hundred balls and nineteen clubs. Do the math. Something's going on with the clubs."]],
@@ -228,7 +228,7 @@ const NEIGHBORS := {
 		["I do go home, sir. I hang my hat up. I look at it. And then it's morning."]],
 	"Tammy": [
 		["He's changed his sign. It says \"BETTER\". Better than WHAT, Hank? Say it to my FACE. Say it over dinner."],
-		["I dropped one on the floor. You know what I did? I put it on HIS tray."],
+		["I dropped one. Know what I did? I billed HIS side of the counter."],
 		["Fella said they taste the same. We both stopped. You could've heard a crumb."],
 		["#busy", "This one's free, hon. You figured us out, and you kept your mouth shut. That's worth a tender."]],
 	"Hank": [

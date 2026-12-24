@@ -209,7 +209,7 @@ class Mail extends Mini:
 		var ok: bool = (d > 0.0) == L[n][2]
 		good += 1 if ok else 0
 		Sound.play("paper")
-		said = late if late != "" else (["That's a PERSON.", "Keep. KEEP.", "Somebody licked that. With LOVE."][n % 3] if d > 0.0 else ["Trash.", "Nobody's roof's SAD.", "Into the trash with the clams."][n % 3]) if ok else ("That was a COUPON. I've kept a coupon." if d > 0.0 else "No! That had a STAMP on! ...Got it. It's a bit damp.")
+		said = late if late != "" else (["That's a PERSON.", "Keep. KEEP.", "They used the GOOD stamp."][n % 3] if d > 0.0 else ["Trash.", "Nobody's roof's SAD.", "Into the trash with the clams."][n % 3]) if ok else ("That was a COUPON. I've kept a coupon." if d > 0.0 else "No! That had a STAMP on! ...Got it. It's a bit damp.")
 		if not ok: Sound.play("bonk", -10.0)
 
 	func _input(e: InputEvent) -> void:

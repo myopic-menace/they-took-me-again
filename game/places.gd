@@ -506,7 +506,7 @@ static func _outskirts(p: Place) -> void:
 	# bingo hall that is always shut, and the bus stop
 	p.house("bingo", 102, 51, 12, 10, {"c": "c4b8a0", "p": 9, "rc": "5a6a7a"})
 	p.room("bingo", "Bingo hall", 102, 51, 12, 10, WOODF, 1, Color("b0a890"), 0)
-	p.door(107, 61, 0, {"id": "bingodoor", "name": "Bingo hall", "lock": "Closed. \"BINGO CANCELLED, NUMBERS MISSING.\"", "c": "4a5a7a"})
+	p.door(107, 61, 0, {"id": "bingodoor", "name": "Bingo hall", "lock": "Closed. \"BINGO CANCELED, NUMBERS MISSING.\"", "c": "4a5a7a"})
 	p.window(103, 61, 0, 3)
 	p.window(110, 61, 0, 3)
 	p.put("board", 108.0, 61.1, 0, {"t": "BINGO", "w": 2.8, "c": "4a5a7a"}, {"free": true})
