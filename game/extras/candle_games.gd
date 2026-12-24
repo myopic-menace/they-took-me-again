@@ -727,9 +727,9 @@ class Sit extends Mini:
 			if next <= 0.0 and up.size() < 4:
 				var free := JOBS.filter(func(q: Array) -> bool: return not up.has(q[0]))
 				var id: String = free.pick_random()[0]
-				up[id] = Settings.by(9.5, 7.0)
+				up[id] = Settings.by(9.5, 6.8)
 				Sound.play({"phone": "ring", "wash": "beepbeep", "plates": "clunk", "drink": "clue", "spill": "splash", "door": "knock"}[id], -9.0)
-				next = lerpf(2.7, 1.45, clampf(clock / 45.0, 0.0, 1.0)) * Settings.by(1.35, 1.0)
+				next = lerpf(2.6, 1.36, clampf(clock / 55.0, 0.0, 1.0)) * Settings.by(1.35, 1.0)
 		elif up.is_empty() and gone <= 0.0 and work <= 0.0:
 			last = true
 			words = "There's nothing left to do. ...There's a CHAIR."
