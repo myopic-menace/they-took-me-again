@@ -24,8 +24,8 @@ const IDS := ["es_light", "es_horn", "es_beach", "es_anchor", "es_bath", "es_dig
 
 ## Who's out on it. "goes" is how far along, and which side: 0 the north sidewalk, 1 the south one.
 const OUT := {
-	"Man With A Deck Chair": {"speed": 0.8, "with": "chair", "day": true, "goes": [[14, 0], [32, 1], [47, 0], [72, 1], [88, 0]]},
-	"Woman In Flippers": {"speed": 0.9, "with": "flippers", "day": true, "goes": [[28, 1], [44, 1], [64, 0], [84, 0]]},
+	"Man With A Deck Chair": {"speed": 0.8, "with": "chair", "day": true, "goes": [[-40, 0], [14, 0], [32, 1], [47, 0], [72, 1], [88, 0]]},
+	"Woman In Flippers": {"speed": 0.9, "with": "flippers", "day": true, "goes": [[-28, 1], [28, 1], [44, 1], [64, 0], [84, 0]]},
 }
 
 const FACTS := [
@@ -77,11 +77,7 @@ const LATE := [["\"Zzz. ...Is it in? ...Zzz.\"", ""], ["\"Leave the porch light 
 
 static var _lamp: Node3D # what goes round at the top, at night
 static var _in: Place
-static var _t := 0.0
-static var _hush := 4.0 # before anybody says anything else
-static var _doors: Array = [] # [the door, when it can be heard again]
-static var _reply := ["", 0.0]
-static var _walks := {} # name: {path, wait}
+static var _out: Strollers
 
 
 static func box() -> Dictionary: return Extras.box("edge")
@@ -120,50 +116,13 @@ static func green() -> Vector2i:
 	return Vector2i(-1, -1)
 
 
-## Is there room for it? Not in a house, or on anything, or between a front door and the street.
-static func _room(p: Place, r: Rect2) -> bool:
-	if r.position.x < 1.0 or r.position.y < 1.0 or r.end.x > p.w - 1.0 or r.end.y > p.d - 1.0: return false
-	for h: Dictionary in p.houses.values():
-		if Rect2(h.rect).grow(0.3).intersects(r): return false
-	for dd: Dictionary in p.doors:
-		if dd.edge.z == 0 and Rect2(dd.at.x - 1.0, dd.at.z, 2.0, 5.0).intersects(r): return false
-	for j in range(floori(r.position.y), floori(r.end.y) + 1):
-		for i in range(floori(r.position.x), floori(r.end.x) + 1):
-			if p.underfoot(Vector3(i + 0.5, 0, j + 0.5)) in [7, 13] and Rect2(i, j, 1, 1).intersects(r): return false
-			for b: Array in p.blocks.get(Vector2i(i, j), []):
-				if (b[0] as Rect2).grow(0.25).intersects(r): return false
-	return true
-
-
-## Puts something down as near to there as there's room for it. Nothing if there isn't any.
-static func _lay(p: Place, kind: String, x: float, z: float, o := {}, use_ := {}, turn := 0.0) -> Node3D:
-	var n := Kit.prop(kind, o)
-	var s: Vector3 = n.get_meta("size")
-	n.free()
-	if absf(sin(deg_to_rad(turn))) > 0.7: s = Vector3(s.z, s.y, s.x)
-	for i in 40:
-		var at := Vector2(x + (i + 1) / 2 * 0.4 * (1 if i % 2 else -1), z)
-		if _room(p, Rect2(at.x - s.x / 2, at.y - s.z / 2, s.x, s.z)): return p.put(kind, at.x, at.y, turn, o, use_)
-	return null
-
-
-## Whatever the street put there by itself, gone.
-static func _clear(p: Place, r: Rect2) -> void:
-	for n: Node3D in p._still.get_children():
-		if n.get_meta("kind", "") in ["tree", "pine", "bush", "bench", "flowerbed"] and r.has_point(Vector2(n.position.x, n.position.z)):
-			p._trees.erase(n)
-			p.unblock(n)
-			p._still.remove_child(n)
-			n.queue_free()
-
-
 static func u(id: String, name_: String, look: Variant = "", more := {}) -> Dictionary: return UpPlaces.u(id, name_, look, more)
 
 
 static func street(p: Place) -> void: # with the map, before it's finished
 	var c := green()
 	if c.x < 0: return
-	_clear(p, Rect2(c.x, c.y, 14, 14))
+	Strollers.clear(p, Rect2(c.x, c.y, 14, 14))
 	p.put("es_light", c.x + 4.2, c.y + 4.4, 25, {}, u("es_light", "The lighthouse", ["It's a LIGHTHOUSE. It's three hundred miles from the sea. So either the map's wrong, or it knows something.", "Ninety four stairs. I looked at them. They looked at me. We LEFT it there.", "There's a plaque. \"IN CASE.\""], {"reach": 2.7}))
 	for j in range(4, 13): # no grass coming up through it
 		for i in range(5, 13):
@@ -191,14 +150,14 @@ static func street(p: Place) -> void: # with the map, before it's finished
 	]
 	for q: Array in things:
 		var at := Streets.corner(l[q[1] % l.size()])
-		_lay(p, q[0], at.x + q[2], at.y + q[3], q[4], q[5])
+		Strollers.lay(p, q[0], at.x + q[2], at.y + q[3], q[4], q[5])
 	_bath(p)
 	for i: int in [3, 6, 7]: # chairs, all looking the same way
-		if i < l.size(): for k in 2: _lay(p, "lawnchair", Streets.corner(l[i]).x + 11.2 + k, Streets.corner(l[i]).y + 12.6)
+		if i < l.size(): for k in 2: Strollers.lay(p, "lawnchair", Streets.corner(l[i]).x + 11.2 + k, Streets.corner(l[i]).y + 12.6)
 	# and the pier. It's flat enough to walk along, and it goes out into the grass
 	var x := west() + PIER
 	var z := road()
-	_clear(p, Rect2(x - 4.5, z + 6, 9.0, 13.0))
+	Strollers.clear(p, Rect2(x - 4.5, z + 6, 9.0, 13.0))
 	p.put("es_pier", x, z + 10.6, 0, {}, {"free": true})
 	p.put("es_tide", x + 2.5, z + 7.1, 0, {}, u("es_tide", "The tide table", ["\"HIGH TIDE: PENDING. LOW TIDE: SEE HIGH TIDE.\" Somebody's initialed it every day since 1962.", "It's very REGULAR. I've never seen a tide this well behaved."]))
 	p.put("lawnchair", x + 0.75, z + 14.4, 180, {}, {"free": true})
@@ -214,7 +173,7 @@ static func _bath(p: Place) -> void:
 		at = p.things.es_bath.at
 		p.remove("es_bath")
 		p.put("es_bath", at.x, at.z, 0, {"bottle": 1 - mini(num("bottle"), 1)}, {"id": "es_bath", "name": "A birdbath"})
-	else: _lay(p, "es_bath", at.x, at.z, {"bottle": 1 - mini(num("bottle"), 1)}, {"id": "es_bath", "name": "A birdbath"})
+	else: Strollers.lay(p, "es_bath", at.x, at.z, {"bottle": 1 - mini(num("bottle"), 1)}, {"id": "es_bath", "name": "A birdbath"})
 	if p.things.has("es_bath"): p.things.es_bath["bottle"] = 1 - mini(num("bottle"), 1)
 
 
@@ -231,9 +190,7 @@ static func people(p: Place) -> void:
 	if p.key != "pudding": return
 	if _in != p: _start(p)
 	if G.hero != "Norb" or G.special != "": # it's somebody else's day, and none of them know him
-		for who: String in TALKS.keys() + ["Bernard"]:
-			if p.folk.has(who): p.drop(who)
-		_walks.clear()
+		_out.gone(p)
 		return
 	var c := green()
 	if c.x >= 0:
@@ -246,7 +203,7 @@ static func people(p: Place) -> void:
 		if not p.folk.has("Man On The Pier"):
 			var f := p.person("Man On The Pier", west() + PIER + 0.75, road() + 14.45, 0, "sit")
 			_carry(f, "rod")
-	_come_and_go(p)
+	_out.look(p)
 
 
 static func _hatted(p: Place) -> void:
@@ -257,16 +214,16 @@ static func _hatted(p: Place) -> void:
 ## The light goes round by itself.
 static func _start(p: Place) -> void:
 	_in = p
-	_walks.clear()
-	_doors = []
 	_lamp = null
-	_reply = ["", 0.0]
-	for id: String in houses():
-		var r := Rect2(Vector2(Streets.corner(id)), Vector2(14, 14))
-		for dd: Dictionary in p.doors:
-			if dd.lock != "" and dd.edge.z == 0 and r.has_point(Vector2(dd.at.x, dd.at.z)):
-				_doors.append([dd, 0.0])
-				break
+	_out = Strollers.new()
+	_out.folk = OUT
+	_out.spots = func(who: String) -> Array: return range(OUT[who].goes.size()).map(func(i: int) -> Vector3: return _spot(who, i))
+	_out.carry = _carry
+	_out.passing = PASSING
+	_out.murmur = MURMUR
+	_out.late = LATE
+	_out.box = box()
+	_out.listen_at(p, houses())
 	var c := green()
 	if c.x >= 0:
 		_lamp = Node3D.new()
@@ -325,27 +282,6 @@ static func _spot(who: String, i: int) -> Vector3:
 	return Vector3(west() + q[0], 0, road() + (-1.3 if q[1] == 0 else 5.3))
 
 
-static func _awake(who: String, hour: float) -> bool: return not OUT[who].get("day", false) or hour > 7.0 and hour < 21.0
-
-
-## They come and go when he's not there to see it.
-static func _come_and_go(p: Place) -> void:
-	var g := Game.me
-	var me := g.norb.position if g and is_instance_valid(g.norb) and g.place == p else Vector3(-99, 0, -99)
-	for who: String in OUT:
-		var up := _awake(who, G.hour)
-		if p.folk.has(who):
-			if not up and p.folk[who].position.distance_to(me) > 24.0:
-				p.drop(who)
-				_walks.erase(who)
-		elif up:
-			var i: int = randi() % OUT[who].goes.size()
-			var at := _spot(who, i)
-			if at.distance_to(me) < 24.0: continue
-			_carry(p.person(who, at.x, at.z, 90), OUT[who].get("with", ""))
-			_walks[who] = {"path": PackedVector3Array(), "wait": randf() * 5.0, "said": 0.0}
-
-
 static func _carry(who: Person, what: String) -> void:
 	var m := Kit.Mesher.new()
 	match what:
@@ -359,91 +295,18 @@ static func _carry(who: Person, what: String) -> void:
 	if not m.v.is_empty(): who.add_child(Kit.show(m.done()))
 
 
-static func _step(g: Game, dt: float) -> void:
-	var p := g.place
-	var me := g.norb.position
-	for who: String in _walks:
-		if not p.folk.has(who): continue
-		var q: Person = p.folk[who]
-		if q.position.distance_to(me) > 34.0:
-			q.speed = 0.0
-			continue
-		var w: Dictionary = _walks[who]
-		var near := q.position.distance_to(me)
-		if w.path.is_empty():
-			q.speed = 0.0
-			w.wait -= dt
-			if near < 2.2: q.face_to(me)
-			if w.wait > 0.0: continue
-			w.wait = randf_range(2.0, 8.0)
-			w.path = p.path(q.position, _spot(who, randi() % OUT[who].goes.size()))
-			continue
-		var d: Vector3 = (w.path[0] - q.position) * Vector3(1, 0, 1)
-		if d.length() < 0.15:
-			w.path.remove_at(0)
-			continue
-		if near < 1.3 and d.dot(me - q.position) > 0.0 or _car(g, q.position, d): # waits for him, or for a car
-			q.speed = 0.0
-			continue
-		var pace: float = OUT[who].speed
-		q.position += d.limit_length(minf(d.length(), pace * dt))
-		q.speed = pace
-		q.turn(atan2(d.x, d.z))
-
-
-static func _car(g: Game, at: Vector3, d: Vector3) -> bool:
-	if absf(d.z) < absf(d.x): return false
-	return g.life.cars.any(func(c: Dictionary) -> bool: return c.n != null and is_instance_valid(c.n) and absf(c.n.position.x - at.x) < 6.0 and absf(c.n.position.z - at.z - signf(d.z) * 1.6) < 0.7)
-
-
 # ---------------------------------------------------------------- every frame
 
 static func tick(g: Game, dt: float) -> void:
 	var p := g.place
 	if p.key != "pudding" or _in != p or G.hero != "Norb": return
 	var me := g.norb.position
-	if green().x < 0 or me.z < road() - 58: return
-	_t += dt
-	var dark := g.hour > 19.3 or g.hour < 6.3
+	if green().x < 0 or me.z < road() - 58 or me.x < west() - 95 or me.x > west() + 160: return
 	if _lamp:
-		_lamp.visible = dark
-		if _lamp.visible: _lamp.rotation.y = fmod(_t * 0.55, TAU)
-	_step(g, dt)
-	_hush = maxf(0.0, _hush - dt)
-	if _reply[0] != "":
-		_reply[1] -= dt
-		if _reply[1] <= 0.0:
-			g.bark(_reply[0])
-			_reply[0] = ""
-			_hush = 9.0
-	if _hush > 0.0 or g.robot or g.norb.talking > 0.0 or not g.guards.is_empty() or p.inside >= 0: return
-	if int(_t) % 6 == 0: _come_and_go(p)
-	_hush = 0.4
-	for who: String in PASSING:
-		if not p.folk.has(who) or p.folk[who].position.distance_to(me) > 3.2 or _walks.get(who, {}).get("said", 0.0) > _t: continue
-		if not _walks.has(who): _walks[who] = {"path": PackedVector3Array(), "wait": 1e9, "said": 0.0} # they stay where they are
-		_walks[who].said = _t + randf_range(18.0, 34.0)
-		_hush = 4.0
-		g.bark(Fresh.of(PASSING[who]), p.folk[who])
-		return
-	for q: Array in _doors:
-		if q[1] > _t or me.distance_to(q[0].at) > 5.2: continue
-		listen(g, q)
-		return
-
-
-## What's going on behind that one.
-static func listen(g: Game, q: Array) -> void:
-	q[1] = _t + 45.0
-	var night := g.hour > 22.5 or g.hour < 6.0
-	var l: Array = LATE if night else MURMUR
-	var i: int = num("l") % l.size()
-	put("l", num("l") + 1)
-	if not box().get("heard") is Dictionary: box()["heard"] = {}
-	box()["heard"][("z" if night else "l") + str(i)] = 1
-	g.bark(l[i][0], q[0].leaf)
-	_reply = [l[i][1], 1.8 + l[i][0].length() * 0.05]
-	_hush = 10.0
+		_lamp.visible = g.hour > 19.3 or g.hour < 6.3
+		if _lamp.visible: _lamp.rotation.y = fmod(_out.t * 0.55, TAU)
+	_out.box = box()
+	_out.tick(g, dt)
 
 
 # ---------------------------------------------------------------- what he can do
@@ -506,10 +369,7 @@ static func _chat(g: Game, who: String) -> void:
 	Traits.learn("talk", 1.5)
 	var l: Array = TALKS[who]
 	await g.talk(l[mini(n, l.size() - 1)])
-	if _walks.has(who) and OUT.has(who):
-		_walks[who].wait = 2.0
-		_walks[who].path = PackedVector3Array()
-	_hush = 8.0
+	_out.met(who)
 
 
 # ---------------------------------------------------------------- Last Street
@@ -535,7 +395,7 @@ static func _bernard(s: Story) -> void:
 		[["Bernard", "Wind got under it on Tuesday. She tipped it."], ["Norb", "At WHO?"], ["Bernard", "There was nobody there."], ["Norb", "That's when it COUNTS."]]]
 	elif n >= l.size(): l = [[["Bernard", "Have you looked in the water, for that bottle?"], ["Norb", "WHAT water?"], ["Bernard", "Whatever there is."]], [["Bernard", "No ships."], ["Norb", "Good WORK."]]] if not num("bottle") else [[["Bernard", "Ten steps from the anchor. He'd short legs, mind."]], [["Bernard", "It'll be under the sand. That's what sand's for."]]]
 	await g.talk(l[n % l.size()])
-	_hush = 8.0
+	_out.hush = 8.0
 
 
 static func _bottle(g: Game, n: int) -> void:
@@ -606,13 +466,13 @@ static func _horn(g: Game, n: int) -> void:
 	put("horn", num("horn") + 1)
 	Sound.play("horn", 2.0, 0.55)
 	g.stage.shake = 0.4
-	for q: Array in _doors: if q[0].at.distance_to(g.norb.position) < 30.0: g.bark("\"IS IT IN?!\"", q[0].leaf)
+	for q: Array in _out.doors: if q[0].at.distance_to(g.norb.position) < 30.0: g.bark("\"IS IT IN?!\"", q[0].leaf)
 	await g.talk([
 		[["Norb", "That's the loudest thing I've ever done on PURPOSE."], ["Bernard", "NOT YET!"], ["Norb", "...Every door on the street just SIGHED."]],
 		[["Bernard", "NOT YET!"], ["Norb", "They got all the way to their COATS that time."]],
 		[["Norb", "..."], ["Norb", "Something honked BACK. It was a long way off."], ["Bernard", "That'll be Nebraska."]],
 		[["Bernard", "You'll wear it out."], ["Norb", "What HAPPENS if it wears out?"], ["Bernard", "Then we'd not know if it was foggy."]]][n % 4])
-	_hush = 8.0
+	_out.hush = 8.0
 
 
 ## Walks to everything on it, uses it all, and digs in the wrong places and the right one.
@@ -626,14 +486,14 @@ static func robot(g: Game) -> void:
 	await g.go("pudding", "porch")
 	var p := g.place
 	var c := green()
-	var from := Vector3(west() + 1.0, 0, road() - 1.0)
+	var from := Vector3(west() + 8.0, 0, road() - 1.0)
 	var mine := IDS + ["@Bernard", "@Man On The Pier"]
 	for id: String in mine: if not p.things.has(id): bad.call("there's no " + id)
 	for id: String in mine:
 		var q := p.path(from, p.things[id].at)
 		if q.is_empty() or q[-1].distance_to(p.things[id].at * Vector3(1, 0, 1)) > float(p.things[id].reach) + 0.3: bad.call("can't get to " + id)
 	for who: String in OUT:
-		if not p.folk.has(who) and _awake(who, G.hour): bad.call("%s isn't out" % who)
+		if not p.folk.has(who) and Strollers.awake(OUT[who], G.hour): bad.call("%s isn't out" % who)
 		for i in OUT[who].goes.size():
 			if p.nearest_free(_spot(who, i)).distance_to(_spot(who, i)) > 1.0: bad.call("%s would walk into something at %d" % [who, i])
 	# nothing's to be dug up before he knows about it
@@ -658,8 +518,8 @@ static func robot(g: Game) -> void:
 		if not p.folk.has(who): continue
 		for i in TALKS[who].size() + 3:
 			await s.use("@" + who)
-	for q: Array in _doors:
-		for i in 11: listen(g, q)
+	for q: Array in _out.doors:
+		for i in 11: _out.listen(g, q)
 	var hour := g.hour
 	for h: float in [12.0, 23.0]:
 		g.hour = h
