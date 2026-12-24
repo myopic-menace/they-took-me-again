@@ -364,6 +364,7 @@ func pause() -> void:
 	Settings.save()
 	var rows: Array = [["Back to it", back], ["Settings", func() -> void: settings()], ["What was said", func() -> void: ui.over.add_child(_awake(Said.new({"back": _shut})))]]
 	if G.did("files") and G.special == "" and G.hero == "Norb": rows.insert(rows.size() - 1, ["What's left to find", func() -> void: ui.over.add_child(_awake(Left.Page.new({"back": _shut})))])
+	if Recall.open(self): rows.insert(2, ["Where was I?", func() -> void: ui.over.add_child(_awake(Recall.Page.new({"back": _shut})))])
 	if game_on and not game_on.ended and not is_page(game_on):
 		var m_ := game_on
 		rows.insert(1, ["Skip this bit", func() -> void:
@@ -398,7 +399,7 @@ func settings() -> void:
 	var m := Mini.Menu.new({"head": "SETTINGS", "shade": 0.8, "back": back, "rows": [
 		["Controls", func() -> void: ui.over.add_child(_awake(ButtonsPage.new({"back": _shut}))), 0, "Every button, on a controller and a keyboard. You can move any of them."],
 		pct.call("music", "Music"), pct.call("sound", "Sounds"),
-		[func() -> String: return "People talk: " + ["unhurried", "as they do", "quickly", "all at once"][Settings.reading], func(way: int) -> void: Settings.reading = posmod(Settings.reading + way, 4); Settings.save(), 1, "How fast the words come up."],
+		[func() -> String: return "People talk: " + ["unhurried", "as they do", "quickly", "all at once"][Settings.reading], func(way: int) -> void: Settings.reading = posmod(Settings.reading + way, 4); Settings.save(), 1, "How fast the words come up. Hold %s to hurry a whole talk along." % Controls.key("use")],
 		[func() -> String: return "Run: " + ("one press" if Settings.run_on else "hold the button"), func(_w: int) -> void: Settings.run_on = not Settings.run_on; Settings.save(), 1, "With one press, he runs until he stops walking."],
 		[func() -> String: return "Rumble: " + ("on" if Settings.rumble else "off"), func(_w: int) -> void: Settings.rumble = not Settings.rumble; Settings.save(); Sound.play("bonk", -10.0), 1, "Thunder, bonks and abductions, in a controller."],
 		[func() -> String: return "Pixels: " + ["", "fine", "chunky", "very chunky"][Settings.pixels], func(way: int) -> void: Settings.pixels = wrapi(Settings.pixels + way, 1, 4); Settings.save(), 1, "How big the dots are that everything's drawn in."],
