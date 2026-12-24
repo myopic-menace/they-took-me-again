@@ -589,7 +589,7 @@ class Wash extends Mini:
 		get_viewport().set_input_as_handled()
 
 	func _draw() -> void:
-		frame("A WALL", "%s: where          %s, held: SPRAY" % [Controls.key("move"), Controls.key("use")])
+		frame("A WALL", "%s: where          hold %s: SPRAY" % [Controls.key("move"), Controls.key("use")])
 		var p := area.position + Vector2(16, 60)
 		var r := Rect2(p, Vector2(W, H) * PX)
 		draw_rect(r, Color("b89a80"))
