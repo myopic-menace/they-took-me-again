@@ -35,6 +35,10 @@ func _ready() -> void:
 		if p.key in ["pudding", "bk_woods"]:
 			G.hero = "Norb"
 			Back.people(p)
+		if p.has_meta("parks") or p.key == "east":
+			G.hero = "Norb"
+			G.hour = f[2].to_float()
+			Parks.people(p)
 		if RealDays.now_ != "":
 			RealDays.hang(p)
 			RealDays.put_out(p, RealDays.today())
