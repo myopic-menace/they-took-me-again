@@ -216,6 +216,8 @@ func _pages() -> void:
 	for q: Array in l.list: q[1] = maxi(q[1], ceili(q[2] * 0.4))
 	l.more = 0
 	await _snap("left_all", 0.3)
+	l.at_ = l.list.size() - 1
+	await _snap("left_last", 0.3)
 	l.end()
 	await get_tree().create_timer(0.2).timeout
 	var f := Cases.Files.new()
