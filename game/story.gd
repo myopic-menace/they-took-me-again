@@ -305,8 +305,22 @@ func use(id: String) -> void:
 	var it := str(now.get("id", "")) + " " + id
 	if it == _doing and Engine.get_process_frames() - g.free_at < 150: return
 	_doing = it
+	var was := g.busy
+	var at := G.step
 	await _use(id)
-	if _doing == it: _doing = ""
+	if _doing != it: return
+	_doing = ""
+	if g.robot and g.busy > was: _held(it, was, at)
+
+
+## For the robot: something he did is over, and he still can't move. It may only be going on by itself, so give it a moment.
+func _held(it: String, was: int, at: int) -> void:
+	var quiet := 0
+	while quiet < 120:
+		await get_tree().process_frame
+		if g.busy <= was or G.step != at or _doing != "" or _busy_enter or parting: return
+		quiet = 0 if g.ui.talk.visible or g.ui.over.get_child_count() > 0 or g.norb.speed > 0.0 else quiet + 1
+	push_error("ROBOT FAILED: he can't move after \"%s\" (%d, and it was %d)" % [it, g.busy, was])
 
 
 func _use(id: String) -> void:
@@ -899,7 +913,7 @@ func _rummage(id: String) -> void:
 	await Extras.searched(self, id)
 	if not G.did("first_finds"):
 		G.flags["first_finds"] = true
-		g.ui.toast("Found things", "They're in the coat. %s opens it, and there are pages. Food fills up fizz and nerve." % Controls.key("bag"))
+		g.ui.toast("Found things", "They're in the coat. Open it with %s, and there are pages. Food fills up fizz and nerve." % Controls.key("bag"))
 	G.save()
 
 

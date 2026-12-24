@@ -556,5 +556,7 @@ static func robot(g: Game) -> void:
 	note("Nothing.")
 	await missed(s)
 	nudge("Dot", -3)
+	s.right = 0 # he means it
 	await sorry(s, "Dot")
+	s.right = -1
 	if likes("Dot") < -2: push_error("ROBOT FAILED: Dot's still cross")

@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs the game: moves Norb, finds what he can use, keeps the guards honest, and gives the story its verbs.
 
-const VERSION := "0.47.4"
+const VERSION := "0.47.5"
 const ZOOM := {"court": 11.5, "ohioland": 12.5, "museum": 12.5, "quest": 13.0, "airport": 13.0, "sim": 12.5, "noir": 10.5, "lint": 12.0, "plant": 12.5, "basement": 10.0, "noelbase": 10.0, "pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "fair": 14.0, "lanes89": 13.0, "dream": 11.5, "school": 12.5, "noel": 12.5, "noelroof": 13.0, "under": 12.0, "ship": 12.0, "audit": 14.0}
 static var me: Game
 
@@ -573,6 +573,26 @@ func lock() -> void:
 	_going = Vector3.ZERO
 	route = PackedVector3Array()
 	ui.prompt.visible = false
+
+
+## A safety net. If a scene's over and forgot to let go of him, nobody should have to quit to get out of it. Every scene says
+## something, moves somebody or has a page up long before this runs out.
+var _held := 0.0
+func _let_go(dt: float) -> void:
+	if busy == 0 or robot and _robot.life_on or ui.talk.visible or ui.over.get_child_count() > 0 or ui.black.color.a > 0.05 or norb.speed > 0.0 or story._busy_enter \
+			or place.folk.values().any(func(p: Variant) -> bool: return is_instance_valid(p) and p is Person and p.speed > 0.0 and p.visible and not life.crew.any(func(c: Dictionary) -> bool: return is_same(c.p, p))):
+		_held = 0.0
+		return
+	_held += dt
+	if _held < 15.0: return
+	_held = 0.0
+	push_warning("nobody let go of him: busy %d, in %s, at %s, %s" % [busy, G.step_id, place.key, story._doing])
+	if robot: push_error("ROBOT FAILED: nobody let go of him, in %s, %s" % [G.step_id, story._doing])
+	busy = 0
+	hold = false
+	cam_back()
+	norb.pose = "stand"
+	free_at = Engine.get_process_frames()
 
 
 func loose() -> void:
@@ -1182,6 +1202,7 @@ func _process(dt: float) -> void:
 		_move(dt)
 	elif norb.speed > 0.0 and route.is_empty() and not norb.has_meta("led"):
 		norb.speed = 0.0
+	_let_go(dt)
 	if busy == 0 and story.now.has("tick"):
 		story.now.tick.call(dt)
 		if norb == null or place == null:
@@ -1325,7 +1346,7 @@ func _in_reach(id: String) -> float:
 	var there: Vector3 = q.at + (norb.position - q.at).limit_length(q.get("near", 0.1))
 	if not q.has("door") and not place.clear(norb.position, there):
 		return 99.0
-	return d.length() - (0.55 if norb.facing().dot(d.normalized()) > 0.5 else 0.0) - (1.0 if story.wants(id) else 0.0) - (0.8 if id in _aims else 0.0) - (0.2 if id.begins_with("@") else 0.0) + (0.5 if id.begins_with("x_") or id.begins_with("so_") or Life.WHO.has(id.substr(1)) else 0.0)
+	return d.length() - (0.55 if norb.facing().dot(d.normalized()) > 0.5 else 0.0) - ((1.0 if norb.facing().dot(d.normalized()) > 0.3 else 0.25) if story.wants(id) else 0.0) - (0.8 if id in _aims else 0.0) - (0.2 if id.begins_with("@") else 0.0) + (0.5 if id.begins_with("x_") or id.begins_with("so_") or Life.WHO.has(id.substr(1)) else 0.0)
 
 
 func _reach() -> void:

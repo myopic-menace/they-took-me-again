@@ -132,8 +132,15 @@ static func hat(which: String, m: Kit.Mesher, y: float) -> bool:
 	return having("hat").any(func(f: GDScript) -> bool: return f.call("hat", which, m, y))
 
 
+## Only the file whose medal it is gets asked. Plenty of them end in "or else, have I won everything?", and a yes to that
+## from one used to be a yes to every medal there is.
 static func medal(id: String) -> bool:
-	return having("medal").any(func(f: GDScript) -> bool: return f.call("medal", id))
+	if not _with.has("whose medal"):
+		var d := {}
+		for f: GDScript in having("medal"):
+			for k: String in f.get_script_constant_map().get("MEDALS", {}): d[k] = f
+		_with["whose medal"] = d
+	return _with["whose medal"].has(id) and _with["whose medal"][id].call("medal", id)
 
 
 ## Hello, to somebody only they know. True if it was said.

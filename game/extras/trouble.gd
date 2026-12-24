@@ -59,9 +59,10 @@ const KINDS := {"pudding": ["goose", "roll", "paper", "duchess", "power", "cow",
 const LINES := {"pudding": [[38.9, 118], [66.9, 118]], "farm": [[43.0, 66]], "east": [[30.5, 98]], "lake": [[48.0, 76]], "fair": [[24.0, 80]], "up_town": [[58.4, 112]]}
 ## Where there's a fuse box. It's the nearest.
 const FUSES := [[63.0, 43.2], [22.4, 43.2], [89.0, 43.2], [49.0, 64.2], [84.0, 63.4]]
-const COLD := ["Cold.", "Nothing here. Nothing that'll ADMIT to it.", "Cold. There's a cold SPOT. No, that's just October."]
-const WARM := ["Warm. Something SNIFFED.", "Warmer. I can smell BISCUIT.", "There's a pant. Not a pair. One PANT."]
-const HOT := ["HOT. She's right HERE.", "Something licked my ANKLE.", "Hot. HOT. There's a tail. I heard a TAIL."]
+const COLD := ["Cold.", "Nothing here. Nothing that'll ADMIT to it.", "Cold. There's a cold SPOT. No, that's just October.",
+	"Cold. I've been colder. I've been in the walk-in FREEZER.", "No dog. That's what they'd SAY, though, isn't it.", "Cold. I can feel her not being here.", "I called her. A trash can looked up. Cold.", "Cold as a Tuesday."]
+const WARM := ["Warm. Something SNIFFED.", "Warmer. I can smell BISCUIT.", "There's a pant. Not a pair. One PANT.", "Warm. The air's got a wag in it.", "Warmer. A leaf just got SAT on.", "Warm. That's drool. That's floating DROOL."]
+const HOT := ["HOT. She's right HERE.", "Something licked my ANKLE.", "Hot. HOT. There's a tail. I heard a TAIL.", "BOILING. Something leaned on me.", "Hot! There's a cold nose! That's how you KNOW it's hot!"]
 
 const FACTS := ["A rolling stone gathers no moss. A rolling CHEESE gathers a crowd.", "In England they chase a cheese down a hill, for FUN. And the cheese usually wins.", "A goose has teeth on its TONGUE. I'd like that put on a SIGN.",
 	"You can lead a cow upstairs, but not down. That's how you end up with an upstairs COW.", "Paper cuts hurt because paper's MADE of tiny saws. It's the trees. They REMEMBER."]
@@ -427,8 +428,13 @@ static func _dog(g: Game, dt: float, me: Vector3) -> void:
 		ev.dog = g.life._near(randf_range(5.0, 9.0))
 		Sound.play("rustle", -6.0)
 	if ev.say <= 0.0 and g.norb.talking <= 0.0:
-		ev.say = 3.4
-		g.bark((HOT if far < 2.6 else WARM if far < 5.5 else COLD).pick_random())
+		var l: Array = HOT if far < 2.6 else WARM if far < 5.5 else COLD
+		ev.say = 3.4 if not is_same(l, COLD) else 6.0 # there's less to say about nothing
+		if not ev.has("lines"): ev["lines"] = {}
+		if (ev.lines.get(l, []) as Array).is_empty(): # all of them, before any comes round again
+			ev.lines[l] = l.duplicate()
+			ev.lines[l].shuffle()
+		g.bark(ev.lines[l].pop_back())
 	if ev.t > ev.limit: missed(g, "Duchess was out by herself all afternoon. She came home when she was ready. I heard the bowl move.", "She's gone home. The leash went by. By ITSELF.")
 
 

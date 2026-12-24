@@ -245,7 +245,7 @@ func _steps() -> Array:
 				if G.did("sh_ida"):
 					await talk([["Mrs. Hendershot", "Hose is still on, dear."], ["Norb", "I'm still DRY, Ida."]])
 					return
-				await talk([["Norb", "Ida. If somebody were to stand near your sprinkler. By ACCIDENT. Would you sign something?"], ["Mrs. Hendershot", "Forty one days, dear."], ["Norb", "What is?"], ["Mrs. Hendershot", "I've got it in the book. \"November the twelfth. Norbert, damp. Rain.\" That's the last one."], ["Norb", "RAIN counts?"], ["Mrs. Hendershot", "I've got a hose here. Hold still."], [null, "splash"], ["Norb", "IDA!"], ["Mrs. Hendershot", "That was the gnomes, dear. They're ahead of you in the line."]])
+				await talk([["Norb", "Ida. If somebody were to stand near your sprinkler. By ACCIDENT. Would you sign something?"], ["Mrs. Hendershot", "Forty one days, dear."], ["Norb", "What is?"], ["Mrs. Hendershot", "I've got it in the book. \"September the fifth. Norbert, damp. Rain.\" That's the last one."], ["Norb", "RAIN counts?"], ["Mrs. Hendershot", "I've got a hose here. Hold still."], [null, "splash"], ["Norb", "IDA!"], ["Mrs. Hendershot", "That was the gnomes, dear. They're ahead of you in the line."]])
 				s.done("sh_ida"),
 			"@Sheriff Buckley": func() -> void:
 				if G.did("sh_law"):
@@ -330,7 +330,7 @@ func _steps() -> Array:
 			"@Ms. Quill": func() -> void: await talk([["Ms. Quill", "It was very loud, Norbert. I didn't shush it."]]),
 			"@Kiran": func() -> void: await talk([["Kiran", "Is that your FACE? Like, the color of it?"]]),
 			"@Mrs. Hendershot": func() -> void:
-				await talk([["Mrs. Hendershot", "\"December. Norbert. Clean.\" I've had to start a new page."], ["Mrs. Hendershot", "Do the one about the moon again, dear."], ["Norb", "That was PRIVATE. That was for the DUCK."], [MOM, "Your dad used to sing in there. I'd do my crossword."], ["Norb", "..."], ["Norb", "Did you finish it?"], [MOM, "All but one."], ["Norb", "\"Long overdue.\" Six letters. It's SHOWER, mother."], [MOM, "So it is."], [null, "cheer"], [MOM, "There's tenders on the side. I made double."]])
+				await talk([["Mrs. Hendershot", "\"October. Norbert. Clean.\" I've had to start a new page."], ["Mrs. Hendershot", "Do the one about the moon again, dear."], ["Norb", "That was PRIVATE. That was for the DUCK."], [MOM, "Your dad used to sing in there. I'd do my crossword."], ["Norb", "..."], ["Norb", "Did you finish it?"], [MOM, "All but one."], ["Norb", "\"Long overdue.\" Six letters. It's SHOWER, mother."], [MOM, "So it is."], [null, "cheer"], [MOM, "There's tenders on the side. I made double."]])
 				s.done("sh_done")},
 		"after": func() -> void:
 			box()["beaten"] = true
