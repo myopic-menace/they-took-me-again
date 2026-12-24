@@ -50,7 +50,7 @@ const CARDS := [
 	["Your Mother, 50 Feet Tall", 3, 9, 9, 9, ["tall", "c87a8a", 2, 2, "curl"], "She isn't angry. She's just very, very large."],
 ]
 ## Packs, lying about where somebody dropped one: [place, x, z]
-const PACKS := [["basement", 3.2, 8.0], ["pudding", 7.0, 31.0], ["pudding", 26.0, 37.0], ["pudding", 51.0, 36.8], ["pudding", 74.6, 36.6], ["pudding", 95.0, 34.8], ["pudding", 113.0, 37.0], ["pudding", 24.6, 64.0], ["pudding", 62.0, 64.6], ["pudding", 6.0, 58.0],
+const PACKS := [["basement", 3.4, 6.7], ["pudding", 7.0, 31.0], ["pudding", 26.0, 37.0], ["pudding", 51.0, 36.8], ["pudding", 74.6, 36.6], ["pudding", 95.0, 34.8], ["pudding", 113.0, 37.0], ["pudding", 24.6, 64.0], ["pudding", 62.0, 64.6], ["pudding", 6.0, 58.0],
 	["farm", 11.0, 14.0], ["farm", 43.5, 15.5], ["farm", 34.0, 39.6], ["east", 18.0, 30.6], ["east", 41.0, 28.6], ["east", 72.0, 46.6], ["mall", 42.6, 33.0], ["mall", 12.0, 18.0], ["mall", 60.0, 16.6], ["hill", 12.6, 5.0], ["lake", 26.0, 20.0], ["lake", 50.0, 28.6], ["fair", 39.0, 25.0], ["fair", 57.0, 40.0]]
 ## Loose figures: [id, name, place, x, z, colours, what he thinks]
 const FIGS := [

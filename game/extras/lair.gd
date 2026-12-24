@@ -227,6 +227,7 @@ static func fits(p: Place, id: String, at: Vector3, turn: float, how := "floor")
 		return true
 	if not ROOM.grow(-0.06).encloses(r): return false
 	if how == "flat": return true
+	if r.intersects(Rect2(3.25, 7.85, 0.7, 0.7)): return false # neighbors.gd keeps something there
 	for q: Array in [["mt_binder", Rect2(1.1, 1.1, 1.25, 1.1)], ["sn_table", Rect2(3.6, 9.0, 1.3, 0.8)]]: # spoken for
 		if not p.things.has(q[0]) and not sub("at").has(q[0]) and r.intersects(q[1]): return false
 	var me: Node = p.things[id].node
