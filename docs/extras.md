@@ -24,8 +24,10 @@ A script in `game/extras/` hooks itself in. There's no list to add it to. Give i
 | `static func tick(g: Game, dt: float) -> void` | Every frame that he's free to walk. Keep it tiny |
 | `static func robot(g: Game) -> void` | A test. It runs as a part of `tools/play_through.sh`. `push_error("ROBOT FAILED ...")` if something's wrong |
 
-Something to read, rather than a small game, is a `Mini` made with `{"page": true}`: then there's no "Skip this bit".
-
 What has to be remembered goes in `Extras.box("yourname")`, a dictionary that's saved with everything else. Read it with `.get(key, default)`. After a save, whole numbers come back as 1.0 and keys as text.
 
 Never rename or reuse a step id, case id, flag, hat, prop or place. Start ids, flags and props with your own prefix.
+
+A small game opened with `Game.play()` waits 0.7 seconds before it takes a press, so nobody starts it by accident. A page, something to read rather than to win, sets `page_only = true` in its `_init()`: then it opens at once and the pause menu doesn't offer to skip it.
+
+A title row can say what it is: `[label, what to do, 0, "a few words about it"]`. Under 150 letters, and no spoilers.

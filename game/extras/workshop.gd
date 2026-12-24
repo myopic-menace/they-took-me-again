@@ -394,7 +394,7 @@ static func _book(s: Story) -> void:
 	if parts() == 6 and at("radio") == 0:
 		await _finish(s)
 		return
-	var b := Book.new({"page": true, "pages": pages(s)})
+	var b := Book.new({"pages": pages(s)})
 	var k := await g.play(b)
 	if k < 0.5 or b.chosen == "": return
 	var id: String = b.chosen
@@ -757,7 +757,7 @@ static func _crew(s: Story, who: String) -> void:
 static func _sky(s: Story, id: String) -> void:
 	var g := s.g
 	match id:
-		"ws_scope": await g.play(View.new({"page": true}))
+		"ws_scope": await g.play(View.new({}))
 		"ws_logs":
 			if at("logs") == 0:
 				put("logs")
@@ -780,6 +780,10 @@ static func _sky(s: Story, id: String) -> void:
 class Paper extends Mini:
 	## Something that's written on paper, by hand.
 	const INK := Color("2a3a6a")
+
+	func _init(opts := {}) -> void:
+		super(opts)
+		page_only = true
 
 	func sheet(r: Rect2, c := Color("efe6c8")) -> void:
 		draw_rect(r.grow(6), Color(0, 0, 0, 0.45))
@@ -1220,6 +1224,10 @@ class View extends Mini:
 		[470.0, "The Greasy Comet. There's one car outside. There's one slice of pie, moving."], [780.0, "The bowling alley. The sign's off, but something in the back's still humming. I can SEE it hum."], [1080.0, "Route 9. Two crowns, on two roofs, both lit. Neither one'll turn theirs off first."]]
 	var x := -220.0
 	var seen := {}
+
+	func _init(opts := {}) -> void:
+		super(opts)
+		page_only = true
 
 	func auto() -> void:
 		if t > 0.8: end(1.0)
