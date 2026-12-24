@@ -30,6 +30,10 @@ const COMBOS := [
 	["finish", [WELL, SIGH, WELL], "LET ME FINISH", 6, 0, 0, 0, ["I wasn't DONE. I'm never DONE.", "That was a COMMA you heard."]],
 	["app", [NOTE, HAT, NOTE], "SEE APPENDIX B", 4, 1, 0, 0, ["It's in the appendix. The appendix is in my other pants.", "Appendix B. A was a drawing."]],
 	["www", [WELL, WELL, WELL], "WELL, WELL, WELL", 9, 0, 0, 0, ["Well. WELL. And furthermore: WELL.", "Three wells. That's a WATER supply."]],
+	["tut", [SIGH, SIGH, SIGH], "THE LONG EXHALE", 3, 0, 4, 0, ["*sighs for so long that somebody opens a window*", "Hhhhhhhhhh. ...hhhhh. That's the whole argument."]],
+	["cite", [SIGH, NOTE, WELL], "CITATION NEEDED", 6, 0, 0, 0, ["Says WHO? No. Says WHO? I'll wait. I've brought a CHAIR.", "I asked for a source. That's a FACE."]],
+	["deck", [NOTE, WELL, NOTE], "NEXT SLIDE, PLEASE", 4, 0, 0, 2, ["Next slide. Next slide. No, go BACK. THERE.", "There's thirty more of these. The last one's a photo of ME."]],
+	["exit", [WELL, HAT, HAT], "EXIT, PURSUED BY NOBODY", 3, 3, 1, 0, ["*tips the hat, leaves, comes back for the reaction*", "I'm GOING. I'm just going SLOWLY. So you can think about it."]],
 ]
 const FULL := 6 # as much breath as he can hold
 
@@ -54,7 +58,9 @@ const PEOPLE := {
 			{"it": "WHETHER MEATLOAF IS A LOAF", "says": "It's got \"loaf\" in it, hon. I put it there.", "well": ["Well, ACTUALLY, a loaf RISES. That's never risen. That's STAYED.", "Well, ACTUALLY, if meat can be a loaf, then bread can be a STEAK."], "note": ["A loaf: see BREAD. Bread: see NOT THIS.", "I've sliced both. One of them slices BACK."],
 				"won": "All right, sweetie. It's a meat brick. Do you want the end piece?", "lost": "It's a loaf, hon. It's in a loaf pan. Eat up."},
 			{"it": "HOW MANY SOCKS IS ENOUGH", "says": "You've got eleven, Norbert. It isn't even an even number.", "well": ["Well, ACTUALLY, eleven's prime. Nobody can divide my SOCKS.", "Well, ACTUALLY, a sock's only dirty if somebody LOOKS at it."], "note": ["A soldier carries four. I'm carrying ELEVEN. Do the math on who's braver.", "The left ones outlive the right ones. It's DOCUMENTED."],
-				"won": "Well, you've clearly thought about it. That's more than the socks have had.", "lost": "I've put them in the wash, hon. All of them. While you were talking."}]},
+				"won": "Well, you've clearly thought about it. That's more than the socks have had.", "lost": "I've put them in the wash, hon. All of them. While you were talking."},
+			{"it": "WHO LEFT THE LIGHT ON", "says": "It's been on since Sunday, hon. I can see it under the door.", "well": ["Well, ACTUALLY, that's the light that tells me the OTHER lights are off.", "Well, ACTUALLY, light's a wave. You can't leave a WAVE on."], "note": ["A bulb lasts longer if you never turn it off. There's one in a FIREHOUSE. It's got a BIRTHDAY.", "I left it on so I'd know if I'd been HOME."],
+		"won": "All right, sweetie. We'll call it a night light.", "lost": "I've put it on a timer, hon. So are you."}]},
 	"Sheriff Buckley": {"patience": 18, "of": [1, 2, 5, 1], "way": "gas", "note": "His shrugs give him patience back",
 		"ask": ["You got a form for that, son?", "Is this about the toenails?"], "story": ["Had a fella in here once who was right. It didn't help him.", "My first week, somebody reported the Moon. It was you."],
 		"shrug": ["Swamp gas.", "Could be gas.", "I'd call that gas-adjacent.", "Yep. That'll be the gas."], "dig": ["Your mother's got my number, son. My HOME number.", "I've got a drawer with your name on it. It's the big one."],
@@ -62,7 +68,9 @@ const PEOPLE := {
 			{"it": "WHETHER SWAMP GAS NEEDS A SWAMP", "says": "It doesn't have to be a wet swamp, son. There's dry ones.", "well": ["Well, ACTUALLY, a dry swamp's a FIELD. You've been blaming a FIELD.", "Well, ACTUALLY, we've got no swamp. You've been to the end of the road. It's a SIGN and then OHIO."], "note": ["Nearest swamp: 41 miles. Nearest gas: Pump two.", "Swamp gas is mostly methane. So's Gus's north field. Did Gus FLY?"],
 				"won": "All right. We don't have a swamp. ...I'll put in for one.", "lost": "It's called drift, son. It blew in. Mind the step."},
 			{"it": "WHAT COUNTS AS AN EMERGENCY", "says": "\"A noise that stopped\" isn't one, Norbert.", "well": ["Well, ACTUALLY, that's the WORST kind. Something was making it. Now it's LISTENING.", "Well, ACTUALLY, it's 911, not \"911 IF YOU'RE BUSY\"."], "note": ["I called at 3:02. By 3:04 it was even QUIETER.", "Emergency: from the Latin. It means \"to come out\". Something DID."],
-				"won": "Fine. You can have one noise a week. I'm writing \"noise\" on the calendar.", "lost": "Son, the refrigerator's allowed to stop. That's how it rests."}]},
+				"won": "Fine. You can have one noise a week. I'm writing \"noise\" on the calendar.", "lost": "Son, the refrigerator's allowed to stop. That's how it rests."},
+			{"it": "WHETHER A MOWER'S A VEHICLE", "says": "It's got a seat and you were doing four miles an hour, son. In the drive-thru.", "well": ["Well, ACTUALLY, it's a CHAIR with ambitions.", "Well, ACTUALLY, if it was a vehicle, it'd have a HORN. I do the horn MYSELF."], "note": ["State code, section 12: \"motor carriage\". There's no CARRIAGE. There's a BAG.", "I signaled. With my ARM. For six BLOCKS."],
+		"won": "Fine. It's a chair. Then you were loitering, at speed.", "lost": "That's a citation, son. The paper kind. You like those."}]},
 	"Mrs. Hendershot": {"patience": 18, "of": [3, 3, 1, 2], "way": "diary", "note": "Her diary cancels a footnote now and then",
 		"ask": ["At what time was that, dear? I'll check.", "And were you wearing trousers?"], "story": ["In 1983, a man leaned on that fence. He's never been back.", "I had a budgerigar who made the same point. Better."],
 		"shrug": ["Noted, dear.", "I've put \"mumbled\"."], "dig": ["2:14 AM, Norbert. The dressing gown. The bin. Shall I go on?", "I've seen you wave at a car that wasn't waving at you.", "You sang, on the fourth. To the hedge."],
@@ -70,7 +78,9 @@ const PEOPLE := {
 			{"it": "WHOSE HEDGE IT IS", "says": "The trunk's on my side, dear. The rest is visiting.", "well": ["Well, ACTUALLY, a hedge belongs to whoever's hiding in it. That's ME.", "Well, ACTUALLY, it leans toward US. It's made its CHOICE."], "note": ["Survey of 1961: \"hedge, mutual\". MUTUAL.", "I've got a leaf in my pocket. It doesn't have your NAME on it."],
 				"won": "Then you'll be the one trimming it. I've got the shears here, dear. I've had them behind my back.", "lost": "I planted it the day your mother moved in, dear. I've got the receipt. It says \"tall\"."},
 			{"it": "WHETHER WATCHING IS SNOOPING", "says": "I sit by my own window. If things go past it, that's their business.", "well": ["Well, ACTUALLY, you've got a second pair of binoculars. For GUESTS.", "Well, ACTUALLY, when I do it, it's RESEARCH. There's a hat involved."], "note": ["Snoop: from the Dutch. \"To eat on the sly.\" You had a BISCUIT, Hendershot.", "I counted. The curtain moved eleven times. There wasn't any WIND."],
-				"won": "Very well. I snoop. I'm extremely good at it. You've a tender in your beard, from Tuesday.", "lost": "Snooping's when you hide it, dear. I wave."}]},
+				"won": "Very well. I snoop. I'm extremely good at it. You've a tender in your beard, from Tuesday.", "lost": "Snooping's when you hide it, dear. I wave."},
+			{"it": "WHAT YOU CAN TELL FROM A TRASH CAN", "says": "Everything, dear. You've changed your cereal.", "well": ["Well, ACTUALLY, that's what I WANT the can to say.", "Well, ACTUALLY, it's not my cereal. It's a DECOY cereal."], "note": ["I put out one can. You wrote down TWO. Who's the other one, Hendershot?", "The lid was at eleven o'clock. I left it at TEN."],
+		"won": "A decoy. ...I've written forty pages on that cereal, dear.", "lost": "You've also had a birthday. One candle. Oh, Norbert."}]},
 	"Ms. Quill": {"patience": 18, "of": [4, 2, 1, 2], "way": "shush", "note": "Won't stand for two \"wells\" in a row",
 		"ask": ["Which edition, Mr. Plunkett?", "And did you finish the book, or only the cover?", "Could you say that again, as a sentence?"], "story": ["A man argued with me in 2004. He's still in Biography.", "There's a book about that. You're sitting on it."],
 		"shrug": ["Shh.", "Mm. It's a view."], "dig": ["You spelled \"evidence\" with two Vs. On the poster.", "Page 88. Ranch dressing. I know it was you.", "You've had the large print edition since March. We don't mind."],
@@ -78,7 +88,9 @@ const PEOPLE := {
 			{"it": "WHERE THE UFO BOOKS GO", "says": "Fiction, Mr. Plunkett. Between trolls and used cars.", "well": ["Well, ACTUALLY, they belong in TRAVEL.", "Well, ACTUALLY, I moved them to Biography myself. Some of them are about FRIENDS."], "note": ["Dewey put it at 001.9. \"Mysteries.\" That's right next to KNOWLEDGE.", "The author has a PHOTO on the back. Would a liar have a photo?"],
 				"won": "001.9. ...That's correct. I'd like you to know how much I dislike this.", "lost": "When one lands and applies for a card, I'll move them."},
 			{"it": "WHETHER A BOOKMARK CAN BE FOOD", "says": "It was a chicken tender, Mr. Plunkett. In an atlas.", "well": ["Well, ACTUALLY, it's flat, it's dry, and it kept my PLACE.", "Well, ACTUALLY, monks used bacon. PROBABLY."], "note": ["Corners get folded. Ribbons get lost. Nobody forgets a TENDER.", "It was in Belgium. It's STILL in Belgium. That's what a bookmark DOES."],
-				"won": "I'll concede that it marked the page. All the way through to Portugal.", "lost": "The library's position is \"no gravy\", Mr. Plunkett. It's on the door. You're why it's on the door."}]},
+				"won": "I'll concede that it marked the page. All the way through to Portugal.", "lost": "The library's position is \"no gravy\", Mr. Plunkett. It's on the door. You're why it's on the door."},
+			{"it": "WHETHER A LATE BOOK IS STILL A LOAN", "says": "It's been nine years, Mr. Plunkett. We've had its chair filled.", "well": ["Well, ACTUALLY, a loan's got no END. That's what makes it TRUST.", "Well, ACTUALLY, I'm not late. I'm THOROUGH."], "note": ["The stamp says \"MAY 4\". It doesn't say WHICH.", "I've been keeping it WARM. Has the library ever kept a book WARM?"],
+		"won": "Which May. ...I've stamped forty thousand books, and I never once put the year.", "lost": "The fine is now worth more than the building. We're considering selling you."}]},
 	"Kiran": {"patience": 16, "of": [3, 2, 3, 1], "way": "hurry", "note": "He's on his break. Less time to answer",
 		"ask": ["Is this about a refund, man?", "Do you want it in a bag?", "Did you try turning it off?"], "story": ["Guy yesterday said the same thing. About a toaster.", "My manager tried to win one of these. He's in lawn care now."],
 		"shrug": ["Cool, cool.", "I just work here, man.", "Store policy."], "dig": ["You waved at the security monitor for ten minutes. That's you, man. That's a camera.", "Your loyalty card's got a loyalty card."],
@@ -86,7 +98,9 @@ const PEOPLE := {
 			{"it": "WHETHER TAPE SOUNDS BETTER", "says": "It hisses, man. That's the tape telling you to stop.", "well": ["Well, ACTUALLY, the hiss is the ROOM. It's the only honest instrument.", "Well, ACTUALLY, you can fix a tape with a PENCIL. Try that on a cloud."], "note": ["I've got the same song on both. On tape, it's LONGER.", "Side B exists. Name another thing with a Side B. PANTS don't count."],
 				"won": "Okay, the pencil thing's pretty good. I'll give you the pencil thing.", "lost": "We sell those now as \"vintage\", man. They're in the gift section. Next to the mugs."},
 			{"it": "WHAT \"WATERPROOF\" MEANS", "says": "It means splashes, man. You took it in the lake.", "well": ["Well, ACTUALLY, \"proof\" means PROOF. I PROVED it. It's in the lake.", "Well, ACTUALLY, a lake's only a splash that hasn't FINISHED."], "note": ["The box shows a FISH, Kiran. What's the fish for?", "Page two: \"suitable for all weather\". I was under some WEATHER."],
-				"won": "The fish. Yeah. I've always wondered about the fish. Here, take a new one.", "lost": "That's the logo, man. The company's called Trout."}]},
+				"won": "The fish. Yeah. I've always wondered about the fish. Here, take a new one.", "lost": "That's the logo, man. The company's called Trout."},
+			{"it": "IF THE EXTENDED WARRANTY'S A TRAP", "says": "It's nineteen dollars, man. I get a sticker if you say yes.", "well": ["Well, ACTUALLY, if they thought it'd WORK, they wouldn't need to PROMISE.", "Well, ACTUALLY, who's it extended FROM? Where's it been STANDING?"], "note": ["Page six. \"Not valid indoors.\" It's a LAMP, Kiran.", "I had one on a toaster. The toaster died. The warranty CAME TO THE FUNERAL."],
+		"won": "Not valid indoors. Huh. I've sold like two hundred of these.", "lost": "I got the sticker, man. You said \"yes, but\". That counts."}]},
 	"Wanda": {"patience": 19, "of": [2, 4, 1, 2], "way": "yep", "note": "She'll agree with you if you aren't careful",
 		"ask": ["You want gravy on that point, sugar?", "Who's been telling you that, hon?"], "story": ["My second husband argued like that. My third one didn't.", "Had a trucker cry on that stool. Same subject.", "There was a man who only ate beige. We buried him in a cream suit."],
 		"shrug": ["Order's up.", "Mm. Pass me that cloth."], "dig": ["You asked for the kids' menu, sugar. Last Tuesday. You did the maze.", "I cut your pancakes up. I've never charged for it."], "yep": ["You know what, sugar? You're right.", "I was just saying that to Dot."],
@@ -94,21 +108,27 @@ const PEOPLE := {
 			{"it": "WHETHER A TENDER IS A NUGGET", "says": "Same bird, sugar. One's had a longer day.", "well": ["Well, ACTUALLY, a nugget's a SHAPE. A tender's a CALLING.", "Well, ACTUALLY, you can't dip a nugget with DIGNITY. Your fingers go in."], "note": ["The Code of Honor, article one. I WROTE article one.", "A tender has a front and a back. Look at a nugget. Which way's it GOING?"],
 				"won": "A calling. ...I'm putting that on the menu, sugar. You're not getting paid for it.", "lost": "I make them both out of the same bucket, hon. I've seen the bucket."},
 			{"it": "HOW LONG YOU CAN SIT WITH ONE COFFEE", "says": "Till it's a different temperature than the room, sugar. That was Wednesday.", "well": ["Well, ACTUALLY, I'm not sitting WITH it. We're both just HERE.", "Well, ACTUALLY, I bought the coffee. The stool came FREE. I'm using the free part."], "note": ["The sign says \"Sit as long as you like\". It doesn't say who \"you\" IS. It's ME.", "The record's six hours, ten minutes. There's a plaque. I MADE the plaque."],
-				"won": "You keep the stool, hon. I'd only have to look at the wall.", "lost": "I've been topping it up, sugar. You've had fourteen. That's why you're talking like this."}]},
+				"won": "You keep the stool, hon. I'd only have to look at the wall.", "lost": "I've been topping it up, sugar. You've had fourteen. That's why you're talking like this."},
+			{"it": "WHETHER PIE'S A BREAKFAST", "says": "It's got fruit in it, sugar. So's the parking lot.", "well": ["Well, ACTUALLY, it's a DANISH with a roof on.", "Well, ACTUALLY, breakfast isn't a food. It's a TIME. And I've just got UP."], "note": ["Crust: wheat. Filling: apple. That's CEREAL and a FRUIT CUP. In a HAT.", "The menu says \"Pie, all day\". Morning's IN the day. I looked it UP."],
+		"won": "In a hat. All right, hon. I'll put a sausage next to it and we'll call it legal.", "lost": "You had it last night too, sugar. That's not breakfast. That's a shift."}]},
 	"Dot": {"patience": 13, "of": [3, 0, 3, 2], "way": "short", "note": "Hardly any patience, and she hits hard",
 		"ask": ["Why?", "That it?", "You buying gas?"], "story": ["Knew a guy. Same."], "shrug": ["Nope.", "Pump's free.", "Uh huh."], "dig": ["You drive a mower, hon.", "You called me about a squeak. It was your shoe.", "Hat's on backwards."],
 		"topics": [
 			{"it": "HOW TO CHECK OIL", "says": "Stick. Look. Done.", "well": ["Well, ACTUALLY, the stick only tells you what the oil WANTS you to know.", "Well, ACTUALLY, you've got to let it settle. For a WEEK. In the DARK."], "note": ["The manual's got forty pages on it. You used three WORDS.", "I dipped it twice. Two different answers. It's LYING, Dot."],
 				"won": "Huh. ...No, I've got nothing. Huh.", "lost": "It's a mower, hon."},
 			{"it": "WHETHER PUMP FOUR EXISTS", "says": "Doesn't.", "well": ["Well, ACTUALLY, there's a three and there's a five. Explain the GAP.", "Well, ACTUALLY, there's a hose there. It's humming. Put your EAR on it."], "note": ["Receipt, 1997. \"Pump 4: $6.\" Mom's got it FRAMED.", "Four concrete bases. Three pumps. That's a MISSING PUMP."],
-				"won": "Don't go telling people.", "lost": "There's no five either. That's the vacuum."}]},
+				"won": "Don't go telling people.", "lost": "There's no five either. That's the vacuum."},
+			{"it": "IF THE AIR SHOULD BE FREE", "says": "Air's a dollar.", "well": ["Well, ACTUALLY, it's already MINE. I've been USING it.", "Well, ACTUALLY, you're not selling air. You're selling a HOSE."], "note": ["There's five quadrillion tons of it. That's a LOT of dollars, Dot.", "I brought my own. In a BAG. You charged me for the BAG."],
+		"won": "Fine. Hose is a dollar.", "lost": "Then hold your breath."}]},
 	"Gus": {"patience": 21, "of": [2, 2, 2, 0], "way": "yep", "note": "Agrees with you, and means it",
 		"ask": ["You all right, Norb?", "Is that a yes?"], "story": ["Had a cow with that opinion.", "It rained, the day my father said that. He quit saying it."], "shrug": ["Yep.", "Could be.", "Tuesday."], "dig": ["Cow's scared of the hat."], "yep": ["Yep. That's right.", "I'd say so.", "That's what I always thought."],
 		"topics": [
 			{"it": "WHETHER COWS CAN COUNT", "says": "One of 'em can. She don't like to be asked.", "well": ["Well, ACTUALLY, they stand in GROUPS. You don't get groups without MATH.", "Well, ACTUALLY, they know when one's missing. That's SUBTRACTION."], "note": ["Four stomachs. That's a cow, keeping TALLY.", "I showed her three fingers. She blinked FOUR times. She's checking my WORK."],
 				"won": "I'll tell her you stuck up for her.", "lost": "She says it's eleven, whatever you were going to ask."},
 			{"it": "THE RIGHT WAY TO LEAN ON A FENCE", "says": "There's one elbow, and there's two elbow.", "well": ["Well, ACTUALLY, there's a third way. It's HIP. Nobody TEACHES it anymore.", "Well, ACTUALLY, the fence is leaning on YOU, Gus. Think about it."], "note": ["I fell over yours at 4:15. It wasn't built for a NOVICE.", "Physics. Every lean has an equal and opposite POST."],
-				"won": "Hip. ...Well, I'll be. That's comfortable.", "lost": "You're in the trough, Norb."}]},
+				"won": "Hip. ...Well, I'll be. That's comfortable.", "lost": "You're in the trough, Norb."},
+			{"it": "WHAT THE SCARECROW'S FOR", "says": "He's not for anything. He just turned up.", "well": ["Well, ACTUALLY, it's a CROW he's scaring. It's in the NAME.", "Well, ACTUALLY, he's got my COAT on, Gus. I've been looking for that COAT."], "note": ["Eleven crows on him, Tuesday. That's not scared. That's a MEETING.", "He faces the road at night. He faces the house by DAY."],
+		"won": "I figured he was yours.", "lost": "He says it's his coat, Norb."}]},
 	"Brad": {"patience": 15, "of": [2, 3, 2, 3], "way": "loud", "note": "Gets personal. For the camera",
 		"ask": ["Bro, do you even have a channel?", "Is that a source or a sandwich?"], "story": ["So I did a video on this. Eleven minutes. Smash that button.", "My old roommate believed that. He's a dentist now, so."],
 		"shrug": ["Debunked.", "Bird.", "Next."], "dig": ["Nice cape, bro.", "Your mom subscribed to me. She's got the bell on.", "It's a FEDORA, bro."],
@@ -116,7 +136,9 @@ const PEOPLE := {
 			{"it": "WHETHER THE SKY IS EVEN INTERESTING", "says": "It's air, bro. Then more air. Then it's night.", "well": ["Well, ACTUALLY, it's the only thing EVERYBODY'S under. That's called a LEAD.", "Well, ACTUALLY, you've filmed it four hundred times. For something that isn't THERE."], "note": ["Your video, minute six. You flinched at a CLOUD.", "The sky's older than your channel. It's got better NUMBERS."],
 				"won": "Okay, the cloud thing. I thought we edited that out. Don't post that.", "lost": "That's going in the video, bro. I'm calling it \"MAN LOSES TO AIR\"."},
 			{"it": "WHO WAS HERE FIRST", "says": "I've been debunking since ninth grade, bro.", "well": ["Well, ACTUALLY, I've been wrong since KINDERGARTEN. I mean RIGHT.", "Well, ACTUALLY, you can't have a debunk without a BUNK. I'm the BUNK."], "note": ["My first post: 1999. Yours: a photo of your ABS. 2012.", "There's a stool in the diner with a dent. That's my DENT, Brad."],
-				"won": "I'm not saying you invented me. ...I'm not saying that on camera.", "lost": "Forty one thousand followers, bro. You've got a guy called FirstGuy."}]},
+				"won": "I'm not saying you invented me. ...I'm not saying that on camera.", "lost": "Forty one thousand followers, bro. You've got a guy called FirstGuy."},
+			{"it": "IF ANYBODY'S EVER READ THE COMMENTS", "says": "I've got a guy for that, bro. He cries.", "well": ["Well, ACTUALLY, I've read all of yours. I WROTE half of them.", "Well, ACTUALLY, a comment's a letter that's brave enough to be WRONG in public."], "note": ["\"nice vid\", 2016. You pinned that. It was your MOTHER, Brad.", "Four hundred and six people said \"first\". Do the MATH."],
+		"won": "You're TruthHound? You're the guy who corrects my captions? ...They're better now. Thanks.", "lost": "Comments are off, bro."}]},
 	"Regular Steve": {"patience": 17, "of": [3, 3, 2, 1], "way": "odd", "note": "Nobody knows what he's going to do next",
 		"ask": ["IS THIS A QUARREL OR A DANCE?", "DO I WIN THE HAT?", "WHICH OF US IS THE LOUD ONE?"], "story": ["I TOO WAS A CHILD. IT WAS SHORT. I WAS SHORT.", "ONE TIME, I HAD A LAWN. THIS IS THAT TIME."],
 		"shrug": ["I AM MOVING MY SHOULDERS. THAT IS ALL OF THEM.", "HA. HA. WEATHER."], "dig": ["YOUR FACE HAS A SECOND FACE GROWING ON IT.", "I HAVE SEEN YOUR KNEES. THEY ARE THE SAME AS EACH OTHER."],
@@ -124,14 +146,18 @@ const PEOPLE := {
 			{"it": "WHAT LAMPS ARE FOR", "says": "THEY ARE FOR LUNCH. I MEAN, THEY ARE FOR A ROOM.", "well": ["Well, ACTUALLY, you look at things BY them. Not AT them. And not with your MOUTH.", "Well, ACTUALLY, that one's still got the PRICE on it. So's your tie."], "note": ["The box says \"60 watts\". It doesn't say \"serves four\".", "There's a bite out of the shade, Steve. It's YOUR bite. I've got a cast."],
 				"won": "I SURRENDER THE LAMP. PLEASE. TAKE IT BEFORE I AM HUNGRY.", "lost": "THEN WHY IS IT WARM. ANSWER THAT. THEN WHY IS IT WARM."},
 			{"it": "HOW MANY EYES IS NORMAL", "says": "TWO. I LOOKED IT UP. TWO IS THE NUMBER.", "well": ["Well, ACTUALLY, nobody's ever had to look that UP, Steve.", "Well, ACTUALLY, it's two in the FRONT. You're counting like there's a BACK."], "note": ["You blinked one at a time. Left. Right. Then the TIE moved.", "Potatoes have nine. Nobody calls a potato NORMAL."],
-				"won": "YOU HAVE BEATEN ME. I WILL NOW CLOSE BOTH. AND ALSO THE OTHERS. I MEAN BOTH.", "lost": "TWO IS THE NUMBER. I HAVE THE CARD. IT IS FROM A SHOP."}]},
+				"won": "YOU HAVE BEATEN ME. I WILL NOW CLOSE BOTH. AND ALSO THE OTHERS. I MEAN BOTH.", "lost": "TWO IS THE NUMBER. I HAVE THE CARD. IT IS FROM A SHOP."},
+			{"it": "WHAT A HANDSHAKE IS", "says": "IT IS WHEN TWO ARMS AGREE.", "well": ["Well, ACTUALLY, you've got to let GO at the end, Steve. It's been a MINUTE.", "Well, ACTUALLY, it's one hand. You brought THREE."], "note": ["Two pumps for business. Three for a wedding. You did FORTY ONE. I'm MARRIED now.", "The hand's meant to be attached. To the SAME person."],
+		"won": "TAKE IT BACK THEN. I HAVE A DRAWER OF THEM. OF HANDSHAKES. I MEAN FRIENDS.", "lost": "AND YET YOU ARE STILL HOLDING IT."}]},
 	"Zib": {"patience": 17, "of": [3, 3, 1, 1], "way": "yep", "note": "He's only pleased to be asked",
 		"ask": ["Do YOU say \"well, actually\"? We say it with a click.", "Is this what friends do? Is this it?"], "story": ["I had this argument once. With the wall. I lost.", "My mother says the same thing. Then she vacuums."], "shrug": ["That's fair. That's also canon.", "Hm. In the director's cut, maybe."], "dig": ["You breathe through the mouth when you're losing. So do I."], "yep": ["YES. EXACTLY. That's what I've been SAYING.", "I've got that on a shirt."],
 		"topics": [
 			{"it": "WHICH ONE OF US IS THE ALIEN", "says": "From here, it's you. I checked on a map.", "well": ["Well, ACTUALLY, I was the one LOOKING. The alien's whoever's FOUND.", "Well, ACTUALLY, you've got the ship. That's a very alien thing to HAVE."], "note": ["Dictionary: \"belonging to a foreign place\". I don't belong in ANY of them. I WIN.", "Three TV shows and a cereal agree with me."],
 				"won": "I'm the alien. I'm the ALIEN! I've got to tell Mom.", "lost": "It says \"HUMAN\" on your visitor pass. In red. With a little skull."},
 			{"it": "WHETHER THE CHAIR RECLINES TOO FAR", "says": "There's no \"too far\". There's only \"the floor\".", "well": ["Well, ACTUALLY, past eleven clicks it's a BED. And then you've got to make it.", "Well, ACTUALLY, the best angle's 112 degrees. You can see the snack AND the screen."], "note": ["I've still got the mark. On the wall. From the back of my HEAD.", "Chairs have a warranty. It ends at \"supine\"."],
-				"won": "112. Hang on. Hang on. ...Oh. Oh, that's HOME.", "lost": "I haven't seen my own feet since spring. I'm not going back."}]},
+				"won": "112. Hang on. Hang on. ...Oh. Oh, that's HOME.", "lost": "I haven't seen my own feet since spring. I'm not going back."},
+			{"it": "WHICH SEASON WAS THE BEST ONE", "says": "Four. The one where you fell in the lake.", "well": ["Well, ACTUALLY, I was PUSHED. By a DUCK. The show left out the DUCK.", "Well, ACTUALLY, there aren't SEASONS, Zib. That was my LIFE."], "note": ["Season two had the van. EVERYBODY likes the van.", "I've had my birthday in every one. You can't do that with a SHOW."],
+		"won": "We all cried at the duck. We just didn't know it was the duck.", "lost": "Four's got the hat on fire. I'm sorry. It's four."}]},
 }
 
 ## For anybody else who's standing about.
@@ -157,6 +183,22 @@ const ANY_TOPICS := [
 		"won": "I did chew it. I've been chewing it for years. Why did nobody say?", "lost": "It had a crouton in it."},
 	{"it": "WHO'S IN CHARGE OF THE MOON", "says": "Isn't it just up there?", "well": ["Well, ACTUALLY, \"just up there\" is a POSITION. Somebody HOLDS that position.", "Well, ACTUALLY, it's got a flag in it. You don't put a flag in a thing with no BOSS."], "note": ["It's kept the same face to us for four billion years. That's MANNERS. Or it's hiding its BACK.", "Tides. That's a MONTHLY payment."],
 		"won": "I've never thanked it. I feel terrible.", "lost": "I'll look it up when I get home. Oh, look. Home."},
+	{"it": "WHETHER A TOMATO'S A FRUIT", "says": "I just need it for a sandwich.", "well": ["Well, ACTUALLY, it's a BERRY. So's a banana. A strawberry ISN'T. Sit DOWN.", "Well, ACTUALLY, it's a fruit that got in with the wrong SALAD."], "note": ["Supreme Court, 1893. They called it a vegetable. It had no LAWYER.", "It's got seeds. So has GRAVEL, according to a man I know."],
+		"won": "A berry. I've been putting berries on burgers.", "lost": "Then why isn't it in the pie?"},
+	{"it": "IF YOU CAN FOLD A FITTED SHEET", "says": "I just sort of ball it up.", "well": ["Well, ACTUALLY, that's what they're COUNTING on.", "Well, ACTUALLY, it's got four corners and no SIDES. It's a TRAP with a thread count."], "note": ["There's a video. The woman in it has never been seen AGAIN.", "I did it once. In 2013. Nobody was HOME."],
+		"won": "So it's not just me? It's not just ME?", "lost": "I've got a guy who does it. He's my husband."},
+	{"it": "WHO INVENTED THE HIGH FIVE", "says": "Everybody knows what a high five is.", "well": ["Well, ACTUALLY, it was invented in 1977. Before that, people just STOOD there.", "Well, ACTUALLY, the LOW five came first. We went UP. Ask yourself WHY."], "note": ["Eleven Tuesdays I've held my hand out. That's a STUDY.", "A five needs a SECOND person. It's basically a CONTRACT."],
+		"won": "Before 1977 they just stood there. That's so sad.", "lost": "Up high. ...Too slow."},
+	{"it": "WHETHER THE MALL FOUNTAIN GRANTS WISHES", "says": "I threw a dime in once.", "well": ["Well, ACTUALLY, a dime's only a MAYBE. You want a QUARTER.", "Well, ACTUALLY, somebody's GETTING those coins. That's not a wish. That's a WAGE."], "note": ["I wished for a hat. I HAVE a hat. EXPLAIN that.", "Twelve dollars in it on Monday. NONE on Tuesday. That's a lot of wishes for a JANITOR."],
+		"won": "So where's my pony?", "lost": "It worked, though. I wished you'd stop following me. Any minute now."},
+	{"it": "HOW LONG A MINUTE IS", "says": "I'll only be a minute.", "well": ["Well, ACTUALLY, nobody's EVER been a minute. I've TIMED them.", "Well, ACTUALLY, it's sixty seconds. But whose SECONDS?"], "note": ["My mother's minute: eleven. The dentist's: forty. HIS clock's got no HANDS.", "I counted one once. I got to fifty EIGHT."],
+		"won": "I've never been a minute. Not once. My poor kids.", "lost": "That was four. You've had four."},
+	{"it": "WHETHER GEESE KNOW WHERE THEY'RE GOING", "says": "South, isn't it?", "well": ["Well, ACTUALLY, the one in FRONT'S guessing. The rest are being POLITE.", "Well, ACTUALLY, it's a V. For WHAT? Nobody's ASKED."], "note": ["I followed them once. They went to a GOLF COURSE.", "They swap leaders every mile. That's not teamwork. That's BLAME."],
+		"won": "They looked so sure. They always look so SURE.", "lost": "One's looking at you. I'd go."},
+	{"it": "IF ELEVATOR BUTTONS DO ANYTHING", "says": "I press it twice, to be safe.", "well": ["Well, ACTUALLY, the CLOSE DOOR one isn't even PLUGGED IN.", "Well, ACTUALLY, it comes when it LIKES. You're only telling it you're SAD."], "note": ["I pressed one for an hour. The building had one FLOOR.", "There's no thirteen. So who's on FOURTEEN?"],
+		"won": "Not plugged in. All those years. All that pressing.", "lost": "This is my floor. This is a parking lot, but it's my floor."},
+	{"it": "WHAT'S IN A HOT DOG", "says": "I try not to think about it.", "well": ["Well, ACTUALLY, that's step ONE. Of what THEY want.", "Well, ACTUALLY, it's not hot, and it's not a DOG. That's two lies in one BUN."], "note": ["Ten in a pack. Eight buns. Somebody's EATING the other two.", "It says \"meat\". In QUOTES. On the PACKET."],
+		"won": "Two lies in one bun. I'm going to have to sit down.", "lost": "Mustard, mostly."},
 ]
 
 ## What Mom's got ready, when he's beaten nearly everybody else.
@@ -168,7 +210,7 @@ const TITLES := [[0, "Unheard"], [1, "Man With A Point"], [3, "Town Pedant"], [6
 const START := 12
 
 
-const MEDALS := {"db_ten": ["The Golden Footnote", "Ten people. I was right at ALL of them.", "Win a debate with ten different people."], "db_combos": ["The Full Repertoire", "Eight ways to say the same thing. The thing's \"no\".", "Find every combo."]}
+const MEDALS := {"db_ten": ["The Golden Footnote", "Ten people. I was right at ALL of them.", "Win a debate with ten different people."], "db_combos": ["The Full Repertoire", "Eight ways to say the same thing. The thing's \"no\".", "Find the first eight combos."], "db_mic": ["Headliner", "Ten in a row. They had to turn the LIGHTS off.", "Out-argue ten people in a row at the open mic."]}
 
 const FIRST := [["Norb", "Well..."], ["Norb", "...ACTUALLY."]]
 ## What he says walking away: [won, lost].
@@ -296,11 +338,166 @@ static func topic(who: String) -> Dictionary:
 
 
 static func medal(id: String) -> bool:
-	return beaten() >= 10 if id == "db_ten" else COMBOS.all(func(q: Array) -> bool: return knows(q[0]))
+	if id == "db_mic": return int(box().get("mic", 0)) >= 10
+	return beaten() >= 10 if id == "db_ten" else COMBOS.slice(0, 8).all(func(q: Array) -> bool: return knows(q[0]))
 
 
 static func final_due() -> bool:
 	return beaten() >= 10 and not box().get("final", false)
+
+
+# ================================================================ the open mic
+
+## People who only turn up for that.
+const REGULARS := {
+	"Gavin The Auctioneer": {"patience": 17, "of": [2, 3, 1, 2], "way": "hurry", "note": "Talks fast. Less time to answer",
+		"ask": ["Do I hear a reason? Do I hear two? Two reasons, the man in the hat!", "Any advance on \"because\"?"], "story": ["Sold a barn once with the family still in it. They came to nine hundred.", "Going once. That's a true story. Going twice."], "shrug": ["No bid.", "Pass. Next lot."], "dig": ["What am I bid for the cape? ...Nothing. Nothing for the cape.", "Lot 14: one gentleman, slight wear."],
+		"topics": [{"it": "WHAT ANYTHING'S WORTH", "says": "Whatever two fools'll pay for it, sir. I only need the one.", "well": ["Well, ACTUALLY, worth's on the INSIDE. That's why they shake the BOX.", "Well, ACTUALLY, I've got a cup you can't put a price on. I've TRIED. It's got a chip."], "note": ["1954 hat. Went for eleven dollars. I'd have paid TWELVE. I had to go to BED.", "You sold a barn, Gavin. With a FAMILY in it."],
+		"won": "Sold! To the gentleman. I don't know what. But sold.", "lost": "Going once. Going twice. Gone, sir. That was you."}]},
+	"Marjorie And Little Pete": {"patience": 18, "of": [3, 2, 1, 3], "way": "yep", "note": "One of them agrees with you. It's the puppet",
+		"ask": ["Pete wants to know if that's your real beard.", "What do YOU think, Pete?"], "story": ["We did a cruise once, Pete and me. They only paid for one lunch.", "He was a chair leg, before. He doesn't like to talk about it."], "shrug": ["Pete's thinking.", "*the puppet looks at the ceiling*"], "dig": ["Pete says your sandals are crying.", "Pete says things. I can't stop him. I've tried a SOCK."], "yep": ["\"HE'S RIGHT, MARJORIE.\" ...Pete!", "\"I LIKE HIM.\" You like everybody, Pete."],
+		"topics": [{"it": "WHO'S DOING THE TALKING", "says": "It's all Pete, love. I'm only here for the arms.", "well": ["Well, ACTUALLY, your LIPS moved. Pete's DIDN'T. Pete's the better ACTOR.", "Well, ACTUALLY, if he's doing the talking, who's paying his RENT?"], "note": ["I watched your throat. It said \"bottle of beer\". It said \"gottle\".", "He's got a hole in the back, Marjorie. So's my CASE. I mean YOURS."],
+		"won": "\"HE GOT US, MARJORIE.\" ...He did, Pete. He got us.", "lost": "\"GOODNIGHT, EVERYBODY!\" He always gets the last word. I don't know how."}]},
+	"A Lawyer From Toledo": {"patience": 20, "of": [4, 1, 2, 2], "way": "diary", "note": "Objects to a footnote now and then",
+		"ask": ["And where were you on the night of any of this?", "Is that hearsay, or did somebody say it?", "Yes or no. ...I haven't asked it yet."], "story": ["I once cross-examined a parrot. It settled."], "shrug": ["No further questions.", "Let the record show he shrugged first."], "dig": ["Isn't it true that you live downstairs?", "I put it to you that it's a fedora."],
+		"topics": [{"it": "WHETHER ANY OF THIS IS ADMISSIBLE", "says": "Objection.", "well": ["Well, ACTUALLY, you can't object. I haven't STARTED. That's a PRE-jection.", "Well, ACTUALLY, I'm my own lawyer. My client's INNOCENT, and he's got a lovely VOICE."], "note": ["Exhibit A: this napkin. Exhibit B: what's ON the napkin.", "Habeas corpus. \"You have the body.\" I've got ALL of mine, thank you."],
+		"won": "I'd like a recess. I'd like to call my father. He always said Toledo.", "lost": "Sustained. I can do that. I checked. Nobody's in charge here."}]},
+	"The Town Crier (Retired)": {"patience": 19, "of": [1, 4, 1, 3], "way": "loud", "note": "Gets personal, at volume",
+		"ask": ["WHO GOES THERE? ...FORCE OF HABIT."], "story": ["TEN O'CLOCK, AND ALL'S WELL! IT'S FOUR. BUT IT WAS TEN ONCE.", "THEY REPLACED ME WITH A SIGN! THE SIGN FELL DOWN!", "I ANNOUNCED MY OWN WEDDING! SHE HADN'T SAID YES YET!"], "shrug": ["HM!"], "dig": ["HEAR YE! THE MAN'S GOT RANCH ON HIS ELBOW!", "OYEZ! HIS FLY! OYEZ!"],
+		"topics": [{"it": "WHAT TIME IT IS", "says": "FOUR O'CLOCK! AND ALL'S WELL!", "well": ["Well, ACTUALLY, it's 4:10, and I can think of THREE things that aren't.", "Well, ACTUALLY, all's NEVER well. Somebody's always got a SPLINTER."], "note": ["My watch has two hands. Yours are full of BELL.", "You said \"four\" at four, and you're STILL saying it. It's MOVED."],
+		"won": "IT'S FOUR TEN! AND HE'S RIGHT! AND I'M GOING HOME!", "lost": "CAN'T HEAR YOU! BELL!"}]},
+}
+## What's written on the cards, for one night only: [name, what it does].
+const CARDS := {
+	"deep": ["Speak From The Belt", "a \"well\" hits 1 harder"], "sad": ["Think Of The Prequels", "a sigh hits 1 harder"], "ink": ["Smaller Writing", "a footnote hits 1 harder"], "brim": ["A Stiffer Brim", "tipping the hat takes 1 more off"],
+	"combo": ["Practiced In The Mirror", "combos hit 2 harder"], "lungs": ["Took The Stairs", "2 more breath"], "prep": ["Did The Reading", "start with a footnote"], "thick": ["Thicker Coat", "3 more dignity"],
+	"slow": ["Clear The Throat", "40% more time to answer"], "tells": ["Sat In The Front Row", "always see what's coming next"], "water": ["Glass Of Water", "get back 2 more dignity between rounds"], "pie": ["Wanda's Slid Him A Pie", "all his dignity back, now"],
+}
+
+
+static func people(p: Place) -> void:
+	if p.key != "pudding" or p.things.has("db_mic") or G.chapter < 2: return
+	p.put("micstand", MIC.x, MIC.z, 0, {}, {"id": "db_mic", "name": "Open mic. Every night. Nobody's signed up", "reach": 1.4})
+
+const MIC := Vector3(19.6, 0, 57.5)
+
+
+static func verb(id: String) -> String:
+	return "Take the open mic" if id == "db_mic" else ""
+
+
+static func wants(id: String) -> bool:
+	return id == "db_mic" and not box().has("mic_seen")
+
+
+static func use(s: Story, id: String) -> bool:
+	if id != "db_mic": return false
+	await mic(s)
+	return true
+
+
+## Who's next. The ones who only come for this are every third; the rest are whoever's in.
+static func rival(n: int, seen: Array) -> String:
+	if n % 10 == 0: return "Mom"
+	var l: Array = REGULARS.keys() if n % 3 == 0 else PEOPLE.keys().filter(func(k: String) -> bool: return k not in ["Mom", "Zib"])
+	var left: Array = l.filter(func(k: String) -> bool: return k not in seen)
+	return (left if not left.is_empty() else l).pick_random()
+
+
+static func deal(have: Array) -> Array:
+	var l: Array = CARDS.keys().filter(func(k: String) -> bool: return not (k == "tells" and k in have) and not (k == "prep" and have.count(k) > 2))
+	l.shuffle()
+	return l.slice(0, 3)
+
+
+static func mic(s: Story) -> void:
+	var g := s.g
+	var b := box()
+	g.lock()
+	if G.hero != "Norb" or not s.cases_open():
+		await s.say("Norb", "Not now. I'd want to PREPARE.")
+		g.hush()
+		g.loose()
+		return
+	if not b.has("mic_seen"):
+		b["mic_seen"] = 1
+		await s.say("Wanda", "It's for singing, sugar. Nobody's ever sung.")
+		await s.say("Norb", "I'm not going to SING, Wanda.")
+		await s.say("Wanda", "One at a time, then. You keep the mic till somebody shuts you up.")
+		g.hush()
+	await s.say("Norb", ["It's on. It's been on this whole TIME.", "Testing. TESTING. One, two. ...That's all the numbers I need.", "There's nobody in line. That's because they're AFRAID."].pick_random())
+	var i := await g.ask(["Take on all comers (best: %d in a row)" % int(b.get("mic", 0)), "Leave it"])
+	g.hush()
+	if i != 0:
+		g.loose()
+		return
+	var was := g.norb.position
+	g.norb.position = MIC + Vector3(-0.55, 0, 0.75)
+	g.cam(MIC + Vector3(0.4, 0, 1.6), 6.0)
+	var n := 0
+	var cards: Array = []
+	var seen: Array = []
+	var pride := 99
+	while true:
+		n += 1
+		var who := rival(n, seen)
+		seen.append(who)
+		var w: Dictionary = REGULARS.get(who, person(who))
+		var p := g.place.person(who, MIC.x + 1.5, MIC.z + 1.0, -90, "stand", "db_foe")
+		g.face(p, g.norb)
+		g.face(g.norb, p)
+		Sound.play("bell" if ResourceLoader.exists("res://sounds/bell.ogg") else "ding")
+		var t_: Dictionary = w.topics[randi() % w.topics.size()]
+		var m := Duel.new({"who": who, "them": p, "words": w, "topic": t_, "tougher": n - 4 + n * n / 14, "sharp": n / 6, "perks": cards, "dignity": pride, "round": n})
+		var score := await g.play(m)
+		pride = m.last_pride
+		g.norb.pose = "stand"
+		if score > 0.0: await s.say(who, t_.won)
+		elif score == 0.0: await s.say(who, t_.lost)
+		g.hush()
+		g.place.drop("db_foe")
+		if score <= 0.0: break
+		if n > int(b.get("mic", 0)):
+			b["mic"] = n
+			if n in [3, 5, 10]: G.cred += 1
+		pride += 5 + 2 * cards.count("water")
+		var three := deal(cards)
+		if g.robot: s.right = randi() % 3
+		var k := await g.ask(three.map(func(q: String) -> String: return "%s: %s" % CARDS[q]) + ["Leave it there, while he's winning"])
+		s.right = -1
+		g.hush()
+		if k > 2:
+			n += 1
+			break
+		if three[k] == "pie": pride = 99
+		else: cards.append(three[k])
+	n -= 1
+	g.cam_back()
+	g.norb.position = g.place.nearest_free(was)
+	await s.say("Wanda", ["Well. You held it right, sugar.", "That's %d. The jukebox has never done %d." % [n, n], "%d in a row. I've had folks leave their HUSBANDS here for less." % n][0 if n == 0 else 1 if n < 5 else 2])
+	await s.say("Norb", "They'll be talking about this. I'll be the one TALKING, but still.")
+	g.hush()
+	if n >= 5 and "db_beret" not in G.owned: await s._new_hat("db_beret")
+	g.loose()
+	Traits.learn("explain", minf(6.0, n))
+	G.save()
+
+
+const HATS := [["db_beret", "The Orator", "It's a beret. It slants toward whoever's WRONG.", "won"]]
+
+
+static func hat(which: String, m: Kit.Mesher, y: float) -> bool:
+	if which != "db_beret": return false
+	m.cyl(Vector3(0, y - 0.01, 0), 0.165, 0.17, 0.035, Color("5a1a24"), 15, 0, 18).ball(Vector3(0.05, y + 0.05, 0), Vector3(0.23, 0.065, 0.21), Color("8a2a38"), 15).cyl(Vector3(0.05, y + 0.1, 0), 0.012, 0.008, 0.045, Color("5a1a24"), 0, 0, 8)
+	return true
+
+
+const LOOKS := {
+	"Gavin The Auctioneer": {"skin": "e0b090", "hair": "6a4a2a", "beard": "stache", "top": "a83a2a", "legs": "2a2a34", "hat": "cap", "hat_c": "d8c8a0", "tall": 1.06},
+	"Marjorie And Little Pete": {"skin": "e6c0a8", "hair": "c8c0b8", "hair_style": "bun", "dress": "4a7a6a", "pat": 4, "glasses": "3a3a5a", "tall": 0.94},
+	"A Lawyer From Toledo": {"skin": "8a5c40", "hair": "1c1818", "top": "3a3e4a", "legs": "3a3e4a", "glasses": "2a2a2a", "tall": 1.04},
+	"The Town Crier (Retired)": {"skin": "e0a890", "hair": "e8e4dc", "beard": "full", "top": "9a2430", "legs": "2a2420", "belly": 0.7, "tall": 1.0},
+}
 
 
 # ================================================================ the duel
@@ -336,6 +533,14 @@ class Duel extends Mini:
 	var online := false
 	var full_mouth := false
 	var hinted := 0
+	var top_breath := FULL
+	var perks: Array = [] # index cards, from the open mic
+	var last_pride: int:
+		get: return dignity
+
+	func _has(k: String) -> int:
+		return perks.count(k)
+
 
 	func begin() -> void:
 		who = o.who
@@ -346,8 +551,13 @@ class Duel extends Mini:
 		most = maxi(6, roundi((int(words.patience) + int(o.get("tougher", 0))) / Settings.by(1.25, 1.0)))
 		patience = most
 		best = roundi(START * Settings.by(1.3, 1.0)) + mini(1, Traits.level("explain") / 5)
-		dignity = best
-		secs = 99.0 if Settings.easy else Settings.by(13.0, 9.0) * (0.75 if words.way == "hurry" else 1.0)
+		perks = o.get("perks", [])
+		best += 3 * _has("thick")
+		top_breath = FULL + 2 * _has("lungs")
+		breath += 2 * _has("lungs")
+		notes = mini(3, _has("prep"))
+		dignity = mini(best, int(o.get("dignity", best)))
+		secs = 99.0 if Settings.easy else Settings.by(13.0, 9.0) * (0.75 if words.way == "hurry" else 1.0) * (1.0 + 0.4 * _has("slow"))
 		plan = [_next(), _next()]
 		their_line = top.says
 		his_line = ""
@@ -376,6 +586,7 @@ class Duel extends Mini:
 
 	## Whether what they're up to can be read at all.
 	func plain(i: int) -> bool:
+		if _has("tells") > 0: return true
 		if i == 1: return words.way != "odd" and not o.get("blind", false)
 		return words.way != "odd" or (turns * 7 + asked) % 3 != 1
 
@@ -400,27 +611,27 @@ class Duel extends Mini:
 			news = "SHUSHED" if hushed else "OUT OF BREATH"
 			news_c = Color("ff7a6a")
 			chain = []
-			breath = mini(FULL, breath + 1)
+			breath = mini(top_breath, breath + 1)
 			sighs = 0
 		else:
 			match k:
 				SIGH:
-					hit = 1
-					breath = mini(FULL, breath + 2)
+					hit = 1 + _has("sad")
+					breath = mini(top_breath, breath + 2)
 					sighs = mini(2, sighs + 1)
 					his_line = fresh("0", HIS[SIGH])
 				WELL:
-					hit = 3 + sighs + notes
+					hit = 3 + sighs + notes + _has("deep")
 					breath -= 2
 					sighs = 0
 					his_line = fresh("w", top.well) if said.get("w", []).size() < top.well.size() else fresh("1", HIS[WELL])
 				NOTE:
-					hit = 1 + notes
+					hit = 1 + notes + _has("ink")
 					breath -= 1
 					notes = mini(3, notes + 1)
 					his_line = fresh("n", top.note) if said.get("n", []).size() < top.note.size() else fresh("2", HIS[NOTE])
 				HAT:
-					took = maxi(0, took - 1)
+					took = maxi(0, took - 1 - _has("brim"))
 					his_line = fresh("3", HIS[HAT])
 			if plan[0] == "shrug" and k == WELL: hit = maxi(1, hit - 3) # it goes straight past them
 			if plan[0] == "yep":
@@ -437,9 +648,9 @@ class Duel extends Mini:
 				chain.append(k)
 				var c := combo_of(chain)
 				if not c.is_empty():
-					hit += int(c[3])
+					hit += int(c[3]) + 2 * _has("combo")
 					dignity = mini(best, dignity + int(c[4]))
-					breath = mini(FULL, breath + int(c[5]))
+					breath = mini(top_breath, breath + int(c[5]))
 					notes = mini(3, notes + int(c[6]))
 					his_line = fresh(c[0], c[7])
 					news = c[2]
@@ -449,6 +660,7 @@ class Duel extends Mini:
 					chain = []
 					Sound.play("slam", -4.0)
 					if Game.me: Game.me.stage.shake = 0.3
+		if took > 0: took += int(o.get("sharp", 0))
 		if words.way == "gas" and plan[0] == "shrug" and not right: patience = mini(most, patience + 2)
 		patience -= hit
 		dignity -= took
@@ -482,14 +694,14 @@ class Duel extends Mini:
 		plan = [plan[1], _next()]
 		if plan[0] == "yep" and not words.has("yep"): plan[0] = "shrug"
 		if words.way == "feeds" and turns % 4 == 3:
-			breath = mini(FULL, breath + 2)
+			breath = mini(top_breath, breath + 2)
 			full_mouth = true
 			chain = []
-			news = "SHE'S HANDED YOU A BISCUIT"
+			news = "THERE'S A BISCUIT IN HIS HAND NOW"
 			news_c = UI.AMBER
 		elif words.way == "diary" and turns % 4 == 2 and notes > 0:
 			notes -= 1
-			news = "SHE'S CHECKED THAT FOOTNOTE. IT'S OUT"
+			news = "THAT FOOTNOTE'S BEEN CHECKED. IT'S OUT"
 			news_c = Color("ff7a6a")
 		else: news = ""
 		their_line = fresh(plan[0], words.get(plan[0], ANYONE.get(plan[0], ["..."])))
@@ -629,11 +841,11 @@ class Duel extends Mini:
 			draw_rect(Rect2(at - Vector2(w / 2, 38), Vector2(w, 52)), Color(0, 0, 0, 0.72))
 			middle(at, news, 38, news_c, Kit.title)
 		# breath, and how sharp he is
-		draw_rect(Rect2(b.position.x, b.position.y - 36, 330 if notes > 0 else 204, 32), dark)
+		draw_rect(Rect2(b.position.x, b.position.y - 36, (210 if notes > 0 else 84) + top_breath * 20, 32), dark)
 		text(Vector2(b.position.x + 8, b.position.y - 14), "BREATH", 18, UI.DIM, Kit.bold)
-		for i in FULL:
+		for i in top_breath:
 			draw_circle(Vector2(b.position.x + 84 + i * 20, b.position.y - 20), 7, Color("9ad0ff") if i < breath else Color(1, 1, 1, 0.14))
-		if notes > 0: text(Vector2(b.position.x + 212, b.position.y - 14), "FOOTNOTES " + "¹²³".substr(0, notes), 18, UI.AMBER, Kit.bold)
+		if notes > 0: text(Vector2(b.position.x + 92 + top_breath * 20, b.position.y - 14), "FOOTNOTES " + "¹²³".substr(0, notes), 18, UI.AMBER, Kit.bold)
 		# his four answers
 		for k in 4:
 			var r := slot(k)
@@ -667,6 +879,7 @@ class Duel extends Mini:
 				draw_rect(c, UI.AMBER if j < on else Color("33383c"))
 				_arrow(c.get_center(), q[1][j], Color("1a1408") if j < on else UI.TEXT)
 			text(Vector2(x + 76, yy), (q[2] as String).capitalize(), 16, UI.AMBER if on > 0 else UI.DIM)
+		if o.has("round"): text(Vector2(24, 276), "ROUND %d" % int(o.round), 22, UI.AMBER, Kit.bold)
 		draw_rect(Rect2(12, 92, 262, 158), Color(0.045, 0.045, 0.055, 0.8))
 		text(Vector2(24, 116), "WHAT WORKS ON WHAT", 18, UI.DIM, Kit.bold)
 		for i in 4:
@@ -740,4 +953,37 @@ static func robot(g: Game) -> void:
 			print("DEBATE level %d %s: won %d of 40, longest %d" % [level, who, won_, long])
 			if won_ < [26, 17, 8, 1][level] or long >= 200: push_error("ROBOT FAILED: too hard: " + who)
 	Settings.level = was
+	seed(7)
+	for level in [0, 1, 3]: # a night at the open mic, till somebody shuts him up
+		Settings.level = level
+		var nights: Array = []
+		for night in 12:
+			var pride := 99
+			var cards: Array = []
+			var n := 0
+			while n < 40:
+				n += 1
+				var who := rival(n, [])
+				var w: Dictionary = REGULARS.get(who, person(who))
+				var m := Duel.new({"who": who, "words": w, "topic": w.topics[0], "tougher": n - 4 + n * n / 14, "sharp": n / 6, "perks": cards, "dignity": pride, "online": true})
+				m.robot = true
+				m.begin()
+				m.t = 1.0
+				while m.patience > 0 and m.dignity > 0:
+					m.answer(m.wise() if randf() < 0.85 else randi() % 4)
+					if m.patience > 0 and m.dignity > 0: m._their_go()
+				pride = m.dignity + 5 + 2 * cards.count("water")
+				var up := m.patience <= 0
+				m.free()
+				if not up: break
+				var c: String = deal(cards)[0]
+				if c == "pie": pride = 99
+				else: cards.append(c)
+			nights.append(n - 1)
+		nights.sort()
+		print("DEBATE open mic, level %d: %s" % [level, nights])
+	Settings.level = was
+	await g.go("pudding", "booth", 45.0, true)
+	if not g.place.things.has("db_mic"): push_error("ROBOT FAILED: no mic")
+	await use(g.story, "db_mic")
 	print("DEBATES ", beaten(), " ", rank_of(beaten()))
