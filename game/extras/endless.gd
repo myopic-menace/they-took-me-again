@@ -6,7 +6,8 @@ extends RefCounted
 
 const MEDALS := {
 	"en_week": ["Indoor Person", "Seven days. I saw the sun ONCE. It was on a cereal box.", "Last a week in The Long Sit."],
-	"en_fort": ["Load Bearing", "Fourteen days. I'm part of the house now. They'd need a PERMIT.", "Last two weeks in The Long Sit."]}
+	"en_fort": ["Load Bearing", "Fourteen days. I'm part of the house now. They'd need a PERMIT.", "Last two weeks in The Long Sit."],
+	"en_rules": ["House Trained", "Five days, every way there IS. I've never been so in.", "Last five days in The Long Sit under every one of the house rules."]}
 
 const DAWN := 14.0 # he gets up at two in the afternoon
 const LATE := 26.0 # and he can go to bed from here on
@@ -29,6 +30,10 @@ const WHO := {
 	"Ms. Quill": [3, 5.0, 1.0, 1.8, ["You've eleven books out. They'd like to come home.", "I've read it. The pamphlet. There's a comma missing.", "The library has windows, Norbert. Real ones."], "Citation needed. I'll go and find it."],
 	"Gus": [3, 3.4, 1.3, 1.5, ["Cow's out. Could use a fella.", "You ever seen a field? It's all just THERE.", "It's a nice day. I don't say that. I'm SAYING it."], "Best be off. She'll be wondering where I am. The cow."],
 	"Sheriff Buckley": [4, 5.6, 1.4, 2.1, ["Welfare check, Plunkett. Say something outdoorsy.", "Your mother says you're down here. I'm to LOOK.", "Step out to the car, son. I'll show you the siren."], "He's fine. He's TALKING. Put down that he's talking."],
+	"Wanda": [2, 2.8, 1.2, 2.2, ["Booth six is EMPTY, hon. It looks wrong.", "Pie's hot. It's hot over THERE.", "I'd bring it to you, sugar, but then where would I be?"], "I've got to turn the coffee over. It burns if you don't look at it."],
+	"Lonesome Lou": [4, 3.8, 1.1, 1.6, ["Come up the hill, son. You can see your own ROOF.", "There's a view. It's got a road in it.", "I'll play you out. I know a song about a gate."], "You've talked right over my bridge, son. That was a good BRIDGE."],
+	"Tammy": [5, 3.2, 1.5, 2.3, ["We've opened a PATIO, hon.", "Free samples. On a stick. In the DAYLIGHT.", "You'd get color. You'd get SAUCE."], "I'm going to go and lie down in a walk-in."],
+	"Desmond": [6, 5.0, 1.2, 1.7, ["There is a queue forming, sir. It's outside. It's a GOOD queue.", "I can offer you a lanyard. It's an outdoor lanyard.", "The hall has skylights, sir. We could stand under one."], "I'll put you down as \"unable to attend\", sir. In pen."],
 	"Mom": [1, 4.2, 1.6, 2.0, ["It's a lovely day, hon. You could look at it.", "Mrs. Hendershot's nephew goes OUTSIDE.", "I'm opening a window. I'm opening it a CRACK.", "Take the trash out. It's twelve steps. I've counted."], "All right, hon. All RIGHT. I'll do it myself."]}
 
 ## What goes wrong, or needs doing: [where, the button, seconds, hours he's got (0 is for ever), the news, a few more words, when it's done]
@@ -56,7 +61,9 @@ const PERKS := {
 	"battery": ["Battery Pack", "It's nine car batteries and a DREAM.", "Half as much goes wrong.", 1],
 	"slippers": ["Quiet Slippers", "They were a gift. From me. To the FLOOR.", "Mom doesn't notice him upstairs from as far.", 2],
 	"pockets": ["Deeper Pockets", "I cut the bottoms out. Now they're my LEGS.", "Two more things out of the kitchen, every night.", 2],
-	"goodside": ["Mom's Good Side", "I said \"thank you\". She sat DOWN.", "Longer to do things in, and one more tender on the plate.", 1]}
+	"goodside": ["Mom's Good Side", "I said \"thank you\". She sat DOWN.", "Longer to do things in, and one more tender on the plate.", 1],
+	"norbert": ["Cardboard Norb", "He's got my good side. He IS my good side.", "Once a day, somebody talks to him instead.", 1],
+	"dumb": ["Dumbwaiter", "It's a bucket. On a rope. I call him JEEVES.", "Dinner comes down by itself, and it's always on time.", 1]}
 
 ## What sort of day it is, from the second one on. Some of them are nothing much.
 const DAYS := {
@@ -68,7 +75,10 @@ const DAYS := {
 	"fritz": ["The wiring's on the fritz", "Things go wrong. More than one of them."],
 	"tuesday": ["Tender Tuesday", "Twice as many on the plate."],
 	"rush": ["Everybody's in a hurry", "They walk faster. They give up faster."],
-	"argument": ["Somebody's wrong on the forum", "Twice the points for being online."]}
+	"argument": ["Somebody's wrong on the forum", "Twice the points for being online."],
+	"cake": ["It's somebody's birthday", "There's cake. There's a lot of people upstairs with cake."],
+	"coupon": ["Kiran's got a coupon", "Everything he orders is half the price."],
+	"draft": ["There's a draft", "Sleep runs down faster. Nobody stays long, either."]}
 
 ## Up in the kitchen, after ten: [what to look in, what's in it, tenders, cans]
 const LARDER := {"fridge": ["Meatloaf. Meatloaf. Behind the meatloaf: TENDERS.", 2, 0], "stove": ["There's one in the pan. It's got a lid on. It KNEW.", 1, 0], "tupper": ["She's got a ledger. I'll take two and leave a NOTE.", 1, 0], "microwave": ["88:88. That's tender o'clock.", 1, 0], "sink": ["There's a can cooling in it. It's under ELEVEN cups.", 0, 1],
@@ -113,7 +123,17 @@ static func tale(which: String, story: Story) -> Array:
 	return _on.its_steps()
 
 
+static func _days(n: int) -> String:
+	return "nobody's tried" if n <= 0 else "%d day%s" % [n, "" if n == 1 else "s"]
+
+
+## The most days under one of the house rules.
+static func best_of(rule: String) -> int:
+	return Settings.endless if rule == "" else int(Settings.sits.get(rule, 0))
+
+
 static func medal(id: String) -> bool:
+	if id == "en_rules": return Knocks.RULES.keys().all(func(k: String) -> bool: return best_of(k) >= 5)
 	return Settings.endless >= (7 if id == "en_week" else 14)
 
 
@@ -129,14 +149,27 @@ static func _open(g_: Game) -> void:
 	var shut := func() -> void:
 		g_.story.tell("")
 		g_._shut()
-	var fresh := func() -> void:
+	var begin_ := func(rule: String) -> void:
 		g_._shut()
 		G.wipe()
-		if await g_._form(): g_._from_title()
+		if await g_._form():
+			Extras.box("endless")["rule"] = rule
+			g_._from_title()
 		else: g_.story.tell("")
+	var fresh := func() -> void:
+		var may := Knocks.open_rules(Settings.endless)
+		if may.size() < 2:
+			begin_.call("")
+			return
+		g_._shut()
+		var next: Array = Knocks.RULES.keys().filter(func(k: String) -> bool: return k not in may)
+		var ways := may.map(func(k: String) -> Array: return [Knocks.RULES[k][0], begin_.bind(k), 0, "%s   Best: %s" % [Knocks.RULES[k][1], _days(best_of(k))]])
+		ways.append(["Not now", shut])
+		g_.ui.over.add_child(Mini.Menu.new({"head": "HOUSE RULES", "shade": 0.85, "back": shut, "rows": ways,
+			"sub": "Whose house is it, anyway? %s" % ("There are more, for lasting longer." if not next.is_empty() else "That's all of them.")}))
 	var l := []
 	if not kept.is_empty() and kept.get("extra", {}).get("endless", {}).has("day"):
-		l.append(["Carry on from day %d" % int(kept.extra.endless.day), func() -> void: g_._shut(); G.restore(); g_._from_title()])
+		l.append(["Carry on from day %d%s" % [int(kept.extra.endless.day), "" if kept.extra.endless.get("rule", "") == "" else " (%s)" % str(Knocks.RULES[kept.extra.endless.rule][0]).to_lower()], func() -> void: g_._shut(); G.restore(); g_._from_title()])
 	l += [["Start from the first day", fresh], ["Not now", shut]]
 	g_.ui.over.add_child(Mini.Menu.new({"head": "THE LONG SIT", "back": shut, "rows": l, "shade": 0.85,
 		"sub": "The world's out there. He's in HERE.   Challenge: %s.   %s" % [Settings.LEVELS[Settings.level][0], "Best so far: %d day%s." % [Saves.best("endless"), "" if Saves.best("endless") == 1 else "s"] if Saves.best("endless") > 0 else "Nobody's ever tried."]}))
@@ -167,6 +200,10 @@ func has(id: String) -> int:
 	return int(d.get("perks", {}).get(id, 0))
 
 
+func rule() -> String:
+	return str(d.get("rule", ""))
+
+
 func day() -> int:
 	return int(d.get("day", 1))
 
@@ -178,6 +215,7 @@ func harder() -> float:
 
 ## The fridge holds so many, and so does the box.
 func most(what: String) -> int:
+	if what == "cans" and rule() == "dry": return 4
 	return 8 + 4 * has("fridge" if what == "cans" else "cooker")
 
 
@@ -187,7 +225,7 @@ func _stock(what: String, n: int) -> void:
 
 ## How long somebody can be talked at. They've started to compare notes.
 func patience(v: Dictionary) -> float:
-	return v.q[1] * Settings.by(0.75, 1.0) * (1.0 + 0.05 * (day() - 1))
+	return v.q[1] * Settings.by(0.75, 1.0) * (1.0 + 0.05 * (day() - 1)) * (0.6 if rule() == "open" else 1.0) * (0.75 if d.kind == "draft" else 1.0)
 
 
 func _begin() -> void:
@@ -197,7 +235,14 @@ func _begin() -> void:
 	warned = {}
 	G.flags["files"] = false
 	if not d.has("day"):
-		d.merge({"day": 0, "h": DAWN, "fizz": 1.0, "food": 1.0, "web": 0.8, "rest": 1.0, "conv": 0.0, "cans": 4, "tend": 3, "points": 0, "perks": {}, "piles": 0, "clothes": 1, "plan": [], "jobs": {}, "told": 0, "gone": 0})
+		d.merge({"day": 0, "h": DAWN, "fizz": 1.0, "food": 1.0, "web": 0.8, "rest": 1.0, "conv": 0.0, "cans": 4, "tend": 3, "points": 0, "perks": {}, "piles": 0, "clothes": 1, "plan": [], "jobs": {}, "told": 0, "gone": 0, "knew": []})
+		if rule() == "storm":
+			d.cans = most("cans")
+			d.tend = most("tend")
+		if rule() == "bare":
+			var l := PERKS.keys().filter(func(k: String) -> bool: return k != "laundry")
+			l.shuffle()
+			for k: String in l.slice(0, 3): d.perks[k] = 1
 		_dawn()
 		Sound.music("basement")
 		g.ui.fade(0.0, 0.8)
@@ -241,14 +286,17 @@ func _dawn() -> void:
 	d.raided = false
 	d.fed = false
 	d.cat = has("biscuits")
+	d.card = has("norbert")
 	d.jobs = {}
 	d.kind = "" if n == 1 or randf() < 0.25 else DAYS.keys().filter(func(k: String) -> bool: return k != "" and k != d.get("kind", "")).pick_random()
 	d.clothes = 1 + has("laundry")
 	if n > 1:
 		_stock("cans", has("fridge"))
 		_stock("tend", has("cooker"))
-	var many := 1.6 + (n - 1) * 0.8 + (2 if d.kind == "open" else 0)
-	many = maxf(1.0, many * Settings.by(0.75, 1.0) * (0.35 if d.kind == "snow" else 1.0) - has("paint"))
+	var many := 1.6 + (n - 1) * 0.8 + (2 if d.kind == "open" else 0) + (1 if d.kind == "cake" else 0)
+	many = maxf(1.0, many * Settings.by(0.75, 1.0) * (0.35 if d.kind == "snow" else 1.0) * (1.8 if rule() == "open" else 0.4 if rule() == "storm" else 1.0) - has("paint"))
+	if d.kind == "cake":
+		for id: String in NEEDS: d[id] = minf(1.0, float(d[id]) + 0.15)
 	var l := []
 	var who := WHO.keys().filter(func(k: String) -> bool: return WHO[k][0] <= n and k != "Mom")
 	var bag_ := []
@@ -259,16 +307,29 @@ func _dawn() -> void:
 		l.append([snappedf(randf_range(15.2, 23.5), 0.1), bag_.pop_back()])
 	# and what else there is
 	if d.kind != "bingo":
-		l.append([18.0, "!plate"])
+		if rule() != "storm": l.append([18.0, "!plate"])
 		if n % 2 == 0 or randf() < 0.4: l.append([snappedf(randf_range(15.0, 17.0), 0.1), "!wash"])
 	var wrong := ["router", "boiler", "cat", "phone"]
 	wrong.shuffle()
 	var k := (1 if n > 1 else 0) + (1 if n > 5 else 0) + (1 if n > 10 else 0) + (2 if d.kind == "fritz" else 0)
 	if has("battery") > 0: k = floori(k / 2.0)
 	for i in mini(4, k): l.append([snappedf(randf_range(15.5, 24.5), 0.1), "!" + wrong[i]])
+	if rule() == "strict": l.append([20.0, "Mom"])
+	if n > 1 and randf() < 0.8: l.append([snappedf(randf_range(14.6, 22.5), 0.1), "?" + _knock()])
 	l.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])
 	d.plan = l
 	G.save()
+
+
+## Something he hasn't had to decide yet. When he's had them all, they start again.
+func _knock() -> String:
+	var l := Knocks.LIST.keys().filter(func(k: String) -> bool: return k not in d.get("knew", []))
+	if l.is_empty():
+		d["knew"] = []
+		l = Knocks.LIST.keys()
+	var id: String = l.pick_random()
+	d["knew"] = d.get("knew", []) + [id]
+	return id
 
 
 func _news() -> void:
@@ -319,6 +380,9 @@ func _tick(dt: float) -> void:
 		while not (d.plan as Array).is_empty() and float(d.plan[0][0]) <= d.h: _arrive(str((d.plan as Array).pop_front()[1]))
 	_needs(dt)
 	if over: return
+	if down and str(d.get("ask", "")) != "" and here.is_empty() and act.is_empty() and g.locker == "" and g.busy == 0:
+		_decide(str(d.ask))
+		return
 	if down:
 		_visitors(dt)
 		_jobs()
@@ -328,12 +392,12 @@ func _tick(dt: float) -> void:
 
 
 func _needs(dt: float) -> void:
-	var k := harder() * Settings.by(0.75, 1.0)
+	var k := harder() * Settings.by(0.75, 1.0) * (1.1 if rule() == "storm" else 1.0)
 	for id: String in NEEDS:
 		var rate := k / float(NEEDS[id][1])
 		match id:
 			"fizz": rate *= Traits.thirst() * pow(0.8, has("straw")) * (1.4 if d.kind == "heat" else 1.0) * (1.6 if d.jobs.has("boiler") else 1.0)
-			"rest": rate *= pow(0.8, has("pillow"))
+			"rest": rate *= pow(0.8, has("pillow")) * (1.4 if d.kind == "draft" else 1.0)
 		d[id] = maxf(0.0, float(d[id]) - rate * dt)
 		if d[id] < 0.22 and not warned.has(id):
 			warned[id] = true
@@ -352,7 +416,49 @@ func _needs(dt: float) -> void:
 
 # ---------------------------------------------------------------- who's there
 
+## A moment to decide something. Nothing else moves while he's thinking.
+func _decide(id: String) -> void:
+	d.ask = ""
+	var q: Array = Knocks.LIST[id]
+	g.lock()
+	g.norb.speed = 0.0
+	Sound.play("ding" if q[0][0] == "Mom" else "clue", -6.0)
+	await g.say(q[0][0], q[0][1])
+	var i := await g.ask([q[1][0], q[2][0]])
+	var how: Array = (q[1 + i][1] as Array).pick_random()
+	await g.say("Norb", how[0])
+	g.hush()
+	g.loose()
+	_so(how[1])
+	g.ui.toast("So that's that", Knocks.adds_up(how[1]), UI.AMBER)
+
+
+func _so(fx: Dictionary) -> void:
+	for k: String in fx:
+		match k:
+			"cans", "tend": _stock(k, fx[k])
+			"points", "clothes": d[k] = maxi(0, int(d[k]) + int(fx[k]))
+			"piles":
+				d.piles = mini(6, int(d.piles) + int(fx[k]))
+				_heap()
+			"conv": d.conv = minf(0.9, float(d.conv) + fx[k] * Settings.by(0.6, 1.0))
+			"fizz", "food", "web", "rest": d[k] = clampf(float(d[k]) + fx[k], 0.08, 1.0) # it's never what finishes him
+			"cat", "card": d[k] = int(fx[k])
+			"job": _arrive("!" + str(fx[k]))
+			"visit":
+				var who: String = fx[k]
+				if who == "any": who = WHO.keys().filter(func(w: String) -> bool: return w != "Mom" and WHO[w][0] <= day()).pick_random()
+				(d.plan as Array).append([float(d.h) + 0.6, who])
+				d.plan.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])
+
+
 func _arrive(who: String) -> void:
+	if who.begins_with("?"):
+		d.ask = who.substr(1)
+		return
+	if who == "!plate" and has("dumb") > 0:
+		_dinner()
+		return
 	if who.begins_with("!"):
 		var k := who.substr(1)
 		d.jobs[k] = d.h + (float(CHORES[k][3]) * (1.5 if has("goodside") > 0 else 1.0) * Settings.by(1.4, 1.0) if CHORES[k][3] > 0.0 else 99.0)
@@ -360,9 +466,10 @@ func _arrive(who: String) -> void:
 		g.ui.toast(CHORES[k][4], CHORES[k][5], Color("ff9a7a"))
 		return
 	if who != "Mom" and who != "Kiran" and int(d.get("cat", 0)) > 0:
+		var wild: bool = int(d.cat) == 2
 		d.cat = 0
-		Sound.play("meow")
-		g.ui.toast(who + " met the cat", "Commander Biscuits was on the third step. They've gone home.", UI.GREEN)
+		Sound.play("rustle" if wild else "meow")
+		g.ui.toast(who + (" met the raccoon" if wild else " met the cat"), ("He's on the third step. He's got their keys." if wild else "Commander Biscuits was on the third step.") + " They've gone home.", UI.GREEN)
 		return
 	if g.place.folk.has(who) or here.any(func(v: Dictionary) -> bool: return v.who == who): return
 	var q: Array = WHO.get(who, [1, 1.0, 0.0, 2.4, ["Delivery, man.", "Sign here? Or don't. It's a free country."], "Later, man. Hydrate."])
@@ -409,6 +516,12 @@ func _visitors(dt: float) -> void:
 					v.state = "talk"
 					p.speed = 0.0
 					p.face_to(me)
+					if int(d.get("card", 0)) > 0 and v.who != "Mom" and v.who != "Kiran":
+						d.card = 0
+						d.gone = int(d.gone) + 1
+						_send(v, ["He's a good listener. I never knew that about him.", "He just NODDED at me. I feel so much better.", "He's lost weight. From the side."].pick_random())
+						g.ui.toast(v.who + " talked to the cardboard one", "It went very well.", UI.GREEN)
+						continue
 					if v.who == "Kiran":
 						if v.t < -14.0: _send(v, "I'll just... leave it upstairs, man.")
 						continue
@@ -521,12 +634,15 @@ func _chore(thing: String) -> void:
 			d.jobs.erase(k)
 			Sound.play({"boiler": "bonk", "router": "beepbeep", "plate": "item", "wash": "whir"}.get(k, "good"))
 			g.bark(CHORES[k][6])
-			if k == "plate":
-				var n: int = (2 + has("goodside")) * (2 if d.kind == "tuesday" else 1)
-				_stock("tend", n)
-				g.ui.toast("%d tenders" % n, "And a napkin. He'll be keeping the napkin.", UI.GREEN))
+			if k == "plate": _dinner())
 		return
 	g.bark({"laundry": "It's dirty. It's not my turn. It's never been my TURN.", "radio": "The box has four lights on. That's all the lights it's GOT.", "boiler": "It's humming. B flat. All's well.", "litter": "It's clean. I'm not going to say anything to jinx it.", "redphone": "It's not ringing. Good."}.get(thing, "It's fine. Leave it."))
+
+
+func _dinner() -> void:
+	var n: int = (2 + has("goodside")) * (2 if d.kind == "tuesday" else 1) * (2 if rule() == "strict" else 1)
+	_stock("tend", n)
+	g.ui.toast("%d tenders" % n, "In a bucket. JEEVES." if has("dumb") > 0 else "And a napkin. He'll be keeping the napkin.", UI.GREEN)
 
 
 ## Something that takes a moment. Walking off stops it, and so does opening his mouth.
@@ -581,7 +697,7 @@ func _post() -> void:
 		g.bark("There's no INTERNET. There's a dinosaur. I'm not talking to the dinosaur.")
 		return
 	if d.points >= price():
-		if d.kind == "snow":
+		if d.kind == "snow" or rule() == "storm":
 			g.bark("\"Delivery not available in your area.\" My area's a BASEMENT. It's got excellent transport links.")
 		elif not here.any(func(v: Dictionary) -> bool: return v.who == "Kiran") and not (d.plan as Array).any(func(q: Array) -> bool: return q[1] == "Kiran"):
 			d.points = int(d.points) - price()
@@ -599,7 +715,7 @@ func _post() -> void:
 
 
 func price() -> int:
-	return 14 + 2 * int(d.get("orders", 0))
+	return ceili((14 + 2 * int(d.get("orders", 0))) * (0.5 if d.get("kind", "") == "coupon" else 1.0))
 
 
 func _bed() -> void:
@@ -635,7 +751,7 @@ func _up() -> void:
 		g.bark("There's somebody ON them.")
 		return
 	d.raided = true
-	bag = 3 + has("pockets") * 2
+	bag = 3 + has("pockets") * 2 + (3 if rule() == "dry" else 4 if rule() == "storm" else 0)
 	took = {}
 	act = {}
 	await g.go("pudding", "hall", 135.0)
@@ -707,7 +823,7 @@ func _night() -> void:
 	l.shuffle()
 	l = l.slice(0, 3)
 	var got := 0
-	if not l.is_empty():
+	if not l.is_empty() and rule() != "bare":
 		var m := Pick.new({"from": l, "day": day(), "e": self})
 		await g.play(m)
 		got = m.at_
@@ -733,11 +849,13 @@ func _lost() -> void:
 	var n := day()
 	var why := pulled if ENDS.has(pulled) else "talk"
 	last = {"day": n, "why": why}
-	var best := Saves.best("endless")
+	var how := rule()
+	var best := best_of(how) if how != "" else Saves.best("endless")
 	if n > best and not g.robot:
-		Settings.endless = maxi(n, Settings.endless)
+		if how == "": Settings.endless = maxi(n, Settings.endless)
+		else: Settings.sits[how] = n
 		Settings.save()
-	if not g.robot: Saves.scored("endless", n)
+	if how == "" and not g.robot: Saves.scored("endless", n)
 	for v: Dictionary in here:
 		if v.has("p") and is_instance_valid(v.p): v.p.pose = "cheer"
 	g.locker = ""
@@ -759,7 +877,7 @@ func _lost() -> void:
 	var out := func() -> void:
 		for c in g.ui.over.get_children(): c.queue_free()
 		g.busy = 0
-	g.ui.over.add_child(Mini.Menu.new({"head": "HE WENT OUTSIDE ON DAY %d" % n, "sub": "%s  Bored %d people. Hid from %d. %s" % [ENDS[why][1], told, hid, "His best yet." if n > best else "Best: %d." % best], "shade": 0.92,
+	g.ui.over.add_child(Mini.Menu.new({"head": "HE WENT OUTSIDE ON DAY %d" % n, "sub": "%s%s  Bored %d people. Hid from %d. %s" % ["" if how == "" else str(Knocks.RULES[how][0]) + ".  ", ENDS[why][1], told, hid, "His best yet." if n > best else "Best: %d." % best], "shade": 0.92,
 		"rows": [["Again", func() -> void:
 			var who := G.traits.duplicate()
 			var job: Variant = G.looks.get("job", "")
@@ -767,6 +885,7 @@ func _lost() -> void:
 			G.wipe()
 			G.traits = who
 			G.looks["job"] = job
+			Extras.box("endless")["rule"] = how
 			g.begin()], ["Back to the title", func() -> void:
 			out.call()
 			s.tell("")
@@ -920,7 +1039,54 @@ static func robot(g_: Game) -> void:
 			while g_.busy > 0: await g_.get_tree().process_frame
 		print("THE LONG SIT, %s: %s" % [Settings.LEVELS[lv][0], l])
 	Settings.level = was
+	# every one of the house rules, once
+	var often := 3 if "--rules" in OS.get_cmdline_user_args() else 1
+	for k: String in (Knocks.RULES if not only or often > 1 else {}):
+		if k == "": continue
+		var h := []
+		for n in often: h.append(await _sit(g_, k))
+		print("%s: %s" % [Knocks.RULES[k][0], h])
+	# everything there is to decide, both ways, and every way it can go
+	g_.story.tell("endless")
+	G.wipe()
+	g_.begin()
+	while _on.hud == null or g_.busy > 0: await g_.get_tree().process_frame
+	for k: String in Knocks.LIST:
+		for way: Array in [Knocks.LIST[k][1], Knocks.LIST[k][2]]:
+			if way[0].length() > 40: push_error("ROBOT FAILED too long to say: " + way[0])
+			for how: Array in way[1]:
+				_on.d.plan = []
+				_on._so(how[1])
+				if Knocks.adds_up(how[1]).length() < 6: push_error("ROBOT FAILED it doesn't say what it does: " + k)
+				if NEEDS.keys().any(func(id: String) -> bool: return _on.d[id] <= 0.0) or _on.d.conv >= 1.0 or _on.d.cans < 0 or _on.d.tend < 0: push_error("ROBOT FAILED that finished him: " + k)
+				if how[1].has("visit") and not (_on.d.plan.size() == 1 and WHO.has(_on.d.plan[0][1])): push_error("ROBOT FAILED nobody's coming: " + k)
+		_on.d.plan = []
+		_on.d.conv = 0.0
+		_on.d.jobs = {}
+	await _on._decide("parcel")
 	g_.story.tell("")
+
+
+## One go at it, by somebody sensible.
+static func _sit(g_: Game, rule_: String) -> Array:
+	g_.story.tell("endless")
+	G.wipe()
+	Extras.box("endless")["rule"] = rule_
+	last = {}
+	g_.begin()
+	var secs := 0.0
+	while last.is_empty() and secs < 9000.0:
+		await g_.get_tree().process_frame
+		for i in 24:
+			if g_.busy > 0 or _on.hud == null or _on.over: break
+			secs += 1.0 / 30.0
+			_on._play()
+			if g_.busy == 0: _on._tick(1.0 / 30.0)
+		if _on.day() > 25: break
+	if last.is_empty() and _on.day() <= 25: push_error("ROBOT FAILED stuck on day %d at %s, %s" % [_on.day(), _on.d.h, rule_])
+	if _on.rule() != rule_ and last.is_empty(): push_error("ROBOT FAILED it forgot the rules")
+	while g_.busy > 0: await g_.get_tree().process_frame
+	return [last.get("day", 26), last.get("why", "-")]
 
 
 static func day_of(x: Dictionary) -> int:
