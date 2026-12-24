@@ -228,6 +228,11 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			for x: float in [-0.55, 0.55]: m.box(v(x, 0.75, 0), v(0.05, 1.5, 0.35), WOOD, 1)
 		"ws_case": m.box(v(0, 0.3, 0), v(0.95, 0.6, 0.26), Color("2e2a30")).box(v(0, 0.63, 0), v(0.28, 0.06, 0.06), BLACK).box(v(-0.25, 0.42, 0.14), v(0.09, 0.09, 0.02), GOLD).box(v(0.25, 0.42, 0.14), v(0.09, 0.09, 0.02), GOLD)
 		"ws_tarp": m.soft(v(0, 0.35, 0), v(1.3, 0.7, 0.8), 0.3, Color("5a7a8a"), 15).soft(v(-0.35, 0.62, 0), v(0.4, 0.4, 0.4), 0.15, Color("5a7a8a"), 15).cyl(v(-0.5, 0.0, 0.42), 0.12, 0.1, 0.02, GOLD, 0, 0, 10)
+		"ws_ringfloor":
+			m.size = v(0, 0, 0)
+			m.box(v(0, -0.05, 0), v(12, 0.1, 5), Color("8a7048"), 12)
+			for i in 14: m.ball(v(-4.6 + i * 0.7, 0.3, -1.9), v(0.55, 0.5 + 0.12 * (i % 3), 0.4), Color("3a6a30"), 6)
+		"ws_ball": m.ball(v(0, 0.07, 0), v(0.075, 0.075, 0.075), Color("ff8a2a"), 0, 0.15)
 		"ws_kept": # it used to be Nothing. More of it each time
 			m.size = v(1.6, 1.0, 0.8)
 			var cs := [Color("a86a5a"), Color("7a8a9a"), Color("a88a5a"), Color("7a9a72"), Color("8a7aa0")]
