@@ -95,6 +95,7 @@ func _ready() -> void:
 	await tracks()
 	await clued()
 	await own_way()
+	await shaped()
 	parts()
 	await bound()
 	await hinted()
@@ -478,6 +479,65 @@ func own_way() -> void:
 		elif g.ui.talk.visible: await press(JOY_BUTTON_A)
 		await frames(3)
 	check(asked == 2, "and he's asked again")
+	g.ui._pick(g.story.right)
+	await read_on()
+	await frames(45)
+	await press(JOY_BUTTON_A)
+	await frames(5)
+	check(page() == null and g.busy == 0, "and closes it himself")
+
+
+## Stops that aren't just a button: one thing out of a few, the right hour, and either of two first.
+func shaped() -> void:
+	await jump("after")
+	await read_on()
+	G.flags["files"] = true
+	G.flags["after_in"] = true
+	G.cases["loaf"] = 2
+	G.follow = "loaf"
+	await g.go("pudding", "kitchen")
+	g.ui.fade(0.0, 0.0)
+	check(g.story.case_at("sink") == "loaf" and g.story.case_at("tupper") == "loaf" and g.story.case_id() == "", "it could be any of them, and there's no arrow")
+	for id: String in ["sink", "stove"]:
+		g.story.use(id)
+		await frames(3)
+		await read_on()
+	check(int(G.cases.loaf) == 2 and g.story.case_at("sink") != "loaf" and g.story.case_id() == "tupper" and g.busy == 0, "two wrong ones, and the arrow's back")
+	g.story.use("tupper")
+	await frames(3)
+	await read_on()
+	check(int(G.cases.loaf) == 3, "and the right one")
+	G.cases["forecast"] = 3
+	G.follow = "forecast"
+	await g.go("pudding", "porch")
+	g.ui.fade(0.0, 0.0)
+	g.set_hour(14.0, true)
+	for pick in [1, 0]:
+		g.story.use("sprinkler")
+		for i in 300:
+			if g.ui._asking: g.ui._pick(pick)
+			elif g.ui.talk.visible: await press(JOY_BUTTON_A)
+			await frames(3)
+			if i > 5 and g.busy == 0: break
+		await frames(170)
+		check(int(G.cases.forecast) == 3 + int(pick == 0) and g.busy == 0, "later" if pick == 1 else "or he waits for it")
+	check(G.hour < 6.6, "and it's six in the morning (%.1f)" % G.hour)
+	G.cases["tenderwar"] = 0
+	G.follow = "tenderwar"
+	await g.go("mall", g.get_place("mall").spots.keys()[0])
+	g.ui.fade(0.0, 0.0)
+	check(g.story.case_at("@Hank") == "tenderwar" and g.story.case_at("@Tammy") == "tenderwar", "either of them will do")
+	g.story.use("@Hank")
+	await frames(3)
+	await read_on()
+	check(int(G.cases.tenderwar) == 1 and Clues.got("tenderwar") == [Clues.GOT.tenderwar[2]] and Cases.next("tenderwar").at == "@Tammy", "Hank first, and then it's her")
+	g.story.use("@Tammy")
+	await frames(3)
+	await read_on()
+	check(int(G.cases.tenderwar) == 2 and Clues.tell("tenderwar") == 0 and Cases.next("tenderwar").at == "tenderbox", "and the clue that tells is still his")
+	for c: Dictionary in Cases.LIST: # everything a stop leans on is there
+		for s: Dictionary in c.stops:
+			for id: String in s.get("amiss", {}): if not g.get_place(s.get("place", "pudding")).things.has(id): check(false, "%s: no %s" % [c.id, id])
 
 
 func clued() -> void:

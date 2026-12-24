@@ -359,6 +359,7 @@ func _use(id: String) -> void:
 		await Petty.use(self, id)
 		return
 	if c != "":
+		if await _not_yet(c, id): return
 		await _case(c)
 		_check()
 		return
@@ -621,6 +622,11 @@ func _wanted() -> Dictionary:
 		if n.is_empty() or not _here(n): continue
 		var at: String = (n.at as String).get_slice(":", (n.at as String).count(":"))
 		if not _want.has(at): _want[at] = k
+		if n.has("either"):
+			var other: String = Cases.find(k).stops[int(G.cases.get(k, 0)) + 1].at
+			if not _want.has(other): _want[other] = k
+		for id: String in n.get("amiss", {}): # it could be any of them
+			if not _want.has(id) and not G.looked.has("amiss_%s_%s" % [k, id]): _want[id] = k
 	for id: String in TWINS: # whichever he's nearest to will do
 		if _want.has(id) and not _want.has(TWINS[id]): _want[TWINS[id]] = _want[id]
 	return _want
@@ -640,6 +646,37 @@ func _here(n: Dictionary) -> bool:
 
 func _night() -> bool:
 	return true
+
+
+## Some stops want more than a button: the right thing out of a few, or the right hour, or whichever of two he likes first.
+## True if this wasn't it.
+func _not_yet(k: String, id: String) -> bool:
+	var s := Cases.next(k)
+	if s.has("amiss") and s.amiss.has(id):
+		G.looked["amiss_%s_%s" % [k, id]] = 1
+		Sound.play("tick")
+		await _case_talk([["Norb", s.amiss[id]]])
+		return true
+	if s.has("either") and id != s.at: G.looked["either_" + k] = 1
+	if s.has("hours") and (G.hour < s.hours[0] or G.hour > s.hours[1]):
+		g.lock()
+		await say("Norb", s.early)
+		right = 0
+		var i := await g.ask(["Wait here till it's %s" % _clock(s.wait), "Come back later"])
+		right = -1
+		g.hush()
+		if i == 1:
+			g.loose()
+			return true
+		await g.ui.fade(1.0, 0.6)
+		g.set_hour(float(s.wait), true)
+		await g.wait(0.4)
+		await g.ui.fade(0.0, 0.6)
+		g.loose()
+	return false
+
+
+func _clock(h: float) -> String: return "%d %s" % [(int(h) + 11) % 12 + 1, "in the morning" if h < 12.0 else "at night"]
 
 
 func _case(k: String) -> void:
@@ -671,6 +708,7 @@ func _case(k: String) -> void:
 		if n == 0 and not c.has("chore") and not c.has("tip"):
 			Sound.play("clue")
 			g.ui.toast("Case opened: " + c.title, c.lead if G.follow == k else "It's in The Files. I'm still on \"%s\". %s to switch." % [Track.title(Track.now()), Controls.key("board")], UI.AMBER)
+		if s.has("find") and not (Plus.changed(k) and int(Plus.MIXED[k].clue[0]) == n): await g.play(Finds.make(s.find))
 		await _case_talk(s.talk)
 		if s.has("play") or s.has("mini"):
 			await g.play(Mini.Timing.new(s.play) if s.has("play") else Chores.play(s.mini))
@@ -744,6 +782,7 @@ func _case(k: String) -> void:
 	if G.follow == k: G.follow = Pace.after(k)
 	G.listeners += int(c.get("listeners", 0))
 	G.flags["case_" + k] = true
+	G.looked.erase("either_" + k)
 	await Standing.close(self, c, first)
 	Pace.look_round(self)
 	if Track.now() == "" and Track.choice(): g.ui.toast("Nothing's being tracked", "%s: pick the next one, in The Files." % Controls.key("board"), UI.GREEN)
@@ -1108,7 +1147,12 @@ func _way(p: String, a: String) -> String:
 ## Where the case he is following leads next.
 func case_id() -> String:
 	var n := Cases.next(G.follow) if G.follow != "" and cases_open() and Dreams.on == "" else {}
-	return _way(n.get("place", "pudding"), n.at) if not n.is_empty() and case_wait(G.follow) == "" else ""
+	if n.is_empty() or case_wait(G.follow) != "": return ""
+	if n.has("amiss") and not g.robot and G.place == n.get("place", "pudding") and _tried(G.follow, n) < 2: return "" # he's looking for it. The arrow's back once he's been wrong twice
+	return _way(n.get("place", "pudding"), n.at)
+
+
+func _tried(k: String, s: Dictionary) -> int: return s.amiss.keys().filter(func(id: String) -> bool: return G.looked.has("amiss_%s_%s" % [k, id])).size()
 
 
 ## Why a case can't go on just now, if it can't. It's never the player's fault.
