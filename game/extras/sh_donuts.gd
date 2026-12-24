@@ -6,7 +6,7 @@ extends RefCounted
 const INFO := {"name": "The Hole Truth", "sign": "THE HOLE TRUTH", "wide": 6.0, "who": "Dutch", "hours": [5, 12, "\"WHEN THEY'RE GONE, SO AM I.\""], "stands": [6.4, 1.7, 0],
 	"wall": "e8a0a8", "brick": 9, "trim": "8a3a5a", "floor": "e0d4c0", "floor_p": 5, "paint": "f0d8c0", "paint_p": 0, "glow": "ffd0d8", "roof": "6a3a4a",
 	"shut": "Shut. It's donuts, so it's only open for the part of the day I'm asleep. That's not an ACCIDENT.", "poor": "You're $%d short. I'd give you the middle for free, but I've thought about it, and there isn't one.",
-	"quiet": "That's the rush over. It was four people. It's a small town.", "wants": "It's a donut the size of a DOOR. It's not food. I've checked. I've checked TWICE.",
+	"quiet": "That's the rush over. It was four people. It's a small town.", "wants": "It's as tall as my MOTHER, and it's got sprinkles. It's not food. I asked. I asked TWICE.",
 	"verbs": {"sh_case": "Look at the donuts", "sh_box": "Fill some orders", "sh_ring": "Look up at the big one", "sh_chart": "Read the chart", "lr_ring": "Look through it"}}
 const NAMES := {"Dutch": "ffb0c0"}
 const LOOKS := {"Dutch": {"skin": "e8b898", "hair": "e8e0d0", "hair_style": "short", "beard": "tache", "top": "f4f0e8", "legs": "4a4a5a", "apron": "e88aa0", "belly": 0.7, "tall": 1.04}}
@@ -65,7 +65,7 @@ static func uses(s: Story, id: String) -> bool:
 	var g := s.g
 	match id:
 		"sh_case": await _eat(s)
-		"sh_box": await Shops.work(s, "do", Dozen.new(), ["They've all gone home with somebody else's breakfast. It might do them good.", "Close enough. A donut's never really WRONG.", "Every box! You counted the holes, didn't you? That's how I do it."])
+		"sh_box": await Shops.work(s, "do", Dozen.new(), ["They've all gone home with somebody else's breakfast. It might do them good.", "Close enough. A donut's never really WRONG.", "Every box! You went by the holes, didn't you? That's how I do it."])
 		"sh_ring": await Shops.buy(s, "ring")
 		"sh_chart": g.bark(Fresh.of(["It's an arrow, going into the hole. On the other side there's a question mark. It's the most honest chart I've ever SEEN.", "Somebody's written \"COLUMBUS?\" under it. That's in MY handwriting. When did I do that?"]))
 		"lr_ring": g.bark(Fresh.of(["I looked through the hole. It's the same basement. But it's FRAMED.", "I put my arm through. It came out the other side. That's one theory GONE.", "It's fiberglass. I know that now. We don't talk about how."]))

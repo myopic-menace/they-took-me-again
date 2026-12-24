@@ -18,7 +18,7 @@ const FACTS := ["If you pause a tape, it isn't still. It's running on the SPOT."
 const HELLO := [["Rory", "Hey. Welcome to Rewind Or Else."], ["Norb", "Or else WHAT?"], ["Rory", "Nobody's found out. Everybody rewinds."], ["Norb", "What's good?"], ["Rory", "I don't know. I haven't seen any of them."], ["Norb", "You work in a VIDEO STORE."],
 	["Rory", "I don't want to be biased."], ["Norb", "..."], ["Norb", "That's the most professional thing I've ever HEARD."]]
 const TALK := [
-	[["Rory", "A lady brought one back from 1991."], ["Norb", "What did she owe?"], ["Rory", "Eleven thousand dollars. I said, \"Did you like it?\" She said, \"It was all right.\" I let her go."]],
+	[["Rory", "A lady brought one back from 1991."], ["Norb", "What did she owe?"], ["Rory", "Six thousand dollars. I said, \"Did you like it?\" She said, \"It was all right.\" I let her go."]],
 	[["Norb", "What do people rent the MOST?"], ["Rory", "\"Dog Mayor.\""], ["Norb", "What do they rent the least?"], ["Rory", "\"Dog Mayor 2: The Recount.\""]],
 	[["Rory", "Somebody taped over one. It's meant to be a car chase. It's forty minutes of a birthday."], ["Norb", "Did you take it off the shelf?"], ["Rory", "No, it's our second most popular tape. He gets a bike."]],
 	[["Norb", "Don't you ever wonder how they END?"], ["Rory", "Every night, man."], ["Norb", "So WATCH one."], ["Rory", "Then I'd have one less."]],
@@ -33,11 +33,11 @@ const FILMS := [
 	["Volcano Wedding", "c8482a", ["romance", "loud", "scary"], "She said \"I do\". The mountain said \"BOOM\". Not for the nervous.", [["Norb", "The volcano stops. It was never angry. Nobody'd sent it an INVITATION."], ["Norb", "They've put it at table six. With the cousins."], ["Norb", "It's having a nice time."]]],
 	["Grandma Karate", "b83a8a", ["funny", "loud", "food"], "They took her recipe. She took a CLASS. Contains nineteen explosions and a pie.", [["Norb", "She's got the recipe back. She opens it. It says \"Follow the box.\""], ["Norb", "All that KICKING."], ["Norb", "She winks at me. Right at me. I'd follow that woman into a KITCHEN."]]],
 	["The Butter Affair", "e8c850", ["romance", "food", "quiet"], "Two rival dairies. One small spoon. They hardly say a word.", [["Norb", "She passes him the butter. That's it. That's the end."], ["Norb", "There was a whole SENTENCE in how she did it."], ["Norb", "I'm fine. I've gone very warm in the ears."]]],
-	["Six Men In A Barn", "8a5a34", ["quiet", "animals", "long"], "Winter. A cow. Six men, and what they don't say to each other. Four stars. Four hours.", [["Norb", "The sixth man leaves the barn. He shuts the door behind him."], ["Norb", "There's eleven more minutes of the DOOR."], ["Norb", "The cow knew. The cow knew from the START."]]],
+	["Six Men In A Barn", "8a5a34", ["quiet", "animals", "long"], "Winter. A cow. Six men, and what they don't say to each other. Four stars. Four hours.", [["Norb", "The sixth man leaves the barn. He shuts the door behind him."], ["Norb", "There's six more minutes of the DOOR."], ["Norb", "The cow knew. The cow knew from the START."]]],
 	["Captain Lunch", "2a7ab8", ["boats", "food", "funny"], "He sails the seven seas. He's looking for a SANDWICH. Laughs ahoy.", [["Norb", "He finds it. It's been in his hat the entire time."], ["Norb", "He's eating it, and he's crying, and there's a dolphin CLAPPING."], ["Norb", "I'm going to go home and check my hat."]]],
 	["Love In The Parking Structure", "7a7ab0", ["romance", "cars", "sad"], "She was on Level 2. He was on Level 3. Neither would back up.", [["Norb", "They're both at the exit. There's one gate."], ["Norb", "He lets her go first. She lets HIM go first. The gate comes down."], ["Norb", "They're still in there. It's been six YEARS. They look happy."]]],
 	["Regatta Of Blood", "8a1a2a", ["scary", "boats", "loud"], "Everyone at the boat race is screaming. Turn it down, the neighbors will call.", [["Norb", "It was the man with the flag. It was always going to be the man with the FLAG."], ["Norb", "He just wanted to be in a boat. Nobody'd ever asked him."], ["Norb", "You could stop so much crime with one extra SEAT."]]],
-	["Speed Limit", "3a8a4a", ["cars", "funny", "quiet"], "The world's slowest car chase. You could hear a pin drop. You'll be laughing too much.", [["Norb", "He's caught him. They were both doing eleven miles an hour."], ["Norb", "He writes him a ticket. He helps him find his glasses to READ it."], ["Norb", "That's Sheriff Buckley. That's not an actor. That's a DOCUMENTARY."]]],
+	["Speed Limit", "3a8a4a", ["cars", "funny", "quiet"], "The world's slowest car chase. You could hear a pin drop. You'll be laughing too much.", [["Norb", "He's caught him. They were both doing twelve miles an hour."], ["Norb", "He writes him a ticket. He helps him find his glasses to READ it."], ["Norb", "That's Sheriff Buckley. That's not an actor. That's a DOCUMENTARY."]]],
 ]
 
 
@@ -62,7 +62,7 @@ static func uses(s: Story, id: String) -> bool:
 		"sh_demo": await _demo(s)
 		"sh_slot": await Shops.buy(s, "slot")
 		"sh_back": g.bark(Fresh.of(["Behind the curtain. I braced myself. It's documentaries.", "It's the documentaries. There's a man in there. He's holding one about SOIL. We didn't make eye contact."]))
-		"lr_slot": g.bark(Fresh.of(["I posted a sock. It went \"thunk\". It's somebody else's sock now.", "Mom's started leaving notes in it. The last one said \"IS THIS A HAMPER? LOVE, MOM.\"", "I've returned eleven things. I never borrowed them. I feel WONDERFUL."]))
+		"lr_slot": g.bark(Fresh.of(["I posted a sock. It went \"thunk\". It's somebody else's sock now.", "Mom's started leaving notes in it. The last one said \"IS THIS A HAMPER? LOVE, MOM.\"", "I've returned five things. I never borrowed them. I feel WONDERFUL."]))
 		_: return false
 	return true
 
