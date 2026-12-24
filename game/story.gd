@@ -2562,7 +2562,7 @@ func _five() -> Array:
 		"cast": func() -> void:
 			g.place.person("Glorna", 65.4, 12.7, 150)
 			g.place.person("Mom, bowling", 67.8, 12.7, 200)
-			g.place.person("Zib", 64.6, 11.2, 60),
+			g.place.person("Zib", 63.7, 12.5, 60),
 		"run": func() -> void:
 			g.lock()
 			g.ui.fade(0.0, 0.6)
@@ -2574,7 +2574,7 @@ func _five() -> Array:
 			await say("Loudspeaker", "ATTENTION, MILD STREET. THIS IS THE OFFICE OF PLANETARY AUDIT.")
 			var a := g.place.person("The Auditor", 68.4, 15.6, 200)
 			a.set_meta("always", true)
-			await g.walk(a, Vector3(67.0, 0, 13.8), 1.6, 200)
+			await g.walk(a, Vector3(69.3, 0, 12.8), 1.6, 270) # where he can be seen, and everybody else can too
 			await say("The Auditor", "Unlicensed friendship. Undeclared casseroles. And a HUMAN, out of its box.")
 			await say("Glorna", "It's a PLAYDATE, Mister Auditor!")
 			await say("The Auditor", "I checked your planet's file, Mrs. Plunkett. \"Earth. Purpose: unclear. Renewal: OVERDUE SINCE 1989.\"")
