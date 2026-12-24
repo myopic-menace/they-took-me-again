@@ -39,6 +39,7 @@ static func could() -> Array:
 	if opened("derby"):
 		l += ["hill", "cart"]
 		if Derby.firsts().size() >= 2: l.append("long")
+	if opened("murder"): l += ["catch", "whole", "gong"]
 	if ConCon.open(): l.append("pass")
 	if int(G.cases.get("shower", 0)) == -1: l.append("tub")
 	if "mlady" in Weekender.been(): l.append("supper")
@@ -84,6 +85,9 @@ static func deal(id := "") -> void:
 			g.who = Derby.have()[0].pick_random()
 			g.merge({"ev": "derby", "n": 3, "at": "Gravy Hill", "say": "Come first or second at the derby, in %s." % DerbyGames.TUBS[g.who][0].to_lower().replace("giant trilby", "Giant Trilby")})
 		"long": g.merge({"ev": "long", "at": "Gravy Hill", "say": "Win the Long Way Down. That's three hills. There's no bathroom."})
+		"catch": g.merge({"ev": "murder", "n": 1, "at": "The Plumley Arms", "say": "Catch the murderer. It's not always the butler. It's sometimes the butler."})
+		"whole": g.merge({"ev": "murder", "n": 3, "at": "The Plumley Arms", "say": "Get who, what with AND why, all in one dinner."})
+		"gong": g.merge({"ev": "murder", "n": 1, "tens": 2, "at": "The Plumley Arms", "say": "Catch the murderer with two minutes to spare."})
 		"pass": g.merge({"ev": "pass", "at": "ConCon", "say": "Win a weekend off somebody at ConCon."})
 		"tub": g.merge({"ev": "tub", "n": int(Settings.by(170.0, 200.0)), "at": "Home, upstairs", "say": "Have a shower. Get %d out of 300. Dude. Please." % int(Settings.by(170.0, 200.0))})
 		"supper":
@@ -230,7 +234,7 @@ class Card extends Mini:
 # ================================================================ the robot
 
 static func robot(g: Game) -> void:
-	for k: String in ["bigdays", "littletown", "swapmeet", "lockedroom", "quiznight", "derby", "concon"]: Extras.box(k)["open"] = true
+	for k: String in ["bigdays", "littletown", "swapmeet", "lockedroom", "quiznight", "derby", "murder", "concon"]: Extras.box(k)["open"] = true
 	Extras.box("bigdays")["ring"] = 3
 	Extras.box("derby")["firsts"] = [0, 1]
 	Extras.box("bots")["won"] = Bots.LADDER.size()

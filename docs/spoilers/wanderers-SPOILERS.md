@@ -9,4 +9,4 @@ One or two of them are by the door at any weekend (ConCon, the Realm, Robot Rumb
 - **Paula and Ralph** have one map between them, and thirty one years.
 - **Duncan** drives Weekends Plus, with cup holders. He ends up working with Kiran, because Kiran waits for people.
 - **Milo** isn't lost. In the end he's the one who finds people. He finds Alvin.
-- **Beryl** has a pin for each of the seven places, for whoever can tell which of two things is true. All seven make a hat.
+- **Beryl** has a pin for each of the eight places, for whoever can tell which of two things is true. All eight make a hat.
