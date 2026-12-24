@@ -86,7 +86,7 @@ func _input(e: InputEvent) -> void:
 	elif page == 1 and e is InputEventMouseMotion:
 		for i in WORLD.size():
 			if known(WORLD[i][0]) and e.position.distance_to(area.position + WORLD[i][2]) < 34: at_ = i
-	elif page == 0 and e.is_action_pressed("g_use") and Game.me.can_hurry():
+	elif page == 0 and e.is_action_pressed("g_use") and Game.me.shortcuts():
 		off = true
 		Sound.play("whoosh", -6.0)
 		end()
@@ -141,7 +141,7 @@ func edge(r: Rect2, c: Color, w: float) -> void:
 
 
 func _draw() -> void:
-	frame("NORB'S MAP: " + ("RIGHT HERE" if page == 0 else "EVERYWHERE"), ("%s: skip the walk. " % Controls.key("use") if page == 0 and Game.me.can_hurry() else "") + ("%s looks about. " % Controls.key("move") if page == 0 and place.w + place.d > 110 else "") + "%s and %s: turn it over. %s: fold it, badly" % [Controls.key("prev") if Controls.pad else "[,]", Controls.key("next") if Controls.pad else "[.]", Controls.key("back")])
+	frame("NORB'S MAP: " + ("RIGHT HERE" if page == 0 else "EVERYWHERE"), ("%s: skip the walk. " % Controls.key("use") if page == 0 and Game.me.shortcuts() else "") + ("%s looks about. " % Controls.key("move") if page == 0 and place.w + place.d > 110 else "") + "%s and %s: turn it over. %s: fold it, badly" % [Controls.key("prev") if Controls.pad else "[,]", Controls.key("next") if Controls.pad else "[.]", Controls.key("back")])
 	var paper := Rect2(area.position + Vector2(20, 54), Vector2(840, 440))
 	draw_rect(paper, Color("e8dcc0"))
 	for i in 22: # a scalloped place mat
@@ -229,6 +229,7 @@ func room_for(q: Vector2, wide: float) -> Vector2:
 
 
 func _flag(id: String, c: Color, words: String) -> void:
+	if Otherwise.lost(Game.me): return
 	var a: Variant = Game.me.story.target(id)
 	if a == null:
 		return

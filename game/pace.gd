@@ -43,7 +43,8 @@ static func sub(k: String) -> Dictionary:
 
 
 ## A game that began with this in it. A test that jumps in somewhere has it all, like an old save.
-static func new_game() -> bool: return G.special == "" and box().get("new", false)
+## The second time around, he knows his way about, and it's all there.
+static func new_game() -> bool: return G.special == "" and box().get("new", false) and not Plus.on()
 
 
 static func news() -> Dictionary:

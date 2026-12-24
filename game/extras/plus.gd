@@ -9,10 +9,12 @@ const MEDALS := {
 	"np_hunch": ["Total Recall", "Ten cases closed from MEMORY. I didn't even take my slippers off.", "The second time around, close ten cases without looking at a clue."],
 	"np_mixed": ["It's Different Now", "I had ten of them RIGHT, and they went and changed.", "Close ten cases that aren't how he remembers them."]}
 
-## What comes along that isn't in the story: whole boxes of extras/ that don't lean on it.
-const BOXES := ["mint", "blade", "debate", "realm", "errands", "forum", "letters", "shop", "lair", "snacks", "stand"]
+## What comes along that isn't in the story: whole boxes of extras/ that don't lean on it. A new file says so itself, with KEEPS.
+const BOXES := ["mint", "blade", "debate", "realm", "errands", "forum", "letters", "shop", "lair", "snacks", "stand", "nights"]
+## Only the records, where the rest of the box is story.
+const SOME := {"concon": ["best", "book"], "littletown": ["best"], "swapmeet": ["best", "shelf"]}
 ## But not what's timed by the old game's clock.
-const LEFT := {"lair": ["cleaned", "post"], "snacks": ["on", "until", "rest"], "forum": ["tired", "tired_at"], "shop": ["can"]}
+const LEFT := {"lair": ["cleaned", "post"], "snacks": ["on", "until", "rest"], "forum": ["tired", "tired_at"], "shop": ["can"], "nights": ["hour"]}
 
 ## A case that isn't how he remembers it. `clue` is which stop says something else, and what. `post` is the front page.
 const MIXED := {
@@ -90,7 +92,132 @@ const MIXED := {
 	"highscore": {"clue": [2, [["Norb", "Mother. 1989. The jacket. The rhinestones. I've made my PEACE with this."], ["Norb", "Who's that next to her? She's got the same jacket on. She's holding a BROOM."]]],
 		"q": ["You're the greatest player who ever lived", "It's Mrs. HENDERSHOT now. She's using your NAME.", "The machine's just SCARED of you"], "right": 1, "wrong": ["That was the eighties, sweetie. I've got a knee now.", "", "It ought to be, hon. But it isn't that."],
 		"after": [["Mom", "I taught her, hon. We used to share a quarter."], ["Norb", "TEN MILLION, Mother."], ["Mom", "She does it with her elbow. I've told her. It's murder on the elbow."], ["Norb", "She said she was at the DOCTOR'S."], ["Mom", "She was. He's got one in the waiting room."]],
-		"truth": "Mrs. Hendershot's M.O.M. now. She won it off Mom, fair and square, at Thanksgiving. Nobody TOLD me.", "post": ["ARCADE CHAMPION, 74, \"JUST WARMING UP\"", "Opponent, 9, asks for a rematch", "The name at the top of every machine has changed hands, though not letters. The new champion plays with her elbow, and a thermos. She'd like the music turned down."]}}
+		"truth": "Mrs. Hendershot's M.O.M. now. She won it off Mom, fair and square, at Thanksgiving. Nobody TOLD me.", "post": ["ARCADE CHAMPION, 74, \"JUST WARMING UP\"", "Opponent, 9, asks for a rematch", "The name at the top of every machine has changed hands, though not letters. The new champion plays with her elbow, and a thermos. She'd like the music turned down."]},
+	"loaf": {"clue": [2, [["Norb", "There's a card, under the lids. \"MEATLOAF. BEEF. ONION. EGG.\" And a heart. Yes. I KNOW about the heart."], ["Norb", "This is new, though. It's an order slip. \"ONE LOAF, TO GO. SAME AS YESTERDAY.\""]]],
+		"q": ["It's KETCHUP. I've DONE this.", "It's WANDA'S", "It's a SEDATIVE. STILL."], "right": 1, "wrong": ["It is, hon. But it's not MY ketchup.", "", "You were asleep before you sat down, sweetie."],
+		"after": [["Mom", "Since March, honey. It's my wrists."], ["Norb", "I've had it every DAY. I'd have KNOWN."], ["Mom", "You said it was the best one I'd ever made."], ["Norb", "I said that to your FACE."], ["Mom", "I was so pleased for her."], ["Norb", "Then who does the SONG?"], ["Mom", "I go over there at four, and hum it in."]],
+		"truth": "It's Wanda's loaf. It's still Mom's song. She drives it over there every day, and she hums it in PERSON.", "post": ["MEATLOAF CHANGES HANDS", "\"He didn't notice,\" says everyone", "A local meatloaf has been made by somebody else since March. The man who eats it called it her finest work. Both women have asked the Post not to tell him which one."]},
+	"ranch": {"clue": [1, [["Norb", "It's fresh. It's cold. It's ranch. It's from a ranch. I've BEEN here."], ["Norb", "What's this in the bucket? It's a BRUSH. It's six inches wide."], ["Norb", "...Nobody's bread is six inches WIDE."]]],
+		"q": ["It's a RANCH. I've got it in WRITING.", "You're PAINTING with it", "It's for the cows' HAIR"], "right": 1, "wrong": ["Still is. Says so on the deed.", "", "They do their own."],
+		"after": [["Gus", "Barn wanted doing. Paint's forty dollars."], ["Norb", "You painted a BARN. With RANCH."], ["Gus", "Two coats. Rain runs right off."], ["Norb", "...I licked that barn, Gus. In the spring. I didn't tell ANYBODY."], ["Gus", "I saw. Figured you were checking if it was dry."]],
+		"truth": "The barn's ranch. I'd wondered why I liked it so much. I thought it was the ARCHITECTURE.", "post": ["BARN \"TANGY\"", "Farmer saves forty dollars, gains flies", "Tillery's barn has been repainted in something with chives in it. Visitors are asked not to bring carrots. The barn has already been voted third best sauce in the county."]},
+	"gator": {"clue": [2, [["Norb", "She took it so GENTLY. She always does. Hello, Linda."], ["Norb", "What's she reading? It isn't a magazine. It's the property pages. She's circled one. With her TOOTH."], ["Norb", "\"ONE BATH. QUIET STREET.\" That's... that's our BATH."]]],
+		"q": ["She WORKS here. I've sent her a CARD.", "She's coming to VIEW our bathroom", "She's from SPACE. She's just being POLITE."], "right": 1, "wrong": ["She got it. It's on her wall.", "", "She's never been further than Elm Street."],
+		"after": [["Duke", "She likes the light in there. She's been up twice."], ["Norb", "That was HER? I said good morning! I thought it was a TOWEL!"], ["Duke", "She said you were very polite. She said you knocked."], ["Norb", "What's she OFFERING?"], ["Duke", "A month up front. It's fish."], ["Norb", "...I'll have to ask Mother."]],
+		"truth": "The alligator wants to rent our bathroom. She's got references. She's got better references than ME.", "post": ["TENANT SOUGHT FOR TUB", "\"Would suit quiet professional, or reptile\"", "A bathroom on Maple Street has had its first viewing. The applicant has steady work, no pets, and her own teeth. The homeowner says she'd only ask that the mat's hung up."]},
+	"knock": {"clue": [2, [["Norb", "Nine broom handles. He'd like some quiet. I KNOW. I bought a rug about it, in my HEAD."], ["Norb", "There's a music stand, though. \"NORBERT, OVERHEAD. ARRANGED FOR BROOM.\" It's got a slow movement."]]],
+		"q": ["You're my NEIGHBOR. You want me to stop JUMPING.", "You've been playing ALONG", "You're one of the MOLE PEOPLE. You've got the CHAIR."], "right": 1, "wrong": ["I did. Then I heard what you were doing with it.", "", "I'm still from Cleveland."],
+		"after": [["Mr. Underhill", "You walk in four four. Nobody walks in four four."], ["Norb", "I've got flat FEET."], ["Mr. Underhill", "You've got a wonderful left one."], ["Norb", "So the knocking's..."], ["Mr. Underhill", "Percussion. I come in after the fridge."], ["Norb", "Have I ever been any GOOD?"], ["Mr. Underhill", "In March, you dropped something heavy, and said \"oh no\". I stood up. I CLAPPED."], ["Mr. Underhill", "I've bought you a rug. It's for the quiet part."]],
+		"truth": "I've been in a band for eleven years. There's two of us. I'm the feet. Nobody TOLD me.", "post": ["DUO MEET AFTER ELEVEN YEARS", "\"I thought he was the pipes,\" says feet", "A piece for shoes and nine brooms has been heard on Maple Street, by accident. One critic called it \"mostly furniture\". It's already been asked to stop, which the players are calling an encore."]},
+	"crunch": {"clue": [2, [["Norb", "Salads. Forty salads. Hello, Brad's salads."], ["Norb", "But there's a pile of order slips under them. \"TABLE SIX. TWO COFFEES. THERE IS A MOMENT, JUST BEFORE THE BITE. ONE PIE.\""], ["Norb", "That isn't Brad's writing. Brad does his i's with a little FIST."]]],
+		"q": ["It's YOU. It's always BEEN you.", "It's WANDA. You just TYPE.", "It's the CHICKEN'S side of it"], "right": 1, "wrong": ["I wish, bro. I cried at half of them.", "", "Bro. That'd be so DARK."],
+		"after": [["Brad", "She says them out loud, man. While she's wiping stuff. I just, like, catch them."], ["Norb", "She's reviewing her OWN TENDERS?"], ["Brad", "She gave them four stars. She said there's room."], ["Norb", "\"And then... thunder.\" That was WANDA?"], ["Brad", "She was changing a light bulb."], ["Norb", "I've been asking her for NAPKINS, Brad. I've been asking SHAKESPEARE for NAPKINS."]],
+		"truth": "CrunchDaddy's Wanda. Brad does the typing, and the crying. I've asked for her autograph. She put it on the bill.", "post": ["POET \"JUST BUSY\"", "Critic revealed to have been holding a coffee pot", "The nation's leading writer on tenders has been working double shifts at the Greasy Comet. Asked about her influences, she said \"hunger\", and then said \"hot plate\", and then said \"mind your arm, hon\"."]},
+	"deadair": {"clue": [1, [["Norb", "It's next door. It's Ida. It's ALWAYS been Ida. I'll just write that... hold on."], ["Norb", "It's MOVING. It's going down Maple Street. It's doing about two miles an hour."], ["Norb", "It stops at every TRASH CAN."]]],
+		"q": ["\"You're next DOOR. You're a PIRATE. We've DONE this.\"", "\"You've gone MOBILE.\"", "\"How many listeners is it NOW?\""], "right": 1, "wrong": ["I haven't been next door since four o'clock, dear.", "", "Four hundred and six. But that isn't what you came about."],
+		"after": [["Mrs. Hendershot", "It's in the shopping cart. With a blanket over it."], ["Norb", "You're broadcasting from a CART."], ["Mrs. Hendershot", "The trash doesn't come to ME, Norbert. I'm a roving reporter."], ["Norb", "Then who's in the STUDIO?"], ["Mrs. Hendershot", "Mr. Pickles. He sits on the button."], ["Mrs. Hendershot", "You can have the hour after me. You'll have to walk behind. And you'll have to push, on the hill."]],
+		"truth": "Ida At Night's a traveling show now. I've got the hour after hers. It's uphill.", "end": "There's a route, taped to the cart. It's got one big circle on it. \"TUESDAY. PARK HERE. TURN IT DOWN. N.P.\"", "post": ["RADIO PIRATE WARNED FOR SPEEDING", "Cart clocked at three miles an hour", "The Sheriff has given a verbal warning to a shopping cart with an antenna. It thanked him, on the air, and told everybody what he'd had for lunch."]},
+	"shapes": {"clue": [2, [["Norb", "Boot. Bell. Bone. Ball. \"Help wanted.\" I've read the SIGN, Hank. I've had the JOB."], ["Norb", "Boot, bell, bone... HAT."], ["Norb", "There's a fifth one. It's got a brim. It's got a CHIN."]]],
+		"q": ["\"It's a cry for HELP! STILL!\"", "\"That's ME. You've made one of ME.\"", "\"It's the MAYOR!\""], "right": 1, "wrong": ["I've had help. You were it. We don't talk about it.", "", "You can't do the mayor, son. He comes out flat."],
+		"after": [["Hank", "Kids kept asking for the guy."], ["Norb", "WHAT guy?"], ["Hank", "The guy who came in shouting about boots."], ["Norb", "...Are they SELLING?"], ["Hank", "It's mostly breading. It won't sit straight. It's never done in the middle. It's you, son. It's the best one I've made."], ["Norb", "Do I get a CUT?"], ["Hank", "Nine dollars."]],
+		"truth": "I'm a nugget. Boot, bell, bone, ball, Norb. A boy bit my head off, right in front of me. He said \"mmm\".", "end": "There's another mold, still in its box. It's a 3 and a 4. \"FOR TUESDAY. N.P.\"", "post": ["FIFTH SHAPE ADDED", "\"It's got a neck,\" say children", "Nugget Nation has a new nugget, its first since 1981. It comes with a small hat. Nobody has managed to eat one without it seeming to have an opinion."]},
+	"hatgnome": {"clue": [1, [["Norb", "\"AGES THREE TO FIVE.\" And that's been crossed out. \"EXTRA LARGE.\" He's got new HATS in."], ["Norb", "They FIT. I've tried one on a gnome. It went on. It stayed on for a second. And then it slid off, and went across the ROAD."], ["Norb", "My hand smells of TOAST."]]],
+		"q": ["The hats are too SMALL. I've BROUGHT mine.", "You've BUTTERED them", "They're DUCKING. In CERAMIC."], "right": 1, "wrong": ["Not any more, pal. Some guy complained.", "", "I'd pay to see that. I'd pay me."],
+		"after": [["Lonnie", "Nan does the statue. I get the ends."], ["Norb", "That's CHEATING."], ["Lonnie", "It's a fair, pal. It's in the small print. The print's buttered, too."], ["Norb", "...What sticks to butter?"], ["Lonnie", "Crumbs, I guess."], ["Norb", "..."], ["Norb", "Lonnie. I'm MADE of crumbs."], [null, "whoosh"], [null, "win"], ["Lonnie", "WE HAVE A WINNER! It's stuck! It's STUCK ON!"], ["Lonnie", "One gnome. Buttered. He's all yours."]],
+		"truth": "The gnomes were buttered. I won with crumbs. It was a home GAME.", "post": ["GNOME STALL FINED FOR DAIRY", "Champion used \"natural grip\"", "A man has won at Hat A Gnome with a hat he'd been eating over. Officials checked the brim, and found most of a sandwich. The result stands. So does the hat. It won't come off."]},
+	"butter": {"clue": [2, [["Norb", "Four hundred ballots. They voted for ME. I remember. I had something in my EYE."], ["Norb", "There's two piles, though. \"THE COW.\" Two hundred and one. \"NORBERT.\" A hundred and ninety nine."], ["Norb", "I LOST. I lost to the cow. Then why's it ME?"]]],
+		"q": ["...Because they LIKE me. I've READ this one.", "It STARTED as the cow", "It's VOODOO. It's just SLOW."], "right": 1, "wrong": ["They do, dear. But they liked her slightly more.", "", "You'd be softer, dear."],
+		"after": [["Nan", "Her head came off, dear. In the heat. I'd already done the body."], ["Norb", "That's a COW'S body?"], ["Nan", "I stood back and looked at what I had left. And I thought, well. That's Norbert."], ["Norb", "..."], ["Nan", "I hardly had to change a thing."], ["Norb", "I only lost by TWO."], ["Nan", "One of them was yours, dear. You voted for the cow."], ["Norb", "...She's a very good COW."]],
+		"truth": "I'm two thirds cow. I came second. I voted against myself, and I'd do it AGAIN.", "post": ["BUTTER COW NOW MAN", "\"The legs are the same,\" says artist", "A late change has been made to the Butter Room's main exhibit. The cow has been told. She's said to be flattered, except about the neck."]},
+	"geese": {"clue": [2, [["Norb", "They're not racing. They're running away from Goose Four. I KNOW this."], ["Norb", "Hang on. There's a sign over the pens. It's down low. It's at GOOSE height."], ["Norb", "\"NO TAG BACKS.\""]]],
+		"q": ["They're RUNNING AWAY. I've MET him.", "It's TAG", "It's the BREAD. It's always the BREAD."], "right": 1, "wrong": ["THEY WOULDN'T STOP FOR A PHOTO THEN, SIR!", "", "THEY'RE GLUTEN FREE, SIR!"],
+		"after": [["Chuck", "GOOSE FOUR'S BEEN \"IT\" SINCE 1998, SIR!"], ["Norb", "Has nobody ever let him CATCH one?"], ["Chuck", "HE WON'T HAVE IT, SIR! HE'S GOT HIS PRIDE!"], ["Norb", "What if he gets somebody?"], ["Chuck", "THEN THEY'D BE \"IT\", SIR! AND THEY'D CATCH HIM IN A SECOND! HE'S VERY SLOW!"], ["Norb", "...So he's PROTECTING himself. By LOSING."], ["Chuck", "HE'S THE GREATEST ATHLETE I'VE EVER SEEN, SIR!"]],
+		"truth": "It's a game of tag. It's been going since 1998. Goose Four's losing it on PURPOSE. I've never respected a bird so much.", "post": ["GOOSE STILL \"IT\"", "\"Another good year,\" says trainer", "Goose Four has once again caught nobody. His trainer calls it a tactical masterpiece. The other three have asked if they can go home now. They were told they'd have to touch the fence."]},
+	"guess": {"clue": [1, [["Norb", "It's a clock. I weigh twenty past four. I weighed twenty past four LAST time."], ["Norb", "There's a printout behind it. It's got a graph on it. I know that graph. I MADE that graph."], ["Norb", "\"MY BODY, BY NUMBERS. WEEK 412. A HARD WEEK FOR THE KNEE.\""]]],
+		"q": ["You do my mother's HAIR. EVERYBODY knows that.", "You read my WEBSITE", "You're PSYCHIC. It's just taken you a WHILE."], "right": 1, "wrong": ["She's gone to a girl at the mall, dear. We don't discuss it.", "", "If I was, dear, I'd have stopped at week nine."],
+		"after": [["Madame Ounce", "Every Sunday night. I have a small sherry with it."], ["Norb", "That's for the COMMUNITY."], ["Madame Ounce", "I am the community, dear. It's me and a gentleman in Norway."], ["Norb", "Hold on. YOU'RE \"ounce_of_truth\"? You said my calves were BRAVE."], ["Madame Ounce", "They are, dear. Look at what they're up against."]],
+		"truth": "She isn't psychic. She's a FAN. I've got two. The other one's in Norway, and he's only there for the knee.", "post": ["FORTUNE TELLER \"JUST SUBSCRIBED\"", "Week 412 \"the best yet\"", "Madame Ounce has explained how she knows so much about one local man. He tells everybody, every Sunday, with a graph. She says the future's harder. Nobody's posted it yet."]},
+	"wheel": {"clue": [1, [["Norb", "The basket. The sandwich. \"NO MUSTARD. SHE KNOWS WHY.\" I know why, TOO."], ["Norb", "There's a playing card in here. It's a seven. It's got a note on it."], ["Norb", "\"TAKE YOUR TIME. V.\" It's dated 2003."]]],
+		"q": ["They had a FIGHT. It's a MARRIAGE.", "They're in the middle of a GAME", "They're PRISONERS. They've got used to the FOOD."], "right": 1, "wrong": ["We made up in 2011, hon. That was a different thing.", "", "Are we? Vern, are we?"],
+		"after": [["Vern", "It's her move."], ["Ruthie", "I'm thinking."], ["Norb", "You've been THINKING since 2003?"], ["Ruthie", "If I ask him for a seven, he'll go all quiet."], ["Vern", "I haven't said a word."], ["Ruthie", "You see? THAT quiet."], ["Norb", "What are you PLAYING?"], ["Vern", "Go Fish."], ["Norb", "...Has he GOT a seven?"], ["Ruthie", "Don't you DARE tell me."]],
+		"truth": "They're in the middle of a game of Go Fish. It's been her move for twenty years. He's got the seven. I SAW it. I'll take it to my GRAVE.", "post": ["NO WINNER YET ON BIG WHEEL", "\"It's tense,\" says sandwich", "The county's longest card game reached no conclusion again last night. Crowds of up to one have gathered to watch. The player to move has asked for a glass of water, and for everybody to stop breathing like that."]},
+	"rustle": {"clue": [1, [["Norb", "Tiny little hands. Raccoons. They want a plate left out. I've got one in my BAG."], ["Norb", "What's this? They've dropped a napkin. It's CLOTH. It's been IRONED."], ["Norb", "It says \"CHEZ DON\"."]]],
+		"q": ["\"You want to be INVITED. I brought the PLATE.\"", "\"You're opening a RESTAURANT.\"", "\"I know the Sheriff. I know his BADGE.\""], "right": 1, "wrong": ["He's taken the plate. He's put it with the OTHER plates. He's got forty.", "", "He's got a different badge now. He's been PROMOTED."],
+		"after": [["Norb", "He's pulled back a curtain. It's a sock. There's six stumps, and every one's got a candle."], ["Norb", "There's a very small raccoon, in a very small apron. He's asked if I've booked."], ["Norb", "It's a menu. It's on bark. It says \"TENDERS\". That's all it says. It's the best menu I've ever READ."], ["Norb", "...That's the best one I've ever had. It's been WASHED. I'd never have thought of WASHING it."], ["Norb", "He's kissed me on both cheeks. His hands are FREEZING."]],
+		"truth": "The raccoons have opened a restaurant. I'm their first review. Four stars. It's a bit low down.", "post": ["WOODLAND BISTRO OPENS", "\"Damp, but attentive,\" says critic", "A new place by the lake serves one dish, rinsed. Diners pay by the nickel. It's already got a waiting list, which is a raccoon, and he bites."]},
+	"forecast": {"clue": [3, [["Norb", "It's a sprinkler. It's a SPRINKLER, Lou. I remember. I had a lovely speech."], ["Norb", "There's a note, though. On the tap. It's in a plastic bag, so it won't get wet."], ["Norb", "\"SIX TILL TEN PAST. EVERY DAY. HE'D BE SO DISAPPOINTED.\""]]],
+		"q": ["\"It's a SPRINKLER. I've TOLD you this.\"", "\"Somebody's been making it rain FOR you.\"", "\"Who's paying HER to say showers?\""], "right": 1, "wrong": ["You haven't, son. I'd have sat down.", "", "Who's HER?"],
+		"after": [["Norb", "It's Mrs. Hendershot. She gets up at six, and she turns it on. So you'll be RIGHT."], ["Lonesome Lou", "..."], ["Lonesome Lou", "I said \"sunny\" once. In '91. I'd read the wrong line."], ["Norb", "She went out and dried the lawn, Lou. With a TOWEL."], ["Lonesome Lou", "Every day?"], ["Norb", "She's got a coat for it."], ["Lonesome Lou", "Well, now. ...Son, you go out and do the real one. You've got the hat. I'll keep reading hers."], ["Norb", "What are you going to SAY?"], ["Lonesome Lou", "Showers. And then I'm going to say thank you."]],
+		"truth": "It only rains on Maple Street because she couldn't stand for him to be wrong. I do the other weather now. The real one. It's not as GOOD.", "end": "There's one day she's crossed out on the tap. \"NOT TUESDAY. EVERYBODY'S IN THEIR NICE SHOES. N.P.\"", "post": ["FORECAST THANKS SPRINKLER", "\"And to whoever's up at six,\" it adds", "The WPUD weather ran two seconds long today. Nobody has said why. One lawn on Maple Street is reported to be a little wetter than it needs to be, round about where a person might stand."]},
+	"room6": {"clue": [2, [["Norb", "A camera. But it's not pointed at the sky. It's pointed at the DOOR. There's a clapperboard. \"NORB AND BRAD. SCENE ONE. TAKE FORTY.\""], ["Brad", "Dude. Where are the tenders?"], ["Norb", "Who's playing ME, Brad? Why's there a PILLOW in this coat?"]]],
+		"q": ["You BELIEVE. I've GOT this one.", "You're making a MOVIE about us", "You're replacing me with a PILLOW"], "right": 1, "wrong": ["I mean, yeah. You knew that, man. That's not what THIS is.", "", "He's only a stand in. He's got no range."],
+		"after": [["Brad", "It's a buddy picture. One of them believes, and one of them doesn't. They share a car."], ["Norb", "Who drives?"], ["Brad", "They fight about it. That's act two."], ["Norb", "And how does it END?"], ["Brad", "I don't know, man. I haven't got the last scene. I thought maybe we'd... just see."], ["Norb", "..."], ["Norb", "My character wouldn't say \"dude\"."], ["Brad", "That's MY line, dude."]],
+		"truth": "Brad's making a movie about two men and a light. I'm played by a pillow. The pillow's very GOOD.",
+		"post": ["PILLOW \"BORN TO PLAY\" MAN", "Local film stuck on take forty one", "A picture is being shot in Room 6 of the Restless Inn. It's about friendship, says the director, and also about a car. The maid would like the pillow back."]},
+	"hangup": {"clue": [1, [["Earl", "Evening. Is she still on?"], ["Norb", "She's STILL on the other side of the car, sir. What's that you're writing down?"], ["Earl", "The score."]]],
+		"q": ["\"You just don't want to go FIRST.\"", "\"This is a CONTEST?\"", "\"Is it still the INTERNET?\""], "right": 1, "wrong": ["Well, no, dear. If I go first, I LOSE.", "", "I don't know what that is, dear. Is it a kind of net?"],
+		"after": [["June", "Eleven thousand and six to eleven thousand and five."], ["Norb", "Who's winning?"], ["June", "I am. He sneezed in 1994. It counts as a hang up."], ["Earl", "It was HAY FEVER, June!"], ["Norb", "What does the winner GET?"], ["June", "They get to do the dishes."], ["Norb", "...That's what you get if you LOSE."], ["June", "He does put them away in the wrong place, dear."]],
+		"truth": "It's a fifty three year grudge match. They're one point apart. Neither of them would miss it for the world.",
+		"post": ["LOCAL COUPLE GO TO EXTRA TIME", "Sneeze ruling \"stands\"", "A match that began in 1971 has entered its fifty fourth year with one point in it. The referee is a Buick. Spectators are asked to park facing the other way."]},
+	"carton": {"clue": [2, [["Norb", "It's short for \"missing photo\". I KNOW, Gus. I brought one IN."], ["Gus", "That was the last lot. This is the new lot."], ["Gus", "Different boy. Same hat. Goes round the back."]]],
+		"q": ["\"...PHOTO. STILL.\"", "\"...LAST SEEN IN A BASEMENT.\"", "\"...FROM CHESS CLUB. IT'S YOUR MOVE.\""], "right": 2, "wrong": ["No. It's not the photo. I'm on page nineteen. I LOOKED.", "No. They know where I am. They've stopped putting it on MILK.", ""],
+		"after": [["Norb", "\"MISSING FROM CHESS CLUB: NORBERT PLUNKETT. IT'S YOUR MOVE. NO RUSH. EST. 2007.\""], ["Norb", "..."], ["Norb", "I went to the bathroom. In the middle of a game. And then there was a very interesting POSTER."], ["Norb", "He's been sitting there for SEVENTEEN YEARS?"], ["Norb", "...Knight to F six. Put THAT on your carton."]],
+		"truth": "I'm not missing. I'm THINKING. It was my move for seventeen years, and it was a very good one.",
+		"post": ["CHESS GAME RESUMES", "\"I'd nearly got up,\" says opponent", "A school chess match that stopped in 2007 has started again, by milk. The next move is expected by the end of the month, or by the date on the lid, whichever's first."]},
+	"todd": {"clue": [1, [["Norb", "It's his diary. \"Day 1. They'll NEVER find me.\" Yes. And then he's in the tree. And then it's very MOVING."], ["Norb", "There's a new page. \"Day 14,000. Doug was here. He brought soup.\""], ["Norb", "\"Day 14,001. DON'T TELL DOUG I SAW HIM.\" ...Doug KNOWS?"]]],
+		"q": ["\"It's OVER, Todd. I told you LAST time.\"", "\"Doug's found you. He won't SAY.\"", "\"You're a GHOST. A hungry one.\""], "right": 1, "wrong": ["It can't be over. He's still counting. I can hear him. He does it very quietly.", "", "Ghosts don't get SOUP. ...Do they?"],
+		"after": [["Todd", "He leaves it on the stump. He says, very loud, \"I WONDER WHERE TODD IS.\" And he goes home."], ["Norb", "How long's that been going on?"], ["Todd", "Since 1988."], ["Norb", "And you've never SAID anything?"], ["Todd", "He's having such a nice time looking."], ["Norb", "..."], ["Norb", "He's a dentist, Todd. Does he ever leave you a TOOTHBRUSH?"], ["Todd", "Every six months."]],
+		"truth": "Doug found Todd in 1988. He's kept on looking, so that Todd could keep on winning. Todd knows. That's FOUR kinds of secret, and one tree.",
+		"post": ["SEEKER \"GETTING WARMER\"", "He's said so every Sunday since 1988", "A local dentist was seen in the woods at noon with a flask, shouting \"NOT IN HERE\" at a tree. He asks the Post to say that he hasn't got a clue. We're saying it."]},
+	"crow": {"clue": [1, [["Reginald", "Most agreeable customers, sir. About forty of them. But they haven't been in since the spring."], ["Norb", "Then who's BUYING them?"], ["Reginald", "A gentleman who doesn't speak, sir. He stands outside with his arms out. One doesn't like to rush him."]]],
+		"q": ["It's the CROWS again", "He's buying his OWN hats", "Gus is LONELY"], "right": 1, "wrong": ["They haven't got pockets. I CHECKED. I got pecked.", "", "He's got cows. He's got one that's HIGHER UP than the others."],
+		"after": [["Norb", "He's got straw in the mall. There's straw on the BUS. There's a bus PASS in his glove."], ["Norb", "He stands in a field all day, being looked at. And one day he thought: I could look NICER."], ["Norb", "..."], ["Norb", "I'm not even frightened. I'm IMPRESSED. How do you get up the ESCALATOR?"], [null, "flutter"], ["Norb", "He moved. He MOVED. No. It was wind. It was very well DRESSED wind."]],
+		"truth": "The scarecrow does his own shopping. He takes the Number 9. The driver says he's no trouble, and he always gives up his seat.",
+		"post": ["SCARECROW SEEN IN MALL", "\"He was just browsing\"", "Shoppers at Pudding Plaza have been asked not to help the tall gentleman by the hats. He knows what he wants. He's a fall. Everything he owns is a fall."]},
+	"gasman": {"clue": [2, [["Norb", "There's the laptop, behind the filters. \"GASMAN_DALE.\" I KNOW it's you, Dale."], ["Norb", "Hang on. These ones aren't to me. They're FROM me. \"LONE_TRUTH_54. MAY I ASK AN EXPERT ABOUT GAS?\""], ["Norb", "I never WROTE that."]]],
+		"q": ["\"You're GasMan Dale! STILL!\"", "\"You've been asking YOURSELF questions!\"", "\"Somebody's writing in as ME!\""], "right": 1, "wrong": ["I am, son. We did this. You cried. I cried. Marge made a casserole.", "", "Nobody could, Norbert. Nobody's got the stamina."],
+		"after": [["Sheriff Buckley", "You had a week off. You'd got a cold. And there was nothing to answer."], ["Norb", "So you made up another ONE of me?"], ["Sheriff Buckley", "He isn't as good. He says \"please\"."], ["Norb", "What do you tell him?"], ["Sheriff Buckley", "Swamp gas. He took it very well."], ["Norb", "..."], ["Norb", "I'll try not to get a cold, Dale."], ["Sheriff Buckley", "Wear a scarf, son."]],
+		"truth": "When I was ill, the Sheriff wrote in as me, so that he'd have somebody to tell it was swamp gas.",
+		"post": ["GAS EXPERT CORRECTS SELF", "\"Good question,\" he adds, to himself", "Four thousand replies in, the town's best known gas man has been caught agreeing with himself online. It was very polite. It was the most polite the internet's been in years."]},
+	"snooze": {"clue": [0, [["Norb", "Nine minutes. Then the creak on the stairs. It's Mom. It's her minute. It's very nice, and I'm not going to LOOK."], ["Norb", "I looked. It wasn't MOM. It was the cat. He's got a paw on the BUTTON."]]],
+		"q": ["YOU'RE taking it. It's all right. I KNOW.", "The CAT'S been pressing snooze", "The BANKS. They came BACK for it."], "right": 1, "wrong": ["I gave it up, hon. My knees. I'm on a different minute now.", "", "They've got their own cat, honey."],
+		"after": [["Mom", "Every nine minutes. He puts his paw on it, and he looks at me, and he gets back on your head."], ["Norb", "So how long have I been sleeping in?"], ["Mom", "How old's the cat?"], ["Norb", "He's ELEVEN."], ["Mom", "Well, then."], ["Norb", "..."], ["Norb", "He's a genius. He's the only one in this house who gets things DONE."]],
+		"truth": "I don't oversleep. I'm HELD. By an animal. With a very clear idea of what time breakfast isn't.",
+		"post": ["CAT IN CHARGE OF TIME", "Nine minutes, \"and not a minute more\"", "A Maple Street cat has been running one man's mornings for eleven years. Asked for a comment, he sat on our notebook. He's sitting on it now."]},
+	"contest": {"clue": [2, [["Norb", "Crumbs. They go under the tablecloth. It's the RACCOONS. It's one each. It's lovely."], ["Norb", "...There's nobody under here. There's a tiny sign. \"ON STRIKE.\" It's got a paw on it."]]],
+		"q": ["There's RACCOONS under the table. Hello, RACCOONS.", "There are TWO of you. I've waited a YEAR to say that.", "You had to EAT them"], "right": 2, "wrong": ["There aren't, Norbert. That's the trouble.", "There's barely one of me, Norbert. Not today.", ""],
+		"after": [["Carl, fair", "They wanted a dip. I said there wasn't time for a dip. They walked out, in a line."], ["Norb", "So you ate SIXTY TWO?"], ["Carl, fair", "I'm a vegetarian. I ate four. I've put the rest in my cardigan."], ["Norb", "...That's why you're sitting like that."], ["Carl, fair", "Don't hug me, Norbert."], ["Norb", "I wasn't going to."], ["Carl, fair", "I'm just telling everybody."]],
+		"truth": "The raccoons went on strike, over a dip. Carl's got fifty eight tenders in his cardigan. He's asked for a coat hanger and some privacy.",
+		"post": ["CHAMPION HELPED TO CAR", "\"He crunched,\" says witness", "Carl has kept his title, and is walking carefully. Talks with the raccoons go on tonight, by the bins. It's understood they'll settle for ranch."]},
+	"spook": {"clue": [1, [["Norb", "\"LOVELY VIEW OF THE SCREAMING.\" It's the ones from the SUBURBS. I know them. I've got a photo with them."], ["Norb", "There's a new one. \"WE CAME FOR THE WEEKEND. THAT WAS IN MARCH. WE HAVE PAINTED THE HALL.\""]]],
+		"q": ["You're on VACATION. Aaagh. There. I've screamed.", "You've MOVED IN", "You're really GHOSTS this time"], "right": 1, "wrong": ["NO. THAT WAS A LOVELY SCREAM. BUT NO.", "", "WE ARE NOT DEAD. WE ARE FROM OUT OF TOWN. IT IS DIFFERENT."],
+		"after": [["Gleeb", "WE HAVE A MAILBOX NOW. WE HAVE A LIBRARY CARD."], ["Norb", "But you were FRIGHTENED of this town."], ["Sploosh", "YES. THEY ASKED HOW WE WERE. EVERY DAY. AND ONE DAY WE TOLD THEM."], ["Norb", "What happened?"], ["Sploosh", "THERE WAS A PIE."], ["Norb", "..."], ["Norb", "That's how they GET you."]],
+		"truth": "They came for a weekend, and somebody was nice to them, and now they've painted the hall. That's the most frightening thing that's ever happened in that house.",
+		"post": ["HAUNTED HOUSE NOW JUST A HOUSE", "\"We like the ceiling,\" say residents", "The fair has lost its scariest ride to a couple who only wanted somewhere quiet. Visitors may still go round, if they take their shoes off, and ask about the hall."]},
+	"star": {"clue": [1, [["Norb", "I need the star again. I know, the asterisk. July, 1990. It was Mom. It was ME."], ["Ms. Quill", "That was the old star, Norbert. It fell off in the spring. This one's new. Second drawer."], ["Norb", "\"DINER OWNER SEEN ON LADDER WITH GLITTER.\" ...GLITTER?"]]],
+		"q": ["It's MY MOTHER. And technically me.", "It's a REAL star. It FELL.", "It's a GOLD star. It's for being GOOD."], "right": 2, "wrong": ["We took that one down, sugar. She's paid it off.", "It's from the craft store, hon. It fell off a shelf.", ""],
+		"after": [["Wanda", "The health man gave us ten out of ten. First time ever. He said it was the coleslaw."], ["Norb", "So you put up a STAR."], ["Wanda", "I never got one at school, sugar. I thought, well, I've got a ladder."], ["Norb", "..."], ["Norb", "It's a bit crooked."], ["Wanda", "I know it is."], ["Norb", "Leave it. It's EXCELLENT."]],
+		"truth": "It isn't hiding anything. Wanda gave herself a gold star. She'd waited forty years for somebody else to do it.",
+		"post": ["DINER GETS STAR", "\"I bought it myself,\" says owner", "The Greasy Comet is now a one star restaurant. The owner's very proud, and nobody's going to explain it to her. The coleslaw's been asked to stay humble."]},
+	"santa": {"clue": [1, [["Norb", "Every name in town, ticked off. And mine. TICKED. We did this. I asked for BATTERIES."], ["Norb", "But there's a new list. It's very short. It's got one name on it. \"NICK.\" Who's NICK?"]]],
+		"q": ["You're waiting for ME. I'm right HERE.", "You're waiting for YOUR turn", "You're STUCK. It's the CHAIR, isn't it?"], "right": 1, "wrong": ["Ho ho. You've had yours, kid. Twice, if you count the crying.", "", "A bit. But that's never been the reason."],
+		"after": [["Santa", "Forty years, I've asked everybody what they want. You notice something about that?"], ["Norb", "...Nobody's ever asked YOU."], ["Santa", "It's not a complaint. It's a big chair. It only faces the one way."], ["Norb", "Get up. Come on. Stand over there. I'M sitting down."], [null, "clunk"], ["Norb", "Ho. ...Ho. What do you want for Christmas, Nick?"], ["Santa", "...Slippers."], ["Norb", "What KIND?"], ["Santa", "Nobody's ever asked what KIND."]],
+		"truth": "Santa wanted slippers. Tartan. With a back on them. He'd been waiting since 1984 for somebody to ask.",
+		"post": ["SANTA ASKED", "\"Tartan,\" he said, and had to sit down", "The town's Santa has been given a pair of slippers by a man in a trilby, who then tried to get down the chimney of a cardboard house. Nobody was hurt. The house was."]},
+	"hoa": {"clue": [2, [["Norb", "Every garden in town, from below. It's the roots. It's the carrot. I've TALKED to Ida about the carrot."], ["Norb", "This is new, though. All the fines have been crossed out. And there's a big red circle, round OUR house. \"WINNER?\""]]],
+		"q": ["\"It's the ROOTS. I brought CLIPPERS.\"", "\"You're going to INVADE. You've picked our LAWN.\"", "\"It's a GARDEN SHOW.\""], "right": 2, "wrong": ["They're much better, dear. We can stand up in the hall.", "We'd never. Have you SEEN your lawn?", ""],
+		"after": [["Marjorie", "Best Underside. We do it every year. It's usually the library."], ["Norb", "And we've WON?"], ["Marjorie", "That stain. Where you spilled something. It's come through as a sort of a SUNSET."], ["Norb", "That was a Mountain Fizz, and most of a chili."], ["Marjorie", "People bring folding chairs, Mr. Plunkett. There's a man who paints it."], ["Norb", "..."], ["Norb", "Should I spill another one?"], ["Marjorie", "A little to the LEFT."]],
+		"truth": "From below, our lawn's the most beautiful thing in town. Nobody up here will ever see it. I've started watering it with SODA.",
+		"post": ["WORST LAWN WINS PRIZE", "Judges \"looked at it the other way up\"", "A brown patch on Maple Street has been given a rosette, by post, with no stamp and some soil. The owners have been told not to mow. They hadn't been going to."]},
+	"chain": {"clue": [3, [["Ms. Quill", "The Carol letter. Yes. Your wizard, 1998. We've been through this, Norbert."], ["Norb", "Then why's it going round AGAIN?"], ["Ms. Quill", "It isn't. That's the reply."], ["Norb", "...The WHAT?"]]],
+		"q": ["\"It was me. I started it. AGAIN.\"", "\"Carol's REAL. She wrote BACK.\"", "\"You're Carol. You've ALWAYS been Carol.\""], "right": 1, "wrong": ["You started the first one, sweetie. This one came with a stamp on it.", "", "I'm a Barb, hon. It's on the trophies."],
+		"after": [["Mom", "She's a lady in Nebraska. It took a while to get to her. She's on the slow internet."], ["Norb", "What does she SAY?"], ["Mom", "\"Dear Norbert. I'm not disappointed in you at all. I'm sorry this is late. Nobody'd ever put me in a letter before.\""], ["Norb", "..."], ["Norb", "I made her UP."], ["Mom", "Well. She's sent a photo of her dog."], ["Norb", "...What's the dog called?"], ["Mom", "Forward."]],
+		"truth": "There's a real Carol. She got it in the end. She isn't disappointed. She's got a dog called Forward.",
+		"post": ["CAROL FOUND", "\"I check my email on Thursdays\"", "The lady at the end of a very long chain has written to thank everybody. She'd like it known that she's never haunted anybody, and that her toaster went, too."]},
+	"socks": {"clue": [0, [["Norb", "Left socks. All of them. They've got names, and they've been picked up. It's very MOVING. I moved last time."], ["Norb", "Hold on. There's gaps. Cedric's gone. There's only his tag."], ["Norb", "\"CEDRIC. SETTLED IN NICELY.\""]]],
+		"q": ["You felt SORRY for them. I've still got the LUMP.", "You're finding them new HOMES", "The giant FOOT. It's BACK ON."], "right": 1, "wrong": ["We did! That was the first part! There's a second part!", "", "We ran out of ankle."],
+		"after": [["Vleem", "They go to people with one cold foot! We do INTERVIEWS!"], ["Norb", "...That's why there's a sock in my drawer I've never SEEN before."], ["Vleem", "That's CEDRIC! Is he happy?"], ["Norb", "He's got a HOLE in him."], ["Vleem", "He's always had that! It's on his FORM!"], ["Norb", "..."], ["Norb", "I'm wearing him now. He's doing very WELL."], ["Vleem", "Could we have a photo? For the wall?"], [null, "camera"]],
+		"truth": "The odd sock in your drawer isn't what's left. He's just MOVED IN. Be nice to him. He's a bit shy.", "post": ["ODD SOCKS \"CHOSE YOU\"", "Do not try to find his brother, say experts", "Anybody who finds a sock they don't remember buying is asked to make it welcome. It may be quiet at first. Do not put it in with the towels."]}}
 
 ## Somebody he's done all this with before. Once each, every time around.
 const AGAIN := {
@@ -134,16 +261,23 @@ static func _ask(g: Game) -> void:
 	g.ui.over.add_child(Mini.Menu.new({"head": "AGAIN, FROM THE TOP", "sub": "The game you finished stays as it is, under \"Saved games\".", "back": shut, "rows": [
 		["He's done this before", func() -> void:
 			shut.call()
-			var was := G.saved()
-			var n := Saves.spare("story")
-			if n == 0:
-				g.full()
-				return
-			G.wipe()
-			if await g._form():
-				Saves.take("story", n)
-				begin(was)
-				g._from_title()], ["Not now", shut]]}))
+			Otherwise.pick(g, _go.bind(g))], ["Not now", shut]]}))
+
+
+## `way` is what's different about it (plus_more.gd).
+static func _go(way: String, g: Game) -> void:
+	g._shut()
+	var was := G.saved()
+	var n := Saves.spare("story")
+	if n == 0:
+		g.full()
+		return
+	G.wipe()
+	if await g._form():
+		Saves.take("story", n)
+		begin(was)
+		G.extra.plus["way"] = way
+		g._from_title()
 
 
 static func forget() -> void:
@@ -161,10 +295,18 @@ static func begin(was: Dictionary) -> void:
 	G.cases.erase("daily")
 	G.daily.erase("on")
 	var x: Dictionary = was.get("extra", {})
-	for k: String in BOXES:
+	for k: String in BOXES + Extras.lists("KEEPS"):
 		if x.has(k):
 			G.extra[k] = x[k].duplicate(true)
 			for t: String in LEFT.get(k, []): G.extra[k].erase(t)
+	for k: String in SOME:
+		for t: String in SOME[k]:
+			if x.get(k, {}).has(t): Extras.box(k)[t] = x[k][t].duplicate(true) if x[k][t] is Dictionary or x[k][t] is Array else x[k][t]
+	var told: Dictionary = x.get("pace", {}).get("told", {}).duplicate() # he isn't told twice, except that there's a chapter
+	for k: String in Pace.NEWS:
+		if Pace.NEWS[k].has("case"): told.erase(k)
+	Extras.box("pace")["told"] = told
+	if G.extra.get("forum", {}).has("told"): G.extra.forum["told"] = 0.0 # the online game waits a few minutes from then
 	var c: Dictionary = was.get("choices", {})
 	if c.has("endings"): G.choices["endings"] = c.endings.duplicate()
 	var old: Dictionary = x.get("plus", {})
@@ -290,12 +432,16 @@ static func robot(g: Game) -> void:
 	G.looked["chat_Mom_0"] = 3
 	G.extra["mint"] = {"have": {"1": 2}}
 	G.extra["snacks"] = {"made": {"a": 1}, "until": 900.0}
+	G.extra["concon"] = {"best": {"panel": 0.9}, "open": true, "wins": 3}
+	G.extra["pace"] = {"new": true, "told": {"shop": 1, "ch7": 1}}
 	G.save()
 	var was := G.saved()
 	for n in 2:
 		G.wipe()
 		begin(was)
 		if times() != n + 2 or G.points != 12 or "sleuthfedora" not in G.owned or not G.looked.has("medal_pie") or G.looked.has("chat_Mom_0") or not G.extra.has("mint") or G.extra.snacks != {"made": {"a": 1.0}} or not G.cases.is_empty(): push_error("ROBOT FAILED what he kept: %s" % G.extra)
+		Extras.box("pace")["new"] = true # as it is from the first step
+		if G.extra.concon != {"best": {"panel": 0.9}} or G.extra.pace.told != {"shop": 1.0} or Pace.new_game() or not Pace.open("lair"): push_error("ROBOT FAILED what he's had already: %s %s" % [G.extra.concon, G.extra.pace])
 		was = JSON.parse_string(JSON.stringify({"owned": G.owned, "skills": G.skills, "points": G.points, "looked": G.looked, "extra": G.extra, "choices": {"ending": "truth", "endings": ["truth"]}}))
 	G.extra.plus.n = 2
 	for c: Dictionary in Cases.LIST:

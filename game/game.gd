@@ -638,11 +638,16 @@ func can_hurry() -> bool:
 	return G.hero == "Norb" and G.special == "" and Dreams.on == "" and guards.is_empty() and not story.now.has("no_cases") and not Atlas.notes(place.key).is_empty()
 
 
+## A shortcut, off the map.
+func shortcuts() -> bool:
+	return can_hurry() and not Otherwise.lost(self)
+
+
 ## The map, and wherever he points at on it.
 func _map() -> void:
 	var m := Atlas.new()
 	await play(m)
-	if not m.off or not can_hurry(): return
+	if not m.off or not shortcuts(): return
 	var to := story.goal_id()
 	var other := story.case_id()
 	var trip := story.case_trip()
@@ -1128,10 +1133,10 @@ func _process(dt: float) -> void:
 	halo.light_energy = lerpf(halo.light_energy, stage.gloom(), 1.0 - exp(-dt * 4.0))
 	halo.visible = halo.light_energy > 0.03
 	var m: Variant = story.target()
-	ui.target = m
+	ui.target = m if not Otherwise.lost(self) else null
 	var c := story.case_id()
 	_aims = [story.goal_id(), c]
-	ui.target_case = story.target(c) if c != "" and c != story.goal_id() else null
+	ui.target_case = story.target(c) if c != "" and c != story.goal_id() and not Otherwise.lost(self) else null
 	ui.case_line(Cases.find(G.follow).get("title", "Who Runs Pudding Falls?") + ("   " + Cases.tally(G.follow) if Cases.clues(G.follow).y > 0 else "") if story.case_id() != "" or (story.cases_open() and story.case_wait(G.follow) != "") else "", story.case_hint(G.follow))
 	var hh := int(hour) % 24
 	ui.clock.text = "%d:%02d %s" % [(hh + 11) % 12 + 1, int(fmod(hour, 1.0) * 60), "AM" if hh < 12 else "PM"] if place.sky and place.key not in ["home", "hill", "lake", "fair"] or place.key == "basement" else {"home": "HALF PAST GOO", "moon": "STILL THURSDAY", "mall": "ALWAYS NOON", "hill": "LATE", "lake": "BUG O'CLOCK", "fair": "TENDER O'CLOCK", "office": "OFFICE HOURS", "plant": "TOUR TIME", "airport": "NOW BOARDING", "sim": "12:00 12:00", "noir": "8:14, STILL", "lint": "LAUNDRY DAY", "dream": "ZZZ O'CLOCK", "school": "PAST THE BELL", "under": "3:33 AM", "zib": "HALF PAST GOO", "con": "HUMAN O'CLOCK"}.get(place.key, Extras.table("PLACES").get(place.key, {}).get("clock", "??:??"))

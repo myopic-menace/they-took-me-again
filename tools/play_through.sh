@@ -39,6 +39,7 @@ parts=(
   "fifth --from=alarm"
   "claus --claus"
   "second --from=sneak1 --until=card"
+  "goose --until=sneak1 --second=goose" # the second time around, with something different about it
   "fourth --from=arrive --until=alarm"
   "dreams --from=after --dreams"
   "web --from=after --web"

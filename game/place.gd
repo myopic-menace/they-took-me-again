@@ -207,7 +207,7 @@ func unblock(n: Node) -> void:
 
 
 func person(who: String, x: float, z: float, turn := 0.0, pose := "stand", name_ := "") -> Person:
-	var p := Person.make(name_ if name_ != "" else who, Cast.look(who))
+	var p := Person.make(name_ if name_ != "" else who, Otherwise.look(who, Cast.look(who)))
 	p.position = Vector3(x, 0, z)
 	p.turn(deg_to_rad(turn), true)
 	p.pose = pose

@@ -39,7 +39,7 @@ const WHO := {
 ## What goes wrong, or needs doing: [where, the button, seconds, hours he's got (0 is for ever), the news, a few more words, when it's done]
 const CHORES := {
 	"wash": ["laundry", "Put a wash on", 3.4, 3.5, "NORBERT! The WASHING!", "The basket's by the hatch. Do it before she comes down to ask why you haven't.", "It's on spin. It's coming THIS way."],
-	"plate": ["up", "Get the plate", 1.0, 3.0, "DINNER!", "Mom's left a plate at the top of the stairs. Two tenders. It won't stay hot. It wasn't hot.", "Tenders. She's cut them up. I'm FORTY-ONE."],
+	"plate": ["up", "Get the plate", 1.0, 3.0, "DINNER!", "Mom's left a plate at the top of the stairs. Two tenders. It won't stay hot. It wasn't hot.", "Tenders. She's cut them up. I'm THIRTY FOUR."],
 	"router": ["radio", "Turn it off and on again", 4.2, 0.0, "The internet's gone", "The box is by the radio. Turn it off. Count to ten. Don't CRY.", "It's back. I've got four hundred notifications. They're all from me."],
 	"boiler": ["boiler", "Hit the boiler", 2.6, 0.0, "The boiler's boiling", "That's its job. It's TOO good at it. Fizz goes faster till you've hit it.", "I hit it in B flat."],
 	"cat": ["litter", "Deal with it", 3.0, 3.0, "Commander Biscuits has made a statement", "It's in the litter box. It's NEAR the litter box.", "I've filed it. OUTSIDE. I used my ARM."],
