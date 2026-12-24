@@ -295,7 +295,7 @@ static func pic(look: String, col: String) -> Texture2D:
 
 # ================================================================ the guild hall
 class Hall extends Mini.Computer:
-	const TABS := ["RAIDS", "THE GUILD", "MY GEAR", "LONG STAIRS"]
+	const TABS := ["RAIDS", "THE GUILD", "MY GEAR", "LONG STAIRS", "ERRANDS"]
 	const GOLD := Color("f0c860")
 	const STONE := Color("2a2630")
 	var news := ""
@@ -304,6 +304,12 @@ class Hall extends Mini.Computer:
 	var upto := 0
 	var reply := ""
 	var filling := false
+	var job := {} # the errand he's on
+	var bit := 0 # how far through it, and past the end when it's over
+	var good := 0
+	var said := -1 # what he's just done, in the order it's written
+	var mixed := [0, 1, 2] # the order it's shown in
+	var how := 0
 
 	func _init(opts := {}) -> void:
 		super(opts)
@@ -337,6 +343,7 @@ class Hall extends Mini.Computer:
 		if app == 0: return Realm.far()
 		if app == 1: return 3 if not Realm.drama().is_empty() and reply == "" else 0
 		if app == 3: return maxi(1, Realm.climb().get("offer", []).size())
+		if app == 4: return Errands.open() if job.is_empty() else 3 if said < 0 and bit < 3 else 1
 		return Realm.got().size()
 
 	func _input(e: InputEvent) -> void:
@@ -345,7 +352,12 @@ class Hall extends Mini.Computer:
 		if not scene.is_empty():
 			if Mini.pressed(e) or e.is_action_pressed("g_back"): _on()
 			else: done = false
-		elif e.is_action_pressed("g_back"): end()
+		elif e.is_action_pressed("g_back"):
+			if job.is_empty(): end()
+			else:
+				job = {}
+				row = 0
+				news = "He's put it down for now. They'll still be there. They're ALWAYS still there."
 		elif e.is_action_pressed("g_next") or e.is_action_pressed("g_right"): _turn(1)
 		elif e.is_action_pressed("g_prev") or e.is_action_pressed("g_left"): _turn(-1)
 		elif e.is_action_pressed("g_down"): row = clampi(row + 1, 0, maxi(0, _rows() - 1)); Sound.play("key", -12.0)
@@ -375,6 +387,7 @@ class Hall extends Mini.Computer:
 		app = posmod(app + by, TABS.size())
 		row = Realm.far() - 1 if app == 0 else 0
 		reply = ""
+		job = {}
 		Sound.play("key", -8.0)
 
 	func _harder() -> void:
@@ -398,6 +411,7 @@ class Hall extends Mini.Computer:
 			Traits.learn("talk", 1.0)
 			G.save()
 		elif app == 3: _stairs_press()
+		elif app == 4: _errand_press()
 		elif row < Realm.got().size():
 			var id: String = Realm.got()[row]
 			var s: String = Realm.GEAR[id][1]
@@ -426,6 +440,35 @@ class Hall extends Mini.Computer:
 			news = "Wiped. SourceGuy's written up what went wrong. It's eleven pages."
 			b["spirits"] = maxi(2, Realm.spirits() - 1)
 		G.save()
+
+	func _errand_press() -> void:
+		if job.is_empty():
+			job = Errands.ALL[mini(row, Errands.open() - 1)]
+			bit = 0
+			good = 0
+			said = -1
+			mixed.shuffle()
+			row = 0
+			news = "%s is coming along." % job["with"]
+		elif bit >= 3: # that was the end of it
+			job = {}
+			row = 0
+		elif said < 0:
+			said = mixed[clampi(row, 0, 2)]
+			good += int(job.bits[bit][1][said][2])
+			row = 0
+		else:
+			said = -1
+			bit += 1
+			mixed.shuffle()
+			if bit == 3:
+				var had := Errands.found()
+				how = Errands.finish(job.id, good)
+				news = "%s %d of %d endings seen." % [["That could've gone better.", "That'll do.", "PERFECT. He'd like that written down."][how], Errands.found(), Errands.ALL.size() * 3]
+				if Errands.found() > had: news = "NEW ENDING. " + news
+				Sound.play(["bad", "good", "ding"][how], -6.0)
+				Traits.learn("talk", 1.0)
+				G.save()
 
 	func _stairs_press() -> void:
 		if not Realm.downs().has("gate"):
@@ -511,8 +554,15 @@ class Hall extends Mini.Computer:
 			elif i == Realm.RAIDS.size() - 1: _scene([["SYSTEM", "BRAD_DEBUNKS has left <DEBUNKED>. Members remaining: 0."], ["Brad_Debunks", "so like. hypothetically. do you guys have a spot"], ["FirstGuy", "first to say no"], ["BARB_55", "HE CAN CARRY THE BAGS"], ["Norbius_the_Tall", "...On PROBATION, Brad."]])
 			elif Realm.far() >= 5 and not b.has("mom"): _mother()
 
+	func tab(i: int) -> Rect2:
+		return Rect2(screen().position + Vector2(16 + i * 154, 48), Vector2(148, 38))
+
 	func spot(i: int) -> Rect2:
 		var s := screen().position
+		if app == 4:
+			if job.is_empty(): return Rect2(s + Vector2(28, 100 + i * 48), Vector2(984, 44))
+			if said >= 0 or bit >= 3: return Rect2(s + Vector2(28, 500), Vector2(984, 48))
+			return Rect2(s + Vector2(28, 372 + i * 58), Vector2(984, 53))
 		if app == 0: return Rect2(s + Vector2(28, 100 + i * tall()), Vector2(600, tall() - 5))
 		if app == 3: return Rect2(s + Vector2(28, 372 + i * 58), Vector2(984, 53)) if not Realm.climb().get("offer", []).is_empty() else Rect2(s + Vector2(28, 478), Vector2(600, 54))
 		if app == 1: return Rect2(s + Vector2(28, 392 + i * 50), Vector2(984, 45))
@@ -549,7 +599,7 @@ class Hall extends Mini.Computer:
 		middle(shut().get_center() + Vector2(0, 8), "x", 26, Color.BLACK, Kit.pc)
 		for i in TABS.size():
 			_panel(tab(i), i == app)
-			middle(tab(i).get_center() + Vector2(0, 8), TABS[i] + (" (!)" if i == 1 and app != 1 and not Realm.drama().is_empty() else ""), 26, GOLD if i == app else Color("b8b0c0"), Kit.pc)
+			middle(tab(i).get_center() + Vector2(0, 8), TABS[i] + (" (!)" if i == 1 and app != 1 and not Realm.drama().is_empty() else ""), 25, GOLD if i == app else Color("b8b0c0"), Kit.pc)
 		text(Vector2(s.end.x - 236, s.position.y + 76), "%s/%s tabs   %s leaves" % [Controls.key("prev"), Controls.key("next"), Controls.key("back")], 21, Color("9a92a4"), Kit.pc)
 		if not scene.is_empty():
 			_says(s.position + Vector2(30, 130), 980, scene, mini(upto, scene.size()))
@@ -557,7 +607,8 @@ class Hall extends Mini.Computer:
 		elif app == 0: _raids(s)
 		elif app == 1: _guild(s)
 		elif app == 2: _gear(s)
-		else: _stairs(s)
+		elif app == 3: _stairs(s)
+		else: _errands(s)
 		text(Vector2(s.position.x + 20, s.end.y - 18), news, 24, Color("ffe8a8"), Kit.pc)
 
 	func _raids(s: Rect2) -> void:
@@ -620,6 +671,52 @@ class Hall extends Mini.Computer:
 			var w: String = ("ON: " if on else "") + str(Realm.SLOTS[g[1]])
 			text(spot(i).position + Vector2(476 - Kit.pc.get_string_size(w, HORIZONTAL_ALIGNMENT_LEFT, -1, 21).x, 27), w, 21, GOLD if on else Color("7a7284"), Kit.pc)
 
+
+	func _errands(s: Rect2) -> void:
+		var pale := Color("f0ece0")
+		if job.is_empty():
+			for i in Errands.ALL.size():
+				var r := spot(i)
+				var on := i < Errands.open()
+				_panel(r, on and i == row)
+				if not on:
+					text(r.position + Vector2(16, 30), "(nobody's asked yet)", 25, Color("7a7284"), Kit.pc)
+					continue
+				var q: Dictionary = Errands.ALL[i]
+				text(r.position + Vector2(16, 30), q.name, 27, Color("f4ecd8"), Kit.pc)
+				text(r.position + Vector2(340, 30), "with %s" % q["with"], 24, Color("8ad8ff"), Kit.pc)
+				for k in 3:
+					var c := Rect2(r.end - Vector2(196 - k * 62, 32), Vector2(56, 20))
+					draw_rect(c, [Color("c8584a"), Color("8ab87a"), GOLD][k] if k in Errands.seen(q.id) else Color("2a2630"))
+					draw_rect(c, Color("5e5468"), false, 2)
+			return
+		text(s.position + Vector2(30, 126), job.name, 32, GOLD, Kit.pc)
+		var who := 0
+		for i in Realm.MATES.size():
+			if Realm.MATES[i][0] == job["with"]: who = i
+		var col: String = Realm.MATES[who][3]
+		if job["with"] == "BARB_55":
+			who = Realm.MATES.size()
+			col = "d87a9a"
+		draw_texture_rect(Realm.pic("norb", "3a3a6a"), Rect2(s.position + Vector2(850, 98), Vector2(60, 80)), false)
+		draw_texture_rect(Realm.pic(Realm.look(who), col), Rect2(s.position + Vector2(924, 98), Vector2(60, 80)), false)
+		draw_multiline_string(Kit.pc, s.position + Vector2(30, 156), "%s: \"%s\"" % [job["from"], job.ask], HORIZONTAL_ALIGNMENT_LEFT, 790, 23, 3, Color("a89fb4"))
+		if bit >= 3:
+			draw_multiline_string(Kit.pc, s.position + Vector2(30, 270), job.ends[how], HORIZONTAL_ALIGNMENT_LEFT, 970, 32, 5, pale)
+			_panel(spot(0), true)
+			middle(spot(0).get_center() + Vector2(0, 9), "THE END", 27, GOLD, Kit.pc)
+			return
+		var b: Array = job.bits[bit]
+		draw_multiline_string(Kit.pc, s.position + Vector2(30, 252), b[0], HORIZONTAL_ALIGNMENT_LEFT, 970, 30, 4, pale if said < 0 else Color("a89fb4"))
+		if said < 0:
+			for i in 3:
+				_panel(spot(i), i == row)
+				text(spot(i).position + Vector2(16, 35), "> " + b[1][mixed[i]][0], 28, pale, Kit.pc)
+			return
+		text(s.position + Vector2(30, 366), "> " + b[1][said][0], 28, GOLD, Kit.pc)
+		draw_multiline_string(Kit.pc, s.position + Vector2(30, 408), b[1][said][1], HORIZONTAL_ALIGNMENT_LEFT, 970, 30, 3, pale)
+		_panel(spot(0), true)
+		middle(spot(0).get_center() + Vector2(0, 9), "GO ON", 27, GOLD, Kit.pc)
 
 	func _stairs(s: Rect2) -> void:
 		var top := int(Realm.box().get("top", 0))
@@ -1462,6 +1559,19 @@ static func play(w: String) -> Mini:
 				h.scene = MOTHER
 				h.upto = 9)
 		return h
+	if w.begins_with("errand"): # errands, errand0 to errand9, and said or end after the number
+		downs().merge({"out": 1, "terms": 1, "coon": 1}, true)
+		Extras.box("errands").merge({"rats": [0, 2], "ghost": [1], "dragon": [2, 1, 0]}, true)
+		var h := Hall.new({})
+		h.ready.connect(func() -> void:
+			h.app = 4
+			if w == "errands": return
+			h.row = int(w.substr(6, 1))
+			h._press()
+			if w.ends_with("said"): h._press()
+			if w.ends_with("end"):
+				for i in 6: h._press())
+		return h
 	var n := int(w.right(1)) if w.begins_with("raid") else 0
 	var m := Raid.new({"raid": n if climb().is_empty() else int(climb().raid), "heroic": false, "climb": climb()})
 	m.ready.connect(func() -> void:
@@ -1538,11 +1648,21 @@ static func robot(g: Game) -> void:
 				m.free()
 				if not up: break
 				next_floor(c)
+				c = JSON.parse_string(JSON.stringify(c)) # as it comes back from a save
 			tops.append(int(c.floor))
 		print("REALM stairs, level %d: %s" % [level, tops])
 		if tops.max() < [5, 2, 0, 1][level]: push_error("ROBOT FAILED: nobody gets up the stairs")
 	downs().clear()
 	Settings.level = was
+	for q: Dictionary in Errands.ALL: # every errand can go as badly, and as well, as it says
+		var best := 0
+		var worst := 0
+		for b: Array in q.bits:
+			var l: Array = b[1].map(func(x: Array) -> int: return x[2])
+			best += l.max()
+			worst += l.min()
+			if l.size() != 3: push_error("ROBOT FAILED: not three ways to go: " + q.name)
+		if best != 3 or worst > 1 or q.ends.size() != 3 or q.bits.size() != 3: push_error("ROBOT FAILED: an errand with no way through: " + q.name)
 	# and through the hall, all the way to the end
 	g.lock()
 	var h := Hall.new({})
@@ -1577,6 +1697,21 @@ static func robot(g: Game) -> void:
 	if got().size() != GEAR.size() or not box().has("mom"): push_error("ROBOT FAILED: %d things won" % got().size())
 	for id: String in MEDALS:
 		if not medal(id): push_error("ROBOT FAILED: no medal: " + id)
+	h.app = 4
+	for i in Errands.ALL.size(): # every errand, badly, all right and perfectly
+		for want: int in [1, 2, 3]:
+			h.row = i
+			h._press()
+			while h.bit < 3:
+				var l: Array = h.job.bits[h.bit][1].map(func(x: Array) -> int: return x[2])
+				var k := l.find(1) if h.bit < want else l.find(0)
+				h.row = h.mixed.find(maxi(0, k))
+				h._press()
+				h._press()
+			h._press()
+	print("REALM errands: ", Errands.found(), " endings")
+	for id: String in Errands.MEDALS:
+		if not Errands.medal(id): push_error("ROBOT FAILED: no medal: " + id)
 	h.queue_free()
 	g.loose()
 	print("REALM done, ", got().size(), " things, spirits ", spirits())
