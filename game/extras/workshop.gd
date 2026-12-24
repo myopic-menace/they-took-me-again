@@ -1304,6 +1304,7 @@ class View extends Mini:
 
 static func play(w: String) -> Mini:
 	match w:
+		"orders": return WsOrders.Bench.new({"slips": WsOrders.slips()})
 		"book": return Book.new({"pages": ORDER})
 		"solder": return Solder.new({"title": "THE KEY TO EVERY KEY", "bits": ["Key to nothing", "Rubber band ball", "A nice spoon"]})
 		"plank": return Balance.new({"title": "THE PLANK", "hint": "stay upright", "far": 9.0, "lines": ["Eyes front. Belly in. ...Belly mostly in."], "oops": "Whoa."})
