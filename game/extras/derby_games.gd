@@ -1,0 +1,548 @@
+class_name DerbyGames
+## The two pages of the soapbox derby (derby.gd): the race down the hill, and the bench where he puts the cart together.
+## A hill is made by hill(): bits of road five metres long, each with a bend and a slope, and what's lying on it.
+
+const BIT := 5.0 # how long one is
+const HALF := 5.2 # from the middle of the road to the edge
+const RED := Color("ff6a5a")
+## Carts: what it's called, how fast, how well it holds, how many knocks it takes, and what he says.
+const TUBS := {
+	"tub": ["The bathtub", 1.0, 1.0, 3, "It's got a PLUG. In case of water."],
+	"trolley": ["A shopping cart", 1.05, 0.9, 2, "One wheel's got its own IDEAS."],
+	"couch": ["The couch", 0.97, 1.06, 5, "I've trained for this. I've trained for YEARS."],
+	"cabinet": ["A filing cabinet", 1.08, 0.84, 4, "I'm in the drawer marked \"R\". For \"RACING\"."],
+	"trilby": ["The Giant Trilby", 1.05, 1.03, 3, "It's a hat. I'm IN it. This is the best day of my life."]}
+const WHEELS := {
+	"pram": ["Baby carriage wheels", 0.0, 0.0, 0, "They squeak. They squeak like a BABY."],
+	"mower": ["Lawn mower wheels", -0.03, 0.12, 0, "They're made for GRASS. I might need them for grass."],
+	"skates": ["Roller skates", 0.05, -0.08, 0, "Eight wheels. That's TWO cars."],
+	"office": ["Office chair wheels", 0.08, -0.17, 0, "They go sideways. They PREFER sideways."]}
+const NOSES := {
+	"duck": ["A rubber duck", 0.0, 0.0, 0, "The other ducks see him, and they show RESPECT."],
+	"pillow": ["A pillow", -0.01, 0.0, 2, "It's for hitting things. SOFTLY."],
+	"plunger": ["A plunger", 0.02, 0.0, 0, "It's a LANCE. It's aerodynamic, and it's upsetting."],
+	"horn": ["A megaphone", 0.0, 0.0, 0, "I can explain things FURTHER."]}
+## What he explains to people at forty miles an hour. They're all true. That's what makes it so hard to steer.
+const ACTUALLY := ["a duck's quack DOES echo.", "a banana's a BERRY. A strawberry ISN'T.", "Scotland's animal is the UNICORN.", "an octopus has got THREE hearts.", "honey never goes OFF.", "wombats do CUBES.", "a day on Venus is longer than its YEAR.",
+	"Oxford's older than the AZTECS.", "a group of flamingos is a FLAMBOYANCE.", "sharks are older than TREES.", "there's no J in the periodic TABLE.", "a snail can have thousands of TEETH.", "the dot on an i's called a TITTLE.", "a shrimp's heart's in its HEAD.",
+	"tomatoes are FRUIT. Keep it quiet.", "Saturn would FLOAT.", "polar bears have got BLACK skin.", "bubble wrap was meant to be WALLPAPER.", "a cloud weighs more than your HOUSE.", "carrots used to be PURPLE.", "cows have got best FRIENDS.", "the plastic bit on a shoelace is an AGLET.",
+	"lobsters taste with their FEET.", "your bones are WET.", "a jiffy's a real unit of TIME.", "sea otters hold HANDS.", "peanuts aren't NUTS.", "hot water's got a different SOUND."]
+## The hills: what it's called, how long, how much it bends, how steep, how much there is on it, what there's more of, the sky, the grass, and what it says.
+const HILLS := [
+	["Gravy Hill", 900, 0.6, 0.08, 0.7, "cone", "8ac0e8", "6a9a4a", "The gentle one. My grandmother could do it. She DID."],
+	["Duck Pond Road", 1050, 0.8, 0.085, 0.9, "duck", "a8d8d8", "5a9a5a", "They've got right of way. They've always HAD right of way."],
+	["Cemetery Lane", 1100, 1.0, 0.09, 1.0, "hole", "3a3a5a", "3a5a4a", "It's got holes in. Don't ask what KIND of holes."],
+	["The Corkscrew", 1200, 1.6, 0.09, 0.85, "hay", "e8b088", "9a8a4a", "It goes round. And then it goes round AGAIN."],
+	["Dead Man's Driveway", 1300, 1.1, 0.115, 1.15, "ramp", "c86a5a", "7a5a4a", "He's not dead. He's just very TIRED of it."]]
+## What can be in the way: how wide, how much speed is left after, whether it counts as a knock.
+const THINGS := {"cone": [0.5, 0.86, 0], "hole": [0.9, 0.72, 1], "hay": [1.3, 0.4, 1], "puddle": [1.5, 1.0, 0], "duck": [0.6, 0.62, 0], "ramp": [1.7, 1.0, 0], "gravy": [1.3, 1.0, 0]}
+
+
+static func by(gentle: float, regular: float) -> float: return Settings.by(gentle, regular)
+
+
+## What a cart's like: [speed, grip, knocks].
+static func stats(c: Dictionary) -> Array:
+	var a: Array = TUBS.get(c.get("tub", ""), TUBS.tub); var b: Array = WHEELS.get(c.get("wheels", ""), WHEELS.pram); var d: Array = NOSES.get(c.get("nose", ""), NOSES.duck)
+	return [a[1] + b[1] + d[1], a[2] + b[2] + d[2], a[3] + b[3] + d[3]]
+
+
+## A new hill, never the same one, but always the same sort. `which` is 0 to 4.
+static func hill(which: int, short := 1.0) -> Dictionary:
+	var h: Array = HILLS[which]
+	var n := int(float(h[1]) * short / BIT)
+	var road: Array = [] # [bend, slope]
+	while road.size() < n + 80:
+		var long := randi_range(12, 26)
+		var bend: float = 0.0 if road.size() < 12 or randf() < 0.28 else randf_range(0.35, 1.0) * float(h[2]) * [-1.0, 1.0].pick_random()
+		var slope: float = float(h[3]) * randf_range(0.65, 1.4)
+		var was: Array = road[-1] if not road.is_empty() else [0.0, h[3]]
+		for i in long: # it eases in, and it eases out
+			var k := smoothstep(0.0, 0.35, float(i) / long) * (1.0 - smoothstep(0.65, 1.0, float(i) / long))
+			road.append([bend * k, lerpf(was[1], slope, smoothstep(0.0, 1.0, float(i) / long))])
+	var on: Array = [] # [how far, where across, what, which way it's walking]
+	var at := 70.0
+	while at < n * BIT - 50.0:
+		var what: String = h[5] if randf() < 0.4 else ["cone", "hole", "hay", "puddle", "duck", "ramp", "gravy", "gravy"].pick_random()
+		var x := randf_range(-0.8, 0.8) * HALF
+		if what == "cone": # they come in rows, with a way through
+			var gap := randi_range(0, 3)
+			for i in 4: if i != gap and randf() < 0.8: on.append([at, (-0.75 + i * 0.5) * HALF, what, 0.0])
+		elif what == "duck":
+			for i in 3: on.append([at + i * 0.6, x - i * 1.1, what, 0.9 if x < 0 else -0.9])
+		else: on.append([at, x, what, 0.0])
+		at += randf_range(24.0, 44.0) / float(h[4])
+	return {"road": road, "on": on, "long": n * BIT, "sky": h[6], "grass": h[7], "name": h[0], "dark": which == 2}
+
+
+## A cart from behind, with him in it. q: turn, lean, feet (they're out), tuck, two (Elmer's in it as well), shake, empty.
+static func cart(on: CanvasItem, at: Vector2, c: Dictionary, q := {}, big := 1.7) -> void:
+	on.draw_set_transform(at, q.get("turn", 0.0), Vector2(big, big))
+	var wheels: String = c.get("wheels", "pram")
+	var small := wheels in ["skates", "office"]
+	for z: float in [-1.0, 1.0]:
+		on.draw_rect(Rect2(z * 31 - 6, -12 if small else -22, 12, 14 if small else 24), Color("1c1a1c")); on.draw_rect(Rect2(z * 31 - 2, -9 if small else -17, 4, 8 if small else 14), {"skates": Color("c8483a"), "mower": Color("e8c040"), "office": Color("5a6a7a")}.get(wheels, Color("a8b0b8")))
+	if q.get("feet", false):
+		for z: float in [-1.0, 1.0]:
+			on.draw_line(Vector2(z * 26, -24), Vector2(z * 48, 0), Color("ecc4aa"), 8)
+			on.draw_rect(Rect2(z * 50 - 9, -3, 18, 7), Color("e8e4d8"))
+	var low := 8.0 if q.get("tuck", false) else 0.0
+	if q.get("two", false):
+		on.draw_rect(Rect2(6, -66, 26, 28), Color("8a7a4a")); on.draw_circle(Vector2(19, -76 + float(q.get("shake", 0.0))), 13, Color("d8d4cc")); on.draw_line(Vector2(10, -56), Vector2(-14, -50), Color("8a7a4a"), 7)
+	var x := -13.0 if q.get("two", false) else 0.0
+	if not q.get("empty", false):
+		on.draw_rect(Rect2(x - 20, -68 + low, 40, 34), Color("26242a")); on.draw_circle(Vector2(x, -78 + low), 15, Color("6a4a2c")); on.draw_line(Vector2(x, -76 + low), Vector2(x - float(q.get("lean", 0.0)) * 1.2, -52 + low), Color("6a4a2c"), 7)
+		on.draw_rect(Rect2(x - 25, -88 + low, 50, 5), Color("16161a")); on.draw_rect(Rect2(x - 15, -103 + low, 30, 16), Color("26262e")); on.draw_rect(Rect2(x - 15, -92 + low, 30, 5), Color("6a2f36"))
+	match c.get("tub", "tub"):
+		"trolley":
+			on.draw_rect(Rect2(-32, -48, 64, 32), Color(0.7, 0.75, 0.8, 0.35)); on.draw_rect(Rect2(-34, -52, 68, 6), Color("d8483a"))
+			for i in 7: on.draw_line(Vector2(-32 + i * 10.6, -48), Vector2(-32 + i * 10.6, -16), Color("c8d0d8"), 2)
+			for i in 4: on.draw_line(Vector2(-32, -48 + i * 10.6), Vector2(32, -48 + i * 10.6), Color("c8d0d8"), 2)
+		"couch": on.draw_rect(Rect2(-40, -46, 80, 32), Color("8a6a4a")); on.draw_rect(Rect2(-46, -40, 14, 28), Color("7a5a3c")); on.draw_rect(Rect2(32, -40, 14, 28), Color("7a5a3c")); on.draw_line(Vector2(0, -44), Vector2(0, -16), Color("7a5a3c"), 3)
+		"cabinet": on.draw_rect(Rect2(-32, -48, 64, 36), Color("8a929a")); on.draw_rect(Rect2(-28, -44, 56, 28), Color("a0a8b0")); on.draw_rect(Rect2(-10, -36, 20, 5), Color("4a5058")); on.draw_rect(Rect2(-9, -28, 18, 8), Color("f4ecd8"))
+		"trilby": on.draw_rect(Rect2(-56, -20, 112, 8), Color("16161a")); on.draw_colored_polygon(PackedVector2Array([Vector2(-36, -20), Vector2(-30, -50), Vector2(30, -50), Vector2(36, -20)]), Color("2c2c36")); on.draw_rect(Rect2(-35, -28, 70, 8), Color("6a2f36"))
+		"13": on.draw_colored_polygon(PackedVector2Array([Vector2(-36, -46), Vector2(36, -46), Vector2(30, -12), Vector2(-30, -12)]), Color("4a7a5a")); on.draw_circle(Vector2(0, -29), 14, Color("f4ecd8")); on.draw_string(Kit.title, Vector2(-10, -22), "13", HORIZONTAL_ALIGNMENT_LEFT, -1, 19, Color("2a2628"))
+		_: on.draw_colored_polygon(PackedVector2Array([Vector2(-38, -46), Vector2(38, -46), Vector2(28, -12), Vector2(-28, -12)]), Color("f0f0ec")); on.draw_rect(Rect2(-41, -49, 82, 7), Color("ffffff")); on.draw_rect(Rect2(-5, -40, 10, 12), Color("c8b060"))
+	match c.get("nose", ""): # it's on the front, so it sticks up
+		"duck": on.draw_circle(Vector2(27, -57), 8, Color("ffd84a")); on.draw_circle(Vector2(30, -68), 5.5, Color("ffd84a"))
+		"pillow": on.draw_rect(Rect2(16, -60, 26, 14), Color("dce4f0"))
+		"plunger": on.draw_line(Vector2(28, -48), Vector2(30, -84), Color("c89a5a"), 4); on.draw_circle(Vector2(30, -86), 8, Color("b83a2a"))
+		"horn": on.draw_colored_polygon(PackedVector2Array([Vector2(20, -52), Vector2(24, -52), Vector2(40, -72), Vector2(14, -72)]), Color("e8e4dc"))
+	on.draw_set_transform(Vector2.ZERO)
+
+
+# ================================================================ the race
+
+class Run extends Mini:
+	## Down the hill, in a thing he's made. Up is tuck in, down is feet out. The button's for explaining something to whoever's next to him.
+	## o: hill (0 to 4), cart, who (three to race: [name, how good, colour]), slow (somebody's with him, and doesn't like it).
+	var h := {}
+	var d := 0.0
+	var v := 0.0
+	var x := 0.0
+	var vx := 0.0
+	var air := 0.0
+	var slick := 0.0
+	var boost := 0.0
+	var shake := 0.0
+	var left := 3 # knocks
+	var spun := 0.0 # sitting in the road, putting it back together
+	var hits := 0
+	var clock := -3.0
+	var them: Array = [] # {n, d, x, v, k, c, to, nap}
+	var talkt := 0.0 # till he's got something else to say
+	var said := ""
+	var said_t := 0.0
+	var fear := 0.0
+	var spd := 1.0
+	var grip := 1.0
+	var done := {}
+	var place := 0
+	var sway := 0.0
+	var line := 0 # which of o.says is next
+
+	func begin() -> void:
+		h = o.get("course", {}) if o.has("course") else DerbyGames.hill(int(o.get("hill", 0)), float(o.get("short", 1.0)))
+		var q := DerbyGames.stats(o.get("cart", {}))
+		spd = q[0]; grip = q[1]; left = q[2]
+		if o.get("slow", false):
+			h.on = h.on.filter(func(p: Array) -> bool: return p[2] in ["cone", "duck", "hole"])
+			return
+		var l: Array = o.get("who", [["Some Kid", 0.93, "e8c040"], ["Trent", 0.97, "8a2f36"], ["Dolores", 1.0, "c86ab0"]])
+		for i in l.size(): them.append({"n": l[i][0], "d": 4.0 + i * 3.0, "x": [-3.2, 3.2, 0.0][i % 3], "v": 0.0, "k": float(l[i][1]), "c": Color(l[i][2]), "to": 0.0, "nap": 0.0})
+
+	func auto() -> void:
+		place = 1
+		end(1.0)
+
+	func bit(z: float) -> Array: return h.road[clampi(int(z / DerbyGames.BIT), 0, h.road.size() - 1)]
+	func tell(w: String, secs := 1.5) -> void: said = w; said_t = secs
+	func rank() -> int: return 1 + them.filter(func(q: Dictionary) -> bool: return q.d > d).size()
+
+	func step(dt: float) -> void:
+		if ended: return
+		var was := clock
+		clock += dt
+		if clock < 0.0:
+			if int(was) != int(clock) or was == -3.0: Sound.play("tick")
+			return
+		if was < 0.0:
+			Sound.play("honk")
+			v = 4.0
+		drive(Controls.stick(), dt)
+
+	func drive(s: Vector2, dt: float) -> void:
+		said_t -= dt
+		talkt -= dt
+		shake = maxf(shake - dt * 2.5, 0.0)
+		var slow: bool = o.get("slow", false)
+		if spun > 0.0:
+			spun -= dt
+			v = 0.0
+			if spun <= 0.0: v = 6.0
+		else:
+			var b := bit(d)
+			var tuck := s.y < -0.4 and air <= 0.0
+			var feet := s.y > 0.4 and air <= 0.0
+			boost = maxf(boost - dt, 0.0)
+			slick = maxf(slick - dt, 0.0)
+			# the hill pulls, and the air pushes
+			var top: float = (25.0 + (b[1] - 0.09) * 90.0) * spd * (1.1 if tuck else 1.0) * (0.45 if slow else 1.0)
+			if boost > 0.0: top *= 1.22
+			if absf(x) > DerbyGames.HALF: top *= 0.45 # on the grass
+			if feet: v = move_toward(v, 3.5 if slow else 6.0, (12.0 if not slow else 9.0) * dt)
+			else: v = move_toward(v, top, (4.4 if v < top else 7.0) * dt * (2.0 if boost > 0.0 else 1.0))
+			var hold := grip * (0.68 if tuck else 1.25 if feet else 1.0) * (0.3 if slick > 0.0 else 1.0)
+			if air > 0.0:
+				air -= dt
+				if air <= 0.0:
+					Sound.play("thud")
+					shake = 0.6
+			else: vx = lerpf(vx, s.x * 9.0 * minf(v / 12.0, 1.0) * hold, 1.0 - exp(-dt * 8.0 * hold))
+			x += (vx - b[0] * v * v * 0.0125) * dt # and the bend throws him out
+			x = clampf(x, -DerbyGames.HALF * 1.7, DerbyGames.HALF * 1.7)
+			if absf(x) > DerbyGames.HALF and int(t * 9.0) != int((t - dt) * 9.0): Sound.play("stepgrass", -8.0)
+			d += v * dt
+		sway += dt * v * 0.5
+		for i in h.on.size():
+			var p: Array = h.on[i]
+			if p[3] != 0.0 and p[0] - d < 75.0 and p[0] > d - 3.0 and not done.has(i): p[1] = clampf(p[1] + p[3] * dt, -DerbyGames.HALF - 2.0, DerbyGames.HALF + 2.0)
+			if done.has(i) or air > 0.0 or spun > 0.0 or absf(p[0] - d) > 1.6 + v * dt * 0.5: continue
+			if absf(p[1] - x) < DerbyGames.THINGS[p[2]][0] + 0.62:
+				done[i] = true
+				_hit(p[2])
+		if slow: _slow(dt)
+		else: _them(dt)
+		if d >= h.long: _home()
+		elif not slow and them.filter(func(q: Dictionary) -> bool: return q.d > h.long + 260.0).size() == them.size(): # they're home, and they've had a sandwich
+			place = 4
+			end(0.2, 1.0)
+
+	func _hit(what: String) -> void:
+		match what:
+			"ramp":
+				air = 0.95
+				Sound.play("whoosh")
+				tell(["I'm FLYING.", "This isn't in the MANUAL.", "Hello, birds."].pick_random())
+				return
+			"gravy":
+				boost = 1.5
+				Sound.play("splash")
+				tell(["GRAVY!", "It's LUBRICATED.", "Go go go GRAVY."].pick_random())
+				return
+			"puddle":
+				slick = 0.9
+				Sound.play("splash")
+				tell("I've got no GRIP.")
+				return
+		hits += 1
+		v *= DerbyGames.THINGS[what][1]
+		shake = 1.0
+		if what == "duck":
+			Sound.play("honk")
+			tell(["SORRY. Sorry. SORRY.", "He's fine! He's FURIOUS!", "He was in the ROAD."].pick_random())
+		elif what == "cone":
+			Sound.play("bonk")
+			tell(["It was like that ALREADY.", "I'm wearing a cone.", "They JUMP out."].pick_random(), 1.1)
+		else:
+			Sound.play("thud")
+			tell(["My TEETH.", "That was load bearing.", "Is that my wheel?"].pick_random())
+			left -= DerbyGames.THINGS[what][2]
+			if left < 0:
+				left = 1
+				spun = DerbyGames.by(1.6, 2.4)
+				Sound.play("slam")
+				tell("It's come APART. Hang on. Hang ON.", 2.2)
+
+	func _them(dt: float) -> void:
+		for q: Dictionary in them:
+			q.nap -= dt
+			var b := bit(q.d)
+			var top: float = (25.0 + (b[1] - 0.09) * 90.0) * q.k * DerbyGames.by(0.9, 1.0) * (1.0 - minf(absf(b[0]) * 0.075, 0.15))
+			top *= 1.0 + clampf((d - q.d) / 900.0, -0.05, 0.06) # nobody's ever quite out of it
+			if q.nap > 0.0: top *= 0.6
+			q.v = move_toward(q.v, top, (4.2 if q.v < top else 9.0) * dt)
+			var see: Array = h.on.filter(func(p: Array) -> bool: return p[0] > q.d and p[0] < q.d + 32.0 and p[2] in ["hay", "hole", "cone"] and absf(p[1] - q.x) < 2.2)
+			if not see.is_empty(): q.to = clampf(see[0][1] + (2.8 if q.x > see[0][1] else -2.8), -4.4, 4.4)
+			elif randf() < dt * 0.4: q.to = randf_range(-3.6, 3.6)
+			q.x = move_toward(q.x, q.to, dt * 3.4)
+			q.d += q.v * dt
+			if absf(q.d - d) < 2.4 and absf(q.x - x) < 1.5 and air <= 0.0: # they lean on each other
+				var way := signf(x - q.x) if x != q.x else 1.0
+				vx += way * 5.0
+				x += way * dt * 3.0
+				q.to = clampf(q.x - way * 2.4, -4.4, 4.4)
+				if shake < 0.2:
+					Sound.play("bonk", -6.0)
+					shake = 0.35
+
+	## Somebody's holding on to him, and it had better not go over twelve.
+	func _slow(dt: float) -> void:
+		var says: Array = o.get("says", []) # [how far down, what]
+		if line < says.size() and d >= h.long * float(says[line][0]) and said_t <= 0.0:
+			tell(says[line][1], 3.6)
+			line += 1
+		var mph := v * 2.24
+		fear = clampf(fear + ((mph - 16.0) * 0.045 if mph > 16.0 else -0.12) * dt * DerbyGames.by(0.7, 1.0) + shake * 0.16 * dt, 0.0, 1.0)
+		if fear >= 1.0:
+			fear = 0.35
+			hits += 1
+			spun = 2.2
+			Sound.play("scream", -6.0)
+			tell(o.get("scream", "STOP! ...Sorry. Sorry. All right. Go on."), 2.4)
+
+	func explain() -> void:
+		if talkt > 0.0 or clock < 0.0 or ended or o.get("slow", false): return
+		talkt = 4.0 if o.get("cart", {}).get("nose", "") == "horn" else 6.5
+		var near: Array = them.filter(func(q: Dictionary) -> bool: return absf(q.d - d) < 26.0 and q.nap <= 0.0)
+		near.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return absf(a.d - d) < absf(b.d - d))
+		if near.is_empty():
+			tell("Actually, it's GRAVITY that... nobody's there.")
+			return
+		near[0].nap = 2.4
+		Sound.play("ring", -6.0)
+		tell("Actually, %s" % DerbyGames.ACTUALLY.pick_random(), 2.6)
+
+	func _home() -> void:
+		place = rank() if not o.get("slow", false) else 9
+		Sound.play("cheer")
+		if o.get("slow", false): end(clampf(1.0 - hits * 0.12, 0.4, 1.0), 0.8)
+		else: end([1.0, 0.7, 0.45, 0.25][mini(place - 1, 3)], 1.4)
+
+	func _input(e: InputEvent) -> void:
+		if ended or (e is InputEventKey and e.echo): return
+		if e.is_action_pressed("g_use"):
+			explain()
+			get_viewport().set_input_as_handled()
+
+	# -------------------------------- what it looks like
+
+	func _draw() -> void:
+		var slow: bool = o.get("slow", false)
+		frame(String(h.name).to_upper() if not slow else "VERY, VERY SLOWLY", "%s steers. Up tucks in, down puts your feet out.%s" % [Controls.key("move"), "" if slow else " %s explains something to whoever's nearest." % Controls.key("use")] if clock < 7.0 or slow else "")
+		var a := area.position + Vector2(2, 58)
+		var sky := Color(h.sky)
+		var grass := Color(h.grass)
+		var hor := a.y + 150.0 + sin(t * 40.0) * shake * 5.0
+		draw_rect(Rect2(a, Vector2(876, hor - a.y)), sky)
+		for i in 4: draw_rect(Rect2(a.x, hor - 60 + i * 15, 876, 16), sky.lerp(Color("fff0d0"), i * 0.14))
+		var far: float = -bit(d)[0] * 60.0
+		for i in 9: draw_circle(Vector2(clampf(a.x + 60 + fposmod(i * 131.0 + far - d * 0.03, 780.0), a.x + 45, a.x + 830), hor + 22), 42 + (i * 17) % 26, grass.darkened(0.28).lerp(sky, 0.3))
+		draw_rect(Rect2(a.x, hor, 876, a.y + 420 - hor), grass)
+		var rows: Array = _road(a, hor)
+		_sprites(rows, a)
+		_cart(Vector2(area.get_center().x, a.y + 398) + Vector2(sin(sway * 3.0) * minf(v, 20.0) * 0.05, -maxf(sin(clampf(air / 0.95, 0.0, 1.0) * PI), 0.0) * 84.0 + sin(t * 37.0) * shake * 7.0))
+		_glass(a)
+		draw_rect(area, UI.LINE, false, 2.0)
+
+	## Where every bit of road is on the page, near to far: [z, y, middle, scale].
+	func _road(a: Vector2, hor: float) -> Array:
+		var out: Array = []
+		var cx := area.get_center().x
+		var i0 := int(d / DerbyGames.BIT)
+		var bend := 0.0
+		var off := 0.0
+		var up := 0.0
+		var base: float = bit(d)[1]
+		for i in 52:
+			var z := (i0 + i) * DerbyGames.BIT - d + 3.6
+			var r: Array = h.road[mini(i0 + i, h.road.size() - 1)]
+			if z < 2.4: z = 2.4
+			var k := 330.0 / z
+			out.append([(i0 + i) * DerbyGames.BIT, minf(hor + (2.9 - up) * k, a.y + 420), cx + (off - x * 0.92) * k, k])
+			bend += r[0] * 0.09
+			off += bend * DerbyGames.BIT * 0.32
+			up += (base - r[1]) * DerbyGames.BIT * 0.55
+		var tar := Color("5a5a62") if not h.get("dark", false) else Color("3a3a48")
+		for i in range(out.size() - 2, -1, -1):
+			var f: Array = out[i + 1]; var n: Array = out[i]
+			if f[1] >= n[1]: continue
+			var odd: bool = int(n[0] / DerbyGames.BIT) / 3 % 2 == 0
+			var g := Color(h.grass).darkened(0.07 if odd else 0.0)
+			draw_rect(Rect2(a.x, f[1], 876, n[1] - f[1] + 1), g)
+			var hw := DerbyGames.HALF
+			_strip(_quad(f, n, -hw * 1.1, hw * 1.1), Color("e8e4dc") if odd else Color("c8483a"))
+			_strip(_quad(f, n, -hw, hw), tar.lightened(0.05 if odd else 0.0))
+			if odd: _strip(_quad(f, n, -0.12, 0.12), Color("e8d87a"))
+			if absf(n[0] - h.long) < DerbyGames.BIT * 0.6: _strip(_quad(f, n, -hw, hw), Color.WHITE)
+		return out
+
+	func _strip(p: PackedVector2Array, c: Color) -> void:
+		var r := Rect2(area.position + Vector2(2, 58), Vector2(876, 420))
+		if p[0].x >= r.position.x and p[3].x >= r.position.x and p[1].x <= r.end.x and p[2].x <= r.end.x: draw_colored_polygon(p, c)
+		else: # the nearest ones are wider than the page
+			for q in Geometry2D.intersect_polygons(p, PackedVector2Array([r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(r.position.x, r.end.y)])): if q.size() > 2: draw_colored_polygon(q, c)
+
+	func _quad(f: Array, n: Array, l: float, r: float) -> PackedVector2Array:
+		return PackedVector2Array([Vector2(f[2] + l * f[3], f[1]), Vector2(f[2] + r * f[3], f[1]), Vector2(n[2] + r * n[3], n[1] + 1), Vector2(n[2] + l * n[3], n[1] + 1)])
+
+	func _at(rows: Array, z: float, across: float) -> Array: # [where, how big], or nothing
+		var i := int(z / DerbyGames.BIT) - int(d / DerbyGames.BIT)
+		if i < 0 or i >= rows.size() - 1 or z - d < -1.2: return []
+		var f := fposmod(z, DerbyGames.BIT) / DerbyGames.BIT
+		var k := 330.0 / maxf(z - d + 3.6, 2.4)
+		var near: Array = rows[i]; var far: Array = rows[i + 1]
+		f = clampf((near[3] - k) / maxf(near[3] - far[3], 0.001), 0.0, 1.0)
+		return [Vector2(lerpf(near[2], far[2], f) + across * k, lerpf(near[1], far[1], f)), k]
+
+	func _sprites(rows: Array, a: Vector2) -> void:
+		var l: Array = []
+		for i in h.on.size():
+			var p: Array = h.on[i]
+			if p[0] > d - 1.0 and p[0] < d + 230.0 and not (done.has(i) and p[2] in ["cone", "duck", "hay"]): l.append([p[0], p[1], p[2], null])
+		for q: Dictionary in them: if q.d > d - 1.0 and q.d < d + 230.0: l.append([q.d, q.x, "cart", q])
+		for i in range(int(d / 22.0), int(d / 22.0) + 10): # things along the side
+			l.append([i * 22.0 + 4.0, (1.0 if i % 2 else -1.0) * (DerbyGames.HALF + 3.0 + (i * 7 % 5)), "tree" if i % 5 else "crowd", null])
+		l.append([h.long, 0.0, "finish", null])
+		l.sort_custom(func(m: Array, n: Array) -> bool: return m[0] > n[0])
+		for q: Array in l:
+			var w := _at(rows, q[0], q[1])
+			if w.is_empty() or w[1] > 150.0: continue
+			var at: Vector2 = w[0]
+			var k: float = w[1] / 40.0
+			var wide: float = {"tree": 54.0, "crowd": 62.0, "finish": 238.0, "ramp": 66.0, "puddle": 64.0, "gravy": 58.0}.get(q[2], 50.0) * k
+			if at.x < a.x + wide or at.x > a.x + 876 - wide: continue
+			_thing(q[2], at, k, q[3])
+
+	func _thing(what: String, at: Vector2, k: float, q: Variant) -> void:
+		draw_set_transform(at, 0.0, Vector2(k, k)) # forty to a metre
+		match what:
+			"cone":
+				draw_rect(Rect2(-18, -5, 36, 5), Color("e8602a")); draw_colored_polygon(PackedVector2Array([Vector2(-13, -5), Vector2(-3, -40), Vector2(3, -40), Vector2(13, -5)]), Color("ff7a2a")); draw_rect(Rect2(-9, -25, 18, 8), Color.WHITE)
+			"hole":
+				draw_set_transform(at, 0.0, Vector2(k, k * 0.32)); draw_circle(Vector2.ZERO, 40, Color("2a2628")); draw_circle(Vector2(0, 8), 31, Color("141214"))
+			"puddle":
+				draw_set_transform(at, 0.0, Vector2(k, k * 0.28)); draw_circle(Vector2(-14, 0), 46, Color("6a9ac0")); draw_circle(Vector2(24, 6), 38, Color("6a9ac0")); draw_circle(Vector2(-14, -8), 20, Color("b8d8ec"))
+			"gravy":
+				draw_set_transform(at, 0.0, Vector2(k, k * 0.3)); draw_circle(Vector2(-12, 0), 44, Color("8a4a1e")); draw_circle(Vector2(20, 5), 36, Color("8a4a1e")); draw_circle(Vector2(-14, -10), 16, Color("d08a4a"))
+				draw_set_transform(at, 0.0, Vector2(k, k)); for i in 3: draw_polyline(PackedVector2Array([Vector2(-14, -8 - i * 13), Vector2(0, -18 - i * 13), Vector2(14, -8 - i * 13)]), Color("ffd86a"), 5)
+			"hay":
+				draw_rect(Rect2(-50, -52, 100, 52), Color("d8b050")); draw_rect(Rect2(-50, -52, 100, 12), Color("ecc870")); for i in 2: draw_rect(Rect2(-26 + i * 46, -52, 6, 52), Color("a8782a"))
+			"ramp":
+				draw_colored_polygon(PackedVector2Array([Vector2(-66, 0), Vector2(-54, -26), Vector2(54, -26), Vector2(66, 0)]), Color("b07a48")); draw_colored_polygon(PackedVector2Array([Vector2(-24, -4), Vector2(0, -20), Vector2(24, -4), Vector2(12, -4), Vector2(0, -12), Vector2(-12, -4)]), Color("ffe08a"))
+			"duck":
+				var y := -absf(sin(t * 9.0 + at.x)) * 3.0
+				draw_circle(Vector2(0, -13 + y), 13, Color("f4f0e4")); draw_circle(Vector2(11, -28 + y), 8, Color("3a7a4a")); draw_colored_polygon(PackedVector2Array([Vector2(18, -31 + y), Vector2(28, -27 + y), Vector2(18, -24 + y)]), Color("ffa82a"))
+			"tree":
+				draw_rect(Rect2(-9, -70, 18, 70), Color("5a4030")); draw_circle(Vector2(0, -106), 52, Color(h.grass).darkened(0.35)); draw_circle(Vector2(-14, -122), 34, Color(h.grass).darkened(0.22))
+			"crowd":
+				for i in 3:
+					var y := -absf(sin(t * 5.0 + i * 1.7)) * 9.0
+					draw_rect(Rect2(-54 + i * 40, -56 + y, 28, 56), [Color("c85a4a"), Color("4a8ac8"), Color("e8b840")][i]); draw_circle(Vector2(-40 + i * 40, -69 + y), 13, [Color("e8c4ac"), Color("8a5c40"), Color("c89070")][i])
+				draw_rect(Rect2(-60, -26, 120, 26), Color("d8b050"))
+			"finish":
+				for z: float in [-1.0, 1.0]: draw_rect(Rect2(z * 230 - 7, -200, 14, 200), Color("e8e4dc"))
+				draw_rect(Rect2(-230, -212, 460, 52), Color("c8402a")); draw_string(Kit.title, Vector2(-86, -172), "FINISH", HORIZONTAL_ALIGNMENT_LEFT, -1, 46, Color.WHITE)
+			"cart":
+				for z: float in [-1.0, 1.0]: draw_rect(Rect2(z * 28 - 6, -18, 12, 18), Color("1c1a1c"))
+				draw_rect(Rect2(-32, -44, 64, 32), q.c); draw_rect(Rect2(-32, -44, 64, 6), q.c.lightened(0.25))
+				var l: Dictionary = Cast.look(q.n)
+				draw_rect(Rect2(-17, -66, 34, 24), Color(l.get("top", l.get("dress", "5a5a6a")))); draw_circle(Vector2(0, -78), 15, Color(l.get("hair", "3a2e28"))); draw_rect(Rect2(-16, -90, 32, 10), q.c)
+				if q.nap > 0.0: draw_string(Kit.bold, Vector2(18, -92), "Z z", HORIZONTAL_ALIGNMENT_LEFT, -1, 26, Color.WHITE)
+				if k > 0.5: draw_string(Kit.bold, Vector2(-Kit.bold.get_string_size(q.n, HORIZONTAL_ALIGNMENT_LEFT, -1, 17).x / 2, -100), q.n, HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Color.WHITE)
+		draw_set_transform(Vector2.ZERO)
+
+	## Him, from behind.
+	func _cart(at: Vector2) -> void:
+		if air > 0.0:
+			draw_set_transform(Vector2(at.x, area.position.y + 58 + 402), 0.0, Vector2(1, 0.25)); draw_circle(Vector2.ZERO, 62, Color(0, 0, 0, 0.35))
+		var s := Controls.stick() if air <= 0.0 and not ended else Vector2.ZERO
+		DerbyGames.cart(self, at, o.get("cart", {}), {"turn": clampf(vx * 0.016, -0.2, 0.2) + (sin(t * 22.0) * 0.5 if spun > 0.0 else 0.0), "lean": vx, "feet": s.y > 0.4, "tuck": s.y < -0.4, "two": o.get("slow", false), "shake": sin(t * 30.0) * fear * 2.0})
+
+	func _glass(a: Vector2) -> void: # speed, place, knocks, and how far there is to go
+		var slow: bool = o.get("slow", false)
+		var mph := roundi(v * 2.24)
+		draw_string(Kit.title, a + Vector2(690, 398), "%d" % mph, HORIZONTAL_ALIGNMENT_RIGHT, 118, 52, DerbyGames.RED if slow and mph > 16 else Color.WHITE)
+		text(a + Vector2(816, 398), "mph", 20, Color.WHITE)
+		draw_rect(Rect2(a + Vector2(120, 12), Vector2(636, 8)), Color(0, 0, 0, 0.45))
+		for q: Dictionary in them: draw_circle(a + Vector2(120 + 636 * clampf(q.d / h.long, 0, 1), 16), 7, q.c)
+		draw_circle(a + Vector2(120 + 636 * clampf(d / h.long, 0, 1), 16), 9, UI.AMBER)
+		if slow:
+			text(a + Vector2(24, 366), "Elmer's back", 22, Color.WHITE, Kit.bold)
+			bar(a + Vector2(24, 380), 190, fear, DerbyGames.RED if fear > 0.6 else UI.AMBER)
+		else:
+			text(a + Vector2(22, 398), ["1st", "2nd", "3rd", "4th"][mini(rank() - 1, 3)] if not ended else ["1st!", "2nd", "3rd", "4th"][mini(place - 1, 3)], 52, UI.AMBER, Kit.title)
+			for i in maxi(left, 0) + 1: draw_circle(a + Vector2(34 + i * 22, 336), 7, UI.GREEN if left > 0 else DerbyGames.RED)
+			draw_string(Kit.title, a + Vector2(766, 26), "%.1f" % maxf(clock, 0.0), HORIZONTAL_ALIGNMENT_RIGHT, 96, 26, Color.WHITE)
+			if talkt > 0.0: bar(a + Vector2(150, 384), 90, 1.0 - talkt / 6.5, UI.DIM)
+			else: text(a + Vector2(150, 398), "%s: Actually..." % Controls.key("use"), 21, UI.GREEN)
+		if said_t > 0.0: ConGames.bubble(self, a + Vector2(438, 118 if air <= 0.0 else 84), said, UI.AMBER, 24)
+		if clock < 0.0: middle(a + Vector2(438, 170), str(ceili(-clock)), 110, Color.WHITE, Kit.title)
+		elif clock < 1.0: middle(a + Vector2(438, 170), "GO!", 110, UI.GREEN, Kit.title)
+		if ended and not slow: middle(a + Vector2(438, 170), ["FIRST!", "SECOND", "THIRD", "FOURTH"][mini(place - 1, 3)], 90, UI.AMBER, Kit.title)
+
+
+# ================================================================ the bench
+
+class Bench extends Mini:
+	## Three rows, and what there is for each. o: have (what he's got: [tubs], [wheels], [noses]), cart (changed when he's done).
+	const ROWS := [["tub", "THE CART"], ["wheels", "THE WHEELS"], ["nose", "THE FRONT"]]
+	var row := 0
+	var c := {}
+
+	func _init(opts := {}) -> void:
+		super(opts)
+		page_only = true
+
+	func begin() -> void: c = o.cart.duplicate()
+	func auto() -> void: done()
+
+	func done() -> void:
+		o.cart.merge(c, true)
+		Sound.play("clunk")
+		end(1.0)
+
+	func table(i: int) -> Dictionary: return [DerbyGames.TUBS, DerbyGames.WHEELS, DerbyGames.NOSES][i]
+	func line(i: int) -> Rect2: return Rect2(area.position + Vector2(20, 74 + i * 96), Vector2(470, 88))
+	func go() -> Rect2: return Rect2(area.position + Vector2(20, 370), Vector2(470, 56))
+
+	func turn(by_: int) -> void:
+		if row > 2: return
+		var l: Array = o.have[row]
+		c[ROWS[row][0]] = l[posmod(l.find(c[ROWS[row][0]]) + by_, l.size())]
+		Sound.play("tick")
+
+	func _input(e: InputEvent) -> void:
+		if ended or t < 0.3 or (e is InputEventKey and e.echo): return
+		if e is InputEventMouseMotion:
+			for i in 3: if line(i).has_point(mouse_at(e)): row = i
+			if go().has_point(mouse_at(e)): row = 3
+			return
+		if e.is_action_pressed("g_up"): row = maxi(row - 1, 0)
+		elif e.is_action_pressed("g_down"): row = mini(row + 1, 3)
+		elif e.is_action_pressed("g_left"): turn(-1)
+		elif e.is_action_pressed("g_right"): turn(1)
+		elif pressed(e):
+			if e is InputEventMouseButton:
+				if go().has_point(mouse_at(e)): done()
+				elif row < 3 and line(row).has_point(mouse_at(e)): turn(-1 if mouse_at(e).x < line(row).get_center().x else 1)
+			elif row == 3: done()
+			else: row += 1
+		else: return
+		get_viewport().set_input_as_handled()
+
+	func _draw() -> void:
+		frame("THE BENCH", "%s to choose, %s when it's right. Fast ones slide. Steady ones don't. It's all SCIENCE." % [Controls.key("move"), Controls.key("use")])
+		var a := area.position
+		for i in 3:
+			var r := line(i)
+			var q: Array = table(i)[c[ROWS[i][0]]]
+			var on := row == i
+			draw_rect(r, Color(1, 1, 1, 0.09 if on else 0.04)); draw_rect(r, UI.AMBER if on else UI.LINE, false, 3 if on else 1)
+			text(r.position + Vector2(20, 26), ROWS[i][1], 16, UI.DIM, Kit.bold)
+			middle(r.position + Vector2(235, 58), q[0], 30, UI.AMBER if on else UI.TEXT, Kit.hand)
+			if o.have[i].size() > 1:
+				text(r.position + Vector2(16, 60), "<", 34, UI.AMBER if on else UI.DIM, Kit.bold); text(r.position + Vector2(436, 60), ">", 34, UI.AMBER if on else UI.DIM, Kit.bold)
+			middle(r.position + Vector2(235, 80), "%d of %d" % [o.have[i].find(c[ROWS[i][0]]) + 1, table(i).size()], 14, UI.DIM)
+		var g := go()
+		draw_rect(g, Color("2a7a4a") if row == 3 else Color("28422f")); draw_rect(g, UI.AMBER if row == 3 else UI.LINE, false, 4 if row == 3 else 1)
+		middle(g.get_center() + Vector2(0, 10), "THAT'S THE ONE", 28, Color.WHITE, Kit.bold)
+		var p := Rect2(a + Vector2(510, 74), Vector2(350, 352))
+		draw_rect(p, Color("4a4a52")); draw_rect(Rect2(p.position, Vector2(350, 150)), Color("6a7a8a"))
+		DerbyGames.cart(self, p.position + Vector2(175, 218), c, {}, 1.75)
+		var s := DerbyGames.stats(c)
+		for i in 3:
+			var y := 254.0 + i * 34
+			text(p.position + Vector2(20, y + 11), ["Fast", "Steady", "Tough"][i], 21, Color.WHITE, Kit.bold)
+			bar(p.position + Vector2(110, y - 2), 218, [(s[0] - 0.85) / 0.35, (s[1] - 0.55) / 0.7, s[2] / 7.0][i], [UI.AMBER, UI.GREEN, Color("8ad0f0")][i])
+		middle(a + Vector2(440, 462), String(table(row if row < 3 else 0)[c[ROWS[row if row < 3 else 0][0]]][4]), 22, UI.GREEN, Kit.hand)
