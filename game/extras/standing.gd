@@ -249,7 +249,7 @@ static func tick(g: Game, dt: float) -> void:
 	if not g.story.cases_open(): return
 	if not box().has("rank") and rank() > 0 and G.cred > 25: # he'd earned it before anybody was counting
 		var n := risen()
-		g.ui.toast("Word's got round: \"%s\"" % RANKS[n][1], "That's his credibility, %d so far. %s It's at the bottom of The Files." % [G.cred, RANKS[n][2]], GOLD)
+		g.ui.toast("Word's got round: \"%s\"" % RANKS[n][1], "That's his credibility, %d so far. %sIt's at the bottom of The Files." % [G.cred, "There's a hat with it, and more by the filing cabinet. " if n >= 3 else RANKS[n][2] + " "], GOLD)
 	var up := risen()
 	if up > 0:
 		Sound.play("win")
