@@ -193,7 +193,7 @@ func steps() -> Array:
 
 	{"id": "n_voice", "no_cases": true, "place": "school", "back": "gym", "goal": "See the principal", "sub": "Far end of the hall. Nobody's ever SEEN the principal. They've only ever heard him.", "need": ["n_hats", "n_told"],
 		"at": func() -> String: return "n_caps" if not G.did("n_hats") else "@Mr. Moss, principal",
-		"goals": [["n_hats", "Look round the office", "There are hats on the wall. Hats are his SUBJECT."], ["n_told", "Talk to the principal", "Politely. He's got a stamp."]],
+		"goals": [["n_hats", "Look around the office", "There are hats on the wall. Hats are his SUBJECT."], ["n_told", "Talk to the principal", "Politely. He's got a stamp."]],
 		"cast": folk,
 		"on": {"n_caps": func() -> void:
 			g.lock()
@@ -207,7 +207,7 @@ func steps() -> Array:
 			s.done("n_hats"),
 		"@Mr. Moss, principal": func() -> void:
 			if not G.did("n_hats"):
-				g.bark("He's busy. He's stamping something. I'll have a look round first.")
+				g.bark("He's busy. He's stamping something. I'll have a look around first.")
 				return
 			g.lock()
 			await say("Norb", "I know, Mr. Moss.")

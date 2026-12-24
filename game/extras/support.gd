@@ -146,9 +146,9 @@ func _steps() -> Array:
 			g.loose(),
 		"on": {"tt_chair": _meet, "@" + PRIS: func() -> void: await talk([[PRIS, "Sit by me, dear. I've got mints."]]), "@" + RON: func() -> void: await talk([[RON, "Evening."]]), "@" + NEIL: func() -> void: await talk([[NEIL, "Hello. I'm Neil. I've been taken. By aliens."], ["Norb", "...Right. That's what it's FOR."], [NEIL, "Yes."]]), "@" + MAUREEN: func() -> void: await talk([[MAUREEN, "Take a chair! Well. Take THE chair."]])}},
 
-	{"id": "tt_pearl", "hero": PRIS, "aside": true, "no_cases": true, "place": "ship", "spot": "corridor", "turn": 0.0, "hour": 14.0, "title": ["WHAT PEARL REMEMBERS", "A Lovely Break"], "goal": "Hand in your towel", "sub": "Fourth trip. You get to know the staff.", "goals": [["tt_p_towel", "Hand in your towel", "To the nice young man with the lanyard. He's in the corridor.", "@Plorb"], ["tt_p_book", "Sign the guest book", "It's a clipboard. They're not very good at stationery.", "tt_book"], ["tt_p_quoits", "Play a round of quoits", "He says it's not on the schedule. He says that every time.", "tt_ring"]],
+	{"id": "tt_pearl", "hero": PRIS, "aside": true, "no_cases": true, "place": "ship", "spot": "corridor", "turn": 0.0, "hour": 14.0, "title": ["WHAT PEARL REMEMBERS", "A Lovely Break"], "goal": "Hand in your towel", "sub": "Fourth trip. You get to know the staff.", "goals": [["tt_p_towel", "Hand in your towel", "To the nice young man with the lanyard. He's in the corridor.", "@Plorb"], ["tt_p_book", "Sign the guest book", "It's a clipboard. They're not very good at stationery.", "tt_book"], ["tt_p_quoits", "Play a round of ring toss", "He says it's not on the schedule. He says that every time.", "tt_ring"]],
 		"need": ["tt_p_towel", "tt_p_book", "tt_p_quoits"], "at": func() -> String: return _next([["tt_p_towel", "", "", "@Plorb"], ["tt_p_book", "", "", "tt_book"], ["tt_p_quoits", "", "", "tt_ring"]]),
-		"cast": _cruise, "verbs": {"tt_book": "Sign the guest book", "tt_ring": "Deck quoits"},
+		"cast": _cruise, "verbs": {"tt_book": "Sign the guest book", "tt_ring": "Deck ring toss"},
 		"run": func() -> void:
 			g.lock()
 			g.ui.fade(0.0, 0.8)
@@ -247,7 +247,7 @@ func _cruise() -> void:
 
 func _towel() -> void:
 	if G.did("tt_p_towel"):
-		await talk([["Plorb", "Please go back to your cell, Pearl."], [PRIS, "After the quoits, dear."]])
+		await talk([["Plorb", "Please go back to your cell, Pearl."], [PRIS, "After the ring toss, dear."]])
 		return
 	await talk([[PRIS, "Here you are, Plorb. I've folded it."], ["Plorb", "This is not a towel. This is the sheet from the examination table."], [PRIS, "It's very absorbent."], ["Plorb", "Pearl. You are our CAPTIVE. We have talked about this."], [PRIS, "I know, dear. And is it the fish tonight?"],
 		["Plorb", "..."], ["Plorb", "It is the fish."], [PRIS, "Lovely. I'll be down at seven."]])

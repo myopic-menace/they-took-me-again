@@ -534,6 +534,9 @@ func _use(id: String) -> void:
 		"lab_door", "cell_door": look(id)
 		_: await _rummage(id)
 
+## What he says at the bus sign, once he's said what it is.
+const BUS := ["The Number 9. It's never the 8.", "The driver nods. I nod. That's the whole RELATIONSHIP.", "I like the seat over the wheel. You can feel the CONSPIRACIES.", "It's early. It's never early. What do they KNOW?", "Exact change. I've been saving it since the last time.", "I've timed it. It's always eleven minutes away, until it ISN'T."]
+
 
 ## The Number 9 goes everywhere there is. There are six stops.
 func _bus() -> void:
@@ -547,7 +550,8 @@ func _bus() -> void:
 	right = maxi(0, on.find(want))
 	var names := stops.map(func(q: Array) -> String: return q[1] + ("  (where you're headed)" if q[0] == want else ""))
 	names.append("(Stay here)")
-	await say("Norb", "The Number 9. Everywhere there is. No bathroom.")
+	await say("Norb", Fresh.of(BUS) if G.did("bus_told") else "The Number 9. Everywhere there is. No bathroom.")
+	G.flags["bus_told"] = true
 	var i := await g.ask(names, right)
 	right = -1
 	g.hush()

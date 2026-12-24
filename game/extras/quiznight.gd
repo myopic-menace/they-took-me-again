@@ -13,7 +13,7 @@ const LOOKS := {
 	"Agnes": {"skin": "ecd0c0", "hair": "f0eee8", "hair_style": "curlers", "dress": "6a5a9a", "pat": 4, "coat": "8a7ab8", "glasses": "3a3a44", "tall": 0.82}}
 const PLACES := {ROOM: {"door": "door", "zoom": 10.5, "clock": "THURSDAY. IT'S ALWAYS THURSDAY", "notes": [[11.5, 14, "The door"], [11.5, 3, "The stage"], [11.5, 10, "Our table"]]}}
 const MEDALS := {"tr_win": ["Know It All", "All of it. I KNOW it. I've always said so.", "Win a quiz night at the Otter Lodge."], "tr_tens": ["Straight Tens", "Every kind of question there IS.", "Get ten out of ten in every kind of round at quiz night."]}
-const HATS := [["tr_fez", "The Order's Fez", "It's got a tassel. I've got to remember not to look round QUICKLY.", "won"]]
+const HATS := [["tr_fez", "The Order's Fez", "It's got a tassel. I've got to remember not to look around QUICKLY.", "won"]]
 const CASES := [
 	{"id": "quiznight", "from": 2, "needs": ["concon"], "sticker": "idea", "post": ["TABLE ONE WINS QUIZ AGAIN", "Eleventh year running", "Nobody at the Otter Lodge knows who writes the questions. \"There's an envelope under the door, every Thursday,\" said the quizmaster. \"I just do the voice.\""], "title": "Quiz Night", "lead": "One table's won quiz night for ELEVEN YEARS. And nobody knows who writes the questions. They come in an ENVELOPE.",
 		"stops": [

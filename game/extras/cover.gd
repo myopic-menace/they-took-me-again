@@ -328,7 +328,7 @@ func _hide() -> void:
 	g.place._mark_paths()
 	await g.ui.fade(0.0, 0.35)
 	g.loose()
-	await talk([["Sheriff Buckley", ["That's lovely. Has that always been there?", "Can I have a go?", "...I'd salute that."][i]], ["Norb", ["Since 1911, Dale. Tell EVERYBODY.", "NO. It's got a POINTY bit in the middle.", "It's the best thing I've ever made. And I've got to say it's nothing SPECIAL."][i]], ["Glorna", "It's a big improvement, dear."]])
+	await talk([["Sheriff Buckley", ["That's lovely. Has that always been there?", "Can I have a turn?", "...I'd salute that."][i]], ["Norb", ["Since 1911, Dale. Tell EVERYBODY.", "NO. It's got a POINTY bit in the middle.", "It's the best thing I've ever made. And I've got to say it's nothing SPECIAL."][i]], ["Glorna", "It's a big improvement, dear."]])
 	s.done("cu_j_ship")
 
 
