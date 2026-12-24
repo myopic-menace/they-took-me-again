@@ -836,6 +836,8 @@ static func find(id: String) -> Dictionary:
 		return Daily.now()
 	if id == "petty":
 		return Petty.now()
+	if id == "hiding":
+		return Secrets.now()
 	var i := nth(id)
 	return Plus.mix(LIST[i]) if i >= 0 else Chores.find(id)
 
@@ -844,6 +846,8 @@ static func find(id: String) -> Dictionary:
 static func next(id: String) -> Dictionary:
 	if id == "petty":
 		return Petty.next()
+	if id == "hiding":
+		return Secrets.next()
 	if id == "last":
 		if not G.cases.has("last") or G.cases.last < 0:
 			return {}
@@ -859,7 +863,7 @@ static func next(id: String) -> Dictionary:
 static func clues(id: String) -> Vector2i:
 	var c := find(id)
 	var all: int = c.get("stops", []).size()
-	if id == "last" or c.has("chore") or c.has("tip") or id == "petty": return Vector2i.ZERO
+	if id == "last" or c.has("chore") or c.has("tip") or id in ["petty", "hiding"]: return Vector2i.ZERO
 	var n := int(G.cases.get(id, 0))
 	return Vector2i(all if n < 0 else mini(n, all), all)
 
@@ -963,6 +967,8 @@ class Files extends Mini:
 			l.append("daily")
 		if Petty.on():
 			l.append("petty")
+		if Secrets.on() and Secrets.ready():
+			l.push_front("hiding")
 		# what's still open comes first
 		return l.filter(func(k: String) -> bool: return not Cases.next(k).is_empty()) + l.filter(func(k: String) -> bool: return Cases.next(k).is_empty())
 

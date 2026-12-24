@@ -221,14 +221,15 @@ static func full(p: Place, id: String) -> bool:
 	return p.things.has(id) and p.things[id].has("kind") and not G.looked.has("got_%s_%s" % [p.key, id])
 
 
-## The same things are always in the same places.
+## The same things are always in the same places, all through a game (newtown.gd).
 static func inside(p: Place, id: String) -> Array:
 	var rng := RandomNumberGenerator.new()
-	rng.seed = ("%s/%s" % [p.key, id]).hash()
+	rng.seed = NewTown.drawer("%s/%s" % [p.key, id])
 	var kind: String = KINDS[p.things[id].kind]
 	var pool: Array = (WHERE[kind] as Array).duplicate()
 	if PLACE.has(p.key): # somewhere with things of its own
 		pool += WHERE[PLACE[p.key]]
+	elif NewTown.stray(id): pool = WHERE[WHERE.keys()[NewTown.roll(id) % 8]]
 	var out: Array = []
 	for h: Array in HATS:
 		if where(p, h) == id:
@@ -246,14 +247,14 @@ static func where(p: Place, h: Array) -> String:
 	if at.get_slice(":", 0) != p.key:
 		return ""
 	var id := at.get_slice(":", 1)
-	if id != "":
+	if id != "" and NewTown.number() == 0:
 		return id
 	var all: Array = []
 	for k: String in p.things:
 		if p.things[k].has("kind") and k.begins_with("x_"):
 			all.append(k)
 	all.sort()
-	return all[absi((h[0] as String).hash()) % all.size()] if not all.is_empty() else ""
+	return all[absi(NewTown.drawer(h[0])) % all.size()] if not all.is_empty() else ""
 
 
 # ================================================================ going through it

@@ -644,7 +644,7 @@ static func leave(code := 0) -> void:
 
 func papers(which: String) -> void:
 	while true:
-		var m: Mini = Mini.Board.new() if which == "board" else Petty.Book.new() if which == "book" else Cases.Files.new()
+		var m: Mini = Mini.Board.new() if which == "board" else Petty.Book.new() if which == "book" else Secrets.Book.new() if which == "secrets" else Cases.Files.new()
 		await play(m)
 		if m is Cases.Files and m.again != "":
 			await story.again(m.again)
@@ -1407,7 +1407,7 @@ func _unhandled_input(e: InputEvent) -> void:
 	elif e.is_action_pressed("g_bag"):
 		play(Loot.Pockets.new())
 	elif e.is_action_pressed("g_board"):
-		papers("board" if story.now.id == "board" or not G.did("files") else "book" if Petty.on() and G.follow == "petty" else "files")
+		papers("board" if story.now.id == "board" or not G.did("files") else "book" if Petty.on() and G.follow == "petty" else "secrets" if Secrets.on() and G.follow == "hiding" else "files")
 	elif e.is_action_pressed("g_torch") and G.has("torch") and G.hero == "Norb":
 		G.flags["torch_on"] = not G.did("torch_on")
 		Sound.play("tick")
