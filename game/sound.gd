@@ -7,6 +7,12 @@ var _next := 0
 var _tune: AudioStreamPlayer
 var _old: AudioStreamPlayer
 var _playing := ""
+## The tunes of everyday places. Now and then they stop for a bit, so that the town can be heard, and when he's
+## been somewhere else they carry on from where they were.
+const EVERYDAY := ["basement", "town", "night", "farm", "mall", "lake", "hill", "moon", "homeworld", "under", "ohio", "fair", "lanes", "cozy"]
+var _stay := 180.0 # seconds of the tune still to come before it takes a rest
+var _rest := 0.0 # and of the rest
+var _was_at := {} # how far each of them had got
 var _hiss: AudioStreamPlayer
 var _hiss_to := 0.0
 var _have := {}
@@ -70,7 +76,11 @@ func play(n: String, db := 0.0, pitch := 1.0) -> void:
 func music(n: String) -> void:
 	if quiet or n == _playing:
 		return
+	if _playing in EVERYDAY and _tune.playing:
+		_was_at[_playing] = _tune.get_playback_position()
 	_playing = n
+	_rest = 0.0
+	_stay = maxf(_stay, 60.0)
 	var t := _old
 	_old = _tune
 	_tune = t
@@ -78,7 +88,7 @@ func music(n: String) -> void:
 	if n != "":
 		_tune.stream = _stream("res://music/%s.ogg" % n, true)
 		_tune.volume_db = -50.0
-		_tune.play()
+		_tune.play(_was_at.get(n, 0.0) if n in EVERYDAY else 0.0)
 
 
 ## The background: birds, crickets, a refrigerator. Quiet enough to miss, and he'd miss it.
@@ -106,15 +116,36 @@ func _process(dt: float) -> void:
 	if quiet:
 		return
 	var want := _db(Settings.music) - 9.0 - (8.0 if _hiss_to > 0.0 else 0.0)
-	if _tune.playing:
+	_take_turns(dt)
+	if _tune.playing and _rest > 0.0:
+		_tune.volume_db = move_toward(_tune.volume_db, -60.0, dt * 7.0)
+		if _tune.volume_db < -55.0:
+			_tune.stop()
+	elif _tune.playing:
 		_tune.volume_db = move_toward(_tune.volume_db, want, dt * (30.0 if _tune.volume_db > -30.0 else 90.0))
 	if _old.playing:
 		_old.volume_db = move_toward(_old.volume_db, -60.0, dt * 34.0)
 		if _old.volume_db < -48.0:
 			_old.stop()
 	if _air.playing:
-		_air.volume_db = move_toward(_air.volume_db, maxf(-60.0, _db(maxf(_air_to, 0.001) * Settings.sound) - 15.0), dt * (24.0 if _air_to > 0.0 else 45.0))
+		_air.volume_db = move_toward(_air.volume_db, maxf(-60.0, _db(maxf(_air_to, 0.001) * Settings.sound) - (11.0 if _rest > 0.0 else 15.0)), dt * (24.0 if _air_to > 0.0 else 45.0))
 	if _hiss.playing:
 		_hiss.volume_db = lerpf(_hiss.volume_db, _db(maxf(_hiss_to, 0.001) * Settings.sound) - 14.0, minf(1.0, dt * 9.0))
 		if _hiss_to <= 0.0:
 			_hiss.stop()
+
+
+## Three minutes of tune or so, and then most of a minute of birds.
+func _take_turns(dt: float) -> void:
+	if _playing not in EVERYDAY:
+		return
+	if _rest > 0.0:
+		_rest -= dt
+		if _rest <= 0.0:
+			_stay = randf_range(150.0, 210.0)
+			_tune.volume_db = -40.0
+			_tune.play()
+	else:
+		_stay -= dt
+		if _stay <= 0.0:
+			_rest = randf_range(40.0, 65.0)

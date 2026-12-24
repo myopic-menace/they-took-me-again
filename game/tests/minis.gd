@@ -46,6 +46,7 @@ func _ready() -> void:
 		if w == "ex_reply": m.n = 4; m.typed = 24.0; m.t = 2.0; m.sent = 1
 		if w == "ex_after": m.x = -0.9; m.gx = -0.9; m.bumps = 5; m.said = 1.2; m.t = 2.0; m.side = -1.0
 		if w == "pc_forum": m.app = 0; m.row = 1; m.open = true
+		if w == "pc_list": m.app = 0
 		if w == "pc_buddies": m.app = 4
 		if w == "pc_chat":
 			m.app = 4; m._start("mom")
