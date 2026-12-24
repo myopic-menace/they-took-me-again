@@ -38,9 +38,9 @@ const FACTS := [
 const SPOTS := {
 	"basement": [[4.2, 5.4], [6.4, 4.6], [6.2, 7.2], [3.9, 3.9], [7.6, 6.8]],
 	"pudding": [[19.5, 36.9], [27.0, 37.2], [36.0, 37.2], [47.0, 37.2], [22.0, 43.4], [34.0, 43.6], [60.0, 37.2], [68.0, 43.6]],
-	"mall": [[41, 20], [58, 26]], "lake": [[36, 28], [30, 24]], "fair": [[31, 22.4], [48, 22.4]], "farm": [[24, 32], [40, 20]], "east": [[24, 30], [46, 30]], "longbox": [[5.4, 3.4], [7.8, 3.4]],
+	"mall": [[41, 20], [58, 26]], "lake": [[36, 28], [30, 24]], "fair": [[31, 22.4], [48, 22.4]], "farm": [[24, 32], [40, 20]], "east": [[24, 30], [46, 30]], "longbox": [[5.4, 3.4], [7.8, 3.4]], "up_town": [[13.0, 18.6], [27.0, 18.6], [18.0, 40.0], [7.0, 14.2]],
 }
-const FAR := ["mall", "lake", "fair", "farm", "east", "longbox"]
+const FAR := ["mall", "lake", "fair", "farm", "east", "longbox", "up_town"]
 const TURN := 420.0 # how long they stay in one place
 
 static var here := {} # who's in this place now: {who: {node, body, mode, t, ...}}
