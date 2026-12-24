@@ -114,6 +114,7 @@ func grow(tall := 600.0) -> void:
 
 
 func frame(title: String, hint: String) -> void:
+	if Controls.pad: hint = hint.replace("[", "").replace("]", "") # those are so that a "," looks like a key. RB can manage
 	grow()
 	draw_rect(Rect2(Vector2.ZERO, size), Color(0, 0, 0, 0.62))
 	draw_rect(area.grow(4), Color(0, 0, 0, 0.5))
@@ -121,6 +122,15 @@ func frame(title: String, hint: String) -> void:
 	draw_rect(area, UI.LINE, false, 2.0)
 	text(area.position + Vector2(24, 40), title, 30, UI.GREEN, Kit.bold)
 	middle(Vector2(area.get_center().x, area.end.y - 18), hint, 21, UI.TEXT.lerp(UI.DIM, clampf(t - 5.0, 0.0, 1.0))) # brighter while it's news
+
+
+## Paper with more on it than there's room for gets fainter at the bottom, rather than cutting a line in half.
+static func trails_off(on: Control, tall: float, scroll: float) -> void:
+	if scroll >= tall - on.size.y - 2.0: return
+	var c := Color("efe8d2")
+	var a := Vector2(0, on.size.y - 40)
+	var b := on.size - Vector2(8, 0)
+	on.draw_polygon(PackedVector2Array([a, Vector2(b.x, a.y), b, Vector2(0, b.y)]), PackedColorArray([Color(c, 0), Color(c, 0), c, c]))
 
 
 func text(at: Vector2, s: String, px: int, c: Color, f: Font = null) -> void:

@@ -931,6 +931,7 @@ class Files extends Mini:
 		sheet.clip_contents = true
 		sheet.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		sheet.draw.connect(_page)
+		sheet.draw.connect(func() -> void: trails_off(sheet, tall, scroll))
 		add_child(sheet)
 		var rows := ids()
 		at_ = maxi(0, rows.find(Track.now()))
