@@ -112,7 +112,7 @@ const OWN := ["level", "reading", "run_on"]
 
 
 static func playing(g: Game) -> String:
-	return "sandbox" if Sandbox.on() else G.special if G.special != "" else "story"
+	return G.special if G.special != "" else "story"
 
 
 ## A save's just been opened: how it was, the last time. One that's new, or from before this, starts with how things are.

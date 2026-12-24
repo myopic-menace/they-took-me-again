@@ -18,11 +18,11 @@ const LONG := 1500.0 # it gets on without him after this
 ## Where the two things to be found are: x, z.
 const SPOTS := { # where a clue can have been left: [across, down, how he'd put it]
 	"home": [11.7, 36.5, "by our own mailbox"], "ida": [32.0, 36.5, "by Mrs. Hendershot's mailbox"], "steve": [48.0, 36.5, "by Regular Steve's mailbox"],
-	"library": [66.2, 36.4, "outside the library"], "libbench": [64.8, 36.7, "by the bench outside the library"], "egg": [59.4, 33.4, "right next to the egg"],
+	"library": [66.2, 36.4, "outside the library"], "libbench": [64.8, 36.7, "by the bench outside the library"], "egg": [55.8, 34.8, "right next to the egg"],
 	"sheriff": [77.6, 36.5, "outside the Sheriff's"], "post": [91.4, 36.3, "by the newspaper box, near the square"], "square": [94.5, 29.4, "by a bench in the square"],
 	"barn": [110.4, 36.5, "outside Circuit Barn"], "fizz": [102.0, 36.4, "by the Fizz machine at Circuit Barn"], "farm": [4.2, 37.0, "by the sign for the farm road"],
 	"crosswalk": [52.0, 36.8, "by the crosswalk on Maple Street"], "swings": [15.4, 46.4, "by the swings in the park"], "bench": [31.6, 47.4, "by the bench near the duck pond"],
-	"pond": [31.6, 44.6, "by the duck pond sign"], "behind": [60.1, 43.5, "right next to the sign"], "front": [95.7, 43.7, "right at the front of the line"], "back": [83.9, 43.6, "at the very back of the line"],
+	"pond": [31.6, 44.6, "by the duck pond sign"], "behind": [57.4, 42.4, "right next to the sign"], "front": [93.7, 44.6, "right at the front of the line"], "back": [86.4, 44.6, "at the very back of the line"],
 	"diner": [17.6, 64.4, "outside the Greasy Comet"], "gulp": [35.4, 62.4, "outside the Gulp 'n' Go"], "pumps": [46.8, 59.6, "by the gas pumps"],
 	"lanes": [70.4, 64.4, "outside Pudding Lanes"], "tower": [90.0, 62.7, "by the water tower fence"], "bingo": [105.2, 62.4, "outside the bingo hall"]}
 
