@@ -431,9 +431,10 @@ func _side(k: Vector3i, front: bool, h: Dictionary) -> Array:
 
 func _make_house(id: String) -> void:
 	var h: Dictionary = houses[id]
+	var top: float = h.o.get("tall", TALL)
 	var lines := {}
 	for k: Vector3i in edges:
-		if edges[k].house == id:
+		if edges[k].house == id and edges[k].kind != "dark":
 			var lk := Vector2i(k.z, k.y if k.z == 0 else k.x)
 			if not lines.has(lk):
 				lines[lk] = []
@@ -442,7 +443,7 @@ func _make_house(id: String) -> void:
 		var full := Kit.Mesher.new()
 		var low := Kit.Mesher.new()
 		for k: Vector3i in lines[lk]:
-			_make_wall(full, k, h, TALL)
+			_make_wall(full, k, h, top)
 			_make_wall(low, k, h, CUT)
 		var mesh := full.done()
 		var f := Kit.show(mesh)
@@ -460,7 +461,7 @@ func _make_house(id: String) -> void:
 		var r: Rect2i = h.rect
 		var m := Kit.Mesher.new()
 		var rc := Color(o.get("rc", "5a4a48"))
-		var mid := Vector3(r.position.x + r.size.x / 2.0, TALL, r.position.y + r.size.y / 2.0)
+		var mid := Vector3(r.position.x + r.size.x / 2.0, top, r.position.y + r.size.y / 2.0)
 		if o.get("roof", "gable") == "gable":
 			var along := r.size.x >= r.size.y
 			var span := (r.size.y if along else r.size.x) + 0.9
@@ -664,9 +665,9 @@ func _crosses(p: Vector3, q: Vector3) -> bool:
 
 func _shut(k: Vector3i) -> bool:
 	var e: Variant = edges.get(k)
-	if e == null or e.kind == "window":
+	if e == null or e.kind == "window" and not e.get("blind", false):
 		return false
-	return e.kind == "wall" or e.get("shut", true)
+	return e.kind != "door" or e.get("shut", true)
 
 
 # ---------------------------------------------------------------- every frame
