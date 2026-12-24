@@ -35,7 +35,7 @@ const GOODS := [
 	["cherries", "A can of cherries, for a pie", 4, 2, "Sheriff Buckley", "\"PIE CHERRIES. FOR PIE.\" I know a man who'd want these, and wouldn't want to be SEEN wanting them."],
 	["pan", "A loaf pan. With a lid", 12, 3, "Mom", "It's a loaf pan. It's got a LID. Somebody's been using the same tin since before I was BORN."],
 	["stamp", "A rubber stamp. It says \"SHH\"", 8, 4, "Ms. Quill", "It's a stamp. You press it, and it says \"SHH\". It'd save somebody a lot of BREATH."],
-	["polish", "Gnome polish", 7, 6, "Mrs. Hendershot", "\"FOR ALL SMALL OUTDOOR MEN.\" One bottle does forty. I know somebody with forty ONE."],
+	["polish", "Gnome polish", 7, 6, "Mrs. Hendershot", "\"FOR ALL SMALL OUTDOOR MEN.\" One bottle does eight. I know somebody with NINE."],
 	["bell", "A cowbell. Number 48", 10, 6, "Gus", "It's got \"48\" on it. I know a man with forty SEVEN."],
 	["night", "A nightlight. It's a duck", 6, 7, "Brad", "It's a duck, and it glows. I know a grown man with a ring light who'd never, ever ASK."],
 	["puzzle", "A jigsaw. 500 pieces of a beach", 9, 7, "Wanda", "It's a beach. With nobody ON it. For somebody who's had people on her since five in the morning."],
