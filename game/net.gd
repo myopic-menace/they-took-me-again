@@ -138,7 +138,7 @@ static func page(id: String) -> Dictionary:
 			return {"url": "www.tendergarden.web/mine", "bg": "fff0d0", "b": b}
 		"gnomes":
 			return {"url": "www.gnomespotters.web/ohio", "bg": "d8e8d8", "b": [
-				["h", "GNOMESPOTTERS OF OHIO", "2a5a2a"], ["pic", "gnome", 170], ["p", "Today's count: NINE.\nYesterday's count: NINE.\nThey never go up. They never go down. That's DISCIPLINE.\n\nFacing: up. Always up. One of them turned round in March. We don't discuss March."],
+				["h", "GNOMESPOTTERS OF OHIO", "2a5a2a"], ["pic", "gnome", 170], ["p", "Today's count: NINE.\nYesterday's count: NINE.\nThey never go up. They never go down. That's DISCIPLINE.\n\nFacing: up. Always up. One of them turned around in March. We don't discuss March."],
 				["h", "Frequently Whispered Questions", "2a5a2a"], ["p", "Q: Do they move?\nA: Not while you're reading this.\n\nQ: Can I buy one?\nA: You can pay for one."]]}
 		"debunk":
 			return {"url": "www.debunkd.web/brad", "bg": "d8ecf8", "b": [
@@ -214,7 +214,7 @@ const TALKS := [
 	["lurk", 7, "", ["same"], [["...Who IS this?", "sorry", "i've been typing that for eleven years"], ["Hello, one view", "hi"]], ["are you up tomorrow"], [["I'm always up", "same"], ["Are you?", "i will be now"]]],
 	["mom", 3, "", ["I'VE PUT A NOTE ON THE STAIRS", "IT SAYS LOOK AT THE COMPUTER"], [["I'm AT the computer", "THEN YOU CAN TAKE THE NOTE DOWN"], ["What did the computer say?", "IT SAYS DINNER"]]],
 	["quill", 7, "", ["You left something in a book. It was a tender."], [["That's my BOOKMARK", "It's on page 212. I've left it in. I didn't want to lose your place."], ["Is it still good?", "I'm a librarian, Norbert. I don't give reviews."]]],
-	["gus", 7, "", ["cow wants your address"], [["Which cow?", "you know which"], ["WHY?", "christmas card"]], ["shes done one for everybody. took her since march"], [["What does she write WITH?", "takes her time"], ["Tell her thank you", "she's stood right here norb"]]],
+	["gus", 7, "", ["cow wants your address"], [["Which cow?", "you know which"], ["WHY?", "christmas card"]], ["shes done one for everybody. took her since march"], [["What does she write WITH?", "takes her time"], ["Tell her thank you", "she's standing right here norb"]]],
 	["dale", 4, "", ["Whatever you hear tonight, Norbert, it's gas."], [["Nothing's happened yet", "Good. Then I'm early."], ["What am I going to HEAR?", "Gas. I just said."]]],
 	["kiran", 5, "", ["ur printer called the shop", "like, it dialed us"], [["What did it SAY?", "printer noises. it sounded tired"], ["It's defecting", "it asked if we had any openings"]]],
 ]

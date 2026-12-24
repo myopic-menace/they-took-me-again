@@ -81,7 +81,7 @@ const TALK := {
 		[["Tyler", "Somebody asked me for a left handed spatula. So I went out back, and I stood there for five minutes, and I came in and said no."], ["Norb", "Did you LOOK?"], ["Tyler", "I looked at the sky. It was nice."]],
 		[["Tyler", "Are you the guy from the internet?"], ["Norb", "...I'm A guy from the internet."], ["Tyler", "My mom says you were right about the birds."], ["Norb", "Tell your mother there's a MEETING."]]],
 	"Lyle": [
-		[["Lyle", "Sit down."], ["Norb", "No."], ["Lyle", "I'd only tidy it up. Round the neck."], ["Norb", "It's INSULATION."], ["Lyle", "I dream about it, you know. In the dream I've got a RAKE."]],
+		[["Lyle", "Sit down."], ["Norb", "No."], ["Lyle", "I'd only tidy it up. Around the neck."], ["Norb", "It's INSULATION."], ["Lyle", "I dream about it, you know. In the dream I've got a RAKE."]],
 		[["Lyle", "Thirty one years I've cut this town. I've done everybody but you."], ["Norb", "And THAT'S why I'm the only one who knows anything."], ["Lyle", "..."], ["Lyle", "I can't rule it out."]],
 		[["Lyle", "The Sheriff has a trim. Gus has a trim. Your mother has a set, every Friday, and she talks about you the whole time."], ["Norb", "What does she SAY?"], ["Lyle", "That's between a woman and her barber."], ["Norb", "...Is it BAD?"], ["Lyle", "Takes me two hours to do forty minutes of hair. What do you think?"]],
 		[["Norb", "How much to NOT cut it?"], ["Lyle", "Four dollars."], ["Norb", "That's the same as cutting it."], ["Lyle", "It's a lot harder."]]],
@@ -102,7 +102,7 @@ const TALK := {
 		[["Noreen", "You can tell everything about a man from his pockets. Ticket stubs. Half a mint. You know what's in yours?"], ["Norb", "You've been in my POCKETS?"], ["Noreen", "Your mother brings them in. It's lists. It's all lists. And one drawing of your cat."]]],
 	"Gladys": [
 		[["Gladys", "Is it a FIRE?"], ["Norb", "No."], ["Gladys", "...Is it a CAT?"], ["Norb", "No."], ["Gladys", "Well, I've got my HAT on now."]],
-		[["Norb", "Are you the whole fire department?"], ["Gladys", "I volunteered. In 1952. They asked who else was volunteering, and I looked round, and it was a mirror."]],
+		[["Norb", "Are you the whole fire department?"], ["Gladys", "I volunteered. In 1952. They asked who else was volunteering, and I looked around, and it was a mirror."]],
 		[["Gladys", "I've put out eleven fires. Nine were birthday cakes."], ["Norb", "And the other TWO?"], ["Gladys", "They were birthday cakes as well. But BIG."]],
 		[["Gladys", "Ninety one, I am. I still go down the pole."], ["Norb", "There's no upstairs."], ["Gladys", "That's what makes it HARD, son."]]],
 	"Otis": [
@@ -139,7 +139,7 @@ const PASSING := ["That was it! THAT WAS IT!", "I SAID \"next\"!", "Is that the 
 const MESSAGES := [
 	["Mom", "Hi, hon. It's Mom. I'm upstairs. ...I just wanted to see if it worked. Love you. Bye. ...How do I hang up? NORBERT! HOW DO I HANG UP?"],
 	["Sheriff Buckley", "Norbert, it's Sheriff Buckley. That light you reported. It was the sun. ...It's gas. The sun's gas. I looked it UP. So I was right."],
-	["Mrs. Hendershot", "It's Ida, dear. I can see you're out. I can see you're out because I can see you. Turn round. ...No, the other way."],
+	["Mrs. Hendershot", "It's Ida, dear. I can see you're out. I can see you're out because I can see you. Turn around. ...No, the other way."],
 	["Lonesome Lou", "This is Lou, up on the hill. Nobody called in tonight. So I thought I'd call out."],
 	["Kiran", "Hey, man. It's Kiran. The microwaves say hi. ...Actually just the one."],
 	["Regular Steve", "HELLO, NORBERT'S BOX. I AM SPEAKING TO A BOX. THIS IS A VERY REGULAR THING TO DO. HOW ARE YOUR LAMPS."],
@@ -303,7 +303,7 @@ static func use(s: Story, id: String) -> bool:
 				if num("been") == 0:
 					put("been", 1)
 					put("next_van", G.seconds + 240.0)
-					await g.talk([["Norb", "Upper Pudding. I haven't been up here since they widened the ROAD."], ["Norb", "It's got a bank. It's got a cinema. It's got a store you can see from SPACE. So somebody's meant to."], ["Norb", "And that house at the end's got a light on in every window, and nobody IN them."]])
+					await g.talk([["Norb", "Upper Pudding. I haven't been up here since they widened the ROAD."], ["Norb", "It's got a bank. It's got a movie theater. It's got a store you can see from SPACE. So somebody's meant to."], ["Norb", "And that house at the end's got a light on in every window, and nobody IN them."]])
 		"up_out":
 			g.get_place("pudding").spots["up_way"] = Vector3(115.4, 0, 38.0)
 			await s._travel("pudding", "up_way")

@@ -316,7 +316,7 @@ static func _said(s: Story, who: String) -> bool:
 				[["Gary", "No running."], ["Norb", "I'm walking."], ["Gary", "I know. I was telling my heart."]]]
 		"Big Lorraine":
 			if stars("lib") == 0 or G.place != "pudding": return false
-			l = [[["Big Lorraine", "Hauled a load to Reno. Turned right round. There's a page he hadn't answered."], ["Norb", "You could just TALK to him. He's there."], ["Big Lorraine", "We do both, sugar."]],
+			l = [[["Big Lorraine", "Hauled a load to Reno. Turned right around. There's a page he hadn't answered."], ["Norb", "You could just TALK to him. He's there."], ["Big Lorraine", "We do both, sugar."]],
 				[["Big Lorraine", "Two years I pictured him tall."], ["Norb", "And?"], ["Big Lorraine", "I'm tall. It's covered."]],
 				[["Big Lorraine", "He's teaching me a knot. I've known it since I was six. Don't you say a word."]]]
 		"Mr. Fabrice":

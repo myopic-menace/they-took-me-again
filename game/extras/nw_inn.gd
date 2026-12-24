@@ -190,7 +190,7 @@ func _hobb() -> void:
 		g.place.enter(g.norb.position)
 		await g.ui.fade(0.0, 0.4)
 		await say([[null, "ding"], ["Norb", "..."], ["Norb", "Front desk."], ["Mr. Hobb", "...Just checking."], ["Norb", "Still here."], ["Mr. Hobb", "..."], ["Mr. Hobb", "You're terrible at it. She used to sound BUSY."], ["Norb", "Come down and show me, then."]])
-	else: await say([["Mr. Hobb", "A lad with a magazine."], ["Norb", "And nights?"], ["Mr. Hobb", "Nobody. That's why they put a CARD up."], ["Norb", "So there's a desk down there, with a phone on it. And people ringing it at three in the morning. And nobody to say \"Front desk\"."], ["Mr. Hobb", "..."], ["Mr. Hobb", "I'd want a proper chair."]])
+	else: await say([["Mr. Hobb", "A kid with a magazine."], ["Norb", "And nights?"], ["Mr. Hobb", "Nobody. That's why they put a CARD up."], ["Norb", "So there's a desk down there, with a phone on it. And people calling it at three in the morning. And nobody to say \"Front desk\"."], ["Mr. Hobb", "..."], ["Mr. Hobb", "I'd want a proper chair."]])
 	await g.ui.fade(1.0, 0.4)
 	g.place.drop("Mr. Hobb")
 	g.place.person("Mr. Hobb", 5.6, 8.2, 0)

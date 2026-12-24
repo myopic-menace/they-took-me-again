@@ -10,7 +10,7 @@ const TRAIL := [
 	["cook", [["Norb", "\"ONE HUNDRED THINGS TO DO WITH BROTH.\" It's fallen open. It's been open here a LOT."], ["Norb", "\"I HAVE SOUP. I HAVE IT AT TWO, FOUR AND SIX. THERE IS A SKYLIGHT. I LOOK UP. WHAT DO YOU LOOK AT.\""], ["Norb", "Green: \"Same thing as you, I guess. Only mine goes by at sixty.\""]], "They're both looking UP at something."],
 	["space", [["Norb", "Somebody's been in MY section."], ["Norb", "\"I've got the whole windshield for it, out past Nebraska. My daddy wanted me on the railroad. I said, what if I want to turn LEFT?\""], ["Norb", "And in pencil: \"HA.\" Just that. \"HA.\" You can see he meant it. It's gone through the page."]], "The railroad. It only goes one way."],
 	["trains", [["Norb", "\"GREAT BRITISH PLATFORMS.\" It's never been borrowed. It's had forty CONVERSATIONS in it."], ["Norb", "\"PAGE 11. NO RUNNING ON THE PLATFORM. GOOD. I LIKE THIS BOOK. I CANNOT SLEEP IN THE DAY. CAN YOU.\""], ["Norb", "Green: \"Never could, hon. I've got a book for that. It doesn't work. It's just nice to hold.\""]], "A book for people who can't drop off."],
-	["sleep", [["Norb", "\"COUNTING SHEEP: A WORKBOOK.\" They've both had a go. They've got the same number."], ["Norb", "\"Some nights I pull up outside that old mall. There's one light goes round and round in there. I don't know who he is. It helps.\""], ["Norb", "..."], ["Norb", "\"I wrote you something. It doesn't rhyme. Don't laugh.\""]], "It doesn't rhyme. It'll be in with the ones that DO."],
+	["sleep", [["Norb", "\"COUNTING SHEEP: A WORKBOOK.\" They've both had a try. They've got the same number."], ["Norb", "\"Some nights I pull up outside that old mall. There's one light goes round and round in there. I don't know who he is. It helps.\""], ["Norb", "..."], ["Norb", "\"I wrote you something. It doesn't rhyme. Don't laugh.\""]], "It doesn't rhyme. It'll be in with the ones that DO."],
 	["poems", [["Norb", "Page one. Green ink. \"Roses are red. I've got eighteen wheels. I'd stop all of them.\""], ["Norb", "And in pencil. He's rubbed it out four times. You can feel it with your thumb."], ["Norb", "\"MA'AM. I DO NOT KNOW WHO YOU ARE. NOBODY HAS BEEN IN MY BUILDING FOR A LONG TIME. BUT NOW WHEN I DO MY ROUNDS I STAND UP STRAIGHT.\""], ["Norb", "\"IN CASE.\""]], ""]]
 ## And on the nights after: [who's writing, how it starts, where it sends him, [[shelf, what's there, where next], ...], how it ends]
 const MORE := [
@@ -57,7 +57,7 @@ func began() -> void:
 		first = more[2]
 		if twist == "two": buffer(g, true)
 		if twist == "dark": lights(false)
-	await say([["Norb", "Returns, back on shelves. No humming. I can do that. I've been told to be quiet in here by an EXPERT."], ["Norb", "And there's a floor polisher going round. It's got one red eye. It's better at this job than me, and it KNOWS it."]] if not again else [["Norb", "Evening, books. Evening, Buffer. There's something in the returns box. There's always SOMETHING."]])
+	await say([["Norb", "Returns, back on shelves. No humming. I can do that. I've been told to be quiet in here by an EXPERT."], ["Norb", "And there's a floor polisher going around. It's got one red eye. It's better at this job than me, and it KNOWS it."]] if not again else [["Norb", "Evening, books. Evening, Buffer. There's something in the returns box. There's always SOMETHING."]])
 
 
 ## The torch still works.
@@ -145,7 +145,7 @@ func _over() -> void:
 	await Workshop.quiz(s, ["Sheriff Buckley", "Gary, from the mall", "Me"], [["Norb", "Dale doesn't do block capitals. He does little CIRCLES."], [], ["Norb", "No. I'd remember. I'd have remembered the SOUP."]], 1)
 	await say([["Norb", "GARY. He's a man with a flashlight, and forty two empty stores. And she's got green ink, and eighteen wheels, and she calls everybody \"hon\"."]])
 	await Workshop.quiz(s, ["Big Lorraine", "Ms. Quill", "My MOM"], [[], ["Norb", "She'd have fined herself."], ["Norb", "She can't drive a truck. She can't drive a CAR. She's got a THEORY about mirrors."]], 0)
-	await say([["Norb", "She parks outside the mall to watch his light go round. He stands up straight, in case. And they're both going to do that till they DIE, unless somebody writes something down."], ["Norb", "There's a bit of room, at the bottom."]])
+	await say([["Norb", "She parks outside the mall to watch his light go around. He stands up straight, in case. And they're both going to do that till they DIE, unless somebody writes something down."], ["Norb", "There's a bit of room, at the bottom."]])
 	var i := await choose(["Write: \"THE BENCH OUTSIDE. EIGHT O'CLOCK. BOTH OF YOU.\"", "Stamp it with a date. Tomorrow's."])
 	Nights.put("end_lib", i + 1)
 	await say([["Norb", "I've done it in crayon. So they'll know it's OFFICIAL."]] if i == 0 else [[null, "stamp"], ["Norb", "There. It's due back tomorrow. They'll both have to come IN."], ["Norb", "That's not meddling. That's FILING."]])

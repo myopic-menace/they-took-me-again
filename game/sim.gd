@@ -197,7 +197,7 @@ func steps() -> Array:
 			g.hush()
 			g.loose(),
 		"on": {"@Kiran": func() -> void:
-			await talk([["Norb", "I took it OFF, Kiran. After four seconds. I took it off, and I walked out."], ["Kiran", "You took off your GLASSES, man."], ["Norb", "..."], ["Kiran", "You've been standing there for nine hours. I've had to dust round you. A lady tried to buy you."],
+			await talk([["Norb", "I took it OFF, Kiran. After four seconds. I took it off, and I walked out."], ["Kiran", "You took off your GLASSES, man."], ["Norb", "..."], ["Kiran", "You've been standing there for nine hours. I've had to dust around you. A lady tried to buy you."],
 				["Norb", "How MUCH?"], ["Kiran", "Eleven dollars."], ["Norb", "...So it's all real. The town. The cows. The whole..."], ["Kiran", "I mean, I THINK so. How'd you like the game?"], ["Norb", "It's about a man who won't stop explaining things, and he gets on everybody's nerves."], ["Kiran", "Yeah."],
 				["Norb", "It's not very REALISTIC."], ["Kiran", "..."], ["Kiran", "No. I'll fix that."], ["Norb", "Kiran. There's a guy in there. Behind everything. He's called Blorb. He's got no neck."], ["Kiran", "The first one? I thought I DELETED him."], ["Norb", "Put him in. Give him a hat. A GOOD one."], ["Kiran", "...Okay, man. Sure."]])
 			s.done("sm_told")},

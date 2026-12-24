@@ -18,7 +18,7 @@ const CALLS := [
 	["Mrs. Hendershot", "There's a man mowing. It's the middle of the NIGHT. He's waving. Put me through, I'll tell him MYSELF.", "STEVE"],
 	["Regular Steve", "GOOD EVENING. I WISH TO SPEAK TO THE LARGE ANIMAL MAN.", "GUS"],
 	["Kiran", "Yo, get me the guy who says it's all fake. He owes me for a pizza.", "BRAD"],
-	["Jogging Man", "Can't stop! I'm at a phone booth! I'm going ROUND it! Get me whoever does the casserole!", "MOM"],
+	["Jogging Man", "Can't stop! I'm at a phone booth! I'm going AROUND it! Get me whoever does the casserole!", "MOM"],
 	["Brad", "Hey. I'm not scared or anything. I just want somebody's mom. Anybody's. That guy Norb's got one.", "MOM"],
 	["One Peterson", "We've got two balls stuck up the same thumb. His thumb. Who do we ask?", "THE LANES"],
 	["Wanda", "Tell that boy on the radio he's played the same tune since supper.", "WPUD RADIO"],

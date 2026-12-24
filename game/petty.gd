@@ -37,7 +37,7 @@ const CRIMES := [
 		["copier", "It's a good elbow. It's a STRONG elbow. It gets more confident as it goes along."], ["microfilm", "One's been filed, in the microfilm. Under \"HISTORY, LOCAL\"."],
 		"I only wanted one. For a friend. I couldn't find the button that makes it stop."],
 	["hat", "The Statue's Been Knitted For", "Somebody's put a scarf on Ezekiel Pudding. It's eleven feet long. The scarf.",
-		["statue", "It's been wrapped round him four times. It's been tucked IN. That's not vandalism, that's PARENTING."], ["pigeon", "The pigeon's got one too. It's to scale."],
+		["statue", "It's been wrapped around him four times. It's been tucked IN. That's not vandalism, that's PARENTING."], ["pigeon", "The pigeon's got one too. It's to scale."],
 		"He's out there in all weathers. He's got nobody. He's BRONZE."],
 	["milk", "Who Moved The Dumpster?", "The diner's dumpster's gone six feet to the left. It weighs a ton. Nobody heard a thing.",
 		["dinerbin", "Six feet, exactly. There's a chalk line. There's a chalk line, and a little \"X\", and \"BETTER VIEW\"."], ["alleycat", "The alley cat saw it all. He's sitting where the dumpster was. He's in the SUN."],
@@ -67,7 +67,7 @@ const CRIMES := [
 		["dinerfridge", "It's alphabetical. APPLES. BACON. CHEESE. There's a section for \"DON'T KNOW\"."], ["jukebox", "They did the jukebox too. It's by MOOD now. There's nine songs under \"SOUP\"."],
 		"I came in for a pickle. I saw the state of the shelves. I don't remember much after that."],
 	["mower", "One Stripe", "Somebody mowed one stripe through every lawn on the street. Just the one. It's very straight.",
-		["mower", "This is it. This is the weapon. It's got everybody's grass in it. It's been in every YARD."], ["gnome0", "And it stops here. Right at the gnomes. It goes round them. In a little loop."],
+		["mower", "This is it. This is the weapon. It's got everybody's grass in it. It's been in every YARD."], ["gnome0", "And it stops here. Right at the gnomes. It goes around them. In a little loop."],
 		"I wanted to see if I could go the whole way in one line. I could. I've never been so happy."],
 	["cans", "The Trash Got A Compliment", "Folks are finding notes in their trash. \"NICE BOXES.\" \"GOOD CHOICE OF SOUP.\" It's unsettling.",
 		["normbin", "I've got one. \"THAT'S A LOT OF TENDERS. YOU KEEP GOING.\" ...I'm going to frame it."], ["cooler", "There's a pad behind the cooler at the gas station. Same paper. The top one says \"BE NICE TO WANDA'S COFFEE GROUNDS\"."],
@@ -316,7 +316,7 @@ static func open(s: Story) -> void:
 	var q: Array = l[rng.randi() % l.size()]
 	start(q[0], deal(q[0], level(), solved() >= 3 and rng.randi() % 7 == 0, rng))
 	Sound.play("paper")
-	await s._case_talk([["Sheriff Buckley", q[2]], ["Norb", ["I'll take the case.", "Say no more. ...Say a BIT more.", "This has all the marks of something ENORMOUS. Or something quite small.", "Nobody leave town. ...I'll tell them myself. I'll go round.", "Finally. A crime worthy of my HAT."][rng.randi() % 5]]])
+	await s._case_talk([["Sheriff Buckley", q[2]], ["Norb", ["I'll take the case.", "Say no more. ...Say a BIT more.", "This has all the marks of something ENORMOUS. Or something quite small.", "Nobody leave town. ...I'll tell them myself. I'll go around.", "Finally. A crime worthy of my HAT."][rng.randi() % 5]]])
 	s.people(G.place)
 	g.ui.toast("The Petty Drawer: " + q[1], "%d people to talk to. %s opens the notebook." % [G.petty.now.them.size(), Controls.key("board")], UI.AMBER)
 	G.save()

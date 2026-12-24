@@ -439,7 +439,7 @@ class Cat extends Mini:
 	## A cat, downtown, at one to eighty seven. There's a red dot. He follows it, when he wants to.
 	const HOME := Vector2(812, 268)
 	const WALK := [["1", Vector2(515, 199)], ["2", Vector2(271, 333)], ["3", Vector2(759, 420)]] # he likes to go the same way round
-	const CRUSH := ["There goes the BANK.", "That was somebody's PORCH.", "He's sat on the LIBRARY.", "Evacuate MAIN STREET!", "The insurance won't cover CAT."]
+	const CRUSH := ["There goes the BANK.", "That was somebody's PORCH.", "He's sitting on the LIBRARY.", "Evacuate MAIN STREET!", "The insurance won't cover CAT."]
 	var homes: Array = [] # {at, d, flat}
 	var dot := Vector2(190, 199)
 	var cats: Array = [] # {at, v, mood, pounce, c, home}
@@ -523,7 +523,7 @@ class Cat extends Mini:
 			end(0.2, 1.8)
 
 	func _draw() -> void:
-		frame("A WEATHER EVENT", "Move the red dot, and he'll follow. 1, 2, 3, then his basket. ROUND the houses. He likes a bus.")
+		frame("A WEATHER EVENT", "Move the red dot, and he'll follow. 1, 2, 3, then his basket. AROUND the houses. He likes a bus.")
 		var a := area.position
 		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 420)), Color("6f8a52"))
 		for x in 6: draw_rect(Rect2(a + Vector2(136 + x * 122, 58), Vector2(26, 420)), Color("7c7a74"))
