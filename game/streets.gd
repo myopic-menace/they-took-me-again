@@ -44,27 +44,31 @@ const EAST := [306, 321, 336, 351]
 ## somebody he knows who never asks him in, or one of BUILDERS and its key: "shop:hw".
 ## A key that isn't built yet gets a plain front.
 const LOTS := {
-	"u": ["locked", "home", "locked", "locked", "locked", "home:plants", "locked", "locked", "locked", "food:bb"],
-	"y": ["locked", "locked", "home:ball", "locked", "locked", "locked", "home:dot", "locked", "locked", "locked"],
-	"w": ["locked", "locked", "locked", "home:kiran", "locked", "home:hide", "locked"],
-	"m": ["home", "locked", "locked", "locked", "home:wanda", "locked", "locked"],
-	"g": ["locked", "home", "locked", "locked", "locked", "home", "locked"],
-	"b": ["locked", "locked", "home:boxes", "locked", "locked", "locked", "home:lava"],
-	"c": ["home:table", "locked", "locked", "green", "locked", "locked", "locked"],
-	"n": ["locked", "home:lost", "locked", "green", "home:piano", "locked", "locked", "locked", "locked", "home:brad"],
-	"p": ["home:heat", "locked", "green", "locked", "locked", "home:clocks", "locked", "service:fu", "folk:tilly", "locked"],
-	"l": ["locked", "folk:barnaby", "home:show", "green", "locked", "locked", "home:noises", "locked", "locked", "home"],
-	"U": ["locked", "home", "locked", "folk:gladys", "locked", "home", "locked", "locked", "home", "locked", "locked", "locked", "home"],
-	"Y": ["locked", "locked", "home:noreen", "locked", "home", "locked", "locked", "home", "locked", "locked", "home", "locked", "locked"],
-	"W": ["home:marlene", "locked", "locked", "folk:lyle", "locked", "home", "locked", "locked", "locked", "home", "locked", "locked", "locked"],
-	"me": ["locked", "home", "locked", "locked"], "ge": ["locked", "folk:rhonda", "locked", "home"], "be": ["home", "locked", "locked", "locked"],
-	"ce": ["locked", "locked", "home:odell", "locked"], "ne": ["locked", "home", "locked", "locked"], "pe": ["locked", "locked", "locked", "home"],
-	"M": ["shop:hw", "shop:do", "shop:vi", "shop:mu", "shop:th", "shop:ck", "shop:pt", "shop:fl"],
-	"G": ["shop:bn", "shop:po", "shop:ph", "service:br", "shop:bu", "food:ba", "food:gr", "food:ic"],
-	"B": ["", "", "", "", "food:pz", "food:mo", "food:br", "food:po"],
-	"C": ["shop:cm", "shop:an", "shop:pw", "shop:ar", "shop:ct", "shop:cr", "shop:bi", "shop:ta"],
-	"N": ["service:nw", "service:ey", "service:dn", "service:vt"],
-	"P": ["food:ch", "food:fa", "food:so", "food:bu", "shop:la", "shop:mt", "service:tt", "service:tm"],
+	"u1": "locked", "u2": "home", "u3": "locked", "u4": "locked", "u5": "locked", "u6": "home:plants", "u7": "locked", "u8": "locked", "u9": "locked", "u10": "food:bb",
+	"y1": "locked", "y2": "locked", "y3": "home:ball", "y4": "locked", "y5": "locked", "y6": "locked", "y7": "home:dot", "y8": "locked", "y9": "locked", "y10": "locked",
+	"w1": "locked", "w2": "locked", "w3": "locked", "w4": "home:kiran", "w5": "locked", "w6": "home:hide", "w7": "locked",
+	"m1": "home", "m2": "locked", "m3": "locked", "m4": "locked", "m5": "home:wanda", "m6": "locked", "m7": "locked",
+	"g1": "locked", "g2": "home", "g3": "locked", "g4": "locked", "g5": "locked", "g6": "home", "g7": "locked",
+	"b1": "locked", "b2": "locked", "b3": "home:boxes", "b4": "locked", "b5": "locked", "b6": "locked", "b7": "home:lava",
+	"c1": "home:table", "c2": "locked", "c3": "locked", "c4": "green", "c5": "locked", "c6": "locked", "c7": "locked",
+	"n1": "locked", "n2": "home:lost", "n3": "locked", "n4": "green", "n5": "home:piano", "n6": "locked", "n7": "locked", "n8": "locked", "n9": "locked", "n10": "home:brad",
+	"p1": "home:heat", "p2": "locked", "p3": "green", "p4": "locked", "p5": "locked", "p6": "home:clocks", "p7": "locked", "p8": "service:fu", "p9": "folk:tilly", "p10": "locked",
+	"l1": "locked", "l2": "folk:barnaby", "l3": "home:show", "l4": "green", "l5": "locked", "l6": "locked", "l7": "home:noises", "l8": "locked", "l9": "locked", "l10": "home",
+	"U1": "locked", "U2": "home", "U3": "locked", "U4": "folk:gladys", "U5": "locked", "U6": "home", "U7": "locked", "U8": "locked", "U9": "home", "U10": "locked", "U11": "locked", "U12": "locked", "U13": "home",
+	"Y1": "locked", "Y2": "locked", "Y3": "home:noreen", "Y4": "locked", "Y5": "home", "Y6": "locked", "Y7": "locked", "Y8": "home", "Y9": "locked", "Y10": "locked", "Y11": "home", "Y12": "locked", "Y13": "locked",
+	"W1": "home:marlene", "W2": "locked", "W3": "locked", "W4": "folk:lyle", "W5": "locked", "W6": "home", "W7": "locked", "W8": "locked", "W9": "locked", "W10": "home", "W11": "locked", "W12": "locked", "W13": "locked",
+	"me1": "locked", "me2": "home", "me3": "locked", "me4": "locked",
+	"ge1": "locked", "ge2": "folk:rhonda", "ge3": "locked", "ge4": "home",
+	"be1": "home", "be2": "locked", "be3": "locked", "be4": "locked",
+	"ce1": "locked", "ce2": "locked", "ce3": "home:odell", "ce4": "locked",
+	"ne1": "locked", "ne2": "home", "ne3": "locked", "ne4": "locked",
+	"pe1": "locked", "pe2": "locked", "pe3": "locked", "pe4": "home",
+	"M1": "shop:hw", "M2": "shop:do", "M3": "shop:vi", "M4": "shop:mu", "M5": "shop:th", "M6": "shop:ck", "M7": "shop:pt", "M8": "shop:fl",
+	"G1": "shop:bn", "G2": "shop:po", "G3": "shop:ph", "G4": "service:br", "G5": "shop:bu", "G6": "food:ba", "G7": "food:gr", "G8": "food:ic",
+	"B5": "food:pz", "B6": "food:mo", "B7": "food:br", "B8": "food:po",
+	"C1": "shop:cm", "C2": "shop:an", "C3": "shop:pw", "C4": "shop:ar", "C5": "shop:ct", "C6": "shop:cr", "C7": "shop:bi", "C8": "shop:ta",
+	"N1": "service:nw", "N2": "service:ey", "N3": "service:dn", "N4": "service:vt",
+	"P1": "food:ch", "P2": "food:fa", "P3": "food:so", "P4": "food:bu", "P5": "shop:la", "P6": "shop:mt", "P7": "service:tt", "P8": "service:tm",
 }
 ## Bigger things: where, which stage they're in, and what they're called on his map. Whoever builds one keeps inside it, and
 ## nothing else is put there. The south side of each is on a sidewalk.
@@ -134,13 +138,8 @@ static func out(id: String) -> bool:
 	return ROWS[id[0].to_lower()][2].any(func(q: Array) -> bool: return q[2] <= STAGE and x >= q[0] and x < q[1])
 
 
-## Every lot there is: [id, what's on it].
-static func lots() -> Array:
-	var l: Array = []
-	for k: String in LOTS:
-		for i in LOTS[k].size():
-			if LOTS[k][i] != "" and out(k + str(i + 1)): l.append([k + str(i + 1), LOTS[k][i]])
-	return l
+## Every lot that's out: [id, what's on it].
+static func lots() -> Array: return LOTS.keys().filter(out).map(func(id: String) -> Array: return [id, LOTS[id]])
 
 
 ## The pieces of road that are out: [which, where it starts, from, to].
