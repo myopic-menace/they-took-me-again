@@ -61,8 +61,8 @@ class Bar:
 				var i := await Eats.pick(g, ["Hattie", "What'll it be, baby?"], DRINKS.map(func(q: Array) -> String: return "%s: $%d" % [q[0], q[1]]), "(Just lean on it)")
 				if i < 0 or await Eats.short(s, "br", DRINKS[i][1]): return true
 				Eats.had(g, DRINKS[i][2], "fizz")
-			"et_tunes": g.bark(["Every song on it's about LEAVING. Everybody here's been sitting down since 1980.", "\"OUT OF ORDER.\" Under it: \"SO AM I. M.\" Amos's a POET.", "Somebody's paid for the same song nine times. It's still going. It's got a very long SAD bit."].pick_random())
-			"et_stool": g.bark(["There's a little brass plate on it. \"LEN. BACK IN FIVE MINUTES.\" It's worn SMOOTH.", "Nobody sits there. Nobody says why. I took my hat off to it."].pick_random())
+			"et_tunes": g.bark(["Every song on it's about LEAVING. Everybody here's been sitting down since 1980.", "\"OUT OF ORDER.\" Under it: \"SO AM I. M.\" Amos is a POET.", "Somebody's paid for the same song nine times. It's still going. It's got a very long SAD bit."].pick_random())
+			"et_stool": g.bark(["There's a little brass plate on it. \"ROY. NEVER MISSED A WEDNESDAY.\" It's worn SMOOTH.", "Nobody sits there. Nobody says why. I took my hat off to it."].pick_random())
 		return true
 
 	## One piece a night. After that he starts again: it's a good story.
@@ -93,7 +93,7 @@ class Pool:
 	const HELLO := [["Chalky", "You play?"], ["Norb", "I've played it on a COMPUTER."], ["Chalky", "What's it like?"], ["Norb", "There's no chalk."], ["Chalky", "Then you haven't played it."], ["Norb", "It's only ANGLES. Everything's angles. I've got a wall of them at home, with string on."], ["Chalky", "Ha! All right, String. I'll set one up, you knock it down."]]
 	const TALK := [
 		[["Chalky", "I lost this place once. In a game."], ["Norb", "How did you get it BACK?"], ["Chalky", "The fella took one look at the roof, and he gave it back the same night."]],
-		[["Norb", "Who's the best you've ever SEEN?"], ["Chalky", "A lady with a bowling bag. Came in one night, ran nine tables, had half a root beer, and went home."], ["Norb", "...What color was the BAG?"], ["Chalky", "Purple."], ["Norb", "..."], ["Norb", "I've got to go and talk to my MOTHER."]],
+		[["Norb", "Who's the best you've ever SEEN?"], ["Chalky", "A lady in a raincoat. Came in one night, ran nine tables, had half a ginger ale, and went home."], ["Norb", "...What was her NAME?"], ["Chalky", "Didn't say. She paid in quarters."], ["Norb", "..."], ["Norb", "QUARTERS. That's somebody with a LAUNDRY schedule."]],
 		[["Chalky", "Don't hit it hard. Everybody hits it hard. You want to ask it."], ["Norb", "Ask it WHAT?"], ["Chalky", "If it'd mind."]],
 		[["Norb", "Why's one of the balls got TEETH marks?"], ["Chalky", "Slim lost. He's a big fella. He gets hungry."]]]
 	const THEIRS := {"Slim": [
@@ -265,7 +265,7 @@ class Fancy:
 		var g := s.g
 		match id:
 			"et_list": await _table(s)
-			"et_coats": g.bark(["Six coats, and no people. Either they're all in there, or they've been EATEN.", "One of these has got a name in it. \"PROPERTY OF LE SPOON\". They're the restaurant's OWN coats. They're for SHOW."].pick_random())
+			"et_coats": g.bark(["Six coats, and I've never seen six PEOPLE. Somebody's paying for those hooks.", "One of these has got a name in it. \"PROPERTY OF LE SPOON\". They're the restaurant's OWN coats. They're for SHOW."].pick_random())
 			"et_fmenu": g.bark(["\"A pea.\" \"Another pea, in memory of the first.\" \"Foam.\" ...Foam of WHAT?", "\"Chicken, considered.\" They didn't COOK it. They just thought about it."].pick_random())
 		return true
 
@@ -325,7 +325,7 @@ class Motel:
 		[["Cal", "The ice machine's been making the same noise since I started."], ["Norb", "What NOISE?"], ["Cal", "Like it's about to say something."]],
 		[["Norb", "Have you ever had anybody FAMOUS?"], ["Cal", "A guy who looked like a guy. We put up a plaque. It says \"A GUY\"."]],
 		[["Cal", "Sometimes I put the \"NO\" on, on the sign. Even when it's empty."], ["Norb", "WHY?"], ["Cal", "It gives the rooms a night off, man."]]]
-	const DOORS := [["1", ["\"No, thank you! We've got towels!\"", "\"We've still got towels!\""]], ["2", ["\"Is that you, Yvonne?\"", "\"...You don't sound like Yvonne.\""]], ["3", ["(Somebody's practicing the trombone. They stop. They wait for me to go.)", "(One very quiet \"parp\".)"]], ["4", ["\"I'm asleep.\"", "\"I'm STILL asleep.\""]]]
+	const DOORS := [["1", ["\"No, thank you! We've got towels!\"", "\"We've still got towels!\""]], ["2", ["\"Is that you, Paulette?\"", "\"...You don't sound like Paulette.\""]], ["3", ["(Somebody's practicing the trombone. They stop. They wait for me to go.)", "(One very quiet \"parp\".)"]], ["4", ["\"I'm asleep.\"", "\"I'm STILL asleep.\""]]]
 	const CARDS := ["\"Dear Mom. We got as far as Pudding Falls. The falls are nice. Dad says they're smaller than in the brochure. Dad's smaller than in the brochure.\" It was never SENT.", "\"Wish you were here. Then I could be there.\" That's not a postcard. That's a MATH problem.", "It's a picture of the motel. In the picture there's somebody in the window. They're holding this POSTCARD."]
 
 	static func inside(p: Place, x: int, z: int) -> void:
@@ -356,7 +356,7 @@ class Motel:
 # ================================================================ Doilies
 class Doilies:
 	const INFO := {"name": "Doilies", "sign": "DOILIES", "wide": 4.0, "who": "Mrs. Crimm", "hours": [7, 21, "\"BED. BREAKFAST. BOTH, IF YOU LIKE.\""], "stands": [6.6, 4.6, 0],
-		"back": {"d": 3, "at": 1, "name": "The stairs", "t": "GUESTS", "says": ["\"GUESTS.\" That's upstairs. There's a lot of LACE. It goes up into the dark.", "Somebody's walking about up there. In SLIPPERS. I can hear how clean it is."]},
+		"back": {"d": 3, "at": 1, "name": "The stairs", "t": "GUESTS", "says": ["\"GUESTS.\" That's upstairs. There's a lot of LACE. It goes up into the dark.", "Somebody's walking around up there. In SLIPPERS. I can hear how clean it is."]},
 		"wall": "e8d8e0", "brick": 9, "trim": "8a5a80", "floor": "8a6048", "paint": "e0d0d8", "paint_p": 8, "roof": "6a5068", "light": "ffe8d8",
 		"shut": "\"GUESTS ARE ASLEEP. SO IS EVERYBODY NICE.\" That was AIMED.", "poor": "You're $%d short, dear. I won't tell a soul. Except at bridge.",
 		"quiet": "", "verbs": {"et_tea": "Have some tea", "et_doily": "Count the doilies", "et_gbook": "Read the guest book"}}
@@ -366,7 +366,7 @@ class Doilies:
 		[["Norb", "What do you put UNDER a doily?"], ["Mrs. Crimm", "A table, dear. Or a smaller doily."]],
 		[["Mrs. Crimm", "Mr. Crimm used to say there were too many."], ["Norb", "What happened to MR. CRIMM?"], ["Mrs. Crimm", "He's in the garden, dear."], ["Norb", "..."], ["Mrs. Crimm", "He's doing the beans."]]]
 	const COUNTS := [214, 209, 214, 231, 198, 7]
-	const SAYS := ["%d. I did it with a finger on each one. That's the NUMBER.", "%d. There's five gone. Nobody's LEFT the room.", "%d. They're BACK. They've got doily written all over them.", "%d. I looked away for a SECOND. There's one on my hat.", "%d. I counted out loud. I think they could HEAR me.", "%d. There's %d. There's only... they're standing BEHIND each other. I need to sit down. There's one on the CHAIR."]
+	const SAYS := ["%d. I did it with a finger on each one. That's the NUMBER.", "%d. There's five gone. Nobody's LEFT the room.", "%d. They're BACK. They've got doily written all over them.", "%d. I looked away for a SECOND. She's got a needle in that apron.", "%d. I did it with a pencil this time. She offered me a SHARPENER.", "%d. There's %d. There's only... they're standing BEHIND each other. I need to sit down. There's one on the CHAIR."]
 
 	static func inside(p: Place, x: int, z: int) -> void:
 		p.put("et_tea", x + 6.6, z + 5.8, 0, {}, Eats.u("et_tea", "The tea table"))
@@ -381,7 +381,7 @@ class Doilies:
 		var g := s.g
 		match id:
 			"et_tea":
-				if await Eats.pick(g, ["Mrs. Crimm", "It's $2, dear. There's a cookie."], ["Have tea: $2"], "(His hands are too BIG for that cup)") < 0 or await Eats.short(s, "bb", 2): return true
+				if await Eats.pick(g, ["Mrs. Crimm", "It's $2, dear. There's a cookie with it."], ["Have tea: $2"], "(His hands are too BIG for that cup)") < 0 or await Eats.short(s, "bb", 2): return true
 				Eats.had(g, ["The cup's got a handle for one FINGER. I didn't know which one. I went with the middle, and she TUTTED.", "It's got milk in it, and it's in a cup, on a saucer, on a doily. It's a very well SUPPORTED drink.", "She asked if I was courting. I said, \"On the FORUM.\" She gave me another cookie."].pick_random(), "fizz")
 			"et_doily":
 				var i := (Eats.add("bb_n") - 1) % COUNTS.size()

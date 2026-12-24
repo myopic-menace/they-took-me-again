@@ -97,7 +97,7 @@ class Pizza:
 		if right:
 			Eats.had(g, "It tastes better when it's EVIDENCE.")
 			var n := Eats.add("pz_won")
-			if n == 5: g.ui.toast("Five lies", "Paulie's put his picture over the till. It says \"DON'T PLAY THIS MAN\".", Color("ff9a7a"))
+			if n == 5: g.ui.toast("Five lies", "Paulie's put his picture over the register. It says \"DON'T PLAY THIS MAN\".", Color("ff9a7a"))
 		G.save()
 
 	static func test(s: Story, bad: Callable) -> void:
@@ -112,22 +112,22 @@ class Pizza:
 class Coffee:
 	const INFO := {"name": "Grounds for Suspicion", "sign": "GROUNDS FOR SUSPICION", "wide": 8.0, "px": 0.33, "who": "Juniper", "hours": [6, 19, "\"YOUR NAME WILL BE CLOSE.\""], "stands": [5.6, 1.6, 0],
 		"wall": "5a4a40", "trim": "3a5a48", "floor": "8a6a4c", "paint": "c8b89a", "roof": "3a302c", "light": "ffe0b0",
-		"shut": "Shut. I can still smell it. It's coming through the WALLS. That's how they keep you awake at home.", "poor": "That's $%d short, sorry. I could do you a cup with your name on. Just the cup.",
+		"shut": "Shut. I can still smell it. It's coming through the WALLS. That's how they keep you awake at home.", "poor": "That's $%d short, sorry. I could give you a cup with your name on it. Just the cup.",
 		"quiet": "It's gone quiet. Everybody's had theirs. You can hear them, all down the street. Typing.",
 		"verbs": {"et_machine": "Order something", "et_cups": "Hand out the cups", "et_corkboard": "Read the board"}}
 	const HELLO := [["Juniper", "Hi! What can I get you, and what's the name?"], ["Norb", "I'm not giving you my NAME."], ["Juniper", "It's only for the cup."], ["Norb", "That's what they'd put it ON."], ["Juniper", "OK. I'll write \"Man\"."],
 		["Norb", "...That's very discreet. Thank you."], ["Juniper", "Order for DAN?"], ["Norb", "..."], ["Norb", "I'm Dan."]]
 	const TALK := [
-		[["Norb", "Do you get them wrong on PURPOSE?"], ["Juniper", "I used to be a court reporter. I got every word right for twelve years."], ["Norb", "And?"], ["Juniper", "And now I don't have to."]],
+		[["Norb", "Do you get them wrong on PURPOSE?"], ["Juniper", "I used to be a court reporter. I got every word right for sixteen years."], ["Norb", "And?"], ["Juniper", "And now I don't have to."]],
 		[["Juniper", "There's a man who's been on that laptop since we opened."], ["Norb", "What's he WRITING?"], ["Juniper", "It's a screenplay about a man in a coffee shop."], ["Norb", "How does it end?"], ["Juniper", "He's waiting to see."]],
 		[["Norb", "Is there any DECAF in here?"], ["Juniper", "Behind that door. It's under a sheet."], ["Norb", "Good. Keep it there."]],
-		[["Juniper", "Your mother came in. I wrote \"Mum\"."], ["Norb", "What did she say?"], ["Juniper", "She said, \"Close enough, dear,\" and she tipped."]]]
+		[["Juniper", "Your mother came in. I wrote \"Mob\"."], ["Norb", "What did she say?"], ["Juniper", "She said, \"Close enough, dear,\" and she tipped."]]]
 	const DRINKS := [["Black coffee", 2, "It's black, it's bitter, and it's been up all night. It's like drinking a MIRROR."], ["A very long one, with foam", 4, "It's mostly foam. It's a hat. It's a drink with a HAT on."], ["Hot chocolate, no questions", 3, "It's got a marshmallow in it. It's melting. It looks very calm ABOUT it."]]
 
 	static func inside(p: Place, x: int, z: int) -> void:
 		p.put("bar", x + 5.6, z + 2.8, 0, {"w": 3.2, "c": "3a5a48", "wood": 1, "till": 1})
 		p.put("et_machine", x + 3.2, z + 2.8, 0, {}, Eats.u("et_machine", "The machine"))
-		p.put("et_cups", x + 8.2, z + 2.8, 0, {}, Eats.u("et_cups", "Cups, with names on"))
+		p.put("et_cups", x + 8.2, z + 2.8, 0, {}, Eats.u("et_cups", "Cups, with names on them"))
 		p.put("cork", x + 0.1, z + 4.6, 90, {}, Eats.hung("et_corkboard", "The board"))
 		p.put("armchair", x + 1.6, z + 6.4, 60, {"c": "7a5a3a"})
 		p.put("table", x + 7.8, z + 5.8, 0, {"w": 1.0, "d": 0.8})
@@ -175,7 +175,7 @@ class Coffee:
 class Cones:
 	const INFO := {"name": "The Big Lick", "sign": "THE BIG LICK", "wide": 5.4, "who": "Flo", "hours": [11, 21, "\"ALL YEAR. YES, ALL YEAR.\""], "stands": [5.6, 1.6, 0],
 		"wall": "f0c8d8", "brick": 9, "trim": "3a8a9a", "floor": "f0ece4", "floor_p": 5, "paint": "c8e8e4", "roof": "7a5a6a", "light": "f8f4ff",
-		"shut": "Shut. Good. That stuff gets in your TEETH, and it LISTENS.", "poor": "You're $%d short, sweetheart. You've had ten free ones. I've been keeping count.",
+		"shut": "Shut. Good. They'll sell you ice cream in JANUARY, but not NOW. Somebody's got a SCHEDULE.", "poor": "You're $%d short, sweetheart. You've had ten free ones. I've been keeping count.",
 		"quiet": "Let them thaw a minute, sweetheart.",
 		"verbs": {"et_tubs": "Look at the flavors", "et_bell": "Ring the bell"}}
 	const HELLO := [["Flo", "Hello, sweetheart! Would you like to try one?"], ["Norb", "What does it COST?"], ["Flo", "To try? Nothing."], ["Norb", "Nothing's NOTHING."], ["Flo", "It's a tiny spoon, sweetheart."], ["Norb", "..."], ["Norb", "How many tiny spoons are there?"],
@@ -233,19 +233,19 @@ class Cones:
 # ================================================================ Loaf at First Sight
 class Bread:
 	const INFO := {"name": "Loaf at First Sight", "sign": "LOAF AT FIRST SIGHT", "wide": 7.4, "px": 0.33, "who": "Otto", "hours": [5, 15, "\"UNTIL IT IS GONE.\""], "stands": [6.6, 4.6, 0],
-		"back": {"d": 3, "at": 2, "name": "The kitchen door", "t": "SHH", "says": ["\"NO ENTRY. IT IS RISING.\" It smells WONDERFUL. I'm not going in. I'm just STANDING here.", "There's something breathing in there. Slowly. That's GERALD."]},
+		"back": {"d": 3, "at": 2, "name": "The kitchen door", "t": "SHH", "says": ["\"NO ENTRY. IT IS RISING.\" It smells WONDERFUL. I'm not going in. I'm just STANDING here.", "There's something breathing in there. Slowly. That's BERTRAM."]},
 		"wall": "d8b888", "trim": "6a4428", "floor": "c0a078", "paint": "f0e0c0", "roof": "6a5040", "light": "ffe4b8",
 		"shut": "It's all gone. He bakes it, and we eat it, and he does it AGAIN. Somebody should give that man a statue.", "poor": "It is $%d too little. I am sorry. The flour, it also has a family.",
 		"quiet": "It is resting. So am I.",
 		"verbs": {"et_loaves": "Look at the bread", "et_flour": "Look at the flour"}}
-	const HELLO := [["Otto", "Shh."], ["Norb", "What?"], ["Otto", "Gerald is rising."], ["Norb", "Who's GERALD?"], ["Otto", "He is the starter. For the sourdough. He is one hundred and nine."], ["Norb", "He's a HUNDRED AND NINE?"], ["Otto", "My great grandmother carried him over the sea in a hat."],
+	const HELLO := [["Otto", "Shh."], ["Norb", "What?"], ["Otto", "Bertram is rising."], ["Norb", "Who's BERTRAM?"], ["Otto", "He is the starter. For the sourdough. He is one hundred and nine."], ["Norb", "He's a HUNDRED AND NINE?"], ["Otto", "My great grandmother carried him over the sea in a hat."],
 		["Norb", "..."], ["Norb", "What KIND of hat?"]]
 	const TALK := [
-		[["Norb", "How's GERALD?"], ["Otto", "He doubled in the night."], ["Norb", "Is that good?"], ["Otto", "For bread, yes. For anything else, you call somebody."]],
+		[["Norb", "How's BERTRAM?"], ["Otto", "He doubled in the night."], ["Norb", "Is that good?"], ["Otto", "For bread, yes. For anything else, you call somebody."]],
 		[["Otto", "When I go on vacation, my sister comes to feed him."], ["Norb", "How long have you been on vacation?"], ["Otto", "One time. In 1998. He sulked. We had flat bread until May."]],
 		[["Norb", "Can I SEE him?"], ["Otto", "No."], ["Norb", "Can he see ME?"], ["Otto", "..."], ["Otto", "He knows when the door opens."]],
 		[["Otto", "You smell the bread, you feel at home. It is chemistry."], ["Norb", "It's a TRICK."], ["Otto", "Yes. It is a nice trick."], ["Norb", "...It's a VERY nice trick."]]]
-	const LOAVES := [["Sourdough", "That's a piece of Gerald. He's a hundred and nine, and he's CRUNCHY."], ["Rye", "It's heavy. It's a serious bread. You couldn't tell a joke near this BREAD."], ["A long one", "It's as long as my arm. I carried it like a sword. A child saluted me. I SALUTED BACK."], ["Cinnamon loaf", "It's got a spiral in it. All the way down. I followed it. I ate my way to the MIDDLE."], ["Rolls", "There's twelve. They were holding on to each other. I had to pull them APART. I said sorry."], ["Cornbread", "It isn't really bread. It isn't really cake. It's never had to CHOOSE. I envy it."], ["Yesterday's", "It's yesterday's. It's a dollar off. It's bread with EXPERIENCE."]]
+	const LOAVES := [["Sourdough", "That's a piece of Bertram. He's a hundred and nine, and he's CRUNCHY."], ["Rye", "It's heavy. It's a serious bread. You couldn't tell a joke near this BREAD."], ["A long one", "It's as long as my arm. I carried it like a sword. A child saluted me. I SALUTED BACK."], ["Cinnamon loaf", "It's got a spiral in it. All the way down. I followed it. I ate my way to the MIDDLE."], ["Rolls", "There's twelve. They were holding on to each other. I had to pull them APART. I said sorry."], ["Cornbread", "It isn't really bread. It isn't really cake. It's never had to CHOOSE. I envy it."], ["Yesterday's", "It's yesterday's. It's a dollar off. It's bread with EXPERIENCE."]]
 
 	static func inside(p: Place, x: int, z: int) -> void:
 		p.put("et_loaves", x + 8.0, z + 3.4, 0, {}, {})
@@ -309,7 +309,7 @@ class Noodles:
 		["Two people who aren't speaking", ["SHE KNOWS.", "They both got the same one. They both apologized. For DIFFERENT things."], ["PASS THE SOY SAUCE.", "He passed it. She said thank you. It took off from there."], ["ONE OF YOU HAS SOMETHING ON YOUR CHIN.", "They both did. They laughed so hard that I had to move table four."]],
 		["A boy with a spelling test", ["I BEFORE E.", "He got nine out of ten. The one he missed was \"weird\". That's hardly his fault."], ["YOU KNOW THIS.", "He did know it. He got ten. He's had it framed. The fortune, not the test."], ["SIT NEAR THE WINDOW.", "He saw a hawk. He got four out of ten. He says it was worth it."]],
 		["A man who's lost his keys", ["THEY'RE IN THE DOOR.", "They were in the DOOR. He thinks I'm a witch. He left a very big tip."], ["YOU DON'T NEED THEM.", "He walked home. He's walked every day since. He's lost ten pounds, and the car."], ["ASK THE DOG.", "He asked the dog. The dog looked at the couch. They were in the couch."]],
-		["The new librarian's helper", ["READ THE LAST PAGE FIRST.", "Ms. Quill found out. There were words. Quiet ones. They were worse."], ["SHH.", "He laughed out loud, in here, at a fortune that says \"SHH\". He's going to do well."], ["PAGE NINETY FOUR.", "He's looked at page ninety four of everything. He found eleven dollars."]],
+		["The new librarian's helper", ["READ THE LAST PAGE FIRST.", "Ms. Quill found out. There were words. Quiet ones. They were worse."], ["SHH.", "He laughed out loud, in here, at a fortune that says \"SHH\". He's going to do well."], ["PAGE NINETY FOUR.", "He's looked at page ninety four of everything. He found forty dollars."]],
 		["Somebody who hasn't smiled since March", ["LOOK UP.", "She did. There's a balloon stuck on my ceiling. It's been there since a party. She laughed till she had to lie down."], ["NOBODY'S LOOKING. GO ON.", "I wasn't looking. But I heard it."], ["YOUR EGG ROLL IS UPSIDE DOWN.", "She turned it over. She thought about it. Then she smiled. You can't tell, with egg rolls."]],
 		["A man who says he doesn't believe in these", ["YES YOU DO.", "He went white. He comes in every Thursday now. He says it's for the soup."], ["THAT'S ALL RIGHT.", "He folded it up, and he put it in his wallet. I saw him."], ["THIS ONE'S FOR THE MAN BEHIND YOU.", "He gave it to the man behind him. They're brothers. They'd lost touch in 1987."]]]
 
@@ -385,7 +385,7 @@ class Soda:
 	const MIXES := {
 		"01": ["The Traffic Light", "It's red, it's green. I stopped AND went."], "02": ["The Bow Tie", "It's a very well dressed drink. I sat up STRAIGHT for it."], "03": ["The Barn Door", "Cherry and root. It tastes like a farm with a SECRET."], "04": ["The Sunset", "It's the only one I like. It's in a GLASS, where I can keep an eye on it."], "05": ["The Mistake", "Cherry and celery. They're not SPEAKING. They're in the same glass, and they're not SPEAKING."],
 		"12": ["The Key", "Lime and vanilla. It's a pie. I've DRUNK a pie."], "13": ["The Swamp", "It's green and it's brown. Something moved. It was my own REFLECTION."], "14": ["The Citrus Dispute", "They both think they're in CHARGE."], "15": ["The Lawn", "I've had it mowed. In my MOUTH."],
-		"23": ["The Cloud In The Cellar", "It's soft at the top, and it's dark underneath. That's my HOUSE."], "24": ["The Ice Cream Van", "I can hear a little tune. It's in my HEAD. It's getting closer."], "25": ["The Waiting Room", "Vanilla and celery. It's very calm. Somebody'll be with me SHORTLY."],
+		"23": ["The Cloud In The Cellar", "It's soft at the top, and it's dark underneath. That's my HOUSE."], "24": ["The Ice Cream Truck", "I can hear a little tune. It's in my HEAD. It's getting closer."], "25": ["The Waiting Room", "Vanilla and celery. It's very calm. Somebody'll be with me SHORTLY."],
 		"34": ["The Rusty Nail", "That's gone right through my hat. I felt it WAVE on the way out."], "35": ["The Old Man", "It called me \"son\". It told me about a TRAIN."], "45": ["The Health Inspector", "It's orange, it's got celery in it, and I feel JUDGED."]}
 
 	static func inside(p: Place, x: int, z: int) -> void:
