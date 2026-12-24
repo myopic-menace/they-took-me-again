@@ -164,12 +164,12 @@ class Walk extends Mini:
 				next = randf_range(1.9, 3.4)
 				warn = LittleGames.by(1.1, 0.75)
 				line = randi() % 5
-		var rush := LittleGames.by(0.22, 0.4) if other > 0.0 else 0.0 # somebody else is looking at it
+		var rush := LittleGames.by(0.22, 0.36) if other > 0.0 else 0.0 # somebody else is looking at it
 		if look > 0.5:
 			wait = minf(wait + (0.44 - rush) * dt, 1.0)
 			ask = minf(ask + 0.05 * dt, from)
 		else:
-			wait -= (LittleGames.by(0.18, 0.31) + rush) * dt
+			wait -= (LittleGames.by(0.18, 0.29) + rush) * dt
 			ask -= (0.14 + 0.62 * (1.0 - wait)) * dt
 			far += dt / LittleGames.by(12.5, 9.5)
 		if ask <= 0.0:
