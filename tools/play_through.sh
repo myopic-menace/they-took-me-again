@@ -1,5 +1,6 @@
 #!/bin/bash
 # A robot plays the whole story, and every town case, start to finish. tools/play_through.sh [built game]
+# SHARD=2/6 plays only the second sixth of it, for several computers at once.
 set -uo pipefail
 cd "$(dirname "$0")/.."
 if [ -n "${1:-}" ]; then RUN=("$PWD/$1"); else RUN=(godot --path game); fi
@@ -48,6 +49,11 @@ rm -f build/robot-*
 for f in game/extras/*.gd; do # whatever has a test of its own
   grep -q "^static func robot" "$f" && f=$(basename "$f" .gd) && parts+=("$f --from=after --extra=$f")
 done
+if [ -n "${SHARD:-}" ]; then
+  mine=()
+  for i in "${!parts[@]}"; do [ $((i % ${SHARD#*/} + 1)) = "${SHARD%/*}" ] && mine+=("${parts[$i]}"); done
+  parts=("${mine[@]}")
+fi
 for q in "${parts[@]}"; do
   while [ "$(jobs -rp | wc -l)" -ge "$(nproc)" ]; do wait -n; done
   # shellcheck disable=SC2086
