@@ -108,6 +108,12 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 						"nw_books":
 							for k in 3: m.box(at + v(0, 0.06 + k * 0.12, 0), v(0.26, 0.1, 0.38), [Color("f0d040"), WHITE][k % 2])
 			m.box(v(0, 1.45, 0.2), v(1.0, 0.2, 0.03), Color("2a2a3a")).say(v(0, 1.45, 0.22), v(0, 0, 0), word, 0.15, WHITE)
+		"nw_plugboard": # everybody in town, and a hole for each
+			m.size = v(3.0, 2.0, 0.8)
+			m.box(v(0, 0.4, 0.05), v(3.0, 0.8, 0.8), WOOD, 1).box(v(0, 0.82, 0.2), v(3.1, 0.06, 0.6), WOOD.darkened(0.2), 1).box(v(0, 1.4, -0.2), v(3.0, 1.2, 0.3), Color("4a3a2e"), 1).box(v(0, 1.4, -0.04), v(2.8, 1.04, 0.02), BLACK)
+			for i in 40: m.ball(v(-1.26 + (i % 10) * 0.28, 1.76 - (i / 10) * 0.24, -0.02), v(0.035, 0.035, 0.02), GOLD if i % 7 else Color("ff8a5a"), 0, 0.0 if i % 7 else 1.4)
+			for i in 6: m.bar(v(-1.0 + i * 0.4, 0.86, 0.2), v(-1.0 + i * 0.4, 0.98, 0.2), 0.025, [RED, GOLD, WHITE][i % 3])
+			for q: Array in [[-0.98, 1.52, -0.14, 1.28], [0.14, 1.76, 0.98, 1.52]]: m.bar(v(q[0], q[1], 0.0), v((q[0] + q[2]) / 2, minf(q[1], q[3]) - 0.3, 0.14), 0.016, RED).bar(v((q[0] + q[2]) / 2, minf(q[1], q[3]) - 0.3, 0.14), v(q[2], q[3], 0.0), 0.016, RED)
 		"nw_window": # a shop window, with no shop
 			m.size = v(2.6, 2.4, 1.3)
 			m.box(v(0, 0.2, 0), v(2.6, 0.4, 1.3), Color("6a3a5a"), 1).box(v(0, 2.45, 0), v(2.7, 0.24, 1.4), Color("6a3a5a"), 1).box(v(0, 1.35, -0.6), v(2.5, 1.95, 0.08), Color("2a3458") if int(o.get("n", 1)) == 1 else Color("a8d0e8"))

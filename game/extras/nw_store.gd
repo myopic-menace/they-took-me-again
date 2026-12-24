@@ -43,7 +43,7 @@ func every(dt: float) -> void:
 	clear_for -= dt
 	if clear_for > 0.0 or fast: return
 	for q: Dictionary in dolls:
-		if q.i > turned + 1: continue # they wake up one at a time
+		if q.i > turned + 1 and twist != "sale": continue # they wake up one at a time
 		var n: Node3D = q.n
 		if not is_instance_valid(n) or watched(n):
 			q.path = PackedVector3Array()
@@ -114,6 +114,14 @@ func used(id: String) -> bool:
 		if got.has(id):
 			g.bark("It's turned. It's green. It's the only one here on MY side.")
 			return true
+		if twist == "order" and int(id.right(1)) != turned + 1:
+			got.clear()
+			turned = 0
+			Sound.play("ring")
+			clear_for = 0.0
+			_sign()
+			g.bark("It's RINGING! I've done them out of order! It's put them all BACK!")
+			return true
 		got[id] = true
 		turned += 1
 		Sound.play("key")
@@ -144,7 +152,7 @@ func _light() -> void:
 func _over() -> void:
 	g.ui.banner("", Color.WHITE)
 	if again:
-		await say([["Mr. Fabrice", "Did they behave?"], ["Norb", "One of them FIXED MY COLLAR."], ["Mr. Fabrice", "It needed fixing, dear."]])
+		await say([["Mr. Fabrice", "Did they behave?"], ["Norb", ["One of them FIXED MY COLLAR.", "They've got my other shoe.", "Style 4 held the door for me. I said thank you. I said it to a DOOR."][Workshop._next("nwstoreend", 3)]], ["Mr. Fabrice", "You're part of the staff, dear."]])
 		await Nights.finish("store", slips)
 		return
 	await say([["Mr. Fabrice", "Pins, dear. The long ones. By your elbow."], ["Norb", "...Here."], ["Mr. Fabrice", "Thank you. You're not Gerald."], ["Norb", "I'm Norbert. Who's GERALD?"], ["Mr. Fabrice", "He used to bring the pins."],
@@ -182,6 +190,10 @@ func _creep() -> void:
 
 func mime() -> void:
 	if hits == 0: await _creep()
+	if twist == "order":
+		await s.use("nw_k1")
+		await s.use("nw_k4")
+		if turned != 0: push_error("ROBOT FAILED the nights: any order would do")
 	for i in 5: await s.use("nw_k%d" % (i + 1))
 	await s.use("nw_windows")
 	await s.use("@Mr. Fabrice")

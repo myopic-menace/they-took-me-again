@@ -18,6 +18,23 @@ const RINGS := [
 	[3, "It's me again! I'm wet AGAIN!", "towel", "I don't know how it keeps happening. I'm not even WASHING."],
 	[5, "I ate the soap! I thought it was a MINT! I need another one, for the usual reason!", "soap", "It's not bad, is it? For a mint."]]
 
+const POOL := [
+	[1, "There's a draft! It's coming in where my HAIR was!", "pillow", "I'll wear it. I'll wear it like a hat."],
+	[2, "I've dropped a whole soda in a whole BED!", "towel", "It's very absorbent. So's the bed."],
+	[4, "I need to look somebody up! Somebody whose name I've FORGOTTEN!", "book", "I'll start at A. I've got till Sunday."],
+	[6, "Bro! I did a push up! I need something for my ELBOW!", "ice", "It was a big one, bro. It was ONE, but it was big."],
+	[7, "Nobody's here! And nobody's had any DINNER!", "snack", "Nobody says thanks. Leave it on the mat."],
+	[8, "I've got ink on me! It's a long story! It's on my BACK!", "soap", "It's coming off. The story isn't."],
+	[3, "I'm dry! I'm finally dry! And it's TOO dry! I need something to CRUNCH!", "snack", "Mmf. Crumbs. I'm going to need a shower."],
+	[5, "I'm building a fort! I'm FIFTY! I need a WALL!", "pillow", "You can come in. You need a password. It's \"fort\"."],
+	[1, "The tap's stuck on hot! My tea's fine! My FEET aren't!", "ice", "Ohhh. That's a foot again."],
+	[2, "There's a spider! He's on the ceiling! I need something HEAVY, with a lot of NAMES in it!", "book", "I couldn't do it. I'm reading to him."],
+	[4, "He's been at the garlic bread! He's still ASLEEP! I need to wash his FACE!", "soap", "He's smiling. He thinks it's the sea."],
+	[8, "I've made a cape! It's the curtains! I need something to do instead of CURTAINS!", "towel", "It covers most of it. Tell the parking lot I'm SORRY."],
+	[6, "Bro! I need to sit up taller on the stream! What've you got that's THICK?", "book", "I look like a LAMP, bro. I look like a tall lamp."],
+	[7, "It's too quiet in here! For the nobody! He'd like something that RUSTLES!", "snack", "He's rustling. He's very happy, wherever he isn't."]]
+
+var rings: Array = RINGS
 var open: Array = [] # {i, left}
 var rung := 0
 var served := 0
@@ -27,7 +44,19 @@ var last := false
 
 
 func began() -> void:
+	if again: _draw_lots()
 	await say([["Norb", "They ring. You go. How hard can it BE? It's a bell. Dogs do it."], ["Norb", "There's eleven bells. There's eight doors, and a linen closet, and an ice machine. I'm not saying ANYTHING. I'm just saying it LOUDLY."]] if not again else [["Mr. Hobb", "Evening, son. I'll do the ringing."], ["Norb", "Go easy on me."], ["Mr. Hobb", "I won't."]])
+
+
+## Ten of them, and nobody twice in a row.
+func _draw_lots() -> void:
+	var l := POOL.duplicate()
+	l.shuffle()
+	rings = []
+	while rings.size() < 10:
+		for q: Array in l:
+			if rings.size() >= 10: break
+			if q not in rings and (rings.is_empty() or rings[-1][0] != q[0]): rings.append(q)
 
 
 func every(dt: float) -> void:
@@ -38,21 +67,21 @@ func every(dt: float) -> void:
 			Sound.play("ding")
 			Sound.play("ding", -6.0, 1.3)
 		if q.left <= 0.0:
-			slip("Room %d has gone to bed. Angry." % RINGS[q.i][0])
+			slip("Room %d has gone to bed. Angry." % rings[q.i][0])
 			open.erase(q)
 			_count()
 			break
 	_sign()
 	if last: return
 	gap -= dt * (30.0 if fast else 1.0)
-	if gap > 0.0 or open.size() >= (1 if rung < 2 else 2 if rung < 8 else 3) or rung >= RINGS.size(): return
-	if open.any(func(q: Dictionary) -> bool: return RINGS[q.i][0] == RINGS[rung][0]): return
-	open.append({"i": rung, "left": by(75.0, 46.0)})
+	if gap > 0.0 or open.size() >= (1 if rung < 2 else 2 if rung < 8 else 3) + (1 if twist == "full" else 0) or rung >= rings.size(): return
+	if open.any(func(q: Dictionary) -> bool: return rings[q.i][0] == rings[rung][0]): return
+	open.append({"i": rung, "left": by(75.0, 46.0) * (1.35 if twist == "shy" else 1.0)})
 	rung += 1
-	gap = by(13.0, 8.0)
+	gap = by(13.0, 8.0) * (0.6 if twist == "full" else 1.0)
 	Sound.play("ding")
-	var q: Array = RINGS[rung - 1]
-	g.ui.toast("Room %d" % q[0], "\"%s\"" % q[1], UI.AMBER)
+	var q: Array = rings[rung - 1]
+	g.ui.toast("Room %d" % q[0], "\"%s\"" % q[1] if twist != "shy" else "It's just ringing. They haven't said what for.", UI.AMBER)
 	if rung in [4, 8] and not again: _eleven.call_deferred()
 
 
@@ -65,13 +94,13 @@ func _eleven() -> void:
 
 func _count() -> void:
 	served += 1
-	hours(served / float(RINGS.size()))
-	if served == RINGS.size(): _end.call_deferred()
+	hours(served / float(rings.size()))
+	if served == rings.size(): _end.call_deferred()
 
 
 func _sign() -> void:
 	if last: return
-	var l := open.map(func(q: Dictionary) -> String: return "ROOM %d (%d)  \"%s\"" % [RINGS[q.i][0], ceili(q.left), RINGS[q.i][1]])
+	var l := open.map(func(q: Dictionary) -> String: return "ROOM %d (%d)  \"%s\"" % [rings[q.i][0], ceili(q.left), rings[q.i][1] if twist != "shy" or q.has("said") else "?"])
 	if hand != "": l.append("I've got %s." % GOODS[hand])
 	g.ui.banner("\n".join(PackedStringArray(l)), Color("ff8a6a") if open.any(func(q: Dictionary) -> bool: return q.left < 12.0) else UI.AMBER)
 
@@ -85,7 +114,7 @@ func word(id: String) -> String:
 
 
 func next(id: String) -> bool:
-	return id == "nw_r11" and last or id.begins_with("nw_r") and open.any(func(q: Dictionary) -> bool: return hand == RINGS[q.i][2] and id == "nw_r%d" % RINGS[q.i][0])
+	return id == "nw_r11" and last or id.begins_with("nw_r") and open.any(func(q: Dictionary) -> bool: return hand == rings[q.i][2] and id == "nw_r%d" % rings[q.i][0])
 
 
 func used(id: String) -> bool:
@@ -94,7 +123,7 @@ func used(id: String) -> bool:
 		Sound.play("item")
 		return true
 	if id == "nw_bells":
-		g.bark("It's ELEVEN. It won't stop. It's coming from the far end. There's nothing up there but WALLPAPER." if last else "Nobody. That's worse. That means they're THINKING." if open.is_empty() else "It's room %d. It's still swinging." % RINGS[open[0].i][0])
+		g.bark("It's ELEVEN. It won't stop. It's coming from the far end. There's nothing up there but WALLPAPER." if last else "Nobody. That's worse. That means they're THINKING." if open.is_empty() else "It's room %d. It's still swinging." % rings[open[0].i][0])
 		return true
 	if id == "@Mr. Hobb" and last:
 		await _hobb()
@@ -106,10 +135,12 @@ func used(id: String) -> bool:
 		else: await _wall()
 		return true
 	for q: Dictionary in open:
-		var r: Array = RINGS[q.i]
+		var r: Array = rings[q.i]
 		if r[0] != n: continue
 		var door: Node3D = g.place.things[id].node
-		if hand == "": g.ui.bark(door, r[1], Color("e8d8b8"), 2.2)
+		if hand == "":
+			q["said"] = true
+			g.ui.bark(door, r[1], Color("e8d8b8"), 2.2)
 		elif hand != r[2]:
 			q.left = maxf(1.0, q.left - by(4.0, 8.0))
 			g.ui.bark(door, ["What would I do with THAT?", "No! But I'll think about it!", "That's the OPPOSITE of what I said!"][randi() % 3], Color("ffb0a0"), 2.2)
@@ -173,7 +204,7 @@ func mime() -> void:
 		await s.use("nw_r11")
 		await s.use("@Mr. Hobb")
 	elif not open.is_empty():
-		var q: Array = RINGS[open[0].i]
+		var q: Array = rings[open[0].i]
 		if open[0].i == 5 and slips == 0: # he's too slow, once
 			open[0].left = 0.01
 			return

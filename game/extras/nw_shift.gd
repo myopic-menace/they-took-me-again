@@ -5,6 +5,7 @@ extends RefCounted
 var g: Game
 var s: Story
 var again := false # he's worked this one before
+var twist := "" # what's different tonight. Never the first time (Nights.TWISTS)
 var fast := false # the robot's working it
 var slips := 0
 var done := 0.0 # how far through the night he is, 0 to 1

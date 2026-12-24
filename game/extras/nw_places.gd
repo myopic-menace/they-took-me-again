@@ -21,6 +21,7 @@ static func place(which: String, p: Place) -> void:
 		"nw_store": store(p)
 		"nw_farm": farm(p)
 		"nw_inn": inn(p)
+		"nw_phone": phone(p)
 
 
 static func clock(p: Place, x: float, z: float, more := {}) -> void:
@@ -228,3 +229,32 @@ static func inn(p: Place) -> void:
 	light(p, 35.0, 14.4, "c8e0ff", 0.8, 5.0)
 	light(p, 36.4, 6.4, "ffd8a0", 0.8, 4.0)
 	p.spots = {"in": Vector3(4.6, 0, 6.9), "landing": Vector3(14.0, 0, 10.5)}
+
+
+# ================================================================ the telephone exchange, and what's up the stairs
+static func phone(p: Place) -> void:
+	p.size_up("nw_phone", 26, 16, Color("0c0b10"), 0)
+	p.sky = false
+	p.tint = Color("9088a0")
+	p.glow = 0.45
+	p.tune = "night"
+	p.house("ex", 2, 2, 22, 11, {"roof": "none", "c": "1a1620", "p": 0})
+	p.room("ex", "The exchange", 2, 4, 12, 9, Color("6a5a4a"), 1, Color("7a8a80"), 17)
+	p.room("ex", "The time", 14, 4, 8, 7, Color("5a4a7a"), 4, Color("a898c8"), 8)
+	p.door(14, 8, 1, {"id": "nw_stairs", "name": "A door marked THE TIME", "c": "5a4a8a", "lock": "Shut."})
+	p.put("nw_plugboard", 7.4, 4.5, 0, {}, u("nw_plugs", "The switchboard", "", {"reach": 2.0}))
+	p.put("chair", 7.4, 6.0, 180, {}, {"free": true})
+	clock(p, 3.6, 4.08)
+	p.put("notice", 11.4, 4.08, 0, {"t": "PLEASE HOLD.\nHOLD WHAT?\nTHE LINE.", "w": 1.1, "h": 0.7, "px": 0.13}, u("nw_note", "A note from the last girl", "\"LISTEN TO WHO THEY WANT. PUT THE PLUG IN. DON'T LISTEN AFTER THAT. (YOU'LL LISTEN AFTER THAT.)\"", {"free": true, "reach": 2.0}))
+	p.put("coatrack", 13.2, 5.0, 0)
+	p.put("filing", 2.8, 8.4, 90, {}, u("nw_file", "Everybody's number", "There's one card for each phone in town. Mine says \"RINGS HIMSELF\"."))
+	p.put("bench", 9.6, 12.2, 180)
+	p.put("plant", 13.0, 12.2)
+	p.put("drinker", 2.6, 11.0, 90)
+	p.put("desk", 18.0, 5.8, 0, {}, u("nw_mic", "Her desk", "One microphone. One clock. One cushion, and it's given up."))
+	p.put("clock", 18.0, 4.08, 0, {}, {"free": true, "y": 0.4})
+	p.put("plant", 21.2, 10.2)
+	p.put("lamp", 15.0, 4.8)
+	light(p, 7.4, 7.6, "ffe8c0", 0.9, 7.0)
+	light(p, 18.0, 8.0, "d8c8ff", 0.9, 6.0)
+	p.spots = {"in": Vector3(5.0, 0, 6.4), "time": Vector3(16.0, 0, 8.6)}
