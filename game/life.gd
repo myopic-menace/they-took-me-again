@@ -294,7 +294,8 @@ func _carry(p: Person, what: String) -> void:
 # ---------------------------------------------------------------- talking
 
 func chat(who: String) -> void:
-	var p: Person = place.folk[who]
+	var p: Person = g.place.folk.get(who) # a mission may have put them there itself, with nobody else out
+	if p == null: return
 	var l: Array = TALKS[who]
 	var n := int(G.looked.get("w_" + who, 0))
 	G.looked["w_" + who] = n + 1
