@@ -4,6 +4,11 @@ extends RefCounted
 ## bit. No spoilers: a thing he hasn't come across yet only says where to start looking, not what it is.
 ## A file in extras/ adds its own lines with `static func left() -> Array`. Each is [what it's called, how many he's got, out of how many, what to say about it, where to start if he's got none].
 
+const FACTS := ["A list's never finished. Somebody just runs out of PAPER.", "A hundred percent of anything's suspicious. Ninety eight, I'd BELIEVE.",
+	"There's a word for the last sock in the drawer. The word's EVIDENCE.", "Stamp collecting has a Latin name. So does everything they'd rather you didn't look into.",
+	"You always find it in the last place you look. So I look there FIRST."]
+
+
 ## Everything there is to count.
 static func all() -> Array:
 	var s: Story = Game.me.story

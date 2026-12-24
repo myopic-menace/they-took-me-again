@@ -15,7 +15,7 @@ const BOXES := ["mint", "blade", "debate", "realm", "errands", "forum", "letters
 const SOME := {"concon": ["best", "book"], "littletown": ["best"], "swapmeet": ["best", "shelf"], "weekender": ["best", "cups"],
 	"derby": ["best", "firsts", "wins"], "murder": ["best", "whole"], "midnight": ["best", "front", "got"], "quiznight": ["best", "wins"], "lockedroom": ["best"], "mime": ["best"]}
 ## But not what's timed by the old game's clock.
-const LEFT := {"lair": ["cleaned", "post"], "snacks": ["on", "until", "rest"], "forum": ["tired", "tired_at"], "shop": ["can", "lots_at"], "badges": ["run"], "nights": ["hour"], "comics": ["until"]}
+const LEFT := {"lair": ["cleaned", "post"], "snacks": ["on", "until", "rest"], "forum": ["tired", "tired_at"], "shop": ["can", "lots_at"], "badges": ["run"], "nights": ["hour"], "comics": ["until", "s_until"]}
 
 ## A case that isn't how he remembers it. `clue` is which stop says something else, and what. `post` is the front page.
 const MIXED := {
@@ -438,7 +438,7 @@ static func robot(g: Game) -> void:
 	G.extra["concon"] = {"best": {"panel": 0.9}, "open": true, "wins": 3}
 	G.extra["pace"] = {"new": true, "told": {"shop": 1, "ch7": 1}}
 	G.extra["purse"] = {"cash": 40, "earned": 90}
-	G.extra["comics"] = {"own": {"cap1": 1}, "until": 90000.0}
+	G.extra["comics"] = {"own": {"cap1": 1}, "until": 90000.0, "s_until": 90000.0}
 	G.extra["derby"] = {"open": true, "firsts": 3}
 	G.save()
 	var was := G.saved()
