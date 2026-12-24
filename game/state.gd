@@ -68,6 +68,7 @@ var looked := {}
 var looks := {"hat": "fedora", "pants": ""}
 var place := "basement"
 var hour := 14.0
+var stood: Array = [] # where he was standing, and which way he faced: [place, step, x, z, degrees]
 var fizz := 1.0
 var nerve := 1.0
 var sun := 0.0
@@ -122,10 +123,12 @@ func wipe() -> void:
 	choices = {}
 
 
-const KEPT := ["step", "step_id", "flags", "items", "clues", "thoughts", "photos", "looked", "looks", "place", "hour", "fizz", "nerve", "sun", "clean", "cred", "seconds", "cases", "follow", "points", "owned", "listeners", "hero", "finds", "traits", "skills", "petty", "daily", "extra", "choices"]
+const KEPT := ["step", "step_id", "flags", "items", "clues", "thoughts", "photos", "looked", "looks", "place", "hour", "stood", "fizz", "nerve", "sun", "clean", "cred", "seconds", "cases", "follow", "points", "owned", "listeners", "hero", "finds", "traits", "skills", "petty", "daily", "extra", "choices"]
 
 
 func save() -> void:
+	var at: Array = Game.me.standing() if Game.me and special == "" else []
+	if not at.is_empty(): stood = at # in the middle of something, the last place he stood will do
 	var d := {}
 	for k: String in KEPT:
 		d[k] = get(k)

@@ -159,6 +159,29 @@ func come_back() -> void:
 	G.flags.erase("resume")
 
 
+## In the open parts of the story, "right where you left it" is exactly that: the same spot, at the same hour, with nothing
+## said twice.
+const SETS_UP := ["pie", "photos", "lecture", "cf_ask", "circle"] # how these begin has to happen again
+const ONLY_TALK := ["parts", "pants", "cows_look", "card", "busride", "bp_home", "arrive", "after"] # and these have said it
+
+
+func _where_he_was() -> void:
+	var was := G.stood
+	if G.special != "" or was.size() < 5 or was[0] != G.place or was[1] != now.id or now.get("hero", "Norb") != "Norb" or now.has("no_cases") or now.has("grounded") or not _open_at(G.place): return
+	if now.has("run") and now.id not in SETS_UP + ONLY_TALK: return # from the top, then
+	now = now.duplicate()
+	for k: String in ["title", "spot", "hour"]: now.erase(k)
+	if now.id in ONLY_TALK: now.erase("run")
+	now.here = G.place # he may be off somewhere else, on a case
+	now.back = Vector3(was[2], 0, was[3])
+	now.turn = float(was[4])
+
+
+## Places where he can follow a case.
+func _open_at(which: String) -> bool:
+	return which in ["pudding", "basement", "farm", "east", "home", "zib", "moon", "mall", "hill", "lake", "under", "fair", "school"] or Extras.table("PLACES").get(which, {}).get("cases", false)
+
+
 func _enter(fresh := false) -> void:
 	_busy_enter = true
 	_leaving = false
@@ -187,6 +210,7 @@ func _enter(fresh := false) -> void:
 		now.place = home
 		now.spot = str(G.flags.get("resume_spot", "gulp")) if home == "pudding" else _door_of(home)
 		G.flags.erase("resume_spot")
+	if fresh: _where_he_was()
 	G.hero = now.get("hero", "Norb")
 	var s := now
 	if s.id == "wake":
@@ -203,7 +227,7 @@ func _enter(fresh := false) -> void:
 	elif fresh:
 		g.set_hour(G.hour, true)
 	if fresh and not s.has("spot"):
-		await g.go(s.place, s.get("back", _door_of(s.place)))
+		await g.go(s.get("here", s.place), s.get("back", _door_of(s.place)), s.get("turn", 45.0))
 		g.ui.fade(0.0, 0.5)
 	elif s.has("spot"):
 		await g.go(s.place, s.spot, s.get("turn", 45.0))
@@ -511,7 +535,7 @@ func cases_open() -> bool:
 
 ## The case that wants this thing looked at next: the one he is following first, then any.
 func case_at(id: String) -> String:
-	if not cases_open() or G.place not in ["pudding", "basement", "farm", "east", "home", "zib", "moon", "mall", "hill", "lake", "under", "fair", "school"] and not Extras.table("PLACES").get(G.place, {}).get("cases", false):
+	if not cases_open() or not _open_at(G.place):
 		return ""
 	if Petty.on() and G.follow == "petty" and Petty.wants(id): return "petty"
 	return _wanted().get(id, "petty" if Petty.on() and Petty.wants(id) else "")
@@ -1032,18 +1056,23 @@ func case_trip() -> Array:
 	if to == "" or now.has("arrive"):
 		return []
 	var n := Cases.next(G.follow)
-	var there: String = (n.at as String).get_slice(":", 0) if ":" in n.at else n.get("place", "pudding")
+	return trip_to((n.at as String).get_slice(":", 0) if ":" in n.at else n.get("place", "pudding"), n.at)
+
+
+## The same, to anything in another place: [the place, the thing], or nothing if he'd have to find his own way.
+func trip_to(there: String, at: String) -> Array:
 	if there == G.place or not G.did("been_" + there):
 		return []
+	var to := _way(there, at)
 	var from := G.place
 	for i in 7: # every door on the way has to be one that's only a door
 		if to == "" or now.get("on", {}).has(to): break
 		G.place = GATES.get(to, there if there in ["pudding", "east", "mall", "hill", "lake", "fair", "school"] else "pudding")
 		if G.place == there: break
-		to = _way(there, n.at)
+		to = _way(there, at)
 	var ok := G.place == there
 	G.place = from
-	return [there, (n.at as String).get_slice(":", (n.at as String).count(":"))] if ok else []
+	return [there, at.get_slice(":", at.count(":"))] if ok else []
 
 
 func target(a := goal_id()) -> Variant:

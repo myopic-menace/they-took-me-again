@@ -152,13 +152,30 @@ func _ready() -> void:
 	elif robot:
 		G.wipe()
 		begin.call_deferred()
-	else:
+	elif DisplayServer.get_name() == "headless" or get_parent() != get_tree().root: # tests
 		title.call_deferred()
+	else:
+		studio.call_deferred()
 
 
 # ================================================================ title and menus
 
-func title() -> void:
+## Who made it, five seconds long, every time the game is started. The title is ready behind it before it begins, so nothing
+## stutters when it comes into focus. The files in studio/ are the same in all the games: don't change them here.
+func studio() -> void:
+	title(false)
+	ui.black.color.a = 0.0
+	var page := _title
+	page.process_mode = Node.PROCESS_MODE_DISABLED # a stick held down, or a mouse, would move about in it
+	var intro: CanvasLayer = load("res://studio/intro.gd").new()
+	intro.volume_db = Sound._db(Settings.sound)
+	intro.opening.connect(Sound.music.bind("title"))
+	add_child(intro)
+	await intro.done
+	page.process_mode = Node.PROCESS_MODE_INHERIT
+
+
+func title(shown := true) -> void:
 	playing = false
 	busy = 0
 	get_tree().paused = false
@@ -185,13 +202,13 @@ func title() -> void:
 	stage.want_zoom = 17.0
 	stage.zoom = 17.0
 	stage.focus = Vector3(18, 0, 30)
-	Sound.music("title")
+	if shown: Sound.music("title")
 	_hover(Vector3(15.5, 7.2, 27.5))
 	story.tell("")
 	Saves.move_in()
 	_title = TitlePage.new({"rows": _rows(), "left": true, "shade": 0.0})
 	ui.over.add_child(_title)
-	ui.fade(0.0, 1.0)
+	if shown: ui.fade(0.0, 1.0)
 
 
 func _rows() -> Array:
@@ -342,6 +359,12 @@ func _from_title() -> void:
 	begin()
 
 
+## Where he is, if he's free to go anywhere: what a save comes back to.
+func standing() -> Array:
+	if not playing or busy > 0 or norb == null or place == null or place.key != G.place or story._busy_enter: return []
+	return [G.place, G.step_id, norb.position.x, norb.position.z, rad_to_deg(norb.rotation.y)]
+
+
 func begin() -> void:
 	playing = true
 	busy = 0
@@ -377,6 +400,7 @@ func pause(why := "") -> void:
 	Settings.save()
 	var rows: Array = [["Back to it", back], ["Settings", func() -> void: settings()], ["What was said", func() -> void: ui.over.add_child(_awake(Said.new({"back": _shut})))]]
 	if G.did("files") and G.special == "" and G.hero == "Norb": rows.insert(rows.size() - 1, ["What's left to find", func() -> void: ui.over.add_child(_awake(Left.Page.new({"back": _shut})))])
+	if Dossier.on(): rows.insert(rows.size() - 1, ["The dossier", func() -> void: ui.over.add_child(_awake(Dossier.Page.new({"back": _shut})))])
 	if Recall.open(self): rows.insert(2, ["Where was I?", func() -> void: ui.over.add_child(_awake(Recall.Page.new({"back": _shut})))])
 	if game_on and not game_on.ended and not is_page(game_on):
 		var m_ := game_on
@@ -561,6 +585,7 @@ func wait(s: float) -> void:
 
 func say(who: String, text: String, alias := "") -> void:
 	ui.say(who, text, alias)
+	Dossier.heard(who)
 	ui.face.material = stage.faces if stage.ink > 0.0 else null
 	if who == "Goose": Flock.call_out(text)
 	var p: Person = norb if who == G.hero else (place.folk.get(who) if place else null)
@@ -646,7 +671,6 @@ func _stuck(m: Mini, secs := 75.0) -> void:
 	tw.tween_callback(p.queue_free)
 
 
-## The Board and the case files, two sides of one folder.
 ## Quit, tidily: everything goes first, then the program. Quitting mid sentence used to crash it on the way out.
 static func leave(code := 0) -> void:
 	var tree: SceneTree = Engine.get_main_loop()
@@ -662,16 +686,23 @@ static func leave(code := 0) -> void:
 	tree.quit(code)
 
 
+## The case files, the dossier, and The Board: three pages of one folder.
 func papers(which: String) -> void:
 	while true:
-		var m: Mini = Mini.Board.new() if which == "board" else Petty.Book.new() if which == "book" else Secrets.Book.new() if which == "secrets" else Cases.Files.new()
+		var m: Mini = Mini.Board.new() if which == "board" else Petty.Book.new() if which == "book" else Secrets.Book.new() if which == "secrets" else Dossier.Page.new() if which == "people" else Cases.Files.new()
 		await play(m)
+		if m is Dossier.Page and not m.way.is_empty():
+			await Dossier.visit(m.way)
+			return
 		if m is Cases.Files and m.again != "":
 			await story.again(m.again)
 			return
 		if not m.flip:
 			return
-		which = "board" if which == "files" else "files"
+		if which in ["book", "secrets"]: which = "files"
+		else:
+			var all := ["files", "people", "board"].filter(func(k: String) -> bool: return G.did("files") if k == "files" else k == "board" or Dossier.on())
+			which = all[posmod(all.find(which) + m.leaf, all.size())]
 
 
 ## Skipping the walk is for when he's only walking: not on a mission, and not with somebody after him.
@@ -1130,12 +1161,13 @@ func _lecture(dt: float) -> void:
 # ================================================================ every frame
 
 var _damp := 0.0
+var _kept := 0.0 # since the last time it saved by itself
 var _medal := 0.0 # since he last looked in the mirror
 
 
 func _process(dt: float) -> void:
 	if absf(hour - _light_to) > 0.01:
-		hour = move_toward(hour, _light_to, dt * 1.6)
+		hour = move_toward(hour, _light_to, dt * 1.6) if ui.black.color.a < 0.99 else _light_to # nobody sees the hands go round in the dark
 	stage.light(hour)
 	if not playing or norb == null or place == null:
 		return
@@ -1156,6 +1188,10 @@ func _process(dt: float) -> void:
 	if busy == 0 and G.hero == "Norb" and G.special == "":
 		Extras.tick(self, dt)
 		Pace.tick(self, dt)
+	_kept += dt
+	if _kept > 60.0 and busy == 0 and G.special == "" and not story._busy_enter: # in case the lights go out
+		_kept = 0.0
+		G.save()
 	_medal += dt
 	if _medal > 7.0 and busy == 0 and G.special == "":
 		_medal = 0.0
@@ -1186,6 +1222,9 @@ func _process(dt: float) -> void:
 	ui.clock.text = "%d:%02d %s" % [(hh + 11) % 12 + 1, int(fmod(hour, 1.0) * 60), "AM" if hh < 12 else "PM"] if place.sky and place.key not in ["home", "hill", "lake", "fair"] or place.key == "basement" else {"home": "HALF PAST GOO", "moon": "STILL THURSDAY", "mall": "ALWAYS NOON", "hill": "LATE", "lake": "BUG O'CLOCK", "fair": "TENDER O'CLOCK", "office": "OFFICE HOURS", "plant": "TOUR TIME", "airport": "NOW BOARDING", "sim": "12:00 12:00", "noir": "8:14, STILL", "lint": "LAUNDRY DAY", "dream": "ZZZ O'CLOCK", "school": "PAST THE BELL", "under": "3:33 AM", "zib": "HALF PAST GOO", "con": "HUMAN O'CLOCK"}.get(place.key, Extras.table("PLACES").get(place.key, {}).get("clock", "??:??"))
 	if busy == 0 and ui.over.get_child_count() == 0:
 		var bits := PackedStringArray()
+		if G.hero == "Norb" and not G.did("files"): # the first minutes
+			bits.append("%s walk" % Controls.key("move"))
+			bits.append("%s use" % Controls.key("use"))
 		bits.append("%s run" % Controls.key("run"))
 		bits.append("%s sneak" % Controls.key("sneak"))
 		bits.append(("%s honk" if G.hero == "Goose" else "%s explain things") % Controls.key("lecture"))
