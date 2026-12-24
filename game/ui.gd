@@ -357,7 +357,8 @@ func _set_face(who: String) -> void:
 		_face_person = Person.make(who, l)
 		_face_root.add_child(_face_person)
 		var y: float = (1.62 if not _face_person.alien else 1.34) * _face_person.tall
-		cam.size = 0.62 if not _face_person.alien else 0.86
+		cam.size = (0.62 if not _face_person.alien else 0.86) * maxf(1.0, _face_person.tall) # the tall ones have got eyes up there too
+		if int(l.get("eyes", 0)) > 2: y += 0.05 * _face_person.tall
 		if l.has("cube"):
 			cam.size = 1.7 * _face_person.tall
 			y = 0.85 * _face_person.tall
@@ -917,4 +918,7 @@ func _point(at: Vector3, col: Color) -> void:
 func banner(text: String, c: Color) -> void:
 	if warning.text != text:
 		warning.text = text
+		var px := 30
+		while px > 22 and goal_box.visible and Kit.ui.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > 460.0: px -= 1 # beside the box, and not over it
+		warning.add_theme_font_size_override("font_size", px)
 		warning.add_theme_color_override("font_color", c)
