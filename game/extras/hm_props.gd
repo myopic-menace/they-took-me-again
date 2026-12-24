@@ -95,6 +95,11 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.size = v(0, 0, 0)
 			m.box(v(0, 1.5, 0), v(1.5, 1.0, 0.04), WHITE).say(v(0, 1.88, 0.025), v(0, 0, 0), "THE WATCH", 0.14, BLACK)
 			m.say(v(-0.05, 1.42, 0.025), v(0, 0, 0), "MON  DALE\nTUE  A PETERSON\nWED  Q.\nTHU  DUCHESS\nFRI  (RUNNING LATE)\nSAT  HIS MOM\nSUN  ...", 0.085, Color("2a3a6a"))
+		"hm_nook": m.size = v(0, 0, 0)
+		"hm_keys": # six hooks
+			m.size = v(0, 0, 0)
+			m.box(v(0, 1.5, 0.02), v(0.9, 0.5, 0.04), WOOD, 1).say(v(0, 1.68, 0.045), v(0, 0, 0), "WHO'S OUT", 0.1, WHITE)
+			for i in 6: m.ball(v(-0.36 + i * 0.145, 1.56, 0.06), v(0.018, 0.018, 0.025), Color("d8a840")).bar(v(-0.36 + i * 0.145, 1.55, 0.07), v(-0.36 + i * 0.145, 1.42, 0.07), 0.012, STEEL).box(v(-0.36 + i * 0.145, 1.35, 0.07), v(0.08, 0.1, 0.01), [Color("8ab8d8"), Color("d8c08a"), Color("b8a0d0"), Color("8ad0b8"), Color("e8a070"), Color("e8d070")][i])
 		"hm_flap":
 			m.size = v(0, 0, 0)
 			m.box(v(0, 0.32, 0.02), v(0.5, 0.56, 0.05), Color("2a5a50")).box(v(0, 0.3, 0.05), v(0.4, 0.46, 0.02), Color("c8d8d0")).box(v(0, 0.52, 0.06), v(0.42, 0.03, 0.03), STEEL)
