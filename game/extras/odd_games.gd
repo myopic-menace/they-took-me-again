@@ -159,14 +159,14 @@ class Couch extends Mini:
 
 	func _knock(hit: int) -> void:
 		knocks += 1
-		said = OW.pick_random()
+		said = Fresh.of(OW)
 		if hit > 0:
 			var what: String = plan["in"][hit - 1][0]
 			if what == "vase":
 				broke.append(hit - 1)
 				bits[hit - 1].hide()
 				knocks += 1
-				said = ["That was a vase. It's a PUZZLE now.", "It was like that. It was like that when we GOT here.", "That one was the ugly one. I'm nearly sure."].pick_random()
+				said = Fresh.of(["That was a vase. It's a PUZZLE now.", "It was like that. It was like that when we GOT here.", "That one was the ugly one. I'm nearly sure."])
 				Sound.play("slam", -4.0)
 			elif what == "cat": said = "The cat isn't moving. The cat's NEVER going to move."
 		said_t = 3.0
@@ -533,7 +533,7 @@ class Wash extends Mini:
 			wet = 2.6
 			cross = 0.0
 			tank = maxf(0.0, tank - 0.06)
-			said = ["HEY! I'm having a BATH in here! ...Oh.", "I'd just hung that WASHING.", "Is it raining? It's raining SIDEWAYS.", "My SOUP! ...There's more of it now."].pick_random()
+			said = Fresh.of(["HEY! I'm having a BATH in here! ...Oh.", "I'd just hung that WASHING.", "Is it raining? It's raining SIDEWAYS.", "My SOUP! ...There's more of it now."])
 			said_t = 3.0
 			Sound.play("splash")
 

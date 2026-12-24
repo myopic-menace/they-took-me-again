@@ -268,7 +268,7 @@ func _cans(dt: float) -> void:
 		Sound.play("clunk")
 		Sound.play("bonk")
 		g.stage.shake = 0.1
-		g.ui.bark(g.place.folk["Regular Steve"], ["IS IT MORNING. I AM READY TO CONFESS.", "WHO GOES THERE. IS IT ME.", "I HEARD A CAN. I HAVE A LOT TO SAY ABOUT CANS."].pick_random())
+		g.ui.bark(g.place.folk["Regular Steve"], Fresh.of(["IS IT MORNING. I AM READY TO CONFESS.", "WHO GOES THERE. IS IT ME.", "I HEARD A CAN. I HAVE A LOT TO SAY ABOUT CANS."]))
 		_again()
 
 
@@ -284,7 +284,7 @@ func _parrot(dt: float) -> void:
 	if bother <= 0.0 and not (odd and odd.id == "honest"): # he's promised
 		bother = randf_range(6.0, 9.0)
 		Sound.play("chitter", -10.0)
-		g.ui.bark(d, LIES.pick_random(), Color("a8e08a"), 2.1)
+		g.ui.bark(d, Fresh.of(LIES), Color("a8e08a"), 2.1)
 
 
 func _dog(dt: float) -> void:
@@ -314,7 +314,7 @@ func _after_him(who: String, rest: Vector3, dt: float) -> void:
 	if hand != "" and busy_dog <= 0.0 and d.position.distance_to(g.norb.position) < 0.8:
 		if who == "Baron": g.bark("That was the OTHER one. He's got %s. He's very well BEHAVED about it." % hand)
 		else:
-			var _said: String = ["She's got %s! She's got it, and she's under the COUCH!", "HEY! That's not... give me %s! It's just GOING! Across the ROOM!", "%s's gone out of my hand. It's gone round the corner. It's got a WAG."].pick_random() % hand
+			var _said: String = Fresh.of(["She's got %s! She's got it, and she's under the COUCH!", "HEY! That's not... give me %s! It's just GOING! Across the ROOM!", "%s's gone out of my hand. It's gone round the corner. It's got a WAG."]) % hand
 			g.bark(_said.left(1).to_upper() + _said.substr(1))
 		hand = ""
 		busy_dog = by(9.0, 6.0)
@@ -403,7 +403,7 @@ func used(id: String) -> bool:
 			if q.a != q.b:
 				q.pair = by(15.0, 11.0)
 				Sound.play("item", -4.0)
-				g.bark(["That's one. Now the SAME, over THERE.", "Done. Now his brother's.", "Half done. Quick. Before the other side NOTICES."].pick_random())
+				g.bark(Fresh.of(["That's one. Now the SAME, over THERE.", "Done. Now his brother's.", "Half done. Quick. Before the other side NOTICES."]))
 				return true
 		want.erase(q)
 		did += 1
@@ -421,7 +421,7 @@ func used(id: String) -> bool:
 			return true
 		hand = f.what
 		Sound.play("item")
-		g.bark("Got %s. %s" % [hand, "Now, before she HEARS." if k == "led" else ["It was right THERE.", "He's GOOD.", "That's where I'd have put it."].pick_random()])
+		g.bark("Got %s. %s" % [hand, "Now, before she HEARS." if k == "led" else Fresh.of(["It was right THERE.", "He's GOOD.", "That's where I'd have put it."])])
 		return true
 	if id == "hm_l_treats":
 		busy_dog = by(14.0, 10.0)
@@ -430,12 +430,12 @@ func used(id: String) -> bool:
 		return true
 	if id.begins_with("hm_n_"):
 		Sound.play("rustle", -8.0)
-		g.bark(["Nothing. A coin. A raisin. I'm putting the raisin BACK.", "Nope. There's a sock. It's not on the list.", "Nothing but crumbs. Good ones."].pick_random())
+		g.bark(Fresh.of(["Nothing. A coin. A raisin. I'm putting the raisin BACK.", "Nope. There's a sock. It's not on the list.", "Nothing but crumbs. Good ones."]))
 		return true
 	if id == "hm_dewey" and odd and odd.id == "honest" and not want.is_empty():
 		odd.tells()
 		return true
-	g.bark(["That's fine as it is.", "It's not on the note. I'm sticking to the NOTE.", "Nobody's asked me to do that."].pick_random())
+	g.bark(Fresh.of(["That's fine as it is.", "It's not on the note. I'm sticking to the NOTE.", "Nobody's asked me to do that."]))
 	return true
 
 

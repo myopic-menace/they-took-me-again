@@ -4,6 +4,7 @@ class_name Prints
 
 ## At home there's only what he or his mom would have put up themselves. The rest hang where somebody would have hung them, and only in places
 ## he can go back to. tests/prints.tscn measures how well each one can be seen.
+## Some only go up at a time of day, or later on in the story: extras/putup.gd.
 ## id: [name, place, which wall it's on ("n" or "w"), that wall's tile, where it is on the sheet of small ones, what he says]
 const LIST := {
 	"mag-below": ["Below magazine", "up_town", "w", 4, 9, Rect2(480, 256, 91, 128),
@@ -16,7 +17,7 @@ const LIST := {
 		"A magazine about one sock. It's sad. I've read it four times. I subscribe."],
 	"box-cluck": ["Tender carton, flattened", "basement", "n", 1, 1, Rect2(576, 128, 96, 97),
 		"Cluck. Nine tenders to a box. I keep the boxes flat, in order. This one's number 212."],
-	"mag-chairman": ["Chairman magazine", "pudding", "n", 79, 26, Rect2(576, 256, 91, 128),
+	"mag-chairman": ["Chairman magazine", "ws_meet", "w", 2, 6, Rect2(576, 256, 91, 128),
 		"\"The art of sitting perfectly still.\" Page one, the feet. I don't need page one."],
 	"mag-on-hold": ["On Hold magazine", "hill", "n", 29, 13, Rect2(384, 384, 91, 128),
 		"They rate hold music out of ten. Nothing's ever got a ten. There was a four, once. In Dayton."],
@@ -32,9 +33,9 @@ const LIST := {
 		"October 14, 1997, 9:26 PM. That's a saucer. Or a lid. I've got both on my list."],
 	"photo-track": ["Evidence photo", "pudding", "n", 28, 34, Rect2(672, 512, 96, 95),
 		"One bare foot. In the flower bed. 7:42 AM. That's not Bigfoot. That's a man who's locked himself out."],
-	"ad-sofa-county": ["Sofa County ad", "pudding", "n", 46, 26, Rect2(288, 128, 91, 128),
+	"ad-sofa-county": ["Sofa County ad", "ws_stor", "w", 4, 13, Rect2(288, 128, 91, 128),
 		"\"Sits five. Six if nobody asks questions.\" I'd ask ONE. Who's number six?"],
-	"ad-buzz-cuts": ["Buzz Cuts ad", "pudding", "w", 50, 27, Rect2(0, 0, 91, 128),
+	"ad-buzz-cuts": ["Buzz Cuts ad", "ws_cave", "n", 4, 4, Rect2(0, 0, 91, 128),
 		"\"Your grass is too tall. We measured it last night.\" That's honest. I respect that. I'm calling the police."],
 	"mag-mossback": ["Mossback magazine", "pudding", "n", 62, 24, Rect2(192, 384, 91, 128),
 		"\"Why every trail ends at a snack bar.\" He's not a monster. He's a man with a ROUTINE."],
@@ -48,37 +49,37 @@ const LIST := {
 		"\"We open almost anything.\" It's stuck up INSIDE the cell. That's not an ad. That's hope."],
 	"ad-hush-cases": ["Hush Cases ad", "pudding", "n", 83, 35, Rect2(672, 0, 91, 128),
 		"\"What's in the case? None of our business.\" Three doors from the Sheriff. Nobody's noticed. I've noticed."],
-	"poster-warm-tubes": ["Warm Tubes radio poster", "pudding", "w", 103, 28, Rect2(288, 768, 91, 128),
+	"poster-warm-tubes": ["Warm Tubes radio poster", "school", "w", 19, 11, Rect2(288, 768, 91, 128),
 		"\"If you can hear this, we fixed it.\" It's a perfect show. It can't be WRONG."],
-	"mag-static": ["Static magazine", "pudding", "w", 103, 31, Rect2(768, 384, 96, 112),
+	"mag-static": ["Static magazine", "hill", "w", 36, 18, Rect2(768, 384, 96, 112),
 		"October, 1958. \"Build a better radio.\" I built a worse one. It works on Tuesdays."],
-	"poster-moon-shift": ["Moon Shift radio poster", "pudding", "n", 109, 35, Rect2(672, 640, 91, 128),
+	"poster-moon-shift": ["Moon Shift radio poster", "ws_cave", "w", 11, 3, Rect2(672, 640, 91, 128),
 		"Midnight With Lou. \"For everybody still up for no good reason.\" I've got a reason. It's laminated."],
 	"poster-pan-signal": ["Pan Signal radio poster", "pudding", "w", 8, 57, Rect2(768, 640, 91, 128),
 		"Breakfast With Wanda, 6:30 in the morning. I've heard there IS one."],
 	"ad-wanda": ["Coffee ad", "pudding", "n", 18, 56, Rect2(480, 128, 96, 96),
 		"\"Coffee all day.\" I tried it. By four o'clock I could hear the wallpaper."],
-	"ad-stack-shack": ["Stack Shack ad", "pudding", "n", 16, 63, Rect2(384, 128, 91, 128),
+	"ad-stack-shack": ["Stack Shack ad", "up_town", "n", 62, 16, Rect2(384, 128, 91, 128),
 		"\"Ladder deposit refunded at closing.\" Lunch shouldn't need a deposit. Or a PERMIT."],
 	"poster-pot-luck": ["Pot Luck radio poster", "pudding", "n", 17, 53, Rect2(0, 768, 91, 128),
 		"\"One more cup and we'll solve everything.\" That's my whole method. Except I use soda."],
-	"mag-saucer": ["Saucer magazine", "pudding", "w", 22, 57, Rect2(576, 384, 91, 128),
+	"mag-saucer": ["Saucer magazine", "up_town", "w", 48, 12, Rect2(576, 384, 91, 128),
 		"\"Five signs your cup is occupied.\" I've got three of them. I'm switching to a STRAW."],
 	"box-dunk": ["Tender carton, on display", "pudding", "w", 28, 56, Rect2(768, 128, 96, 96),
 		"Dunk Six. Six tenders. I've written to them. I've asked about SEVEN."],
 	"ad-dot": ["Dot's repairs ad", "pudding", "n", 35, 53, Rect2(192, 0, 96, 96),
 		"\"Fixes, tunes, repairs. All of it.\" She fixed my shopping cart. It goes left now. It used to go left ANGRILY."],
-	"ad-slight-tow": ["Slight Tow ad", "pudding", "n", 33, 61, Rect2(192, 128, 91, 128),
+	"ad-slight-tow": ["Slight Tow ad", "ws_stor", "n", 14, 8, Rect2(192, 128, 91, 128),
 		"\"We take your car places.\" So does my mother, and she stops for ice cream."],
 	"mag-lane-fever": ["Lane Fever magazine", "pudding", "w", 60, 51, Rect2(96, 384, 91, 128),
 		"\"Can your ball hold a grudge?\" Mom's does. She calls it Denise."],
 	"poster-pin-drop": ["Pin Drop radio poster", "pudding", "n", 66, 63, Rect2(864, 640, 91, 128),
 		"Bowling. On the RADIO. Forty minutes of a rumble, and then somebody says \"Oh.\""],
-	"ad-second-smile": ["Second Smile ad", "pudding", "n", 103, 51, Rect2(96, 128, 91, 128),
+	"ad-second-smile": ["Second Smile ad", "under", "w", 48, 4, Rect2(96, 128, 91, 128),
 		"\"Teeth to go.\" Try them on a corn cob, in the store. It's one cob. I ASKED. It's one cob."],
 	"poster-tight-line": ["Tight Line radio poster", "pudding", "w", 28, 58, Rect2(192, 768, 91, 128),
 		"You call in, with a can. On a STRING. It can't be tapped. It can be tripped over."],
-	"ad-cat-rinse": ["Cat Rinse ad", "pudding", "n", 108, 61, Rect2(96, 0, 91, 128),
+	"ad-cat-rinse": ["Cat Rinse ad", "up_town", "n", 33, 16, Rect2(96, 0, 91, 128),
 		"\"One wash only.\" The Commander's been. He came home clean. The van didn't come home."],
 	"poster-barn-wave": ["Barn Wave radio poster", "farm", "n", 15, 5, Rect2(768, 512, 91, 128),
 		"Gus On The Air. Weather, for the north end of one field. He's never been wrong. It's right THERE."],
@@ -210,11 +211,18 @@ static func small(c: CanvasItem, sheet: Texture2D, r: Rect2, id: String, have: b
 
 ## Where one he hasn't found is. The street, and which end of it. The wall would be telling.
 static func rough(id: String) -> String:
+	var not_yet := PutUp.not_yet(id)
+	if not_yet != "": return not_yet
+	return _where(id) + PutUp.hours(id)
+
+
+static func _where(id: String) -> String:
 	var q: Array = LIST[id]
 	if q[1] == "pudding":
 		if Rect2(8, 24, 12, 10).has_point(Vector2(q[3], q[4])): return "Upstairs, at home. Don't tell Mom."
 		return "%s, %s." % ["On Maple Street" if q[4] < 45 else "On Gravy Boulevard", "the west end" if q[3] < 40 else "somewhere in the middle" if q[3] < 80 else "the east end"]
-	return {"basement": "Very close to the chair.", "up_town": "In Upper Pudding, past the end of Maple Street.", "farm": "On a farm.", "east": "Out on Route 9.", "mall": "In a mall with no shops.", "hill": "Up a hill.", "lake": "By a lake.", "fair": "At a fair.", "under": "Underneath.", "moon": "Somewhere with no weather."}[q[1]]
+	return {"basement": "Very close to the chair.", "up_town": "In Upper Pudding, past the end of Maple Street.", "farm": "On a farm.", "east": "Out on Route 9.", "mall": "In a mall with no shops.", "hill": "Up a hill.", "lake": "By a lake.", "fair": "At a fair.", "under": "Underneath.", "moon": "Somewhere with no weather.",
+		"school": "At the high school. It's only open after dark.", "ws_stor": "In the storage units, across from the bowling.", "ws_cave": "Behind a waterfall.", "ws_meet": "Behind the beige door, at the mall."}[q[1]]
 
 
 ## He reads it, there on the wall. The first time, it's one more for the collection.

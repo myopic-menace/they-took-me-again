@@ -281,7 +281,7 @@ static func work(s: Story, k: String) -> void:
 	var kind: String = j[0]
 	var first := at("best_" + k) == 0
 	if first: await Workshop.say(s, j[4])
-	else: await Workshop.say(s, [["Norb", AGAIN[kind].pick_random()]])
+	else: await Workshop.say(s, [["Norb", Fresh.of(AGAIN[kind])]])
 	var opts: Dictionary = j[3].duplicate()
 	opts["who"] = j[1]
 	g.lock()

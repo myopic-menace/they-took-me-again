@@ -88,7 +88,7 @@ static func use(s: Story, id: String) -> bool:
 	await Candle.new(s).hum(CandleGames.FIRST + CandleGames.LAST, false)
 	Sound.play("pop")
 	s.g.loose()
-	s.g.bark(["Two minutes ten. It's a perfect TOAST. It's a perfect SONG. It's a perfect MACHINE.", "She came in at the end. She just stood there, with the towel.", "It only does the one tune. It's the only one we NEED.", "Dad says it'll do a bagel. It does the bagel SLOWER."].pick_random())
+	s.g.bark(Fresh.of(["Two minutes ten. It's a perfect TOAST. It's a perfect SONG. It's a perfect MACHINE.", "She came in at the end. She just stood there, with the towel.", "It only does the one tune. It's the only one we NEED.", "Dad says it'll do a bagel. It does the bagel SLOWER."]))
 	return true
 
 
@@ -130,7 +130,7 @@ static func chat(s: Story, who: String) -> Array:
 
 
 func _evening() -> void:
-	await talk([["Mom", ["Oh, I couldn't, hon.", "Again? You'll spoil me.", "Well. If you're SURE."].pick_random()], ["Norb", "That's one \"no\". I'm not leaving till I've had all THREE."]])
+	await talk([["Mom", Fresh.of(["Oh, I couldn't, hon.", "Again? You'll spoil me.", "Well. If you're SURE."])], ["Norb", "That's one \"no\". I'm not leaving till I've had all THREE."]])
 	var m := CandleGames.play("sit2")
 	m.o["out"] = {}
 	await g.play(m)

@@ -887,7 +887,7 @@ class Battle extends Mini:
 	func _bite() -> void:
 		if skip > 0:
 			skip -= 1
-			_say(["\"The badger's looking for its pen.\"", "\"It's thinking about what Brad said.\""][randi() % 2] if foe == "badgers" else "\"Mittens has gone a bit quiet.\"", func() -> void: state = "pick")
+			_say(Fresh.of(["\"The badger's looking for its pen.\"", "\"It's thinking about what Brad said.\""]) if foe == "badgers" else "\"Mittens has gone a bit quiet.\"", func() -> void: state = "pick")
 			return
 		var i := randi() % HEROES.size()
 		var n := randi_range(5, 9) if foe == "badgers" else randi_range(8, 13)

@@ -371,7 +371,7 @@ static func light_face(v: SubViewport) -> void:
 
 func _set_face(who: String) -> void:
 	var here: Person = Game.me.place.folk.get(who) if Game.me.place else null # as they're dressed today
-	var sig := who + str(Game.norb_look() if who == "Norb" else str(G.did("z_suited"))) + G.hero + ("quest" if G.place == "quest" else "") + (str(here.look.hash()) if here else "")
+	var sig := who + str(wearing() if who == "Norb" else str(G.did("z_suited"))) + G.hero + ("quest" if G.place == "quest" else "") + (str(here.look.hash()) if here else "")
 	if sig == _face_who:
 		return
 	_face_who = sig
@@ -394,7 +394,7 @@ func _set_face(who: String) -> void:
 		cam.size = 1.1
 		cam.look_at_from_position(up + Vector3(1.1, 1.75, 3.2), up + Vector3(0, 1.22, 0.7))
 	elif Cast.LOOKS.has(who) or Extras.table("LOOKS").has(who) or who == "Norb" or who.begins_with("Agent"):
-		var l: Dictionary = Game.norb_look() if who == G.hero else here.look if here else Cast.look(who)
+		var l: Dictionary = wearing() if who == G.hero else here.look if here else Cast.look(who)
 		_face_person = Person.make(who, l)
 		_face_root.add_child(_face_person)
 		var y: float = (1.62 if not _face_person.alien else 1.34) * _face_person.tall
@@ -490,14 +490,14 @@ func _hat_shot() -> void:
 
 
 func _over_hat(who: String) -> void:
-	var hat: String = Game.norb_look().get("hat", "") if who == "Norb" else ""
+	var hat: String = wearing().get("hat", "") if who == "Norb" else ""
 	_hat_on.visible = painted.visible and hat != "" and hat != Cast.NORB.hat
 	if not _hat_on.visible:
 		return
 	var n := _hat_view.get_node("Hat")
 	for c in n.get_children(): c.queue_free()
 	var p := Person.new()
-	p.look = Game.norb_look()
+	p.look = wearing()
 	var m := Kit.Mesher.new()
 	p._hat(m, hat, LIFT.get(hat, 0.0))
 	p.free()
@@ -505,12 +505,18 @@ func _over_hat(who: String) -> void:
 	_hat_view.render_target_update_mode = SubViewport.UPDATE_ONCE
 
 
+## What he's got on this minute, which isn't always what's his: there's the shower, and there's the suit he made.
+static func wearing() -> Dictionary:
+	var g := Game.me
+	return g.norb.look if g and is_instance_valid(g.norb) and g.norb.who == G.hero and g.place and g.place.key == G.place else Game.norb_look()
+
+
 ## Only while they're dressed as they were when it was painted. Anything else, and it's the face they've got on.
 func _painting(who: String, here: Person) -> Texture2D:
 	if G.place in ["quest", "dream", "noir"] or G.special == "claus" or who == "Norb" and G.hero != "Norb":
 		return null
 	if who == "Norb": # in any other hat, it's him without one, and the hat goes on top
-		var l := Game.norb_look()
+		var l := wearing()
 		return null if l.get("hat", "") in NO_ROOM else Art.face(who, l)
 	return Art.face(who, here.look if here else Cast.look(who))
 

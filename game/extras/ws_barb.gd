@@ -216,7 +216,7 @@ static func _box(s: Story) -> void:
 	var g := s.g
 	var l := active()
 	if l.is_empty():
-		g.bark(["Eight cases. All closed. It's the only box in this basement with NOTHING in it to worry about.", "I put my name under hers. \"AND N.\" She'd left ROOM."].pick_random())
+		g.bark(Fresh.of(["Eight cases. All closed. It's the only box in this basement with NOTHING in it to worry about.", "I put my name under hers. \"AND N.\" She'd left ROOM."]))
 		return
 	var names: Array = l.map(func(q: Dictionary) -> String: return q.ask)
 	var i := await Workshop.choose(s, names + ["Put the lid back on."])

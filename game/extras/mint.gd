@@ -294,7 +294,7 @@ static func _pack(s: Story, k: int) -> void:
 	if first:
 		await g.talk([["Norb", "There'll be more. People drop things. People have always been CARELESS with what matters."], ["Norb", "And half this town's got a few at the back of a drawer. I'll ask. Politely. With my ELBOWS."]])
 		if g.place.key == "basement": _shelf(g.place)
-	else: g.bark(["The gum's from 1989. I've left it in. It's a WITNESS.", "A double. That isn't a waste. That's CURRENCY.", "I opened that with my teeth. Like a gentleman.", "I know this ink. They only made that blue for ONE summer."].pick_random())
+	else: g.bark(Fresh.of(["The gum's from 1989. I've left it in. It's a WITNESS.", "A double. That isn't a waste. That's CURRENCY.", "I opened that with my teeth. Like a gentleman.", "I know this ink. They only made that blue for ONE summer."]))
 	_all(s)
 
 
@@ -446,7 +446,7 @@ static func open_(s: Story) -> void:
 		G.points += 2
 		G.cred += 2
 		await g.talk([["Mom", "And the winner is my little boy! I've got you a mug, hon."], ["Norb", "It says \"WORLD'S OKAYEST GOLFER\"."], ["Mom", "It was that or the one with the chip."], ["Norb", "I'll treasure it. I'll never drink from it. I might drink from it ONCE."]])
-	else: g.bark(["Still the champion. The sandwiches were stale. VICTORY wasn't.", "They keep coming back. I keep having better RECTANGLES.", "I'd like to thank me."].pick_random())
+	else: g.bark(Fresh.of(["Still the champion. The sandwiches were stale. VICTORY wasn't.", "They keep coming back. I keep having better RECTANGLES.", "I'd like to thank me."]))
 	Sound.play("win")
 	g.ui.toast("Kitchen Table Champion", "Three spare cards%s." % (", two Good Boy Points, and a mug" if first else ""), Color("ffb070"))
 	if g.place.key == "basement": _shelf(g.place)
@@ -510,7 +510,7 @@ static func _collection(s: Story) -> void:
 static func _vex(s: Story) -> void:
 	var g := s.g
 	if int(box().vex) >= 2:
-		g.bark(["He's in a box, in a box. He's never been safer. I've never been worse.", "I could open the OUTER box. That's allowed. ...No. It's a gateway box.", "Happy birthday to me."].pick_random())
+		g.bark(Fresh.of(["He's in a box, in a box. He's never been safer. I've never been worse.", "I could open the OUTER box. That's allowed. ...No. It's a gateway box.", "Happy birthday to me."]))
 		return
 	g.lock()
 	await g.say("Norb", "Captain Vex. Mint. In box. I'm just going to...")
@@ -825,7 +825,7 @@ class Binder extends Mini:
 
 	func _draw() -> void:
 		var pick := o.has("pick")
-		frame("PICK YOUR FIVE" if pick else "THE BINDER: %d of %d" % [Mint.found(), Mint.CARDS.size()], "[%s] [%s]: turn the page. %s: %s. %s: %s" % [Controls.key("prev"), Controls.key("next"), Controls.key("use"), "in or out" if pick else "gold edge (3 spares)", Controls.key("back"), "done" if pick else "close it"])
+		frame("PICK YOUR FIVE" if pick else "THE BINDER: %d of %d" % [Mint.found(), Mint.CARDS.size()], "[%s] [%s]: turn the page. %s: %s. %s: %s" % [Controls.key("prev"), Controls.key("next"), Controls.key("use"), "in or out" if pick else "gold edge (it takes 3 spares)", Controls.key("back"), "done" if pick else "close it"])
 		if pick: text(area.position + Vector2(596, 62), "%d of 5 cards, %d of %d points" % [five.size(), Mint.cost(five), Mint.MOST], 21, UI.AMBER, Kit.bold)
 		elif Mint.spare() > 0: text(area.position + Vector2(596, 58), "Spares: %d. Gold: %d" % [Mint.spare(), Mint.sub("gilt").size()], 21, UI.AMBER, Kit.bold)
 		if said != "": middle(area.position + Vector2(300, 470), said, 21, UI.AMBER, Kit.hand)

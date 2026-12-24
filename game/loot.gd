@@ -559,7 +559,7 @@ class Pockets extends Mini:
 			G.nerve = minf(1.0, G.nerve + 0.35 * Traits.food())
 			Traits.learn("snack", 3.0)
 			Sound.play("fizz")
-			said = ["Crunch.", "I regret nothing.", "It's got a second flavor. Under the first one.", "That's the best thing I've ever eaten standing UP."].pick_random()
+			said = Fresh.of(["Crunch.", "I regret nothing.", "It's got a second flavor. Under the first one.", "That's the best thing I've ever eaten standing UP."])
 			at_ = clampi(at_, 0, maxi(0, list().size() - 1))
 		elif id in G.owned:
 			G.looks["pick"] = "" if G.looks.get("pick", "") == id else id

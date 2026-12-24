@@ -221,7 +221,7 @@ static func _mixed(s: Story, pick: Array, score: float) -> void:
 		box()["browns"] = int(box().get("browns", 0)) + 1
 		Sound.play("groan", -6.0)
 		var near := RECIPES.any(func(q: Array) -> bool: return not sub("made").has(q[0]) and int(q[2] == pick[0]) + int(q[3] == pick[1]) + int(q[4] == pick[2]) == 2)
-		await g.talk([["Norb", ["It's Brown.", "It's gone Brown. It's a KIND of Brown.", "Brown. We meet again."].pick_random()], ["Norb", "Two thirds of that was RIGHT, though. I can taste a better drink behind it." if near else "It isn't even close to anything. It's a drink with no NEIGHBORS."]])
+		await g.talk([["Norb", Fresh.of(["It's Brown.", "It's gone Brown. It's a KIND of Brown.", "Brown. We meet again."])], ["Norb", "Two thirds of that was RIGHT, though. I can taste a better drink behind it." if near else "It isn't even close to anything. It's a drink with no NEIGHBORS."]])
 		G.save()
 		return
 	var q := find(id)
@@ -273,7 +273,7 @@ static func tick(g: Game, dt: float) -> void:
 			box()["on"] = ""
 			G.fizz = maxf(0.15, G.fizz - 0.12)
 			Sound.play("groan", -6.0)
-			g.bark(["It's worn off. I can feel my own CHIN again.", "And there's the bill.", "It's over. It wants to say goodbye. PERSONALLY."].pick_random())
+			g.bark(Fresh.of(["It's worn off. I can feel my own CHIN again.", "And there's the bill.", "It's over. It wants to say goodbye. PERSONALLY."]))
 		return
 	var q := find(id)
 	var side: String = q[7]
@@ -299,7 +299,7 @@ static func tick(g: Game, dt: float) -> void:
 		up.tween_property(g.norb, "position:y", 0.28, 0.09)
 		up.tween_property(g.norb, "position:y", 0.0, 0.12)
 	if q[6] == "find" and randf() < 0.6: g.bark(_left(g.place))
-	else: g.bark(NOISES[side][1].pick_random())
+	else: g.bark(Fresh.of(NOISES[side][1]))
 
 
 static func _dress(g: Game, side: String) -> void:

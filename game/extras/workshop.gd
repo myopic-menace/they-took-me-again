@@ -400,7 +400,7 @@ static func _can(s: Story) -> void:
 	if await WsPack.tin(s): return
 	var g := s.g
 	if not can_full():
-		g.bark(["Empty. It fills itself. I've never seen it HAPPEN. I've put a sock over it, to give it some privacy.", "Nothing yet. A watched tin never boils.", "I looked away for a second. Still nothing. It KNOWS I'm here."].pick_random())
+		g.bark(Fresh.of(["Empty. It fills itself. I've never seen it HAPPEN. I've put a sock over it, to give it some privacy.", "Nothing yet. A watched tin never boils.", "I looked away for a second. Still nothing. It KNOWS I'm here."]))
 		return
 	var want: Array = []
 	for k: String in pages(s):
@@ -414,7 +414,7 @@ static func _can(s: Story) -> void:
 	G.finds[got] = int(G.finds.get(got, 0)) + 1
 	Sound.play("item")
 	g.ui.toast(Loot.FINDS[got][0], Loot.FINDS[got][1], UI.GREEN)
-	g.bark(["There's always one more thing at the bottom. Dad used to say that about soup.", "It was empty last time. I've stopped asking. It hasn't stopped GIVING.", "A tin that refills itself. That's not a tin. That's a RELATIONSHIP."].pick_random())
+	g.bark(Fresh.of(["There's always one more thing at the bottom. Dad used to say that about soup.", "It was empty last time. I've stopped asking. It hasn't stopped GIVING.", "A tin that refills itself. That's not a tin. That's a RELATIONSHIP."]))
 	G.save()
 
 
@@ -510,7 +510,7 @@ static func _stor(s: Story, id: String) -> void:
 		put("unit%d" % n)
 		Sound.play("lock")
 		g.place.unlock(id)
-		if n != 5: g.bark(["It's open. The key's gone hot. It's ENJOYING itself.", "Open. I'm not breaking in. I'm being let in by an OBJECT.", "That's another one. I could do this for a LIVING. ...I could do this for free."].pick_random())
+		if n != 5: g.bark(Fresh.of(["It's open. The key's gone hot. It's ENJOYING itself.", "Open. I'm not breaking in. I'm being let in by an OBJECT.", "That's another one. I could do this for a LIVING. ...I could do this for free."]))
 		return
 	match id:
 		"ws_rota":
@@ -1016,7 +1016,7 @@ class Solder extends Mini:
 			said = ["That's a joint. That's a BEAUTIFUL joint.", "Shiny. You could eat off it. Don't.", "And THAT'S the last one."][n - 1]
 			Sound.play("good")
 		elif heat > high():
-			said = ["That's on fire. A bit.", "Too hot. That smell's either flux, or HAT.", "Blow on it. BLOW on it."].pick_random()
+			said = Fresh.of(["That's on fire. A bit.", "Too hot. That smell's either flux, or HAT.", "Blow on it. BLOW on it."])
 			Sound.play("fizz")
 		else:
 			said = "Not hot enough. Hold it on there longer."
@@ -1116,8 +1116,7 @@ class Balance extends Mini:
 		draw_circle(Vector2(0, -112), 27, Color("ecc4aa"))
 		draw_arc(Vector2(0, -108), 24, 0.3, PI - 0.3, 16, Color("8a5a34"), 9.0)
 		for s: float in [-1.0, 1.0]: draw_circle(Vector2(s * 10, -114), 7, Color.WHITE); draw_circle(Vector2(s * 10 + lean * 4, -113), 3, Color("20202a"))
-		draw_rect(Rect2(-44, -138, 88, 8), Color("1c1a20"))
-		draw_rect(Rect2(-26, -160, 52, 24), Color("1c1a20"))
+		if not Worn.on(self, Vector2(0, -130), 88): draw_rect(Rect2(-44, -138, 88, 8), Color("1c1a20")); draw_rect(Rect2(-26, -160, 52, 24), Color("1c1a20"))
 		draw_set_transform(Vector2.ZERO)
 		bar(area.position + Vector2(240, 76), 400, way / float(o.far), UI.GREEN)
 		var l: Array = o.lines
@@ -1252,8 +1251,7 @@ class Nod extends Mini:
 			for s: float in [-1.0, 1.0]: draw_circle(p + Vector2(s * 9, -3 + bob), 3.5, Color("20202a"))
 			draw_arc(p + Vector2(0, 8 + bob), 8, 0.2, PI - 0.2, 10, Color("5a3a2a"), 3.0)
 			if i == 2:
-				draw_rect(Rect2(p + Vector2(-42, -28 + bob), Vector2(84, 7)), Color("1c1a20"))
-				draw_rect(Rect2(p + Vector2(-24, -48 + bob), Vector2(48, 22)), Color("1c1a20"))
+				if not Worn.on(self, p + Vector2(0, -21 + bob), 84): draw_rect(Rect2(p + Vector2(-42, -28 + bob), Vector2(84, 7)), Color("1c1a20")); draw_rect(Rect2(p + Vector2(-24, -48 + bob), Vector2(48, 22)), Color("1c1a20"))
 				draw_rect(Rect2(p + Vector2(-12, 34), Vector2(24, 16)), Color("e8e0c8"))
 			else: draw_arc(p + Vector2(0, -2 + bob), 27, PI, TAU, 14, [Color("8a7a5e"), Color("c89a5a"), Color.BLACK, Color("2a2422"), Color("c8c4bc")][i], 9.0)
 		middle(Vector2(c.x, area.position.y + 110), WHO[n] + ":", 21, Color("4a3a24"))

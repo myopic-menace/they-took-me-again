@@ -224,7 +224,7 @@ static func _ask(s: Story, who: String) -> void:
 	var q := tip_from(who)
 	var said: Array = TRACES[q[1]][2]
 	var line: String = said[(int(box().seed) + WHO.find(who)) % said.size()]
-	await s.g.talk([["Norb", ["Has anybody been acting strange? Besides me. Besides ALWAYS.", "I'm asking everybody. Who's up to something?", "Hypothetically. If somebody had a SECRET. Whose would it be?"].pick_random()], [who, ASKED[who]], [who, line.replace("%s", q[0])]])
+	await s.g.talk([["Norb", Fresh.of(["Has anybody been acting strange? Besides me. Besides ALWAYS.", "I'm asking everybody. Who's up to something?", "Hypothetically. If somebody had a SECRET. Whose would it be?"])], [who, ASKED[who]], [who, line.replace("%s", q[0])]])
 	box().told[who] = int(box().told.get(who, 0)) + 1
 	box().asked[who] = G.seconds + AGAIN
 	learn(s, q[0], q[1])
@@ -261,7 +261,7 @@ static func accuse(s: Story, who: String) -> void:
 	g.stage.shake = 0.3
 	await s._case_talk([[who, CAUGHT[who][0]], [who, CAUGHT[who][1]], [who, it[3][0]], [who, it[3][1]]])
 	g.lock()
-	await s.say("Norb", ["The truth's got to go SOMEWHERE.", "I know something. I've never known something that was TRUE before.", "This is what the notebook's FOR."].pick_random())
+	await s.say("Norb", Fresh.of(["The truth's got to go SOMEWHERE.", "I know something. I've never known something that was TRUE before.", "This is what the notebook's FOR."]))
 	s.right = 0
 	var i := await g.ask(["Keep it. Some truths are just theirs.", "Put it in The Files. With a photo."])
 	s.right = -1
