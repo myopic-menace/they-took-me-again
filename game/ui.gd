@@ -966,13 +966,14 @@ func _process(dt: float) -> void:
 			if barks.slice(0, barks.find(b)).any(func(c: Array) -> bool: return under_.intersects(c[1].get_rect())): l.position.x = box_.position.x + box_.size.x + 8.0 # somebody's words are there already
 			else: l.position.y = under_.position.y
 		if talk.visible and l.get_rect().intersects(talk.get_global_rect()): l.position.y = maxf(8.0, talk.global_position.y - l.size.y - 4.0) # not half behind what's being said
+		if Settings.large: l.position = _clear_of(l, barks.slice(0, barks.find(b)))
 	var low := 60.0 if Settings.large else 54.0 # some missions keep something of their own in that corner
 	for h: Control in get_tree().get_nodes_in_group("corner"): low = maxf(low, h.low())
 	moods.offset_top = low
 	var beside := Settings.large and goal_box.visible # there's no room in the middle: between the box and what's in the other corner
 	warning.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if beside else TextServer.AUTOWRAP_OFF
 	warning.offset_left = goal_box.offset_right + 12.0 if beside else 0.0
-	warning.offset_right = 0.0 if not beside else -370.0 if low > 60.0 else -270.0 if moods.get_child_count() > 0 else -12.0
+	warning.offset_right = 0.0 if not beside else minf(-370.0 if low > 60.0 else -12.0, _mood_rect().position.x - size.x - 12.0 if moods.get_child_count() > 0 else 0.0)
 	if notes.visible: # just over the names, out of everybody's way
 		notes.size = notes.get_combined_minimum_size()
 		for c: Control in notes.get_child(0).get_children().slice(1): # a very long list loses its oldest first, and never the one with the ring
@@ -996,6 +997,35 @@ func _process(dt: float) -> void:
 	toasts.offset_bottom = move_toward(toasts.offset_bottom, minf(-60.0, talk.global_position.y - size.y - 14.0) if talk.visible else -60.0, dt * 2600.0)
 	toasts.offset_top = toasts.offset_bottom - 360.0
 	_arrow.queue_redraw()
+
+
+## The nearest place to where a line is that's clear of all there is on the screen, and of the lines before it. With large text
+## there's less room, and more in the way.
+func _clear_of(l: Label, before: Array) -> Vector2:
+	var full: Array = before.map(func(c: Array) -> Rect2: return c[1].get_rect())
+	for box_: Control in [goal_box, case_box, prompt]:
+		if box_.visible: full.append(box_.get_rect())
+	if moods.get_child_count() > 0: full.append(_mood_rect())
+	if warning.text != "": full.append(warning.get_rect())
+	if hint_box.visible and hints.text != "" and hint_box.modulate.a > 0.1: full.append(hint_box.get_rect())
+	if talk.visible: full.append(talk.get_global_rect())
+	var best := l.position
+	var least := INF
+	for y in range(-8, 9):
+		for x in range(-6, 7):
+			var far := Vector2(x * 50, y * 30).length()
+			if far >= least: continue
+			var at := (l.position + Vector2(x * 50, y * 30)).clamp(Vector2(8, 8), size - l.size - Vector2(8, 8))
+			if full.any(func(r: Rect2) -> bool: return r.intersects(Rect2(at, l.size))): continue
+			best = at
+			least = far
+	return best
+
+
+## Where the moods really are: their box is wider than they need, unless the small print's there.
+func _mood_rect() -> Rect2:
+	var s := moods.get_combined_minimum_size()
+	return Rect2(Vector2(moods.get_rect().end.x - s.x, moods.position.y), s)
 
 
 func _draw_arrow() -> void:

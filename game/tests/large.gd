@@ -40,7 +40,7 @@ func _ready() -> void:
 	g.ui.case_line("Who's Been Eating My Pie?", "Wanda's behind the counter. She's holding an empty dish, and she's not happy with it.")
 	g.ui.tracking("WHO'S BEEN EATING MY PIE?", Controls.key("next") + " next", true, true)
 	await _snap("street", 1.0)
-	g.ui.show_moods([["a", "Hungry", "ffb060", "!"], ["b", "Smells like a clue", "8affc8", "~"], ["c", "Soaked through", "8ad8e8", "="]])
+	_state(true)
 	g.ui.banner("Somebody is looking this way. They haven't seen you yet.", UI.AMBER)
 	g.ui.toast("A new case: Who's Been Eating My Pie?", "It's in The Files, under Town. Wanda will tell you the rest, if you ask her.")
 	g.ui.bark(g.norb, "I'm not LURKING. I'm standing near something with INTENT. There's a difference, and it's legal.")
@@ -65,6 +65,8 @@ func _ready() -> void:
 	g.loose()
 	for q: Dictionary in Cases.LIST.slice(0, 14): G.cases[q.id] = 0
 	await _page(Cases.Files.new(), "files")
+	await _page(Moods.Page.new({"back": func() -> void: pass}), "moods")
+	_state(false)
 	g.settings()
 	await _snap("settings", 0.4)
 	for q: Array in [["controls", ButtonsPage], ["about", About], ["said_page", Said]]:
@@ -120,6 +122,16 @@ func _corners() -> void:
 	await _snap("corner_note", 0.5)
 	note.queue_free()
 	g.ui.quiet()
+
+
+## Whether he's in a bad way: everything in the corner that's likely to be there at once, and the small print with it.
+func _state(bad: bool) -> void:
+	G.fizz = 0.1 if bad else 1.0
+	G.sun = 1.0 if bad else 0.0
+	G.nerve = 0.1 if bad else 1.0
+	if bad: G.looks["coat"] = "beige"
+	else: G.looks.erase("coat")
+	Settings.hints = 1 if bad else 0
 
 
 ## A small game he's having trouble with: what it says about that, and the pause menu with everything in it.
