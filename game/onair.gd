@@ -161,7 +161,6 @@ static func broadcast(s: Story, show: Dictionary) -> void:
 			await s.say(l[0], l[1])
 		if c.has("mini"):
 			var k := await g.play(Bleep.new())
-			g.lock()
 			G.listeners += roundi(float(c.gain) * k) + 1
 			for l: Array in c["then"]:
 				await s.say(l[0], l[1])

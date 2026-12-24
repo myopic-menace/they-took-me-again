@@ -215,7 +215,17 @@ const MEDALS := {"db_ten": ["The Golden Footnote", "Ten people. I was right at A
 
 const FIRST := [["Norb", "Well..."], ["Norb", "...ACTUALLY."]]
 ## What he says walking away: [won, lost].
-const AFTER := [["I'd like that in WRITING.", "Another one. I've got a gift. It's mostly BREATH.", "Education. It's like helping, but they don't THANK you.", "I'll put that on the forum. TWICE."], ["I LET that happen.", "I've thought of something. I've just thought of it. It's PERFECT. It's too LATE.", "They'll be up all night. Thinking about how they WON.", "I wasn't warmed up. You've got to warm the JAW up."]]
+const AFTER := [["I'd like that in WRITING.", "Another one. I've got a gift. It's mostly BREATH.", "Education. It's like helping, but they don't THANK you.", "I'll put that on the forum. TWICE.",
+	"That's the thing about being right. It's LONELY.", "I didn't even use the good footnote.", "They'll thank me. In about nine years.", "I'd shake their hand, but I've got a finger up.", "My jaw hurts. That's what winning IS.", "Somebody should've been writing that down. I was. In my HEAD.",
+	"I'm not gloating. This is my ordinary FACE.", "They said \"okay\". That's Latin for \"you win\"."], ["I LET that happen.", "I've thought of something. I've just thought of it. It's PERFECT. It's too LATE.", "They'll be up all night. Thinking about how they WON.", "I wasn't warmed up. You've got to warm the JAW up.",
+	"They had FACTS. Nobody told me there'd be facts.", "I'm asking for a recount.", "I'll win it in the shower. I'll win it in there for WEEKS.", "That's one opinion. It's the RIGHT one, but it's only one."]]
+
+
+## The next one of those, so that it's a while before he says any of them again.
+static func _parting(lost: int) -> String:
+	var k := "parting%d" % lost
+	box()[k] = int(box().get(k, -1)) + 1
+	return AFTER[lost][int(box()[k]) % AFTER[lost].size()]
 
 
 # ================================================================ starting one
@@ -261,10 +271,10 @@ static func start(s: Story, who: String) -> void:
 	p.pose = was if was != "asleep" else "stand"
 	if score > 0.0:
 		await s.say(who, t_.won)
-		await s.say("Norb", AFTER[0][int(met[who]) % 4])
+		await s.say("Norb", _parting(0))
 	elif score == 0.0:
 		await s.say(who, t_.lost)
-		await s.say("Norb", AFTER[1][int(met[who]) % 4])
+		await s.say("Norb", _parting(1))
 	else: await s.say("Norb", "I'm leaving. That's not LOSING. That's leaving.")
 	if last and score >= 0.0:
 		b["final"] = true
@@ -969,6 +979,16 @@ static func play(w: String) -> Mini:
 static func robot(g: Game) -> void:
 	for q: Array in COMBOS:
 		if Duel.combo_of(q[1]) != q: push_error("ROBOT FAILED: a combo that isn't: " + q[0])
+	G.extra.erase("debate")
+	for q: Array in COMBOS.slice(0, 8): learn(q[0]) # winning at this is one medal, and nobody else's
+	for k: String in Extras.table("MEDALS"):
+		if Medals.earned(k) and k != "db_combos": push_error("ROBOT FAILED: he hasn't earned " + k)
+	for k: String in Medals.LIST: G.looked["medal_" + k] = 1 # and somebody who was given the lot, once, by mistake
+	G.extra.erase("medals")
+	Medals.give(g)
+	for k: String in Medals.LIST:
+		if G.looked.has("medal_" + k) != Medals.earned(k) and Extras.table("MEDALS").has(k): push_error("ROBOT FAILED: the recount got %s wrong" % k)
+	if not G.looked.has("medal_db_combos"): push_error("ROBOT FAILED: that one WAS his")
 	G.extra.erase("debate")
 	await g.go("pudding", "porch", 45.0, true)
 	for i in 30: await g.get_tree().process_frame

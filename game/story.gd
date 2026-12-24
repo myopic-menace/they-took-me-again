@@ -305,8 +305,11 @@ func use(id: String) -> void:
 	var it := str(now.get("id", "")) + " " + id
 	if it == _doing and Engine.get_process_frames() - g.free_at < 150: return
 	_doing = it
+	var was := g.busy
 	await _use(id)
-	if _doing == it: _doing = ""
+	if _doing != it: return
+	_doing = ""
+	if g.robot and g.busy > was and not _busy_enter and not parting: push_error("ROBOT FAILED: he can't move after \"%s\" (%d, and it was %d)" % [it, g.busy, was])
 
 
 func _use(id: String) -> void:
@@ -899,7 +902,7 @@ func _rummage(id: String) -> void:
 	await Extras.searched(self, id)
 	if not G.did("first_finds"):
 		G.flags["first_finds"] = true
-		g.ui.toast("Found things", "They're in the coat. %s opens it, and there are pages. Food fills up fizz and nerve." % Controls.key("bag"))
+		g.ui.toast("Found things", "They're in the coat. Open it with %s, and there are pages. Food fills up fizz and nerve." % Controls.key("bag"))
 	G.save()
 
 

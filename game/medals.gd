@@ -136,6 +136,7 @@ static func give(g: Game) -> void:
 		Sound.play("win")
 		g.ui.toast("New hat: The Claus", "It's in his coat. He doesn't know how it got there.", Color("ff8a7a"))
 		return
+	if _recount(g): return
 	var due := LIST.keys().filter(func(k: String) -> bool: return not G.looked.has("medal_" + k) and earned(k))
 	if due.size() > 4: # a coat that's older than the medals are
 		for k: String in due: G.looked["medal_" + k] = 1
@@ -146,6 +147,22 @@ static func give(g: Game) -> void:
 		G.looked["medal_" + id] = 1
 		Sound.play("good")
 		g.ui.toast("Self-awarded: " + LIST[id][0], LIST[id][1], Color("ffd05a"))
+
+
+## Up to 0.47.4, winning everything in one of the side games could hand out every medal in extras/ at once, earned or not.
+## Once for each save: if that's what happened, the ones he hasn't earned go back. True if any did. The second time around
+## he brings his old medals along, and there's no telling which those are, so they stay.
+static func _recount(g: Game) -> bool:
+	var b := Extras.box("medals")
+	if b.has("counted"): return false
+	b["counted"] = 1
+	if Plus.on(): return false
+	var not_his := Extras.table("MEDALS").keys().filter(func(k: String) -> bool: return G.looked.has("medal_" + k) and not earned(k))
+	if not_his.size() < 20: return false
+	for k: String in not_his: G.looked.erase("medal_" + k)
+	Sound.play("paper")
+	g.ui.toast("Medals: a recount", "%d of them weren't mine YET. It was a clerical error. I've spoken to the clerk. The clerk's ME." % not_his.size(), Color("ffd05a"))
+	return true
 
 
 static func icon(c: CanvasItem, at: Vector2, k: float, id: String, on: bool) -> void:
