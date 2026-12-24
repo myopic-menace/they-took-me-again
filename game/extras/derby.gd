@@ -109,7 +109,7 @@ static func place(key: String, p: Place) -> void:
 		p.put("hay", 15.6, 2.0 + i * 3.1, 90, {}, {})
 		p.put("hay", 28.4, 2.0 + i * 3.1, 90, {}, {})
 	for q: Array in [[36.0, 21.4], [37.6, 21.8], [36.8, 23.0]]: p.put("hay", q[0], q[1], q[0] * 30.0)
-	p.put("fairstall", 5.0, 19.6, 0, {}, u("dy_pies", "The gravy stall", "\"GRAVY HILL GRAVY.\" It's gravy, in a CUP. It's a hot drink. I won't hear otherwise."))
+	p.put("fairstall", 5.0, 19.6, 0, {"t": "GRAVY", "c": "8a4a1e"}, u("dy_pies", "The gravy stall", "\"GRAVY HILL GRAVY.\" It's gravy, in a CUP. It's a hot drink. I won't hear otherwise."))
 	p.put("dy_sign", 29.8, 6.2, 0, {}, u("dy_sign", "A sign", "\"HILL.\" With an arrow. It's pointing DOWN. They've thought of everything."))
 	for q: Array in [[3.0, 4.0], [7.4, 2.8], [12.0, 5.0], [33.0, 3.4], [38.4, 4.6], [41.6, 9.0], [41.0, 16.0], [2.4, 13.4], [42.0, 31.6], [30.0, 31.8], [20.0, 32.0]]: p.put("tree", q[0], q[1], q[0] * 37.0)
 	for i in 14: p.put("tuft", 3.0 + (i * 13) % 40, 14.0 + (i * 11) % 18, i * 40.0, {}, {"free": true})
