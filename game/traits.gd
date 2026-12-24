@@ -8,7 +8,7 @@ const LIST := [
 	["camel", "Camel", 2, "One can. All day. He's proud of it.", "Fizz lasts twice as long."],
 	["thick", "Thick Skin", 2, "He's read the comments. ALL the comments.", "People tire him out half as fast."],
 	["lecturer", "Born Lecturer", 3, "He once cleared a wedding.", "Explains people to sleep quicker."],
-	["magpie", "Magpie", 3, "It was just LYING there. In a drawer. In a house.", "Finds one more thing in every drawer."],
+	["magpie", "Magpie", 3, "It was just LYING there. In a drawer. In a house.", "Finds something in more drawers."],
 	["beige", "Forgettable", 4, "His own yearbook has a question mark.", "Guards don't see him from as far."],
 	["stomach", "Iron Stomach", 2, "It's not \"expired\". It's \"experienced\".", "Food does twice the good."],
 	["breather", "Loud Breather", -3, "You can hear him from the porch. NEXT door's porch.", "Guards notice him from further off."],
@@ -119,7 +119,7 @@ class Form extends Mini:
 	var got: Array = []
 	var job := 0
 	var _sure := false
-	var said := "Good points have to be paid for. In issues."
+	var said := "You only fill this in once. Good points are paid for in issues."
 
 	func begin() -> void:
 		job = randi() % JOBS.size()

@@ -273,7 +273,37 @@ static func pool(p: Place, id: String) -> Array:
 	return l
 
 
-## The same things are always in the same places, all through a game (newtown.gd).
+## How likely there's something in one that hasn't got anything he's bound to find. People keep junk in a box, and very
+## little in an oven. More than half of them all are empty.
+const LIKELY := {"kitchen": 0.25, "clothes": 0.3, "paper": 0.2, "garage": 0.35, "trash": 0.35, "couch": 0.35, "junk": 0.4, "shop": 0.25, "alien": 0.3, "moon": 0.35, "bureau": 0.25, "woods": 0.35, "below": 0.35}
+## What he says when there's nothing.
+const NOTHING := {
+	"kitchen": ["Nothing. Just kitchen things, being USED.", "It's all plates. Not one SECRET plate."],
+	"clothes": ["It's just clothes. They're FOLDED. Who does that?", "Nothing in the pockets. I checked them twice."],
+	"paper": ["It's bills. It's only bills. Poor guy.", "Nothing. It's in alphabetical order, and it's STILL nothing."],
+	"garage": ["Just tools. And they're all where they GO.", "Sawdust. Ordinary sawdust."],
+	"trash": ["It's just trash. I've got STANDARDS.", "Somebody's already been through this. PROFESSIONALLY."],
+	"couch": ["Crumbs. I'll leave them for the next guy.", "Nothing down there but springs."],
+	"junk": ["It's packing paper. All the way DOWN.", "Empty. Somebody's keeping a box of NOTHING."],
+	"shop": ["It's all for sale. I'm not a THIEF.", "Just stock. In rows."],
+	"alien": ["Nothing. Or it's something, and I can't SEE it.", "Empty. Very clean. Suspiciously clean."],
+	"moon": ["Nothing. It's the Moon. It's MOSTLY nothing.", "Just more Moon."],
+	"bureau": ["It's empty. There's a form in it that says it's empty.", "Nothing. They're very good at nothing."],
+	"woods": ["Pine needles. I'm not falling for that.", "Nothing but a moth. He's got it nice in there."],
+	"below": ["Dust. And a bit of dark.", "Nothing. Somebody got here before me. In about 1961."]}
+
+
+## Something to eat, or to build with. There's one of each in town to find, and after that they're rarer than the rest.
+static func useful(k: String) -> bool:
+	return FINDS[k][2] == "food" or WsOrders.SORTS.values().any(func(l: Array) -> bool: return k in l) or Workshop.GADGETS.values().any(func(q: Dictionary) -> bool: return q.needs.any(func(n: Array) -> bool: return k in n[1]))
+
+
+static func nothing(p: Place, id: String) -> String:
+	return (NOTHING.get(sort(p, id), NOTHING.junk) as Array).pick_random()
+
+
+## The same things are always in the same places, all through a game (newtown.gd). Mostly it's one thing or nothing: he
+## isn't the first to have looked. The very first time there's always something, or he'd never know to look.
 static func inside(p: Place, id: String) -> Array:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = NewTown.drawer("%s/%s" % [p.key, id])
@@ -284,10 +314,11 @@ static func inside(p: Place, id: String) -> Array:
 			out.append(h[0])
 	var sure := NewTown.sure(p, id) # instead of as many of the others
 	out += sure
-	for i in -sure.size() + int([1, 1, 2, 2, 3][rng.randi() % 5]) + (1 if Traits.has("magpie") else 0) + (1 if absi(rng.seed) % 12 < Traits.level("rummage") else 0):
-		var k: String = l[rng.randi() % l.size()]
-		if k not in out:
-			out.append(k)
+	rng.randi() # how many there were, once. What's in it is still what it was
+	var k: String = l[rng.randi() % l.size()] if not l.is_empty() else ""
+	var odds: float = (LIKELY.get(sort(p, id), 0.3) if sure.is_empty() else 0.0) + (0.3 if Traits.has("magpie") else 0.0) + Traits.level("rummage") * 0.015
+	if k != "" and useful(k): odds *= 0.4
+	if k != "" and k not in out and (rng.randf() < odds or out.is_empty() and not G.did("first_finds")): out.append(k)
 	return out
 
 
@@ -528,7 +559,7 @@ class Pockets extends Mini:
 			G.nerve = minf(1.0, G.nerve + 0.35 * Traits.food())
 			Traits.learn("snack", 3.0)
 			Sound.play("fizz")
-			said = ["Crunch.", "I regret nothing.", "It's got a second flavor. Under the first one.", "That's the best thing I've ever eaten standing UP."].pick_random()
+			said = Fresh.of(["Crunch.", "I regret nothing.", "It's got a second flavor. Under the first one.", "That's the best thing I've ever eaten standing UP."])
 			at_ = clampi(at_, 0, maxi(0, list().size() - 1))
 		elif id in G.owned:
 			G.looks["pick"] = "" if G.looks.get("pick", "") == id else id

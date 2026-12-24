@@ -41,6 +41,10 @@ const DONE_WITH := ["Its work's done. It's retired. It LIVES here now.", "I have
 ## What the story gave him. The story takes back whatever it needs, so there's never anything to work out.
 const STORY := {
 	"batteries": "They go in the radio, in the basement.",
+	"cellkey": "It opens the cell, at the Sheriff's office.",
+	"libkey": "It opens the library, after hours.",
+	"boothkey": "It opens the projection booth, at the drive-in, by day.",
+	"transkey": "It opens the transmitter room, at WPUD.",
 	"hanger": "It goes on top of the radio, in the basement.",
 	"camera": "For proof. {photo} takes a picture, any time I'm out walking.",
 	"torch": "For the dark. {torch} turns it on and off.",
