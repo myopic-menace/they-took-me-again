@@ -345,10 +345,13 @@ static func use(s: Story, id: String) -> bool:
 
 ## The lady at the counter's got a shelf of her own. Until it's stocked, there's only the glass.
 static func _case(g: Game) -> void:
-	if ResourceLoader.exists("res://extras/spy.gd"):
-		await load("res://extras/spy.gd").shelf(g)
+	if not G.did("case_aisle9"): # not till the manager owes him one
+		await g.talk([["Norb", "Cameras the size of a button. A pen that's a MICROPHONE. Glasses that can see BEHIND you."], ["Norb", "It's locked. There's a sign. \"NOT FOR SALE TO: MR. N. PLUNKETT.\""], ["Norb", "...It's LAMINATED."]])
 		return
-	await g.talk([["Norb", "Cameras the size of a button. A pen that's a MICROPHONE. Glasses that can see BEHIND you."], ["Norb", "It's locked. There's a sign. \"NOT FOR SALE TO: MR. N. PLUNKETT.\""], ["Norb", "...It's LAMINATED."]])
+	if num("case_sign") == 0:
+		put("case_sign", 1)
+		await g.talk([["Norb", "There's a new sign. \"MR. N. PLUNKETT MAY BUY ONE THING AT A TIME. HE KNOWS WHY.\""], ["Norb", "I DO know why. ...It's laminated as WELL."]])
+	if ResourceLoader.exists("res://extras/spy.gd"): await load("res://extras/spy.gd").shelf(g)
 
 
 static func _dad() -> bool: return Folk.knows("solder") or G.did("case_solder")
@@ -591,6 +594,9 @@ static func robot(g: Game) -> void:
 			for i in TALK[w].size(): await s.use("@" + w)
 	for i in KNOCKS.size() + 1: await s.use("up_inndoor")
 	for id: String in ["up_case", "up_massage", "up_fountain", "up_milk", "up_corral"]: await s.use(id)
+	G.flags["case_aisle9"] = true
+	await s.use("up_case")
+	G.flags.erase("case_aisle9")
 	for q: Array in GOODS:
 		if q[0] == "machine": continue
 		got().clear()
