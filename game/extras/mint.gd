@@ -201,7 +201,8 @@ static func people(p: Place) -> void:
 static func _shelf(p: Place) -> void:
 	if p.things.has("mt_binder"): p.remove("mt_binder")
 	var got: Array = FIGS.filter(func(q: Array) -> bool: return sub("figs").has(q[0])).map(func(q: Array) -> String: return q[0])
-	p.put("mt_shelf", 1.72, 1.4, 0, {"figs": got, "vex": int(box().get("vex", 0))}, {"id": "mt_binder", "name": "The Collection", "reach": 1.5})
+	var at := Lair.spot_of("mt_binder", [1.72, 1.4, 0.0])
+	p.put("mt_shelf", at[0], at[1], at[2], {"figs": got, "vex": int(box().get("vex", 0))}, {"id": "mt_binder", "name": "The Collection", "reach": 1.5})
 	p._mark_paths()
 
 
