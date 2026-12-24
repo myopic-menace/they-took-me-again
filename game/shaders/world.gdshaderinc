@@ -10,6 +10,8 @@ global uniform sampler2D snow_mask : filter_nearest, repeat_disable;
 global uniform float snow;
 global uniform float wet; // rained on
 global uniform float mist;
+global uniform float indoors; // 1 while he's in a house, and in between on the way through the door
+global uniform vec4 home_rect; // that house: x, z, and the far corner
 global uniform vec4 fog_colour;
 global uniform vec4 far_off; // the dark past the edge of the map, and whether things fade into it
 instance uniform float dry = 0.0; // people shake it off
@@ -21,6 +23,25 @@ float hash(vec2 p) {
 	p = fract(p * vec2(0.1031, 0.1030) + 0.137);
 	p += dot(p, p.yx + 33.33);
 	return fract((p.x + p.y) * p.y * 7.31);
+}
+
+// 1 for what's in the house he's in, however high up. The outside of its walls doesn't count.
+float at_home() {
+	vec2 p = world_at.xz + world_n.xz * 0.2;
+	float edge = world_at.y > 0.03 ? 0.12 : 0.0; // the tops of the walls, but none of the lawn
+	return step(home_rect.x - edge, p.x) * step(home_rect.y - edge, p.y) * step(p.x, home_rect.z + edge) * step(p.y, home_rect.w + edge);
+}
+
+// 1 where the weather gets in.
+float roofless() {
+	float open = world_at.y > 2.3 ? 1.0 : texture(snow_mask, (world_at.xz + world_n.xz * 0.2) / vision_rect.zw).r;
+	return indoors > 0.0 ? open * (1.0 - indoors * at_home()) : open;
+}
+
+// From inside, the outside is held back: a little of it through the window, close by, and the rest only just there.
+float held_back(float sees) {
+	float near = 1.0 - smoothstep(3.5, 11.0, length(world_at.xz - player_at.xz));
+	return mix(0.10, 0.46, smoothstep(0.45, 1.0, sees) * near);
 }
 
 vec3 pattern(int k, vec3 c, vec2 uv) {
@@ -124,7 +145,7 @@ vec3 pattern(int k, vec3 c, vec2 uv) {
 
 // Rain on whatever faces up, out of doors: darker, and lying about in the road.
 vec3 rained_on(vec3 c, int k) {
-	float open = world_at.y > 2.3 ? 1.0 : texture(snow_mask, (world_at.xz + world_n.xz * 0.2) / vision_rect.zw).r;
+	float open = roofless();
 	float flat_ = smoothstep(0.5, 0.85, world_n.y) * open * (1.0 - dry) * wet;
 	c *= 1.0 - 0.34 * flat_;
 	if (flat_ > 0.05 && world_at.y < 0.2 && (k == 7 || k == 12 || k == 13)) {
@@ -145,7 +166,7 @@ vec3 rained_on(vec3 c, int k) {
 
 // Fog: thicker the farther it is from him, and it drifts.
 float fogged() {
-	float open = world_at.y > 2.3 ? 1.0 : texture(snow_mask, (world_at.xz + world_n.xz * 0.2) / vision_rect.zw).r;
+	float open = roofless();
 	vec2 q = world_at.xz * 0.16 + vec2(TIME * 0.05, TIME * 0.02);
 	float drift = sin(q.x * 2.1 + sin(q.y * 1.7)) * 0.5 + sin(q.y * 3.3 + q.x) * 0.5;
 	float far = length(world_at.xz - player_at.xz) + drift * 1.1;

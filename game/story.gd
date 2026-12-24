@@ -455,6 +455,7 @@ func _use(id: String) -> void:
 		"cork": await g.papers("board")
 		"chart":
 			if G.did("files"):
+				G.looked["chart"] = true
 				await g.play(Chores.Page.new())
 			else:
 				g.bark("Mom's chart. \"GOOD BOY POINTS\". I'm THIRTY FOUR. ...What do I get for ten?")
@@ -562,6 +563,9 @@ func case_at(id: String) -> String:
 	return _wanted().get(id, "petty" if Petty.on() and Petty.wants(id) else "")
 
 
+## Two of the same thing side by side, where only one was ever meant. Nobody can tell which.
+const TWINS := {"normbin": "x_bin_67_334"}
+
 var _want := {}
 var _want_for: Array = []
 
@@ -580,16 +584,27 @@ func _wanted() -> Dictionary:
 		if n > 0: l.append(c.id)
 		else: fresh.append(c.id)
 	l += fresh
+	if G.looked.has("chart"): # Mom's asked him by now, whether or not he's following it. Nobody gets asked out of the blue, though
+		for c: Dictionary in Chores.LIST:
+			if int(G.cases.get(c.id, 0)) >= 0 and not (c.stops[int(G.cases.get(c.id, 0))].at as String).begins_with("@"): l.append(c.id)
 	if Tips.on(): l.append("tip")
 	if Daily.on(): l.append("daily")
 	l.append("last")
 	for k: String in l:
-		if k in ["petty", "hiding"] or k != now.get("only_case", k): continue
+		if k in ["petty", "hiding"] or not _lets_in(k): continue
 		var n := Cases.next(k)
 		if n.is_empty() or not _here(n): continue
 		var at: String = (n.at as String).get_slice(":", (n.at as String).count(":"))
 		if not _want.has(at): _want[at] = k
+	for id: String in TWINS: # whichever he's nearest to will do
+		if _want.has(id) and not _want.has(TWINS[id]): _want[TWINS[id]] = _want[id]
 	return _want
+
+
+## While he's on his very first case, no other one gets in the way by itself. But what he has picked, and has an arrow to, always
+## answers, and so does whatever he's begun, and Mom's chores.
+func _lets_in(k: String) -> bool:
+	return k in [now.get("only_case", k), G.follow] or k.begins_with("c_") or int(G.cases.get(k, 0)) > 0
 
 
 ## People get about, but there's more than one guestbook.
@@ -624,7 +639,7 @@ func _case(k: String) -> void:
 			g.ui.toast("It'll keep: " + c.title, "It's in The Files, for when I've got a while.", UI.AMBER)
 			return
 	if n < c.stops.size() and c.stops[n].has("story"): Track.pick(k)
-	elif not Track.on_story() and (Cases.next(G.follow).is_empty() or (n == 0 and int(G.cases.get(G.follow, 0)) == 0)): G.follow = k
+	elif not Track.on_story() and (Cases.next(G.follow).is_empty() or (n == 0 and int(G.cases.get(G.follow, 0)) == 0 and not c.has("chore"))): G.follow = k
 	if n < c.stops.size():
 		var s: Dictionary = c.stops[n]
 		if n == 0 and await Plus.recall(self, c): return
@@ -948,7 +963,7 @@ func usable(id: String) -> bool:
 
 func wants(id: String) -> bool:
 	var c := case_at(id)
-	return now.get("on", {}).has(id) or c != "" and Pace.marks(c) or (id == "radio" and G.did("heard") and not OnAir.next("basement").is_empty()) or (id == "wpudmic" and not OnAir.next("hill").is_empty()) or Extras.wants(id)
+	return now.get("on", {}).has(id) or c != "" and Pace.marks(c) and id not in TWINS.values() or (id == "radio" and G.did("heard") and not OnAir.next("basement").is_empty()) or (id == "wpudmic" and not OnAir.next("hill").is_empty()) or Extras.wants(id)
 
 
 func verb(id: String) -> String:
@@ -965,6 +980,8 @@ func verb(id: String) -> String:
 	var more := Extras.verb(id)
 	if more != "" and case_at(id) == "": return more
 	if case_at(id) != "" and not id.begins_with("@"):
+		var c := case_at(id)
+		if c.begins_with("c_") and Cases.find(c).stops.size() == 1: return Cases.find(c).title
 		return "Investigate: " + g.place.things[id].name
 	if id.begins_with("@"):
 		return "Talk to " + id.substr(1).get_slice(",", 0)

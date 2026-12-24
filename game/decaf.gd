@@ -921,6 +921,9 @@ class Hud extends Control:
 		set_anchors_preset(Control.PRESET_FULL_RECT)
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 
+	func _process(_dt: float) -> void:
+		if not Game.me.playing: queue_free() # he's gone back to the title
+
 	func _draw() -> void:
 		if n == null or n.over or n.g.busy > 0 and n.g.ui.black.color.a > 0.5: return
 		var c := Vector2(size.x - 250, 58)
