@@ -493,7 +493,7 @@ static func tick(g: Game, dt: float) -> void:
 		elif not car.said and car.n.position.distance_to(g.norb.position) < 11.0:
 			car.said = true
 			Sound.play("honk")
-			g.bark(PASSING[randi() % PASSING.size()], car.n)
+			g.bark(Fresh.of(PASSING), car.n)
 	elif num("van") >= VISITS.size() and G.seconds > float(box().get("next_van", 0.0)):
 		for c: Dictionary in g.life.cars: # it's traffic like any other, so it stops for people, and nobody drives through it
 			if c.n != null or c.r[1] < 0: continue

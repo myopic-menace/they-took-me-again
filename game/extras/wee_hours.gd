@@ -88,7 +88,7 @@ static func settle(g: Game, now := false) -> void:
 			if near and not now:
 				Sound.play("door", -8.0)
 				g.face(w, g.norb)
-				g.bark(BACK.pick_random(), w)
+				g.bark(Fresh.of(BACK), w)
 
 
 static func people(p: Place) -> void:

@@ -281,7 +281,7 @@ static func work(s: Story, k: String) -> void:
 	var kind: String = j[0]
 	var first := at("best_" + k) == 0
 	if first: await Workshop.say(s, j[4])
-	else: await Workshop.say(s, [["Norb", AGAIN[kind].pick_random()]])
+	else: await Workshop.say(s, [["Norb", Fresh.of(AGAIN[kind])]])
 	var opts: Dictionary = j[3].duplicate()
 	opts["who"] = j[1]
 	g.lock()
@@ -386,8 +386,8 @@ class Slips extends Workshop.Paper:
 			if i == n: draw_rect(r.grow(7), UI.AMBER)
 			sheet(r, {"couch": Color("f6f0dc"), "bag": Color("cfe4f0"), "wash": Color("f4d4dc"), "mow": Color("e4f0c8"), "knot": Color("e0d4f4")}[j[0]])
 			draw_circle(r.position + Vector2(132, 12), 6.0, Color("b8443a"))
-			hand(r.position + Vector2(18, 48), OddJobs.TITLE[j[0]], 25, Color("8a2a2a"), 236)
-			hand(r.position + Vector2(18, 84), j[2], 21, INK, 232)
+			hand(r.position + Vector2(18, 48), OddJobs.TITLE[j[0]], fit(Kit.hand, OddJobs.TITLE[j[0]], 25, 232), Color("8a2a2a"), 236)
+			hand(r.position + Vector2(18, 84), j[2], 21, INK, 232, 180)
 			hand(r.position + Vector2(18, 262), "signed, " + (j[1] as String), 19, Color("4a4a5a"), 232)
 			var got := OddJobs.stars(k)
 			if OddJobs.at("best_" + k) == 0: hand(r.position + Vector2(18, 298), "$%d to $%d" % [OddJobs.PAY[1] + OddJobs.FIRST, OddJobs.PAY[3] + OddJobs.FIRST], 24, Color("2a6a3a"), 232)

@@ -279,14 +279,14 @@ func go(who: String) -> void:
 func beryl() -> void:
 	var key: String = s.g.place.key
 	if key in pins():
-		await talk([["Beryl", ["One of each, dear. That's the rule. It's my rule.", "You've got this one. Go somewhere ELSE.", "Look at them all, on your hat." if "wa_pins" in G.owned else "There's nine, dear. Have you been everywhere?"].pick_random()]])
+		await talk([["Beryl", Fresh.of(["One of each, dear. That's the rule. It's my rule.", "You've got this one. Go somewhere ELSE.", "Look at them all, on your hat." if "wa_pins" in G.owned else "There's nine, dear. Have you been everywhere?"])]])
 		return
 	if "Beryl" in s.g.place.get_meta("wa_said", []):
 		await talk([["Beryl", "Next time, dear. I'll be about. I'm always about."]])
 		return
 	s.g.place.set_meta("wa_said", s.g.place.get_meta("wa_said", []) + ["Beryl"])
 	await talk([["Beryl", "I do pins, dear. One for every place there is, and you can't buy them." if pins().is_empty() else "You again! I've got one for here, too."], ["Beryl", "Tell me something TRUE, and it's yours."]])
-	var l := [TRUE_.pick_random(), FALSE_.pick_random()]
+	var l := [Fresh.of(TRUE_), Fresh.of(FALSE_)]
 	var good: String = l[0]
 	l.shuffle()
 	var i := await ask(l)

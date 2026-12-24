@@ -281,7 +281,7 @@ class Round extends Mini:
 			said_t = 9.0
 			Sound.play("good")
 		else:
-			_say(["That's a TREE'S letter now.", "It's gone on the roof. They'll get it in the spring.", "Somebody's dog has got it. He's READING it.", "That's the wrong house. They'll be so CONFUSED."][randi() % 4], false)
+			_say(Fresh.of(["That's a TREE'S letter now.", "It's gone on the roof. They'll get it in the spring.", "Somebody's dog has got it. He's READING it.", "That's the wrong house. They'll be so CONFUSED."]), false)
 			Sound.play("bonk", -8.0)
 
 	func _say(w: String, ok: bool) -> void:
@@ -347,6 +347,7 @@ class Round extends Mini:
 		for i in 4: draw_circle(a + Vector2(794 + i * 20, 31), 6.5, UI.GREEN if i >= left.size() else Color("3a4444"))
 		if said_t > 0.0 or ended:
 			var h := 34.0 + 24.0 * ceilf(Kit.hand.get_string_size(said, HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x / 760.0)
+			if Settings.large: h = Kit.hand.get_multiline_string_size(said, HORIZONTAL_ALIGNMENT_LEFT, 776, 22).y + 22.0
 			draw_rect(Rect2(r.position + Vector2(20, 12), Vector2(808, h)), Color(0, 0, 0, 0.72))
 			draw_multiline_string(Kit.hand, r.position + Vector2(38, 42), said, HORIZONTAL_ALIGNMENT_LEFT, 776, 22, -1, UI.TEXT if good else Color("ffb09a"))
 

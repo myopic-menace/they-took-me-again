@@ -286,7 +286,7 @@ class Round extends Shift:
 			elif streak % 5 == 0:
 				tips += 1
 				say_(HIT[(streak / 5) % HIT.size()])
-			if hits.count(lot.who) == 2 and randf() < 0.5: talk.append([lot.who, ["Right on the mat. Both times. I moved the mat to check.", "My paper was on my doorstep. I didn't know what to do. I've never seen the front of it dry."].pick_random()])
+			if hits.count(lot.who) == 2 and randf() < 0.5: talk.append([lot.who, Fresh.of(["Right on the mat. Both times. I moved the mat to check.", "My paper was on my doorstep. I didn't know what to do. I've never seen the front of it dry."])])
 		elif has("wet"):
 			streak = 0
 			pop_(at, "SOUP", Color("a8d0ff"))
@@ -685,7 +685,7 @@ class Cross extends Shift:
 
 	func _draw() -> void:
 		frame("THE CROSSING", "%s left or right: stop that side, and again to let it go. %s: send somebody over." % [Controls.key("move"), Controls.key("use")])
-		head("near misses: %d of 3" % strikes, "%d points    %d s" % [points, maxi(0, int(ceilf(secs() - clock)))])
+		head("near misses: %d of 3" % strikes, "%d point%s    %d s" % [points, "" if points == 1 else "s", maxi(0, int(ceilf(secs() - clock)))])
 		done_draw()
 
 	func paint(c: Control) -> void:
@@ -903,13 +903,13 @@ class Lost extends Shift:
 			points += n
 			if streak % 4 == 0: tips += 1
 			noise("good", -4.0, 1.0 + streak * 0.04)
-			say_(YES.pick_random() if k < N else NONE.pick_random(), 1.9)
+			say_(Fresh.of(YES) if k < N else Fresh.of(NONE), 1.9)
 			pop_(Vector2(120, 250), "+%d%s" % [n, "" if n == 3 else "  (slow)"], Color("a8f0b0"))
 			if k < N and randf() < 0.3: talk.append([name_, "You found my %s, hon. I didn't think I'd described it right. I hadn't." % KINDS[shelf[k].kind] if name_ in ["Wanda", "Dot", "Mom"] else "You found my %s. I'd given up. I'd given it a FUNERAL." % KINDS[shelf[k].kind]])
 		else:
 			streak = 0
 			noise("bad", -5.0)
-			say_("They've gone. They got BORED." if k < 0 else WAS[served % 2] if k == N else NO.pick_random(), 1.9)
+			say_("They've gone. They got BORED." if k < 0 else WAS[served % 2] if k == N else Fresh.of(NO), 1.9)
 		if k >= 0 and k < N: # it's gone, and there's always something else been lost
 			shelf[k] = _new()
 			fresh = k
@@ -961,7 +961,7 @@ class Lost extends Shift:
 			c.draw_rect(Rect2(10, 12, 236, tall), Color("f6f0dc"))
 			c.draw_colored_polygon(PackedVector2Array([Vector2(112, 11 + tall), Vector2(136, 11 + tall), Vector2(126, 28 + tall)]), Color("f6f0dc"))
 			for i in range(1, mini(said_so_far() + 1, clues.size())): c.draw_line(Vector2(22, 19 + i * 44), Vector2(234, 19 + i * 44), Color("2a2420", 0.25), 1.0) # where one ends and the next begins
-			for i in said_so_far(): c.draw_multiline_string(Kit.ui, Vector2(22, 38 + i * 44), clues[i][0], HORIZONTAL_ALIGNMENT_LEFT, 216, 19, 2, Color("2a2420"))
+			for i in said_so_far(): c.draw_multiline_string(Kit.ui, Vector2(22, 38 + i * 44), clues[i][0], HORIZONTAL_ALIGNMENT_LEFT, 216, fit(Kit.ui, clues[i][0], 19, 216, 46), 2, Color("2a2420"))
 			if said_so_far() < clues.size(): c.draw_string(Kit.ui, Vector2(22, 38 + said_so_far() * 44), "Um...", HORIZONTAL_ALIGNMENT_LEFT, -1, 19, Color("6a6058"))
 		for i in N:
 			var r := slot(i)

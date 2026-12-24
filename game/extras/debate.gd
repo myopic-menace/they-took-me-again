@@ -473,7 +473,7 @@ static func mic(s: Story) -> void:
 		await s.say("Norb", "I'm not going to SING, Wanda.")
 		await s.say("Wanda", "One at a time, then. You keep the mic till somebody shuts you up.")
 		g.hush()
-	await s.say("Norb", ["It's on. It's been on this whole TIME.", "Testing. TESTING. One, two. ...That's all the numbers I need.", "There's nobody in line. That's because they're AFRAID."].pick_random())
+	await s.say("Norb", Fresh.of(["It's on. It's been on this whole TIME.", "Testing. TESTING. One, two. ...That's all the numbers I need.", "There's nobody in line. That's because they're AFRAID."]))
 	var i := await g.ask(["Take on all comers (best: %d in a row)" % int(b.get("mic", 0)), "Leave it"])
 	g.hush()
 	if i != 0:
@@ -835,7 +835,10 @@ class Duel extends Mini:
 
 	func slot(k: int) -> Rect2:
 		var w := minf(290.0, (size.x - 60.0) / 4.0 - 10.0)
-		return Rect2(size.x / 2 + (k - 2) * (w + 10.0) + 5.0, size.y - 88, w, 66)
+		return Rect2(size.x / 2 + (k - 2) * (w + 10.0) + 5.0, size.y - 88 - up(), w, 66)
+
+	## Room underneath for the way out, when that's bigger.
+	func up() -> float: return 26.0 if Settings.large else 0.0
 
 	func _hatrow(at: Vector2, n: int, of: int, col: Color, right := false) -> void:
 		for i in of:
@@ -893,7 +896,7 @@ class Duel extends Mini:
 				draw_rect(Rect2(r.get_center() + Vector2(-long / 2, 20), Vector2(long, 27)), dark)
 				middle(r.get_center() + Vector2(0, 39), next_, 20, UI.TEXT)
 		# what's been said
-		var b := Rect2(size.x / 2 - 460, size.y - 226, 920, 126)
+		var b := Rect2(size.x / 2 - 460, size.y - 226 - up(), 920, 126)
 		draw_rect(b, dark)
 		draw_rect(b, UI.LINE, false, 2)
 		var past := maxf(196.0, Kit.bold.get_string_size(who + ":", HORIZONTAL_ALIGNMENT_LEFT, -1, 21).x + 34.0)
@@ -910,11 +913,11 @@ class Duel extends Mini:
 			draw_rect(Rect2(at - Vector2(w / 2, 38), Vector2(w, 52)), Color(0, 0, 0, 0.72))
 			middle(at, news, 38, news_c, Kit.title)
 		# breath, and how sharp he is
-		draw_rect(Rect2(b.position.x, b.position.y - 36, (210 if notes > 0 else 84) + top_breath * 20, 32), dark)
+		draw_rect(Rect2(b.position.x, b.position.y - 36, (210 * Kit.large if notes > 0 else 84.0 * Kit.large) + top_breath * 20, 32), dark)
 		text(Vector2(b.position.x + 8, b.position.y - 14), "BREATH", 18, UI.DIM, Kit.bold)
 		for i in top_breath:
-			draw_circle(Vector2(b.position.x + 84 + i * 20, b.position.y - 20), 7, Color("9ad0ff") if i < breath else Color(1, 1, 1, 0.14))
-		if notes > 0: text(Vector2(b.position.x + 92 + top_breath * 20, b.position.y - 14), "FOOTNOTES " + "¹²³".substr(0, notes), 18, UI.AMBER, Kit.bold)
+			draw_circle(Vector2(b.position.x + (92 if Settings.large else 84) + i * 20, b.position.y - 20), 7, Color("9ad0ff") if i < breath else Color(1, 1, 1, 0.14))
+		if notes > 0: text(Vector2(b.position.x + (100 if Settings.large else 92) + top_breath * 20, b.position.y - 14), "FOOTNOTES " + "¹²³".substr(0, notes), 18, UI.AMBER, Kit.bold)
 		# his four answers
 		for k in 4:
 			var r := slot(k)
@@ -925,7 +928,7 @@ class Duel extends Mini:
 			draw_rect(r, UI.AMBER if shows else UI.GREEN if can else Color("3a3e40"), false, 2)
 			middle(r.position + Vector2(r.size.x / 2 + 11, 27), MOVES[k][0], 23, UI.TEXT if can else UI.DIM, Kit.bold)
 			_arrow(r.position + Vector2(r.size.x / 2 - 10 - Kit.bold.get_string_size(MOVES[k][0], HORIZONTAL_ALIGNMENT_LEFT, -1, 23).x / 2, 19), k, UI.AMBER if can else UI.DIM)
-			middle(r.position + Vector2(r.size.x / 2, 54), makes[2] if shows else MOVES[k][1], 20, UI.AMBER if shows else UI.DIM)
+			middle(r.position + Vector2(r.size.x / 2, 54), makes[2] if shows else MOVES[k][1], fit(Kit.ui, makes[2] if shows else MOVES[k][1], 20, r.size.x - 14), UI.AMBER if shows else UI.DIM)
 		# the combos he knows, and how far along each one is
 		var known := COMBOS.filter(func(q: Array) -> bool: return Debate.knows(q[0]))
 		var x := size.x - 296

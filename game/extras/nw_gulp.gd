@@ -169,11 +169,11 @@ func used(id: String) -> bool:
 			return true
 		var q: Array = queue[i]
 		if hand == "":
-			g.bark(q[1] if twist != "mumble" else ["...", "(they're looking at the shelf)", "I said it ONCE."][randi() % 3], who)
+			g.bark(q[1] if twist != "mumble" else Fresh.of(["...", "(they're looking at the shelf)", "I said it ONCE."]), who)
 			return true
 		if hand != q[2]:
 			left = maxf(1.0, left - by(4.0, 8.0))
-			g.bark(WRONG[randi() % WRONG.size()], who)
+			g.bark(Fresh.of(WRONG), who)
 			Sound.play("bonk", -6.0)
 			hand = ""
 			_sign()

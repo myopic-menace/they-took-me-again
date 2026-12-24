@@ -294,7 +294,7 @@ static func _pack(s: Story, k: int) -> void:
 	if first:
 		await g.talk([["Norb", "There'll be more. People drop things. People have always been CARELESS with what matters."], ["Norb", "And half this town's got a few at the back of a drawer. I'll ask. Politely. With my ELBOWS."]])
 		if g.place.key == "basement": _shelf(g.place)
-	else: g.bark(["The gum's from 1989. I've left it in. It's a WITNESS.", "A double. That isn't a waste. That's CURRENCY.", "I opened that with my teeth. Like a gentleman.", "I know this ink. They only made that blue for ONE summer."].pick_random())
+	else: g.bark(Fresh.of(["The gum's from 1989. I've left it in. It's a WITNESS.", "A double. That isn't a waste. That's CURRENCY.", "I opened that with my teeth. Like a gentleman.", "I know this ink. They only made that blue for ONE summer."]))
 	_all(s)
 
 
@@ -446,7 +446,7 @@ static func open_(s: Story) -> void:
 		G.points += 2
 		G.cred += 2
 		await g.talk([["Mom", "And the winner is my little boy! I've got you a mug, hon."], ["Norb", "It says \"WORLD'S OKAYEST GOLFER\"."], ["Mom", "It was that or the one with the chip."], ["Norb", "I'll treasure it. I'll never drink from it. I might drink from it ONCE."]])
-	else: g.bark(["Still the champion. The sandwiches were stale. VICTORY wasn't.", "They keep coming back. I keep having better RECTANGLES.", "I'd like to thank me."].pick_random())
+	else: g.bark(Fresh.of(["Still the champion. The sandwiches were stale. VICTORY wasn't.", "They keep coming back. I keep having better RECTANGLES.", "I'd like to thank me."]))
 	Sound.play("win")
 	g.ui.toast("Kitchen Table Champion", "Three spare cards%s." % (", two Good Boy Points, and a mug" if first else ""), Color("ffb070"))
 	if g.place.key == "basement": _shelf(g.place)
@@ -510,7 +510,7 @@ static func _collection(s: Story) -> void:
 static func _vex(s: Story) -> void:
 	var g := s.g
 	if int(box().vex) >= 2:
-		g.bark(["He's in a box, in a box. He's never been safer. I've never been worse.", "I could open the OUTER box. That's allowed. ...No. It's a gateway box.", "Happy birthday to me."].pick_random())
+		g.bark(Fresh.of(["He's in a box, in a box. He's never been safer. I've never been worse.", "I could open the OUTER box. That's allowed. ...No. It's a gateway box.", "Happy birthday to me."]))
 		return
 	g.lock()
 	await g.say("Norb", "Captain Vex. Mint. In box. I'm just going to...")
@@ -825,8 +825,8 @@ class Binder extends Mini:
 
 	func _draw() -> void:
 		var pick := o.has("pick")
-		frame("PICK YOUR FIVE" if pick else "THE BINDER: %d of %d" % [Mint.found(), Mint.CARDS.size()], "[%s] [%s]: turn the page. %s: %s. %s: %s" % [Controls.key("prev"), Controls.key("next"), Controls.key("use"), "in or out" if pick else "gold edge (3 spares)", Controls.key("back"), "done" if pick else "close it"])
-		if pick: text(area.position + Vector2(596, 58), "%d of 5 cards, %d of %d points" % [five.size(), Mint.cost(five), Mint.MOST], 21, UI.AMBER, Kit.bold)
+		frame("PICK YOUR FIVE" if pick else "THE BINDER: %d of %d" % [Mint.found(), Mint.CARDS.size()], "[%s] [%s]: turn the page. %s: %s. %s: %s" % [Controls.key("prev"), Controls.key("next"), Controls.key("use"), "in or out" if pick else "gold edge (it takes 3 spares)", Controls.key("back"), "done" if pick else "close it"])
+		if pick: text(area.position + Vector2(596, 62), "%d of 5 cards, %d of %d points" % [five.size(), Mint.cost(five), Mint.MOST], 21, UI.AMBER, Kit.bold)
 		elif Mint.spare() > 0: text(area.position + Vector2(596, 58), "Spares: %d. Gold: %d" % [Mint.spare(), Mint.sub("gilt").size()], 21, UI.AMBER, Kit.bold)
 		if said != "": middle(area.position + Vector2(300, 470), said, 21, UI.AMBER, Kit.hand)
 		for i in 12:
@@ -925,9 +925,9 @@ class Loupe extends Mini:
 		text(g + Vector2(18, 68), "On a REAL one:", 21, Color("3a342c"), Kit.bold)
 		var i := 0
 		for k: String in TELLS:
-			text(g + Vector2(18, 108 + i * 38), "- " + TELLS[k][0], 21, Color("3a342c"))
+			text(g + Vector2(18, 108 + i * 38), "- " + TELLS[k][0], fit(Kit.ui, "- " + TELLS[k][0], 21, 346), Color("3a342c"))
 			i += 1
-		text(g + Vector2(18, 304), "The small print only shows through the glass.", 17, Color("7a7260"))
+		text(g + Vector2(18, 304), "The small print only shows through the glass.", fit(Kit.ui, "The small print only shows through the glass.", 17, 346), Color("7a7260"))
 		for j in 2:
 			var on := asking and at_ == j
 			draw_rect(button(j), Color("24352d") if on else Color("1b1e20"))
@@ -1096,7 +1096,7 @@ class Duel extends Mini:
 			for i in them.size():
 				var n: int = them[i]
 				var called: bool = stage_ < 2 and not _lead.is_empty() and not turn and n == _lead[0]
-				text(area.position + Vector2(24, 160 + i * 26), Mint.CARDS[n - 1][0], 18 if (Mint.CARDS[n - 1][0] as String).length() < 21 else 14, UI.AMBER if called else UI.TEXT)
+				text(area.position + Vector2(24, 160 + i * 26), Mint.CARDS[n - 1][0], fit(Kit.ui, Mint.CARDS[n - 1][0], 18 if (Mint.CARDS[n - 1][0] as String).length() < 21 else 14, 180), UI.AMBER if called else UI.TEXT)
 				for j in 3: text(area.position + Vector2(212 + j * 34, 160 + i * 26), str(value(n, j)), 19, UI.AMBER if called else UI.TEXT, Kit.bold)
 		else: for i in them.size(): Mint.back(self, area.position + Vector2(24 + i * 26, 130), 0.5)
 		if stage_ == 2:
@@ -1114,7 +1114,8 @@ class Duel extends Mini:
 		else:
 			middle(area.position + Vector2(480, 150), "%s calls" % o.who if call_ >= 0 else "Your call.", 26, UI.DIM)
 			if call_ >= 0: middle(area.position + Vector2(480, 204), STATS_[call_].to_upper() + "!", 48, UI.AMBER, Kit.title)
-			middle(area.position + Vector2(480, 246), "Answer it. Or throw away your worst one." if call_ >= 0 else "Lead with something they can't beat.", 21, UI.DIM)
+			var asks := "Answer it. Or throw away your worst one." if call_ >= 0 else "Lead with something they can't beat."
+			middle(area.position + Vector2(480, 246), asks, fit(Kit.ui, asks, 21, 380), UI.DIM)
 		if stage_ < 2 and at_ < hand.size(): Mint.card(self, area.position + Vector2(676, 52), 1.2, hand[at_]) # big enough to read
 		for i in hand.size():
 			var on := i == at_ and stage_ < 2

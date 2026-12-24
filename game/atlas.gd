@@ -69,6 +69,8 @@ func begin() -> void:
 	add_child(sheet)
 	for i in WORLD.size():
 		if WORLD[i][0] == place.key: at_ = i
+	for i in WORLD.size(): # or on where he's going, if that's somewhere else
+		if WORLD[i][0] == Track.bound() and known(WORLD[i][0]): at_ = i
 
 
 func auto() -> void:
@@ -81,8 +83,10 @@ func _input(e: InputEvent) -> void:
 	if e.is_action_pressed("g_next") or e.is_action_pressed("g_prev"):
 		page = 1 - page
 		Sound.play("tick")
-	elif page == 1 and (e.is_action_pressed("g_right") or e.is_action_pressed("g_down")): at_ = go(1)
-	elif page == 1 and (e.is_action_pressed("g_left") or e.is_action_pressed("g_up")): at_ = go(-1)
+	elif page == 1 and e.is_action_pressed("g_right"): at_ = go(Vector2.RIGHT)
+	elif page == 1 and e.is_action_pressed("g_left"): at_ = go(Vector2.LEFT)
+	elif page == 1 and e.is_action_pressed("g_down"): at_ = go(Vector2.DOWN)
+	elif page == 1 and e.is_action_pressed("g_up"): at_ = go(Vector2.UP)
 	elif page == 1 and e is InputEventMouseMotion:
 		for i in WORLD.size():
 			if known(WORLD[i][0]) and mouse_at(e).distance_to(area.position + WORLD[i][2]) < 34: at_ = i
@@ -102,12 +106,25 @@ func step(dt: float) -> void:
 		sheet.queue_redraw()
 
 
-func go(d: int) -> int:
-	var i := at_
-	for n in WORLD.size():
-		i = posmod(i + d, WORLD.size())
-		if known(WORLD[i][0]): return i
-	return at_
+## The nearest place that way on the page, or where he is, if there's nothing over there.
+func go(d: Vector2) -> int:
+	var best := at_
+	var least := INF
+	for i in WORLD.size():
+		var to: Vector2 = WORLD[i][2] - WORLD[at_][2]
+		var on := to.dot(d)
+		if i == at_ or on < 8.0 or not known(WORLD[i][0]): continue
+		var far := on + absf(to.dot(d.orthogonal()))
+		if far < least:
+			least = far
+			best = i
+	return best
+
+
+static func named(p: String) -> String:
+	for q: Array in WORLD:
+		if q[0] == p and known(p): return q[1]
+	return ""
 
 
 static func reach(_s: Story) -> Dictionary:
@@ -120,7 +137,7 @@ static func reach(_s: Story) -> Dictionary:
 static func known(p: String) -> bool:
 	var s := Game.me.story
 	return {"basement": true, "pudding": true, "under": G.did("case_knock") or int(G.cases.get("knock", 0)) != 0, "farm": s.at_least("cows_look"), "east": s.at_least("busride"), "mall": G.chapter >= 4, "hill": G.chapter >= 4, "lake": G.chapter >= 4, "fair": G.chapter >= 4,
-		"home": s.at_least("arrive"), "moon": s.at_least("after") or G.did("moon_left"), "con": s.at_least("after"), "school": G.did("diploma")}.get(p, false) or Game.me.place.key == p
+		"home": s.at_least("arrive"), "moon": s.at_least("after") or G.did("moon_left"), "con": s.at_least("after"), "school": G.did("diploma")}.get(p, false) or G.did("been_" + p) or Game.me.place.key == p
 
 
 ## Seen from the same corner as the game, so up is up.
@@ -189,8 +206,9 @@ func _here() -> void:
 	var st := Game.me.story
 	var me := Game.me.norb.position
 	var here := spot(me.x, me.z)
+	var c := _aim() # what the arrow's on
 	taken = [Rect2(here + Vector2(-14, -32), Vector2(58, 46))] # these three go on last, and on top
-	for id: String in [st.goal_id(), st.case_id()]:
+	for id: String in [st.goal_id(), c]:
 		var a: Variant = st.target(id) if id != "" else null
 		if a != null:
 			var o := spot(a.x, a.z)
@@ -207,9 +225,9 @@ func _here() -> void:
 		q = room_for(q, wide)
 		sheet.draw_rect(Rect2(q + Vector2(-3, -16), Vector2(wide + 6, 21)), Color("e8dcc0", 0.75))
 		sheet.draw_string(Kit.hand, q, s, HORIZONTAL_ALIGNMENT_LEFT, -1, 21, ink)
-	var c := st.case_id() # what he's tracking is the green one
-	if c != "" and c != st.goal_id(): _flag(st.goal_id(), Color("a83028"), "STORY")
-	_flag(c if c != "" else st.goal_id(), Color("2a7a4a"), "GO HERE")
+	_others(st)
+	if c != st.goal_id(): _flag(st.goal_id(), Color("a83028"), "STORY")
+	_flag(c, Color("2a7a4a"), "GO HERE" if Track.bound() == place.key else "THIS WAY")
 	var q := here
 	var r := 11.0 + sin(t * 5.0) * 2.0
 	sheet.draw_line(q + Vector2(-r, -r), q + Vector2(r, r), Color("1a1a1e"), 5)
@@ -220,6 +238,33 @@ func _here() -> void:
 		sheet.draw_rect(Rect2(8, sheet.size.y - 42, long, 34), Color(0.05, 0.05, 0.06, 0.88))
 		sheet.draw_string(Kit.ui, Vector2(18, sheet.size.y - 18), way, HORIZONTAL_ALIGNMENT_LEFT, -1, 20, UI.TEXT)
 	sheet.draw_string(Kit.hand, q + Vector2(14, -8), "ME", HORIZONTAL_ALIGNMENT_LEFT, -1, 26, Color("1a1a1e"))
+
+
+## A dot for everything else he could be getting on with here.
+func _others(st: Story) -> void:
+	if not st.cases_open() or Otherwise.lost(Game.me): return
+	var n := 0
+	for id: String in here_too():
+		var a: Variant = st.target(str(Cases.next(id).at).get_slice(":", str(Cases.next(id).at).count(":")))
+		if a == null: continue
+		n += 1
+		sheet.draw_circle(spot(a.x, a.z), 8, Color("e8dcc0"))
+		sheet.draw_circle(spot(a.x, a.z), 6, Color("c87818"))
+	if n == 0: return
+	var words := "something else that's open"
+	var long := Kit.hand.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, 21).x
+	var o := Vector2(sheet.size.x - long - 14, sheet.size.y - 12)
+	sheet.draw_rect(Rect2(o + Vector2(-26, -20), Vector2(long + 34, 28)), Color("e8dcc0", 0.92))
+	sheet.draw_circle(o + Vector2(-12, -6), 6, Color("c87818"))
+	sheet.draw_string(Kit.hand, o, words, HORIZONTAL_ALIGNMENT_LEFT, -1, 21, Color("3a3f6a"))
+
+
+## The open cases with the next bit in this place, besides the one he's tracking.
+static func here_too() -> Array:
+	var l: Array = []
+	for c: Dictionary in Cases.LIST:
+		if c.id != G.follow and Cases.is_open(c.id) and Track.where(c.id) == Game.me.place.key and Game.me.story.case_wait(c.id) == "": l.append(c.id)
+	return l
 
 
 ## People say "south of the lake", so here's which way that is. North is up and to the right, the way he folds it.
@@ -250,12 +295,20 @@ func room_for(q: Vector2, wide: float) -> Vector2:
 	return q
 
 
+## What the green one's round.
+func _aim() -> String:
+	var st := Game.me.story
+	var c: String = Game.me._errand_id()
+	if c == "": c = st.case_id()
+	return c if c != "" else st.goal_id()
+
+
 ## It's opened so that where he's going is on it, as long as he still is too.
 var opened := false
 
 func _open_at(paper: Rect2, me: Vector3) -> void:
 	opened = true
-	var a: Variant = Game.me.story.target(Game.me.story.goal_id())
+	var a: Variant = Game.me.story.target(_aim())
 	if a == null or Otherwise.lost(Game.me): return
 	var room := paper.grow(-60)
 	var to := spot(a.x, a.z)
@@ -305,6 +358,9 @@ func _everywhere(ink: Color) -> void:
 			draw_line(q + Vector2(9, -9), q + Vector2(-9, 9), Color("a83028"), 5)
 		elif open.has(p[0]):
 			middle(q + Vector2(0, 8), str(open[p[0]].size()), 24, Color("a83028"), Kit.bold)
+		if Track.bound() == p[0] and place.key != p[0]:
+			draw_arc(q, 29 + sin(t * 4.0) * 2, 0, TAU, 28, Color("2a7a4a"), 4)
+			middle(q + Vector2(0, -36), "GO HERE", 22, Color("2a7a4a"), Kit.hand)
 		middle(q + Vector2(0, 42), p[1], 22, ink, Kit.hand)
 	var me: Array = WORLD[at_]
 	var box := Rect2(o + Vector2(180, 70), Vector2(330, 98)) # the one corner with nothing on it
@@ -313,4 +369,7 @@ func _everywhere(ink: Color) -> void:
 	text(box.position + Vector2(12, 26), me[1], 23, ink, Kit.bold)
 	text(box.position + Vector2(12, 48), me[3], 18, ink)
 	var l: Array = open.get(me[0], [])
+	if G.follow != "" and Track.where(G.follow) == me[0] and Track.title(G.follow) in l: # what he's tracking comes first
+		l.erase(Track.title(G.follow))
+		l.push_front(Track.title(G.follow))
 	draw_multiline_string(Kit.ui, box.position + Vector2(12, 69), "Nothing open here. Suspicious." if l.is_empty() else "Open: " + ", ".join(l.slice(0, 2)) + (" and %d more" % (l.size() - 2) if l.size() > 2 else ""), HORIZONTAL_ALIGNMENT_LEFT, 310, 17, 2, Color("a83028"))

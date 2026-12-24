@@ -339,7 +339,7 @@ static func _mutter(g: Game) -> void:
 		if who == null or not who.has_meta("out") or who.position.distance_to(g.norb.position) > 4.2 or WeeHours.away(who) or not g.place.clear(who.position, g.norb.position): continue
 		if who.pose != "lie": who.face_to(g.norb.position)
 		var l: Array = who.get_meta("out")[4]
-		g.bark(l.pick_random(), who)
+		g.bark(Fresh.of(l), who)
 		box()["hush"] = G.seconds + 22.0
 		return
 
@@ -388,7 +388,7 @@ static func hello(s: Story, who: String) -> bool:
 		_sub("said")[who] = n
 		g.face(p, g.norb)
 		await g.talk([[who, VOICE[who]["m" if mine else "d"][0]], [who, fill(_row(q.id)[2 if mine else 3], q.a, q.b)],
-			["Norb", ["One of you isn't telling the TRUTH. I'll find it. It's what I DO.", "There's a truth in here somewhere. I'll look OUTSIDE.", "I'll need EVIDENCE. People leave it lying about."].pick_random()] if not q.get("clue", false) else ["Norb", "Interesting. INTERESTING. I've got something to tell you."]])
+			["Norb", Fresh.of(["One of you isn't telling the TRUTH. I'll find it. It's what I DO.", "There's a truth in here somewhere. I'll look OUTSIDE.", "I'll need EVIDENCE. People leave it lying about."])] if not q.get("clue", false) else ["Norb", "Interesting. INTERESTING. I've got something to tell you."]])
 		if not q.get("told", false):
 			q["told"] = true
 			g.ui.toast("%s and %s" % [q.a, q.b], "They've fallen out, over %s. The truth's somewhere in town." % _row(q.id)[1], UI.AMBER)
@@ -428,9 +428,9 @@ static func chat(s: Story, who: String) -> Array:
 static func missed(s: Story) -> void:
 	var l := _list("log").duplicate()
 	_list("log").clear()
-	var says: Array = [["Mrs. Hendershot", ["I've a page and a half for you, Norbert.", "It's all here. In order of how much I minded.", "Sit down. I've used a new pen."].pick_random()]]
+	var says: Array = [["Mrs. Hendershot", Fresh.of(["I've a page and a half for you, Norbert.", "It's all here. In order of how much I minded.", "Sit down. I've used a new pen."])]]
 	for t: String in l: says.append(["Mrs. Hendershot", t])
-	says.append(["Norb", ["And NOBODY told me?", "You could run a COUNTRY.", "I was out for ten MINUTES."].pick_random()])
+	says.append(["Norb", Fresh.of(["And NOBODY told me?", "You could run a COUNTRY.", "I was out for ten MINUTES."])])
 	await s.g.talk(says)
 
 
@@ -450,7 +450,7 @@ static func tell(s: Story, q: Dictionary, who: String) -> void:
 	lines.append(["Norb", fill(w[5][q.why], q.a, q.b)])
 	var well: bool = i == int(VOICE[who].t)
 	lines.append([who, "..."])
-	lines.append([who, VOICE[who].g[0] if well else ["Well. You could've said it better. But it's said.", "That's true, is it? It's a pity about the way you SAID it.", "I'll allow it. I didn't enjoy it."].pick_random()])
+	lines.append([who, VOICE[who].g[0] if well else Fresh.of(["Well. You could've said it better. But it's said.", "That's true, is it? It's a pity about the way you SAID it.", "I'll allow it. I didn't enjoy it."])])
 	await g.talk(lines)
 	_list("rows").erase(q)
 	_tie(q.a, q.b, 3)
