@@ -135,8 +135,12 @@ func frame(title: String, hint: String) -> void:
 	draw_rect(area.grow(4), Color(0, 0, 0, 0.5))
 	draw_rect(area, Color("121416"))
 	draw_rect(area, UI.LINE, false, 2.0)
-	text(area.position + Vector2(24, 40), title, 30, UI.GREEN, Kit.bold)
 	var said_ := way_out(hint) if corner else [hint, ""]
+	var px := 30
+	if Settings.large and said_[1] != "": # a very long one stops short of the way out
+		var room := area.size.x - 70 - Kit.ui.get_string_size(said_[1], HORIZONTAL_ALIGNMENT_LEFT, -1, 21).x
+		while px > 20 and Kit.bold.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > room: px -= 1
+	text(area.position + Vector2(24, 40), title, px, UI.GREEN, Kit.bold)
 	if said_[1] != "": out_at(said_[1])
 	middle(Vector2(area.get_center().x, area.end.y - 18), said_[0], 21, UI.TEXT.lerp(UI.DIM, clampf(t - 5.0, 0.0, 1.0) * 0.6)) # brighter while it's news
 

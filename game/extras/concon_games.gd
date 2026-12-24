@@ -992,7 +992,7 @@ class Costume extends Mini:
 			var b := Rect2(area.position + Vector2(556, y), Vector2(300, 84 if Settings.large else 69))
 			draw_rect(b, Color("efe8d2"))
 			text(b.position + Vector2(12, 20), r[0], 16, Color("8a3a32"), Kit.bold)
-			draw_multiline_string(Kit.hand, b.position + Vector2(12, 46 if Settings.large else 41), r[1], HORIZONTAL_ALIGNMENT_LEFT, 282, fit(Kit.hand, r[1], 19, 282, 60), 2, Color("2a2420"))
+			draw_multiline_string(Kit.hand, b.position + Vector2(12, 42 if Settings.large else 41), r[1], HORIZONTAL_ALIGNMENT_LEFT, 282, fit(Kit.hand, r[1], 19, 282, 60), 2, Color("2a2420"))
 			if told or Settings.easy: draw_circle(b.position + Vector2(284, 13), 8, Color("3a9a5a") if ok else Color("c83a32"))
 			y += 88.0 if Settings.large else 73.0
 		middle(area.position + Vector2(300, 474), said, 19, UI.TEXT)
