@@ -948,6 +948,12 @@ func _rummage(id: String) -> void:
 		if k in hats: G.owned.append(k)
 		else: G.finds[k] = int(G.finds.get(k, 0)) + 1
 	G.save()
+	if list.is_empty():
+		Sound.play("step", -12.0, 1.3)
+		if id.begins_with("x_") or g.place.things[id].look == "": g.bark(Loot.nothing(g.place, id)) # or he's already said something
+		await Extras.searched(self, id)
+		G.save()
+		return
 	await g.play(Loot.Rummage.new({"name": g.place.things[id].name, "list": list}))
 	for k: String in hats: await _new_hat(k)
 	await Extras.searched(self, id)
