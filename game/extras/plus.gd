@@ -135,7 +135,7 @@ static func _ask(g: Game) -> void:
 		["He's done this before", func() -> void:
 			shut.call()
 			var was := G.saved()
-			var n := Saves.free("story")
+			var n := Saves.spare("story")
 			if n == 0:
 				g.full()
 				return

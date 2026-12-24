@@ -52,7 +52,7 @@ func _several(g: Node) -> void:
 	g.flags["after_in"] = true
 	g.extra["plus"] = {"n": 2}
 	g.save()
-	_spoil(g.PATH + ".old", JSON.stringify({"step_id": "before", "place": "basement"}))
+	_spoil(g.PATH + ".old", JSON.stringify({"step": 4, "step_id": "before", "place": "basement"}))
 	var was := FileAccess.get_file_as_string(g.PATH)
 	saves.move_in()
 	saves.move_in()
@@ -60,7 +60,7 @@ func _several(g: Node) -> void:
 	_is("and still his second time round", int(g.saved().extra.plus.n) == 2 and g.saved().flags.after_in)
 	_is("the one he'd put to one side is save 2", g.saved(saves.file("story", 2)).get("step_id") == "before" and saves.all("story") == [1, 2])
 	_is("his best score has a card", saves.best("endless") == 9 and saves.all("endless") == [1])
-	_is("the next is 3", saves.free("story") == 3)
+	_is("the next is 3", saves.spare("story") == 3)
 	saves.take("story", 3)
 	g.wipe()
 	g.step_id = "hers"
@@ -68,7 +68,7 @@ func _several(g: Node) -> void:
 	_is("hers is hers", g.saved().step_id == "hers" and g.saved(g.PATH).step_id == "his" and saves.last() == 3)
 	_is("a copy", saves.copy("story", 1) == 4 and g.saved(saves.file("story", 4)).step_id == "his")
 	saves.drop("story", 3)
-	_is("deleted, and only that one", saves.all("story") == [1, 2, 4] and saves.free("story") == 3 and FileAccess.file_exists(saves.file("story", 3) + ".gone"))
+	_is("deleted, and only that one", saves.all("story") == [1, 2, 4] and saves.spare("story") == 3 and FileAccess.file_exists(saves.file("story", 3) + ".gone"))
 	saves.take("endless", 2)
 	saves.scored("endless", 4)
 	_is("her best isn't his", saves.best("endless") == 4 and saves.card("endless", 1).best == 9 and settings.endless == 9)

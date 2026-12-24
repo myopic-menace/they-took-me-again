@@ -46,7 +46,7 @@ static func all(what: String) -> Array:
 
 
 ## The first number nobody's using, or 0.
-static func free(what: String) -> int:
+static func spare(what: String) -> int:
 	for n in range(1, MOST + 1):
 		if not there(what, n): return n
 	return 0
@@ -89,7 +89,7 @@ static func drop(what: String, n: int) -> void:
 
 
 static func copy(what: String, n: int) -> int:
-	var to := free(what)
+	var to := spare(what)
 	var d := G.saved(file(what, n))
 	if to == 0 or d.is_empty(): return 0
 	var f := FileAccess.open(file(what, to), FileAccess.WRITE)
@@ -109,7 +109,7 @@ static func move_in() -> void:
 	Settings.moved_in = true
 	var old := FILES.story + ".old" as String
 	if not G.saved(old).is_empty():
-		var n := maxi(2, free("story"))
+		var n := maxi(2, spare("story"))
 		if DirAccess.rename_absolute(old, file("story", n)) == OK: note("story", n, {"name": "OLD GAME"})
 	if Settings.decaf > 0: note("decaf", 1, {"best": Settings.decaf})
 	if Settings.endless > 0: note("endless", 1, {"best": Settings.endless})
@@ -143,7 +143,7 @@ static func words(g: Game, what: String, n: int) -> Array:
 	var bits := PackedStringArray()
 	if what == "story":
 		bits.append(where(g, d))
-		if int(d.get("extra", {}).get("plus", {}).get("n", 1)) > 1: bits.append("time number %d" % int(d.extra.plus.n))
+		if int(d.get("extra", {}).get("plus", {}).get("n", 1)) > 1: bits.append(["second", "third", "fourth", "fifth"][mini(int(d.extra.plus.n) - 2, 3)] + " time round" if int(d.extra.plus.n) < 6 else "round %d" % int(d.extra.plus.n))
 	elif what == "endless" and d.get("extra", {}).get("endless", {}).has("day"): bits.append("day %d" % int(d.extra.endless.day))
 	elif what == "claus": bits.append("in the middle" if not d.is_empty() else "finished" if c.get("done", false) else "not started")
 	if what == "story" and not d.is_empty(): bits.append(time(float(d.get("seconds", 0.0))))
@@ -165,7 +165,7 @@ static func open(g: Game, what: String, head: String, play: Callable, fresh: Cal
 	for n: int in all(what):
 		var w := words(g, what, n)
 		rows.append([w[0], func() -> void: _one(g, what, n, head, play, fresh), 0, w[1]])
-	if free(what) > 0: rows.append(["Start a new one", func() -> void: g._shut(); fresh.call(), 0, "The others stay as they are."])
+	if spare(what) > 0: rows.append(["Start a new one", func() -> void: g._shut(); fresh.call(), 0, "The others stay as they are."])
 	rows.append(["Back", g._shut])
 	g.ui.over.add_child(Mini.Menu.new({"head": head, "sub": "Everybody can have their own.", "back": g._shut, "rows": rows, "at": mini(at_, rows.size() - 1), "wide": 620, "shade": 0.85}))
 
@@ -186,7 +186,7 @@ static func _one(g: Game, what: String, n: int, head: String, play: Callable, fr
 			g._shut_now()
 			note(what, n, {"name": s})
 			again.call(), "back": g._shut}))])
-	if not G.saved(file(what, n)).is_empty() and free(what) > 0:
+	if not G.saved(file(what, n)).is_empty() and spare(what) > 0:
 		rows.append(["Make a copy", func() -> void:
 			copy(what, n)
 			again.call(), 0, "To try something, and still have this one."])
@@ -245,15 +245,19 @@ class NameIt extends Mini:
 		elif e.is_action_pressed("g_down", true): put(LETTERS[posmod(LETTERS.find(letter(at_)) - 1, LETTERS.length())])
 		elif e.is_action_pressed("g_right", true): at_ = mini(at_ + 1, LONG - 1)
 		elif e.is_action_pressed("g_left", true): at_ = maxi(at_ - 1, 0)
-		elif e.is_action_pressed("g_use"): done()
-		elif e.is_action_pressed("g_back"): (o.back as Callable).call()
+		elif e.is_action_pressed("g_use"):
+			get_viewport().set_input_as_handled()
+			done()
+		elif e.is_action_pressed("g_back"):
+			get_viewport().set_input_as_handled()
+			(o.back as Callable).call()
 		elif e is InputEventMouseButton and e.pressed and e.button_index in [MOUSE_BUTTON_LEFT, MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
 			for i in LONG:
 				if not box(i).has_point(e.position): continue
 				at_ = i
 				if e.button_index != MOUSE_BUTTON_LEFT: put(LETTERS[posmod(LETTERS.find(letter(i)) + (1 if e.button_index == MOUSE_BUTTON_WHEEL_UP else -1), LETTERS.length())])
 		else: return
-		get_viewport().set_input_as_handled()
+		if is_inside_tree(): get_viewport().set_input_as_handled() # done, and it's gone
 
 	func _draw() -> void:
 		frame("WHOSE IS IT?", "Up and down: a letter. Left and right: the next one. %s: done" % Controls.key("use") if Controls.pad else "Type it. %s: done" % OS.get_keycode_string(KEY_ENTER))

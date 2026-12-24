@@ -23,6 +23,7 @@ static func forget() -> void:
 
 
 static func copy(from: int, to: int) -> void:
+	if not DirAccess.dir_exists_absolute(dir(from)): return
 	DirAccess.make_dir_recursive_absolute(dir(to))
 	for f in DirAccess.get_files_at(dir(from)): DirAccess.copy_absolute(dir(from) + "/" + f, dir(to) + "/" + f)
 

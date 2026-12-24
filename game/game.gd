@@ -251,7 +251,7 @@ func more() -> void:
 ## One of them: straight in the first time, and then the list of saves.
 func _mode(what: String, head: String, play_: Callable) -> void:
 	var fresh := func() -> void:
-		Saves.take(what, maxi(1, Saves.free(what)))
+		Saves.take(what, maxi(1, Saves.spare(what)))
 		play_.call()
 	if Saves.all(what).is_empty(): fresh.call()
 	else: Saves.open(self, what, head.to_upper(), play_, fresh)
@@ -262,7 +262,7 @@ func full() -> void:
 
 
 func _new() -> void:
-	var n := Saves.free("story") if not robot else 1
+	var n := Saves.spare("story") if not robot else 1
 	if n == 0:
 		full()
 		return
