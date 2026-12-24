@@ -201,3 +201,15 @@ func _pages() -> void:
 	await get_tree().create_timer(0.2).timeout
 	g.dress("pick", "bg_ranger")
 	await _snap("badges_hat", 1.0)
+	# front pages of a second time around, and an old day from the pile
+	Plus.begin({"owned": [], "choices": {}, "extra": {}})
+	G.flags["files"] = true
+	for id: String in ["shapes", "knock", "forecast"]:
+		for k: String in Plus.MIXED: G.cases[k] = -1
+		var q := Post.Page.new()
+		g.play(q)
+		for i in q.all.size():
+			if q.all[i][0] == id: q.at_ = i
+		await _snap("post_" + id, 0.6)
+		q.end()
+		await get_tree().create_timer(0.2).timeout
