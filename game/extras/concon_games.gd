@@ -55,7 +55,7 @@ static func body(m: Mini, at: Vector2, k: float, top: Color, skin: Color, hair: 
 
 
 ## Him, from the side, with his ponytail.
-static func norb(m: Mini, at: Vector2, k: float, face := 1.0) -> void:
+static func norb(m: Mini, at: Vector2, k: float, face := 1.0, hat := true) -> void:
 	m.draw_set_transform(at, 0.0, Vector2(k, k))
 	for z: float in [-1.0, 1.0]:
 		m.draw_line(Vector2(z * 12, -6), Vector2(z * 11, -40), SKIN, 14)
@@ -68,9 +68,11 @@ static func norb(m: Mini, at: Vector2, k: float, face := 1.0) -> void:
 	for z: float in [-6.0, 7.0]:
 		m.draw_arc(Vector2(7 * face + z, -110), 6, 0, TAU, 12, Color("20202a"), 2.5)
 		m.draw_circle(Vector2(8 * face + z, -110), 2.2, Color("1c1a1c"))
-	m.draw_rect(Rect2(-33, -126, 66, 6), Color("16161a"))
-	m.draw_rect(Rect2(-20, -146, 40, 21), Color("26262e"))
-	m.draw_rect(Rect2(-20, -132, 40, 6), Color("4a2a5a"))
+	if hat:
+		m.draw_rect(Rect2(-33, -126, 66, 6), Color("16161a"))
+		m.draw_rect(Rect2(-20, -146, 40, 21), Color("26262e"))
+		m.draw_rect(Rect2(-20, -132, 40, 6), Color("4a2a5a"))
+	else: m.draw_arc(Vector2(0, -109), 20, PI + 0.5, TAU - 0.5, 12, HAIR, 7)
 	m.draw_set_transform(Vector2.ZERO)
 
 
