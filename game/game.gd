@@ -14,6 +14,7 @@ var story: Story
 var place: Place
 var norb: Person
 var places := {}
+var free_at := 0 # the frame he was last let go
 var busy := 0 # above nothing while a scene plays
 var playing := false
 var hold := false # something is watching: the robot should stand still
@@ -529,6 +530,7 @@ func lock() -> void:
 
 func loose() -> void:
 	busy = maxi(0, busy - 1)
+	free_at = Engine.get_process_frames()
 
 
 func wait(s: float) -> void:
@@ -591,7 +593,8 @@ func play(m: Mini) -> float:
 		m.t = 1.5
 		m.robot = false
 		await _robot.seen("play")
-		m.robot = true
+		if _robot.clumsy and not is_page(m): _robot.flail(m)
+		else: m.robot = true
 	var s: float = await m.over
 	Badges.played(m, s, m.robot and not robot)
 	game_on = null

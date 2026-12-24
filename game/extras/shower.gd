@@ -10,7 +10,16 @@ const BOSS := "The Great Shower"
 const NAMES := {"The Great Shower": "8ad8f0"}
 const LOOKS := {"The Great Shower": {"skin": "b8c8d0", "hair": "9aa8b0", "hair_style": "ring", "hat": "sh_head", "top": "8ab8c8", "legs": "8ab8c8", "tall": 1.0}}
 const PLACES := {"shower": {"door": "mat", "zoom": 13.0, "clock": "IT'S TIME", "notes": [[15, 27, "The mat. SAFE"], [6, 13, "HOT"], [24, 13, "COLD"], [15, 7, "IT"]]}}
-const MEDALS := {"sh_clean": ["The Order Of The Bath", "It's a rubber duck, on a ribbon. I've EARNED that duck.", "Beat the Great Shower."]}
+const MEDALS := {"sh_clean": ["The Order Of The Bath", "It's a rubber duck, on a ribbon. I've EARNED that duck.", "Beat the Great Shower."], "sh_moods": ["Weatherproof", "I've seen it at its worst. It's seen ME at mine.", "Get through all seven of the Great Shower's moods with the hat mostly dry."]}
+## Once it's been beaten it comes back in a different mood every time: what it's called, and what it says about it.
+const MOODS := {
+	"drip": ["LOW PRESSURE", "TODAY I AM MOSTLY DRIPS.", "Big slow ones. They don't MISS, they just take a while."],
+	"steam": ["A LOT OF STEAM", "FIND ME.", "I can't see my own HAT."],
+	"soap": ["SOAP ON THE FLOOR", "MIND YOUR STEP.", "I've got no GRIP. I've got no grip on ANYTHING."],
+	"side": ["THE ONE ON THE HOSE", "I BROUGHT MY BROTHER.", "There's one coming in from the SIDE."],
+	"flush": ["SOMEBODY KEEPS FLUSHING", "I DO NOT CONTROL THIS.", "It goes slow, and then it goes FAST."],
+	"dark": ["THE BULB'S GONE", "BOO.", "It's all right. I'm used to it. I live in a BASEMENT."],
+	"duck": ["THE DUCK'S IN CHARGE", "WHOSE DUCK IS THAT.", "The Sergeant's fetching the suds. I just have to stand near his BEAK."]}
 const CASES := [
 	{"id": "shower", "from": 2, "sticker": "slime", "post": ["WATER PRESSURE DROPS ACROSS TOWN", "Two hour event \"not a burst main\"", "Residents of Spoon Lane reported low pressure, steam, and singing. The water company sent a man. He stood in the street with his hat off. \"I didn't like to interrupt,\" he said. Windows have since been opened."], "title": "The Great Shower", "lead": "Mom's shut the kitchen. She's got a chart, and a mask. I've been told there's something I have to do, and it's in the BATHROOM.",
 		"stops": [
@@ -34,7 +43,12 @@ func _init(story: Story) -> void: s = story
 
 
 static func box() -> Dictionary: return Extras.box("shower")
-static func medal(id: String) -> bool: return id == "sh_clean" and box().get("beaten", false)
+static func medal(id: String) -> bool: return box().get("beaten", false) if id == "sh_clean" else id == "sh_moods" and moods().size() >= MOODS.size()
+## The moods he's got through, with the hat mostly dry.
+static func moods() -> Array:
+	var b := box()
+	if not b.get("moods") is Array: b["moods"] = []
+	return b["moods"]
 static func by(gentle: float, regular: float) -> float: return ConGames.by(gentle, regular)
 static func steps(st: Story) -> Array: return Shower.new(st)._steps()
 
@@ -180,7 +194,16 @@ func rematch() -> void:
 	var b := box()
 	if await ask(["Get in", "Not today"]) == 1: return
 	var sum := 0.0
-	for w: String in ["knobs", "spray", "bottle"]: sum += await g.play(play(w))
+	var left: Array = MOODS.keys().filter(func(q: String) -> bool: return q not in moods())
+	var mood: String = left.pick_random() if not left.is_empty() else MOODS.keys().pick_random()
+	if int(b.get("n", 0)) == 0: mood = "drip" # the gentle one first
+	await talk([["The Great Shower", MOODS[mood][1]], ["Norb", MOODS[mood][2]]])
+	for w: String in ["knobs", "spray", "bottle"]:
+		var k: float = await g.play(play(w, {"mood": mood} if w == "spray" else {}))
+		sum += k
+		if w == "spray" and k >= 0.65 and mood not in moods():
+			moods().append(mood)
+			g.ui.toast("Mood: %s" % MOODS[mood][0].capitalize(), "%d of %d got through, with the hat on." % [moods().size(), MOODS.size()], UI.GREEN)
 	b["n"] = int(b.get("n", 0)) + 1
 	var was := float(b.get("best", 0.0))
 	b["best"] = maxf(was, snappedf(sum, 0.01))
@@ -594,10 +617,29 @@ class Spray extends Mini:
 	var said_t := 0.0
 	var scrub := 0.0
 	var fan := 0.0
+	var mood := ""
+	var going := Vector2.ZERO
+	var duck := Vector2(120, 400)
+	var fog: Array = []
+
+	func begin() -> void:
+		mood = o.get("mood", "")
+		for i in 11:
+			var r := randf_range(65, 105)
+			fog.append([Vector2(440, randf_range(60 + r, 476 - r)), randf_range(0.12, 0.3), r, randf() * TAU]) # where, how fast, how big, where from
+
+	## How fast it's all coming down.
+	func pace() -> float:
+		match mood:
+			"drip": return 0.62
+			"steam", "dark", "soap": return 0.85
+			"flush": return 0.55 if fmod(t, 7.0) < 4.5 else 1.35
+			"side": return 0.88
+		return 1.0
 
 	func auto() -> void: end(1.0)
 
-	func _drop(at: Vector2, v: Vector2, r := 8.0) -> void: drops.append([at, v * Shower.by(0.7, 1.0), r])
+	func _drop(at: Vector2, v: Vector2, r := 8.0) -> void: drops.append([at, v * Shower.by(0.7, 1.0) * (0.72 if mood == "drip" else 1.0), r * (1.75 if mood == "drip" else 1.0)])
 
 	func step(dt: float) -> void:
 		if ended or t < 1.0: return
@@ -605,7 +647,8 @@ class Spray extends Mini:
 		safe -= dt
 		scrub -= dt
 		var slow := 0.5 if Input.is_action_pressed("g_run") else 1.0
-		me = (me + Controls.stick() * 285.0 * slow * dt).clamp(Vector2(30, 190), Vector2(850, 440))
+		going = going.lerp(Controls.stick() * (310.0 if mood == "soap" else 285.0) * slow, 1.0 - exp(-dt * (6.0 if mood == "soap" else 60.0)))
+		me = (me + going * dt).clamp(Vector2(30, 190), Vector2(850, 440))
 		head = 440.0 + sin(t * (0.5 + layer * 0.09)) * 280.0
 		var from := Vector2(head, 124)
 		kind_t -= dt
@@ -613,7 +656,17 @@ class Spray extends Mini:
 			kind = (kind + 1 + randi() % 3) % 4
 			kind_t = randf_range(3.6, 5.2)
 			shoot = 0.55
-		shoot -= dt
+		shoot -= dt * pace()
+		if mood == "side" and fmod(t, 3.4) < dt:
+			for i in 3: _drop(Vector2(6, 215 + randf_range(0, 60) + i * 78), Vector2(215, 0), 8.0)
+		if mood == "duck" and not suds.is_empty() and lather < 3:
+			var to: Vector2 = suds[0][0]
+			duck = duck.move_toward(to if duck.distance_to(to) > 8.0 else me, 150.0 * dt)
+			if duck.distance_to(to) <= 8.0:
+				suds[0][0] = to.move_toward(me, 210.0 * dt)
+				suds[0][1] = maxf(suds[0][1], 1.0)
+				duck = suds[0][0]
+		for q: Array in fog: q[0].x = 440.0 + sin(t * q[1] + q[3]) * (436.0 - q[2])
 		if shoot <= 0.0:
 			match kind:
 				0: # a fan, with somewhere to stand
@@ -645,7 +698,7 @@ class Spray extends Mini:
 				return false
 			return q[1] > 0.0)
 		for d: Array in drops:
-			d[0] += d[1] * dt
+			d[0] += d[1] * dt * (pace() if mood == "flush" else 1.0)
 			if safe <= 0.0 and scrub <= 0.0 and Rect2(me + Vector2(-19, -46), Vector2(38, 20)).grow(d[2] * 0.55).has_point(d[0]):
 				hat -= 1
 				wet += 1
@@ -714,9 +767,25 @@ class Spray extends Mini:
 			var o_ := 1.0 if q[1] > 1.6 or fmod(q[1], 0.3) > 0.12 else 0.35
 			for i in 5: draw_circle(c + Vector2.from_angle(i * 1.26 + t) * 11, 11, Color(1, 0.86, 0.93, o_))
 			draw_circle(c, 12, Color(1, 1, 1, o_))
+		if mood == "soap":
+			for i in 7: draw_arc(a + Vector2(80 + i * 122, 250 + (i * 97) % 190), 26 + (i % 3) * 9, 3.5, 5.3, 12, Color(1, 0.86, 0.93, 0.35), 5)
+		if mood == "side": draw_rect(Rect2(a + Vector2(0, 200), Vector2(16, 260)), Color("b8c4ca"))
+		if mood == "duck":
+			draw_circle(a + duck, 20, Color("ffd83a")); draw_circle(a + duck + Vector2(14, -18), 13, Color("ffd83a"))
+			draw_colored_polygon(PackedVector2Array([a + duck + Vector2(25, -22), a + duck + Vector2(40, -16), a + duck + Vector2(25, -12)]), Color("e8802a")); draw_circle(a + duck + Vector2(18, -21), 2.5, Color("16161a"))
 		for d: Array in drops:
 			var v: Vector2 = d[1].normalized()
 			draw_line(a + d[0] - v * d[2] * 1.7, a + d[0], Color("8ad8f0"), d[2] * 1.1); draw_circle(a + d[0], d[2], Color("b8f0ff"))
+		if mood == "steam":
+			for q: Array in fog:
+				for i in 12: draw_circle(a + q[0], q[2] * (1.0 - i * 0.07), Color(0.85, 0.93, 0.97, 0.075))
+		elif mood == "dark":
+			for i in 44: # what he can see, by the light of nothing
+				for k in 21:
+					var p := a + Vector2(2 + i * 19.91, 58 + k * 20)
+					var far := clampf((minf(p.distance_to(a + me), p.distance_to(h) + 40.0) - 110.0) / 190.0, 0.0, 0.8)
+					if far > 0.0: draw_rect(Rect2(p, Vector2(19.91, 20)), Color(0.02, 0.03, 0.05, far))
+		if mood != "": draw_string(Kit.bold, a + Vector2(600, 470), MOODS[mood][0], HORIZONTAL_ALIGNMENT_RIGHT, 262, 18, Color(1, 1, 1, 0.45))
 		if safe <= 0.0 or fmod(safe, 0.2) < 0.12:
 			_man(a + me + Vector2(0, 40))
 			draw_rect(Rect2(a + me + Vector2(-21, -48), Vector2(42, 22)), UI.GREEN, false, 2)
@@ -893,3 +962,16 @@ static func robot(g: Game) -> void:
 	if not g.place.things.has("sh_tub"): push_error("ROBOT FAILED: no tub")
 	await g.story.use("sh_tub")
 	if int(box().get("n", 0)) != 1 or float(box().get("best", 0)) < 2.9: push_error("ROBOT FAILED: he's not clean")
+	for i in MOODS.size() - 1: await g.story.use("sh_tub")
+	if not medal("sh_moods"): push_error("ROBOT FAILED: seven showers, %d moods" % moods().size())
+	for q: String in MOODS:
+		var m := play("spray", {"mood": q})
+		g.ui.over.add_child(m)
+		m.area = Rect2(200, 130, 880, 540)
+		for i in 1500:
+			if m.ended: break
+			m.t += 0.04
+			m.step(0.04)
+			if i % 60 == 0: await g.get_tree().process_frame
+		if not m.me.is_finite() or m.drops.size() > 400: push_error("ROBOT FAILED: %s, %d drops" % [q, m.drops.size()])
+		m.queue_free()

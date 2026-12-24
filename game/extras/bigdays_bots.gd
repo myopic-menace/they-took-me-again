@@ -14,7 +14,20 @@ const LOOKS := {
 	"Dolores": {"skin": "e4bfa6", "hair": "f0eeea", "hair_style": "bun", "dress": "c87a9a", "pat": 4, "glasses": "8a5a7a", "belly": 0.3, "tall": 0.84},
 }
 const PLACES := {RINK: {"door": "door", "zoom": 12.5, "clock": "RUMBLE NIGHT", "notes": [[20, 25, "The door"], [20, 13, "The PIT"], [5, 21, "The bench"], [34, 6, "Skate hire. Never closed"]]}}
-const MEDALS := {"bdb_champ": ["Susan's Ribbon", "It's not mine. It's HERS. I'm only holding it.", "Beat all five at Robot Rumble."]}
+const MEDALS := {"bdb_champ": ["Susan's Ribbon", "It's not mine. It's HERS. I'm only holding it.", "Beat all five at Robot Rumble."], "bdb_open": ["Queen Of The Pit", "She's got a sash. It gets caught in her WHEELS.", "Win five in a row in the open pit."]}
+## The open pit, once she's beaten all five. Anybody's machine, and something's always different about the floor.
+const RULES := {
+	"holes": ["THE HOLES MOVE", "Neville's put them on a TIMER."],
+	"oil": ["SOMEBODY SPILLED THE NACHO CHEESE", "It's slippery, and it's WARM."],
+	"dark": ["LIGHTS OUT", "Trish leaned on the switch."],
+	"heavy": ["HEAVY NIGHT", "Everybody's machine has had a big dinner."],
+	"quick": ["THIRTY SECONDS", "The rink's got a birthday party at four."],
+	"none": ["NO HOLES", "Somebody finally ASKED."]}
+const NAMED := {"toast": ["BROWNED OFF", "CRUMB TRAY", "SETTING SEVEN", "THE BAGEL OF DOOM"], "dash": ["RAMPAGE", "DOORSTOP", "WEDGE ISSUE", "MIND THE STEP"], "spin": ["BEATEN EGG", "STIFF PEAK", "THE SPLATTER", "WHISKY BUSINESS"], "slow": ["SUNDAY ROAST", "STEW KNOWS", "THE LAST BEAN", "SLOW COOKER BY NAME"], "all": ["ISOSCELES", "HYPOTENUSE", "ACUTE ANGLE", "ANGLE GRIEVANCE"]}
+const OWNERS := {
+	"Marv": ["I found this one in the lost property.", "Nobody's claimed her. I see why."], "Trish": ["Okay, I built this one ANGRY.", "Okay. I'm less angry now."],
+	"Neville": ["I made it out of a wedding present.", "Don't tell my wife."], "Ambrose": ["Low and slow. But I've turned the dial.", "I'll turn the dial back."],
+	"Dolores": ["My grandson named him. He's four.", "I'll tell him he moved to a farm."], "Regular Steve": ["THIS IS MY MACHINE. I BOUGHT IT. IT WAS A FAN.", "IT IS A FAN AGAIN."]}
 const CASES := [
 	{"id": "rumble", "from": 2, "sticker": "toaster", "post": ["MACHINES SEEN FIGHTING", "Crowd of sixty \"cheered them on\"", "Kitchen appliances did battle at the old roller rink on Saturday. A toaster was thrown eleven feet. The winner, a vacuum cleaner, was returned to a house on Spoon Lane, where it did the stairs. Its owner's mother says it's never run better."], "title": "Rise Of The Machines", "lead": "Toasters are going missing. And mixers. And a perfectly good CROCKPOT. They're not being stolen. They're being RECRUITED.",
 		"stops": [
@@ -56,7 +69,7 @@ func _init(story: Story) -> void: s = story
 
 
 static func box() -> Dictionary: return Extras.box("bots")
-static func medal(id: String) -> bool: return id == "bdb_champ" and int(box().get("won", 0)) >= LADDER.size()
+static func medal(id: String) -> bool: return int(box().get("won", 0)) >= LADDER.size() if id == "bdb_champ" else id == "bdb_open" and int(box().get("open_best", 0)) >= 5
 static func by(gentle: float, regular: float) -> float: return ConGames.by(gentle, regular)
 static func steps(st: Story) -> Array: return Bots.new(st)._steps()
 static func u(id: String, name_: String, look := "", more := {}) -> Dictionary: return Places.u(id, name_, look, more)
@@ -191,10 +204,40 @@ static func hello(st: Story, who: String) -> bool:
 func ladder() -> void:
 	var n := int(box().get("won", 0))
 	var l := range(mini(n + 1, LADDER.size())).map(func(i: int) -> String: return "%s, %s%s" % [LADDER[i][1], LADDER[i][0], "" if i < n else "  (next)"])
+	if n >= LADDER.size(): l.push_front("The open pit%s" % ("  (%d in a row)" % int(box().get("streak", 0)) if int(box().get("streak", 0)) > 0 else ""))
 	var i := await BigDays.new(s).ask(l + ["Not now"])
 	if i < 0 or i >= l.size(): return
+	if n >= LADDER.size():
+		if i == 0:
+			await open_pit()
+			return
+		i -= 1
 	await bout(i)
 	G.save()
+
+
+## Somebody new, on a floor that isn't right. A bit harder for every one she's won.
+func open_pit() -> void:
+	var b := box()
+	var run := int(b.get("streak", 0))
+	var who: String = OWNERS.keys().filter(func(w: String) -> bool: return w != b.get("last", "")).pick_random()
+	var rule: String = RULES.keys().filter(func(r: String) -> bool: return r != b.get("rule", "")).pick_random()
+	b["last"] = who
+	b["rule"] = rule
+	var like: Array = LADDER.pick_random()
+	var up := 1.0 + 0.03 * mini(run, 8)
+	var q := [who, NAMED[like[6]].pick_random(), ["d8a060", "5aa0a8", "d8d8e0", "8a5a4a", "d83a6a", "8a6ac8", "6aa84a"].pick_random(), float(like[3]) * up, float(like[4]) * (1.5 if rule == "heavy" else 1.0), float(like[5]) * up, like[6]]
+	await talk([[who, OWNERS[who][0]], ["Kiran", "%s! %s" % [RULES[rule][0].capitalize(), RULES[rule][1]]]])
+	var k := await g.play(Pit.new({"q": q, "rule": rule}))
+	if k < 0.5:
+		b["streak"] = 0
+		await talk([["Norb", "She's going to need a new SPATULA. And a minute."]])
+		g.ui.toast("The open pit: %d in a row" % run, "Best: %d." % int(b.get("open_best", 0)), UI.AMBER)
+		return
+	b["streak"] = run + 1
+	b["open_best"] = maxi(int(b.get("open_best", 0)), run + 1)
+	await talk([[who, OWNERS[who][1]]])
+	g.ui.toast("The open pit: %d in a row" % (run + 1), "SUSAN. SUSAN. SUSAN. That's sixty people." if run + 1 >= int(b.open_best) else "Best: %d." % int(b.open_best), UI.AMBER)
 
 
 ## One fight, and what's said on either side of it. Says how it went.
@@ -356,7 +399,8 @@ static func draw_susan(m: Mini, at: Vector2, _k: float, turn: float, k: float, w
 class Pit extends Mini:
 	## Drive into them, not in front of them. There are two holes. Nobody's ever said why.
 	const R := Rect2(30, 78, 820, 380)
-	const HOLES := [Vector2(230, 350), Vector2(650, 186)]
+	var HOLES := [Vector2(230, 350), Vector2(650, 186)]
+	var rule := ""
 	const SAYS := ["WHOA!", "Whoa.", "Oh, WHOA.", "That's, like, a dent!", "He's gonna feel that. If he feels."]
 	var q: Array = []
 	var me := {}
@@ -372,14 +416,16 @@ class Pit extends Mini:
 	var gust := 0.0
 	var fell := 0.0
 
-	func long_() -> float: return 42.0 if o.get("short", false) else 60.0
+	func long_() -> float: return 30.0 if rule == "quick" else 42.0 if o.get("short", false) else 60.0
 
 	func auto() -> void: end(1.0)
 
 	func begin() -> void:
-		q = Bots.LADDER[int(o.get("i", 0))]
-		me = {"at": Vector2(150, 200), "v": Vector2.ZERO, "a": 0.0, "hp": 1.0, "w": Bots.stat(2), "r": 29.0}
-		it = {"at": Vector2(730, 330), "v": Vector2.ZERO, "a": PI, "hp": 1.0, "w": float(q[4]), "r": 26.0 + float(q[4]) * 5.0}
+		q = o.get("q", Bots.LADDER[int(o.get("i", 0))])
+		rule = o.get("rule", "")
+		if rule == "none": HOLES = []
+		me = {"at": Vector2(150, 200), "v": Vector2.ZERO, "a": 0.0, "hp": 1.0, "w": Bots.stat(2) * (1.5 if rule == "heavy" else 1.0), "r": 29.0}
+		it = {"at": Vector2(730, 330), "v": Vector2.ZERO, "a": PI, "hp": 1.0, "w": float(q[4]), "r": 26.0 + minf(float(q[4]), 1.7) * 5.0}
 
 	func step(dt: float) -> void:
 		if ended or t < 1.4: return
@@ -399,11 +445,13 @@ class Pit extends Mini:
 					said = "I got a HOOK. He's back in!"
 					said_t = 1.2
 			return
+		if rule == "holes": HOLES = [Vector2(440 + cos(t * 0.35 + 1.5) * 270, 268 + sin(t * 0.35 + 1.5) * 110), Vector2(440 + cos(t * 0.35 - 1.64) * 270, 268 + sin(t * 0.35 - 1.64) * 110)]
+		var slip := 0.45 if rule == "oil" else 1.0
 		# her
 		var want := Controls.stick()
 		if want.length() > 0.2: me.a = lerp_angle(me.a, want.angle(), 1.0 - exp(-dt * 7.5))
 		me.v += want * 640.0 * Bots.stat(0) * dt
-		me.v *= exp(-dt * (1.5 + Bots.stat(1) * 1.5))
+		me.v *= exp(-dt * (1.5 + Bots.stat(1) * 1.5) * slip)
 		# them
 		var hard := Shower.by(0.76, 1.0)
 		var to: Vector2 = me.at - it.at
@@ -425,7 +473,7 @@ class Pit extends Mini:
 			push = 0.0 if special_t > 0.3 else 2100.0 * hard
 		if trick == "spin": push *= 0.85
 		it.v += Vector2.from_angle(it.a) * push * dt
-		it.v *= exp(-dt * 1.7)
+		it.v *= exp(-dt * 1.7 * slip)
 		if trick in ["toast", "all"] and special <= 0.0 and trick == "toast":
 			special = randf_range(1.5, 2.3)
 			shots.append([it.at, to.normalized() * 300.0 * hard])
@@ -516,6 +564,8 @@ class Pit extends Mini:
 		draw_rect(Rect2(a + R.position, R.size), Color("6a6e74"))
 		for i in 13: draw_line(a + R.position + Vector2(i * 68.3, 0), a + R.position + Vector2(i * 68.3, R.size.y), Color("62666c"), 2)
 		middle(a + R.get_center() + Vector2(0, 34), "RUMBLE", 104, Color("767a80"), Kit.title)
+		if rule == "oil":
+			for i in 9: draw_circle(a + Vector2(90 + (i * 211) % 700, 130 + (i * 97) % 270), 26 + (i * 13) % 30, Color(0.95, 0.65, 0.15, 0.35))
 		for h: Vector2 in HOLES: draw_circle(a + h, 39, Color("e8c040")); draw_circle(a + h, 34, Color("0c0c0e"))
 		for b: Array in bits: draw_rect(Rect2(a + b[0] - Vector2(3, 3), Vector2(6, 6)), b[2])
 		for sh: Array in shots: draw_rect(Rect2(a + sh[0] - Vector2(10, 10), Vector2(20, 20)), Color("d8a060")); draw_rect(Rect2(a + sh[0] - Vector2(7, 7), Vector2(14, 14)), Color("f0d090"))
@@ -524,6 +574,13 @@ class Pit extends Mini:
 		_it(a)
 		var small: float = clampf(fell / 1.3, 0.0, 1.0) if me.has("gone") else 1.0
 		if small > 0.05: Bots.draw_susan(self, a + me.at, 1.0, me.a, 1.02 * small, Bots.worn())
+		if rule == "dark":
+			for i in 41:
+				for j in 19:
+					var p := R.position + Vector2(i * 20, j * 20)
+					var far := clampf((minf(p.distance_to(me.at), p.distance_to(it.at) + 60.0) - 95.0) / 150.0, 0.0, 0.86)
+					if far > 0.0: draw_rect(Rect2(a + p, Vector2(20, 20)), Color(0.02, 0.02, 0.05, far))
+		if rule != "": draw_string(Kit.bold, a + Vector2(440, 452), Bots.RULES[rule][0], HORIZONTAL_ALIGNMENT_RIGHT, 400, 18, Color(1, 1, 1, 0.6))
 		for w in 2:
 			var b: Dictionary = me if w == 0 else it
 			var r := Rect2(a + Vector2(170 + w * 370, 26), Vector2(300, 14))
@@ -581,3 +638,17 @@ static func robot(g: Game) -> void:
 	await g.story.use("bdb_bench")
 	await g.story.use("bdb_door")
 	if G.place != "pudding": push_error("ROBOT FAILED: stuck at the rink")
+	for i in 5: await Bots.new(g.story).open_pit()
+	if not medal("bdb_open"): push_error("ROBOT FAILED: nobody's queen")
+	for r: String in RULES:
+		for i in LADDER.size():
+			var m := Pit.new({"i": i, "rule": r})
+			g.ui.over.add_child(m)
+			m.area = Rect2(200, 130, 880, 540)
+			for n in 2500:
+				if m.ended: break
+				m.t += 0.033
+				m.step(0.033)
+			if not m.ended: push_error("ROBOT FAILED: %s never ends" % r)
+			m.queue_free()
+		await g.get_tree().process_frame

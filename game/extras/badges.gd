@@ -21,7 +21,7 @@ const LIST := {
 const GOOD := 0.8 # how well is well
 const WATCHED := ["fj", "cu"] # the missions with somebody to hide from
 const KEEPS := ["badges"] # they come along when he starts the story again
-const IDLE := ["dc"] # and the ones with no small games
+const IDLE := ["dc", "lk"] # and the ones with no small games
 
 
 static func box() -> Dictionary:
