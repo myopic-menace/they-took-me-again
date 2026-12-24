@@ -7,7 +7,7 @@ extends RefCounted
 ## "sets" {set: true} once they've been out together, "issue" magazine covers so far, "post" the second the next one comes.
 ## A thing never goes down where it would stop him getting to anything else, so no arrangement can block the story.
 
-const HATS := [["lr_crown", "The Paper Crown", "From a children's meal. Mom kept it since 1991. It still fits. THAT'S the sad part.", "won"]]
+const HATS := [["lr_crown", "The Paper Crown", "From a children's meal. Mom's kept it since 1991. It still fits. I've been a KING this whole time.", "won"]]
 const MEDALS := {"lr_king": ["Lord Of The Basement", "I've had seven guests. SEVEN. That's six more than ever.", "Impress everybody who comes to see the lair."], "lr_fort": ["Fort Crunch", "It'll stand for a thousand years. Or until somebody wants a chip.", "Finish the snack fort."], "lr_sets": ["Interior Decorator", "It's all about the FLOW. The flow's blocked by a tub.", "Put out seven matching sets, one time or another."], "lr_cover": ["Cover Star", "Ten covers. My mother's got them ALL. The mailman's got one.", "Be on the front of Modern Basement, every issue."], "lr_air": ["Fresh Air", "I felt a DRAFT. I've never had my own draft before.", "Get the basement as fresh as it goes."]}
 const ROOM := Rect2(1, 1, 9, 9)
 ## Everything: [id, name, where ("floor", "wall", "flat"), points (0 if it's found), majesty, comfort, weirdness, smell, what he says about it]
@@ -89,7 +89,7 @@ const SETS := [
 ]
 ## "Modern Basement", and what it wants to see on the cover: [the issue, what it wants, the letter, what they print]
 const ISSUES := [
-	["Cozy Corners", {"c": 12}, "Dear reader: is your basement SOFT? Send a picture of somewhere to sit.", "\"We could not tell which part was the owner.\""],
+	["Cozy Corners", {"c": 12}, "Dear reader: is your basement SOFT? Send a picture of somewhere to sit.", "\"We sat down. It took three of us to get up.\""],
 	["Found Objects", {"curb": 4}, "Dear reader: one man's curb is another man's cover.", "\"All of this was free. You can tell. It's wonderful.\""],
 	["The Glow Issue", {"lamps": 4}, "Dear reader: show us your lamps. All your lamps.", "\"Our photographer has asked for the afternoon off, and an eye test.\""],
 	["Less Is Less", {"few": 3, "c": 5}, "Dear reader: three things. No more. Still comfortable, please.", "\"He let go of so much. You can see it in the pile behind the door.\""],
@@ -419,7 +419,7 @@ static func use(s: Story, id: String) -> bool:
 		g.place.remove(id)
 		g.near = ""
 		Sound.play("item")
-		g.ui.toast(q[1], "It's in the basement. Put it somewhere, with The Master Plan.", Color("ffb070"))
+		g.ui.toast(q[1], "It's in the basement. Place it with The Master Plan.", Color("ffb070"))
 		g.bark(["Somebody threw this OUT. Somebody's got no vision.", "I'll carry it home under the coat. It's a big coat.", "One man's trash is ALSO mine."].pick_random())
 		G.save()
 	elif id.begins_with("lr_crate"):

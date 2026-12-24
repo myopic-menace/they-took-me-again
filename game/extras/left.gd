@@ -27,7 +27,7 @@ static func all() -> Array:
 		["Hats", Loot.hats_found(), Loot.HATS.size(), "They're in drawers, in prizes, and once in a while on somebody else.", "Look in things. ANY things."],
 		["Finds", G.finds.size(), Loot.FINDS.size(), "A drawer that's been empty for a while isn't always empty.", "Other people's drawers. Nobody's looking."],
 		["Medals", Medals.won(), Medals.LIST.size(), _medal(), "He awards them to himself. Do ANYTHING."],
-		["Front pages", _posts(), Post.LIST.size(), "Every case that's closed makes the paper. Read it at the newsbox.", "The Pudding Post. There's a box of them on Main."],
+		["Front pages", _posts(), Post.LIST.size(), "Every case that's closed makes the paper. Read it at the newsbox.", "The Pudding Post. Newsbox in the town square."],
 		["Calendar pages", (G.daily.get("pages", []) as Array).size(), Daily.PAGES.size(), "One a day, on the basement wall, by the radio.", "There's a calendar on the basement wall."],
 		["Dreams", Dreams.dreamed(), Dreams.LIST.size(), "They only come to him in his own bed.", "He hasn't been sleeping. Try the bed."],
 		["The night sky", NightSky.drawn() + NightSky.spotted(), NightSky.SHAPES.size() + NightSky.PASSING.size(), "Some of it's stars, and some of it's only passing. Wait for it.", "There's a telescope. It only works in the dark."],

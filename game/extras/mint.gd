@@ -294,7 +294,7 @@ static func _pack(s: Story, k: int) -> void:
 	if first:
 		await g.talk([["Norb", "There'll be more. People drop things. People have always been CARELESS with what matters."], ["Norb", "And half this town's got a few at the back of a drawer. I'll ask. Politely. With my ELBOWS."]])
 		if g.place.key == "basement": _shelf(g.place)
-	else: g.bark(["The gum's from 1989. I ate it. It ate BACK.", "A double. That isn't a waste. That's CURRENCY.", "I opened that with my teeth. Like a gentleman.", "I can smell the ink. It's got LEAD in it. You can TASTE the lead."].pick_random())
+	else: g.bark(["The gum's from 1989. I've left it in. It's a WITNESS.", "A double. That isn't a waste. That's CURRENCY.", "I opened that with my teeth. Like a gentleman.", "I know this ink. They only made that blue for ONE summer."].pick_random())
 	_all(s)
 
 

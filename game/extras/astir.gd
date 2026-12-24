@@ -88,10 +88,10 @@ const OUT := {
 	"Kiran": [[101.6, 36.2, 200, "stand", ["Just getting some air. It's free, man. It's crazy."], [["Norb", "Who's minding the STORE?"], ["Kiran", "The microwaves, man. They beep if somebody comes in."]]],
 		[18.4, 46.6, 0, "stand", ["These swings are, like, for smaller people."], [["Kiran", "I come here on my break."], ["Norb", "To SWING?"], ["Kiran", "To think about swinging. I got stuck once."]]]],
 	"Wanda": [[23.6, 60.4, 90, "stand", ["Five minutes, sugar. My feet are ringing."], [["Norb", "You've got LEGS."], ["Wanda", "I've had them the whole time, hon. They're behind the counter."]]],
-		[34.0, 62.8, 270, "stand", ["I'm just here for the gas. I don't drive. I like the smell."], [["Wanda", "I come over and see what Dot's charging for coffee."], ["Norb", "And?"], ["Wanda", "Too much, sugar. But she spits in it for free."]]]],
+		[34.0, 62.8, 270, "stand", ["I'm just here for the gas. I don't drive. I like the smell."], [["Wanda", "I come over and see what Dot's charging for coffee."], ["Norb", "And?"], ["Wanda", "Too much, sugar. She charges for the lid."]]]],
 	"Dot": [[45.4, 62.0, 20, "stand", ["I'm on a break. The pumps know."], [["Norb", "Who's on the REGISTER?"], ["Dot", "Honesty box."], ["Norb", "What's IN it?"], ["Dot", "A button. And a note that says \"sorry\"."]]],
-		[12.2, 45.2, 0, "stand", ["I came to see the grass. It's all right."], [["Dot", "Doctor says I need twenty minutes of nature."], ["Norb", "How long have you done?"], ["Dot", "I can see a tree from here. I'm counting it."]]]],
-	"Mom": [[26.0, 35.6, 60, "stand", ["Yoo hoo! It's only me! And him!", "Have you got a coat, sweetie?"], [["Mom", "I'm just popping round to Ida's, hon. She's got a new jigsaw."], ["Norb", "What's it OF?"], ["Mom", "It's of our house, sweetie. It's a thousand pieces."]]],
+		[12.2, 45.2, 0, "stand", ["I came to see the grass. It's all right."], [["Dot", "Doctor says I need twenty minutes of nature."], ["Norb", "How long have you been out?"], ["Dot", "I can see a tree from here. I'm counting it."]]]],
+	"Mom": [[26.0, 35.6, 60, "stand", ["Yoo hoo! It's only me! And him!", "Have you got a coat, sweetie?"], [["Mom", "I'm heading over to Ida's, hon. She's got a new puzzle."], ["Norb", "What's it OF?"], ["Mom", "It's of our house, sweetie. It's a thousand pieces."]]],
 		[74.0, 36.4, 0, "stand", ["Look at you, out in the DAYLIGHT.", "Stand up straight, love."], [["Norb", "Mother. You're BLOWING my COVER."], ["Mom", "I know, sweetie. I brought you a sandwich for it."]]]],
 }
 

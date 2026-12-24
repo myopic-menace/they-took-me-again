@@ -465,7 +465,7 @@ static func _tape(s: Story) -> void:
 	Sound.music("silent")
 	await say(s, [["Dad", "Is it going? The little light's on. Say something, champ."], ["Little Norb", "Actually, it's RECORDING, Dad."], ["Dad", "...Right you are."], ["Little Norb", "IS ANYBODY OUT THERE?"], ["Dad", "Is that all you want to say?"], ["Little Norb", "That's all you NEED to say."],
 		["Dad", "What if nobody answers?"], ["Little Norb", "Then I say it again. LOUDER."], ["Dad", "And what if somebody does?"], ["Little Norb", "..."], ["Little Norb", "Then they can have half my sandwich."],
-		["Dad", "There's one wire loose in here. I'll nip out for solder. We'll have it done for your birthday, and we'll stay up and listen ALL night."], ["Little Norb", "How long will you be?"], ["Dad", "Five minutes, champ. Keep listening."], [null, "clunk"]])
+		["Dad", "One wire's loose. I'll run out for solder. It'll be ready for your birthday, and we'll listen ALL night."], ["Little Norb", "How long will you be?"], ["Dad", "Five minutes, champ. Keep listening."], [null, "clunk"]])
 	await say(s, [["Norb", "..."], ["Norb", "I did."], ["Norb", "I DID keep listening."]])
 	Sound.music(s.g.place.tune)
 

@@ -80,7 +80,7 @@ const LINES := {
 	"oh_fcat": "It's a cat in a cat costume.",
 	"oh_fchair": "It's my throne. It's never been sat in. You can tell. It's got no HISTORY.",
 	"oh_fpc": "It's painted on. The forum's painted on. I've still got no replies.",
-	"oh_fpizza": "Empty boxes. New ones. You can't fake a grease stain. That takes YEARS.",
+	"oh_fpizza": "Empty boxes. New ones. You can't fake a dented corner. That takes YEARS.",
 	"oh_fposter": "It's my poster. It's straight. Mine's never been straight.",
 	# and a Tuesday
 	"lo_cart": "The tender cart. It's shut. A shut tender cart's the saddest shape there is.",

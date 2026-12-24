@@ -64,7 +64,7 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 		"hp_board":
 			m.size = v(0, 0, 0)
 			m.box(v(0, 1.95, 0.04), v(3.4, 1.25, 0.1), BLACK).say(v(0, 2.42, 0.1), v(0, 0, 0), "DEPARTURES", 0.22, Color("ffc040"))
-			var rows := [["2:15  TRIM", "BOARDING", "5affa0"], ["2:40  PERM", "DELAYED", "ffb040"], ["3:00  BANGS", "CANCELLED", "ff6a5a"], ["DENVER", "ASK TOM", "8ac8ff"]]
+			var rows := [["2:15  TRIM", "BOARDING", "5affa0"], ["2:40  PERM", "DELAYED", "ffb040"], ["3:00  BANGS", "CANCELED", "ff6a5a"], ["DENVER", "ASK TOM", "8ac8ff"]]
 			for i in 4: m.say(v(-0.75, 2.16 - i * 0.2, 0.1), v(0, 0, 0), rows[i][0], 0.17, Color("ffe8a0")).say(v(0.85, 2.16 - i * 0.2, 0.1), v(0, 0, 0), rows[i][1], 0.17, Color(rows[i][2]))
 		"hp_arch":
 			m.size = v(0, 0, 0)

@@ -1027,7 +1027,7 @@ func verb(id: String) -> String:
 		"cat", "zcat": return "Pet " + g.place.things[id].name
 		"farmsign": return "Walk to Tillery Farm"
 		"townsign": return "Walk back to town"
-		"busstop": return "Take the Number 9" if at_least("beds") else "Read the timetable"
+		"busstop": return "Take the Number 9" if at_least("beds") else "Read the schedule"
 		"busback": return "Take the bus back to town"
 	if G.hero == "Norb" and Loot.full(g.place, id):
 		return "Go through: " + g.place.things[id].name
@@ -1654,12 +1654,12 @@ func _one() -> Array:
 			g.cam_back(10.0)
 			await g.wait(0.7)
 			await say("Norb", "Another day on the front line. The skies. The birds. The mattress stores. Somebody has to watch ALL of it.")
-			await say("Norb", "From down here. The truth gives me a rash.")
+			await say("Norb", "From down here. You'd be surprised how much you can see from UNDER something.")
 			g.hush()
 			g.loose(),
 		"on": {"pc": func() -> void:
 			await _computer()
-			await g.talk([["Norb", "Nothing. Forty one thousand posts and not one of them says \"you were right, Norbert\"."],
+			await g.talk([["Norb", "Forty-one thousand posts on the board. Not one says \"you were right, Norbert\"."],
 				["Norb", "But this one's local. Wanda, at the diner. \"MY PIE IS GONE AGAIN. FORTY BAKED. THIRTY NINE LEFT. EVERY SINGLE NIGHT.\""], ["Norb", "Every single night. That's not hunger. That's a PATTERN."], ["Norb", "I'm opening a file."]])
 			G.flags["files"] = true
 			G.follow = "pie"
