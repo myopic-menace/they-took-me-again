@@ -432,7 +432,7 @@ func pause(why := "") -> void:
 			back.call()
 			lead(way)
 		rows.insert(rows.size() - 1, ["The dossier", func() -> void: ui.over.add_child(_awake(Dossier.Page.new(with))), 0, "Everybody he's met, and what he's written down about them."])
-	if G.hero == "Norb": rows.insert(rows.size() - 1, ["How he's doing", func() -> void: ui.over.add_child(_awake(Moods.Page.new({"back": _shut}))), 0, "Every mood he can have, what it does, and what clears it."])
+	if G.hero == "Norb": rows.insert(rows.size() - 1, ["How he's doing", func() -> void: ui.over.add_child(_awake(Moods.Page.new({"back": _shut}))), 0, "The little squares in the corner: what each one does, and what clears it."])
 	if Recall.open(self): rows.insert(2, ["Where was I?", func() -> void: ui.over.add_child(_awake(Recall.Page.new({"back": _shut}))), 0, "The story so far, and what he was in the middle of."])
 	if game_on and not game_on.ended and not is_page(game_on):
 		var m_ := game_on
