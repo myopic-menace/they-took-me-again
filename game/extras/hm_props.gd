@@ -146,5 +146,60 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 		"hm_vac": # held out in front
 			m.size = v(0, 0, 0)
 			m.bar(v(0.2, 0.95, 0.25), v(0.2, 0.15, 0.8), 0.03, STEEL).soft(v(0.2, 0.09, 0.9), v(0.4, 0.14, 0.24), 0.05, RED).soft(v(0.2, 0.55, 0.52), v(0.2, 0.5, 0.16), 0.07, Color("5a7a9a"))
+		"hm_marker": # a number, and what it's next to
+			m.size = v(0, 0, 0)
+			var Y := Color("f0c830")
+			m.at(v(-0.3, 0.16, 0), v(-24, 0, 0)).box(v(0, 0, 0), v(0.3, 0.36, 0.02), Y, 0, 0.25).say(v(0, 0.0, 0.015), v(0, 0, 0), str(int(o.get("n", 1))), 0.26, Color("201818")).at().at(v(-0.3, 0.16, -0.14), v(24, 0, 0)).box(v(0, 0, 0), v(0.3, 0.36, 0.02), Y.darkened(0.15)).at()
+			var a := v(0.28, 0, 0.1)
+			match str(o.get("k", "")):
+				"mat": m.at(a, v(0, 20, 0)).box(v(0, 0.02, 0), v(0.44, 0.03, 0.3), Color("8a6a40"), 15).box(v(0.2, 0.021, 0.12), v(0.12, 0.034, 0.1), Color("6a8a4a")).at()
+				"mats":
+					for i in 7: m.at(a + v(sin(i * 0.9) * 0.55, 0.03 + (i % 2) * 0.02, cos(i * 0.9) * 0.55), v(0, i * 51, 0)).box(v(0, 0, 0), v(0.62, 0.04, 0.4), [Color("8a6a40"), Color("6a4a5a"), Color("4a6a5a"), Color("8a4a3a")][i % 4], 15).at()
+				"dents":
+					for i in 8: m.cyl(a + v((i / 2) * 0.24 - 0.2, 0.004, (i % 2) * 0.16 + (i / 4) * 0.05), 0.045, 0.045, 0.006, Color("33482a"), 0, 0, 10)
+				"squeak": m.cyl(a, 0.07, 0.05, 0.2, Color("4a7ac8"), 0, 0, 10).ball(a + v(0, 0.26, 0), v(0.06, 0.06, 0.06), Color("f0c0a0")).cyl(a + v(0, 0.3, 0), 0.06, 0.06, 0.03, Color("2a4a8a"), 0, 0, 10)
+				"paint": m.cyl(a, 0.09, 0.09, 0.18, Color("8a9298"), 0, 0, 12).cyl(a + v(0, 0.17, 0), 0.08, 0.08, 0.02, Color("ffd83a"), 0, 0, 12).ball(a + v(0.2, 0.0, 0.08), v(0.16, 0.008, 0.11), Color("ffd83a"))
+				"drips":
+					for i in 6: m.ball(a + v(i * 0.16 - 0.3, 0.0, sin(i * 2.0) * 0.05), v(0.045 + (i % 2) * 0.02, 0.008, 0.04), Color("ffd83a"))
+				"band": m.cyl(a, 0.1, 0.1, 0.05, Color("e86a5a"), 15, 0.08, 14).at(a + v(0, 0.05, 0), v(0, 30, 80)).cyl(v(0, -0.2, 0), 0.015, 0.015, 0.36, Color("b88a50"), 1, 0, 8).box(v(0, 0.2, 0), v(0.07, 0.1, 0.03), Color("ffd83a")).at()
+				"feet":
+					for i in 4: m.ball(a + v(i * 0.26 - 0.3, 0.0, (i % 2) * 0.17), v(0.12, 0.007, 0.05), Color("3a3430")).ball(a + v(i * 0.26 - 0.16, 0.0, (i % 2) * 0.17), v(0.035, 0.007, 0.045), Color("3a3430"))
+				"star":
+					for i in 5: m.at(a + v(0, 0.02, 0), v(0, i * 72, 0)).box(v(0, 0, 0.06), v(0.06, 0.012, 0.13), Color("d8dce0"), 0, 0.2).at()
+				"pad", "note", "card", "crayon": m.at(a, v(0, -14, 0)).box(v(0, 0.012, 0), v(0.3, 0.02, 0.38), Color("f6f0dc")).box(v(0, 0.024, -0.1), v(0.2, 0.004, 0.02), Color("c84a4a") if str(o.k) == "crayon" else Color("3a4a7a")).box(v(0, 0.024, 0), v(0.22, 0.004, 0.02), Color("4a8a5a") if str(o.k) == "crayon" else Color("3a4a7a")).box(v(-0.03, 0.024, 0.1), v(0.16, 0.004, 0.02), Color("3a4a7a")).at()
+				"pillow": m.soft(a + v(0, 0.09, 0), v(0.56, 0.18, 0.38), 0.08, Color("f0ece4"), 15).box(a + v(0.2, 0.19, 0.1), v(0.1, 0.006, 0.07), Color("d84a3a"))
+				"mown":
+					for i in 5: m.box(a + v(0, 0.004, i * 0.3 - 0.5), v(2.2, 0.006, 0.16), Color("8ab85a"))
+				"pile":
+					for i in 4: m.cyl(a + v(i * 0.26 - 0.3, 0, 0), 0.05 + i * 0.03, 0.01, 0.08 + i * 0.05, Color("7aa84a"), 6, 0, 10)
+				"lamp": m.cyl(a, 0.09, 0.09, 0.03, Color("8a6a40"), 0, 0, 12).bar(a, a + v(0, 0.4, 0), 0.02, Color("d8a840")).cyl(a + v(0, 0.36, 0), 0.16, 0.1, 0.2, Color("ffe8b0"), 15, 0.7, 14)
+				"vac": Homes.prop("hm_vac", m, {})
+				"seeds":
+					for i in 14: m.ball(a + v(sin(i * 2.4) * 0.03 * (i % 6), 0.01, cos(i * 2.4) * 0.03 * (i % 6)), v(0.022, 0.01, 0.014), [Color("e8e0c8"), Color("3a342c")][i % 2])
+				"feather": m.at(a + v(0, 0.02, 0), v(0, 40, 4)).box(v(0, 0, 0), v(0.3, 0.008, 0.08), Color("5ac85a")).box(v(-0.02, 0.004, 0), v(0.4, 0.008, 0.012), Color("e8f0d8")).at()
+				"dish": m.cyl(a, 0.2, 0.23, 0.1, Color("e8e4d8"), 0, 0.08, 16).cyl(a + v(0, 0.03, 0), 0.19, 0.19, 0.03, Color("b87a3a"), 13, 0, 16).bar(a + v(0.1, 0.1, 0), a + v(0.34, 0.16, 0.1), 0.012, Color("a8b0b8"))
+				"string":
+					for i in 8: m.bar(a + v(i * 0.3 - 0.3, 0.5 - sin(i / 8.0 * PI) * 0.2, 0), a + v(i * 0.3, 0.5 - sin((i + 1) / 8.0 * PI) * 0.2, 0), 0.008, Color("f0ece0"))
+					m.ball(a + v(0.9, 0.24, 0), v(0.03, 0.05, 0.01), Color("c8ccd4")).bar(a + v(-0.3, 0, 0), a + v(-0.3, 0.6, 0), 0.03, Color("8a6440"), 1)
+				"box": m.box(a + v(0.1, 0.16, 0), v(0.5, 0.32, 0.36), Color("b88a50"), 1)
+				"torch": m.at(a + v(0, 0.05, 0), v(0, 30, 90)).cyl(v(0, -0.12, 0), 0.03, 0.03, 0.2, Color("d84a3a"), 0, 0, 10).cyl(v(0, 0.08, 0), 0.03, 0.055, 0.07, Color("2a2a30"), 0, 0, 10).cyl(v(0, 0.15, 0), 0.05, 0.05, 0.01, Color("fff4c0"), 0, 1.2, 10).at()
+				"crumb": m.ball(a, v(0.05, 0.03, 0.04), Color("d8a040")).ball(a + v(0.08, 0, 0.04), v(0.02, 0.015, 0.02), Color("c88a30"))
+				"hatprint": m.cyl(a + v(0.1, 0.003, 0), 0.3, 0.3, 0.004, Color("3c5630"), 0, 0, 20).cyl(a + v(0.1, 0.006, 0), 0.17, 0.17, 0.005, Color("2e4424"), 0, 0, 18)
+				"mirror": m.at(a + v(0, 0.36, 0), v(-12, 0, 0)).box(v(0, 0, 0), v(0.44, 0.7, 0.04), Color("d8a840")).box(v(0, 0, 0.022), v(0.36, 0.62, 0.01), Color("c8e0f0"), 0, 0.3).at()
+		"hm_lights": # across the road, from pole to pole
+			m.size = v(0, 0, 0)
+			for z: float in [-2.4, 2.4]: m.bar(v(0, 0, z), v(0, 3.2, z), 0.05, Color("8a6440"), 1)
+			for i in 10:
+				var f := i / 10.0
+				var a := v(0, 3.1 - sin(f * PI) * 0.6, -2.4 + f * 4.8)
+				m.bar(a, v(0, 3.1 - sin((f + 0.1) * PI) * 0.6, -2.4 + (f + 0.1) * 4.8), 0.01, Color("2a2a30"))
+				if i > 0: m.ball(a - v(0, 0.07, 0), v(0.06, 0.08, 0.06), [Color("ff8a6a"), Color("ffe07a"), Color("8ae0a8"), Color("8ac0ff")][i % 4], 0, 1.6)
+			m.light(v(0, 2.4, 0), Color("ffe0b0"), 0.6, 5.0)
+		"hm_spread": # seven kinds of potato salad
+			m.size = v(3.4, 0.9, 1.0)
+			m.box(v(0, 0.78, 0), v(3.4, 0.05, 1.0), Color("f0ece0"), 15).box(v(0, 0.66, 0.5), v(3.4, 0.24, 0.02), Color("d85a4a"), 16).box(v(0, 0.66, -0.5), v(3.4, 0.24, 0.02), Color("d85a4a"), 16)
+			for x: float in [-1.5, 1.5]:
+				for z: float in [-0.4, 0.4]: m.bar(v(x, 0, z), v(x, 0.78, z), 0.03, Color("8a9298"))
+			for i in 7: m.cyl(v(-1.4 + i * 0.46, 0.81, (i % 2) * 0.4 - 0.2), 0.12, 0.17, 0.1, [Color("4a7aa8"), Color("c85a4a"), Color("e0b040")][i % 3], 0, 0, 14).ball(v(-1.4 + i * 0.46, 0.9, (i % 2) * 0.4 - 0.2), v(0.14, 0.07, 0.14), Color("f0e6b8"), 13)
 		_: return false
 	return true
