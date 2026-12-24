@@ -171,7 +171,7 @@ static func tick(g: Game, dt: float) -> void:
 
 static func hello(s: Story, who: String) -> bool:
 	var l: Dictionary = TALK[now()]
-	if not here(s.g.place) or not l.has(who) or fmod(at(), 1.0) < 0.25 or not s.cases_open() or not box().has("told"): return false
+	if Extras.wants("@" + who) or not here(s.g.place) or not l.has(who) or fmod(at(), 1.0) < 0.25 or not s.cases_open() or not box().has("told"): return false
 	var k := now() + str(int((START + float(box().get("t", 0.0)) / YEAR * 4.0) / 4.0))
 	if str(sub("said").get(who, "")) == k: return false
 	sub("said")[who] = k
