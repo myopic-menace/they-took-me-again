@@ -3,6 +3,8 @@ render_mode unshaded, cull_disabled, shadows_disabled, depth_draw_never, skip_ve
 // Rain round whoever the camera's on. Every drop keeps its own spot on the map, and comes round again on the other side.
 global uniform sampler2D snow_mask : filter_nearest, repeat_disable; // white where there's no roof
 global uniform vec4 vision_rect;
+global uniform float indoors;
+global uniform vec4 home_rect;
 uniform vec3 middle;
 uniform float amount = 0.0;
 uniform vec2 wind = vec2(0.6, 0.2);
@@ -10,6 +12,7 @@ uniform vec3 colour : source_color = vec3(0.72, 0.80, 0.95);
 const float SPAN = 38.0;
 const float HIGH = 11.0;
 varying float fade;
+varying vec3 world_at;
 varying flat float splash;
 
 void vertex() {
@@ -34,15 +37,27 @@ void vertex() {
 		fade = 0.75;
 	}
 	if (open < 0.5 || r.w > amount) at = vec3(0.0, -900.0, 0.0);
+	world_at = at;
 	VERTEX = (VIEW_MATRIX * vec4(at, 1.0)).xyz;
 }
 
+// Whether the house he's in is behind this bit of a drop: its floor, or its walls, up to the top.
+float over_home(vec3 way) {
+	float n = 0.0;
+	for (int i = 0; i < 6; i++) {
+		vec2 p = (world_at + way * max(0.0, (world_at.y - float(i) * 0.53) / -way.y)).xz;
+		n = max(n, step(home_rect.x - 0.15, p.x) * step(home_rect.y - 0.15, p.y) * step(p.x, home_rect.z + 0.15) * step(p.y, home_rect.w + 0.15));
+	}
+	return n;
+}
+
 void fragment() {
+	if (indoors > 0.0 && over_home(-INV_VIEW_MATRIX[2].xyz) > 0.5) discard;
 	float a = fade * 0.5;
 	if (splash > 0.5) { // a little crown
 		vec2 q = floor(UV * vec2(5.0, 3.0));
 		a *= (q.y > 1.5 && q.x > 0.5 && q.x < 3.5) || (q.y > 0.5 && q.y < 1.5 && (q.x < 0.5 || q.x > 3.5)) ? 1.0 : 0.0;
 	}
 	ALBEDO = colour;
-	ALPHA = a;
+	ALPHA = a * (1.0 - 0.86 * indoors);
 }
