@@ -2,21 +2,23 @@ class_name OddJobs
 extends RefCounted
 ## Odd jobs. SPOILERS: docs/spoilers/odd-SPOILERS.md
 ## Norb hasn't got a job. He's got a card in the window of the Gulp 'n' Go, and now and then somebody puts a slip under it:
-## a couch to move, a bag to pack, a wall to wash. Three slips at a time, one of each. What it pays goes in his purse
-## (purse.gd), and nothing ever needs it. The games themselves are in odd_games.gd.
+## a couch, a bag, a wall, a lawn or a knot. Three slips at a time, never two of a kind. What it pays goes in his purse
+## (purse.gd), and nothing ever needs it. The games themselves are in odd_games.gd and odd_more.gd.
 ##
-## Extras.box("odd"): slip_<kind> (which one's up), wait_<kind> (seconds till there's another), best_<id> (stars, 1 to 3, or
-## 4 for a mess that he was paid for anyway), jobs (how many he's done), met (he's read his own card).
+## Extras.box("odd"): slip_<0 to 2> (which one's up there), wait_<0 to 2> (seconds till there's another), last (the one he did
+## last), best_<id> (stars, 1 to 3, or 4 for a mess that he was paid for anyway), jobs (how many he's done), met (he's read
+## his own card).
 
 const FACTS := ["There's a math problem about getting a couch round a corner. It took them fifty eight YEARS. I did it on Tuesday.", "\"Sofa\" is Arabic. \"Couch\" is French. \"Settee\" is my GRANDMOTHER'S.",
 	"A woman named Margaret Knight invented the machine for flat paper bags. A man tried to steal it. She took him to COURT, and she WON.", "Eggs go on top. That isn't a rule. That's GRAVITY.",
 	"A dollar bill's mostly cotton. You can put it through the wash. I've put it through by ACCIDENT, for science.", "I haven't got a job. I've got a CARD.", ["@Dot", "A bag's got five sides, Dot. You're only ever looking at two of them."],
-	["@Gary", "Security's from the Latin for \"without care\", Gary. You could put that on a BADGE."], ["pudding", "That wall's got a wall under it. They ALL have."]]
-const KINDS := ["couch", "bag", "wash"]
-const TITLE := {"couch": "Something to shift", "bag": "Something to pack", "wash": "Something to wash"}
+	["@Gary", "Security's from the Latin for \"without care\", Gary. You could put that on a BADGE."], "You can't tie a knot in anything with more than three dimensions. It's been PROVED. That's where I'm keeping my cables.", "There's more of a lawn under the ground than on top of it. We're only seeing its HAIR.",
+	["pudding", "That wall's got a wall under it. They ALL have."]]
+const KINDS := ["couch", "bag", "wash", "mow", "knot"]
+const TITLE := {"couch": "Something to shift", "bag": "Something to pack", "wash": "Something to wash", "mow": "Something to mow", "knot": "Something to undo"}
 const WAIT := 150.0 # seconds of play before there's another slip where the last one was
 const NEWS := {"odd": {"when": ["card", 6], "in": "pudding", "thing": "od_board", "after": ["shop", "book"], "say": ["Odd jobs", "I put a card up outside the Gulp 'n' Go. \"ODD JOBS. ODD IS FINE.\" Somebody's put a slip under it."], "c": "9ad07a"}}
-const MEDALS := {"od_all": ["Self-Employed", "Every wall, every couch and every bag. He hasn't got a boss. He's got TWENTY FOUR.", "Do every odd job on the board."],
+const MEDALS := {"od_all": ["Self-Employed", "Every couch, bag, wall, lawn and knot. He hasn't got a boss. He's got a TOWN.", "Do every odd job on the board."],
 	"od_best": ["Odd Is Fine", "Three stars on the lot. He's put it on the card.", "Do every odd job on the board as well as it can be done."]}
 const HATS := [["od_bag", "The Sack Cap", "It's a paper bag. I folded it. It's got a BRIM. It says \"THANK YOU\" on the inside, to me.", "won"]]
 
@@ -93,10 +95,60 @@ const JOBS := {
 		[["Gus", "Five legs. He always said that one was the tail. We never liked to say."]]],
 	"w_mom": ["wash", "Mom", "The side of the garage, sweetheart. Take your time over it. Mom x", {"wall": "mom", "found": "That's MINE. I did that. I was SIX. I'd got the lights right and EVERYTHING."},
 		[["Mom", "It's only the garage, Norbert. It's gone a bit green."], ["Norb", "I'm a PROFESSIONAL. I'll be the judge of how green it is."], ["Mom", "Go gently at the bottom. It's only chalk paint."]],
-		[["Norb", "You never painted OVER it."], ["Mom", "Well, no. I had the ladder out once."], ["Mom", "You'd put your hat on me. In the picture. I've always liked that."], ["Norb", "...That's so they couldn't read your MIND."], ["Mom", "I know, sweetheart."]]]}
+		[["Norb", "You never painted OVER it."], ["Mom", "Well, no. I had the ladder out once."], ["Mom", "You'd put your hat on me. In the picture. I've always liked that."], ["Norb", "...That's so they couldn't read your MIND."], ["Mom", "I know, sweetheart."]]],
+	"m_mom": ["mow", "Mom", "The back lawn, sweetheart. The mower's a bit keen. Mom x", {"lawn": "mom"},
+		[["Mom", "It hasn't got a brake, Norbert. Your father took it off to save weight."], ["Norb", "How do you STOP it?"], ["Mom", "You run into something, dear."]],
+		[["Mom", "That's lovely. You can see the hose."], ["Norb", "I thought that was a SNAKE. I've been going round that since April."]]],
+	"m_dale": ["mow", "Sheriff Buckley", "STATION LAWN. IT'S OVER THE LEGAL HEIGHT. I'D HAVE TO WRITE MYSELF UP.", {"lawn": "dale"},
+		[["Sheriff Buckley", "Four inches is the limit. I measured it with a doughnut."], ["Norb", "A doughnut's THREE inches."], ["Sheriff Buckley", "Then I've been awful hard on folks."]],
+		[["Sheriff Buckley", "That's legal. I'll tear up the ticket."], ["Norb", "You WROTE it?"], ["Sheriff Buckley", "I wasn't going to play favorites."]]],
+	"m_quill": ["mow", "Ms. Quill", "LIBRARY LAWN. IT'S BEEN TAKEN OUT AND NOT RETURNED TO ITS ORIGINAL LENGTH.", {"lawn": "quill"},
+		[["Ms. Quill", "There's a hedgehog who reads out there in the evenings. Knock first."], ["Norb", "What does it READ?"], ["Ms. Quill", "The ground, mainly."]],
+		[["Ms. Quill", "Even all over. It's like a carpet."], ["Norb", "You've GOT a carpet."], ["Ms. Quill", "Now I've got two."]]],
+	"m_ida": ["mow", "Mrs. Hendershot", "THE LAWN. THE GNOMES ARE WHERE THEY ARE FOR A REASON.", {"lawn": "ida"},
+		[["Mrs. Hendershot", "If you hit one, you'll say sorry to it."], ["Norb", "They're made of CONCRETE."], ["Mrs. Hendershot", "Then it'll be no trouble to be polite."]],
+		[["Mrs. Hendershot", "Nigel's facing the wrong way."], ["Norb", "Which one's NIGEL?"], ["Mrs. Hendershot", "The one who's facing the wrong way."]]],
+	"m_pip": ["mow", "Ranger Pip", "PICNIC AREA AT THE FALLS. SOMEBODY LOST A PICNIC IN IT.", {"lawn": "pip"},
+		[["Ranger Pip", "They only put the blanket down for a second."], ["Norb", "How LONG is that grass?"], ["Ranger Pip", "They're fine! They're in there. You can hear them."]],
+		[["Ranger Pip", "There they are! And there's the potato salad."], ["Norb", "Don't eat the POTATO SALAD."], ["Ranger Pip", "They say it's from June."]]],
+	"m_steve": ["mow", "Regular Steve", "MY LAWN PLEASE. TO THE USUAL LENGTH. (WHAT IS THE USUAL LENGTH?)", {"lawn": "steve"},
+		[["Regular Steve", "I used to do it by hand. One at a time. The neighbors looked over."], ["Norb", "With SCISSORS?"], ["Regular Steve", "By asking."]],
+		[["Regular Steve", "It's all the same now. How restful. Do you do carpets?"]]],
+	"m_carl": ["mow", "Carl", "HOLE SEVEN. IT'S MEANT TO BE FELT. IT ISN'T FELT ANY MORE.", {"lawn": "carl"},
+		[["Carl", "It was plastic when I bought it."], ["Norb", "Plastic doesn't GROW."], ["Carl", "Well, that's what I told it."]],
+		[["Carl", "There's eleven balls in there. There's a putter. That's Dennis's putter."], ["Norb", "Who's DENNIS?"], ["Carl", "He finished on eighteen, that's all I know."]]],
+	"m_gus": ["mow", "Gus", "TOP FIELD. THE COWS SAID NO.", {"lawn": "gus"},
+		[["Norb", "It's a field full of COWS, Gus. That's what they're FOR."], ["Gus", "They've had some of it. They say it's a bit samey."]],
+		[["Gus", "That's a nice straight line you've got there."], ["Norb", "They're ALL straight. It can't do CORNERS."], ["Gus", "Same as Geraldine."]]],
+	"n_mom": ["knot", "Mom", "The Christmas lights, dear. I know what month it is. Mom x", {"knot": "lights"},
+		[["Mom", "I put them away so carefully."], ["Norb", "They're in a BALL."], ["Mom", "It was a very careful ball."]],
+		[["Mom", "Oh, and they all come on! We never had them all come on."], ["Norb", "One of them's still FLASHING."], ["Mom", "That one's always been like that. It's happy."]]],
+	"n_brad": ["knot", "Brad", "dog walking. it went fine. need a second person asap", {"knot": "leads"},
+		[["Brad", "Okay, so I'm walking eight dogs."], ["Norb", "You're lying DOWN, Brad."], ["Brad", "There's a rational explanation. There was a squirrel."]],
+		[["Brad", "Thanks. Seriously. I thought I lived there now."], ["Norb", "That big one's not on a LEASH."], ["Brad", "That one's not mine. He's just been really supportive."]]],
+	"n_ida": ["knot", "Mrs. Hendershot", "MY WOOL. IT WAS NOT THE CAT. I HAVE NOT GOT A CAT.", {"knot": "wool"},
+		[["Mrs. Hendershot", "It was wound, and I turned my back."], ["Norb", "I've got string at home. I've got a BOARD of it. Nobody touches mine."], ["Mrs. Hendershot", "Nobody'd dare, Norbert."]],
+		[["Mrs. Hendershot", "Very neat. I'll make you something with it."], ["Norb", "Make me a VEST."], ["Mrs. Hendershot", "I'll make you a small square."]]],
+	"n_kiran": ["knot", "Kiran", "Extension cords, behind the counter. I've traced one of them back to itself.", {"knot": "plugs"},
+		[["Kiran", "Every one of these is plugged into another one of these."], ["Norb", "So where's the power coming FROM?"], ["Kiran", "I'd rather not say it out loud in case it stops."]],
+		[["Kiran", "There's one left over. It's still on."], ["Norb", "What's it plugged INTO?"], ["Kiran", "Let's leave that one."]]],
+	"n_wanda": ["knot", "Wanda", "SPAGHETTI NIGHT, HON. IT'S SET. I NEED SOMEBODY WITH PATIENCE, OR A FORK.", {"knot": "pasta"},
+		[["Wanda", "I left it for one minute. It was the wrong minute."], ["Norb", "You want me to untangle SPAGHETTI."], ["Wanda", "Wash your hands, hon."]],
+		[["Wanda", "Look at that. That's served in a LINE, that is. I could charge double."], ["Norb", "Did I hear \"charge DOUBLE\"?"], ["Wanda", "Not to you, hon."]]],
+	"n_lou": ["knot", "Lonesome Lou", "CABLES AT THE STATION. ONE OF THEM IS THE STATION.", {"knot": "radio"},
+		[["Lonesome Lou", "Don't unplug the gray one, friend."], ["Norb", "They're ALL gray."], ["Lonesome Lou", "Then you see my trouble."]],
+		[["Lonesome Lou", "And we're back, folks. We've been off since Sunday, it turns out."], ["Norb", "Did anybody CALL?"], ["Lonesome Lou", "Nobody could've got through. That's what I'm going to tell myself."]]],
+	"n_pip": ["knot", "Ranger Pip", "KITE DAY! IT WAS LAST SATURDAY! THEY'RE STILL UP!", {"knot": "kites"},
+		[["Ranger Pip", "Thirteen kites! One sky!"], ["Norb", "Where are the KIDS?"], ["Ranger Pip", "Oh, they went home. They tied them to me."]],
+		[["Ranger Pip", "My feet are on the ground! Both of them!"], ["Norb", "They WEREN'T?"], ["Ranger Pip", "Not since Tuesday!"]]],
+	"n_gary": ["knot", "Gary", "MALL LIGHTS. ALL OF THEM. THE OTHER GUY PUT THEM AWAY. THERE ISN'T ANOTHER GUY.", {"knot": "more"},
+		[["Gary", "Three hundred feet. I wound it round my arm."], ["Norb", "And then?"], ["Gary", "And then I needed my arm."]],
+		[["Gary", "I'm going to write down how you did that."], ["Norb", "I moved the ENDS."], ["Gary", "Slower."]]]}
 const AGAIN := {"couch": ["It's got to go back. I've changed my mind. It was better there. I THINK it was.", "It's the same couch. It's a new CARPET. Nobody moves twice for a carpet, I said. They're moving twice.", "They've sat on it. They've had a think. It's facing the wrong WAY."],
 	"bag": ["It's the same groceries. They've EATEN the other ones.", "Same list as before. I know this list. I've SEEN this list. I'm going to pack it better.", "They asked for me. By NAME. Well, by \"him\"."],
-	"wash": ["It's gone green again. It's a wall. It's OUTSIDE.", "There's been weather. There's been a BIRD. I'm needed.", "It's the same wall, and I've got a fresh tank, and I know where the WINDOW is."]}
+	"wash": ["It's gone green again. It's a wall. It's OUTSIDE.", "There's been weather. There's been a BIRD. I'm needed.", "It's the same wall, and I've got a fresh tank, and I know where the WINDOW is."],
+	"mow": ["It's grown BACK. That's all grass knows how to do.", "Same lawn. Same mower. The gnomes have been MOVED. They've been moved back.", "It's an inch too long. I didn't measure it. They did."],
+	"knot": ["It was straight when I LEFT it.", "Somebody's put it in a drawer. That's all it takes. Everybody knows about DRAWERS.", "It's done it again. I think it likes the COMPANY."]}
 const PAID := ["It's a mess. They paid me ANYWAY. I think it was to stop.", "It's done. Nobody said it was GOOD. Somebody said \"oh\".", "That's a good job, that. I'd have had ME back.", "PERFECT. They don't make them like me. There was only the one."]
 const PAY := [4, 8, 11, 15] # by stars
 const FIRST := 5 # and that much more the first time
@@ -149,23 +201,35 @@ static func owed() -> int:
 	return n
 
 
-## Which slip of that kind is up, or "".
-static func slip(kind: String) -> String:
-	if float(box().get("wait_" + kind, 0.0)) > 0.0: return ""
-	var k := str(box().get("slip_" + kind, ""))
+## Which one's up in that place on the card, or "".
+static func slip(i: int) -> String:
+	if float(box().get("wait_%d" % i, 0.0)) > 0.0: return ""
+	var k := str(box().get("slip_%d" % i, ""))
 	if JOBS.has(k): return k
-	var all := of(kind)
+	var up: Array = range(3).map(func(j: int) -> String: return str(box().get("slip_%d" % j, "")))
+	var kinds := KINDS.filter(func(q: String) -> bool: return not up.any(func(u: String) -> bool: return JOBS.has(u) and JOBS[u][0] == q))
+	var last := str(box().get("last", ""))
+	var all := JOBS.keys().filter(func(q: String) -> bool: return JOBS[q][0] in kinds and q != last)
 	var fresh := all.filter(func(q: String) -> bool: return at("best_" + q) == 0)
-	if fresh.is_empty(): fresh = all.filter(func(q: String) -> bool: return q != str(box().get("last_" + kind, "")))
-	k = fresh[0] if done() < 3 else fresh.pick_random() # an easy one of each to begin with
-	box()["slip_" + kind] = k
+	if done() < 5: # an easy one of each to begin with, and whatever he hasn't tried goes first
+		fresh = fresh.filter(func(q: String) -> bool: return q == of(JOBS[q][0])[0])
+		if fresh.is_empty(): fresh = all.filter(func(q: String) -> bool: return at("best_" + q) == 0)
+		k = fresh[0] if not fresh.is_empty() else all.pick_random()
+	else:
+		var again := fresh.is_empty()
+		if again: fresh = all
+		var some: Array = fresh.map(func(q: String) -> String: return JOBS[q][0]) # any kind as likely as the next, however many are left of it
+		var kind: String = KINDS.filter(func(q: String) -> bool: return q in some).pick_random()
+		fresh = fresh.filter(func(q: String) -> bool: return JOBS[q][0] == kind)
+		k = fresh.pick_random() if again else fresh[0] # they get harder as they go
+	box()["slip_%d" % i] = k
 	return k
 
 
 static func tick(_g: Game, dt: float) -> void:
-	for k: String in KINDS:
-		var w := float(box().get("wait_" + k, 0.0))
-		if w > 0.0: box()["wait_" + k] = maxf(0.0, w - dt)
+	for i in 3:
+		var w := float(box().get("wait_%d" % i, 0.0))
+		if w > 0.0: box()["wait_%d" % i] = maxf(0.0, w - dt)
 
 
 static func people(p: Place) -> void:
@@ -173,7 +237,7 @@ static func people(p: Place) -> void:
 
 
 static func wants(id: String) -> bool:
-	return id == "od_board" and (at("met") == 0 or KINDS.any(func(k: String) -> bool: return slip(k) != "" and at("best_" + slip(k)) == 0))
+	return id == "od_board" and (at("met") == 0 or range(3).any(func(i: int) -> bool: return slip(i) != "" and at("best_" + slip(i)) == 0))
 
 
 static func verb(id: String) -> String:
@@ -192,7 +256,7 @@ static func use(s: Story, id: String) -> bool:
 			Purse.earn(s.g, back, "Back pay. Everybody chipped in. There's a button in there too.")
 			for k: String in Nights.ORDER: if Nights.stars(k) > 0: Nights.put("paid_" + k)
 			for k: String in HmSits.SITS: if HmSits.stars(k) > 0: Homes.put("paid_" + k)
-	var up := KINDS.map(func(k: String) -> String: return slip(k))
+	var up := range(3).map(func(i: int) -> String: return slip(i))
 	if up.all(func(k: String) -> bool: return k == ""):
 		s.g.bark("Nothing. The town's couches are all where it WANTS them. Somebody'll change their mind.")
 		return true
@@ -205,8 +269,8 @@ static func use(s: Story, id: String) -> bool:
 ## Whoever wants it done will tell him so.
 static func chat(s: Story, who: String) -> Array:
 	if not ready() or at("met") == 0 or not s.g.can_hurry(): return []
-	for kind: String in KINDS:
-		var k := slip(kind)
+	for i in 3:
+		var k := slip(i)
 		if k != "" and JOBS[k][1] == who: return [["Do that odd job", func() -> void: await OddJobs.work(s, k)]]
 	return []
 
@@ -222,15 +286,17 @@ static func work(s: Story, k: String) -> void:
 	opts["who"] = j[1]
 	g.lock()
 	await g.ui.fade(1.0, 0.3)
-	var m: Mini = OddGames.Couch.new(opts) if kind == "couch" else OddGames.Bag.new(opts) if kind == "bag" else OddGames.Wash.new(opts)
+	var m: Mini = OddGames.Couch.new(opts) if kind == "couch" else OddGames.Bag.new(opts) if kind == "bag" else OddGames.Wash.new(opts) if kind == "wash" else OddMore.Mow.new(opts) if kind == "mow" else OddMore.Knot.new(opts)
 	g.ui.fade(0.0, 0.3)
 	var n := clampi(int(await g.play(m)), 0, 3)
 	g.loose()
 	put("best_" + k, 4 if n == 0 and first else at("best_" + k) if n < stars(k) or n == 0 else n)
 	put("jobs", at("jobs") + 1)
-	box()["last_" + kind] = k
-	box().erase("slip_" + kind)
-	box()["wait_" + kind] = WAIT
+	box()["last"] = k
+	for i in 3:
+		if box().get("slip_%d" % i, "") == k:
+			box().erase("slip_%d" % i)
+			box()["wait_%d" % i] = WAIT
 	if first or n > 1: await Workshop.say(s, j[5] if first and n > 0 else [["Norb", PAID[n]]])
 	Purse.earn(g, PAY[n] + (FIRST if first else 0), "★".repeat(n) + "☆".repeat(3 - n) + "  " + PAID[n])
 	G.points += 1 + (2 if first else 0)
@@ -241,10 +307,12 @@ static func work(s: Story, k: String) -> void:
 static func play(w: String) -> Mini:
 	if w == "od_slips":
 		put("best_c_gus", 2)
-		return Slips.new({"up": ["c_gus", "b_ida", "w_dale"]})
+		return Slips.new({"up": ["c_gus", "n_ida", "m_dale"]})
 	if w.begins_with("od_couch"): return OddGames.Couch.new({"plan": OddGames.Couch.PLANS.keys()[int(w.substr(8))], "who": "Gus"})
 	if w.begins_with("od_bag"): return OddGames.Bag.new(JOBS[of("bag")[int(w.substr(6))]][3].merged({"show": 1}))
 	if w.begins_with("od_wash"): return OddGames.Wash.new(JOBS[of("wash")[int(w.substr(7))]][3].merged({"show": 1}))
+	if w.begins_with("od_mow"): return OddMore.Mow.new(JOBS[of("mow")[int(w.substr(6))]][3])
+	if w.begins_with("od_knot"): return OddMore.Knot.new(JOBS[of("knot")[int(w.substr(7))]][3])
 	return null
 
 
@@ -309,12 +377,12 @@ class Slips extends Workshop.Paper:
 			if o.up[i] == "":
 				draw_rect(r, Color(0, 0, 0, 0.12))
 				if i == n: draw_rect(r.grow(4), UI.AMBER, false, 3.0)
-				hand(r.position + Vector2(24, 140), "(Nothing here. Somebody'll want something %s by and by.)" % ["shifted", "packed", "washed"][i], 22, Color("3a2414"), 216)
+				hand(r.position + Vector2(24, 140), "(Nothing here. Somebody'll want doing by and by.)", 22, Color("3a2414"), 216)
 				continue
 			var k: String = o.up[i]
 			var j: Array = OddJobs.JOBS[k]
 			if i == n: draw_rect(r.grow(7), UI.AMBER)
-			sheet(r, [Color("f6f0dc"), Color("cfe4f0"), Color("e4f0c8")][i])
+			sheet(r, {"couch": Color("f6f0dc"), "bag": Color("cfe4f0"), "wash": Color("f4d4dc"), "mow": Color("e4f0c8"), "knot": Color("e0d4f4")}[j[0]])
 			draw_circle(r.position + Vector2(132, 12), 6.0, Color("b8443a"))
 			hand(r.position + Vector2(18, 48), OddJobs.TITLE[j[0]], 25, Color("8a2a2a"), 236)
 			hand(r.position + Vector2(18, 84), j[2], 21, INK, 232)
@@ -363,22 +431,18 @@ static func robot(g: Game) -> void:
 		await g.get_tree().process_frame
 		need.call(c.hits(c.a, c.b) == 0 and not c.home(), "a couch that starts in a wall: " + plan)
 		c.queue_free()
-	for i in 8:
-		for kind: String in KINDS:
-			box().erase("wait_" + kind)
-			var k := slip(kind)
-			if i == 0: # off his card, by hand. After that it's quicker to be told
-				for o: String in KINDS: if o != kind: box()["wait_" + o] = 9.0
-				await s.use("od_board")
-				for o: String in KINDS: if o != kind: box().erase("wait_" + o)
-			else: await work(s, k)
-			print("GADGET ", k, ": ", at("best_" + k), " stars, $", Purse.cash())
-			if not need.call(g.busy == 0, "still busy after " + k): return
-			if not need.call(at("best_" + k) > 0 and slip(kind) == "", "it's still up: " + k): return
+	for n in JOBS.size():
+		for i in 3: box().erase("wait_%d" % i)
+		var up: Array = range(3).map(func(i: int) -> String: return slip(i))
+		if not need.call(up.all(func(q: String) -> bool: return JOBS.has(q)) and JOBS[up[0]][0] != JOBS[up[1]][0] and JOBS[up[1]][0] != JOBS[up[2]][0] and JOBS[up[0]][0] != JOBS[up[2]][0], "two the same: %s" % [up]): return
+		var new := up.filter(func(q: String) -> bool: return at("best_" + q) == 0)
+		if not need.call(not new.is_empty(), "nothing new up, with %d done" % done()): return
+		var k: String = new[0]
+		if n < 2 and k == up[0]: await s.use("od_board") # off his card, by hand. After that it's quicker to be told
+		else: await work(s, k)
+		print("GADGET ", k, ": ", at("best_" + k), " stars, $", Purse.cash())
+		if not need.call(g.busy == 0, "still busy after " + k): return
+		if not need.call(at("best_" + k) > 0 and slip(up.find(k)) == "", "it's still up: " + k): return
 	need.call(medal("od_all") and "od_bag" in G.owned, "never did them all: %d" % done())
-	need.call(Purse.cash() >= 24 * 9 and Purse.cash() <= 24 * 20 + 16 and owed() == 0, "paid wrong: %d" % Purse.cash())
+	need.call(Purse.cash() >= JOBS.size() * 9 and Purse.cash() <= JOBS.size() * 20 + 16 and owed() == 0, "paid wrong: %d" % Purse.cash())
 
-
-static func _one(s: Story, kind: String) -> void:
-	box().erase("wait_" + kind)
-	await work(s, slip(kind))
