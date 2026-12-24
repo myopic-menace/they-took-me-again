@@ -355,7 +355,7 @@ class Blank extends Workshop.Paper:
 		for i in 17: draw_line(a + Vector2(34, 26 + i * 30), a + Vector2(846, 26 + i * 30), Color(0.4, 0.6, 0.9, 0.22), 1.0)
 		hand(a + Vector2(48, 30), q.ask, 31, CRAYON, 780)
 		_drawing(a + Vector2(130, 138))
-		hand(a + Vector2(256, 86), q.note, 24, Color("3a5ab0"), 570)
+		hand(a + Vector2(256, 86), q.note, 24, Color("3a5ab0"), 570, 100)
 		var i := 0
 		for k: String in ["a", "b", "c"]: # what there is to go on
 			var got: bool = WsBarb.at(k + "_" + q.id) > 0 or o.has("words")

@@ -680,8 +680,8 @@ class FromAbove extends Workshop.Paper:
 		text(r.position + Vector2(14, 28), "SHARE 7 OF 12     OWNER: %s     WEDNESDAY" % str(Spy.box().get("land", "Norbania")).to_upper(), 20, g, Kit.pc)
 		if t > 1.0:
 			var s: String = (at[2] as String).substr(0, int((t - 1.0) * 60.0))
-			draw_multiline_string(Kit.ui, area.position + Vector2(40, 470), s, HORIZONTAL_ALIGNMENT_CENTER, 800, 25, 2, UI.TEXT)
-		middle(Vector2(area.get_center().x, area.end.y + 26), "%s: that's enough for this Wednesday" % Controls.key("use"), 20, UI.DIM)
+			draw_multiline_string(Kit.ui, area.position + Vector2(40, 470), s, HORIZONTAL_ALIGNMENT_CENTER, 800, fit(Kit.ui, s, 25, 800, 56), 2, UI.TEXT)
+		middle(Vector2(area.get_center().x, area.end.y + (8 if Settings.large else 26)), "%s: that's enough for this Wednesday" % Controls.key("use"), 20, UI.DIM)
 
 	func _input(e: InputEvent) -> void:
 		if ended or t < 1.0: return

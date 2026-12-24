@@ -1070,7 +1070,7 @@ class Files extends Mini:
 				draw_circle(r.position + Vector2(r.size.x - 17, 16), 8, Color("d8322a"))
 		var shut_ := l.filter(_shut).size()
 		var all_ := l.filter(func(k: String) -> bool: return k != Track.STORY).size()
-		text(area.position + Vector2(32, 490), "%d open, %d closed.%s" % [all_ - shut_, shut_, " More will turn up." if all_ < Cases.LIST.size() else ""], 20, UI.DIM)
+		text(area.position + Vector2(32, 490), "%d open, %d closed.%s" % [all_ - shut_, shut_, " More will turn up." if all_ < Cases.LIST.size() else ""], 17 if Settings.large else 20, UI.DIM)
 		if top > 0:
 			draw_colored_polygon(PackedVector2Array([area.position + Vector2(370, 54), area.position + Vector2(390, 54), area.position + Vector2(380, 42)]), UI.AMBER)
 		if top + SHOWN < l.size():

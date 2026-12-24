@@ -257,7 +257,7 @@ class Tone extends Mini:
 			if said == 6: end(clampf(6.0 / tries, 0.3, 1.0), 1.6)
 		else:
 			Sound.play("bonk", -8.0)
-			word = ["That was early. I've made it EARLY. For everybody.", "Late. There's an egg somewhere that's RUINED.", "\"Level, baby.\""][tries % 3]
+			word = ["That was early. I've made it EARLY. For everybody.", "Late. There's an egg somewhere that's RUINED.", "Level, baby."][tries % 3]
 
 	func _draw() -> void:
 		frame("AT THE TONE", "%s when the hand's at the top" % Controls.key("use"))

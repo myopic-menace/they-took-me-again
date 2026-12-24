@@ -838,7 +838,7 @@ class Quiz extends Mini:
 		ConGames.norb(self, a + Vector2(96, 470), 1.05)
 		ConGames.body(self, a + Vector2(786, 470), 1.05, Color("3a2f3a"), Color("e4bca4"), Color("3a2a1c"), "fedora", -1.0)
 		for i in goal:
-			draw_circle(a + Vector2(330 + i * 20 - goal * 10, 32), 7, UI.GREEN if i < mine else Color("2a2e30"))
+			draw_circle(a + Vector2((370 if Settings.large else 330) + i * 20 - goal * 10, 32), 7, UI.GREEN if i < mine else Color("2a2e30"))
 			draw_circle(a + Vector2(790 - i * 20, 32), 7, RED if i < his else Color("2a2e30"))
 		middle(a + Vector2(96, 316), "NORM", 20, UI.GREEN, Kit.bold); middle(a + Vector2(786, 316), "TRENT", 20, RED, Kit.bold)
 
@@ -979,12 +979,12 @@ class Costume extends Mini:
 		var y := 74.0
 		for r: Array in rules:
 			var ok: bool = r[2].call(pick)
-			var b := Rect2(area.position + Vector2(556, y), Vector2(300, 69))
+			var b := Rect2(area.position + Vector2(556, y), Vector2(300, 84 if Settings.large else 69))
 			draw_rect(b, Color("efe8d2"))
 			text(b.position + Vector2(12, 20), r[0], 16, Color("8a3a32"), Kit.bold)
-			draw_multiline_string(Kit.hand, b.position + Vector2(12, 41), r[1], HORIZONTAL_ALIGNMENT_LEFT, 282, 19, 2, Color("2a2420"))
+			draw_multiline_string(Kit.hand, b.position + Vector2(12, 46 if Settings.large else 41), r[1], HORIZONTAL_ALIGNMENT_LEFT, 282, fit(Kit.hand, r[1], 19, 282, 60), 2, Color("2a2420"))
 			if told or Settings.easy: draw_circle(b.position + Vector2(282, 18), 9, Color("3a9a5a") if ok else Color("c83a32"))
-			y += 73.0
+			y += 88.0 if Settings.large else 73.0
 		middle(area.position + Vector2(300, 474), said, 19, UI.TEXT)
 
 	## Him, in all of it.

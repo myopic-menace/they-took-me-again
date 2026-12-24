@@ -826,7 +826,7 @@ class Binder extends Mini:
 	func _draw() -> void:
 		var pick := o.has("pick")
 		frame("PICK YOUR FIVE" if pick else "THE BINDER: %d of %d" % [Mint.found(), Mint.CARDS.size()], "[%s] [%s]: turn the page. %s: %s. %s: %s" % [Controls.key("prev"), Controls.key("next"), Controls.key("use"), "in or out" if pick else "gold edge (3 spares)", Controls.key("back"), "done" if pick else "close it"])
-		if pick: text(area.position + Vector2(596, 58), "%d of 5 cards, %d of %d points" % [five.size(), Mint.cost(five), Mint.MOST], 21, UI.AMBER, Kit.bold)
+		if pick: text(area.position + Vector2(596, 62), "%d of 5 cards, %d of %d points" % [five.size(), Mint.cost(five), Mint.MOST], 21, UI.AMBER, Kit.bold)
 		elif Mint.spare() > 0: text(area.position + Vector2(596, 58), "Spares: %d. Gold: %d" % [Mint.spare(), Mint.sub("gilt").size()], 21, UI.AMBER, Kit.bold)
 		if said != "": middle(area.position + Vector2(300, 470), said, 21, UI.AMBER, Kit.hand)
 		for i in 12:

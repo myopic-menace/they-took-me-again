@@ -328,7 +328,10 @@ class Exam extends Mini:
 		Sound.play("key")
 
 	func row(i: int) -> Rect2:
-		return Rect2(area.position + Vector2(150, 190 + i * 62), Vector2(600, 54))
+		return Rect2(area.position + Vector2(150 - aside(), 190 + i * 62), Vector2(600, 54))
+
+	## Clear of what it says about the way out, when that's bigger.
+	func aside() -> float: return 90.0 if Settings.large else 0.0
 
 	func _input(e: InputEvent) -> void:
 		if ended or t < 0.5: return
@@ -348,7 +351,7 @@ class Exam extends Mini:
 	func _draw() -> void:
 		grow(640)
 		draw_rect(Rect2(Vector2.ZERO, size), Color(0, 0, 0, 0.62))
-		var p := Rect2(area.position + Vector2(90, -30), Vector2(700, 600))
+		var p := Rect2(area.position + Vector2(90 - aside(), -30), Vector2(700, 600))
 		draw_rect(Rect2(p.position + Vector2(8, 8), p.size), Color(0, 0, 0, 0.4))
 		draw_rect(p, Color("f6f2e2"))
 		for i in 17: draw_line(p.position + Vector2(0, 70 + i * 31), p.position + Vector2(p.size.x, 70 + i * 31), Color("b8d0e8"), 1)

@@ -1036,7 +1036,8 @@ class Decor extends Mini:
 		var b := Rect2(size.x / 2 - w / 2, size.y - 128, w, 96)
 		draw_rect(b, Color("121416", 0.92))
 		draw_rect(b, UI.LINE, false, 2)
-		middle(b.position + Vector2(w / 2, 36), o.name + ("" if ok else ": not there. Something's in the way, or would be."), 25, UI.TEXT if ok else c, Kit.bold)
+		var what: String = o.name + ("" if ok else ": not there. Something's in the way, or would be.")
+		middle(b.position + Vector2(w / 2, 36), what, fit(Kit.bold, what, 25, w - 24), UI.TEXT if ok else c, Kit.bold)
 		middle(b.position + Vector2(w / 2, 72), "%s: move. %s%s: put it down. %s: put it back" % [Controls.key("move"), "" if o.how == "wall" else "[%s] [%s]: turn. " % [Controls.key("prev"), Controls.key("next")], Controls.key("use"), Controls.key("back")], 20, UI.DIM)
 
 
