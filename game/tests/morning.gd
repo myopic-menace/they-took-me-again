@@ -64,6 +64,7 @@ func _main(street: bool) -> void:
 		while g.story.now.id != was[0] or g.story._busy_enter or g.busy > 0: await get_tree().process_frame
 	await get_tree().create_timer(3.0).timeout
 	var ok: bool = g.story.now.id == was[0] and not g.story.now.has("among") and g.busy == 0 and night() == null and g.ui.black.color.a < 0.1 and not G.flags.has("resume") and g.place.things.keys().all(func(k: String) -> bool: return not k.begins_with("dc_pot") and not k.begins_with("lm_"))
+	if street and int(G.points) <= int(was[1]): ok = false # somebody was left asleep, out of reach
 	print("MAIN %s: %s, %d points, %s" % ["PASSED" if ok else "FAILED", "%d of %d woken" % [n.woken, NodOff.num("woken")] if street else "best %d" % NodOff.num("best"), int(G.points) - int(was[1]), [g.story.now.id, g.busy, g.ui.black.color.a, g.place.key]])
 	Game.leave()
 

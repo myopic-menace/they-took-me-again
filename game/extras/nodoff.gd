@@ -14,6 +14,7 @@ const FACTS := ["You can't catch up on sleep. It's got a head start, and it isn'
 const KINDS := ["", "conga", "big", "", "joggers"]
 const WHY := ["Somebody's been at the Goodnight Joe.", "The Goodnight Joe's in the wrong pot AGAIN.", "They've had the biscuit AND the Goodnight Joe.", "Somebody read the town the minutes of the last meeting.", "WPUD's played the whale song. ALL of it."]
 const FIRST := 150.0 # seconds from closing the case till the first
+const QUIET := 25.0 # this long with nobody woken up, and they all come to him
 const LIMIT := 210.0
 
 static var on := {} # the one that's going on. It isn't saved: they've all gone home by the time he's back
@@ -87,7 +88,10 @@ static func _go(dt: float, g: Game) -> void:
 	if on.is_empty() or n.over: return
 	var asleep := n.list.filter(func(q: Dictionary) -> bool: return q.state != "up")
 	if asleep.is_empty(): return _won(g)
-	if asleep.size() <= 2: # so he needn't go looking for the last of them
+	if n.woken != int(on.up):
+		on.up = n.woken
+		on["since"] = n.gone
+	if asleep.size() <= 2 or n.gone - float(on.get("since", 0.0)) > QUIET: # so he needn't go looking for the last of them, or for any who've wandered off
 		for q: Dictionary in asleep: q.sure = 4.0
 	var near := asleep.any(func(q: Dictionary) -> bool: return q.p.position.distance_to(g.norb.position) < 45.0)
 	if n.gone > LIMIT or not near:
