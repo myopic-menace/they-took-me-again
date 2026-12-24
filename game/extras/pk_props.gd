@@ -293,6 +293,36 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.ball(v(0, -0.08, 0.01), v(0.34, 0.07, 0.012), BLUE).ball(v(0, 0.0, 0.01), v(0.15, 0.12, 0.012), Color("9ad0e0"))
 			for i in 4: m.ball(v(-0.2 + i * 0.13, -0.08, 0.02), v(0.022, 0.022, 0.01), RED, 0, 0, 4, 6)
 			for i in 5: m.bar(v(sin(i * 1.4) * 0.12, -0.95 - i * 0.28, 0), v(sin((i + 1) * 1.4) * 0.12, -1.23 - i * 0.28, 0), 0.012, WHITE, 0, 0, 3).box(v(sin((i + 1) * 1.4) * 0.12, -1.23 - i * 0.28, 0), v(0.2, 0.06, 0.02), [RED, BLUE, GOLD][i % 3])
+		"pk_ring":
+			for i in 23:
+				var a := i * TAU / 23 + sin(i * 5.0) * 0.07
+				var at := v(cos(a) * (1.5 + sin(i * 3.0) * 0.06), 0, sin(a) * 1.5)
+				var s := 0.75 + (i * 7 % 5) * 0.12
+				m.cyl(at, 0.035 * s, 0.03 * s, 0.15 * s, Color("efe6d2"), 0, 0, 6).ball(at + v(0, 0.15 * s, 0), v(0.1, 0.065, 0.1) * s, Color("d0503c") if i % 4 else Color("e8c890"), 0, 0, 4, 9)
+				if i % 4: for k in 3: m.ball(at + v(cos(k * 2.1) * 0.055, 0.195, sin(k * 2.1) * 0.055) * s, v(0.016, 0.01, 0.016) * s, Color("f8f0e0"), 0, 0, 3, 5)
+		"pk_moss":
+			for i in 5: m.ball(v(cos(i * 1.26) * 0.36, 0.0, sin(i * 1.26) * 0.28), v(0.42, 0.055, 0.36), LEAF.lightened(0.05 * (i % 3)), 6, 0, 4, 10)
+			m.ball(v(0, 0.02, -0.55), v(0.26, 0.11, 0.17), LEAF.lightened(0.14), 6, 0, 5, 10)
+			for i in 7: flower(m, v(-0.75 + (i * 3 % 7) * 0.25, 0, -0.55 + sin(i * 4.0) * 0.35), Color("8ab0f0"), 0.13)
+		"pk_spoons":
+			m.size = v(0.4, 2.0, 0.3)
+			m.bar(v(-0.45, 0, 0), v(-0.42, 2.0, 0), 0.05, Color("7a5a3e"), 1).bar(v(-0.42, 1.94, 0), v(0.45, 2.04, 0), 0.035, Color("7a5a3e"), 1)
+			for i in 6:
+				var x := -0.28 + i * 0.13
+				var y := 1.42 - (i * 2 % 3) * 0.12
+				m.bar(v(x, 1.98, 0), v(x, y, 0), 0.006, Color("d8ccb0"), 0, 0, 3).bar(v(x, y, 0), v(x, y - 0.2, 0), 0.013, Color("c8d0d8"), 0, 0.05, 4).ball(v(x, y - 0.25, 0), v(0.045, 0.065, 0.02), Color("d8e0e8"), 0, 0.08, 5, 8)
+		"pk_lamp":
+			m.size = v(0.3, 3.0, 0.3)
+			m.cyl(v(0, 0, 0), 0.16, 0.08, 0.35, IRON, 0, 0, 8).cyl(v(0, 0.3, 0), 0.055, 0.045, 2.4, IRON, 0, 0, 8).cyl(v(0, 2.7, 0), 0.09, 0.15, 0.06, IRON, 0, 0, 8).ball(v(0, 2.95, 0), v(0.19, 0.2, 0.19), Color("ffe6b0"), 0, 1.15, 6, 10).cyl(v(0, 3.12, 0), 0.12, 0.0, 0.12, IRON, 0, 0, 8)
+		"pk_sundial":
+			m.size = v(0.9, 1.0, 0.9)
+			m.cyl(v(0, 0, 0), 0.4, 0.34, 0.14, STONE, 13).cyl(v(0, 0.14, 0), 0.2, 0.15, 0.66, STONE, 13).cyl(v(0, 0.8, 0), 0.42, 0.42, 0.08, STONE.lightened(0.1), 13, 0, 18)
+			for i in 12: m.box(v(cos(i * TAU / 12) * 0.34, 0.885, sin(i * TAU / 12) * 0.34), v(0.04, 0.01, 0.04), IRON)
+			m.quad(v(0, 0.88, 0.2), v(0, 0.88, -0.2), v(0, 1.16, -0.2), v(0, 1.16, -0.19), GOLD).quad(v(0.012, 0.88, -0.2), v(0.012, 0.88, 0.2), v(0.012, 1.16, -0.19), v(0.012, 1.16, -0.2), GOLD)
+		"pk_roses":
+			m.size = v(1.8, 0.8, 0.8)
+			for i in 4: m.ball(v(-0.6 + i * 0.4, 0.34, sin(i * 2.0) * 0.12), v(0.34, 0.34, 0.32), LEAF.darkened(0.08 * (i % 2)), 6, 0, 5, 8)
+			for i in 13: m.ball(v(-0.75 + (i * 5 % 13) * 0.125, 0.42 + (i % 4) * 0.07, 0.12 + sin(i * 2.2) * 0.2), v(0.085, 0.08, 0.085), Color(["d8485a", "f0c8d0", "f0d070", "f4eee4"][int(o.get("n", 0))]), 0, 0.05, 5, 7)
 		"pk_bin":
 			m.size = v(0.6, 0.95, 0.6)
 			for i in 12: m.box(v(cos(i * TAU / 12) * 0.25, 0.45, sin(i * TAU / 12) * 0.25), v(0.09, 0.82, 0.09), Color("4a6a4a"), 1)
@@ -411,7 +441,6 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 		"pk_lantern":
 			m.size = v(0.4, 1.7, 0.4)
 			m.bar(v(0, 0, 0), v(0, 1.4, 0), 0.04, IRON).box(v(0, 1.55, 0), v(0.22, 0.28, 0.22), Color("ffd890"), 0, 1.1).cyl(v(0, 1.69, 0), 0.2, 0.0, 0.16, IRON, 0, 0, 4)
-			m.light(v(0, 1.6, 0.25), Color("ffcf88"), 1.0, 5.5)
 		"pk_barrow":
 			m.size = v(0.7, 0.7, 1.4)
 			m.quad(v(-0.3, 0.3, 0.45), v(0.3, 0.3, 0.45), v(0.4, 0.68, 0.62), v(-0.4, 0.68, 0.62), RED).box(v(0, 0.3, 0.05), v(0.6, 0.04, 0.8), RED)
@@ -460,7 +489,6 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			for z: float in [-0.9, 0.9]: m.box(v(0, 0.16, z), v(2.6, 0.32, 0.06), WHITE, 9)
 			m.box(v(0, 0.5, -0.45), v(2.4, 0.06, 0.6), PINE, 1)
 			for i in 5: m.cyl(v(-0.95 + i * 0.46, 0.53, -0.45), 0.1, 0.13, 0.2, Color("b8603a")).ball(v(-0.95 + i * 0.46, 0.85, -0.45), v(0.16, 0.18, 0.14), [LEAF, Color(BLOOMS[i % 5]), LEAF.lightened(0.15)][i % 3], 0, 0, 5, 8)
-			m.light(v(0, 1.3, 0.2), Color("d8f0c0"), 0.5, 3.0)
 		"pk_butt": # it's for rain water
 			m.size = v(0.75, 1.0, 0.75)
 			m.cyl(v(0, 0, 0), 0.3, 0.36, 0.5, WOOD, 1, 0, 14).cyl(v(0, 0.5, 0), 0.36, 0.3, 0.45, WOOD, 1, 0, 14).cyl(v(0, 0.93, 0), 0.28, 0.28, 0.02, Color("4a7a90"), 19)

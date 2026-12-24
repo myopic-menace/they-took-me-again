@@ -11,20 +11,20 @@ extends RefCounted
 ## Extras.box("parks"): did {what: 1} (the small things), n_<id> (times used), w_<name> (talks had), rode {ride: 1}, best and
 ## threw (skipping stones), fetched, kite, ivy {n: 1}, thanks, seed, wet (when it was watered), picked, and what pk_tea.gd keeps.
 
-## Where each one goes on the town's map: its north west corner, and how big. One that isn't on the map yet doesn't get built.
-const AREAS := {"big": Rect2i(130, 157, 106, 33), "small": Rect2i(-58, 73, 46, 46), "rest": Rect2i(-106, 184, 42, 42), "plot": Rect2i(-130, 73, 56, 17)}
-const CALLED := {"big": "Custard Park", "small": "Pocket Park", "rest": "Rest Easy", "plot": "The Plot Thickens"}
-const LAB := {"big": Vector2i(2, 10), "small": Vector2i(112, 10), "rest": Vector2i(2, 60), "plot": Vector2i(52, 60)}
+## Each one, and where streets.gd says that it goes. One that isn't on the map yet doesn't get built.
+const AREAS := {"big": "big_park", "small": "small_park", "dogs": "dog_park", "rest": "graveyard", "plot": "garden"} # what they're called in Streets.GROUNDS
+const LAB := {"big": Vector2i(2, 10), "small": Vector2i(110, 10), "rest": Vector2i(2, 64), "plot": Vector2i(46, 64), "dogs": Vector2i(100, 64)}
 const MEDALS := {"pk_all": ["Outdoors, On Purpose", "I did EIGHT things. Outside. There was no roof, and nobody made me.", "Do the one small thing there is to do in every park, the garden, the graveyard and at the falls."]}
 const SMALL := ["skip", "fetch", "rides", "kite", "ivy", "crop", "book", "tea"]
 
-const POT := Vector2(35, 9.6) # in the big park
-const POND := Rect2(44, 9, 18, 12) # what it just fits in
+const POT := Vector2(15.6, 14.0) # in the big park
+const POND := Rect2(26, 13, 18, 12) # what it just fits in
+const STAND := Vector2(60.4, 17.6)
 const DUCKS := Rect2(17.5, 21.5, 13, 8) # the small park's
-const YARD := Rect2(3, 5, 18, 22) # the dogs'
+const YARD := Rect2(2, 2.4, 20.6, 13) # the dogs'
 const OAK := Vector2(10.6, 30.4)
 const TWINE := [[3.4, 38.8], [17.6, 39.6], [20.8, 43.0]] # where each string gets to
-const IVY := [[4.4, 14.4], [37.4, 21.6], [4.8, 26.4], [36.8, 31.8], [27.4, 37.0]]
+const IVY := [[4.1, 13.7], [34.8, 20.5], [4.5, 25.1], [34.2, 30.2], [25.5, 35.1]]
 const SWINGS := Vector2(9.0, 7.6)
 const SLIDE := Vector2(17.0, 9.8)
 const ROUND := Vector2(29.4, 10.4)
@@ -51,6 +51,9 @@ static var _dogs: Array = [] # {n, who, goal, wait}
 static var _toss := {} # a ball in the air, or somebody bringing something back
 static var _skim := {} # a stone on the water
 static var _rings: Array = []
+static var _heap := {} # what never moves, while a park's being built: {which part of the map: a SurfaceTool}
+static var _lights: Array = []
+static var _flies: Array = []
 static var _beat := 0.0
 static var _bar := 0
 
@@ -81,11 +84,11 @@ static func _done(g: Game, k: String) -> void:
 # ---------------------------------------------------------------- where it goes
 
 ## Is any of it on the map yet?
-static func out() -> bool: return AREAS.values().any(func(r: Rect2i) -> bool: return _fits(r))
-static func _fits(r: Rect2i) -> bool: return Streets.STAGE >= 3 and r.position.x >= 0 and r.end.x <= Streets.W and r.end.y <= Streets.D
+static func out() -> bool: return AREAS.values().any(func(k: String) -> bool: return Streets.out(k))
+static func size_(which: String) -> Vector2: return Vector2(Streets.GROUNDS[AREAS[which]][0].size)
 
 
-## Where one is in this place, or nowhere.
+## Where one is in this place, or nowhere. Everything in it is measured from there.
 static func corner(p: Place, which: String) -> Vector2:
 	var d: Dictionary = p.get_meta("parks", {})
 	return Vector2(d[which]) if d.has(which) else Vector2.INF
@@ -97,49 +100,64 @@ static func at(p: Place, which: String, q: Variant, y := 0.0) -> Vector3:
 	return Vector3(c.x + q[0], y, c.y + q[1])
 
 
-## The names, for his map: [x, z, name].
-static func notes() -> Array:
-	var l: Array = []
-	for k: String in AREAS:
-		if _fits(AREAS[k]): l.append([AREAS[k].get_center().x, AREAS[k].get_center().y, CALLED[k]])
-	return l
-
-
 static func street(p: Place) -> void:
 	for k: String in AREAS:
-		if _fits(AREAS[k]): build(p, k, AREAS[k].position)
+		if Streets.out(AREAS[k]): build(p, k, Streets.GROUNDS[AREAS[k]][0].position)
 
 
 static func place(key: String, p: Place) -> void:
 	if key != "pk_lab": return
-	p.size_up("pk_lab", 160, 106, Color("66753c"), 6)
+	p.size_up("pk_lab", 162, 110, Color("66753c"), 6)
 	p.tune = "town"
-	for z: int in [2, 104]: p.ground(0, z, 160, 6 if z < 100 else 2, Places.WALK, 13)
-	p.ground(0, 46, 108, 6, Places.WALK, 13)
+	for q: Array in [[0, 2, 162], [0, 57, 162], [40, 84, 122]]: p.ground(q[0], q[1], q[2], 6, Places.WALK, 13)
 	for k: String in LAB: build(p, k, LAB[k])
-	p.spots["in"] = Vector3(100, 0, 49)
+	p.spots["in"] = Vector3(106, 0, 60)
 
 
 static func build(p: Place, which: String, to: Vector2i) -> void:
 	var d: Dictionary = p.get_meta("parks", {})
-	d[which] = to
+	d[which] = to + (Vector2i(2, 0) if which == "small" else Vector2i.ZERO)
 	p.set_meta("parks", d)
-	var r := Rect2(Vector2(to), Vector2(AREAS[which].size))
-	for n: Node3D in p._still.get_children(): # whatever the streets put there by themselves
-		if n.get_meta("kind", "") in ["tree", "pine", "bush", "bench", "flowerbed"] and r.has_point(Vector2(n.position.x, n.position.z)):
-			p._trees.erase(n)
-			p.unblock(n)
-			p._still.remove_child(n)
-			n.queue_free()
+	_heap = {}
 	var m := Kit.Mesher.new() # paths and water, without any corners
+	var c := Vector2(d[which])
 	match which:
-		"big": _big(p, Vector2(to), m)
-		"small": _small(p, Vector2(to), m)
-		"rest": _rest(p, Vector2(to), m)
-		"plot": _plot(p, Vector2(to), m)
-	var sheet := Kit.show(m.done())
-	sheet.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	p.add_child(sheet)
+		"big": _big(p, c, m)
+		"small": _small(p, c, m)
+		"dogs": _dogs_end(p, c, m)
+		"rest": _rest(p, c, m)
+		"plot": _plot(p, c, m)
+	if not m.v.is_empty():
+		var sheet := Kit.show(m.done())
+		sheet.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		p.add_child(sheet)
+	for k: Vector2i in _heap: p.add_child(Kit.show((_heap[k] as SurfaceTool).commit()))
+	_heap = {}
+
+
+## Something that never moves and can't be used. They all go in together, a few big pieces to a park.
+static func _lay(p: Place, kind: String, x: float, z: float, turn := 0.0, o := {}, s := 1.0) -> void:
+	var n := Kit.prop(kind, o)
+	var k := Vector2i(floori(x / 30.0), floori(z / 30.0))
+	if not _heap.has(k):
+		_heap[k] = SurfaceTool.new()
+		_heap[k].begin(Mesh.PRIMITIVE_TRIANGLES)
+	(_heap[k] as SurfaceTool).append_from((n as MeshInstance3D).mesh, 0, Transform3D(Basis(Vector3.UP, deg_to_rad(turn)).scaled(Vector3.ONE * s), Vector3(x, 0, z)))
+	var big: Vector3 = n.get_meta("size")
+	if big.x > 0.0 and big.z > 0.15: p.block(Vector3(x, 0, z), big, turn)
+	n.free()
+
+
+## A lamp, which only glows: three lights go to whichever of them he's nearest to.
+static func _lamp(p: Place, c: Vector2, x: float, z: float, kind := "pk_lamp", y := 2.9) -> void:
+	_lay(p, kind, c.x + x, c.y + z)
+	if not p.has_meta("pk_lamps"): p.set_meta("pk_lamps", [])
+	p.get_meta("pk_lamps").append(Vector3(c.x + x, y, c.y + z + 0.3))
+
+
+static func _gate(p: Place, c: Vector2, x: float, z: float, t: String, w: float, col: String, px: float) -> void:
+	p.put("pk_arch", c.x + x, c.y + z, 0, {"t": t, "w": w, "c": col, "px": px}, {"free": true})
+	for k: float in [-0.5, 0.5]: p.block(Vector3(c.x + x + k * w, 0, c.y + z), Vector3(0.5, 1, 0.5))
 
 
 static func _wob(n: int) -> FastNoiseLite:
@@ -186,61 +204,69 @@ static func _trees(p: Place, c: Vector2, l: Array) -> void:
 
 
 static func _bench(p: Place, c: Vector2, x: float, z: float, turn: float, id := "") -> void:
-	p.put("bench", c.x + x, c.y + z, turn, {}, u(id, "A bench", "", {"reach": 1.2}) if id != "" else {})
+	if id != "": p.put("bench", c.x + x, c.y + z, turn, {}, u(id, "A bench", "", {"reach": 1.2}))
+	else: _lay(p, "bench", c.x + x, c.y + z, turn)
 
 
 # ---------------------------------------------------------------- Custard Park
 
 static func _big(p: Place, c: Vector2, m: Kit.Mesher) -> void:
-	_path(p, m, c, [43, 0, 42.6, 6, 42.4, 14, 43, 22.6, 43, 33], 1.0)
-	_path(p, m, c, [24.5, 22.8, 34, 20.6, 43, 22.6, 54, 24.0, 66, 22.6, 80, 21.6, 92, 22.8, 106, 22.6], 1.0)
-	_path(p, m, c, [66, 22.6, 70, 18.6, 76.4, 17.6, 82.6, 18.4, 85, 21.8], 0.75)
-	_path(p, m, c, [92, 22.8, 95, 15, 94, 6, 95, 0], 0.8)
-	_path(p, m, c, [66, 22.6, 65.4, 14, 64.4, 6, 65, 0], 0.7)
-	_path(p, m, c, [68, 23, 71, 28, 70.6, 33], 0.7)
+	_path(p, m, c, [25, 0, 24.8, 8, 24.4, 17, 25, 27.6, 26.4, 37, 25, 46], 1.0)
+	_path(p, m, c, [0, 27, 12, 26.4, 25, 27.6, 38, 28.6, 50, 27.4, 64, 26.6, 78, 28.0, 92, 27.4, 104, 27.8], 1.0)
+	_path(p, m, c, [50, 27.4, 54, 23.2, 60.4, 22.4, 67, 23.2, 69.6, 26.8], 0.75)
+	_path(p, m, c, [78, 28, 80.4, 19, 79.4, 9, 80, 0], 0.8)
+	_path(p, m, c, [26.4, 37, 40, 38.6, 54, 37, 66, 38.8, 78, 36.4, 78, 28.0], 0.75)
+	_path(p, m, c, [66, 38.8, 67, 46], 0.75)
 	_pond(p, m, c, POND)
-	p.put("pk_arch", c.x + 43, c.y + 1.4, 0, {"t": "CUSTARD PARK", "w": 5.0, "px": 0.42}, {"free": true})
-	for z: float in [1.4]:
-		for x: float in [-2.5, 2.5]: p.block(Vector3(c.x + 43 + x, 0, c.y + z), Vector3(0.5, 1, 0.5))
-	p.put("pk_board", c.x + 46.4, c.y + 26.2, 0, {"t": "CUSTARD PARK\nNO DIVING\nNO STIRRING"}, u("pk_rules", "The park rules", ["\"NO DIVING. NO STIRRING.\" Stirring WHAT? They don't say. That's a rule with a STORY.", "\"OPEN DAWN TILL DUSK.\" There's no gate. It's more of a HOPE.", "There's a map on the back. There's an arrow. \"YOU ARE HERE, AND WE'RE GLAD.\" ...Nobody's ever put that on a map."]))
+	_gate(p, c, 25, 1.4, "CUSTARD PARK", 5.0, "3d5a40", 0.42)
+	_gate(p, c, 25, 44.8, "CUSTARD PARK", 5.0, "3d5a40", 0.42)
+	p.put("pk_board", c.x + 28.6, c.y + 30.4, 0, {"t": "CUSTARD PARK\nNO DIVING\nNO STIRRING"}, u("pk_rules", "The park rules", ["\"NO DIVING. NO STIRRING.\" Stirring WHAT? They don't say. That's a rule with a STORY.", "\"OPEN DAWN TILL DUSK.\" There's no gate. It's more of a HOPE.", "There's a map on the back. There's an arrow. \"YOU ARE HERE, AND WE'RE GLAD.\" ...Nobody's ever put that on a map."]))
 	ParkTea.build(p, Vector3(c.x + POT.x, 0, c.y + POT.y))
 	# the water
-	p.put("pk_jetty", c.x + 52.4, c.y + 20.4, 0, {}, {"free": true})
-	p.put("pk_stones", c.x + 48.6, c.y + 21.4, 0, {}, u("pk_stones", "Flat stones", "", {"reach": 1.2}))
-	p.put("pk_board", c.x + 59.6, c.y + 22.2, 0, {"t": "TEACUPS\nONE LUMP AN HOUR\nOUT OF SPOONS", "c": "a84a6a", "px": 0.16}, u("pk_hire", "Teacups for hire", ["\"ONE LUMP AN HOUR.\" I haven't got a LUMP. I've got a couple of BUMPS.", "\"OUT OF SPOONS.\" So you can go OUT. You just can't come back.", "Three cups. No oars. It's how the Vikings would have done it, if they'd been polite."]))
-	for q: Array in [[45.4, 11.4], [47.8, 8.8], [60.6, 11.0], [61.4, 17.0], [44.6, 18.6]]: p.put("pk_reeds", c.x + q[0], c.y + q[1])
-	for q: Array in [[48.0, 12.6], [57.6, 11.4], [59.0, 15.6]]: p.put("pk_lily", c.x + q[0], c.y + q[1])
+	_lay(p, "pk_jetty", c.x + 34.4, c.y + 24.4)
+	p.put("pk_stones", c.x + 30.6, c.y + 25.4, 0, {}, u("pk_stones", "Flat stones", "", {"reach": 1.2}))
+	p.put("pk_board", c.x + 41.6, c.y + 26.2, 0, {"t": "TEACUPS\nONE LUMP AN HOUR\nOUT OF SPOONS", "c": "a84a6a", "px": 0.16}, u("pk_hire", "Teacups for hire", ["\"ONE LUMP AN HOUR.\" I haven't got a LUMP. I've got a couple of BUMPS.", "\"OUT OF SPOONS.\" So you can go OUT. You just can't come back.", "Three cups. No oars. It's how the Vikings would have done it, if they'd been polite."]))
+	for q: Array in [[27.4, 15.4], [29.8, 12.8], [42.6, 15.0], [43.4, 21.0], [26.6, 22.6]]: _lay(p, "pk_reeds", c.x + q[0], c.y + q[1])
+	for q: Array in [[30.0, 16.6], [39.6, 15.4], [41.0, 19.6]]: _lay(p, "pk_lily", c.x + q[0], c.y + q[1])
 	# music, a game, and lunch
-	p.put("pk_bandstand", c.x + 76.4, c.y + 13.4, 0)
-	p.block(Vector3(c.x + 76.4, 0, c.y + 13.5), Vector3(4.8, 1, 4.6))
-	p.put("pk_chess", c.x + 87.9, c.y + 20.0, 0, {}, u("pk_chess", "A chess table", ["It's set up for somebody. It's always set up for somebody.", "Black's winning. Or White is. It's four moves from the end of SOMETHING."]))
-	for q: Array in [[86.9, 20.0], [88.9, 20.0]]: p.put("pk_stool", c.x + q[0], c.y + q[1])
-	for q: Array in [[84.0, 9.0, true], [88.6, 6.4, false], [99.6, 8.6, true], [100.6, 14.4, false]]: p.put("pk_table", c.x + q[0], c.y + q[1], 0, {"cloth": q[2]})
-	p.put("pk_blanket", c.x + 102.0, c.y + 27.8, 0, {}, u("pk_picnic", "Somebody's picnic", ["There's a basket. There's a plate. There's one bite out of a peach. They'll be back. I'm GUARDING it.", "An ant's taken a crumb. I've got his DESCRIPTION. He's small. He's dark. He's got six legs."], {"free": true}))
-	p.put("pk_blanket", c.x + 81.6, c.y + 28.4, 0, {"c": "a85a4a"})
-	for q: Array in [[45.6, 24.4, 0, "pk_sit_big"], [62.8, 25.8, 0, ""], [73.6, 20.0, 0, ""], [92.2, 12.0, 90, ""], [40.6, 27.4, 90, ""], [97.0, 24.8, 0, ""]]: _bench(p, c, q[0], q[1], q[2], q[3])
-	for q: Array in [[40.8, 3.4], [45.4, 3.4], [66.8, 28.6], [97.6, 20.6]]: p.put("pk_blooms", c.x + q[0], c.y + q[1], 0, {"n": int(q[0])})
-	for q: Array in [[44.6, 28.6], [63.8, 21.0], [82.0, 23.4], [97.0, 18.2], [27.0, 21.0]]: p.put("lamppost", c.x + q[0], c.y + q[1], 0)
-	for q: Array in [[47.4, 24.6], [90.4, 24.4]]: p.put("pk_bin", c.x + q[0], c.y + q[1])
-	_trees(p, c, [[26.4, 3.0], [47.6, 4.4], [53.0, 5.4], [59.6, 4.2], [69.0, 7.0], [71.6, 2.6, "pine"], [82.6, 3.0], [91.0, 1.8], [98.4, 3.2], [103.6, 5.0, "pine"], [104.0, 11.4], [103.8, 19.0], [79.0, 31.0], [54.6, 29.6], [60.0, 31.4], [91.6, 30.8], [96.4, 31.2, "pine"], [75.0, 31.4, "pine"], [49.4, 31.6], [66.0, 32.0]])
-	for i in 12: p.put("bush", c.x + 47.0 + i * 4.9 + sin(i * 2.0), c.y + 32.2, 0, {"flowers": ["d87a9a", "e8d05a", "e8e4d8"][i % 3]} if i % 2 else {})
-	# the dogs' end of it, with a fence round it and a gap to get in by
-	for i in 11:
-		p.put("pk_rail", c.x + 2.0 + i * 2.0, c.y + 3.0)
-		p.put("pk_rail", c.x + 2.0 + i * 2.0, c.y + 29.0)
-	for i in 13:
-		p.put("pk_rail", c.x + 1.0, c.y + 4.0 + i * 2.0, 90)
-		if i not in [9]: p.put("pk_rail", c.x + 23.0, c.y + 4.0 + i * 2.0, 90)
-	p.put("pk_board", c.x + 24.6, c.y + 19.4, 0, {"t": "OFF LEASH\nDOGS WELCOME\nPEOPLE, TOO", "c": "4a6a8a"}, u("pk_dogsign", "The dog park", ["\"DOGS WELCOME. PEOPLE, TOO.\" In that ORDER. That's honest.", "\"PLEASE PICK UP AFTER YOUR PERSON.\" Somebody's changed that. The handwriting's very LOW DOWN."]))
-	p.put("pk_hoop", c.x + 7.0, c.y + 8.4, 90, {}, u("pk_hoop", "A hoop", ["It's for jumping through. I've been jumping through them for YEARS. Nobody ever gave me a biscuit.", "I'd fit. I'd fit ONCE."]))
-	p.put("pk_tunnel", c.x + 14.6, c.y + 6.6, 0, {}, u("pk_tunnel", "A tunnel", ["It's a TUNNEL. It goes from here to there. They haven't even hidden the other END.", "I looked in. A dog looked back. We both pretended it was a mistake."]))
-	p.put("pk_ramp", c.x + 7.4, c.y + 18.0, 0)
-	p.put("pk_bowls", c.x + 20.4, c.y + 25.6, 0)
-	p.put("pk_hydrant", c.x + 13.0, c.y + 15.2, 0, {}, u("pk_hydrant", "Their notice board", ["It's a hydrant. It's not connected to anything. It's where they leave MESSAGES.", "It's a whole NETWORK. It's got no passwords. I'm not reading it. I don't have the NOSE."]))
-	_bench(p, c, 17.6, 4.6, 0)
-	_bench(p, c, 12.0, 27.4, 180)
-	_trees(p, c, [[3.4, 5.4], [20.8, 14.0]])
-	p.put("lamppost", c.x + 21.6, c.y + 27.6)
+	_lay(p, "pk_bandstand", c.x + STAND.x, c.y + STAND.y)
+	p.block(Vector3(c.x + STAND.x, 0, c.y + STAND.y + 0.1), Vector3(4.8, 1, 4.6))
+	p.put("pk_chess", c.x + 73.4, c.y + 24.0, 0, {}, u("pk_chess", "A chess table", ["It's set up for somebody. It's always set up for somebody.", "Black's winning. Or White is. It's four moves from the end of SOMETHING."]))
+	for q: Array in [[72.4, 24.0], [74.4, 24.0]]: _lay(p, "pk_stool", c.x + q[0], c.y + q[1])
+	for q: Array in [[70.0, 10.6, true], [74.8, 6.6, false], [72.6, 15.8, false]]: _lay(p, "pk_table", c.x + q[0], c.y + q[1], 0, {"cloth": q[2]})
+	p.put("pk_blanket", c.x + 50.0, c.y + 33.4, 0, {}, u("pk_picnic", "Somebody's picnic", ["There's a basket. There's a plate. There's one bite out of a peach. They'll be back. I'm GUARDING it.", "An ant's taken a crumb. I've got his DESCRIPTION. He's small. He's dark. He's got six legs."], {"free": true}))
+	_lay(p, "pk_blanket", c.x + 58.6, c.y + 42.0, 0, {"c": "a85a4a"})
+	_lay(p, "pk_blanket", c.x + 36.4, c.y + 34.6, 0, {"c": "6a8a4a"})
+	# roses, and what time it is
+	_path(p, m, c, [92, 27.4, 92, 21, 88.4, 18.4, 88.6, 13.4, 92.6, 10.8, 96.6, 13.2, 96.8, 18.0, 92, 21], 0.7)
+	p.put("pk_sundial", c.x + 92.6, c.y + 15.8, 0, {}, u("pk_sundial", "The sundial", ["It's a clock that works by being LOOKED at by the sun. It's never been wrong. It's been cloudy.", "\"I COUNT ONLY THE SUNNY HOURS.\" So it doesn't know about my LIFE.", "It says it's twenty past TREE. There's a tree in the way."]))
+	for i in 8: _lay(p, "pk_roses", c.x + 92.6 + cos(i * TAU / 8.0) * 7.0, c.y + 15.6 + sin(i * TAU / 8.0) * 6.6, 0, {"n": i % 4})
+	for q: Array in [[27.6, 31.6, 0, "pk_sit_big"], [44.8, 30.4, 0, ""], [55.6, 24.8, 0, ""], [83.0, 13.0, 270, ""], [92.6, 25.0, 180, ""], [60.0, 35.6, 0, ""], [22.4, 34.4, 90, ""]]: _bench(p, c, q[0], q[1], q[2], q[3])
+	for q: Array in [[22.6, 3.4], [27.6, 3.4], [22.8, 42.6], [28.4, 42.6], [83.0, 30.4]]: _lay(p, "pk_blooms", c.x + q[0], c.y + q[1], 0, {"n": int(q[0])})
+	for q: Array in [[22.8, 29.4], [46.4, 25.6], [67.8, 21.4], [81.8, 25.8], [89.4, 23.0], [40.0, 36.6], [69.6, 37.0], [9.0, 24.6]]: _lamp(p, c, q[0], q[1])
+	for q: Array in [[29.8, 29.6], [76.2, 29.8]]: _lay(p, "pk_bin", c.x + q[0], c.y + q[1])
+	_trees(p, c, [[6.0, 4.0], [30.6, 6.4], [38.6, 6.0], [48.8, 6.4], [52.4, 14.4, "pine"], [64.6, 5.0], [85.6, 6.0], [100.6, 6.0, "pine"], [101.0, 22.4], [6.0, 34.6], [12.6, 41.0, "pine"], [17.4, 35.6], [34.6, 42.6], [46.0, 42.4], [74.4, 42.2], [84.0, 36.6], [92.6, 42.0, "pine"], [100.0, 35.4]])
+
+
+# ---------------------------------------------------------------- Off Leash
+
+static func _dogs_end(p: Place, c: Vector2, _m: Kit.Mesher) -> void:
+	for i in 12:
+		_lay(p, "pk_rail", c.x + 1.5 + i * 2.0, c.y + 0.8)
+		if i != 5: _lay(p, "pk_rail", c.x + 1.5 + i * 2.0, c.y + 16.8)
+	for i in 8:
+		_lay(p, "pk_rail", c.x + 0.5, c.y + 1.8 + i * 2.0, 90)
+		_lay(p, "pk_rail", c.x + 24.5, c.y + 1.8 + i * 2.0, 90)
+	p.put("pk_board", c.x + 15.0, c.y + 15.8, 0, {"t": "OFF LEASH\nDOGS WELCOME\nPEOPLE, TOO", "c": "4a6a8a"}, u("pk_dogsign", "The dog park", ["\"DOGS WELCOME. PEOPLE, TOO.\" In that ORDER. That's honest.", "\"PLEASE PICK UP AFTER YOUR PERSON.\" Somebody's changed that. The handwriting's very LOW DOWN."]))
+	p.put("pk_hoop", c.x + 4.6, c.y + 5.0, 90, {}, u("pk_hoop", "A hoop", ["It's for jumping through. I've been jumping through them for YEARS. Nobody ever gave me a biscuit.", "I'd fit. I'd fit ONCE."]))
+	p.put("pk_tunnel", c.x + 12.4, c.y + 3.6, 0, {}, u("pk_tunnel", "A tunnel", ["It's a TUNNEL. It goes from here to there. They haven't even hidden the other END.", "I looked in. A dog looked back. We both pretended it was a mistake."]))
+	_lay(p, "pk_ramp", c.x + 5.4, c.y + 12.6)
+	_lay(p, "pk_bowls", c.x + 21.6, c.y + 14.0)
+	p.put("pk_hydrant", c.x + 11.6, c.y + 8.8, 0, {}, u("pk_hydrant", "Their notice board", ["It's a hydrant. It's not connected to anything. It's where they leave MESSAGES.", "It's a whole NETWORK. It's got no passwords. I'm not reading it. I don't have the NOSE."]))
+	_bench(p, c, 17.4, 2.6, 0)
+	_bench(p, c, 19.0, 15.4, 180, "pk_sit_dogs")
+	_trees(p, c, [[22.4, 3.6], [2.6, 15.0]])
+	_lamp(p, c, 9.6, 15.6)
 
 
 # ---------------------------------------------------------------- Pocket Park
@@ -248,12 +274,11 @@ static func _big(p: Place, c: Vector2, m: Kit.Mesher) -> void:
 static func _small(p: Place, c: Vector2, m: Kit.Mesher) -> void:
 	_path(p, m, c, [23, 0, 23.4, 8, 22.6, 16, 14.6, 20, 13.6, 26, 16.4, 33.6, 23, 36.6, 23.6, 46], 0.85)
 	_path(p, m, c, [22.6, 16, 31, 18.6, 34.6, 25, 32, 32.6, 23, 36.6], 0.75)
-	_path(p, m, c, [0, 21.4, 7, 21, 14.6, 20], 0.75)
-	_path(p, m, c, [46, 24, 40, 25.4, 34.6, 25], 0.75)
+	_path(p, m, c, [-2, 21.4, 7, 21, 14.6, 20], 0.75)
+	_path(p, m, c, [48, 24, 40, 25.4, 34.6, 25], 0.75)
 	_pond(p, m, c, DUCKS)
-	p.put("pk_arch", c.x + 23, c.y + 1.4, 0, {"t": "POCKET PARK", "w": 4.6, "c": "7a5a8a", "px": 0.36}, {"free": true})
-	p.put("pk_arch", c.x + 23.6, c.y + 44.8, 0, {"t": "POCKET PARK", "w": 4.6, "c": "7a5a8a", "px": 0.36}, {"free": true})
-	for q: Array in [[20.7, 1.4], [25.3, 1.4], [21.3, 44.8], [25.9, 44.8]]: p.block(Vector3(c.x + q[0], 0, c.y + q[1]), Vector3(0.5, 1, 0.5))
+	_gate(p, c, 23, 1.4, "POCKET PARK", 4.6, "7a5a8a", 0.4)
+	_gate(p, c, 23.6, 44.8, "POCKET PARK", 4.6, "7a5a8a", 0.4)
 	# somewhere to play
 	BackPlaces._spot(m, 0.005, c + Vector2(13.0, 9.0), 8.6, Color("b89a6a"), 12, _wob(5))
 	BackPlaces._spot(m, 0.005, c + Vector2(32.6, 9.4), 8.2, Color("b89a6a"), 12, _wob(6))
@@ -264,7 +289,7 @@ static func _small(p: Place, c: Vector2, m: Kit.Mesher) -> void:
 	p.block(Vector3(c.x + SLIDE.x + 1.5, 0, c.y + SLIDE.y), Vector3(5.0, 1, 0.8))
 	p.block(Vector3(c.x + ROUND.x, 0, c.y + ROUND.y), Vector3(2.3, 1, 2.3))
 	p.block(Vector3(c.x + DUCK.x, 0, c.y + DUCK.y), Vector3(0.6, 1, 1.0))
-	p.put("pk_spring", c.x + DUCK.x, c.y + DUCK.y)
+	_lay(p, "pk_spring", c.x + DUCK.x, c.y + DUCK.y)
 	p.put("pk_rocket", c.x + 33.6, c.y + 6.0, 0, {}, u("pk_rocket", "The rocket", ["It's a ROCKET. It's been on the ground since 1969. That's a very long COUNTDOWN.", "I climbed one rung. I looked at the controls. They're all painted on. They're all painted on RIGHT, though.", "\"PILOTS MUST BE THIS TALL.\" I'm OVER. I could go today. I'd need to tell Mom."]))
 	p.put("pk_seesaw", c.x + 39.0, c.y + 8.6, 60, {}, u("pk_seesaw", "The seesaw", ["It takes two. I sat on it. I thought about that.", "I sat on one end, and I put my hat on the other. The hat went UP. It loved it.", "It's a machine for finding out who your friends are."]))
 	p.put("pk_sand", c.x + 12.6, c.y + 13.6, 0, {}, u("pk_sandbox", "The sandbox", ["Somebody's built a town. It's got a wall round it. There's a little stick in it, on its own, under the ground. ...That's ME.", "Four towers. A moat. A shovel for a gate. It's better planned than the TOWN.", "I added a basement. It took me a while. It fell in. It's a CAVE now."], {"free": true, "reach": 1.9}))
@@ -275,86 +300,83 @@ static func _small(p: Place, c: Vector2, m: Kit.Mesher) -> void:
 	p.put("pk_oak", c.x + OAK.x, c.y + OAK.y, 0, {}, u("pk_oak", "The big oak", ["There's a kite. There's a frisbee. There's a CANOE. There's half a sofa. It's not a tree. It's a LOST PROPERTY OFFICE.", "It's bigger than my house. It's got more in it, too.", "Three strings come down it. They go off in the grass. Somebody was HOLDING those."], {"reach": 2.1}))
 	for i in 3:
 		var to := Vector2(TWINE[i][0], TWINE[i][1])
-		p.put("pk_twine", c.x + OAK.x, c.y + OAK.y, 0, {"x": to.x - OAK.x, "z": to.y - OAK.y, "socks": i == 2}, {"free": true})
+		_lay(p, "pk_twine", c.x + OAK.x, c.y + OAK.y, 0, {"x": to.x - OAK.x, "z": to.y - OAK.y, "socks": i == 2})
 		p.put("pk_post", c.x + to.x, c.y + to.y, 0, {"n": i}, u("pk_end%d" % i, ["A yo-yo", "A dog's stake", "A soup can"][i], "", {"free": true, "reach": 1.1}))
-	for q: Array in [[19.4, 43.6], [22.0, 43.8], [20.6, 44.4]]: p.put("bush", c.x + q[0], c.y + q[1], 0, {})
-	for q: Array in [[18.0, 22.6], [29.6, 23.2], [30.0, 28.2]]: p.put("pk_reeds", c.x + q[0], c.y + q[1])
-	p.put("pk_lily", c.x + 28.0, c.y + 27.6)
+	for q: Array in [[19.4, 43.8], [18.2, 43.2], [20.0, 44.6]]: _lay(p, "bush", c.x + q[0], c.y + q[1])
+	for q: Array in [[18.0, 22.6], [29.6, 23.2], [30.0, 28.2]]: _lay(p, "pk_reeds", c.x + q[0], c.y + q[1])
+	_lay(p, "pk_lily", c.x + 28.0, c.y + 27.6)
 	p.put("pk_board", c.x + 32.8, c.y + 28.8, 0, {"t": "DUCKS\nSIX\n(PLEASE COUNT)", "c": "4a6a8a"}, u("pk_ducksign", "The duck sign", ["\"DUCKS: SIX. PLEASE COUNT.\" One. Two. Three. Four. Five. ...Five of those have got a GRAIN.", "One of them's real. He's telling the others a story. They're a very good AUDIENCE."]))
 	_bench(p, c, 28.6, 34.2, 180, "pk_sit_small")
 	_bench(p, c, 5.0, 23.0, 0)
-	for q: Array in [[25.4, 38.4], [21.0, 18.8], [36.4, 22.6], [12.6, 22.2]]: p.put("lamppost", c.x + q[0], c.y + q[1])
-	p.put("pk_bin", c.x + 25.2, c.y + 18.0)
-	for q: Array in [[27.0, 43.0], [36.8, 27.4], [8.0, 19.4]]: p.put("pk_blooms", c.x + q[0], c.y + q[1], 0, {"n": int(q[0])})
+	for q: Array in [[25.4, 38.4], [21.0, 18.8], [36.4, 22.6], [12.6, 22.2]]: _lamp(p, c, q[0], q[1])
+	_lay(p, "pk_bin", c.x + 25.2, c.y + 18.0)
+	for q: Array in [[27.0, 43.0], [36.8, 27.4], [8.0, 19.4]]: _lay(p, "pk_blooms", c.x + q[0], c.y + q[1], 0, {"n": int(q[0])})
 	_trees(p, c, [[2.4, 3.0], [15.0, 2.4], [41.6, 2.6, "pine"], [43.8, 14.4], [42.4, 20.0], [42.0, 30.6], [38.6, 36.0], [43.2, 40.4], [34.2, 42.0, "pine"], [3.0, 14.6], [1.8, 28.4], [2.6, 43.0], [9.6, 43.4, "pine"], [30.4, 40.4]])
-	for i in 8: p.put("bush", c.x + 1.4, c.y + 4.0 + i * 4.8 + (3.4 if i > 3 else 0.0), 0, {"flowers": ["d87a9a", "e8d05a", "e8e4d8"][i % 3]} if i % 2 else {})
+	for i in 8: _lay(p, "bush", c.x - 0.6, c.y + 4.0 + i * 4.8 + (3.4 if i > 3 else 0.0), 0, {"flowers": ["d87a9a", "e8d05a", "e8e4d8"][i % 3]} if i % 2 else {})
 
 
 # ---------------------------------------------------------------- the graveyard
 
 static func _rest(p: Place, c: Vector2, m: Kit.Mesher) -> void:
 	var stone := Color("98937f")
-	_path(p, m, c, [21, 0, 21, 8, 21, 11.4], 1.0, stone)
-	_path(p, m, c, [21, 20.6, 21, 30, 20.6, 38], 0.9, stone)
-	_path(p, m, c, [21, 11.6, 16.6, 13.4, 16.2, 17.6, 21, 20.4, 25.8, 17.6, 25.4, 13.4, 21, 11.6], 0.8, stone)
-	_path(p, m, c, [16, 15.6, 8, 16.4, 6.4, 22, 9.6, 28.6], 0.6, stone)
-	_path(p, m, c, [26, 15.4, 31, 14.6, 33.6, 13.0], 0.7, stone)
-	for i in 21:
-		if absf(i - 10.0) > 1.0: p.put("pk_iron", c.x + 1.0 + i * 2.0, c.y + 1.0)
-	for i in 20:
-		p.put("pk_iron", c.x + 0.6, c.y + 2.0 + i * 2.0, 90)
-		if i != 11: p.put("pk_iron", c.x + 41.4, c.y + 2.0 + i * 2.0, 90)
-	for i in 14: p.put("bush", c.x + 2.0 + i * 2.95, c.y + 41.0)
-	p.put("pk_arch", c.x + 21, c.y + 1.2, 0, {"t": "REST EASY", "w": 4.4, "c": "3a4448"}, {"free": true})
-	for x: float in [18.8, 23.2]: p.block(Vector3(c.x + x, 0, c.y + 1.2), Vector3(0.5, 1, 0.5))
-	p.put("pk_angel", c.x + 21, c.y + 15.8, 0, {}, u("pk_angel", "The angel", ["She's holding a cup of TEA. She looks like she's got nowhere to be. It's the best angel I've ever seen.", "\"PUT THE KETTLE ON.\" That's all it says. That's the whole CARVING."]))
-	p.put("pk_tomb", c.x + 34.4, c.y + 10.0, 0, {}, u("pk_tomb", "The Pudding family", ["\"PUDDING.\" There's a doorbell. There's a MAT. It's locked from the INSIDE.", "I rang it. I heard it ring. Then I heard somebody NOT get up.", "It's all of the Puddings. Ezekiel's on top. He insisted. He'd gone over the falls. He wanted some HEIGHT."]))
-	var spots := [[31.6, 22.8], [8.4, 9.2], [12.4, 9.2], [29.4, 7.2], [10.8, 13.6], [14.6, 5.6], [28.2, 22.8], [35.0, 22.8], [13.4, 24.0], [28.8, 29.4]]
+	_path(p, m, c, [19.5, 0, 19.5, 7.6, 19.5, 10.8], 1.0, stone)
+	_path(p, m, c, [19.5, 19.6, 19.5, 28.5, 19.2, 36.1], 0.9, stone)
+	_path(p, m, c, [19.5, 11, 15.4, 12.7, 15.1, 16.7, 19.5, 19.4, 24, 16.7, 23.6, 12.7, 19.5, 11], 0.8, stone)
+	_path(p, m, c, [14.9, 14.8, 7.4, 15.6, 6, 20.9, 8.9, 27.2], 0.6, stone)
+	_path(p, m, c, [24.2, 14.6, 28.8, 13.9, 31.2, 12.3], 0.7, stone)
+	for i in 19:
+		if absf(i - 9.25) > 1.0: _lay(p, "pk_iron", c.x + 1.2 + i * 2.0, c.y + 0.6)
+	for i in 19:
+		_lay(p, "pk_iron", c.x + 0.3, c.y + 1.6 + i * 2.0, 90)
+		_lay(p, "pk_iron", c.x + 38.7, c.y + 1.6 + i * 2.0, 90)
+	for i in 13: _lay(p, "bush", c.x + 1.6 + i * 2.95, c.y + 39.2)
+	_gate(p, c, 19.5, 0.9, "REST EASY", 4.4, "3a4448", 0.4)
+	p.put("pk_angel", c.x + 19.5, c.y + 15, 0, {}, u("pk_angel", "The angel", ["She's holding a cup of TEA. She looks like she's got nowhere to be. It's the best angel I've ever seen.", "\"PUT THE KETTLE ON.\" That's all it says. That's the whole CARVING."]))
+	p.put("pk_tomb", c.x + 32, c.y + 9.5, 0, {}, u("pk_tomb", "The Pudding family", ["\"PUDDING.\" There's a doorbell. There's a MAT. It's locked from the INSIDE.", "I rang it. I heard it ring. Then I heard somebody NOT get up.", "It's all of the Puddings. Ezekiel's on top. He insisted. He'd gone over the falls. He wanted some HEIGHT."]))
+	var spots := [[29.4, 21.7], [7.8, 8.7], [11.5, 8.7], [27.3, 6.8], [10, 12.9], [13.6, 5.3], [26.2, 21.7], [32.6, 21.7], [12.5, 22.8], [26.8, 27.9]]
 	for i in spots.size():
 		var q: Array = ParkWords.STONES[i]
 		p.put("pk_grave", c.x + spots[i][0], c.y + spots[i][1], 0, {"k": q[0], "t": q[1], "n": i, "nice": i in [0, 9]}, u("pk_g%d" % i, "A headstone", q[2], {"s": 1.25}))
-	for q: Array in [[4.6, 9.2, 1], [6.6, 5.6, 0], [10.6, 5.6, 2], [33.4, 5.0, 0], [37.8, 5.6, 1], [32.0, 29.4, 2], [35.2, 29.4, 0], [16.6, 29.4, 1], [13.2, 29.4, 0], [16.2, 35.0, 3], [12.4, 35.0, 1], [31.8, 35.6, 0], [35.6, 35.6, 2], [24.8, 32.0, 1], [38.4, 26.8, 0]]: p.put("pk_grave", c.x + q[0], c.y + q[1], sin(q[0] * 9.0) * 4.0, {"k": q[2], "n": int(q[0])}, {"s": 1.25})
-	_bench(p, c, 9.6, 31.2, 0, "pk_sit_rest")
-	_bench(p, c, 25.2, 24.0, 0)
-	for q: Array in [[18.6, 6.0], [23.6, 21.6], [18.4, 32.4], [30.4, 12.0]]: p.put("pk_lantern", c.x + q[0], c.y + q[1])
-	p.put("pk_barrow", c.x + 25.6, c.y + 35.4, 30, {}, u("pk_barrow", "A wheelbarrow", ["Leaves. He's raked them into the wheelbarrow. The tree's watching. It's got MORE.", "There's a thermos in it, and half a crossword. Four down's \"PEACE\". He's got the P."]))
-	_trees(p, c, [[4.0, 19.6], [38.6, 17.0], [3.6, 32.4], [38.8, 34.0, "pine"], [6.4, 38.4, "pine"], [15.4, 39.2], [28.4, 39.0], [34.4, 39.2, "pine"], [12.6, 18.6]])
-	p.put("pk_blooms", c.x + 21, c.y + 18.2, 0, {"n": 2, "w": 1.6})
+	for q: Array in [[4.3, 8.7, 1], [6.1, 5.3, 0], [9.9, 5.3, 2], [31.1, 4.8, 0], [35.2, 5.3, 1], [29.8, 27.9, 2], [32.7, 27.9, 0], [15.4, 27.9, 1], [12.3, 27.9, 0], [15.1, 33.2, 3], [11.5, 33.2, 1], [29.6, 33.8, 0], [33.1, 33.8, 2], [23.1, 30.4, 1], [35.7, 25.5, 0]]: _lay(p, "pk_grave", c.x + q[0], c.y + q[1], sin(q[0] * 9.0) * 4.0, {"k": q[2], "n": int(q[0]) % 4}, 1.25)
+	_bench(p, c, 8.9, 29.6, 0, "pk_sit_rest")
+	_bench(p, c, 23.4, 22.8, 0)
+	for q: Array in [[17.3, 5.7], [21.9, 20.5], [17.1, 30.8], [28.3, 11.4]]: _lamp(p, c, q[0], q[1], "pk_lantern", 1.6)
+	p.put("pk_barrow", c.x + 23.8, c.y + 33.6, 30, {}, u("pk_barrow", "A wheelbarrow", ["Leaves. He's raked them into the wheelbarrow. The tree's watching. It's got MORE.", "There's a thermos in it, and half a crossword. Four down's \"PEACE\". He's got the P."]))
+	_trees(p, c, [[3.7, 18.6], [35.9, 16.1], [3.3, 30.8], [36.1, 32.3, "pine"], [6, 36.5, "pine"], [14.3, 37.2], [26.4, 37], [32, 37.2, "pine"], [11.7, 17.7]])
+	_lay(p, "pk_blooms", c.x + 19.5, c.y + 17.3, 0, {"n": 2, "w": 1.6})
 
 
 # ---------------------------------------------------------------- the community garden
 
 static func _plot(p: Place, c: Vector2, m: Kit.Mesher) -> void:
-	_path(p, m, c, [28, 0, 28, 4, 27.8, 8.4], 0.85)
-	_path(p, m, c, [2, 8.4, 14, 8.6, 27.8, 8.4, 40, 8.6, 54, 8.4], 0.85)
-	p.put("pk_arch", c.x + 28, c.y + 1.0, 0, {"t": "THE PLOT THICKENS", "w": 5.2, "c": "5a7a3a", "px": 0.36}, {"free": true})
-	for x: float in [25.4, 30.6]: p.block(Vector3(c.x + x, 0, c.y + 1.0), Vector3(0.5, 1, 0.5))
-	for i in 28:
-		if absf(i - 13.5) > 1.0: p.put("pk_rail", c.x + 1.0 + i * 2.0, c.y + 1.0)
-		p.put("pk_rail", c.x + 1.0 + i * 2.0, c.y + 16.4)
-	var beds := [[5.0, 4.6, "cabbage"], [8.6, 4.6, "beans"], [12.2, 4.6, "flowers"], [15.8, 4.6, "tomato"], [19.4, 4.6, "sunflower"], [36.4, 4.6, "turnip"], [20.6, 12.4, "marrow"], [24.6, 12.4, "cabbage"], [0.0, 0.0, ""], [32.6, 12.4, "tomato"], [36.2, 12.4, "flowers"], [39.8, 12.4, "beans"], [32.8, 4.6, "tomato"]]
-	for i in beds.size():
-		var q: Array = beds[i]
-		if q[2] == "": continue # number nine's nobody's
-		p.put("pk_bed", c.x + q[0], c.y + q[1], 0, {"n": i + 1, "crop": q[2], "grown": 3}, u("pk_bed%d" % (i + 1), {"marrow": "Plot seven", "sunflower": "Plot five"}.get(q[2], "Plot %d" % (i + 1)), "It's a MARROW. It's the size of a CANOE. It's got a pillow." if q[2] == "marrow" else "Sunflowers. They all turned and looked at me. ...No. They're looking at the SUN. It's behind me.") if q[2] in ["marrow", "sunflower"] else {})
+	_path(p, m, c, [25, 0, 25, 4, 24.8, 8.4], 0.85)
+	_path(p, m, c, [1.6, 8.4, 11, 8.6, 24.8, 8.4, 37, 8.6, 48.4, 8.4], 0.85)
+	_gate(p, c, 25, 1.0, "THE PLOT THICKENS", 5.2, "5a7a3a", 0.36)
+	for i in 25:
+		if absf(i - 12.0) > 1.0: _lay(p, "pk_rail", c.x + 1.0 + i * 2.0, c.y + 0.9)
+		_lay(p, "pk_rail", c.x + 1.0 + i * 2.0, c.y + 17.2)
+	var beds := [[2.6, 4.6, "cabbage"], [6.0, 4.6, "beans"], [9.4, 4.6, "flowers"], [12.8, 4.6, "tomato"], [16.2, 4.6, "sunflower"], [33.0, 4.6, "turnip"], [17.6, 12.6, "marrow"], [21.6, 12.6, "cabbage"], [29.6, 12.6, "tomato"], [33.0, 12.6, "flowers"], [36.4, 12.6, "beans"], [29.6, 4.6, "tomato"]]
+	for q: Array in beds:
+		if q[2] in ["marrow", "sunflower"]: p.put("pk_bed", c.x + q[0], c.y + q[1], 0, {"n": 7 if q[2] == "marrow" else 5, "crop": q[2], "grown": 3}, u("pk_" + q[2], "Plot seven" if q[2] == "marrow" else "Plot five", "It's a MARROW. It's the size of a CANOE. It's got a pillow." if q[2] == "marrow" else "Sunflowers. They all turned and looked at me. ...No. They're looking at the SUN. It's behind me."))
+		else: _lay(p, "pk_bed", c.x + q[0], c.y + q[1], 0, {"crop": q[2], "grown": 3})
 	_nine(p)
-	p.put("pk_shed", c.x + 50.6, c.y + 5.0, 0, {}, u("pk_shed", "The tool shed", ["Rakes. Twine. A radio playing to some onions. They're coming up SMILING.", "There's a sign up sheet. \"PLOT 9: ANYBODY.\" That's the nicest job OFFER I've ever had."]))
-	p.put("pk_glass", c.x + 45.0, c.y + 4.4, 0, {}, u("pk_glass", "The greenhouse", ["It's a house, for plants. It's all WINDOWS. Imagine being that TRUSTING.", "It's locked. There's a cactus in there, all alone, having a wonderful time."]))
-	p.put("pk_butt", c.x + 29.6, c.y + 14.6, 0, {}, u("pk_butt", "The rain barrel", "It's full. It's free. It fell out of the SKY, and nobody's ever sent a bill. That's what BOTHERS me."))
-	p.put("pk_scarecrow", c.x + 23.4, c.y + 5.2, 0, {}, u("pk_scarecrow", "A scarecrow", ["He's got a hat. It's a TRILBY. He's got a robe. He's got his arms out. He looks GREAT.", "The birds aren't scared of him. There's one on his shoulder. ...I'd take that.", "I stood next to him for a while. A lady said good morning to him first."]))
-	p.put("pk_heap", c.x + 53.0, c.y + 11.6, 0, {}, u("pk_heap", "The compost", ["Everything goes in, and it all comes out as DIRT. It's the only honest government department.", "It's warm. It's just sitting there, getting better. I've been telling Mom that's a THING."]))
+	p.put("pk_shed", c.x + 46.4, c.y + 4.4, 0, {}, u("pk_shed", "The tool shed", ["Rakes. Twine. A radio playing to some onions. They're coming up SMILING.", "There's a sign up sheet. \"PLOT 9: ANYBODY.\" That's the nicest job OFFER I've ever had."]))
+	p.put("pk_glass", c.x + 41.6, c.y + 4.2, 0, {}, u("pk_glass", "The greenhouse", ["It's a house, for plants. It's all WINDOWS. Imagine being that TRUSTING.", "It's locked. There's a cactus in there, all alone, having a wonderful time."]))
+	p.put("pk_butt", c.x + 26.6, c.y + 15.2, 0, {}, u("pk_butt", "The rain barrel", "It's full. It's free. It fell out of the SKY, and nobody's ever sent a bill. That's what BOTHERS me."))
+	p.put("pk_scarecrow", c.x + 20.2, c.y + 5.0, 0, {}, u("pk_scarecrow", "A scarecrow", ["He's got a hat. It's a TRILBY. He's got a robe. He's got his arms out. He looks GREAT.", "The birds aren't scared of him. There's one on his shoulder. ...I'd take that.", "I stood next to him for a while. A lady said good morning to him first."]))
+	p.put("pk_heap", c.x + 46.6, c.y + 12.0, 0, {}, u("pk_heap", "The compost", ["Everything goes in, and it all comes out as DIRT. It's the only honest government department.", "It's warm. It's just sitting there, getting better. I've been telling Mom that's a THING."]))
 	_ribbons(p)
-	_bench(p, c, 13.6, 14.6, 180, "pk_sit_plot")
-	_trees(p, c, [[2.6, 13.0], [44.2, 13.4], [54.0, 15.0]])
-	p.put("lamppost", c.x + 26.6, c.y + 6.6)
-	p.put("lamppost", c.x + 42.4, c.y + 9.8)
+	_bench(p, c, 11.6, 14.8, 180, "pk_sit_plot")
+	_trees(p, c, [[2.0, 14.6], [41.4, 13.6]])
+	_lamp(p, c, 23.0, 6.6)
+	_lamp(p, c, 39.0, 9.9)
 
 
 ## The table and the ribbons, which change as he brings things.
 static func _ribbons(p: Place) -> void:
 	var c := corner(p, "plot")
-	Back._swap(p, "pk_honest", "pk_honest", c.x + 6.4, c.y + 12.6, {"n": mini(num("picked"), 5)}, {"name": "The spare vegetable table", "reach": 1.5})
-	Back._swap(p, "pk_ribbons", "pk_ribbons", c.x + 40.6, c.y + 5.6, {"n": mini(num("picked"), 3)}, {"name": "The ribbons", "reach": 1.4})
+	Back._swap(p, "pk_honest", "pk_honest", c.x + 5.4, c.y + 12.8, {"n": mini(num("picked"), 5)}, {"name": "The spare vegetable table", "reach": 1.5})
+	Back._swap(p, "pk_ribbons", "pk_ribbons", c.x + 37.2, c.y + 5.2, {"n": mini(num("picked"), 3)}, {"name": "The ribbons", "reach": 1.4})
 
 
 static func grown() -> int:
@@ -365,20 +387,21 @@ static func grown() -> int:
 
 static func _nine(p: Place) -> void:
 	var c := corner(p, "plot")
-	Back._swap(p, "pk_nine", "pk_bed", c.x + 28.6, c.y + 12.4, {"n": 9, "crop": box().get("seed", "") if box().get("seed", "") != "" else "none", "grown": grown(), "wet": 1 if box().has("wet") else 0}, {"name": "Plot nine", "reach": 1.6})
+	Back._swap(p, "pk_nine", "pk_bed", c.x + 25.6, c.y + 12.6, {"n": 9, "crop": box().get("seed", "") if box().get("seed", "") != "" else "none", "grown": grown(), "wet": 1 if box().has("wet") else 0}, {"name": "Plot nine", "reach": 1.6})
 
 
 # ---------------------------------------------------------------- what comes and goes
 
 static func people(p: Place) -> void:
 	if p.key == "east" and G.hero == "Norb": _falls(p)
+	if p.key == "bk_woods": _glade(p)
 	if not p.has_meta("parks"): return
 	if _in != p: _start(p)
 	if G.hero != "Norb": return
 	if has_(p, "plot"):
 		_nine(p)
 		_ribbons(p)
-	if has_(p, "big"): Back._swap(p, "pk_balls", "pk_pile", at(p, "big", [18.6, 7.4]).x, at(p, "big", [18.6, 7.4]).z, {"n": mini(num("fetched"), 8)}, {"name": "The box of balls", "reach": 1.4})
+	if has_(p, "dogs"): Back._swap(p, "pk_balls", "pk_pile", at(p, "dogs", [20.4, 7.2]).x, at(p, "dogs", [20.4, 7.2]).z, {"n": mini(num("fetched"), 8)}, {"name": "The box of balls", "reach": 1.4})
 	if has_(p, "small"):
 		if num("kite"): p.remove("pk_end2")
 		_kite.visible = num("kite") > 0
@@ -399,6 +422,30 @@ static func _falls(p: Place) -> void:
 		p.put("bench", 85.6, 22.4, 180, {}, u("pk_sit_falls", "A bench", "", {"reach": 1.2}))
 
 
+## A clearing in the woods, past the end of the trail. There's a ring in the grass. It's mushrooms. At night there's more to see.
+static func _glade(p: Place) -> void:
+	if p.has_meta("parks"): return
+	p.set_meta("parks", {"glade": Vector2i(90, 30)})
+	p.put("pk_ring", 95, 35, 0, {}, u("pk_ring", "A ring in the grass", ["It's a perfect circle. It's nine feet across. Nothing's burned. ...It's MUSHROOMS. They did it on their OWN.", "I counted them. Twenty three. Then I counted again, and there were twenty four. Somebody's STANDING in.", "There's a lump in the middle. It's just the right size for a head. It's a PILLOW."], {"free": true, "reach": 1.7}))
+	for q: Array in [[91.8, 33.4, 60], [98.0, 32.8, -50], [98.4, 36.6, -110]]: p.put("logseat", q[0], q[1], q[2])
+	p.put("pk_spoons", 92.4, 37.2, 0, {}, u("pk_spoons", "Some spoons, on a string", ["Somebody's hung up all their spoons. They ring, when there's a wind. It's the nicest thing I've ever seen done with CUTLERY.", "I gave them a tap. Something in the trees sang the same note BACK."], {"reach": 1.4}))
+	p.put("pk_moss", 95, 35.2, 0, {}, u("pk_sit_glade", "A soft bit", "", {"free": true, "reach": 0.9}))
+
+
+static func _flicker(p: Place, g: Game) -> void:
+	var dark := g.hour > 19.6 or g.hour < 5.2
+	if _flies.is_empty() or not is_instance_valid(_flies[0]):
+		_flies = []
+		var m := Kit.Mesher.new().ball(Vector3.ZERO, Vector3.ONE * 0.045, Color("e8ff9a"), 0, 1.4, 4, 6).done()
+		for i in 14:
+			_flies.append(Kit.show(m))
+			p.add_child(_flies[i])
+	for i in _flies.size():
+		var a := i * 2.4 + _t * (0.1 + i % 3 * 0.05)
+		_flies[i].visible = dark and sin(_t * 1.1 + i * 1.7) > -0.35
+		_flies[i].position = Vector3(95 + cos(a) * (1.4 + i % 5 * 0.7), 1.0 + sin(_t * 0.6 + i) * 0.5 + i % 4 * 0.3, 35 + sin(a) * (1.2 + i % 4 * 0.7))
+
+
 static func _start(p: Place) -> void:
 	_in = p
 	_walks.clear()
@@ -409,7 +456,7 @@ static func _start(p: Place) -> void:
 	_rings = []
 	_seats = []
 	_look = 0.0
-	for q: Array in [["big", "pk_bandroof", 76.4, 13.4], ["small", "pk_round", ROUND.x, ROUND.y], ["small", "pk_bigduck", DUCK.x, DUCK.y]]:
+	for q: Array in [["big", "pk_bandroof", STAND.x, STAND.y], ["small", "pk_round", ROUND.x, ROUND.y], ["small", "pk_bigduck", DUCK.x, DUCK.y]]:
 		if not has_(p, q[0]): continue
 		var n := Kit.prop(q[1])
 		n.position = at(p, q[0], [q[2], q[3]], 0.33 if q[1] == "pk_bigduck" else 0.0)
@@ -424,19 +471,26 @@ static func _start(p: Place) -> void:
 				p.add_thing("pk_bigduck", n, "The big duck", "", 1.3)
 	if has_(p, "big"):
 		ParkTea.start(p, Vector3(corner(p, "big").x + POT.x, 0, corner(p, "big").y + POT.y))
-		for q: Array in [[56.2, 18.7, "f2eee6", "d8607a", 0.05], [50.6, 12.6, "c8e0e8", "4a7a9a", 0.7], [56.8, 13.0, "f0e0b0", "6a9a6a", 0.6]]: _float(p, "pk_cupboat", {"c": q[2], "c2": q[3]}, at(p, "big", q, -0.08), q[4])
-		for who: String in ParkProps.DOGS:
-			var n := Kit.prop("pk_dog", {"who": who})
-			n.position = at(p, "big", [8.0 + _dogs.size() * 3.0, 12.0 + _dogs.size() * 2.0])
-			p.add_child(n)
-			_dogs.append({"n": n, "who": who, "goal": n.position, "wait": _dogs.size() * 0.8})
-			p.add_thing("pk_dog_" + who, n, who, "", 1.1)
+		for q: Array in [[38.2, 22.7, "f2eee6", "d8607a", 0.05], [32.6, 16.6, "c8e0e8", "4a7a9a", 0.7], [38.8, 17.0, "f0e0b0", "6a9a6a", 0.6]]: _float(p, "pk_cupboat", {"c": q[2], "c2": q[3]}, at(p, "big", q, -0.08), q[4])
 		for i in 7:
 			var n := Kit.prop("pk_rings")
 			n.visible = false
 			n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			p.add_child(n)
 			_rings.append(n)
+	if has_(p, "dogs"):
+		for who: String in ParkProps.DOGS:
+			var n := Kit.prop("pk_dog", {"who": who})
+			n.position = at(p, "dogs", [8.0 + _dogs.size() * 3.0, 6.0 + _dogs.size() * 1.6])
+			p.add_child(n)
+			_dogs.append({"n": n, "who": who, "goal": n.position, "wait": _dogs.size() * 0.8})
+			p.add_thing("pk_dog_" + who, n, who, "", 1.1)
+	_lights = []
+	for i in 3:
+		var l := Kit.lamp(Vector3.ZERO, Color("ffcf88"), 1.5, 7.5)
+		l.visible = false
+		p.add_child(l)
+		_lights.append(l)
 	if has_(p, "small"):
 		for x: float in [-0.9, 0.9]:
 			var n := Kit.prop("pk_seat")
@@ -475,7 +529,7 @@ static func _come_and_go(p: Place) -> void:
 		var up_ := up(who, G.hour)
 		if p.folk.has(who):
 			var far: float = p.folk[who].position.distance_to(me) if here else 0.0
-			if far > 80.0 or not up_ and (far > 26.0 or not here):
+			if far > 80.0 and not g.robot or not up_ and (far > 26.0 or not here or g.robot):
 				p.drop(who)
 				_walks.erase(who)
 		elif up_:
@@ -530,9 +584,11 @@ static func tick(g: Game, dt: float) -> void:
 	if "big" in near:
 		ParkTea.step(g, dt)
 		_roof.visible = me.distance_to(_roof.position) > 10.0
-		_fetching(g, dt)
 		_skimming(g, dt)
 		_band(g, dt)
+	if "dogs" in near: _fetching(g, dt)
+	if "glade" in near: _flicker(p, g)
+	_glow(p, g)
 	if "small" in near and g.busy == 0:
 		for i in 2: _seats[i].rotation.x = sin(_t * 1.3 + i * 2.0) * 0.045
 	if "small" in near and _kite.visible:
@@ -553,12 +609,26 @@ static func tick(g: Game, dt: float) -> void:
 		return
 
 
+static func _glow(p: Place, g: Game) -> void:
+	var dark := g.hour > 19.3 or g.hour < 6.3
+	if dark != _lights[0].visible: for l: Node3D in _lights: l.visible = dark
+	if not dark or Engine.get_process_frames() % 20 > 0 or not p.has_meta("pk_lamps"): return
+	var me := g.norb.position
+	var l: Array = p.get_meta("pk_lamps").duplicate()
+	l.sort_custom(func(a: Vector3, b: Vector3) -> bool: return a.distance_squared_to(me) < b.distance_squared_to(me))
+	var new := l.slice(0, 3)
+	for n: Node3D in _lights: new.erase(n.position) # the ones that are where they should be stay there
+	for n: Node3D in _lights:
+		if n.position not in l.slice(0, 3) and not new.is_empty(): n.position = new.pop_back()
+
+
 static func _far(p: Place, which: String, me: Vector3) -> float:
 	var c := corner(p, which)
-	var s: Vector2 = Vector2(AREAS[which].size) if AREAS.has(which) else Vector2.ZERO
+	var s := size_(which) if AREAS.has(which) else Vector2.ZERO
 	if which == "falls":
 		c = Vector2(68, 18)
 		s = Vector2(20, 8)
+	if which == "glade": s = Vector2(10, 10)
 	return Vector2(me.x, me.z).distance_to(Vector2(clampf(me.x, c.x, c.x + s.x), clampf(me.z, c.y, c.y + s.y)))
 
 
@@ -646,7 +716,7 @@ static func _fetching(g: Game, dt: float) -> void:
 			d.wait -= dt
 			n.position.y = 0.0
 			if d.wait <= 0.0:
-				var to := at(p, "big", [YARD.position.x + randf() * YARD.size.x, YARD.position.y + randf() * YARD.size.y])
+				var to := at(p, "dogs", [YARD.position.x + randf() * YARD.size.x, YARD.position.y + randf() * YARD.size.y])
 				if not p.hits(to, 0.4): d.goal = to
 			continue
 		if _run(p, n, d.goal, 2.4 if d.who != "Judge" else 1.1, dt): d.wait = randf_range(0.6, 4.0) if d.who != "Judge" else 6.0
@@ -670,7 +740,7 @@ static func _fetching(g: Game, dt: float) -> void:
 				what.position = Vector3(0, 0.47, 0.2 * ParkProps.DOGS[_toss.dog.who][3] + 0.32) * s
 				_toss.ball = what
 		2:
-			var back := at(p, "big", [18.6, 8.6])
+			var back := at(p, "dogs", [20.2, 8.4])
 			if _run(p, _toss.dog.n, back, 3.6, dt) or _toss.t > 9.0:
 				ball.queue_free()
 				var n := num("fetched")
@@ -712,10 +782,10 @@ static func _throw(g: Game) -> void:
 		g.bark("Wait. WAIT. He's bringing something.")
 		return
 	var p := g.place
-	var to := at(p, "big", [YARD.position.x + 1.0 + randf() * 9.0, YARD.position.y + 12.0 + randf() * 8.0])
+	var to := at(p, "dogs", [YARD.position.x + 1.0 + randf() * 11.0, YARD.position.y + 1.0 + randf() * 11.0])
 	for i in 12:
 		if not p.hits(to, 0.4): break
-		to = at(p, "big", [YARD.position.x + 1.0 + randf() * 9.0, YARD.position.y + 12.0 + randf() * 8.0])
+		to = at(p, "dogs", [YARD.position.x + 1.0 + randf() * 11.0, YARD.position.y + 1.0 + randf() * 11.0])
 	var ball := Kit.prop("pk_thing", {"k": "ball"})
 	p.add_child(ball)
 	ball.position = g.norb.position + Vector3(0, 1.2, 0)
@@ -877,12 +947,14 @@ static func _rock(g: Game, n: int) -> void:
 
 
 const SITS := {
+	"dogs": [["Norb", "They run round in a circle, and then they lie down, and nobody asks them what it was FOR."], ["Norb", "I don't have a dog. I've come to the dog park. That's allowed. I checked the SIGN."], ["Norb", "Somebody's put their chin on my foot. I can't get up now. That's the LAW."]],
+	"glade": [["Norb", "There's a hole in the trees, right over it. It's all SKY. It's like having a window put in."], ["Norb", "I've looked up for eleven years, for THEM. I never looked up for nothing. It's very GOOD."], ["Norb", "A cloud went past. It was shaped like a cloud. Not everything's a SIGN."]],
 	"big": [["Norb", "There's a breeze. There's a pond. There's a teapot the size of a bank."], ["Norb", "I came out here to investigate something. ...It'll come to me."], ["Norb", "A lady sat down at the other end. She said it was nice out. I said it WAS. That was the whole conversation. I'd give it a nine."]],
 	"small": [["Norb", "I used to come here when I was small. The bench was bigger."], ["Norb", "If you sit still long enough, a duck looks at you. Then he looks away. He's shy. I know how he FEELS."], ["Norb", "I can hear kids, and a tree, and nobody's asking me ANYTHING."]],
 	"rest": [["Norb", "It's quiet. It's not the kind I mind."], ["Norb", "I read them all. Every one of them was somebody's favorite somebody."], ["Norb", "I'm going to go home and be nice to my mother."]],
 	"plot": [["Norb", "You can hear it GROWING. You can. It goes... it's more of a feeling."], ["Norb", "Everybody here's got a hat on, and nobody's said a WORD about mine."], ["Norb", "A bee landed on my knee. She had a look round. She'd got the wrong FLOWER. Nobody made it awkward."]],
 	"falls": [["Norb", "Four feet of water. It never gets tired of falling over. I find that very ENCOURAGING."], ["Norb", "There's a bit of a rainbow. It's about nine inches. It's in PROPORTION."], ["Norb", "I had a whole theory when I sat down. The water's washed most of it off."]]}
-const AT_NIGHT := {"big": "The teapot's got its lights on. It's looking for somebody. I waved. In case.", "small": "One of the swings is going. There's no wind. There's nobody there. ...Evening.", "rest": "You'd think I'd be scared. I'm not. Everybody here's already been through the worst of it.", "plot": "Something's singing to the marrow. It's got a very nice voice. I'm not going to look.", "falls": "They've turned it off. You can hear it not being there."}
+const AT_NIGHT := {"dogs": "It's empty. There's one ball, in the middle. It wasn't in the middle a minute ago.", "glade": "Some of them are stars, and some of them are bugs, and none of them want anything. I could stay here all NIGHT.", "big": "The teapot's got its lights on. It's looking for somebody. I waved. In case.", "small": "One of the swings is going. There's no wind. There's nobody there. ...Evening.", "rest": "You'd think I'd be scared. I'm not. Everybody here's already been through the worst of it.", "plot": "Something's singing to the marrow. It's got a very nice voice. I'm not going to look.", "falls": "They've turned it off. You can hear it not being there."}
 
 
 static func _sit(g: Game, which: String, bench: Vector3, turn: float, n: int) -> void:
@@ -890,7 +962,7 @@ static func _sit(g: Game, which: String, bench: Vector3, turn: float, n: int) ->
 	g.lock()
 	g.norb.position = bench + Vector3(sin(turn), 0, cos(turn)) * 0.08
 	g.norb.turn(turn, true)
-	g.norb.pose = "sit"
+	g.norb.pose = "lie" if which == "glade" else "sit"
 	G.nerve = 0.0
 	Sound.play("creak", -14.0)
 	g.loose()
@@ -919,6 +991,7 @@ static func verb(id: String) -> String:
 		"pk_nine": return ["Plant something", "Water it", "See how it's doing", "Pick it"][_state()]
 	if id.begins_with("pk_ivy"): return "Read it" if sub("ivy").has(id.right(1)) else "Clear the ivy"
 	if id.begins_with("pk_dog_"): return "Say hello"
+	if id == "pk_sit_glade": return "Lie down for a minute"
 	if id.begins_with("pk_sit_"): return "Sit down for a minute"
 	return ""
 
@@ -1081,11 +1154,11 @@ static func robot(g: Game) -> void:
 	var bad := func(t: String) -> void: push_error("ROBOT FAILED: in the parks, " + t)
 	var hour := g.hour
 	box().clear()
-	for which: String in ["pk_lab", "pudding", "east"]:
+	for which: String in ["pk_lab", "pudding", "east", "bk_woods"]:
 		if which == "pudding" and not out(): continue
 		g.hour = 12.0
 		G.hour = 12.0
-		await g.go(which, {"pk_lab": "in", "pudding": "porch", "east": "falls"}[which])
+		await g.go(which, {"pk_lab": "in", "pudding": "porch", "east": "falls", "bk_woods": "in"}[which])
 		var p := g.place
 		var from: Vector3 = g.norb.position
 		var seen := {}
@@ -1113,7 +1186,8 @@ static func robot(g: Game) -> void:
 		if which == "east":
 			for i in 4: for id: String in ["pk_book", "pk_easel"]: await s.use(id)
 			continue
-		if which == "pudding": continue
+		if which == "bk_woods": for i in 3: for id: String in ["pk_ring", "pk_spoons"]: await s.use(id)
+		if which != "pk_lab": continue
 		G.hour = 12.0
 		g.hour = 12.0
 		people(p)
@@ -1121,12 +1195,12 @@ static func robot(g: Game) -> void:
 			if (id.begins_with("pk_") or id.begins_with("es_")) and id not in ["es_tube", "pk_nine", "pk_end2", "pk_balls", "pk_stones"] and not id.begins_with("pk_ivy"): await s.use(id)
 		if sub("rode").size() < 4: bad.call("he can't get on all four rides")
 		for i in 9:
-			g.norb.position = p.nearest_free(at(p, "big", [18.6, 9.0]))
+			g.norb.position = p.nearest_free(at(p, "dogs", [20.4, 8.6]))
 			await s.use("pk_balls")
 			for k in 900: if not _toss.is_empty(): tick(g, 0.05)
 		if num("fetched") < 9: bad.call("the dogs brought back %d" % num("fetched"))
 		for i in 60:
-			g.norb.position = p.nearest_free(at(p, "big", [48.6, 22.0]))
+			g.norb.position = p.nearest_free(at(p, "big", [30.6, 26.2]))
 			await s.use("pk_stones")
 			for k in 300: if not _skim.is_empty(): tick(g, 0.05)
 		if num("best") < 5: bad.call("he can't skip a stone")
