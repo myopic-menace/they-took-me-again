@@ -15,6 +15,7 @@ var stopper := Callable() # stops for a bit whatever is on that isn't the story:
 var place: Place
 var norb: Person
 var places := {}
+var _stale := false # they're from the game before this one
 var free_at := 0 # the frame he was last let go
 var busy := 0 # above nothing while a scene plays
 var playing := false
@@ -371,6 +372,7 @@ func standing() -> Array:
 func begin() -> void:
 	playing = true
 	busy = 0
+	_stale = true
 	story.start()
 
 
@@ -500,6 +502,11 @@ func go(which: String, spot: Variant, turn := 45.0, quick := false) -> void:
 		await ui.fade(1.0, 0.35 if not robot else 0.01)
 	ui.quiet()
 	_leave()
+	if _stale: # another game, so another town: whatever the last one put down or unlocked isn't in this one
+		_stale = false
+		_past = G.hero in ["Barb", OneMore.KID]
+		for k: String in places: places[k].queue_free()
+		places.clear()
 	if _past != (G.hero in ["Barb", OneMore.KID]): # these look different in 1989, and in 1994
 		_past = not _past
 		for k: String in ["home", "ship", "pudding", "basement"]:
