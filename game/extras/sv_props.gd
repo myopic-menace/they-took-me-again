@@ -40,6 +40,10 @@ static func heart(m: Kit.Mesher, at: Vector3, k: float, c: Color, deep := 0.12) 
 	for x: float in [-1.0, 1.0]: m.at(at + Vector3(x * 0.22, 0.22, -deep / 2) * k, Vector3(90, 0, 0)).cyl(Vector3.ZERO, 0.31 * k, 0.31 * k, deep * k, c, 0, 0.12, 16).at()
 
 
+## What's on the lot at Runs Mostly: color, how tall it is on top, and what's painted on the windshield.
+const UNSOLD := [["6a5038", 0.5, "$90"], ["c8b050", 0.72, ""], ["4a6a9a", 0.46, "AS IS"], ["8a8a88", 0.5, ""], ["7a3a6a", 0.8, "WAS"], ["3a6a4a", 0.46, ""], ["d8d0b8", 0.6, ""], ["a85a2a", 0.5, "WHY NOT"]]
+
+
 static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 	var v := func(x: float, y: float, z: float) -> Vector3: return Vector3(x, y, z)
 	match kind:
@@ -288,6 +292,42 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 				var at: Vector3 = v.call(-0.18 + (i % 2) * 0.36, 0.62 + (i / 2) * 0.35, 0.02)
 				var c := [Color("3a8a4a"), Color("e0c040"), Color("4a7ac0"), Color("c84a6a"), Color("8a5ab0"), Color("e08a3a")][i] as Color
 				for k in 3: m.at(at + v.call(0, k * 0.07, 0), v.call(90, 0, 0)).at().tri(at + v.call(-0.11 + k * 0.025, k * 0.07 - 0.08, 0), at + v.call(0.11 - k * 0.025, k * 0.07 - 0.08, 0), at + v.call(0, k * 0.07 + 0.05, 0), v.call(0, 0, 1), v.call(0, 0, 1), v.call(0, 0, 1), c, Vector2.ZERO, Vector2.ZERO, Vector2.ZERO, Vector2.ZERO)
+		"sv_unsold": # a row of cars, three metres apart, all in one piece
+			m.size = Vector3.ZERO
+			for i in int(o.get("n", 1)):
+				var k := (i + int(o.get("from", 0))) % UNSOLD.size()
+				var c := Color(UNSOLD[k][0])
+				var tall: float = UNSOLD[k][1]
+				var x := i * 3.0
+				m.box(v.call(x, 0.58, 0), v.call(1.74, 0.56, 4.0), c).box(v.call(x, 0.86 + tall / 2, -0.3), v.call(1.5, tall, 2.1), c.lightened(0.05)).box(v.call(x, 0.4, 2.02), v.call(1.6, 0.14, 0.06), STEEL)
+				m.box(v.call(x, 0.86 + tall / 2, 0.755), v.call(1.3, tall - 0.14, 0.02), Color("26333c"))
+				for q: float in [-1.0, 1.0]:
+					m.box(v.call(x + q * 0.755, 0.88 + tall / 2, -0.3), v.call(0.01, tall - 0.16, 1.7), Color("26333c")).box(v.call(x + q * 0.6, 0.66, 2.01), v.call(0.32, 0.16, 0.03), Color("e8e2c0"))
+					for z: float in [-1.25, 1.25]: m.bar(v.call(x + q * 0.68, 0.32, z), v.call(x + q * 0.89, 0.32, z), 0.32, DARK, 0, 0.0, 8)
+				if UNSOLD[k][2] != "": m.say(v.call(x, 0.86 + tall / 2, 0.775), Vector3.ZERO, UNSOLD[k][2], 0.3, Color("f8f0a0"), "hand")
+		"sv_units": # a row of doors that roll up
+			m.size = Vector3.ZERO
+			var n := int(o.get("n", 8))
+			for i in n:
+				var x := (i - (n - 1) / 2.0) * 2.25
+				var k := i + int(o.get("from", 1))
+				m.box(v.call(x, 1.05, 0), v.call(1.9, 2.1, 0.04), Color("e0803a"))
+				for j in 6: m.box(v.call(x, 0.2 + j * 0.34, 0.025), v.call(1.84, 0.05, 0.02), Color("b8622a"))
+				m.box(v.call(x, 2.2, 0.05), v.call(2.0, 0.2, 0.14), Color("a8582a"))
+				if i % 2 == 0: m.box(v.call(x, 1.55, 0.04), v.call(0.5, 0.34, 0.02), CREAM).say(v.call(x, 1.55, 0.06), Vector3.ZERO, str(k + (1 if k > 12 else 0)), 0.26, DARK, "bold")
+		"sv_mast":
+			m.size = v.call(2.2, 9.0, 2.2)
+			var leg := func(i: int, y: float) -> Vector3:
+				var w := lerpf(1.0, 0.16, y / 9.0)
+				return Vector3(w if i in [0, 3] else -w, y, w if i < 2 else -w)
+			for i in 4:
+				m.bar(leg.call(i, 0.0), leg.call(i, 9.0), 0.06, RED if i % 2 else CREAM, 0, 0.0, 5)
+				for j in 6:
+					m.bar(leg.call(i, j * 1.5), leg.call((i + 1) % 4, j * 1.5 + 1.5), 0.03, STEEL, 0, 0.0, 4).bar(leg.call(i, j * 1.5 + 1.5), leg.call((i + 1) % 4, j * 1.5 + 1.5), 0.03, STEEL, 0, 0.0, 4)
+			m.bar(v.call(0, 9, 0), v.call(0, 10.4, 0), 0.04, STEEL, 0, 0.0, 5).ball(v.call(0, 10.4, 0), v.call(0.14, 0.14, 0.14), Color("ff4a3a"), 0, 1.0)
+		"sv_dish":
+			m.size = v.call(1.6, 1.8, 0.9)
+			m.bar(v.call(0, 0, 0), v.call(0, 1.0, 0), 0.08, STEEL).at(v.call(0, 1.3, 0.1), v.call(55, 0, 0)).cyl(Vector3.ZERO, 0.12, 0.95, 0.36, Color("8a8a84"), 0, 0.0, 14).cyl(v.call(0, 0.34, 0), 0.8, 0.8, 0.04, Color("6a4a28"), 6, 0.0, 14).at()
 		"sv_onair":
 			m.size = Vector3.ZERO
 			m.box(v.call(0, 1.7, 0.05), v.call(1.2, 0.42, 0.1), DARK).box(v.call(0, 1.7, 0.1), v.call(1.1, 0.33, 0.02), Color("e83a30"), 0, 1.0).say(v.call(0, 1.7, 0.115), Vector3.ZERO, "ON AIR", 0.26, Color.WHITE, "bold").light(v.call(0, 1.6, 0.6), Color("ff6a5a"), 0.9, 3.0)

@@ -1,27 +1,27 @@
 class_name SvPaper
 extends RefCounted
-## The Pudding Post, where the paper gets made. Hattie writes it, edits it, prints it, and throws it at people's porches. She's got the
+## The Pudding Post, where the paper gets made. Josephine writes it, edits it, prints it, and throws it at people's porches. She's got the
 ## stories and no headlines: a headline has to be true, and it has to fit. Also the classifieds: Norb puts one in, and there's an
 ## answer the next day. In the services' box: nw_seen (which stories he's had), nw_ads (how many have been answered), nw_ad (which one's in), nw_on (what day it went in).
 
-const INFO := {"name": "The Pudding Post", "sign": "THE PUDDING POST", "wide": 7.0, "who": "Hattie", "hours": [6, 20, "\"NEWS: ANY TIME. COMPLAINTS: BRIEFLY.\""], "stands": [7.4, 1.8, 0],
+const INFO := {"name": "The Pudding Post", "sign": "THE PUDDING POST", "wide": 7.0, "who": "Josephine", "hours": [6, 20, "\"NEWS: ANY TIME. COMPLAINTS: BRIEFLY.\""], "stands": [7.4, 1.8, 0],
 	"wall": "8a7a68", "trim": "2a2a30", "floor": "7a6248", "paint": "d0c8b4", "paint_p": 17, "roof": "4a443c",
 	"shut": "Shut. The press is still going. It's printing TOMORROW. In THERE.", "poor": "You're $%d short. That's not a story. It's just sad.",
 	"quiet": "Nothing's happened since the last time you asked. I checked. I looked out of both windows.",
 	"verbs": {"sv_copy": "Write some headlines", "sv_ads": "The classified ads", "sv_press": "Look at the press", "sv_backs": "Read an old one"}}
-const NAMES := {"Hattie": "f0d890"}
-const LOOKS := {"Hattie": {"skin": "e4b498", "hair": "c86a2a", "hair_style": "short", "top": "e8e4d8", "straps": "5a3a2a", "legs": "4a4238", "glasses": "3a3a44", "tall": 0.95}}
+const NAMES := {"Josephine": "f0d890"}
+const LOOKS := {"Josephine": {"skin": "e4b498", "hair": "c86a2a", "hair_style": "short", "top": "e8e4d8", "straps": "5a3a2a", "legs": "4a4238", "glasses": "3a3a44", "tall": 0.95}}
 const NEWS := {"sv_nw": {"when": ["card", 12], "in": "pudding", "thing": "sv_nw_door", "say": ["The newspaper's got an office", "The Pudding Post. It's one woman and a very loud machine. She needs HEADLINES. I think in headlines."], "c": "f0d890"}}
 const MEDALS := {"sv_ads": ["Classified", "I put six ads in the paper, and six people wrote BACK. That's six more than I'd allowed for.", "Put every one of his ads in the Pudding Post, and read the answers."]}
-const FACTS := ["Newspapers used to come out twice a day. There was twice as much THEN, then.", "Upper case letters are called that because they were in the upper CASE. The truth's just lying around in there.", ["@Hattie", "She writes it, prints it and delivers it. If she ever stops, nothing will have HAPPENED."], ["@Hattie", "The press goes \"ka-CHUNK, whirr\". I've been listening. It's never said anything I could QUOTE."]]
-const HELLO := [["Hattie", "Talk fast, I'm on deadline."], ["Norb", "Who ISN'T?"], ["Hattie", "That's good. Did you make that up?"], ["Norb", "I've run a forum for eleven years. I do all the titles."], ["Hattie", "I've got five stories and no headlines. I'm all right at the news. I never know what to SHOUT."],
-	["Norb", "I know what to shout."], ["Hattie", "Two rules. It's got to be true, and it's got to fit."], ["Norb", "...Both?"], ["Hattie", "Two dollars a headline."]]
+const FACTS := ["Newspapers used to come out twice a day. There was twice as much THEN, then.", "Upper case letters are called that because they were in the upper CASE. The truth's just lying around in there.", ["@Josephine", "She writes it, prints it and delivers it. If she ever stops, nothing will have HAPPENED."], ["@Josephine", "The press goes \"ka-CHUNK, whirr\". I've been listening. It's never said anything I could QUOTE."]]
+const HELLO := [["Josephine", "Talk fast, I'm on deadline."], ["Norb", "Who ISN'T?"], ["Josephine", "That's good. Did you make that up?"], ["Norb", "I've run a forum for eleven years. I do all the titles."], ["Josephine", "I've got five stories and no headlines. I'm all right at the news. I never know what to SHOUT."],
+	["Norb", "I know what to shout."], ["Josephine", "Two rules. It's got to be true, and it's got to fit."], ["Norb", "...Both?"], ["Josephine", "Two dollars a headline."]]
 const TALK := [
-	[["Norb", "Who's your source?"], ["Hattie", "Your neighbor with the gnomes. She calls at seven, noon and nine."], ["Norb", "And who checks HER?"], ["Hattie", "She checks herself. She calls back at nine fifteen with corrections."]],
-	[["Hattie", "I had a complaint. I spelled a man's name right."], ["Norb", "Why would he COMPLAIN?"], ["Hattie", "He'd been telling people it was a different Kevin."]],
-	[["Norb", "Do you ever print something you don't believe?"], ["Hattie", "The weather."]],
-	[["Hattie", "I threw one through a window on Tuesday."], ["Norb", "Did you apologize?"], ["Hattie", "Front page. Eleven words. They threw it back, but it was open. I think they'd read it."]],
-	[["Norb", "What's the biggest story you've ever had?"], ["Hattie", "A man's hat blew off, and it landed on a horse."], ["Norb", "That's IT?"], ["Hattie", "It was the RIGHT SIZE."]]]
+	[["Norb", "Who's your source?"], ["Josephine", "Your neighbor with the gnomes. She calls at seven, noon and nine."], ["Norb", "And who checks HER?"], ["Josephine", "She checks herself. She calls back at nine fifteen with corrections."]],
+	[["Josephine", "I had a complaint. I spelled a man's name right."], ["Norb", "Why would he COMPLAIN?"], ["Josephine", "He'd been telling people it was a different Kevin."]],
+	[["Norb", "Do you ever print something you don't believe?"], ["Josephine", "The weather."]],
+	[["Josephine", "I threw one through a window on Tuesday."], ["Norb", "Did you apologize?"], ["Josephine", "Front page. Eleven words. They threw it back, but it was open. I think they'd read it."]],
+	[["Norb", "What's the biggest story you've ever had?"], ["Josephine", "A man's hat blew off, and it landed on a horse."], ["Norb", "That's IT?"], ["Josephine", "It was the RIGHT SIZE."]]]
 ## What happened, and what to put over it: one that's true and fits, one that's true and doesn't, and two that aren't true.
 const STORIES := [
 	[["A goat got into the bank on Monday.", "It stood in line.", "It left when it got to the front."], "GOAT WAITS TURN", "GOAT PATIENTLY WAITS IN LINE AT BANK", "GOAT ROBS BANK", "GOAT OPENS ACCOUNT"],
@@ -40,12 +40,12 @@ const STORIES := [
 	[["A man's kite has been up since March.", "He's tied it to his mailbox.", "The mail carrier waves to it."], "KITE STAYS UP", "KITE IN THE AIR SINCE MARCH HAS NEW FRIEND", "KITE COMES DOWN", "MAIL CARRIER FLIES"]]
 ## [what's on the button, the ad, who answers it and what comes of that]
 const ADS := [
-	["WANTED: the TRUTH", "\"WANTED: THE TRUTH. Any condition. Will collect.\"", [["Hattie", "One answer. \"I had some, but I lent it to my brother.\""], ["Norb", "Did they leave a NUMBER?"], ["Hattie", "They left his."]]],
-	["FOR SALE: one sock", "\"FOR SALE: ONE SOCK. The other one KNOWS WHERE IT IS.\"", [["Hattie", "A lady called. She's got one sock too. She'd like to know what size."], ["Norb", "It's an ELEVEN."], ["Hattie", "She sighed. She said, \"They never are.\""]]],
-	["LOST: my patience", "\"LOST: MY PATIENCE. Last seen in the line at the bus stop.\"", [["Hattie", "Somebody's found it. It's in an envelope."], ["Norb", "It's a BLANK sheet of paper."], ["Hattie", "Turn it over. It says, \"Wait.\""]]],
-	["TO WHOEVER hums", "\"TO WHOEVER HUMS AT NIGHT ON MAPLE STREET: what's the NEXT bit?\"", [["Hattie", "You've got a letter. It's got music on it. Four notes."], ["Norb", "...Hm hm hm HMMM. That's IT. That's the next bit!"], ["Hattie", "It says there's more, but they've got to be in the mood."]]],
-	["FREE: advice", "\"FREE ADVICE. No reason to be ashamed. Write to Box 9.\"", [["Hattie", "Fourteen letters. FOURTEEN. One of them wants to know if you iron a hat."], ["Norb", "You STEAM a hat."], ["Hattie", "One just says, \"How do you start talking to somebody?\""], ["Norb", "..."], ["Norb", "Tell them I put an ad in the paper."]]],
-	["THANK YOU, everybody", "\"THANK YOU. To whoever it was. You know what you did.\"", [["Hattie", "The phone hasn't stopped. Thirty one people. They all say, \"It was nothing.\""], ["Norb", "I only meant ONE of them."], ["Hattie", "Which?"], ["Norb", "...I can't tell them NOW. They're all so pleased."]]]]
+	["WANTED: the TRUTH", "\"WANTED: THE TRUTH. Any condition. Will collect.\"", [["Josephine", "One answer. \"I had some, but I lent it to my brother.\""], ["Norb", "Did they leave a NUMBER?"], ["Josephine", "They left his."]]],
+	["FOR SALE: one sock", "\"FOR SALE: ONE SOCK. The other one KNOWS WHERE IT IS.\"", [["Josephine", "A lady called. She's got one sock too. She'd like to know what size."], ["Norb", "It's an ELEVEN."], ["Josephine", "She sighed. She said, \"They never are.\""]]],
+	["LOST: my patience", "\"LOST: MY PATIENCE. Last seen in the line at the bus stop.\"", [["Josephine", "Somebody's found it. It's in an envelope."], ["Norb", "It's a BLANK sheet of paper."], ["Josephine", "Turn it over. It says, \"Wait.\""]]],
+	["TO WHOEVER hums", "\"TO WHOEVER HUMS AT NIGHT ON MAPLE STREET: what's the NEXT bit?\"", [["Josephine", "You've got a letter. It's got music on it. Four notes."], ["Norb", "...Hm hm hm HMMM. That's IT. That's the next bit!"], ["Josephine", "It says there's more, but they've got to be in the mood."]]],
+	["FREE: advice", "\"FREE ADVICE. No reason to be ashamed. Write to Box 9.\"", [["Josephine", "Fourteen letters. FOURTEEN. One of them wants to know if you iron a hat."], ["Norb", "You STEAM a hat."], ["Josephine", "One just says, \"How do you start talking to somebody?\""], ["Norb", "..."], ["Norb", "Tell them I put an ad in the paper."]]],
+	["THANK YOU, everybody", "\"THANK YOU. To whoever it was. You know what you did.\"", [["Josephine", "The phone hasn't stopped. Thirty one people. They all say, \"It was nothing.\""], ["Norb", "I only meant ONE of them."], ["Josephine", "Which?"], ["Norb", "...I can't tell them NOW. They're all so pleased."]]]]
 
 
 static func inside(p: Place, x: int, z: int) -> void:

@@ -67,6 +67,9 @@ static func build(p: Place, id: String, x: int, z: int) -> void:
 		p.room(h, i.name, x, z + from, w, d - from, Color(i.floor), i.get("floor_p", 1), Color(i.paint), i.get("paint_p", 0))
 		if i.has("back"): Closed.area(p, h, Rect2i(x, z, w, BACK), {"door": [x + i.back[1], z + BACK, 0], "id": h + "_back", "t": i.back[0], "says": i.back[2], "c": i.trim})
 		p.door(x + mid, z + d, 0, {"id": h + "_door", "name": i.name, "c": i.trim})
+		p.put("hs_mat", x + mid + 0.5, z + d + 0.5, 0, {"c": i.trim}, {"free": true})
+		p.put("hs_lamp", x + mid + 1.28, z + d + 0.06, 0, {}, {"free": true})
+		p.ground(x + mid - 1, z + d, 3, 3, Places.WALK, 13)
 		p.window(x + 1, z + d, 0, 3)
 		p.window(x + 7, z + d, 0, 2)
 		p.window(x + w, z + 5, 1, 2)
@@ -79,6 +82,19 @@ static func build(p: Place, id: String, x: int, z: int) -> void:
 	var here: Dictionary = p.get_meta("services", {})
 	here[id] = Vector2i(x, z)
 	p.set_meta("services", here)
+
+
+## Four of them have more ground than a lot (Streets.GROUNDS): theirs is called something longer there. Whatever else stands on it is
+## put there by `yard`, in their own class.
+const GROUNDS := {"us": "used_cars", "cw": "car_wash", "st": "storage", "ra": "radio"}
+
+
+static func street(p: Place) -> void:
+	for id: String in GROUNDS:
+		if not Streets.out(GROUNDS[id]): continue
+		var r: Rect2i = Streets.GROUNDS[GROUNDS[id]][0]
+		all()[id].yard(p, r)
+		build(p, id, r.position.x + 1, r.end.y - (9 if info(id).has("yard") else 3 + int(size_of(id)[1])))
 
 
 static func place(key: String, p: Place) -> void:
@@ -260,7 +276,9 @@ static func robot(g: Game) -> void:
 		for t: String in g.place.things: # everything it's got can be walked to, unless it's behind the door that's always shut
 			if not t.begins_with("sv_"): continue
 			var at: Vector3 = g.place.things[t].at
-			if not Rect2(c.x - 1, c.y - 1, W + 2, D + 4).has_point(Vector2(at.x, at.z)): continue
+			var its := Rect2(c.x - 1, c.y - 1, W + 2, D + 4)
+			if main == "pudding" and g.place.key == "pudding" and GROUNDS.has(id): its = Rect2(Streets.GROUNDS[GROUNDS[id]][0])
+			if not its.has_point(Vector2(at.x, at.z)): continue
 			var way := g.place.path(g.norb.position, at)
 			if way.is_empty() or way[-1].distance_to(at) > float(g.place.things[t].reach) + 0.2: bad.call("he can't get to " + t)
 		for t: String in i.get("verbs", {}):

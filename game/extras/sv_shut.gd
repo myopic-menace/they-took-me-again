@@ -1,6 +1,6 @@
 class_name SvShut
 extends RefCounted
-## Three that never open, however he knocks: a row of storage units, the other barber, and WPUD's office downtown. The barber who does cut
+## Three that never open, however he knocks: a row of storage units, the other barber, and the station WPUD moved out of. The barber who does cut
 ## hair is Lyle, up the hill, and the station itself is on WPUD Hill. These are only for walking past.
 
 
@@ -13,6 +13,14 @@ class Storage:
 
 	static func inside(p: Place, x: int, z: int) -> void: p.put("bin", x + 10.6, z + 8.6)
 
+	## The other fourteen of them, and room to turn a van round.
+	static func yard(p: Place, r: Rect2i) -> void:
+		p.ground(r.position.x, r.end.y - 3, r.size.x, 3, Places.ROAD.lightened(0.08), 7)
+		p.ground(r.position.x + 11, r.position.y + 2, 4, r.size.y - 5, Places.ROAD.lightened(0.08), 7)
+		var at := Rect2i(r.position.x + 15, r.end.y - 11, 32, 8)
+		Closed.building(p, "sv_st_more", at, {"c": INFO.wall, "p": INFO.brick, "rc": INFO.roof, "roof": "flat"})
+		p.put("sv_units", at.position.x + 16.0, at.end.y + 0.07, 0, {"n": 14, "from": 4}, Services.u("sv_units", "Units 4 to 18", "Four to eighteen. There's no THIRTEEN. They've gone straight from twelve to fourteen, and there's a very thick WALL.", 2.2).merged({"free": true})).set_meta("wall", true)
+
 
 class Barber:
 	const INFO := {"name": "A Little Off The Top", "sign": "A LITTLE OFF THE TOP", "wide": 8.4, "px": 0.33, "never": true, "size": [10, 8], "wall": "b8c8d0", "trim": "a83a3a", "roof": "4a4a54", "windows": [[1, 8, 0, 3], [7, 8, 0, 2]],
@@ -24,9 +32,16 @@ class Barber:
 
 
 class Radio_:
-	const INFO := {"name": "WPUD, downtown", "sign": "WPUD DOWNTOWN", "wide": 6.4, "never": true, "size": [10, 8], "wall": "5a4a78", "trim": "3a2a6a", "ink": "ffe08a", "roof": "3a3450", "windows": [[1, 8, 0, 3]],
-		"doors": [[5, 8, 0, "sv_radoor", {"c": "3a2a6a", "name": "The door", "verb": "Knock", "says": ["Nobody. The whole station's up the hill. This is just where they keep the SIGN."], "answer": ["\"We're not in. Leave a message after the accordion.\"", "\"(Accordion.)\"", "\"(It's still the accordion.)\""], "who": "The Door"}]]}
+	const INFO := {"name": "The old WPUD", "sign": "WPUD", "wide": 3.4, "never": true, "size": [10, 8], "wall": "5a4a78", "trim": "3a2a6a", "ink": "ffe08a", "roof": "3a3450", "windows": [[1, 8, 0, 3]],
+		"doors": [[5, 8, 0, "sv_radoor", {"c": "3a2a6a", "name": "The door", "verb": "Knock", "says": ["Nobody. The whole station's up the hill. This is where they USED to be. They left the light on."], "answer": ["\"We're not in. Leave a message after the accordion.\"", "\"(Accordion.)\"", "\"(It's still the accordion.)\""], "who": "The Door"}]]}
 
 	static func inside(p: Place, x: int, z: int) -> void:
 		p.put("sv_onair", x + 7.6, z + 8.1, 0, {}, Services.u("sv_raair", "The light", "\"ON AIR.\" It's a shut office with a light on. So is most of the GOVERNMENT.", 1.6).merged({"free": true}))
 		p.put("sv_horn", x + 9.7, z + 8.5, 0, {}, Services.u("sv_rahorn", "A loudspeaker", "It plays the station out into the street, for anybody who's trying to get AWAY from it."))
+
+	## The old mast.
+	static func yard(p: Place, r: Rect2i) -> void:
+		p.ground(r.position.x + 12, r.position.y - 2, 2, r.size.y, Places.WALK, 13) # the road's behind it
+		p.ground(r.position.x + 5, r.end.y - 3, 9, 2, Places.WALK, 13)
+		p.put("sv_mast", r.position.x + 17.0, r.position.y + 4.0, 0, {}, Services.u("sv_mast", "The old mast", "They built a taller one on the hill and left this one here. Nobody's told IT. It's still pointing.", 2.4))
+		p.put("sv_dish", r.position.x + 14.5, r.end.y - 5.0, 0, {}, Services.u("sv_dish", "A dish", "It's full of leaves. If there was ever a message in there, it's COMPOST."))

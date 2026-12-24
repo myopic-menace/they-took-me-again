@@ -4,16 +4,16 @@ extends RefCounted
 ## Norb out for an afternoon at a time to somewhere that has a lot of paper. The last rule on the wall beats the ones before it.
 ## In the services' box: tm_sent (how many afternoons), tm_to (where the next one is).
 
-const INFO := {"name": "For Now", "sign": "FOR NOW", "wide": 4.6, "who": ["Enid", "Terry", "Tess", "Chet"], "hours": [8, 17, "\"NOTHING IS FOREVER. ASK ABOUT TUESDAYS.\""], "stands": [7.2, 2.4, 0],
+const INFO := {"name": "For Now", "sign": "FOR NOW", "wide": 4.6, "who": ["Muriel", "Terry", "Tess", "Chet"], "hours": [8, 17, "\"NOTHING IS FOREVER. ASK ABOUT TUESDAYS.\""], "stands": [7.2, 2.4, 0],
 	"wall": "9a94a8", "brick": 9, "trim": "5a4a8a", "floor": "7a7a8a", "floor_p": 4, "paint": "dcd8e4", "light": "eef0ff", "roof": "4a4858",
 	"shut": "Shut. The sign says \"BACK SOON\". It doesn't say WHO.", "poor": "You're $%d short. I think. It's my first day.",
 	"quiet": "There's nothing in the tray. Is there meant to be something in the tray? It's my first day.",
 	"verbs": {"sv_slips": "Take an afternoon's work", "sv_tmchairs": "Look at the chairs", "sv_tmplant": "Look at the plant", "sv_tmwall": "Employee of the month"}}
-const NAMES := {"Enid": "c8b8f0", "Terry": "c8b8f0", "Tess": "c8b8f0", "Chet": "c8b8f0"}
-const LOOKS := {"Enid": {"skin": "e8c0a8", "hair": "e0dcd8", "hair_style": "bun", "top": "8a6aa8", "legs": "4a4450", "glasses": "8a3a5a", "tall": 0.9}, "Terry": {"skin": "a87450", "hair": "2a2220", "hair_style": "short", "beard": "tache", "top": "e8e8ec", "tie": "5a4a8a", "legs": "3a3a48", "tall": 1.03},
+const NAMES := {"Muriel": "c8b8f0", "Terry": "c8b8f0", "Tess": "c8b8f0", "Chet": "c8b8f0"}
+const LOOKS := {"Muriel": {"skin": "e8c0a8", "hair": "e0dcd8", "hair_style": "bun", "top": "8a6aa8", "legs": "4a4450", "glasses": "8a3a5a", "tall": 0.9}, "Terry": {"skin": "a87450", "hair": "2a2220", "hair_style": "short", "beard": "tache", "top": "e8e8ec", "tie": "5a4a8a", "legs": "3a3a48", "tall": 1.03},
 	"Tess": {"skin": "e4b090", "hair": "e0b850", "hair_style": "long", "top": "5a8ab0", "legs": "3a3a48", "tall": 0.99}, "Chet": {"skin": "d8a888", "hair": "8a5a3a", "hair_style": "spike", "top": "c8b8a0", "tie": "a83a3a", "legs": "5a5048", "belly": 0.5, "tall": 0.97}}
 const NEWS := {"sv_tm": {"when": ["card", 16], "in": "pudding", "thing": "sv_tm_door", "say": ["A temp agency", "For Now. It's a job, but only for an AFTERNOON. That's the right amount of job."], "c": "c8b8f0"}}
-const FACTS := ["Somebody invented the paper clip, and everybody else just went ALONG with it.", ["@Enid", "It's her first day. She was very good at it."], ["@Terry", "It's his first day. The mug says \"TERRY\". So does the one under it. How many Terrys have there BEEN?"], ["@Tess", "It's her first day. She found the light switch. She's MANAGEMENT material."], ["@Chet", "It's his first day. He asked me where the bathroom was. I KNEW. That's power."]]
+const FACTS := ["Somebody invented the paper clip, and everybody else just went ALONG with it.", ["@Muriel", "It's her first day. She was very good at it."], ["@Terry", "It's his first day. The mug says \"TERRY\". So does the one under it. How many Terrys have there BEEN?"], ["@Tess", "It's her first day. She found the light switch. She's MANAGEMENT material."], ["@Chet", "It's his first day. He asked me where the bathroom was. I KNEW. That's power."]]
 const HELLO := [["*", "Hello! Welcome to For Now. It's my first day."], ["Norb", "Who was here YESTERDAY?"], ["*", "I don't know. They left a note. It says, \"Good luck. It was my first day.\""], ["Norb", "...So who RUNS it?"], ["*", "I think it's a temp."],
 	["*", "Would you like some work? It's only an afternoon. Somebody's got paper, and the paper's in the wrong trays."], ["Norb", "I don't have a job. On PRINCIPLE."], ["*", "It's not a job. It says here it's an \"assignment\"."], ["Norb", "...Go ON."]]
 const TALK := [

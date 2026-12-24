@@ -215,6 +215,17 @@ class Cars:
 		p.put("sv_deal", x + 4.1, z + 7.3, 0, {}, Services.u("sv_deal", "Today's special"))
 		p.put("tube_man", x + 0.6, z + 6.6, 0, {"c": "e84a7a"}, Services.u("sv_wavy", "A man made of air"))
 
+	## The rest of the lot, when there's room for one: what nobody's bought.
+	static func yard(p: Place, r: Rect2i) -> void:
+		p.ground(r.position.x, r.position.y, r.size.x, r.size.y, Places.ROAD.lightened(0.06), 7)
+		for q: Array in [[8.4, 3.0, 5, 3], [14.0, r.size.y - 4.6, 3, 0]]:
+			var at := Vector3(r.position.x + q[0], 0, r.position.y + q[1])
+			p.put("sv_unsold", at.x, at.z, 0, {"n": q[2], "from": q[3]}, {"free": true})
+			for i: int in q[2]: p.block(at + Vector3(i * 3.0, 0, 0), Vector3(1.8, 1.4, 4.0))
+		p.put("sv_bunting", r.position.x + 13.0, r.end.y - 7.8, 0, {}, {"free": true})
+		p.put("sv_bunting", r.position.x + 18.2, r.end.y - 7.8, 0, {}, {"free": true})
+		p.put("sv_price", r.position.x + 17.0, r.end.y - 1.8, 0, {"t": "NO\nREFUNDS.\nNO FUNDS"}, {"free": true})
+
 	static func uses(s: Story, id: String) -> bool:
 		match id:
 			"sv_deal": await deal(s)
@@ -280,6 +291,11 @@ class Wash:
 		p.put("sv_onfoot", x + 3.7, z + 6.0, 0, {}, Services.u("sv_onfoot", "The price list"))
 		p.put("sv_vac", x + 9.6, z + 7.0, 0, {}, Services.u("sv_vac", "A vacuum"))
 		p.put("sv_pines", x + 6.5, z + 5.7, 0, {}, Services.u("sv_pines", "Paper trees"))
+
+	static func yard(p: Place, r: Rect2i) -> void:
+		p.ground(r.position.x, r.end.y - 10, r.size.x, 10, Places.ROAD.lightened(0.1), 7)
+		p.put("sv_unsold", r.position.x + 3.0, r.position.y + 4.6, 0, {"n": 1, "from": 6}, {"free": true}) # it's been waiting to go in for some time
+		p.block(Vector3(r.position.x + 3.0, 0, r.position.y + 4.6), Vector3(1.8, 1.4, 4.0))
 
 	static func uses(s: Story, id: String) -> bool:
 		var g := s.g
