@@ -309,6 +309,12 @@ func _sandbox() -> void:
 	await _snap("sb_stay", 0.6)
 	Sandbox.box()["pages"] = [[1, "MAN STAYS IN"], [2, "HAT SEEN IN DRAWER"], [3, "SIX CHAIRS, AND A BETTER CHAIR TO REMAIN"]]
 	await _page(Sandbox.Papers.new(), "sb_papers")
+	Sandbox.box()["week"] = {}
+	Sandbox.box()["good"] = 5
+	for k: String in ["n_drawers", "n_odd", "n_caught"]: Sandbox.box()[k] = 14 if k == "n_drawers" else 1
+	Astir.nudge("Wanda", 2)
+	Astir.nudge(Astir.FOLK[3], -2)
+	await _page(Sandbox.Week.new({}), "sb_week")
 	Sandbox.news(6, "HAT SEEN IN DRAWER", "Wanda has bought a padlock.", "A man in a hat was found going through the furniture at Wanda's on Tuesday. He said he was tidying. Nothing is missing, except one thing, and it has been described as \"not much of a loss\".")
 	Sandbox.news(8, "SLAB ARRIVES, SAYS NOTHING, LEAVES", "\"Touch it,\" says man in hat", "A tall black slab turned up on Tuesday. A man in a hat was seen to touch it. By the time this newspaper arrived there was nothing there but Wanda, who had seen the whole thing and had views.")
 	Sandbox._write()

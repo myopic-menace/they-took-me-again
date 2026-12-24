@@ -200,6 +200,7 @@ static func new_day(s: Story) -> void:
 	# and what he'd like to do about it all
 	b["was"] = {}
 	for k: String in ["drawers", "traces", "secrets", "petty", "odd", "hats", "help", "rows", "page", "facts", "finds", "chore", "cash", "jobs", "behind", "photos", "kept", "filed", "books"]: b.was[k] = stat(k)
+	if not b.has("week"): b["week"] = b.was.merged({"good": num("good"), "caught": num("n_caught"), "stay": b.get("stay", []).size()})
 	b["want"] = _plans(r) if b.get("plans", true) else []
 	Saves.scored("sandbox", num("day"))
 	G.save()
@@ -591,6 +592,9 @@ static func end_day(s: Story, dropped: bool) -> void:
 	b.get_or_add("pages", []).append([num("day"), page[0][1]])
 	while b.pages.size() > 40: b.pages.pop_front()
 	await g.play(Front.new({"page": page, "day": num("day"), "want": b.want.duplicate(true)}))
+	if num("day") % 7 == 0:
+		await g.play(Week.new({}))
+		_week_done(g)
 	new_day(s)
 	b["news"] = []
 	g.place.enter(g.place.spots["room"])
@@ -706,6 +710,70 @@ class Front extends Mini:
 		draw_multiline_string(Kit.post, at + Vector2(0, 47), words, HORIZONTAL_ALIGNMENT_LEFT, w, 19, 4, ink)
 
 
+# ================================================================ every seven days
+## [what was counted, the words for one, the words for more]
+const COUNTED := [["drawers", "drawer gone through", "drawers gone through"], ["odd", "strange thing, looked into", "strange things, looked into"], ["petty", "very small crime, solved", "very small crimes, solved"], ["help", "thing caught, or put out", "things caught, or put out"],
+	["secrets", "secret, found out", "secrets, found out"], ["rows", "falling out, mended", "fallings out, mended"], ["facts", "thing explained", "things explained"], ["hats", "hat", "hats"], ["jobs", "job of work. An odd one", "jobs of work. Odd ones"], ["books", "purchase, from a truck", "purchases, from a truck"], ["chore", "chore. His mother cried", "chores. His mother cried"], ["stay", "landmark", "landmarks"], ["caught", "time he was found in a drawer", "times he was found in a drawer"]]
+const OPINIONS := {-3: "has moved a wardrobe against the door", -2: "crosses the road", -1: "sighs first", 1: "waves back", 2: "saves him the good chair", 3: "would hide him in the attic"}
+## And when they haven't made up their minds.
+const UNSURE := {"Mrs. Hendershot": "has it all written down", "Sheriff Buckley": "has seen worse, and arrested it", "Ms. Quill": "is waiting for a book back", "Kiran": "wants to see where this goes", "Wanda": "just tops him up", "Dot": "says he owes her for a map", "Mom": "is his mother, and that's that"}
+## What the town makes of a week of him, going by how many good days there were.
+const VERDICTS := [["\"HE WAS ABOUT\"", "He was there. We all saw him there."], ["\"NO WORSE\"", "A fair week. Nothing's on fire that wasn't."], ["\"A CREDIT TO HIS STREET\"", "It's only a short street. But still."], ["MAN OF THE WEEK", "There's no trophy. He's asked twice."]]
+
+
+static func by_week(k: String) -> int:
+	var now_: int = {"caught": num("n_caught"), "stay": (box().get("stay", []) as Array).size(), "good": num("good")}.get(k, 0) if k in ["caught", "stay", "good"] else stat(k)
+	return maxi(0, now_ - int(box().get("week", {}).get(k, 0)))
+
+
+static func verdict() -> int: return [0, 1, 1, 2, 2, 3, 3, 3][mini(by_week("good"), 7)]
+
+
+static func _week_done(g: Game) -> void:
+	var v := verdict()
+	if v > 0:
+		G.points += v
+		g.ui.toast("+%d Good Boy Point%s" % [v, "" if v == 1 else "s"], "For the week. Mom's read the supplement. She's LAMINATED it.", UI.AMBER)
+	box().erase("week")
+
+
+class Week extends Front:
+	## The supplement: a week of him, in numbers, and what everybody makes of it.
+	func _draw() -> void:
+		var ink := Color("241f1a")
+		draw_rect(Rect2(Vector2.ZERO, size), Color(0, 0, 0, 0.85))
+		var r := Rect2(size / 2 - Vector2(440, 364), Vector2(880, 690))
+		draw_rect(Rect2(r.position + Vector2(8, 10), r.size), Color(0, 0, 0, 0.45))
+		draw_rect(r, Color("e8d9b8"))
+		var p := r.position + Vector2(28, 0)
+		var w := r.size.x - 56
+		draw_string(Kit.black, p + Vector2(0, 52), "The Pudding Post: The Week", HORIZONTAL_ALIGNMENT_CENTER, w, 46, ink)
+		draw_line(p + Vector2(0, 66), p + Vector2(w, 66), ink, 3)
+		var v: Array = Sandbox.VERDICTS[Sandbox.verdict()]
+		draw_string(Kit.post_bold, p + Vector2(0, 122), v[0], HORIZONTAL_ALIGNMENT_CENTER, w, 52, ink)
+		draw_string(Kit.post_italic, p + Vector2(0, 152), v[1], HORIZONTAL_ALIGNMENT_CENTER, w, 24, ink)
+		draw_line(p + Vector2(0, 168), p + Vector2(w, 168), ink, 1)
+		var half := (w - 28) / 2
+		draw_string(Kit.post_bold, p + Vector2(0, 200), "IN NUMBERS", HORIZONTAL_ALIGNMENT_LEFT, half, 24, ink)
+		var y := 236.0
+		var l: Array = Sandbox.COUNTED.filter(func(q: Array) -> bool: return Sandbox.by_week(q[0]) > 0)
+		for q: Array in l:
+			var n := Sandbox.by_week(q[0])
+			draw_string(Kit.post_bold, p + Vector2(0, y), str(n), HORIZONTAL_ALIGNMENT_RIGHT, 52, 27, ink)
+			draw_string(Kit.post, p + Vector2(66, y), q[1] if n == 1 else q[2], HORIZONTAL_ALIGNMENT_LEFT, half - 66, 21, ink)
+			y += 33
+		if l.is_empty(): draw_multiline_string(Kit.post, p + Vector2(0, y), "None. He didn't do a thing. It was a very good thing not to do, and he did it for seven days.", HORIZONTAL_ALIGNMENT_LEFT, half, 21, 6, ink)
+		var x := p + Vector2(half + 28, 0)
+		draw_line(x + Vector2(-14, 182), x + Vector2(-14, 660), ink, 1)
+		draw_string(Kit.post_bold, x + Vector2(0, 200), "WHAT PEOPLE SAY", HORIZONTAL_ALIGNMENT_LEFT, half, 24, ink)
+		y = 236.0
+		for who: String in Astir.FOLK:
+			draw_string(Kit.post_bold, x + Vector2(0, y), who, HORIZONTAL_ALIGNMENT_LEFT, half, 21, ink)
+			draw_string(Kit.post_italic, x + Vector2(0, y + 21), Sandbox.OPINIONS.get(Astir.likes(who), Sandbox.UNSURE.get(who, "has seen worse")), HORIZONTAL_ALIGNMENT_LEFT, half, 20, ink)
+			y += 50
+		middle(Vector2(size.x / 2, r.end.y + 32), "%s: another week" % Controls.key("use"), 21, UI.TEXT)
+
+
 # ================================================================ under the bed
 class Papers extends Mini:
 	## Everything that's been on the front, newest first.
@@ -749,7 +817,7 @@ class Papers extends Mini:
 
 static func robot(g: Game) -> void:
 	for lv: Array in [[2, 2, 2], [4, 4, 4], [0, 0, 0]]:
-		await _live(g, {"strange": lv[0], "nosy": lv[1], "unlucky": lv[2], "long": 1, "plans": true, "town": 100 + lv[0]}, 5)
+		await _live(g, {"strange": lv[0], "nosy": lv[1], "unlucky": lv[2], "long": 1, "plans": true, "town": 100 + lv[0]}, 8 if lv[0] == 2 else 4)
 	# every strange thing, and every way with it
 	var s := g.story
 	for it: Array in Odd.LIST:
