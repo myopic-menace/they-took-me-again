@@ -585,9 +585,18 @@ func go(which: String, spot: Variant, turn := 45.0, quick := false) -> void:
 	stage.want_zoom = _closeness()
 	stage.zoom = stage.want_zoom
 	stage.light(hour)
-	Sound.music(place.tune if which not in ["pudding", "up_town"] or hour < 19.5 and hour > 6 else "night")
+	Sound.music(tune())
 	route = PackedVector3Array()
 	near = ""
+
+
+## What's playing here at this hour.
+func tune() -> String: return place.tune if place.key not in ["pudding", "up_town"] or hour < 19.5 and hour > 6 else "night"
+
+
+## It's got dark, or light, while he was out in it.
+func retune() -> void:
+	if place and Sound._playing in [place.tune, "night"]: Sound.music(tune())
 
 
 ## What he walks on, by the pattern it's drawn with. Anything else is hard.
@@ -681,6 +690,7 @@ func wait(s: float) -> void:
 
 
 func say(who: String, text: String, alias := "") -> void:
+	text = Hours.fit(text)
 	ui.say(who, text, alias)
 	Dossier.heard(who)
 	ui.face.material = stage.faces if stage.ink > 0.0 else null
@@ -926,6 +936,7 @@ func _errand() -> String:
 
 
 func bark(text: String, who: Node3D = null) -> void:
+	text = Hours.fit(text)
 	var p := who if who else norb
 	if p == null:
 		return

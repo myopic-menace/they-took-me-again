@@ -52,7 +52,7 @@ const NEIGHBORS := {
 		["Somebody returned a cookbook. There's a pancake at page forty.", ">As a BOOKMARK?", "It was still warm, Norbert."],
 		["You're whispering.", ">I thought I was SUPPOSED to.", "You are. I'm writing down the date."],
 		["A man asked me for the big red book. That's all he knew. Big, and red.", ">Did you find it?", "It was small and green. He cried."],
-		["#night", "We've been closed for hours.", ">Your light's on.", "I'm reading. It's the only time nobody asks me if I've read anything good."],
+		["#night", "We've been closed for hours.", ">Then what are you guarding?", "Nothing. I'm off duty. It's the only time nobody asks me if I've read anything good."],
 		["#rain", "If that hat drips on the periodicals, Norbert, I'll hang YOU up to dry."],
 		["Somebody's been writing \"NO HE DIDN'T\" in the margins of the autobiographies.", ">...He DIDN'T, though.", "I know your handwriting. It leans."],
 		["I've alphabetized the alphabet books. It didn't take long."],

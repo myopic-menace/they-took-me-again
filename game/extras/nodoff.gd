@@ -126,7 +126,7 @@ static func over(g: Game) -> void:
 		for i in Decaf.POTS.size(): was.at.remove("dc_pot%d" % i)
 	var s: Story = was.s
 	if s.now.has("among"): s.now = was.was # unless the story's gone on without them
-	if g.playing and g.place == was.at: Sound.music(g.place.tune if g.hour < 19.5 and g.hour > 6 else "night")
+	if g.playing and g.place == was.at: Sound.music(g.tune())
 
 
 ## They got him. It's not the end of the world. It's a nap.

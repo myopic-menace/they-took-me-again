@@ -86,7 +86,7 @@ const TALK := {
 		[["Lyle", "The Sheriff has a trim. Gus has a trim. Your mother has a set, every Friday, and she talks about you the whole time."], ["Norb", "What does she SAY?"], ["Lyle", "That's between a woman and her barber."], ["Norb", "...Is it BAD?"], ["Lyle", "Takes me two hours to do forty minutes of hair. What do you think?"]],
 		[["Norb", "How much to NOT cut it?"], ["Lyle", "Four dollars."], ["Norb", "That's the same as cutting it."], ["Lyle", "It's a lot harder."]]],
 	"Marlene": [
-		[["Marlene", "Good morning, and welcome to First Pudding Savings. Name?"], ["Norb", "I can't tell you that."], ["Marlene", "One dollar and twelve cents, Mr. Plunkett."], ["Norb", "...How did you KNOW?"], ["Marlene", "There's only the one account."]],
+		[["Marlene", "Good {part}, and welcome to First Pudding Savings. Name?"], ["Norb", "I can't tell you that."], ["Marlene", "One dollar and twelve cents, Mr. Plunkett."], ["Norb", "...How did you KNOW?"], ["Marlene", "There's only the one account."]],
 		[["Norb", "Where do you keep the MONEY?"], ["Marlene", "What money?"], ["Norb", "MY money!"], ["Marlene", "It's in my purse, dear. I know which one's yours. It's got a sticker on it."]],
 		[["Marlene", "You've earned some interest."], ["Norb", "HOW much?"], ["Marlene", "I don't mean the money. I've been wondering how you are."]],
 		[["Marlene", "We were robbed once. 1974. He got as far as the vault."], ["Norb", "And then?"], ["Marlene", "He walked into the wall. I put ice on it. He opened an account."], ["Norb", "I thought there was only ONE account."], ["Marlene", "He closed it. He got the ice."]]],
@@ -149,7 +149,7 @@ const MESSAGES := [
 	["Brad", "Bro. It's Brad. If you hear a noise, that's not me. I'm not scared. I'm just calling to check YOU'RE not scared. Bro? ...Bro?"],
 	["Gus", "...Yep."],
 	["Odell", "Welcome to Oodlemart! ...Sorry, son. Habit. It's Odell. There's a cart in the pond."],
-	["Marlene", "Good morning, this is First Pudding Savings. Your balance is one dollar and twelve cents. I'm just calling everybody. That's everybody."],
+	["Marlene", "Good {part}, this is First Pudding Savings. Your balance is one dollar and twelve cents. I'm just calling everybody. That's everybody."],
 	["Gladys", "This is the FIRE DEPARTMENT. There's no fire. I'm testing the LINE. ...If there WAS a fire, this is how I'd sound. FIRE!! ...See? Anyway."],
 	["Somebody At The Door", "This is The Last Inn. We could hear you snoring last night. You were in your own bed. It's four miles."],
 	["Mom", "It's Mom again, hon. I've made too much meatloaf. I've made the right amount of meatloaf. I've made meatloaf. Come up."],

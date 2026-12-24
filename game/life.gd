@@ -3,15 +3,16 @@ extends Node
 ## Everyone who is only passing: walkers with a running joke each, traffic, birds, a goose, and the things that happen when nobody else is looking.
 
 ## who: where, how fast, from which chapter, and what they are like. "goes" are points to wander between, and the place's own list is used without it.
+## "out": from when till when they're about, once the day goes round (Hours.whole()). Anybody without it never goes home.
 const WHO := {
-	"Jogging Man": {"in": "pudding", "speed": 3.1},
-	"Lady With A Leash": {"in": "pudding", "speed": 1.1, "with": "leash"},
-	"Paperboy": {"in": "pudding", "speed": 1.6, "day": true},
-	"Some Kid": {"in": "pudding", "speed": 2.0, "day": true, "follows": true},
-	"One Peterson": {"in": "pudding", "speed": 1.4, "goes": [[62, 37.2], [84, 43.6], [98, 37.2]]},
-	"The Other Peterson": {"in": "pudding", "speed": 1.4, "goes": [[6, 43.6], [30, 64.8], [44, 37.2]]},
-	"Man With A Ladder": {"in": "pudding", "speed": 1.3, "day": true, "with": "ladder", "goes": [[70, 64.8], [104, 64.8]]},
-	"Town Mime": {"in": "pudding", "speed": 0.9, "goes": [[92, 35.6], [101, 36.0], [96, 43.6]]},
+	"Jogging Man": {"in": "pudding", "out": [5, 22], "speed": 3.1},
+	"Lady With A Leash": {"in": "pudding", "out": [6.5, 22.5], "speed": 1.1, "with": "leash"},
+	"Paperboy": {"in": "pudding", "out": [5.5, 19], "speed": 1.6, "day": true},
+	"Some Kid": {"in": "pudding", "out": [7.5, 20.5], "speed": 2.0, "day": true, "follows": true},
+	"One Peterson": {"in": "pudding", "out": [7, 22], "speed": 1.4, "goes": [[62, 37.2], [84, 43.6], [98, 37.2]]},
+	"The Other Peterson": {"in": "pudding", "out": [7, 22], "speed": 1.4, "goes": [[6, 43.6], [30, 64.8], [44, 37.2]]},
+	"Man With A Ladder": {"in": "pudding", "out": [8, 19], "speed": 1.3, "day": true, "with": "ladder", "goes": [[70, 64.8], [104, 64.8]]},
+	"Town Mime": {"in": "pudding", "out": [9, 23], "speed": 0.9, "goes": [[92, 35.6], [101, 36.0], [96, 43.6]]},
 	"Big Lorraine": {"in": "east", "speed": 1.3},
 	"Hitchhiker": {"in": "east", "speed": 0.0, "at": [33.0, 28.9], "turn": 0, "pose": "point"},
 	"Bev": {"in": "mall", "speed": 2.4},
@@ -143,8 +144,8 @@ const PASSING := {
 	"Lady With A Leash": ["Duchess, heel.", "Don't jump up, Duchess. He's shy.", "She only does that to people she respects.", "Duchess, leave the man's coat ALONE.", "We're not talking today, Duchess and I."],
 	"Paperboy": ["Extra! Extra! Not much!", "Mind your windows!", "Read all about it! There's two lines!", "Extra! Weather same as yesterday!", "Man buys bread! More on page nine!"],
 	"Some Kid": ["Why?", "But WHY, though?", "What's that? What's THAT?", "Where are we going?", "Is that a real hat?", "Are you somebody's dad?", "I can count to a hundred. Do you want to hear it?"],
-	"One Peterson": ["Morning.", "Have you seen my brother?", "I'm the other one. No. He is.", "He's got my umbrella."],
-	"The Other Peterson": ["Morning.", "You've met my brother.", "I was just looking for me.", "Did he say anything about an umbrella?"],
+	"One Peterson": ["{Part}.", "Have you seen my brother?", "I'm the other one. No. He is.", "He's got my umbrella."],
+	"The Other Peterson": ["{Part}.", "You've met my brother.", "I was just looking for me.", "Did he say anything about an umbrella?"],
 	"Man With A Ladder": ["Mind your head.", "Ladder coming through.", "It isn't for anything. People always ask.", "Big turn! Everybody DOWN!"],
 	"Big Lorraine": ["Ten four, hat.", "Eleven gears. I use six."],
 	"Bev": ["Nine hundred and one!", "Swing those arms, Lorna!"],
@@ -207,6 +208,7 @@ var cars: Array = []
 var beasts: Array = []
 var next := 75.0
 var frozen := 0.0
+var _shift := 0.0
 var going := false # something odd is happening
 var _bits: Array = [] # what it left lying about
 
@@ -234,23 +236,14 @@ func fill() -> void:
 	var night: bool = g._light_to > 20.5 or g._light_to < 6.0
 	for who: String in WHO:
 		var w: Dictionary = WHO[who]
-		if w.in != place.key or (night and w.get("day", false)):
+		if w.in != place.key or (night and w.get("day", false)) or not _about(who):
 			continue
 		var at := Vector3(w.at[0], 0, w.at[1]) if w.has("at") else _stop(who)
-		at = were.get(who, place.nearest_free(at))
-		var p := place.person(who, at.x, at.z, w.get("turn", randf() * 360.0), w.get("pose", "stand"))
-		if who == "Some Kid" and int(G.looked.get("w_" + who, 0)) >= 4:
-			var l: Dictionary = Cast.look(who).duplicate()
-			l.hat = "fedora"
-			p.wear(l)
-		if w.has("with"):
-			_carry(p, w.with)
-		crew.append({"p": p, "who": who, "w": w, "path": PackedVector3Array(), "wait": randf() * 6.0, "said": randf() * 10.0, "with": 0.0, "last": at})
+		_join(who, were.get(who, place.nearest_free(at)))
 	if same:
 		return
 	for b: Array in BEASTS.get(place.key, []):
-		if b[0] == "raccoon" and not night and place.key == "pudding":
-			continue
+		if not _up(b[0], night): continue
 		for i in b[1]:
 			var at := place.nearest_free(Vector3(b[2] + randf_range(-b[4], b[4]), 0, b[3] + randf_range(-b[4], b[4])))
 			if place.room_of(at) < 0 or not place.sky:
@@ -258,6 +251,55 @@ func fill() -> void:
 	if ROADS.has(place.key):
 		for r: Array in ROADS[place.key]:
 			cars.append({"n": null, "r": r, "t": randf_range(2.0, 25.0), "v": 0.0, "honk": 0.0})
+
+
+func _join(who: String, at: Vector3) -> void:
+	var w: Dictionary = WHO[who]
+	var p := place.person(who, at.x, at.z, w.get("turn", randf() * 360.0), w.get("pose", "stand"))
+	if who == "Some Kid" and int(G.looked.get("w_" + who, 0)) >= 4:
+		var l: Dictionary = Cast.look(who).duplicate()
+		l.hat = "fedora"
+		p.wear(l)
+	if w.has("with"):
+		_carry(p, w.with)
+	crew.append({"p": p, "who": who, "w": w, "path": PackedVector3Array(), "wait": randf() * 6.0, "said": randf() * 10.0, "with": 0.0, "last": at})
+
+
+## Whether somebody's out at this hour, or he needs them to be.
+func _about(who: String) -> bool:
+	var q: Array = WHO[who].get("out", [])
+	return q.is_empty() or not Hours.whole() or WeeHours.between(q[0], q[1]) or WeeHours.needed(g, who)
+
+
+## Which animals are awake.
+func _up(kind: String, night: bool) -> bool:
+	if place.key not in ["pudding", "up_town"]: return true
+	if kind == "raccoon": return night or place.key == "up_town" and not Hours.whole()
+	return kind not in ["bird", "squirrel"] or not night or not Hours.whole()
+
+
+## The street changes over as it gets late, or early. Nobody comes or goes where he can see it.
+func _change_over() -> void:
+	if g.robot or not Hours.going(g) or not Hours.whole(): return
+	var me := g.norb.position
+	for c: Dictionary in crew.duplicate():
+		if _about(c.who) or not is_instance_valid(c.p) or c.p.position.distance_to(me) < 15.0 or place.seen(c.p.position): continue
+		crew.erase(c)
+		place.drop(c.who)
+	for who: String in WHO:
+		if WHO[who].in != place.key or place.folk.has(who) or not _about(who): continue
+		var at := place.nearest_free(_stop(who))
+		if at.distance_to(me) > 15.0 and not place.seen(at): _join(who, at)
+	var night := Hours.dark(g.hour)
+	for b: Dictionary in beasts.duplicate():
+		if _up(b.kind, night) or is_instance_valid(b.n) and (b.n.position.distance_to(me) < 15.0 or place.seen(b.n.position)): continue
+		beasts.erase(b)
+		if is_instance_valid(b.n): b.n.queue_free()
+	for b: Array in BEASTS.get(place.key, []):
+		if not _up(b[0], night) or beasts.any(func(q: Dictionary) -> bool: return q.kind == b[0] and Vector2(q.home.x - b[2], q.home.z - b[3]).length() < b[4] * 1.5): continue
+		for i in b[1]:
+			var at := place.nearest_free(Vector3(b[2] + randf_range(-b[4], b[4]), 0, b[3] + randf_range(-b[4], b[4])))
+			if place.room_of(at) < 0 and at.distance_to(me) > 15.0 and not place.seen(at): beasts.append(_beast(b[0], at))
 
 
 func _stop(who: String) -> Vector3:
@@ -337,6 +379,10 @@ func tick(dt: float) -> void:
 			_live(b, dt, me)
 	if g.busy > 0 or g.robot or going or not g.guards.is_empty() or g.story.now.has("tick"):
 		return
+	_shift -= dt
+	if _shift <= 0.0:
+		_shift = 1.5
+		_change_over()
 	next -= dt
 	if next <= 0.0 and (place.inside < 0 or not place.sky):
 		var l := ODD.filter(func(o: Array) -> bool: return place.key in o[3] and not G.looked.has("odd_" + o[0]) and (o[0] != "lamps" or g.hour > 20.0 or g.hour < 5.5))
@@ -352,7 +398,7 @@ func _walk(c: Dictionary, dt: float, me: Vector3) -> void:
 	if g.busy > 0 and far < 2.4:
 		p.speed = 0.0
 		return
-	if far < 3.2 and c.said <= 0.0 and g.busy == 0 and PASSING.has(c.who) and not g.robot and g.guards.is_empty() and g.norb.talking <= 0.0:
+	if far < 3.2 and c.said <= 0.0 and g.busy == 0 and PASSING.has(c.who) and not g.robot and g.guards.is_empty() and g.norb.talking <= 0.0 and place.clear(p.position, me): # and not through a wall
 		c.said = randf_range(14.0, 30.0)
 		var l: Array = PASSING[c.who]
 		var t: String = Fresh.of(l)
@@ -364,6 +410,11 @@ func _walk(c: Dictionary, dt: float, me: Vector3) -> void:
 			p.face_to(me)
 		return
 	c.with = maxf(0.0, c.with - dt)
+	if c.with > 0.0 and place.sky and place.inside >= 0: # it's rude to follow somebody indoors. He waits for a bit, and then he's bored
+		c.path = PackedVector3Array()
+		p.speed = 0.0
+		if far < 8.0: p.face_to(me)
+		return
 	if c.with > 0.0: # after him, asking
 		if far > 1.7 and far < 12.0:
 			c.wait -= dt
@@ -407,6 +458,15 @@ func _shut(z: float) -> bool:
 	return false
 
 
+func _headlights(n: Node3D) -> void:
+	var m := Kit.Mesher.new()
+	for x: float in [-0.62, 0.62]:
+		m.box(Vector3(x, 0.64, 2.07), Vector3(0.34, 0.16, 0.02), Color("fff2c8"), 0, 3.0)
+		m.box(Vector3(x * 1.06, 0.66, -2.07), Vector3(0.28, 0.16, 0.02), Color("e83a2a"), 0, 1.6)
+	n.add_child(Kit.show(m.done()))
+	n.add_child(Kit.lamp(Vector3(0, 0.9, 4.2), Color("ffedc0"), 1.6, 6.5))
+
+
 func _drive(c: Dictionary, dt: float, me: Vector3) -> void:
 	var way: float = c.r[1]
 	if c.n == null:
@@ -424,6 +484,7 @@ func _drive(c: Dictionary, dt: float, me: Vector3) -> void:
 			c.n.position = Vector3(x0, 0, c.r[0])
 			c.n.rotation.y = PI / 2 * way
 			c.v = 5.0
+			if Hours.dark(g.hour): _headlights(c.n)
 		return
 	var n: Node3D = c.n
 	var want: float = c.get("top", 6.0)
