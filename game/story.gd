@@ -265,7 +265,19 @@ func _next() -> void:
 	_enter()
 
 
+var _doing := "" # what he's in the middle of
+
+## The same thing twice at once would tell the same scene twice, one on top of the other. There's a moment, between two bits
+## of a scene, when he's free to press the button again.
 func use(id: String) -> void:
+	var it := str(now.get("id", "")) + " " + id
+	if it == _doing and Engine.get_process_frames() - g.free_at < 150: return
+	_doing = it
+	await _use(id)
+	if _doing == it: _doing = ""
+
+
+func _use(id: String) -> void:
 	if Dreams.on != "":
 		await Dreams.use(self, id)
 		return
