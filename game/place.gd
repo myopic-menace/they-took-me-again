@@ -24,6 +24,7 @@ var room_at := PackedInt32Array()
 var edges := {} # Vector3i(x, z, dir): dir 0 lies along x on the north side of the tile, 1 along z on its west side
 var houses := {}
 var blocks := {} # tile -> [Rect2]
+var _held := {} # and the other way about: a node's id -> the tiles it's in
 var things := {} # id -> Dictionary(node, at, name, reach, look)
 var folk := {} # name -> Person
 var spots := {} # name -> Vector3
@@ -147,14 +148,14 @@ func unlock(id: String) -> void:
 	for dd in doors:
 		if dd.id == id and dd.lock != "":
 			dd.lock = ""
-			_mark_paths()
+			_mark_paths(Rect2i(dd.edge.x - 1, dd.edge.y - 1, 3, 3))
 
 
 func lock(id: String, why: String) -> void:
 	for dd in doors:
 		if dd.id == id:
 			dd.lock = why
-			_mark_paths()
+			_mark_paths(Rect2i(dd.edge.x - 1, dd.edge.y - 1, 3, 3))
 
 
 # ---------------------------------------------------------------- props and people
@@ -209,6 +210,7 @@ func block(at: Vector3, s: Vector3, turn := 0.0, owner_: Node = null) -> void:
 			if not blocks.has(t):
 				blocks[t] = []
 			blocks[t].append([r, owner_])
+			if owner_ != null: _held.get_or_add(owner_.get_instance_id(), []).append(t)
 
 
 ## Takes a prop away, and whatever it blocked with it.
@@ -222,10 +224,14 @@ func remove(id: String) -> void:
 
 
 func unblock(n: Node) -> void:
-	for t: Vector2i in blocks:
-		blocks[t] = blocks[t].filter(func(b: Array) -> bool: return b[1] != n)
-	if grid.region.size.x > 0:
-		_mark_paths()
+	var tiles: Array = _held.get(n.get_instance_id(), []) if n != null else []
+	if tiles.is_empty(): return
+	_held.erase(n.get_instance_id())
+	var over := Rect2i(tiles[0], Vector2i.ONE)
+	for t: Vector2i in tiles:
+		blocks[t] = blocks[t].filter(func(b: Array) -> bool: return not is_same(b[1], n))
+		over = over.merge(Rect2i(t, Vector2i.ONE))
+	if grid.region.size.x > 0: _mark_paths(over.grow(1))
 
 
 func person(who: String, x: float, z: float, turn := 0.0, pose := "stand", name_ := "") -> Person:
@@ -268,8 +274,11 @@ func finish() -> void:
 	_make_ground()
 	if sky and key != "quest": # that one's on a table
 		_make_beyond()
+	var walls := {} # each house's own
+	for k: Vector3i in edges:
+		if edges[k].kind != "dark": walls.get_or_add(edges[k].house, []).append(k)
 	for id: String in houses:
-		_make_house(id)
+		_make_house(id, walls.get(id, []))
 	for k: Vector3i in edges:
 		var e: Dictionary = edges[k]
 		if e.kind != "door":
@@ -445,16 +454,12 @@ func _side(k: Vector3i, front: bool, h: Dictionary) -> Array:
 	return [Color(h.o.get("c", "a8a090")), int(h.o.get("p", 9))]
 
 
-func _make_house(id: String) -> void:
+func _make_house(id: String, walls: Array) -> void:
 	var h: Dictionary = houses[id]
 	var top: float = h.o.get("tall", TALL)
 	var lines := {}
-	for k: Vector3i in edges:
-		if edges[k].house == id and edges[k].kind != "dark":
-			var lk := Vector2i(k.z, k.y if k.z == 0 else k.x)
-			if not lines.has(lk):
-				lines[lk] = []
-			lines[lk].append(k)
+	for k: Vector3i in walls:
+		lines.get_or_add(Vector2i(k.z, k.y if k.z == 0 else k.x), []).append(k)
 	for lk: Vector2i in lines:
 		var full := Kit.Mesher.new()
 		var low := Kit.Mesher.new()
@@ -594,17 +599,27 @@ func slide(p: Vector3, step: Vector3, r := 0.24) -> Vector3:
 	return p
 
 
-func _mark_paths() -> void:
-	grid.fill_solid_region(grid.region, false)
+## Where people can walk: everywhere, or, when only one thing has changed, in the tiles round it. A big town takes a while.
+func _mark_paths(near := Rect2i()) -> void:
+	var over := grid.region
+	var tiles: Array = blocks.keys()
+	if near.has_area():
+		over = over.intersection(Rect2i(near.position * 2, near.size * 2))
+		tiles = []
+		for j in range(near.position.y - 1, near.end.y + 1):
+			for i in range(near.position.x - 1, near.end.x + 1):
+				if blocks.has(Vector2i(i, j)): tiles.append(Vector2i(i, j))
+	if not over.has_area(): return
+	grid.fill_solid_region(over, false)
 	var seen := {}
-	for t: Vector2i in blocks:
+	for t: Vector2i in tiles:
 		for b: Array in blocks[t]:
 			var r: Rect2 = (b[0] as Rect2).grow(0.245)
 			if seen.has(r):
 				continue
 			seen[r] = true
-			for j in range(maxi(z0 * 2, ceili(r.position.y * 2 - 0.5)), mini((z0 + d) * 2, floori(r.end.y * 2 - 0.5) + 1)):
-				for i in range(maxi(x0 * 2, ceili(r.position.x * 2 - 0.5)), mini((x0 + w) * 2, floori(r.end.x * 2 - 0.5) + 1)):
+			for j in range(maxi(over.position.y, ceili(r.position.y * 2 - 0.5)), mini(over.end.y, floori(r.end.y * 2 - 0.5) + 1)):
+				for i in range(maxi(over.position.x, ceili(r.position.x * 2 - 0.5)), mini(over.end.x, floori(r.end.x * 2 - 0.5) + 1)):
 					grid.set_point_solid(Vector2i(i, j))
 	for dd in doors:
 		if dd.lock != "":
@@ -612,7 +627,7 @@ func _mark_paths() -> void:
 			for i in 2:
 				var c := Vector2i(k.x * 2 + i, k.y * 2) if k.z == 0 else Vector2i(k.x * 2, k.y * 2 + i)
 				for q: Vector2i in [c, c - (Vector2i(0, 1) if k.z == 0 else Vector2i(1, 0))]:
-					if grid.is_in_boundsv(q):
+					if over.has_point(q):
 						grid.set_point_solid(q)
 
 

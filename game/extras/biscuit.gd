@@ -87,7 +87,7 @@ const HEARD := {
 	"b1": ["\"It was on the ARM of the couch, Ray.\"", "\"Well, it's not on the arm NOW, is it.\"", "\"Stand up, Ray.\" \"I've stood up.\" \"Stand up PROPERLY.\"", "\"...Were you sitting on it the whole time?\"", "\"There's nothing on.\""],
 	"b4": ["\"Ladies and gentlemen. No. Friends. No.\"", "\"I've known the groom for... Stuart, how long have I known you?\"", "\"And that's when the boat caught fire.\" ...\"Too much?\"", "\"To the happy couple.\" *clink* \"That was a mug.\""],
 	"b6": ["\"Everybody HIDE. He's coming up the path.\"", "\"That's not him. It's the man in the hat.\"", "\"Shh. SHH. Who's got the cake?\" \"...I sat on it.\"", "\"Surprise!\" \"It's Tuesday.\" \"It's WEDNESDAY, Glen.\""],
-	"c2": ["\"Who's a pretty boy?\" \"You are.\" \"No, YOU are.\"", "\"Did you do the dishes?\" \"Pretty boy.\" \"That's not an ANSWER.\"", "\"Say 'hello'.\" \"Say 'hello'.\" \"No. You say it.\"", "\"Rent's due.\" \"Squawk.\" \"Don't you squawk at me, Clifford.\""],
+	"c2": ["\"Who's a pretty boy?\" \"You are.\" \"No, YOU are.\"", "\"Did you do the dishes?\" \"Pretty boy.\" \"That's not an ANSWER.\"", "\"Say 'hello'.\" \"Say 'hello'.\" \"No. You say it.\"", "\"Rent's due.\" \"Squawk.\" \"Don't you squawk at me, Percival.\""],
 	"c5": ["\"Have you got any threes?\" \"Go fish.\"", "\"You've got a three. I can SEE it. It's in your glasses.\"", "\"Go fish.\" \"I've fished, Constance. I've got the whole SEA in here.\"", "\"...Fine. It was a three.\" \"FORTY YEARS I've waited for that.\""],
 	"c7": ["\"Where. Is. The. Library.\" \"DONDE. ESTA...\"", "\"My uncle is a pencil. Mi tio es... that can't be right.\"", "\"Two tickets, please. One way.\" \"Vincent? Who's the other one for?\"", "\"It was for YOU, Jean.\" \"...Oh, Vincent.\""]}
 ## What he makes of each of those, if anything.
@@ -99,7 +99,7 @@ const MINDS := {
 	"b1": ["", "They've lost the remote. It's a day one situation.", "", "He was. They always are.", "All that. For NOTHING."],
 	"b4": ["Somebody's practicing a speech.", "", "Leave the boat IN.", "I'd have cried. If I did that."],
 	"b6": ["I'm not even going IN there.", "I've ruined a surprise party. From OUTSIDE.", "", "It's Thursday. I'm not telling them."],
-	"c2": ["One of those is a parrot. I can't tell which.", "", "That could go on for YEARS.", "So Clifford's NOT the parrot."],
+	"c2": ["One of those is a parrot. I can't tell which.", "", "That could go on for YEARS.", "So Percival's NOT the parrot."],
 	"c5": ["It's cards. It's always the quiet ones.", "Never play cards in glasses. I've got a whole PAGE on it.", "", "Justice. In a kitchen."],
 	"c7": ["Somebody's learning a language. To get AWAY from here.", "I wouldn't rule it out.", "...I'm going to keep walking.", "I wasn't listening. My HAT was."]}
 const NIGHTS := ["*snoring* ...*different snoring*", "\"Did you lock it?\" \"I locked it.\" \"Did you, though.\"", "\"There's a man outside. He's got a hat on.\" \"There's always a man outside, dear.\""]

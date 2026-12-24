@@ -12,12 +12,12 @@ const D := 8
 const REST := 240.0 # seconds between one shift and the next
 const KEEPS := ["shops"]
 ## The big things they sell, for the basement. The rows are in lair.gd (THINGS with -5).
-const PRICES := {"pegs": 25, "ring": 30, "slot": 20, "trap": 15}
-const SOLD_AT := {"pegs": "hw", "ring": "do", "slot": "vi", "trap": "fl"}
+const PRICES := {"pegs": 25, "ring": 30, "slot": 20, "trap": 15, "recline": 35, "tall": 45, "tank": 30, "wail": 45}
+const SOLD_AT := {"pegs": "hw", "ring": "do", "slot": "vi", "trap": "fl", "recline": "th", "tall": "ck", "tank": "pt", "wail": "mu"}
 const PLACES := {"sh_row": {"door": "sh_hw", "notes": []}} # only for the tests: one of each, side by side
 
 
-static func all() -> Dictionary: return {"hw": ShHardware, "do": ShDonuts, "vi": ShVideo, "fl": ShFlowers}
+static func all() -> Dictionary: return {"hw": ShHardware, "do": ShDonuts, "vi": ShVideo, "fl": ShFlowers, "th": ShThrift, "ck": ShClocks, "pt": ShPets, "mu": ShMusic}
 static func info(id: String) -> Dictionary: return all()[id].INFO
 static func box() -> Dictionary: return Extras.box("shops")
 static func num(k: String) -> int: return int(box().get(k, 0))
@@ -204,18 +204,20 @@ static func work(s: Story, id: String, m: ShJob, after: Array) -> void:
 		await g.talk([[info(id).who, info(id).quiet]])
 		return
 	var out := {"pay": 0, "good": 0, "done": 0}
+	var many := m.many()
+	var cheer := m.cheer()
 	m.o["out"] = out
 	await g.play(m)
 	if out.done == 0: return # he changed his mind
 	box()[k] = G.seconds + REST
-	var well := 2 if out.good >= m.many() else 1 if out.pay > 0 else 0
-	if out.pay > 0: Purse.earn(g, out.pay, "%s. %d of %d went home happy." % [info(id).name, out.good, m.many()])
+	var well := 2 if out.good >= many else 1 if out.pay > 0 else 0
+	if out.pay > 0: Purse.earn(g, out.pay, "%s. %s" % [info(id).name, cheer % [out.good, many]])
 	if well == 2: add("best_" + id)
 	await g.talk([[info(id).who, after[well]]])
 	G.save()
 
 
-static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool: return ShProps.prop(kind, m, o)
+static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool: return ShProps.prop(kind, m, o) or ShProps2.prop(kind, m, o)
 
 
 static func robot(g: Game) -> void:
@@ -245,10 +247,11 @@ static func robot(g: Game) -> void:
 			await s.use(t)
 		for n in all()[id].TALK.size() + 1: await s.use("@" + i.who)
 		await all()[id].test(s, bad)
-		var big: String = SOLD_AT.keys().filter(func(b: String) -> bool: return SOLD_AT[b] == id)[0]
 		s.right = 0
-		Lair.sub("own")[big] = true
-		await s.use("lr_" + big)
+		for big: String in SOLD_AT:
+			if SOLD_AT[big] != id: continue
+			Lair.sub("own")[big] = true
+			await s.use("lr_" + big)
 		# shut, with him in and with him out
 		if i.hours[1] < 24.0:
 			g.set_hour(float(i.hours[1]) + 0.5, true)

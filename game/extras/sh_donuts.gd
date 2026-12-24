@@ -67,8 +67,8 @@ static func uses(s: Story, id: String) -> bool:
 		"sh_case": await _eat(s)
 		"sh_box": await Shops.work(s, "do", Dozen.new(), ["They've all gone home with somebody else's breakfast. It might do them good.", "Close enough. A donut's never really WRONG.", "Every box! You counted the holes, didn't you? That's how I do it."])
 		"sh_ring": await Shops.buy(s, "ring")
-		"sh_chart": g.bark(["It's an arrow, going into the hole. On the other side there's a question mark. It's the most honest chart I've ever SEEN.", "Somebody's written \"COLUMBUS?\" under it. That's in MY handwriting. When did I do that?"].pick_random())
-		"lr_ring": g.bark(["I looked through the hole. It's the same basement. But it's FRAMED.", "I put my arm through. It came out the other side. That's one theory GONE.", "It's fiberglass. I know that now. We don't talk about how."].pick_random())
+		"sh_chart": g.bark(Fresh.of(["It's an arrow, going into the hole. On the other side there's a question mark. It's the most honest chart I've ever SEEN.", "Somebody's written \"COLUMBUS?\" under it. That's in MY handwriting. When did I do that?"]))
+		"lr_ring": g.bark(Fresh.of(["I looked through the hole. It's the same basement. But it's FRAMED.", "I put my arm through. It came out the other side. That's one theory GONE.", "It's fiberglass. I know that now. We don't talk about how."]))
 		_: return false
 	return true
 
