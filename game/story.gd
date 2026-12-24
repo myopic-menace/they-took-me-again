@@ -284,7 +284,7 @@ func use(id: String) -> void:
 		_check()
 		return
 	if id.begins_with("@"):
-		await _chat(id.substr(1))
+		if not (G.hero == "Norb" and await Extras.use(self, id)): await _chat(id.substr(1))
 		return
 	if G.hero in ["Barb", "Goose"] or G.hero != "Norb" and id not in ["zup", "zibdown", "contube", "conexit"]:
 		look(id)
@@ -910,6 +910,8 @@ func _way(p: String, a: String) -> String:
 	if ":" in a:
 		p = a.get_slice(":", 0)
 		a = a.get_slice(":", 1)
+	var back: String = Extras.table("PLACES").get(G.place, {}).get("out", "") # a door in extras/ knows its own way out
+	if back != "" and p != G.place: return back
 	if G.place == "under" and p != "under":
 		return "underup"
 	if p == "under" and G.place != "under":

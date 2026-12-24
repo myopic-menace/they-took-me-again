@@ -311,8 +311,8 @@ func _set_face(who: String) -> void:
 	_face_person = null
 	var cam: Camera3D = _face_view.get_node("Cam")
 	var up := _face_root.position
-	if FACES.has(who):
-		var f: Array = FACES[who]
+	if FACES.has(who) or Extras.table("FACES").has(who):
+		var f: Array = FACES.get(who, Extras.table("FACES").get(who))
 		_face_root.add_child(Kit.prop(f[0], {}))
 		cam.size = f[2]
 		cam.look_at_from_position(up + Vector3(0.9, f[1] + 0.2, 4.5), up + Vector3(0, f[1], 0))
