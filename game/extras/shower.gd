@@ -207,6 +207,7 @@ func rematch() -> void:
 	b["n"] = int(b.get("n", 0)) + 1
 	var was := float(b.get("best", 0.0))
 	b["best"] = maxf(was, snappedf(sum, 0.01))
+	Flyer.tell("tub", {"n": roundi(sum * 100)})
 	Sound.play("win" if sum > was else "good")
 	g.ui.toast("Clean: %d out of 300" % roundi(sum * 100), "My best EVER. Somebody should be told." if sum > was else "Best: %d. I left a bit behind the ears." % roundi(was * 100), UI.AMBER)
 	g.bark(["I SQUEAK. Listen. I squeak!", "I can smell things. They're not ME.", "I'm pruney. I've got the hands of a WIZARD.", "I had another idea in there. It's gone. It was about HATS."].pick_random())
@@ -632,7 +633,8 @@ class Spray extends Mini:
 	func pace() -> float:
 		match mood:
 			"drip": return 0.62
-			"steam", "dark", "soap": return 0.85
+			"steam", "dark": return 0.85
+			"soap": return 0.66
 			"flush": return 0.55 if fmod(t, 7.0) < 4.5 else 1.35
 			"side": return 0.88
 		return 1.0
@@ -647,7 +649,7 @@ class Spray extends Mini:
 		safe -= dt
 		scrub -= dt
 		var slow := 0.5 if Input.is_action_pressed("g_run") else 1.0
-		going = going.lerp(Controls.stick() * (310.0 if mood == "soap" else 285.0) * slow, 1.0 - exp(-dt * (6.0 if mood == "soap" else 60.0)))
+		going = going.lerp(Controls.stick() * (310.0 if mood == "soap" else 285.0) * slow, 1.0 - exp(-dt * (8.0 if mood == "soap" else 60.0)))
 		me = (me + going * dt).clamp(Vector2(30, 190), Vector2(850, 440))
 		head = 440.0 + sin(t * (0.5 + layer * 0.09)) * 280.0
 		var from := Vector2(head, 124)

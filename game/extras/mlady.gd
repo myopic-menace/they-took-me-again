@@ -125,6 +125,7 @@ func supper() -> void:
 	var k := snappedf((a + c) / 2.0, 0.01)
 	var was := float(best.get(w, 0.0))
 	best[w] = maxf(was, k)
+	Flyer.tell("supper", {"key": w, "n": roundi(k * 100)})
 	met()[w] = 1
 	b["n"] = int(b.get("n", 0)) + 1
 	Sound.play("win" if k > was else "good")
