@@ -51,7 +51,7 @@ func _all() -> void:
 		for q: Dictionary in l[1]:
 			q["ch"] = 7 if q.id == "after" else l[0]
 			steps.append(q)
-			for more: Dictionary in {"board": sus.thursday, "museum": sus.museum}[q.id].call() if q.id in ["board", "museum"] else []:
+			for more: Dictionary in {"photos": PressDay.new(self).steps, "board": sus.thursday, "museum": sus.museum}[q.id].call() if q.id in ["photos", "board", "museum"] else []:
 				more["ch"] = l[0]
 				steps.append(more)
 
@@ -1706,7 +1706,7 @@ func _two() -> Array:
 			g.clue("steve")},
 		"photo": func(_id: String) -> void:
 			if G.photos.size() >= 3:
-				await g.talk([["Norb", "Three photos. In focus. The forum's going to lose it. All six of us."]])
+				await g.talk([["Norb", "Three photos. In focus. The forum's going to lose it. All six of us."], ["Norb", "...No. This is bigger than the FORUM."]])
 				done("shot3")
 			else:
 				g.ui.goal(now.goal, "%d of 3. %s" % [G.photos.size(), now.sub])},
