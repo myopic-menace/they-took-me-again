@@ -33,6 +33,8 @@ const NOTES := {
 
 
 static func notes(which: String) -> Array:
+	if which == "bk_woods": return Back.notes() # as he finds them
+	if which == "pudding": return NOTES[which] + Streets.notes()
 	return NOTES.get(which, Extras.table("PLACES").get(which, {}).get("notes", []))
 ## Everywhere: [place, name, where on the page, how you get there]
 const WORLD := [
@@ -40,6 +42,7 @@ const WORLD := [
 	["under", "Under my basement", Vector2(150, 430), "Through the hatch, by Mom's laundry."],
 	["pudding", "Pudding Falls", Vector2(290, 250), "Up the stairs. Out the door. Sorry."],
 	["up_town", "Upper Pudding", Vector2(395, 222), "The east end of Maple Street, on foot."],
+	["bk_woods", "Out Back", Vector2(212, 206), "The gap in the trees, by the library."],
 	["farm", "Tillery Farm", Vector2(130, 180), "The west end of Maple Street, on foot."],
 	["east", "Route 9", Vector2(470, 330), "The Number 9, from Gravy Boulevard."],
 	["mall", "Pudding Plaza", Vector2(620, 260), "The Number 9."],
@@ -102,7 +105,7 @@ func step(dt: float) -> void:
 	sheet.position = area.position + Vector2(20, 66)
 	sheet.size = Vector2(840, 416)
 	if page == 0:
-		look = (look - Controls.stick() * dt * 420.0).limit_length(700.0)
+		look = (look - Controls.stick() * dt * 420.0).limit_length(maxf(700.0, (place.w + place.d) * k * 0.6))
 		sheet.queue_redraw()
 
 
@@ -149,6 +152,23 @@ func quad(r: Rect2, c: Color) -> void:
 	sheet.draw_colored_polygon(PackedVector2Array([spot(r.position.x, r.position.y), spot(r.end.x, r.position.y), spot(r.end.x, r.end.y), spot(r.position.x, r.end.y)]), c)
 
 
+## Roads and water, scribbled in: [where, what color]. A big town has a lot of them, so they're only looked for once.
+func _roads() -> Array:
+	if place.has_meta("map_roads"): return place.get_meta("map_roads")
+	var l: Array = []
+	for z in range(0, place.d if place.key != "bk_woods" else 0, 2):
+		var from := -1
+		var was := -1
+		for x in place.w + 1:
+			var p := place._ground_p[z * place.w + x] if x < place.w and place.room_at[z * place.w + x] < 0 else -1
+			if p != was:
+				if was in [7, 19]: l.append([Rect2(place.x0 + from, place.z0 + z, x - from, 2), Color("b8ac92") if was == 7 else Color("9ab8c8")])
+				from = x
+				was = p
+	place.set_meta("map_roads", l)
+	return l
+
+
 func edge(r: Rect2, c: Color, w: float) -> void:
 	sheet.draw_polyline(PackedVector2Array([spot(r.position.x, r.position.y), spot(r.end.x, r.position.y), spot(r.end.x, r.end.y), spot(r.position.x, r.end.y), spot(r.position.x, r.position.y)]), c, w)
 
@@ -173,26 +193,19 @@ func _here() -> void:
 	var ink := Color("3a3f6a")
 	var w := float(place.w)
 	var d := float(place.d)
-	k = minf(paper.size.x * 0.94 / (w + d), paper.size.y * 0.9 / ((w + d) * 0.58))
+	var long_ := minf(w + d, 200.0) # a big town isn't drawn any smaller
+	k = minf(paper.size.x * 0.94 / long_, paper.size.y * 0.9 / (long_ * 0.58))
 	mid = Vector2(paper.get_center().x - (w - d) * k * 0.5, paper.get_center().y - (w + d) * k * 0.29)
 	if w + d > 110: # too big for the paper, so it's folded round where he is
 		k *= 1.75
 		var me := Game.me.norb.position
 		mid = Vector2.ZERO
-		mid = paper.get_center() - spot(lerpf(w / 2, me.x, 0.8), lerpf(d / 2, me.z, 0.8))
+		mid = paper.get_center() - spot(lerpf(place.x0 + w / 2, me.x, 0.8 if w + d < 200.0 else 1.0), lerpf(place.z0 + d / 2, me.z, 0.8 if w + d < 200.0 else 1.0))
 		if not opened and paper.size.x > 1.0: _open_at(paper, me)
 		mid += look
-	quad(Rect2(0, 0, w, d), Color("dccfae"))
-	for z in range(0, place.d, 2): # roads and water, scribbled in
-		var x0 := -1
-		var was := -1
-		for x in place.w + 1:
-			var p := place._ground_p[z * place.w + x] if x < place.w and place.room_at[z * place.w + x] < 0 else -1
-			if p != was:
-				if was in [7, 19]:
-					quad(Rect2(x0, z, x - x0, 2), Color("b8ac92") if was == 7 else Color("9ab8c8"))
-				x0 = x
-				was = p
+	quad(Rect2(place.x0, place.z0, w, d), Color("dccfae"))
+	if place.key == "bk_woods": Back.sketch(self) # only what he's walked on
+	for q: Array in _roads(): quad(q[0], q[1])
 	for r: Dictionary in place.rooms:
 		quad(Rect2(r.rect), Color("f4ecd8"))
 	for r: Dictionary in place.rooms:
@@ -332,7 +345,7 @@ func _everywhere(ink: Color) -> void:
 	var o := area.position
 	var at := {}
 	for p: Array in WORLD: at[p[0]] = o + p[2]
-	for l: Array in [["basement", "pudding"], ["basement", "under"], ["pudding", "farm"], ["pudding", "east"], ["east", "mall"], ["pudding", "hill"], ["east", "lake"], ["east", "fair"], ["pudding", "school"], ["pudding", "home"], ["home", "con"], ["home", "moon"]]:
+	for l: Array in [["basement", "pudding"], ["basement", "under"], ["pudding", "farm"], ["pudding", "bk_woods"], ["pudding", "east"], ["east", "mall"], ["pudding", "hill"], ["east", "lake"], ["east", "fair"], ["pudding", "school"], ["pudding", "home"], ["home", "con"], ["home", "moon"]]:
 		if known(l[0]) and known(l[1]):
 			var a: Vector2 = at[l[0]]
 			var b: Vector2 = at[l[1]]

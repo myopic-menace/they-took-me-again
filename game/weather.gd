@@ -3,7 +3,7 @@ extends Node
 ## What it's doing outside: rain, storms, fog, and one other thing. It changes with the time he's played, only over the
 ## places with a sky, and never in the middle of a mission. Everybody has something to say about it, once.
 
-const PLACES := ["pudding", "up_town", "farm", "hill", "lake", "fair", "east"]
+const PLACES := ["pudding", "up_town", "bk_woods", "farm", "hill", "lake", "fair", "east"]
 const SLOT := 420.0
 const LASTS := {"rain": 170.0, "storm": 200.0, "fog": 260.0, "nuggets": 290.0} # and then it clears up
 ## Hats a bread bag won't go over.

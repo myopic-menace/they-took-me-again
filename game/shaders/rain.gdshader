@@ -22,7 +22,7 @@ void vertex() {
 	float lap = floor(turn);
 	vec2 spot = vec2(fract(r.x + lap * 0.618), fract(r.y + lap * 0.414)) * SPAN;
 	spot = middle.xz + mod(spot - middle.xz + SPAN * 0.5, vec2(SPAN)) - SPAN * 0.5;
-	float open = textureLod(snow_mask, spot / vision_rect.zw, 0.0).r;
+	float open = textureLod(snow_mask, (spot - vision_rect.xy) / vision_rect.zw, 0.0).r;
 	splash = step(0.88, gone);
 	vec3 right = INV_VIEW_MATRIX[0].xyz;
 	vec3 at;

@@ -34,7 +34,7 @@ float at_home() {
 
 // 1 where the weather gets in.
 float roofless() {
-	float open = world_at.y > 2.3 ? 1.0 : texture(snow_mask, (world_at.xz + world_n.xz * 0.2) / vision_rect.zw).r;
+	float open = world_at.y > 2.3 ? 1.0 : texture(snow_mask, (world_at.xz + world_n.xz * 0.2 - vision_rect.xy) / vision_rect.zw).r;
 	return indoors > 0.0 ? open * (1.0 - indoors * at_home()) : open;
 }
 
