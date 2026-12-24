@@ -57,7 +57,7 @@ const COLD := ["Cold.", "Nothing here. Nothing that'll ADMIT to it.", "Cold. The
 const WARM := ["Warm. Something SNIFFED.", "Warmer. I can smell BISCUIT.", "There's a pant. Not a pair. One PANT."]
 const HOT := ["HOT. She's right HERE.", "Something licked my ANKLE.", "Hot. HOT. There's a tail. I heard a TAIL."]
 
-const FACTS := ["A rolling stone gathers no moss. A rolling CHEESE gathers a crowd.", "In England they chase a cheese down a hill, for FUN. And the cheese usually wins.", "A goose has teeth on its TONGUE. That's not a joke. That's a warning.",
+const FACTS := ["A rolling stone gathers no moss. A rolling CHEESE gathers a crowd.", "In England they chase a cheese down a hill, for FUN. And the cheese usually wins.", "A goose has teeth on its TONGUE. I'd like that put on a SIGN.",
 	"You can lead a cow upstairs, but not down. That's how you end up with an upstairs COW.", "Paper cuts hurt because paper's MADE of tiny saws. It's the trees. They REMEMBER."]
 
 static var ev := {} # what's going on now. It isn't saved: it's over by the time he's back

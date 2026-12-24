@@ -63,7 +63,7 @@ const FINDS := {
 	"zcoupon": ["Vleem coupon", "\"BUY ONE HUMAN, GET ONE JACKET.\"", ""],
 	"eyedrops": ["Eye drops, stalk size", "There's a straw in the box.", ""],
 	"zbadge": ["Employee of the Eon", "It's Plorb. He's crying in the photo. Happy crying. I think.", ""],
-	"dust": ["Moon dust", "It gets everywhere. That's how you know it's REAL.", ""],
+	"dust": ["Moon dust", "It gets everywhere. It was in here before the POCKET was.", ""],
 	"golfball": ["A very old golf ball", "Somebody hit this a LONG way.", ""],
 	"beige": ["Something beige", "I don't know what it is. I've already forgotten it.", ""],
 	"memo": ["Bureau memo", "\"PLEASE STOP TAKING THE MEMOS.\"", ""],

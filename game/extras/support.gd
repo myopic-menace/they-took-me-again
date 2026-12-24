@@ -135,7 +135,7 @@ func _steps() -> Array:
 	for q: Array in TELL: on_who[q[0]] = _floor.bind(q)
 	on_who["tt_board"] = _accuse
 	return [
-	{"id": "tt_meet", "aside": true, "no_cases": true, "place": ROOM, "spot": "door", "turn": 180.0, "hour": 19.0, "title": ["THE READING ANNEX. TUESDAY.", "They Took Me Too"], "goal": "Take the fifth chair", "sub": "It's a circle. You can't sit at the back of a circle. That's how they GET you.", "at": "tt_chair", "need": ["tt_sat"], "verbs": {"tt_chair": "Sit down"},
+	{"id": "tt_meet", "aside": true, "no_cases": true, "place": ROOM, "spot": "door", "turn": 180.0, "hour": 19.0, "title": ["THE READING ANNEX. TUESDAY.", "They Took Me Too"], "goal": "Take the fifth chair", "sub": "It's a circle. You can't sit at the back of a circle. I've been round it TWICE.", "at": "tt_chair", "need": ["tt_sat"], "verbs": {"tt_chair": "Sit down"},
 		"cast": func() -> void: _circle(),
 		"run": func() -> void:
 			g.lock()

@@ -260,7 +260,7 @@ func _steps() -> Array:
 				await talk([["Norb", "Have you got anything on how washing's BAD for you? It's for a friend. He's a cathedral."], ["Ms. Quill", "\"A History of Soap.\" Seven hundred pages."], ["Norb", "And how does it end?"], ["Ms. Quill", "Everyone lives longer."], ["Norb", "...Have you got a DIFFERENT one?"], [null, "stamp"], ["Norb", "You've stamped my SLEEVE. It says \"OVERDUE\"."], ["Ms. Quill", "Does it."]])
 				s.done("sh_note")},
 		"after": func() -> void:
-			await talk([["Norb", "Nobody. NOBODY'S on my side. That's how you know it's SERIOUS."], ["Norb", "...I'll just have to get the tenders another way."]])
+			await talk([["Norb", "Nobody. NOBODY'S on my side. Not even the DUCK."], ["Norb", "...I'll just have to get the tenders another way."]])
 			await g.ui.fade(1.0, 0.5)},
 
 	{"id": "sh_wind", "aside": true, "no_cases": true, "place": "pudding", "spot": "living", "turn": 90.0, "hour": 18.0, "goal": "Get into the kitchen", "sub": "There's a plate on the table. I can hear it COOLING. She can't see me. It isn't her EYES I'm worried about.", "at": "table", "need": ["sh_caught"],

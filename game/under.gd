@@ -165,7 +165,7 @@ class Train extends Mini:
 			Sound.play("slam")
 		elif started and speed <= 0.02 and at > 4.0:
 			if absf(at - 90.0) <= tol:
-				tell(true, ["RIGHT ON THE LINE, SIR.", "PERFECT. THE DOORS LINE UP.", "SIR. I'VE GOT SOMETHING IN MY EYE."][n])
+				tell(true, ["RIGHT ON THE LINE, SIR.", "PERFECT. THE DOORS LINE UP.", "SIR. MY VISOR'S LEAKING. FROM THE INSIDE."][n])
 				Sound.play("win")
 			elif at > 60.0:
 				tell(false, "A LITTLE SHORT, SIR. PASSENGERS WILL HAVE TO JUMP.")

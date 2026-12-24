@@ -217,7 +217,7 @@ func _blorb() -> void:
 	g.lock()
 	await talk([["Blorb", "You can see me? Nobody's supposed to see me. I'm not ticked."], ["Norb", "You're a CUBE. You're a cube, in MY hat."], ["Blorb", "I'm Blorb. I'm you. I'm the first one. They made me on a Tuesday, and then they had a better idea."], ["Norb", "...What was wrong with you?"],
 		["Blorb", "They said nobody'd believe the hat."], ["Norb", "..."], ["Norb", "It's a great hat, Blorb."], ["Blorb", "I had a whole song. About a swamp."], ["Norb", "Who's in CHARGE here? Where do I go to turn it all OFF?"], ["Blorb", "The Options Room. Past the gate. But the Tutorial's on the door."],
-		["Norb", "I'm not scared of a TUTORIAL."], ["Blorb", "It explains things. It doesn't stop. It doesn't even breathe. It once explained a door to me for six DAYS."], ["Norb", "..."], ["Norb", "Blorb. I've been training for this my whole LIFE."]])
+		["Norb", "I'm not scared of a TUTORIAL."], ["Blorb", "It explains things. It doesn't stop. It doesn't even breathe. It once explained a door to me for six DAYS."], ["Norb", "..."], ["Norb", "Blorb. I've got eleven years' EXPERIENCE."]])
 	g.loose()
 	s.done("sm_blorb")
 
