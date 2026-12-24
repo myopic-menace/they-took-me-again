@@ -148,6 +148,8 @@ func _ready() -> void:
 	case_box.visible = false
 	# clock and moods, top right
 	clock = words("", 26, AMBER, Kit.pc)
+	clock.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9)) # amber on snow isn't a time, it's a rumor
+	clock.add_theme_constant_override("outline_size", 7)
 	clock.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_place(clock, [1, 0, 1, 0], [-300, 14, -22, 46])
 	moods = VBoxContainer.new()

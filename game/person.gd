@@ -4,7 +4,13 @@ extends Node3D
 
 var look := {}
 var alien := false
-var pose := "stand" # stand sit lie float panic cower point hold cheer bored asleep type carry
+var pose := "stand": # stand sit lie float panic cower point hold cheer bored asleep type carry
+	set(v):
+		_sat = v in ["cheer", "point"] and (_sat or pose == "sit")
+		pose = v
+var _skirt: Node3D
+var _lap: Node3D
+var _sat := false # cheering in his chair, and not up through it
 var speed := 0.0 # metres a second, for the legs
 var sneaking := false
 var talking := 0.0
@@ -162,9 +168,15 @@ func _build_human() -> void:
 	_hip_y = 0.78
 	_hips = _part(self, Vector3(0, _hip_y, 0), func(m: Kit.Mesher) -> void:
 		m.soft(Vector3(0, 0.02, 0), Vector3(0.36 + belly * 0.12, 0.22, 0.24 + belly * 0.1), 0.1, _c("dress", "5a6a7a") if dress else pants, 15)
-		if dress:
-			m.cyl(Vector3(0, -0.36, 0), 0.27 + belly * 0.05, 0.18 + belly * 0.06, 0.42, _c("dress", "5a6a7a"), pat, 0, 14)
 		_tuck(m))
+	if dress:
+		_skirt = _part(_hips, Vector3.ZERO, func(m: Kit.Mesher) -> void:
+			m.cyl(Vector3(0, -0.36, 0), 0.27 + belly * 0.05, 0.18 + belly * 0.06, 0.42, _c("dress", "5a6a7a"), pat, 0, 14)
+			_tuck(m))
+		_lap = _part(_hips, Vector3.ZERO, func(m: Kit.Mesher) -> void: # it goes over the knees when she sits, and not through the chair
+			m.soft(Vector3(0, -0.01, 0.17), Vector3(0.42 + belly * 0.08, 0.22, 0.52), 0.1, _c("dress", "5a6a7a"), pat)
+			m.soft(Vector3(0, -0.14, 0.39), Vector3(0.4 + belly * 0.07, 0.34, 0.14), 0.06, _c("dress", "5a6a7a"), pat))
+		_lap.visible = false
 	_torso = _part(_hips, Vector3(0, 0.08, 0), func(m: Kit.Mesher) -> void:
 		var tc := _c("dress", "5a6a7a") if dress else top
 		m.soft(Vector3(0, 0.27, 0), Vector3(0.42 + belly * 0.08, 0.54, 0.25 + belly * 0.06), 0.12, tc, pat)
@@ -896,6 +908,12 @@ func _process(dt: float) -> void:
 		head.x = -0.35
 		l0.x -= 0.6; l1.x -= 0.6; s0.x += 1.0; s1.x += 1.0
 		a0.x -= 0.6; a1.x -= 0.6; f0.x = -1.4; f1.x = -1.4
+	if _lap:
+		_lap.visible = _sat or pose in ["sit", "type"]
+		_skirt.visible = not _lap.visible
+	if _sat: # his legs are staying where they are
+		hip.y = 0.52 if not alien else 0.42
+		l0 = Vector3(-1.5, 0, -0.12); l1 = Vector3(-1.5, 0, 0.12); s0 = Vector3(1.45, 0, 0); s1 = Vector3(1.45, 0, 0)
 	match pose:
 		"shamble": # up, but not awake
 			var sh := sin(_t * 2.1 + tall * 40.0)

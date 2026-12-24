@@ -2066,7 +2066,7 @@ func _three() -> Array:
 			g.lock()
 			var gus: Person = g.place.folk["Gus"]
 			gus.position = Vector3(13.4, 0, 31.0)
-			await g.walk(gus, g.norb.position + Vector3(1.5, 0, 0.6), 3.0)
+			await g.walk(gus, g.norb.position + Vector3(1.3, 0, -0.9), 3.0) # and not in one of his cows
 			g.face(gus, g.norb)
 			g.face(g.norb, gus)
 			await say("Gus", "Mornin', Norb. You're standin' in my breakfast.")
