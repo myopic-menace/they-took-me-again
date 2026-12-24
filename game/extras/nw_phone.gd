@@ -173,6 +173,8 @@ class Board extends Mini:
 			Sound.play("clunk")
 			_on()
 
+	func rolls() -> Array: return ["up", "down", "left", "right"]
+
 	func _input(e: InputEvent) -> void:
 		if ended or t < 0.2: return
 		var was := at
@@ -209,6 +211,7 @@ class Board extends Mini:
 			draw_multiline_string(Kit.ui, top.position + Vector2(24, 68), "\"" + said + "\"", HORIZONTAL_ALIGNMENT_LEFT, 784, 22, 2, UI.TEXT)
 			bar(top.position + Vector2(590, 20), 220, left / o.secs, UI.GREEN if left > 4.0 else Color("ff8a6a"))
 		text(area.position + Vector2(700, 40), "%d of %d" % [mini(n + 1, lines.size()), lines.size()], 21, UI.DIM)
+		var names := [] # over the wires, or they can't be read
 		for i in 12:
 			var c := hole(i)
 			var here := i == at
@@ -217,7 +220,7 @@ class Board extends Mini:
 			draw_circle(c + Vector2(0, -8), 14.0, Color("c89a4a"))
 			draw_circle(c + Vector2(0, -8), 8.0, Color("0c0a08"))
 			var shown: bool = not o.get("blank", false) or t < 6.0 or told > 0.0 and here
-			middle(c + Vector2(0, 30), NwPhone.TOWN[i] if shown else "---", 17, UI.TEXT if shown else UI.DIM)
+			names.append([c + Vector2(0, 30), NwPhone.TOWN[i] if shown else "---", UI.TEXT if shown else UI.DIM])
 		for i in wires.size():
 			var c: Vector2 = hole(wires[i][0]) + Vector2(0, -8)
 			var from := Vector2(area.position.x + 180 + i * 90, area.end.y - 44)
@@ -225,6 +228,7 @@ class Board extends Mini:
 			for k in 13: pts.append(from.lerp(c, k / 12.0) + Vector2(0, sin(k / 12.0 * PI) * 34.0))
 			draw_polyline(pts, Color("b8443a") if wires[i][1] else Color("5a5a62"), 4.0)
 			draw_circle(c, 6.0, Color("e8c878"))
+		for q: Array in names: middle(q[0], q[1], 17, q[2])
 
 
 class Tone extends Mini:
@@ -257,7 +261,7 @@ class Tone extends Mini:
 			if said == 6: end(clampf(6.0 / tries, 0.3, 1.0), 1.6)
 		else:
 			Sound.play("bonk", -8.0)
-			word = ["That was early. I've made it EARLY. For everybody.", "Late. There's an egg somewhere that's RUINED.", "\"Level, baby.\""][tries % 3]
+			word = ["That was early. I've made it EARLY. For everybody.", "Late. There's an egg somewhere that's RUINED.", "Level, baby."][tries % 3]
 
 	func _draw() -> void:
 		frame("AT THE TONE", "%s when the hand's at the top" % Controls.key("use"))

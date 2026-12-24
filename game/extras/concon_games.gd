@@ -219,7 +219,7 @@ class Line extends Mini:
 		if gap >= 1.0 and not ended:
 			var hurry := late / (quick() * 1.5)
 			draw_rect(Rect2(me + Vector2(40, 4), Vector2(74 * minf(gap, 1.6), 8)), UI.GREEN.lerp(RED, hurry))
-			middle(me + Vector2(84, -30), "GAP!", 24, UI.GREEN.lerp(RED, hurry), Kit.bold)
+			shout(me + Vector2(84, -30), "GAP!", 24, UI.GREEN.lerp(RED, hurry), Kit.bold)
 		if who > 0:
 			var q := me + Vector2(lerpf(230, 66, come), lerpf(-120, 6, come))
 			ConGames.body(self, q, 0.92, Color("5a6a9a") if who == 1 else Color("e8e4da"), Color("d8a888"), Color("5a3a24"), "", -1.0)
@@ -321,6 +321,10 @@ class Tote extends Mini:
 		return n
 
 	func auto() -> void: end(1.0)
+
+	func helped() -> void:
+		all += 45.0
+		left += 45.0
 
 	func step(dt: float) -> void:
 		if ended or t < 0.6: return
@@ -596,6 +600,8 @@ class Aisle extends Mini:
 
 	func auto() -> void: end(1.0)
 
+	func helped() -> void: for q: Dictionary in went: q.v *= 0.72
+
 	func step(dt: float) -> void:
 		if ended or t < 0.7: return
 		hurt = maxf(0.0, hurt - dt)
@@ -664,7 +670,7 @@ class Aisle extends Mini:
 				for i in chips: draw_colored_polygon(PackedVector2Array([p + Vector2(-13 + i * 6, -44), p + Vector2(-9 + i * 6, -55), p + Vector2(-5 + i * 6, -44)]), Color("ffc03a"))
 		for f: Array in falls: draw_circle(a + f[0], 5, Color("ffc03a"))
 		for i in 5: draw_colored_polygon(PackedVector2Array([a + Vector2(690 + i * 32, 44), a + Vector2(702 + i * 32, 20), a + Vector2(714 + i * 32, 44)]), Color("ffc03a") if i < chips else Color("2a2e30"))
-		if said_t > 0.0: ConGames.bubble(self, a + Vector2(440, 90), said, UI.AMBER, 22)
+		if said_t > 0.0: ConGames.bubble(self, a + Vector2(420, 40), said, UI.AMBER, 22)
 
 	func _who(p: Vector2, w: Dictionary) -> void:
 		var f := signf(w.v)
@@ -788,6 +794,8 @@ class Quiz extends Mini:
 			his += 1
 			said = "%s It was \"%s\"." % ["Too slow." if i < 0 else "No.", q()[2][0]]
 			Sound.play("bad")
+
+	func rolls() -> Array: return ["up", "down"]
 
 	func _input(e: InputEvent) -> void:
 		if ended or t < 0.9 or (e is InputEventKey and e.echo): return
@@ -918,6 +926,8 @@ class Costume extends Mini:
 		pick = o.best.duplicate()
 		end(1.0)
 
+	func rolls() -> Array: return ["up", "down", "left", "right"]
+
 	func _input(e: InputEvent) -> void:
 		if ended or t < 0.5 or (e is InputEventKey and e.echo): return
 		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
@@ -983,7 +993,7 @@ class Costume extends Mini:
 			draw_rect(b, Color("efe8d2"))
 			text(b.position + Vector2(12, 20), r[0], 16, Color("8a3a32"), Kit.bold)
 			draw_multiline_string(Kit.hand, b.position + Vector2(12, 41), r[1], HORIZONTAL_ALIGNMENT_LEFT, 282, 19, 2, Color("2a2420"))
-			if told or Settings.easy: draw_circle(b.position + Vector2(282, 18), 9, Color("3a9a5a") if ok else Color("c83a32"))
+			if told or Settings.easy: draw_circle(b.position + Vector2(284, 13), 8, Color("3a9a5a") if ok else Color("c83a32"))
 			y += 73.0
 		middle(area.position + Vector2(300, 474), said, 19, UI.TEXT)
 
@@ -1142,7 +1152,7 @@ class Runway extends Mini:
 		bar(a + Vector2(24, 70), 220, crowd, UI.AMBER)
 		text(a + Vector2(24, 106), "the room", 18, UI.DIM)
 		if run > 2: text(a + Vector2(400, 90), "%d in a row" % run, 24, UI.GREEN, Kit.bold)
-		if said_t > 0.0: middle(a + Vector2(280, 158), said, 30, UI.TEXT, Kit.title)
+		if said_t > 0.0: shout(a + Vector2(280, 130), said, 28, UI.TEXT, Kit.title)
 
 	func _arrow(c: Vector2, i: int, col: Color, lit: bool) -> void:
 		var ang: float = [PI, PI / 2, -PI / 2, 0.0][i]

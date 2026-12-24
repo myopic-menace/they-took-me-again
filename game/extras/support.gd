@@ -435,7 +435,7 @@ func _ending() -> void:
 	g.ui.fade(0.0, 0.8)
 	await g.wait(0.8)
 	await talk([[NEIL, "My name's Neil. I haven't been taken. I've never been taken anywhere. I'd just like to come on Tuesdays."], [MAUREEN, "..."], [RON, "..."], [RON, "I don't like cake."], [MAUREEN, "RON?"], [RON, "Six years. I've been putting it in my pocket. I didn't want to say."],
-		[PRIS, "Well, if we're all doing it. I honestly thought it was a CRUISE, dear. Till about the seventh one."], [MAUREEN, "Mine was four minutes. In 1994. I've been running this for thirty years, on FOUR MINUTES."], [MAUREEN, "I looked at the floor. The most amazing thing that ever happened to anybody, and I looked at the FLOOR."],
+		[PRIS, "Well, if we're all doing it. I honestly thought it was a CRUISE, dear. Till about the seventh one."], [MAUREEN, "Mine was four minutes. In 1994. I've run this group ever since, on FOUR MINUTES."], [MAUREEN, "I looked at the floor. The most amazing thing that ever happened to anybody, and I looked at the FLOOR."],
 		["Norb", "It's a really good floor, Mo."], [MAUREEN, "...It is, isn't it?"], [MAUREEN, "Hello, Neil."], [RON, "Hello, Neil."], [PRIS, "Hello, dear."], ["Norb", "Hello, Neil."], [NEIL, "..."], [NEIL, "Hello."]])
 	g.stage.shake = 0.5
 	Sound.play("hum")

@@ -306,7 +306,7 @@ static func _sell(s: Story, games: bool) -> void:
 		g.bark(GAMES.filter(func(q: Array) -> bool: return q[0] == l[i][0])[0][5][0])
 	else:
 		Lair.sub("own")[l[i][0]] = true
-		g.ui.toast(l[i][1], "It's in the basement. Put it somewhere, with The Master Plan.", Color("ffb070"))
+		g.ui.toast(l[i][1], "It's in the basement. Place it with The Master Plan.", Color("ffb070"))
 		g.bark(Lair.find(l[i][0])[8])
 	G.save()
 
@@ -858,7 +858,7 @@ class Grade extends Mini:
 
 	func _draw() -> void:
 		if ids.is_empty(): return
-		frame("THE GRADING DESK: %d of 5" % mini(5, n + 1), "%s: move the lens. %s: there! [%s]: that's all that's wrong with it" % [Controls.key("move"), Controls.key("use"), Controls.key("next")])
+		frame("THE GRADING DESK: %d of 5" % mini(5, n + 1), "%s: move the lens. %s: there! [%s]: that's all that's wrong. %s: stop" % [Controls.key("move"), Controls.key("use"), Controls.key("next"), Controls.key("back")])
 		var p := Rect2(area.position + PAGE.position, PAGE.size)
 		draw_rect(p.grow(16), Color("2a3a34"))
 		ComicBooks.cover(self, p, ids[mini(n, 4)])
@@ -1096,7 +1096,7 @@ class Goblins extends Mini:
 			draw_set_transform(Vector2.ZERO)
 		if dice.is_empty(): middle(a + Vector2(440, 336), "%s to roll" % ["Norb", who][turn], 26, Color("a8d0b0"), Kit.hand)
 		draw_set_transform(Vector2.ZERO)
-		middle(a + Vector2(440, 440), said, 25, UI.TEXT, Kit.hand)
+		middle(a + Vector2(440, 440), said, 25 if said.length() < 68 else 22, UI.TEXT, Kit.hand)
 
 
 # ================================================================ what it's made of

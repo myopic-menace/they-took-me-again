@@ -124,7 +124,7 @@ func steps() -> Array:
 
 	{"id": "ap_lounge", "aside": true, "no_cases": true, "place": "airport", "back": "desk", "goal": "Find out what happens to them", "sub": "The departure lounge. Look at everything. Sit on NOTHING.", "at": _next_proof, "need": ["ap_enough"],
 		"cast": folk,
-		"on": {"ap_board": func() -> void: await _proof("ap_board", [["Norb", "\"2:15. TRIM. NOW BOARDING.\" Trim? Is that in WALES?"], ["Norb", "\"2:40. PERM. DELAYED.\" That's in Russia. I know that one."], ["Norb", "\"3:00. BANGS. CANCELLED. SHE'D ONLY REGRET IT.\" ...That's a very HONEST airline."]]),
+		"on": {"ap_board": func() -> void: await _proof("ap_board", [["Norb", "\"2:15. TRIM. NOW BOARDING.\" Trim? Is that in WALES?"], ["Norb", "\"2:40. PERM. DELAYED.\" That's in Russia. I know that one."], ["Norb", "\"3:00. BANGS. CANCELED. SHE'D ONLY REGRET IT.\" ...That's a very HONEST airline."]]),
 			"@Mr. Olmstead": func() -> void: await _proof("@Mr. Olmstead", [["Norb", "Where are you headed?"], ["Mr. Olmstead", "Denver! Any minute now."], ["Norb", "When does it leave?"], ["Mr. Olmstead", "I got here in 1996."], ["Norb", "..."], ["Mr. Olmstead", "They do call me in. I sit down. A man asks about my vacation. I have a little nap. And when I wake up, I'm still HERE."], ["Mr. Olmstead", "But I feel TERRIFIC."], ["Norb", "How many times has this HAPPENED?"], ["Mr. Olmstead", "Every six weeks."]]),
 			"ap_sweep": func() -> void: await _proof("ap_sweep", [["Norb", "It's HAIR. It's a whole heap. There's brown. There's gray. There's a bit that's BLUE."], ["Norb", "That's nine people. That's at LEAST nine people. And somebody's swept them into a CORNER."]]),
 			"ap_engines": func() -> void: await _proof("ap_engines", [["Norb", "Engines. Four of them. In a row. There's no plane. It's just the ENGINES."], ["Norb", "And there's a chair under each one. They make you sit UNDER it. With a MAGAZINE."], ["Norb", "This one's still warm."]]),
@@ -413,6 +413,7 @@ class Scan extends Mini:
 		draw_rect(Rect2(r.position + Vector2(120, 22), Vector2(600, 62)), Color("0c1014")); draw_rect(Rect2(r.position + Vector2(120, 22), Vector2(600, 62)), UI.LINE, false, 2)
 		middle(r.position + Vector2(420, 62), said if said != "" else ASK[mini(n, 4)][1], 28, UI.AMBER if said != "" else UI.TEXT, Kit.bold)
 		for i in 5: draw_circle(r.position + Vector2(340 + i * 40, 372), 13, UI.GREEN if i < n else Color("2a343c"))
+		edges(r)
 
 
 class Level extends Mini:
@@ -581,6 +582,7 @@ class Strut extends Mini:
 			var d: Vector2 = [Vector2.LEFT, Vector2.RIGHT, Vector2.UP, Vector2.DOWN][CUES[k]]
 			var o := d.orthogonal()
 			draw_colored_polygon(PackedVector2Array([m + d * 17, m - d * 9 + o * 14, m - d * 9 - o * 14]), UI.GREEN)
+		edges(r)
 		if p >= 0: middle(f + Vector2(0, 116), NAME[p], 24, UI.AMBER, Kit.bold)
 		if said != "":
 			draw_rect(Rect2(r.position + Vector2(130, 380), Vector2(580, 34)), Color(0, 0, 0, 0.78))

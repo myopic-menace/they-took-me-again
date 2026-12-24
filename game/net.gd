@@ -1169,6 +1169,6 @@ class Bid extends Mini:
 		for i in show.size():
 			var me: bool = (show[i] as String).begins_with("Truth")
 			text(Vector2(x, l.y + 150 + i * 32), show[i], 27, UI.GREEN if me else Net.RED, Kit.pc)
-		var s := "SENDING..." if going > 0.0 else "YOU'RE WINNING. DON'T BREATHE" if mine and not ended else ""
+		var s := "SENDING..." if going > 0.0 else "YOU'RE WINNING. DON'T BREATHE" if mine and not ended else "" if price < cash or o.get("cursed", false) else "THAT'S ALL HIS QUARTERS."
 		if ended: s = "SOLD! TO TRUTHHOUND_88!" if mine else "SOLD. TO %s." % who.to_upper()
 		text(Vector2(x, area.end.y - 70), s, 28, UI.GREEN if mine or going > 0.0 else Net.RED, Kit.bold)

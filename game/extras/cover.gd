@@ -13,7 +13,7 @@ const CASES := [
 		"post": ["TOWN \"VERY NORMAL\", SAYS TOWN", "Residents seen being normal from as early as six", "The Post can confirm that nothing happened on Wednesday night. It didn't happen in four different places, and it took until dawn. A man was seen taking down his own posters. He was crying, but in a normal way."],
 		"stops": [
 			{"at": "@Mom", "place": "pudding", "hint": "Mom's upstairs. She's making sandwiches. That means she's got a PLAN.", "talk": [["Mom", "I've rung round. Dale's coming, and Steve, and that nice beige man from under the mattresses."], ["Norb", "You called the BUREAU?"], ["Mom", "He's in the book, hon. Under \"Nothing\"."], ["Norb", "They've covered things up for SEVENTY YEARS, Mother. They're the ENEMY."], ["Mom", "Well, then they'll know how it's done."]], "story": "cu_plan"}],
-		"at": "cork", "place": "basement", "hint": "Something went wrong at the end. Take it to The Board.", "talk": [["Norb", "It was PERFECT. It was the most boring thing I've ever done. And then Zib walked out and waved."], ["Norb", "Nobody made him. He KNEW. So why'd he DO it?"]],
+		"at": "cork", "place": "basement", "hint": "Something went wrong at the end. Take it to The Board, in the basement.", "talk": [["Norb", "It was PERFECT. It was the most boring thing I've ever done. And then Zib walked out and waved."], ["Norb", "Nobody made him. He KNEW. So why'd he DO it?"]],
 		"q": ["He was HYPNOTIZED", "For the MONEY", "Nobody's ever LOOKED at him before"], "right": 2,
 		"wrong": ["I've tried to hypnotize him. He just gets hungry.", "He thinks money's a kind of lettuce. He had eleven dollars, and he dressed it.", ""],
 		"after": [["Norb", "He's watched that show his whole life. In a basement. In the dark. On his OWN."], ["Norb", "And there was the man. With the scarf. And a CAMERA. Asking if anybody was there."], ["Norb", "..."], ["Norb", "I'd have waved. I'd have waved with both HANDS."], ["Norb", "Hold on, Zib."]],
@@ -194,7 +194,7 @@ func _steps() -> Array:
 			g.lock()
 			g.ui.fade(0.0, 0.9)
 			await g.wait(1.0)
-			await say("Norb", "Look at them. The whole town. In their DRESSING gowns.")
+			await say("Norb", "Look at them. The whole town. In BATHROBES.")
 			await say("Sheriff Buckley", "Your mother called around. Nobody asked what for.")
 			await say("Norb", "...")
 			await say("Norb", "Right. It's got to be hidden, it's got to be NORMAL, and it's got to be done by dawn.")
@@ -576,13 +576,13 @@ class Bland extends Mini:
 		var m := p + Vector2(0, 74)
 		draw_circle(m, 20 + 22 * wide, Color("5a1a20")); draw_circle(m + Vector2(0, 8 + 6 * wide), 11 + 8 * wide, Color("d86a6a"))
 		if gulp <= 0.25 and not ended: # it's on its way
-			var at := (p + Vector2(0, -190)).lerp(m, smoothstep(0.0, 1.0, y))
+			var at := (p + Vector2(0, -138)).lerp(m, smoothstep(0.0, 1.0, y))
 			var px := int(lerpf(24, 40, y))
 			var w := Kit.bold.get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x + 32
 			draw_rect(Rect2(at - Vector2(w / 2, px * 0.8), Vector2(w, px * 1.4)), Color("ffe05a") if good else Color("d8d0bc")); draw_rect(Rect2(at - Vector2(w / 2, px * 0.8), Vector2(w, px * 1.4)), Color("3a2a10"), false, 3)
 			middle(at + Vector2(0, px * 0.3), word, px, Color("1a1610"), Kit.bold)
-		elif gulp > 0.0: middle(p + Vector2(0, 160), "GULP.", 40, Color("ffe08a"), Kit.title)
-		draw_rect(Rect2(r.position + Vector2(10, 10), Vector2(400, 40)), Color(0, 0, 0, 0.7)); text(r.position + Vector2(22, 38), "%s" % Q[mini(2, n / 6)], 23, Color("ffc85a"), Kit.bold)
+		elif gulp > 0.0: shout(p + Vector2(0, 134), "GULP.", 40, Color("ffe08a"), Kit.title)
+		draw_rect(Rect2(r.position + Vector2(10, 10), Vector2(24 + Kit.bold.get_string_size(Q[mini(2, n / 6)], HORIZONTAL_ALIGNMENT_LEFT, -1, 23).x, 40)), Color(0, 0, 0, 0.7)); text(r.position + Vector2(22, 38), "%s" % Q[mini(2, n / 6)], 23, Color("ffc85a"), Kit.bold)
 		var l: String = " ".join(PackedStringArray(out.slice(-6).map(func(q: String) -> String: return q + ".")))
 		draw_rect(Rect2(r.position + Vector2(10, 376), Vector2(820, 36)), Color(0, 0, 0, 0.75)); text(r.position + Vector2(20, 402), "He said: " + l, mini(22, int(760.0 / maxf(1.0, l.length() + 9) * 2.1)), UI.TEXT)
 		for i in 7: draw_circle(r.position + Vector2(640 + i * 28, 30), 10, Color("ff6a5a") if i < slips else Color("5a5040"))

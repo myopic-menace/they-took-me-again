@@ -36,6 +36,8 @@ class Mow extends Mini:
 	func total() -> int:
 		return W * H - gnomes.size()
 
+	func helped() -> void: left += 20.0
+
 	func step(dt: float) -> void:
 		if ended:
 			return
@@ -185,11 +187,23 @@ class Stack extends Mini:
 				piece(Rect2(at + f[0].position, f[0].size), 3)
 		if said != "":
 			middle(at + Vector2(440, 104), said, 34, UI.AMBER, Kit.title)
+		if o.has("words"): # what he tells himself, a line for every few of them
+			var w: Array = o.words
+			middle(at + Vector2(440, 486), w[clampi((layers.size() - 1) * w.size() / need, 0, w.size() - 1)], 20, UI.DIM, Kit.hand)
 
 	func piece(r: Rect2, i: int) -> void:
 		if o.get("of", "") == "lids":
 			draw_rect(r, [Color("7ab0c8"), Color("c88a9a"), Color("8ac09a"), Color("d8c070")][i % 4])
 			draw_rect(Rect2(r.position, Vector2(r.size.x, 9)), Color(1, 1, 1, 0.35))
+			return
+		if o.get("of", "") == "dishes": # casserole dishes: white inside, a rim, and a row of blue flowers
+			var c: Color = [Color("e8e2d2"), Color("d8a05a"), Color("8ab4c0"), Color("c87a6a")][i % 4]
+			draw_rect(Rect2(r.position + Vector2(5, 8), r.size - Vector2(10, 8)), c)
+			draw_rect(Rect2(r.position, Vector2(r.size.x, 9)), c.lightened(0.35))
+			draw_rect(Rect2(r.position + Vector2(5, 9), Vector2(r.size.x - 10, 3)), c.darkened(0.25))
+			for j in int((r.size.x - 16) / 34.0):
+				draw_circle(r.position + Vector2(26 + j * 34, 24), 5, Color("4a6a9a"))
+				draw_circle(r.position + Vector2(26 + j * 34, 24), 2, Color("f4e8a0"))
 			return
 		draw_rect(r, Color("c8883a") if i % 2 else Color("d09448"))
 		var n := int(r.size.x / 26.0)
@@ -217,7 +231,7 @@ class Catch extends Mini:
 		left -= dt
 		said_t -= dt
 		next -= dt
-		x = clampf(x + Controls.stick().x * dt * 760.0, 80.0, 800.0)
+		x = clampf(x + Controls.stick().x * dt * 760.0, 98.0, 782.0)
 		if next <= 0.0 and left > 2.0:
 			next = randf_range(0.32, 0.62)
 			bits.append([randf_range(70, 810), 60.0, randf_range(170, 270) * Settings.by(0.8, 1.0) * float(o.get("fast", 1.0)), 0 if randf() < 0.72 else 1, randf() * 6.0])
@@ -243,7 +257,7 @@ class Catch extends Mini:
 
 	func _gui_input(e: InputEvent) -> void:
 		if e is InputEventMouseMotion:
-			x = clampf(mouse_at(e).x - area.position.x, 80.0, 800.0)
+			x = clampf(mouse_at(e).x - area.position.x, 98.0, 782.0)
 
 	func _draw() -> void:
 		frame("THE FRYER", "%s moves the basket. Tenders only." % Controls.key("move"))
@@ -295,6 +309,8 @@ class Pairs extends Mini:
 
 	func spot(i: int) -> Rect2:
 		return Rect2(area.position + Vector2(60 + (i % 4) * 194, 66 + (i / 4) * 128), Vector2(178, 114))
+
+	func rolls() -> Array: return ["up", "down", "left", "right"]
 
 	func _input(e: InputEvent) -> void:
 		if ended or wait > 0.0:

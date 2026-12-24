@@ -312,7 +312,10 @@ class Card extends Mini:
 		draw_rect(paper, Color("f0e8d4")); draw_rect(paper.grow(-8), Color("c87a8a"), false, 2)
 		middle(paper.position + Vector2(150, 42), "SINGLES SUPPER", 25, Color("a83a52"), Kit.title)
 		text(paper.position + Vector2(20, 74), "Name: NORB", 20, Color("3a3032"), Kit.hand)
-		for i in kept.size(): draw_string(Kit.hand, paper.position + Vector2(20, 104 + i * 21), kept[i].to_lower(), HORIZONTAL_ALIGNMENT_LEFT, 262, 17, Color("3a3032"))
+		for i in kept.size():
+			var small := 17 # the long ones go on a bit smaller, all of them
+			while Kit.hand.get_string_size(kept[i].to_lower(), HORIZONTAL_ALIGNMENT_LEFT, -1, small).x > 262 and small > 12: small -= 1
+			draw_string(Kit.hand, paper.position + Vector2(20, 104 + i * 21), kept[i].to_lower(), HORIZONTAL_ALIGNMENT_LEFT, 262, small, Color("3a3032"))
 		for i in 2:
 			var r := Rect2(a + Vector2(24 + i * 262, 420), Vector2(240, 50))
 			draw_rect(r, (ConGames.RED if i == 0 else UI.GREEN) * Color(1, 1, 1, 0.16)); draw_rect(r, ConGames.RED if i == 0 else UI.GREEN, false, 2)
@@ -364,7 +367,10 @@ class Tip extends Mini:
 	func step(dt: float) -> void:
 		if ended or t < 0.8: return
 		x -= dt / (Shower.by(4.4, 3.3) * (1.0 - n * 0.032))
-		if not done_ and x < 0.72 and x > 0.2 and held:
+		if held and not (Input.is_action_pressed("g_use") or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)): # let go, maybe with the menu up
+			held = false
+			if not done_ and tip > 0.0: _release()
+		if not done_ and x < 0.72 and x > 0.2 and held: # already holding when they come along is fine
 			tip += dt * (0.62 + n * 0.025)
 			if tip >= 1.0:
 				tip = 1.0
@@ -377,12 +383,12 @@ class Tip extends Mini:
 			x = 1.0
 			tip = 0.0
 			done_ = false
-			held = false
 			out = ""
 			if n >= many(): end(clampf(float(hits) / many(), 0.0, 1.0), 0.6)
 
 	func _mark(ok: bool, w: String) -> void:
 		done_ = true
+		held = false
 		good = ok
 		out = w
 		if ok: hits += 1
@@ -398,10 +404,7 @@ class Tip extends Mini:
 		if ended or t < 0.8 or (e is InputEventKey and e.echo): return
 		if e.is_action_pressed("g_use") or (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT):
 			get_viewport().set_input_as_handled()
-			if not done_ and x < 0.72: held = true
-		elif e.is_action_released("g_use") or (e is InputEventMouseButton and not e.pressed and e.button_index == MOUSE_BUTTON_LEFT):
-			if held and not done_: _release()
-			held = false
+			held = true
 
 	func _draw() -> void:
 		frame("THE RIGHT AMOUNT OF HAT", "Hold %s to tip it. Let GO when it's enough. Everybody gets a different amount." % Controls.key("use"))

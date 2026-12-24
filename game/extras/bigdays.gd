@@ -73,10 +73,10 @@ func say(who: String, words: String) -> void: await s.say(who, words)
 func talk(l: Array) -> void: await ConCon.new(s).talk(l)
 
 
-func ask(l: Array) -> int:
+func ask(l: Array, first := 0) -> int:
 	g.lock()
-	s.right = 0
-	var i := await g.ask(l)
+	s.right = first
+	var i := await g.ask(l, first)
 	s.right = -1
 	g.hush()
 	g.loose()
@@ -431,7 +431,7 @@ func _fall() -> void:
 	await talk([["Sir Brenda", "Peasant."], ["Norb", "RAIN'S COMING."], ["Sir Brenda", "So am I."], [null, "whoosh"], [null, "pop"], ["Norb", "Oof. Right in the TURNIP."]])
 	var said := false
 	while true:
-		if await ask(["\"I BLOCKED it.\"", "\"...That got me.\""]) != 0 or g.robot: break
+		if await ask(["\"I BLOCKED it.\"", "\"...That got me.\""], 1 if said else 0) != 0 or g.robot: break
 		await talk([["Sir Brenda", "Did you."], ["Norb", "It's a very fast block. You wouldn't have SEEN it."], ["Sir Brenda", "No. That's what they all say."], [null, "whoosh"], [null, "pop"], ["Norb", "Ow."]] if not said else [["Sir Brenda", "Fair enough. We'll go again."], [null, "pop"], ["Norb", "It could go on like this for YEARS."], ["Sir Brenda", "Eleven."]])
 		said = true
 	await talk([["Norb", "...That got me."], [null, "tick"], ["Sir Brenda", "What?"], ["Norb", "You got me. Fair and square. I'm... I think I'm DEAD."], ["Goblin Phil", "Somebody's dead?"], ["King Randall", "Who? WHO?"], ["Greg", "Give him some room! He's doing it!"], ["Norb", "They're all LOOKING. I'd better do this properly."]])
@@ -598,7 +598,7 @@ class Duel extends Mini:
 			var c: Color = (ConGames.RED if state == 1 else UI.GREEN) if on else UI.LINE
 			var p := Vector2(a.x + 445, me.y + hs[i]) if state != 2 else Vector2(you.x, me.y + hs[i])
 			if on:
-				draw_circle(p, 30, Color(c, 0.3)); draw_arc(p, 30, -PI / 2, -PI / 2 + TAU * clampf(clock / full, 0, 1), 30, c, 7)
+				draw_circle(p, 30, Color(0.05, 0.05, 0.06).lerp(c, 0.3)); draw_arc(p, 30, -PI / 2, -PI / 2 + TAU * clampf(clock / full, 0, 1), 30, c, 7)
 				middle(p + Vector2(0, 9), ["^", ">", "v"][i], 28, UI.TEXT, Kit.bold)
 		for w in 2:
 			var n: int = mine if w == 0 else theirs
@@ -888,7 +888,7 @@ class Death extends Mini:
 			var i := clampi(int((t - from) / (beat() * 3.2)), 0, 3)
 			if state == 0 and t > from - 0.6: ConGames.bubble(self, a + Vector2(440, 112), w[i], UI.TEXT, 25)
 			elif state == 1 and act == 2: ConGames.bubble(self, a + Vector2(440, 112), "...He's GONE.", UI.AMBER, 26)
-		if word_t > 0.0: middle(a + Vector2(440, 196), word, 32, word_c.darkened(0.55) if word_c != UI.DIM else Color("5a3020"), Kit.title)
+		if word_t > 0.0: shout(a + Vector2(440, 196), word, 32, word_c, Kit.title)
 		text(a + Vector2(640, 40), "Applause", 20, UI.DIM); bar(a + Vector2(726, 26), 130, hits / maxf(all, 1.0), UI.GREEN)
 
 

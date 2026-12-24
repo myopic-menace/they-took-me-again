@@ -270,7 +270,7 @@ class Round extends Shift:
 			pop_(at, "\"I said NO papers!\"", Color("ff9a8a"))
 			return
 		if lot.got > 0:
-			pop_(at, "they've had one", Color("c8c0b0"))
+			pop_(at + Vector2(0, 44), "they've had one", Color("c8c0b0"))
 			return
 		if absf(off.x) < AIM * soft * Settings.by(1.3, 1.0) and absf(off.y) < AIM * soft * Settings.by(1.2, 1.0):
 			lot.got = 3

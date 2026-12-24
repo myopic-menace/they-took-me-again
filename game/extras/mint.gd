@@ -294,7 +294,7 @@ static func _pack(s: Story, k: int) -> void:
 	if first:
 		await g.talk([["Norb", "There'll be more. People drop things. People have always been CARELESS with what matters."], ["Norb", "And half this town's got a few at the back of a drawer. I'll ask. Politely. With my ELBOWS."]])
 		if g.place.key == "basement": _shelf(g.place)
-	else: g.bark(["The gum's from 1989. I ate it. It ate BACK.", "A double. That isn't a waste. That's CURRENCY.", "I opened that with my teeth. Like a gentleman.", "I can smell the ink. It's got LEAD in it. You can TASTE the lead."].pick_random())
+	else: g.bark(["The gum's from 1989. I've left it in. It's a WITNESS.", "A double. That isn't a waste. That's CURRENCY.", "I opened that with my teeth. Like a gentleman.", "I know this ink. They only made that blue for ONE summer."].pick_random())
 	_all(s)
 
 
@@ -911,7 +911,7 @@ class Loupe extends Mini:
 		end(1.0)
 
 	func _draw() -> void:
-		frame("IS IT REAL?", ("%s: move the glass. %s: decide" % [Controls.key("move"), Controls.key("use")]) if not asking else "%s: say so. %s: look again" % [Controls.key("use"), Controls.key("back")])
+		frame("IS IT REAL?", ("%s: move the glass. %s: decide. %s: leave it" % [Controls.key("move"), Controls.key("use"), Controls.key("back")]) if not asking else "%s: say so. %s: look again" % [Controls.key("use"), Controls.key("back")])
 		var reach := 62.0 * Blade.by(1.35, 1.0)
 		Mint.card(self, area.position + Vector2(84, 62), 1.98, o.card, {"bad": bad, "lens": area.position + lens, "reach": reach * 1.15})
 		var c := area.position + lens
@@ -1045,6 +1045,8 @@ class Duel extends Mini:
 			end(1.0 if mine > his else 0.0)
 		else: stage_ = 0
 
+	func rolls() -> Array: return ["up", "down", "left", "right"]
+
 	func _input(e: InputEvent) -> void:
 		if ended or t < 0.3: return
 		var click: bool = e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT
@@ -1080,7 +1082,7 @@ class Duel extends Mini:
 	func pick(i: int) -> Rect2: return Rect2(area.position + Vector2(330, 112 + i * 56), Vector2(220, 48))
 
 	func _draw() -> void:
-		var tip := "%s: which card? %s: play it" % [Controls.key("move"), Controls.key("use")]
+		var tip := "%s: which card? %s: play it. %s: leave it" % [Controls.key("move"), Controls.key("use"), Controls.key("back")]
 		if stage_ == 1: tip = "%s: which number? %s: call it. %s: another card" % [Controls.key("move"), Controls.key("use"), Controls.key("back")]
 		if stage_ == 2: tip = "%s: carry on" % Controls.key("use")
 		frame("WHO'D WIN?" if twist() == "" else "%s: %s" % [(Mint.TWISTS[twist()][0] as String).to_upper(), Mint.TWISTS[twist()][1]], tip)

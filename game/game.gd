@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs the game: moves Norb, finds what he can use, keeps the guards honest, and gives the story its verbs.
 
-const VERSION := "0.54.0"
+const VERSION := "0.55.0"
 const ZOOM := {"court": 11.5, "ohioland": 12.5, "museum": 12.5, "quest": 13.0, "airport": 13.0, "sim": 12.5, "noir": 10.5, "lint": 12.0, "plant": 12.5, "basement": 10.0, "noelbase": 10.0, "pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "fair": 14.0, "lanes89": 13.0, "dream": 11.5, "school": 12.5, "noel": 12.5, "noelroof": 13.0, "under": 12.0, "ship": 12.0, "audit": 14.0}
 static var me: Game
 
@@ -181,6 +181,7 @@ func studio() -> void:
 func title(shown := true) -> void:
 	playing = false
 	busy = 0
+	errand = []
 	get_tree().paused = false
 	ui.over.z_index = 0
 	ui.hush()
@@ -366,6 +367,7 @@ func _continue() -> void:
 
 
 func _from_title() -> void:
+	errand = []
 	Settings.save()
 	for c in ui.over.get_children(): c.ended = true
 	await ui.fade(1.0, 0.6)
@@ -423,13 +425,20 @@ func pause(why := "") -> void:
 	Settings.save()
 	var rows: Array = [["Back to it", back], ["Settings", func() -> void: settings()], ["What was said", func() -> void: ui.over.add_child(_awake(Said.new({"back": _shut})))]]
 	if G.did("files") and G.special == "" and G.hero == "Norb": rows.insert(rows.size() - 1, ["What's left to find", func() -> void: ui.over.add_child(_awake(Left.Page.new({"back": _shut})))])
-	if Dossier.on(): rows.insert(rows.size() - 1, ["The dossier", func() -> void: ui.over.add_child(_awake(Dossier.Page.new({"back": _shut})))])
+	if Dossier.on():
+		var with := {"back": _shut}
+		if busy == 0: with["go"] = func(way: Array) -> void:
+			_shut()
+			back.call()
+			lead(way)
+		rows.insert(rows.size() - 1, ["The dossier", func() -> void: ui.over.add_child(_awake(Dossier.Page.new(with)))])
 	if Recall.open(self): rows.insert(2, ["Where was I?", func() -> void: ui.over.add_child(_awake(Recall.Page.new({"back": _shut})))])
 	if game_on and not game_on.ended and not is_page(game_on):
 		var m_ := game_on
 		rows.insert(1, ["Skip this bit", func() -> void:
 			m_.robot = true # it knows how to finish by itself
 			back.call()])
+		if can_help(m_): rows.insert(1, [func() -> String: return "Extra help: " + ("on" if Settings.helping else "off"), func(_w: int) -> void: lend_hand(m_, not Settings.helping), 1, "Wider, slower and kinder. Only for this one. The story goes on just the same."])
 	elif story.skippable():
 		rows.insert(1, ["Skip this bit", func() -> void:
 			back.call()
@@ -718,11 +727,15 @@ func play(m: Mini) -> float:
 	hush()
 	m.robot = robot
 	if not robot and not is_page(m): m.hold_on(0.7)
+	Settings.asked = false
+	Settings.helping = not robot and _helped.has(_kind(m))
+	if Settings.helping: m.set_meta("helped", true)
+	var wrong := Sound.bad
 	ui.over.add_child(m)
 	if ui.black.color.a > 0.0: ui.fade(0.0, 0.4) # whatever led up to it ended in the dark, and this is behind that
 	ui.way_out.visible = not is_page(m)
-	ui.way_out.text = Controls.tidy("%s: a breather, or skip this" % Controls.key("pause"))
-	if not robot and not is_page(m) and not G.did("stuck_tip"): _stuck(m)
+	_way_out()
+	if not robot and not is_page(m): _stuck(m)
 	if robot and _robot.ways and not is_page(m): _robot.way_out(m)
 	elif robot:
 		m.t = 1.5
@@ -734,6 +747,10 @@ func play(m: Mini) -> float:
 		else: m.robot = true
 	var s: float = await m.over
 	Badges.played(m, s, m.robot and not robot)
+	if not robot and not is_page(m) and not m.robot: # it's counted over all his goes at it
+		if s >= Badges.GOOD: _missed.erase(_kind(m))
+		else: _missed[_kind(m)] = _missed.get(_kind(m), 0) + maxi(1, Sound.bad - wrong)
+	Settings.helping = false
 	game_on = null
 	ui.way_out.visible = false
 	m.queue_free()
@@ -742,13 +759,55 @@ func play(m: Mini) -> float:
 	return s
 
 
-## More than a minute at one small game: say, once ever, that there's a way past it.
+const FEW := 4 # misses, before he's asked if he'd like some help
+var _missed := {} # how often he's missed at each kind of small game, till he does well at it
+var _helped := {} # the kinds he has extra help with, till he turns it off or stops playing
+var _offered := {} # and the ones he's been told about
+
+
+static func _kind(m: Mini) -> int:
+	return m.get_script().get_instance_id()
+
+
+func _way_out() -> void:
+	ui.way_out.text = Controls.tidy("%s%s: a breather, or skip this" % ["Extra help is on     " if Settings.helping else "", Controls.key("pause")])
+
+
+## It's a small game that can be made easier, and he's had enough trouble with it to want that. Game Night has its own say in how hard things are.
+func can_help(m: Mini) -> bool:
+	return Settings.asked and Settings.lent < 0 and not stopper.is_valid() and (Settings.helping or _offered.has(_kind(m)))
+
+
+func lend_hand(m: Mini, on: bool) -> void:
+	Settings.helping = on
+	if on:
+		if not m.has_meta("helped"): m.helped() # once in each go, or turning it off and on would add up
+		m.set_meta("helped", true)
+		_helped[_kind(m)] = true
+	else: _helped.erase(_kind(m))
+	_way_out()
+
+
+## A few misses, or more than a minute, at one small game: say, once for each, that there's help to be had. And, once ever, that there's a way past it.
 func _stuck(m: Mini, secs := 75.0) -> void:
-	await get_tree().create_timer(secs, false).timeout
-	if not is_instance_valid(m) or m.ended or m != game_on or G.did("stuck_tip"): return
+	var before := Sound.bad
+	var gone := 0.0
+	var can := false
+	while true:
+		await get_tree().create_timer(minf(1.0, secs), false).timeout
+		if not is_instance_valid(m) or m.ended or m != game_on or m.robot: return
+		gone += minf(1.0, secs)
+		var missed: int = Sound.bad - before + int(_missed.get(_kind(m), 0))
+		can = Settings.asked and not Settings.helping and not _offered.has(_kind(m)) and Settings.lent < 0 and not stopper.is_valid()
+		if can and (missed >= FEW or gone >= secs and missed > 0): break
+		if not can and gone >= secs:
+			if G.did("stuck_tip"): return
+			break
+	if can: _offered[_kind(m)] = true
 	G.flags["stuck_tip"] = true
+	var tip := "Tricky one? Press %s for some extra help with it, or to skip it." if can else "Stuck? Press %s and choose Skip this bit. The story carries on just the same."
 	var p := ui.panel(Color(0.045, 0.045, 0.055, 0.94), UI.AMBER, 9)
-	p.add_child(ui.words("Stuck? Press %s and choose Skip this bit. The story carries on just the same." % Controls.key("pause"), 22, UI.AMBER, Kit.bold))
+	p.add_child(ui.words(tip % Controls.key("pause"), 22, UI.AMBER, Kit.bold))
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	m.add_child(p)
 	p.reset_size()

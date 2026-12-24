@@ -97,7 +97,7 @@ static func played(m: Mini, score: float, skipped: bool) -> void:
 	var r := _run(k)
 	r["games"] = true
 	if skipped or score < GOOD: r.hands = false
-	if Settings.level < 2: r.spicy = false
+	if Settings.level < 2 or Settings.helping: r.spicy = false
 
 
 ## Somebody's got him.

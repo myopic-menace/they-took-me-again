@@ -93,8 +93,11 @@ func _ready() -> void:
 	paintings()
 	await pausing()
 	await tracks()
+	await clued()
+	parts()
 	await hinted()
 	await small_games()
+	await holding()
 	await sneaking()
 	await photos()
 	await bus()
@@ -355,6 +358,21 @@ func menus() -> void:
 	await press(JOY_BUTTON_B)
 	await frames(4)
 	check(page() == null and g.busy == 0, "B puts them away")
+	# over the pause menu too, and it's him who's looked up, not whoever has the next save
+	G.cases["pie"] = 1 # which takes him to the diner
+	G.flags["been_pudding"] = true
+	await press(JOY_BUTTON_START)
+	var menu: Mini.Menu = page()
+	for row: Array in menu.rows:
+		if row[0] == "The dossier": row[1].call()
+	await frames(3)
+	var about: Dossier.Page = page()
+	about.at_ = about.who.find("Wanda")
+	await frames(3)
+	await press(JOY_BUTTON_A)
+	await frames(6)
+	check(page() == null and not get_tree().paused and not g.errand.is_empty() and g.errand[2] == "Wanda", "the way to somebody, from the pause menu")
+	g.errand = []
 
 
 ## Picking what he's working on: a case, then the main story, and nothing he walks into takes its place.
@@ -400,6 +418,84 @@ func tracks() -> void:
 	await frames(5)
 	check(not g.ui.second and not g.ui.case_box.visible and not Track.choice(), "in the middle of something, that's what he's on")
 	g.story.now.erase("no_cases")
+
+
+## What he's found out is on the page of the case, and beside the names when it's time to say one. A wrong one puts a ring round a clue.
+func clued() -> void:
+	await jump("sheriff")
+	G.flags["files"] = true
+	var c := Cases.find("tenders")
+	G.cases["tenders"] = c.stops.size() - 1
+	G.follow = "tenders"
+	check(Clues.got("tenders").size() == c.stops.size() - 1, "a clue for every stop he's been to, and none for the rest")
+	G.cases["tenders"] = c.stops.size()
+	g.story._case("tenders")
+	for i in 200:
+		if g.ui._asking: break
+		if g.ui.talk.visible: await press(JOY_BUTTON_A)
+		await frames(3)
+	check(g.ui._asking and g.ui.notes.is_visible_in_tree(), "his clues are there when he's asked for a name")
+	await frames(3)
+	check(not g.ui.notes.get_rect().intersects(g.ui.talk.get_rect()) and Rect2(Vector2.ZERO, g.ui.size).encloses(g.ui.notes.get_rect()), "beside the names, not over them")
+	await _think()
+	await press(JOY_BUTTON_DPAD_DOWN)
+	await press(JOY_BUTTON_A)
+	check(not g.ui.notes.visible, "and gone when he's said one")
+	for i in 200:
+		if g.ui._asking: break
+		await press(JOY_BUTTON_A)
+		await frames(3)
+	check(int(G.cases.tenders) == c.stops.size() and g.ui.notes.visible, "a wrong name, and he can look at them again")
+	await _think()
+	await press(JOY_BUTTON_A)
+	await read_on()
+	check(int(G.cases.tenders) == -1 and not g.ui.notes.visible, "the right one closes it")
+	G.cases["golden"] = 2
+	var was := g.story.now
+	g.story.now = {"id": "gt_river"}
+	check(Clues.got("golden").size() == 1, "nothing about a mission till he's back from it")
+	g.story.now = was
+	check(Clues.got("golden").size() == 2, "and then there is")
+	for q: Dictionary in Cases.LIST:
+		if q.has("q"):
+			var bad_ := range(q.stops.size()).filter(func(i: int) -> bool: return Clues.line(q.id, i).length() not in range(8, 111))
+			if not bad_.is_empty() or Clues.tell(q.id) not in range(q.stops.size()): check(false, "%s has a line for each clue, and one that gives it away" % q.id)
+	for k: String in Plus.MIXED:
+		if not Clues.AGAIN.has(k): check(false, "%s has its other clue" % k)
+
+
+## A name isn't taken till he's had time to see it, and that's by the clock on the wall.
+func _think() -> void:
+	var at := Time.get_ticks_msec()
+	while Time.get_ticks_msec() - at < 450: await frames(1)
+
+
+## The main story, quick ones, long ones, and what's closed, each under its own name, and every one of them can be got to.
+func parts() -> void:
+	for c: Dictionary in Cases.LIST:
+		G.cases[c.id] = -1 if Cases.nth(c.id) % 5 == 0 else 1 if Cases.nth(c.id) % 7 == 0 else 0
+	G.cases["last"] = 0
+	G.chapter = 7
+	var f := Cases.Files.new()
+	g.ui.over.add_child(f)
+	var l := f.ids()
+	var heads := f.lines.filter(func(q: Variant) -> bool: return q is String)
+	check(heads.size() == 4 and heads[0] == "MAIN STORY" and heads[3].begins_with("CLOSED"), "four parts to The Files: %s" % [heads])
+	var once := {}
+	for k: String in l: once[k] = true
+	var seen := true
+	for i in range(l.size()) + range(l.size() - 1, -1, -1):
+		f.at_ = i
+		f._turn()
+		seen = seen and f.on_page(i)
+	check(once.size() == l.size() and seen and f.top == 0, "each is there once, and on the page when he's on it")
+	check(Cases.part("ch8") == 0 and Cases.part("pie") == 1 and Cases.part("fedorajob") == 2, "a chapter, a quick one and a long one")
+	var was := g.story.now
+	for q: Array in [["cu_plan", 0], ["fj_crew", 2]]:
+		g.story.now = {"id": q[0], "aside": true}
+		check(Cases.part(Track.STORY) == q[1], "a mission's filed with its case: " + q[0])
+	g.story.now = was
+	f.queue_free()
 
 
 ## The buttons along the bottom: there while they're new, gone once he knows them, and back when he stands about.
@@ -663,6 +759,147 @@ func small_games() -> void:
 	check(score[0] >= 0.5, "three frames of bowling finish, score %s" % score[0])
 
 
+## A few misses at a small game, and there's help to be had with that one, for as long as he likes.
+func helped(run: Callable) -> void:
+	var timing := func() -> Mini: return Mini.Timing.new({"title": "A TEST", "rounds": [["Now.", 0.2, 1.0], ["Now.", 0.2, 1.0]]})
+	Settings.level = 1
+	run.call(timing.call())
+	await frames(100)
+	var m := page() as Mini.Timing
+	var plain := m.wide()
+	check(not g.can_help(m), "nobody's offered help before he's missed anything")
+	for i in 4: Sound.play("bonk")
+	await frames(130)
+	check(g.can_help(m), "after a few misses there's help to be had")
+	await press(JOY_BUTTON_START)
+	await frames(4)
+	var menu := page() as Mini.Menu
+	var row := range(menu.rows.size()).filter(func(i: int) -> bool: return menu.rows[i][0] is Callable and str(menu.rows[i][0].call()).begins_with("Extra help"))
+	check(row.size() == 1, "and it's in the pause menu")
+	menu.go(row[0], 1)
+	menu.rows[0][1].call()
+	await frames(4)
+	check(Settings.helping and m.wide() > plain * 1.2 and Settings.level == 1, "it makes the green wider, and leaves the challenge he chose alone")
+	m.end(0.2)
+	await frames(4)
+	check(not Settings.helping, "it goes when the game does")
+	run.call(timing.call())
+	await frames(60)
+	check(Settings.helping, "and it's there for his next go at it")
+	g.lend_hand(page(), false)
+	check(not Settings.helping, "until he turns it off")
+	page().end(1.0)
+	await frames(4)
+	for late: Mini in [Mini2.Mow.new({}), ConGames.Tote.new({}), ConGames.Aisle.new({}), CandleGames.Hide.new({}), Trouble.Fuses.new({})]: # the ones worked out when they begin
+		run.call(late)
+		await frames(60)
+		var had: Variant = late.get("left")
+		g.lend_hand(late, true)
+		g.lend_hand(late, false)
+		g.lend_hand(late, true)
+		await frames(10)
+		check(Settings.helping and (late is not Mini2.Mow or late.left > had + 15.0 and late.left < had + 25.0), "help halfway through one that was worked out when it began")
+		g.lend_hand(late, false)
+		late.end(1.0)
+		await frames(4)
+	run.call(Mini2.Pairs.new({}))
+	await frames(60)
+	check(not Settings.helping and not g.can_help(page()), "and only for that one")
+	page().end(1.0)
+	await frames(4)
+
+
+## Holding a direction, holding the button, and the ways out, in games that each had their own idea of it.
+func holding() -> void:
+	var score := [-1.0]
+	var run := func(m: Mini) -> void:
+		score[0] = -1.0
+		score[0] = await g.play(m)
+	var a := func(down: bool) -> void:
+		var e := InputEventJoypadButton.new()
+		e.button_index = JOY_BUTTON_A
+		e.pressed = down
+		Input.parse_input_event(e)
+	run.call(Chores.play("mustard"))
+	for i in 3000:
+		var m := page() as Kitchen.Dip
+		if m == null or m.ended:
+			break
+		a.call(m.state == "down" and m.t > 0.5 and m.deep < m.line - 0.01)
+		await frames(1)
+	a.call(false)
+	await frames(60)
+	check(score[0] == 1.0, "the last tender takes three dips, score %s" % score[0])
+	run.call(Chores.play("dishes"))
+	for i in 6000:
+		var m := page() as Mini2.Stack
+		if m == null or m.ended:
+			break
+		if m.t > 1.0 and absf(m.x - m.top()[0]) < 8.0:
+			await press(JOY_BUTTON_A)
+		await frames(1)
+	await frames(90)
+	check(score[0] == 1.0, "nine dishes can be stacked, score %s" % score[0])
+	run.call(Mini2.Pairs.new({}))
+	await frames(60)
+	var pairs := page() as Mini2.Pairs
+	pairs.at_ = 0
+	stick(Vector2(1, 0))
+	await frames(4)
+	check(pairs.at_ == 1, "a push of the stick is one card, not %d" % pairs.at_)
+	await frames(46)
+	stick(Vector2.ZERO)
+	await frames(2)
+	check(pairs.at_ > 3, "and held, it goes on along the cards")
+	pairs.end(1.0)
+	await frames(4)
+	var mix := Snacks.Mix.new({})
+	run.call(mix)
+	await frames(60)
+	mix.go()
+	await press(JOY_BUTTON_A)
+	await frames(60)
+	check(mix.level < 0.05 and mix.n == 0, "a tap doesn't go on pouring by itself")
+	a.call(true)
+	await frames(40)
+	check(mix.level > 0.1, "holding pours")
+	a.call(false)
+	await frames(3)
+	check(mix.n == 1, "and letting go stops it")
+	mix.end(1.0)
+	await frames(4)
+	var hat := Mlady.Tip.new({})
+	run.call(hat)
+	await frames(100)
+	a.call(true) # before they've got there
+	for i in 200:
+		if hat.tip > 0.1: break
+		await frames(1)
+	check(hat.tip > 0.1, "the hat tips for anybody who comes along while he's holding it")
+	a.call(false)
+	await frames(3)
+	check(hat.done_ and not hat.held, "and stops when he lets go")
+	hat.end(1.0)
+	await frames(4)
+	await g.ui.fade(1.0, 0.1)
+	run.call(Heist.Rope.new())
+	await frames(60)
+	check(g.ui.black.color.a < 0.05, "a small game between two places isn't played in the dark")
+	page().end(1.0)
+	await frames(4)
+	await helped(run)
+	run.call(OddGames.Couch.new({"plan": OddGames.Couch.PLANS.keys()[0], "who": "Gus"}))
+	await frames(60)
+	await press(JOY_BUTTON_B)
+	await frames(4)
+	var out := page() as Mini.Menu
+	check(get_tree().paused and out != null, "back leads out of the couch too")
+	if out:
+		out.rows[1][1].call()
+		await frames(200)
+	check(score[0] >= 0.0 and g.busy == 0, "and the couch is behind him")
+
+
 ## What counts is what he was told to try: any of the gnomes, and the pond from any side of it.
 func photos() -> void:
 	await jump("photos")
@@ -807,7 +1044,9 @@ func pick(row: String) -> void:
 ## More than one saved game, and the modes, from the title and with a controller only.
 func several() -> void:
 	G.save()
+	g.errand = ["pudding", "@Wanda", "Wanda"]
 	g.title()
+	check(g.errand.is_empty(), "the way he'd looked up isn't there for the next save")
 	await frames(80)
 	var his: String = G.saved().step_id
 	await pick("Saved games")

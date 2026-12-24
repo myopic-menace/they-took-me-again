@@ -149,4 +149,9 @@ const FACTS := [
 	["@Regular Steve", "We say \"good morning\" until noon, Steve. After that it's a REVIEW."],
 	["@Town Mime", "Silence is golden. That's why they keep it in a VAULT."],
 	["@Some Kid", "Because of MAGNETS, kid. The answer's nearly always magnets."],
+	"A compass doesn't point at the North Pole. It points at somewhere in the ARCTIC, and it won't say why.",
+	"The North Pole moves about thirty miles a year. Nobody's CHASING it.",
+	"Old maps put sea monsters where they'd run out of coast. I respect that. It's HONEST.",
+	"Mapmakers used to put in towns that didn't exist, to catch people copying. I've checked. We're REAL.",
+	["@Ms. Quill", "The oldest library book ever returned was nearly three hundred years late, Ms. Quill. I'm practically EARLY."],
 ]

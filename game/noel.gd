@@ -642,6 +642,8 @@ class Ring extends Mini:
 	func rect(i: int) -> Rect2:
 		return Rect2(area.position + Vector2(20, 58 + i * 46), Vector2(520, 43))
 
+	func rolls() -> Array: return ["up", "down", "left", "right"]
+
 	func _input(e: InputEvent) -> void:
 		if ended or t < 0.4: return
 		if e.is_action_pressed("g_down"): row = posmod(row + 1, 9)

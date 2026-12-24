@@ -258,7 +258,7 @@ class Tip extends Mini:
 		for i in 3:
 			draw_circle(r.position + Vector2(374 + i * 26, 390), 8, UI.GREEN if i < n or won and i == n else Color("3a4042"))
 		if said != "":
-			middle(r.position + Vector2(400, 300), said, 30, UI.GREEN if won else Color("ff8a6a"), Kit.title)
+			shout(r.position + Vector2(400, 300), said, 30, UI.GREEN if won else Color("ff8a6a"), Kit.title)
 
 
 # ================================================================ the raccoons

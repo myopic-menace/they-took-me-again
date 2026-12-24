@@ -11,7 +11,11 @@ var outlines := true
 const LEVELS := [["Gentle", "Wide targets, slow clocks, sleepy guards."], ["Regular", "How it comes."], ["Tricky", "Smaller, faster, and they've had a coffee."], ["Extra spicy", "For people who read the comments."]]
 var level := 1 # one of LEVELS
 var easy: bool: # the gentlest
-	get: return level == 0
+	get:
+		asked = true
+		return level == 0 or helping
+var helping := false # extra help with the small game that's on, and only that one: see lend_hand() in game.gd. It isn't kept
+var asked := false # the small game that's on is one that can be made easier
 var full := true
 var speed := 0 # pictures a second, at most. 0 is as many as it can. Fewer is kinder to a battery.
 var reading := 1 # how fast people talk: 0 unhurried, 1 as they do, 2 quick, 3 all at once
@@ -68,7 +72,10 @@ func fresh() -> void:
 
 ## A number that depends on how hard he likes it: what it is on Gentle, and on Regular. Tricky goes half as far again the
 ## other way, and Extra spicy all the way. So by(1.5, 1.0) is 1.5, 1, 0.82 or 0.67, and by(0.75, 1.0) is 0.75, 1, 1.15 or 1.33.
+## With extra help it's Gentle, or half as far again for somebody who's on Gentle already.
 func by(gentle: float, regular: float) -> float:
+	asked = true
+	if helping: return gentle if level > 0 or gentle == 0.0 or regular == 0.0 else gentle * pow(gentle / regular, 0.5)
 	if level == 0: return gentle
 	if level == 1 or gentle == 0.0 or regular == 0.0: return regular
 	return regular * pow(regular / gentle, 0.5 if level == 2 else 1.0)

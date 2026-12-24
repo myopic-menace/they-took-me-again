@@ -323,7 +323,7 @@ class Dial extends Mini:
 # ================================================================ the bleep button
 class Bleep extends Mini:
 	## The story goes by, one word at a time. Bleep the ones the whole town mustn't hear.
-	const STORY := "When Norbert was four he wore a *bonnet to the bank and he told the teller he was a *princess and then he did a *puddle on the good carpet so we wrapped him in a *tablecloth and he sang the *bathtub song to the whole police department with no *trousers on and the mayor said that is a very *small boy and he still has the *photograph in his *wallet"
+	const STORY := "When Norbert was four he wore a *bonnet to the bank and he told the teller he was a *princess and then he asked the manager for a *cuddle so we wrapped him in a *tablecloth and he sang the *bathtub song to the whole police department with a *colander on and the mayor said that is a very *small boy and he still has the *photograph in his *wallet"
 	var words: Array = [] # [word, where it is, bad, bleeped, passed]
 	var x := 0.0
 	var hits := 0
@@ -478,7 +478,7 @@ class Hunt extends Mini:
 			draw_arc(at + HOUSE, 26 + sin(t * 8.0) * 4.0, 0, TAU, 24, Color("c8322a"), 4.0)
 			middle(at + HOUSE + Vector2(0, 52), "NEXT DOOR TO MY HOUSE?!", 24, Color("a83028"), Kit.bold)
 		if said != "":
-			middle(Vector2(area.get_center().x, at.y + 60), said, 38, Color("3a6a3a") if pause > 0.7 or lines.size() > n - 1 and said.begins_with("G") else Color("a83028"), Kit.title)
+			shout(Vector2(area.get_center().x, at.y + 60), said, 38, UI.GREEN if said.begins_with("G") else Color("ff6a5a"), Kit.title)
 
 
 # ================================================================ the tower
@@ -599,4 +599,4 @@ class Climb extends Mini:
 		draw_rect(Rect2(c.x - 230, size.y - 70, 460, 44), Color(0, 0, 0, 0.7))
 		middle(Vector2(c.x, size.y - 40), ("%s: climb" % Controls.key("move")) if go else "STOP CLIMBING. HOLD ON TO THE TOWER.", 26, UI.TEXT if go else Color("ff8a6a"))
 		if said_t > 0.0:
-			middle(Vector2(c.x, c.y - 150), said, 36, UI.AMBER, Kit.title)
+			shout(Vector2(c.x, c.y - 150), said, 36, UI.AMBER, Kit.title)

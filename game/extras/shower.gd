@@ -32,7 +32,7 @@ const CASES := [
 ]
 const OUT := [["sh_ida", "Get out of it: ask Mrs. Hendershot", "She's got a hose. That's OUTSIDE water. It might count.", "@Mrs. Hendershot"], ["sh_law", "Get out of it: ask the Sheriff", "She can't just take a man's SINK. There'll be a law.", "@Sheriff Buckley"], ["sh_note", "Get out of it: ask Ms. Quill", "The library's got a book for everything. There'll be one about how a sink's BETTER for you.", "@Ms. Quill"]]
 const KIT := [["sh_k_towel", "Get ready: a towel", "There's one on the end of Mom's bed. It's the GOOD one.", "mombed"], ["sh_k_soap", "Get ready: soap", "Mom's dresser. There's a little shell. It's for GUESTS.", "momdresser"], ["sh_k_duck", "Get ready: somebody to go in with", "Down the back of the couch. He's been there since I was SIX.", "couch"]]
-const FIGHT := [["sh_f_knobs", "The first trial: Hot and Cold", "Two pillars. Neither of them means what it SAYS.", "sh_hot"], ["sh_f_spray", "The second trial: the Rain", "It's up there. It's got two hundred EYES.", "sh_head"], ["sh_f_hair", "The last trial: the Bottle", "\"LATHER. RINSE. REPEAT.\" It never says when to STOP.", "sh_bottle"]]
+const FIGHT := [["sh_f_knobs", "The first trial: Hot and Cold", "Try the two knobs. Neither of them means what it SAYS.", "sh_hot"], ["sh_f_spray", "The second trial: the Rain", "Look up at the shower head. It's got two hundred EYES.", "sh_head"], ["sh_f_hair", "The last trial: the Bottle", "\"LATHER. RINSE. REPEAT.\" It never says when to STOP.", "sh_bottle"]]
 
 var s: Story
 var g: Game:
@@ -510,7 +510,7 @@ class Downwind extends Mini:
 
 class Knobs extends Mini:
 	## The water does what he told it a moment ago. Somebody's always running a tap.
-	const WHO := [["Mom's started the DISHWASHER.", 0.26], ["Somebody flushed. SOMEBODY FLUSHED.", 0.34], ["Next door's filled a paddling pool.", -0.22], ["The gnomes have got a SPRINKLER.", 0.2], ["The boiler's had an IDEA.", -0.3]]
+	const WHO := [["Mom's started the DISHWASHER.", 0.26], ["Somebody flushed. SOMEBODY FLUSHED.", 0.34], ["Next door filled a kiddie pool.", -0.22], ["The gnomes have got a SPRINKLER.", 0.2], ["The boiler's had an IDEA.", -0.3]]
 	var knob := 0.12
 	var temp := 0.1
 	var push := 0.0
@@ -589,7 +589,7 @@ class Knobs extends Mini:
 		var ang := -2.4 + knob * 4.8 - PI / 2
 		for i in 4: draw_line(k, k + Vector2.from_angle(ang + i * PI / 2) * 74, Color("8a969c"), 20)
 		draw_line(k, k + Vector2.from_angle(ang) * 78, Color("d8483a"), 12); draw_circle(k, 20, Color("f4f4ee"))
-		text(a + Vector2(476, 330), "COLD", 24, Color("2a5ab8"), Kit.bold); text(a + Vector2(692, 330), "HOT", 24, Color("b83a2a"), Kit.bold)
+		text(a + Vector2(460, 330), "COLD", 24, Color("2a5ab8"), Kit.bold); text(a + Vector2(692, 330), "HOT", 24, Color("b83a2a"), Kit.bold)
 		bar(a + Vector2(360, 424), 480, good / need(), UI.GREEN)
 		text(a + Vector2(360, 462), "Getting used to it", 20, Color("22343a"), Kit.bold)
 		if line_t > 0.0: ConGames.bubble(self, a + Vector2(600, 226), line, UI.AMBER, 22)

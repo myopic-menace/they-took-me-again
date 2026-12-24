@@ -388,7 +388,7 @@ class Race extends Mini:
 			for i in 16: if fx < 850: draw_rect(Rect2(a + Vector2(fx + (i % 2) * 14, 172 + i * 19), Vector2(14, 19)), Color("1b1a1e"))
 		for l in LANES:
 			for q: Array in things:
-				if q[1] != l or q[0] < 24 or q[0] > 840: continue
+				if q[1] != l or q[0] < 36 or q[0] > 840: continue
 				var p := a + Vector2(q[0], 226 + l * 76)
 				match int(q[2]):
 					0:
@@ -406,6 +406,7 @@ class Race extends Mini:
 			if l == int(roundf(y)):
 				if gap < 1.05: _goose(a + Vector2(maxf(66.0, 292.0 - gap * 300.0), 232 + y * 76), 1.05, Color("5ab05a"), true, t * 17.0)
 				_goose(a + Vector2(330, 232 + y * 76), 0.86, Color("3a6ac8"), false, t * 20.0)
+		edges(Rect2(a + Vector2(20, 56), Vector2(840, 420)))
 		bar(a + Vector2(330, 76), 220, went, UI.GREEN)
 		text(a + Vector2(44, 92), "BITTEN: %d" % bites, 24, UI.TEXT, Kit.bold)
 		if said_t > 0.0:
@@ -538,7 +539,7 @@ class Hands extends Mini:
 			draw_arc(a + Vector2(440, 104), 26, -PI / 2, -PI / 2 + TAU * left, 32, UI.AMBER if left > 0.35 else Color("ff5a4a"), 9)
 			if n < 5: middle(a + Vector2(440, 164), CALLS[kind], 32, UI.TEXT, Kit.title)
 		else:
-			middle(a + Vector2(440, 118), "GOOD." if last else "NO.", 44, UI.GREEN if last else Color("ff6a5a"), Kit.title)
+			shout(a + Vector2(430, 124), "GOOD." if last else "NO.", 40, UI.GREEN if last else Color("ff6a5a"), Kit.title)
 		# him
 		var me := a + Vector2(170, 210)
 		draw_rect(Rect2(me + Vector2(-70, 60), Vector2(140, 206)), Color("2b2a30"))
@@ -554,7 +555,8 @@ class Hands extends Mini:
 		draw_line(me + Vector2(40, 100), paw, Color("2b2a30"), 32)
 		draw_circle(paw, 21, Color("ecc4aa"))
 		bar(a + Vector2(600, 76), 240, mood, UI.GREEN)
-		text(a + Vector2(520, 92), "POLLS", 24, UI.TEXT, Kit.bold)
+		text(a + Vector2(526, 92), "POLLS", 24, UI.TEXT, Kit.bold)
+		draw_rect(Rect2(a + Vector2(30, 68), Vector2(108, 32)), Color(0.05, 0.05, 0.06, 0.86))
 		text(a + Vector2(40, 92), "%d of %d" % [mini(n, WANT), WANT], 24, UI.DIM, Kit.bold)
 		if said_t > 0.0:
 			draw_rect(Rect2(a + Vector2(20, 436), Vector2(840, 40)), Color(0, 0, 0, 0.75))
