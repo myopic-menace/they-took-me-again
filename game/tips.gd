@@ -97,7 +97,7 @@ const CULPRITS := [
 ]
 const GOLD := 18 # how many he closes before they send the gold phone
 const HELLOS := ["Tip Line. You're talking to the truth. Speak UP.", "Tip Line. This call's being recorded. By me. On PURPOSE.", "Tip Line. Is this line secure? Because MINE isn't.", "Tip Line. If this is about the meatloaf, Mother, I'm coming.", "Tip Line. We never close. I'd LIKE to close.", "Tip Line. You're caller number one. You're ALWAYS caller number one."]
-const DONE := ["Case closed. That's the sound of JUSTICE. And my knees.", "Filed. Under \"F\". For \"FINALLY\".", "Another one for the drawer. I'm going to need a bigger DRAWER.", "Solved it. Nobody'll ever know. I'll tell EVERYBODY.", "And THAT'S how it's done. In sandals.", "Closed. Eleven minutes. Nine of them were looking for my pen."]
+const DONE := ["Case closed. That's the sound of JUSTICE. And my knees.", "Filed. Under \"F\". For \"FINALLY\".", "Another one for the drawer. The drawer's started pushing BACK.", "Solved it. Nobody'll ever know. I'll tell EVERYBODY.", "And THAT'S how it's done. In sandals.", "Closed. Eleven minutes. Nine of them were looking for my pen."]
 
 
 static func ready() -> bool:
