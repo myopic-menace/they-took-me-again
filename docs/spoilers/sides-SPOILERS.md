@@ -29,3 +29,13 @@ pick from). In the morning he tells her "the Department" did it. She keeps a log
 him, two knocks in three. The dots stay on his map, and the hydrants stay painted.
 
 The places only make a face on his map, which is seen from the corner. The robot checks that they still do.
+
+## 3. The Handle Points The Way (sd_ladles.gd)
+Nine chalk ladles on the sidewalks, from Gravy Boulevard to Last Street. The handle points at the next one, a street or more off, and
+there's something in every bowl. One has a pickle in it and is crossed out. At the end is the lodge, and the slot in its inside door
+(landmarks.gd) asks two things: what goes in first (the onion), and what never does (the pickle). It's all on the mission's page, and
+he can try again as often as he likes.
+
+The Loyal Order of the Ladle gives supper to anybody who's short that week. Under a banner nobody came. As a secret society, thirty
+came the first week. He sees somebody he knows in there, and says he didn't see anybody, which is the oath. The door stays shut to him,
+Percy Ludlow comes out. Afterwards every other knock on the slot is Percy's, and the rest are what they always were.
