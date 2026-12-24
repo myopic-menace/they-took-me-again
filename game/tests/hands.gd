@@ -88,6 +88,7 @@ func _ready() -> void:
 	rows.queue_free()
 	await frames(3)
 	check(page() is Game.TitlePage and page().rows.size() == 4 + Extras.rows(g).size(), "title is showing, with nothing to continue")
+	await studio()
 	await menus()
 	paintings()
 	await pausing()
@@ -101,6 +102,31 @@ func _ready() -> void:
 		DirAccess.remove_absolute(G.PATH)
 	print("HANDS PASSED" if bad == 0 else "HANDS FAILED: %d" % bad)
 	get_tree().quit(bad)
+
+
+## Who made it: plays before the title, whatever he holds or presses, and hands over.
+func studio() -> void:
+	page().queue_free()
+	await frames(2)
+	g.studio()
+	await frames(100)
+	var intro: Node = g.get_child(-1)
+	check(intro.has_signal("opening") and intro.t > 1.4 and page() is Game.TitlePage, "the studio intro plays, with the title behind it")
+	stick(Vector2(0, 1))
+	await frames(100)
+	stick(Vector2.ZERO)
+	await frames(130)
+	check(page().at_ == 0 and page().can_process(), "it plays to the end, and a stick held meanwhile moved nothing")
+	check(not is_instance_valid(intro), "and then it's gone")
+	page().queue_free()
+	await frames(2)
+	g.studio()
+	await frames(40)
+	intro = g.get_child(-1)
+	await press(JOY_BUTTON_A)
+	check(intro.t > 4.0 and page() is Game.TitlePage, "a button skips it, and starts nothing")
+	await frames(80)
+	check(page() is Game.TitlePage and page().can_process(), "and it's the title")
 
 
 ## The form at the start: he can't leave owing points.
