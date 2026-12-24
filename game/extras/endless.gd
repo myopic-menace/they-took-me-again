@@ -877,6 +877,7 @@ func _lost() -> void:
 	var out := func() -> void:
 		for c in g.ui.over.get_children(): c.queue_free()
 		g.busy = 0
+	g.ui.black.color.a = 0.0 # or this is behind it
 	g.ui.over.add_child(Mini.Menu.new({"head": "HE WENT OUTSIDE ON DAY %d" % n, "sub": "%s%s  Bored %d people. Hid from %d. %s" % ["" if how == "" else str(Knocks.RULES[how][0]) + ".  ", ENDS[why][1], told, hid, "His best yet." if n > best else "Best: %d." % best], "shade": 0.92,
 		"rows": [["Again", func() -> void:
 			var who := G.traits.duplicate()
