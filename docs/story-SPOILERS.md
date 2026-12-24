@@ -87,3 +87,5 @@ The Petty Drawer (0.37, `petty.gd`, the filing cabinet in the Sheriff's office, 
 9. The live show. Rex lost his brother Greg to a light over a field, and has looked ever since; Greg has been happy on Vleem the whole time. Norb talks on air till Zib's safe, then picks: the truth, a hoax, Pam's box (Rex's own fakery), or the plug. Kept in `G.choices.ending`, and the town is different after each. It can be replayed from The Files; all endings seen are in `G.choices.endings`.
 
 Neighbors (`extras/neighbors.gd`): five stories told a bit at a time by saying hello, about seven minutes of play between bits. Steve's pet potato Dog, who's buried and comes up as fourteen puppies; Wanda's soup is her mother's; Mrs. Hendershot cuts the hedge to see that Norb's light is on, and he builds her a gate; the Sheriff courts Dot in parking tickets; Ms. Quill has Norb read an overdue picture book to children.
+
+The town asks him (`extras/town.gd`): six questions (a statue, the streetlights, the water, the birds, the motto, the week), three answers each. Whatever he says gets done and stays. Later somebody complains, and he stands by it or puts up a "sorry" card.
