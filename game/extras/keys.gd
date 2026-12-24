@@ -208,7 +208,7 @@ static func robot(g: Game) -> void:
 		if opened(id): bad.call("%s opened by itself" % id)
 		await s.use(a[0])
 		if q.key not in G.items: bad.call("%s wasn't there" % q.key)
-		g.free_at = -1000
+		g.free_for = 99.0
 		await g.wait(0.3)
 		await use(s, id)
 		if not opened(id) or not there.call(): bad.call("%s won't open with its key" % id)
