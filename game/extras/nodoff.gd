@@ -202,6 +202,7 @@ static func robot(g: Game) -> void:
 	G.cases["decaf"] = -1
 	for i in KINDS.size() + 1:
 		if G.place != "pudding": await g.go("pudding", "square")
+		g.ui.fade(0.0, 0.0)
 		s.people("pudding")
 		while g.busy > 0: await g.get_tree().process_frame
 		var was: Dictionary = s.now
