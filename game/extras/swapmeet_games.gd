@@ -104,6 +104,7 @@ class Deal extends Mini:
 		SwapGames.pips(self, r.position + Vector2(r.size.x / 2 - 47, 200), q[1], more)
 
 	func _draw() -> void:
+		corner = false # there's something there already
 		frame("%s'S TABLE" % (o.who as String).to_upper(), "%s to offer it   %s to leave it" % [Controls.key("use"), Controls.key("back")])
 		var a := area.position
 		var kind: Array = SwapMeet.KINDS[o.want]
@@ -323,6 +324,7 @@ class Shelf extends Mini:
 
 	func _draw() -> void:
 		var have := SwapMeet.shelf()
+		corner = false # there's something there already
 		frame("MY TABLE", "%s to leave" % Controls.key("back"))
 		draw_string(Kit.bold, area.position + Vector2(400, 40), "%d of %d   Best day: %d" % [have.size(), SwapMeet.ITEMS.size(), int(SwapMeet.box().get("best", 0))], HORIZONTAL_ALIGNMENT_RIGHT, 456, 23, UI.AMBER)
 		var ids := SwapMeet.ITEMS.keys()

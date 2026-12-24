@@ -18,12 +18,19 @@ class Mow extends Mini:
 	var hits := 0
 
 	func begin() -> void:
-		left = Settings.by(65.0, 50.0)
-		while gnomes.size() < 5:
+		left = Settings.by(65.0, 50.0) - float(o.get("less", 0.0))
+		_place()
+
+	func _place() -> void:
+		gnomes = []
+		var tries := 0
+		while gnomes.size() < int(o.get("gnomes", 5)) and tries < 400:
+			tries += 1
 			var c := Vector2i(randi_range(2, W - 2), randi_range(1, H - 2))
 			var near := false
 			for g: Vector2i in gnomes:
 				if (g - c).length() < 2.5: near = true
+			if (Vector2(c) + Vector2(0.5, 0.5)).distance_to(pos) < 2.0: near = true
 			if not near: gnomes.append(c)
 
 	func total() -> int:
@@ -61,7 +68,7 @@ class Mow extends Mini:
 			end(float(cut.size()) / total(), 0.9)
 
 	func _draw() -> void:
-		frame("MOW THE LAWN", "%s drives. Cut it all. Mind the gnomes." % Controls.key("move"))
+		frame(o.get("title", "MOW THE LAWN"), "%s drives. Cut it all. Mind the gnomes." % Controls.key("move"))
 		var k := 52.0
 		var o_ := area.position + Vector2(50, 62)
 		for y in H:
@@ -125,7 +132,7 @@ class Stack extends Mini:
 			f[0].position.y += f[1] * dt
 		if ended:
 			return
-		x += way * dt * (300.0 + layers.size() * 34.0) * Settings.by(0.75, 1.0)
+		x += way * dt * (300.0 + layers.size() * 34.0) * Settings.by(0.75, 1.0) * float(o.get("fast", 1.0))
 		var w: float = top()[1]
 		if x < 30.0: way = 1.0
 		if x + w > 850.0: way = -1.0
@@ -213,7 +220,7 @@ class Catch extends Mini:
 		x = clampf(x + Controls.stick().x * dt * 760.0, 80.0, 800.0)
 		if next <= 0.0 and left > 2.0:
 			next = randf_range(0.32, 0.62)
-			bits.append([randf_range(70, 810), 60.0, randf_range(170, 270) * Settings.by(0.8, 1.0), 0 if randf() < 0.72 else 1, randf() * 6.0])
+			bits.append([randf_range(70, 810), 60.0, randf_range(170, 270) * Settings.by(0.8, 1.0) * float(o.get("fast", 1.0)), 0 if randf() < 0.72 else 1, randf() * 6.0])
 		for b: Array in bits.duplicate():
 			b[1] += b[2] * dt
 			b[4] += dt * 2.0
@@ -540,10 +547,13 @@ class Claw extends Mini:
 	var goes := 4
 	var said := ""
 	var got := false
+	const JOKES := ["A SOCK. IT'S A SOCK.", "A SMALLER CLAW MACHINE.", "A COMB.", "A POTATO. WITH EYES. GLUED ON.", "SOMEBODY'S CAR KEYS.", "ANOTHER CLAW. IT'S WAVING.", "A COW! ...NO. A DOG IN A COW.", "A TOKEN. FOR A DIFFERENT ARCADE.", "IT'S ME. IT'S A TINY ME.", "A NOTE. \"NICE TRY.\""]
 
 	func begin() -> void:
+		var cow := randi() % 8 # never where they were, and never side by side
+		var other := (cow + randi_range(2, 6)) % 8
 		for i in 8:
-			toys.append([250.0 + i * 72.0 + randf_range(-10, 10), i == 5 or i == 2, i])
+			toys.append([250.0 + i * 72.0 + randf_range(-10, 10), i == cow or i == other, randi() % JOKES.size()])
 
 	func step(dt: float) -> void:
 		if ended:
@@ -578,7 +588,7 @@ class Claw extends Mini:
 				x = move_toward(x, 90.0, dt * 300.0)
 				if x <= 91.0:
 					got = toys[held][1]
-					said = "A COW! A PLUSH COW!" if got else ["A SOCK. IT'S A SOCK.", "A SMALLER CLAW MACHINE.", "A COMB."][held % 3]
+					said = "A COW! A PLUSH COW!" if got else JOKES[int(toys[held][2]) % JOKES.size()]
 					toys.remove_at(held)
 					held = -1
 					state = 0

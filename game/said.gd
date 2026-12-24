@@ -7,7 +7,7 @@ static var lines: Array = [] # [who, words, their colour], oldest first
 
 static func note(who: String, words: String, c: Color) -> void:
 	lines.append([who, words, c])
-	if lines.size() > 80: lines.pop_front()
+	if lines.size() > 160: lines.pop_front()
 
 
 var up := 0.0 # how far back he's scrolled
@@ -41,7 +41,7 @@ func step(dt: float) -> void:
 
 
 func _draw() -> void:
-	frame("WHAT WAS SAID", "%s: back up and down. %s: close" % [Controls.key("move"), Controls.key("back")])
+	frame("WHAT WAS SAID", "%s: up and down. %s: close" % [Controls.key("move"), Controls.key("back")])
 	var r := Rect2(area.position + Vector2(24, 64), Vector2(832, 410))
 	if lines.is_empty():
 		middle(r.get_center(), "Nothing yet. Enjoy it while it lasts.", 23, UI.DIM)

@@ -14,13 +14,16 @@ class Toss extends Mini:
 	var to := Vector2.ZERO
 	var left := HATS
 	var gnomes: Array = [] # [where across, which shelf, has a hat, ducking]
+	var wanders := -1 # one of them won't stand still
 	var said := "Hats are thrown from the wrist. I've got WRISTS."
 	var said_t := 2.6
 	var litter: Array = [] # where the ones that missed came down
 
 	func begin() -> void:
-		for i in 5:
-			gnomes.append([-0.8 + i * 0.4, [0, 2, 1, 2, 0][i], false, 0.0])
+		var shelves := [0, 2, 1, 2, 0]
+		shelves.shuffle()
+		for i in 5: gnomes.append([-0.8 + i * 0.4, shelves[i], false, 0.0])
+		wanders = randi() % 5
 
 	func spot(gx: float, depth: float) -> Vector2: # depth 0 near, 1 far
 		return Vector2(area.get_center().x + gx * lerpf(380.0, 250.0, depth), area.position.y + lerpf(400.0, 130.0, depth))
@@ -31,6 +34,7 @@ class Toss extends Mini:
 		said_t -= dt
 		for q: Array in gnomes:
 			q[3] = maxf(0.0, q[3] - dt)
+		if wanders >= 0 and not gnomes[wanders][2]: gnomes[wanders][0] = -0.8 + wanders * 0.4 + sin(t * Settings.by(0.7, 1.1)) * 0.13
 		if fly >= 0.0:
 			fly += dt * 1.5
 			if fly >= 1.0:
@@ -110,6 +114,7 @@ class Toss extends Mini:
 
 	func _draw() -> void:
 		frame("HAT A GNOME", "Aim left and right. Hold %s for power, and let go." % Controls.key("use"))
+		if o.has("best"): text(area.position + Vector2(300, 40), "Best: %d of 5" % o.best, 24, UI.AMBER, Kit.bold)
 		var a := area.position
 		for i in 11: draw_rect(Rect2(a + Vector2(20 + i * 76.4, 56), Vector2(76.4, 420)), Color("3a2a2a") if i % 2 else Color("4a3632"))
 		for d in [2, 1, 0]:
@@ -236,6 +241,7 @@ class Eat extends Mini:
 
 	func _draw() -> void:
 		frame("SIXTY ONE TENDERS", "Left, right, left, right to chew. %s to swallow, in the green." % Controls.key("use"))
+		if o.has("best"): text(area.position + Vector2(360, 40), "Best: %d" % o.best, 24, UI.AMBER, Kit.bold)
 		var a := area.position
 		for i in 11: draw_rect(Rect2(a + Vector2(20 + i * 76.4, 56), Vector2(76.4, 420)), Color("e0d4b8") if i % 2 else Color("b8453a"))
 		draw_rect(Rect2(a + Vector2(20, 56), Vector2(840, 420)), Color(0.05, 0.03, 0.06, 0.55))
@@ -361,6 +367,7 @@ class Race extends Mini:
 
 	func _draw() -> void:
 		frame("THE GOOSE RACE", "Up and down to change lanes. Don't look back.")
+		if o.has("best"): text(area.position + Vector2(340, 40), "Best: " + ("not one bite" if o.best >= 100 else "one bite" if o.best >= 80 else "bitten. A lot"), 24, UI.AMBER, Kit.bold)
 		var a := area.position
 		draw_rect(Rect2(a + Vector2(20, 56), Vector2(840, 420)), Color("5a4a6a"))
 		draw_rect(Rect2(a + Vector2(20, 130), Vector2(840, 40)), Color("3a4a34"))

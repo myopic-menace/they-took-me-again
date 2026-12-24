@@ -14,6 +14,7 @@ var _soon := 0.0 # till it starts
 var _was: Variant = null
 var flip := false # turned over to the next page of the folder, rather than closed
 var leaf := 1 # or -1, back to the one before
+var sides: Array = ["", ""] # what those two are called
 
 
 func _init(opts := {}) -> void:
@@ -114,20 +115,71 @@ func grow(tall := 600.0) -> void:
 
 
 func frame(title: String, hint: String) -> void:
+	if Controls.pad: hint = hint.replace("[", "").replace("]", "") # those are so that a "," looks like a key. RB can manage
 	grow()
 	draw_rect(Rect2(Vector2.ZERO, size), Color(0, 0, 0, 0.62))
 	draw_rect(area.grow(4), Color(0, 0, 0, 0.5))
 	draw_rect(area, Color("121416"))
 	draw_rect(area, UI.LINE, false, 2.0)
 	text(area.position + Vector2(24, 40), title, 30, UI.GREEN, Kit.bold)
-	middle(Vector2(area.get_center().x, area.end.y - 18), hint, 21, UI.TEXT.lerp(UI.DIM, clampf(t - 5.0, 0.0, 1.0))) # brighter while it's news
+	var said_ := way_out(hint) if corner else [hint, ""]
+	if said_[1] != "": out_at(said_[1])
+	middle(Vector2(area.get_center().x, area.end.y - 18), said_[0], 21, UI.TEXT.lerp(UI.DIM, clampf(t - 5.0, 0.0, 1.0) * 0.6)) # brighter while it's news
+
+
+var corner := true # the way out goes in the top right corner. Not where a page has something there already
+static var _leaving: RegEx
+const LEAVES := {"closes": "Close", "goes": "Go", "switches": "Switch", "leaves": "Leave", "thinks": "Think", "puts": "Put", "folds": "Fold"}
+
+## Takes the back button and what it does out of a line of them. [what's left, the button and a word or two]
+static func way_out(hint: String) -> Array:
+	var s := Controls.tidy(hint)
+	var b := Controls.key("back")
+	if not b in s: return [s, ""]
+	if _leaving == null: _leaving = RegEx.create_from_string("(?:^|\\s+)([\\x{E000}-\\x{E07F}]) (?:to |for )?([^.\\x{E000}-\\x{E07F}]*?)(?:\\.(?=\\s|$)|(?=\\s{2,})|\\s*$)")
+	for m: RegExMatch in _leaving.search_all(s):
+		if m.get_string(1) != b: continue
+		var l := m.get_string(2).split(" ")
+		l[0] = LEAVES.get(l[0], l[0].left(1).to_upper() + l[0].substr(1))
+		return [(s.left(m.get_start()) + s.substr(m.get_end())).strip_edges(), "%s %s" % [b, " ".join(l)]]
+	return [s, ""]
+
+
+## For a page of the folder: the pages on either side of it, and the way out.
+func folder(way := "Close") -> void:
+	var l := PackedStringArray()
+	for i in 2:
+		if sides[i] != "": l.append("%s %s" % [Controls.key(["prev", "next"][i]), sides[i]])
+	out_at("     ".join(l + PackedStringArray(["%s %s" % [Controls.key("back"), way]])))
+
+
+## A button's picture and a word on a strip of its own, on the page it's for.
+func plate(at: Vector2, s: String, px := 20) -> void:
+	s = Controls.tidy(s)
+	draw_rect(Rect2(at, Vector2(Kit.ui.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x + 22, 34)), Color(0.05, 0.05, 0.06, 0.88))
+	text(at + Vector2(10, 24), s, px, UI.TEXT)
+
+
+func out_at(s: String, at := area.position + Vector2(area.size.x - 22, 37), c := UI.TEXT) -> void:
+	text(at - Vector2(Kit.ui.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, 21).x, 0), s, 21, c)
+
+
+## Paper with more on it than there's room for gets fainter at the bottom, rather than cutting a line in half.
+static func trails_off(on: Control, tall: float, scroll: float) -> void:
+	if scroll >= tall - on.size.y - 2.0: return
+	var c := Color("efe8d2")
+	var a := Vector2(0, on.size.y - 40)
+	var b := on.size - Vector2(8, 0)
+	on.draw_polygon(PackedVector2Array([a, Vector2(b.x, a.y), b, Vector2(0, b.y)]), PackedColorArray([Color(c, 0), Color(c, 0), c, c]))
 
 
 func text(at: Vector2, s: String, px: int, c: Color, f: Font = null) -> void:
+	s = Controls.tidy(s)
 	if s != "" and px > 0: draw_string(f if f else Kit.ui, at, s, HORIZONTAL_ALIGNMENT_LEFT, -1, px, c)
 
 
 func middle(at: Vector2, s: String, px: int, c: Color, f: Font = null) -> void:
+	s = Controls.tidy(s)
 	var ff := f if f else Kit.ui
 	draw_string(ff, at - Vector2(ff.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x / 2, 0), s, HORIZONTAL_ALIGNMENT_LEFT, -1, px, c)
 
@@ -677,9 +729,10 @@ class Board extends Mini:
 					at_ = i
 					choose(i)
 					break
-		elif e.is_action_pressed("g_next"):
+		elif e.is_action_pressed("g_next") or e.is_action_pressed("g_prev"):
 			get_viewport().set_input_as_handled()
 			flip = true
+			leaf = 1 if e.is_action_pressed("g_next") else -1
 			end()
 		elif e.is_action_pressed("g_back") or e.is_action_pressed("g_board"):
 			get_viewport().set_input_as_handled()
@@ -721,7 +774,9 @@ class Board extends Mini:
 			said = ""
 
 	func _draw() -> void:
-		frame("THE BOARD", "%s picks a clue, then another.  %s turns the page.  %s closes.  Thoughts: %d of %d" % [Controls.key("use"), Controls.key("next"), Controls.key("back"), G.thoughts.size(), G.THOUGHTS.size()])
+		frame("THE BOARD", "")
+		text(area.position + Vector2(168, 39), "Thoughts: %d of %d" % [G.thoughts.size(), G.THOUGHTS.size()], 20, UI.DIM)
+		folder("Close" if first < 0 else "Never mind")
 		draw_rect(Rect2(area.position + Vector2(16, 54), Vector2(848, 388)), Color("8a6338").lerp(Color("c8a068"), glow_ * 0.5))
 		for i in 60:
 			draw_circle(area.position + Vector2(20 + fmod(i * 137.5, 838), 58 + fmod(i * 71.3, 380)), 2, Color(0, 0, 0, 0.12))
@@ -744,6 +799,7 @@ class Board extends Mini:
 		for i in G.clues.size():
 			draw_circle(spot(i).position + Vector2(74, 6), 7, Color("c83028"))
 			draw_circle(spot(i).position + Vector2(72, 4), 2.5, Color("ff9a8a"))
+		if at_ < G.clues.size(): plate(spot(at_).position + Vector2(-2, 76), "%s %s" % [Controls.key("use"), "Pick this" if first < 0 else "Put it back" if first == at_ else "And this"])
 		if G.clues.is_empty():
 			middle(area.get_center(), "Nothing yet. The string is ready.", 26, Color("2a2420"), Kit.hand)
 		var more := said

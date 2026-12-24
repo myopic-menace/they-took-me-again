@@ -59,10 +59,10 @@ const RECIPES := [
 ]
 ## [what it says it does, on the card]
 const POWERS := {"people": "People tire you out a bit less", "pace": "You walk and run a bit faster", "learn": "You get better at things a bit sooner", "food": "Food does a bit more good", "thirst": "Fizz lasts a bit longer", "bores": "You explain people to sleep a bit quicker", "find": "You feel it when there's something left to find", "none": "Nothing. It's just brown"}
-const SIDES := {"burp": "Burping. Loudly", "squeak": "Your shoes squeak", "hiccup": "Hiccups", "truth": "Honesty", "yawn": "Yawning", "orange": "Everything's orange", "numbers": "Counting", "tall": "Slightly too tall", "green": "Glowing", "olden": "Speaking like it's 1880", "sparks": "Smoking", "cluck": "Clucking", "small": "Slightly too small", "moo": "Mooing", "bubbles": "Bubbles", "clunk": "Clunking", "error": "Errors", "splash": "Sloshing", "float": "Not quite touching the floor", "echo": "An echo", "ring": "Ringing", "purr": "Purring", "all": "All of them"}
+const SIDES := {"burp": "Fizzing. You can hear it", "squeak": "Your shoes squeak", "hiccup": "Hiccups", "truth": "Honesty", "yawn": "Yawning", "orange": "Everything's orange", "numbers": "Counting", "tall": "Slightly too tall", "green": "Glowing", "olden": "Speaking like it's 1880", "sparks": "Smoking", "cluck": "Clucking", "small": "Slightly too small", "moo": "Mooing", "bubbles": "Bubbles", "clunk": "Clunking", "error": "Errors", "splash": "Sloshing", "float": "Not quite touching the floor", "echo": "An echo", "ring": "Ringing", "purr": "Purring", "all": "All of them"}
 ## What comes out of him: [sound, lines]
 const NOISES := {
-	"burp": ["groan", ["BRRRAAAP. ...Pardon you.", "BWORP. That one had a VOWEL in it.", "Brrp. It's a compliment, in some basements."]],
+	"burp": ["fizz", ["Psssht. ...That was me. I've been OPENED.", "I'm carbonated. If anybody shakes my hand, stand BACK.", "Listen. No, listen. That's my ELBOWS."]],
 	"squeak": ["squeak", ["That's not me. That's the SHOES.", "Squeak. Squeak. I'm a very large dog toy.", "I can't sneak up on anybody. I can't sneak up on MYSELF."]],
 	"hiccup": ["pop", ["HIC.", "HIC. I'm f- HIC. Fine.", "Everybody says hold your breath. I'm HIC. Holding it."]],
 	"truth": ["ding", ["I've never read the terms and conditions. I clicked AGREE.", "I don't like that hat. I've said I do. I DON'T.", "I waved at a man, and he was waving at somebody else. In 1998. I think about it DAILY.", "I don't know what a mortgage is. At this point I can't ask."]],
@@ -78,7 +78,7 @@ const NOISES := {
 	"error": ["beep", ["NORB HAS STOPPED RESPONDING. ...I'm back.", "Forty percent. Forty percent. Forty one.", "Are you sure you want to walk? YES. NO. CANCEL."]],
 	"splash": ["splash", ["I sloshed. I turned left, and it turned LATER.", "There's a tide in me. It's going OUT.", "Don't shake me."]],
 	"echo": ["hoot", ["Hello. Hello. hello.", "I said it once. Said it once. It once.", "I'm not repeating myself. Repeating myself."]],
-	"ring": ["ring", ["Is anybody going to GET that? ...It's me.", "I'm ringing. I'll call me back.", "Leave a message. After the burp."]],
+	"ring": ["ring", ["Is anybody going to GET that? ...It's me.", "I'm ringing. I'll call me back.", "Leave a message. After the ring. I'm the ring."]],
 	"purr": ["purr", ["Prrrrr. Don't. Don't say ANYTHING.", "I saw a sunbeam. I got in it.", "Somebody scratched behind my ear. It was me."]],
 	"tall": ["whir", ["I can see on top of the fridge. From OUT here.", "Is it cold up there? It's cold up HERE."]],
 	"small": ["squeak", ["The curb's gotten ambitious.", "I'm still me. I'm just me from further AWAY."]],
@@ -582,7 +582,7 @@ class Mix extends Mini:
 		var at := b.position + Vector2(26, 36)
 		text(at, "Recipes: %d of %d" % [Snacks.made(), Snacks.RECIPES.size()], 22, Color("8a2f2a"), Kit.bold)
 		if page < 0:
-			draw_multiline_string(Kit.hand, at + Vector2(0, 44), "Every page is a clue. I wrote them in my SLEEP.\n\n[%s] and [%s] turn the page." % [Controls.key("prev"), Controls.key("next")], HORIZONTAL_ALIGNMENT_LEFT, 192, 21, 9, Color("3a342c"))
+			draw_multiline_string(Kit.hand, at + Vector2(0, 44), "Every page is a clue. I wrote them in my SLEEP.\n\n%s and %s turn the page." % [Controls.key("prev"), Controls.key("next")], HORIZONTAL_ALIGNMENT_LEFT, 192, 21, 9, Color("3a342c"))
 			return
 		var q := entry()
 		var known := Snacks.sub("made").has(q[0])

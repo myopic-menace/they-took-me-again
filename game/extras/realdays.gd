@@ -205,7 +205,15 @@ static func tell(g: Game, k: String) -> void:
 	sub("seen")[k] = date().left(4)
 	Sound.play("beep", -6.0)
 	await g.talk(day(k).say.map(func(w: String) -> Array: return ["Norb", w]))
-	if k in ["eve", "xmas"]: people(g.place)
+	if k in ["eve", "xmas"]:
+		var here := g.place
+		g.lock()
+		if here.key == "pudding": await g.ui.fade(1.0, 0.6) # a whole town's snow doesn't come down between two steps
+		if is_instance_valid(here) and g.place == here: people(here)
+		if here.key == "pudding":
+			await g.get_tree().create_timer(0.4).timeout
+			await g.ui.fade(0.0, 0.9)
+		g.loose()
 	G.save()
 
 
