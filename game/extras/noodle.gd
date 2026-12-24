@@ -38,23 +38,30 @@ const FACTS := [
 	["@Ned", "They used to mail children, Ned. In the parcel post. You put the stamps on their COAT."],
 	["@Lyman", "The bucket's older than the wheel, Lyman. So for a while there, you just had to CARRY everything."],
 ]
-## Through the door, when he knocks. The last of them's what he hears from then on.
+## What's said behind the door, when he knocks (extras/hs_lots.gd). It's all them, so none of it's his.
 const HEARD := {
-	"n1": ["\"...Anyway, I'll let you go. ...Anyway. ...Well, anyway.\" She's on the phone. She's been letting somebody go since I got to the PORCH.", "\"No, YOU hang up.\" \"No, YOU.\" That's two voices. They're both in the HOUSE."],
-	"n3": ["\"How long till it's done?\" \"It says simmer.\" \"How long's SIMMER?\" \"...What year is it?\"", "It smells like soup in there. It's been the same soup since the WAR, by the sound of it."],
-	"n6": ["\"ONCE UPON A TIME\", somebody said. I waited. There were four chapters. There's a DRAGON now.", "He's still reading. A very small voice said, \"Dad. I'm thirty.\""],
-	"n7": ["Somebody's practicing the trombone. It's one note. He's still on the way DOWN.", "He's taken a breath. I clapped. He's started AGAIN."],
-	"n8": ["It's a doorbell with a TUNE. It's got verses. I took my hat off for the second half.", "I rang it again. They're singing ALONG in there. Nobody's coming to the DOOR."],
-	"n10": ["Footsteps. They're coming. They're still coming. ...How long is that HALL?", "\"Nearly there!\" It's very faint. I can hear him stop for a SANDWICH."],
-	"n11": ["\"Do you want the short version?\" somebody said. And somebody else said, \"There ISN'T one, Doug.\"", "It's a slide show. It's Doug's vacation. They've got to the PARKING LOT."],
-	"p2": ["\"DON'T push it! It's leaning on it!\" \"What is?\" \"Everything!\" ...I stepped back. I stepped back QUIETLY.", "\"If I let go, it falls. If you let go, it falls.\" \"So who's getting the PIZZA?\""],
-	"p4": ["\"Don't move.\" \"I'm not moving.\" \"You're BLINKING.\" ...It's cards. It's a house of cards. I'm holding my BREATH.", "\"Forty floors,\" somebody whispered. Then somebody SNEEZED."],
-	"p5": ["\"Which one's hot?\" \"They're BOTH hot.\" \"Then what's the one marked cold?\" \"...That's the DOORBELL.\"", "I rang it. Somebody in the shower said a WORD."],
-	"p7": ["\"Try the other arm.\" \"That IS the other arm.\" \"Then whose is THIS?\" It's Twister. They've been at it since NOON.", "\"Left foot, blue.\" \"I can't.\" \"Then we live here now.\" \"...We live here ANYWAY.\""],
-	"p8": ["\"I'm stuck in the sweater.\" \"Which sweater?\" \"I don't KNOW. It's DARK.\"", "\"Now I'm in it, too.\" ...They've stopped fighting it. They sound very WARM."],
-	"p9": ["\"He's glued it.\" \"Glued what?\" \"Come and shake his hand.\" \"...I'm not falling for that TWICE.\"", "Three people are shuffling round in there, all the same way. I think that's a FAMILY."],
-	"p11": ["\"It says 'insert tab A'.\" \"Which one's tab A?\" \"I think we're SITTING on it.\"", "\"It's supposed to be a crib.\" \"What is it?\" \"It's got OARS.\""],
-	"p12": ["\"I told her I'd been to France.\" \"So?\" \"So she's bringing a FRENCHMAN.\"", "Somebody's saying \"baguette\", over and over. In different HATS, by the sound of it."],
+	"n1": ["Anyway, I'll let you go! ...Not you. I'm on the phone. ...Anyway. ...Well, anyway.", "No, YOU hang up. No, YOU. ...Harold, are you on the other phone?"],
+	"n2": ["Coming! ...I'm in the hall! ...It's a long hall!", "Nearly there! ...I've stopped for a sandwich!"],
+	"n3": ["It says to simmer! ...It doesn't say when to stop!", "Come back when the soup's done! ...No, I don't know what YEAR!"],
+	"n5": ["That was the short song! Do you want the long one?", "There are nine more verses! You're going to want to sit down!"],
+	"n6": ["...And THEN the dragon said... Is that the door? ...No, sweetie, that wasn't the dragon.", "Dad, keep going. ...Dad, I'm thirty. ...KEEP GOING."],
+	"n7": ["One minute! I'm in the middle of a note!", "It's a trombone! It takes a while to get to the BOTTOM of it!"],
+	"n8": ["Don't ring the bell! It's got four verses! ...Now we have to stand up!", "Ding dong, ding dong... Sorry! It gets in your HEAD!"],
+	"n9": ["Do you want the short version? ...There isn't one! Goodnight!", "It's a long story! ...It's about a short man!"],
+	"n10": ["We're watching Doug's slides! We've got to the parking lot!", "Help! ...I mean, hello! ...There are two more carousels!"],
+	"n11": ["Who is it? ...And who's THAT? ...And who's behind HIM?", "Knock knock! ...No, you go. ...No, I insist."],
+	"n12": ["We're only on the soup! ...It's a nine course breakfast!"],
+	"p1": ["I can't come to the door! I'm holding the shelf! ...I've been holding it since Tuesday!", "If I let go, it falls! If SHE lets go, it falls! ...Have you got the pizza?"],
+	"p2": ["Don't push it! It's leaning on it! ...What do you mean, what is? EVERYTHING is!", "Is it still up? ...Then don't KNOCK!"],
+	"p4": ["Don't knock! It's cards! It's forty floors of CARDS!", "...Thirty nine."],
+	"p5": ["They're both the hot one! ...Then what does the cold one do? ...That's the DOORBELL?", "I'm in the shower! ...It was a coat closet this morning!"],
+	"p6": ["I'm stuck in the sweater! ...I don't know which sweater! It's DARK!", "Now we're BOTH in it! ...It's actually very nice!"],
+	"p7": ["It's Twister! ...We've been here since noon! ...Whose foot is this?", "Left foot, blue! ...I can't! ...Then we live here now!"],
+	"p8": ["I told her I'd been to France! So she's bringing a FRENCHMAN! ...Bonjour! ...Go away!", "Baguette! ...Baguette. ...How do I sound?"],
+	"p9": ["He's glued it! ...Come and shake his hand! ...No, don't!", "There's three of us! We can all come, or none of us can!"],
+	"p10": ["It says to insert tab A! ...I think I'm SITTING on tab A!", "It was supposed to be a crib! ...It's got OARS!"],
+	"p11": ["I can't open it! I painted it shut! ...Then I painted the WINDOWS!", "Is it Thursday? ...Then it's nearly dry!"],
+	"p12": ["I said I'd be five minutes! ...Is she still in the car? ...How does she LOOK?", "Tell her I went out the back! ...There isn't a back!"],
 }
 
 const TALKS := {
@@ -265,13 +272,25 @@ static func people(p: Place) -> void:
 	_rest(false)
 
 
-## The same thing in the same place, looking the way it does by now.
+## The same thing in the same place, looking the way it does by now. What's only there to be looked at from a distance is kept to
+## one side, so that nothing offers him the button for it.
 static func _swap(p: Place, id: String, kind: String, x: float, z: float, o: Dictionary, use_: Dictionary, turn := 0.0) -> void:
+	var big := big_things(p)
+	if big.has(id) and big[id].as != o: p.things[id] = big[id]
+	if big.has(id) and not p.things.has(id): return
 	if p.things.has(id):
 		if p.things[id].get("as", {}) == o: return
 		p.remove(id)
 	p.put(kind, x, z, turn, o, use_.merged({"id": id}))
 	p.things[id]["as"] = o
+	if use_.get("reach", 1.0) == 0.0:
+		big[id] = p.things[id]
+		p.things.erase(id)
+
+
+static func big_things(p: Place) -> Dictionary:
+	if not p.has_meta("noodle"): p.set_meta("noodle", {})
+	return p.get_meta("noodle")
 
 
 static func _changed(p: Place) -> void:
@@ -295,8 +314,8 @@ static func _changed(p: Place) -> void:
 	at = Streets.corner(P)
 	_swap(p, "nk_crank", "nk_crank", at.x + 7, at.y + 6.5, {}, {"name": "A crank", "reach": 1.6})
 	_swap(p, "nk_bill", "sign", at.x + 2.6, at.y + 11.8, {"t": "GRAND OPENING\nSATURDAY", "w": 2.6, "h": 0.9, "y": 0.7, "px": 0.27, "c": "4a6a3a", "face": num("face")}, {"name": "A poster for something", "reach": 1.7})
-	if not p.things.has("nk_pickle"): p.put("nk_pickle", at.x + 7, at.y + 6.5, 45 if num("face") else 225, {}, {"id": "nk_pickle", "name": "The balloon", "free": true, "reach": 0.0, "y": 12.6})
-	p.things.nk_pickle.node.rotation.y = deg_to_rad(45 if num("face") else 225)
+	_swap(p, "nk_pickle", "nk_pickle", at.x + 7, at.y + 6.5, {}, {"name": "The balloon", "free": true, "reach": 0.0, "y": 12.6})
+	big_things(p).nk_pickle.node.rotation.y = deg_to_rad(45 if num("face") else 225)
 	_swap(p, "nk_jar", "nk_jar", 101.6, z + 7.6, {"open": num("jar")}, {"name": "THE JAR", "reach": 1.2})
 	_swap(p, "nk_parcel", "nk_parcel", 114.2 if num("gave") else 114.21, z + 8.5, {"here": num("gave")}, {"name": "The parcel", "free": true, "reach": 0.0})
 
@@ -423,8 +442,7 @@ static func tick(g: Game, dt: float) -> void:
 
 ## The pickle's on a rope. It bobs, and once it's been let round, it likes to look at people.
 static func _hang(_g: Game, dt: float, me: Vector3) -> void:
-	if not _in.things.has("nk_pickle"): return
-	var n: Node3D = _in.things.nk_pickle.node
+	var n: Node3D = big_things(_in).nk_pickle.node
 	n.position.y = 12.6 + sin(_t * 0.7) * 0.16
 	n.rotation.z = sin(_t * 0.5) * 0.04
 	if num("face"): n.rotation.y = lerp_angle(n.rotation.y, atan2(me.x - n.position.x, me.z - n.position.z), 1.0 - exp(-dt * 0.5))
@@ -477,7 +495,6 @@ static func _stroll(g: Game, who: String, c: Dictionary, dt: float, me: Vector3)
 # ================================================================ what he can do
 
 static func verb(id: String) -> String:
-	if id.begins_with("st_d_") and Extras.table("HEARD").has(id.trim_prefix("st_d_")): return "Knock"
 	match id:
 		"nk_sign", "nk_bill", "nk_gate": return "Read the sign"
 		"nk_cord", "nk_cord1", "nk_cord2": return "Look at the cord"
@@ -495,7 +512,6 @@ static func verb(id: String) -> String:
 
 static func use(s: Story, id: String) -> bool:
 	var g := s.g
-	if id.begins_with("st_d_"): return _knock(g, id.trim_prefix("st_d_"))
 	if id.begins_with("@"):
 		if not crew.has(id.substr(1)): return false
 		await _chat(g, id.substr(1))
@@ -525,17 +541,6 @@ static func use(s: Story, id: String) -> bool:
 
 
 static func _say(g: Game, id: String, n: int) -> void: g.bark(SAYS[id][n % SAYS[id].size()])
-
-
-## What's going on behind it. True if there's anything to hear.
-static func _knock(g: Game, lot: String) -> bool:
-	var l: Array = Extras.table("HEARD").get(lot, [])
-	if l.is_empty(): return false
-	var n := num("k_" + lot)
-	put("k_" + lot, n + 1)
-	Sound.play("bonk", -8.0)
-	g.bark(l[mini(n, l.size() - 1)])
-	return true
 
 
 ## What somebody says next. After the last one they go on with the last two, turn about.
@@ -636,7 +641,7 @@ static func _plug(g: Game, n: int) -> void:
 	Sound.play("clunk")
 	put("lit", 1)
 	_changed(g.place)
-	var at: Vector3 = g.place.things.nk_noodle.at
+	var at: Vector3 = big_things(g.place).nk_noodle.at
 	g.cam(at + Vector3(0, 6.5, 0), 22.0)
 	Sound.play("chime")
 	await g.wait(2.4)
@@ -691,7 +696,7 @@ static func _crank(g: Game, n: int) -> void:
 	Sound.play("whir")
 	put("face", 1)
 	_changed(g.place)
-	var b: Node3D = g.place.things.nk_pickle.node
+	var b: Node3D = big_things(g.place).nk_pickle.node
 	b.rotation.y = deg_to_rad(225)
 	g.cam(b.position - Vector3(0, 3.0, 0), 17.0)
 	var t := g.create_tween()
