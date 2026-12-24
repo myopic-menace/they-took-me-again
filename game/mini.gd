@@ -8,6 +8,7 @@ var o := {}
 var ended := false
 var area := Rect2()
 var robot := false
+var _soon := 0.0 # till it starts
 var flip := false # turned over to the other side, rather than closed
 
 
@@ -34,9 +35,26 @@ func end(score := 1.0, wait := 0.0) -> void:
 	over.emit(score)
 
 
+## A moment to see what's what. Nothing moves yet, and the press that ended the last sentence doesn't count.
+func hold_on(secs: float) -> void:
+	_soon = secs
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+
+func _enter_tree() -> void:
+	if _soon > 0.0: set_process_input.call_deferred(false)
+
+
 func _process(dt: float) -> void:
-	t += dt
 	area = Rect2(size / 2 - Vector2(440, 270), Vector2(880, 540))
+	if _soon > 0.0:
+		_soon -= dt
+		if _soon <= 0.0:
+			set_process_input(true)
+			mouse_filter = Control.MOUSE_FILTER_STOP
+		queue_redraw()
+		return
+	t += dt
 	if robot and t > 0.4 and not ended:
 		auto()
 	step(dt)
@@ -57,7 +75,7 @@ func frame(title: String, hint: String) -> void:
 	draw_rect(area, Color("121416"))
 	draw_rect(area, UI.LINE, false, 2.0)
 	text(area.position + Vector2(24, 40), title, 30, UI.GREEN, Kit.bold)
-	middle(Vector2(area.get_center().x, area.end.y - 18), hint, 21, UI.DIM)
+	middle(Vector2(area.get_center().x, area.end.y - 18), hint, 21, UI.TEXT.lerp(UI.DIM, clampf(t - 5.0, 0.0, 1.0))) # brighter while it's news
 
 
 func text(at: Vector2, s: String, px: int, c: Color, f: Font = null) -> void:

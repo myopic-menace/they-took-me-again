@@ -109,7 +109,7 @@ func _process(dt: float) -> void:
 		if _old.volume_db < -48.0:
 			_old.stop()
 	if _air.playing:
-		_air.volume_db = move_toward(_air.volume_db, maxf(-60.0, _db(maxf(_air_to, 0.001) * Settings.sound) - 6.0), dt * (24.0 if _air_to > 0.0 else 45.0))
+		_air.volume_db = move_toward(_air.volume_db, maxf(-60.0, _db(maxf(_air_to, 0.001) * Settings.sound) - 15.0), dt * (24.0 if _air_to > 0.0 else 45.0))
 	if _hiss.playing:
 		_hiss.volume_db = lerpf(_hiss.volume_db, _db(maxf(_hiss_to, 0.001) * Settings.sound) - 14.0, minf(1.0, dt * 9.0))
 		if _hiss_to <= 0.0:

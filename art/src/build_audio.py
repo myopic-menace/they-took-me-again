@@ -1123,15 +1123,15 @@ def places():
     L = 25.0
     t = tt(L)
     s = {}
-    day = wind(L, 420, .08) * 1.1
+    day = wind(L, 420, .08) * .5
     for i in range(15):  # a few birds, none of them in a hurry
         at, base = rng.uniform(.5, L - 2.5), rng.uniform(2300, 3900)
         for j in range(int(rng.integers(2, 6))):
             d = rng.uniform(.05, .11)
-            drop(day, at + j * rng.uniform(.11, .17), sweep(base * rng.uniform(.9, 1.15), base * rng.uniform(.8, 1.25), d) * np.hanning(int(d * R)), rng.uniform(.03, .1))
+            drop(day, at + j * rng.uniform(.11, .17), sweep(base * rng.uniform(.9, 1.15), base * rng.uniform(.8, 1.25), d) * np.hanning(int(d * R)), rng.uniform(.06, .22))
     s['airday'] = day
-    night = wind(L, 300, .06) * .9
-    for f, rate, vol in ((4150, 2.6, .05), (4420, 2.15, .035), (3890, 3.1, .025)):  # crickets
+    night = wind(L, 300, .06) * .35
+    for f, rate, vol in ((4150, 2.6, .09), (4420, 2.15, .06), (3890, 3.1, .045)):  # crickets
         on = np.clip(np.sin(2 * np.pi * rate * t) * 3 - 1.2, 0, 1) * np.abs(np.sin(2 * np.pi * 27 * t))
         night += np.sin(2 * np.pi * f * t) * on * vol * (.6 + .4 * np.sin(2 * np.pi * t / L * rng.integers(1, 4)))
     s['airnight'] = night
@@ -1143,7 +1143,7 @@ def places():
         n = tt(.5)
         at = rng.uniform(.3, L - 2)
         for echo, v in ((0, 1), (.19, .4), (.38, .16)):
-            drop(cave, at + echo, np.sin(2 * np.pi * (f * n + 260 * n * n)) * np.exp(-n * 16), .13 * v)
+            drop(cave, at + echo, np.sin(2 * np.pi * (f * n + 260 * n * n)) * np.exp(-n * 16), .3 * v)
     s['aircave'] = cave
     for k, x in s.items():
         x = ring(x)

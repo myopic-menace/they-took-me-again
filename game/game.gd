@@ -445,12 +445,14 @@ func go(which: String, spot: Variant, turn := 45.0, quick := false) -> void:
 ## What he walks on, by the pattern it's drawn with. Anything else is hard.
 const UNDERFOOT := {1: "stepwood", 4: "stepsoft", 15: "stepsoft", 11: "stepsoft", 6: "stepgrass", 12: "stepdirt", 10: "stepmetal"}
 
+const SCUFF := {"stepgrass": -6.0, "stepdirt": -5.0, "stepwet": -5.0, "stepmetal": -4.0} # these carry
+
 
 func _footstep() -> void:
 	if place == null or norb == null: return
 	var n: String = UNDERFOOT.get(place.underfoot(norb.position), "step")
 	if place.sky and place.inside < 0 and weather.amount > 0.4: n = "stepwet"
-	Sound.play(n, (-24.0 if norb.sneaking else -19.0 if norb.speed < 3.0 else -13.0), randf_range(0.88, 1.12))
+	Sound.play(n, SCUFF.get(n, 0.0) + (-24.0 if norb.sneaking else -19.0 if norb.speed < 3.0 else -13.0), randf_range(0.88, 1.12))
 
 
 ## What's to be heard there, behind the music.
@@ -547,6 +549,7 @@ func play(m: Mini) -> float:
 	game_on = m
 	ui.hush()
 	m.robot = robot
+	if not robot and not is_page(m): m.hold_on(0.7)
 	ui.over.add_child(m)
 	if robot:
 		m.t = 1.5
@@ -1113,6 +1116,11 @@ func _move(dt: float) -> void:
 	var s := Controls.stick()
 	if norb.pose == "lecture":
 		return
+	if _led and not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT): _led = false
+	if _led and Time.get_ticks_msec() > _led_at:
+		_led_at = Time.get_ticks_msec() + 160
+		route = place.path(norb.position, stage.to_ground(get_viewport().get_mouse_position()))
+		_still_t = 0.0
 	if Settings.run_on and Input.is_action_just_pressed("g_run"): _running = not _running
 	if s.length() < 0.1 and route.is_empty(): _running = false
 	var run := (_running if Settings.run_on else Input.is_action_pressed("g_run")) and not norb.sneaking
@@ -1335,12 +1343,9 @@ func _unhandled_input(e: InputEvent) -> void:
 		_look_from(1.14)
 	elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT and locker == "":
 		_click(e.position)
-	elif e is InputEventMouseMotion and e.button_mask & MOUSE_BUTTON_MASK_LEFT and locker == "" and Time.get_ticks_msec() - _led_at > 160: # held down: he follows it
-		_led_at = Time.get_ticks_msec()
-		route_use = ""
-		route = place.path(norb.position, stage.to_ground(e.position))
 
 
+var _led := false # still held down, on open ground: he follows the pointer
 var _led_at := 0
 
 
@@ -1357,6 +1362,8 @@ func _click(at: Vector2) -> void:
 			best = id
 	var to: Vector3 = place.things[best].at if best != "" else stage.to_ground(at)
 	route_use = best
+	_led = best == ""
+	_led_at = Time.get_ticks_msec() + 200
 	if best != "" and _in_reach(best) < 90.0:
 		route = PackedVector3Array()
 		return
