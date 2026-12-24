@@ -224,7 +224,7 @@ func _rows() -> Array:
 	rows.append(["New game", _new, 0, "The whole story: Norb, his mother's basement, and a town that's hiding something." + (" It gets a save of its own." if last > 0 else "")])
 	if last > 0: rows.append(["Saved games", func() -> void: Saves.open(self, "story", "SAVED GAMES", _continue, _new), 0, "All of them. One for everybody who plays, or for every time you change your mind."])
 	rows += Extras.rows(self)
-	rows.append(["More to play", more, 0, "A Christmas special, a long morning, a long sit, and a sandbox. Each one is by itself."])
+	rows.append(["More to play", more, 0, "A Christmas special, a long morning, and a game night. Each one is by itself."])
 	rows.append(["Settings", func() -> void: settings(), 0, "Controls, sound, how fast people talk, the picture, and how hard it is."])
 	rows.append(["Quit", func() -> void: leave(), 0, "The game saves by itself."])
 	return rows

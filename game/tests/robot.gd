@@ -403,12 +403,6 @@ func _monkey(which: int) -> void:
 	set_process(false)
 	while g.busy > 0 or g.norb == null or g.story._busy_enter: await get_tree().process_frame
 	seed(which)
-	if "--just-a-town" in OS.get_cmdline_user_args(): # the sandbox, instead of the story
-		g.story.tell("sandbox")
-		G.wipe()
-		Sandbox.begin({"strange": which % 5, "nosy": which % 5, "unlucky": which % 5, "long": 1, "plans": true, "town": 100 + which})
-		g.begin()
-		while g.busy > 0 or g.story._busy_enter or Sandbox.num("day") == 0: await get_tree().process_frame
 	var at := "" # --at=up_town: a cat with money, that's let loose there, and keeps being put back. --at=here: wherever it is
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--at="): at = a.get_slice("=", 1)

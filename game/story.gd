@@ -61,7 +61,7 @@ func _all() -> void:
 
 ## The main story, or the Christmas one.
 func tell(which: String) -> void:
-	G.special = "" if which == "sandbox" else which # that one's the town as it always is (sandbox.gd)
+	G.special = which
 	var what := "story" if which == "" else which
 	G.path = Saves.file(what, Saves.at(what))
 	steps = []
@@ -110,7 +110,6 @@ func index(id: String) -> int:
 
 
 func at_least(id: String) -> bool:
-	if Sandbox.on(): return id in ["beds", "board", "cows_look"] # the buses run, and that's all there is to know
 	var i := _nth(id)
 	return i >= 0 and at_now() >= i
 
@@ -189,7 +188,7 @@ func _enter(fresh := false) -> void:
 	_leaving = false
 	parting = false
 	now = steps[G.step]
-	if now.id in ["after", Sandbox.STEP] and G.did("after_in"): # he has been here before: carry on where he was
+	if now.id == "after" and G.did("after_in"): # he has been here before: carry on where he was
 		now = now.duplicate()
 		for k: String in ["title", "spot", "run", "hour"]:
 			now.erase(k)

@@ -112,7 +112,6 @@ static func move_in() -> void:
 		var n := maxi(2, spare("story"))
 		if DirAccess.rename_absolute(old, file("story", n)) == OK: note("story", n, {"name": "OLD GAME"})
 	if Settings.decaf > 0: note("decaf", 1, {"best": Settings.decaf})
-	if Settings.endless > 0: note("endless", 1, {"best": Settings.endless})
 	if Settings.claus: note("claus", 1, {"done": true})
 	Settings.save()
 
@@ -144,10 +143,9 @@ static func words(g: Game, what: String, n: int) -> Array:
 	if what == "story":
 		bits.append(where(g, d))
 		if int(d.get("extra", {}).get("plus", {}).get("n", 1)) > 1: bits.append(["second", "third", "fourth", "fifth"][mini(int(d.extra.plus.n) - 2, 3)] + " time round" if int(d.extra.plus.n) < 6 else "round %d" % int(d.extra.plus.n))
-	elif what == "endless" and d.get("extra", {}).get("endless", {}).has("day"): bits.append("day %d" % int(d.extra.endless.day))
 	elif what == "claus": bits.append("in the middle" if not d.is_empty() else "finished" if c.get("done", false) else "not started")
 	if what == "story" and not d.is_empty(): bits.append(time(float(d.get("seconds", 0.0))))
-	if int(c.get("best", 0)) > 0: bits.append("best: %d%s" % [int(c.best), " days" if what == "endless" else " points"])
+	if int(c.get("best", 0)) > 0: bits.append("best: %d points" % int(c.best))
 	var at_ := when(what, n)
 	return ["%s:  %s" % [called(what, n), ", ".join(bits)] if not bits.is_empty() else called(what, n), "" if at_ == 0 else "Last played " + date(at_)]
 

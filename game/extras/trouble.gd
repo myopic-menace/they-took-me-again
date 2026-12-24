@@ -2,7 +2,7 @@ class_name Trouble
 extends RefCounted
 ## Things that turn up while he's on his way somewhere else: a goose with somebody's pie, a cheese that's got away, a power cut.
 ## One at a time, minutes apart, only out of doors, and never on a mission. He can help, or he can walk on: it sorts itself out,
-## and Mrs. Hendershot will have written it down. How often is Astir.dial("unlucky").
+## and Mrs. Hendershot will have written it down.
 
 const NEWS := {"trouble": {"when": ["card", 2], "in": "pudding", "say": ["Mind how you go", "Things turn up, in this town. You can help, or you can walk on. I don't think I CAN walk on."], "c": "ffb070"}}
 const MEDALS := {"trouble": ["Neighborhood Watch", "I didn't go looking for it. It came down the ROAD.", "Sort out ten bits of trouble in the street."]}
@@ -101,10 +101,10 @@ static func tick(g: Game, dt: float) -> void:
 			return
 		_go(g, dt)
 		return
-	if g.robot or Astir.dial("unlucky") <= 0.0 or not free_(g): return
+	if g.robot or not free_(g): return
 	if not box().has("next"): box()["next"] = G.seconds + 70.0
 	if G.seconds < float(box().next) or g.ui.toasts.get_child_count() > 0: return
-	box()["next"] = G.seconds + randf_range(250.0, 420.0) / Astir.dial("unlucky")
+	box()["next"] = G.seconds + randf_range(250.0, 420.0)
 	var had: Array = box().get("had", [])
 	var l: Array = KINDS[g.place.key].filter(func(k: String) -> bool: return k not in had and (k != "row" or not Astir._list("rows").is_empty()))
 	if l.is_empty():
