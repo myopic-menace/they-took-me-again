@@ -11,7 +11,7 @@ const SIDE := {"id": "sd_dish", "n": 1, "title": "Whose Dish Is This?", "sticker
 	"truth": "Thirty years, all over town, and nobody ever once sent it back empty. It was Mom's. It isn't now. It's everybody's."}
 const VOICE := HsLots.VOICE
 const STOPS := 6
-const HOME := [13.4, 36.2] # by his own mailbox, and a bit along from it
+const HOME := [12.7, 36.9] # by his own mailbox, and a bit along from it
 const FACTS := ["A casserole's the only food that's named after its own FURNITURE.", "Every dish at a potluck goes home with somebody else. That's how they keep TABS.", "You can tell how long a family's lived somewhere by how many of their lids don't FIT."]
 
 ## How people put it, for each thing there can be in a yard (HsYards.LIST).
@@ -56,7 +56,9 @@ const FILL := [
 static func sub() -> Dictionary: return Sides.sub(SIDE.id)
 static func num(k: String) -> int: return int(sub().get(k, 0))
 static func yard_of(p: Place, lot: String) -> String: return p.things.get("hs_y_" + lot, {}).get("yard", "")
-static func road(lot: String) -> String: return Streets.ROWS.get(lot.left(1), ["their street"])[0]
+static func road(lot: String) -> String: return Streets.ROWS.get(row(lot), ["their street"])[0]
+## Which street a lot's on: "Y5" and "y2" are both ends of the same one.
+static func row(lot: String) -> String: return lot.left(1).to_lower()
 
 
 ## Every house that's got a door to knock on, and something in the yard that nobody else on that street has.
@@ -67,9 +69,9 @@ static func houses(p: Place) -> Array:
 		if not id.begins_with("hs_y_"): continue
 		var lot := id.trim_prefix("hs_y_")
 		var y := yard_of(p, lot)
-		n[lot.left(1) + y] = n.get(lot.left(1) + y, 0) + 1
-		if YARDS.has(y) and p.things.has("hs_k_" + lot): l.append(lot)
-	return l.filter(func(lot: String) -> bool: return n[lot.left(1) + yard_of(p, lot)] == 1)
+		n[row(lot) + y] = n.get(row(lot) + y, 0) + 1
+		if YARDS.has(y) and p.things.has("hs_k_" + lot) and Streets.LOTS.get(lot, "") == "locked": l.append(lot)
+	return l.filter(func(lot: String) -> bool: return n[row(lot) + yard_of(p, lot)] == 1)
 
 
 static func spot(p: Place, lot: String) -> Vector3: return p.things["hs_k_" + lot].at
@@ -87,7 +89,7 @@ static func deal(p: Place) -> Array:
 		for lot: String in l:
 			if lot in run or yard_of(p, lot) in yards: continue
 			var far := spot(p, lot).distance_to(from)
-			var off := absf(far - (62.0 if run.size() > 0 else 45.0)) + (28.0 if run.size() > 0 and run[-1][0] == lot[0] else 0.0) + 14.0 * run.filter(func(k: String) -> bool: return k[0] == lot[0]).size()
+			var off := absf(far - (62.0 if run.size() > 0 else 45.0)) + (28.0 if run.size() > 0 and row(run[-1]) == row(lot) else 0.0) + 14.0 * run.filter(func(k: String) -> bool: return row(k) == row(lot)).size()
 			if off < least:
 				least = off
 				best = lot
@@ -263,7 +265,7 @@ static func robot(g: Game) -> void:
 	G.extra.erase("sides")
 	await g.go("pudding", "porch")
 	if not can(g.place):
-		if Streets.STAGE >= 3: bad.call("there aren't enough houses for it")
+		if Streets.STAGE >= 1: bad.call("there aren't enough houses for it")
 		print("ROBOT the dish has to wait for more houses")
 		return
 	Sides.put(SIDE.id, Sides.WAITING)

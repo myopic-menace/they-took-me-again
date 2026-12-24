@@ -171,5 +171,7 @@ static func robot(g: Game) -> void:
 		if Cases.next(id).get("hint", "") == "": bad.call("%s doesn't say what's next" % id)
 		put(id, DONE)
 		if not Cases.next(id).is_empty(): bad.call("%s won't shut" % id)
+	for f: GDScript in _sorted(): put(f.SIDE.id, ON if f.can(g.place) else NONE)
+	if done() + listed().size() > 0: await g.play(Cases.Files.new())
 	print("ROBOT %d side missions, %d of them on the map" % [_sorted().size(), _sorted().filter(func(f: GDScript) -> bool: return f.can(g.place)).size()])
 	G.extra.erase("sides")
