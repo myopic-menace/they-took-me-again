@@ -19,3 +19,8 @@ Twelve homes he can go into have nothing to do with the plot. `done_<home>` in `
 | ball | Arnie | One rubber band a visit. It grows | At ten it won't go through the door, and it's called Norb |
 
 All of them go on having something to say afterwards.
+
+Most of them have a door to a room that never opens (`"side"` in `HsHomes.HOMES`, done with `closed.gd`).
+
+The houses that stay shut each have somebody behind the door (`hs_doors.gd`, 48 of them, three visits each and then the last two again), a noise
+that can be heard going past, and something else to say, or nothing, once their windows have gone dark.

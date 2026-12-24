@@ -84,7 +84,8 @@ func _input(e: InputEvent) -> void:
 	if ended:
 		return
 	if e.is_action_pressed("g_next") or e.is_action_pressed("g_prev"):
-		page = 1 - page
+		var l := [0, 2, 1] if vast() else [0, 1]
+		page = l[posmod(l.find(page) + (1 if e.is_action_pressed("g_next") else -1), l.size())]
 		Sound.play("tick")
 	elif page == 1 and e.is_action_pressed("g_right"): at_ = go(Vector2.RIGHT)
 	elif page == 1 and e.is_action_pressed("g_left"): at_ = go(Vector2.LEFT)
@@ -101,12 +102,17 @@ func _input(e: InputEvent) -> void:
 
 
 func step(dt: float) -> void:
-	sheet.visible = page == 0
+	sheet.visible = page != 1
 	sheet.position = area.position + Vector2(20, 66)
 	sheet.size = Vector2(840, 416)
+	if page == 2: sheet.queue_redraw()
 	if page == 0:
 		look = (look - Controls.stick() * dt * 420.0).limit_length(maxf(700.0, (place.w + place.d) * k * 0.6))
 		sheet.queue_redraw()
+
+
+## A place so big that there's a page with all of it on, too.
+func vast() -> bool: return place.w + place.d > 300
 
 
 ## The nearest place that way on the page, or where he is, if there's nothing over there.
@@ -174,7 +180,7 @@ func edge(r: Rect2, c: Color, w: float) -> void:
 
 
 func _draw() -> void:
-	frame("NORB'S MAP: " + ("RIGHT HERE" if page == 0 else "EVERYWHERE"), "")
+	frame("NORB'S MAP: " + (["RIGHT HERE", "EVERYWHERE", "ALL OF TOWN"][page]), "")
 	out_at("%s%s Turn it over     %s Fold it, badly" % [Controls.key("prev"), Controls.key("next"), Controls.key("back")])
 	var paper := Rect2(area.position + Vector2(20, 54), Vector2(840, 440))
 	draw_rect(paper, Color("e8dcc0"))
@@ -193,10 +199,12 @@ func _here() -> void:
 	var ink := Color("3a3f6a")
 	var w := float(place.w)
 	var d := float(place.d)
-	var long_ := minf(w + d, 200.0) # a big town isn't drawn any smaller
+	var all := page == 2
+	var long_ := w + d if all else minf(w + d, 200.0) # a big town isn't drawn any smaller, but for the page with all of it on
 	k = minf(paper.size.x * 0.94 / long_, paper.size.y * 0.9 / (long_ * 0.58))
 	mid = Vector2(paper.get_center().x - (w - d) * k * 0.5, paper.get_center().y - (w + d) * k * 0.29)
-	if w + d > 110: # too big for the paper, so it's folded round where he is
+	if all: mid = paper.get_center() - spot(place.x0 + w / 2, place.z0 + d / 2) + mid
+	elif w + d > 110: # too big for the paper, so it's folded round where he is
 		k *= 1.75
 		var me := Game.me.norb.position
 		mid = Vector2.ZERO
@@ -216,8 +224,9 @@ func _here() -> void:
 	for r: Dictionary in place.rooms:
 		edge(Rect2(r.rect), Color(ink, 0.45), 1.5)
 	for h: String in place.houses:
-		edge(Rect2(place.houses[h].rect), ink, 3.0)
-	for id: String in place.folk: # everyone he knows the name of
+		if all: quad(Rect2(place.houses[h].rect), Color(ink, 0.5))
+		else: edge(Rect2(place.houses[h].rect), ink, 3.0)
+	for id: String in place.folk if not all else {}: # everyone he knows the name of
 		if not Life.WHO.has(id):
 			var f: Vector3 = place.folk[id].position
 			sheet.draw_circle(spot(f.x, f.z), 4, Color("5a7a4a"))
@@ -233,7 +242,7 @@ func _here() -> void:
 			var long := 110.0
 			taken.append(Rect2(o + Vector2(-17 if o.x + long < sheet.size.x else 17 - long, -17), Vector2(long, 42)))
 	_compass(ink)
-	for n: Array in notes(place.key):
+	for n: Array in notes(place.key) if not all else Streets.parts():
 		var s: String = n[2]
 		var q := spot(n[0], n[1])
 		var wide := Kit.hand.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, 21).x
@@ -251,7 +260,7 @@ func _here() -> void:
 	var r := 11.0 + sin(t * 5.0) * 2.0
 	sheet.draw_line(q + Vector2(-r, -r), q + Vector2(r, r), Color("1a1a1e"), 5)
 	sheet.draw_line(q + Vector2(r, -r), q + Vector2(-r, r), Color("1a1a1e"), 5)
-	if place.w + place.d > 110: # it goes on past the edge of the paper
+	if place.w + place.d > 110 and not all: # it goes on past the edge of the paper
 		var way := "%s Look around" % Controls.key("move")
 		var long := Kit.ui.get_string_size(way, HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x + 22
 		sheet.draw_rect(Rect2(8, sheet.size.y - 42, long, 34), Color(0.05, 0.05, 0.06, 0.88))
@@ -267,8 +276,8 @@ func _others(st: Story) -> void:
 		var a: Variant = st.target(str(Cases.next(id).at).get_slice(":", str(Cases.next(id).at).count(":")))
 		if a == null: continue
 		n += 1
-		sheet.draw_circle(spot(a.x, a.z), 8, Color("e8dcc0"))
-		sheet.draw_circle(spot(a.x, a.z), 6, Color("c87818"))
+		sheet.draw_circle(spot(a.x, a.z), 8 if page == 0 else 5, Color("e8dcc0"))
+		sheet.draw_circle(spot(a.x, a.z), 6 if page == 0 else 4, Color("c87818"))
 	if n == 0: return
 	var words := "something else that's open"
 	var long := Kit.hand.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, 21).x

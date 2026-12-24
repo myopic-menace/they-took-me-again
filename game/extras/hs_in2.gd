@@ -130,9 +130,9 @@ static func fit(home: String, r: HsHomes.Fit) -> void:
 			r.put("hs_in_vine", 5.4, 0.05, 0, {"n": 6})
 			r.put("hs_in_vine", 0.05, 3.0, 90, {"n": 9})
 			var at := [[1.0, 1.1], [3.0, 0.9], [5.4, 1.0], [0.9, 3.5], [6.7, 2.9]]
-			for i in 5: r.put("hs_in_fern", at[i][0], at[i][1], i * 40.0, {"s": [1.15, 1.0, 1.2, 1.05, 0.95][i], "c": ["4f7a43", "5a8a3e", "3e6e4a", "6a8a4a", "4a7a5a"][i], "pot": ["a5603f", "4a6a8a", "a5603f", "c8b088", "7a4a5a"][i]}.merged({"bloom": "e87a5a"} if i == 1 else {}), "p%d" % i, "A very large plant", "", {"reach": 1.5})
-			r.put("hs_in_fern", 4.1, 0.55, 0, {"s": 0.6, "c": "7a9a4a"})
-			for i in 5: r.put("hs_in_fern", [7.4, 7.5, 4.4, 5.9, 0.6][i], [0.7, 4.4, 6.3, 6.2, 5.2][i], i * 70.0, {"s": [0.9, 0.7, 0.5, 0.6, 0.6][i], "c": ["3e6e4a", "7a9a4a", "5a8a3e", "4f7a43", "6a8a4a"][i], "pot": ["4a6a8a", "a5603f", "c8b088", "a5603f", "7a4a5a"][i]}.merged({"bloom": "d87ab0"} if i == 3 else {}))
+			for i in 5: r.put("hs_in_fern", at[i][0], at[i][1], i * 40.0, {"s": [1.15, 1.0, 1.15, 1.0, 1.0][i], "c": ["4f7a43", "5a8a3e"][i % 2], "pot": ["a5603f", "4a6a8a"][i % 2]}.merged({"bloom": "e87a5a"} if i == 1 else {}), "p%d" % i, "A very large plant", "", {"reach": 1.5})
+			r.put("hs_in_fern", 4.1, 0.55, 0, {"s": 0.65, "c": "7a9a4a"})
+			for i in 5: r.put("hs_in_fern", [7.4, 7.5, 4.4, 5.9, 0.6][i], [0.7, 4.4, 6.3, 6.2, 5.2][i], i * 70.0, {"s": 0.65, "c": "7a9a4a"}.merged({"bloom": "d87ab0"} if i == 3 else {}))
 			r.put("hs_in_fern", 1.9, 0.5, 0, {"s": 0.65, "bloom": "e8d05a"})
 			r.put("mushroom", 7.3, 5.8, 0, {}, "mush", "A mushroom", "It's a mushroom. INDOORS. It's paying more attention than I'd like.", {"s": 0.32})
 			r.put("birdbath", 5.0, 4.9, 0, {}, "bath", "A birdbath", "There's a bird in it. It looked at me like I should've KNOCKED.")
