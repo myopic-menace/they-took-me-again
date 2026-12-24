@@ -752,12 +752,34 @@ class Board extends Mini:
 
 
 # ================================================================ the computer
+## What rolls, on a page that does. It's drawn where the page itself would, and only shows through the window.
+class Sheet extends Control:
+	var page: Computer
+
+	func _draw() -> void:
+		page.on_sheet(self)
+
+	func text(at: Vector2, s: String, px: int, c: Color) -> void:
+		draw_string(Kit.pc, at, s, HORIZONTAL_ALIGNMENT_LEFT, -1, px, c)
+
+	func middle(at: Vector2, s: String, px: int, c: Color) -> void:
+		text(at - Vector2(Kit.pc.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x / 2, 0), s, px, c)
+
+	func bevel(r: Rect2, c: Color) -> void:
+		draw_rect(r, c)
+		draw_polyline([Vector2(r.position.x, r.end.y), r.position, Vector2(r.end.x, r.position.y)], c.lightened(0.6), 2)
+		draw_polyline([Vector2(r.position.x, r.end.y), r.end, Vector2(r.end.x, r.position.y)], c.darkened(0.5), 2)
+
+
 class Computer extends Mini:
 	## Portholes 98. `apps` is a list of [name, items], and each item is {title, from, text, act}.
 	var app := 0
 	var row := 0
 	var open := false
-	var scroll := 0.0
+	var scroll := 0.0 # how far down the page he's asked to be
+	var seen := 0.0 # and how far down it is: it rolls there, so he can keep his place
+	var deep := 0.0 # as far as this page goes
+	var sheet: Sheet
 	var boot := 0.0
 	var did := ""
 	var pick := 0
@@ -775,19 +797,103 @@ class Computer extends Mini:
 	func items() -> Array:
 		return o.apps[app][1]
 
+	func _ready() -> void:
+		var hole := Control.new() # what's rolled off the page goes behind the window
+		hole.clip_contents = true
+		hole.mouse_filter = MOUSE_FILTER_IGNORE
+		hole.hide()
+		sheet = Sheet.new()
+		sheet.page = self
+		sheet.mouse_filter = MOUSE_FILTER_IGNORE
+		hole.add_child(sheet)
+		add_child(hole)
+		super()
+
+	func _process(dt: float) -> void:
+		super(dt)
+		var r := window() if t >= 0.5 else Rect2()
+		if r.has_area() and not robot:
+			var by := Input.get_axis("g_near", "g_farther") # the stick he reads the files with
+			if absf(by) > 0.2: roll(by * dt * 560.0)
+		seen = lerpf(scroll, seen, exp(-dt * 13.0)) if absf(scroll - seen) > 0.5 else scroll
+		var hole: Control = sheet.get_parent()
+		hole.visible = r.has_area()
+		hole.position = r.position
+		hole.size = r.size
+		sheet.position = -r.position
+		sheet.size = size
+		sheet.queue_redraw()
+
+	## The part of the screen that rolls, if any of it does.
+	func window() -> Rect2:
+		if not open or row >= items().size(): return Rect2()
+		var s := screen()
+		var end_ := choice(0).position.y - 8.0 if answering() else s.end.y - 46.0
+		return Rect2(s.position.x + 14, s.position.y + 166, s.size.x - 28, end_ - s.position.y - 166)
+
+	func roll(by: float) -> void:
+		scroll = clampf(scroll + by, 0.0, deep)
+
+	## Straight there: it's another page.
+	func turn_to(at: float) -> void:
+		scroll = at
+		seen = at
+
+	## A push of the stick, or one of the many that holding it makes.
+	static func far(e: InputEvent) -> float:
+		return 48.0 if e is InputEventAction else 90.0
+
+	func _fits(h: float) -> void:
+		deep = roundf(maxf(0.0, h - window().size.y))
+		scroll = clampf(scroll, 0.0, deep)
+		seen = clampf(seen, 0.0, deep)
+
+	## How far down he is, along the side.
+	func _side(c: CanvasItem, r: Rect2) -> void:
+		if deep <= 0.0: return
+		var k := r.size.y / (deep + r.size.y)
+		c.draw_rect(Rect2(r.end.x - 12, r.position.y, 12, r.size.y), Color(0, 0, 0, 0.15))
+		c.bevel(Rect2(r.end.x - 12, r.position.y + seen * k, 12, r.size.y * k), Color("bcb8ac"))
+
+	func on_sheet(c: Sheet) -> void:
+		if not open or row >= items().size(): return
+		var it: Dictionary = items()[row]
+		var r := window()
+		var lines := TextParagraph.new()
+		lines.width = _wide(it, r.size.x)
+		lines.add_string(_words(it), Kit.pc, 26)
+		_fits(lines.get_size().y + 28)
+		var y := r.position.y + 6 - seen
+		for i in lines.get_line_count():
+			if y > r.position.y - 40 and y < r.end.y: lines.draw_line(c.get_canvas_item(), Vector2(r.position.x + 20, y), i, Color("2a2824"))
+			y += lines.get_line_size(i).y
+		_side(c, r)
+
+	func _words(it: Dictionary) -> String:
+		var mine := int(G.looked.get("re_" + it.title, 0))
+		if not it.has("re") or mine == 0: return it.text
+		return it.text + "\n\n> TruthHound_88: %s\n\n> %s" % [it.re[mine - 1][0].trim_prefix("\"").trim_suffix("\""), it.re[mine - 1][1].replace("\n\n", "\n").replace("\n", "\n\n> ")]
+
+	func _shots(it: Dictionary) -> Array:
+		return it.get("photos", []).filter(func(id: String) -> bool: return Photos.tex(id) != null)
+
+	func _wide(it: Dictionary, w: float) -> float: # beside whatever pictures there are
+		var n := _shots(it).size()
+		return w - 40 - (344 if it.has("art") else 0) - (0 if n == 0 else 340 if n == 1 else 190)
+
 	func _input(e: InputEvent) -> void:
 		if ended or t < 0.5:
 			return
 		var n := items().size()
 		if e.is_action_pressed("g_down"):
 			if not open: row = mini(row + 1, maxi(0, n - 1))
-			elif answering(): pick = mini(pick + 1, items()[row].re.size() - 1)
-			else: scroll += 60
+			elif answering() and scroll >= deep: pick = mini(pick + 1, items()[row].re.size() - 1)
+			else: roll(far(e))
 			Sound.play("key", -12.0)
 		elif e.is_action_pressed("g_up"):
 			if not open: row = maxi(row - 1, 0)
-			elif answering(): pick = maxi(pick - 1, 0)
-			else: scroll = maxf(0, scroll - 60)
+			elif answering() and pick > 0: pick -= 1
+			else: roll(-far(e))
 			Sound.play("key", -12.0)
 		elif (e.is_action_pressed("g_right") or e.is_action_pressed("g_next")) and not open:
 			app = (app + 1) % o.apps.size(); row = 0
@@ -803,10 +909,10 @@ class Computer extends Mini:
 			back()
 		elif e is InputEventMouseButton and e.pressed:
 			if e.button_index == MOUSE_BUTTON_WHEEL_DOWN:
-				if open: scroll += 40
+				if open: roll(70)
 				else: row = mini(row + 1, maxi(0, n - 1))
 			elif e.button_index == MOUSE_BUTTON_WHEEL_UP:
-				if open: scroll = maxf(0, scroll - 40)
+				if open: roll(-70)
 				else: row = maxi(row - 1, 0)
 			elif e.button_index == MOUSE_BUTTON_LEFT:
 				for i in o.apps.size():
@@ -834,7 +940,7 @@ class Computer extends Mini:
 		Sound.play("key", -4.0)
 		if not open:
 			open = true
-			scroll = 0
+			turn_to(0.0)
 			pick = 0
 			G.looked["pc_" + items()[row].title] = true
 		elif answering():
@@ -950,7 +1056,6 @@ class Computer extends Mini:
 			text(page.position + Vector2(20, 34), it.title, 30, Color("1a2a8a"), Kit.pc)
 			text(page.position + Vector2(20, 60), it.from, 22, Color("6a665a"), Kit.pc)
 			_poster(page.position + Vector2(page.size.x - 76, 8), 58.0, it.from)
-			var wide := page.size.x - 40
 			if it.has("art"):
 				if art_of != it.art:
 					art_of = it.art
@@ -958,27 +1063,11 @@ class Computer extends Mini:
 				var at_ := Rect2(Vector2(page.end.x - 336, page.position.y + 92), Vector2(316, 316.0 * art.get_height() / art.get_width()))
 				draw_rect(at_.grow(4), Color("8a867a"))
 				draw_texture_rect(art, at_, false)
-				wide -= 344
-			var shots: Array = it.get("photos", []).filter(func(id: String) -> bool: return Photos.tex(id) != null)
+			var shots := _shots(it)
 			for i in shots.size():
 				if shots.size() == 1: Photos.card(self, Vector2(page.end.x - 176, page.position.y + 232), 270.0, shots[i], 0.02)
 				else: Photos.card(self, Vector2(page.end.x - 108, page.position.y + 152 + i * 126), 138.0, shots[i], [0.03, -0.04, 0.02][i % 3])
-			if not shots.is_empty(): wide -= 340 if shots.size() == 1 else 190
 			draw_line(page.position + Vector2(20, 72), page.position + Vector2(page.size.x - 20, 72), Color("8a867a"), 2)
-			var full: String = it.text
-			var mine := int(G.looked.get("re_" + it.title, 0))
-			if it.has("re") and mine > 0:
-				full += "\n\n> TruthHound_88: %s\n\n> %s" % [it.re[mine - 1][0].trim_prefix("\"").trim_suffix("\""), it.re[mine - 1][1].replace("\n\n", "\n").replace("\n", "\n\n> ")]
-			var h := Kit.pc.get_multiline_string_size(full, HORIZONTAL_ALIGNMENT_LEFT, wide, 26).y
-			scroll = clampf(scroll, 0, maxf(0, h - page.size.y + 120))
-			var y := page.position.y + 102 - scroll
-			var lines := TextParagraph.new()
-			lines.width = wide
-			lines.add_string(full, Kit.pc, 26)
-			for i in lines.get_line_count():
-				if y > page.position.y + 86 and y < page.end.y - 6:
-					lines.draw_line(get_canvas_item(), Vector2(page.position.x + 20, y - 20), i, Color("2a2824"))
-				y += lines.get_line_size(i).y
 			if answering():
 				for i in it.re.size():
 					draw_rect(choice(i), Color("ffe08a") if i == pick else Color("e0dccc"))
