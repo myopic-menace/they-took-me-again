@@ -529,7 +529,7 @@ class Filibuster extends Mini:
 			if e is InputEventMouseButton:
 				at = -1
 				for i in 3:
-					if rect(i).has_point(e.position): at = i
+					if rect(i).has_point(mouse_at(e)): at = i
 				if at < 0:
 					at = 1
 					return

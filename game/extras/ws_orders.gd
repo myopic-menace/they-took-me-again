@@ -241,13 +241,13 @@ class Bench extends Workshop.Paper:
 				hole = 0
 				Sound.play("clunk", -8.0)
 		elif e is InputEventMouseMotion:
-			var i := _row_at(e.position)
+			var i := _row_at(mouse_at(e))
 			if i >= 0: row = i
 		elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_WHEEL_DOWN: row = mini(row + 1, maxi(0, l.size() - 1))
 		elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_WHEEL_UP: row = maxi(row - 1, 0)
 		elif Mini.pressed(e):
-			if e is InputEventMouseButton and _row_at(e.position) < 0:
-				if e.position.x < area.position.x or e.position.x > area.end.x: _turn(1 if e.position.x > area.end.x else -1)
+			if e is InputEventMouseButton and _row_at(mouse_at(e)) < 0:
+				if mouse_at(e).x < area.position.x or mouse_at(e).x > area.end.x: _turn(1 if mouse_at(e).x > area.end.x else -1)
 				return
 			_put()
 		else: return
@@ -263,6 +263,7 @@ class Bench extends Workshop.Paper:
 		return i if i < l.size() else -1
 
 	func _draw() -> void:
+		grow(640)
 		draw_rect(Rect2(Vector2.ZERO, size), Color(0, 0, 0, 0.66))
 		var q: Dictionary = o.slips[n]
 		var L := Rect2(area.position, Vector2(430, 520))
