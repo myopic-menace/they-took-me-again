@@ -188,6 +188,7 @@ static func furnish(p: Place) -> void:
 
 static func verb(id: String) -> String:
 	var q := find(id.substr(3))
+	if not G.did("files") or not Game.me.story.cases_open(): return "Lawn chair"
 	if id == "so_norb": return "Sit in somebody else's chair"
 	var who: String = q.who
 	if who.begins_with("The "): who = "the " + who.substr(4)
