@@ -85,6 +85,7 @@ static func left() -> int:
 
 
 static func play(which: String) -> Mini:
+	if ":" in which: return load("res://extras/%s.gd" % which.get_slice(":", 0)).call("play", which.get_slice(":", 1))
 	match which:
 		"snipe": return Net.play("snipe")
 		"mow": return Mini2.Mow.new()
