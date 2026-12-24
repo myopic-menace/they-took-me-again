@@ -918,11 +918,21 @@ static func mission(id: String) -> String:
 	return ""
 
 
+## Which part of The Files it goes in: the main story, something he can do in a few minutes, or something that'll take a while.
+## The main story's chapters after the ending are cases, but nobody'd call them that.
+static func part(id: String) -> int:
+	if id in ["ch7", "ch8", "ch9", "ch10", "last"]: return 0
+	if id == Track.STORY: return 0 if Track.kind(id) == "MAIN STORY" else 2
+	return 2 if id == "hiding" or find(id).get("stops", []).any(func(s: Dictionary) -> bool: return s.has("story")) else 1
+
+
 ## The page that lists them all.
 class Files extends Mini:
-	const SHOWN := 11
+	const PARTS := ["MAIN STORY", "QUICK CASES", "LONG EPISODES", "CLOSED"]
+	const ROOM := 412.0 # how much of the list there's room for
 	var at_ := 0
-	var top := 0 # the first one on the page
+	var top := 0 # the first line on the page. A line is a case, or what a few of them come under
+	var lines: Array = [] # a number for each case, its place in ids(), and words for what's over them
 	var again := "" # a mission he wants to do over
 	var stickers: Texture2D = Art.pic("stickers")
 
@@ -972,17 +982,41 @@ class Files extends Mini:
 			l.push_front("hiding")
 		for c: Dictionary in Chores.open(): # the ones he's on
 			if G.follow == c.id or int(G.cases.get(c.id, 0)) > 0: l.append(c.id)
-		# the main story, then what's still open
-		return ([Track.STORY] if Track.story_goal() != "" else []) + l.filter(func(k: String) -> bool: return not Cases.next(k).is_empty()) + l.filter(func(k: String) -> bool: return Cases.next(k).is_empty())
+		if Track.story_goal() != "": l.push_front(Track.STORY)
+		var out: Array = []
+		lines.clear()
+		for i in PARTS.size():
+			var some := l.filter(func(k: String) -> bool: return (3 if _shut(k) else Cases.part(k)) == i)
+			if some.is_empty(): continue
+			lines.append("%s: %d" % [PARTS[i], some.size()] if i > 0 else PARTS[i])
+			for k: String in some:
+				lines.append(out.size())
+				out.append(k)
+		return out
 
-	func row(i: int) -> Rect2:
-		return Rect2(area.position + Vector2(20, 62 + (i - top) * 37), Vector2(370, 33))
+	func _tall(n: int) -> float: return 27.0 if lines[n] is String else 37.0
 
-	func on_page(i: int) -> bool:
-		return i >= top and i < top + SHOWN
+	## Where a line goes, or nowhere, if it's off the page.
+	func spot(n: int) -> Rect2:
+		if n < top: return Rect2()
+		var y := 0.0
+		for i in range(top, n): y += _tall(i)
+		return Rect2(area.position + Vector2(20, 60 + y), Vector2(370, _tall(n) - 4)) if y + _tall(n) <= ROOM else Rect2()
+
+	func row(i: int) -> Rect2: return spot(lines.find(i))
+
+	func on_page(i: int) -> bool: return row(i).has_area()
+
+	## Moves the page along till what he's on is there, and what it comes under, if it's the first of them.
+	func _turn() -> void:
+		if ids().is_empty(): return
+		var n := lines.find(at_)
+		if n > 0 and lines[n - 1] is String: top = mini(top, n - 1)
+		top = mini(top, n)
+		while not spot(n).has_area(): top += 1
 
 	func step(dt: float) -> void:
-		top = clampi(top, maxi(0, at_ - SHOWN + 1), at_)
+		_turn()
 		if shown_ != at_:
 			shown_ = at_
 			scroll = 0.0
@@ -1050,10 +1084,17 @@ class Files extends Mini:
 			middle(area.get_center() + Vector2(0, -14), "Nothing's open. Nothing's even AJAR.", 26, UI.TEXT)
 			middle(area.get_center() + Vector2(0, 22), "That's the most suspicious thing I've ever seen.", 21, UI.DIM)
 			return
-		for i in range(top, mini(l.size(), top + SHOWN)):
+		for n in range(top, lines.size()):
+			var r := spot(n)
+			if not r.has_area(): break
+			if lines[n] is String:
+				text(r.position + Vector2(2, 19), lines[n], 18, UI.AMBER, Kit.bold)
+				var from := 12.0 + Kit.bold.get_string_size(lines[n], HORIZONTAL_ALIGNMENT_LEFT, -1, 18).x
+				draw_line(r.position + Vector2(from, 13), r.position + Vector2(r.size.x, 13), Color(UI.AMBER, 0.3), 1.0)
+				continue
+			var i: int = lines[n]
 			var id: String = l[i]
 			var shut := _shut(id)
-			var r := row(i)
 			draw_rect(r, Color("d8bf8a").darkened(0.5 if shut else (0.0 if i == at_ else 0.18)))
 			draw_rect(Rect2(r.position + Vector2(0, -3), Vector2(90, 3)), Color("d8bf8a").darkened(0.5 if shut else (0.0 if i == at_ else 0.18))) # the folder's tab
 			if i == at_:
@@ -1073,7 +1114,7 @@ class Files extends Mini:
 		text(area.position + Vector2(32, 490), "%d open, %d closed.%s" % [all_ - shut_, shut_, " More will turn up." if all_ < Cases.LIST.size() else ""], 20, UI.DIM)
 		if top > 0:
 			draw_colored_polygon(PackedVector2Array([area.position + Vector2(370, 54), area.position + Vector2(390, 54), area.position + Vector2(380, 42)]), UI.AMBER)
-		if top + SHOWN < l.size():
+		if not spot(lines.size() - 1).has_area():
 			draw_colored_polygon(PackedVector2Array([area.position + Vector2(370, 476), area.position + Vector2(390, 476), area.position + Vector2(380, 488)]), UI.AMBER)
 		var id: String = l[at_]
 		var page := Rect2(area.position + Vector2(410, 58), Vector2(450, 414))
@@ -1107,7 +1148,7 @@ class Files extends Mini:
 		sheet.draw_texture_rect_region(stickers, Rect2(-52, -52, 104, 104), Art.sticker(id))
 		sheet.draw_set_transform(Vector2.ZERO)
 		y = _para(y, Kit.bold, Track.title(id), 28, ink, 300)
-		if not _shut(id) and Track.title(id).to_upper() != "THE " + Track.kind(id): y = _para(y, Kit.bold, Track.kind(id), 19, Color("3a6a3a"), 300)
+		if not _shut(id) and Track.title(id).to_upper() != "THE " + Track.kind(id): y = _para(y, Kit.bold, _sort(id), 19, Color("3a6a3a"), 300)
 		y += 6
 		y = maxf(y, 112.0 - scroll)
 		if id == Track.STORY:
@@ -1133,8 +1174,19 @@ class Files extends Mini:
 					sheet.draw_circle(Vector2(418 - (got.y - 1 - i) * 24, y + 13), 8, red if i < got.x else Color(red, 0.2))
 				y = _para(y, Kit.bold, Cases.tally(id).to_upper() + (": TIME TO NAME NAMES" if got.x == got.y else ""), 19, red) + 10
 			y = _para(y, Kit.bold, "NEXT", 19, Color("3a6a3a"))
-			y = _para(y, Kit.hand, Game.me.story.case_hint(id), 22, ink) + 6
+			y = _para(y, Kit.hand, Game.me.story.case_hint(id), 22, ink) + 12
+			var have := [] if Clues.from_memory(id) else Clues.got(id)
+			if not have.is_empty():
+				y = _para(y, Kit.bold, "WHAT I'VE GOT", 19, red)
+				for q: String in have: y = _para(y, Kit.hand, q, 22, Color("23407a")) + 5
 		tall = y + scroll
+
+	## What sort of thing it is, and whether he's got time for it.
+	func _sort(id: String) -> String:
+		if id == Track.STORY or Track.kind(id) == "CHORE": return Track.kind(id)
+		if Cases.part(id) == 0: return "MAIN STORY"
+		if Cases.part(id) == 1: return "QUICK CASE"
+		return "LONG EPISODE" + (". The main story waits." if Track.kind(Track.STORY) == "MAIN STORY" and Track.story_goal() != "" else "")
 
 	## The main story, or the mission he's in the middle of: what he's meant to be doing, and what's happened so far.
 	func _story(y: float, ink: Color) -> void:
