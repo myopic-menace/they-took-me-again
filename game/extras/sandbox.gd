@@ -710,6 +710,18 @@ class Front extends Mini:
 		draw_multiline_string(Kit.post, at + Vector2(0, 47), words, HORIZONTAL_ALIGNMENT_LEFT, w, 19, 4, ink)
 
 
+## For the page he writes himself (recall.gd).
+static func recap() -> Array:
+	var b := box()
+	var l: Array = ["It's day %d, in town number %d. I've had %d good one%s. I've been KEEPING COUNT." % [num("day"), num("town"), num("good"), "" if num("good") == 1 else "s"]]
+	if not b.get("last", []).is_empty(): l.append("I was in the paper. \"%s\"." % b.last[1])
+	if Behind.on() and not Behind.signs().is_empty():
+		var c := Daily.who(Behind.box().who)
+		l.append("Somebody's putting things in the street. I know this much: %s." % ", ".join(Behind.signs().map(func(k: int) -> String: return (Daily.KINDS[k][1][c[3][k]] as String).to_lower())))
+	elif not b.get("stay", []).is_empty(): l.append("I've got %d landmark%s. They were going to be THROWN OUT." % [b.stay.size(), "" if b.stay.size() == 1 else "s"])
+	return l
+
+
 # ================================================================ every seven days
 ## [what was counted, the words for one, the words for more]
 const COUNTED := [["drawers", "drawer gone through", "drawers gone through"], ["odd", "strange thing, looked into", "strange things, looked into"], ["petty", "very small crime, solved", "very small crimes, solved"], ["help", "thing caught, or put out", "things caught, or put out"],
@@ -854,6 +866,7 @@ static func _live(g: Game, set_: Dictionary, days: int) -> void:
 				elif g.place.things[id].has("kind") and Loot.full(g.place, id) and randf() < 0.3: await s.use(id)
 				if G.step_id != STEP: push_error("ROBOT FAILED %s took him out of the sandbox, to %s" % [id, G.step_id])
 		tick(g, 1.1)
+		if Recall.so_far(g).size() < 1 or not Recall.so_far(g)[0].begins_with("It's day %d" % day): push_error("ROBOT FAILED his notes are about something else")
 		if d == 1: # as if he'd shut the game and come back
 			G.save()
 			G.restore()
