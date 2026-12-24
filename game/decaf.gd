@@ -366,6 +366,7 @@ func _over(won: bool) -> void:
 	var rank: String = ["Pillow", "Snoozer", "Early bird", "Barista", "Percolator", "The Night Manager", "The Bean Himself"][clampi(score / 330, 0, 6)]
 	night.stop()
 	night = null
+	g.ui.black.color.a = 0.0 # or how it went is behind it, and all there is to see is black
 	g.ui.over.add_child(Mini.Menu.new({"head": "YOU MADE BREAKFAST" if won else "YOU NODDED OFF AT " + clock, "sub": "%d woken up.  %d points%s.  Rank: %s" % [n.woken, score, ", your best yet" if score > best else ". Best: %d" % best, rank], "shade": 0.9,
 		"rows": [["Again", func() -> void: _again()], ["Back to the title", func() -> void:
 			for c in g.ui.over.get_children(): c.queue_free()
