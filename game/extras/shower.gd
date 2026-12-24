@@ -498,11 +498,11 @@ class Downwind extends Mini:
 		draw_rect(Rect2(a + mom + Vector2(-16, -12), Vector2(32, 30)), Color("e8dcc0"))
 		draw_arc(a + mom + Vector2(0, -36), 40, -PI / 2, -PI / 2 + TAU * nose, 30, ConGames.RED if nose > 0.6 else UI.AMBER, 6)
 		if said_t > 0.0: ConGames.bubble(self, a + mom + Vector2(0, -92), said, ConGames.RED if ended else UI.AMBER)
-		var f := a + Vector2(440, 458)
-		draw_circle(f, 26, Color("2a2e30"))
-		for i in 3: draw_line(f, f + Vector2.from_angle(t * 9 + i * TAU / 3) * 21, Color("a8b0b4"), 7)
+		var f := a + Vector2(440, 446)
+		draw_circle(f, 22, Color("2a2e30"))
+		for i in 3: draw_line(f, f + Vector2.from_angle(t * 9 + i * TAU / 3) * 17, Color("a8b0b4"), 6)
 		var d := Vector2.from_angle(wind)
-		draw_line(f + d * 34, f + d * 84, UI.GREEN, 6); draw_colored_polygon(PackedVector2Array([f + d * 104, f + d * 80 + d.orthogonal() * 13, f + d * 80 - d.orthogonal() * 13]), UI.GREEN)
+		draw_line(f + d * 28, f + d * 42, UI.GREEN, 7); draw_colored_polygon(PackedVector2Array([f + d * 58, f + d * 38 + d.orthogonal() * 14, f + d * 38 - d.orthogonal() * 14]), UI.GREEN)
 		text(a + Vector2(640, 40), "Tenders: %d of 5" % got.size(), 24, UI.AMBER, Kit.bold)
 
 
