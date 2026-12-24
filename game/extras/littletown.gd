@@ -278,7 +278,8 @@ static func on_line(k: float) -> Vector3:
 static func people(p: Place) -> void:
 	if p.key != HALL: return
 	for n: String in p.folk.keys(): p.drop(n)
-	for q: Array in [["Gordon", 17.0, 17.0, 180], ["Winnie", 11.6, 4.6, 200], ["Lionel", 7.0, 9.4, 240], ["Pete", 27.4, 8.4, 120], ["Kiran", 24.6, 21.6, 160], ["Regular Steve", 25.4, 13.6, 270]]: p.person(q[0], q[1], q[2], q[3])
+	for q: Array in [["Gordon", 17.0, 17.0, 180], ["Winnie", 11.6, 4.6, 200], ["Lionel", 7.0, 9.4, 240], ["Pete", 27.4, 8.4, 120], ["Kiran", 24.6, 21.6, 160], ["Regular Steve", 25.4, 13.6, 270]]:
+		if q[0] == "Pete" or G.step_id != "ry_pete": p.person(q[0], q[1], q[2], q[3])
 	if not p.has_meta("ry_trains"):
 		var l: Array = []
 		for i in 4: l.append(p.put("ry_train", 17.0, 14.2, 0, {"c": "b8402e" if i == 0 else "3a6a5a", "front": i == 0}, {"free": true, "y": 0.96}))
@@ -479,6 +480,8 @@ func _steps() -> Array:
 		"after": func() -> void: await g.ui.fade(1.0, 0.8)},
 
 	{"id": "ry_pete", "aside": true, "no_cases": true, "place": HALL, "spot": "bench", "turn": 60.0, "hour": 20.5, "title": ["EVERYBODY'S GONE HOME.", "The Man With The Tweezers"], "goal": "Talk to Pete", "sub": "He's got very small HANDWRITING.", "at": "@Pete", "need": ["ry_done"],
+		"cast": func() -> void:
+			if G.place == HALL: people(g.place),
 		"run": func() -> void:
 			g.ui.fade(0.0, 0.8)
 			await talk([["Norb", "They've left the little lights on. You can see everybody's KITCHEN."]]),
