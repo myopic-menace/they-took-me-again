@@ -22,6 +22,8 @@ const SAYS := {
 	"Brad": ["What's up, Debunkers! ...I'm not filming. It's just how I say hello now.", "I debunked breakfast this morning. It's just early lunch.", "I went one whole day without saying \"fake\". I had a nosebleed.", "This town's got nothing going on, bro. I've got nine hours of footage of it.", "Is that hat real? Like, is it a real HAT?", "I had a guy comment \"first\" on a video I haven't made."],
 	"Gus": ["Howdy.", "Cow's fine.", "Lost a glove. Found a different one.", "Rained Tuesday. Rained up.", "Yep.", "Scarecrow quit.", "Had a dream I was a farmer. Woke up. Went to work."],
 }
+## About something he's asked to stay.
+const STAYED := ["I gave somebody directions today. I said, \"Go left at %s.\" They thanked me.", "I've stopped noticing %s. That worries me more than when I noticed.", "My sister's coming on Sunday. I'm going to show her %s.", "There's been a petition about %s. It's to KEEP it.", "I said good morning to %s today. By accident. It's a habit now."]
 ## When somebody likes him, or doesn't, or it's late, or he was in the paper.
 const FOND := ["There he is! I was only just saying something nice about you.", "I saved you one. I'm not going to say one what.", "You're a good egg, Norb. A bit cracked. But a good egg.", "I told somebody you were my friend. They said, \"Which one?\" I said, \"The one with the HAT.\""]
 const COLD := ["Oh. It's you.", "I've got nothing to say to you. That's it. That's the nothing.", "I'm busy. I'm not. But I'm busy.", "Mm."]

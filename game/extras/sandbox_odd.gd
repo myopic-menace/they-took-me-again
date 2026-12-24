@@ -49,7 +49,7 @@ const LIST := [
 		[["Open it a crack", ["It's holidays. It's just... it's a beach. There's a tiny umbrella.", "I've closed it. I've got sand in my beard."], "nerve"], ["Carry it to the bus stop", ["It said, \"Thank you.\" It got on the BUS."], "like"], ["Hum back", ["It stopped. It's thinking. It's come back in, on the HARMONY."], "fizz"]], "SUITCASE BACK FROM HOLIDAY"],
 ]
 ## Room for something: x, z. All in town, all out of doors, and none of them behind a roof.
-const SPOTS := [[26.9, 60.8], [30.0, 41.0], [90.0, 37.4], [20.0, 68.0], [12.5, 48.2], [72.0, 41.0], [45.0, 68.0], [100.5, 37.0], [22.0, 47.6], [3.6, 39.0], [56.0, 37.0], [89.5, 48.0], [47.0, 57.0], [105.0, 41.0], [75.0, 68.0], [49.0, 41.2], [100.0, 63.4], [34.0, 64.4], [36.0, 47.4]]
+const SPOTS := [[26.9, 60.8], [30.0, 41.0], [90.0, 37.4], [20.0, 68.0], [12.5, 48.2], [72.0, 41.0], [45.0, 68.0], [100.5, 37.0], [22.0, 47.6], [3.6, 39.0], [64.0, 67.6], [89.5, 48.0], [47.0, 57.0], [105.0, 41.0], [75.0, 68.0], [49.0, 41.2], [100.0, 63.4], [34.0, 64.4], [36.0, 47.4], [40.0, 40.6]]
 
 
 static func find(id: String) -> Array:
@@ -67,6 +67,19 @@ static func clear(p: Place) -> void:
 		for n: Variant in _out[id]:
 			if is_instance_valid(n) and not n.is_queued_for_deletion(): n.queue_free()
 	_out.clear()
+
+
+## The ones he's asked to stay. They're where they were, for good.
+static func settle(p: Place, stay: Array) -> void:
+	for i in stay.size():
+		var it := find(str(stay[i][0]))
+		var id := "sb_stay%d" % i
+		var at := Vector3(stay[i][1], 0, stay[i][2])
+		if it.is_empty() or p.things.has(id) or p.things.keys().any(func(k: String) -> bool: return k.begins_with("sb_odd") and p.things[k].at.distance_to(at) < 0.5): continue
+		var first := true
+		for q: Array in it[2]:
+			p.put(q[0], at.x + q[1], at.z + q[2], q[3], q[4].duplicate(), Places.u(id, it[1], "", {"reach": 2.3, "free": true}) if first else {"free": true})
+			first = false
 
 
 ## Puts the day's things out. Somewhere clear, and never on top of anything.

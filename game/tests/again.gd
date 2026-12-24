@@ -299,6 +299,16 @@ func _sandbox() -> void:
 		await _snap("odd_%02d_%s" % [i, Odd.LIST[i][0]], 0.5)
 	g.set_hour(23.0, true)
 	await _snap("sb_night", 0.6)
+	Sandbox.box()["stay"] = [["bath", 72.0, 39.8], ["gnomes", 56.0, 37.0]]
+	Sandbox.box()["odd"] = []
+	Odd.clear(g.place)
+	g.set_hour(16.0, true)
+	s.people("pudding")
+	g.norb.position = g.place.nearest_free(Vector3(58, 0, 38.5))
+	g.stage.focus = g.norb.position
+	await _snap("sb_stay", 0.6)
+	Sandbox.box()["pages"] = [[1, "MAN STAYS IN"], [2, "HAT SEEN IN DRAWER"], [3, "SIX CHAIRS, AND A BETTER CHAIR TO REMAIN"]]
+	await _page(Sandbox.Papers.new(), "sb_papers")
 	Sandbox.news(6, "HAT SEEN IN DRAWER", "Wanda has bought a padlock.", "A man in a hat was found going through the furniture at Wanda's on Tuesday. He said he was tidying. Nothing is missing, except one thing, and it has been described as \"not much of a loss\".")
 	Sandbox.news(8, "SLAB ARRIVES, SAYS NOTHING, LEAVES", "\"Touch it,\" says man in hat", "A tall black slab turned up on Tuesday. A man in a hat was seen to touch it. By the time this newspaper arrived there was nothing there but Wanda, who had seen the whole thing and had views.")
 	Sandbox._write()

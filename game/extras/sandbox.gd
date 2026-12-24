@@ -17,8 +17,9 @@ const LEVELS := {
 	"unlucky": ["CHARMED", "NOT BAD", "THE USUAL", "IT'S A TUESDAY", "STAY IN BED"]}
 const DIAL := [0.0, 0.5, 1.0, 1.5, 2.0]
 const DAYS := [[8, "SHORT (8 MINUTES)"], [14, "ORDINARY (14 MINUTES)"], [25, "LONG (25 MINUTES)"], [0, "TILL HE GOES TO BED"]]
-const MEDALS := {"sb_week": ["A Week In The Life", "Seven days. Nothing happened. EVERYTHING happened.", "Live seven days in a sandbox town."], "sb_good": ["Man With A Plan", "Five good days. Not in a ROW. Let's not get silly.", "Do all three things, on five days in one sandbox town."], "sb_odd": ["I'm Not Even Surprised", "I've looked into all twenty of them. They've looked into ME.", "Look into twenty strange things in a sandbox."]}
-const FACTS := ["Nobody's ever had an ordinary day. There's always a spoon.", "The word \"sandbox\" is from a box. With SAND in. I looked it up. It took all day.", "In 1939 a man in Pennsylvania got a letter addressed to \"Nobody In Particular\". He was VERY particular about it.",
+const STAY := "Ask it to stay"
+const MEDALS := {"sb_stay": ["Town Planner", "Five landmarks. It's my town now. It's a MESS. It's BEAUTIFUL.", "Ask five strange things to stay, in one sandbox town."], "sb_week": ["A Week In The Life", "Seven days. Nothing happened. EVERYTHING happened.", "Live seven days in a sandbox town."], "sb_good": ["Man With A Plan", "Five good days. Not in a ROW. Let's not get silly.", "Do all three things, on five days in one sandbox town."], "sb_odd": ["I'm Not Even Surprised", "I've looked into all twenty of them. They've looked into ME.", "Look into twenty strange things in a sandbox."]}
+const FACTS := ["If you leave something in the street for long enough, it's HERITAGE.", "There's a town in Ohio with a statue of a bathtub. There ISN'T. But you'd go, wouldn't you.", "Newspaper goes yellow because of what's in it. Not the ink. The NEWS.", "There's more spoons made every year than there are people to go with them. Who's got the SPARES?", "Nobody's ever had an ordinary day. There's always a spoon.", "The word \"sandbox\" is from a box. With SAND in. I looked it up. It took all day.", "In 1939 a man in Pennsylvania got a letter addressed to \"Nobody In Particular\". He was VERY particular about it.",
 	"A day's getting longer by two thousandths of a second every hundred years. I can FEEL it.", "The front page of a newspaper is the only page that knows what happened.", "Every town's got one street that's a bit too quiet, and one that's a bit too loud, and they're never INTRODUCED.",
 	"If you flip a coin ten thousand times, you've got a problem.", ["night", "Midnight's not the middle of the night. It's the START of it. Nobody was consulted."]]
 
@@ -43,7 +44,7 @@ const WANTS := [
 	["drawers", 6, "Go through six drawers"], ["traces", 2, "Find out two things about people"], ["secrets", 1, "Get a secret out of somebody"], ["petty", 1, "Solve a small crime"],
 	["odd", 1, "Look into something strange"], ["odd", 2, "Look into two strange things"], ["hats", 1, "Find a hat"], ["talk", 5, "Say hello to five people"], ["help", 1, "Help somebody in the street"],
 	["rows", 1, "Sort out a falling out"], ["cash", 10, "Earn ten dollars"], ["jobs", 1, "Do an odd job"], ["behind", 1, "Name whoever's behind it"], ["page", 1, "Solve a page of the calendar"], ["away", 1, "Get out of town for a bit"], ["away", 2, "Go to two places that aren't here"], ["late", 1, "Be out after midnight"],
-	["facts", 5, "Explain five things"], ["finds", 8, "Come home with eight new things"], ["chore", 1, "Do something for Mom"], ["friend", 1, "Get %s to like me more"], ["early", 1, "Be in bed before midnight"]]
+	["facts", 5, "Explain five things"], ["finds", 8, "Come home with eight new things"], ["chore", 1, "Do something for Mom"], ["books", 1, "Buy something from the comic truck"], ["friend", 1, "Get %s to like me more"], ["early", 1, "Be in bed before midnight"]]
 const PLANS := ["Three things. I've written them on my hand.", "I've made a list. It's short. I'm being REALISTIC.", "I've got plans. Me. PLANS.", "To do. And then in brackets, \"today\"."]
 const THREE := ["All three. ALL of them. I don't know what to do with my HANDS.", "I've finished a list. I've never seen the bottom of a list.", "That's everything. I'm going to go and tell the fridge."]
 const TOLD := ["%s could've sworn there was somebody in there.", "\"There was a hat in my drawer,\" says %s. \"There was a man under it.\"", "%s has bought a padlock."]
@@ -190,6 +191,7 @@ static func new_day(s: Story) -> void:
 	if dial("strange") > 0.0: n = maxi(1, n)
 	var seen: Dictionary = b.get("seen", {})
 	var ids: Array = Odd.LIST.map(func(q: Array) -> String: return q[0])
+	ids = ids.filter(func(x: String) -> bool: return not b.get("stay", []).any(func(q: Array) -> bool: return q[0] == x))
 	Secrets._mix(ids, r)
 	ids.sort_custom(func(x: String, y: String) -> bool: return int(seen.get(x, 0)) < int(seen.get(y, 0)))
 	b["odd"] = []
@@ -197,7 +199,7 @@ static func new_day(s: Story) -> void:
 	b["done_odd"] = {}
 	# and what he'd like to do about it all
 	b["was"] = {}
-	for k: String in ["drawers", "traces", "secrets", "petty", "odd", "hats", "help", "rows", "page", "facts", "finds", "chore", "cash", "jobs", "behind", "photos", "kept", "filed"]: b.was[k] = stat(k)
+	for k: String in ["drawers", "traces", "secrets", "petty", "odd", "hats", "help", "rows", "page", "facts", "finds", "chore", "cash", "jobs", "behind", "photos", "kept", "filed", "books"]: b.was[k] = stat(k)
 	b["want"] = _plans(r) if b.get("plans", true) else []
 	Saves.scored("sandbox", num("day"))
 	G.save()
@@ -219,6 +221,7 @@ static func stat(k: String) -> int:
 		"help": return Trouble.num("n")
 		"rows": return Astir.num("solved")
 		"page": return Daily.done() + int(G.daily.get("old", 0))
+		"books": return ComicBooks.books() + ComicBooks.toys()
 		"cash": return Purse.earned()
 		"jobs": return int(Extras.box("odd").get("jobs", 0))
 		"behind": return num("n_solved")
@@ -262,6 +265,7 @@ static func _plans(r: RandomNumberGenerator) -> Array:
 			"chore": return not Chores.open().filter(func(c: Dictionary) -> bool: return not Cases.next(c.id).is_empty()).is_empty()
 			"behind": return Behind.ready() or Behind.on() and Behind.signs().size() == 2 and not b_odd().is_empty()
 			"cash": return num("day") > 1
+			"books": return ComicBooks.ready() and Purse.cash() >= 4 and ComicBooks.books() < 48
 			"late", "early": return num("long") > 0 and num("day") > 1
 			"friend": return Astir.FOLK.any(func(w: String) -> bool: return Astir.likes(w) < 1)
 		return true)
@@ -358,6 +362,7 @@ static func people(p: Place) -> void:
 				if not p.folk.has(w[0]): p.person(w[0], w[1], w[2], w[3])
 			if num("odd_day") != num("day"): Odd.clear(p) # yesterday's have gone
 			box()["odd_day"] = num("day")
+			Odd.settle(p, box().get("stay", []))
 			Odd.furnish(p, box().get("odd", []))
 
 
@@ -367,11 +372,14 @@ static func wants(id: String) -> bool:
 
 
 static func verb(id: String) -> String:
-	return "Look into it" if id.begins_with("sb_odd") else Behind.words() if id == "cork" and on() else ""
+	return "See how it's getting on" if id.begins_with("sb_stay") else "Look into it" if id.begins_with("sb_odd") else Behind.words() if id == "cork" and on() else ""
 
 
 static func use(s: Story, id: String) -> bool:
 	if not on(): return false
+	if id.begins_with("sb_stay"):
+		_visit(s.g, id)
+		return true
 	if not id.begins_with("sb_odd"): return false
 	var g := s.g
 	var i := int(id.trim_prefix("sb_odd"))
@@ -382,15 +390,21 @@ static func use(s: Story, id: String) -> bool:
 		return true
 	await g.talk(it[3].map(func(t: String) -> Array: return ["Norb", t]))
 	g.lock()
-	s.right = randi() % 3 if g.robot else -1
-	var k := await g.ask(it[4].map(func(q: Array) -> String: return q[0]) + ["Leave it for now"])
+	s.right = (3 if can_stay() and randf() < 0.6 else randi() % 3) if g.robot else -1
+	var ask: Array = it[4].map(func(q: Array) -> String: return q[0])
+	if can_stay(): ask.append(STAY)
+	ask.append("Leave it for now")
+	var k := await g.ask(ask)
 	s.right = -1
 	g.hush()
 	g.loose()
-	if k > 2: return true
+	if k < 0 or k == ask.size() - 1: return true
 	box().done_odd[id] = 1
 	box()["n_odd"] = num("n_odd") + 1
 	box().get_or_add("seen", {})[it[0]] = num("day")
+	if k == 3:
+		await _stay(s, id, it)
+		return true
 	var way: Array = it[4][k]
 	await g.talk(way[1].map(func(t: String) -> Array: return ["Norb", t]))
 	var near := _nearest(g)
@@ -417,6 +431,39 @@ static func use(s: Story, id: String) -> bool:
 	await Behind.learn(s, it[0])
 	G.save()
 	return true
+
+
+## For every three he looks into, one can be asked to stop on. Eight's plenty, for one town.
+static func can_stay() -> bool:
+	var n: int = box().get("stay", []).size()
+	return n < 8 and num("n_odd") + 1 >= (n + 1) * 3
+
+
+static func _stay(s: Story, id: String, it: Array) -> void:
+	var g := s.g
+	var at: Vector3 = g.place.things[id].at
+	box().get_or_add("stay", []).append([it[0], at.x, at.z])
+	var n: int = box().stay.size()
+	await g.talk([["Norb", ["I've asked. It didn't say NO.", "I said, \"You can stop here, if you like.\" It's got nowhere to BE.", "I've told it it's got a home. I got a bit EMOTIONAL.", "I've done the paperwork. It's a napkin. It's BINDING."][n % 4]], ["Norb", ["So that's there now. That's a LANDMARK.", "People are going to give directions with that.", "This town's starting to look like the inside of my HEAD."][n % 3]]])
+	Sound.play("win", -4.0)
+	g.ui.toast("%s: here to stay" % it[1], "Town number %d is the only one that's got it there." % num("town"), UI.AMBER)
+	news(8, "%s TO REMAIN" % (it[1] as String).to_upper(), "\"It asked nicely,\" says man. It didn't", "The council has met, and has agreed that %s can stay where it is, because nobody wants to be the one to lift it. A man in a hat cut a ribbon. He'd brought his own ribbon." % _small(it[1]))
+	G.cred += 2
+	await Behind.learn(s, it[0])
+	Medals.give(g)
+	G.save()
+
+
+static func _small(t: String) -> String: return t.left(1).to_lower() + t.substr(1)
+
+
+## Once a day it cheers him up.
+static func _visit(g: Game, id: String) -> void:
+	var been: Dictionary = box().get_or_add("visits", {})
+	if int(been.get(id, 0)) != num("day"):
+		been[id] = num("day")
+		G.nerve = minf(1.0, G.nerve + 0.15)
+	g.bark(["It's settled in. It's got a bit of moss.", "Still here. You and me both.", "Somebody's left it a flower. It wasn't me. It was a BIT me.", "It's moved an inch. I'm not going to say anything.", "There's a bird on it. They've come to TERMS.", "Somebody's given it a parking ticket.", "It looks like it's always been here. That's how you know it HASN'T.", "I told a tourist it was from 1887. It MIGHT be."][absi(hash("%s%d" % [id, num("day")])) % 8])
 
 
 static func _lower(t: String) -> String: return (t.left(1).to_lower() + t.substr(1)).replace(" my ", " his ").replace(" me", " him")
@@ -470,6 +517,8 @@ static func hello(s: Story, who: String) -> bool:
 		var t: String = SandboxSays.READ[randi() % SandboxSays.READ.size()] % last[1]
 		l = [[who, t.to_upper() if who == "Regular Steve" else t], ["Norb", ["No comment.", "I was misquoted. I said it LOUDER.", "Which PAGE?", "I'm keeping forty copies. For the family."].pick_random()]]
 	elif float(b.get("t", 0.0)) > 0.66 and randf() < 0.4 and who != "Regular Steve": l = [[who, SandboxSays.LATE[randi() % SandboxSays.LATE.size()]]]
+	elif not b.get("stay", []).is_empty() and who != "Regular Steve" and randf() < 0.14:
+		l = [[who, SandboxSays.STAYED[randi() % SandboxSays.STAYED.size()] % _small(Odd.find(b.stay[randi() % b.stay.size()][0])[1])]]
 	elif likes <= -2 and randf() < 0.7: l = [[who, SandboxSays.COLD[randi() % SandboxSays.COLD.size()]]]
 	elif likes >= 2 and randf() < 0.3: l = [[who, SandboxSays.FOND[randi() % SandboxSays.FOND.size()]]]
 	else: l = [[who, SandboxSays.line(who, b.said, randi())]]
@@ -505,12 +554,13 @@ static func _bed(s: Story) -> void:
 	var left: Array = box().want.filter(func(q: Dictionary) -> bool: return not q.done and q.id != "early")
 	await s.say("Norb", "It's %s. I could call it a day. It IS a day. I've checked." % ("still light" if float(box().get("t", 0.0)) < 0.35 else "dark out") + ("" if left.is_empty() else " There's %s I haven't done." % ("one thing" if left.size() == 1 else "%d things" % left.size())))
 	s.right = 0
-	var i := await g.ask(["Call it a day", "Change the town", "Not yet"])
+	var i := await g.ask(["Call it a day", "Change the town", "Not yet"] if box().get("pages", []).is_empty() else ["Call it a day", "Change the town", "Read the old papers", "Not yet"])
 	s.right = -1
 	g.hush()
 	g.loose()
 	if i == 0: await end_day(s, false)
 	elif i == 1: _dials(g)
+	elif i == 2 and not box().get("pages", []).is_empty(): await g.play(Papers.new())
 
 
 ## It's four in the morning, and he's asleep on his feet.
@@ -566,6 +616,7 @@ static func _write() -> void:
 	if by.call("help") > 0: news(5 + mini(by.call("help"), 3), "HERO IN SANDALS" if by.call("help") < 3 else "HERO IN SANDALS, AGAIN", "\"He ran,\" say witnesses. \"HIM.\"", "Something got loose on Maple Street on %s, and a man went after it. He was seen to run. He has asked that the photo be printed large." % day)
 	if by.call("hats") > 0: news(5, "MAN FINDS ANOTHER HAT", "\"I've only the one head,\" he admits", "A hat has been found, and is being worn. It is understood that there are more. A spokesman for the head said it was \"holding up\".")
 	if by.call("jobs") > 0: news(5, "MAN HAS JOB, BRIEFLY", "\"It was an odd one,\" he says", "Work was done on %s, by hand, for money. The man who did it would like it known that he isn't employed. He was just nearby." % day)
+	if by.call("books") > 0: news(4, "COMIC BOUGHT, READ, BAGGED", "\"It's an INVESTMENT,\" says man of thirty four", "Money changed hands at a truck on Maple Street on %s. The buyer turned the pages with tweezers. He's asked us to say \"graphic literature\". We've said comic." % day)
 	if by.call("page") > 0: news(4, "CALENDAR PROVED RIGHT", "Page torn off with some force", "A mystery off a novelty calendar was cleared up on %s. The calendar cost a dollar. \"It's the best dollar anybody ever spent on me,\" said a man of thirty four." % day)
 	if by.call("facts") >= 5: news(4, "TOWN LEARNS %d THINGS" % by.call("facts"), "\"I only asked the time,\" says resident", "%d separate facts were explained on %s. Four of them were about hats. Nobody has been able to say whether any of them were true, and nobody wants to ask." % [by.call("facts"), day])
 	if by.call("finds") >= 10: news(4, "DRAWERS \"LIGHTER\"", "Coat \"heavier\"", "%d items have gone from drawers across town. A man in a clanking coat said that he hadn't noticed anything, and that he had to go." % by.call("finds"))
@@ -577,7 +628,7 @@ static func _write() -> void:
 
 static func medal(id: String) -> bool:
 	if not on(): return false
-	return {"sb_week": num("day") > 7, "sb_good": num("good") >= 5, "sb_odd": (box().get("seen", {}) as Dictionary).size() >= Odd.LIST.size()}.get(id, false)
+	return {"sb_stay": box().get("stay", []).size() >= 5, "sb_week": num("day") > 7, "sb_good": num("good") >= 5, "sb_odd": (box().get("seen", {}) as Dictionary).size() >= Odd.LIST.size()}.get(id, false)
 
 
 static func left() -> Array: return [["Strange things looked into", (box().get("seen", {}) as Dictionary).size(), Odd.LIST.size(), "They turn up overnight. They're gone by the next.", ""]] if on() else []
@@ -655,6 +706,45 @@ class Front extends Mini:
 		draw_multiline_string(Kit.post, at + Vector2(0, 47), words, HORIZONTAL_ALIGNMENT_LEFT, w, 19, 4, ink)
 
 
+# ================================================================ under the bed
+class Papers extends Mini:
+	## Everything that's been on the front, newest first.
+	const N := 12
+	var at_ := 0
+
+	func _init(options := {}) -> void:
+		super(options)
+		page_only = true
+
+	func auto() -> void: end()
+
+	func pages() -> int: return ceili(Sandbox.box().pages.size() / float(N))
+
+	func _input(e: InputEvent) -> void:
+		if ended or t < 0.2: return
+		var way := 1 if e.is_action_pressed("g_right") or e.is_action_pressed("g_down") else -1 if e.is_action_pressed("g_left") or e.is_action_pressed("g_up") else 0
+		if way != 0:
+			at_ = clampi(at_ + way, 0, pages() - 1)
+			Sound.play("paper", -8.0)
+		elif Mini.pressed(e) or e.is_action_pressed("g_back"): end(0.0)
+		else: return
+		get_viewport().set_input_as_handled()
+
+	func _draw() -> void:
+		var many := pages() > 1
+		frame("THE OLD PAPERS", ("%s %s: the ones before.  " % [Controls.key("left"), Controls.key("right")] if many else "") + "%s: put them back" % Controls.key("use"))
+		var l: Array = Sandbox.box().pages.duplicate()
+		l.reverse()
+		for i in N:
+			if at_ * N + i >= l.size(): break
+			var q: Array = l[at_ * N + i]
+			var y := area.position.y + 84 + i * 34
+			text(Vector2(area.position.x + 28, y), "Day %d" % int(q[0]), 21, UI.DIM)
+			var px := 25
+			while Kit.post_bold.get_string_size(q[1], HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > area.size.x - 170: px -= 1
+			text(Vector2(area.position.x + 130, y), q[1], px, UI.TEXT, Kit.post_bold)
+
+
 # ================================================================ a test
 
 static func robot(g: Game) -> void:
@@ -692,7 +782,7 @@ static func _live(g: Game, set_: Dictionary, days: int) -> void:
 			await g.go(where[0], where[1] if where[1] != "" else s._door_of(where[0]))
 			for id: String in g.place.things.keys():
 				if not g.place.things.has(id): continue
-				if id.begins_with("sb_odd") or id.begins_with("@") and SandboxSays.SAYS.has(id.substr(1)): await s.use(id)
+				if id.begins_with("sb_odd") or id.begins_with("sb_stay") or id.begins_with("@") and SandboxSays.SAYS.has(id.substr(1)): await s.use(id)
 				elif g.place.things[id].has("kind") and Loot.full(g.place, id) and randf() < 0.3: await s.use(id)
 				if G.step_id != STEP: push_error("ROBOT FAILED %s took him out of the sandbox, to %s" % [id, G.step_id])
 		tick(g, 1.1)
@@ -713,4 +803,4 @@ static func _live(g: Game, set_: Dictionary, days: int) -> void:
 			await s.use("bed")
 		while num("day") == day or g.busy > 0: await g.get_tree().process_frame
 		print("DAY %d (%s): %s | %s" % [day, kind(), str(box().last[1]), box().want.map(func(q: Dictionary) -> String: return q.t)])
-	print("ROBOT a sandbox: strange %d, nosy %d, unlucky %d. %d good days, %d caught, %d found out" % [set_.strange, set_.nosy, set_.unlucky, num("good"), num("n_caught"), num("n_solved")])
+	print("ROBOT a sandbox: strange %d, nosy %d, unlucky %d. %d good days, %d caught, %d landmarks, %d found out" % [set_.strange, set_.nosy, set_.unlucky, num("good"), num("n_caught"), box().get("stay", []).size(), num("n_solved")])

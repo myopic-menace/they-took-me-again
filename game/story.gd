@@ -109,6 +109,7 @@ func index(id: String) -> int:
 
 
 func at_least(id: String) -> bool:
+	if Sandbox.on(): return id in ["beds", "board", "cows_look"] # the buses run, and that's all there is to know
 	var i := _nth(id)
 	return i >= 0 and at_now() >= i
 
