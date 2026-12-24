@@ -52,6 +52,8 @@ const LOOKS := {
 const BOARD := Vector3(50.4, 0, 48.2) # in town, by the lake
 const RATINGS := ["", "I was THERE. That counts.", "That's a solid B.", "Not one mistake. I should be in CHARGE."]
 
+const WAGE := 8 # dollars a star. He used to do it for the milk (OddJobs.owed)
+
 static var on: NwShift = null # the one he's working
 
 
@@ -287,7 +289,9 @@ static func finish(k: String, slips: int) -> void:
 	G.points += 5 if was == 0 else 1
 	if was == 0: G.cred += 1
 	Sound.play("win")
-	g.ui.toast("SIX O'CLOCK. " + "★".repeat(n) + "☆".repeat(3 - n), "%s Pay: %s." % [RATINGS[n], JOBS[k].pay], UI.GREEN)
+	g.ui.toast("SIX O'CLOCK. " + "★".repeat(n) + "☆".repeat(3 - n), "%s Pay: %s. And $%d." % [RATINGS[n], JOBS[k].pay, n * WAGE], UI.GREEN)
+	Purse.earn(g, n * WAGE)
+	put("paid_" + k)
 	if was == 0 and finished() < ORDER.size(): g.ui.toast("More night work", "There's another card up on the board.", UI.AMBER)
 	if was == 0 and finished() == ORDER.size(): await g.story._new_hat("nightvisor")
 	G.save()
