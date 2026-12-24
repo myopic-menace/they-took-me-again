@@ -5,7 +5,7 @@ Twelve homes he can go into have nothing to do with the plot. `done_<home>` in `
 
 | Home | Who | What | How it ends |
 |---|---|---|---|
-| boxes | Hollis | Moved in eleven years ago, one box unpacked at a time (every four minutes) | The last box holds the lease. It's for the house next door |
+| boxes | Hollis | Moved in nine years ago, one box unpacked at a time (every four minutes) | The last box holds the lease. It's for the house next door |
 | lava | Augie, Posy, Moe | The floor's lava. Cross to the cookie jar on cushions; fewer of them each time | After the third, he's officially fireproof, on a napkin |
 | hide | Nora | County hide and seek champion. Somewhere else each time he comes in, and she can't help saying "warmer" | The eighth time she's behind him. After three wrong places, she says "Boo" |
 | table | Luis | A restaurant with one table. Six dishes, seven minutes apart | He's a regular, and has a usual |
