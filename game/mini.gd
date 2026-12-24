@@ -163,7 +163,13 @@ class Radio extends Mini:
 		dial = o.get("from", 20.0)
 
 	func close() -> float:
+		if o.has("free"): return STATIONS.reduce(func(a: float, q: Array) -> float: return maxf(a, clampf(1.0 - absf(dial - q[0]) / 5.0, 0, 1)), 0.0)
 		return clampf(1.0 - absf(dial - float(o.get("at", 64.0))) / 9.0, 0, 1)
+
+	func _input(e: InputEvent) -> void:
+		if o.has("free") and not ended and e.is_action_pressed("g_back"):
+			get_viewport().set_input_as_handled()
+			end()
 
 	func step(dt: float) -> void:
 		if ended:
@@ -172,6 +178,13 @@ class Radio extends Mini:
 		vel = move_toward(vel, s.x * 16.0, dt * 40.0)
 		dial = clampf(dial + vel * dt, 0, 100)
 		fine = clampf(fine - s.y * dt * 0.5, 0, 1)
+		if o.has("free"):
+			Sound.static_noise(1.0 - close() * 0.8)
+			return
+		var right: float = o.get("fine", 0.7)
+		if s.length() < 0.1 and close() > 0.72: # let go of it near enough, and it settles by itself
+			dial = move_toward(dial, float(o.get("at", 64.0)), dt * 1.5)
+			if absf(fine - right) < 0.16: fine = move_toward(fine, right, dt * 0.08)
 		if close() > 1.0 - 0.07 * Settings.by(1.6, 1.0) and absf(fine - float(o.get("fine", 0.7))) < 0.075 * Settings.by(1.6, 1.0):
 			hold += dt
 			if hold > 1.1:
@@ -187,7 +200,7 @@ class Radio extends Mini:
 			fine = clampf(fine - e.relative.y * 0.003, 0, 1)
 
 	func _draw() -> void:
-		frame("RADIO RIG", "%s: left and right tune, up and down trim. Make the two waves one." % Controls.key("move"))
+		frame("RADIO RIG", "%s: left and right tune, up and down trim. Make the two waves one." % Controls.key("move") if not o.has("free") else "%s: tune.   %s: leave it" % [Controls.key("move"), Controls.key("back")])
 		var r := Rect2(area.position + Vector2(40, 70), Vector2(800, 220))
 		draw_rect(r, Color("0a1a12"))
 		for i in 9:
@@ -215,13 +228,14 @@ class Radio extends Mini:
 		draw_rect(Rect2(d.position + Vector2(dial * 8 - 2, -6), Vector2(5, 72)), Color("d8322a"))
 		bar(area.position + Vector2(40, 402), 380, k, UI.AMBER)
 		text(area.position + Vector2(432, 417), "signal", 20, UI.DIM)
-		bar(area.position + Vector2(40, 428), 380, hold / 1.1, UI.GREEN)
-		text(area.position + Vector2(432, 443), "lock", 20, UI.DIM)
+		if not o.has("free"):
+			bar(area.position + Vector2(40, 428), 380, hold / 1.1, UI.GREEN)
+			text(area.position + Vector2(432, 443), "lock", 20, UI.DIM)
 		var said := "...shhhkkk..."
 		for s: Array in STATIONS:
-			if absf(dial - s[0]) < 1.6 and absf(s[0] - target) > 5.0:
+			if absf(dial - s[0]) < 1.6 and (o.has("free") or absf(s[0] - target) > 5.0):
 				said = s[1]
-		if k > 0.6:
+		if k > 0.6 and not o.has("free"):
 			said = str(o.get("say", "\"...IS... HUMAN... REAL...\"")) if k > 0.9 else "\"...sss... hhu... al...\""
 		middle(Vector2(area.get_center().x, area.position.y + 484), said, 23, UI.TEXT, Kit.pc)
 
