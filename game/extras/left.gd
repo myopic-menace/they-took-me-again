@@ -41,8 +41,14 @@ static func all() -> Array:
 		["Debates won", mini(Debate.beaten(), Debate.PEOPLE.size()), Debate.PEOPLE.size(), "Talk to somebody he hasn't corrected yet.", "Somebody in town is wrong. Talk to them."],
 		["Forum ranks", Forum.rank(), Forum.RANKS.size() - 1, "Post. Be right. Be nodded at.", "There's a forum on the computer."],
 		["Everbrim raids", Realm.downs().values().reduce(func(n: int, v: Variant) -> int: return n + mini(int(v), 2), 0), Realm.RAIDS.size() * 2, "Each one counts twice: once plain, and once heroic.", "It's in his bookmarks, on the Web."],
+		["Private messages", Letters.WHO.keys().reduce(func(n: int, w: String) -> int: return n + Letters.said(w).size(), 0), Letters.WHO.size() * 4, "They write again if he writes back. Give them time.", "On the forum, people write to people with a rank."],
+		["Everbrim errands", Errands.found(), Errands.ALL.size() * 3, "Each one can end three ways. One of them's on purpose.", "It's in Everbrim, between the raids."],
 		["Gadgets", Workshop.ORDER.filter(func(k: String) -> bool: return Workshop.at("made_" + k) > 0).size(), Workshop.ORDER.size(), "The notebook's on Dad's workbench. The parts are in drawers.", "There's a notebook on Dad's workbench."],
-		["Houses looked round", Homes.cards(), Homes.ORDER.size(), "There's a street full of people who are out.", "Somebody needs a house watched. It isn't his."]]
+		["Houses looked round", Homes.cards(), Homes.ORDER.size(), "There's a street full of people who are out.", "Somebody needs a house watched. It isn't his."],
+		["Workbench orders", WsOrders.given(), WsOrders.ORDERS.size(), "There's a spike on Dad's workbench, with slips on it.", "Build something. Word gets round."],
+		["Watch reports", Homes.at("report"), HmReports.REPORTS.size(), "There's a log at Number 7, and it isn't always up to date.", "It starts once he's been in every house on one street."],
+		["Night work stars", Nights.ORDER.reduce(func(n: int, k: String) -> int: return n + Nights.stars(k), 0), Nights.ORDER.size() * 3, "A shift can be worked again, any night.", "There's a board by the lake with cards on it."],
+		["Strange nights", Nights.twists(), Nights.all_twists(), "Go back to a job he's done before. It won't be the same night.", "Nobody works the same shift twice. Try it."]]
 	if int(G.cases.get("ch9", 0)) < 0 or not (G.choices.get("endings", []) as Array).is_empty():
 		l.insert(1, ["Endings", (G.choices.get("endings", []) as Array).size(), Live.ENDINGS.size(), "Chapter nine can be played again, from The Files.", ""])
 	for q: Array in l: q[1] = clampi(int(q[1]), 0, int(q[2]))
@@ -107,7 +113,8 @@ class Page extends Mini:
 		return ceili(list.size() / 2.0)
 
 	func cell(i: int) -> Rect2:
-		return Rect2(area.position + Vector2(24 + (i / half()) * 421, 60 + (i % half()) * 25.5), Vector2(411, 24))
+		var h := minf(25.5, 400.0 / half()) # closer together as there gets to be more to find
+		return Rect2(area.position + Vector2(24 + (i / half()) * 421, 60 + (i % half()) * h), Vector2(411, h - 1.5))
 
 	func _input(e: InputEvent) -> void:
 		if ended or get_index() != get_parent().get_child_count() - 1: return
@@ -158,6 +165,11 @@ class Page extends Mini:
 
 
 # ================================================================ the robot
+
+## For tests/minis.tscn: --only=left:page
+static func play(_w: String) -> Mini:
+	return Page.new()
+
 
 ## With nothing, with everything there is to have in a save like this one, and one step at a time in between.
 static func robot(g: Game) -> void:

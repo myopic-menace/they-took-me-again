@@ -92,7 +92,8 @@ static func over(who: String) -> bool:
 ## Whether there's a letter from them that he hasn't answered.
 static func waiting(who: String) -> bool:
 	if Forum.rank() < int(WHO[who].rank) or over(who): return false
-	return said(who).is_empty() or G.seconds - float(box()[who].get("at", 0.0)) >= GAP
+	var since := G.seconds - float(box().get(who, {}).get("at", 0.0))
+	return said(who).is_empty() or since >= GAP or since < 0.0 # before it was sent: he's started the whole thing over
 
 
 ## Everybody who's written at all, the ones still waiting first.

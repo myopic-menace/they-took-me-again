@@ -587,7 +587,8 @@ func _daily() -> void:
 		if not Ways.HOW.has(k) or not Daily.NOSE.has(k): fail("no way for " + k)
 	G.flags["files"] = true
 	for p: String in all: G.flags["been_" + p] = true
-	for n in 48:
+	var rounds := Daily.PAGES.size() * 2
+	for n in rounds:
 		Daily.today_ = Time.get_date_string_from_unix_time(1798070400 + n * 86400)
 		G.traits = [Traits.LIST[n % 16][0]]
 		await g.go("basement", "room")
@@ -612,6 +613,18 @@ func _daily() -> void:
 		G.save()
 		G.restore()
 	if G.daily.pages.size() != Daily.PAGES.size(): fail("only %d pages in two rounds" % G.daily.pages.size())
+	for n in 6: # and old ones, from the pile
+		await g.go("basement", "room")
+		await g.story.use("daycal")
+		if not Daily.on() or G.daily.day == Daily.today_: fail("nothing in the pile")
+		G.save()
+		G.restore()
+		for i in 4:
+			var at := Cases.next("daily")
+			await g.go(at.place, g.get_place(at.place).spots.keys()[0])
+			g.ui.fade(0.0, 0.0)
+			await g.story.use(at.at)
+		if Daily.on() or Daily.done() != rounds or int(G.daily.old) != n + 1 or Daily.fresh(): fail("the old one won't close")
 	Daily.today_ = ""
 	await g.go("pudding", "porch")
 	g.ui.fade(0.0, 0.0)

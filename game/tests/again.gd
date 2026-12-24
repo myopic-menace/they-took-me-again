@@ -84,8 +84,13 @@ func _snap(name_: String, secs: float) -> void:
 
 ## The Long Sit: a busy evening, the kitchen at night, a page of three things, and how it ends.
 func _endless() -> void:
+	Settings.endless = 5
+	Settings.sits = {"open": 4}
 	Endless._open(g)
 	await _snap("sit_open", 0.4)
+	g.ui.over.get_child(-1).rows[0][1].call()
+	g.ui.over.get_child(-1).at_ = 1
+	await _snap("sit_rules", 0.4)
 	for c in g.ui.over.get_children(): c.queue_free()
 	G.wipe()
 	g._hover(Vector3.INF)
@@ -97,6 +102,15 @@ func _endless() -> void:
 	e.d.merge({"day": 6, "h": 20.0, "food": 0.6, "fizz": 0.18, "web": 0.5, "conv": 0.45, "piles": 2, "points": 9, "perks": {"dryer": 1, "straw": 1}, "plan": []}, true)
 	e._cast()
 	await _snap("sit_quiet", 6.0)
+	e.d.card = 1
+	e._decide("raccoon")
+	await get_tree().create_timer(3.5).timeout
+	g.ui.advanced.emit()
+	await _snap("sit_choice", 1.0)
+	g.ui._pick(0)
+	await get_tree().create_timer(3.0).timeout
+	g.ui.advanced.emit()
+	await _snap("sit_so", 1.0)
 	e._arrive("Brad")
 	e._arrive("Sheriff Buckley")
 	for v in e.here: v.t = 0.1

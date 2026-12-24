@@ -1013,6 +1013,7 @@ static func robot(g: Game) -> void:
 	while rank() < RANKS.size() - 1 and days < 400: # all the way up, a post and a shift at a time
 		days += 1
 		G.seconds += 600.0
+		G.extra = JSON.parse_string(JSON.stringify(G.extra)) # as it comes back from a save, with every number a 1.0
 		var d := Desk.new({})
 		g.lock()
 		g.ui.over.add_child(d)
