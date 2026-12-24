@@ -87,6 +87,14 @@ static func steps(s: Story) -> Array:
 	return l
 
 
+## A whole game of its own, with its own save: its steps.
+static func tale(which: String, s: Story) -> Array:
+	for f: GDScript in having("tale"):
+		var l: Array = f.call("tale", which, s)
+		if not l.is_empty(): return l
+	return []
+
+
 static func rows(g: Game) -> Array:
 	var l: Array = []
 	for f: GDScript in having("rows"): l += f.call("rows", g)

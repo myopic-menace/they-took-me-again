@@ -69,7 +69,7 @@ func _ready() -> void:
 	g.process_mode = PROCESS_MODE_PAUSABLE # as it is without this test round it
 	add_child(g)
 	await frames(70)
-	check(page() is Game.TitlePage and page().rows.size() == 5, "title is showing, with nothing to continue")
+	check(page() is Game.TitlePage and page().rows.size() == 5 + Extras.rows(g).size(), "title is showing, with nothing to continue")
 	await menus()
 	paintings()
 	await pausing()
@@ -382,7 +382,7 @@ func saving() -> void:
 	await press(JOY_BUTTON_DPAD_DOWN)
 	await press(JOY_BUTTON_A)
 	await frames(80)
-	check(not g.playing and page() is Game.TitlePage and page().rows.size() == 6, "back to the title, with a game to continue")
+	check(not g.playing and page() is Game.TitlePage and page().rows.size() == 6 + Extras.rows(g).size(), "back to the title, with a game to continue")
 	G.wipe()
 	await press(JOY_BUTTON_A)
 	await frames(90)

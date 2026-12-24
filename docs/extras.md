@@ -21,6 +21,7 @@ A script in `game/extras/` hooks itself in. There's no list to add it to. Give i
 | `const MEDALS := {"id": ["Name", "His words", "How to get it"]}` and `static func medal(id: String) -> bool` | Medals, and whether he has earned one |
 | `static func steps(s: Story) -> Array` | A mission's steps, marked `"aside": true`, as in `court.gd` |
 | `static func rows(g: Game) -> Array` | Rows for the title screen: `[["Words", func]]` |
+| `static func tale(which: String, s: Story) -> Array` | A game of its own, from a title row: the steps for `g.story.tell("yours")`, or nothing if it isn't yours. It gets its own save, `user://yours.save`. See `endless.gd` |
 | `static func tick(g: Game, dt: float) -> void` | Every frame that he's free to walk. Keep it tiny |
 | `static func robot(g: Game) -> void` | A test. It runs as a part of `tools/play_through.sh`. `push_error("ROBOT FAILED ...")` if something's wrong |
 
