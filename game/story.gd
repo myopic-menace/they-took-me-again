@@ -343,6 +343,9 @@ func _use(id: String) -> void:
 	if G.special != "" and not on.has(id) and id in Noel.SHUT:
 		g.bark(Noel.SHUT[id])
 		return
+	if now.get("id", "") == "photos" and id not in G.photos and (id in ["duckpond", "stevebox"] or id.begins_with("gnome") and "gnome0" not in G.photos):
+		g.bark("That's one for the CAMERA. %s, and hold still." % Controls.called("photo", 1 if Controls.pad else 0))
+		return
 	var c := case_at(id)
 	# somebody the story has words for, but the case he is following needs more
 	if on.has(id) and (c == "" or c != G.follow or id == goal_id()):
@@ -703,17 +706,20 @@ func _case(k: String) -> void:
 	g.lock()
 	var by := (c.at as String).substr(1) if (c.at as String).begins_with("@") else "Norb"
 	var first := true
+	var deal := Cases.dealt(c) # which of them is on each line. One he's tried comes off
 	while true:
-		right = c.right
+		right = deal.find(int(c.right))
 		if not first or not Clues.from_memory(k): g.ui.note(Clues.got(k), -1 if first else Clues.tell(k))
-		var i := await g.ask(Ways.options(c)) # and there may be one that only he'd think of
+		var said := await g.ask(deal.map(func(n: int) -> String: return c.q[n]) + Ways.options(c).slice(c.q.size())) # and there may be one that only he'd think of
 		right = -1
-		if i >= c.q.size():
+		if said >= deal.size():
 			await Ways.solve(self, c)
 			break
+		var i: int = deal[said]
 		if i == c.right:
 			break
 		first = false
+		deal.remove_at(said)
 		await say(by, c.wrong[i])
 		var then := await Otherwise.wrong(self, c)
 		if then == "told": break
@@ -1718,11 +1724,12 @@ func _one() -> Array:
 			g.take("batteries")
 			g.take("hanger")
 			Sound.play("item")
+			var was := g.hour
 			g.set_hour(22.0)
 			await say("Norb", "Hanger's on. Two taps, then one. Never three. Three gets you polka. Now we wait for dark.")
 			g.hush()
 			await g.ui.fade(1.0, 0.7)
-			await g.ui.title("SEVEN HOURS AND FOUR SODAS LATER", "10 PM", 1.4) if not g.robot else await g.wait(0)
+			await g.ui.title("%s HOURS AND FOUR SODAS LATER" % ["TWO", "TWO", "TWO", "THREE", "FOUR", "FIVE", "SIX", "SEVEN", "EIGHT"][clampi(roundi(22.0 - was), 0, 8)], "10 PM", 1.4) if not g.robot else await g.wait(0)
 			await g.ui.fade(0.0, 0.7)
 			g.loose()
 			await g.play(Mini.Radio.new({"at": 64.0, "fine": 0.7, "from": 22.0}))

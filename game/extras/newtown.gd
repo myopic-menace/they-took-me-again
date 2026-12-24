@@ -7,6 +7,8 @@ class_name NewTown
 ## He says one of these the first time he's out in a town he hasn't got the measure of.
 const FEEL := ["Something's different. They've MOVED things. They think I won't notice.", "Same streets. Same faces. Different DRAWERS. I can feel it.", "It's a normal day. That's the first thing that's wrong with it.", "Everybody's smiling. In a different ORDER.",
 	"The town's hiding something. It's hiding it somewhere NEW.", "I had a dream that all the hats swapped places. I woke up, and I had a hat on."]
+## Or one of these, if it's the only game there's ever been, and there's nothing for it to be different from.
+const FIRST := ["Upstairs. It's got WINDOWS. Anybody could look out of one and see something.", "It's very BRIGHT up here. I don't know how she stands it.", "It's a normal day. That's the first thing that's wrong with it."]
 
 
 static func box() -> Dictionary: return Extras.box("newtown")
@@ -99,7 +101,8 @@ static func order(was: int, id: String) -> int: return was if number() == 0 else
 static func tick(g: Game, _dt: float) -> void:
 	if number() == 0 or box().has("felt") or G.place != "pudding" or not G.did("files") or g.story.now.has("aside"): return
 	box()["felt"] = true
-	g.bark(FEEL[number() % FEEL.size()])
+	var l: Array = FEEL if Saves.all("story").size() > 1 or Plus.on() else FIRST
+	g.bark(l[number() % l.size()])
 
 
 static func robot(g: Game) -> void:

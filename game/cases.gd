@@ -875,6 +875,19 @@ static func tally(id: String) -> String:
 
 
 ## Cases turn up as the story goes along.
+## The answers to a case, in the order they're offered. Every town has its own, or the right one's nearly always in the middle.
+static func dealt(c: Dictionary) -> Array:
+	var l: Array = range(c.q.size())
+	var r := RandomNumberGenerator.new() # what's left over when a hash is divided by three only goes by its last letter
+	r.seed = hash([NewTown.number(), "answers", str(c.id)])
+	for i in range(l.size() - 1, 0, -1):
+		var n := r.randi() % (i + 1)
+		var was: int = l[i]
+		l[i] = l[n]
+		l[n] = was
+	return l
+
+
 static func is_open(id: String) -> bool: return Pace.lets(id) and could(id)
 
 

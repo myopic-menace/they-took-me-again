@@ -139,13 +139,13 @@ const TALKS := {
 
 ## Said in passing, when he is close.
 const PASSING := {
-	"Jogging Man": ["On your left!", "Is it behind me? Don't tell me!"],
-	"Lady With A Leash": ["Duchess, heel.", "Don't jump up, Duchess. He's shy."],
-	"Paperboy": ["Extra! Extra! Not much!", "Mind your windows!"],
-	"Some Kid": ["Why?", "But WHY, though?", "What's that? What's THAT?", "Where are we going?"],
-	"One Peterson": ["Morning.", "Have you seen my brother?"],
-	"The Other Peterson": ["Morning.", "You've met my brother."],
-	"Man With A Ladder": ["Mind your head.", "Ladder coming through."],
+	"Jogging Man": ["On your left!", "Is it behind me? Don't tell me!", "I can't stop! I don't know how!", "Nine miles! I live next DOOR!", "On your right! No! Your OTHER left!"],
+	"Lady With A Leash": ["Duchess, heel.", "Don't jump up, Duchess. He's shy.", "She only does that to people she respects.", "Duchess, leave the man's coat ALONE.", "We're not talking today, Duchess and I."],
+	"Paperboy": ["Extra! Extra! Not much!", "Mind your windows!", "Read all about it! There's two lines!", "Extra! Weather same as yesterday!", "Man buys bread! More on page nine!"],
+	"Some Kid": ["Why?", "But WHY, though?", "What's that? What's THAT?", "Where are we going?", "Is that a real hat?", "Are you somebody's dad?", "I can count to a hundred. Do you want to hear it?"],
+	"One Peterson": ["Morning.", "Have you seen my brother?", "I'm the other one. No. He is.", "He's got my umbrella."],
+	"The Other Peterson": ["Morning.", "You've met my brother.", "I was just looking for me.", "Did he say anything about an umbrella?"],
+	"Man With A Ladder": ["Mind your head.", "Ladder coming through.", "It isn't for anything. People always ask.", "Big turn! Everybody DOWN!"],
 	"Big Lorraine": ["Ten four, hat.", "Eleven gears. I use six."],
 	"Bev": ["Nine hundred and one!", "Swing those arms, Lorna!"],
 	"Lorna": ["Pretzel lap!", "I'm right behind you, Bev!"],
@@ -355,7 +355,8 @@ func _walk(c: Dictionary, dt: float, me: Vector3) -> void:
 	if far < 3.2 and c.said <= 0.0 and g.busy == 0 and PASSING.has(c.who) and not g.robot and g.guards.is_empty() and g.norb.talking <= 0.0:
 		c.said = randf_range(14.0, 30.0)
 		var l: Array = PASSING[c.who]
-		var t: String = l[randi() % l.size()]
+		c["at"] = int(c.get("at", randi() % l.size())) + 1 # one after another, so nobody says the same thing twice running
+		var t: String = l[c.at % l.size()]
 		g.bark(t, p)
 		if c.w.get("follows", false):
 			c.with = 18.0
