@@ -732,11 +732,15 @@ func play(m: Mini) -> float:
 		var script_: GDScript = m.get_script()
 		var name_ := m.top_line
 		if not Settings.helping: Juice.keep(name_, s)
+		m.set_process(false) # it stands still behind the question
+		m.set_process_input(false)
 		if not await Juice.again(self, name_, s): break
+		m.queue_free()
 		m = script_.new(o_.duplicate(true))
 		s = await _go(m)
 		best = maxf(best, s)
 	Badges.played(m, best, m.robot and not robot)
+	m.queue_free()
 	Settings.helping = false
 	ui.way_out.visible = false
 	Sound.static_noise(0.0)
@@ -774,7 +778,6 @@ func _go(m: Mini) -> float:
 	game_on = null
 	ui.way_out.visible = false
 	Sound.static_noise(0.0)
-	m.queue_free()
 	return s
 
 
