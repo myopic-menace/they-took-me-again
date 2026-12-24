@@ -10,7 +10,7 @@ func _ready() -> void:
 	g.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	await get_tree().process_frame
 	var out := "/tmp/tb"
-	var only := ["goose", "roll", "paper", "duchess", "power", "cow", "row"]
+	var only := ["goose", "roll", "paper", "duchess", "power", "cow", "row", "chicks"]
 	var play := false
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--out="): out = a.get_slice("=", 1)
@@ -57,6 +57,12 @@ func _ready() -> void:
 									if q.position.distance_to(g.norb.position) < best:
 										best = q.position.distance_to(g.norb.position)
 										to = q.position
+							"chicks":
+								var best := 99.0
+								for q: Dictionary in ev.birds:
+									if q.n.position.distance_to(g.norb.position) < best:
+										best = q.n.position.distance_to(g.norb.position)
+										to = q.n.position
 							"duchess": to = ev.dog + Vector3(sin(t * 0.7), 0, cos(t * 0.9)) * 2.0
 					var d := (to - g.norb.position) * Vector3(1, 0, 1)
 					g.norb.position = g.place.slide(g.norb.position, d.limit_length((4.5 if fmod(t, 9.0) < 5.0 else 2.55) * 0.033))

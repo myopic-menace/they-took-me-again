@@ -1,7 +1,7 @@
 class_name Trouble
 extends RefCounted
 ## Things that turn up while he's on his way somewhere else: a goose with somebody's pie, a cheese that's got away, a power cut.
-## One at a time, minutes apart, only in the street, and never on a mission. He can help, or he can walk on: it sorts itself out,
+## One at a time, minutes apart, only out of doors, and never on a mission. He can help, or he can walk on: it sorts itself out,
 ## and Mrs. Hendershot will have written it down. How often is Astir.dial("unlucky").
 
 const NEWS := {"trouble": {"when": ["card", 2], "in": "pudding", "say": ["Mind how you go", "Things turn up, in this town. You can help, or you can walk on. I don't think I CAN walk on."], "c": "ffb070"}}
@@ -15,7 +15,13 @@ const GOOSE := [
 	["Kiran", "a remote control", "Dude! The goose has got the REMOTE!", "Every TV in the window's gone to channel nine. It LIKES channel nine.", "Aw, thanks, man. It taped something. I'm going to leave it on there."],
 	["Ms. Quill", "a library book", "That is a REFERENCE copy!", "\"Birds Of The World.\" It's gone straight to the INDEX.", "It's turned down a page, Mr. Plunkett. It's the page with itself on."],
 	["Dot", "the restroom key", "Hey! That's the only KEY!", "It's got the restroom key. It's got the hubcap as WELL.", "Took you long enough. There's a man in there. He's been very calm."],
-	["Mom", "a clean pair of underpants", "Sweetie! It's got your UNDERPANTS!", "Those are the rocket ones. EVERYBODY can see the rocket ones.", "I'll wash them again, hon. Wave to the people, they've been worried."]]
+	["Mom", "a clean pair of underpants", "Sweetie! It's got your UNDERPANTS!", "Those are the rocket ones. EVERYBODY can see the rocket ones.", "I'll wash them again, hon. Wave to the people, they've been worried."],
+	["Desmond", "the key to room six", "Not THAT key! Any key but THAT key!", "It\'s got the key to room six. It\'s checking IN.", "It\'s had it copied. I can tell. There\'s a feather in the lock."],
+	["Ranger Pip", "the ranger\'s hat", "My HAT! That\'s federal PROPERTY!", "It\'s wearing it. It looks more like a ranger than the RANGER.", "It gave a tour while it had it. They tipped."],
+	["The Mattress King", "the crown", "MY CROWN! SEIZE THAT BIRD!", "It\'s got the crown. By LAW, we may all have to do what it says.", "It has passed two decrees. I\'m keeping the one about naps."],
+	["Ranger Peg", "a clipboard", "That\'s the goose COUNT! It\'s got the goose COUNT!", "It\'s got the list of all the geese. It\'s DESTROYING the EVIDENCE.", "It\'s crossed itself off. Well. I\'m not going to argue with it."],
+	["Chuck", "a spoonful of the butter cow", "It\'s got an EAR! That took me a WEEK!", "That\'s an ear. That\'s an ear made of BUTTER. It\'s running down its CHIN.", "I\'ll put it back on. She\'ll hear a bit like butter for a while."],
+	["Nan", "a prize jar of jam", "That\'s my BLUE RIBBON! That\'s the JAM!", "It\'s got the jam. It\'s left the RIBBON. It\'s only here for the JAM.", "There\'s none left in it, dear. But the lid\'s all right. The lid was second place."]]
 ## It's rolling away: [whose, what, its shape, how big, colour, what they shout, what he says when he's stopped it, when he hasn't]
 const ROLL := [
 	["Wanda", "a wheel of cheese", 0.42, 0.3, "e8b83a", "It's the CHEESE! Somebody stop the CHEESE!", "I've got it. It's got a PULSE. No, that's mine.", "It went out past the town line. It's somebody else's cheese now."],
@@ -23,14 +29,28 @@ const ROLL := [
 	["Kiran", "a very big speaker", 0.38, 0.4, "3a3a44", "The subwoofer! It's got AWAY from me, man!", "It's still playing. I can feel it in my TEETH.", "It's still going. You can hear it. You can hear it in OHIO."],
 	["Ms. Quill", "a globe", 0.42, 0.7, "4a8ab8", "Stop the WORLD, Mr. Plunkett!", "I've stopped the world. I'd like it WRITTEN DOWN that I stopped the world.", "The world got away from me. It happens to everybody."],
 	["Sheriff Buckley", "a giant donut", 0.45, 0.28, "d88a9a", "That's EVIDENCE! That's DELICIOUS evidence!", "It's three feet across. It's from a SHOP WINDOW. I've licked it, for science.", "It went right through the middle of town. It had a hole for it."],
-	["Mom", "a roast ham", 0.3, 0.44, "c87a6a", "NORBERT! It's the HAM! It's got LOOSE!", "I've got the ham, Mother. It put up a FIGHT.", "Tell Mom the ham died doing what it loved. Leaving."]]
+	["Mom", "a roast ham", 0.3, 0.44, "c87a6a", "NORBERT! It's the HAM! It's got LOOSE!", "I've got the ham, Mother. It put up a FIGHT.", "Tell Mom the ham died doing what it loved. Leaving."],
+	["Gus", "a hay bale", 0.6, 0.7, "d8b850", "Bale\'s off.", "It\'s like being hugged by a FIELD.", "Bale\'s gone. It\'ll come back. They know where they live."],
+	["The Mattress King", "a rolled up mattress", 0.5, 1.2, "e8e4f0", "A QUEEN SIZE IS FLEEING THE KINGDOM!", "It\'s SO SOFT. I\'ve been run over, and I feel RESTED.", "It got away. Somewhere out there, somebody\'s going to have a very good night."],
+	["Desmond", "a barrel of pickles", 0.42, 0.7, "7a5a3a", "It\'s the breakfast! The breakfast\'s rolling OFF!", "I\'ve saved breakfast. It\'s eleven gallons. It\'s all BRINE.", "It\'s gone. There\'s no breakfast. There\'s a smell, where breakfast was."],
+	["Ranger Peg", "a canoe barrel", 0.42, 0.7, "4a7a5a", "Loose barrel! It isn\'t MEANT to float on LAND!", "I\'ve caught a boat. On a PATH. I don\'t even fish.", "It rolled into the trees. A raccoon\'s got it. He\'s got plans for it."],
+	["Chuck", "a tub of butter", 0.45, 0.6, "f0d870", "That\'s the cow\'s BACK END! STOP it!", "It\'s eighty pounds of butter. I\'ve never been so HAPPY.", "It\'s gone. It left a trail. People are following it with TOAST."],
+	["Nan", "a prize pumpkin", 0.46, 0.75, "e0782a", "The PUMPKIN! It\'s going for the GATE!", "It weighs more than me. It\'s got a better RIBBON than me.", "It went out through the gate. It didn\'t even stop for the photograph."]]
 ## Blown all over the road: [whose, what, what they shout, what he says, thanks]
 const PAPER := [
 	["Mom", "coupons", "My COUPONS! That's forty cents a PIECE!", "They're EXPIRED. Some of them expired before I was BORN. Save them ALL.", "You're a good boy. That's nine dollars off a ham."],
 	["Mrs. Hendershot", "the notes on everybody", "Don't READ them, Norbert! Just pick them UP!", "\"Plunkett, N. Same robe.\" \"Plunkett, N. SAME ROBE.\" There's a lot of me.", "There were thirty. There are twenty nine. I'll know which, Norbert."],
 	["Sheriff Buckley", "parking tickets", "Tickets! Those are LIVE tickets, son!", "This one's for a horse. This one's for a man, STANDING.", "Much obliged. You can keep one. It's yours. It's for the cape."],
 	["Ms. Quill", "the card catalog", "That's \"M\" to \"P\"! That's most of HISTORY!", "\"Moon, see also Cheese.\" I KNEW it. It's on a CARD.", "They're in a new order. I rather like it. I'll never find anything again."],
-	["Kiran", "flyers", "Dude, no! It's four hundred FLYERS!", "\"SALE. SOME THINGS. SOME MONEY.\" That's good WRITING.", "Thanks, man. It's fine. That's, like, how they're meant to work."]]
+	["Kiran", "flyers", "Dude, no! It's four hundred FLYERS!", "\"SALE. SOME THINGS. SOME MONEY.\" That's good WRITING.", "Thanks, man. It's fine. That's, like, how they're meant to work."],
+	["Desmond", "the guest book", "The guest book! That\'s everybody who\'s ever PANICKED here!", "\"J. Smith.\" \"J. Smith.\" \"A Smith, J.\" It\'s one GUY.", "There\'s one missing. It\'s the one I\'d have liked to be missing."],
+	["Ranger Pip", "the maps", "The trail maps! People will be FOUND!", "It\'s a map of a rock. There\'s an arrow. \"ROCK.\"", "Thank you. Three people have come back already. They\'d been following an ad."],
+	["Ranger Peg", "the fishing permits", "Permits! Nobody move! Especially the FISH!", "There\'s one made out to a FISH.", "All there. The fish\'s has expired. I\'ll have to have a word."],
+	["Nan", "the recipe cards", "My recipes! Don\'t let anybody READ them!", "\"Step one. Buy a pie.\" ...Nan. NAN.", "You didn\'t read any, did you, dear? You\'ve got a look on you."],
+	["Gus", "a year\'s milk labels", "Labels.", "\"MILK.\" \"MILK.\" \"MILK.\" \"MILK?\" He wasn\'t SURE about that one.", "Obliged. I\'d have had to guess."]]
+## What can happen where, and the open stretch that things roll along: [z, how far east it goes].
+const KINDS := {"pudding": ["goose", "roll", "paper", "duchess", "power", "cow", "row"], "farm": ["roll", "chicks", "paper"], "east": ["goose", "roll", "paper"], "lake": ["goose", "roll", "paper"], "fair": ["goose", "roll", "paper", "chicks"]}
+const LINES := {"pudding": [[38.9, 118], [66.9, 118]], "farm": [[43.0, 66]], "east": [[30.5, 98]], "lake": [[48.0, 76]], "fair": [[24.0, 80]]}
 ## Where there's a fuse box. It's the nearest.
 const FUSES := [[63.0, 43.2], [22.4, 43.2], [89.0, 43.2], [49.0, 64.2], [84.0, 63.4]]
 const COLD := ["Cold.", "Nothing here. Nothing that'll ADMIT to it.", "Cold. There's a cold SPOT. No, that's just October."]
@@ -63,7 +83,7 @@ static func _over() -> void:
 
 
 static func free_(g: Game) -> bool:
-	return G.hero == "Norb" and G.special == "" and Pace.open("trouble") and g.place.key == "pudding" and g.story.cases_open() and g.place.inside < 0 \
+	return G.hero == "Norb" and G.special == "" and Pace.open("trouble") and KINDS.has(g.place.key) and g.story.cases_open() and g.place.inside < 0 \
 		and g.guards.is_empty() and not g.story.now.get("no_cases", false) and not g.story.now.has("tick") and not g.story.now.has("horde")
 
 
@@ -79,10 +99,10 @@ static func tick(g: Game, dt: float) -> void:
 	if G.seconds < float(box().next) or g.ui.toasts.get_child_count() > 0: return
 	box()["next"] = G.seconds + randf_range(250.0, 420.0) / Astir.dial("unlucky")
 	var had: Array = box().get("had", [])
-	var l := ["goose", "roll", "paper", "duchess", "power", "cow", "row"].filter(func(k: String) -> bool: return k not in had and (k != "row" or not Astir._list("rows").is_empty()))
+	var l: Array = KINDS[g.place.key].filter(func(k: String) -> bool: return k not in had and (k != "row" or not Astir._list("rows").is_empty()))
 	if l.is_empty():
-		had = []
-		l = ["goose", "roll", "paper", "cow"]
+		l = KINDS[g.place.key].filter(func(k: String) -> bool: return k != "row")
+		for k: String in l: had.erase(k)
 	var k: String = l.pick_random()
 	had.append(k)
 	box()["had"] = had
@@ -124,8 +144,11 @@ static func start(g: Game, kind: String) -> void:
 		"roll":
 			ev.q = _whose(g, ROLL)
 			if ev.q.is_empty(): return _over()
-			ev.way = 1.0 if me.x < 59.0 else -1.0
-			var z := 38.9 if me.z < 54.0 else 66.9
+			var line: Array = LINES[p.key][0]
+			for q: Array in LINES[p.key]:
+				if absf(q[0] - me.z) < absf(line[0] - me.z): line = q
+			ev.end = float(line[1]) - 2.5
+			ev.way = 1.0 if me.x < line[1] / 2.0 else -1.0
 			var n := Node3D.new()
 			var m := Kit.Mesher.new()
 			var r: float = ev.q[2]
@@ -142,7 +165,7 @@ static func start(g: Game, kind: String) -> void:
 			turner.add_child(inner)
 			n.add_child(turner)
 			p.add_child(n)
-			n.position = Vector3(clampf(me.x - ev.way * 13.0, 3.0, 115.0), r, z)
+			n.position = Vector3(clampf(me.x - ev.way * 13.0, 3.0, ev.end - 0.5), r, line[0])
 			ev.n = n
 			_mark(n, 1.1)
 			ev.nodes.append(n)
@@ -166,6 +189,18 @@ static func start(g: Game, kind: String) -> void:
 				ev.nodes.append(n)
 			Sound.play("flutter")
 			_shout(g, ev.q[2], "It's windy: %s" % ev.q[1], "They're all over the road. Walk over them to pick them up.")
+		"chicks":
+			ev.limit = Settings.by(75.0, 60.0)
+			ev.got = 0
+			ev.birds = []
+			for i in 5:
+				var b := g.life._beast("chicken", g.life._near(randf_range(4.0, 9.0)))
+				_mark(b.n, 1.0)
+				ev.birds.append(b)
+				ev.nodes.append(b.n)
+			Sound.play("cluck")
+			_shout(g, "", "The hens are out", "Five of them. They're quicker than they look, and they don't look quick. Get close, and grab.")
+			g.bark("It's a JAILBREAK. One of them had a SPOON.")
 		"duchess":
 			ev.limit = 100.0
 			ev.dog = g.life._near(9.0)
@@ -268,7 +303,7 @@ static func _go(g: Game, dt: float) -> void:
 				Sound.play("thud")
 				g.bark(ev.q[6])
 				won(g, ev.q[0], "Stopped: %s" % ev.q[1], "%s saw the whole thing. So did the street." % ev.q[0])
-			elif n.position.x < 2.5 or n.position.x > 115.5: missed(g, "%s got away, down the road. %s waved it off." % [(ev.q[1] as String).capitalize(), ev.q[0]], ev.q[7])
+			elif n.position.x < 2.5 or n.position.x > ev.end: missed(g, "%s got away, down the road. %s waved it off." % [(ev.q[1] as String).capitalize(), ev.q[0]], ev.q[7])
 		"paper":
 			for n: Node3D in (ev.sheets as Array).duplicate():
 				var i: int = ev.nodes.find(n)
@@ -286,6 +321,24 @@ static func _go(g: Game, dt: float) -> void:
 					g.bark(ev.q[4] if g.place.folk.has(ev.q[0]) and g.place.folk[ev.q[0]].position.distance_to(me) < 9.0 else "That's %d. I'll post them through the door." % ev.got)
 					won(g, ev.q[0], "%d of 10" % ev.got, "%s: \"%s\"" % [ev.q[0], ev.q[4]])
 				else: missed(g, "It was windy. %s lost %s. They're in the pond. The ducks have been going through them." % [ev.q[0], ev.q[1]], "They've gone. The wind's got them. The wind's got EVERYTHING on us now." if ev.got > 0 else "")
+		"chicks":
+			for b: Dictionary in (ev.birds as Array).duplicate():
+				var n: Node3D = b.n
+				var far := Vector2(n.position.x - me.x, n.position.z - me.z).length()
+				if far < 0.9:
+					ev.birds.erase(b)
+					n.visible = false
+					ev.got += 1
+					Sound.play("cluck", -2.0, 0.9 + ev.got * 0.08)
+					g.bark(["One. She BIT me. With her FACE.", "Two. I've got one under each arm.", "Three. I've put one under the HAT.", "Four. I'm mostly CHICKEN now.", "Five. We're all going to walk back, and nobody's going to say ANYTHING."][ev.got - 1])
+					continue
+				b.dash = float(b.get("dash", 0.0)) - dt
+				if far < 2.8 and b.dash <= 0.0: # a burst, and then a think
+					b.dash = Settings.by(1.9, 1.5)
+					b.to = n.position + ((n.position - me) * Vector3(1, 0, 1)).normalized().rotated(Vector3.UP, randf_range(-1.1, 1.1)) * 3.0
+				g.life._go(b, b.to, 3.7 if b.dash > 0.9 else 0.0 if b.dash > 0.0 else 0.5, dt)
+			if ev.birds.is_empty(): won(g, "Gus", "All five hens", "They've been put back. The one with the spoon's been put back SEPARATELY.")
+			elif ev.t > ev.limit: missed(g, "Five hens got out. They walked round the block, and went back in. One of them held the gate.", "They're going home. In a LINE. They only wanted to see if they could.")
 		"duchess": _dog(g, dt, me)
 		"power":
 			if fmod(ev.t, 0.3) < dt: g.stage._lamps(0.0 if randf() > 0.06 else 0.5)
@@ -551,7 +604,20 @@ static func robot(g: Game) -> void:
 	Pace.sub("on")["astir"] = 1
 	await g.go("pudding", "porch")
 	g.norb.position = Vector3(40, 0, 37.2)
-	for kind: String in ["goose", "roll", "paper", "duchess", "cow", "power", "row"]:
+	for q: Array in GOOSE + ROLL + PAPER:
+		if not Cast.LOOKS.has(q[0]): push_error("ROBOT FAILED: who's %s?" % q[0])
+	for key: String in KINDS: # everywhere else, once
+		if key == "pudding": continue
+		await g.go(key, Places.make(key).spots.keys()[0], 45.0, true)
+		for kind: String in KINDS[key]:
+			start(g, kind)
+			if ev.is_empty(): push_error("ROBOT FAILED: %s doesn't start at the %s" % [kind, key])
+			for i in 9000:
+				if ev.is_empty(): break
+				_go(g, 0.05)
+			if not ev.is_empty(): push_error("ROBOT FAILED: %s never ends at the %s" % [kind, key])
+	await g.go("pudding", "porch")
+	for kind: String in ["goose", "roll", "paper", "duchess", "cow", "power", "row", "chicks"]:
 		for way in 2: # once he helps, and once he walks on
 			if kind == "row":
 				Astir._list("rows").clear()
@@ -571,6 +637,7 @@ static func robot(g: Game) -> void:
 						"roll": g.norb.position = ev.n.position * Vector3(1, 0, 1)
 						"paper": if not ev.sheets.is_empty(): g.norb.position = ev.sheets[0].position * Vector3(1, 0, 1)
 						"duchess": g.norb.position = ev.dog
+						"chicks": if not ev.birds.is_empty(): g.norb.position = ev.birds[0].n.position * Vector3(1, 0, 1)
 						"cow":
 							if not ev.with and i < 5: g.norb.position = ev.n.position
 							elif i == 5: road = g.place.path(ev.n.position, Vector3(4, 0, 40))
