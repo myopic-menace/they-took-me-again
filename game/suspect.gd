@@ -184,6 +184,8 @@ class Eaves extends Mini:
 	var dust: Array = []
 	var gap := 1.0
 
+	func matters() -> int: return 2
+
 	func auto() -> void:
 		end(1.0)
 
@@ -268,6 +270,8 @@ class Tongue extends Mini:
 	var out := 0
 	var cry := 0.0
 	var word := ""
+
+	func matters() -> int: return 2
 
 	func auto() -> void:
 		end(1.0)

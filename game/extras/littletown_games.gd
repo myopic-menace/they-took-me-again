@@ -75,6 +75,8 @@ class Points extends Mini:
 	var said_t := 0.0
 	var pop := [0.0, 0.0, 0.0]
 
+	func matters() -> int: return 1
+
 	func begin() -> void: q = SHIFTS[clampi(int(o.get("i", 0)), 0, 5)]
 	func forever() -> bool: return int(q[0]) > 900
 	func pace() -> float: return 1.0 + minf(sent * 0.022, 1.8) if forever() else 1.0
@@ -222,6 +224,8 @@ class Tweezers extends Mini:
 	var said_t := 0.0
 	var rest := 0.0
 
+	func matters() -> int: return 1
+
 	func many() -> int: return int(o.get("many", 6))
 	func auto() -> void: end(1.0)
 	func begin() -> void: _next()
@@ -327,6 +331,8 @@ class Changed extends Mini:
 	var flash_at := -1
 	var move := 0.0
 	var rest := 0.0
+
+	func matters() -> int: return 1
 
 	func rounds() -> int: return 3
 	func auto() -> void: end(1.0)
@@ -442,6 +448,8 @@ class Cat extends Mini:
 	var said_t := 0.0
 	var clock := 0.0
 	var buses: Array = [] # {at, v, c}
+
+	func matters() -> int: return 1
 
 	func auto() -> void: end(1.0)
 
@@ -582,6 +590,8 @@ class Cab extends Mini:
 	var toot := 0.0
 	var said := ""
 	var said_t := 0.0
+
+	func matters() -> int: return 1
 
 	func par() -> float: return LittleGames.by(96.0, 71.0)
 	func auto() -> void: end(1.0)

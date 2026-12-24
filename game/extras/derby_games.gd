@@ -141,6 +141,8 @@ class Run extends Mini:
 	var sway := 0.0
 	var line := 0 # which of o.says is next
 
+	func matters() -> int: return 1
+
 	func begin() -> void:
 		h = o.get("course", {}) if o.has("course") else DerbyGames.hill(int(o.get("hill", 0)), float(o.get("short", 1.0)))
 		var q := DerbyGames.stats(o.get("cart", {}))

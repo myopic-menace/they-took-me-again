@@ -727,8 +727,33 @@ func hush() -> void:
 
 func play(m: Mini) -> float:
 	lock()
-	game_on = m
 	hush()
+	var o_ := m.o.duplicate(true) if m.matters() > 1 else {}
+	var s := await _go(m)
+	var best := s
+	while not robot and m.matters() > 1 and not m.robot and not m.has_meta("once") and not m.o.has("once") and s < Juice.POOR and Settings.lent < 0 and not stopper.is_valid():
+		var script_: GDScript = m.get_script()
+		var name_ := m.top_line
+		if not Settings.helping: Juice.keep(name_, s)
+		m.set_process(false) # it stands still behind the question
+		m.set_process_input(false)
+		if not await Juice.again(self, name_, s): break
+		m.queue_free()
+		m = script_.new(o_.duplicate(true))
+		s = await _go(m)
+		best = maxf(best, s)
+	Badges.played(m, best, m.robot and not robot)
+	m.queue_free()
+	Settings.helping = false
+	ui.way_out.visible = false
+	Sound.static_noise(0.0)
+	loose()
+	return best
+
+
+## One go at it.
+func _go(m: Mini) -> float:
+	game_on = m
 	m.robot = robot
 	if not robot and not is_page(m): m.hold_on(0.7)
 	Settings.asked = false
@@ -750,16 +775,12 @@ func play(m: Mini) -> float:
 		if _robot.clumsy and not is_page(m): _robot.flail(m)
 		else: m.robot = true
 	var s: float = await m.over
-	Badges.played(m, s, m.robot and not robot)
 	if not robot and not is_page(m) and not m.robot: # it's counted over all his goes at it
 		if s >= Badges.GOOD: _missed.erase(_kind(m))
 		else: _missed[_kind(m)] = _missed.get(_kind(m), 0) + maxi(1, Sound.bad - wrong)
-	Settings.helping = false
 	game_on = null
 	ui.way_out.visible = false
-	m.queue_free()
 	Sound.static_noise(0.0)
-	loose()
 	return s
 
 

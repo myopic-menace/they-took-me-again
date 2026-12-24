@@ -512,6 +512,8 @@ class Bland extends Mini:
 
 	const TOTAL := 18
 
+	func matters() -> int: return 1
+
 	func begin() -> void:
 		var a := DULL.duplicate()
 		var b := GOOD.duplicate()

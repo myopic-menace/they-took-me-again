@@ -351,6 +351,8 @@ class Rope extends Mini:
 	var on := 0.0 # it's on him
 	var warned := false
 
+	func matters() -> int: return 2
+
 	func auto() -> void:
 		end()
 
@@ -430,6 +432,8 @@ class Safe extends Mini:
 	var said := "Forty years of nobody getting in. Let's hear you TALK."
 	var flash := 0.0
 	var bad := 0.0
+
+	func matters() -> int: return 1
 
 	func auto() -> void:
 		end()

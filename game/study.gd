@@ -610,6 +610,8 @@ class Reply extends Mini:
 	var tap := 0.0
 	var gone := false # that one's been sent
 
+	func matters() -> int: return 1
+
 	func auto() -> void: end(1.0)
 
 	func fast() -> float: return POSTS[n][3] * Settings.by(0.62, 1.0)
@@ -693,6 +695,8 @@ class After extends Mini:
 	var said := 0.0
 	var gone := 0.0
 	var next := 1.2
+
+	func matters() -> int: return 2
 
 	func auto() -> void: end(1.0)
 
