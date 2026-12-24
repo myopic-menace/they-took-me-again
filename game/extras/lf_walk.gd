@@ -51,6 +51,13 @@ static func _on(p: Place, w: Dictionary) -> void:
 	var net := Roads.net(p)
 	w.cross = false
 	var go: float = at + w.dir * 12.0
+	var rounds: bool = PassersBy.WHO[w.who].has("mail")
+	if rounds and absf(at - w.get("box", INF)) < 0.4: # a letter in this one
+		w.box = INF
+		w.wait = 1.8
+		w.p.speed = 0.0
+		w.p.turn(PI)
+		return
 	for c: Dictionary in net.cross:
 		if not is_same(c.row if w.along else c.lane, w.road): continue
 		var other: Dictionary = c.lane if w.along else c.row
@@ -61,7 +68,7 @@ static func _on(p: Place, w: Dictionary) -> void:
 			break
 		if absf(off) > 0.6: continue
 		# they're on the corner
-		var r := randf()
+		var r := 1.0 if rounds else randf()
 		if r < 0.27: # around it, without crossing anything
 			var side: float = -1.0 if w.low else 1.0
 			var turned := {"road": other, "along": not w.along, "low": w.dir > 0, "dir": side}
@@ -80,6 +87,12 @@ static func _on(p: Place, w: Dictionary) -> void:
 	if not w.cross and (go < w.road.a + 1.0 or go > w.road.b - 1.0): # that's the end of it
 		w.dir = -w.dir
 		go = clampf(at + w.dir * 8.0, w.road.a + 2.0, w.road.b - 2.0)
+	if rounds and w.along and w.low and not w.cross:
+		for q: Array in p.get_meta("lf_numbers", []):
+			var off: float = (q[0].x - at) * w.dir
+			if off > 0.6 and off < (go - at) * w.dir and q[0].z < w.road.at and q[0].z > w.road.at - 4.0:
+				go = q[0].x
+				w.box = go
 	w.to = _spot(p, w, go)
 	w.path = _path(p, w.p.position, w.to)
 	if w.path.is_empty(): # there's something there. Back the way they came
@@ -102,7 +115,7 @@ static func _path(p: Place, a: Vector3, b: Vector3) -> PackedVector3Array:
 
 
 ## Somewhere on a sidewalk near him that he can't see.
-static func _somewhere(g: Game) -> Dictionary:
+static func _somewhere(g: Game, mail := false) -> Dictionary:
 	var p := g.place
 	var me := g.norb.position
 	var l: Array = []
@@ -113,7 +126,8 @@ static func _somewhere(g: Game) -> Dictionary:
 	for i in 8:
 		if l.is_empty(): return {}
 		var q: Array = l.pick_random()
-		var w := {"road": q[0], "along": q[1], "low": randf() < 0.5, "dir": 1.0}
+		if mail and not q[1]: continue
+		var w := {"road": q[0], "along": q[1], "low": mail or randf() < 0.5, "dir": 1.0}
 		var mid := _far(w, me)
 		var at := randf_range(maxf(q[0].a + 4.0, mid - 38.0), minf(q[0].b - 4.0, mid + 38.0))
 		if at < q[0].a + 4.0 or at > q[0].b - 4.0: continue
@@ -152,9 +166,9 @@ static func step(g: Game, dt: float) -> void:
 static func _come(g: Game) -> void:
 	var l := PassersBy.WHO.keys().filter(func(who: String) -> bool: return not home(who, g.hour) and not g.place.folk.has(who))
 	if l.is_empty(): return
-	var w := _somewhere(g)
-	if w.is_empty(): return
-	start(g, Fresh.of(l), w)
+	var who: String = "Mail Carrier" if "Mail Carrier" in l and randf() < 0.3 else Fresh.of(l)
+	var w := _somewhere(g, PassersBy.WHO[who].has("mail"))
+	if not w.is_empty(): start(g, who, w)
 
 
 static func start(g: Game, who: String, w: Dictionary) -> void:
@@ -189,6 +203,7 @@ static func _carry(who: Person, what: String) -> void:
 	var m := Kit.Mesher.new()
 	match what:
 		"clipboard": m.box(Vector3(0.3, 0.95, 0.24), Vector3(0.26, 0.36, 0.03), Color("8a6a44")).box(Vector3(0.3, 0.94, 0.26), Vector3(0.22, 0.3, 0.02), Color("f4f0e4")).box(Vector3(0.3, 1.12, 0.265), Vector3(0.1, 0.05, 0.03), Color("b8bec4"))
+		"bag": m.soft(Vector3(-0.3, 0.72, 0.02), Vector3(0.16, 0.36, 0.44), 0.05, Color("8a6a44")).box(Vector3(-0.39, 0.8, 0.02), Vector3(0.02, 0.18, 0.4), Color("6e5234")).bar(Vector3(-0.28, 0.9, 0.0), Vector3(0.16, 1.34, 0.12), 0.02, Color("6e5234"))
 		"box": m.box(Vector3(0, 0.9, 0.36), Vector3(0.46, 0.2, 0.3), Color("c85a3a")).box(Vector3(0, 1.0, 0.36), Vector3(0.4, 0.06, 0.24), Color("5a3424"))
 	if not m.v.is_empty(): who.add_child(Kit.show(m.done()))
 

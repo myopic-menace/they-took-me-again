@@ -286,9 +286,9 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			for i in 12:
 				var x := -0.8 + (i % 4) * 0.53
 				var z := -0.45 + i / 4 * 0.45
-				if n % 3 == 0: m.ball(v(x, 0.2, z), v(0.15, 0.13, 0.15), Color("7aa860"), 6, 0, 5, 8)
-				elif n % 3 == 1: m.ball(v(x, 0.16, z), v(0.08, 0.07, 0.08), Color("e8dce8")).bar(v(x, 0.2, z), v(x + 0.05, 0.44, z), 0.04, Color("5a8a48"), 0, 0, 4)
-				else: m.bar(v(x, 0.1, z), v(x, 0.5, z), 0.015, Color("8a7a4a"), 0, 0, 4).ball(v(x, 0.4, z), v(0.11, 0.14, 0.11), Color("5a8a48"), 6, 0, 5, 7).ball(v(x + 0.07, 0.34, z + 0.07), v(0.05, 0.05, 0.05), Color("d8483a"), 0, 0.05, 5, 7)
+				if n % 3 == 0: m.ball(v(x, 0.2, z), v(0.15, 0.13, 0.15), Color("7aa860"), 6, 0, 4, 6)
+				elif n % 3 == 1: m.ball(v(x, 0.16, z), v(0.08, 0.07, 0.08), Color("e8dce8"), 0, 0, 4, 6).bar(v(x, 0.2, z), v(x + 0.05, 0.44, z), 0.04, Color("5a8a48"), 0, 0, 4)
+				else: m.bar(v(x, 0.1, z), v(x, 0.5, z), 0.015, Color("8a7a4a"), 0, 0, 4).ball(v(x, 0.4, z), v(0.11, 0.14, 0.11), Color("5a8a48"), 6, 0, 4, 6).ball(v(x + 0.07, 0.34, z + 0.07), v(0.05, 0.05, 0.05), Color("d8483a"), 0, 0.05, 3, 5)
 		"bsc_tramp":
 			m.size = v(2.8, 0.7, 2.8)
 			for i in 6: m.bar(v(cos(i * 1.047) * 1.25, 0, sin(i * 1.047) * 1.25), v(cos(i * 1.047) * 1.25, 0.6, sin(i * 1.047) * 1.25), 0.03, Color("8a8a84"))
