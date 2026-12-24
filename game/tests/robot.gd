@@ -519,6 +519,7 @@ func _fumble() -> void:
 		for s: Dictionary in c.stops:
 			if s.has("mini"): games[s.mini] = s.mini
 			elif s.has("play"): games[s.play.title] = s.play
+	for k: String in Finds.SETS: games["finds:" + k] = "finds:" + k
 	var bad := 0
 	var mean := ["g_use", "g_left", "g_right", "g_up", "g_down", "g_back"]
 	for k: String in games:
