@@ -610,6 +610,7 @@ static func _mime(s: Story) -> void:
 			["Norb", "But you're the MIME."], [M, "It was that or prison."], ["Norb", "For WHAT?"], [M, "Talking. In the library. For six days."], [M, "So it's eight hours in the box, not a word, and then I come up here, and I let it all OUT. I talk to the pigeons. I talk to the kettle. The pigeons have asked me to talk to the KETTLE."],
 			["Norb", "Is the box real?"], [M, "I pay RENT on it."]])
 	if at("part_hook") > 0:
+		if await WsMime.offer(s): return
 		await say(s, [[[M, "You won't tell anyone, will you? I've got a reputation. It's that I haven't got one."]], [[M, "I did wind today. Nobody clapped. One man buttoned his coat. That's BETTER than clapping."]], [[M, "Do you know what's the hardest one? Doing a mime who's happy at work."]]][_next("mime", 3)])
 		return
 	if at("iou") == 0:

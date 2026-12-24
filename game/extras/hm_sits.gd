@@ -88,6 +88,8 @@ const LIES := ["FEED THE COUCH!", "THE LAMP NEEDS A BATH!", "SHE SAID GIVE ME TH
 const WHICH := ["\"I'm by a mailbox! It's blue!\"", "\"I can see a cow! She can see me!\"", "\"There's a sign! It says SLOW! I don't think that's about me!\"", "\"I've gone past a man in his yard! Twice! He waved less!\""]
 const STARS := ["", "The house is standing. Some of it's standing in a DIFFERENT PLACE.", "Nearly spotless. There's one thing. They'll find it.", "PERFECT. You'd never know I'd BEEN. That's the best thing anybody can say about me."]
 
+const WAGE := 5 # dollars a star
+
 static var on: HmSits = null
 static var _kept: HmSits = null # till the next one, or it's gone before it has said goodbye
 
@@ -464,10 +466,12 @@ func _over() -> void:
 	Homes.put("sat_" + k, at("sat_" + k) + 1)
 	Homes.put("sit_" + k, maxi(was, n))
 	Homes.put("last_sit", Homes.ORDER.find(k))
+	Homes.put("paid_" + k)
 	G.points += 4 if first else 1
 	if first: G.cred += 1
 	Sound.play("win")
 	g.ui.toast("No. %d. %s" % [Homes.HOMES[home].n, "★".repeat(n) + "☆".repeat(3 - n)], STARS[n], UI.GREEN)
+	Purse.earn(g, n * WAGE, "There was an envelope under the mat, with his name on it. Most of his name.")
 	await leave()
 	if good() == 6 and at("seventh") == 0: g.ui.toast("There's another hook on the rack", "It wasn't there this MORNING. It's got a key on it. I know that key.", UI.AMBER)
 	G.save()

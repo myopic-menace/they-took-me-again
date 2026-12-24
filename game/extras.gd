@@ -70,6 +70,11 @@ static func caught(s: Story) -> bool:
 	return false
 
 
+## He's been through something that he hadn't been through before.
+static func searched(s: Story, id: String) -> void:
+	for f: GDScript in having("searched"): await f.call("searched", s, id)
+
+
 static func wants(id: String) -> bool:
 	return having("wants").any(func(f: GDScript) -> bool: return f.call("wants", id))
 

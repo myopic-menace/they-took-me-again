@@ -189,7 +189,9 @@ func _enter(fresh := false) -> void:
 		G.flags.erase("resume_spot")
 	G.hero = now.get("hero", "Norb")
 	var s := now
-	if s.id == "wake": Pace.box()["new"] = true
+	if s.id == "wake":
+		Pace.box()["new"] = true
+		if G.special == "" and not G.extra.has("newtown"): NewTown.begin()
 	var had := G.chapter
 	G.chapter = chapter()
 	G.step_id = now.id
@@ -537,7 +539,7 @@ func _wanted() -> Dictionary:
 	if Daily.on(): l.append("daily")
 	l.append("last")
 	for k: String in l:
-		if k == "petty" or k != now.get("only_case", k): continue
+		if k in ["petty", "hiding"] or k != now.get("only_case", k): continue
 		var n := Cases.next(k)
 		if n.is_empty() or not _here(n): continue
 		var at: String = (n.at as String).get_slice(":", (n.at as String).count(":"))
@@ -864,6 +866,7 @@ func _rummage(id: String) -> void:
 	G.save()
 	await g.play(Loot.Rummage.new({"name": g.place.things[id].name, "list": list}))
 	for k: String in hats: await _new_hat(k)
+	await Extras.searched(self, id)
 	if not G.did("first_finds"):
 		G.flags["first_finds"] = true
 		g.ui.toast("Found things", "They're in the coat. %s opens it, and there are pages. Food fills up fizz and nerve." % Controls.key("bag"))

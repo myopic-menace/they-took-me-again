@@ -9,7 +9,7 @@ class_name Pace
 const ORDER := ["pie", "ch7", "ch8", "ch9", "bingo",
 	"tenders", "fedora", "loaf", "pump", "mayor", "el1", "shower", "crunch", "star",
 	"golden", "birds", "gator", "concon", "knock", "book", "mlady", "ducks", "decaf", "ranch", "littletown", "fedorajob", "snooze", "lockedroom",
-	"numbers", "smallhat", "sniper", "quiznight", "truthcon", "tenth", "metro", "realm", "gasman", "falls", "dice", "chain", "hole9", "swapmeet", "airport",
+	"numbers", "smallhat", "sniper", "quiznight", "truthcon", "tenth", "metro", "realm", "gasman", "falls", "dice", "derby", "chain", "hole9", "swapmeet", "airport",
 	"room6", "tuesday", "drivein", "rumble",
 	"solder", "el2", "tookme", "trilby", "deadair", "lasttender", "santa", "dessie", "highscore", "people", "squeeze", "hatgnome", "hangup",
 	"forecast", "knows", "notreal", "brim", "tenderwar", "contest", "hoa", "crow", "shapes",
@@ -64,7 +64,7 @@ static func lets(id: String) -> bool:
 
 static func rank(id: String) -> int:
 	var i := ORDER.find(id)
-	return i if i >= 0 else 1000
+	return i if i in range(5) else NewTown.order(i if i >= 0 else 1000, id)
 
 
 ## Whether an untouched case is one of the few with a marker.

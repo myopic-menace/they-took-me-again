@@ -15,6 +15,7 @@ A script in `game/extras/` hooks itself in. There's no list to add it to. Give i
 | `static func people(p: Place) -> void` | Every time a place fills up: put your things and people in it. It can run twice, so check `p.things.has(id)` |
 | `static func use(s: Story, id: String) -> bool` | He used something, or spoke to somebody (`"@Name"`). True if it was yours. It can `await` |
 | `static func caught(s: Story) -> bool` | A guard (`g.guard()`) saw him, outside a mission. True if that was in a place of yours, and you've put him somewhere else. It can `await` |
+| `static func searched(s: Story, id: String) -> void` | He's gone through a drawer, a bin or a couch for the first time. It can `await` |
 | `static func verb(id: String) -> String` | The words on the button. Empty if it isn't yours |
 | `static func wants(id: String) -> bool` | True puts a marker over it |
 | `static func hello(s: Story, who: String) -> bool` | What somebody says when he talks to them outside a mission. True if they were yours. It can `await` |
@@ -34,6 +35,8 @@ A script in `game/extras/` hooks itself in. There's no list to add it to. Give i
 **Whatever you make, add a few things for Norb to explain** (a standing rule: he never runs out). `const FACTS := ["A line.", ["@Wanda", "Only near Wanda."], ["mall", "Only at the mall."], ["night", "Only at night."]]` in any file here, or straight into `extras/explain.gd`. Besides people and places there's `alone`, `night`, `morning`, `rain` and `fog`. For something he says in two or three goes, use `const EXPLAINS := {"any": [["First this.", "Then THIS."]]}`. Under 120 letters if you can. No line may be there twice.
 
 What has to be remembered goes in `Extras.box("yourname")`, a dictionary that's saved with everything else. Read it with `.get(key, default)`. After a save, whole numbers come back as 1.0 and keys as text.
+
+How somebody in town feels about him is `Astir.likes("Wanda")`, from -3 to 3, and `Astir.nudge("Wanda", 1)` changes it. `Astir.note("...")` puts a line in what Mrs. Hendershot tells him he missed. Sandbox mode's sliders are `Astir.dial("strange")`, `"nosy"` and `"unlucky"`: 1 is ordinary. `Astir.seed_()` is this town's own number, to shuffle with. Something new that can happen to him in the street goes in `trouble.gd`; `tests/trouble.tscn -- --play` has somebody ordinary try each of them twenty times.
 
 Never rename or reuse a step id, case id, flag, hat, prop or place. Start ids, flags and props with your own prefix.
 
