@@ -935,7 +935,7 @@ static func robot(g: Game) -> void:
 	G.follow = CASE
 	for q: Dictionary in CASES[0].stops + [CASES[0]]:
 		if s.case_at(q.at) != CASE: bad.call("%s doesn't want him for it" % q.at)
-		g.free_at = -1000
+		g.free_for = 1000.0
 		s._doing = ""
 		if (q.at as String).begins_with("bi_"): g.norb.position = p.nearest_free(p.things[q.at].at)
 		await s.use(q.at)
@@ -951,7 +951,7 @@ static func robot(g: Game) -> void:
 		_put_at(p, g.norb.position, 0.0)
 		_show(p)
 	free_at_.call(p.spots.porch)
-	g.free_at = -1000
+	g.free_for = 1000.0
 	await s.use(THING)
 	if not on: bad.call("he can't get on: " + why(g)); return
 	var rng := RandomNumberGenerator.new()
@@ -1023,7 +1023,7 @@ static func robot(g: Game) -> void:
 	if not g.place.things.has(THING) or (g.place.things[THING].at as Vector3).distance_to(g.place.spots.porch) > 40.0: bad.call("it isn't at home")
 	g.ui.fade(0.0, 0.0)
 	# down the road to the farm, and back
-	g.free_at = -1000
+	g.free_for = 1000.0
 	get_on(g)
 	leave(g)
 	await s._travel("farm", g.get_place("farm").spots.keys()[0])

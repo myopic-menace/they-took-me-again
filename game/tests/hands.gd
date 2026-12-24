@@ -440,6 +440,9 @@ func standing() -> void:
 			m.free()
 	Settings.large = false
 	Kit.grow_text(false)
+	for i in 600:
+		if not g.tied(): break
+		await frames(1)
 	var was := G.cred
 	var owned: Array = G.owned.duplicate()
 	G.extra.erase("standing")
