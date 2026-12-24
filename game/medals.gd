@@ -1,6 +1,19 @@
 class_name Medals
 ## Medals he's awarded himself. Nobody else was going to. Each is [name, what it's for, a hint while it's still a secret].
 
+## These would say what's going to happen, so they're quiet until he's been there: at the end of the story, or once there's
+## been an ending to chapter nine.
+const HUSH := ["taken", "mom", "zib", "party", "mayor", "grad", "cn_happy", "cn_sit", "fo_top", "fo_hundred", "endings", "np_twice", "np_hunch", "np_mixed", "np_other", "ry_map", "tookme"]
+
+
+static func early(k: String) -> bool:
+	if k == "endings": return (G.choices.get("endings", []) as Array).is_empty()
+	return k in HUSH and not Game.me.story.at_least("after")
+
+
+static func hint(k: String) -> String: return "Something I haven't got to yet." if early(k) else LIST[k][2]
+
+
 const OWN_LIST := {
 	"first": ["The Order Of The Outdoors", "For going outside. On PURPOSE.", "Leave the basement."],
 	"case1": ["Detective, Third Class", "For closing a case. There were witnesses.", "Close a town case."],

@@ -5,7 +5,7 @@ extends RefCounted
 ## explaining it to, the hour, or the weather.
 ##
 ## STANDING RULE: whatever you build, add a few lines here, or bring them in your own file:
-##     const FACTS := ["...", ["@Wanda", "only near Wanda"], ["mall", "only at the mall"], ["night", "..."]]
+##     const FACTS := ["A detective only follows one thing at a time. Two, and you're just BEHIND people.", "Bloodhounds can follow a trail that's twelve days old. I can follow one from 1994.", "...", ["@Wanda", "only near Wanda"], ["mall", "only at the mall"], ["night", "..."]]
 ## or, for longer ones, const EXPLAINS := {"any": [...], "@Wanda": [...], "pudding": [...], "night": [...], "rain": [...]}
 ## A line is text, or a list of texts that he says one after the other. Many of them are true. That's the worst part.
 ## Kept in Extras.box("explain"): "said" {a short number for the line: how many times}.

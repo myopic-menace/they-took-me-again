@@ -36,15 +36,23 @@ func _page() -> Mini:
 	return g.ui.over.get_child(-1) as Mini
 
 
+## Sideways goes on by itself along a page, and up and down a loudness. It doesn't flick a switch on and off, or run through the tabs.
+func _slides(m: Mini) -> bool:
+	if m is Mini.Computer or m is ButtonsPage: return false
+	if not m is Mini.Menu: return true
+	var menu: Mini.Menu = m
+	return menu.turns(menu.at_) and menu.rows[menu.at_][0] is Callable and str(menu.rows[menu.at_][0].call()).ends_with("%")
+
+
 func _process(dt: float) -> void:
 	var m := _page()
-	if m == null or m.ended or not (m is Mini.Menu or Game.is_page(m)):
+	if m == null or m.ended or not (m is Mini.Menu or m is ButtonsPage and not m.asking or Game.is_page(m)):
 		_held = ""
 		return
 	var way := ""
 	var most := 0.0
 	for a: String in WAYS: # whichever way it's pushed the most
-		if Input.is_action_pressed("g_" + a) and Input.get_action_strength("g_" + a) > most and not ((m is Mini.Menu or m is Mini.Computer) and a in ["left", "right"]):
+		if Input.is_action_pressed("g_" + a) and Input.get_action_strength("g_" + a) > most and not (a in ["left", "right"] and not _slides(m)):
 			way = a
 			most = Input.get_action_strength("g_" + a)
 	if way == "" or way != _held:
