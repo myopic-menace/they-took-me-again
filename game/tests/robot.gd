@@ -159,11 +159,15 @@ func _sweep(share: String) -> void:
 						by[at] = by.get(at, []) + [[c.id, n]]
 			for at: String in by:
 				G.follow = by[at][0][0]
+				var kept: Variant = G.cases.get(G.follow) # solved, maybe, for the sake of another one
+				var put_back := func(id: String) -> void:
+					if kept == null: G.cases.erase(id)
+					else: G.cases[id] = kept
 				G.cases[G.follow] = by[at][0][1]
 				await g.go(s.place, g.story._door_of(s.place) if s.place not in ["audit"] else "door")
 				if g.story.case_id() == "": # it says so in The Files
 					ways[at] = true
-					G.cases.erase(G.follow)
+					put_back.call(G.follow)
 					continue
 				for hop in 7:
 					if G.place == at: break
@@ -178,8 +182,9 @@ func _sweep(share: String) -> void:
 						bad["%s: the arrow in %s to %s is at %s, which won't take him" % [s.id, was, at, to]] = 1
 						break
 				if G.place != at:
-					G.cases.erase(G.follow)
+					put_back.call(G.follow)
 					continue
+				put_back.call(G.follow)
 				var from := g.norb.position
 				for q: Array in by[at]:
 					var c := Cases.find(q[0])
