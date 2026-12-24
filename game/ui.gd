@@ -678,7 +678,10 @@ func quiet() -> void:
 	barks.clear()
 
 
+var fading := 0.0 # where it's going
+
 func fade(to: float, secs := 0.5, c := Color.BLACK) -> void:
+	fading = to
 	black.color = Color(c, black.color.a)
 	var t := create_tween()
 	t.tween_property(black, "color:a", to, secs)

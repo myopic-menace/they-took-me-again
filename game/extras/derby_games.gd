@@ -463,6 +463,7 @@ class Run extends Mini:
 		else:
 			text(a + Vector2(22, 398), ["1st", "2nd", "3rd", "4th"][mini(rank() - 1, 3)] if not ended else ["1st!", "2nd", "3rd", "4th"][mini(place - 1, 3)], 52, UI.AMBER, Kit.title)
 			for i in maxi(left, 0) + 1: draw_circle(a + Vector2(34 + i * 22, 336), 7, UI.GREEN if left > 0 else DerbyGames.RED)
+			draw_rect(Rect2(a + Vector2(780, 2), Vector2(90, 32)), Color(0, 0, 0, 0.55))
 			draw_string(Kit.title, a + Vector2(766, 26), "%.1f" % maxf(clock, 0.0), HORIZONTAL_ALIGNMENT_RIGHT, 96, 26, Color.WHITE)
 			if talkt > 0.0: bar(a + Vector2(150, 384), 90, 1.0 - talkt / 6.5, UI.DIM)
 			else: text(a + Vector2(150, 398), "%s: Actually..." % Controls.key("use"), 21, UI.GREEN)
@@ -518,6 +519,7 @@ class Bench extends Mini:
 				elif row < 3 and line(row).has_point(mouse_at(e)): turn(-1 if mouse_at(e).x < line(row).get_center().x else 1)
 			elif row == 3: done()
 			else: row += 1
+		elif e.is_action_pressed("g_back"): done() # it's how he left it
 		else: return
 		get_viewport().set_input_as_handled()
 

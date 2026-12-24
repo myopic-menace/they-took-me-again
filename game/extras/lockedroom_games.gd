@@ -367,7 +367,7 @@ class Books extends Lock:
 			var c := Color(LockGames.TINTS[int(p.books[i])][1])
 			draw_rect(r, c); draw_rect(Rect2(r.position + Vector2(0, 26), Vector2(62, 8)), c.darkened(0.35)); draw_rect(Rect2(r.position + Vector2(0, r.size.y - 40), Vector2(62, 8)), c.darkened(0.35))
 			draw_set_transform(r.position + Vector2(39, r.size.y - 56), -PI / 2)
-			draw_string(Kit.bold, Vector2.ZERO, LockGames.TINTS[int(p.books[i])][0], HORIZONTAL_ALIGNMENT_LEFT, -1, 25, c.darkened(0.65) if c.get_luminance() > 0.25 else c.lightened(0.7))
+			draw_string(Kit.bold, Vector2.ZERO, LockGames.TINTS[int(p.books[i])][0], HORIZONTAL_ALIGNMENT_LEFT, -1, 25, c.darkened(0.65) if c.get_luminance() > 0.4 else c.lightened(0.7))
 			draw_set_transform(Vector2.ZERO)
 			if i == at_: draw_rect(r.grow(3), UI.GREEN, false, 4)
 		foot()

@@ -166,5 +166,5 @@ class Sheet extends Workshop.Paper:
 			var got := HmReports.at("clue_%d" % i) > 0
 			draw_rect(Rect2(r.position + Vector2(30, y - 22), Vector2(30, 30)), Color("e8c040"))
 			middle(r.position + Vector2(45, y + 2), str(i + 1), 22, Color("2a2020"), Kit.bold)
-			hand(r.position + Vector2(76, y - 4), c.clues[i][3] if got else "(I haven't looked yet)", 19, Color("4a4a5a") if got else Color("9a927c"), 640)
+			hand(r.position + Vector2(76, y - 4), c.clues[i][3] if got else "(I haven't looked yet)", 19, Color("4a4a5a") if got else Color("6e6654"), 640)
 		middle(Vector2(area.get_center().x, r.end.y + 40), "%s: put it back" % Controls.key("use"), 21, UI.DIM)

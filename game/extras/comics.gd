@@ -311,12 +311,14 @@ static func use(s: Story, id: String) -> bool:
 		"cx_truck":
 			Sound.play("door")
 			await g.go("longbox", "in", 90.0)
+			g.ui.fade(0.0, 0.4)
 			if not box().has("met"):
 				box()["met"] = true
 				await g.talk([["Odette", "Gloves are on the hook."], ["Norb", "I've got my OWN."], ["Odette", "I worked in a museum for twenty six years. Nobody ever ran in. Nobody ever said \"FINALLY\"."], ["Odette", "So I bought a truck."], ["Norb", "How much is Detective Ham?"], ["Odette", "Three dollars. He was worth three dollars in 1988. It's been a hard life for both of you."]])
 		"cx_out":
 			Sound.play("door")
 			await g.go("pudding", Vector3(54.0, 0, 36.9), 0.0)
+			g.ui.fade(0.0, 0.4)
 		"@Odette": await _hello(s)
 		"cx_rack", "cx_rack2": await _shop(s, 0)
 		"cx_glass": await _shop(s, 6)
@@ -444,7 +446,7 @@ static func robot(g: Game) -> void:
 		var to: Vector3 = g.place.things.cx_truck.at
 		var way := g.place.path(g.norb.position, to)
 		if way.is_empty() or way[-1].distance_to(to) > 2.4: push_error("ROBOT FAILED can't walk to the truck")
-	await use(s, "cx_truck")
+	await s.use("cx_truck")
 	for id: String in ["cx_rack", "cx_rack2", "cx_glass", "cx_out", "@Odette"]:
 		var to: Vector3 = g.place.things[id].at
 		var way := g.place.path(g.norb.position, to)

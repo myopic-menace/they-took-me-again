@@ -47,9 +47,27 @@ jobs:
           export HOME=$(mktemp -d)
           bash release/install-basement-files.sh --native --no-steam "$PWD"/build/BasementFiles-*-Linux.zip
           test -x "$HOME/Games/BasementFiles/BasementFiles.x86_64"
+          mkdir -p "$HOME/Downloads"; echo old > "$HOME/Games/BasementFiles/BasementFiles.x86_64" # now over an old version, from Downloads, the way it's done
+          cp "$PWD"/build/BasementFiles-*-Linux.zip "$HOME/Downloads/"; echo half > "$HOME/Downloads/BasementFiles-0.1.0-Linux.zip"
+          bash "$HOME/Games/BasementFiles/update-basement-files.sh" --native --no-steam
+          cmp "$HOME/Games/BasementFiles/BasementFiles.x86_64" build/BasementFiles/BasementFiles.x86_64
+          echo half > "$HOME/Downloads/BasementFiles-99.0.0-Linux.zip" # still downloading: it says so, and the game stays as it was
+          if bash "$HOME/Games/BasementFiles/update-basement-files.sh" --native --no-steam; then exit 1; fi
+          cmp "$HOME/Games/BasementFiles/BasementFiles.x86_64" build/BasementFiles/BasementFiles.x86_64
+  words: # every page and small game: words that are tiny, cut off, on top of each other or hard to read, and no way back
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/godot
+      - run: SHARD=${{ matrix.shard }}/3 DEAL=1 tools/check_text.sh
   check: # the one to wait for: green when everything above is
-    needs: [robots, hands]
+    needs: [robots, hands, words]
     if: always()
     runs-on: ubuntu-latest
     steps:
-      - run: test "${{ needs.robots.result }} ${{ needs.hands.result }}" = "success success"
+      - run: test "${{ needs.robots.result }} ${{ needs.hands.result }} ${{ needs.words.result }}" = "success success success"

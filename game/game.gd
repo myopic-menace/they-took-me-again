@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs the game: moves Norb, finds what he can use, keeps the guards honest, and gives the story its verbs.
 
-const VERSION := "0.48.0"
+const VERSION := "0.48.1"
 const ZOOM := {"court": 11.5, "ohioland": 12.5, "museum": 12.5, "quest": 13.0, "airport": 13.0, "sim": 12.5, "noir": 10.5, "lint": 12.0, "plant": 12.5, "basement": 10.0, "noelbase": 10.0, "pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "fair": 14.0, "lanes89": 13.0, "dream": 11.5, "school": 12.5, "noel": 12.5, "noelroof": 13.0, "under": 12.0, "ship": 12.0, "audit": 14.0}
 static var me: Game
 
@@ -573,6 +573,16 @@ func lock() -> void:
 	_going = Vector3.ZERO
 	route = PackedVector3Array()
 	ui.prompt.visible = false
+
+
+## And another. If he can walk about, he ought to be able to see where: somebody went through a door and never put the lights on.
+var _black := 0.0
+func _lights_on(dt: float) -> void:
+	_black = _black + dt if busy == 0 and ui.black.color.a > 0.9 and ui.fading > 0.9 and not story._busy_enter and not robot else 0.0
+	if _black < 0.7: return
+	_black = 0.0
+	push_warning("nobody put the lights on: in %s, at %s, %s" % [G.step_id, place.key, story._doing])
+	ui.fade(0.0, 0.4)
 
 
 ## A safety net. If a scene's over and forgot to let go of him, nobody should have to quit to get out of it. Every scene says
@@ -1203,6 +1213,7 @@ func _process(dt: float) -> void:
 	elif norb.speed > 0.0 and route.is_empty() and not norb.has_meta("led"):
 		norb.speed = 0.0
 	_let_go(dt)
+	_lights_on(dt)
 	if busy == 0 and story.now.has("tick"):
 		story.now.tick.call(dt)
 		if norb == null or place == null:

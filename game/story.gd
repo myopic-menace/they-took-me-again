@@ -307,9 +307,11 @@ func use(id: String) -> void:
 	_doing = it
 	var was := g.busy
 	var at := G.step
+	var lit := g.ui.fading < 0.9
 	await _use(id)
 	if _doing != it: return
 	_doing = ""
+	if g.robot and lit and g.ui.fading > 0.9 and g.busy <= was and G.step == at and not _busy_enter and not parting: push_error("ROBOT FAILED: it's all gone black after \"%s\"" % it)
 	if g.robot and g.busy > was: _held(it, was, at)
 
 
