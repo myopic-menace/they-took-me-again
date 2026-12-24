@@ -2,7 +2,7 @@ extends Node
 ## Choices the player makes about the game itself, kept between runs.
 signal changed
 const PATH := "user://settings.cfg"
-const KEPT := ["music", "sound", "pixels", "outlines", "level", "full", "claus", "decaf", "decaf_hard", "title", "speed", "reading", "run_on", "rumble", "near", "endless", "buttons", "last_save", "cards", "moved_in", "sits"]
+const KEPT := ["music", "sound", "pixels", "outlines", "level", "full", "claus", "decaf", "decaf_hard", "title", "speed", "reading", "run_on", "rumble", "jolts", "near", "endless", "buttons", "last_save", "cards", "moved_in", "sits"]
 var music := 0.6
 var sound := 0.8
 var pixels := 2 # screen dots to one drawn dot, on an 800 line screen
@@ -17,6 +17,7 @@ var speed := 0 # pictures a second, at most. 0 is as many as it can. Fewer is ki
 var reading := 1 # how fast people talk: 0 unhurried, 1 as they do, 2 quick, 3 all at once
 var run_on := false # one press and he keeps running, till he stops
 var rumble := true
+var jolts := true # the picture shakes, and there are bright flashes
 var buttons := {} # what he has moved, see controls.gd
 var last_save := {} # which save of each game was played last, see saves.gd
 var cards := {} # and what goes with each save: a name, the best score
@@ -38,6 +39,23 @@ func _ready() -> void:
 		if not f.has_section_key("game", "level") and f.get_value("game", "easy", false): level = 0 # it used to be on or off
 	level = clampi(level, 0, LEVELS.size() - 1)
 	apply()
+
+
+## Everything on this page as it came. His buttons have their own page, and what he's won isn't a setting.
+func fresh() -> void:
+	music = 0.6
+	sound = 0.8
+	pixels = 2
+	outlines = true
+	speed = 0
+	reading = 1
+	run_on = false
+	rumble = true
+	jolts = true
+	level = 1
+	full = true
+	near = 1.0
+	save()
 
 
 ## A number that depends on how hard he likes it: what it is on Gentle, and on Regular. Tricky goes half as far again the
