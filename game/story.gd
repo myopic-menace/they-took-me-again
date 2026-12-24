@@ -265,7 +265,19 @@ func _next() -> void:
 	_enter()
 
 
+var _doing := "" # what he's in the middle of
+
+## The same thing twice at once would tell the same scene twice, one on top of the other. There's a moment, between two bits
+## of a scene, when he's free to press the button again.
 func use(id: String) -> void:
+	var it := str(now.get("id", "")) + " " + id
+	if it == _doing and Engine.get_process_frames() - g.free_at < 150: return
+	_doing = it
+	await _use(id)
+	if _doing == it: _doing = ""
+
+
+func _use(id: String) -> void:
 	if Dreams.on != "":
 		await Dreams.use(self, id)
 		return
@@ -627,6 +639,12 @@ func _case(k: String) -> void:
 			break
 		first = false
 		await say(by, c.wrong[i])
+		var then := await Otherwise.wrong(self, c)
+		if then == "told": break
+		if then == "back":
+			g.hush()
+			g.loose()
+			return
 	Sound.play("slam")
 	g.stage.shake = 0.35
 	g.loose()
@@ -1533,6 +1551,7 @@ func _one() -> Array:
 			await say("The Radio", "...IS... HUMAN... REAL...")
 			await say("Norb", "Oh my gosh. OH my gosh. Okay. Be cool.")
 			var i := await g.ask(["\"Yes. Human real. Human VERY real.\"", "\"Who is this? Identify yourself!\"", "\"Is this the pizza place?\""])
+			G.choices["radio"] = i # somebody remembers it word for word
 			await say("Norb", ["Yes! Human real! Human very real! Human has a TRILBY!", "This is TruthHound_88! Identify yourself, or I'll... keep listening!", "Hi, yes, is this... is this the pizza place?"][i])
 			await say("The Radio", ["HUMAN REAL. HUMAN REAL! MOTHER! MOTHER, COME DOWN HERE! IT SPOKE!", "IT HAS A NAME. IT HAS NUMBERS IN THE NAME. MOTHER! MOTHER!", "WHAT IS PIZZA. IT IS A CODE. MOTHER! MOTHER, THEY HAVE CODES!"][i])
 			await say("The Radio", "...sorry, I have to go, she wants the line...")
@@ -2123,7 +2142,7 @@ func _four() -> Array:
 					return
 				g.lock()
 				await say("Norb", "\"League Champions, 1989. The Abductees.\" There's a team photo.")
-				await say("Norb", "Mom, front row. Next to a very short lady with a perm. And six... no. SEVEN fingers. On one hand.")
+				await say("Norb", "Mom, front row. Next to a very short lady with a perm. And two... no. THREE fingers. On one hand. It's a very LONG hand.")
 				g.hush()
 				g.clue("trophy")
 				g.loose()
@@ -2323,7 +2342,7 @@ func _five() -> Array:
 			z.pose = "stand"
 			g.norb.pose = "stand"
 			await say("Norb", "...You're the first person who's ever got that right.")
-			await say("Zib", "Your voice. Eats loudly. \"HUMAN HAS A TRILBY.\" You're the voice on the radio! You're TruthHound_88!")
+			await say("Zib", "Your voice. Eats loudly. \"%s\" You're the voice on the radio! You're TruthHound_88!" % ["HUMAN HAS A TRILBY.", "IDENTIFY YOURSELF, OR I'LL KEEP LISTENING.", "IS THIS THE PIZZA PLACE."][int(G.choices.get("radio", 0))])
 			await say("Norb", "And you're... BelieverInSurface?!")
 			await say("Zib", "I've been looking for proof of you for NINE YEARS. Nobody believes me! The Sheriff says you're cave gas!")
 			await say("Norb", "WE HAVE THE SAME SHERIFF.")
@@ -2480,6 +2499,7 @@ func _six() -> Array:
 				await say("Sheriff Buckley", "Two hundred and twelve reports you filed, Norbert. You know I read every one?")
 				await say("Norb", "You wrote \"swamp gas\" on all of them.")
 				await say("Sheriff Buckley", "Quiet town. Not a lot of mail. I looked forward to those.")
+				if G.did("cf_shown"): await say("Sheriff Buckley", ["You put on a slide show. You said we were in DENIAL. I've thought about that, son. In several chairs.", "You put on a slide show. You asked if anybody believed it. I should've put my hand up.", "You put on a slide show, and you said thank you after. I went home and told my dog."][int(G.choices.get("press", 0))])
 				await say("Sheriff Buckley", "...It isn't gas, is it?")
 				await say("Norb", "No, Dale. It's not gas.")
 				await say("Sheriff Buckley", "Well. Give me the pen.")
@@ -2494,6 +2514,7 @@ func _six() -> Array:
 				await say("Mrs. Hendershot", "Thirty one years I've watched that house. Every night, one light on. Yours.")
 				await say("Mrs. Hendershot", "I don't sleep so well since Harold. It's nice, knowing somebody else is up.")
 				await say("Norb", "...I didn't know that, Mrs. Hendershot.")
+				if G.did("bp_ida"): await say("Mrs. Hendershot", ["You asked me where all those casseroles went. Up there, was it? Well. I hope they send the dishes back.", "You asked me why nobody told you. I'm telling you now, dear. She looked back at your window every single time.", "You asked me if she ever looks back. She's looking down now, dear. I'd wave."][int(G.choices.get("bp_ida", 0))])
 				await say("Mrs. Hendershot", "Well, you only ever came over to ask me things. I had COOKIES. Where do I sign?")
 				g.hush()
 				g.loose()
@@ -2603,7 +2624,7 @@ func _six() -> Array:
 			await g.ui.fade(1.0, 1.4)
 			if not g.robot:
 				Sound.music("title")
-				for l: Array in [["AND SO", "They took him again."], ["THIS TIME", "He'd packed a snack."], ["THEY TOOK ME AGAIN", "For everyone with one light on"], ["THANK YOU", "For playing"]]:
+				for l: Array in [["AND SO", "They took him again."], ["THIS TIME", "He'd packed a snack."], ["THE BASEMENT FILES", "For everyone with one light on"], ["THANK YOU", "For playing"]]:
 					await g.ui.title(l[0], l[1], 2.6)
 			g.take("form")
 			g.loose()
@@ -2671,6 +2692,9 @@ func _debate() -> void:
 	g.cam(Vector3(16, 0, 9.4), 11.5)
 	Sound.music("tense")
 	await say("Norb", "I've got a form. 88-B. Five signatures. And one horse.")
+	if G.did("exhibited"):
+		await say("Little Vleem", "THAT IS THE MAN FROM THE MUSEUM. " + ["HE SAID HE WAS NOT REAL. I BELIEVED HIM.", "HE ASKED ME IF I WAS REAL. NOBODY ELSE HAS.", "IT IS A TRILBY."][int(G.choices.get("exhibit", 0))])
+		await say("The Auditor", "The gallery will not speak to the exhibits.")
 	await say("The Auditor", "Noted. Now, the charges. You may respond with EVIDENCE. If you have any. People never do.")
 	var n := 0
 	while n < CLAIMS.size():

@@ -2,7 +2,7 @@ class_name Left
 extends RefCounted
 ## What's left to find, for the pause menu. Everything the game counts, how much of it he's got, and a push toward the next
 ## bit. No spoilers: a thing he hasn't come across yet only says where to start looking, not what it is.
-## To add a line: [what it's called, how many he's got, out of how many, what to say about it, where to start if he's got none].
+## A file in extras/ adds its own lines with `static func left() -> Array`. Each is [what it's called, how many he's got, out of how many, what to say about it, where to start if he's got none].
 
 ## Everything there is to count.
 static func all() -> Array:
@@ -46,12 +46,23 @@ static func all() -> Array:
 		["Gadgets", Workshop.ORDER.filter(func(k: String) -> bool: return Workshop.at("made_" + k) > 0).size(), Workshop.ORDER.size(), "The notebook's on Dad's workbench. The parts are in drawers.", "There's a notebook on Dad's workbench."],
 		["Houses looked round", Homes.cards(), Homes.ORDER.size(), "There's a street full of people who are out.", "Somebody needs a house watched. It isn't his."],
 		["Workbench orders", WsOrders.given(), WsOrders.ORDERS.size(), "There's a spike on Dad's workbench, with slips on it.", "Build something. Word gets round."],
+		["B.'s cases", WsBarb.done(), WsBarb.FILES.size(), "Look for pink wool. Then ask whoever was there.", "Somebody left a box behind the falls. It's older than he is."],
+		["The Ball", mini(WsPack.at("ball"), 6), 6, "There's an empty chair behind the hedge. It's a stump.", "Something's been missing since 1994. Only some of the town knows."],
+		["Units won", WsLots.won(), WsLots.LOTS.size(), "Watch how the others are standing. It says when they'll stop.", "The storage place sells what nobody comes back for."],
 		["Watch reports", Homes.at("report"), HmReports.REPORTS.size(), "There's a log at Number 7, and it isn't always up to date.", "It starts once he's been in every house on one street."],
 		["House keys", HmSits.good(), Homes.ORDER.size(), "Two stars or more, and it counts. The rack's at Number 7.", "Get to know the neighbors. All of them."],
 		["Night work stars", Nights.ORDER.reduce(func(n: int, k: String) -> int: return n + Nights.stars(k), 0), Nights.ORDER.size() * 3, "A shift can be worked again, any night.", "There's a board by the lake with cards on it."],
 		["Strange nights", Nights.twists(), Nights.all_twists(), "Go back to a job he's done before. It won't be the same night.", "Nobody works the same shift twice. Try it."]]
 	if int(G.cases.get("ch9", 0)) < 0 or not (G.choices.get("endings", []) as Array).is_empty():
 		l.insert(1, ["Endings", (G.choices.get("endings", []) as Array).size(), Live.ENDINGS.size(), "Chapter nine can be played again, from The Files.", ""])
+	l.append(["Long Sit house rules", Knocks.RULES.keys().filter(func(k: String) -> bool: return Endless.best_of(k) >= 5).size(), Knocks.RULES.size(), "Five days counts. It's on the title screen, under More to play.", "There's another game, under More to play. It's mostly sitting."])
+	l.append(["Snack stand stars", SnackStand.all_stars(), SnackStand.SHIFTS.size() * 3, "It opens whenever he does. Three stars a shift.", "He's got snacks. All he needs is customers."])
+	l.append(["The weekend pass", int(ConCon.box().get("wins", 0)), ConCon.LADDER.size(), "Deb's still got the hall. Somebody in it wants a rematch.", "Kiran goes away some weekends. Ask him where."])
+	l.append(["Autographs", (ConCon.box().get("book", []) as Array).size(), ConBook.PAGES.size(), "Everybody at ConCon wants something first.", "Somebody at the convention's got a pen."])
+	l.append(["Swapped for, and kept", SwapMeet.shelf().size(), 20, "There's a different lot in that field every Saturday.", "There's a field where nothing costs money. Bring a spoon."])
+	l.append(["Tiny things, on the layout", LittleTown.bits(), LittleTown.BITS.size(), "Get good at the jobs there, and more of it gets built.", "There's a town that's a good deal smaller than this one."])
+	if Plus.on(): l.append(["Not how he remembers", mini(int(G.extra.plus.get("mixed", 0)), Plus.MIXED.size()), Plus.MIXED.size(), "Some of the cases have changed. Close them again.", "Close the cases he remembers. Some of them have changed."])
+	for f: GDScript in Extras.having("left"): l += f.call("left")
 	for q: Array in l: q[1] = clampi(int(q[1]), 0, int(q[2]))
 	return l
 
@@ -97,7 +108,10 @@ static func percent(l: Array) -> int:
 class Page extends Mini:
 	var at_ := 0
 	var list: Array = []
+	var share := 0
+	var more := 0 # how many kinds of thing he's no idea about, past the few that are on the page
 	var back := Callable()
+	const SOON := 6
 
 	func _init(options := {}) -> void:
 		super(options)
@@ -105,17 +119,24 @@ class Page extends Mini:
 
 	func begin() -> void:
 		back = o.get("back", Callable())
-		list = Left.all()
+		var l := Left.all()
+		share = Left.percent(l)
+		var none := l.filter(func(q: Array) -> bool: return q[1] == 0)
+		list = l.filter(func(q: Array) -> bool: return q[1] > 0) + none.slice(0, SOON)
+		more = maxi(0, none.size() - SOON)
 
 	func auto() -> void:
 		end()
 
 	func half() -> int:
-		return ceili(list.size() / 2.0)
+		return maxi(7, ceili(list.size() / 2.0))
+
+	## They get closer together when there are a lot of them.
+	func tall() -> float:
+		return minf(28.0, 364.0 / half())
 
 	func cell(i: int) -> Rect2:
-		var h := minf(25.5, 400.0 / half()) # closer together as there gets to be more to find
-		return Rect2(area.position + Vector2(24 + (i / half()) * 421, 60 + (i % half()) * h), Vector2(411, h - 1.5))
+		return Rect2(area.position + Vector2(24 + (i / half()) * 421, 60 + (i % half()) * tall()), Vector2(411, tall() - 1.5))
 
 	func _input(e: InputEvent) -> void:
 		if ended or get_index() != get_parent().get_child_count() - 1: return
@@ -140,10 +161,10 @@ class Page extends Mini:
 		Sound.play("tick", -14.0)
 
 	func _draw() -> void:
-		var all_ := Left.percent(list)
 		frame("WHAT'S LEFT TO FIND", "%s: close" % Controls.key("back"))
-		var words := "%d%% of everything" % all_
+		var words := "%d%% of everything" % share
 		text(Vector2(area.end.x - 24 - Kit.bold.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, 26).x, area.position.y + 39), words, 26, UI.AMBER, Kit.bold)
+		var px_ := clampi(int(tall()) - 2, 13, 18)
 		for i in list.size():
 			var q: Array = list[i]
 			var r := cell(i)
@@ -152,12 +173,13 @@ class Page extends Mini:
 			if i == at_:
 				draw_rect(r, Color("24352d"))
 				draw_rect(r, UI.GREEN, false, 1.5)
-			text(r.position + Vector2(8, 18), "?  ?  ?" if new else q[0], 18, UI.DIM if new else UI.AMBER if full else UI.TEXT, Kit.bold)
-			var b := Rect2(r.position + Vector2(206, 7), Vector2(118, 10))
+			text(r.position + Vector2(8, tall() / 2 + 5.5), "?  ?  ?" if new else q[0], px_, UI.DIM if new else UI.AMBER if full else UI.TEXT, Kit.bold)
+			var b := Rect2(r.position + Vector2(206, tall() / 2 - 5), Vector2(118, 10))
 			draw_rect(b, Color("2a2e34"))
 			draw_rect(Rect2(b.position, Vector2(b.size.x * q[1] / float(q[2]), b.size.y)), UI.AMBER if full else UI.GREEN)
 			var n := "" if new else "%d of %d" % [q[1], q[2]]
-			text(Vector2(r.end.x - 8 - Kit.ui.get_string_size(n, HORIZONTAL_ALIGNMENT_LEFT, -1, 17).x, r.position.y + 18), n, 17, UI.DIM if not full else UI.AMBER)
+			text(Vector2(r.end.x - 8 - Kit.ui.get_string_size(n, HORIZONTAL_ALIGNMENT_LEFT, -1, px_ - 1).x, r.position.y + tall() / 2 + 5.5), n, px_ - 1, UI.DIM if not full else UI.AMBER)
+		if more > 0: middle(Vector2(area.get_center().x, area.end.y - 90), "And %d more kind%s of thing he hasn't even heard of." % [more, "" if more == 1 else "s"], 17, UI.DIM, Kit.ui)
 		var q: Array = list[at_]
 		var say: String = q[4] if q[1] == 0 else "That's all of them. ALL of them. He'd like somebody to say something." if q[1] >= q[2] else q[3]
 		var px := 23
@@ -185,7 +207,7 @@ static func robot(g: Game) -> void:
 	for q: Array in l:
 		if q[0] in ["Town cases", "Medals", "Hats"] and q[1] != q[2]: push_error("ROBOT FAILED not all of them: %s" % [q])
 	var m := Page.new()
-	m.size = Vector2(1280, 800)
+	m.set_deferred("size", Vector2(1280, 800))
 	for q: Array in l:
 		for words: String in [q[3], q[4]]:
 			if Kit.hand.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x > 820: push_error("ROBOT FAILED too long: " + words)

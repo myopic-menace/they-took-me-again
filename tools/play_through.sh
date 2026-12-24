@@ -28,6 +28,11 @@ parts=(
   "sweep4 --sweep=4/4"
   "first --until=sneak1"
   "opening --opening"
+  "clumsy --clumsy --until=after" # the story and the cases, played by somebody who presses everything in every small game
+  "clumsy1 --clumsy --from=after --cases --half=1"
+  "clumsy2 --clumsy --from=after --cases --half=2"
+  "clumsy3 --clumsy --from=after --cases --half=3"
+  "clumsy4 --clumsy --from=after --cases --half=4"
   "life --from=after --life"
   "tips --from=after --tips"
   "weather --from=after --weather"
@@ -39,6 +44,7 @@ parts=(
   "fifth --from=alarm"
   "claus --claus"
   "second --from=sneak1 --until=card"
+  "goose --until=sneak1 --second=goose" # the second time around, with something different about it
   "fourth --from=arrive --until=alarm"
   "dreams --from=after --dreams"
   "web --from=after --web"

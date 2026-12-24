@@ -1106,9 +1106,10 @@ class Duel extends Mini:
 				draw_rect(pick(i), UI.GREEN if on else UI.LINE, false, 2)
 				text(pick(i).position + Vector2(18, 33), "%s: %d" % [STATS_[i], value(hand[at_], i)], 25, UI.TEXT if on else UI.DIM)
 		else:
-			middle(area.position + Vector2(540, 150), "%s calls" % o.who if call_ >= 0 else "Your call.", 26, UI.DIM)
-			if call_ >= 0: middle(area.position + Vector2(540, 204), STATS_[call_].to_upper() + "!", 48, UI.AMBER, Kit.title)
-			middle(area.position + Vector2(540, 246), "Answer it. Or throw away your worst one." if call_ >= 0 else "Lead with something they can't beat.", 21, UI.DIM)
+			middle(area.position + Vector2(480, 150), "%s calls" % o.who if call_ >= 0 else "Your call.", 26, UI.DIM)
+			if call_ >= 0: middle(area.position + Vector2(480, 204), STATS_[call_].to_upper() + "!", 48, UI.AMBER, Kit.title)
+			middle(area.position + Vector2(480, 246), "Answer it. Or throw away your worst one." if call_ >= 0 else "Lead with something they can't beat.", 21, UI.DIM)
+		if stage_ < 2 and at_ < hand.size(): Mint.card(self, area.position + Vector2(676, 52), 1.2, hand[at_]) # big enough to read
 		for i in hand.size():
 			var on := i == at_ and stage_ < 2
 			Mint.card(self, spot(i).position - Vector2(0, 14 if on else 0), 0.76, hand[i])

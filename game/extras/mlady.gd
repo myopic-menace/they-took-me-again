@@ -13,7 +13,7 @@ const LOOKS := {
 	"Philippa": {"skin": "e6c0a8", "hair": "8a4a3a", "hair_style": "long", "dress": "a88ac8", "pat": 4, "glasses": "3a3a5a", "tall": 0.96},
 	"Ozzie": {"skin": "a87450", "hair": "2a2422", "hair_style": "short", "beard": "tache", "top": "1e1e24", "legs": "1e1e24", "tie": "101014", "tall": 1.04},
 }
-const MEDALS := {"ml_club": ["The Golden Napkin", "I sat with ALL of them. I asked them things. They ANSWERED.", "Have supper with everybody at the Friday club."]}
+const MEDALS := {"ml_club": ["The Golden Napkin", "I sat with ALL of them. I asked them things. They ANSWERED.", "Have supper with everybody at the Friday club."], "ml_table": ["One Table", "Five spoons. One of them's MINE.", "Get everybody from the Friday club round one table."]}
 const LEARN := [
 	["ml_hat", "Lessons: the hat", "The Sheriff wears a hat to WORK. Nobody laughs. I want to know how.", "@Sheriff Buckley"],
 	["ml_talk", "Lessons: small talk", "Mrs. Hendershot can talk for an HOUR. I've timed it from behind the hedge.", "@Mrs. Hendershot"],
@@ -57,7 +57,7 @@ static func met() -> Dictionary:
 	var b := box()
 	if not b.get("met") is Dictionary: b["met"] = {}
 	return b["met"]
-static func medal(id: String) -> bool: return id == "ml_club" and met().size() >= CLUB.size()
+static func medal(id: String) -> bool: return met().size() >= CLUB.size() if id == "ml_club" else id == "ml_table" and box().get("table", false)
 static func by(gentle: float, regular: float) -> float: return ConGames.by(gentle, regular)
 static func steps(st: Story) -> Array: return Mlady.new(st)._steps()
 static func play(which: String, o := {}) -> Mini: return {"card": Card, "tip": Tip, "talk": Talk, "dinner": Dinner}[which].new(o)
@@ -105,12 +105,23 @@ func supper() -> void:
 	var b := box()
 	if not b.get("best") is Dictionary: b["best"] = {}
 	var best: Dictionary = b["best"]
-	var i := await ask(who.map(func(n: String) -> String: return "Sit with %s%s" % [n, "  (%d)" % roundi(float(best.get(n, 0)) * 100) if best.has(n) else ""]) + ["Not tonight"])
-	if i < 0 or i >= who.size(): return
+	var l: Array = who.map(func(n: String) -> String: return "Sit with %s%s%s" % [n, "  (%d)" % roundi(float(best.get(n, 0)) * 100) if best.has(n) else "", "  (there's news)" if met().has(n) and SupperClub.got(n) < 2 else ""])
+	if SupperClub.ready(): l.append("Everybody. One table")
+	var i := await ask(l + ["Not tonight"])
+	if i < 0 or i >= l.size(): return
+	if i == who.size():
+		await SupperClub.table(self)
+		return
 	var w: String = who[i]
-	if not met().has(w) or w == "Joyce": await talk(CLUB[w])
-	var a: float = await g.play(Talk.new({"who": w}))
+	var news := met().has(w)
+	var q := SupperClub.next(w)
+	await talk(q[0])
+	var a: float = await g.play(Talk.new({"who": w, "lines": q[1]}))
 	var c: float = await g.play(Dinner.new({"who": w}))
+	await talk(q[2])
+	if news and SupperClub.got(w) < 2:
+		SupperClub.far()[w] = SupperClub.got(w) + 1
+		if SupperClub.ready(): g.ui.toast("Everybody's told me everything", "They should MEET each other. There's a big table by the pie.", UI.GREEN)
 	var k := snappedf((a + c) / 2.0, 0.01)
 	var was := float(best.get(w, 0.0))
 	best[w] = maxf(was, k)
@@ -452,8 +463,13 @@ class Talk extends Mini:
 
 	func begin() -> void:
 		who = o.get("who", "Joyce")
-		lines = Mlady.FOLK[who].lines.duplicate()
-		if Mlady.met().has(who): lines.shuffle() # he's sat here before
+		lines = o.get("lines", []).duplicate()
+		if lines.is_empty():
+			lines = Mlady.FOLK[who].lines.duplicate()
+			if Mlady.met().has(who): # he's sat here before
+				for q: Array in SupperClub.MORE.get(who, []).slice(0, SupperClub.got(who)): lines += q[1]
+				lines.shuffle()
+				lines = lines.slice(0, 8)
 		_next()
 
 	func _next() -> void:
@@ -513,7 +529,7 @@ class Talk extends Mini:
 			return
 
 	func _draw() -> void:
-		frame("SMALL TALK", "They're telling you something: LISTEN. They've stopped: ASK. They've asked: TELL them, then %s to STOP." % Controls.key("use"))
+		frame(o.get("title", "SMALL TALK"), "They're telling you something: LISTEN. They've stopped: ASK. They've asked: TELL them, then %s to STOP." % Controls.key("use"))
 		var a := area.position
 		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 420)), Color("5a3a38"))
 		for i in 11: draw_rect(Rect2(a + Vector2(8 + i * 80, 58), Vector2(38, 230)), Color("64423e"))
@@ -521,7 +537,15 @@ class Talk extends Mini:
 		var l: Dictionary = G.looks.get(who, Cast.LOOKS.get(who, Mlady.LOOKS.get(who, {})))
 		var lean := sin(t * 2.0) * 2.0
 		ConGames.norb(self, a + Vector2(230, 352 + (3.0 if state == 1 else 0.0)), 1.15)
-		ConGames.body(self, a + Vector2(650, 352 + lean), 1.15, Color(l.get("dress", l.get("top", "8a8a8a"))), Color(l.get("skin", "d8a888")), Color(l.get("hair", "3a3030")), "", -1.0)
+		if o.get("all", false):
+			var i := 0
+			for w: String in Mlady.CLUB: # whoever's talking sits up
+				l = G.looks.get(w, Mlady.LOOKS.get(w, {}))
+				var on: bool = state != 2 and n < lines.size() and lines[n][2] == w
+				ConGames.body(self, a + Vector2(386 + i * 98, 356 - (12.0 if on else 0.0) + sin(t * 2.0 + i) * 2.0), 1.05, Color(l.get("dress", l.get("top", "8a8a8a"))), Color(l.get("skin", "d8a888")), Color(l.get("hair", "3a3030")), "", -1.0)
+				if on: middle(a + Vector2(386 + i * 98, 168), w, 18, UI.AMBER, Kit.bold)
+				i += 1
+		else: ConGames.body(self, a + Vector2(650, 352 + lean), 1.15, Color(l.get("dress", l.get("top", "8a8a8a"))), Color(l.get("skin", "d8a888")), Color(l.get("hair", "3a3030")), "", -1.0)
 		draw_rect(Rect2(a + Vector2(2, 300), Vector2(876, 178)), Color("3a2624")); draw_rect(Rect2(a + Vector2(150, 286), Vector2(580, 24)), Color("d8d0c0"))
 		for z: float in [330.0, 560.0]: draw_circle(a + Vector2(z, 282), 16, Color("f0ece0")); draw_circle(a + Vector2(z, 280), 11, Color("c8783a"))
 		if n < lines.size():
@@ -567,9 +591,10 @@ class Dinner extends Mini:
 
 	func step(dt: float) -> void:
 		if ended or t < 1.0: return
+		if o.get("all", false): who = Mlady.CLUB.keys()[int(t / 9.6) % Mlady.CLUB.size()] # they take turns
 		var f: Dictionary = Mlady.FOLK[who]
 		said_t -= dt
-		var k := Shower.by(0.85, 1.3) * (1.0 + t * 0.009)
+		var k := Shower.by(0.85, 1.3) * (1.0 + t * 0.009) * float(o.get("hard", 1.0))
 		var falls := [f.eyes, f.food, f.hat]
 		var trouble := false
 		for i in 3:
@@ -686,3 +711,11 @@ static func robot(g: Game) -> void:
 	if not medal("ml_club"): push_error("ROBOT FAILED: no napkin")
 	await Mlady.new(g.story).supper()
 	if int(box().get("n", 0)) != 1: push_error("ROBOT FAILED: no supper")
+	for w: String in SupperClub.MORE:
+		for i in 2:
+			for q: Array in SupperClub.MORE[w][i][1]: if q[0] not in [0, 1, 2]: push_error("ROBOT FAILED: %s says something odd" % w)
+			await Mlady.new(g.story).talk(SupperClub.next(w)[0])
+			SupperClub.far()[w] = i + 1
+	await Mlady.new(g.story).supper()
+	await SupperClub.table(Mlady.new(g.story))
+	if not medal("ml_table"): push_error("ROBOT FAILED: no table")

@@ -191,7 +191,7 @@ func steps() -> Array:
 			await say("Norb", "...ANY question?")
 			var i := await g.ask(["\"Who built the MOON?\"", "\"Where do my left socks GO?\"", "\"What happens on TUESDAY?\""])
 			await say("Agent Taupe", ["We kept the receipt. It's in the envelope.", "Oh, we've got a man on that. He's got nine thousand of them. It's in the envelope.", "...Not that one. We all signed a CARD."][i])
-			await say("Norb", "Eleven years. Four thousand posts. And it's in an ENVELOPE.")
+			await say("Norb", "Eleven years. Eleven thousand posts. And it's in an ENVELOPE.")
 			await say("Agent Taupe", "All you've got to do is go home. You like home.")
 			await say("Norb", "...")
 			await say("Norb", "I LOVE home.")
