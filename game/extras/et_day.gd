@@ -233,7 +233,7 @@ class Cones:
 # ================================================================ Loaf at First Sight
 class Bread:
 	const INFO := {"name": "Loaf at First Sight", "sign": "LOAF AT FIRST SIGHT", "wide": 7.4, "px": 0.33, "who": "Otto", "hours": [5, 15, "\"UNTIL IT IS GONE.\""], "stands": [6.6, 4.6, 0],
-		"back": {"name": "The bakery kitchen", "d": 3, "at": 2, "floor": "5a5048", "shut": "\"NO ENTRY. IT IS RISING.\" There's something breathing in there. Slowly. It smells WONDERFUL."},
+		"back": {"d": 3, "at": 2, "name": "The kitchen door", "t": "SHH", "says": ["\"NO ENTRY. IT IS RISING.\" It smells WONDERFUL. I'm not going in. I'm just STANDING here.", "There's something breathing in there. Slowly. That's GERALD."]},
 		"wall": "d8b888", "trim": "6a4428", "floor": "c0a078", "paint": "f0e0c0", "roof": "6a5040", "light": "ffe4b8",
 		"shut": "It's all gone. He bakes it, and we eat it, and he does it AGAIN. Somebody should give that man a statue.", "poor": "It is $%d too little. I am sorry. The flour, it also has a family.",
 		"quiet": "It is resting. So am I.",

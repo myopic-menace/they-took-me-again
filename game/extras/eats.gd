@@ -5,7 +5,7 @@ extends RefCounted
 ## building, the hours, who's in, and paying. Eats.build(p, "po", x, z) puts one up anywhere, with its north west corner there
 ## and its door in the south side. How wide and deep each is: Eats.size("po").
 ##
-## A place's INFO can have "back": somewhere behind it that he never gets into. It stays dark, because he's never seen it.
+## A place's INFO can have "back": somewhere behind it that he never gets into, see closed.gd.
 ##
 ## Extras.box("eats"): met {place: true}, t_<somebody> how far through what they say, next_<place> when there's work again, day,
 ## tips {who: true} (who has told him one of Bunny's passwords), and what each place remembers, with its own letters in front.
@@ -52,15 +52,13 @@ static func build(p: Place, id: String, x: int, z: int) -> void:
 	if i.has("yard"):
 		all()[id].inside(p, x, z)
 		return
-	var mid := x + s.x / 2
 	var back: int = i.get("back", {}).get("d", 0)
-	var wide: int = i.get("front", s.x) # the part he gets into, if the rest is beside it
-	mid = x + wide / 2
-	p.house(h, x, z, s.x, s.y, {"c": i.wall, "p": i.get("brick", 2), "rc": i.get("roof", "4a4448"), "roof": "flat"})
+	var wide: int = i.get("front", s.x) # the part he gets into, if there's more of it to the west
+	x += s.x - wide
+	var mid := x + wide / 2
+	p.house(h, x, z, wide, s.y, {"c": i.wall, "p": i.get("brick", 2), "rc": i.get("roof", "4a4448"), "roof": "flat"})
 	p.room(h, i.name, x, z + back, wide, s.y - back, Color(i.floor), i.get("floor_p", 1), Color(i.paint), i.get("paint_p", 0))
-	if back > 0:
-		p.room(h, i.back.name, x, z, wide, back, Color(i.back.get("floor", "4a4444")), 13, Color(i.back.get("paint", "8a8078")), 0)
-		if i.back.has("shut"): p.door(x + int(i.back.at), z + back, 0, {"id": h + "_back", "name": i.back.name, "c": i.trim, "lock": i.back.shut})
+	if back > 0: Closed.area(p, h, Rect2i(x, z, wide, back), {"door": [x + int(i.back.at), z + back, 0], "id": h + "_back", "c": i.trim}.merged(i.back))
 	p.door(mid, z + s.y, 0, {"id": h + "_door", "name": i.name, "c": i.trim})
 	if i.get("windows", true):
 		p.window(x + 1, z + s.y, 0, maxi(1, wide / 2 - 2))
@@ -106,7 +104,7 @@ static func _see_to(p: Place, id: String, here: Vector3) -> void:
 	var is_open := open(id)
 	var sign := "et_%s_hours" % id
 	if not p.things.has(sign) or p.things[sign].get("open") != is_open:
-		var at: Array = i.get("hang", [i.get("front", size(id).x) / 2 - 0.75, size(id).y + 0.1])
+		var at: Array = i.get("hang", [size(id).x - i.get("front", size(id).x) + i.get("front", size(id).x) / 2 - 0.75, size(id).y + 0.1])
 		p.remove(sign)
 		p.put("sh_hours", c.x + at[0], c.y + at[1], 0, {"open": int(is_open)}, hung(sign, "Opening hours", "%s to %s. %s" % [clock(i.hours[0]), clock(i.hours[1]), i.hours[2]], 0.9))
 		p.things[sign]["open"] = is_open
@@ -198,8 +196,8 @@ static func chatter(s: Story, id: String, name_: String) -> void:
 		sub("tips")[name_] = true
 		await s.g.talk(EtDay.TIPS[name_])
 		G.save()
-		return
-	await s.g.talk(l[(n - 1) % l.size()])
+	elif name_ == "Merle": await EtNight.Bar.tale(s)
+	else: await s.g.talk(l[(n - 1) % l.size()])
 
 
 static func pick(g: Game, said: Array, l: Array, no: String) -> int: return await Shops.pick(g, said, l, no)
