@@ -525,7 +525,7 @@ class Bowl extends Mini:
 				draw_circle(o_ + ball + Vector2.from_angle(t * vel.length() * 0.02 + i * 0.8) * 9, 3.5, Color("2a1040"))
 		text(area.position + Vector2(36, 120), "NORB", 26, UI.GREEN, Kit.bold)
 		text(area.position + Vector2(36, 176), str(mine), 54, UI.TEXT, Kit.pc)
-		text(area.position + Vector2(36, 250), "STEVE", 26, UI.AMBER, Kit.bold)
+		text(area.position + Vector2(36, 250), o.get("who", "STEVE"), 26, UI.AMBER, Kit.bold)
 		text(area.position + Vector2(36, 306), str(his), 54, UI.TEXT, Kit.pc)
 		text(area.position + Vector2(36, 350), "Frame %d of 3" % mini(turn + 1, 3), 21, UI.DIM)
 		if state == 1:

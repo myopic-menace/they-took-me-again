@@ -166,13 +166,17 @@ func _opening() -> void:
 	for id: String in Pace.news():
 		if not Pace.open(id): fail("never told about " + id)
 	var n := 0
-	while not _fresh().is_empty() and n < 500: # and every case turns up, whatever he does first
-		G.cases[_fresh().pick_random()] = -1
-		Pace.look_round(s)
-		n += 1
+	for party in 2: # and every case turns up, whatever he does first
+		while not _fresh().is_empty() and n < 500:
+			G.cases[_fresh().pick_random()] = -1
+			Pace.look_round(s)
+			n += 1
+		if party == 0: # the last one's at The Board. Some of them only come after it
+			if not s._enough(): fail("he never goes to The Board")
+			G.cases["last"] = -1
+			Pace.look_round(s)
 	for c: Dictionary in Cases.LIST:
 		if int(G.cases.get(c.id, 0)) >= 0: fail("never turns up: " + c.id)
-	if not s._enough(): fail("he never goes to The Board")
 	print("%d cases, %d at once at most" % [n + 1, most])
 	print("ROBOT DONE")
 	Game.leave()
