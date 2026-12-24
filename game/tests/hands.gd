@@ -235,6 +235,11 @@ func menus() -> void:
 	G.finds = {"dentures": 1, "tender": 2, "bottlecap": 1}
 	await press(JOY_BUTTON_RIGHT_SHOULDER)
 	check(coat.list()[0] == "tender" and coat.does() == "Eat", "food comes first in his coat")
+	G.fizz = 1.0
+	G.nerve = 1.0
+	await press(JOY_BUTTON_A)
+	check(int(G.finds.tender) == 2 and coat.said != "", "it isn't wasted when he's full")
+	G.fizz = 0.4
 	await press(JOY_BUTTON_A)
 	check(int(G.finds.tender) == 1 and coat.said != "", "A eats it")
 	await press(JOY_BUTTON_DPAD_RIGHT)

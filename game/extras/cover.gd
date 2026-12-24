@@ -576,7 +576,7 @@ class Bland extends Mini:
 		var m := p + Vector2(0, 74)
 		draw_circle(m, 20 + 22 * wide, Color("5a1a20")); draw_circle(m + Vector2(0, 8 + 6 * wide), 11 + 8 * wide, Color("d86a6a"))
 		if gulp <= 0.25 and not ended: # it's on its way
-			var at := (p + Vector2(0, -190)).lerp(m, smoothstep(0.0, 1.0, y))
+			var at := (p + Vector2(0, -138)).lerp(m, smoothstep(0.0, 1.0, y))
 			var px := int(lerpf(24, 40, y))
 			var w := Kit.bold.get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x + 32
 			draw_rect(Rect2(at - Vector2(w / 2, px * 0.8), Vector2(w, px * 1.4)), Color("ffe05a") if good else Color("d8d0bc")); draw_rect(Rect2(at - Vector2(w / 2, px * 0.8), Vector2(w, px * 1.4)), Color("3a2a10"), false, 3)

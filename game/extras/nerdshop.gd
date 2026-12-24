@@ -652,7 +652,7 @@ class Boxes extends Mini:
 		get_viewport().set_input_as_handled()
 
 	func _draw() -> void:
-		frame("BIG HEADS: %d of 12" % mini(12, NerdShop.heads()), "[%s] lift it. [%s] shake it. %s: buy it, $5. %s: that's all" % [Controls.key("prev"), Controls.key("next"), Controls.key("use"), Controls.key("back")])
+		frame("BIG HEADS: %d of 12" % mini(12, NerdShop.heads()), "[%s]: lift it. [%s]: shake it. %s: buy it, $5. %s: that's all" % [Controls.key("prev"), Controls.key("next"), Controls.key("use"), Controls.key("back")])
 		var a := area.position
 		draw_rect(Rect2(a + Vector2(18, 206), Vector2(548, 12)), Color("7a5638"))
 		for i in 5:

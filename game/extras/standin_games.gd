@@ -960,6 +960,7 @@ class Lost extends Shift:
 			var tall := 24 + (4 if has("fib") else 3) * 44
 			c.draw_rect(Rect2(10, 12, 236, tall), Color("f6f0dc"))
 			c.draw_colored_polygon(PackedVector2Array([Vector2(112, 11 + tall), Vector2(136, 11 + tall), Vector2(126, 28 + tall)]), Color("f6f0dc"))
+			for i in range(1, mini(said_so_far() + 1, clues.size())): c.draw_line(Vector2(22, 19 + i * 44), Vector2(234, 19 + i * 44), Color("2a2420", 0.25), 1.0) # where one ends and the next begins
 			for i in said_so_far(): c.draw_multiline_string(Kit.ui, Vector2(22, 38 + i * 44), clues[i][0], HORIZONTAL_ALIGNMENT_LEFT, 216, 19, 2, Color("2a2420"))
 			if said_so_far() < clues.size(): c.draw_string(Kit.ui, Vector2(22, 38 + said_so_far() * 44), "Um...", HORIZONTAL_ALIGNMENT_LEFT, -1, 19, Color("6a6058"))
 		for i in N:

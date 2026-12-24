@@ -337,6 +337,10 @@ func shift_steps() -> Array:
 		"cast": func() -> void: _pots(13),
 		"run": func() -> void: _long(),
 		"on": _pot_uses(),
+		"leave": ["That's enough coffee", func() -> void: # he can walk out of it: nothing's lost, and nothing's paid
+			if night: night.stop()
+			night = null
+			s.done("nd_done")],
 		"after": func() -> void:
 			if g.ui.black.color.a < 0.9: await g.ui.fade(1.0, 0.6)
 			for i in 13: g.place.remove("dc_pot%d" % i)
@@ -1309,9 +1313,12 @@ class Hud extends Control:
 	func _init() -> void:
 		set_anchors_preset(Control.PRESET_FULL_RECT)
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_to_group("corner")
 
 	func _process(_dt: float) -> void:
 		if not Game.me.playing: n.stop() # he's gone back to the title
+
+	func low() -> float: return 0.0 if n == null or n.over else 100.0 if n.cap == 0 else 148.0 + (n.perks.size() + int(n.broom > 0.0)) * 30.0
 
 	func _draw() -> void:
 		if n == null or n.over or n.g.busy > 0 and n.g.ui.black.color.a > 0.5: return
