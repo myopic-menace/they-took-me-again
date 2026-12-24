@@ -92,6 +92,8 @@ func _notification(what: int) -> void:
 
 ## The batteries went, or the cable came out.
 func _pad(_which: int, there: bool) -> void:
+	if not there:
+		for a in InputMap.get_actions(): if Input.is_action_pressed(a): Input.action_release(a) # whatever was held when it went
 	if not there and Controls.pad and not robot and (playing or stopper.is_valid()) and not get_tree().paused:
 		pause("Your controller's gone quiet. Plug it back in, or use the keyboard.")
 

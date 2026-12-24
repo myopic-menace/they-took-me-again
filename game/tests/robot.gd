@@ -436,6 +436,11 @@ func _monkey(which: int) -> void:
 			var a: String = rest.pick_random()
 			_press(a, true)
 			_press.call_deferred(a, false)
+		if n % 1500 == 1499: # it pulls the cable out, or walks across another window
+			Controls.pad = true
+			if n % 3000 == 1499: Input.joy_connection_changed.emit(0, false)
+			else: g._notification(NOTIFICATION_APPLICATION_FOCUS_OUT)
+			if g.playing and not get_tree().paused: fail("the controller went, and it carried on, in %s" % G.place)
 		still = still + 1 if g.busy > 0 and top == null and not g.ui.talk.visible and not get_tree().paused else 0
 		if still > 30 * 45:
 			fail("the cat's stuck in %s, busy %d, after %d s" % [G.place, g.busy, n / 30])
