@@ -1,0 +1,75 @@
+extends Node
+## Pictures of the hobbies' small games. res://tests/hobbies.tscn -- --window --out=/tmp/hob --only=slice,duel
+func _ready() -> void:
+	Controls.set_up()
+	var g := Game.new()
+	add_child(g)
+	g.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	await get_tree().process_frame
+	if g._title: g._title.queue_free()
+	g.playing = false
+	G.wipe()
+	G.step_id = "after"
+	G.chapter = 7
+	G.flags["files"] = true
+	Blade.box().merge({"got": true, "done": 1})
+	for i in 36: if i % 4 != 2: Mint.sub("cards")[str(i + 1)] = 1 + int(i % 5 == 0)
+	Mint.sub("packs")["0"] = true
+	Mint.box()["vex"] = 1
+	for q: Array in Mint.FIGS.slice(1, 7): Mint.sub("figs")[q[0]] = true
+	var out := "/tmp/hob"
+	var only: Array = []
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--only="): only = Array(a.get_slice("=", 1).split(","))
+		if a.begins_with("--out="): out = a.get_slice("=", 1)
+	await g.go("pudding", "porch", 45.0, true)
+	G.looks["pick"] = "bl_headband"
+	G.owned = ["bl_headband"]
+	var top := CanvasLayer.new()
+	top.layer = 50
+	add_child(top)
+	var ui := Control.new()
+	top.add_child(ui)
+	ui.size = Vector2(1280, 800)
+	for w: String in only if not only.is_empty() else ["slice", "odd", "still", "duel", "now", "won", "never", "forms", "gerald2"]:
+		if w.begins_with("at_"): # at_pudding_4_21_14: the place itself, at an hour, with everything of ours in it
+			var q := w.split("_")
+			ui.visible = false
+			await g.go(q[1], Vector3(q[2].to_float(), 0, q[3].to_float()), 45.0, true)
+			g.playing = true
+			g.set_hour(q[4].to_float() if q.size() > 4 else 14.0, true)
+			g.ui.fade(0.0, 0.0)
+			if q.size() > 5: g.stage.want_zoom = q[5].to_float()
+			for k in 40: await get_tree().process_frame
+			await RenderingServer.frame_post_draw
+			get_viewport().get_texture().get_image().save_png("%s-%s.png" % [out, w])
+			g.playing = false
+			ui.visible = true
+			continue
+		var m: Mini = Mint.Open.new({"cards": [6, 36, 23], "new": [true, true, false]}) if w == "open" else Mint.Binder.new() if w == "binder" else Mint.Loupe.new({"card": 34, "real": false}) if w == "loupe" else Mint.Duel.new({"who": "Wanda", "likes": 1, "strong": 1}) if w.begins_with("who") else Blade.play({"odd": "slice2", "duel": "draw2", "now": "draw", "won": "practice", "never": "gerald3"}.get(w, w))
+		ui.add_child(m)
+		m.size = Vector2(1280, 800)
+		await get_tree().process_frame
+		m.t = 2.0
+		match w:
+			"open": m.shown = 3; m.clock = 2.0
+			"binder": m.at_ = 19
+			"loupe": m.lens = Vector2(180, 455)
+			"who1": m.at_ = 2
+			"who2": m._put(m.hand[1] if m.call_ >= 0 else [m.hand[1], 0])
+			"slice":
+				m.clock = 1.2; m.list[1].at = 1.25; m.list[0].at = 0.75; m.list[0].state = 1; m.row = 4; m.cut = 5; m.said = "LUNCH."; m.said_t = 9.0
+				for h in [-1, 1]: m.bits.append({"p": Vector2(640 + h * 90, 320), "v": Vector2.ZERO, "r": h * 0.4, "w": 0.0, "half": h, "kind": "orange", "ang": 0.4})
+			"odd": m.clock = m.list[4].at - 0.3; m.arm = 0.0
+			"still": m.lean = 0.3; m.push = 1.0; m.noise = 3; m.next = 9.0; m.stood = 11.0
+			"duel": m.clock = 1.0; m.fake = "TOMATO."; m.fake_t = 9.0
+			"now": m.state = 1; m.at = 0.0
+			"won": m.n = 3; m.state = 2; m.ok = true; m.split = 0.5; m.said = "0.31 SECONDS."
+			"never": m.clock = 9.0; m.fakes = [99.0, 100.0]; m.fake = "NORBERT?"; m.fake_t = 9.0
+			"forms": m.clock = m.beat() * 1.2
+			"gerald2": m.showing = false; m.clock = 1.0; m.at = 2; m.pose = 0; m.hold = 9.0; m.said = "Man Hears His Name"; m.lives = 2
+		for k in 6: await get_tree().process_frame
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_png("%s-%s.png" % [out, w])
+		m.queue_free()
+	Game.leave()
