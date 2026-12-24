@@ -25,6 +25,7 @@ is made by code in this repository; there are no image files.
 | `game/ways.gd` | How each kind of Norb closes a case his own way, and what only he'd notice |
 | `game/daily.gd` | The Conspiracy A Day calendar: one small case for every real day, dealt from the date |
 | `game/extras/endless.gd` | The Long Sit: how many days he can go without leaving the house |
+| `game/extras/endless_more.gd` | House rules for The Long Sit, and the small things he has to decide in it |
 | `game/extras/badges.gd` | Merit badges, for doing a mission well when it is played again |
 | `game/extras/left.gd` | What is left to find, in the pause menu |
 | `game/extras/plus.gd` | Again, From The Top: the story a second time, with cases that have changed |
