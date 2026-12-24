@@ -186,7 +186,7 @@ func title() -> void:
 	rows.append(["The Claus File: a Christmas special", _claus, 0, "One snowy night, and a file on Santa. A whole story by itself, about twenty minutes. It has its own save, and spoils nothing."])
 	rows.append(["The Long Morning: stay awake till breakfast", _decaf, 0, "Survival. It's 4 AM, the whole town's asleep on its feet, and all you've got is hot coffee. Three difficulties and a best score. It has its own save."])
 	rows += Extras.rows(self)
-	rows.append(["Settings", func() -> void: settings(), 0, "Sound, how fast people talk, the picture, the buttons, and going easier."])
+	rows.append(["Settings", func() -> void: settings(), 0, "Sound, how fast people talk, the picture, the buttons, and how hard it is."])
 	rows.append(["Quit", func() -> void: leave(), 0, "The game saves by itself."])
 	_title = TitlePage.new({"rows": rows, "left": true, "shade": 0.0})
 	ui.over.add_child(_title)
