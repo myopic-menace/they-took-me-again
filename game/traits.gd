@@ -12,7 +12,7 @@ const LIST := [
 	["beige", "Forgettable", 4, "His own yearbook has a question mark.", "Guards don't see him from as far."],
 	["stomach", "Iron Stomach", 2, "It's not \"expired\". It's \"experienced\".", "Food does twice the good."],
 	["breather", "Loud Breather", -3, "You can hear him from the porch. NEXT door's porch.", "Guards notice him from further off."],
-	["flat", "Flat Feet", -3, "They go \"pap\". Pap. Pap. Pap.", "Runs slower."],
+	["flat", "Flat Feet", -3, "They go \"pap\". Pap. Pap. Pap.", "Runs slower, and not as far."],
 	["thirsty", "Always Thirsty", -2, "Water's for fish. Fish that've given UP.", "Fizz runs out faster."],
 	["shy", "Easily Peopled", -2, "A man said \"morning\" to him. It took all day.", "People tire him out faster."],
 	["fussy", "Fussy Eater", -2, "Tenders. Plain. Not touching.", "Food does half the good."],
@@ -25,7 +25,7 @@ const JOBS := ["Independent Researcher", "Between Things (11 years)", "Forum Mod
 const SKILLS := [
 	["explain", "Explaining", "People drop off sooner.", ["I've found a new way to say \"actually\".", "I can do footnotes now. OUT LOUD.", "That one snored before I'd BEGUN."]],
 	["sneak", "Sneaking", "He's quicker on tiptoe.", ["My knees only click on the way DOWN now.", "I'm like a shadow. A wide one.", "I snuck up on MYSELF."]],
-	["cardio", "Cardio", "Running uses less fizz.", ["I ran. On PURPOSE. Don't tell Mother.", "My lungs sent a complaint. In WRITING.", "I've got a second wind. I never used the first."]],
+	["cardio", "Cardio", "Running uses less fizz, and he can keep it up for longer.", ["I ran. On PURPOSE. Don't tell Mother.", "My lungs sent a complaint. In WRITING.", "I've got a second wind. I never used the first."]],
 	["rummage", "Rummaging", "There's more in the drawers.", ["I know what's in it by the SQUEAK.", "Every sock tells a story. Usually the same one.", "I've got the fingers of a much worse person."]],
 	["talk", "Small Talk", "People wear him out less.", ["I said \"how are you\". And then I WAITED.", "I made it all the way to the weather.", "Somebody laughed. I'd made a joke. It was on PURPOSE."]],
 	["snack", "Snacking", "Food does more good.", ["I can taste the YEAR.", "I've started bringing my own NAPKIN. It's got my initials on.", "I've stopped chewing the easy ones."]],
@@ -119,7 +119,7 @@ class Form extends Mini:
 	var got: Array = []
 	var job := 0
 	var _sure := false
-	var said := "Good points have to be paid for. In issues."
+	var said := "You only fill this in once. Good points are paid for in issues."
 
 	func begin() -> void:
 		job = randi() % JOBS.size()

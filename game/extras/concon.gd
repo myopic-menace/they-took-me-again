@@ -153,7 +153,7 @@ func event(id: String, o := {}) -> float:
 	var b: Dictionary = box().get_or_add("best", {})
 	var was := ribbon(best(id))
 	if k > best(id): b[id] = snappedf(k, 0.001)
-	if ribbon(k) > was: g.ui.toast("Ribbon: " + ["", "YOU CAME", "NOT BAD", "BEST IN SHOW"][ribbon(k)], [ "", ["It's green. Everybody gets a green one. Mine's GREENER.", "Green again. They're going to think it's my COLOR."].pick_random(), ["It's red. It's a real ribbon. It's got a SAFETY PIN.", "Red. That's the color of WARNINGS. They're warning the others.", "It's red, and it's only a bit chewed."].pick_random(), BLUES[(ConGames.LIST.filter(func(q: Array) -> bool: return ribbon(best(q[0])) == 3).size() + 6) % 7] if ribbon(k) == 3 else ""][ribbon(k)], UI.AMBER)
+	if ribbon(k) > was: g.ui.toast("Ribbon: " + ["", "YOU CAME", "NOT BAD", "BEST IN SHOW"][ribbon(k)], [ "", Fresh.of(["It's green. Everybody gets a green one. Mine's GREENER.", "Green again. They're going to think it's my COLOR."]), Fresh.of(["It's red. It's a real ribbon. It's got a SAFETY PIN.", "Red. That's the color of WARNINGS. They're warning the others.", "It's red, and it's only a bit chewed."]), BLUES[(ConGames.LIST.filter(func(q: Array) -> bool: return ribbon(best(q[0])) == 3).size() + 6) % 7] if ribbon(k) == 3 else ""][ribbon(k)], UI.AMBER)
 	return k
 
 
@@ -641,6 +641,6 @@ class Board extends Mini:
 			for x: float in [-6.0, 6.0]: draw_rect(Rect2(r.position + Vector2(30 + x - 4, 24), Vector2(8, 20)), c)
 			draw_circle(r.position + Vector2(30, 20), 14, c)
 			if k > 0.0: draw_circle(r.position + Vector2(30, 20), 7, Color("f0ece0"))
-			text(r.position + Vector2(64, 31), q[1], 24, UI.TEXT, Kit.bold)
-			text(r.position + Vector2(270, 31), q[2], 20, UI.DIM)
+			text(r.position + Vector2(64, 31), q[1], fit(Kit.bold, q[1], 24, 196), UI.TEXT, Kit.bold)
+			text(r.position + Vector2(270, 31), q[2], fit(Kit.ui, q[2], 20, 450), UI.DIM)
 			if k > 0.0: text(r.position + Vector2(730, 31), "best %d" % roundi(k * 100), 20, UI.AMBER)

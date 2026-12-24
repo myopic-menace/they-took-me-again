@@ -232,7 +232,7 @@ static func live(g: Game, who: String, c: Dictionary, dt: float) -> void:
 			if c.t <= 0.0 and far < 8.0 and g.busy == 0:
 				c.t = randf_range(9.0, 16.0)
 				Sound.play("meow", -9.0 - far, 0.85)
-				g.bark(YELLS.pick_random(), n)
+				g.bark(Fresh.of(YELLS), n)
 		"magnus":
 			if c.t <= 0.0:
 				c.mode = "spin"

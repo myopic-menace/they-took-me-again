@@ -178,8 +178,9 @@ class Page extends Mini:
 		var ink := Color("241f1a")
 		draw_line(at, at + Vector2(w, 0), ink, 2)
 		draw_string(Kit.post_bold, at + Vector2(0, 24), head, HORIZONTAL_ALIGNMENT_LEFT, w, 21, ink)
-		draw_multiline_string(Kit.post, at + Vector2(0, 49), words, HORIZONTAL_ALIGNMENT_LEFT, w, 20, tall, ink)
-		return at.y + 49 + Kit.post.get_multiline_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, w, 20, tall).y
+		var px := fit(Kit.post, words, 20, w, Kit.post.get_height(20) / Kit.large * tall)
+		draw_multiline_string(Kit.post, at + Vector2(0, 49), words, HORIZONTAL_ALIGNMENT_LEFT, w, px, tall, ink)
+		return at.y + 49 + Kit.post.get_multiline_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, w, px, tall).y
 
 	## Before he's got a camera, he sends them these.
 	func crayon(r: Rect2, which: int) -> void:
@@ -271,8 +272,9 @@ class Page extends Mini:
 		draw_string(Kit.post_italic, Vector2(ph.position.x, ph.end.y + 20), Post.CAPTIONS[at_ * 5 % Post.CAPTIONS.size()] if pic else ["An artist's impression. The artist is 34.", "He didn't have a photo. He had crayons.", "Not to scale. We hope."][at_ % 3], HORIZONTAL_ALIGNMENT_LEFT, 400, 19, ink)
 		if pic: draw_string(Kit.post, Vector2(ph.position.x, ph.end.y + 40), "Photo: a reader. Thumb: the same reader.", HORIZONTAL_ALIGNMENT_LEFT, 400, 16, Color(ink, 0.7))
 		var x := p + Vector2(403, y)
-		draw_multiline_string(Kit.post, x + Vector2(0, 20), it[2], HORIZONTAL_ALIGNMENT_LEFT, 421, 26, 9, ink)
-		var down := x.y + 20 + Kit.post.get_multiline_string_size(it[2], HORIZONTAL_ALIGNMENT_LEFT, 421, 26, 9).y
+		var body := fit(Kit.post, it[2], 26, 421, 230)
+		draw_multiline_string(Kit.post, x + Vector2(0, 20), it[2], HORIZONTAL_ALIGNMENT_LEFT, 421, body, 9, ink)
+		var down := x.y + 20 + Kit.post.get_multiline_string_size(it[2], HORIZONTAL_ALIGNMENT_LEFT, 421, body, 9).y
 		down = block(Vector2(x.x, maxf(down, x.y + 236)), 421, "SHERIFF'S LOG", Post.LOG[(at_ * 3 + 5) % Post.LOG.size()], 2)
 		var low := r.end.y - 108
 		var third := (w - 40) / 3

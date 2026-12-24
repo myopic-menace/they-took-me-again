@@ -95,14 +95,17 @@ func _ready() -> void:
 	await tracks()
 	await clued()
 	parts()
+	await bound()
 	await hinted()
 	await moods()
 	await small_games()
 	await holding()
+	await winded()
 	await sneaking()
 	await photos()
 	await bus()
 	await bars()
+	await locks()
 	await saving()
 	await several()
 	await game_night()
@@ -287,7 +290,7 @@ func menus() -> void:
 		for k in 8:
 			if row[0].call() != said: await press(JOY_BUTTON_DPAD_RIGHT)
 		check(row[0].call() == said, "and right puts it back")
-	page().at_ = 1
+	page().at_ = page().rows.find_custom(func(row: Array) -> bool: return row[0] is Callable and str(row[0].call()).begins_with("Music"))
 	Settings.music = 1.0
 	stick(Vector2(-1, 0))
 	await frames(70)
@@ -500,6 +503,58 @@ func parts() -> void:
 	f.queue_free()
 
 
+## The map, The Files and the arrow all say the same place, and the d-pad goes where it's pushed.
+func bound() -> void:
+	await jump("after")
+	G.flags["after_in"] = true
+	G.flags["files"] = true
+	for c: Dictionary in Cases.LIST: G.cases[c.id] = 0
+	for p: Array in Atlas.WORLD: G.flags["been_" + p[0]] = true
+	await read_on()
+	await g.go("pudding", "busstop")
+	g.ui.fade(0.0, 0.0)
+	await frames(5)
+	var m := Atlas.new()
+	g.ui.over.add_child(m)
+	var got := [m.at_]
+	for i in Atlas.WORLD.size():
+		for j: int in got.duplicate():
+			m.at_ = j
+			for d: Vector2 in [Vector2.UP, Vector2.DOWN, Vector2.LEFT, Vector2.RIGHT]:
+				var to := m.go(d)
+				if to not in got: got.append(to)
+	check(got.size() == Atlas.WORLD.size(), "the d-pad gets to every place on the map: %d of %d" % [got.size(), Atlas.WORLD.size()])
+	m.free()
+	var far := ""
+	var near := ""
+	for c: Dictionary in Cases.LIST:
+		if not Cases.is_open(c.id): continue
+		if Track.where(c.id) == "lake" and far == "": far = c.id
+		if Track.where(c.id) == "pudding" and near == "": near = c.id
+	check(far != "" and near != "", "there's a case at the lake, and one in town")
+	Track.pick(far)
+	m = Atlas.new()
+	g.ui.over.add_child(m)
+	check(Atlas.WORLD[m.at_][0] == "lake" and m._aim() == g.story.case_id() and Track.bound() == "lake", "the map opens on where he's going")
+	check(near in Atlas.here_too() and far not in Atlas.here_too(), "and has a dot for what else is here")
+	m.free()
+	g.errand = ["farm", "townsign", "there"]
+	m = Atlas.new()
+	g.ui.over.add_child(m)
+	check(Track.bound() == "farm" and Atlas.WORLD[m.at_][0] == "farm" and m._aim() == "farmsign", "or on what he's asked the way to: " + m._aim())
+	m.free()
+	var f := Cases.Files.new()
+	g.ui.over.add_child(f)
+	f.at_ = f.ids().find(far)
+	check("back to" in f.does(far), "The Files say how to drop that")
+	f.choose()
+	check(g.errand.is_empty() and G.follow == far, "and it's back to the case he had")
+	check("Tracking" in f.does(far) and Controls.key("use") in f.does(far), "and how to stop: " + f.does(far))
+	f.choose()
+	check(G.follow == "", "which stops")
+	f.free()
+
+
 ## The buttons along the bottom: there while they're new, gone once he knows them, and back when he stands about.
 func hinted() -> void:
 	await jump("sheriff")
@@ -674,7 +729,7 @@ func paintings() -> void:
 		check(ResourceLoader.exists("res://art/%s.webp" % id), "the picture of " + id)
 		check(q[6] != "", "his words about " + id)
 		check(Prints.rough(id) != "", "where to look for " + id)
-		check(Atlas.WORLD.any(func(p: Array) -> bool: return p[0] == q[1]), "he can go back for " + id)
+		check(Atlas.WORLD.any(func(p: Array) -> bool: return p[0] == q[1]) or PutUp.BEHIND.has(q[1]), "he can go back for " + id)
 	var home := Prints.LIST.keys().filter(func(id: String) -> bool: return Prints.LIST[id][1] == "basement" or Prints.rough(id).begins_with("Upstairs"))
 	check(home.size() <= 3, "no more than three things to read at home, and there are %d" % home.size())
 	for who: String in Art.FACES:
@@ -886,6 +941,93 @@ func helped(run: Callable) -> void:
 
 
 ## Holding a direction, holding the button, and the ways out, in games that each had their own idea of it.
+## Running, and getting tired of it. He's on the spot: put back every step, so there's nothing to run into.
+func winded() -> void:
+	await jump("after")
+	G.flags["files"] = true
+	await g.go("pudding", "porch")
+	await read_on()
+	var was := Settings.level
+	var at := g.place.nearest_free(Vector3(40.0, 0, 37.2))
+	var run := func(secs: float) -> Dictionary: # the slowest he went once he'd got going, and when he'd had enough
+		var r := {"slow": 9.0, "spent": -1.0, "again": -1.0}
+		var quiet := 0 # since somebody last wanted a word
+		var ran := 0
+		stick(Vector2(1, 0))
+		Input.action_press("g_run")
+		for i in int(secs * 60.0):
+			g.norb.position = at
+			await frames(1)
+			if g.busy:
+				if i % 10 == 0: await press(JOY_BUTTON_A)
+				stick(Vector2(1, 0))
+				quiet = 0
+				if r.spent < 0.0: # he's had a rest: from the beginning, then
+					ran = 0
+					Wind.reset()
+				continue
+			quiet += 1
+			ran += 1
+			if quiet > 30: r.slow = minf(r.slow, g.norb.speed)
+			if Wind.spent and r.spent < 0.0: r.spent = ran / 60.0
+			if not Wind.spent and r.spent >= 0.0 and r.again < 0.0: r.again = ran / 60.0
+		Input.action_release("g_run")
+		stick(Vector2.ZERO)
+		await frames(20)
+		return r
+	var undisturbed := func() -> void: # somebody always wants a word
+		for i in 6:
+			await read_on()
+			if page() == null and g.busy == 0: return
+			await press(JOY_BUTTON_B if i % 2 else JOY_BUTTON_A)
+			await frames(20)
+	for k in 4:
+		Settings.level = k
+		G.fizz = 1.0
+		await undisturbed.call()
+		Wind.reset()
+		var r: Dictionary = await run.call(60.0)
+		check(r.spent > 7.0 and r.spent < 18.0, "level %d: he's out of breath after %.1f s of running" % [k, r.spent])
+		check(r.again > 0.0 and r.again - r.spent < 7.0, "level %d: and even walking on, he can run again %.1f s later" % [k, r.again - r.spent])
+		check(r.slow > 2.4, "level %d: he's never slower than a walk, %.2f" % [k, r.slow])
+		Wind.left = 0.0
+		Wind.spent = true
+		await frames(60 * 4)
+		check(not Wind.spent and Wind.left > 0.6, "level %d: a short stop gets it back" % k)
+		check(not g.norb.puffed, "level %d: and he stands up straight" % k)
+		for what: String in ["tick", "trouble", "alarm"]: # whatever's after him, or has a clock on it
+			Wind.left = 0.0
+			Wind.spent = true
+			if what == "tick": g.story.now["tick"] = func(_dt: float) -> void: pass
+			if what == "trouble": Trouble.ev = {"kind": "none", "g": g, "at": g.place, "t": 0.0, "limit": 999.0, "nodes": [], "say": 0.0, "won": false, "q": []}
+			var going := 9.0
+			var quiet := 0
+			stick(Vector2(1, 0))
+			Input.action_press("g_run")
+			for i in 60 * 20:
+				if what == "alarm": g.alarm = 0.3
+				g.norb.position = at
+				await frames(1)
+				if g.busy:
+					if i % 10 == 0: await press(JOY_BUTTON_A)
+					stick(Vector2(1, 0))
+					quiet = 0
+				else: quiet += 1
+				if quiet > 60: going = minf(going, g.norb.speed)
+			Input.action_release("g_run")
+			stick(Vector2.ZERO)
+			g.story.now.erase("tick")
+			Trouble.ev = {}
+			g.alarm = 0.0
+			check(going > 4.2, "level %d: with %s going on he doesn't tire, %.2f" % [k, what, going])
+			await frames(4)
+			await undisturbed.call()
+	Settings.level = was
+	Wind.reset()
+	G.save()
+	check(not FileAccess.get_file_as_string(G.PATH).contains("wind"), "breath isn't in the save")
+
+
 func holding() -> void:
 	var score := [-1.0]
 	var run := func(m: Mini) -> void:
@@ -1009,6 +1151,40 @@ func bars() -> void:
 	await g.go("pudding", Vector3(85.0, 0, 29.0))
 	var way: PackedVector3Array = g.place.path(g.norb.position, g.place.spots.copshop)
 	check(g.norb.position.z > 31.0 and way[-1].distance_to(g.place.spots.copshop) < 1.0, "and nobody comes back inside them")
+	g.give("cellkey", true)
+	g.free_at = -1000
+	await g.story.use("celldoor")
+	way = g.place.path(g.norb.position, Vector3(85.0, 0, 29.0))
+	check(way[-1].distance_to(Vector3(85.0, 0, 29.0)) < 1.0, "with the key, he can get in")
+	await g.go("pudding", Vector3(85.0, 0, 29.0))
+	way = g.place.path(g.norb.position, g.place.spots.copshop)
+	check(g.norb.position.z < 31.0 and way[-1].distance_to(g.place.spots.copshop) < 1.0, "and come back in there, and walk out")
+
+
+## Every lock there is, tried from the outside, with him in there, and at the hours it's open.
+func locks() -> void:
+	await jump("after")
+	for id: String in Keys.LOCKS:
+		var q: Dictionary = Keys.LOCKS[id]
+		if not q.has("hours"): continue
+		G.items.erase(q.key)
+		Extras.box("keys").clear()
+		var mid := Vector3((q["in"] as Rect2).get_center().x, 0, (q["in"] as Rect2).get_center().y)
+		var shut := func() -> bool: return g.place.doors.any(func(d: Dictionary) -> bool: return d.id == id and d.lock != "")
+		g.set_hour(float(q.hours[0]) - 0.5, true)
+		await g.go(q.place, mid)
+		g.set_hour(float(q.hours[0]) + 0.5, true)
+		await frames(90)
+		check(not shut.call(), "%s doesn't shut with him in there" % id)
+		await g.go(q.place, mid) # a save in there, at an hour when it's shut
+		await frames(90)
+		check(not shut.call(), "nor when he comes back in there")
+		g.norb.position = g.place.nearest_free(g.place.things[q.at[0]].at)
+		await frames(90)
+		check(shut.call() and Keys.closed(id), "but it does once he's gone")
+		g.set_hour(float(q.hours[1]) + 0.5, true)
+		await frames(90)
+		check(not shut.call() and not Keys.closed(id), "and opens again in time")
 
 
 ## The bus says which stop he wants, and starts there.
@@ -1023,7 +1199,7 @@ func bus() -> void:
 			await press(JOY_BUTTON_A)
 			await frames(4)
 		var there: String = g.ui._options[g.ui._choice] if g.ui._asking else ""
-		check(there.begins_with(q[1]) and "tracking" in there, "the bus points out the stop for %s: %s" % [G.follow, there])
+		check(there.begins_with(q[1]) and "headed" in there, "the bus points out the stop for %s: %s" % [G.follow, there])
 		g.ui._pick(g.ui._options.size() - 1)
 		await frames(10)
 	Track.pick(Track.STORY)

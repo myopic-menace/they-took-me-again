@@ -3,13 +3,14 @@
 # on top of each other or hard to read, which numbers can't be right, and which pages have no way back.
 # tools/check_text.sh "name --from=after --cases" ... plays only those parts of tools/play_through.sh.
 # Cards and people are dealt afresh each time, so run it more than once. DEAL=1 always deals the same.
+# LARGE=1 plays with large text, and says as well what comes out of its box.
 # What it finds is in build/text.txt, and it fails if there's anything there that isn't in tools/text_is_fine.txt.
 set -uo pipefail
 cd "$(dirname "$0")/.."
 mkdir -p build
 COPY=$(mktemp -d)
 cp -r game "$COPY/game"
-python3 - "$COPY/game" "${DEAL:-}" <<'PY' || exit 1
+python3 - "$COPY/game" "${DEAL:-}" "${LARGE:-}" <<'PY' || exit 1
 import glob, re, sys
 root = sys.argv[1]
 for f in glob.glob(root + "/*.gd") + glob.glob(root + "/extras/*.gd"):
@@ -21,7 +22,7 @@ for f in glob.glob(root + "/*.gd") + glob.glob(root + "/extras/*.gd"):
     if f.endswith("/mini.gd"):
         s = s.replace("	_clicks()\n	queue_redraw()\n", "	_clicks()\n	queue_redraw()\n	if t > 0.1 and Engine.get_process_frames() % 4 == 0: Ink.look(self, Ink.name_of(self))\n", 1)
     if f.endswith("/game.gd"):
-        s = s.replace("func _ready() -> void:\n", "func _ready() -> void:\n	get_window().size = Vector2i(1280, 800)\n" + ("	seed(%d)\n" % int(sys.argv[2]) if sys.argv[2] else ""), 1)
+        s = s.replace("func _ready() -> void:\n", "func _ready() -> void:\n	get_window().size = Vector2i(1280, 800)\n" + ("	seed(%d)\n" % int(sys.argv[2]) if sys.argv[2] else "") + ("	Settings.large = true\n	Settings.apply()\n" if sys.argv[3] else ""), 1)
         s = s.replace("		else: m.robot = true\n", "		elif is_page(m): Ink.way_back(m)\n		else: m.robot = true\n", 1)
         s = s.replace('		await _robot.seen("say")\n', '		await _robot.seen("say")\n		Ink.look(ui.talk, "talk")\n', 1)
         s = s.replace('		await _robot.seen("ask")\n', '		await _robot.seen("ask")\n		Ink.look(ui.talk, "ask")\n		Ink.look(ui.notes, "clues")\n		Ink.look(ui.goal_box, "goal")\n		Ink.look(ui.case_box, "case")\n		Ink.look(ui.toasts, "news")\n', 1)

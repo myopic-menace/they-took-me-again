@@ -542,7 +542,7 @@ class Awake extends Mini:
 			if what == "sheep":
 				lids = minf(0.98, lids + 0.13)
 				Sound.play("sleep", -8.0)
-				speak(["That WAS a sheep. It's so FLUFFY. It's so...", "Sheep. Soft. Soft sheep. Shheeep.", "No. That's a sheep. They GOT me."].pick_random())
+				speak(Fresh.of(["That WAS a sheep. It's so FLUFFY. It's so...", "Sheep. Soft. Soft sheep. Shheeep.", "No. That's a sheep. They GOT me."]))
 			else:
 				lids = maxf(0.0, lids - 0.3)
 				Sound.play("good", -6.0)
@@ -676,8 +676,8 @@ class Ring extends Mini:
 				middle(r.get_center() + Vector2(0, 8), "PIN IT UP, AND STAND BACK", 21, UI.GREEN, Kit.bold)
 				continue
 			var q: Array = Noel.RING[i]
-			text(r.position + Vector2(10, 17), q[0] + " does...", 18, UI.AMBER, Kit.bold)
-			text(r.position + Vector2(10, 38), q[2], 18, UI.TEXT)
+			text(r.position + Vector2(10, 17), q[0] + " does...", fit(Kit.bold, q[0], 18, 0), UI.AMBER, Kit.bold)
+			text(r.position + Vector2(10, 38), q[2], mini(fit(Kit.ui, q[2], 18, r.size.x - 18), 17 if Settings.large else 18), UI.TEXT)
 			var w: String = pick[q[0]]
 			var name_ := "?" if w == "" else ("Me?" if w == "Norb" else w)
 			text(r.position + Vector2(510 - Kit.bold.get_string_size(name_, HORIZONTAL_ALIGNMENT_LEFT, -1, 19).x, 18), name_, 19, UI.GREEN if ok.has(q[0]) else Color("9ad0ff"), Kit.bold)
@@ -700,7 +700,7 @@ class Ring extends Mini:
 			draw_rect(Rect2(c + Vector2(-15, -20), Vector2(30, 8)), Color(l.get("hair", l.get("coat", "3a3a3a"))))
 			if n == "Norb" or n == "Regular Steve": draw_rect(Rect2(c + Vector2(-20, -15), Vector2(40, 4)), Color("2a2a30"))
 			draw_circle(c + Vector2(-5, -3), 2, Color.BLACK); draw_circle(c + Vector2(5, -3), 2, Color.BLACK)
-			middle(c + Vector2(0, 25), {"Mrs. Hendershot": "Ida H.", "Sheriff Buckley": "Sheriff", "Regular Steve": "Steve", "Ms. Quill": "Quill", "Norb": "ME"}.get(n, n), 16, Color.BLACK, Kit.bold)
+			middle(c + Vector2(0, 25), {"Mrs. Hendershot": "Ida H.", "Sheriff Buckley": "Sheriff", "Regular Steve": "Steve", "Ms. Quill": "Quill", "Norb": "ME"}.get(n, n), 14 if Settings.large else 16, Color.BLACK, Kit.bold)
 			draw_circle(c + Vector2(0, -24), 4, Color("c83a2a"))
 		middle(area.position + Vector2(440, 498), said, 21, UI.TEXT)
 
@@ -739,7 +739,7 @@ class Wrap extends Mini:
 			var z := zone()
 			var ok := absf(x - z.x) < z.y
 			good.append(ok)
-			said = ["Oh, that's NICE.", "Look at that. Look at that EDGE.", "I should do this for a LIVING."].pick_random() if ok else JOBS[job][1]
+			said = Fresh.of(["Oh, that's NICE.", "Look at that. Look at that EDGE.", "I should do this for a LIVING."]) if ok else JOBS[job][1]
 			Sound.play("item" if ok else "bonk")
 			pause = 1.1
 			get_viewport().set_input_as_handled()
@@ -843,7 +843,7 @@ class Chimney extends Mini:
 					if was <= q[0] - 26 or stuck > 0.0 or true:
 						y = minf(y, maxf(was, q[0] - 26)) if was < q[0] else was + 26.0 * dt
 						speed = 0.0
-						if said_t < -1.0: speak(["I'm STUCK. This is how it ends. As a CORK.", "Breathe IN. In! There's no more IN!", "It's the tenders. It's ALL the tenders."].pick_random() if absf(x - q[2]) < 40.0 else "The gap's over THERE.")
+						if said_t < -1.0: speak(Fresh.of(["I'm STUCK. This is how it ends. As a CORK.", "Breathe IN. In! There's no more IN!", "It's the tenders. It's ALL the tenders."]) if absf(x - q[2]) < 40.0 else "The gap's over THERE.")
 		for b: Array in bits:
 			if not b[2] and b[0].distance_to(Vector2(x, y)) < 46:
 				b[2] = true

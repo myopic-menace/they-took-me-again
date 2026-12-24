@@ -1,7 +1,7 @@
 extends Node
 ## Plays the story the way a person does: with the stick and the buttons, at walking pace, reading as he goes, with none of the
 ## robot's shortcuts. It only follows the arrow. It tells you where it got to, how long that took, and where it stood still.
-## godot --headless --path game --fixed-fps 30 res://tests/player.tscn -- [--from=pants] [--until=cows_look] [--december] [--seed=3] [--cases=1/8 or --case=vote]
+## godot --headless --path game --fixed-fps 30 res://tests/player.tscn -- [--from=pants] [--until=cows_look] [--december] [--seed=3] [--level=3] [--cases=1/8 or --case=vote]
 var g: Game
 var n := 0
 var still := 0 # frames since anything was found out
@@ -14,6 +14,7 @@ var began := 0.0
 var step := ""
 var pushed := 0
 var part := "" # --cases=1/8: every town case after the story, an eighth of them at a time
+var level := -1 # --level=3: how hard it is, 0 to 3
 var only := "" # --case=vote: just the one
 var shared := false
 var tried := {}
@@ -35,7 +36,9 @@ func _ready() -> void:
 	add_child(g)
 	seed(7)
 	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--level="): level = int(a.get_slice("=", 1))
 		if a.begins_with("--seed="): seed(int(a.get_slice("=", 1)))
+	if level >= 0: Settings.level = level
 	for i in 10: await get_tree().process_frame
 	if "--december" in OS.get_cmdline_user_args():
 		g.story.tell("claus")

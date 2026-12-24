@@ -326,7 +326,7 @@ static func work(s: Story, k: String) -> void:
 	var g := s.g
 	var j: Array = JOBS[k]
 	var first := at("best_" + k) == 0
-	await Workshop.say(s, j[4] if first else [["Norb", AGAIN.pick_random()]])
+	await Workshop.say(s, j[4] if first else [["Norb", Fresh.of(AGAIN)]])
 	var o: Dictionary = (j[3] as Dictionary).duplicate()
 	o["glasses"] = has("specs")
 	g.lock()
@@ -477,10 +477,10 @@ class Catalog extends Workshop.Paper:
 		_art(k, pic.get_center())
 		draw_arc(pic.get_center(), 156.0, 0.3, TAU + 0.12, 60, Color(0.75, 0.15, 0.1, 0.75), 4.0) # he circled it. He was seven
 		var x := r.position.x + 444.0
-		draw_multiline_string(Kit.bold, Vector2(x, r.position.y + 114), (q[0] as String).to_upper(), HORIZONTAL_ALIGNMENT_LEFT, 380, 34, 2, Color("8a2018"))
+		draw_multiline_string(Kit.bold, Vector2(x, r.position.y + 114), (q[0] as String).to_upper(), HORIZONTAL_ALIGNMENT_LEFT, 380, fit(Kit.bold, (q[0] as String).to_upper(), 34, 380, 42 if (q[0] as String).length() <= 24 else 84), 2, Color("8a2018"))
 		var y := r.position.y + (190.0 if (q[0] as String).length() > 24 else 156.0)
-		hand(Vector2(x, y), q[3], 23, Color("3a2a1a"), 376)
-		hand(Vector2(x, y + 118), q[4], 21, INK, 376)
+		hand(Vector2(x, y), q[3], 23, Color("3a2a1a"), 376, 112)
+		hand(Vector2(x, y + 118), q[4], 21, INK, 376, 118)
 		text(Vector2(x, r.position.y + 418), "$%d" % q[1] if q[1] > 0 else "11 BOX TOPS", 44, Color("2a6a3a") if st in ["ok", "got", "way", "ring"] else Color("8a2018"), Kit.bold)
 		if st in ["no", "got", "way"] or st == "ring":
 			var s: String = {"no": "ONLY FOR: " + ["", "BOYS WITH A NOTE", "THE LICENSED", "GOVERNMENTS"][int(q[2])], "got": "GOT IT", "way": "SENT OFF FOR", "ring": "SENT OFF FOR. ALLOW SIX WEEKS"}[st]
@@ -494,7 +494,7 @@ class Catalog extends Workshop.Paper:
 		if letter != "":
 			var l := Rect2(r.position + Vector2(26, 432), Vector2(788, 112))
 			sheet(l, Color("fbf7ea"))
-			hand(l.position + Vector2(18, 34), letter, 22, INK, 752)
+			hand(l.position + Vector2(18, 34), letter, 22, INK, 752, 70)
 			if st == "no": hand(l.position + Vector2(18, 98), Spy.NEXT[Spy.at("level")], 19, Color("8a2a2a"), 752)
 		else:
 			hand(r.position + Vector2(36, 474), "Allowed: %s" % (Spy.LEVELS[Spy.at("level")] as String).to_lower(), 22, Color("5a4a3a"), 366)
@@ -630,10 +630,10 @@ class Notes extends Workshop.Paper:
 			sheet(r, [Color("f6f0dc"), Color("dce8f0"), Color("f0e0e4")][i])
 			draw_line(r.position + Vector2(0, 128), r.position + Vector2(264, 128), Color(0, 0, 0, 0.12), 2.0)
 			var j: Array = Spy.JOBS[k]
-			hand(r.position + Vector2(16, 38), Spy.TITLE[j[0]], 23, Color("8a2a2a"), 236)
-			hand(r.position + Vector2(16, 104), "With: %s" % Spy.GEAR[j[0]][0], 18, Color("4a4a5a"), 236)
-			hand(r.position + Vector2(16, 160), j[2], 20, INK, 236)
-			hand(r.position + Vector2(16, 334), "(%s)" % j[1], 18, Color("4a4a5a"), 236)
+			hand(r.position + Vector2(16, 38), Spy.TITLE[j[0]], 23, Color("8a2a2a"), 236, 66)
+			hand(r.position + Vector2(16, 104), "With: %s" % Spy.GEAR[j[0]][0], fit(Kit.hand, "With: %s" % Spy.GEAR[j[0]][0], 18, 236), Color("4a4a5a"), 236)
+			hand(r.position + Vector2(16, 160), j[2], 20, INK, 236, 166)
+			hand(r.position + Vector2(16, 334), "(%s)" % j[1], fit(Kit.hand, "(%s)" % j[1], 18, 236), Color("4a4a5a"), 236)
 			for q in 3: _star(r.position + Vector2(30 + q * 28, 362), 11.0, q < Spy.stars(k))
 			hand(r.position + Vector2(170, 368), "$%d+" % Spy.PAY[1], 24, Color("2a6a3a"))
 		middle(Vector2(area.get_center().x, area.end.y - 8), "%s: look into it     %s: put the brick back" % [Controls.key("use"), Controls.key("back")], 21, UI.TEXT)
@@ -680,8 +680,8 @@ class FromAbove extends Workshop.Paper:
 		text(r.position + Vector2(14, 28), "SHARE 7 OF 12     OWNER: %s     WEDNESDAY" % str(Spy.box().get("land", "Norbania")).to_upper(), 20, g, Kit.pc)
 		if t > 1.0:
 			var s: String = (at[2] as String).substr(0, int((t - 1.0) * 60.0))
-			draw_multiline_string(Kit.ui, area.position + Vector2(40, 470), s, HORIZONTAL_ALIGNMENT_CENTER, 800, 25, 2, UI.TEXT)
-		middle(Vector2(area.get_center().x, area.end.y + 26), "%s: that's enough for this Wednesday" % Controls.key("use"), 20, UI.DIM)
+			draw_multiline_string(Kit.ui, area.position + Vector2(40, 470), s, HORIZONTAL_ALIGNMENT_CENTER, 800, fit(Kit.ui, s, 25, 800, 56), 2, UI.TEXT)
+		middle(Vector2(area.get_center().x, area.end.y + (8 if Settings.large else 26)), "%s: that's enough for this Wednesday" % Controls.key("use"), 20, UI.DIM)
 
 	func _input(e: InputEvent) -> void:
 		if ended or t < 1.0: return
