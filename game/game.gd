@@ -1229,6 +1229,8 @@ func _process(dt: float) -> void:
 	Sound.air(_air(), 1.0 if weather.amount < 0.3 else 0.35)
 	if busy == 0:
 		_move(dt)
+		var by := Input.get_axis("g_near", "g_farther") if ui.over.get_child_count() == 0 else 0.0
+		if by != 0.0: _look_from(exp(by * dt * 0.95)) # for as long as it's held, and a little push goes slowly
 	elif norb.speed > 0.0 and route.is_empty() and not norb.has_meta("led"):
 		norb.speed = 0.0
 	_let_go(dt)
@@ -1531,9 +1533,9 @@ func _unhandled_input(e: InputEvent) -> void:
 		Sound.play("tick")
 	elif e.is_action_pressed("g_photo") and G.has("camera"):
 		photo()
-	elif e.is_action_pressed("g_near") or (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_WHEEL_UP):
+	elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_WHEEL_UP:
 		_look_from(0.88)
-	elif e.is_action_pressed("g_farther") or (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_WHEEL_DOWN):
+	elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_WHEEL_DOWN:
 		_look_from(1.14)
 	elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT and locker == "":
 		_click(e.position)
