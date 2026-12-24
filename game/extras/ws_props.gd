@@ -209,6 +209,35 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.soft(v(0, 0.17, 0), v(0.5, 0.32, 0.22), 0.04, Color("c8783a"), 1).box(v(-0.1, 0.18, 0.113), v(0.24, 0.2, 0.01), Color("e8d8a8"), 15)
 			m.ball(v(0.15, 0.22, 0.12), v(0.045, 0.045, 0.03), Color("4a8ad8")).ball(v(0.15, 0.1, 0.12), v(0.04, 0.04, 0.03), GOLD).bar(v(0.18, 0.33, -0.05), v(0.34, 0.75, -0.08), 0.014, STEEL).box(v(0, 0.35, 0), v(0.3, 0.03, 0.05), BLACK)
 			m.say(v(-0.1, 0.3, 0.12), v(0, 0, 0), "NORB'S", 0.055, Color("2a4a9a"))
+		"ws_unitroom": # an empty one, with the door up
+			m.size = v(0, 0, 0)
+			m.box(v(0, -0.05, 0), v(7.4, 0.1, 6.0), Color("7a7670"), 13).box(v(0, 1.4, -1.6), v(7.4, 2.8, 0.1), Color("8a8478"), 13)
+			for x: float in [-3.4, 3.4]: m.box(v(x, 1.4, 1.0), v(0.1, 2.8, 5.4), Color("7a7468"), 13)
+			for i in 6: m.box(v(-3.0 + i * 1.2, 1.4, -1.53), v(0.05, 2.8, 0.05), Color("6a6458"))
+		"ws_weights":
+			m.bar(v(-0.6, 0.3, 0), v(0.6, 0.3, 0), 0.03, STEEL)
+			for x: float in [-0.5, -0.38, 0.38, 0.5]: m.at(v(x, 0.3, 0), v(0, 0, 90)).cyl(v(0, -0.04, 0), 0.3, 0.3, 0.08, Color("4a4a54"), 0, 0, 16).at()
+		"ws_candles":
+			for q: Array in [[-0.4, 0.5], [-0.24, 0.72], [-0.05, 0.4], [0.12, 0.85], [0.3, 0.6], [0.46, 0.36]]: m.cyl(v(q[0], 0, 0.1 * sin(q[0] * 9.0)), 0.06, 0.06, q[1], Color("f0e4d0"), 0, 0, 10).cyl(v(q[0], q[1], 0.1 * sin(q[0] * 9.0)), 0.008, 0.008, 0.06, BLACK, 0, 0, 6)
+		"ws_card":
+			m.at(v(0, 0.5, 0), v(-8, 0, 0)).box(v(0, 0, 0), v(0.8, 1.0, 0.03), Color("f0d0d8")).say(v(0, 0.18, 0.02), v(0, 0, 0), "WILL", 0.26, Color("b8344a")).say(v(0, -0.14, 0.02), v(0, 0, 0), "YOU", 0.26, Color("b8344a")).at()
+		"ws_jars":
+			for y: float in [0.1, 0.65, 1.2]:
+				m.box(v(0, y, 0), v(1.1, 0.05, 0.35), WOOD, 1)
+				for i in 4: m.cyl(v(-0.39 + i * 0.26, y + 0.03, 0), 0.09, 0.09, 0.26, [Color("b8d8a0"), Color("d89a8a"), Color("d8c878"), Color("a8c0d8")][(i + int(y * 5.0)) % 4], 0, 0.12, 12).cyl(v(-0.39 + i * 0.26, y + 0.29, 0), 0.095, 0.095, 0.04, STEEL, 0, 0, 12)
+			for x: float in [-0.55, 0.55]: m.box(v(x, 0.75, 0), v(0.05, 1.5, 0.35), WOOD, 1)
+		"ws_case": m.box(v(0, 0.3, 0), v(0.95, 0.6, 0.26), Color("2e2a30")).box(v(0, 0.63, 0), v(0.28, 0.06, 0.06), BLACK).box(v(-0.25, 0.42, 0.14), v(0.09, 0.09, 0.02), GOLD).box(v(0.25, 0.42, 0.14), v(0.09, 0.09, 0.02), GOLD)
+		"ws_tarp": m.soft(v(0, 0.35, 0), v(1.3, 0.7, 0.8), 0.3, Color("5a7a8a"), 15).soft(v(-0.35, 0.62, 0), v(0.4, 0.4, 0.4), 0.15, Color("5a7a8a"), 15).cyl(v(-0.5, 0.0, 0.42), 0.12, 0.1, 0.02, GOLD, 0, 0, 10)
+		"ws_kept": # it used to be Nothing. More of it each time
+			m.size = v(1.6, 1.0, 0.8)
+			var cs := [Color("a86a5a"), Color("7a8a9a"), Color("a88a5a"), Color("7a9a72"), Color("8a7aa0")]
+			for i in int(o.get("n", 1)):
+				var at_ := v(-0.62 + (i % 5) * 0.31, 0.32 * (i / 5), 0.06 * (i % 3) - 0.06)
+				match i % 4:
+					0: m.box(at_ + v(0, 0.15, 0), v(0.28, 0.3, 0.34), Color("b89868"), 1)
+					1: m.cyl(at_, 0.13, 0.11, 0.3, cs[i % 5], 0, 0, 12)
+					2: m.box(at_ + v(0, 0.13, 0), v(0.3, 0.26, 0.26), cs[i % 5]).box(at_ + v(0, 0.28, 0), v(0.12, 0.04, 0.04), GOLD)
+					3: m.ball(at_ + v(0, 0.14, 0), v(0.14, 0.14, 0.14), cs[i % 5])
 		"ws_spike": # slips of paper, on a nail
 			m.size = v(0, 0, 0)
 			m.cyl(v(0, 0, 0), 0.07, 0.06, 0.02, Color("3a3a44"), 0, 0, 12).bar(v(0, 0.02, 0), v(0, 0.26, 0), 0.007, Color("a8b0b8"))
