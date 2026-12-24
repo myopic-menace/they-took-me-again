@@ -447,6 +447,26 @@ func small_games() -> void:
 	stick(Vector2.ZERO)
 	await frames(60)
 	check(score[0] == 1.0, "the radio can be tuned with the stick")
+	run.call(Mini.Radio.new({"at": 64.0, "fine": 0.7, "from": 62.5}))
+	(page() as Mini.Radio).fine = 0.6
+	await frames(60 * 6)
+	check(score[0] == 1.0, "and near enough, it settles by itself")
+	run.call(Mini.Radio.new({"free": true}))
+	await frames(60)
+	await press(JOY_BUTTON_B)
+	await frames(10)
+	check(score[0] == 1.0 and g.busy == 0, "a radio with nothing on it can be left")
+	run.call(Mini.Eyes.new())
+	await frames(60)
+	check(g.ui.way_out.visible, "it says there's a way out")
+	await press(JOY_BUTTON_B)
+	await frames(4)
+	var out := page() as Mini.Menu
+	check(get_tree().paused and out != null and out.rows[1][0] == "Skip this bit", "back leads out of a small game")
+	if out and out.rows.size() > 1 and out.rows[1][0] == "Skip this bit":
+		out.rows[1][1].call()
+		await frames(200)
+	check(score[0] >= 0.0 and g.busy == 0 and not get_tree().paused and not g.ui.way_out.visible, "and he's back where he was")
 	run.call(Mini.Eyes.new())
 	var t := 0
 	for i in 3600:

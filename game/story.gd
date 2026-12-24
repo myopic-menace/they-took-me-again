@@ -1554,14 +1554,18 @@ func _computer(extra := {}) -> String:
 	g.norb.turn(PI, true)
 	g.norb.pose = "type"
 	var where := ""
+	var been: Array = []
+	var spot: Array = []
 	var did := ""
 	while true:
 		var q := {"apps": [["DoYourOwn", f + OpenLine.posts() + Net.threads()], ["Mail", _mail()], ["Shop", _shop()], ["Web", []], ["Buddies (%d)" % Net.unread() if Net.unread() > 0 else "Buddies", []]]}
-		if where != "":
-			q.where = where
+		if where != "": # back on the page he was on, where he was on it
+			q.merge({"where": where, "been": been, "spot": spot})
 		var m := Net.Browser.new(q)
 		await g.play(m)
 		did = m.did
+		been = m.been
+		spot = [m.scroll, m.at_]
 		if did.begins_with("play:"): # a game somebody's put on a page
 			where = m.where
 			await g.play(Net.play(did.substr(5)))
