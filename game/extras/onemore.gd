@@ -14,7 +14,7 @@ const BARB := "Mom, 1994"
 const NAMES := {KID: "ffd86a", IDA: "c8b0ff", DALE: "e8c070", QUILL: "a8d8a0", WANDA: "ff9ab0", BARB: "ff9ad0"}
 const LOOKS := {
 	KID: {"skin": "f0ccb4", "hair": "8a5c34", "hair_style": "short", "top": "3a6a8a", "print": "e8a83a", "belly": 0.6, "legs": "4a5a7a", "shoes": "a86a4a", "glasses": "2a2a34", "tall": 0.72},
-	IDA: {"skin": "e8c0aa", "hair": "a88a5a", "hair_style": "bun", "top": "b89ac8", "dress": "7a6a8a", "glasses": "c8a040", "belly": 0.2, "tall": 0.9},
+	IDA: {"skin": "e8c0aa", "hair": "b0a498", "hair_style": "bun", "top": "b89ac8", "dress": "7a6a8a", "glasses": "c8a040", "belly": 0.2, "tall": 0.9},
 	DALE: {"skin": "d8a07c", "hair": "5a3a22", "hair_style": "short", "beard": "tache", "top": "b09468", "legs": "5a4a36", "badge": true, "tall": 1.05},
 	QUILL: {"skin": "c89878", "hair": "2a2024", "hair_style": "long", "top": "2a2a34", "print": "e84a5a", "legs": "2a2a34", "glasses": "20202a", "tall": 0.98},
 	WANDA: {"skin": "a87250", "hair": "2a1e1a", "hair_style": "bun", "top": "e88aa0", "apron": "f0ece0", "legs": "3a3a44", "tall": 0.96},
@@ -42,7 +42,7 @@ const CASES := [
 		"after": [["Kiran", "Yeah. That's what I said."], ["Norb", "But it's EVERYBODY. The diner. The gas station. The woman with the binoculars. They all do ten, and then they all do one MORE."], ["Norb", "And not one of them can tell me what it's FOR."], ["Kiran", "There's something on the bottom of the jar."], [null, "clunk"], ["Norb", "It's a bit of paper. It's been taped on for YEARS. \"ONE MORE. JUST IN CASE.\""], ["Norb", "It's in crayon."]],
 		"truth": "It was never eleven. It's ten, with one extra, all over town. Everybody does it, and nobody knows why.", "end": "A bit of paper on a jar. \"ONE MORE. JUST IN CASE.\" In green crayon. There's two letters in the corner, and somebody's spilled gravy on them."},
 
-	{"id": "el2", "from": 4, "needs": ["el1"], "sticker": "string", "title": "One More, Just In Case", "lead": "There were NOTICES. Somebody told this whole town to go one past ten, in crayon. And the town DID it. Who's got that kind of power?",
+	{"id": "el2", "from": 4, "needs": ["el1"], "sticker": "pin", "title": "One More, Just In Case", "lead": "There were NOTICES. Somebody told this whole town to go one past ten, in crayon. And the town DID it. Who's got that kind of power?",
 		"post": ["WHO TOLD US TO?", "Town asks town", "Forty residents agreed yesterday that they've always done one more, and that somebody must have said so. \"It was on a pole,\" said one. The pole declined to comment."],
 		"stops": [
 			{"at": "@Ms. Quill", "place": "pudding", "hint": "If it was written down, Ms. Quill's got it. Ask at the library.", "talk": [["Norb", "Ms. Quill. How many books can I take out?"], ["Ms. Quill", "None, Mr. Plunkett. You know why."], ["Norb", "How many can ANYBODY take out?"], ["Ms. Quill", "Ten. And one more."], ["Norb", "AHA. Where's it say that?"], ["Ms. Quill", "It's in the rules. It's the only one I didn't write. It was argued, very well, by a member of the public."], ["Norb", "Who?"], ["Ms. Quill", "Somebody who needed to be sure he'd have to come back."]]},
@@ -55,12 +55,12 @@ const CASES := [
 		"after": [["Sheriff Buckley", "...That's about right. That's about how high he came up to."], ["Norb", "You SAW him?"], ["Sheriff Buckley", "I gave him a cone."], ["Norb", "You gave the MASTERMIND a CONE?"], ["Sheriff Buckley", "He asked nicely. He wanted one more on the end, by the road. So it'd be easy to see the turn."], ["Norb", "What was his NAME, Dale?"], ["Sheriff Buckley", "..."], ["Sheriff Buckley", "You want to talk to your mother about that, son. Not now. When there's time to sit down."]],
 		"truth": "One small person, one night, one crayon. He got a whole town to keep going a bit longer. I've had a FORUM for eleven years, and I can't get Brad to stop at a stop sign.", "end": "There's a cone in the Sheriff's office with a ribbon on it. He won't let anybody drive near it. The ribbon says \"N.P.\""},
 
-	{"id": "el3", "from": 7, "needs": ["el2", "solder"], "sticker": "home", "title": "The Eleventh One", "lead": "The Bureau's written to me. They've explained two hundred and one of my sightings. There are ELEVEN they can't. They'd like to know if I know.",
+	{"id": "el3", "from": 7, "needs": ["el2", "solder"], "sticker": "idea", "title": "The Eleventh One", "lead": "The Bureau's written to me. They've explained two hundred and one of my sightings. There are ELEVEN they can't. They'd like to know if I know.",
 		"post": ["LIGHT LEFT ON", "Has been on for some time", "A town that has always done one more now knows why, and has decided not to stop. The Post, which has ten pages, has added this one."],
 		"stops": [
 			{"at": "pc", "place": "basement", "hint": "The Bureau's list is on the computer.", "talk": [["Norb", "\"Dear Mr. Plunkett. Two hundred and one of your reports were a balloon. We're sorry, and so is the balloon.\""], ["Norb", "\"That leaves eleven. They're all the same one. A small white light. Low in the east. Every October, on the same night.\""], ["Norb", "\"1994 to 2004. Then it stops. It isn't ours. We've LOOKED. It blinks eleven times.\""], ["Norb", "..."], ["Norb", "I remember that one. That's the FIRST one. That's the one that STARTED it."]]},
 			{"at": "@Zib", "place": "zib", "hint": "A small white light, a very long way off. I know somebody a very long way off. Ask Zib.", "talk": [["Norb", "Zib. Did you ever blink a light at Ohio?"], ["Zib", "...When I was little. I wasn't supposed to. It was past bedtime."], ["Norb", "With WHAT?"], ["Zib", "The flashlight! Your mom gave it to me! When I was five! I did it every year, on the night she gave it to me. I pointed it at where she went."], ["Norb", "Light takes four point three YEARS to get here, Zib."], ["Zib", "I KNOW. I thought, \"That's all right. He might still be up.\""], ["Norb", "..."], ["Norb", "How many times did you blink it?"], ["Zib", "Ten. I could only count to ten."], ["Norb", "It says ELEVEN."], ["Zib", "I did one more. I don't know why. It just looked like you hadn't seen it yet."]]},
-			{"at": "@Mom", "place": "pudding", "hint": "The Sheriff said to ask Mom. When there's time to sit down. There's time.", "talk": [["Norb", "Mother. October, 1994."], ["Mom", "Oh, honey. Let me turn the pan off."], ["Mom", "I've got a shoebox. I went round after, and took a few of them down. I couldn't leave them ALL out in the rain."], ["Norb", "It's the notices. It's the CRAYON. You KNOW who did it?"], ["Mom", "Look at the back, Norbert."], ["Norb", "\"PROPERTY OF N.P. AGE 9 AND THREE QUARTERS.\""], ["Norb", "..."], ["Norb", "That's how I do my Rs."], ["Mom", "You don't remember, do you? You had your slippers on."]], "story": "el_step"}],
+			{"at": "@Mom", "place": "pudding", "hint": "The Sheriff said to ask Mom. When there's time to sit down. There's time.", "talk": [["Norb", "Mother. October, 1994."], ["Mom", "Oh, honey. Let me turn the pan off."], ["Mom", "I've got a shoebox. I went round after, and took a few of them down. I couldn't leave them ALL out in the rain."], ["Norb", "It's the notices. It's the CRAYON. You KNOW who did it?"], ["Mom", "Look at the back, Norbert."], ["Norb", "\"PROPERTY OF N.P. AGE 9 AND 51 WEEKS.\""], ["Norb", "..."], ["Norb", "That's how I do my Rs."], ["Mom", "You don't remember, do you? You had your slippers on."]], "story": "el_step"}],
 		"at": "@Mom", "place": "pudding", "hint": "One question left. Ask Mom.", "talk": [["Mom", "So now you know, hon. They all did it for you. And they've never stopped."], ["Mom", "Who d'you think it's for, now? The one more?"]],
 		"q": ["Dad", "BIG ELEVEN", "Whoever's late"], "right": 2,
 		"wrong": ["It was, to start with. But he's been home for weeks, love, and they're all still doing it.", "There's no such thing, Norbert. I'd have had a letter.", ""],
@@ -187,7 +187,7 @@ func _step() -> void:
 	await g.wait(1.0)
 	g.loose()
 	await talk([[KID, "He said five minutes."], [BARB, "He went for solder, sweetheart. There'll be a line."], [KID, "It's been a hundred and NINETY minutes."], [BARB, "Then it's a good line. He's never left a line in his life, your father. He thinks it's rude."],
-		[KID, "He's got my radio half done. It's got its insides out."], [BARB, "He'll be back for that, then."], [KID, "When?"], [BARB, "..."], [BARB, "Tell you what. You count to ten. SLOWLY. And you watch that corner."]])
+		[KID, "He's got the toaster half done. It's got its insides out."], [BARB, "He'll be back for that, then."], [KID, "When?"], [BARB, "..."], [BARB, "Tell you what. You count to ten. SLOWLY. And you watch that corner."]])
 	await _count()
 	await talk([[KID, "Ten."], [KID, "..."], [KID, "He's not THERE."], [BARB, "No, love."], [KID, "Maybe I went too fast."], [BARB, "Maybe."], [KID, "Maybe he was only one more AWAY. And I STOPPED."], [KID, "..."], [KID, "ELEVEN."], [null, "ring"], [BARB, "That's the phone. That might be him. Don't you move off that step."]])
 	g.lock()
@@ -209,12 +209,12 @@ func _asked(flag: String, lines: Array, options: Array, then: Array) -> void:
 
 func _ida() -> void:
 	if G.did("el_j_ida"):
-		g.bark("She's gone to get a notebook. She says if she's going to be up, she might as well WRITE it.")
+		g.bark("She's drawing a line down the page. The sky's on one side. I'm on the other.")
 		return
 	await _asked("el_j_ida", [[IDA, "Norbert Plunkett. It's gone eight. You're in your slippers."], [KID, "What time do you turn your porch light off, Miss Ida?"], [IDA, "Ten o'clock. On the dot."], [KID, "What if somebody comes at a minute PAST?"], [IDA, "Then they ought to have come at ten."]],
 		["\"He gets lost in the DARK.\"", "\"It's only one more minute.\"", "\"You could WATCH for him.\""],
 		[[[IDA, "...He does, doesn't he? He got lost in my hedge, in July. He was in there an hour. He was very polite about it."]], [[IDA, "And then it'd be one more after that, I suppose."], [KID, "No. Just the one. But every NIGHT."]], [[IDA, "I'm not a nosy person, Norbert."], [KID, "I know. That's why you'd be GOOD at it."]]])
-	await talk([[IDA, "Well. I'm up anyway. My Kevin's away, and I don't sleep."], [IDA, "Ten o'clock. And one more minute. I'll keep an eye on your side of the hedge."], [KID, "You could write it DOWN. So you don't forget."], [IDA, "...I've got a notebook somewhere."]])
+	await talk([[IDA, "Well. I'm up anyway. My Kevin's away, and I don't sleep."], [IDA, "Ten o'clock. And one more minute. I'll keep an eye on your side of the hedge."], [KID, "You could write it DOWN. So you don't forget."], [IDA, "...I've got a notebook. It's only for the sky."], [IDA, "I suppose there's room at the bottom."]])
 	s.done("el_j_ida")
 
 
@@ -283,13 +283,14 @@ func _pin(i: int) -> void:
 
 
 func _home() -> void:
+	if G.did("el_hugged"): return # she's said it, and the lights are going down
 	await talk([[BARB, "NORBERT. I've been up and down this street. I've been in the HEDGE."], [KID, "I was five minutes."], [BARB, "You were an hour and a half."], [KID, "Was it him? On the phone?"], [BARB, "..."], [BARB, "It was only my friend, love. From bowling."], [KID, "Look, though. LOOK."]])
 	g.lock()
 	g.norb.turn(deg_to_rad(80), false)
 	await g.wait(0.8)
 	g.loose()
 	await talk([[BARB, "Ida's light's still on."], [KID, "And the library. And there's a cone. And there's PIE."], [BARB, "What did you say to them?"], [KID, "I said, do one more. Just in case."], [BARB, "..."], [BARB, "Come here."], [KID, "You're squashing my CRAYON."], [BARB, "It's ten o'clock, baby. It's bed."], [KID, "It's not. It's ten, and one more."]])
-	s.done.call_deferred("el_hugged")
+	s.done("el_hugged")
 
 
 func _listen() -> void:
