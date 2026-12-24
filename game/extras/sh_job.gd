@@ -81,7 +81,9 @@ func _input(e: InputEvent) -> void:
 
 ## Somebody's words, in a box as wide as it's given. Shrinks until they fit.
 func words(r: Rect2, s: String, px: int, c: Color, f: Font = Kit.ui) -> void:
-	while px > 14 and f.get_multiline_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, r.size.x, px).y > r.size.y: px -= 1
+	var long := "" # a word on its own is never cut in two
+	for q in s.split(" "): if q.length() > long.length(): long = q
+	while px > 12 and (f.get_multiline_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, r.size.x, px).y > r.size.y or f.get_string_size(long, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > r.size.x): px -= 1
 	draw_multiline_string(f, area.position + r.position + Vector2(0, px), s, HORIZONTAL_ALIGNMENT_LEFT, r.size.x, px, -1, c)
 
 

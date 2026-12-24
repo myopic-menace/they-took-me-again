@@ -1,6 +1,6 @@
 class_name HsParts
 extends RefCounted
-## House fronts, put together from the same few pieces: walls, windows, eleven sorts of roof, porches, shutters, garages.
+## House fronts, put together from the same few pieces: walls, windows, a dozen sorts of roof, porches, shutters, garages.
 ## A house nobody can get into is one mesh, all four sides and the roof. A house he can go into has real walls (place.gd),
 ## and gets its roof and its trimmings from here, so nobody can tell which is which by looking at the roof.
 ## The front faces +z, the middle of the house is the origin, and it all stands on the ground. (hs_lots.gd puts them down.)
@@ -24,12 +24,18 @@ const STYLES := {
 	"dutch": {"w": 9, "d": 7, "roof": "dutch", "pitch": 0.5, "door": 2.0, "win": [[-1.7, 2.2]], "dormers": 2, "porch": "hood"},
 	"brick": {"w": 10, "d": 7, "roof": "hip", "pitch": 0.3, "door": -0.5, "win": [[-3.2, 1.8], [2.6, 2.2]], "porch": "stoop", "bricks": true, "awnings": true},
 	"tudor": {"w": 9, "d": 7, "roof": "gable", "pitch": 0.46, "door": -1.0, "win": [[-3.2, 1.0], [2.0, 2.2]], "porch": "none", "gablet": 2.0, "beams": true, "chimney": 0.4},
+	"colonial": {"w": 10, "d": 7, "up": true, "roof": "gable", "pitch": 0.2, "door": 0.5, "win": [[-3.4, 1.0], [-1.6, 1.0], [2.6, 1.0], [4.2, 0.8]], "shutters": true, "porch": "hood", "chimney": 0.47},
+	"cabin": {"w": 9, "d": 7, "roof": "gable", "pitch": 0.4, "door": -2.0, "win": [[1.0, 1.2], [3.0, 1.2]], "porch": "full", "chimney": 0.3, "c": ["8a6242", "7a5438", "9a7450", "6e5a48"], "p": 1},
+	"cottage": {"w": 8, "d": 7, "roof": "front", "pitch": 0.55, "door": -1.5, "win": [[1.6, 1.2]], "attic": true, "shutters": true, "porch": "stoop"},
+	"lodge": {"w": 11, "d": 7, "roof": "shed", "pitch": 0.24, "door": 2.0, "win": [[-3.6, 2.8], [-0.6, 1.8]], "porch": "none", "garage": 3.95},
+	"queen": {"w": 9, "d": 7, "up": true, "roof": "hip", "pitch": 0.42, "door": -2.0, "win": [[0.3, 1.2]], "porch": "hood", "tower": 3.0, "chimney": -0.3},
 }
 ## Siding, roof, door and shutters, that go together. Everybody's had their own idea, and nobody's had a new one since 1974.
 const PAINTS := [
 	["b8ac88", "5a5048", "8a3a34"], ["88a2ac", "4c5258", "b8923e"], ["c8b078", "6a4e40", "2e5c52"], ["a890a6", "50485a", "4a3a5a"],
 	["98ae84", "5c4640", "8a4a32"], ["ccc2ac", "3e4a56", "2c567a"], ["bc8468", "54443e", "e0d6c0"], ["80a69c", "5a5a52", "c09a40"],
-	["cca694", "6e5450", "4a6a4a"], ["a8a082", "46524a", "8a3444"], ["d8c688", "5e5a56", "3e6a8a"], ["8c9ab6", "3e3e48", "c0683a"]]
+	["cca694", "6e5450", "4a6a4a"], ["a8a082", "46524a", "8a3444"], ["d8c688", "5e5a56", "3e6a8a"], ["8c9ab6", "3e3e48", "c0683a"],
+	["d0a878", "4a5a52", "3a4a6a"], ["7a94a0", "6a4a3c", "e0c070"], ["b46a5c", "3c3a40", "d8d0bc"], ["a4b4a0", "4c4452", "7a3040"], ["dcc8a4", "7a4c3c", "46684c"], ["9a88a0", "544c44", "c8a048"]]
 const BRICKS := ["9a6652", "a8786a", "8a5a50", "b08a6c"]
 
 
@@ -42,6 +48,7 @@ static func plan(style: String, paint: int, more := {}) -> Dictionary:
 	var o: Dictionary = STYLES[style].duplicate()
 	var q: Array = PAINTS[posmod(paint, PAINTS.size())]
 	o.merge({"style": style, "c": q[0], "rc": q[1], "dc": q[2], "p": 9})
+	if o.c is Array: o.c = o.c[posmod(paint, o.c.size())] # logs don't come in lilac
 	if o.get("bricks", false):
 		o.c = BRICKS[posmod(paint, BRICKS.size())]
 		o.p = 2
@@ -73,7 +80,7 @@ static func windows(o: Dictionary) -> Array:
 	if d > 5: l.append([1, -d * 0.24, 0.95, 1.0, 1.05])
 	l.append([3, 0.0, 0.95, 1.2, 1.05])
 	if o.get("up", false):
-		for x: float in [-w * 0.3, 0.0, w * 0.3]: l.append([0, x, 3.2, 1.0, 1.05])
+		for x: float in ([-w * 0.3, 0.0, w * 0.3] if not o.has("tower") else [-w * 0.24]): l.append([0, x, 3.2, 1.0, 1.05])
 		for x: float in [-d * 0.24, d * 0.24]: l.append([1, x, 3.2, 1.0, 1.05])
 	if o.get("attic", false): l.append([0, 0.0, FLOOR + 0.35, 1.1, 0.7])
 	return l
@@ -174,7 +181,7 @@ static func top(m: Kit.Mesher, o: Dictionary) -> void:
 		for q: Array in windows(o):
 			if q[2] > FLOOR:
 				side(m, o, q[0])
-				window(m, q[1], q[2], q[3], q[4], {"shutters": o.style == "farm", "dc": o.dc})
+				window(m, q[1], q[2], q[3], q[4], {"shutters": o.style in ["farm", "colonial"] and q[0] == 0, "dc": o.dc})
 	var span := d + 0.9
 	var h: float = span * o.pitch
 	var at := v(0, y, 0)
@@ -183,7 +190,9 @@ static func top(m: Kit.Mesher, o: Dictionary) -> void:
 		"front":
 			span = w + 0.9
 			h = span * o.pitch
-			extrude(m.at(at + v(0, 0, 0.85), v(0, 90, 0)), [[span / 2, 0.0], [0.0, h], [-span / 2, 0.0]], d + 0.9 + 1.7, 0.4, rc, c, p) # it comes out over the porch
+			var out := 1.7 if o.porch == "deep" else 0.0 # it comes out over the porch
+			extrude(m.at(at + v(0, 0, out / 2), v(0, 90, 0)), [[span / 2, 0.0], [0.0, h], [-span / 2, 0.0]], d + 0.9 + out, 0.4, rc, c, p)
+		"shed": extrude(m.at(at), [[span / 2, 0.0], [-span / 2 + 0.02, h], [-span / 2, 0.0]], w + 0.9, 0.42, rc, c, p)
 		"hip": hip(m.at(at), w + 0.9, span, h, rc)
 		"salt": extrude(m.at(at), [[span / 2, 0.0], [span * 0.14, h * 0.8], [-span / 2, 0.0]], w + 0.8, 0.4, rc, c, p)
 		"dutch": extrude(m.at(at), [[span / 2, 0.0], [span * 0.34, h * 0.62], [0.0, h * 0.86], [-span * 0.34, h * 0.62], [-span / 2, 0.0]], w + 0.8, 0.4, rc, c, p)
@@ -191,10 +200,10 @@ static func top(m: Kit.Mesher, o: Dictionary) -> void:
 		"aframe":
 			var half := w / 2 + 0.5
 			extrude(m.at(v(0, 0.1, 0), v(0, 90, 0)), [[half, 0.0], [0.0, w * o.pitch], [-half, 0.0]], d + 1.2, 0.56, rc, c, 1)
-	if o.style in ["bungalow", "aframe"]:
+	if o.get("attic", false):
 		for q: Array in windows(o):
 			if q[2] > FLOOR:
-				m.at(v(0, 0, d / 2 + (0.06 if o.style == "aframe" else 1.75)))
+				m.at(v(0, 0, d / 2 + (1.75 if o.porch == "deep" else 0.06)))
 				window(m, q[1], q[2], q[3], q[4])
 	for i in int(o.get("dormers", 0)):
 		var x: float = (i - (o.dormers - 1) / 2.0) * w * 0.5
@@ -214,6 +223,15 @@ static func top(m: Kit.Mesher, o: Dictionary) -> void:
 			var b := Color("4a3428")
 			for s: float in [-1.0, 1.0]: m.bar(v(x + s * 1.6, y + 0.05, 0.0), v(x + s * 0.75, y + 1.3, 0.0), 0.06, b, 0, 0, 4)
 			m.box(v(x, y, 0.01), v(3.5, 0.16, 0.08), b).box(v(x, y + 1.36, 0.01), v(1.5, 0.12, 0.08), b)
+	if o.has("tower"): # round, with a hat on. Only for a house that stays shut: it goes down to the ground
+		var x: float = o.tower
+		m.at().cyl(v(x, 0, d / 2 - 0.4), 1.5, 1.5, y + 0.7, c.lightened(0.06), 0, 0, 16).cyl(v(x, y + 0.7, d / 2 - 0.4), 1.85, 0.03, 2.4, rc.lightened(0.05), 3, 0, 16)
+		for q: float in [0.0, FLOOR - 0.06, y + 0.6]: m.cyl(v(x, q, d / 2 - 0.4), 1.56, 1.56, 0.14, TRIM, 0, 0, 16)
+		for q: float in [1.0, 3.3]:
+			for a: float in [-20.0, 50.0]:
+				m.at(v(x, 0, d / 2 - 0.4) + v(sin(deg_to_rad(a)), 0, cos(deg_to_rad(a))) * 1.5, v(0, a, 0))
+				window(m, 0, q, 0.8, 1.1)
+		m.at().ball(v(x, y + 3.15, d / 2 - 0.4), v(0.12, 0.12, 0.12), Color("c8a040"))
 	if o.has("chimney"):
 		var x: float = w * o.chimney
 		var t: float = y + h + (0.55 if absf(o.chimney) < 0.45 else 0.0)
@@ -305,7 +323,7 @@ static func lit(m: Kit.Mesher, o: Dictionary, kind := "") -> void:
 		if kind == "" and (i * 7 + int(o.w) + int(o.get("k", 0))) % 5 == 0: continue # somebody's always got one off
 		side(m, o, q[0])
 		if o.has("gablet") and q[0] == 0 and absf(q[1] - o.gablet) < 1.0: m.at(v(0, 0, o.d / 2.0 + 0.45))
-		if o.style == "bungalow" and q[2] > FLOOR: m.at(v(0, 0, o.d / 2.0 + 1.75))
+		if o.porch == "deep" and q[2] > FLOOR: m.at(v(0, 0, o.d / 2.0 + 1.75))
 		var panes := maxi(1, roundi(q[3])) * 2
 		for k in panes: # between the bars
 			for j in 2: m.box(v(q[1] - q[3] / 2 + (k + 0.5) * q[3] / panes, q[2] + q[4] * (0.25 + 0.5 * j), 0.045), v(q[3] / panes - 0.05, q[4] / 2 - 0.05, 0.01), warm.darkened(0.08 * ((k + j) % 2)), 0, 0.95)
