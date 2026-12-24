@@ -45,6 +45,8 @@ const DID := {
 	"forum": [[["Norb", "I posted something today. People NODDED."], ["Mom", "How can you tell, on a computer?"], ["Norb", "There's a NUMBER."]], [["Norb", "Somebody on the forum agreed with me."], ["Mom", "Did you write down the date?"], ["Norb", "I wrote down the MINUTE."]]],
 	"radio": [[["Norb", "I found a new station. It's right in between two others."], ["Mom", "What do they play?"], ["Norb", "They were about to SAY."]], [["Norb", "There's somebody new on the radio. I said hello."], ["Mom", "Did he say it back?"], ["Norb", "He gave me the weather. It was FRIENDLY."]]],
 	"dream": [[["Norb", "I had a dream today."], ["Mom", "Was I in it?"], ["Norb", "You're in ALL of them. You're usually holding the coats."]], [["Norb", "I had a nap. In the daytime. On PURPOSE."], ["Mom", "Well, it suits you, hon. You've got color."]]],
+	"soap": [[["Norb", "That was a good one, today. With the..."], ["Mom", "Don't, hon. I'm still thinking about it."]], [["Norb", "He OUGHT to write things down, Mother."], ["Mom", "He does, sweetie. He forgets where."]]],
+	"mile": [[["Norb", "I went on the treadmill."], ["Mom", "I felt it in the plates, hon."], ["Norb", "A TENTH of a mile."], ["Mom", "They did move about that far."]], [["Norb", "My legs are tired. From using them on PURPOSE."], ["Mom", "I'll put you down for the bigger half."]]],
 	"comic": [[["Norb", "I bought something today. It goes in a sleeve."], ["Mom", "Are you going to read it?"], ["Norb", "Mother. It's in a SLEEVE."]], [["Norb", "I had a talk with a man at a truck, about a PRICE."], ["Mom", "Your grandfather was like that with melons."]]],
 	"tale": [[["Norb", "Somebody told me something today. I LISTENED."], ["Mom", "All the way to the end?"], ["Norb", "I only corrected one DATE."]], [["Norb", "People keep telling me things, Mother."], ["Mom", "You've got a face that stays put, sweetie. People like that."]]],
 	"cat": [[["Norb", "I met with a cat. We came to an UNDERSTANDING."], ["Mom", "Did it sit on you?"], ["Norb", "It sat NEAR me."]], [["Norb", "There's a cat who knows something. I asked it twice."], ["Mom", "What did it do?"], ["Norb", "It shut its eyes. SLOWLY."], ["Mom", "That means it likes you, hon."]]],
@@ -142,15 +144,18 @@ static func _seat(p: Person, at: Vector3, turn: float) -> Callable:
 		p.pose = was[2]
 
 
+static func did(id: String) -> Array: return DID.get(id, Today.more(id).get("mom", []))
+
+
 ## Two of the three things, told a way he hasn't told them lately.
 static func tell(ids: Array) -> Array:
 	var told: Dictionary = box().get_or_add("told", {})
-	var l: Array = ids.filter(func(id: String) -> bool: return DID.has(id))
+	var l: Array = ids.filter(func(id: String) -> bool: return not did(id).is_empty())
 	var out: Array = []
 	if TableDays.on() != "" and TableDays.num("went") == 1: out = TableDays.DAYS[TableDays.on()].mom.duplicate()
 	l.sort_custom(func(a: String, b: String) -> bool: return int(told.get(a, 0)) < int(told.get(b, 0)))
 	for id: String in l.slice(0, 2 if out.is_empty() else 1):
-		out += DID[id][int(told.get(id, 0)) % DID[id].size()]
+		out += did(id)[int(told.get(id, 0)) % did(id).size()]
 		told[id] = int(told.get(id, 0)) + 1
 	return out
 

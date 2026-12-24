@@ -7,6 +7,10 @@ extends RefCounted
 ## To add one: a line in ALL, how it's counted in count(), when it's on in can(), where it is in where(), and what he tells
 ## Mom about it in Supper.DID. It counts as done once count() has gone up.
 ##
+## A file in extras/ can add one of its own instead, with `static func todo() -> Dictionary`: {"id": "xx", "kind": "town",
+## "words": "Do the THING.", "at": "Where it is, in his words.", "n": how often he's done it, "can": whether he could go now,
+## "to": [place, thing], "name": "what the arrow calls it", "mom": [[["Norb", ...], ["Mom", ...]], [the same, another way]]}
+##
 ## Extras.box("today"): "list" [id], "was" [what it counted when it was written down], "ok" [0 or 1], "day" how many lists, "seen" he's looked at it,
 ## "good" how many suppers, "menu", "had" [ids lately], "swaps", "hide" 1 if it isn't to be in the corner
 
@@ -41,6 +45,8 @@ const ALL := {
 	"forum": ["home", "Be RIGHT about something, on the forum.", "The computer."],
 	"radio": ["home", "Find a NEW radio station.", "The radio rig. Turn it SLOWLY."],
 	"dream": ["home", "Have a NAP. Take notes.", "The bed."],
+	"soap": ["home", "Watch MOM'S STORIES. With Mom.", "The television, upstairs."],
+	"mile": ["home", "Go a TENTH OF A MILE.", "The treadmill. It's under the coats."],
 	"comic": ["town", "Buy ONE thing at the comics truck.", "The Longbox, on Maple Street."],
 	"tale": ["town", "Ask %s how it's GOING.", "And then let them finish."],
 	"cat": ["town", "Pet a CAT.", "There's one near here. There's one near everywhere."],
@@ -51,6 +57,20 @@ const ALL := {
 	"stakeout": ["town", "Sit in a lawn chair, and WATCH somebody.", "There's one out already. Facing them."]}
 
 static var _wait := 0.0
+
+
+## The ones other files have added.
+static func more(id: String) -> Dictionary:
+	for f: GDScript in Extras.having("todo"):
+		var d: Dictionary = f.call("todo")
+		if d.get("id", "") == id: return d
+	return {}
+
+
+static func ids() -> Array: return ALL.keys() + Extras.having("todo").map(func(f: GDScript) -> String: return f.call("todo").id)
+static func kind(id: String) -> String: return ALL[id][0] if ALL.has(id) else str(more(id).get("kind", ""))
+static func at(id: String) -> String: return ALL[id][2] if ALL.has(id) else str(more(id).get("at", ""))
+static func called(id: String, thing: String) -> String: return NAMES.get(id, str(more(id).get("name", thing.trim_prefix("@"))))
 
 
 static func box() -> Dictionary: return Extras.box("today")
@@ -93,8 +113,10 @@ static func count(id: String) -> int:
 		"goings": return Goings.ends().size() * 10 + Goings.part() * 2 + int(Goings.box().get("done", false))
 		"arcade": return _sum(Quarters.box().get("plays"))
 		"stakeout": return Stakeout.done()
+		"soap": return Lance.num("n")
+		"mile": return Mile.num("n")
 		"table": return _sum(TableDays.box().get("seen"))
-	return 0
+	return int(more(id).get("n", 0))
 
 
 ## Whether it's something he could go and do now.
@@ -122,8 +144,10 @@ static func can(id: String) -> bool:
 		"goings": return Goings.on() and Goings.now() != "" and not Goings.box().get("done", false)
 		"arcade": return G.did("been_mall")
 		"stakeout": return _chair() != []
+		"soap": return Lance.on()
+		"mile": return Mile.fresh()
 		"table": return TableDays.on() != "" and TableDays.num("went") == 0
-	return false
+	return more(id).get("can", false)
 
 
 ## Where the arrow goes for it: [place, thing]. Empty if it's anywhere.
@@ -149,6 +173,8 @@ static func where(id: String) -> Array:
 		"goings": return ["pudding", "go_it"]
 		"arcade": return ["mall", "cab0"]
 		"stakeout": return _chair()
+		"soap": return ["pudding", "tv"]
+		"mile": return ["basement", "treadmill"]
 		"table": return ["pudding", "fd_table"]
 		"cart":
 			for k: String in Uptown.sub("strays"): return ["up_town", "up_cart" + k]
@@ -157,7 +183,7 @@ static func where(id: String) -> Array:
 			for p: String in [G.place, "basement", "pudding"]: # whoever's nearest, for these few minutes
 				var l: Array = Cats.plan(int(G.seconds / Cats.TURN)).get(p, [])
 				if not l.is_empty(): return [p, "cats_" + l[0]]
-	return []
+	return more(id).get("to", [])
 
 
 static func _been(p: String) -> bool: return p in ["pudding", "basement"] or G.did("been_" + p)
@@ -185,14 +211,15 @@ static func _chair() -> Array:
 ## What he's written, with whoever it is.
 static func words(id: String) -> String:
 	if id == "table": return str(TableDays.DAYS.get(TableDays.on(), {}).get("pad", "See who's got the TABLE."))
+	if not ALL.has(id): return str(more(id).get("words", ""))
 	var t: String = ALL[id][1]
 	return t % (box().get("who", "somebody") as String) if "%s" in t else t
 
 
 # ================================================================ the list
 
-static func choices(kind := "") -> Array:
-	return ALL.keys().filter(func(id: String) -> bool: return (kind == "" or ALL[id][0] == kind) and id not in list() and can(id))
+static func choices(of := "") -> Array:
+	return ids().filter(func(id: String) -> bool: return (of == "" or kind(id) == of) and id not in list() and can(id))
 
 
 ## One he hasn't had lately, if there is one.
@@ -228,7 +255,7 @@ static func deal() -> bool:
 ## Something else instead. It needn't be the same kind of thing.
 static func swap(i: int) -> bool:
 	if ok(i): return false
-	var l := choices(ALL[list()[i]][0])
+	var l := choices(kind(list()[i]))
 	if l.size() < 2: l = choices()
 	if l.is_empty(): return false
 	_write(i, _pick(l))
@@ -250,7 +277,7 @@ static func look(g: Game) -> void:
 		if ok(i): continue
 		var id: String = list()[i]
 		if not knows(): box().was[i] = count(id)
-		if not ALL.has(id): # from some other version
+		if id not in ids(): # from some other version
 			swap(i)
 			continue
 		var n := count(id)
@@ -371,7 +398,7 @@ class Page extends Workshop.Paper:
 			var to := Today.where(Today.list()[at_])
 			var g: Game = Game.me
 			if to.is_empty() or not g.leads(to): return _say("I'm standing on it. Or as near as makes no difference." if not to.is_empty() and to[0] == G.place else "The arrow can't get there from here. I'll have to KNOW the way.")
-			way = to + [Today.NAMES.get(Today.list()[at_], str(to[1]).trim_prefix("@"))]
+			way = to + [Today.called(Today.list()[at_], to[1])]
 		Sound.play("good")
 		_shut()
 
@@ -435,7 +462,7 @@ class Page extends Workshop.Paper:
 			while px > 22 and Kit.hand.get_string_size(Today.words(id), HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > 540.0: px -= 1
 			hand(Vector2(r.position.x + 92, y + 40), Today.words(id), px, green if did else INK)
 			if did: draw_line(Vector2(r.position.x + 90, y + 32), Vector2(r.position.x + 96 + Kit.hand.get_string_size(Today.words(id), HORIZONTAL_ALIGNMENT_LEFT, -1, px).x, y + 29), green, 2.5)
-			else: hand(Vector2(r.position.x + 92, y + 74), Today.ALL[id][2], 23, Color("5a5a6a"))
+			else: hand(Vector2(r.position.x + 92, y + 74), Today.at(id), 23, Color("5a5a6a"))
 		var menu: String = Supper.MENU[Today.num("menu")][0]
 		hand(r.position + Vector2(92, 424), "Then SUPPER. Upstairs. At the table." if not Today.all_done() else "SUPPER'S ON. Upstairs. At the table.", 28, Color("8a2a2a"))
 		hand(r.position + Vector2(92, 458), "Tonight: %s." % menu, 24)
@@ -452,7 +479,7 @@ class Page extends Workshop.Paper:
 ## What the arrow calls it.
 const NAMES := {"odd": "Norb's card", "round": "the wagon", "cross": "the crossing", "lost": "the lost property", "night": "the night work board", "stand": "the snack stand", "petty": "the filing cabinet",
 	"cart": "a lost cart", "chore": "Mom's chart", "tip": "the red phone", "daily": "the calendar", "snack": "the laboratory", "tape": "the TV on the driveway", "pinball": "the pinball table", "forum": "the computer",
-	"radio": "the radio", "dream": "the bed", "comic": "the comics truck", "cat": "a cat", "goings": "whatever that is", "arcade": "the arcade", "stakeout": "a lawn chair", "table": "the folding table"}
+	"radio": "the radio", "dream": "the bed", "comic": "the comics truck", "cat": "a cat", "goings": "whatever that is", "arcade": "the arcade", "stakeout": "a lawn chair", "table": "the folding table", "soap": "the television", "mile": "the treadmill"}
 
 
 # ================================================================ the test
@@ -463,9 +490,9 @@ static func robot(g: Game) -> void:
 	await g.go("basement", "stairs")
 	g.ui.fade(0.0, 0.0)
 	if not g.place.things.has("td_pad"): bad.call("there's no pad")
-	for id: String in ALL:
-		if id != "table" and not Supper.DID.has(id): bad.call("he's got nothing to tell her about " + id)
-		if ALL[id][0] not in KINDS: bad.call("what sort of thing is " + id)
+	for id: String in ids():
+		if id != "table" and Supper.did(id).size() < 2: bad.call("he's got nothing to tell her about " + id)
+		if kind(id) not in KINDS: bad.call("what sort of thing is " + id)
 		if can(id) and where(id).is_empty(): bad.call("nowhere to go for " + id)
 	var seen := {}
 	for n in 60: # sixty lists
@@ -473,8 +500,8 @@ static func robot(g: Game) -> void:
 		if not deal(): bad.call("couldn't fill a page")
 		if list().size() != 3 or list()[0] == list()[1] or list()[1] == list()[2] or list()[0] == list()[2]: bad.call("the same thing twice: %s" % [list()])
 		for id: String in list(): seen[id] = int(seen.get(id, 0)) + 1
-	print("TODAY what turned up: ", seen, " and couldn't: ", ALL.keys().filter(func(id: String) -> bool: return not can(id)))
-	for id: String in ALL: # and the thing's there, where it says it is
+	print("TODAY what turned up: ", seen, " and couldn't: ", ids().filter(func(id: String) -> bool: return not can(id)))
+	for id: String in ids(): # and the thing's there, where it says it is
 		if not can(id): continue
 		var to := where(id)
 		if G.place != to[0]: await g.go(to[0], Vector3(5, 0, 5), 45.0, true)
