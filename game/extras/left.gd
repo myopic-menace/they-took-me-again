@@ -105,7 +105,10 @@ static func percent(l: Array) -> int:
 class Page extends Mini:
 	var at_ := 0
 	var list: Array = []
+	var share := 0
+	var more := 0 # how many kinds of thing he's no idea about, past the few that are on the page
 	var back := Callable()
+	const SOON := 6
 
 	func _init(options := {}) -> void:
 		super(options)
@@ -113,17 +116,21 @@ class Page extends Mini:
 
 	func begin() -> void:
 		back = o.get("back", Callable())
-		list = Left.all()
+		var l := Left.all()
+		share = Left.percent(l)
+		var none := l.filter(func(q: Array) -> bool: return q[1] == 0)
+		list = l.filter(func(q: Array) -> bool: return q[1] > 0) + none.slice(0, SOON)
+		more = maxi(0, none.size() - SOON)
 
 	func auto() -> void:
 		end()
 
 	func half() -> int:
-		return ceili(list.size() / 2.0)
+		return maxi(7, ceili(list.size() / 2.0))
 
 	## They get closer together when there are a lot of them.
 	func tall() -> float:
-		return minf(25.5, 384.0 / half())
+		return minf(28.0, 364.0 / half())
 
 	func cell(i: int) -> Rect2:
 		return Rect2(area.position + Vector2(24 + (i / half()) * 421, 60 + (i % half()) * tall()), Vector2(411, tall() - 1.5))
@@ -151,10 +158,10 @@ class Page extends Mini:
 		Sound.play("tick", -14.0)
 
 	func _draw() -> void:
-		var all_ := Left.percent(list)
 		frame("WHAT'S LEFT TO FIND", "%s: close" % Controls.key("back"))
-		var words := "%d%% of everything" % all_
+		var words := "%d%% of everything" % share
 		text(Vector2(area.end.x - 24 - Kit.bold.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, 26).x, area.position.y + 39), words, 26, UI.AMBER, Kit.bold)
+		var px_ := clampi(int(tall()) - 2, 13, 18)
 		for i in list.size():
 			var q: Array = list[i]
 			var r := cell(i)
@@ -163,12 +170,13 @@ class Page extends Mini:
 			if i == at_:
 				draw_rect(r, Color("24352d"))
 				draw_rect(r, UI.GREEN, false, 1.5)
-			text(r.position + Vector2(8, tall() / 2 + 5.5), "?  ?  ?" if new else q[0], 18, UI.DIM if new else UI.AMBER if full else UI.TEXT, Kit.bold)
+			text(r.position + Vector2(8, tall() / 2 + 5.5), "?  ?  ?" if new else q[0], px_, UI.DIM if new else UI.AMBER if full else UI.TEXT, Kit.bold)
 			var b := Rect2(r.position + Vector2(206, tall() / 2 - 5), Vector2(118, 10))
 			draw_rect(b, Color("2a2e34"))
 			draw_rect(Rect2(b.position, Vector2(b.size.x * q[1] / float(q[2]), b.size.y)), UI.AMBER if full else UI.GREEN)
 			var n := "" if new else "%d of %d" % [q[1], q[2]]
-			text(Vector2(r.end.x - 8 - Kit.ui.get_string_size(n, HORIZONTAL_ALIGNMENT_LEFT, -1, 17).x, r.position.y + tall() / 2 + 5.5), n, 17, UI.DIM if not full else UI.AMBER)
+			text(Vector2(r.end.x - 8 - Kit.ui.get_string_size(n, HORIZONTAL_ALIGNMENT_LEFT, -1, px_ - 1).x, r.position.y + tall() / 2 + 5.5), n, px_ - 1, UI.DIM if not full else UI.AMBER)
+		if more > 0: middle(Vector2(area.get_center().x, area.end.y - 90), "And %d more kind%s of thing he hasn't even heard of." % [more, "" if more == 1 else "s"], 17, UI.DIM, Kit.ui)
 		var q: Array = list[at_]
 		var say: String = q[4] if q[1] == 0 else "That's all of them. ALL of them. He'd like somebody to say something." if q[1] >= q[2] else q[3]
 		var px := 23
