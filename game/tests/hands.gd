@@ -100,6 +100,7 @@ func _ready() -> void:
 	await moods()
 	await small_games()
 	await holding()
+	await winded()
 	await sneaking()
 	await photos()
 	await bus()
@@ -289,7 +290,7 @@ func menus() -> void:
 		for k in 8:
 			if row[0].call() != said: await press(JOY_BUTTON_DPAD_RIGHT)
 		check(row[0].call() == said, "and right puts it back")
-	page().at_ = 1
+	page().at_ = page().rows.find_custom(func(row: Array) -> bool: return row[0] is Callable and str(row[0].call()).begins_with("Music"))
 	Settings.music = 1.0
 	stick(Vector2(-1, 0))
 	await frames(70)
@@ -940,6 +941,93 @@ func helped(run: Callable) -> void:
 
 
 ## Holding a direction, holding the button, and the ways out, in games that each had their own idea of it.
+## Running, and getting tired of it. He's on the spot: put back every step, so there's nothing to run into.
+func winded() -> void:
+	await jump("after")
+	G.flags["files"] = true
+	await g.go("pudding", "porch")
+	await read_on()
+	var was := Settings.level
+	var at := g.place.nearest_free(Vector3(40.0, 0, 37.2))
+	var run := func(secs: float) -> Dictionary: # the slowest he went once he'd got going, and when he'd had enough
+		var r := {"slow": 9.0, "spent": -1.0, "again": -1.0}
+		var quiet := 0 # since somebody last wanted a word
+		var ran := 0
+		stick(Vector2(1, 0))
+		Input.action_press("g_run")
+		for i in int(secs * 60.0):
+			g.norb.position = at
+			await frames(1)
+			if g.busy:
+				if i % 10 == 0: await press(JOY_BUTTON_A)
+				stick(Vector2(1, 0))
+				quiet = 0
+				if r.spent < 0.0: # he's had a rest: from the beginning, then
+					ran = 0
+					Wind.reset()
+				continue
+			quiet += 1
+			ran += 1
+			if quiet > 30: r.slow = minf(r.slow, g.norb.speed)
+			if Wind.spent and r.spent < 0.0: r.spent = ran / 60.0
+			if not Wind.spent and r.spent >= 0.0 and r.again < 0.0: r.again = ran / 60.0
+		Input.action_release("g_run")
+		stick(Vector2.ZERO)
+		await frames(20)
+		return r
+	var undisturbed := func() -> void: # somebody always wants a word
+		for i in 6:
+			await read_on()
+			if page() == null and g.busy == 0: return
+			await press(JOY_BUTTON_B if i % 2 else JOY_BUTTON_A)
+			await frames(20)
+	for k in 4:
+		Settings.level = k
+		G.fizz = 1.0
+		await undisturbed.call()
+		Wind.reset()
+		var r: Dictionary = await run.call(60.0)
+		check(r.spent > 7.0 and r.spent < 18.0, "level %d: he's out of breath after %.1f s of running" % [k, r.spent])
+		check(r.again > 0.0 and r.again - r.spent < 7.0, "level %d: and even walking on, he can run again %.1f s later" % [k, r.again - r.spent])
+		check(r.slow > 2.4, "level %d: he's never slower than a walk, %.2f" % [k, r.slow])
+		Wind.left = 0.0
+		Wind.spent = true
+		await frames(60 * 4)
+		check(not Wind.spent and Wind.left > 0.6, "level %d: a short stop gets it back" % k)
+		check(not g.norb.puffed, "level %d: and he stands up straight" % k)
+		for what: String in ["tick", "trouble", "alarm"]: # whatever's after him, or has a clock on it
+			Wind.left = 0.0
+			Wind.spent = true
+			if what == "tick": g.story.now["tick"] = func(_dt: float) -> void: pass
+			if what == "trouble": Trouble.ev = {"kind": "none", "g": g, "at": g.place, "t": 0.0, "limit": 999.0, "nodes": [], "say": 0.0, "won": false, "q": []}
+			var going := 9.0
+			var quiet := 0
+			stick(Vector2(1, 0))
+			Input.action_press("g_run")
+			for i in 60 * 20:
+				if what == "alarm": g.alarm = 0.3
+				g.norb.position = at
+				await frames(1)
+				if g.busy:
+					if i % 10 == 0: await press(JOY_BUTTON_A)
+					stick(Vector2(1, 0))
+					quiet = 0
+				else: quiet += 1
+				if quiet > 60: going = minf(going, g.norb.speed)
+			Input.action_release("g_run")
+			stick(Vector2.ZERO)
+			g.story.now.erase("tick")
+			Trouble.ev = {}
+			g.alarm = 0.0
+			check(going > 4.2, "level %d: with %s going on he doesn't tire, %.2f" % [k, what, going])
+			await frames(4)
+			await undisturbed.call()
+	Settings.level = was
+	Wind.reset()
+	G.save()
+	check(not FileAccess.get_file_as_string(G.PATH).contains("wind"), "breath isn't in the save")
+
+
 func holding() -> void:
 	var score := [-1.0]
 	var run := func(m: Mini) -> void:
@@ -1079,7 +1167,7 @@ func locks() -> void:
 	for id: String in Keys.LOCKS:
 		var q: Dictionary = Keys.LOCKS[id]
 		if not q.has("hours"): continue
-		G.items.erase(q.key)
+		G.items.erase(q.get("key", ""))
 		Extras.box("keys").clear()
 		var mid := Vector3((q["in"] as Rect2).get_center().x, 0, (q["in"] as Rect2).get_center().y)
 		var shut := func() -> bool: return g.place.doors.any(func(d: Dictionary) -> bool: return d.id == id and d.lock != "")
@@ -1091,7 +1179,12 @@ func locks() -> void:
 		await g.go(q.place, mid) # a save in there, at an hour when it's shut
 		await frames(90)
 		check(not shut.call(), "nor when he comes back in there")
-		g.norb.position = g.place.nearest_free(g.place.things[q.at[0]].at)
+		g.norb.position = g.place.nearest_free(g.place.spots.values()[0])
+		if q.has("empty"): # once they've all gone home
+			for who: String in g.place.folk.keys():
+				if (q["in"] as Rect2).has_point(Vector2(g.place.folk[who].position.x, g.place.folk[who].position.z)):
+					g.place.folk[who].set_meta("away", true) # that's how somebody's at home: they're under the floor
+					g.place.folk[who].position.y = -40.0
 		await frames(90)
 		check(shut.call() and Keys.closed(id), "but it does once he's gone")
 		g.set_hour(float(q.hours[1]) + 0.5, true)

@@ -407,7 +407,7 @@ class Page extends Mini:
 		var px := 30
 		while Kit.bold.get_string_size(p[1], HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > 690: px -= 1
 		text(r.position + Vector2(136, 38), p[1], px, ink, Kit.bold)
-		draw_multiline_string(Kit.hand, r.position + Vector2(136, 70), p[2], HORIZONTAL_ALIGNMENT_LEFT, 684, 23, 4, Color("23407a"))
+		draw_multiline_string(Kit.hand, r.position + Vector2(136, 70), p[2], HORIZONTAL_ALIGNMENT_LEFT, 684, fit(Kit.hand, p[2], 23, 684, 104), 4, Color("23407a"))
 		var known := Daily.known()
 		for i in 6:
 			var q := Daily.who(G.daily.line[i])
