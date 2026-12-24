@@ -487,7 +487,7 @@ func cases_open() -> bool:
 
 ## The case that wants this thing looked at next: the one he is following first, then any.
 func case_at(id: String) -> String:
-	if not cases_open() or G.place not in ["pudding", "basement", "farm", "east", "home", "moon", "mall", "hill", "lake", "under", "fair", "school"]:
+	if not cases_open() or G.place not in ["pudding", "basement", "farm", "east", "home", "moon", "mall", "hill", "lake", "under", "fair", "school"] and not Extras.table("PLACES").get(G.place, {}).get("cases", false):
 		return ""
 	var l: Array = [G.follow] if G.follow != "" else []
 	var fresh: Array = []

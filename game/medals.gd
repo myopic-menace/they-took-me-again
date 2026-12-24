@@ -1,7 +1,7 @@
 class_name Medals
 ## Medals he's awarded himself. Nobody else was going to. Each is [name, what it's for, a hint while it's still a secret].
 
-const LIST := {
+const OWN_LIST := {
 	"first": ["The Order Of The Outdoors", "For going outside. On PURPOSE.", "Leave the basement."],
 	"case1": ["Detective, Third Class", "For closing a case. There were witnesses.", "Close a town case."],
 	"case10": ["Detective, Second Class", "Ten cases. The Sheriff's closed none. I've checked.", "Close ten."],
@@ -50,6 +50,14 @@ const LIST := {
 	"streak": ["Never Wrong", "Five in a row, first go. I've told everyone. I've told STEVE.", "Name the right name, first time, five times running."],
 	"medal": ["The Medal Medal", "For having every other medal. It's a picture of the other medals.", "Get the rest."],
 }
+
+static var _all_list: Dictionary = {}
+## All of them, with the ones from extras/.
+static var LIST: Dictionary:
+	get:
+		if _all_list.is_empty(): _all_list = OWN_LIST.merged(Extras.table("MEDALS"))
+		return _all_list
+
 
 
 static func closed() -> int:
@@ -108,7 +116,7 @@ static func earned(id: String) -> bool:
 		"petty": return Petty.solved() >= 10
 		"streak": return int(G.petty.get("best", 0)) >= 5
 		"medal": return won() >= LIST.size() - 1
-	return false
+	return Extras.medal(id)
 
 
 static func won() -> int:
