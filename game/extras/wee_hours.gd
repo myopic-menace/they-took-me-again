@@ -32,6 +32,8 @@ const WAKE := {
 const FACTS := [["night", "Half the planet's asleep right now. The OTHER half's covering for them."], ["night", "A town this quiet weighs about four pounds less. It's all the TALKING that's gone."],
 	["night", "Dolphins sleep with one half of the brain at a time. My mother does it with one EAR."]]
 
+const BACK := ["Sorry. I was in the back.", "I forgot my keys.", "I saw the light on."]
+
 static var _next := 0.0
 static var _found := "" # the last empty shop he said something about
 
@@ -71,7 +73,9 @@ static func settle(g: Game, now := false) -> void:
 		var go := on() and due(g, who)
 		if go == away(w): continue
 		var at: Vector3 = w.get_meta("away") if away(w) else w.position
-		if not now and (at.distance_to(g.norb.position) < FAR or p.seen(at)): continue
+		var back := not go and needed(g, who) and at.distance_to(g.norb.position) > 1.0 # he's picked a case that wants them, right there in the empty shop
+		var near := at.distance_to(g.norb.position) < FAR or p.seen(at)
+		if not now and near and not back: continue
 		if go:
 			w.set_meta("away", at)
 			w.position = Vector3(at.x, UNDER, at.z)
@@ -81,6 +85,10 @@ static func settle(g: Game, now := false) -> void:
 			w.position = at
 			p.things["@" + who]["reach"] = 1.4
 			Astir.box()["furnished"] = -1
+			if near and not now:
+				Sound.play("door", -8.0)
+				g.face(w, g.norb)
+				g.bark(BACK.pick_random(), w)
 
 
 static func people(p: Place) -> void:
@@ -132,7 +140,11 @@ static func asleep(s: Story, who: String) -> bool:
 ## Up, and beside the bed, till he's gone again.
 static func rise(g: Game, p: Person) -> void:
 	p.pose = "stand"
-	p.position = g.place.nearest_free(Vector3(p.position.x + 1.0, 0, p.position.z))
+	var by := p.position
+	for q: Vector3 in [Vector3(1.0, 0, 0), Vector3(-1.0, 0, 0), Vector3(1.0, 0, 1.1), Vector3(-1.0, 0, 1.1), Vector3(2.4, 0, 0), Vector3(-2.4, 0, 0)]: # whichever side he isn't standing on
+		var at := g.place.nearest_free(Vector3(by.x + q.x, 0, by.z + q.z))
+		p.position = at
+		if at.distance_to(g.norb.position) > 0.9 and g.place.clear(at, g.norb.position): break
 	p.remove_meta("out")
 	p.set_meta("up", Hours.part())
 	g.face(p, g.norb)
@@ -164,6 +176,14 @@ static func robot(g: Game) -> void:
 			fail.call(not away(g.place.folk["Kiran"]), "Kiran's gone home, and %s needs him" % c.id)
 			break
 	G.follow = ""
+	settle(g, true)
+	var k: Person = g.place.folk["Kiran"]
+	g.norb.position = g.place.nearest_free(k.get_meta("away", k.position) + Vector3(0, 0, 2.6)) # and he comes back if the case is picked in his shop
+	for c: Dictionary in Cases.LIST:
+		if Cases.is_open(c.id) and int(G.cases.get(c.id, 0)) == 0 and Cases.next(c.id).get("at", "") == "@Kiran": G.follow = c.id
+	settle(g)
+	fail.call(G.follow == "" or not away(k), "he's standing in an empty shop, and %s needs somebody in it" % G.follow)
+	G.follow = ""
 	# and the ones with beds are in them
 	await g.go("pudding", "porch")
 	for who: String in WAKE:
@@ -174,6 +194,7 @@ static func robot(g: Game) -> void:
 		fail.call(g.norb.position.distance_to(w.position) < 1.9, "nobody can get to %s's bed" % who)
 		fail.call(not await asleep(g.story, who), "%s wouldn't wake up" % who)
 		fail.call(w.pose == "stand" and w.position.y < 0.1, "%s is still lying down" % who)
+		fail.call(w.position.distance_to(g.norb.position) > 0.8, "%s got up inside him" % who)
 	G.follow = follow
 	G.cases = cases
 	g.set_hour(14.0, true)

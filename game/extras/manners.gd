@@ -53,8 +53,7 @@ static func searched(s: Story, _id: String) -> void:
 	g.face(p, g.norb)
 	g.bark(line(house, 1), p)
 	if g.robot or randf() > 0.5: return
-	await g.wait(2.2)
-	if is_instance_valid(p): g.bark(BACK.pick_random())
+	g.get_tree().create_timer(2.4).timeout.connect(func() -> void: if g.norb and g.busy == 0 and g.place.key == "pudding": g.bark(BACK.pick_random()))
 
 
 static func tick(g: Game, dt: float) -> void:
