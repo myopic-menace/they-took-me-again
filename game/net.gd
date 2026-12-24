@@ -312,6 +312,22 @@ class Browser extends Mini.Computer:
 		where = b[0]
 		_open_page(b.slice(1))
 
+	func go_to(i: int) -> void:
+		_hang_up()
+		super(i)
+
+	## Back to everybody he knows, on whoever it was.
+	func _hang_up() -> void:
+		if with != "": row = maxi(0, range(Net.BUDDIES.size()).filter(func(i: int) -> bool: return Net.BUDDIES[i][0] == with).max())
+		with = ""
+		talk = -1
+		picks = []
+		queue = []
+
+	func called(i: int) -> String: # and how much there is to read
+		var n: int = Net.unread() if i == 4 else o.apps[1][1].filter(func(q: Dictionary) -> bool: return not G.looked.has("pc_" + q.title)).size() if i == 1 else 0
+		return str(o.apps[i][0]).get_slice(" (", 0) + (" (%d)" % n if n > 0 else "")
+
 	func use() -> void:
 		if app == 0 and open and items()[row].has("act"): where = "" # what's opened from the board comes back to the board
 		super()
@@ -379,10 +395,10 @@ class Browser extends Mini.Computer:
 		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 			for i in o.apps.size():
 				if tab(i).has_point(mouse_at(e)):
-					talk = -1; with = ""
+					go_to(i)
+					return
 		var tabs: bool = e.is_action_pressed("g_right") or e.is_action_pressed("g_left") or e.is_action_pressed("g_next") or e.is_action_pressed("g_prev")
 		if app < 3 or (tabs and with == "") or (e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT and (shut().has_point(mouse_at(e)) or mouse_at(e).y < screen().position.y + 88)):
-			if app == 3 and tabs: open = false
 			super(e)
 			return
 		var up: bool = e.is_action_pressed("g_up")
@@ -407,7 +423,7 @@ class Browser extends Mini.Computer:
 			return
 		if e.is_action_pressed("g_back"):
 			get_viewport().set_input_as_handled()
-			if app == 4 and with != "": Sound.play("key", -4.0); with = ""; talk = -1; row = 0
+			if app == 4 and with != "": Sound.play("key", -4.0); _hang_up()
 			elif app == 3 and _can_go_back(): _go_back()
 			else: Sound.play("key", -4.0); end()
 			return
@@ -426,7 +442,7 @@ class Browser extends Mini.Computer:
 				if up: row = maxi(0, row - 1)
 				if down: row = mini(picks.size() - 1, row + 1)
 				if use_ and thought > 0.35: _pick(row)
-			elif use_ and queue.is_empty(): with = ""; talk = -1; row = 0
+			elif use_ and queue.is_empty(): _hang_up()
 			elif use_: next_in = 0.0
 			return
 		if load_t < 0.5: return
@@ -482,9 +498,9 @@ class Browser extends Mini.Computer:
 
 	func foot() -> String:
 		if app == 4:
-			return "%s/%s switch tabs   %s opens   %s leaves" % [Controls.key("prev"), Controls.key("next"), Controls.key("use"), Controls.key("back")] if with == "" else ("%s says it" % Controls.key("use") if not picks.is_empty() else "%s goes back" % Controls.key("back"))
+			return "%s   %s opens   %s leaves" % [tabs_are(), Controls.key("use"), Controls.key("back")] if with == "" else ("%s says it" % Controls.key("use") if not picks.is_empty() else "%s goes back" % Controls.key("back"))
 		if app == 3:
-			return ("%s clicks   " % Controls.key("use") if at_ >= 0 else "There's more   " if scroll < deep - 1.0 else "") + "%s %s" % [Controls.key("back"), "goes back" if _can_go_back() else "leaves"] + ("   %s/%s switch tabs" % [Controls.key("prev"), Controls.key("next")])
+			return ("%s clicks   " % Controls.key("use") if at_ >= 0 else "There's more   " if scroll < deep - 1.0 else "") + "%s %s" % [Controls.key("back"), "goes back" if _can_go_back() else "leaves"] + "   " + tabs_are()
 		return super()
 
 	func body(page_: Rect2) -> void:
@@ -579,7 +595,9 @@ class Browser extends Mini.Computer:
 							on.middle(Vector2(cx - 81 + i * 32, y + 37), s[i], 36, Color("ff5a3a"))
 				"pic":
 					h = float(b[2]) + 16
-					if _in(y, h, view): Pic.draw(on, b[1], Rect2(cx - 230, y + 4, 460, b[2]), t)
+					if _in(y - 60, h + 60, view):
+						Pic.draw(on, b[1], Rect2(cx - 230, y + 4, 460, b[2]), t)
+						on.draw_rect(Rect2(cx - 230, y + 4 + b[2], 460, 60), Color(p.bg)) # a photo stops at its edge
 			y += h
 		_fits(y + seen - view.position.y + 30)
 		_side(on, view)

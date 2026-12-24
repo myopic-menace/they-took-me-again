@@ -107,6 +107,48 @@ func _ready() -> void:
 	get_tree().quit(bad)
 
 
+## Closer and farther for as long as the other stick, or a key, is held.
+func zooming() -> void:
+	for way: float in [-1.0, 1.0]:
+		var e := InputEventJoypadMotion.new()
+		e.axis = JOY_AXIS_RIGHT_Y
+		e.axis_value = way
+		Input.parse_input_event(e)
+		await frames(2)
+		var last: float = g.stage.zoom
+		var from := last
+		var most := 0.0
+		var moved := 0
+		for i in 45:
+			await frames(1)
+			most = maxf(most, absf(g.stage.zoom - last))
+			if (g.stage.zoom - last) * way > 0.0: moved += 1
+			last = g.stage.zoom
+		check(moved > 40 and most < 0.4 and absf(last - from) > 2.0, "holding the stick %s goes on smoothly: %.1f to %.1f, %.2f at most in one frame" % ["down" if way > 0 else "up", from, last, most])
+		e = e.duplicate()
+		e.axis_value = 0.0
+		Input.parse_input_event(e)
+		await frames(50)
+		last = g.stage.zoom
+		await frames(20)
+		check(absf(g.stage.zoom - last) < 0.05, "and stops when he lets go")
+	var was: float = g.stage.want_zoom
+	for down: bool in [true, false]:
+		var k := InputEventKey.new()
+		k.physical_keycode = KEY_EQUAL
+		k.pressed = down
+		Input.parse_input_event(k)
+		await frames(30)
+	check(g.stage.want_zoom < was * 0.8, "a held key does the same")
+	was = g.stage.want_zoom
+	var w := InputEventMouseButton.new()
+	w.button_index = MOUSE_BUTTON_WHEEL_DOWN
+	w.pressed = true
+	Input.parse_input_event(w)
+	await frames(3)
+	check(g.stage.want_zoom > was, "and the wheel goes a step at a time")
+
+
 ## Who made it: plays before the title, whatever he holds or presses, and hands over.
 func studio() -> void:
 	page().queue_free()
@@ -222,6 +264,23 @@ func menus() -> void:
 		for k in 8:
 			if row[0].call() != said: await press(JOY_BUTTON_DPAD_RIGHT)
 		check(row[0].call() == said, "and right puts it back")
+	page().at_ = 1
+	Settings.music = 1.0
+	stick(Vector2(-1, 0))
+	await frames(70)
+	stick(Vector2.ZERO)
+	await frames(2)
+	check(Settings.music < 0.7, "holding left goes on turning the music down: %.1f" % Settings.music)
+	Settings.music = 1.0
+	var shook: bool = Settings.rumble
+	var menu_ := page() as Mini.Menu
+	for i in menu_.rows.size(): if menu_.rows[i][0] is Callable and "umble" in str(menu_.rows[i][0].call()): menu_.at_ = i
+	stick(Vector2(-1, 0))
+	await frames(70)
+	stick(Vector2.ZERO)
+	await frames(2)
+	check(Settings.rumble != shook, "but it flicks a switch only once")
+	Settings.rumble = shook
 	Settings.jolts = false
 	page().at_ = page().rows.size() - 3
 	await press(JOY_BUTTON_A)
@@ -260,6 +319,7 @@ func menus() -> void:
 	await read_on()
 	await frames(5)
 	check(g.story.now.id == "pie" and G.follow == "pie", "the first case opens")
+	await zooming()
 	await press(JOY_BUTTON_LEFT_SHOULDER)
 	check(page() is Cases.Files, "LB opens the case files")
 	await press(JOY_BUTTON_RIGHT_SHOULDER)
@@ -428,6 +488,9 @@ func paintings() -> void:
 		check(ResourceLoader.exists("res://art/%s.webp" % id), "the picture of " + id)
 		check(q[6] != "", "his words about " + id)
 		check(Prints.rough(id) != "", "where to look for " + id)
+		check(Atlas.WORLD.any(func(p: Array) -> bool: return p[0] == q[1]), "he can go back for " + id)
+	var home := Prints.LIST.keys().filter(func(id: String) -> bool: return Prints.LIST[id][1] == "basement" or Prints.rough(id).begins_with("Upstairs"))
+	check(home.size() <= 3, "no more than three things to read at home, and there are %d" % home.size())
 	for who: String in Art.FACES:
 		check(Art.face(who, Cast.look(who)) != null, "the face of " + who)
 	for l: Array in Art.VIEWS.values() + [Art.SPOTS.values()]:
