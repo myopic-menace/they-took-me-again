@@ -973,7 +973,7 @@ func _process(dt: float) -> void:
 	var beside := Settings.large and goal_box.visible # there's no room in the middle: between the box and what's in the other corner
 	warning.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if beside else TextServer.AUTOWRAP_OFF
 	warning.offset_left = goal_box.offset_right + 12.0 if beside else 0.0
-	warning.offset_right = 0.0 if not beside else minf(-370.0 if low > 60.0 else -12.0, _mood_rect().position.x - size.x - 12.0 if moods.get_child_count() > 0 else 0.0)
+	warning.offset_right = 0.0 if not beside else minf(-450.0 if low > 60.0 else -12.0, _mood_rect().position.x - size.x - 12.0 if moods.get_child_count() > 0 else 0.0)
 	if notes.visible: # just over the names, out of everybody's way
 		notes.size = notes.get_combined_minimum_size()
 		for c: Control in notes.get_child(0).get_children().slice(1): # a very long list loses its oldest first, and never the one with the ring

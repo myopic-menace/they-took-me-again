@@ -522,6 +522,16 @@ class Note extends Control:
 	var sit: HmSits
 	var t := 0.0
 
+	func _init() -> void:
+		add_to_group("corner") # what's up with him goes under it
+
+	func low() -> float:
+		if sit == null or not visible: return 0.0
+		var y := 64.0 + tall() + 14.0
+		return 56.0 + (y - 56.0) * 1.2 if Settings.large else y
+
+	func tall() -> float: return 58.0 + maxi(1, sit.want.size()) * 62.0 + (34.0 if sit.odd and sit.odd.heard != "" else 0.0)
+
 	func _process(dt: float) -> void:
 		t += dt
 		visible = Game.me.busy == 0
@@ -532,7 +542,7 @@ class Note extends Control:
 		UI.closer(self, Vector2(size.x - 18, 56), 1.2)
 		var l: Array = sit.want
 		var w := 356.0
-		var r := Rect2(size.x - w - 18.0, 64.0, w, 58.0 + maxi(1, l.size()) * 62.0 + (34.0 if sit.odd and sit.odd.heard != "" else 0.0))
+		var r := Rect2(size.x - w - 18.0, 64.0, w, tall())
 		draw_rect(r.grow(4), Color(0, 0, 0, 0.4))
 		draw_rect(r, Color("f4eed8"))
 		draw_rect(Rect2(r.position + Vector2(w / 2 - 34, -8), Vector2(68, 16)), Color(0.85, 0.8, 0.55, 0.85))
