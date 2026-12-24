@@ -20,6 +20,8 @@ var half := 0 # --half=1 to 4 plays every fourth case, and takes the others as s
 var clumsy := false
 var looking := false # --look: what stands in what, wherever he goes
 var looked := {}
+var boxes: Array = []
+var standing_in := {} # who's in what, and for how many frames
 var quits := false
 var quit_at := ""
 var film := "" # folder for pictures
@@ -1096,6 +1098,13 @@ func _process(dt: float) -> void:
 			var l: Dictionary = load("res://tests/overlap.gd").check(g.place)
 			for s: String in l:
 				if not looked.has(G.place + s):
+					looked[G.place + s] = 1
+					print("LOOK %s, %s: %s" % [G.place, id, s])
+			boxes = load("res://tests/overlap.gd").boxes(g.place)
+		if g.busy > 0: # where the story stands them
+			for s: String in load("res://tests/overlap.gd").people(g.place, boxes, g.norb, 0.2):
+				standing_in[s] = int(standing_in.get(s, 0)) + 1
+				if standing_in[s] == 20 and not looked.has(G.place + s):
 					looked[G.place + s] = 1
 					print("LOOK %s, %s: %s" % [G.place, id, s])
 	if news and g.busy == 0 and g.norb and not offered.has("at" + id + G.place):

@@ -1,6 +1,6 @@
 extends Node
 ## Whoever wears a coat, from every side, standing, walking, running and sneaking: nothing he has on under it may come
-## through. godot --headless --path game res://tests/coats.tscn
+## through, and an apron, a tie, straps or a print has to lie on whoever wears it. godot --headless --path game res://tests/coats.tscn
 ## Pictures instead: xvfb-run -a godot --path game --rendering-driver opengl3 res://tests/coats.tscn -- --window --out=/tmp/coats [--who=Norb]
 
 const WAYS := {"standing": [0.0, false], "walking": [1.6, false], "running": [4.2, false], "sneaking": [1.2, true]}
@@ -39,12 +39,17 @@ func _ready() -> void:
 	var done := {} # the same shape twice is the same answer
 	for who: String in all:
 		var l: Dictionary = all[who].duplicate()
-		if not l.has("coat") or l.get("alien", false): continue
+		var gone := sunk(l)
+		if gone != "":
+			bad += 1
+			print("SUNK IN: ", who, ", ", gone)
+		if not l.has("coat"): continue
 		n += 1
-		var shape := [l.get("belly", 0.0), l.has("dress"), l.get("shorts", false), l.has("apron")]
+		var shape := [l.get("belly", 0.0), l.has("dress"), l.get("shorts", false), l.has("apron"), l.get("alien", false), l.get("wide", 1.0)]
 		if done.has(shape): continue
 		done[shape] = true
 		l.merge(UNDER if l.has("dress") else {"top": UNDER.top, "legs": UNDER.legs}, true)
+		if l.get("alien", false): l.skin = UNDER.top
 		l.coat = "0000ff"
 		l.erase("tie"); l.erase("print")
 		for way: String in WAYS:
@@ -70,7 +75,7 @@ func through(l: Dictionary, speed: float, sneak: bool) -> Dictionary:
 		var parts: Array = []
 		for m: MeshInstance3D in p.find_children("*", "MeshInstance3D", true, false):
 			var a := m.mesh.surface_get_arrays(0) if m.mesh is ArrayMesh and m.mesh.get_surface_count() else []
-			if not a.is_empty() and m.get_parent() != p._head: parts.append([m.mesh.generate_triangle_mesh(), m.global_transform.affine_inverse(), a[Mesh.ARRAY_COLOR]])
+			if not a.is_empty() and m.get_parent() != p._head and (m.get_parent() == p._torso or not p.alien): parts.append([m.mesh.generate_triangle_mesh(), m.global_transform.affine_inverse(), a[Mesh.ARRAY_COLOR]])
 		var mid: Vector3 = p._torso.global_position
 		for turn in range(3, 360, 30): # a little off, so no look runs along a seam
 			for tilt: float in [0.0, 32.0]: # level, and the way the game looks at him
@@ -94,11 +99,39 @@ func through(l: Dictionary, speed: float, sneak: bool) -> Dictionary:
 						var name_: String = NAMES.get(c.to_html(false), "")
 						if name_ == "": continue
 						var at: Vector3 = p._torso.global_transform.affine_inverse() * (from + to * near)
-						if at.z > 0.03: continue # it's open in front
-						if at.y < -0.45: continue # and it stops at his knees
+						if at.z > 0.03 and not p.alien: continue # it's open in front
+						if at.y < (-0.08 if p.alien else -0.45): continue # and it stops at his knees
+						if p.alien and at.y > 0.78: continue # that's his neck
 						out[name_] = out.get(name_, 0) + 1
 	p.free()
 	return out
+
+
+## What he has on his front has to be on it, and not half inside him. The names of what isn't.
+func sunk(l: Dictionary) -> String:
+	if l.has("coat") or l.has("goose") or l.has("sock") or l.has("cube"): return ""
+	var a: bool = l.get("alien", false)
+	var gone: PackedStringArray = []
+	for q: Array in [["apron", 0.0, 0.26 if a else 0.12, 0.22], ["tie", 0.0, 0.42 if a else 0.33, 0.13], ["straps", 0.12, 0.3, 0.17], ["print", 0.07, 0.31, 0.05]]:
+		if not l.has(q[0]) or a and q[0] in ["straps", "print"]: continue
+		var one := l.duplicate()
+		for k: String in ["apron", "tie", "straps", "print", "badge", "lanyard", "sash", "belt", "beard"]: one.erase(k)
+		one[q[0]] = "ffff00"
+		var p := Person.make("front", one)
+		add_child(p)
+		var shape: TriangleMesh
+		var paint: PackedColorArray
+		for m in p._torso.get_children():
+			if m is MeshInstance3D:
+				shape = m.mesh.generate_triangle_mesh()
+				paint = m.mesh.surface_get_arrays(0)[Mesh.ARRAY_COLOR]
+		for i in 9:
+			var hit := shape.intersect_ray(Vector3(q[1] + 0.003, q[2] + q[3] * (i - 4) / 4.0 + 0.002, 3), Vector3(0, 0, -1))
+			if hit.is_empty() or paint[int(hit.face_index) * 3].to_html(false) != "ffff00":
+				gone.append(q[0])
+				break
+		p.free()
+	return ", ".join(gone)
 
 
 ## Eight ways round, one row for each way of getting about. With --everybody: four ways round, sixteen people to a picture.
