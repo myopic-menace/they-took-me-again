@@ -32,13 +32,13 @@ const CASES := [
 				["Norb", "The FACT FINDER. Banana seat. A flag on the back. A crate, for EVIDENCE. I was NINE, Dale."], ["Sheriff Buckley", "Says you left it by the hedge at home, and went in for a popsicle."],
 				["Norb", "Cherry. And when I came out, it was GONE. That was thirty YEARS ago."], ["Sheriff Buckley", "Well. I've been busy, son."], ["Norb", "And what did you find, when you looked in the hedge?"], ["Sheriff Buckley", "In it?"], ["Norb", "..."], ["Sheriff Buckley", "..."]]},
 			{"at": "bi_hedge", "place": "pudding", "hint": "The hedge at home. It's had thirty years to think about what it's done.", "got": "It's IN the hedge. No wheel, no chain, no seat. And a note, for the thief.", "talk": [
-				["Norb", "That's a handlebar."], ["Norb", "That's MY handlebar."], ["Norb", "It's been in here the whole time. The hedge just grew round it. Like a HUG."], ["Norb", "Somebody's had the front wheel off. And the chain. And the SEAT."],
+				["Norb", "That's a handlebar."], ["Norb", "That's MY handlebar."], ["Norb", "It's been in here the whole time. The hedge just grew around it. Like a HUG."], ["Norb", "Somebody's had the front wheel off. And the chain. And the SEAT."],
 				["Norb", "There's a sandwich bag, tied to the frame. With a note in it."], ["Norb", "\"DEAR THIEF. HA HA. YOU CAN'T RIDE IT NOW. THE WHEEL IS HELPING SOME BEANS.\""], ["Norb", "He's TAUNTING me. In crayon. What sort of a MANIAC uses crayon?"]]},
 			{"at": "bi_wheel", "place": "pudding", "hint": "\"THE WHEEL IS HELPING SOME BEANS.\" Somebody's growing beans up a wheel.", "got": "The wheel was helping some beans. Who hides a thing, and leaves DIRECTIONS?", "talk": [
 				["Norb", "Beans. And they're growing up a bicycle WHEEL."], ["Norb", "Excuse me, beans. ...They let go. They were very nice about it."], ["Norb", "There's another bag. \"WRONG AGAIN, THIEF. THE CHAIN IS GUARDING A GATE.\""],
 				["Norb", "Who hides something, and then leaves DIRECTIONS?"], ["Norb", "...I would. But I'm THOROUGH."]]},
 			{"at": "bi_chain", "place": "pudding", "hint": "\"THE CHAIN IS GUARDING A GATE.\" It'll be the best guarded gate in town.", "got": "He dots his I's. They're CAPITALS. Nobody dots a capital. Nobody but ME.", "talk": [
-				["Norb", "One gate. No fence. And it's chained SHUT."], ["Norb", "Thirty years, and nobody's got through it. They've all gone ROUND."], ["Norb", "Bag number three. \"THE SEAT IS UNDER A SMALL MAN. HE SAID IT WAS FINE.\""],
+				["Norb", "One gate. No fence. And it's chained SHUT."], ["Norb", "Thirty years, and nobody's got through it. They've all gone AROUND."], ["Norb", "Bag number three. \"THE SEAT IS UNDER A SMALL MAN. HE SAID IT WAS FINE.\""],
 				["Norb", "And he dots his I's. They're CAPITALS. Nobody dots a capital."], ["Norb", "...I do."], ["Norb", "So he's been STUDYING me."]]},
 			{"at": "bi_seat", "place": "pudding", "hint": "\"UNDER A SMALL MAN.\" He'll be very small. And very comfortable.", "got": "\"YOU ARE VERY SMART. NOW PUT IT BACK.\" That's a very supportive THIEF.", "talk": [
 				["Norb", "Excuse me, sir. You're on my SEAT."], ["Norb", "He's not budging. He's a professional."], ["Norb", "I've given him a brick instead. He's higher up. He can see more CRIME."],
@@ -765,7 +765,7 @@ class Fix extends Mini:
 		if wound >= 4.0 and stage_ == 1:
 			stage_ = 2
 			Sound.play("good")
-			said = "It goes ROUND. Now for the tire. It's flat."
+			said = "It goes AROUND. Now for the tire. It's flat."
 
 	func pump(down: bool) -> void:
 		if down == up or stage_ != 2 or air >= 1.0: return
