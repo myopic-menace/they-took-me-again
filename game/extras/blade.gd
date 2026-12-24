@@ -14,7 +14,7 @@ const MEDALS := {"bl_way": ["The Way of the Blade", "I beat a melon. By not. It'
 const TAPES := [
 	{"name": "Tape 1: Hello", "drill": "slice", "tape": "white string"},
 	{"name": "Tape 2: Standing", "drill": "still", "tape": "masking tape", "place": "pudding", "at": [69.0, 36.2], "hint": "\"Tape 2 is available from your local library.\" That's on Maple Street."},
-	{"name": "Tape 3: The Draw", "drill": "draw", "tape": "yellow tape", "place": "pudding", "at": [108.4, 36.2], "hint": "\"Tape 3 is available wherever cables are sold.\" Circuit Barn. The east end of Maple Street."},
+	{"name": "Tape 3: The Draw", "drill": "draw", "tape": "yellow tape", "place": "pudding", "at": [108.4, 36.2], "hint": "\"Tape 3 is available wherever cables are sold.\" Circuit Barn. East on Maple Street, past the square."},
 	{"name": "Tape 4: The Forms", "drill": "forms", "tape": "green tape", "place": "pudding", "at": [35.6, 62.6], "hint": "\"Tape 4 is free with any gallon of milk.\" The Gulp 'n' Go, on Gravy Boulevard."},
 	{"name": "Tape 5: More Fruit", "drill": "slice2", "tape": "blue tape", "place": "farm", "at": [20.0, 29.4], "hint": "\"Tape 5 is where the fruit comes from.\" Tillery Farm."},
 	{"name": "Tape 6: The Second Draw", "drill": "draw2", "tape": "brown tape", "place": "pudding", "at": [58.6, 64.4], "hint": "\"Tape 6 was left on a bus.\" The Number 9 stops on Gravy Boulevard."},

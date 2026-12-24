@@ -244,7 +244,7 @@ static func start(g: Game, kind: String) -> void:
 			ev.with = false
 			ev.way = []
 			Sound.play("moo")
-			_shout(g, "", "There's a cow in the road", "She's one of Gus's. Go up to her and she'll follow. Take it SLOW. It's the farm road, at the west end of Maple Street.")
+			_shout(g, "", "There's a cow in the road", "She's one of Gus's. Go up to her and she'll follow. Take it SLOW. It's the farm road, off Maple Street, just west of the house.")
 			g.bark("That's a cow. That's a cow, on a STREET. She's not even using the crosswalk.")
 		"row":
 			var l: Array = Astir._list("rows").filter(func(r: Dictionary) -> bool: return p.folk.has(r.a) and p.folk.has(r.b))

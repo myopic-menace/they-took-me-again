@@ -26,7 +26,7 @@ const LOOKS := {
 }
 const NAMES := {GREET: "8ad8d0", BOSS: "ffd24a", "Tyler": "9ac8c0", "Lyle": "e88a7a", "Marlene": "a8c89a", "Monty": "e8a0a8", "Noreen": "9ad0e0", "Gladys": "ffe070", "Otis": "c0a8d8", DRIVER: "ffb050", MAPS: "6ae0c8", "Somebody At The Door": "a8ffd8"}
 const PLACES := {"up_town": {"door": "in", "out": "up_out", "zoom": 13.0, "cases": true, "notes": [[10, 6, "COMICS!!"], [24.5, 6, "Lyle (SCISSORS)"], [39, 5, "Bank. My $1.12"], [55.5, 3, "ROW F"], [72.5, 5, "Socks (LEFT)"], [87, 5, "Fire bike"], [102, 3, "NOT LETTING ME IN"], [18, 34, "Pudding"], [62, 27, "OODLES"], [62, 54, "loose carts"], [99, 46, "a cow??"]]}}
-const NEWS := {"uptown": {"when": ["card", 5], "in": "pudding", "thing": "up_way", "say": ["There's more town", "Past the end of Maple Street. It's called Upper Pudding. There's a store so big it's got WEATHER."], "c": "8ad8d0"}}
+const NEWS := {"uptown": {"when": ["card", 5], "in": "pudding", "thing": "up_way", "say": ["There's more town", "The turn's just past Circuit Barn. It's called Upper Pudding. There's a store so big it's got WEATHER."], "c": "8ad8d0"}}
 const MEDALS := {"presents": ["Everybody Got Something", "I'm not GENEROUS. I'm building a network of people who owe me a FORK.", "Find the right present for eleven people."], "carts": ["Shepherd", "They follow me now. They can tell I'm KIND.", "Bring home twenty stray shopping carts."]}
 
 ## Everything he can buy: [id, name, price, aisle, who it's for, what he says as he picks it up]. The aisle says where, not who.
@@ -164,7 +164,7 @@ const CASES := [
 	{"id": "aisle9", "from": 3, "sticker": "question", "post": ["AISLE NINE FOUND", "It was next to aisle ten", "A missing aisle at Oodlemart was located this week by a customer in a bathrobe. \"We've no idea what you mean,\" said the staff, all nine of them, at once. Cleveland has been told that everything is fine. It is."],
 		"title": "The Missing Aisle", "lead": "Oodlemart's got ten aisles. I've COUNTED them. There are NINE. It goes seven, eight, TEN. You don't just lose an AISLE. That's forty feet of FLOOR. What did they have on it? And who's BUYING it?",
 		"stops": [
-			{"at": "up_aisle10", "place": "up_town", "hint": "Oodlemart, in Upper Pudding, past the end of Maple Street. Look at the sign that says 10.", "talk": [["Norb", "Eight. TEN. There's eight feet between them. I've paced it."], ["Norb", "There's a mark on the ceiling, where a sign used to hang. It was the same SIZE as the others."], ["Norb", "They didn't forget how to count. Somebody took nine DOWN."]]},
+			{"at": "up_aisle10", "place": "up_town", "hint": "Oodlemart, in Upper Pudding. The turn's just past Circuit Barn. Look at the sign that says 10.", "talk": [["Norb", "Eight. TEN. There's eight feet between them. I've paced it."], ["Norb", "There's a mark on the ceiling, where a sign used to hang. It was the same SIZE as the others."], ["Norb", "They didn't forget how to count. Somebody took nine DOWN."]]},
 			{"at": "@Tyler", "place": "up_town", "hint": "Somebody stacks these shelves. The one with the hair, at the back.", "talk": [["Norb", "What was in aisle NINE?"], ["Tyler", "There's no aisle nine."], ["Norb", "You said that very FAST."], ["Tyler", "We practiced."], ["Norb", "Who's \"WE\"?"], ["Tyler", "...Beans. I've got to do some beans."]]},
 			{"at": "up_staff", "place": "up_town", "hint": "There's a door at the back, with no sign on it. Put an EAR on it.", "talk": [["Norb", "It's locked. It's WARM. I can hear bubbling."], ["Norb", "And somebody just said, \"Your go, Rhonda.\""], ["Norb", "...\"Twenty minutes, everybody. Feet UP.\""], ["Norb", "Feet up WHAT?"]]}],
 		"at": "@Odell", "place": "up_town", "hint": "He's at the front door all day. He sees everybody go in. Ask Odell.", "talk": [["Norb", "Odell. There's no chair here."], [GREET, "No, son. Cleveland doesn't hold with chairs. No sitting, on the shop floor. It's in the book."], ["Norb", "You're eighty four."], [GREET, "Eighty five, Thursday."], ["Norb", "So where do you SIT?"], [GREET, "..."]],
@@ -434,7 +434,7 @@ static func presents() -> int:
 static func medal(id: String) -> bool: return id == "presents" and presents() >= THANKS.size() or id == "carts" and num("carts") >= 20
 
 
-static func left() -> Array: return [["Presents for people", presents(), THANKS.size(), "Oodlemart, in Upper Pudding. What would somebody WANT?", "Past the east end of Maple Street there's more town."]]
+static func left() -> Array: return [["Presents for people", presents(), THANKS.size(), "Oodlemart, in Upper Pudding. What would somebody WANT?", "Just past Circuit Barn there's a turn, and more town."]]
 
 
 # ---------------------------------------------------------------- the carts
