@@ -233,3 +233,11 @@ static func robot(g: Game) -> void:
 	while s.now.id != back or s._busy_enter: await g.get_tree().process_frame
 	if num("shifts") != 1 or not medal("nd_shift"): push_error("ROBOT FAILED the early shift didn't count")
 	if g.place.things.has("dc_pot0"): push_error("ROBOT FAILED the coffee's still out")
+	G.flags.erase("nd_done") # and once more, but he's had enough
+	await s.go_aside("nd_shift")
+	for i in 30: await g.get_tree().process_frame
+	if s.now.id == "nd_shift": await s.now.leave[1].call()
+	for i in 900:
+		if s.now.id == back and not s._busy_enter: break
+		await g.get_tree().process_frame
+	if s.now.id != back or num("shifts") != 1 or g.place.things.has("dc_pot0"): push_error("ROBOT FAILED he can't walk out of the early shift")

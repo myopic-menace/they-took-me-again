@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs the game: moves Norb, finds what he can use, keeps the guards honest, and gives the story its verbs.
 
-const VERSION := "0.53.0"
+const VERSION := "0.54.0"
 const ZOOM := {"court": 11.5, "ohioland": 12.5, "museum": 12.5, "quest": 13.0, "airport": 13.0, "sim": 12.5, "noir": 10.5, "lint": 12.0, "plant": 12.5, "basement": 10.0, "noelbase": 10.0, "pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "fair": 14.0, "lanes89": 13.0, "dream": 11.5, "school": 12.5, "noel": 12.5, "noelroof": 13.0, "under": 12.0, "ship": 12.0, "audit": 14.0}
 static var me: Game
 
@@ -26,7 +26,6 @@ var near := "" # the thing in reach
 var route := PackedVector3Array()
 var route_use := ""
 var guards: Array[Dictionary] = []
-var _hurried := 0
 var alarm := 0.0
 var locker := "" # the locker he is in
 var speaking := 0.0 # how long he has been lecturing
@@ -435,6 +434,10 @@ func pause(why := "") -> void:
 		rows.insert(1, ["Skip this bit", func() -> void:
 			back.call()
 			story.let_him_by()])
+	if not midway and story.now.has("leave"): # something he took on, and can put down
+		rows.insert(1, [story.now.leave[0], func() -> void:
+			back.call()
+			story.now.leave[1].call()])
 	if not midway: rows.append(["Title screen", func() -> void:
 		if G.save(): _shut(); title()
 		else: _not_kept(func() -> void: _shut(); _shut_now(); title())])
@@ -784,7 +787,7 @@ func papers(which: String) -> void:
 		elif all.size() > 2: m.sides = [called[all[posmod(all.find(which) - 1, all.size())]], called[all[posmod(all.find(which) + 1, all.size())]]]
 		await play(m)
 		if m is Dossier.Page and not m.way.is_empty():
-			await Dossier.visit(m.way)
+			lead(m.way)
 			return
 		if m is Cases.Files and m.again != "":
 			await story.again(m.again)
@@ -795,85 +798,57 @@ func papers(which: String) -> void:
 		else: which = all[posmod(all.find(which) + m.leaf, all.size())]
 
 
-## Skipping the walk is for when he's only walking: not on a mission, and not with somebody after him.
 func _zoom(which: String) -> float:
 	return ZOOM.get(which, Extras.table("PLACES").get(which, {}).get("zoom", 11.0))
 
 
-func can_hurry() -> bool:
+## Whether he's only walking about: not on a mission, and not with somebody after him.
+func at_large() -> bool:
 	return not story.parting and G.hero == "Norb" and G.special == "" and Dreams.on == "" and guards.is_empty() and not story.now.has("no_cases") and not Atlas.notes(place.key).is_empty()
-
-
-## A shortcut, off the map.
-func shortcuts() -> bool:
-	return can_hurry() and not Otherwise.lost(self)
 
 
 ## What's in his coat, and off to wherever he's taking some of it.
 func _coat() -> void:
 	var m := Loot.Pockets.new()
 	await play(m)
-	if not m.off.is_empty(): await Uses.go(m.off)
+	if not m.off.is_empty(): lead(m.off)
 
 
-## The map, and wherever he points at on it.
-func _map() -> void:
-	var m := Atlas.new()
-	await play(m)
-	if not m.off or not shortcuts(): return
-	var to := story.goal_id()
-	var other := story.case_id()
-	var trip := story.case_trip()
-	if other != "" and (other != to or not trip.is_empty()) and story.target(other) != null:
-		if story.target(to) == null: to = other
-		else:
-			lock()
-			await say("Norb", "Right. Shortcut. Which way?")
-			var i := await ask([Track.title(G.follow), story.now.get("goal", "Where I'm meant to be"), "Stay here"]) # what he's tracking comes first
-			hush()
-			loose()
-			if i == 2: return
-			if i == 1: trip = []
-			if i == 0: to = other
-	else: trip = []
-	if trip.is_empty(): await hurry(to)
-	else: await far(trip[0], trip[1])
+func _map() -> void: await play(Atlas.new())
 
 
-## Straight there, without the walk.
-func hurry(to: String) -> void:
-	if story.target(to) == null: return
-	var way := place.path(norb.position, place.things[to].at if place.things.has(to) else place.spots[to])
-	if way.size() < 12:
-		bark("It's right THERE. I'm not folding a map for that.")
-		return
-	lock()
-	await ui.fade(1.0, 0.3 if not robot else 0.01)
-	route = PackedVector3Array()
-	norb.position = way[way.size() - 4]
-	norb.turn(atan2(way[-1].x - norb.position.x, way[-1].z - norb.position.z), true)
-	place.enter(norb.position)
-	stage.focus = norb.position + Vector3(0, 0.8, 0)
-	ui.fade(0.0, 0.35)
-	loose()
-	_hurried += 1
-	if _hurried % 4 == 1: bark(["I took a shortcut. Through SEVERAL yards.", "I don't remember walking here. That's how they GET you.", "Four minutes. A personal best. Nobody SAW.", "I ran. Don't tell Mother. She'll want me to do it AGAIN."].pick_random())
+## Something he's looked up, and wants to walk to: [the place, the thing, what to call it]. It has the arrow till he's there.
+var errand: Array = []
 
 
-## Out of the door, onto the bus, and right up to what the case wants. Only to places he's been.
-func far(p: String, to: String) -> void:
-	lock()
-	Sound.play("whoosh")
-	await go(p, story._door_of(p))
-	if place.things.has(to):
-		var way := place.path(norb.position, place.things[to].at)
-		if way.size() >= 12:
-			norb.position = way[way.size() - 4]
-			norb.turn(atan2(way[-1].x - norb.position.x, way[-1].z - norb.position.z), true)
-			place.enter(norb.position)
-			stage.focus = norb.position + Vector3(0, 0.8, 0)
-	ui.fade(0.0, 0.35)
-	loose()
+## Whether there's a way to it that he knows.
+func leads(to: Array) -> bool:
+	if to.is_empty() or not at_large() or Otherwise.lost(self): return false
+	return story.target(to[1]) != null if G.place == to[0] else not story.trip_to(to[0], to[1]).is_empty()
+
+
+func lead(to: Array) -> void:
+	if not leads(to): return
+	errand = to
+	bark(["The arrow knows. I've had a WORD with it.", "Right. I've got a heading. I've got a PURPOSE.", "On foot. It's how the pigeons did it."].pick_random())
+
+
+## What the arrow's on for that, from here.
+func _errand() -> String:
+	if errand.is_empty(): return ""
+	if G.hero != "Norb" or G.special != "" or story.now.has("no_cases"):
+		errand = []
+		return ""
+	var id := story._way(errand[0], errand[1])
+	if G.place != errand[0]: return id
+	var there: Variant = story.target(errand[1])
+	if there == null:
+		if busy > 0: return ""
+		bark(["Not here. That's SUSPICIOUS.", "Gone OUT. Nobody said anything about going out."].pick_random())
+	if there == null or Vector2(there.x - norb.position.x, there.z - norb.position.z).length() < 2.6:
+		errand = []
+		return ""
+	return id
 
 
 func bark(text: String, who: Node3D = null) -> void:
@@ -1316,12 +1291,14 @@ func _process(dt: float) -> void:
 	halo.visible = halo.light_energy > 0.03
 	var m: Variant = story.target()
 	ui.target = m if not Otherwise.lost(self) else null
-	var c := story.case_id()
+	var way_to := _errand()
+	var c := way_to if way_to != "" else story.case_id()
 	_aims = [story.goal_id(), c]
-	var on_case := Track.on_case()
+	var on_case := Track.on_case() or way_to != ""
 	ui.target_case = story.target(c) if c != "" and not Otherwise.lost(self) else null
-	ui.case_line(Track.title(G.follow) + ("   " + Cases.tally(G.follow) if Cases.clues(G.follow).y > 0 else "") if on_case or Track.waiting() else "", story.case_hint(G.follow) if on_case or Track.waiting() else "")
-	ui.tracking(Track.kind(G.follow if on_case else Track.STORY) if Track.here() else "", ("%s The notebook" if Track.book() else "%s Change") % Controls.key("board") if Track.choice() and Hints.wanted("track", self) else "", on_case, story.now.get("only_case", "") == "" or not on_case)
+	if way_to != "": ui.case_line("To: " + ("where it goes" if errand[2] == "there" else str(errand[2])), "Till I'm there. Then it's back to what I was doing.")
+	else: ui.case_line(Track.title(G.follow) + ("   " + Cases.tally(G.follow) if Cases.clues(G.follow).y > 0 else "") if on_case or Track.waiting() else "", story.case_hint(G.follow) if on_case or Track.waiting() else "")
+	ui.tracking("ERRAND" if way_to != "" else Track.kind(G.follow if on_case else Track.STORY) if Track.here() else "", ("%s The notebook" if Track.book() else "%s Change") % Controls.key("board") if Track.choice() and Hints.wanted("track", self) else "", on_case, story.now.get("only_case", "") == "" or not on_case)
 	var hh := int(hour) % 24
 	ui.clock.text = "%d:%02d %s" % [(hh + 11) % 12 + 1, int(fmod(hour, 1.0) * 60), "AM" if hh < 12 else "PM"] if place.sky and place.key not in ["home", "hill", "lake", "fair"] or place.key == "basement" else {"home": "HALF PAST GOO", "moon": "STILL THURSDAY", "mall": "ALWAYS NOON", "hill": "LATE", "lake": "BUG O'CLOCK", "fair": "TENDER O'CLOCK", "office": "OFFICE HOURS", "plant": "TOUR TIME", "airport": "NOW BOARDING", "sim": "12:00 12:00", "noir": "8:14, STILL", "lint": "LAUNDRY DAY", "dream": "ZZZ O'CLOCK", "school": "PAST THE BELL", "under": "3:33 AM", "zib": "HALF PAST GOO", "con": "HUMAN O'CLOCK"}.get(place.key, Extras.table("PLACES").get(place.key, {}).get("clock", "??:??"))
 	if busy == 0 and ui.over.get_child_count() == 0:

@@ -268,7 +268,7 @@ static func use(s: Story, id: String) -> bool:
 
 ## Whoever wants it done will tell him so.
 static func chat(s: Story, who: String) -> Array:
-	if not ready() or at("met") == 0 or not s.g.can_hurry(): return []
+	if not ready() or at("met") == 0 or not s.g.at_large(): return []
 	for i in 3:
 		var k := slip(i)
 		if k != "" and JOBS[k][1] == who: return [["Do that odd job", func() -> void: await OddJobs.work(s, k)]]

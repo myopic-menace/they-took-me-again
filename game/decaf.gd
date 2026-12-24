@@ -337,6 +337,10 @@ func shift_steps() -> Array:
 		"cast": func() -> void: _pots(13),
 		"run": func() -> void: _long(),
 		"on": _pot_uses(),
+		"leave": ["That's enough coffee", func() -> void: # he can walk out of it: nothing's lost, and nothing's paid
+			if night: night.stop()
+			night = null
+			s.done("nd_done")],
 		"after": func() -> void:
 			if g.ui.black.color.a < 0.9: await g.ui.fade(1.0, 0.6)
 			for i in 13: g.place.remove("dc_pot%d" % i)

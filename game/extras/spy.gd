@@ -199,7 +199,7 @@ static func chat(s: Story, who: String) -> Array:
 	if who == "Mom" and at("level") == 0: return [["\"Did anything ever come for me?\"", func() -> void: await Spy.mom(s)]]
 	if who == "Sheriff Buckley" and at("level") == 1 and done() >= NEED[2]: return [["\"I'd like a LICENSE.\"", func() -> void: await Spy.dale(s)]]
 	if who == "Ms. Quill" and at("level") == 2 and done() >= NEED[3]: return [["\"I need to be a GOVERNMENT.\"", func() -> void: await Spy.quill(s)]]
-	if at("brick") > 0 and s.g.can_hurry():
+	if at("brick") > 0 and s.g.at_large():
 		for i in 3:
 			var k := slot(i)
 			if k != "" and JOBS[k][1] == who: return [["That discreet matter", func() -> void: await Spy.work(s, k)]]
