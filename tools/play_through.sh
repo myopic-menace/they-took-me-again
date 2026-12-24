@@ -31,6 +31,11 @@ parts=(
   "quits1 --quits --until=trust" # back to the title after everything he does, and on from the save
   "quits2 --quits --from=trust --until=tail"
   "quits3 --quits --from=tail"
+  "ways1 --ways" # he presses back in every small game there is, and skips it. It has to let him
+  "ways2 --ways --from=after --cases --half=1"
+  "ways3 --ways --from=after --cases --half=2"
+  "ways4 --ways --from=after --cases --half=3"
+  "ways5 --ways --from=after --cases --half=4"
   "clumsy --clumsy --until=after" # the story and the cases, played by somebody who presses everything in every small game
   "clumsy1 --clumsy --from=after --cases --half=1"
   "clumsy2 --clumsy --from=after --cases --half=2"

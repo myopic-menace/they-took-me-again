@@ -54,6 +54,7 @@ that made them are in the git history.
 
 - `tools/play_through.sh`: a robot plays the whole story, every town case and every radio show.
 - `godot --headless --fixed-fps 60 --path game res://tests/hands.tscn`: a pretend controller works the menus, small games, sneaking and saves.
+- `godot --headless --fixed-fps 60 --path game res://tests/web.tscn`: reads every page and post on Norb's computer, a push at a time, and fails if one jumps.
 - `godot --headless --path game -s res://tests/reach.gd`: everything on every map can be walked to.
 - `godot --path game -- --robot --from=sneak1 --until=board --film=/tmp/pictures`: pictures of every scene. Step names are in `story.gd`.
 - `godot --path game -- --from=arrive`: start playing at any step.
