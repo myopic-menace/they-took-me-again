@@ -120,7 +120,7 @@ static func sub(k: String) -> Dictionary:
 
 
 static func ready() -> bool:
-	return G.did("files") and G.hero == "Norb" and G.special == ""
+	return G.did("files") and G.hero == "Norb" and G.special == "" and Pace.open("lair")
 
 
 static func find(id: String) -> Array:
@@ -284,11 +284,8 @@ static func people(p: Place) -> void:
 	if score().s > 85 and not p.things.has("lr_flies"): p.put("lr_flies", 4.7, 7.6, 0, {}, {"id": "lr_flies", "name": "The smell", "free": true, "look": "It's got a SHAPE now. I've named it Gerald. It answers.", "reach": 0.9})
 
 
-## The once: he's got a plan.
-static func tick(g: Game, _dt: float) -> void:
-	if g.place == null or g.place.key != "basement" or box().has("told") or not ready(): return
-	box()["told"] = true
-	g.ui.toast("The Master Plan", "It's on the floor by the comics. This isn't a basement. It's a LAIR. It just doesn't know it yet.", Color("ffb070"))
+## He's got a plan.
+const NEWS := {"lair": {"when": ["board", 9], "in": "basement", "thing": "lr_plans", "say": ["The Master Plan", "It's on the floor by the comics. This isn't a basement. It's a LAIR. It just doesn't know it yet."], "c": "ffb070"}}
 
 
 static func _throne(p: Place) -> void:

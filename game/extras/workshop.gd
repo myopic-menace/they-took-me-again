@@ -2,7 +2,7 @@ class_name Workshop
 extends RefCounted
 ## SPOILERS. Dad's notebook, on Dad's workbench. Six gadgets, built from what's in other people's drawers, and each one gets
 ## him in somewhere he's never been. There's a piece of the radio in every one of them, and somebody who's been minding it.
-## The radio was for his fifth birthday. The places are in ws_places.gd, the props in ws_props.gd.
+## The radio was for his tenth birthday, the week after Dad went out (October 1994; Norb turned five in 1989, see mom.gd). The places are in ws_places.gd, the props in ws_props.gd.
 ##
 ## Everything it remembers is in Extras.box("shop"): made_<gadget>, part_<gadget>, in_<gadget> (he's been), radio, can, and so on.
 
@@ -29,7 +29,7 @@ const GADGETS := {
 		"norb": "It's a badge that says NOTHING. I feel invisible. I feel like an ACCOUNTANT.",
 		"needs": [["Something official", ["memo", "voidstamp", "libcard", "deposit", "coupon", "manual"], "offices, desks"], ["Something with no color in it", ["beige", "receipt", "carbon", "lint", "lunchbag", "creamer"], "offices, closets"], ["Something to go round a neck", ["tie", "redyarn", "doorchain", "rubberband"], "closets, garages"]]},
 	"balloon": {"name": "The Up", "place": "ws_sky", "at": "hill", "gate": "wsg_balloon", "part": "The crystal",
-		"dad": "YOU SAID YOU WANTED TO GO UP.\nSO DID I, WHEN I WAS FOUR.\nTHE HILL WITH THE BIG MAST.\nHOLD ON WITH BOTH HANDS.",
+		"dad": "YOU SAID YOU WANTED TO GO UP.\nSO DID I, WHEN I WAS TEN.\nTHE HILL WITH THE BIG MAST.\nHOLD ON WITH BOTH HANDS.",
 		"norb": "It'll lift two hundred pounds. I'll take the hat off. ...No, I won't.",
 		"needs": [["Something that goes up", ["balloon", "feather", "foilball", "whistle"], "trash, boxes"], ["Something to sit in", ["lunchbag", "glove", "sock", "felt", "pog"], "closets, trash"], ["Something to steer by", ["compass", "map", "townmap", "tidetable", "horoscope", "transfer"], "garages, desks"]]},
 }
@@ -93,8 +93,11 @@ static func pages(s: Story) -> Array:
 		return at("made_" + k) > 0 or there == "pudding" or there == "east" and s.at_least("beds") or there in ["mall", "hill"] and s.at_least("board"))
 
 
+const NEWS := {"shop": {"when": ["card", 6], "in": "basement", "thing": "ws_book", "say": ["On Dad's workbench", "There's a notebook sticking out. It wasn't sticking out YESTERDAY."]}}
+
+
 static func ready(s: Story) -> bool:
-	return G.did("files") and G.special == "" and G.hero == "Norb"
+	return G.did("files") and G.special == "" and G.hero == "Norb" and Pace.open("shop")
 
 
 ## Which of his things would do, the ones he has most of first. "" when he hasn't got any.
@@ -140,9 +143,6 @@ static func people(p: Place) -> void:
 			p.put("ws_book", 12.02, 1.5, 6, {}, {"id": "ws_book", "name": "Dad's notebook", "free": true, "y": 0.93, "reach": 1.7})
 			p.put("ws_can", 12.75, 1.35, 0, {}, {"id": "ws_can", "name": "Dad's tin of bits", "free": true, "y": 0.93, "reach": 1.3})
 			if at("radio") > 0: _radio(p)
-			if at("told") == 0 and G.special == "":
-				put("told")
-				Game.me.ui.toast("On Dad's workbench", "There's a notebook sticking out. It wasn't sticking out YESTERDAY.", UI.AMBER)
 		"pudding":
 			if not p.things.has("wsg_key"):
 				p.put("ws_gate", 75.0, 71.6, 0, {}, {"id": "wsg_key", "name": "Stor-Mor Storage", "reach": 1.9})
@@ -365,7 +365,7 @@ static func _gate(s: Story, id: String) -> void:
 		await say(s, {"key": [["Norb", "This is where things go when nobody can say goodbye to them."], ["Norb", "I'd like to live here."]],
 			"hook": [["Norb", "I'm on a ROOF. I'm level with a BIRD."], ["Norb", "Somebody's chalked an arrow. It says \"HOLD A GROWN UP'S HAND\"."], ["Norb", "I AM a grown up. ...I'll hold my own."]],
 			"whistle": [["Buddy", "Is there any other business?"], ["Gravy", "There is a man in the hedge."], ["Buddy", "Thank you, Gravy. We can all smell him."]],
-			"goggles": [["Norb", "It's a cave. Behind a waterfall. In OHIO."], ["Norb", "Somebody's painted the floor. For someone about three foot six."]],
+			"goggles": [["Norb", "It's a cave. Behind a waterfall. In OHIO."], ["Norb", "Somebody's painted the floor. For someone about four foot six."]],
 			"badge": [["Norb", "Carpet. Coffee. A hum."], ["Norb", "There's a hook for my coat. There's a hook for my WILL TO LIVE."]],
 			"balloon": [["Weatherman Dell", "Visitor!"], ["Weatherman Nell", "Is it Thursday?"], ["Weatherman Dell", "It's a man in a hat."], ["Weatherman Nell", "...Dell. It's HIM."]]}[k])
 
@@ -407,8 +407,8 @@ static func _book(s: Story) -> void:
 	var g := s.g
 	if at("book") == 0:
 		put("book")
-		await say(s, [["Norb", "It's Dad's. It's his handwriting. It's got a coffee ring on it from NINETEEN NINETY FOUR."], ["Norb", "\"THINGS TO BUILD WITH NORB. WHEN HE'S FIVE.\""], ["Norb", "..."], ["Norb", "There's six pages. They're DRAWINGS. They're treasure maps, for somebody who can't read yet."], ["Norb", "He went out for solder before I was five."],
-			["Norb", "All right. I'm thirty four. I can read MOST of it."]])
+		await say(s, [["Norb", "It's Dad's. It's his handwriting. It's got a coffee ring on it from NINETEEN NINETY FOUR."], ["Norb", "\"THINGS TO BUILD WITH NORB. WHEN HE'S TEN.\""], ["Norb", "..."], ["Norb", "There's six pages. They're DRAWINGS. They're treasure maps, for somebody who never reads the INSTRUCTIONS."], ["Norb", "He went out for solder the week before I was ten."],
+			["Norb", "All right. I'm thirty four. I'll read SOME of it."]])
 		g.ui.toast("The junk workshop", "Each page wants three things. They're in drawers, bins and boxes, all over town. The tin on the bench finds one now and then.", UI.AMBER)
 		G.save()
 	if parts() == 6 and at("radio") == 0:
@@ -491,7 +491,7 @@ static func _stor(s: Story, id: String) -> void:
 	if id.begins_with("ws_unit"):
 		var n := int(id.substr(7))
 		if n == 5 and at("unit5") == 0:
-			await say(s, [["Norb", "There's a page for this. \"IT'S IN THE BOX WITH THE NUMBER THAT'S HOW OLD YOU ARE, CHAMP.\""], ["Norb", "I'm thirty four. There ISN'T a thirty four. There's only six."], ["Norb", "..."], ["Norb", "Oh. He thought I'd be FIVE."]])
+			await say(s, [["Norb", "There's a page for this. \"TAKE HOW OLD YOU ARE. TAKE AWAY FIVE. IT'S MATH, CHAMP, BUT IT'S WORTH IT.\""], ["Norb", "That's twenty nine. There ISN'T a twenty nine. There's only six."], ["Norb", "..."], ["Norb", "Oh. He thought I'd be TEN."]])
 		put("unit%d" % n)
 		Sound.play("lock")
 		g.place.unlock(id)
@@ -555,7 +555,7 @@ static func _roof(s: Story, id: String) -> void:
 	var g := s.g
 	match id:
 		"ws_chalk":
-			await say(s, [["Norb", "\"THIS WAY, CHAMP. HOLD A GROWN UP'S HAND.\" It's an arrow. It's pointing over the bowling alley."], ["Norb", "He was going to bring a five year old up HERE. Mom would've KILLED him. ...I think that was part of the plan. Not telling Mom."]])
+			await say(s, [["Norb", "\"THIS WAY, CHAMP. HOLD A GROWN UP'S HAND.\" It's an arrow. It's pointing over the bowling alley."], ["Norb", "He was going to bring a ten year old up HERE. Mom would've KILLED him. ...I think that was part of the plan. Not telling Mom."]])
 		"ws_edge_e", "ws_edge_w":
 			var east := id == "ws_edge_e"
 			await say(s, [["Norb", "It's a plank. It's about as wide as one of me. There's ONE of me. That's fine."]] if at("cross_e") + at("cross_w") == 0 else [["Norb", "Another plank. I've done one. I'm basically a GOAT."]])

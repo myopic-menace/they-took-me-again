@@ -9,8 +9,10 @@ const MEDALS := {
 	"np_hunch": ["Total Recall", "Ten cases closed from MEMORY. I didn't even take my slippers off.", "The second time around, close ten cases without looking at a clue."],
 	"np_mixed": ["It's Different Now", "I had ten of them RIGHT, and they went and changed.", "Close ten cases that aren't how he remembers them."]}
 
-## What comes along that isn't in the story: whole boxes of extras/ that don't lean on it.
+## What comes along that isn't in the story: whole boxes of extras/ that don't lean on it. A new file says so itself, with KEEPS.
 const BOXES := ["mint", "blade", "debate", "realm", "errands", "forum", "letters", "shop", "lair", "snacks", "stand", "nights"]
+## Only the records, where the rest of the box is story.
+const SOME := {"concon": ["best", "book"], "littletown": ["best"], "swapmeet": ["best", "shelf"]}
 ## But not what's timed by the old game's clock.
 const LEFT := {"lair": ["cleaned", "post"], "snacks": ["on", "until", "rest"], "forum": ["tired", "tired_at"], "shop": ["can"], "nights": ["hour"]}
 
@@ -285,10 +287,17 @@ static func begin(was: Dictionary) -> void:
 	G.cases.erase("daily")
 	G.daily.erase("on")
 	var x: Dictionary = was.get("extra", {})
-	for k: String in BOXES:
+	for k: String in BOXES + Extras.lists("KEEPS"):
 		if x.has(k):
 			G.extra[k] = x[k].duplicate(true)
 			for t: String in LEFT.get(k, []): G.extra[k].erase(t)
+	for k: String in SOME:
+		for t: String in SOME[k]:
+			if x.get(k, {}).has(t): Extras.box(k)[t] = x[k][t].duplicate(true) if x[k][t] is Dictionary or x[k][t] is Array else x[k][t]
+	var told: Dictionary = x.get("pace", {}).get("told", {}).duplicate() # he isn't told twice, except that there's a chapter
+	for k: String in Pace.NEWS:
+		if Pace.NEWS[k].has("case"): told.erase(k)
+	Extras.box("pace")["told"] = told
 	if G.extra.get("forum", {}).has("told"): G.extra.forum["told"] = 0.0 # the online game waits a few minutes from then
 	var c: Dictionary = was.get("choices", {})
 	if c.has("endings"): G.choices["endings"] = c.endings.duplicate()
@@ -415,12 +424,16 @@ static func robot(g: Game) -> void:
 	G.looked["chat_Mom_0"] = 3
 	G.extra["mint"] = {"have": {"1": 2}}
 	G.extra["snacks"] = {"made": {"a": 1}, "until": 900.0}
+	G.extra["concon"] = {"best": {"panel": 0.9}, "open": true, "wins": 3}
+	G.extra["pace"] = {"new": true, "told": {"shop": 1, "ch7": 1}}
 	G.save()
 	var was := G.saved()
 	for n in 2:
 		G.wipe()
 		begin(was)
 		if times() != n + 2 or G.points != 12 or "sleuthfedora" not in G.owned or not G.looked.has("medal_pie") or G.looked.has("chat_Mom_0") or not G.extra.has("mint") or G.extra.snacks != {"made": {"a": 1.0}} or not G.cases.is_empty(): push_error("ROBOT FAILED what he kept: %s" % G.extra)
+		Extras.box("pace")["new"] = true # as it is from the first step
+		if G.extra.concon != {"best": {"panel": 0.9}} or G.extra.pace.told != {"shop": 1.0} or Pace.new_game() or not Pace.open("lair"): push_error("ROBOT FAILED what he's had already: %s %s" % [G.extra.concon, G.extra.pace])
 		was = JSON.parse_string(JSON.stringify({"owned": G.owned, "skills": G.skills, "points": G.points, "looked": G.looked, "extra": G.extra, "choices": {"ending": "truth", "endings": ["truth"]}}))
 	G.extra.plus.n = 2
 	for c: Dictionary in Cases.LIST:

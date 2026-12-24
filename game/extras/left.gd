@@ -47,6 +47,7 @@ static func all() -> Array:
 		["Houses looked round", Homes.cards(), Homes.ORDER.size(), "There's a street full of people who are out.", "Somebody needs a house watched. It isn't his."],
 		["Workbench orders", WsOrders.given(), WsOrders.ORDERS.size(), "There's a spike on Dad's workbench, with slips on it.", "Build something. Word gets round."],
 		["Watch reports", Homes.at("report"), HmReports.REPORTS.size(), "There's a log at Number 7, and it isn't always up to date.", "It starts once he's been in every house on one street."],
+		["House keys", HmSits.good(), Homes.ORDER.size(), "Two stars or more, and it counts. The rack's at Number 7.", "Get to know the neighbors. All of them."],
 		["Night work stars", Nights.ORDER.reduce(func(n: int, k: String) -> int: return n + Nights.stars(k), 0), Nights.ORDER.size() * 3, "A shift can be worked again, any night.", "There's a board by the lake with cards on it."],
 		["Strange nights", Nights.twists(), Nights.all_twists(), "Go back to a job he's done before. It won't be the same night.", "Nobody works the same shift twice. Try it."]]
 	if int(G.cases.get("ch9", 0)) < 0 or not (G.choices.get("endings", []) as Array).is_empty():
@@ -54,6 +55,8 @@ static func all() -> Array:
 	l.append(["Long Sit house rules", Knocks.RULES.keys().filter(func(k: String) -> bool: return Endless.best_of(k) >= 5).size(), Knocks.RULES.size(), "Five days counts. It's on the title screen.", "There's another game on the title screen. It's mostly sitting."])
 	l.append(["Snack stand stars", SnackStand.all_stars(), SnackStand.SHIFTS.size() * 3, "It opens whenever he does. Three stars a shift.", "He's got snacks. All he needs is customers."])
 	l.append(["The weekend pass", int(ConCon.box().get("wins", 0)), ConCon.LADDER.size(), "Deb's still got the hall. Somebody in it wants a rematch.", "Kiran goes away some weekends. Ask him where."])
+	l.append(["Autographs", (ConCon.box().get("book", []) as Array).size(), ConBook.PAGES.size(), "Everybody at ConCon wants something first.", "Somebody at the convention's got a pen."])
+	l.append(["Swapped for, and kept", SwapMeet.shelf().size(), 20, "There's a different lot in that field every Saturday.", "There's a field where nothing costs money. Bring a spoon."])
 	l.append(["Tiny things, on the layout", LittleTown.bits(), LittleTown.BITS.size(), "Get good at the jobs there, and more of it gets built.", "There's a town that's a good deal smaller than this one."])
 	if Plus.on(): l.append(["Not how he remembers", mini(int(G.extra.plus.get("mixed", 0)), Plus.MIXED.size()), Plus.MIXED.size(), "Some of the cases have changed. Close them again.", "Close the cases he remembers. Some of them have changed."])
 	for f: GDScript in Extras.having("left"): l += f.call("left")

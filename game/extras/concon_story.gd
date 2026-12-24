@@ -439,5 +439,13 @@ static func robot(g: Game) -> void:
 	if "cc_norm" not in G.owned and not Loot.words("cc_norm").is_empty(): push_error("ROBOT FAILED: beat everybody, and no hat")
 	for q: Array in ConGames.LIST:
 		if ConCon.best(q[0]) < 0.9: ConCon.box().best[q[0]] = 1.0
+	for i in 3: await st.use("cc_board")
+	if not ConCon.medal("cc_reign"): push_error("ROBOT FAILED: three defenses, and no medal")
+	for i in 3:
+		for who: String in ConCon.TALK: await st.use("@" + who)
+	for who: String in ConBook.PAGES:
+		if who not in ConBook.got(): push_error("ROBOT FAILED: %s wouldn't sign: %s" % [who, ConBook.needs(who)])
+	if not ConCon.medal("cc_book"): push_error("ROBOT FAILED: a full book, and no medal")
+	await g.play(ConBook.Book.new())
 	await st.use("cc_bus")
 	if G.place != "pudding": push_error("ROBOT FAILED: he can't get home")
