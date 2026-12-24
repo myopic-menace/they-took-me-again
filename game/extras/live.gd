@@ -168,7 +168,7 @@ func _steps() -> Array:
 		"after": func() -> void:
 			g.lock()
 			await g.ui.fade(1.0, 0.7)
-			var e: Array = ENDINGS[G.choices.ending]
+			var e: Array = ENDINGS[G.choices.get("ending", ENDINGS.keys()[0])]
 			if not g.robot:
 				await g.ui.title(e[0], e[1], 3.4)
 			g.loose()

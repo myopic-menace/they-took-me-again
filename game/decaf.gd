@@ -74,7 +74,7 @@ func _nodded() -> void:
 
 
 func _near(spot: String, flag: String, far := 2.6) -> void:
-	if g.busy == 0 and not G.did(flag) and g.norb.position.distance_to(g.place.spots[spot]) < far: s.done(flag)
+	if g.busy == 0 and not G.did(flag) and g.place.spots.has(spot) and g.norb.position.distance_to(g.place.spots[spot]) < far: s.done(flag)
 
 
 # ================================================================ half past five
