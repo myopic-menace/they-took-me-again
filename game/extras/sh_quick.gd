@@ -73,7 +73,7 @@ class Tailor extends Small:
 	## [what it's for, what he says]
 	const POCKETS := [["receipts", "A pocket for RECEIPTS. I can prove where I've been. Nobody's asked. When they do, I'll be there all AFTERNOON."], ["the other pocket's list", "There's a list in this one, of what's in the other one. If I lose the list, I'll know which pocket to BLAME."],
 		["something flat", "It's a flat pocket. I don't own anything flat. I'm going to START."], ["string", "It's only for string. It's got a little hole, and the string comes OUT of it. I'm a DISPENSER."],
-		["nothing at all", "It's empty. It's staying empty. If somebody searches me, that's the one that'll make them THINK."], ["a hand", "It's just for my hand. It's flannel. She put it in for free, and then she charged me for the thread. I don't know what to DO about that."]]
+		["nothing at all", "It's empty. It's staying empty. If somebody searches me, that's the one that'll make them THINK."], ["a hand", "It's just for my hand. It's flannel. She put it in for free, and then she charged me for the thread. I'm still working it OUT."]]
 
 	static func inside(p: Place, x: int, z: int) -> void:
 		p.put("sh_mirror", x + 2.2, z + 0.5, 0, {}, Shops.u("sh_mirror", "The mirror"))
@@ -90,7 +90,7 @@ class Tailor extends Small:
 		if id != "sh_mirror": return false
 		var n := Shops.num("ta_n")
 		if n >= POCKETS.size():
-			g.bark(Fresh.of(["There's no room for another one. I'm at CAPACITY.", "I look the same from outside. That's how you know it's good WORK."]))
+			g.bark(Fresh.of(["There's no room for another one. I'm at CAPACITY.", "I look the same from outside. That's a PROFESSIONAL."]))
 			return true
 		if await Shops.pick(g, ["Winona", "I can put a pocket in that lining. This one would be for %s. Five dollars." % POCKETS[n][0]], ["Stand still for it: $5"], "(It's fine as it is)") < 0: return true
 		if await Shops.short(s, "ta", 5): return true
@@ -179,10 +179,10 @@ class Antiques extends Small:
 		var g := s.g
 		var had := Shops.sub("an_")
 		if had.size() >= WHAT.size():
-			await g.talk([["Tilda", "You've done the whole table. I had to go and lie down."], ["Norb", "What about the SPOON?"], ["Tilda", "We don't talk about the spoon."]])
+			await g.talk([["Tilda", "You've done the whole table. I had to sit in one of the chairs."], ["Norb", "What about the SPOON?"], ["Tilda", "We don't talk about the spoon."]])
 			return true
 		if not Shops.rested("an_next", 100.0):
-			await g.talk([["Tilda", "One at a time. I've got to write the tag."]])
+			await g.talk([["Tilda", "Just the one a visit. I've still got to write its tag."]])
 			return true
 		var i := 0
 		while had.has(str(i)): i += 1
@@ -228,7 +228,7 @@ class Cards extends Small:
 		[["Ramona", "I took one of those tests, for being psychic. I got exactly what you'd get by guessing."], ["Norb", "EXACTLY?"], ["Ramona", "To the decimal."], ["Norb", "What are the odds of THAT?"], ["Ramona", "...Don't do this to me."]], [["Ramona", "You believe in everything else. Why do you squint at my cards?"], ["Norb", "I need EVIDENCE."], ["Ramona", "You have a map with yarn on it."], ["Norb", "That's yarn BETWEEN evidence."]]]
 	## [the card, what she says it means, what he says]
 	const DECK := [["The Mailbox", "News is coming. It's mostly coupons.", "I got a coupon on MONDAY. How far ahead can these things see?"], ["The Two Chairs", "One of them's for you.", "Who's the other one for? ...I'll keep it free."], ["The Fool, With A Map", "You're on a journey, and you're holding it upside down.", "I turned it over. It's still me. He's got my COAT."], ["The Closed Door", "It's a pull.", "I've been PUSHING. For years. This card's worth more than two dollars."],
-		["The Patient Dog", "Somebody's waiting for you to get home.", "He's a cat. Otherwise, that's very good."], ["The Six Lamps", "You left something on.", "...I've got to call my mother."], ["The King Of Sandwiches", "You'll have what you want. Then you'll want chips.", "That's the most accurate thing anybody's ever SAID to me."], ["The Moon, Winking", "Somebody knows something.", "I KNEW it. Wait. Is it me? Do I know it?"],
+		["The Patient Dog", "Somebody's waiting for you to get home.", "He's a cat. Otherwise, that's very good."], ["The Six Lamps", "You left something on.", "...I've got to call my mother."], ["The King Of Sandwiches", "You'll have what you want. Then you'll want chips.", "How did it KNOW about the chips?"], ["The Moon, Winking", "Somebody knows something.", "I KNEW it. Wait. Is it me? Do I know it?"],
 		["The Long Road", "It's a long road.", "She didn't even turn it over to look. She KNEW."], ["The Small Umbrella", "You're ready for a very small problem.", "I'm ready for a very BIG one. I've been neglecting the small ones."], ["The Laughing Stone", "It's a rock with a face. I don't know. I didn't draw them.", "I do. He's heard it before."], ["The Empty Frame", "It's a mirror, if you hold it right.", "There's a man in a hat. He looks TIRED. He looks like he's getting somewhere, though."]]
 
 	static func inside(p: Place, x: int, z: int) -> void:
@@ -302,7 +302,7 @@ class Beds extends Small:
 		Sound.play("rustle")
 		if fresh: s.g.ui.toast(BEDS[i][0], "%d of %d beds." % [had.size(), BEDS.size()], Color("e8887a"))
 		s.g.bark(BEDS[i][1])
-		if had.size() == BEDS.size() and fresh: await s.g.talk([["Roscoe", "That's every bed in the store! What'll it be?"], ["Norb", "I've got one at home."], ["Roscoe", "Everybody's got one at home."], ["Norb", "It's got a dip in it. The shape of me."], ["Roscoe", "...Well, I can't sell against that."]])
+		if had.size() == BEDS.size() and fresh: await s.g.talk([["Roscoe", "That's every bed in the store! What'll it be?"], ["Norb", "I've got one at home."], ["Roscoe", "Everybody's got one at home."], ["Norb", "It's got a DENT. The dent's exactly me."], ["Roscoe", "...Well, I can't sell against that."]])
 		G.save()
 		return true
 
@@ -373,9 +373,9 @@ class Surplus extends Small:
 		"shut": "Shut. There's a light on, and it's moving. I think she does PATROLS.", "poor": "You are $%d short, private.",
 		"verbs": {"sh_cans": "Buy a can with no label: $1", "sh_tent": "Look in the tent"}}
 	const HELLO := [["Edith", "Shoulders."], ["Norb", "...What about them?"], ["Edith", "Better. What do you need?"], ["Norb", "I'm preparing for SOMETHING."], ["Edith", "Good. What?"], ["Norb", "I don't know YET."], ["Edith", "Then you'll want socks. It's nearly always socks."]]
-	const TALK := [[["Norb", "Have you got anything that makes you INVISIBLE?"], ["Edith", "A clipboard."]], [["Edith", "I fed four hundred men, three times a day, out of two pots."], ["Norb", "What was in the pots?"], ["Edith", "One was coffee."], ["Norb", "What was the OTHER one?"], ["Edith", "We had a vote. It was inconclusive."]],
+	const TALK := [[["Norb", "What do I wear if I don't want to be SEEN?"], ["Edith", "A clipboard."]], [["Edith", "I fed four hundred men, three times a day, out of two pots."], ["Norb", "What was in the pots?"], ["Edith", "One was coffee."], ["Norb", "What was the OTHER one?"], ["Edith", "We had a vote. It was inconclusive."]],
 		[["Norb", "What's the most useful thing in here?"], ["Edith", "A second blanket."], ["Norb", "What's the first one for?"], ["Edith", "Whoever's next to you."]], [["Edith", "Whose canteen is that? It's not regulation."], ["Norb", "It's got a cat on it. It was a GIFT."], ["Edith", "Then it's regulation."]]]
-	const CANS := ["Peaches. PEACHES! I shouted it. Edith said, \"At ease.\"", "Beans. It's all right. Somebody has to be beans.", "It's another can. There's a smaller can IN it. I'm not ready to open that one.", "Gravy. Just gravy. Cold. I stood there and had a think about my CHOICES. They were good.", "It's pudding. In THIS town. They've been hiding it in the ARMY.",
+	const CANS := ["Peaches. PEACHES! I shouted it. Edith said, \"At ease.\"", "Beans. It's all right. Somebody has to be beans.", "It's another can. It was inside the first one. I'm leaving the next one for the EXPERTS.", "Gravy. Just gravy. Cold. I stood there and had a think about my CHOICES. They were good.", "It's pudding. In THIS town. They've been hiding it in the ARMY.",
 		"Corn. That's coals to Newcastle, around here. Whatever Newcastle is.", "It's crackers. In a can. They'd held up better than I have.", "Fruit salad. I got the cherry. There's only ever one, and I GOT it.", "It's tinned bread. I didn't know you could. I had to sit down on an ammunition box.", "Spaghetti. From before I was born. It's the same age as the MOON landing, and it's holding up."]
 
 	static func inside(p: Place, x: int, z: int) -> void:
@@ -538,7 +538,7 @@ class Butcher extends Small:
 	const INFO := {"name": "Prime Suspects", "sign": "PRIME SUSPECTS", "wide": 6.4, "who": "Bruno", "hours": [8, 18, "\"WE NEVER SLEEP. WE SHUT AT 6.\""], "stands": [6.4, 1.7, 0],
 		"wall": "e0d8c8", "trim": "a83030", "floor": "d8d4c8", "floor_p": 5, "paint": "e8e4d8", "glow": "ffd8d0", "roof": "6a4a44",
 		"shut": "Shut. The hams are all hanging there in the DARK. I'd talk. In the end, I'd talk.", "poor": "You're $%d short, chief.",
-		"verbs": {"sh_meat": "Settle an argument", "sh_slicer": "Look at the scale"}}
+		"verbs": {"sh_meat": "Settle an argument"}}
 	const HELLO := [["Bruno", "You. In the hat. You ever do detective work?"], ["Norb", "...Who TOLD you?"], ["Bruno", "Nobody. It's the hat. Listen. Every night I read a mystery. Every night I guess the butler. It's never the butler!"], ["Norb", "It's never the butler BECAUSE you'd guess the butler."],
 		["Bruno", "See, THIS. This is what I need. I got customers. They all did it, or nobody did it. You sort it out, there's two bucks in it."]]
 	const TALK := [[["Bruno", "I read one where it was the horse."], ["Norb", "Did the horse CONFESS?"], ["Bruno", "He tapped it out. I cried like a baby."]], [["Norb", "What's in the sausage?"], ["Bruno", "You read the last page first, too?"]],
@@ -550,7 +550,7 @@ class Butcher extends Small:
 		p.put("sh_meat", x + 6.4, z + 2.8, 0, {}, Shops.u("sh_meat", "The case"))
 		p.put("bar", x + 3.6, z + 2.8, 0, {"w": 2.0, "c": "a83030", "till": 1})
 		p.put("sh_hams", x + 6.2, z + 0.2, 0, {}, Shops.u("sh_hams", "The hams", "Seven of them, all lined up. Number four's the one I'd WATCH.", 4.0).merged({"free": true}))
-		p.put("sh_slicer", x + 9.0, z + 5.0, 270, {}, {"free": true})
+		p.put("sh_slicer", x + 8.4, z + 5.4, 0, {}, Shops.u("sh_slicer", "The scale", "I put my hat on it. Six ounces. I'd always thought of it as MORE."))
 		p.put("sh_block", x + 1.6, z + 5.4, 0, {}, Shops.u("sh_block", "Bruno's paperbacks", "\"THE COLD CUT.\" \"DEATH AT THE DELI.\" \"IT WAS THE HORSE.\" That one's given it AWAY."))
 		p.put("poster", x + 0.1, z + 3.4, 90, {"c": "f0e8d8", "tc": "8a2a2a", "t": "KNOW\nYOUR\nCOW", "px": 0.24}, Shops.u("sh_cow", "A poster of a cow", "She's got dotted lines on her. She looks like she's been told it's a HAIRCUT.").merged({"free": true}))
 
