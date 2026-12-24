@@ -175,6 +175,6 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 			m.say(v(0, 0.056, -0.2), v(-90, 0, 0), "WELCOME", 0.26, Color("3a2448")).say(v(0, 0.056, 0.16), v(-90, 0, 0), "PLEASE STAND STILL", 0.125, Color("3a2448"))
 			for x: float in [-0.66, 0.66]: m.ball(v(x, 0.05, 0.38), v(0.05, 0.03, 0.05), Color("9affd0"), 0, 1.6)
 			for x: float in [-0.66, 0.66]: m.ball(v(x, 0.05, -0.38), v(0.05, 0.03, 0.05), Color("9affd0"), 0, 1.6)
-		_:
+		_ when not Extras.prop(kind, m, o):
 			m.size = v(1, 1, 1)
 			m.box(v(0, 0.5, 0), v(1, 1, 1), Color.MAGENTA)

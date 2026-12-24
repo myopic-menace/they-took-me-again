@@ -30,6 +30,10 @@ const NOTES := {
 	"lanes89": [[13, 5, "Lanes"], [28, 5, "PARTY"], [28, 15, "Shoes"], [24, 27, "Cars (OLD)"]],
 	"basement": [[3, 1, "Rig"], [3, 10, "Bed"], [9, 3, "Up"], [12.5, 0.6, "Mom's side"]],
 }
+
+
+static func notes(which: String) -> Array:
+	return NOTES.get(which, Extras.table("PLACES").get(which, {}).get("notes", []))
 ## Everywhere: [place, name, where on the page, how you get there]
 const WORLD := [
 	["basement", "My basement", Vector2(150, 330), "You're never far from it. In your heart."],
@@ -190,7 +194,7 @@ func _here() -> void:
 	for id: String in [st.goal_id(), st.case_id()]:
 		var a: Variant = st.target(id) if id != "" else null
 		if a != null: taken.append(Rect2(spot(a.x, a.z) + Vector2(-17, -17), Vector2(110 if id == st.goal_id() else 85, 42)))
-	for n: Array in NOTES.get(place.key, []):
+	for n: Array in notes(place.key):
 		var s: String = n[2]
 		var q := spot(n[0], n[1])
 		var wide := Kit.hand.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, 21).x

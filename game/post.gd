@@ -5,7 +5,7 @@ class_name Post
 const PRICE := ["35 CENTS", "35 CENTS, OR A GOOD STORY", "FREE IF YOU'RE IN IT", "35 CENTS. PLEASE."]
 
 ## What's in it, by case: the headline, the line under it, and the story.
-const LIST := {
+const TOWN := {
 	"_first": ["LOCAL MAN SEES LIGHTS AGAIN", "Sheriff: \"Gas\"", "A local man, 34, has seen lights over his mother's house for the four thousandth time. The Post asked him for a photo. He sent us his thumb. It's a good thumb."],
 	"_cows": ["COWS STACKED", "Farmer: \"Good for them\"", "Four cows were found on top of each other at the Hargrove farm on Tuesday. The bottom cow declined to comment. The top cow had a lovely view. Nobody is asking who did it, except one man, and he's asking everybody."],
 	"_bill": ["LEAGUE NIGHT TONIGHT", "Plunkett favored. Again.", "Pudding Lanes hosts the final tonight. Barb Plunkett has won it every year since 1989. \"I just throw the ball, hon,\" says Plunkett, whose ball was last serviced by nobody knows whom."],
@@ -84,6 +84,17 @@ const LIST := {
 	"ohio": ["OHIO \"HAPPIEST STATE\"", "Which Ohio wasn't made clear", "A new brochure says Ohio's got nine moons, a lake of dip, and a cow for every man, woman and other cow. The Post has looked out of the window. The kitchen's about right."],
 	"sniper": ["HAT THEFTS \"JUST LAUNDRY\"", "Every one returned warm", "The town's hat thief has been named as a mother. The hats were brushed, steamed, and put back an inch to the left. The Post would like to know if she does coats."],
 }
+
+static var _all := {}
+## Every front page there is, with the ones that come with a case from extras/ ("post": [headline, under it, story]).
+static var LIST: Dictionary:
+	get:
+		if _all.is_empty():
+			_all = TOWN.duplicate()
+			for c: Dictionary in Extras.lists("CASES"):
+				if c.has("post"): _all[c.id] = c.post
+		return _all
+
 
 const CAPTIONS := ["The new library.", "Mayor, left. Thumb, right.", "Our food critic's lunch.", "Not a duck.", "The suspect, as seen by a man who was eating.", "Traffic, Tuesday.", "Lake Disappointment, looking its best.", "An artist's impression.", "The scene, moments before nothing.", "Page 6: our beautiful babies contest.", "The falls, seen from the wrong end.", "This isn't the photo we asked for."]
 const WEATHER := ["Yes.", "Up.", "Same as last time.", "A shadow, clearing by lunch.", "Ask Ida.", "Some of it's coming down.", "Fine, if you're a duck.", "Beige, with a chance of meatloaf."]

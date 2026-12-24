@@ -43,7 +43,7 @@ static func face(who: String, look: Dictionary) -> Texture2D:
 
 
 static func sticker(case_: String) -> Rect2:
-	var i := STICKERS.find(CASES.get(case_, "question"))
+	var i := STICKERS.find(CASES.get(case_, Cases.find(case_).get("sticker", "question")))
 	return Rect2(i % 6 * 192, i / 6 * 192, 192, 192)
 
 

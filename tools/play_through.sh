@@ -43,6 +43,9 @@ parts=(
   "fumble --fumble" # small games, played by somebody who presses everything
 )
 rm -f build/robot-*
+for f in game/extras/*.gd; do # whatever has a test of its own
+  grep -q "^static func robot" "$f" && f=$(basename "$f" .gd) && parts+=("$f --from=after --extra=$f")
+done
 for q in "${parts[@]}"; do
   while [ "$(jobs -rp | wc -l)" -ge "$(nproc)" ]; do wait -n; done
   # shellcheck disable=SC2086

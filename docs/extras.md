@@ -1,0 +1,26 @@
+# One feature, one file
+
+A script in `game/extras/` hooks itself in. There's no list to add it to. Give it `extends RefCounted` and a unique `class_name`, and any of these, all static, all optional:
+
+| Have this | And this happens |
+|---|---|
+| `const CASES := [{...}]` | Town cases, as in `cases.gd`, each with its own `"sticker"` (a name from `Art.STICKERS`) and `"post": ["HEADLINE", "Under it", "Story"]`, its front page |
+| `const LOOKS := {"Name": {...}}` | How new people look, as in `cast.gd` |
+| `const NAMES := {"Name": "ffd86a"}` | The colour of somebody's name when they talk |
+| `const ASIDES := ["xx"]` | The prefix of your mission's step ids, so The Files can play it again |
+| `const PLACES := {"lot": {"door": "gate", "zoom": 12.0, "clock": "ON AIR", "notes": [[x, z, "Words on the map"]]}}` | New places. `door` is the spot he starts at |
+| `static func place(key: String, p: Place) -> void` | Builds a place. Do nothing unless the key is yours |
+| `static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool` | Builds a prop, and says true if it was yours |
+| `static func people(p: Place) -> void` | Every time a place fills up: put your things and people in it. It can run twice, so check `p.things.has(id)` |
+| `static func use(s: Story, id: String) -> bool` | He used something. True if it was yours. It can `await` |
+| `static func verb(id: String) -> String` | The words on the button. Empty if it isn't yours |
+| `static func wants(id: String) -> bool` | True puts a marker over it |
+| `static func chat(s: Story, who: String) -> Array` | More to say to somebody: `[["Words on the button", func() -> void: ...]]`. Everybody's are in one list, so keep to one or two, and only when they make sense |
+| `static func steps(s: Story) -> Array` | A mission's steps, marked `"aside": true`, as in `court.gd` |
+| `static func rows(g: Game) -> Array` | Rows for the title screen: `[["Words", func]]` |
+| `static func tick(g: Game, dt: float) -> void` | Every frame that he's free to walk. Keep it tiny |
+| `static func robot(g: Game) -> void` | A test. It runs as a part of `tools/play_through.sh`. `push_error("ROBOT FAILED ...")` if something's wrong |
+
+What has to be remembered goes in `Extras.box("yourname")`, a dictionary that's saved with everything else. Read it with `.get(key, default)`. After a save, whole numbers come back as 1.0 and keys as text.
+
+Never rename or reuse a step id, case id, flag, hat, prop or place. Start ids, flags and props with your own prefix.
