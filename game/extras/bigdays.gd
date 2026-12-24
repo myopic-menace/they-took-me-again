@@ -668,12 +668,13 @@ class Joust extends Mini:
 		var me := a + Vector2(268, 430 + absf(sin(t * 11)) * -9); var yo := a + Vector2(440 + gap + (40 if rest > 0.0 else 0), 430 + absf(sin(t * 10)) * -9)
 		if rest > 0.0: me.x += 60
 		for q: Array in [[me, 1.0], [yo, -1.0]]: # what they're riding
-			draw_line(q[0] + Vector2(-64 * q[1], -26), q[0] + Vector2(62 * q[1], -50), Color("8a6440"), 9)
-			for i in 6: draw_line(q[0] + Vector2(62 * q[1], -50), q[0] + Vector2((78 + i * 3) * q[1], -72 + i * 10), Color("e8e0c8"), 7)
-		if yo.x < a.x + 850: ConGames.body(self, yo, 1.35, Color("a8b0b8"), Color("c08a68"), Color("8a4a2a"), "helmet", -1.0)
+			var tail: Vector2 = q[0] + Vector2(-64 * q[1], -26); var head: Vector2 = q[0] + Vector2(62 * q[1], -50); var edge := a.x + 872
+			if head.x < edge: draw_line(head, tail if tail.x < edge else head.lerp(tail, (edge - head.x) / (tail.x - head.x)), Color("8a6440"), 9) # what's still off the page isn't drawn
+			for i in 6: if q[0].x + (78 + i * 3) * q[1] < edge and head.x < edge: draw_line(q[0] + Vector2(62 * q[1], -50), q[0] + Vector2((78 + i * 3) * q[1], -72 + i * 10), Color("e8e0c8"), 7)
+		if yo.x < a.x + 826: ConGames.body(self, yo, 1.35, Color("a8b0b8"), Color("c08a68"), Color("8a4a2a"), "helmet", -1.0)
 		ConGames.norb(self, me, 1.35)
 		var sh := yo + Vector2(-44, -92 + shield * 82)
-		if sh.x < a.x + 850: draw_circle(sh, 33, Color("a83a32")); draw_circle(sh, 21, Color("f0e8d8")); draw_circle(sh, 9, Color("a83a32"))
+		if sh.x < a.x + 840: draw_circle(sh, 33, Color("a83a32")); draw_circle(sh, 21, Color("f0e8d8")); draw_circle(sh, 9, Color("a83a32"))
 		var hand := me + Vector2(34, -84); var end_ := Vector2(me.x + 178, me.y - 92 + tip * 82)
 		draw_line(hand, end_, Color("e8c040"), 12); draw_circle(end_, 10, Color("e8c040")); draw_circle(end_, 5, UI.GREEN)
 		draw_rect(Rect2(a + Vector2(2, 404), Vector2(876, 14)), Color("a83a32"))
