@@ -495,6 +495,7 @@ func settings() -> void:
 	var sure := [0] # asked, and then done
 	var m := Mini.Menu.new({"head": "SETTINGS", "shade": 0.8, "back": back, "rows": [
 		["Controls", func() -> void: ui.over.add_child(_awake(ButtonsPage.new({"back": _shut}))), 0, "Every button, on a controller and a keyboard. You can move any of them."],
+		[func() -> String: return "Text: " + ("large" if Settings.large else "as it comes"), func(_w: int) -> void: Settings.large = not Settings.large; Settings.save(), 1, "Bigger words everywhere, and pages that fill the screen."],
 		pct.call("music", "Music"), pct.call("sound", "Sounds"),
 		[func() -> String: return "Talking speed: " + ["slow", "regular", "fast", "all at once"][Settings.reading], func(way: int) -> void: Settings.reading = posmod(Settings.reading + way, 4); Settings.save(), 1, "How fast the words come up. Hold %s to hurry a whole talk along. Each save keeps its own." % Controls.key("use")],
 		[func() -> String: return "Button hints: " + ["while they're new", "always", "never"][Settings.hints], func(way: int) -> void: Settings.hints = posmod(Settings.hints + way, 3); Settings.save(), 1, "What each button does, along the bottom. \"While they're new\" brings them back if you stand still for a bit."],
@@ -810,7 +811,11 @@ func _stuck(m: Mini, secs := 75.0) -> void:
 	G.flags["stuck_tip"] = true
 	var tip := "Tricky one? Press %s for some extra help with it, or to skip it." if can else "Stuck? Press %s and choose Skip this bit. The story carries on just the same."
 	var p := ui.panel(Color(0.045, 0.045, 0.055, 0.94), UI.AMBER, 9)
-	p.add_child(ui.words(tip % Controls.key("pause"), 22, UI.AMBER, Kit.bold))
+	var l := ui.words(tip % Controls.key("pause"), 22, UI.AMBER, Kit.bold)
+	if Settings.large:
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l.custom_minimum_size.x = 745
+	p.add_child(l)
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	m.add_child(p)
 	p.reset_size()

@@ -326,7 +326,7 @@ class Tongue extends Mini:
 			for e: float in [-11.0, 11.0]:
 				if look or cry > 0.0: draw_circle(v + Vector2(e, -6), 9, Color.WHITE); draw_circle(v + Vector2(e + (3 if k < 2 else -3), -6), 4, Color("101014"))
 				else: draw_line(v + Vector2(e - 6, -20), v + Vector2(e, -30), Color("5a8a4a"), 4)
-		draw_rect(Rect2(r.position + Vector2(6, 4), Vector2(290, 30)), Color(0.05, 0.05, 0.06, 0.86))
+		draw_rect(Rect2(r.position, Vector2(840, 37)) if Settings.large else Rect2(r.position + Vector2(6, 4), Vector2(290, 30)), Color(0.05, 0.05, 0.06, 0.86))
 		text(r.position + Vector2(16, 26), "THEY'RE LOOKING." if look else "They're looking at the sign.", 20, Color("e8604a") if look else UI.GREEN, Kit.bold)
 		var line: String = SAYS[n]
 		var shown := line.substr(0, int(line.length() * minf(1.0, at * 1.8)))

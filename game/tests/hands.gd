@@ -290,7 +290,7 @@ func menus() -> void:
 		for k in 8:
 			if row[0].call() != said: await press(JOY_BUTTON_DPAD_RIGHT)
 		check(row[0].call() == said, "and right puts it back")
-	page().at_ = 1
+	page().at_ = page().rows.find_custom(func(row: Array) -> bool: return row[0] is Callable and str(row[0].call()).begins_with("Music"))
 	Settings.music = 1.0
 	stick(Vector2(-1, 0))
 	await frames(70)
