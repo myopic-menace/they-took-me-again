@@ -1082,6 +1082,7 @@ class Files extends Mini:
 	func _draw() -> void:
 		frame("THE BASEMENT FILES", "")
 		folder()
+		_standing()
 		var l := ids()
 		if l.is_empty(): # just a town, on a quiet day
 			middle(area.get_center() + Vector2(0, -14), "Nothing's open. Nothing's even AJAR.", 26, UI.TEXT)
@@ -1173,6 +1174,7 @@ class Files extends Mini:
 		sheet.draw_set_transform(Vector2.ZERO)
 		y = _para(y, Kit.bold, Track.title(id), 28, ink, 300)
 		if not _shut(id) and Track.title(id).to_upper() != "THE " + Track.kind(id): y = _para(y, Kit.bold, _sort(id), 19, Color("3a6a3a"), 300)
+		if not _shut(id) and c.has("q") and not c.has("tip") and not c.has("daily"): y = _para(y, Kit.bold, Standing.offer(id), 18, Color("7a5a20"), 300)
 		y += 6
 		y = maxf(y, 112.0 - scroll)
 		if id == Track.STORY:
@@ -1208,6 +1210,13 @@ class Files extends Mini:
 				y = _para(y, Kit.bold, "WHAT I'VE GOT", 19, red)
 				for q: String in have: y = _para(y, Kit.hand, q, 22, Color("23407a")) + 5
 		tall = y + scroll
+
+	## What they make of him, along the bottom.
+	func _standing() -> void:
+		var at := area.position + Vector2(410, 516)
+		text(at, "Credibility %d: %s" % [G.cred, Standing.name_of()], 17 if Settings.large else 19, Standing.GOLD, Kit.bold)
+		draw_rect(Rect2(at + Vector2(0, 7), Vector2(300, 5)), Color(UI.DIM, 0.35))
+		draw_rect(Rect2(at + Vector2(0, 7), Vector2(300 * Standing.along(G.cred), 5)), Standing.GOLD)
 
 	## What sort of thing it is, and whether he's got time for it.
 	func _sort(id: String) -> String:
