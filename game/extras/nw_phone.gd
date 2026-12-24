@@ -23,7 +23,7 @@ const CALLS := [
 	["One Peterson", "We've got two balls stuck up the same thumb. His thumb. Who do we ask?", "THE LANES"],
 	["Wanda", "Tell that boy on the radio he's played the same tune since supper.", "WPUD RADIO"],
 	["Mom", "Hello, dear. I want the lady who does the hedges. Don't tell my son I'm up.", "MRS. HENDERSHOT"],
-	["Dot", "Hon, I've got a truth hunter filming my hot dogs. Can you ring him, and tell him to hunt somewhere ELSE?", "BRAD"],
+	["Dot", "Hon, I've got a truth hunter filming my hot dogs. Can you call him, and tell him to hunt somewhere ELSE?", "BRAD"],
 	["Gus", "Somebody's been standing in my field, being polite. Tall fella. Ask him if he wants a blanket.", "STEVE"],
 	["Bev", "I need gas, hon, and I need somebody to tell me what state it's IN.", "DOT"],
 	["Mr. Hobb", "I'd like something hot brought up. She used to send out. It had a comet on the bag.", "WANDA"],

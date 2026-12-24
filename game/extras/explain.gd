@@ -92,7 +92,7 @@ const EXPLAINS := {
 		"Space smells like burnt steak. The astronauts all say so. They all say so in the same WORDS.",
 		"One teaspoon of a neutron star weighs as much as a mountain. That's why you don't get teaspoons in space.",
 		"The Sun's white. It's only yellow from HERE. We've all been coloring it in wrong, and nobody's written in.",
-		"Saturn would float in a bath. You'd need a big bath. You'd have a RING round it. ...That one's mine.",
+		"Saturn would float in a bathtub. You'd need a big bathtub. You'd have a RING around it. ...That one's mine.",
 		"There's a planet where it rains glass. Sideways. I've been to a barbecue like that.",
 		"The Moon's getting further away. An inch and a half a year. It's not saying anything. It's just LEAVING.",
 		"You're moving at sixty seven thousand miles an hour right now. Around the Sun. And you still can't get here on TIME.",

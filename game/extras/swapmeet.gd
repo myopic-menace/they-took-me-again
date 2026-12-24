@@ -68,7 +68,7 @@ const SELLERS := {
 	"Fay": ["It's all from one house, dear. It was my house.", "Lovely. That was my husband's. So was the last one.", "Oh, I couldn't. He'd come back.", "I can still SEE you, dear."],
 	"Opal": ["I don't sell. I introduce.", "You'll be very happy together.", "It doesn't want to go with you. Listen.", "It's asking where you went."],
 	"Tanya": ["If it's on the table it works. If it's under the table it's ALIVE.", "Done. No returns. Seriously.", "Come on. Come ON.", "I'm putting it back in the van! I'm doing it!"],
-	"Bo": ["My wife says I've got to come home with less.", "That's not less. That's the same amount. I'm in trouble.", "I'd love to. I'm not allowed.", "Hang on! Hang on, I've got to ring her!"],
+	"Bo": ["My wife says I've got to come home with less.", "That's not less. That's the same amount. I'm in trouble.", "I'd love to. I'm not allowed.", "Hang on! Hang on, I've got to CALL her!"],
 	"Regular Steve": ["THESE ARE MY HUMAN HEIRLOOMS. I HAVE HAD THEM SINCE THIS MORNING.", "WE HAVE DONE A COMMERCE.", "MY FEELINGS ARE SAYING NO.", "RETURN, SMALL CUSTOMER."],
 	"Some Kid": ["Everything's rare. I made the sign.", "Ha! I mean. Thank you.", "Nuh uh.", "I've got other CUSTOMERS, you know!"],
 	"Kiran": ["Hey, man. I'm trying to get rid of a tuba.", "Sweet. That's sort of a tuba.", "I'd do it, but, like, I paid a fax machine.", "Dude, I know where you LIVE!"]}

@@ -273,7 +273,7 @@ static func bunker(p: Place) -> void:
 	# reception
 	p.put("bar", 15.0, 9.4, 0, {"w": 3.0, "c": "b8a684", "p": 0, "till": 0})
 	p.put("couch", 11.0, 12.0, 90, {"c": "b8a684"}, u("beigesofa", "Beige sofa", "I sat down and forgot what I was angry about. Dangerous technology."))
-	p.put("plant", 19.2, 7.7, 0, {}, u("fakeplant", "Plastic plant", "It's plastic. Somebody's watering it. There's a rota."))
+	p.put("plant", 19.2, 7.7, 0, {}, u("fakeplant", "Plastic plant", "It's plastic. Somebody's watering it. There's a schedule."))
 	p.put("notice", 13.0, 7.08, 0, {"t": "BUREAU OF\nNOT ALIENS", "w": 2.4, "h": 0.9, "px": 0.26}, u("bureausign", "Sign", "\"BUREAU OF NOT ALIENS. NOTHING TO SEE. PLEASE SEE IT.\"", {"reach": 1.7}))
 	p.put("notice", 17.4, 7.08, 0, {"t": "DAYS SINCE\nALIENS: ALL\nOF THEM", "w": 1.8, "h": 0.9, "px": 0.18}, u("dayssince", "Notice", "\"DAYS SINCE ALIENS: ALL OF THEM.\" There's an eraser right next to it. It's worn down to a nub.", {"reach": 1.7}))
 	p.put("tube", 15.0, 11.5, 0, {"lc": "ffeccc", "e": 1.3}, {"free": true})

@@ -226,7 +226,7 @@ class Bag extends Mini:
 	const THINGS := {
 		"eggs": [2, 1, 1, true, "Eggs"], "bread": [3, 1, 1, true, "Bread"], "chips": [2, 2, 1, true, "Chips"], "bulb": [1, 1, 1, true, "A light bulb"], "cake": [2, 2, 1, true, "Cake"], "peach": [1, 1, 1, true, "A peach"],
 		"milk": [1, 2, 3, false, "Milk"], "can": [1, 1, 3, false, "Beans"], "melon": [2, 2, 3, false, "A melon"], "turkey": [3, 2, 3, false, "A turkey"], "litter": [2, 3, 3, false, "Cat litter"], "soda": [1, 2, 3, false, "Mountain Fizz"],
-		"cereal": [2, 3, 1, false, "Cereal"], "roll": [2, 2, 1, false, "Toilet rolls"], "pizza": [3, 1, 2, false, "A pizza, flat"], "stick": [4, 1, 1, false, "A long bread"], "jar": [1, 1, 2, false, "Pickles"], "noodle": [2, 1, 1, false, "Noodles"]}
+		"cereal": [2, 3, 1, false, "Cereal"], "roll": [2, 2, 1, false, "Toilet paper"], "pizza": [3, 1, 2, false, "A pizza, flat"], "stick": [4, 1, 1, false, "A long bread"], "jar": [1, 1, 2, false, "Pickles"], "noodle": [2, 1, 1, false, "Noodles"]}
 	var line: Array = []
 	var n := 0
 	var x := 1

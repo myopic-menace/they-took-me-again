@@ -424,7 +424,7 @@ func steps() -> Array:
 			_stood(Vector3(10.2, 0, 13.5), 270.0)
 			await _open(Vector3(9.6, 0, 13.4), 8.5)
 			await say("Plorb", "Experiment Nine. Hide and Seek. You will close your eyes, and count to twenty. And we will not be here.")
-			await say("Norb", "This is a trap. You all go HOME, and I'm left standing in a cupboard until it's dark.")
+			await say("Norb", "This is a trap. You all go HOME, and I'm left standing in a closet until it's dark.")
 			await say("Plorb", "...Is that how it is played?")
 			await say("Norb", "That's how it was played at MY school.")
 			await say("Plorb", "We will be here. We will just be harder to see.")
@@ -439,7 +439,7 @@ func steps() -> Array:
 		"on": {
 			"@Vleem": func() -> void:
 				if await _got(0, [["Vleem", "I am a plant."], ["Norb", "You're PINK."], ["Vleem", "I am a happy plant."]]): g.place.folk["Vleem"].pose = "cheer",
-			"@Vleem 2": func() -> void: await _got(1, [["Norb", "Found you! You didn't even HIDE! You're in your own SEAT!"], ["Vleem 2", "I hid in the queue. Nobody has ever looked at me in the queue."], ["Norb", "..."], ["Norb", "I'm sorry. That was a GOOD one."]]),
+			"@Vleem 2": func() -> void: await _got(1, [["Norb", "Found you! You didn't even HIDE! You're in your own SEAT!"], ["Vleem 2", "I hid in the line. Nobody has ever looked at me in the line."], ["Norb", "..."], ["Norb", "I'm sorry. That was a GOOD one."]]),
 			"@Blurna": func() -> void: await _got(2, [["Blurna", "TODAY'S SPECIAL IS NOBODY."], ["Norb", "I can see you, Blurna. You're ON the COUNTER."], ["Blurna", "NOBODY COMES WITH A SIDE OF CORN."]]),
 			"@Guard": func() -> void: await _got(3, [["Norb", "You're standing in the middle of the ROOM."], ["Guard", "I have my eye shut, sir. I can't see you. So."], ["Norb", "That's not how it WORKS."], ["Guard", "It has worked on every shift so far."]]),
 			"@Gus": func() -> void: await talk([["Gus", "Howdy, Norb."], ["Norb", "GUS? Are you PLAYING?"], ["Gus", "Nope. I just come up for the mints."]]),

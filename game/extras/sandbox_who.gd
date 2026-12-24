@@ -7,10 +7,10 @@ class_name Behind
 
 ## If he shakes on it: what they do for him, every morning.
 const DEALS := {
-	"moles": ["The moles have been in. They've left something by the washer.", "key"], "socks": ["There's a left sock on my pillow. It's a thank-you.", "sock"], "raccoons": ["The union's sent something. It's been WASHED.", "spoon"], "circus": ["There's a very small parcel. It's got a drum roll in it.", "whistle"],
+	"moles": ["The moles have been in. They've left something by the washer.", "key"], "socks": ["There's a left sock on my pillow. It's a thank-you.", "sock"], "raccoons": ["The union's sent something. It's been WASHED.", "spoon"], "circus": ["There's a very small package. It's got a drum roll in it.", "whistle"],
 	"gnomes": ["Something's moved. There's a present behind it.", "wingnut"], "pigeons": ["There was a tap on the window. There was a delivery.", "feather"], "geese": ["It's been thrown through the letterbox. HARD. It's from the geese.", "cookie"], "toasters": ["It popped UP. I didn't put anything in.", "candle"],
 	"moon": ["There's dust on the sill, and something in the dust.", "moonpie"], "founder": ["Ezekiel's left me something. It's bronze. It's all bronze, with him.", "button"], "submarine": ["The sink gurgled, and THIS came up.", "sardines"], "league": ["There's a gift, a sash, and a rude note. That's bowlers for you.", "trophyarm"],
-	"tender": ["Breakfast's come. In a bucket. With a CONTRACT.", "tender"], "post": ["It's a parcel. It's early. They're never EARLY. We've got an arrangement.", "voidstamp"], "future": ["I've left myself something. I'm so thoughtful, later on.", "batterydead"], "clouds": ["It fell. Out of nothing. I waved.", "nickel"]}
+	"tender": ["Breakfast's come. In a bucket. With a CONTRACT.", "tender"], "post": ["It's a package. It's early. They're never EARLY. We've got an arrangement.", "voidstamp"], "future": ["I've left myself something. I'm so thoughtful, later on.", "batterydead"], "clouds": ["It fell. Out of nothing. I waved.", "nickel"]}
 const TELL := ["He told the square. He told the square with a DIAGRAM.", "It's on the forum, the bulletin board, and the side of a cow."]
 
 
@@ -95,7 +95,7 @@ static func board(s: Story) -> void:
 		b.get_or_add("deals", []).append(_named)
 		G.points += 3
 		g.ui.toast("We've got an understanding", "%s will leave him something, most mornings. +3 Good Boy Points." % (q[1] as String).capitalize(), UI.AMBER)
-		Sandbox.news(8, "STRANGE THINGS STOP", "\"I couldn't say,\" says man, winking", "The strange goings-on in town have stopped, or have been asked to. A man in a hat was seen shaking hands with nobody, behind the diner. He has a parcel.")
+		Sandbox.news(8, "STRANGE THINGS STOP", "\"I couldn't say,\" says man, winking", "The strange goings-on in town have stopped, or have been asked to. A man in a hat was seen shaking hands with nobody, behind the diner. He has a package.")
 	Sound.play("win")
 	_next(Sandbox.num("day") + 2)
 	G.save()

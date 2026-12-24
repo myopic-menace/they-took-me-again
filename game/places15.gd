@@ -43,7 +43,7 @@ static func sim(p: Place) -> void:
 	p.put("sm_grid", 65.5, 13.5, 0, {"w": 29.0, "d": 21.0}, {"free": true})
 	for q: Array in [[55.0, 6.0, 4.4, "DINER", "FRONT ONLY"], [62.0, 5.8, 4.8, "LIBRARY", "DRAW BOOKS LATER"], [69.0, 6.0, 4.2, "NORB'S HOUSE", "BASEMENT GOES UNDER"], [76.0, 5.6, 4.6, "NICE HOUSE", "TOO NICE. CUT"]]:
 		p.put("sm_backs", q[0], 4.2, 0, {"w": q[1], "h": q[2], "t": q[3], "u": q[4]})
-	p.put("sm_moon", 73.4, 7.0, 0, {}, u("sm_moon", "The moon", "It's on a STICK. I've been saying that since I was nine. My teacher rang my MOTHER."))
+	p.put("sm_moon", 73.4, 7.0, 0, {}, u("sm_moon", "The moon", "It's on a STICK. I've been saying that since I was nine. My teacher called my MOTHER."))
 	p.put("sm_clouds", 53.2, 9.2, 90, {}, u("sm_clouds", "Spare clouds", "\"CLOUDS. ASSORTED.\" There's one shaped like a rabbit. I KNEW they did that on purpose."))
 	p.put("sm_box", 56.0, 20.6, 10, {"t": "JOKES", "u": "NOT USED"}, u("sm_jokes", "A box of jokes", "\"JOKES. NOT USED.\" I've read some. ...No. No, that was RIGHT."))
 	p.put("sm_box", 58.0, 21.4, 340, {"t": "GNOMES", "u": "x 400", "c": "c8605a"})

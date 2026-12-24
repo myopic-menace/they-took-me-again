@@ -33,7 +33,7 @@ const WHO := {
 	"Wanda": [2, 2.8, 1.2, 2.2, ["Booth six is EMPTY, hon. It looks wrong.", "Pie's hot. It's hot over THERE.", "I'd bring it to you, sugar, but then where would I be?"], "I've got to turn the coffee over. It burns if you don't look at it."],
 	"Lonesome Lou": [4, 3.8, 1.1, 1.6, ["Come up the hill, son. You can see your own ROOF.", "There's a view. It's got a road in it.", "I'll play you out. I know a song about a gate."], "You've talked right over my bridge, son. That was a good BRIDGE."],
 	"Tammy": [5, 3.2, 1.5, 2.3, ["We've opened a PATIO, hon.", "Free samples. On a stick. In the DAYLIGHT.", "You'd get color. You'd get SAUCE."], "I'm going to go and lie down in a walk-in."],
-	"Desmond": [6, 5.0, 1.2, 1.7, ["There is a queue forming, sir. It's outside. It's a GOOD queue.", "I can offer you a lanyard. It's an outdoor lanyard.", "The hall has skylights, sir. We could stand under one."], "I'll put you down as \"unable to attend\", sir. In pen."],
+	"Desmond": [6, 5.0, 1.2, 1.7, ["There is a line forming, sir. It's outside. It's a GOOD line.", "I can offer you a lanyard. It's an outdoor lanyard.", "The hall has skylights, sir. We could stand under one."], "I'll put you down as \"unable to attend\", sir. In pen."],
 	"Mom": [1, 4.2, 1.6, 2.0, ["It's a lovely day, hon. You could look at it.", "Mrs. Hendershot's nephew goes OUTSIDE.", "I'm opening a window. I'm opening it a CRACK.", "Take the trash out. It's twelve steps. I've counted."], "All right, hon. All RIGHT. I'll do it myself."]}
 
 ## What goes wrong, or needs doing: [where, the button, seconds, hours he's got (0 is for ever), the news, a few more words, when it's done]

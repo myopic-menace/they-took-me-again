@@ -178,7 +178,7 @@ func _wall() -> void:
 
 func _hobb() -> void:
 	g.ui.banner("", Color.WHITE)
-	await say([["Mr. Hobb", "Oh. You came."], ["Norb", "You RANG."], ["Mr. Hobb", "I ring every night. Nobody's ever come UP."], ["Norb", "There's no Room 11. It's not on the PLAN."], ["Mr. Hobb", "It wouldn't be. I drew the plan. It was only for us. Hobb's Inn, it was. Thirty eight years."],
+	await say([["Mr. Hobb", "Oh. You came."], ["Norb", "You CALLED."], ["Mr. Hobb", "I call every night. Nobody's ever come UP."], ["Norb", "There's no Room 11. It's not on the PLAN."], ["Mr. Hobb", "It wouldn't be. I drew the plan. It was only for us. Hobb's Inn, it was. Thirty eight years."],
 		["Mr. Hobb", "She did nights, on the desk. I did days. So we were never up at the same time. I'd wake at three, and I'd pull this. And it'd ring, down there. And she'd pick up, and she'd say, \"Front desk.\""], ["Norb", "What did you want?"], ["Mr. Hobb", "Nothing. I'd say, \"Just checking.\" And she'd say, \"Still here.\""], ["Norb", "..."],
 		["Mr. Hobb", "I sold up, after. But they never found this room. So I thought I'd stop on. I know she won't pick up. I'm not confused, son."], ["Mr. Hobb", "I just like to hear it RING."]])
 	var i := await choose(["Go down to the desk. Pick up.", "\"Who's on the desk, days?\""])
