@@ -115,7 +115,7 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.soft(v(0, 0.42, -0.36), v(0.7, 0.14, 0.26), 0.06, WHITE, 15).ball(v(0.05, 0.4, 0.12), v(0.34, 0.02, 0.28), Color("b86a92"), 15) # there's a dent in it
 		"hm_collar": # all there is of her
 			m.size = v(0, 0, 0)
-			m.at(v(0, 0.62, 0.2), v(62, 0, 0)).cyl(v(0, 0, 0), 0.115, 0.115, 0.045, Color("e0488a"), 0, 0.15, 18).at()
+			m.at(v(0, 0.62, 0.2), v(62, 0, 0)).cyl(v(0, 0, 0), 0.115, 0.115, 0.045, Color(o.get("c", "e0488a")), 0, 0.15, 18).at()
 			for i in 7: m.ball(v(sin(i * 0.9) * 0.118, 0.63 + cos(i * 0.9) * 0.055, 0.22 + cos(i * 0.9) * 0.1), v(0.014, 0.014, 0.014), WHITE, 0, 0.6)
 			m.ball(v(0, 0.52, 0.3), v(0.035, 0.04, 0.02), GOLD, 0, 0.4)
 			m.bar(v(0, 0.66, 0.1), v(0.05, 0.4, -0.35), 0.012, Color("4a8a7a")).bar(v(0.05, 0.4, -0.35), v(-0.04, 0.04, -0.7), 0.012, Color("4a8a7a")).bar(v(-0.04, 0.03, -0.7), v(0.06, 0.03, -1.1), 0.012, Color("4a8a7a"))
