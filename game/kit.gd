@@ -36,6 +36,8 @@ func _enter_tree() -> void:
 	rs.global_shader_parameter_add("player_at", rs.GLOBAL_VAR_TYPE_VEC3, Vector3.ZERO)
 	rs.global_shader_parameter_add("open_sky", rs.GLOBAL_VAR_TYPE_FLOAT, 1.0)
 	rs.global_shader_parameter_add("snow", rs.GLOBAL_VAR_TYPE_FLOAT, 0.0)
+	rs.global_shader_parameter_add("leaves", rs.GLOBAL_VAR_TYPE_VEC4, Vector4.ZERO) # what seasons.gd says, or high summer
+	rs.global_shader_parameter_add("turf", rs.GLOBAL_VAR_TYPE_VEC4, Vector4(0, 0, 1, 0))
 	rs.global_shader_parameter_add("wet", rs.GLOBAL_VAR_TYPE_FLOAT, 0.0)
 	rs.global_shader_parameter_add("indoors", rs.GLOBAL_VAR_TYPE_FLOAT, 0.0)
 	rs.global_shader_parameter_add("home_rect", rs.GLOBAL_VAR_TYPE_VEC4, Vector4.ZERO)

@@ -886,7 +886,7 @@ func enter(at: Vector3) -> void:
 	rs.global_shader_parameter_set("vision_b", _tex[0])
 	rs.global_shader_parameter_set("vision_rect", Vector4(0, 0, w, d))
 	rs.global_shader_parameter_set("open_sky", 0.85 if sky else 0.0)
-	rs.global_shader_parameter_set("snow", 1.0 if snow else 0.0)
+	Seasons.show(self)
 	if snow: rs.global_shader_parameter_set("snow_mask", _white)
 	_mix = 1.0
 	for i in 6:
