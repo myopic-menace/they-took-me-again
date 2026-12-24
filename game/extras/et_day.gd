@@ -456,7 +456,7 @@ class Yard:
 		[["Norb", "Does the truck still GO?"], ["Juan", "Every night, at ten. I drive it home, and I park it, and I go in the house, and I miss it."]]]}
 	## [the words, what they get him, what he says]
 	const SECRET := {"Juan": ["On the roof", "It's the same burger, but she's put it on top of the bun. There's no top BUN. It's just out there, in the OPEN."], "Juniper": ["Make it weep", "It's all onion. It's onion the whole way down. I'm not crying. I'm being CLEANED."],
-		"Amos": ["Like Tuesday", "It's got no onions, no pickle, no sauce, and she handed it over without a word. That IS like Thursday."], "Chalky": ["Gone fishing", "It's a fish. It's been a fish the entire TIME. She winked. I'm IN something."]}
+		"Amos": ["Like Thursday", "It's got no onions, no pickle, no sauce, and she handed it over without a word. That IS like Thursday."], "Chalky": ["Gone fishing", "It's a fish. It's been a fish the entire TIME. She winked. I'm IN something."]}
 	const HEAT := ["One. It's a tomato. It's a tomato that's had a nice DAY.", "Two. There's something at the back. It's knocking. It's being POLITE about it.", "Three. My hat's got warm. From the INSIDE.", "Four. I can hear colors. I can only hear the ONE. It's red.", "Five. I said a word. I don't know what LANGUAGE it was. Juan did. He took his cap off.", "Six. I've met my grandfather. He said it wasn't my time. He said to try a LIME.", "Seven. ...It's gone quiet. I can see the whole town. It's all connected. It's ALL CONNECTED. ...And then I had some milk."]
 
 	static func inside(p: Place, x: int, z: int) -> void:

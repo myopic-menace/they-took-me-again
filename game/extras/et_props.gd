@@ -276,7 +276,9 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			for i in 18:
 				var at := v(-2.2 + (i % 9) * 0.55, 1.95 - (i / 9) * 0.55 - (i % 2) * 0.12, 0.02)
 				var r := 0.2 + (i * 7 % 4) * 0.02
-				m.at(at, v(90, 0, 0)).cyl(Vector3.ZERO, r, r, 0.012, Color.WHITE, 0, 0.05, 12).cyl(v(0, 0.013, 0), r * 0.55, r * 0.55, 0.004, Color("d8b0d0"), 0, 0.0, 10).cyl(v(0, 0.018, 0), r * 0.35, r * 0.35, 0.004, Color.WHITE, 0, 0.05, 8).at()
-				for k in 10: m.ball(at + v(cos(k * TAU / 10) * r, sin(k * TAU / 10) * r, 0.006), v(0.045, 0.045, 0.008), Color.WHITE, 0, 0.05, 3, 6)
+				m.at(at, v(90, 0, 0)).cyl(Vector3.ZERO, r, r, 0.012, Color.WHITE, 0, 0.05, 12).cyl(v(0, 0.013, 0), r * 0.55, r * 0.55, 0.004, Color("d8b0d0"), 0, 0.0, 8).cyl(v(0, 0.018, 0), r * 0.35, r * 0.35, 0.004, Color.WHITE, 0, 0.05, 6).at()
+				for k in 12: # the points, flat: there are 216 of them
+					var c := at + v(cos(k * TAU / 12) * r, sin(k * TAU / 12) * r, 0.006)
+					m.quad(c + v(-0.045, 0, 0), c + v(0, -0.045, 0), c + v(0.045, 0, 0), c + v(0, 0.045, 0), Color.WHITE, 0, 0.05)
 		_: return false
 	return true

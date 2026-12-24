@@ -360,7 +360,7 @@ class Hush extends Mini:
 
 	func _draw() -> void:
 		if film.is_empty(): return
-		frame((film.name as String).to_upper(), "Hold %s: eat. Let go when it's quiet. %s: leave" % [Controls.key("use"), Controls.key("back")])
+		frame((film.name as String).to_upper(), "Hold %s to eat. Let go when it's quiet. %s: leave" % [Controls.key("use"), Controls.key("back")])
 		var a := area.position
 		var r := Rect2(a + Vector2(130, 62), Vector2(620, 236))
 		var f := 0.93 + sin(t * 23.0) * 0.02 + sin(t * 7.0) * 0.02
@@ -375,25 +375,22 @@ class Hush extends Mini:
 				var on := v * 10.0 > i
 				draw_rect(Rect2(side, r.end.y - 22 - i * 23, 40, 17), (Color("7ad07a") if i < 7 else Color("f0b040")) if on else Color("26262c"))
 		draw_rect(Rect2(a.x + 1, a.y + 312, area.size.x - 2, 176), Color("1a1218"))
-		for row in 2: # Row C, and then the rest of them
-			for i in 9 - row:
-				var at := a + Vector2(76 + i * 92 + row * 46, 352 + row * 34)
-				var seen := row == 0 and turned > 0.0 and i % 2 == shh % 2
-				var c := Color("3a2a34") if row == 0 else Color("2a1e28")
-				draw_rect(Rect2(at + Vector2(-34, 16), Vector2(68, 60)), c.darkened(0.25))
-				draw_circle(at, 21, Color("e0b498") if seen else c)
-				if seen:
-					for x: float in [-7, 7]:
-						draw_circle(at + Vector2(x, -2), 4.5, Color.WHITE)
-						draw_circle(at + Vector2(x, -2), 2.2, Color.BLACK)
-						draw_line(at + Vector2(x * 1.7, -12), at + Vector2(x * 0.4, -8), Color("3a2a20"), 3.0)
-					draw_circle(at + Vector2(0, 9), 3, Color("7a3a34"))
+		for i in 9: # Row C. The words go under it
+			var at := a + Vector2(76 + i * 92, 352)
+			var seen := turned > 0.0 and i % 2 == shh % 2
+			draw_rect(Rect2(at + Vector2(-34, 16), Vector2(68, 34)), Color("2c2027"))
+			draw_circle(at, 21, Color("e0b498") if seen else Color("3a2a34"))
+			if seen:
+				for x: float in [-7, 7]:
+					draw_circle(at + Vector2(x, -2), 4.5, Color.WHITE)
+					draw_circle(at + Vector2(x, -2), 2.2, Color.BLACK)
+					draw_line(at + Vector2(x * 1.7, -12), at + Vector2(x * 0.4, -8), Color("3a2a20"), 3.0)
+				draw_circle(at + Vector2(0, 9), 3, Color("7a3a34"))
 		if turned > 0.0: middle(a + Vector2(440, 336), "SHHH!", 34, UI.AMBER, Kit.bold)
 		var b := a + Vector2(440, 428) # the bag
 		draw_colored_polygon(PackedVector2Array([b + Vector2(-34, -24), b + Vector2(34, -24), b + Vector2(27, 52), b + Vector2(-27, 52)]), Color("f0ece0"))
 		for i in 3: draw_colored_polygon(PackedVector2Array([b + Vector2(-26 + i * 21, -24), b + Vector2(-15 + i * 21, -24), b + Vector2(-13 + i * 17, 52), b + Vector2(-21 + i * 17, 52)]), Color("d83a34"))
 		for i in int(ceilf((1.0 - ate) * 14)): draw_circle(b + Vector2(-28 + (i % 7) * 9.4, -28 - (i / 7) * 9 + (sin(t * 30 + i) * 2 if chewing else 0.0)), 7, Color("fff0c0"))
-		for r: Rect2 in [Rect2(116, 412, 116, 66), Rect2(508, 412, 254, 66)]: draw_rect(Rect2(a + r.position, r.size), Color("1c141a")) # or the seats show through the words
 		text(a + Vector2(520, 434), "All gone. Now just SIT there" if ate >= 1.0 else "Popcorn", 20, UI.GREEN if ate >= 1.0 else UI.DIM)
 		bar(a + Vector2(520, 452), 230, 1.0 - ate, Color("f0d080"))
 		text(a + Vector2(130, 434), "Shushed", 20, UI.DIM)
