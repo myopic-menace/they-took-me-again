@@ -97,6 +97,7 @@ func _ready() -> void:
 	await small_games()
 	await sneaking()
 	await photos()
+	await bus()
 	await saving()
 	await several()
 	await game_night()
@@ -665,6 +666,24 @@ func photos() -> void:
 	check("mailbox" in g.story.still_odd() and "pond" not in g.story.still_odd(), "a wrong one says what's left to try")
 
 
+## The bus says which stop he wants, and starts there.
+func bus() -> void:
+	await jump("bowl")
+	for q: Array in [["hill", "WPUD Hill"], ["lake", "Lake Disappointment"], ["mall", "Pudding Plaza"]]:
+		for c: Dictionary in Cases.LIST:
+			if Cases.could(c.id) and Cases.next(c.id).get("place", "") == q[0]: Track.pick(c.id)
+		g.story._bus()
+		for i in 40:
+			if g.ui._asking: break
+			await press(JOY_BUTTON_A)
+			await frames(4)
+		var there: String = g.ui._options[g.ui._choice] if g.ui._asking else ""
+		check(there.begins_with(q[1]) and "tracking" in there, "the bus points out the stop for %s: %s" % [G.follow, there])
+		g.ui._pick(g.ui._options.size() - 1)
+		await frames(10)
+	Track.pick(Track.STORY)
+
+
 func sneaking() -> void:
 	await jump("sneak1")
 	check(g.guards.size() == 2, "guards are on duty")
@@ -819,6 +838,21 @@ func several() -> void:
 	await frames(90)
 	await read_on()
 	check(g.playing and G.path == G.PATH and G.special == "", "and the story carries on")
+	Settings.level = 2
+	Saves.keep(g)
+	Settings.level = 0 # somebody else had a go, and liked it gentler
+	Saves.wear(g)
+	check(Settings.level == 2, "how hard it is belongs to the save")
+	Settings.level = 1
+	Saves.keep(g)
+	g._whose.call_deferred(1)
+	await frames(6)
+	check(page() is Saves.NameIt, "a second new game asks whose it is")
+	await press(JOY_BUTTON_B)
+	await frames(4)
+	page().queue_free()
+	await frames(4)
+	check(Saves.called("story", 1) == "BA", "and takes no for an answer")
 	Saves.drop("decaf", 1)
 	Saves.drop("story", 1)
 

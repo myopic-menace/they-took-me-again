@@ -107,6 +107,36 @@ static func copy(what: String, n: int) -> int:
 	return to
 
 
+## How hard it is, how fast people talk and how he runs belong to the save, so that two people can take turns on one machine.
+const OWN := ["level", "reading", "run_on"]
+
+
+static func playing(g: Game) -> String:
+	return G.special if G.special != "" else "story"
+
+
+## A save's just been opened: how it was, the last time. One that's new, or from before this, starts with how things are.
+static func wear(g: Game) -> void:
+	var what := playing(g)
+	var own: Dictionary = card(what, at(what)).get("own", {})
+	if own.is_empty():
+		keep(g)
+		return
+	var level: int = Settings.level
+	for k: String in OWN: if own.has(k): Settings.set(k, type_convert(own[k], typeof(Settings.get(k))))
+	Settings.save()
+	if Settings.level != level: g.ui.toast("Challenge: " + Settings.LEVELS[Settings.level][0], "The way it was left in this save. Change it in Settings.")
+
+
+## He's been in the settings. From the title, that's for the one that Continue goes on with.
+static func keep(g: Game) -> void:
+	var what := playing(g) if g.playing else "story"
+	if not there(what, at(what)): return
+	var own := {}
+	for k: String in OWN: own[k] = Settings.get(k)
+	note(what, at(what), {"own": own})
+
+
 ## Once, for whoever had a game before there were several: the one he'd put to one side gets a number, and the best scores a card.
 static func move_in() -> void:
 	if Settings.moved_in: return
@@ -268,7 +298,7 @@ class NameIt extends Mini:
 		if is_inside_tree(): get_viewport().set_input_as_handled() # done, and it's gone
 
 	func _draw() -> void:
-		frame("WHOSE IS IT?", "Up and down: a letter. Left and right: the next one. %s: done" % Controls.key("use") if Controls.pad else "Type it. %s: done" % OS.get_keycode_string(KEY_ENTER))
+		frame("WHOSE IS IT?", "Up and down: a letter. Left and right: the next one. %s: done. %s: %s" % [Controls.key("use"), Controls.key("back"), o.get("no", "back")] if Controls.pad else "Type it. %s: done. %s: %s" % [OS.get_keycode_string(KEY_ENTER), Controls.key("back"), o.get("no", "back")])
 		for i in LONG:
 			var r := box(i)
 			draw_rect(r, Color("24352d") if i == at_ else Color("1b1e20"))

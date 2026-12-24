@@ -7,7 +7,7 @@ static var lines: Array = [] # [who, words, their colour], oldest first
 
 static func note(who: String, words: String, c: Color) -> void:
 	lines.append([who, words, c])
-	if lines.size() > 80: lines.pop_front()
+	if lines.size() > 160: lines.pop_front()
 
 
 var up := 0.0 # how far back he's scrolled

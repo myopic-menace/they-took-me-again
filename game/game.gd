@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs the game: moves Norb, finds what he can use, keeps the guards honest, and gives the story its verbs.
 
-const VERSION := "0.51.0"
+const VERSION := "0.52.0"
 const ZOOM := {"court": 11.5, "ohioland": 12.5, "museum": 12.5, "quest": 13.0, "airport": 13.0, "sim": 12.5, "noir": 10.5, "lint": 12.0, "plant": 12.5, "basement": 10.0, "noelbase": 10.0, "pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "fair": 14.0, "lanes89": 13.0, "dream": 11.5, "school": 12.5, "noel": 12.5, "noelroof": 13.0, "under": 12.0, "ship": 12.0, "audit": 14.0}
 static var me: Game
 
@@ -302,8 +302,20 @@ func _new() -> void:
 	G.wipe()
 	if not await _form(): # the title's still there, underneath
 		return
+	var several := not robot and Saves.last() > 0
 	Saves.take("story", n)
+	if several: await _whose(n)
 	_from_title()
+
+
+## The second one somebody starts here. It's only a name, and they needn't.
+func _whose(n: int) -> void:
+	var name_ := [null]
+	var m := Saves.NameIt.new({"was": "", "no": "never mind", "done": func(s: String) -> void: name_[0] = s, "back": func() -> void: name_[0] = ""})
+	ui.over.add_child(m)
+	while name_[0] == null: await get_tree().process_frame
+	m.ended = true
+	if name_[0] != "": Saves.note("story", n, {"name": name_[0]})
 
 
 ## One night in December.
@@ -361,6 +373,7 @@ func _from_title() -> void:
 	for c in ui.over.get_children(): c.queue_free()
 	_hover(Vector3.INF)
 	begin()
+	if not robot: Saves.wear.call_deferred(self)
 
 
 ## Where he is, if he's free to go anywhere: what a save comes back to.
@@ -460,7 +473,9 @@ func settings() -> void:
 		return [func() -> String: return "%s: %d%%" % [name_, roundi(float(Settings.get(k)) * 100)], func(way: int) -> void:
 			Settings.set(k, clampf(float(Settings.get(k)) + way * 0.1, 0.0, 1.0))
 			Settings.save(), 1]
-	var back := _shut
+	var back := func() -> void:
+		Saves.keep(self)
+		_shut()
 	var sure := [0] # asked, and then done
 	var m := Mini.Menu.new({"head": "SETTINGS", "shade": 0.8, "back": back, "rows": [
 		["Controls", func() -> void: ui.over.add_child(_awake(ButtonsPage.new({"back": _shut}))), 0, "Every button, on a controller and a keyboard. You can move any of them."],
@@ -677,8 +692,8 @@ func talk(lines: Array) -> void:
 	loose()
 
 
-func ask(options: Array) -> int:
-	ui.ask(options)
+func ask(options: Array, first := 0) -> int:
+	ui.ask(options, first)
 	if robot:
 		await _robot.seen("ask")
 		var i := story.robot_pick(options)
@@ -857,6 +872,7 @@ func bark(text: String, who: Node3D = null) -> void:
 	if p == null:
 		return
 	var c := UI.TEXT if p == norb else Color(UI.NAMES.get(p.who if p is Person else "", "d8d4c4"))
+	if p == norb or p is Person: Said.note(G.hero if p == norb else p.who, text, UI.AMBER if p == norb else c)
 	ui.bark(p, text, c, 2.05 * (p.scale.y if p is Person else 1.0))
 	if p is Person:
 		p.talking = 0.6 + text.length() * 0.05
@@ -1372,7 +1388,7 @@ func _move(dt: float) -> void:
 			norb.pose = "stand"
 		_idle = 0.0
 		if run and norb.speed > 3.0:
-			G.fizz = maxf(0.0, G.fizz - dt * 0.012 * Traits.thirst() * (1.0 - Traits.level("cardio") * 0.05))
+			G.fizz = maxf(0.0, G.fizz - dt * 0.006 * Traits.thirst() * (1.0 - Traits.level("cardio") * 0.05))
 			Traits.learn("cardio", dt * 0.25)
 		if norb.sneaking and norb.speed > 0.5:
 			Traits.learn("sneak", dt * 0.4)
