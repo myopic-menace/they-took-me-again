@@ -10,6 +10,11 @@ var _playing := ""
 var _hiss: AudioStreamPlayer
 var _hiss_to := 0.0
 var _have := {}
+var _air: AudioStreamPlayer # what a place sounds like when nobody's talking
+var _airs := ""
+var _air_to := 0.0
+## What can be felt in a controller: how much of the light motor, of the heavy one, and for how long.
+const FELT := {"boom": [0.4, 0.9, 0.5], "thunder": [0.1, 0.45, 0.7], "caught": [0.5, 0.7, 0.4], "abduct": [0.35, 0.5, 1.4], "bonk": [0.5, 0.25, 0.14], "slam": [0.3, 0.6, 0.2], "win": [0.35, 0.0, 0.18], "thud": [0.0, 0.4, 0.12], "camera": [0.3, 0.0, 0.07], "honk": [0.35, 0.1, 0.2]}
 
 
 func _ready() -> void:
@@ -20,6 +25,7 @@ func _ready() -> void:
 	_tune = _player()
 	_old = _player()
 	_hiss = _player()
+	_air = _player()
 
 
 func _player() -> AudioStreamPlayer:
@@ -41,6 +47,9 @@ static func _db(k: float) -> float:
 
 
 func play(n: String, db := 0.0, pitch := 1.0) -> void:
+	if Controls.pad and Settings.rumble and not quiet and FELT.has(n) and db > -14.0:
+		for j in Input.get_connected_joypads():
+			Input.start_joy_vibration(j, FELT[n][0], FELT[n][1], FELT[n][2])
 	if quiet or Settings.sound <= 0.0:
 		return
 	var s := _stream("res://sounds/%s.ogg" % n)
@@ -68,6 +77,19 @@ func music(n: String) -> void:
 		_tune.play()
 
 
+## The background: birds, crickets, a refrigerator. Quiet enough to miss, and he'd miss it.
+func air(n: String, level := 1.0) -> void:
+	_air_to = level if n == _airs else 0.0
+	if quiet or n == _airs or _air.playing and _air.volume_db > -55.0:
+		return
+	_airs = n
+	_air.stop()
+	if n != "":
+		_air.stream = _stream("res://sounds/%s.ogg" % n, true)
+		_air.volume_db = -60.0
+		_air.play()
+
+
 func static_noise(level: float) -> void:
 	_hiss_to = level
 	if level > 0.0 and not _hiss.playing and not quiet:
@@ -86,6 +108,8 @@ func _process(dt: float) -> void:
 		_old.volume_db = move_toward(_old.volume_db, -60.0, dt * 34.0)
 		if _old.volume_db < -48.0:
 			_old.stop()
+	if _air.playing:
+		_air.volume_db = move_toward(_air.volume_db, maxf(-60.0, _db(maxf(_air_to, 0.001) * Settings.sound) - 6.0), dt * (24.0 if _air_to > 0.0 else 45.0))
 	if _hiss.playing:
 		_hiss.volume_db = lerpf(_hiss.volume_db, _db(maxf(_hiss_to, 0.001) * Settings.sound) - 14.0, minf(1.0, dt * 9.0))
 		if _hiss_to <= 0.0:

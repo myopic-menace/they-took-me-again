@@ -57,6 +57,9 @@ var _choice := 0
 var _asking := false
 var _arrow: Control
 var speed := 46.0
+var _breath := 0.0 # a stop at the end of a sentence
+var _asked_at := 0
+var _options: Array = []
 var target_case: Variant = null # where the case he follows is
 var case_box: PanelContainer
 var target: Variant = null # where the goal is, on screen
@@ -438,13 +441,19 @@ func _painting(who: String, here: Person) -> Texture2D:
 	return Art.face(who, here.look if here else Cast.look(who))
 
 
+const PACE := [30.0, 46.0, 80.0, 100000.0] # letters a second, by Settings.reading
+
+
 func say(who: String, text: String, alias := "") -> void:
+	speed = PACE[Settings.reading]
+	_breath = 0.0
 	talk.visible = true
 	_set_face(who)
 	_face_view.render_target_update_mode = SubViewport.UPDATE_DISABLED if painted.visible else SubViewport.UPDATE_ALWAYS
 	talk_name.text = alias if alias != "" else "The mayor" if who == "Goose" else who.get_slice(",", 0)
 	talk_name.add_theme_color_override("font_color", Color(NAMES.get(who, "c8d0c8")))
 	talk_text.text = text
+	Said.note(talk_name.text, text, Color(NAMES.get(who, "c8d0c8")))
 	talk_text.visible_characters = 0
 	_shown = 0.0
 	_full = false
@@ -472,6 +481,8 @@ func line_done() -> bool:
 
 func ask(options: Array) -> void:
 	_asking = true
+	_asked_at = Time.get_ticks_msec()
+	_options = options
 	talk.visible = true
 	finish_line()
 	talk_more.text = ""
@@ -486,7 +497,7 @@ func ask(options: Array) -> void:
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		b.add_theme_font_size_override("font_size", 24)
 		b.mouse_entered.connect(func() -> void: _choice = i; _mark())
-		b.pressed.connect(_pick.bind(i))
+		b.pressed.connect(func() -> void: if not _too_soon(): _pick(i))
 		choices.add_child(b)
 	_mark.call_deferred()
 
@@ -507,9 +518,15 @@ func _mark() -> void:
 		i += 1
 
 
+## He was still clicking through what they said. That's not an answer.
+func _too_soon() -> bool:
+	return Time.get_ticks_msec() - _asked_at < 350
+
+
 func _pick(i: int) -> void:
 	if not _asking:
 		return
+	if i < _options.size(): Said.note("", "> " + str(_options[i]), DIM)
 	_asking = false
 	Sound.play("pick", -8.0)
 	for c in choices.get_children():
@@ -540,7 +557,7 @@ func handle(e: InputEvent) -> bool:
 			_choice = (_choice + n - 1) % n
 			Sound.play("tick", -14.0)
 		elif e.is_action_pressed("g_use"):
-			_pick(_choice)
+			if not _too_soon(): _pick(_choice)
 			return true
 		elif e is InputEventKey and e.pressed and not e.echo and e.keycode >= KEY_1 and e.keycode < KEY_1 + n:
 			_pick(e.keycode - KEY_1)
@@ -731,8 +748,17 @@ func _process(dt: float) -> void:
 		painted.scale = painted.scale.lerp(Vector2(near - up * 0.008, near + up * (0.022 + _loud * 0.02)), minf(1.0, dt * 16.0))
 		painted.rotation = lerpf(painted.rotation, sin(_bob * 0.5) * (0.012 + _loud * 0.02) if not _full else 0.0, minf(1.0, dt * 10.0))
 	if talk.visible and not _full:
-		_shown += dt * speed
-		talk_text.visible_characters = int(_shown)
+		_breath -= dt
+		if _breath <= 0.0:
+			var was := int(_shown)
+			_shown += dt * speed
+			var s := talk_text.text
+			for i in range(was, mini(int(_shown), s.length() - 1)): # people breathe
+				if s[i] in ".!?,:" and s[i + 1] == " " and Settings.reading < 3:
+					_shown = i + 1.0
+					_breath = (0.09 if s[i] in ",:" else 0.2) * 46.0 / speed
+					break
+			talk_text.visible_characters = int(_shown)
 		if _shown >= talk_text.text.length():
 			finish_line()
 	for b: Array in barks.duplicate():
