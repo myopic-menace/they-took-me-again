@@ -10,7 +10,7 @@ const MEDALS := {
 	"np_mixed": ["It's Different Now", "I had ten of them RIGHT, and they went and changed.", "Close ten cases that aren't how he remembers them."]}
 
 ## What comes along that isn't in the story: whole boxes of extras/ that don't lean on it.
-const BOXES := ["mint", "blade", "debate", "realm", "forum", "shop", "lair", "snacks", "stand", "nights"]
+const BOXES := ["mint", "blade", "debate", "realm", "errands", "forum", "letters", "shop", "lair", "snacks", "stand", "nights"]
 ## But not what's timed by the old game's clock.
 const LEFT := {"lair": ["cleaned", "post"], "snacks": ["on", "until", "rest"], "forum": ["tired", "tired_at"], "shop": ["can"], "nights": ["hour"]}
 
@@ -217,6 +217,7 @@ static func begin(was: Dictionary) -> void:
 		if x.has(k):
 			G.extra[k] = x[k].duplicate(true)
 			for t: String in LEFT.get(k, []): G.extra[k].erase(t)
+	if G.extra.get("forum", {}).has("told"): G.extra.forum["told"] = 0.0 # the online game waits a few minutes from then
 	var c: Dictionary = was.get("choices", {})
 	if c.has("endings"): G.choices["endings"] = c.endings.duplicate()
 	var old: Dictionary = x.get("plus", {})

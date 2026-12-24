@@ -41,6 +41,8 @@ static func all() -> Array:
 		["Debates won", mini(Debate.beaten(), Debate.PEOPLE.size()), Debate.PEOPLE.size(), "Talk to somebody he hasn't corrected yet.", "Somebody in town is wrong. Talk to them."],
 		["Forum ranks", Forum.rank(), Forum.RANKS.size() - 1, "Post. Be right. Be nodded at.", "There's a forum on the computer."],
 		["Everbrim raids", Realm.downs().values().reduce(func(n: int, v: Variant) -> int: return n + mini(int(v), 2), 0), Realm.RAIDS.size() * 2, "Each one counts twice: once plain, and once heroic.", "It's in his bookmarks, on the Web."],
+		["Private messages", Letters.WHO.keys().reduce(func(n: int, w: String) -> int: return n + Letters.said(w).size(), 0), Letters.WHO.size() * 4, "They write again if he writes back. Give them time.", "On the forum, people write to people with a rank."],
+		["Everbrim errands", Errands.found(), Errands.ALL.size() * 3, "Each one can end three ways. One of them's on purpose.", "It's in Everbrim, between the raids."],
 		["Gadgets", Workshop.ORDER.filter(func(k: String) -> bool: return Workshop.at("made_" + k) > 0).size(), Workshop.ORDER.size(), "The notebook's on Dad's workbench. The parts are in drawers.", "There's a notebook on Dad's workbench."],
 		["Houses looked round", Homes.cards(), Homes.ORDER.size(), "There's a street full of people who are out.", "Somebody needs a house watched. It isn't his."],
 		["Workbench orders", WsOrders.given(), WsOrders.ORDERS.size(), "There's a spike on Dad's workbench, with slips on it.", "Build something. Word gets round."],
@@ -172,6 +174,11 @@ class Page extends Mini:
 
 
 # ================================================================ the robot
+
+## For tests/minis.tscn: --only=left:page
+static func play(_w: String) -> Mini:
+	return Page.new()
+
 
 ## With nothing, with everything there is to have in a save like this one, and one step at a time in between.
 static func robot(g: Game) -> void:
