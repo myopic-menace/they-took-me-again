@@ -83,7 +83,7 @@ static func open(g: Game) -> bool:
 static func so_far(g: Game, most := 3) -> Array:
 	if Sandbox.on(): return Sandbox.recap()
 	var ids := g.story.steps.map(func(q: Dictionary) -> String: return q.id)
-	var at := ids.find("after") if G.did("files") else ids.find(G.step_id)
+	var at := g.story.at_now() # where the story is, and never a word past it
 	var l: Array = []
 	for q: Array in STORY:
 		var n := ids.find(q[0])
