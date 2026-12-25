@@ -245,8 +245,8 @@ static func rested(k: String, secs: float) -> bool:
 	return true
 
 
-static func short(s: Story, id: String, cost: int) -> bool:
-	if Purse.spend(cost): return false
+static func short(s: Story, id: String, cost: int, what := "") -> bool:
+	if Purse.spend(cost, what): return false
 	Sound.play("bonk", -8.0)
 	await s.g.talk([[info(id).who, info(id).poor % (cost - Purse.cash())]])
 	return true
@@ -261,7 +261,7 @@ static func buy(s: Story, thing: String) -> void:
 		g.bark("I've got mine. It's at home, being LOOKED at.")
 		return
 	if await pick(g, ["Norb", "%s It's $%d. (He's got $%d.)" % [info(id).wants, PRICES[thing], Purse.cash()]], ["Buy it: $%d" % PRICES[thing]], "(Keep looking at it)") < 0: return
-	if await short(s, id, PRICES[thing]): return
+	if await short(s, id, PRICES[thing], q[1]): return
 	Lair.sub("own")[thing] = true
 	Sound.play("win")
 	g.ui.toast(q[1], "In the pile by the comics, in the basement.", Color("ffb070"))

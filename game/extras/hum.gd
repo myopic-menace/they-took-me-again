@@ -237,10 +237,11 @@ static func _count(g: Game, n: int) -> void:
 ## It ticks faster, the closer he gets.
 static func tick(g: Game, dt: float) -> void:
 	if g.place.key != "pudding" or num("met") == 0: return
+	var far := g.norb.position.distance_to(spot(g.place))
+	if far < 45.0: Sound.aside(0.6 - far / 90.0) # he's listening for something
 	_wait -= dt
 	if _wait > 0.0: return
 	_wait = 1.0
-	var far := g.norb.position.distance_to(spot(g.place))
 	if far > 45.0: return
 	_wait = lerpf(0.16, 1.1, far / 45.0)
 	Sound.play("tick", -7.0 - far * 0.2, 1.5 - far * 0.012)

@@ -1,0 +1,14 @@
+# What money and Good Boy Points are for (purse.gd, treats.gd)
+
+- **Dollars** buy about $3,000 of things: comics and figures (about $950), the lair (about $1,450 with paint), spy gear ($245), presents and
+  the bicycle ($210), games ($70). Everything that pays only once comes to about $1,800 by a rough count,
+  and the rest comes from jobs that keep turning up, so there's always something next.
+- **Saving up**: whatever he last couldn't afford is kept in `Extras.box("purse").want`, and every payment says how far along he is. Give
+  `Purse.spend(n, "its name")` a name for anything over a few dollars. Small change needs none.
+- **Good Boy Points** used to run out of things to buy at 65 points, after about 25 cases. The chart now goes on: an allowance and a raise
+  (today's list pays $6, then $8), new soles (10% more breath), air in the bicycle's tires (6% faster), three scenes with Mom (cards,
+  cocoa, a cake), about 100 points in all. After that the jar: 4 points for $5, for good.
+- **Closing a case or a tip** pays for how far across town it went (Purse.fare): up to $30, $10 for anywhere outside town, nothing near home.
+- **Odd jobs**: $4 or $8 more for going to see whoever wants it done, by how far that is from the card.
+
+Test: `--from=after --extra=treats`.

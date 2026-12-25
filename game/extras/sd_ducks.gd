@@ -18,8 +18,8 @@ const SPOT := {"sign": Vector2(32.8, 28.8), "reeds": Vector2(30.3, 29.9), "in": 
 
 ## Who can quack. `can`: they'll come. `was`: how duck six sounded, to a man with a clipboard.
 const QUACKS := {
-	"Mom": {"can": true, "was": "Duck six: asked if I'd EATEN.", "says": [["Norb", "Mother. Can you quack?"], ["Mom", "Hungry, or cross?"], ["Norb", "There's KINDS?"], ["Mom", "QUACK. That's \"who's this, now?\""], ["Norb", "...Where did you LEARN that?"], ["Mom", "You wouldn't eat your lunch till the duck said so. You were three."],
-		["Norb", "Pocket Park. Noon. Tell NOBODY."], ["Mom", "I'll bring sandwiches."]], "after": [["Mom", "Is he gone? Come out of there, hon. I've got a towel."], ["Norb", "You brought a TOWEL?"], ["Mom", "You said it was a secret, and it was by a pond."]]},
+	"Mom": {"can": true, "was": "Duck six: asked if I'd EATEN.", "says": [["Norb", "Mother. Can you quack?"], ["Mom", "Hungry, or cross?"], ["Norb", "There's kinds?"], ["Mom", "QUACK. That's \"who's this, now?\""], ["Norb", "...Where did you learn that?"], ["Mom", "You wouldn't eat your lunch till the duck said so. You were three."],
+		["Norb", "Pocket Park. Noon. Tell NOBODY."], ["Mom", "I'll bring sandwiches."]], "after": [["Mom", "Is he gone? Come out of there, hon. I've got a towel."], ["Norb", "You brought a towel?"], ["Mom", "You said it was a secret, and it was by a pond."]]},
 	"Wanda": {"can": true, "was": "Duck six: called me SUGAR.", "says": [["Norb", "Wanda. I need you to quack."], ["Wanda", "Is this for the kitchen, or for you?"], ["Norb", "It's for the COUNTY."], ["Wanda", "QUACK."], ["Norb", "A man at table four just DUCKED."], ["Wanda", "They always do. What time?"], ["Norb", "Noon. Pocket Park. Come as a BUSH."]],
 		"after": [["Wanda", "That's my break over, sugar. How was I?"], ["Norb", "He wrote you DOWN."], ["Wanda", "Best review I've had all year."]]},
 	"Some Kid": {"can": true, "was": "Duck six: rang like a BELL. Then it told me to go home.", "says": [["Norb", "Can you quack?"], ["Some Kid", "Is it a crime?"], ["Norb", "It's a very SMALL one."], ["Some Kid", "QUACK."], ["Norb", "That's UNCANNY."], ["Some Kid", "I do the school bell, too. Last week we all got out at ten past one."], ["Norb", "Pocket Park. At noon."], ["Some Kid", "I'll have to do the bell first."]],
@@ -126,7 +126,7 @@ static func first(s: Story, id: String) -> bool:
 		if k == 0: # it's too good a thing to say all at once
 			_cap(s.g.place, true, true)
 			s.g.cam(at(s.g.place, "cap") + Vector3(0, 0.1, 0), 4.6)
-			await s.g.talk([["Norb", "\"DUCKS: SIX. AND ONE LARGE.\" That's me. That's my first SIGN."], ["Norb", "Lambert won't get out of the hat. He's sitting on something."], ["Norb", "It's an EGG."], ["Norb", "..."], ["Norb", "That's EIGHT. I'm not telling the Park Keeper. He's only just started SLEEPING."]])
+			await s.g.talk([["Norb", "\"DUCKS: SIX. AND ONE LARGE.\" That's me. That's my first SIGN."], ["Norb", "Lambert won't get out of the hat. He's sitting on something."], ["Norb", "It's an EGG."], ["Norb", "...That's EIGHT. I'm not telling the Park Keeper. He's only just started SLEEPING."]])
 			s.g.cam_back()
 		else: s.g.bark(SIGN[(k - 1) % SIGN.size()])
 		return true
@@ -178,9 +178,9 @@ static func _letter(s: Story) -> void:
 	g.face(him, g.norb)
 	g.face(g.norb, him)
 	await _say(g, [[KEEPER, "Don't read it out LOUD! Lambert's right THERE!"], ["Norb", "Lambert's the real one?"], [KEEPER, "The other five are pine."], ["Norb", "I KNEW it. I've seen the grain. So why does it say SIX?"],
-		[KEEPER, "Six ducks, and it's a Protected Wildfowl Area. Under six, it's a puddle. They send a man with a plug."], ["Norb", "He puts one IN?"], [KEEPER, "He takes one OUT."],
-		["Norb", "How long have you been putting down six?"], [KEEPER, "Since 1998."], ["Norb", "On the RECORD."], [KEEPER, "In triplicate."], ["Norb", "..."], ["Norb", "That's a COVER-UP."], [KEEPER, "Are you going to turn me in?"],
-		["Norb", "Turn you IN? I've been looking for one of these since high school. It's got FORMS. It's got a DUCK."], ["Norb", "...Can I be IN it?"],
+		[KEEPER, "Six ducks, and it's a Protected Wildfowl Area. Under six, it's a puddle. They send a man with a plug."], ["Norb", "He puts one in?"], [KEEPER, "He takes one OUT."],
+		["Norb", "How long have you been putting down six?"], [KEEPER, "Since 1998."], ["Norb", "On the RECORD."], [KEEPER, "In triplicate."], ["Norb", "That's a COVER-UP."], [KEEPER, "Are you going to turn me in?"],
+		["Norb", "Turn you IN? I've been looking for one of these since high school. It's got FORMS. It's got a DUCK."], ["Norb", "...Can I be in it?"],
 		[KEEPER, "Can you keep still, up to the neck, in cold water?"], ["Norb", "I've TRAINED for it. I just didn't know what it was FOR."],
 		[KEEPER, "I've got string. I can make them bob. What I don't have is a quack. Lambert won't talk to strangers."], ["Norb", "Leave it with me. I know people who can keep a secret."], ["Norb", "...I know ONE. I'll ask around."]])
 	p.drop(KEEPER + OUT)
@@ -266,8 +266,8 @@ static func _noon(s: Story) -> void:
 	g.ui.fade(0.0, 0.6)
 	await g.wait(0.6)
 	await _say(g, QUACKS[who].after + [["Norb", "I've got a RING on. It says \"PROPERTY OF THE COUNTY. DUCK 7.\""], ["Norb", "I'm in the BOOK. I finally got in on a cover-up, and I'm not the man behind it."], ["Norb", "I'm the DUCK."],
-		[KEEPER, "You'll have to be here every spring. For the count."], ["Norb", "What if I'm BUSY?"], [KEEPER, "Then you've migrated."]])
-	await _say(g, [[KEEPER, "I'll reel in the strings. One. Two. Three. Five."], ["Norb", "And FOUR?"], [KEEPER, "I never did tie four. The string came up SHORT."], ["Norb", "Four BOWED. He wrote it DOWN. \"Lovely manners.\""], [KEEPER, "..."]])
+		[KEEPER, "You'll have to be here every spring. For the count."], ["Norb", "What if I'm busy?"], [KEEPER, "Then you've migrated."]])
+	await _say(g, [[KEEPER, "I'll reel in the strings. One. Two. Three. Five."], ["Norb", "And four?"], [KEEPER, "I never did tie four. The string came up SHORT."], ["Norb", "Four BOWED. He wrote it DOWN. \"Lovely manners.\""], [KEEPER, "..."]])
 	if l.size() > 5:
 		g.cam(l[3].position + Vector3(0, 0.1, 0), 4.0)
 		await g.wait(0.9)
@@ -275,7 +275,7 @@ static func _noon(s: Story) -> void:
 		tw.tween_property(l[3], "rotation:x", 0.6, 0.35)
 		tw.tween_property(l[3], "rotation:x", 0.0, 0.5)
 		await g.wait(1.2)
-	await _say(g, [["Norb", "..."], ["Norb", "I bowed BACK. I wasn't going to be the RUDE one."]])
+	await _say(g, [["Norb", "...I bowed BACK. I wasn't going to be the RUDE one."]])
 	await _out(g, g.norb.position)
 	_new_sign(p)
 	g.loose()

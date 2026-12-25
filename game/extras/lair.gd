@@ -916,7 +916,7 @@ class Plan extends Mini:
 					end(1.0)
 					return
 			"cash":
-				if not Purse.spend(Lair.PRICES[r[1]]): said = "He's got $%d. Somebody in town needs something doing. Somebody ALWAYS does." % Purse.cash()
+				if not Purse.spend(Lair.PRICES[r[1]], r[2]): said = "He's got $%d. Somebody in town needs something doing. Somebody ALWAYS does." % Purse.cash()
 				else:
 					Lair.sub("own")[r[1]] = true
 					Sound.play("win")
@@ -926,7 +926,7 @@ class Plan extends Mini:
 			"paint":
 				if Paint.up(r[1]): said = "That's what's there NOW."
 				elif not Paint.has(r[1]):
-					if not Purse.spend(Paint.find(r[1])[2]): said = "He's got $%d. Somebody in town needs something doing. Somebody ALWAYS does." % Purse.cash()
+					if not Purse.spend(Paint.find(r[1])[2], r[2]): said = "He's got $%d. Somebody in town needs something doing. Somebody ALWAYS does." % Purse.cash()
 					else: Paint.sub("own")[r[1]] = true
 			"throne":
 				if G.points < Lair.THRONE[Lair.num("throne")][0]: said = "Not enough Good Boy Points. Mom's chart has chores on it."

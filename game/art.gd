@@ -34,7 +34,7 @@ const SPOTS := {"diner": "late-shift", "lanes": "kingpin", "staff": "kingpin"}
 
 ## Which sticker he's put on which case. They're on one sheet, six across.
 const STICKERS := ["broadcast", "camera", "charge", "cow", "dish", "donut", "drumstick", "eye", "footprint", "gnome", "hat", "idea", "key", "locked", "pickle", "pin", "print", "pyramid", "question", "saucer", "slime", "television", "toaster", "visitor"]
-const CASES := {"pie": "donut", "tenders": "drumstick", "fedora": "hat", "pump": "key", "mayor": "eye", "book": "locked", "numbers": "broadcast", "birds": "camera", "ducks": "footprint", "bingo": "pin", "falls": "charge", "hole9": "pin", "drivein": "television", "truthcon": "pyramid", "room6": "key", "trilby": "hat", "tenderwar": "drumstick",
+const CASES := {"pie": "print", "tenders": "drumstick", "fedora": "hat", "pump": "key", "mayor": "eye", "book": "locked", "numbers": "broadcast", "birds": "camera", "ducks": "footprint", "bingo": "pin", "falls": "charge", "hole9": "pin", "drivein": "television", "truthcon": "pyramid", "room6": "key", "trilby": "hat", "tenderwar": "drumstick",
 	"santa": "footprint", "highscore": "television", "solder": "charge", "chain": "locked", "deadair": "broadcast", "squeeze": "dish", "hangup": "broadcast", "human": "visitor", "lane89": "pin", "diploma": "idea", "record": "print", "carton": "eye", "vote": "print", "golden": "drumstick", "smallhat": "hat", "lasttender": "drumstick", "notreal": "television",
 	"airport": "saucer", "dice": "question", "fedorajob": "hat", "tuesday": "toaster", "people": "print", "tenth": "saucer", "forecast": "dish", "ohio": "visitor", "decaf": "charge", "goose": "footprint", "knock": "question", "gator": "slime", "metro": "key", "hoa": "gnome", "lost": "key", "dessie": "eye", "brim": "pyramid", "todd": "footprint", "rustle": "drumstick", "postcard": "saucer",
 	"smallstep": "footprint", "socks": "question", "loaf": "slime", "hatgnome": "gnome", "contest": "drumstick", "butter": "cow", "geese": "camera", "guess": "idea", "spook": "eye", "wheel": "question", "star": "pyramid", "ranch": "pickle", "sniper": "hat", "crunch": "drumstick", "knows": "eye", "gasman": "print", "snooze": "toaster", "shapes": "idea",
@@ -88,10 +88,13 @@ static func avatar(from: String) -> Texture2D:
 	return _kept[who]
 
 
-## A view for the way there, or nothing.
-static func view(place: String, spot := "") -> Texture2D:
-	if SPOTS.has(spot) and place == "pudding":
-		return pic("go-" + SPOTS[spot])
+## A view for the way there, or nothing. The ones with a window or a sky in them only come up when it looks like that outside.
+static func view(place: String, spot: String, hour: float) -> Texture2D:
+	var day := Hours.light(hour)
+	if place == "basement" and day: return pic("title-string") # no window in it
+	if place == "pudding":
+		if not day: return pic("go-" + SPOTS[spot]) if SPOTS.has(spot) else null
+		return pic("go-crossing")
 	if not VIEWS.has(place):
 		return null
 	var l: Array = VIEWS[place]

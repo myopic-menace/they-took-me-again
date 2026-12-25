@@ -20,12 +20,12 @@ const BOXES := [
 	["OPEN\nFIRST", "stool", "A stool, and a knife", "The box knife was in a box. He's been doing them with a KEY.",
 		[["Norb", "\"OPEN FIRST.\" It's behind six others."], ["Hollis", "They loaded it first. So it came out last."], ["Norb", "It's a box knife. A stool to reach the top. And a list called \"HOW TO UNPACK.\""], ["Hollis", "What's it say?"], ["Norb", "\"One. Open this box first.\""], ["Hollis", "...I was SO organized."]]],
 	["GARAGE", "fishtank", "A fish tank", "There's a note taped inside. \"GONE TO THE LAKE. NO HARD FEELINGS.\" It's very neat, for a fish.",
-		[["Norb", "It's a fish tank. There's no fish in it."], ["Hollis", "He rode up front with me."], ["Norb", "Where is he NOW?"], ["Hollis", "He got his own place. He did it inside a week, too. I've never heard the end of it."]]],
+		[["Norb", "It's a fish tank. There's no fish in it."], ["Hollis", "He rode up front with me."], ["Norb", "Where is he now?"], ["Hollis", "He got his own place. He did it inside a week, too. I've never heard the end of it."]]],
 	["PAPERS", "picture", "The lease, framed", "\"The tenant agrees to live at the house NEXT DOOR.\" He's put it up. He says it's the only thing he's ever hung.",
-		[["Norb", "Papers. It's just papers. Electric. A pizza menu. ...This is your lease."], ["Hollis", "Great! I've been wondering who to call about the faucet."], ["Norb", "Hollis. What NUMBER is this house?"], ["Hollis", "Why?"], ["Norb", "..."], ["Norb", "You've been in the wrong house for nine YEARS."],
+		[["Norb", "Papers. It's just papers. Electric. A pizza menu. ...This is your lease."], ["Hollis", "Great! I've been wondering who to call about the faucet."], ["Norb", "Hollis. What number is this house?"], ["Hollis", "Why?"], ["Norb", "...You've been in the wrong house for nine YEARS."],
 		["Hollis", "Well, that explains the lady."], ["Norb", "What lady?"], ["Hollis", "She came by the first night. She had a key. She was very nice about it. She said, \"You look settled.\""], ["Norb", "You had EIGHT BOXES in the hall."], ["Hollis", "I know! It's the kindest thing anybody's ever said to me."], ["Hollis", "...I'm not moving again. I'll have it FRAMED."]]]]
 const HOLLIS := [
-	[["Hollis", "Come in, come in! Excuse the boxes. I've only just moved in."], ["Norb", "When?"], ["Hollis", "Nine years ago in March."], ["Norb", "..."], ["Norb", "That's not \"just.\" That's a RESIDENT."], ["Hollis", "I do one box, and I have to lie down. You pick. I can't look at them all at once."]],
+	[["Hollis", "Come in, come in! Excuse the boxes. I've only just moved in."], ["Norb", "When?"], ["Hollis", "Nine years ago in March."], ["Norb", "That's not \"just.\" That's a RESIDENT."], ["Hollis", "I do one box, and I have to lie down. You pick. I can't look at them all at once."]],
 	[["Hollis", "The trick is not to rush it."], ["Norb", "You're averaging NO boxes a year."], ["Hollis", "And I haven't broken anything."]],
 	[["Hollis", "People say a house isn't a home till you've unpacked."], ["Norb", "Who says that?"], ["Hollis", "It's printed on the boxes."]],
 	[["Norb", "What are you sleeping on?"], ["Hollis", "There's one that says BEDDING."], ["Norb", "Is it bedding?"], ["Hollis", "I haven't opened it. I sleep on TOP of it. It's very supportive."]],
@@ -40,7 +40,7 @@ const LAVA_WITHOUT := [[], [1, 6], [1, 3, 6, 8]] # which cushions they take away
 const KIDS := ["Augie", "Posy", "Moe"]
 const BURNT := [["Augie", "TSSSSS! That's your FOOT!"], ["Posy", "You're DEAD! You're dead, and you have to go back!"], ["Moe", "Dead."], ["Augie", "You touched it! It's a thousand degrees!"], ["Posy", "That was your GOOD shoe!"], ["Moe", "Dead again."]]
 const LAVA_TALK := [
-	[["Augie", "MISTER! Get off the FLOOR!"], ["Norb", "What's wrong with the floor?"], ["Posy", "It's LAVA."], ["Norb", "..."], ["Norb", "How long has it been lava?"], ["Augie", "Since Mom went to the store."], ["Moe", "You're on fire."], ["Norb", "I KNOW I'm on fire. What's the way across?"],
+	[["Augie", "MISTER! Get off the FLOOR!"], ["Norb", "What's wrong with the floor?"], ["Posy", "It's LAVA."], ["Norb", "...How long has it been lava?"], ["Augie", "Since Mom went to the store."], ["Moe", "You're on fire."], ["Norb", "I know I'm on fire. What's the way across?"],
 		["Posy", "You can only go on the cushions. The cookies are over THERE. We can't get to them. We've been here for HOURS."], ["Augie", "It's ten minutes."], ["Posy", "It's lava HOURS."]],
 	[["Augie", "It came back. The lava."], ["Norb", "It always comes back. That's GEOLOGY."], ["Posy", "Can you get the cookies again?"]],
 	[["Posy", "Moe fell in."], ["Moe", "I live in it now."], ["Norb", "How is it?"], ["Moe", "Warm."]],
@@ -60,7 +60,7 @@ const NOT_THERE := ["Nobody. That's what she WANTS me to think.", "Dust. And a t
 ## [what it's called on the menu, what turns up, how it is]
 const DISHES := [
 	["The Bread, With Company", [["Luis", "The bread. With company."], ["Norb", "It's a sandwich."], ["Luis", "It is now that you've SAID it."], ["Norb", "What's the company?"], ["Luis", "Cheese. They've known each other for years."]]],
-	["A Noodle", [["Luis", "Tonight, sir. A noodle."], ["Norb", "One noodle?"], ["Luis", "ONE noodle. It's nineteen feet long. I made it in the hall."], ["Norb", "..."], ["Norb", "Where does it start?"], ["Luis", "That's between you and it."]]],
+	["A Noodle", [["Luis", "Tonight, sir. A noodle."], ["Norb", "One noodle?"], ["Luis", "ONE noodle. It's nineteen feet long. I made it in the hall."], ["Norb", "Where does it start?"], ["Luis", "That's between you and it."]]],
 	["Stew of Friday", [["Norb", "What's in the Stew of Friday?"], ["Luis", "Thursday."], ["Norb", "That's very good. ...That's VERY good. What's in the Stew of Saturday?"], ["Luis", "We're closed Saturdays."]]],
 	["Eggs, Unannounced", [["Luis", "Eggs."], ["Norb", "I didn't hear anything."], ["Luis", "No."], ["Norb", "How do you want them eaten?"], ["Luis", "...Nobody has ever ASKED me that."]]],
 	["The Potato", [["Luis", "I have cooked a potato. I did nothing to it. I stood next to it."], ["Norb", "It's got a CONFIDENCE."], ["Luis", "I told it things."]]],
@@ -74,7 +74,7 @@ const LUIS := [
 const REVIEWS := ["\"FINE.\"", "\"I'D COME BACK.\"", "\"THE BEST TABLE IN TOWN.\""]
 
 const THELMA := [
-	[["Thelma", "If it's got a name in it, I return it. If it hasn't, I give it one."], ["Norb", "What IS all this?"], ["Thelma", "It's what people put down for a second, dear. Forty four years of seconds."], ["Norb", "And you kept it?"], ["Thelma", "Somebody's got to be where things ARE."], ["Thelma", "I know your face. Have a look at the little table. That one's been waiting a while."]],
+	[["Thelma", "If it's got a name in it, I return it. If it hasn't, I give it one."], ["Norb", "What is all this?"], ["Thelma", "It's what people put down for a second, dear. Forty four years of seconds."], ["Norb", "And you kept it?"], ["Thelma", "Somebody's got to be where things ARE."], ["Thelma", "I know your face. Have a look at the little table. That one's been waiting a while."]],
 	[["Thelma", "I find a lot on the bench by the Falls. People go there to think, and it weighs less without the umbrella."]],
 	[["Norb", "What's the oldest thing in here?"], ["Thelma", "Me, dear. Then the ice skate."]],
 	[["Thelma", "A man came for his keys once. He'd lost them in 1983."], ["Norb", "Was he pleased?"], ["Thelma", "He'd been in the garage the whole time. He was VERY pleased."]],
@@ -84,7 +84,7 @@ const DELPHINE := [
 	[["Miss Delphine", "Shoes. Hands. Elbows. Sit."], ["Norb", "I'm not here for a lesson."], ["Miss Delphine", "Nobody is. They're here because their mother dropped them off."], ["Norb", "My mother didn't..."], ["Miss Delphine", "She called ahead."], ["Norb", "..."], ["Miss Delphine", "That is a joke. I have three. One of the notes on this piano has gone bad, and at my age, they all sound like they're trying. Find it for me."]],
 	[["Miss Delphine", "I have taught this town to play for fifty one years."], ["Norb", "Is anybody any good?"], ["Miss Delphine", "The dog at number nine has promise."]],
 	[["Norb", "Can you play something?"], ["Miss Delphine", "I can. I'm saving it."], ["Norb", "For what?"], ["Miss Delphine", "Applause."]],
-	[["Miss Delphine", "Your mother played, you know."], ["Norb", "MOM did? Was she good?"], ["Miss Delphine", "She was loud. In a small town, it comes to the same thing."]],
+	[["Miss Delphine", "Your mother played, you know."], ["Norb", "Mom did? Was she good?"], ["Miss Delphine", "She was loud. In a small town, it comes to the same thing."]],
 	[["Miss Delphine", "The black keys aren't wrong notes. Everybody treats them like wrong notes."], ["Norb", "I've ALWAYS said that. About other things."]]]
 
 
@@ -401,7 +401,7 @@ static func _cookie(s: Story) -> void:
 	HsHomes.put("lava_n", n + 1)
 	Sound.play("cheer", -6.0)
 	match n:
-		0: await Workshop.say(s, [["Augie", "He DID it! He did it, and he's only a BIT dead!"], ["Norb", "It's all in the KNEES."], ["Posy", "Throw them! Throw us the cookies!"], [null, "munch"], ["Moe", "I dropped mine in the lava."], ["Norb", "..."], ["Norb", "It's gone, Moe. You have to let it GO."], ["Augie", "You can come back. We're going to make it harder."]])
+		0: await Workshop.say(s, [["Augie", "He DID it! He did it, and he's only a BIT dead!"], ["Norb", "It's all in the KNEES."], ["Posy", "Throw them! Throw us the cookies!"], [null, "munch"], ["Moe", "I dropped mine in the lava."], ["Norb", "...It's gone, Moe. You have to let it GO."], ["Augie", "You can come back. We're going to make it harder."]])
 		1: await Workshop.say(s, [["Posy", "We took TWO cushions away!"], ["Norb", "I noticed. I noticed with my SHINS."], ["Augie", "Are you a grown up?"], ["Norb", "Opinions differ."], [null, "munch"], ["Moe", "He's not a grown up."]])
 		2: await Workshop.say(s, [["Augie", "Nobody's EVER done it with four gone."], ["Posy", "Dad tried. He's got a bad back now."], ["Norb", "What did he do wrong?"], ["Moe", "He got a job."], ["Norb", "..."], ["Posy", "We made you a certificate. It's a napkin."], ["Norb", "\"THIS MAN IS FIRE PROOF.\" It's got a gold star on it."], ["Norb", "I've been to night school. I never got a STAR."]])
 		_: await Workshop.say(s, [[null, "munch"], ["Moe", "He's still got it."], ["Norb", "I never put it DOWN."]])
@@ -431,7 +431,7 @@ static func _dine(s: Story) -> void:
 	HsHomes.put("stars", HsHomes.num("stars") + i)
 	await Workshop.say(s, [["Luis", ["\"Fine.\" ...Fine is not nothing. Fine is the bottom step. I'll be here.", "He'd come back! I'm putting it in the window. I'm getting a window.", "The best table... Sir. It's the ONLY table. I'll take it."][i]]])
 	if n + 1 == DISHES.size():
-		await Workshop.say(s, [["Luis", "That's the whole menu. You've had all of it. Nobody has ever had all of it."], ["Norb", "What happens now?"], ["Luis", "Now you're a regular. Regulars don't order. They say \"the usual,\" and I get to guess."], ["Norb", "..."], ["Norb", "I've never HAD a usual."]])
+		await Workshop.say(s, [["Luis", "That's the whole menu. You've had all of it. Nobody has ever had all of it."], ["Norb", "What happens now?"], ["Luis", "Now you're a regular. Regulars don't order. They say \"the usual,\" and I get to guess."], ["Norb", "I've never HAD a usual."]])
 		HsHomes.done("table")
 		G.cred += 1
 		g.ui.toast("A regular", "There's a little card on the table now. It says NORB.", UI.AMBER)
@@ -473,7 +473,7 @@ static func _tune(s: Story) -> void:
 			Purse.earn(g, 8, "For having ears.")
 		1: await Workshop.say(s, [["Miss Delphine", "You've got an ear."], ["Norb", "I've got TWO."], ["Miss Delphine", "Don't spoil it."]])
 		2:
-			await Workshop.say(s, [["Miss Delphine", "All eight of them, in tune, on the same day. Sit down. I was saving this."], [null, "cn_pin"], ["Norb", "..."], ["Norb", "What's it called?"], ["Miss Delphine", "I never named it. I wrote it when I was nineteen. You're the second person to hear it."], ["Norb", "Who was the first?"], ["Miss Delphine", "I was, dear."], ["Norb", "..."], ["Miss Delphine", "This is where the applause goes."], [null, "cheer"]])
+			await Workshop.say(s, [["Miss Delphine", "All eight of them, in tune, on the same day. Sit down. I was saving this."], [null, "cn_pin"], ["Norb", "...What's it called?"], ["Miss Delphine", "I never named it. I wrote it when I was nineteen. You're the second person to hear it."], ["Norb", "Who was the first?"], ["Miss Delphine", "I was, dear."], ["Norb", "..."], ["Miss Delphine", "This is where the applause goes."], [null, "cheer"]])
 			HsHomes.done("piano")
 			G.nerve = minf(1.0, G.nerve + 0.3)
 			g.ui.toast("The second person ever to hear it", "I'm not going to say what it sounded like.", UI.AMBER)

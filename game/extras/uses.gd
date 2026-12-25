@@ -186,6 +186,8 @@ static func robot(g: Game) -> void:
 	for id: String in Loot.FINDS:
 		var parts: bool = not _pages(id, Workshop.ORDER).is_empty() or WsOrders.ORDERS.any(func(q: Dictionary) -> bool: return _fits(id, q))
 		if Loot.FINDS[id][2] != "food" and not parts and not FIDDLE.has(id): bad.call("%s isn't for anything, and has no line in Uses.FIDDLE" % id)
+	for id: String in Loot.FINDS.keys() + G.ITEMS.keys() + Loot.HATS.map(func(h: Array) -> String: return h[0]):
+		if not PocketPics.has(id): bad.call("%s has no picture in PocketPics" % id)
 	var fits := func(t: String) -> bool: return Kit.ui.get_multiline_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, 296, 21).y <= Kit.ui.get_height(21) * LINES + 1.0
 	var kinds := func() -> Dictionary:
 		var d := {}
@@ -226,6 +228,7 @@ static func robot(g: Game) -> void:
 	if carried().size() != 8: bad.call("he's carrying %s" % [carried()])
 	for id: String in carried() + G.ITEMS.keys():
 		var u := thing(id)
+		if not PocketPics.has(id): bad.call("%s has no picture in PocketPics" % id)
 		if u.name in ["", "?"] or u.say == "" or "{" in u.say or not fits.call(u.say): bad.call("%s: %s" % [id, u])
 	# the coat, a press at a time
 	G.fizz = 0.2

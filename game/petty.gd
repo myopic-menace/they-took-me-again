@@ -119,7 +119,7 @@ const WHO := {
 ## And other ways of saying the same four things, so the next case doesn't sound like the last one.
 const MORE := {
 	"Mom": [["I was at {at}, hon. With {who}. We only meant to stay a minute.", "Out, sweetie! At {at}. With {who}. I wore the good earrings."],
-		["I was right here, hon. I had a bath, and I had a think. Nobody saw either one.", "I had an early night, sweetie. You'll have to take my word for it."],
+		["I was right here, hon. I took a bath, and I thought things over. Nobody saw either one.", "I had an early night, sweetie. You'll have to take my word for it."],
 		["Well, you got there, hon. I left you a casserole for when you did.", "I nearly told you at breakfast. You were enjoying your eggs."],
 		["It wasn't me, sweetie. Did you try asking nicely? ...You did? Well. Ask somebody else nicely.", "Me? No, hon. I'd have used the good tape."]],
 	"Mrs. Hendershot": [["{at}. With {who}. We arrived at ten past. I left first. I like to see who stays.", "I was at {at}, dear, with {who}. I've got a receipt, and I've got a sketch."],

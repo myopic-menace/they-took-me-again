@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs the game: moves Norb, finds what he can use, keeps the guards honest, and gives the story its verbs.
 
-const VERSION := "0.63.3"
+const VERSION := "0.64.0"
 const ZOOM := {"court": 11.5, "ohioland": 12.5, "museum": 12.5, "quest": 13.0, "airport": 13.0, "sim": 12.5, "noir": 10.5, "lint": 12.0, "plant": 12.5, "basement": 10.0, "noelbase": 10.0, "pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "fair": 14.0, "lanes89": 13.0, "dream": 11.5, "school": 12.5, "noel": 12.5, "noelroof": 13.0, "under": 12.0, "ship": 12.0, "audit": 14.0}
 static var me: Game
 
@@ -465,7 +465,7 @@ func pause(why := "") -> void:
 	rows.append(["Quit", func() -> void:
 		if held or G.save(true): leave()
 		else: _not_kept(leave), 0, "" if not held else "It picks up from just before this."])
-	var m := Mini.Menu.new({"head": "TAKING A BREATHER", "sub": why if why else "The game saves by itself." if not held else "", "back": back, "rows": rows})
+	var m := Mini.Menu.new({"head": "TAKING A BREATHER", "sub": why if why else ("$%d, and %d Good Boy Point%s." % [Purse.cash(), G.points, "" if G.points == 1 else "s"] if G.did("files") else "The game saves by itself.") if not held else "", "back": back, "rows": rows})
 	m.process_mode = Node.PROCESS_MODE_ALWAYS
 	ui.over.add_child(m)
 
@@ -1184,8 +1184,8 @@ func walk(p: Person, to: Variant, speed := 2.2, face := -999.0) -> void:
 			p.turn(deg_to_rad(face))
 
 
-func face(a: Person, b: Node3D) -> void:
-	if a and b:
+func face(a: Variant, b: Variant) -> void: # either may have gone home by now
+	if is_instance_valid(a) and is_instance_valid(b):
 		a.face_to(b.global_position)
 
 
@@ -1498,6 +1498,7 @@ func _process(dt: float) -> void:
 	_quiet = 0.0 if tied() else _quiet + dt
 	if G.due and _quiet > 0.2 and not midway(): G.save(true)
 	Sound.air(_air(), 1.0 if weather.amount < 0.3 else 0.35)
+	Earshot.listen(self)
 	_puffing = false
 	Bike.watch(self, dt)
 	if not tied():
@@ -1947,5 +1948,5 @@ func photo() -> void:
 		if not three and G.photos.size() < 6 and not G.looked.has("own_photos"):
 			G.looked["own_photos"] = true
 			ui.toast("Your own photos", "They're in the coat (%s)." % Controls.key("bag"))
-		bark(Fresh.of(["Got it. In focus and everything.", "Got it. You can hardly see my THUMB.", "That's a good one. That's EVIDENCE.", "Got it. It was holding still. That's suspicious on its own.", "Click. That's going on the string.", "Got it. Both eyes open, and one of them was MINE."]))
+		if not three or hit not in Story.ERRANDS: bark(Fresh.of(["Got it. In focus and everything.", "Got it. You can hardly see my THUMB.", "That's a good one. That's EVIDENCE.", "Got it. It was holding still. That's suspicious on its own.", "Click. That's going on the string.", "Got it. Both eyes open, and one of them was MINE."]))
 		story.photographed(hit)

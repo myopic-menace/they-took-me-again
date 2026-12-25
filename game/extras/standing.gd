@@ -92,6 +92,8 @@ static func close(s: Story, c: Dictionary, first: bool) -> void:
 	G.save()
 	Sound.play("win")
 	await s.g.play(Card.new(o))
+	Purse.walked(s.g, c.stops + [c])
+	G.save()
 	if o.rank > 0: s.g.bark(RANKS[o.rank][3])
 
 

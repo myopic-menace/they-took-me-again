@@ -112,6 +112,9 @@ static func place(key: String, p: Place) -> void:
 	p.put("tv_cable", 46.0, 17.4, 0, {}, {"free": true})
 	p.put("tv_cable", 20.0, 17.0, 40, {}, {"free": true})
 	for x: float in [2.0, 19.0, 36.0, 53.0, 69.5]: p.put("lamppost", x, 15.6 if x > 2.0 and x < 69.0 else 24.0, 0)
+	for x: float in [21.0, 26.5, 32.0, 37.5, 43.0]: p.put("tube", x, 31.0, 0, {"lc": "ffdcb0", "e": 1.8, "r": 8.0}, {"free": true}) # over the seats, or nobody in front of them can be seen
+	for q: Array in [[8.0, "ffe0e8", 1.4], [15.0, "ffe0e8", 1.0], [24.0, "ffe8c8", 1.4], [31.0, "ffe8c8", 1.4], [41.0, "b8ccff", 1.0], [47.0, "b8ccff", 0.8], [58.0, "ffd8a0", 1.4], [64.0, "ffd8a0", 1.2]]:
+		p.put("tube", q[0], 8.8, 0, {"lc": q[1], "e": q[2], "r": 7.0}, {"free": true})
 	for i in 24: p.put("chainlink", 1.5 + i * 3.0, 3.4, 0)
 	for x: float in [18.6, 52.0]: p.put("dumpster", x, 8.6, 90)
 
@@ -416,6 +419,7 @@ func _steps() -> Array:
 			if not g.robot:
 				await g.ui.title("END OF CHAPTER SEVEN", "He's Never Wanted To Be Wrong Before.", 2.8)
 			g.loose()
+			G.flags["resume_spot"] = "kitchen" # up the stairs from where he was
 			s.come_back()}]
 
 

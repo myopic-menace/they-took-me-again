@@ -36,7 +36,7 @@ const ASK := ["The Bureau. It's a SET", "It's a museum", "Somebody who knows me"
 const GUESS := [
 	[["Norb", "It's for when they've TAKEN me. They put another one in here, and nobody ever knows."], ["Norb", "He'd be better at CORNERS."]],
 	[["Norb", "It's a museum. \"NORBERT PLUNKETT LIVED HERE.\" It's got everything but the ROPE."], ["Norb", "...Where's the gift shop? There's always a gift shop."]],
-	[["Norb", "It's somebody who knows me really WELL."], ["Norb", "..."], ["Norb", "So it can't be that. I've been VERY careful."]]]
+	[["Norb", "It's somebody who knows me really WELL."], ["Norb", "So it can't be that. I've been VERY careful."]]]
 
 
 static func sub() -> Dictionary: return Sides.sub(SIDE.id)
@@ -171,7 +171,7 @@ static func _look(g: Game, k: String) -> void:
 static func _begin(s: Story) -> void:
 	var g := s.g
 	g.lock()
-	await g.talk([["Norb", "There's a light on in there. And there's a bit of RUG sticking out."], ["Norb", "That's a good rug. I've got a rug like that."], ["Norb", "It's got a burn on the corner, from the soldering. Like MINE has."], ["Norb", "..."], ["Norb", "That's my RUG."]])
+	await g.talk([["Norb", "There's a light on in there. And there's a bit of RUG sticking out."], ["Norb", "That's a good rug. I've got a rug like that."], ["Norb", "It's got a burn on the corner, from the soldering. Like MINE has."], ["Norb", "...That's my RUG."]])
 	Sound.play("creak")
 	await g.ui.fade(1.0, 0.4)
 	await g.go(KEY, "in", 180.0)
@@ -223,7 +223,7 @@ static func _wait(s: Story) -> void:
 	g.cam(Vector3(3.0, 0.7, 3.1), 4.6)
 	await g.wait(0.7)
 	await g.talk([[WHO, "..."], [WHO, "Well. You're new."], ["Norb", "(...)"], ["Norb", "(She's dusting my HAT.)"], ["Norb", "(She's dusting my NOSE.)"], [WHO, "They've got him slouching. He does do that."],
-		["Norb", "(I'm not slouching. I'm CONCENTRATED.)"], [WHO, "Sit up, hon. You'll crease."], ["Norb", "..."], ["Norb", "MOTHER?"]])
+		["Norb", "(I'm not slouching. I'm CONCENTRATED.)"], [WHO, "Sit up, hon. You'll crease."], ["Norb", "MOTHER?"]])
 	Sound.play("clue")
 	g.norb.pose = "stand"
 	(p.things.sd_sp_chair.node as Node3D).rotation.y = deg_to_rad(188)
@@ -231,12 +231,12 @@ static func _wait(s: Story) -> void:
 	g.face(g.norb, mom)
 	g.face(mom, g.norb)
 	g.cam(Vector3(4.2, 0.6, 3.8), 5.6)
-	await g.talk([["Mom", "Oh, good. You can hold the bag."], ["Norb", "There's another BASEMENT, Mother!"], ["Mom", "It's the spare."], ["Norb", "The SPARE?"],
+	await g.talk([["Mom", "Oh, good. You can hold the bag."], ["Norb", "There's another BASEMENT, Mother!"], ["Mom", "It's the spare."], ["Norb", "The spare?"],
 		["Mom", "You had a little blue cup, when you were five. It went down behind the stove."], ["Norb", "...I remember the cup."], ["Mom", "You didn't make a fuss. You just didn't drink anything till Friday."],
-		["Mom", "So I drove around three counties, and I found you another one. And I got one to keep."], ["Norb", "One WHAT to keep?"], ["Mom", "Well. One of everything."]])
+		["Mom", "So I drove around three counties, and I found you another one. And I got one to keep."], ["Norb", "One what to keep?"], ["Mom", "Well. One of everything."]])
 	await g.wait(0.4)
 	await g.talk([["Norb", "The man at the chair store must think there's TWO of me."], ["Mom", "He sends you both a card."], ["Norb", "I put that tape on MYSELF!"], ["Mom", "And then I came down here and did this one. You'd missed a bit. So I missed it too."],
-		["Norb", "What's it all FOR?"], ["Mom", "Fires. Floods. Those men you're always worried about."], ["Norb", "..."], ["Norb", "You think they're REAL?"], ["Mom", "I think you'd want your chair."]])
+		["Norb", "What's it all for?"], ["Mom", "Fires. Floods. Those men you're always worried about."], ["Norb", "..."], ["Norb", "You think they're real?"], ["Mom", "I think you'd want your chair."]])
 	await g.wait(0.8)
 	await g.talk([["Norb", "..."], ["Norb", "There isn't a spare CAT."], ["Mom", "I brought him down once. He looked at the other one, and he went home on his own."], ["Norb", "There isn't a spare YOU."], ["Mom", "No, hon. That one you'll have to look after."], ["Norb", "..."], ["Norb", "Give me the bag."]])
 	await _home(s)
@@ -267,7 +267,7 @@ static func _home(s: Story) -> void:
 	g.ui.fade(0.0, 1.0)
 	await g.wait(1.0)
 	Sound.play("creak", -8.0)
-	await g.talk([["Norb", "Home. The real one."], ["Norb", "Eleven cans of Mountain Fizz, and one grape."], ["Norb", "..."], ["Norb", "It's a FRESH one."], ["Norb", "..."], ["Norb", "(Which one am I IN?)"]])
+	await g.talk([["Norb", "Home. The real one."], ["Norb", "Eleven cans of Mountain Fizz, and one grape."], ["Norb", "...It's a FRESH one."], ["Norb", "..."], ["Norb", "(Which one am I IN?)"]])
 	await g.talk([["Mom", "Norbert! %s!" % ("Breakfast" if G.hour < 10.5 else "Lunch" if G.hour < 16.0 else "Supper")], ["Norb", "...It's the real one."]])
 	g.cam_back()
 	Sides.finish(g, SIDE.id)

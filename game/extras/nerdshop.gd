@@ -272,7 +272,7 @@ static func _barnaby(s: Story) -> void:
 	var n := num("right")
 	if n == 8:
 		G.points += 1
-		await g.talk([["Barnaby", "...Right. Again."], ["Barnaby", "I've been coming here for years. I've asked everybody. Nobody ever STAYS for eight."], ["Norb", "Nobody ever ASKED me eight."], ["Barnaby", "You're all right."], ["Norb", "Could I have that in WRITING?"]])
+		await g.talk([["Barnaby", "...Right. Again."], ["Barnaby", "I've been coming here for years. I've asked everybody. Nobody ever STAYS for eight."], ["Norb", "Nobody ever ASKED me eight."], ["Barnaby", "You're all right."], ["Norb", "Could I have that in writing?"]])
 		g.ui.toast("Verified", "A Good Boy Point, for having read them.", Color("ffb070"))
 	else: await g.talk([["Barnaby", ["...Correct. Technically.", "Lucky.", "Fine. FINE. That was an easy one.", "Hm. You move your lips when you remember.", "That's right. I don't like how fast that was.", "Yes. Don't let it go to your hat."][n % 6]]])
 	G.save()
@@ -295,7 +295,7 @@ static func _sell(s: Story, games: bool) -> void:
 	g.hush()
 	g.loose()
 	if i < 0 or i >= l.size(): return
-	if not Purse.spend(l[i][2]):
+	if not Purse.spend(l[i][2], l[i][1]):
 		Sound.play("bonk", -8.0)
 		await g.talk([["Odile", "You're $%d short, sweetheart! It'll wait! It's FURNITURE!" % (int(l[i][2]) - Purse.cash()) if not games else "You're $%d short, sweetheart! I'll keep it in the WRAP!" % (int(l[i][2]) - Purse.cash())]])
 		return
@@ -389,7 +389,7 @@ static func _grade(s: Story) -> void:
 	if soon("next", 300.0):
 		g.bark(Fresh.of(["They're all done. She'll have more in a few minutes. People keep FINDING them.", "The desk's empty. I'll come back when there's something to be DISAPPOINTED in."]))
 		return
-	if not box().has("graded"): await g.talk([["Odile", "You've got careful EYES! Look through five of these for me! Find what's wrong with them! Up to two dollars each!"], ["Norb", "You want me to stare at comics, for MONEY?"], ["Odile", "And don't put your thumb where there's nothing! Then there IS something!"]])
+	if not box().has("graded"): await g.talk([["Odile", "You've got careful EYES! Look through five of these for me! Find what's wrong with them! Up to two dollars each!"], ["Norb", "You want me to stare at comics, for money?"], ["Odile", "And don't put your thumb where there's nothing! Then there IS something!"]])
 	var out := {"pay": 0, "clean": 0, "done": 0}
 	await g.play(Grade.new({"out": out}))
 	if int(out.done) == 0: return

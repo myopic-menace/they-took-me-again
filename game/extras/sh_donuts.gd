@@ -222,6 +222,7 @@ class Dozen extends ShJob:
 	func _draw() -> void:
 		if want.is_empty(): return
 		frame("A DOZEN, OR SO: %d of %d" % [mini(n + 1, many()), many()], ("%s: put one in. [%s]: take one out. [%s]: shut the lid" % [Controls.key("use"), Controls.key("prev"), Controls.key("next")] if full() > 0 or talking() or again else "%s: put one in. [%s]: \"Could you say that again?\"" % [Controls.key("use"), Controls.key("next")]) + ". %s: stop" % Controls.key("back"))
+		room("diner")
 		var a := area.position
 		text(a + Vector2(40, 88), them[n % them.size()], 21, UI.AMBER, Kit.bold)
 		till(Vector2(720, 88))

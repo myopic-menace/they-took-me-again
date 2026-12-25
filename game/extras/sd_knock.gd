@@ -40,7 +40,7 @@ const RULED := [
 const AFTER := {
 	HERS: [
 		[[FIVE, "WHAT? Oh, it's you. He came at ten, and he knocked, and then he stayed till midnight telling me he was leaving."]],
-		[["Norb", "Are you getting ALONG?"], [FIVE, "No! He does the dishes wrong. He's done them wrong four nights this week."]],
+		[["Norb", "Are you getting along?"], [FIVE, "No! He does the dishes wrong. He's done them wrong four nights this week."]],
 		[[FIVE, "He was late. I had it all ready to go, what I was going to say. And he'd brought ice cream. Who DOES that?"]]],
 	HIS: [
 		[[TWO, "I'm not here."], ["Norb", "It's only NORB."], [TWO, "Oh. I'm here."]],
@@ -246,7 +246,7 @@ static func first(s: Story, id: String) -> bool:
 
 static func _sign(s: Story) -> void:
 	var g := s.g
-	await g.talk([["Norb", "\"WHOEVER IS KNOCKING AT NIGHT: PLEASE FINISH IT.\""], ["Norb", "Finish WHAT?"], ["Norb", "People have written on it. \"It's always the same five.\" \"I got up and did the last two myself. It didn't help.\""],
+	await g.talk([["Norb", "\"WHOEVER IS KNOCKING AT NIGHT: PLEASE FINISH IT.\""], ["Norb", "Finish what?"], ["Norb", "People have written on it. \"It's always the same five.\" \"I got up and did the last two myself. It didn't help.\""],
 		["Norb", "\"There ARE two more, a long way off.\" And under that, \"You're dreaming, Nell.\""], ["Norb", "So it's five knocks. In the dark. And then it stops, and the whole street lies there and WAITS."], ["Norb", "I've got to HEAR this."]])
 	Sides.begin(g, SIDE.id)
 	people(g.place)
@@ -263,8 +263,8 @@ static func _along(s: Story) -> void:
 	g.face(b, g.norb)
 	await g.talk([[BRAD, "...fine. I'm totally fine."]])
 	b.pose = "stand"
-	await g.talk([["Norb", "Why are you WHISPERING?"], [BRAD, "It's for the video, bro. It's called \"It's Only Pipes\"."], ["Norb", "Then why haven't you gone and LOOKED?"], [BRAD, "I'm debunking it from here."],
-		["Norb", "What does it DO?"], [BRAD, "Five knocks. But only when you're standing still. You walk, and there's nothing. You stop, and it's like it was waiting for you to stop."], ["Norb", "So we walk, and we STOP. And we go wherever it's loudest."], [BRAD, "Toward it?"], ["Norb", "TOWARD it."],
+	await g.talk([["Norb", "Why are you whispering?"], [BRAD, "It's for the video, bro. It's called \"It's Only Pipes\"."], ["Norb", "Then why haven't you gone and looked?"], [BRAD, "I'm debunking it from here."],
+		["Norb", "What does it do?"], [BRAD, "Five knocks. But only when you're standing still. You walk, and there's nothing. You stop, and it's like it was waiting for you to stop."], ["Norb", "So we walk, and we STOP. And we go wherever it's loudest."], [BRAD, "Toward it?"], ["Norb", "TOWARD it."],
 		[BRAD, "...I'll hold the light. Behind you. Facing the other way."]])
 	sub()["brad"] = 1
 	sub()["t"] = G.seconds
@@ -290,7 +290,7 @@ static func _tub(s: Story) -> void:
 	g.cam(p.things[TUB].at, 6.5)
 	await _play(g, 0, 5, -2.0)
 	await g.talk([["Norb", "It's coming out of the BATHTUB."], [BRAD, "There's somebody in the pipes."], ["Norb", "It's a very SMALL pipe, Brad."], [BRAD, "That's worse, bro."],
-		["Norb", "Shave and a haircut. And no two bits."], [BRAD, "Every night. I lie there. I've got, like, a whole brand, and I'm lying there at two in the morning going, TWO BITS. TWO BITS."], ["Norb", "Has anybody tried ANSWERING?"], [BRAD, "Why would you want it to know you're HOME?"]])
+		["Norb", "Shave and a haircut. And no two bits."], [BRAD, "Every night. I lie there. I've got, like, a whole brand, and I'm lying there at two in the morning going, TWO BITS. TWO BITS."], ["Norb", "Has anybody tried answering?"], [BRAD, "Why would you want it to know you're HOME?"]])
 	var how := await g.play(Answer.new())
 	if how <= 0.0:
 		await g.talk([["Norb", "I lost my place. It's very patient. It's gone back to the BEGINNING."]])
@@ -350,8 +350,8 @@ static func _knocks(g: Game) -> void:
 static func _hers(s: Story) -> void:
 	var g := s.g
 	g.lock()
-	await g.talk([[FIVE, "WHAT?"], ["Norb", "Are you the one knocking on the PIPES?"], [FIVE, "Did HE send you? What did he say? Did he say I started it?"], ["Norb", "WHO?"],
-		[FIVE, "Next door! I do five on the pipe under the sink. That's all I do. Then HE's got to do the two. Every night. He can't leave it. He's got to have the last word."], ["Norb", "How long has this been going ON?"], [FIVE, "Six years. I brush my teeth, I do the five, he does the two, and I lie there just FURIOUS. I sleep like a baby."]])
+	await g.talk([[FIVE, "WHAT?"], ["Norb", "Are you the one knocking on the pipes?"], [FIVE, "Did HE send you? What did he say? Did he say I started it?"], ["Norb", "Who?"],
+		[FIVE, "Next door! I do five on the pipe under the sink. That's all I do. Then HE's got to do the two. Every night. He can't leave it. He's got to have the last word."], ["Norb", "How long has this been going on?"], [FIVE, "Six years. I brush my teeth, I do the five, he does the two, and I lie there just FURIOUS. I sleep like a baby."]])
 	await g.talk([[FIVE, "And three weeks ago, he quits! Nothing! Who does that? So I do it louder. I know he's in there. He's sitting in the dark, not doing it. AT me."], ["Norb", "There's no curtains, next door. There's no FURNITURE."], [FIVE, "That's how far he'll go."]])
 	sub()["five"] = 1
 	sub()["t"] = G.seconds
@@ -367,11 +367,11 @@ static func _hers(s: Story) -> void:
 static func _his(s: Story) -> void:
 	var g := s.g
 	g.lock()
-	await g.talk([[TWO, "I'm asleep."], ["Norb", "You're TALKING."], [TWO, "This is the machine."], ["Norb", "..."], [TWO, "Beep."], ["Norb", "Are you the one who does the TWO?"], [TWO, "No."]])
+	await g.talk([[TWO, "I'm asleep."], ["Norb", "You're TALKING."], [TWO, "This is the machine."], ["Norb", "..."], [TWO, "Beep."], ["Norb", "Are you the one who does the two?"], [TWO, "No."]])
 	await _play(g, 0, 5, -20.0)
 	await _play(g, 5, 7, -4.0)
 	await g.talk([["Norb", "That was YOU."], [TWO, "That was the machine."], ["Norb", "..."], [TWO, "Okay! Okay. She does five. And then she stops, and it just sits there. You try it! You try lying there!"], [BRAD, "THANK you."],
-		[TWO, "I moved four streets to get away from that woman. First night, it comes up the radiator. And I did the two. I was already in bed."], ["Norb", "Couldn't you just not DO it?"], [TWO, "I tried that. My teeth itched."], ["Norb", "Did you tell her you MOVED?"], [TWO, "And let her think she won?"]])
+		[TWO, "I moved four streets to get away from that woman. First night, it comes up the radiator. And I did the two. I was already in bed."], ["Norb", "Couldn't you just not do it?"], [TWO, "I tried that. My teeth itched."], ["Norb", "Did you tell her you moved?"], [TWO, "And let her think she won?"]])
 	sub()["two"] = 1
 	sub()["t"] = G.seconds
 	_far = -1.0
@@ -436,7 +436,7 @@ static func _finish(s: Story) -> void:
 	g.face(her, him)
 	g.face(him, her)
 	await g.wait(0.6)
-	await g.talk([[FIVE, "You're shorter than you knock."], [TWO, "You're louder."], [FIVE, "You moved, and you never said!"], [TWO, "You'd have done a victory lap!"], [FIVE, "I'd have done TWO!"], [BRAD, "Norb. Bro. Say something. You're the grownup."], ["Norb", "I'm WHAT?"]])
+	await g.talk([[FIVE, "You're shorter than you knock."], [TWO, "You're louder."], [FIVE, "You moved, and you never said!"], [TWO, "You'd have done a victory lap!"], [FIVE, "I'd have done TWO!"], [BRAD, "Norb. Bro. Say something. You're the grownup."], ["Norb", "I'm what?"]])
 	var i := await g.ask(RULE)
 	g.hush()
 	await g.talk(RULED[i] + [[FIVE, "Is it nicer? Where you are?"], [TWO, "It's very quiet."], [FIVE, "Sounds awful."], [TWO, "It's awful."], [FIVE, "I've got pie. I'm not being nice. It's old."], [TWO, "I don't like pie."], [TWO, "..."], [TWO, "What kind?"]])
@@ -446,7 +446,7 @@ static func _finish(s: Story) -> void:
 	await g.wait(0.7)
 	g.face(brad, g.norb)
 	g.face(g.norb, brad)
-	await g.talk([[BRAD, "So that's it? There's no ghost?"], ["Norb", "There's PIE."], [BRAD, "That's the worst video I ever shot. It's two people yelling at a door."], ["Norb", "What are you going to CALL it?"], [BRAD, "\"It's Only Pie\"."],
+	await g.talk([[BRAD, "So that's it? There's no ghost?"], ["Norb", "There's PIE."], [BRAD, "That's the worst video I ever shot. It's two people yelling at a door."], ["Norb", "What are you going to call it?"], [BRAD, "\"It's Only Pie\"."],
 		[BRAD, "..."], [BRAD, "The other side of my wall's a garage. In case you were wondering. I wasn't, like, wondering."]])
 	g.norb.pose = "point"
 	await _play(g, 0, 5, -8.0)

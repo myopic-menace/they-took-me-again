@@ -199,6 +199,7 @@ class Drawers extends ShJob:
 	func _draw() -> void:
 		if clues.is_empty(): return
 		frame("THE WALL OF DRAWERS: %d of %d" % [mini(n + 1, many()), many()], "%s: this one! [%s]: what ELSE is it like? %s: stop" % [Controls.key("use"), Controls.key("next"), Controls.key("back")])
+		room("shop")
 		var a := area.position
 		draw_rect(Rect2(a + Vector2(20, 58), Vector2(480, 430)), Color("5a4030"))
 		for i in 16:
