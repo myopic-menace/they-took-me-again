@@ -436,3 +436,133 @@ class Stroll extends Turns.Desk:
 			draw_rect(Rect2(r.position + Vector2(284, 12), Vector2(280, 10)), Color(0, 0, 0, 0.35))
 			draw_rect(Rect2(r.position + Vector2(284, 12), Vector2(280 * clampf(together / EACH, 0.0, 1.0), 10)), UI.GREEN)
 		if said != "": block(Rect2(r.position + Vector2(24, 318), Vector2(800, 50)), said, 25, PAPER if good else UI.AMBER, Kit.hand, true)
+
+
+# ================================================================ after him
+class Loop extends Turns.Desk:
+	## Norb's going around the block after somebody who's going around the block after Norb. Hold to walk. It's letting go that does it.
+	## shops: [[what it says on the roof, what they called as he goes by], ...], one to a side. laps: what he thinks each time around.
+	## still: what he thinks, standing there. bolt: when he runs for it. lace: what stops him, if nothing else does.
+	const WIDE := 620.0
+	const TALL := 236.0
+	const ROUND := (WIDE + TALL) * 2.0
+	const GAP := 430.0 # how far behind him the other one is
+	var went := 0.0
+	var pace := 0.0
+	var gap := GAP
+	var hold := false
+	var laps := 0
+	var side := 0
+	var called := ""
+	var shouted := 0.0
+	var from := 0 # whose called it is
+	var stood := 0
+	var laced := 0.0
+	var done := false
+
+	func begin() -> void: said = o.get("ask", "")
+
+	## He has to have gone looking before it's any use to stop.
+	func ready_() -> bool: return went > WIDE + TALL
+
+	func auto() -> void: hold = not ready_()
+
+	func _input(e: InputEvent) -> void:
+		if ended or done: return
+		if Mini.pressed(e):
+			get_viewport().set_input_as_handled()
+			hold = true
+		elif e.is_action_released("g_use") or e is InputEventMouseButton and not e.pressed and e.button_index == MOUSE_BUTTON_LEFT: hold = false
+
+	func step(dt: float) -> void:
+		super(dt)
+		if done: return
+		shouted = maxf(0.0, shouted - dt)
+		laced = maxf(0.0, laced - dt)
+		var go := hold and laced <= 0.0
+		pace = move_toward(pace, 290.0 if go else 0.0, dt * 700.0)
+		went += pace * dt
+		if go and gap < GAP - 60.0 and stood > 0:
+			say(o.bolt, false)
+			stood = 0
+		if go: gap = move_toward(gap, GAP, dt * 420.0)
+		elif ready_() and pace < 20.0:
+			gap -= dt * (120.0 if gap > 130.0 else 62.0)
+			var want := 1 if gap > 300.0 else (2 if gap > 150.0 else 3)
+			if want > stood:
+				stood = want
+				say(o.still[want - 1])
+		var s := int((went + 180.0) / (ROUND / 4.0))
+		if s > side:
+			side = s
+			from = (s - 1) % 4
+			called = o.shops[from][1]
+			shouted = 1.7
+			Sound.play("tick", -4.0)
+		if int(went / ROUND) > laps:
+			laps += 1
+			if laps <= o.laps.size(): say(o.laps[laps - 1])
+			else:
+				laced = 6.5
+				say(o.lace)
+				stood = 1
+		if gap < 34.0:
+			done = true
+			hold = false
+			say(o.last)
+			end(marks(), 2.6)
+
+	## Where somebody that far around is. It starts at the top left, and goes clockwise.
+	func spot(d: float) -> Vector2:
+		d = fposmod(d, ROUND)
+		var c := area.position + Vector2(440 - WIDE / 2.0, 246 - TALL / 2.0)
+		if d < WIDE: return c + Vector2(d, 0)
+		if d < WIDE + TALL: return c + Vector2(WIDE, d - WIDE)
+		if d < WIDE * 2 + TALL: return c + Vector2(WIDE * 2 + TALL - d, TALL)
+		return c + Vector2(0, ROUND - d)
+
+	func _bubble(at: Vector2, s: String) -> void:
+		var w := Kit.bold.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, 19).x + 24
+		var r := Rect2(at - Vector2(w / 2.0, 17), Vector2(w, 34))
+		draw_rect(r.grow(2), INK)
+		draw_rect(r, Color.WHITE)
+		draw_string(Kit.bold, r.position + Vector2(12, 24), s, HORIZONTAL_ALIGNMENT_LEFT, -1, 19, INK)
+
+	func _draw() -> void:
+		frame(o.title, "Hold %s: go after him" % Controls.key("use"))
+		var r := Rect2(area.position + Vector2(16, 54), Vector2(848, 376))
+		draw_rect(r, Color("7a9a58"))
+		for i in 40: draw_circle(r.position + Vector2(10 + fmod(i * 197.3, 828), 8 + fmod(i * 83.7, 360)), 3, Color("6a8a4c"))
+		var c := spot(0)
+		draw_rect(Rect2(c - Vector2(30, 30), Vector2(WIDE + 60, TALL + 60)), Color("b8b0a0"))
+		draw_rect(Rect2(c + Vector2(30, 30), Vector2(WIDE - 60, TALL - 60)), Color("8aa862"))
+		for i in 46: # the cracks in the sidewalk
+			var q := spot(i * ROUND / 46.0)
+			var up := q.y == c.y or q.y == c.y + TALL
+			draw_line(q - (Vector2(0, 28) if up else Vector2(28, 0)), q + (Vector2(0, 28) if up else Vector2(28, 0)), Color("a49c8c"), 2)
+		var roofs := [Rect2(c + Vector2(92, 40), Vector2(190, 62)), Rect2(c + Vector2(338, 40), Vector2(190, 62)), Rect2(c + Vector2(338, TALL - 102), Vector2(190, 62)), Rect2(c + Vector2(92, TALL - 102), Vector2(190, 62))]
+		for i in 4:
+			draw_rect(Rect2(roofs[i].position + Vector2(4, 5), roofs[i].size), Color(0, 0, 0, 0.25))
+			draw_rect(roofs[i], [Color("3a7a8a"), Color("8a5a3a"), Color("b04a3a"), Color("4a5a8a")][i])
+			draw_rect(roofs[i].grow(-6), Color(1, 1, 1, 0.12), false, 2)
+			block(roofs[i].grow(-8), o.shops[i][0], 21, Color("f4f0e0"), Kit.bold, true)
+		draw_circle(c + Vector2(310, TALL / 2.0), 17, Color("8a8a84")) # Ezekiel, from above. He hasn't moved
+		draw_circle(c + Vector2(310, TALL / 2.0), 10, Color("6a6a66"))
+		var at := spot(went)
+		var him := spot(went - gap)
+		var step_ := sin(t * 14.0) * 3.0
+		draw_circle(him + Vector2(3, 5), 16, Color(0, 0, 0, 0.25)) # a rain hat and a raincoat
+		draw_circle(him + Vector2(0, step_), 16, Color("e8c23a"))
+		draw_circle(him + Vector2(0, step_), 9, Color("f4d860"))
+		draw_rect(Rect2(him + Vector2(12, -6 + step_), Vector2(15, 11)), Color("f4ecd8")) # the envelope
+		if shouted <= 0.0 and gap > 60.0 and fmod(t, 3.2) < 1.3: _bubble(him + Vector2(0, -36 if him.y > area.position.y + 130 else 38), "\"Excuse me!\"")
+		var walks := sin(t * 16.0) * 3.5 if pace > 30.0 else 0.0
+		draw_circle(at + Vector2(3, 5), 21, Color(0, 0, 0, 0.25))
+		draw_circle(at + Vector2(0, walks), 21, Color("3a3430")) # the brim
+		draw_circle(at + Vector2(0, walks), 13, Color("8a3a30"))
+		draw_circle(at + Vector2(0, walks), 11, Color("4a423c"))
+		if shouted > 0.0:
+			var b: Rect2 = roofs[from]
+			_bubble(Vector2(clampf(b.get_center().x, r.position.x + 190, r.end.x - 190), b.position.y + (76 if from < 2 else -14)), called)
+		if ready_() and not done and stood > 1: _bubble(area.position + Vector2(440, 84), "%s: RUN FOR IT" % Controls.key("use"))
+		speaks(436)

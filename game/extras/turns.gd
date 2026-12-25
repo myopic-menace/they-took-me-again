@@ -171,6 +171,25 @@ const SETS := {
 		"right": ["Wanda", "Sheriff Buckley", "Ms. Quill", "Gus", "Mom"],
 		"yes": ["She let me watch. I was in there four hours. I've never told a SOUL.", "He turned it off, and we sat and listened. He said, \"It's better now.\"", "\"It waits,\" she said. And she gave me a card. It's the first one I ever HAD.", "\"Yep,\" he said. That was the whole field trip.", "She brought a flashlight and a sandwich. She sat in the car till I was DONE."],
 		"last": "There's an answer next to every one of them, in pencil. Somebody went and looked them all UP."},
+	"pages": {"kind": "who", "title": "WHO'S GOT THE ENDINGS?", "ask": "She's typed out everything about them. It's a very thorough list. I'm almost SUSPICIOUS.",
+		"them": [["Sheriff Buckley", "Safety scissors. Here every day at three. Brings a cushion."], ["Gus", "Has a hoof knife. Everything he cuts looks startled."], ["Kiran", "Owns forty screwdrivers. Opens his mail with his teeth."],
+			["Wanda", "Good scissors. Can't leave the grill until five."], ["Mrs. Hendershot", "Good scissors. On her porch from two to four. Since 1961."], ["Regular Steve", "Good scissors. Returned his last book to the mailbox."]],
+		"facts": [["The cuts are dead straight. Whoever it was has a pair of SCISSORS, and knows how to use them.", ["Gus", "Kiran"], "I've seen Kiran open a birthday card. It wasn't him. There'd be MARKS."],
+			["It's done in the AFTERNOON. The glue on the spines is still a bit soft by supper.", ["Wanda", "Mrs. Hendershot"], "Two more down. One's got a grill, and one's got a CHAIR. You can't argue with a chair."],
+			["Every book's been put back on the right SHELF. In order. Facing out.", ["Regular Steve"], "He did try. It got as far as Dayton."]],
+		"last": "He's got the scissors, he's got the time, and he's got a CUSHION. This one's premeditated."},
+	"pagesback": {"kind": "pairs", "title": "PUT THE ENDINGS BACK", "bits": true, "ask": "Five to go. She says I can do these, if I've washed my HANDS. I've washed them twice.",
+		"left": ["\"Death Takes the Bus\"", "\"The Butler Wept\"", "\"Murder at the Pie Contest\"", "\"The Lighthouse Has No Stairs\"", "\"Who Shot the Weatherman?\""],
+		"right": ["\"...and he had the exact change.\"", "\"...so I dried my eyes, sir, and rang for the police.\"", "\"...and there was no BAKING in it at all.\"", "\"...then how did you get DOWN, Miss Vane?\"", "\"...a forty percent chance of ME.\""],
+		"yes": ["The driver knew the whole time. The driver ALWAYS knows.", "It wasn't him! He was just SAD! I've been so unfair to that man.", "Store bought. They took his ribbon, and THEN they took him away.", "There's a gasp there. She's written \"gasp\" in the margin. In 1988.", "I guessed that one. I'd like that written DOWN somewhere."],
+		"no": ["No. That'd be a very different BOOK.", "It nearly fits. Then there'd be a lighthouse on a BUS.", "I'd read that. But nobody WROTE that."],
+		"last": "Forty one endings, all back where they go. I feel like I've closed forty one CASES."},
+	"missed": {"kind": "loop", "title": "AFTER HIM", "ask": "He's only a minute ahead. If I'm quick, I'll come up behind him.",
+		"shops": [["CIRCUIT BARN", "\"Dude. You just missed him.\""], ["LIBRARY", "\"He went that way, Mr. Plunkett.\""], ["DINER", "\"Just missed him, hon!\""], ["POLICE", "\"He's looking for you, son!\""]],
+		"laps": ["That's the whole block. He's STILL in front. How's he still in front?", "I went faster, and so did HE. It's like he knows exactly where I've BEEN."],
+		"lace": "My shoelace has come undone. I've got to STOP. In the open. By a MAILBOX.",
+		"still": ["Hold on. Nobody ever just misses the STATUE.", "There's somebody behind me. I can hear a RAINCOAT.", "Don't run. Don't run. My legs have already STARTED."],
+		"bolt": "I ran. I'm sorry. It's a REFLEX.", "last": "\"Excuse me,\" said somebody. Very politely. From behind."},
 }
 
 
@@ -184,6 +203,7 @@ static func play(which: String) -> Mini:
 		"pairs": return Pairs.new(o)
 		"ride": return FairGames.Ride.new(o)
 		"scream": return FairGames.Scream.new(o)
+		"loop": return FairGames.Loop.new(o)
 		"stroll": return FairGames.Stroll.new(o)
 	return Mini.new()
 
@@ -701,6 +721,7 @@ class Tries extends Desk:
 # ================================================================ whose is it?
 class Pairs extends Desk:
 	## left: what there is, up to five. right: whose each one is, in the same order, and they've all been painted.
+	## bits: they're torn off things, and there's nobody to have a face.
 	## yes: what he says when he's tied one to the right person. no: [what he says when he hasn't]
 	const NOPE := ["No. That's not them. The string knew. It went LIMP.", "They'd never. Not on a weekday.", "I'd LIKE it to be them. That isn't the same thing."]
 	var pick := 0
@@ -797,7 +818,7 @@ class Pairs extends Desk:
 		draw_polyline(pts, c, 4.0)
 
 	func _draw() -> void:
-		frame(o.title, "%s: pick     %s: %s" % [Controls.key("move"), Controls.key("use"), "tie it to them" if held else "take the string"])
+		frame(o.title, "%s: pick     %s: %s" % [Controls.key("move"), Controls.key("use"), ("tie it to that" if o.has("bits") else "tie it to them") if held else "take the string"])
 		cork(Rect2(area.position + Vector2(16, 54), Vector2(848, 376)))
 		if order.size() < many(): return
 		for i in many():
@@ -806,6 +827,9 @@ class Pairs extends Desk:
 			block(r.grow_individual(-12, -6, -22, -4), o.left[i], 21, Color(BLUE, 0.7) if i in tied else BLUE, Kit.hand, true)
 			var q := seat(i)
 			paper(q, PAPER.darkened(0.2 if order[i] in tied else 0.0), i == to and held and not done)
+			if o.has("bits"): # torn off something, and not a person
+				block(Rect2(q.position + Vector2(24, 4), Vector2(228, 58)), o.right[order[i]], 20, INK, Kit.bold, true)
+				continue
 			face(o.right[order[i]], Rect2(q.position + Vector2(24, 4), Vector2(58, 58)))
 			block(Rect2(q.position + Vector2(92, 4), Vector2(160, 58)), o.right[order[i]], 20, INK, Kit.bold, true)
 		for i: int in tied: _string(spot(i).position + Vector2(460, 33), seat(order.find(i)).position + Vector2(10, 33), 0.0, Color("ff5a48"))

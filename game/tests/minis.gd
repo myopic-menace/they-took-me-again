@@ -112,6 +112,10 @@ func _ready() -> void:
 			elif m is FairGames.Scream: m._go(true); m.step(0.8)
 			elif m is FairGames.Stroll:
 				for i in 420: m.auto(); m.step(0.02)
+			elif m is FairGames.Loop:
+				for i in 260:
+					m.hold = m.went < 1300.0
+					if m.gap > 120.0: m.step(0.03)
 			elif m is Turns.Tries: m.auto(); m.shown = 999.0; m.auto(); m.auto(); m.shown = 999.0
 			elif m is Turns.Pairs: m.auto(); m.auto(); m._take(true)
 			elif m is Turns.Order:
