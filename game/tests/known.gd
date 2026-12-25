@@ -1,0 +1,70 @@
+extends Node
+## Whether game/known.gd still agrees with the town, and with --write it's put right: godot --headless --path game res://tests/known.tscn -- [--write]
+const FILE := "res://known.gd"
+const FROM := ["res://cases.gd", "res://petty.gd", "res://extras/secrets.gd", "res://story.gd"]
+const MOVES := ["sd_dog", "sd_dish"] # not always in the same spot
+
+func _ready() -> void:
+	RealDays.now_ = "2026-03-03"
+	G.path = "user://known.json"
+	var g := Game.new()
+	add_child(g)
+	for i in 5: await get_tree().process_frame
+	for c in g.ui.over.get_children(): c.queue_free()
+	G.wipe()
+	g.story.jump("after")
+	for c: Dictionary in Cases.LIST: G.cases[c.id] = 0
+	G.follow = ""
+	Extras.box("sides")["at"] = {} # with every mission on, so that what they put out is there
+	for f: GDScript in Sides._sorted(): if f.SIDE.id != "sd_him": Extras.box("sides").at[f.SIDE.id] = Sides.ON
+	g.begin()
+	for i in 30: await get_tree().process_frame
+	await g.go("pudding", "busstop")
+	for i in 30: await get_tree().process_frame
+	var all := live(g.place)
+	if "--write" in OS.get_cmdline_user_args():
+		var ids := all.keys()
+		ids.sort()
+		var head := FileAccess.get_file_as_string(FILE).get_slice("const TOWN", 0)
+		FileAccess.open(FILE, FileAccess.WRITE).store_string(head + "const TOWN := {\n" + "".join(ids.map(func(k: String) -> String: return "\t%s: %s,\n" % [JSON.stringify(k), JSON.stringify(all[k])])) + "}\n")
+		print("KNOWN written: ", all.size())
+	else:
+		var bad := wrong(all)
+		print("KNOWN PASSED" if bad.is_empty() else "KNOWN FAILED, run it with --write:\n" + "\n".join(bad))
+	await below(g)
+	Game.leave()
+
+
+## What The Files say in the basement, with town not built: [case, hint, the word on its row, how to get there].
+func below(g: Game) -> void:
+	await g.go("basement", "stairs")
+	g.places.erase("pudding")
+	for id: String in Cases.LIST.map(func(c: Dictionary) -> String: return c.id) + Sides.listed():
+		if Track.where(id) == "pudding": print("  ", id, " | ", Cases.next(id).get("hint", ""), " | ", Atlas.word(id), " | ", Atlas.whereabouts("", "pudding", id))
+
+
+## Everything in town that the cases and missions ever send him to, and its address.
+static func live(p: Place) -> Dictionary:
+	var ids := {}
+	for c: Dictionary in Cases.LIST:
+		for q: Dictionary in c.get("stops", []) + [c]: ids[str(q.get("at", ""))] = true
+	var word := RegEx.create_from_string("\"(@?[A-Za-z][A-Za-z0-9_ .']*)\"")
+	for f: String in FROM: for m in word.search_all(FileAccess.get_file_as_string(f)): ids[m.get_string(1)] = true
+	for f: String in DirAccess.get_files_at("res://extras"):
+		if f.begins_with("sd_") and f.ends_with(".gd"): for m in word.search_all(FileAccess.get_file_as_string("res://extras/" + f)): ids[m.get_string(1)] = true
+	for n: String in p.folk: if p.folk[n].has_meta("home"): ids["@" + n] = true
+	var o := {}
+	for id: String in ids:
+		if not p.things.has(id) or id in MOVES: continue
+		var at: Vector3 = p.things[id].at
+		if id.begins_with("@"):
+			var who: Person = p.folk.get(id.substr(1))
+			if who == null: continue
+			if who.has_meta("home"): at = who.get_meta("home")[0]
+		var said := Atlas.address(p, at)
+		if said != "": o[id] = said
+	return o
+
+
+static func wrong(all: Dictionary) -> Array:
+	return all.keys().filter(func(k: String) -> bool: return Known.TOWN.get(k, "") != all[k]).map(func(k: String) -> String: return "%s: %s, and it's written down as %s" % [k, all[k], Known.TOWN.get(k, "nothing")])

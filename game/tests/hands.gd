@@ -721,7 +721,7 @@ func bound() -> void:
 	await frames(4)
 	check(page() == null, "and then A folds it")
 	await drawn()
-	addresses()
+	await addresses()
 
 
 ## A mission that has him look at what he's drawn: that's in the middle of the paper when it opens, wherever he is and wherever the arrow points.
@@ -774,6 +774,21 @@ func addresses() -> void:
 			for s: String in names if "across" not in str(q.get("hint", "")) else []: # and the hint doesn't say it's on another
 				if s in str(q.get("hint", "")) and not s in said and not names.any(func(b: String) -> bool: return b != s and b in str(q.hint)): bad_.append("%s: \"%s\" but it's %s" % [c.id, q.hint, said])
 	check(bad_.is_empty(), "every case in town has an address, and the hint agrees: " + "\n".join(bad_))
+	var known: GDScript = load("res://tests/known.gd")
+	var old: Array = known.wrong(known.live(g.place))
+	check(old.is_empty(), "and it's written down for when he's in the basement (if not, run known.tscn with --write): " + "\n".join(old))
+	var town: Place = g.places.pudding
+	var ids := Cases.LIST.map(func(c: Dictionary) -> String: return c.id).filter(func(k: String) -> bool: return Track.where(k) == "pudding" and not str(Cases.next(k).at).begins_with("@")) # people go for walks
+	var up := ids.map(func(k: String) -> String: return Atlas.word(k))
+	await g.go("basement", "up")
+	g.places.erase("pudding")
+	var off_ := range(ids.size()).filter(func(i: int) -> bool: return Atlas.word(ids[i]) != up[i]).map(func(i: int) -> String: return "%s: %s, not %s" % [ids[i], Atlas.word(ids[i]), up[i]])
+	check(off_.is_empty() and "Pudding Falls" not in up, "The Files name the same places down there: " + "\n".join(off_))
+	var fridge := Atlas.whereabouts("", "pudding", "tenders")
+	check(fridge == "Home. Up the stairs.", "and what's in the kitchen is only up the stairs: " + fridge)
+	g.places["pudding"] = town
+	await g.go("pudding", "busstop")
+	g.ui.fade(0.0, 0.0)
 
 
 ## The arrow points straight at the thing, walls or no walls, and turns no more than he moves. It can be turned off, and then there's the map.
