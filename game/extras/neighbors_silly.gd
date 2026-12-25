@@ -8,7 +8,7 @@ const FACTS := ["The birthday song was in COURT for years. Every waiter in the c
 	["@Loretta", "Everybody's teeth are different, Loretta. Even twins'. So a smile's a FINGERPRINT you leave on a sandwich."]]
 
 const TALES := {
-	"beans": {"title": "How Many Beans?", "slow": [4, 5], "after": "after", "end": "The jar's back at the Gulp 'N' Blow. It's PICKLES now. I've put \"enough\".", "parts": [
+	"beans": {"title": "How Many Beans?", "slow": [4, 5], "after": "after", "end": "The jar's back at the Gulp 'n' Go. It's PICKLES now. I've put \"enough\".", "parts": [
 		["Dot", [["Dot", "Quarter a guess. How many beans in the jar. Closest one takes it home."], ["Norb", "Six inches across. Nineteen around. You've got to allow for the shoulders of the jar."], ["Norb", "..."], ["Norb", "Four thousand and twelve."], ["Dot", "Write it down."], ["Norb", "Am I right?"], ["Dot", "That's what the quarter's for."]]],
 		["Kiran", [["Norb", "Did you do the beans?"], ["Kiran", "Oh, yeah, man. I put \"a lot\"."], ["Norb", "That's not a number, Kiran."], ["Kiran", "There was only a little line. I looked at the jar, and I thought, what do I really know for sure?"]]],
 		["Mrs. Hendershot", [["Mrs. Hendershot", "I'm on sixty one, dear."], ["Norb", "You think there's SIXTY ONE?"], ["Mrs. Hendershot", "No, no. That's only today's. I started at one. I put in a quarter every morning, and I say the next number."], ["Norb", "That'll take you ten YEARS!"], ["Mrs. Hendershot", "Yes. But I'll be right, Norbert. I'll walk in there one day, and I'll be right."]],

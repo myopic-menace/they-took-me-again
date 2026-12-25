@@ -31,6 +31,8 @@ parts=(
   "quits1 --quits --until=trust" # back to the title after everything he does, and on from the save
   "quits2 --quits --from=trust --until=tail"
   "quits3 --quits --from=tail"
+  "detours1 --detours --until=trust" # off on a mission from every point that allows it, and back again
+  "detours2 --detours --from=trust"
   "ways1 --ways" # he presses back in every small game there is, and skips it. It has to let him
   "ways2 --ways --from=after --cases --half=1"
   "ways3 --ways --from=after --cases --half=2"

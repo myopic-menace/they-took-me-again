@@ -23,6 +23,21 @@ static func play(which: String, with := {}) -> Mini:
 	return Mini.new()
 
 
+## Mom's in her chair for as long as the batteries are still in the remote.
+static func her_show() -> bool: return G.step_id == "parts" and G.did("radio_dead") and not G.did("got_batteries")
+
+
+## Somebody who was in a scene stays where it left them until Norb's a good way off. Then they go back to `home`, and to their day.
+static func stay(who: Person, at: Vector3, turn: float, pose: String, home: Array) -> void:
+	who.position = at
+	who.turn(deg_to_rad(turn), true)
+	who.pose = pose
+	who.set_meta("home", home)
+	who.set_meta("stays", true)
+	var p := Game.me.place
+	if p.things.has("@" + who.who): p.things["@" + who.who]["at"] = at
+
+
 ## Norb from the side, or the front, it's hard to tell. `foot` is where he stands and `tip` how far he's gone over.
 static func norb(on: Mini, foot: Vector2, tip: float, shut := false, arms := 0.0, k := 1.25) -> void:
 	on.draw_set_transform(foot, tip, Vector2.ONE * k)

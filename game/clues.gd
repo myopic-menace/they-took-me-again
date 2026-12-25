@@ -7,7 +7,7 @@ class_name Clues
 ## The one that gives it away comes first: he puts a ring round it once he's named the wrong name. Then a line for each stop.
 const GOT := {
 	"pie": [1, "The diner's never locked. ANYBODY could walk in.", "Crumbs by the fridge, and a tiny star. It's off a UNIFORM.", "A napkin and a fork, in a pencil cup. Cherry on a BADGE."],
-	"tenders": [2, "They left an empty bag, and a Gulp 'n' Go receipt.", "One customer bought every bag. With a WHEELBARROW.", "Four hundred empty bags. Not one crumb. The sauce is SEALED."],
+	"tenders": [2, "They left an empty bag, and a Gulp 'n' Go receipt.", "One customer bought every bag. With a WHEELBARROW.", "Four hundred tenders, gone from their bags. Not one crumb. The sauce is SEALED."],
 	"fedora": [2, "A fedora on the statue. It's too BIG for him.", "Thirty four of them. All in MY size.", "Order slips. A bun, a badge, a child, a set of curlers. From Circuit Barn."],
 	"pump": [1, "There's a hose. It goes around the back.", "Two hundred strings, UNTIED, saved for next year."],
 	"mayor": [1, "There was a bird on him. He didn't flinch.", "He won't turn around. There's a PRICE STICKER on his shoe.", "In 1996 he stepped out for lunch. He never came back."],
@@ -18,7 +18,7 @@ const GOT := {
 	"bingo": [1, "Glitter under the door, and a size twelve BOOT PRINT.", "A THREE and a FOUR. The Sheriff took them. He TYPED it."],
 	"falls": [2, "The waterfall gets turned off at nine.", "There's a FAUCET on it.", "A hose, all the way to town. \"PLEASE STOP ASKING.\" And the drip's BLUE."],
 	"hole9": [1, "Nobody's ever won. The clown keeps the balls.", "I sent a note down. The answer came back TYPED. And stamped.", "The prize is wrapped, and it's \"ALREADY CLAIMED\"."],
-	"drivein": [2, "It's ME up there. In the tub. I was nine.", "One dry patch in a wet lot, the size of a CAR. One good cracker.", "Mom's car's full of ticket stubs. \"ADMIT ONE.\" Every night since March."],
+	"drivein": [2, "It's ME up there. In the tub. I was nine.", "One bare patch in the weeds, the size of a CAR. One good cracker.", "Mom's car's full of ticket stubs. \"ADMIT ONE.\" Every night since March."],
 	"truthcon": [2, "Four other people signed in as me.", "I came in third. At being ME.", "Forty names on a sheet. \"REASON FOR ENTERING: TUESDAY.\""],
 	"room6": [2, "In his car: blankets, batteries, \"So You've Seen A Light\".", "He's been in there a month, and he hides when you knock.", "Six hundred hours of film. It's all SKY."],
 	"trilby": [2, "Reginald made this hat. He KNEW it.", "The customer wanted room in it for WIRES.", "The hat book, 1993: \"Sold to W. PLUNKETT.\""],
@@ -29,7 +29,7 @@ const GOT := {
 	"chain": [3, "It came from Dot. Somebody sent it to HER.", "Dot had it from Kiran.", "Kiran got it off the library computer. It's the oldest one there.", "The first one's from 1998. It's signed with a WIZARD."],
 	"deadair": [0, "A woman, on MY frequency, reading out who had what in the trash.", "The signal's coming from next door to my HOUSE."],
 	"squeeze": [2, "The same tune, through the wall, since before I was born.", "Four hundred record sleeves. They're all EMPTY.", "The record snapped in half. In 1983."],
-	"forecast": [2, "\"Showers at six, clearing at ten past.\" Who KNOWS that?", "It's raining on his TV. It's dry OUTSIDE. There's a gnome in it.", "The camera slipped. It's pointing DOWN.", "Six o'clock, every morning, ten minutes. It's on somebody's LAWN."],
+	"forecast": [2, "\"Showers at six, clearing at ten past.\" Who KNOWS that?", "It's raining on his TV. It isn't his PARKING LOT. There's a gnome in it.", "The camera slipped. It's pointing DOWN.", "Six o'clock, every morning, ten minutes. It's on somebody's LAWN."],
 	"hangup": [1, "It's a couple in a parked car. They've been parked a WHILE.", "Earl's in a parked car too. He says \"evening\", very CLOSE."],
 	"human": [0, "Zib's whole story. There's a street in it, and a sky, and he HATES those."],
 	"lane89": [2, "1989. Mom's gone for a weekend. I'm under a table.", "A slipper, and a card: \"FIVE TODAY!\"", "By Monday I'd put a coat hanger on the roof. I forgot what FOR."],
