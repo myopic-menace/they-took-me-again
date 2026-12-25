@@ -154,7 +154,9 @@ func steps() -> Array:
 			G.flags["coat"] = true
 			g.dress("coat", "beige")
 			Sound.play("item")
-			await g.talk([["Norb", "Beige coat. Beige lining. A tag: \"ONE SIZE FITS NOBODY YOU'D REMEMBER\"."], ["Norb", "I can feel my personality leaving."], ["Norb", "There's a card in the pocket. \"WALK. DON'T RUN. DON'T SNEAK. DON'T EXPLAIN THINGS.\" ...Oh, this is going to be HARD."]])
+			await g.talk([["Norb", "Beige coat. Beige lining. A tag: \"ONE SIZE FITS NOBODY YOU'D REMEMBER\"."], ["Norb", "I can feel my personality leaving."]])
+			await _unseen()
+			await g.talk([["Norb", "There's a card in the pocket. \"WALK. DON'T RUN. DON'T SNEAK. DON'T EXPLAIN THINGS.\" ...Oh, this is going to be HARD."]])
 			s._check()}},
 
 	{"id": "blend", "place": "bunker", "back": "cloak", "goal": "Find out where they keep my file", "sub": "Department of Denials. Walk like a normal person. Don't run, and DON'T sneak.", "at": "@Agent Ecru", "need": ["blend"],
@@ -348,6 +350,19 @@ func _last_bus() -> void:
 	var i := await g.ask(["\"What kind of casserole?\"", "\"Which way did she go?\"", "\"It was a good store today.\""])
 	await g.talk([[["The Mattress King", "Tuna, sir. I wrote it on the receipt."], ["Norb", "Lots of people make tuna. It's a very popular FISH."]], [["The Mattress King", "Up, sir. I've always said \"up the road\". But it was more just up."]],
 		[["The Mattress King", "..."], ["The Mattress King", "I'll leave the light on over The King Himself, sir. In case you're ever tired."]]][i])
+
+
+## He tries it out on somebody. It works, and he'd rather it didn't.
+func _unseen() -> void:
+	var at: Vector3 = g.place.nearest_free(g.norb.position + Vector3(4.0, 0, 1.0))
+	var a: Person = g.place.person("Agent Flax", at.x, at.z, 270, "stand")
+	g.lock()
+	if not g.robot: await g.walk(a, g.place.nearest_free(g.norb.position + Vector3(1.4, 0, 0.3)), 3.4)
+	g.face(a, g.norb)
+	g.face(g.norb, a)
+	g.loose()
+	await g.talk([["Agent Flax", "Was there a man in here just now? Hat, sandals, opinions?"], ["Norb", "...No."], ["Agent Flax", "Thought not. Thank you, nobody."], ["Norb", "It WORKS. ...He looked right at me. I had things to SAY to him."]])
+	g.place.drop("Agent Flax")
 
 
 func patrol() -> void:

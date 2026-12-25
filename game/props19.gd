@@ -117,6 +117,10 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 		"lowwall":
 			m.size = v(w, 1.0, 0.4)
 			m.box(v(0, 0.45, 0), v(w, 0.9, 0.36), col if has else Color("5a4640"), 2).box(v(0, 0.93, 0), v(w + 0.06, 0.1, 0.46), Color("7a7470"))
+		"leftcookie": # a gatepost, and something in foil on top of it
+			m.size = v(0.5, 1.0, 0.5)
+			m.box(v(0, 0.4, 0), v(0.42, 0.8, 0.42), Color("8a7a6c"), 2).box(v(0, 0.83, 0), v(0.52, 0.08, 0.52), Color("b0a698"))
+			m.cyl(v(0, 0.87, 0), 0.2, 0.21, 0.06, Color("dfe6ee"), 0, 0.25, 9).ball(v(0, 0.94, 0), v(0.13, 0.05, 0.13), Color("eef4fa"), 0, 0.3).box(v(0.06, 0.97, 0.06), v(0.16, 0.012, 0.1), Color("fff6c8"), 0, 0.3)
 		"firestair":
 			m.size = v(0, 0, 0)
 			for k in 2:

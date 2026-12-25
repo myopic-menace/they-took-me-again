@@ -2557,7 +2557,7 @@ func _four() -> Array:
 			"@Mom": func() -> void:
 				await g.talk([["Mom", "Don't get the mail, hon. I'll get the mail. I like the mail."], ["Norb", "...I bet you do."]])}},
 
-	{"id": "tail", "no_cases": true, "place": "pudding", "spot": "table", "turn": 180.0, "hour": 19.4, "goal": "Follow Mom to the bowling alley", "at": func() -> String: return "@Mom, bowling" if g.place.folk.has("Mom, bowling") and not g.robot else "lanesdoor", "need": ["tailed"], "mom_away": true,
+	{"id": "tail", "no_cases": true, "place": "pudding", "spot": "table", "turn": 180.0, "hour": 19.4, "goal": "Follow Mom to the bowling alley", "at": func() -> String: return "@Mom, bowling" if g.place.folk.has("Mom, bowling") and not g.robot else "lanesdoor", "need": ["tailed"], "mom_away": true, "verbs": {"tailcookie": "Look at the evidence"}, "on": {"tailcookie": _dead_drop},
 		"cast": func() -> void: _mom_walk(),
 		"run": func() -> void:
 			g.norb.position = g.place.spots["porch"] + Vector3(-2.2, 0, -0.2)
@@ -2585,6 +2585,7 @@ func _four() -> Array:
 				g.lock()
 				await say("Norb", "\"League Champions, 1989. The Abductees.\" There's a team photo.")
 				await say("Norb", "Mom, front row. Next to a very short lady with a perm. And two... no. THREE fingers. On one hand. It's a very LONG hand.")
+				if G.looked.has("sketch"): await say("Norb", "There's a bit of an apron, at the edge. ...I've DRAWN that apron.")
 				g.hush()
 				g.clue("trophy")
 				g.loose()
@@ -2637,6 +2638,19 @@ func _four() -> Array:
 	]
 
 
+## She's left it on a gatepost, where anybody could find it.
+func _dead_drop() -> void:
+	if G.looked.has("tail_cookie"):
+		g.bark("It's just a gatepost. ...That's what they WANT it to be.")
+		return
+	await g.talk([["Norb", "A cookie. In foil. There's a note on it. \"FOR THE WALK, HON.\""], ["Norb", "\"Hon.\" So that's his CODE NAME."]])
+	var i := await g.ask(["(Take it. As evidence.)", "(Eat the evidence.)", "(Leave it for Hon.)"])
+	G.looked["tail_cookie"] = true
+	G.choices["hon"] = i
+	await g.talk([[["Norb", "It's still WARM. He can't be far. He might be BEHIND me."]], [["Norb", "...Oatmeal. Whoever Hon is, somebody thinks the WORLD of him."]], [["Norb", "He'll have been walking all night, the same as me. I'm not a MONSTER."]]][i])
+	if i < 2: g.place.remove("tailcookie")
+
+
 func _mom_walk() -> void:
 	var stops := [Vector3(14.0, 0, 37.0), Vector3(30, 0, 37.4), Vector3(47.5, 0, 37.2), Vector3(51.0, 0, 46.0), Vector3(51.0, 0, 57.0), Vector3(58.5, 0, 64.6), Vector3(68.5, 0, 64.4)]
 	var p := g.guard("Mom, bowling", "Mom, bowling", [stops[0]], {"reach": 7.0, "speed": 0.0})
@@ -2670,7 +2684,14 @@ func _mom_walk() -> void:
 			if not is_instance_valid(p) or now.id != mine:
 				return
 			p.speed = 0.0
-			if i < stops.size() - 1 and not g.robot:
+			if i == 4 and not G.looked.has("tail_cookie") and not g.place.things.has("tailcookie"): # and this once, she doesn't look
+				g.ui.bark(p, "I made one too many. I'll just leave it HERE.", Color("ff9ab8"), 2.6)
+				var at := g.place.nearest_free(p.position + Vector3(1.3, 0, 0.4))
+				g.place.put("leftcookie", at.x, at.z, 0, {}, {"id": "tailcookie", "name": "Something in foil", "look": "", "reach": 1.6})
+				if not g.robot:
+					await g.wait(1.6)
+					if g.busy == 0 and now.id == mine: g.bark("She's put something down. And she's WALKED OFF.")
+			elif i < stops.size() - 1 and not g.robot:
 				# a look back, with a warning first
 				g.ui.bark(p, ["Not far now! ...If anybody was wondering.", "I'll just stop here. And look at this HEDGE.", "Oh, my shoelace. That'll take me a whole MINUTE.", "Nice night for walking SLOWLY.", "I'll wait for the light. There isn't one. I'll wait."][i % 5], Color("ff9ab8"), 2.6)
 				await g.wait(0.9)
