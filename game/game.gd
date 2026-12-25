@@ -424,6 +424,7 @@ func pause(why := "") -> void:
 	get_tree().paused = true
 	ui.over.z_index = 1 # over whatever's being said, and over a title card
 	ui.hint_box.modulate.a = 0.0 # those buttons do nothing in here
+	ui.prompt.visible = false # and it's back by itself, once he is
 	ui.heads.hide() # or it's read through the rows. ui.gd puts it back
 	var back := func() -> void:
 		get_tree().paused = false
@@ -1001,6 +1002,9 @@ func papers(which: String) -> void:
 			return
 		if m is Cases.Files and m.again != "":
 			await story.again(m.again)
+			return
+		if m is Cases.Files and m.onto != "":
+			await play(Atlas.new({"show": m.onto}))
 			return
 		if not m.flip:
 			return
