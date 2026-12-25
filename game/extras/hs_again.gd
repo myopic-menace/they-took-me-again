@@ -128,7 +128,7 @@ const INSIDE := {
 	"hs_museum_supper": "There's only room for two of the plates. She's ironed all five NAPKINS.",
 	"hs_museum_files": "\"THINGS LOST: ONE GLOVE. THINGS FOUND: ONE GLOVE.\" I read that twice.",
 	"hs_museum_lamp": "I timed it. It's been on for years. And the power company's never said a WORD.",
-	"hs_weather_coats": "It's moved a foot to the left. That's the jet stream. Or it's the CAT. He hasn't got a cat.",
+	"hs_weather_coats": "It's moved a foot to the left. That's the jet stream. Or it's the CAT. He doesn't have a cat.",
 	"hs_weather_tv": "He's just winked at somebody off to the side. That's Channel Six for \"RAIN.\"",
 	"hs_weather_logs": "\"HALL: DARK. HALL: DARK. HALL: DARK.\" You can't say he isn't THOROUGH.",
 	"hs_weather_chair": "Sixty nine on the left. Seventy on the right. There's a storm in the MIDDLE of that.",

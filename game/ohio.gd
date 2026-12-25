@@ -318,7 +318,7 @@ func _show() -> void:
 	await g.wait(0.5)
 	g.face(g.norb, m)
 	await say("Mom", "Norbert! What are you doing up here?")
-	await say("Norb", "I came fourth, Mother.")
+	await say("Norb", "I came in fourth, Mother.")
 	await say("Mom", "Oh, WELL done, hon.")
 	g.cam(Vector3(56.5, 0, 18.5), 10.0)
 	m.position = Vector3(56.6, 0, 17.4)

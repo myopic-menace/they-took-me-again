@@ -11,7 +11,7 @@ static func early(k: String) -> bool:
 	return k in HUSH and not Game.me.story.at_least("after")
 
 
-static func hint(k: String) -> String: return "Something I haven't got to yet." if early(k) else LIST[k][2]
+static func hint(k: String) -> String: return "Something I haven't gotten to yet." if early(k) else LIST[k][2]
 
 
 const OWN_LIST := {

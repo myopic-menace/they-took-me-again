@@ -70,7 +70,7 @@ const FACTS := [
 	"You're taller in the morning. By lunch they've taken it BACK.",
 	"Alaska's the furthest east. AND west. It goes over the edge. Nobody talks about it.",
 	"Snails can sleep for three years. And when they wake up, nobody's even MOVED.",
-	"Butterflies taste with their feet as well. It's all FEET, once you start looking.",
+	"Butterflies taste with their feet too. It's all FEET, once you start looking.",
 	"The plastic bit on a shoelace is an AGLET. Its purpose is sinister. Probably.",
 	"Mosquitoes like some people more than others. I'm a STEAKHOUSE.",
 	"Turkeys can blush. I've SEEN it. I'd only complimented the neck.",

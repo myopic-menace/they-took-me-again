@@ -9,7 +9,7 @@ const DRIFTS := [
 	[[["Norb", "That's a button. ...That's MY button. I lost that in MARCH. How did it get in HERE?"]], false],
 	[[["Norb", "Two. It's still settling. It's got a little PEAK on it. Like a mountain, for ants."]], true],
 	[[["Norb", "A carrot. Two raisins. It's a man. The kid's made a BREADMAN."], ["Norb", "He's got a better chin than me."]], false],
-	[[["Norb", "Three. That's the lot. I could lie down in this. Nobody'd find me till spring."]], true]]
+	[[["Norb", "Three. That's all of them. I could lie down in this. Nobody'd find me till spring."]], true]]
 const SONG := [["Mr. Batterby", "Around the bend, and down the flume!"], ["Mr. Batterby", "Nobody's ever measured this room!"], ["Mr. Batterby", "Is it butter? Is it rain?"], ["Mr. Batterby", "Nobody's ever asked AGAIN!"],
 	["Mr. Batterby", "Don't look left, and don't look right!"], ["Mr. Batterby", "That's the fryer! It's on all NIGHT!"], ["Mr. Batterby", "Row, row, row, and don't ask why!"], ["Mr. Batterby", "Everything's golden, by and by!"]]
 

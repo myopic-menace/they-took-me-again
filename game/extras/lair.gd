@@ -87,7 +87,7 @@ const LAMPS := ["candle", "cone", "lights", "signal", "strip", "normal", "disco"
 const SETS := [
 	["court", "The Royal Court", ["rope", "knight", "tapestry", "portrait"], {"m": 4}, "I've got a court. It's one knight and some string. That's how FRANCE started."],
 	["road", "The Road Home", ["cone", "sign", "signal", "meter"], {"w": 4}, "You could drive through here. You'd have to STOP a lot."],
-	["garage", "Grandpa's Garage", ["candle", "barrel", "trees", "fan"], {"s": -10}, "It smells of a man who knows where his wrench is."],
+	["garage", "Grandpa's Garage", ["candle", "barrel", "trees", "fan"], {"s": -10}, "It smells like a man who knows where his wrench is."],
 	["diner", "The Late Shift", ["booth", "jukebox", "popcorn"], {"c": 4}, "All I need's a waitress who's disappointed in me. MOTHER?"],
 	["water", "The Water Feature", ["tub", "fishy", "moat", "gator"], {"c": 2, "w": 2}, "It's a whole ecosystem. There's no water. That's what makes it SAFE."],
 	["watch", "The Watch Room", ["map", "globe", "periscope", "lookout"], {"w": 2, "m": 2}, "Nothing gets past me. Nothing's TRIED."],
@@ -628,7 +628,7 @@ static func guest(s: Story, who: String) -> void:
 		await g.say(who, line)
 		await g.say("Norb", Fresh.of(["It's a WORK IN PROGRESS. So's the pyramids.", "I'll be taking that to the committee. I'm the committee.", "Noted. And RESENTED."]))
 	elif who == "Mom":
-		for l: Array in [["Mom", "Oh, Norbert."], ["Mom", "When your father left all his boxes down here, I thought, well, that's what it is now. It's where things go."], ["Mom", "And you went and made it a PLACE."], ["Norb", "It's a lair, Mother."], ["Mom", "It's a lovely lair, hon."], ["Mom", "I've got something. You had it on for three days, when you were little. You wouldn't take it off in the bath."]]: await g.say(l[0], l[1])
+		for l: Array in [["Mom", "Oh, Norbert."], ["Mom", "When your father left all his boxes down here, I thought, well, that's what it is now. It's where things go."], ["Mom", "And you went and made it a PLACE."], ["Norb", "It's a lair, Mother."], ["Mom", "It's a lovely lair, hon."], ["Mom", "I've got something. You had it on for three days, when you were little. You wouldn't take it off in the tub."]]: await g.say(l[0], l[1])
 	else: await g.say(who, q[4])
 	g.hush()
 	await g.ui.fade(1.0, 0.3)

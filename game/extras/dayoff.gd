@@ -30,7 +30,7 @@ const CASES := [
 		"q": ["It's a LIST. We're being REMOVED", "They're thank you notes. With a STAMP", "He can't help it. It's a condition"], "right": 1,
 		"wrong": ["He didn't take a thing, dear. He brought a dish BACK.", "", "He helped it from six o'clock till nine, dear. I've got it here. \"Put down pencil. Had seconds.\""],
 		"after": [["Mrs. Hendershot", "Some people say it with flowers. I don't suppose they've got any, where he works."], ["Norb", "He gave my trash can an \"adequate\"."], ["Mrs. Hendershot", "That was five in the morning, dear. He hadn't warmed up."], ["Norb", "And I spent all DAY with him. He didn't put one on ME."], ["Mrs. Hendershot", "It was on the back of your robe. All afternoon. I thought you KNEW."], ["Mrs. Hendershot", "It came off in my hedge. I've been keeping it flat for you."], [null, "paper"], ["Norb", "\"NO. 7. NORBERT PLUNKETT. SEE NO. 5.\""], ["Norb", "What's number FIVE?"], ["Norb", "..."], ["Norb", "...It's the BENCH."], ["Mrs. Hendershot", "And what did he say about the bench, dear?"], ["Norb", "He crossed out \"adequate\"."]],
-		"truth": "He had one day off in eleven thousand years. He spent the first half of it on our porch, working up to the DOORBELL.", "end": "Melvin came back on Monday. We haven't got a meter on Mondays. He brought his own sash."},
+		"truth": "He had one day off in eleven thousand years. He spent the first half of it on our porch, working up to the DOORBELL.", "end": "Melvin came back on Monday. We don't have a meter on Mondays. He brought his own sash."},
 ]
 ## [flag, what to do, about it, the notice, whoever's there]
 const NOTES := [

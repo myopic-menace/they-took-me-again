@@ -21,7 +21,7 @@ const CASES := [
 		"at": "cork", "place": "basement", "hint": "Put him on The Board. There's a gap, next to Bigfoot.", "talk": [["Norb", "I need a new string. The good red. This one goes in the MIDDLE."], ["Norb", "He asks what everybody else is hiding. So what's Rex Verity hiding?"]],
 		"q": ["He's an ALIEN", "He's never found ANYTHING", "That's not his real HAIR"], "right": 1,
 		"wrong": ["I've met aliens. They're nicer. And they'd have found the snack table.", "", "It IS real. I checked. I stood behind him for a while."],
-		"after": [["Norb", "Fourteen seasons. Not one light. Not one footprint. Just a drawer, and a note that says \"ONE DAY\"."], ["Norb", "I've found EVERYTHING. I've been to the MOON. And I'm the one nobody believes."], ["Norb", "Nobody but a green PEN. That goes up here as well. On its own. With a question mark."], ["Norb", "..."], ["Norb", "And now I've got to make sure he goes home with NOTHING."]],
+		"after": [["Norb", "Fourteen seasons. Not one light. Not one footprint. Just a drawer, and a note that says \"ONE DAY\"."], ["Norb", "I've found EVERYTHING. I've been to the MOON. And I'm the one nobody believes."], ["Norb", "Nobody but a green PEN. That goes up here too. On its own. With a question mark."], ["Norb", "..."], ["Norb", "And now I've got to make sure he goes home with NOTHING."]],
 		"truth": "Rex Verity's never found a thing. He's got rubber feet, pie tins, and one empty drawer. And tomorrow night he's walking through Lane Thirteen, because of my MOUTH.", "end": "There's a line crossed out on the crew's schedule. \"TUESDAY: DO NOT FILM THE BINGO HALL. WE PROMISED.\" Promised WHO?"},
 ]
 ## Where the crew stands, by how much of the tour is done: Rex, Pam, Mike.

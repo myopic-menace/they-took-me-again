@@ -103,7 +103,7 @@ static func _grove(p: Place) -> void: # men in hats meet here
 		var a := i * TAU / 9.0 + 0.35
 		p.put("monolith", 14.0 + cos(a) * 5.2, 37.6 + sin(a) * 4.6, rad_to_deg(-a) + 90, {"n": i})
 	p.put("brimstone", 14.0, 37.4, 0, {}, u("brimstone", "The Brim Stone", "A stone hat. Five feet across. The brim's been rubbed smooth. By HUNDREDS of hands. Or one very nervous man.", {"reach": 2.2}))
-	p.put("snacktable", 8.4, 41.4, 0, {}, u("snacktable", "Something under a sheet", "A long table, with a black sheet on it. It's the size of a PERSON. It smells of... barbecue.", {"reach": 1.9}))
+	p.put("snacktable", 8.4, 41.4, 0, {}, u("snacktable", "Something under a sheet", "A long table, with a black sheet on it. It's the size of a PERSON. It smells like... barbecue.", {"reach": 1.9}))
 	for q: Array in [[9.4, 34.0], [18.6, 34.0], [18.8, 41.0], [9.8, 42.6]]:
 		p.put("torchpole", q[0], q[1], 0, {}, {})
 	p.put("hatstump", 11.6, 31.0, 0, {}, u("hatstump", "Hat on a stump", "A fedora. On a stump. In the WOODS. It's a real felt. It's been BRUSHED.", {"reach": 1.7}))

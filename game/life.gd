@@ -153,7 +153,7 @@ const PASSING := {
 	"Birdwatcher": ["Shh!", "It's reloading.", "Don't look at it. LOG it.", "That's the third time that one's gone past.", "Two short, one long. It's calling it IN.", "You've scared off a wren. Or it's changing shifts."],
 	"Stargazer": ["Deep, man. It's all so deep.", "That's a worm. ...That's another worm.", "There's an ant down here with PLANS.", "You're standing on the good part.", "Grass is just the ground's hair, man.", "Whoa. Gravel."],
 	"Lost Dad": ["Kids? KIDS?", "Has anyone lost a pumpkin?", "I had a map. One of them's got the map.", "If you hear somebody asking for ten dollars, that's them.", "I've been past that goat three times. He KNOWS.", "I said five minutes. That was at noon."],
-	"Clown On A Break": ["Honk. There. That's your lot.", "The flower's off duty as well.", "These shoes were a mistake. In 1998.", "Don't make me juggle.", "I used to be in insurance. THAT was funny.", "Somebody's sitting on my nose. Not this one. The good one."],
+	"Clown On A Break": ["Honk. There. That's your lot.", "The flower's off duty too.", "These shoes were a mistake. In 1998.", "Don't make me juggle.", "I used to be in insurance. THAT was funny.", "Somebody's sitting on my nose. Not this one. The good one."],
 	"Goldfish Winner": ["Kenneth says hi.", "He's remembering something.", "Don't tap the bag. He's thinking.", "Kenneth likes your hat. He'd like one.", "He's been all the way around. He says it's nice there.", "Shh. He's doing his numbers."],
 	"Balloon Lady": ["Balloons! Get your balloons off me!", "I'm a hundred and forty pounds, sir. TODAY.", "Don't let the red one hear you.", "If the wind gets up, tell my sister.", "Buy two, sir! I'd like to feel my heels!", "I can see the parking lot from here. I shouldn't."],
 	"Tour Guide": ["KEEP UP, PLEASE. HOLD A TENTACLE.", "ON YOUR RIGHT: THE SAME WALL.", "NO QUESTIONS UNTIL THE QUESTION AREA.", "THIS WAY TO THE OTHER WAY.", "PLEASE DO NOT FEED THE GUIDE. UNLESS IT IS SOUP.", "WE HAVE LOST GARY. WE LOSE GARY EVERY TOUR."],
@@ -995,8 +995,9 @@ func happen(id: String) -> void:
 				if t < 2.6 and t + dt >= 2.6: g.bark("Confetti. Who's CELEBRATING? ...This one says \"SOON\".")
 				t += dt
 				for i in l.size():
+					if not is_instance_valid(l[i]): continue # he's been away, and it was swept up
 					var n: Node3D = l[i]
-					if is_instance_valid(n) and n.position.y > 0.03:
+					if n.position.y > 0.03:
 						n.position += Vector3(sin(t * 2.0 + i), -1.6, cos(t * 1.7 + i)) * dt
 						n.rotation += Vector3(3, 2, 4) * dt
 				await get_tree().process_frame

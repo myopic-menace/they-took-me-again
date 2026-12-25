@@ -46,7 +46,7 @@ const SITS := {
 			["hm_q_rule", "The rule, on the wall: dust it.", "\"RUNNING IS A KIND OF SHOUTING.\" You could eat off it. In SILENCE.", "The rule's dusty. That's how RULES go."],
 			["hm_dewey", "Dewey: a seed. ONE.", "\"TWO!\" One. \"TWO!\" ...Two. We're not telling her about two.", "He's eaten the list. He's eaten the bit about SEEDS."]],
 		"again": ["hm_dewey", "Dewey: calm him down. A whisper.", "Shh. Shh. Overdue. Overdue. That's it. He LIKES that word.", "He's told the whole street my shoe size."],
-		"end": [["Ms. Quill", "We were called back for a second song, Mr. Plunkett. We hadn't got one. We did the first one louder."], ["Norb", "Dewey was fine."], ["Dewey", "HE CRIED!"], ["Norb", "I did not. It was DUST."], ["Ms. Quill", "He lies. ...There's a tissue, by the lamp."]],
+		"end": [["Ms. Quill", "We were called back for a second song, Mr. Plunkett. We didn't have one. We did the first one louder."], ["Norb", "Dewey was fine."], ["Dewey", "HE CRIED!"], ["Norb", "I did not. It was DUST."], ["Ms. Quill", "He lies. ...There's a tissue, by the lamp."]],
 		"more": [[["Ms. Quill", "Somebody threw a shoe."], ["Norb", "At you?"], ["Ms. Quill", "TO me. It's my size. It was very thoughtful."]], [["Dewey", "HE GAVE ME TWO!"], ["Ms. Quill", "He's lying, of course."], ["Norb", "...Of course."], ["Ms. Quill", "Mr. Plunkett. There's a seed on your lapel."]]]},
 	"led": {"in": Vector3(11.5, 0, 32.8), "back": "Lady With A Leash", "how": "She takes things. Out of your HAND.",
 		"note": "\"HON. SHE'S HAD HER SUPPER. SHE'LL SAY SHE HASN'T. SHE TAKES THINGS, SO HOLD ON TIGHT. IF SHE'S IN A MOOD THERE'S TREATS IN THE JAR.\"",

@@ -438,7 +438,7 @@ func _fall() -> void:
 	var k := await g.play(Death.new())
 	g.norb.pose = "lie"
 	Sound.play("cheer")
-	await talk([["Sir Brenda", "I got him! I GOT somebody!"], ["King Randall", "Eleven years!"], ["Wizard Keith", "I felt that. In my own turnip." if k > 0.6 else "He sort of folded. It was very honest."], ["Goblin Phil", "You know what? That last one got me as well."], [null, "pop"], ["Kiran", "Oh, that's way better. Me too. I'm dead."], ["Norb", "...Is it all right if I get UP?"], ["Sir Brenda", "Give me your hand."]])
+	await talk([["Sir Brenda", "I got him! I GOT somebody!"], ["King Randall", "Eleven years!"], ["Wizard Keith", "I felt that. In my own turnip." if k > 0.6 else "He sort of folded. It was very honest."], ["Goblin Phil", "You know what? That last one got me too."], [null, "pop"], ["Kiran", "Oh, that's way better. Me too. I'm dead."], ["Norb", "...Is it all right if I get UP?"], ["Sir Brenda", "Give me your hand."]])
 	g.norb.pose = "stand"
 	s.done("bd_fell")
 

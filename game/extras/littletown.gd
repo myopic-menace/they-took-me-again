@@ -489,7 +489,7 @@ func _steps() -> Array:
 		"on": {"@Pete": _pete, "ry_bench": _pete},
 		"after": func() -> void:
 			box()["open"] = true
-			g.ui.toast("Kiran's van", "It's outside Circuit Barn. It goes to the Little Town, any time. It goes to the BIG one as well.", UI.AMBER)
+			g.ui.toast("Kiran's van", "It's outside Circuit Barn. It goes to the Little Town, any time. It goes to the BIG one too.", UI.AMBER)
 			await g.ui.fade(1.0, 0.7)
 			G.flags["resume_spot"] = "circuit"
 			s.come_back()},

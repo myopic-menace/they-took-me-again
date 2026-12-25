@@ -1123,8 +1123,12 @@ func _way(p: String, a: String) -> String:
 func case_id() -> String:
 	var n := Cases.next(G.follow) if G.follow != "" and cases_open() and Dreams.on == "" else {}
 	if n.is_empty() or case_wait(G.follow) != "": return ""
-	if n.has("amiss") and not g.robot and G.place == n.get("place", "pudding") and _tried(G.follow, n) < 2: return "" # he's looking for it. The arrow's back once he's been wrong twice
+	if n.has("amiss") and not g.robot and G.place == n.get("place", "pudding") and _tried(G.follow, n) < 2 and _beside(n.at): return "" # he's in the room, looking for it. The arrow's back once he's been wrong twice
 	return _way(n.get("place", "pudding"), n.at)
+
+
+## The town's one big place: from the other end of it, he still needs to be shown the way home.
+func _beside(id: String) -> bool: return g.norb != null and g.place.things.has(id) and g.norb.position.distance_to(g.place.things[id].at) < 9.0
 
 
 func _tried(k: String, s: Dictionary) -> int: return s.amiss.keys().filter(func(id: String) -> bool: return G.looked.has("amiss_%s_%s" % [k, id])).size()
