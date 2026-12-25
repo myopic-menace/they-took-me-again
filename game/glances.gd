@@ -7,12 +7,12 @@ const SCENERY := ["fj_beam", "fj_posts", "fj_lights", "lo_balloon", "lo_tache", 
 
 const LINES := {
 	# the airport
-	"ap_board": "Departures. There's a lot of them. Nobody's ever told me what an ARRIVAL looks like here.",
+	"ap_board": "Departures. There's a lot of them. The arrivals board's just got a drawing of the DOOR.",
 	"ap_bush": "It's a hedge. It's a hedge with a SHAPE in it. I'm not ready to talk about the shape.",
 	"ap_engines": "They're off. They're still warm. That's what I'd be, too, if I were hiding something.",
 	"ap_heads": "Heads. They're looking over my shoulder. I'm not turning around.",
 	"ap_sign": "It's a big sign for a small word.",
-	"ap_sweep": "Somebody swept that up and LEFT it. That's not cleaning. That's FILING.",
+	"ap_sweep": "Somebody swept that up and LEFT it. I'd like to know what they're saving it FOR.",
 	# the museum
 	"fj_cow": "She's in position. I don't talk to her on the job.",
 	"fj_d6x": "\"PLEASE DO NOT TOUCH.\" There's nothing here TO touch. That's how they get you.",
@@ -34,7 +34,7 @@ const LINES := {
 	# the dryer town, the plant and the coffee
 	"lt_deborah": "She's working. She's got pins in her mouth, and I don't know how many MOUTHS.",
 	"lt_monster": "He's under the bed. He's where he belongs. So few of us ARE.",
-	"gt_drift": "Crumbs. A drift of them. I'm not crying. It's PANKO.",
+	"gt_drift": "Crumbs. A drift of them. It's PANKO. It's what's left when a legend moves on.",
 	"gt_drift3": "He's made of bread. He's not in a hurry. I respect both of those.",
 	"gt_form": "It's nine pages. I initialed the part about my SOUL.",
 	"gt_hen": "She's typing. She's only got the one key. She's getting a lot out of it.",

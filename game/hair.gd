@@ -276,7 +276,7 @@ func _letter() -> void:
 	g.face(g.norb, c)
 	await say("Captain Marcel", "It blew off in a storm. We kept meaning to put it back. Then people started turning up with SUITCASES.")
 	await say("Norb", "And you didn't TELL them?")
-	await say("Captain Marcel", "We gave them a wash and a magazine. They seemed so happy to sit down. Nobody's ever asked for their money back.")
+	await say("Captain Marcel", "We gave them a wash and a magazine. They seemed so happy to sit down. One of them tipped. In a coin we can't lift.")
 	await say("Norb", "The ENGINES.")
 	await say("Captain Marcel", "Dryers.")
 	await say("Norb", "The HEADS.")

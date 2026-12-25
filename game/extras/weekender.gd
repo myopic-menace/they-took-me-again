@@ -233,7 +233,7 @@ func compete(cup: int) -> void:
 			people(g.place)
 		if cup + 1 == CUPS.size():
 			if "wk_stack" not in G.owned and not Loot.words("wk_stack").is_empty(): s._new_hat("wk_stack")
-			await talk([[them[0][0], "We all put one in."], ["Norb", "It's a HAT. It's got a hat on. That hat's got a hat ON."], ["Norb", "..."], ["Norb", "I'm not crying. It's heavy."]])
+			await talk([[them[0][0], "We all put one in."], ["Norb", "It's a HAT. It's got a hat on. That hat's got a hat ON."], ["Norb", "..."], ["Norb", "It'll never fit on the shelf. I'll move the SHELF."]])
 		else: g.ui.toast("Cups: %d of %d" % [cup + 1, CUPS.size()], "Next: %s." % CUPS[cup + 1][0], UI.AMBER)
 	else: await talk([["Kiran", "You've already got that one, man."], ["Norb", "I've got it TWICE."]])
 	G.save()

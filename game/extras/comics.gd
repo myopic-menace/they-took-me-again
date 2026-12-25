@@ -62,7 +62,7 @@ const STORY := {
 		["Meatloaf Protocol", "They've sent a General. He's very clean. He wants to know who's in charge.", "She gives him a plate. He has three helpings. He tells her about his mother.", "He goes home with a tub of it. He tells them the Moon's CLOSED."],
 		["Earthrise", "Everybody's asleep. She's got one cup of tea, and the whole Earth in the window.", "Terrence comes and sits by her. He's got four of the hands around a mug.", "\"I left the oven on,\" she says. \"Down there. In 1969.\" They both look at it for a while. THE END."]],
 	"duck": [
-		["Objection", "\"Quack,\" says Law Duck. The court goes silent. Nobody's ever put it like THAT.", "\"Could the counselor rephrase?\" says the judge. Law Duck looks at her sideways. It's the only way he can.", "\"...Sustained,\" says the judge. The jury's in tears."],
+		["Objection", "\"Quack,\" says Law Duck. The court goes silent. The bailiff takes his hat off.", "\"Could the counselor rephrase?\" says the judge. Law Duck looks at her sideways. It's the only way he can.", "\"...Sustained,\" says the judge. The jury's in tears."],
 		["Bread, And Other Bribes", "Somebody's thrown bread at him. In COURT. Eleven slices. It's a white loaf.", "He knows it's bad for him. He knows it's from the mob. He LOOKS at it.", "He eats the evidence. The case collapses. He was working for the other side."],
 		["Swan Lake City", "The new prosecutor's a swan. She's got a neck like a question.", "She tells the court that he was once a swan himself. An ugly one. It's a different DUCK. It's a different STORY.", "He says nothing. He's got water on his back. It rolls off."],
 		["The People Vs. The Pond", "They want to fill it in. They want to put up a mattress shop.", "He calls the pond to the stand. They bring it in, in buckets. It takes all morning.", "\"Still waters,\" says the judge, very quietly, and she puts down her gavel."],
@@ -93,7 +93,7 @@ const STORY := {
 		["Ten Till Six", "He took an oath to guard the gate. It's a gas station. It's got a gate. It's for the PROPANE.", "\"Halt,\" he tells a man in pajamas. \"State thy purpose.\" \"Milk,\" says the man.", "\"Then PASS,\" says the knight. It's $3.19. He bows to every single one of them."],
 		["The Dragon On Pump Four", "It's enormous. It's breathing fire. It's parked across TWO bays.", "\"No smoking by the pumps,\" says the knight, and he points at the sign with his lance.", "The dragon's ever so sorry. It's been a long drive. It buys a little paper tree for the mirror."],
 		["The Coffee", "It's been on since the reign of the last king. It doesn't pour any more. It has to be CUT.", "He drinks it. All of it. A quest's a quest.", "He sees through time. He sees the start of the world. He restocks the gum."],
-		["The Black Knight", "He works at the gas station across the road. It's a penny cheaper.", "They meet at dawn, on the yellow line. They've both got name tags.", "\"Our restroom's CLEAN,\" says the Black Knight. Nobody's ever been hit so hard."],
+		["The Black Knight", "He works at the gas station across the road. It's a penny cheaper.", "They meet at dawn, on the yellow line. They've both got name tags.", "\"Our restroom's CLEAN,\" says the Black Knight. The whole restaurant puts its fork down."],
 		["Ye Olde Break Room", "It's one chair and a microwave. Somebody's eaten the king's burrito.", "\"It had my NAME on it,\" says the king. It's a small kingdom. He does Tuesdays.", "The knight confesses. They give him a mop. It's the heaviest sword he's ever held."],
 		["Dawn", "Six o'clock. The day manager's here. Her name's Dawn. He's never seen her in the LIGHT.", "\"Quiet night?\" she says. There's a dragon asleep by the air pump. \"Verily,\" he says.", "She's brought two coffees. They're from across the road. He takes off his helmet, and he drinks it ANYWAY. THE END."]],
 	"shush": [
@@ -380,7 +380,7 @@ static func _read(s: Story) -> void:
 		await g.play(Reader.new({"id": pick}))
 		G.nerve = minf(1.0, G.nerve + 0.15)
 		if first: Traits.learn("sit", 1.0)
-		if first and pick.ends_with("6"): g.bark(Fresh.of(["I'm not crying. It's the INK.", "And that's IT? That's how it ENDS? ...It's perfect. I'm FURIOUS.", "I need to go and stand somewhere."]))
+		if first and pick.ends_with("6"): g.bark(Fresh.of(["I've closed it. I've opened it again. It ends the SAME.", "And that's IT? That's how it ENDS? ...It's perfect. I'm FURIOUS.", "I need to go and stand somewhere."]))
 		if g.robot: return
 
 
@@ -839,7 +839,7 @@ class Rack extends Mini:
 		"deaf": ["I've gone deaf. It's the full price, until the rack changes.", "The clown's gone HOME, sweetheart! Full price, till the rack changes!"],
 		"near": ["Close. I felt something.", "Ooh! WARM! My ears are tingling!"],
 		"far": ["No. But I've heard worse.", "Cold, but I like your NERVE!"],
-		"no": ["That's not a price. That's a cry for HELP.", "HA! Ladies and gentlemen, he's a COMEDIAN!"],
+		"no": ["Somebody typed that number in, and nobody stopped them.", "HA! Ladies and gentlemen, he's a COMEDIAN!"],
 		"last": ["That's three. I'm deaf now.", "Three goes! That's the show! No more!"],
 		"deal": ["Hm. All right. $%d. Don't tell the others.", "$%d! SOLD! To the man in the enormous coat!"]}
 

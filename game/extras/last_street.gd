@@ -432,7 +432,7 @@ static func _dig(s: Story, id: String) -> void:
 	_redig(g.place, q, 1)
 	g.stage.shake = 0.3
 	Sound.play("thud")
-	await g.talk([["Norb", "Sand. Sand. More sand. A crab. It's a PLASTIC crab. Sand."], ["Norb", "CLUNK."], ["Norb", "It's a trunk. It's the size of a CAR. \"HAT, LIGHTHOUSE, ONE. DO NOT BEND.\""], ["Norb", "It's a trilby. It's nine feet ACROSS. It's got a silk band. It's got a little FEATHER."], ["Norb", "I'm not crying. It's sea AIR."]])
+	await g.talk([["Norb", "Sand. Sand. More sand. A crab. It's a PLASTIC crab. Sand."], ["Norb", "CLUNK."], ["Norb", "It's a trunk. It's the size of a CAR. \"HAT, LIGHTHOUSE, ONE. DO NOT BEND.\""], ["Norb", "It's a trilby. It's nine feet ACROSS. It's got a silk band. It's got a little FEATHER."], ["Norb", "It's been in there forty years. Somebody kept it out of the DAMP."]])
 	G.save()
 
 

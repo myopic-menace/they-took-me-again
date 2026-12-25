@@ -68,7 +68,7 @@ const CRIMES := [
 		"I came in for a pickle. I saw the state of the shelves. I don't remember much after that."],
 	["mower", "One Stripe", "Somebody mowed one stripe through every lawn on the street. Just the one. It's very straight.",
 		["mower", "This is it. This is the weapon. It's got everybody's grass in it. It's been in every YARD."], ["gnome0", "And it stops here. Right at the gnomes. It goes around them. In a little loop."],
-		"I wanted to see if I could go the whole way in one line. I could. I've never been so happy."],
+		"I wanted to see if I could go the whole way in one line. I could. I turned around at the end, and I looked at it, and I had nobody to TELL."],
 	["cans", "The Trash Got A Compliment", "Folks are finding notes in their trash. \"NICE BOXES.\" \"GOOD CHOICE OF SOUP.\" It's unsettling.",
 		["normbin", "I've got one. \"THAT'S A LOT OF TENDERS. YOU KEEP GOING.\" ...I'm going to frame it."], ["cooler", "There's a pad behind the cooler at the gas station. Same paper. The top one says \"BE NICE TO WANDA'S COFFEE GROUNDS\"."],
 		"Nobody ever says anything nice to anybody's trash. You do your best with it, all week, and then it's just GONE."],

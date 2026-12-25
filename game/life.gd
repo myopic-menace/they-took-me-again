@@ -40,7 +40,7 @@ const TALKS := {
 	"Lady With A Leash": [
 		[["Lady With A Leash", "Don't mind Duchess. She's friendly."], ["Norb", "There's no dog."], ["Lady With A Leash", "Not with THAT attitude."]],
 		[["Norb", "Ma'am. Where's the dog?"], ["Lady With A Leash", "She's cloaked, hon."], ["Norb", "...Finally. Somebody who'll SAY it."]],
-		[["Norb", "What kind of dog is she?"], ["Lady With A Leash", "Half poodle."], ["Norb", "What's the other half?"], ["Lady With A Leash", "Nobody's ever seen it."]],
+		[["Norb", "What kind of dog is she?"], ["Lady With A Leash", "Half poodle."], ["Norb", "What's the other half?"], ["Lady With A Leash", "We're waiting for her to bring it up."]],
 		[["Norb", "Can I pet her?"], ["Lady With A Leash", "Hon. You ARE petting her."], ["Norb", "...She's so SOFT."]],
 		[["Lady With A Leash", "She likes you. She doesn't like anybody. She bit the mime."]]],
 	"Paperboy": [
@@ -50,7 +50,7 @@ const TALKS := {
 		[["Norb", "What's the headline?"], ["Paperboy", "\"NOTHING HAPPENS.\""], ["Norb", "That's the same as YESTERDAY."], ["Paperboy", "It's been a slow century."]],
 		[["Paperboy", "They've made me REGIONAL paperboy."], ["Norb", "What's that mean?"], ["Paperboy", "Same bike. More hills."], ["Norb", "You haven't got a bike."], ["Paperboy", "That's year forty."]]],
 	"Some Kid": [
-		[["Some Kid", "Why have you got a hat?"], ["Norb", "To keep my thoughts in."], ["Some Kid", "Why?"], ["Norb", "They're CLASSIFIED."], ["Some Kid", "Why?"], ["Norb", "...Nobody's ever gotten this FAR."]],
+		[["Some Kid", "Why have you got a hat?"], ["Norb", "To keep my thoughts in."], ["Some Kid", "Why?"], ["Norb", "They're CLASSIFIED."], ["Some Kid", "Why?"], ["Norb", "...You're very GOOD at this. Who do you work for?"]],
 		[["Some Kid", "Are you a wizard?"], ["Norb", "I'm an investigator."], ["Some Kid", "My mom says you're a cautionary tale."], ["Norb", "Is that higher, or lower?"]],
 		[["Some Kid", "Why's the sky blue?"], ["Norb", "Paint."], ["Some Kid", "Who painted it?"], ["Norb", "That's the right question, kid. That's the ONLY question."]],
 		[["Some Kid", "There's a noise in our basement."], ["Norb", "What KIND of noise?"], ["Some Kid", "It goes \"drip\"."], ["Norb", "Write that down. Write EVERYTHING down."]],

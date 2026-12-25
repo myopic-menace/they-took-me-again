@@ -111,7 +111,7 @@ func steps() -> Array:
 					return
 				await talk([["Ride Vleem", "The Commute! It's our fastest ride! It doesn't move!"], ["Norb", "It's a traffic jam."], ["Ride Vleem", "Forty minutes! People come out WEEPING! When the light goes green, you honk at the one in front. That's all there is!"], ["Norb", "...That's all there IS."]])
 				var k := await g.play(Commute.new())
-				await talk([["Ride Vleem", "You honked like you MEANT it!"] if k > 0.6 else ["Ride Vleem", "You let somebody IN! Nobody's ever let somebody in!"], ["Norb", "I don't even know who I was ANGRY at."], ["Ride Vleem", "That's in the brochure!"]])
+				await talk([["Ride Vleem", "You honked like you MEANT it!"] if k > 0.6 else ["Ride Vleem", "You let somebody IN! There's a button for that! It had DUST on it!"], ["Norb", "I don't even know who I was ANGRY at."], ["Ride Vleem", "That's in the brochure!"]])
 				s.done("oh_r_commute"),
 			"@Line Vleem": func() -> void:
 				if G.did("oh_r_dmv"):

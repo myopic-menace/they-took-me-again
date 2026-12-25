@@ -76,7 +76,7 @@ const NEIGHBORS := {
 		["I had a trucker cry over my mashed potatoes. Big fella.", ">Were they bad?", "They were his mother's, hon. I got the recipe from her."],
 		["#night", "It's all pie and secrets after nine."],
 		["#rain", "Rain's good for coffee. Everybody sits down like they've come home from sea."],
-		["I dropped a whole tray at lunch.", ">What happened?", "People clapped. I've never been so mad in my life. I took a bow."],
+		["I dropped a whole tray at lunch.", ">What happened?", "People clapped. I was furious. I took a bow. I took two."],
 		["Fella asked what's fresh. I said, \"You are.\" He left four dollars."],
 		["#busy", "On the house, sugar.", ">What IS it?", "It's a pickle. Don't make it a whole thing."],
 		["The bell over that door's older than I am. It only knows the one joke."],
@@ -212,7 +212,7 @@ const NEIGHBORS := {
 		["#rain", "We stay open in the rain. Hole three gets better. It's a lake now. It always WANTED to be."],
 		["I've got four hundred balls and nineteen clubs. Do the math. Something's going on with the clubs."]],
 	"Bird Man": [
-		["They all took off at once this morning. That's not birds. That's a SHIFT CHANGE."],
+		["They all took off at once this morning. They left ONE. He's on the desk."],
 		["I put out a bird bath. Not one of them used soap."],
 		["Why do they sit on the wires? Think about it. You don't see me sitting on the TOASTER.", ">...I need to write that DOWN."],
 		["An owl looked at me last night. All the way around. Twice."]],

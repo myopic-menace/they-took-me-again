@@ -284,7 +284,7 @@ func steps() -> Array:
 			_stood(Vector3(33.5, 0, 13.3), 0.0)
 			await _open(Vector3(33.8, 0, 14.4), 8.5)
 			await say("Plorb", "Experiment Six. Manners. Two of you would like to go through one door.")
-			await say("Norb", "That's not an experiment. That's CHURCH.")
+			await say("Norb", "I might need to bring a cushion.")
 			await say("Guard", "I have been practicing, sir. I have a wife. She will not walk down a hall with me now.")
 			await say("Plorb", "Begin.")
 			await say("Norb", "After you.")
@@ -393,7 +393,7 @@ func steps() -> Array:
 			await say("Vleem", "I really couldn't. ...Is there a lid?")
 			await say("Norb", "Oh, that's BEAUTIFUL. Now, the doorway. This is where most people DIE.")
 			await pick(["Go through it", "Stand in it, for forty minutes", "Wave"],
-				[["Norb", "Go THROUGH it? Nobody's ever just gone THROUGH it!"], ["Norb", "One foot in, one foot out. You're letting the heat out, and nobody's allowed to SAY so."], ["Norb", "The wave's for the CAR! You'll use it all UP!"]], 1)
+				[["Norb", "You can go THROUGH it? I thought it was a place you STOOD!"], ["Norb", "One foot in, one foot out. You're letting the heat out, and nobody's allowed to SAY so."], ["Norb", "The wave's for the CAR! You'll use it all UP!"]], 1)
 			await say("Vleem 2", "So. How is your knee?")
 			await say("Norb", "Which one?")
 			await say("Vleem 2", "Start with the left.")
