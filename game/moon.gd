@@ -137,7 +137,7 @@ func steps() -> Array:
 			await say("Norb", "You're a PERSON.")
 			await say("Kevin", "Used to be. Now I'm in customer service.")
 			var i := await g.ask(["\"How long have you BEEN here?\"", "\"Is any of this REAL?\"", "\"Yes. I would like a tiny moon.\""])
-			await say("Kevin", ["Since 1972. I was the spare. There's always a spare. I went to the restroom, and they left.", "The landing was real. The MOON'S a bit of a cheat. Front half's plywood.", "Nine dollars. Everybody says yes. Nobody's ever got nine dollars."][i])
+			await say("Kevin", ["Since 1972. I was the spare. There's always a spare. I went to the restroom, and they left.", "The landing was real. The MOON'S a bit of a cheat. Front half's plywood.", "Nine dollars. Everybody says yes. Then they pat their pockets. It's a spacesuit. There's no POCKETS."][i])
 			await say("Norb", "They LEFT you here?")
 			await say("Kevin", "They had a parade to get to.")
 			await say("Norb", "Kevin, I need gas. I've got to save a town by sunrise.")

@@ -37,7 +37,7 @@ func toured() -> int:
 
 func _trucks() -> void:
 	if g.place.things.has("tv_truck"): return
-	g.place.put("tv_truck", 97.0, 39.4, 90, {}, Places.u("tv_truck", "The truck", "\"WHAT ARE THEY HIDING? WITH REX VERITY.\" His face is nine feet tall. I've never been so close to his PORES."))
+	g.place.put("tv_truck", 97.0, 39.4, 90, {}, Places.u("tv_truck", "The truck", "\"WHAT ARE THEY HIDING? WITH REX VERITY.\" His face is nine feet tall. One of his eyebrows is wider than my BED."))
 	g.place._mark_paths()
 
 
@@ -491,7 +491,7 @@ func _faced() -> void:
 		await talk([[REX, "Have a poke about, son. The props are in the red one."]])
 		return
 	await talk([["Norb", "The foot in episode nine. It's RUBBER."], [REX, "That's a good foot. That foot got us a second season."], ["Norb", "And the drawer. There's nothing IN it."], [REX, "..."], [REX, "It's a nice drawer, though."],
-		["Norb", "Fourteen seasons. You never found ANYTHING?"], [REX, "I found a man in Utah who'd seen a light. I drove eleven hours. It was a light."], [REX, "So you lower your voice, and you say \"what if\". Nobody can arrest you for a \"what if\"."],
+		["Norb", "Fourteen seasons. You never found ANYTHING?"], [REX, "I found a man in Utah who'd seen a light. I drove fourteen hours. It was a light."], [REX, "So you lower your voice, and you say \"what if\". Nobody can arrest you for a \"what if\"."],
 		["Norb", "I had a BANNER. I was in the FAN CLUB. I was the SECRETARY."], [REX, "There was a fan club?"], ["Norb", "...There were two of us. The other one was the cat."], [PAM, "Places, please! Five minutes!"], [REX, "It's only TELEVISION, son. Go and sit in the chair."]])
 	s.done("tv_faced")
 

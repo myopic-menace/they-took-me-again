@@ -188,6 +188,11 @@ func _open_at(which: String) -> bool:
 	return which in ["pudding", "basement", "farm", "east", "home", "zib", "moon", "mall", "hill", "lake", "under", "fair", "school"] or Extras.table("PLACES").get(which, {}).get("cases", false)
 
 
+## Somewhere there's no way out of, once what he was there for is over: a mission's own place. An older save may be standing in one.
+func _shut_in(which: String) -> bool:
+	return which in ["", "dream"] or not _open_at(which) and steps.any(func(s: Dictionary) -> bool: return s.get("aside", false) and s.get("place", "") == which)
+
+
 func _enter(fresh := false) -> void:
 	_busy_enter = true
 	g._quiet = 0.0
@@ -200,7 +205,7 @@ func _enter(fresh := false) -> void:
 		now = now.duplicate()
 		for k: String in ["title", "spot", "run", "hour"]:
 			now.erase(k)
-		now.place = G.place if fresh and G.place not in ["", "dream"] else "basement"
+		now.place = G.place if fresh and not _shut_in(G.place) else "basement"
 		if G.hero != "Norb": # back from being somebody else
 			now.spot = "room" if now.place == "basement" else "kitchen"
 		elif not fresh and g.place and g.place.key != now.place: # back from the mayor's office
@@ -220,6 +225,7 @@ func _enter(fresh := false) -> void:
 		now.place = home
 		now.spot = str(G.flags.get("resume_spot", "gulp")) if home == "pudding" else _door_of(home)
 		G.flags.erase("resume_spot")
+		G.place = home # and that's what's saved: quitting on the way would leave him in there
 	if fresh: _where_he_was()
 	G.hero = now.get("hero", "Norb")
 	var s := now
@@ -788,6 +794,9 @@ func _case(k: String) -> void:
 		await Tips.finish(self)
 		return
 	await _case_talk(c.talk)
+	if c.has("doubt"): # one last thing to work out, before he says it
+		await g.play(Chores.play(c.doubt.mini))
+		await _case_talk(c.doubt.then)
 	g.lock()
 	var by := (c.at as String).substr(1) if (c.at as String).begins_with("@") else "Norb"
 	var first := true
@@ -819,6 +828,9 @@ func _case(k: String) -> void:
 	g.stage.shake = 0.35
 	g.loose()
 	await _case_talk(c.after)
+	if c.has("encore"): # and he's right, and it isn't over
+		await g.play(Chores.play(c.encore.mini))
+		await _case_talk(c.encore.then)
 	G.cases[k] = -1
 	Plus.shut(k, first)
 	if G.follow == k: G.follow = Pace.after(k)
@@ -826,6 +838,7 @@ func _case(k: String) -> void:
 	G.flags["case_" + k] = true
 	G.looked.erase("either_" + k)
 	await Standing.close(self, c, first)
+	await Np.think(self)
 	Pace.look_round(self)
 	if Track.now() == "" and Track.choice(): g.ui.toast("Nothing's being tracked", "%s: pick the next one, in The Files." % Controls.key("board"), UI.GREEN)
 	if _enough(): await _to_the_board()
@@ -1463,15 +1476,15 @@ const CHATS := {
 	"Ms. Quill": [["Shh.", "The pencils go out eight inches long. They come back eight inches long."], ["Shh. Is it overdue, or are you?", "You've had \"They Walk Among Us\" out six times. It's about hedges."], ["UFOs are in Fiction. Fiction is in the basement. We don't have a basement.", "It's thirty one decibels in here. You make it thirty four. I'd like those three back."], ["Your mother's library card is older than the library.", "I lock up at six. At one minute past six, I whistle. Nobody's ever heard it."], [""], ["If the planet's canceled, are fines canceled? Asking for the budget.", "A gentleman from the ship asked for a map. I gave him Nebraska. It'll buy us an hour."], ["We've moved UFOs to Nonfiction. It took three of us and a cart.", "You brought one back on time. I've kept the slip. I showed my sister.", "One of them took out eleven books, and brought back twelve. We've had to get a shelf."]],
 	"Kiran": [["No, I can't get you a \"government grade\" anything.", "That's the display model. You've been displaying it for an hour and ten minutes."], ["You've bought forty blank tapes and brought back forty blank tapes.", "You found a signal from the stars? Okay. Do you need a bag?", "Your loyalty card's full. It gets you a battery. Please come and get the battery."], ["Something up there keeps ordering batteries. Prepaid. I don't ask.", "I sold one cable today. He brought it back. I've had a whole day of that cable."], ["Thursday? Steve buys every lamp on Thursday.", "I can tell it's you by the sandals. You go flip, flop, \"well, actually\"."], [""], ["I closed early. There's a mothership. That's in my contract, actually.", "We do price match. Somebody up there's giving the whole town away for nothing."], ["Tourists. From SPACE. They bought every blank tape I had.", "One of them asked if I was the King of Batteries. It was four in the afternoon. Nobody was here. I said yes.", "The saucer was under warranty. I looked it up. You missed it by eleven days."]],
 	"Wanda": [["Sit anywhere, hon. Not there.", "They're poisoning the sky? That's a shame. Fries or slaw?", "That's your stool, hon. The one with the wobble. It didn't come with a wobble."], ["Thirty nine pies. I baked forty. I'm not mad. I'm counting.", "That pie had eight slices at eleven fifteen. It's got seven. I know where you were at eleven fifteen."], ["Gus says the cows came back taller.", "Soup of the day's been tomato since 1996. I still write it up every morning. People like to hope."], ["Your mom's a regular. Orders two coffees. Drinks one. Other one's gone anyway.", "Quiet, Thursdays. Everybody's bowling. I get all the napkin holders facing the same way, and then I look at them."], [""], ["On the house, sugar. If there's a house tomorrow.", "If that thing lands on us, the kitchen still closes at nine."], ["Got a booth for tentacles now. It's just a bigger booth.", "Fella from the ship sent his eggs back. Said they were looking at him. So I turned them over.", "You left a tip. Sixty two cents, all in a line. I've wiped around it."]],
-	"Dot": [["Pump four's haunted. Pump four doesn't exist.", "Restroom key's on the hubcap. I need the hubcap back."], ["Someone bought all the corn nuggets and paid in buttons.", "Fella put in four cents of gas. Took him ten minutes. He tipped."], ["A cow came in. Tried to use the phone.", "That hot dog's been around eleven thousand times. You get fond."], ["Barb bought eight pounds of beef and a \"get well soon\" balloon that says \"GET WELL SOON, PLANET\".", "I sold one lottery ticket today. He scratched it, and he put it back."], [""], ["We're out of everything. People panicked and bought blue.", "Somebody in the ship asked me for directions. I said, \"Down.\""], ["Vleem fella came in. Paid in buttons. EXACT change.", "The hot dog sold. I had to go out back for a minute.", "Saucer pulled in. Took regular. I said, \"You sure?\" He said no."]],
+	"Dot": [["Pump four's haunted. That's a nickel a gallon extra. Pump four doesn't exist.", "Restroom key's on the hubcap. Hubcap's a five dollar deposit. I've had one offer."], ["Someone bought all the corn nuggets and paid in buttons. I gave him change in smaller buttons.", "Fella put in four cents of gas. Took him ten minutes. He tipped."], ["A cow came in. Tried to use the phone. I said, \"That's a dime.\" She had one.", "That hot dog's a dollar. It was a dollar in March, when it was younger."], ["Barb bought eight pounds of beef and a \"get well soon\" balloon that says \"GET WELL SOON, PLANET\".", "I sold one lottery ticket today. He scratched it, and he put it back."], [""], ["We're out of everything. People panicked and bought blue.", "Somebody in the ship asked me for directions. I said, \"Down.\""], ["Vleem fella came in. Paid in buttons. EXACT change.", "The hot dog sold. I had to go out back for a minute.", "Saucer pulled in. Took regular. I said, \"You sure?\" He said no."]],
 	"Brad": [["What's up, Debunkers! Oh. It's you.", "This is my good side. I debunked the other one."], ["Zzz... it was a weather balloon... zzz"], ["I debunked cows once. Whole species.", "Forty one thousand followers. I know two of their names. One's my mom."], ["I don't believe in Thursdays.", "I slept with a light off last night. Just the one. The closet."], [""], ["It's a hologram. It's a hologram. It's a hologram. Hold me.", "I counted the lights on it. Twelve. Birds don't have twelve."], ["New channel. \"Brad Believes\". Nine subscribers. They're all so NICE.", "I said \"I don't know\", on camera. Then eleven seconds of nothing. It's my best one.", "I used to start with \"what's up, Debunkers\". Now I just say \"hi\". It's TERRIFYING."]],
 	"Gus": [["Howdy.", "Yep."], ["Howdy.", "Tuesday."], ["They're good folks, up there. Bad with cows, but they try.", "Last time they gave me a robe.", "Fella asked if I was scared. I said, \"Of what?\" He had to go and check."], ["Fluffy robe. Three sleeves.", "Robe's in the wash."], [""], ["Told you. Five stars.", "They'll want parking. I mowed the north field."], ["Forty six cows, and one that writes.", "She writes Sundays. It's mostly about the grass.", "Howdy. ...That's all. I just like how you jump."]],
 	"Mr. Underhill": [["Shh."], ["Thirteen steps to your refrigerator. Eleven back. You RUN back."], ["Is that you? Stand still. Now I can hear you STANDING.", "I moved here for the quiet. I'd like that noted."], ["You were gone all night, Wednesday. I slept. I felt GUILTY about it.", "At a quarter past three, you turned over. At twenty past, you turned back. I was with you both times."], ["Your mother's lovely. She lowers me a casserole. On a rope."], [""], ["The rug's marvelous. Now I can only hear you THINK.", "It's gone very quiet up there. Are you all right? ...I hate that I asked.", "I knocked on my ceiling last night. Three times. You didn't complain. I was a little hurt."]],
 	"Marjorie": [["Wipe your feet."], ["You're eleven minutes early to be unwelcome."], ["You're standing on my lawn. In YOUR shoes.", "Did you fill in a form? There's a form for asking.", "Your hedge hangs down two inches on our side. Hedges aren't supposed to hang DOWN."], ["That's four dollars for loitering. And four for the hat.", "We've measured your footsteps. They're a size twelve. The bylaws allow a nine."], ["The carrot's grown. We've given it a SEAT on the committee."], [""], ["Mrs. Hendershot sent down a pie. We've had a meeting about it.", "Your moss is looking very tidy, Plunkett. I've framed it.", "The motion to like you was carried, four to three. I'm not allowed to say which way I went. ...Four."]],
 	"Duke": [["Mind the wet."], ["Low tide's at four. High tide's when the game ends."], ["Linda says hi. That's what that noise was.", "You flush like a man in a hurry, son. I can always tell when it's you."], ["Whoever's flushing GRASS up there, tell 'em to quit. Linda thinks it's a salad.", "I've got a mop for every day of the week. Wednesday's is the good one."], ["Forty years down here. You know what I've learned? Nobody flushes what it SAYS they can flush."], [""], ["She's up for a raise. She wants it in chicken.", "Linda's met somebody. He's a log. I haven't said anything."]],
-	"Doris": [["Take a number."], ["Lost and found's the same drawer, hon. Depends which side of the desk you're on."], ["You've got your hat on, hon? Good. We've already got nine of those.", "Two hundred and twelve umbrellas. No owners. And it NEVER rains down here. So how'd they lose them?"], ["Somebody turned in a cow tag. Number 47. It hums."], ["If you see a man called Walt, tell him his umbrella's ready. It's been ready since '94.", "Lost something? Everybody has."], [""], ["I dusted your box this morning, hon.", "You know what nobody's ever come back for? Keys. They just change the LOCK.", "A man came in for his temper. I'd just that minute given it to somebody else."]],
+	"Doris": [["Take a number."], ["Lost and found's the same drawer, hon. Depends which side of the desk you're on."], ["Is that your hat? Is it? Because I've got nine of those, and every one of them was somebody's hat, wasn't it?", "Two hundred and twelve umbrellas, and it NEVER rains down here. So how would you lose one, hon? Where were you standing?"], ["Did you hand in a cow tag? Number 47? And was it humming when you found it, or has that just started?"], ["Do you know a man called Walt? Would you tell him his umbrella's ready? Would you tell him it's been ready since '94?", "Lost something? Do you know what it was? Are you sure?"], [""], ["Would you like to see your box, hon? Shall I leave you two alone?", "Do you know what nobody's come back for, in all my years? Keys. Isn't it easier just to change the lock?", "A man came in for his temper. Do you know I'd only that minute given it to somebody else?"]],
 	"Clarence": [["The next train is on time, sir."], ["Good evening, sir. It's morning, but it's a long platform."], ["Mind the gap, sir. It's mostly gap.", "Maple Street to Maple Street, sir. All stations."], ["We were nearly late in 1983. I don't like to talk about it.", "The metro has one rule, sir. It's been painted over, so I enforce all of them."], ["Tickets, please. ...Take your time, sir. I've got all of it."], [""], ["The end of the street, sir? Your usual seat?", "Two passengers this year, sir. I've put on a second carriage. In my HEART.", "The journey is eleven seconds, sir. I do recommend the window."]],
-	"Ranger Peg": [["There's no monster. It's behind you. There's no monster."], [""], [""], ["Pip's my niece. She got the falls. I got the lake. We don't talk about who won.", "There's four signs on that trail that say \"NOTHING HERE\". That's how folks found it."], ["Canoes are out. They've all got a hole in. Same height. I've got a THEORY.", "You can swim. I just wouldn't."], [""], ["Gift shop's doing great. We sell a T shirt. \"I SAW NOTHING AT LAKE DISAPPOINTMENT\".", "She came up at dawn. I gave her a wave.", "I count the ducks at six. There's one extra. I say good evening to him, and I write down the right number."]],
+	"Ranger Peg": [["There's no monster. It's behind you. There's no monster."], [""], [""], ["Pip's my niece. She got the falls. I got the lake. I'm not upset. Did she say I was upset?", "There's four signs on that trail that say \"NOTHING HERE\". I'd never have thought to look, only somebody put up signs. Me."], ["Canoes are out. It's just wear. They've all worn through at the same height. In a row. Smiling.", "You can swim. Nobody's stopping you. Not with anything."], [""], ["Gift shop's doing great. We sell a T shirt. \"I SAW NOTHING AT LAKE DISAPPOINTMENT\". I've got eleven.", "She came up at dawn. The SUN. The sun came up.", "I count the ducks at six. There's the right number. Don't you count them."]],
 	"The Grand Brim": [["Shh. We're sitting."], [""], [""], [""], ["The Brim sees all. The Brim says nothing. The Brim's got a bad back.", "Speak, brother. Briefly."], [""], ["You're a member by MAIL, son. Go home and write to us.", "Tell Ida I said hello. No, don't. I'm dead.", "We voted on a new chair. It reclines. There was weeping."]],
 	"Brother Len": [["Shh."], [""], [""], [""], ["Two hours. Not one word. It's better than Florida.", "...He's talking. Gerald, he's TALKING."], [""], ["I haven't had a conversation since 1998. This one's fine.", "I brought a folding chair with a cup holder. They want to make me treasurer."]],
 	"Brother Gerald": [["Shh."], [""], [""], [""], ["Nice hat. That's all. That's all I'm going to say.", "I told her I'm a wizard now. She said, \"Take a sweater.\"", "I've counted the trees. There's one I like."], [""], ["I sell carpet. But out here? Out here, I'm still tired."]],
@@ -1492,17 +1505,17 @@ const CHATS := {
 	"Zib": [[""], [""], [""], [""], ["Is it true you sleep every single night? Show off.", "This chair's eleven clicks back. Mom sat in it once. She did SIX. I had to start again."], ["If this goes badly, you can have my Regional Manager.", "I practiced being brave, in the mirror. It was close. I think I lost."], ["I went OUTSIDE today. On PURPOSE. It was awful. I'm going again tomorrow.", "The lady at the store said \"have a nice day\". So I did. And then I went back and TOLD her."]],
 	"The Mattress King": [["The sale is still on, sir. It can't stop. We've tried.", "This one's called The Senator. You lie in it, and then it lies in you.", "Forty percent off, sir. It was forty percent off in my father's day. Nobody's ever met the other price."]],
 	"The Mattress Queen": [["He wears that crown at HOME, you know.", "He's got six hundred and eleven springs in his best one. I've got six hundred and twelve. I've never mentioned it. I just hum."]],
-	"Desmond": [["Checking in, checking out, or just checking?", "We've got forty rooms. We don't. We've got two.", "Checkout's at eleven. Nobody's told me what happens at eleven. I just say it, and they go."]],
-	"Ranger Pip": [["Please don't feed the falls.", "It used to be five feet. We don't talk about the fifth foot.", "That's the quiet end. It goes \"drip\". I've written to somebody."]],
-	"Carl": [["Windmill's on hole four's side. It takes sides.", "No refunds. No regrets.", "Hole four's a par three. The course record's nineteen. You're looking at him."]],
+	"Desmond": [["Checking in, checking out, or just checking?", "We've got forty rooms, sir. Two. The brochure's from before we counted.", "Checkout's at eleven. Noon. Tuesday. When you hear me sigh."]],
+	"Ranger Pip": [["Welcome to the FALLS! You can stand right UP to her! Not THAT close! ...No, that's all right, you'd only get a sock wet!", "She used to be FIVE feet! I've got a photo of the other foot! I keep it in my HAT!", "Hear that? \"Drip!\" That's the quiet end! People PAY for that!"]],
+	"Carl": [["Afternoon. That's par.", "You blinked first. One to me.", "Hole four's a par three. The course record's nineteen. You're looking at him."]],
 	"Bird Man": [["Ever seen a baby pigeon? EXACTLY.", "I left a double A on the windowsill last night. This morning? GONE."]],
 	"Soup Man": [["Is it food? Is it a drink? Nobody will put it in writing.", "I asked for it in a glass, once. The waiter went and got another waiter."]],
 	"Kevin": [["Tiny moon? Dish towel? Tiny moon on a dish towel?", "We close at Thursday. We open at Thursday.", "If you see a duck, no you didn't.", "We don't sell many magnets up here, sir. There's nothing to stick them to but me."]],
 	"Reginald": [["Sir's brim is showing.", "We don't sell caps, sir. We don't say the word.", "If sir is going to weep, the handkerchiefs are felt.", "Sir may try it on. Sir may not do that face while he does."]],
 	"Tammy": [["Tenders, hon? Four sauces. Five if you count tears.", "Did he look over here? Don't look. Did he LOOK?", "I've wiped this counter eleven times today. He's wiped his twice. Somebody ought to TELL him."]],
 	"Hank": [["Nugget? Go on. It's a circle. It's infinity.", "What's she saying about me? Is it mean? ...Good.", "She's wiped that counter eleven times. I've done two. I'm SAVING it."]],
-	"Santa": [["Ho. Ho. Knees.", "I've had one cookie since 1998. I'm pacing it.", "A kid asked me for a pony. I wrote down \"pony\". I've still got the list. It's the only one on it."]],
-	"Gary": [["No running. No loitering. No... other one.", "I banned a pigeon once. Best day of my life.", "Forty two stores, and I've got the keys to all six.", "I do my rounds at two, four, and six. At five, I do a secret one. Nobody's ever caught me."]],
+	"Santa": [["Ho. Ho. Knees.", "I've had one cookie since 1993. I'm pacing it.", "A kid asked me for a pony. I wrote down \"pony\". I've still got the list. It's the only one on it."]],
+	"Gary": [["Unit One to Unit One. I have eyes on a hat. Over.", "Subject is walking. Subject is walking NORMALLY. I don't like it. Over.", "Forty two stores, and I've got keys to all six. That's classified. Over.", "I do my rounds at two, four, and six. At five, I do a secret one. You didn't get that from me. Out."]],
 	"Dad": [["It's a good radio. It only wanted a bit of solder.", "Is milk still a dollar? Don't tell me. Let me have this.", "I like what you've done with the basement. It's very... down.", "Thirteen screws came out of that radio. Twelve went back. It works better. Don't tell your mother.", "I was second in line for eleven years, you know. Then the fella in front went for a sandwich. BIG day."]],
 	"Moon Lady": [["The first one was better. Bigger, too.", "I gave it two stars. One of them's for the parking."]],
 }
@@ -1802,8 +1815,11 @@ func _one() -> Array:
 			g.norb.position = g.place.spots["exam"]
 			g.face(g.norb, g.place.folk["Plorb"])
 			g.cam_back()
-			await say("Plorb", "Incredible. Eleven whole seconds. The last subject was a cone." if s > 0.5 else "That was mostly the duck. But I felt something near the end.")
+			await say("Plorb", "Incredible. Eleven whole seconds." if s > 0.5 else "That was mostly the duck. But I felt something near the end.")
 			await say("Norb", "I feel... seen. I hate it.")
+			await say("Plorb", "You did much better than the last subject. The last subject was a traffic cone.")
+			await say("Norb", "You abducted a CONE?")
+			await say("Plorb", "It had a shirt on. We didn't like to say anything.")
 			await say("Plorb", "Please have a seat in the waiting room. Someone will be with you in between one and nine thousand minutes.")
 			g.hush()
 			g.loose()
@@ -1821,7 +1837,7 @@ func _one() -> Array:
 					g.bark("One number per abduction.")
 					return
 				g.give("ticket")
-				await g.talk([["Norb", "Number 812,556,071. Now serving... 4."], ["Norb", "I've been to this DMV."]])
+				await g.talk([["Norb", "Number 812,556,071. Now serving... 4."], ["Norb", "I've been to this DMV."], ["Norb", "There's a rack of forms, all taken. Except one slot. 88-B. That's full to the TOP. It's got dust on."]])
 				g.ui.goal("Talk to the receptionist", "There's a line. You're all of it."),
 			"@Vleem 2": func() -> void:
 				await g.talk([["Vleem 2", "Number five. I'm next. I've been next since I was little."]]),
@@ -1836,6 +1852,9 @@ func _one() -> Array:
 				await say("Vleem", "Did you enjoy your experiment? Please answer on a scale of one to green.")
 				await say("Norb", "What are you people DOING to me? What's the plan? World domination?")
 				await say("Vleem", "Sir, we can't even dominate the parking.")
+				await say("Norb", "Then who's in CHARGE of you?")
+				await say("Vleem", "Please don't say it like that. You sounded just like the Audit.")
+				await say("Vleem", "...I didn't say Audit. Nobody here said Audit. Have a mint.")
 				await say("Vleem", "All done. You'll be returned to roughly where you were, wearing roughly what you wore.")
 				await say("Norb", "Roughly?")
 				g.hush()
@@ -2017,11 +2036,13 @@ func _two() -> Array:
 			await say("Plorb", "Then we'll both have learned something.")
 			g.hush()
 			g.loose()
-			var s := await g.play(Mini.Timing.new({"title": "EXPERIMENT 2: TRUST FALL", "yes": "CAUGHT!", "no": "FLOOR.", "rounds": [["Lean back when Plorb's arms are out.", 0.26, 0.8], ["Again. With your eyes closed this time.", 0.2, 1.0], ["Now without apologizing on the way down.", 0.16, 1.2]]}))
+			var s := await g.play(FirstGames.play("fall"))
 			g.lock()
 			g.cam_back()
-			await say("Plorb", "You trusted me! There were three falls and at LEAST one was trust!" if s > 0.3 else "The floor and you are very close now. That also counts.")
-			await say("Norb", "This is the weirdest torture I've ever read about, and I've read ALL of it.")
+			await say("Plorb", "Three falls! And at the end you did NOTHING! You did nothing so WELL!" if s > 0.9 else "You trusted me! There were three falls, and at LEAST one was trust!" if s > 0.3 else "You and the table are very close now. That also counts.")
+			await say("Norb", "What do you get out of this? What's it FOR?")
+			await say("Plorb", "It's for next time. One day it won't be me back there.")
+			await say("Norb", "...That's the most sinister thing anybody's ever said to me with a PILLOW.")
 			g.hush()
 			g.clue("kindness")
 			await g.wait(0.6)
@@ -2243,9 +2264,10 @@ func _three() -> Array:
 			g.lock()
 			g.guards.clear()
 			await say("Norb", "L, M... N. \"NORBERT\". They have a FILE on me. I've always wanted a file.")
+			await say("Norb", "There's a page stuck to the back. \"Planet: EARTH. Purpose: UNCLEAR.\" ...That's a bit RUDE.")
 			await say("Norb", "\"Subject: PLUNKETT, NORBERT. Status: Indoors. Purpose of program: ENRICHMENT.\"")
 			await say("Norb", "\"Goal: get him out of the house. Sponsor: B.P.\"")
-			await say("Norb", "B.P.?! British Petroleum is funding my ABDUCTIONS?")
+			await say("Norb", "B.P.?! BIG PASTA is funding my ABDUCTIONS?")
 			g.hush()
 			g.give("file")
 			g.clue("file")
@@ -2274,11 +2296,12 @@ func _three() -> Array:
 			await say("Voice behind the curtain", "IT SPOKE. Okay. Okay. Be cool. Offer it the snack.")
 			g.hush()
 			g.loose()
-			var s := await g.play(Mini.Timing.new({"title": "EXPERIMENT 3: SHARE A SNACK", "middle": true, "yes": "FAIR!", "no": "GREEDY.", "rounds": [["Cut the sandwich down the middle.", 0.18, 0.9], ["Now the pickle. He's watching the pickle.", 0.13, 1.1], ["Now the last chip.", 0.1, 1.2]]}))
+			var s := await g.play(FirstGames.play("snack"))
 			g.lock()
-			await say("Voice behind the curtain", "It gave me the bigger half. Nobody's EVER given me the bigger half." if s > 0.5 else "It kept most of the pickle. I respect that. I'd have done that.")
+			await say("Voice behind the curtain", "It gave me the bigger half. On PURPOSE. Is somebody writing this down?" if s > 0.5 else "It wanted the pickle. ...I'd have wanted the pickle.")
 			await say("Norb", "...Good sandwich.")
 			await say("Voice behind the curtain", "...Good sandwich.")
+			await say("Norb", "(I'm keeping my half of the chip. As EVIDENCE.)")
 			await say("Norb", "Do I know your voice from somewhere?")
 			await say("Voice behind the curtain", "NO. I'm a normal human person who lives above ground. I have to go. My mother's here.")
 			await say("Plorb", "A shared snack! Do you know how rare that is? I have to sit down. I have to call B.P.!")
@@ -2561,14 +2584,30 @@ func _five() -> Array:
 			await say("Norb", "And you're... BelieverInSurface?!")
 			await say("Zib", "I've been looking for proof of you for NINE YEARS. Nobody believes me! The Sheriff says you're cave gas!")
 			await say("Norb", "WE HAVE THE SAME SHERIFF.")
+			await say("Norb", "Hang on. On the treadmill. Those are MY pants.")
+			await say("Zib", "They came back with my laundry! I've been STUDYING them! There was half a nugget in the pocket. I've had it framed.")
+			await say("Norb", "Then the ones they sent ME home in. The PRESSED ones...")
+			await say("Zib", "Those are mine. Mother does the creases.")
+			await say("Norb", "We've been wearing each other's PANTS.")
+			await say("Zib", "...Is that what friends do?")
+			await say("Norb", "I don't KNOW, Zib. I've got nothing to compare it to.")
 			var i := await g.ask(["\"So you're not experimenting on me?\"", "\"Nice board.\"", "\"Do you want to be... friends?\""])
-			await say("Zib", ["Experiment on you? They've been experimenting on ME! They made me split a PICKLE!", "You really think so? I ran out of red string, so that's a noodle.", "Wow. Right out loud. ...Yes. Yes, please."][i])
+			await say("Zib", ["Experiment on you? They've been experimenting on ME! They made me share a SANDWICH!", "You really think so? I ran out of red string, so that's a noodle.", "Wow. Right out loud. ...Yes. Yes, please."][i])
 			g.hush()
 			g.clue("zib")
 			g.loose()
 			await g.play(Mini.Timing.new({"title": "HIGH FIVE", "yes": "SMACK!", "no": "MISSED.", "rounds": [["First ever human to Vleem high five.", 0.24, 0.9], ["Elbow. Look at the elbow.", 0.18, 1.1]]}))
 			g.lock()
-			await say("Zib", "Wait. If you got split a pickle, and I got split a pickle... who ORGANIZED the pickle?")
+			await say("Norb", "\"A normal human person who lives above ground.\" Behind the curtain. That was YOU.")
+			await say("Zib", "I've still got my half of the chip. It was the best lunch I ever had.")
+			await say("Norb", "...I've got MINE. It's in with the lint.")
+			Sound.play("item")
+			await say("Zib", "They FIT.")
+			await say("Norb", "Of course they fit, Zib. It's ONE CHIP.")
+			await say("Zib", "I should tell you something. I was meant to do eye contact as well. I got scared. I sent a cone.")
+			await say("Norb", "In a SHIRT?")
+			await say("Zib", "It was my good shirt. They gave the cone a STICKER.")
+			await say("Zib", "Wait. You got the pickle, and I got the pickle. So who ORGANIZED the pickle?")
 			await say("Norb", "B.P. My mother. She's upstairs. In your KITCHEN.")
 			await say("Zib", "...With MY mother.")
 			g.hush()
@@ -2605,7 +2644,8 @@ func _five() -> Array:
 			await say("The Auditor", "The town will be collected at dawn. The rest, when we find a bigger bag. Bring the mothers.")
 			await say("Norb", "You can't do that! There must be a FORM!")
 			await say("The Auditor", "...There is a form. 88-B. \"Proof That A Place Is Worth Keeping.\" Signed by five residents who can STAND the applicant.")
-			await say("The Auditor", "In eleven thousand years, nobody has ever filled it in.")
+			await say("Norb", "88-B. The DUSTY one. The rack was FULL.")
+			await say("The Auditor", "In eleven thousand years, nobody has ever filled one in. We had four million printed.")
 			g.hush()
 			await g.ui.fade(1.0, 0.5)
 			for n: String in ["The Auditor", "Mom, bowling", "Glorna"]: g.place.drop(n)
@@ -2644,6 +2684,10 @@ func _truth() -> void:
 	await say("Mom, bowling", "And you both just stayed down there. Looking so hard for somebody. And never once upstairs.")
 	var i := await g.ask(["\"The experiments were a PLAYDATE?\"", "\"You could have just TOLD me.\"", "(Say nothing. Something in your eye.)"])
 	await say("Mom, bowling", ["Eye contact, small talk, trust, sharing. Plorb used to run a preschool.", "I did, hon. Every day. \"There's somebody nice I'd like you to meet.\" You said you were moderating.", "...There's a napkin in my purse, sweetheart. There's always a napkin."][i])
+	await say("Norb", "And the PANTS?")
+	await say("Mom, bowling", "Well, I thought, if you each had the other one's, somebody would have to give them BACK.")
+	await say("Zib", "I was never going to give them back, Mrs. Plunkett. I had them on DISPLAY.")
+	await say("Mom, bowling", "No. I hadn't thought of that.")
 	await say("Norb", "The gnomes? The cows?")
 	await say("Glorna", "The boys on the ship like to tidy up before they visit. They're so nervous. They want you to like them.")
 	await say("Glorna", ["So they'd have something nice to look at. They worried about them all night.", "That's what I SAID! I said, he'll be down there with a duster. ...Don't make that face, Zib.", "They've got your picture up, honey. It's a little blurry. You were running."][await g.ask(["\"They turned the gnomes to face the SKY.\"", "\"I'd have tidied up, too.\"", "\"They want ME to like THEM?\""])])

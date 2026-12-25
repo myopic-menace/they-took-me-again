@@ -231,7 +231,8 @@ static func knock(s: Story, at: String) -> void:
 		var box := Extras.box("biscuit" if Biscuit.HEARD.has(at) else "nb") # the same count as for what gets out by itself, or he knocks and hears it twice
 		var n := int(box.get("d_" + at, 0))
 		box["d_" + at] = n + 1
-		await g.say(VOICE, own[n % own.size()])
+		if own.size() == 1 and n % 2: await HsDoors.hear(s, Fresh.of(HsAgain.KNOCKS)) # there's only the one thing to hear, and he's heard it
+		else: await g.say(VOICE, own[n % own.size()])
 	else: await HsDoors.hear(s, HsDoors.knocks(at, g.place.things["hs_k_" + at].who, up(g.place, at, g.hour)))
 	g.hush()
 	g.loose()

@@ -32,7 +32,7 @@ const ACTS := [
 	["selfie", "Taking a picture of himself", ["Changing a light bulb", "Asking to leave the room"], "Did you get who it was? It's BRAD. I did it for Brad. He took a picture of it."],
 	["push", "Pushing a car", ["Leaning on a wall", BOX], "It was the handbrake. It's always the handbrake. I got to the bottom of the hill before I looked."],
 	["swim", "Swimming", ["Looking for his glasses", "Fighting off a goose"], "I'm wet THROUGH. In here. In my head. Have you got a towel? You don't have to have a towel. Just do the towel."],
-	["rope", "A tightrope", ["He's a plane", "Measuring a sofa"], "I did that one on the plank. For REAL. I told the plank everything. I've never been so honest."],
+	["rope", "A tightrope", ["He's a plane", "Measuring a sofa"], "I did that one on the plank. For REAL. I told the plank everything. The plank took it very well."],
 	["juggle", "Juggling", ["Weighing two melons", "A hot potato"], "Three! THREE of them! I can only do two with real ones."],
 	["box", BOX, ["Cleaning a window", "Feeling for a light switch"], "It IS the box! It was finally the box! Oh, I've waited so long for somebody to be right!"]]
 const HATS := [["wm_nohat", "The Invisible Trilby", "It's there. I can feel the brim. It's felt. I can feel the FELT.", "won"]]

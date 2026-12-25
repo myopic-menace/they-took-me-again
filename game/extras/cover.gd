@@ -14,7 +14,7 @@ const CASES := [
 		"stops": [
 			{"at": "@Mom", "place": "pudding", "hint": "Mom's upstairs. She's making sandwiches. That means she's got a PLAN.", "talk": [["Mom", "I've called everybody. Dale's coming, and Steve, and that nice beige man from under the mattresses."], ["Norb", "You called the BUREAU?"], ["Mom", "He's in the book, hon. Under \"Nothing\"."], ["Norb", "They've covered things up for SEVENTY YEARS, Mother. They're the ENEMY."], ["Mom", "Well, then they'll know how it's done."]], "story": "cu_plan"}],
 		"at": "cork", "place": "basement", "hint": "Something went wrong at the end. Take it to The Board, in the basement.", "talk": [["Norb", "It was PERFECT. It was the most boring thing I've ever done. And then Zib walked out and waved."], ["Norb", "Nobody made him. He KNEW. So why'd he DO it?"]],
-		"q": ["He was HYPNOTIZED", "For the MONEY", "Nobody's ever LOOKED at him before"], "right": 2,
+		"q": ["He was HYPNOTIZED", "For the MONEY", "He wanted somebody to wave BACK"], "right": 2,
 		"wrong": ["I've tried to hypnotize him. He just gets hungry.", "He thinks money's a kind of lettuce. He had eleven dollars, and he dressed it.", ""],
 		"after": [["Norb", "He's watched that show his whole life. In a basement. In the dark. On his OWN."], ["Norb", "And there was the man. With the scarf. And a CAMERA. Asking if anybody was there."], ["Norb", "..."], ["Norb", "I'd have waved. I'd have waved with both HANDS."], ["Norb", "Hold on, Zib."]],
 		"truth": "The whole town told one lie, all night, for me and for Mom. And it worked. And then my best friend got lonely, on camera.", "end": "There's a message on Mom's machine. It's Pam. \"We can't stay for the Tuesday thing. But you can borrow the big lights.\""},
@@ -160,7 +160,7 @@ func _steps() -> Array:
 			await say("Norb", "I'm not one of YOU.")
 			await say(AGENT, "No. You're better. You know where all of it IS.")
 			await say("Sheriff Buckley", "We could just tell the fella it's swamp gas.")
-			await say(AGENT, "...I'm so sorry. I've got something in my eye.")
+			await say(AGENT, "...I'm so sorry. My dad drove a beige van.")
 			await say("Regular Steve", "I HAVE BROUGHT A LAMP. FOR MORALE.")
 			await say("Zib", "I've never been in a cover-up. Is there a uniform? Can it have a SASH?")
 			await say("Norb", "First thing. When he opens that door, he's got to see SOMETHING. What's behind Lane Thirteen?")

@@ -93,7 +93,7 @@ func steps() -> Array:
 			await talk([["Norb", "It's five in the MORNING. Nobody's up at five in the morning. That's when I go to BED."], [null, "groan"], ["Norb", "...Mother?"]]),
 		"on": {"@Mom": func() -> void:
 				var m: Person = g.place.folk["Mom"]
-				await talk([["Norb", "Mother? Why are you walking like that?"], [func() -> void: m.face_to(g.norb.position); Sound.play("groan"); await g.wait(1.0)], ["Mom", "Cof... feeeee..."], ["Norb", "..."], ["Norb", "It's happened. It's finally HAPPENED."], ["Norb", "I've planned for this. I've got a KIT. It's under the TV. Behind the Christmas things. Behind the OTHER Christmas things."]])
+				await talk([["Norb", "Mother? Why are you walking like that?"], [func() -> void: m.face_to(g.norb.position); Sound.play("groan"); await g.wait(1.0)], ["Mom", "Cof... feeeee..."], ["Norb", "..."], ["Mom", "Sit up... straight... they're all... behind the couch..."], ["Norb", "WHO'S behind the couch?"], ["Norb", "It's happened. It's finally HAPPENED."], ["Norb", "I've planned for this. I've got a KIT. It's under the TV. Behind the Christmas things. Behind the OTHER Christmas things."]])
 				s.done("dc_seen")}}),
 
 	_step({"id": "dc_kit", "back": "kitchen", "goal": "Get the kit", "sub": "By the TV, in the living room. IN CASE OF END.", "at": "dc_kit", "need": ["dc_kitted"],
@@ -286,7 +286,10 @@ func _rain() -> void:
 	await say("Ms. Quill", "Book club.")
 	await say("Dot", "Bowling.")
 	await say("Sheriff Buckley", "Swamp gas.")
-	await say("Norb", "ONE of those isn't true.")
+	await say("Norb", "ONE of those isn't true. And you all talk in your SLEEP. I've got it on my hand. \"Get down. He's on the step. Not YET, Dale.\"")
+	await say("Mrs. Hendershot", "That's a very old lullaby, dear.")
+	await say("Norb", "What's \"Not yet, Dale\"?")
+	await say("Sheriff Buckley", "It's just something people say to me, son.")
 	g.hush()
 	f.queue_free()
 	g.loose()
@@ -486,6 +489,12 @@ func _again(hard := _hard()) -> void:
 class Night extends RefCounted:
 	const WOKE := ["Is it NINE?", "I was having a lovely dream about a filing cabinet.", "Who's driving? WHO'S DRIVING?", "Five more minutes. ...No? Okay.", "Is this DECAF? ...Oh, thank goodness.", "I left the oven on in 1986.", "It's a school day! ...I'm fifty.", "Did somebody say pancakes?", "I'm UP. I'm up, I'm up, I'm up.", "Ow. HOT. Thank you."]
 	const MOAN := ["Cof... feeee...", "Fiiive... more... minutes...", "Snooooze...", "Miiilk... no sugar...", "Mondaaay...", "Laaatte..."]
+	## What the ones he knows are saying in their sleep. They've all been up since midnight, practicing the same thing.
+	const DREAMS := {"Sheriff Buckley": ["Is it now? ...Is it NOW?", "Surp... no... not yet..."], "Mrs. Hendershot": ["Get down... he'll see your hat...", "Somebody's breathing... it's Gus..."], "Brad": ["I'm not... filming it, bro...", "My foot's... asleep..."],
+		"Gus": ["I'm behind... the curtain...", "Yep... I'm a curtain..."], "Ms. Quill": ["Shhh... he's on the step...", "Everybody... shhh..."], "Dot": ["Two hundred... blow... blow...", "Who's got... the string..."],
+		"Kiran": ["Gerald says... he hasn't left...", "He never... leaves..."], "Carl": ["Thirty three... thirty four...", "That's a lot... of candles..."]}
+	const HEARD := {1: "They're talking in their SLEEP. I'll write it on my hand.", 3: "It's all the same DREAM. And it isn't about coffee.", 5: "I'm running out of HAND."}
+	var heard := {}
 	var g: Game
 	var list: Array[Dictionary] = []
 	var awake := 1.0
@@ -762,6 +771,15 @@ class Night extends RefCounted:
 		for dd in g.place.doors:
 			if dd.id == door: dd.lock = "nailed" if on else ""
 		g.place._mark_paths()
+
+	func _dream(p: Person) -> void:
+		g.bark(Fresh.of(DREAMS[p.who]), p)
+		if heard.has(p.who): return
+		heard[p.who] = 1
+		var n := heard.size()
+		if not HEARD.has(n): return
+		await g.wait(2.4)
+		if not over and g.busy == 0: g.bark(HEARD[n])
 
 	func add(p: Person, deep := 1, line := "") -> void:
 		list.append({"p": p, "state": "roam", "deep": deep, "line": line, "path": PackedVector3Array(), "think": randf(), "sure": 0.0, "moan": randf_range(1.0, 8.0), "t": 0.0, "v": randf_range(0.85, 1.35)})
@@ -1070,7 +1088,8 @@ class Night extends RefCounted:
 			q.moan = randf_range(5.0, 13.0)
 			if far < 13.0:
 				Sound.play("groan", -8.0 - far * 1.1, randf_range(0.75, 1.3))
-				if randf() < 0.5 and p.visible: g.bark(Fresh.of(MOAN), p)
+				if p.visible and long == 0.0 and DREAMS.has(p.who): _dream(p)
+				elif randf() < 0.5 and p.visible: g.bark(Fresh.of(MOAN), p)
 		match q.state:
 			"down": # shoved
 				p.speed = 0.0
