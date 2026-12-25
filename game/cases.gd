@@ -9,7 +9,7 @@ const TOWN := [
 			{"at": "@Wanda", "hint": "Ask Wanda at The Greasy Comet. It's right across Maple Street. The door's around the other side.", "talk": [
 				["Norb", "Wanda. I came as fast as I could without running."], ["Wanda", "Forty pies I bake, hon. Every morning, thirty nine. Eleven weeks."],
 				["Norb", "What did the Sheriff say?"], ["Wanda", "Swamp gas."],
-				["Norb", "Who has keys to this place?"], ["Wanda", "We don't lock it. It's a diner."], ["Norb", "Then everyone's a suspect. Nobody leave town."], ["Wanda", "Nobody's ever left town, sugar."],
+				["Norb", "Who has keys to this place?"], ["Wanda", "We don't lock it. It's a diner."], ["Norb", "Then everyone's a suspect. Nobody leave town."], ["Wanda", "I'm on till ten, sugar."],
 				["Wanda", "And Norbert? They wash the fork after. Anybody that hungry, and that polite, could've asked me, hon. I'd like to know who thinks they can't."]]},
 			{"at": "dinerfridge", "hint": "Search the fridge in the diner kitchen, behind the counter.", "talk": [
 				["Norb", "Thirty eight, thirty nine... forty. All here. So he hasn't struck yet today."], ["Norb", "One's got a tag on it. \"HOLD FOR N.P.\" ...National Pastry. They've got one set aside."],
@@ -21,7 +21,7 @@ const TOWN := [
 		"q": ["The Sheriff", "Brad", "Big Pastry"], "right": 0,
 		"wrong": ["", "Brad only eats things he's filmed, hon. Try again.", "Sugar, I AM Big Pastry."],
 		"after": [["Wanda", "DALE? He told me swamp gas. He looked me right in the apron."], ["Norb", "There's cherry on his badge, Wanda."], ["Wanda", "...Eleven weeks. That's when Marge left him. Why wouldn't he just ask me?"], ["Norb", "You'd have said, \"How's Marge?\""], ["Wanda", "..."], ["Norb", "Do I arrest him? I don't know how."],
-			["Wanda", "No, hon. I'll bake forty one. And I'll leave out two forks, in case somebody else can't sleep."], ["Norb", "And we don't tell him we know."], ["Wanda", "Not a word, sugar."],
+			["Wanda", "No, hon. I'll bake forty one. And I'll leave out two forks, in case he's ever got company."], ["Norb", "And we don't tell him we know."], ["Wanda", "Not a word, sugar."],
 			["Norb", "Wanda. That's a conspiracy."], ["Wanda", "Conspiracy's just folks being nice behind your back, hon."]],
 		"truth": "It was the Sheriff. He can't sleep since Marge left. Wanda bakes forty one now, and he's not to know she knows.", "end": "One pie, tagged: HOLD FOR N.P."},
 
@@ -34,29 +34,29 @@ const TOWN := [
 				"mini": "mustard",
 				"then": [["Norb", "Crisp. Golden. Four out of four chicken. I'm myself again."], ["Norb", "There's a trail of breading out the door. It goes to the diner."]]},
 			{"at": "dinerbin", "turn": true, "hint": "The breading leads to the dumpster, around the side of The Greasy Comet.", "find": {"kind": "follow", "him": "Wanda", "seed": 9,
-				"notes": ["Those are bags. She's got them under her apron.", "She's stopped. She's counting. She's writing it on her hand.", "She's patted one. She said \"not yet\". To a tender."]}, "talk": [["Norb", "Forty bags. Dino tenders, star tenders, tenders shaped like OTHER tenders."], ["Norb", "And not one crumb. And the honey mustard's still sealed."],
+				"notes": ["Those are bags. She's got them under her apron.", "She's stopped. She's counting. She's writing it on her hand.", "She's patted one. She said \"not yet\". To a tender."]}, "talk": [["Norb", "Forty bags, all empty. Dino tenders, star tenders, tenders shaped like OTHER tenders."], ["Norb", "And the honey mustard's still sealed. Who opens forty bags, and no sauce?"],
 				["Norb", "Ten to a bag. That's four hundred tenders, and nobody's eaten one. Nobody's that strong. I'm not that strong."], ["Norb", "So she isn't hungry. That's so much worse."]]}],
 		"at": "@Wanda", "hint": "Ask Wanda. Try not to cry.", "talk": [["Norb", "Where are the tenders, Wanda?"], ["Wanda", "What tenders, hon?"], ["Norb", "You've got breading on your elbow."]],
 		"doubt": {"mini": "turns:elbow", "then": [["Wanda", "You know what, sugar? You're wasted on that basement."], ["Norb", "Nobody ate them. Nobody's going to eat them. So what are they for?"]]},
 		"q": ["You're building something", "The chickens have unionized", "They're a very quiet audience"], "right": 0,
-		"wrong": ["", "Good for them. No.", "They'd be the best one I've had since the karaoke, hon. No."],
+		"wrong": ["", "Good for them. No.", "I did karaoke, hon. I know what a quiet audience looks like. No."],
 		"after": [["Wanda", "...You weren't supposed to look in the freezer."], ["Norb", "I didn't look in the freezer."], ["Wanda", "Oh. Then there's nothing in the freezer."], [null, "at:dinerfreezer"], [null, "creak"], ["Norb", "Wanda, there's a four foot TOWER in here. It's got tiers."],
-			["Norb", "Nobody stacks tenders like that for lunch. That's a monument."], [null, "at:"], ["Wanda", "It's structural, hon."], ["Wanda", "Here's your basket. And stay out of my freezer till Tuesday."]],
-		"truth": "Wanda has four hundred chicken tenders in her freezer. She hasn't eaten one. They're load bearing.", "end": "A tower of tenders, three tiers high. Holes drilled in the top. Thirty four of them."},
+			["Norb", "You used a LEVEL. It's still in here."], [null, "at:"], ["Wanda", "It's structural, hon."], ["Wanda", "Here's your basket. And stay out of my freezer till Tuesday."]],
+		"truth": "Wanda has four hundred chicken tenders in her freezer, and she hasn't eaten one. I'd have lasted a minute. She's had them since Sunday.", "end": "A tower of tenders, three tiers high. Holes drilled in the top. Thirty four of them."},
 
 	{"id": "fedora", "from": 1, "title": "The Fedora Copycat", "lead": "Somebody's putting fedoras on things. My look. MY look. And they're not even trilbies.",
 		"stops": [
 			{"at": "statue", "hint": "It started with the statue in the town square.", "talk": [["Norb", "Ezekiel Pudding. In a fedora. The brim's two and three quarter inches. Amateurs."], ["Norb", "A fedora has a wide brim. A trilby has a narrow brim. This isn't hard. I have a pamphlet."], ["Norb", "Still. He wears it well. One must be civil."], ["Norb", "M'statue."],
-				["Norb", "He didn't tip it back. And now I'm up close, it's a loose fit. Somebody's padded it with the sports page. It's too big for him."], ["Norb", "There's paint on the brim. Red. That's gnome paint."]]},
+				["Norb", "He didn't tip it back. He can't. It's two sizes too big for him, and somebody's packed it with the sports page."], ["Norb", "There's paint on the brim. Red. That's gnome paint."]]},
 			{"at": "gnome2", "hint": "Check Mrs. Hendershot's gnomes, next door to home.", "talk": [["Norb", "They got to Klaus. It comes down to his beard. He looks like a very small detective. I'd hire him."], ["Norb", "There's a packing slip in it."], ["Norb", "\"QUANTITY: THIRTY FOUR. SIZE: SEVEN AND THREE EIGHTHS.\" ALL of them? Who's a seven and three..."], ["Norb", "..."], ["Norb", "That's MY head."]]},
-			{"at": "stevebox", "hint": "Thirty four hats have to be delivered somewhere. Check Regular Steve's mailbox.", "turn": true, "talk": [["Norb", "It's stuffed with order slips. They've been sent to the wrong box."], ["Norb", "And somebody's been at the names with a marker. Somebody with a lot of marker."]],
+			{"at": "stevebox", "hint": "Thirty four hats have to be delivered somewhere. Check Regular Steve's mailbox.", "turn": true, "talk": [["Norb", "It's stuffed with order slips. For hats. Steve's only got the one head."], ["Norb", "And somebody's been at the names with a marker. Somebody with a lot of marker."]],
 				"mini": "turns:slips", "then": [["Norb", "There's a stamp on the back of every one. Circuit Barn. KIRAN."], ["Norb", "You sold me out, Kiran. You sold my silhouette."]]}],
 		"at": "@Kiran", "hint": "Have it out with Kiran at Circuit Barn.", "talk": [["Norb", "Thirty four fedoras, Kiran. Every one of them in my size."], ["Kiran", "I thought it was a trilby."], ["Norb", "MINE'S a trilby. Yours are fedoras."]],
 		"q": ["You're building an army of MEs", "Everybody in town is getting one", "There's one man with a lot of heads"], "right": 1,
 		"wrong": ["I couldn't feed them, man. I've seen you with a tender.", "", "Then I'd have given him a discount."],
 		"after": [["Kiran", "Yeah. Okay. Everybody. All thirty four. It's a... theme. For a Tuesday."], ["Norb", "Who told you the size of my head?"], ["Kiran", "Your mom brought the hat in. In tissue paper. She stood right there while I measured it. She wouldn't let me put it down."], ["Norb", "...She said it was at the cleaner's."],
 			["Kiran", "And I told them all, I can do your own size. They wanted yours."], ["Norb", "They're going to dress as ME. The whole town. And then what? They sit in my chair?"], ["Kiran", "Nobody wants to sit in your chair, man."]],
-		"truth": "The whole town's bought fedoras, and they're all in MY size. Nobody will say why. Everybody giggles.", "end": "Thirty four fedoras, and every one's signed for. The slip says: \"FOR THE BIG MOMENT. N.P. MUST NOT KNOW.\""},
+		"truth": "The whole town's bought a fedora, and they're all in MY size. They could have had their own. They asked for mine.", "end": "Thirty four fedoras, and every one's signed for. The slip says: \"FOR THE BIG MOMENT. N.P. MUST NOT KNOW.\""},
 
 	{"id": "pump", "from": 2, "title": "Pump Four", "lead": "The Gulp 'n' Go has pumps one, two and four. Dot says there's no pump four. Dot also says there's no pump three.",
 		"stops": [
@@ -688,14 +688,14 @@ const TOWN := [
 	# ---------------------------------------------------------------- things that are only what they are
 	{"id": "loaf", "from": 1, "title": "What's In The Meatloaf", "lead": "I've eaten it four thousand times. There's a secret ingredient. If the frozen food people ever get hold of it, she's finished. I've got to find it first.",
 		"stops": [
-			{"at": "stove", "hint": "Start at the source. Mom's stove, in the kitchen.", "talk": [["Norb", "It's simmering. It's always simmering. She never writes anything down."], ["Norb", "It smells like being six. How do you get that in a pan?"]]},
+			{"at": "stove", "hint": "Start at the source. Mom's stove, in the kitchen.", "talk": [["Norb", "There's one in the oven. There's always one in the oven. She never writes anything down."], ["Norb", "It smells like being six. How do you get that in a pan?"]]},
 			{"at": "fridge", "hint": "Take a sample. The fridge.", "talk": [["Norb", "One sample. For science."], ["Norb", "...And a second sample. To check the first one."], ["Norb", "The science is going very well."]]},
-			{"at": "tupper", "turn": true, "hint": "Something in Mom's kitchen's been moved since breakfast. ONE thing. I know this kitchen like my own hat.", "amiss": {"stove": "The stove. The pot's where it always is. The spoon's where it always is. She runs a tight ship.", "sink": "Eleven cups. I counted them this morning, and I've counted them now. It isn't the cups.", "fridge": "Three loaves. Same as before. A bit less of one of them. That was science."}, "talk": [["Norb", "There's a card, under the lids. \"MEATLOAF. BEEF. ONION. EGG. KETCHUP. AND...\""], ["Norb", "And then it's just a heart. She's REDACTED it. With a heart."], ["Norb", "Fine. I've got a list, a kitchen, and five very small pans."]],
+			{"at": "tupper", "turn": true, "hint": "Something in Mom's kitchen's been moved since breakfast. ONE thing. I know this kitchen like my own hat.", "amiss": {"stove": "The stove. The pot's where it always is. The spoon's where it always is. She runs a tight ship.", "sink": "Eleven cups. Same as this morning. It isn't the cups.", "fridge": "Three loaves. Same as before. A bit less of one of them. That was science."}, "talk": [["Norb", "There's a card, under the lids. \"MEATLOAF. BEEF. ONION. EGG. KETCHUP. AND...\""], ["Norb", "And then it's just a heart. She's REDACTED it. With a heart."], ["Norb", "Fine. I've got a list, a kitchen, and five very small pans."]],
 				"mini": "turns:loaf", "then": [["Norb", "I did it right. I did everything on the card. And mine's just... supper."]]}],
-		"at": "@Mom", "hint": "Mine came out wrong, five times. Ask the chef to make one. And watch her hands.", "talk": [["Norb", "Mom. I know about the loaf."], ["Mom", "I should hope so, hon. You've used all my pans."], ["Norb", "Make one. Right now. I'm going to watch."], ["Mom", "It's Christmas, hon. There's a turkey in.", "xmas"], ["Norb", "This is SCIENCE, Mother.", "xmas"], ["Mom", "All right, sweetie. Beef. Onion. Egg. Ketchup. In she goes. Hm, hm, hmm..."], ["Norb", "...Hold on. You did something. Just then."]],
+		"at": "@Mom", "hint": "Mine came out wrong, five times. Ask the chef to make one. And watch her hands.", "talk": [["Norb", "Mom. I know about the loaf."], ["Mom", "I should hope so, hon. You've used all my pans."], ["Norb", "Make one. Right now. I'm going to watch."], ["Mom", "It's Christmas, hon. The turkey's only just out.", "xmas"], ["Norb", "This is SCIENCE, Mother.", "xmas"], ["Mom", "All right, sweetie. Beef. Onion. Egg. Ketchup. In she goes. Hm, hm, hmm..."], ["Norb", "...Hold on. You did something. Just then."]],
 		"q": ["You switched the onion", "You never set the timer", "There's a second oven"], "right": 1,
 		"wrong": ["It's an onion, honey. It's got nothing to hide.", "", "If I had a second oven, sweetie, I'd rent it out."],
-		"after": [["Norb", "You didn't even look at the clock. How do you know when it's done?"], ["Mom", "I hum, hon. It's one song, eleven times through."], ["Norb", "What song?"], ["Mom", "The one that used to get you to sleep. I'd put the loaf in, and I'd come up and do you. And when I came down, it'd be ready."], ["Norb", "Eleven times?"], ["Mom", "You never got past four, sweetie. I just liked to finish."], ["Norb", "Could you hum it now? ...For the file."]],
+		"after": [["Norb", "You didn't even look at the clock. How do you know when it's done?"], ["Mom", "I hum, hon. It's one song, eleven times through."], ["Norb", "What song?"], ["Mom", "The one that used to get you to sleep. I'd put the loaf in, and I'd come up and sit with you. And when I came down, it'd be ready."], ["Norb", "Eleven times?"], ["Mom", "You never got past four, sweetie. I just liked to finish."], ["Norb", "Could you hum it now? ...For the file."]],
 		"truth": "Beef, onion, egg, ketchup, and one song, eleven times. The frozen food people can have the list. They'll never get the song.", "end": "There's a second card behind the first. \"MEATLOAF FOR ONE HUNDRED. TUESDAY. DON'T LET HIM SMELL IT. N.P.\""},
 
 	{"id": "hatgnome", "from": 4, "title": "Hat A Gnome", "lead": "There's a stall at the fair. You throw hats at gnomes. Nobody's won since 1988. The prize is under a cloth. WHY'S IT UNDER A CLOTH?",
