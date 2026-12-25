@@ -785,14 +785,14 @@ class Binder extends Mini:
 		if Mint.have(n) == 0: return
 		if o.has("pick"):
 			if n in five: five.erase(n)
-			elif five.size() >= 5: said = "Five's the most. I've only got the ONE hand."
+			elif five.size() >= 5: said = "Five's the most. I've only got ONE hand."
 			elif Mint.cost(five + [n]) > Mint.MOST: said = "That's over %d. She's too GOOD for them." % Mint.MOST if n == 36 else "That's over %d points." % Mint.MOST
 			else: five.append(n)
 			Sound.play("bonk" if said != "" else "paper", -8.0)
 			Mint.box()["five"] = five.duplicate()
 		elif Mint.gild(n):
 			Sound.play("win")
-			said = "GOLD. He did it with a pen. It's a very GOOD pen."
+			said = "GOLD. He did it with a pen. I'd like to know where he got the PEN."
 			G.save()
 		elif not Mint.sub("gilt").has(str(n)):
 			said = "I need three spares for a gold edge. I've got %d." % Mint.spare()

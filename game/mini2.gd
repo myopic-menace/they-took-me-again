@@ -82,7 +82,7 @@ class Mow extends Mini:
 			end(float(cut.size()) / total(), 0.9)
 
 	func _draw() -> void:
-		frame(o.get("title", "MOW THE LAWN"), "%s drives. Cut it all. Mind the gnomes." % Controls.key("move"))
+		frame(o.get("title", "MOW THE LAWN"), "%s drives. Cut it all. Watch the gnomes." % Controls.key("move"))
 		var k := 52.0
 		var o_ := area.position + Vector2(50, 62)
 		for y in H:

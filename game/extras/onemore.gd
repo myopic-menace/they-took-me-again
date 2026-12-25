@@ -63,7 +63,7 @@ const CASES := [
 			{"at": "@Mom", "place": "pudding", "hint": "The Sheriff said to ask Mom. When there's time to sit down. There's time.", "talk": [["Norb", "Mother. October, 1994."], ["Mom", "Oh, honey. Let me turn the pan off."], ["Mom", "I've got a shoebox. I went around after, and took a few of them down. I couldn't leave them ALL out in the rain."], ["Norb", "It's the notices. It's the CRAYON. You KNOW who did it?"], ["Mom", "Look at the back, Norbert."], ["Norb", "\"PROPERTY OF N.P. AGE 9 AND 51 WEEKS.\""], ["Norb", "..."], ["Norb", "That's how I do my Rs."], ["Mom", "You don't remember, do you? You had your slippers on."]], "story": "el_step"}],
 		"at": "@Mom", "place": "pudding", "hint": "One question left. Ask Mom.", "talk": [["Mom", "So now you know, hon. They all did it for you. And they've never stopped."], ["Mom", "Who d'you think it's for, now? The one more?"]],
 		"q": ["Dad", "BIG ELEVEN", "Whoever's late"], "right": 2,
-		"wrong": ["It was, to start with. But he's been home for weeks, love, and they're all still doing it.", "There's no such thing, Norbert. I'd have had a letter.", ""],
+		"wrong": ["It was, to start with. But he's been home for weeks, hon, and they're all still doing it.", "There's no such thing, Norbert. I'd have had a letter.", ""],
 		"after": [["Norb", "It isn't for anybody. It's for WHOEVER. It's so there's always one left, when you get there."], ["Mom", "That's all it ever was."], ["Norb", "I thought somebody was running this town. And it was a kid. In slippers. With a CRAYON."], ["Mom", "He did a lovely job."], ["Norb", "..."], ["Norb", "He could've used a RULER."]],
 		"truth": "I counted to ten, and he didn't come. So I counted one more. And then I went out and told everybody else to. It was me. It's ALWAYS me.", "end": "Mom sets one more place than there are people. She always has. Tonight there was a knock."},
 ]
@@ -189,7 +189,7 @@ func _step() -> void:
 	await talk([[KID, "He said five minutes."], [BARB, "He went for solder, sweetheart. There'll be a line."], [KID, "It's been a hundred and NINETY minutes."], [BARB, "Then it's a good line. He's never left a line in his life, your father. He thinks it's rude."],
 		[KID, "He's got the toaster half done. It's got its insides out."], [BARB, "He'll be back for that, then."], [KID, "When?"], [BARB, "..."], [BARB, "Tell you what. You count to ten. SLOWLY. And you watch that corner."]])
 	await _count()
-	await talk([[KID, "Ten."], [KID, "..."], [KID, "He's not THERE."], [BARB, "No, love."], [KID, "Maybe I went too fast."], [BARB, "Maybe."], [KID, "Maybe he was only one more AWAY. And I STOPPED."], [KID, "..."], [KID, "ELEVEN."], [null, "ring"], [BARB, "That's the phone. That might be him. Don't you move off that step."]])
+	await talk([[KID, "Ten."], [KID, "..."], [KID, "He's not THERE."], [BARB, "No, hon."], [KID, "Maybe I went too fast."], [BARB, "Maybe."], [KID, "Maybe he was only one more AWAY. And I STOPPED."], [KID, "..."], [KID, "ELEVEN."], [null, "ring"], [BARB, "That's the phone. That might be him. Don't you move off that step."]])
 	g.lock()
 	g.place.drop(BARB)
 	await g.wait(0.6)
@@ -236,7 +236,7 @@ func _dale() -> void:
 	if G.did("el_cone_got"):
 		g.bark("He said to put it on the end. By the turn. The end nearest HOME.")
 		return
-	await talk([[DALE, "Evening, son. Mind the hole. It's a pothole. It's my first one."], [KID, "You've got ten cones."], [DALE, "That's what they come in."], [KID, "It stops before the TURN. If you were driving home, and you were tired, you'd get to the last cone and you wouldn't know."], [DALE, "Know what?"], [KID, "That it's just around the corner."]])
+	await talk([[DALE, "Evening, son. Watch the hole. It's a pothole. It's my first one."], [KID, "You've got ten cones."], [DALE, "That's what they come in."], [KID, "It stops before the TURN. If you were driving home, and you were tired, you'd get to the last cone and you wouldn't know."], [DALE, "Know what?"], [KID, "That it's just around the corner."]])
 	var i := await pick("el_dale", ["\"Have you got one MORE?\"", "\"It's for public safety.\"", "\"I'll give you half a sandwich.\""])
 	await talk([[[DALE, "I've got one in the trunk. I was keeping it. In case I ever got lonely."]], [[DALE, "...Son, I took an OATH about public safety."]], [[DALE, "What's in it?"], [KID, "Tender."], [DALE, "You keep it. You hang on to that. Here."]]][i])
 	await talk([[DALE, "You put it wherever you think, Deputy."], [KID, "I'm not a deputy."], [DALE, "I've only been one since Monday. It's not a big jump."]])
@@ -284,7 +284,7 @@ func _pin(i: int) -> void:
 
 func _home() -> void:
 	if G.did("el_hugged"): return # she's said it, and the lights are going down
-	await talk([[BARB, "NORBERT. I've been up and down this street. I've been in the HEDGE."], [KID, "I was five minutes."], [BARB, "You were an hour and a half."], [KID, "Was it him? On the phone?"], [BARB, "..."], [BARB, "It was only my friend, love. From bowling."], [KID, "Look, though. LOOK."]])
+	await talk([[BARB, "NORBERT. I've been up and down this street. I've been in the HEDGE."], [KID, "I was five minutes."], [BARB, "You were an hour and a half."], [KID, "Was it him? On the phone?"], [BARB, "..."], [BARB, "It was only my friend, sweetie. From bowling."], [KID, "Look, though. LOOK."]])
 	g.lock()
 	g.norb.turn(deg_to_rad(80), false)
 	await g.wait(0.8)

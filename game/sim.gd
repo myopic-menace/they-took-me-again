@@ -99,7 +99,7 @@ func steps() -> Array:
 			g.ui.fade(0.0, 0.8)
 			await g.wait(1.0)
 			await say("Norb", "Well, that was GARBAGE. I took it off after four seconds.")
-			await say("Norb", "\"A game about a man who lives in a basement.\" Who'd believe THAT? The hat was all wrong. He'd got no neck. He'd got too MUCH neck.")
+			await say("Norb", "\"A game about a man who lives in a basement.\" Who'd believe THAT? The hat was all wrong. He had no neck. He had too MUCH neck.")
 			await say("Norb", "Fresh air. That's what I need. Real, honest, boring... huh.")
 			await say("Norb", "Has the grass always been that GREEN?")
 			g.hush()
