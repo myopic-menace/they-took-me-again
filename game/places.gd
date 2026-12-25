@@ -668,6 +668,7 @@ static func ship(p: Place) -> void:
 	p.put("alienplant", 12.6, 10.9, 0, {}, u("alienplant", "Potted something", "It waved. I waved back. We're not discussing it."))
 	p.put("coffee", 15.4, 7.6, 0, {}, u("magazines", "Magazines", "\"Better Domes and Goo\", \"Probe Monthly\", and a 1987 \"Reader's Digest\". It's the same waiting room everywhere."))
 	p.put("bulb", 17.0, 8.0, 0, {"lc": "ffd8f0", "e": 1.5}, {"free": true})
+	p.put("notice", 15.9, 4.08, 0, {"t": "FORMS.\nTAKE ONE.", "w": 1.1, "h": 0.6, "px": 0.15}, u("formrack", "Rack of forms", "Fifty slots, all empty. Except 88-B. It's full to the top, and somebody's DUSTED around it.", {"free": true, "reach": 1.8}))
 	p.put("notice", 13.0, 4.08, 0, {"t": "YOU ARE HERE.\nWE ARE SORRY.", "w": 1.3, "px": 0.14}, {"free": true})
 	# cow hold
 	for i in 4:
