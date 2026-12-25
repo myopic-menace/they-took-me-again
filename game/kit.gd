@@ -351,13 +351,13 @@ func _shape(kind: String, o: Dictionary) -> Array:
 
 
 ## Town is made of a thousand different shapes, which is most of what there is to wait for the first time he goes up there.
-## So they're made beforehand, a few to a frame, from the title screen on. tools/package.sh writes the list down
+## So they're made beforehand, and so are the people, a few to a frame, from the title screen on. tools/package.sh writes the list down
 ## (tests/ahead.gd), the slowest first; without it, or before it's done, they're made when they're needed.
 const AHEAD := "res://ahead.dat"
 var noting: Variant = null # the list being written
 var _ahead: Variant = null
 
-func get_ahead(ms: float) -> void:
+func get_ahead(ms: float, somebody: Callable) -> void:
 	if _ahead == null:
 		_ahead = []
 		if noting == null and FileAccess.file_exists(AHEAD):
@@ -367,7 +367,8 @@ func get_ahead(ms: float) -> void:
 	var till := Time.get_ticks_usec() + int(ms * 1000.0)
 	while not _ahead.is_empty() and Time.get_ticks_usec() < till:
 		var q: Array = _ahead.pop_back()
-		_shape(q[0], q[1])
+		if q[0] == "": somebody.call(q[1])
+		else: _shape(q[0], q[1])
 
 
 ## A copy of a named prop. The first of each kind is built, the rest share it.
