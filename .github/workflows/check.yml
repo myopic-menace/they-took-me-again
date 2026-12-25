@@ -132,7 +132,7 @@ jobs:
           for p in 0 1 2 3; do HOME=$(mktemp -d) timeout 400 godot --headless --fixed-fps 30 --path game res://tests/mash.tscn -- --part=$p > mash$p.log 2>&1 & done
           wait
           grep "MASH\|SCRIPT ERROR" mash*.log
-          for p in 0 1 2 3; do grep -q "^MASHED" mash$p.log && ! grep -q "SCRIPT ERROR" mash$p.log; done
+          for p in 0 1 2 3; do grep -q "^MASHED" mash$p.log || tail -4 mash$p.log; grep -q "^MASHED" mash$p.log && ! grep -q "SCRIPT ERROR" mash$p.log; done
       - name: Every quick go ends, and slow hands can manage it
         if: matrix.part == 1
         run: |

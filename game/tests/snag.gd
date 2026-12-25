@@ -163,7 +163,6 @@ func pick() -> void:
 					if g._in_reach(id) > 90.0: continue
 					tried += 1
 					g._about_was = [null, 0, Vector3.INF]
-					g._about_for = 0
 					g._look_about()
 					var it := g._nearest()
 					if it == id: got += 1

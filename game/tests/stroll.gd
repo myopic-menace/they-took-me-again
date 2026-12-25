@@ -149,7 +149,7 @@ func early() -> void:
 		for i in 400: # somewhere there's nothing to use
 			none = g.place.nearest_free(Vector3(randf() * g.place.w, 0, randf() * g.place.d))
 			g.norb.position = none
-			g._about_for = 0
+			g._about_was = [] # look at everything again
 			g._look_about()
 			if g._nearest() == "": break
 		await frames(2)
@@ -170,7 +170,7 @@ func early() -> void:
 func beside_now(id: String) -> void:
 	g.norb.position = g.place.nearest_free(g.place.things[id].at + Vector3(0, 0, 0.9))
 	g.norb.face_to(g.place.things[id].at)
-	g._about_for = 0
+	g._about_was = [] # look at everything again
 
 
 ## Two minutes in the middle of the street, with everybody out.

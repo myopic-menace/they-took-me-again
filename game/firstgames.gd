@@ -1972,7 +1972,7 @@ class Numberplate extends Mini:
 		var p := Rect2(a + Vector2(20, 22), Vector2(252, 196))
 		draw_rect(p.grow(9), Color("f6f2e8"))
 		draw_rect(p, Color("8ab0c0"))
-		draw_rect(Rect2(p.position + Vector2(0, 116), Vector2(252, 80)), Color("6a9a50"))
+		draw_rect(Rect2(p.position + Vector2(0, 116), Vector2(252, 80)), Looker.ground(Color("6a9a50")))
 		draw_rect(Rect2(p.position + Vector2(14, 30), Vector2(224, 118)), Color("d8c8a4")); draw_rect(Rect2(p.position + Vector2(50, 36), Vector2(152, 38)), Color("9aa8a8"))
 		_plate(p.position + Vector2(44, 86), 164)
 		draw_string(Kit.bold, p.position + Vector2(52, 127), "N", HORIZONTAL_ALIGNMENT_LEFT, 40, 38, ink)
