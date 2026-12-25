@@ -168,7 +168,7 @@ static func where(id: String) -> Array:
 		"radio": return ["basement", "radio"]
 		"dream": return ["basement", "bed"]
 		"comic": return ["pudding", "cx_truck"]
-		"tale": return ["pudding" if _tale() == "" else str(Neighbors.TALES[_tale()].get("in", "pudding")), "@" + _teller()]
+		"tale": return ["pudding" if _tale() == "" else Neighbors.where(_tale()), "@" + _teller()]
 		"debate": return ["pudding", "@Wanda"]
 		"goings": return ["pudding", "go_it"]
 		"arcade": return ["mall", "cab0"]
@@ -192,7 +192,7 @@ static func _been(p: String) -> bool: return p in ["pudding", "basement"] or G.d
 static func _tale() -> String:
 	if G.chapter < 2 or Game.me == null: return ""
 	for k: String in Neighbors.TALES:
-		if not Neighbors.over(k) and Game.me.story.at_least(Neighbors.TALES[k].get("after", "wake")) and _been(Neighbors.TALES[k].get("in", "pudding")) and G.seconds >= float(Neighbors.box().get("t_" + k, 0.0)): return k
+		if not Neighbors.over(k) and Game.me.story.at_least(Neighbors.TALES[k].get("after", "wake")) and _been(Neighbors.where(k)) and G.seconds >= float(Neighbors.box().get("t_" + k, 0.0)): return k
 	return ""
 
 

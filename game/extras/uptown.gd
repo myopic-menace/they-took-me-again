@@ -93,7 +93,7 @@ const TALK := {
 	"Monty": [
 		[["Monty", "One for the film, sir?"], ["Norb", "Which film?"], ["Monty", "The film, sir."], ["Norb", "How long's it been on?"], ["Monty", "Since it came out, sir. 1961. It'd be rude to stop it now."]],
 		[["Monty", "I know every word."], ["Norb", "Go on, then."], ["Monty", "\"Aaaaaaaah.\""], ["Norb", "...That's REALLY good."], ["Monty", "That's page one, sir."]],
-		[["Norb", "What happens at the END?"], ["Monty", "They find it was only lonely, sir. It wanted to watch the film."], ["Norb", "..."], ["Norb", "They should've given it a SEAT."]],
+		[["Norb", "What happens at the END?"], ["Monty", "They find it was only lonely, sir. It wanted to watch the film."], ["Norb", "..."], ["Norb", "Does it get to SEE the film?"]],
 		[["Monty", "I must ask you not to sit in Row F."], ["Norb", "There ISN'T a Row F."], ["Monty", "Thank you, sir. You'd be amazed how many try."]]],
 	"Noreen": [
 		[["Noreen", "Is that robe a WASH robe, or a robe you've WASHED?"], ["Norb", "It's a robe with a HISTORY."], ["Noreen", "I can see that, love. That's a 1988 collar. They don't make them that KIND any more."]],

@@ -11,7 +11,7 @@ extends RefCounted
 
 const NEWS := {"spy": {"when": ["card", 5], "in": "basement", "thing": "sp_catalog", "say": ["Under the mattress", "There's a corner of something sticking out. He's had it since he was seven."], "c": "7ad8c8"}}
 const NAMES := {"The Catalog": "7ad8c8"}
-const HATS := [["sp_nose", "Disguise No. 4", "It's a hat, glasses, a nose, and a mustache. Underneath, I've got glasses, a nose and a mustache.", "won"], ["sp_dish", "The Big Ear (Wearable)", "It turns when I turn. I can hear my own HAT.", "won"]]
+const HATS := [["sp_nose", "Disguise No. 4", "It's a hat, glasses, a nose, and a mustache. Underneath, I've got glasses, a nose and a mustache.", "won"], ["sp_dish", "The Big Ear (Wearable)", "It turns when I turn. I heard a man two streets away decide against SOUP.", "won"]]
 const MEDALS := {"sp_gear": ["Fully Equipped", "Everything in the catalog. I was SEVEN when I circled it.", "Get one of everything in the spy catalog."],
 	"sp_jobs": ["Discreet Inquiries", "Fifteen secrets. I've told NOBODY. I've told Biscuits.", "Do every job that's left behind the loose brick."],
 	"sp_state": ["A Government", "Population: one. Possibly two. She's thinking about it.", "Get allowed to order from the last page of the catalog."]}
@@ -226,7 +226,7 @@ static func mom(s: Story) -> void:
 
 static func dale(s: Story) -> void:
 	await Workshop.say(s, [["Norb", "I want a license, Dale. To investigate. PRIVATELY."], ["Sheriff Buckley", "I've been hearing about you. I've been hearing it from people who told me not to tell you they'd told me."], ["Sheriff Buckley", "There's an exam. It's one question. What's the first thing you do, when you get to the scene?"]])
-	await Workshop.quiz(s, ["\"Dust EVERYTHING.\"", "\"Tell everybody not to touch the doughnuts.\"", "\"Look for the ONE thing that's out of place.\""], [["Sheriff Buckley", "It'd be nice. Nobody's ever dusted in here. But no."], ["", ""], ["Sheriff Buckley", "That's in the movies, son. In here it's all out of place. Try again."]], 1)
+	await Workshop.quiz(s, ["\"Dust EVERYTHING.\"", "\"Tell everybody not to touch the donuts.\"", "\"Look for the ONE thing that's out of place.\""], [["Sheriff Buckley", "It'd be nice. I found a sandwich under H through K. But no."], ["", ""], ["Sheriff Buckley", "That's in the movies, son. In here it's all out of place. Try again."]], 1)
 	await Workshop.say(s, [["Sheriff Buckley", "That's right. You'd be amazed how many get that wrong."], ["Sheriff Buckley", "There. \"PRIVATE INVESTIGATOR.\" I've laminated it. The laminator's the best thing in this building."], ["Norb", "There's a hair in it."], ["Sheriff Buckley", "That's so nobody can forge it."]])
 	_up(s, 2, "Allowed: a licensed investigator", "The Big Ear. The Mouse Car. I've got a LICENSE. I'm going to read it in the bath.")
 

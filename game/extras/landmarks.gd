@@ -190,7 +190,7 @@ static func _boxes(p: Place, x: int, z: int) -> void:
 	p.put("board", x + 13.6, f + 0.1, 0, {"t": "BOXES", "w": 6.0, "y": 2.7, "c": "7a4a2a", "tc": "ffe8c0", "px": 0.8}, {"free": true})
 	for q: float in [10.0, 40.0]: p.put("ld_vents", x + q, z + 7.0, 0, {}, {"free": true, "y": 3.4})
 	p.put("ld_flat", x + 12.4, f + 1.6, 0, {}, u("ld_b_flat", "Flat boxes", "A thousand boxes, and not one of them's a box YET. They're just waiting to be told."))
-	p.put("ld_truck", x + 5.0, f + 3.2, 0, {"c": "7a4a2a", "t": "BOXES"}, u("ld_b_truck", "A truck", "It's a box. With wheels. Full of boxes. I had to sit down."))
+	p.put("ld_truck", x + 5.0, f + 3.2, 0, {"c": "7a4a2a", "t": "BOXES"}, u("ld_b_truck", "A truck", "It's a box. With wheels. Full of boxes. Who's shipping the boxes to the BOXES?"))
 	p.put("ld_bigbox", x + 37.6, f + 2.4, 0, {}, u("ld_b_big", "A very big box", "It's the first one they ever made. \"DO NOT OPEN.\" It's been here since 1922. Everybody walks past it. EVERYBODY."))
 
 

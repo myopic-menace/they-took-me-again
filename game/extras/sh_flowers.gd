@@ -69,7 +69,7 @@ static func uses(s: Story, id: String) -> bool:
 			Shops.box()["fl_holding"] = 1
 			Sound.play("item")
 			g.ui.toast("A bunch of flowers", "They're in the coat. Talk to somebody he knows to give them away.", Color("a8e8a0"))
-			g.bark(Fresh.of(["I'm carrying flowers. In PUBLIC. I've never felt so easy to see.", "They're for somebody. I'm not saying who. I don't KNOW who."]))
+			g.bark(Fresh.of(["I'm carrying flowers. In PUBLIC. A man held a DOOR for me. That's never happened with a clipboard.", "They're for somebody. I'm not saying who. I don't KNOW who."]))
 			G.save()
 		"sh_trap": await Shops.buy(s, "trap")
 		"sh_mufflers": g.bark(Fresh.of(["He's put a ribbon on one. I asked who it was for. He said, \"A truck.\"", "\"WHISPER QUIET.\" It's hanging next to one that says \"NOT\". There's a customer for everybody."]))

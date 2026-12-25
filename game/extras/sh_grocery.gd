@@ -21,7 +21,7 @@ const FACTS := ["The milk's at the back so that you walk past everything else. I
 	["@Geneva", "She can tell you the price of anything in the store with her eyes shut. She had them shut when I came IN."]]
 
 const HELLO := [["Geneva", "Lane two's open."], ["Norb", "There's only ONE lane."], ["Geneva", "It's lane two, hon."], ["Norb", "What happened to..."], ["Geneva", "We don't open lane one."]]
-const TALK := [[["Norb", "How do they get the holes in the CHEESE?"], ["Geneva", "They don't. They get the cheese around the holes."], ["Norb", "..."], ["Norb", "I need to sit down."]],
+const TALK := [[["Norb", "How do they get the holes in the CHEESE?"], ["Geneva", "They don't. They get the cheese around the holes."], ["Norb", "..."], ["Norb", "Who's buying the HOLES?"]],
 	[["Geneva", "Twenty six years on this register. You know what people buy the day after a wedding?"], ["Norb", "What?"], ["Geneva", "Two of everything. Then they come back with one of them."]],
 	[["Norb", "The door opened before I TOUCHED it."], ["Geneva", "That's Kenny. He's holding it."], ["Norb", "...Hi, Kenny."]],
 	[["Geneva", "Your mother gets the same thing every Saturday, and she reads the label every Saturday."], ["Norb", "She's checking whether they CHANGED it."], ["Geneva", "So that's where you get it."]],

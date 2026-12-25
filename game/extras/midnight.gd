@@ -493,7 +493,7 @@ func _steps() -> Array:
 		"on": {
 			"@Clyde": func() -> void: await talk([["Clyde", "Good night, sir! Same time next time!"]]),
 			"mn_notice": func() -> void:
-				await talk([["Norb", "\"ON SALE SINCE 9 AM.\""], ["Norb", "...This MORNING?"], ["Norb", "There's a pile in the window. There's two HUNDRED of them."], ["Clyde", "Shh."], ["Norb", "Do they KNOW?"], ["Clyde", "Every one of them, sir. Most of them bought theirs at lunch."], ["Norb", "I need to sit down. I need my MOTHER."]])
+				await talk([["Norb", "\"ON SALE SINCE 9 AM.\""], ["Norb", "...This MORNING?"], ["Norb", "There's a pile in the window. There's two HUNDRED of them."], ["Clyde", "Shh."], ["Norb", "Do they KNOW?"], ["Clyde", "Every one of them, sir. Most of them bought theirs at lunch."], ["Norb", "Does my MOTHER know about this?"]])
 				s.done("mn_read")},
 		"after": func() -> void:
 			box()["open"] = true

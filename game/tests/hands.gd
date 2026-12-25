@@ -564,7 +564,8 @@ func clued() -> void:
 	g.story._case("tenders")
 	for i in 900:
 		if g.ui._asking: break
-		if g.ui.talk.visible: await press(JOY_BUTTON_A)
+		if page() != null and not page().ended: page().end(1.0) # there's one last thing to work out first
+		elif g.ui.talk.visible: await press(JOY_BUTTON_A)
 		await frames(3)
 	check(g.ui._asking and g.ui.notes.is_visible_in_tree(), "his clues are there when he's asked for a name")
 	await frames(3)
