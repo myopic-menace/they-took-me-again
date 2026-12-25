@@ -331,8 +331,8 @@ static func robot(g: Game) -> void:
 	for i in 6:
 		if p.path(g.norb.position, p.nearest_free(p.things["pk_row%d" % i].at)).is_empty(): bad.call("he can't walk to stone %d" % i)
 	await s.use("pk_row5")
-	for i in 5: # till they're all down: he gets one or two wrong
-		for n in 6: if not down(i): await s.use("pk_row%d" % i)
+	for i in 5: # till they're all down: he gets one or two wrong, and he can think about it as often as he likes
+		for n in 40: if not down(i): await s.use("pk_row%d" % i)
 		if not down(i): bad.call("nothing's right for " + STONES[i].t)
 		if note().hint == "" or got().size() != 5: bad.call("he's lost count")
 	await s.use("pk_row5")
