@@ -426,6 +426,34 @@ func tracks() -> void:
 
 
 ## What he's found out is on the page of the case, and beside the names when it's time to say one. A wrong one puts a ring round a clue.
+## The card for every case there is, with all it could ever say, and the ranks.
+func standing() -> void:
+	for large in [false, true]:
+		Settings.large = large
+		Kit.grow_text(large)
+		for c: Dictionary in Cases.LIST:
+			if not c.has("q"): continue
+			var m := Standing.Card.new({"c": c, "first": true, "points": 4, "was": 100, "cred": 17, "level": 10, "keep": true, "paper": true, "rank": 5, "loose": "LOOSE END. THAT'S 12, UP ON THE BOARD"})
+			g.ui.over.add_child(m)
+			if m.tall > 800.0: check(false, "%s fits on its card (%d)" % [c.id, m.tall])
+			m.free()
+	Settings.large = false
+	Kit.grow_text(false)
+	var was := G.cred
+	var owned: Array = G.owned.duplicate()
+	G.extra.erase("standing")
+	G.cred = 250
+	await frames(4)
+	check(int(Standing.box().get("rank", 0)) == 4 and "cr_press" in G.owned and g.ui._later.filter(func(q: Array) -> bool: return q[2] == Standing.GOLD and "Quoted" in q[0]).size() == 1, "an old save gets its rank at once, and one notice about it")
+	G.cred = 299
+	check(Standing.risen() == 0, "not a minute early")
+	G.cred = 300
+	check(Standing.risen() == 5 and Standing.risen() == 0 and Standing.people_() < 1.0, "and each one once")
+	G.cred = was
+	G.owned = owned
+	G.extra.erase("standing")
+
+
 func clued() -> void:
 	await jump("sheriff")
 	G.flags["files"] = true
@@ -452,13 +480,21 @@ func clued() -> void:
 		await frames(3)
 	check(int(G.cases.tenders) == c.stops.size() and g.ui.notes.visible, "a wrong name, and he can look at them again")
 	await _think()
+	var had := [G.points, G.cred]
 	await press(JOY_BUTTON_A)
 	await read_on()
 	check(int(G.cases.tenders) == -1 and not g.ui.notes.visible, "the right one closes it")
+	check(page() is Standing.Card and G.points == had[0] + 1 and G.cred > had[1], "a card says what he got for it: one point, with a wrong name on the way")
+	await frames(45)
+	await press(JOY_BUTTON_A)
+	await frames(5)
+	check(page() == null and g.busy == 0, "and A files it")
+	await standing()
 	G.cases["golden"] = 2
 	var was := g.story.now
 	g.story.now = {"id": "gt_river"}
 	check(Clues.got("golden").size() == 1, "nothing about a mission till he's back from it")
+	check(Clues.away() == "golden" and Cases.clues("golden").x == 1, "and it isn't counted as a clue yet")
 	g.story.now = was
 	check(Clues.got("golden").size() == 2, "and then there is")
 	for q: Dictionary in Cases.LIST:

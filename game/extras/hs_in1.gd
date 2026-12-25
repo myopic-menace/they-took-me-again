@@ -22,7 +22,7 @@ const BOXES := [
 	["GARAGE", "fishtank", "A fish tank", "There's a note taped inside. \"GONE TO THE LAKE. NO HARD FEELINGS.\" It's very neat, for a fish.",
 		[["Norb", "It's a fish tank. There's no fish in it."], ["Hollis", "He rode up front with me."], ["Norb", "Where is he NOW?"], ["Hollis", "He got his own place. He did it inside a week, too. I've never heard the end of it."]]],
 	["PAPERS", "picture", "The lease, framed", "\"The tenant agrees to live at the house NEXT DOOR.\" He's put it up. He says it's the only thing he's ever hung.",
-		[["Norb", "Papers. It's just papers. Electric. A pizza menu. ...This is your lease."], ["Hollis", "Great! I've been wondering who to call about the tap."], ["Norb", "Hollis. What NUMBER is this house?"], ["Hollis", "Why?"], ["Norb", "..."], ["Norb", "You've been in the wrong house for eleven YEARS."],
+		[["Norb", "Papers. It's just papers. Electric. A pizza menu. ...This is your lease."], ["Hollis", "Great! I've been wondering who to call about the faucet."], ["Norb", "Hollis. What NUMBER is this house?"], ["Hollis", "Why?"], ["Norb", "..."], ["Norb", "You've been in the wrong house for eleven YEARS."],
 		["Hollis", "Well, that explains the lady."], ["Norb", "What LADY?"], ["Hollis", "She came by the first night. She had a key. She was very nice about it. She said, \"You look settled.\""], ["Norb", "You had EIGHT BOXES in the hall."], ["Hollis", "I know! It's the kindest thing anybody's ever said to me."], ["Hollis", "...I'm not moving again. I'll have it FRAMED."]]]]
 const HOLLIS := [
 	[["Hollis", "Come in, come in! Excuse the boxes. I've only just moved in."], ["Norb", "When?"], ["Hollis", "Eleven years ago in March."], ["Norb", "..."], ["Norb", "That's not \"just.\" That's a RESIDENT."], ["Hollis", "I do one box, and I have to lie down. You pick. I can't look at them all at once."]],
@@ -81,7 +81,7 @@ const THELMA := [
 	[["Norb", "Do you ever lose anything?"], ["Thelma", "I lost a husband. At the county fair."], ["Norb", "I'm sorry."], ["Thelma", "Oh, no, he turned up. He's shelf four."], ["Norb", "..."], ["Thelma", "His GLASSES, dear. He's at work."]]]
 
 const DELPHINE := [
-	[["Miss Delphine", "Shoes. Hands. Elbows. Sit."], ["Norb", "I'm not here for a lesson."], ["Miss Delphine", "Nobody is. They're here because their mother dropped them off."], ["Norb", "My mother didn't..."], ["Miss Delphine", "She rang ahead."], ["Norb", "..."], ["Miss Delphine", "That is a joke. I have three. One of the notes on this piano has gone bad, and at my age, they all sound like they're trying. Find it for me."]],
+	[["Miss Delphine", "Shoes. Hands. Elbows. Sit."], ["Norb", "I'm not here for a lesson."], ["Miss Delphine", "Nobody is. They're here because their mother dropped them off."], ["Norb", "My mother didn't..."], ["Miss Delphine", "She called ahead."], ["Norb", "..."], ["Miss Delphine", "That is a joke. I have three. One of the notes on this piano has gone bad, and at my age, they all sound like they're trying. Find it for me."]],
 	[["Miss Delphine", "I have taught this town to play for fifty one years."], ["Norb", "Is anybody any good?"], ["Miss Delphine", "The dog at number nine has promise."]],
 	[["Norb", "Can you play something?"], ["Miss Delphine", "I can. I'm saving it."], ["Norb", "For WHAT?"], ["Miss Delphine", "Applause."]],
 	[["Miss Delphine", "Your mother played, you know."], ["Norb", "MOM did? Was she good?"], ["Miss Delphine", "She was loud. In a small town, it comes to the same thing."]],
@@ -144,7 +144,7 @@ static func fit(home: String, r: HsHomes.Fit) -> bool:
 			r.put("hs_in_piano", 4.5, 0.55, 0, {}, "keys", "The piano", "", {"reach": 1.5})
 			r.put("stool", 4.5, 1.4, 0)
 			r.put("hs_in_metronome", 6.0, 0.5, 0, {}, "tick", "A metronome", "Tick. Tick. Tick. It's not counting UP to anything. I asked.")
-			r.put("shelf", 0.35, 1.6, 90, {"of": "books", "n": 3}, "books", "Sheet music", "\"SCALES.\" \"MORE SCALES.\" \"SCALES: THE RECKONING.\"")
+			r.put("shelf", 0.35, 1.2, 90, {"of": "books", "n": 3}, "books", "Sheet music", "\"SCALES.\" \"MORE SCALES.\" \"SCALES: THE RECKONING.\"")
 			r.put("chair", 0.6, 3.6, 90, {}, "wait", "The waiting chair", "It's where the mothers sit. Somebody's scratched \"HOW LONG\" on the arm.")
 			r.put("chair", 0.6, 4.3, 90)
 			r.put("poster", 2.4, 0.07, 0, {"t": "PRACTICE.\nI CAN TELL.", "px": 0.16}, "sign", "A sign", "She CAN tell. I haven't even touched it, and she can tell.")
@@ -314,7 +314,7 @@ static func _look_in(s: Story, spot: String) -> void:
 	Sound.play("pop")
 	if _spot == "behind":
 		_spot = ""
-		await Workshop.say(s, [["Nora", "Boo."], [func() -> void: Sound.play("scream", -8.0)], ["Norb", "How long have you been BEHIND me?"], ["Nora", "Since the front door. Since the MAILBOX."], ["Norb", "I turned round. I turned round FOUR TIMES."], ["Nora", "I know, dear. So did I."],
+		await Workshop.say(s, [["Nora", "Boo."], [func() -> void: Sound.play("scream", -8.0)], ["Norb", "How long have you been BEHIND me?"], ["Nora", "Since the front door. Since the MAILBOX."], ["Norb", "I turned around. I turned around FOUR TIMES."], ["Nora", "I know, dear. So did I."],
 			["Nora", "That was my best one. I've been saving it since 1987. I never had anybody come back eight times to see it."], ["Norb", "..."], ["Norb", "Nobody's ever wanted me to FIND them before."], ["Nora", "Well. You keep looking. That's rare."]])
 		HsHomes.done("hide")
 		G.nerve = minf(1.0, G.nerve + 0.3)
@@ -447,7 +447,7 @@ static func _mitten(s: Story) -> void:
 	await Workshop.quiz(s, ["By the Falls, looking UP", "In a snowball fight", "At a party"], [["Thelma", ""], ["Thelma", "I don't think you were in many of those, dear."], ["Thelma", "You didn't stay long enough to take them off."]], 0)
 	await Workshop.say(s, [["Thelma", "Looking up. Yes. You stood there till your nose went blue. I was on the bench. What's written inside?"]])
 	await Workshop.quiz(s, ["My name", "A secret code", "\"L\""], [["Thelma", ""], ["Thelma", "It says NORB. If that's a code, it's not a good one."], ["Thelma", "There's an L on the other hand, I expect."]], 0)
-	await Workshop.say(s, [["Thelma", "In your mother's writing. I'd have brought it round, but I only had a first name. And then you got so tall."], ["Thelma", "One more. What were you worried about?"]])
+	await Workshop.say(s, [["Thelma", "In your mother's writing. I'd have brought it over, but I only had a first name. And then you got so tall."], ["Thelma", "One more. What were you worried about?"]])
 	await Workshop.choose(s, ["That they'd come", "That they wouldn't"])
 	await Workshop.say(s, [["Thelma", "..."], ["Thelma", "Well. It's yours. Would you like it back?"], ["Norb", "..."], ["Norb", "It won't fit. And I'd only LOSE it."], ["Norb", "Can it stay here? It's the only thing I've ever lost that somebody was looking after."], ["Thelma", "I'll change the label."]])
 	HsHomes.done("lost")

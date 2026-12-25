@@ -635,16 +635,16 @@ const TOWN := [
 		"truth": "Nobody's stealing socks. Somebody's keeping the lonely ones company.", "end": "The box with my name on it has a second label. \"DELIVER TUESDAY. HE'LL NEED THEM. N.P.\""},
 
 	# ---------------------------------------------------------------- things that are only what they are
-	{"id": "loaf", "from": 1, "title": "What's In The Meatloaf", "lead": "I've eaten it four thousand times. There's something IN it. It's warm. It's sweet. It makes me feel SAFE. That's a SEDATIVE.",
+	{"id": "loaf", "from": 1, "title": "What's In The Meatloaf", "lead": "I've eaten it four thousand times. There's a secret ingredient. If the frozen food people ever get hold of it, she's FINISHED. I've got to find it first.",
 		"stops": [
-			{"at": "stove", "hint": "Start at the source. Mom's stove, in the kitchen.", "talk": [["Norb", "It's simmering. It's always simmering. She never writes anything down."], ["Norb", "It smells like being six. What KIND of chemical smells like being SIX?"]]},
+			{"at": "stove", "hint": "Start at the source. Mom's stove, in the kitchen.", "talk": [["Norb", "It's simmering. It's always simmering. She never writes anything down."], ["Norb", "It smells like being six. How do you get THAT in a pan?"]]},
 			{"at": "fridge", "hint": "Take a sample. The fridge.", "talk": [["Norb", "One sample. For science."], ["Norb", "...And a second sample. To check the first one."], ["Norb", "The science is going very well."]]},
 			{"at": "tupper", "hint": "There might be a recipe. Look in the Tupperware.", "talk": [["Norb", "There's a card, under the lids. \"MEATLOAF. BEEF. ONION. EGG. AND...\""], ["Norb", "And then it's just a heart. She's REDACTED it. With a HEART."]]}],
-		"at": "@Mom", "hint": "Confront the chef.", "talk": [["Norb", "Mom. I know about the loaf."], ["Mom", "Did you find the hair, hon? That's mine."]],
-		"q": ["It's a SEDATIVE", "It's from SPACE", "It's KETCHUP"], "right": 2,
-		"wrong": ["You fell asleep because it was four in the morning, honey.", "Only the onions, hon. I'm kidding. Eat.", ""],
+		"at": "@Mom", "hint": "Ask the chef.", "talk": [["Norb", "Mom. I know about the loaf."], ["Mom", "I should hope so, hon. You've had four slices."]],
+		"q": ["It's CINNAMON", "It's from SPACE", "It's KETCHUP"], "right": 2,
+		"wrong": ["I tried cinnamon once, honey. In 1994. We had pancakes.", "Only the onions, hon. I'm kidding. Eat.", ""],
 		"after": [["Mom", "It's ketchup, honey. It's always been ketchup."], ["Norb", "Then what's the HEART for?"], ["Mom", "That's how long it needs. It's about one song. So I hum one."], ["Norb", "What song?"], ["Mom", "The one that used to get you to sleep."], ["Norb", "...Could you hum it now? For the FILE."]],
-		"truth": "Beef, onion, egg, ketchup, and one song. It isn't a sedative. It's just home.", "end": "There's a second card behind the first. \"MEATLOAF FOR ONE HUNDRED. TUESDAY. HE MUSTN'T SMELL IT. N.P.\""},
+		"truth": "Beef, onion, egg, ketchup, and one song. The frozen food people can have the list. They'll never get the song.", "end": "There's a second card behind the first. \"MEATLOAF FOR ONE HUNDRED. TUESDAY. DON'T LET HIM SMELL IT. N.P.\""},
 
 	{"id": "hatgnome", "from": 4, "title": "Hat A Gnome", "lead": "There's a stall at the fair. You throw hats at gnomes. Nobody's won since 1988. The prize is under a cloth. WHY'S IT UNDER A CLOTH?",
 		"stops": [
@@ -838,6 +838,8 @@ static func find(id: String) -> Dictionary:
 		return Petty.now()
 	if id == "hiding":
 		return Secrets.now()
+	if Sides.mine(id):
+		return Sides.now(id)
 	var i := nth(id)
 	return Plus.mix(LIST[i]) if i >= 0 else Chores.find(id)
 
@@ -848,6 +850,8 @@ static func next(id: String) -> Dictionary:
 		return Petty.next()
 	if id == "hiding":
 		return Secrets.next()
+	if Sides.mine(id):
+		return Sides.next(id)
 	if id == "last":
 		if not G.cases.has("last") or G.cases.last < 0:
 			return {}
@@ -863,9 +867,11 @@ static func next(id: String) -> Dictionary:
 static func clues(id: String) -> Vector2i:
 	var c := find(id)
 	var all: int = c.get("stops", []).size()
-	if id == "last" or c.has("chore") or c.has("tip") or id in ["petty", "hiding"]: return Vector2i.ZERO
+	if id == "last" or c.has("chore") or c.has("tip") or id in ["petty", "hiding"] or Sides.mine(id): return Vector2i.ZERO
 	var n := int(G.cases.get(id, 0))
-	return Vector2i(all if n < 0 else mini(n, all), all)
+	if n < 0: return Vector2i(all, all)
+	n = mini(n, all)
+	return Vector2i(n - (1 if n > 0 and Clues.still_on(c.stops[n - 1]) else 0), all) # a mission's clue comes at the end of it
 
 
 ## The same, in words.
@@ -924,12 +930,13 @@ static func part(id: String) -> int:
 	if id in ["ch7", "ch8", "ch9", "ch10", "last"]: return 0
 	if id == Track.STORY: return part(Track._mission().get("id", "")) if Track.kind(id) == "MISSION" else 0 # a mission goes where its case does
 	if id == "": return 2
+	if Sides.mine(id): return 3
 	return 2 if id == "hiding" or find(id).get("stops", []).any(func(s: Dictionary) -> bool: return s.has("story")) else 1
 
 
 ## The page that lists them all.
 class Files extends Mini:
-	const PARTS := ["MAIN STORY", "QUICK CASES", "LONG EPISODES", "CLOSED"]
+	const PARTS := ["MAIN STORY", "QUICK CASES", "LONG EPISODES", "AROUND TOWN", "CLOSED"]
 	const ROOM := 412.0 # how much of the list there's room for
 	var at_ := 0
 	var top := 0 # the first line on the page. A line is a case, or what a few of them come under
@@ -981,13 +988,14 @@ class Files extends Mini:
 			l.append("petty")
 		if Secrets.on() and Secrets.ready():
 			l.push_front("hiding")
+		l += Sides.listed()
 		for c: Dictionary in Chores.open(): # the ones he's on
 			if G.follow == c.id or int(G.cases.get(c.id, 0)) > 0: l.append(c.id)
 		if Track.story_goal() != "": l.push_front(Track.STORY)
 		var out: Array = []
 		lines.clear()
 		for i in PARTS.size():
-			var some := l.filter(func(k: String) -> bool: return (3 if _shut(k) else Cases.part(k)) == i)
+			var some := l.filter(func(k: String) -> bool: return (4 if _shut(k) else Cases.part(k)) == i)
 			if some.is_empty(): continue
 			lines.append("%s: %d" % [PARTS[i], some.size()] if i > 0 else PARTS[i])
 			for k: String in some:
@@ -1080,6 +1088,7 @@ class Files extends Mini:
 	func _draw() -> void:
 		frame("THE BASEMENT FILES", "")
 		folder()
+		_standing()
 		var l := ids()
 		if l.is_empty(): # just a town, on a quiet day
 			middle(area.get_center() + Vector2(0, -14), "Nothing's open. Nothing's even AJAR.", 26, UI.TEXT)
@@ -1171,6 +1180,7 @@ class Files extends Mini:
 		sheet.draw_set_transform(Vector2.ZERO)
 		y = _para(y, Kit.bold, Track.title(id), 28, ink, 300)
 		if not _shut(id) and Track.title(id).to_upper() != "THE " + Track.kind(id): y = _para(y, Kit.bold, _sort(id), 19, Color("3a6a3a"), 300)
+		if not _shut(id) and c.has("q") and not c.has("tip") and not c.has("daily"): y = _para(y, Kit.bold, Standing.offer(id), 18, Color("7a5a20"), 300)
 		y += 6
 		y = maxf(y, 112.0 - scroll)
 		if id == Track.STORY:
@@ -1207,11 +1217,19 @@ class Files extends Mini:
 				for q: String in have: y = _para(y, Kit.hand, q, 22, Color("23407a")) + 5
 		tall = y + scroll
 
+	## What they make of him, along the bottom.
+	func _standing() -> void:
+		var at := area.position + Vector2(410, 516)
+		text(at, "Credibility %d: %s" % [G.cred, Standing.name_of()], 17 if Settings.large else 19, Standing.GOLD, Kit.bold)
+		draw_rect(Rect2(at + Vector2(0, 7), Vector2(300, 5)), Color(UI.DIM, 0.35))
+		draw_rect(Rect2(at + Vector2(0, 7), Vector2(300 * Standing.along(G.cred), 5)), Standing.GOLD)
+
 	## What sort of thing it is, and whether he's got time for it.
 	func _sort(id: String) -> String:
 		if id == Track.STORY or Track.kind(id) == "CHORE": return Track.kind(id)
 		if Cases.part(id) == 0: return "MAIN STORY"
 		if Cases.part(id) == 1: return "QUICK CASE"
+		if Cases.part(id) == 3: return "AROUND TOWN"
 		return "LONG EPISODE" + (". The main story waits." if Track.kind(Track.STORY) == "MAIN STORY" and Track.story_goal() != "" else "")
 
 	## The main story, or the mission he's in the middle of: what he's meant to be doing, and what's happened so far.

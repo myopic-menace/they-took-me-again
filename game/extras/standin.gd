@@ -10,13 +10,13 @@ extends RefCounted
 ## Extras.box("standin"): <job>: {"grade", "stars" (the most), "best" (in points), "runs", "paid" (when), "had" [twists]},
 ## "broken" {who: 1}, "mats" {who: how often}, "talk" [[who, words, when]], "met" [jobs]
 
-const NEWS := {"standin": {"when": ["card", 10], "in": "pudding", "thing": "si_papers", "say": ["Somebody's got to do it", "The paper route, the crossing, and the lost property. They're all short of a person. I'm a PERSON."], "c": "9ad07a"}}
+const NEWS := {"standin": {"when": ["card", 10], "in": "pudding", "thing": "si_papers", "say": ["Somebody's got to do it", "The paper route, the crossing, and the lost and found. They're all short of a person. I'm a PERSON."], "c": "9ad07a"}}
 const KEEPS := ["standin"]
 const HATS := [["si_cap", "The Regional Cap", "It says \"PRESS\". You're not supposed to press it. I've PRESSED it.", "won"]]
 const MEDALS := {"si_three": ["Pillar Of The Community", "Three stars, three jobs, no contract. That's called being a FREELANCER.", "Get three stars at each of the jobs he stands in for."],
 	"si_grade": ["Employee Of The Year", "They've run out of ways to make it harder. I've asked.", "Get to the top grade at one of them."]}
 const FACTS := ["In New York they used to fold a paper so that it'd fly. Now it's on a PHONE. You can't hit a dog with a PHONE.", "The man who invented the crosswalk never got to the other side. I can't prove that.",
-	"The most common thing on lost property shelves is one umbrella. Not umbrellas. It's the SAME one.", "The first stop sign was in Detroit. It was white. Nobody stopped. They thought it was SHY.",
+	"The most common thing on lost and found shelves is one umbrella. Not umbrellas. It's the SAME one.", "The first stop sign was in Detroit. It was white. Nobody stopped. They thought it was SHY.",
 	"Pigeons know when it's safe to cross. They've got the whole street TIMED.", ["pudding", "Every newspaper's upside down to somebody."], ["@Sheriff Buckley", "Finders keepers isn't the law, Sheriff. I've looked it up. It's only a RHYME."]]
 
 const JOBS := {
@@ -59,7 +59,7 @@ static func job_of(id: String) -> String:
 static func left() -> Array:
 	var n := 0
 	for k: String in JOBS: n += num(k, "stars")
-	return [["Stars for standing in", n, JOBS.size() * 3, "The paper route, the crossing, and the lost property, all on Maple Street.", "There's a wagon full of papers on Maple Street."]] if ready() else []
+	return [["Stars for standing in", n, JOBS.size() * 3, "The paper route, the crossing, and the lost and found, all on Maple Street.", "There's a wagon full of papers on Maple Street."]] if ready() else []
 
 
 static func people(p: Place) -> void:

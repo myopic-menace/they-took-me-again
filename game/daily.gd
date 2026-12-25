@@ -12,15 +12,15 @@ const WHO := [
 	["gnomes", "THE GNOMES' DAY SHIFT", "The gnomes. The ones who work DAYS. Everybody watches the lawn at night. NOBODY watches it at noon.", [0, 0, 0, 0]],
 	["pigeons", "THE PIGEONS", "Pigeons. In broad daylight. They looked right AT me, and one of them did a little walk.", [0, 0, 0, 1]],
 	["geese", "THE GEESE", "The geese. I should've known by the VOLUME.", [0, 0, 1, 2]],
-	["toasters", "THE TOASTERS", "The toasters. They only work mornings, and they can't keep QUIET about it.", [0, 0, 1, 1]],
-	["moon", "THE MOON", "It's the Moon. It's right there. It's been right there the whole TIME, looking around.", [1, 1, 0, 0]],
+	["toasters", "THE COOKIE SCOUTS", "The cookie scouts. Small, up early, and they can't keep QUIET. There's probably a BADGE for this.", [0, 0, 1, 1]],
+	["moon", "THE MOON PEOPLE", "Whoever runs the Moon. It's a big outfit. Nights only, not a word to anybody, and they track in the DUST.", [1, 1, 0, 0]],
 	["founder", "THE FOUNDER'S GHOST", "Ezekiel Pudding. He's a hundred and fifty years late, he's bronze, and he's on the MOVE.", [1, 1, 1, 0]],
 	["submarine", "A SUBMARINE", "A submarine. Don't tell me the pond's too shallow. That's what a submarine would SAY.", [1, 1, 0, 2]],
 	["league", "A RIVAL BOWLING LEAGUE", "A rival bowling league. From out of town. They came at night, they spilled their sodas, and they HIGH FIVED.", [1, 1, 1, 2]],
 	["tender", "BIG TENDER", "Big Tender. Big, loud, in the daytime, crumbs everywhere. They're not even HIDING it.", [1, 0, 1, 1]],
 	["post", "THE POST OFFICE", "The post office. Every day. In a uniform. In a TRUCK. The quietest army in the world.", [1, 0, 0, 3]],
 	["future", "ME, FROM THE FUTURE", "It was me. From the future. I've put on weight, and I still can't close a door. I left LINT.", [1, 0, 1, 3]],
-	["clouds", "THE CLOUDS", "The clouds. Huge. Silent. Everybody can see them, and nobody's got them on a LIST. I've got a list.", [1, 0, 0, 2]],
+	["clouds", "THE CLOUD SEEDERS", "The cloud seeders. A big plane, in broad daylight, and everything under it's WET. That one's REAL. You can look it up.", [1, 0, 0, 2]],
 ]
 const KINDS := [["SIZE", ["SMALL", "HUGE"]], ["WHEN", ["BY DAY", "AT NIGHT"]], ["NOISE", ["QUIET", "LOUD"]], ["LEFT BEHIND", ["DIRT", "CRUMBS", "WATER", "LINT"]]]
 ## What gives it away: KINDS, then which, then ways of saying it. %s is whatever he's looking at.
