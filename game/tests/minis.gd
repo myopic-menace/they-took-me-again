@@ -63,6 +63,8 @@ func _ready() -> void:
 			m.t = 2.0; m.hum = 0.3
 			for i in 95: m.step(0.05)
 		if w == "cover_games:banner": m.x = 420.0; m.up = [true, false, false, true, false] as Array[bool]; m.said = m.AWE[1]; m.t = 9.0
+		if w == "whospoon:noise": m.n = 3; m._go(2)
+		if w.begins_with("whospoon:block"): m.t = 6.0; m.to = 1; m.at_ = 0.9; m.me = 0.2 if m.zib else 0.95; m.peek = 0.3 if m.zib else 0.0; m.said = m.ASKS[int(m.zib)][1]
 		if w == "sew":
 			for k: String in m.WAY.slice(0, 5): m._put(k)
 			m.pull = 0.0
