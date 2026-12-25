@@ -29,7 +29,7 @@ const JOBS := {
 		[["Gus", "She's looking at it."], ["Norb", "Does she like it?"], ["Gus", "She's looking at it."]]],
 	"c_carl": ["couch", "Carl", "COUCH. THERE'S A CORNER. THERE'S A PLANT IN THE CORNER. MIND PHIL.", {"plan": "ell", "c": "4a7a5a"},
 		[["Carl", "There's one corner. I'd have moved the plant, only he's settled."], ["Norb", "The plant's called PHIL?"], ["Carl", "He came with it."]],
-		[["Carl", "That's lovely, that. That's the same distance from the wall at both ends."], ["Norb", "You MEASURED it?"], ["Carl", "I haven't yet."]]],
+		[["Carl", "Now that's lovely. That's the same distance from the wall at both ends."], ["Norb", "You MEASURED it?"], ["Carl", "I haven't yet."]]],
 	"c_wanda": ["couch", "Wanda", "COUCH, BACK ROOM. PLEASE NOTE THE VASE.", {"plan": "ess", "c": "c84a5a"},
 		[["Wanda", "It's for the back room, hon. I've been on my feet since 1988."], ["Norb", "What's wrong with the vase?"], ["Wanda", "Nothing. That's what I'd like you to note."]],
 		[["Wanda", "Look at that. I could sit down."], ["Norb", "ARE you going to sit down?"], ["Wanda", "Oh, I shouldn't think so, hon."]]],
@@ -93,7 +93,7 @@ const JOBS := {
 	"w_gus": ["wash", "Gus", "NORTH SIDE OF THE BARN. THERE'S A COW UNDER THERE. A PAINTED ONE.", {"wall": "gus", "found": "It's a wanted poster for a COW. It's got the wrong number of legs."},
 		[["Gus", "My granddad painted it. So folks'd know who to bring back."], ["Norb", "Did it work?"], ["Gus", "They brought back everybody else's."]],
 		[["Gus", "Five legs. He always said that one was the tail. We never liked to say."]]],
-	"w_mom": ["wash", "Mom", "The side of the garage, sweetheart. Take your time over it. Mom x", {"wall": "mom", "found": "That's MINE. I did that. I was SIX. I'd got the lights right and EVERYTHING."},
+	"w_mom": ["wash", "Mom", "The side of the garage, sweetheart. Take your time over it. Mom x", {"wall": "mom", "found": "That's MINE. I did that. I was SIX. I got the lights right and EVERYTHING."},
 		[["Mom", "It's only the garage, Norbert. It's gone a bit green."], ["Norb", "I'm a PROFESSIONAL. I'll be the judge of how green it is."], ["Mom", "Go gently at the bottom. It's only chalk paint."]],
 		[["Norb", "You never painted OVER it."], ["Mom", "Well, no. I had the ladder out once."], ["Mom", "You'd put your hat on me. In the picture. I've always liked that."], ["Norb", "...That's so they couldn't read your MIND."], ["Mom", "I know, sweetheart."]]],
 	"m_mom": ["mow", "Mom", "The back lawn, sweetheart. The mower's a bit keen. Mom x", {"lawn": "mom"},
@@ -134,7 +134,7 @@ const JOBS := {
 		[["Kiran", "There's one left over. It's still on."], ["Norb", "What's it plugged INTO?"], ["Kiran", "Let's leave that one."]]],
 	"n_wanda": ["knot", "Wanda", "SPAGHETTI NIGHT, HON. IT'S SET. I NEED SOMEBODY WITH PATIENCE, OR A FORK.", {"knot": "pasta"},
 		[["Wanda", "I left it for one minute. It was the wrong minute."], ["Norb", "You want me to untangle SPAGHETTI."], ["Wanda", "Wash your hands, hon."]],
-		[["Wanda", "Look at that. That's served in a LINE, that is. I could charge double."], ["Norb", "Did I hear \"charge DOUBLE\"?"], ["Wanda", "Not to you, hon."]]],
+		[["Wanda", "Look at that. Now THAT'S served in a line. I could charge double."], ["Norb", "Did I hear \"charge DOUBLE\"?"], ["Wanda", "Not to you, hon."]]],
 	"n_lou": ["knot", "Lonesome Lou", "CABLES AT THE STATION. ONE OF THEM IS THE STATION.", {"knot": "radio"},
 		[["Lonesome Lou", "Don't unplug the gray one, friend."], ["Norb", "They're ALL gray."], ["Lonesome Lou", "Then you see my trouble."]],
 		[["Lonesome Lou", "And we're back, folks. We've been off since Sunday, it turns out."], ["Norb", "Did anybody CALL?"], ["Lonesome Lou", "Nobody could've got through. That's what I'm going to tell myself."]]],
@@ -144,12 +144,12 @@ const JOBS := {
 	"n_gary": ["knot", "Gary", "MALL LIGHTS. ALL OF THEM. THE OTHER GUY PUT THEM AWAY. THERE ISN'T ANOTHER GUY.", {"knot": "more"},
 		[["Gary", "Three hundred feet. I wound it around my arm."], ["Norb", "And then?"], ["Gary", "And then I needed my arm."]],
 		[["Gary", "I'm going to write down how you did that."], ["Norb", "I moved the ENDS."], ["Gary", "Slower."]]]}
-const AGAIN := {"couch": ["It's got to go back. I've changed my mind. It was better there. I THINK it was.", "It's the same couch. It's a new CARPET. Nobody moves twice for a carpet, I said. They're moving twice.", "They've sat on it. They've had a think. It's facing the wrong WAY."],
+const AGAIN := {"couch": ["It's got to go back. I've changed my mind. It was better there. I THINK it was.", "It's the same couch. It's a new CARPET. Nobody moves twice for a carpet, I said. They're moving twice.", "They've sat on it. They've talked it over. It's facing the wrong WAY."],
 	"bag": ["It's the same groceries. They've EATEN the other ones.", "Same list as before. I know this list. I've SEEN this list. I'm going to pack it better.", "They asked for me. By NAME. Well, by \"him\"."],
 	"wash": ["It's gone green again. It's a wall. It's OUTSIDE.", "There's been weather. There's been a BIRD. I'm needed.", "It's the same wall, and I've got a fresh tank, and I know where the WINDOW is."],
 	"mow": ["It's grown BACK. That's all grass knows how to do.", "Same lawn. Same mower. The gnomes have been MOVED. They've been moved back.", "It's an inch too long. I didn't measure it. They did."],
 	"knot": ["It was straight when I LEFT it.", "Somebody's put it in a drawer. That's all it takes. Everybody knows about DRAWERS.", "It's done it again. I think it likes the COMPANY."]}
-const PAID := ["It's a mess. They paid me ANYWAY. I think it was to stop.", "It's done. Nobody said it was GOOD. Somebody said \"oh\".", "That's a good job, that. I'd have had ME back.", "PERFECT. They don't make them like me. There was only the one."]
+const PAID := ["It's a mess. They paid me ANYWAY. I think it was to stop.", "It's done. Nobody said it was GOOD. Somebody said \"oh\".", "That's good work. I'd have had ME back.", "PERFECT. They don't make them like me. There was only the one."]
 const PAY := [4, 8, 11, 15] # by stars
 const FIRST := 5 # and that much more the first time
 

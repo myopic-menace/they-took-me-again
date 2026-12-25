@@ -295,7 +295,7 @@ func steps() -> Array:
 			g.norb.turn(PI, true)
 			await say("Guard", "You stood still, sir. So I went around you. It was like a DANCE.")
 			if k > 0.9: await say("Norb", "Not moving's my best sport. I've been in training since school.")
-			else: await say("Norb", "We hit each other. A LOT. Is your eye all right? You've only got the ONE.")
+			else: await say("Norb", "We hit each other. A LOT. Is your eye all right? You've only got ONE.")
 			await say("Plorb", "And who was meant to go first?")
 			await say("Norb", "Nobody KNOWS. Nobody's EVER known. People have DIED out there, Plorb. Of old AGE. In BANKS.")
 			await say("Plorb", "Finding. Two humans can be stopped by one door. We suggest more doors.")

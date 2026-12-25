@@ -45,7 +45,7 @@ const CASES := [
 				["Norb", "The last bag. \"IF YOU FOUND THIS, YOU ARE VERY SMART. NOW PUT IT BACK.\""], ["Norb", "I AM very smart."], ["Norb", "...Why would a thief want me to put it BACK?"]]},
 			{"at": "bi_hedge", "place": "pudding", "mini": "bike:fix", "hint": "One wheel, one chain, one seat. And there's a bicycle in the hedge, waiting.", "got": "It wasn't broken. It was taken apart, CAREFULLY. By somebody who liked it.", "talk": [
 				["Norb", "Come on out. It's all right. It's only ME."], ["Norb", "One wheel. One chain. One seat. And half a stick of butter, for the squeaks."]], "then": [
-				["Norb", "There's one screw left over. There's ALWAYS one left over. That's how you know it's finished."], ["Norb", "The FACT FINDER rides again."], ["Norb", "It's smaller than I remember. ...EVERYTHING was bigger, then."], ["Norb", "Now. Who TOOK it?"]]},
+				["Norb", "There's one screw left over. There's ALWAYS one left over. It's a SPARE. It came with a bike."], ["Norb", "The FACT FINDER rides again."], ["Norb", "It's smaller than I remember. ...EVERYTHING was bigger, then."], ["Norb", "Now. Who TOOK it?"]]},
 		],
 		"at": "@Mom", "place": "pudding", "hint": "Mom was home that day. Mom sees everything. She just doesn't SAY.", "talk": [
 			["Norb", "Mother. The bicycle. I've got a suspect."], ["Mom", "You FOUND it! Oh, honey."], ["Norb", "Somebody took it apart, and hid it in a hedge, and left NOTES."], ["Mom", "Mm hm. And who do you think that was, hon?"]],
@@ -62,7 +62,7 @@ const SKID := ["It's not skidding. It's DRIFTING.", "Wet leaves. Nature's BANANA
 ## What he says to whatever was going on in the street, when he'd rather go for a ride. By what it was (trouble.gd).
 const LET_GO := {"goose": "Keep it, goose. I've got WHEELS now.", "roll": "It can roll. I'm going to roll, too.", "paper": "The wind can have the paper. It's READ it by now.", "chicks": "The chickens know where they live.",
 	"duchess": "She'll come home. I'll keep an ear out for PANTING.", "power": "The lights will come back. They always want to know who's WATCHING.", "cow": "The cow's in no hurry. She's got four STOMACHS to get through.",
-	"row": "They can finish the argument without me. I'd have WON it.", "tourist": "He'll find it. It's a town. It's all AROUND him.", "parade": "It's a very good parade. I'll take the other STREET.", "balloon": "Goodbye, balloon. Say hello to THEM."}
+	"row": "They can finish the argument without me. I'd have WON it.", "tourist": "He'll find it. It's a town. It's all AROUND him.", "parade": "I don't join parades. I overtake them. On the other STREET.", "balloon": "Goodbye, balloon. Say hello to THEM."}
 const HOP := ["I'm not leaving it. I'm PARKING it.", "Stay.", "Kickstand. Down. PERFECT."]
 const BACK := ["That's the bicycle. I left that on the other side of TOWN. There's a note. \"Found this, hon. Love, Mom.\"", "It's back. It's got a sticker on it. \"PROPERTY OF BARB'S SON.\""]
 

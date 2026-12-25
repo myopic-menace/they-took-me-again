@@ -22,10 +22,10 @@ const ROWS := [
 		{"a": "A diary page, in the grass. \"Saw {a}. Pretended to be a HEDGE.\" It's signed. It's {b}'s.", "b": "It's a photo, from the Post. That's {b}, in the back. That's the biggest nod I've ever SEEN. There's motion blur.", "n": "It's a shop dummy, in a coat like {b}'s. Somebody's left it by the road. {a} waved at a DUMMY."},
 		"They wave at each other now. It's gone too far. They can't STOP."],
 	["park", "the parking space", "That's my space. Everybody knows it's my space. {b} was in it for ELEVEN MINUTES.", "There's no name on it. I looked. I looked for a name for eleven minutes.", "It's about a space. I don't think it's about the space.",
-		{"a": "There's a name on it. It's under a leaf. It says \"{a}\". The leaf's been TAPED DOWN.", "b": "I've measured it. This isn't the space. {a}'s space is the NEXT one along.", "n": "It's not a parking space. It's a loading bay for the library. They've BOTH got a ticket."},
+		{"a": "There's a name on it. It's under a leaf. It says \"{a}\". The leaf's been TAPED DOWN.", "b": "I've measured it. This isn't the space. {a}'s space is the NEXT one over.", "n": "It's not a parking space. It's a loading bay for the library. They've BOTH got a ticket."},
 		"They take turns. Neither of them drives."],
 	["recipe", "the secret ingredient", "{b} made my gravy. MY gravy. I never told anybody what's in it, and there it WAS.", "It's my grandmother's recipe. It says so. It's got her thumb on it.", "It's nutmeg. Everybody KNOWS it's nutmeg. Don't say I said.",
-		{"a": "A recipe card, in {b}'s writing. \"{a}'s gravy. LISTENED THROUGH THE WALL.\"", "b": "It's a very old card. There's a thumbprint in gravy, and it's dated 1931. {b}'s telling the TRUTH.", "n": "It's the back of a stock cube box. It's the same recipe. It's on EVERY box."},
+		{"a": "A recipe card, in {b}'s writing. \"{a}'s gravy. LISTENED THROUGH THE WALL.\"", "b": "It's a very old card. There's a thumbprint in gravy, and it's dated 1931. {b}'s telling the TRUTH.", "n": "It's the back of a bouillon cube box. It's the same recipe. It's on EVERY box."},
 		"They're making it together. It's got twice as much nutmeg in it. I can't feel my TEETH."],
 	["noise", "the noise", "There's a noise, from {b}'s. At night. It goes \"wub\".", "That's not me. I hear it as well. I thought it was {a}.", "Wub? No. It's more of a \"wob\".",
 		{"a": "It's a receipt. {b} bought a TUBA. In the SALE.", "b": "It's a washing machine, with one shoe in it. It's {a}'s shoe.", "n": "It's a frog. He's in the drain. The drain makes him sound like a much bigger FROG."},
@@ -67,7 +67,7 @@ const VOICE := {
 	"Kiran": {"m": ["Hey, man. I'm not mad. I'm, like, next door to mad."], "d": ["Whoa. Okay. That's not how it went."], "g": ["Aw, man. That's a weight off. That's, like, a whole microwave off."], "b": ["Dude. That was a LOT to say to a person. If it's wrong."], "t": 1},
 	"Wanda": {"m": ["Sit down, sugar. I'm going to say something about somebody."], "d": ["Is that what I did? Is it, now?"], "g": ["Well, bless your heart, hat and all. That's a pie on the house. In spirit."], "b": ["Sugar. I've poured coffee on people for less."], "t": 1},
 	"Dot": {"m": ["You want to know who I'm not talking to?"], "d": ["Prove it, hon."], "g": ["Huh. All right, then. I'll have to find something else to be mad at."], "b": ["You've got some nerve. I'd charge you for it, but it's not on the list."], "t": 0},
-	"Mom": {"m": ["I don't like to say anything, sweetie. So sit down, this'll take a while."], "d": ["Oh, I'd never. Well. I'd never on PURPOSE."], "g": ["You sorted it OUT? My Norbert? I'm calling your aunt."], "b": ["We don't say things like that about people, hon. Not until we're sure. Then we say them quietly."], "t": 1},
+	"Mom": {"m": ["I don't like to say anything, sweetie. So sit down, this'll take a while."], "d": ["Oh, I'd never. Well. I'd never on PURPOSE."], "g": ["You figured it OUT? My Norbert? I'm calling your aunt."], "b": ["We don't say things like that about people, hon. Not until we're sure. Then we say them quietly."], "t": 1},
 }
 const WAYS := ["Say it straight.", "Say it gently.", "Get the diagram out."]
 const TOLD := [ # what he says, each way
@@ -93,7 +93,7 @@ const OUT := {
 	"Dot": [[45.4, 62.0, 20, "stand", ["I'm on a break. The pumps know."], [["Norb", "Who's on the REGISTER?"], ["Dot", "Honesty box."], ["Norb", "What's IN it?"], ["Dot", "A button. And a note that says \"sorry\"."]]],
 		[12.2, 45.2, 0, "stand", ["I came to see the grass. It's all right."], [["Dot", "Doctor says I need twenty minutes of nature."], ["Norb", "How long have you been out?"], ["Dot", "I can see a tree from here. I'm counting it."]]]],
 	"Mom": [[26.0, 35.6, 60, "stand", ["Yoo hoo! It's only me! And him!", "Have you got a coat, sweetie?"], [["Mom", "I'm heading over to Ida's, hon. She's got a new puzzle."], ["Norb", "What's it OF?"], ["Mom", "It's of our house, sweetie. It's a thousand pieces."]]],
-		[74.0, 36.4, 0, "stand", ["Look at you, out in the DAYLIGHT.", "Stand up straight, love."], [["Norb", "Mother. You're BLOWING my COVER."], ["Mom", "I know, sweetie. I brought you a sandwich for it."]]]],
+		[74.0, 36.4, 0, "stand", ["Look at you, out in the DAYLIGHT.", "Stand up straight, hon."], [["Norb", "Mother. You're BLOWING my COVER."], ["Mom", "I know, sweetie. I brought you a sandwich for it."]]]],
 }
 
 ## What went on while nobody was looking, and how it left them: [words, better or worse]

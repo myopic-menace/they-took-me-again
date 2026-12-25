@@ -23,7 +23,7 @@ const SITS := {
 			["dresser", "One clean shirt each. The gray.", "Gray, and the other gray.", "They're going to go out in different GRAYS."]],
 		"end": [["One Peterson", "How was it?"], ["Norb", "I've been in the same room fourteen times, and I've only been in it SEVEN."], ["One Peterson", "Did he ask about me?"], ["Norb", "He wasn't HERE."], ["One Peterson", "No. ...But he would've."]],
 		"more": [[["One Peterson", "We went to the movies. We sat at opposite ends."], ["Norb", "Was it good?"], ["One Peterson", "He laughed at the same bits. I could hear him."]], [["One Peterson", "We split a dessert."], ["Norb", "That's a big STEP."], ["One Peterson", "We split it before we ordered it. Two spoons. Two plates. Two desserts."]]]},
-	"cop": {"in": Vector3(28.5, 0, 13.0), "back": "Sheriff Buckley", "how": "Mind the cans. There's a man asleep in the cell.",
+	"cop": {"in": Vector3(28.5, 0, 13.0), "back": "Sheriff Buckley", "how": "Watch the cans. There's a man asleep in the cell.",
 		"note": "\"NORBERT. THERE'S A MAN IN THE CELL. HE HANDED HIMSELF IN. I DON'T KNOW WHAT FOR, AND NOR DOES HE. HE'S ASLEEP. KEEP IT THAT WAY. FEED THE FISH.\"",
 		"first": [["Norb", "I'm in charge of a PRISONER. Me. With a KEY."], ["Norb", "It's Steve. He's lying to attention. He's got all six pillows."], ["Norb", "And there's still cans on the floor. So: slow past the CANS."]],
 		"wants": [["hm_c_fish", "Feed the fish. Four flakes.", "One, two, three, four. The big one looked at me. FIVE.", "The fish are up at the glass. They're all looking at the same bit of me."],
@@ -40,7 +40,7 @@ const SITS := {
 		"note": "\"MR. PLUNKETT. THE LATE FEES HAVE A SHOW. DEWEY WILL TELL YOU WHAT NEEDS DOING. HE WILL BE LYING. THE LIST IS CORRECT. I WROTE IT.\"",
 		"first": [["Dewey", "SHE SAID I'M IN CHARGE!"], ["Norb", "She said you'd SAY that."], ["Dewey", "FEED THE COUCH!"], ["Norb", "She said you'd say that, TOO."], ["Norb", "I've got to go by the LIST. Nothing's going to light up and help me."]],
 		"wants": [["hm_q_desk", "Desk: close my diary. Don't read it.", "It's shut. I only read the word \"Plunkett\". That could be ANYBODY.", "It's been open the whole time. I've seen a whole PARAGRAPH."],
-			["hm_q_shelf", "Shelf: one book is in backwards.", "Got him. A book about knots. He'd got himself turned around.", "She'll know. She'll walk in, and she'll KNOW."],
+			["hm_q_shelf", "Shelf: one book is in backwards.", "Got him. A book about knots. He'd gotten himself turned around.", "She'll know. She'll walk in, and she'll KNOW."],
 			["hm_q_drums", "Drums: loosen the snare. QUIETLY.", "Half a turn. It went \"ting\". It was a very RESPECTFUL ting.", "The snare's too tight. If a moth lands on it, we'll all go DEAF."],
 			["hm_q_poster", "Poster: it's lost a corner.", "It's back up. She's in the middle. She's got her tongue out. It's a very QUIET tongue.", "The poster's come off. It's facing the wall. It's sulking."],
 			["hm_q_rule", "The rule, on the wall: dust it.", "\"RUNNING IS A KIND OF SHOUTING.\" You could eat off it. In SILENCE.", "The rule's dusty. That's how RULES go."],
@@ -79,8 +79,8 @@ const SITS := {
 			["@Some Kid", "He wants the walkie talkie.", "\"Over.\" I'm right HERE. \"You have to say over.\" ...Over.", "He's talking into a banana. He's getting through to SOMEBODY.", "?", "the walkie talkie"],
 			["@Some Kid", "He wants the true book about owls.", "\"They can turn their heads all the way around.\" \"Can YOU?\" I tried. I heard a click.", "There's no story. So he's told ME one. I won't sleep.", "?", "the owl book"],
 			["@Some Kid", "He wants his magnifying glass.", "He's looking at my nose. He's writing something DOWN.", "He's had to look at things the ordinary size. It's put him right off.", "?", "the magnifying glass"],
-			["@Some Kid", "He wants Exhibit C.", "It's a rock. \"It was in our yard. It's not from our yard.\" ...Good WORK.", "Exhibit C's gone missing. That's how it STARTS.", "?", "Exhibit C"]],
-		"end": [["Some Kid's Mom", "Was he any trouble?"], ["Norb", "He hid a rock from me for four minutes, and I've never respected anybody more."], ["Some Kid's Mom", "He asked if you'd got anyone to look after YOU."], ["Norb", "What did you tell him?"], ["Some Kid's Mom", "I told him you'd got a whole street, hon."]],
+			["@Some Kid", "He wants Exhibit C.", "It's a rock. \"It was in our yard. It's not from our yard.\" ...Good WORK.", "Exhibit C's gone missing. A and B are being very QUIET about it.", "?", "Exhibit C"]],
+		"end": [["Some Kid's Mom", "Was he any trouble?"], ["Norb", "He hid a rock from me for four minutes, and I've never respected anybody more."], ["Some Kid's Mom", "He asked if you had anybody to look after YOU."], ["Norb", "What did you tell him?"], ["Some Kid's Mom", "I told him you had a whole street, hon."]],
 		"more": [[["Some Kid's Mom", "He's written you up. You got a B."], ["Norb", "What did I lose marks for?"], ["Some Kid's Mom", "\"LOOKED IN THE SAME PLACE TWICE.\""], ["Norb", "That's called being THOROUGH."]], [["Some Kid's Mom", "I sat in the car for an hour. In the drive. I just sat there. Nobody asked me one thing."], ["Norb", "Did you like it?"], ["Some Kid's Mom", "I lasted an hour. Then I wanted to know what he'd found."]]]}}
 ## Round No. 6, somewhere to have put it.
 const NOOKS := [["Under the couch", 41.0, 30.5], ["Behind the television", 41.0, 32.7], ["The coffee table", 43.6, 31.6], ["In the coat closet", 40.4, 32.6], ["The pantry", 50.7, 30.4], ["Under the kitchen table", 49.6, 32.9], ["Behind the fridge", 48.3, 32.4], ["The bottom bunk", 50.2, 27.2], ["Inside the colander", 48.8, 26.6], ["The cooler", 45.2, 26.8]]
@@ -417,7 +417,7 @@ func used(id: String) -> bool:
 	var f := _in(id)
 	if not f.is_empty():
 		if hand != "":
-			g.bark("I've got %s. I've only got the ONE good hand." % hand)
+			g.bark("I've got %s. I've only got ONE good hand." % hand)
 			return true
 		hand = f.what
 		Sound.play("item")

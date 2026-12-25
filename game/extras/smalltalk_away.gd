@@ -6,7 +6,7 @@ extends RefCounted
 
 const AWAY := {
 	# the ship, and what's under Route 9
-	"ship/Plorb": [["I've got a mug that says \"WORLD'S BEST EXAMINER\". I bought it. But there wasn't anybody else in line."], ["If you need anything, there's a button. It's a picture of a button. The real one's on order."], ["My mother wanted me to go into rocks."], ["I have a clipboard for feelings. It's this one. It's nearly full, and it's only Tuesday."]],
+	"ship/Plorb": [["I've got a mug that says \"WORLD'S BEST EXAMINER\". I bought it. But there wasn't anybody else in line."], ["If you need anything, there's a button. It's a picture of a button. The real one's on order."], ["My mother wanted me to go into rocks."], ["I have a clipboard for feelings. It's this one. It's nearly full, and it's only breakfast."]],
 	"ship/Blurna": [["TRAY."], ["WE HAD A SPICE ONCE. THERE WERE COMPLAINTS."], ["DO NOT ASK WHAT IS IN IT. I ASKED. NOW I HAVE TO KNOW."], ["I MADE A SMALL ONE FOR MYSELF. IT IS ALSO GREEN."]],
 	"Agent Khaki": [["Nice wall."], ["I had a cracker for lunch. Plain. It was a bit much."], ["My wife thinks I sell paint. She's asked which color. I said, \"Yes.\""]],
 	"Agent Sand": [["We had a birthday last month. We all stood near a cake."], ["I've been here nine years. I think. We don't have a calendar. It had pictures on it."], ["I'm undercover as myself."], ["If you see Khaki, tell him it's his turn to blink."]],
@@ -41,7 +41,7 @@ const AWAY := {
 	"The Mattress Prince": [["My father says I've got to earn the crown. I said, \"Can I nap for it?\""], ["Don't touch the towel. The towel's from Akron."], ["I visualize the pins. Then I visualize them sorry."]],
 	"Little Zib": [["Are you still there?"], ["I've got a rock. It's a listening rock."], ["If nobody comes under here in a minute, I win."]],
 	# his old desk
-	"school/Mr. Moss, teacher": [["You've got tall, Norbert. The question hasn't changed."], ["Eyes on your own paper. It's the same rule. It was always you I was talking to."], ["I've had that desk sanded four times. The duck comes back."]],
+	"school/Mr. Moss, teacher": [["You got tall, Norbert. The question hasn't changed."], ["Eyes on your own paper. It's the same rule. It was always you I was talking to."], ["I've had that desk sanded four times. The duck comes back."]],
 	# four inches tall
 	"Nan Darn": [["You mind the vacuum, dear. It doesn't knock."], ["I was argyle, once. You wouldn't think it."]],
 	"Second Sock": [["I was a PAIR, you know. I was the LEFT."], ["It's not so bad. You get to pick your own drawer."], ["Do you know what a dryer IS? It's a rumor. It's a hot rumor."]],
@@ -84,7 +84,7 @@ const AWAY := {
 	"dy_hill/Dolores": [["I packed a sandwich, for the bottom. I've never got there hungry."], ["Do these go left, dear? It hasn't come up before."]],
 	"dy_hill/Trent": [["I've had it in a wind tunnel, Norm. It was a hallway. My cousin had a fan."], ["I'm not nervous. I'm AERODYNAMIC."]],
 	# the little town, the lodge, the inn, the circle
-	"ry_hall/Pete": [["Mm."], ["Mind the river. It's still wet."], ["That man there's been waiting on that platform since 1981. I gave him a bench."]],
+	"ry_hall/Pete": [["Mm."], ["Watch the river. It's still wet."], ["That man there's been waiting on that platform since 1981. I gave him a bench."]],
 	"tr_lodge/Gordy": [["It's THURSDAY, friend! I don't know anything ELSE!"], ["No phones, no peeking, and no asking the otter! He doesn't KNOW!"]],
 	"tr_lodge/Agnes": [["Have a mint, dear. It's good for the nineteen fifties."], ["You're frowning, dear. It's never in the forehead. It's further back."]],
 	"tr_lodge/Barb": [["The nuts are better this week. Hank thinks they're new nuts."], ["We're not here to win, hon. We're here because it's warm."]],

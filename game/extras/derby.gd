@@ -243,7 +243,7 @@ static func hello(st: Story, who: String) -> bool:
 			await c.talk([["Mavis", ["Feet in, elbows in, and don't argue with the hay.", "There's two rules. Go down. Stop.", "The ducks have been told. They don't care."][n % 3]]])
 			await c.enter()
 		"Elmer":
-			await c.talk([[["Elmer", "You put your hay down soft side out. Folks forget that."]], [["Elmer", "Good fast run, that. I shut my eyes for it."]], [["Elmer", "There's a little fella here today with a cardboard box. He'll do all right."], ["Norb", "He'll come next to LAST."], ["Elmer", "...That's right. He will."]]][n % 3])
+			await c.talk([[["Elmer", "You put your hay down soft side out. Folks forget that."]], [["Elmer", "That's a good fast run. I shut my eyes for it."]], [["Elmer", "There's a little fella here today with a cardboard box. He'll do all right."], ["Norb", "He'll come next to LAST."], ["Elmer", "...That's right. He will."]]][n % 3])
 		"Kiran": await c.talk([["Kiran", ["I put the bath back on the van, and then I took it off again. It's been a day.", "I had three cups of gravy. I can hear colors.", "My cousin says hi. He's still in the car."][n % 3]]])
 		_:
 			if who not in RACERS: return false
@@ -314,7 +314,7 @@ func race(i: int) -> int:
 	_on = false
 	var who: String = ["Some Kid", "Dolores"].pick_random()
 	if at == 1: await talk([["Mavis", Fresh.of(["First! In THAT!", "Well, I'll be. The bath wins.", "He's done it! Somebody stop him, he can't!"]) if cart().tub == "tub" else "First! What IS that thing?"], [who, RACERS[who][4]]])
-	else: await talk([["Mavis", ["Second! Lovely! Mind the pond!", "Third! That's a ribbon! It's a small ribbon.", "Fourth. But look who's behind you."][at - 2]], ["Norb", Fresh.of(["The hill was LEANING.", "I was carrying more HAT than they were.", "I'd have won if it had been UP."])]])
+	else: await talk([["Mavis", ["Second! Lovely! Watch the pond!", "Third! That's a ribbon! It's a small ribbon.", "Fourth. But look who's behind you."][at - 2]], ["Norb", Fresh.of(["The hill was LEANING.", "I was carrying more HAT than they were.", "I'd have won if it had been UP."])]])
 	if hills() > all: g.ui.toast("Another hill's open", "%s. %s" % [DerbyGames.HILLS[hills() - 1][0], DerbyGames.HILLS[hills() - 1][8]], UI.AMBER)
 	G.save()
 	return at

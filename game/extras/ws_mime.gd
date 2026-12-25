@@ -14,7 +14,7 @@ const ACTS := [
 	["fish", "Fishing, and it's a small one", ["Flying a kite", "Ringing a very big bell"], "I threw it BACK. Did you see? I always throw it back. He's got a family."],
 	["drive", "Stuck in traffic", ["Playing the piano", "A captain, at the wheel"], "Forty minutes, for a cone! I got out and I SPOKE to the cone."],
 	["row", "Rowing a boat", ["Doing his sit ups", "Pulling up a carrot"], "And I'm facing backwards! You never see where you're going! It's the only sport that's like LIFE."],
-	["sweep", "Sweeping up", ["Playing golf", "Stirring a big pot"], "My mother swept. She talked the whole time she swept. That's the BRUSH talking, that is."],
+	["sweep", "Sweeping up", ["Playing golf", "Stirring a big pot"], "My mother swept. She talked the whole time she swept. That's the BRUSH talking."],
 	["paint", "Painting a wall", ["Waving at a ship", "Petting a giraffe"], "It's magnolia. I wanted to do it in red, but you can't always tell with an audience."],
 	["weights", "Lifting something heavy, once", ["Putting a hat on a shelf", "Asking a cloud a question"], "I really did put my back out. For ART. Is there anything on my back? Is it still there?"],
 	["teeth", "Brushing his teeth", ["Playing the harmonica", "Eating a kebab"], "Two whole minutes, and you can't TALK! It's the worst two minutes of my day!"],
@@ -100,7 +100,7 @@ static func _last(s: Story) -> void:
 	await Workshop.say(s, [[WHO, "That's all twenty four. You've seen all of it. Nobody's EVER seen all of it."], ["Norb", "Is there any more?"], [WHO, "..."], [WHO, "There's one. I don't do it in the park."]])
 	await s.g.play(Show.new({"bill": ["norb"], "last": true}))
 	await Workshop.say(s, [["Norb", "He's sat down. He's leaning forward. He's not doing anything."], ["Norb", "He's nodding. He's laughing. He's pointing at somebody. He's got his hands on his knees. He's not going anywhere."], ["Norb", "..."], ["Norb", "Is that ME?"], [WHO, "It's called \"Somebody Listening\"."], [WHO, "It's the hardest one there is. I couldn't get it right. I'd never seen it done."],
-		["Norb", "..."], ["Norb", "I'm VERY good at it."], [WHO, "You are! You interrupted eleven times, and I didn't mind ONE of them! Here. It's from the act. Put it on. It suits you. Mind the brim."]])
+		["Norb", "..."], ["Norb", "I'm VERY good at it."], [WHO, "You are! You interrupted eleven times, and I didn't mind ONE of them! Here. It's from the act. Put it on. It suits you. Watch the brim."]])
 	put("last")
 	await s._new_hat("wm_nohat")
 	G.save()

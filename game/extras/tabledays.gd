@@ -120,7 +120,7 @@ const DAYS := {
 		"folk": {"Wanda": [["Wanda", "I did a cake for a table this morning, sugar. I've done stranger. Not many."]], "Sheriff Buckley": [["Sheriff Buckley", "Thirty one years, and it's never been in any trouble. I wish I could say that about the chairs."]], "Mrs. Hendershot": [["Mrs. Hendershot", "I knew his wife, Norbert. She'd wave with the whole arm."]]},
 		"mom": [["Norb", "It was the table's birthday."], ["Mom", "Is it that time again? I sent a card."], ["Norb", "You KNEW?"], ["Mom", "It had a doily on it, hon. At our wedding."]]}}
 const FOLDED := [["Lloyd", "It's five o'clock, near enough. ...Do you want to do the legs?"], ["Norb", "ME?"], ["Lloyd", "There's a catch on the left. You have to talk to it."], ["Norb", "...Hello, Linda. It's all right. We're going HOME."], [null, "clunk"], ["Lloyd", "Fourteen different days, you've been. Nobody else has been to all of them. I only go because I've got the table."]]
-const HANDS_OFF := ["Mind the hinge.", "It goes back at five. It goes back WIPED.", "You can lean. Don't LEAN lean.", "Four legs. I've checked them. I check them mornings.", "I had an offer from Upper Pudding. I said, \"Get your own.\""]
+const HANDS_OFF := ["Watch the hinge.", "It goes back at five. It goes back WIPED.", "You can lean. Don't LEAN lean.", "Four legs. I've checked them. I check them mornings.", "I had an offer from Upper Pudding. I said, \"Get your own.\""]
 
 
 static func box() -> Dictionary: return Extras.box("tabledays")

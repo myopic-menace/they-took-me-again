@@ -39,7 +39,7 @@ const CASES := [
 		"q": ["Recruiting an ARMY", "The free pens", "Being a bit odd, NEXT to somebody"], "right": 2,
 		"wrong": ["I saw them try to line up for a photograph. It took an hour. It's not an army.", "I've tried them. They're out of ink. They were ALWAYS out of ink.", ""],
 		"after": [["Norb", "I kept looking for the secret room. With the secret people. In the secret HATS."], ["Norb", "I FOUND it. It was six chairs and a blanket."], ["Norb", "And nobody in there asked me what I was supposed to be."], ["Norb", "..."], ["Norb", "They all said \"See you next year, Norm.\" I nearly told them. But he's got so many FRIENDS."]],
-		"truth": "It isn't a front for anything. It's two thousand people who each thought they were the only one, stood in a line, finding out.", "end": "Deb's got a clipboard of who's hired the hall. After us there's a carpet sale. And then: \"TUESDAY. ONE BANNER, THIRTY FEET. COLLECT FROM LOADING BAY. N.P.\""},
+		"truth": "Two thousand people, and every one of them thought they were the only one. It takes about four hours, in a line, to find out.", "end": "Deb's got a clipboard of who's hired the hall. After us there's a carpet sale. And then: \"TUESDAY. ONE BANNER, THIRTY FEET. COLLECT FROM LOADING BAY. N.P.\""},
 ]
 ## Who he plays on the weekend pass, one after the other: [who, their score out of three events, what they say first, and after]
 const LADDER := [
@@ -223,7 +223,7 @@ static func place(key: String, p: Place) -> void:
 	# ---- the floor
 	p.put("cc_swag", 26.0, 13.2, 0, {}, u("cc_tote", "The free table", "", {"reach": 2.0}))
 	p.put("cc_nacho", 41.0, 13.2, 0, {}, u("cc_nachos", "Nachos", "", {"reach": 2.0}))
-	var stalls := [[31.0, 13.4, 0, "dice", "One dice", "He's only got the one. It's twelve dollars. It's got SIX on it."], [35.6, 13.4, 0, "swords", "Foam swords", "\"PLEASE DON'T.\" It doesn't say don't WHAT."], [27.4, 18.4, 0, "comics", "Comics", "\"ISSUE ONE.\" \"ISSUE ONE, AGAIN.\" \"ISSUE ONE (GRITTY).\""], [27.4, 22.6, 0, "hats", "Reginald's hats", "He's brought eleven hats and a chair for them."], [38.6, 18.4, 0, "figures", "Figures", "\"MINT.\" \"NEARLY MINT.\" \"HE'S BEEN LOVED.\" I'd like the last one."], [38.6, 22.6, 0, "cables", "Kiran's stall", "\"CABLES.\" He's alphabetized them. They're all under C."]]
+	var stalls := [[31.0, 13.4, 0, "dice", "One dice", "He's only got one. It's twelve dollars. It's got SIX on it."], [35.6, 13.4, 0, "swords", "Foam swords", "\"PLEASE DON'T.\" It doesn't say don't WHAT."], [27.4, 18.4, 0, "comics", "Comics", "\"ISSUE ONE.\" \"ISSUE ONE, AGAIN.\" \"ISSUE ONE (GRITTY).\""], [27.4, 22.6, 0, "hats", "Reginald's hats", "He's brought eleven hats and a chair for them."], [38.6, 18.4, 0, "figures", "Figures", "\"MINT.\" \"NEARLY MINT.\" \"HE'S BEEN LOVED.\" I'd like the last one."], [38.6, 22.6, 0, "cables", "Kiran's stall", "\"CABLES.\" He's alphabetized them. They're all under C."]]
 	for q: Array in stalls: p.put("cc_stall", q[0], q[1], q[2], {"sort": q[3], "t": q[4].to_upper()}, u("cc_st_" + q[3], q[4], q[5]))
 	p.put("cc_rocket", 33.0, 19.6, 0, {}, u("cc_rocket", "The Starship Adequate", "It's to scale. It's to the scale of the MODEL."))
 	p.put("cc_heap", 23.4, 25.4, 0, {}, u("cc_heap", "A heap of boxes", "They came with things in. The things are gone. The boxes are the good bit."))
