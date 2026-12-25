@@ -125,7 +125,7 @@ const YARDS := {
 	"nb_train": ["A very small railroad", ["It goes out, and it comes back. Nobody gets on. Nobody gets OFF.", "It's got a station. \"WAFFLE STREET, NORTH.\" There's a man waiting. He's been waiting since they GLUED him."]],
 	"nb_bees": ["Beehives", ["\"PLEASE KNOCK.\" On a BEEHIVE. ...I'm not going to.", "Sixty thousand of them, and they've all got a JOB. And they all know what it IS."]],
 	"nb_canoe": ["A canoe, upside down", ["It's upside down. So whatever's inside stays DRY. And doesn't get out.", "It's called \"DRY RUN\". It's never been in the water. It's never been in the WAY of any."]],
-	"nb_golf": ["A golf hole", ["One hole. With a windmill. I'd have started with the HOLE as well.", "\"PAR 9.\" It's six feet. So something HAPPENS in the middle."]],
+	"nb_golf": ["A golf hole", ["One hole. With a windmill. I'd have started with the HOLE too.", "\"PAR 9.\" It's six feet. So something HAPPENS in the middle."]],
 	"nb_fire": ["A fire pit", ["Four stumps, and one's got a cushion. So that's who's in CHARGE.", "There's a marshmallow on a stick. Somebody LEFT it. I don't know what could make a person do that."]],
 	"nb_topiary": ["A hedge. It's a hat", ["Somebody's cut a hedge into a FEDORA. I don't know who you are. But I know who you ARE.", "It needs a trim. Along the brim. ...I'm not going to touch it. You don't touch a man's HAT."]],
 	"nb_drums": ["A drum kit", ["\"BY REQUEST.\" It doesn't say who asked for it to be OUTSIDE.", "I hit it. Once. ...Every curtain on the street MOVED."]],
@@ -522,7 +522,7 @@ static func robot(g: Game) -> void:
 	var p := g.place
 	_find(p)
 	for id: String in HEARD:
-		if not _doors.has(id): bad.call("%s hasn't got a door to knock at" % id)
+		if not _doors.has(id): bad.call("%s doesn't have a door to knock at" % id)
 	if _doors.has("u1") and not hear(g, "u1"): bad.call("nothing's heard through a door")
 	for id: String in Streets.LOTS:
 		if id[0] in ["u", "y", "w", "m", "g"] and id.length() < 4 and Streets.LOTS[id] == "locked" and Streets.corner(id).x < 52 and not HEARD.has(id): bad.call("nobody's in at " + id)

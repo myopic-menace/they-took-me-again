@@ -25,7 +25,7 @@ static func plant(p: Place) -> void:
 	p.door(18, 34, 1, {"id": "gt_d1", "name": "The Batter River", "lock": "There's a form. There's ALWAYS a form.", "c": "a8492e"})
 	p.door(48, 34, 1, {"id": "gt_d2", "name": "The Crumb Room", "lock": "Not without the others. I'm not dying ALONE in a tender factory.", "c": "a8492e"})
 	p.door(66, 34, 1, {"id": "gt_d3", "name": "The Sauce Vault", "lock": "It wants three perfect crumbs. The LOCK does.", "c": "a8492e"})
-	p.door(72, 26, 0, {"id": "gt_d4", "name": "The Shape Room", "lock": "Locked. It smells of mustard.", "c": "a8492e"})
+	p.door(72, 26, 0, {"id": "gt_d4", "name": "The Shape Room", "lock": "Locked. It smells like mustard.", "c": "a8492e"})
 	p.door(54, 16, 1, {"id": "gt_d5", "name": "A wall, with a handle", "lock": "\"STAFF ONLY. NO, REALLY.\" It's got a HANDLE. Walls don't have HANDLES.", "c": "c8c4b4"})
 	p.door(30, 16, 1, {"id": "gt_d6", "name": "The Top Office", "lock": "\"D. - EXECUTIVE.\" D? Who's D?", "c": "5a3a2a"})
 	# the front desk

@@ -6,7 +6,7 @@ extends RefCounted
 ## Who there is, and what they do, is in folk.gd. What he has learned comes from every file with an about(who), see docs/extras.md.
 
 const FOLK := "res://extras/folk.gd"
-const NEWS := {"dossier": {"when": ["camera", 2], "say": ["I've started a DOSSIER", "Everybody I've met, and what I've got on them. Open The Files ({board}) and turn the page."], "c": "7ddc78"}}
+const NEWS := {"dossier": {"when": ["post", 3], "say": ["I've started a DOSSIER", "Everybody I've met, and what I've got on them. Open The Files ({board}) and turn the page."], "c": "7ddc78"}}
 
 ## When the story introduces somebody. A save from before there was a dossier only has this to go by, and the cases.
 const STORY := {"Mom": "wake", "Wanda": "pie", "Sheriff Buckley": "pie", "Mrs. Hendershot": "pants", "Kiran": "camera", "Regular Steve": "cf_show",
@@ -76,7 +76,7 @@ static func fresh(who: String, n: int) -> bool: return n > int(sub("read").get(w
 
 
 static func left() -> Array:
-	return [["People in town", met().size(), maxi(1, folk().size()), "Say hello to somebody I haven't got a page on.", "Talk to people. They KNOW things."]]
+	return [["People in town", met().size(), maxi(1, folk().size()), "Say hello to somebody I don't have a page on.", "Talk to people. They KNOW things."]]
 
 
 ## The way to them, for the arrow. They have to be about, or be somewhere he's been.

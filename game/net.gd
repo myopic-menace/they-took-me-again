@@ -159,7 +159,7 @@ static func page(id: String) -> Dictionary:
 		"cow":
 			return {"url": "www.grassreviews.web", "bg": "e4f0d4", "b": [
 				["h", "GRASS: A BLOG", "3a7a2a"], ["c", "By 47", "4a5a3a"], ["pic", "cow", 160],
-				["p", "MONDAY. The north field. Notes of dew. A confident finish. Four stomachs up.\n\nTUESDAY. Went up again. The grass up there is purple, and tastes of birthdays. Three stomachs up. One's undecided.\n\nWEDNESDAY. A man in a hat stood in my field for two hours. He explained the field to me.\n\nTHURSDAY. Bowling. I keep score. I'm the only one who CAN."],
+				["p", "MONDAY. The north field. Notes of dew. A confident finish. Four stomachs up.\n\nTUESDAY. Went up again. The grass up there is purple, and tastes like birthdays. Three stomachs up. One's undecided.\n\nWEDNESDAY. A man in a hat stood in my field for two hours. He explained the field to me.\n\nTHURSDAY. Bowling. I keep score. I'm the only one who CAN."],
 				["p", "Comments:\n\n46: moo\n\nTruthHound_88: WHO IS TYPING THIS\n\n47: Who do you think, Norbert."]]}
 		"humans":
 			return {"url": "goo://surface.vl/top-humans", "bg": "2a1840", "ink": "f0c8ff", "b": [
@@ -1013,7 +1013,7 @@ class Flame extends Mini:
 	const ANSWERS := [["\"ok.\"", "for SHOUTING"], ["40 LINKS", "for \"source?\""], ["\"She says hi.\"", "for your mom"], ["LOCK IT", "for \"first\""]]
 	const POSTS := [
 		[0, "THE EARTH IS A SHAPE AND I'LL FIGHT YOU"], [0, "WAKE UP. IT'S TWO IN THE AFTERNOON"], [0, "NOBODY ASKED!!! (I ASKED)"], [0, "MY CAPS LOCK IS STUCK BUT ALSO I'M ANGRY"], [0, "HATS ARE JUST HAIR FOR COWARDS"], [0, "GAS! IT WAS GAS! LET IT GO!"],
-		[1, "source?"], [1, "do you have a source for that source"], [1, "citation needed. for the hat"], [1, "interesting. says who"], [1, "link or it didn't happen"], [1, "peer reviewed? by which peer? you haven't got one"],
+		[1, "source?"], [1, "do you have a source for that source"], [1, "citation needed. for the hat"], [1, "interesting. says who"], [1, "link or it didn't happen"], [1, "peer reviewed? by which peer? you don't have one"],
 		[2, "does your mom know you're on here"], [2, "your mom follows me and she's lovely"], [2, "go ask your mom about the lights lol"], [2, "your mom liked this comment"], [2, "saw your mom bowling. respect"], [2, "tell your mom thanks for the casserole"],
 		[3, "first"], [3, "second"], [3, "first (edit: aw)"], [3, "who's watching in 2041"], [3, "like if you're breathing"], [3, "first to say first"]]
 	const WAYS := ["g_left", "g_up", "g_right", "g_down"]

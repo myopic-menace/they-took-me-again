@@ -97,6 +97,32 @@ const CULPRITS := [
 ]
 const GOLD := 18 # how many he closes before they send the gold phone
 const HELLOS := ["Tip Line. You're talking to the truth. Speak UP.", "Tip Line. This call's being recorded. By me. On PURPOSE.", "Tip Line. Is this line secure? Because MINE isn't.", "Tip Line. If this is about the meatloaf, Mother, I'm coming.", "Tip Line. We never close. I'd LIKE to close.", "Tip Line. You're caller number one. You're ALWAYS caller number one."]
+## And once it's closed, whoever it was calls back. It has to follow from what he found, whatever he decided it was.
+const BACK := {
+	"bin": "Me again. It was my HUSBAND. He gets up at four and sorts it. He's been telling me for years that recycling's a fad.",
+	"swing": "Me again. It was the ducks. They saw me looking, and they slowed right down. Like they were only SITTING there.",
+	"statuehat": "It's me. I went back with my glasses on. It's a very nice hat. I've left him a scarf. ...Is this how it STARTS, son?",
+	"gum": "So I waved back? And it gave me a blue one. I'm, like, kind of okay with it now.",
+	"phonebox": "It's me. I went to leave, and it said \"Goodbye, Janet\". I said goodbye. I've told everybody at work I'm Janet. It's just easier.",
+	"silohum": "Gus says it's only a fan. So I asked the fan for a polka. ...I've got to go, son. I'm dancing in a FIELD.",
+	"crowmail": "So the crow wrote back? It's mostly scratches. But there was a quarter in it. So I think I'm, like, his lawyer.",
+	"dino": "Me again. I went and stood where he's looking now. It's the SUNSET. Nobody'd ever pointed him at the sunset.",
+	"ice": "I called the motel and asked who makes the ice. Fella said, \"He'd rather not say.\" I'm in Reno. I'm driving BACK.",
+	"forkbend": "It's me. I'm at the diner. Wanda says it's her gravy, all right. She's short a gallon, and one very large NAPKIN.",
+	"escalator": "So it got to zero? And it just said, \"Thank you for waiting.\" And it WENT, dude. It goes up now. There's nothing up there.",
+	"summit": "I'm back up here. There's a new sign. It says \"THERE YOU GO\". So I sat down and had my sandwich.",
+	"records": "It's me. I put one on the shelf next to my Christmas album. This morning I've got \"An Accordion Christmas\".",
+	"canoe": "I got a postcard. It's from the canoe. It's wet, and it says, \"WISH YOU WERE ROWING.\"",
+	"bigprint": "Saw him again. He was carrying a lamp. He held it up, so I could see it. I gave him a thumbs up. He's got a very big THUMB.",
+	"fishstare": "It's me. Somebody blinked. It was my husband. The fish has gone back to looking out the window. I think he WON.",
+	"pumpkin": "I went and asked Gus. He can't carve her. Every year, he gets the knife out, and then he puts her back to bed.",
+	"ladder": "So I got my phone back? It was on the curb, dry, in a little sock. There's six new songs on it. They're, like, GOOD.",
+	"popcorn": "It popped. All of it. At a red light. ...It's the best popcorn I ever had, sir. I can't find my DASHBOARD.",
+	"wishes": "It's me. I took the button back, and I threw in a real penny. No receipt. I'm not telling you what it was for. ...But it's got PAWS.",
+	"townline": "I pulled over to look at that sign. I turned around for one second, and it was next to the car. I think it only wants a RIDE.",
+	"bench": "I'm up at my bench. There's a new one next to it. It's an inch and a half long. There's an ant on it. We've said good morning.",
+	"snore": "I went out at ten fifteen, like the sign says. Never caught so many. And something under the boat said, \"Little to the left.\""}
+const HUNG_UP := ["...That's EXACTLY what I said it was. More or less.", "I'm putting that in the file. In a different PEN.", "That doesn't change anything. ...It changes it a BIT.", "Thank you for calling the Tip Line. You've been a CALLER.", "...They never call the POLICE back."]
 const DONE := ["Case closed. That's the sound of JUSTICE. And my knees.", "Filed. Under \"F\". For \"FINALLY\".", "Another one for the drawer. The drawer's started pushing BACK.", "Solved it. Nobody'll ever know. I'll tell EVERYBODY.", "And THAT'S how it's done. In sandals.", "Closed. Eleven minutes. Nine of them were looking for my pen."]
 
 
@@ -192,6 +218,12 @@ static func finish(s: Story) -> void:
 	Sound.play("slam")
 	g.stage.shake = 0.3
 	await s.say("Norb", Fresh.of(DONE))
+	var q := find(str(G.looks.get("tip", "")))
+	if not q.is_empty() and BACK.has(q[0]):
+		Sound.play("ring")
+		await g.wait(0.6)
+		await s.say(q[2], BACK[q[0]])
+		await s.say("Norb", Fresh.of(HUNG_UP))
 	g.hush()
 	g.loose()
 	var title: String = now().get("title", "")

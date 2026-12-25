@@ -203,7 +203,7 @@ static func inside(home: String, r: HsHomes.Fit) -> void:
 			r.put("lamp", 5.4, 2.6)
 			r.put("trophies", 7.0, 0.5, 0, {}, "award", "A trophy", "\"WORLD'S BEST SON.\" It's from his mom. It's the only one he's DUSTED.")
 			r.put("minifridge", 8.3, 0.5, 0, {}, "fridge", "A small fridge", "Protein. More protein. A juice box with \"BRAD\" on it, in somebody ELSE'S handwriting.")
-			r.put("plant", 10.3, 3.4, 0, {}, "plant", "A plant", "It's plastic. It's facing the camera as well. Everybody in here's trying so HARD.")
+			r.put("plant", 10.3, 3.4, 0, {}, "plant", "A plant", "It's plastic. It's facing the camera too. Everybody in here's trying so HARD.")
 		"marlene":
 			r.put("bulb", 7.6, 3.4, 0, {"e": 0.9})
 			r.put("bed", 8.7, 1.2, 0, {"c": "5a6a4a"}, "bed", "Her bed", "It's got a little chain on it, for the pen. There's a pen.")

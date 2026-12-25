@@ -108,7 +108,7 @@ const SIGNS := {
 	"m": ["It's still Maple Street. It goes on west. Nobody TOLD me.", "\"MAPLE STREET.\" There's one maple. I've counted it."],
 	"whisk": ["\"WHISK LANE.\" You're meant to go down it fast. In CIRCLES.", "\"WHISK LANE.\" The school bus takes it at eleven miles an hour. I've clocked it."],
 	"farm": ["\"FARM LANE.\" The farm's the other way. It's named for what you've MISSED.", "It runs right past our house. We've lived here thirty years and I'm still getting used to it."],
-	"g": ["It's still Gravy Boulevard. It goes on. Gravy DOES.", "This end of it hasn't got a town in it. It's just got people."],
+	"g": ["It's still Gravy Boulevard. It goes on. Gravy DOES.", "This end of it doesn't have a town in it. It's just got people."],
 	"ladle": ["\"LADLE LANE.\" It's like Spoon Lane. But for more PEOPLE.", "Spoon, fork, ladle. There's no knife. I asked. They changed the SUBJECT."],
 	"k": ["\"SKILLET ROAD.\" It's the last road with a name. After that they're just NUMBERS.", "It's all chimneys, down here. I like to know what's coming OUT of them. Nobody will say."],
 	"grater": ["\"GRATER LANE.\" There's a Lesser Lane somewhere. They won't say WHERE.", "\"GRATER LANE.\" It's got a rough SURFACE. Somebody was very pleased with that."],

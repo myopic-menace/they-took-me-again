@@ -65,7 +65,7 @@ const THING := {
 		"todo": ["See to the GARDEN. I've got one.", "The front yard. It's the bit with the string around it."],
 		"ask": ["A chicken tender", "A nickel", "A seed, like a NORMAL person"],
 		"hi": [["Mom", "Put something in, hon. Your father always did."], ["Norb", "What did HE put in?"], ["Mom", "A fence. It didn't take."]],
-		"go": [[["Norb", "In you go. Think of the TREE."]], [["Norb", "Five cents. If this works, I'm telling NOBODY."]], [["Norb", "It says \"MIXED\" on the packet. Mixed WHAT?"]]],
+		"go": [[["Norb", "In you go. Think of the TREE."]], [["Norb", "Five cents. If this works, I'm telling NOBODY."]], [["Norb", "It says \"MIXED\" on the package. Mixed WHAT?"]]],
 		"two": [["Norb", "Drink up. I've talked to it. It doesn't interrupt. It's mostly EAR."]],
 		"three": [["Norb", "There's a green bit! It's come UP! I did that! With DIRT!"], ["Mrs. Hendershot", "[Over the fence.] Eleven sixteen, Norbert. I've written it down."]],
 		"end": [[["Norb", "It's a sunflower. It's round. It's GOLDEN. It's facing the deep fryer at the Comet."], ["Mom", "It takes after you, sweetie."]], [["Norb", "It's a dandelion. I blew on it, and the whole thing FLOATED OFF."], ["Mom", "That's money for you, hon."]], [["Norb", "It's a flower. It's just a flower. It's orange."], ["Mom", "It's lovely."], ["Norb", "...It IS, isn't it. What's its GAME?"]]]},

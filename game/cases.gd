@@ -232,7 +232,7 @@ const TOWN := [
 			{"at": "@Tammy", "place": "mall", "hint": "Tammy's stand or Hank's stand, in the food court. Whoever I ask first, the other one's going to KNOW.", "either": {"talk": [["Hank", "Don't you listen to HER. You listen to ME. Nuggets. No corners. No tears."], ["Norb", "What's wrong with tenders?"], ["Hank", "Nothing's WRONG with them. ...How'd she look? Did she look all right?"], ["Norb", "I haven't been over there yet."], ["Hank", "Well, when you do, tell her the sauce was good today. Tell her I said it ANGRY."]],
 				"next": [["Tammy", "I saw you. You went to HIM first."], ["Norb", "He says the sauce was good today. He said it ANGRY."], ["Tammy", "...He said that? Which sauce?"], ["Norb", "What's wrong with nuggets, ma'am?"], ["Tammy", "A nugget's a tender that gave UP. Tell him I said THAT."]]}, "talk": [["Tammy", "Don't you look at HIM. You look at ME. Tenders. Hand cut."], ["Norb", "What's wrong with nuggets?"], ["Tammy", "A nugget's a tender that gave UP."]]},
 			{"at": "@Hank", "place": "mall", "hint": "Talk to Hank at Nugget Nation. Keep your hands visible.", "talk": [["Hank", "Nugget's the perfect shape. No corners. No tears."], ["Norb", "She says you gave up."], ["Hank", "She say anything else? She say how she's doing?"], ["Norb", "...No."], ["Hank", "Tell her the sauce was good today. Tell her I said it ANGRY."]]},
-			{"at": "tenderbox", "place": "mall", "hint": "There's a delivery box, exactly half way between them. Do a blind tasting.", "talk": [["Norb", "One tender. One nugget. One blindfold. I've trained my whole life for this. I've got the body for it."]],
+			{"at": "tenderbox", "place": "mall", "hint": "There's a delivery box, exactly halfway between them. Do a blind tasting.", "talk": [["Norb", "One tender. One nugget. One blindfold. I've trained my whole life for this. I've got the body for it."]],
 				"play": {"title": "BLIND TASTING", "yes": "NOTES OF PEPPER.", "no": "THAT'S A NAPKIN.", "rounds": [["Chew on the left. That's the SCIENTIFIC side. Don't swallow yet.", 0.17, 1.1]]},
 				"then": [["Norb", "Pepper. Paprika. A hint of lemon. And the nugget's... pepper. Paprika. A hint of..."], ["Norb", "It's the SAME CHICKEN. It's the same BOX. It's been the same box for SEVEN YEARS."]]}],
 		"at": "@Tammy", "place": "mall", "hint": "Confront Tammy. Bring the box.", "talk": [["Norb", "One supplier, Tammy. One recipe. Explain."], ["Tammy", "You keep your voice down."]],
@@ -265,7 +265,7 @@ const TOWN := [
 		"q": ["Ministry Of MACHINES?", "You CHEATED. On the GNOMES. There's a trick to it", "You're the greatest player who ever lived"], "right": 2,
 		"wrong": ["That sounds tiring, sweetie.", "On GNOMES? What would your grandmother say?", ""],
 		"after": [["Mom", "Oh, it's only something to do with my hands."], ["Norb", "NINE MILLION, Mother."], ["Mom", "You get into a rhythm. It's like shelling peas."], ["Norb", "You told me video games would ROT my BRAIN."], ["Mom", "Well, you weren't very good at them, honey. I didn't want you to get hurt."]],
-		"truth": "Mom's the greatest Gnome Invaders player in the county. Possibly in the world.", "end": "She's cashed in the lot. Four million tickets. \"ONE MIRROR BALL. THIRTY FOUR PARTY HORNS. N.P.\""},
+		"truth": "Mom's the greatest Gnome Invaders player in the county. Possibly in the world.", "end": "She's cashed in every one. Four million tickets. \"ONE MIRROR BALL. THIRTY FOUR PARTY HORNS. N.P.\""},
 
 	{"id": "solder", "from": 4, "title": "Where Dad Went", "lead": "Dad went out for solder in 1994. \"Back in five.\" I've searched the sky ever since. Should've checked the RECEIPTS.",
 		"stops": [
@@ -511,7 +511,7 @@ const TOWN := [
 		"q": ["\"It's practice. For the INVASION.\"", "\"Somebody missed her friend.\"", "\"It's the gift shop. It's ALWAYS the gift shop.\""], "right": 1,
 		"wrong": ["NOBODY WOULD INVADE OHIO. THERE IS A LINE.", "", "THE GIFT SHOP LOSES MONEY. THEY GIVE THE KEYS AWAY."],
 		"after": [["Regular Steve", "..."], ["Regular Steve", "THAT IS WHY I GO ALSO."], ["Norb", "You miss somebody, Steve?"], ["Regular Steve", "NO. WHEN I AM THERE I MISS HERE. THEN I COME HOME. AND IT IS STILL HERE."], ["Norb", "..."], ["Norb", "That's the best review of Ohio I've ever HEARD."]],
-		"truth": "There's a whole Ohio up there, and every bit of it's wrong, except one kitchen. She built the rest so she'd have somewhere to put it. I came fourth at being me. I'm told that's very good.", "end": "There's a map on the back of the leaflet. They've put my house on it. There's an arrow. \"YOU WERE HERE.\""},
+		"truth": "There's a whole Ohio up there, and every bit of it's wrong, except one kitchen. She built the rest so she'd have somewhere to put it. I came in fourth at being me. I'm told that's very good.", "end": "There's a map on the back of the leaflet. They've put my house on it. There's an arrow. \"YOU WERE HERE.\""},
 
 	{"id": "decaf", "from": 2, "title": "The Decaf Incident", "gift": "beanfedora", "lead": "Nobody in town finished a sentence today. They just sort of... stopped. And LEANED. I've seen movies about this. I've seen ALL the movies about this.",
 		"stops": [
@@ -636,7 +636,7 @@ const TOWN := [
 	{"id": "rustle", "from": 7, "title": "The Breaded Trail", "lead": "Two hundred frozen tenders fell off a truck on the lake road. By the time the driver'd stopped, they were gone. No tracks. No witnesses. Just CRUMBS.",
 		"stops": [
 			{"at": "crumbs1", "place": "lake", "hint": "The lake road, by the ranger's truck. Look at the ground.", "talk": [["Norb", "Panko. Buttermilk. A hint of paprika. It's still crisp. We're an hour behind them. Less."], ["Norb", "They went into the TREES."]]},
-			{"at": "campbins", "place": "lake", "hint": "Follow the crumbs. They go past the camp dumpster.", "talk": [["Norb", "Two bear locks and a keypad. Somebody's picked the lot. And they've left PRINTS."], ["Norb", "Five fingers. Tiny. TINY little hands."], ["Norb", "It's a gang of BABIES."]]},
+			{"at": "campbins", "place": "lake", "hint": "Follow the crumbs. They go past the camp dumpster.", "talk": [["Norb", "Two bear locks and a keypad. Somebody's picked all three. And they've left PRINTS."], ["Norb", "Five fingers. Tiny. TINY little hands."], ["Norb", "It's a gang of BABIES."]]},
 			{"at": "thedon", "place": "lake", "hint": "The crumbs stop at a hollow log. Somebody's sitting in front of it.", "talk": [["Norb", "...He's a raccoon. He's a raccoon in a HAT. And a tie."], ["Norb", "He's washing a nickel. Slowly. He hasn't looked up."], ["Norb", "He's put three cups on the stump. I think it's a job interview."]], "mini": "cups", "then": [["Norb", "He nodded. One nod. I've never felt so SEEN by a thing that lives in a log."]]}],
 		"at": "thedon", "place": "lake", "hint": "Talk business with the Don.", "talk": [["Norb", "I know what's in the boxes. YOU know what's in the boxes. Let's not insult each other."], ["Norb", "He's washing the nickel FASTER."]],
 		"q": ["\"Hand them over, or I call the SHERIFF.\"", "\"I'm going to need to speak to your LAWYER.\"", "\"What is it you really WANT?\""], "right": 2,
@@ -727,10 +727,10 @@ const TOWN := [
 	{"id": "geese", "from": 5, "title": "Nine Hundred World Records", "lead": "The racing geese at the fair have broken nine hundred world records. GEESE. Somebody's putting something in the BREAD.",
 		"stops": [
 			{"at": "race", "place": "fair", "hint": "The Harvest Fair, on the Number 9. The betting window's by the goose track.", "talk": [["Norb", "One bottle cap, on Goose Two. My good bottle cap."], ["Norb", "There's nobody in the window. There's just two little EYES. ...He gave me a receipt."]],
-				"mini": "race", "then": [["Chuck", "A NEW WORLD RECORD! THAT'S THIRTEEN TODAY!"], ["Norb", "Goose Four came last. AGAIN. He didn't even look upset."]]},
+				"mini": "race", "then": [["Chuck", "A NEW WORLD RECORD! THAT'S THIRTEEN TODAY!"], ["Norb", "Goose Four came in last. AGAIN. He didn't even look upset."]]},
 			{"at": "@Chuck", "place": "fair", "hint": "Ask the man with the loudspeaker voice.", "talk": [["Norb", "What are you FEEDING them?"], ["Chuck", "NOTHING SPECIAL, SIR!"], ["Norb", "You can stop SHOUTING."], ["Chuck", "I REALLY CAN'T, SIR!"]]},
 			{"at": "goosepens", "place": "fair", "hint": "Take a look at where they sleep.", "talk": [["Norb", "Goose One's under a blanket. Goose Two's packed a BAG."], ["Norb", "Goose Three's got a photo of Goose Four. It's turned to the WALL."]]}],
-		"at": "@Chuck", "place": "fair", "hint": "You know why they're so fast. Tell Chuck.", "talk": [["Norb", "Nine hundred world records. And Goose Four's come last in every single one."], ["Chuck", "HE'S JUST HAPPY TO TAKE PART, SIR!"]],
+		"at": "@Chuck", "place": "fair", "hint": "You know why they're so fast. Tell Chuck.", "talk": [["Norb", "Nine hundred world records. And Goose Four's come in last in every single one."], ["Chuck", "HE'S JUST HAPPY TO TAKE PART, SIR!"]],
 		"q": ["They're on BREAD", "They're DRONES", "They're not RACING"], "right": 2,
 		"wrong": ["WE TEST FOR BREAD, SIR!", "DRONES DON'T HISS, SIR!", ""],
 		"after": [["Norb", "They're not racing. They're RUNNING AWAY. From HIM."], ["Chuck", "..."], ["Chuck", "FOLKS, THERE'LL BE A SHORT DELAY!"], ["Norb", "What does he do if he CATCHES them?"], ["Chuck", "WE DON'T KNOW, SIR! NOBODY'S EVER BEEN SLOW ENOUGH!"], ["Norb", "..."], ["Norb", "...I'M slow enough."]],
@@ -770,9 +770,9 @@ const TOWN := [
 		"at": "ferris", "place": "fair", "hint": "Get up there. Take the car behind them.", "talk": [["Norb", "One ticket. Car eight. I'm only afraid of heights, widths and depths."], [null, "whoosh"], ["Norb", "HELLO? CAR NINE? BLINK IF YOU'RE BEING HELD."], ["Vern", "Don't you turn around, Ruthie."], ["Ruthie", "I wasn't going to, Vern."], ["Norb", "They can't hear me. I'll have to go LOUDER."]],
 		"doubt": {"mini": "turns:wheel", "then": [["Norb", "Nobody's MAKING you stay up here, are they?"], ["Vern", "Ask her."], ["Ruthie", "Ask him."]]},
 		"q": ["They're PRISONERS", "They're FUGITIVES", "They had a FIGHT"], "right": 2,
-		"wrong": ["There isn't even a door on it. They could've got off any time.", "Nobody on the run goes in a CIRCLE.", ""],
+		"wrong": ["There isn't even a door on it. They could've gotten off any time.", "Nobody on the run goes in a CIRCLE.", ""],
 		"after": [["Vern", "She said I'd be the one to want to get off first."], ["Ruthie", "And he said it'd be me."], ["Norb", "That was in 2003!"], ["Vern", "And I haven't said a word."], ["Ruthie", "Best view in the county, hon. And nobody calls."], ["Norb", "...Do you even WANT to get down?"], ["Ruthie", "Shh. Don't tell him."], ["Vern", "Don't tell HER."]],
-		"truth": "Vern and Ruthie had a fight about who'd give up first. Neither of them wants to get off. It's the longest they've ever agreed on anything.", "end": "There was a note in the basket, going down. \"SAME AGAIN TOMORROW. ONE SHAKE. TWO STRAWS. WE'RE STILL NOT SPEAKING.\""},
+		"truth": "Vern and Ruthie had a fight about who'd give up first. Neither of them wants to get off. It's the longest they've ever agreed on anything.", "end": "There was a note in the basket, going down. \"SAME THING TOMORROW. ONE SHAKE. TWO STRAWS. WE'RE STILL NOT SPEAKING.\""},
 
 	{"id": "star", "from": 2, "title": "What's The Star For?", "lead": "\"ALL YOU CAN EAT TENDERS*\". Look at the end. There's a little STAR. What's it a star FOR? What's it HIDING?",
 		"stops": [
