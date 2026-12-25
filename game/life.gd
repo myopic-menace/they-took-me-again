@@ -694,7 +694,7 @@ const GOOSE_LEAVES := ["That's right. Walk away. ...PLEASE walk away.", "He's go
 const GOOSE_BITES := ["OW! I haven't got ANYTHING! I LIVE WITH MY MOTHER!", "OW! That's my GOOD elbow!", "OW! I only LOOKED at you!", "He got the coat. The coat's seen worse. The coat's been to SPACE.", "Again? What did I DO? Was it the HAT?"]
 const GOOSE_SNACKS := ["It BIT me. And it's got my SNACK.", "He went straight for the food. He's done this BEFORE.", "That's a toll. That's what that is. It's a toll GOOSE."]
 const GOOSE_ROBS := ["It's a MUGGING! I'm being mugged by a GOOSE!", "He's taken it. He doesn't even know what it's FOR.", "Fine! KEEP it! ...I'd like it back, please."]
-const GOOSE_PEACE := ["He nodded. I nodded. We've come to an UNDERSTANDING.", "Evening, sir. Just going round. The LONG way.", "He let me by. I think I'm on a list. The good one."]
+const GOOSE_PEACE := ["He nodded. I nodded. We've come to an UNDERSTANDING.", "Evening, sir. Just going around. The LONG way.", "He let me by. I think I'm on a list. The good one."]
 const TRUCE := 600 # seconds of play that two bites are good for
 
 

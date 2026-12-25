@@ -941,6 +941,9 @@ func look(id: String) -> void:
 		var shrugs: Array = other().SHRUGS
 		g.bark(other().LOOKS.get(id, shrugs[absi(id.hash()) % shrugs.size()]))
 		return
+	if id == "golfballs" and at_least("signs"): # he's met him since
+		g.bark("There's one with a name on. \"KEVIN.\" ...I KNOW a Kevin.")
+		return
 	g.bark(FirstGames.twice(id, q.look) if q.look != "" else Glances.of(id))
 	if q.look != "" and not G.looked.has(id):
 		G.looked[id] = true
