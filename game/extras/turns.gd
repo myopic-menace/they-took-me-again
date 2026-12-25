@@ -1,8 +1,8 @@
 class_name Turns
 extends RefCounted
-## SPOILERS. Working it out, for a case that would only have been "walk up to it and press the button". Three small games made of
-## what he's really found: cross out everybody it can't be, put what happened in the right order, and hold what somebody says up
-## against what's in the file. They can't be lost, only done better or worse, and nothing's in a hurry.
+## SPOILERS. Working it out, for a case that would only have been "walk up to it and press the button". Five small games made of
+## what he's really found: cross out everybody it can't be, put what happened in the right order, hold what somebody says up
+## against what's in the file, try things on somebody till one of them gives, and tie things to whoever they belong to. They can't be lost, only done better or worse, and nothing's in a hurry.
 ##
 ## A stop has "mini": "turns:key", and the key's in SETS. What goes in each is written out over the class that plays it.
 
@@ -50,6 +50,72 @@ const SETS := {
 			["It follows him home, to a house with a BASEMENT.", ["Regular Steve"], "He's got a hat, a basement, and nowhere to be. He sounds like my kind of person."]],
 		"no": {"Norb": "I can't cross out ME. I haven't been anywhere. That's my whole alibi."},
 		"last": "That only leaves me. And I'm not a suspect. So it's somebody I haven't MET."},
+	"mayor": {"kind": "tries", "title": "MAKE HIM TURN AROUND", "need": 3, "ask": "I only need to see the BACK of him. Three goes ought to do it.",
+		"tries": [["\"Free PIE, Mr. Mayor! Right behind you!\"", "Eleven people turned around. Not HIM. That's willpower."],
+			["Drop a dollar. Loudly.", "Nothing. He looked straight past it. A politician who doesn't want a DOLLAR."],
+			["Ask him what he's going to do about the potholes.", "He's thinking. He's still thinking. That's the longest anybody's ever thought about POTHOLES."],
+			["Walk around behind him, very fast.", "He went THIN. For a second there wasn't any mayor at all. Then I ran out of breath."],
+			["\"Is that your opponent?\"", "He hasn't got one. He's never HAD one. I felt bad for bringing it up."]],
+		"last": "He won't turn, he won't blink, and he can't be bought. He's either a saint, or he's hiding something."},
+	"knows": {"kind": "tries", "title": "ISNORBERTUP.COM", "need": 3, "ask": "Fine. Let's see it guess THIS.",
+		"tries": [["Stand on one leg.", "\"2:17 PM. NORBERT IS ON ONE LEG. HE'S HOLDING THE DESK.\" I'm only TOUCHING the desk."],
+			["Do nothing. Do nothing at ALL.", "\"2:19 PM. NORBERT IS DOING NOTHING, ON PURPOSE.\" How can it tell it's on PURPOSE?"],
+			["Eat a cracker. Under the blanket.", "\"2:21 PM. BLANKET. CRUNCHING.\""],
+			["Say something I've never said before.", "I said \"marmalade\". \"2:22 PM. NORBERT WOULD LIKE SOME MARMALADE.\" ...I WOULD, though."],
+			["Hide the hat.", "\"2:24 PM. HAT'S OFF. IT'LL BE BACK ON BY HALF PAST.\" It was back on by 2:25."]],
+		"last": "\"2:26 PM. HE'S STOPPED TESTING IT. HE'S GOING TO LOOK FOR A CAMERA.\""},
+	"crow": {"kind": "tries", "title": "ONE MAN, ONE SCARECROW", "need": 3, "ask": "Everybody talks in the end. You've only got to ask it the right WAY.",
+		"tries": [["\"Where were you last night?\"", "On that pole. Forty witnesses. He's got a better alibi than I'VE ever had."],
+			["\"That's a very nice hat for a man with no POCKETS.\"", "A crow's just landed on his shoulder. It's looking at MY pockets."],
+			["The long, hard stare.", "He won. It's the buttons. He never needs to blink. Two more crows sat down to watch."],
+			["\"I'm your friend. Tell me who bought it.\"", "A crow dropped a bottle cap on my foot. It's still WARM. ...Is that for ME?"],
+			["\"BOO!\"", "He didn't jump. None of them jumped. One of them went and stood BEHIND him, like you would for a friend."]],
+		"last": "He hasn't said a word. But he's not alone up there. He's got a whole TABLE of them."},
+	"dessie": {"kind": "tries", "title": "HOW DO YOU CALL A MONSTER?", "need": 3, "ask": "She's in there somewhere. I've got a dock, a whistle, and half a sandwich.",
+		"tries": [["Whistle for her.", "A duck came. And another duck. That's not a monster. That's a FOLLOWING."],
+			["Throw in the sandwich.", "It floated. Nothing came up for it. What sort of monster doesn't like EGG SALAD?"],
+			["\"I don't believe in you!\"", "Something under the water went CLANK. She heard me. She's HURT."],
+			["Knock on the lake. With a paddle.", "It knocked back. It sounded like a hubcap. Lakes don't have HUBCAPS."],
+			["Read her the sign.", "\"No monster.\" There was a long, slow bubble. It smelled of paint."]],
+		"last": "She clanks, she doesn't eat, and she won't come when she's called. I'm going to have to go out THERE."},
+	"butter": {"kind": "pairs", "title": "WHOSE WRITING IS THAT?", "ask": "They didn't sign them. They didn't have to.",
+		"left": ["\"Norbert. 9:04 AM. Voted. 9:05 AM. Still in robe.\"", "\"One Norbert. To be returned by Monday.\"", "\"HUMAN NORBERT. HE IS VERY NORMAL. I WOULD KNOW.\"", "\"Norb, hon. And tell him he's too thin.\"", "\"Put me down for swamp gas. No. Put me down for the boy.\""],
+		"right": ["Mrs. Hendershot", "Ms. Quill", "Regular Steve", "Wanda", "Sheriff Buckley"],
+		"yes": ["She's voted for me, and she's still timed it.", "There's a LATE FEE on it. I'm flattered.", "He's drawn me. I'm a circle, with a smaller circle. It's a very good likeness.", "There's gravy on it. That's as good as a signature.", "He's crossed out \"swamp gas\". He's never crossed out swamp gas for ANYBODY."],
+		"last": "That's five. There are three hundred and ninety more. And they're all in different PENS."},
+	"lost": {"kind": "pairs", "title": "WHO LOST THAT?", "ask": "Doris says I've got a good eye. She's got a tray of things that nobody's come for.",
+		"left": ["A whistle, on a cord. It's full of cherry pie.", "A speech. \"Thank you for this award.\" It's never been unfolded.", "A list. \"1. Close early.\" It's from 1998. It isn't ticked.", "A pencil. It's an inch long. It's been sharpened every day of its LIFE.", "A pamphlet. \"SO YOU ARE A HUMAN NOW.\" Page one's very well read."],
+		"right": ["Sheriff Buckley", "Brad", "Dot", "Mrs. Hendershot", "Regular Steve"],
+		"yes": ["He told me he'd given it to a kid. He was too embarrassed to say.", "It thanks his mom, and it thanks \"Norb, for all the content\". ...I'm CONTENT?", "She's not lost that. She's just never had the chance to do it.", "Doris says there's a box of these. She keeps the short ones for best.", "Everybody's got to start somewhere."],
+		"last": "Doris hasn't written any of it down. She just nodded. She KNEW whose they were."},
+	"spook": {"kind": "tries", "title": "HOW TO GET RID OF A GHOST", "need": 3, "ask": "Stay back. I've read a BOOK about this.",
+		"tries": [["Throw salt at them.", "\"OH. THERE IS SEASONING.\" The small one's opened its mouth for more."],
+			["\"Knock once for YES!\"", "They've both knocked. They've knocked quite a lot. The tall one's got RHYTHM."],
+			["\"What do you WANT?\"", "\"A LATE BREAKFAST. AND IS THE SCREAMING EVERY NIGHT, OR ONLY WEEKENDS?\""],
+			["Walk through them.", "They're not see-through. They're quite firm. I've said SORRY."],
+			["Hold up a mirror.", "They took turns. The small one fixed its hair. It hasn't GOT hair."]],
+		"last": "They made the bed. They're asking about breakfast. That isn't how you HAUNT."},
+	"wheel": {"kind": "tries", "title": "TALK TO CAR NINE", "need": 3, "ask": "It goes around once every two minutes. I've got time.",
+		"tries": [["\"Ruthie! Vern says he's SORRY!\"", "\"I never did!\" \"He never did, hon. I'd have fallen out.\""],
+			["\"Vern! She says YOU'RE winning!\"", "\"...Did she?\" That's the happiest I've ever heard a man be on a wheel."],
+			["\"I can have you DOWN in five minutes!\"", "It's gone very quiet up there. I don't think that was the thing to say."],
+			["Offer them half a tender.", "\"Is there one for her?\" \"Is there one for him?\" It came out at exactly the same TIME."],
+			["Lean out, and look.", "There's a blanket. There's ONE blanket. There's two people under it."]],
+		"last": "They won't talk to each other. They've told me, and I've told them, all the way around. They seem fine with that."},
+	"hangup": {"kind": "tries", "title": "MAKE SOMEBODY HANG UP", "need": 3, "ask": "Fifty three years. It ends TONIGHT. Somebody's got to go first.",
+		"tries": [["Tell Earl that June's gone.", "\"No she hasn't. I can hear her not saying anything.\""],
+			["Count to three for them.", "One. Two. Three. \"Are you still there?\" \"Are YOU?\" I got to forty."],
+			["Do a dial tone.", "I did it for a whole minute. June says it's very good, and can I do the busy one?"],
+			["Take out the batteries.", "They didn't stop. They just leaned in a bit CLOSER."],
+			["Say good night for BOTH of them.", "\"Good night, dear.\" \"Good night, dear.\" They were talking to ME. I said it back."]],
+		"last": "Nobody's hanging up. And whoever they're talking to, they can hear them just fine without the RADIO."},
+	"snooze": {"kind": "tries", "title": "HOW DO YOU CATCH A MINUTE?", "need": 3, "ask": "Six thousand mornings, and I slept through all of them. Not THIS one.",
+		"tries": [["String across the stairs.", "It's been untied. It's been wound up in a neat little ball. With a BOW."],
+			["Flour on the third step.", "There's one footprint. It's a slipper. It's stopped, and it's turned around."],
+			["Leave out a cracker, as BAIT.", "The cracker's gone. There's a better cracker."],
+			["Pretend to be asleep.", "I heard the creak. Then somebody BREATHED. Then I was asleep. I'm very convincing."],
+			["Set two alarms.", "They both went off. Somebody'd put a sock on the second one, so it wouldn't startle me."]],
+		"last": "Somebody comes down the stairs, every morning. They stop halfway. And they don't TAKE anything."},
 }
 
 
@@ -59,6 +125,8 @@ static func play(which: String) -> Mini:
 		"who": return Who.new(o)
 		"order": return Order.new(o)
 		"sink": return Sink.new(o)
+		"tries": return Tries.new(o)
+		"pairs": return Pairs.new(o)
 	return Mini.new()
 
 
@@ -68,7 +136,7 @@ const BLUE := Color("23407a")
 const RED := Color("a83028")
 
 
-## What all three have in common: somewhere to pin things, and what he says about it along the bottom.
+## What they all have in common: somewhere to pin things, and what he says about it along the bottom.
 class Desk extends Mini:
 	var said := ""
 	var good := true
@@ -465,4 +533,203 @@ class Sink extends Desk:
 			var last: bool = i == o.papers.size()
 			paper(p, Color("dce8cc") if last else PAPER, on)
 			block(p.grow_individual(-10, -10, -10, -6), o.get("true", TRUE) if last else o.papers[i], 20, Color("2f6a38") if last else BLUE, Kit.hand, last)
+		speaks(436)
+
+
+# ================================================================ see what gives
+class Tries extends Desk:
+	## tries: [[what he could do, what comes of it], ...], up to five. need: how many before he's seen enough.
+	## None of them's wrong. last: what he makes of it all.
+	var pick := 0
+	var did: Array = []
+	var shown := 0.0
+	var clock := 0.0
+	var done := false
+
+	func matters() -> int: return 0
+
+	func begin() -> void: said = o.get("ask", "")
+
+	func many() -> int: return o.tries.size()
+
+	func spot(i: int) -> Rect2: return Rect2(area.position + Vector2(36, 68 + i * 48), Vector2(396, 42))
+
+	func auto() -> void:
+		if clock > 0.0: clock = 0.0
+		else:
+			for i: int in many():
+				if i not in did:
+					pick = i
+					go()
+					return
+
+	func _input(e: InputEvent) -> void:
+		if ended or done: return
+		var w := way(e)
+		if w.y != 0 or w.x != 0: pick = posmod(pick + (w.y if w.y != 0 else w.x), many())
+		elif e is InputEventMouseMotion:
+			for i in many(): if spot(i).has_point(mouse_at(e)): pick = i
+		elif Mini.pressed(e):
+			get_viewport().set_input_as_handled()
+			if e is InputEventMouseButton and not spot(pick).has_point(mouse_at(e)): return
+			if not did.is_empty() and shown < (o.tries[did[-1]][1] as String).length(): shown = 999.0
+			elif hush <= 0.0 and pick not in did: go()
+
+	func go() -> void:
+		did.append(pick)
+		shown = 0.0
+		hush = 0.6
+		clock = 4.0
+		said = ""
+		Sound.play("item")
+
+	func step(dt: float) -> void:
+		super(dt)
+		shown += dt * 46.0
+		if did.is_empty() or done: return
+		if shown < (o.tries[did[-1]][1] as String).length(): return
+		clock -= dt * (6.0 if robot else 1.0)
+		if did.size() < int(o.get("need", 3)) or clock > 1.0: return
+		done = true
+		say(o.last)
+		Sound.play("win")
+		end(1.0, 3.4)
+
+	func _draw() -> void:
+		frame(o.title, "%s: pick     %s: try it     %d of %d" % [Controls.key("move"), Controls.key("use"), mini(did.size(), int(o.get("need", 3))), int(o.get("need", 3))])
+		cork(Rect2(area.position + Vector2(16, 54), Vector2(848, 376)))
+		for i in many():
+			var r := spot(i)
+			var gone := i in did
+			paper(r, PAPER.darkened(0.35 if gone else 0.0), i == pick and not done)
+			block(r.grow_individual(-12, -4, -12, -4), o.tries[i][0], 21, Color(INK, 0.6) if gone else BLUE, Kit.hand)
+			if gone: draw_line(r.position + Vector2(8, 22), r.position + Vector2(8 + 380 * clampf((t - 0.0) if i != did[-1] else shown / 12.0, 0.0, 1.0), 22), Color(RED, 0.7), 3.0)
+		var b := Rect2(area.position + Vector2(456, 68), Vector2(392, 234))
+		paper(b, Color("f4ecc0"))
+		tack(b.position + Vector2(b.size.x / 2, 6))
+		if did.is_empty(): block(b.grow(-20), "WHAT HAPPENED:", 24, Color(INK, 0.35), Kit.bold)
+		else:
+			var words: String = o.tries[did[-1]][1]
+			var px := 27
+			while px > 16 and Kit.hand.get_multiline_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, b.size.x - 40, px).y > b.size.y - 40: px -= 1
+			block(b.grow(-20), words.left(int(shown)), px, INK)
+		for i in int(o.get("need", 3)): draw_circle(area.position + Vector2(470 + i * 26, 326), 8, UI.GREEN if i < did.size() else Color(0, 0, 0, 0.35))
+		if said != "": block(Rect2(area.position + Vector2(40, 346), Vector2(800, 76)), said, 26, PAPER, Kit.hand, true)
+
+
+# ================================================================ whose is it?
+class Pairs extends Desk:
+	## left: what there is, up to five. right: whose each one is, in the same order, and they've all been painted.
+	## yes: what he says when he's tied one to the right person. no: [what he says when he hasn't]
+	const NOPE := ["No. That's not them. The string knew. It went LIMP.", "They'd never. Not on a weekday.", "I'd LIKE it to be them. That isn't the same thing."]
+	var pick := 0
+	var to := 0
+	var held := false
+	var tied: Array = [] # which on the left are done
+	var order: Array = [] # who's in each place on the right
+	var done := false
+	var since := 0.0 # it was finished
+
+	func begin() -> void:
+		said = o.get("ask", "")
+		order = range(many())
+		var tries := 0
+		while tries < 40 and (tries == 0 or order.any(func(i: int) -> bool: return order[i] == i)):
+			order.shuffle()
+			tries += 1
+
+	func many() -> int: return o.left.size()
+
+	func spot(i: int) -> Rect2: return Rect2(area.position + Vector2(36, 62 + i * 73), Vector2(470, 66))
+
+	func seat(i: int) -> Rect2: return Rect2(area.position + Vector2(590, 62 + i * 73), Vector2(258, 66))
+
+	func _free(i: int, by: int, on: bool) -> int:
+		for k in many():
+			i = posmod(i + by, many())
+			if (order[i] if on else i) not in tied: return i
+		return i
+
+	func auto() -> void:
+		if pick in tied: pick = _free(pick, 1, false)
+		held = true
+		to = order.find(pick)
+		tie()
+
+	func _input(e: InputEvent) -> void:
+		if ended or done: return
+		var w := way(e)
+		if w.y != 0:
+			if held: to = _free(to, w.y, true)
+			else: pick = _free(pick, w.y, false)
+		elif w.x != 0:
+			if (w.x > 0) != held: _take(w.x > 0)
+		elif e is InputEventMouseMotion:
+			for i in many():
+				if spot(i).has_point(mouse_at(e)) and i not in tied and not held: pick = i
+				if seat(i).has_point(mouse_at(e)) and order[i] not in tied and held: to = i
+		elif Mini.pressed(e):
+			get_viewport().set_input_as_handled()
+			if hush > 0.0: return
+			if e is InputEventMouseButton:
+				for i in many():
+					if spot(i).has_point(mouse_at(e)) and i not in tied:
+						pick = i
+						_take(true)
+						return
+				if not held or not seat(to).has_point(mouse_at(e)): return
+			if held: tie()
+			else: _take(true)
+
+	func _take(on: bool) -> void:
+		held = on
+		if on and order[to] in tied: to = _free(to, 1, true)
+		Sound.play("item" if on else "tick", -6.0)
+
+	func tie() -> void:
+		if order[to] != pick:
+			var l: Array = o.get("no", NOPE)
+			say(l[slips % l.size()], false)
+			hush = 0.2
+			return
+		held = false
+		tied.append(pick)
+		say(o.yes[pick])
+		hush = 0.4
+		if tied.size() < many():
+			pick = _free(pick, 1, false)
+			to = _free(to, 1, true)
+			return
+		done = true
+		Sound.play("win")
+		end(marks(), 6.0 if o.has("last") else 3.0)
+
+	func step(dt: float) -> void:
+		super(dt)
+		if not done: return
+		since += dt
+		if since > 2.6 and o.has("last") and said != o.last: say(o.last)
+
+	func _string(a: Vector2, b: Vector2, sag: float, c: Color) -> void:
+		var pts := PackedVector2Array()
+		for k in 13: pts.append(a.lerp(b, k / 12.0) + Vector2(0, sag * sin(PI * k / 12.0)))
+		draw_polyline(pts, c, 4.0)
+
+	func _draw() -> void:
+		frame(o.title, "%s: pick     %s: %s" % [Controls.key("move"), Controls.key("use"), "tie it to them" if held else "take the string"])
+		cork(Rect2(area.position + Vector2(16, 54), Vector2(848, 376)))
+		if order.size() < many(): return
+		for i in many():
+			var r := spot(i)
+			paper(r, PAPER.darkened(0.2 if i in tied else 0.0), i == pick and not held and not done)
+			block(r.grow_individual(-12, -6, -22, -4), o.left[i], 21, Color(BLUE, 0.7) if i in tied else BLUE, Kit.hand, true)
+			var q := seat(i)
+			paper(q, PAPER.darkened(0.2 if order[i] in tied else 0.0), i == to and held and not done)
+			face(o.right[order[i]], Rect2(q.position + Vector2(24, 4), Vector2(58, 58)))
+			block(Rect2(q.position + Vector2(92, 4), Vector2(160, 58)), o.right[order[i]], 20, INK, Kit.bold, true)
+		for i: int in tied: _string(spot(i).position + Vector2(460, 33), seat(order.find(i)).position + Vector2(10, 33), 0.0, Color("ff5a48"))
+		if held: _string(spot(pick).position + Vector2(460, 33), seat(to).position + Vector2(-8, 33), 26.0 + 4.0 * sin(t * 5.0), Color("c83028"))
+		for i in many():
+			tack(spot(i).position + Vector2(460, 33))
+			tack(seat(i).position + Vector2(10, 33))
 		speaks(436)

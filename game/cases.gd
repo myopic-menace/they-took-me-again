@@ -70,7 +70,8 @@ const TOWN := [
 
 	{"id": "mayor", "from": 2, "title": "The Mayor Never Turns Around", "lead": "Four terms. Never blinked. Never once been photographed from the side.",
 		"stops": [
-			{"at": "mayor", "hint": "He's in the town square, by the statue. He's always in the town square.", "talk": [["Norb", "Mr. Mayor. Norbert Plunkett, independent press. A question about the potholes."], ["Norb", "...No comment. Typical."], ["Norb", "Sir, there's a bird on you."], ["Norb", "He's not even flinching. What do they TRAIN these people on?"]]},
+			{"at": "mayor", "hint": "He's in the town square, by the statue. He's always in the town square.", "talk": [["Norb", "Mr. Mayor. Norbert Plunkett, independent press. A question about the potholes."], ["Norb", "...No comment. Typical."], ["Norb", "Nobody's ever seen the back of him. That's not NORMAL. Everybody's got a back."]],
+				"mini": "turns:mayor", "then": [["Norb", "Sir, there's a bird on you."], ["Norb", "He's not even flinching. What do they TRAIN these people on?"]]},
 			{"at": "newsbox", "hint": "Check the Pudding Post, at the edge of the square.", "find": {"kind": "photo", "title": "THE PUDDING POST, PAGE ONE", "ask": "\"MAYOR WINS FOURTH TERM.\" Something about him isn't RIGHT. What is it?", "clue": 2,
 				"things": [["tree", 4.6, -1.8, "A tree. In the background.", "It's leaning IN. It wants to be in the paper. I understand that."], ["bench", -3.0, -1.2, "A bench.", "He never sits. I've got that written down. But it isn't the BENCH."],
 					["mayor", 2.6, -0.6, "The mayor. All of him. There's something on his SHOE.", "A price sticker. \"$14.99\". The man's been MARKED DOWN."], ["bin", 0.4, -0.4, "A trash can.", "It's full of other candidates' leaflets. That's just POLITICS."],
@@ -328,7 +329,8 @@ const TOWN := [
 		"stops": [
 			{"at": "steamcar", "place": "hill", "hint": "The signal's coming from the parking spot on WPUD Hill. Take the Number 9.", "talk": [["Norb", "Knock knock. Truth Hounds. Come out with your hands where I can... Oh."], ["Norb", "You're not teenagers."], ["June", "We were when we parked, dear."]], "cast": true},
 			{"at": "@Earl", "place": "hill", "hint": "Ask Earl by the car.", "talk": [["Earl", "Evening. Is she still on?"], ["Norb", "She's on the other side of the CAR, sir."], ["Earl", "Don't hang up on my account."]]}],
-		"at": "@June", "place": "hill", "hint": "Ask June by the car.", "talk": [["June", "He never would hang up first. Fifty three years."], ["Norb", "Ma'am, I've got to ask."]],
+		"at": "@June", "place": "hill", "hint": "Ask June by the car.", "talk": [["June", "He never would hang up first. Fifty three years."], ["Norb", "Ma'am, step aside. I'm good with STUBBORN."]],
+		"doubt": {"mini": "turns:hangup", "then": [["Norb", "Ma'am, I've got to ask."]]},
 		"q": ["\"Who are you SIGNALING?\"", "\"You're both in the same CAR.\"", "\"What's your phone BILL?\""], "right": 1,
 		"wrong": ["Only Earl, dear.", "", "It's a walkie talkie, dear. We did have a phone. It got repossessed in the eighties."],
 		"after": [["June", "Well, I know that. HE knows that."], ["Norb", "Then why not just TALK to each other?"], ["June", "We do that at home. This is for the parts you can't say with somebody looking at you."], ["Norb", "..."], ["Norb", "That's the whole internet. You've just described the INTERNET."], ["Earl", "What's he say?"], ["June", "He says you hang up."], ["Earl", "No, YOU hang up."]],
@@ -576,7 +578,8 @@ const TOWN := [
 	{"id": "lost", "from": 7, "title": "Lost And Found", "lead": "Things I've lost: nine umbrellas, a retainer, and most of 2003. They didn't stop EXISTING. They went SOMEWHERE.",
 		"stops": [
 			{"at": "lostdesk", "place": "under", "hint": "Lower Maple Street, under the basement. Right at the far end. \"Lost Property\".", "talk": [["Norb", "\"RING ONCE. IF YOU'VE LOST THE BELL, SHOUT.\""], ["Norb", "HELLO?"], ["Doris", "Take a number, hon."], ["Norb", "It says nine thousand and four."], ["Doris", "You're next."]]},
-			{"at": "lostshelf3", "place": "under", "hint": "Doris says have a look around. Try the far shelf.", "talk": [["Norb", "That's my retainer. That's my library card. That's my imaginary FRIEND. Hello, Gary."], ["Norb", "It's ALL here. Everything anybody in this town ever dropped, or left, or gave up on."]]},
+			{"at": "lostshelf3", "place": "under", "hint": "Doris says have a look around. Try the far shelf.", "talk": [["Norb", "That's my retainer. That's my library card. That's my imaginary FRIEND. Hello, Gary."], ["Norb", "It's ALL here. Everything anybody in this town ever dropped, or left, or gave up on."], ["Doris", "You look like you notice things, hon. Would you do me a tray?"]],
+				"mini": "turns:lost", "then": [["Norb", "You KNEW whose they were. You knew every ONE."], ["Doris", "I like to see if somebody else does."]]},
 			{"at": "lostbox", "place": "under", "hint": "Everything down here's an inch deep in dust. Everything but ONE thing. Look around for whatever's been dusted.", "amiss": {"lostshelf0": "Umbrellas. There's a good quarter inch of dust. Nobody's touched these since they came IN.", "lostshelf1": "Single gloves. All waving. There's a spider, and she's got a ROUTINE. It isn't this.",
 				"lostshelf2": "Remotes. I pressed one. Something beeped, a long way off. But they're all DUSTY.", "lostdesk": "Doris's desk. She dusts AROUND the bell. That's just Doris."}, "talk": [["Norb", "There's no name on it. Just a date. My birthday. The year I turned nine."], ["Norb", "It's envelopes. Forty of them. They've got WATER on them. They've been down a drain."], ["Norb", "...That's my handwriting."]]}],
 		"at": "@Doris", "place": "under", "hint": "Ask Doris about the box.", "talk": [["Doris", "Ah. You found the box."], ["Norb", "What IS this place, Doris? What's it FOR?"]],
@@ -588,8 +591,9 @@ const TOWN := [
 
 	{"id": "dessie", "from": 4, "title": "The Lake Disappointment Monster", "lead": "There's a new sign at the lake. \"NO MONSTER.\" Nobody puts up a sign about a thing that isn't THERE.",
 		"stops": [
-			{"at": "lakesign", "place": "lake", "hint": "The Number 9 goes out to Lake Disappointment. Read the sign by the dock.", "talk": [["Norb", "\"No swimming. No fishing. No monster.\""], ["Norb", "Two of those are RULES. One of them's a DENIAL."]]},
-			{"at": "@Ranger Peg", "place": "lake", "hint": "Talk to the ranger. She's by the dock.", "talk": [["Ranger Peg", "Officially? There's no monster."], ["Norb", "And UNofficially?"], ["Ranger Peg", "Unofficially, it's had two paddles, a picnic, and most of a wedding."], ["Norb", "I'll need a boat."], ["Ranger Peg", "Take the Unsinkable. It's the third one."]]},
+			{"at": "lakesign", "place": "lake", "hint": "The Number 9 goes out to Lake Disappointment. Read the sign by the dock.", "talk": [["Norb", "\"No swimming. No fishing. No monster.\""], ["Norb", "Two of those are RULES. One of them's a DENIAL."]],
+				"mini": "turns:dessie", "then": [["Norb", "I need somebody official. And I need a BOAT."]]},
+			{"at": "@Ranger Peg", "place": "lake", "hint": "Talk to the ranger. She's by the dock.", "talk": [["Ranger Peg", "Officially? There's no monster."], ["Norb", "And UNofficially?"], ["Ranger Peg", "Unofficially, it's had two paddles, a picnic, and most of a wedding."], ["Norb", "Did I mention the BOAT?"], ["Ranger Peg", "Take the Unsinkable. It's the third one."]]},
 			{"at": "rowboat", "place": "lake", "hint": "Take the rowboat out. It's tied up at the dock.", "talk": [["Norb", "I've never rowed. I've WATCHED rowing. I've had OPINIONS about rowing."]], "mini": "row", "then": [["Norb", "I got it. I got the neck, the head, and a little bit of a DOOR."], ["Norb", "...Why has it got a door?"]]}],
 		"at": "@Ranger Peg", "place": "lake", "hint": "Show Ranger Peg the photo.", "talk": [["Ranger Peg", "Well. Look at that. You got her good side."], ["Norb", "It's got bolts, Peg. It's got a DOOR. And there's a banner around its neck."]],
 		"q": ["\"It's a plesiosaur, in a DISGUISE.\"", "\"It's a parade float. And you SANK it.\"", "\"It's the Navy. They're hiding a DUCK.\""], "right": 1,
@@ -705,7 +709,8 @@ const TOWN := [
 		"stops": [
 			{"at": "butternorb", "place": "fair", "hint": "The Butter Room, at the Harvest Fair. The Number 9 goes there.", "talk": [["Norb", "It's life size. It's got my coat. It's got my FINGER."], ["Norb", "It's even got the mole. NOBODY knows about the mole."]]},
 			{"at": "@Nan", "place": "fair", "hint": "Somebody's holding the knife. Ask her.", "talk": [["Norb", "WHO ORDERED THIS?"], ["Nan", "Folks vote, dear. Every spring. Last year was the cow."], ["Norb", "And this year it was ME? Out of EVERYBODY?"], ["Nan", "It wasn't close, dear."], ["Norb", "...That's what worries me."]]},
-			{"at": "butterfridge", "place": "fair", "hint": "If they voted, there are ballots. Try the refrigerator.", "talk": [["Norb", "They're in with the salted. Four hundred ballots. \"NORBERT. NORBERT. NORBERT.\""], ["Norb", "One of them says \"THE COW AGAIN.\" ...That's Brad's handwriting."], ["Norb", "It's ALL of them. They're all IN on it."]]}],
+			{"at": "butterfridge", "place": "fair", "hint": "If they voted, there are ballots. Try the refrigerator.", "talk": [["Norb", "They're in with the salted. Four hundred ballots. \"NORBERT. NORBERT. NORBERT.\""], ["Norb", "One of them says \"THE COW AGAIN.\" ...That's Brad. I'd know that Y anywhere. So who are the REST of them?"]],
+				"mini": "turns:butter", "then": [["Norb", "It's ALL of them. They're all IN on it."]]}],
 		"at": "@Nan", "place": "fair", "hint": "Get the truth out of the butter lady.", "talk": [["Norb", "Why would a whole town want me in BUTTER?"], ["Nan", "Why do you think, dear?"]],
 		"q": ["It's for VOODOO", "It's a BODY DOUBLE", "...Because they LIKE me?"], "right": 2,
 		"wrong": ["With butter, dear? You'd only get a warm feeling.", "It wouldn't last the bus ride.", ""],
@@ -740,6 +745,7 @@ const TOWN := [
 			{"at": "ghostbed", "place": "fair", "hint": "The Haunted House, at the Harvest Fair. Look in the back room.", "talk": [["Norb", "The bed's been made. With CORNERS. There's a towel, and it's folded into a swan."], ["Norb", "There's a mint on the pillow. ...It's gravel. It's a gravel MINT."]]},
 			{"at": "guestbook", "place": "fair", "hint": "Ghosts don't make beds. Read the visitors' book.", "talk": [["Norb", "\"LOVELY VIEW OF THE SCREAMING.\" \"THE BATHROOM HAD WATER IN IT. BRAVE.\""], ["Norb", "\"WE ESPECIALLY ENJOYED THE ROUND MAN IN THE HAT, WHO TAKES OUT THE TRASH AND SHOUTS.\""], ["Norb", "...ROUND?"]], "cast": true}],
 		"at": "@Gleeb", "place": "fair", "hint": "They're back in their room. Go and introduce yourself.", "talk": [["Gleeb", "BOO."], ["Norb", "AAAGH!"], ["Sploosh", "OH, HE IS VERY GOOD. DO IT AGAIN."]],
+		"doubt": {"mini": "turns:spook", "then": [["Norb", "All right. Who ARE you? And who folded the SWAN?"], ["Gleeb", "WE DID. IT IS A CLASS THEY GIVE."]]},
 		"q": ["You're GHOSTS", "You're INVADERS", "You're on VACATION"], "right": 2,
 		"wrong": ["NO. WE ARE FROM THE SUBURBS.", "NOT UNTIL CHECK OUT.", ""],
 		"after": [["Gleeb", "TWO WEEKS. BREAKFAST INCLUDED. IT IS EXTREMELY FRIGHTENING."], ["Norb", "What, the haunted house?"], ["Sploosh", "NO. THE HOUSE IS LOVELY. THE TOWN."], ["Gleeb", "PEOPLE WAVE AT YOU. AND THEN THEY ASK HOW YOU ARE."], ["Norb", "...I KNOW. FINALLY. Somebody GETS it."], ["Sploosh", "WOULD YOU SCREAM FOR A PHOTO?"], ["Norb", "...AAAGH."], [null, "camera"]],
@@ -750,6 +756,7 @@ const TOWN := [
 			{"at": "@Skip", "place": "fair", "hint": "The Harvest Fair, on the Number 9. Ask the kid who runs the wheel.", "talk": [["Norb", "Why can't you stop the wheel?"], ["Skip", "I can stop the wheel."], ["Norb", "Then why DON'T you?"], ["Skip", "Nobody's asked."], ["Norb", "There are PEOPLE up there!"], ["Skip", "Yeah. They tip."]]},
 			{"at": "generator", "place": "fair", "hint": "There's a rope behind the wheel, by the generator.", "talk": [["Norb", "It's a basket, on a rope. It's got a lunch in it. \"CAR NINE. NO MUSTARD. SHE KNOWS WHY.\""], ["Norb", "And there's a bill. For fifteen YEARS of sandwiches."]]}],
 		"at": "ferris", "place": "fair", "hint": "Get up there. Take the car behind them.", "talk": [["Norb", "One ticket. Car eight. I'm only afraid of heights, widths and depths."], [null, "whoosh"], ["Norb", "HELLO? CAR NINE? BLINK IF YOU'RE BEING HELD."], ["Vern", "Don't you turn around, Ruthie."], ["Ruthie", "I wasn't going to, Vern."]],
+		"doubt": {"mini": "turns:wheel", "then": [["Norb", "Nobody's MAKING you stay up here, are they?"], ["Vern", "Ask her."], ["Ruthie", "Ask him."]]},
 		"q": ["They're PRISONERS", "They're FUGITIVES", "They had a FIGHT"], "right": 2,
 		"wrong": ["There isn't even a door on it. They could've got off any time.", "Nobody on the run goes in a CIRCLE.", ""],
 		"after": [["Vern", "She said I'd be the one to want to get off first."], ["Ruthie", "And he said it'd be me."], ["Norb", "That was in 2003!"], ["Vern", "And I haven't said a word."], ["Ruthie", "Best view in the county, hon. And nobody calls."], ["Norb", "...Do you even WANT to get down?"], ["Ruthie", "Shh. Don't tell him."], ["Vern", "Don't tell HER."]],
@@ -805,7 +812,8 @@ const TOWN := [
 
 	{"id": "knows", "from": 4, "title": "The Website That Knows", "lead": "There's a website. It says what I'm doing. Not what I DID. What I'm DOING. It's called \"IsNorbertUp\". It just said \"YES. HE'S READING THIS.\"",
 		"stops": [
-			{"at": "pc", "place": "basement", "hint": "It's on the computer. Look at it. Then look BEHIND you.", "talk": [["Norb", "\"2:14 PM. NORBERT IS AT HIS COMPUTER.\" ...Anybody could guess that."], ["Norb", "\"2:15 PM. NORBERT HAS PUT HIS LEFT HAND UP.\""], ["Norb", "...\"2:15 PM. NORBERT HAS PUT IT DOWN AGAIN.\""], ["Norb", "It's got SUBSCRIBERS."]]},
+			{"at": "pc", "place": "basement", "hint": "It's on the computer. Look at it. Then look BEHIND you.", "talk": [["Norb", "\"2:14 PM. NORBERT IS AT HIS COMPUTER.\" ...Anybody could guess that."], ["Norb", "\"2:15 PM. NORBERT HAS PUT HIS LEFT HAND UP.\""], ["Norb", "...\"2:15 PM. NORBERT HAS PUT IT DOWN AGAIN.\""]],
+				"mini": "turns:knows", "then": [["Norb", "It's right. I was JUST about to look for a camera."], ["Norb", "And it's got SUBSCRIBERS."]]},
 			{"at": "gnome5", "hint": "There's got to be a camera. Something small, out front, that never blinks. Try under a gnome.", "talk": [["Norb", "No wires. No lens. Just a worm. He looks as surprised as I am."], ["Norb", "And a pencil shaving. Fresh. It's from up THERE. Somebody's been sharpening. At a WINDOW."]]},
 			{"at": "idalog", "hint": "A sharp pencil, at a window. I know a woman like that. Check her logbooks.", "talk": [["Norb", "\"2:15 PM. LEFT HAND UP.\" It's all here. In PENCIL. It's word for word."], ["Norb", "There's a stamp inside the cover. \"PROPERTY OF THE LIBRARY. SCANNED DAILY.\" She isn't posting it. Somebody's COLLECTING her."]]}],
 		"at": "@Ms. Quill", "hint": "Property of the library. Go and ask Ms. Quill what I'm doing in there.", "talk": [["Norb", "I'm on the INTERNET, Ms. Quill."], ["Ms. Quill", "You're in the archive, Mr. Plunkett. It happens to be ON the internet."]],
@@ -828,7 +836,8 @@ const TOWN := [
 
 	{"id": "snooze", "from": 3, "title": "The Tenth Minute", "lead": "Every alarm clock in the world snoozes for NINE minutes. Not ten. Nine. Where's the tenth minute going? Who's USING it?",
 		"stops": [
-			{"at": "bed", "place": "basement", "hint": "I'm the world's leading expert on snooze. Go back to the lab. The bed.", "talk": [["Norb", "Nine minutes. I've done it six thousand times. But today, I stayed AWAKE."], ["Norb", "Nine minutes. Then it goes off. And right BEFORE it goes off, there's a creak. On the stairs."]]},
+			{"at": "bed", "place": "basement", "hint": "I'm the world's leading expert on snooze. Go back to the lab. The bed.", "talk": [["Norb", "Nine minutes. I've done it six thousand times. But today, I've got a PLAN."]],
+				"mini": "turns:snooze", "then": [["Norb", "Nine minutes. Then it goes off. And right BEFORE it goes off, there's a creak. On the stairs."]]},
 			{"at": "@Kiran", "hint": "Clocks are Kiran's department. Circuit Barn.", "talk": [["Norb", "Nine minutes. Where's the TENTH one, Kiran?"], ["Kiran", "It's just the gears, man. In the old clocks. Ten wouldn't fit."], ["Norb", "The TRUTH wouldn't fit?"], ["Kiran", "The GEAR. The gear wouldn't fit."]]}],
 		"at": "@Mom", "hint": "There was a creak on the stairs. Only one person in that house makes that creak.", "talk": [["Norb", "Every morning. Nine minutes. And then somebody's on the STAIRS."], ["Mom", "It's the afternoon, hon. But go on."]],
 		"q": ["The BANKS are taking it", "The ALIENS are taking it", "YOU'RE taking it"], "right": 2,
@@ -854,6 +863,7 @@ const TOWN := [
 			{"at": "@Reginald", "place": "mall", "hint": "Ask at the hat shop, at Pudding Plaza.", "talk": [["Norb", "Who's buying hats with BOTTLE CAPS?"], ["Reginald", "Most agreeable customers, sir. About forty of them."], ["Norb", "FORTY?"], ["Reginald", "Small gentlemen. Black coats. They stand in line beautifully."]]},
 			{"at": "@Gus", "place": "farm", "hint": "Forty small gentlemen in black coats. Ask Gus what comes at night.", "talk": [["Norb", "Your scarecrow. Does he WORK, Gus?"], ["Gus", "Him? Never scared a thing. Crows sit all over him."], ["Norb", "...They sit on him?"], ["Gus", "Every night. They seem to talk."]]}],
 		"at": "scarecrow", "place": "farm", "hint": "Go and look him in the button.", "talk": [["Norb", "All right, straw man. It's just you and me. Who's buying you the hats?"]],
+		"doubt": {"mini": "turns:crow", "then": [["Norb", "Hang on. Nobody's come to sit with ME."], ["Norb", "They like him. They bring him THINGS."]]},
 		"q": ["He's ALIVE, and he's got a credit card", "Reginald's in LOVE with him", "The CROWS are buying them"], "right": 2,
 		"wrong": ["He didn't blink. He's GOOD. Or he's buttons.", "I've seen how Reginald looks at that hat. But he looks at EVERY hat like that.", ""],
 		"after": [["Norb", "He's the only one out here who never chased them off. So they bring him things."], ["Norb", "Caps. Buttons. A HAT."], ["Norb", "He's the worst scarecrow in Ohio. And he's got forty friends."], ["Norb", "..."], ["Norb", "I've got a hat. Does anybody want to sit on MY arms?"], [null, "flutter"], ["Norb", "...One. I've got ONE. Don't move, Norbert. Don't ANYBODY move."]],
