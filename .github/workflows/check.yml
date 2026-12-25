@@ -87,6 +87,12 @@ jobs:
           wait
           grep "MASH\|SCRIPT ERROR" mash*.log
           for p in 0 1 2 3; do grep -q "^MASHED" mash$p.log && ! grep -q "SCRIPT ERROR" mash$p.log; done
+      - name: Every quick go ends, and slow hands can manage it
+        run: |
+          for l in 0 1 2 3; do HOME=$(mktemp -d) timeout 400 godot --headless --path game res://tests/goes.tscn -- --level=$l > goes$l.log 2>&1 & done
+          wait
+          grep -h "GOES\|FAIL\|SCRIPT ERROR" goes*.log
+          [ "$(cat goes*.log | grep -c '^GOES OK$')" = 4 ] && ! grep -q "SCRIPT ERROR" goes*.log
       - name: Quitting halfway leaves nothing half done
         run: |
           HOME=$(mktemp -d) timeout 280 godot --headless --fixed-fps 30 --path game res://tests/midsave.tscn 2>&1 | tee midsave.log

@@ -132,20 +132,28 @@ class Stack extends Mini:
 	var wobble := 0.0
 	var said := ""
 	var running := 0 # how many perfect ones running
+	var by: Looker = null # who's watching, on the left: then it all goes on to the right of them
+	var from := 30.0
+	var tall := 38.0
 
 	func matters() -> int: return 2
 
 	func begin() -> void:
 		need = o.get("layers", 8)
 		wide = Settings.by(340.0, 300.0)
-		layers = [[440.0 - wide / 2, wide]]
-		x = 60.0
+		if o.has("by"):
+			by = Looker.new(o.by)
+			from = 206.0
+		if need > 8: tall = 34.0
+		layers = [[(from + 850.0) / 2 - wide / 2, wide]]
+		x = from + 30.0
 
 	func top() -> Array:
 		return layers[layers.size() - 1]
 
 	func step(dt: float) -> void:
 		wobble = maxf(0.0, wobble - dt)
+		if by: by.step(dt)
 		for f: Array in fell:
 			f[1] += dt * 1400.0
 			f[0].position.y += f[1] * dt
@@ -153,7 +161,7 @@ class Stack extends Mini:
 			return
 		x += way * dt * (300.0 + layers.size() * 34.0) * Settings.by(0.75, 1.0) * float(o.get("fast", 1.0))
 		var w: float = top()[1]
-		if x < 30.0: way = 1.0
+		if x < from: way = 1.0
 		if x + w > 850.0: way = -1.0
 
 	func _input(e: InputEvent) -> void:
@@ -167,55 +175,78 @@ class Stack extends Mini:
 		if b - a < 14.0:
 			fell.append([Rect2(x, y, t_[1], 36), 0.0])
 			said = o.get("no", "TIMBER.")
+			if by: by.say("fall")
 			Sound.play("bonk")
 			end(float(layers.size() - 1) / need, 1.1)
 			return
-		if absf(x - t_[0]) < 9.0: # near enough is perfect
+		if absf(x - t_[0]) < (18.0 if special(layers.size()) else 9.0): # near enough is perfect
 			a = t_[0]
 			b = t_[0] + t_[1]
 			said = o.get("yes", "PERFECT.")
+			if by: by.say("good")
 			running += 1
 			Sound.play("win", 0.0, 1.0 + minf(running - 1, 6) * 0.08)
 			if running > 1 and t_[1] < layers[0][1]: # two running, and it gets a bit of its width back
 				var more := minf(14.0 + running * 6.0, layers[0][1] - t_[1])
-				a = maxf(30.0, a - more / 2)
+				a = maxf(from, a - more / 2)
 				b = minf(850.0, a + t_[1] + more)
-			poof(area.position + Vector2((a + b) / 2, y), "%d IN A ROW" % running if running > 1 else "", UI.AMBER if running > 1 else UI.GREEN, 8 + running * 4, "star" if running > 1 else "dot")
+			poof(area.position + Vector2(minf(b + 60.0, 800.0), y + 40.0), "%d IN A ROW" % running if running > 1 else "", UI.AMBER if running > 1 else UI.GREEN, 8 + running * 4, "star" if running > 1 else "dot")
 		else:
 			running = 0
 			said = ""
+			if by: by.say("ok")
 			Sound.play("thud", -6.0)
 			if x < a: fell.append([Rect2(x, y, a - x, 36), 0.0])
 			if x + t_[1] > b: fell.append([Rect2(b, y, x + t_[1] - b, 36), 0.0])
 		layers.append([a, b - a])
 		wobble = 0.25
-		x = 30.0 if way > 0 else 850.0 - (b - a)
+		x = from if way > 0 else 850.0 - (b - a)
 		if layers.size() > need:
 			Sound.play("win")
 			said = o.get("done", "STRUCTURAL.")
+			if by: by.say("done")
 			end(1.0, 1.2)
+		elif special(layers.size()):
+			Sound.play("chime", -8.0)
+			if by: by.say("last")
+
+	## The last one's not like the others, if it says what it is. It's easier to put down straight.
+	func special(i: int) -> bool: return o.has("last") and i == need
 
 	func level(n: int) -> float:
-		return 412.0 - n * 38.0
+		return 412.0 - n * tall
 
 	func _draw() -> void:
 		frame(o.get("title", "STACK"), "%s drops it. %d to go." % [Controls.key("use"), maxi(0, need + 1 - layers.size())])
 		var at := area.position
-		draw_rect(Rect2(at + Vector2(30, 450), Vector2(820, 10)), Color("5a4634"))
+		if o.has("room"): Looker.room(self, Rect2(at + Vector2(16, 54), Vector2(848, 400)), o.room)
+		draw_rect(Rect2(at + Vector2(30, 450), Vector2(820, 10)), Color("5a4634") if not o.has("room") else Color("a89a84"))
 		for i in layers.size():
-			piece(Rect2(at + Vector2(layers[i][0] + sin(i + t * 9.0) * wobble * 8.0, level(i)), Vector2(layers[i][1], 36)), i)
+			piece(Rect2(at + Vector2(layers[i][0] + sin(i + t * 9.0) * wobble * 8.0, level(i)), Vector2(layers[i][1], tall - 2)), i)
 		if not ended:
-			piece(Rect2(at + Vector2(x, level(layers.size())), Vector2(top()[1], 36)), layers.size())
+			var float_ := sin(t * 5.0) * 5.0 - 5.0 if special(layers.size()) and o.last == "hovers" else 0.0
+			piece(Rect2(at + Vector2(x, level(layers.size()) + float_), Vector2(top()[1], tall - 2)), layers.size())
 		for f: Array in fell:
 			if f[0].position.y < 440:
 				piece(Rect2(at + f[0].position, f[0].size), 3)
+		if by:
+			by.face(self, Rect2(at + Vector2(34, 76), Vector2(148, 148)))
+			by.words(self, at + Vector2(28, 240), 170)
 		if said != "":
-			middle(at + Vector2(440, 104), said, 34, UI.AMBER, Kit.title)
+			if by: shout(at + Vector2(108, 440), said, 22, UI.AMBER, Kit.title)
+			else: middle(at + Vector2(440, 104), said, 34, UI.AMBER, Kit.title)
 		if o.has("words"): # what he tells himself, a line for every few of them
 			var w: Array = o.words
 			middle(at + Vector2(440, 486), w[clampi((layers.size() - 1) * w.size() / need, 0, w.size() - 1)], 20, UI.DIM, Kit.hand)
 
 	func piece(r: Rect2, i: int) -> void:
+		if special(i):
+			draw_rect(r.grow(5 + sin(t * 6.0) * 2.0), Color(0.55, 1.0, 0.78, 0.3) if o.last == "hovers" else Color(1.0, 0.82, 0.3, 0.35))
+			if o.last == "hovers":
+				draw_rect(Rect2(r.position + Vector2(5, 8), r.size - Vector2(10, 8)), Color("9ad8c0"))
+				draw_rect(Rect2(r.position, Vector2(r.size.x, 9)), Color("d8fff0"))
+				for j in int((r.size.x - 16) / 34.0): draw_arc(r.position + Vector2(26 + j * 34, 22), 5, 0, TAU, 12, Color("5a4a9a"), 2.5) # those aren't flowers
+				return
 		if o.get("of", "") == "lids":
 			draw_rect(r, [Color("7ab0c8"), Color("c88a9a"), Color("8ac09a"), Color("d8c070")][i % 4])
 			draw_rect(Rect2(r.position, Vector2(r.size.x, 9)), Color(1, 1, 1, 0.35))
@@ -229,7 +260,7 @@ class Stack extends Mini:
 				draw_circle(r.position + Vector2(26 + j * 34, 24), 5, Color("4a6a9a"))
 				draw_circle(r.position + Vector2(26 + j * 34, 24), 2, Color("f4e8a0"))
 			return
-		draw_rect(r, Color("c8883a") if i % 2 else Color("d09448"))
+		draw_rect(r, Color("f0b83a") if special(i) else Color("c8883a") if i % 2 else Color("d09448"))
 		var n := int(r.size.x / 26.0)
 		for j in n:
 			draw_circle(r.position + Vector2(13 + j * 26, 10 + (j * 7 + i * 5) % 18), 5, Color("e8b468"))
@@ -250,15 +281,20 @@ class Catch extends Mini:
 	var said_t := 0.0
 	var gold := 7.0 # till the next golden one
 	var running := 0 # caught, since the last vegetable or miss
+	var by: Looker = null
 
 	func matters() -> int: return 2
 
 	func need() -> int:
 		return int(o.get("need", roundi(Settings.by(16.0, 24.0))))
 
+	func begin() -> void: by = Looker.new(o.get("by", "fryer"))
+
 	func step(dt: float) -> void:
+		by.step(dt)
 		if ended:
 			return
+		if left >= 8.0 and left - dt < 8.0: by.say("last")
 		left -= dt
 		said_t -= dt
 		next -= dt
@@ -268,6 +304,7 @@ class Catch extends Mini:
 			gold = randf_range(8.0, 11.0)
 			bits.append([clampf(x + [-1, 1].pick_random() * randf_range(180, 330), 90, 790), 60.0, 300.0 * Settings.by(0.8, 1.0), 2, 0.0])
 			Sound.play("chime", -10.0)
+			by.say("gold")
 		if next <= 0.0 and left > 2.0:
 			next = randf_range(0.32, 0.62) * (0.62 if left < 8.0 else 1.0) # the dinner rush
 			bits.append([randf_range(70, 810), 60.0, randf_range(170, 270) * Settings.by(0.8, 1.0) * float(o.get("fast", 1.0)), 0 if randf() < 0.72 else 1, randf() * 6.0])
@@ -284,6 +321,7 @@ class Catch extends Mini:
 					if b[3] == 2:
 						poof(here, "GOLDEN! +3", UI.AMBER, 26, "star")
 						Sound.play("good", -6.0)
+					elif running % 10 == 5: by.say("good")
 					elif running % 10 == 0: poof(here, "%d IN A ROW" % running, UI.GREEN, 16, "crumb")
 					else: poof(here, "", Color("e8b468"), 4)
 				else:
@@ -292,12 +330,14 @@ class Catch extends Mini:
 					got = maxi(0, got - 2)
 					said = ["BROCCOLI. GET IT OFF.", "That's a VEGETABLE.", "Who's THROWING these?"][greens % 3]
 					said_t = 1.3
+					by.say("ok")
 					Sound.play("bonk")
 			elif b[1] > 470.0:
 				bits.erase(b)
 				if b[3] != 1: running = 0
 		if left <= 0.0:
 			Sound.play("win" if got >= need() * 0.65 else "thud")
+			if got >= need() * 0.65: by.say("done")
 			end(clampf(got / float(need()), 0.0, 1.0), 0.8)
 
 	func _gui_input(e: InputEvent) -> void:
@@ -307,7 +347,11 @@ class Catch extends Mini:
 	func _draw() -> void:
 		frame("THE FRYER", "%s moves the basket. Tenders only." % Controls.key("move"))
 		var at := area.position
-		draw_rect(Rect2(at + Vector2(20, 56), Vector2(840, 420)), Color("241c18"))
+		Looker.room(self, Rect2(at + Vector2(20, 56), Vector2(840, 420)), "diner")
+		by.face(self, Rect2(at + Vector2(36, 74), Vector2(112, 112)))
+		by.words(self, at + Vector2(162, 84), 250, 80)
+		draw_rect(Rect2(at + Vector2(20, 440), Vector2(840, 36)), Color("7a5420")) # the oil
+		for i in 14: draw_circle(at + Vector2(50 + i * 61, 446 - fmod(t * 22.0 + i * 13.0, 14.0)), 4 + i % 3, Color("c89038"))
 		for b: Array in bits:
 			draw_set_transform(at + Vector2(b[0], b[1]), b[4])
 			if b[3] != 1:
@@ -329,7 +373,7 @@ class Catch extends Mini:
 			draw_line(p + Vector2(-60 + i * 24, -14), p + Vector2(-46 + i * 18.4, 44), Color("efe8d2"), 5)
 		draw_rect(Rect2(p + Vector2(-78, -20), Vector2(156, 10)), Color("c84a40"))
 		text(at + Vector2(570, 40), "%d of %d tenders   %d s" % [got, need(), maxi(0, ceili(left))], 28, UI.AMBER, Kit.bold)
-		if left < 8.0 and left > 6.0: shout(at + Vector2(440, 130), "DINNER RUSH!", 40, UI.AMBER, Kit.title)
+		if left < 8.0 and left > 6.0: shout(at + Vector2(640, 130), "DINNER RUSH!", 40, UI.AMBER, Kit.title)
 		if said_t > 0.0:
 			var half := Kit.bold.get_string_size(said, HORIZONTAL_ALIGNMENT_LEFT, -1, 28).x / 2 + 16.0
 			shout(Vector2(clampf(p.x, at.x + half, at.x + 880 - half) if half < 440.0 else at.x + 440, p.y - 60), said, 28, UI.TEXT, Kit.bold)
@@ -348,6 +392,9 @@ class Pairs extends Mini:
 	var wait := 0.0
 	var turns := 0
 	var running := 0
+	var by: Looker = null
+	var misses := 0
+	var crawl: Array = [] # the two places that are being swapped, and how far it's got
 	const YES := ["REUNITED.", "THEY KNEW.", "LIKE OLD FRIENDS.", "OF COURSE.", "I REMEMBERED THAT.", "FAMILY."]
 
 	func matters() -> int: return 2
@@ -356,17 +403,31 @@ class Pairs extends Mini:
 		for i in N:
 			deck.append(i / 2)
 		deck.shuffle()
+		if o.has("by"): by = Looker.new(o.by)
 
 	func thing(i: int) -> String:
 		return o.get("things", THINGS)[deck[i]]
 
 	func spot(i: int) -> Rect2:
+		if by: return Rect2(area.position + Vector2(212 + (i % 4) * 162, 70 + (i / 4) * 128), Vector2(148, 112))
 		return Rect2(area.position + Vector2(60 + (i % 4) * 194, 66 + (i / 4) * 128), Vector2(178, 114))
+
+	## One of the two with the goo in it moves along a place, where he can see it. Only now and then, and only if they're both still out.
+	func creep() -> void:
+		if o.has("things") or misses % 3 != 2: return
+		var goo := range(N).filter(func(i: int) -> bool: return deck[i] == 5 and not gone.has(i))
+		if goo.is_empty(): return
+		var i: int = goo.pick_random()
+		var to := [i - 1 if i % 4 > 0 else -1, i + 1 if i % 4 < 3 else -1, i - 4, i + 4].filter(func(j: int) -> bool: return j >= 0 and j < N and not gone.has(j) and deck[j] != 5)
+		if to.is_empty(): return
+		crawl = [i, to.pick_random(), 0.0]
+		Sound.play("ribbit", -8.0, 0.7)
+		if by: by.say("goo")
 
 	func rolls() -> Array: return ["up", "down", "left", "right"]
 
 	func _input(e: InputEvent) -> void:
-		if ended or wait > 0.0:
+		if ended or wait > 0.0 or not crawl.is_empty():
 			return
 		if e.is_action_pressed("g_right"): at_ = (at_ + 1) % N
 		elif e.is_action_pressed("g_left"): at_ = (at_ + N - 1) % N
@@ -386,6 +447,14 @@ class Pairs extends Mini:
 				wait = 0.75
 
 	func step(dt: float) -> void:
+		if by: by.step(dt)
+		if not crawl.is_empty():
+			crawl[2] += dt / 0.8
+			if crawl[2] >= 1.0:
+				var was: int = deck[crawl[0]]
+				deck[crawl[0]] = deck[crawl[1]]
+				deck[crawl[1]] = was
+				crawl = []
 		if wait <= 0.0:
 			return
 		wait -= dt
@@ -395,30 +464,51 @@ class Pairs extends Mini:
 			gone[up[0]] = true
 			gone[up[1]] = true
 			running += 1
+			if by: by.say("good")
 			Sound.play("clue", 0.0, 1.0 + minf(running - 1, 5) * 0.08)
 			for i: int in up: poof(spot(i).get_center(), "" if i == up[0] else "%d RUNNING!" % running if running > 1 else YES[(gone.size() / 2 + deck[i]) % YES.size()], UI.AMBER if running > 1 else UI.GREEN, 8)
 		else:
 			running = 0
+			misses += 1
+			if by: by.say("ok")
 			Sound.play("bonk", -10.0)
+			creep()
 		up.clear()
 		if gone.size() == N:
+			if by: by.say("done")
 			Sound.play("win")
-			end(clampf(1.0 - (turns - 11) * 0.07, 0.5, 1.0), 0.7)
+			end(clampf(1.0 - (turns - (12 if by else 11)) * 0.07, 0.5, 1.0), 0.7)
 
 	func _draw() -> void:
 		frame(o.get("title", "MATCH THE LIDS"), o.get("hint", "%s lifts a lid. Find the two that belong together. Tries: %d") % [Controls.key("use"), turns])
+		if by:
+			Looker.room(self, Rect2(area.position + Vector2(16, 54), Vector2(848, 408)), "kitchen")
+			by.face(self, Rect2(area.position + Vector2(34, 76), Vector2(148, 148)))
+			by.words(self, area.position + Vector2(28, 240), 170)
 		for i in N:
-			var r := spot(i)
-			var on: bool = i in up or gone.has(i)
-			draw_rect(Rect2(r.position + Vector2(5, 7), r.size), Color(0, 0, 0, 0.4))
-			draw_rect(r, Color(o.get("tints", TINTS)[deck[i]]).darkened(0.35 if gone.has(i) else 0.0) if on else Color("9ab4bc"))
-			draw_rect(r.grow(-10), Color(1, 1, 1, 0.14))
-			if on:
-				middle(r.get_center() + Vector2(0, 9), thing(i), 27, Color("1c1814"), Kit.bold)
-			else:
-				middle(r.get_center() + Vector2(0, 9), o.get("back", "B. PLUNKETT"), 22, Color("3a4a52"), Kit.hand)
-			if i == at_:
-				draw_rect(r.grow(3), UI.GREEN, false, 5)
+			if not i in crawl.slice(0, 2): lid(spot(i), i)
+		if not crawl.is_empty(): # the other one goes underneath
+			var k := smoothstep(0.0, 1.0, crawl[2])
+			for q in [1, 0]:
+				var r := spot(crawl[q])
+				r.position = r.position.lerp(spot(crawl[1 - q]).position, k) + Vector2(sin(crawl[2] * 25.0) * 4.0 if q == 0 else 0.0, 0)
+				lid(r, crawl[q])
+
+	func lid(r: Rect2, i: int) -> void:
+		var on: bool = i in up or gone.has(i)
+		var c := Color(o.get("tints", TINTS)[deck[i]]).darkened(0.35 if gone.has(i) else 0.0) if on else Color("9ab4bc")
+		draw_rect(Rect2(r.position + Vector2(5, 7), r.size), Color(0, 0, 0, 0.4))
+		draw_rect(r, c)
+		if by: # it's got a rim, and a tab to lift it by
+			draw_rect(r.grow(-4), c.lightened(0.25), false, 3)
+			draw_rect(Rect2(r.position + Vector2(r.size.x / 2 - 18, r.size.y - 3), Vector2(36, 9)), c.darkened(0.1))
+		draw_rect(r.grow(-10), Color(1, 1, 1, 0.14))
+		var s := thing(i) if on else str(o.get("back", "B. PLUNKETT"))
+		var f: Font = Kit.bold if on else Kit.hand
+		var px := 27 if on else 22
+		while px > 14 and f.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > r.size.x - 18: px -= 1
+		middle(r.get_center() + Vector2(0, 9), s, px, Color("1c1814") if on else Color("3a4a52"), f)
+		if i == at_ and crawl.is_empty(): draw_rect(r.grow(3), UI.GREEN, false, 5)
 
 
 # ================================================================ the pump
@@ -473,25 +563,34 @@ class Gauge extends Mini:
 		else:
 			said = "IT ALWAYS GOES OVER." if off > 0.0 else "UNDER. NOBODY'S EVER GONE UNDER."
 			Sound.play("bonk")
-		if cash != GOAL and absf(off) < 1.0: poof(area.position + Vector2(140 + 600.0 * minf(cash / 22.0, 1.0), 446), "%d CENT%s %s" % [maxi(1, roundi(absf(off) * 100.0)), "" if roundi(absf(off) * 100.0) <= 1 else "S", "OVER" if off > 0.0 else "UNDER"], Color("ff8a7a"), 4)
+		if cash != GOAL and absf(off) < 1.0: poof(area.position + Vector2(140 + 600.0 * minf(cash / 22.0, 1.0), 392), "%d CENT%s %s" % [maxi(1, roundi(absf(off) * 100.0)), "" if roundi(absf(off) * 100.0) <= 1 else "S", "OVER" if off > 0.0 else "UNDER"], Color("ff8a7a"), 4)
 		pause = 1.8
 
 	func _draw() -> void:
 		frame("SWAMP GAS, UNLEADED", "Hold %s to pump. Let go at $19.89." % Controls.key("use"))
 		var at := area.position
+		Looker.room(self, Rect2(at + Vector2(16, 54), Vector2(848, 430)), "moon")
+		var full := minf(cash / GOAL, 1.0)
+		var ship := at + Vector2(770, 262 + sin(t * 1.3) * 3.0 + (randf_range(-2.0, 2.0) if rate > 0.5 else 0.0)) # it gets rounder
+		Net.Pic._oval(self, at + Vector2(770, 366), Vector2(64, 8), Color(0, 0, 0, 0.35))
+		draw_circle(ship + Vector2(0, -16), 28, Color("9ad8e0"))
+		Net.Pic._oval(self, ship, Vector2(76, 20 + full * 16.0), Color("a8b0bc"))
+		Net.Pic._oval(self, ship + Vector2(0, 5), Vector2(60, 8 + full * 8.0), Color("8a94a4"))
+		for i in 5: draw_circle(ship + Vector2(-52 + i * 26, 2), 5, Color("8affa8") if full * 5.0 > i else Color("3a4048"))
+		FirstGames.norb(self, at + Vector2(108, 366), 0.0, false, 0.75 if rate > 0.1 else 0.25, 1.4)
 		draw_rect(Rect2(at + Vector2(200, 90), Vector2(480, 170)), Color("0a120c"))
 		draw_rect(Rect2(at + Vector2(200, 90), Vector2(480, 170)), Color("5a6a5a"), false, 6)
 		middle(at + Vector2(440, 212), "$%05.2f" % cash, 104, Color("8affa8") if absf(cash - GOAL) < 0.005 else Color("ffd86a"), Kit.pc)
-		middle(at + Vector2(440, 300), "%.2f gallons. Smell: %s" % [cash * 0.31, "faint" if cash < 7.0 else ("eggy" if cash < 14.0 else "ALIBI")], 24, UI.DIM)
-		var r := Rect2(at + Vector2(140, 340), Vector2(600, 30))
+		middle(at + Vector2(440, 300), "%.2f gallons. Smell: %s" % [cash * 0.31, "faint" if cash < 7.0 else ("eggy" if cash < 14.0 else "ALIBI")], 24, UI.TEXT)
+		var r := Rect2(at + Vector2(140, 392), Vector2(600, 30))
 		draw_rect(r, Color("0a0c0d"))
 		draw_rect(Rect2(r.position, Vector2(600.0 * minf(cash / 22.0, 1.0), 30)), Color("8ab84a"))
 		var w := 600.0 * Settings.by(0.8, 0.48) / 22.0
 		draw_rect(Rect2(r.position + Vector2(600.0 * GOAL / 22.0 - w / 2, -8), Vector2(w, 46)), Color(0.55, 1.0, 0.7, 0.75))
 		draw_rect(r, UI.LINE, false, 2)
-		text(at + Vector2(140, 420), "Tries left: %d" % maxi(0, 3 - goes), 24, UI.DIM)
+		text(at + Vector2(36, 86), "Tries left: %d" % maxi(0, 3 - goes), 24, UI.DIM)
 		if said != "":
-			middle(at + Vector2(440, 462), said, 32, UI.AMBER, Kit.title)
+			middle(at + Vector2(440, 468), said, 32, UI.AMBER, Kit.title)
 
 
 # ================================================================ gnomes, from above

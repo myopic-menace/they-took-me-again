@@ -2098,7 +2098,9 @@ class Envelopes extends Mini:
 				for q in 18: draw_rect(Rect2(e.position + Vector2(q * 25, 0), Vector2(12, 6)), Color("c84a4a") if q % 2 else Color("4a6ac8"))
 				draw_rect(Rect2(e.position + Vector2(384, 18), Vector2(46, 50)), Color("9a7ac0") if l[0] == "A POSTCARD" else Color("d0a860"))
 				text(e.position + Vector2(20, 46), l[0], 24, Color("3a3428"), Kit.bold)
-				draw_multiline_string(Kit.hand, e.position + Vector2(20, 98), l[1], HORIZONTAL_ALIGNMENT_LEFT, 408, 26, 4, Color("2a3a6a"))
+				var px := 26 # the hairdresser's got a lot to say
+				while px > 18 and Kit.hand.get_multiline_string_size(l[1], HORIZONTAL_ALIGNMENT_LEFT, 408, px).y > 116.0: px -= 1
+				draw_multiline_string(Kit.hand, e.position + Vector2(20, 98), l[1], HORIZONTAL_ALIGNMENT_LEFT, 408, px, 5, Color("2a3a6a"))
 		draw_rect(Rect2(area.position + Vector2(0, 58), Vector2(20, 372)), Color("121416")); draw_rect(Rect2(area.position + Vector2(860, 58), Vector2(20, 372)), Color("121416"))
 		draw_rect(r, UI.LINE, false, 2)
 		if show_ > 0.0: middle(area.position + Vector2(440, 454), "Norb: \"%s\"" % (POST[order[n]][3] if ok else "...No. That one's the other one. FOCUS."), 22, UI.GREEN if ok else Color("ff9a7a"))
