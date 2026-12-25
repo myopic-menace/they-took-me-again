@@ -75,7 +75,7 @@ class Counter extends Mini:
 			if turned >= LONG:
 				phase = "dark"
 				clock = 5.4
-				Sound.play("click", -2.0)
+				Sound.play("clunk", -4.0)
 				return
 		if clock > 0.0: return
 		match phase:
