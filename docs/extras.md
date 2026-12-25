@@ -60,6 +60,8 @@ There's no key to any of them, and nobody mentions one: `tests/reach.gd` fails i
 
 A new case needs its clues written down, too: `"got": "A line"` on each stop, in his words, and `"tell": 1` on the case for which of them gives it away. They're on its page in The Files and beside the names when he has to say one, with a ring round that one after a wrong guess. Under 110 letters, and never the answer. The ones that were here before are in `clues.gd`. The Files put a case under Quick Cases, or under Long Episodes if a stop turns into a mission.
 
+Not every stop should be "walk up to it and press the button". A stop can also have: `"find": {...}`, a small game from `finds.gd` (following somebody, a photograph, listening at a door) before the talk; `"hours": [20.9, 23.9], "wait": 21.0, "early": "What he says at the wrong time"`, and he can wait there; `"amiss": {"thing": "What he says when it isn't that one"}`, other things in the same room it could be, with no arrow till he's been wrong twice; or `"either": {"talk": [...], "next": [...]}` on the first of two stops that can go in either order (what's said if he starts with the second one, and then at this one). What a case pays when it's closed is in `standing.gd`, and so is credibility: add to `G.cred` and it counts.
+
 A new case waits its turn too: put its id in `Pace.ORDER`, small ones between big ones. In a new game only a handful he hasn't touched are there at a time, and the next few have a marker.
 
 A small game opened with `Game.play()` waits 0.7 seconds before it takes a press, so nobody starts it by accident. A page, something to read rather than to win, sets `page_only = true` in its `_init()`: then it opens at once and the pause menu doesn't offer to skip it.
