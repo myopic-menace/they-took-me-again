@@ -1593,6 +1593,7 @@ func _forum() -> Array:
 		l.append({"title": "Has anyone else been given a MINT by them", "from": "GusT, 4 replies", "text": "Nice bunch. Soft hands. No complaints.\n\n> GasMan_Dale: swamp mint\n\n> TruthHound_88: GUS?!\n\n> GusT: hey norb"})
 	if ch >= 2:
 		l.append({"title": "WHAT IS A GNOME. PLEASE ANSWER.", "from": "BelieverInSurface, 1 reply", "text": "I saw a picture of small bearded men who look at the sky. ARE THEY REAL. ARE THEY IN CHARGE.\n\nI have been searching for proof of you for nine years. My mother says to go outside.\n\n> TruthHound_88: dude. Same."})
+	l.append_array(Inbox.threads(self))
 	l.append_array(Photos.threads())
 	l.append({"title": "RULES (READ BEFORE POSTING)", "from": "TruthHound_88, moderator", "text": "1. All posts must be true.\n2. Truth is decided by the moderator.\n3. I am the moderator.\n4. No swamp gas. DALE.\n5. It is a trilby."})
 	l.append({"title": "Lights over Pudding Falls, night 4,017", "from": "TruthHound_88, 0 replies", "text": "Three lights. Triangle shape. Hovered over my house for six minutes. My mother says it was \"probably nothing\" and closed the curtains, smiling.\n\nWhy smiling?\n\n(edit: bump)\n(edit: bump)\n(edit: hello?)"})
@@ -1602,7 +1603,7 @@ func _forum() -> Array:
 
 
 func _mail() -> Array:
-	var l: Array = []
+	var l: Array = Inbox.mail(self)
 	if at_least("bill"):
 		l.append({"title": "Your order has shipped", "from": "Circuit Barn", "text": "1x lamp\n1x lamp\n1x lamp\n\nBill to: REGULAR STEVE\nShip to: REGULAR STEVE\nNotes: \"LAMP FOR LOOKING AT. NOT FOR EATING. AGAIN.\"\n\nYou are receiving this because Kiran typed the wrong address and is not sorry."})
 	l.append({"title": "Dinner", "from": "Mom (from upstairs)", "text": "NORBERT\n\nI KNOW YOU READ THESE FASTER THAN YOU ANSWER ME\n\nMEATLOAF AT SIX\n\nLOVE MOM\n\nPS HOW DO I TURN OFF THE BIG LETTERS"})
