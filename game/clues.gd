@@ -77,7 +77,7 @@ const GOT := {
 	"knows": [2, "It knows when I put my hand up. It's got SUBSCRIBERS.", "No camera. A pencil shaving, from a window next door.", "It's Ida's log. It's stamped: \"PROPERTY OF THE LIBRARY.\""],
 	"gasman": [2, "Every police file says \"SWAMP GAS\". Same SPELLING.", "Three in the morning, at the library. He's got a KEY.", "A laptop, behind the coffee filters. In the Sheriff's office."],
 	"snooze": [0, "Nine minutes. Then a creak, on OUR stairs.", "Kiran says it's only a gear. He WOULD."],
-	"shapes": [0, "The sign says HELP W NTED. There's a BOOT for the A.", "He's been one man short since the spring.", "I decoded a whole shift. It just says AAAAA."],
+	"shapes": [0, "The sign says HELP W NTED. There's a BOOT for the A.", "Tammy gets one BELL a day. At three. On a napkin.", "I decoded a whole shift. It just says AAAAA."],
 	"crow": [1, "\"PAID IN FULL. IN BOTTLE CAPS.\"", "About forty small gentlemen, in black coats.", "Every night, they come and SIT on him."],
 	"realm": [0, "Four hundred thousand hits, and nobody EVER said they'd felt one."],
 	"rumble": [0, "Kiran asked who won. Somebody under the table told him."],

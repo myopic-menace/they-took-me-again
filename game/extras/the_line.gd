@@ -7,7 +7,7 @@ const WHO := [["Tyler", 94.4, 28.7, 200], ["Marlene", 94.4, 29.8, 180], ["Otis",
 const IN := ", in line"
 
 const CASES := [
-	{"id": "line", "from": 2, "sticker": "question", "tell": 2, "title": "The Line", "lead": "There's a LINE in the square. Five people, one behind the other. I've asked what it's for. They said, \"The back's over there.\"",
+	{"id": "line", "from": 2, "sticker": "question", "tell": 2, "title": "Please Wait", "lead": "There's a LINE in the square. Five people, one behind the other. I've asked what it's for. They said, \"The back's over there.\"",
 		"stops": [
 			{"at": "@Lyle, in line", "place": "pudding", "hint": "Five people in a line, by the statue. I'll start at the BACK. That's where the rules are.", "got": "Nobody told Lyle what it's for. He saw a line, and he shut the SHOP.",
 				"talk": [["Norb", "What's it FOR?"], ["Lyle", "I couldn't tell you, friend. I only just got here. I shut the shop."], ["Norb", "You shut the shop, and you don't know what it's FOR?"], ["Lyle", "Look at it, though. You don't get a line like that for NOTHING."], ["Norb", "..."], ["Norb", "I'd better hold a place. While I look into it."]],
@@ -17,7 +17,7 @@ const CASES := [
 					["Monty", "It's a premiere, sir. You can smell the new curtain."], ["Otis", "I was here first. Then I was here third. I was playing myself."], ["Norb", "And what's Tyler got on his BACK? He's got STRIPES. Three of them. Green."], ["Marlene", "I assumed he'd been promoted."]]},
 			{"at": "ln_sign", "place": "pudding", "hint": "There's a sign, right at the front. They're all looking at it. Has anybody READ it?", "got": "\"PLEASE WAIT.\" The bottom half's torn off. It's leaning on a very SHINY bench.",
 				"talk": [["Norb", "\"PLEASE WAIT.\" That's it. That's all it says. They've been told to wait, so they're WAITING."], ["Norb", "It's torn. All along the bottom. There was more of it, and the wind's had it."], ["Norb", "And that's a very shiny bench. It wasn't that green on Monday."]]}],
-		"at": "@Tyler, in line", "place": "pudding", "hint": "A sign with no bottom. A smell. A shiny bench. And stripes on the man in FRONT. Tell Tyler what he's been waiting for.", "talk": [["Norb", "How long have you BEEN here, Tyler?"], ["Tyler", "Since eight. I sat down to do my shoe. I got up, and there was a lady behind me."], ["Norb", "And you didn't ask her WHY?"], ["Tyler", "She looked really sure."]],
+		"at": "@Tyler, in line", "place": "pudding", "hint": "A sign with no bottom. A smell of new curtain. A shiny bench. And stripes on the man in FRONT. Tell Tyler what he's been waiting for.", "talk": [["Norb", "How long have you BEEN here, Tyler?"], ["Tyler", "Since eight. I sat down for a second. It was kind of sticky. I got up, and there was a lady behind me."], ["Norb", "And you didn't ask her WHY?"], ["Tyler", "She looked really sure."]],
 		"q": ["They're picking a CREW. It's for the ship", "It hasn't got a front. It's a CIRCLE", "It's wet PAINT. You're in line for a BENCH"], "right": 2,
 		"wrong": ["I can't go to space, man. I've got work at four.", "But I'm the front. I've been kind of proud of it.", ""],
 		"after": [["Tyler", "...It's for a bench?"], ["Norb", "It's for PAINT! You sat on it! You've got the whole bench on your BACK! Then you stood next to a sign!"], ["Tyler", "Huh. Rhonda asked if I was a bee."], ["Norb", "Everybody! EVERYBODY! It's a BENCH! Five hours! You've been standing in line for a place to SIT!"],

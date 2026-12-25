@@ -34,4 +34,4 @@
 - stars (`game/extras/two_stars.gd`): the reviewer is a pigeon, walking up and down on Kiran's tablet while he's at lunch.
 - fedora (`game/extras/hat_slips.gd`, "slips"): five order slips with the names blacked out, and whose head is each for. That everybody's getting one isn't said before the question any more.
 - book ("word"): the whispering points at one man with many disguises. After the answer he works out the scratched out word by crossing out things you can throw, and gets it wrong.
-- line (`game/extras/the_line.gd`): five people in a line, and nobody knows what for. It's a bench with wet paint, and the bottom half of the sign's torn off. "shuffle" and "torn" are its games.
+- line, "Please Wait" (`game/extras/the_line.gd`): five people in a line, and nobody knows what for. It's a bench with wet paint, and the bottom half of the sign's torn off. "shuffle" and "torn" are its games.
