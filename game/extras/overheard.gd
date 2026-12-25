@@ -140,7 +140,9 @@ static func can() -> bool:
 
 
 static func tick(g: Game, dt: float) -> void:
-	if not _on.is_empty() and (_on.place != g.place or not _on.p.all(func(q: Variant) -> bool: return is_instance_valid(q))): _on = {}
+	if not _on.is_empty() and (_on.place != g.place or not _on.p.all(func(q: Variant) -> bool: return is_instance_valid(q))):
+		if is_instance_valid(_on.place) and _on.place.things.has("ov_couch"): _on.place.remove("ov_couch") # he's left town, and it's kept as it was
+		_on = {}
 	if _on.is_empty():
 		_look -= dt
 		if _look > 0.0 or g.robot: return

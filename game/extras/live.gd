@@ -59,12 +59,18 @@ static func people(p: Place) -> void:
 			"truth":
 				if not p.folk.has("Glorna"): p.person("Glorna", 20.2, 29.9, 230)
 				p.person("Superfan", 93.6, 35.2, 60, "cheer")
-				_sign(p, "lv_sign", 101.4, 36.6, "AS SEEN ON TV\n(COSTUME NOT\nFOR SALE)", "The town sign", "\"AS SEEN ON TV.\" They sell a mug. It's got Zib on it. It says \"GREAT COSTUME\". He's bought ELEVEN.")
+				_sign(p, "lv_sign", 101.4, 36.6, "AS SEEN ON TV\n(COSTUME NOT\nFOR SALE)", "The town sign", "\"AS SEEN ON TV.\" They sell a mug. It's got Zib on it. It says \"GREAT COSTUME\". He's bought the SHELF.")
 			"hoax":
-				_sign(p, "lv_sign", 101.4, 36.6, "N. PLUNKETT\nHE MADE IT ALL UP\n(he didn't)", "A plaque, for me", "\"N. PLUNKETT. HE MADE IT ALL UP.\" And underneath, in eleven different pens: \"he didn't\". \"thank you\". \"HE DID NOT, FROM STEVE\".")
+				_sign(p, "lv_sign", 101.4, 36.6, "N. PLUNKETT\nHE MADE IT ALL UP\n(he didn't)", "A plaque, for me", "\"N. PLUNKETT. HE MADE IT ALL UP.\" And underneath, in a lot of different pens: \"he didn't\". \"thank you\". \"HE DID NOT, FROM STEVE\".")
 			"camera":
 				p.person(REX, 94.2, 36.0, 60)
 				p.person("Greg", 95.6, 36.4, 320)
+	if p.key == "basement" and G.choices.has("lv_reply") and not p.things.has("lv_green"):
+		p.put("tv_note", 6.72, 1.07, 0, {}, Places.u("lv_green", "A letter from Nebraska", [
+			"He wrote BACK. Green pen. \"I KNOW YOU DO. IT WAS IN THE MARGIN. G.\"",
+			"He wrote BACK. Green pen. \"READ PART FORTY. IT'S A LOT OF BRIM. I'M ON FORTY ONE. G.\"",
+			"He wrote BACK. \"MEDIUM POINT. GREEN. IT WAS THE COLOR. G.\" He's taped one to the page."][clampi(int(G.choices.lv_reply), 0, 2)], {"reach": 1.4}))
+		p._mark_paths()
 	if p.key == "basement" and e == "dark" and not p.things.has("lv_drawer"):
 		p.put("tv_real", 11.4, 8.9, 180, {}, Places.u("lv_drawer", "A drawer marked REAL EVIDENCE", "Rex left it here. It's locked. The note doesn't say \"ONE DAY\" any more. It says \"THURSDAY, 9:14 PM\"."))
 		p._mark_paths()
@@ -82,7 +88,7 @@ static func hello(s_: Story, who: String) -> bool:
 		"Superfan": [[["Superfan", "I love your costume!"], ["Norb", "It's not a costume. It's my CLOTHES."], ["Superfan", "He's so in CHARACTER."]], [["Superfan", "I've been the Zib for three conventions."], ["Norb", "What's it like?"], ["Superfan", "People are nice to you. You just wave."]]],
 		"Glorna": [[["Glorna", "I've been to the SHOPS, dear. In the daytime. I held a melon."], ["Norb", "What did people say?"], ["Glorna", "\"Great costume.\" I said, \"Thank you, it's my skin.\" They LAUGHED."]], [["Glorna", "Barbara's showing me the mailbox."], ["Mom", "It's got a little flag, look."]]],
 		REX: [[[REX, "We're calling it \"What Were We Hiding?\" It's mostly me saying sorry to Utah."], ["Norb", "Is it popular?"], [REX, "It's on at four in the morning, Norbert. It's the best thing I've ever made."]], [[REX, "Greg said eleven words yesterday."], ["Norb", "What were they?"], [REX, "\"That scarf's silly. It's always been silly. Can I have it?\""], ["Norb", "...That IS eleven."]]],
-		"Greg": [[["Greg", "..."], ["Greg", "It was green."], ["Norb", "I believe you."], ["Greg", "...Yeah. Everyone keeps saying."]], [["Greg", "Miss the suit, a bit."], ["Norb", "I've got a coat you could try."], ["Greg", "...That's nice in there."]]]}.get(who, [])
+		"Greg": [[["Greg", "..."], ["Greg", "It was green."], ["Norb", "I believe you."], ["Greg", "...Yeah. Everyone keeps saying."]], [["Greg", "Miss the suit, a bit."], ["Norb", "I've got a coat you could try."], ["Greg", "...That's nice in there."]], [["Greg", "Your one about the dishwasher."], ["Norb", "I counted AGAIN."], ["Greg", "And?"], ["Norb", "...It was on rinse."], ["Greg", "Still. Good one."]]]}.get(who, [])
 	if l.is_empty(): return false
 	s_.g.face(s_.g.place.folk[who], s_.g.norb)
 	var k := "lv_chat_" + who
@@ -102,6 +108,9 @@ func _full(on_stage := false) -> void:
 	_put(MIKE, 26.4, 31.2, 180, "hold")
 	_put("Mom", 30.6, 32.6, 180)
 	for q: Array in [["Sheriff Buckley", 22.6, 32.6], ["Wanda", 24.2, 32.6], ["Mrs. Hendershot", 32.0, 32.6], ["Ms. Quill", 36.4, 32.6], ["Kiran", 37.8, 32.6], ["Gus", 39.4, 32.6], ["Regular Steve", 41.0, 32.6], ["Dot", 21.0, 32.6]]: _put(q[0], q[1], q[2], 180)
+	if not g.place.things.has("lv_card"):
+		g.place.put("tv_note", 58.6, 5.12, 0, {}, Places.u("lv_card", "A birthday card", "\"STILL LOOKING? G.\" There's one for every year, under it. They're all in GREEN PEN."))
+		g.place._mark_paths()
 	if on_stage:
 		_put(REX, 34.0, 24.0, 270, "sit")
 	else:
@@ -345,7 +354,7 @@ func _camera(z: Person) -> void:
 	g.hush()
 	Sound.music("silent")
 	await g.wait(1.2)
-	await say(REX, "\"Is it on? Right. Greg. It's Rex. It's day one. Nothing yet. I'll try again tomorrow.\"")
+	await say(REX, "\"Is it on? Okay. Greg. It's Rex. It's day one. Nothing yet. I'll try again tomorrow.\"")
 	await say(REX, "\"Greg. It's Rex. Day four hundred. Nothing. It's a nice sky, though.\"")
 	await say(REX, "\"Greg. It's Rex. I'm in Utah. It was only a light. I'm sorry. I'll try again tomorrow.\"")
 	await say(PAM, "There's fourteen years of them. One for every night.")
@@ -432,14 +441,14 @@ func _home() -> void:
 			await say("Zib", "What's he say?")
 			await say("Norb", "\"That's just what they'd MAKE him say.\"")
 			await say("Zib", "...I'm so sorry, Norb.")
-			await say("Norb", "There's a casserole on the step. There's ELEVEN casseroles on the step. One of them's a LAMP.")
+			await say("Norb", "There's a casserole on the step. There's NINE casseroles on the step. One of them's a LAMP.")
 			await say("Mom", "They're good people, hon. They just can't say it out loud.")
 		"camera":
 			await say("Zib", "They've been on the phone for three hours. Rex and Greg.")
 			await say("Norb", "What are they TALKING about?")
 			await say("Zib", "The reservoir. And who broke a bike.")
 			await say("Norb", "I wanted to catch him OUT. I had the box. I had him.")
-			await say("Mom", "You did catch him out, sweetie. You caught him being nice.")
+			await say("Mom", "You did catch him out, hon. You caught him being nice.")
 			await say("Norb", "...That's never happened to me before.")
 		"dark":
 			await say("Zib", "He shook all my hands. He did them in ORDER.")
@@ -447,11 +456,51 @@ func _home() -> void:
 			await say("Mom", "How do you know, hon?")
 			await say("Norb", "He gave me his drawer. The one that says REAL EVIDENCE. He said he doesn't need it any more.")
 			await say("Norb", "...He LOCKED it, Mother. There's something IN it.")
+	g.hush()
+	await g.wait(0.8)
+	await _friday()
 	await say("Norb", "...")
 	await say("Norb", "Has anybody got any TENDERS?")
 	g.hush()
 	g.loose()
 	s.done.call_deferred("lv_end")
+
+
+## Who's been mailing Rex those posts. However the show came out.
+func _friday() -> void:
+	await say("Zib", "Oh! Pam said to give you this. It's this week's.")
+	Sound.play("paper")
+	await say("Norb", "It's an envelope. It's from Nebraska. ...It hasn't got REX on it.")
+	await say("Norb", "\"Mr. N. Plunkett.\" It's got ME on it.")
+	await say("Norb", "It's my own post. From Monday. \"Is ANYBODY reading these?\"")
+	g.hush()
+	await g.wait(0.9)
+	await say("Norb", "And somebody's put \"YES\". In green pen.")
+	await say("Mom", "Well, now. Who'd do a thing like that?")
+	g.hush()
+	s.right = 2 if g.robot else -1
+	var i := await pick("lv_pen", ["\"It's REX.\"", "\"It's YOU, Mother.\"", "\"It's GREG.\""])
+	s.right = -1
+	if i == 0:
+		await say("Mom", "He'd have said, hon. That man says everything. Twice, if it's windy.")
+		await say("Norb", "Then it's somebody who DOESN'T say. It's...")
+	elif i == 1:
+		await say("Mom", "I only ever use pencil, sweetie. In case I've got it wrong.")
+		await say("Norb", "Then it's somebody who saw a green light. Over WATER. It's...")
+	await say("Norb", "It's Greg." if i < 2 else "He knew about the light. I wrote down a lady's light, and he went over it until the pen came THROUGH.")
+	await say("Norb", "\"He stopped telling anybody anything.\" That's what Rex said.")
+	await say("Norb", "He DIDN'T, though. He told Rex every FRIDAY. He just never said it was him.")
+	await say("Zib", "So Greg found us? Not Rex?")
+	await say("Norb", "Nine years ago. He's been mailing Rex the ANSWER. And Rex put it in a tub.")
+	g.hush()
+	await g.wait(0.9)
+	await say("Norb", "All that time. I thought I was shouting down a HOLE.")
+	await say("Mom", "And there was somebody at the bottom, with a pen.")
+	await say("Mom", "What do you want to say to him, sweetheart?")
+	g.hush()
+	var j := await pick("lv_reply", ["\"It was green. I BELIEVE you.\"", "\"You skipped part FORTY.\"", "\"What KIND of pen is that?\""])
+	await say("Norb", ["\"Dear Greg. It was green. I BELIEVE you.\" That's it. I haven't got a part two.", "\"Dear Greg. You skipped part FORTY. I'm not angry. I'm giving you another CHANCE.\"", "\"Dear Greg. What KIND of pen is that? It's got real AUTHORITY.\""][j])
+	await say("Mom", "I'll find you a stamp.")
 
 
 static func play(which: String) -> Mini:

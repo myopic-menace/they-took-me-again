@@ -24,7 +24,7 @@ func thursday() -> Array:
 		{"id": "bp_home", "place": "pudding", "spot": "kitchen", "turn": 200.0, "hour": 11.4, "title": ["UPSTAIRS, WHERE SHE LIVES", "Person Of Interest"], "goal": DIG[0][1], "sub": DIG[0][2], "goals": DIG, "need": DIG.map(func(q: Array) -> String: return q[0]), "at": func() -> String: return next_of(DIG),
 			"run": func() -> void:
 				g.ui.fade(0.0, 0.8)
-				await talk([["Mom", "You're up! It isn't even lunch. Are you sick?"], ["Norb", "I'm fine, Mother. I'm just going to stand here. And LOOK at things."], ["Mom", "That's nice, hon."], ["Norb", "She's covering for somebody. She's too NICE. That's how they'd have got to her."]]),
+				await talk([["Mom", "You're up! It isn't even lunch. Are you sick?"], ["Norb", "I'm fine, Mother. I'm just going to stand here. And LOOK at things."], ["Mom", "That's nice, hon."], ["Norb", "She's covering for somebody. She's too NICE. That's how they'd have gotten to her."]]),
 			"on": {"tupper": _lids, "momdresser": _glove, "momcar": _car}},
 		{"id": "bp_ask", "place": "pudding", "back": "porch", "goal": ASK[0][1], "sub": ASK[0][2], "goals": ASK, "need": ASK.map(func(q: Array) -> String: return q[0]), "at": func() -> String: return next_of(ASK),
 			"on": {"@Mrs. Hendershot": _ida, "@Ms. Quill": _quill, "@Sheriff Buckley": _dale}},
@@ -64,7 +64,7 @@ func _glove() -> void:
 	if G.did("bp_glove"):
 		g.bark("I'm not opening that drawer again. It's just CARDIGANS. They go all the way DOWN.")
 		return
-	await talk([["Norb", "Jewelry. Coupons. And there's that bowling glove again. With three fingers."], ["Norb", "Mother's got FIVE. I've counted. So it's not HERS."], ["Norb", "And a photo. It's face down. There's a note stuck to the back."], ["Norb", "\"NORBERT. PUT IT DOWN, LOVE.\""], ["Norb", "..."], ["Norb", "I'm putting it down. How did she KNOW?"], [null, "steps"], ["Mom", "Are you in my room, hon?"], ["Norb", "NO."], ["Mom", "All right, sweetheart."]])
+	await talk([["Norb", "Jewelry. Coupons. And there's that bowling glove again. With three fingers."], ["Norb", "Mother's got FIVE. I've counted. So it's not HERS."], ["Norb", "And a photo. It's face down. There's a note stuck to the back."], ["Norb", "\"NORBERT. PUT IT DOWN, HON.\""], ["Norb", "..."], ["Norb", "I'm putting it down. How did she KNOW?"], [null, "steps"], ["Mom", "Are you in my room, hon?"], ["Norb", "NO."], ["Mom", "All right, sweetheart."]])
 	_found("bp_glove")
 
 
@@ -83,6 +83,7 @@ func _ida() -> void:
 	await talk([["Norb", "Mrs. Hendershot. I need everything you've got on Barbara Plunkett."], ["Mrs. Hendershot", "That's your mother, dear."], ["Norb", "I KNOW that. That's why I'm worried."], ["Mrs. Hendershot", "Thursdays. Twenty four minutes past seven, she goes out, with a casserole. Twenty past ten, she's back. No casserole."], ["Norb", "And where does it GO?"], ["Mrs. Hendershot", "I've always assumed somebody eats it."]])
 	var i := await pick("bp_ida", ["\"For THIRTY YEARS?\"", "\"Why did nobody TELL me?\"", "\"Does she ever look back?\""])
 	await talk([[["Mrs. Hendershot", "She's a very good cook."]], [["Mrs. Hendershot", "You'd have had to come outside, dear."]], [["Mrs. Hendershot", "Every time. At your window. Then she goes."], ["Norb", "...Checking she's not being FOLLOWED."], ["Mrs. Hendershot", "I expect that's it, dear."]]][i])
+	await talk([["Mrs. Hendershot", "There's four left in the tin, dear."], ["Norb", "Four WHAT?"], ["Mrs. Hendershot", "...It doesn't matter. You're busy. Go on."]])
 	_found("bp_ida")
 
 
@@ -100,7 +101,7 @@ func _dale() -> void:
 		return
 	await talk([["Norb", "Sheriff. Has my mother got a record?"], ["Sheriff Buckley", "Barb? It's the cleanest one I've got. I lent it to her. She sent it back ironed."], ["Norb", "There's got to be SOMETHING."], ["Sheriff Buckley", "There's one call. 1989. She reported her car missing. Then she called back, and said not to worry. They'd only wanted to look at it."], ["Norb", "WHO'D only wanted to look at it?"], ["Sheriff Buckley", "I wrote down \"friends\"."]])
 	if int(G.looked.get("framed", 0)) > 1: await talk([["Sheriff Buckley", "And I've been looking at those photographs of yours. In the GOOD drawer."], ["Norb", "FINALLY. The gnomes? The mailbox?"], ["Sheriff Buckley", "Your mother's in every one, son. Behind it. Holding a dish."], ["Norb", "..."], ["Norb", "I took those MYSELF. I was looking right AT them."]])
-	var i := await pick("bp_dale", ["\"You didn't ASK?\"", "\"And you BELIEVED her?\"", "\"What if they've got to HER?\""])
+	var i := await pick("bp_dale", ["\"You didn't ASK?\"", "\"And you BELIEVED her?\"", "\"What if they've gotten to HER?\""])
 	await talk([[["Sheriff Buckley", "She'd brought a pie, Norbert."]], [["Sheriff Buckley", "Son, if your mother told me I was a teapot, I'd find somewhere to pour."]], [["Sheriff Buckley", "Then they're lucky to have her."], ["Norb", "...That isn't the POINT, Dale."]]][i])
 	_found("bp_dale")
 
