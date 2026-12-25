@@ -19,7 +19,7 @@ const TURN := [["Norb", "I've been an idiot. N.P. isn't a secret society. It's a
 	["Norb", "He doesn't KNOW. The whole town's in on it, and nobody's told him. Some poor man's just sitting at home."],
 	["Norb", "...Somebody's got to warn him."]]
 ## If he's shut the one with the hats, he's got to get round it somehow.
-const HATS := ["Norb", "And the hats are all in MY size because I'm the DISGUISE. They'll walk right up to him, and he'll think it's only ME."]
+const DISGUISE := ["Norb", "And the hats are all in MY size because I'm the DISGUISE. They'll walk right up to him, and he'll think it's only ME."]
 const WAYS := [["\"THEY'RE COMING ON A TUESDAY. TRUST NOBODY.\"", "Short. It gives him a day to pack."],
 	["\"ACT NATURAL. DON'T EAT THE PIE.\"", "That's going to hurt him, about the pie. But he's got to LIVE."],
 	["\"YOU'RE NOT ALONE. THERE'S TWO OF US.\"", "I didn't plan to write that one. It just came out."]]
@@ -58,7 +58,7 @@ static func think(s: Story) -> void:
 	var b := box()
 	if n >= SURE and not b.has("sent"):
 		b["wondered"] = 1
-		await s._case_talk(TURN.slice(0, 3) + ([HATS] if int(G.cases.get("fedora", 0)) == -1 else []) + TURN.slice(3))
+		await s._case_talk(TURN.slice(0, 3) + ([DISGUISE] if int(G.cases.get("fedora", 0)) == -1 else []) + TURN.slice(3))
 		b["way"] = await _choose(s, WAYS)
 		await s._case_talk(MAILED)
 		b["sent"] = G.seconds

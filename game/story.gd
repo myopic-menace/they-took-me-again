@@ -188,6 +188,11 @@ func _open_at(which: String) -> bool:
 	return which in ["pudding", "basement", "farm", "east", "home", "zib", "moon", "mall", "hill", "lake", "under", "fair", "school"] or Extras.table("PLACES").get(which, {}).get("cases", false)
 
 
+## Somewhere there's no way out of, once what he was there for is over: a mission's own place. An older save may be standing in one.
+func _shut_in(which: String) -> bool:
+	return which in ["", "dream"] or not _open_at(which) and steps.any(func(s: Dictionary) -> bool: return s.get("aside", false) and s.get("place", "") == which)
+
+
 func _enter(fresh := false) -> void:
 	_busy_enter = true
 	g._quiet = 0.0
@@ -200,7 +205,7 @@ func _enter(fresh := false) -> void:
 		now = now.duplicate()
 		for k: String in ["title", "spot", "run", "hour"]:
 			now.erase(k)
-		now.place = G.place if fresh and G.place not in ["", "dream"] else "basement"
+		now.place = G.place if fresh and not _shut_in(G.place) else "basement"
 		if G.hero != "Norb": # back from being somebody else
 			now.spot = "room" if now.place == "basement" else "kitchen"
 		elif not fresh and g.place and g.place.key != now.place: # back from the mayor's office
@@ -220,6 +225,7 @@ func _enter(fresh := false) -> void:
 		now.place = home
 		now.spot = str(G.flags.get("resume_spot", "gulp")) if home == "pudding" else _door_of(home)
 		G.flags.erase("resume_spot")
+		G.place = home # and that's what's saved: quitting on the way would leave him in there
 	if fresh: _where_he_was()
 	G.hero = now.get("hero", "Norb")
 	var s := now
