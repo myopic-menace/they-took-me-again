@@ -550,7 +550,7 @@ func _use(id: String) -> void:
 			G.fizz = 1.0
 			Traits.learn("snack", 1.0)
 			Sound.play("fizz")
-			g.bark("Mountain Fizz. I can hear colors again." if id == "minifridge" else "It took my dollar and gave me two. Suspicious. Delicious.")
+			g.bark(Fresh.of(FirstGames.FIZZ[0 if id == "minifridge" else 1]))
 		"cat", "zcat":
 			Sound.play("meow", -6.0)
 			look(id)
@@ -942,7 +942,7 @@ func look(id: String) -> void:
 		g.bark(other().LOOKS.get(id, shrugs[absi(id.hash()) % shrugs.size()]))
 		return
 	if id == "golfballs" and at_least("signs"): # he's met him since
-		g.bark("There's one with a name on. \"KEVIN.\" ...I KNOW a Kevin.")
+		g.bark("There's one with a name on it. \"KEVIN.\" ...I KNOW a Kevin.")
 		return
 	g.bark(FirstGames.twice(id, q.look) if q.look != "" else Glances.of(id))
 	if q.look != "" and not G.looked.has(id):
@@ -974,7 +974,7 @@ func _rummage(id: String) -> void:
 		G.save()
 		return
 	await g.play(Loot.Rummage.new({"name": g.place.things[id].name, "list": list}))
-	for k: String in hats: await _new_hat(k)
+	for k: String in hats: await _new_hat(k, true)
 	await Extras.searched(self, id)
 	if not G.did("first_finds"):
 		G.flags["first_finds"] = true
@@ -982,7 +982,7 @@ func _rummage(id: String) -> void:
 	G.save()
 
 
-func _new_hat(k: String) -> void:
+func _new_hat(k: String, found := false) -> void:
 	var h := Loot.words(k)
 	if k not in G.owned: G.owned.append(k)
 	Sound.play("win")
@@ -992,7 +992,7 @@ func _new_hat(k: String) -> void:
 	if Loot.hats_found() == Loot.HATS.size():
 		await g.talk([["Norb", "That's all of them. That's every hat there IS."], ["Norb", "I've got one head. I've made some mistakes."]])
 	else:
-		g.bark(Fresh.of(["A HAT. A hat I haven't GOT.", "It fits. Hats always fit me. It's my one gift.", "Hello, gorgeous.", "This was in a DRAWER? Monsters."]))
+		g.bark(Fresh.of(FirstGames.HATTED[0 if found else 1]))
 
 
 func usable(id: String) -> bool:
