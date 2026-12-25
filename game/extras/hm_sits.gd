@@ -18,7 +18,7 @@ const SITS := {
 		"wants": [["tv", "Channel six. Both of them.", "Six and six. If I'd left one on five, there'd have been a SITUATION.", "One of them was on channel five. They'll have to TALK about it."],
 			["clock", "Wind the clocks. Don't FIX them.", "Three minutes apart. Exactly how they left it. Exactly how they LIKE it.", "The clocks agree now. That's going to start a FIGHT."],
 			["plant", "Water the plants. Yes, both.", "One drink for the living, and one for the PLASTIC.", "The plastic one's drooping. How's it DROOPING?"],
-			["couch", "Plump the cushions. Leave the dents.", "You go around the dent. You RESPECT the dent.", "I've lost a dent. That took him eleven years."],
+			["couch", "Plump the cushions. Leave the dents.", "You go around the dent. You RESPECT the dent.", "I've lost a dent. That took him eight years."],
 			["bed", "Turn the beds down. Same corner.", "It's like a hotel, for one man, twice.", "One bed's down. He'll think he's being hurried."],
 			["dresser", "One clean shirt each. The gray.", "Gray, and the other gray.", "They're going to go out in different GRAYS."]],
 		"end": [["One Peterson", "How was it?"], ["Norb", "I've been in the same room fourteen times, and I've only been in it SEVEN."], ["One Peterson", "Did he ask about me?"], ["Norb", "He wasn't HERE."], ["One Peterson", "No. ...But he would've."]],

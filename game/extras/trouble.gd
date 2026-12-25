@@ -42,7 +42,7 @@ const ROLL := [
 	["Nan", "a prize pumpkin", 0.46, 0.75, "e0782a", "The PUMPKIN! It\'s going for the GATE!", "It weighs more than me. It\'s got a better RIBBON than me.", "It went out through the gate. It didn\'t even stop for the photograph."]]
 ## Blown all over the road: [whose, what, what they shout, what he says, thanks]
 const PAPER := [
-	["Marlene", "the bank statement", "That's the STATEMENT! That's the only ONE!", "\"$1.12.\" \"$1.12.\" \"$1.12.\" It's eleven years of $1.12. It's a good, STEADY number.", "Every penny. I counted them twice, dear. It took no time at all."],
+	["Marlene", "the bank statement", "That's the STATEMENT! That's the only ONE!", "\"$1.12.\" \"$1.12.\" \"$1.12.\" It's nineteen years of $1.12. It's a good, STEADY number.", "Every penny. I counted them twice, dear. It took no time at all."],
 	["Monty", "the script", "Sir! That's the SCRIPT! That's the only COPY!", "\"PAGE ONE. AAAAAAAAH.\" \"PAGE TWO. (More quietly.) AAAH.\"", "All ninety pages, sir. You've put them back in a different order. It's a comedy now."],
 	["Mom", "coupons", "My COUPONS! That's forty cents a PIECE!", "They're EXPIRED. Some of them expired before I was BORN. Save them ALL.", "You're a good boy. That's nine dollars off a ham."],
 	["Mrs. Hendershot", "the notes on everybody", "Don't READ them, Norbert! Just pick them UP!", "\"Plunkett, N. Same robe.\" \"Plunkett, N. SAME ROBE.\" There's a lot of me.", "There were thirty. There are twenty nine. I'll know which, Norbert."],

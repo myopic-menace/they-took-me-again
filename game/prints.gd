@@ -12,7 +12,7 @@ const LIST := {
 	"poster-moon": ["Moon Rent poster", "up_town", "n", 41, 16, Rect2(576, 640, 96, 95),
 		"\"$9.99 per month.\" For the MOON. I pay nothing, and I do dishes. I've got the better deal."],
 	"poster-corn": ["Check Your Corn poster", "farm", "n", 7, 17, Rect2(0, 640, 96, 96),
-		"I check my corn. Twice across, once down. In eleven years it's blinked ONCE."],
+		"I check my corn. Twice across, once down. In forty years it's blinked ONCE."],
 	"mag-the-single": ["The Single magazine", "basement", "w", 10, 3, Rect2(864, 384, 91, 128),
 		"A magazine about one sock. It's sad. I've read it four times. I subscribe."],
 	"box-cluck": ["Tender carton, flattened", "basement", "n", 1, 1, Rect2(576, 128, 96, 97),

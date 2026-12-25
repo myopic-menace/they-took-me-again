@@ -21,7 +21,7 @@ const ROWS := [
 	["wave", "the wave", "I waved at {b}. A FULL wave. From the shoulder. And I got nothing.", "I nodded! I had both hands full. It was a really BIG nod.", "Somebody waved, and somebody didn't. That's how WARS start.",
 		{"a": "A diary page, in the grass. \"Saw {a}. Pretended to be a HEDGE.\" It's signed. It's {b}'s.", "b": "It's a photo, from the Post. That's {b}, in the back. That's the biggest nod I've ever SEEN. There's motion blur.", "n": "It's a store dummy, in a coat like {b}'s. Somebody's left it by the road. {a} waved at a DUMMY."},
 		"They wave at each other now. It's gone too far. They can't STOP."],
-	["park", "the parking space", "That's my space. Everybody knows it's my space. {b} was in it for ELEVEN MINUTES.", "There's no name on it. I looked. I looked for a name for eleven minutes.", "It's about a space. I don't think it's about the space.",
+	["park", "the parking space", "That's my space. Everybody knows it's my space. {b} was in it for ELEVEN MINUTES.", "There's no name on it. I looked. I looked for a name for a quarter of an hour.", "It's about a space. I don't think it's about the space.",
 		{"a": "There's a name on it. It's under a leaf. It says \"{a}\". The leaf's been TAPED DOWN.", "b": "I've measured it. This isn't the space. {a}'s space is the NEXT one over.", "n": "It's not a parking space. It's a loading bay for the library. They've BOTH got a ticket."},
 		"They take turns. Neither of them drives."],
 	["recipe", "the secret ingredient", "{b} made my gravy. MY gravy. I never told anybody what's in it, and there it WAS.", "It's my grandmother's recipe. It says so. It's got her thumb on it.", "It's nutmeg. Everybody KNOWS it's nutmeg. Don't say I said.",
@@ -81,7 +81,7 @@ const CLUES := [[24.6, 45.6], [31.6, 49.4], [44.6, 46.6], [64.4, 44.6], [72.0, 4
 ## Out and about: [x, z, which way they face, how they stand, what they say as he goes by, what they say if he stops]
 const OUT := {
 	"Mrs. Hendershot": [[31.0, 35.2, 0, "stand", ["Forty one inches. It's GROWN.", "I'm not looking. I'm only facing this way."], [["Norb", "You're OUTSIDE."], ["Mrs. Hendershot", "The window's being cleaned, Norbert. I'm doing it by hand today."]]],
-		[63.0, 36.6, 0, "stand", ["Eleven minutes late. The bus. I've told them."], [["Mrs. Hendershot", "I've come to see the far end of the street. I only ever get it from the one side."], ["Norb", "How IS it?"], ["Mrs. Hendershot", "Shorter."]]]],
+		[63.0, 36.6, 0, "stand", ["Fourteen minutes late. The bus. I've told them."], [["Mrs. Hendershot", "I've come to see the far end of the street. I only ever get it from the one side."], ["Norb", "How IS it?"], ["Mrs. Hendershot", "Shorter."]]]],
 	"Sheriff Buckley": [[14.4, 63.4, 180, "stand", ["Just looking at the pie. Officially."], [["Norb", "Shouldn't you be at your DESK?"], ["Sheriff Buckley", "I'm on patrol, son."], ["Norb", "You're looking at a PIE."], ["Sheriff Buckley", "It's been looking at me."]]],
 		[41.4, 43.8, 0, "stand", ["No ducks. Same as yesterday."], [["Sheriff Buckley", "I come out here to think."], ["Norb", "What ABOUT?"], ["Sheriff Buckley", "Well, I was going to. Then you came."]]]],
 	"Ms. Quill": [[93.8, 30.0, 90, "sit", ["Shh. I'm on my lunch."], [["Norb", "Who's watching the BOOKS?"], ["Ms. Quill", "They're very good for an hour, Mr. Plunkett. It's the magazines I worry about."]]],

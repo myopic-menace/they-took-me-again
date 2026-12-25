@@ -498,7 +498,7 @@ static func _fern(s: Story) -> void:
 		await say(s, [["Fern, front desk", "Welcome to Stor-Mor. Have you lost it, or are you leaving it?"], ["Norb", "I'm looking for something my dad left. In 1994."], ["Fern, front desk", "Name?"], ["Norb", "Plunkett."], ["Fern, front desk", "..."], ["Fern, front desk", "Which Plunkett?"], ["Norb", "There's more than ONE?"],
 			["Fern, front desk", "I can't tell you what's in the units. I can't tell you who's in the units."], ["Norb", "WHO'S in the units?"], ["Fern, front desk", "I've said too much. There's six. Mind Unit 1. He's just had his lunch."]])
 		return
-	await say(s, [[["Fern, front desk", "We've had one theft in eleven years. Somebody broke in and left a couch."]], [["Fern, front desk", "People say, \"I'll be back for it in the spring.\" I never ask which."]], [["Fern, front desk", "I've got a unit myself. I go in on my break. I look at my old desk."]]][_next("fern", 3)])
+	await say(s, [[["Fern, front desk", "We've had one theft in thirty years. Somebody broke in and left a couch."]], [["Fern, front desk", "People say, \"I'll be back for it in the spring.\" I never ask which."]], [["Fern, front desk", "I've got a unit myself. I go in on my break. I look at my old desk."]]][_next("fern", 3)])
 
 
 static func _stor(s: Story, id: String) -> void:

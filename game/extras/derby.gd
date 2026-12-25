@@ -411,7 +411,7 @@ func _steps() -> Array:
 				if at == 1: _prize()
 				g.loose()
 				await talk([["Mavis", ["FIRST! The BATH! Somebody turn the taps OFF!", "Second! In a bath!", "Third! That's a ribbon!", "Fourth! Good and careful!"][at - 1]], ["Norb", "Why's everybody still HERE? Why's nobody going HOME?"], ["Mavis", "Shh. Thirteen's still coming."],
-					["Norb", "...That was ELEVEN MINUTES. It came down like a LEAF. And it stopped right on the line."], ["Norb", "And there's NOBODY IN IT. I'm going to look. While it's still WARM."]])
+					["Norb", "...That was SEVEN MINUTES. It came down like a LEAF. And it stopped right on the line."], ["Norb", "And there's NOBODY IN IT. I'm going to look. While it's still WARM."]])
 				s.done("dy_raced")}},
 
 	{"id": "dy_look", "aside": true, "no_cases": true, "place": HILL, "back": "gate", "goal": "Look in Cart 13, and find out whose it is", "sub": "It's by the hay. Somebody must have left something in it. A CLUE. Or a FOOT.", "at": func() -> String: return "@Elmer" if G.did("dy_seen") else "dy_13", "need": ["dy_seen", "dy_elmer"],

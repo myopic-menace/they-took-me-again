@@ -147,7 +147,7 @@ const SAYS := {
 	"Duke": "Get the bowling in.",
 }
 const WHO := ["They blinked. Or they were TOLD to blink.", "Acting natural. A little TOO natural.", "They said \"cheese\". Nobody ASKED them to say cheese.", "I said it was for a school project. I'm thirty four.", "Front view. I'll need the side, the back, and the back again."]
-const PLAIN := ["For comparison.", "Look closely. No, closer. There. Nothing.", "Ordinary. On the SURFACE.", "I'll know why I took it in about eleven years.", "Mostly thumb. Some of my best work."]
+const PLAIN := ["For comparison.", "Look closely. No, closer. There. Nothing.", "Ordinary. On the SURFACE.", "I'll know why I took it in about fifteen years.", "Mostly thumb. Some of my best work."]
 
 
 static func rough(id: String) -> String:

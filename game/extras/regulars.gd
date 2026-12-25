@@ -128,7 +128,7 @@ const MORE := {
 	"Rhonda": [
 		[["Norb", "I tried aisle six. It's LIGHT BULBS."], ["Rhonda", "Well? Did anything come to you?"]],
 		[["Rhonda", "They've moved the machine to Cleveland. The one that knows what people are going to buy."], ["Norb", "WHY?"], ["Rhonda", "It told them what THEY were going to buy."], ["Norb", "What was it?"], ["Rhonda", "A machine."]],
-		[["Rhonda", "I sat down today."], ["Norb", "WHERE?"], ["Rhonda", "Patio furniture. Eleven minutes. I very nearly bought it."]]],
+		[["Rhonda", "I sat down today."], ["Norb", "WHERE?"], ["Rhonda", "Patio furniture. Fourteen minutes. I very nearly bought it."]]],
 	"Tyler": [
 		[["Tyler", "I found the left handed spatulas."], ["Norb", "There ARE some?"], ["Tyler", "It's the same box. You just turn it around."]],
 		[["Tyler", "They finally gave me a name tag. It says \"TAYLOR\"."], ["Norb", "Did you TELL them?"], ["Tyler", "It's been two years. He's kind of getting a raise."]]],

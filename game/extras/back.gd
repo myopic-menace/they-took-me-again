@@ -242,7 +242,7 @@ static func use(s: Story, id: String) -> bool:
 			G.save()
 		"bk_box": await _book(g)
 		"bk_treecar": await _car(g, n)
-		"bk_meter": g.bark(["It's still got time on it. Eleven minutes. It's had eleven minutes since 1974. It's DARING somebody.", "I put a penny in. It gave me a nod. I'm good till THURSDAY."][n % 2])
+		"bk_meter": g.bark(["It's still got time on it. Nine minutes. It's had nine minutes since 1974. It's DARING somebody.", "I put a penny in. It gave me a nod. I'm good till THURSDAY."][n % 2])
 		"bk_cone":
 			g.bark(["It's nine feet tall. It's fiberglass. It's not melting. Mrs. Hendershot's written that down.", "People slow DOWN for it. A car stopped, and a man asked for two scoops. I said, \"It's an EXHIBIT.\"", "I found that. I walked, and I found it, and it's MINE."][n % 3])
 		_:

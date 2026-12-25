@@ -52,7 +52,7 @@ const NEIGHBORS := {
 		["You had the hall light on for nine minutes last night.", ">I couldn't find the SWITCH.", "I know. I nearly telephoned."],
 		["One of my gnomes has a chip in his boot. He didn't have it on Sunday.", ">Which gnome?", "Gerald. He won't say."],
 		["#night", "It's after nine, Norbert.", ">You're awake.", "I'm on DUTY."],
-		["#rain", "Eleven people have gone by without an umbrella. I've put them all down as \"optimists\"."],
+		["#rain", "Nineteen people have gone by without an umbrella. I've put them all down as \"optimists\"."],
 		["I've run out of page.", ">What do you do then?", "I write smaller. I've been writing smaller since 1991."],
 		["Somebody's cat has been sitting on my wall.", ">Whose cat?", "It doesn't have a collar. I've written down its general attitude."],
 		["#busy", "You've been in and out of every house on this street.", ">I was SOLVING things.", "I've had to buy a second pencil. I hope you're pleased."],

@@ -216,7 +216,7 @@ func _meet() -> void:
 	_sit()
 	g.place.enter(g.norb.position)
 	g.stage.want_zoom = 7.5
-	await talk([[MAUREEN, "Right! I'm Mo. I was taken in 1994, for four minutes. They gave me a leaflet, and put me back."], [PRIS, "Pearl. I've been eleven times. You get a better cabin, if you go in the spring."], [RON, "Ron. One time. Me and eleven tons of pickles."], [NEIL, "Neil. I was also taken. There were lasers."],
+	await talk([[MAUREEN, "Right! I'm Mo. I was taken in 1994, for four minutes. They gave me a leaflet, and put me back."], [PRIS, "Pearl. I've been fourteen times. You get a better cabin, if you go in the spring."], [RON, "Ron. One time. Me and six tons of pickles."], [NEIL, "Neil. I was also taken. There were lasers."],
 		[MAUREEN, "And who are you, love?"], ["Norb", "..."], ["Norb", "I've never said this in a ROOM before."]])
 	var i := await pick("tt_hello", ["\"I'm Norb. They took me. FOUR times.\"", "\"I'm not saying ANYTHING. You could be ANYBODY.\"", "\"Is that lemon?\""])
 	await talk([[[MAUREEN, "Hello, Norb."], [RON, "Hello, Norb."], [PRIS, "Hello, dear."], ["Norb", "...You're not going to LAUGH?"], [MAUREEN, "Were we meant to? Was there a funny bit?"]], [[RON, "Fair."], [MAUREEN, "That's how I did my first six months, love. I came as \"a friend\"."]], [[PRIS, "It IS lemon."], ["Norb", "They took me. They took me four times."], [PRIS, "I know, dear. You've got the look. Have the end piece."]]][i])
