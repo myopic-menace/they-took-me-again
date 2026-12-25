@@ -119,7 +119,7 @@ func _plus() -> void:
 	g.story.jump("after")
 	G.flags["after_in"] = true
 	G.seconds = 5000.0
-	G.save()
+	G.save(true)
 	g.title()
 	g._title.at_ = g._title.rows.size() - 3
 	await _snap("plus_title", 1.5)

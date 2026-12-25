@@ -99,6 +99,7 @@ var daily := {} # daily.gd: the calendar's page, and how many he's done
 
 
 func wipe() -> void:
+	due = false
 	step = 0
 	step_id = ""
 	flags = {}
@@ -138,18 +139,29 @@ const KEPT := ["step", "step_id", "flags", "items", "clues", "thoughts", "photos
 var _told := -INF # when he was last told it isn't saving
 
 
+## A save that's waiting for a scene to be over. See save().
+var due := false
+
+
 ## False if it couldn't be written. The one before is still there, then.
-func save() -> bool:
+## While he's playing it waits till nothing's going on (Game._process writes it, and Game.midway() says when): in the middle of a scene,
+## what he has done would be in it and what he gets for it wouldn't, and that would be gone for good if he quit there.
+## "now" is for the start of a step, and for leaving.
+func save(now := false) -> bool:
+	if not now and Game.me and Game.me.playing and (due or not Game.me.at_a_page()):
+		due = true
+		return true
+	due = false
 	var at: Array = Game.me.standing() if Game.me and special == "" else []
 	if not at.is_empty(): stood = at # in the middle of something, the last place he stood will do
 	var d := {}
 	for k: String in KEPT:
 		d[k] = get(k)
 	var kept := Disk.write(path, JSON.stringify(d), whole)
-	var now := Time.get_ticks_msec() / 1000.0
+	var at_ := Time.get_ticks_msec() / 1000.0
 	if kept: _told = -INF
-	elif now - _told > 240.0:
-		_told = now
+	elif at_ - _told > 240.0:
+		_told = at_
 		if Game.me: Game.me.ui.toast("The game couldn't be saved", "The disk may be full. It keeps trying, and your last save is safe.", UI.AMBER)
 	return kept
 
@@ -179,6 +191,7 @@ func saved(from := path) -> Dictionary:
 
 ## Finished with it: the spares go too, or it would come back.
 func forget(which := path) -> void:
+	if which == path: due = false
 	for end: String in Disk.SPARES:
 		if FileAccess.file_exists(which + end):
 			DirAccess.remove_absolute(which + end)

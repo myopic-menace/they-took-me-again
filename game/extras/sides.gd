@@ -104,11 +104,17 @@ static func people(p: Place) -> void:
 			return
 
 
+## Who gets to answer, in turn: what he's following, then whoever wants just the one door, then whoever has a word at every door in town.
+static func at_doors() -> Array:
+	var l := _sorted().filter(func(f: GDScript) -> bool: return at(f.SIDE.id) >= ON and has(f, "door"))
+	var turn := func(f: GDScript) -> int: return 0 if f.SIDE.id == G.follow else 2 if f.SIDE.has("any_door") else 1
+	return range(3).reduce(func(got: Array, n: int) -> Array: return got + l.filter(func(f: GDScript) -> bool: return turn.call(f) == n), [])
+
+
 ## Somebody's front door, or a shut one (closed.gd). They ask before anybody in there says one of the usual things.
 static func door(s: Story, lot: String) -> bool:
-	for f: GDScript in _sorted():
-		if at(f.SIDE.id) >= ON and has(f, "door"):
-			if await f.call("door", s, lot): return true
+	for f: GDScript in at_doors():
+		if await f.call("door", s, lot): return true
 	return false
 
 

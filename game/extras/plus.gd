@@ -440,7 +440,7 @@ static func robot(g: Game) -> void:
 	G.extra["purse"] = {"cash": 40, "earned": 90}
 	G.extra["comics"] = {"own": {"cap1": 1}, "until": 90000.0, "s_until": 90000.0}
 	G.extra["derby"] = {"open": true, "firsts": 3}
-	G.save()
+	G.save(true)
 	var was := G.saved()
 	for n in 2:
 		G.wipe()

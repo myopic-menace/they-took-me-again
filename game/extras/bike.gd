@@ -1042,7 +1042,7 @@ static func robot(g: Game) -> void:
 	var at := Vector3(p.w - 6.0, 0, p.d - 12.0)
 	_put_at(p, p.nearest_free(at), 0.0)
 	_show(p)
-	G.save()
+	G.save(true)
 	G.restore()
 	if not built() or absf(float(box().x) - p.nearest_free(at).x) > 0.1: bad.call("it isn't where he left it")
 	await g.go("basement", "room")

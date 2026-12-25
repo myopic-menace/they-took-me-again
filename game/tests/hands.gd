@@ -402,7 +402,7 @@ func tracks() -> void:
 	await frames(5)
 	check(g.ui.case_box.visible and g.ui.case_label.text.begins_with(Track.title(k)) and "TRACKING" in g.ui.case_tag.get_child(0).text and g.ui.second, "the corner says it's the case")
 	check(g.ui.goal_box.visible and g.ui.goal_tag.get_child(0).text == "MAIN STORY" and g.ui.goal_box.position.y > g.ui.case_box.position.y, "and the story's under it")
-	G.save()
+	G.save(true)
 	G.follow = ""
 	G.restore()
 	check(G.follow == k, "it's saved")
@@ -413,7 +413,7 @@ func tracks() -> void:
 	await press(JOY_BUTTON_B)
 	await frames(5)
 	check(Track.on_story() and not g.ui.case_box.visible and not g.ui.second, "and back to the main story")
-	G.save()
+	G.save(true)
 	G.flags.erase("track_story")
 	G.restore()
 	check(Track.on_story(), "that's saved too")
@@ -956,7 +956,7 @@ func pausing() -> void:
 		var list := Loot.inside(g.place, drawer)
 		g.story._rummage(drawer)
 		await frames(5)
-		check(int(many.call()) == had + list.size() and G.saved().get("finds", {}).size() == G.finds.size(), "what he found is his before the page shuts")
+		check(int(many.call()) == had + list.size() and G.due and G.saved().get("looked", {}).has("got_%s_%s" % [g.place.key, drawer]) == false, "what he found is his before the page shuts, and quitting there puts it back in the drawer")
 		await frames(200)
 		await press(JOY_BUTTON_A)
 		await frames(40)
@@ -1159,24 +1159,27 @@ func wheels() -> void:
 		Bike._show(g.place)
 		await frames(3)
 		await press(JOY_BUTTON_A)
-	for c: Dictionary in g.life.cars: # he brakes for them, and this is about how fast he goes
-		if is_instance_valid(c.n): c.n.queue_free()
-	g.life.cars.clear()
+	var alone := func(n: int) -> void: # he brakes for a car, and this is about how fast he goes
+		for i in n:
+			for c: Dictionary in g.life.cars:
+				if is_instance_valid(c.n): c.n.queue_free()
+			g.life.cars.clear()
+			await frames(1)
 	await again.call()
 	check(Bike.on and g.norb.pose == "ride", "A gets on")
 	var from := g.norb.position
 	stick(Vector2(0.707, 0.707))
-	await frames(75)
+	await alone.call(75)
 	check(Bike.speed > 6.5 and g.norb.position.distance_to(from) > 3.5, "a push of the stick and he's off: %.1f m/s" % Bike.speed)
 	Extras.box("trouble")["next"] = G.seconds + 9000.0 # with something going on in the street he'd forget he's tired
 	Trouble.ev = {}
 	Wind.reset()
 	Input.action_press("g_run")
-	await frames(40)
+	await alone.call(40)
 	check(Bike.speed > 8.5 and Wind.left < 1.0, "stood on the pedals it's faster, and it's work")
 	Wind.left = 0.0
 	Wind.spent = true
-	await frames(40)
+	await alone.call(40)
 	check(Bike.on and Bike.speed > 6.0 and Bike.speed < 8.0, "out of breath, he sits down and it goes on rolling")
 	Input.action_release("g_run")
 	Wind.reset()
@@ -1217,7 +1220,7 @@ func wheels() -> void:
 	await again.call()
 	stick(Vector2(0.707, 0.707))
 	await frames(90)
-	G.save()
+	G.save(true)
 	stick(Vector2.ZERO)
 	var here := g.norb.position
 	G.restore()
@@ -1312,7 +1315,7 @@ func winded() -> void:
 			await undisturbed.call()
 	Settings.level = was
 	Wind.reset()
-	G.save()
+	G.save(true)
 	check(not FileAccess.get_file_as_string(G.PATH).contains('"wind"'), "breath isn't in the save")
 
 
@@ -1614,7 +1617,7 @@ func pick(row: String) -> void:
 
 ## More than one saved game, and the modes, from the title and with a controller only.
 func several() -> void:
-	G.save()
+	G.save(true)
 	g.errand = ["pudding", "@Wanda", "Wanda"]
 	g.title()
 	check(g.errand.is_empty(), "the way he'd looked up isn't there for the next save")

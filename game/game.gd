@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs the game: moves Norb, finds what he can use, keeps the guards honest, and gives the story its verbs.
 
-const VERSION := "0.58.1"
+const VERSION := "0.58.2"
 const ZOOM := {"court": 11.5, "ohioland": 12.5, "museum": 12.5, "quest": 13.0, "airport": 13.0, "sim": 12.5, "noir": 10.5, "lint": 12.0, "plant": 12.5, "basement": 10.0, "noelbase": 10.0, "pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "fair": 14.0, "lanes89": 13.0, "dream": 11.5, "school": 12.5, "noel": 12.5, "noelroof": 13.0, "under": 12.0, "ship": 12.0, "audit": 14.0}
 static var me: Game
 
@@ -85,8 +85,8 @@ static func norb_look() -> Dictionary:
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
-		if playing and not tied(): # in the middle of a scene, the last save is the one to come back to
-			G.save()
+		if playing and not midway(): # in the middle of a scene, the last save is the one to come back to
+			G.save(true)
 		leave()
 	elif what == NOTIFICATION_APPLICATION_FOCUS_OUT and not robot: # he's looking at something else
 		pause()
@@ -182,6 +182,7 @@ func studio() -> void:
 
 
 func title(shown := true) -> void:
+	if G.due and playing: G.save(true) # that was the end of it
 	playing = false
 	busy = 0
 	_sitting += 1
@@ -419,7 +420,7 @@ func pause(why := "") -> void:
 		return
 	if not playing or get_tree().paused:
 		return
-	var midway := tied() # somebody's talking, or there's a game on: he can stop, but it isn't a place to save from
+	var held := midway() # somebody's talking, or there's a game on: he can stop, but it isn't a place to save from
 	get_tree().paused = true
 	ui.over.z_index = 1 # over whatever's being said, and over a title card
 	ui.hint_box.modulate.a = 0.0 # those buttons do nothing in here
@@ -433,7 +434,7 @@ func pause(why := "") -> void:
 	if G.did("files") and G.special == "" and G.hero == "Norb": rows.insert(rows.size() - 1, ["What's left to find", func() -> void: ui.over.add_child(_awake(Left.Page.new({"back": _shut}))), 0, "How far along everything is, with a hint for each."])
 	if Dossier.on():
 		var with := {"back": _shut}
-		if not midway: with["go"] = func(way: Array) -> void:
+		if not held: with["go"] = func(way: Array) -> void:
 			_shut()
 			back.call()
 			lead(way)
@@ -454,17 +455,17 @@ func pause(why := "") -> void:
 		rows.insert(1, ["Skip this bit", func() -> void:
 			back.call()
 			story.let_him_by(), 0, "Nobody stops him this time, and the story goes on."])
-	if not midway and story.now.has("leave"): # something he took on, and can put down
+	if not held and story.now.has("leave"): # something he took on, and can put down
 		rows.insert(1, [story.now.leave[0], func() -> void:
 			back.call()
 			story.now.leave[1].call()])
-	if not midway: rows.append(["Title screen", func() -> void:
-		if G.save(): _shut(); title()
+	if not held: rows.append(["Title screen", func() -> void:
+		if G.save(true): _shut(); title()
 		else: _not_kept(func() -> void: _shut(); _shut_now(); title()), 0, "It saves first."])
 	rows.append(["Quit", func() -> void:
-		if midway or G.save(): leave()
-		else: _not_kept(leave), 0, "It saves first." if not midway else "It picks up from just before this."])
-	var m := Mini.Menu.new({"head": "TAKING A BREATHER", "sub": why if why else "The game saves by itself." if not midway else "He'll hold that thought. If you quit, it picks up from just before this.", "back": back, "rows": rows})
+		if held or G.save(true): leave()
+		else: _not_kept(leave), 0, "It saves first." if not held else "It picks up from just before this."])
+	var m := Mini.Menu.new({"head": "TAKING A BREATHER", "sub": why if why else "The game saves by itself." if not held else "He'll hold that thought. If you quit, it picks up from just before this.", "back": back, "rows": rows})
 	m.process_mode = Node.PROCESS_MODE_ALWAYS
 	ui.over.add_child(m)
 
@@ -668,6 +669,18 @@ func lock() -> void:
 ## started then would land in the middle of it, and whatever's looking for him would find him somewhere he's already left.
 func tied() -> bool:
 	return busy > 0 or story.parting or story.arriving or ui.going_dark() or story.between()
+
+
+var _quiet := 0.0 # how long it is that nothing's been going on
+
+## Whether something's begun and isn't over, so it's no moment to save. A scene can let go of him between two bits of it.
+func midway() -> bool:
+	return playing and (tied() or _quiet < 3.5 and (story._doing != "" or story._busy_enter))
+
+
+## At the computer, or a counter: a page he can be at for a long time, and each thing he does there is over when it's done.
+func at_a_page() -> bool:
+	return is_instance_valid(game_on) and not game_on.ended and is_page(game_on) and not ui.talk.visible
 
 
 ## And another. If he can walk about, he ought to be able to see where: somebody went through a door and never put the lights on.
@@ -1418,6 +1431,8 @@ func _process(dt: float) -> void:
 		return
 	G.seconds += dt
 	free_for += dt
+	_quiet = 0.0 if tied() else _quiet + dt
+	if G.due and _quiet > 0.2 and not midway(): G.save(true)
 	Sound.air(_air(), 1.0 if weather.amount < 0.3 else 0.35)
 	_puffing = false
 	Bike.watch(self, dt)
@@ -1446,9 +1461,9 @@ func _process(dt: float) -> void:
 		Extras.tick(self, dt)
 		Pace.tick(self, dt)
 	_kept += dt
-	if _kept > 60.0 and not tied() and G.special == "" and not story._busy_enter: # in case the lights go out
+	if _kept > 60.0 and not midway() and G.special == "": # in case the lights go out
 		_kept = 0.0
-		G.save()
+		G.save(true)
 	_medal += dt
 	if _medal > 7.0 and not tied() and G.special == "":
 		_medal = 0.0

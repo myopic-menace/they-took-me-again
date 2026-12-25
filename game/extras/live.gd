@@ -579,7 +579,7 @@ static func robot(g_: Game) -> void:
 		while G.flags.has("resume") or g_.busy > 0 or s_.now.id != "after": await g_.get_tree().process_frame
 		var e: String = G.choices.ending
 		if (G.choices.endings as Array).size() != i + 1: push_error("ROBOT FAILED: %s came up twice" % e)
-		G.save()
+		G.save(true)
 		G.choices = G.saved().choices
 		await g_.go("basement" if e == "dark" else "pudding", "room" if e == "dark" else "square")
 		if not (g_.place.things.has("lv_drawer") or g_.place.things.has("lv_sign") or g_.place.folk.has("Greg")): push_error("ROBOT FAILED: nobody noticed " + e)

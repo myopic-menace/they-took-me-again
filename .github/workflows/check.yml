@@ -77,6 +77,10 @@ jobs:
         run: |
           HOME=$(mktemp -d) timeout 280 godot --headless --fixed-fps 30 --path game res://tests/leaks.tscn 2>&1 | tee leaks.log
           grep -q "LEAKS: none" leaks.log && ! grep -q "SCRIPT ERROR" leaks.log
+      - name: Quitting halfway leaves nothing half done
+        run: |
+          HOME=$(mktemp -d) timeout 280 godot --headless --fixed-fps 30 --path game res://tests/midsave.tscn 2>&1 | tee midsave.log
+          grep -q "MIDSAVE PASSED" midsave.log && ! grep -q "SCRIPT ERROR" midsave.log
       - name: The Long Morning, and what there is of it in the main game
         run: |
           for a in "" --shift --street; do HOME=$(mktemp -d) timeout 280 godot --headless --fixed-fps 30 --path game res://tests/morning.tscn -- --hard=0 $a > morning$a.log 2>&1 & done

@@ -60,7 +60,7 @@ static func medal(id: String) -> bool: return id == "ky_all" and _keyed().all(fu
 
 
 static func left() -> Array:
-	return [["Locked doors", _keyed().filter(func(k: String) -> bool: return box().get("ever_" + k, false)).size(), _keyed().size(), "Try the handle. What's written on the door says where to look.", "Some doors are locked at some hours. There's always a key."]]
+	return [["Locked doors", _keyed().filter(func(k: String) -> bool: return box().get("ever_" + k, false)).size(), _keyed().size(), "Try the handle. What's written on the door says where to look.", "Some doors are locked at some hours. Most of them have a key, somewhere."]]
 
 
 ## Whether it's a time when that one's shut.

@@ -7,7 +7,7 @@ extends RefCounted
 ##
 ## Sides.sub("sd_key"): tried {door: 1}, t (when he last got anywhere), peg (he's found where it goes), told (he's talked to Ansel).
 
-const SIDE := {"id": "sd_key", "n": 9, "title": "The Key To The City", "sticker": "locked",
+const SIDE := {"id": "sd_key", "any_door": true, "n": 9, "title": "The Key To The City", "sticker": "locked",
 	"lead": "It was in the FOUNTAIN. It's got a tag on it. \"KEY TO THE CITY.\" Anybody could've had the whole CITY. I'm going to find out what it opens.",
 	"truth": "It never opened a thing. It winds the clock. And there's one man in town who knows what time it is, and it's ME."}
 const FACTS := ["For nine years, City Hall was twenty minutes from LUNCH. That does something to a government.", "There's a man on the short wave who says what time it is, every minute, all night. He's the only broadcaster with no AGENDA.",

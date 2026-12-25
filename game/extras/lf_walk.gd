@@ -288,6 +288,7 @@ static func try_out(g: Game) -> void:
 	var p := g.place
 	var over := {}
 	var most := 0
+	var short := 0 # places where fewer are out than want() asks for
 	var moved := 0.0
 	g.set_hour(15.0, true)
 	for at: Vector3 in [Vector3(-60, 0, 100), Vector3(200, 0, 99), Vector3(340, 0, 155)]:
@@ -301,6 +302,7 @@ static func try_out(g: Game) -> void:
 				had[w.who] = w.p.position
 				if p.hits(w.p.position, 0.15): over["%s is standing in something at %s" % [w.who, w.p.position.snapped(Vector3.ONE)]] = true
 				if p.room_of(w.p.position) >= 0: over["%s has gone indoors at %s" % [w.who, w.p.position.snapped(Vector3.ONE)]] = true
+		if _out.size() < want(p, g.norb.position, g.hour) - 1: short += 1 # one may just have gone home
 	for k: String in over: push_error("ROBOT FAILED: " + k)
-	if most < 6 or moved < 500.0: push_error("ROBOT FAILED: hardly anybody's out: %d of them, %d metres" % [most, moved])
+	if most < 4 or short > 0 or moved < 500.0: push_error("ROBOT FAILED: hardly anybody's out: %d of them, %d metres" % [most, moved])
 	print("WALKS: %d out at the most, %d metres between them" % [most, moved])

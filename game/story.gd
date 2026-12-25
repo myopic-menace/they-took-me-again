@@ -63,6 +63,7 @@ func _all() -> void:
 ## The main story, or the Christmas one.
 func tell(which: String) -> void:
 	G.special = which
+	G.due = false # it was for another file
 	_doing = ""
 	parting = false
 	arriving = false
@@ -189,6 +190,7 @@ func _open_at(which: String) -> bool:
 
 func _enter(fresh := false) -> void:
 	_busy_enter = true
+	g._quiet = 0.0
 	arriving = true
 	_leaving = false
 	parting = false
@@ -227,7 +229,7 @@ func _enter(fresh := false) -> void:
 	var had := G.chapter
 	G.chapter = chapter()
 	G.step_id = now.id
-	G.save()
+	G.save(true)
 	if g.robot:
 		print("STEP ", s.id)
 	if s.has("hour"):
@@ -320,6 +322,7 @@ func use(id: String) -> void:
 	var it := str(now.get("id", "")) + " " + id
 	if between(): return
 	_doing = it
+	g._quiet = 0.0
 	var was := g.busy
 	var at := G.step
 	var lit := g.ui.fading < 0.9

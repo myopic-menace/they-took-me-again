@@ -6,7 +6,7 @@ extends RefCounted
 ## Which houses it's been to is worked out from the map as it is, so houses can move. Sides.sub("sd_dish"): run [lots], n (how many he's
 ## found), no (wrong doors since the last one), asked {lot: 1}, put (what he sent it back with), out (where it is these days), gone (when it moved).
 
-const SIDE := {"id": "sd_dish", "n": 1, "title": "Whose Dish Is This?", "sticker": "dish",
+const SIDE := {"id": "sd_dish", "n": 1, "any_door": true, "title": "Whose Dish Is This?", "sticker": "dish",
 	"lead": "A casserole dish. It says \"PLEASE RETURN TO\", and then it's worn OFF. I've eaten what was in it. So now I'm INVOLVED.",
 	"truth": "Thirty years, all over town, and nobody ever once sent it back empty. It was Mom's. It isn't now. It's everybody's."}
 const VOICE := HsLots.VOICE

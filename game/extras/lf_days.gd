@@ -33,10 +33,14 @@ static func medal(id: String) -> bool: return id == "lf_post" and int(box().get(
 static func letter() -> Dictionary: return box().get("letter", {})
 
 
-## Which day it is. A new one starts whenever the clock's gone back.
+## Which day it is. A new one starts at midnight, wherever he was, and whenever the clock's gone back.
 static func day() -> int:
 	var b := box()
-	if G.hour < float(b.get("h", G.hour)) - 3.0: b.d = int(b.get("d", 0)) + 1
+	if Extras.box("nights").has("hour"): return int(b.get("d", 0)) # a night job has a clock of its own, and he may walk out
+	var slept := Hours.days() - int(b.get("m", Hours.days()))
+	b.m = Hours.days()
+	if slept > 0: b.d = int(b.get("d", 0)) + slept
+	elif G.hour < float(b.get("h", G.hour)) - 3.0: b.d = int(b.get("d", 0)) + 1
 	b.h = G.hour
 	return int(b.get("d", 0))
 

@@ -47,6 +47,7 @@ static func no_cars(p: Place, at: Vector3) -> bool: return not _on.is_empty() an
 
 
 static func tick(g: Game, dt: float) -> void:
+	if not _on.is_empty() and _on.p != g.place: _stop(g) # he's left town. The town stays as he left it, so it has to go now
 	if g.place.key != "pudding" or not there() or G.hero != "Norb":
 		return
 	if _on.is_empty() or not is_instance_valid(_on.p) or _on.p != g.place:
@@ -89,6 +90,8 @@ static func _stop(g: Game) -> void:
 	for c: Dictionary in _on.floats:
 		g.life.cars.erase(c)
 		if is_instance_valid(c.n): c.n.queue_free()
+	for q: Dictionary in _candy: if g.place != _on.p and is_instance_valid(q.n): q.n.queue_free()
+	if g.place != _on.p: _candy.clear()
 	Traffic.more_folk = PackedVector2Array()
 	_on = {}
 	_wait = 150.0 # and then it comes around again
@@ -97,10 +100,8 @@ static func _stop(g: Game) -> void:
 ## Called by Traffic.tick, so that it doesn't freeze while he's talking.
 static func step(g: Game, dt: float) -> void:
 	if _on.is_empty(): return
-	if not is_instance_valid(_on.p) or _on.p != g.place: # he's left town, and it's gone with it
-		for c: Dictionary in _on.floats: g.life.cars.erase(c)
-		Traffic.more_folk = PackedVector2Array()
-		_on = {}
+	if not is_instance_valid(_on.p) or _on.p != g.place or _on.floats.any(func(c: Dictionary) -> bool: return not is_instance_valid(c.n)): # he's been out of town: life.fill() has had the floats
+		_stop(g)
 		return
 	var me := g.norb.position
 	var room := true
