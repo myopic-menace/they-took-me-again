@@ -50,10 +50,10 @@ const TALKS := {
 		[["Norb", "What's the headline?"], ["Paperboy", "\"NOTHING HAPPENS.\""], ["Norb", "That's the same as YESTERDAY."], ["Paperboy", "It's been a slow century."]],
 		[["Paperboy", "They've made me REGIONAL paperboy."], ["Norb", "What's that mean?"], ["Paperboy", "Same bike. More hills."], ["Norb", "You don't have a bike."], ["Paperboy", "That's year forty."]]],
 	"Some Kid": [
-		[["Some Kid", "Why have you got a hat?"], ["Norb", "To keep my thoughts in."], ["Some Kid", "Why?"], ["Norb", "They're CLASSIFIED."], ["Some Kid", "Why?"], ["Norb", "...You're very GOOD at this. Who do you work for?"]],
+		[["Some Kid", "Why have you got a hat?"], ["Norb", "To keep my thoughts in."], ["Some Kid", "Why?"], ["Norb", "They're CLASSIFIED."], ["Some Kid", "Why?"], ["Norb", "...You're very good at this. Who do you work for?"]],
 		[["Some Kid", "Are you a wizard?"], ["Norb", "I'm an investigator."], ["Some Kid", "My mom says you're a cautionary tale."], ["Norb", "Is that higher, or lower?"]],
 		[["Some Kid", "Why's the sky blue?"], ["Norb", "Paint."], ["Some Kid", "Who painted it?"], ["Norb", "That's the right question, kid. That's the ONLY question."]],
-		[["Some Kid", "There's a noise in our basement."], ["Norb", "What KIND of noise?"], ["Some Kid", "It goes \"drip\"."], ["Norb", "Write that down. Write EVERYTHING down."]],
+		[["Some Kid", "There's a noise in our basement."], ["Norb", "What kind of noise?"], ["Some Kid", "It goes \"drip\"."], ["Norb", "Write that down. Write EVERYTHING down."]],
 		[["Some Kid", "I got a hat."], ["Norb", "Kid. That's a beautiful hat. Does your mom know?"], ["Some Kid", "She cried."], ["Norb", "Yeah. They do that."]],
 		[["Some Kid", "It was the pipe. The drip. I fixed it with gum."], ["Norb", "Case CLOSED. That's one more than I had at your age."]]],
 	"One Peterson": [
@@ -62,15 +62,15 @@ const TALKS := {
 		[["Norb", "What's your brother's name?"], ["One Peterson", "Peterson."], ["Norb", "And yours?"], ["One Peterson", "Peterson."], ["Norb", "It's like talking to a mirror that's got a job."]]],
 	"The Other Peterson": [
 		[["The Other Peterson", "If you see my brother, tell him hello."], ["Norb", "Tell him YOURSELF. You've got the same mouth."]],
-		[["Norb", "Prove there's two of you."], ["The Other Peterson", "How?"], ["Norb", "Stand next to each other."], ["The Other Peterson", "...We don't get on."]],
+		[["Norb", "Prove there's two of you."], ["The Other Peterson", "How?"], ["Norb", "Stand next to each other."], ["The Other Peterson", "...We don't get along."]],
 		[["The Other Peterson", "We made up. We had lunch."], ["Norb", "What did you have?"], ["The Other Peterson", "The same."]]],
 	"Man With A Ladder": [
-		[["Norb", "Where's the ladder going?"], ["Man With A Ladder", "Over there."], ["Norb", "What's over THERE?"], ["Man With A Ladder", "That's where I put it down. Then I bring it back."]],
-		[["Norb", "What's UP there, ladder man?"], ["Man With A Ladder", "Couldn't tell you. I'm scared of heights."]],
+		[["Norb", "Where's the ladder going?"], ["Man With A Ladder", "Over there."], ["Norb", "What's over there?"], ["Man With A Ladder", "That's where I put it down. Then I bring it back."]],
+		[["Norb", "What's up there, ladder man?"], ["Man With A Ladder", "Couldn't tell you. I'm scared of heights."]],
 		[["Norb", "Then why've you got a ladder?"], ["Man With A Ladder", "It was my dad's."], ["Norb", "Did he climb it?"], ["Man With A Ladder", "He was scared of heights too."]],
 		[["Man With A Ladder", "I went up a rung today."], ["Norb", "WHAT DID YOU SEE?"], ["Man With A Ladder", "The top of a hedge."], ["Norb", "...My God."]]],
 	"Town Mime": [
-		[["Norb", "Blink once if they took your voice."], ["Norb", "That was one. Or a wink. Oh no. Is he FLIRTING?"]],
+		[["Norb", "Blink once if they took your voice."], ["Norb", "That was one. Or a wink. Oh no. Is he flirting?"]],
 		[["Norb", "He's in a box. There's an invisible BOX. Everybody get BACK! It's a FORCE FIELD!"]],
 		[["Norb", "He's pulling a rope. What's on the other END? ...Keep pulling. We have to know."]],
 		[["Norb", "Here. I brought a pencil. Write it down."], ["Norb", "...He's MIMING writing it down."]],
@@ -78,21 +78,21 @@ const TALKS := {
 	"Big Lorraine": [
 		[["Big Lorraine", "You ever driven through Nebraska, hat?"], ["Norb", "Nobody has. It's a loading screen."], ["Big Lorraine", "...You KNOW?"]],
 		[["Big Lorraine", "I've been hauling the same crate since March."], ["Norb", "What's in it?"], ["Big Lorraine", "Another crate."]],
-		[["Norb", "Anything strange on the CB?"], ["Big Lorraine", "Just a fella asking if humans are real."], ["Norb", "What'd you TELL him?"], ["Big Lorraine", "Depends on the truck stop."]],
-		[["Big Lorraine", "I opened the second crate."], ["Norb", "AND?"], ["Big Lorraine", "Packing peanuts. And a note. \"Thanks, Lorraine.\""], ["Norb", "...That's either beautiful, or a TRACKER."]]],
+		[["Norb", "Anything strange on the CB?"], ["Big Lorraine", "Just a fella asking if humans are real."], ["Norb", "What'd you tell him?"], ["Big Lorraine", "Depends on the truck stop."]],
+		[["Big Lorraine", "I opened the second crate."], ["Norb", "And?"], ["Big Lorraine", "Packing peanuts. And a note. \"Thanks, Lorraine.\""], ["Norb", "...That's either beautiful, or a TRACKER."]]],
 	"Hitchhiker": [
 		[["Hitchhiker", "Going my way?"], ["Norb", "Which way's that?"], ["Hitchhiker", "I've narrowed it down to four."]],
 		[["Norb", "How long have you been out here?"], ["Hitchhiker", "A car stopped once. I panicked. I said, \"No, thank you.\""]],
 		[["Norb", "There's a BUS. It's right there."], ["Hitchhiker", "I couldn't. I've put so much into this."]],
 		[["Hitchhiker", "My thumb's insured."], ["Norb", "For how much?"], ["Hitchhiker", "One hand."]]],
 	"Bev": [
-		[["Bev", "Can't stop, hon! Lap nine hundred!"], ["Norb", "Who's COUNTING?"], ["Bev", "Lorna is! And Lorna LIES!"]],
-		[["Norb", "There aren't any shops. What are you walking FOR?"], ["Bev", "Spite, hon. And the floor's level."]],
+		[["Bev", "Can't stop, hon! Lap nine hundred!"], ["Norb", "Who's counting?"], ["Bev", "Lorna is! And Lorna LIES!"]],
+		[["Norb", "There aren't any shops. What are you walking for?"], ["Bev", "Spite, hon. And the floor's level."]],
 		[["Bev", "I've worn a groove. Gary says it's holding up the food court."]]],
 	"Lorna": [
 		[["Lorna", "Nine hundred and TWO."], ["Norb", "She said nine hundred."], ["Lorna", "She stopped for a pretzel in 2015. I don't count pretzel laps."]],
 		[["Norb", "What happens when somebody wins?"], ["Lorna", "Oh, hon. Nobody's ever told us."]],
-		[["Lorna", "Bev's getting slower. So I've gotten slower too. Don't tell her."], ["Norb", "Why not just WIN?"], ["Lorna", "Who'd I walk with?"]]],
+		[["Lorna", "Bev's getting slower. So I've gotten slower too. Don't tell her."], ["Norb", "Why not just win?"], ["Lorna", "Who'd I walk with?"]]],
 	"Stargazer": [
 		[["Norb", "You're looking at the GROUND."], ["Stargazer", "Everybody's watching the sky, man. That's how it gets you."]],
 		[["Stargazer", "It's all down there. Worms. Pipes. Somebody's LAWN."], ["Norb", "...Whose lawn?"]],
@@ -153,7 +153,7 @@ const PASSING := {
 	"Birdwatcher": ["Shh!", "It's reloading.", "Don't look at it. LOG it.", "That's the third time that one's gone past.", "Two short, one long. It's calling it IN.", "You've scared off a wren. Or it's changing shifts."],
 	"Stargazer": ["Deep, man. It's all so deep.", "That's a worm. ...That's another worm.", "There's an ant down here with PLANS.", "You're standing on the good part.", "Grass is just the ground's hair, man.", "Whoa. Gravel."],
 	"Lost Dad": ["Kids? KIDS?", "Has anyone lost a pumpkin?", "I had a map. One of them's got the map.", "If you hear somebody asking for ten dollars, that's them.", "I've been past that goat three times. He KNOWS.", "I said five minutes. That was at noon."],
-	"Clown On A Break": ["Honk. There. That's your lot.", "The flower's off duty too.", "These shoes were a mistake. In 1998.", "Don't make me juggle.", "I used to be in insurance. THAT was funny.", "Somebody's sitting on my nose. Not this one. The good one."],
+	"Clown On A Break": ["Honk. There. That's the whole show.", "The flower's off duty too.", "These shoes were a mistake. In 1998.", "Don't make me juggle.", "I used to be in insurance. THAT was funny.", "Somebody's sitting on my nose. Not this one. The good one."],
 	"Goldfish Winner": ["Kenneth says hi.", "He's remembering something.", "Don't tap the bag. He's thinking.", "Kenneth likes your hat. He'd like one.", "He's been all the way around. He says it's nice there.", "Shh. He's doing his numbers."],
 	"Balloon Lady": ["Balloons! Get your balloons off me!", "I'm a hundred and forty pounds, sir. TODAY.", "Don't let the red one hear you.", "If the wind gets up, tell my sister.", "Buy two, sir! I'd like to feel my heels!", "I can see the parking lot from here. I shouldn't."],
 	"Tour Guide": ["KEEP UP, PLEASE. HOLD A TENTACLE.", "ON YOUR RIGHT: THE SAME WALL.", "NO QUESTIONS UNTIL THE QUESTION AREA.", "THIS WAY TO THE OTHER WAY.", "PLEASE DO NOT FEED THE GUIDE. UNLESS IT IS SOUP.", "WE HAVE LOST GARY. WE LOSE GARY EVERY TOUR."],
