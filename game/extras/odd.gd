@@ -9,7 +9,7 @@ extends RefCounted
 ## last), best_<id> (stars, 1 to 3, or 4 for a mess that he was paid for anyway), jobs (how many he's done), met (he's read
 ## his own card).
 
-const FACTS := ["There's a math problem about getting a couch round a corner. It took them fifty eight YEARS. I did it on Tuesday.", "\"Sofa\" is Arabic. \"Couch\" is French. \"Settee\" is my GRANDMOTHER'S.",
+const FACTS := ["There's a math problem about getting a couch around a corner. It took them fifty eight YEARS. I did it on Tuesday.", "\"Sofa\" is Arabic. \"Couch\" is French. \"Settee\" is my GRANDMOTHER'S.",
 	"A woman named Margaret Knight invented the machine for flat paper bags. A man tried to steal it. She took him to COURT, and she WON.", "Eggs go on top. That isn't a rule. That's GRAVITY.",
 	"A dollar bill's mostly cotton. You can put it through the wash. I've put it through by ACCIDENT, for science.", "I haven't got a job. I've got a CARD.", ["@Dot", "A bag's got five sides, Dot. You're only ever looking at two of them."],
 	["@Gary", "Security's from the Latin for \"without care\", Gary. You could put that on a BADGE."], "You can't tie a knot in anything with more than three dimensions. It's been PROVED. That's where I'm keeping my cables.", "There's more of a lawn under the ground than on top of it. We're only seeing its HAIR.",
@@ -34,7 +34,7 @@ const JOBS := {
 		[["Wanda", "It's for the back room, hon. I've been on my feet since 1988."], ["Norb", "What's wrong with the vase?"], ["Wanda", "Nothing. That's what I'd like you to note."]],
 		[["Wanda", "Look at that. I could sit down."], ["Norb", "ARE you going to sit down?"], ["Wanda", "Oh, I shouldn't think so, hon."]]],
 	"c_ida": ["couch", "Mrs. Hendershot", "ONE SETTEE. THE CAT IN THE HALL IS NOT TO BE DISTURBED. IT IS NOT MY CAT.", {"plan": "stairs", "c": "a88aa8"},
-		[["Mrs. Hendershot", "You'll go round the cat, Norbert."], ["Norb", "Whose cat IS it?"], ["Mrs. Hendershot", "I haven't liked to ask it."]],
+		[["Mrs. Hendershot", "You'll go around the cat, Norbert."], ["Norb", "Whose cat IS it?"], ["Mrs. Hendershot", "I haven't liked to ask it."]],
 		[["Mrs. Hendershot", "Very good. It'll want to go back next week."], ["Norb", "WHY?"], ["Mrs. Hendershot", "So that I can see if I miss it."]]],
 	"c_gary": ["couch", "Gary", "COUCH, TWO DOORWAYS. SECURITY WILL BE PRESENT (ME).", {"plan": "doors", "c": "4a5a7a"},
 		[["Gary", "Two doorways. I've stood in them both. They're the same width as each other."], ["Norb", "And the couch?"], ["Gary", "I didn't stand in the couch."]],
@@ -43,7 +43,7 @@ const JOBS := {
 		[["Ms. Quill", "It's an exhibition of vases, Norbert. We've had one visitor."], ["Norb", "What did they think?"], ["Ms. Quill", "It was the man delivering the vases."]],
 		[["Ms. Quill", "People can sit, and look at the pottery."], ["Norb", "Or read a book?"], ["Ms. Quill", "One thing at a time."]]],
 	"c_steve": ["couch", "Regular Steve", "HELLO. I HAVE A COUCH, LIKE EVERYBODY. IT IS AT THE WRONG END OF MY HOUSE.", {"plan": "u", "c": "7a8a9a"},
-		[["Regular Steve", "It is a long way round. I had the house done that way."], ["Norb", "On PURPOSE?"], ["Regular Steve", "I was asked if I wanted a hall. I said how much hall is regular."]],
+		[["Regular Steve", "It is a long way around. I had the house done that way."], ["Norb", "On PURPOSE?"], ["Regular Steve", "I was asked if I wanted a hall. I said how much hall is regular."]],
 		[["Regular Steve", "Now I'll sit on it, for the time that people do."], ["Norb", "How long's THAT?"], ["Regular Steve", "I was hoping you'd know."]]],
 	"c_brad": ["couch", "Brad", "need a couch in the bathroom, don't make it weird", {"plan": "bath", "c": "c8a84a"},
 		[["Brad", "Okay, so it's going in the bathroom."], ["Norb", "WHY'S it going in the bathroom?"], ["Brad", "Because I've got a TV in the bathroom. There's a perfectly rational explanation, Norbert. That was it."]],
@@ -98,7 +98,7 @@ const JOBS := {
 		[["Norb", "You never painted OVER it."], ["Mom", "Well, no. I had the ladder out once."], ["Mom", "You'd put your hat on me. In the picture. I've always liked that."], ["Norb", "...That's so they couldn't read your MIND."], ["Mom", "I know, sweetheart."]]],
 	"m_mom": ["mow", "Mom", "The back lawn, sweetheart. The mower's a bit keen. Mom x", {"lawn": "mom"},
 		[["Mom", "It hasn't got a brake, Norbert. Your father took it off to save weight."], ["Norb", "How do you STOP it?"], ["Mom", "You run into something, dear."]],
-		[["Mom", "That's lovely. You can see the hose."], ["Norb", "I thought that was a SNAKE. I've been going round that since April."]]],
+		[["Mom", "That's lovely. You can see the hose."], ["Norb", "I thought that was a SNAKE. I've been going around that since April."]]],
 	"m_dale": ["mow", "Sheriff Buckley", "STATION LAWN. IT'S OVER THE LEGAL HEIGHT. I'D HAVE TO WRITE MYSELF UP.", {"lawn": "dale"},
 		[["Sheriff Buckley", "Four inches is the limit. I measured it with a doughnut."], ["Norb", "A doughnut's THREE inches."], ["Sheriff Buckley", "Then I've been awful hard on folks."]],
 		[["Sheriff Buckley", "That's legal. I'll tear up the ticket."], ["Norb", "You WROTE it?"], ["Sheriff Buckley", "I wasn't going to play favorites."]]],
@@ -142,7 +142,7 @@ const JOBS := {
 		[["Ranger Pip", "Thirteen kites! One sky!"], ["Norb", "Where are the KIDS?"], ["Ranger Pip", "Oh, they went home. They tied them to me."]],
 		[["Ranger Pip", "My feet are on the ground! Both of them!"], ["Norb", "They WEREN'T?"], ["Ranger Pip", "Not since Tuesday!"]]],
 	"n_gary": ["knot", "Gary", "MALL LIGHTS. ALL OF THEM. THE OTHER GUY PUT THEM AWAY. THERE ISN'T ANOTHER GUY.", {"knot": "more"},
-		[["Gary", "Three hundred feet. I wound it round my arm."], ["Norb", "And then?"], ["Gary", "And then I needed my arm."]],
+		[["Gary", "Three hundred feet. I wound it around my arm."], ["Norb", "And then?"], ["Gary", "And then I needed my arm."]],
 		[["Gary", "I'm going to write down how you did that."], ["Norb", "I moved the ENDS."], ["Gary", "Slower."]]]}
 const AGAIN := {"couch": ["It's got to go back. I've changed my mind. It was better there. I THINK it was.", "It's the same couch. It's a new CARPET. Nobody moves twice for a carpet, I said. They're moving twice.", "They've sat on it. They've had a think. It's facing the wrong WAY."],
 	"bag": ["It's the same groceries. They've EATEN the other ones.", "Same list as before. I know this list. I've SEEN this list. I'm going to pack it better.", "They asked for me. By NAME. Well, by \"him\"."],
@@ -252,7 +252,7 @@ static func use(s: Story, id: String) -> bool:
 		put("met")
 		var back := owed()
 		if back > 0:
-			await Workshop.say(s, [["Norb", "And there's an ENVELOPE. \"FOR ALL THE NIGHTS, AND THE HOUSES. WE HAD A WHIP ROUND. YOU NEVER ASKED.\""], ["Norb", "You're supposed to ASK?"]])
+			await Workshop.say(s, [["Norb", "And there's an ENVELOPE. \"FOR ALL THE NIGHTS, AND THE HOUSES. WE PASSED THE HAT. YOU NEVER ASKED.\""], ["Norb", "You're supposed to ASK?"]])
 			Purse.earn(s.g, back, "Back pay. Everybody chipped in. There's a button in there too.")
 			for k: String in Nights.ORDER: if Nights.stars(k) > 0: Nights.put("paid_" + k)
 			for k: String in HmSits.SITS: if HmSits.stars(k) > 0: Homes.put("paid_" + k)

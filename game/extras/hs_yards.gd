@@ -17,7 +17,7 @@ const LIST := {
 	"tarp": ["A car, under a sheet", ["It's been \"nearly done\" since 1979. There's a bird in the engine. He's nearly done as WELL.", "I looked under the sheet. There's another sheet."]],
 	"birdhouses": ["Birdhouses", ["Nine birdhouses, on one pole. That's not a garden. That's DOWNTOWN.", "One of them's got a sign up. \"FOR RENT.\" One's got a sign that says \"NO GULLS\"."]],
 	"well": ["A wishing well", ["Four cents and a button. The button's off MY robe. I wished for a button.", "It isn't deep. You can see the bottom. The bottom's a BUCKET."]],
-	"veg": ["A vegetable patch", ["\"CARROTS.\" \"BEANS.\" And the last one says \"NOT SURE\". That's the honest one.", "The \"NOT SURE\"'s coming up lovely."]],
+	"veg": ["A vegetable patch", ["\"CARROTS.\" \"BEANS.\" And the last one says \"NOT SURE\". That's the honest one.", "The \"NOT SURE\"'s coming up beautifully."]],
 	"swan": ["A swan. It's a tire", ["Somebody cut up a tire, and turned it inside out, and painted it, and got a SWAN. I can't even get a tire off a CAR.", "It's got forty thousand miles on it. For a swan, that's about right."]],
 	"washing": ["Somebody's laundry", ["Five shirts. All the SAME shirt. Either he's a cartoon, or there's five of him.", "Still here. Still damp. It's always the same five. I've started a CHART."]],
 	"hoop": ["A basketball hoop", ["It's a foot too low. Everybody who lives here thinks they're GOOD.", "I threw a pinecone in. From HERE. Nobody saw. It's fine. I saw."]],

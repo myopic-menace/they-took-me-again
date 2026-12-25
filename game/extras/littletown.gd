@@ -429,7 +429,7 @@ func _steps() -> Array:
 				if G.did("ry_in"):
 					await hello(s, "Gordon")
 					return
-				await talk([["Gordon", "Welcome to Pudding Falls! Mind the lake."], ["Norb", "Who's this FOR?"], ["Gordon", "How do you mean?"], ["Norb", "Who are you REPORTING to?"], ["Gordon", "There's a newsletter."], ["Norb", "..."], ["Gordon", "We're one pair of hands short, if you'd like a go. Levers, tweezers, or spotting what's wrong. That's all it is, really. That's all of it."], ["Norb", "I'll do all three. I'll see how DEEP it goes."]])
+				await talk([["Gordon", "Welcome to Pudding Falls! Mind the lake."], ["Norb", "Who's this FOR?"], ["Gordon", "How do you mean?"], ["Norb", "Who are you REPORTING to?"], ["Gordon", "There's a newsletter."], ["Norb", "..."], ["Gordon", "We're one pair of hands short, if you'd like a turn. Levers, tweezers, or spotting what's wrong. That's all it is, really. That's all of it."], ["Norb", "I'll do all three. I'll see how DEEP it goes."]])
 				s.done("ry_in"),
 			"@Lionel": func() -> void:
 				if G.did("ry_j1") or not G.did("ry_in"):
@@ -446,7 +446,7 @@ func _steps() -> Array:
 				if G.did("ry_j3") or not G.did("ry_in"):
 					await hello(s, "Winnie")
 					return
-				await talk([["Winnie", "We take a photograph every week. Then on Thursday we walk round the real one, and see what's different."], ["Norb", "You walk round the TOWN? Writing things DOWN?"], ["Winnie", "Somebody paints a door, we paint a door. Would you check it for me, hon? My eyes are only good for hedges."]])
+				await talk([["Winnie", "We take a photograph every week. Then on Thursday we walk around the real one, and see what's different."], ["Norb", "You walk around the TOWN? Writing things DOWN?"], ["Winnie", "Somebody paints a door, we paint a door. Would you check it for me, hon? My eyes are only good for hedges."]])
 				await g.play(LittleGames.play("changed"))
 				await talk([["Winnie", "You're good at this."], ["Norb", "I've been noticing things since I was NINE."], ["Winnie", "And you never missed one?"], ["Norb", "Not a SINGLE...", ], ["Norb", "...Winnie. Whose house is that?"]])
 				s.done("ry_j3")},
@@ -508,7 +508,7 @@ func _bench() -> void:
 
 func _pete() -> void:
 	if G.did("ry_done"): return
-	await talk([["Norb", "It was YOU. You did me."], ["Pete", "Mm."], ["Norb", "WHY? Who SENT you?"], ["Pete", "I drove the night bus. The 9. Twenty six years."], ["Pete", "There's nobody on it, after one. You just drive round in the dark. And everybody's asleep."], ["Pete", "And there was this one window."], ["Norb", "..."], ["Pete", "Every night. I'd come round the corner of Spoon Lane, and I'd think, please be on. And it was always on."], ["Pete", "So I wasn't the only one up."], ["Norb", "I thought that bus was following me."], ["Pete", "It sort of was."], [null, "tick"], ["Norb", "I used to look up, when it went by. I used to think, there he goes. I never knew there was a HE."], ["Pete", "I'm retired now. So I leave yours on for me."], ["Norb", "..."], ["Pete", "Here. You've had a big day. Where do you want to go?"]])
+	await talk([["Norb", "It was YOU. You did me."], ["Pete", "Mm."], ["Norb", "WHY? Who SENT you?"], ["Pete", "I drove the night bus. The 9. Twenty six years."], ["Pete", "There's nobody on it, after one. You just drive around in the dark. And everybody's asleep."], ["Pete", "And there was this one window."], ["Norb", "..."], ["Pete", "Every night. I'd come around the corner of Spoon Lane, and I'd think, please be on. And it was always on."], ["Pete", "So I wasn't the only one up."], ["Norb", "I thought that bus was following me."], ["Pete", "It sort of was."], [null, "tick"], ["Norb", "I used to look up, when it went by. I used to think, there he goes. I never knew there was a HE."], ["Pete", "I'm retired now. So I leave yours on for me."], ["Norb", "..."], ["Pete", "Here. You've had a big day. Where do you want to go?"]])
 	var i := await ask(["Back in my window", "On the platform, with everybody", "In line, at the hat shop"]) if not g.robot else 1
 	i = clampi(i, 0, 2)
 	box()["where"] = i
@@ -516,7 +516,7 @@ func _pete() -> void:
 		[["Norb", "Back in the window. Somebody might be going BY."], ["Pete", "Mm."], ["Pete", "I'll do you a new bulb."]],
 		[["Norb", "On the platform. Next to that lady with the dog."], ["Pete", "She's nice. She's waiting for the 4:15."], ["Norb", "She'll be there a WHILE."], ["Pete", "That's why I put a bench."]],
 		[["Norb", "Is there a LINE, at the hat shop?"], ["Pete", "There can be."], [null, "tick"], ["Pete", "There. You're second."], ["Norb", "...Who's FIRST?"], ["Pete", "Me."]]][i])
-	await talk([["Norb", "Pete? You've not done a YOU. Not a proper one. I looked."], ["Pete", "Nobody sees the driver."], ["Norb", "Give me the TWEEZERS."]])
+	await talk([["Norb", "Pete? You haven't done a YOU. Not a proper one. I looked."], ["Pete", "Nobody sees the driver."], ["Norb", "Give me the TWEEZERS."]])
 	s.done("ry_done")
 
 

@@ -734,7 +734,7 @@ static func hobbies() -> Array:
 		if not Blade.box().get("got", false): l.append(["look", "", "The Blade", "not yet", "There's a long box out in the yard. I ordered it myself. I signed for it as \"A Warlord\"."])
 		else:
 			add.call("The Blade: lessons", Blade.done(), Blade.TAPES.size(), "The next tape's out there. The Way is long, and it's on VHS.")
-			if Blade.done() >= Blade.TAPES.size(): add.call("The Blade: rivals", Blade.beaten(), Blade.RIVALS.size(), "%s wants a go. At the TV in the yard." % Blade.RIVALS[mini(Blade.beaten(), Blade.RIVALS.size() - 1)][0], "I'll take on the whole street at once, if they ask NICELY.")
+			if Blade.done() >= Blade.TAPES.size(): add.call("The Blade: rivals", Blade.beaten(), Blade.RIVALS.size(), "%s wants a turn. At the TV in the yard." % Blade.RIVALS[mini(Blade.beaten(), Blade.RIVALS.size() - 1)][0], "I'll take on the whole street at once, if they ask NICELY.")
 	if Mint.ready():
 		var left: int = Mint.PACKS.size() - Mint.sub("packs").size()
 		add.call("Cards", Mint.found(), Mint.CARDS.size(), "%d pack%s still lying about. After that it's swaps, and beating people." % [left, "" if left == 1 else "s"] if left > 0 else "The packs are all found. The rest are in people's drawers. Talk to them about CARDS.")
@@ -790,7 +790,7 @@ class Plan extends Mini:
 			for q: Array in Lair.THINGS:
 				if not Lair.has(q[0]) and q[3] == -3: l.append(["cash", q[0], q[1], "$%d" % Lair.PRICES[q[0]], "It takes real money. They won't take a chart with STARS on it. I've asked."])
 			for q: Array in Lair.THINGS:
-				if not Lair.has(q[0]) and q[3] == -4: l.append(["none", q[0], q[1], "in the comic shop", "It's $%d, at The Longest Box. They won't POST it. I've asked." % NerdShop.PRICES[q[0]]])
+				if not Lair.has(q[0]) and q[3] == -4: l.append(["none", q[0], q[1], "in the comic shop", "It's $%d, at The Longest Box. They won't MAIL it. I've asked." % NerdShop.PRICES[q[0]]])
 			for q: Array in Lair.THINGS:
 				if not Lair.has(q[0]) and q[3] == -5: l.append(["none", q[0], q[1], "in a store in town", "It's $%d, at %s. I've stood NEAR it." % [Shops.PRICES[q[0]], Shops.info(Shops.SOLD_AT[q[0]]).name]])
 			for q: Array in Lair.THINGS:

@@ -14,7 +14,7 @@ const HEAT := [
 const HEAT_AFTER := [
 	[["Enid", "We've stopped arguing about the heat."], ["Norb", "How is it?"], ["Burt", "Quiet. We didn't care for it."], ["Enid", "So we've started on the curtains."]],
 	[["Burt", "They're OPEN."], ["Enid", "They're CLOSED."], ["Norb", "They're halfway."], ["Enid", "You see what I live with?"]],
-	[["Enid", "He made me a cup of tea."], ["Norb", "That's nice."], ["Enid", "It was COLD."], ["Burt", "It was ROOM TEMPERATURE."]]]
+	[["Enid", "He made me a cup of coffee."], ["Norb", "That's nice."], ["Enid", "It was COLD."], ["Burt", "It was ROOM TEMPERATURE."]]]
 
 ## Where they hang: [x, z, turn, how it's made, how far out it is in hours, what he says about it]
 const DIALS := [
@@ -417,7 +417,7 @@ static func _listen(s: Story) -> void:
 		await Workshop.say(s, [["Mr. Foley", "Three out of three. Nobody's fooled me like that since my mother."], ["Norb", "I've been listening for SIXTEEN YEARS."], ["Mr. Foley", "It shows. Here, eight dollars. Session rate."]])
 		Purse.earn(g, 8, "Session work.")
 	if from + 1 == 3:
-		await Workshop.say(s, [["Mr. Foley", "That's my whole career, that is. Nine noises, and you've heard them all."], ["Norb", "Is there a TENTH one?"], ["Mr. Foley", "..."], ["Mr. Foley", "There's one I never got. A house, with somebody in it. Not talking. Just in the next room. I've tried everything. Slippers. A newspaper. A kettle."], ["Norb", "..."], ["Norb", "I know that one. It comes through my CEILING."], ["Mr. Foley", "Does it? What's it like?"], ["Norb", "...It's a good one."]])
+		await Workshop.say(s, [["Mr. Foley", "That's my whole career, right there. Nine noises, and you've heard them all."], ["Norb", "Is there a TENTH one?"], ["Mr. Foley", "..."], ["Mr. Foley", "There's one I never got. A house, with somebody in it. Not talking. Just in the next room. I've tried everything. Slippers. A newspaper. A kettle."], ["Norb", "..."], ["Norb", "I know that one. It comes through my CEILING."], ["Mr. Foley", "Does it? What's it like?"], ["Norb", "...It's a good one."]])
 		HsHomes.done("noises")
 		G.nerve = minf(1.0, G.nerve + 0.3)
 		G.cred += 1
