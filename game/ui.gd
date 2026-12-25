@@ -448,9 +448,7 @@ func _heat(text: String) -> float:
 	return clampf(hot + text.count("!") * 0.3 - (0.5 if text.begins_with("...") else 0.0), 0.0, 1.0)
 
 
-## Hats that need his whole head, not just the top of it.
-const NO_ROOM := ["fishbowl", "cow"]
-## And the ones that would slide down over his face, if nobody held them up.
+## Hats that would slide down over his face, if nobody held them up.
 const LIFT := {"petder": 0.04, "raccoonhat": 0.05, "colander": 0.045, "sp_nose": 0.05}
 
 
@@ -513,7 +511,7 @@ func _hat_shot() -> void:
 
 func _over_hat(who: String) -> void:
 	var hat: String = wearing().get("hat", "") if who == "Norb" else ""
-	_hat_on.visible = painted.visible and hat != "" and hat != Cast.NORB.hat
+	_hat_on.visible = painted.visible and hat != "" and Art.norb(wearing()).ends_with("-bare")
 	if not _hat_on.visible:
 		return
 	var n := _hat_view.get_node("Hat")
@@ -533,14 +531,13 @@ static func wearing() -> Dictionary:
 	return g.norb.look if g and is_instance_valid(g.norb) and g.norb.who == G.hero and g.place and g.place.key == G.place else Game.norb_look()
 
 
-## Only while they're dressed as they were when it was painted. Anything else, and it's the face they've got on.
+## Everybody has one, whatever they've got on.
 func _painting(who: String, here: Person) -> Texture2D:
-	if G.place in ["quest", "dream", "noir"] or G.special == "claus" or who == "Norb" and G.hero != "Norb":
-		return null
-	if who == "Norb": # in any other hat, it's him without one, and the hat goes on top
-		var l := wearing()
-		return null if l.get("hat", "") in NO_ROOM else Art.face(who, l)
-	return Art.face(who, here.look if here else Cast.look(who))
+	if who == "Norb":
+		if G.place == "quest": return Art.face("The Stranger", {})
+		return Art.face(who, wearing() if G.hero == "Norb" else Cast.NORB)
+	if who == "Zib" and not G.did("z_suited") and G.hero == "Zib": return Art.face("Zib, as he comes", {})
+	return Art.face(who, here.look if here else {})
 
 
 const PACE := [30.0, 46.0, 80.0, 100000.0] # letters a second, by Settings.reading

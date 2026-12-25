@@ -126,7 +126,7 @@ func _light() -> void:
 const SAYS := {
 	"Mom": [["loaf", [["Mom", "Don't fill up on cake, hon. There's meatloaf for a hundred."], ["Norb", "There's thirty four of us."], ["Mom", "You'll take some home, then."]]],
 		["asleep", [["Mom", "You wrapped half of those presents yourself, hon. In your SLEEP."], ["Norb", "Which half?"], ["Mom", "The neat half."]]],
-		["", [["Mom", "You were nine pounds, and two weeks late. You wouldn't come out then, either."], ["Norb", "I was gathering EVIDENCE."]]]],
+		["", [["Mom", "You were three weeks early, hon. And then you changed your mind. You wouldn't come out then, either."], ["Norb", "I was gathering EVIDENCE."]]]],
 	"Wanda": [["", [["Wanda", "That's the seventh cake, sugar. We ate the other six in the parking lot."], ["Norb", "Were they good?"], ["Wanda", "They were a little quiet."]]],
 		["reserved", [["Wanda", "I set a place for Mr. Pottle, sugar. Force of habit."], ["Norb", "Did he come?"], ["Wanda", "No. But somebody's had his cake."]]],
 		["", [["Wanda", "Don't you go turning it around, now. It's only iced on the front."]]]],
