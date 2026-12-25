@@ -5,6 +5,8 @@ extends RefCounted
 ## Whatever you're adding to the game, add a few of these. Under 90 letters each. True ones told badly are the best.
 
 const FACTS := [
+	"A chapter always ends just when it's getting good. That's not writing. That's CROWD CONTROL.",
+	"There are more doorbells than doors. I worked it out. Somebody's got SPARES.",
 	"You can't lose your place in a book. The book knows where it is. It's YOU that's lost.",
 	"They measure a horse in hands. Nobody's ever asked the horse what it measures US in.",
 	"A parade is only a line of people who've all agreed on a DIRECTION. That's how it starts.",

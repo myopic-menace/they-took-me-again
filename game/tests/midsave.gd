@@ -124,6 +124,7 @@ func _ready() -> void:
 		G.hour = 8.0
 	check(TownDays.day() == d + 3, "three nights slept at home are three days in town")
 	check(TownDays.day() == d + 3, "and only once")
+	await chapters()
 	await about_town()
 	print("MIDSAVE PASSED" if bad == 0 else "MIDSAVE FAILED: %d" % bad)
 	Game.leave(1 if bad else 0)
@@ -195,3 +196,41 @@ func about_town() -> void:
 		check(order[0].SIDE.id == f, "%s has the first word at a door when he's following it" % f)
 	G.follow = ""
 	check(Sides.at_doors()[0].SIDE.id == "sd_hydrants", "and otherwise it's whoever wants that door")
+
+
+## Quitting while a chapter opens: what comes with a new one is still to come when he carries on, and only once.
+func chapters() -> void:
+	g.title()
+	G.wipe()
+	g.story.jump("pants")
+	G.step_id = g.story.steps[G.step].id
+	Pace.box()["paid"] = g.story.chapter() - 1 # the chapter before this one
+	G.points = 10
+	G.save(true)
+	for n in 3: # once and shut in the middle, then to the end, and then again
+		g._continue()
+		if n == 0:
+			while not g.playing or g.busy == 0: await get_tree().process_frame
+			await secs(1.0)
+			check(g.story._busy_enter and int(G.saved().points) == 10, "a chapter's opening")
+			g.title()
+			await secs(0.5)
+			continue
+		pressing = true
+		while not g.playing or g.story._busy_enter or g.busy > 0: await get_tree().process_frame
+		pressing = false
+		await secs(1.0)
+		check(G.points == 12 and int(G.saved().points) == 12, "it's 2 points, %s" % ["though he quit in the middle", "and only once"][n - 1])
+		g.title()
+		await secs(0.5)
+	# a save from before it was kept has had them
+	G.restore()
+	Pace.box().erase("paid")
+	G.save(true)
+	g._continue()
+	pressing = true
+	while not g.playing or g.story._busy_enter or g.busy > 0: await get_tree().process_frame
+	pressing = false
+	check(G.points == 12, "an older save isn't paid again")
+	g.title()
+	await secs(0.5)

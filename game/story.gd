@@ -226,8 +226,9 @@ func _enter(fresh := false) -> void:
 	if s.id == "wake":
 		Pace.box()["new"] = true
 		if G.special == "" and not G.extra.has("newtown"): NewTown.begin()
-	var had := G.chapter
 	G.chapter = chapter()
+	if not Pace.box().has("paid"): Pace.box()["paid"] = G.chapter # a new game, or a save from before this was kept
+	var turned: bool = G.chapter > int(Pace.box().paid) # kept in the save, or quitting while it opens would lose what comes with it
 	G.step_id = now.id
 	G.save(true)
 	if g.robot:
@@ -259,11 +260,14 @@ func _enter(fresh := false) -> void:
 		g.ui.fade(0.0, 0.5)
 	g.ui.goal(s.get("goal", ""), s.get("sub", ""))
 	_busy_enter = false
-	if G.chapter > had and had > 0: Standing.chapter()
+	if turned:
+		Pace.box()["paid"] = G.chapter
+		Standing.chapter()
+		G.save()
 	if away != "" and Clues.away() != away: _got(away) # back from a mission, and now he knows
-	Pace.look_round(self, G.chapter > had and had > 0)
+	Pace.look_round(self, turned)
 	if _enough() and not s.has("no_cases"): await _to_the_board() # a save that was there already
-	if G.chapter > had and had > 0 and G.did("files"):
+	if turned and G.did("files"):
 		for q: Dictionary in OnAir.SHOWS:
 			if int(q.from) == G.chapter and not q.has("place"):
 				Pace.later("The Basement Hour", "A new show's ready: \"%s\". Use the radio rig, any time." % q.title, Color("ff8a7a"))
