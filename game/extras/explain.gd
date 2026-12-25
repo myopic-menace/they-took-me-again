@@ -409,6 +409,11 @@ const EXPLAINS := {
 
 static var _rest: Array = [] # the rest of what he was saying
 static var _wait := 0.0
+static var _kept := -9 # the last frame that a scene had him talking to somebody (Story._keep_on). Then he only says what's in _rest
+
+
+static func kept() -> void: _kept = Engine.get_process_frames()
+static func _keeping() -> bool: return Engine.get_process_frames() - _kept < 3
 static var _all := {}
 static var _round := {} # what he's said since he last ran out
 
@@ -477,7 +482,8 @@ static func pick(g: Game, to: Person) -> Variant:
 ## While he's holding the button. `first` is the moment he presses it.
 static func go(g: Game, to: Person, dt: float, first: bool) -> void:
 	_wait -= dt
-	if not first and _wait > 0.0: return
+	if _wait > 0.0 and (not first or _keeping()): return # in short goes, it all adds up
+	if _rest.is_empty() and _keeping(): return
 	var line: String
 	if not _rest.is_empty(): line = _rest.pop_front()
 	else:

@@ -583,6 +583,10 @@ func line_done() -> bool:
 
 ## `first` is the one that's picked out to begin with.
 func ask(options: Array, first := 0) -> void:
+	if not talk.visible and Engine.get_process_frames() - _hushed > 3: # it's not an answer to anybody, so nobody's last words are over it
+		_set_face(G.hero)
+		talk_name.text = ""
+		talk_text.text = ""
 	_asking = true
 	_asked_at = Time.get_ticks_msec()
 	_options = options
@@ -666,7 +670,11 @@ func note(lines: Array, ringed := -1) -> void:
 	notes.reset_size()
 
 
+var _hushed := -9 # the frame the box was last put away in
+
+
 func hush() -> void:
+	if talk.visible: _hushed = Engine.get_process_frames()
 	talk.visible = false
 	notes.visible = false
 	_asking = false

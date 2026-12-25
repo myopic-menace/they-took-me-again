@@ -152,9 +152,10 @@ func _steps() -> Array:
 		"cast": func() -> void:
 			if G.place != "basement": return
 			for n: String in g.place.folk.keys(): g.place.drop(n)
-			for q: Array in [["Mom", 9.0, 6.8, 250], ["Zib", 7.2, 3.4, 200], ["Sheriff Buckley", 10.4, 5.0, 250], [AGENT, 8.8, 4.6, 230], ["Regular Steve", 10.6, 7.6, 230]]: _put(q[0], q[1], q[2], q[3]),
+			for q: Array in [["Mom", 7.5, 6.5, 230], ["Zib", 7.5, 4.0, 270], ["Sheriff Buckley", 4.6, 3.5, 30], [AGENT, 6.2, 3.1, 340], ["Regular Steve", 3.3, 4.9, 90]]: _put(q[0], q[1], q[2], q[3]),
 		"run": func() -> void:
 			g.lock()
+			g.cam(Vector3(5.9, 0, 5.7), 7.5) # all of them, in a ring
 			g.ui.fade(0.0, 0.9)
 			await g.wait(1.0)
 			await say("Norb", "Everything I've ever told anybody has to be NOT TRUE. By nine o'clock tomorrow.")
@@ -167,6 +168,7 @@ func _steps() -> Array:
 			await say("Zib", "I've never been in a cover-up. Is there a uniform? Can it have a SASH?")
 			await say("Norb", "First thing. When he opens that door, he's got to see SOMETHING. What's behind Lane Thirteen?")
 			g.hush()
+			g.cam_back()
 			g.loose(),
 		"on": {
 			"@Mom": func() -> void: await talk([["Mom", "There's egg, and there's ham. The ones with no crusts are for the government."]]),
@@ -469,7 +471,8 @@ func _dull() -> void:
 	g.hush()
 	Sound.play("door")
 	var z := _put("Zib", 78.4, 60.6, 180)
-	await g.walk(z, Vector3(77.6, 0, 58.4), 1.6)
+	await g.walk(z, Vector3(78.2, 0, 54.5), 1.9) # right through the middle of them, to where the something was supposed to be
+	z.turn(deg_to_rad(0), true)
 	await say("Zib", "Um. Mr. Verity?")
 	await say("Norb", "Zib. NO.")
 	g.face(g.place.folk[REX], z)
