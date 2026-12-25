@@ -753,10 +753,32 @@ func tick(dt: float, at: Vector3) -> void:
 		p.visible = seen(p.position) or p.has_meta("always")
 
 
+## What stands right in front of the one he's in comes down as well, or it'd hide a corner of the room.
+func _fold(id: String, down: bool) -> void:
+	var r: Rect2i = houses[id].rect
+	for k: String in houses:
+		var q: Rect2i = houses[k].rect
+		var east: bool = q.position.x - r.end.x in range(-1, 5) and q.position.y < r.end.y and q.end.y > r.position.y
+		var south: bool = q.position.y - r.end.y in range(-1, 4) and q.position.x < r.end.x and q.end.x > r.position.x
+		if k == id or not east and not south: continue
+		var h: Dictionary = houses[k]
+		for o: Array in _outdoors:
+			if o[1] == k: (o[0] as Node3D).visible = not down
+		for n: Variant in [h.roof, h.get("shell")]:
+			if n is GeometryInstance3D: (n as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY if down else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+		for n: Variant in h.get("lamps", []): (n as Node3D).position.y = -50.0 if down else 0.0
+		for l: Dictionary in h.lines:
+			l.full.visible = not down
+			l.low.visible = down
+		for dd in doors:
+			if dd.house == k: (dd.leaf as Node3D).scale.y = 0.16 if down else 1.0
+
+
 func _open_house(id: String, open: bool) -> void:
 	if not houses.has(id):
 		return
 	var h: Dictionary = houses[id]
+	if sky: _fold(id, open)
 	for q: Array in _outdoors:
 		if q[1] == id:
 			(q[0] as Node3D).visible = not open

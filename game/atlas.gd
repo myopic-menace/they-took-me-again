@@ -245,6 +245,8 @@ func _here() -> void:
 			var o := spot(a.x, a.z)
 			var long := 110.0
 			taken.append(Rect2(o + Vector2(-17 if o.x + long < sheet.size.x else 17 - long, -17), Vector2(long, 42)))
+	taken.append(Rect2(0, sheet.size.y - 46, 190, 46)) # and these have the bottom corners
+	taken.append(Rect2(sheet.size.x - 330, sheet.size.y - 40, 330, 40))
 	_compass(ink)
 	for n: Array in notes(place.key) if not all else Streets.parts():
 		var s: String = n[2]
@@ -342,7 +344,7 @@ func _open_at(paper: Rect2, me: Vector3) -> void:
 	opened = true
 	var a: Variant = Game.me.story.target(_aim())
 	if a == null or Otherwise.lost(Game.me): return
-	var room := paper.grow(-60)
+	var room := paper.grow(-60).grow_individual(0, 0, 0, -20)
 	var to := spot(a.x, a.z)
 	var here := spot(me.x, me.z)
 	var by := to.clamp(room.position, room.end) - to

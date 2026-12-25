@@ -22,7 +22,7 @@ const LOOKS := {
 const FACTS := [
 	"A maple's leaves are always red. It's the GREEN that goes away. They've been hiding it all year.",
 	"The first password was \"halt\". The answer was a spear.",
-	"A house has about sixty doors in it, if you include the cupboards. I've only got a KEY for one.",
+	"A house has about sixty doors in it, if you include the cabinets. I've only got a KEY for one.",
 	["@Craig From School", "They say school's the best days of your life, Craig. They say that while you're still IN it. It's a threat."],
 	["@Man With A Leash", "A dog can hear a potato chip through three walls. So he heard you. He CHOSE."],
 	["@Jogging Janice", "Nobody jogged before 1960. If you were running, people wanted to know from WHAT."],
@@ -88,12 +88,12 @@ const AFTER := {
 ## Behind the doors, by lot. They all know who he is.
 const HEARD := {
 	"u1": ["\"It's Norbert. From Maple Street.\" \"What does he want?\" \"He's just LOOKING at things.\"", "\"Don't stand at the curtain, Russ. He'll see the curtain.\"", "\"He's writing something down.\" \"Is it about us?\" \"...I HOPE so.\""],
-	"u3": ["\"I said I'd fix it, and I'm fixing it.\" *a long crash* \"I'm fixing two of them.\"", "\"Where does this bit go?\" \"Which bit?\" \"The bit it NEEDS.\""],
+	"u3": ["\"I said I'd fix it, and I'm fixing it.\" *a long crash* \"I'm fixing two of them.\"", "\"Where does this piece go?\" \"Which piece?\" \"The piece it NEEDS.\""],
 	"u4": ["\"And up, two, three. And down, two, three.\" \"I'm on the couch, Yvonne.\" \"I can TELL.\"", "\"Feel the burn!\" \"That's the oven.\""],
 	"u5": ["*thump* \"That's the paper.\" *thump* \"That's me throwing it BACK.\"", "\"Forty one, thirty eight. I'm WINNING.\""],
 	"u7": ["\"We're not in.\" \"Don't SAY it, Roy.\"", "\"If it's Norbert, tell him the lights in the sky were our barbecue.\"", "\"...It was a big barbecue.\""],
 	"u8": ["*a kazoo, played with great feeling*", "\"That's Beethoven.\" \"It's a kazoo, Elliott.\" \"He'd have WANTED one.\""],
-	"u9": ["\"Seven across. \"Man who won't leave basement\". Four letters.\"", "\"It's a hobby, he says. He's got four thousand of them, he says. In MY bath.\""],
+	"u9": ["\"Seven across. \"Man who won't leave basement\". Four letters.\"", "\"It's a hobby, he says. He's got four thousand of them, he says. In MY bathtub.\""],
 	"y1": ["\"Did you wind the clock?\" \"It's electric.\" \"Did you wind it ANYWAY?\"", "\"It's five o'clock somewhere.\" \"It's five o'clock HERE, Irving.\" \"...Then it's true.\""],
 	"y2": ["\"One lump or two?\" \"I'm the plumber.\"", "\"It's coming up through the sink again.\" \"What is?\" \"NEXT DOOR.\""],
 	"y4": ["\"How do I get down?\" \"How did you get UP?\" \"I was younger.\"", "\"I can see the bowling from here.\" \"Come down, Percy.\" \"Somebody got a SPARE.\""],
@@ -105,7 +105,7 @@ const HEARD := {
 	"w1": ["\"Butter, or syrup?\" \"That's where we USED to live.\"", "\"It's all squares, Diane. The whole street. I'm telling you. From ABOVE.\""],
 	"w2": ["*a vacuum cleaner* \"I SAID, HE'S AT THE DOOR.\" *it stops* \"WHO'S AT THE...\"", "\"HE CAN PROBABLY HEAR US.\" \"WHAT?\""],
 	"w3": ["\"Once upon a time there was a princess.\" \"Was she armed?\" \"...Once upon a time there was an ARMED princess.\"", "\"And they all lived.\" \"Happily?\" \"They all LIVED. Go to sleep.\""],
-	"w5": ["\"That's not a mouse, that's a slipper.\" \"It's MOVING.\" \"...It's a slipper with a mouse in.\"", "\"He's kind of cute.\" \"He's wearing it, Claudia. He's WEARING it.\""],
+	"w5": ["\"That's not a mouse, that's a slipper.\" \"It's MOVING.\" \"...It's a slipper with a mouse in it.\"", "\"He's kind of cute.\" \"He's wearing it, Claudia. He's WEARING it.\""],
 	"w7": ["\"There goes Janice.\" \"That's twelve.\" \"There goes Janice.\" \"That's thirteen.\"", "\"She waved!\" \"She waves every time.\" \"She waved DIFFERENT.\""],
 	"m2": ["\"It's not a drum kit. It's a table, with ambitions.\"", "*drums* \"...I liked it better as a table.\""],
 	"m3": ["\"He's out there again.\" \"Who?\" \"Craig. He's just standing on the LAWN.\"", "\"Let him, Mom. It's his only time.\""],

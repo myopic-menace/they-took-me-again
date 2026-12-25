@@ -332,6 +332,7 @@ static func where(p: Place, h: Array) -> String:
 	if id != "" and NewTown.number() == 0:
 		return id
 	var all: Array = p.things.keys().filter(func(k: String) -> bool: return k.begins_with("x_") and p.things[k].has("kind"))
+	all = all.filter(func(k: String) -> bool: return not p.pens.any(func(q: Dictionary) -> bool: return (q["in"] as Rect2).has_point(Vector2(p.things[k].at.x, p.things[k].at.z)))) # never in the cell
 	var good: Array = all.filter(func(k: String) -> bool: return p.things[k].kind in HATTY)
 	if good.is_empty(): good = all
 	if good.is_empty(): return ""

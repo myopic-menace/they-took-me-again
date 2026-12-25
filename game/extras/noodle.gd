@@ -42,7 +42,7 @@ const FACTS := [
 const HEARD := {
 	"n1": ["Anyway, I'll let you go! ...Not you. I'm on the phone. ...Anyway. ...Well, anyway.", "No, YOU hang up. No, YOU. ...Wallace, are you on the other phone?"],
 	"n2": ["Coming! ...I'm in the hall! ...It's a long hall!", "Nearly there! ...I've stopped for a sandwich!"],
-	"n3": ["It says to simmer! ...It doesn't say when to stop!", "Come back when the soup's done! ...No, I don't know what YEAR!"],
+	"n3": ["It says to simmer! ...It doesn't say when to stop!", "Come back when the chili's done! ...No, I don't know what YEAR!"],
 	"n5": ["That was the short song! Do you want the long one?", "There are nine more verses! You're going to want to sit down!"],
 	"n6": ["...And THEN the dragon said... Is that the door? ...No, sweetie, that wasn't the dragon.", "Dad, keep going. ...Dad, I'm thirty. ...KEEP GOING."],
 	"n7": ["One minute! I'm in the middle of a note!", "It's a trombone! It takes a while to get to the BOTTOM of it!"],
@@ -50,8 +50,8 @@ const HEARD := {
 	"n9": ["Do you want the short version? ...There isn't one! Goodnight!", "It's a long story! ...It's about a short man!"],
 	"n10": ["We're watching Ellis's slides! We've gotten to the parking lot!", "Help! ...I mean, hello! ...There are two more carousels!"],
 	"ne1": ["Who is it? ...And who's THAT? ...And who's behind HIM?", "Knock knock! ...No, you go. ...No, I insist."],
-	"ne3": ["We're only on the soup! ...It's a nine course breakfast!"],
-	"p1": ["I can't come to the door! I'm holding the shelf! ...I've been holding it since Tuesday!", "If I let go, it falls! If SHE lets go, it falls! ...Have you got the pizza?"],
+	"ne3": ["We're only on the toast! ...It's a nine course breakfast!"],
+	"p1": ["I can't come to the door! I'm holding the shelf! ...I've been holding it since Saturday!", "If I let go, it falls! If SHE lets go, it falls! ...Have you got the pizza?"],
 	"p2": ["Don't push it! It's leaning on it! ...What do you mean, what is? EVERYTHING is!", "Is it still up? ...Then don't KNOCK!"],
 	"p4": ["Don't knock! It's cards! It's forty floors of CARDS!", "...Thirty nine."],
 	"p5": ["They're both the hot one! ...Then what does the cold one do? ...That's the DOORBELL?", "I'm in the shower! ...It was a coat closet this morning!"],
@@ -68,7 +68,7 @@ const TALKS := {
 	"Herb": [
 		[["Norb", "That's a long dog."], ["Herb", "He's not all here yet."], ["Norb", "..."], ["Herb", "Give him a minute."]],
 		[["Norb", "What's he CALLED?"], ["Herb", "Lasagna."], ["Norb", "Because of the LAYERS?"], ["Herb", "Because he takes forty five minutes."]],
-		[["Herb", "He wagged his tail on Tuesday."], ["Norb", "What about?"], ["Herb", "Something that happened to him Monday."]],
+		[["Herb", "He wagged his tail on Thursday."], ["Norb", "What about?"], ["Herb", "Something that happened to him Wednesday."]],
 		[["Norb", "Does he do any tricks?"], ["Herb", "He sits."], ["Norb", "That's IT?"], ["Herb", "In stages. People bring chairs."]],
 		[["Herb", "We met ourselves at the corner this morning."], ["Norb", "What HAPPENED?"], ["Herb", "He growled. Then he wagged. Then he was very embarrassed."]],
 		[["Herb", "The front of him says hello. The back'll be along."]],
@@ -155,7 +155,7 @@ const SAYS := {
 	"nk_snail": ["It's a snail. He's got a very small carton. He's nine feet from the last sign. He's MAKING it.", "I didn't pick him up. You don't do that to a man on his way HOME."],
 	"nk_bill": ["\"GRAND OPENING. SATURDAY.\" It doesn't say of WHAT. It doesn't say WHICH Saturday. The balloon's been up since 1991.", "That's the BACK of it. Nobody on this street knows what's on the front. They've got THEORIES. The trees know. The trees aren't TALKING."],
 	"nk_bill2": ["\"GRAND OPENING. SATURDAY.\" It still doesn't say of what. But look at that FACE. I'd go.", "He's looking at me. I went left. He looked left. It's the wind. It's a very FRIENDLY wind."],
-	"nk_stand": ["There's a shelf, with a ring on it where a jar was. \"THE JAR. STUCK SINCE 1991. HAD YOUR TURN? PASS IT ON.\" Then there's a list. The last one says \"THE YARD WITH THE BIRDS\".", "Eleven names, all crossed out. One of them's just a drawing of a HAND. With a bandage on it."],
+	"nk_stand": ["There's a shelf, with a ring on it where a jar was. \"THE JAR. STUCK SINCE 1991. HAD YOUR TURN? PASS IT ON.\" There's a list. It ends with \"THE YARD WITH THE BIRDS\".", "Nineteen names, all crossed out. One of them's just a drawing of a HAND. With a bandage on it."],
 	"nk_birds": ["Five flamingos. One's upside down. He's looking for something. There's a card on his foot. \"WE TRIED THE JAR. WE TRIED IT AS A FAMILY. GAVE IT TO THE TWO WITH THE COUCH.\"", "They're plastic. They're all looking the same way. Except for HIM. Every group's got one, and it's always the interesting one."],
 	"nk_paint": ["Somebody's painted a deck. He started at the edges. There's a stool in the middle, and a set of footprints that goes up to it and STOPS.", "There's a note, on a string. \"SEND LUNCH.\" It's dry now. It's been dry for YEARS. Nobody's had the heart to tell him."],
 	"nk_mower": ["It's a lawn mower, on a rope, on a post. It's gone around, and around, and around. That's the neatest circle in the COUNTY.", "They'll say it was a saucer. I'll say it was a saucer. But it was a man called Pete, and he went in to answer the PHONE."],
@@ -198,7 +198,7 @@ static func left() -> Array:
 static func street(p: Place) -> void:
 	if Streets.out(N): _noodle(p)
 	if Streets.out(P): _pickle(p)
-	_clear_out(p)
+	clear_out(p, Rect2(-66, edge("n"), 190, edge("p") + 18.0 - edge("n")))
 
 
 ## Something's going here, so whatever was growing here can't be, and nor can the trees he'd be looking at it through.
@@ -216,9 +216,9 @@ static func _unblock(p: Place, n: Node3D) -> void:
 
 
 ## All of it in one go, since there's a whole town to look through.
-static func _clear_out(p: Place) -> void:
+static func clear_out(p: Place, where: Rect2) -> void:
 	for n: Node3D in p._still.get_children():
-		if n.position.z < edge("n") or n.position.z > edge("p") + 18.0 or absf(n.position.x - 30.0) > 95.0: continue
+		if not where.has_point(Vector2(n.position.x, n.position.z)): continue
 		var kind := str(n.get_meta("kind", ""))
 		if kind not in ["tree", "pine", "bush", "bench"]: continue
 		var tall := kind in ["tree", "pine"]
@@ -252,7 +252,7 @@ static func _noodle(p: Place) -> void:
 	_lay(p, "nk_hop", 71.0, z + 4.9, 20.0, {}, {"free": true})
 	p.put("nk_mark", 62.0, z + 5.0, 0, {}, _look("nk_hop", "Hopscotch", {"free": true, "reach": 1.1}))
 	p.put("nk_mark", 80.0, z + 5.0, 0, {}, _look("nk_hop2", "The end of the hopscotch", {"free": true, "reach": 1.1}))
-	_lay(p, "nk_house", 75.0, z + 9.4, 5.2, {}, _look("nk_house", "A long doghouse", {"reach": 2.0}))
+	_lay(p, "nk_house", 77.0, z + 7.4, 5.2, {}, _look("nk_house", "A long doghouse", {"reach": 2.0}))
 	for i in 16: _lay(p, "picket", 84.5 + i, z + 9.0, 1.0)
 	p.put("nk_scarf", 92.0, z + 9.0, 0, {}, {"free": true})
 	p.put("nk_mark", 91.0, z + 8.6, 0, {}, _look("nk_scarf", "A scarf", {"free": true, "reach": 1.6}))
@@ -269,14 +269,14 @@ static func _pickle(p: Place) -> void:
 	p.put("bench", at.x + 11.2, at.y + 7.6, 0)
 	p.put("nk_stand", at.x + 4.0, at.y + 8.0, 0, {}, _look("nk_stand", "An empty shelf"))
 	_lay(p, "nk_birds", 14.0, z + 8.6, 4.4, {}, _look("nk_birds", "Flamingos", {"reach": 2.1}))
-	_lay(p, "nk_paint", 28.0, z + 9.0, 4.2, {}, _look("nk_paint", "A painted deck", {"reach": 2.5, "free": true}), 0, 3.0)
+	_lay(p, "nk_paint", -2.0, z + 8.9, 4.2, {}, _look("nk_paint", "A painted deck", {"reach": 2.5, "free": true}), 0, 3.0)
 	_lay(p, "couch", 73.1, z + 7.6, 5.0, {"c": "8a5a7a"}, {"id": "nk_couch", "name": "The couch", "look": "It's a nice couch. It's got a very good view of two houses it isn't in.", "reach": 1.2})
-	_lay(p, "nk_mower", 87.0, z + 9.2, 5.4, {}, _look("nk_mower", "A lawn mower", {"reach": 2.5, "free": true}), 0, 3.4)
+	_lay(p, "nk_mower", 66.0, z + 9.0, 5.4, {}, _look("nk_mower", "A lawn mower", {"reach": 2.5, "free": true}), 0, 3.4)
 	_room(99.8, z + 7.6, 6.0)
 	p.put("lawnchair", 99.0, z + 7.7, 180, {}, {"free": true})
 	_lay(p, "nk_half", 115.0, z + 8.6, 1.4, {}, {"id": "nk_half", "name": "Something small, by a stump", "look": "It's a front door. It's as big as a playing CARD.", "reach": 1.2}, 40)
-	_lay(p, "nk_gate", -20.0, z + 8.2, 2.4, {}, _look("nk_gate", "A gate", {"reach": 1.7}))
-	_lay(p, "nk_saw", -42.0, z + 8.6, 4.4, {}, _look("nk_saw", "A seesaw", {"reach": 2.2}))
+	_lay(p, "nk_gate", -20.0, z + 8.2, 2.4, {}, _look("nk_gate", "A gate", {"reach": 1.7}), 0, 2.6)
+	_lay(p, "nk_saw", -9.6, z + 8.6, 4.4, {}, _look("nk_saw", "A seesaw", {"reach": 2.2}))
 
 
 # ================================================================ what changes, and who's about
@@ -640,7 +640,7 @@ static func _welp(g: Game) -> void:
 		await g.talk([["Stan", "Well. If you insist."], ["Wilma", "I'll put some coffee on."], ["Norb", "I've made it WORSE."]])
 		return
 	if i == 2:
-		await g.talk([["Stan", "It's half past."], ["Norb", "Half past WHAT?"], ["Stan", "Oh, all of it."]])
+		await g.talk([["Stan", "It's a quarter till."], ["Norb", "A quarter till WHAT?"], ["Stan", "Oh, all of it."]])
 		return
 	await _said_it(g)
 
@@ -791,6 +791,8 @@ static func robot(g: Game) -> void:
 		if id.right(1) != "2" and p.things.has(id) and p.path(g.norb.position, p.things[id].at).is_empty(): bad.call("can't walk to %s" % id)
 	if not crew.is_empty(): bad.call("they're out, and he's across town")
 	_all_out(g)
+	for q: Array in p.get_meta("lf_bays", []):
+		if absf(q[1] - edge("n") - 5.0) < 1.0 and q[0] > -66.0 and q[0] < 120.0 or absf(q[1] - edge("p") - 5.0) < 1.0 and q[0] > -24.0 and q[0] < 120.0: bad.call("there's a parking space at %s" % [q])
 	# there and back again, and nobody walks through anything
 	for who: String in WALKERS:
 		if not crew.has(who): bad.call("%s isn't out" % who); continue
