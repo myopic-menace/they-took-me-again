@@ -27,7 +27,7 @@ const WALKERS := {"Herb": ["n", 7.0, 114.0, -0.55, 0.8, false], "Cora": ["n", 60
 const SWING := 0.2
 ## And standing about: the street, x, how far from the road's edge, which way he's facing by day, how he stands, how he stands at night.
 const STANDERS := {"Wilma": ["n", 24.6, 6.6, 245, "stand", "stand"], "Stan": ["n", 23.2, 6.3, 65, "stand", "stand"], "Connie": ["p", 99.0, 7.6, 180, "sit", "sit"], "Gene": ["p", 71.6, 7.4, 90, "hold", "sit"], "Arlene": ["p", 74.6, 7.4, 270, "hold", "sit"]}
-const MEDALS := {"nk_noodle": ["An Inch", "The whole street was dark for thirty years. For an INCH. Check your PLUGS, people.", "Find out why the big noodle's dark."],
+const MEDALS := {"nk_noodle": ["An Inch", "The whole street was dark for twenty seven years. For an INCH. Check your PLUGS, people.", "Find out why the big noodle's dark."],
 	"nk_jar": ["Righty Loosey", "I don't open jars. I UNDERSTAND them.", "Get the better of a jar on Pickle Street."]}
 const FACTS := [
 	"The longest noodle ever made was nearly two miles. Nobody's found the END. They've found a very full MAN.",
@@ -632,12 +632,12 @@ static func _bow(g: Game, n: int) -> void:
 
 
 static func _wheel(g: Game, n: int) -> void:
-	if num("un2"): g.bark(["It rolled a foot. It's the furthest he's got since EASTER.", "He's nearly at the next house. Give it a YEAR."][n % 2])
+	if num("un2"): g.bark(["It rolled a foot. It's the furthest he's gotten since EASTER.", "He's nearly at the next house. Give it a YEAR."][n % 2])
 	else: g.bark(["The car's parked on the cord. It's on it by a FOOT. He's saying goodbye. So he'll be moving any minute. ...I'll go and ask.", "They're still going. Somebody's got to END this. Somebody's got to say the WORD."][mini(n, 1)])
 
 
 static func _welp(g: Game) -> void:
-	await g.talk([["Stan", "Well, I'd better let you get on."], ["Wilma", "No, no. I'd better let YOU get on."]])
+	await g.talk([["Stan", "Well, I'd better let you go."], ["Wilma", "No, no. I'd better let YOU go."]])
 	g.lock()
 	var i := await g.ask(["Slap your knees, and say \"WELP\"", "\"Do you HAVE to go?\"", "\"Is that the TIME?\""])
 	g.hush()
@@ -751,7 +751,7 @@ static func _half(g: Game, n: int) -> void:
 	if num("gave"):
 		if num("tip") == 0:
 			put("tip", 1)
-			await g.talk([["Norb", "The parcel's gone in. I don't know HOW. The door's the size of a playing card."], ["Norb", "They've left something on the mat. It's folded up very SMALL."]])
+			await g.talk([["Norb", "The box has gone in. I don't know HOW. The door's the size of a playing card."], ["Norb", "They've left something on the mat. It's folded up very SMALL."]])
 			Purse.earn(g, 15, "\"FOR THE MAN WHO LOOKED DOWN.\" He needed his glasses to read it.")
 			G.save()
 			return
