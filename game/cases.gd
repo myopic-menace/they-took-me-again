@@ -250,14 +250,14 @@ const TOWN := [
 
 	{"id": "highscore", "from": 4, "title": "M.O.M.", "lead": "Every machine at the arcade's got the same high score. Three letters. M, O, M. It's an acronym. It's ALWAYS an acronym.",
 		"stops": [
-			{"at": "cab0", "place": "mall", "hint": "Quarter Life, the arcade at Pudding Plaza. Play Gnome Invaders.", "talk": [["Norb", "Nine million, nine hundred and ninety nine thousand. That's not POSSIBLE. Stand back. I'm a professional."]], "mini": "invaders", "then": [["Norb", "I've played this for twenty years. And I'm not even in the top TEN. The top ten's all M.O.M."]]},
+			{"at": "cab0", "place": "mall", "hint": "Quarter Life, the arcade at Pudding Plaza. Play Gnome Invaders.", "talk": [["Norb", "Nine million, nine hundred and ninety nine thousand. That's not POSSIBLE. Stand back. I'm a professional."]], "mini": "invaders", "then": [["Norb", "I've played this for twenty years. And I'm not even in the top TEN. The top ten's all M.O.M. And then there's one D.A.D. FOUR HUNDRED points."]]},
 			{"at": "prizes", "place": "mall", "hint": "Check the ticket book on the prize counter.", "talk": [["Norb", "\"M.O.M. Four million tickets. SAVING UP.\""], ["Norb", "Ministry Of Machines. Masters Of Mankind. MOLES. Of. MARS."], ["Norb", "And they come in every Monday. With a casserole."]]},
 			{"at": "glampic", "place": "mall", "hint": "Somebody must have a photo of the champion. Try Glamour Zone, next door.", "talk": [["Norb", "Mother. 1989. And on her jacket, in rhinestones..."], ["Norb", "\"GNOME INVADERS. COUNTY CHAMPION.\""], ["Norb", "No."], ["Norb", "NO."]]}],
 		"at": "@Mom", "hint": "Ask Mom what M.O.M. stands for.", "talk": [["Norb", "Mother. What does M, O, M stand for?"], ["Mom", "...It's just me, hon."]],
 		"q": ["Ministry Of MACHINES?", "You CHEATED", "You're the greatest player who ever lived"], "right": 2,
 		"wrong": ["That sounds tiring, sweetie.", "On GNOMES? What would your grandmother say?", ""],
 		"after": [["Mom", "Oh, it's only something to do with my hands."], ["Norb", "NINE MILLION, Mother."], ["Mom", "You get into a rhythm. It's like shelling peas."], ["Norb", "You told me video games would ROT my BRAIN."], ["Mom", "Well, you weren't very good at them, honey. I didn't want you to get hurt."]],
-		"truth": "Mom's the greatest Gnome Invaders player in the county. Possibly in the world.", "end": "There's one other set of initials, right at the bottom. \"D.A.D. 400 POINTS.\" The machine keeps asking if she wants to clear it."},
+		"truth": "Mom's the greatest Gnome Invaders player in the county. Possibly in the world.", "end": "She's cashed in the lot. Four million tickets. \"ONE MIRROR BALL. THIRTY FOUR PARTY HORNS. N.P.\""},
 
 	{"id": "solder", "from": 4, "title": "Where Dad Went", "lead": "Dad went out for solder in 1994. \"Back in five.\" I've searched the sky ever since. Should've checked the RECEIPTS.",
 		"stops": [
@@ -449,7 +449,7 @@ const TOWN := [
 		"q": ["\"You're under ARREST.\"", "\"Will it still roll?\"", "\"It was the CHAIR.\""], "right": 1,
 		"wrong": ["You can't arrest me, Norbert. I'd have to do the paperwork.", "", "He couldn't have. He's got no HANDS."],
 		"after": [["Sheriff Buckley", "I expect so. Give it a try."], [null, "roll"], ["Norb", "Twenty."], ["Sheriff Buckley", "You're a lucky man."], ["Norb", "It's not LUCK. I've had a look at it, in the daylight. I'd never looked before. They're ALL twenties."], ["Sheriff Buckley", "...All of them?"], ["Norb", "Every side. My dad gave me that die."], ["Sheriff Buckley", "..."], ["Norb", "I'm still going to use it."], ["Sheriff Buckley", "I would."]],
-		"truth": "I rolled a one. In front of everybody. And four people who can't agree what DAY it is looked at it, and said it was a twenty. That's a conspiracy. That's the biggest one I've ever been in the middle of. I'm not going to look into it.", "end": "There's a photo of the big roll. You can see the die. You can see a ONE. And you can see a very large thumb, trying to get in the way. It's got a badge on."},
+		"truth": "I rolled a one. In front of everybody. And four people who can't agree what DAY it is looked at it, and said it was a twenty. That's a conspiracy. That's the biggest one I've ever been in the middle of. I'm not going to look into it.", "end": "There was a tag in the box, on a bit of ribbon. \"ONE KEYRING, DRILLED AND POLISHED. FOR N.P.\" So now N.P.'s got KEYS."},
 
 	{"id": "fedorajob", "from": 2, "gift": "ladyfedora", "title": "The Fedora Job", "lead": "The very first fedora in the world is in the county museum. It's been in a CRATE for forty years. And nobody's allowed to read the label. What are they HIDING?",
 		"stops": [
@@ -650,7 +650,7 @@ const TOWN := [
 		"q": ["You FAKED the footprints", "You ran out to wave", "You were chasing a duck"], "right": 1,
 		"wrong": ["I dust them once a week. It's in the job. But I didn't fake them.", "", "...There WAS a duck. That's another story."],
 		"after": [["Kevin", "I heard the engine. I had soap in my eyes. I ran out in my slippers."], ["Kevin", "They were already up there. You could see them waving. So I waved."], ["Norb", "They thought you were saying GOODBYE."], ["Kevin", "I was saying \"OI\"."], ["Norb", "..."], ["Kevin", "It's all right. The job came with a pension. Forty more years and it's mine."]],
-		"truth": "The landing was real. So were the slippers. Kevin wasn't saying goodbye.", "end": "Kevin's got a box under the counter. \"THINGS THEY LEFT.\" One flag. One camera. One glove. He'll sell you the flag."},
+		"truth": "The landing was real. So were the slippers. Kevin wasn't saying goodbye.", "end": "There's a dial on the wall, by Kevin's register. DAY. NIGHT. PARTY. There's a sticky note on PARTY. \"CLOSE EARLY. N.P.\""},
 
 	{"id": "socks", "from": 7, "title": "Big Sock", "lead": "One sock from every pair, on every planet. That's not carelessness. That's an INDUSTRY.",
 		"stops": [
