@@ -38,15 +38,16 @@ static func at() -> int: return int(G.cases.get("holdthis", 0)) if G.hero == "No
 
 
 static func people(p: Place) -> void:
-	if p.key != "pudding" or at() < 0 or not Cases.is_open("holdthis") or p.things.has("ho_cone"): return
+	if p.key != "pudding" or at() < 0 or not Cases.is_open("holdthis") or p.folk.has(STEVE): return
 	put_out(p)
 
 
 static func put_out(p: Place) -> void:
-	p.put("ho_string", 82.0, 30.6, 0, {}, {"free": true})
-	p.put("ho_cone", 78.2, 36.5, 0, {}, {"id": "ho_cone", "name": "A cone", "look": "It's got a string on it. It's an OFFICIAL cone. It's got a sticker of a dinosaur.", "free": true, "reach": 1.9})
 	p.person("Regular Steve", 88.4, 24.0, 180, "arms", STEVE)
 	p.person("Some Kid", 88.2, 42.6, 180, "stand", KID)
+	if p.things.has("ho_cone"): return # the things stay where they are when people are put back
+	p.put("ho_string", 82.0, 30.6, 0, {}, {"free": true})
+	p.put("ho_cone", 78.2, 36.5, 0, {}, {"id": "ho_cone", "name": "A cone", "look": "It's got a string on it. It's an OFFICIAL cone. It's got a sticker of a dinosaur.", "free": true, "reach": 1.9})
 
 
 static var _wait := 0.0
@@ -57,7 +58,7 @@ static func tick(g: Game, dt: float) -> void:
 	_wait -= dt
 	if _wait > 0.0: return
 	_wait = 1.0
-	if g.place.key != "pudding" or g.busy > 0 or g.place.things.has("ho_cone") or at() < 0: return
+	if g.place.key != "pudding" or g.busy > 0 or g.place.folk.has(STEVE) or at() < 0: return
 	if G.follow == "holdthis" or g.norb.position.distance_to(Vector3(82.0, 0, 34.0)) > 17.0: people(g.place)
 
 

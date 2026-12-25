@@ -6,7 +6,7 @@ const NAMES := {"Orval": "d8b070", "The lake": "8ac0d0"}
 const LOOKS := {"Orval": {"skin": "e0b090", "hair": "8a5a3a", "hair_style": "short", "beard": "tache", "hat": "cap", "top": "b04a34", "pat": 16, "legs": "4a4436", "belly": 0.4, "tall": 1.08}}
 
 const CASES := [
-	{"id": "lakesays", "from": 4, "sticker": "question", "tell": 3, "title": "It Said It Back", "lead": "I said HELLO to the lake. The lake said HELLO. That's all RIGHT, a lake can do that. Then I told it my NAME.",
+	{"id": "lakesays", "from": 4, "sticker": "question", "tell": 2, "title": "It Said It Back", "lead": "I said HELLO to the lake. The lake said HELLO. That's all RIGHT, a lake can do that. Then I told it my NAME.",
 		"stops": [
 			{"at": "lakescope", "place": "lake", "hint": "Lake Disappointment. The Number 9 goes there. I'll stand by the pay binoculars, and I'll say something it can't get WRONG.", "got": "I said MARCO, and it said POLO. That's not a lake. That's SOMEBODY.",
 				"talk": [["Norb", "Fog. It's ALL fog. I can't see the other side."], ["Norb", "HELLO!"], ["The lake", "HELLO!"], ["Norb", "...That's normal. That's what an echo's FOR."], ["Norb", "I'M NORB!"], ["The lake", "I'M NOT!"], ["Norb", "..."], ["Norb", "THAT isn't normal."]],

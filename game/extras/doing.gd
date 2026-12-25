@@ -369,7 +369,7 @@ class Growl extends Turns.Desk:
 		else:
 			rest -= dt
 			if rest > 0.0: return
-			if tries == 0 or tries >= 3: # she's not going to hold it against him
+			if tries == 0 or tries >= 2: # she's not going to hold it against him
 				tries = 0
 				on += 1
 			if on >= o.says.size():
