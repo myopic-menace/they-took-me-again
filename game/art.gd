@@ -18,8 +18,14 @@ const FACES := {"Norb": "norb", "Mom": "mom", "Sheriff Buckley": "sheriff-buckle
 	"Hollis": "hollis", "Augie": "augie", "Posy": "posy", "Moe": "moe", "Nora": "nora", "Luis": "luis", "Thelma": "thelma", "Miss Delphine": "miss-delphine",
 	"Burt": "burt", "Enid": "enid", "Mortimer": "mortimer", "Ivy": "ivy", "Wendell": "wendell", "Mr. Foley": "mr-foley", "Arnie": "arnie", "Herb": "herb",
 	"Cora": "cora", "Wilma": "wilma", "Stan": "stan", "Lyman": "lyman", "Ned": "ned", "Connie": "connie", "Gene": "gene", "Arlene": "arlene",
-	"Welcome Basket Lady": "casserole-lady", "Census Man": "census-man", "Biscuit Street Emmett": "biscuit-street-dale", "Custard Street Pam": "custard-street-pam", "Man With A Deck Chair": "man-with-a-deck-chair", "Woman In Flippers": "woman-in-flippers", "Man On The Pier": "man-on-the-pier", "Tansy": "tansy",
-	"Percy Ludlow": "percy-ludlow", "Delmar Fitch": "delmar-fitch", "Rosalind Tibbs": "rosalind-tibbs", "Clement Abernathy": "clement-abernathy", "Harlan": "harlan"}
+	"Welcome Basket Lady": "welcome-basket-lady", "Census Man": "census-man", "Biscuit Street Emmett": "biscuit-street-dale", "Custard Street Pam": "custard-street-pam", "Man With A Deck Chair": "man-with-a-deck-chair", "Woman In Flippers": "woman-in-flippers", "Man On The Pier": "man-on-the-pier", "Tansy": "tansy",
+	"Percy Ludlow": "percy-ludlow", "Delmar Fitch": "delmar-fitch", "Rosalind Tibbs": "rosalind-tibbs", "Clement Abernathy": "clement-abernathy", "Harlan": "harlan",
+	"Darlene": "darlene", "Bernadine": "bernadine", "Ansel": "ansel", "Marlow": "marlow", "Inez": "inez", "Winona": "winona", "Irma": "irma", "Tilda": "tilda",
+	"Ramona": "ramona", "Roscoe": "roscoe", "Quincy": "quincy", "Edith": "edith", "Mabel": "mabel", "Juno": "juno", "Mr. Fenn": "mr-fenn", "Bruno": "bruno",
+	"Odessa": "odessa", "Pastor Faye": "pastor-faye", "Geneva": "geneva", "Henrietta": "henrietta", "Rhoda": "rhoda", "Truman": "truman", "Floyd": "floyd", "Harriet": "harriet",
+	"Cecil": "cecil", "Rosemary": "rosemary", "Sheldon": "sheldon", "Lady With A Cart": "lady-with-a-cart", "Man With A Tape Measure": "man-with-a-tape-measure", "Woman With A White Flag": "woman-with-a-white-flag", "Man With A Flashlight": "man-with-a-flashlight", "Bernard": "bernard",
+	"Mrs. Pruitt": "mrs-pruitt", "Craig From School": "craig-from-school", "Jogging Janice": "jogging-janice", "The Paper Kid": "the-paper-kid", "Man With A Leash": "man-with-a-leash", "Dudley": "dudley", "Prue": "prue", "Howie": "howie",
+	"Winslow": "winslow", "Eunice": "eunice", "Park Keeper": "park-keeper", "Groundskeeper": "groundskeeper", "Old Man At The Board": "old-man-at-the-board", "Saucer Counter": "saucer-counter", "Woman On Skates": "woman-on-skates"}
 
 ## What there is to look at on the way to each place. It takes turns.
 const VIEWS := {"basement": ["spin-cycle"], "pudding": ["crossing"], "farm": ["fieldwork"], "ship": ["waiting-room", "zero-gravity"]}

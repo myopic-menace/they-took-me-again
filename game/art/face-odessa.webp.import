@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://rsfib3pql6uc"
-path="res://.godot/imported/face-casserole-lady.webp-e2ea555b04b5e1569040f22607b15213.ctex"
+uid="uid://c5jb4tqsf1rdx"
+path="res://.godot/imported/face-odessa.webp-0d8d651456b6fa9ec78fe25aa2eb7c5b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/face-casserole-lady.webp"
-dest_files=["res://.godot/imported/face-casserole-lady.webp-e2ea555b04b5e1569040f22607b15213.ctex"]
+source_file="res://art/face-odessa.webp"
+dest_files=["res://.godot/imported/face-odessa.webp-0d8d651456b6fa9ec78fe25aa2eb7c5b.ctex"]
 
 [params]
 
