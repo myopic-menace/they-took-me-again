@@ -31,8 +31,8 @@ static func ring(m: Kit.Mesher, at: Vector3, r: float, thick: float, c: Color, n
 	for i in n: m.bar(at + v(cos(i * TAU / n) * r, 0, sin(i * TAU / n) * r), at + v(cos((i + 1) * TAU / n) * r, 0, sin((i + 1) * TAU / n) * r), thick, c, pat, 0, 5)
 
 
-static func dog(m: Kit.Mesher, who: String) -> void:
-	var q: Array = DOGS[who]
+static func dog(m: Kit.Mesher, who: String, looks := []) -> void:
+	var q: Array = looks if not looks.is_empty() else DOGS[who]
 	var c := Color(q[0])
 	var c2 := Color(q[1])
 	var pat := 15 if q[5] else 0
