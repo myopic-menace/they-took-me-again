@@ -61,7 +61,16 @@ static func note() -> Dictionary:
 	if count() == 5: return {"hint": "S, O, R, R, Y. Somebody at the Pudding Post put that in there by hand. One letter a day.", "at": "sv_nw_door"}
 	var l: Array = []
 	for i in 5: if not found(i): l.append(BOXES[i][2])
-	return {"hint": "%s. There's one old paper left in each of the yellow boxes. There's still %s." % [letters(), " and ".join([", ".join(l.slice(0, -1)), l[-1]]) if l.size() > 1 else l[0]]}
+	return {"hint": "%s. There's one old paper left in each of the yellow boxes. There's still %s.%s" % [letters(), " and ".join([", ".join(l.slice(0, -1)), l[-1]]) if l.size() > 1 else l[0], _near() if slow else ""]}
+
+
+## How far the nearest one is that he hasn't been to.
+static func _near() -> String:
+	var g: Game = Game.me
+	if g == null or g.norb == null or g.place.key != "pudding": return ""
+	var l := range(5).filter(func(i: int) -> bool: return not found(i)).map(func(i: int) -> Vector3: return Vector3(BOXES[i][0], 0, BOXES[i][1]))
+	l.sort_custom(func(a: Vector3, b: Vector3) -> bool: return a.distance_to(g.norb.position) < b.distance_to(g.norb.position))
+	return " The nearest's %s." % Sides.bearing(g.norb.position, l[0])
 
 
 static func got() -> Array:
@@ -131,6 +140,7 @@ static func _paper(s: Story, i: int) -> void:
 		Sides.begin(g, SIDE.id)
 	if not sub().has("got"): sub()["got"] = {}
 	sub().got[str(i)] = 1
+	sub()["t"] = G.seconds
 	Sides.found(g, SIDE.id, "%s. %d of 5." % [letters(), count()])
 	if count() == 5:
 		await g.talk([["Norb", "S. O. R. R. Y."], ["Norb", "It's an ACRONYM. Secret... Operations... Regarding..."], ["Norb", "Regarding..."], ["Norb", "..."], ["Norb", "No. I think it's just \"sorry\"."], ["Norb", "Sorry for WHAT? To WHO?"]])
