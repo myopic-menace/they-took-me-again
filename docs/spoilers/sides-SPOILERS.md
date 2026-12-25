@@ -144,3 +144,14 @@ Then he looks at the meter. It's paid till 2041, in dimes. **Nobody ever says wh
 
 ## Opinions (opinions.gd)
 Two lines each about 34 places that are only there, said on the way past (at most one every 130 seconds) or standing about. Nothing to follow.
+
+## And Then It Stops (sd_knock.gd)
+A sign on Biscuit Street: "WHOEVER IS KNOCKING AT NIGHT: PLEASE FINISH IT." Every night somebody knocks "shave and a haircut" on the pipes, without the last two, and the whole street lies awake waiting.
+- After 8:30 PM Brad's by the sign, whispering, for a video called "It's Only Pipes". He comes along, more scared than he says.
+- It's played by ear. It only knocks while Norb stands still. The word for it (TOK) hangs on the side it came from, in capitals when it's near, in brackets when it's far, and Brad says whether it's louder or quieter than the last time. No arrow. After 100 seconds (45 on the easiest level) the hint says which way.
+- It comes out of a bathtub in a yard. He knocks back (`Answer`: copy its rhythm, and at the end do the missing two). Then he does two, and they hear four: there are TWO of them. The sign had said so all along ("There ARE two more, a long way off." "You're dreaming, Nell.").
+- The five: Roxanne, Biscuit Street, who talks too much. The two: Kip, Noodle Street, a terrible liar ("This is the machine. Beep."). They were next door neighbors and have been at war for six years. He moved four streets to get away from it, and still can't leave it unanswered. She can't hear him, thinks he's quit to spite her, and does it louder. Either can be found first.
+- Kip comes along in his pajamas ("They're running pants"). At her door she does the five, and he can't not do the two. They shout. Norb makes a rule, one of three. "It's very quiet." "Sounds awful." "It's AWFUL." There's pie.
+- Brad says there's nobody behind his own wall, only a garage. Norb knocks five on the spot, and Brad does two.
+- In bed, Norb does the five on the pipe over his bed, as he does every night, and Mom does two on the floor. He'd always thought it meant turn it down. He does it again. Two from Mom, and then two more. "Mother? Was that YOU?" "The first one was, sweetie." The other two are never explained.
+- $15 from the street, "FOR THE SLEEP". The sign says THANK YOU afterward, and "I TOLD YOU. NELL."
