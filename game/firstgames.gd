@@ -41,6 +41,67 @@ static func norb(on: Mini, foot: Vector2, tip: float, shut := false, arms := 0.0
 	on.draw_set_transform(Vector2.ZERO)
 
 
+## What he makes of two clues that don't go together, before he works it out and after. He's nearly right about a good many.
+const WRONG := {
+	"signal pants": "So the voice on the radio's got my PANTS? ...No. That'd be INSANE.",
+	"signal gnomes": "The gnomes are listening to my SHOW. ...They've got the hats for it.",
+	"signal cows": "Somebody asked if humans were real. Nobody's thought to ask the COWS.",
+	"signal apology": "\"Sorry, I have to go.\" \"Sorry about the cow.\" Everybody up there's SORRY.",
+	"signal tupperware": "\"IS HUMAN REAL?\" \"Is the LID real?\" ...I was onto something. It's gone.",
+	"signal kindness": "It did have a nice voice. A bit nervous. It had to ask its MOTHER for the line.",
+	"signal file": "One of them's asking if I'm real, and another one's got pages on me. They should TALK.",
+	"signal beige": "The Bureau's been in my RADIO. ...No. They'd have put the stations in order.",
+	"pants gnomes": "Gnomes don't wear pants. ...Some of them do. Moving ON.",
+	"pants cows": "Did the COWS get the wrong pants? ...I'd have noticed.",
+	"pants apology": "There's no sign about my PANTS. I'd like a sign.",
+	"pants tupperware": "Whoever pressed these would burp a lid. ...So would half of Ohio.",
+	"pants file": "\"Get him out of the house.\" In somebody else's PANTS? Where would I GO?",
+	"pants beige": "The Bureau doesn't do pleats. It'd be MEMORABLE.",
+	"gnomes apology": "They're all looking UP. The sign's on the ground. They don't even know who's sorry.",
+	"gnomes tupperware": "There's a gnome in the Tupperware. ...No. I'd have heard it.",
+	"gnomes kindness": "It's nicer for them, facing up. There's more to look at. ...Who'd think of THAT?",
+	"gnomes file": "The gnomes haven't talked. If it was them, one of them would've cracked by now.",
+	"gnomes beige": "Nine gnomes. Nine people in the Bureau. ...I'm not looking into that one at NIGHT.",
+	"cows apology": "Four cows up, and only one apology. Somebody's behind on the PAPERWORK.",
+	"cows tupperware": "Beef. ...No. It's tuna. It's always been tuna.",
+	"cows kindness": "Those cows did look RESTED.",
+	"cows file": "\"Get him out of the house.\" I've met four cows and a farmer this week. Whatever it is, it's WORKING.",
+	"cows beige": "Where were the cows in 1989? Where was ANYBODY?",
+	"apology tupperware": "\"SORRY ABOUT THE COW.\" Not one word about the CASSEROLE.",
+	"apology kindness": "Who invades a planet and LAMINATES something?",
+	"apology file": "I'd like one of those in my file. \"SORRY ABOUT THE NORBERT.\"",
+	"apology beige": "The Bureau would never say sorry. They only say \"no\".",
+	"tupperware kindness": "So they're kind to me, and they've got Mom's dish. Who's ever been kind to me with a DISH? ...I'm drawing a blank.",
+	"tupperware beige": "That lid's from 1989. ...Lots of things are from 1989.",
+	"kindness file": "Somebody's PAYING for this. For me to have a nice time. Who'd DO that?",
+	"kindness beige": "The Bureau clapped. The aliens share their chips. What kind of a conspiracy has MANNERS?",
+	"file beige": "\"Enrichment.\" \"Nothing happened.\" Two different people wrote those. One of them LIKES me.",
+	"zib pants": "He had mine, and I had his. It was never a clue. It was LAUNDRY.",
+	"zib kindness": "Behind the curtain. That was the best sandwich of my LIFE.",
+	"zib tupperware": "We grew up on the same casserole. We're practically COUSINS.",
+	"zib file": "He's got one as well. It says \"INDOORS\" on it. In nicer handwriting.",
+	"zib portrait": "Her son, and her best friend's son. And they kept us in separate BASEMENTS.",
+	"steve signal": "\"IS HUMAN REAL?\" In Steve's case, the jury's OUT.",
+	"steve trophy": "He says he's never bowled. He's got forty pairs of the SHOES.",
+	"steve cows": "Steve waved at a cow once. It waved BACK.",
+	"steve pants": "His come up to his armpits. He says that's where humans KEEP them.",
+	"steve lane13": "He's guarding a door in his own mustache. That's DEDICATION.",
+	"phone signal": "She gets forty minutes, every Thursday. I got four SECONDS.",
+	"phone file": "Somebody's on the phone to space about ME. At LOCAL RATES.",
+	"phone tupperware": "\"I'll bring the tuna.\" I thought she meant the CHURCH.",
+	"phone lane13": "She calls ahead, and then she walks over. That's just good MANNERS.",
+	"trophy tupperware": "The Abductees. I bet nobody in that league ever went home HUNGRY.",
+	"portrait tupperware": "They hung her in a museum. In curlers. Over a DISH.",
+	"portrait file": "She's the First Friend of Vleem. I'm the ENRICHMENT.",
+	"portrait trophy": "Same year. Same curlers. Same SMILE. How did I miss the smile?",
+	"lane13 cows": "You'd never get a cow through it. I've measured the door. I've measured the COW.",
+}
+
+
+static func wrong_pair(a: String, b: String) -> String:
+	return WRONG.get(a + " " + b, WRONG.get(b + " " + a, ""))
+
+
 ## Mom, small, a long way off. `up` is for waving.
 static func mom(on: Mini, foot: Vector2, k: float, up := false, dishes := 0) -> void:
 	on.draw_set_transform(foot, 0.0, Vector2.ONE * k)
