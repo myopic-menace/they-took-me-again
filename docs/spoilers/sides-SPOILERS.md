@@ -162,5 +162,5 @@ A slip by his own mailbox: a package, held at the post office for eighteen years
 - He'd thought of that, too. She reads out a list of wrong facts, and he mustn't correct one (`Tongue`: hold to keep it in, let go to breathe. The last is "Nice fedora."). Three goes at the most, and then he passes anyway.
 - He passes. So he isn't Norbert Plunkett. So it isn't his package.
 - The way out has been on the slip from the start: refused mail goes back to the sender. He refuses it, and then he's the sender. His notes don't say anything about the sender.
-- In it there's a very rude questionnaire. Do we live at Mom's (then does she still do tenders on Fridays, then don't you dare move), do we have a car (lame), did they ever come (I KNEW IT, underlined till the pen went through, and no line for a no).
+- In it there's a very rude questionnaire. Do we live at Mom's (then does she still do tenders on Fridays, then don't you dare move), do we have a car (lame), have we ever lost an argument ("YOU JUST LOST ONE TO A SIXTEEN YEAR OLD").
 - He mails the next one to himself at fifty-two. Odessa puts it with the other one. There's one there already, in his own handwriting, only better: "YOU HAVEN'T SENT THIS YET. LEAVE IT ALONE." Never explained. $10, "FOR A CAB, IN CASE YOU'RE STILL HIDING".

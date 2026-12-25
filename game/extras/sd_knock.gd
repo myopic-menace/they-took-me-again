@@ -20,7 +20,7 @@ const LOOKS := {
 const FACTS := ["\"Shave and a haircut\" is over a hundred years old. So somebody knocked it once, for the FIRST time, and had to explain it.", ["night", "Sound goes four times faster through a pipe than it does through the air. That's why you never hear a plumber COMING."],
 	"The other half of a secret knock is somebody who's been told. That's the expensive half."]
 
-const SIGN := [102.6, 92.4]
+const SIGN := [87.6, 92.4]
 const TUB := "hs_y_b7" # a bathtub, out in front
 const HERS := "b4" # Biscuit Street, with a trampoline
 const HIS := "n3" # Noodle Street
@@ -30,7 +30,7 @@ const SHOWN := ["TOK", "TOK, tok", "TOK, tok-a", "TOK, tok-a TOK", "TOK, tok-a T
 const CLOSER := ["Louder. That's louder, bro. Why are we going where it's LOUDER?", "Okay, that one had bass.", "I felt that one in my shoes.", "Getting warmer. I hate warmer.", "That was close. That was, like, neighbor close."]
 const FARTHER := ["That's quieter. I love quieter. Can we live here?", "It's fading. Great. Good job, everybody.", "Farther off. My heart's slowing down, bro.", "Less. That was less. Let's keep doing less."]
 const WALKING := ["Shh. You walk really loud. You walk like a guy with a clipboard.", "Stop a second. I can't hear it when we're going.", "Bro. Bro. Was that us?", "Every time we stop, it's like it was waiting for us to stop."]
-const PATTER := [[TWO, "I'm not in a hurry. This is just how I walk."], [TWO, "Is she still mad?"], ["Norb", "She was mad when I got THERE."], [TWO, "I'm going to say one thing, and then I'm leaving."], [BRAD, "Bro. Is this a date?"], [TWO, "No."], [BRAD, "That was a really fast no."], [TWO, "How's my hair? Don't tell me. I don't care."]]
+const PATTER := [[TWO, "I'm not in a hurry. This is just how I walk."], [TWO, "Is she still mad?"], ["Norb", "She was mad when I got THERE."], [BRAD, "Bro. Is this a date?"], [TWO, "No."], [BRAD, "That was a really fast no."], [TWO, "How's my hair? Don't tell me. I don't care."]]
 const RULE := ["He does it on her DOOR. At ten", "You take TURNS", "Somebody has to STOP"]
 const RULED := [
 	[["Norb", "Ten o'clock. On the DOOR. Leave the pipes out of it."], [TWO, "I'm not walking four streets every night to knock twice."], [FIVE, "Nobody asked you to."], [TWO, "..."], [TWO, "Ten, or ten fifteen?"]],
@@ -263,7 +263,7 @@ static func _along(s: Story) -> void:
 	g.face(b, g.norb)
 	await g.talk([[BRAD, "...fine. I'm totally fine."]])
 	b.pose = "stand"
-	await g.talk([["Norb", "Why are you WHISPERING?"], [BRAD, "It's a mood, bro. It's for the video. It's called \"It's Only Pipes\"."], ["Norb", "Then why haven't you gone and LOOKED?"], [BRAD, "I'm debunking it from here."],
+	await g.talk([["Norb", "Why are you WHISPERING?"], [BRAD, "It's for the video, bro. It's called \"It's Only Pipes\"."], ["Norb", "Then why haven't you gone and LOOKED?"], [BRAD, "I'm debunking it from here."],
 		["Norb", "What does it DO?"], [BRAD, "Five knocks. But only when you're standing still. You walk, and there's nothing. You stop, and it's like it was waiting for you to stop."], ["Norb", "So we walk, and we STOP. And we go wherever it's loudest."], [BRAD, "Toward it?"], ["Norb", "TOWARD it."],
 		[BRAD, "...I'll hold the light. Behind you. Facing the other way."]])
 	sub()["brad"] = 1
@@ -350,7 +350,7 @@ static func _knocks(g: Game) -> void:
 static func _hers(s: Story) -> void:
 	var g := s.g
 	g.lock()
-	await g.talk([[FIVE, "WHAT?"], ["Norb", "Are you the one knocking on the PIPES?"], [FIVE, "Who wants to know? Did HE send you? He sent you. What did he say? Did he say I started it?"], ["Norb", "WHO?"],
+	await g.talk([[FIVE, "WHAT?"], ["Norb", "Are you the one knocking on the PIPES?"], [FIVE, "Did HE send you? What did he say? Did he say I started it?"], ["Norb", "WHO?"],
 		[FIVE, "Next door! I do five on the pipe under the sink. That's all I do. Then HE's got to do the two. Every night. He can't leave it. He's got to have the last word."], ["Norb", "How long has this been going ON?"], [FIVE, "Six years. I brush my teeth, I do the five, he does the two, and I lie there just FURIOUS. I sleep like a baby."]])
 	await g.talk([[FIVE, "And three weeks ago, he quits! Nothing! Who does that? So I do it louder. I know he's in there. He's sitting in the dark, not doing it. AT me."], ["Norb", "There's no curtains, next door. There's no FURNITURE."], [FIVE, "That's how far he'll go."]])
 	sub()["five"] = 1
@@ -561,7 +561,7 @@ class Answer extends Mini:
 		if not mine and clock > its[-1] * _beat() + 0.12:
 			mine = true
 			if _last(): origin = 0.0
-		if origin >= 0.0 and clock - origin > ROUNDS[n][1][-1] * _beat() + near + 0.12: _judge()
+		if origin >= 0.0 and clock - origin > ROUNDS[n][1][-1] * _beat() + _near() + 0.12: _judge()
 
 	func knock() -> void:
 		if not mine or gap > 0.0 or ended: return
@@ -571,10 +571,11 @@ class Answer extends Mini:
 		var at := clock - origin
 		hits.append(at)
 		for i in ROUNDS[n][1].size():
-			if i not in lit and absf(ROUNDS[n][1][i] * _beat() - at) <= near:
+			if i not in lit and absf(ROUNDS[n][1][i] * _beat() - at) <= _near():
 				lit.append(i)
 				break
 
+	func _near() -> float: return near * 1.5 if _last() else near # it's only the two, and it's the good one
 	func _judge() -> void:
 		var want: int = ROUNDS[n][1].size()
 		mine = false

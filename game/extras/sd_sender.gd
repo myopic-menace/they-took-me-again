@@ -99,7 +99,7 @@ static func _stick(g: Game) -> void:
 
 static func use(s: Story, id: String) -> bool:
 	if id != "sd_se_slip": return false
-	await s.g.talk([["Norb", "\"SORRY WE MISSED YOU. ONE PACKAGE. HELD FOR...\" That's EIGHTEEN YEARS."], ["Norb", "\"TO: N. PLUNKETT. FROM: N. PLUNKETT.\""], ["Norb", "..."], ["Norb", "I'd have been sixteen. What did I KNOW?"],
+	await s.g.talk([["Norb", "\"SORRY WE MISSED YOU. ONE PACKAGE. HELD FOR...\" That's EIGHTEEN YEARS."], ["Norb", "\"TO: N. PLUNKETT. FROM: N. PLUNKETT.\""], ["Norb", "..."], ["Norb", "I've got a HISTORY of this. I'd have been sixteen. What did I KNOW?"],
 		["Norb", "\"CHECK ONE. ACCEPT. REFUSE. REFUSED MAIL GOES BACK TO THE SENDER.\" Who'd refuse a PACKAGE?"]])
 	s.g.place.remove("sd_se_slip")
 	Sides.begin(s.g, SIDE.id)
@@ -223,10 +223,10 @@ static func _letter(s: Story) -> void:
 	i = await g.ask(CAR)
 	g.hush()
 	sub()["car"] = i
-	await g.talk([CARS[i], [THEN, "IF IT'S NO: LAME. IF IT'S ANYTHING ELSE, THAT MEANS NO."], ["Norb", "He's very RUDE."], [WHO, "He was a delight."], [THEN, "NUMBER THREE. DID THEY EVER COME?"], ["Norb", "..."]])
-	i = await g.ask(["Yes", "YES", "They came BACK"])
+	await g.talk([CARS[i], [THEN, "IF IT'S NO: LAME. IF IT'S ANYTHING ELSE, THAT MEANS NO."], ["Norb", "He's very RUDE."], [WHO, "He was a delight."], [THEN, "NUMBER THREE. HAVE WE EVER LOST AN ARGUMENT?"], ["Norb", "Finally. An EASY one."]])
+	i = await g.ask(["No", "NO", "Not that I've been TOLD"])
 	g.hush()
-	await g.talk([["Norb", ["Yes. They did.", "YES. They DID. There was a ship and EVERYTHING.", "Yes. And then they came BACK."][i]], [THEN, "I KNEW IT. I KNEW IT I KNEW IT I KNEW IT I KNEW IT."], ["Norb", "He's underlined it till the pen went through."], ["Norb", "What does it say if it's NO?"], ["Norb", "..."], ["Norb", "It doesn't. He didn't leave a LINE for that."]])
+	await g.talk([["Norb", ["No.", "NO. Not ONCE.", "Not that I've ever been TOLD."][i]], [THEN, "(TURN OVER.) YOU JUST LOST ONE TO A SIXTEEN YEAR OLD."], ["Norb", "..."], [WHO, "I did say he was a delight."]])
 
 
 # ================================================================ not saying it
