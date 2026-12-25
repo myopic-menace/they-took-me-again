@@ -13,17 +13,17 @@ const LOOKS := {
 const NAMES := {"Cleo": "f0a888", "Abner": "e0a0a8", "Lenore": "b0d0a8", "Otha": "98c8f0"}
 const FACTS := [
 	["@Abner", "The brake came before the elevator. Somebody had to be willing to fall FIRST."],
-	["@Otha", "A cloud weighs about a million pounds. It's just up THERE. Nobody's got a permit for it."]]
+	["@Otha", "A big raindrop falls at twenty miles an hour. That's under the LIMIT. It knows what it's doing."]]
 
 # ---------------------------------------------------------------- what they've got to say
 
 const CLEO := [
 	[["Cleo", "Hi. I don't live here. I'm watching the house for the Hallorans."], ["Norb", "When do they get BACK?"], ["Cleo", "It was only for two weeks."], ["Norb", "When was THAT?"], ["Cleo", "Three years in April."]],
-	[["Cleo", "I haven't touched anything. I sleep on top of the covers."]],
+	[["Cleo", "I haven't touched anything. I've been using the left third of the couch."]],
 	[["Norb", "What do they DO, the Hallorans?"], ["Cleo", "They go away, mostly."]],
 	[["Cleo", "There's a list of rules on the wall. I've added two. I wanted to be on the safe side."]]]
 const CLEO_AFTER := [
-	[["Cleo", "I slept under the covers. I'd recommend it."]],
+	[["Cleo", "I used the whole couch last night. Both ends. I'd recommend it."]],
 	[["Cleo", "I'm painting the hall in the spring. I asked myself, and I said yes."], ["Norb", "Did you get it in WRITING?"], ["Cleo", "It's on the list."]]]
 const UNPACK := [ # [what she says first, what can come out of the suitcase, what she says to each]
 	["I live out of that. It's fine. It's a big suitcase.", ["The slippers", "The alarm clock"], ["They look strange on a floor. ...No. They look like slippers.", "I'll put it by the couch. Facing out. So it isn't staring at anybody."]],
