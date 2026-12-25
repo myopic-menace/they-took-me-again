@@ -22,7 +22,7 @@ const CASES := [
 			["Norb", "There's one more. Right at the top. \"Norbert, age six.\""], ["Mrs. Hendershot", "You looked me in the eye, and you said it was the wind."], ["Norb", "...What did I USE?"], ["Mrs. Hendershot", "Bubble gum, dear. It's the only part of him that's never come off."]],
 		"truth": "Everybody on this street's broken Klaus, and everybody's fixed him. He's mostly glue by now. He's the strongest gnome in Ohio.",
 		"end": "He's back on the lawn. There's a new line under his boot, in pencil. \"Ida. Dusting.\" She's left some room underneath.",
-		"post": ["GNOME FOUND IN PIECES", "Five confess, all to the wrong day", "A garden gnome on Spoon Lane is recovering after what police call \"nine years of guilt\". The Sheriff has asked anybody else who broke him to form a line. There's a line."]},
+		"post": ["GNOME FOUND IN PIECES", "Five confess, all to the wrong day", "A garden gnome on Maple Street is recovering after what police call \"nine years of guilt\". The Sheriff has asked anybody else who broke him to form a line. There's a line."]},
 ]
 
 const FACTS := ["Garden gnomes were banned from the fanciest flower show in the world for a hundred years. Nobody's ever said what they DID."]

@@ -556,7 +556,7 @@ const TOWN := [
 		"at": "@Duke", "place": "under", "hint": "There's a man with a wrench. Ask him about the alligator.", "talk": [["Duke", "I see you've met Linda."], ["Norb", "LINDA?"]],
 		"q": ["\"You're breeding an ARMY of them.\"", "\"She's from SPACE. She's got the EYES for it.\"", "\"She WORKS here.\""], "right": 2,
 		"wrong": ["Just the one. She doesn't like a crowd.", "She's from the county fair.", ""],
-		"after": [["Duke", "Since '88. Somebody won her at the fair, got scared, and flushed her. She was about so big."], ["Norb", "And she STAYED?"], ["Duke", "First day down here, she cleared the Elm Street clog. With her FACE. I put her on salary."],
+		"after": [["Duke", "Since '88. Somebody won her at the fair, got scared, and flushed her. She was about so big."], ["Norb", "And she STAYED?"], ["Duke", "First day down here, she cleared the Noodle Street clog. With her FACE. I put her on salary."],
 			["Norb", "Then what's all the growling?"], ["Duke", "That's snoring. Your pipe comes down right over her bed."], ["Norb", "..."], ["Norb", "So every night, for a year. I've been saying good night to an ALLIGATOR."], ["Duke", "She says it back, you know."], ["Norb", "...I KNOW she does."]],
 		"truth": "There's an alligator in the drains. She's the best plumber in the county, and she's got dental. She says good night.", "end": "It's on the job board. \"TUESDAY. ONE HUNDRED GUESTS. TWO TOILETS. BOTH SHIFTS. GOD HELP US. N.P.\""},
 

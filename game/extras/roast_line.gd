@@ -31,7 +31,7 @@ const CASES := [
 		"encore": {"mini": "turns:jacks", "then": [[null, "ring"], ["Norb", "Roast Line. Go ahead, caller."], ["Mom", "Hello. I've got one that's been downstairs for thirty four years. How do I know when he's done?"], ["Norb", "Is he brown on top?"], ["Mom", "He's got a hat on."], ["Norb", "Cover him with foil, and give him..."], ["Mom", "He's done that himself."], ["Norb", "..."], ["Norb", "MOTHER?"], ["Mom", "Supper's at six, hon."]]},
 		"truth": "One lady's been telling this whole county the same three things for six years. Don't open it up to look. Cover it with foil. Give it twenty minutes. It works on a turkey, and it works on a SAUCER.",
 		"end": "We've left the numbers the way they are. She takes the lights, and I take the birds. I told a man twenty minutes a pound. He asked me how you WEIGH one. It was over his garage.",
-		"post": ["NO SMALL MEN IN DANGER", "Sheriff explains turkeys to resident", "Fears that a man was being held in bathtubs all over town were put to rest on Main Street, by a label. The Sheriff did have one in his cell at the time, under a towel. It has since been released, with potatoes."]},
+		"post": ["NO SMALL MEN IN DANGER", "Sheriff explains turkeys to resident", "Fears that a man was being held in bathtubs all over town were put to rest on Maple Street, by a label. The Sheriff did have one in his cell at the time, under a towel. It has since been released, with potatoes."]},
 ]
 
 const FACTS := ["A twenty pound turkey takes four DAYS to thaw in the refrigerator. That's longer than anybody's ever stayed at our house."]

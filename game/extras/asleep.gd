@@ -21,7 +21,7 @@ const CASES := [
 			["Norb", "..."], ["Mom", "You could've asked me to help, you know. With the case. Before you did the chart."], ["Norb", "You were the SUSPECT."], ["Mom", "I'd have been good, though."], ["Norb", "...You can hold the string on the next one."], ["Mom", "I'll get my coat."]],
 		"truth": "It's me. I get up at three, I put everything away, and I've never once thanked myself. I accused my mother, with a chart. She's asked to keep it.",
 		"end": "There was a note in my sandal this morning. \"DO YOUR SOCKS. N.P.\" So now he's been in my HOUSE.",
-		"post": ["INTRUDER TIDIES BASEMENT", "\"I'd have him back,\" says victim's mother", "A man who's been getting into a basement on Spoon Lane to put things away has been identified. He lives there. His mother would like it noted that she was in bed by ten."]},
+		"post": ["INTRUDER TIDIES BASEMENT", "\"I'd have him back,\" says victim's mother", "A man who's been getting into a basement on Maple Street to put things away has been identified. He lives there. His mother would like it noted that she was in bed by ten."]},
 ]
 
 const FACTS := ["A sleepwalker can cook, drive and hold a conversation. So can a GUARD. How would you KNOW?"]
