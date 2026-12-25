@@ -235,6 +235,47 @@ static func word(s: Story, who: String) -> Array:
 	return []
 
 
+## What he turns over on the way from one part to the next, out loud, once each. He has to have been walking for a bit.
+const MULLS := {
+	"sheriff": ["I'm outdoors. In PUBLIC. In another man's pants. This is what the TRUTH costs.", "Is it \"THEY'RE real\", or \"they're REAL\"? I'll only get one go at it."],
+	"camera": ["Swamp gas. Gas doesn't give you a NUMBER and a seat.", "In focus, he said. They won't hold STILL. That's not my thumb's fault."],
+	"photos": ["A pond, a mailbox, and nine gnomes. Three points. That's a TRIANGLE.", "One for the Sheriff. One for the forum. One for the FRIDGE."],
+	"post": ["Don't run, Norbert. A man running home with a camera's got something to LOSE.", "They'll say, \"Where's the duck?\" And I'll say, \"EXACTLY.\""],
+	"sneak1": ["The carpet's nicer than ours. I'm walking on the EVIDENCE."],
+	"sneak2": ["\"B. PLUNKETT.\" In her own handwriting. They must've made her LABEL it."],
+	"cow_plan": ["Carpets. Mattresses. Tupperware. They're not invading us. They're FURNISHING."],
+	"suit": ["A barn's just a basement that's lost its nerve."],
+	"circle": ["I'm half a cow, in the dark, in a maze. If Brad sees this I'll have to MOVE.", "Moo. MOO. ...Moo? It's all in the middle."],
+	"lanyard": ["Walk like a cow. Think like a cow. ...I've had the same thought for a whole MINUTE. It works."],
+	"records": ["My own file. I hope there's a photo. I hope they got the HAT."],
+	"bp_ask": ["B.P. Two letters. It could be anybody with a first name and a last name. That's MOST people.", "Everybody I ask gets a look on their face. It's the same LOOK."],
+	"bp_glass": ["One glass, one ceiling, one o'clock. I've had worse plans. I've had worse GLASSES."],
+	"plate": ["She writes down every car that goes by. Some people call that nosy. I call it a DATABASE."],
+	"bus": ["I haven't been past the lanes on PURPOSE since the dentist. I was eleven. I still don't know what he was looking for."],
+	"beds": ["All these mattresses, and not one customer. Then who's it all FOR?"],
+	"blend": ["A whole minute without explaining anything. My TEETH hurt."],
+	"gas": ["Two hundred and twelve reports. They'll have given me a whole drawer. I hope it's a good DRAWER."],
+	"reading": ["They all left in a LINE. They held the door for each other. That's the neatest panic I ever caused."],
+	"arrive": ["A plaza, a shuttle, and a parking problem. It's Cleveland, with an extra moon."],
+	"museum": ["Mom's somewhere on this planet with a hot dish. It'll be getting COLD.", "They stand in line here. With GAPS. We could learn from these people."],
+	"mild": ["They've got a Mild Street. We've got a Gravy Boulevard. I'm in no position to JUDGE.", "I should've brought something. You don't show up to a rescue EMPTY HANDED."],
+	"signs": ["Eleven years I've been telling this town to look up. Now it's looking up, and I'd like it to STOP.", "Five names. I've got six friends on the forum, and four of them are me. I'll have to try the REAL ones."],
+	"moonpark": ["The Moon. And I'm in SANDALS."],
+	"moonlost": ["One small step for a man. A whole lot of them for these KNEES."],
+	"moonfuel": ["No wind, no neighbors, nobody at the door. I could live here. I'd need a longer extension CORD."],
+	"moonswitch": ["It's got an OFF switch. The forum's going to want to know who pays the bill."],
+	"moonhome": ["It's only dark. I LIVE in the dark. I've got a lamp, but it's the same idea."],
+}
+const MULL_AT := [9.0, 34.0] # seconds on his feet
+
+
+static func mull(id: String, walked: float) -> String:
+	var n := int(G.looked.get("mull_" + id, 0))
+	if n >= MULLS.get(id, []).size() or walked < MULL_AT[n]: return ""
+	G.looked["mull_" + id] = n + 1
+	return MULLS[id][n]
+
+
 static func wrong_pair(a: String, b: String) -> String:
 	return WRONG.get(a + " " + b, WRONG.get(b + " " + a, ""))
 

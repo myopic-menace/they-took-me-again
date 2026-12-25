@@ -168,7 +168,7 @@ func come_back() -> void:
 ## In the open parts of the story, "right where you left it" is exactly that: the same spot, at the same hour, with nothing
 ## said twice.
 const SETS_UP := ["pie", "photos", "lecture", "cf_ask", "circle"] # how these begin has to happen again
-const ONLY_TALK := ["parts", "pants", "cows_look", "card", "busride", "bp_home", "arrive", "after"] # and these have said it
+const ONLY_TALK := ["job", "parts", "pants", "cows_look", "card", "busride", "bp_home", "arrive", "after"] # and these have said it
 
 
 func _where_he_was() -> void:
@@ -193,8 +193,10 @@ func _shut_in(which: String) -> bool:
 	return which in ["", "dream"] or not _open_at(which) and steps.any(func(s: Dictionary) -> bool: return s.get("place", "") == which)
 
 
+var since := -99.0 # when this step began, in seconds of play
 func _enter(fresh := false) -> void:
 	_busy_enter = true
+	since = G.seconds
 	g._quiet = 0.0
 	arriving = true
 	_leaving = false
@@ -939,6 +941,9 @@ func look(id: String) -> void:
 		var shrugs: Array = other().SHRUGS
 		g.bark(other().LOOKS.get(id, shrugs[absi(id.hash()) % shrugs.size()]))
 		return
+	if id == "golfballs" and at_least("signs"): # he's met him since
+		g.bark("There's one with a name on. \"KEVIN.\" ...I KNOW a Kevin.")
+		return
 	g.bark(FirstGames.twice(id, q.look) if q.look != "" else Glances.of(id))
 	if q.look != "" and not G.looked.has(id):
 		G.looked[id] = true
@@ -1270,6 +1275,21 @@ func robot_pick(options: Array) -> int:
 
 func say(who: String, words: String) -> void:
 	await g.say(who, words)
+
+
+## On his way somewhere, with nobody talking and nobody after him, he goes back over it all.
+var _walked := 0.0
+var _walked_in := ""
+func _process(dt: float) -> void:
+	if not g.playing or g.robot or g.norb == null or g.place == null or now.is_empty() or G.hero != "Norb" or G.special != "": return
+	if _walked_in != now.id:
+		_walked_in = now.id
+		_walked = 0.0
+	if g.norb.speed < 0.5 or g.tied(): return
+	_walked += dt
+	if not FirstGames.MULLS.has(now.id) or g.alarm > 0.0 or g.norb.talking > 0.0 or Track.now() != Track.STORY or G.place not in [now.place, "pudding"]: return
+	var l := FirstGames.mull(now.id, _walked)
+	if l != "": g.bark(l)
 
 
 var _mused: Array = [] # so he doesn't say the same thing twice in an evening
@@ -2000,6 +2020,9 @@ func _two() -> Array:
 			done("asked_kiran")}},
 
 	{"id": "job", "place": "pudding", "hour": 12.0, "spot": "diner", "turn": 180.0, "goal": "See Wanda at The Greasy Comet", "sub": "The camera's eleven dollars, and she's hiring. She's got an apron out. It's my SIZE.", "at": "@Wanda", "need": ["hired"], "cast": func() -> void: _brad_booth(),
+		"run": func() -> void:
+			g.ui.fade(0.0, 0.5)
+			await g.talk([["Norb", "(That was a VERY long red light. I got through capacitors, and most of resistors.)"], ["Norb", "(He said \"huh\" twice. I think that's how it STARTS, with people.)"]]),
 		"on": {"@Wanda": func() -> void:
 			await g.talk([["Wanda", "Norb, sugar, thank goodness. See that fella in the corner booth?"], ["Norb", "BRAD. My nemesis."], ["Wanda", "He's been filming his pancakes for six hours. He won't leave. He keeps telling people the syrup's fake."], ["Wanda", "I've seen what you do to people, hon. The talking. How their eyes go."],
 				["Norb", "It's called EDUCATION, Wanda."], ["Wanda", "I'll pay you eleven dollars to go educate that man until he stops."]])
@@ -2171,7 +2194,7 @@ func _two() -> Array:
 			g.guard("Guard", "Guard", [Vector3(23.0, 0, 28.0), Vector3(23.0, 0, 32.0), Vector3(30.0, 0, 32.4)])
 			g.place.person("Blurna", 31.0, 15.7, 0),
 		"caught": func() -> void:
-			await _march("lunch", [["Guard", "Sir. The pad is for luggage. Go and sit with your lunch."], ["Guard", "Again? I had just got comfortable."]]),
+			await _march("lunch", [["Guard", "Sir. The pad is for luggage. Go and sit with your lunch."], ["Guard", "Again? I'd only just gotten comfortable."], ["Guard", "Have we met, sir? You've got a very... HANGABLE way of standing."]]),
 		"verbs": {"shippad": "Step on the teleporter"},
 		"on": {"shippad": func() -> void:
 			g.lock()
@@ -2529,7 +2552,9 @@ func _four() -> Array:
 				await g.talk([["Norb", "B. P. On the file. On the LID. Barb. Plunkett."], ["Norb", "...MOM?!"], ["Norb", "No. No, no. She's a victim. She's a pawn. She's... upstairs."], ["Norb", "I need evidence. Mom keeps everything. She'll have kept THIS."]])
 				done("bp")
 			else:
-				g.bark("The Tupperware had letters on it. So did my file.")}},
+				var n := int(G.looked.get("board_left", 0)) # plainer every time he walks away from it
+				G.looked["board_left"] = n + 1
+				g.bark(["The Tupperware had letters on it. So did my file.", "Masking tape, on a lid. And \"Sponsor\", on a file. Same two LETTERS.", "I'll need the string. One end on the FILE. The other end on the TUPPERWARE."][mini(n, 2)])}},
 
 	{"id": "bill", "place": "pudding", "back": "porch", "hour": 14.0, "goal": "Get to the mailbox before Mom does", "sub": "The phone bill's in there. Out front, by the gate.", "at": "pudding:mailbox", "need": ["bill"], "gives": ["phonebill"], "clues": ["phone"],
 		"verbs": {"mailbox": "Go through Mom's mail"},
@@ -2570,9 +2595,9 @@ func _four() -> Array:
 			g.ui.fade(0.0, 0.6)
 			await g.talk([["Norb", "There she goes. Bowling bag. Bowling shoes. Casserole. Who takes a CASSEROLE bowling?"]]),
 		"caught": func() -> void:
-			await say("Mom, bowling", ["Norbert? Is that you behind that very thin tree?", "Honey, if you want to come bowling, you can just say so.", "NORBERT PLUNKETT. Your oven plate's getting cold."][int(G.looked.get("mom_saw", 0)) % 3])
+			await say("Mom, bowling", ["Norbert? Is that you behind that very thin tree?", "Honey, if you want to come bowling, you can just say so.", "NORBERT PLUNKETT. Your oven plate's getting cold.", "I can see your hat, sweetheart. It's a lovely hat. I can see all of it.", "Honey, a mailbox doesn't have SANDALS."][int(G.looked.get("mom_saw", 0)) % 5])
 			G.looked["mom_saw"] = int(G.looked.get("mom_saw", 0)) + 1
-			await say("Norb", "I'm... taking the trash for a walk.")
+			await say("Norb", ["I'm... taking the trash for a walk.", "I'm not Norbert. I'm a SHRUB, ma'am.", "I'm inspecting the sidewalk. It's... all here."][(int(G.looked.mom_saw) - 1) % 3])
 			g.hush()
 			await g.go("pudding", g.get_place("pudding").spots["porch"] + Vector3(-2.2, 0, -0.2))
 			g.ui.fade(0.0, 0.5),
@@ -2760,7 +2785,7 @@ func _five() -> Array:
 			g.hush()
 			g.loose(),
 		"caught": func() -> void:
-			await _march("arrive", [["Guard", "A HUMAN! ...Is it a costume? It's a very sad costume. Back in line, please."], ["Guard", "Sir, the parade is NEXT month."]]),
+			await _march("arrive", [["Guard", "A HUMAN! ...Is it a costume? It's a very sad costume. Back in line, please."], ["Guard", "Sir, the parade is NEXT month."], ["Guard", "Another human costume. That's six today. Yours is the least convincing."], ["Guard", "You've got the knees all wrong, sir. They don't really bend like that."], ["Guard", "It's you again. My son's got the same outfit. He's four."]]),
 		"on": {"giftshop": func() -> void:
 			g.lock()
 			g.face(g.norb, g.place.folk["Vleem 3"])
@@ -2986,6 +3011,9 @@ func _truth() -> void:
 	if G.looked.get("soap", false):
 		await say("Norb", "...The man on Dr. Lance. With the nine operations. It was his MOTHER.")
 		await say("Mom, bowling", "I said it'd spoil it for you, hon.")
+	if G.looked.has("rack"):
+		await say("Norb", "And one of the guards leaves the way out switched ON. So somebody's home by BREAKFAST.")
+		await say("Mom, bowling", "Well, I wasn't going to have you miss breakfast, Norbert.")
 	await say("Norb", "And the PANTS?")
 	await say("Mom, bowling", "Well, I thought, if you each had the other one's, somebody would have to give them BACK.")
 	await say("Zib", "I was never going to give them back, Mrs. Plunkett. I had them on DISPLAY.")
