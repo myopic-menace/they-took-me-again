@@ -651,6 +651,50 @@ def cozy():
     t.save('cozy', .35, .13)
 
 
+def mom():
+    # the title's own tune, with the lights on: slower, in three, and in the major
+    t = Tune(72, 88)
+    ch = 'C C Am C F F G C  C C Am Em F G C C  F C D G F C Dm G'.split()
+    tri = {'C': ('C3', 'E3+G3+B3'), 'Am': ('A2', 'E3+G3+C4'), 'F': ('F2', 'A3+C4+E4'), 'G': ('G2', 'F3+B3+D4'), 'Em': ('E2', 'G3+B3+D4'), 'D': ('D3', 'F#3+A3+C4'), 'Dm': ('D3', 'F3+A3+C4')}
+    for i, c in enumerate(ch):
+        a, m = tri[c]
+        t.line(pizz, f'{a}:1 -:2', 0.42, i * 3)
+        t.line(ep, f'-:1 {m}:.8 -:.2 {m}:.8 -:.2', 0.06, i * 3, 0.25)
+        t.line(pad, f'{m}:3', 0.02, i * 3, -0.2)
+    air = ('C5:2 E5:1 G5:3 A5:1 G5:1 E5:1 C5:3 F5:2 A5:1 C6:3 B5:1 G5:1 D5:1 E5:3 '
+           'C5:2 E5:1 G5:3 C6:1 B5:1 A5:1 E5:3 F5:1 G5:1 A5:1 F5:1 E5:1 D5:1 C5:3 -:3 '
+           'A5:2 G5:.5 F5:.5 E5:3 D5:1 F#5:1 A5:1 G5:3 A5:1 C6:1 F5:1 G5:1 E5:1 C5:1 D5:1 E5:1 F5:1 G4:2 B4:1')
+    k = 0
+    for n, d in abc(air):
+        if n:
+            f = hz(midi(n))
+            x = tt(min(3.0, d * t.beat + 1.2))
+            t.add((np.sin(2 * np.pi * f * x) + 0.2 * np.sin(4 * np.pi * f * x) + 0.3 * np.sin(2 * np.pi * f * 3.01 * x) * np.exp(-x * 6)) * np.exp(-x * 2.2), k, 0.13, 0.1)
+        k += d
+    t.line(reed, 'E4:3 E4:3 E4:3 G4:3 A4:3 A4:3 G4:3 G4:2 -:1 E4:3 E4:3 E4:3 G4:3 A4:3 B4:3 G4:3 -:3', 0.035, 0, -0.3)
+    # and for eight bars there's a flying saucer outside the window
+    t.add(theremin([('A4', 2), ('G4', .5), ('F4', .5), ('E4', 3), ('D4', 1), ('F#4', 1), ('A4', 1), ('G4', 3), ('A4', 1), ('C5', 1), ('F4', 1), ('G4', 1), ('E4', 1), ('C4', 1), ('D4', 1), ('E4', 1), ('F4', 1), ('G4', 2), (None, 1)], t.beat, 24 * t.beat), 48, 0.05)
+    t.save('mom', 0.42, 0.13)
+
+
+def clues():
+    # string, pins, and a clock that knows
+    t = Tune(64, 96)
+    ch = [('A2', 'A3+C4+E4'), ('A2', 'A3+C4+F4'), ('A2', 'A3+C4+F#4'), ('A2', 'A3+C4+F4'), ('D2', 'A3+D4+F4'), ('D2', 'A3+D4+F#4'), ('E2', 'G#3+D4+F4'), ('E2', 'G#3+D4+E4')] * 2
+    for i, (b, c) in enumerate(ch):
+        k = i * 4
+        lo = midi(b)
+        for q, d in ((0, 0), (.5, 12), (1.5, 7), (2.5, 12), (3, 0), (3.5, 7)):
+            t.add(pizz(hz(lo + d), .3), k + q, 0.34, -0.2)
+        t.line(ep, f'{c}:1.5 -:2.5', 0.07, k, 0.3)
+        t.line(pad, f'{c}:4', 0.022, k, -0.3)
+    t.line(mar, '-:2 A4:.5 C5:.5 E5:1 F5:1 E5:3 -:2 A4:.5 C5:.5 F#5:1 F5:1 E5:1 C5:2 -:2 D5:.5 F5:.5 A5:1 F#5:1 D5:3 -:1 B4:.5 D5:.5 F5:1 E5:1 G#4:4', 0.2, 32, 0.15)
+    t.beat_(block, 'x-', 1, 0.09, 0.45)
+    t.beat_(block, '-x', 1, 0.05, 0.45)
+    t.beat_(kick, 'x---', 1, 0.2)
+    t.save('clues', 0.4, 0.1)
+
+
 # ------------------------------------------------------------ the sounds
 
 def sweep(a, b, s, curve=1.0):
@@ -1267,7 +1311,7 @@ def picked():
         put('sounds', name, x, True)
 
 
-ALL = [title, town, night, basement, farm, ship, homeworld, tense, audit, moon, mall, hill, lake, under, fair, lanes, cozy, dream, school, plant, lint, noir, sim, airport, decaf, quest, heist, tuesday, ohio, court, carol, silent, sounds, floors, two_more, places, candle, picked]
+ALL = [title, town, night, basement, farm, ship, homeworld, tense, audit, moon, mall, hill, lake, under, fair, lanes, cozy, dream, school, plant, lint, noir, sim, airport, decaf, quest, heist, tuesday, ohio, court, carol, silent, mom, clues, sounds, floors, two_more, places, candle, picked]
 if __name__ == '__main__':
     want = sys.argv[1:]
     for f in ALL:

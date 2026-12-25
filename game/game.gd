@@ -608,7 +608,9 @@ func go(which: String, spot: Variant, turn := 45.0, quick := false) -> void:
 
 
 ## What's playing here at this hour.
-func tune() -> String: return place.tune if place.key not in ["pudding", "up_town"] or Hours.light(hour) else "night"
+func tune() -> String:
+	if story.now.has("tune") and place.key == story.now.place: return story.now.tune
+	return place.tune if place.key not in ["pudding", "up_town"] or Hours.light(hour) else "night"
 
 
 ## It's got dark, or light, while he was out in it.
