@@ -124,7 +124,9 @@ static func rig(s: Story) -> void:
 		await broadcast(s, show)
 	elif pick == 1:
 		var had := found()
+		await Airwaves.tune(g)
 		await g.play(Dial.new())
+		await Airwaves.off(g)
 		if found() == STATIONS.size() and "qsl" not in G.owned:
 			G.owned.append("qsl")
 			G.points += 5
@@ -207,7 +209,7 @@ class Dial extends Mini:
 	func auto() -> void:
 		if o.has("test"): # the robot finds every station
 			for q: Array in OnAir.STATIONS:
-				G.looked["st_" + q[0]] = 1
+				Airwaves.heard(q, Airwaves.lines(q).size() - 1)
 		end()
 
 	func there(q: Array) -> bool:
@@ -232,18 +234,18 @@ class Dial extends Mini:
 			on = n
 			left = 0.35
 			if n >= 0:
-				line = int(G.looked.get("st_" + OnAir.STATIONS[n][0], 0)) - 1
+				line = Airwaves.upto(OnAir.STATIONS[n])
 		var got := 1.0 - clampf(absf(dial - float(OnAir.STATIONS[on][1])) / 1.3, 0, 1) if on >= 0 else 0.0
 		Sound.static_noise(0.85 - got * 0.72)
 		age += dt
 		if on >= 0:
 			left -= dt
 			if left <= 0.0:
-				var l: Array = OnAir.STATIONS[on][4]
+				var l := Airwaves.lines(OnAir.STATIONS[on])
 				line = (line + 1) % l.size()
 				if not G.looked.has("st_" + OnAir.STATIONS[on][0]):
 					Sound.play("clue", -8.0)
-				G.looked["st_" + OnAir.STATIONS[on][0]] = line + 1
+				Airwaves.heard(OnAir.STATIONS[on], line)
 				age = 0.0
 				left = l[line][1].length() * 0.06 + 1.8
 
@@ -300,7 +302,8 @@ class Dial extends Mini:
 		draw_polyline(wave, Color(0.54, 1.0, 0.78, 0.75), 2.0)
 		if on >= 0:
 			var q: Array = OnAir.STATIONS[on]
-			var l: Array = q[4][clampi(line, 0, q[4].size() - 1)]
+			var said := Airwaves.lines(q)
+			var l: Array = said[clampi(line, 0, said.size() - 1)]
 			text(r.position + Vector2(20, 112), q[2], 25, UI.AMBER, Kit.bold)
 			if line >= 0 and left < 90.0:
 				text(r.position + Vector2(20, 146), str(l[0]).get_slice(",", 0), 20, UI.GREEN, Kit.bold)
@@ -311,6 +314,7 @@ class Dial extends Mini:
 		var p := Rect2(area.position + Vector2(550, 176), Vector2(300, 300))
 		draw_rect(p, Color("efe8d2"))
 		text(p.position + Vector2(14, 26), "LOGBOOK  %d/%d" % [OnAir.found(), OnAir.STATIONS.size()], 20, Color("a83028"), Kit.bold)
+		text(p.position + Vector2(178, 26), "tonight: %d of %d" % Airwaves.count(), 17, Color("2a7a4a"), Kit.hand)
 		for i in OnAir.STATIONS.size():
 			var q: Array = OnAir.STATIONS[i]
 			var have := G.looked.has("st_" + q[0])
@@ -318,6 +322,7 @@ class Dial extends Mini:
 			var px := 17
 			while px > 12 and Kit.hand.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > 272: px -= 1
 			text(p.position + Vector2(14, 46 + i * 15), s, mini(px, 16), Color("23407a") if have else Color("a89c80"), Kit.hand)
+			if Airwaves.out(q): draw_polyline(PackedVector2Array([p.position + Vector2(278, 40 + i * 15), p.position + Vector2(282, 45 + i * 15), p.position + Vector2(290, 34 + i * 15)]), Color("2a7a4a"), 2.5) # heard to the end tonight
 
 
 # ================================================================ the bleep button

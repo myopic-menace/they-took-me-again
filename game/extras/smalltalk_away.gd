@@ -6,7 +6,7 @@ extends RefCounted
 
 const AWAY := {
 	# the ship, and what's under Route 9
-	"ship/Plorb": [["I've got a mug that says \"WORLD'S BEST EXAMINER\". I bought it. But there wasn't anybody else in line."], ["If you need anything, there's a button. It's a picture of a button. The real one's on order."], ["My mother wanted me to go into rocks."], ["I have a clipboard for feelings. It's this one. It's nearly full, and it's only Tuesday."]],
+	"ship/Plorb": [["I've got a mug that says \"WORLD'S BEST EXAMINER\". I bought it. But there wasn't anybody else in line."], ["If you need anything, there's a button. It's a picture of a button. The real one's on order."], ["My mother wanted me to go into rocks."], ["I have a clipboard for feelings. It's this one. It's nearly full, and it's only breakfast."]],
 	"ship/Blurna": [["TRAY."], ["WE HAD A SPICE ONCE. THERE WERE COMPLAINTS."], ["DO NOT ASK WHAT IS IN IT. I ASKED. NOW I HAVE TO KNOW."], ["I MADE A SMALL ONE FOR MYSELF. IT IS ALSO GREEN."]],
 	"Agent Khaki": [["Nice wall."], ["I had a cracker for lunch. Plain. It was a bit much."], ["My wife thinks I sell paint. She's asked which color. I said, \"Yes.\""]],
 	"Agent Sand": [["We had a birthday last month. We all stood near a cake."], ["I've been here nine years. I think. We don't have a calendar. It had pictures on it."], ["I'm undercover as myself."], ["If you see Khaki, tell him it's his turn to blink."]],

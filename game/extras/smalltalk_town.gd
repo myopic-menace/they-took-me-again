@@ -362,7 +362,7 @@ const PASSING := {
 		["Crows hold a meeting at five. I was let in once. It's mostly about shiny things, and Dennis."],
 		["#night", "Owls. Finally. Somebody who'll look me in the EYE."]],
 	"Commuter": [
-		["I've read the same page since Tuesday. I'm waiting to see how it ends."],
+		["I've read the same page since lunch. I'm waiting to see how it ends."],
 		[">Where do you WORK?", "Oh, I'm retired. I just like to be on my way."],
 		["I had a seat once. I gave it up for a lady. That was my whole personality for a year."],
 		["The announcement said \"soon\". I've had relationships with less in them."]],
