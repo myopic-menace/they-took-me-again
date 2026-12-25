@@ -105,7 +105,7 @@ const WRONG := {
 ## And what he makes of something that isn't what he's looking for, once each. {step: {thing: what he says}}
 const ODD := {
 	"parts": {"couch": "Down the back: a dime, and a raffle ticket. \"PUDDING LANES. FIRST PRIZE: A TRIP.\" No batteries.",
-		"phone": "No batteries in it. It runs on SOMEBODY ELSE'S power. That's how you know it's the phone company.",
+		"phone": "No batteries in it. It runs on SOMEBODY ELSE'S power. That's the phone company all OVER.",
 		"photo": "There's a wire holding this up. ...No. It's holding MOTHER up.",
 		"fridge": "Some people keep batteries in the fridge. Mother keeps a list of who's borrowed LIDS.",
 		"microwave": "It says 88:88. If there's a battery in there, it's seen some THINGS.",

@@ -804,7 +804,7 @@ func happen(id: String) -> void:
 			n.rotation.x = 0.0
 			Sound.play("thud", -8.0)
 			await g.wait(0.7)
-			g.bark("A tender. From the SKY. ...It's still WARM.")
+			g.bark("A tender. From the SKY. ...I ASKED for a sign.")
 			G.finds["tender"] = int(G.finds.get("tender", 0)) + 1
 			await g.wait(2.2)
 			if is_instance_valid(n): n.queue_free()

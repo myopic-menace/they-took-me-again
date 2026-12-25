@@ -203,7 +203,7 @@ const ALL := {
 		"gossip": [["Wanda", "I sat down for one minute. My minute's up. I could see it from there."], ["Mrs. Hendershot", "A couch, Norbert. In the open. People are being COMFORTABLE where anybody can see."]],
 		"two": [[["Norb", "Everybody's looked down the back of it now. They've found twenty-six remotes. None of them work anything. One of them stopped a BUS."], ["Norb", "There's a line for the left cushion. The left cushion's where the money is."]], [["Norb", "Somebody's brought a lamp. Somebody's brought a rug. There's a coffee table, with a COASTER on it."], ["Norb", "It's a living room. There's traffic in it. A man came by in a truck, and he wiped his FEET."]]],
 		"clues": [[["A tape measure", "It's pulled out to seven feet two. There's a note on it. \"STAIRS: SEVEN FEET ONE.\" Somebody's CRIED on the one."], ["A moving company's cap", "\"GENTLE BROS. WE'LL GET IT IN.\" There's a dent in it from 1998. There's the same dent, from TODAY."]],
-			[["A list, on the fridge side of a magnet", "\"BRAD'S ROOM: 1. COUCH OUT. 2. TREADMILL IN. 3. TELL BRAD.\" There's no tick on the three."], ["A video camera", "It's Brad's. The last thing on it's his mom, and she's saying \"Hold the other end, honey.\" He thinks it's for a VIDEO."]]],
+			[["A list, on the fridge side of a magnet", "\"BRAD'S ROOM: 1. COUCH OUT. 2. TREADMILL IN. 3. TELL BRAD.\" There's no check mark by the three."], ["A video camera", "It's Brad's. The last thing on it's his mom, and she's saying \"Hold the other end, honey.\" He thinks it's for a VIDEO."]]],
 		"then": ["Take it home. To the BASEMENT.", "Point it at something better."],
 		"truth": ["It wouldn't go up the STAIRS. They went for help. In 1998.", "It's BRAD'S. His mom wants the room."],
 		"ends": [

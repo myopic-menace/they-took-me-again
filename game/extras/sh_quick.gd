@@ -383,7 +383,7 @@ class Surplus extends Small:
 		p.put("bar", x + 7.6, z + 3.0, 0, {"w": 2.6, "c": "4a5030", "till": 1, "wood": 1})
 		p.put("sh_kit", x + 2.6, z + 0.5, 0, {}, Shops.u("sh_kit", "Boots, belts and buckets", "Every boot's got a number, and they're lined up by HEIGHT. I stood next to them. I was the third boot.").merged({"reach": 2.6}, true))
 		p.put("sh_tent", x + 1.3, z + 4.2, 90, {}, Shops.u("sh_tent", "A tent"))
-		p.put("poster", x + 7.6, z + 0.1, 0, {"c": "d8d0a0", "tc": "3a4028", "t": "HAVE YOU\nPACKED\nA SPOON?", "px": 0.2}, Shops.u("sh_spoon", "A poster", "\"HAVE YOU PACKED A SPOON?\" ...I've never felt so SEEN.", 3.4).merged({"free": true}))
+		p.put("poster", x + 7.6, z + 0.1, 0, {"c": "d8d0a0", "tc": "3a4028", "t": "HAVE YOU\nPACKED\nA SPOON?", "px": 0.2}, Shops.u("sh_spoon", "A poster", "\"HAVE YOU PACKED A SPOON?\" ...I have. I've packed TWO.", 3.4).merged({"free": true}))
 
 	static func uses(s: Story, id: String) -> bool:
 		var g := s.g

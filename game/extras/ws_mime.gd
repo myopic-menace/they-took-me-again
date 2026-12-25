@@ -90,7 +90,7 @@ static func offer(s: Story) -> bool:
 	G.nerve = 1.0
 	if stars > 0: G.points += stars
 	Sound.play("cheer" if stars > 1 else "clunk")
-	await Workshop.say(s, [[WHO, ["You got THREE of them wrong. That's not you, that's me. It's me. Is it my elbows? It's my elbows.", "You got there! I could see you getting there. It was like watching somebody park.", "Oh, you're GOOD. Did you see my knees go? You did. You're looking right at my knees.", "You had it before I'd STARTED! I've never been so understood in my life! I'm going to have to lie down and TALK about it!"][stars]]])
+	await Workshop.say(s, [[WHO, ["You got THREE of them wrong. That's not you, that's me. It's me. Is it my elbows? It's my elbows.", "You got there! I could see you getting there. It was like watching somebody park.", "Oh, you're GOOD. Did you see my knees go? You did. You're looking right at my knees.", "You had it before I'd STARTED! I've never been so understood in my life! I'm going to have to go home and TALK about it!"][stars]]])
 	g.ui.toast("The act: " + ("%d stars" % stars if stars != 1 else "one star") if stars > 0 else "The act", "%d of %d, he's got you down as knowing." % [got(), ACTS.size()] if got() < ACTS.size() else "That's all of them. He's gone a bit quiet. Talk to him.", UI.GREEN if stars > 1 else UI.AMBER)
 	G.save()
 	return true

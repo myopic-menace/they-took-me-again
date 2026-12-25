@@ -216,7 +216,7 @@ const PASSING := {
 	"Park Keeper": ["Watch the strings.", "Six. All present."],
 	"Man With His Arm Up": ["Here it comes.", "I've GOT it."],
 	"Kid In A Cape": ["WHOOSH!", "Up, up, and... wait there."],
-	"Kid With A Clipboard": ["Walking. That's one tick.", "Keep the line moving."],
+	"Kid With A Clipboard": ["Walking. That's one check mark.", "Keep the line moving."],
 	"Grandpa On A Bench": ["Nice day. Whichever it is."],
 	"Groundskeeper": ["Morning, Mrs. Tuttle. Morning, Mr. Tuttle.", "No hurry."],
 	"Man With Two Cups": ["Evening, son."],

@@ -814,7 +814,7 @@ class LastOne extends Mini:
 			for i in l.size():
 				if state == 2 and slot[i] < 0 and town[i] > 0.0 and clock <= town[i]: reach(i)
 			if state == 2 and clock <= 0.0:
-				if real: said = "Nobody? NOBODY? It's still WARM."
+				if real: said = "Nobody? NOBODY? It's got a NAPKIN."
 				next_()
 		elif state == 3 and clock <= 0.0: next_()
 

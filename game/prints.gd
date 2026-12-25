@@ -36,7 +36,7 @@ const LIST := {
 	"ad-sofa-county": ["Sofa County ad", "ws_stor", "w", 4, 13, Rect2(288, 128, 91, 128),
 		"\"Sits five. Six if nobody asks questions.\" I'd ask ONE. Who's number six?"],
 	"ad-buzz-cuts": ["Buzz Cuts ad", "ws_cave", "n", 4, 4, Rect2(0, 0, 91, 128),
-		"\"Your grass is too tall. We measured it last night.\" That's honest. I respect that. I'm calling the police."],
+		"\"Your grass is too tall. We measured it last night.\" That's honest. They signed it. I'm calling the police."],
 	"mag-mossback": ["Mossback magazine", "bk_woods", "n", 74, 57, Rect2(192, 384, 91, 128),
 		"\"Why every trail ends at a snack bar.\" He's not a monster. He's a man with a ROUTINE."],
 	"mag-nerve": ["Nerve magazine", "bk_woods", "n", 90, 19, Rect2(288, 384, 96, 112),

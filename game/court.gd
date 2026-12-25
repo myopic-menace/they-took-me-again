@@ -411,7 +411,7 @@ func _closing() -> void:
 	var k := await g.play(Dot.new())
 	g.lock()
 	g.cam(Vector3(24.0, 0, 18.4), 8.5)
-	await say("Norb", "They WATCHED. All of them. That one's CRYING." if k > 0.7 else "Most of them watched. One of them watched the WALL. I respect that.")
+	await say("Norb", "They WATCHED. All of them. That one's CRYING." if k > 0.7 else "Most of them watched. One of them watched the WALL. He's my HOLDOUT.")
 	await say("Judge Pike", "Has the jury reached a verdict?")
 	Sound.play("meow")
 	await g.wait(0.7)

@@ -425,7 +425,7 @@ static func _won(s: Story, who: String) -> void:
 	var first := not sub("won").has(who)
 	sub("won")[who] = int(sub("won").get(who, 0)) + 1
 	Sound.play("win")
-	await g.talk([[who, {"Barnaby": "That's statistically very unlikely. I'd like that noted.", "Tilly": "Best of nineteen?", "Odile": "HA! Forty years! Beaten by a man in a ROBE!"}[who]]] + ([[who, "Here. A Big Head. It's one you haven't got. I had a LOOK."]] if first and heads() < 12 else []))
+	await g.talk([[who, {"Barnaby": "That's statistically very unlikely. I did it on a NAPKIN.", "Tilly": "Best of nineteen?", "Odile": "HA! Forty years! Beaten by a man in a ROBE!"}[who]]] + ([[who, "Here. A Big Head. It's one you haven't got. I had a LOOK."]] if first and heads() < 12 else []))
 	if first:
 		var need: Array = HEADS.filter(func(q: Array) -> bool: return q[0] != "norb" and not sub("heads").has(q[0]))
 		if need:

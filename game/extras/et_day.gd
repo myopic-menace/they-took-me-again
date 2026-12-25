@@ -478,7 +478,7 @@ class Yard:
 			"et_grill": await _burger(s)
 			"et_truck":
 				if not g.place.folk.has("Juan"):
-					g.bark("He's gone home. The counter's still here. It's still WARM.")
+					g.bark("He's gone home. The counter's still here. It's leaning toward the door.")
 					return true
 				var i := await Eats.pick(g, ["Juan", "$2 a taco, my friend. What's your way?"], ["Chicken", "Potato", "\"Whatever's good\""], "(Ask him for a minute)")
 				if i < 0: return true
