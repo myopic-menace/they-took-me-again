@@ -22,7 +22,7 @@ const CASES := [
 	{"id": "escaped", "from": 7, "needs": ["whospoon"], "sticker": "footprint", "gift": "he_net", "tell": 0, "title": "The Human Has Escaped", "lead": "Zib says there's a human loose on his planet. I told him, it's all right, I'm right HERE. He said not THAT one.",
 		"post": ["STREET LAMP \"FELT WATCHED\"", "\"By something with its lights on low,\" says lamp's owner", "No, this paper doesn't know either. The Sheriff has put it down as swamp gas. The lamp's fine."],
 		"stops": [
-			{"at": "radio", "place": "basement", "hint": "He'll be on the radio. 1280, on the rig, in the basement. It's Thursday, so Mother's out.", "got": "There's a HUMAN loose on Vleem. And I'm sitting down.", "talk": [["Norb", "Thursday. Nobody's in. Mother's at bowling. It's just me, and the hum."], ["Norb", "TruthHound to Believer. Come in, Bel..."], [null, "steps"], ["Norb", "...That's not the radio. That's the STAIRS."]], "story": "he_call"}],
+			{"at": "radio", "place": "basement", "hint": "He'll be on the radio. 1280, on the rig, in the basement. It's Thursday. Mother's looking for her bowling shoes.", "got": "There's a HUMAN loose on Vleem. And I'm sitting down.", "talk": [["Norb", "Thursday. Mother's off to bowling, any minute. Then it's just me, and the hum."], ["Norb", "TruthHound to Believer. Come in, Bel..."], [null, "steps"], ["Norb", "...That's not the radio. That's the STAIRS."]], "story": "he_call"}],
 		"at": "cork", "place": "basement", "hint": "Nine miles, and a WOO. It goes up on The Board, in the basement.", "talk": [["Norb", "Every Thursday. Nine miles. Tuna. A blinker. And a WOO."], ["Norb", "I had ALL of it. I had it in a list. I read it out LOUD."], ["Norb", "So why didn't I see it?"]],
 		"q": ["They'd covered their TRACKS", "I never thought she'd have somewhere to GO", "It was DARK"], "right": 1,
 		"wrong": ["There was a groove in the FLOOR. They've been wearing a groove in it since 1989.", "", "It had its lights on. It put its blinker on. For a whole BLOCK."],
@@ -238,7 +238,7 @@ func _scene_run() -> void:
 		await say("Zib", "It's all right, Professor. This is a SOFT one.")
 		await say(GLOOB, "Is it SAFE?")
 		await say("Norb", "I'm an EXPERT. I've been a human for thirty four years.")
-		await say(GLOOB, "I've been studying this one for longer than THAT. And it has never so much as blinked.")
+		await say(GLOOB, "I've been studying this one since they CAUGHT it. And it has never so much as blinked.")
 		await say("Norb", "It's got four BLINKERS. Nobody touch anything. This is a crime scene.")
 	g.hush()
 	g.cam_back()
