@@ -17,7 +17,7 @@ const CASES := [
 					["Norb", "\"He's quick. He's rude. He opens with everything at once.\" And he's written down what TIME."], ["Norb", "\"4:10. 5:25. 6:40.\" Who plays chess at 5:25 in the MORNING?"], ["Norb", "...The horse just moved."], ["Norb", "It MOVED! I was looking right AT it! It went one square to the RIGHT!"]]},
 			{"at": "tq_hole", "place": "pudding", "hint": "Something went by on Skillet Road, just when the horse moved. That's straight south of the chess table. I'll look at the ROAD.", "got": "It's a pothole the size of a bathtub. There's a hubcap in it, and there's a LID.",
 				"talk": [["Norb", "You could keep a DOG in that."], ["Norb", "Somebody's put up a sign. \"BUMP.\" Somebody else has put, \"YES.\""], ["Norb", "There's a hubcap in it. And there's a lid. It's a jar lid. It hasn't got a JAR."],
-					["Norb", "My teeth are humming. The GROUND'S humming. ...There it goes again. That's 5 to the hour."]]},
+					["Norb", "My teeth are humming. The GROUND'S humming. ...There it goes again. Something very BIG just went by."]]},
 			{"at": "tq_times", "place": "pudding", "hint": "There's only one place that's got lids to SPARE. Consolidated Lid's on Skillet Road too, a long way west. I'll see what they've put up outside.", "got": "\"TRUCKS OUT: 4:10. 5:25. 6:40.\" Forty a week. They go east, past the PARK.",
 				"talk": [["Norb", "\"TRUCKS OUT.\" It's a timetable. 4:10. 5:25. 6:40."], ["Norb", "Those are HIS times. They're in his notebook. It's the same ones, to the MINUTE."], ["Norb", "\"DRIVERS: MIND THE HOLE. We're losing one lid in every forty.\""],
 					["Norb", "And there's nothing on Sundays. In the notebook, he's never lost on a SUNDAY."]]}],
