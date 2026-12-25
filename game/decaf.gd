@@ -193,7 +193,7 @@ func _props() -> void:
 	if id in ["dc_wake", "dc_kit"] and not p.things.has("dc_kit"):
 		p.put("dc_kit", 13.7, 33.3, 0, {}, Places.u("dc_kit", "A crate", "\"IN CASE OF END.\" It's not the end YET. I'm not allowed to open it till it's the end.", {"reach": 1.7}))
 	if id in ["dc_beans", "dc_siege"] and not p.things.has("dc_sacks"):
-		p.put("dc_sacks", 16.4, 57.2, 0, {}, Places.u("dc_sacks", "Sacks of beans", "Decaf. Forty pounds of it. It smells of NOTHING."))
+		p.put("dc_sacks", 16.4, 57.2, 0, {}, Places.u("dc_sacks", "Sacks of beans", "Decaf. Forty pounds of it. It smells like NOTHING."))
 	if id == "dc_rain" and not p.things.has("dc_urn"):
 		p.put("dc_urn", 85.8, 65.6, 0, {}, Places.u("dc_urn", "The big urn", "", {"reach": 1.9}))
 	p._mark_paths()

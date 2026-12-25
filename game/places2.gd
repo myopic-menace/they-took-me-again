@@ -84,7 +84,7 @@ static func _beds(p: Place) -> void:
 	p.put("picture", 25.0, 13.08, 0, {"w": 0.9, "c": "7a6a5a"}, u("queenpic", "Employee of the month", "Twelve frames. Twelve months. It's the same photo of the same beige man, and in every one he's a little more tired.", {"reach": 1.7}))
 	p.put("tube", 22.5, 18.0, 0, {}, {"free": true})
 	p.put("tube", 27.5, 18.0, 0, {}, {"free": true})
-	p.put("car", 17.6, 26.8, 90, {"c": "b8a684", "t": "N0T-1"}, u("beigecar", "Beige sedan", "Beige paint. Beige seats. Beige air freshener, and it smells of nothing. That's a GOVERNMENT car."))
+	p.put("car", 17.6, 26.8, 90, {"c": "b8a684", "t": "N0T-1"}, u("beigecar", "Beige sedan", "Beige paint. Beige seats. Beige air freshener, and it smells like nothing. That's a GOVERNMENT car."))
 	p.put("bags", 17.4, 15.0, 0, {}, u("bedbags", "Trash", "Twenty six bags of mattress tags. Somebody's been removing them. That's a FEDERAL CRIME."))
 	p.spots.merge({"king": Vector3(9.8, 0, 22.4), "queen": Vector3(24.6, 0, 22.4), "kingman": Vector3(9.8, 0, 19.7), "queenlady": Vector3(25.0, 0, 19.7), "beds": Vector3(17.6, 0, 25.4)})
 

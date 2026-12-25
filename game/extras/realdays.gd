@@ -117,7 +117,7 @@ const DAYS := {
 		"town": {"Mom": "New Year's Eve! I'm going to stay up this year, hon. I'm going to see it in. ...What time does it start?", "Wanda": "Last pie of the year, sugar. I've been saying that since noon.",
 			"Sheriff Buckley": "If you hear a bang at midnight, that's me. It's a party popper. Don't call me about it.", "Regular Steve": "THE YEAR IS RUNNING OUT. DO NOT WORRY. THEY ALWAYS HAVE ANOTHER ONE.",
 			"Mrs. Hendershot": "I've filled the notebook, Norbert. On the last page. On the last DAY. I underlined the whole year.", "Kiran": "I'm watching the ball drop, dude. Nine TVs. Nine balls. It's a lot of ball.",
-			"Dot": "I'm working midnight. I'll do the countdown. I've got a till, it's basically the same thing.", "Gus": "Going to bed at eight. It'll come without me."}},
+			"Dot": "I'm working midnight. I'll do the countdown. I've got a register, it's basically the same thing.", "Gus": "Going to bed at eight. It'll come without me."}},
 	"friday": {"note": "Friday the 13th. Nothing happened. That's what WORRIES me.", "say": ["It's Friday the THIRTEENTH. Nobody touch anything. Nobody walk under anything.", "I broke a mirror in 1997. I've been keeping count. I'm fairly sure I'm OUT."],
 		"town": {"Mom": "Friday the thirteenth? Then be careful on the stairs, hon. ...Be careful on them anyway.", "Wanda": "I spilled the salt, sugar. I threw it over my shoulder. I hit Dale.",
 			"Sheriff Buckley": "Black cat, ladder, and a cracked sidewalk, before my first coffee. I just went back and started again.", "Regular Steve": "THIRTEEN IS ONLY A NUMBER. IT IS NOT EVEN ONE OF THE DANGEROUS ONES."}},

@@ -139,7 +139,7 @@ func suspect(who: String) -> void:
 	night.talked.append(who)
 	var is_: Array = night.is[who]
 	var them: String = night.tells[who]
-	await talk([[who, MANNER[who]], ["Norb", "WHERE were you at nine o'clock?"], [who, claim(who)], ["Norb", "And who'd want to hurt HIM?"], [who, "%s %s" % [them, WHYS[night.why[them]][1]]], ["Norb", "%s. %s handed. And you smell of %s." % [is_[0].capitalize(), is_[1].capitalize(), is_[2]]]])
+	await talk([[who, MANNER[who]], ["Norb", "WHERE were you at nine o'clock?"], [who, claim(who)], ["Norb", "And who'd want to hurt HIM?"], [who, "%s %s" % [them, WHYS[night.why[them]][1]]], ["Norb", "%s. %s handed. And you smell like %s." % [is_[0].capitalize(), is_[1].capitalize(), is_[2]]]])
 	await spend("In the casebook: %s" % who)
 
 

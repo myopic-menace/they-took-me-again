@@ -39,7 +39,7 @@ const TALK := {
 		"Gus": [["Gus", "Calves."], ["Norb", "How many?"], ["Gus", "Enough."]],
 		"Wanda": [["Wanda", "It's rhubarb, sugar. That's how I know."], ["Norb", "How do you know it's RHUBARB?"], ["Wanda", "It's spring."]],
 		"Brad": [["Brad", "Pollen's not real, bro. *Sniff.* It's dust with a publicist."], ["Norb", "Your eyes are STREAMING."], ["Brad", "So am I. Thursdays at eight."]]},
-	"summer": {"Mom": [["Mom", "You could take the coat off, sweetie."], ["Norb", "I could take my SKIN off."], ["Mom", "Well, there's lemonade, either way."]],
+	"summer": {"Mom": [["Mom", "You could take the coat off, sweetie."], ["Norb", "It's holding the robe UP."], ["Mom", "Well, there's lemonade, either way."]],
 		"Mrs. Hendershot": [["Mrs. Hendershot", "The sprinkler's on from six till seven, Norbert. You've been told."], ["Norb", "It turned and LOOKED at me."], ["Mrs. Hendershot", "It does that. It's a good sprinkler."]],
 		"Regular Steve": [["Regular Steve", "I AM ENJOYING THE HEAT. I AM TURNING MYSELF OVER EVERY HOUR."], ["Norb", "That's for PANCAKES, Steve."], ["Regular Steve", "THE BOOK SAID \"GOLDEN\"."]],
 		"Gus": [["Gus", "Dry."], ["Norb", "Is that bad?"], ["Gus", "Ask the corn."]],

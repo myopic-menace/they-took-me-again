@@ -22,7 +22,7 @@ const LOOKS := {
 	"museumcar": "\"The Human.\" Four wheels. Hard shell. I've got NOTES about this exhibit.",
 	"museumpic": "\"Barb the Unafraid.\" They say she was a real human. They also say the Moon's real.",
 	"case0": "The Binder's little brother. Praise.",
-	"case2": "\"Food bag, worn.\" It smells of a foot, and of freedom.",
+	"case2": "\"Food bag, worn.\" It smells like a foot, and of freedom.",
 	"case3": "The royal scepter. Every human king has one, by the throne. For emergencies.",
 	"case4": "The Bread Prison. Two at a time. They're let out when they're SORRY.",
 	"case5": "Two hats, conjoined. For friends.",
@@ -301,7 +301,7 @@ func steps() -> Array:
 				["Mom", "You could try 1280, on the dial. About ten at night. I'm not saying there's anybody there. I'm just saying, I'd LISTEN."], ["Zib", "How do you KNOW that?"], ["Mom", "Oh, I hear things. Through the floor."],
 				["Mom", "You'll need batteries. Double A. And a jacket."]])
 			Sound.play("item")
-			g.ui.toast("Coat hanger", "Copper core. It smells of a different planet.", UI.AMBER)
+			g.ui.toast("Coat hanger", "Copper core. It smells like a different planet.", UI.AMBER)
 			s.done("z_hanger")}},
 
 	{"id": "z_wand", "hero": "Zib", "no_cases": true, "place": "con", "back": "door", "goal": "Find double A batteries", "sub": "The only two on the planet are in the Museum of Man. In the Magic Wand. It's shut.", "at": "home:case1", "need": ["z_batteries"], "hour": 22.0,

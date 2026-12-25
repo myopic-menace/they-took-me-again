@@ -14,7 +14,7 @@ const SIGNS := {
 		["Slippers. In the DAYTIME.", "That's a slipper. It's SHUFFLED. Nobody shuffles when they're innocent.", "slippers"],
 		["Clogs. Actual clogs.", "A clog. You can tell by the confidence.", "clogs"],
 		["New sneakers. They squeak.", "There's a squeak MARK. That's rubber. That's a new sneaker.", "new sneakers"]],
-	"food": [["Smells of pickles.", "A drop of brine. I'd know it in the dark. That's PICKLE.", "pickles"],
+	"food": [["Smells like pickles.", "A drop of brine. I'd know it in the dark. That's PICKLE.", "pickles"],
 		["There's popcorn in the collar.", "Popcorn. One piece. Buttered. Still WARM.", "popcorn"],
 		["Minty. SUSPICIOUSLY minty.", "A mint wrapper. Somebody had something to hide. On their BREATH.", "mints"],
 		["Chewing. That's jerky.", "Jerky. One end's been chewed. It's hickory. I've got a CHART.", "jerky"]],

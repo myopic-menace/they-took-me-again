@@ -484,7 +484,7 @@ func _use(id: String) -> void:
 			else: g.bark("Glorna's saucer. The keys are in it. There are crackers all over the back seat. Mothers are the same EVERYWHERE.")
 		"mooncar":
 			if at_least("after"): await _travel("home", "car")
-			else: g.bark("It smells of gas and crackers.")
+			else: g.bark("It smells like gas and crackers.")
 		"shippad": g.bark("It's off. There's a coin slot.")
 		"pc": await _computer()
 		"radio":
@@ -579,7 +579,7 @@ func _use(id: String) -> void:
 		"shipfridge": g.bark("The Tupperware's gone. There's a note: \"THANK YOU BARB\".")
 		"ticket": g.bark("I already have a number. It's a lifetime commitment.")
 		"zboard": g.bark("It's MY board. Same string. Same gaps. In the middle, a blurry photo of my satellite dish.")
-		"podium": g.bark("It smells of fear and lemon polish.")
+		"podium": g.bark("It smells like fear and lemon polish.")
 		"bench": g.bark("The Auditor's gavel is a stapler.")
 		"lab_door", "cell_door": look(id)
 		_: await _rummage(id)

@@ -134,7 +134,7 @@ const AGAIN := {
 	"rustle": "A cloth napkin, IRONED. \"CHEZ DON.\"",
 	"socks": "Cedric's gone. \"SETTLED IN NICELY.\" In WHAT?",
 	"loaf": "An order slip: \"ONE LOAF, TO GO. SAME AS YESTERDAY.\"",
-	"hatgnome": "The new hats FIT. Then they slide off. My hand smells of TOAST.",
+	"hatgnome": "The new hats FIT. Then they slide off. My hand smells like TOAST.",
 	"contest": "There's nobody under the table. There's a sign: \"ON STRIKE.\"",
 	"butter": "The cow got two hundred and one votes. I got one ninety nine.",
 	"geese": "A sign, at goose height: \"NO TAG BACKS.\"",
