@@ -31,6 +31,13 @@ func _ready() -> void:
 		if not p.sky: continue
 		add_child(p)
 		p._sort_parts()
+		for id: String in p.things: # and what he walks up to because it's tall mustn't come apart when he gets there
+			var t: Dictionary = p.things[id]
+			if not is_instance_valid(t.node) or not t.node is GeometryInstance3D or t.node.get_meta("kind", "") == "oh_corn": continue
+			var box: AABB = t.node.transform * (t.node as GeometryInstance3D).get_aabb()
+			if box.end.y < 4.5 or p._parts.keys().all(func(q: String) -> bool: return not t.node in p._parts[q][0] or p.houses.has(q)): continue
+			bad += 1
+			print("CUT DOWN %s %s (%s): put its kind in Place.SIGHTS" % [k, id, t.name])
 		var whose := {}
 		for id: String in p._parts:
 			for q: Node in p._parts[id][0]: whose[q] = id

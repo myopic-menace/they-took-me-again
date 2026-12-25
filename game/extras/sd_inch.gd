@@ -471,6 +471,10 @@ static func _home(g: Game) -> void:
 
 # ================================================================ measuring things
 
+## Whether there's snow outside, for a small game that shows some of it.
+static func snowy() -> bool: return Game.me != null and is_instance_valid(Game.me.place) and Seasons.white(Game.me.place)
+
+
 class Measure extends Mini:
 	## up: a yardstick end over end, up a door. wide: a tape across a ball, at the widest. gate: his tape against the stick, side by side.
 	const TITLE := {"up": "DOT'S DOOR", "wide": "THE BALL", "gate": "THE GATE"}
@@ -582,12 +586,12 @@ class Measure extends Mini:
 		for i in range(1, 36): draw_line(p + Vector2(0, -i * tall / 36.0), p + Vector2(18 if i % 12 == 0 else 11 if i % 3 == 0 else 6, -i * tall / 36.0), Color("4a3018"), 1.5)
 
 	func _door(a: Vector2) -> void:
-		draw_rect(Rect2(a, Vector2(832, 346)), Color("c2694a"))
-		for i in 9: draw_line(a + Vector2(0, i * 40), a + Vector2(832, i * 40), Color("a8563c"), 2)
-		draw_rect(Rect2(a + Vector2(120, 0), Vector2(270, 346)), Color("7a8a90"))
-		draw_rect(Rect2(a + Vector2(138, 0), Vector2(234, 330)), Color("a8c8cc"))
-		draw_line(a + Vector2(160, 40), a + Vector2(230, 0), Color(1, 1, 1, 0.5), 9)
-		draw_rect(Rect2(a + Vector2(0, 330), Vector2(832, 16)), Color("8a8a86"))
+		draw_rect(Rect2(a, Vector2(832, 346)), Color("d2c9ae")) # the front of the Gulp 'n' Go, as it is outside
+		draw_rect(Rect2(a + Vector2(120, 0), Vector2(270, 346)), Color("35604a"))
+		draw_rect(Rect2(a + Vector2(138, 0), Vector2(234, 330)), Color("4a7a5a"))
+		for i in 8: draw_line(a + Vector2(138, 40 + i * 41), a + Vector2(372, 40 + i * 41), Color("3f6b4e"), 2)
+		draw_circle(a + Vector2(352, 176), 8, Color("d8c070"))
+		draw_rect(Rect2(a + Vector2(0, 330), Vector2(832, 16)), Color("8a8a86") if not SdInch.snowy() else Color("e8eef4"))
 		draw_rect(Rect2(a + Vector2(440, 0), Vector2(60, 330)), Color("f2ead2")) # the strip, with the real ones on it
 		for i in range(1, 75):
 			var yy := 330.0 - i * IN
@@ -601,11 +605,11 @@ class Measure extends Mini:
 			draw_line(a + Vector2(434, yy), a + Vector2(600, yy), Color("2a4a8a"), 3)
 		if gone > 0.0:
 			var top := 330.0 - 68.0 * IN
-			draw_line(a + Vector2(540, top), a + Vector2(600, top + 22), Color("fff4d8"), 2)
-			text(a + Vector2(610, top + 34), "SIX FOOT", 26, Color("fff4d8"), Kit.bold)
-			draw_line(a + Vector2(508, top), a + Vector2(508, 330.0 - 72.0 * IN), Color("ffe070"), 6)
-			draw_line(a + Vector2(500, 330.0 - 72.0 * IN), a + Vector2(600, 330.0 - 72.0 * IN), Color("ffd0c0"), 2)
-			text(a + Vector2(610, 330.0 - 72.0 * IN + 9), "ALSO SIX FOOT", 26, Color("ffd0c0"), Kit.bold)
+			draw_line(a + Vector2(540, top), a + Vector2(600, top + 22), Color("3a2a1c"), 2)
+			text(a + Vector2(610, top + 34), "SIX FOOT", 26, Color("3a2a1c"), Kit.bold)
+			draw_line(a + Vector2(508, top), a + Vector2(508, 330.0 - 72.0 * IN), Color("c8402e"), 6)
+			draw_line(a + Vector2(500, 330.0 - 72.0 * IN), a + Vector2(600, 330.0 - 72.0 * IN), Color("a83a34"), 2)
+			text(a + Vector2(610, 330.0 - 72.0 * IN + 9), "ALSO SIX FOOT", 26, Color("a83a34"), Kit.bold)
 			return
 		_stick(a + Vector2(512, 330.0 - at * IN), 34.0 * IN, Color("e0b868"))
 		draw_line(a + Vector2(506, 330.0 - mark * IN), a + Vector2(560, 330.0 - mark * IN), Color("2a4a8a"), 3)
@@ -636,7 +640,8 @@ class Measure extends Mini:
 
 	## His against ours. They start together, and then one of them runs out.
 	func _both(a: Vector2) -> void:
-		draw_rect(Rect2(a, Vector2(832, 346)), Color("8aa06a"))
+		draw_rect(Rect2(a, Vector2(832, 346)), Color("8aa06a") if not SdInch.snowy() else Color("b8c8d4"))
+		if SdInch.snowy(): draw_rect(Rect2(a + Vector2(0, 326), Vector2(832, 20)), Color("eef3f7"))
 		for i in 28: draw_line(a + Vector2(i * 29, 346), a + Vector2(i * 29 + 6, 322 - (i * 7 % 18)), Color("5a7a44"), 3)
 		for q: float in [96.0, 706.0]: draw_rect(Rect2(a + Vector2(q, 0), Vector2(30, 346)), Color("d8d0bc")) # the two posts
 		var long := 580.0 # that's his thirty four
@@ -753,20 +758,20 @@ class Toss extends Mini:
 	func _draw() -> void:
 		frame("CRAIG'S DRIVEWAY", "Hold %s, and let go to throw" % Controls.key("use") if n < 6 else "")
 		var a := area.position + Vector2(24, 62)
-		draw_rect(Rect2(a, Vector2(832, 346)), Color("9ac0d4"))
-		draw_rect(Rect2(a + Vector2(0, 312), Vector2(832, 34)), Color("8a8a86"))
-		draw_rect(Rect2(a + Vector2(0, 236), Vector2(832, 76)), Color("7a9a5c"))
+		draw_rect(Rect2(a, Vector2(832, 346)), (Color("9ac0d4") if not SdInch.snowy() else Color("a4b6c4")) if G.hour > 6.5 and G.hour < 19.5 else Color("2c3a54"))
+		draw_rect(Rect2(a + Vector2(0, 312), Vector2(832, 34)), Color("8a8a86") if not SdInch.snowy() else Color("c4ccd2"))
+		draw_rect(Rect2(a + Vector2(0, 236), Vector2(832, 76)), Color("7a9a5c") if not SdInch.snowy() else Color("eaf0f5"))
 		_hoop(a, OLD, true)
 		_hoop(a, NEW, false)
 		if n >= 6: for h: Vector2 in [OLD, NEW]: draw_dashed_line(a + Vector2(0, h.y), a + Vector2(832, h.y), Color("fff4d8", 0.8), 2, 10)
 		var me := a + Vector2(84 if n < 3 else 454, 312)
-		draw_rect(Rect2(me + Vector2(-17, -66), Vector2(34, 56)), Color("a88a5c")) # him, from the back
+		draw_rect(Rect2(me + Vector2(-17, -66), Vector2(34, 56)), Color("34323a")) # him, from the back
 		draw_rect(Rect2(me + Vector2(-12, -12), Vector2(9, 12)), Color("3a3430"))
 		draw_rect(Rect2(me + Vector2(3, -12), Vector2(9, 12)), Color("3a3430"))
 		draw_circle(me + Vector2(0, -78), 14, Color("e0b090"))
-		draw_rect(Rect2(me + Vector2(-24, -90), Vector2(48, 5)), Color("5a4632"))
-		draw_rect(Rect2(me + Vector2(-14, -104), Vector2(28, 15)), Color("5a4632"))
-		draw_line(me + Vector2(15, -58), a + (ball() if fly < 0.0 else Vector2(110 if n < 3 else 480, 250)) + Vector2(-6, 4), Color("a88a5c"), 9)
+		draw_rect(Rect2(me + Vector2(-24, -90), Vector2(48, 5)), Color("3c3a42"))
+		draw_rect(Rect2(me + Vector2(-14, -104), Vector2(28, 15)), Color("3c3a42"))
+		draw_line(me + Vector2(15, -58), a + (ball() if fly < 0.0 else Vector2(110 if n < 3 else 480, 250)) + Vector2(-6, 4), Color("34323a"), 9)
 		draw_circle(a + ball(), 14, Color("d8783a"))
 		draw_arc(a + ball(), 14, 0, TAU, 20, Color("7a3a1c"), 2)
 		draw_line(a + ball() - Vector2(13, 0), a + ball() + Vector2(13, 0), Color("7a3a1c"), 1.5)

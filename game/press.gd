@@ -37,7 +37,7 @@ func _dale() -> void:
 	if G.did("cf_dale"):
 		g.bark("He's put it on his calendar. The square next to it says \"nap\".")
 		return
-	await talk([["Norb", "Sheriff. Tonight, eight o'clock, outside my house. I'm going PUBLIC."], ["Sheriff Buckley", "Public with what, son?"], ["Norb", "EVIDENCE."], ["Sheriff Buckley", "Do you need a permit?"], ["Norb", "...Do I?"], ["Sheriff Buckley", "I was hoping you'd know. Will your mother be doing the little sausages?"]])
+	await talk([["Norb", "Sheriff. Tonight, eight o'clock, outside my house. I'm going PUBLIC."], ["Sheriff Buckley", "With my photograph? I've cleared a space for it. In the good drawer."], ["Norb", "There's three. All in focus. And they aren't going in a DRAWER, Dale. You'll see them when everybody else does, eight feet tall."], ["Sheriff Buckley", "Do you need a permit for that?"], ["Norb", "...Do I?"], ["Sheriff Buckley", "I was hoping you'd know. Will your mother be doing the little sausages?"]])
 	Sound.play("clue")
 	s.done("cf_dale")
 
@@ -46,9 +46,16 @@ func _ida() -> void:
 	if G.did("cf_ida"):
 		g.bark("She's sharpening a pencil. A SECOND pencil.")
 		return
-	await talk([["Norb", "Mrs. Hendershot. You're the closest thing this town's got to a free press."], ["Mrs. Hendershot", "I write down who goes past my window, dear."], ["Norb", "That's what the TIMES does. Eight o'clock. My house."], ["Mrs. Hendershot", "Will there be chairs?"], ["Norb", "There'll be TEN chairs."], ["Mrs. Hendershot", "Then I'll come and look at them. There's nine cookies left, dear, if you've got a minute."], ["Norb", "The press can't BRIBE me. I'm bribing the PRESS."]])
+	await talk([["Norb", "Mrs. Hendershot. You're the closest thing this town's got to a free press."], ["Mrs. Hendershot", "I write down who goes past my window, dear."], ["Norb", "That's what the TIMES does. Eight o'clock. My house."], ["Mrs. Hendershot", "Will there be chairs?"], ["Norb", "There'll be TEN chairs."], ["Mrs. Hendershot", "Then I'll come and look at them. I'll want something to put at the top of the page. What shall I say it's about?"]])
+	var i := await pick("headline", ["\"THE TRUTH, EIGHT FEET TALL.\"", "\"LOCAL MAN WAS RIGHT.\"", "\"WE ARE NOT ALONE.\""])
+	await talk([["Mrs. Hendershot", ["\"Norbert... has... grown.\" Go on, dear.", "Right about what, dear? ...I'll leave a space.", "Well, no. Your mother's in. I'll put it down, though."][i]], ["Norb", "And they say PRINT is dead."], ["Mrs. Hendershot", "There's nine cookies left, dear, if you've got a minute."], ["Norb", "The press can't BRIBE me. I'm bribing the PRESS."]])
 	Sound.play("clue")
 	s.done("cf_ida")
+
+
+## What the press makes of the line he gave her. A save from before she asked has none.
+func _top(l: Array) -> Array:
+	return [["Mrs. Hendershot", l[int(G.choices.headline)]]] if G.choices.has("headline") else []
 
 
 func _stage() -> void:
@@ -71,7 +78,7 @@ func _show() -> void:
 	g.cam(Vector3(15.0, 0, 38.9), 11.0)
 	await g.ui.fade(0.0, 0.5)
 	g.loose()
-	await talk([["Norb", "Ladies. Gentlemen. Members of the PRESS."], ["Mom", "Hi, sweetheart!"], ["Norb", "What you're about to see will change how you see EVERYTHING."], ["Mrs. Hendershot", "Are these the only chairs, dear?"], ["Norb", "Hold your QUESTIONS. First slide."], [null, "tick"], ["Mom", "Oh, it's BRANSON!"], ["Norb", "It's... no. No, that isn't..."], ["Norb", "(Her whole vacation's in here. It's all MIXED UP.)"]])
+	await talk([["Norb", "Ladies. Gentlemen. Members of the PRESS."], ["Mom", "Hi, sweetheart!"]] + _top(["I've got it at the top here, dear. \"NORBERT HAS GROWN.\"", "I've still got that space, dear. After \"right about\".", "I've counted, dear. There's four of us. You were quite correct."]) + [["Norb", "What you're about to see will change how you see EVERYTHING."], ["Mrs. Hendershot", "Are these the only chairs, dear?"], ["Norb", "Hold your QUESTIONS. First slide."], [null, "tick"], ["Mom", "Oh, it's BRANSON!"], ["Norb", "It's... no. No, that isn't..."], ["Norb", "(Her whole vacation's in here. It's all MIXED UP.)"]])
 	var sc := await g.play(Slides.new({"photos": G.photos.slice(0, 3)}))
 	s.score("mom")
 	if int(G.looked.get("framed", 0)) > 0: await talk([["Mom", "Go back one, hon. That's a nice one of ME."], ["Norb", "It's a picture of EVIDENCE, Mother. You're just NEAR it."], ["Mrs. Hendershot", "Who were you waving to, Barbara?"], ["Mom", "Oh, I wave at everybody, Ida."]] if "gnome0" in G.photos.slice(0, 3) else [["Mom", "Go back one, hon. That's a nice one of ME."], ["Norb", "It's a picture of EVIDENCE, Mother. You're just NEAR it."]])
@@ -79,7 +86,7 @@ func _show() -> void:
 	await talk([["Norb", "And that... is the TRUTH. Thank you. I'll take questions."], ["Mrs. Hendershot", "May I keep the chair?"], ["Sheriff Buckley", "That's the clearest thing I've ever seen, son. I still don't know what it was." if sc > 0.6 else "I think you've got a real case against that otter, son."], ["Regular Steve", "EXCELLENT PRESENTATION. I RECOGNIZED NOBODY."], ["Norb", "Who invited HIM?"], ["Regular Steve", "THERE WAS A CONE. I FOLLOWED IT."]])
 	var i := await pick("press", ["\"You're all in DENIAL.\"", "\"Did ANYBODY believe it?\"", "\"Thank you for coming.\""])
 	await talk([[["Sheriff Buckley", "I'm in a folding chair, son."]], [["Mom", "I believe you worked very hard on it, hon."], ["Norb", "That's not the same THING, Mother."], ["Mom", "No. It's a different thing."]], [["Mom", "..."], ["Mom", "Did you hear that, Ida? He said THANK you."], ["Mrs. Hendershot", "I've written it down."]]][i])
-	await talk([["Mom", "Who wants a little sausage?"], ["Sheriff Buckley", "I do."], ["Norb", "They had the truth eight feet TALL. They've gone for the SAUSAGES."], ["Norb", "...Fine. The forum. The forum will understand."]])
+	await talk([["Mom", "Who wants a little sausage?"], ["Sheriff Buckley", "I do. And I'll have a set of those photographs, son. I said I would. They've earned the good drawer."]] + _top(["I've finished my page. \"Eight feet tall, and still in his robe.\"", "I've filled in the space, dear. \"Local man was right about otters.\"", "I've finished my page. \"We are not alone. There are sausages.\""]) + [["Norb", "They had the truth eight feet TALL. They've gone for the SAUSAGES."], ["Norb", "...Fine. The forum. The forum will understand."]])
 	g.lock()
 	g.cam_back()
 	g.loose()
