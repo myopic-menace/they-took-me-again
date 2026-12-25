@@ -143,6 +143,15 @@ func _ready() -> void:
 				if m.three[0][2]: m.pick = 1
 				m.put()
 				m.step(0.1)
+			elif m is GiveItBack.Clips:
+				for i in 3 if w.ends_with("clips") else 9:
+					m.pick = i % 3
+					m.auto()
+					m.step(1.0)
+			elif m is GiveItBack.Harp:
+				for i in 600:
+					m.auto()
+					m.step(0.02)
 			elif m is HoldThis.Hold:
 				m.auto()
 				for i in 200: m.step(0.05)

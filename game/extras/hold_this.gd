@@ -7,7 +7,7 @@ const KID := "Some Kid, busy"
 const STEVE := "Regular Steve, holding on"
 
 const CASES := [
-	{"id": "holdthis", "from": 3, "sticker": "question", "tell": 3, "title": "Don't Let Go", "lead": "A man in a hard hat gave me the end of a string. \"Hold this,\" he said. \"Don't let go.\" And then he left. On a SCOOTER.",
+	{"id": "holdthis", "from": 6, "sticker": "question", "tell": 3, "title": "Don't Let Go", "lead": "A man in a hard hat gave me the end of a string. \"Hold this,\" he said. \"Don't let go.\" And then he left. On a SCOOTER.",
 		"stops": [
 			{"at": "ho_cone", "place": "pudding", "hint": "I'm holding it by the orange cone, in front of the Sheriff's. He said it was IMPORTANT. He had a cone.", "got": "There's somebody on the other end of this string. It PULLED.",
 				"talk": [["Norb", "Hard hat. Clipboard. His own CONE. He's from the city."], ["Norb", "He was about four feet tall. He had a mustache. It was on sideways."], ["Norb", "He said hold it, so I'm HOLDING it. How hard can it be?"]],

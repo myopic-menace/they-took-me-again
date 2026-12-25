@@ -281,6 +281,19 @@ const SETS := {
 		"cards": ["LADY WITH A SANDWICH. She said no thank you. She wiped my face.", "MAN WITH A PHONE. Held it for one video. It was a video of him.", "WAITRESS. Longer than the phone man. Then her pie was done.", "POLICEMAN. Longer than a pie. He let go for lunch. He said sorry.", "TALL MAN, VERY LOUD. Lunch came. He didn't have any. STILL GOING."],
 		"last": "It's how LONG. It's how long they all held ON.", "no": ["No. Somebody on here had a PIE in, and somebody never even took the string.", "It isn't that. One of them let go for lunch, and one of them DIDN'T."]},
 	"chart": {"kind": "chart", "title": "SOME KID, GRADE THREE", "long": "That's ME. With an itchy NOSE. And it's not even near the TOP.", "short": "That's me. There was a lot going ON. There was a BUTTERFLY."},
+	"clips": {"kind": "clips", "title": "A VERY SERIOUS NOTE", "ask": "I've got one magazine. It's \"Casserole Monthly\". I'll have to work with what's IN it.", "from": "In \"Casserole Monthly\":", "keep": "first",
+		"parts": ["DEAR", [["CRIMINALS", "VALUED CUSTOMER", "SOUS CHEF"], ["Straight in. No small TALK.", "That's polite. That'll CONFUSE them.", "It was that, or \"dear leek\"."]], "\n", "I WANT MY", [["LOVED ONE", "LARGE BROWN DISH", "PIANO, BUT WORSE"], ["It said \"cook for your loved one\". I've left out the COOKING.", "It's brown. It's large. They'll know what I MEAN.", "It's three clippings. It took me a WHILE."]], "BACK.", "\n",
+			"IF IT IS", [["OVERCOOKED", "LONELY", "SOGGY IN THE MIDDLE"], ["If there's one black note on it, they'll PAY.", "It's not used to being on its OWN.", "I don't know what they've been DOING to it."]], "I WILL", [["PRESS FIRMLY", "CRY FOR HOURS", "STIR UNTIL SMOOTH"], ["It was about dough. It sounds TERRIBLE now.", "That was on the onion page. It's a THREAT, though.", "Let them wonder what that MEANS."]], "\n",
+			"SIGNED,", [["NOBODY YOU KNOW", "SERVES FOUR TO SIX", "NOT NORB"], ["They'll never work it out.", "Now they'll think there's SIX of us.", "That's one suspect they can cross OFF."]]],
+		"won": "There. It's got everything. It's got FEELING. And there's a coupon on the back."},
+	"harp": {"kind": "harp", "title": "ALL THE WAY DOWN MAPLE STREET", "ask": "It's got WHEELS. That's good. It's downhill. That's... we'll SEE.",
+		"good": ["It's playing something! It's playing it by ITSELF!", "I know this one! It's the one from the BANK! When they put you on HOLD!"],
+		"hit": {"pothole": "That was a pothole! It went right through the low NOTES!", "cone": "Sorry! SORRY! It doesn't have BRAKES!", "goose": "He didn't move! He just LOOKED at it! He's never heard a harpsichord!", "pie": "Who leaves a pie in the STREET? ...It's cherry.", "bin": "That's trash day! That's trash day in F SHARP!"},
+		"won": "There's the HOUSE! Whoa! WHOA! How do you tell it WHOA?"},
+	"clips2": {"kind": "clips", "title": "ANOTHER VERY SERIOUS NOTE", "ask": "I've still got the first one. I can cut \"HARPSICHORD\" out of THEIR note. It's never been so easy.", "from": "In a drawer at the Gulp 'n' Go:", "keep": "second",
+		"parts": ["BRAD.", "WE HAVE YOUR HARPSICHORD.", "\n", "IT IS", [["CRYING", "ASKING FOR YOU", "VERY, VERY HEAVY"], ["He'll go to PIECES. He can't even watch a sad dog.", "He's never been ASKED for. He'll run all the way.", "I'm not a MONSTER. He ought to bring gloves."]], "\n", "IT MISSES YOUR", [["ELBOWS", "CHANNEL", "LOVELY SHOES"], ["He does have good elbows. He'll wonder how we KNOW.", "He'll believe that. He'll put it in a VIDEO.", "They're new. He's been waiting for somebody to SAY."]], "\n",
+			"BRING FOUR DOLLARS AND", [["A STRONG FRIEND", "NO QUESTIONS", "A LONG ROPE"], ["That's Steve. That's TWO birds.", "He's never had one anyway.", "He'll figure out why. About halfway DOWN."]], "\n", "SIGNED,", [["DEFINITELY NOT NORB", "A PROFESSIONAL", "THE NIGHT"], ["He'd have thought of me. Now he CAN'T.", "I've done two of these. That's a CAREER.", "It gave me a chill. And I'm the one with the GLUE."]]],
+		"won": "Dot, have you got a stamp? ...She's got a whole ROLL. How many of these has she SENT?"},
 }
 
 
@@ -303,6 +316,8 @@ static func play(which: String) -> Mini:
 		"wish": return Suggest.Wish.new(o)
 		"shuffle": return TheLine.Shuffle.new(o)
 		"torn": return TheLine.Torn.new(o)
+		"clips": return GiveItBack.Clips.new(o)
+		"harp": return GiveItBack.Harp.new(o)
 		"hold": return HoldThis.Hold.new(o)
 		"chart": return HoldThis.Chart.new(o)
 		"shouts": return LakeSays.Shouts.new(o)
