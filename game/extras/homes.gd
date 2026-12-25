@@ -666,6 +666,10 @@ static func _sev(s: Story, id: String) -> void:
 		"hm_7_rota": g.bark("\"MON, DALE. TUE, A PETERSON.\" It goes all the way around. \"SUN\" just says \"...\"" if at("log") == 0 else "\"SUN: NORBERT.\" I've filled it in. In PEN.")
 		"hm_7_log":
 			if at("log") == 0: await _finale(s)
+			elif "watchfedora" not in G.owned: # he quit before it was his, before 0.58.2
+				await s._new_hat("watchfedora")
+				G.cred += 5
+				G.save()
 			elif await HmReports.log_book(s): pass
 			else:
 				var due := G.seconds - float(Extras.box("homes").get("logged", 0.0)) > 300.0

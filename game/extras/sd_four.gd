@@ -140,7 +140,7 @@ static func _dig(s: Story, i: int) -> void:
 	await g.talk([["Norb", "There's something. It's about a foot down. It's..."], ["Norb", "It's a SPOON."], ["Norb", "\"D. FITCH, 1972.\""], ["Norb", "..."], ["Norb", "He was telling the TRUTH. The whole time. And everybody told him it was the WEATHER."]])
 	sub()["spoon"] = true
 	for k in POSTS.size(): g.place.remove("sd_post%d" % k)
-	Sides.found(g, SIDE.id, "His spoon. Two steps past the goalpost, right where they said.")
+	Sides.found(g, SIDE.id, "His spoon. Two steps past the goalpost, right where %s." % ("they said" if count() == HEARD.size() else "he fell"))
 
 
 # ================================================================ Delmar
@@ -168,7 +168,7 @@ static func _kick(s: Story) -> void:
 	var p := g.place
 	g.lock()
 	if not has("told"):
-		await g.talk([["Norb", "Hold out your hand."], [DELMAR, "What's this?"], [DELMAR, "..."], [DELMAR, "That's my name."], ["Norb", "It was two steps past the post. Scoreboard end. You went the RIGHT WAY. The referee heard you, and the scoreboard heard you, and the cheerleader heard you say \"excuse me\"."],
+		await g.talk([["Norb", "Hold out your hand."], [DELMAR, "What's this?"], [DELMAR, "..."], [DELMAR, "That's my name."], ["Norb", "It was two steps past the post. Scoreboard end. You went the RIGHT WAY." + (" The referee heard you, and the scoreboard heard you, and the cheerleader heard you say \"excuse me\"." if count() == HEARD.size() else " I just KNEW. It's what I'd have done, in fog.")],
 			[DELMAR, "..."], [DELMAR, "I'm all right. It's just the wind."], ["Norb", "There's no WIND. ...Yes. It's very windy."], [DELMAR, "Fifty-some years. I'd started to think I made it up."],
 			["Norb", "So that's six. You're down sixty-one to SIX."], [DELMAR, "Well. You get a kick, after."], ["Norb", "You get a WHAT?"], [DELMAR, "After a touchdown. You get to kick it. It's one more point."], ["Norb", "...Have you still got the BALL?"], [DELMAR, "Son, what do you think I'm sitting on?"]])
 		sub()["told"] = true

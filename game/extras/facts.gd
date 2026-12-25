@@ -5,6 +5,9 @@ extends RefCounted
 ## Whatever you're adding to the game, add a few of these. Under 90 letters each. True ones told badly are the best.
 
 const FACTS := [
+	"You can't lose your place in a book. The book knows where it is. It's YOU that's lost.",
+	"They measure a horse in hands. Nobody's ever asked the horse what it measures US in.",
+	"A parade is only a line of people who've all agreed on a DIRECTION. That's how it starts.",
 	"There's no such thing as a quiet town. There's only a town that's stopped TALKING.",
 	"The first newspaper had one page. They've been padding ever SINCE.",
 	"Sand's mostly very small rocks. People pay to LIE on it.",

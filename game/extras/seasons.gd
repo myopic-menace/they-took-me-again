@@ -167,7 +167,7 @@ static func tick(g: Game, dt: float) -> void:
 	show(g.place)
 	_blow(g)
 	_again()
-	if g.place.key == "pudding" and str(g.place.get_meta("sn", now())) != now() and g.norb.position.distance_to(YARD) > 16.0: people(g.place) # not while he's looking
+	if g.place.key == "pudding" and (str(g.place.get_meta("sn", now())) != now() or open() and enough() and not g.place.things.has("sn_yard")) and g.norb.position.distance_to(YARD) > 16.0: people(g.place) # not while he's looking
 	if g.robot or g.busy > 0 or g.place.inside >= 0 or not g.story.cases_open(): return
 	var turn := int((START + float(box().get("t", 0.0)) / YEAR * 4.0))
 	if not box().has("told"): box()["told"] = turn
@@ -196,12 +196,16 @@ static func medal(_id: String) -> bool: return (box().get("all", []) as Array).s
 static func left() -> Array: return [["Seasons in the front yard", (box().get("all", []) as Array).size(), 4, "There's something in Mom's front yard. It's different every season, and it takes a few visits.", "Have a look at Mom's front yard."]] if open() else []
 
 
+## Whether there's anything to make it out of yet.
+static func enough() -> bool: return not (now() == "winter" and _of(SNOW, at()) < 0.35 or now() == "spring" and at() < 0.12 or now() == "autumn" and _of(LITTER, at()) < 0.2)
+
+
 static func people(p: Place) -> void:
 	if p.key != "pudding" or not here(p): return
 	p.remove("sn_yard")
 	p.set_meta("sn", now())
 	if not open(): return
-	if now() == "winter" and _of(SNOW, at()) < 0.35 or now() == "spring" and at() < 0.12 or now() == "autumn" and _of(LITTER, at()) < 0.2: return # there's nothing to make it out of yet
+	if not enough(): return
 	var n := p.put("sn_yard", YARD.x, YARD.z, 0, {"of": now(), "n": num("did", now()), "pick": num("pick", now())}, Places.u("sn_yard", THING[now()].name, "", {"reach": 1.7}))
 	n.set_meta("season", now())
 

@@ -76,6 +76,7 @@ static func note() -> Dictionary:
 	if proved() == 3: return {"hint": "Three theories. Not one of them's what I THOUGHT. Tell Percy, at the lodge.", "at": "@" + PERCY}
 	var g: Game = Game.me
 	var slow := G.seconds - float(sub().get("t", 0.0)) > (60.0 if Settings.level == 0 else 150.0)
+	if many("st") == STUDS.size() and not has("line"): return {"hint": "That's all five studs. I ought to stand on one, and join them up."}
 	if has("book") and not has("line"):
 		var hint := "Brass studs: %d of 5. There's one to a street, in a straight line from the lodge to Maple Street. Look on the sidewalks." % many("st")
 		if g.place.key == "pudding" and g.norb and slow:
@@ -136,6 +137,9 @@ static func use(s: Story, id: String) -> bool:
 		return true
 	if not id.begins_with("sd_st") or id == "sd_stand": return false
 	var i := int(id.trim_prefix("sd_st"))
+	if Sides.on(SIDE.id) and many("st") == STUDS.size() and not has("line"): # he quit in the middle of it, before 0.58.2
+		await _line(s)
+		return true
 	if stud(i) or not Sides.on(SIDE.id):
 		s.g.bark("\"%s.\" %s" % [STUDS[i][3], Fresh.of(["It's good advice. It's held up.", "They did that with a hammer, in 1904, in the DARK."])])
 		return true

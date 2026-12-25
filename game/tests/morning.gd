@@ -48,7 +48,7 @@ func _main(street: bool) -> void:
 	for f: String in ["files", "after_in"]: G.flags[f] = true
 	G.place = "pudding"
 	G.cases["decaf"] = -1
-	G.save()
+	G.save(true)
 	g._continue()
 	await get_tree().create_timer(3.0).timeout
 	NodOff.box()["hard"] = hard

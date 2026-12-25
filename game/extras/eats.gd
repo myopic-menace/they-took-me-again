@@ -154,6 +154,7 @@ static func tick(g: Game, dt: float) -> void:
 	_next -= dt
 	if _next > 0.0 or G.hero != "Norb": return
 	_next = 1.0
+	if Extras.box("nights").has("hour"): return # a night job has a clock of its own, and he may walk out
 	if G.hour < float(box().get("hour", 0.0)) - 6.0: add("day") # it's tomorrow
 	box()["hour"] = G.hour
 	if g.place == null or not g.place.has_meta("eats") or g.norb == null: return

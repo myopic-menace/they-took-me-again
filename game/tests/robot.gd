@@ -493,7 +493,7 @@ func _press(a: String, down: bool) -> void:
 func _quit() -> void:
 	var was := [G.step_id, G.place, G.flags.duplicate(), G.items.duplicate(), g.story.cases_open(), g.norb.position]
 	Input.action_release("g_lecture")
-	G.save()
+	G.save(true)
 	g.title()
 	for i in 3: await get_tree().process_frame
 	g._continue()
@@ -917,14 +917,14 @@ func _daily() -> void:
 		if Daily.on() or Daily.done() != n + 1:
 			fail("it won't close: " + Daily.today_)
 			return
-		G.save()
+		G.save(true)
 		G.restore()
 	if G.daily.pages.size() != Daily.PAGES.size(): fail("only %d pages in two rounds" % G.daily.pages.size())
 	for n in 6: # and old ones, from the pile
 		await g.go("basement", "room")
 		await g.story.use("daycal")
 		if not Daily.on() or G.daily.day == Daily.today_: fail("nothing in the pile")
-		G.save()
+		G.save(true)
 		G.restore()
 		for i in 4:
 			var at := Cases.next("daily")
@@ -1001,7 +1001,7 @@ func _petty() -> void:
 			fail("the drawer's stuck")
 			return
 		if n % 3 == 1: # saved, and picked up again
-			G.save()
+			G.save(true)
 			G.petty = {}
 			G.petty = G.saved().petty
 		var tries := 0

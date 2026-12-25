@@ -452,6 +452,16 @@ static func _flicker(p: Place, hour: float) -> void:
 
 static func _start(p: Place) -> void:
 	_in = p
+	for n: Variant in p.get_meta("pk_own", []): # he's been to another park since, and this one was kept as it was
+		if is_instance_valid(n):
+			p.unblock(n)
+			n.queue_free()
+	var had := p.get_children() + p._still.get_children()
+	_set_out(p)
+	p.set_meta("pk_own", (p.get_children() + p._still.get_children()).filter(func(n: Node) -> bool: return n not in had))
+
+
+static func _set_out(p: Place) -> void:
 	_walks.clear()
 	_afloat = []
 	_dogs = []
@@ -793,6 +803,7 @@ static func _throw(g: Game) -> void:
 		to = at(p, "dogs", [YARD.position.x + 1.0 + randf() * 11.0, YARD.position.y + 1.0 + randf() * 11.0])
 	var ball := Kit.prop("pk_thing", {"k": "ball"})
 	p.add_child(ball)
+	p.get_meta("pk_own", []).append(ball)
 	ball.position = g.norb.position + Vector3(0, 1.2, 0)
 	g.norb.face_to(to)
 	Sound.play("whoosh", -8.0)

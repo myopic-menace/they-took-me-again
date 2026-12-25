@@ -44,7 +44,7 @@ const TOOK := [
 	[[PERCY, "What for?"], ["Norb", "So it looks like there's something going ON in here. Something with robes."], [PERCY, "You know, my father had a cape."], ["Norb", "He was AHEAD of his time."]],
 ]
 const AFTER := [
-	[[PERCY, "Evening. We're at forty-one tonight. There's always room at the end."], ["Norb", "I'm not here to eat. I'm on LID."], [PERCY, "You're both, son. Everybody's both."]],
+	[[PERCY, "Evening. We're at forty-one tonight. There's always room at the end."], ["Norb", "I'm not here to eat. I'm on DUTY."], [PERCY, "You're both, son. Everybody's both."]],
 	[[PERCY, "What goes in first?"], ["Norb", "An onion."], [PERCY, "Correct. It's getting so I like hearing it."]],
 	[["Norb", "Anything to report?"], [PERCY, "Somebody new. Came all the way from the trailers. Didn't say a word, and then he asked for the recipe."], ["Norb", "Did you GIVE it to him?"], [PERCY, "He's got to find the ladles like anybody else."]],
 	[[PERCY, "Leland wants to put pickles in."], ["Norb", "He SWORE."], [PERCY, "He had his fingers crossed. We've added that to the oath."]],
@@ -78,7 +78,7 @@ static func note() -> Dictionary:
 	var g: Game = Game.me
 	var i := last()
 	if i == ALL.size() - 1:
-		if sub().get("no", false): return {"hint": "It's the hall on Last Street. They want to know what was in the bowls. It's all written down on this one's page.", "at": door_id(g.place)}
+		if sub().get("no", false): return {"hint": "It's the hall on Last Street. They want to know what was in the bowls. The bowls I've looked in are on this one's page. If one's missing, I walked PAST it.", "at": door_id(g.place)}
 		return {"hint": "It points at a hall, with its lights on. It's LAST Street. Of course it is. Knock.", "at": door_id(g.place)}
 	var hint := "The last ladle's on %s. The handle points %s." % [ALL[i][5], (ALL[i][2] as String).to_upper()]
 	var slow := G.seconds - float(sub().get("t", 0.0)) > (50.0 if Settings.level == 0 else 120.0)
