@@ -2186,7 +2186,7 @@ func _two() -> Array:
 			g.guard("Guard", "Guard", [Vector3(23.0, 0, 28.0), Vector3(23.0, 0, 32.0), Vector3(30.0, 0, 32.4)])
 			g.place.person("Blurna", 31.0, 15.7, 0),
 		"caught": func() -> void:
-			await _march("lunch", [["Guard", "Sir. The pad is for luggage. Go and sit with your lunch."], ["Guard", "Again? I had just got comfortable."]]),
+			await _march("lunch", [["Guard", "Sir. The pad is for luggage. Go and sit with your lunch."], ["Guard", "Again? I'd only just gotten comfortable."], ["Guard", "Have we met, sir? You've got a very... HANGABLE way of standing."]]),
 		"verbs": {"shippad": "Step on the teleporter"},
 		"on": {"shippad": func() -> void:
 			g.lock()
@@ -2585,9 +2585,9 @@ func _four() -> Array:
 			g.ui.fade(0.0, 0.6)
 			await g.talk([["Norb", "There she goes. Bowling bag. Bowling shoes. Casserole. Who takes a CASSEROLE bowling?"]]),
 		"caught": func() -> void:
-			await say("Mom, bowling", ["Norbert? Is that you behind that very thin tree?", "Honey, if you want to come bowling, you can just say so.", "NORBERT PLUNKETT. Your oven plate's getting cold."][int(G.looked.get("mom_saw", 0)) % 3])
+			await say("Mom, bowling", ["Norbert? Is that you behind that very thin tree?", "Honey, if you want to come bowling, you can just say so.", "NORBERT PLUNKETT. Your oven plate's getting cold.", "I can see your hat, sweetheart. It's a lovely hat. I can see all of it.", "Honey, a mailbox doesn't have SANDALS."][int(G.looked.get("mom_saw", 0)) % 5])
 			G.looked["mom_saw"] = int(G.looked.get("mom_saw", 0)) + 1
-			await say("Norb", "I'm... taking the trash for a walk.")
+			await say("Norb", ["I'm... taking the trash for a walk.", "I'm not Norbert. I'm a SHRUB, ma'am.", "I'm inspecting the sidewalk. It's... all here."][(int(G.looked.mom_saw) - 1) % 3])
 			g.hush()
 			await g.go("pudding", g.get_place("pudding").spots["porch"] + Vector3(-2.2, 0, -0.2))
 			g.ui.fade(0.0, 0.5),
@@ -2775,7 +2775,7 @@ func _five() -> Array:
 			g.hush()
 			g.loose(),
 		"caught": func() -> void:
-			await _march("arrive", [["Guard", "A HUMAN! ...Is it a costume? It's a very sad costume. Back in line, please."], ["Guard", "Sir, the parade is NEXT month."]]),
+			await _march("arrive", [["Guard", "A HUMAN! ...Is it a costume? It's a very sad costume. Back in line, please."], ["Guard", "Sir, the parade is NEXT month."], ["Guard", "Another human costume. That's six today. Yours is the least convincing."], ["Guard", "You've got the knees all wrong, sir. They don't really bend like that."], ["Guard", "It's you again. My son's got the same outfit. He's four."]]),
 		"on": {"giftshop": func() -> void:
 			g.lock()
 			g.face(g.norb, g.place.folk["Vleem 3"])
