@@ -21,7 +21,7 @@ const LIST := [
 	["Ms. Quill", "fedorajob", [["Ms. Quill", "The museum has written to us. We've been made Friends."], ["Norb", "That's how they GET you."], ["Ms. Quill", "There's a tote bag."], ["Norb", "...What SIZE?"]]],
 	["Gus", "fedorajob", [["Gus", "Cow keeps asking about the job."], ["Norb", "What does she SAY?"], ["Gus", "Moo. But like a professional."]]],
 	["Dot", "fedorajob", [["Dot", "You still owe me four dollars, hon. For the idling."], ["Norb", "You turned it OFF."], ["Dot", "I idled inside."]]],
-	["Wanda", "tuesday", [["Wanda", "Morning, sugar. Lovely day. Mind the... oh, no. We've stopped doing that."], ["Norb", "Stopped doing WHAT?"], ["Wanda", "What'll it be, hon?"]]],
+	["Wanda", "tuesday", [["Wanda", "{Part}, sugar. Lovely day. Mind the... oh, no. We've stopped doing that."], ["Norb", "Stopped doing WHAT?"], ["Wanda", "What'll it be, hon?"]]],
 	["Sheriff Buckley", "tuesday", [["Sheriff Buckley", "My car still smells of pond."], ["Norb", "I thought it was a LOOP."], ["Sheriff Buckley", "There's a duck in the glovebox, son. She's got eggs. I'm walking."]]],
 	["Some Kid", "tuesday", [["Some Kid", "I've still got my balloon, mister."], ["Norb", "Radio operator's KNOT."], ["Some Kid", "It's gone all small. I love him."]]],
 	["Mrs. Hendershot", "people", [["Mrs. Hendershot", "I've got my glasses on now, Norbert."], ["Norb", "What do you SEE?"], ["Mrs. Hendershot", "Oh. You're much wider."]]],

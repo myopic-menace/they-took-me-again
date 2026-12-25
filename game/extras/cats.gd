@@ -83,7 +83,7 @@ static func due(g: Game) -> Array:
 	if b.get("now") is Array and int(b.now[0]) == turn_(): return [] if str(b.now[1]) == "" else [str(b.now[1]), int(b.now[2])]
 	var who := ""
 	var spot := 0
-	if randf() < OUT or int(b.get("nowt", 0)) >= DRY:
+	if randf() < OUT or int(b.get("nowt", 0)) >= DRY or "cat" in Today.list(): # that's one he's been told to find
 		var fresh := WHO.filter(func(k: String) -> bool: return not met().has(k))
 		who = (fresh if not fresh.is_empty() and randf() < 0.75 else WHO).pick_random()
 		var l := range(HAUNTS[who].size()).filter(func(i: int) -> bool: return open(HAUNTS[who][i], g))

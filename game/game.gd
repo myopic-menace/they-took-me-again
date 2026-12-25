@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs the game: moves Norb, finds what he can use, keeps the guards honest, and gives the story its verbs.
 
-const VERSION := "0.57.0"
+const VERSION := "0.58.0"
 const ZOOM := {"court": 11.5, "ohioland": 12.5, "museum": 12.5, "quest": 13.0, "airport": 13.0, "sim": 12.5, "noir": 10.5, "lint": 12.0, "plant": 12.5, "basement": 10.0, "noelbase": 10.0, "pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "fair": 14.0, "lanes89": 13.0, "dream": 11.5, "school": 12.5, "noel": 12.5, "noelroof": 13.0, "under": 12.0, "ship": 12.0, "audit": 14.0}
 static var me: Game
 
@@ -141,6 +141,7 @@ func _ready() -> void:
 	halo.light_specular = 0.0
 	halo.light_energy = 0.0
 	stage.world.add_child(halo)
+	for a in args: if a.begins_with("--hour="): Hours.at_all_hours = float(a.trim_prefix("--hour="))
 	if "--claus" in args:
 		G.wipe()
 		story.tell("claus")
@@ -422,6 +423,7 @@ func pause(why := "") -> void:
 	get_tree().paused = true
 	ui.over.z_index = 1 # over whatever's being said, and over a title card
 	ui.hints.modulate.a = 0.0 # those buttons do nothing in here
+	ui.heads.hide() # or it's read through the rows. ui.gd puts it back
 	var back := func() -> void:
 		get_tree().paused = false
 		ui.over.z_index = 0
@@ -436,6 +438,10 @@ func pause(why := "") -> void:
 			back.call()
 			lead(way)
 		rows.insert(rows.size() - 1, ["The dossier", func() -> void: ui.over.add_child(_awake(Dossier.Page.new(with))), 0, "Everybody he's met, and what he's written down about them."])
+	if busy == 0 and story.cases_open() and Today.ready() and not Today.list().is_empty(): rows.insert(1, ["Today's list", func() -> void: ui.over.add_child(_awake(Today.Page.new({"back": _shut, "go": func(way: Array) -> void:
+		_shut()
+		back.call()
+		lead(way)}))), 0, "Three things to do, the way to each, and what's for supper."])
 	if G.hero == "Norb": rows.insert(rows.size() - 1, ["How he's doing", func() -> void: ui.over.add_child(_awake(Moods.Page.new({"back": _shut}))), 0, "The little squares in the corner: what each one does, and what clears it."])
 	if Recall.open(self): rows.insert(2, ["Where was I?", func() -> void: ui.over.add_child(_awake(Recall.Page.new({"back": _shut}))), 0, "The story so far, and what he was in the middle of."])
 	if game_on and not game_on.ended and not is_page(game_on):
@@ -595,9 +601,18 @@ func go(which: String, spot: Variant, turn := 45.0, quick := false) -> void:
 	stage.want_zoom = _closeness()
 	stage.zoom = stage.want_zoom
 	stage.light(hour)
-	Sound.music(place.tune if which not in ["pudding", "up_town"] or hour < 19.5 and hour > 6 else "night")
+	Sound.music(tune())
 	route = PackedVector3Array()
 	near = ""
+
+
+## What's playing here at this hour.
+func tune() -> String: return place.tune if place.key not in ["pudding", "up_town"] or Hours.light(hour) else "night"
+
+
+## It's got dark, or light, while he was out in it.
+func retune() -> void:
+	if place and Sound._playing in [place.tune, "night"]: Sound.music(tune())
 
 
 ## What he walks on, by the pattern it's drawn with. Anything else is hard.
@@ -619,7 +634,7 @@ func _air() -> String:
 	if place.key in ["ship", "audit", "home", "noelbase"]: return "airship"
 	if place.key in ["under", "bunker"]: return "aircave"
 	if not place.sky or place.inside >= 0: return "airroom"
-	return "airday" if hour > 6.5 and hour < 19.5 and place.key not in ["noel", "noelroof"] else "airnight"
+	return "airday" if Hours.light(hour - 0.2) and Hours.light(hour) and place.key not in ["noel", "noelroof"] else "airnight"
 
 
 func dress(k: String, v: String) -> void:
@@ -734,6 +749,7 @@ func wait(s: float) -> void:
 
 
 func say(who: String, text: String, alias := "") -> void:
+	text = Hours.fit(text)
 	ui.say(who, text, alias)
 	Dossier.heard(who)
 	ui.face.material = stage.faces if stage.ink > 0.0 else null
@@ -783,8 +799,33 @@ func hush() -> void:
 
 func play(m: Mini) -> float:
 	lock()
-	game_on = m
 	hush()
+	var o_ := m.o.duplicate(true) if m.matters() > 1 else {}
+	var s := await _go(m)
+	var best := s
+	while not robot and m.matters() > 1 and not m.robot and not m.has_meta("once") and not m.o.has("once") and s < Juice.POOR and Settings.lent < 0 and not stopper.is_valid():
+		var script_: GDScript = m.get_script()
+		var name_ := m.top_line
+		if not Settings.helping: Juice.keep(name_, s)
+		m.set_process(false) # it stands still behind the question
+		m.set_process_input(false)
+		if not await Juice.again(self, name_, s): break
+		m.queue_free()
+		m = script_.new(o_.duplicate(true))
+		s = await _go(m)
+		best = maxf(best, s)
+	Badges.played(m, best, m.robot and not robot)
+	m.queue_free()
+	Settings.helping = false
+	ui.way_out.visible = false
+	Sound.static_noise(0.0)
+	loose()
+	return best
+
+
+## One go at it.
+func _go(m: Mini) -> float:
+	game_on = m
 	m.robot = robot
 	if not robot and not is_page(m): m.hold_on(0.7)
 	Settings.asked = false
@@ -806,16 +847,12 @@ func play(m: Mini) -> float:
 		if _robot.clumsy and not is_page(m): _robot.flail(m)
 		else: m.robot = true
 	var s: float = await m.over
-	Badges.played(m, s, m.robot and not robot)
 	if not robot and not is_page(m) and not m.robot: # it's counted over all his goes at it
 		if s >= Badges.GOOD: _missed.erase(_kind(m))
 		else: _missed[_kind(m)] = _missed.get(_kind(m), 0) + maxi(1, Sound.bad - wrong)
-	Settings.helping = false
 	game_on = null
 	ui.way_out.visible = false
-	m.queue_free()
 	Sound.static_noise(0.0)
-	loose()
 	return s
 
 
@@ -981,6 +1018,7 @@ func _errand() -> String:
 
 
 func bark(text: String, who: Node3D = null) -> void:
+	text = Hours.fit(text)
 	var p := who if who else norb
 	if p == null:
 		return
@@ -1373,7 +1411,7 @@ var _medal := 0.0 # since he last looked in the mirror
 func _process(dt: float) -> void:
 	if not robot: Kit.get_ahead(20.0 if playing and ui.black.color.a > 0.99 else 2.0 if playing else 4.0)
 	if absf(hour - _light_to) > 0.01:
-		hour = move_toward(hour, _light_to, dt * 1.6) if ui.black.color.a < 0.99 else _light_to # nobody sees the hands go round in the dark
+		hour = Hours.wind(hour, _light_to, dt) if ui.black.color.a < 0.99 else _light_to # nobody sees the hands go round in the dark
 	stage.light(hour)
 	if not playing or norb == null or place == null:
 		return
@@ -1436,10 +1474,12 @@ func _process(dt: float) -> void:
 	var c := way_to if way_to != "" else story.case_id()
 	_aims = [story.goal_id(), c]
 	var on_case := Track.on_case() or way_to != ""
+	var todays := Today.corner() if way_to == "" and G.follow == "" and Track.story_goal() == "" else ["", ""]
 	ui.target_case = story.target(c) if c != "" and not Otherwise.lost(self) else null
 	if way_to != "": ui.case_line("To: " + ("where it goes" if errand[2] == "there" else str(errand[2])), "Till I'm there. Then it's back to what I was doing.")
+	elif todays[0] != "": ui.case_line(todays[0], todays[1])
 	else: ui.case_line(Track.title(G.follow) + ("   " + Cases.tally(G.follow) if Cases.clues(G.follow).y > 0 else "") if on_case or Track.waiting() else "", story.case_hint(G.follow) if on_case or Track.waiting() else "")
-	ui.tracking("ERRAND" if way_to != "" else Track.kind(G.follow if on_case else Track.STORY) if Track.here() else "", ("%s The notebook" if Track.book() else "%s Change") % Controls.key("board") if Track.choice() and Hints.wanted("track", self) else "", on_case, story.now.get("only_case", "") == "" or not on_case)
+	ui.tracking("ERRAND" if way_to != "" else Track.kind(G.follow if on_case else Track.STORY) if Track.here() and todays[0] == "" else "", ("%s The notebook" if Track.book() else "%s Change") % Controls.key("board") if Track.choice() and Hints.wanted("track", self) else "", on_case, story.now.get("only_case", "") == "" or not on_case)
 	var hh := int(hour) % 24
 	ui.clock.text = "%d:%02d %s" % [(hh + 11) % 12 + 1, int(fmod(hour, 1.0) * 60), "AM" if hh < 12 else "PM"] if place.sky and place.key not in ["home", "hill", "lake", "fair"] or place.key == "basement" else {"home": "HALF PAST GOO", "moon": "STILL THURSDAY", "mall": "ALWAYS NOON", "hill": "LATE", "lake": "BUG O'CLOCK", "fair": "TENDER O'CLOCK", "office": "OFFICE HOURS", "plant": "TOUR TIME", "airport": "NOW BOARDING", "sim": "12:00 12:00", "noir": "8:14, STILL", "lint": "LAUNDRY DAY", "dream": "ZZZ O'CLOCK", "school": "PAST THE BELL", "under": "3:33 AM", "zib": "HALF PAST GOO", "con": "HUMAN O'CLOCK"}.get(place.key, Extras.table("PLACES").get(place.key, {}).get("clock", "??:??"))
 	if busy == 0 and ui.over.get_child_count() == 0:

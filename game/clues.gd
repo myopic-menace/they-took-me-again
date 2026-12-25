@@ -168,6 +168,7 @@ static func line(id: String, n: int) -> String:
 	var c := Cases.find(id)
 	if n < 0 or n >= c.get("stops", []).size(): return ""
 	if c.stops[n].has("got"): return c.stops[n].got
+	n = int(c.stops[n].get("slot", n)) # he may have done two of them the other way round
 	if Plus.changed(id) and AGAIN.has(id) and int(Plus.MIXED[id].clue[0]) == n: return AGAIN[id]
 	return GOT[id][n + 1] if GOT.has(id) and n + 1 < GOT[id].size() else ""
 
@@ -184,8 +185,11 @@ static func got(id: String) -> Array:
 
 ## Which of them gives it away.
 static func tell(id: String) -> int:
-	if Plus.changed(id): return int(Plus.MIXED[id].clue[0])
-	return int(Cases.find(id).get("tell", GOT[id][0] if GOT.has(id) else -1))
+	var c := Cases.find(id)
+	var n: int = Plus.MIXED[id].clue[0] if Plus.changed(id) else c.get("tell", GOT[id][0] if GOT.has(id) else -1)
+	for i in c.get("stops", []).size():
+		if int(c.stops[i].get("slot", i)) == n: return i
+	return n
 
 
 ## He skipped to the end, the second time around: he's going on memory, so there's nothing written down.

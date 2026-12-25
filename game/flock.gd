@@ -699,6 +699,8 @@ class Budget extends Mini:
 	var line := ""
 	var x := 1.0
 
+	func matters() -> int: return 1
+
 	func auto() -> void:
 		end()
 

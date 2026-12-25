@@ -514,6 +514,8 @@ class Swallow extends Mini:
 	var burst := 0.0
 	var words := ""
 
+	func matters() -> int: return 1
+
 	func auto() -> void:
 		end(1.0)
 

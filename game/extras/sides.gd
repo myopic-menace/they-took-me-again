@@ -1,7 +1,7 @@
 class_name Sides
 extends RefCounted
 ## Side missions around town. They've nothing to do with who runs Pudding Falls, and nothing else ever needs one. One new one
-## turns up at a time, and it waits. Most have no arrow: what he knows so far is in the corner and in The Files, in his words.
+## turns up at a time, and it waits. If he doesn't come across it, there's another, up to three. Most have no arrow: what he knows so far is in the corner and in The Files, in his words.
 ##
 ## One mission, one file, sd_<name>.gd, hooked in by having these (all static). Plans and endings: docs/spoilers/sides-SPOILERS.md
 ##   const SIDE := {"id": "sd_x", "n": 1 (its turn), "title", "lead", "sticker", "truth"}
@@ -95,10 +95,11 @@ static func people(p: Place) -> void:
 	if p.key != "pudding" or G.hero != "Norb" or G.special != "" or not Pace.open("sides") or not Game.me.story.cases_open(): return
 	if G.seconds < float(box().get("next", 0.0)): return
 	var l := _sorted().filter(func(f: GDScript) -> bool: return at(f.SIDE.id) != DONE and f.can(p))
-	if l.any(func(f: GDScript) -> bool: return at(f.SIDE.id) == WAITING) or l.filter(func(f: GDScript) -> bool: return at(f.SIDE.id) == ON).size() > 1: return
+	if l.filter(func(f: GDScript) -> bool: return at(f.SIDE.id) == WAITING).size() > 2 or l.filter(func(f: GDScript) -> bool: return at(f.SIDE.id) == ON).size() > 1: return
 	for f: GDScript in l:
 		if at(f.SIDE.id) == NONE:
 			put(f.SIDE.id, WAITING)
+			box()["next"] = G.seconds + REST * 2.0 # he hasn't come across it by then, so there's another, somewhere else
 			if has(f, "people"): f.call("people", p) # it may have had its turn already
 			return
 

@@ -222,7 +222,7 @@ static func tick(g: Game, _dt: float) -> void:
 	if p == null or not p.has_meta("wa_here") or g.busy > 0 or _talking: return
 	for who: String in p.get_meta("wa_here"):
 		if who in p.get_meta("wa_said") or p.has_meta("wa_c_" + who) or not p.folk.has(who): continue
-		if p.folk[who].position.distance_to(g.norb.position) < 4.6:
+		if p.folk[who].position.distance_to(g.norb.position) < 4.6 and p.clear(p.folk[who].position, g.norb.position):
 			p.set_meta("wa_c_" + who, true)
 			g.bark("Psst. Pins." if who == "Beryl" else TALES[who].call if not through(who) else "Hey, it's Norb!", p.folk[who])
 			return

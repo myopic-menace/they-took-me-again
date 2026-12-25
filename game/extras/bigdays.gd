@@ -626,6 +626,8 @@ class Joust extends Mini:
 	var good := false
 	var brace := 0.0
 
+	func matters() -> int: return 1
+
 	func auto() -> void: end(1.0)
 
 	func step(dt: float) -> void:
@@ -701,6 +703,8 @@ class Soup extends Mini:
 	var said := ""
 	var said_t := 0.0
 	var drops: Array = []
+
+	func matters() -> int: return 1
 
 	func auto() -> void: end(1.0)
 
@@ -791,6 +795,8 @@ class Death extends Mini:
 	var lean := 0.0
 	var state := 0 # going, gone (for now)
 	var gap := 0.0
+
+	func matters() -> int: return 1
 
 	func beat() -> float: return Shower.by(0.72, 0.54) - act * 0.035
 

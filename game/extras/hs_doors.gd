@@ -77,9 +77,12 @@ static func knocks(at: String, who: String, up: bool) -> Array:
 		box["z_" + at] = z + 1
 		return ASLEEP[z % ASLEEP.size()]
 	var l: Array = DOORS[who].knocks
-	var n := int(box.get("k_" + at, 0))
+	var before := HsAgain.voice(at, who) # and every house after the first starts further on
+	var first := not box.has("k_" + at)
+	var n := int(box.get("k_" + at, before % l.size()))
 	box["k_" + at] = n + 1
-	return l[n] if n < l.size() else l[l.size() - 2 + n % 2]
+	var said: Array = l[n] if n < l.size() else l[l.size() - 2 + (n - l.size()) % 2]
+	return ["N: " + Fresh.of(HsAgain.VOICES)] + said if first and before > 0 else said
 
 
 static func hear(s: Story, lines: Array) -> void:

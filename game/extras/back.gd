@@ -315,11 +315,11 @@ static func _order(g: Game, n: int) -> void:
 	if num("order") > 0:
 		await g.talk([["The Speaker", "PLEASE PULL FORWARD TO THE SECOND WINDOW, SIR."], ["Norb", "Where IS it?"], ["The Speaker", "AFTER THE FIRST ONE, SIR."]] if n % 2 else [["Norb", "Is it READY?"], ["The Speaker", "IT'S BEEN READY SINCE BEFORE YOU ASKED, SIR. THAT'S OUR PROMISE." if ready_() else "NEARLY, SIR. HE'S WASHING IT."]])
 		return
-	g.lock()
 	await g.talk(HELLO_[mini(num("orders"), HELLO_.size() - 1)] if n == 0 or num("orders") < HELLO_.size() else [["The Speaker", "GO AHEAD WHEN YOU'RE READY, SIR."]])
 	g.lock()
 	var i := await g.ask(FOOD.map(func(q: Array) -> String: return q[0]))
 	g.hush()
+	g.loose()
 	if i == FOOD.size() - 1:
 		await g.talk([["The Speaker", "TAKE YOUR TIME, SIR. I'M HERE TILL FIVE."]])
 		return
@@ -368,12 +368,12 @@ static func _toll(g: Game, n: int) -> void:
 	if num("toll"):
 		g.bark(["\"GOOD FOREVER.\" I showed it my ticket. It's a booth. I like to be POLITE.", "Nobody's in there. The stool's still turning.", "There's a dollar in the tray. I put it there. Now somebody ELSE can be let through."][n % 3])
 		return
-	g.lock()
 	await g.talk([["Norb", "\"TOLL. ONE DOLLAR. EXACT CHANGE.\" There's nobody IN it."], ["Norb", "There's a tray. \"NEED A DOLLAR, TAKE A DOLLAR.\" There's a dollar in it. There's exactly ONE."]] if n == 0 else [["Norb", "One dollar. Or somebody else's."]])
 	g.lock()
 	var i := await g.ask(["Pay $1", "Use the dollar in the tray", "(Not yet)"])
 	g.hush()
-	if i == 2: return g.loose()
+	g.loose()
+	if i == 2: return
 	if i == 0 and not Purse.spend(1):
 		await g.talk([["Norb", "I haven't GOT a dollar. I've got a button, and a very good REASON."], ["Norb", "...That's what the tray's for."]])
 		i = 1
@@ -406,6 +406,7 @@ static func _ice(g: Game, n: int) -> void:
 	people(g.place)
 	g.stage.shake = 0.5
 	Sound.play("thud")
+	g.loose()
 	await g.talk([["Norb", "...That's what it was WAITING for."], ["Norb", "And the cone came off. The big one. Off the ROOF."], ["Norb", "There's a tag on it. \"FOR WHOEVER FINISHES THE SONG.\""], ["Norb", "I'm going to need a bigger YARD."]])
 	g.ui.toast("The Big Cone", "It's nine feet tall. It's going on his front lawn.", Color("ffb0c0"))
 	G.save()
