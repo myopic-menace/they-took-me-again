@@ -5,7 +5,7 @@ extends RefCounted
 ##
 ## Sides.sub("sd_ticket"): form (he's asked at City Hall), plate (what's on it, from 1), won (it's thrown out), how (the inspection, 0 to 1), k, t.
 
-const SIDE := {"id": "sd_ticket", "n": 3.5, "title": "Left Standing", "sticker": "question",
+const SIDE := {"id": "sd_ticket", "n": 2.9, "title": "Left Standing", "sticker": "question",
 	"lead": "It's a parking ticket. \"VEHICLE: LARGE. BLACK. MAKE: PLUNKETT.\" I haven't got a CAR.",
 	"truth": "I've always wanted to meet whoever makes the rules around here. He's got very good HANDWRITING."}
 const HIM := "Officer Tweed"

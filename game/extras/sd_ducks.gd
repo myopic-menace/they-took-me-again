@@ -5,7 +5,7 @@ extends RefCounted
 ##
 ## Sides.sub("sd_ducks"): quack (who's doing it), asked (who he's tried), show (how well it went, 0 to 1), k (which line's next).
 
-const SIDE := {"id": "sd_ducks", "n": 2.5, "title": "Six Ducks (Please Count)", "sticker": "eye",
+const SIDE := {"id": "sd_ducks", "n": 1.5, "title": "Six Ducks (Please Count)", "sticker": "eye",
 	"lead": "There's a letter taped over the duck sign. The COUNTY's coming to count them. And the Park Keeper's gone the color of MILK.",
 	"truth": "I've spent my life looking for the man behind the cover-up. He was up to his neck in a pond. He had a RING on."}
 const KEEPER := "Park Keeper"
