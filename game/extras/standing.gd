@@ -101,11 +101,6 @@ static func close(s: Story, c: Dictionary, first: bool) -> void:
 	if o.rank > 0: s.g.bark(RANKS[o.rank][3])
 
 
-## What the file says it pays, before he's closed it.
-static func offer(id: String) -> String:
-	return "Pays %d point%s, 1 more for a first try." % [pays(id), "" if pays(id) == 1 else "s"]
-
-
 ## The end of a chapter. He never sees who does it.
 static func chapter() -> void:
 	if G.special != "": return

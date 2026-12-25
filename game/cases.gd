@@ -1226,9 +1226,6 @@ class Files extends Mini:
 				draw_colored_polygon(PackedVector2Array([r.position + Vector2(2, 9), r.position + Vector2(9, 16), r.position + Vector2(2, 23)]), Color("2a7a4a"))
 			if Track.now() == id:
 				draw_circle(r.position + Vector2(r.size.x - 17, 16), 8, Color("d8322a"))
-		var shut_ := l.filter(_shut).size()
-		var all_ := l.filter(func(k: String) -> bool: return k != Track.STORY).size()
-		text(area.position + Vector2(32, 490), "%d open, %d closed.%s" % [all_ - shut_, shut_, " More will turn up." if all_ < Cases.LIST.size() else ""], 17 if Settings.large else 20, UI.DIM)
 		if l.any(func(k: String) -> bool: return not _shut(k) and Track.where(k) == Game.me.place.key):
 			var o := area.position + Vector2(32, 516)
 			draw_colored_polygon(PackedVector2Array([o + Vector2(0, -14), o + Vector2(7, -7), o]), UI.GREEN)
@@ -1253,8 +1250,6 @@ class Files extends Mini:
 			draw_rect(Rect2(page.position + Vector2(12, 374), Vector2(426, 32)), Color("a83028") if on else Color("3a6a3a"))
 			text(page.position + Vector2(24, 397), does(id), 20, Color("f4efdc"), Kit.bold)
 		if tall > sheet.size.y + 4.0:
-			var more := scroll < tall - sheet.size.y - 2.0
-			text(area.position + Vector2(410, 490), "%s: %s" % [Controls.key("read"), "there's more" if more else "back up"], 20, UI.TEXT if more else UI.DIM)
 			draw_rect(Rect2(page.end.x - 6, page.position.y + 6 + scroll / tall * sheet.size.y, 4, sheet.size.y * sheet.size.y / tall), Color("a83028", 0.6))
 
 	## What the button does to this one, or what it's done already.
@@ -1284,8 +1279,7 @@ class Files extends Mini:
 		sheet.draw_texture_rect_region(stickers, Rect2(-52, -52, 104, 104), Art.sticker(id))
 		sheet.draw_set_transform(Vector2.ZERO)
 		y = _para(y, Kit.bold, Track.title(id), 28, ink, 300)
-		if not _shut(id) and Track.title(id).to_upper() != "THE " + Track.kind(id): y = _para(y, Kit.bold, _sort(id), 19, Color("3a6a3a"), 300)
-		if not _shut(id) and c.has("q") and not c.has("tip") and not c.has("daily"): y = _para(y, Kit.bold, Standing.offer(id), 18, Color("7a5a20"), 300)
+		if not _shut(id) and _waits(id): y = _para(y, Kit.bold, "The main story waits.", 19, Color("3a6a3a"), 300)
 		y += 6
 		y = maxf(y, 112.0 - scroll)
 		if id == Track.STORY:
@@ -1329,13 +1323,9 @@ class Files extends Mini:
 		draw_rect(Rect2(at + Vector2(0, 7), Vector2(300, 5)), Color(UI.DIM, 0.35))
 		draw_rect(Rect2(at + Vector2(0, 7), Vector2(300 * Standing.along(G.cred), 5)), Standing.GOLD)
 
-	## What sort of thing it is, and whether he's got time for it.
-	func _sort(id: String) -> String:
-		if id == Track.STORY or Track.kind(id) == "CHORE": return Track.kind(id)
-		if Cases.part(id) == 0: return "MAIN STORY"
-		if Cases.part(id) == 1: return "QUICK CASE"
-		if Cases.part(id) == 3: return "AROUND TOWN"
-		return "LONG EPISODE" + (". The main story waits." if Track.kind(Track.STORY) == "MAIN STORY" and Track.story_goal() != "" else "")
+	## A long one, that keeps him from the main story. What sort the others are is over them in the list.
+	func _waits(id: String) -> bool:
+		return id != Track.STORY and Track.kind(id) != "CHORE" and Cases.part(id) == 2 and Track.kind(Track.STORY) == "MAIN STORY" and Track.story_goal() != ""
 
 	## The main story, or the mission he's in the middle of: what he's meant to be doing, and what's happened so far.
 	func _story(y: float, ink: Color) -> void:

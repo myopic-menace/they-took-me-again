@@ -200,18 +200,18 @@ func _ready() -> void:
 	warning.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9))
 	warning.add_theme_constant_override("shadow_outline_size", 8)
 	_place(warning, [0, 0, 1, 0], [0, 92, 0, 132])
-	hint_box = panel(Color(0.045, 0.045, 0.055, 0.86), Color(GREEN, 0.5), 5)
+	hint_box = panel(Color(0.045, 0.045, 0.055, 0.86), Color(GREEN, 0.5), 3)
 	var round_: StyleBoxFlat = hint_box.get_theme_stylebox("panel")
 	round_.set_corner_radius_all(24)
-	round_.content_margin_left = 14
-	round_.content_margin_right = 16
+	round_.content_margin_left = 10
+	round_.content_margin_right = 12
 	hint_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	hints = words("", 23, TEXT)
+	hints = words("", 17, TEXT)
 	hint_box.add_child(hints)
 	add_child(hint_box)
 	hint_box.modulate.a = 0.0
-	prompt = panel(Color(0.03, 0.03, 0.04, 0.86), Color(0.54, 1.0, 0.78, 0.6), 7)
-	prompt_label = words("", 21)
+	prompt = panel(Color(0.03, 0.03, 0.04, 0.86), Color(0.54, 1.0, 0.78, 0.6), 4)
+	prompt_label = words("", 17)
 	prompt.add_child(prompt_label)
 	add_child(prompt)
 	prompt.visible = false
