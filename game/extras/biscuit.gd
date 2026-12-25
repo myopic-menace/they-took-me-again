@@ -215,7 +215,7 @@ static func _north(p: Place) -> void:
 	_put(p, "mower", 46.4, 76.0, 40, {}, u("bsc_mower", "A lawn mower", "It's still warm. The grass isn't any shorter. So what's it been DOING?"))
 	_put(p, "bsc_veg", 77.0, 76.0, 0, {"n": 5})
 	for i in 5: _put(p, "gnome", 80.4 + i * 1.1, 76.2 + sin(i * 1.3) * 0.7, 180, {"c": ["c83a3a", "3a6ac8", "e8b83a", "4a9a5a", "8a4aa8"][i]}, u("bsc_gnomes", "Five gnomes", "They're all facing the fence. There's a hole in it. They're WATCHING something.") if i == 2 else {})
-	_put(p, "slide", 108.0, 76.2, 200)
+	_put(p, "slide", 108.0, 76.2, 180)
 	_put(p, "bsc_pool", 113.0, 76.4)
 
 
@@ -259,7 +259,7 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.size = v(0, 0, 0)
 			m.cyl(v(0, 0, 0), 0.36, 0.31, 0.07, Color("a8a294").darkened((n % 3) * 0.06), 13, 0, 7)
 		"bsc_fence":
-			m.size = v(w, 0.9, 0.12)
+			m.size = v(w, 0.9, 0.18) # any thinner, and Place.put lets him walk through it
 			var c := Color(o.get("c", "e8e4d8"))
 			var k := maxi(2, int(w / 0.3))
 			for i in k: m.box(v(-w / 2 + (i + 0.5) * w / k, 0.4, 0), v(0.14, 0.8 - (i % 2) * 0.05, 0.03), c)
@@ -491,6 +491,8 @@ static func robot(g: Game) -> void:
 		if not p.folk.has(who): bad.call("no " + who)
 		else:
 			for i in SAYS[who].size() + 1: await s.use("@" + who)
+	for n: Node in p._still.get_children():
+		if n.get_meta("kind", "") == "bsc_fence" and not p.hits(n.position, 0.1): bad.call("he can walk through the fence at %.1f, %.1f" % [n.position.x, n.position.z])
 	var from := p.cell(p.nearest_free(Vector3(66.0, 0, 99.0)))
 	for id: String in p.things:
 		if not id.begins_with("bsc_"): continue
