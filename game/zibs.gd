@@ -135,7 +135,7 @@ func steps() -> Array:
 		"cast": folk,
 		"on": {"@Glorna": func() -> void:
 			await g.talk([["Glorna", "Zibbert? You're UP. You're up, and you're on the CARPET."], ["Zib", "I'm going out, Mother. It's for science."], ["Glorna", "OUT out?"], ["Zib", "To a dome."], ["Glorna", "Will there be other young people there?"], ["Zib", "There'll be EXPERTS."],
-				["Glorna", "..."], ["Glorna", "I'm not crying. It's the onions. They're screaming ones."], ["Glorna", "Take a jacket. And if you see my friend Barb, be nice. She's in town for it. You'll know her, love. She's got a VERY good costume."]])
+				["Glorna", "..."], ["Glorna", "You'll be home by supper. Whatever a supper is. You explained it twice."], ["Glorna", "Take a jacket. And if you see my friend Barb, be nice. She's in town for it. You'll know her, love. She's got a VERY good costume."]])
 			s.done("z_leave")}},
 
 	{"id": "z_tube", "hero": "Zib", "no_cases": true, "place": "home", "back": "hall", "goal": "Go to Human-Con", "sub": "The tube to the Civic Dome's on the plaza. Outside. Past all the sky.", "at": "home:contube", "need": ["z_there"],
@@ -215,7 +215,7 @@ func steps() -> Array:
 			ok += 1 if i == 2 else 0
 			await say("Professor Gloob", ["To a SANDWICH, perhaps.", "We tried. It kept asking for the manager.", "..."][i])
 			if i == 2:
-				await say("Professor Gloob", "In thirty years, nobody's ever said that one.")
+				await say("Professor Gloob", "Thirty years of that question, and I've only got a card for the OTHER two answers.")
 			await say("Professor Gloob", ["Zero out of three. We're short of contestants. You're in.", "One out of three. That's a professorship, where I'm from. You're in.", "Two out of three. You're in.", "Full marks. Have you considered leaving the house more?"][ok])
 			await say("Zib", "In WHAT?")
 			await say("Professor Gloob", "The Human Lookalike Contest, dear boy. You're contestant two.")

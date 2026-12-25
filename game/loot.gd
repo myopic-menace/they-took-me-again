@@ -4,7 +4,7 @@ class_name Loot
 ## id: [name, words, kind]. "food" can be eaten, "shiny" is money to a raccoon, the rest is for keeping.
 const FINDS := {
 	"tender": ["Pocket tender", "Cold. Still crisp. There's always one more.", "food"],
-	"nugget": ["Decoy nugget", "A nugget. In a TENDER town. I'll eat it, but I won't respect it.", "food"],
+	"nugget": ["Decoy nugget", "A nugget. In a TENDER town. I'll eat it. We won't make eye contact.", "food"],
 	"fizzcan": ["Half a Mountain Fizz", "It's flat. It's warm. It's mine now.", "food"],
 	"cookie": ["Raisin cookie", "It let me believe it was chocolate. This is why I've got trust issues.", "food"],
 	"jerky": ["Gas station jerky", "Best before a year that hasn't got enough numbers in it.", "food"],
@@ -42,7 +42,7 @@ const FINDS := {
 	"yoyo": ["Yo-yo", "It goes down. It doesn't come back. That's just a ROCK, on a string.", ""],
 	"cdrom": ["900 free hours", "Of the internet. It's from 1996. That's how it all STARTED.", ""],
 	"stapler": ["Red stapler", "It's got somebody's name scratched off it.", ""],
-	"spork": ["A spork", "Neither one thing nor the other. I've never felt so understood by cutlery.", ""],
+	"spork": ["A spork", "Neither one thing nor the other. It gets asked to everything, and it's not the best at any of it. Hello.", ""],
 	"manual": ["Manual: how to use manuals", "Chapter one's called \"STOP\".", ""],
 	"whistle": ["Dog whistle", "I can hear it. I'm not going to think about why.", ""],
 	"pog": ["A pog", "Do you know what this was WORTH, in 1995? Nothing. But we didn't KNOW.", ""],
@@ -279,7 +279,7 @@ const LIKELY := {"kitchen": 0.25, "clothes": 0.3, "paper": 0.2, "garage": 0.35, 
 ## What he says when there's nothing.
 const NOTHING := {
 	"kitchen": ["Nothing. Just kitchen things, being USED.", "It's all plates. Not one SECRET plate.", "Oven mitts. A left and a left. Somebody's got a SYSTEM.", "It's a whisk, and nothing to whisk. I know the feeling.", "Four measuring cups. They all agree with each other. That's REHEARSED.", "There's a drawer liner. Under it, there's more drawer.", "Clean. All the way to the back. Mom would like these people."],
-	"clothes": ["It's just clothes. They're FOLDED. Who does that?", "Nothing in the pockets. I checked them twice.", "It smells of lavender. Somebody's hiding something, or somebody's TIDY.", "Sweaters. They're in order. Light to dark. I respect it.", "Everything in here has been ironed. Even the sleeves of the scarf.", "Hangers. All facing the same way. Like they're WAITING.", "It's all beige. That's either no secrets or ONE secret."],
+	"clothes": ["It's just clothes. They're FOLDED. Who does that?", "Nothing in the pockets. I checked them twice.", "It smells of lavender. Somebody's hiding something, or somebody's TIDY.", "Sweaters. They're in order. Light to dark. It's like a sunset that BUTTONS.", "Everything in here has been ironed. Even the sleeves of the scarf.", "Hangers. All facing the same way. Like they're WAITING.", "It's all beige. That's either no secrets or ONE secret."],
 	"paper": ["It's bills. It's only bills. Poor guy.", "Nothing. It's in alphabetical order, and it's STILL nothing.", "A warranty. For a toaster. They kept the ENVELOPE.", "Blank paper. Or very, very faint writing. ...No. Blank.", "It's a folder marked \"MISC\". There's a smaller folder in it, marked \"MISC\".", "Rubber stamps. \"PAID.\" \"PAID.\" \"PAID.\" Good for them.", "Somebody's kept every receipt since they moved in. None of them's for anything GOOD."],
 	"garage": ["Just tools. And they're all where they GO.", "Sawdust. Ordinary sawdust.", "Nails, by size. In baby food jars. This is the most honest man in town.", "An extension cord. Wound up PROPERLY. I closed it again, out of respect.", "There's an outline where a wrench goes. The wrench is in it. Nothing to see here.", "Half a can of white paint. I looked under it. It's a ring of white paint.", "Twine. A lot of twine. Not enough to be suspicious. I checked with my HANDS."],
 	"trash": ["It's just trash. I've got STANDARDS.", "Somebody's already been through this. PROFESSIONALLY.", "It's been rinsed. They rinse their TRASH here.", "Newspaper. Yesterday's. The crossword's done, in pen. Show-off.", "A pizza box, folded flat. No clues. No pizza either.", "It's a new bag. Somebody got here before the evidence did.", "Junk mail. They didn't even open it. That's how you MISS things."],

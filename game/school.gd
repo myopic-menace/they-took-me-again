@@ -40,7 +40,7 @@ func _dress(p: Place) -> void:
 	if not p.has_meta("grad"):
 		p.set_meta("grad", true)
 		p.put("gradstage", 15.0, 28.8, 0, {}, {"free": true})
-		p.put("clothbanner", 15.0, 24.0, 0, {"t": "CLASS OF 2008\n(AND LATER)", "w": 7.0}, {"free": true})
+		p.put("clothbanner", 15.0, 24.0, 0, {"t": "CLASS OF 2002\n(AND LATER)", "w": 7.0}, {"free": true})
 		p.put("balloons", 10.2, 30.6)
 		p.put("balloons", 19.8, 30.6)
 	p.person("Moss, principal", 17.8, 28.8, 0, "stand", "Mr. Moss, everything")
@@ -216,7 +216,7 @@ func steps() -> Array:
 			s.right = 2
 			var i := await g.ask(["\"You're a GHOST!\"", "\"You're from the BUREAU!\"", "\"You're the JANITOR!\""])
 			s.right = -1
-			await say("Mr. Moss", ["No, no. I'd have saved on lunches.", "They did send a man. I gave him a D.", "Twenty nine years. Yes."][i])
+			await say("Mr. Moss", ["No, no. I'd have saved on lunches.", "They did send a man. I gave him a D.", "Twenty two years. Yes."][i])
 			await say("Mr. Moss", "They closed it over a summer. I came in to do the floors, and there was nobody to do them for.")
 			await say("Mr. Moss", "Then somebody knocked. Wanted to finish her math. And I thought, well. I've HEARD all the lessons. I've been mopping behind them since 1996.")
 			await say("Norb", "Eleven years. On your OWN?")
@@ -252,7 +252,7 @@ func steps() -> Array:
 			g.norb.turn(0.0, true)
 			g.cam(Vector3(15.0, 0, 31.6), 9.5)
 			await g.wait(0.8)
-			await say("Mr. Moss", "Class of 2008. Norbert Plunkett. One credit. Gym.")
+			await say("Mr. Moss", "Class of 2002. Norbert Plunkett. One credit. Gym.")
 			await say("Mr. Moss", "He'd like to say a few words. I've asked him to keep it under an hour.")
 			var i := await g.ask(["\"I'd like to thank me.\"", "\"The truth is in THIS ROOM.\"", "\"...I didn't prepare anything.\""])
 			await say("Norb", ["I'd like to thank me. I did most of it. In the LAST FOUR HOURS.", "The truth's in this room! It's in ALL of us! It's mostly in ME!", "I didn't prepare anything. I've been saying that for sixteen years."][i])

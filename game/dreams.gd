@@ -81,7 +81,7 @@ const LIST := [
 				"ask": [["\"I'll get you a new one.\"", "My Chair", "I don't want a new one. I want a REST."], ["\"Why didn't you SAY?\"", "My Chair", "You looked so comfy."], ["\"I'll never leave you.\"", "My Chair", "You went to SPACE, Norbert. I had a lovely week."]],
 				"then": [["My Chair", "I like it when you go out. You come back with NEWS."], ["My Chair", "Go on. There's somebody laughing through there. I'll keep it warm."]]},
 			{"at": "dreamdoor", "talk": [["Norb", "It's lunch. I can smell lunch. There's a lot of people. They've left a gap at the table. It's got a coaster."], ["Norb", "...I'll be right back."], ["My Chair", "I know. You always are."]]}],
-		"wake": "...Good morning, chair.", "journal": "My chair told me to go out. I've never been so well looked after by furniture."},
+		"wake": "...Good morning, chair.", "journal": "My chair told me to go out. It's got my best interests at HEART. It's got springs."},
 ]
 const FOLK := {"agree": [["Sheriff Buckley", 4.0, 7.4, 40], ["Mrs. Hendershot", 14.2, 7.0, 320], ["Ms. Quill", 5.6, 10.4, 60], ["Brad", 13.4, 10.6, 300]], "forum": [["First Guy", 4.0, 3.5, 20], ["Source Guy", 14.6, 3.5, 340], ["The Lurker", 16.4, 10.8, 270]]}
 

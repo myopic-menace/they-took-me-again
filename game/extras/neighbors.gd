@@ -15,7 +15,7 @@ const FIRST := {
 			["\"He's becoming MORE.\"", "\"Take him to a vet.\"", "\"He needs butter.\""], [[["Regular Steve", "MORE WHAT."], ["Norb", "Nobody KNOWS, Steve. That's the thing about potatoes."]], [["Regular Steve", "YES. A PROFESSIONAL. I WILL PUT HIM IN HIS COAT."], ["Norb", "He's got a COAT?"], ["Regular Steve", "IT IS A JACKET. I AM TOLD THAT IS FUNNY."]], [["Regular Steve", "DOG CANNOT HEAR YOU. I HAVE COVERED HIS EYES."], ["Regular Steve", "THERE ARE ELEVEN."]]]],
 		["Regular Steve", [["Regular Steve", "I TOOK DOG TO THE VET. THE VET WAS QUIET FOR A LONG TIME."], ["Regular Steve", "THEN HE CHARGED ME FORTY DOLLARS."], ["Norb", "What did he SAY?"], ["Regular Steve", "HE SAID, \"YOU COULD BURY IT\"."], ["Norb", "...Oh, Steve."], ["Regular Steve", "WILL YOU COME? I DO NOT KNOW THE WORDS."], ["Norb", "I'll bring my good hat."]]],
 		["Regular Steve", [["Regular Steve", "IT IS TIME."], [null, "shake"], ["Regular Steve", "HE IS IN HIS SHOEBOX. HE HAS HIS JACKET ON."], ["Norb", "I'll say something."]],
-			["\"He was a good boy.\"", "\"He never once BARKED.\"", "\"We come from the ground. HE came from the ground a LOT.\""], [[["Regular Steve", "HE WAS A GOOD BOY."], ["Norb", "..."], ["Norb", "I've got something in my eye. It's STARCH."]], [["Regular Steve", "NOT ONCE. ELEVEN DAYS. I NEVER HAD TO SAY \"DOWN\"."]], [["Regular Steve", "THAT IS TRUE. HE WAS MOSTLY FROM THERE."], ["Norb", "He's gone home, Steve."]]]],
+			["\"He was a good boy.\"", "\"He never once BARKED.\"", "\"We come from the ground. HE came from the ground a LOT.\""], [[["Regular Steve", "HE WAS A GOOD BOY."], ["Norb", "..."], ["Norb", "That's more than they'll say about ME."]], [["Regular Steve", "NOT ONCE. ELEVEN DAYS. I NEVER HAD TO SAY \"DOWN\"."]], [["Regular Steve", "THAT IS TRUE. HE WAS MOSTLY FROM THERE."], ["Norb", "He's gone home, Steve."]]]],
 		["Regular Steve", [["Regular Steve", "NORBERT. SOMETHING IS COMING OUT OF DOG."], ["Norb", "It's got a LEAF on it."], ["Regular Steve", "HE IS WAVING."], ["Norb", "It's a plant, Steve. He's turned into a PLANT."], ["Regular Steve", "I DID NOT KNOW THEY COULD DO THAT. NOBODY TOLD ME THEY COULD DO THAT."], ["Regular Steve", "DOES EVERYBODY DO THAT?"], ["Norb", "...Water him, Steve."]]],
 		["Regular Steve", [["Regular Steve", "NORBERT."], ["Regular Steve", "DOG HAS HAD PUPPIES."], ["Norb", "..."], ["Regular Steve", "THERE ARE FOURTEEN. I HAVE NAMED THEM ALL DOG."], ["Norb", "They've got his EYES."], ["Regular Steve", "THIS ONE IS FOR YOU. HE IS THE QUIET ONE."], ["Norb", "Nobody's ever given me a... Hello, Dog."], ["Regular Steve", "HE LIKES YOU. LOOK. HE IS NOT DOING ANYTHING."]]]]},
 	"soup": {"title": "Soup Of The Day", "parts": [
@@ -55,10 +55,11 @@ const FIRST := {
 		["Ms. Quill", [["Ms. Quill", "Little Maisie wouldn't go home until she'd heard the end."], ["Norb", "It goes to SLEEP. That's all it is. It isn't a cover-up. It's had a long day, and somebody turns its lights off."], ["Norb", "I did the voice."], ["Ms. Quill", "I heard the voice. I had to go and stand in Biography."]]],
 		["Ms. Quill", [["Ms. Quill", "That's the last Saturday. You're paid up. I'll take the book now, please."], ["Norb", "...Do I HAVE to?"], ["Ms. Quill", "It belongs to the library, Mr. Plunkett."], ["Norb", "Okay. Okay. Mind his CORNER. It's soft. I used to... it got chewed."], [null, "stamp"], ["Ms. Quill", "There. Look inside."], ["Norb", "\"WITHDRAWN. PROPERTY OF N. PLUNKETT. TO BE READ OUT LOUD.\""], ["Norb", "..."], ["Ms. Quill", "Saturday, then. Ten o'clock. Shh."]]]]}}
 
-static var TALES := FIRST.merged(NeighborsMore.TALES)
+static var TALES := FIRST.merged(NeighborsMore.TALES).merged(NeighborsAcross.TALES)
 
 const MEDALS := {"neighbors": ["Neighborhood Watch", "Five people. I listened to ALL of it. I hardly corrected anybody.", "See the first five neighbors' stories to the end."],
-	"block": ["The Whole Block", "Ten of them. I know about the lettuce. I know about the SNEEZE.", "See all ten neighbors' stories to the end."]}
+	"block": ["The Whole Block", "Ten of them. I know about the lettuce. I know about the SNEEZE.", "See the first ten neighbors' stories to the end."],
+	"across": ["Party Line", "Four stories, and everybody had one piece. All they needed was somebody nosy.", "Follow four stories from one neighbor to the next."]}
 
 
 static func box() -> Dictionary:
@@ -74,16 +75,26 @@ static func over(id: String) -> bool:
 
 
 static func medal(id: String) -> bool:
-	return id == "neighbors" and FIRST.keys().all(over) or id == "block" and TALES.keys().all(over)
+	return id == "neighbors" and FIRST.keys().all(over) or id == "block" and NeighborsMore.TALES.keys().all(over) and FIRST.keys().all(over) or id == "across" and NeighborsAcross.TALES.keys().all(over)
+
+
+## Which place the next bit of it's told in.
+static func where(id: String) -> String:
+	return TALES[id].get("at", {}).get(at(id), TALES[id].get("in", "pudding"))
+
+
+## One he's carrying from one of them to the next: it can go straight on, if he does.
+static func _warm(id: String) -> bool:
+	return NeighborsAcross.TALES.has(id) and at(id) > 0 and at(id) not in TALES[id].slow
 
 
 ## The story somebody's got the next bit of, if it's time for it.
 static func ready(who: String) -> String:
-	if not G.place in ["pudding", "farm", "basement"] or G.hero != "Norb" or G.special != "" or G.chapter < 2 or not Game.me.story.cases_open() or G.flags.has("resume"): return ""
-	if G.seconds < float(box().get("breath", 0.0)): return ""
+	if not G.place in ["pudding", "farm", "basement", "hill"] or G.hero != "Norb" or G.special != "" or G.chapter < 2 or not Game.me.story.cases_open() or G.flags.has("resume"): return ""
+	var breath := G.seconds < float(box().get("breath", 0.0))
 	for id: String in TALES:
-		if TALES[id].get("in", "pudding") != G.place or not Game.me.story.at_least(TALES[id].get("after", "wake")): continue
-		if not over(id) and TALES[id].parts[at(id)][0] == who and G.seconds >= float(box().get("t_" + id, 0.0)): return id
+		if over(id) or breath and not _warm(id) or where(id) != G.place or not Game.me.story.at_least(TALES[id].get("after", "wake")): continue
+		if TALES[id].parts[at(id)][0] == who and G.seconds >= float(box().get("t_" + id, 0.0)): return id
 	return ""
 
 
@@ -118,13 +129,14 @@ static func hello(s: Story, who: String) -> bool:
 		box()["%s_%d" % [id, n]] = i
 		await s._case_talk(part[3][i])
 	box()[id] = n + 1
-	box()["t_" + id] = G.seconds + GAP
+	box()["t_" + id] = G.seconds + (3.0 if not over(id) and _warm(id) else GAP)
 	box()["breath"] = G.seconds + BREATH
 	G.nerve = minf(1.0, G.nerve + 0.1)
 	if over(id):
 		G.cred += 3
 		Sound.play("win")
 		g.ui.toast("The end: " + t.title, {"dog": "He's in the basement, by the couch. He's settling in. He hasn't moved.", "soup": "There's a new sign outside the diner. It's in my handwriting.", "hedge": "There's a gate in the hedge. It isn't level. Nobody's to touch it.", "ticket": "There are two chairs by the pumps. One of them's reserved. It's police business.", "overdue": "Story time, Saturdays at ten. There's a sign. It's got my HAT on it."}.get(id, t.get("end", "")), UI.AMBER)
+	elif t.has("slow"): g.ui.toast(t.title, "%s might know more." % t.parts[n + 1][0] if _warm(id) else "That's all for now. Give it a while, and then see %s." % t.parts[n + 1][0], UI.AMBER)
 	elif n == 0: g.ui.toast(t.title, "There's more to this. It'll keep. Say hello again in a while.", UI.AMBER)
 	else: Sound.play("clue", -8.0)
 	people(g.place)
@@ -147,14 +159,15 @@ static func people(p: Place) -> void:
 		p.put("nb_pup", 3.6, 8.2, 200, {}, Places.u("nb_pup", "Dog", "\"SIT.\" ...Good boy. \"STAY.\" ...He's a GENIUS.", {"reach": 1.4}))
 		p._mark_paths()
 	if G.hero != "Norb" or G.special != "": return
-	var add := func(id: String, kind: String, x: float, z: float, o: Dictionary, name_: String, look: String) -> void:
+	var add := func(id: String, kind: String, x: float, z: float, o: Dictionary, name_: String, look: Variant) -> void:
 		if p.things.has(id):
 			if p.things[id].get("made", "") == str(o): return
 			p.remove(id)
-		p.put(kind, x, z, 0, o, Places.u(id, name_, look))
+		p.put(kind, x, z, 0, o, UpPlaces.u(id, name_, look))
 		p.things[id]["made"] = str(o)
 		p._mark_paths()
 	NeighborsMore.furnish(p, add, over, func(k: String) -> int: return int(box().get(k, 0)))
+	NeighborsAcross.furnish(p, add, over, func(k: String) -> int: return int(box().get(k, 0)))
 	if p.key != "pudding": return
 	if at("dog") >= 5 or G.did("nb_grave"):
 		var n := clampi(at("dog") - 4, 0, 3)
@@ -199,11 +212,12 @@ static func robot(g: Game) -> void:
 	var s := g.story
 	for c: Dictionary in Cases.LIST + Chores.LIST: G.cases[c.id] = -1
 	for id: String in TALES:
-		if G.place != TALES[id].get("in", "pudding"): await g.go(TALES[id].get("in", "pudding"), {"pudding": "square", "farm": "arrive", "basement": "room"}[TALES[id].get("in", "pudding")])
+		if TALES[id].parts[0][0] == "Dad" and G.place != "basement": await g.go("basement", "room")
 		if TALES[id].parts[0][0] == "Dad" and not g.place.folk.has("Dad"): g.place.person("Dad", 12.2, 2.4, 180)
 		box()["t_" + id] = 0.0
 		for n: int in TALES[id].parts.size():
 			var who: String = TALES[id].parts[n][0]
+			if G.place != where(id): await g.go(where(id), {"pudding": "square", "farm": "arrive", "basement": "room", "hill": "bus"}[where(id)])
 			G.seconds += GAP + 1.0
 			for k: String in TALES: # the others can wait
 				if k != id: box()["t_" + k] = G.seconds + 9999.0
@@ -216,7 +230,8 @@ static func robot(g: Game) -> void:
 		print("TALE ", id)
 	await g.go("basement", "room")
 	await g.go("pudding", "square")
-	for id: String in ["nb_dog", "nb_soup", "nb_gate", "nb_chair", "nb_story", "nb_tape", "nb_kale"]:
+	for id: String in ["nb_dog", "nb_soup", "nb_gate", "nb_chair", "nb_story", "nb_tape", "nb_kale", "nb_truck", "nb_bench", "nb_papers"]:
 		if not g.place.things.has(id): push_error("ROBOT FAILED: no " + id)
+	if not Medals.earned("across"): push_error("ROBOT FAILED: no medal for the four that go across town")
 	if not Medals.earned("block"): push_error("ROBOT FAILED: no medal for all ten")
 	if not Medals.earned("neighbors"): push_error("ROBOT FAILED: no medal")

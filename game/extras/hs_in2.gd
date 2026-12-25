@@ -324,7 +324,7 @@ static func _which(s: Story, i: int) -> void:
 			Purse.earn(g, 5, "For knowing what time it was.")
 		1: await Workshop.say(s, [["Mortimer", "Right again! How do you do it?"], ["Norb", "I look at the CORNER of things."], ["Mortimer", "...So that's where they keep it."]])
 		2:
-			await Workshop.say(s, [["Mortimer", "Three times running. I had a stationmaster like you. We called him Noon."], ["Norb", "What HAPPENED to him?"], ["Mortimer", "He was exactly on time for everything. And then one day he was early, and he saw what they all do before you get there."], ["Norb", "What do they DO?"], ["Mortimer", "They wait for you."], ["Norb", "..."], ["Norb", "Nobody's ever told me that."]])
+			await Workshop.say(s, [["Mortimer", "Three times running. I had a stationmaster like you. We called him Noon."], ["Norb", "What HAPPENED to him?"], ["Mortimer", "He was exactly on time for everything. And then one day he was early, and he saw what they all do before you get there."], ["Norb", "What do they DO?"], ["Mortimer", "They wait for you."], ["Norb", "..."], ["Norb", "I've always thought everybody else was in the MIDDLE of something."]])
 			HsHomes.done("clocks")
 			G.nerve = minf(1.0, G.nerve + 0.3)
 			G.cred += 1

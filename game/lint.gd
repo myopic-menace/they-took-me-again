@@ -328,7 +328,7 @@ func _vacuum() -> void:
 	g.cam(at + Vector3(1.4, 3.3, 1.2), 13.0)
 	g.ui.fade(0.0, 0.5)
 	await g.wait(0.6)
-	await talk([["Norb", "The dial. It's right up THERE. So what's the secret?"], ["King Argyle", "Hot makes you small. So what do you suppose COLD does?"], ["Norb", "..."], ["Norb", "Nobody's ever washed on COLD."], ["Priscilla", "In THIS house? They think that side of the dial's for DECORATION."],
+	await talk([["Norb", "The dial. It's right up THERE. So what's the secret?"], ["King Argyle", "Hot makes you small. So what do you suppose COLD does?"], ["Norb", "..."], ["Norb", "COLD. There's a cold? I thought that side was the CLOCK."], ["Priscilla", "In THIS house? They think that side of the dial's for DECORATION."],
 		["Bootie", "I can reach it! I CAN REACH IT!"], [func() -> void:
 			pile[3].pose = "cheer"
 			await g.wait(0.7)

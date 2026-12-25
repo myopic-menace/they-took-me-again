@@ -199,7 +199,7 @@ func _steps() -> Array:
 	{"id": "tt_step", "aside": true, "no_cases": true, "place": ROOM, "back": "circle", "hour": 20.6, "goal": "Go after him", "sub": "He's outside. He's left his coat.", "at": "@" + NEIL, "need": ["tt_talked"], "cast": func() -> void:
 			_circle([PRIS, RON, MAUREEN])
 			_put(NEIL, 11.4, 14.42, 0, "sit"),
-		"on": {"@" + NEIL: _outside, "@" + PRIS: func() -> void: await talk([[PRIS, "Take him a slice, dear."]]), "@" + RON: func() -> void: await talk([[RON, "Go easy. He's not a big fella."]]), "@" + MAUREEN: func() -> void: await talk([[MAUREEN, "Six years I've done this. Nobody's ever run OUT."]])}},
+		"on": {"@" + NEIL: _outside, "@" + PRIS: func() -> void: await talk([[PRIS, "Take him a slice, dear."]]), "@" + RON: func() -> void: await talk([[RON, "Go easy. He's not a big fella."]]), "@" + MAUREEN: func() -> void: await talk([[MAUREEN, "Six years I've done this. I buy forty. We eat nine. Tonight there's a crumb."]])}},
 
 	{"id": "tt_end", "aside": true, "no_cases": true, "place": ROOM, "spot": "circle", "turn": 180.0, "hour": 21.0, "need": ["tt_took"], "cast": func() -> void: _circle(), "run": _ending,
 		"after": func() -> void:
@@ -303,7 +303,7 @@ func _back_out() -> void:
 		return
 	await talk([["Guard", "YOU WILL HAVE TO REVERSE. THE RAMP IS BEHIND YOU."], [RON, "In THIS?"], ["Guard", "I WILL GUIDE YOU. I HAVE FOUR ARMS."], [RON, "That's not going to help as much as you think."]])
 	var sc := await g.play(Reverse.new())
-	await talk([["Guard", "THAT WAS BEAUTIFUL. I HAVE SOMETHING IN MY EYE." if sc > 0.7 else "THAT WAS THE CAPTAIN'S. HE DID NOT LIKE THAT ONE. IT IS FINE."], [RON, "They put me down on Route 9, half a mile further on. I made up the time."], [RON, "Six people I've told that to. They all ask about the aliens. Nobody's ever asked about the REVERSING."]])
+	await talk([["Guard", "THAT WAS BEAUTIFUL. I HAVE SOMETHING IN MY EYE." if sc > 0.7 else "THAT WAS THE CAPTAIN'S. HE DID NOT LIKE THAT ONE. IT IS FINE."], [RON, "They put me down on Route 9, half a mile further on. I made up the time."], [RON, "Six people I've told that to. They all ask about the aliens. I had to back that rig up nine miles in the dark, and not one of them's said \"well done\"."]])
 	s.done("tt_r_out")
 
 

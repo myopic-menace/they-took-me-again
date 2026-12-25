@@ -86,7 +86,7 @@ const NOISES := {
 	"float": ["whoosh", ["I'm not touching the ground. The ground hasn't NOTICED.", "If I sneeze, I'm in the next county."]]}
 ## [who, what they're after, how they put it, once they've had it]
 const WANTS := [
-	["Tammy", "courage", "I grew up behind the shoe counter at the lanes, hon. I'd give a week's tips to TASTE it again.", "That's it. That's lane four, on a Friday. I'm not crying. It's fryer oil."],
+	["Tammy", "courage", "I grew up behind the shoe counter at the lanes, hon. I'd give a week's tips to TASTE it again.", "That's it. That's lane four, on a Friday. I could tell you everybody's shoe size."],
 	["Hank", "queso", "I had a drink once, on a beach. It was green and gold, and it was crunchy at the end. I was so happy, I moved to the MIDDLE.", "There it is. There's the beach. I can hear the, the... that's the ice machine. Leave me with it."],
 	["Lonesome Lou", "weekend", "You know Sunday night? When it's gone all flat, and there's one sad puff in the bowl? I'd DRINK that, son.", "Mm. Sunday, 9 PM. School in the morning. Beautiful."],
 	["Marjorie", "ledger", "I want something with a clip in it. Purple. Neat. I don't want to DISCUSS it.", "Acceptable. I'll take another. In triplicate."],

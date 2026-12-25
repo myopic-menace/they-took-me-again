@@ -16,7 +16,7 @@ const ITEMS := {
 	"ticket": ["Waiting room ticket", "Number 812,556,071. Now serving: 4."],
 	"disguise": ["Eyestalk headband", "$6.99 at the gift shop. \"LOOK LIKE A LOCAL!\""],
 	"foil": ["Tinfoil hat", "Heavy duty. The store brand lets thoughts through."],
-	"file": ["Subject file: NORBERT", "Purpose: ENRICHMENT. Sponsor: B.P. ...British Petroleum?!"],
+	"file": ["Subject file: NORBERT", "Purpose: ENRICHMENT. Sponsor: B.P. ...BIG PASTA?!"],
 	"card": ["Laminated business card", "\"BUREAU OF NOT ALIENS. WE WEREN'T HERE.\""],
 	"mouse": ["My mouse", "Returned. Cleaned. It smells of nothing, and it's never clicked better."],
 	"meatloaf": ["Emergency meatloaf", "Mom packed it. It has a half-life."],
@@ -53,7 +53,7 @@ const CLUES := {
 const THOUGHTS := [
 	["gnomes", "cows", "tidy", "The gnomes, the cows. It's not an attack. They're TIDYING. Somebody up there likes things neat."],
 	["pants", "kindness", "care", "Pressed pants, kind experiments. These are the politest kidnappers in the galaxy."],
-	["tupperware", "file", "bp", "B.P. isn't British Petroleum. B.P. is on the TUPPERWARE. Barb. Plunkett."],
+	["tupperware", "file", "bp", "B.P. isn't Big Pasta. B.P. is on the TUPPERWARE. Barb. Plunkett."],
 	["trophy", "phone", "thursday", "Thursday is bowling night. The calls are on Thursday. Mom isn't calling FROM the lanes. She's calling AHEAD."],
 	["beige", "trophy", "nothing", "\"Nothing happened\" in 1989, and there's a team photo of it happening. Mom's in the front row."],
 	["steve", "apology", "steveguy", "Same handwriting. Regular Steve made the \"sorry\" sign. Regular Steve is not regular."],
