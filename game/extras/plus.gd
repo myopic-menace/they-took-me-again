@@ -159,13 +159,13 @@ const MIXED := {
 		"q": ["\"You just don't want to go FIRST.\"", "\"This is a CONTEST?\"", "\"Is it still the INTERNET?\""], "right": 1, "wrong": ["Well, no, dear. If I go first, I LOSE.", "", "I don't know what that is, dear. Is it a kind of net?"],
 		"after": [["June", "Eleven thousand and six to eleven thousand and five."], ["Norb", "Who's winning?"], ["June", "I am. He sneezed in 1994. It counts as a hang up."], ["Earl", "It was HAY FEVER, June!"], ["Norb", "What does the winner GET?"], ["June", "They get to do the dishes."], ["Norb", "...That's what you get if you LOSE."], ["June", "He does put them away in the wrong place, dear."]],
 		"truth": "It's a fifty three year grudge match. They're one point apart. Neither of them would miss it for the world.",
-		"post": ["LOCAL COUPLE GO TO EXTRA TIME", "Sneeze ruling \"stands\"", "A match that began in 1971 has entered its fifty fourth year with one point in it. The referee is a Buick. Spectators are asked to park facing the other way."]},
+		"post": ["LOCAL COUPLE GO TO EXTRA TIME", "Sneeze ruling \"stands\"", "A match that began in 1971 has entered its forty eighth year with one point in it. The referee is a Buick. Spectators are asked to park facing the other way."]},
 	"carton": {"clue": [2, [["Norb", "It's short for \"missing photo\". I KNOW, Gus. I brought one IN."], ["Gus", "That was the last lot. This is the new lot."], ["Gus", "Different boy. Same hat. Goes around the back."]]],
 		"q": ["\"...PHOTO. STILL.\"", "\"...LAST SEEN IN A BASEMENT.\"", "\"...FROM CHESS CLUB. IT'S YOUR MOVE.\""], "right": 2, "wrong": ["No. It's not the photo. I'm on page nineteen. I LOOKED.", "No. They know where I am. They've stopped putting it on MILK.", ""],
 		"after": [["Norb", "\"MISSING FROM CHESS CLUB: NORBERT PLUNKETT. IT'S YOUR MOVE. NO RUSH. EST. 2007.\""], ["Norb", "..."], ["Norb", "I went to the bathroom. In the middle of a game. And then there was a very interesting POSTER."], ["Norb", "He's been sitting there for SEVENTEEN YEARS?"], ["Norb", "...Knight to F six. Put THAT on your carton."]],
 		"truth": "I'm not missing. I'm THINKING. It was my move for seventeen years, and it was a very good one.",
 		"post": ["CHESS GAME RESUMES", "\"I'd nearly got up,\" says opponent", "A school chess match that stopped in 2007 has started again, by milk. The next move is expected by the end of the month, or by the date on the lid, whichever's first."]},
-	"todd": {"clue": [1, [["Norb", "It's his diary. \"Day 1. They'll NEVER find me.\" Yes. And then he's in the tree. And then it's very MOVING."], ["Norb", "There's a new page. \"Day 14,000. Doug was here. He brought soup.\""], ["Norb", "\"Day 14,001. DON'T TELL DOUG I SAW HIM.\" ...Doug KNOWS?"]]],
+	"todd": {"clue": [1, [["Norb", "It's his diary. \"Day 1. They'll NEVER find me.\" Yes. And then he's in the tree. And then it's very MOVING."], ["Norb", "There's a new page. \"Day 11,500. Doug was here. He brought soup.\""], ["Norb", "\"Day 11,501. DON'T TELL DOUG I SAW HIM.\" ...Doug KNOWS?"]]],
 		"q": ["\"It's OVER, Todd. I told you LAST time.\"", "\"Doug's found you. He won't SAY.\"", "\"You're a GHOST. A hungry one.\""], "right": 1, "wrong": ["It can't be over. He's still counting. I can hear him. He does it very quietly.", "", "Ghosts don't get SOUP. ...Do they?"],
 		"after": [["Todd", "He leaves it on the stump. He says, very loud, \"I WONDER WHERE TODD IS.\" And he goes home."], ["Norb", "How long's that been going on?"], ["Todd", "Since 1988."], ["Norb", "And you've never SAID anything?"], ["Todd", "He's having such a nice time looking."], ["Norb", "..."], ["Norb", "He's a dentist, Todd. Does he ever leave you a TOOTHBRUSH?"], ["Todd", "Every six months."]],
 		"truth": "Doug found Todd in 1988. He's kept on looking, so that Todd could keep on winning. Todd knows. That's FOUR kinds of secret, and one tree.",
@@ -203,7 +203,7 @@ const MIXED := {
 	"santa": {"clue": [1, [["Norb", "Every name in town, ticked off. And mine. TICKED. We did this. I asked for BATTERIES."], ["Norb", "But there's a new list. It's very short. It's got one name on it. \"NICK.\" Who's NICK?"]]],
 		"q": ["You're waiting for ME. I'm right HERE.", "You're waiting for YOUR turn", "You're STUCK. It's the CHAIR, isn't it?"], "right": 1, "wrong": ["Ho ho. You've had yours, kid. Twice, if you count the crying.", "", "A bit. But that's never been the reason."],
 		"after": [["Santa", "Forty years, I've asked everybody what they want. You notice something about that?"], ["Norb", "...Nobody's ever asked YOU."], ["Santa", "It's not a complaint. It's a big chair. It only faces the one way."], ["Norb", "Get up. Come on. Stand over there. I'M sitting down."], [null, "clunk"], ["Norb", "Ho. ...Ho. What do you want for Christmas, Nick?"], ["Santa", "...Slippers."], ["Norb", "What KIND?"], ["Santa", "Nobody's ever asked what KIND."]],
-		"truth": "Santa wanted slippers. Tartan. With a back on them. He'd been waiting since 1984 for somebody to ask.",
+		"truth": "Santa wanted slippers. Tartan. With a back on them. He'd been waiting since 1993 for somebody to ask.",
 		"post": ["SANTA ASKED", "\"Tartan,\" he said, and had to sit down", "The town's Santa has been given a pair of slippers by a man in a trilby, who then tried to get down the chimney of a cardboard house. Nobody was hurt. The house was."]},
 	"hoa": {"clue": [2, [["Norb", "Every garden in town, from below. It's the roots. It's the carrot. I've TALKED to Ida about the carrot."], ["Norb", "This is new, though. All the fines have been crossed out. And there's a big red circle, round OUR house. \"WINNER?\""]]],
 		"q": ["\"It's the ROOTS. I brought CLIPPERS.\"", "\"You're going to INVADE. You've picked our LAWN.\"", "\"It's a GARDEN SHOW.\""], "right": 2, "wrong": ["They're much better, dear. We can stand up in the hall.", "We'd never. Have you SEEN your lawn?", ""],
@@ -348,7 +348,7 @@ static func mix(c: Dictionary) -> Dictionary:
 		var m: Dictionary = MIXED[c.id]
 		for f: String in ["q", "right", "wrong", "after", "truth", "end"]:
 			if m.has(f): n[f] = m[f]
-		n.stops = c.stops.duplicate()
+		n.stops = c.stops.filter(func(q: Dictionary) -> bool: return not q.has("once")) # a stop that only fits the first answer
 		var s: Dictionary = c.stops[m.clue[0]].duplicate()
 		if s.has("turn"): # it's all in what he works out there, and he's worked it out
 			for f: String in ["mini", "play", "then"]: s.erase(f)

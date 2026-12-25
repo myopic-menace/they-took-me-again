@@ -42,7 +42,7 @@ const WHY := {
 	"cold": ["You could be WARM. At home", ["I can't feel my thumbs. I wasn't using them.", "Is it the wind, or is it me? I think I might be the wind.", "I wore my summer socks. It was summer at LUNCHTIME.", "I'm not shivering. I'm just agreeing with everybody.", "I've got a cup. There's nothing in it. I'm only holding it."]],
 	"hungry": ["There's a kitchen. With FOOD in", ["I had a sandwich. At four. I think about it.", "Can you smell onions? There aren't any onions.", "I've read the back of my gum. Twice.", "That cloud looks like a potato. They ALL do.", "Somebody said \"roll up\" and I thought they meant a ROLL."]],
 	"bored": ["You don't HAVE to be here", ["I've counted the bricks. I'm doing them again, by color.", "I've named my fingers. That one's Phil.", "I don't know what it is. There was a line, so I got in it.", "I've been humming the same song since five. It's my microwave.", "What do YOU think about? Just in general?"]],
-	"worried": ["You could just go and CHECK", ["I've got a feeling about the iron. It's not a GOOD feeling.", "My cat can open doors. I've only just remembered.", "The sitter said she was fourteen. She said it like a question.", "I told my wife ten minutes. That was Thursday.", "Does that alarm sound like a Buick to you?"]]}
+	"worried": ["You could just go and CHECK", ["I've got a feeling about the iron. It's not a GOOD feeling.", "My cat can open doors. I've only just remembered.", "The sitter said she was fourteen. She said it like a question.", "I told my wife ten minutes. She's stopped texting.", "Does that alarm sound like a Buick to you?"]]}
 ## The ones who aren't going anywhere.
 const FAN := ["I was here for the first one. I was here for the one BEFORE that.", "I've already got it. I want the BOX.", "I don't sleep the week before. I don't really sleep.", "I've got a chair. I've got a spare chair. I've got a chair for the CHAIR.", "I've taken the week off. They thought I was having a baby."]
 const YES := ["...You know what? Yes. YES. Good night!", "I can just GO? Nobody ever said.", "Oh, thank you. I thought it was only ME.", "You're right. You're so right. Have my cup."]
@@ -69,6 +69,10 @@ const HAPPENS := [
 	{"id": "duck", "say": [["Norb", "A duck's walked past. It didn't even LOOK at us."]], "do": {"cheer": 1}},
 	{"id": "wind", "say": [["Norb", "That's the wind. That's come all the way from OHIO to do that."]], "do": {"warm": -1, "leave": 1, "say": [["?", "My HAT! It was nice to meet you all!"]]}},
 	{"id": "quiet", "say": [["Norb", "Nobody's said anything for a while. It's a GOOD quiet. We're all looking at the same door."]], "do": {"cheer": 2}},
+	# what he's told, the first night, if he'd only listen
+	{"id": "socks", "first": true, "say": [["Norb", "You've got a Circuit Barn bag. There's something IN it. It's square."], ["?", "It's socks."], ["Norb", "They're very SQUARE socks."], ["?", "I've got very square feet."]], "do": {"cheer": 1}},
+	{"id": "lunch", "first": true, "say": [["?", "I was only in here at lunchtime, and I said to Clyde..."], ["?", "I mean, I was AT lunch. In a different place. With a sandwich."], ["Norb", "Everybody's laughing. What's funny about a SANDWICH?"]], "do": {"cheer": 1}},
+	{"id": "notice", "first": true, "say": [["Norb", "What's that little sign say, by the doors? I'm going to go and..."], ["?", "DON'T!"], ["?", "I mean. You'd lose your place, hon. Tell us about the lizards again."], ["Norb", "...You want to hear about the LIZARDS?"]], "do": {"cheer": 2}},
 ]
 const NEEDS := {"warm": ["WARM", "ff9a5a"], "full": ["FULL", "ffd86a"], "cheer": ["CHEER", "8ad8a0"]}
 const TURNS := 12
@@ -112,8 +116,10 @@ static func deal() -> void:
 	for i in l.size():
 		why[l[i]] = kinds[i]
 		tell[l[i]] = said[kinds[i]].pop_back()
-	var deck: Array = range(HAPPENS.size())
+	var deck: Array = range(HAPPENS.size()).filter(func(i: int) -> bool: return not HAPPENS[i].has("first"))
 	deck.shuffle()
+	if num("n") == 0: # it's all been said by midnight, for anybody who was listening
+		for i in HAPPENS.size(): if HAPPENS[i].has("first"): deck.insert(deck.size() - 1 - deck.filter(func(k: int) -> bool: return HAPPENS[k].has("first")).size(), i)
 	l.insert(12, "Norb")
 	night = {"turn": 0, "line": l, "why": why, "tell": tell, "met": [], "pals": [], "no": {}, "warm": 4, "full": 4, "cheer": 4, "few": few(), "deck": deck, "what": Fresh.of(THINGS), "low": 0}
 
@@ -513,6 +519,9 @@ static func robot(g: Game) -> void:
 		if at() != 13 or night.line.size() != 14 or in_front().filter(func(w: String) -> bool: return night.why[w] == "fan").size() != 3: push_error("ROBOT FAILED: a funny line: %s" % [night])
 		for i in 30: do({"up": randi_range(-3, 3), "leave": randi() % 2, "warm": randi_range(-3, 3)})
 		if at() < 1 or at() > night.line.size() or night.warm < 0 or night.warm > 5: push_error("ROBOT FAILED: he's off the end of the line")
+	box().erase("n")
+	deal()
+	if night.deck.slice(-5).filter(func(i: int) -> bool: return HAPPENS[i].has("first")).size() != 3: push_error("ROBOT FAILED: not everything's said the first night")
 	for h: Dictionary in HAPPENS:
 		if h.has("ask") != (h.do is Array) or (h.has("ask") and h.ask.size() != h.do.size()): push_error("ROBOT FAILED: %s doesn't add up" % h.id)
 	box()["open"] = true

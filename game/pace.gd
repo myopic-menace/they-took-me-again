@@ -7,7 +7,7 @@ class_name Pace
 
 ## The order cases turn up in. Big ones have small ones in between. Any that aren't here come after these, as they open.
 const ORDER := ["pie", "ch7", "ch8", "ch9", "bingo",
-	"tenders", "fedora", "loaf", "pump", "mayor", "el1", "shower", "crunch", "star", "aisle9",
+	"tenders", "fedora", "loaf", "pump", "mayor", "el1", "shower", "crunch", "star", "klaus", "aisle9",
 	"golden", "birds", "gator", "concon", "knock", "book", "mlady", "ducks", "decaf", "ranch", "littletown", "fedorajob", "snooze", "lockedroom",
 	"numbers", "smallhat", "sniper", "quiznight", "truthcon", "tenth", "metro", "realm", "gasman", "falls", "dice", "derby", "chain", "murder", "hole9", "midnight", "swapmeet", "airport",
 	"room6", "tuesday", "drivein", "rumble",
@@ -63,7 +63,7 @@ static func lets(id: String) -> bool:
 
 
 static func rank(id: String) -> int:
-	var i := 3 if id == "ch10" else 4 if id == Bike.CASE else ORDER.find(id) # a chapter goes first, and he ought to have his wheels early on. They aren't in the list, since NewTown counts from its places
+	var i := 3 if id in ["ch10", "ch11"] else 4 if id == Bike.CASE else ORDER.find(id) # a chapter goes first, and he ought to have his wheels early on. They aren't in the list, since NewTown counts from its places
 	return i if i in range(5) else NewTown.order(i if i >= 0 else 1000, id)
 
 
