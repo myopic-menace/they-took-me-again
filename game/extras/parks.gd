@@ -299,7 +299,7 @@ static func _small(p: Place, c: Vector2, m: Kit.Mesher) -> void:
 	for q: Array in [[23.2, 18.2, 180, ""], [38.4, 17.6, 200, ""]]: _bench(p, c, q[0], q[1], q[2], q[3])
 	p.put("pk_board", c.x + 26.6, c.y + 3.0, 0, {"t": "POCKET PARK\nPLEASE RETURN\nWHAT YOU FIND", "c": "7a5a8a"}, u("pk_small_sign", "The park sign", ["\"PLEASE RETURN WHAT YOU FIND.\" There's a tree back there with a CANOE in it. So it isn't WORKING.", "\"NO AGE LIMIT.\" It's in crayon. It's as good as any other sign."]))
 	# the tree that keeps everything
-	p.put("pk_oak", c.x + OAK.x, c.y + OAK.y, 0, {}, u("pk_oak", "The big oak", ["There's a kite. There's a frisbee. There's a CANOE. There's half a sofa. It's not a tree. It's a LOST AND FOUND.", "It's bigger than my house. It's got more in it, too.", "Three strings come down it. They go off in the grass. Somebody was HOLDING those."], {"reach": 2.1}))
+	p.put("pk_oak", c.x + OAK.x, c.y + OAK.y, 0, {}, u("pk_oak", "The big oak", ["There's a kite. There's a flying disc. There's a CANOE. There's half a sofa. It's not a tree. It's a LOST AND FOUND.", "It's bigger than my house. It's got more in it, too.", "Three strings come down it. They go off in the grass. Somebody was HOLDING those."], {"reach": 2.1}))
 	for i in 3:
 		var to := Vector2(TWINE[i][0], TWINE[i][1])
 		_lay(p, "pk_twine", c.x + OAK.x, c.y + OAK.y, 0, {"x": to.x - OAK.x, "z": to.y - OAK.y, "socks": i == 2})
@@ -430,10 +430,10 @@ static func _falls(p: Place) -> void:
 static func _glade(p: Place) -> void:
 	if p.has_meta("parks"): return
 	p.set_meta("parks", {"glade": Vector2i(90, 30)})
-	p.put("pk_ring", 95, 35, 0, {}, u("pk_ring", "A ring in the grass", ["It's a perfect circle. It's nine feet across. Nothing's burned. ...It's MUSHROOMS. They did it on their OWN.", "There are twenty three of them. I looked again, and there were twenty four. Somebody's STANDING in.", "There's a soft bit in the middle. It's just the right size for a head. It's a PILLOW."], {"free": true, "reach": 1.7}))
+	p.put("pk_ring", 95, 35, 0, {}, u("pk_ring", "A ring in the grass", ["It's a perfect circle. It's nine feet across. Nothing's burned. ...It's MUSHROOMS. They did it on their OWN.", "There are twenty three of them. I looked again, and there were twenty four. Somebody's STANDING in.", "There's a soft spot in the middle. It's just the right size for a head. It's a PILLOW."], {"free": true, "reach": 1.7}))
 	for q: Array in [[91.8, 33.4, 60], [98.0, 32.8, -50], [98.4, 36.6, -110]]: p.put("logseat", q[0], q[1], q[2])
 	p.put("pk_spoons", 92.4, 37.2, 0, {}, u("pk_spoons", "Some spoons, on a string", ["Somebody's hung up all their spoons. They ring, when there's a wind. It's the nicest thing I've ever seen done with CUTLERY.", "I gave them a tap. Something in the trees sang the same note BACK."], {"reach": 1.4}))
-	p.put("pk_moss", 95, 35.2, 0, {}, u("pk_sit_glade", "A soft bit", "", {"free": true, "reach": 0.9}))
+	p.put("pk_moss", 95, 35.2, 0, {}, u("pk_sit_glade", "A soft spot", "", {"free": true, "reach": 0.9}))
 
 
 static func _flicker(p: Place, hour: float) -> void:
@@ -950,7 +950,7 @@ static func _rock(g: Game, n: int) -> void:
 
 
 const SITS := {
-	"dogs": [["Norb", "They run round in a circle, and then they lie down, and nobody asks them what it was FOR."], ["Norb", "I don't have a dog. I've come to the dog park. That's allowed. I checked the SIGN."], ["Norb", "Somebody's put their chin on my foot. I can't get up now. That's the LAW."]],
+	"dogs": [["Norb", "They run around in a circle, and then they lie down, and nobody asks them what it was FOR."], ["Norb", "I don't have a dog. I've come to the dog park. That's allowed. I checked the SIGN."], ["Norb", "Somebody's put their chin on my foot. I can't get up now. That's the LAW."]],
 	"glade": [["Norb", "There's a hole in the trees, right over it. It's all SKY. It's like having a window put in."], ["Norb", "I've looked up my whole life, for THEM. I never looked up for nothing. It's very GOOD."], ["Norb", "A cloud went past. It was shaped like a cloud. Not everything's a SIGN."]],
 	"big": [["Norb", "There's a breeze. There's a pond. There's a teapot the size of a bank."], ["Norb", "I came out here to investigate something. ...It'll come to me."], ["Norb", "A lady sat down at the other end. She said it was nice out. I said it WAS. That was the whole conversation. I'd give it a nine."]],
 	"small": [["Norb", "I used to come here when I was small. The bench was bigger."], ["Norb", "If you sit still long enough, a duck looks at you. Then he looks away. He's shy. I know how he FEELS."], ["Norb", "I can hear kids, and a tree, and nobody's asking me ANYTHING."]],
@@ -1135,7 +1135,7 @@ static func _garden(g: Game) -> void:
 			put("wet", G.seconds)
 			Sound.play("splash", -8.0, 1.3)
 			g.bark("There. That's all you do. You do your part, and then you go AWAY, and it does the rest in the DARK. That's my whole PHILOSOPHY.")
-		2: g.bark([["Nothing yet. It's THINKING.", "It's all going on underneath. I respect that."], ["There's a green bit! There's a GREEN BIT!", "Two leaves. It's waving."], ["It's got ideas now. Not long.", "Don't rush it. Nobody ever grew because somebody STARED at them. Ask my mother."]][mini(grown(), 2)][num("n_pk_nine") % 2])
+		2: g.bark([["Nothing yet. It's THINKING.", "It's all going on underneath. I respect that."], ["There's a green part! There's a GREEN PART!", "Two leaves. It's waving."], ["It's got ideas now. Not long.", "Don't rush it. Nobody ever grew because somebody STARED at them. Ask my mother."]][mini(grown(), 2)][num("n_pk_nine") % 2])
 		3:
 			var k: String = box().seed
 			var n := num("picked")
