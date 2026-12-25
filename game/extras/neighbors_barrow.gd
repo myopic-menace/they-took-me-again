@@ -31,7 +31,7 @@ const TALES := {
 		["Dad", [["Norb", "Dad. Did you ever have a WHEELBARROW?"], ["Dad", "I've got one. Harold's got it. He had a stump."], ["Norb", "That was twenty four YEARS ago."], ["Dad", "I told him there was no rush."], ["Norb", "It's been to everybody, Dad. The whole TOWN'S had it. Nobody knew whose it was."], ["Dad", "Did they use it?"], ["Norb", "Every DAY."], ["Dad", "How's the wheel?"], ["Norb", "It squeaks."], ["Dad", "It always did. ...Did Harold get his stump out?"]],
 			["\"The stump's still THERE.\"", "\"Do you want it BACK?\"", "\"Steve DRIVES it.\""], [
 				[["Dad", "Well. There's no rush."]],
-				[["Dad", "What for? I'd only put it in the garage."], ["Norb", "We haven't GOT a garage."], ["Dad", "Then it's better where it is, champ."]],
+				[["Dad", "What for? I'd only put it in the garage."], ["Norb", "We don't HAVE a garage."], ["Dad", "Then it's better where it is, champ."]],
 				[["Dad", "Does he signal?"], ["Norb", "With BOTH arms."], ["Dad", "That's all you can ask."]]]],
 	]},
 }

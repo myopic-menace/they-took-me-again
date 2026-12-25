@@ -97,7 +97,7 @@ static func log_book(s: Story) -> bool:
 		Homes.put("wrong_report", 0)
 		for i in 4: Homes.put("clue_%d" % i, 0)
 		await g.play(Sheet.new({"page": true}))
-		await Homes.say(s, [["Norb", ["It's a REPORT. It's got my name at the top. \"FOR NORBERT.\" It's my first official ANYTHING.", "Another one. They asked for me. They asked for me by NAME.", "They've put markers out. With NUMBERS. They've done it properly. I taught them that.", "There's one in here from Dale. The LAW'S come to ME.", "A new one. It's urgent. It's underlined.", "This one's got gravy on it.", "It's from Ms. Quill. She's put \"at your convenience\". I haven't GOT any convenience.", "This one's been signed by the whole street."][at("report")]]])
+		await Homes.say(s, [["Norb", ["It's a REPORT. It's got my name at the top. \"FOR NORBERT.\" It's my first official ANYTHING.", "Another one. They asked for me. They asked for me by NAME.", "They've put markers out. With NUMBERS. They've done it properly. I taught them that.", "There's one in here from Dale. The LAW'S come to ME.", "A new one. It's urgent. It's underlined.", "This one's got gravy on it.", "It's from Ms. Quill. She's put \"at your convenience\". I don't HAVE any convenience.", "This one's been signed by the whole street."][at("report")]]])
 		set_out(g.place)
 		return true
 	if at("open_report") == 0: return false

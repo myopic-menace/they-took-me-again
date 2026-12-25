@@ -43,7 +43,7 @@ class Bar:
 		[["Amos", "She came over the hill at a run. No scarf. There was a little one behind her."], ["Norb", "A little GOAT?"], ["Amos", "A little goat. It was wearing it."], ["Norb", "..."], ["Norb", "...Did it GET there?"], ["Amos", "Got there Tuesday. It had its hoof on the rail the whole way."]],
 		[["Norb", "What happened to the FERRY?"], ["Amos", "They built the bridge. You could walk it, for nothing. Last trip, there were three of us on it. Me, and two goats."], ["Norb", "Did you charge them?"], ["Amos", "Thirteen cents."], ["Amos", "Then I gave them the change. One, for the goat."], ["Norb", "..."], ["Norb", "I believe every WORD of that. I'd like that written down."]]]
 	const THEIRS := {"Amos": TALE}
-	const DRINKS := [["Milk", 1, "It's milk. In a bar. I've never felt so DANGEROUS."], ["Ginger ale", 2, "I had it neat. It went up my nose. I told her it was EMOTION."], ["\"The usual\"", 2, "I haven't GOT a usual. She made me one anyway. It's got a cherry in it. I've got a USUAL."]]
+	const DRINKS := [["Milk", 1, "It's milk. In a bar. I've never felt so DANGEROUS."], ["Ginger ale", 2, "I had it neat. It went up my nose. I told her it was EMOTION."], ["\"The usual\"", 2, "I don't HAVE a usual. She made me one anyway. It's got a cherry in it. I've got a USUAL."]]
 
 	static func inside(p: Place, x: int, z: int) -> void:
 		p.put("et_shelves", x + 6.0, z + 3.25, 0, {}, {})

@@ -651,7 +651,7 @@ func _table_run() -> void:
 	await say("Norb", "I thought you'd gotten somebody else.")
 	await say("Zib", "ME? I thought YOU had! %s" % ["I thought they were TALL!", "I thought they had a CAR!", "I thought it was BLAD!"][int(G.choices.get("wg_who", 0))])
 	await say("Norb", "You had a SPOON!")
-	await say("Zib", "I haven't GOT a spoon! I've got a small SHOVEL!")
+	await say("Zib", "I don't HAVE a spoon! I've got a small SHOVEL!")
 	await say("Norb", "Well, I eat it out of the BOX!")
 	g.hush()
 	await g.wait(1.6)

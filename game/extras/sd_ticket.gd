@@ -155,7 +155,7 @@ static func _ticket(s: Story) -> void:
 
 static func _form(s: Story) -> void:
 	var g := s.g
-	await g.talk([["Norb", "I'm here to contest a parking ticket. I'm not a car."], [CLERK, "Have you got proof?"], ["Norb", "LOOK at me."], [CLERK, "I see all sorts, hon. That's form 22. What's your plate number?"], ["Norb", "I haven't GOT a plate. That's the whole POINT."],
+	await g.talk([["Norb", "I'm here to contest a parking ticket. I'm not a car."], [CLERK, "Have you got proof?"], ["Norb", "LOOK at me."], [CLERK, "I see all sorts, hon. That's form 22. What's your plate number?"], ["Norb", "I don't HAVE a plate. That's the whole POINT."],
 		[CLERK, "Then I can't open the file. Only a vehicle can contest a parking ticket."], ["Norb", "So, to prove I'm not a car..."], [CLERK, "You'd have to be one."], ["Norb", "..."],
 		["Norb", "That's airtight. There isn't a gap in it ANYWHERE. Who WROTE this?"], [CLERK, "I'd have to look it up. You go and get your inspection. Dot does those, at the Gulp 'n' Go."]])
 	sub()["form"] = 1
