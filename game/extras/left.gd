@@ -31,7 +31,7 @@ static func all() -> Array:
 		["Calendar pages", (G.daily.get("pages", []) as Array).size(), Daily.PAGES.size(), "One a day, on the basement wall, by the radio.", "There's a calendar on the basement wall."],
 		["Dreams", Dreams.dreamed(), Dreams.LIST.size(), "They only come to him in his own bed.", "He hasn't been sleeping. Try the bed."],
 		["The night sky", NightSky.drawn() + NightSky.spotted(), NightSky.SHAPES.size() + NightSky.PASSING.size(), "Some of it's stars, and some of it's only passing. Wait for it.", "There's a telescope. It only works in the dark."],
-		["Odd things, seen", Life.odd_count(), Life.ODD.size(), "Stand about outdoors. Something'll happen.", "Stand about outdoors for a while, and keep his eyes open."],
+		["Odd things, seen", Life.odd_count(), Life.ODD.size(), "Stand around outside. Something'll happen.", "Stand around outside for a while, and keep his eyes open."],
 		["Stakeouts", Stakeout.done(), Stakeout.LIST.size(), "Look for a lawn chair with nobody in it.", "Somebody's left a lawn chair out."],
 		["Things on walls", Prints.found(), Prints.LIST.size(), "Posters, ads, magazines. Even in places he only goes once.", "Read what's on a wall."],
 		["Notices", Notices.settled(), Notices.LIST.size(), "People answer each other. Come back later.", "Two people in town are arguing, by notice."],
@@ -60,7 +60,7 @@ static func all() -> Array:
 		["Units won", WsLots.won(), WsLots.LOTS.size(), "Watch how the others are standing. It says when they'll stop.", "The storage place sells what nobody comes back for."],
 		["Watch reports", Homes.at("report"), HmReports.REPORTS.size(), "There's a log at Number 7, and it isn't always up to date.", "It starts once he's been in every house on one street."],
 		["House keys", HmSits.good(), Homes.ORDER.size(), "Two stars or more, and it counts. The rack's at Number 7.", "Get to know the neighbors. All of them."],
-		["Odd evenings", HmEvenings.seen(), HmEvenings.total(), "Mind a house he's already minded well. It won't be the same evening.", "It starts with six keys on a rack."],
+		["Odd evenings", HmEvenings.seen(), HmEvenings.total(), "Watch a house he's already watched well. It won't be the same evening.", "It starts with six keys on a rack."],
 		["Night work stars", Nights.ORDER.reduce(func(n: int, k: String) -> int: return n + Nights.stars(k), 0), Nights.ORDER.size() * 3, "A shift can be worked again, any night.", "There's a board by the lake with cards on it."],
 		["Strange nights", Nights.twists(), Nights.all_twists(), "Go back to a job he's done before. It won't be the same night.", "Nobody works the same shift twice. Try it."]]
 	if int(G.cases.get("ch9", 0)) < 0 or not (G.choices.get("endings", []) as Array).is_empty():

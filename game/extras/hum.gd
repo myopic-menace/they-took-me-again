@@ -23,7 +23,7 @@ const FACTS := [
 const FINDS := [
 	["fridge", -59.0, -28.0, "The Fridge That's On", [["Norb", "It's a REFRIGERATOR. It's standing on the grass. It's ON."], ["Norb", "It's plugged into the ground. Not a socket. The GROUND."], ["Norb", "There's a pickle in it. There's a light on it. Somebody wants me to have this PICKLE."]],
 		["It's still on. I haven't plugged it in. I haven't told it that it's MOVED.", "The pickle's looking well. I check on it. We've got an UNDERSTANDING."]],
-	["bulb", 113.0, 92.0, "The Big Idea", [["Norb", "It's a light bulb. It's the size of a PIG."], ["Norb", "It isn't screwed into anything. It's just... having a think."], ["Norb", "I'm not saying it was somebody's idea. I'm saying it's an IDEA. And it was lying around."]],
+	["bulb", 113.0, 92.0, "The Big Idea", [["Norb", "It's a light bulb. It's the size of a PIG."], ["Norb", "It isn't screwed into anything. It's just... thinking it over."], ["Norb", "I'm not saying it was somebody's idea. I'm saying it's an IDEA. And it was lying around."]],
 		["It gets brighter when I'm near it. That's not physics. That's MANNERS.", "I've stood next to it for an hour. I've had two ideas. One of them was STAND NEARER."]],
 	["bees", 206.0, 60.0, "It Was Bees", [["Norb", "It's a box. It's humming. It's got a label on it. \"THIS IS NOT A TRANSMITTER.\""], ["Norb", "That's exactly what a transmitter would SAY."], ["Norb", "I opened it."], ["Norb", "..."], ["Norb", "It was bees."], ["Norb", "They were very nice about it. They MOVED. They left me the box."]],
 		["\"THIS IS NOT A TRANSMITTER.\" It's the only honest sign in TOWN.", "There's one bee left. He's the security GUARD."]],

@@ -132,6 +132,7 @@ static func hello(s: Story, who: String) -> bool:
 		box()["%s_%d" % [id, n]] = i
 		await s._case_talk(part[3][i])
 	if id == "spoon" and n == 5: await NeighborsSpoon.go(g)
+	if id == "don" and n == 5: await NeighborsDon.go(g)
 	box()[id] = n + 1
 	box()["t_" + id] = G.seconds + (3.0 if not over(id) and _warm(id) else GAP)
 	box()["breath"] = G.seconds + BREATH
