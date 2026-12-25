@@ -592,7 +592,7 @@ const TOWN := [
 		"wrong": ["Where would it get the bolts?", "", "...I can't talk about the duck."],
 		"after": [["Ranger Peg", "Founders' Day, 1974. Forty foot of goose. \"The Goose Of Progress\". I was nineteen, and I said I could drive it."], ["Norb", "And you couldn't."], ["Ranger Peg", "I could drive it. I couldn't STOP it."], ["Ranger Peg", "She floats up whenever it's warm. First time, some fella from Dayton screamed \"MONSTER\". And I thought, well. That's better than \"PEG\"."],
 			["Norb", "So you put up the sign."], ["Ranger Peg", "Nobody came here for the lake, hon. It's called DISAPPOINTMENT. But folks'll drive two hundred miles for a thing you tell 'em isn't there."], ["Norb", "...I've driven two hundred miles for less. I've been driven. Mother drove."]],
-		"truth": "The Lake Disappointment Monster is a parade float. Ranger Peg drove it into the lake in 1974, and fifty years of tourists have paid for the toilets.", "gift": "goosebeak", "end": "There's wet paint on the beak. And a tag on the wing. \"REFLOAT BY TUESDAY. CAN SHE STILL HONK? N.P.\""},
+		"truth": "The Lake Disappointment Monster is a parade float. Ranger Peg drove it into the lake in 1974, and forty four years of tourists have paid for the toilets.", "gift": "goosebeak", "end": "There's wet paint on the beak. And a tag on the wing. \"REFLOAT BY TUESDAY. CAN SHE STILL HONK? N.P.\""},
 
 	{"id": "brim", "from": 4, "title": "The Order Of The Brim", "lead": "Men in hats. In the woods. At DUSK. Every week. Either it's a secret society, or it's the best day of my life. Or BOTH.",
 		"stops": [

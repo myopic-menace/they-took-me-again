@@ -420,7 +420,7 @@ class Sink extends Desk:
 		draw_colored_polygon(PackedVector2Array([b.position + Vector2(1, 60), b.position + Vector2(-18, 78), b.position + Vector2(1, 92)]), PAPER)
 		block(Rect2(b.position + Vector2(18, 8), Vector2(420, 26)), (o.who as String).to_upper(), 19, RED, Kit.bold)
 		var words: String = back if back != "" and since > 0.8 else o.says[n][0]
-		block(Rect2(b.position + Vector2(18, 38), Vector2(544, 104)), words.left(int(shown)) if back == "" else words, 27, INK, Kit.ui)
+		if back == "" or since > 0.8: block(Rect2(b.position + Vector2(18, 38), Vector2(544, 104)), words.left(int(shown)) if back == "" else words, 27, INK, Kit.ui)
 		for i in o.says.size(): draw_circle(area.position + Vector2(282 + i * 26, 244), 8, UI.GREEN if i < n or i == n and back != "" else UI.AMBER if i == n else Color(1, 1, 1, 0.16))
 		if back != "" and since < 0.8:
 			var k := clampf(since / 0.14, 0.0, 1.0)

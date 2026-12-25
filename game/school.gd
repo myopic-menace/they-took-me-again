@@ -216,7 +216,7 @@ func steps() -> Array:
 			s.right = 2
 			var i := await g.ask(["\"You're a GHOST!\"", "\"You're from the BUREAU!\"", "\"You're the JANITOR!\""])
 			s.right = -1
-			await say("Mr. Moss", ["No, no. I'd have saved on lunches.", "They did send a man. I gave him a D.", "Twenty nine years. Yes."][i])
+			await say("Mr. Moss", ["No, no. I'd have saved on lunches.", "They did send a man. I gave him a D.", "Twenty two years. Yes."][i])
 			await say("Mr. Moss", "They closed it over a summer. I came in to do the floors, and there was nobody to do them for.")
 			await say("Mr. Moss", "Then somebody knocked. Wanted to finish her math. And I thought, well. I've HEARD all the lessons. I've been mopping behind them since 1996.")
 			await say("Norb", "Eleven years. On your OWN?")
