@@ -1,0 +1,127 @@
+class_name YouHeard
+extends RefCounted
+## SPOILERS. What the people he knows best make of the small things around town (sides.gd), once one's over. Sides.ECHO is for whoever's
+## going by; this is for Mom and the rest, when he says hello. Each is told once, nothing waits for one, and the name puts it last in
+## Extras.hello, so anybody with a story of their own to tell goes first.
+
+const REST := 150.0 # seconds between two
+
+const HEARD := {
+	"sd_dish": {
+		"Wanda": [["Wanda", "The dish was on my step this morning, sugar. Twenty years I've fed this town. Nobody ever left ME supper."], ["Norb", "What was IN it?"], ["Wanda", "I don't know yet, hon. I'm still looking at the lid."]],
+		"Gus": [["Gus", "Dish came."], ["Norb", "Did you FILL it?"], ["Gus", "Eggs."], ["Norb", "How MANY eggs?"], ["Gus", "It's a big dish."]]},
+	"sd_ducks": {
+		"Mrs. Hendershot": [["Mrs. Hendershot", "I've been to count those ducks, Norbert. I get six, and a hat."], ["Norb", "That's the official FIGURE, Ida."], ["Mrs. Hendershot", "The hat sneezed."]],
+		"Sheriff Buckley": [["Sheriff Buckley", "That number four's the best swimmer of the lot."], ["Norb", "(Don't say pine. Don't say PINE.) He's very... DRY, Dale."], ["Sheriff Buckley", "That's training."]]},
+	"sd_hydrants": {
+		"Sheriff Buckley": [["Sheriff Buckley", "There's a hydrant out there that looks like me."], ["Norb", "It's a very good LIKENESS."], ["Sheriff Buckley", "A dog went up to it this morning. He thought about it. Then he sat."], ["Norb", "That's RESPECT, Dale."], ["Sheriff Buckley", "I gave him a badge."]],
+		"Ms. Quill": [["Ms. Quill", "Somebody's painted a bee on a hydrant, Mr. Plunkett. It has the correct number of legs."], ["Norb", "SIX. I checked."], ["Ms. Quill", "Did you?"], ["Norb", "...I'd ASSUME."]]},
+	"sd_ladles": {
+		"Sheriff Buckley": [["Sheriff Buckley", "You see anybody you know, at that supper?"], ["Norb", "I didn't see ANYBODY, Dale."], ["Sheriff Buckley", "..."], ["Sheriff Buckley", "Good man."]],
+		"Wanda": [["Wanda", "I hear there's a supper, at that lodge."], ["Norb", "I couldn't SAY."], ["Wanda", "That's right, sugar. And you couldn't say who sends over the rolls."]],
+		"Regular Steve": [["Regular Steve", "I WENT TO A SUPPER. THERE WAS SOUP. NOBODY ASKED ME WHY."], ["Norb", "That's the whole IDEA, Steve."], ["Regular Steve", "I HAVE WAITED MY WHOLE LIFE FOR NOBODY TO ASK ME WHY."]]},
+	"sd_stand": {
+		"Dot": [["Dot", "That kid's giving it away, with a jar next to it. So I tried it with the gas."], ["Norb", "How'd it GO?"], ["Dot", "I've got a jar."]],
+		"Kiran": [["Kiran", "I went to that lemonade stand, man. There's only the one chair, so I didn't know if I was, like, waiting."], ["Norb", "You can't WAIT, Kiran. Then it's a bus stop."], ["Kiran", "That's what they said. So I hovered."]]},
+	"sd_key": {
+		"Ms. Quill": [["Ms. Quill", "The town clock's right, Mr. Plunkett. I've had to move the library by six minutes."], ["Norb", "You've been running LATE?"], ["Ms. Quill", "I've been running consistently."]],
+		"Mom": [["Mom", "I heard that clock strike six, hon, and supper was ready. That's never happened before."], ["Norb", "Supper's ALWAYS ready at six."], ["Mom", "It's always ready when you come upstairs, sweetie."]]},
+	"sd_lodge": {
+		"Gus": [["Gus", "Got a new hat."], ["Norb", "It's the TENTH, Gus. There were only ever nine."], ["Gus", "What's it for?"], ["Norb", "Nobody KNOWS."], ["Gus", "Good hat."]],
+		"Mrs. Hendershot": [["Mrs. Hendershot", "Thirty years I've watched that lodge, Norbert. What do they DO in there?"], ["Norb", "I took an OATH, Ida."], ["Mrs. Hendershot", "Is it soup?"], ["Norb", "..."], ["Mrs. Hendershot", "I can smell it from here, dear. I only wanted to see your face."]]},
+	"sd_four": {
+		"Sheriff Buckley": [["Sheriff Buckley", "I was at that game, son. I was in the band. All these years, I thought we lost."], ["Norb", "It's sixty one to SEVEN, Dale."], ["Sheriff Buckley", "There's a second left."]],
+		"Gus": [["Gus", "Delmar's got his spoon back."], ["Norb", "How'd you KNOW?"], ["Gus", "He had soup."]]},
+	"sd_misprint": {
+		"Ms. Quill": [["Ms. Quill", "There's a correction in the Post, Mr. Plunkett. It's fifty seven years late."], ["Norb", "It was only one LETTER."], ["Ms. Quill", "It generally is."]],
+		"Wanda": [["Wanda", "Virgil came in with a lady, sugar. He asked for one menu."], ["Norb", "They could've had TWO."], ["Wanda", "I offered, hon. She said they weren't going to risk it."]]},
+	"sd_whoever": {
+		"Mrs. Hendershot": [["Mrs. Hendershot", "Mrs. Beem's put out a window box. So Mr. Pell's put out a bigger one."], ["Norb", "I SETTLED that!"], ["Mrs. Hendershot", "Don't you dare, Norbert. I've bought a chair for it."]],
+		"Mom": [["Mom", "Where did you get flowers, hon?"], ["Norb", "They're for WHOEVER, Mother. And that's me. It's official."], ["Mom", "Well, tell whoever they want water."]]},
+	"sd_dog": {
+		"Kiran": [["Kiran", "A dog went by the store, man. He was walking himself. He had the leash and everything."], ["Norb", "He's got a ROUTE. He's got five stops."], ["Kiran", "I don't have five stops."], ["Norb", "..."], ["Norb", "He'd let you come, Kiran. He goes slow."]],
+		"Sheriff Buckley": [["Sheriff Buckley", "That dog waited at the crosswalk. Then he looked both ways."], ["Norb", "He always DOES."], ["Sheriff Buckley", "I'm having Officer Tweed follow him for a week. See what he picks up."]]},
+	"sd_stood": {
+		"Mrs. Hendershot": [["Mrs. Hendershot", "I know that yellow umbrella, Norbert. It's all through my logs. \"Yellow. Standing about.\""], ["Norb", "And you never asked WHY?"], ["Mrs. Hendershot", "I thought he was lost, dear. I'd put the porch light on for him."]]},
+	"sd_career": {
+		"Ms. Quill": [["Ms. Quill", "Three small children came in, Mr. Plunkett. They asked me how I KNOW."], ["Norb", "What did you SAY?"], ["Ms. Quill", "I showed them the shelves. Now they're asking the shelves."]],
+		"Brad": [["Brad", "Bro. This kid asked me what I do. I said I debunk stuff. She said, \"Why?\""], ["Norb", "And what did you SAY?"], ["Brad", "I was there an HOUR, bro."]]},
+	"sd_him": {
+		"Wanda": [["Wanda", "You STAYED, sugar. I won the pool."], ["Norb", "There was a POOL?"], ["Wanda", "Dale had one minute. I had four. Your mother had \"all night\", hon. She always does."]]},
+	"sd_ticket": {
+		"Sheriff Buckley": [["Sheriff Buckley", "I hear you passed inspection, son."], ["Norb", "I idle a little HIGH."], ["Sheriff Buckley", "I know. I can hear it from the desk."]],
+		"Kiran": [["Kiran", "Dude. Dot says you've got a license plate now."], ["Norb", "It's for the DRIVE-THRU."], ["Kiran", "Could you give me a ride home?"], ["Norb", "...I can walk in FRONT of you."]],
+		"Regular Steve": [["Regular Steve", "I ALSO WOULD LIKE TO BE INSPECTED."], ["Norb", "What FOR, Steve?"], ["Regular Steve", "PEACE OF MIND."]]},
+	"sd_knock": {
+		"Mom": [["Mom", "You did your knock last night, hon."], ["Norb", "And you ANSWERED."], ["Mom", "I always do, sweetie. You knock, and I knock, and then I can go to sleep."]]},
+	"sd_sender": {
+		"Mrs. Hendershot": [["Mrs. Hendershot", "Odessa says there's a package being held for you. Until you're fifty two."], ["Norb", "It's from ME, Ida."], ["Mrs. Hendershot", "What's in it?"], ["Norb", "I'm not going to TELL me!"]],
+		"Gus": [["Gus", "Heard you refused your mail."], ["Norb", "It's the only way to GET it."], ["Gus", "..."], ["Gus", "I'll try that with the bills."]]},
+	"sd_paper": {
+		"Brad": [["Brad", "Bro, the stripes. Is that MERCH?"], ["Norb", "It's a CRIME SCENE, Brad."], ["Brad", "Where do I get it?"], ["Norb", "...There's a bench."]],
+		"Dot": [["Dot", "I've got something that'll take those stripes off, hon. Nine dollars."], ["Norb", "Is it SAFE?"], ["Dot", "It'll take the coat off, too."]]},
+	"sd_boat": {
+		"Ms. Quill": [["Ms. Quill", "I've looked up that painting, Mr. Plunkett. \"Boat, with seven figures.\""], ["Norb", "There's nobody IN it, Ms. Quill."], ["Ms. Quill", "..."], ["Ms. Quill", "Then I'll put \"on loan\"."]]},
+	"sd_radio": {
+		"Kiran": [["Kiran", "I found a walkie talkie in the lost and found, man. It said, \"Copy that.\" So I did."], ["Norb", "You did WHAT?"], ["Kiran", "I made, like, forty copies. It's hard to get them to lie flat."]],
+		"Sheriff Buckley": [["Sheriff Buckley", "Somebody put a traffic cone on Ezekiel's head."], ["Norb", "Did you take it OFF?"], ["Sheriff Buckley", "You can't just move a cone, son. I had everybody go around."]]},
+	"sd_hour": {
+		"Mom": [["Mom", "The school called, hon. About the bell. They say it wasn't you."], ["Norb", "I SAID it wasn't me!"], ["Mom", "I know, sweetie. I sent them a letter at the time."], ["Norb", "What did it SAY?"], ["Mom", "\"My son would never hurt that bell.\""]],
+		"Sheriff Buckley": [["Sheriff Buckley", "Officer Tweed's been different since that detention. He puts his hand up."], ["Norb", "Do you CALL on him?"], ["Sheriff Buckley", "When it's his turn."]],
+		"Brad": [["Brad", "Bro, I did the hour. The whole thing. I've never FINISHED anything before."], ["Norb", "How does it FEEL?"], ["Brad", "Long."]]},
+}
+
+
+static func box() -> Dictionary: return Extras.box("you_heard")
+
+
+static func due(who: String) -> String:
+	if G.seconds < float(box().get("last", -REST)) + REST: return ""
+	for id: String in HEARD: if HEARD[id].has(who) and Sides.at(id) == Sides.DONE and not box().has(id + who): return id
+	return ""
+
+
+static func hello(s: Story, who: String) -> bool:
+	if G.hero != "Norb" or not s.cases_open(): return false
+	var id := due(who)
+	if id == "": return false
+	box()[id + who] = 1
+	box()["last"] = G.seconds
+	s.g.face(s.g.place.folk[who], s.g.norb)
+	await s._case_talk(HEARD[id][who])
+	return true
+
+
+# ================================================================ a test
+static func robot(g: Game) -> void:
+	var bad := func(t: String) -> void: push_error("ROBOT FAILED: you_heard, " + t)
+	var said := {}
+	for id: String in HEARD:
+		if Sides.file(id) == null: print("ROBOT you_heard: %s isn't here yet" % id)
+		for who: String in HEARD[id]:
+			if Sides.ECHO.get(id, {}).has(who): bad.call("%s says it twice about %s" % [who, id])
+			for l: Array in HEARD[id][who]:
+				if l[0] not in [who, "Norb"]: bad.call("somebody else is talking: " + l[0])
+				if (l[1] as String).length() > 150: bad.call("%s goes on about %s" % [who, id])
+				if (l[1] as String).length() > 20 and said.has(l[1]): bad.call("said twice: " + l[1])
+				said[l[1]] = 1
+	var was: Dictionary = Sides.box().get("at", {}).duplicate()
+	for id: String in HEARD: Sides.put(id, Sides.NONE)
+	for id: String in HEARD:
+		for who: String in HEARD[id]:
+			box()["last"] = -REST
+			if due(who) != "": bad.call("%s talks about %s before it's happened" % [who, due(who)])
+			Sides.put(id, Sides.DONE)
+			if due(who) != id: bad.call("%s has nothing to say about %s" % [who, id])
+			box()[id + who] = 1
+			if due(who) != "": bad.call("%s says it again" % who)
+			Sides.put(id, Sides.NONE)
+	for id: String in HEARD: for who: String in HEARD[id]: box().erase(id + who)
+	for who: String in ["Wanda", "Dot", "Kiran", "Sheriff Buckley", "Mrs. Hendershot", "Ms. Quill", "Gus", "Brad", "Regular Steve", "Mom"]: # and one of them out loud
+		if g.place.folk.has(who):
+			for id: String in HEARD: if HEARD[id].has(who): Sides.put(id, Sides.DONE)
+			box()["last"] = -REST
+			if not await hello(g.story, who): bad.call("%s said nothing" % who)
+			if await hello(g.story, who): bad.call("%s didn't stop for breath" % who)
+	Sides.box()["at"] = was
+	print("ROBOT you_heard: %d things said about %d missions" % [HEARD.values().reduce(func(a: int, d: Dictionary) -> int: return a + d.size(), 0), HEARD.size()])
