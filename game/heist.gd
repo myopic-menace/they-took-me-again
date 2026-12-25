@@ -143,7 +143,7 @@ func steps() -> Array:
 						g.bark("Not until everybody's got a JOB. There's a chart.")
 						return
 				await talk([["Norb", "This cereal box is the museum. This pepper shaker's a guard. This is me. I'm the good pepper shaker."], ["Norb", "I go up the wall. In through the skylight. Down a rope. Past the guards, past the lasers, into the vault. Two minutes."],
-					["Gus", "What's the fork?"], ["Norb", "That's just a fork. I had LUNCH."], ["Ms. Quill", "Norbert. About the front door..."], ["Norb", "It's got a CAMERA on it. Nobody goes near the front door."],
+					["Gus", "What's the fork?"], ["Norb", "That's just a fork. I had LUNCH."], ["Ms. Quill", "Mr. Plunkett. About the front door..."], ["Norb", "It's got a CAMERA on it. Nobody goes near the front door."],
 					[func() -> void:
 						var m := _put("Mom", 9.0, 6.8, 270)
 						Sound.play("steps")
