@@ -1,0 +1,139 @@
+class_name Caught
+extends RefCounted
+## SPOILERS (a small one). In chapter two Plorb says what the trust falls are for: "It's for next time. One day it won't be me back there."
+## Once all his experiments are done and Dad's home, he's on a bench on Maple Street, one afternoon, in a hat somebody lent him,
+## with one box on Experiment Two that he never filled in. Told straight in docs/spoilers/caught-SPOILERS.md.
+
+const LOOKS := {"Plorb, Out": {"alien": true, "skin": "a48cc4", "lanyard": "e8c84a", "tie": "c84a42", "eyes": 2, "hat": "fedora"},
+	"Dad, Hatless": {"skin": "ecc4aa", "hair": "a8a098", "hair_style": "pony", "beard": "neck", "jowl": 1.0, "belly": 0.8, "top": "6a7a5a", "pat": 16, "legs": "7a6a50", "socks": "e8e4d8", "sandals": true, "glasses": "3a3a44", "tall": 1.0}}
+const FACTS := ["You can't catch yourself. I've tried it. It's called sitting DOWN."]
+const BENCH := Vector3(63.0, 0, 36.0)
+const HERE := Vector3(61.3, 0, 37.3) # where he stands to do it, so that falling backward is sideways to look at
+
+
+static func box() -> Dictionary: return Extras.box("ct")
+static func ready() -> bool:
+	return not box().has("done") and G.hero == "Norb" and G.special == "" and not G.flags.has("resume") and int(G.cases.get("solder", 0)) < 0 and Study.learned() >= Study.LIST.size() and Game.me != null and Game.me.story.now.get("id", "") == "after"
+static func _by_day() -> bool: return Hours.light(Game.me.hour)
+static func wants(id: String) -> bool: return id == "@Plorb" and Game.me.place != null and Game.me.place.has_meta("ct") and ready()
+
+
+static func people(p: Place) -> void:
+	if p.key != "pudding" or p.folk.has("Plorb") or not ready() or not _by_day(): return
+	p.person("Plorb, Out", BENCH.x - 0.4, BENCH.z + 0.1, 0, "sit", "Plorb")
+	p.set_meta("ct", true)
+
+
+static func use(s: Story, id: String) -> bool:
+	if id != "@Plorb" or not s.g.place.has_meta("ct") or not ready(): return false
+	await _fall(s)
+	return true
+
+
+static func _fall(s: Story) -> void:
+	var g: Game = s.g
+	var p: Person = g.place.folk["Plorb"]
+	g.lock()
+	g.cam(BENCH + Vector3(-0.4, 0, 2.0), 7.0)
+	await g.walk(g.norb, HERE, 2.4, 200)
+	g.face(g.norb, p)
+	await g.say("Norb", "PLORB? You're outside. You're on a BENCH.")
+	await g.say("Plorb", "I am blending in. A man lent me his hat. He said I looked cold.")
+	await g.say("Norb", "That's a FEDORA.")
+	await g.say("Plorb", "Is that bad?")
+	await g.say("Norb", "...No. It's a good one.")
+	await g.say("Plorb", "I have finished your file. Ten experiments. There is only one box I never filled in.")
+	await g.say("Norb", "Which one?")
+	await g.say("Plorb", "Experiment Two. The trust fall. It says, \"Caught by.\" I put my own name. In PENCIL.")
+	await g.say("Norb", "Well, you DID catch me.")
+	await g.say("Plorb", "I was being paid.")
+	await g.say("Norb", "...You want to do it now? HERE?")
+	await g.say("Plorb", "Close your eyes, and fall backward.")
+	await g.say("Norb", "And you'll catch me.")
+	await g.say("Plorb", "...")
+	await g.say("Plorb", "I will be over here. With the clipboard.")
+	s.right = 0 if g.robot else -1
+	var i := await g.ask(["(Fall.)", "\"Is there a TABLE?\"", "\"...Who's back there?\""])
+	s.right = -1
+	if i == 1:
+		await g.say("Norb", "Is there a TABLE?")
+		await g.say("Plorb", "There is no table. I had it taken out.")
+	elif i == 2:
+		await g.say("Norb", "...Who's back there?")
+		await g.say("Plorb", "That is the experiment.")
+	g.hush()
+	s.score("")
+	await g.ui.fade(1.0, 0.9)
+	await g.wait(0.5)
+	await g.say("Norb", "(He's over THERE. I can hear the pencil.)")
+	g.hush()
+	Sound.play("whoosh", -8.0, 0.7)
+	await g.wait(1.3)
+	await g.say("Norb", "Oof.")
+	await g.say("Somebody", "I've got you, champ.") # nobody's to see who it is till it's light
+	g.hush()
+	var d := g.place.person("Dad, Hatless", HERE.x - 0.44, HERE.z + 0.44, 135, "hold", "Dad")
+	g.norb.position = HERE
+	g.norb.turn(PI * 0.75, true)
+	g.norb.rotation.x = -0.42
+	await g.wait(0.4)
+	await g.ui.fade(0.0, 1.4)
+	await g.wait(1.2)
+	await g.say("Norb", "...Dad?")
+	await g.say("Dad", "I was only going by for milk.")
+	g.hush()
+	g.norb.rotation.x = 0.0
+	g.face(g.norb, d)
+	await g.walk(d, HERE + Vector3(-0.9, 0, 0.7), 1.4)
+	d.pose = "stand"
+	g.face(d, g.norb)
+	g.face(g.norb, d)
+	await g.say("Norb", "You don't take SOLDER to buy milk.")
+	await g.say("Dad", "...")
+	await g.say("Dad", "That fella in my hat asked if I could spare four seconds.")
+	await g.say("Dad", "I said I owed you a few more than that.")
+	g.hush()
+	await g.wait(1.8)
+	Sound.play("paper")
+	await g.say("Plorb", "I have had to rub out a word. The paper is quite thin there now.")
+	g.face(g.norb, p)
+	await g.say("Norb", "What did you put?")
+	await g.say("Plorb", "The highest mark we have.")
+	g.hush()
+	g.ui.toast("Experiment Two: Trust Fall", "Caught by: DAD.", UI.AMBER)
+	await g.wait(1.6)
+	await g.say("Norb", "...It says \"Dad\".")
+	await g.say("Plorb", "Yes.")
+	g.hush()
+	await g.wait(1.0)
+	await g.say("Plorb", "Your hat, sir.")
+	await g.say("Dad", "You hang on to it. It gets cold up there.")
+	g.face(d, g.norb)
+	await g.say("Dad", "Well. I'd better get that milk.")
+	await g.say("Norb", "I'll come WITH you.")
+	await g.say("Dad", "It's only milk.")
+	await g.say("Norb", "I know. I like milk.")
+	g.hush()
+	box()["done"] = true
+	await g.ui.fade(1.0, 0.8)
+	g.place.drop("Dad")
+	g.place.drop("Plorb")
+	g.place.remove_meta("ct")
+	g.cam_back()
+	G.nerve = 1.0
+	await g.wait(0.4)
+	await g.ui.fade(0.0, 0.8)
+	g.loose()
+
+
+static func robot(g: Game) -> void:
+	G.cases["solder"] = -1
+	if ready(): push_error("ROBOT FAILED: the experiments aren't done")
+	for k in Study.LIST.size(): G.looked["study_%d" % k] = 1
+	await g.go("pudding", "square")
+	g.hour = 14.0
+	await g.ui.fade(0.0, 0.1)
+	people(g.place)
+	if not wants("@Plorb"): push_error("ROBOT FAILED: he isn't on his bench")
+	await use(g.story, "@Plorb")
+	if ready() or g.place.folk.has("Plorb") or g.place.folk.has("Dad") or absf(g.norb.rotation.x) > 0.01 or g.busy > 0: push_error("ROBOT FAILED: it isn't over: busy %d" % g.busy)
