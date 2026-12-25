@@ -692,7 +692,7 @@ static func _finale(s: Story) -> void:
 	Extras.box("homes")["logged"] = G.seconds
 	G.save()
 	Sound.music("silent")
-	await say(s, [["Norb", "..."], ["Norb", "It's me."], ["Norb", "It's every night. It's thirty YEARS. Somebody sat in that chair, in the dark, and wrote down that my light was on."], ["Norb", "They weren't spying. You don't leave an UMBRELLA for somebody you're spying on."], ["Norb", "..."], ["Norb", "I used to lie there and think nobody knew I was down there."],
+	await say(s, [["Norb", "..."], ["Norb", "It's me."], ["Norb", "It's every night. It's twenty four YEARS. Somebody sat in that chair, in the dark, and wrote down that my light was on."], ["Norb", "They weren't spying. You don't leave an UMBRELLA for somebody you're spying on."], ["Norb", "..."], ["Norb", "I used to lie there and think nobody knew I was down there."],
 		["Norb", "And there's Sundays. Nobody does Sundays. There's just my name. \"NORBERT. FRONT LAWN, 10 TILL 4. (HE DOESN'T KNOW.)\""], ["Norb", "I'm out there every Sunday. With the dish. I'm looking for SAUCERS."], ["Norb", "\"HE SAW THE SMOKE AT THE PETERSONS'. HE SAW THE CAT IN THE DRAIN. HE'S NEVER MISSED ONE.\""], ["Norb", "I've been on the Neighborhood Watch for twenty three YEARS."], ["Norb", "..."], ["Norb", "...I should've had a HAT."]])
 	Sound.music(g.place.tune)
 	await s._new_hat("watchfedora")
