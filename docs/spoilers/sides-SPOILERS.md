@@ -118,5 +118,14 @@ four minutes, or less. The chair stays in the park for good.
 Sixteen notes were printed and sixteen are accounted for. His is one over, and it says GO ON, in handwriting he doesn't know. **Nobody says
 who.** `"ahead"` in SIDE lets it come out as soon as it's earned, before the wait for the next mission.
 
+## Six Ducks, Please Count (sd_ducks.gd)
+A farce, on purpose: nobody's lonely in it. The county's coming to count the ducks in Pocket Park at noon. Under six and it's a puddle, and they
+send a man with a plug. Lambert's real, the other five are pine, and the Park Keeper has put down six since 1998. Norb's delighted: it's a real
+cover-up, and he's in on it. He finds somebody who can quack (Mom, Wanda or Some Kid can; the Sheriff says he can't, and Mrs. Hendershot does an
+owl). Then he sits in the reeds up to his hat and pulls the strings (`Strings`). Inspector Crisp has read everything about ducks and never seen
+one. He counts seven: the seventh's Norb's hat. He puts a ring on Norb's thumb. His own cap blows in, he takes it for an inspector sent to check on
+him, and salutes it. Lambert gets in the cap, and lays an egg. The sign says AND ONE LARGE for good, and Norb has to be there every spring.
+**Number four bobs by itself, and its string never reached. Nobody ever explains it.** The game shows it: string four stops short.
+
 ## Opinions (opinions.gd)
 Two lines each about 34 places that are only there, said on the way past (at most one every 130 seconds) or standing about. Nothing to follow.

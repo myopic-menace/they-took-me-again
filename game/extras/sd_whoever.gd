@@ -180,7 +180,7 @@ static func _stone(s: Story, i: int) -> void:
 		else:
 			if not sub().has("put"): sub()["put"] = {}
 			sub().put[str(i)] = 1
-			g.norb.pose = "crouch"
+			g.norb.pose = "cower"
 			Sound.play("rustle")
 			people(g.place)
 			await g.wait(0.8)
@@ -204,7 +204,7 @@ static func _last(s: Story) -> void:
 	g.hush()
 	sub()["wrote"] = i
 	sub().put[str(LAST)] = 1
-	g.norb.pose = "crouch"
+	g.norb.pose = "cower"
 	Sound.play("rustle")
 	people(g.place)
 	await g.wait(1.0)
@@ -248,7 +248,7 @@ static func _caught(s: Story) -> void:
 	g.cam((a + b) * 0.5 + Vector3(0.2, 0.2, 1.0), 6.8)
 	g.ui.fade(0.0, 0.6)
 	await g.wait(0.9)
-	p.folk[BEEM].pose = "crouch"
+	p.folk[BEEM].pose = "cower"
 	Sound.play("rustle")
 	sub()["sw"] = 3
 	people(p)
