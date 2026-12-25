@@ -30,7 +30,7 @@ const WHO := {
 	"Gunnar": {"of": "sd_whoever", "id": "@Gunnar", "at": "sh_fl_door", "where": "Gunnar, at the flower shop",
 		"says": [["Gunnar", "You-know-who. Yes. A fine man."], ["Norb", "WHO is?"], ["Gunnar", "You know who."], ["Norb", "I DON'T."], ["Gunnar", "No. That is what is fine about him."], ["Norb", "Who are those flowers for? They're TINY."], ["Gunnar", "For a man who does not like a fuss. So, a small fuss. So he can say he didn't see it."],
 			["Norb", "Is that HIM?"], ["Gunnar", "I have said nothing. In two languages."]],
-		"own": [["Gunnar", "Mine is in the till. With the money. So it is serious."]], "got": "He doesn't like a fuss. So they've got him very SMALL flowers.", "short": "He doesn't like a fuss."},
+		"own": [["Gunnar", "Mine is in the register. With the money. So it is serious."]], "got": "He doesn't like a fuss. So they've got him very SMALL flowers.", "short": "He doesn't like a fuss."},
 	"Ansel": {"of": "sd_key", "id": "@Ansel", "at": "sh_ck_door", "where": "Ansel, at the clock shop",
 		"says": [["Ansel", "You-know-who? Oh! That's... the clock."], ["Norb", "WHICH clock?"], ["Ansel", "He knows which."], ["Norb", "What's that one for? You've painted four minutes on it. In RED."],
 			["Ansel", "Well, that's how long he stays, at a thing. Somebody rings a bell, and then he can go home, and no hard feelings."], ["Norb", "Who goes to a thing for FOUR MINUTES?"], ["Ansel", "I thought it was plenty. I'm generally not there yet."]],

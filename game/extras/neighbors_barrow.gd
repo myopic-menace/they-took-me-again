@@ -11,18 +11,18 @@ const MEDALS := {"barrow": ["No Rush", "One wheel, one letter, and a whole town 
 const TALES := {
 	"barrow": {"title": "Whose Wheelbarrow Is It?", "slow": [3], "after": "after", "at": {6: "basement"}, "end": "It's out there somewhere. I've oiled the wheel. Only a LITTLE. You've got to be able to hear it coming.", "parts": [
 		["Dot", [["Dot", "Is that your wheelbarrow? It's been at pump two since eight."], ["Norb", "I don't HAVE a wheelbarrow."], ["Dot", "I'm charging it for parking. It hasn't said anything."], ["Norb", "So somebody left it. Who LEAVES a wheelbarrow?"], ["Dot", "Somebody who walked home. It's got till noon. Then I call the Sheriff."]]],
-		["Sheriff Buckley", [["Norb", "You TOWED it?"], ["Sheriff Buckley", "I wheeled it, son. It's a very easy tow. It does half of it for you."], ["Norb", "Whose IS it?"], ["Sheriff Buckley", "No plates. But I lay down and had a look underneath. There's paint. \"NO RUSH. W.\""], ["Norb", "...W."]],
+		["Sheriff Buckley", [["Norb", "You TOWED it?"], ["Sheriff Buckley", "I wheeled it, son. It's a very easy tow. It does half of it for you."], ["Norb", "Whose is it?"], ["Sheriff Buckley", "No plates. But I lay down and had a look underneath. There's paint. \"NO RUSH. W.\""], ["Norb", "...W."]],
 			["\"WANDA.\"", "\"It's an M. It's UPSIDE DOWN.\"", "\"W for WHEELBARROW.\""], [
 				[["Sheriff Buckley", "I'd go in easy. She'll be near a griddle."]],
 				[["Sheriff Buckley", "I was upside down too, son. So that's a W again."], ["Norb", "...Then it's WANDA."]],
 				[["Sheriff Buckley", "You think it signed itself?"], ["Norb", "They're getting SMARTER, Dale. ...Or it's WANDA."]]]],
 		["Wanda", [["Norb", "\"NO RUSH. W.\" You're the only W with a motive."], ["Wanda", "What's my motive, sugar?"], ["Norb", "POTATOES. It's full of potatoes. It's right outside."], ["Wanda", "Well, sure. I needed it for the potatoes. Dale had it parked there, and he wasn't using it."], ["Norb", "So you TOOK it."], ["Wanda", "I borrowed it, hon. Like always. I had it for the tenders. Ask Ida who had it before that. She'll have it down to the minute."]]],
-		["Mrs. Hendershot", [["Mrs. Hendershot", "The wheelbarrow? It's got its own page, dear. Carl had it for the golf balls. Ms. Quill had it for the encyclopedia, A to M. She went back for the rest."], ["Mrs. Hendershot", "And Kiran slept in it. I don't think that was the plan."], ["Norb", "And nobody ever asked whose it WAS?"], ["Mrs. Hendershot", "Everybody thought it belonged to whoever they got it from."], ["Norb", "So who had it FIRST?"], ["Mrs. Hendershot", "I did. It was in the yard one morning. Spring of 1994. I thought it was Harold's."]],
+		["Mrs. Hendershot", [["Mrs. Hendershot", "The wheelbarrow? It's got its own page, dear. Carl had it for the golf balls. Ms. Quill had it for the encyclopedia, A to M. She went back for the rest."], ["Mrs. Hendershot", "And Kiran slept in it. I don't think that was the plan."], ["Norb", "And nobody ever asked whose it was?"], ["Mrs. Hendershot", "Everybody thought it belonged to whoever they got it from."], ["Norb", "So who had it first?"], ["Mrs. Hendershot", "I did. It was in the yard one morning. Spring of 1994. I thought it was Harold's."]],
 			["\"And what did HAROLD think?\"", "\"You kept it for TWENTY FOUR YEARS?\"", "\"Is it here NOW?\""], [
 				[["Mrs. Hendershot", "He thought it was mine, dear. We were both very polite about it."]],
 				[["Mrs. Hendershot", "I kept it a week. It said there was no rush."]],
 				[["Mrs. Hendershot", "It was, until you started talking. It went off up the road. He's put a lamp in it."]]]],
-		["Regular Steve", [["Regular Steve", "NORBERT. COME AND MEET MY CAR."], ["Norb", "Steve. That's a WHEELBARROW."], ["Regular Steve", "IT HAS ONE WHEEL. I AM A BEGINNER."], ["Norb", "Didn't you ask who it BELONGS to?"], ["Regular Steve", "I READ THE PART UNDERNEATH. IT SAYS \"NO RUSH\". I HAVE NEVER BEEN SO WELL UNDERSTOOD BY A VEHICLE."]],
+		["Regular Steve", [["Regular Steve", "NORBERT. COME AND MEET MY CAR."], ["Norb", "Steve. That's a WHEELBARROW."], ["Regular Steve", "IT HAS ONE WHEEL. I AM A BEGINNER."], ["Norb", "Didn't you ask who it belongs to?"], ["Regular Steve", "I READ THE PART UNDERNEATH. IT SAYS \"NO RUSH\". I HAVE NEVER BEEN SO WELL UNDERSTOOD BY A VEHICLE."]],
 			["\"Where have you BEEN in it?\"", "\"It's EVIDENCE, Steve.\"", "\"You have to give it BACK.\""], [
 				[["Regular Steve", "THE MAILBOX. AND HOME AGAIN. I STOPPED HALFWAY, FOR LUNCH."]],
 				[["Regular Steve", "MAY I FINISH MY TRIP?"], ["Norb", "Where are you GOING?"], ["Regular Steve", "HERE."]],
@@ -31,7 +31,7 @@ const TALES := {
 		["Dad", [["Norb", "Dad. Did you ever have a WHEELBARROW?"], ["Dad", "I've got one. Harold's got it. He had a stump."], ["Norb", "That was twenty four YEARS ago."], ["Dad", "I told him there was no rush."], ["Norb", "It's been to everybody, Dad. The whole TOWN'S had it. Nobody knew whose it was."], ["Dad", "Did they use it?"], ["Norb", "Every DAY."], ["Dad", "How's the wheel?"], ["Norb", "It squeaks."], ["Dad", "It always did. ...Did Harold get his stump out?"]],
 			["\"The stump's still THERE.\"", "\"Do you want it BACK?\"", "\"Steve DRIVES it.\""], [
 				[["Dad", "Well. There's no rush."]],
-				[["Dad", "What for? I'd only put it in the garage."], ["Norb", "We haven't GOT a garage."], ["Dad", "Then it's better where it is, champ."]],
+				[["Dad", "What for? I'd only put it in the garage."], ["Norb", "We don't HAVE a garage."], ["Dad", "Then it's better where it is, champ."]],
 				[["Dad", "Does he signal?"], ["Norb", "With BOTH arms."], ["Dad", "That's all you can ask."]]]],
 	]},
 }
@@ -62,6 +62,18 @@ static func due() -> int:
 	return int(G.seconds / 600.0) % SPOTS.size()
 
 
+## How far along the street it stands: where it's meant to, or a bit to one side if somebody's left a chair there.
+static func _beside(p: Place, q: Array) -> float:
+	for by: float in [0.0, 1.5, -1.5, 3.0, -3.0]:
+		var free := true
+		for x: float in [-0.5, 0.0, 0.5]:
+			for z: float in [-0.5, 0.0, 0.5]:
+				var c := p.cell(Vector3(q[0] + by + x, 0, q[1] + z))
+				if not p.grid.is_in_boundsv(c) or p.grid.is_point_solid(c): free = false
+		if free: return q[0] + by
+	return q[0]
+
+
 static func people(p: Place) -> void:
 	if p.key != "pudding": return
 	var n := due()
@@ -71,7 +83,7 @@ static func people(p: Place) -> void:
 	p.set_meta("barrow", n)
 	if n >= 0:
 		var q: Array = SPOTS[n]
-		p.put("nb_barrow", q[0], q[1], q[2], {"in": q[3]}, UpPlaces.u("nb_barrow", "A wheelbarrow", [q[4], "\"NO RUSH. W.\" It's painted on the bottom. You've got to get UNDER it. In the STREET." if not Neighbors.over("barrow") else "\"NO RUSH. W.\" I know that W. I've got it on a birthday card."]))
+		p.put("nb_barrow", _beside(p, q), q[1], q[2], {"in": q[3]}, UpPlaces.u("nb_barrow", "A wheelbarrow", [q[4], "\"NO RUSH. W.\" It's painted on the bottom. You've got to get UNDER it. In the STREET." if not Neighbors.over("barrow") else "\"NO RUSH. W.\" I know that W. I've got it on a birthday card."]))
 	p._mark_paths()
 
 

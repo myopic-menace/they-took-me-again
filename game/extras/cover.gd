@@ -266,7 +266,7 @@ func _steps() -> Array:
 			g.lock()
 			g.ui.fade(0.0, 0.9)
 			await g.wait(1.0)
-			await say("Norb", "Eleven years, I've waited for a camera to come and look at this place. And I hope it falls ASLEEP.")
+			await say("Norb", "My whole LIFE, I've waited for a camera to come and look at this place. And I hope it falls ASLEEP.")
 			await say("Sheriff Buckley", "What a normal morning. I'm having one.")
 			await say("Wanda", "Same as yesterday, Dale. That was normal too.")
 			await say("Norb", "They've been REHEARSING. They're terrible. I love them.")

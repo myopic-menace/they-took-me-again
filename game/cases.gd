@@ -627,7 +627,7 @@ const TOWN := [
 
 	{"id": "todd", "from": 7, "title": "The Counselor Who Vanished", "lead": "July 1986. Camp Soggy Bottom. A counselor walks into the woods, laughing. He's never seen again. They shut the camp. They kept the SIGN.",
 		"stops": [
-			{"at": "campboard", "place": "lake", "hint": "Camp Soggy Bottom, by the lake. Look at the notice board.", "talk": [["Norb", "\"MISSING. TODD. SEVENTEEN. LAST SEEN: NOT BEING SEEN.\""], ["Norb", "I think he wrote this HIMSELF."]]},
+			{"at": "campboard", "place": "lake", "hint": "Camp Soggy Bottom, by the lake. Look at the bulletin board.", "talk": [["Norb", "\"MISSING. TODD. SEVENTEEN. LAST SEEN: NOT BEING SEEN.\""], ["Norb", "That's not a description. That's a BOAST."]]},
 			{"at": "cabinbunk", "place": "lake", "hint": "His bunk's in Cabin 4. Over on the right.", "talk": [["Norb", "His diary. \"Day 1. They'll NEVER find me.\" \"Day 2. Doug walked right past. Ha.\""], ["Norb", "\"Day 400. Doug's stopped looking. It's a TRICK.\""], ["Norb", "\"Day 9,000. I've grown a beard. I think it's helping.\""], ["Norb", "...The ink's still WET."]]},
 			{"at": "hollowtree", "place": "lake", "hint": "\"I'm in the tree with the hole. DON'T write this down, Todd.\" Find it.", "talk": [["Norb", "Hello? It's got a welcome mat. It's got a little MAILBOX. Somebody's breathing in here."], ["Todd", "...Is that DOUG?"], ["Norb", "No. It's Norb."], ["Todd", "...Are you IT?"]], "cast": true}],
 		"at": "@Todd", "place": "lake", "hint": "Talk to the man in the tree.", "talk": [["Todd", "Get DOWN. He'll SEE you."], ["Norb", "Who will?"], ["Todd", "DOUG. He's counting to a hundred."], ["Norb", "...Since WHEN? Todd, come out of the tree."]],

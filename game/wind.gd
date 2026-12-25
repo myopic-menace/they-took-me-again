@@ -6,7 +6,9 @@ class_name Wind
 
 const SPENT := 0.5 # how much he has to get back, once it's all gone, before he'll run again
 const SAY := ["Hold on. Hold ON. I've got a stitch. I've got SEVERAL.", "Just... looking at... this bit of the GROUND.", "I'm not out of breath. I'm between BREATHS.", "Four minutes. That's what the gym teacher SAID. I've beaten it by three and a half the wrong way.",
-	"The human body wasn't built for this. It was built for CHAIRS.", "Nobody's chasing me. So why am I RUNNING?", "My coat got home before I did.", "My sandals are fine. It's the rest of me."]
+	"The human body wasn't built for this. It was built for CHAIRS.", "Nobody's chasing me. So why am I RUNNING?", "My coat got home before I did.", "My sandals are fine. It's the rest of me.", "Go on without me. I'll be right... no. Go on.", "I ran a whole BLOCK. Somebody should've been timing it.",
+	"Is it always this much AIR out here?", "I've got my hands on my knees. That's how athletes REST.", "That's enough of that. That's enough of that for the YEAR.", "It's the coat. It's the coat, and the legs, and the running.",
+	"I could hear my own heart. It was asking what we were DOING.", "I'm pacing myself. This is the slow part of the pace.", "Forty more steps. Then forty more. Then I'm a PLAQUE on this spot."]
 
 static var left := 1.0
 static var spent := false # out of it, till there's some back

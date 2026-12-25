@@ -89,7 +89,7 @@ static func library(p: Place) -> void:
 	clock(p, 3.6, 17.08)
 	p.put("notice", 8.8, 17.08, 0, {"t": "SHH.\nEVEN NOW.", "w": 0.9, "h": 0.6, "px": 0.15}, u("nw_note", "A note from Ms. Quill", "\"MR. PLUNKETT. RESHELVE THE RETURNS. DON'T HUM. THE FLOOR POLISHER IS AUTOMATIC. IT DOESN'T LIKE FEET. Q.\"", {"free": true, "reach": 2.0}))
 	p.put("nw_slot", 5.0, 9.08, 0, {}, u("nw_slot", "The returns box", "", {"free": true, "reach": 2.0}))
-	p.put("nw_cartload", 8.6, 11.0, 20, {}, u("nw_cart", "A cart of returns", "\"WHO MOVED MY CHEESE\", eleven copies. Somebody KNOWS who."))
+	p.put("nw_cartload", 8.6, 11.0, 20, {}, u("nw_cart", "A cart of returns", "\"WHO MOVED MY SHEEP\", nine copies. Somebody KNOWS who."))
 	p.put("table", 4.4, 13.8, 0, {"w": 1.6, "d": 0.9})
 	p.put("armchair", 9.8, 23.4, 200, {"c": "7a4a3a"})
 	p.put("plant", 2.8, 24.2)

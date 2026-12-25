@@ -40,10 +40,10 @@ const ROUNDS := {
 ## Who's in the yard: [x, z, turn]
 const STAY := {"Biscuit Street Emmett": [80.6, 99.2, 150.0], "Custard Street Pam": [71.2, 119.4, 235.0]}
 const PASSING := {
-	"Welcome Basket Lady": ["There's a pineapple in it, dear. It's getting heavy.", "They're not in. They're NEVER in. The curtains moved.", "I'll just try one more door."],
-	"Census Man": ["Six. Seven. ...Did that one just CLOSE?", "How many of you are there? Just the one? Good.", "I had nine doors this morning."],
-	"Biscuit Street Emmett": ["You've come from CUSTARD, haven't you. I can tell.", "This is a fine street. Straight. Not like some.", "We had the hydrant first."],
-	"Custard Street Pam": ["Watch the grass, hon. It's Custard Street grass.", "Is Emmett looking? Don't look. Is he?", "Biggest spoon in three counties. They've got a HYDRANT."]}
+	"Welcome Basket Lady": ["There's a pineapple in it, dear. It's getting heavy.", "They're not in. They're NEVER in. The curtains moved.", "I'll just try one more door.", "The jam's still good. I checked it in the spring.", "Yoo hoo! ...No. It was a cat."],
+	"Census Man": ["Six. Seven. ...Did that one just CLOSE?", "How many of you are there? Just the one? Good.", "I had nine doors this morning.", "Is that a shed, or a small uncle?", "Do you live here, or are you only standing?"],
+	"Biscuit Street Emmett": ["You've come from CUSTARD, haven't you. I can tell.", "This is a fine street. Straight. Not like some.", "We had the hydrant first.", "Look at that curb. That's a BISCUIT STREET curb.", "I'm not looking over there. I'm looking NEAR there."],
+	"Custard Street Pam": ["Watch the grass, hon. It's Custard Street grass.", "Is Emmett looking? Don't look. Is he?", "Biggest spoon in three counties. They've got a HYDRANT.", "That's a Biscuit Street walk, hon. All heel.", "We don't need a hydrant. We've got a hose, and spirit."]}
 const SAYS := {
 	"Welcome Basket Lady": [
 		[["Welcome Basket Lady", "New neighbors. Third door along. I made them up a basket."], ["Norb", "That's nice. When did they move in?"], ["Welcome Basket Lady", "1988."]],
@@ -52,7 +52,7 @@ const SAYS := {
 		[["Welcome Basket Lady", "If I ever put this down, I won't know where my hands go."], ["Norb", "...That's the most sensible thing anybody's said to me all day."]],
 		[["Welcome Basket Lady", "I'll do one more lap, dear. Somebody has to be new here."]]],
 	"Census Man": [
-		[["Census Man", "Sir. How many people live at your address?"], ["Norb", "Who's ASKING?"], ["Census Man", "The county."], ["Norb", "Then it's between none and four."]],
+		[["Census Man", "Sir. How many people live at your address?"], ["Norb", "Who's asking?"], ["Census Man", "The county."], ["Norb", "Then it's between none and four."]],
 		[["Census Man", "I count the doors going up, and I count them coming back. It's never the same."], ["Norb", "How far out?"], ["Census Man", "One. It's always ONE."], ["Norb", "I've got a chair by a radio. You should come and sit in it."]],
 		[["Norb", "Have you tried counting the houses?"], ["Census Man", "I'm not in Houses. Houses is Linda."]],
 		[["Census Man", "I've found it. It was me. I kept counting the door I'd come out of."], ["Norb", "So there's one LESS of you. That's GOOD news."], ["Census Man", "I've got to do the whole county again."]],
@@ -64,8 +64,8 @@ const SAYS := {
 		[["Biscuit Street Emmett", "Pam's my sister. I don't talk about it."], ["Norb", "You just did."], ["Biscuit Street Emmett", "I said it to the hydrant. You were standing in the way."]],
 		[["Biscuit Street Emmett", "Forty one to forty. Every night I count sheep, and there's always one EXTRA."]]],
 	"Custard Street Pam": [
-		[["Custard Street Pam", "Isn't she lovely? Thirty four feet of solid spoon."], ["Norb", "What's it FOR?"], ["Custard Street Pam", "Hon. It's for looking at. And it's never been late."]],
-		[["Norb", "Never been late for WHAT?"], ["Custard Street Pam", "My grandpa put it up. He said, \"Pamela, that spoon knows what time it is, and it knows what we did.\""], ["Norb", "What did you DO?"], ["Custard Street Pam", "He never said. He looked at his shoes, though."]],
+		[["Custard Street Pam", "Isn't she lovely? Thirty four feet of solid spoon."], ["Norb", "What's it for?"], ["Custard Street Pam", "Hon. It's for looking at. And it's never been late."]],
+		[["Norb", "Never been late for what?"], ["Custard Street Pam", "My grandpa put it up. He said, \"Pamela, that spoon knows what time it is, and it knows what we did.\""], ["Norb", "What did you do?"], ["Custard Street Pam", "He never said. He looked at his shoes, though."]],
 		[["Custard Street Pam", "He used to come out here at five, and stand there. Every day. Not at the spoon. By where it POINTS."], ["Norb", "Spoons don't point."], ["Custard Street Pam", "They do if there's sun, hon."]],
 		[["Custard Street Pam", "Is my brother still telling people it was fixed?"], ["Norb", "He says one of you never owned up."], ["Custard Street Pam", "Forty one of us never owned up. We thought it was FUNNY."]],
 		[["Custard Street Pam", "Five o'clock, he'd say. Then he'd go in and have his dinner."]]]}
@@ -419,7 +419,7 @@ static func tick(g: Game, dt: float) -> void:
 	for who: String in PASSING:
 		var q: Person = g.place.folk.get(who)
 		if q != null and q.position.distance_to(g.norb.position) < 3.2:
-			g.bark((PASSING[who] as Array).pick_random(), q)
+			g.bark(Fresh.of(PASSING[who]), q)
 			_rest = randf_range(14.0, 24.0)
 			return
 	for id: String in _doors:
@@ -432,7 +432,7 @@ static func hear(g: Game, id: String) -> bool:
 	var dd: Dictionary = _doors[id]
 	if not is_instance_valid(dd.node): return false
 	if Hours.dark(g.hour):
-		g.bark((NIGHTS as Array).pick_random(), dd.node)
+		g.bark(Fresh.of(NIGHTS), dd.node)
 		return true
 	var l: Array = HEARD[id]
 	var n := num("d_" + id)

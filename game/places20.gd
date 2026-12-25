@@ -42,7 +42,7 @@ static func court(p: Place) -> void:
 	p.put("jd_justice", 18.4, 22.6, 0, {}, u("jd_justice", "Justice", "She's got a blindfold, and scales. Somebody's put a sandwich in one side. Justice is LEANING."))
 	p.put("waitbench", 9.0, 26.6, 90)
 	p.put("plant", 18.8, 28.8)
-	p.put("notice", 9.6, 21.12, 0, {}, u("jd_board", "Notice board", "\"TODAY: THE PEOPLE V. A CAT. TOMORROW: THE PEOPLE V. PARKING.\" They've been trying parking since 1988."))
+	p.put("notice", 9.6, 21.12, 0, {}, u("jd_board", "Bulletin board", "\"TODAY: THE PEOPLE V. A CAT. TOMORROW: THE PEOPLE V. PARKING.\" They've been trying parking since 1988."))
 	# ---- records
 	p.put("jd_lost", 18.4, 14.2, 0, {}, u("jd_lost", "Lost and found", "", {"reach": 1.7}))
 	for i in 4: p.put("filing", 8.6, 14.6 + i * 0.9, 90, {}, u("jd_files", "Old cases", "\"THE PEOPLE V. A HILL.\" \"SMITH V. SMITH V. OTHER SMITH.\" \"IN RE: THE SMELL.\" This is better than TELEVISION.") if i == 1 else {})

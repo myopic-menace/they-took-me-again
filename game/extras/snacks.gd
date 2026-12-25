@@ -32,7 +32,7 @@ const RECIPES := [
 	["bog", "The Bog Standard", "swamp", "ranch", "pickle", "From the lake, past the salad bar, to the jar. Nearly all green.", "learn", "green", "The swamp's very old. It's told me THINGS. They're mostly about mud."],
 	["feast", "Thanksgiving, Compressed", "ginger", "gravy", "pretzel", "The whole holiday through a straw: a settled stomach, a brown river, and bread.", "food", "yawn", "I'm full. I'm grateful. I'm having an argument with my UNCLE."],
 	["travel", "The Time Traveler", "expired", "onion", "jerky", "An eighties drink, a seventies meat, and something to cry about.", "find", "olden", "I can see the past. It's got a lot of CARPET."],
-	["camp", "Campfire Incident", "cola", "fluff", "pretzel", "Something white, on a stick, over something dark. Mind your eyebrows.", "bores", "sparks", "I know a story. It's about a man with a HOOK. It's four hours long."],
+	["camp", "Campfire Incident", "cola", "fluff", "pretzel", "Something white, on a stick, over something dark. Watch your eyebrows.", "bores", "sparks", "I know a story. It's about a man with a HOOK. It's four hours long."],
 	["breakfast", "Breakfast, Allegedly", "ginger", "jam", "chips", "Toast, jam, and something for the stomach. There's no toast.", "thirst", "cluck", "It's the most important meal. I've had it at ELEVEN PM."],
 	["ride", "Fair Warning", "grape", "fluff", "candy", "Purple, sticky, and from October. Go around twice.", "pace", "small", "WHEEE. I mean, noted."],
 	["cow", "Cow 49", "ginger", "ranch", "jerky", "For the stomach, from the dairy, and from the cow herself.", "people", "moo", "I feel calm. I feel four stomachs' worth of CALM."],
@@ -221,7 +221,7 @@ static func _mixed(s: Story, pick: Array, score: float) -> void:
 		box()["browns"] = int(box().get("browns", 0)) + 1
 		Sound.play("groan", -6.0)
 		var near := RECIPES.any(func(q: Array) -> bool: return not sub("made").has(q[0]) and int(q[2] == pick[0]) + int(q[3] == pick[1]) + int(q[4] == pick[2]) == 2)
-		await g.talk([["Norb", Fresh.of(["It's Brown.", "It's gone Brown. It's a KIND of Brown.", "Brown. We meet again."])], ["Norb", "Two thirds of that was RIGHT, though. I can taste a better drink behind it." if near else "It isn't even close to anything. It's a drink with no NEIGHBORS."]])
+		await g.talk([["Norb", Fresh.of(["It's Brown.", "It's gone Brown. It's a KIND of Brown.", "Brown. We meet again.", "I had such hopes for that. They were Brown.", "It's Brown. But it's TRYING.", "That's Brown, with a bit of an accent."])], ["Norb", "Two thirds of that was RIGHT, though. I can taste a better drink behind it." if near else "It isn't even close to anything. It's a drink with no NEIGHBORS."]])
 		G.save()
 		return
 	var q := find(id)
@@ -273,7 +273,7 @@ static func tick(g: Game, dt: float) -> void:
 			box()["on"] = ""
 			G.fizz = maxf(0.15, G.fizz - 0.12)
 			Sound.play("groan", -6.0)
-			g.bark(Fresh.of(["It's worn off. I can feel my own CHIN again.", "And there's the bill.", "It's over. It wants to say goodbye. PERSONALLY."]))
+			g.bark(Fresh.of(["It's worn off. I can feel my own CHIN again.", "And there's the bill.", "It's over. It wants to say goodbye. PERSONALLY.", "That's it gone. I can hear my normal ears again.", "I'm back to regular. It's a bit quiet in here.", "It's worn off. I was somebody ELSE for a minute. I liked him."]))
 		return
 	var q := find(id)
 	var side: String = q[7]

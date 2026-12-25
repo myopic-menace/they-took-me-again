@@ -22,7 +22,7 @@ const LOOKS := {
 }
 const MEDALS := {"onemore": ["And One For Luck", "Ten's a number. Eleven's a LIGHT LEFT ON.", "Find out why everything's eleven."]}
 ## What people see when they look at things as somebody else (see Story.other)
-const SHRUGS := ["That's a grown up thing. I'll leave it.", "I'd look at that properly, but I'm BUSY.", "Dad'd know what that is.", "It looks different in the dark. It looks like it's THINKING.", "Not now. I'm on a mission."]
+const SHRUGS := ["That's a grown up thing. I'll leave it.", "I'd look at that properly, but I'm BUSY.", "Dad'd know what that is.", "It looks different in the dark. It looks like it's THINKING.", "Not now. I'm on a mission.", "I bet that's worth a hundred dollars. Or nothing.", "I'm putting that in the notebook. I'll draw it later.", "If I was taller, I'd know what that was.", "Mom says don't touch. She's not here. I'm still not touching it.", "I think it's a clue. I think EVERYTHING might be."]
 const ACTUALLYS := ["Well, ACTUALLY, I'm nearly ten.", "Did you know a light year isn't a YEAR? It's really far.", "Dad says you can fix anything with solder. Except soup.", "I know eleven kinds of screw.", "Actually, bats aren't blind. They're just LISTENING."]
 const HINTS := {}
 const FILES := "I don't have any files. I've got a crayon."

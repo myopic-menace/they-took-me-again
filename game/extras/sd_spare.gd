@@ -24,7 +24,7 @@ const CLUES := {
 	"radio": ["That's my rig. It isn't plugged in. There's a label on the back. \"SPARE.\" It's in PENCIL.", "The radio's got a label on the back. \"SPARE.\" In pencil.", "It isn't plugged in. She doesn't want it to catch anything."],
 	"bed": ["It's MADE. It's got CORNERS. I've never made a bed in my LIFE. ...Mine's always made, though. I've never looked INTO that.", "The bed's made. So's mine. I don't make MINE, either.", "Somebody makes both of them. It was never the Bureau."],
 	"poster": ["\"They're out there.\" There's still a sticker on it. \"TWO FOR FIVE DOLLARS.\" ...TWO.", "The poster was two for five dollars. I've got the OTHER one.", "Two for five dollars. She'd have gotten it for one."],
-	"cup": ["There's a little blue cup. I haven't got a cup like that. ...I USED to.", "There's a blue cup. I had one of those, when I was five.", "It's the blue cup. It's still got the STICKER on it. It's never had to be used."]}
+	"cup": ["There's a little blue cup. I don't have a cup like that. ...I USED to.", "There's a blue cup. I had one of those, when I was five.", "It's the blue cup. It's still got the STICKER on it. It's never had to be used."]}
 ## And what doesn't, but it's nice to know: [before, after].
 const REST := {
 	"cat": ["That's not Commander Biscuits. He's STUFFED. ...He's a lot more polite.", "He's a very good listener. The real one just WAITS."],

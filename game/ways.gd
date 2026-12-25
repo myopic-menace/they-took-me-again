@@ -182,7 +182,7 @@ static func solve(s: Story, c: Dictionary, out := -1) -> void:
 		else: await s.say(by if l[0] == "@" else l[0], l[1])
 	g.norb.pose = "stand"
 	if out < 0: out = 1 if int(c.right) == 0 else 0
-	await s.say("Norb", Fresh.of(["%s? No. That's one off the list.", "I can cross out %s. In PEN.", "Not %s. It was all in the EYEBROWS."]) % ("\"%s\"" % str(c.q[out]).replace("\"", "")))
+	await s.say("Norb", Fresh.of(["%s? No. That's one off the list.", "I can cross out %s. In PEN.", "Not %s. It was all in the EYEBROWS.", "%s is clear. I'd still like to know about the SHOES.", "It isn't %s. I'd have bet a sandwich.", "That lets %s off. I'll have to stop squinting at them."]) % ("\"%s\"" % str(c.q[out]).replace("\"", "")))
 	if not G.did("ways_tip"):
 		G.flags["ways_tip"] = true
 		g.ui.toast("That was HIS way", "What he checked on Form 1-A, his job, and what he's good at all turn into ways to rule a name out.", Color("9ad0ff"))

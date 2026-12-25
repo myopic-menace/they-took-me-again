@@ -67,7 +67,7 @@ const LIST := [
 	["townline", "The Town's Getting Smaller", "Night driver", "The \"leaving town\" sign. It used to be by the big tree. I'm leaving four feet EARLIER now.", "And did you feel any different, sir? Sooner?",
 		["east", "leaving", "The town line sign, out on Route 9.", "There's a trench. There's a row of little trenches. It isn't being moved. It's WALKING."],
 		["east", "crow9", "There's a scarecrow out there. It'll have gone right past him.", "He's stopped pointing at the corn. He's pointing at the SIGN. And he's keeping a tally. In CORN."]],
-	["bench", "Somebody Shortened The Bench", "Old timer", "There's a bench up the hill. I've sat on it for thirty one years. Today it's an inch and a half shorter.", "Is the bench shorter, sir? Or are you an inch and a half WIDER? ...I have to ASK.",
+	["bench", "Somebody Shortened The Bench", "Old timer", "There's a bench up the hill. I've sat on it for forty four years. Today it's an inch and a half shorter.", "Is the bench shorter, sir? Or are you an inch and a half WIDER? ...I have to ASK.",
 		["hill", "lookbench", "The bench, up on WPUD Hill.", "I measured it with my own back. An inch and a half, gone. It's a very clean cut. It's been SANDED."],
 		["hill", "hillbin", "The rest of it went somewhere. Check the trash can.", "An inch and a half of bench. With a bow on it. \"SAVE FOR THE NEXT ONE.\""]],
 	["snore", "The Lake Was Snoring", "Old timer", "I fish at the lake, nights. Last night it was snoring. Then it stopped. Then it said, \"What?\"", "And what did YOU say? Word for WORD, sir.",
@@ -96,7 +96,7 @@ const CULPRITS := [
 	["It's a very LONG STORY", "It's a long story. I know the start, and I know the end. The middle's mostly gravy.", "There's one reply. \"go on\""],
 ]
 const GOLD := 18 # how many he closes before they send the gold phone
-const HELLOS := ["Tip Line. You're talking to the truth. Speak UP.", "Tip Line. This call's being recorded. By me. On PURPOSE.", "Tip Line. Is this line secure? Because MINE isn't.", "Tip Line. If this is about the meatloaf, Mother, I'm coming.", "Tip Line. We never close. I'd LIKE to close.", "Tip Line. You're caller number one. You're ALWAYS caller number one."]
+const HELLOS := ["Tip Line. You're talking to the truth. Speak UP.", "Tip Line. This call's being recorded. By me. On PURPOSE.", "Tip Line. Is this line secure? Because MINE isn't.", "Tip Line. If this is about the meatloaf, Mother, I'm coming.", "Tip Line. We never close. I'd LIKE to close.", "Tip Line. You're caller number one. You're ALWAYS caller number one.", "Tip Line. I'm sitting down. Go AHEAD.", "Tip Line. Start from the beginning. Start from before the beginning.", "Tip Line. If you're selling something, I'll want to know who SENT you.", "Tip Line. You don't have to give your name. I'll work it out.", "Tip Line. Is it moving? Are YOU moving?", "Tip Line. Hold on. ...Pencil. All right. Tell me everything."]
 ## And once it's closed, whoever it was calls back. It has to follow from what he found, whatever he decided it was.
 const BACK := {
 	"bin": "Me again. It was my HUSBAND. He gets up at four and sorts it. He's been telling me for years that recycling's a fad.",
@@ -122,8 +122,8 @@ const BACK := {
 	"townline": "I pulled over to look at that sign. I turned around for one second, and it was next to the car. I think it only wants a RIDE.",
 	"bench": "I'm up at my bench. There's a new one next to it. It's an inch and a half long. There's an ant on it. We've said good morning.",
 	"snore": "I went out at ten fifteen, like the sign says. Never caught so many. And something under the boat said, \"Little to the left.\""}
-const HUNG_UP := ["...That's EXACTLY what I said it was. More or less.", "I'm putting that in the file. In a different PEN.", "That doesn't change anything. ...It changes it a BIT.", "Thank you for calling the Tip Line. You've been a CALLER.", "...They never call the POLICE back."]
-const DONE := ["Case closed. That's the sound of JUSTICE. And my knees.", "Filed. Under \"F\". For \"FINALLY\".", "Another one for the drawer. The drawer's started pushing BACK.", "Solved it. Nobody'll ever know. I'll tell EVERYBODY.", "And THAT'S how it's done. In sandals.", "Closed. Eleven minutes. Nine of them were looking for my pen."]
+const HUNG_UP := ["...That's EXACTLY what I said it was. More or less.", "I'm putting that in the file. In a different PEN.", "That doesn't change anything. ...It changes it a BIT.", "Thank you for calling the Tip Line. You've been a CALLER.", "...They never call the POLICE back.", "They sounded happy. People don't call a HOTLINE to sound happy.", "Click. That's how most of my conversations end.", "I was close. In a wide sort of a way.", "I'd like it noted that I was the one who ANSWERED."]
+const DONE := ["Case closed. That's the sound of JUSTICE. And my knees.", "Filed. Under \"F\". For \"FINALLY\".", "Another one for the drawer. The drawer's started pushing BACK.", "Solved it. Nobody'll ever know. I'll tell EVERYBODY.", "And THAT'S how it's done. In sandals.", "Closed. Twelve minutes. Nine of them were looking for my pen.", "Done. And they said it'd take a PROFESSIONAL.", "That's one less thing keeping one person up. That's the JOB.", "Shut. Stamped. I made the stamp out of a potato.", "Next. ...There's no next. I'll sit here in case there's a NEXT.", "I should get a bell. For when I've solved one. A small, humble bell.", "Closed. I didn't even have to stand up. That's called EFFICIENCY."]
 
 
 static func ready() -> bool:

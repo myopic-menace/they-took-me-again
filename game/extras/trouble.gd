@@ -42,7 +42,7 @@ const ROLL := [
 	["Nan", "a prize pumpkin", 0.46, 0.75, "e0782a", "The PUMPKIN! It\'s going for the GATE!", "It weighs more than me. It\'s got a better RIBBON than me.", "It went out through the gate. It didn\'t even stop for the photograph."]]
 ## Blown all over the road: [whose, what, what they shout, what he says, thanks]
 const PAPER := [
-	["Marlene", "the bank statement", "That's the STATEMENT! That's the only ONE!", "\"$1.12.\" \"$1.12.\" \"$1.12.\" It's eleven years of $1.12. It's a good, STEADY number.", "Every penny. I counted them twice, dear. It took no time at all."],
+	["Marlene", "the bank statement", "That's the STATEMENT! That's the only ONE!", "\"$1.12.\" \"$1.12.\" \"$1.12.\" It's nineteen years of $1.12. It's a good, STEADY number.", "Every penny. I counted them twice, dear. It took no time at all."],
 	["Monty", "the script", "Sir! That's the SCRIPT! That's the only COPY!", "\"PAGE ONE. AAAAAAAAH.\" \"PAGE TWO. (More quietly.) AAAH.\"", "All ninety pages, sir. You've put them back in a different order. It's a comedy now."],
 	["Mom", "coupons", "My COUPONS! That's forty cents a PIECE!", "They're EXPIRED. Some of them expired before I was BORN. Save them ALL.", "You're a good boy. That's nine dollars off a ham."],
 	["Mrs. Hendershot", "the notes on everybody", "Don't READ them, Norbert! Just pick them UP!", "\"Plunkett, N. Same robe.\" \"Plunkett, N. SAME ROBE.\" There's a lot of me.", "There were thirty. There are twenty nine. I'll know which, Norbert."],
@@ -65,7 +65,7 @@ const COLD := ["Cold.", "Nothing here. Nothing that'll ADMIT to it.", "Cold. The
 const WARM := ["Warm. Something SNIFFED.", "Warmer. I can smell BISCUIT.", "There's a pant. Not a pair. One PANT.", "Warm. The air's got a wag in it.", "Warmer. A leaf just got SAT on.", "Warm. That's drool. That's floating DROOL."]
 const HOT := ["HOT. She's right HERE.", "Something licked my ANKLE.", "Hot. HOT. There's a tail. I heard a TAIL.", "BOILING. Something leaned on me.", "Hot! There's a cold nose! That's how you KNOW it's hot!"]
 
-const FACTS := ["A rolling stone gathers no moss. A rolling CHEESE gathers a crowd.", "In England they chase a cheese down a hill, for FUN. And the cheese usually wins.", "A goose has teeth on its TONGUE. I'd like that put on a SIGN.",
+const FACTS := ["A rolling stone gathers no moss. A rolling CHEESE gathers a crowd.", "There's a town in Spain where they throw tomatoes at each other for one hour a year. The rest of the year they just have to be NEIGHBORS.", "A goose can fly over the Himalayas. It's got a choice of the whole WORLD, and it comes here to look at me.",
 	"You can lead a cow upstairs, but not down. That's how you end up with an upstairs COW.", "Paper cuts hurt because paper's MADE of tiny saws. It's the trees. They REMEMBER."]
 
 static var ev := {} # what's going on now. It isn't saved: it's over by the time he's back
@@ -368,7 +368,7 @@ static func _go(g: Game, dt: float) -> void:
 				ev.say = 14.0
 				for w: String in g.place.folk:
 					if w in Astir.FOLK and g.place.folk[w].position.distance_to(me) < 7.0 and g.place.folk[w].pose != "lie":
-						g.bark(Fresh.of(["Who turned that OFF?", "I was in the middle of something.", "I can hear the fridge NOT humming."]), g.place.folk[w])
+						g.bark(Fresh.of(["Who turned that OFF?", "I was in the middle of something.", "I can hear the fridge NOT humming.", "It's gone dark. This is EXACTLY what the pamphlet said.", "Nobody move. I know where everything is. ...That was my shin."]), g.place.folk[w])
 						break
 			if ev.t > ev.limit: missed(g, "The power went out. The Sheriff hit the box with a shoe, and it came back on. He's kept the shoe.", "It's back on. I did that. With my MIND.")
 		"cow": _cow(g, dt, me)

@@ -109,7 +109,7 @@ const TALES := {
 			"ask": ["Then do what it SAYS", "Turn it OFF"], "say": [
 			[["Paula", "We turned around. We went right back to where we first met."], ["Ralph", "It's a bank now."], ["Paula", "We had lunch in the bank."]],
 			[["Ralph", "We turned it off, and we got lost."], ["Paula", "For three days. It's the best vacation we've ever had."], ["Ralph", "I've still got the map. It's got mustard on it."]]]}],
-		"after": [[["Ralph", "Tell her she's right. I've got my mouth full."]], [["Paula", "We're not lost. We're EARLY."]], [["Paula", "Thirty one years. Tell him."], ["Norb", "Thirty ONE, Ralph."], ["Ralph", "I KNOW."]]]},
+		"after": [[["Ralph", "Tell her she's right. I've got my mouth full."]], [["Paula", "We're not lost. We're EARLY."]], [["Paula", "Twenty eight years. Tell him."], ["Norb", "Thirty ONE, Ralph."], ["Ralph", "I KNOW."]]]},
 	"Duncan": {"call": "Nice van. Is that your ride?", "parts": [
 		{"hi": [["Duncan", "Came with the yellow one, did you? I'm Duncan. Weekends PLUS. We've got cup holders."]],
 			"ask": ["How MANY?", "I ride with KIRAN"], "say": [
@@ -139,7 +139,7 @@ const TALES := {
 			[["Milo", "What do we do?"], ["Norb", "We stand here. We look like we MEANT to."], ["Milo", "...It's working."], ["Norb", "It ALWAYS works."], ["Milo", "That's her! She's found!"]],
 			[["Milo", "There's a man in it. He's reading."], ["Norb", "That's Kiran. He WAITS for people."], ["Milo", "...Can you walk me to the man?"], ["Norb", "I was going that WAY."]]]},
 		{"hi": [["Milo", "I'm seven now. I don't get lost."], ["Norb", "So what do you DO here?"], ["Milo", "I help. There was a grown up who couldn't find his CAR."], ["Norb", "That's ALVIN."], ["Milo", "I told him to stand still and yell."], ["Norb", "...You've got a real future in this."]]}],
-		"after": [[["Milo", "I found four moms today."]], [["Milo", "You look a bit lost. It's all right."]], [["Milo", "I've got a whistle now. I only blow it if it's a DAD."]]]}}
+		"after": [[["Milo", "I found four moms today."]], [["Milo", "You look a little lost. It's all right."]], [["Milo", "I've got a whistle now. I only blow it if it's a DAD."]]]}}
 ## Beryl's pins: one for each place, and what's on it.
 const PINS := {"concon": "It's a badge, with a badge on it.", "bd_realm": "It's a tiny noodle. It says \"HIT\".", "bd_rumble": "It's a robot. It's been HIT. They've enameled the smoke.", "ry_hall": "It's a train. It's life size, for them.", "sw_lot": "It says \"SWAP\". You're not allowed to swap it.", "tr_lodge": "It's an otter with a very small hat.", "dy_hill": "It's a bathtub going down a line. The line's the hill.", "ca_inn": "It's two shoes, sticking out from under a sheet. They're very POLISHED.", "mn_lot": "It's a very small line. It's eleven pins long. I got the LAST one."}
 const TRUE_ := ["A wombat's droppings are cubes", "Venus spins the wrong way around", "Sharks are older than trees", "Oxford's older than the Aztecs", "Honey can keep for thousands of years", "Koalas have fingerprints", "Bubble wrap was going to be wallpaper", "Scotland's animal is the unicorn", "The first computer mouse was wooden", "A cloud can weigh a million pounds", "Carrots used to be purple", "Ohio's flag isn't a rectangle", "Cows have best friends", "Hot water can sound different from cold"]

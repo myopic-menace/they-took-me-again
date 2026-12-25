@@ -384,8 +384,27 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 			m.size = v(0.5, 2.0, 0.05)
 			m.box(v(0, 1.55, 0), v(o.get("w", 0.5), o.get("h", 0.42), 0.03), Color("7a5a32"))
 			m.box(v(0, 1.55, 0.012), v(o.get("w", 0.5) - 0.08, o.get("h", 0.42) - 0.08, 0.02), col if has else Color("8c9c8a"))
-			m.ball(v(0, 1.54, 0.022), v(0.07, 0.09, 0.01), Color("d8b090"))
-			m.box(v(0, 1.42, 0.022), v(0.18, 0.08, 0.01), Color("6a4a5a"))
+			if o.has("barb"): # her, big enough to know from across the room: curlers, glasses, robe, and a hot dish
+				var robe := Color("d86ab0") # what she had on in 1989
+				var skin := Color("e6b498")
+				m.box(v(0, 1.17, 0.026), v(0.86, 0.54, 0.02), robe)
+				m.box(v(0, 1.36, 0.032), v(0.2, 0.18, 0.02), robe.lightened(0.35))
+				m.box(v(0, 1.5, 0.036), v(0.13, 0.1, 0.02), skin)
+				m.box(v(0, 1.72, 0.04), v(0.4, 0.38, 0.02), skin)
+				m.box(v(0, 1.95, 0.036), v(0.5, 0.14, 0.02), Color("7a4a2a"))
+				for i in 4: m.box(v(-0.21 + i * 0.14, 2.01, 0.046), v(0.115, 0.15, 0.025), Color("8ac0d8") if i % 2 else Color("e88aa8"))
+				for x: float in [-1.0, 1.0]:
+					m.box(v(x * 0.25, 1.85, 0.046), v(0.09, 0.14, 0.025), Color("8ac0d8") if x < 0.0 else Color("e88aa8"))
+					m.box(v(x * 0.095, 1.74, 0.052), v(0.15, 0.12, 0.012), Color("3a6ab0"))
+					m.box(v(x * 0.095, 1.74, 0.058), v(0.1, 0.075, 0.012), Color("f4f4f0"))
+					m.box(v(x * 0.095, 1.735, 0.064), v(0.035, 0.045, 0.012), Color("30262a"))
+					m.box(v(x * 0.4, 1.12, 0.05), v(0.13, 0.13, 0.03), skin)
+				m.box(v(0, 1.6, 0.052), v(0.15, 0.03, 0.012), Color("b0504e"))
+				m.box(v(0, 1.1, 0.044), v(0.72, 0.17, 0.03), Color("e8e0d0"))
+				m.box(v(0, 1.2, 0.044), v(0.64, 0.06, 0.03), Color("d89a3a"))
+			else:
+				m.ball(v(0, 1.54, 0.022), v(0.07, 0.09, 0.01), Color("d8b090"))
+				m.box(v(0, 1.42, 0.022), v(0.18, 0.08, 0.01), Color("6a4a5a"))
 		"clock":
 			m.size = v(0.4, 2.2, 0.05)
 			m.at(v(0, 1.8, 0), v(90, 0, 0)).cyl(v(0, 0, 0), 0.19, 0.19, 0.04, DARK).cyl(v(0, 0.02, 0), 0.16, 0.16, 0.03, WHITE).at()

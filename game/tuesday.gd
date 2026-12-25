@@ -289,7 +289,7 @@ func steps() -> Array:
 				if G.did("lo_g_paper"):
 					g.bark("He's counting his dollar. He's got to ONE.")
 					return
-				await talk([["Paperboy", "Paper, mist..."], [null, "pop"], ["Norb", "Got it. Nice arm. Here's a dollar."], ["Paperboy", "...That's not in the..."], ["Norb", "In the WHAT?"], ["Paperboy", "In the budget. I haven't got a budget for that. Thanks, mister."]])
+				await talk([["Paperboy", "Paper, mist..."], [null, "pop"], ["Norb", "Got it. Nice arm. Here's a dollar."], ["Paperboy", "...That's not in the..."], ["Norb", "In the WHAT?"], ["Paperboy", "In the budget. I don't have a budget for that. Thanks, mister."]])
 				s.done("lo_g_paper"),
 			"@Some Kid": func() -> void:
 				if G.did("lo_g_kid"):

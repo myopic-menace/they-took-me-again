@@ -37,8 +37,8 @@ const FACTS := ["Every town's got a factory where you know what they make, and y
 
 ## The trailers: [across, down, paint, trim, what's heard when he knocks].
 const HOMES := [
-	[3, 5, "d8d2c0", "4a8a90", ["Is it about the goat? We haven't GOT a goat!", "It's still not about the goat, is it?"]],
-	[16, 5, "9ab8b0", "e8e0cc", ["We gave at the office! We haven't got an office! We gave ANYWAY!"]],
+	[3, 5, "d8d2c0", "4a8a90", ["Is it about the goat? We don't HAVE a goat!", "It's still not about the goat, is it?"]],
+	[16, 5, "9ab8b0", "e8e0cc", ["We gave at the office! We don't have an office! We gave ANYWAY!"]],
 	[29, 5, "c8a878", "7a3a30", ["Shhh! I just got him DOWN!", "...He's up. Are you happy? He's UP."]],
 	[42, 5, "b8c0c8", "3a5a8a", ["Rudy! Somebody's out here in a trench COAT!", "Rudy! He's still there! He BUTTONED it!"]],
 	[55, 5, "e0c0b0", "8a4a5a", ["Leave it with number three! Whatever it is!"]],
@@ -51,7 +51,7 @@ const HOMES := [
 	[68, 18, "c8b8a0", "3a6a4a", ["We don't want any! ...What have you GOT?"]],
 	[81, 18, "9aa8b8", "e8c050", []],
 ]
-const HUSH := ["Nobody. There's a light on, and a fan going, and NOBODY.", "I knocked in Morse. It didn't knock back. So it knows Morse, and it's being RUDE."]
+const HUSH := ["Nobody. There's a light on, and a fan going, and NOBODY.", "I knocked in Morse. It didn't knock back. So it knows Morse, and it's being RUDE.", "I said it was only me. That usually WORKS.", "There's a kettle going. Somebody's about to be IN.", "A curtain moved. I moved my hat. We've got a DIALOGUE.", "I tried the other hand. It's a different knock. Still nobody.", "There's a coat on the hook. So he's in, or he's cold.", "I left a pause at the end, in case they were shy."]
 const ASKED := ["What's the word?", "That's not the word.", "That was the word in MARCH.", "Say it like you mean it.", "...No. But that was nice.", "Is that you, Clifford?", "You're not Clifford.", "We're having punch. It's the good punch."]
 const TRIED := ["Ladle.", "Punch?", "Spoon. No. BIG spoon.", "Is it \"please\"?", "I KNOW things about you.", "...Yes. It's Clifford.", "Clifford's got a COLD.", "What FLAVOR?"]
 const BOARD := ["\"ROLLS.\" Under it, it says \"AND A FEW WORDS\". So they know what they're DOING.", "\"ROLLS.\" It said that last week. They're either the same rolls, or it's a very good PLAN."]

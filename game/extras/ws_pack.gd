@@ -55,7 +55,7 @@ const MOTIONS := [
 const BALL := [
 	["The Clerk", "A standing item. THE BALL. Missing since October, 1994. Motion to keep looking.", "It wasn't just A ball. It was orange. It had a VOICE."],
 	["The Clerk", "THE BALL. A witness has come forward. He's very old. He saw a man throw it. In a tie.", "\"HE THREW IT UNTIL IT WAS DARK.\" It's in the minutes. It's underlined. She underlined it with her TEETH."],
-	["The Clerk", "THE BALL. A smell's been found, on the stump. It's thirty years old. It's solder. And sandwiches.", "...Norb? You've gone a funny color, for a man."],
+	["The Clerk", "THE BALL. A smell's been found, on the stump. It's twenty four years old. It's solder. And sandwiches.", "...Norb? You've gone a funny color, for a man."],
 	["The Clerk", "THE BALL. It got too dark to see it. He put his coat on. He put something in the POCKET.", "He didn't steal it. We'd like that in the minutes. He forgot he was holding it. It happens to all of us."],
 	["The Clerk", "THE BALL. Motion that somebody go and look in a certain tin, on a certain workbench.", "It's been on YOUR side of the hedge. All this time. We'd have asked, but you'd have had to understand us."]]
 
@@ -122,7 +122,7 @@ static func tin(s: Story) -> bool:
 	if at("ball") != 5 or at("ball_tin") > 0: return false
 	Workshop.put("ball_tin")
 	Sound.play("item")
-	await Workshop.say(s, [["Norb", "It's under the wingnuts. It's orange. It's got teeth marks in it. They're thirty years old."], ["Norb", "It goes \"SQUEE\". It's still got its VOICE."], ["Norb", "He must've found it in his pocket, when he got in. And he put it somewhere safe. So he could take it back."]])
+	await Workshop.say(s, [["Norb", "It's under the wingnuts. It's orange. It's got teeth marks in it. They're twenty four years old."], ["Norb", "It goes \"SQUEE\". It's still got its VOICE."], ["Norb", "He must've found it in his pocket, when he got in. And he put it somewhere safe. So he could take it back."]])
 	s.g.ui.toast("THE BALL", "There are five dogs behind a hedge who'd like a word about this.", UI.AMBER)
 	G.save()
 	return true

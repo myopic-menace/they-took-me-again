@@ -73,19 +73,19 @@ class Toss extends Mini:
 		for q: Array in gnomes:
 			if not q[2] and _near(q):
 				if q[3] > 0.0:
-					say(Fresh.of(["He DUCKED! Did you SEE that?", "That gnome's got KNEES.", "Ref! REF! He MOVED!"]))
+					say(Fresh.of(["He DUCKED! Did you SEE that?", "That gnome's got KNEES.", "Ref! REF! He MOVED!", "That gnome's been TRAINED.", "He's shorter than he was. He's CROUCHING."]))
 					Sound.play("squeak")
 				else:
 					q[2] = true
 					poof(spot(q[0], 0.35 + q[1] * 0.25) + Vector2(0, -80), "", UI.AMBER, 14, "star")
-					say(Fresh.of(["HATTED.", "M'gnome.", "It suits him. It suits him SO much.", "He looks distinguished."]))
+					say(Fresh.of(["HATTED.", "M'gnome.", "It suits him. It suits him SO much.", "He looks distinguished.", "Look at him. He's got a job interview.", "That's his now. I'm not asking for it back."]))
 					Sound.play("item")
 				hit = true
 				break
 		if not hit:
 			if gnomes.any(func(q: Array) -> bool: return not q[2] and absf(q[0] - to.x) < 0.2 and absf(0.35 + q[1] * 0.25 - to.y) < 0.19): poof(spot(to.x, to.y) + Vector2(0, -60), "BY A BRIM", Color("ff8a7a"), 4)
 			litter.append(to)
-			say(Fresh.of(["That was a warm up.", "The wind. INDOORS. Suspicious.", "I've hatted a FISH.", "My wrist slipped. Both of them."]))
+			say(Fresh.of(["That was a warm up.", "The wind. INDOORS. Suspicious.", "I've hatted a FISH.", "My wrist slipped. Both of them.", "I was aiming for that one. In SPIRIT.", "It curved. Hats do that. It's in the brim."]))
 			Sound.play("bonk", -6.0)
 		var n := gnomes.filter(func(q: Array) -> bool: return q[2]).size()
 		if n == 5 or left <= 0:
