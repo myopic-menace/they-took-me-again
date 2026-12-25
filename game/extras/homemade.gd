@@ -125,12 +125,12 @@ class Carton extends Turns.Desk:
 		var s: Array = o.sides[i]
 		var y := 44.0
 		if s.size() > 3: # the gray square, with a hat on it
-			draw_rect(Rect2(66, 44, 104, 96), Color("9a9a96") * lit)
+			draw_rect(Rect2(66, 40, 104, 92), Color("9a9a96") * lit)
 			draw_rect(Rect2(84, 78, 68, 7), Color("3a3430"))
 			draw_rect(Rect2(98, 58, 40, 22), Color("3a3430"))
-			y = 146.0
+			y = 134.0
 		block(Rect2(12, y, r.size.x - 24, 74 if s.size() > 3 else 104), s[0], 30, INK, Kit.bold, true)
-		block(Rect2(14, y + (76 if s.size() > 3 else 108), r.size.x - 28, 60), s[1], 18, Color("4a4a52"), Kit.bold, true)
+		block(Rect2(14, y + (74 if s.size() > 3 else 108), r.size.x - 28, 34 if s.size() > 3 else 46), s[1], 18, Color("4a4a52"), Kit.bold, true)
 		if i == int(o.get("sticker", -1)): # right over the word he wants
 			draw_set_transform(Vector2(x + wide * 0.56, mid.y + 34), -0.09, Vector2(wide / (HALF * 2.0), 1.0))
 			draw_rect(Rect2(-96, -30, 196, 62), Color("f0842a"))
