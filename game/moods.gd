@@ -45,12 +45,12 @@ const DAILY := [["fizz", "Low on fizz", "6fbf5f", "F"], ["sun", "Sun exposure", 
 static var _for := {} # how long each one's been up
 
 
-static func small(id: String) -> String:
+static func small(id: String, between := " ") -> String:
 	if id == "snack":
 		var left := maxi(1, ceili((float(Snacks.box().get("until", 0.0)) - G.seconds) / 60.0))
 		var q := Snacks.find(str(Snacks.box().get("on", "")))
 		return "%s. Side effect: %s. %d min left." % [Snacks.POWERS[q[6]], Snacks.SIDES[q[7]], left]
-	return " ".join(PackedStringArray(WHAT[id])).strip_edges()
+	return between.join(PackedStringArray(WHAT[id])).strip_edges()
 
 
 ## What he's got just now: [id, name, colour, glyph].
@@ -82,7 +82,7 @@ static func corner(g: Game, dt: float) -> Array:
 		_for[id] = was + dt
 		if was < READ and _for[id] >= READ: Hints.used("mood_" + id)
 		var new: bool = was < READ and not Hints.knows("mood_" + id)
-		m.append(small(id) if new or Settings.hints == 1 or Settings.hints == 0 and Hints.helping() else "")
+		m.append(small(id, "\n") if new or Settings.hints == 1 or Settings.hints == 0 and Hints.helping() else "")
 	return l
 
 

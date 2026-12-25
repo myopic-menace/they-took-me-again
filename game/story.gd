@@ -401,8 +401,9 @@ func _use(id: String) -> void:
 		g.bark("That's one for the CAMERA. %s, and hold still." % Controls.called("photo", 1 if Controls.pad else 0))
 		return
 	var c := case_at(id)
-	# somebody the story has words for, but the case he is following needs more
-	if on.has(id) and (c == "" or c != G.follow or id == goal_id()):
+	# somebody the story has words for, but the case he is following needs more. What he picked comes first, also when it's
+	# the same person: the story would have whisked him off with his question unasked. Unless it's not the hour for it.
+	if on.has(id) and (c == "" or c != G.follow or id == goal_id() and (not Track.on_case() or Cases.next(c).has("hours"))):
 		await on[id].call()
 		_check()
 		return
@@ -1982,6 +1983,15 @@ func _mom_met() -> void:
 	await g.talk(ERRANDS.get(_errand, ERRANDS.duckpond)[1])
 
 
+## What there is to try, and only what he hasn't got yet.
+func _odd_left() -> String:
+	var l := []
+	for q: Array in [["duckpond", "the duck pond"], ["stevebox", "Regular Steve's mailbox"], ["gnome0", "the gnomes"]]:
+		if q[0] not in G.photos: l.append(q[1])
+	if l.is_empty(): return "Get close and press {photo}."
+	return "Get close and press {photo}. Try %s." % (l[0] if l.size() == 1 else "%s and %s" % [", ".join(PackedStringArray(l.slice(0, -1))), l[-1]]) + (" They're all on the way home." if l.size() == 3 else "")
+
+
 ## The first one's never any good.
 func _again(id: String) -> void:
 	if id not in ERRANDS: return
@@ -2029,11 +2039,12 @@ func _ship_doors(open: Array) -> void:
 
 func _two() -> Array:
 	return [
-	{"id": "pants", "place": "pudding", "spot": "gnomes", "turn": 0.0, "hour": 7.5, "title": ["THE NEXT MORNING", "Nobody Believes You"], "need": ["ida1"], "clues": ["pants", "gnomes"], "wears": {"pants": "wrong"}, "gives": ["note"], "takes": ["ticket"],
-		"cast": func() -> void: g.place.person("Mrs. Hendershot", 29.5, 35.6, 90, "arms"),
+	{"id": "pants", "place": "pudding", "spot": "gnomes", "turn": 0.0, "hour": 7.52, "title": ["THE NEXT MORNING", "Nobody Believes You"], "need": ["ida1"], "clues": ["pants", "gnomes"], "wears": {"pants": "wrong"}, "gives": ["note"], "takes": ["ticket"],
+		"cast": func() -> void: g.place.person("Mrs. Hendershot", 32.4, 37.0, 90, "arms"), # side by side with him, clear of the mailbox
 		"run": func() -> void:
 			g.dress("pants", "wrong")
 			g.take("ticket")
+			g.norb.position = Vector3(33.9, 0, 35.8)
 			await g.dropped("Ow. My everything.")
 			g.lock()
 			g.face(g.norb, g.place.folk["Mrs. Hendershot"])
@@ -2092,7 +2103,7 @@ func _two() -> Array:
 			if not rich.is_empty(): await g.talk(rich)
 			var haggle := await g.ask(["\"What if I BORROW it?\"", "\"I've got a coupon.\"", "\"I'll trade you. I've got a CAPACITOR.\""])
 			await g.talk([[["Kiran", "You borrowed a toaster. In March."], ["Kiran", "It's for a car wash, Norbert. It's for a car wash in TOLEDO."], ["Kiran", "That's one of ours. It's, like, still got the sticker on."]][haggle], ["Norb", ["I'm not DONE with it.", "It says VALID, Kiran.", "...It's come HOME, then."][haggle]],
-				["Kiran", "Wanda's hiring at the diner. Just for today. I'm told it's an emergency."], ["Norb", "A JOB? In my CONDITION?"], ["Kiran", "What condition?"], ["Norb", "I had one in 2006. Four hours. I still can't look at a mop."], ["Kiran", "I'm driving over there for my lunch. Get in. Don't touch the tapes." if Hours.light(g.hour) else "I'm driving over there for my lunch, once it's, like, light. Get in. Don't touch the tapes."], ["Norb", "I'll touch ONE."], ["Kiran", "And no capacitors."], ["Norb", "I wasn't going to SAY anything about capacitors."], ["Kiran", "...I mean, there's a long red light. If you've GOT to."]])
+				["Kiran", "Wanda's hiring at the diner. Just for today. I'm told it's an emergency."], ["Norb", "A JOB? In my CONDITION?"], ["Kiran", "What condition?"], ["Norb", "I had one in 2006. Four hours. I still can't look at a mop."], ["Kiran", "I'm driving over there on my break. Get in. Don't touch the tapes." if Hours.light(g.hour) else "I'm driving over there for my lunch, once it's, like, light. Get in. Don't touch the tapes."], ["Norb", "I'll touch ONE."], ["Kiran", "And no capacitors."], ["Norb", "I wasn't going to SAY anything about capacitors."], ["Kiran", "...I mean, there's a long red light. If you've GOT to."]])
 			await g.ui.fade(1.0, 0.4)
 			done("asked_kiran")}},
 
@@ -2120,7 +2131,7 @@ func _two() -> Array:
 
 	{"id": "paid", "place": "pudding", "back": "diner", "goal": "Collect your wages from Wanda", "sub": "She's behind the counter, at the diner.", "at": "@Wanda", "need": ["paid"], "gives": ["cash"], "cast": func() -> void: _brad_booth("asleep"),
 		"on": {"@Wanda": func() -> void:
-			await g.talk([[func() -> void: g.cam(Vector3(19.2, 0, 61.4), 7.0)], ["Wanda", "Well, he didn't leave."], ["Norb", "But he's not TALKING."], [func() -> void: g.cam_back()], ["Wanda", "Best eleven dollars I ever spent."], ["Norb", "My first paycheck. I should frame it. I should spend it immediately."]])
+			await g.talk([[func() -> void: g.cam(Vector3(19.2, 0, 61.4), 7.0)], ["Wanda", "Well, he didn't leave."], ["Norb", "But he's not TALKING."], [func() -> void: g.cam_back()], ["Wanda", "Best eleven dollars I ever spent."], ["Norb", "My first paycheck since 2006. I should frame it. I should spend it immediately."]])
 			g.give("cash")
 			var k: Person = g.place.folk.get("Kiran")
 			if k == null:
@@ -2148,7 +2159,7 @@ func _two() -> Array:
 
 	{"id": "photos", "place": "pudding", "hour": 13.0, "back": "diner", "cast": _lunch, "tick": _mom_about, "goal": "Photograph three odd things in town", "need": ["shot3"], "at": func() -> String: return "duckpond" if "duckpond" not in G.photos else ("stevebox" if "stevebox" not in G.photos else ("gnome0" if "gnome0" not in G.photos else "jukebox")),
 		"run": func() -> void:
-			now["sub"] = "Get close and press {photo}. Try the duck pond, Regular Steve's mailbox and the gnomes. They're all on the way home."
+			now["sub"] = _odd_left()
 			if G.photos.size() >= 3: G.flags["shot3"] = true,
 		"after": func() -> void: if g.place.folk.has(MOM_OUT): g.place.drop(MOM_OUT),
 		"on": {"@" + MOM_OUT: _mom_met, "@Regular Steve": func() -> void:
@@ -2163,6 +2174,7 @@ func _two() -> Array:
 				await g.talk([["Norb", "Three photos. In focus. The forum's going to lose it. All six of us."], ["Norb", "...No. This is bigger than the FORUM."]])
 				done("shot3")
 			else:
+				now["sub"] = _odd_left()
 				g.ui.goal(now.goal, "%d of 3. %s" % [G.photos.size(), now.sub])},
 
 	{"id": "post", "place": "basement", "hour": 21.5, "back": "stairs", "goal": "Post the proof", "sub": "Home, downstairs, computer. History is waiting.", "at": "basement:pc", "need": ["posted"], "clues": [], "wears": {"pants": ""},

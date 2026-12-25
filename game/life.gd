@@ -425,9 +425,15 @@ func _walk(c: Dictionary, dt: float, me: Vector3) -> void:
 	var p: Person = c.p
 	var far := p.position.distance_to(me)
 	c.said = maxf(0.0, c.said - dt)
-	if g.busy > 0 and far < 2.4:
+	if g.busy == 0: c["by"] = far
+	if g.busy > 0 and float(c.get("by", far)) < 2.4 and far < 2.4: # he was standing right there when it began: he may be who it's about
 		p.speed = 0.0
 		return
+	if g.busy > 0 and far < 5.5 and c.with <= 0.0 and not c.path.is_empty(): # nobody strolls into the middle of a scene: on past it, or somewhere else
+		var to: Vector3 = (c.path[0] - p.position) * Vector3(1, 0, 1)
+		if to.dot(me - p.position) > 0.0:
+			c.path = PackedVector3Array()
+			c.wait = randf_range(1.0, 3.0)
 	if far < 3.2 and c.said <= 0.0 and not g.tied() and PASSING.has(c.who) and not g.robot and g.guards.is_empty() and g.norb.talking <= 0.0 and place.clear(p.position, me): # and not through a wall
 		c.said = randf_range(14.0, 30.0)
 		var just := Cases.closed() > _closed and HEARD.has(c.who)

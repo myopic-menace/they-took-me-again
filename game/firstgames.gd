@@ -1024,6 +1024,7 @@ class Shot extends Mini:
 	var said := ""
 	var good := false
 	var easy := false # they've given up getting in the way
+	var snowy := Game.me != null and Game.me.place != null and Seasons.white(Game.me.place) # it's the same street he's standing in
 	var ready_ := false
 
 	func matters() -> int: return 2
@@ -1130,17 +1131,18 @@ class Shot extends Mini:
 		middle(area.position + Vector2(440, 446), ("Regular Steve: " if steve_talks else "") + said if rest > 0.0 or good else "" if misses == 0 else "All right. They've given UP. Take it." if easy else "Again.", 24, UI.GREEN if good else Color("c8b0e8") if steve_talks else UI.TEXT)
 
 	func _grass(a: Vector2, y: float) -> void:
-		draw_rect(Rect2(a + Vector2(0, y), Vector2(840, 350 - y)), Color("7aa84e"))
-		for i in 40: draw_line(a + Vector2(fmod(i * 137.0, 840), y + 10 + fmod(i * 61.0, 330 - y)), a + Vector2(fmod(i * 137.0, 840) + 4, y + 2 + fmod(i * 61.0, 330 - y)), Color("5e8a3c"), 2)
+		draw_rect(Rect2(a + Vector2(0, y), Vector2(840, 350 - y)), Color("d6e0ec") if snowy else Color("7aa84e"))
+		for i in 40: draw_line(a + Vector2(fmod(i * 137.0, 840), y + 10 + fmod(i * 61.0, 330 - y)), a + Vector2(fmod(i * 137.0, 840) + 4, y + 2 + fmod(i * 61.0, 330 - y)), Color("aebdd0") if snowy else Color("5e8a3c"), 2)
 
 	func _pond(a: Vector2) -> void:
 		_grass(a, 110)
 		for i in 7:
 			draw_rect(Rect2(a + Vector2(40 + i * 124, 60), Vector2(12, 56)), Color("6a4a30"))
 			draw_circle(a + Vector2(46 + i * 124, 46), 38, Color("4a7a3e") if i % 2 else Color("56884a"))
+			if snowy: Net.Pic._oval(self, a + Vector2(46 + i * 124, 26), Vector2(32, 17), Color("e8eef6"))
 		FirstGames.mom(self, a + Vector2(210 + fmod(clk * 9.0, 420.0), 140), 0.72, false, 4)
-		Net.Pic._oval(self, a + Vector2(400, 272), Vector2(372, 72), Color("4a90b0"))
-		Net.Pic._oval(self, a + Vector2(400, 268), Vector2(350, 60), Color("66aecb"))
+		Net.Pic._oval(self, a + Vector2(400, 272), Vector2(372, 72), Color("9cb8cc") if snowy else Color("4a90b0"))
+		Net.Pic._oval(self, a + Vector2(400, 268), Vector2(350, 60), Color("b8d8e8") if snowy else Color("66aecb"))
 		draw_rect(Rect2(a + Vector2(294, 170), Vector2(10, 54)), Color("6a4a30"))
 		draw_rect(Rect2(a + Vector2(236, 118), Vector2(126, 62)), Color("f0e8d0")); draw_rect(Rect2(a + Vector2(236, 118), Vector2(126, 62)), Color("6a4a30"), false, 3)
 		for i in 2: draw_string(Kit.bold, a + Vector2(240, 143 + i * 26), ["DUCK POND", "NO DUCKS"][i], HORIZONTAL_ALIGNMENT_CENTER, 118, 21, Color("3a3026"))
@@ -2360,11 +2362,13 @@ class Form12 extends Mini:
 		draw_rect(Rect2(c + Vector2(-60, 76), Vector2(120, 60)), Color("5ac0b0"))
 		draw_line(c + Vector2(0, 50), c + Vector2(0, 90), skin, 26)
 		Net.Pic._oval(self, c, Vector2(74, 66), skin)
-		for q in 5: draw_circle(c + Vector2(-46 + q * 23, -48 + absf(q - 2) * 8), 5, Color("8a5a90"))
-		for q: float in [-1.0, 1.0]:
-			draw_circle(c + Vector2(q * 28, -8), 22, Color("f2efe6"))
-			if fmod(t, 3.4) < 0.12: draw_circle(c + Vector2(q * 28, -8), 22, skin.darkened(0.12))
-			else: draw_circle(c + Vector2(q * 28 + (0.0 if up else -8.0), -6 + (0.0 if up else 7.0)), 9, Color("2a221e"))
+		for q in 5: draw_circle(c + Vector2(-46 + q * 23, -30 + absf(q - 2) * 8), 5, Color("8a5a90"))
+		for q: float in [-1.0, 1.0]: # two eyes, on stalks, like the one at the desk
+			var e := c + Vector2(q * 34, -96)
+			draw_line(c + Vector2(q * 22, -44), e, skin, 12)
+			draw_circle(e, 21, Color("f2efe6"))
+			if fmod(t, 3.4) < 0.12: draw_circle(e, 21, skin.darkened(0.12))
+			else: draw_circle(e + Vector2(0.0 if up else -8.0, 2.0 if up else 8.0), 9, Color("2a221e"))
 		if up and fmod(t, 0.28) < 0.15: Net.Pic._oval(self, c + Vector2(0, 36), Vector2(13, 8), Color("4a2a4a"))
 		else: draw_line(c + Vector2(-13, 36), c + Vector2(13, 36), Color("4a2a4a"), 4)
 		draw_rect(Rect2(a + Vector2(620, 340), Vector2(240, 86)), Color("4a3a68")); draw_rect(Rect2(a + Vector2(636, 362), Vector2(188, 38)), Color("1a1a24"))

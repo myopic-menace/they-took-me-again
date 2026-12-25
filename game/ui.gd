@@ -939,7 +939,7 @@ func show_moods(list: Array) -> void:
 			small.add_theme_constant_override("outline_size", 7)
 			small.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 			small.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			small.custom_minimum_size.x = 292
+			small.custom_minimum_size.x = 320
 			both.add_child(small)
 			h.add_child(both)
 			var p := PanelContainer.new()
