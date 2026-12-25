@@ -489,6 +489,7 @@ func own_way() -> void:
 			else:
 				check(n == 2 and int(G.cases.tenders) > 0, "his own way leaves two, and he has to say which (%d)" % n)
 				break
+		elif page() != null and not page().ended: page().end(1.0) # the last thing to work out, before the names
 		elif g.ui.talk.visible: await press(JOY_BUTTON_A)
 		await frames(3)
 	check(asked == 2, "and he's asked again")
