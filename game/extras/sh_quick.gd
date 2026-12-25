@@ -124,7 +124,7 @@ class Laundry extends Small:
 		p.put("bar", x + 8.4, z + 3.0, 0, {"w": 1.8, "c": "e8c040", "till": 1})
 		p.put("sh_dryers", x + 0.5, z + 4.6, 90, {}, Shops.u("sh_dryers", "The dryers", "Number three's got a note on it. \"HOT.\" That's the whole REVIEW."))
 		p.put("sh_socks", x + 7.2, z + 0.12, 0, {}, Shops.u("sh_socks", "The sock board", "", 3.4).merged({"free": true}))
-		for i in 3: p.put("chair", x + 3.4 + i * 0.9, z + 4.4, 180, {}, {"free": i == 1})
+		for i in 3: p.put("chair", x + 3.4 + i * 0.9, z + 4.4, 180)
 
 	static func uses(s: Story, id: String) -> bool:
 		var g := s.g
@@ -280,7 +280,7 @@ class Beds extends Small:
 		"wall": "8a8aa8", "trim": "b8303a", "floor": "a09890", "floor_p": 4, "paint": "c8c8dc", "glow": "ffe0e0", "light": "f8f4ff", "roof": "4a4a5a",
 		"shut": "Shut. The Count's gone home to his own bed. I'd like to know which ONE.", "poor": "You're $%d short, my good man.",
 		"verbs": {"sh_bed0": "Lie down", "sh_bed1": "Lie down", "sh_bed2": "Lie down", "sh_bed3": "Lie down", "sh_bed4": "Lie down", "sh_bed5": "Lie down"}}
-	const HELLO := [["Roscoe", "GOOD EVENING, and welcome to DOWN FOR THE COUNT."], ["Norb", "It's the morning. Are you a KING?"], ["Roscoe", "There's a King out on Route 9. There's a Queen next door to him. They took the good ones."], ["Norb", "So you're..."], ["Roscoe", "I'm the Count. I've got four hundred pillows, and I know where every one of them is."], ["Norb", "Do I BOW?"], ["Roscoe", "You lie down. That's the great thing about it."]]
+	const HELLO := [["Roscoe", "WELCOME, welcome, to DOWN FOR THE COUNT."], ["Norb", "You've got a crown on. Are you a KING?"], ["Roscoe", "There's a King out on Route 9. There's a Queen next door to him. They took the good ones."], ["Norb", "So you're..."], ["Roscoe", "I'm the Count. I've got four hundred pillows, and I know where every one of them is."], ["Norb", "Do I BOW?"], ["Roscoe", "You lie down. That's the great thing about it."]]
 	const TALK := [[["Norb", "Is it hard, being next in line after the KING?"], ["Roscoe", "He's got a jingle. I've got a jingle. Mine's just the word \"mattress\", sung twice."], ["Norb", "Sing it."], ["Roscoe", "Not while I'm working."]], [["Roscoe", "Hundred nights, free trial. If you don't love it, bring it back."], ["Norb", "What do you do with the ones that come BACK?"], ["Roscoe", "I've never had one fit through the door twice."]],
 		[["Roscoe", "Between you and me, I sleep on a couch."], ["Norb", "WHY?"], ["Roscoe", "You work at an ice cream place, you stop wanting ice cream."], ["Norb", "I wouldn't."], ["Roscoe", "No. I can see that about you."]], [["Roscoe", "A couple came in, married fifty years. They each lay down on a different one. Then they looked at each other."], ["Norb", "And?"], ["Roscoe", "Two singles, and a very small table for between."]]]
 	## [name, what he says lying on it]
