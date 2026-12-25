@@ -131,6 +131,12 @@ func _ready() -> void:
 				m.at_ = [2, 0, 0, 0]
 				m.drop()
 				m.step(1.0)
+			elif m is HatSlips:
+				for i in 3:
+					m.auto()
+					m.step(2.0)
+				m.auto()
+				m.step(0.6)
 			elif m is TwoStars.Reviews: m.auto(); m.step(2.0)
 			elif m is TwoStars.Peck:
 				m.on = 1

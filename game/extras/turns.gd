@@ -237,6 +237,22 @@ const SETS := {
 	"peck": {"kind": "peck", "title": "PLEASE RATE YOUR MAN", "ask": "He pecks wherever the crumb lands. So it's got to land on the FIVE. That's not cheating. That's catering.",
 		"bits": ["STOOD STILL.", "HAD A CRACKER.", "WOULD SIT ON AGAIN."], "good": ["FIVE! \"Stood still.\" I DID stand still. He noticed!", "Five again! The door's blown open. I'll have to allow for the BREEZE.", "\"Would sit on again.\" I'm having that FRAMED."],
 		"low": ["ONE star. He looked right at me while he did it.", "Two. We've been HERE before.", "Three. \"Far.\" That's what he gave the MOON.", "Four! What did I lose the one FOR?"], "miss": "It went off the edge. He watched it go. He's writing something DOWN."},
+	"slips": {"kind": "slips", "title": "SIZE SEVEN AND THREE EIGHTHS", "ask": "Five order slips. Somebody's blacked out the names. They forgot to black out the HEADS.",
+		"rows": [["\"Please allow for the bun. Do NOT send a feather.\"", ["round", "bun", "goat"], 1, "It's a hat on a BUN. It's just sort of parked there. It could roll."],
+			["\"I will be on duty. Can it go on over my other one?\"", ["badge", "tall", "gnome"], 0, "Two hats. At ONCE. There's got to be a law, and he'd be the one who KNEW it."],
+			["\"Too big is GOOD. I want it to go down to my NOSE!!!\"", ["curlers", "round", "small"], 2, "I can't see who it is now. Neither can they. They've just walked into a bush."],
+			["\"I set it on Fridays. It won't be coming out for a hat.\"", ["bun", "curlers", "badge"], 1, "Those are load bearing. You could land a small PLANE on that."],
+			["\"IT IS FOR MY HEAD. I HAVE THE USUAL NUMBER.\"", ["gnome", "small", "round"], 2, "That's the only one it nearly FITS. I don't like that at all."]],
+		"no": ["It's not for that one. Read it again. Think about what's on TOP.", "It'd slide right off. There's no GRIP.", "No. That one's got its own arrangements."],
+		"last": "A bun, a badge, a child, a set of curlers. They wouldn't share a BUS. What are they doing sharing a HAT?"},
+	"word": {"kind": "who", "bits": true, "title": "HOW TO THROW A SURPRISE WHAT?", "ask": "These are all the things you can throw. I've been THOROUGH. If it's not up here, it isn't a word.",
+		"them": [["PUNCH", "One arm. One person. It's over very quickly."], ["TANTRUM", "You need a floor, and somebody watching."], ["PLATE", "They do it at weddings. In daylight, so you can duck."],
+			["COUP", "Everybody's in on it, except whoever's in CHARGE."], ["BOOMERANG", "It comes back. I don't see what you'd GAIN."], ["PILLOW", "I've done it alone. For HOURS. You get tired of fetching it."]],
+		"facts": [["There's a bit of a letter sticking out of the scratching. It's the leg of a P.", ["TANTRUM", "BOOMERANG"], "Four left, with a P in. There aren't any OTHERS. I went through them twice."],
+			["You do it with the lights OFF.", ["PLATE"], "You'd want to see where that was going. Everybody would."],
+			["It takes the WHOLE TOWN.", ["PUNCH", "PILLOW"], "Then there's only one word it can BE. Oh, that's not good. That's a FRENCH one."]],
+		"no": {"COUP": "It fits. That's what's worrying me. It FITS."},
+		"last": "The whole town. In the dark. And then they LEAP. I know what you call that."},
 }
 
 
@@ -257,6 +273,7 @@ static func play(which: String) -> Mini:
 		"meet": return Sketch.Meet.new(o)
 		"morning": return TownClock.SevenOClock.new(o)
 		"wish": return Suggest.Wish.new(o)
+		"slips": return HatSlips.new(o)
 		"reviews": return TwoStars.Reviews.new(o)
 		"peck": return TwoStars.Peck.new(o)
 		"loop": return FairGames.Loop.new(o)
@@ -333,7 +350,7 @@ class Who extends Desk:
 	## them: [[name, what he knows about them], ...]: up to six, and they've all been painted.
 	## facts: [[what he knows about whoever did it, [who that rules out], what he says when they're gone], ...]
 	## no: {name: what he says if he crosses them out and it could still be them}. Otherwise one of NOPE.
-	## last: what he says to whoever's left.
+	## last: what he says to whoever's left. bits: they're words, and there's nobody to have a face.
 	const NOPE := ["No. That one could still be them. I'm not a BULLY.", "I crossed them out, and it felt wrong. I've uncrossed them.", "It fits them. I read it again. It still FITS them."]
 	var pick := 0
 	var n := 0 # which fact
@@ -406,17 +423,21 @@ class Who extends Desk:
 			var w: String = o.them[i][0]
 			var gone := w in out
 			paper(r, PAPER.darkened(0.45 if gone else 0.0), i == pick and not done)
-			face(w, Rect2(r.position + Vector2(8, 8), Vector2(90, 90)), Color(0.45, 0.45, 0.45) if gone else Color.WHITE)
-			block(Rect2(r.position + Vector2(8, 101), Vector2(258, 28)), w, 20, INK, Kit.bold)
-			block(Rect2(r.position + Vector2(106, 8), Vector2(160, 92)), o.them[i][1], 20, INK if gone else BLUE)
+			if o.has("bits"): # it's a word, and not a person
+				block(Rect2(r.position + Vector2(10, 10), Vector2(254, 44)), w, 34, INK, Kit.bold, true)
+				block(Rect2(r.position + Vector2(12, 58), Vector2(250, 70)), o.them[i][1], 21, INK if gone else BLUE)
+			else:
+				face(w, Rect2(r.position + Vector2(8, 8), Vector2(90, 90)), Color(0.45, 0.45, 0.45) if gone else Color.WHITE)
+				block(Rect2(r.position + Vector2(8, 101), Vector2(258, 28)), w, 20, INK, Kit.bold)
+				block(Rect2(r.position + Vector2(106, 8), Vector2(160, 92)), o.them[i][1], 20, INK if gone else BLUE)
 			if gone:
 				var k := clampf((t - float(fresh[w])) * 6.0, 0.0, 2.0)
 				var a := r.position + Vector2(12, 12)
-				var b := r.position + Vector2(94, 94)
+				var b := r.position + (Vector2(262, 122) if o.has("bits") else Vector2(94, 94))
 				draw_line(a, a.lerp(b, minf(k, 1.0)), Color("d8301e"), 7.0)
 				if k > 1.0: draw_line(Vector2(b.x, a.y), Vector2(b.x, a.y).lerp(Vector2(a.x, b.y), k - 1.0), Color("d8301e"), 7.0)
 			elif done:
-				draw_arc(r.position + Vector2(53, 53), 58.0, -1.4, -1.4 + TAU * 1.05 * clampf((t - float(fresh[out[-1]]) - 0.4) * 1.8, 0.0, 1.0), 40, Color("d8301e"), 6.0)
+				draw_arc(r.position + (Vector2(137, 60) if o.has("bits") else Vector2(53, 53)), 58.0, -1.4, -1.4 + TAU * 1.05 * clampf((t - float(fresh[out[-1]]) - 0.4) * 1.8, 0.0, 1.0), 40, Color("d8301e"), 6.0)
 		speaks(436)
 
 

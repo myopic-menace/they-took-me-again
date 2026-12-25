@@ -8,10 +8,10 @@ class_name Clues
 const GOT := {
 	"pie": [1, "The diner's never locked. ANYBODY could walk in.", "Crumbs by the fridge, and a tiny star. It's off a UNIFORM.", "A napkin and a fork, in a pencil cup. Cherry on a BADGE."],
 	"tenders": [2, "They left an empty bag, and a Gulp 'n' Go receipt.", "One customer bought every bag. With a WHEELBARROW.", "Four hundred empty bags. Not one crumb. The sauce is SEALED."],
-	"fedora": [2, "A fedora on the statue. It's too BIG for him.", "Thirty four of them. All in MY size.", "\"DELIVER TO: ALL RESIDENTS.\" From Circuit Barn."],
+	"fedora": [2, "A fedora on the statue. It's too BIG for him.", "Thirty four of them. All in MY size.", "Order slips. A bun, a badge, a child, a set of curlers. From Circuit Barn."],
 	"pump": [1, "There's a hose. It goes around the back.", "Two hundred strings, UNTIED, saved for next year."],
 	"mayor": [1, "There was a bird on him. He didn't flinch.", "He won't turn around. There's a PRICE STICKER on his shoe.", "In 1996 he stepped out for lunch. He never came back."],
-	"book": [0, "Out for six years. Thirty one borrowers. It's never been BACK.", "A plan, in the copier. Lights out. LEAP. Cake."],
+	"book": [0, "Out for six years. Thirty one borrowers. It's never been BACK.", "A mustache on Monday. A bowling bag after that. And a plan, in the copier. LEAP. Cake."],
 	"numbers": [2, "A woman's voice. \"Eggs. Milk.\" And a clink, like a gnome.", "Her code book says \"EGGS. MILK. PRUNES.\"", "Fourteen bags on Dot's counter. All the SAME. And they've all got MARSHMALLOWS."],
 	"birds": [1, "It's a drone. It's only flown FOUR times since March.", "\"GERALD ONLY FLIES WHEN HE GOES OUT.\""],
 	"ducks": [1, "The pond's blue, and it bubbles. It tastes DELICIOUS.", "The cooler's full of Blue. Same fizz. Same regret.", "All forty ducks are up the water tower. They MOVED."],
