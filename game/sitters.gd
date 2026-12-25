@@ -110,7 +110,7 @@ static func strangers() -> Array:
 	var more: Dictionary = Extras.table("LOOKS")
 	for who: String in more: # some files keep other things under that name
 		if more[who] is Dictionary and more[who].has("skin"): all.append(who)
-	return all.filter(func(who: String) -> bool: return not anybody(who) and not who.begins_with("Agent"))
+	return all.filter(func(who: String) -> bool: return not anybody(who) and not HEARD.has(who) and not who.begins_with("Agent"))
 
 
 ## The ones still to be painted.
