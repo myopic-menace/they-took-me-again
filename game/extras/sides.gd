@@ -70,7 +70,7 @@ const WORD := {
 	"sd_whoever": "Has anybody looked in on Gunnar, at the flower shop? He's gone a bit pale.",
 	"sd_hour": "The middle school's calling your name. Out LOUD. The far end of Last Street.",
 	"sd_dog": "There's a dog waiting outside the pet shop. Maple Street, downtown. He looks like he's got a list.",
-	"sd_stood": "There's a man with some photographs, near Custard Street. The west end. He keeps holding them up.",
+	"sd_stood": "Somebody's holding photographs up to the light, near Custard Street. The west end.",
 	"sd_career": "They want a grown-up at the elementary school, out on Custard Street. They're not being picky.",
 	"sd_him": "There's a note in the little park. I'm not to say who it's about.",
 }

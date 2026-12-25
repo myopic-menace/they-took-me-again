@@ -202,3 +202,7 @@ A painting's been thrown out, near the library. There's a lantern on the boat in
 - "Well, I hope they wiped their feet," says Mom. There are seven pairs of wet shoes on the mat. "Norbert? Did you use all the towels?"
 - Nobody ever explains it, and nobody should. Look at the one at home a few times afterward.
 - The small game (`Glass`) is a reading glass, moved over a dark painting.
+## Mom's Shelf (momshelf.gd)
+In the front room, after the first finished side mission. Whatever he brings home goes through the wash in his coat, so Mom's put it out, with a card for each. She
+knows more than he thinks (she'd signed the slip before he finished asking), and she never says so. A new mission needs a line in `THINGS` and a shape in `_thing`.
+When all of them are on it there's a blank card with a pen by it. That one's his to write, and it's about her. She has it laminated.

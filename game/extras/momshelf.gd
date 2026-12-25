@@ -1,0 +1,240 @@
+class_name MomShelf
+extends RefCounted
+## The shelf in the front room. Whatever he brings home from a side mission goes through the wash in his coat, and Mom puts it out, with a card.
+## One thing for each, in THINGS: what it is, what her card says, and what he says to that. The last card's blank, and it's his to write.
+##
+## Extras.box("momshelf"): met (he's found the shelf), seen (ids he's looked at), mine (which card he wrote, 1 to 3).
+
+const ID := "ms_shelf"
+const AT := [8.22, 32.85]
+const THINGS := {
+	"sd_dish": ["A Serving Spoon", "The dish went right back out. I kept the spoon, so they'd have to come and ask.", "She's running an OPERATION."],
+	"sd_radio": ["A Nine Volt Battery", "It was still going when I took it out of the wash. It was humming.", "I do NOT hum."],
+	"sd_ducks": ["A Leg Ring", "Norbert's a duck now. It's every spring. He'll want his scarf.", "One, LARGE. It's on the RECORD."],
+	"sd_hydrants": ["A Paintbrush", "He told me the Department did it. He had paint on his ear.", "That could've been ANY department's paint."],
+	"sd_knock": ["A Bit Of Pipe", "Two knocks means good night. I thought he knew.", "And the OTHER two?"],
+	"sd_ticket": ["A Parking Ticket", "\"Vehicle: large.\" He isn't large. It's the coat.", "Thank you, Mother."],
+	"sd_ladles": ["A Stub Of Chalk", "He told me twice that he didn't see anybody. So they must've been nice.", "I didn't see ANYBODY."],
+	"sd_paper": ["A Wet Paint Sign", "That coat's been through the wash three times. You can still read it.", "Tew Tniap. He got AWAY with it."],
+	"sd_lodge": ["An Onion", "He asked me not to cook this one. He asked me very seriously.", "It goes in FIRST. That's all I can say."],
+	"sd_sender": ["A Canceled Stamp", "He says it's been proved that he isn't him. I told him to eat something.", "I had to be SURE."],
+	"sd_stand": ["A Paper Cup", "He had four of these. He says it's supposed to taste like that.", "It's the taste of a PERMIT."],
+	"sd_boat": ["One Sock, Damp", "This isn't ours. I'm sure somebody will be back for it.", "WHO'LL be back for it?"],
+	"sd_four": ["A Kicking Tee", "Seven to sixty-one. He came home like they'd won.", "It was the best seven I've ever SEEN."],
+	"sd_misprint": ["A Letter T", "I told him it's backward. He says that's how you know it's real.", "They didn't NEED it. It was in the way."],
+	"sd_key": ["A Wet Penny", "The town clock's right now. It turns out I've been late since 1981.", "You weren't late. You were EARLY for the next one."],
+	"sd_whoever": ["A Pressed Flower", "I asked him who it was for. He said, \"Whoever.\" So I'm having it.", "...That's how it WORKS."],
+	"sd_hour": ["A Detention Slip", "Let out of seventh grade at last. I told everybody at bingo.", "Twenty two years. With good BEHAVIOR."],
+	"sd_dog": ["A Visitor's Badge", "It says COLONEL. He signed for a dog, with his full name.", "It was a FORMAL visit."],
+	"sd_stood": ["A Tiny Yellow Umbrella", "I've got four hundred pictures of Norbert. He's blinking in every one.", "I wasn't BLINKING. I was being careful."],
+	"sd_career": ["A Permission Slip", "He needed a parent or guardian. I'd signed it before he finished asking.", "She should've READ it. It could've been ANYTHING."],
+	"sd_him": ["A Folded Note", "I've never seen this before in my life.", "She's never seen it before in her LIFE. ...She underlined it."],
+}
+const MINE := ["MOTHER. Found upstairs. Do not move her. She's DUSTING.", "MOTHER. Genuine. There's only ONE.", "THE CURATOR. She knew what all of it was. She never SAID."]
+const ASK := ["\"Found upstairs\"", "\"There's only ONE\"", "\"The Curator\""]
+
+
+static func box() -> Dictionary: return Extras.box("momshelf")
+static func mine() -> int: return int(box().get("mine", 0))
+static func have() -> Array: return Sides._sorted().map(func(f: GDScript) -> String: return f.SIDE.id).filter(func(id: String) -> bool: return Sides.at(id) == Sides.DONE and THINGS.has(id))
+static func seen(id: String) -> bool: return id in box().get("seen", [])
+static func fresh() -> int: return have().filter(func(id: String) -> bool: return not seen(id)).size()
+static func full() -> bool: return have().size() >= THINGS.size()
+
+
+static func people(p: Place) -> void:
+	if p.key != "pudding" or have().is_empty(): return
+	if p.things.has(ID): p.remove(ID)
+	p.put("ms_shelf", AT[0], AT[1], 90, {"has": have(), "mine": mine() > 0, "blank": full()}, {"id": ID, "name": "Mom's shelf", "reach": 1.5})
+	p._mark_paths()
+
+
+static var _out := 0 # how many of them are on it
+
+## It fills up while he's out. Never while he's looking.
+static func tick(g: Game, _dt: float) -> void:
+	if g.place.key != "pudding": return
+	var n := have().size()
+	if n == _out and (n == 0 or g.place.things.has(ID)): return
+	if g.norb.position.distance_to(Vector3(AT[0], 0, AT[1])) < 16.0: return
+	_out = n
+	people(g.place)
+
+
+static func verb(id: String) -> String:
+	if id != ID: return ""
+	return "Look at Mom's shelf" + (" (%d new)" % fresh() if box().has("met") and fresh() > 0 else "")
+
+
+static func wants(id: String) -> bool: return id == ID and not box().has("met") and G.hero == "Norb"
+
+
+static func use(s: Story, id: String) -> bool:
+	if id != ID: return false
+	var g := s.g
+	if G.hero != "Norb":
+		g.bark("Somebody's written a card for every single one.")
+		return true
+	if not box().has("met"):
+		g.lock()
+		await g.talk([["Norb", "That's my EVIDENCE. That was in my COAT."],
+			["Norb", "There's a card. \"This was going through the WASH, hon.\""],
+			["Norb", "You can't just move EVIDENCE, Mother. There's a chain of CUSTODY."],
+			["Norb", "...There's something on the back of the card."],
+			["Norb", "\"And now there's a shelf.\""]])
+		g.loose()
+		box()["met"] = true
+	if full() and mine() == 0 and fresh() == 0: await _mine(s)
+	await g.play(Look.new({"have": have() + (["mine"] if mine() > 0 else [])}))
+	G.save()
+	return true
+
+
+## She's left him one.
+static func _mine(s: Story) -> void:
+	var g := s.g
+	g.lock()
+	await g.talk([["Norb", "It's FULL. There's one of everything."], ["Norb", "There's a card left over. It's BLANK. She's put a pen by it."], ["Norb", "She wants ME to do one. What haven't we got? What's MISSING?"], ["Norb", "...Oh."]])
+	var i: int = 0 if g.robot else await g.ask(ASK)
+	box()["mine"] = i + 1
+	Sound.play("paper")
+	await g.talk([["Norb", "\"%s\"" % MINE[i]], ["Norb", "There. Now it's a COLLECTION."]])
+	g.loose()
+	people(g.place)
+
+
+class Look extends Mini:
+	## One card at a time.
+	var pick := 0
+
+	func _init(opts := {}) -> void:
+		super(opts)
+		page_only = true
+		for i in o.have.size():
+			if o.have[i] != "mine" and not MomShelf.seen(o.have[i]):
+				pick = i
+				break
+		_seen()
+
+	func _seen() -> void:
+		var b := MomShelf.box()
+		if not b.has("seen"): b["seen"] = []
+		if o.have[pick] not in b.seen: b.seen.append(o.have[pick])
+
+	func auto() -> void: end(1.0)
+
+	func turn(by: int) -> void:
+		pick = posmod(pick + by, o.have.size())
+		_seen()
+		Sound.play("paper", -8.0)
+
+	func _input(e: InputEvent) -> void:
+		if ended or t < 0.25 or (e is InputEventKey and e.echo): return
+		if e.is_action_pressed("g_left"): turn(-1)
+		elif e.is_action_pressed("g_right"): turn(1)
+		elif e.is_action_pressed("g_back"): end(1.0)
+		elif pressed(e): turn(1)
+		else: return
+		get_viewport().set_input_as_handled()
+
+	func _draw() -> void:
+		frame("MOM'S SHELF", "%s or %s: the next one. %s: leave it" % [Controls.key("move"), Controls.key("use"), Controls.key("back")])
+		var a := area.position
+		var id: String = o.have[pick]
+		var own := id == "mine"
+		var q: Array = ["The Last Card", MomShelf.MINE[MomShelf.mine() - 1], "She's had it LAMINATED."] if own else MomShelf.THINGS[id]
+		var ink := Color("2a3a6a") if not own else Color("22201c")
+		middle(a + Vector2(440, 104), String(q[0]).to_upper(), 34, UI.AMBER, Kit.title)
+		var r := Rect2(a + Vector2(130, 136), Vector2(620, 216))
+		draw_rect(Rect2(r.position + Vector2(6, 8), r.size), Color(0, 0, 0, 0.4)); draw_rect(r, Color("f6f0de"))
+		draw_line(r.position + Vector2(0, 40), r.position + Vector2(620, 40), Color("d86a6a"), 2.0)
+		for i in 4: draw_line(r.position + Vector2(0, 80 + i * 38), r.position + Vector2(620, 80 + i * 38), Color("a8c0d8"), 1.5)
+		text(r.position + Vector2(24, 29), "Around town" if own else Sides.file(id).SIDE.title, 20, Color("6a6458"), Kit.bold)
+		draw_multiline_string(Kit.hand, r.position + Vector2(24, 74), q[1], HORIZONTAL_ALIGNMENT_LEFT, 572, 31, 4, ink)
+		middle(a + Vector2(440, 402), "\"%s\"" % q[2], 25, UI.TEXT)
+		middle(a + Vector2(440, 446), "%d of %d on the shelf" % [pick + 1, o.have.size()], 19, UI.DIM)
+
+
+# ================================================================ what's on it
+
+static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
+	if kind != "ms_shelf": return false
+	var wood := Color("7a5236")
+	m.size = Vector3(1.8, 1.5, 0.36)
+	for x: float in [-0.87, 0.87]: m.box(Vector3(x, 0.72, 0), Vector3(0.05, 1.44, 0.32), wood)
+	m.box(Vector3(0, 0.72, -0.15), Vector3(1.74, 1.4, 0.03), wood.darkened(0.25))
+	for y: float in [0.1, 0.55, 1.0, 1.45]: m.box(Vector3(0, y, 0), Vector3(1.82 if y > 1.4 else 1.72, 0.045, 0.34 if y > 1.4 else 0.31), wood.lightened(0.08))
+	var i := 0
+	for id: String in o.get("has", []): # from the top, as they come
+		if not THINGS.has(id): continue
+		m.at(Vector3(-0.72 + (i % 7) * 0.24, 1.025 - (i / 7) * 0.45, 0.0))
+		_thing(m, id)
+		m.box(Vector3(0, 0.03, 0.125), Vector3(0.13, 0.055, 0.008), Color("f6f0de"))
+		i += 1
+	m.at()
+	if o.get("blank", false): m.box(Vector3(0, 1.54, 0.04), Vector3(0.24, 0.14, 0.012), Color("ffffff") if o.get("mine", false) else Color("f6f0de"))
+	if o.get("mine", false): m.box(Vector3(0, 1.55, 0.048), Vector3(0.16, 0.015, 0.004), Color("22201c")).box(Vector3(-0.02, 1.52, 0.048), Vector3(0.12, 0.015, 0.004), Color("22201c"))
+	return true
+
+
+static func _thing(m: Kit.Mesher, id: String) -> void:
+	var paper := Color("f0ead8")
+	var steel := Color("b8bcc4")
+	match id:
+		"sd_dish", "sd_four":
+			if id == "sd_dish": m.bar(Vector3(0, 0, 0), Vector3(0, 0.22, -0.05), 0.012, steel).ball(Vector3(0, 0.27, -0.06), Vector3(0.05, 0.07, 0.02), steel)
+			else: m.cyl(Vector3.ZERO, 0.07, 0.03, 0.09, Color("e0762a")).ball(Vector3(0, 0.19, 0), Vector3(0.07, 0.11, 0.07), Color("7a4226")).box(Vector3(0, 0.2, 0.066), Vector3(0.012, 0.08, 0.012), paper)
+		"sd_radio": m.box(Vector3(0, 0.1, 0), Vector3(0.11, 0.2, 0.07), Color("2a2a30")).box(Vector3(0, 0.165, 0), Vector3(0.115, 0.07, 0.075), Color("d8963a")).cyl(Vector3(-0.025, 0.2, 0), 0.015, 0.015, 0.02, steel).cyl(Vector3(0.025, 0.2, 0), 0.015, 0.015, 0.02, steel)
+		"sd_ducks": m.ball(Vector3(0, 0.08, 0), Vector3(0.075, 0.065, 0.06), Color("e8c83a")).ball(Vector3(0.05, 0.17, 0), Vector3(0.045, 0.045, 0.045), Color("e8c83a")).box(Vector3(0.1, 0.165, 0), Vector3(0.05, 0.015, 0.035), Color("e0762a")).cyl(Vector3(0.05, 0.1, 0), 0.045, 0.045, 0.02, steel)
+		"sd_hydrants": m.cyl(Vector3.ZERO, 0.05, 0.05, 0.12, steel).bar(Vector3(0.01, 0.06, 0), Vector3(0.05, 0.26, 0), 0.012, Color("c8a06a")).box(Vector3(0.056, 0.28, 0), Vector3(0.05, 0.06, 0.02), Color("d83a3a"))
+		"sd_knock": m.cyl(Vector3.ZERO, 0.035, 0.035, 0.24, Color("b87a4a")).cyl(Vector3(0, 0.09, 0), 0.05, 0.05, 0.05, Color("d89a5a"))
+		"sd_ticket", "sd_hour", "sd_career":
+			m.box(Vector3(0, 0.13, -0.03), Vector3(0.15, 0.24, 0.01), Color("f4e08a") if id == "sd_ticket" else Color("f0a8b8") if id == "sd_hour" else Color("a8d8a0"))
+			for k in 3: m.box(Vector3(0, 0.19 - k * 0.04, -0.023), Vector3(0.1, 0.012, 0.004), Color("4a4a50"))
+		"sd_ladles": m.bar(Vector3(-0.05, 0.025, 0), Vector3(0.06, 0.025, 0.02), 0.022, Color("ffffff"))
+		"sd_paper": m.box(Vector3(0, 0.13, -0.02), Vector3(0.2, 0.18, 0.012), paper).say(Vector3(0, 0.13, -0.012), Vector3.ZERO, "TEW", 0.07, Color("3a8a4a"))
+		"sd_lodge": m.ball(Vector3(0, 0.07, 0), Vector3(0.075, 0.065, 0.075), Color("c88a3a")).cyl(Vector3(0, 0.12, 0), 0.02, 0.004, 0.06, Color("d8b06a"))
+		"sd_sender": m.box(Vector3(0, 0.11, -0.03), Vector3(0.14, 0.16, 0.01), Color("ffffff")).box(Vector3(0, 0.11, -0.023), Vector3(0.11, 0.13, 0.004), Color("5a7ab8")).bar(Vector3(-0.07, 0.07, -0.018), Vector3(0.07, 0.15, -0.018), 0.005, Color("22201c"))
+		"sd_stand": m.cyl(Vector3.ZERO, 0.045, 0.06, 0.15, Color("ffffff")).cyl(Vector3(0, 0.05, 0), 0.052, 0.056, 0.05, Color("f0d03a"))
+		"sd_boat": m.soft(Vector3(0, 0.11, 0), Vector3(0.07, 0.2, 0.06), 0.02, Color("5a6a7a")).soft(Vector3(0.04, 0.035, 0), Vector3(0.14, 0.06, 0.06), 0.02, Color("5a6a7a")).box(Vector3(0, 0.18, 0), Vector3(0.075, 0.03, 0.065), Color("c8d0d8"))
+		"sd_misprint": m.box(Vector3(0, 0.08, 0), Vector3(0.12, 0.16, 0.08), Color("6a6a72")).box(Vector3(0, 0.12, 0.045), Vector3(0.08, 0.02, 0.012), Color("d8d8e0")).box(Vector3(0, 0.08, 0.045), Vector3(0.02, 0.09, 0.012), Color("d8d8e0"))
+		"sd_key": m.cyl(Vector3.ZERO, 0.06, 0.03, 0.03, wood_(), 0, 0, 10).ball(Vector3(0, 0.09, 0), Vector3(0.06, 0.06, 0.01), Color("c8703a"))
+		"sd_whoever": m.box(Vector3(0, 0.13, -0.03), Vector3(0.17, 0.22, 0.012), Color("8a6a42")).box(Vector3(0, 0.13, -0.022), Vector3(0.14, 0.19, 0.006), paper).bar(Vector3(0, 0.06, -0.016), Vector3(0, 0.15, -0.016), 0.006, Color("5a8a4a")).ball(Vector3(0, 0.17, -0.014), Vector3(0.035, 0.035, 0.008), Color("e88ab0"))
+		"sd_dog": m.box(Vector3(0, 0.1, -0.02), Vector3(0.18, 0.12, 0.012), Color("ffffff")).box(Vector3(0, 0.14, -0.012), Vector3(0.18, 0.04, 0.006), Color("3a6ab8")).bar(Vector3(0, 0.16, -0.02), Vector3(0, 0.24, -0.04), 0.006, Color("3a6ab8"))
+		"sd_stood": m.cyl(Vector3(0, 0.17, 0), 0.1, 0.0, 0.08, Color("f0d03a"), 0, 0, 8).bar(Vector3(0, 0, 0), Vector3(0, 0.2, 0), 0.008, Color("5a4030"))
+		"sd_him": m.box(Vector3(0, 0.07, 0.02), Vector3(0.16, 0.13, 0.01), paper).box(Vector3(0, 0.07, -0.02), Vector3(0.16, 0.13, 0.01), paper.darkened(0.12))
+
+
+static func wood_() -> Color: return Color("5a3a26")
+
+
+# ================================================================ the robot
+
+static func robot(g: Game) -> void:
+	var bad := func(w: String) -> void: push_error("ROBOT FAILED: Mom's shelf: " + w)
+	for f: GDScript in Sides._sorted():
+		if not THINGS.has(f.SIDE.id): bad.call("nothing for " + f.SIDE.id)
+	Extras.box("sides")["at"] = {}
+	await g.go("pudding", "square")
+	if g.place.things.has(ID): bad.call("it's there before there's anything on it")
+	Sides.put("sd_dish", Sides.DONE)
+	tick(g, 0.1)
+	if not g.place.things.has(ID): bad.call("it isn't there")
+	g.norb.position = g.place.nearest_free(Vector3(AT[0] + 1.0, 0, AT[1]))
+	if g._in_reach(ID) > 90.0: bad.call("he can't reach it")
+	if not wants(ID): bad.call("no marker")
+	await g.story.use(ID)
+	if fresh() != 0 or wants(ID) or mine() != 0: bad.call("he's looked at it, and it doesn't know")
+	Sides.put("sd_ducks", Sides.DONE)
+	tick(g, 0.1)
+	if _out != 1: bad.call("it filled up while he was looking")
+	for id: String in THINGS: Sides.put(id, Sides.DONE)
+	if fresh() != THINGS.size() - 1: bad.call("%d new" % fresh())
+	var l := Look.new({"have": have(), "robot": false})
+	for i in THINGS.size(): l.turn(1)
+	l.free()
+	if fresh() != 0: bad.call("some can't be looked at")
+	await g.story.use(ID)
+	if mine() != 1 or have().size() != THINGS.size(): bad.call("no last card")
+	await g.story.use(ID)
+	print("ROBOT: Mom's shelf holds %d" % have().size())
