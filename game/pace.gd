@@ -157,12 +157,29 @@ static func _change(l: Array, had: Array) -> Dictionary:
 		var n := 0
 		for b: Dictionary in had: n += alike(c, b)
 		for i in last.size(): n += alike(c, last[i]) * (2 if i == last.size() - 1 else 1)
+		if far(c) and not last.any(far) and not had.any(far): n -= 4 # it's a big town, and he's been hanging around the house
 		if n < low:
 			low = n
 			best = c
 	return best
 
 
+const FAR := 120.0 # meters from the front door
+static var _where := {} # how far from there each thing in town is, kept for when he's somewhere else
+
+## Whether it takes him to the other end of town.
+static func far(c: Dictionary) -> bool:
+	if c.is_empty(): return false
+	var p: Place = Game.me.place if Game.me else null
+	for q: Dictionary in c.stops:
+		if q.get("place", "pudding") != "pudding": continue
+		var at: String = (q.at as String).trim_prefix("pudding:")
+		if p != null and p.key == "pudding" and p.things.has(at) and p.spots.has("porch"): _where[at] = (p.things[at].at as Vector3).distance_to(p.spots["porch"])
+		if float(_where.get(at, 0.0)) > FAR: return true
+	return bool(c.get("far", false)) # for one whose things only turn up once it's begun
+
+
+## Which case he's just closed, for the next one to be a change from.
 static func shut(k: String) -> void:
 	var l: Array = box().get("last", [])
 	l.append(k)

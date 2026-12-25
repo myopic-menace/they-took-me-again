@@ -199,6 +199,21 @@ static func people(p: Place) -> void:
 			return
 
 
+static var _t := 0.0
+
+## He may stay in town for an hour without going anywhere else. So a new one can also turn up while he's indoors, where he can't see it being put out.
+static func tick(g: Game, dt: float) -> void:
+	_t += dt
+	if _t < 2.0: return
+	_t = 0.0
+	if g.busy > 0 or g.norb == null or G.place != "pudding" or g.place.inside < 0 or G.seconds < float(box().get("next", 0.0)): return
+	var n := waiting().size()
+	people(g.place)
+	if waiting().size() == n: return
+	g.place._find_writing() # or a sign shows through the wall
+	g.place.hush(true)
+
+
 ## Who gets to answer, in turn: what he's following, then whoever wants just the one door, then whoever has a word at every door in town.
 static func at_doors() -> Array:
 	var l := _sorted().filter(func(f: GDScript) -> bool: return at(f.SIDE.id) >= ON and has(f, "door"))

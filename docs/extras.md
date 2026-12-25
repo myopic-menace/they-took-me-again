@@ -48,7 +48,7 @@ What he's working on is one thing at a time, and he picks it in The Files: `Trac
 
 Never rename or reuse a step id, case id, flag, hat, prop or place. Start ids, flags and props with your own prefix.
 
-Nothing new may turn up all at once. `pace.gd` tells him about one thing at a time, when he's free and it's been quiet, with minutes in between, so don't call `toast` to say that a feature exists: put it in `NEWS`. `when` is a step of the main story, or how many closed cases do instead, whichever comes first. Before that `Pace.open("xx")` is false, so ask it in your `ready()`. Leave `when` out if you've got a rule of your own. `in` is the place he has to be in, `thing` is what has to be there to see, and `after` is `[box, key]`, something he has to have done. A save from before `pace.gd` has everything open, as it always did.
+Nothing new may turn up all at once. `pace.gd` tells him about one thing at a time, when he's free and it's been quiet, with minutes in between, so don't call `toast` to say that a feature exists: put it in `NEWS`. `when` is a step of the main story, or how many closed cases do instead, whichever comes first. Before that `Pace.open("xx")` is false, so ask it in your `ready()`. Leave `when` out if you've got a rule of your own. Everything with `"card"` opens one at a time, three minutes apart, in the order of its number, and up to three cases early when nothing new has turned up for seven minutes. `in` is the place he has to be in, `thing` is what has to be there to see, and `after` is `[box, key]`, something he has to have done. A save from before `pace.gd` has everything open, as it always did.
 
 **Not everything opens.** Plenty of buildings never do, and in one that does, he doesn't get to see all of it. `closed.gd` does both, in any place, between its rooms and `finish()`:
 
@@ -62,7 +62,7 @@ A new case needs its clues written down, too: `"got": "A line"` on each stop, in
 
 Not every stop should be "walk up to it and press the button". A stop can also have: `"find": {...}`, a small game from `finds.gd` (following somebody, a photograph, listening at a door) before the talk; `"hours": [20.9, 23.9], "wait": 21.0, "early": "What he says at the wrong time"`, and he can wait there; `"amiss": {"thing": "What he says when it isn't that one"}`, other things in the same room it could be, with no arrow till he's been wrong twice; or `"either": {"talk": [...], "next": [...]}` on the first of two stops that can go in either order (what's said if he starts with the second one, and then at this one). What a case pays when it's closed is in `standing.gd`, and so is credibility: add to `G.cred` and it counts.
 
-A new case waits its turn too: put its id in `Pace.ORDER`, small ones between big ones. In a new game only a handful he hasn't touched are there at a time, and the next few have a marker.
+A new case waits its turn too: put its id in `Pace.ORDER`, small ones between big ones. The next one in is whichever of the first five in line is least like the last ones: another small game, another person at the end, another end of town. If it leads far from home to things that only turn up once it has begun, give it `"far": true`. In a new game only a handful he hasn't touched are there at a time, and the next few have a marker.
 
 A small game opened with `Game.play()` waits 0.7 seconds before it takes a press, so nobody starts it by accident. A page, something to read rather than to win, sets `page_only = true` in its `_init()`: then it opens at once and the pause menu doesn't offer to skip it.
 
