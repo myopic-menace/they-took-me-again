@@ -306,7 +306,7 @@ func _jam() -> void:
 		0: await talk([["Norb", "I'm not winning because of a DOOR. Kyle, take the left. Kyle, take the right. Kyle... point."], [CANE, "With PLEASURE."]])
 		1: await talk([[TRENT, "Never."], ["Norb", "...Good. I'd have thought less of you. Kyles! PULL!"]])
 		2: await talk([["Norb", "It says \"STAFF\". I've got the badge. I've got the..."], [TRENT, "It's all right, Norm. Go on. I'd only have stood there. I only built it so I'd have something to come IN."], ["Norb", "..."], ["Norb", "Oh, for... KYLES! Everybody PULL!"]])
-	await g.play(Mini.Timing.new({"title": "PULL", "yes": "He MOVED!", "no": "That was his EAR.", "rounds": [["\"On three. Is it ON three, or AFTER three?\"", 0.2, 0.9], ["\"Breathe in, Trent.\" \"I'm made of FOAM.\"", 0.16, 1.15], ["\"Everybody think THIN.\"", 0.13, 1.35]]}))
+	await g.play(HandsOn.play("rock"))
 	g.lock()
 	Sound.play("pop")
 	Sound.play("boom", -6.0)

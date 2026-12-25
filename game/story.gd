@@ -1899,7 +1899,7 @@ func _one() -> Array:
 			await g.ui.title(secs[0], secs[1], 1.4) if not g.robot else await g.wait(0)
 			await g.ui.fade(0.0, 0.7)
 			g.loose()
-			await g.play(Mini.Radio.new({"at": 64.0, "fine": 0.7, "from": g.hour}))
+			await g.play(HandsOn.play("rig", {"at": 64.0, "from": g.hour}))
 			g.lock()
 			score("")
 			await say("The Radio", "...IS... HUMAN... REAL...")

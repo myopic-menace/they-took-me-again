@@ -1147,20 +1147,17 @@ func small_games() -> void:
 		score[0] = -1.0
 		m.set_meta("once", true) # however it went, that's it
 		score[0] = await g.play(m)
-	run.call(Mini.Radio.new({"at": 64.0, "fine": 0.7, "from": 22.0}))
-	for i in 3000:
-		var m := page() as Mini.Radio
+	run.call(HandsOn.play("rig", {"at": 64.0, "from": 22.0}))
+	for i in 3600:
+		var m := page() as HandsOn.Rig
 		if m == null or m.ended:
 			break
-		stick(Vector2(clampf((64.0 - m.dial) * 0.5, -1, 1), clampf((m.fine - 0.7) * 8.0, -1, 1)))
+		if m.part == 0: stick(Vector2(clampf((64.0 - m.dial) * 0.5, -1, 1), 0))
+		else: stick(((m.spot() - m.h) * Vector2(1, -1) * 2.0).limit_length(1.0))
 		await frames(1)
 	stick(Vector2.ZERO)
 	await frames(110)
-	check(score[0] == 1.0, "the radio can be tuned with the stick")
-	run.call(Mini.Radio.new({"at": 64.0, "fine": 0.7, "from": 62.5}))
-	(page() as Mini.Radio).fine = 0.6
-	await frames(60 * 6)
-	check(score[0] == 1.0, "and near enough, it settles by itself")
+	check(score[0] == 1.0, "the radio can be tuned and held up with the stick")
 	run.call(Mini.Radio.new({"free": true}))
 	await frames(60)
 	await press(JOY_BUTTON_B)

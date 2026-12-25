@@ -492,7 +492,7 @@ func steps() -> Array:
 			await say("Norb", "Next. Reflexes. Which one of these is your KNEE?")
 			await say("Plorb", "That is a very personal question.")
 			g.hush()
-			await g.play(Mini.Timing.new({"title": "EXPERIMENT 10: REFLEXES", "yes": "BOING.", "no": "THAT WAS HIS LUNCH.", "rounds": [["That's a knee. Probably.", 0.24, 0.85], ["That's ALSO a knee. How many has he GOT?", 0.2, 1.0], ["That one isn't a knee. Apologize to it.", 0.17, 1.15]]}))
+			await g.play(HandsOn.play("knees"))
 			await say("Plorb", "Was that good? I have never been asked to do it back.")
 			await say("Norb", "One more. It's the big one. Open your mouth, and close your eyes.")
 			Sound.play("rustle")

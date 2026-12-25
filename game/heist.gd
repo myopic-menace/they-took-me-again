@@ -227,7 +227,7 @@ func steps() -> Array:
 					g.bark("I can FEEL it, through the door. First I've got to get the vault open.")
 					return
 				await talk([["Norb", "There it is. The First Fedora. It's... it's so SMALL."], ["Norb", "If I lift it, the pad goes off. It needs something the same weight. It needs... six chicken tenders."], ["Norb", "I've got six chicken tenders. I've ALWAYS got six chicken tenders."]])
-				await g.play(Mini.Timing.new({"title": "THE SWAP", "yes": "NOT A WHISPER.", "no": "IT WOBBLED.", "rounds": [["Weigh the tenders in your hand. Feel the crumb.", 0.22, 0.9], ["Slide them in. Slide the hat out. Breathe.", 0.16, 1.1], ["Now let GO of the tenders. You've got to let GO.", 0.12, 1.35]]}))
+				await g.play(HandsOn.play("swap"))
 				await talk([["Norb", "..."], ["Norb", "Nothing. No alarm. Goodbye, tenders. You were the best of us."], ["Norb", "Now. The LABEL. Forty years of secrets. It's inside the band. It says..."]])
 				s.done("fj_swapped")}},
 

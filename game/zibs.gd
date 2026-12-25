@@ -365,7 +365,7 @@ func steps() -> Array:
 			await say("Zib", "Hanger's on. Batteries are in. 1280. Please. PLEASE don't be Dr. Lance.")
 			g.hush()
 			g.loose()
-			await g.play(Mini.Radio.new({"at": 64.0, "fine": 0.35, "from": 90.0, "say": "\"...crunch. ...crunch crunch...\""}))
+			await g.play(HandsOn.play("rig", {"at": 64.0, "from": 90.0, "who": "Zib", "words": ["...crunch.", "...crunch", "crunch..."]}))
 			g.lock()
 			await say("A human", "...and that's not a PLANE. That's what they WANT you to think. A plane's got a... hang on. This one's shaped like a dinosaur.")
 			await say("Zib", "It's a voice. It's a VOICE. It's... eating. LOUDLY.")
