@@ -242,6 +242,7 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.soft(v(1.45, 0.5, 0), v(0.85, 0.75, 0.75), 0.32, Color("8a8a84"), 13)
 		"nk_parcel":
 			if int(o.get("here", 0)):
+				m.size = v(0.56, 0.4, 0.4)
 				m.box(v(0, 0.2, 0), v(0.56, 0.4, 0.4), Color("b08a5a"), 0).box(v(0, 0.2, 0), v(0.1, 0.41, 0.41), Color("d8c090")).box(v(0.18, 0.26, 0.201), v(0.14, 0.1, 0.01), WHITE)
 		"nk_bucket": # upside up
 			m.cyl(v(0, -0.12, 0), 0.15, 0.2, 0.3, Color("8a9ca4"), 0, 0.04, 14).cyl(v(0, 0.17, 0), 0.205, 0.205, 0.02, STEEL, 0, 0.05, 14)
