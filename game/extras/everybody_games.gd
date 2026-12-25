@@ -284,8 +284,8 @@ class Gravy extends Mini:
 	const MARK := Rect2(116, 262, 660, 158)
 	var blobs: Array = [] # [where, how big, how much is left]
 	var all := 0.0
-	var at := Vector2(440, 470)
-	var was := Vector2(440, 470)
+	var at := Vector2(440, 440)
+	var was := Vector2(440, 440)
 	var dirt := 0.0
 	var clean := false
 

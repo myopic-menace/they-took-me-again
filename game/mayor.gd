@@ -296,7 +296,7 @@ func steps() -> Array:
 			await say("Norb", "And every single time, somebody came out of their house, and asked me if I was okay.")
 			await say("Norb", "I thought that was SUSPICIOUS.")
 			await say("Norb", "...")
-			await say("Norb", "I'd put up a sign. \"MIND THE HOLE.\" That's it. That's my whole plan.")
+			await say("Norb", "I'd put up a sign. \"WATCH THE HOLE.\" That's it. That's my whole plan.")
 			g.hush()
 			await g.wait(1.2)
 			Sound.play("cheer")
@@ -353,7 +353,7 @@ func steps() -> Array:
 		"run": func() -> void:
 			g.lock()
 			g.ui.fade(0.0, 0.8)
-			await say("Norb", "This is it. The mayor's office. Forty years of secrets. I can SMELL them. They smell of carpet.")
+			await say("Norb", "This is it. The mayor's office. Forty years of secrets. I can SMELL them. They smell like carpet.")
 			g.hush()
 			g.loose(),
 		"on": {"oldmayors": func() -> void:
