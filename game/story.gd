@@ -976,7 +976,7 @@ func _rummage(id: String) -> void:
 	await g.play(Loot.Rummage.new({"name": g.place.things[id].name, "list": list}))
 	for k: String in hats: await _new_hat(k, true)
 	await Extras.searched(self, id)
-	if not G.did("first_finds"):
+	if not G.did("first_finds") and now.id != "photos": # he's being told enough, that hour
 		G.flags["first_finds"] = true
 		g.ui.toast("Found things", "They're in the coat. Open it with %s, and turn the page. Each one says what it's for." % Controls.key("bag"))
 	G.save()
@@ -2091,7 +2091,7 @@ func _two() -> Array:
 			await g.talk([["Kiran", "I heard a drawer open. Is that eleven dollars?"], ["Norb", "Earned. By WORK."], ["Kiran", "I don't know who's prouder."], ["Kiran", "One CrediBull 600. I'll throw in a flashlight, because I've seen you walk into things."], ["Norb", "I had that money for nine SECONDS."], ["Wanda", "That's about average, hon."]])
 			g.take("cash")
 			g.give("camera")
-			g.give("torch")
+			g.give("torch", true) # Kiran's said so. One notice is enough
 			G.flags["bought"] = true
 			done("paid")}},
 
@@ -2100,7 +2100,7 @@ func _two() -> Array:
 			await g.talk([["Norb", "Eleven dollars. Earned. By WORK."], ["Kiran", "I don't know who's prouder."], ["Kiran", "One CrediBull 600. I'll throw in a flashlight, because I've seen you walk into things."]])
 			g.take("cash")
 			g.give("camera")
-			g.give("torch")
+			g.give("torch", true) # Kiran's said so. One notice is enough
 			done("bought")}},
 
 	{"id": "photos", "place": "pudding", "hour": 13.0, "back": "diner", "cast": _lunch, "tick": _mom_about, "goal": "Photograph three odd things in town", "need": ["shot3"], "at": func() -> String: return "duckpond" if "duckpond" not in G.photos else ("stevebox" if "stevebox" not in G.photos else ("gnome0" if "gnome0" not in G.photos else "jukebox")),

@@ -1884,8 +1884,11 @@ func photo() -> void:
 	else:
 		G.photos.append(hit)
 		G.cred += 1
-		ui.toast("Oddity %d of %d" % [G.photos.size(), Story.ODDITIES.size()], Story.ODDITIES[hit], UI.AMBER)
-		if G.photos.size() == 1:
+		# while the story wants three, that's all he's told. The other seventeen can wait till he's got them
+		var three: bool = story.now.get("id", "") == "photos"
+		ui.toast("Photo %d of 3" % G.photos.size() if three else "Oddity %d of %d" % [G.photos.size(), Story.ODDITIES.size()], Story.ODDITIES[hit], UI.AMBER)
+		if not three and G.photos.size() < 6 and not G.looked.has("own_photos"):
+			G.looked["own_photos"] = true
 			ui.toast("Your own photos", "They go in the coat (%s), and they dry on a line in the basement. People count too." % Controls.key("bag"))
 		bark("Got it. In focus and everything.")
 		story.photographed(hit)
