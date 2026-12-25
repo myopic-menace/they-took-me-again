@@ -478,7 +478,7 @@ func _steps() -> Array:
 			night = {}
 			people(g.place)
 			g.ui.fade(0.0, 0.8)
-			await talk([["Norb", "Look at them. Standing there. All facing the same WAY."]]),
+			await talk([["Norb", "Look at them. Standing there. All facing the same WAY."]] + ([["Norb", "I've done one of these before. It was GRASS."]] if int(G.cases.get("line", 0)) < 0 else [])),
 		"on": {"@Clyde": func() -> void:
 			await talk([["Norb", "What are they WAITING for?"], ["Clyde", "Midnight, sir. We've only got a few."], ["Norb", "A few what?"], ["Clyde", "They're LIMITED, sir."], ["Norb", "..."], ["Norb", "I NEED one."], ["Clyde", "Back of the line, sir. Most of them would go home, if somebody only told them they COULD."], ["Clyde", "And make a friend. If you go off for soup, you'll want somebody to save your place."]])
 			await begin()

@@ -44,7 +44,7 @@ static func use(s: Story, id: String) -> bool:
 	if id == "corn_stand":
 		if await Shops.pick(g, ["Norb", "One ear, one dollar. Nobody's looking. That's what makes it so SERIOUS. (He's got $%d.)" % Purse.cash()], ["Put a dollar in the box"], "(Leave the corn)") < 0: return true
 		if not Purse.spend(1):
-			g.bark("I haven't got a dollar. I told the box. I felt it should KNOW.")
+			g.bark("I don't have a dollar. I told the box. I felt it should KNOW.")
 			return true
 		G.nerve = 1.0
 		Sound.play("item", -6.0)

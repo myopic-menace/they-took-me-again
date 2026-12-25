@@ -600,7 +600,7 @@ class Mix extends Mini:
 			draw_multiline_string(Kit.ui, at + Vector2(0, 278), "But: " + Snacks.SIDES[q[7]].to_lower() + ".", HORIZONTAL_ALIGNMENT_LEFT, 192, 18, 3, Color("a8322a"))
 		else:
 			draw_multiline_string(Kit.hand, at + Vector2(0, 100), q[5], HORIZONTAL_ALIGNMENT_LEFT, 192, 21, 8, Color("3a342c"))
-			if not able: draw_multiline_string(Kit.ui, at + Vector2(0, 338), "I haven't got everything for this one yet.", HORIZONTAL_ALIGNMENT_LEFT, 192, 16, 2, Color("8a8068"))
+			if not able: draw_multiline_string(Kit.ui, at + Vector2(0, 338), "I don't have everything for this one yet.", HORIZONTAL_ALIGNMENT_LEFT, 192, 16, 2, Color("8a8068"))
 
 	func row_of(c: int, id: String) -> Array:
 		for q: Array in shelf(c):

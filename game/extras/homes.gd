@@ -492,7 +492,7 @@ static func _cop(s: Story, id: String) -> void:
 				g.bark(["", "\"TIME SERVED.\" I did that. I'm a JUDGE now.", "\"PRISONER HAD A GOOD DINNER.\" That was me. I'm the JAILER."][at("jail")])
 				return
 			await say(s, [["Norb", "It's the arrest book. The real one. He told me he'd never arrested ANYBODY."], ["Norb", "\"1997. BUCKLEY, DALE. JAYWALKING. IN A FIELD.\""], ["Norb", "\"BUCKLEY, DALE. OVERDUE BATH.\" \"BUCKLEY, DALE. LOOKED AT A PIE.\""], ["Norb", "It's all HIM. It's every single night. In at ten. Out at six, for good behavior."],
-				["Norb", "There's something on the first page. \"CAN'T DROP OFF UNLESS I KNOW THE BAD GUY'S LOCKED UP.\""], ["Norb", "\"HAVEN'T GOT A BAD GUY.\""], ["Norb", "..."], ["Norb", "Oh, Dale."]])
+				["Norb", "There's something on the first page. \"CAN'T DROP OFF UNLESS I KNOW THE BAD GUY'S LOCKED UP.\""], ["Norb", "\"DON'T HAVE A BAD GUY.\""], ["Norb", "..."], ["Norb", "Oh, Dale."]])
 			var i := await Workshop.choose(s, ["Write: \"TIME SERVED. GO TO BED.\"", "Leave the prisoner a tender."])
 			put("jail", i + 1)
 			await say(s, [["Norb", "\"TIME SERVED. YOU CAN USE THE BIG BED NOW. SIGNED, THE PUBLIC.\""], ["Norb", "I've done it in block capitals. So he won't know it's me. ...I ALWAYS do block capitals."]] if i == 0 else [["Norb", "One tender. It's my emergency one. It's been in the coat since LUNCH."], ["Norb", "Nobody should do time on an empty stomach."]])

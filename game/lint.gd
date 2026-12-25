@@ -177,7 +177,7 @@ func steps() -> Array:
 			g.loose(),
 		"on": {"@Mom": func() -> void:
 			await talk([["Mom", "There's a sign on it, sweetheart. I made that sign in 1987. For YOU."], ["Norb", "It shrinks things, Mother! On HOT! It shrinks EVERYTHING!"], ["Mom", "Well, of course it does. Why do you think I only ever wash on warm?"], ["Norb", "..."], ["Norb", "You KNEW?"],
-				["Mom", "How do you think your father fitted in that little car?"], ["Norb", "..."], ["Mom", "Your hat's come up nice."], ["Norb", "It FITS. It's never fitted. There's a little bow inside."], ["Mom", "And you've only got one sock on."],
+				["Mom", "How do you think your father fit in that little car?"], ["Norb", "..."], ["Mom", "Your hat's come up nice."], ["Norb", "It FITS. It never used to fit. There's a little bow inside."], ["Mom", "And you've only got one sock on."],
 				["Norb", "She's gone home, Mother."], ["Mom", "...I'll put the kettle on."]])
 			s.done("lt_told")},
 		"after": func() -> void:

@@ -242,7 +242,7 @@ func _date() -> void:
 		await talk([["Joyce", "Huh."], ["Norb", "WHAT? What is it?"], ["Joyce", "Nothing. It's a head. It's a good one."], ["Norb", "It's COLD out there."], ["Joyce", "Put it back on, then. I only wanted to see if you would."]])
 		g.norb.wear(Game.norb_look())
 	else: await talk([["Norb", "I'm not hiding anything. It's just, when it's on, I know which one's ME."], ["Joyce", "I've got a wrench like that."], ["Norb", "...Do you take it to WEDDINGS?"], ["Joyce", "It's in the bag."]])
-	await talk([["Norb", "I had a card for this bit. It's about steel. I don't... I haven't got the card."], ["Norb", "What's it like? BETWEEN floors?"], ["Joyce", "..."], ["Joyce", "Nobody's ever asked me that."]])
+	await talk([["Norb", "I had a card for this bit. It's about steel. I don't... I don't have the card."], ["Norb", "What's it like? BETWEEN floors?"], ["Joyce", "..."], ["Joyce", "Nobody's ever asked me that."]])
 	await g.ui.fade(1.0, 0.7)
 	g.lock()
 	await g.wait(0.6)

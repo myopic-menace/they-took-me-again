@@ -116,7 +116,7 @@ func _steps() -> Array:
 				if G.did("cc_quizzed"): await c.natter(TRENT)
 				else: await talk([[TRENT, "The buzzers are warm, Norm. I warmed them."]])}),
 		"after": func() -> void:
-			await talk([["Norb", "That's %d out of three. And tomorrow, it's the costumes." % up()], ["Norb", "..."], ["Norb", "I haven't GOT a costume."]])
+			await talk([["Norb", "That's %d out of three. And tomorrow, it's the costumes." % up()], ["Norb", "..."], ["Norb", "I don't HAVE a costume."]])
 			await g.ui.fade(1.0, 0.5)},
 
 	{"id": "cc_night", "aside": true, "no_cases": true, "place": "concon", "spot": "floor", "turn": 0.0, "hour": 23.0, "title": ["SATURDAY, 11 PM. THEY'VE GONE HOME.", "Some Assembly Required"], "goal": ConCon.SCRAPS[0][1], "sub": ConCon.SCRAPS[0][2], "goals": ConCon.SCRAPS, "need": ["cc_got_cone", "cc_got_foil", "cc_got_box", "cc_got_hoover"],

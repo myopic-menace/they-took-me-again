@@ -238,7 +238,7 @@ const EXPLAINS := {
 		"I don't get nervous. I get THOROUGH.",
 		"I'm a visual learner. I learn it, and then I make you LOOK at it.",
 		"I didn't drop out. I was finished early.",
-		"I could've been a pilot. I've got the sunglasses. I've got the mustache. I haven't got the LEGS for it.",
+		"I could've been a pilot. I've got the sunglasses. I've got the mustache. I don't have the LEGS for it.",
 		"I'm fluent in four languages. English. Dwarvish. Printer. And cat, but only the insults.",
 		"I speak a little Latin. \"E pluribus unum.\" Out of many, one. It's about nachos.",
 		"I've got a photographic memory. I just haven't had them DEVELOPED.",

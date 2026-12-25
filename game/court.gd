@@ -220,7 +220,7 @@ func steps() -> Array:
 				g.lock()
 				await say("Norb", "Four screws, Steve. Undone. With a SCREWDRIVER. Commander, show the court your hands.")
 				await say(CAT, "...")
-				await say("Norb", "He hasn't GOT any! He's got BEANS! He can't open a DOOR! He can't open a bag that's already OPEN!")
+				await say("Norb", "He doesn't HAVE any! He's got BEANS! He can't open a DOOR! He can't open a bag that's already OPEN!")
 				await say("Regular Steve", "THEN IT WAS A DIFFERENT CAT. SIX FEET. BLACK DRESS. GRAY FUR ON HIS CHIN.")
 				await say("Norb", "Steve. That's not a cat. That's a MAN. That's a man in a...")
 				await say("Judge Pike", "RECESS!")

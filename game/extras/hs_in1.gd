@@ -12,7 +12,7 @@ const BOXES := [
 	["MISC.", "lavalamp", "A lava lamp", "\"MISC.\" That's the most honest box in here.",
 		[["Norb", "It says MISC."], ["Hollis", "That's how you know I was tired."], ["Norb", "It's a lava lamp. ...It's still WARM."], ["Hollis", "Oh, THAT'S what the electric bill is."]]],
 	["FRAGILE", "beanbag", "A beanbag", "It was marked FRAGILE. It's a BEAN BAG.",
-		[["Norb", "Careful. It says FRAGILE."], ["Hollis", "I've been walking around that one on TIPTOE. Since the first week."], ["Norb", "It's a beanbag."], ["Hollis", "...I've been sitting on the STAIRS."], ["Norb", "You haven't got any stairs."], ["Hollis", "Other people's."]]],
+		[["Norb", "Careful. It says FRAGILE."], ["Hollis", "I've been walking around that one on TIPTOE. Since the first week."], ["Norb", "It's a beanbag."], ["Hollis", "...I've been sitting on the STAIRS."], ["Norb", "You don't have any stairs."], ["Hollis", "Other people's."]]],
 	["DO NOT\nOPEN", "globe", "A globe", "There's a pin in it, and it isn't in Ohio.",
 		[["Norb", "It says DO NOT OPEN."], ["Hollis", "Who wrote that?"], ["Norb", "It's YOUR handwriting."], ["Hollis", "...Then I'd better hear me out. Open it."], ["Norb", "It's a globe. There's a pin in it."], ["Hollis", "That's where I was GOING to live. I got a flat tire outside a place called Pudding Falls."]]],
 	["BOXES", "boxes", "More boxes", "He's opened five, and he's got three more. That's how it GETS you.",

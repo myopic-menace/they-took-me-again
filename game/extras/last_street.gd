@@ -421,7 +421,7 @@ static func _dig(s: Story, id: String) -> void:
 		g.bark("I've had what's under THIS beach. I'm leaving the rest for the public." if q[4] == "" else "It's somebody's day at the beach. It's been going since 1962.")
 		return
 	if not num("bottle"):
-		g.bark(["It's a nice bit of sand. I'd need a REASON to dig in it.", "I could dig. I've got the hands for it. I haven't got the EVIDENCE."][num("n_" + id) % 2] if q[4] != DIGS[1][4] else "It's got a moat. It's got a flag. It's got better windows than MINE.")
+		g.bark(["It's a nice bit of sand. I'd need a REASON to dig in it.", "I could dig. I've got the hands for it. I don't have the EVIDENCE."][num("n_" + id) % 2] if q[4] != DIGS[1][4] else "It's got a moat. It's got a flag. It's got better windows than MINE.")
 		return
 	Sound.play("rustle")
 	if q[4] != "":

@@ -25,7 +25,7 @@ const MEDALS := {"onemore": ["And One For Luck", "Ten's a number. Eleven's a LIG
 const SHRUGS := ["That's a grown up thing. I'll leave it.", "I'd look at that properly, but I'm BUSY.", "Dad'd know what that is.", "It looks different in the dark. It looks like it's THINKING.", "Not now. I'm on a mission."]
 const ACTUALLYS := ["Well, ACTUALLY, I'm nearly ten.", "Did you know a light year isn't a YEAR? It's really far.", "Dad says you can fix anything with solder. Except soup.", "I know eleven kinds of screw.", "Actually, bats aren't blind. They're just LISTENING."]
 const HINTS := {}
-const FILES := "I haven't got any files. I've got a crayon."
+const FILES := "I don't have any files. I've got a crayon."
 
 const CASES := [
 	{"id": "el1", "from": 2, "sticker": "eye", "title": "The Number Eleven", "lead": "Eleven dollars. Eleven minutes. Eleven seconds. I've been writing them down. It's always ELEVEN. Somebody in this town has picked a NUMBER.",

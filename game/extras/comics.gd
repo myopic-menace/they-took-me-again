@@ -116,7 +116,7 @@ const STORY := {
 		["Race Against Time", "Time's winning. It's ahead by a street.", "\"It isn't how fast you go,\" says an old man on a bench. \"It's who you're going TO.\"", "He thinks about that. It takes him until Wednesday."],
 		["The Salt", "It's been waiting for years. It's a shaker. It's on a table, outside a cafe.", "It can't move either. They look at one another for eleven pages.", "Then the waiter clears the table. Neither of them's ever SPOKEN of it."],
 		["He Arrives", "The bank's a coffee shop now. He pushes the door. It says \"PULL\". He's got all DAY.", "\"Nobody MOVE!\" he shouts. Nobody had been. It's that sort of place.", "An old man puts down his cup, and he puts up his hands. \"I KNEW you'd come,\" he says."],
-		["The Long Way Home", "The old man gives him a lift. He carries him, on one finger, up where he can feel the wind.", "\"Is this fast?\" says the old man. \"It's the fastest I've ever BEEN,\" says the snail.", "It's four blocks. They take all evening over it. THE END."]],
+		["The Long Way Home", "The old man gives him a ride. He carries him, on one finger, up where he can feel the wind.", "\"Is this fast?\" says the old man. \"It's the fastest I've ever BEEN,\" says the snail.", "It's four blocks. They take all evening over it. THE END."]],
 }
 ## What's drawn in each picture: where (n space, b a burst of light, r a room, c the city, g a park, w the sea), and then who and
 ## what: h him, B him close up, s the other one (PALS), H a horse, q a queen, f a fridge, d a door, t a table with a candle,
@@ -159,7 +159,7 @@ const TOYS := [
 ]
 ## The shop's own
 const TOYS2 := [
-	["kshift", "Sir Nightshift, With Mop", 16, ["a8b0b8", "c83a34"], "\"Halt. The floor is WET.\"", "\"I gave my word. Until SIX.\"", "The mop's got real bristles. The knight hasn't got a real FACE. They put the money where it matters."],
+	["kshift", "Sir Nightshift, With Mop", 16, ["a8b0b8", "c83a34"], "\"Halt. The floor is WET.\"", "\"I gave my word. Until SIX.\"", "The mop's got real bristles. The knight doesn't have a real FACE. They put the money where it matters."],
 	["shushf", "Laser Librarian (Real Shush)", 20, ["4a7a6a", "f0e0c0"], "\"Shh.\" The whole shelf goes quiet. Even the HORSE.", "\"I said,\" she says. \"SHH.\"", "You press her back, and she shushes you. I've stopped pressing her back. She still DOES it."],
 	["footf", "Bigfoot, In Focus", 24, ["7a5638", "d8483a"], "\"Is it all right if I sit down? I've come a long WAY.\"", "\"I was behind the tree. I've been behind the tree since you were BORN.\"", "It's the only clear one there is. I've got to go and make some CALLS."],
 	["yetif", "The Yeti (Waxed)", 18, ["f0d8d0", "3a6aa8"], "\"I do cruises.\"", "\"You should really think about MOISTURIZING.\"", "He's got no fur. He comes with a tiny towel. He seems HAPPIER than me."],
@@ -835,7 +835,7 @@ class Rack extends Mini:
 	const LINES := {
 		"hi": ["Look with your eyes.", "ROLL up! Look with your HANDS! Look with your ELBOWS!"],
 		"got": ["You have that one. I remember the way you held it.", "You've GOT that one, sweetheart! I'll sell it to you twice, I've no SHAME!"],
-		"poor": ["That's more than you've got. I can hear it. It's mostly pennies.", "You haven't got it! I can tell! I used to guess people's WEIGHT!"],
+		"poor": ["That's more than you've got. I can hear it. It's mostly pennies.", "You don't have it! I can tell! I used to guess people's WEIGHT!"],
 		"deaf": ["I've gone deaf. It's the full price, until the rack changes.", "The clown's gone HOME, sweetheart! Full price, till the rack changes!"],
 		"near": ["Close. I felt something.", "Ooh! WARM! My ears are tingling!"],
 		"far": ["No. But I've heard worse.", "Cold, but I like your NERVE!"],
@@ -895,7 +895,7 @@ class Rack extends Mini:
 		if at_ >= 6: ComicBooks.sub("figs")[id] = true
 		else: ComicBooks.sub("own")[id] = 0
 		o.bag.append(id)
-		said = (["I'll put it in a bag. And a board. And another bag.", "Goodbye, little one.", "It'll be happier with you. Dustier."] if o.get("shop", "") == "" else ["Full price! I could KISS you! I won't!", "Somebody give this man a balloon! ...We haven't GOT balloons!", "In a bag! In a board! Out of a CANNON!"]).pick_random() if offer == full() else say("deal") % offer
+		said = (["I'll put it in a bag. And a board. And another bag.", "Goodbye, little one.", "It'll be happier with you. Dustier."] if o.get("shop", "") == "" else ["Full price! I could KISS you! I won't!", "Somebody give this man a balloon! ...We don't HAVE balloons!", "In a bag! In a board! Out of a CANNON!"]).pick_random() if offer == full() else say("deal") % offer
 		Sound.play("ding", -4.0)
 
 	## Somebody who tries four fifths, then nine tenths, then gives in. What they'd pay.

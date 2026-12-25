@@ -119,7 +119,7 @@ const TALKS := {
 		[["Connie", "I've got a new place for the key. Nobody'll ever find it."], ["Norb", "Is it a JAR?"], ["Connie", "...It's a different jar."]],
 		[["Norb", "How's the house?"], ["Connie", "Smaller. It looks bigger from the front."]]],
 	"Gene": [
-		[["Gene", "Left."], ["Arlene", "My left?"], ["Gene", "The couch's left."], ["Norb", "A couch hasn't GOT a left."], ["Arlene", "Don't say that in front of it."]],
+		[["Gene", "Left."], ["Arlene", "My left?"], ["Gene", "The couch's left."], ["Norb", "A couch doesn't HAVE a left."], ["Arlene", "Don't say that in front of it."]],
 		[["Norb", "Which house is it FOR?"], ["Gene", "That one."], ["Arlene", "The other one."], ["Norb", "Have you two MET?"], ["Arlene", "We're married."]],
 		[["Norb", "Has there been a JAR through here?"], ["Gene", "We had it under the short leg. It's the only time she's been level."], ["Arlene", "Then a man took it. He said he had an idea."], ["Gene", "He had a bucket, too. I thought that was the idea."]],
 		[["Arlene", "Nineteen years we've been married."], ["Gene", "Thirteen of them, we've been moving this couch."], ["Norb", "What did you do BEFORE that?"], ["Arlene", "Argued."]],
