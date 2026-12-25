@@ -2875,6 +2875,7 @@ func _five() -> Array:
 			await say("Glorna", "More tuna, Zib? Norbert's had three.")
 			await say("Zib", "Is he winning?")
 			await say("Norb", "(There's four chairs at this table. Somebody had already put OUT four.)")
+			if int(G.choices.get("kin", -1)) == 2: await say("Norb", "(I told that form there was nobody to call. ...She did leave it in PENCIL.)")
 			Sound.play("alert")
 			g.stage.shake = 0.6
 			await say("Loudspeaker", "ATTENTION, MILD STREET. THIS IS THE OFFICE OF PLANETARY AUDIT. PLEASE HAVE YOUR CABINETS READY.")
@@ -2969,6 +2970,12 @@ func _truth() -> void:
 	if G.did("tailed"):
 		await say("Norb", "I FOLLOWED you. All the way to the lanes. You never saw a thing.")
 		await say("Mom, bowling", "I walked so slow, sweetheart. I stopped at every corner. I thought you'd gotten lost.")
+	var hon := int(G.choices.get("hon", -1)) # what he did about the cookie on the gatepost
+	if hon >= 0:
+		await say("Norb", ["You left a cookie out for somebody called HON. I've got it in a BAG. It's EVIDENCE.", "You left a cookie out for somebody called HON. ...I ate it. I ate the man's COOKIE.", "You left a cookie out for somebody called HON. I didn't touch it. He'd been walking all NIGHT."][hon])
+		await say("Mom, bowling", ["You didn't even eat it? Oh, hon.", "Well, that's what it was for, hon.", "That was very kind of you, hon."][hon])
+		await say("Norb", "...")
+		await say("Norb", "It was ME.")
 	var why := int(G.choices.get("through", -1)) # what he said he was stepping on it for
 	if why >= 0:
 		await say("Norb", ["I came here for the TRUTH, Mother. Across four light YEARS.", "I came here to RESCUE you. I've got the SHOES on.", "...Is that the tuna one?"][why])

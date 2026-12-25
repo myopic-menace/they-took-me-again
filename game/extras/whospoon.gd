@@ -28,7 +28,7 @@ const CASES := [
 			{"at": "radio", "place": "basement", "hint": "He's on at ten every night. 1280, on the radio rig. It's in the basement.", "got": "CLINK. That's a SPOON. Zib hasn't got a spoon.", "talk": [["Norb", "Every night at ten. Me, and Zib, and 1280 on the dial. We've never missed one."], ["Norb", "He used to talk in whole SENTENCES. Now I get about nine words, and he's gone."], ["Norb", "And last night there was a noise. Behind him. It went CLINK."], ["Norb", "I know that noise. That's a SPOON. In a BOWL."], ["Norb", "Where he's from, they haven't got spoons. I've ASKED. They've got a small shovel."], ["Norb", "...He's got somebody over there."]], "story": "wg_call"}],
 		"at": "cork", "place": "basement", "hint": "Three of us. Six walls. It goes up on The Board, in the basement.", "talk": [["Norb", "He heard a spoon. I heard a spoon. It was the SAME spoon."], ["Norb", "One question. That's all it would have taken. \"Zib, have you got a spoon?\""], ["Norb", "So why didn't I just ASK him?"]],
 		"q": ["I'm a PROFESSIONAL", "I was scared he'd say YES", "It would've been RUDE"], "right": 1,
-		"wrong": ["I spent four hours in somebody's bed being a LUMP. It wasn't that.", "", "I told a man there was nothing behind my back. With a bow on it. It wasn't MANNERS."],
+		"wrong": ["I spent four hours in somebody's bed being a LUMP. It wasn't that.", "", "I told HIM there was nothing behind my back. With a bow on it. It wasn't MANNERS."],
 		"after": [["Norb", "If you don't ask, nobody can say it."], ["Norb", "He had it up on HIS board, too. Same string. He'd drawn a tall one with a bowl."], ["Norb", "..."], ["Norb", "I'm putting up three pins. Me. Zib. And there's no picture for the third one."], ["Norb", "I'll put a spoon."]],
 		"truth": "He took his radio apart for me, and I took mine apart for him. And all that time there was somebody in an attic, trying to eat QUIETLY.", "end": "Its mother called ours. They were on for two hours. Nobody will tell us what it was ABOUT."},
 ]
@@ -93,12 +93,12 @@ static func verb(id: String) -> String:
 
 
 const NIGHTS := [
-	[[DOWN, "I came down two STEPS today."], ["Zib", "TWO? In ONE day?"], [DOWN, "I went back up three. But I'd BEEN."]],
+	[[DOWN, "I came down two steps today."], ["Zib", "TWO? In ONE day?"], [DOWN, "I went back up three. But I'd been."]],
 	[["Norb", "Is everybody there?"], ["Zib", "I'm here."], [DOWN, "..."], [DOWN, "Clink."], ["Norb", "That's everybody."]],
-	[[DOWN, "What's a \"brim\"?"], ["Zib", "Oh NO."], ["Norb", "Have you got four hours?"], [DOWN, "...I'll get my BOWL."]],
-	[[DOWN, "There's somebody new in the cellar across the street. I can hear them being LOUD."], ["Norb", "What are they saying?"], [DOWN, "\"Hello.\" They keep saying it out the window."], ["Zib", "What did you say?"], [DOWN, "Nothing. ...I waved the spoon."]],
+	[[DOWN, "What's a \"brim\"?"], ["Zib", "Oh NO."], ["Norb", "Have you got four hours?"], [DOWN, "...I'll get my bowl."]],
+	[[DOWN, "There's somebody new in the cellar across the street. I can hear them being loud."], ["Norb", "What are they saying?"], [DOWN, "\"Hello.\" They keep saying it out the window."], ["Zib", "What did you say?"], [DOWN, "Nothing. ...I waved the spoon."]],
 	[["Zib", "I had a dream that I was outside."], [DOWN, "Was it horrible?"], ["Zib", "It was all right. You were there. You were a CHAIR."], [DOWN, "I'd be good at that."]],
-	[[DOWN, "My mother wants to know if your mothers are real."], ["Mom", "Tell her yes, hon."], [DOWN, "...She says she thought so. She's got a CASSEROLE."]],
+	[[DOWN, "My mother wants to know if your mothers are real."], ["Mom", "Tell her yes, hon."], [DOWN, "...She says she thought so. She's got a casserole."]],
 	[["Norb", "It's quiet tonight."], ["Zib", "Yeah."], [DOWN, "Yeah."], ["Norb", "...It's a GOOD one, though."]]]
 
 
@@ -519,7 +519,7 @@ func _here_run() -> void:
 	if not G.did("wg_zleft"):
 		await say("Zib", "(He's OUT. It's one in the morning, and Norb's OUT. He's never out.)")
 		await say("Zib", "(He's with the TALL one.)" if int(G.choices.get("wg_who", 0)) == 0 else "(They've gone for a DRIVE.)" if int(G.choices.get("wg_who", 0)) == 1 else "(I hope it isn't Blad. I hope it's ANYBODY but Blad.)")
-		await say("Zib", "(I'll leave it by his rig. It smells a bit of cheese. He'll LIKE that.)")
+		await say("Zib", "(I'll leave it by his rig. It smells a little like cheese. He'll LIKE that.)")
 	g.hush()
 	g.loose()
 
@@ -708,13 +708,13 @@ func _together() -> void:
 	await say("Zib", "It SPOKE! MOTHER! It SPOKE!")
 	await say("Glorna", "I'm right here, dear.")
 	await say("Norb", "Who IS this?")
-	await say(SPOON, "Nobody. I was only listening. You two are so GOOD at it.")
+	await say(SPOON, "Nobody. I was only listening. You two are so good at it.")
 	await say("Zib", "How long have you been there?")
-	await say(SPOON, "Since \"HUMAN REAL\". I dropped my BOWL.")
+	await say(SPOON, "Since \"human real\". I dropped my bowl.")
 	await say("Norb", "Where are you?")
 	await say(SPOON, "In the attic.")
 	await say("Norb", "...In the ATTIC?")
-	await say(SPOON, "Everybody here lives in a cellar. It's NORMAL. I just like it up here. My mother says I'll get SUN on me.")
+	await say(SPOON, "Everybody here lives in a cellar. It's normal. I just like it up here. My mother says I'll get sun on me.")
 	g.hush()
 	await g.wait(0.9)
 	await say("Zib", "(Norb. It's one of US. It's just the other way UP.)")
@@ -722,7 +722,7 @@ func _together() -> void:
 	g.loose()
 	var i := await pick("wg_ask", ["\"Do you want to say something? We'll LISTEN.\"", "\"You laughed. At the BRIM one.\"", "\"IS... SPOON... REAL...\""])
 	g.lock()
-	await say(SPOON, ["...I haven't got anything ready. ...Hello? Was that okay?", "It was FUNNY. I've told it to the wall. It isn't as good when I do it.", "...I think so. ...Nobody's ASKED before."][i])
+	await say(SPOON, ["...I haven't got anything ready. ...Hello? Was that okay?", "It was funny. I've told it to the wall. It isn't as good when I do it.", "...I think so. ...Nobody's asked before."][i])
 	await say("Norb", ["That was a GREAT one.", "...I've got forty MORE.", "Spoon real. Spoon VERY real."][i])
 	await say("Zib", "What's your NAME?")
 	await say(SPOON, "My mother calls me \"Come Down\".")
