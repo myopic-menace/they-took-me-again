@@ -100,6 +100,7 @@ const FACTS := ["Leaves don't turn orange. They were orange all ALONG. The green
 	["pudding", "The seasons aren't about how close the sun is. It's closest in JANUARY. It's all in the tilt. Everything's all in the TILT."],
 	"One tree can drop two hundred thousand leaves. Nobody's ever charged it with ANYTHING.", "Snow isn't white. It's clear. It just won't let you see it that way.",
 	["pudding", "A pond freezes from the top DOWN. The fish are underneath the whole time, with a lid on. They've got a ROOF, and they never paid for it."],
+	"Tire tracks in the snow only tell you where the car WAS. That's still more than most people will tell you.",
 	["@Mrs. Hendershot", "Crickets chirp faster when it's hot. You can count them and work out the TEMPERATURE. She does."]]
 
 static var hold := -1.0 # for tests and pictures: a time of year to stay at
