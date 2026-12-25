@@ -25,6 +25,17 @@ Leaving the basement builds the whole town, so everything counts.
 - No lights of your own out of doors but a sign's. Signs: one short word, big.
 - Measure it: `godot --headless --path game res://tests/bigtime.tscn`.
 
+- Things that are all over town (trees, fences, lamps) go through `place._many(mesh, spots)`, which draws them in pieces of 24
+  metres, so what's off the screen costs nothing. One MultiMesh for the whole town is drawn whole, always.
+- Nothing goes over every thing or every person in town each frame. `g._about` has what's near him, `Life` only runs what's
+  within 60 metres, and a `tick` starts with whatever sends it home soonest.
+- `place.path()` is quick to anywhere now (8 ms at worst, was 300), but it isn't free: ask once and keep the way, as `way.gd` does.
+- When something's put down or taken away use `block` and `unblock`. `_mark_paths()` with nothing in it goes over all of town, 50 ms.
+- Whether there's a roof over a spot is in `place.open_air()`. Don't make another.
+- New pictures: WebP, `compress/lossy_quality=0.82` in the `.import` file, and no bigger than they're ever shown.
+- `tests/ahead.gd` lists the shapes the town is made of when it's packaged, and `Kit.get_ahead()` makes them a few at a time
+  behind the title. A prop that's new is picked up by itself.
+
 ## What isn't built yet
 A lot or one of the GROUNDS with nothing on it gets a plain front with one word on it (Streets.FRONTS and STANDING). A `BUILDERS` file has a
 `static func all() -> Dictionary` with the keys it can build; once yours is in there, the plain front goes. One of the GROUNDS counts as built once
