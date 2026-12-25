@@ -6,11 +6,11 @@ extends Verity
 ## Case dayoff, steps ao_*, after chapter nine. The small games are in dayoff_games.gd. How it goes: docs/spoilers/dayoff-SPOILERS.md
 
 const AUD := "The Auditor"
-const LEN := "Leonard"
+const MEL := "Melvin"
 const ASIDES := ["ao"]
 const HATS := [["ao_form", "Form Nine, Folded", "It's a hat. It's also an application for one.", "won"]]
-const LOOKS := {"Leonard": {"skin": "d8a888", "hair": "6a5a48", "hair_style": "short", "top": "c8c4a0", "legs": "4a5a6a", "badge": true, "belly": 0.35, "tall": 0.98}}
-const NAMES := {"Leonard": "d8d08a", "Everybody": "ffd86a"}
+const LOOKS := {"Melvin": {"skin": "d8a888", "hair": "6a5a48", "hair_style": "short", "top": "c8c4a0", "legs": "4a5a6a", "badge": true, "belly": 0.35, "tall": 0.98}}
+const NAMES := {"Melvin": "d8d08a", "Everybody": "ffd86a"}
 const MEDALS := {"ao_done": ["Approved", "I taught a man to do NOTHING. He took notes.", "See No Further Action through to the end."]}
 const NEWS := {"dayoff": {"when": ["after", 999], "case": "dayoff", "say": ["There's a notice on my trash can", "It's got a STAMP on it. It's in The Files ({board})."]}}
 const FACTS := [
@@ -30,7 +30,7 @@ const CASES := [
 		"q": ["He was marking it for REMOVAL", "He can't STOP. It's a condition", "It's how he says THANK YOU"], "right": 2,
 		"wrong": ["He didn't take a thing, hon. He brought something BACK.", "He stopped for supper. He put the pencil in the butter dish.", ""],
 		"after": [["Mom", "Some people say it with flowers."], ["Norb", "He gave my trash can an \"adequate\"."], ["Mom", "That was five in the morning, sweetheart. He hadn't warmed up."], ["Norb", "And I spent all DAY with him. He didn't put one on ME."], ["Mom", "It was on the back of your robe, hon. I took it off before it went in the wash."], [null, "paper"], ["Norb", "\"NO. 7. NORBERT PLUNKETT. SEE NO. 5.\""], ["Norb", "What's number FIVE?"], ["Norb", "..."], ["Norb", "...It's the BENCH."], ["Mom", "And what did he say about the bench?"], ["Norb", "He crossed out \"adequate\"."]],
-		"truth": "He had one day off in eleven thousand years. He spent the first half of it on our porch, working up to the DOORBELL.", "end": "Leonard came back on Monday. We haven't got a meter on Mondays. He brought his own sash."},
+		"truth": "He had one day off in eleven thousand years. He spent the first half of it on our porch, working up to the DOORBELL.", "end": "Melvin came back on Monday. We haven't got a meter on Mondays. He brought his own sash."},
 ]
 ## [flag, what to do, about it, the notice, whoever's there]
 const NOTES := [
@@ -61,14 +61,14 @@ static func about(who: String) -> Array:
 static func people(p: Place) -> void:
 	if p.key != "pudding" or G.hero != "Norb" or not over() or G.flags.has("resume") or G.special != "": return
 	if not p.things.has("ao_kept"): p.put("ao_note", 93.9, 32.9, 90, {"no": "5"}, Places.u("ao_kept", "Notice No. 5", "\"BENCH. ADEQUATE.\" And that's crossed out. \"NICE.\" ...He means ME.", {"free": true}))
-	if not p.folk.has(LEN): p.person(LEN, 95.4, 35.6, 20, "stand")
+	if not p.folk.has(MEL): p.person(MEL, 95.4, 35.6, 20, "stand")
 
 
 static func hello(s_: Story, who: String) -> bool:
-	if who != LEN or not over() or s_.g.place.key != "pudding": return false
-	var l := [[[LEN, "I'm not here officially. I just thought I'd stand where I stood."], ["Norb", "Is there anything to READ?"], [LEN, "No. ...Somebody waved, though."]],
-		[[LEN, "I did a street in Dayton this morning. Forty houses. One lady said, \"Oh. It's you.\""], ["Norb", "That's nearly a PARADE."], [LEN, "That's what I thought."]],
-		[[LEN, "Your numbers are still going down, by the way."], ["Norb", "That's classified."], [LEN, "I put \"windy\"."]]]
+	if who != MEL or not over() or s_.g.place.key != "pudding": return false
+	var l := [[[MEL, "I'm not here officially. I just thought I'd stand where I stood."], ["Norb", "Is there anything to READ?"], [MEL, "No. ...Somebody waved, though."]],
+		[[MEL, "I did a street in Dayton this morning. Forty houses. One lady said, \"Oh. It's you.\""], ["Norb", "That's nearly a PARADE."], [MEL, "That's what I thought."]],
+		[[MEL, "Your numbers are still going down, by the way."], ["Norb", "That's classified."], [MEL, "I put \"windy\"."]]]
 	var n := int(box().get("len", 0))
 	box()["len"] = n + 1
 	await s_._case_talk(l[n % l.size()])
@@ -223,7 +223,7 @@ func _noon_run() -> void:
 	await say("Regular Steve", "TWO. I AM KEEPING THE OTHERS IN MY COAT.")
 	await say("Norb", "Nobody TALK. Nobody float. When he looks at you, be DULL. I'll keep you all down.")
 	g.hush()
-	var w := _put(LEN, 105.0, 37.0, 270)
+	var w := _put(MEL, 105.0, 37.0, 270)
 	Sound.play("ding")
 	await g.walk(w, Vector3(101.6, 0, 36.9), 2.2)
 	g.loose()
@@ -232,14 +232,14 @@ func _noon_run() -> void:
 	await g.walk(w, Vector3(98.2, 0, 36.9), 3.0)
 	w.turn(PI, true)
 	g.face(g.norb, w)
-	await say(LEN, "...")
-	await say(LEN, "Is this... for ME?")
+	await say(MEL, "...")
+	await say(MEL, "Is this... for ME?")
 	await say("Sheriff Buckley", "Welcome to Pudding Falls, sir. It's an honor to be looked at." if k > 0.5 else "Welcome to Pudding Falls, sir. That was swamp gas. All five of them.")
-	await say(LEN, "I'm only here for the meter.")
+	await say(MEL, "I'm only here for the meter.")
 	await say("Norb", "(\"The meter.\" He's got a METER. He's going to MEASURE us.)")
 	await say("Wanda", "Pie, sugar? It's cherry. There's more. There's as much as it TAKES.")
 	await say("Mrs. Hendershot", "I've made you a sash, dear.")
-	await say(LEN, "I've done this nine years. Mostly people shut the curtains. I had a man hide behind his own LAMP.")
+	await say(MEL, "I've done this nine years. Mostly people shut the curtains. I had a man hide behind his own LAMP.")
 	g.hush()
 	Sound.play("cheer")
 	w.wear(_sashed())
@@ -248,14 +248,14 @@ func _noon_run() -> void:
 	g.hush()
 	g.loose()
 	var i := await pick("ao_ask", ["\"Is there anything ELSE you'd like, sir?\"", "\"How are we DOING, sir?\"", "\"Can I see your PEN, sir?\""])
-	await talk([[[LEN, "Well. If it's no trouble. ...Is there a band?"], ["Gus", "I've got a kazoo."], [LEN, "I'd love a kazoo."]], [[LEN, "You're doing GREAT. This is the best house on my route."], ["Norb", "We're the best HOUSE?"]], [[LEN, "It's a ballpoint. It says \"OHIO POWER & LIGHT\"."], ["Norb", "...That's a big department."]]][i])
-	await talk([["Norb", "His notices are pink. That form's YELLOW."], ["Norb", "He hasn't got a cardigan. He hasn't got ANY wool on him."], ["Norb", "Sir. What does it SAY on your clipboard?"], [LEN, "\"14 Maple Street. Read meter. Beware of hat.\""], ["Norb", "..."], ["Norb", "He's the METER man."], ["Everybody", "..."],
-		["Sheriff Buckley", "You mean I bought a DUCK for the electric company?"], [LEN, "Do I have to give back the sash?"], ["Mrs. Hendershot", "No, dear. It's got your measurements."], ["Norb", "Then who's been sitting on our BENCH?"], [LEN, "Oh. Is it a tall fella? Yellow cardigan?"], [LEN, "He's on your porch. He's been there since I pulled up. I thought he was a coat rack."]])
+	await talk([[[MEL, "Well. If it's no trouble. ...Is there a band?"], ["Gus", "I've got a kazoo."], [MEL, "I'd love a kazoo."]], [[MEL, "You're doing GREAT. This is the best house on my route."], ["Norb", "We're the best HOUSE?"]], [[MEL, "It's a ballpoint. It says \"PUDDING POWER & LIGHT\"."], ["Norb", "...That's a big department."]]][i])
+	await talk([["Norb", "...The notices are pink. That form's YELLOW. Sir. What does it SAY on your clipboard?"], [MEL, "\"300 Maple Street. Read meter. Beware of hat.\""], ["Norb", "..."], ["Norb", "He's the METER man."], ["Everybody", "..."],
+		["Sheriff Buckley", "You mean I bought a DUCK for the electric company?"], [MEL, "Do I have to give back the sash?"], ["Mrs. Hendershot", "No, dear. It's got your measurements."], ["Norb", "Then who's been sitting on our BENCH?"], [MEL, "Oh. Is it a tall fella? Yellow cardigan?"], [MEL, "He's on your porch. He's been there since I pulled up. I thought he was a coat rack."]])
 	s.done("ao_wrongman")
 
 
 static func _sashed() -> Dictionary:
-	var l: Dictionary = LOOKS[LEN].duplicate()
+	var l: Dictionary = LOOKS[MEL].duplicate()
 	l["sash"] = "c8283a"
 	return l
 
@@ -282,7 +282,7 @@ func _met() -> void:
 	var i := await pick("ao_when", ["\"When was your LAST one?\"", "\"You get DAYS OFF?\"", "\"Who's doing the AUDITING?\""])
 	await talk([[[AUD, "This is it."], ["Norb", "This is your last one?"], [AUD, "It is also my first."]], [[AUD, "I get one. I am having it now."]], [[AUD, "Nobody. I left a cone."]]][i])
 	await talk([[AUD, "I have applied every year. For eleven thousand years. It was always turned down."], ["Norb", "That's MONSTROUS. Who turned it DOWN?"], [AUD, "I did."], ["Norb", "..."], [AUD, "There was nobody to cover."], ["Norb", "So what CHANGED?"], [AUD, "Somebody put a cardigan on me. I was asleep for nine hours. And when I woke up, nothing had gone wrong."], [AUD, "It was very upsetting."],
-		["Norb", "Mother's at the store. Supper's not till six."], [AUD, "That is five hours. ...What does one DO?"], ["Norb", "On a day OFF?"], [AUD, "I have brought a pencil."], ["Norb", "..."], ["Norb", "Sir. I haven't had a MONDAY since 2004. You have come to the greatest living EXPERT."]])
+		["Norb", "Mother's at the store. Supper's not till six."], [AUD, "That is five hours. ...What does one DO?"], ["Norb", "On a day OFF?"], [AUD, "I have brought a pencil."], ["Norb", "..."], ["Norb", "Sir. I haven't had a MONDAY since 2006. You have come to the greatest living EXPERT."]])
 	s.done("ao_porched")
 
 
@@ -349,7 +349,7 @@ func _hedge() -> void:
 	if G.did("ao_talked"):
 		_again(["She's still talking. There's nobody THERE. She's warming down."])
 		return
-	await talk([["Norb", "Lesson two. You go up to somebody, and you talk to them about nothing. And then you go away again."], [AUD, "What is it for?"], ["Norb", "I didn't find out until I was thirty four. Just WATCH her."], [AUD, "Madam. You have a hedge."], ["Mrs. Hendershot", "I do, dear."], [AUD, "..."]])
+	await talk([["Norb", "Lesson two. You go up to somebody, and you talk to them about nothing. And then you go away again."], [AUD, "What is it for?"], ["Norb", "Nobody KNOWS. Just watch her."], [AUD, "Madam. You have a hedge."], ["Mrs. Hendershot", "I do, dear."], [AUD, "..."]])
 	var i := await pick("ao_hint", ["(Whisper: \"Say it's a NICE one.\")", "(Whisper: \"Ask how it's BEEN.\")", "(Whisper: \"Look up. Say 'some WEATHER'.\")"])
 	await talk([[[AUD, "It is a nice one."], ["Mrs. Hendershot", "Isn't it? It was Harold's idea. I just kept up the argument."]], [[AUD, "How has it been?"], ["Mrs. Hendershot", "Oh, you know. Up and down. Mostly up. It's a hedge."]], [[AUD, "SOME WEATHER."], ["Mrs. Hendershot", "Oh, there's always some, dear. I'd worry if there was none."]]][i])
 	await talk([[AUD, "..."], [AUD, "And what happens now?"], ["Mrs. Hendershot", "Well, now I say, \"I won't keep you.\""], [AUD, "You were keeping me?"], ["Mrs. Hendershot", "Only a little."], [AUD, "..."], [AUD, "I did not mind being kept."], ["Norb", "And now you say \"take care\", and you GO."], [AUD, "Of what?"], ["Norb", "They never SAY."], [AUD, "TAKE CARE."], ["Mrs. Hendershot", "What a lovely man. He's got three eyes, dear, did you see? And he used every one."],
@@ -461,9 +461,9 @@ func _supper() -> void:
 	Sound.play("slam")
 	g.stage.shake = 0.2
 	g.cam(Vector3(17.0, 0, 31.8), 8.0)
-	var l := [["Sheriff Buckley", 16.1, 33.3], ["Wanda", 19.2, 31.7], ["Brad", 18.7, 32.8], ["Gus", 17.5, 33.2], [LEN, 15.4, 30.4]]
+	var l := [["Sheriff Buckley", 16.1, 33.3], ["Wanda", 19.2, 31.7], ["Brad", 18.7, 32.8], ["Gus", 17.5, 33.2], [MEL, 15.4, 30.4]]
 	for q: Array in l: _put(q[0], q[1], q[2], 180)
-	g.place.folk[LEN].wear(_sashed())
+	g.place.folk[MEL].wear(_sashed())
 	await say("Sheriff Buckley", "BARB! Lock the doors! The real one's still LOOSE! He's tall, he's got a yellow...")
 	for q: Array in l: g.face(g.place.folk[q[0]], g.place.folk[AUD])
 	await say("Sheriff Buckley", "...cardigan.")
@@ -475,19 +475,19 @@ func _supper() -> void:
 	await say("Sheriff Buckley", "What does that MEAN, son?")
 	await say("Norb", "It means he can have SECONDS, Dale.")
 	await say("Mom", "There's plenty. Get some chairs. Wipe your feet. Is that a sash?")
-	await say(LEN, "They gave it to me. I'm not taking it off.")
+	await say(MEL, "They gave it to me. I'm not taking it off.")
 	g.hush()
 	await g.ui.fade(1.0, 0.7)
 	g.set_hour(21.0, true)
 	for n: String in ["Sheriff Buckley", "Wanda", "Brad", "Gus"]: g.place.drop(n)
-	_put(LEN, 18.9, 32.2, 200, "hold")
+	_put(MEL, 18.9, 32.2, 200, "hold")
 	var a := _auditor(16.3, 29.8, 60, "hold")
 	g.face(a, g.place.folk["Mom"])
 	await g.ui.fade(0.0, 0.8)
-	await say(LEN, "I did get around to that meter, Mrs. Plunkett.")
+	await say(MEL, "I did get around to that meter, Mrs. Plunkett.")
 	await say("Mom", "Oh, good. Is it all right?")
-	await say(LEN, "It's going backwards.")
-	await say(LEN, "It's been going backwards since 1989. I don't think you've got a bill. I think you've got a POWER STATION.")
+	await say(MEL, "It's going backwards.")
+	await say(MEL, "It's been going backwards since 1989.")
 	await say("Mom", "That'll be Glorna. She likes to plug in.")
 	await say("Norb", "(I've been turning off LIGHTS. For THIRTY YEARS.)")
 	await say(AUD, "I must go. It is nearly tomorrow.")
@@ -546,6 +546,6 @@ static func robot(g_: Game) -> void:
 	G.flags["party"] = true
 	await g_.go("pudding", "square")
 	st.people("pudding")
-	if not g_.place.things.has("ao_kept") or not g_.place.folk.has(LEN): push_error("ROBOT FAILED: nobody kept the notice, or the sash")
-	for i in 4: if not await hello(st, LEN): push_error("ROBOT FAILED: Leonard has nothing to say")
+	if not g_.place.things.has("ao_kept") or not g_.place.folk.has(MEL): push_error("ROBOT FAILED: nobody kept the notice, or the sash")
+	for i in 4: if not await hello(st, MEL): push_error("ROBOT FAILED: Melvin has nothing to say")
 	if not medal("ao_done"): push_error("ROBOT FAILED: it wasn't approved")
