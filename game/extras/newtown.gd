@@ -8,11 +8,7 @@ class_name NewTown
 const FEEL := ["Something's different. They've MOVED things. They think I won't notice.", "Same streets. Same faces. Different drawers. I can feel it.", "It's a normal day. That's the first thing that's wrong with it.", "Everybody's smiling. In a different order.",
 	"The town's hiding something. It's hiding it somewhere new.", "I had a dream that all the hats swapped places. I woke up, and I had a hat on."]
 ## Or one of these, if it's the only game there's ever been, and there's nothing for it to be different from.
-<<<<<<< HEAD
-const FIRST := ["Upstairs. It's got windows. Anybody could look out of one and see something.", "It's very BRIGHT up here. I don't know how she stands it.", "It's a normal day. That's the first thing that's wrong with it."]
-=======
 const FIRST := ["Nice and quiet. That's how they want it.", "Two people said hello. They didn't even know each other. Supposedly.", "It's a normal day. That's the first thing that's wrong with it."]
->>>>>>> b4a728fe55762d99343e3cf156c2e599d9b9cd2a
 
 const FACTS := ["Most drawers are empty. The other ones are the ones they WANT you to open.", "The average house has got nineteen drawers and one battery. The battery's always dead.", "An empty box isn't empty. It's got a box's worth of nothing in it. They ship it like that.", "The junk drawer was invented by accident. Somebody put a battery down for a minute, in 1951. It's STILL there."]
 
