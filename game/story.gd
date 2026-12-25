@@ -2767,7 +2767,7 @@ func _five() -> Array:
 			await say("Norb", "\"When our scouts first took a human, they expected screaming. Barb asked if they had EATEN.\"")
 			await say("Norb", "That's my mother. She's in a museum. She's in CURLERS in a museum.")
 			await say("Norb", "\"She may be found on Thursdays at the home of her friend Glorna, on Mild Street.\"")
-			if G.looked.has("odd_bp_home_momchair"): await say("Norb", "GLORNA. Six LETTERS. \"An old friend.\" ...It FIT.")
+			if G.looked.has("odd_bp_home_momchair") and not G.looked.has("sketch"): await say("Norb", "GLORNA. Six LETTERS. \"An old friend.\" ...It FIT.")
 			g.hush()
 			g.clue("portrait")
 			g.loose()
@@ -2781,6 +2781,10 @@ func _five() -> Array:
 			await say("Norb", "GREETINGS. I AM A LOCAL. FROM THE OTHER DOME.")
 			await say("Glorna", "Norbert! Oh, look at you! You're all corners! Didn't she FEED you?")
 			await say("Norb", "...How does everyone know my NAME?")
+			if G.looked.has("sketch"): # what Mom told Dale in 1989, and he drew it
+				await say("Norb", "Green. Big eyes. Mom's HAIR. Lady, I've DRAWN you. You're in a FILE.")
+				await say("Glorna", "Oh! Did you do the teeth, dear? People always leave out the teeth.")
+				await say("Norb", "I did every ONE of them.")
 			await say("Glorna", "Take off that silly headband, dear. Shoes too. We're not animals.")
 			await say("Glorna", "Your... that is, a certain SOMEONE is busy in the kitchen, and it's a surprise. So go on down to the basement and say hello to my Zib.")
 			await say("Norb", "Who's Zib?")
@@ -2871,6 +2875,7 @@ func _five() -> Array:
 			await say("Glorna", "More tuna, Zib? Norbert's had three.")
 			await say("Zib", "Is he winning?")
 			await say("Norb", "(There's four chairs at this table. Somebody had already put OUT four.)")
+			if int(G.choices.get("kin", -1)) == 2: await say("Norb", "(I told that form there was nobody to call. ...She did leave it in PENCIL.)")
 			Sound.play("alert")
 			g.stage.shake = 0.6
 			await say("Loudspeaker", "ATTENTION, MILD STREET. THIS IS THE OFFICE OF PLANETARY AUDIT. PLEASE HAVE YOUR CABINETS READY.")
@@ -2965,6 +2970,12 @@ func _truth() -> void:
 	if G.did("tailed"):
 		await say("Norb", "I FOLLOWED you. All the way to the lanes. You never saw a thing.")
 		await say("Mom, bowling", "I walked so slow, sweetheart. I stopped at every corner. I thought you'd gotten lost.")
+	var hon := int(G.choices.get("hon", -1)) # what he did about the cookie on the gatepost
+	if hon >= 0:
+		await say("Norb", ["You left a cookie out for somebody called HON. I've got it in a BAG. It's EVIDENCE.", "You left a cookie out for somebody called HON. ...I ate it. I ate the man's COOKIE.", "You left a cookie out for somebody called HON. I didn't touch it. He'd been walking all NIGHT."][hon])
+		await say("Mom, bowling", ["You didn't even eat it? Oh, hon.", "Well, that's what it was for, hon.", "That was very kind of you, hon."][hon])
+		await say("Norb", "...")
+		await say("Norb", "It was ME.")
 	var why := int(G.choices.get("through", -1)) # what he said he was stepping on it for
 	if why >= 0:
 		await say("Norb", ["I came here for the TRUTH, Mother. Across four light YEARS.", "I came here to RESCUE you. I've got the SHOES on.", "...Is that the tuna one?"][why])
@@ -3252,7 +3263,7 @@ func _six() -> Array:
 				await say("Mrs. Hendershot", "Well, you only ever came over to ask me things. I had COOKIES. I've got one left. It's oatmeal. You'd better break it, dear, my hands are shaking.")
 				g.hush()
 				g.loose()
-				var s := await g.play(Mini.Timing.new({"title": "THE LAST OATMEAL COOKIE", "middle": true, "yes": "EVEN!", "no": "CRUMBS.", "rounds": [["Break it down the middle. The ground's humming.", 0.17, 1.0], ["Now the raisin. There's only one raisin.", 0.11, 1.15]]}))
+				var s := await g.play(CoverGames.play("cookie"))
 				g.lock()
 				await say("Mrs. Hendershot", "Right down the middle. Somebody's been showing you how." if s > 0.6 else "You've given me the big half, dear. I saw. I see everything, it's a gift.")
 				await say("Norb", "It's a good cookie, Mrs. Hendershot.")
