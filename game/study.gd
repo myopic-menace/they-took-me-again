@@ -147,6 +147,16 @@ func _stood(at: Vector3, turn: float, pose := "stand") -> void:
 	g.norb.pose = pose
 
 
+## The offer of another, and what he can say to it: yes, and no.
+const MORE := [
+	["There is another one ready. If you are not busy. Are you ever busy?", "\"I'm VERY busy. ...Go on, then.\"", "\"Take me home. I've left a soda open.\""],
+	["I have a new one. I have also moved the chair. Those are not connected.", "\"I never said they WERE. ...Go on, then.\"", "\"Take me home. I liked the chair where it was.\""],
+	["I practiced smiling for the next one. Tell me when it starts.", "\"It's STARTED. ...Go on, then.\"", "\"That's very good. Take me home.\""],
+	["The next one does not need the towel. ...I should not have said towel.", "\"WHAT towel? ...Go on, then.\"", "\"Take me home. I've got my own towel.\""]]
+const BYES := ["Please hold on to your hat. It is not attached. We checked.", "Mind the hat. We have grown fond of it.",
+	"Thank you. You were ninety percent. I am not allowed to say of what.", "You may feel taller. That is only the floor."]
+
+
 ## What they've learned, a stamp, and the offer of another.
 func _finish(k: int) -> void:
 	G.looked["study_%d" % k] = 1
@@ -155,10 +165,11 @@ func _finish(k: int) -> void:
 	g.ui.toast("Stamped: %d of 10" % (k + 4), "What we have learned: \"%s\"" % LIST[k][2], Color("c8a8ff"))
 	more = false
 	if k < LIST.size() - 1 and int(G.cases.get("tenth", 0)) >= 0:
-		await say("Plorb", "There is another one ready. If you are not busy. Are you ever busy?")
-		var i := await g.ask(["\"I'm VERY busy. ...Go on, then.\"", "\"Take me home. I've left a soda open.\""])
+		var o: Array = MORE[0] if k == 0 else Fresh.of(MORE)
+		await say("Plorb", o[0])
+		var i := await g.ask([o[1], o[2]])
 		more = i == 0
-	if not more: await say("Plorb", "Please hold on to your hat. It is not attached. We checked.")
+	if not more: await say("Plorb", BYES[0] if k == 0 else Fresh.of(BYES))
 
 
 func _step(k: int, spot: String, turn: float, cast: Callable, run: Callable, extra := {}) -> Dictionary:
