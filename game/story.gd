@@ -2884,8 +2884,13 @@ func _five() -> Array:
 			g.hush()
 			g.clue("zib")
 			g.loose()
-			await g.play(Zibs.Greeting.new())
+			var shook := await g.play(Zibs.Greeting.new())
 			g.lock()
+			if shook > 0.7:
+				await say("Zib", "We did it! Nobody had to go to the NURSE!")
+			else:
+				await say("Norb", "That was my THUMB, Zib.")
+				await say("Zib", "I'm so sorry. We can practice. I'm free until I'm eighty.")
 			await say("Norb", "\"A normal human person who lives above ground.\" Behind the curtain. That was YOU.")
 			await say("Zib", "I've still got my half of the chip. It was the best lunch I ever had.")
 			await say("Norb", "...I've got MINE. It's in with the lint.")
