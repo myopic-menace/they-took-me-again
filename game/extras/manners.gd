@@ -5,17 +5,17 @@ extends RefCounted
 
 ## [whose house it is, what they say about their drawers, what they say when he walks in]
 const OWN := {
-	"norb": ["Mom", ["That's MY drawer, sweetie.", "If you're looking for a clean sock, that's not where I hide them.", "You could just ASK, hon.", "Put it back how you found it. I'll know."], []],
-	"ida": ["Mrs. Hendershot", ["I can see you, Norbert. I'm standing right HERE.", "That one's alphabetical. Watch the Ds.", "Third drawer sticks. Lift, and then pull.", "I'll be putting this in the book."],
+	"norb": ["Mom", ["That's MY drawer, sweetie.", "If you're looking for a clean sock, that's not where I hide them.", "You could just ask, hon.", "Put it back how you found it. I'll know."], []],
+	"ida": ["Mrs. Hendershot", ["I can see you, Norbert. I'm standing right here.", "That one's alphabetical. Watch the Ds.", "Third drawer sticks. Lift, and then pull.", "I'll be putting this in the book."],
 		["Most people knock, Norbert.", "You let yourself in. {clock}. Noted.", "Feet, dear.", "The gnomes said you were coming."]],
 	"steve": ["Regular Steve", ["THAT IS WHERE I KEEP MY HUMAN THINGS.", "PLEASE LOOK. IT IS ALL NORMAL.", "YOU ARE SEARCHING. I ALSO ENJOY THIS."], ["WELCOME TO MY REGULAR HOUSE.", "YOU MAY ADMIRE THE LAMPS."]],
 	"cops": ["Sheriff Buckley", ["Son. That's police property. It's mostly crumbs, but it's police property.", "I'm going to look out of this window for a minute, Norbert.", "You need a warrant for that. I'd have to find the form."], []],
-	"library": ["Ms. Quill", ["There's a system, Mr. Plunkett. You're standing in it.", "Put it back where it lives, please.", "Shh. You rummage very LOUDLY."], []],
+	"library": ["Ms. Quill", ["There's a system, Mr. Plunkett. You're standing in it.", "Put it back where it lives, please.", "Shh. You rummage very loudly."], []],
 	"circuit": ["Kiran", ["That's stock, man. ...Whatever. It's not GOOD stock.", "Dude. I'm right here.", "If you find the price gun, it's been missing since March."], []],
-	"diner": ["Wanda", ["Sugar. That's my side of the counter.", "You break it, you're washing dishes, hon.", "If you're hungry, there's a MENU."], []],
+	"diner": ["Wanda", ["Sugar. That's my side of the counter.", "You break it, you're washing dishes, hon.", "If you're hungry, there's a menu."], []],
 	"gulp": ["Dot", ["I'm charging you for looking.", "Hands where I can see them, hon.", "That's a nickel. For the drawer."], []]}
 ## And what he says back, now and then.
-const BACK := ["It's an INSPECTION.", "I was never here.", "Routine.", "I'm checking it for BUGS.", "I'm nearly done."]
+const BACK := ["It's an inspection.", "I was never here.", "Routine.", "I'm checking it for bugs.", "I'm nearly done."]
 
 static var _hush := 0.0 # seconds till anybody says anything else
 static var _in := "" # whose house he was in a moment ago

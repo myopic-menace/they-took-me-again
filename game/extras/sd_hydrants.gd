@@ -8,21 +8,21 @@ extends RefCounted
 ## hand (which one he left his hand on, from 1).
 
 const SIDE := {"id": "sd_hydrants", "n": 2, "title": "Somebody's Painting The Hydrants", "sticker": "eye",
-	"lead": "It's a DUCK. It was a fire hydrant YESTERDAY. There's paint on the road, and it goes on. So there's MORE of them.",
+	"lead": "It's a duck. It was a fire hydrant yesterday. There's paint on the road, and it goes on. So there's MORE of them.",
 	"truth": "It's a face, and it's looking at one window. She's got eight weeks to lie there, and now she's got something to look BACK at."}
 const NAMES := {"Tansy": "ffd890"}
 const LOOKS := {"Tansy": {"skin": "c08a64", "hair": "241c1c", "hair_style": "pony", "top": "f0d050", "legs": "f0d050", "tall": 0.72}}
-const FACTS := ["Every hydrant's got a number. I know ours. I don't say it out LOUD.", "You can't park by a fire hydrant. It's the only thing in town with any PRIVACY.",
+const FACTS := ["Every hydrant's got a number. I know ours. I don't say it out loud.", "You can't park by a fire hydrant. It's the only thing in town with any privacy.",
 	"They used to paint hydrants different colors, for how much water's in them. Yellow's not much. A DUCK, nobody's sure."]
 
 ## [x, z, which street, what it is, what he says, what goes on its page]
 const ALL := [
-	[-31.0, 36.6, "Maple Street", "duck", "It's a DUCK. It was RED yesterday. Somebody's given it a beak. And EYELASHES.", "Maple Street: a duck, with eyelashes."],
-	[-7.4, 24.0, "Farm Lane", "bee", "It's a bee. It's wearing SHOES. Only the one pair. I don't know what the other legs are supposed to DO.", "Farm Lane, near ours: a bee, in shoes. One pair."],
-	[-0.6, -6.0, "Farm Lane", "space", "It's an ASTRONAUT. There's a flag on the arm. It isn't OUR flag. It's got a hydrant on it.", "Farm Lane, in the middle: an astronaut. Not one of ours."],
-	[-7.4, -30.0, "Farm Lane", "cat", "It's a cat. It's got one ear up. It can hear something. It won't say WHAT.", "Farm Lane, at the top: a cat, listening."],
-	[-74.0, -19.4, "Syrup Street", "penguin", "A PENGUIN. In a bow tie. At nine in the MORNING. He's overdressed, and he KNOWS it.", "Syrup Street: a penguin, in a bow tie."],
-	[-62.6, 22.0, "Whisk Lane", "sheriff", "That's the SHERIFF. That's his mustache. It's the first time I've ever seen him stand up STRAIGHT.", "Whisk Lane: the Sheriff. It's very like him."],
+	[-31.0, 36.6, "Maple Street", "duck", "It's a duck. It was RED yesterday. Somebody's given it a beak. And eyelashes.", "Maple Street: a duck, with eyelashes."],
+	[-7.4, 24.0, "Farm Lane", "bee", "It's a bee. It's wearing shoes. Only the one pair. I don't know what the other legs are supposed to do.", "Farm Lane, near ours: a bee, in shoes. One pair."],
+	[-0.6, -6.0, "Farm Lane", "space", "It's an astronaut. There's a flag on the arm. It isn't OUR flag. It's got a hydrant on it.", "Farm Lane, in the middle: an astronaut. Not one of ours."],
+	[-7.4, -30.0, "Farm Lane", "cat", "It's a cat. It's got one ear up. It can hear something. It won't say what.", "Farm Lane, at the top: a cat, listening."],
+	[-74.0, -19.4, "Syrup Street", "penguin", "A PENGUIN. In a bow tie. To stand by the road. He's overdressed, and he knows it.", "Syrup Street: a penguin, in a bow tie."],
+	[-62.6, 22.0, "Whisk Lane", "sheriff", "That's the Sheriff. That's his mustache. It's the first time I've ever seen him stand up straight.", "Whisk Lane: the Sheriff. It's very like him."],
 ]
 const EYE := [-55.6, -47.4] # the hydrant that's always been there, on Butter Street
 const MOUTH := [5, 0, 1, 2, 3] # from one end of it to the other
@@ -31,29 +31,29 @@ const HOMES := ["b1", "b2", "b4", "b5"] # hers is the first of these that's ther
 const EYES := ["An eye. WINKING.", "A man in a very good hat", "Somebody small and green, waving"]
 const KINDS := ["", "wink", "hat", "zib"]
 const DONE_IT := [
-	[["Gladys", "Winking. That's sassy. She'll like that."], ["Norb", "It's not sassy. It's a SIGNAL. It means \"I know, and I know you know.\""], ["Gladys", "That's what sassy IS, rookie."]],
-	[["Gladys", "Is that you?"], ["Norb", "It's a man in a HAT. It could be anybody."], ["Gladys", "He's got your chins."], ["Norb", "...He's got my BEARING."]],
-	[["Gladys", "Who's that, then?"], ["Norb", "I'm not at liberty to say. He's got a nice WAVE, though."], ["Gladys", "He's missing a finger."], ["Norb", "He ISN'T."]],
+	[["Gladys", "Winking. That's sassy. She'll like that."], ["Norb", "It's not sassy. It's a signal. It means \"I know, and I know you know.\""], ["Gladys", "That's what sassy IS, rookie."]],
+	[["Gladys", "Is that you?"], ["Norb", "It's a man in a hat. It could be anybody."], ["Gladys", "He's got your chins."], ["Norb", "...He's got my bearing."]],
+	[["Gladys", "Who's that, then?"], ["Norb", "I'm not at liberty to say. He's got a nice WAVE, though."], ["Gladys", "He's missing a finger."], ["Norb", "He isn't."]],
 ]
 const SEEN := [
 	["Tansy", "It's WINKING! It wasn't there yesterday, and now it's winking at ME!"],
 	["Tansy", "It's a man in a hat! He's looking right up here, like he's on GUARD!"],
 	["Tansy", "It's an ALIEN! He's WAVING! I waved back! I did it before I could stop!"],
 ]
-const GIVE := ["My second best pen", "How to write it down in CODE", "A title. In WRITING."]
+const GIVE := ["My second best pen", "How to write it down in CODE", "A title. In writing."]
 const GAVE := [
-	[["Tansy", "It clicks!"], ["Norb", "It clicks TWICE. Once is on. Twice is so they know you're not afraid of them."]],
-	[["Norb", "Every letter's the one before it. Except on Sundays."], ["Tansy", "What is it on Sundays?"], ["Norb", "On Sundays you just write it NORMALLY. Nobody expects that."]],
-	[["Norb", "\"EYES, BISCUIT STREET. FULL TIME.\" I've signed it. That makes it REAL."], ["Tansy", "Do I get a badge?"], ["Norb", "I'm still waiting for MINE."]],
+	[["Tansy", "It clicks!"], ["Norb", "It clicks twice. Once is on. Twice is so they know you're not afraid of them."]],
+	[["Norb", "Every letter's the one before it. Except on Sundays."], ["Tansy", "What is it on Sundays?"], ["Norb", "On Sundays you just write it normally. Nobody expects that."]],
+	[["Norb", "\"EYES, BISCUIT STREET. FULL TIME.\" I've signed it. That makes it real."], ["Tansy", "Do I get a badge?"], ["Norb", "I'm still waiting for mine."]],
 ]
 ## What she's got for him, if he knocks again.
 const REPORTS := [
 	["\"Nothing. 9:15. Nothing. 9:16. Mailman. 9:17. Nothing, but you could tell there'd been a mailman.\"", "That's BEAUTIFUL work."],
-	["\"Man with a ladder. He goes one way, and he comes back the other way. He's never once gone UP it.\"", "I KNOW. I've got a whole folder on him."],
+	["\"Man with a ladder. He goes one way, and he comes back the other way. He's never once gone UP it.\"", "I know. I've got a whole folder on him."],
 	["\"Coat. That's you. Walked past. Looked at my window. Pretended to look at a bird.\"", "There WAS a bird."],
 	["\"The lady across the street waters her plants. They're plastic. She TALKS to them.\"", "...Leave that one out. That one's hers."],
 	["\"The same dog went by four times. It's one dog. It's got the one bent ear.\"", "Or it's four dogs, with ONE set of ears."],
-	["\"My brother says he can see the pond from here. You can't. I didn't tell him.\"", "You'll go FAR."],
+	["\"My brother says he can see the pond from here. You can't. I didn't tell him.\"", "You'll go far."],
 	["\"The cast comes off on Friday. I can go down and look at them all.\" I don't know. What if they're only hydrants?", "They're the BACKS of hydrants, from down here. You've got the good side."],
 ]
 
@@ -89,10 +89,10 @@ static func nearest(g: Game) -> int:
 
 static func note() -> Dictionary:
 	var g: Game = Game.me
-	if eye(): return {"hint": "There's a girl on Biscuit Street, at the window. Tell her. Don't tell her WHO.", "at": "hs_k_" + (home(g.place) if g.place.key == "pudding" else str(sub().get("home", HOMES[0])))}
+	if eye(): return {"hint": "There's a girl on Biscuit Street, at the window. Tell her. Don't tell her who.", "at": "hs_k_" + (home(g.place) if g.place.key == "pudding" else str(sub().get("home", HOMES[0])))}
 	var slow := G.seconds - float(sub().get("t", 0.0)) > (45.0 if Settings.level == 0 else 110.0)
 	if how_many() == ALL.size():
-		return {"hint": "That's six. They're all on my map (%s). They make something, and there's a bit MISSING. Go where it should be." % Controls.key("map") + (" It's got one EYE. The other one goes on Butter Street." if slow else "")}
+		return {"hint": "That's six. They're all on my map (%s). They make something, and there's a bit missing. Go where it should be." % Controls.key("map") + (" It's got one eye. The other one goes on Butter Street." if slow else "")}
 	var hint := "Painted hydrants: %d." % how_many()
 	if g.place.key != "pudding" or g.norb == null: return {"hint": hint + " There's more of them, around our place."}
 	var i := nearest(g)
@@ -133,33 +133,33 @@ static func use(s: Story, id: String) -> bool:
 	if not id.begins_with("sd_hy"): return false
 	var g := s.g
 	if id == "sd_hyeye":
-		if eye(): g.bark(["", "It's winking at the window. I'm not going to get in the WAY.", "That's a very fine figure of a hydrant.", "He's waving. I waved. It's only POLITE."][eye()])
+		if eye(): g.bark(["", "It's winking at the window. I'm not going to get in the way.", "That's a very fine figure of a hydrant.", "He's waving. I waved. It's only polite."][eye()])
 		elif Sides.on(SIDE.id) and how_many() == ALL.size(): await _wait(s)
-		else: g.bark(Fresh.of(["It's a hydrant. It's red. It's not trying to be ANYTHING.", "This one's plain. That's either nothing, or it's NEXT."]))
+		else: g.bark(Fresh.of(["It's a hydrant. It's red. It's not trying to be anything.", "This one's plain. That's either nothing, or it's next."]))
 		return true
 	var i := int(id.trim_prefix("sd_hy"))
 	if i == hand():
 		g.bark("It's still got my hand on it. She left it on. It's the most FAMOUS I've ever been." if eye() else Fresh.of(["I'm standing in front of it. Casually. Until everybody's gone.", "It's still my hand. I was hoping it'd be somebody ELSE'S by now."]))
 		return true
 	if Sides.at(SIDE.id) == Sides.DONE or found(i):
-		g.bark(Fresh.of(["I've got this one down already.", "It hasn't moved. I'd KNOW.", "Whoever did this did the BACK as well. Nobody does the back."]))
+		g.bark(Fresh.of(["I've got this one down already.", "It hasn't moved. I'd know.", "Whoever did this did the BACK as well. Nobody does the back."]))
 		return true
 	if not sub().has("f"): sub()["f"] = {}
 	sub().f[str(i)] = 1
 	sub()["t"] = G.seconds
 	if not Sides.on(SIDE.id):
-		await g.talk([["Norb", ALL[i][4]], ["Norb", "It's still WET. There's paint on the road, going off that way."], ["Norb", "One's a prank. TWO'S an organization. I'm putting them on the MAP."]])
+		await g.talk([["Norb", ALL[i][4]], ["Norb", "It's still wet. There's paint on the road, going off that way."], ["Norb", "One's a prank. TWO'S an organization. I'm putting them on the map."]])
 		Sides.begin(g, SIDE.id)
 	elif how_many() == ALL.size():
-		await g.talk([["Norb", ALL[i][4]], ["Norb", "That's SIX. And there's no more paint on the road."], ["Norb", "Hold on. They're not just anywhere. They're... I need to look at my MAP."]])
+		await g.talk([["Norb", ALL[i][4]], ["Norb", "That's six. And there's no more paint on the road."], ["Norb", "Hold on. They're not just anywhere. They're... I need to look at my map."]])
 		Sides.found(g, SIDE.id, "Six of them. They make something, on the map.")
 		if Sides.frame().z > 0.0: await g.play(Atlas.new())
 	elif how_many() == 4 and not sub().has("hand"): # he leans on it, to think
 		sub()["hand"] = i + 1
 		Sound.play("squeak")
 		_hand(g.place)
-		await g.talk([["Norb", ALL[i][4]], ["Norb", "That's four. I'm leaning on this one, to think."], ["Norb", "...It's WET."], ["Norb", "That's my HAND. That's all five of them, clear as a bell. I've been careful about those since 2009."],
-			["Norb", "I can't wipe it off. That's TAMPERING. I can't leave it. That's a CONFESSION."], ["Norb", "I'll have to solve it before anybody LOOKS."]])
+		await g.talk([["Norb", ALL[i][4]], ["Norb", "That's four. I'm leaning on this one, to think."], ["Norb", "...It's wet."], ["Norb", "That's my hand. That's all five of them, clear as a bell. I've been careful about those since 2009."],
+			["Norb", "I can't wipe it off. That's tampering. I can't leave it. That's a confession."], ["Norb", "I'll have to solve it before anybody looks."]])
 		Sides.found(g, SIDE.id, "Four on the map. One of them's got my hand on it.")
 	else:
 		g.bark(ALL[i][4])
@@ -180,7 +180,7 @@ static func _wait(s: Story) -> void:
 	var g := s.g
 	g.lock()
 	var dark := g._light_to > 20.5 or g._light_to < 5.0
-	await g.talk([["Norb", "Six dots and they make a FACE. It's got a mouth, and it's got one eye."], ["Norb", "And the other eye goes right HERE."]])
+	await g.talk([["Norb", "Six dots and they make a face. It's got a mouth, and it's got one eye."], ["Norb", "And the other eye goes right here."]])
 	if not dark:
 		g.lock()
 		var i := await g.ask(["Wait behind the hedge till it's dark", "Not yet"])
@@ -201,11 +201,11 @@ static func _wait(s: Story) -> void:
 	g.cam(at + Vector3(0, 0.5, 0), 7.0)
 	g.ui.fade(0.0, 0.8)
 	await g.wait(0.9)
-	await g.talk([["Norb", "(Somebody's coming. They've got a LADDER.)"], ["Gladys", "Hold this, rookie. Not like that. Like you mean it."], ["Norb", "...You knew I was there?"], ["Gladys", "I'm ninety-one, I'm not deaf. You were humming."],
-		["Norb", "It's YOU. You're the one who's painting the hydrants."], ["Gladys", "They're my hydrants."], ["Norb", "They make a face. On the map. It's a signal. Who's it for?"],
+	await g.talk([["Norb", "(Somebody's coming. They've got a ladder.)"], ["Gladys", "Hold this, rookie. Not like that. Like you mean it."], ["Norb", "...You knew I was there?"], ["Gladys", "I'm ninety-one, I'm not deaf. You were humming."],
+		["Norb", "It's you. You're the one who's painting the hydrants."], ["Gladys", "They're my hydrants."], ["Norb", "They make a face. On the map. It's a signal. Who's it for?"],
 		["Gladys", "Tansy, over on Biscuit Street. She's ten. She came off a trampoline. That's eight weeks in bed, and the bed's by the window."],
 		["Gladys", "I went up there to see how we'd get her out, if there was ever a fire. So I sat on the end of the bed, and I said, what can you see from here?"], ["Gladys", "And she said, \"Hydrants.\""], ["Norb", "..."], ["Gladys", "Well. That's MY department."],
-		["Norb", "You did six of these. In the dark. Up a LADDER."], ["Gladys", "They're two feet tall, rookie. The ladder's to sit on."]] + ([] if hand() < 0 else [["Gladys", "And you'll be the one who patted my %s." % ["duck", "bee", "astronaut", "cat", "penguin", "Sheriff"][hand()]], ["Norb", "I was LEANING. It was an ACCIDENT."], ["Gladys", "I've left it on. It looks like somebody's fond of it."]]) + [
+		["Norb", "You did six of these. In the dark. Up a ladder."], ["Gladys", "They're two feet tall, rookie. The ladder's to sit on."]] + ([] if hand() < 0 else [["Gladys", "And you'll be the one who patted my %s." % ["duck", "bee", "astronaut", "cat", "penguin", "Sheriff"][hand()]], ["Norb", "I was leaning. It was an accident."], ["Gladys", "I've left it on. It looks like somebody's fond of it."]]) + [
 		["Gladys", "There's one eye to go, and my hand's stiff. You'd better do it."], ["Norb", "I don't... I'm more of a CHARTS person."], ["Gladys", "She's not going to mark it."]])
 	g.lock()
 	var pick := await g.ask(EYES)
@@ -246,14 +246,14 @@ static func door(s: Story, lot: String) -> bool:
 		return true
 	g.lock()
 	await g.talk([["Tansy", "Up here! At the window! You're COAT!"], ["Norb", "I'm what?"], ["Tansy", "In my log! \"Coat. 2:14. Stood by the duck for a long time. Took his hat off to it.\""], ["Tansy", "\"Coat. 2:31. Went the wrong way. Came back. Pretended he MEANT to.\""]] + ([] if hand() < 0 else [["Tansy", "\"Coat. 2:40. Hid one hand in his pocket. Waved with the other one. Nobody was there.\""]]) + [
-		["Norb", "...You keep a log?"], ["Tansy", "I've got eight weeks! I've done five! I've got every car on this street!"], ["Norb", "What do you put when nothing happens?"], ["Tansy", "\"Nothing.\" And the time."], ["Norb", "That's the most important KIND."],
-		SEEN[eye() - 1], ["Tansy", "It's got both its EYES now! It's a FACE! Who did it?"], ["Norb", "The Department."], ["Tansy", "...Wow."],
+		["Norb", "...You keep a log?"], ["Tansy", "I've got eight weeks! I've done five! I've got every car on this street!"], ["Norb", "What do you put when nothing happens?"], ["Tansy", "\"Nothing.\" And the time."], ["Norb", "That's the most important kind."],
+		SEEN[eye() - 1], ["Tansy", "It's got both its eyes now! It's a FACE! Who did it?"], ["Norb", "The Department."], ["Tansy", "...Wow."],
 		["Tansy", "Mom says it isn't good for me. Looking out of a window all day, writing things down."], ["Norb", "My mom says that."], ["Tansy", "How old are YOU?"], ["Norb", "That's classified."], ["Norb", "Look. You ought to have this."]])
 	g.lock()
 	var i := await g.ask(GIVE)
 	g.hush()
 	g.loose()
-	await g.talk(GAVE[i] + [["Tansy", "I'll keep watch on this side. You do yours."], ["Norb", "I've been doing it on my OWN."], ["Tansy", "I know. I've got it in the log."]])
+	await g.talk(GAVE[i] + [["Tansy", "I'll keep watch on this side. You do yours."], ["Norb", "I've been doing it on my own."], ["Tansy", "I know. I've got it in the log."]])
 	g.loose()
 	Purse.earn(g, 12, "In the duck's beak, in an envelope. \"FOR PAINT. FROM THE DEPT.\"")
 	Sides.finish(g, SIDE.id)

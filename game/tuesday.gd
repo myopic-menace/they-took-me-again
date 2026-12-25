@@ -10,10 +10,10 @@ const AT := [15.0, 29.0, 44.6, 58.6, 70.0, 82.4] # each a little after the last
 const DOES := [["Paperboy", "Paper, mister!"], ["Mrs. Hendershot", "Lovely day for it, Norbert!"], ["Regular Steve", "HELLO, NORBERT. THIS IS A TUESDAY."], ["Some Kid", "My BALLOON!"], ["Brad", "OW! My FACE!"], ["Sheriff Buckley", "SURPR... Morning, Norbert."]]
 ## What he makes of it, day by day.
 const HIM := [
-	[["Norb", "My HAT! ...It's the news. The news HIT me."], ["Norb", "Lovely day for what, Ida?"], ["Norb", "...Thank you, Steve."], ["Norb", "That balloon said \"HAPPY\". And then it went. That's a METAPHOR."], ["Norb", "Ha! ...I mean. Is the ladder okay?"], ["Norb", "He was going to say something ELSE. Nobody says \"SURPR\"."]],
-	[["Norb", "AGAIN? Same paper. Same HAT."], ["Norb", "She said that YESTERDAY."], ["Norb", "He said that yesterday. ...To be fair, he says it on Fridays."], ["Norb", "The same balloon. The SAME balloon."], ["Norb", "The same ladder. The same BRAD. The same sound it MAKES."], ["Norb", "Wait. Wait, wait, wait, wait."]],
-	[["Norb", "I ducked! I knew it was com... ow. There's a SECOND one."], ["Norb", "It's ALWAYS a lovely day for it, Ida!"], ["Norb", "It IS, Steve. It's NEVER anything else."], ["Norb", "And... pop. There it goes."], ["Norb", "That's the one part that never gets OLD."], ["Norb", "Nearly, Sheriff. One of these days you'll finish it."]],
-	[["Norb", "...Every time. Right in the BRIM."], ["Norb", "And that's Ida. On the DOT."], ["Norb", "Thanks, Steve. I'd lost track."], ["Norb", "Pop."], ["Norb", "Bonk."], ["Norb", "\"SURPR.\" Every day, Sheriff. Every single DAY."]]]
+	[["Norb", "My HAT! ...It's the news. The news hit me."], ["Norb", "Lovely day for what, Ida?"], ["Norb", "...Thank you, Steve."], ["Norb", "That balloon said \"HAPPY\". And then it went. That's a metaphor."], ["Norb", "Ha! ...I mean. Is the ladder okay?"], ["Norb", "He was going to say something else. Nobody says \"SURPR\"."]],
+	[["Norb", "AGAIN? Same paper. Same hat."], ["Norb", "She said that yesterday."], ["Norb", "He said that yesterday. ...To be fair, he says it on Fridays."], ["Norb", "The same balloon. The SAME balloon."], ["Norb", "The same ladder. The same Brad. The same sound it makes."], ["Norb", "Wait. Wait, wait, wait, wait."]],
+	[["Norb", "I ducked! I knew it was com... ow. There's a SECOND one."], ["Norb", "It's ALWAYS a lovely day for it, Ida!"], ["Norb", "It IS, Steve. It's never anything else."], ["Norb", "And... pop. There it goes."], ["Norb", "That's the one part that never gets old."], ["Norb", "Nearly, Sheriff. One of these days you'll finish it."]],
+	[["Norb", "...Every time. Right in the brim."], ["Norb", "And that's Ida. On the dot."], ["Norb", "Thanks, Steve. I'd lost track."], ["Norb", "Pop."], ["Norb", "Bonk."], ["Norb", "\"SURPR.\" Every day, Sheriff. Every single day."]]]
 const FILMS := [["Catch the paper", "Paperboy", "lo_g_paper"], ["Save the balloon", "Some Kid", "lo_g_kid"], ["Turn the ladder around", "Man With A Ladder", "lo_g_brad"], ["Be nice to Mom", "Mom", "lo_g_mom"]]
 
 var s: Story
@@ -193,7 +193,7 @@ func _tray() -> void:
 
 ## A chalk cross, with a name by it.
 func _cross(who: String) -> void:
-	g.bark(Fresh.of(["An X. In chalk. With \"%s\" written on it. The universe marks its SPOTS." % who.split(" ")[-1].to_upper(), "It's chalk. Time leaves RESIDUE."]) if _day() > 1 else "Somebody's drawn an X on the ground. Kids. Or PIRATES.")
+	g.bark(Fresh.of(["An X. In chalk. With \"%s\" written on it. The universe marks its spots." % who.split(" ")[-1].to_upper(), "It's chalk. Time leaves RESIDUE."]) if _day() > 1 else "Somebody's drawn an X on the ground. Kids. Or PIRATES.")
 
 
 func _step(q: Dictionary) -> Dictionary:
@@ -205,7 +205,7 @@ func _step(q: Dictionary) -> Dictionary:
 
 
 func _wild() -> Array:
-	return [["lo_w_eat", "Eat every tender on the cart", "There's a sign. It says one each. Signs are for people with a WEDNESDAY.", "lo_cart"], ["lo_w_brad", "Tell Brad what you really think", "I've got it written down. It's laminated.", "@Brad"], ["lo_w_car", "Drive the Sheriff's car", "It's by the station. He leaves the keys in it.", "copcar"], ["lo_w_tache", "Improve the founder", "The statue, in the square. I've brought a marker.", "statue"]]
+	return [["lo_w_eat", "Eat every tender on the cart", "There's a sign. It says one each. Signs are for people with a Wednesday.", "lo_cart"], ["lo_w_brad", "Tell Brad what you really think", "I've got it written down. It's laminated.", "@Brad"], ["lo_w_car", "Drive the Sheriff's car", "It's by the station. He leaves the keys in it.", "copcar"], ["lo_w_tache", "Improve the founder", "The statue, in the square. I've brought a marker.", "statue"]]
 
 
 func _next(list: Array) -> String:
@@ -226,48 +226,48 @@ func steps() -> Array:
 	for q: Array in FILMS: nice.append([q[2], q[0], "It's what they do in the movies.", "@" + q[1]])
 	return [
 	_step({"id": "lo_one", "title": ["TUESDAY", "9 AM. Free Tenders."], "goal": "Get your free tender", "sub": "Wanda's cart, in the town square. East along Maple Street. Tuesdays only.", "at": "lo_cart", "need": ["lo_ate1"],
-		"run": func() -> void: await _morning([["Norb", "I KNOW it's Tuesday, Mother! It's TENDER Tuesday!"]]),
+		"run": func() -> void: await _morning([["Norb", "I KNOW it's Tuesday, Mother! It's tender Tuesday!"]]),
 		"on": {"lo_cart": func() -> void:
-				await talk([[_tray], ["Norb", "Is that one still good?"], ["Wanda", "It's been on the floor, hon."], ["Norb", "That wasn't the QUESTION."], ["Wanda", "Here's a clean one. One each. Tuesdays only."], [null, "munch"], ["Norb", "...Mmf. That's it. That's the best morning of my LIFE."], ["Norb", "I wish every day was TUESDAY."]])
+				await talk([[_tray], ["Norb", "Is that one still good?"], ["Wanda", "It's been on the floor, hon."], ["Norb", "That wasn't the question."], ["Wanda", "Here's a clean one. One each. Tuesdays only."], [null, "munch"], ["Norb", "...Mmf. That's it. That's the best morning of my life."], ["Norb", "I wish every day was Tuesday."]])
 				await g.ui.fade(1.0, 0.8)
 				s.done("lo_ate1")}}),
 
-	_step({"id": "lo_two", "title": ["TUESDAY", "9 AM. Free Tenders."], "goal": "Get your... free tender?", "sub": "Wanda's cart. In the square. Wasn't that YESTERDAY?", "at": "lo_cart", "need": ["lo_ate2"],
+	_step({"id": "lo_two", "title": ["TUESDAY", "9 AM. Free Tenders."], "goal": "Get your... free tender?", "sub": "Wanda's cart. In the square. Wasn't that yesterday?", "at": "lo_cart", "need": ["lo_ate2"],
 		"run": func() -> void: await _morning([["Norb", "...No, it isn't."], ["Mom", "It IS, hon! Free tenders!"], ["Norb", "...FREE tenders?"]]),
 		"on": {"lo_cart": func() -> void:
-				await talk([[_tray], ["Norb", "Wanda. What day is it?"], ["Wanda", "It's Tuesday, hon."], ["Norb", "It was Tuesday YESTERDAY."], ["Wanda", "Well. It's Tuesday today."], ["Norb", "The paper. The balloon. The ladder. The TRAY. It's the same. It's ALL the same. Do you know what this MEANS?"], ["Wanda", "...No?"],
-					["Norb", "It's a TIME LOOP. I've seen fourteen films about this. I'm the only one who REMEMBERS."], ["Wanda", "Oh. ...Oh, good."], ["Norb", "I'm trapped. In one morning. FOREVER. With no way out, and nobody to..."], ["Norb", "...Is the tender free again?"], ["Wanda", "It's Tuesday, hon."], [null, "munch"], ["Norb", "There's no TOMORROW, Wanda. You know what that means? There's no CONSEQUENCES."]])
+				await talk([[_tray], ["Norb", "Wanda. What day is it?"], ["Wanda", "It's Tuesday, hon."], ["Norb", "It was Tuesday yesterday."], ["Wanda", "Well. It's Tuesday today."], ["Norb", "The paper. The balloon. The ladder. The tray. It's the same. It's ALL the same. Do you know what this means?"], ["Wanda", "...No?"],
+					["Norb", "It's a TIME LOOP. I've seen fourteen films about this. I'm the only one who remembers."], ["Wanda", "Oh. ...Oh, good."], ["Norb", "I'm trapped. In one morning. FOREVER. With no way out, and nobody to..."], ["Norb", "...Is the tender free again?"], ["Wanda", "It's Tuesday, hon."], [null, "munch"], ["Norb", "There's no TOMORROW, Wanda. You know what that means? There's no consequences."]])
 				await g.ui.fade(1.0, 0.8)
 				s.done("lo_ate2")}}),
 
 	_step({"id": "lo_three", "title": ["TUESDAY", "No Consequences."], "goal": "Live like there's no Wednesday", "sub": "", "at": func() -> String: return _next(_wild()), "need": ["lo_w_eat", "lo_w_brad", "lo_w_car", "lo_w_tache"], "goals": _wild(),
-		"run": func() -> void: await _morning([["Norb", "YES! It IS!"], ["Mom", "...You're up. You're DRESSED."], ["Norb", "I can do anything I LIKE, Mother! None of it COUNTS!"]], Vector3(72.0, 0, 37.0)),
+		"run": func() -> void: await _morning([["Norb", "YES! It IS!"], ["Mom", "...You're up. You're dressed."], ["Norb", "I can do anything I like, Mother! None of it COUNTS!"]], Vector3(72.0, 0, 37.0)),
 		"on": {
 			"lo_cart": func() -> void:
 				if G.did("lo_w_eat"):
-					g.bark("There's nothing left. There's only batter, and REGRET. And not even regret.")
+					g.bark("There's nothing left. There's only batter, and regret. And not even regret.")
 					return
-				await talk([[_tray], ["Norb", "I'll have the tender, Wanda."], ["Wanda", "There you go, hon. One each."], ["Norb", "And that one. And that one. And those."], ["Wanda", "Norbert, it's one EACH."], [null, "munch"], ["Norb", "It doesn't MATTER. They'll all be back in the morning!"], [null, "munch"], ["Wanda", "That's thirty six."], [null, "munch"], ["Norb", "What are you writing down?"], ["Wanda", "Nothing, hon."]])
+				await talk([[_tray], ["Norb", "I'll have the tender, Wanda."], ["Wanda", "There you go, hon. One each."], ["Norb", "And that one. And that one. And those."], ["Wanda", "Norbert, it's one each."], [null, "munch"], ["Norb", "It doesn't matter. They'll all be back in the morning!"], [null, "munch"], ["Wanda", "That's thirty six."], [null, "munch"], ["Norb", "What are you writing down?"], ["Wanda", "Nothing, hon."]])
 				_tick_off("lo_w_eat", ""),
 			"@Brad": func() -> void:
 				if G.did("lo_w_brad"):
 					g.bark("I've said what I came to say. It had BULLET points.")
 					return
-				await talk([["Norb", "Brad. I'm going to tell you what I really THINK. And tomorrow you won't remember a word of it."], ["Brad", "...Okay?"], ["Norb", "Your podcast has four listeners. And three of them are ME."], ["Brad", "..."], ["Brad", "You listen to it?"], ["Norb", "That's not the POINT, Brad!"], ["Brad", "Three TIMES?"], ["Norb", "I'm being CRUEL to you!"], ["Brad", "I've got to go and look at something. Over there. ...It's on my face."]])
+				await talk([["Norb", "Brad. I'm going to tell you what I really think. And tomorrow you won't remember a word of it."], ["Brad", "...Okay?"], ["Norb", "Your podcast has four listeners. And three of them are me."], ["Brad", "..."], ["Brad", "You listen to it?"], ["Norb", "That's not the POINT, Brad!"], ["Brad", "Three times?"], ["Norb", "I'm being CRUEL to you!"], ["Brad", "I've got to go and look at something. Over there. ...It's on my face."]])
 				_tick_off("lo_w_brad", ""),
 			"copcar": _drive,
 			"statue": func() -> void:
 				if G.did("lo_w_tache"):
-					g.bark("He's never looked BETTER.")
+					g.bark("He's never looked better.")
 					return
 				await talk([["Norb", "Ezekiel Pudding. Our founder. A hundred and sixty years, and nobody's ever had the nerve."], [func() -> void:
 						Sound.play("squeak")
 						_thing("lo_tache", "lo_tache", 96.5, 29.5)
-						await g.wait(0.6)], ["Norb", "A MUSTACHE. In permanent marker. Permanent until MORNING."]])
+						await g.wait(0.6)], ["Norb", "A MUSTACHE. In permanent marker. Permanent until morning."]])
 				_tick_off("lo_w_tache", ""),
-			"@Wanda": func() -> void: await s._use("lo_cart") if not G.did("lo_w_eat") else g.bark("She's gone quiet. She's adding something UP.")},
+			"@Wanda": func() -> void: await s._use("lo_cart") if not G.did("lo_w_eat") else g.bark("She's gone quiet. She's adding something up.")},
 		"after": func() -> void:
-			await g.talk([["Norb", "That's the best Tuesday yet. And nobody'll ever know. That's the only sad PART."]])
+			await g.talk([["Norb", "That's the best Tuesday yet. And nobody'll ever know. That's the only sad part."]])
 			await g.ui.fade(1.0, 0.8)}),
 
 	_step({"id": "lo_four", "title": ["TUESDAY", "Somebody Has To Believe Me."], "goal": "Prove it to Kiran", "sub": "He's by the stop sign on Maple Street. He's seen all the same films.", "at": "@Kiran", "need": ["lo_proved"],
@@ -278,7 +278,7 @@ func steps() -> Array:
 				await talk([["Norb", "Kiran. Listen to me. I'm stuck in a time loop. This is my fourth Tuesday."], ["Kiran", "...Whoa."], ["Norb", "I can PROVE it. Turn around. Look at the street. I'll tell you everything that's going to happen, before it happens."], ["Kiran", "Dude, you really don't have to..."], ["Norb", "WATCH."]])
 				var k := await g.play(Called.new())
 				await talk([["Kiran", "That's... yeah. You got all of that."] if k > 0.6 else ["Kiran", "You, uh. You got some of that."], ["Norb", "What are the odds, Kiran?"], ["Kiran", "Really, really good, actually."], ["Norb", "What's that piece of paper?"], ["Kiran", "My lines. LINES. Of... code. It's lines of code."], ["Norb", "How do I get out? What do they do in the movies?"],
-					["Kiran", "I mean. Usually the guy has to have, like. One perfect day. He's got to be nice to everybody."], ["Norb", "To EVERYBODY? ...Even Brad?"], ["Kiran", "Especially Brad, man. He's been in the bathroom since yesterday."], ["Norb", "There IS no yesterday, Kiran."], ["Kiran", "Right. Yeah. Totally."]])
+					["Kiran", "I mean. Usually the guy has to have, like. One perfect day. He's got to be nice to everybody."], ["Norb", "To everybody? ...Even Brad?"], ["Kiran", "Especially Brad, man. He's been in the bathroom since yesterday."], ["Norb", "There IS no yesterday, Kiran."], ["Kiran", "Right. Yeah. Totally."]])
 				await g.ui.fade(1.0, 0.8)
 				s.done("lo_proved")}}),
 
@@ -287,7 +287,7 @@ func steps() -> Array:
 		"on": {
 			"@Paperboy": func() -> void:
 				if G.did("lo_g_paper"):
-					g.bark("He's counting his dollar. He's got to ONE.")
+					g.bark("He's counting his dollar. He's got to one.")
 					return
 				await talk([["Paperboy", "Paper, mist..."], [null, "pop"], ["Norb", "Got it. Nice arm. Here's a dollar."], ["Paperboy", "...That's not in the..."], ["Norb", "In the what?"], ["Paperboy", "In the budget. I don't have a budget for that. Thanks, mister."]])
 				s.done("lo_g_paper"),
@@ -295,32 +295,32 @@ func steps() -> Array:
 				if G.did("lo_g_kid"):
 					g.bark("Still up. Still says \"HAPPY\". It's a good WORD, when you get to read all of it.")
 					return
-				await talk([["Norb", "Kid. Hold still. It goes around your wrist. Twice. That's a radio operator's knot."], ["Some Kid", "What if it pops?"], ["Norb", "Everything pops. But not YET."], ["Some Kid", "..."], ["Some Kid", "Nobody ever saved it before."]])
+				await talk([["Norb", "Kid. Hold still. It goes around your wrist. Twice. That's a radio operator's knot."], ["Some Kid", "What if it pops?"], ["Norb", "Everything pops. But not yet."], ["Some Kid", "..."], ["Some Kid", "Nobody ever saved it before."]])
 				seen[3] = true
 				s.done("lo_g_kid"),
 			"@Man With A Ladder": func() -> void:
 				if G.did("lo_g_brad"):
-					g.bark("He's gone the other way. He's seeing the whole street for the first TIME.")
+					g.bark("He's gone the other way. He's seeing the whole street for the first time.")
 					return
 				await talk([["Norb", "Stop. Don't turn around. Turn the OTHER way."], ["Man With A Ladder", "That way? I've never been that way."], [func() -> void:
 						var m: Person = g.place.folk["Man With A Ladder"]
 						await g.walk(m, Vector3(68.4, 0, 37.0), 1.6)
-						g.face(g.norb, g.place.folk["Brad"])], ["Brad", "What just happened?"], ["Norb", "Nothing, Brad. Nothing happened to you. You're WELCOME."], ["Brad", "Did you mean it? What you... never mind."], ["Norb", "Episode nine. The one about the fish."], ["Brad", "...Yeah?"], ["Norb", "It was FINE, Brad."], ["Brad", "...It was FINE?"], ["Norb", "Don't push it."]])
+						g.face(g.norb, g.place.folk["Brad"])], ["Brad", "What just happened?"], ["Norb", "Nothing, Brad. Nothing happened to you. You're welcome."], ["Brad", "Did you mean it? What you... never mind."], ["Norb", "Episode nine. The one about the fish."], ["Brad", "...Yeah?"], ["Norb", "It was FINE, Brad."], ["Brad", "...It was fine?"], ["Norb", "Don't push it."]])
 				s.done("lo_g_brad"),
 			"@Mom": func() -> void:
 				if G.did("lo_g_mom"):
 					await talk([["Mom", "I'm keeping the cup."], ["Norb", "It's OUR cup, Mother."]])
 					return
-				await talk([["Mom", "Off you go, hon. You'll miss the..."], ["Norb", "Mother. I made you a coffee."], ["Mom", "You MADE it?"], ["Norb", "It's mostly water. I didn't know where the coffee was."], ["Mom", "...It's lovely, hon."], ["Norb", "You've woken me up every day for thirty four years. And you've never once been LATE."], ["Mom", "Well. Somebody's got to."], ["Norb", "I love you, Mother. Don't put that on the FRIDGE."], ["Mom", "It's going on the fridge."]])
+				await talk([["Mom", "Off you go, hon. You'll miss the..."], ["Norb", "Mother. I made you a coffee."], ["Mom", "You MADE it?"], ["Norb", "It's mostly water. I didn't know where the coffee was."], ["Mom", "...It's lovely, hon."], ["Norb", "You've woken me up every day for thirty four years. And you've never once been late."], ["Mom", "Well. Somebody's got to."], ["Norb", "I love you, Mother. Don't put that on the fridge."], ["Mom", "It's going on the fridge."]])
 				s.done("lo_g_mom"),
 			"lo_cart": func() -> void:
 				for q: Array in FILMS:
 					if not G.did(q[2]):
-						g.bark("Not yet. The tray's LAST. It's got to be the big finish.")
+						g.bark("Not yet. The tray's last. It's got to be the big finish.")
 						return
 				await talk([["Wanda", "Oh! Look who it is! What a..."], ["Norb", "I've GOT it!"]])
 				var k := await g.play(Catch.new())
-				await talk([["Wanda", "..."], ["Wanda", "You caught the tray."] if k > 0.6 else ["Wanda", "You caught... some of the tray."], ["Norb", "I know where it GOES, Wanda. I know where all of it goes."], ["Wanda", "I've dropped that tray forty times, hon. Today I let go of it, and it STAYED. You have them. Have all of them."], ["Norb", "No. ONE each. It's TUESDAY."], [null, "munch"], ["Norb", "...And tomorrow's going to be WEDNESDAY."]])
+				await talk([["Wanda", "..."], ["Wanda", "You caught the tray."] if k > 0.6 else ["Wanda", "You caught... some of the tray."], ["Norb", "I know where it GOES, Wanda. I know where all of it goes."], ["Wanda", "I've dropped that tray forty times, hon. Today I let go of it, and it stayed. You have them. Have all of them."], ["Norb", "No. ONE each. It's Tuesday."], [null, "munch"], ["Norb", "...And tomorrow's going to be Wednesday."]])
 				s.done("lo_tray")},
 		"after": func() -> void: await g.ui.fade(1.0, 1.0)}),
 
@@ -329,7 +329,7 @@ func steps() -> Array:
 		"run": func() -> void:
 			g.lock()
 			await say("Norb", "...")
-			await say("Norb", "Mother? MOTHER! What DAY is it?")
+			await say("Norb", "Mother? MOTHER! What day is it?")
 			await say("Mom", "It's Sunday, hon.")
 			if not g.robot: await g.ui.title("SUNDAY", "SUNDAY!", 1.8)
 			g.hush()
@@ -338,16 +338,16 @@ func steps() -> Array:
 			g.norb.pose = "cheer"
 			await say("Norb", "SUNDAY! It WORKED! I'm OUT! Hello, street! Hello, bush! Hello, gnomes, you horrible little SPIES!")
 			g.norb.pose = "stand"
-			await say("Norb", "Wait till I tell Wanda. She won't remember a THING.")
+			await say("Norb", "Wait till I tell Wanda. She won't remember a thing.")
 			g.hush()
 			g.loose(),
 		"on": {
 			"@Paperboy": func() -> void: await talk([["Norb", "You there! BOY! What day is it?"], ["Paperboy", "I'm fifty two."], ["Norb", "What a remarkable BOY!"]]),
 			"@Mrs. Hendershot": func() -> void: await talk([["Norb", "It's SUNDAY, Ida!"], ["Mrs. Hendershot", "I know, Norbert. My feet know. I've been standing here since Tuesday."]]),
 			"@Regular Steve": func() -> void: await talk([["Regular Steve", "HELLO, NORBERT. THIS IS A... I HAVE NOT GOT ANYTHING FOR SUNDAY."]]),
-			"copcar": func() -> void: g.bark("The Sheriff's car. In the pond. That's... that was TUESDAY. That shouldn't still BE there."),
+			"copcar": func() -> void: g.bark("The Sheriff's car. In the pond. That's... that was Tuesday. That shouldn't still BE there."),
 			"duckpond": func() -> void: g.bark("\"NO DUCKS.\" One cruiser."),
-			"statue": func() -> void: g.bark("The founder's got a mustache. That should've gone back. Why hasn't it gone BACK?"),
+			"statue": func() -> void: g.bark("The founder's got a mustache. That should've gone back. Why hasn't it gone back?"),
 			"@Ms. Quill": func() -> void: await _bill(),
 			"@Sheriff Buckley": func() -> void: await _bill(), "@Wanda": func() -> void: await _bill(), "@Brad": func() -> void: await _bill(), "lo_cart": func() -> void: await _bill()},
 		"after": func() -> void:
@@ -361,9 +361,9 @@ func steps() -> Array:
 
 func _drive() -> void:
 	if G.did("lo_w_car"):
-		g.bark("It's in the pond. It'll be back by the MORNING.")
+		g.bark("It's in the pond. It'll be back by the morning.")
 		return
-	await talk([["Norb", "The keys are in it. He leaves the KEYS in it. I've wanted to do this since I was SIX."], ["Norb", "Mirror. Seat. Hat. The siren's broken. I'll do the siren."]])
+	await talk([["Norb", "The keys are in it. He leaves the KEYS in it. I've wanted to do this since I was six."], ["Norb", "Mirror. Seat. Hat. The siren's broken. I'll do the siren."]])
 	g.lock()
 	Sound.play("beepbeep", -6.0)
 	var n: Node3D = g.place.things["copcar"]["node"]
@@ -381,7 +381,7 @@ func _drive() -> void:
 			n.position = from.lerp(to, k)
 			n.rotation.y = lerp_angle(n.rotation.y, turn, 0.2)
 			await g.get_tree().process_frame
-		if i == 1: _shout(["Norb", "WEEEEE-OOOO, WEEEEE-OOOO!"])
+		if i == 1: _shout(["Norb", "WEEEEE-oooo, WEEEEE-OOOO!"])
 		if i == 2: _shout(["Norb", "Which one's the brake?"])
 	Sound.play("splash")
 	g.stage.shake = 0.3
@@ -391,7 +391,7 @@ func _drive() -> void:
 	g.norb.show()
 	g.cam_back()
 	g.loose()
-	await talk([["Norb", "None of them. NONE of them were the brake."], ["Norb", "It's FINE. It'll be back in the morning. Everything's back in the MORNING."]])
+	await talk([["Norb", "None of them. NONE of them were the brake."], ["Norb", "It's fine. It'll be back in the morning. Everything's back in the morning."]])
 	_tick_off("lo_w_car", "")
 
 
@@ -420,14 +420,14 @@ func _bill() -> void:
 	await say("Wanda", "Thirty nine tenders.")
 	await say("Norb", "...What?")
 	await say("Wanda", "One Tuesday. One Tuesday. Thirty six Tuesday. One Tuesday. It's all here, hon. That's a hundred and eight dollars.")
-	await say("Norb", "But that's all GONE. That was the LOOP!")
+	await say("Norb", "But that's all gone. That was the LOOP!")
 	await say("Sheriff Buckley", "My car's in the pond, Norbert.")
 	await say("Norb", "How do you remember that?")
 	await say("Sheriff Buckley", "I was in it.")
 	await say("Sheriff Buckley", "I was resting my eyes in the back.")
 	await say("Norb", "...")
 	await say("Norb", "Hold on. You remember. You ALL remember. Then it wasn't a loop.")
-	await say("Norb", "Then you all did the SAME THING. Five days in a row. On PURPOSE. With a LADDER.")
+	await say("Norb", "Then you all did the SAME THING. Five days in a row. On purpose. With a ladder.")
 	g.face(g.place.folk["Wanda"], g.place.folk["Sheriff Buckley"])
 	g.face(g.place.folk["Sheriff Buckley"], g.place.folk["Ms. Quill"])
 	g.face(g.place.folk["Ms. Quill"], g.place.folk["Wanda"])

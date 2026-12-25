@@ -6,17 +6,17 @@ extends RefCounted
 ##
 ## Extras.box("mime"): shows, best (stars), got_<id> (guessed), last (the finale's done).
 
-const FACTS := ["A mime can talk. He's just WINNING.", ["@The Mime", "I'll do the talking. That's how this works. That's how it's ALWAYS worked."]]
+const FACTS := ["A mime can talk. He's just winning.", ["@The Mime", "I'll do the talking. That's how this works. That's how it's ALWAYS worked."]]
 const WHO := "The Mime, off duty"
 const BOX := "He's trapped in a box"
 ## which, what it is, what it isn't, and what he says when he's allowed to
 const ACTS := [
-	["fish", "Fishing, and it's a small one", ["Flying a kite", "Ringing a very big bell"], "I threw it BACK. Did you see? I always throw it back. He's got a family."],
+	["fish", "Fishing, and it's a small one", ["Flying a kite", "Ringing a very big bell"], "I threw it back. Did you see? I always throw it back. He's got a family."],
 	["drive", "Stuck in traffic", ["Playing the piano", "A captain, at the wheel"], "Forty minutes, for a cone! I got out and I SPOKE to the cone."],
-	["row", "Rowing a boat", ["Doing his sit ups", "Pulling up a carrot"], "And I'm facing backwards! You never see where you're going! It's the only sport that's like LIFE."],
+	["row", "Rowing a boat", ["Doing his sit ups", "Pulling up a carrot"], "And I'm facing backwards! You never see where you're going! It's the only sport that's like life."],
 	["sweep", "Sweeping up", ["Playing golf", "Stirring a big pot"], "My mother swept. She talked the whole time she swept. That's the BRUSH talking."],
 	["paint", "Painting a wall", ["Waving at a ship", "Petting a giraffe"], "It's magnolia. I wanted to do it in red, but you can't always tell with an audience."],
-	["weights", "Lifting something heavy, once", ["Putting a hat on a shelf", "Asking a cloud a question"], "I really did put my back out. For ART. Is there anything on my back? Is it still there?"],
+	["weights", "Lifting something heavy, once", ["Putting a hat on a shelf", "Asking a cloud a question"], "I really did put my back out. For art. Is there anything on my back? Is it still there?"],
 	["teeth", "Brushing his teeth", ["Playing the harmonica", "Eating a kebab"], "Two whole minutes, and you can't TALK! It's the worst two minutes of my day!"],
 	["bee", "There's a bee", ["He's lost a contact lens", "He's conducting a band"], "It was a REAL bee. I hadn't started yet. I was going to do a teapot."],
 	["ladder", "Going up a ladder", ["Climbing out of a well", "Swimming, but upward"], "I learned that one off the man over there. He's very good. He's only got the one direction."],
@@ -26,16 +26,16 @@ const ACTS := [
 	["window", "Cleaning a window", [BOX, "Stopping the traffic"], "Everybody says box! I put a little squeak in for you. Could you hear my squeak?"],
 	["umbrella", "An umbrella, in a wind", ["Hailing a cab", "Holding on to a balloon"], "I lost it. It went over the Gulp 'n' Go. It was my good one."],
 	["dog", "Walking a big dog", ["Water skiing", "Opening a stuck door"], "His name's Philippe. He isn't there. He's never once been there, and I still miss him on weekends."],
-	["jar", "A jar that won't open", ["Wringing out a sock", "Giving a snake a hug"], "And then somebody ELSE does it, first go, and they say \"you must've loosened it\". I DID loosen it!"],
+	["jar", "A jar that won't open", ["Wringing out a sock", "Giving a snake a hug"], "And then somebody ELSE does it, first go, and they say \"you must've loosened it\". I did loosen it!"],
 	["bowl", "Bowling, badly", ["Letting a cat out", "Feeding a duck"], "Straight in the gutter! We're right above it, you know. I can hear them being better than me."],
 	["baby", "Getting a baby to sleep", ["Carrying the shopping", "Polishing a trophy"], "Shh. SHH! ...Sorry. I got carried away. Don't wake him. He's got my eyes."],
-	["selfie", "Taking a picture of himself", ["Changing a light bulb", "Asking to leave the room"], "Did you get who it was? It's BRAD. I did it for Brad. He took a picture of it."],
+	["selfie", "Taking a picture of himself", ["Changing a light bulb", "Asking to leave the room"], "Did you get who it was? It's Brad. I did it for Brad. He took a picture of it."],
 	["push", "Pushing a car", ["Leaning on a wall", BOX], "It was the handbrake. It's always the handbrake. I got to the bottom of the hill before I looked."],
-	["swim", "Swimming", ["Looking for his glasses", "Fighting off a goose"], "I'm wet THROUGH. In here. In my head. Have you got a towel? You don't have to have a towel. Just do the towel."],
-	["rope", "A tightrope", ["He's a plane", "Measuring a sofa"], "I did that one on the plank. For REAL. I told the plank everything. The plank took it very well."],
+	["swim", "Swimming", ["Looking for his glasses", "Fighting off a goose"], "I'm wet through. In here. In my head. Have you got a towel? You don't have to have a towel. Just do the towel."],
+	["rope", "A tightrope", ["He's a plane", "Measuring a sofa"], "I did that one on the plank. For real. I told the plank everything. The plank took it very well."],
 	["juggle", "Juggling", ["Weighing two melons", "A hot potato"], "Three! THREE of them! I can only do two with real ones."],
 	["box", BOX, ["Cleaning a window", "Feeling for a light switch"], "It IS the box! It was finally the box! Oh, I've waited so long for somebody to be right!"]]
-const HATS := [["wm_nohat", "The Invisible Trilby", "It's there. I can feel the brim. It's felt. I can feel the FELT.", "won"]]
+const HATS := [["wm_nohat", "The Invisible Trilby", "It's there. I can feel the brim. It's felt. I can feel the felt.", "won"]]
 const MEDALS := {"wm_all": ["A Good Audience", "He sat through all of it. And he KNEW what it was.", "Guess everything the Mime can do, up on the roof."]}
 
 
@@ -77,7 +77,7 @@ static func bill() -> Array:
 static func offer(s: Story) -> bool:
 	var g := s.g
 	if at("shows") == 0:
-		await Workshop.say(s, [[WHO, "You're BACK! Sit there. No, there. I've got new ones. I've got twenty four. I've had nobody to try them on, except the kettle, and it's had enough."], ["Norb", "Twenty FOUR?"], [WHO, "Six at a time. I do it, you say what it is. If you're quick, I know it's good. If you say \"box\", I'll cry, but only on the inside. That's where I keep it."]])
+		await Workshop.say(s, [[WHO, "You're BACK! Sit there. No, there. I've got new ones. I've got twenty four. I've had nobody to try them on, except the kettle, and it's had enough."], ["Norb", "Twenty four?"], [WHO, "Six at a time. I do it, you say what it is. If you're quick, I know it's good. If you say \"box\", I'll cry, but only on the inside. That's where I keep it."]])
 	elif at("last") == 0 and got() == ACTS.size():
 		await _last(s)
 		return true
@@ -91,7 +91,7 @@ static func offer(s: Story) -> bool:
 	G.nerve = 1.0
 	if stars > 0: G.points += stars
 	Sound.play("cheer" if stars > 1 else "clunk")
-	await Workshop.say(s, [[WHO, ["You got THREE of them wrong. That's not you, that's me. It's me. Is it my elbows? It's my elbows.", "You got there! I could see you getting there. It was like watching somebody park.", "Oh, you're GOOD. Did you see my knees go? You did. You're looking right at my knees.", "You had it before I'd STARTED! I've never been so understood in my life! I'm going to have to go home and TALK about it!"][stars]]])
+	await Workshop.say(s, [[WHO, ["You got THREE of them wrong. That's not you, that's me. It's me. Is it my elbows? It's my elbows.", "You got there! I could see you getting there. It was like watching somebody park.", "Oh, you're good. Did you see my knees go? You did. You're looking right at my knees.", "You had it before I'd STARTED! I've never been so understood in my life! I'm going to have to go home and talk about it!"][stars]]])
 	g.ui.toast("The act: " + ("%d stars" % stars if stars != 1 else "one star") if stars > 0 else "The act", "%d of %d acts" % [got(), ACTS.size()] if got() < ACTS.size() else "That's all of them. He's gone a bit quiet. Talk to him.", UI.GREEN if stars > 1 else UI.AMBER)
 	G.save()
 	return true
@@ -458,7 +458,7 @@ class Show extends Mini:
 		else:
 			var left := clampf(1.0 - on / long(), 0.0, 1.0)
 			bar(a + Vector2(496, 378), 364.0, left, UI.GREEN if left > 0.5 else UI.AMBER)
-			text(a + Vector2(496, 424), "Quick, and it's worth two." if left > 0.5 else "He's starting again. He's doing it SLOWER.", 20, UI.DIM)
+			text(a + Vector2(496, 424), "Quick, and it's worth two." if left > 0.5 else "He's starting again. He's doing it slower.", 20, UI.DIM)
 
 
 static func prop(kind: String, m: Kit.Mesher, _o: Dictionary) -> bool:

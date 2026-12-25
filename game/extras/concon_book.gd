@@ -6,26 +6,26 @@ const INK := Color("2a3a8a")
 ## who: [what they're waiting for, how they ask, how they sign, what's on the page]
 ## Waiting for: "" nothing, "ev:x" a red ribbon in x, "win:n" beating n on the weekend pass, "got:x" x's page first, "n:x" x pages, "blue:x" x blue ribbons, "ex" every sign read.
 const PAGES := {
-	"Deb": ["", [], [["Norb", "Would you sign my book?"], ["Deb", "Nobody asks the DESK."], ["Norb", "I'm asking the desk."], ["Deb", "...Give it here."]], "Received with thanks. Deb"],
-	"Kiran": ["", [], [["Kiran", "I'm not famous, Norb."], ["Norb", "You've got a STALL."], ["Kiran", "That's true. I have got a stall."]], "1 x autograph. No refunds. K."],
+	"Deb": ["", [], [["Norb", "Would you sign my book?"], ["Deb", "Nobody asks the desk."], ["Norb", "I'm asking the desk."], ["Deb", "...Give it here."]], "Received with thanks. Deb"],
+	"Kiran": ["", [], [["Kiran", "I'm not famous, Norb."], ["Norb", "You've got a stall."], ["Kiran", "That's true. I have got a stall."]], "1 x autograph. No refunds. K."],
 	"An Elf": ["", [], [["An Elf", "I'll do it in Elvish. I don't know any Elvish."]], "~ ~ ' ~ ~ (it says NURSE)"],
 	"Walt": ["ev:line", [["Walt", "I only sign for people who can stand in a line. Go and do it well, and I'll be here. I'll be sat down."]], [["Walt", "That was a lovely bit of standing."]], "See you next year. Walt"],
-	"Swag Lady": ["ev:tote", [["Swag Lady", "Show me a well packed tote, and I'll sign anything. I'll sign the tote."]], [["Swag Lady", "Not a gap in it. I could CRY."]], "Take two! xx"],
+	"Swag Lady": ["ev:tote", [["Swag Lady", "Show me a well packed tote, and I'll sign anything. I'll sign the tote."]], [["Swag Lady", "Not a gap in it. I could cry."]], "Take two! xx"],
 	"Nacho Man": ["ev:nachos", [["Nacho Man", "Get one tray across that hall, man. One WHOLE tray. For the ones we lost."]], [["Nacho Man", "I don't have a pen."], ["Norb", "What's that, then?"], ["Nacho Man", "Pump."]], "NACHO MAN (it's cheese)"],
 	"Hal Brandt": ["ev:comment", [["Hal Brandt", "Ask me something at the microphone, son. A good long one. I like to sit down for them."]], [["Hal Brandt", "Who shall I make it out to?"], ["Norb", "...Me."], ["Hal Brandt", "How are you spelling that?"]], "To Me. Not on MY shift. Hal"],
 	"Some Kid": ["ev:quiz", [["Some Kid", "I only sign for people who KNOW stuff. There's a quiz."]], [["Some Kid", "I've practiced this. For when I'm in space."]], "SOME KID (PILOT)"],
 	"A Knight": ["ev:costume", [["A Knight", "I'd love to. I can't get the glove off. If you could sew, you could let me out of it."]], [["A Knight", "You've got clever hands. Mine are hot. Look at them. I haven't seen them since Thursday."]], "X (his mark)"],
-	"Photographer": ["ev:runway", [["Photographer", "Walk the runway. Give me shoulders. Then we'll talk."]], [["Photographer", "There. Signed it."], ["Norb", "It's BLANK."], ["Photographer", "It's got to develop."]], ""],
-	"Ms. Quill": ["ex", [["Ms. Quill", "There are six exhibits in the next room, Mr. Plunkett, with a sign on each. When you've read them ALL, you may ask me again."]], [["Ms. Quill", "You read every word."], ["Norb", "I read the back of one."], ["Ms. Quill", "I've never been prouder. I'm going to stamp it too."]], "Due back THURSDAY. A. Quill"],
+	"Photographer": ["ev:runway", [["Photographer", "Walk the runway. Give me shoulders. Then we'll talk."]], [["Photographer", "There. Signed it."], ["Norb", "It's blank."], ["Photographer", "It's got to develop."]], ""],
+	"Ms. Quill": ["ex", [["Ms. Quill", "There are six exhibits in the next room, Mr. Plunkett, with a sign on each. When you've read them ALL, you may ask me again."]], [["Ms. Quill", "You read every word."], ["Norb", "I read the back of one."], ["Ms. Quill", "I've never been prouder. I'm going to stamp it too."]], "Due back Thursday. A. Quill"],
 	"Wing Lady": ["got:A Knight", [["Wing Lady", "I can't reach around them. Ask the knight, he's got the reach. If he signs it, I'll see how he did it."]], [["Wing Lady", "Hold it there. No, there. No, I've turned around. THERE."]], "Sorry about your eye!"],
 	"The Dinosaur": ["got:An Elf", [["The Dinosaur", "Arms. Look at them. Has the tall nurse signed yet? They could hold it down for me."]], [["The Dinosaur", "Rar. Is this the page? I'm going by smell."]], "rar"],
-	"Lieutenant Colander": ["got:Hal Brandt", [["Lieutenant Colander", "Beep."], ["Norb", "He says the captain signs FIRST. It's PROTOCOL."]], [["Lieutenant Colander", "Beep."], ["Norb", "He's put a KISS on it."]], "Beep. x"],
+	"Lieutenant Colander": ["got:Hal Brandt", [["Lieutenant Colander", "Beep."], ["Norb", "He says the captain signs first. It's protocol."]], [["Lieutenant Colander", "Beep."], ["Norb", "He's put a KISS on it."]], "Beep. x"],
 	"Doug": ["got:Some Kid", [["Doug", "Emperor Doug signs LAST! After the smallest of his subjects. That one, with the laser."]], [["Doug", "BEHOLD, my seal."], ["Norb", "It's a potato print."], ["Doug", "We did them at home."]], "DOUG, R. (weekdays)"],
 	"Regular Steve": ["n:8", [["Regular Steve", "I DO NOT KNOW WHAT A SIGNATURE LOOKS LIKE. BRING ME EIGHT, AND I WILL MAKE ONE."]], [["Regular Steve", "I HAVE STUDIED THEM. I HAVE TAKEN THE BEST PARTS."]], "Regular Debwaltkiran"],
 	"Reginald": ["blue:3", [["Reginald", "I sign for gentlemen of distinction, Norbert. Three blue ribbons would be distinction."]], [["Reginald", "Three. I'll use the good pen. The good pen has its own hat."]], "Reginald, Esq. (brim up)"],
 	"Kyle": ["win:1", [["Kyle", "I'd sign it, but people would say I was being nice to a rival. Beat me first. On the board, by the desk."]], [["Kyle", "Put that I'm the first one."]], "Kyle (the FIRST one)"],
-	"Other Kyle": ["win:2", [["Other Kyle", "It'd be on the page after Kyle's, wouldn't it. Win a weekend off me, and I'll think about it."]], [["Other Kyle", "Can mine be bigger?"], ["Norb", "It can be HIGHER."], ["Other Kyle", "...That's better than bigger."]], "KYLE"],
-	"Kyle With A Cane": ["win:3", [["Kyle With A Cane", "Best the cane."], ["Norb", "How do I..."], ["Kyle With A Cane", "The board. By the desk. Best it there."]], [["Kyle With A Cane", "There's a pen in it."], ["Norb", "In the PEN?"], ["Kyle With A Cane", "In the cane."]], "Kyle, With A Cane, With A Pen"],
+	"Other Kyle": ["win:2", [["Other Kyle", "It'd be on the page after Kyle's, wouldn't it. Win a weekend off me, and I'll think about it."]], [["Other Kyle", "Can mine be bigger?"], ["Norb", "It can be higher."], ["Other Kyle", "...That's better than bigger."]], "KYLE"],
+	"Kyle With A Cane": ["win:3", [["Kyle With A Cane", "Best the cane."], ["Norb", "How do I..."], ["Kyle With A Cane", "The board. By the desk. Best it there."]], [["Kyle With A Cane", "There's a pen in it."], ["Norb", "In the pen?"], ["Kyle With A Cane", "In the cane."]], "Kyle, With A Cane, With A Pen"],
 	"Trent": ["win:4", [["Trent", "You want MY autograph. Say that again, for Kyle. He's not getting it either, until you've beaten me at something."]], [["Trent", "I've put the date on. It'll be worth something."], ["Norb", "Yours or MINE?"], ["Trent", "...Do you want to get some nachos?"]], "You were WRONG on Christmas. Trent"],
 	"Linda": ["win:5", [["Linda", "I've got one rule, sweetheart. I sign for whoever's beaten me. It's a very clean pen."]], [["Linda", "Move up. I need to put my glasses on. I haven't had to do this before."]], "Well now. Love, Linda"]}
 
@@ -56,9 +56,9 @@ static func needs(who: String) -> String:
 		"win": return "Wants beating, on the weekend pass."
 		"got": return "Not until %s has signed." % {"A Knight": "the knight", "An Elf": "the elf", "Some Kid": "the kid"}.get(x, x)
 		"n": return "Needs %s other signatures to copy from." % {"8": "eight"}.get(x, x)
-		"blue": return "Three blue ribbons. He's got STANDARDS."
+		"blue": return "Three blue ribbons. He's got standards."
 		"ex": return "Read every sign in the Hall of Quasar."
-	return "I only have to ASK."
+	return "I only have to ask."
 
 
 ## After they've said their bit. Says whether they'd anything to say about the book.
@@ -67,7 +67,7 @@ static func ask(c: ConCon, who: String) -> void:
 	var b := ConCon.box()
 	if not b.has("book"):
 		b["book"] = []
-		c.g.ui.toast("The autograph book", "Twenty two people in here, and every one's FAMOUS. To me.", UI.GREEN)
+		c.g.ui.toast("The autograph book", "Twenty two people in here, and every one's famous. To me.", UI.GREEN)
 	if not ready(who):
 		await c.talk(PAGES[who][1])
 		return

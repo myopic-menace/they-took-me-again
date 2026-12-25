@@ -14,9 +14,9 @@ const KEEPS := ["tabledays"]
 const NAMES := {"Lloyd": "c8b890"}
 const LOOKS := {"Lloyd": {"skin": "d8a888", "hair": "d8d4cc", "hair_style": "ring", "beard": "tache", "top": "8a9a6a", "legs": "6a5a44", "belly": 0.35, "tall": 0.93, "glasses": "4a4a4a"}}
 const MEDALS := {"td_table": ["Trusted With The Table", "There's a knack to the legs. I'm not at liberty to DISCUSS it.", "See what the folding table's for on fourteen different days."]}
-const FACTS := ["A folding table's got four legs and one opinion. It's always about your THUMB.", "The card table was invented so that people could sit down and lie to each other at the right HEIGHT.",
-	["@Lloyd", "A trestle's not a table, Lloyd. It's two horses and a RUMOR."], "Every town's got one good folding table. If yours hasn't, it's yours. You've GOT it.",
-	"Lemonade's the only business where the boss is seven and nobody's called the STATE."]
+const FACTS := ["A folding table's got four legs and one opinion. It's always about your thumb.", "The card table was invented so that people could sit down and lie to each other at the right height.",
+	["@Lloyd", "A trestle's not a table, Lloyd. It's two horses and a rumor."], "Every town's got one good folding table. If yours hasn't, it's yours. You've GOT it.",
+	"Lemonade's the only business where the boss is seven and nobody's called the state."]
 const SPOT := Vector3(90.8, 0, 44.9)
 const LAST := "bday" # this one's kept for when he's been to the others
 
@@ -24,103 +24,103 @@ const DAYS := {
 	"yard": {"name": "THE YARD SALE", "pad": "It's the YARD SALE today.", "sign": "YARD SALE", "prop": "junk",
 		"hi": [["Lloyd", "Everything's a dollar."], ["Norb", "How much is the table?"], ["Lloyd", "The table's not for sale. The table's never for sale. Step back a little."]],
 		"ask": ["The box marked \"CABLES\"", "The lamp", "\"I'm only LOOKING.\""],
-		"out": [[[["Norb", "This one goes to something. They ALL go to something."], ["Lloyd", "To what?"], ["Norb", "That's what the box is FOR."]], -1, 1], [[["Norb", "Hold on. That's MY lamp."], ["Lloyd", "Your mother brought it down this morning."], ["Norb", "...I'll give you a dollar for it."], ["Lloyd", "She said you would. She's left you the dollar."]], 0, 0], [[["Lloyd", "Looking's fine. Most of it's been looked at since eight."], ["Norb", "And nobody's bought the waffle iron?"], ["Lloyd", "It's got a waffle in it."]], 0, 0]],
+		"out": [[[["Norb", "This one goes to something. They ALL go to something."], ["Lloyd", "To what?"], ["Norb", "That's what the box is for."]], -1, 1], [[["Norb", "Hold on. That's MY lamp."], ["Lloyd", "Your mother brought it down this morning."], ["Norb", "...I'll give you a dollar for it."], ["Lloyd", "She said you would. She's left you the dollar."]], 0, 0], [[["Lloyd", "Looking's fine. Most of it's been looked at since eight."], ["Norb", "And nobody's bought the waffle iron?"], ["Lloyd", "It's got a waffle in it."]], 0, 0]],
 		"twice": "It's down to the waffle iron, and a man who's thinking about it.",
 		"folk": {"Mrs. Hendershot": [["Mrs. Hendershot", "There's a yard sale. I've been past it four times, dear. I haven't bought anything."], ["Norb", "Then why go past it?"], ["Mrs. Hendershot", "To see whose it all was."]], "Kiran": [["Kiran", "Somebody's selling a VCR over there for a dollar, man."], ["Norb", "Does it work?"], ["Kiran", "I sold it to them. So, no."]], "Dot": [["Dot", "I bought back my own ashtray this morning, hon."]]},
 		"mom": [["Norb", "There was a yard sale, Mother."], ["Mom", "I know, hon. I had to make some room."], ["Norb", "In where?"], ["Mom", "Eat your supper."]]},
 	"hats": {"name": "HAT DAY", "pad": "It's HAT DAY. FINALLY.", "sign": "BEST HAT", "prop": "hats",
-		"hi": [["Lloyd", "It's the hat competition. We're short a judge."], ["Norb", "I've been ready for this since I was ELEVEN."], ["Lloyd", "You can't pick your own."], ["Norb", "..."]],
+		"hi": [["Lloyd", "It's the hat competition. We're short a judge."], ["Norb", "I've been ready for this since I was eleven."], ["Lloyd", "You can't pick your own."], ["Norb", "..."]],
 		"ask": ["The straw one, with the bird", "The colander", "My own"],
-		"out": [[[["Norb", "It's got a brim you could land on. And something HAS."], ["Lloyd", "That's a real bird, son. It got on at the bank."]], 2, 1], [[["Norb", "It's got ventilation. It keeps the rays out, and it does PASTA."], ["Lloyd", "That's Gus's. He only came to borrow it back."]], 2, 1], [[["Lloyd", "I just said."], ["Norb", "I recused myself. Then I thought about it, and I came BACK."], ["Lloyd", "...It is a good hat."]], 0, 1]],
+		"out": [[[["Norb", "It's got a brim you could land on. And something has."], ["Lloyd", "That's a real bird, son. It got on at the bank."]], 2, 1], [[["Norb", "It's got ventilation. It keeps the rays out, and it does pasta."], ["Lloyd", "That's Gus's. He only came to borrow it back."]], 2, 1], [[["Lloyd", "I just said."], ["Norb", "I recused myself. Then I thought about it, and I came back."], ["Lloyd", "...It is a good hat."]], 0, 1]],
 		"twice": "The winner's been asked to take a lap. The bird's gone with it.",
 		"folk": {"Sheriff Buckley": [["Sheriff Buckley", "Hat day, Norbert. I'm not entering. It'd be a conflict."], ["Norb", "Of what?"], ["Sheriff Buckley", "Mine's got a badge on it."]], "Ms. Quill": [["Ms. Quill", "Somebody has returned a book in a hat, Mr. Plunkett. For the occasion."]], "Wanda": [["Wanda", "You look nice, sugar. Is that the hat?"], ["Norb", "It's the hat."], ["Wanda", "It's a good day for it."]]},
-		"mom": [["Norb", "They asked me to judge the HATS."], ["Mom", "Oh, Norbert. Who won?"], ["Norb", "Hats did, Mother. HATS won."]]},
+		"mom": [["Norb", "They asked me to judge the hats."], ["Mom", "Oh, Norbert. Who won?"], ["Norb", "Hats did, Mother. HATS won."]]},
 	"birds": {"name": "THE BIRD COUNT", "pad": "They're counting BIRDS today. They'll need me.", "sign": "BIRDS", "prop": "birds",
 		"hi": [["Lloyd", "It's the bird count. I've got eleven so far."], ["Norb", "Eleven what?"], ["Lloyd", "Birds."]],
 		"ask": ["\"There's one behind you.\"", "\"Did you count the one counting US?\"", "\"Those aren't all BIRDS.\""],
-		"out": [[[["Lloyd", "Twelve."], ["Norb", "It's gone behind you AGAIN."], ["Lloyd", "I'm not falling for that. ...Thirteen."]], 0, 1], [[["Norb", "On the wire. It's got its head on one side. It's doing us in PAIRS."], ["Lloyd", "How many has it got?"], ["Norb", "It keeps losing its place at my HAT."]], 0, 1], [[["Lloyd", "I've got a column for that."], ["Norb", "You've got a column?"], ["Lloyd", "\"Other.\" It's mostly hats, on a windy day."]], 0, 0]],
-		"twice": "He's at thirty one. Some of them have been around TWICE.",
+		"out": [[[["Lloyd", "Twelve."], ["Norb", "It's gone behind you again."], ["Lloyd", "I'm not falling for that. ...Thirteen."]], 0, 1], [[["Norb", "On the wire. It's got its head on one side. It's doing us in pairs."], ["Lloyd", "How many has it got?"], ["Norb", "It keeps losing its place at my hat."]], 0, 1], [[["Lloyd", "I've got a column for that."], ["Norb", "You've got a column?"], ["Lloyd", "\"Other.\" It's mostly hats, on a windy day."]], 0, 0]],
+		"twice": "He's at thirty one. Some of them have been around twice.",
 		"folk": {"Regular Steve": [["Regular Steve", "I WAS COUNTED THIS MORNING. I WAS STANDING IN A TREE."], ["Norb", "What as?"], ["Regular Steve", "\"LARGE.\""]], "Gus": [["Gus", "They're counting birds."], ["Norb", "How many have YOU got?"], ["Gus", "Enough."]], "Mrs. Hendershot": [["Mrs. Hendershot", "They never ask me about the birds, Norbert. I've got them by name."]]},
 		"mom": [["Norb", "I assisted with the bird count."], ["Mom", "Were there a lot?"], ["Norb", "There were EXACTLY enough. That's what worries me."]]},
 	"bake": {"name": "THE BAKE SALE", "pad": "There's a BAKE SALE.", "sign": "BAKE SALE", "prop": "cakes",
 		"hi": [["Lloyd", "It's for the roof."], ["Norb", "Which roof?"], ["Lloyd", "Whichever goes first."]],
 		"ask": ["The one with the lattice ($2)", "The one nobody's touched ($1)", "\"Who made this one?\""],
-		"out": [[[["Norb", "It's APPLE. With something behind the apple."], ["Lloyd", "That's more apple."], ["Norb", "...It goes all the way BACK."]], -2, 1], [[["Norb", "Why hasn't anybody touched it?"], ["Lloyd", "The Sheriff made it."], ["Norb", "It's holding together very WELL."], ["Lloyd", "It's held three people up already."]], -1, 1], [[["Lloyd", "I'm not allowed to say. There's a feud."], ["Norb", "About the recipe?"], ["Lloyd", "About the plate."]], 0, 0]],
-		"twice": "There's crumbs, and a sign that says \"THANK YOU\". The roof's going to be FINE.",
+		"out": [[[["Norb", "It's apple. With something behind the apple."], ["Lloyd", "That's more apple."], ["Norb", "...It goes all the way back."]], -2, 1], [[["Norb", "Why hasn't anybody touched it?"], ["Lloyd", "The Sheriff made it."], ["Norb", "It's holding together very well."], ["Lloyd", "It's held three people up already."]], -1, 1], [[["Lloyd", "I'm not allowed to say. There's a feud."], ["Norb", "About the recipe?"], ["Lloyd", "About the plate."]], 0, 0]],
+		"twice": "There's crumbs, and a sign that says \"THANK YOU\". The roof's going to be fine.",
 		"folk": {"Wanda": [["Wanda", "I'm not allowed in the bake sale, sugar."], ["Norb", "Why not?"], ["Wanda", "They said it's like a shark at a swim meet."]], "Sheriff Buckley": [["Sheriff Buckley", "I put a pie in this year. Did you see it?"], ["Norb", "I saw it from across the ROAD, Dale."], ["Sheriff Buckley", "I wanted it to be sturdy."]], "Kiran": [["Kiran", "I made brownies out of a box, man. I left them in the box. People like the box."]]},
 		"mom": [["Norb", "I went to the bake sale."], ["Mom", "Did you see mine?"], ["Norb", "Which one was yours?"], ["Mom", "The empty plate, hon. It went at five past eight."]]},
-	"photo": {"name": "THE TOWN PHOTO", "pad": "They're taking the TOWN PHOTO. I'll have to be CAREFUL.", "sign": "SMILE", "prop": "camera",
+	"photo": {"name": "THE TOWN PHOTO", "pad": "They're taking the TOWN PHOTO. I'll have to be careful.", "sign": "SMILE", "prop": "camera",
 		"hi": [["Lloyd", "Everybody in, please. It goes up in city hall for a year."], ["Norb", "And who looks at it?"], ["Lloyd", "Whoever's in line for the bathroom."]],
 		"ask": ["Stand at the back", "Stand in the MIDDLE", "\"I'll hold the camera.\""],
-		"out": [[[["Lloyd", "I can only see a hat."], ["Norb", "PERFECT."], ["Lloyd", "...It's come out nice, actually. You look like you're coming up over the hill."]], 0, 1], [[["Norb", "If I'm in the middle, they can't crop me OUT."], ["Lloyd", "Big smile."], ["Norb", "This IS it."]], 0, 1], [[["Lloyd", "You sure? You won't be in it."], ["Norb", "Somebody's got to know who was STANDING there."], ["Lloyd", "I'll write you on the back. \"Taken by.\""]], 3, 1]],
-		"twice": "It's drying. Somebody's got three hands in it. I'm not saying WHO.",
-		"folk": {"Ms. Quill": [["Ms. Quill", "I blinked, Mr. Plunkett. I have blinked in every town photograph since 1994."], ["Norb", "That's a PATTERN."], ["Ms. Quill", "It's a flash."]], "Mrs. Hendershot": [["Mrs. Hendershot", "Did you see where they put me? Behind Gus. I'll be a pair of elbows."]], "Dot": [["Dot", "I had my hair done for it. Then I stood by the pumps, and it's undone."]]},
-		"mom": [["Norb", "They took the town photo. I was CAREFUL."], ["Mom", "Did you smile?"], ["Norb", "I was careful about THAT, too."]]},
+		"out": [[[["Lloyd", "I can only see a hat."], ["Norb", "PERFECT."], ["Lloyd", "...It's come out nice, actually. You look like you're coming up over the hill."]], 0, 1], [[["Norb", "If I'm in the middle, they can't crop me out."], ["Lloyd", "Big smile."], ["Norb", "This IS it."]], 0, 1], [[["Lloyd", "You sure? You won't be in it."], ["Norb", "Somebody's got to know who was STANDING there."], ["Lloyd", "I'll write you on the back. \"Taken by.\""]], 3, 1]],
+		"twice": "It's drying. Somebody's got three hands in it. I'm not saying who.",
+		"folk": {"Ms. Quill": [["Ms. Quill", "I blinked, Mr. Plunkett. I have blinked in every town photograph since 1994."], ["Norb", "That's a pattern."], ["Ms. Quill", "It's a flash."]], "Mrs. Hendershot": [["Mrs. Hendershot", "Did you see where they put me? Behind Gus. I'll be a pair of elbows."]], "Dot": [["Dot", "I had my hair done for it. Then I stood by the pumps, and it's undone."]]},
+		"mom": [["Norb", "They took the town photo. I was careful."], ["Mom", "Did you smile?"], ["Norb", "I was careful about THAT, too."]]},
 	"cuff": {"name": "HEALTH DAY", "pad": "It's HEALTH DAY. They've got a machine.", "sign": "HEALTH", "prop": "cuff",
 		"hi": [["Lloyd", "Arm in there. It gives you a hug, and then it gives you a number."], ["Norb", "And who gets the number?"], ["Lloyd", "You do. I can't read it without my other glasses."]],
 		"ask": ["Put my arm in", "\"I'll do YOURS.\"", "\"My heart's CLASSIFIED.\""],
-		"out": [[[["Norb", "It's got hold of me. It's THINKING. ...It's let go."], ["Lloyd", "What's it say?"], ["Norb", "\"NORMAL.\" ...I've never been called that BEFORE."]], 0, 1], [[["Lloyd", "Nobody's ever offered."], ["Norb", "One twenty over eighty."], ["Lloyd", "Is that good?"], ["Norb", "It's textbook. I'd hide it."]], 0, 1], [[["Lloyd", "Suit yourself. There's a sticker either way."], ["Norb", "...What's on the sticker?"], ["Lloyd", "It's a heart with sneakers on."]], 0, 0]],
-		"twice": "I've had my hug. I'm not going to get GREEDY.",
+		"out": [[[["Norb", "It's got hold of me. It's thinking. ...It's let go."], ["Lloyd", "What's it say?"], ["Norb", "\"NORMAL.\" ...I've never been called that before."]], 0, 1], [[["Lloyd", "Nobody's ever offered."], ["Norb", "One twenty over eighty."], ["Lloyd", "Is that good?"], ["Norb", "It's textbook. I'd hide it."]], 0, 1], [[["Lloyd", "Suit yourself. There's a sticker either way."], ["Norb", "...What's on the sticker?"], ["Lloyd", "It's a heart with sneakers on."]], 0, 0]],
+		"twice": "I've had my hug. I'm not going to get greedy.",
 		"folk": {"Wanda": [["Wanda", "It said I should sit down more, sugar."], ["Norb", "What did you say?"], ["Wanda", "I said, \"With who watching the grill?\""]], "Sheriff Buckley": [["Sheriff Buckley", "They took my pressure. The fella went and got another fella."]], "Kiran": [["Kiran", "It says I've got the heart of an eighteen year old, man."], ["Norb", "Does he know?"]]},
-		"mom": [["Norb", "A machine told me I'm NORMAL."], ["Mom", "Did you keep the receipt?"], ["Norb", "It's going on the BOARD."]]},
+		"mom": [["Norb", "A machine told me I'm normal."], ["Mom", "Did you keep the receipt?"], ["Norb", "It's going on the board."]]},
 	"books": {"name": "THE BOOK SWAP", "pad": "There's a BOOK SWAP. Leave one, take one.", "sign": "BOOKS", "prop": "books",
 		"hi": [["Lloyd", "Leave one, take one."], ["Norb", "What if I leave one, and somebody learns something?"], ["Lloyd", "It's never come up."]],
 		"ask": ["Leave \"Hedges Of The Midwest\"", "Leave my own PAMPHLET", "Only take one"],
-		"out": [[[["Lloyd", "Is it any good?"], ["Norb", "It's got a twist. There's a chapter on FENCES."], ["Lloyd", "I'll have that myself."]], 0, 1], [[["Lloyd", "\"WHO MOVED THE POST OFFICE?\" Did somebody?"], ["Norb", "Page FOUR."], ["Lloyd", "...Well, I'll be. That's a good foot and a half."]], 0, 1], [[["Lloyd", "That's not how it works."], ["Norb", "I'll bring it BACK."], ["Lloyd", "Then that's a library."]], 0, 0]],
-		"twice": "Somebody's left the same book three times. Nobody's taking the HINT.",
+		"out": [[[["Lloyd", "Is it any good?"], ["Norb", "It's got a twist. There's a chapter on FENCES."], ["Lloyd", "I'll have that myself."]], 0, 1], [[["Lloyd", "\"WHO MOVED THE POST OFFICE?\" Did somebody?"], ["Norb", "Page four."], ["Lloyd", "...Well, I'll be. That's a good foot and a half."]], 0, 1], [[["Lloyd", "That's not how it works."], ["Norb", "I'll bring it back."], ["Lloyd", "Then that's a library."]], 0, 0]],
+		"twice": "Somebody's left the same book three times. Nobody's taking the hint.",
 		"folk": {"Ms. Quill": [["Ms. Quill", "I hear there are books in the street, Mr. Plunkett. Unstamped."], ["Norb", "Do you want me to go undercover?"], ["Ms. Quill", "I've been. I took two. I left a bookmark."]], "Mrs. Hendershot": [["Mrs. Hendershot", "I left a romance out for somebody, and I'm watching to see who."]], "Gus": [["Gus", "Got a book."], ["Norb", "What's it about?"], ["Gus", "Holding the door open."]]},
-		"mom": [["Norb", "There was a book swap in town."], ["Mom", "Did you get anything nice?"], ["Norb", "It's a history of string, Mother. It's got a second VOLUME."]]},
+		"mom": [["Norb", "There was a book swap in town."], ["Mom", "Did you get anything nice?"], ["Norb", "It's a history of string, Mother. It's got a second volume."]]},
 	"quiet": {"name": "QUIET DAY", "pad": "It's QUIET DAY. Nobody's allowed to talk till five.", "sign": "SHHHHH", "prop": "bell",
-		"hi": [["Lloyd", "[He's holding up a card.] \"HELLO, NORBERT.\""], ["Norb", "Hello, LL..."], ["Lloyd", "[He's got a second card.] \"SHH.\" [He had it ready.]"]],
+		"hi": [["Lloyd", "[He's holding up a card.] \"HELLO, NORBERT.\""], ["Norb", "Hello, ll..."], ["Lloyd", "[He's got a second card.] \"SHH.\" [He had it ready.]"]],
 		"ask": ["Write him a card", "Nod", "Say it ANYWAY"],
-		"out": [[[["Norb", "[He writes for some time. He turns it around.] \"WELL, ACTUALLY\""], ["Lloyd", "[He looks for a card. He doesn't have one for that.]"], ["Norb", "[He's won a debate without opening his MOUTH.]"]], 0, 1], [[["Norb", "[He nods.]"], ["Lloyd", "[He nods.]"], ["Norb", "[It's the best talk he's had all week.]"]], 0, 1], [[["Norb", "Who DECIDED that nobody's..."], [null, "ding"], ["Lloyd", "[He rings the bell. He puts out a jar. It says \"$1\".]"], ["Norb", "[He pays. It was worth it.]"]], -1, 0]],
+		"out": [[[["Norb", "[He writes for some time. He turns it around.] \"WELL, ACTUALLY\""], ["Lloyd", "[He looks for a card. He doesn't have one for that.]"], ["Norb", "[He's won a debate without opening his mouth.]"]], 0, 1], [[["Norb", "[He nods.]"], ["Lloyd", "[He nods.]"], ["Norb", "[It's the best talk he's had all week.]"]], 0, 1], [[["Norb", "Who DECIDED that nobody's..."], [null, "ding"], ["Lloyd", "[He rings the bell. He puts out a jar. It says \"$1\".]"], ["Norb", "[He pays. It was worth it.]"]], -1, 0]],
 		"twice": "[There's a card on the table. \"BACK IN FIVE MINUTES. DON'T TELL ANYBODY. DON'T TELL ANYBODY ANYTHING.\"]",
 		"folk": {"Mrs. Hendershot": [["Mrs. Hendershot", "[She's got a card.] \"I'VE GOT SO MUCH TO TELL YOU.\" [She turns it over.] \"SO MUCH.\""]], "Ms. Quill": [["Ms. Quill", "[She looks up. She listens. There's nothing to shush. She's never looked so happy.]"]], "Sheriff Buckley": [["Sheriff Buckley", "[He's whispering.] Arrested a fella for humming, Norbert. Let him go. It was a good one."]]},
-		"mom": [["Norb", "Nobody talked in town today, Mother. Not a WORD."], ["Mom", "Wasn't it lovely?"], ["Norb", "I could hear my own HAT."]]},
+		"mom": [["Norb", "Nobody talked in town today, Mother. Not a word."], ["Mom", "Wasn't it lovely?"], ["Norb", "I could hear my own hat."]]},
 	"lemon": {"name": "THE LEMONADE STAND", "pad": "Somebody's opened a LEMONADE STAND.", "sign": "LEMONAID", "prop": "lemon",
 		"hi": [["Lloyd", "I've rented it to a kid. He's gone to get more cups."], ["Norb", "You rented it? What did he give you?"], ["Lloyd", "I'm holding a frog."]],
 		"ask": ["Buy a cup", "Put $2 in the business", "\"There's an E in lemonade.\""],
-		"out": [[[["Norb", "That's lemon, and that's WATER. There's no \"ade\" in it at all."], ["Lloyd", "He's working on the ade."]], -1, 1], [[["Norb", "I'm an INVESTOR."], ["Lloyd", "I'll tell him. He'll put you on the sign."]], -2, 1], [[["Lloyd", "I told him that. He said it's \"aid\", like for emergencies."], ["Norb", "..."], ["Norb", "I'd like to RETRACT that."]], 0, 0]],
-		"twice": "He's come back with one cup. He's going to make people take TURNS.",
+		"out": [[[["Norb", "That's lemon, and that's water. There's no \"ade\" in it at all."], ["Lloyd", "He's working on the ade."]], -1, 1], [[["Norb", "I'm an INVESTOR."], ["Lloyd", "I'll tell him. He'll put you on the sign."]], -2, 1], [[["Lloyd", "I told him that. He said it's \"aid\", like for emergencies."], ["Norb", "..."], ["Norb", "I'd like to RETRACT that."]], 0, 0]],
+		"twice": "He's come back with one cup. He's going to make people take turns.",
 		"folk": {"Some Kid": [["Some Kid", "I've got a business, mister. I've got a table, and a pitcher, and I've got debts."], ["Norb", "To who?"], ["Some Kid", "My frog's in there with him."]], "Dot": [["Dot", "He's undercutting me, hon. A quarter. I respect it."]], "Mrs. Hendershot": [["Mrs. Hendershot", "Eleven customers since noon. I've had four of them."]]},
-		"mom": [["Norb", "There's a kid with a lemonade stand."], ["Mom", "You had one of those."], ["Norb", "Mine sold INFORMATION."], ["Mom", "I bought all of it, hon."]]},
-	"pets": {"name": "THE PET SHOW", "pad": "It's the PET SHOW. I'm not bringing the Commander. He'd WIN.", "sign": "PET SHOW", "prop": "pets",
+		"mom": [["Norb", "There's a kid with a lemonade stand."], ["Mom", "You had one of those."], ["Norb", "Mine sold information."], ["Mom", "I bought all of it, hon."]]},
+	"pets": {"name": "THE PET SHOW", "pad": "It's the PET SHOW. I'm not bringing the Commander. He'd win.", "sign": "PET SHOW", "prop": "pets",
 		"hi": [["Lloyd", "Three entries. A goose, a rock and a sandwich."], ["Norb", "Whose is the sandwich?"], ["Lloyd", "The rock's owner put it down for a second. It's in now."]],
 		"ask": ["The goose", "The rock", "The sandwich"],
-		"out": [[[["Lloyd", "The goose won last year."], ["Norb", "It's got a way of LOOKING at you, Lloyd."], ["Lloyd", "That's how it won last year."]], 2, 1], [[["Norb", "It sat. It stayed. It didn't blink ONCE."], ["Lloyd", "He's called Doug."], ["Norb", "Of course he is. LOOK at him."]], 2, 1], [[["Norb", "It's well groomed. It's got a good crust. It's been very BRAVE."], ["Lloyd", "The goose is looking at it."], ["Norb", "GIVE IT THE RIBBON. QUICKLY."]], 2, 0]],
-		"twice": "The rock's sulking. You can TELL.",
+		"out": [[[["Lloyd", "The goose won last year."], ["Norb", "It's got a way of LOOKING at you, Lloyd."], ["Lloyd", "That's how it won last year."]], 2, 1], [[["Norb", "It sat. It stayed. It didn't blink once."], ["Lloyd", "He's called Doug."], ["Norb", "Of course he is. LOOK at him."]], 2, 1], [[["Norb", "It's well groomed. It's got a good crust. It's been very brave."], ["Lloyd", "The goose is looking at it."], ["Norb", "GIVE IT THE RIBBON. QUICKLY."]], 2, 0]],
+		"twice": "The rock's sulking. You can tell.",
 		"folk": {"Regular Steve": [["Regular Steve", "I WISHED TO ENTER MY LAMP. THEY ASKED IF IT WAS ALIVE."], ["Norb", "What did you say?"], ["Regular Steve", "I SAID, \"ARE YOU?\" THE LAMP IS ON A WAITING LIST."]], "Gus": [["Gus", "I've got forty seven of them. Can't enter them all."], ["Norb", "Enter the BEST one."], ["Gus", "Then I'd have forty six that knew."]], "Sheriff Buckley": [["Sheriff Buckley", "That goose is a repeat offender, Norbert. And now it's got a rosette."]]},
-		"mom": [["Norb", "I judged the pet show."], ["Mom", "Did you tell them about the Commander?"], ["Norb", "I said he was available for COMMENT."]]},
-	"ask": {"name": "THE SURVEY", "pad": "There's a SURVEY. They want to know what I THINK. At LAST.", "sign": "SURVEY", "prop": "forms",
-		"hi": [["Lloyd", "It's one question. \"Are you satisfied with the town?\" Yes or no."], ["Norb", "I've brought my own PAPER."], ["Lloyd", "There's a box. You check it."]],
+		"mom": [["Norb", "I judged the pet show."], ["Mom", "Did you tell them about the Commander?"], ["Norb", "I said he was available for comment."]]},
+	"ask": {"name": "THE SURVEY", "pad": "There's a survey. They want to know what I think. At last.", "sign": "SURVEY", "prop": "forms",
+		"hi": [["Lloyd", "It's one question. \"Are you satisfied with the town?\" Yes or no."], ["Norb", "I've brought my own paper."], ["Lloyd", "There's a box. You check it."]],
 		"ask": ["Check YES", "Check NO", "Staple on an APPENDIX"],
-		"out": [[[["Norb", "I checked \"yes\". I'd like it to know I was WATCHING it while I did."], ["Lloyd", "You're the first. Everybody's been waiting to see what you'd put."]], 0, 1], [[["Lloyd", "What would you change?"], ["Norb", "Nothing. I just want them to keep TRYING."], ["Lloyd", "I'll put a smiley face by it."]], 0, 1], [[["Lloyd", "This is eleven pages."], ["Norb", "It's a SUMMARY."], ["Lloyd", "...There's a drawing of my table in here. That's very good. You got the hinge."]], 0, 1]],
-		"twice": "The results are in. Ninety eight percent. Two percent want to know who's ASKING.",
+		"out": [[[["Norb", "I checked \"yes\". I'd like it to know I was WATCHING it while I did."], ["Lloyd", "You're the first. Everybody's been waiting to see what you'd put."]], 0, 1], [[["Lloyd", "What would you change?"], ["Norb", "Nothing. I just want them to keep trying."], ["Lloyd", "I'll put a smiley face by it."]], 0, 1], [[["Lloyd", "This is eleven pages."], ["Norb", "It's a SUMMARY."], ["Lloyd", "...There's a drawing of my table in here. That's very good. You got the hinge."]], 0, 1]],
+		"twice": "The results are in. Ninety eight percent. Two percent want to know who's asking.",
 		"folk": {"Mrs. Hendershot": [["Mrs. Hendershot", "I wrote \"no\", and then I wrote \"but don't change anything\"."]], "Wanda": [["Wanda", "It asked was I satisfied. I said, \"Hon, that's my line.\""]], "Ms. Quill": [["Ms. Quill", "There was a comma missing from the question. I've left it a new one."]]},
-		"mom": [["Norb", "The town asked me what I THINK."], ["Mom", "Oh, those poor people."], ["Norb", "I was BRIEF, Mother."]]},
-	"drill": {"name": "THE DRILL", "pad": "It's the emergency DRILL. For ONCE they're taking it seriously.", "sign": "FLOOD", "prop": "drill",
-		"hi": [["Lloyd", "Pretend it's a flood. What do you do?"], ["Norb", "Where's the water coming from?"], ["Lloyd", "It's pretend."], ["Norb", "That's what they'll SAY."]],
+		"mom": [["Norb", "The town asked me what I think."], ["Mom", "Oh, those poor people."], ["Norb", "I was BRIEF, Mother."]]},
+	"drill": {"name": "THE DRILL", "pad": "It's the emergency drill. For ONCE they're taking it seriously.", "sign": "FLOOD", "prop": "drill",
+		"hi": [["Lloyd", "Pretend it's a flood. What do you do?"], ["Norb", "Where's the water coming from?"], ["Lloyd", "It's pretend."], ["Norb", "That's what they'll say."]],
 		"ask": ["Go UP", "Go DOWN, to the basement", "\"I'd save the TABLE.\""],
-		"out": [[[["Norb", "I'm on the curb. I'm as high as I can GO."], ["Lloyd", "That's a pass. That's a good four inches."]], 2, 1], [[["Lloyd", "In a flood."], ["Norb", "It's got a DOOR."], ["Lloyd", "You've drowned, son. Take a leaflet."]], 0, 0], [[["Lloyd", "..."], ["Lloyd", "You'd do that?"], ["Norb", "It FLOATS, Lloyd. We'd both be on it."], ["Lloyd", "Nobody's ever said that. Seventeen years of drills."]], 2, 1]],
+		"out": [[[["Norb", "I'm on the curb. I'm as high as I can go."], ["Lloyd", "That's a pass. That's a good four inches."]], 2, 1], [[["Lloyd", "In a flood."], ["Norb", "It's got a door."], ["Lloyd", "You've drowned, son. Take a leaflet."]], 0, 0], [[["Lloyd", "..."], ["Lloyd", "You'd do that?"], ["Norb", "It FLOATS, Lloyd. We'd both be on it."], ["Lloyd", "Nobody's ever said that. Seventeen years of drills."]], 2, 1]],
 		"twice": "The flood's over. Everybody was very BRAVE about it.",
 		"folk": {"Sheriff Buckley": [["Sheriff Buckley", "It's only a drill, Norbert."], ["Norb", "And how would we know?"], ["Sheriff Buckley", "...My shoes are dry."]], "Dot": [["Dot", "I got under the counter, like it says. There was a very nice man already there."]], "Kiran": [["Kiran", "I saved the batteries, man. In the drill. I carried them all out, and then I carried them all back."]]},
 		"mom": [["Norb", "There was a flood drill."], ["Mom", "I did mine, hon. I stood on the third stair and I thought about it."]]},
 	"none": {"name": "NOBODY'S DAY", "pad": "Nobody's got the TABLE today. It's just standing there.", "sign": "", "prop": "",
 		"hi": [["Norb", "What's it for today?"], ["Lloyd", "Nothing. Nobody booked it."], ["Norb", "So why did you bring it out?"], ["Lloyd", "Well. In case."]],
 		"ask": ["Stand here with him for a bit", "\"I could use a TABLE.\"", "\"I'll let you get on.\""],
-		"out": [[[["Norb", "..."], ["Lloyd", "..."], ["Lloyd", "That's a nice cloud."], ["Norb", "...Yes. I'm not even going to LOOK into it."]], 0, 1], [[["Lloyd", "What for?"], ["Norb", "I'd put my elbows on it. I'd point at things on a MAP."], ["Lloyd", "I'll put you down for a Thursday."]], 0, 1], [[["Lloyd", "Right you are."], ["Norb", "...That IS a good table, Lloyd."], ["Lloyd", "It's the hinge."]], 0, 0]],
-		"twice": "There's a leaf on it. He's let it STAY.",
+		"out": [[[["Norb", "..."], ["Lloyd", "..."], ["Lloyd", "That's a nice cloud."], ["Norb", "...Yes. I'm not even going to LOOK into it."]], 0, 1], [[["Lloyd", "What for?"], ["Norb", "I'd put my elbows on it. I'd point at things on a map."], ["Lloyd", "I'll put you down for a Thursday."]], 0, 1], [[["Lloyd", "Right you are."], ["Norb", "...That IS a good table, Lloyd."], ["Lloyd", "It's the hinge."]], 0, 0]],
+		"twice": "There's a leaf on it. He's let it stay.",
 		"folk": {"Wanda": [["Wanda", "Nobody took the table today. I sent him over a coffee."]], "Mrs. Hendershot": [["Mrs. Hendershot", "He's just standing there with it, Norbert. I've written \"table\", and I've looked at it for some time."]], "Mom": [["Mom", "Is Lloyd out there by himself, hon? Go and say hello. You're good at standing next to people."]]},
 		"mom": [["Norb", "Nobody wanted the table today."], ["Mom", "That's a shame. What did you do?"], ["Norb", "I stood next to it."], ["Mom", "Well, there you are, then."]]},
-	"bday": {"name": "SOMEBODY'S BIRTHDAY", "pad": "There's a BIRTHDAY at the table today. Nobody's saying WHOSE.", "sign": "31 TODAY", "prop": "party",
+	"bday": {"name": "SOMEBODY'S BIRTHDAY", "pad": "There's a BIRTHDAY at the table today. Nobody's saying whose.", "sign": "31 TODAY", "prop": "party",
 		"hi": [["Norb", "Whose birthday is it?"], ["Lloyd", "The table's."], ["Norb", "..."], ["Lloyd", "Twenty two years. My wife found it by the road. She said, \"Somebody'll want that.\""], ["Lloyd", "She was usually right about that sort of thing."]],
 		"ask": ["Sing", "Shake it by the LEG", "Take my hat off"],
-		"out": [[[["Norb", "Happy birthday to... what's its name?"], ["Lloyd", "She called it Eileen. On account of the leg."], ["Norb", "...Happy birthday, dear EILEEN."]], 0, 1], [[["Norb", "Congratulations. You've never let anybody DOWN."], ["Lloyd", "Once. In '96. It was the potato salad's fault."]], 0, 1], [[["Lloyd", "You don't take that off for anybody."], ["Norb", "I know who I take it off FOR, Lloyd."]], 0, 1]],
-		"twice": "It's had a good day. I gave it a PAT.",
+		"out": [[[["Norb", "Happy birthday to... what's its name?"], ["Lloyd", "She called it Eileen. On account of the leg."], ["Norb", "...Happy birthday, dear Eileen."]], 0, 1], [[["Norb", "Congratulations. You've never let anybody down."], ["Lloyd", "Once. In '96. It was the potato salad's fault."]], 0, 1], [[["Lloyd", "You don't take that off for anybody."], ["Norb", "I know who I take it off FOR, Lloyd."]], 0, 1]],
+		"twice": "It's had a good day. I gave it a pat.",
 		"folk": {"Wanda": [["Wanda", "I did a cake for a table this morning, sugar. I've done stranger. Not many."]], "Sheriff Buckley": [["Sheriff Buckley", "Twenty two years, and it's never been in any trouble. I wish I could say that about the chairs."]], "Mrs. Hendershot": [["Mrs. Hendershot", "I knew his wife, Norbert. She'd wave with the whole arm."]]},
 		"mom": [["Norb", "It was the table's birthday."], ["Mom", "Is it that time again? I sent a card."], ["Norb", "You knew?"], ["Mom", "It had a doily on it, hon. At our wedding."]]}}
-const FOLDED := [["Lloyd", "It's five o'clock, near enough. ...Do you want to do the legs?"], ["Norb", "ME?"], ["Lloyd", "There's a catch on the left. You have to talk to it."], ["Norb", "...Hello, Eileen. It's all right. We're going HOME."], [null, "clunk"], ["Lloyd", "Fourteen different days, you've been. Nobody else has been to all of them. I only go because I've got the table."]]
-const HANDS_OFF := ["Watch the hinge.", "It goes back at five. It goes back WIPED.", "You can lean. Don't LEAN lean.", "Four legs. I've checked them. I check them mornings.", "I had an offer from Upper Pudding. I said, \"Get your own.\""]
+const FOLDED := [["Lloyd", "It's five o'clock, near enough. ...Do you want to do the legs?"], ["Norb", "ME?"], ["Lloyd", "There's a catch on the left. You have to talk to it."], ["Norb", "...Hello, Eileen. It's all right. We're going home."], [null, "clunk"], ["Lloyd", "Fourteen different days, you've been. Nobody else has been to all of them. I only go because I've got the table."]]
+const HANDS_OFF := ["Watch the hinge.", "It goes back at five. It goes back wiped.", "You can lean. Don't LEAN lean.", "Four legs. I've checked them. I check them mornings.", "I had an offer from Upper Pudding. I said, \"Get your own.\""]
 
 
 static func box() -> Dictionary: return Extras.box("tabledays")
@@ -171,7 +171,7 @@ static func use(s: Story, id: String) -> bool:
 	if id not in ["fd_table", "@Lloyd"]: return false
 	var g := s.g
 	if on() == "" or not s.cases_open():
-		g.bark("It's a table. I've got something ON.")
+		g.bark("It's a table. I've got something on.")
 		return true
 	var d: Dictionary = DAYS[on()]
 	if num("went") == 1:
@@ -182,13 +182,13 @@ static func use(s: Story, id: String) -> bool:
 	var times := int(sub("seen").get(on(), 0))
 	await Workshop.say(s, d.hi if times == 0 else [["Lloyd", "%s. Again." % (d.name as String).capitalize() if on() != "quiet" else "[It's the same card. It's been laminated.]"], ["Norb", "I've been THINKING about my answer."]])
 	if on() == "lemon" and num("frog") > 0:
-		await Workshop.say(s, [["Lloyd", "He left this for you. \"FOR THE INVESTER.\" It's three dollars, and a cup."], ["Norb", "That's fifty PERCENT. That's better than the BANK."]])
+		await Workshop.say(s, [["Lloyd", "He left this for you. \"FOR THE INVESTER.\" It's three dollars, and a cup."], ["Norb", "That's fifty percent. That's better than the bank."]])
 		Purse.earn(g, 3, "It's sticky. It's all quarters.")
 		box()["frog"] = 0
 	var i := clampi(await Workshop.choose(s, d.ask), 0, 2)
 	var o: Array = d.out[i]
 	if o[1] < 0 and not Purse.spend(-int(o[1])):
-		g.bark("I'm short. By all of it. I'll come BACK.")
+		g.bark("I'm short. By all of it. I'll come back.")
 		return true
 	if on() == "lemon" and i == 1: box()["frog"] = 1
 	await Workshop.say(s, o[0])

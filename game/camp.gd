@@ -16,7 +16,7 @@ class Row extends Mini:
 	var said_t := 2.4
 	var seen := 0.0
 	var shot := false
-	const DUCKS := ["Decoy. It's a DECOY. Whose?", "Paddle! LEFT paddle! Other LEFT!", "I'm a natural. A natural DISASTER.", "Was that a LOG? Do logs BLINK?"]
+	const DUCKS := ["Decoy. It's a decoy. Whose?", "Paddle! Left paddle! Other LEFT!", "I'm a natural. A natural disaster.", "Was that a log? Do logs blink?"]
 
 	func matters() -> int: return 2
 
@@ -43,7 +43,7 @@ class Row extends Mini:
 				bumps += 1
 				q[1] += 60
 				Sound.play("bonk" if q[2] != 3 else "squeak")
-				say(DUCKS[mini(q[2], 3)] if q[2] == 3 else Fresh.of(["It hit ME!", "Ow! My BOW! ...My front!", "Who puts a LOG in a LAKE?"]))
+				say(DUCKS[mini(q[2], 3)] if q[2] == 3 else Fresh.of(["It hit ME!", "Ow! My BOW! ...My front!", "Who puts a LOG in a lake?"]))
 		things = things.filter(func(q: Array) -> bool: return q[1] < 640)
 		if went >= 1.0:
 			Sound.play("whoosh", -6.0, 0.5)
@@ -61,11 +61,11 @@ class Row extends Mini:
 			shot = true
 			Sound.play("camera")
 			Sound.play("clue")
-			say("GOT IT. It's got a NECK. It's got... are those BOLTS?")
+			say("GOT IT. It's got a neck. It's got... are those bolts?")
 			end(1.0 if bumps < 3 else 0.7, 2.6)
 		else:
 			Sound.play("camera")
-			say("That's water. I've photographed WATER.")
+			say("That's water. I've photographed water.")
 
 	func _draw() -> void:
 		draw_rect(Rect2(Vector2.ZERO, size), Color("23414e"))
@@ -232,7 +232,7 @@ class Tip extends Mini:
 		draw_circle(hand, 13, skin)
 
 	func _draw() -> void:
-		frame("THE CHALLENGE OF THE BRIM", "Wait for the OWL. Then %s, to tip your hat." % Controls.key("use"))
+		frame("THE CHALLENGE OF THE BRIM", "Wait for the owl. Then %s, to tip your hat." % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(40, 62), Vector2(800, 410))
 		draw_rect(r, Color("141c26"))
 		draw_circle(r.position + Vector2(400, 90), 50, Color("e8e4d0"))

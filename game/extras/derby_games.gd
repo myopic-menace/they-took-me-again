@@ -7,32 +7,32 @@ const HALF := 5.2 # from the middle of the road to the edge
 const RED := Color("ff6a5a")
 ## Carts: what it's called, how fast, how well it holds, how many knocks it takes, and what he says.
 const TUBS := {
-	"tub": ["The bathtub", 1.0, 1.0, 3, "It's got a PLUG. In case of water."],
-	"trolley": ["A shopping cart", 1.05, 0.9, 2, "One wheel's got its own IDEAS."],
-	"couch": ["The couch", 0.97, 1.06, 5, "I've trained for this. I've trained for YEARS."],
+	"tub": ["The bathtub", 1.0, 1.0, 3, "It's got a plug. In case of water."],
+	"trolley": ["A shopping cart", 1.05, 0.9, 2, "One wheel's got its own ideas."],
+	"couch": ["The couch", 0.97, 1.06, 5, "I've trained for this. I've trained for years."],
 	"cabinet": ["A filing cabinet", 1.08, 0.84, 4, "I'm in the drawer marked \"R\". For \"RACING\"."],
 	"trilby": ["The Giant Trilby", 1.05, 1.03, 3, "It's a hat. I'm IN it. This is the best day of my life."]}
 const WHEELS := {
-	"pram": ["Baby carriage wheels", 0.0, 0.0, 0, "They squeak. They squeak like a BABY."],
-	"mower": ["Lawn mower wheels", -0.03, 0.12, 0, "They're made for GRASS. I might need them for grass."],
+	"pram": ["Baby carriage wheels", 0.0, 0.0, 0, "They squeak. They squeak like a baby."],
+	"mower": ["Lawn mower wheels", -0.03, 0.12, 0, "They're made for grass. I might need them for grass."],
 	"skates": ["Roller skates", 0.05, -0.08, 0, "Eight wheels. That's TWO cars."],
 	"office": ["Office chair wheels", 0.08, -0.17, 0, "They go sideways. They PREFER sideways."]}
 const NOSES := {
-	"duck": ["A rubber duck", 0.0, 0.0, 0, "The other ducks see him, and they show RESPECT."],
+	"duck": ["A rubber duck", 0.0, 0.0, 0, "The other ducks see him, and they show respect."],
 	"pillow": ["A pillow", -0.01, 0.0, 2, "It's for hitting things. SOFTLY."],
-	"plunger": ["A plunger", 0.02, 0.0, 0, "It's a LANCE. It's aerodynamic, and it's upsetting."],
-	"horn": ["A megaphone", 0.0, 0.0, 0, "I can explain things FURTHER."]}
+	"plunger": ["A plunger", 0.02, 0.0, 0, "It's a lance. It's aerodynamic, and it's upsetting."],
+	"horn": ["A megaphone", 0.0, 0.0, 0, "I can explain things further."]}
 ## What he explains to people at forty miles an hour. They're all true. That's what makes it so hard to steer.
-const ACTUALLY := ["a duck's quack DOES echo.", "a banana's a BERRY. A strawberry ISN'T.", "Scotland's animal is the UNICORN.", "an octopus has got THREE hearts.", "honey never goes OFF.", "wombats do CUBES.", "a day on Venus is longer than its YEAR.",
-	"Oxford's older than the AZTECS.", "a group of flamingos is a FLAMBOYANCE.", "sharks are older than TREES.", "there's no J in the periodic TABLE.", "a snail can have thousands of TEETH.", "the dot on an i's called a TITTLE.", "a shrimp's heart's in its HEAD.",
-	"tomatoes are FRUIT. Keep it quiet.", "Saturn would FLOAT.", "polar bears have got BLACK skin.", "bubble wrap was meant to be WALLPAPER.", "a cloud weighs more than your HOUSE.", "carrots used to be PURPLE.", "cows have got best FRIENDS.", "the plastic bit on a shoelace is an AGLET.",
-	"lobsters taste with their FEET.", "your bones are WET.", "a jiffy's a real unit of TIME.", "sea otters hold HANDS.", "peanuts aren't NUTS.", "hot water's got a different SOUND."]
+const ACTUALLY := ["a duck's quack DOES echo.", "a banana's a berry. A strawberry isn't.", "Scotland's animal is the unicorn.", "an octopus has got THREE hearts.", "honey never goes off.", "wombats do cubes.", "a day on Venus is longer than its year.",
+	"Oxford's older than the Aztecs.", "a group of flamingos is a flamboyance.", "sharks are older than trees.", "there's no J in the periodic table.", "a snail can have thousands of teeth.", "the dot on an i's called a tittle.", "a shrimp's heart's in its head.",
+	"tomatoes are fruit. Keep it quiet.", "Saturn would float.", "polar bears have got BLACK skin.", "bubble wrap was meant to be wallpaper.", "a cloud weighs more than your house.", "carrots used to be purple.", "cows have got best friends.", "the plastic bit on a shoelace is an aglet.",
+	"lobsters taste with their feet.", "your bones are wet.", "a jiffy's a real unit of time.", "sea otters hold hands.", "peanuts aren't nuts.", "hot water's got a different sound."]
 ## The hills: what it's called, how long, how much it bends, how steep, how much there is on it, what there's more of, the sky, the grass, and what it says.
 const HILLS := [
-	["Gravy Hill", 900, 0.6, 0.08, 0.7, "cone", "8ac0e8", "6a9a4a", "The gentle one. My grandmother could do it. She DID."],
+	["Gravy Hill", 900, 0.6, 0.08, 0.7, "cone", "8ac0e8", "6a9a4a", "The gentle one. My grandmother could do it. She did."],
 	["Duck Pond Road", 1050, 0.8, 0.085, 0.9, "duck", "a8d8d8", "5a9a5a", "They've got right of way. They've always HAD right of way."],
 	["Cemetery Lane", 1100, 1.0, 0.09, 1.0, "hole", "3a3a5a", "3a5a4a", "It's got holes in it. Don't ask what KIND of holes."],
-	["The Corkscrew", 1200, 1.6, 0.09, 0.85, "hay", "e8b088", "9a8a4a", "It goes around. And then it goes around AGAIN."],
+	["The Corkscrew", 1200, 1.6, 0.09, 0.85, "hay", "e8b088", "9a8a4a", "It goes around. And then it goes around again."],
 	["Dead Man's Driveway", 1300, 1.1, 0.115, 1.15, "ramp", "c86a5a", "7a5a4a", "He's not dead. He's just very TIRED of it."]]
 ## What can be in the way: how wide, how much speed is left after, whether it counts as a knock.
 const THINGS := {"cone": [0.5, 0.86, 0], "hole": [0.9, 0.72, 1], "hay": [1.3, 0.4, 1], "puddle": [1.5, 1.0, 0], "duck": [0.6, 0.62, 0], "ramp": [1.7, 1.0, 0], "gravy": [1.3, 1.0, 0]}
@@ -225,36 +225,36 @@ class Run extends Mini:
 			"ramp":
 				air = 0.95
 				Sound.play("whoosh")
-				tell(Fresh.of(["I'm FLYING.", "This isn't in the MANUAL.", "Hello, birds."]))
+				tell(Fresh.of(["I'm flying.", "This isn't in the manual.", "Hello, birds."]))
 				return
 			"gravy":
 				boost = 1.5
 				Sound.play("splash")
-				tell(Fresh.of(["GRAVY!", "It's LUBRICATED.", "Go go go GRAVY."]))
+				tell(Fresh.of(["GRAVY!", "It's LUBRICATED.", "Go go go gravy."]))
 				return
 			"puddle":
 				slick = 0.9
 				Sound.play("splash")
-				tell("I've got no GRIP.")
+				tell("I've got no grip.")
 				return
 		hits += 1
 		v *= DerbyGames.THINGS[what][1]
 		shake = 1.0
 		if what == "duck":
 			Sound.play("honk")
-			tell(Fresh.of(["SORRY. Sorry. SORRY.", "He's fine! He's FURIOUS!", "He was in the ROAD."]))
+			tell(Fresh.of(["SORRY. Sorry. SORRY.", "He's fine! He's FURIOUS!", "He was in the road."]))
 		elif what == "cone":
 			Sound.play("bonk")
-			tell(Fresh.of(["It was like that ALREADY.", "I'm wearing a cone.", "They JUMP out."]), 1.1)
+			tell(Fresh.of(["It was like that already.", "I'm wearing a cone.", "They JUMP out."]), 1.1)
 		else:
 			Sound.play("thud")
-			tell(Fresh.of(["My TEETH.", "That was load bearing.", "Is that my wheel?"]))
+			tell(Fresh.of(["My teeth.", "That was load bearing.", "Is that my wheel?"]))
 			left -= DerbyGames.THINGS[what][2]
 			if left < 0:
 				left = 1
 				spun = DerbyGames.by(1.6, 2.4)
 				Sound.play("slam")
-				tell("It's come APART. Hang on. Hang ON.", 2.2)
+				tell("It's come apart. Hang on. Hang ON.", 2.2)
 
 	func _them(dt: float) -> void:
 		for q: Dictionary in them:

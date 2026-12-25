@@ -20,7 +20,7 @@ class Couch extends Mini:
 		"museum": {"rooms": [[1, 1, 28, 13]], "in": [["vase", 7, 3], ["vase", 7, 7], ["vase", 7, 11.5], ["vase", 12, 5], ["vase", 12, 9.5], ["vase", 17, 3], ["vase", 17, 7.2], ["vase", 17, 11.5], ["vase", 22, 5], ["vase", 22, 9.5]], "from": [3.0, 7.5, 90.0], "to": [25, 5, 4, 5], "par": 34.0},
 		"u": {"rooms": [[1, 1, 3, 13], [1, 11, 14, 3], [12, 3, 3, 11], [12, 3, 10, 3], [19, 3, 3, 11], [19, 11, 10, 3], [25, 5, 4, 9]], "in": [], "from": [2.5, 3.2, 90.0], "to": [25, 5, 4, 4], "par": 50.0},
 		"bath": {"rooms": [[1, 5, 10, 5], [8, 1, 3, 9], [8, 1, 14, 3], [19, 1, 3, 13], [13, 11, 9, 3], [12, 6, 5, 8]], "in": [["plant", 21.3, 13.2]], "from": [3.4, 7.5, 0.0], "to": [12, 6, 5, 4], "par": 46.0}}
-	const OW := ["My FINGERS!", "That wall wasn't there a second ago.", "It's fine. That's a design FEATURE now.", "PIVOT!", "Left! My left! YOUR left! The COUCH'S left!", "It went IN like this. It has to come OUT like this.", "Was that the couch, or my KNEE?"]
+	const OW := ["My FINGERS!", "That wall wasn't there a second ago.", "It's fine. That's a design FEATURE now.", "PIVOT!", "Left! My left! YOUR left! The couch's left!", "It went IN like this. It has to come out like this.", "Was that the couch, or my knee?"]
 	var plan := {}
 	var free: Array = []
 	var corners: Array = [] # where a wall sticks out
@@ -184,7 +184,7 @@ class Couch extends Mini:
 		if home():
 			var n := knocks / (2 if Settings.easy else 1)
 			var late := clock > float(plan.par) * Settings.by(2.0, 1.25)
-			said = "It's IN. It's straight. Nobody touch it."
+			said = "It's in. It's straight. Nobody touch it."
 			said_t = 9.0
 			Sound.play("good")
 			end(3.0 if n <= 2 and not late else 2.0 if n <= 5 else 1.0, 0.1 if robot else 2.0)
@@ -195,7 +195,7 @@ class Couch extends Mini:
 			mine = not mine
 			Sound.play("clunk", -8.0)
 		elif e.is_action_pressed("g_back"):
-			said = "I can't put it down HERE. I'd have to live here."
+			said = "I can't put it down here. I'd have to live here."
 			said_t = 2.5
 			return # and on to the pause menu, which has the way out
 		else: return
@@ -347,7 +347,7 @@ class Bag extends Mini:
 			for c in W:
 				for e in 2: if c + size_of(k, e == 1).x <= W and rest_at(k, e == 1, c) >= 0: any = true
 			if any and clock < _long():
-				said = "Not THERE. It'd fall on my foot."
+				said = "Not there. It'd fall on my foot."
 				said_t = 2.0
 				Sound.play("bonk", -8.0)
 				return
@@ -359,7 +359,7 @@ class Bag extends Mini:
 				placed[u][1].scale.y = 0.55 if absf(placed[u][1].rotation.z) < 0.1 else 1.0
 				placed[u][1].scale.x = 0.55 if absf(placed[u][1].rotation.z) > 0.1 else 1.0
 				faults += 1
-				said = {"eggs": "I've made an omelet. In a BAG.", "bulb": "That was a light bulb. It's had its last idea.", "cake": "The cake's still a cake. It's just a FLAT cake.", "bread": "It's a pita now. That's an UPGRADE."}.get(placed[u][0], "It's fine. It's PRE-CRUSHED.")
+				said = {"eggs": "I've made an omelet. In a bag.", "bulb": "That was a light bulb. It's had its last idea.", "cake": "The cake's still a cake. It's just a FLAT cake.", "bread": "It's a pita now. That's an UPGRADE."}.get(placed[u][0], "It's fine. It's PRE-crushed.")
 				said_t = 3.0
 				Sound.play("munch")
 		var s := size_of(k, up)
@@ -454,7 +454,7 @@ class Bag extends Mini:
 			bar(p + Vector2(700, 24), 160.0, 1.0 - clock / _long(), UI.GREEN if clock < _long() * 0.6 else UI.AMBER)
 			var q: Array = THINGS[line[n]]
 			text(p + Vector2(440, 96), q[4], 27, UI.TEXT, Kit.bold)
-			text(p + Vector2(440, 124), "It'll squash. Nothing heavy on top." if q[3] else "It's HEAVY." if q[2] >= 3 else "It doesn't mind where it goes.", 20, Color("ffb09a") if q[3] else UI.AMBER if q[2] >= 3 else UI.DIM)
+			text(p + Vector2(440, 124), "It'll squash. Nothing heavy on top." if q[3] else "It's heavy." if q[2] >= 3 else "It doesn't mind where it goes.", 20, Color("ffb09a") if q[3] else UI.AMBER if q[2] >= 3 else UI.DIM)
 		if said_t > 0.0:
 			var w := Kit.hand.get_string_size(said, HORIZONTAL_ALIGNMENT_LEFT, -1, 24).x
 			draw_rect(Rect2(p + Vector2(640 - w / 2 - 14, 190), Vector2(w + 28, 34)), Color(0, 0, 0, 0.72))
@@ -533,7 +533,7 @@ class Wash extends Mini:
 			wet = 2.6
 			cross = 0.0
 			tank = maxf(0.0, tank - 0.06)
-			said = Fresh.of(["HEY! I'm having a BATH in here! ...Oh.", "I'd just hung that WASHING.", "Is it raining? It's raining SIDEWAYS.", "My SOUP! ...There's more of it now."])
+			said = Fresh.of(["HEY! I'm having a bath in here! ...Oh.", "I'd just hung that washing.", "Is it raining? It's raining sideways.", "My SOUP! ...There's more of it now."])
 			said_t = 3.0
 			Sound.play("splash")
 

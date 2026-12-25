@@ -12,40 +12,40 @@ const WAYS := {
 	"sure": ["No second guesses", "Name the wrong name, and it's back for the last clue. Harder."]}
 const LOOKS := {"The goose": {"goose": true, "tall": 0.95}}
 const NAMES := {"The goose": "f4f0e6"}
-const MEDALS := {"np_other": ["Something Was Off", "The WHOLE story, and there was something wrong with it. Nobody else noticed. Nobody EVER notices.", "Finish the story again, with something different about it."]}
+const MEDALS := {"np_other": ["Something Was Off", "The WHOLE story, and there was something wrong with it. Nobody else noticed. Nobody ever notices.", "Finish the story again, with something different about it."]}
 
 const HATTED := [
 	[["@", "Nice hat."], ["Norb", "It's MY hat."], ["@", "They all are, now."]],
-	[["Norb", "Where did you get that?"], ["@", "Get what?"], ["Norb", "On your HEAD."], ["@", "I've always had this."]],
+	[["Norb", "Where did you get that?"], ["@", "Get what?"], ["Norb", "On your head."], ["@", "I've always had this."]],
 	[["Norb", "It's a trilby, you know. Not a fedora."], ["@", "It's a fedora."], ["Norb", "...Who told you that?"], ["@", "You did."]],
-	[["@", "I tip it now. Watch."], ["Norb", "That's too FAST. It's from the wrist."], ["@", "M'lady."], ["Norb", "Don't. Don't do that. ...Is that what it SOUNDS like?"]],
+	[["@", "I tip it now. Watch."], ["Norb", "That's too fast. It's from the wrist."], ["@", "M'lady."], ["Norb", "Don't. Don't do that. ...Is that what it SOUNDS like?"]],
 	[["Norb", "I wore it first."], ["@", "It suits you."], ["Norb", "It suits me BECAUSE I wore it first."], ["@", "It's a bit small on you."]],
-	[["Norb", "Take it off."], ["@", "It's keeping my head warm."], ["Norb", "That isn't what it's FOR."], ["@", "What's it for?"], ["Norb", "...Presence."]],
+	[["Norb", "Take it off."], ["@", "It's keeping my head warm."], ["Norb", "That isn't what it's for."], ["@", "What's it for?"], ["Norb", "...Presence."]],
 	[["@", "There was a fella on the bus with two on."], ["Norb", "TWO? At ONCE?"], ["@", "He seemed very sure of himself."]]]
-const HATS_ON := ["Eleven hats. I've counted eleven. Two more and it's a COUNTRY.", "I used to be the only one. I used to be SOMEBODY.", "Is this what it's like? Being NORMAL? I hate it.", "They're wearing it too far BACK. All of them."]
+const HATS_ON := ["Eleven hats. I've counted eleven. Two more and it's a country.", "I used to be the only one. I used to be somebody.", "Is this what it's like? Being normal? I hate it.", "They're wearing it too far back. All of them."]
 const HONKS := [
-	[["The goose", "HONK."], ["Norb", "I'm THINKING."], ["The goose", "Honk."], ["Norb", "That's what I was thinking."]],
+	[["The goose", "HONK."], ["Norb", "I'm thinking."], ["The goose", "Honk."], ["Norb", "That's what I was thinking."]],
 	[["Norb", "Report."], ["The goose", "HONK."], ["Norb", "Four of them? By the mailbox?"], ["The goose", "..."], ["Norb", "Good work."]],
-	[["Norb", "Why are you following me?"], ["The goose", "HONK."], ["Norb", "Well, I'm following somebody ELSE."]],
+	[["Norb", "Why are you following me?"], ["The goose", "HONK."], ["Norb", "Well, I'm following somebody else."]],
 	[["Norb", "One of us has to be the good cop."], ["The goose", "HONK. HONK HONK."], ["Norb", "All right. I'LL do it."]],
 	[["Norb", "That's my sandwich."], ["The goose", "..."], ["Norb", "That WAS my sandwich."]],
-	[["Norb", "Do you want a hat?"], ["The goose", "HONK."], ["Norb", "They don't come in GOOSE."]]]
-const NEAR_IT := ["Is that goose with you?", "It's LOOKING at me.", "Call it off, Norbert.", "I'll tell you anything. Just move the goose.", "There's a leash law. I think. I hope.", "It took my keys. It hasn't even got a CAR."]
+	[["Norb", "Do you want a hat?"], ["The goose", "HONK."], ["Norb", "They don't come in goose."]]]
+const NEAR_IT := ["Is that goose with you?", "It's LOOKING at me.", "Call it off, Norbert.", "I'll tell you anything. Just move the goose.", "There's a leash law. I think. I hope.", "It took my keys. It hasn't even got a car."]
 const CRACKED := [
 	[["Norb", "Hm. No. My partner'd like a word."], [null, "honk"], ["The goose", "HONK."], ["@", "All right! ALL RIGHT! I'll talk!"], ["Norb", "He's never LOST one."]],
 	[["@", "...Why is it standing on my foot?"], ["Norb", "He doesn't believe you."], ["The goose", "Honk."], ["@", "Fine! You were close! I'll tell you!"]],
-	[["Norb", "I'm going to go and stand over there. You two TALK."], [null, "honk"], ["@", "NORBERT! I'll tell YOU! Come back!"]]]
-const BACK := ["That's not it. I was so SURE. I'd better go and look at the last one again.", "Wrong. I've got to look at that last clue again. With my OTHER eye.", "No. No, I can't guess twice. It's a matter of HONOR. Back I go.", "I had it. It was right there. One more look at the last clue."]
+	[["Norb", "I'm going to go and stand over there. You two talk."], [null, "honk"], ["@", "NORBERT! I'll tell YOU! Come back!"]]]
+const BACK := ["That's not it. I was so sure. I'd better go and look at the last one again.", "Wrong. I've got to look at that last clue again. With my OTHER eye.", "No. No, I can't guess twice. It's a matter of honor. Back I go.", "I had it. It was right there. One more look at the last clue."]
 const ASKED := [
 	[["Norb", "I'm not lost."], ["@", "I didn't say anything."], ["Norb", "If I WERE lost."]],
 	[["Norb", "Which way would YOU go? As an experiment."]],
 	[["Norb", "They've moved everything. Overnight. ALL of it."], ["@", "It's where it's always been, Norbert."]],
 	[["Norb", "Hypothetically. Where am I?"], ["@", "Here."], ["Norb", "And where should I be?"]]]
 const ENOUGH := {
-	"hats": [["Norb", "Mother. Make them all take it OFF."], ["Mom", "Did you ask nicely?"], ["Norb", "I asked LOUDLY."], ["Mom", "I'll ring around."]],
+	"hats": [["Norb", "Mother. Make them all take it off."], ["Mom", "Did you ask nicely?"], ["Norb", "I asked loudly."], ["Mom", "I'll ring around."]],
 	"goose": [["Norb", "Mother. The goose has got to go."], ["Mom", "Oh, but he's just had his supper."], ["Norb", "He had MY supper."], ["Mom", "...I'll have a word with him."]],
 	"map": [["Norb", "Mother. Where IS everything?"], ["Mom", "Where it was, hon. Here. I drew you a map."], ["Norb", "This is just an arrow."], ["Mom", "It's the RIGHT arrow."]],
-	"sure": [["Norb", "Mother. What if I'm wrong TWICE?"], ["Mom", "Then you try again, sweetie. Everybody does."], ["Norb", "Everybody? Even the aliens?"], ["Mom", "Especially them."]]}
+	"sure": [["Norb", "Mother. What if I'm wrong twice?"], ["Mom", "Then you try again, sweetie. Everybody does."], ["Norb", "Everybody? Even the aliens?"], ["Mom", "Especially them."]]}
 
 static var _trail: Array = [] # where he's been, for the goose
 static var _next := 20.0

@@ -13,41 +13,41 @@ const SAID := {
 		["Dot", [["Dot", "Heard you staked out a pie."], ["Norb", "FORTY pies."], ["Dot", "I've got pies. They're in plastic. Door's open."]]]],
 	"tenders": [
 		["Kiran", [["Kiran", "I heard there wasn't one tender in the whole town, man."], ["Norb", "It was a DARK time."], ["Kiran", "I had a fish stick. I didn't know how to tell you."], ["Norb", "..."], ["Norb", "How was it?"], ["Kiran", "It was the right shape."]]],
-		["Gus", [["Gus", "Chickens heard you were lookin'."], ["Norb", "What did they SAY?"], ["Gus", "Moved the coop."]]]],
+		["Gus", [["Gus", "Chickens heard you were lookin'."], ["Norb", "What did they say?"], ["Gus", "Moved the coop."]]]],
 	"loaf": [
-		["Mrs. Hendershot", [["Mrs. Hendershot", "I heard your mother through the wall, dear. The whole street hums that song when they cook."], ["Norb", "Does it WORK?"], ["Mrs. Hendershot", "No. But the time goes by very nicely."]]],
+		["Mrs. Hendershot", [["Mrs. Hendershot", "I heard your mother through the wall, dear. The whole street hums that song when they cook."], ["Norb", "Does it work?"], ["Mrs. Hendershot", "No. But the time goes by very nicely."]]],
 		["Sheriff Buckley", [["Sheriff Buckley", "Your mother wrote me out that meatloaf once, son. Beef, onion, egg, ketchup."], ["Norb", "How did it come out?"], ["Sheriff Buckley", "Like a list."]]]],
 	"fedora": [
 		["Gus", [["Gus", "Got one of them hats."], ["Norb", "It's a seven and three EIGHTHS, Gus. Does it fit?"], ["Gus", "Fits the fence post."]], "party"]],
 	"pump": [
 		["Kiran", [["Kiran", "I went and tried pump four, man. Just to, like, see."], ["Norb", "And?"], ["Kiran", "I sold a guy a toaster in that voice. He said I seemed really happy."]]]],
 	"mayor": [
-		["Ms. Quill", [["Ms. Quill", "The mayor has held a library card for twenty years, Mr. Plunkett. He has never once been late."], ["Norb", "He's never once borrowed a BOOK."], ["Ms. Quill", "I did say that he was my favorite."]], "vote"],
+		["Ms. Quill", [["Ms. Quill", "The mayor has held a library card for twenty years, Mr. Plunkett. He has never once been late."], ["Norb", "He's never once borrowed a book."], ["Ms. Quill", "I did say that he was my favorite."]], "vote"],
 		["Mom", [["Mom", "I went to see the mayor once, hon. About the streetlight. He heard me right out to the end."], ["Norb", "He's CARDBOARD, Mother."], ["Mom", "Well, they fixed the light."]], "vote"]],
 	"el1": [
-		["Wanda", [["Wanda", "Ten, and one more to be safe? Sugar, that's a dozen, with somebody eating on the way home."], ["Norb", "...Who's EATING?"], ["Wanda", "You've met you, hon."]]]],
+		["Wanda", [["Wanda", "Ten, and one more to be safe? Sugar, that's a dozen, with somebody eating on the way home."], ["Norb", "...Who's eating?"], ["Wanda", "You've met you, hon."]]]],
 	"shower": [
 		["Mrs. Hendershot", [["Mrs. Hendershot", "You took the high part very well, dear."], ["Norb", "That was a PRIVATE shower."], ["Mrs. Hendershot", "The bus waited for the end of it. Two people got off to clap."]]]],
 	"crunch": [
 		["Wanda", [["Wanda", "My salad fella finished one, sugar. The whole bowl."], ["Norb", "WHY?"], ["Wanda", "I don't know, hon. He said somebody'd been nice about his writing. He wanted to see what else he could do."]]]],
 	"star": [
-		["Sheriff Buckley", [["Sheriff Buckley", "I was at that buffet, son. July of '84. I was next in line behind your mother."], ["Norb", "Did you get ANY?"], ["Sheriff Buckley", "I got a roll. It was worth it, for the view."]]]],
+		["Sheriff Buckley", [["Sheriff Buckley", "I was at that buffet, son. July of '84. I was next in line behind your mother."], ["Norb", "Did you get any?"], ["Sheriff Buckley", "I got a roll. It was worth it, for the view."]]]],
 	"klaus": [
 		["Wanda", [["Wanda", "Fifteen years I've been pouring that woman free coffee, sugar. On account of Klaus."], ["Norb", "She KNEW the whole time."], ["Wanda", "I asked her about that. She said it's very good coffee."]]],
 		["Kiran", [["Kiran", "I went over and told her about Easter, man. She already had it in writing."], ["Norb", "Was she mad?"], ["Kiran", "She gave me back my glue. She'd, like, saved it for me."]]]],
 	"aisle9": [
-		["Mom", [["Mom", "I went to Oodlemart for napkins, hon. I asked the boy which aisle, and he went white as a sheet."], ["Norb", "What did he SAY?"], ["Mom", "\"Not nine.\" So I tried ten."]]]],
+		["Mom", [["Mom", "I went to Oodlemart for napkins, hon. I asked the boy which aisle, and he went white as a sheet."], ["Norb", "What did he say?"], ["Mom", "\"Not nine.\" So I tried ten."]]]],
 	"birds": [
 		["Mrs. Hendershot", [["Mrs. Hendershot", "That bird of Kiran's was at my feeder this morning, dear."], ["Norb", "He runs on BATTERIES, Ida."], ["Mrs. Hendershot", "Well, I know that now. I've put two out. He's only looked at them."]]]],
 	"line": [
-		["Kiran", [["Kiran", "I was in that line, man. In the square."], ["Norb", "I was LAST. I never saw you."], ["Kiran", "I was behind you. You turned around and said, \"This is the end.\" So, like, I went home."]]],
-		["Lyle", [["Lyle", "I still go and stand there some mornings, friend. Before I open up."], ["Norb", "At the GRASS?"], ["Lyle", "There's nobody in front of me now. It isn't the same."]]]],
+		["Kiran", [["Kiran", "I was in that line, man. In the square."], ["Norb", "I was last. I never saw you."], ["Kiran", "I was behind you. You turned around and said, \"This is the end.\" So, like, I went home."]]],
+		["Lyle", [["Lyle", "I still go and stand there some mornings, friend. Before I open up."], ["Norb", "At the grass?"], ["Lyle", "There's nobody in front of me now. It isn't the same."]]]],
 	"gator": [
-		["Mrs. Hendershot", [["Mrs. Hendershot", "Something in my drains says good night to me, dear. It has for years."], ["Norb", "That's LINDA."], ["Mrs. Hendershot", "Is it? I'd put \"pipes, polite\". I'll go back and fix it."]]]],
+		["Mrs. Hendershot", [["Mrs. Hendershot", "Something in my drains says good night to me, dear. It has for years."], ["Norb", "That's Linda."], ["Mrs. Hendershot", "Is it? I'd put \"pipes, polite\". I'll go back and fix it."]]]],
 	"holdthis": [
-		["Sheriff Buckley", [["Sheriff Buckley", "That boy with the string came by, son. He wants me for another study."], ["Norb", "What do you have to DO?"], ["Sheriff Buckley", "He won't say. He had a vest on this time. I said yes."]]]],
+		["Sheriff Buckley", [["Sheriff Buckley", "That boy with the string came by, son. He wants me for another study."], ["Norb", "What do you have to do?"], ["Sheriff Buckley", "He won't say. He had a vest on this time. I said yes."]]]],
 	"roast": [
-		["Wanda", [["Wanda", "I called that turkey line, sugar. Was that you on there?"], ["Norb", "I told you twenty minutes a POUND."], ["Wanda", "You did, hon. You also told me not to look straight at it."]]]]}
+		["Wanda", [["Wanda", "I called that turkey line, sugar. Was that you on there?"], ["Norb", "I told you twenty minutes a pound."], ["Wanda", "You did, hon. You also told me not to look straight at it."]]]]}
 const FACTS := ["News goes around this town in nine minutes. I've TIMED it. The long way is through Gus."]
 
 

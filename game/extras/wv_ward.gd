@@ -6,37 +6,37 @@ extends RefCounted
 ##
 ## Extras.box("wv_ward"): shifts, best, met (who's been, so nobody comes twice till everybody has).
 
-const MEDALS := {"wv_ward": ["Head of Front Desk", "I looked at twenty four people and I said what was wrong with them. For once it was my JOB.", "Mind the front desk at the hospital three times, and do it well."]}
-const NEWS := {"wv_ward": {"when": ["bill", 5], "in": "pudding", "thing": "wv_desk", "say": ["Nurse Ginny's on her feet", "She's been on them all day. The stool behind the front desk is EMPTY."], "c": "8ad8d0"}}
+const MEDALS := {"wv_ward": ["Head of Front Desk", "I looked at twenty four people and I said what was wrong with them. For once it was my job.", "Mind the front desk at the hospital three times, and do it well."]}
+const NEWS := {"wv_ward": {"when": ["bill", 5], "in": "pudding", "thing": "wv_desk", "say": ["Nurse Ginny's on her feet", "She's been on them all day. The stool behind the front desk is empty."], "c": "8ad8d0"}}
 const FACTS := [["@Nurse Ginny", "She can tell who's really sick by how they shut the door. She won't say WHICH way."],
-	"Hospital clocks are all set by one clock in the basement. Every hospital's got a BASEMENT."]
+	"Hospital clocks are all set by one clock in the basement. Every hospital's got a basement."]
 const DOORS := ["Doctor", "Sit down", "Go home"]
 ## What they say, what he notices, where they ought to go, and what came of it.
 const PEOPLE := [
 	["It's nothing. I only came in for directions.", "He's holding his elbow like it's somebody else's.", 0, "It was broken. He did want directions."],
-	["I came in as I was. It's a mixing bowl.", "It's STUCK. She's got her earrings on in there.", 0, "It took butter. She's asked for the bowl back."],
+	["I came in as I was. It's a mixing bowl.", "It's stuck. She's got her earrings on in there.", 0, "It took butter. She's asked for the bowl back."],
 	["My brother's fine. He always breathes like that.", "The brother's shaking his head.", 0, "He needed the good inhaler. He's sent out a thumbs up."],
-	["Could you hurry? I'm getting married at four.", "It's the ring. He tried it on, and his finger's PURPLE.", 0, "It's off. Now he's got to go and put it back on."],
+	["Could you hurry? I'm getting married at four.", "It's the ring. He tried it on, and his finger's purple.", 0, "It's off. Now he's got to go and put it back on."],
 	["It only hurts when I stand on it.", "He's standing on it.", 0, "Two toes. He'd been bowling in sandals."],
 	["I was showing my wife how I fell off the roof.", "He's got one good wrist. It's holding up the other one.", 0, "That was the second roof. They're keeping him away from windows."],
-	["My son's eaten a chess piece.", "The son looks very PLEASED.", 0, "It was a bishop. He's allowed ice cream."],
-	["It's only a bee sting. I feel silly.", "Her watch doesn't fit. It fit this MORNING.", 0, "Good catch. Ginny walked her in herself, in her socks."],
+	["My son's eaten a chess piece.", "The son looks very pleased.", 0, "It was a bishop. He's allowed ice cream."],
+	["It's only a bee sting. I feel silly.", "Her watch doesn't fit. It fit this morning.", 0, "Good catch. Ginny walked her in herself, in her socks."],
 	["Is this where I wait for my sister?", "She's brought a balloon, and her own magazine.", 1, "Her sister's got a new knee. They've tied the balloon to it."],
 	["I'm early. I'm always early.", "He's got a cushion with him.", 1, "He had forty minutes on the good bench."],
 	["It's a cough. It comes and goes.", "It's gone. He's a little embarrassed.", 1, "It came back. He was so relieved."],
 	["I'm only here to drive him home.", "She's already got the car keys out.", 1, "They left together. She'd warmed up the seat."],
 	["It's a splinter. I can wait.", "She's drawn a circle around it, so nobody has to look.", 1, "Out in one. She's keeping the circle."],
-	["My hiccups have stopped.", "They HAVEN'T.", 1, "The man on the bench told her what the parking costs. Cured."],
+	["My hiccups have stopped.", "They haven't.", 1, "The man on the bench told her what the parking costs. Cured."],
 	["Is the baby here yet?", "He's got two left shoes on.", 1, "It's a girl. She got both shoes."],
-	["I read an article. I think I've got scurvy.", "He's eating an ORANGE.", 2, "He's gone home, with a second orange."],
-	["There's a ringing. It won't stop.", "It's coming from her PURSE.", 2, "It was her sister. She'd been calling since noon."],
+	["I read an article. I think I've got scurvy.", "He's eating an orange.", 2, "He's gone home, with a second orange."],
+	["There's a ringing. It won't stop.", "It's coming from her purse.", 2, "It was her sister. She'd been calling since noon."],
 	["One of my legs has gotten shorter.", "He's only got one shoe on.", 2, "The other one was in the car."],
 	["Everything's gone blurry.", "She's wearing two pairs of glasses. One of them's her husband's.", 2, "She can see. Now he can't. He's on his way."],
-	["I've got a lump, here. It's as hard as a rock.", "It's in his shirt pocket. It's a WALNUT.", 2, "He offered me half."],
+	["I've got a lump, here. It's as hard as a rock.", "It's in his shirt pocket. It's a walnut.", 2, "He offered me half."],
 	["I can't turn my head.", "The hanger's still in the coat.", 2, "He's been looking at everything, all the way to the parking lot."],
 	["I can't find my pulse.", "He's wearing a glove on that hand.", 2, "It was under the glove."],
 	["My legs are turning blue.", "NEW jeans.", 2, "She'll wash them. The jeans."],
-	["I woke up and I couldn't hear a thing.", "He's got earplugs in. Both sides. They're ORANGE.", 2, "He says it's very loud out here."]]
+	["I woke up and I couldn't hear a thing.", "He's got earplugs in. Both sides. They're orange.", 2, "He says it's very loud out here."]]
 
 
 static func box() -> Dictionary: return Extras.box("wv_ward")
@@ -53,7 +53,7 @@ static func use(s: Story, id: String) -> bool:
 		g.bark("That's the NURSE'S stool. I'd have to ask the nurse.")
 		return true
 	if not box().get("in_", false):
-		await g.talk([["Norb", "Whose stool is that?"], ["Nurse Ginny", "Mine. I've heard good things about it."], ["Norb", "You could sit DOWN."], ["Nurse Ginny", "Then who'd stand here?"], ["Norb", "...I've been looking at people and wondering what's wrong with them since I was NINE."],
+		await g.talk([["Norb", "Whose stool is that?"], ["Nurse Ginny", "Mine. I've heard good things about it."], ["Norb", "You could sit down."], ["Nurse Ginny", "Then who'd stand here?"], ["Norb", "...I've been looking at people and wondering what's wrong with them since I was nine."],
 			["Nurse Ginny", "Ten minutes. If it's broken, stuck or swollen, it's the doctor. If it'll keep, they sit. If there's nothing the matter, they go home. And don't go by what they tell you."], ["Norb", "I NEVER do."]])
 		box()["in_"] = true
 		G.save()
@@ -72,11 +72,11 @@ static func use(s: Story, id: String) -> bool:
 	box()["shifts"] = n
 	match n:
 		1: await g.talk([["Nurse Ginny", "I sat down."], ["Norb", "How was it?"], ["Nurse Ginny", "I took off a shoe. I didn't want to go too fast."]])
-		2: await g.talk([["Nurse Ginny", "Both shoes. And I found a cup of coffee I made this morning."], ["Norb", "Was it COLD?"], ["Nurse Ginny", "It was mine, hon. I drank it sitting down."]])
+		2: await g.talk([["Nurse Ginny", "Both shoes. And I found a cup of coffee I made this morning."], ["Norb", "Was it cold?"], ["Nurse Ginny", "It was mine, hon. I drank it sitting down."]])
 		3:
 			G.save()
 			Sound.play("win", -6.0)
-			await g.talk([["Nurse Ginny", "I fell asleep. I had a dream with a beach in it."], ["Norb", "Did anybody get STUNG?"], ["Nurse Ginny", "Nobody. I just stood there. ...I'll have to work on that."],
+			await g.talk([["Nurse Ginny", "I fell asleep. I had a dream with a beach in it."], ["Norb", "Did anybody get stung?"], ["Nurse Ginny", "Nobody. I just stood there. ...I'll have to work on that."],
 				["Nurse Ginny", "Here. It's the badge from when I started. It says \"TRAINEE\". You're the first one I've had."], ["Norb", "It's got a PIN on it. I'll carry it."]])
 			G.fizz = minf(1.0, G.fizz + 0.15)
 		_: await g.talk([Fresh.of([["Nurse Ginny", "Shoes off, feet up, and nobody died. That's a good ten minutes."], ["Nurse Ginny", "The doctor asked who's on the desk. I said \"a specialist\"."], ["Nurse Ginny", "Your mother brought a pie for the front desk. She wouldn't say which one of us."]])])

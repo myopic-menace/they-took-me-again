@@ -17,11 +17,11 @@ const LIST := [
 ## Regular Steve reads everything they send home.
 const HEARD := [
 	[["Regular Steve", "I HAVE HEARD ABOUT LAUGHTER. HA. HA. HA. WHERE DO YOU PUT IT WHEN YOU ARE DONE."], ["Norb", "...Who told you about that?"]],
-	[["Regular Steve", "THAT IS A NICE FEDORA."], ["Norb", "It's a TRILBY."], ["Regular Steve", "ONE SECOND. I WILL TELL THEM ONE SECOND."]],
+	[["Regular Steve", "THAT IS A NICE FEDORA."], ["Norb", "It's a trilby."], ["Regular Steve", "ONE SECOND. I WILL TELL THEM ONE SECOND."]],
 	[["Regular Steve", "AFTER YOU."], ["Norb", "We're OUTSIDE, Steve."], ["Regular Steve", "I HAVE THE WHOLE DAY FREE."]],
 	[["Regular Steve", "I CAME TO THIS TOWN FOR A REASON. THEN I WENT THROUGH A DOOR."], ["Norb", "When was that?"], ["Regular Steve", "EIGHT YEARS AGO."]],
 	[["Regular Steve", "WELP."], ["Norb", "You're off, then?"], ["Regular Steve", "NO. I JUST LIKE TO SAY IT."]],
-	[["Regular Steve", "I AM HIDING."], ["Norb", "You're standing right in FRONT of me."], ["Regular Steve", "AND YET IT TOOK YOU ALL DAY."]],
+	[["Regular Steve", "I AM hiding."], ["Norb", "You're standing right in FRONT of me."], ["Regular Steve", "AND YET IT TOOK YOU ALL DAY."]],
 	[["Regular Steve", "HOW WAS HE. DID HE LIKE THE TENDER."], ["Norb", "How do you know about the tender?"], ["Regular Steve", "WHAT TENDER. WELP."]],
 ]
 const MAT := Vector3(7.4, 0, 32.4)
@@ -65,7 +65,7 @@ static func stand(st: Story) -> void:
 		gg.bark("It says \"WELCOME. PLEASE STAND STILL.\" I've never been WELCOME on a mat before.")
 		return
 	if st.now.has("no_cases") or not st.cases_open():
-		gg.bark("Not NOW. I'm in the middle of something ENORMOUS.")
+		gg.bark("Not now. I'm in the middle of something enormous.")
 		return
 	var at := 0
 	while true: # three to a page
@@ -193,7 +193,7 @@ func _step(k: int, spot: String, turn: float, cast: Callable, run: Callable, ext
 
 ## What he says when he's back on the lawn.
 func _back(k: int) -> void:
-	g.bark(["They LAUGHED. At the wrong BITS.", "I need to correct somebody. ANYBODY. What time is it? WRONG.", "After you. No. There's nobody here. AFTER ME.", "Why did I come out here?", "WELP.", "I'm still counting. I can't stop COUNTING.", "I've got a CLIPBOARD now. Nobody's safe."][k])
+	g.bark(["They laughed. At the wrong bits.", "I need to correct somebody. ANYBODY. What time is it? WRONG.", "After you. No. There's nobody here. AFTER ME.", "Why did I come out here?", "WELP.", "I'm still counting. I can't stop counting.", "I've got a CLIPBOARD now. Nobody's safe."][k])
 
 
 func _open(spot: Vector3, zoom: float) -> void:
@@ -227,12 +227,12 @@ func steps() -> Array:
 			_stood(Vector3(33.4, 0, 18.0), 0.0)
 			await _open(Vector3(33.6, 0, 19.6), 9.5)
 			await say("Plorb", "Experiment Four. Laughter. We can hear it from orbit. For years, we thought it was a warning.")
-			await say("Norb", "You want COMEDY? You've come to the right man. I'm the funniest person on four forums.")
+			await say("Norb", "You want comedy? You've come to the right man. I'm the funniest person on four forums.")
 			await say("Plorb", "This is your audience. They have never laughed. Please be gentle.")
 			await say("Norb", "Okay. OKAY. Good evening, low orbit! Why did the chicken cross the road?")
 			await pick(["\"To get to the other SIDE!\"", "\"It was BREADED, and it RAN!\"", "\"I don't know. I haven't crossed one since April.\""],
 				[["Vleem", "And did it? ...Is it all right?"], ["Blurna", "THAT IS NOT A JOKE. THAT IS A RECIPE."], [""]])
-			await say("Norb", "I don't KNOW if it's all right. I haven't crossed a road since APRIL.")
+			await say("Norb", "I don't KNOW if it's all right. I haven't crossed a road since April.")
 			await _roar()
 			await say("Norb", "...That wasn't the joke.")
 			await say("Plorb", "Subject... does not... go outside. Audience... delighted. Please continue.")
@@ -241,12 +241,12 @@ func steps() -> Array:
 				[["Guard", "That is the normal way to leave an office, sir."], ["Vleem 2", "Which space? This one? This one's only all right."], [""]])
 			await say("Norb", "It isn't FUNNY! He wrote it DOWN! My mom's got it on the FRIDGE! Under a magnet shaped like a HAM!")
 			await _roar()
-			await say("Norb", "Stop it. Stop LAUGHING. I haven't gotten to the funny part!")
+			await say("Norb", "Stop it. Stop laughing. I haven't gotten to the funny part!")
 			await say("Vleem", "There's a funny part?")
 			await say("Norb", "What's the deal with MATTRESS STORES?")
 			await pick(["\"There's FOUR of them! Who's BUYING?\"", "\"They never CLOSE! What are they HIDING?\"", "\"I watched one for eight months. On my own.\""],
 				[["Blurna", "FOUR IS NOT MANY."], ["Vleem", "...Beds, I would have thought."], [""]])
-			await say("Norb", "I sat across the street in a lawn chair. For eight MONTHS. I brought two sandwiches. One for the other guy.")
+			await say("Norb", "I sat across the street in a lawn chair. For eight months. I brought two sandwiches. One for the other guy.")
 			await say("Norb", "There WAS no other guy.")
 			await _roar(true)
 			await say("Guard", "Sir. I have dropped my belt.")
@@ -267,21 +267,21 @@ func steps() -> Array:
 			await say("Plorb", "Everything. And you will not correct them.")
 			await say("Norb", "For how long?")
 			await say("Plorb", "One minute.")
-			await say("Norb", "...I'd like to speak to my MOTHER.")
+			await say("Norb", "...I'd like to speak to my mother.")
 			g.hush()
 			var k := await g.play(Reply.new())
 			if k > 0.9:
-				await say("Plorb", "Nothing. You sent NOTHING. The last subject corrected the chair.")
-				await say("Norb", "It HURTS. It hurts right behind the HAT.")
+				await say("Plorb", "Nothing. You sent nothing. The last subject corrected the chair.")
+				await say("Norb", "It hurts. It hurts right behind the hat.")
 			else:
 				await say("Plorb", "That was some corrections. You also fixed my spelling. Thank you.")
-				await say("Norb", "They said it was a FEDORA, Plorb. What was I supposed to do? LIVE like that?")
+				await say("Norb", "They said it was a FEDORA, Plorb. What was I supposed to do? Live like that?")
 			await say("Plorb", "And the last message? The one that was true?")
 			await say("Norb", "I didn't know what to do with my hands.")
 			await say("Plorb", "I wrote that one.")
 			await say("Norb", "...")
 			await say("Plorb", "Finding. A human would rather be right than warm, or fed, or invited.")
-			await say("Norb", "Well, ACTUALLY...")
+			await say("Norb", "Well, actually...")
 			await say("Plorb", "Yes?")
 			await say("Norb", "...No. That's fair.")
 			await _close(1)),
@@ -304,11 +304,11 @@ func steps() -> Array:
 			g.place.folk["Guard"].position = Vector3(35.0, 0, 12.9)
 			g.norb.position = Vector3(33.5, 0, 16.4)
 			g.norb.turn(PI, true)
-			await say("Guard", "You stood still, sir. So I went around you. It was like a DANCE.")
+			await say("Guard", "You stood still, sir. So I went around you. It was like a dance.")
 			if k > 0.9: await say("Norb", "Not moving's my best sport. I've been in training since school.")
-			else: await say("Norb", "We hit each other. A LOT. Is your eye all right? You've only got ONE.")
+			else: await say("Norb", "We hit each other. A LOT. Is your eye all right? You've only got one.")
 			await say("Plorb", "And who was meant to go first?")
-			await say("Norb", "Nobody KNOWS. Nobody's EVER known. People have DIED out there, Plorb. Of old AGE. In BANKS.")
+			await say("Norb", "Nobody knows. Nobody's EVER known. People have died out there, Plorb. Of old age. In banks.")
 			await say("Plorb", "Finding. Two humans can be stopped by one door. We suggest more doors.")
 			await _close(2)),
 
@@ -324,7 +324,7 @@ func steps() -> Array:
 			await say("Plorb", "Experiment Seven. Memory. Next door, in the lockers, there is a small umbrella. Please bring it to me.")
 			await say("Norb", "That's it? An umbrella? From next door?")
 			await say("Plorb", "That is it.")
-			await say("Norb", "I remember the serial number of a radio I had when I was NINE. I think I can manage an UMBRELLA.")
+			await say("Norb", "I remember the serial number of a radio I had when I was nine. I think I can manage an umbrella.")
 			g.hush()
 			g.cam_back()
 			g.loose(),
@@ -333,18 +333,18 @@ func steps() -> Array:
 		"on": {
 			"locker0": func() -> void:
 				if trick < 0:
-					await talk([["Norb", "A tiny umbrella. I'm INDOORS. It can't have been that."], ["Norb", "I'll go back to where I was. It'll come to me. It LIVES there."]])
+					await talk([["Norb", "A tiny umbrella. I'm indoors. It can't have been that."], ["Norb", "I'll go back to where I was. It'll come to me. It LIVES there."]])
 					G.flags["ex_lost"] = true
 				elif not G.did("ex_umb"):
-					await talk([[null, "item"], ["Norb", "I don't know what this is FOR. I don't know who I AM. But I'm TAKING it."]])
+					await talk([[null, "item"], ["Norb", "I don't know what this is for. I don't know who I AM. But I'm TAKING it."]])
 					G.flags["ex_umb"] = true
-					g.ui.goal("Go back to... somewhere", "There was a man. He had a LANYARD.")
+					g.ui.goal("Go back to... somewhere", "There was a man. He had a lanyard.")
 				else: g.bark("I've already got one. I THINK it was one."),
-			"locker1": func() -> void: g.bark("A photo. No. I'd remember if I wanted a PHOTO."),
+			"locker1": func() -> void: g.bark("A photo. No. I'd remember if I wanted a photo."),
 			"locker2": func() -> void: g.bark("Somebody's lunch. ...No. It wasn't lunch. It's ALWAYS lunch. But it wasn't."),
-			"locker3": func() -> void: g.bark("\"HANG IN THERE.\" I'm TRYING."),
+			"locker3": func() -> void: g.bark("\"HANG IN THERE.\" I'm trying."),
 			"locker4": func() -> void: g.bark("An empty hook. That's exactly what my HEAD feels like."),
-			"locker5": func() -> void: g.bark("A comb. ...No. I've got a HAT."),
+			"locker5": func() -> void: g.bark("A comb. ...No. I've got a hat."),
 			"@Plorb": func() -> void:
 				if not G.did("ex_umb"):
 					if trick >= 0: await talk([["Plorb", "The umbrella. It is in the first one. You are doing so well."]])
@@ -352,14 +352,14 @@ func steps() -> Array:
 					else: await talk([["Plorb", "It is just next door. I will wait. I am very calm."]])
 					return
 				g.lock()
-				await say("Norb", "HERE. Here it is. I did it. I went through a door TWICE.")
+				await say("Norb", "HERE. Here it is. I did it. I went through a door twice.")
 				await say("Plorb", "Oh, lovely. ...What is it for?")
-				await say("Norb", "What's it FOR? You ASKED me for it!")
+				await say("Norb", "What's it for? You ASKED me for it!")
 				await say("Plorb", "Did I? I went out for a yogurt. I came back in. And then I was just... standing here.")
 				await say("Norb", "...")
 				await say("Norb", "It's not US. It isn't ME. It's the DOORS!")
 				await say("Plorb", "...It is the doors.")
-				await say("Norb", "They TAKE it! You walk through, and they TAKE it! Who MAKES them, Plorb? Who makes ALL the DOORS?")
+				await say("Norb", "They TAKE it! You walk through, and they take it! Who makes them, Plorb? Who makes all the doors?")
 				await say("Plorb", "I am going to need a bigger clipboard.")
 				await _close(3)}}),
 
@@ -372,18 +372,18 @@ func steps() -> Array:
 		func() -> void:
 			_stood(Vector3(22.4, 0, 20.6), 180.0)
 			await _open(Vector3(22.4, 0, 19.2), 9.0)
-			await say("Plorb", "Experiment Eight. Leaving. We know how humans arrive. But we have never seen one manage to GO.")
+			await say("Plorb", "Experiment Eight. Leaving. We know how humans arrive. But we have never seen one manage to go.")
 			await say("Plorb", "We sent a team to a barbecue in Dayton. In 1998. They are still in the driveway.")
-			await say("Norb", "You came to the right STATE. I've been leaving my aunt's house since I was ELEVEN. Everybody up! No. DON'T get up. That's how you LOSE.")
+			await say("Norb", "You came to the right state. I've been leaving my aunt's house since I was eleven. Everybody up! No. DON'T get up. That's how you lose.")
 			await say("Vleem", "How do we begin?")
 			await pick(["Slap both knees", "Stand up, and go", "Out of the bathroom window"],
-				[["Norb", "Both hands. Flat. On the knees. And you say... WELP."], ["Norb", "Just stand up and GO? What is this, NEW YORK?"], ["Norb", "The window's only for WEDDINGS."]], 0)
+				[["Norb", "Both hands. Flat. On the knees. And you say... WELP."], ["Norb", "Just stand up and go? What is this, NEW YORK?"], ["Norb", "The window's only for weddings."]], 0)
 			for w: Array in [["Vleem", "Welp."], ["Blurna", "WELP."], ["Vleem 2", "Whelk."]]:
 				Sound.play("thump", -4.0)
 				await say(w[0], w[1])
 			await say("Blurna", "NOW WE GO.")
 			await pick(["Put your coat on", "Start a whole new story", "Say goodbye"],
-				[["Norb", "A COAT? A coat means you MEAN it! It's far too soon!"], ["Norb", "Now somebody remembers something. It's got to be LONG. And it can't have an ENDING."], ["Norb", "Don't say it out LOUD! They'll think you're LEAVING!"]], 1)
+				[["Norb", "A COAT? A coat means you mean it! It's far too soon!"], ["Norb", "Now somebody remembers something. It's got to be long. And it can't have an ending."], ["Norb", "Don't say it out LOUD! They'll think you're LEAVING!"]], 1)
 			await say("Vleem", "That reminds me. My cousin is a liquid.")
 			await say("Norb", "Perfect. How long have you got?")
 			await say("Vleem", "He's in a jar. No. He's in TWO jars.")
@@ -394,25 +394,25 @@ func steps() -> Array:
 					p.position = Vector3(q[1], 0, q[2])
 					p.turn(deg_to_rad(q[3]), true)
 			_stood(Vector3(21.2, 0, 18.8), 180.0)
-			await say("Norb", "Good. We're up. We've moved four feet. And now, she's going to offer you the LEFTOVERS.")
+			await say("Norb", "Good. We're up. We've moved four feet. And now, she's going to offer you the leftovers.")
 			await pick(["Say thank you, and take them", "Ask for the recipe", "Say no. Three times. Take them"],
-				[["Norb", "Just TAKE them? Without a FIGHT? She'll never RESPECT you!"], ["Norb", "That's another twenty minutes. That's not wrong. That's ADVANCED."], ["Norb", "You've got to say no. It's the LAW."]], 2)
+				[["Norb", "Just TAKE them? Without a fight? She'll never respect you!"], ["Norb", "That's another twenty minutes. That's not wrong. That's advanced."], ["Norb", "You've got to say no. It's the law."]], 2)
 			await say("Blurna", "TAKE THE GREEN.")
 			await say("Vleem", "Oh, no. I couldn't.")
 			await say("Blurna", "TAKE. THE GREEN.")
 			await say("Vleem", "I really couldn't. ...Is there a lid?")
-			await say("Norb", "Oh, that's BEAUTIFUL. Now, the doorway. This is where most people DIE.")
+			await say("Norb", "Oh, that's beautiful. Now, the doorway. This is where most people die.")
 			await pick(["Go through it", "Stand in it, for forty minutes", "Wave"],
-				[["Norb", "You can go THROUGH it? I thought it was a place you STOOD!"], ["Norb", "One foot in, one foot out. You're letting the heat out, and nobody's allowed to SAY so."], ["Norb", "The wave's for the CAR! You'll use it all UP!"]], 1)
+				[["Norb", "You can go through it? I thought it was a place you STOOD!"], ["Norb", "One foot in, one foot out. You're letting the heat out, and nobody's allowed to SAY so."], ["Norb", "The wave's for the CAR! You'll use it all UP!"]], 1)
 			await say("Vleem 2", "So. How is your knee?")
 			await say("Norb", "Which one?")
 			await say("Vleem 2", "Start with the left.")
 			await g.ui.fade(1.0, 0.5)
 			if not g.robot: await g.ui.title("FORTY MINUTES LATER", "Still on the left one", 1.6)
 			await g.ui.fade(0.0, 0.5)
-			await say("Norb", "...and THAT'S why I can't kneel on a Tuesday. All right. You're in the car. The window's down. What's LAST?")
+			await say("Norb", "...and THAT'S why I can't kneel on a Tuesday. All right. You're in the car. The window's down. What's last?")
 			await pick(["Two little honks", "One long honk", "No honk"],
-				[["Norb", "Two. Little. HONKS."], ["Norb", "One LONG one? That's a DIVORCE!"], ["Norb", "No HONK? They'd send somebody to LOOK for you!"]], 0)
+				[["Norb", "Two. Little. HONKS."], ["Norb", "One long one? That's a DIVORCE!"], ["Norb", "No honk? They'd send somebody to LOOK for you!"]], 0)
 			Sound.play("honk")
 			await g.wait(0.8)
 			await say("Plorb", "That was fifty one minutes. And... nobody has left.")
@@ -445,20 +445,20 @@ func steps() -> Array:
 			g.hush()
 			g.cam_back()
 			g.loose(),
-		{"goal": "Find all five of them", "sub": "They could be ANYWHERE. They could be right behind me.", "tick": _shadow, "at": _where,
+		{"goal": "Find all five of them", "sub": "They could be anywhere. They could be right behind me.", "tick": _shadow, "at": _where,
 		"on": {
 			"@Vleem": func() -> void:
-				if await _got(0, [["Vleem", "I am a plant."], ["Norb", "You're PINK."], ["Vleem", "I am a happy plant."]]): g.place.folk["Vleem"].pose = "cheer",
+				if await _got(0, [["Vleem", "I am a plant."], ["Norb", "You're pink."], ["Vleem", "I am a happy plant."]]): g.place.folk["Vleem"].pose = "cheer",
 			"@Vleem 2": func() -> void: await _got(1, [["Norb", "Found you! You didn't even HIDE! You're in your own SEAT!"], ["Vleem 2", "I hid in the line. Nobody has ever looked at me in the line."], ["Norb", "..."], ["Norb", "I'm sorry. That was a GOOD one."]]),
-			"@Blurna": func() -> void: await _got(2, [["Blurna", "TODAY'S SPECIAL IS NOBODY."], ["Norb", "I can see you, Blurna. You're ON the COUNTER."], ["Blurna", "NOBODY COMES WITH A SIDE OF CORN."]]),
-			"@Guard": func() -> void: await _got(3, [["Norb", "You're standing in the middle of the ROOM."], ["Guard", "I have my eye shut, sir. I can't see you. So."], ["Norb", "That's not how it WORKS."], ["Guard", "It has worked on every shift so far."]]),
-			"@Gus": func() -> void: await talk([["Gus", "Howdy, Norb."], ["Norb", "GUS? Are you PLAYING?"], ["Gus", "Nope. I just come up for the mints."]]),
+			"@Blurna": func() -> void: await _got(2, [["Blurna", "TODAY'S SPECIAL IS NOBODY."], ["Norb", "I can see you, Blurna. You're ON the counter."], ["Blurna", "NOBODY COMES WITH A SIDE OF CORN."]]),
+			"@Guard": func() -> void: await _got(3, [["Norb", "You're standing in the middle of the room."], ["Guard", "I have my eye shut, sir. I can't see you. So."], ["Norb", "That's not how it works."], ["Guard", "It has worked on every shift so far."]]),
+			"@Gus": func() -> void: await talk([["Gus", "Howdy, Norb."], ["Norb", "GUS? Are you playing?"], ["Gus", "Nope. I just come up for the mints."]]),
 			"@Plorb": func() -> void:
 				if found < 4:
-					await talk([[["Norb", "Not NOW, Plorb. I'm looking for you."], ["Norb", "Have you seen Plorb? About your height. LANYARD."], ["Norb", "Shh. If we're quiet, we might hear him."], ["Norb", "He's GOOD. I'll give him that. You could learn from him."]][found]])
+					await talk([[["Norb", "Not NOW, Plorb. I'm looking for you."], ["Norb", "Have you seen Plorb? About your height. LANYARD."], ["Norb", "Shh. If we're quiet, we might hear him."], ["Norb", "He's good. I'll give him that. You could learn from him."]][found]])
 					return
 				g.lock()
-				await say("Norb", "Four. That's four. There's only Plorb left. And he's VANISHED. He's a MASTER.")
+				await say("Norb", "Four. That's four. There's only Plorb left. And he's vanished. He's a master.")
 				await say("Plorb", "Sir.")
 				await say("Norb", "Not NOW, Plorb, I'm...")
 				g.face(g.norb, g.place.folk["Plorb"])
@@ -481,15 +481,15 @@ func steps() -> Array:
 			_stood(Vector3(5.5, 0, 8.6), 90.0)
 			await _open(Vector3(7.0, 0, 8.4), 8.5)
 			await say("Vleem", "Ten stamps. Congratulations. The tenth one's free.")
-			await say("Norb", "Free HOW? They were ALL free. You TOOK me.")
-			await say("Vleem", "The tenth one's YOURS. You do it. Here's the clipboard.")
+			await say("Norb", "Free how? They were ALL free. You took me.")
+			await say("Vleem", "The tenth one's yours. You do it. Here's the clipboard.")
 			await say("Norb", "...I get to experiment on you?")
 			await say("Plorb", "I have moved the duck, so that you can reach it.")
-			await say("Norb", "Eleven years I've waited for this. All right, space man. No more GAMES. I ask the questions.")
+			await say("Norb", "Eleven years I've waited for this. All right, space man. No more games. I ask the questions.")
 			await pick(["\"What do you do when you're NOT doing this?\"", "\"Do you ever get anything RIGHT?\"", "\"What's the DUCK for?\""],
 				[["Plorb", "I have a small boat. I have never been in it. I like knowing that it's there."], ["Plorb", "Once. In April. I had it framed. It turned out to be wrong."], ["Plorb", "The duck was always for me."]])
-			await say("Norb", "...Interesting. I'm writing that down. I'm drawing a little BOAT.")
-			await say("Norb", "Next. Reflexes. Which one of these is your KNEE?")
+			await say("Norb", "...Interesting. I'm writing that down. I'm drawing a little boat.")
+			await say("Norb", "Next. Reflexes. Which one of these is your knee?")
 			await say("Plorb", "That is a very personal question.")
 			g.hush()
 			await g.play(HandsOn.play("knees"))
@@ -503,14 +503,14 @@ func steps() -> Array:
 			await g.wait(0.8)
 			await say("Plorb", "...")
 			await say("Plorb", "We have been to four hundred planets. Why did nobody write this down?")
-			await say("Norb", "I DID. It's a forty page thread. It's got one reply.")
+			await say("Norb", "I did. It's a forty page thread. It's got one reply.")
 			await say("Plorb", "What will you put? In the box, at the end?")
 			await pick(["\"Subject is all right.\"", "\"Needs more testing. A LOT more.\"", "\"Friend. UNCONFIRMED.\""],
 				[["Plorb", "All right. ...ALL right. Can I have that framed?"], ["Plorb", "Oh, good. I was worried it was over."], ["Plorb", "Unconfirmed is the best one we have. That is how we file the Moon."]])
 			await say("Vleem", "I'm meant to give you a gift now. It's a tote bag. We've run out of tote bags.")
 			await say("Norb", "Then what's that?")
 			await say("Vleem", "That's the duck.")
-			await say("Norb", "...I'll need it on a HAT.")
+			await say("Norb", "...I'll need it on a hat.")
 			await _close(6)),
 	]
 
@@ -527,15 +527,15 @@ func _doors(_dt: float) -> void:
 		Sound.play("bonk", -10.0)
 		if trick < 0:
 			G.flags["ex_lost"] = true
-			g.ui.goal("What did I come in here for?", "I was in the lab. I had a PURPOSE. I had a FACE on.")
+			g.ui.goal("What did I come in here for?", "I was in the lab. I had a purpose. I had a FACE on.")
 			g.bark("...What did I come in here for?")
 		else:
 			g.ui.goal(["Get the... brumella. The bumbershoe?", "My hand says \"UM\". Um WHAT?", "There's string on my finger. WHY?"][trick], "It's one of these. It's the FIRST one. I don't know how I know that.")
-			g.bark(["Umbrella umbrella umbrella brumella bramble... BANANA?", "It says \"UM\". I've SLEPT on it. It just says \"UM\".", "Who tied this on? Is it a CLUE?"][trick])
+			g.bark(["Umbrella umbrella umbrella brumella bramble... BANANA?", "It says \"UM\". I've SLEPT on it. It just says \"UM\".", "Who tied this on? Is it a clue?"][trick])
 	elif at.x > 44.0 and forgot:
 		forgot = false
 		if trick < 0: _remind()
-		else: g.ui.goal("Fetch the umbrella", "UMBRELLA. It's an UMBRELLA. It was an umbrella ALL ALONG.")
+		else: g.ui.goal("Fetch the umbrella", "UMBRELLA. It's an umbrella. It was an umbrella ALL ALONG.")
 
 
 func _remind() -> void:
@@ -543,9 +543,9 @@ func _remind() -> void:
 	g.lock()
 	await say("Norb", "UMBRELLA! It was an UMBRELLA! It was in here the whole TIME!")
 	await say("Plorb", "You came back without it.")
-	await say("Norb", "It got TAKEN from me. Out of my HEAD. I'm not falling for it twice.")
+	await say("Norb", "It got TAKEN from me. Out of my head. I'm not falling for it twice.")
 	trick = await g.ask(["Say it all the way there", "Write it on your hand", "Tie some string on your finger"])
-	await say("Norb", ["Umbrella. Umbrella. Umbrella. Umbrella.", "I'm writing it on my HAND. My hand goes where I go.", "String. On the finger. Nobody's ever forgotten STRING."][trick])
+	await say("Norb", ["Umbrella. Umbrella. Umbrella. Umbrella.", "I'm writing it on my hand. My hand goes where I go.", "String. On the finger. Nobody's ever forgotten string."][trick])
 	g.hush()
 	forgot = false
 	g.ui.goal("Fetch the umbrella", "Next door. First locker. I'm READY for it this time.")
@@ -570,8 +570,8 @@ func _got(k: int, lines: Array) -> bool:
 	found += 1
 	Sound.play("ding")
 	await talk(lines)
-	if found < 4: g.ui.goal("Find all five of them", "That's %d. %s" % [found, ["", "I can SMELL the rest of them.", "This ship's got a lot of corners.", "Two left. And one of them's Plorb. He could be ANYWHERE."][found]])
-	else: g.ui.goal("Find Plorb", "He's not in any of the rooms. He's GOOD. Has anybody ASKED somebody?")
+	if found < 4: g.ui.goal("Find all five of them", "That's %d. %s" % [found, ["", "I can SMELL the rest of them.", "This ship's got a lot of corners.", "Two left. And one of them's Plorb. He could be anywhere."][found]])
+	else: g.ui.goal("Find Plorb", "He's not in any of the rooms. He's good. Has anybody ASKED somebody?")
 	return true
 
 
@@ -606,9 +606,9 @@ class Reply extends Mini:
 	const POSTS := [
 		["HatFan_12", "A trilby and a fedora are the same hat.", "Well, actually, the brim on a", 7.0],
 		["MoonDad", "The Moon is closer in the summer. That's why it's hot.", "Oh, my sweet summer child. The", 8.5],
-		["Gary", "A tender is just a long nugget.", "GARY. Sit DOWN, Gary. I am going", 10.0],
+		["Gary", "A tender is just a long nugget.", "GARY. Sit down, Gary. I am going", 10.0],
 		["TownBoard", "Nothing has ever happened in Ohio.", "Here is a list of 412 things, in", 11.5],
-		["Brad_Debunks", "norb is probably just making it up lol", "Oh, am I, BRADLEY? Because I have", 13.0],
+		["Brad_Debunks", "norb is probably just making it up lol", "Oh, am I, Bradley? Because I have", 13.0],
 		["Somebody", "I think TruthHound_88 was right, you know.", "", 0.0],
 	]
 	const LONG := 8.0
@@ -696,7 +696,7 @@ class Reply extends Mini:
 
 class After extends Mini:
 	## They both go left. They both go right. Somebody's got to stop.
-	const SORRY := [["Sorry!", "Sorry, sir!"], ["You go.", "YOU go, sir."], ["I'm going left.", "I am also left."], ["RIGHT. Going right.", "Right. Right!"], ["We live here now.", "I'll get us a lamp."], ["This is my whole LIFE.", "It is a nice hall, sir."]]
+	const SORRY := [["Sorry!", "Sorry, sir!"], ["You go.", "YOU go, sir."], ["I'm going left.", "I am also left."], ["RIGHT. Going right.", "Right. Right!"], ["We live here now.", "I'll get us a lamp."], ["This is my whole life.", "It is a nice hall, sir."]]
 	var x := 0.0
 	var gx := 0.0
 	var side := 0.0 # which way they've both gone

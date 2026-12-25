@@ -7,14 +7,14 @@ extends RefCounted
 const INFO := {"name": "Second Helpings", "sign": "SECOND HELPINGS", "wide": 6.8, "who": "Bernadine", "hours": [9, 18, "\"NO, YOU CAN'T HAVE IT BACK.\""], "stands": [7.7, 2.0, 0],
 	"wall": "8a6a8a", "trim": "4a3a5a", "floor": "a08868", "paint": "d8c8a8", "paint_p": 8, "glow": "f8e0c0", "light": "ffe8c8", "roof": "4a4250",
 	"shut": "Shut. Everything in there's been in somebody else's house. It knows how to wait.", "poor": "You're $%d short, sugar. I'd haggle, but I'd win.",
-	"quiet": "That's the bags done. Somebody'll clean out a garage by tonight. Somebody always does.", "wants": "It's had one owner. He bought it in the spring, and he got up in the FALL. That's a review.",
+	"quiet": "That's the bags done. Somebody'll clean out a garage by tonight. Somebody always does.", "wants": "It's had one owner. He bought it in the spring, and he got up in the fall. That's a review.",
 	"verbs": {"sh_bags": "Sort the bags", "sh_coat": "Look in the coat pocket", "sh_recline": "Look at the recliner", "sh_mugs": "Read the mugs", "lr_recline": "Lean back"}}
 const NAMES := {"Bernadine": "d8a8e0"}
 const LOOKS := {"Bernadine": {"skin": "8a5a44", "hair": "4a3a3c", "hair_style": "bun", "top": "b8689a", "pat": 16, "legs": "4a3a5a", "glasses": "e8c040", "belly": 0.3, "tall": 0.96}}
 const NEWS := {"sh_th": {"when": ["card", 9], "in": "pudding", "thing": "sh_th_door", "say": ["A thrift store", "Second Helpings. Everything the town's ever thrown out, with a PRICE on it."], "c": "d8a8e0"}}
-const MEDALS := {"sh_coat": ["Out Of Pocket", "I read all the notes, and I put every one of them back. That's not snooping. That's being a LIBRARY.", "Read all ten notes in the brown coat at Second Helpings."]}
-const FACTS := ["The first people to wear secondhand clothes were everybody. There was only the one BEAR.", "Every lost sock's got a brother somewhere, telling people he's an only CHILD.",
-	["@Bernadine", "She can tell you who gave anything in here, and why. She doesn't. She just raises one EYEBROW."], ["@Bernadine", "She's never thrown out a photograph. There's a whole wall of other people's uncles. She says good morning to them."]]
+const MEDALS := {"sh_coat": ["Out Of Pocket", "I read all the notes, and I put every one of them back. That's not snooping. That's being a library.", "Read all ten notes in the brown coat at Second Helpings."]}
+const FACTS := ["The first people to wear secondhand clothes were everybody. There was only the one bear.", "Every lost sock's got a brother somewhere, telling people he's an only child.",
+	["@Bernadine", "She can tell you who gave anything in here, and why. She doesn't. She just raises one eyebrow."], ["@Bernadine", "She's never thrown out a photograph. There's a whole wall of other people's uncles. She says good morning to them."]]
 const HELLO := [["Bernadine", "Come in, sugar. Are you dropping off, or picking up?"], ["Norb", "I'm investigating."], ["Bernadine", "Picking up, then."], ["Norb", "Is any of this stolen?"], ["Bernadine", "It's donated."], ["Norb", "And nobody's asked for any of it back?"],
 	["Bernadine", "Sugar, your mother brings me a bag every spring."], ["Norb", "...What's in it?"], ["Bernadine", "Things you haven't noticed."]]
 const TALK := [
@@ -35,15 +35,15 @@ const NOTES := [
 	["J", "I was by the toaster. J."],
 	["M", "Green scarf? M."],
 	["J", "Green scarf. Thursday, two o'clock, by the coat. I'll be the one who isn't trying it on. J."]]
-const SAID := ["There's a note. In a pocket. It's not to me. It's to WHOEVER. That's also me.", "Somebody ANSWERED. In the same pocket. It's a mail system. It's got no stamps. It's PERFECT.", "I folded it back up. Same creases. You'd never KNOW.", "It's a cookie tin NOW. It doesn't talk about the war.",
-	"They're asking questions. That's good technique. I'd have asked about the coat.", "He keeps his hats in a cookie tin. That's... that would WORK.", "They were in the same ROOM. They were both in the ROOM.", "He was by the toaster. HE WAS BY THE TOASTER.", "She KNOWS. She's put it together from a SCARF. She's better than me.",
-	"Thursday. I'm not going to come and look. That's THEIRS. ...I've written down that it's Thursday."]
+const SAID := ["There's a note. In a pocket. It's not to me. It's to whoever. That's also me.", "Somebody answered. In the same pocket. It's a mail system. It's got no stamps. It's perfect.", "I folded it back up. Same creases. You'd never know.", "It's a cookie tin now. It doesn't talk about the war.",
+	"They're asking questions. That's good technique. I'd have asked about the coat.", "He keeps his hats in a cookie tin. That's... that would work.", "They were in the same room. They were both in the room.", "He was by the toaster. HE WAS BY THE TOASTER.", "She knows. She's put it together from a scarf. She's better than me.",
+	"Thursday. I'm not going to come and look. That's theirs. ...I've written down that it's Thursday."]
 
 
 static func inside(p: Place, x: int, z: int) -> void:
 	p.put("sh_rail", x + 2.4, z + 0.8, 0, {}, Shops.u("sh_coat", "The coats"))
 	p.put("bar", x + 7.6, z + 3.0, 0, {"w": 2.6, "c": "4a3a5a", "till": 1, "wood": 1})
-	p.put("sh_uncles", x + 7.4, z + 0.12, 0, {}, Shops.u("sh_uncles", "Other people's uncles", "Forty photographs of men holding fish. It's the same fish. It has to be the same FISH.", 3.4).merged({"free": true}))
+	p.put("sh_uncles", x + 7.4, z + 0.12, 0, {}, Shops.u("sh_uncles", "Other people's uncles", "Forty photographs of men holding fish. It's the same fish. It has to be the same fish.", 3.4).merged({"free": true}))
 	p.put("sh_mugs", x + 0.4, z + 3.6, 90, {}, Shops.u("sh_mugs", "The mugs"))
 	p.put("sh_recline", x + 3.9, z + 4.1, 0, {}, Shops.u("sh_recline", "The Recliner"))
 	p.put("lamp", x + 5.1, z + 4.0)
@@ -58,11 +58,11 @@ static func job() -> ShJob: return Sort.new()
 static func uses(s: Story, id: String) -> bool:
 	var g := s.g
 	match id:
-		"sh_bags": await Shops.work(s, "th", Sort.new(), ["You've put a lamp in with the pants. Somebody's going to try it ON.", "That's a good clean pile, sugar. I'll fish the spoon out of the books.", "Not one thing out of place. You've got a gift. I'd have guessed it was the hat."])
+		"sh_bags": await Shops.work(s, "th", Sort.new(), ["You've put a lamp in with the pants. Somebody's going to try it on.", "That's a good clean pile, sugar. I'll fish the spoon out of the books.", "Not one thing out of place. You've got a gift. I'd have guessed it was the hat."])
 		"sh_recline": await Shops.buy(s, "recline")
-		"sh_mugs": g.bark(Fresh.of(["\"WORLD'S BEST DAD.\" There's six of them. There can't be SIX. Somebody's LYING.", "\"I HATE MONDAYS.\" It doesn't say why. It's scared to.", "This one says \"TODD\". Just \"TODD\". He gave it away. What happened, TODD?", "\"WORLD'S OKAYEST GOLFER.\" That's a man who's looked at the EVIDENCE."]))
+		"sh_mugs": g.bark(Fresh.of(["\"WORLD'S BEST DAD.\" There's six of them. There can't be six. Somebody's lying.", "\"I HATE MONDAYS.\" It doesn't say why. It's scared to.", "This one says \"TODD\". Just \"TODD\". He gave it away. What happened, Todd?", "\"WORLD'S OKAYEST GOLFER.\" That's a man who's looked at the evidence."]))
 		"sh_coat": await _coat(s)
-		"lr_recline": g.bark(Fresh.of(["I leaned back. I can see the ceiling. It's been up there this whole TIME.", "It's got a lever. I'm not lazy. I'm being OPERATED.", "Whoever had this before me had very good opinions. I can feel them."]))
+		"lr_recline": g.bark(Fresh.of(["I leaned back. I can see the ceiling. It's been up there this whole time.", "It's got a lever. I'm not lazy. I'm being operated.", "Whoever had this before me had very good opinions. I can feel them."]))
 		_: return false
 	return true
 
@@ -71,11 +71,11 @@ static func _coat(s: Story) -> void:
 	var g := s.g
 	var n := Shops.num("th_notes")
 	if n >= NOTES.size():
-		g.bark(Fresh.of(["The pocket's empty. That's GOOD. That's the best an empty pocket's ever been.", "It's just a coat now. It did its job. It can RETIRE."]))
+		g.bark(Fresh.of(["The pocket's empty. That's good. That's the best an empty pocket's ever been.", "It's just a coat now. It did its job. It can retire."]))
 		return
 	var next := int(Shops.box().get("th_next", 0))
 	if next > int(G.seconds) and next < int(G.seconds) + 301:
-		g.bark(Fresh.of(["It's the same note. They've got to have time to ANSWER.", "Nothing new. I can't rush them. It's a very slow pocket.", "Not yet. I'm not reading it twice. All right, I've read it twice."]))
+		g.bark(Fresh.of(["It's the same note. They've got to have time to answer.", "Nothing new. I can't rush them. It's a very slow pocket.", "Not yet. I'm not reading it twice. All right, I've read it twice."]))
 		return
 	Shops.box()["th_next"] = int(G.seconds) + 300
 	Shops.add("th_notes")
@@ -140,7 +140,7 @@ class Sort extends ShJob:
 		fine = pile == q[1]
 		if fine: o.out.good += 1
 		o.out.pay = int(o.out.good / 2)
-		said = ["Good.", "That's right.", "In it goes.", "Next!"][n % 4] if fine else ("Too slow. " if pile < 0 else "") + ["It goes with the clothes.", "It goes with the books.", "It goes in the kitchen pile.", "Somebody's going to want that BACK."][q[1]]
+		said = ["Good.", "That's right.", "In it goes.", "Next!"][n % 4] if fine else ("Too slow. " if pile < 0 else "") + ["It goes with the clothes.", "It goes with the books.", "It goes in the kitchen pile.", "Somebody's going to want that back."][q[1]]
 		told = 1.4
 		Sound.play("tick" if fine else "bonk", -6.0, 1.0 + (n % 5) * 0.06)
 		n += 1

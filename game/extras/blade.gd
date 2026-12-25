@@ -8,7 +8,7 @@ const SPOT := Vector3(22.2, 0, 19.8)
 const NAMES := {"Master Doug": "9ad8a8", "Carol, off camera": "e8b0c8", "Winston": "7ac87a"}
 const LOOKS := {"Master Doug": {"skin": "e0b090", "hair": "b8b4ac", "hair_style": "long", "beard": "full", "top": "f0ece0", "coat": "e8e0c8", "legs": "8a7a5a", "belly": 0.5, "tall": 1.02}}
 const HATS := [["bl_headband", "The Headband", "It's a towel. Doug says it always was.", "won"]]
-const MEDALS := {"bl_way": ["The Way of the Blade", "I beat a melon. By not. It's hard to explain.", "Watch all of somebody's tapes."], "bl_rivals": ["Undefeated On This Street", "I bowed eight times. My back's gone. I'd do it AGAIN.", "Beat everybody who turns up with a pool noodle."], "bl_two": ["Two Car Garage", "There's nothing above it. There's a ROOF above it.", "Practice until the fruit writes to its family."]}
+const MEDALS := {"bl_way": ["The Way of the Blade", "I beat a melon. By not. It's hard to explain.", "Watch all of somebody's tapes."], "bl_rivals": ["Undefeated On This Street", "I bowed eight times. My back's gone. I'd do it again.", "Beat everybody who turns up with a pool noodle."], "bl_two": ["Two Car Garage", "There's nothing above it. There's a ROOF above it.", "Practice until the fruit writes to its family."]}
 
 ## [the drill, the name of the tape, where the next one is (place, x, z, turn), and what he's told about that]
 const TAPES := [
@@ -37,7 +37,7 @@ const RIVALS := [
 	["Town Mime", 0.6, "He hasn't said a word. He's got a lot to say.", ["", "f4f0ec", "1c1a1e", "flat", "e8e8ec"], {"fakes": ["(A WALL.)", "(A ROPE.)", "(WIND.)"], "mute": true, "word": "!"}, "...", "(He's in a box. He's put himself in a box.)", "(He's leaning on nothing. He's leaning on it SMUGLY.)"],
 	["Ms. Quill", 0.56, "Quiet, please.", ["", "e8d0b8", "b8b4ac", "bun", "6a5a7a"], {"fakes": ["shh.", "overdue.", "not yet, mr. plunkett."], "small": true, "word": "now, please"}, "I shall say it once, Mr. Plunkett. In my inside voice.", "I have never been outdrawn. I've been outshouted.", "You were listening for something louder. People do."],
 	["Regular Steve", 0.52, "HE HAS READ ABOUT FIGHTING.", ["", "e8c8a8", "4a3a2a", "flat", "c8b48a"], {"fakes": ["NOW-ISH.", "N0T YET.", "KNOW.", "NOON.", "NEW."], "side": true, "busy": true}, "I WILL STRIKE YOU WITH THE FOAM OF FRIENDSHIP.", "MY FOAM IS BENT. IS MY FOAM ALL RIGHT.", "I HAVE DEFEATED THE HOST. IS THERE CAKE."],
-	["Mom", 0.47, "She's got the laundry under one arm.", ["", "e8b898", "a8a09a", "curls", "c87a8a"], {"fakes": ["DINNER!", "SHOES!", "IS THAT CLEAN?", "NORBERT.", "SOCKS!"], "busy": true, "late": 7.0}, "Oh, is it my turn? Hold the pegs, hon.", "Well done, sweetie. Now wash that. It's been on the GROUND.", "I raised you, hon. I know when you're going to do things."],
+	["Mom", 0.47, "She's got the laundry under one arm.", ["", "e8b898", "a8a09a", "curls", "c87a8a"], {"fakes": ["DINNER!", "SHOES!", "IS THAT CLEAN?", "NORBERT.", "SOCKS!"], "busy": true, "late": 7.0}, "Oh, is it my turn? Hold the pegs, hon.", "Well done, sweetie. Now wash that. It's been on the ground.", "I raised you, hon. I know when you're going to do things."],
 ]
 const RANKS := [[0, "Person With Sword"], [8, "Fruit Acquaintance"], [14, "Junior Carport"], [20, "Carport"], [26, "Senior Carport"], [32, "Two Car Garage"]]
 
@@ -134,11 +134,11 @@ static func use(s: Story, id: String) -> bool:
 			g.near = ""
 			Sound.play("item")
 			g.ui.toast(TAPES[k].name, "It plays on the television in the yard, up past the car.", UI.AMBER)
-			g.bark(["", "Somebody's written \"DO NOT TAPE OVER\" on it. And then taped over it. And then apologized.", "It was in the clearance bin. It WAS the clearance bin.", "The first half's somebody's wedding. He comes in on the CAKE.", "There's hay in it. That's probably the soundtrack.", "It's got a ticket on it. It paid its own FARE.", "It's addressed to me. In pen. How does he know my NAME?"][k])
+			g.bark(["", "Somebody's written \"DO NOT TAPE OVER\" on it. And then taped over it. And then apologized.", "It was in the clearance bin. It WAS the clearance bin.", "The first half's somebody's wedding. He comes in on the cake.", "There's hay in it. That's probably the soundtrack.", "It's got a ticket on it. It paid its own fare.", "It's addressed to me. In pen. How does he know my name?"][k])
 			G.save()
 		"bl_tv": await _television(s)
 		"bl_stand":
-			g.bark(Fresh.of(["That melon hasn't blinked since Tuesday.", "One of them's a tomato. He says he's a fruit. He's got a LETTER.", "I nodded at the pineapple. It didn't nod back. RESPECT.", "The grape's got a look about it.", "They're lined up smallest to tallest. It's like a school PHOTO.", "A banana's never beaten me. It's come close."]))
+			g.bark(Fresh.of(["That melon hasn't blinked since Tuesday.", "One of them's a tomato. He says he's a fruit. He's got a letter.", "I nodded at the pineapple. It didn't nod back. It's a professional.", "The grape's got a look about it.", "They're lined up smallest to tallest. It's like a school photo.", "A banana's never beaten me. It's come close."]))
 		"bl_dummy":
 			Sound.play("squeak", -6.0)
 			g.bark(Fresh.of(["Mom's old dressmaking dummy. She's undefeated.", "I bowed. She didn't. That's how you know who's the master.", "She's a size eight. In COMBAT.", "I've apologized to her twice. It's called honor.", "She's on a wheel. That's an unfair advantage. For somebody.", "We circled. Well, I circled. She let me TIRE myself."]))
@@ -167,7 +167,7 @@ static func hat(which: String, m: Kit.Mesher, y: float) -> bool:
 static func _open(s: Story) -> void:
 	var g := s.g
 	await g.talk([
-		["Norb", "It's come. It's finally COME."],
+		["Norb", "It's come. It's finally come."],
 		["Norb", "\"The Midnight Whisper. Genuine style katana. Allow six to eight weeks.\" I ordered this in 2011."]])
 	Sound.play("rustle")
 	g.place.remove("bl_box")
@@ -175,7 +175,7 @@ static func _open(s: Story) -> void:
 	box()["got"] = true
 	_dojo(g.place)
 	await g.talk([
-		["Norb", "It's so LIGHT. It's got a sticker on it. \"For display. Not for fruit.\""],
+		["Norb", "It's so light. It's got a sticker on it. \"For display. Not for fruit.\""],
 		["Norb", "There's a video tape. And a stand. And a coupon for a second katana."],
 		["Mom", "Norbert? Is that a sword, hon?"],
 		["Norb", "It's a DISCIPLINE, Mother!"],
@@ -208,7 +208,7 @@ static func _television(s: Story) -> void:
 	var tries := int(box().get("tries", 0)) + 1
 	if how < 0.5 and tries < 3:
 		box()["tries"] = tries
-		await g.talk([["Master Doug", ["Good. Now rewind me, and we'll never mention it.", "I can't see you. It's a tape. But I've got a FEELING."][tries - 1]], ["Norb", "He's right. How's he RIGHT?"]])
+		await g.talk([["Master Doug", ["Good. Now rewind me, and we'll never mention it.", "I can't see you. It's a tape. But I've got a feeling."][tries - 1]], ["Norb", "He's right. How's he right?"]])
 		G.save()
 		return
 	box()["tries"] = 0
@@ -234,14 +234,14 @@ static func _before(k: int) -> Array:
 	[["Master Doug", "Is it on? The light's on. Hello. I'm Master Doug, and this is my carport."],
 		["Master Doug", "Many people will tell you that a sword is a weapon. Those people have not paid for a video."],
 		["Master Doug", "Today: fruit. It'll come at you. When it's in the ring, cut it the way the arrow goes."],
-		["Norb", "He's so CALM. He's standing next to a RAKE, and he's calm."]],
+		["Norb", "He's so calm. He's standing next to a RAKE, and he's calm."]],
 	[["Master Doug", "Welcome back. You came back. My brother in law said nobody would come back."],
 		["Master Doug", "Today we stand on one leg on a cinder block. If you wobble, wobble the other way."],
 		["Carol, off camera", "Doug? Do you want your sandwich?"],
 		["Master Doug", "...I do not want my sandwich. That was the first lesson."],
 		["Norb", "He didn't even LOOK at it."]],
 	[["Master Doug", "The Draw. You stand. The fruit stands. Then somebody goes first."],
-		["Master Doug", "Don't go when a car honks. Don't go when Carol shouts. Go when it's TIME. It'll say so. It's a very clear tape."],
+		["Master Doug", "Don't go when a car honks. Don't go when Carol shouts. Go when it's time. It'll say so. It's a very clear tape."],
 		["Norb", "I've been training for this. I once beat a microwave to the beep."]],
 	[["Master Doug", "The Forms. Nobody knows who invented them. It was me, on a Sunday."],
 		["Master Doug", "Watch what I do. Then do it back. If you get lost, end with a bow, and people will clap."],
@@ -252,33 +252,33 @@ static func _before(k: int) -> Array:
 		["Norb", "He's by himself. There's only one chair in the carport now."]],
 	[["Master Doug", "The Second Draw. It's the same as the first draw, and the fruit's had a worse life."],
 		["Master Doug", "I'll be honest with you. I've never been in a fight. I've been in a carport."],
-		["Norb", "...That's the bravest thing anybody's ever said on a VIDEO."]],
+		["Norb", "...That's the bravest thing anybody's ever said on a video."]],
 	[["Master Doug", "This is the last tape. I only made one. I thought, if somebody gets this far, I'd like to know who it is."],
 		["Master Doug", "There's a melon in the box. His name's Winston. I've had him in front of me for eleven weeks. I couldn't do it."],
 		["Master Doug", "He isn't afraid of me. Maybe he'll be afraid of you."],
-		["Norb", "He's on the stand. He's been on the stand the whole TIME."],
+		["Norb", "He's on the stand. He's been on the stand the whole time."],
 		["Winston", "..."],
-		["Norb", "He's not even SWEATING."]],
+		["Norb", "He's not even sweating."]],
 	][k]
 
 
 static func _after(k: int) -> Array:
 	return [
 	[["Master Doug", "If any of the fruit is now in two pieces, congratulations. You've had lunch."],
-		["Norb", "I'm sticky up to the ELBOW. I'm a WARRIOR."]],
+		["Norb", "I'm sticky up to the elbow. I'm a warrior."]],
 	[["Master Doug", "Get down now. Slowly. It's only a block, but it's further than you think."],
 		["Norb", "I can't feel my leg. I think that's ENLIGHTENMENT."]],
 	[["Master Doug", "You'll notice the fruit didn't draw at all. It never does. That's why it's so frightening."],
-		["Norb", "I'm faster than a LEMON. Put that on my stone."]],
+		["Norb", "I'm faster than a lemon. Put that on my stone."]],
 	[["Master Doug", "Beautiful. That last one's called Heron Returns A Sweater. Carol named it."],
-		["Mrs. Hendershot", "4:15 PM. He's dancing. I've put it under \"dancing\"."],
+		["Mrs. Hendershot", "{clock}. He's dancing. I've put it under \"dancing\"."],
 		["Norb", "It's a FORM, Ida!"]],
 	[["Master Doug", "That was too much fruit for one man. I've been leaving it on people's porches."],
 		["Master Doug", "They wave now. They never used to wave."],
 		["Norb", "...Huh."]],
 	[["Master Doug", "You don't need me for this any more. I'd like it if you watched the last one, though."],
-		["Norb", "He looked right at the camera. He looked right at ME."]],
-	[["Norb", "He just... fell off. He rolled off the stand, and he OPENED."],
+		["Norb", "He looked right at the camera. He looked right at me."]],
+	[["Norb", "He just... fell off. He rolled off the stand, and he opened."],
 		["Master Doug", "If you're seeing this bit, you didn't swing. Good. I hoped you wouldn't. I've never cut anything that didn't want to be lunch."],
 		["Master Doug", "That's the whole Way. You get very good at it. And then you make somebody a fruit salad."],
 		["Mom", "Norbert! What's all this? Is this for ME?"],
@@ -311,9 +311,9 @@ static func _practice(s: Story) -> void:
 		var old := rank()
 		await _drill(g, {"draw": "practice"}.get(l[i][0], l[i][0]) if l[i][0] != "still" and l[i][0] != "forms" else l[i][0] + "+")
 		if best(l[i][0]) > was:
-			g.bark("%d! That's a RECORD. It's not a big sport, but I'm winning it." % best(l[i][0]))
+			g.bark("%d! That's a record. It's not a big sport, but I'm winning it." % best(l[i][0]))
 		else:
-			g.bark(Fresh.of(["The fruit had the sun behind it.", "I LET it win. That's called hospitality.", "Again. Tomorrow. When my arm's back.", "That was a draw. The melon would tell you the same.", "I pulled that last one. It had a family."]))
+			g.bark(Fresh.of(["The fruit had the sun behind it.", "I LET it win. It's a guest.", "Again. Tomorrow. When my arm's back.", "That was a draw. The melon would tell you the same.", "I pulled that last one. It had a family."]))
 		if rank() != old:
 			Sound.play("win")
 			g.ui.toast("New rank: " + rank(), "There's no certificate. He's making one.", Color("ffd27a"))
@@ -332,16 +332,16 @@ static func _rival(s: Story) -> void:
 		await g.play(m)
 		var was := best("gauntlet")
 		_keep("gauntlet", m.won)
-		if m.won == l.size(): g.bark("ALL of them. In a ROW. I'm going to need a chair, and a statue.")
-		else: g.bark("%d of eight%s. They brought SNACKS. It's hard to focus." % [m.won, ", and that's my best" if m.won > was else ""])
+		if m.won == l.size(): g.bark("ALL of them. In a row. I'm going to need a chair, and a statue.")
+		else: g.bark("%d of eight%s. They brought snacks. It's hard to focus." % [m.won, ", and that's my best" if m.won > was else ""])
 		G.save()
 		return
 	var q: Array = RIVALS[k]
-	await g.talk([[q[0], q[5]], ["Norb", "Three rounds. Only the NOODLE gets hurt. My mother's WATCHING." if q[0] != "Mom" else "Three rounds. Only the NOODLE gets hurt. It's YOUR rule."]])
+	await g.talk([[q[0], q[5]], ["Norb", "Three rounds. Only the NOODLE gets hurt. My mother's watching." if q[0] != "Mom" else "Three rounds. Only the NOODLE gets hurt. It's your rule."]])
 	var m := Duel.new({"foes": [q, q, q], "title": "%s, WITH A NOODLE" % (q[0] as String).to_upper(), "once": true})
 	await g.play(m)
 	if m.won < 2:
-		await g.talk([[q[0], q[7]], ["Norb", "Best of five. ...Best of FIFTY."]])
+		await g.talk([[q[0], q[7]], ["Norb", "Best of five. ...Best of fifty."]])
 		return
 	box()["rivals"] = k + 1
 	Sound.play("win")
@@ -383,9 +383,9 @@ static func _drill(g: Game, which: String) -> float:
 			return k
 		"gerald":
 			await g.play(play("gerald1"))
-			await g.talk([["Winston", "..."], ["Norb", "He took that like it was WEATHER. Fine. The Forms. ALL the Forms."]])
+			await g.talk([["Winston", "..."], ["Norb", "He took that like it was weather. Fine. The Forms. ALL the Forms."]])
 			await g.play(play("gerald2"))
-			await g.talk([["Winston", "..."], ["Norb", "He's seen it before. He's seen EVERYTHING before. He's a MELON."], ["Norb", "Okay. One cut. Him and me. When it's time."]])
+			await g.talk([["Winston", "..."], ["Norb", "He's seen it before. He's seen EVERYTHING before. He's a melon."], ["Norb", "Okay. One cut. Him and me. When it's time."]])
 			await g.play(play("gerald3"))
 			return 1.0
 	return 1.0
@@ -844,7 +844,7 @@ class Duel extends Mini:
 		if state == 1:
 			ok = true
 			won += 1
-			said = "%.2f SECONDS." % took
+			said = "%.2f seconds." % took
 			Sound.play("snip")
 			state = 2
 			return
@@ -868,7 +868,7 @@ class Duel extends Mini:
 			at = maxf(at, clock + 1.6)
 
 	func _draw() -> void:
-		frame(o.get("title", "THE DRAW"), "%s: draw. But only when it says NOW." % Controls.key("use"))
+		frame(o.get("title", "THE DRAW"), "%s: draw. But only when it says now." % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(24, 56), Vector2(832, 430))
 		Blade.yard(self, r)
 		var foe: Array = o.foes[n]

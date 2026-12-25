@@ -6,20 +6,20 @@ extends RefCounted
 ## Sides.sub("sd_acre"): d (which doors have owned up, a bit each), saw (he's caught them at it), k (looks since).
 
 const SIDE := {"id": "sd_acre", "n": 5.6, "title": "The Slowest Getaway", "sticker": "footprint",
-	"lead": "A house ran over my FOOT. At Shady Acres. It wasn't going very FAST. It took about a minute.",
-	"truth": "They weren't running FROM anything. They were all sneaking up on the same bit of shade. So I stood there. I'm an ACRE."}
+	"lead": "A house ran over my foot. At Shady Acres. It wasn't going very fast. It took about a minute.",
+	"truth": "They weren't running FROM anything. They were all sneaking up on the same bit of shade. So I stood there. I'm an acre."}
 const HER := "Darlene"
-const FACTS := ["A glacier does about a foot a day. If you were being chased by one, you could stop for LUNCH. You'd still be being CHASED.",
-	"A snail can sleep for three years. Then it wakes up, and it's still not LATE.", "The slowest speeding ticket ever was in 1896. He was doing EIGHT. A policeman caught him on a BICYCLE."]
+const FACTS := ["A glacier does about a foot a day. If you were being chased by one, you could stop for lunch. You'd still be being chased.",
+	"A snail can sleep for three years. Then it wakes up, and it's still not late.", "The slowest speeding ticket ever was in 1896. He was doing eight. A policeman caught him on a bicycle."]
 const BIRD := [5.7, 229.5]
 const MID := [-17.2, 238.6]
 ## The doors that own up: [which trailer, what's said, and how it goes on his page]
 const DOORS := [
-	["ld_t0", [["Number 1", "\"Is it about the goat?\""], ["Norb", "Has your house been MOVING?"], ["Number 1", "\"...It's not about the goat?\""], ["Norb", "It's about your HOUSE."], ["Number 1", "\"...\""], ["Number 1", "\"Four inches. A NIGHT. Don't tell number two.\""]],
+	["ld_t0", [["Number 1", "\"Is it about the goat?\""], ["Norb", "Has your house been moving?"], ["Number 1", "\"...It's not about the goat?\""], ["Norb", "It's about your house."], ["Number 1", "\"...\""], ["Number 1", "\"Four inches. A NIGHT. Don't tell number two.\""]],
 		"Number one: four inches a night. I'm not to tell number two."],
-	["ld_t9", [["Number 10", "\"I can't come to the door! I'm ON something!\""], ["Norb", "What are you on?"], ["Number 10", "\"...A jack.\""], ["Norb", "A car jack? Under your HOUSE?"], ["Number 10", "\"It's only little pumps! Don't tell number nine!\""]],
-		"Number ten: she's got it up on a JACK. I'm not to tell number nine."],
-	["ld_t11", [["Number 12", "\"We don't want any! ...What have you GOT?\""], ["Norb", "I've got a house that moves four inches a NIGHT."], ["Number 12", "\"Four? Is that all? We're doing FIVE.\""], ["Norb", "..."], ["Number 12", "\"...Forget I said five.\""], ["Number 12", "\"Don't tell thirteen.\""]],
+	["ld_t9", [["Number 10", "\"I can't come to the door! I'm ON something!\""], ["Norb", "What are you on?"], ["Number 10", "\"...A jack.\""], ["Norb", "A car jack? Under your house?"], ["Number 10", "\"It's only little pumps! Don't tell number nine!\""]],
+		"Number ten: she's got it up on a jack. I'm not to tell number nine."],
+	["ld_t11", [["Number 12", "\"We don't want any! ...What have you GOT?\""], ["Norb", "I've got a house that moves four inches a night."], ["Number 12", "\"Four? Is that all? We're doing FIVE.\""], ["Norb", "..."], ["Number 12", "\"...Forget I said five.\""], ["Number 12", "\"Don't tell thirteen.\""]],
 		"Number twelve: FIVE inches. I'm to forget she said it. I'm not to tell thirteen."],
 ]
 
@@ -38,15 +38,15 @@ static func can(p: Place) -> bool:
 static func note() -> Dictionary:
 	if many() < DOORS.size():
 		var i: int = range(DOORS.size()).filter(func(k: int) -> bool: return not asked(k))[0]
-		return {"hint": "One of these houses MOVED. I'm asking who else has. Number %s, at Shady Acres. (%d of 3.)" % [["one", "ten", "twelve"][i], many()], "at": DOORS[i][0]}
-	if not has("saw"): return {"hint": "They only do it when nobody's LOOKING. So I'll stand in the middle of Shady Acres, on the empty lot, and I'll turn my BACK.", "at": "sd_ac_mid"}
-	return {"hint": "They're ALL leaving. Thirteen homes, at four inches a night. Darlene's out in front of number one. She ought to be WARNED. (8 to 6.)", "at": "@" + HER}
+		return {"hint": "One of these houses moved. I'm asking who else has. Number %s, at Shady Acres. (%d of 3.)" % [["one", "ten", "twelve"][i], many()], "at": DOORS[i][0]}
+	if not has("saw"): return {"hint": "They only do it when nobody's looking. So I'll stand in the middle of Shady Acres, on the empty lot, and I'll turn my back.", "at": "sd_ac_mid"}
+	return {"hint": "They're ALL leaving. Thirteen homes, at four inches a night. Darlene's out in front of number one. She ought to be warned. (8 to 6.)", "at": "@" + HER}
 
 
 static func got() -> Array:
 	var l: Array = ["There's a flamingo that's been run over. SLOWLY. And then it was my turn."]
 	for i in DOORS.size(): if asked(i): l.append(DOORS[i][2])
-	if has("saw"): l.append("I turned my back, and I turned around FAST. It's all of them. It's the whole PARK.")
+	if has("saw"): l.append("I turned my back, and I turned around fast. It's all of them. It's the whole park.")
 	return l
 
 
@@ -80,7 +80,7 @@ static func first(s: Story, id: String) -> bool:
 		await g.talk(DOORS[i][1])
 		sub()["d"] = int(sub().get("d", 0)) | (1 << i)
 		g.loose()
-		Sides.found(g, SIDE.id, "%s" % DOORS[i][2] if many() < DOORS.size() else "They're ALL doing it, and none of them knows about the others. What are they running FROM?")
+		Sides.found(g, SIDE.id, "%s" % DOORS[i][2] if many() < DOORS.size() else "They're ALL doing it, and none of them knows about the others. What are they running from?")
 		return true
 	if id == "@" + HER and wants(id) and g.place.folk.has(HER):
 		await _shade(s)
@@ -94,13 +94,13 @@ static func use(s: Story, id: String) -> bool:
 	match id:
 		"sd_ac_bird":
 			if Sides.at(SIDE.id) == Sides.WAITING: await _foot(s)
-			else: g.bark("It never saw it coming. It was coming for a WEEK.")
+			else: g.bark("It never saw it coming. It was coming for a week.")
 		"sd_ac_mid":
-			if many() < DOORS.size(): g.bark("There's no house here. There's a number eleven over there, and a number ten over THERE, and nothing in between. They've left a GAP.")
-			elif has("saw"): g.bark("They've all stopped. They're all pointing HERE. They didn't use to.")
+			if many() < DOORS.size(): g.bark("There's no house here. There's a number eleven over there, and a number ten over THERE, and nothing in between. They've left a gap.")
+			elif has("saw"): g.bark("They've all stopped. They're all pointing here. They didn't use to.")
 			else: await _watch(s)
 		"sd_ac_me":
-			g.bark(["It's my old coat, on a beach umbrella. From behind, it's VERY me.", "Somebody's put a lemonade in its hand. Nobody's ever put a lemonade in MINE.", "Number six has moved up. It's right at the FRONT. Nobody saw it do it."][int(sub().get("k", 0)) % 3])
+			g.bark(["It's my old coat, on a beach umbrella. From behind, it's VERY me.", "Somebody's put a lemonade in its hand. Nobody's ever put a lemonade in mine.", "Number six has moved up. It's right at the front. Nobody saw it do it."][int(sub().get("k", 0)) % 3])
 			sub()["k"] = int(sub().get("k", 0)) + 1
 	return true
 
@@ -110,14 +110,14 @@ static func use(s: Story, id: String) -> bool:
 static func _foot(s: Story) -> void:
 	var g := s.g
 	g.lock()
-	await g.talk([["Norb", "It's a flamingo. It's been run OVER."], ["Norb", "...SLOWLY. You can see where it tried to get up."]])
+	await g.talk([["Norb", "It's a flamingo. It's been run over."], ["Norb", "...SLOWLY. You can see where it tried to get up."]])
 	Sound.play("creak", -4.0, 0.7)
 	await g.wait(0.7)
 	Sound.play("creak", -4.0, 0.6)
-	await g.talk([["Norb", "..."], ["Norb", "There's a HOUSE on my FOOT."], ["Number 5", "\"...Is somebody UNDER us?\""], ["Norb", "You're PARKED on me!"], ["Number 5", "\"We're not parked. We're not moving. We've never moved. Nobody's said anything about MOVING.\""], ["Norb", "..."], ["Norb", "I didn't SAY moving."], ["Number 5", "\"...\""]])
+	await g.talk([["Norb", "..."], ["Norb", "There's a HOUSE on my foot."], ["Number 5", "\"...Is somebody UNDER us?\""], ["Norb", "You're PARKED on me!"], ["Number 5", "\"We're not parked. We're not moving. We've never moved. Nobody's said anything about MOVING.\""], ["Norb", "..."], ["Norb", "I didn't SAY moving."], ["Number 5", "\"...\""]])
 	Sound.play("creak", -4.0, 0.8)
 	await g.wait(0.6)
-	await g.talk([["Norb", "It backed UP."], ["Norb", "That's a getaway. That's the slowest GETAWAY I've ever seen."]])
+	await g.talk([["Norb", "It backed up."], ["Norb", "That's a getaway. That's the slowest GETAWAY I've ever seen."]])
 	Sides.begin(g, SIDE.id)
 	people(g.place)
 	g.loose()
@@ -131,13 +131,13 @@ static func _watch(s: Story) -> void:
 	sub()["tried"] = 1
 	var how := await g.play(Backs.new({}))
 	if how <= 0.0:
-		await g.talk([["Norb", "(They're waiting me OUT. They've got wheels. I've only got feet.)"]])
+		await g.talk([["Norb", "(They're waiting me out. They've got wheels. I've only got feet.)"]])
 		g.loose()
 		return
-	await g.talk([["Norb", "It's ALL of them! It's the whole PARK!"], ["Norb", "..."], ["Norb", "Thirteen homes. All sneaking away. From each OTHER."], ["Norb", "...No. If they were running away, they'd be getting farther APART."]])
+	await g.talk([["Norb", "It's all of them! It's the whole PARK!"], ["Norb", "..."], ["Norb", "Thirteen homes. All sneaking away. From each other."], ["Norb", "...No. If they were running away, they'd be getting farther apart."]])
 	sub()["saw"] = 1
 	g.loose()
-	Sides.found(g, SIDE.id, "It's all of them. And they're not getting farther apart. They're getting CLOSER.")
+	Sides.found(g, SIDE.id, "It's all of them. And they're not getting farther apart. They're getting closer.")
 
 
 static func _shade(s: Story) -> void:
@@ -147,7 +147,7 @@ static func _shade(s: Story) -> void:
 	g.lock()
 	g.face(her, g.norb)
 	g.face(g.norb, her)
-	await g.talk([["Norb", "They're MOVING! All of them! Four inches a NIGHT!"], [HER, "Well, sure they are, hon."], ["Norb", "What are they running FROM?"], [HER, "From? Honey, nobody's running from. Come on. I'll show you."]])
+	await g.talk([["Norb", "They're MOVING! All of them! Four inches a NIGHT!"], [HER, "Well, sure they are, hon."], ["Norb", "What are they running from?"], [HER, "From? Honey, nobody's running from. Come on. I'll show you."]])
 	await g.ui.fade(1.0, 0.4)
 	var spot := Vector3(MID[0], 0, MID[1])
 	var home := her.position
@@ -158,13 +158,13 @@ static func _shade(s: Story) -> void:
 	g.cam(spot + Vector3(0.6, 0.4, 0.6), 8.5)
 	g.ui.fade(0.0, 0.4)
 	await g.wait(0.5)
-	await g.talk([[HER, "There."], ["Norb", "That's GRASS."], [HER, "It's ten to four, when it comes. It's off the steeple, over at the church. It lands right there. It's about so big."], ["Norb", "What does?"], [HER, "The shade."], ["Norb", "..."], ["Norb", "It says Shady ACRES. On the SIGN."],
-		[HER, "And that's all of it. Thirteen homes, and one bit of shade. Nobody wants to be rude. So they've been sneaking up on it."], ["Norb", "At four inches a NIGHT?"], [HER, "It's called manners, hon."]]
-		+ ([["Norb", "It's SNOWING."], [HER, "It's not the heat, hon. It's the glare."]] if Seasons.white(p) else []))
-	await g.talk([["Norb", "So it isn't a getaway. It's a get-TO."], ["Norb", "That's the least..."], [HER, "Stop. Don't move."], ["Norb", "WHAT? What IS it?"], [HER, "Look down."], ["Norb", "..."], ["Norb", "That's my SHADOW."], [HER, "Look at the SIZE of it."], ["Number 1", "\"Is that SHADE?\""], ["Number 12", "\"How MUCH?\""]])
+	await g.talk([[HER, "There."], ["Norb", "That's grass."], [HER, "It's ten to four, when it comes. It's off the steeple, over at the church. It lands right there. It's about so big."], ["Norb", "What does?"], [HER, "The shade."], ["Norb", "..."], ["Norb", "It says Shady Acres. On the sign."],
+		[HER, "And that's all of it. Thirteen homes, and one bit of shade. Nobody wants to be rude. So they've been sneaking up on it."], ["Norb", "At four inches a night?"], [HER, "It's called manners, hon."]]
+		+ ([["Norb", "It's snowing."], [HER, "It's not the heat, hon. It's the glare."]] if Seasons.white(p) else []))
+	await g.talk([["Norb", "So it isn't a getaway. It's a get-to."], ["Norb", "That's the least..."], [HER, "Stop. Don't move."], ["Norb", "WHAT? What is it?"], [HER, "Look down."], ["Norb", "..."], ["Norb", "That's my shadow."], [HER, "Look at the SIZE of it."], ["Number 1", "\"Is that SHADE?\""], ["Number 12", "\"How MUCH?\""]])
 	var i := await g.ask(["Hold very still", "Hold the coat OPEN"])
 	g.hush()
-	await g.talk([["Number 10", "\"I'm coming DOWN!\""]] if i == 0 else [["Norb", "It opens."], [HER, "Oh, it OPENS."]])
+	await g.talk([["Number 10", "\"I'm coming DOWN!\""]] if i == 0 else [["Norb", "It opens."], [HER, "Oh, it opens."]])
 	await g.ui.fade(1.0, 0.5)
 	var chairs: Array = [[-1.9, 1.3], [-0.6, 2.1], [0.7, 2.2], [-2.4, -0.2], [2.6, -0.3]]
 	for k in chairs.size(): p.put("lawnchair", spot.x + chairs[k][0], spot.z + chairs[k][1], [30, 5, -15, 60, -60][k], {}, {"id": "sd_ac_c%d" % k, "name": "A lawn chair", "reach": 0.1, "free": true})
@@ -172,9 +172,9 @@ static func _shade(s: Story) -> void:
 	if i == 1: g.norb.pose = "cheer"
 	g.ui.fade(0.0, 0.5)
 	await g.wait(1.0)
-	await g.talk([["Norb", "How long do I have to STAND here?"], [HER, "Just till the sun goes down, hon."], ["Norb", "...What time is it?"], [HER, "Well, you're pointing at number nine. So it's about three."], ["Norb", "I'm a CLOCK?"], [HER, "You're an acre."], ["Number 10", "\"LEFT a bit!\""], ["Norb", "..."]])
+	await g.talk([["Norb", "How long do I have to STAND here?"], [HER, "Just till the sun goes down, hon."], ["Norb", "...How long is THAT?"], [HER, "Well, you're pointing at number nine. We'll say when you get to twelve."], ["Norb", "I'm a clock?"], [HER, "You're an acre."], ["Number 10", "\"LEFT a bit!\""], ["Norb", "..."]])
 	g.norb.pose = "stand"
-	await g.talk([["Norb", "I've got another COAT."]])
+	await g.talk([["Norb", "I've got another coat."]])
 	await g.ui.fade(1.0, 0.5)
 	Sound.play("rustle", -4.0)
 	p.remove("sd_ac_mid")
@@ -192,7 +192,7 @@ static func _shade(s: Story) -> void:
 	Sides.finish(g, SIDE.id)
 	g.ui.fade(0.0, 0.4)
 	g.loose()
-	Purse.earn(g, 20, "Thirteen envelopes. \"FOR THE SHADE.\" Number six's was stuffed FULL.")
+	Purse.earn(g, 20, "Thirteen envelopes. \"FOR THE SHADE.\" Number six's was stuffed full.")
 
 
 # ================================================================ with his back turned
@@ -200,8 +200,8 @@ static func _shade(s: Story) -> void:
 class Backs extends Mini:
 	## He's got his back to them, and whoever's playing hasn't. When a house moves, turn around. A curtain isn't a house, and neither's a cat.
 	const HOW := [[2], [0, 3, 5], [0, 1, 2, 3, 4, 5, 6]] # which of them go, each time
-	const STILL := ["Nothing. They're standing very STILL. Like HOUSES.", "Nothing. Somebody whistled.", "Nothing. That one's trying not to LAUGH."]
-	const GOT := ["AHA! Number three! I SAW that!", "THREE of them! You're all STILL ROLLING!", "It's EVERYBODY! It's the whole ROW!"]
+	const STILL := ["Nothing. They're standing very still. Like houses.", "Nothing. Somebody whistled.", "Nothing. That one's trying not to laugh."]
+	const GOT := ["AHA! Number three! I saw that!", "Three of them! You're all STILL ROLLING!", "It's EVERYBODY! It's the whole ROW!"]
 	const GONE := ["They stopped. I FELT them stop.", "Too slow. That's another four inches."]
 	const FAKES := ["curtain", "cat", "lamp"]
 	const PAINT := ["d8d2c0", "9ab8b0", "c8a878", "b8c0c8", "e0c0b0", "e8d8a0", "c0c8a8"]
@@ -300,7 +300,7 @@ class Backs extends Mini:
 		edges(Rect2(a, Vector2(832, 346)))
 		draw_rect(Rect2(a + Vector2(0, 356), Vector2(832, 60)), Color("1c1f20"))
 		if turned > 0.0: middle(a + Vector2(416, 394), told, 25, UI.GREEN if won else Color("ffb08a"), Kit.hand)
-		else: middle(a + Vector2(416, 394), ["(La la la.)", "(I'm just a man, looking at a FENCE.)", "(I can hear them not MOVING.)"][n], 24, UI.TEXT, Kit.hand)
+		else: middle(a + Vector2(416, 394), ["(La la la.)", "(I'm just a man, looking at a fence.)", "(I can hear them not moving.)"][n], 24, UI.TEXT, Kit.hand)
 		for i in 3: draw_circle(a + Vector2(772 + i * 22, 22), 7, Color("4aa85a") if i < n or i == n and won else Color("4a6a7a"))
 
 	func _home(at: Vector2, i: int) -> void:

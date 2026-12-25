@@ -16,13 +16,13 @@ extends RefCounted
 
 const NEWS := {"today": {"when": ["post", 4], "in": "basement", "thing": "td_pad", "say": ["I've made a list", "On the pad by the desk. Three things, for whenever I like."], "c": "f0e2a0"}}
 const KEEPS := ["today"]
-const HATS := [["td_napkin", "The Napkin", "Mom folded it. It's a boat. It's also a HAT. It's the only thing we've both ever been right about.", "won"]]
-const MEDALS := {"td_five": ["Home For Supper", "Five times. I sat on a CHAIR. I used the fork she wanted.", "Finish the day's list, and go up for supper, five times."],
+const HATS := [["td_napkin", "The Napkin", "Mom folded it. It's a boat. It's also a hat. It's the only thing we've both ever been right about.", "won"]]
+const MEDALS := {"td_five": ["Home For Supper", "Five times. I sat on a chair. I used the fork she wanted.", "Finish the day's list, and go up for supper, five times."],
 	"td_fridge": ["It Was On The Fridge", "I read it from left to right. Then I read it again, sitting down.", "Read everything Mom's put on the fridge."]}
-const FACTS := ["If you write down something you've already done, you get to cross it off. That isn't cheating. That's ACCOUNTING.",
-	"The first to-do list had one thing on it. It said \"LIST\".", "The first eraser was a piece of bread. So you'd make a mistake, and then you'd have LUNCH.",
-	"Refrigerator magnets don't do anything to the food. I asked the FOOD.", "Supper and dinner are different meals. People have stopped talking over LESS.",
-	["@Mom", "You've got the fork on the left, Mother. In the navy it's on the TABLE."], ["pudding", "Everybody on this street has supper at six. Nobody ORGANIZED it. Think about that."]]
+const FACTS := ["If you write down something you've already done, you get to cross it off. That isn't cheating. That's accounting.",
+	"The first to-do list had one thing on it. It said \"LIST\".", "The first eraser was a piece of bread. So you'd make a mistake, and then you'd have lunch.",
+	"Refrigerator magnets don't do anything to the food. I asked the food.", "Supper and dinner are different meals. People have stopped talking over less.",
+	["@Mom", "You've got the fork on the left, Mother. In the navy it's on the table."], ["pudding", "Everybody on this street has supper at six. Nobody ORGANIZED it. Think about that."]]
 const PAY := 4
 const LATELY := 8 # how many he doesn't write down again so soon
 const KINDS := ["work", "home", "town"]
@@ -30,29 +30,29 @@ const KINDS := ["work", "home", "town"]
 const ALL := {
 	"odd": ["work", "Do an ODD JOB. For money.", "My card's up outside the Gulp 'n' Go."],
 	"round": ["work", "Do the PAPER ROUTE.", "The red wagon, on Maple Street."],
-	"cross": ["work", "Mind the CROSSING. With the sign.", "Across from my house. It's a stop sign on a stick."],
+	"cross": ["work", "Mind the crossing. With the sign.", "Across from my house. It's a stop sign on a stick."],
 	"lost": ["work", "Mind the LOST PROPERTY.", "The table outside the Sheriff's."],
-	"night": ["work", "Work a NIGHT. A whole one.", "There's a board of cards, near the pond."],
+	"night": ["work", "Work a night. A whole one.", "There's a board of cards, near the pond."],
 	"stand": ["work", "Open the SNACK STAND.", "My own stand. On Maple Street."],
 	"petty": ["work", "Solve one of Dale's SMALL CRIMES.", "The Sheriff's filing cabinet. He won't mind."],
 	"cart": ["work", "Take a lost CART home.", "Upper Pudding. They're all over the place."],
-	"chore": ["work", "Do a CHORE. Before I'm asked.", "Mom's chart, in the kitchen."],
+	"chore": ["work", "Do a chore. Before I'm asked.", "Mom's chart, in the kitchen."],
 	"tip": ["work", "Answer the RED PHONE, and sort it out.", "The Tip Line. By my bed."],
-	"daily": ["home", "Do today's CONSPIRACY.", "The calendar, by the radio."],
-	"snack": ["home", "Make a SNACK. In the interest of science.", "The Snack Laboratory. It's a table."],
+	"daily": ["home", "Do today's conspiracy.", "The calendar, by the radio."],
+	"snack": ["home", "Make a snack. In the interest of science.", "The Snack Laboratory. It's a table."],
 	"tape": ["home", "Do the next KATANA TAPE.", "The TV at the top of the driveway."],
-	"pinball": ["home", "Play one game of PINBALL. One.", "My OWN table. In my OWN lair."],
+	"pinball": ["home", "Play one game of pinball. One.", "My OWN table. In my own lair."],
 	"forum": ["home", "Be RIGHT about something, on the forum.", "The computer."],
-	"radio": ["home", "Find a NEW radio station.", "The radio rig. Turn it SLOWLY."],
-	"dream": ["home", "Have a NAP. Take notes.", "The bed."],
+	"radio": ["home", "Find a NEW radio station.", "The radio rig. Turn it slowly."],
+	"dream": ["home", "Have a nap. Take notes.", "The bed."],
 	"soap": ["home", "Watch MOM'S STORIES. With Mom.", "The television, upstairs."],
 	"mile": ["home", "Go a TENTH OF A MILE.", "The treadmill. It's under the coats."],
 	"comic": ["town", "Buy ONE thing at the comics truck.", "The Longbox, on Maple Street."],
-	"tale": ["town", "Ask %s how it's GOING.", "And then let them finish."],
-	"cat": ["town", "Pet a CAT.", "There's one near here. There's one near everywhere."],
-	"debate": ["town", "Win a DEBATE.", "Anybody. Say \"well, ACTUALLY\"."],
+	"tale": ["town", "Ask %s how it's going.", "And then let them finish."],
+	"cat": ["town", "Pet a cat.", "There's one near here. There's one near everywhere."],
+	"debate": ["town", "Win a debate.", "Anybody. Say \"well, ACTUALLY\"."],
 	"goings": ["town", "Look into the thing that's turned up in town.", "Everybody's been to see it but me."],
-	"arcade": ["town", "Play something at the ARCADE.", "Quarter Life, at Pudding Plaza."],
+	"arcade": ["town", "Play something at the arcade.", "Quarter Life, at Pudding Plaza."],
 	"table": ["town", "%s", "The folding table, across from the Sheriff's."],
 	"stakeout": ["town", "Sit in a lawn chair, and WATCH somebody.", "There's one out already. Facing them."]}
 
@@ -209,7 +209,7 @@ static func _chair() -> Array:
 
 ## What he's written, with whoever it is.
 static func words(id: String) -> String:
-	if id == "table": return str(TableDays.DAYS.get(TableDays.on(), {}).get("pad", "See who's got the TABLE."))
+	if id == "table": return str(TableDays.DAYS.get(TableDays.on(), {}).get("pad", "See who's got the table."))
 	if not ALL.has(id): return str(more(id).get("words", ""))
 	var t: String = ALL[id][1]
 	return t % (box().get("who", "somebody") as String) if "%s" in t else t
@@ -392,7 +392,7 @@ class Page extends Workshop.Paper:
 			Sound.play("tick")
 			return
 		if Today.all_done(): way = ["pudding", "table", "the kitchen table"]
-		elif Today.ok(at_): return _say("That's DONE. I'm not doing it twice.")
+		elif Today.ok(at_): return _say("That's done. I'm not doing it twice.")
 		else:
 			var to := Today.where(Today.list()[at_])
 			var g: Game = Game.me
@@ -411,7 +411,7 @@ class Page extends Workshop.Paper:
 			elif Today.swap(at_):
 				Sound.play("paper")
 				no = 0.0
-			else: _say("That's DONE. It stays done." if Today.ok(at_) else "There's nothing to swap it FOR.")
+			else: _say("That's done. It stays done." if Today.ok(at_) else "There's nothing to swap it for.")
 		elif e.is_action_pressed("g_back") or e.is_action_pressed("g_pause"): _shut()
 		elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 			var i := _row(mouse_at(e))
@@ -463,7 +463,7 @@ class Page extends Workshop.Paper:
 			if did: draw_line(Vector2(r.position.x + 90, y + 32), Vector2(r.position.x + 96 + Kit.hand.get_string_size(Today.words(id), HORIZONTAL_ALIGNMENT_LEFT, -1, px).x, y + 29), green, 2.5)
 			else: hand(Vector2(r.position.x + 92, y + 74), Today.at(id), 23, Color("5a5a6a"))
 		var menu: String = Supper.MENU[Today.num("menu")][0]
-		hand(r.position + Vector2(92, 424), "Then SUPPER. Upstairs. At the table." if not Today.all_done() else "SUPPER'S ON. Upstairs. At the table.", 28, Color("8a2a2a"))
+		hand(r.position + Vector2(92, 424), "Then supper. Upstairs. At the table." if not Today.all_done() else "SUPPER'S ON. Upstairs. At the table.", 28, Color("8a2a2a"))
 		hand(r.position + Vector2(92, 458), "Tonight: %s." % menu, 24)
 		if no > 0.0: hand(r.position + Vector2(92, 492), said, 24, Color("a8443a"), 550)
 		if at_ == 3: draw_rect(Rect2(r.position + Vector2(14, 504), Vector2(632, 46)), Color(0.85, 0.55, 0.1, 0.22))

@@ -9,12 +9,12 @@ const RED := Color("ff6a5a")
 ## Names for the board in the lobby, and what each one is for.
 const LIST := [
 	["line", "The Line", "Don't lose your place. Don't make a friend."],
-	["tote", "The Tote", "It's free. It's all FREE."],
+	["tote", "The Tote", "It's free. It's all free."],
 	["comment", "More Of A Comment", "Three hundred people. One microphone. No question."],
 	["nachos", "The Aisle", "One tray of nachos. Eight lanes of wings."],
-	["quiz", "The Quasar Quiz", "Eleven episodes. I've seen all TWELVE."],
+	["quiz", "The Quasar Quiz", "Eleven episodes. I've seen all twelve."],
 	["costume", "The Costume", "Three judges, one roll of tape."],
-	["runway", "The Runway", "Pose like nobody's judging. They're JUDGING."],
+	["runway", "The Runway", "Pose like nobody's judging. They're judging."],
 ]
 
 
@@ -89,9 +89,9 @@ static func bubble(m: Mini, at: Vector2, w: String, c: Color, px := 21) -> void:
 
 class Line extends Mini:
 	## Step up when there's a gap, and not before. Stop anybody who's cutting in. Not everybody is.
-	const CUTTERS := [["Oh, is this the LINE?", "I'm just looking at the sign."], ["My friend's up there. Somewhere.", "You look like somebody's friend."], ["I'm only small.", "I was here in SPIRIT."], ["Is that a UFO?", "Made you look."]]
+	const CUTTERS := [["Oh, is this the line?", "I'm just looking at the sign."], ["My friend's up there. Somewhere.", "You look like somebody's friend."], ["I'm only small.", "I was here in spirit."], ["Is that a UFO?", "Made you look."]]
 	const STAFF := ["Staff. Coming through.", "Water? No? Okay.", "Watch the cable.", "Lost child. He's thirty."]
-	const BEHIND := ["How long have YOU been here?", "What's it a line FOR?", "I've named my spot.", "Is that the front? No. That's a different front.", "I met my wife in this line.", "Somebody up there's got a TENT."]
+	const BEHIND := ["How long have YOU been here?", "What's it a line for?", "I've named my spot.", "Is that the front? No. That's a different front.", "I met my wife in this line.", "Somebody up there's got a tent."]
 	const TOPS := ["a8492e", "3f6a8f", "6a8a4a", "8a5a9a", "c8963a", "4a4a5a", "b85a7a", "3f8f8a"]
 	const HATS := ["", "horns", "", "wings", "cone", "", "helmet", ""]
 	var place := 24
@@ -133,7 +133,7 @@ class Line extends Mini:
 		Sound.play("bad", -4.0)
 		tell(why, RED)
 		if slips >= 12 and not ended: # everybody's very kind about it
-			tell("They've passed me to the front. Over their HEADS. Like a sandwich.", UI.AMBER)
+			tell("They've passed me to the front. Over their heads. Like a sandwich.", UI.AMBER)
 			end(0.15, 2.0)
 
 	func step(dt: float) -> void:
@@ -150,7 +150,7 @@ class Line extends Mini:
 			if late > quick() * 1.5:
 				late = 0.0
 				gap -= 1.0
-				back("Somebody's filled the gap. With THEMSELVES.")
+				back("Somebody's filled the gap. With themselves.")
 		else: late = 0.0
 		if who == 0:
 			soon -= dt
@@ -161,7 +161,7 @@ class Line extends Mini:
 		else:
 			come += dt / quick()
 			if come >= 1.0:
-				if who == 1: back("He's IN. He got IN. He's in FRONT of me.")
+				if who == 1: back("He's in. He got in. He's in FRONT of me.")
 				away()
 		if place <= 0:
 			Sound.play("win")
@@ -184,17 +184,17 @@ class Line extends Mini:
 			else:
 				bumps += 1
 				Sound.play("squeak", -6.0)
-				tell(["That's his BACK. I've touched his BACK.", "Sorry. SORRY. I thought you'd moved.", "I'm breathing on him. He KNOWS."][bumps % 3], UI.AMBER)
+				tell(["That's his back. I've touched his back.", "Sorry. SORRY. I thought you'd moved.", "I'm breathing on him. He knows."][bumps % 3], UI.AMBER)
 				if bumps % 4 == 0: back("\"You go behind me now.\" I'm behind him now.")
 		elif pressed(e):
 			get_viewport().set_input_as_handled()
 			if who == 1:
 				Sound.play("good", -4.0)
-				tell(["The line starts BACK THERE.", "Excuse ME. There's a SYSTEM.", "I've been here since FIVE, sir.", "Do you see this SPOT? It's got my NAME on it."][line], UI.GREEN)
+				tell(["The line starts BACK THERE.", "Excuse me. There's a system.", "I've been here since FIVE, sir.", "Do you see this spot? It's got my NAME on it."][line], UI.GREEN)
 				away()
 			elif who == 2:
-				tell("That was a VOLUNTEER. I shouted at a VOLUNTEER.", RED)
-				back("She's put me back one. That's FAIR.")
+				tell("That was a volunteer. I shouted at a volunteer.", RED)
+				back("She's put me back one. That's fair.")
 				away()
 
 	func _draw() -> void:
@@ -242,7 +242,7 @@ class Tote extends Mini:
 	## Everything's free, and the bag's this big. Whatever's cut up to fill it does fill it, so it can always be done.
 	const W := 6
 	const H := 6
-	const NAMES := {2: ["Half a pen", "A sticker of a sticker", "One sock, \"PROMO\""], 3: ["Lanyard for your lanyard", "Foam finger (index)", "A coupon for a coupon"], 4: ["Rolled up poster", "\"Issue Zero\"", "Water bottle, no lid", "Stress cube"], 5: ["Inflatable sword", "Cardboard spaceship", "Calendar, last year's", "A second tote bag"], 6: ["The collector's box", "A box for the box", "Somebody's art. It's of ME."]}
+	const NAMES := {2: ["Half a pen", "A sticker of a sticker", "One sock, \"PROMO\""], 3: ["Lanyard for your lanyard", "Foam finger (index)", "A coupon for a coupon"], 4: ["Rolled up poster", "\"Issue Zero\"", "Water bottle, no lid", "Stress cube"], 5: ["Inflatable sword", "Cardboard spaceship", "Calendar, last year's", "A second tote bag"], 6: ["The collector's box", "A box for the box", "Somebody's art. It's of me."]}
 	const COLS := ["d8584a", "4a90c8", "e8b03a", "5aa86a", "a86ac0", "e88a4a", "4ab0a8", "c86a90", "8a8a5a", "6a7ad8"]
 	var bits: Array = [] # {cells, name, at (or null), c}
 	var hand := 0
@@ -394,7 +394,7 @@ class Tote extends Mini:
 		if hand >= 0 and fits():
 			bits[hand].at = cur
 			Sound.play("thump", -4.0)
-			said = Fresh.of(["It's IN.", "That's coming home with me.", "I don't know what it is. It's MINE.", "They were just HANDING it out.", "Free."])
+			said = Fresh.of(["It's in.", "That's coming home with me.", "I don't know what it is. It's mine.", "They were just HANDING it out.", "Free."])
 			said_t = 1.4
 			hand = -1
 			if full() == W * H:
@@ -466,7 +466,7 @@ class Comment extends Mini:
 	## Hold to talk. Let go before she looks up. Leave it too long and somebody else will have a question.
 	const SPEECH := "Hi, yes, thank you. Big fan. First time, long time. So this isn't so much a question, it's more of a comment. I've actually written something. In episode four, at eleven minutes and six seconds, the Captain opens a door with his LEFT hand. But he lost the left hand in episode three. So either the show has made a mistake, or, and hear me out, he has a second, smaller hand that he doesn't talk about. I've drawn it. I've got copies. I'll wait while they go around. Now, part two."
 	const LOOKS := ["Is there a question?", "Mm hm.", "There's a line behind you, sir.", "Shh. No. Sorry. Habit."]
-	const OTHERS := ["Somebody behind me is INHALING.", "A man's got his hand up. A man with a FOLDER.", "They're reaching for the mic!"]
+	const OTHERS := ["Somebody behind me is INHALING.", "A man's got his hand up. A man with a folder.", "They're reaching for the mic!"]
 	var n := 0.0
 	var eye := 0.0 # nothing is down, one is looking right at him
 	var state := 0 # down, about to, looking
@@ -642,11 +642,11 @@ class Aisle extends Mini:
 		Sound.play("bonk")
 		Sound.play("munch", -8.0)
 		for i in 5: falls.append([Vector2(x, _y(y) - 40), Vector2(randf_range(-120, 120), randf_range(-240, -90))])
-		said = {"wings": "She doesn't know. She doesn't KNOW she's got wings!", "stroller": "There's no baby in it. It's a DOG. In a CAPE.", "conga": "I was in it. For a second, I was IN it.", "knight": "Real metal. REAL metal.", "photo": "I'm in the photo. I'm in it FOREVER.", "dino": "He's inflatable! He's got no SIDES!"}[kind]
+		said = {"wings": "She doesn't know. She doesn't KNOW she's got wings!", "stroller": "There's no baby in it. It's a dog. In a cape.", "conga": "I was in it. For a second, I was IN it.", "knight": "Real metal. REAL metal.", "photo": "I'm in the photo. I'm in it forever.", "dino": "He's inflatable! He's got no SIDES!"}[kind]
 		said_t = 2.0
 		y = maxf(0.0, y - 1.0) if y > 5.4 or y < 4.4 else y
 		if chips <= 0 and trays >= 3:
-			said = "Somebody's walked me across. By the HAND. I've still got the tray."
+			said = "Somebody's walked me across. By the hand. I've still got the tray."
 			said_t = 3.0
 			end(0.15, 2.2)
 		elif chips <= 0:
@@ -776,7 +776,7 @@ class Quiz extends Mini:
 				Sound.play("ring", -6.0, 0.8)
 				var knows := randf() < ConGames.by(0.6, 0.76)
 				good = false
-				if knows: his += 1; said = ["Trent: \"%s.\" Obviously." % q()[2][0], "Trent: \"%s.\" He didn't even look UP." % q()[2][0]][n % 2]
+				if knows: his += 1; said = ["Trent: \"%s.\" Obviously." % q()[2][0], "Trent: \"%s.\" He didn't even look up." % q()[2][0]][n % 2]
 				else: mine += 1; good = true; said = "Trent: \"Spock.\" ...It wasn't Spock. That's MY point."
 				clock = 2.3
 		elif state == 1:
@@ -798,7 +798,7 @@ class Quiz extends Mini:
 		good = i >= 0 and opts[i] == q()[2][0]
 		if good:
 			mine += 1
-			said = ["CORRECT. Obviously.", "I've got that on a MUG.", "I knew that before I was BORN.", "Next. NEXT.", "Ask me a HARD one.", "It's on page six. It's ALWAYS page six.", "I've argued with the man who wrote that."][n % 7]
+			said = ["CORRECT. Obviously.", "I've got that on a mug.", "I knew that before I was born.", "Next. NEXT.", "Ask me a HARD one.", "It's on page six. It's ALWAYS page six.", "I've argued with the man who wrote that."][n % 7]
 			Sound.play("good")
 		else:
 			his += 1
@@ -841,7 +841,7 @@ class Quiz extends Mini:
 		var r := Rect2(a + Vector2(70, 76), Vector2(740, 128))
 		draw_rect(r, Color("1c2c6a")); draw_rect(r, Color("ffe08a"), false, 3)
 		draw_multiline_string(Kit.bold, r.position + Vector2(24, 50), q()[1].left(int(shown)) if state == 0 else q()[1], HORIZONTAL_ALIGNMENT_LEFT, 692, 29, 3, Color.WHITE)
-		if q()[0] in o.get("known", []): text(a + Vector2(72, 226), "I read this. It's on one of the EXHIBITS.", 19, UI.GREEN, Kit.hand)
+		if q()[0] in o.get("known", []): text(a + Vector2(72, 226), "I read this. It's on one of the exhibits.", 19, UI.GREEN, Kit.hand)
 		for i in 4:
 			if state == 0: continue
 			var b := box(i)
@@ -880,7 +880,7 @@ class Costume extends Mini:
 	var at_ := 0
 	var tries := 0
 	var told := false
-	var said := "Three judges. I've got their notes. I found them. In their BAGS."
+	var said := "Three judges. I've got their notes. I found them. In their bags."
 
 	func matters() -> int: return 1
 
@@ -919,7 +919,7 @@ class Costume extends Mini:
 		var l: Array = []
 		for c: String in HUE:
 			l.append(["Nothing %s. It's vulgar." % c, func(p: Array) -> bool: return many(p, 1, c) == 0])
-			l.append(["One thing in %s. Just the ONE." % c, func(p: Array) -> bool: return many(p, 1, c) == 1])
+			l.append(["One thing in %s. Just the one." % c, func(p: Array) -> bool: return many(p, 1, c) == 1])
 			l.append(["%s's in this year. Two of it." % c.capitalize(), func(p: Array) -> bool: return many(p, 1, c) == 2])
 		for w: Array in [["cardboard", "cardboard"], ["alive", "something ALIVE"], ["cloth", "a bit of cloth"], ["plastic", "plastic"], ["metal", "metal"]]:
 			l.append(["I'd want to see %s." % w[1], func(p: Array) -> bool: return many(p, 2, w[0]) >= 1])
@@ -970,11 +970,11 @@ class Costume extends Mini:
 		told = true
 		var k := right()
 		if k == rules.size():
-			said = "That's IT. That's what they want. I can't sit DOWN."
+			said = "That's it. That's what they want. I can't sit down."
 			Sound.play("win")
 			end(clampf(1.0 - (tries - 1) * 0.15, 0.5, 1.0), 1.4)
 		elif tries >= int(ConGames.by(6, 4)):
-			said = "It's three in the morning. It's what I'm WEARING."
+			said = "It's three in the morning. It's what I'm wearing."
 			Sound.play("ring")
 			end(clampf(k / float(rules.size()) * 0.55, 0.15, 0.5), 1.6)
 		else:
@@ -1064,7 +1064,7 @@ class Costume extends Mini:
 class Runway extends Mini:
 	## Arrows come up the runway. Hit the pose as each one gets to the light.
 	const DIRS := ["left", "down", "up", "right"]
-	const YES := ["FIERCE.", "He's FEELING it.", "Is that a CARROT?", "They're on their FEET.", "Work it, NORM."]
+	const YES := ["FIERCE.", "He's FEELING it.", "Is that a carrot?", "They're on their feet.", "Work it, Norm."]
 	const NO := ["He's fallen over.", "Was that a pose?", "Somebody help him.", "Tape failure."]
 	var notes: Array = [] # [when, which, done]
 	var clock := -2.2

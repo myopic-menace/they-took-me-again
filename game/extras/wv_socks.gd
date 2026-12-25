@@ -5,7 +5,7 @@ extends RefCounted
 ##
 ## Extras.box("wv_socks"): done (how many boards), told, read.
 
-const MEDALS := {"wv_socks": ["Nobody Goes Home Alone", "I've put eighteen socks back together. I don't know WHOSE. That's between them.", "Clear the board of single socks at Spin Cycle, three times."]}
+const MEDALS := {"wv_socks": ["Nobody Goes Home Alone", "I've put eighteen socks back together. I don't know whose. That's between them.", "Clear the board of single socks at Spin Cycle, three times."]}
 const NEWS := {"wv_socks": {"when": ["board", 5], "in": "pudding", "thing": "sh_socks", "say": ["The sock board's full", "At Spin Cycle. Some of those have GOT to match. I've got a system."], "c": "8ac0c8"}}
 const FACTS := ["The average person loses more than a thousand socks. There's a pile somewhere. There HAS to be a pile."]
 const COLORS := ["c84a3a", "3a6ab0", "4a9a5a", "d8a030", "7a4a9a", "e8e4d8", "3a3a44"]
@@ -33,16 +33,16 @@ static func use(s: Story, id: String) -> bool:
 	box()["done"] = n + 1
 	Purse.earn(g, 3 if n < 3 else 2, "Irma pays a dollar a pair." if n < 3 else "For the socks.")
 	match n:
-		0: await g.talk([["Irma", "Well, look at that. The argyles have been up there since Easter."], ["Norb", "They were four inches APART."], ["Irma", "Sometimes that's all it is, honey."]])
+		0: await g.talk([["Irma", "Well, look at that. The argyles have been up there since Easter."], ["Norb", "They were four inches apart."], ["Irma", "Sometimes that's all it is, honey."]])
 		1: await g.talk([["Norb", "Who brings them in?"], ["Irma", "Everybody. They find one in a sleeve and they can't throw it out. So it comes to me, on a pin."], ["Norb", "And they come back for the pair?"], ["Irma", "They come back and look. They say they need change for the dryer."]])
 		2:
 			box()["told"] = true
 			G.save()
-			await g.talk([["Norb", "There's one LEFT. It's brown, with a duck on it."], ["Irma", "That's Russell's. The other one's still going around."], ["Norb", "In the dryer? Since AUGUST?"], ["Irma", "His daughter had the baby in August. In Toledo. He ran out of here with one shoe on."],
+			await g.talk([["Norb", "There's one left. It's brown, with a duck on it."], ["Irma", "That's Russell's. The other one's still going around."], ["Norb", "In the dryer? Since August?"], ["Irma", "His daughter had the baby in August. In Toledo. He ran out of here with one shoe on."],
 				["Norb", "Is he coming back?"], ["Irma", "He sends me quarters, honey. In an envelope. \"Please keep it warm.\""], ["Norb", "...I'll put this one in with it."], ["Irma", "Low heat."]])
 			Sound.play("win", -8.0)
 			G.fizz = minf(1.0, G.fizz + 0.15)
-		_: g.bark(Fresh.of(["Three more couples. I didn't stay for the KISS.", "They match. I checked the heels. You've got to check the HEELS.", "That's another board. There'll be more by Friday. There's always more."]))
+		_: g.bark(Fresh.of(["Three more couples. I didn't stay for the kiss.", "They match. I checked the heels. You've got to check the heels.", "That's another board. There'll be more by Friday. There's always more."]))
 	G.save()
 	return true
 
@@ -122,7 +122,7 @@ class Board extends Mini:
 			pair = [first, i]
 			found += 1
 			wait = 1.1
-			line = Fresh.of(["That's a pair.", "Same heel. Same hole. Same LIFE.", "They know each other.", "Reunited."])
+			line = Fresh.of(["That's a pair.", "Same heel. Same hole. Same life.", "They know each other.", "Reunited."])
 			line_c = UI.GREEN
 			Sound.play("win", -8.0)
 			for k: int in pair: poof(box_(k).get_center(), "", UI.GREEN, 8)

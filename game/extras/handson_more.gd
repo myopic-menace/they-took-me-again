@@ -9,7 +9,7 @@ class Pies extends HandsOn.Hands:
 	## He's counting. Wanda never stops talking, and some of it's numbers. It can't go wrong: he only has to go back a few.
 	## [where he'd got to, what she says, what it could have been]
 	const CUTS := [[7, "Table SIX, hon! More gravy!", [6, 7, 16]], [16, "That's FOURTEEN dollars, sugar!", [14, 16, 60]], [25, "Order TWENTY FIVE! Twenty five's UP!", [25, 52, 31]], [34, "That's FORTY THREE cents change!", [43, 30, 34]]]
-	const WELL := ["Nice try, Wanda.", "I've counted in WORSE places.", "...She HELPED? Why would she HELP?", "Thirty four. I'm a MACHINE."]
+	const WELL := ["Nice try, Wanda.", "I've counted in worse places.", "...She helped? Why would she HELP?", "Thirty four. I'm a machine."]
 	const LOST := "No. That was HER number. Back up a few."
 	var n := 0.0
 	var cut := 0
@@ -45,7 +45,7 @@ class Pies extends HandsOn.Hands:
 		elif n >= 40.0:
 			n = 40.0
 			Sound.play("win")
-			say("FORTY. In your FACE, Wanda. ...Sorry, Wanda.", UI.GREEN)
+			say("FORTY. In your face, Wanda. ...Sorry, Wanda.", UI.GREEN)
 			end(maxf(0.7, 1.0 - wrong * 0.1), 1.2)
 
 	func rolls() -> Array: return ["left", "right"]
@@ -116,11 +116,11 @@ class Pies extends HandsOn.Hands:
 class Bare extends HandsOn.Hands:
 	## The hat's on the scale, and his hair's out. Keep the hat stand between it and whoever's walking by.
 	## Everybody: [who, how they go: [when, where along], what they say if they see it, color]
-	const BY := [["A lady with a bag", [[0.0, -1.3], [4.2, 1.3]], "\"Oh! It's like a NEST.\"", "a86a8a"], ["A jogger", [[0.0, 1.3], [2.3, -1.3]], "\"Whoa. Good for YOU, man.\"", "4a8aa8"],
-		["A kid", [[0.0, -1.3], [1.7, 0.1], [2.9, 0.1], [4.1, -0.75], [6.2, 1.3]], "\"Mommy, that man's got a whole HEAD.\"", "d8a03a"], ["Two ladies who know Mom", [[0.0, 1.3], [1.6, 0.5], [2.6, -0.6], [3.7, 0.6], [5.6, -1.3]], "\"BARB'S boy! With HAIR! I'll phone her.\"", "6a9a5a"]]
+	const BY := [["A lady with a bag", [[0.0, -1.3], [4.2, 1.3]], "\"Oh! It's like a nest.\"", "a86a8a"], ["A jogger", [[0.0, 1.3], [2.3, -1.3]], "\"Whoa. Good for you, man.\"", "4a8aa8"],
+		["A kid", [[0.0, -1.3], [1.7, 0.1], [2.9, 0.1], [4.1, -0.75], [6.2, 1.3]], "\"Mommy, that man's got a whole head.\"", "d8a03a"], ["Two ladies who know Mom", [[0.0, 1.3], [1.6, 0.5], [2.6, -0.6], [3.7, 0.6], [5.6, -1.3]], "\"BARB'S boy! With hair! I'll phone her.\"", "6a9a5a"]]
 	const DIAL := ["BONNET", "FEDORA", "TRILBY"]
-	const SCALE := ["Reginald: \"It could still be a bonnet, sir.\"", "Reginald: \"Ruling out the beach.\"", "Reginald: \"A fedora? No. No, it's NARROWER.\"", "Reginald: \"One and three quarter inches. Oh, SIR.\""]
-	const SAFE := ["Didn't see a THING.", "That's one witness fewer.", "I'm a hat stand. I've always been a hat stand.", "They looked right at me. They saw HATS."]
+	const SCALE := ["Reginald: \"It could still be a bonnet, sir.\"", "Reginald: \"Ruling out the beach.\"", "Reginald: \"A fedora? No. No, it's narrower.\"", "Reginald: \"One and three quarter inches. Oh, sir.\""]
+	const SAFE := ["Didn't see a thing.", "That's one witness fewer.", "I'm a hat stand. I've always been a hat stand.", "They looked right at me. They saw hats."]
 	var n := 0
 	var go := -0.9
 	var s := 0.0 # where the stand is
@@ -178,7 +178,7 @@ class Bare extends HandsOn.Hands:
 		if e is InputEventMouseMotion and not ended: s = clampf((mouse_at(e).x - pic().position.x - 540.0) / 230.0, -1.0, 1.0)
 
 	func _draw() -> void:
-		frame("THE BRIM SCALE", "%s slides the hat stand. NOBODY sees the hair." % Controls.key("move"))
+		frame("THE BRIM SCALE", "%s slides the hat stand. Nobody sees the hair." % Controls.key("move"))
 		var r := pic()
 		var a := r.position
 		draw_rect(r, Color("4a3a34"))
@@ -258,10 +258,10 @@ class Bare extends HandsOn.Hands:
 class Smile extends HandsOn.Hands:
 	## A face takes more holding up than anybody thinks. Three parts of it, and they all slide. Then there's the picture.
 	const OF := {
-		"cheese": {"title": "SAY CHEESE", "parts": ["EYEBROWS", "SMILE", "NOT CRYING"], "shots": [[[1.4, "\"Ho ho! On THREE, kid.\""], [1.5, "\"One.\""], [1.5, "\"Two.\""], [2.0, "\"...The elf's dropped the film.\""], [1.6, "\"Two and a HALF.\""], [1.0, "\"THREE!\""]]],
-			"ask": "With the TOP teeth. And don't cry. I cried last time.", "good": "I'm HAPPY in it. It's right there. It's EVIDENCE.", "bad": "I look like I'm being told something."},
-		"glamour": {"title": "GLAMOUR ZONE", "parts": ["SMOULDER", "CHIN", "FEATHER"], "shots": [[[1.6, "\"Chin on nothing. Think about MOSS.\""], [1.6, "\"Hold it. HOLD it. Lasers!\""], [1.2, "\"And...\""]], [[1.6, "\"Now you've just heard a UFO. But in a NICE way.\""], [1.6, "\"Bring in the FAN!\""], [2.0, "\"Work it! Work the fan!\""], [1.0, "\"And...\""]]],
-			"ask": "Nine poses. She only wants the one where I look employed.", "good": "Who IS that? He looks like he owns a BOAT.", "bad": "I look like a wizard's divorce."}}
+		"cheese": {"title": "SAY CHEESE", "parts": ["EYEBROWS", "SMILE", "NOT CRYING"], "shots": [[[1.4, "\"Ho ho! On THREE, kid.\""], [1.5, "\"One.\""], [1.5, "\"Two.\""], [2.0, "\"...The elf's dropped the film.\""], [1.6, "\"Two and a half.\""], [1.0, "\"THREE!\""]]],
+			"ask": "With the top teeth. And don't cry. I cried last time.", "good": "I'm happy in it. It's right there. It's evidence.", "bad": "I look like I'm being told something."},
+		"glamour": {"title": "GLAMOUR ZONE", "parts": ["SMOULDER", "CHIN", "FEATHER"], "shots": [[[1.6, "\"Chin on nothing. Think about moss.\""], [1.6, "\"Hold it. HOLD it. Lasers!\""], [1.2, "\"And...\""]], [[1.6, "\"Now you've just heard a UFO. But in a nice way.\""], [1.6, "\"Bring in the FAN!\""], [2.0, "\"Work it! Work the fan!\""], [1.0, "\"And...\""]]],
+			"ask": "Nine poses. She only wants the one where I look employed.", "good": "Who IS that? He looks like he owns a boat.", "bad": "I look like a wizard's divorce."}}
 	var q: Dictionary = {}
 	var up: Array = [0.9, 0.75, 0.85]
 	var fast: Array = [0.13, 0.19, 0.16]
@@ -317,7 +317,7 @@ class Smile extends HandsOn.Hands:
 		flash = 1.0
 		Sound.play("camera")
 		Sound.play("good" if fine == 3 else "bonk", -5.0)
-		say(q.good if fine == 3 else q.bad if fine < 2 else "Two out of three. That's a PASS, in faces.", UI.GREEN if fine == 3 else UI.TEXT)
+		say(q.good if fine == 3 else q.bad if fine < 2 else "Two out of three. That's a pass, in faces.", UI.GREEN if fine == 3 else UI.TEXT)
 		rest = 2.6
 
 	func _input(e: InputEvent) -> void:
@@ -420,9 +420,9 @@ class Smile extends HandsOn.Hands:
 class Tasting extends HandsOn.Hands:
 	## He can't see it, and neither can anybody else. Words turn up one at a time as he chews, and he can say what it is as soon as he knows.
 	## [what it's like, what it is: -1 a tender, 1 a nugget, 0 neither, 2 whatever he says, what he makes of it, what it was]
-	const BITES := [[["LONG.", "CRISP.", "A POINTY END."], -1, "TENDER. It's got SHOULDERS.", "tender"], [["CRISP.", "SMALL.", "NO ENDS AT ALL."], 1, "NUGGET. It's a tender with no PLANS.", "nugget"],
-		[["LONG.", "FLAT.", "IT SAYS \"THANK YOU\"."], 0, "That's a NAPKIN. ...It was very well seasoned.", "napkin"], [["ROUND.", "HARD.", "FOUR LITTLE HOLES."], 0, "That's my own BUTTON. I've been looking for that since FALL.", "button"],
-		[["CRISP.", "ROUND.", "THEN IT'S LONG."], -1, "TENDER. It was hiding behind a curve. Nice TRY.", "tender"], [["PEPPER.", "PAPRIKA.", "A HINT OF LEMON."], 2, "...Hang on. HANG on. Is that the tender, or the nugget?", "both"]]
+	const BITES := [[["LONG.", "CRISP.", "A POINTY END."], -1, "TENDER. It's got shoulders.", "tender"], [["CRISP.", "SMALL.", "NO ENDS AT ALL."], 1, "NUGGET. It's a tender with no plans.", "nugget"],
+		[["LONG.", "FLAT.", "IT SAYS \"THANK YOU\"."], 0, "That's a napkin. ...It was very well seasoned.", "napkin"], [["ROUND.", "HARD.", "FOUR LITTLE HOLES."], 0, "That's my own BUTTON. I've been looking for that since fall.", "button"],
+		[["CRISP.", "ROUND.", "THEN IT'S LONG."], -1, "TENDER. It was hiding behind a curve. Nice try.", "tender"], [["PEPPER.", "PAPRIKA.", "A HINT OF LEMON."], 2, "...Hang on. HANG on. Is that the tender, or the nugget?", "both"]]
 	var n := 0
 	var chew := 0.0
 	var right_ := 0
@@ -430,7 +430,7 @@ class Tasting extends HandsOn.Hands:
 
 	func matters() -> int: return 2
 
-	func begin() -> void: say("Blindfold's on. Nobody HELP me.")
+	func begin() -> void: say("Blindfold's on. Nobody help me.")
 
 	func shown() -> int: return clampi(int(chew / 0.95), 0, 3)
 
@@ -467,7 +467,7 @@ class Tasting extends HandsOn.Hands:
 		if ok: right_ += 1
 		Sound.play("good" if ok else "bonk", -3.0)
 		if ok: poof(pic().position + Vector2(420, 130), "", UI.AMBER, 10, "crumb")
-		say(BITES[n][2] if ok else ("I've SWALLOWED it. That wasn't food." if is_ == 0 else "...No. My tongue's been LYING to me."), UI.GREEN if ok else Color("ff8a7a"))
+		say(BITES[n][2] if ok else ("I've SWALLOWED it. That wasn't food." if is_ == 0 else "...No. My tongue's been lying to me."), UI.GREEN if ok else Color("ff8a7a"))
 		rest = 2.3
 
 	func _box(i: int) -> Rect2: return Rect2(pic().position + Vector2(40 + i * 262, 300), Vector2(236, 60))
@@ -534,7 +534,7 @@ class Knees extends HandsOn.Hands:
 	## Tap it if it's a knee. If it isn't, leave it alone. He's got quite a few, and he's proud of them.
 	## [what's on it, is it one, what Plorb says when it's been tapped, what's drawn]
 	const ROW := [["KNEE", true, "\"Oh! That one still works.\"", "knee"], ["ALSO A KNEE", true, "\"I am very lucky in knees.\"", "knee"], ["LUNCH", false, "\"That was my lunch. It is flatter now. Thank you.\"", "lunch"], ["KNEE", true, "\"It got the ceiling. That is a record.\"", "knee"],
-		["THE DUCK", false, "\"...You hit the duck.\"", "duck"], ["SPARE KNEE", true, "\"I keep that one for Sundays.\"", "knee"], ["RETIRED KNEE", false, "\"He had one week left.\"", "old"], ["KNEE!", true, "\"Ha! AGAIN!\"", "knee"], ["KNEE!", true, "\"HA!\"", "knee"], ["VLEEM", false, "Vleem: \"I only came to get a stapler.\"", "vleem"]]
+		["THE DUCK", false, "\"...You hit the duck.\"", "duck"], ["SPARE KNEE", true, "\"I keep that one for Sundays.\"", "knee"], ["RETIRED KNEE", false, "\"He had one week left.\"", "old"], ["KNEE!", true, "\"Ha! again!\"", "knee"], ["KNEE!", true, "\"HA!\"", "knee"], ["VLEEM", false, "Vleem: \"I only came to get a stapler.\"", "vleem"]]
 	const FAR := ["the lamp", "the duck's hat", "the ceiling", "somebody's coffee", "a clipboard", "the lamp AGAIN"]
 	var n := 0
 	var clock := -0.7
@@ -545,7 +545,7 @@ class Knees extends HandsOn.Hands:
 
 	func matters() -> int: return 2
 
-	func begin() -> void: say("Which ones are knees? I've got a HAMMER, and no training.")
+	func begin() -> void: say("Which ones are knees? I've got a hammer, and no training.")
 
 	func secs() -> float: return Settings.by(2.2, 1.6) * (0.72 if n >= 7 else 1.0)
 
@@ -562,7 +562,7 @@ class Knees extends HandsOn.Hands:
 			else:
 				good += 1
 				Sound.play("good", -6.0)
-				say(["Not a knee. That was a TEST.", "I don't hit ducks. That's the first rule of MEDICINE.", "He's earned it. Let him rest.", "Hello, Vleem. NOT a knee."][[2, 4, 6, 9].find(n)], UI.GREEN)
+				say(["Not a knee. That was a test.", "I don't hit ducks. That's the first rule of medicine.", "He's earned it. Let him rest.", "Hello, Vleem. not a knee."][[2, 4, 6, 9].find(n)], UI.GREEN)
 		if n + 1 >= ROW.size():
 			clock = -99.0
 			end(good / float(ROW.size()), 1.2)
@@ -666,7 +666,7 @@ class Knees extends HandsOn.Hands:
 class Swap extends HandsOn.Hands:
 	## The hat comes up exactly as fast as the tenders go in. Then he's got to let go of them, and that's the hard part.
 	const FINGERS := ["THE THUMB", "THE POINTY ONE", "THE TALL ONE", "THE ONE WITH THE RING OF KETCHUP", "THE LITTLE ONE"]
-	const LET := ["They'd want me to.", "It's only CHICKEN. It's only the best thing there IS.", "Don't look at them.", "I'll get more. There are ALWAYS more.", "...Goodbye."]
+	const LET := ["They'd want me to.", "It's only chicken. It's only the best thing there is.", "Don't look at them.", "I'll get more. There are ALWAYS more.", "...Goodbye."]
 	const WAYS := ["left", "right", "up", "down"]
 	var part := 0
 	var hat := 0.0
@@ -682,7 +682,7 @@ class Swap extends HandsOn.Hands:
 
 	func matters() -> int: return 2
 
-	func begin() -> void: say("Same weight in, same weight out. Up, and right. TOGETHER.")
+	func begin() -> void: say("Same weight in, same weight out. Up, and right. together.")
 
 	func step(dt: float) -> void:
 		said_t += dt
@@ -706,7 +706,7 @@ class Swap extends HandsOn.Hands:
 				warn = 0.0
 				beeps += 1
 				Sound.play("bonk", -3.0)
-				say("It BEEPED. ...Nobody came. Back a bit." if beeps < 3 else "It's beeping at me PERSONALLY now.", Color("ff8a7a"))
+				say("It BEEPED. ...Nobody came. Back a bit." if beeps < 3 else "It's beeping at me personally now.", Color("ff8a7a"))
 				if food > hat: food = maxf(0.0, hat)
 				else: hat = maxf(0.0, food)
 				rest = 0.8
@@ -716,7 +716,7 @@ class Swap extends HandsOn.Hands:
 				part = 1
 				clock = 0.0
 				Sound.play("good")
-				say("It's out! Now let GO of the tenders. ...Let go. LET GO.", UI.GREEN)
+				say("It's out! Now let go of the tenders. ...Let go. LET GO.", UI.GREEN)
 				rest = 1.8
 				free = false
 				_next()
@@ -727,7 +727,7 @@ class Swap extends HandsOn.Hands:
 			off -= 1
 			back_ += 1
 			Sound.play("squeak", -6.0, 0.7)
-			say("That one went BACK. By itself!", Color("ff8a7a"))
+			say("That one went back. By itself!", Color("ff8a7a"))
 			clock = 0.0
 			_next()
 		if not free or s.length() < 0.6: return
@@ -735,7 +735,7 @@ class Swap extends HandsOn.Hands:
 		var to := ("right" if s.x > 0 else "left") if absf(s.x) > absf(s.y) else ("down" if s.y > 0 else "up")
 		if to != way:
 			Sound.play("thud", -8.0)
-			say("Wrong way. It's gripping HARDER.", Color("ff8a7a"))
+			say("Wrong way. It's gripping harder.", Color("ff8a7a"))
 			clock += 0.4
 			return
 		Sound.play("pop", -2.0, 1.0 + off * 0.1)
@@ -751,7 +751,7 @@ class Swap extends HandsOn.Hands:
 	func _next() -> void: way = WAYS.filter(func(w: String) -> bool: return w != way).pick_random()
 
 	func _draw() -> void:
-		frame("THE SWAP", "%s: up lifts the hat, right slides the tenders in. Keep it LEVEL." % Controls.key("move") if part == 0 else "%s the way each finger points. Quickly." % Controls.key("move"))
+		frame("THE SWAP", "%s: up lifts the hat, right slides the tenders in. Keep it level." % Controls.key("move") if part == 0 else "%s the way each finger points. Quickly." % Controls.key("move"))
 		var r := pic()
 		var a := r.position
 		draw_rect(r, Color("1e2430"))
@@ -809,11 +809,11 @@ class Swap extends HandsOn.Hands:
 class Ball extends HandsOn.Hands:
 	## It's downhill all the way. Lean on it, like everybody does, except that out here it works.
 	const LONG := 26.0 # seconds from door to pins
-	const PARTS := [[0.0, "PAST THE CUSTOMS DESK", "\"Anything to declare?\"  It's a BALL, hon."], [7.0, "AROUND JUPITER", "Mind the paint. It's WET."], [14.0, "DOWN THROUGH OHIO", "That's my HOUSE! The lights are on!"], [21.5, "AND IN AT THE HEAD PIN", "Lane twelve. Sunday. My ball."]]
+	const PARTS := [[0.0, "PAST THE CUSTOMS DESK", "\"Anything to declare?\"  It's a ball, hon."], [7.0, "AROUND JUPITER", "Mind the paint. It's wet."], [14.0, "DOWN THROUGH OHIO", "That's my house! The lights are on!"], [21.5, "AND IN AT THE HEAD PIN", "Lane twelve. Sunday. My ball."]]
 	## [when, where across, how wide, what]
 	const THINGS := [[1.6, -0.55, 0.42, "desk"], [2.9, 0.55, 0.42, "desk"], [4.2, -0.2, 0.4, "desk"], [5.5, 0.65, 0.4, "case"], [6.3, -0.65, 0.4, "case"], [10.0, 0.1, 0.62, "planet"], [12.6, -0.7, 0.2, "moon"], [13.0, 0.55, 0.2, "moon"],
 		[14.9, -0.4, 0.2, "cow"], [15.7, 0.35, 0.2, "cow"], [16.6, -0.05, 0.24, "silo"], [17.6, 0.65, 0.2, "cow"], [18.2, -0.6, 0.2, "cow"], [19.1, 0.2, 0.24, "silo"], [20.0, -0.4, 0.2, "cow"]]
-	const OWS := {"desk": "\"Take a NUMBER, please.\"", "case": "Somebody's socks. Everywhere.", "planet": "It's got a STRIPE on it now.", "moon": "Sorry, moon.", "cow": "\"Moo.\"  Sorry, hon.", "silo": "BONG."}
+	const OWS := {"desk": "\"Take a number, please.\"", "case": "Somebody's socks. Everywhere.", "planet": "It's got a stripe on it now.", "moon": "Sorry, moon.", "cow": "\"Moo.\"  Sorry, hon.", "silo": "BONG."}
 	var go := 0.0
 	var x := 0.0
 	var v := 0.0
@@ -871,7 +871,7 @@ class Ball extends HandsOn.Hands:
 			var ok := off < Settings.by(0.34, 0.24)
 			Sound.play("slam")
 			Sound.play("cheer" if ok else "bonk", -4.0)
-			say("..." if ok else "It's clipped the END one. It's coming BACK.", UI.GREEN if ok else Color("ff8a7a"))
+			say("..." if ok else "It's clipped the end one. It's coming back.", UI.GREEN if ok else Color("ff8a7a"))
 			poof(pic().position + Vector2(420 + x * 250, 150), "ALL TEN" if ok else "", UI.AMBER, 34, "star")
 			end(clampf(1.0 - hits * 0.06, 0.6, 1.0) if ok else 0.4, 1.8)
 
@@ -976,7 +976,7 @@ class Ball extends HandsOn.Hands:
 
 class Rock extends HandsOn.Hands:
 	## He's stuck, so rock him, like a car in the snow. A push the way he's already going gets him further. The other way stops him.
-	const SAYS := ["\"On three. Is it ON three, or AFTER three?\"", "\"Breathe in, Trent!\"  \"I'm made of FOAM!\"", "\"That was my EAR.\"  \"You've got another one.\"", "\"Everybody think THIN!\"", "\"I can feel a BREEZE! I can feel OUTSIDE!\""]
+	const SAYS := ["\"On three. Is it ON three, or AFTER three?\"", "\"Breathe in, Trent!\"  \"I'm made of foam!\"", "\"That was my ear.\"  \"You've got another one.\"", "\"Everybody think THIN!\"", "\"I can feel a breeze! I can feel OUTSIDE!\""]
 	var x := 0.05
 	var v := 0.0
 	var best := 0.0
@@ -1018,7 +1018,7 @@ class Rock extends HandsOn.Hands:
 		if e is InputEventMouseMotion and not ended: v += clampf(e.relative.x * 0.004, -0.12, 0.12)
 
 	func _draw() -> void:
-		frame("PULL", "%s: rock him. Push the way he's already GOING." % Controls.key("move"))
+		frame("PULL", "%s: rock him. Push the way he's already going." % Controls.key("move"))
 		var r := pic()
 		var a := r.position
 		draw_rect(r, Color("5a5470"))
@@ -1067,8 +1067,8 @@ class Rock extends HandsOn.Hands:
 class Cables extends HandsOn.Hands:
 	## One plug's buzzing. Follow it down through everything else with your eyes, and pull the other end.
 	## What was on the end of it: [what it's called, what he makes of it]
-	const ENDS := [["A TOASTER", "It's still warm. It's got TOAST in it."], ["A LAMP SHAPED LIKE A LAMP", "It lights up. It's more or less the only thing in here that does."], ["ANOTHER DRAWER", "It's got CABLES in it. ...Shut it. Shut it NOW."]]
-	const NOT := ["That's the aquarium. Put it BACK.", "The whole STREET'S gone dark. ...It's back.", "That's Kiran's lunch. It's been charging.", "That's a shoelace."]
+	const ENDS := [["A TOASTER", "It's still warm. It's got toast in it."], ["A LAMP SHAPED LIKE A LAMP", "It lights up. It's more or less the only thing in here that does."], ["ANOTHER DRAWER", "It's got cables in it. ...Shut it. Shut it now."]]
+	const NOT := ["That's the aquarium. Put it back.", "The whole street's gone dark. ...It's back.", "That's Kiran's lunch. It's been charging.", "That's a shoelace."]
 	const COLS := [Color("4a5a6a"), Color("6a5a7a"), Color("5a6a4a"), Color("7a6248"), Color("6a4a52"), Color("4a6a6a")]
 	var n := 0
 	var many := 4
@@ -1106,7 +1106,7 @@ class Cables extends HandsOn.Hands:
 		lit = randi() % many
 		pick = many / 2
 		pulled = -1
-		say(["One of them's BUZZING. Where does it come out?", "Follow it down. Don't blink. It KNOWS when you blink.", "Six of them. They've been BREEDING."][n])
+		say(["One of them's BUZZING. Where does it come out?", "Follow it down. Don't blink. It knows when you blink.", "Six of them. They've been breeding."][n])
 
 	func step(dt: float) -> void:
 		said_t += dt

@@ -6,19 +6,19 @@ extends RefCounted
 ##
 ## It's kept in Extras.box("parks") with the rest: tea (he's in), due (the next cup), black (the next coffee), cups.
 
-const HATS := [["teacozy", "The Cozy", "It was knitted for a teapot. There's a hole for the SPOUT. I'm keeping my options open.", "won"]]
-const MEDALS := {"tp_tea": ["Second Largest Society", "I'm a MEMBER. We meet in a pot.", "Be let in at the teapot in Custard Park."]}
+const HATS := [["teacozy", "The Cozy", "It was knitted for a teapot. There's a hole for the spout. I'm keeping my options open.", "won"]]
+const MEDALS := {"tp_tea": ["Second Largest Society", "I'm a member. We meet in a pot.", "Be let in at the teapot in Custard Park."]}
 const NAMES := {"The Tube": "ffd8a8"}
 const FACES := {"The Tube": ["tp_tube", 1.25, 1.2]}
 const FACTS := [
-	"The first man who saw flying saucers never said they LOOKED like saucers. He said they flew like one would, if you skipped it. The paper did the REST.",
+	"The first man who saw flying saucers never said they LOOKED like saucers. He said they flew like one would, if you skipped it. The paper did the rest.",
 	"The tea bag was an accident. It was a sample. People put the whole BAG in. That's how all the big decisions get made.",
 	["@Saucer Counter", "A saucer used to be for DRINKING out of. You'd pour it in to cool it. The cup was the spare."],
 ]
 ## How she takes it: [what's asked, what he can say, which of them it is]
 const ORDER := [
-	["Milk?", ["First", "After", "Never. It's an INSULT"], 1],
-	["And how many sugars?", ["Two", "Four", "Fourteen", "None. I'm sweet ENOUGH"], 2],
+	["Milk?", ["First", "After", "Never. It's an insult"], 1],
+	["And how many sugars?", ["Two", "Four", "Fourteen", "None. I'm sweet enough"], 2],
 	["And you'll give it a stir?", ["Once around", "Nobody STIRS it", "Till it's DIZZY"], 1],
 ]
 const SPOUT := Vector3(-3.75, 4.55, 0)
@@ -48,14 +48,14 @@ static func medal(id: String) -> bool: return id == "tp_tea" and num("tea") > 0
 static func build(p: Place, mid: Vector3) -> void:
 	p.put("tp_pot", mid.x, mid.z, 40, {}, {"free": true})
 	for q: Array in [[8.6, 3.4], [7.0, 6.4], [3.6, 8.6]]: p.block(mid, Vector3(q[0], 1, q[1]))
-	p.put("tp_pottable", mid.x + 1.9, mid.z + 5.4, 0, {}, u("tp_plaque", "The plaque", ["\"WORLD'S SECOND LARGEST TEAPOT. ERECTED 1958.\" On a SAUCER. With LIGHTS on it. In MY town.", "I've walked all the way AROUND it. There are no strings. There's a spout. That's EXHAUST.", "\"SOCIETY MEETS DAILY. INSIDE.\" Inside WHAT?"]))
+	p.put("tp_pottable", mid.x + 1.9, mid.z + 5.4, 0, {}, u("tp_plaque", "The plaque", ["\"WORLD'S SECOND LARGEST TEAPOT. ERECTED 1958.\" On a saucer. With LIGHTS on it. In my town.", "I've walked all the way AROUND it. There are no strings. There's a spout. That's exhaust.", "\"SOCIETY MEETS DAILY. INSIDE.\" Inside WHAT?"]))
 	p.put("tp_tube", mid.x - 1.4, mid.z + 5.5, 0, {}, u("tp_tube", "A speaking tube", ""))
-	p.put("tp_watch", mid.x - 6.6, mid.z + 5.0, 0, {}, u("tp_watch", "The sign", ["\"NEIGHBORHOOD SAUCER WATCH.\" ...", "\"THIS PARK LOOKS OUT FOR SAUCERS.\" I've been alone for TWENTY YEARS. They've had a SIGN.", "I saluted it. Then I remembered it's a sign. I'd already STARTED, so I finished."]))
-	p.put("tp_party", mid.x - 6.2, mid.z + 14.6, 0, {}, u("tp_party", "A table, set for nine", ["Nine cups. Eight chairs. NOBODY. The tea's still hot. They didn't leave. They were COLLECTED.", "There's a name card at every place. They ALL say \"You\". I didn't sit down. That's just what I'd DO.", "Somebody's taken a bite out of every sandwich. The SAME bite."]))
-	p.put("tp_cups", mid.x + 0.4, mid.z + 14.8, 0, {}, u("tp_cups", "The flower bed", "They've planted CUPS. In a row. One of them's come up."))
-	p.put("tp_sugar", mid.x - 6.4, mid.z - 1.0, 0, {}, u("tp_sugar", "Sugar cubes", ["They're three feet across. It's a delivery. It says \"FOR THE OLD GIRL\".", "There's a line of ants. There's an ant at the front, looking at it. He's waited his whole LIFE for this. He's got no PLAN."]))
-	p.put("tp_rack", mid.x - 6.4, mid.z - 6.4, 0, {}, u("tp_rack", "The dish rack", ["Four dishes. Pointing at the SKY. I've got ONE. I had to climb on the roof. They just left theirs out to DRY.", "I tapped one. It went \"ting\". Something, a long way up, went \"ting\"."]))
-	p.put("tp_stir", mid.x + 4.6, mid.z + 15.2, 0, {}, u("tp_stir", "A hole, with a spoon in it", ["There's a hole. There's a spoon in it. It's as tall as ME, and most of it's UNDERGROUND. What are they STIRRING?", "I gave it one turn. A drain gurgled. In a different STREET."]))
+	p.put("tp_watch", mid.x - 6.6, mid.z + 5.0, 0, {}, u("tp_watch", "The sign", ["\"NEIGHBORHOOD SAUCER WATCH.\" ...", "\"THIS PARK LOOKS OUT FOR SAUCERS.\" I've been alone for TWENTY YEARS. They've had a sign.", "I saluted it. Then I remembered it's a sign. I'd already STARTED, so I finished."]))
+	p.put("tp_party", mid.x - 6.2, mid.z + 14.6, 0, {}, u("tp_party", "A table, set for nine", ["Nine cups. Eight chairs. NOBODY. The tea's still hot. They didn't leave. They were collected.", "There's a name card at every place. They all say \"You\". I didn't sit down. That's just what I'd do.", "Somebody's taken a bite out of every sandwich. The same bite."]))
+	p.put("tp_cups", mid.x + 0.4, mid.z + 14.8, 0, {}, u("tp_cups", "The flower bed", "They've planted cups. In a row. One of them's come up."))
+	p.put("tp_sugar", mid.x - 6.4, mid.z - 1.0, 0, {}, u("tp_sugar", "Sugar cubes", ["They're three feet across. It's a delivery. It says \"FOR THE OLD GIRL\".", "There's a line of ants. There's an ant at the front, looking at it. He's waited his whole LIFE for this. He's got no plan."]))
+	p.put("tp_rack", mid.x - 6.4, mid.z - 6.4, 0, {}, u("tp_rack", "The dish rack", ["Four dishes. Pointing at the sky. I've got one. I had to climb on the roof. They just left theirs out to dry.", "I tapped one. It went \"ting\". Something, a long way up, went \"ting\"."]))
+	p.put("tp_stir", mid.x + 4.6, mid.z + 15.2, 0, {}, u("tp_stir", "A hole, with a spoon in it", ["There's a hole. There's a spoon in it. It's as tall as ME, and most of it's underground. What are they stirring?", "I gave it one turn. A drain gurgled. In a different street."]))
 	for i in 2: p.put("tp_spoons", mid.x - 1.2 + i * 2.6, mid.z + 8.4, 0)
 
 
@@ -125,14 +125,14 @@ static func tube(s: Story, n: int) -> void:
 		G.nerve = 0.0
 		G.fizz = minf(1.0, G.fizz + 0.35)
 		await g.talk([
-			[["The Tube", "One sugar, dear, or nine?"], ["Norb", "I'm trying to cut DOWN."], ["Norb", "...It's really good tea. I asked what's IN it. They said tea. They answered very FAST."]],
+			[["The Tube", "One sugar, dear, or nine?"], ["Norb", "I'm trying to cut down."], ["Norb", "...It's really good tea. I asked what's IN it. They said tea. They answered very fast."]],
 			[["Norb", "Any word? From the FIRST one?"], ["The Tube", "Nothing yet, dear. Have a cookie."]],
 			[["The Tube", "We've put your name on a cup, dear."], ["Norb", "It says \"NORMAN\"."], ["The Tube", "It was on sale."]],
-			[["Norb", "Do you ever come OUT?"], ["The Tube", "What for, dear? The tea's in here."], ["Norb", "...I've been trying to explain that to people for YEARS."]]][num("cups") % 4])
+			[["Norb", "Do you ever come out?"], ["The Tube", "What for, dear? The tea's in here."], ["Norb", "...I've been trying to explain that to people for years."]]][num("cups") % 4])
 		put("cups", num("cups") + 1)
 		return
 	if n == 0:
-		await g.talk([["Norb", "Hello? This is Norbert Plunkett. I come in PEACE."], ["The Tube", "How does she take it, dear?"], ["Norb", "How does WHO take it?"], ["The Tube", "...Not today, then."], ["Norb", "There's somebody IN there. There's somebody in there, and they've got STANDARDS."]])
+		await g.talk([["Norb", "Hello? This is Norbert Plunkett. I come in peace."], ["The Tube", "How does she take it, dear?"], ["Norb", "How does WHO take it?"], ["The Tube", "...Not today, then."], ["Norb", "There's somebody IN there. There's somebody in there, and they've got standards."]])
 		return
 	var right := true
 	g.lock()
@@ -145,7 +145,7 @@ static func tube(s: Story, n: int) -> void:
 	g.loose()
 	if not right:
 		Sound.play("bad")
-		await g.talk([["The Tube", "Oh, no. No, dear. She'd be up all night."], ["Norb", "The whole PARK knows how she takes it. They say so, walking PAST."]] if num("n_tp_tube") % 2 else [["The Tube", "That's how you'd take it, dear. That's not how SHE takes it."]])
+		await g.talk([["The Tube", "Oh, no. No, dear. She'd be up all night."], ["Norb", "The whole PARK knows how she takes it. They say so, walking past."]] if num("n_tp_tube") % 2 else [["The Tube", "That's how you'd take it, dear. That's not how she takes it."]])
 		G.save()
 		return
 	await let_in(s)
@@ -157,7 +157,7 @@ static func let_in(s: Story) -> void:
 	put("due", G.seconds + 240.0)
 	Sound.play("creak")
 	g.stage.shake = 0.3
-	await g.talk([["The Tube", "...Oh, come IN, dear. What KEPT you?"], ["Norb", "There's a hatch. There's a LIGHT. There's nine of them in there. In a ring. They've got a cookie TIN."], ["Norb", "\"World's Second Largest Teapot.\" So where's the FIRST?"], ["The Tube", "..."], ["The Tube", "It left, dear."], ["Norb", "I KNEW IT."], ["The Tube", "That's why we keep the lights on. In case it's looking for a saucer."], ["Norb", "I've got SO many questions."], ["The Tube", "Drink your tea, dear. And put this on. You'll catch your death."]])
+	await g.talk([["The Tube", "...Oh, come IN, dear. What kept you?"], ["Norb", "There's a hatch. There's a light. There's nine of them in there. In a ring. They've got a cookie tin."], ["Norb", "\"World's Second Largest Teapot.\" So where's the first?"], ["The Tube", "..."], ["The Tube", "It left, dear."], ["Norb", "I KNEW IT."], ["The Tube", "That's why we keep the lights on. In case it's looking for a saucer."], ["Norb", "I've got SO many questions."], ["The Tube", "Drink your tea, dear. And put this on. You'll catch your death."]])
 	await s._new_hat("teacozy")
 	g.ui.toast("Member number ten", "The Second Largest Teapot Society. There's always a cup on.", Color("f0b8c8"))
 	G.save()

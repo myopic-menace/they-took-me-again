@@ -15,7 +15,7 @@ class Toss extends Mini:
 	var left := HATS
 	var gnomes: Array = [] # [where across, which shelf, has a hat, ducking]
 	var wanders := -1 # one of them won't stand still
-	var said := "Hats are thrown from the wrist. I've got WRISTS."
+	var said := "Hats are thrown from the wrist. I've got wrists."
 	var said_t := 2.6
 	var litter: Array = [] # where the ones that missed came down
 
@@ -73,7 +73,7 @@ class Toss extends Mini:
 		for q: Array in gnomes:
 			if not q[2] and _near(q):
 				if q[3] > 0.0:
-					say(Fresh.of(["He DUCKED! Did you SEE that?", "That gnome's got KNEES.", "Ref! REF! He MOVED!", "That gnome's been TRAINED.", "He's shorter than he was. He's CROUCHING."]))
+					say(Fresh.of(["He DUCKED! Did you see that?", "That gnome's got knees.", "Ref! REF! He MOVED!", "That gnome's been trained.", "He's shorter than he was. He's crouching."]))
 					Sound.play("squeak")
 				else:
 					q[2] = true
@@ -85,7 +85,7 @@ class Toss extends Mini:
 		if not hit:
 			if gnomes.any(func(q: Array) -> bool: return not q[2] and absf(q[0] - to.x) < 0.2 and absf(0.35 + q[1] * 0.25 - to.y) < 0.19): poof(spot(to.x, to.y) + Vector2(0, -60), "BY A BRIM", Color("ff8a7a"), 4)
 			litter.append(to)
-			say(Fresh.of(["That was a warm up.", "The wind. INDOORS. Suspicious.", "I've hatted a FISH.", "My wrist slipped. Both of them.", "I was aiming for that one. In SPIRIT.", "It curved. Hats do that. It's in the brim."]))
+			say(Fresh.of(["That was a warm up.", "The wind. INDOORS. Suspicious.", "I've hatted a fish.", "My wrist slipped. Both of them.", "I was aiming for that one. In spirit.", "It curved. Hats do that. It's in the brim."]))
 			Sound.play("bonk", -6.0)
 		var n := gnomes.filter(func(q: Array) -> bool: return q[2]).size()
 		if n == 5 or left <= 0:
@@ -164,7 +164,7 @@ class Eat extends Mini:
 	var carl := 0.0
 	var left := 28.0
 	var stuck := 0.0
-	var said := "Pace yourself, Norbert. Actually, DON'T."
+	var said := "Pace yourself, Norbert. Actually, don't."
 	var said_t := 2.4
 	var jaw := 0.0
 	var arm := 0.0
@@ -209,12 +209,12 @@ class Eat extends Mini:
 			poof(area.position + Vector2(290, 330), "%d IN A ROW" % running if running > 2 else "", UI.AMBER, 5 + mini(running, 6), "crumb")
 			if running % 4 == 0: # he's got a rhythm, and the next one's half chewed already
 				_go = 0.35
-			say(["Next.", "GONE.", "I didn't even taste that one.", "My ancestors are WATCHING.", "This is what it's FOR."][eaten % 5])
+			say(["Next.", "GONE.", "I didn't even taste that one.", "My ancestors are watching.", "This is what it's for."][eaten % 5])
 			Sound.play("item", -8.0)
 		elif chew < 0.6:
 			stuck = 1.3
 			running = 0
-			say(Fresh.of(["It's SIDEWAYS.", "Hhhk. I'm fine. Hhhk.", "Too SOON."]))
+			say(Fresh.of(["It's sideways.", "Hhhk. I'm fine. Hhhk.", "Too soon."]))
 			Sound.play("bonk")
 		else:
 			eaten += 1
@@ -341,7 +341,7 @@ class Race extends Mini:
 			q[0] -= dt * lerpf(400.0, 620.0, went) * (0.5 if slow > 0.0 else 1.0)
 			if b > 330.0 and q[0] <= 330.0 and q[1] == lane and slow <= 0.0:
 				slow = 0.7
-				say(["BREAD! She's STOPPED for the BREAD!", "RIGHT THROUGH THE PUDDLE!", "THAT'S A BALE! THAT'S A WHOLE BALE!", "SOMEBODY'S HAT, FOLKS!"][q[2]].to_upper())
+				say(["BREAD! She's stopped for the BREAD!", "RIGHT THROUGH THE PUDDLE!", "THAT'S A BALE! THAT'S A WHOLE BALE!", "SOMEBODY'S HAT, FOLKS!"][q[2]].to_upper())
 				Sound.play("honk", -4.0, 1.3)
 		things = things.filter(func(q: Array) -> bool: return q[0] > -60.0)
 		if said_t < -2.4:
@@ -437,7 +437,7 @@ class Hands extends Mini:
 	## Everybody in town wants something done with their hand. Work out what before they're offended.
 	const WANT := 18
 	const CALLS := ["SHAKE", "HIGH FIVE", "TIP THE HAT", "DO NOTHING"]
-	const WHO := [["A firm one. He was a WELDER.", "She's still holding on.", "It's damp. WHY'S it damp?", "That's a hand, all right."], ["UP TOP!", "He left me hanging for a YEAR.", "Ow. OW."], ["M'lady.", "M'sir.", "She GIGGLED."], ["It's a goose. Do NOT.", "He's got a clipboard. Look at the FLOOR.", "That's a baby. It's LOADED."]]
+	const WHO := [["A firm one. He was a WELDER.", "She's still holding on.", "It's damp. WHY'S it damp?", "That's a hand, all right."], ["UP TOP!", "He left me hanging for a year.", "Ow. OW."], ["M'lady.", "M'sir.", "She giggled."], ["It's a goose. Do not.", "He's got a clipboard. Look at the floor.", "That's a baby. It's loaded."]]
 	var kind := 0
 	var n := 0
 	var good := 0
@@ -446,7 +446,7 @@ class Hands extends Mini:
 	var gap := 0.0
 	var mood := 0.5
 	var held := Vector2.ZERO
-	var said := "Smile, Norbert. Not like THAT."
+	var said := "Smile, Norbert. Not like that."
 	var said_t := 2.5
 	var last := -1 # how it went: 0 badly, 1 well
 
@@ -504,9 +504,9 @@ class Hands extends Mini:
 			said = Fresh.of(WHO[kind])
 			Sound.play("item" if kind != 3 else "tick", -6.0)
 		else:
-			said = ["I shook his ELBOW.", "I high fived a WIDOW.", "I bowed. I BOWED. Why did I BOW?", "I left her hanging. I'm a MONSTER."][what]
+			said = ["I shook his elbow.", "I high fived a widow.", "I bowed. I BOWED. Why did I bow?", "I left her hanging. I'm a monster."][what]
 			if kind == 3:
-				said = ["It BIT me.", "It bit me UPWARDS.", "I tipped my hat, and it took the HAT."][what]
+				said = ["It BIT me.", "It bit me upwards.", "I tipped my hat, and it took the hat."][what]
 			Sound.play("honk" if kind == 3 else "bonk", -4.0)
 
 	func _draw() -> void:

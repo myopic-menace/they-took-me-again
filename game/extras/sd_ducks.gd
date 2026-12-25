@@ -6,35 +6,35 @@ extends RefCounted
 ## Sides.sub("sd_ducks"): quack (who's doing it), asked (who he's tried), show (how well it went, 0 to 1), k (which line's next).
 
 const SIDE := {"id": "sd_ducks", "n": 1.5, "title": "Six Ducks (Please Count)", "sticker": "eye",
-	"lead": "There's a letter taped over the duck sign. The COUNTY's coming to count them. And the Park Keeper's gone the color of MILK.",
+	"lead": "There's a letter taped over the duck sign. The COUNTY's coming to count them. And the Park Keeper's gone the color of milk.",
 	"truth": "I've spent my life looking for the man behind the cover-up. He was up to his neck in a pond. He had a RING on."}
 const KEEPER := "Park Keeper"
 const HIM := "Inspector Crisp"
 const NAMES := {HIM: "d8b878"}
 const LOOKS := {HIM: {"skin": "e0b090", "hair": "6a5a48", "hair_style": "ring", "beard": "tache", "top": "e8e4d8", "coat": "4a5a50", "legs": "3a4440", "hat": "cap", "hat_c": "3e4e46", "badge": true, "glasses": "3a3a44", "tall": 1.1}}
-const FACTS := ["A decoy's a wooden duck that tells the other ducks it's SAFE here. It's got one job, and it's PUBLIC RELATIONS.", "A duck can sleep with one eye open. The ones on the outside of the group do it. That's ME. I'm on the OUTSIDE of the group."]
+const FACTS := ["A decoy's a wooden duck that tells the other ducks it's safe here. It's got one job, and it's PUBLIC RELATIONS.", "A duck can sleep with one eye open. The ones on the outside of the group do it. That's me. I'm on the OUTSIDE of the group."]
 const OUT := ", by the pond"
 const SPOT := {"sign": Vector2(32.8, 28.8), "reeds": Vector2(30.3, 29.9), "in": Vector2(28.7, 27.1), "him": Vector2(32.0, 25.4), "keeper": Vector2(33.0, 27.0), "bush": Vector2(31.6, 30.8), "cap": Vector2(26.6, 26.4)}
 
 ## Who can quack. `can`: they'll come. `was`: how duck six sounded, to a man with a clipboard.
 const QUACKS := {
-	"Mom": {"can": true, "was": "Duck six: asked if I'd EATEN.", "says": [["Norb", "Mother. Can you quack?"], ["Mom", "Hungry, or cross?"], ["Norb", "There's kinds?"], ["Mom", "QUACK. That's \"who's this, now?\""], ["Norb", "...Where did you learn that?"], ["Mom", "You wouldn't eat your lunch till the duck said so. You were three."],
-		["Norb", "Pocket Park. Noon. Tell NOBODY."], ["Mom", "I'll bring sandwiches."]], "after": [["Mom", "Is he gone? Come out of there, hon. I've got a towel."], ["Norb", "You brought a towel?"], ["Mom", "You said it was a secret, and it was by a pond."]]},
-	"Wanda": {"can": true, "was": "Duck six: called me SUGAR.", "says": [["Norb", "Wanda. I need you to quack."], ["Wanda", "Is this for the kitchen, or for you?"], ["Norb", "It's for the COUNTY."], ["Wanda", "QUACK."], ["Norb", "A man at table four just DUCKED."], ["Wanda", "They always do. What time?"], ["Norb", "Noon. Pocket Park. Come as a BUSH."]],
-		"after": [["Wanda", "That's my break over, sugar. How was I?"], ["Norb", "He wrote you DOWN."], ["Wanda", "Best review I've had all year."]]},
-	"Some Kid": {"can": true, "was": "Duck six: rang like a BELL. Then it told me to go home.", "says": [["Norb", "Can you quack?"], ["Some Kid", "Is it a crime?"], ["Norb", "It's a very SMALL one."], ["Some Kid", "QUACK."], ["Norb", "That's UNCANNY."], ["Some Kid", "I do the school bell, too. Last week we all got out at ten past one."], ["Norb", "Pocket Park. At noon."], ["Some Kid", "I'll have to do the bell first."]],
+	"Mom": {"can": true, "was": "Duck six: asked if I'd eaten.", "says": [["Norb", "Mother. Can you quack?"], ["Mom", "Hungry, or cross?"], ["Norb", "There's kinds?"], ["Mom", "QUACK. That's \"who's this, now?\""], ["Norb", "...Where did you learn that?"], ["Mom", "You wouldn't eat your lunch till the duck said so. You were three."],
+		["Norb", "Pocket Park. Noon. Tell nobody."], ["Mom", "I'll bring sandwiches."]], "after": [["Mom", "Is he gone? Come out of there, hon. I've got a towel."], ["Norb", "You brought a towel?"], ["Mom", "You said it was a secret, and it was by a pond."]]},
+	"Wanda": {"can": true, "was": "Duck six: called me sugar.", "says": [["Norb", "Wanda. I need you to quack."], ["Wanda", "Is this for the kitchen, or for you?"], ["Norb", "It's for the county."], ["Wanda", "QUACK."], ["Norb", "A man at table four just ducked."], ["Wanda", "They always do. What time?"], ["Norb", "Noon. Pocket Park. Come as a bush."]],
+		"after": [["Wanda", "That's my break over, sugar. How was I?"], ["Norb", "He wrote you down."], ["Wanda", "Best review I've had all year."]]},
+	"Some Kid": {"can": true, "was": "Duck six: rang like a bell. Then it told me to go home.", "says": [["Norb", "Can you quack?"], ["Some Kid", "Is it a crime?"], ["Norb", "It's a very SMALL one."], ["Some Kid", "QUACK."], ["Norb", "That's uncanny."], ["Some Kid", "I do the school bell, too. Last week we all got out at ten past one."], ["Norb", "Pocket Park. At noon."], ["Some Kid", "I'll have to do the bell first."]],
 		"after": [["Some Kid", "I got nervous, and I did the bell."], ["Norb", "He BELIEVED you. He wrote \"unusual range\"."], ["Some Kid", "Can I put that on my report card?"]]},
-	"Sheriff Buckley": {"says": [["Norb", "Hypothetically, Sheriff. Can you quack?"], ["Sheriff Buckley", "Is this something I'd have to write down?"], ["Norb", "...Yes."], ["Sheriff Buckley", "Then no, I can't."], ["Sheriff Buckley", "(Quack.)"], ["Norb", "That was really GOOD."], ["Sheriff Buckley", "I don't know what you mean, son. Good luck at noon."]]},
-	"Mrs. Hendershot": {"says": [["Norb", "Mrs. Hendershot. Can you do a duck?"], ["Mrs. Hendershot", "Hoo."], ["Norb", "That's an OWL."], ["Mrs. Hendershot", "Hoo-HOO."], ["Norb", "That's TWO owls."], ["Mrs. Hendershot", "It's the only bird I do, dear. I've had no complaints from the owls."]]},
+	"Sheriff Buckley": {"says": [["Norb", "Hypothetically, Sheriff. Can you quack?"], ["Sheriff Buckley", "Is this something I'd have to write down?"], ["Norb", "...Yes."], ["Sheriff Buckley", "Then no, I can't."], ["Sheriff Buckley", "(Quack.)"], ["Norb", "That was really good."], ["Sheriff Buckley", "I don't know what you mean, son. Good luck at noon."]]},
+	"Mrs. Hendershot": {"says": [["Norb", "Mrs. Hendershot. Can you do a duck?"], ["Mrs. Hendershot", "Hoo."], ["Norb", "That's an owl."], ["Mrs. Hendershot", "Hoo-HOO."], ["Norb", "That's TWO owls."], ["Mrs. Hendershot", "It's the only bird I do, dear. I've had no complaints from the owls."]]},
 }
 const BE := ["Quack", "Be a REED", "Stare BACK at him"]
 const IS := [
 	[["Norb", "...Quack."], [HIM, "A baritone."], [HIM, "I've read about those."]],
 	[["Norb", "(Swish.)"], [HIM, "It's swaying. It says \"swish\"."], [HIM, "That's not in the book. I'll have to START a book."]],
-	[["Norb", "..."], [HIM, "It's looking right at me. It's got markings around the eyes. Like GLASSES."], [HIM, "It looks like it's about to CORRECT me."]],
+	[["Norb", "..."], [HIM, "It's looking right at me. It's got markings around the eyes. Like glasses."], [HIM, "It looks like it's about to CORRECT me."]],
 ]
-const SIGN := ["\"DUCKS: SIX. AND ONE LARGE.\" I'm the large one. I'm OFFICIAL.", "I said good evening to number four. I waited. I'm not going to tell you what HAPPENED.",
-	"The ring won't come off. It says \"IF FOUND, CALL THE COUNTY\". So at least somebody'd CALL.", "If I'm not here for the count in spring, I've MIGRATED. It's on the form."]
+const SIGN := ["\"DUCKS: SIX. AND ONE LARGE.\" I'm the large one. I'm official.", "I said good evening to number four. I waited. I'm not going to tell you what happened.",
+	"The ring won't come off. It says \"IF FOUND, CALL THE COUNTY\". So at least somebody'd call.", "If I'm not here for the count in spring, I've migrated. It's on the form."]
 
 
 static func sub() -> Dictionary: return Sides.sub(SIDE.id)
@@ -48,13 +48,13 @@ static func can(p: Place) -> bool: return p.key == "pudding" and Parks.has_(p, "
 
 static func note() -> Dictionary:
 	if has("quack"): return {"hint": "%s's on for noon. Get in the reeds at the duck pond, in Pocket Park." % sub().quack, "at": "sd_ducks_reeds"}
-	if G.seconds - float(sub().get("t", 0.0)) > (60.0 if Settings.level == 0 else 150.0): return {"hint": "It's got to be somebody who can quack, and keep a SECRET. There's nothing Mom can't DO. I'll ask at HOME.", "at": "@Mom"}
-	return {"hint": ["Find somebody who can quack, and keep a SECRET.", "Somebody ELSE must be able to quack.", "Nobody can quack. I haven't asked MOM. There's nothing Mom can't DO."][mini(asked().size(), 2)]}
+	if G.seconds - float(sub().get("t", 0.0)) > (60.0 if Settings.level == 0 else 150.0): return {"hint": "It's got to be somebody who can quack, and keep a secret. There's nothing Mom can't do. I'll ask at home.", "at": "@Mom"}
+	return {"hint": ["Find somebody who can quack, and keep a secret.", "Somebody ELSE must be able to quack.", "Nobody can quack. I haven't asked Mom. There's nothing Mom can't do."][mini(asked().size(), 2)]}
 
 
 static func got() -> Array:
-	var l: Array = ["Under six ducks, it's a puddle. They send a man with a PLUG.", "One's real. That's Lambert. The other five are pine. Lambert doesn't know."]
-	if "Sheriff Buckley" in asked(): l.append("The Sheriff can't quack. He was very clear. He can't do it really WELL.")
+	var l: Array = ["Under six ducks, it's a puddle. They send a man with a plug.", "One's real. That's Lambert. The other five are pine. Lambert doesn't know."]
+	if "Sheriff Buckley" in asked(): l.append("The Sheriff can't quack. He was very clear. He can't do it really well.")
 	if "Mrs. Hendershot" in asked(): l.append("Mrs. Hendershot does an owl.")
 	if has("quack"): l.append("The quack: %s. Noon." % sub().quack)
 	if has("show"): l.append("There's a seventh duck on the form. It's large.")
@@ -126,7 +126,7 @@ static func first(s: Story, id: String) -> bool:
 		if k == 0: # it's too good a thing to say all at once
 			_cap(s.g.place, true, true)
 			s.g.cam(at(s.g.place, "cap") + Vector3(0, 0.1, 0), 4.6)
-			await s.g.talk([["Norb", "\"DUCKS: SIX. AND ONE LARGE.\" That's me. That's my first SIGN."], ["Norb", "Lambert won't get out of the hat. He's sitting on something."], ["Norb", "It's an EGG."], ["Norb", "...That's EIGHT. I'm not telling the Park Keeper. He's only just started SLEEPING."]])
+			await s.g.talk([["Norb", "\"DUCKS: SIX. AND ONE LARGE.\" That's me. That's my first sign."], ["Norb", "Lambert won't get out of the hat. He's sitting on something."], ["Norb", "It's an egg."], ["Norb", "...That's eight. I'm not telling the Park Keeper. He's only just started sleeping."]])
 			s.g.cam_back()
 		else: s.g.bark(SIGN[(k - 1) % SIGN.size()])
 		return true
@@ -170,19 +170,19 @@ static func _letter(s: Story) -> void:
 	var g := s.g
 	var p := g.place
 	g.lock()
-	await g.talk([["Norb", "There's a letter, taped over the SIX."], ["Norb", "\"THE COUNTY WILL COUNT THE DUCKS. AT NOON. HAVE THEM READY.\""]])
+	await g.talk([["Norb", "There's a letter, taped over the six."], ["Norb", "\"THE COUNTY WILL COUNT THE DUCKS. AT NOON. HAVE THEM READY.\""]])
 	p.remove("sd_ducks_letter")
 	Sound.play("rustle")
 	_rake(p, false)
 	var him := _stand(p, KEEPER, "keeper", 200)
 	g.face(him, g.norb)
 	g.face(g.norb, him)
-	await _say(g, [[KEEPER, "Don't read it out LOUD! Lambert's right THERE!"], ["Norb", "Lambert's the real one?"], [KEEPER, "The other five are pine."], ["Norb", "I KNEW it. I've seen the grain. So why does it say SIX?"],
-		[KEEPER, "Six ducks, and it's a Protected Wildfowl Area. Under six, it's a puddle. They send a man with a plug."], ["Norb", "He puts one in?"], [KEEPER, "He takes one OUT."],
-		["Norb", "How long have you been putting down six?"], [KEEPER, "Since 1998."], ["Norb", "On the RECORD."], [KEEPER, "In triplicate."], ["Norb", "That's a COVER-UP."], [KEEPER, "Are you going to turn me in?"],
-		["Norb", "Turn you IN? I've been looking for one of these since high school. It's got FORMS. It's got a DUCK."], ["Norb", "...Can I be in it?"],
-		[KEEPER, "Can you keep still, up to the neck, in cold water?"], ["Norb", "I've TRAINED for it. I just didn't know what it was FOR."],
-		[KEEPER, "I've got string. I can make them bob. What I don't have is a quack. Lambert won't talk to strangers."], ["Norb", "Leave it with me. I know people who can keep a secret."], ["Norb", "...I know ONE. I'll ask around."]])
+	await _say(g, [[KEEPER, "Don't read it out LOUD! Lambert's right THERE!"], ["Norb", "Lambert's the real one?"], [KEEPER, "The other five are pine."], ["Norb", "I KNEW it. I've seen the grain. So why does it say six?"],
+		[KEEPER, "Six ducks, and it's a Protected Wildfowl Area. Under six, it's a puddle. They send a man with a plug."], ["Norb", "He puts one in?"], [KEEPER, "He takes one out."],
+		["Norb", "How long have you been putting down six?"], [KEEPER, "Since 1998."], ["Norb", "On the record."], [KEEPER, "In triplicate."], ["Norb", "That's a COVER-up."], [KEEPER, "Are you going to turn me in?"],
+		["Norb", "Turn you in? I've been looking for one of these since high school. It's got forms. It's got a duck."], ["Norb", "...Can I be in it?"],
+		[KEEPER, "Can you keep still, up to the neck, in cold water?"], ["Norb", "I've TRAINED for it. I just didn't know what it was for."],
+		[KEEPER, "I've got string. I can make them bob. What I don't have is a quack. Lambert won't talk to strangers."], ["Norb", "Leave it with me. I know people who can keep a secret."], ["Norb", "...I know one. I'll ask around."]])
 	p.drop(KEEPER + OUT)
 	_rake(p, true)
 	Sides.begin(g, SIDE.id)
@@ -211,21 +211,21 @@ static func _noon(s: Story) -> void:
 	Sound.play("splash")
 	g.ui.fade(0.0, 0.8)
 	await g.wait(0.9)
-	await _say(g, [["Norb", "It's COLD. It's fine. It's what it COSTS."], [KEEPER, "Here's your strings. One. Two. Three. I'm just doing five."], ["Norb", "Four's already bobbing."], [KEEPER, "I haven't tied four yet."], ["Norb", "..."], [KEEPER, "That'll be the wind."], ["Norb", "There isn't any WIND."], [KEEPER, "Shh! He's HERE!"]])
+	await _say(g, [["Norb", "It's cold. It's fine. It's what it costs."], [KEEPER, "Here's your strings. One. Two. Three. I'm just doing five."], ["Norb", "Four's already bobbing."], [KEEPER, "I haven't tied four yet."], ["Norb", "..."], [KEEPER, "That'll be the wind."], ["Norb", "There isn't any wind."], [KEEPER, "Shh! He's HERE!"]])
 	var him := _stand(p, HIM, "him", 250)
 	g.face(p.folk[KEEPER + OUT], him)
 	await _say(g, [[HIM, "Crisp. County. Wildfowl and Drains."], [KEEPER, "Seen many ducks, have you?"], [HIM, "I've read everything there is about them."], [KEEPER, "But have you SEEN one?"], [HIM, "I've read EVERYTHING there is."],
-		["Norb", "(He's never seen a DUCK. We've got a CHANCE.)"], [HIM, "I'll take them one at a time. If one of them doesn't look alive, I've got the plug man in the car."]])
+		["Norb", "(He's never seen a duck. We've got a chance.)"], [HIM, "I'll take them one at a time. If one of them doesn't look alive, I've got the plug man in the car."]])
 	var how := await g.play(Strings.new())
 	if how <= 0.0:
-		await _say(g, [["Norb", "(I've got a CRAMP. Tell him it's not noon yet. Tell him it's LUNCH.)"], [HIM, "I'll be in the car. With the plug man."]])
+		await _say(g, [["Norb", "(I've got a cramp. Tell him it's not noon yet. Tell him it's lunch.)"], [HIM, "I'll be in the car. With the plug man."]])
 		await _out(g, was)
 		g.loose()
 		return
 	sub()["show"] = how
 	await _say(g, [[HIM, "Duck one: in good spirits. Duck two: the same. Duck three: a little stiff." if how > 0.6 else "Duck one: asleep. Duck two: asleep, or very religious. Duck three: a little stiff."], [KEEPER, "It's the damp."],
-		[HIM, "Duck four: bowed. Lovely manners. Duck five: fine."], [who, "QUACK!"], [HIM, QUACKS[who].was], ["Norb", "(Six. SIX! We've DONE it!)"],
-		[HIM, "And duck seven."], [KEEPER, "...Duck what?"], [HIM, "In the reeds. It's a big one. Dark, with a red band. It hasn't blinked since I got here."], ["Norb", "(Oh, no.)"], ["Norb", "(We practiced for UNDER. Nobody practiced for OVER.)"]])
+		[HIM, "Duck four: bowed. Lovely manners. Duck five: fine."], [who, "QUACK!"], [HIM, QUACKS[who].was], ["Norb", "(Six. SIX! We've done it!)"],
+		[HIM, "And duck seven."], [KEEPER, "...Duck what?"], [HIM, "In the reeds. It's a big one. Dark, with a red band. It hasn't blinked since I got here."], ["Norb", "(Oh, no.)"], ["Norb", "(We practiced for under. Nobody practiced for over.)"]])
 	var j := await g.ask(BE)
 	g.hush()
 	sub()["be"] = j
@@ -234,25 +234,25 @@ static func _noon(s: Story) -> void:
 	him.position = at(p, "in") + Vector3(0.95, -0.55, -0.5)
 	g.face(him, g.norb)
 	await g.wait(0.5)
-	await _say(g, [["Norb", "(He's in the WATER. He wants a FOOT. I've got SHOES on.)"], ["Norb", "(I gave him a thumb.)"], [HIM, "It's very trusting."]])
+	await _say(g, [["Norb", "(He's in the water. He wants a foot. I've got SHOES on.)"], ["Norb", "(I gave him a thumb.)"], [HIM, "It's very trusting."]])
 	Sound.play("lock")
-	await _say(g, [["Norb", "(It's a bit TIGHT.)"]])
+	await _say(g, [["Norb", "(It's a bit tight.)"]])
 	Sound.play("whoosh")
 	him.wear(LOOKS[HIM].merged({"hat": ""}, true))
 	_cap(p, false)
 	g.cam((at(p, "in") + at(p, "cap")) * 0.5 + Vector3(0.6, 0.3, -0.2), 7.0)
 	await g.wait(0.7)
 	him.turn(atan2(at(p, "cap").x - him.position.x, at(p, "cap").z - him.position.z))
-	await _say(g, [[HIM, "EIGHT!"], [KEEPER, "Eight?"], [HIM, "There's an eighth. It wasn't there a second ago. It's wearing a BADGE."], [HIM, "..."], [HIM, "That's a COUNTY badge. That's a senior one."], [HIM, "They've sent somebody to check on ME."],
-		[KEEPER, "Sir, where's your hat?"], [HIM, "Not NOW. Stand up straight."]])
+	await _say(g, [[HIM, "EIGHT!"], [KEEPER, "Eight?"], [HIM, "There's an eighth. It wasn't there a second ago. It's wearing a badge."], [HIM, "..."], [HIM, "That's a COUNTY badge. That's a senior one."], [HIM, "They've sent somebody to check on me."],
+		[KEEPER, "Sir, where's your hat?"], [HIM, "Not now. Stand up straight."]])
 	him.pose = "hold"
-	await _say(g, [["Norb", "(He's saluting his own HAT.)"], ["Norb", "(I want to tell him. I want to tell him so BADLY.)"]])
+	await _say(g, [["Norb", "(He's saluting his own hat.)"], ["Norb", "(I want to tell him. I want to tell him so badly.)"]])
 	Sound.play("splash", -8.0)
 	_cap(p, true)
 	var l := ducks(p)
 	if l.size() > 5: l[5].visible = false
 	await g.wait(0.6)
-	await _say(g, [[KEEPER, "Lambert's got in it."], [HIM, "He's been PROMOTED."], [HIM, "I've got seven, and one from the office. It's all in order. It's the most in order I've ever SEEN."], [HIM, "I was never late, and I was never wet. Good day to you, SIR."]])
+	await _say(g, [[KEEPER, "Lambert's got in it."], [HIM, "He's been promoted."], [HIM, "I've got seven, and one from the office. It's all in order. It's the most in order I've ever seen."], [HIM, "I was never late, and I was never wet. Good day to you, sir."]])
 	await g.ui.fade(1.0, 0.5)
 	p.drop(HIM + OUT)
 	g.norb.position = p.nearest_free(at(p, "reeds") + Vector3(0.6, 0, 0.5))
@@ -265,9 +265,9 @@ static func _noon(s: Story) -> void:
 	g.cam(at(p, "reeds") + Vector3(1.4, 0.4, -0.6), 6.8)
 	g.ui.fade(0.0, 0.6)
 	await g.wait(0.6)
-	await _say(g, QUACKS[who].after + [["Norb", "I've got a RING on. It says \"PROPERTY OF THE COUNTY. DUCK 7.\""], ["Norb", "I'm in the BOOK. I finally got in on a cover-up, and I'm not the man behind it."], ["Norb", "I'm the DUCK."],
+	await _say(g, QUACKS[who].after + [["Norb", "I've got a RING on. It says \"PROPERTY OF THE COUNTY. DUCK 7.\""], ["Norb", "I'm in the book. I finally got in on a cover-up, and I'm not the man behind it."], ["Norb", "I'm the duck."],
 		[KEEPER, "You'll have to be here every spring. For the count."], ["Norb", "What if I'm busy?"], [KEEPER, "Then you've migrated."]])
-	await _say(g, [[KEEPER, "I'll reel in the strings. One. Two. Three. Five."], ["Norb", "And four?"], [KEEPER, "I never did tie four. The string came up SHORT."], ["Norb", "Four BOWED. He wrote it DOWN. \"Lovely manners.\""], [KEEPER, "..."]])
+	await _say(g, [[KEEPER, "I'll reel in the strings. One. Two. Three. Five."], ["Norb", "And four?"], [KEEPER, "I never did tie four. The string came up short."], ["Norb", "Four bowed. He wrote it down. \"Lovely manners.\""], [KEEPER, "..."]])
 	if l.size() > 5:
 		g.cam(l[3].position + Vector3(0, 0.1, 0), 4.0)
 		await g.wait(0.9)
@@ -275,12 +275,12 @@ static func _noon(s: Story) -> void:
 		tw.tween_property(l[3], "rotation:x", 0.6, 0.35)
 		tw.tween_property(l[3], "rotation:x", 0.0, 0.5)
 		await g.wait(1.2)
-	await _say(g, [["Norb", "...I bowed BACK. I wasn't going to be the RUDE one."]])
+	await _say(g, [["Norb", "...I bowed back. I wasn't going to be the RUDE one."]])
 	await _out(g, g.norb.position)
 	_new_sign(p)
 	g.loose()
 	Sides.finish(g, SIDE.id)
-	Purse.earn(g, 14, "From the county. It's a check. It's made out to \"DUCK 7\", for FEED.")
+	Purse.earn(g, 14, "From the county. It's a check. It's made out to \"DUCK 7\", for feed.")
 
 
 static func _out(g: Game, to: Vector3) -> void:
@@ -405,7 +405,7 @@ class Strings extends Mini:
 		text(c + Vector2(-12, 34), str(i + 1), 18, Color("dfeaec"), Kit.bold)
 
 	func _draw() -> void:
-		frame("LOOK ALIVE", "%s: which string. %s: pull it. When he looks at the hat, DON'T" % [Controls.key("move"), Controls.key("use")])
+		frame("LOOK ALIVE", "%s: which string. %s: pull it. When he looks at the hat, don't" % [Controls.key("move"), Controls.key("use")])
 		var a := area.position
 		draw_rect(Rect2(a + Vector2(24, 92), Vector2(832, 250)), Color("4d7a8a"))
 		for i in 7: draw_line(a + Vector2(60 + i * 112, 120 + (i % 3) * 78), a + Vector2(116 + i * 112, 120 + (i % 3) * 78), Color(1, 1, 1, 0.1), 2)

@@ -7,15 +7,15 @@ extends RefCounted
 
 const SIDE := {"id": "sd_awake", "n": 6.5, "title": "Wide Awake", "sticker": "eye",
 	"lead": "There's a BED on a lawn on Syrup Street. It's got a note on it. \"IT FOLLOWS ME.\"",
-	"truth": "Nobody started it. It goes ROUND. I explained it to the whole town at once, and it stopped. For nearly ten MINUTES."}
+	"truth": "Nobody started it. It goes round. I explained it to the whole town at once, and it stopped. For nearly ten minutes."}
 const ARNIE := "Arnie"
 const BERNARD := "Bernard"
 const CECIL := "Cecil"
 const FLOYD := "Floyd"
 const PHONE := "The Phone"
 const NAMES := {PHONE: "e8d8a0"}
-const FACTS := ["Dolphins sleep with half their brain at a time. I do that at FAMILY events.", "The record for staying awake is eleven days. By the end he couldn't do SUMS. I can't do sums NOW.",
-	"A yawn's catching. You can catch one from a DOG. You can catch one from READING about it. I'm sorry."]
+const FACTS := ["Dolphins sleep with half their brain at a time. I do that at FAMILY events.", "The record for staying awake is eleven days. By the end he couldn't do sums. I can't do sums now.",
+	"A yawn's catching. You can catch one from a dog. You can catch one from READING about it. I'm sorry."]
 const TRAIL := [ARNIE, BERNARD, CECIL, FLOYD] # who's next, for n 0 to 3. At 4 it's the microphone, and at 5 the one light that's left
 const BED := [-86.6, -22.6]
 const MIC := [316.6, 284.4]
@@ -36,19 +36,19 @@ static func can(p: Place) -> bool:
 static func note() -> Dictionary:
 	var n := far()
 	var l: Array = [
-		["That bed's from the house beside it, on Syrup Street, at the west end. The mat says BOING. I'll ask what FOLLOWS him.", "@" + ARNIE],
+		["That bed's from the house beside it, on Syrup Street, at the west end. The mat says boing. I'll ask what FOLLOWS him.", "@" + ARNIE],
 		["A light that goes around all night. One long, two short. It comes from the south, where Spoon Lane runs out.", "@" + BERNARD],
-		["Somebody rings up about the TIDE. There's bubbling. He's on Noodle Street, on the far east side, and he's got a LANDLORD.", "@" + CECIL],
+		["Somebody rings up about the tide. There's bubbling. He's on Noodle Street, on the far east side, and he's got a landlord.", "@" + CECIL],
 		["Somebody's typing, up in the north hills. It's very polite typing. Butter Street, between Ladle and Colander.", "@" + FLOYD],
 		["They've ALL got to stop at once. There's an old radio station on Skillet Road, at the very south. It's still switched on.", "sd_aw_mic"],
-		["Every light in town's gone out but ONE. It's on Maple Street. Somebody heard EVERYTHING.", "sd_aw_window"]]
+		["Every light in town's gone out but one. It's on Maple Street. Somebody heard everything.", "sd_aw_window"]]
 	return {"hint": l[mini(n, 5)][0] + ("" if dark() else " (After nine, at night.)"), "at": l[mini(n, 5)][1]}
 
 
 static func got() -> Array:
 	return ["There's a bed on a lawn. It's been slept NEXT to.", "Arnie's up because of a light. Every time it goes by, he puts another rubber band on the ball. TWANG.", "Bernard only turns the light when he's up. He's up because the phone keeps ringing.",
-		"It's Cecil who rings. The fish can't sleep, and he likes to know the tide. The fish is up because of a TYPEWRITER.", "Floyd types because he's up. He's up because of a noise. The noise goes TWANG.",
-		"I told the whole town, on the radio. They put their lights out. One of them DIDN'T."].slice(0, far() + 1)
+		"It's Cecil who rings. The fish can't sleep, and he likes to know the tide. The fish is up because of a typewriter.", "Floyd types because he's up. He's up because of a noise. The noise goes twang.",
+		"I told the whole town, on the radio. They put their lights out. One of them didn't."].slice(0, far() + 1)
 
 
 ## Around the town, on his map: a string from each to the next.
@@ -91,7 +91,7 @@ static func first(s: Story, id: String) -> bool:
 		3: await _floyd(g)
 	sub()["n"] = far() + 1
 	g.loose()
-	Sides.found(g, SIDE.id, ["He's up because of a light. One long, two short.", "The light's up because of the PHONE.", "The phone's up because of the FISH.", "It goes all the way AROUND. They're keeping each OTHER up."][far() - 1])
+	Sides.found(g, SIDE.id, ["He's up because of a light. One long, two short.", "The light's up because of the phone.", "The phone's up because of the fish.", "It goes all the way around. They're keeping each OTHER up."][far() - 1])
 	return true
 
 
@@ -102,68 +102,68 @@ static func use(s: Story, id: String) -> bool:
 		"sd_aw_bed":
 			if Sides.at(SIDE.id) == Sides.WAITING:
 				g.lock()
-				await g.talk([["Norb", "It's a bed. On a LAWN. It's still warm."], ["Norb", "There's a note, on the pillow. \"MOVED IT TWICE. IT FOLLOWS ME.\""], ["Norb", "..."], ["Norb", "WHAT does?"]]
-					+ ([["Norb", "There's snow on it. There's snow on everything but the PILLOW."]] if Seasons.white(g.place) else []))
+				await g.talk([["Norb", "It's a bed. On a lawn. It's still warm."], ["Norb", "There's a note, on the pillow. \"MOVED IT TWICE. IT FOLLOWS ME.\""], ["Norb", "..."], ["Norb", "WHAT does?"]]
+					+ ([["Norb", "There's snow on it. There's snow on everything but the pillow."]] if Seasons.white(g.place) else []))
 				Sides.begin(g, SIDE.id)
 				g.loose()
-			else: g.bark("\"IT FOLLOWS ME.\" I looked behind me. I looked behind the BED." if far() == 0 else "He's still got it out here. He says it's easier to see it COMING.")
+			else: g.bark("\"IT FOLLOWS ME.\" I looked behind me. I looked behind the bed." if far() == 0 else "He's still got it out here. He says it's easier to see it coming.")
 		"sd_aw_mic":
 			if Sides.on(SIDE.id) and far() == 4:
 				if dark(): await _on_air(s)
-				else: g.bark("\"OUTSIDE BROADCASTS.\" It's still plugged in. But they're all up NOW. I need them all up when they SHOULDN'T be.")
+				else: g.bark("\"OUTSIDE BROADCASTS.\" It's still plugged in. But they're all up now. I need them all up when they SHOULDN'T be.")
 			elif Sides.at(SIDE.id) == Sides.DONE:
-				g.bark(["Good evening. This is a REPEAT.", "I read them the back of a soup can. Two whole streets went OUT.", "Somebody's left a note on it. \"MORE FLIES, PLEASE.\""][int(sub().get("k", 0)) % 3])
+				g.bark(["Good evening. This is a repeat.", "I read them the back of a soup can. Two whole streets went out.", "Somebody's left a note on it. \"MORE FLIES, PLEASE.\""][int(sub().get("k", 0)) % 3])
 				sub()["k"] = int(sub().get("k", 0)) + 1
 			else: g.bark("\"OUTSIDE BROADCASTS. STAFF ONLY.\" The red light's on. I said \"...hello?\" and two dogs answered.")
 		"sd_aw_window":
 			if Sides.on(SIDE.id) and far() == 5 and dark(): await _window(s)
-			else: g.bark(Fresh.of(["That's my basement window. It's always ON. If they're going to look in, I want them to see me LOOKING.", "My own window. From OUT here. ...I should move that lamp."]))
+			else: g.bark(Fresh.of(["That's my basement window. It's always on. If they're going to look in, I want them to see me looking.", "My own window. From OUT here. ...I should move that lamp."]))
 	return true
 
 
 # ================================================================ all the way around
 
 static func _arnie(g: Game) -> void:
-	await g.talk([[ARNIE, "DUCK!"], ["Norb", "WHERE?"], [ARNIE, "It's gone over. It'll be back in a second."], ["Norb", "WHAT will?"], [ARNIE, "The light. It comes in the window, and it goes right across my face. I put the bed outside, and it found me THERE."]])
+	await g.talk([[ARNIE, "DUCK!"], ["Norb", "WHERE?"], [ARNIE, "It's gone over. It'll be back in a second."], ["Norb", "WHAT will?"], [ARNIE, "The light. It comes in the window, and it goes right across my face. I put the bed outside, and it found me there."]])
 	Sound.play("whoosh", -10.0)
 	await g.talk([[ARNIE, "THERE it goes! One long, two short. All night, since Tuesday."], ["Norb", "It's LOOKING for somebody."], [ARNIE, "So every time it goes by, I get up and put another band on the ball. It passes the time."]])
 	Sound.play("pop", -4.0, 0.6)
-	await g.talk([["...", "(TWANG.)"], [ARNIE, "That's four thousand and six."], ["Norb", "Doesn't that wake people UP?"], [ARNIE, "Who'd be asleep?"], ["Norb", "..."], ["Norb", "Which way does it come FROM?"], [ARNIE, "South. Way down where Spoon Lane runs out."]])
+	await g.talk([["...", "(TWANG.)"], [ARNIE, "That's four thousand and six."], ["Norb", "Doesn't that wake people up?"], [ARNIE, "Who'd be asleep?"], ["Norb", "..."], ["Norb", "Which way does it come from?"], [ARNIE, "South. Way down where Spoon Lane runs out."]])
 
 
 static func _bernard(g: Game) -> void:
-	await g.talk([["Norb", "Your light's been going around since TUESDAY."], [BERNARD, "Aye. One long, two short."], ["Norb", "There's a man on Syrup Street who's sleeping on his LAWN."], [BERNARD, "Well, I only turn her when I'm up. And I'm up."], ["Norb", "WHY are you up?"], [BERNARD, "Wait."]])
+	await g.talk([["Norb", "Your light's been going around since Tuesday."], [BERNARD, "Aye. One long, two short."], ["Norb", "There's a man on Syrup Street who's sleeping on his lawn."], [BERNARD, "Well, I only turn her when I'm up. And I'm up."], ["Norb", "WHY are you up?"], [BERNARD, "Wait."]])
 	for i in 2:
 		Sound.play("ring", -6.0)
 		await g.wait(0.7)
-	await g.talk([[BERNARD, "That's why. Every hour. You take it. I've run out of answers."], ["Norb", "...Hello?"], [PHONE, "(Bubbling.)"], ["Norb", "WHO IS THIS?"], [PHONE, "Good evening. When's high tide, please?"], ["Norb", "..."], ["Norb", "We're in OHIO."], [PHONE, "I know. But he likes to be told."],
+	await g.talk([[BERNARD, "That's why. Every hour. You take it. I've run out of answers."], ["Norb", "...Hello?"], [PHONE, "(Bubbling.)"], ["Norb", "WHO IS THIS?"], [PHONE, "Good evening. When's high tide, please?"], ["Norb", "..."], ["Norb", "We're in Ohio."], [PHONE, "I know. But he likes to be told."],
 		["Norb", "WHO likes to be told?"], [PHONE, "My landlord."], [PHONE, "(Bubbling.)"]])
 	var i := await g.ask(["\"Ten past four.\"", "\"It's OUT.\"", "\"Who's your LANDLORD?\""])
 	g.hush()
-	await g.talk([["Norb", ["Ten past four.", "It's OUT. It's been out for three hundred million YEARS.", "Who's your LANDLORD?"][i]], [PHONE, ["Oh, he'll like that. That's a good one.", "He'll be so disappointed. I'll break it to him slowly.", "I'd better not say. He's right here. He's got no eyelids."][i]], [PHONE, "Good night."]])
+	await g.talk([["Norb", ["Ten past four.", "It's out. It's been out for three hundred million years.", "Who's your landlord?"][i]], [PHONE, ["Oh, he'll like that. That's a good one.", "He'll be so disappointed. I'll break it to him slowly.", "I'd better not say. He's right here. He's got no eyelids."][i]], [PHONE, "Good night."]])
 	Sound.play("clunk", -10.0)
 	await g.talk([["Norb", "Where's he CALLING from?"], [BERNARD, "East side. Noodle Street, by the sound of it."], ["Norb", "What does Noodle Street SOUND like?"], [BERNARD, "Wet."]])
 
 
 static func _cecil(g: Game) -> void:
-	await g.talk([[CECIL, "Shh! He'd only just settled."], ["Norb", "You've been ringing the LIGHTHOUSE."], [CECIL, "It's Mr. Prentiss. He can't sleep. He goes around, and around, and around. If I tell him when the tide is, he does a slow one."],
-		["Norb", "He's in a TANK."], [CECIL, "He likes to keep up."], ["Norb", "What's keeping him AWAKE?"], [CECIL, "Listen."]])
+	await g.talk([[CECIL, "Shh! He'd only just settled."], ["Norb", "You've been ringing the lighthouse."], [CECIL, "It's Mr. Prentiss. He can't sleep. He goes around, and around, and around. If I tell him when the tide is, he does a slow one."],
+		["Norb", "He's in a tank."], [CECIL, "He likes to keep up."], ["Norb", "What's keeping him awake?"], [CECIL, "Listen."]])
 	for i in 5:
 		Sound.play("tick", -8.0)
 		await g.wait(0.16)
 	Sound.play("ding", -10.0)
-	await g.talk([["...", "(Clack, clack, clack, clack. DING.)"], [CECIL, "There. And off he goes again."], ["Norb", "That's a TYPEWRITER."], [CECIL, "Every time it dings, he turns around."], ["Norb", "Somebody's writing it all DOWN. In the middle of the NIGHT. What's it SAYING?"],
+	await g.talk([["...", "(Clack, clack, clack, clack. DING.)"], [CECIL, "There. And off he goes again."], ["Norb", "That's a typewriter."], [CECIL, "Every time it dings, he turns around."], ["Norb", "Somebody's writing it all down. In the middle of the night. What's it saying?"],
 		[CECIL, "I couldn't tell you. But it's very polite. You can hear him stop, and think of a nicer word."], ["Norb", "Where's it COMING from?"], [CECIL, "Up north, in the hills. It comes down off Butter Street like rain."]])
 
 
 static func _floyd(g: Game) -> void:
-	await g.talk([[FLOYD, "\"Dear Sirs. It is four in the morning. I have no complaints.\""], ["Norb", "It's YOU! You're the typing!"], [FLOYD, "I'm writing to the noise people."], ["Norb", "WHAT noise?"], [FLOYD, "The one that keeps me up. It's very well made, whatever it is. It hasn't missed once."], ["Norb", "What's it SOUND like?"], [FLOYD, "Hold on. It's about due."]])
+	await g.talk([[FLOYD, "\"Dear Sirs. It is the middle of the night. I have no complaints.\""], ["Norb", "It's YOU! You're the typing!"], [FLOYD, "I'm writing to the noise people."], ["Norb", "WHAT noise?"], [FLOYD, "The one that keeps me up. It's very well made, whatever it is. It hasn't missed once."], ["Norb", "What's it SOUND like?"], [FLOYD, "Hold on. It's about due."]])
 	Sound.play("pop", -12.0, 0.6)
 	await g.talk([["...", "(...twang.)"], [FLOYD, "There."], ["Norb", "..."], ["Norb", "That's a RUBBER BAND."]])
 	Sound.play("clue")
-	await g.talk([["Norb", "Arnie's up because of the light. The light's up because of the phone. The phone's up because of the fish."], ["Norb", "The fish is up because of the typing. And the typing's up because of ARNIE!"], ["Norb", "It goes ROUND!"], [FLOYD, "Well, who started it?"], ["Norb", "NOBODY did! It's the perfect CRIME! They're all doing it to each OTHER!"],
-		[FLOYD, "I'd better write to them."], ["Norb", "There's no TIME! If one of them stops, the rest'll only start him up again. They've all got to stop at ONCE."], [FLOYD, "There's the old radio station, on Skillet Road. They moved up the hill, and they left it switched on. I wrote and told them. It's still a very good switch."],
-		["Norb", "..."], ["Norb", "I could tell the whole TOWN."], [FLOYD, "You could. I would keep it short."], ["Norb", "I'm going to explain ALL of it."]])
+	await g.talk([["Norb", "Arnie's up because of the light. The light's up because of the phone. The phone's up because of the fish."], ["Norb", "The fish is up because of the typing. And the typing's up because of ARNIE!"], ["Norb", "It goes ROUND!"], [FLOYD, "Well, who started it?"], ["Norb", "Nobody did! It's the perfect CRIME! They're all doing it to each OTHER!"],
+		[FLOYD, "I'd better write to them."], ["Norb", "There's no TIME! If one of them stops, the rest'll only start him up again. They've all got to stop at once."], [FLOYD, "There's the old radio station, on Skillet Road. They moved up the hill, and they left it switched on. I wrote and told them. It's still a very good switch."],
+		["Norb", "..."], ["Norb", "I could tell the whole town."], [FLOYD, "You could. I would keep it short."], ["Norb", "I'm going to explain ALL of it."]])
 
 
 static func _on_air(s: Story) -> void:
@@ -173,17 +173,17 @@ static func _on_air(s: Story) -> void:
 	g.cam(Vector3(MIC[0] + 2.0, 0.6, MIC[1] - 1.0), 9.0)
 	await g.talk([["Norb", "\"OUTSIDE BROADCASTS. STAFF ONLY.\""], ["Norb", "..."], ["Norb", "I'm staff."]])
 	Sound.play("static", -8.0)
-	await g.talk([["Norb", "ATTENTION, PUDDING FALLS. This is Norb Plunkett. If you're lying there awake, it's not your FAULT. It's all CONNECTED."], ["Norb", "I'm going to go through it, from the beginning. It starts with a LIGHTHOUSE."]])
+	await g.talk([["Norb", "Attention, PUDDING FALLS. This is Norb Plunkett. If you're lying there awake, it's not your fault. It's all connected."], ["Norb", "I'm going to go through it, from the beginning. It starts with a lighthouse."]])
 	var how := await g.play(Chain.new({}))
 	if how <= 0.0:
 		g.cam_back()
-		await g.talk([["Norb", "...We'll be right back, after THIS."], ["Norb", "(I need a drink of water. And a bigger board.)"]])
+		await g.talk([["Norb", "...We'll be right back, after this."], ["Norb", "(I need a drink of water. And a bigger board.)"]])
 		g.loose()
 		return
-	await g.talk([["Norb", "And THAT'S what's going on in this town! Any QUESTIONS?"], ["Norb", "..."], ["Norb", "Hello?"], ["Norb", "..."], ["Norb", "They've put their lights out. The whole TOWN. They've gone DARK. They BELIEVE me!"]])
+	await g.talk([["Norb", "And THAT'S what's going on in this town! Any questions?"], ["Norb", "..."], ["Norb", "Hello?"], ["Norb", "..."], ["Norb", "They've put their lights out. The whole town. They've gone dark. They BELIEVE me!"]])
 	g.norb.turn(-PI * 0.75)
 	await g.wait(0.8)
-	await g.talk([["Norb", "..."], ["Norb", "There's one left. A long way off. On MAPLE Street."], ["Norb", "Somebody sat up, and heard the WHOLE thing. Somebody who already KNOWS."]])
+	await g.talk([["Norb", "..."], ["Norb", "There's one left. A long way off. On MAPLE Street."], ["Norb", "Somebody sat up, and heard the WHOLE thing. Somebody who already knows."]])
 	sub()["n"] = 5
 	g.cam_back()
 	g.loose()
@@ -196,7 +196,7 @@ static func _window(s: Story) -> void:
 	g.norb.position = g.place.nearest_free(Vector3(WINDOW[0], 0, WINDOW[1] + 0.9))
 	g.norb.turn(PI, true)
 	g.cam(Vector3(WINDOW[0], 0.3, WINDOW[1] + 0.6), 5.5)
-	await g.talk([["Norb", "(This is it. This is the one that never went out.)"], ["Norb", "(There's nobody in the chair. There's a radio, and it's still ON.)"], ["Norb", "(There's a board. There's STRING on it. There's photographs. There's... the LIGHTHOUSE. There's the FISH.)"], ["Norb", "(Whoever lives here's completely OBSESSED.)"], ["Norb", "..."], ["Norb", "(I've got that lamp.)"], ["Norb", "..."], ["Norb", "That's MY window. I left it ON."]])
+	await g.talk([["Norb", "(This is it. This is the one that never went out.)"], ["Norb", "(There's nobody in the chair. There's a radio, and it's still on.)"], ["Norb", "(There's a board. There's STRING on it. There's photographs. There's... the lighthouse. There's the fish.)"], ["Norb", "(Whoever lives here's completely OBSESSED.)"], ["Norb", "..."], ["Norb", "(I've got that lamp.)"], ["Norb", "..."], ["Norb", "That's MY window. I left it on."]])
 	await g.wait(0.4)
 	await g.talk([["Norb", "(I'm the only one in town who heard me.)"], ["Norb", "...Well, I'll put it OUT, then. And everybody gets some sleep."]])
 	await g.ui.fade(1.0, 0.6)
@@ -224,16 +224,16 @@ class Chain extends Mini:
 	## Each thing begins with the end of the one before. He says it all, and out there, one after another, the windows go dark.
 	## [the word, where it's cut, what carries on, what doesn't, what doesn't, what he's got to say about the one that does]
 	const ALL := [
-		["LIGHTHOUSE", 5, "HOUSEFLY", "SEAGULL", "LAMPSHADE", "A housefly hums in F. ALL of them. So who gave them the NOTE?"],
-		["HOUSEFLY", 5, "FLYPAPER", "SPIDERWEB", "FIREHOUSE", "And what's written on flypaper? NOTHING. That's how they get you to look CLOSER."],
-		["FLYPAPER", 3, "PAPERBACK", "BUTTERFLY", "GLUE STICK", "There's blank pages at the end of every paperback. THREE of them. What did they take OUT?"],
-		["PAPERBACK", 5, "BACKFIRE", "NEWSPAPER", "HARDCOVER", "\"It's only a car backfiring.\" Everybody says it. The same five WORDS. Who's handing them out?"],
-		["BACKFIRE", 4, "FIREWORK", "PIGGYBACK", "MUFFLER", "They make fireworks all YEAR, and they let them off for one day. Where are they the REST of the time?"],
+		["LIGHTHOUSE", 5, "HOUSEFLY", "SEAGULL", "LAMPSHADE", "A housefly hums in F. ALL of them. So who gave them the note?"],
+		["HOUSEFLY", 5, "FLYPAPER", "SPIDERWEB", "FIREHOUSE", "And what's written on flypaper? NOTHING. That's how they get you to look closer."],
+		["FLYPAPER", 3, "PAPERBACK", "BUTTERFLY", "GLUE STICK", "There's blank pages at the end of every paperback. THREE of them. What did they take out?"],
+		["PAPERBACK", 5, "BACKFIRE", "NEWSPAPER", "HARDCOVER", "\"It's only a car backfiring.\" Everybody says it. The same five words. Who's handing them out?"],
+		["BACKFIRE", 4, "FIREWORK", "PIGGYBACK", "MUFFLER", "They make fireworks all YEAR, and they let them off for one day. Where are they the rest of the time?"],
 		["FIREWORK", 4, "WORKDAY", "CAMPFIRE", "SPARKLER", "Eight hours of work, and eight hours of sleep. And then there's another eight. Has anybody ever seen YOURS?"],
-		["WORKDAY", 4, "DAYLIGHT", "HOMEWORK", "WEEKEND", "They SAVE daylight. An hour a year. That's a hundred hours by now. I want to know where they KEEP it."],
+		["WORKDAY", 4, "DAYLIGHT", "HOMEWORK", "WEEKEND", "They SAVE daylight. An hour a year. That's a hundred hours by now. I want to know where they keep it."],
 		["DAYLIGHT", 3, "LIGHTHOUSE", "BIRTHDAY", "SUNBURN", "And that's where we came IN! It goes ROUND! It was round the whole TIME!"],
 	]
-	const OUT := ["(Three lights just went out. They're LISTENING.)", "(Three more. They're hiding. GOOD.)", "(The whole of Custard Street. They're taking COVER.)", "(They can't even look at each OTHER.)", "(The hospital. The HOSPITAL'S gone dark.)", "(I can hear them. It's a sort of low RUMBLE. It's all over town.)", "(Nearly there. Nobody's MOVED.)", ""]
+	const OUT := ["(Three lights just went out. They're listening.)", "(Three more. They're hiding. GOOD.)", "(The whole of Custard Street. They're taking cover.)", "(They can't even look at each other.)", "(The hospital. The HOSPITAL'S gone dark.)", "(I can hear them. It's a sort of low rumble. It's all over town.)", "(Nearly there. Nobody's moved.)", ""]
 	const HUH := ["\"...Hm? What? How does that follow?\"", "\"Wait. Go BACK. I was nearly off.\"", "\"That doesn't go with ANYTHING!\""]
 	const WINDOWS := 24
 	var n := 0

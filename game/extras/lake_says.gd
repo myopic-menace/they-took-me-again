@@ -6,29 +6,29 @@ const NAMES := {"Orval": "d8b070", "The lake": "8ac0d0"}
 const LOOKS := {"Orval": {"skin": "e0b090", "hair": "8a5a3a", "hair_style": "short", "beard": "tache", "hat": "cap", "top": "b04a34", "pat": 16, "legs": "4a4436", "belly": 0.4, "tall": 1.08}}
 
 const CASES := [
-	{"id": "lakesays", "from": 4, "sticker": "question", "tell": 2, "title": "It Said It Back", "lead": "I said HELLO to the lake. The lake said HELLO. That's all RIGHT, a lake can do that. Then I told it my NAME.",
+	{"id": "lakesays", "from": 4, "sticker": "question", "tell": 2, "title": "It Said It Back", "lead": "I said HELLO to the lake. The lake said hello. That's all right, a lake can do that. Then I told it my name.",
 		"stops": [
-			{"at": "lakescope", "place": "lake", "hint": "Lake Disappointment. The Number 9 goes there. I'll stand by the pay binoculars, and I'll say something it can't get WRONG.", "got": "I said MARCO, and it said POLO. That's not a lake. That's SOMEBODY.",
-				"talk": [["Norb", "Fog. It's ALL fog. I can't see the other side."], ["Norb", "HELLO!"], ["The lake", "HELLO!"], ["Norb", "...That's normal. That's what an echo's FOR."], ["Norb", "I'M NORB!"], ["The lake", "I'M NOT!"], ["Norb", "..."], ["Norb", "THAT isn't normal."]],
-				"mini": "turns:shouts", "then": [["Norb", "It said POLO. It couldn't HELP it. Nobody can."], ["Norb", "There's a PERSON in there."]]},
-			{"at": "@Ranger Peg", "place": "lake", "hint": "It's Peg's lake. She'd KNOW if there was somebody in it. She's by the dock.", "got": "Peg says there's no echo here. It's a flat lake. There's nothing for it to come back OFF.",
-				"talk": [["Norb", "Peg. This lake's got an ECHO."], ["Ranger Peg", "No, it hasn't, hon. It's flat. There's nothing for it to come back off."], ["Norb", "It KNOWS me. Listen. HELLO!"], [null, "splash"], ["Norb", "..."], ["Ranger Peg", "Do you do this a lot?"], ["Norb", "It's gone SHY! It does it when you're not HERE!"], ["Ranger Peg", "I'm going to go and look at a tree."], ["The lake", "...HELLO?"], ["Norb", "PEG!"], ["Ranger Peg", "Take a swan, hon. The white one. It's four dollars, and she pulls to the left."]]},
-			{"at": "lakeswan", "place": "lake", "hint": "It's out in the fog. So I'M going out in the fog. Take the white swan boat. It's tied up by the dock.", "got": "There's another swan out there. It bumped me, and it dropped a CLIPBOARD. \"SUBJECT: ECHO.\"",
-				"talk": [["Norb", "I can't see it, and it can't see me. But it's got to say POLO."], ["Norb", "It's the LAW."]],
-				"mini": "turns:swan", "then": [["The lake", "Sorry."], ["Norb", "SORRY! ...No. Wait. Who's SORRY?"], [null, "splash"], ["Norb", "It's gone. It dropped something in my boat. It's a CLIPBOARD."],
+			{"at": "lakescope", "place": "lake", "hint": "Lake Disappointment. The Number 9 goes there. I'll stand by the pay binoculars, and I'll say something it can't get wrong.", "got": "I said MARCO, and it said Polo. That's not a lake. That's somebody.",
+				"talk": [["Norb", "Fog. It's ALL fog. I can't see the other side."], ["Norb", "HELLO!"], ["The lake", "HELLO!"], ["Norb", "...That's normal. That's what an echo's for."], ["Norb", "I'M NORB!"], ["The lake", "I'M NOT!"], ["Norb", "..."], ["Norb", "That isn't normal."]],
+				"mini": "turns:shouts", "then": [["Norb", "It said Polo. It couldn't HELP it. Nobody can."], ["Norb", "There's a person in there."]]},
+			{"at": "@Ranger Peg", "place": "lake", "hint": "It's Peg's lake. She'd KNOW if there was somebody in it. She's by the dock.", "got": "Peg says there's no echo here. It's a flat lake. There's nothing for it to come back off.",
+				"talk": [["Norb", "Peg. This lake's got an echo."], ["Ranger Peg", "No, it hasn't, hon. It's flat. There's nothing for it to come back off."], ["Norb", "It knows me. Listen. HELLO!"], [null, "splash"], ["Norb", "..."], ["Ranger Peg", "Do you do this a lot?"], ["Norb", "It's gone SHY! It does it when you're not HERE!"], ["Ranger Peg", "I'm going to go and look at a tree."], ["The lake", "...HELLO?"], ["Norb", "PEG!"], ["Ranger Peg", "Take a swan, hon. The white one. It's four dollars, and she pulls to the left."]]},
+			{"at": "lakeswan", "place": "lake", "hint": "It's out in the fog. So I'M going out in the fog. Take the white swan boat. It's tied up by the dock.", "got": "There's another swan out there. It bumped me, and it dropped a clipboard. \"SUBJECT: ECHO.\"",
+				"talk": [["Norb", "I can't see it, and it can't see me. But it's got to say Polo."], ["Norb", "It's the law."]],
+				"mini": "turns:swan", "then": [["The lake", "Sorry."], ["Norb", "SORRY! ...No. Wait. Who's sorry?"], [null, "splash"], ["Norb", "It's gone. It dropped something in my boat. It's a clipboard."],
 					["Norb", "\"SUBJECT: ECHO. LINE ONE. I SAID HELLO. IT SAID HELLO. GOOD.\""], ["Norb", "\"LINE TWO. IT SAYS ITS NAME IS NORB.\""], ["Norb", "\"LINE NINE. IT SAID MARCO. I SAID POLO. I DON'T KNOW WHY I DID THAT.\""]]}],
-		"at": "@Orval", "place": "lake", "hint": "He's come in. He's on the dock, looking at the water, with a pencil and nothing to write on. Tell him what I read on his clipboard.", "talk": [["Orval", "That's my clipboard."], ["Norb", "WHO are you?"], ["Orval", "Orval. I'm at the lumberyard. I look at a plank, and I say what grade it is."], ["Norb", "What does a PLANK have to do with a LAKE?"], ["Orval", "It's my day off."]],
-		"q": ["You're from the COUNTY. You've been RECORDING me", "You're an echo, and you've gotten LOOSE", "You think the echo's ME"], "right": 2,
+		"at": "@Orval", "place": "lake", "hint": "He's come in. He's on the dock, looking at the water, with a pencil and nothing to write on. Tell him what I read on his clipboard.", "talk": [["Orval", "That's my clipboard."], ["Norb", "WHO are you?"], ["Orval", "Orval. I'm at the lumberyard. I look at a plank, and I say what grade it is."], ["Norb", "What does a PLANK have to do with a lake?"], ["Orval", "It's my day off."]],
+		"q": ["You're from the COUNTY. You've been RECORDING me", "You're an echo, and you've gotten loose", "You think the echo's ME"], "right": 2,
 		"wrong": ["I don't have a recorder. I've got a pencil.", "I weigh two hundred and ten pounds.", ""],
 		"after": [["Orval", "Huh. It worked it out."], ["Norb", "I'm not an IT! I'm a PERSON! YOU'RE the echo! I said HELLO, and YOU said HELLO!"], ["Orval", "I said hello, and then you said it."], ["Norb", "That's what an echo would SAY!"], ["Orval", "That's what an echo would say."], ["Norb", "..."], ["Orval", "I was going to say that anyway."]],
 		"encore": {"mini": "turns:jinx", "then": [["Norb", "HA! You went FIRST! An echo can't go FIRST!"], ["Orval", "Then I'm not one."], ["Norb", "EXACTLY! You're not an echo! You're just a..."], ["Norb", "..."], ["Orval", "You stood there a whole minute. You didn't say a word until I did."], ["Norb", "That was a TRICK!"], ["Orval", "I only write down what I see."],
-			["Norb", "There's no ECHO, Orval. Peg said so. It's flat. It was only ever you and me. HELLO! See?"], ["Orval", "HELLO!"], ["The lake", "HELLO!"], ["Norb", "..."], ["Orval", "..."], ["Orval", "That's three."], ["Norb", "I'm going HOME."], ["Orval", "I'm going home."]]},
+			["Norb", "There's no echo, Orval. Peg said so. It's flat. It was only ever you and me. HELLO! See?"], ["Orval", "HELLO!"], ["The lake", "HELLO!"], ["Norb", "..."], ["Orval", "..."], ["Orval", "That's three."], ["Norb", "I'm going home."], ["Orval", "I'm going home."]]},
 		"truth": "There's no echo on Lake Disappointment. There's a man from the lumberyard. He took his whole day off to find out if there was one, and he did find one. It was me.",
 		"end": "He mailed me my grade. \"VOICE: NUMBER TWO, COMMON. SOME KNOTS. WOULD HOLD UP A SHED.\" I've put it on the wall. It would hold up a SHED.",
 		"post": ["ECHO DISCOVERED AT LAKE", "It wears a hat, and it argues", "A lumber grader spent his day off testing Lake Disappointment for an echo. He reports that it has one, that its name is Norb, and that it owes the park four dollars for a swan."]},
 ]
 
-const FACTS := ["An echo needs a wall at least fifty six feet away. Any closer, and it's just you, but WORSE."]
+const FACTS := ["An echo needs a wall at least fifty six feet away. Any closer, and it's just you, but worse."]
 
 
 static func people(p: Place) -> void:

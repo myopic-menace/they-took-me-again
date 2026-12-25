@@ -43,7 +43,7 @@ static func face(c: CanvasItem, who: String, r: Rect2, tint := Color.WHITE) -> v
 class Drum extends Mini:
 	## A music box drum with eight pins in it, all at the wrong height. She hums it; he sets them; it plays what he set.
 	const BEAT := 0.36
-	const WORDS := ["", "Third from the left's a semitone out. My EAR'S out.", "It's nearly a tune. It's a tune with a LIMP.", "It's that bit in the middle. She always SMILES at that bit.", "One of these is just being difficult."]
+	const WORDS := ["", "Third from the left's a semitone out. My EAR'S out.", "It's nearly a tune. It's a tune with a limp.", "It's that bit in the middle. She always SMILES at that bit.", "One of these is just being difficult."]
 	var tune: Array = []
 	var pins: Array = []
 	var ok: Array = []
@@ -182,7 +182,7 @@ class Drum extends Mini:
 		var arm := Vector2.from_angle(turn * 2.0 - 0.8) * 25.0
 		draw_circle(c, 9, Color("c8b070")); draw_line(c, c + arm, Color("c8b070"), 6.0); draw_circle(c + arm, 8, Color("8a3a2a"))
 		var words: String = "She's humming it." if mode == "hum" else "..." if mode == "crank" else "Set all eight. Then turn the handle." if goes == 0 else WORDS[mini(goes, 4)]
-		if ended: words = "That's IT. That's what comes through the FLOOR."
+		if ended: words = "That's it. That's what comes through the floor."
 		middle(area.position + Vector2(440, 416), words, 24, Color("ffe9c0"), Kit.hand)
 		middle(area.position + Vector2(440, 470), "Green's right. An arrow means it wants to go that way." if goes > 0 else "It's all shaken loose. Every pin's at the wrong height.", 20, UI.DIM)
 
@@ -191,26 +191,26 @@ class Drum extends Mini:
 
 ## Who it is, what they want, what Mom would say, two things she wouldn't, and what they say to each.
 const CALLS := [
-	["Sheriff Buckley", "Barb? It's Dale. The brown tie, or the other brown tie?", ["The one you're wearing, hon. You look very nice.", "Ties were invented in Croatia, Dale. Sit DOWN.", "You've got TWO?"], ["...Thank you, Barb. That's what I needed.", "I'm sitting. I've been sitting twelve minutes. I'm late.", "...I did have. Now I'm not sure of either of them."]],
+	["Sheriff Buckley", "Barb? It's Dale. The brown tie, or the other brown tie?", ["The one you're wearing, hon. You look very nice.", "Ties were invented in Croatia, Dale. Sit down.", "You've got two?"], ["...Thank you, Barb. That's what I needed.", "I'm sitting. I've been sitting twelve minutes. I'm late.", "...I did have. Now I'm not sure of either of them."]],
 	["Wanda", "Barb, sugar, it's the soup. It's not right, and I can't say why.", ["Put a lid on it, and leave it alone.", "Soup's just HOT SALAD, Wanda.", "Throw it out. Start again. Start your LIFE again."], ["Lid's on. Oh. Oh, there it goes. Bless you.", "I've got to go and look out of a window, hon.", "I've got forty people in, sugar!"]],
 	["Mrs. Hendershot", "Barbara? There's a man on the corner. He's been there four minutes.", ["That's the bus stop, Ida. He'll be gone by ten past.", "WHAT'S HE WEARING? WHAT'S HE WEARING?", "I'll get my telescope."], ["So it is. And there's the bus. 10:08. I'll put him down as \"early\".", "A COAT, dear. Now you've got me frightened.", "Two of us are looking at him now. He's started to run."]],
-	["Kiran", "Hey, Mrs. Plunkett. My mom's birthday's tomorrow, and I've got a cable.", ["Call her at breakfast, hon. Then give her the cable.", "What KIND of cable?", "Mothers don't like cables. I've done RESEARCH."], ["...Yeah. Yeah, I can do that. She'd like that.", "A nine foot one. Norb, is that YOU?", "Did you do it on ONE mother?"]],
-	["Ms. Quill", "Barbara. Somebody has returned a book with bacon in it. As a bookmark.", ["Then they were enjoying it, dear.", "That's a FINE. That's a fine in every STATE.", "Which PAGE was he on?"], ["...I suppose they were. They'd gotten to the last chapter.", "I'm aware of the fines, Mr. Plunkett. I wrote the fines.", "I'm going to put the phone down now. Gently."]],
-	["Dot", "Hey. It's Dot. I don't need anything.", ["I know, hon. It's nice to hear you.", "Then why'd you CALL?", "That's what somebody who NEEDS something would say."], ["Yeah. You too. ...Okay. Bye.", "I don't know. Bye.", "Okay, now I need something."]],
-	["Gus", "Barb? One of the cows is lookin' at me.", ["Look back, Gus. She'll tell you.", "They ALL look at you. They're COWS.", "Don't make any sudden MOVES."], ["...She wants the other field. Well, I'll be.", "This one means it, though.", "I been standin' here since Tuesday."]],
+	["Kiran", "Hey, Mrs. Plunkett. My mom's birthday's tomorrow, and I've got a cable.", ["Call her at breakfast, hon. Then give her the cable.", "What KIND of cable?", "Mothers don't like cables. I've done research."], ["...Yeah. Yeah, I can do that. She'd like that.", "A nine foot one. Norb, is that YOU?", "Did you do it on ONE mother?"]],
+	["Ms. Quill", "Barbara. Somebody has returned a book with bacon in it. As a bookmark.", ["Then they were enjoying it, dear.", "That's a fine. That's a fine in every state.", "Which PAGE was he on?"], ["...I suppose they were. They'd gotten to the last chapter.", "I'm aware of the fines, Mr. Plunkett. I wrote the fines.", "I'm going to put the phone down now. Gently."]],
+	["Dot", "Hey. It's Dot. I don't need anything.", ["I know, hon. It's nice to hear you.", "Then why'd you call?", "That's what somebody who NEEDS something would say."], ["Yeah. You too. ...Okay. Bye.", "I don't know. Bye.", "Okay, now I need something."]],
+	["Gus", "Barb? One of the cows is lookin' at me.", ["Look back, Gus. She'll tell you.", "They ALL look at you. They're cows.", "Don't make any sudden moves."], ["...She wants the other field. Well, I'll be.", "This one means it, though.", "I been standin' here since Tuesday."]],
 	["Regular Steve", "HELLO. I AM CALLING ABOUT NOTHING, AS A NEIGHBOR DOES.", ["Hello, Steve. Isn't it mild?", "NOBODY says they're doing that, Steve!", "Which nothing?"], ["IT IS VERY MILD. THAT WAS A GOOD CALL. GOODBYE.", "THEN HOW DO THEY KNOW?", "...I HAD NOT PREPARED FOR QUESTIONS."]],
-	["A man from Toledo", "Hi, is this Pete's Mufflers?", ["No, hon. But what's it doing? Is it a rattle?", "Pete's DEAD. ...I don't know why I said that.", "Who WANTS to know?"], ["It's more of a clunk. ...Loose clamp? You think? Thanks, ma'am. Same time next week.", "PETE'S DEAD?", "Just... me. I want to know. About my muffler."]],
-	["The Bureau", "Good afternoon. This is nobody. Is it still going to be beige tomorrow?", ["All day, dear. There's a little gray after three.", "I KNOW WHO THIS IS.", "Beige is just a coward's YELLOW."], ["Gray. Oh, how nice. Don't tell the others. They'll want to go out.", "...Do you? Nobody else here does.", "I've got to go and lie down on the carpet."]],
-	["Gleeb", "Hello, is that Barb? It's Vleem. We've got a TODDLER. It won't SLEEP.", ["Warm milk, and hum to it. Low down.", "Have you tried an eleven part SERIES?", "Have you tried turning it off?"], ["It's going. It's GOING. There's five eyes shut. Oh, you're a marvel.", "It asked for part TWELVE.", "WE CAN DO THAT?"]],
-	["Lonesome Lou", "Barb. You're on the air. What should I play for a rainy one?", ["Something slow, Lou. And one for after.", "Forty minutes of ACCORDION. And then STOP.", "Rain's not REAL, Lou. It's a LEAK."], ["Something slow, and one for after. That's the whole job, folks.", "I'm good for the first bit of that.", "That's why we've got the button, folks. We didn't get to it."]],
-	["Brad", "Hey, is Norb's mom there? I, uh. I made a chicken. It's pink.", ["Back in it goes, hon. An hour. Don't peek.", "It's a DEBUNKED chicken, Brad.", "Eat it. For SCIENCE."], ["An hour. Got it. Don't tell Norb I called.", "...Is this NORB?", "I'm filming this. I'm filming it for my LAWYER."]],
-	["Kevin", "Hello from the Moon! Is my mom okay? Did she wave?", ["Nine o'clock, hon, same as ever. Both arms.", "The Moon's PLYWOOD, Kevin.", "How are you paying for this CALL?"], ["BOTH arms? She must have had a good day. Thank you, Mrs. Plunkett.", "Only the front, buddy.", "...I hadn't thought about it. Oh no. Oh NO."]],
-	["Some Kid", "Is this the lady with the Band-Aids? I fell off a thing.", ["Come around the back, sweetie. Bring the knee.", "What WAS the thing? How HIGH was the thing?", "Walk it off. That's what I do. I don't, actually."], ["Okay. It's mostly on.", "It was a kind of a roof.", "I can't walk. That's what I'm CALLING about."]],
-	["Sheriff Buckley", "Barb, there's a fella here says he's lost. I've told him where he is. He's still upset.", ["Give him a cookie first, Dale. THEN the map.", "Ask him who SENT him!", "Everybody's lost. That's the human CONDITION."], ["He's had two. He's from Dayton. He's got a daughter in a play.", "His wife. For milk.", "He's crying, Norbert. Now I'm crying."]],
+	["A man from Toledo", "Hi, is this Pete's Mufflers?", ["No, hon. But what's it doing? Is it a rattle?", "Pete's dead. ...I don't know why I said that.", "Who WANTS to know?"], ["It's more of a clunk. ...Loose clamp? You think? Thanks, ma'am. Same time next week.", "PETE'S DEAD?", "Just... me. I want to know. About my muffler."]],
+	["The Bureau", "Good afternoon. This is nobody. Is it still going to be beige tomorrow?", ["All day, dear. There's a little gray after three.", "I KNOW WHO THIS IS.", "Beige is just a coward's yellow."], ["Gray. Oh, how nice. Don't tell the others. They'll want to go out.", "...Do you? Nobody else here does.", "I've got to go and lie down on the carpet."]],
+	["Gleeb", "Hello, is that Barb? It's Vleem. We've got a toddler. It won't sleep.", ["Warm milk, and hum to it. Low down.", "Have you tried an eleven part series?", "Have you tried turning it off?"], ["It's going. It's GOING. There's five eyes shut. Oh, you're a marvel.", "It asked for part twelve.", "WE CAN DO THAT?"]],
+	["Lonesome Lou", "Barb. You're on the air. What should I play for a rainy one?", ["Something slow, Lou. And one for after.", "Forty minutes of accordion. And then stop.", "Rain's not REAL, Lou. It's a leak."], ["Something slow, and one for after. That's the whole job, folks.", "I'm good for the first bit of that.", "That's why we've got the button, folks. We didn't get to it."]],
+	["Brad", "Hey, is Norb's mom there? I, uh. I made a chicken. It's pink.", ["Back in it goes, hon. An hour. Don't peek.", "It's a DEBUNKED chicken, Brad.", "Eat it. For science."], ["An hour. Got it. Don't tell Norb I called.", "...Is this Norb?", "I'm filming this. I'm filming it for my lawyer."]],
+	["Kevin", "Hello from the Moon! Is my mom okay? Did she wave?", ["Nine o'clock, hon, same as ever. Both arms.", "The Moon's PLYWOOD, Kevin.", "How are you paying for this call?"], ["BOTH arms? She must have had a good day. Thank you, Mrs. Plunkett.", "Only the front, buddy.", "...I hadn't thought about it. Oh no. Oh NO."]],
+	["Some Kid", "Is this the lady with the Band-Aids? I fell off a thing.", ["Come around the back, sweetie. Bring the knee.", "What WAS the thing? How high was the thing?", "Walk it off. That's what I do. I don't, actually."], ["Okay. It's mostly on.", "It was a kind of a roof.", "I can't walk. That's what I'm CALLING about."]],
+	["Sheriff Buckley", "Barb, there's a fella here says he's lost. I've told him where he is. He's still upset.", ["Give him a cookie first, Dale. THEN the map.", "Ask him who SENT him!", "Everybody's lost. That's the human condition."], ["He's had two. He's from Dayton. He's got a daughter in a play.", "His wife. For milk.", "He's crying, Norbert. Now I'm crying."]],
 	["Wanda", "It's me again. Table four's proposing, and he's dropped the ring in the chili.", ["Give them both a spoon.", "It's in the BEANS now. It belongs to the beans.", "Has she SEEN him eat?"], ["She found it! She's crying! It's the chili, but she's CRYING!", "...I can't tell him that, hon.", "She's seen him eat, sugar. That's what's so lovely about it."]],
-	["Mrs. Hendershot", "It's only me. I had something to tell you, and it's gone.", ["Then tell me something else, Ida.", "It's EARLY ONSET something. I looked it up.", "Was it about ME? What did I DO?"], ["Well! The heron's back. I'll start with the heron.", "I'm eighty one, dear. Nothing's early.", "...Oh, that was it. Your trash cans."]],
-	["Mr. Underhill", "Madam. It is I, below you. There has been a THUMP.", ["That's Norbert, dancing. I'm so pleased.", "That was a RESEARCH thump.", "What do you mean, BELOW me?"], ["...Dancing. Oh. Well. In that case, I shall have a cookie to it.", "It was an elbow, sir. I know an elbow.", "Sixty years, madam. SIXTY YEARS."]],
-	["Glorna's sister", "Is Barbara there? Tell her the plant died. She'll know which.", ["Oh, honey. Put the coffee on. Which side?", "WHICH PLANT? THERE'S A PLANT?", "Plants don't die. They go to a FARM."], ["The left side. The one that sang. Thank you, love. I'll put it on.", "It isn't any now, dear.", "...But it lived on a farm."]],
+	["Mrs. Hendershot", "It's only me. I had something to tell you, and it's gone.", ["Then tell me something else, Ida.", "It's EARLY ONSET something. I looked it up.", "Was it about ME? What did I do?"], ["Well! The heron's back. I'll start with the heron.", "I'm eighty one, dear. Nothing's early.", "...Oh, that was it. Your trash cans."]],
+	["Mr. Underhill", "Madam. It is I, below you. There has been a thump.", ["That's Norbert, dancing. I'm so pleased.", "That was a RESEARCH thump.", "What do you mean, BELOW me?"], ["...Dancing. Oh. Well. In that case, I shall have a cookie to it.", "It was an elbow, sir. I know an elbow.", "Sixty years, madam. SIXTY YEARS."]],
+	["Glorna's sister", "Is Barbara there? Tell her the plant died. She'll know which.", ["Oh, honey. Put the coffee on. Which side?", "WHICH PLANT? THERE'S A PLANT?", "Plants don't die. They go to a farm."], ["The left side. The one that sang. Thank you, love. I'll put it on.", "It isn't any now, dear.", "...But it lived on a farm."]],
 ]
 
 class Calls extends Mini:
@@ -324,7 +324,7 @@ class Calls extends Mini:
 
 class Frame extends Mini.Bowl:
 	## One frame at a time, so there's room to talk in between. She gets ten. She always gets ten. She's looking at him, not the pins.
-	const HERS := [["Don't aim at them, hon. Just think of somewhere nice.", "Lovely. That was LOVELY. Did you see that one go?"], ["You're doing so well. Is your wrist all right?", "Well, it certainly made a NOISE."], ["Last one. I wish it was longer.", "That's my boy. Everybody, that's my BOY."]]
+	const HERS := [["Don't aim at them, hon. Just think of somewhere nice.", "Lovely. That was lovely. Did you see that one go?"], ["You're doing so well. Is your wrist all right?", "Well, it certainly made a noise."], ["Last one. I wish it was longer.", "That's my boy. Everybody, that's my boy."]]
 
 	func _init(opts := {}) -> void:
 		super(opts)
@@ -373,7 +373,7 @@ class Quiet extends Mini:
 	const URGES := ["BEES", "1947", "SOAP", "THE MOON", "TENDERS", "HONEY", "CORN", "MAGNETS", "SHOELACES", "THE TITANIC", "GRAVITY", "FRIDGES", "GEESE", "DUST", "TUESDAY", "ELBOWS"]
 	const SLIPS := ["Well, ACTUALLY, %s...", "Funny you should say NOTHING, because %s...", "Did you know that %s...", "Everybody gets this wrong, but %s...", "Speaking of %s...", "I've got a THEORY about %s..."]
 	const HERS := ["Is that right, hon?", "Mm. Go on, hon.", "Well, I never knew that."]
-	const LINES := ["...", "Well.", "I don't know, hon. Nobody's ever asked.", "...", "I'd like to sit down, I suppose.", "And have somebody bring me something HOT. That I didn't make.", "And a little quiet. With everybody IN it."]
+	const LINES := ["...", "Well.", "I don't know, hon. Nobody's ever asked.", "...", "I'd like to sit down, I suppose.", "And have somebody bring me something hot. That I didn't make.", "And a little quiet. With everybody IN it."]
 	const FAST := 190.0
 	var urges: Array = [] # [when it gets to him, how long it lasts, the word, how much of it has got out, 0 to come, 1 swallowed, -1 said]
 	var breath := 1.0
@@ -471,7 +471,7 @@ class Quiet extends Mini:
 			draw_rect(b, c)
 			if x > 2.0 and x + w < 874.0: text(road.position + Vector2(x + 15, 55), q[2], 24, UI.TEXT if q[4] >= 0 else Color("ffc0b0"), Kit.bold)
 		text(a + Vector2(24, 440), said if said != "" else "", 24, Color("ffb0a0"), Kit.hand)
-		if said == "": middle(a + Vector2(440, 446), "She's told you. ...You were HERE for it." if ended else "Something's coming up. Swallow it." if clock > 0.0 else "Just let her THINK.", 24, Color("ffe9c0"), Kit.hand)
+		if said == "": middle(a + Vector2(440, 446), "She's told you. ...You were HERE for it." if ended else "Something's coming up. Swallow it." if clock > 0.0 else "Just let her think.", 24, Color("ffe9c0"), Kit.hand)
 		middle(a + Vector2(440, 482), "%d said out loud" % slips if slips else "Not a word, so far", 20, UI.DIM)
 
 
@@ -484,8 +484,8 @@ const SPOTS := [["Behind the boiler", ["warm", "dark", "tall"]], ["Under the bed
 	["Under the stairs", ["dark", "tall", "view"]], ["In Mom's storage", ["tall", "far", "dark"]], ["Behind the map", ["tall", "view", "warm"]], ["By the dryer vent", ["warm", "far", "seat"]]]
 const GUESTS := {
 	"Wanda": {"warm": "I've got a cake with me, sugar. If it gets COLD, it sinks.", "seat": "Fourteen hours on my feet, hon. I'll take anything with a cushion.", "far": "Put me on my own. I giggle.", "dark": "This apron glows, sugar. Don't ask."},
-	"Sheriff Buckley": {"dark": "If there's a light on me, I'll wave. It's my TRAINING.", "seat": "I've got a knee, Norbert. It's not a kneeling knee.", "tall": "I can't crouch in these pants. I tried it. There was a noise.", "view": "An officer's got to see the way in."},
-	"Mrs. Hendershot": {"view": "I'll need to see the stairs, dear. I'm keeping the TIME.", "warm": "My hands go, in the cold. Then my WRITING goes.", "seat": "I'm eighty one. I'll be hiding sitting down.", "far": "Not next to Dale. He whispers what he's whispering."},
+	"Sheriff Buckley": {"dark": "If there's a light on me, I'll wave. It's my training.", "seat": "I've got a knee, Norbert. It's not a kneeling knee.", "tall": "I can't crouch in these pants. I tried it. There was a noise.", "view": "An officer's got to see the way in."},
+	"Mrs. Hendershot": {"view": "I'll need to see the stairs, dear. I'm keeping the time.", "warm": "My hands go, in the cold. Then my WRITING goes.", "seat": "I'm eighty one. I'll be hiding sitting down.", "far": "Not next to Dale. He whispers what he's whispering."},
 	"Ms. Quill": {"far": "Away from everybody. I'll be the only one doing it properly.", "tall": "I don't go under things, Mr. Plunkett.", "dark": "Dark, please. My face says what it's thinking.", "seat": "I've brought a book. I'll be sitting."},
 	"Kiran": {"dark": "My phone's going to go off, man. Somewhere nobody'll see it.", "view": "I want to FILM it. I've got to see the stairs.", "warm": "I came out in a T-shirt. I didn't think it through.", "seat": "I've been on my feet since the refunds."},
 	"Regular Steve": {"tall": "I AM NOT A FOLDING TYPE.", "warm": "WHERE IS IT WARM? I ASK AS A MAMMAL.", "far": "I BREATHE LOUDLY WHEN I AM HAPPY. PUT ME FAR AWAY.", "view": "I WISH TO SEE THE EXACT MOMENT."},
@@ -567,7 +567,7 @@ class Hide extends Mini:
 			for k in who.size():
 				who[k][2] = best[k]
 				who[k][3] = 0
-			words = "They've had a word with each other, and MOVED. Try the lights."
+			words = "They've had a word with each other, and moved. Try the lights."
 			row = 2
 			col = who.size()
 			return
@@ -580,7 +580,7 @@ class Hide extends Mini:
 		if row == 2:
 			if col >= who.size():
 				if next() >= 0:
-					words = "There's still somebody standing in the middle of the ROOM."
+					words = "There's still somebody standing in the middle of the room."
 					Sound.play("bad", -8.0)
 				else:
 					Sound.play("clunk")
@@ -651,7 +651,7 @@ class Hide extends Mini:
 		elif about >= 0:
 			var q: Array = who[about]
 			for p in q[1].size(): text(l.position + Vector2(16, (46 if q[1].size() == 1 else 31) + p * 29), ("%s: " % q[0] if p == 0 else "And ") + "\"%s\"" % CandleGames.GUESTS[q[0]][q[1][p]], 20, CandleGames.INK)
-		else: middle(l.get_center() + Vector2(0, 8), "Who's going where? She'll be down in a MINUTE.", 22, CandleGames.INK, Kit.bold)
+		else: middle(l.get_center() + Vector2(0, 8), "Who's going where? She'll be down in a minute.", 22, CandleGames.INK, Kit.bold)
 		for k in who.size():
 			var r := face_rect(k)
 			var out: bool = who[k][2] < 0
@@ -677,7 +677,7 @@ class Hide extends Mini:
 class Sit extends Mini:
 	## Every time something wants doing, she starts to get up. So he does it first. She's never sat through a whole evening.
 	const JOBS := [["phone", "PHONE", 74.0], ["wash", "DRYER", 196.0], ["plates", "PLATES", 318.0], ["drink", "PUNCH", 600.0], ["spill", "SPILL", 704.0], ["door", "STAIRS", 806.0]]
-	const DID := {"phone": "\"She's BUSY. She's busy SITTING.\"", "wash": "It buzzed. I've buzzed it BACK.", "plates": "They're IN the sink. That's as far as I go.", "drink": "Lime green. It's a LIGHT.", "spill": "I've put a towel on it. I've put a HAT on the towel.", "door": "\"It's OPEN! Stop KNOCKING!\""}
+	const DID := {"phone": "\"She's BUSY. She's busy SITTING.\"", "wash": "It buzzed. I've buzzed it back.", "plates": "They're IN the sink. That's as far as I go.", "drink": "Lime green. It's a light.", "spill": "I've put a towel on it. I've put a HAT on the towel.", "door": "\"It's OPEN! Stop KNOCKING!\""}
 	const HERS := ["Oh, I'll just get that.", "I'm up now, hon.", "It won't take me a second.", "I was going that way anyway."]
 	const HOME := 440.0
 	var x := 380.0
@@ -693,7 +693,7 @@ class Sit extends Mini:
 	var gone := 0.0 # she's up
 	var where := ""
 	var told := 0.0 # till he can say it again
-	var words := "SIT, Mother. It's all in HAND."
+	var words := "SIT, Mother. It's all in hand."
 	var last := false
 	var late := 0.0
 
@@ -750,7 +750,7 @@ class Sit extends Mini:
 				next = lerpf(2.6, 1.36, clampf(clock / 55.0, 0.0, 1.0)) * Settings.by(1.35, 1.0)
 		elif up.is_empty() and gone <= 0.0 and work <= 0.0:
 			last = true
-			words = "There's nothing left to do. ...There's a CHAIR."
+			words = "There's nothing left to do. ...There's a chair."
 
 	func _sat() -> void:
 		if o.has("out"): o.out["ups"] = ups

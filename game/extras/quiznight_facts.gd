@@ -19,15 +19,15 @@ const NORB := [
 	["A goldfish forgets everything after three seconds.", false], ["Bats are blind. It's why they're so rude.", false], ["Lightning never strikes the same place twice.", false],
 	["You can see the Great Wall of China from the Moon.", false], ["We only use ten percent of our brains.", false], ["Bulls hate the color red.", false],
 	["An ostrich buries its head in the sand when it's scared.", false], ["Vikings had horns on their helmets.", false], ["Cracking your knuckles gives you arthritis.", false],
-	["If you shave, it grows back thicker. That's why I DON'T.", false], ["Gum stays in your stomach for seven years.", false], ["Dogs only see in black and white.", false],
-	["A camel keeps water in its hump.", false], ["Bananas grow on trees.", false], ["A duck's quack doesn't echo. Nobody knows WHY.", false],
+	["If you shave, it grows back thicker. That's why I don't.", false], ["Gum stays in your stomach for seven years.", false], ["Dogs only see in black and white.", false],
+	["A camel keeps water in its hump.", false], ["Bananas grow on trees.", false], ["A duck's quack doesn't echo. Nobody knows why.", false],
 	["A penny off a skyscraper would go right through a man.", false], ["Einstein failed math at school. Like SOMEBODY else.", false], ["Your fingernails keep growing after you're dead.", false],
-	["The far side of the Moon never gets any sun.", false], ["Lemmings jump off cliffs on purpose. It's a CULT.", false], ["Science says a bumblebee can't fly.", false],
+	["The far side of the Moon never gets any sun.", false], ["Lemmings jump off cliffs on purpose. It's a cult.", false], ["Science says a bumblebee can't fly.", false],
 	["A cloud doesn't weigh anything.", false], ["The fedora was invented by a man called Fred Dora.", false], ["Crop circles are done by deer, with a grudge.", false],
 	["All birds go home to the one big nest.", false], ["Deja vu is when they've changed the channel.", false], ["The Moon's only there at night.", false],
 	["Wednesdays used to be longer.", false], ["The Sun goes around the Earth. I've WATCHED it.", false], ["Ohio has its own moon. They don't talk about it.", false],
 	["Dinosaurs died out because of dairy.", false], ["Thunder is two clouds having it out.", false], ["Quicksand pulls you all the way under.", false],
-	["Humans and dinosaurs lived at the same time. I've seen the CARTOON.", false], ["Toilets flush the other way in Australia. All of them.", false]]
+	["Humans and dinosaurs lived at the same time. I've seen the cartoon.", false], ["Toilets flush the other way in Australia. All of them.", false]]
 
 ## Nearest Wins: what he's asked, the answer, the ends of the scale, and how far one press goes.
 const NEAR := [
@@ -58,14 +58,14 @@ const ORDER := [
 
 ## Odd One Out: the odd one, the other three, and why.
 const ODD := [
-	["Robin", "Penguin", "Ostrich", "Emu", "It can FLY. The rest gave up."], ["Shark", "Dolphin", "Whale", "Seal", "It's a fish. The rest are us, but WET."], ["Spider", "Ant", "Bee", "Beetle", "It isn't an insect. Eight legs. SHOWING OFF."],
+	["Robin", "Penguin", "Ostrich", "Emu", "It can fly. The rest gave up."], ["Shark", "Dolphin", "Whale", "Seal", "It's a fish. The rest are us, but wet."], ["Spider", "Ant", "Bee", "Beetle", "It isn't an insect. Eight legs. SHOWING OFF."],
 	["Trumpet", "Violin", "Cello", "Harp", "No strings. That's what they WANT you to think."], ["Pluto", "Mars", "Venus", "Neptune", "They took it off the list. They KNOW what they did."], ["Sydney", "Canberra", "Paris", "Cairo", "It isn't the capital. It just acts like it."],
-	["Carrot", "Apple", "Pear", "Plum", "It's a vegetable. I can tell. I can always TELL."], ["Trilby", "Loafer", "Brogue", "Clog", "It's a HAT. It's the only one here that matters."], ["Nine", "Two", "Three", "Five", "It isn't a prime number. It's got threes in."],
+	["Carrot", "Apple", "Pear", "Plum", "It's a vegetable. I can tell. I can always tell."], ["Trilby", "Loafer", "Brogue", "Clog", "It's a hat. It's the only one here that matters."], ["Nine", "Two", "Three", "Five", "It isn't a prime number. It's got threes in."],
 	["Everest", "Nile", "Amazon", "Danube", "It's a mountain. They're rivers."], ["Brass", "Gold", "Iron", "Tin", "It's a MIXTURE. It isn't an element."], ["Bat", "Owl", "Eagle", "Wren", "It isn't a bird. It never SAID it was."],
-	["Picasso", "Mozart", "Bach", "Beethoven", "He's the painter."], ["Cheddar", "Penne", "Rigatoni", "Fusilli", "It goes on TOP."], ["Kidney", "Femur", "Tibia", "Skull", "It isn't a bone. It's a BEAN."],
-	["Circle", "Square", "Triangle", "Hexagon", "It doesn't have any corners. I don't TRUST it."], ["Frog", "Lizard", "Snake", "Crocodile", "It isn't a reptile. It's an amphibian. It's DAMP."], ["Dracula", "Hamlet", "Macbeth", "Othello", "Shakespeare didn't write that one. That one's REAL."],
-	["Golf", "Tennis", "Squash", "Badminton", "There's no racket. There's a CART."], ["Tulip", "Oak", "Elm", "Birch", "It isn't a tree. It's trying."], ["Waltz", "Haiku", "Sonnet", "Limerick", "It's a dance. The rest are poems."],
-	["Brazil", "Spain", "Italy", "Greece", "It isn't in Europe."], ["Jack", "Bishop", "Rook", "Knight", "He's off a playing card. He's WANDERED IN."], ["Denim", "Stilton", "Brie", "Gouda", "It's not a cheese. I've CHECKED."],
+	["Picasso", "Mozart", "Bach", "Beethoven", "He's the painter."], ["Cheddar", "Penne", "Rigatoni", "Fusilli", "It goes on top."], ["Kidney", "Femur", "Tibia", "Skull", "It isn't a bone. It's a bean."],
+	["Circle", "Square", "Triangle", "Hexagon", "It doesn't have any corners. I don't TRUST it."], ["Frog", "Lizard", "Snake", "Crocodile", "It isn't a reptile. It's an amphibian. It's damp."], ["Dracula", "Hamlet", "Macbeth", "Othello", "Shakespeare didn't write that one. That one's real."],
+	["Golf", "Tennis", "Squash", "Badminton", "There's no racket. There's a cart."], ["Tulip", "Oak", "Elm", "Birch", "It isn't a tree. It's trying."], ["Waltz", "Haiku", "Sonnet", "Limerick", "It's a dance. The rest are poems."],
+	["Brazil", "Spain", "Italy", "Greece", "It isn't in Europe."], ["Jack", "Bishop", "Rook", "Knight", "He's off a playing card. He's WANDERED IN."], ["Denim", "Stilton", "Brie", "Gouda", "It's not a cheese. I've checked."],
 	["Banana", "Level", "Radar", "Kayak", "The rest are the same backwards. A banana's an ANANAB."], ["Mercury", "Io", "Europa", "Titan", "It's a planet. The rest are moons."], ["Penguin", "Polar bear", "Walrus", "Reindeer", "Wrong end of the planet. NO penguins at the north."],
 	["Almond", "Basil", "Thyme", "Oregano", "It isn't a herb."], ["Saxophone", "Drum", "Cymbal", "Triangle", "You blow it. You don't HIT it. You shouldn't."]]
 

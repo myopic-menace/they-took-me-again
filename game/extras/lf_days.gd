@@ -9,23 +9,23 @@ const EVERY := 3
 const BINS := 14
 const PAY := 4
 const MEDALS := {"lf_post": ["Neither Rain Nor Gravel", "Five letters. Five doors. I don't even WORK there.", "Deliver five letters that went to the wrong street."]}
-const FACTS := ["The mail's never late. It's only ever early for TOMORROW.", "They used to mail people their HOUSES. In pieces. With a book. Somebody always had a door left over.", "A garbage truck stops eight hundred times a day. That's more than my HEART wants to.",
-	["morning", "If you put your trash out too early, everybody knows what you HAD. If you put it out late, they know you've got it."], ["@Mail Carrier", "The first stamp was black. Then nobody could see if it had been USED. So they changed it to red. It took them a YEAR."]]
+const FACTS := ["The mail's never late. It's only ever early for tomorrow.", "They used to mail people their houses. In pieces. With a book. Somebody always had a door left over.", "A garbage truck stops eight hundred times a day. That's more than my HEART wants to.",
+	["morning", "If you put your trash out too early, everybody knows what you had. If you put it out late, they know you've got it."], ["@Mail Carrier", "The first stamp was black. Then nobody could see if it had been used. So they changed it to red. It took them a year."]]
 ## What's on top, in somebody's bin.
-const TOPS := ["A pizza box. Two slices left. WHO stops at six?", "Nine light bulb boxes. That's either a big house, or a SIGNAL.", "It's all been flattened, and tied with string. I like whoever lives here.",
-	"A diet book. Under a cake box. That was a short WEEK.", "A broken umbrella. It did its best.", "Somebody's thrown out a perfectly good calendar. It's still got four months IN it.",
-	"An instruction book. \"Please read before you begin.\" It's still in the PLASTIC.", "One roller skate. ONE. There's a story there, and it's got a limp.", "Forty envelopes, all opened very neatly. This is somebody I could WORK with.",
-	"A trophy. Second place. I'm putting it back. That's between him and the CAN.", "Coffee filters. A lot of coffee filters. Nobody in this house is ASLEEP.", "A jigsaw puzzle. There's a note on it: \"One missing.\" They KNEW.",
-	"Nine pens, and none of them work. I've checked. I had to check them ALL.", "A box that says \"FRAGILE\". Whatever was in it, they've moved ON.", "Paper plates, washed. They'd WASHED them. And then they lost their nerve."]
-const TRUCK := ["That's the truck. He's got an ARM. I'd give anything for an arm.", "Trash day. It's the only day this town tells the TRUTH.", "They take it all away, and nobody asks where. I'VE asked. It's Zanesville."]
-const HANDED := [["Hold on. This one's for %s. I was just there.", "I know where that IS.", "You'd be doing me a favor. The numbers go up as you walk east."],
-	["You've got a coat with pockets. This is for %s.", "How did it end up HERE?", "It was stuck to a catalog. It happens to the best of them."],
-	["Would you take one off my hands? It's for %s.", "Is it URGENT?", "It's a birthday card. So it depends on the birthday."],
+const TOPS := ["A pizza box. Two slices left. WHO stops at six?", "Nine light bulb boxes. That's either a big house, or a signal.", "It's all been flattened, and tied with string. I like whoever lives here.",
+	"A diet book. Under a cake box. That was a short week.", "A broken umbrella. It did its best.", "Somebody's thrown out a perfectly good calendar. It's still got four months IN it.",
+	"An instruction book. \"Please read before you begin.\" It's still in the plastic.", "One roller skate. ONE. There's a story there, and it's got a limp.", "Forty envelopes, all opened very neatly. This is somebody I could work with.",
+	"A trophy. Second place. I'm putting it back. That's between him and the can.", "Coffee filters. A lot of coffee filters. Nobody in this house is asleep.", "A jigsaw puzzle. There's a note on it: \"One missing.\" They knew.",
+	"Nine pens, and none of them work. I've checked. I had to check them all.", "A box that says \"FRAGILE\". Whatever was in it, they've moved on.", "Paper plates, washed. They'd WASHED them. And then they lost their nerve."]
+const TRUCK := ["That's the truck. He's got an arm. I'd give anything for an arm.", "Trash day. It's the only day this town tells the truth.", "They take it all away, and nobody asks where. I'VE asked. It's Zanesville."]
+const HANDED := [["Hold on. This one's for %s. I was just there.", "I know where that is.", "You'd be doing me a favor. The numbers go up as you walk east."],
+	["You've got a coat with pockets. This is for %s.", "How did it end up here?", "It was stuck to a catalog. It happens to the best of them."],
+	["Would you take one off my hands? It's for %s.", "Is it urgent?", "It's a birthday card. So it depends on the birthday."],
 	["I've got one for %s, and I've got a bad knee.", "I've got two GOOD ones.", "I've noticed that about you."],
 	["Do me a kindness? This belongs at %s.", "What's IN it?", "I never ask. It feels like a coupon."]]
 const THANKS := ["\"Is that the mail? It's never this late! ...It's never this EARLY!\"", "\"Oh, it's from my sister! Leave it! ...No, take it back! ...No, leave it!\"", "\"Thank you! You're not the regular man! He's shorter!\"", "\"A card! It's not even my birthday! It was in March!\"",
 	"\"Bless you! That's the coupon! That's THE coupon!\"", "\"Just put it with the others!\"", "\"We were wondering where that went! We'd stopped wondering!\""]
-const DONE := ["Delivered. No signature required. I'd have GIVEN one.", "That's one more letter that got where it was GOING.", "The mail got through. In SANDALS."]
+const DONE := ["Delivered. No signature required. I'd have GIVEN one.", "That's one more letter that got where it was going.", "The mail got through. In sandals."]
 
 
 static func box() -> Dictionary: return Extras.box("lf_days")

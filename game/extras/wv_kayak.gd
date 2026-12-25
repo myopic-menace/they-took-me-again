@@ -6,10 +6,10 @@ extends RefCounted
 ##
 ## Extras.box("wv_kayak"): done (how many rivers), fish (the most, all told), in_.
 
-const MEDALS := {"wv_kayak": ["Former Beginner", "I went over a waterfall in front of a drinking fountain. I've got it in WRITING.", "Finish all three rivers in beginners' kayak at The Rec."]}
+const MEDALS := {"wv_kayak": ["Former Beginner", "I went over a waterfall in front of a drinking fountain. I've got it in writing.", "Finish all three rivers in beginners' kayak at The Rec."]}
 const NEWS := {"wv_kayak": {"when": ["board", 3], "in": "pudding", "thing": "wv_kayak", "say": ["Beginners' kayak has a space", "At The Rec. It's got nothing BUT space. There's no water."], "c": "a8d878"}}
-const FACTS := [["@Lucille", "She's taught kayak for six years, and she's kept everybody DRY. The Navy can't say that."],
-	"You paddle on the left to go right. Whoever came up with that didn't want people getting ACROSS."]
+const FACTS := [["@Lucille", "She's taught kayak for six years, and she's kept everybody dry. The Navy can't say that."],
+	"You paddle on the left to go right. Whoever came up with that didn't want people getting across."]
 ## What it's called, how long, how wide, how much it winds, how fast, how many rocks, and how many fish it takes.
 const RIVERS := [["THE POND", 2400.0, 260.0, 60.0, 34.0, 4, 4], ["THE RIVER", 3600.0, 205.0, 120.0, 50.0, 9, 4], ["THE FALLS", 4600.0, 175.0, 150.0, 64.0, 12, 5]]
 const FISH := 7
@@ -26,11 +26,11 @@ static func use(s: Story, id: String) -> bool:
 	if id != "wv_kayak" or G.hero != "Norb": return false
 	var g := s.g
 	if not g.place.folk.has("Lucille") or WeeHours.away(g.place.folk.Lucille):
-		g.bark("There's no lifeguard. I'm not going in without a LIFEGUARD.")
+		g.bark("There's no lifeguard. I'm not going in without a lifeguard.")
 		return true
 	var n := num("done")
 	if not box().get("in_", false):
-		await g.talk([["Norb", "That's a rowboat. On a floor."], ["Lucille", "It's beginners' kayak! You're the class."], ["Norb", "What's the tape for?"], ["Lucille", "That's the shore. Hop in. Now, close your eyes and picture water."], ["Norb", "What KIND?"], ["Lucille", "Whatever you're comfortable with."],
+		await g.talk([["Norb", "That's a rowboat. On a floor."], ["Lucille", "It's beginners' kayak! You're the class."], ["Norb", "What's the tape for?"], ["Lucille", "That's the shore. Hop in. Now, close your eyes and picture water."], ["Norb", "What kind?"], ["Lucille", "Whatever you're comfortable with."],
 			["Norb", "...It's brown. It's moving. There's something IN it."], ["Lucille", "Those are rubber fish. See how many you can pick up."]])
 		box()["in_"] = true
 		G.save()
@@ -48,11 +48,11 @@ static func use(s: Story, id: String) -> bool:
 	box()["done"] = n + 1
 	match n:
 		0: await g.talk([["Lucille", "And you're back on land! How was it?"], ["Norb", "I never LEFT it. ...There was a heron."], ["Lucille", "I didn't put in a heron."], ["Norb", "He was very calm."], ["Lucille", "Here's your certificate. \"Beginner.\""]])
-		1: await g.talk([["Norb", "There's a current by the drinking fountain."], ["Lucille", "There is. Not everybody finds that."], ["Norb", "It takes you LEFT."], ["Lucille", "I'm writing down \"Advanced Beginner\". I've never had to spell it before."]])
+		1: await g.talk([["Norb", "There's a current by the drinking fountain."], ["Lucille", "There is. Not everybody finds that."], ["Norb", "It takes you left."], ["Lucille", "I'm writing down \"Advanced Beginner\". I've never had to spell it before."]])
 		2:
 			G.save()
 			Sound.play("win", -6.0)
-			await g.talk([["Lucille", "Norb? You can let go of the boat."], ["Norb", "Is it OVER?"], ["Lucille", "You went off the edge of the mat. It's half an inch."], ["Norb", "It was forty FEET. There was a rainbow."], ["Lucille", "...What color was the water, by the end?"], ["Norb", "Blue."], ["Lucille", "\"Former Beginner.\" I had one of these printed when I started. I've been keeping it flat."]])
+			await g.talk([["Lucille", "Norb? You can let go of the boat."], ["Norb", "Is it over?"], ["Lucille", "You went off the edge of the mat. It's half an inch."], ["Norb", "It was forty feet. There was a rainbow."], ["Lucille", "...What color was the water, by the end?"], ["Norb", "Blue."], ["Lucille", "\"Former Beginner.\" I had one of these printed when I started. I've been keeping it flat."]])
 			G.fizz = minf(1.0, G.fizz + 0.2)
 			Purse.earn(g, 6, "His deposit on the paddle. He'd forgotten there was one.")
 		_: await g.talk([Fresh.of([["Lucille", "Same time next week? It's always free."], ["Lucille", "You held the paddle the right way up the entire time. I noticed."], ["Lucille", "I saw the heron! I was over by the desk, and I SAW him."]])])
@@ -201,7 +201,7 @@ class River extends Mini:
 			if d.length() < q[1] + BOAT:
 				at = q[0] + d.normalized() * (q[1] + BOAT + 1.0)
 				vel = d.normalized() * 55.0 + Vector2(signf(d.x + 0.01) * 26.0, 0)
-				_bump(Fresh.of(["That's a folding chair.", "That's a rock. It's a chair, but it's a rock.", "It BLINKED."]))
+				_bump(Fresh.of(["That's a folding chair.", "That's a rock. It's a chair, but it's a rock.", "It blinked."]))
 		for f: Array in fish:
 			if not f[1] and at.distance_to(f[0]) < BOAT + 21.0:
 				f[1] = true
@@ -209,7 +209,7 @@ class River extends Mini:
 				if not deaf:
 					Sound.play("item", -6.0)
 					poof(_see(f[0]), "", UI.AMBER, 8)
-					_say(Fresh.of(["Got one!", "It squeaked.", "He's RUBBER. So am I, nearly.", "In the boat!"]) if got != need() else "That's plenty! Keep going!")
+					_say(Fresh.of(["Got one!", "It squeaked.", "He's rubber. So am I, nearly.", "In the boat!"]) if got != need() else "That's plenty! Keep going!")
 		if at.y >= float(row[1]):
 			done_ = true
 			if not deaf: _say("WHOA!" if int(o.get("river", 0)) == 2 else "Land!")

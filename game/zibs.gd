@@ -12,7 +12,7 @@ const LOOKS := {
 	"zposter": "\"They're down there.\" That's the famous one. The Basement Man. You can almost see his knees.",
 	"znest": "I sleep here. In the day. When it's safe.",
 	"zpizza": "Eleven boxes. The box is the best part. There's something round in them. I throw it away.",
-	"ztread": "It's for walking, INDOORS. I've hung a coat on it, so nobody gets hurt.",
+	"ztread": "It's for walking, indoors. I've hung a coat on it, so nobody gets hurt.",
 	"zcat": "Captain Crackers. Six legs. He's never told me what he knows.",
 	"fountain": "They say if you make a wish, it throws a coin at you. It's always the eye.",
 	"idol": "The Binder of All Things. It came from Earth. It joins what was apart. ...I got my finger in it once.",
@@ -24,39 +24,39 @@ const LOOKS := {
 	"case0": "The Binder's little brother. Praise.",
 	"case2": "\"Food bag, worn.\" It smells like a foot, and of freedom.",
 	"case3": "The royal scepter. Every human king has one, by the throne. For emergencies.",
-	"case4": "The Bread Prison. Two at a time. They're let out when they're SORRY.",
+	"case4": "The Bread Prison. Two at a time. They're let out when they're sorry.",
 	"case5": "Two hats, conjoined. For friends.",
 	"glornacouch": "The good couch. We're not allowed on the good couch. We've had it for ninety years.",
 	"glornatv": "Dr. Lance. He's lost his memory. I've seen this one. So has he.",
-	"glornapic": "Mother and her bowling friend. She's got a very good human costume. She never takes it OFF.",
+	"glornapic": "Mother and her bowling friend. She's got a very good human costume. She never takes it off.",
 	"glornafridge": "\"NOT YOURS.\" \"ZIB.\" And one with nothing on it. That one's the government's.",
 	"glornatupper": "Mother's boxes. Half of them say \"B. PLUNKETT\". It must be a brand.",
 	"glornatable": "Two cups. Mother has a friend over every Thursday. She shuts the door.",
-	"customs": "Transit. People go through there. They come back smelling of SHOES.",
+	"customs": "Transit. People go through there. They come back smelling of shoes.",
 	"homepad": "The far end of Lane 13. Mother says it's just for bowling. I don't bowl. Bowling's just gravity for quitters.",
-	"mothercar": "Mother's saucer. I'm not insured. I'm not insured for ANYTHING.",
+	"mothercar": "Mother's saucer. I'm not insured. I'm not insured for anything.",
 	"mildstreet": "Mild Street. I've lived here my whole life. I've been on it twice.",
-	"auditsign": "Office of Planetary Audit. They keep saying they'll get around to Earth. As if it EXISTS.",
+	"auditsign": "Office of Planetary Audit. They keep saying they'll get around to Earth. As if it exists.",
 	"crossing": "\"Human Crossing.\" It's a joke sign. For tourists. ...I waited here for four hours once.",
 	"conkit": "\"Build your own human.\" Some bones may be missing.",
 	"kneebooth": "\"DO HUMANS HAVE KNEES?\" Two pamphlets. One says yes. One says \"KNEES\", and has a drawing of an elbow.",
-	"flatbooth": "The Flat Earth Society. They say the Earth's a dish. With a LID. There's a casserole on the table, for evidence.",
+	"flatbooth": "The Flat Earth Society. They say the Earth's a dish. With a lid. There's a casserole on the table, for evidence.",
 	"soundbooth": "\"Genuine human sounds.\" It's a tape. \"Nnngh. My back.\" \"Where are my glasses.\" \"Not NOW, Karen.\" Chilling.",
-	"hoaxbooth": "\"BLAD DEBUNKS.\" He's got a banner. He's got a LIGHT. I hate him so much.",
+	"hoaxbooth": "\"BLAD DEBUNKS.\" He's got a banner. He's got a light. I hate him so much.",
 	"concoffee": "\"COFFEE.\" It's brown, it's hot, and it's a carpet sample.",
 	"conboard": "Today: \"Do They Dream?\" \"Shoes: Why?\" \"Humans: Threat, Or Pet?\"",
-	"conexit": "The way home. I could just go HOME.",
+	"conexit": "The way home. I could just go home.",
 	"trophytable": "First prize: a real human umbrella. Second: half of one.",
-	"coatman": "Contestant one. It hasn't moved. It's in its HEAD.",
-	"contoilet": "\"HUMANS\" and \"OTHER\". ...It's a TRICK.",
-	"case1": "The wand. You point it at the box, and you go still. We've got one at home. Mother says it's the REMOTE.",
-	"conglobe": "Earth. It's got Ohio in the middle. That's how you can tell it's by somebody who's read UP.",
-	"constage": "\"MOST HUMAN HUMAN.\" You'd have to go up there. And be looked at. On PURPOSE.",
+	"coatman": "Contestant one. It hasn't moved. It's in its head.",
+	"contoilet": "\"HUMANS\" and \"OTHER\". ...It's a trick.",
+	"case1": "The wand. You point it at the box, and you go still. We've got one at home. Mother says it's the remote.",
+	"conglobe": "Earth. It's got Ohio in the middle. That's how you can tell it's by somebody who's read up.",
+	"constage": "\"MOST HUMAN HUMAN.\" You'd have to go up there. And be looked at. On purpose.",
 	"filmscreen": "Forty seconds. I can see it with my eyes shut. I've got eleven kinds of eyelid, and I can see it with ALL of them.",
 	"contube": "The tube. It goes everywhere. That's my whole problem with it.",
-	"zup": "Up to Mother's. She'll say I look pale. I'm GREEN.",
+	"zup": "Up to Mother's. She'll say I look pale. I'm green.",
 }
-const SHRUGS := ["It's probably nothing. That's what they WANT.", "I'll look that up. When I get home. Soon.", "Outside is so big. Who's it all FOR?", "I've read about these.", "Normal. SUSPICIOUSLY normal.", "I'll put that down as \"unexplained\". With a question mark. Two.", "There's a whole forum about those. It's mostly me.", "I'm not touching it. It might be a tradition.", "I should've brought gloves. And a different pair of gloves.", "Everything here is so close to the GROUND."]
+const SHRUGS := ["It's probably nothing. That's what they want.", "I'll look that up. When I get home. Soon.", "Outside is so big. Who's it all for?", "I've read about these.", "Normal. SUSPICIOUSLY normal.", "I'll put that down as \"unexplained\". With a question mark. Two.", "There's a whole forum about those. It's mostly me.", "I'm not touching it. It might be a tradition.", "I should've brought gloves. And a different pair of gloves.", "Everything here is so close to the ground."]
 const ACTUALLYS := ["Well, ACTUALLY, it's a Homo sapiens. Sapiens means \"with pants\".", "A common misconception. They have two eyes. TWO.", "There are nine kinds of human. One: Kevin.", "First, some background on the elbow.", "I'll keep it brief. It began with a duck.", "It's pronounced \"Ohio\". I have a chart."]
 ## What people say to him, and not to Norb: [name, which steps ([] for all of them), lines].
 const SAYS := [
@@ -64,16 +64,16 @@ const SAYS := [
 	["Vleem 2", [], ["IS IT TRUE THAT YOU LIVE UNDER A HOUSE? ON PURPOSE?", "THE SKY IS QUITE SAFE. I HAVE BEEN UNDER IT ALL DAY. IT HAS HARDLY MOVED."]],
 	["Vleem 3", [], ["SNOW DOMES. THERE IS A LITTLE HOUSE IN EVERY ONE. NOBODY IS EVER HOME.", "YOU MUST BE NEW. YOU WERE BORN NEXT DOOR? WELL. WELCOME."]],
 	["Little Vleem", [], ["ARE YOU THE BOY IN THE FLOOR?", "MY MOM SAYS IF I STAY INDOORS I'LL TURN INTO YOU. HOW LONG DOES IT TAKE?"]],
-	["Glorna", ["z_call"], ["You're back! It's nearly ten! Did you meet anybody NICE?", "There's a plate in the kitchen, dear. I've put another plate on it."]],
+	["Glorna", ["z_call"], ["You're back! It's nearly ten! Did you meet anybody nice?", "There's a plate in the kitchen, dear. I've put another plate on it."]],
 	["Glorna", [], ["You're still here, Zibbert. It's that way, dear. It's the door with the LIGHT around it.", "Stand up straight, dear. No. ALL of you."]],
 	["Blurna", [], ["Have a nice time, dear. The panel's in the back. The coffee's on the left. I'd pick the panel.", "If you're sick, there's a bucket. If you're having fun, there's a form."]],
-	["Costume seller", [], ["Very convincing, sir. Slouch a little. ...Oh, you ARE.", "The beard's machine washable. The hat isn't. The hat's a commitment."]],
-	["Blad", [], ["ZIB? You came OUTSIDE? Is there a fire?", "I've got nine million viewers. It's my mom. She's got a lot of screens."]],
+	["Costume seller", [], ["Very convincing, sir. Slouch a little. ...Oh, you are.", "The beard's machine washable. The hat isn't. The hat's a commitment."]],
+	["Blad", [], ["ZIB? You came outside? Is there a fire?", "I've got nine million viewers. It's my mom. She's got a lot of screens."]],
 	["Professor Gloob", [], ["Thirty years I've taught humans. I'd give anything to MEET one. But where would you even look?", "The knee, the elbow, and the other knee. That's the whole first semester."]],
-	["Human Fan", [], ["I'm dressed as a \"Kevin\". It took me nine weeks. Do I look TIRED?", "I stood in a line for an hour! There was nothing at the end of it! It was so REAL!"]],
-	["Human Fan 2", [], ["I can't talk. I'm in character. I'm in a MEETING.", "How about this WEATHER? ...I've been practicing that since the spring."]],
-	["Mom", ["z_stage"], ["Are you nervous, sweetie? Look at the back wall. That's what my boy does. He's never been on a stage. He just likes a WALL."]],
-	["Mom", [], ["Still here, hon? You've got a radio to finish.", "Go on, sweetie. It's nearly ten. Somebody might be LISTENING."]],
+	["Human Fan", [], ["I'm dressed as a \"Kevin\". It took me nine weeks. Do I look tired?", "I stood in a line for an hour! There was nothing at the end of it! It was so REAL!"]],
+	["Human Fan 2", [], ["I can't talk. I'm in character. I'm in a meeting.", "How about this weather? ...I've been practicing that since the spring."]],
+	["Mom", ["z_stage"], ["Are you nervous, sweetie? Look at the back wall. That's what my boy does. He's never been on a stage. He just likes a wall."]],
+	["Mom", [], ["Still here, hon? You've got a radio to finish.", "Go on, sweetie. It's nearly ten. Somebody might be listening."]],
 ]
 const FILES := "My files are at home. On the wall. With the string."
 
@@ -131,13 +131,13 @@ func _at_rest() -> void:
 	var w := g.place.person("Guard", 15.4, 18.2, 90, "stand", "Museum guard")
 	await g.walk(w, Vector3(19.4, 0, 17.8), 1.8)
 	g.face(w, g.norb)
-	await say("Guard", "\"The Human At Rest.\" Oh, good. It's BACK.")
-	await say("Zib", "(He thinks I'm the EXHIBIT.)")
+	await say("Guard", "\"The Human At Rest.\" Oh, good. It's back.")
+	await say("Zib", "(He thinks I'm the exhibit.)")
 	await say("Guard", "It's got buttons now. I love a button.")
 	g.hush()
 	var k := await g.play(AtRest.new())
 	if k > 0.7:
-		await say("Guard", "Look at that. It's so SAD. You'd swear there was somebody in there.")
+		await say("Guard", "Look at that. It's so sad. You'd swear there was somebody in there.")
 	else:
 		await say("Guard", "It sticks a little. ...It's trying, though. You can tell it's trying.")
 	await say("Guard", "I know they're not real. But I always say goodnight to it.")
@@ -148,7 +148,7 @@ func _at_rest() -> void:
 	Sound.play("door")
 	await g.wait(0.8)
 	await say("Zib", "...")
-	await say("Zib", "He BELIEVED me. A trained PROFESSIONAL.")
+	await say("Zib", "He BELIEVED me. A trained professional.")
 	await say("Zib", "And it's really nice, being a human. You just sit there. And somebody says goodnight.")
 	g.hush()
 	g.norb.pose = "stand"
@@ -159,15 +159,15 @@ func _at_rest() -> void:
 
 func _forum() -> Array:
 	return [["DoYourOwn", [
-		{"title": "HUMAN-CON TODAY. CIVIC DOME.", "from": "Blad_Debunks, 9,014 replies", "text": "Costumes compulsory. Come and laugh at the believers.\n\nSPECIAL EXHIBIT: \"NEW FOOTAGE\" of the so called BASEMENT MAN.\n\nIt's a guy in a suit. It's ALWAYS a guy in a suit.\n\n> BelieverInSurface: THEN WHO MADE THE SUIT, BLAD.\n\n> Blad_Debunks: a suit guy"},
+		{"title": "HUMAN-CON TODAY. CIVIC DOME.", "from": "Blad_Debunks, 9,014 replies", "text": "Costumes compulsory. Come and laugh at the believers.\n\nSPECIAL exhibit: \"NEW FOOTAGE\" of the so called BASEMENT MAN.\n\nIt's a guy in a suit. It's always a guy in a suit.\n\n> BelieverInSurface: THEN WHO MADE THE SUIT, Blad.\n\n> Blad_Debunks: a suit guy"},
 		{"title": "Rules of the forum", "from": "BelieverInSurface, moderator", "text": "1. Humans are real.\n2. See rule 1.\n3. No cave gas. BLAD.\n4. Please do not tell my mother I post here."},
 		{"title": "Lights UNDER my house, night 3,290", "from": "BelieverInSurface, 0 replies", "text": "Three lights. In a row. Going around a small green planet.\n\nMy mother says it's \"probably just Ohio\".\n\nWHAT IS AN OHIO.\n\n(edit: bump)\n(edit: hello)"},
-		{"title": "I SAW A KNEE", "from": "Anonymous, 2 replies", "text": "It was in the distance. It bent.\n\n> BelieverInSurface: Which WAY?\n\n> Anonymous: i ran"}]],
+		{"title": "I SAW A KNEE", "from": "Anonymous, 2 replies", "text": "It was in the distance. It bent.\n\n> BelieverInSurface: Which way?\n\n> Anonymous: i ran"}]],
 		["Mail", [
 		{"title": "DINNER", "from": "Mother (from upstairs)", "text": "ZIBBERT\n\nMEATLOAF AT SIX\n\nIT IS THE NEW RECIPE FROM BARB\n\nIT HAS A \"CRUST\"\n\nLOVE MOTHER\n\nPS WHY ARE MY LETTERS SO BIG"},
 		{"title": "Your application", "from": "Department of Abduction", "text": "Dear Mr. Zib,\n\nThank you for applying two hundred and eleven times.\n\nThe Department does not exist. If it did, you would need to be able to go outside.\n\nPlease stop sending us drawings of knees."}]],
 		["Shop", [
-		{"title": "Human beard, glue on, one size", "from": "14 credits, bought 0 times", "text": "\"Look like the Basement Man!\"\n\nIn stock at HUMAN-CON.\n\n(In your basket for six years.)"},
+		{"title": "Human beard, glue on, one size", "from": "14 credits, bought 0 times", "text": "\"Look like the Basement Man!\"\n\nIn stock at HUMAN-con.\n\n(In your basket for six years.)"},
 		{"title": "The Moon: Real, Or A Rest Stop?", "from": "A book, 9 credits", "text": "Neither. Read on.\n\nWith forty pictures of one light switch."}]]]
 
 
@@ -182,7 +182,7 @@ func steps() -> Array:
 			await say("Zib", "In the MORNING?")
 			await say("Glorna", "In the AFTERNOON, Zibbert!")
 			await say("Zib", "...Then why did you wake me.")
-			await say("Zib", "Another day on the front line. The surface. The humans. The SOCKS. Somebody has to watch ALL of it.")
+			await say("Zib", "Another day on the front line. The surface. The humans. The socks. Somebody has to watch ALL of it.")
 			await say("Zib", "From down here. The truth makes my stalks itch.")
 			g.hush()
 			g.loose(),
@@ -193,14 +193,14 @@ func steps() -> Array:
 			g.norb.pose = "type"
 			await g.play(Mini.Computer.new({"apps": _forum()}))
 			g.norb.pose = "stand"
-			await g.talk([["Zib", "HUMAN-CON. Today. In the Civic Dome. \"New footage of the BASEMENT MAN.\""], ["Zib", "New FOOTAGE. There hasn't been new footage in eleven YEARS."],
-				["Zib", "It's at the Civic Dome. That's... outside. That's through the DOOR."], ["Zib", "..."], ["Zib", "I'll need a jacket."]])
+			await g.talk([["Zib", "HUMAN-con. Today. In the Civic Dome. \"New footage of the BASEMENT MAN.\""], ["Zib", "New footage. There hasn't been new footage in eleven years."],
+				["Zib", "It's at the Civic Dome. That's... outside. That's through the door."], ["Zib", "..."], ["Zib", "I'll need a jacket."]])
 			s.done("z_read")}},
 
-	{"id": "z_out", "hero": "Zib", "no_cases": true, "place": "zib", "back": "room", "goal": "Get past Mother", "sub": "Upstairs. She'll be in the kitchen. She'll have QUESTIONS.", "at": "home:@Glorna", "need": ["z_leave"],
+	{"id": "z_out", "hero": "Zib", "no_cases": true, "place": "zib", "back": "room", "goal": "Get past Mother", "sub": "Upstairs. She'll be in the kitchen. She'll have questions.", "at": "home:@Glorna", "need": ["z_leave"],
 		"cast": folk,
 		"on": {"@Glorna": func() -> void:
-			await g.talk([["Glorna", "Zibbert? You're UP. You're up, and you're on the CARPET."], ["Zib", "I'm going out, Mother. It's for science."], ["Glorna", "OUT out?"], ["Zib", "To a dome."], ["Glorna", "Will there be other young people there?"], ["Zib", "There'll be EXPERTS."],
+			await g.talk([["Glorna", "Zibbert? You're up. You're up, and you're on the carpet."], ["Zib", "I'm going out, Mother. It's for science."], ["Glorna", "OUT out?"], ["Zib", "To a dome."], ["Glorna", "Will there be other young people there?"], ["Zib", "There'll be experts."],
 				["Glorna", "..."], ["Glorna", "You'll be home by supper. Whatever a supper is. You explained it twice."], ["Glorna", "Take a jacket. And if you see my friend Barb, be nice. She's in town for it. You'll know her, dear. She's got a VERY good costume."]])
 			s.done("z_leave")}},
 
@@ -235,7 +235,7 @@ func steps() -> Array:
 				s.right = -1
 				if i == 1: break
 				await say("Costume seller", ["One for each eye. Lovely.", "", "That's a dolphin, sir."][i])
-			await say("Costume seller", "On the NECK? Nobody puts it on the NECK.")
+			await say("Costume seller", "On the neck? Nobody puts it on the neck.")
 			await say("Zib", "HE does.")
 			g.hush()
 			await g.ui.fade(1.0, 0.4)
@@ -255,23 +255,23 @@ func steps() -> Array:
 	{"id": "z_film", "hero": "Zib", "no_cases": true, "place": "con", "back": "door", "goal": "See the footage", "sub": "The big screen, at the end of the hall.", "at": "con:filmscreen", "need": ["z_seen"],
 		"cast": folk,
 		"on": {"filmscreen": func() -> void:
-			await g.talk([["Zib", "This is it. Forty seconds. Filmed by a \"Regular Steve\". From behind a bush."], ["Zib", "Everybody be QUIET. I'm going to go through it one frame at a time."]])
+			await g.talk([["Zib", "This is it. Forty seconds. Filmed by a \"Regular Steve\". From behind a bush."], ["Zib", "Everybody be quiet. I'm going to go through it one frame at a time."]])
 			await g.play(Footage.new())
-			await g.talk([["Zib", "The hat. The coat. The way it looked at that mailbox. Like it OWED him something."], ["Zib", "You can't fake that. Nobody'd fake THAT."],
-				["Blad", "Debunked! It's a guy in a suit!"], ["Zib", "It hasn't GOT a suit! It's got SHORTS!"], ["Blad", "Shorts guy. In a suit."], ["Zib", "..."], ["Zib", "I'm going to PROVE it, Blad. I'm going to go in there, and I'm going to talk to a professor."]])
+			await g.talk([["Zib", "The hat. The coat. The way it looked at that mailbox. Like it OWED him something."], ["Zib", "You can't fake that. Nobody'd fake that."],
+				["Blad", "Debunked! It's a guy in a suit!"], ["Zib", "It hasn't got a suit! It's got SHORTS!"], ["Blad", "Shorts guy. In a suit."], ["Zib", "..."], ["Zib", "I'm going to PROVE it, Blad. I'm going to go in there, and I'm going to talk to a professor."]])
 			s.done("z_seen")}},
 
 	{"id": "z_panel", "hero": "Zib", "no_cases": true, "place": "con", "back": "door", "goal": "Go to the panel", "sub": "\"Humans: Threat, Or Pet?\" Professor Gloob, in the lecture room. Back left.", "at": "con:@Professor Gloob", "need": ["z_quizzed"],
 		"cast": folk,
 		"on": {"@Professor Gloob": func() -> void:
 			g.lock()
-			await say("Professor Gloob", "Any questions? No? Then I have some for YOU. Three right answers, and you're in the final.")
+			await say("Professor Gloob", "Any questions? No? Then I have some for you. Three right answers, and you're in the final.")
 			await say("Zib", "The final of WHAT?")
 			await say("Professor Gloob", "Question one. What does a human keep in its pockets?")
 			var ok := 0
 			var i := await g.ask(["Its young", "Smaller pockets", "Its hands, when it doesn't know what to do"])
 			ok += 1 if i == 2 else 0
-			await say("Professor Gloob", ["That's a KANGAROO. Or a very small minivan.", "All the way down? Fascinating. Wrong.", "...I've never heard it put so SADLY. Correct."][i])
+			await say("Professor Gloob", ["That's a kangaroo. Or a very small minivan.", "All the way down? Fascinating. Wrong.", "...I've never heard it put so sadly. Correct."][i])
 			await say("Professor Gloob", "Question two. A human says \"I'm fine\". What does it mean?")
 			i = await g.ask(["It's fine", "It is NOT fine", "It is about to buy a boat"])
 			ok += 1 if i == 1 else 0
@@ -298,7 +298,7 @@ func steps() -> Array:
 			g.cam(Vector3(38.4, 0, 8.0), 9.0)
 			await say("Professor Gloob", "Three finalists! Contestant one: a coat rack. Contestant two: Zib. Contestant three: BARB!")
 			await say("Mom", "Hello, everybody. It's only me.")
-			await say("Zib", "Wow. Your costume's GOOD. Who did your WRINKLES?")
+			await say("Zib", "Wow. Your costume's good. Who did your WRINKLES?")
 			await say("Mom", "Two boys and a mortgage, hon. Well, one boy. It feels like two.")
 			g.hush()
 			await g.play(BePerson.new())
@@ -307,7 +307,7 @@ func steps() -> Array:
 			await say("Professor Gloob", "Too much. Nobody's got THAT many teeth.")
 			await say("Mom", "Oh, well. It's just nice to be asked.")
 			await say("Professor Gloob", "In second place: Zib!")
-			await say("Professor Gloob", "And the winner. For stillness. For quiet dignity. For the HAT. It's the coat rack!")
+			await say("Professor Gloob", "And the winner. For stillness. For quiet dignity. For the hat. It's the coat rack!")
 			await say("Zib", "It's not even ENTERED! It's a COAT RACK!")
 			await say("Professor Gloob", "And yet we all felt something.")
 			g.hush()
@@ -319,10 +319,10 @@ func steps() -> Array:
 		"cast": folk,
 		"on": {"@Mom": func() -> void:
 			s.score("mom") # nobody's told him who she is
-			await g.talk([["Mom", "You were robbed, sweetie. Have a lemon bar."], ["Zib", "I don't care about winning. I want PROOF. I've built a radio. It's nine years of work. And it only gets Dr. Lance."],
+			await g.talk([["Mom", "You were robbed, sweetie. Have a lemon bar."], ["Zib", "I don't care about winning. I want proof. I've built a radio. It's nine years of work. And it only gets Dr. Lance."],
 				["Mom", "What've you got for an antenna, hon?"], ["Zib", "A fork."], ["Mom", "Oh, no. No, no. You want a coat hanger. Copper core. My son SWEARS by them. Here, have mine."],
-				["Zib", "You've got a SON? Does he like humans?"], ["Mom", "...He's never met enough of them to say."],
-				["Mom", "You could try 1280, on the dial. About ten at night. I'm not saying there's anybody there. I'm just saying, I'd LISTEN."], ["Zib", "How do you KNOW that?"], ["Mom", "Oh, I hear things. Through the floor."],
+				["Zib", "You've got a son? Does he like humans?"], ["Mom", "...He's never met enough of them to say."],
+				["Mom", "You could try 1280, on the dial. About ten at night. I'm not saying there's anybody there. I'm just saying, I'd listen."], ["Zib", "How do you KNOW that?"], ["Mom", "Oh, I hear things. Through the floor."],
 				["Mom", "You'll need batteries. Double A. And a jacket."]])
 			Sound.play("item")
 			g.ui.toast("Coat hanger", "Copper core. It smells like a different planet.", UI.AMBER)
@@ -333,7 +333,7 @@ func steps() -> Array:
 			folk()
 			if G.place == "home":
 				for q: Array in [["rug", 21.6, 17.6, 0, {"w": 3.0, "d": 2.4, "c": "8a4a3a"}], ["armchair", 22.4, 17.4, 270, {"c": "a87a4a"}], ["lamp", 22.8, 15.9, 0, {}]]: g.place.put(q[0], q[1], q[2], q[3], q[4], {"free": q[0] == "rug"})
-				g.place.put("sign", 20.9, 15.7, 0, {"t": "THE HUMAN\nAT REST", "w": 1.5, "h": 0.7, "y": 0.8, "px": 0.18, "c": "4a3a5a"}, Places.u("zrest", "Exhibit: The Human At Rest", "\"THE HUMAN AT REST. Press a button, and see what it does.\" The chair's empty. It's out being CLEANED."))
+				g.place.put("sign", 20.9, 15.7, 0, {"t": "THE HUMAN\nAT REST", "w": 1.5, "h": 0.7, "y": 0.8, "px": 0.18, "c": "4a3a5a"}, Places.u("zrest", "Exhibit: The Human At Rest", "\"THE HUMAN AT REST. Press a button, and see what it does.\" The chair's empty. It's out being cleaned."))
 				g.place._mark_paths()
 				g.guard("Museum guard", "Guard", [Vector3(9.0, 0, 13.0), Vector3(20.0, 0, 13.4)], {"reach": 5.0, "speed": 1.3})
 				g.guard("Museum guard 2", "Guard", [Vector3(19.4, 0, 18.4), Vector3(9.4, 0, 18.4)], {"reach": 4.6, "speed": 1.1}),
@@ -348,8 +348,8 @@ func steps() -> Array:
 			await g.go("home", Vector3(15.0, 0, 23.6), 0.0)
 			g.ui.fade(0.0, 0.4),
 		"on": {"case1": func() -> void:
-			await g.talk([["Zib", "\"Magic Wand. Humans point it at the box, and become still.\""], ["Zib", "There's a little door. On the back. And behind the little door..."], ["Zib", "Two of them. Double A. Oh, they're BEAUTIFUL."],
-				["Zib", "I'm not stealing. I'm borrowing. From HISTORY."]])
+			await g.talk([["Zib", "\"Magic Wand. Humans point it at the box, and become still.\""], ["Zib", "There's a little door. On the back. And behind the little door..."], ["Zib", "Two of them. Double A. Oh, they're beautiful."],
+				["Zib", "I'm not stealing. I'm borrowing. From history."]])
 			Sound.play("item")
 			g.ui.toast("AA batteries", "Liberated from a holy relic.", UI.AMBER)
 			await _at_rest()
@@ -367,11 +367,11 @@ func steps() -> Array:
 			g.loose()
 			await g.play(HandsOn.play("rig", {"at": 64.0, "from": 90.0, "who": "Zib", "words": ["...crunch.", "...crunch", "crunch..."]}))
 			g.lock()
-			await say("A human", "...and that's not a PLANE. That's what they WANT you to think. A plane's got a... hang on. This one's shaped like a dinosaur.")
+			await say("A human", "...and that's not a plane. That's what they WANT you to think. A plane's got a... hang on. This one's shaped like a dinosaur.")
 			await say("Zib", "It's a voice. It's a VOICE. It's... eating. LOUDLY.")
-			await say("Zib", "Okay. Okay okay okay. Nine years. What do I SAY?")
+			await say("Zib", "Okay. Okay okay okay. Nine years. What do I say?")
 			var i := await g.ask(["Something wise", "Something about knees", "Hide under the desk"])
-			await say("Zib", ["\"People of the surface...\" No. \"Greetings, warm ones...\" NO.", "\"Do they bend?\" Do they BEND? You can't OPEN with that!", "I'm under the desk. I'm under the desk with the microphone. This is fine."][i])
+			await say("Zib", ["\"People of the surface...\" No. \"Greetings, warm ones...\" NO.", "\"Do they bend?\" Do they bend? You can't OPEN with that!", "I'm under the desk. I'm under the desk with the microphone. This is fine."][i])
 			await say("Zib", "Just ask it. Just ask it the one thing.")
 			await say("Zib", "...IS... HUMAN... REAL...")
 			g.hush()
@@ -387,7 +387,7 @@ func steps() -> Array:
 			await g.wait(1.6)
 			g.norb.pose = "stand"
 			await say("Zib", "...")
-			await say("Zib", ["A TRILBY. It's called a TRILBY.", "Eighty EIGHT. There could be eighty seven MORE of them.", "PIZZA. It's called PIZZA."][said])
+			await say("Zib", ["A TRILBY. It's called a trilby.", "Eighty eight. There could be eighty seven MORE of them.", "PIZZA. It's called pizza."][said])
 			g.hush()
 			await g.wait(0.8)
 			await g.go("home", "parlor", 45.0)
@@ -395,7 +395,7 @@ func steps() -> Array:
 			g.cam(Vector3(66.4, 0, 12.6), 8.0)
 			g.ui.fade(0.0, 0.6)
 			await say("Glorna", "Barb? It's me.")
-			await say("Glorna", "He CALLED somebody. He went OUT, Barb. He talked to people. He came home, and he CALLED somebody.")
+			await say("Glorna", "He CALLED somebody. He went out, Barb. He talked to people. He came home, and he called somebody.")
 			await say("Glorna", "...")
 			await say("Glorna", "...It's an onion, Barb.")
 			await say("Glorna", "Is yours wearing a jacket? ...Well. I'll send Plorb over tonight, then. Tell him not to scream.")
@@ -546,9 +546,9 @@ class AtRest extends Mini:
 class Greeting extends Mini:
 	## Two people who've never met anybody. Each goes for what the other one did last time. Somebody has to do the same thing TWICE.
 	const DOES := [["g_left", "HIGH FIVE"], ["g_up", "FIST BUMP"], ["g_right", "HANDSHAKE"]]
-	const MISS := [["", "You've high fived a FIST. It's like slapping a potato.", "You've slapped the air. He's shaking your ELBOW."],
-		["You've punched his palm. He says it's a CUSTOM now.", "", "He's shaking your FIST. Up. And down."],
-		["You're shaking hands with nobody. He's up THERE.", "He's bumped your handshake. You're both SORRY.", ""]]
+	const MISS := [["", "You've high fived a fist. It's like slapping a potato.", "You've slapped the air. He's shaking your elbow."],
+		["You've punched his palm. He says it's a CUSTOM now.", "", "He's shaking your fist. Up. And down."],
+		["You're shaking hands with nobody. He's up there.", "He's bumped your handshake. You're both sorry.", ""]]
 	const SORRY := ["Both: \"Sorry.\" \"No, me.\"", "Zib: \"I'll do what YOU did!\"", "Both: \"Okay. Okay. Same AGAIN.\"", "Zib: \"I keep doing the one you just DID!\"", "Norb: \"Nobody MOVE. Nobody be POLITE.\""]
 	const MOST := 7
 	var mine := -1
@@ -586,11 +586,11 @@ class Greeting extends Mini:
 		met = mine == his
 		show_ = 2.2 if not met else 2.4
 		if met:
-			said = ["It LANDED. It echoed.", "Knuckles. Across FOUR LIGHT YEARS.", "A firm one. Up. Down. DONE."][i]
+			said = ["It landed. It echoed.", "Knuckles. Across FOUR LIGHT YEARS.", "A firm one. Up. Down. DONE."][i]
 			Sound.play("slam")
 			Sound.play("cheer", -6.0)
 		elif goes >= MOST:
-			said = "It's turned into a HUG. Neither of them knows how it happened."
+			said = "It's turned into a hug. Neither of them knows how it happened."
 			Sound.play("chime")
 		else:
 			said = MISS[i][his]
@@ -659,7 +659,7 @@ class Greeting extends Mini:
 class BePerson extends Mini:
 	## On stage, in three parts. Walk into a room and stop when he's forgotten why. Leave, by not leaving. Sit down, and make the noise.
 	const ACTS := ["WALK INTO A ROOM. FORGET WHY.", "LEAVE A PARTY. DON'T GO.", "SIT DOWN. MAKE THE NOISE."]
-	const HOW := ["Hold right to walk in. When he forgets, let GO.", "%s to say you're off. Keep SAYING it. Don't walk out.", "Hold %s to sit. Let go when you land."]
+	const HOW := ["Hold right to walk in. When he forgets, let go.", "%s to say you're off. Keep SAYING it. Don't walk out.", "Hold %s to sit. Let go when you land."]
 	const BYES := ["\"Well.\"", "\"I should let you go.\"", "\"Anyway.\"", "\"No, I really must.\"", "\"Okay. Bye. ...How's your KNEE?\"", "\"ANYWAY.\"", "\"This time I MEAN it.\""]
 	var act := 0
 	var x := 0.0 # across the room, or down to the chair
@@ -790,8 +790,8 @@ class BePerson extends Mini:
 # ================================================================ the famous footage
 class Footage extends Mini:
 	## Forty seconds of a human and a mailbox. Stop it on the three frames where you can see something.
-	const LINES := ["Frame one. It comes out of the DWELLING.", "It's stopped. It's looking at the sun. It does NOT like the sun.", "It's walking. Look at the ARMS. They don't do anything.", "The mailbox. It's going to... it's opening it. It's a RITUAL.", "Bills. It's shouting at paper.", "It's seen the bush. It's looking RIGHT AT US.", "It's running. It's running the WRONG WAY.", "...It fell over a gnome."]
-	const GOOD := [[6.4, 8.0, "THE KNEE. You can see the KNEE."], [15.2, 17.2, "IT LOOKED AT THE CAMERA."], [21.4, 23.4, "IT FELL OVER. NOBODY FAKES THAT."]]
+	const LINES := ["Frame one. It comes out of the DWELLING.", "It's stopped. It's looking at the sun. It does NOT like the sun.", "It's walking. Look at the arms. They don't do anything.", "The mailbox. It's going to... it's opening it. It's a RITUAL.", "Bills. It's shouting at paper.", "It's seen the bush. It's looking RIGHT AT US.", "It's running. It's running the WRONG WAY.", "...It fell over a gnome."]
+	const GOOD := [[6.4, 8.0, "THE KNEE. You can see the knee."], [15.2, 17.2, "IT LOOKED AT THE CAMERA."], [21.4, 23.4, "IT FELL OVER. NOBODY FAKES THAT."]]
 	var at := 0.0
 	var got: Array = []
 	var pause := 0.0

@@ -9,21 +9,21 @@ extends RefCounted
 ## hats (he's looked in them), a {who: 1} (asked), k (theories since), t (when he last got anywhere).
 
 const SIDE := {"id": "sd_lodge", "n": 4, "title": "Sixty-Four Years", "sticker": "pyramid",
-	"lead": "The supper's from 1968. The LODGE is from 1904. It's on their own wall. So what were they doing for sixty-four YEARS?",
-	"truth": "Nine men kept a secret for sixty-four years, and the secret was that they didn't HAVE one. And then somebody was hungry, and they were READY."}
+	"lead": "The supper's from 1968. The LODGE is from 1904. It's on their own wall. So what were they doing for sixty-four years?",
+	"truth": "Nine men kept a secret for sixty-four years, and the secret was that they didn't HAVE one. And then somebody was hungry, and they were ready."}
 const PERCY := SdLadles.PERCY
-const HATS := [["lodgehat", "The tenth hat", "There were nine hooks. Percy put up a NAIL. It's got a tassel. It's for thinking.", "won"]]
+const HATS := [["lodgehat", "The tenth hat", "There were nine hooks. Percy put up a nail. It's got a tassel. It's for thinking.", "won"]]
 const MEDALS := {"sd_tenth": ["The Tenth Hook", "It isn't even a hook. It's a nail. It's the best NAIL I've ever had.", "Chase three theories at the lodge, all the way."]}
-const FACTS := ["If you want to keep a secret, tell everybody there IS one. Then nobody'll look for the other one.", "A tassel's got no job. So why's it always on the people in CHARGE?", "Every street in town's named for food. Every lane's named for what you SERVE it with. Somebody had a plan, and a kitchen.",
+const FACTS := ["If you want to keep a secret, tell everybody there IS one. Then nobody'll look for the other one.", "A tassel's got no job. So why's it always on the people in charge?", "Every street in town's named for food. Every lane's named for what you SERVE it with. Somebody had a plan, and a kitchen.",
 	["@Percy Ludlow", "He's been told never to open one door. He's told me all ABOUT it. That's a cry for help, or it's an invitation."]]
 
 ## From the lodge to Maple Street, as straight as it goes: [x, z, street, what's on it, what he makes of it]
 const STUDS := [
-	[144.0, 177.0, "Pickle Street", "MIND THE CURB", "\"MIND THE CURB.\" Why? What's the curb DONE?"],
-	[115.4, 149.0, "Noodle Street", "NOT THAT WAY WALTER", "\"NOT THAT WAY, WALTER.\" There's a WALTER. We've got a name. We've got somebody who goes the wrong WAY."],
+	[144.0, 177.0, "Pickle Street", "MIND THE CURB", "\"MIND THE CURB.\" Why? What's the curb done?"],
+	[115.4, 149.0, "Noodle Street", "NOT THAT WAY WALTER", "\"NOT THAT WAY, WALTER.\" There's a Walter. We've got a name. We've got somebody who goes the wrong way."],
 	[92.5, 121.0, "Custard Street", "HALFWAY. SIT DOWN", "\"HALFWAY. SIT DOWN.\" It's an order. I sat down. There's a very good view of a hedge from here."],
 	[66.6, 93.0, "Biscuit Street", "SING QUIETER", "\"SING QUIETER.\" It's chanting. They CHANT. I knew there'd be chanting."],
-	[46.0, 71.0, "Gravy Boulevard", "NEARLY. KEYS", "\"NEARLY. KEYS.\" Keys to WHAT? What have they got at the end of this that needs KEYS?"],
+	[46.0, 71.0, "Gravy Boulevard", "NEARLY. KEYS", "\"NEARLY. KEYS.\" Keys to WHAT? What have they got at the end of this that needs keys?"],
 ]
 const HOME := Vector2(15.0, 38.0) # and that's where it goes: the corner where he lives
 const WHAT_FOR := ["Landing LIGHTS", "Getting home after the PUNCH", "Measuring the town, for LATER"]
@@ -31,9 +31,9 @@ const WHAT_FOR := ["Landing LIGHTS", "Getting home after the PUNCH", "Measuring 
 ## Whose hats they are, by what's in them.
 const MEMBERS := {
 	"Pastor Faye": ["flour", [["Norb", "What goes in first?"], ["Pastor Faye", "An onion, dear."], ["Pastor Faye", "..."], ["Pastor Faye", "Oh, that was good. That was very quick."], ["Norb", "There's FLOUR in your hat."], ["Pastor Faye", "It was my grandfather's. He told my grandmother it was for gardening. He didn't have a garden."]]],
-	"Virgil": ["a bus ticket", [["Norb", "What goes in first?"], ["Virgil", "An onion. Why, who's... aw, shoot."], ["Norb", "There's a bus ticket in your HAT."], ["Virgil", "That's my uncle's hat. He told my aunt it was choir practice. Thirty years. She'd heard him sing."], ["Norb", "What did she say?"], ["Virgil", "\"Have a nice time at choir.\""]]],
-	"Gunnar": ["a petal", [["Norb", "What goes in first?"], ["Gunnar", "Onion."], ["Gunnar", "...This is trick question."], ["Norb", "There's a petal in your HAT."], ["Gunnar", "Is Greta's hat. Before, is her father's. He says to her, \"One day you will know what it is for.\""], ["Norb", "And does she?"], ["Gunnar", "No. But she has kept it very nice."]]],
-	"Alma": ["a playing card", [["Norb", "What goes in first?"], ["Alma", "An onion. ...Morty, he's got me."], ["Norb", "There's a card in your HAT."], ["Alma", "So that's where that queen went."], ["Alma", "It was my mother's. I asked her what they did in there. She said, \"Very little, dear. But we did it in HATS.\""]]],
+	"Virgil": ["a bus ticket", [["Norb", "What goes in first?"], ["Virgil", "An onion. Why, who's... aw, shoot."], ["Norb", "There's a bus ticket in your hat."], ["Virgil", "That's my uncle's hat. He told my aunt it was choir practice. Thirty years. She'd heard him sing."], ["Norb", "What did she say?"], ["Virgil", "\"Have a nice time at choir.\""]]],
+	"Gunnar": ["a petal", [["Norb", "What goes in first?"], ["Gunnar", "Onion."], ["Gunnar", "...This is trick question."], ["Norb", "There's a petal in your hat."], ["Gunnar", "Is Greta's hat. Before, is her father's. He says to her, \"One day you will know what it is for.\""], ["Norb", "And does she?"], ["Gunnar", "No. But she has kept it very nice."]]],
+	"Alma": ["a playing card", [["Norb", "What goes in first?"], ["Alma", "An onion. ...Morty, he's got me."], ["Norb", "There's a card in your hat."], ["Alma", "So that's where that queen went."], ["Alma", "It was my mother's. I asked her what they did in there. She said, \"Very little, dear. But we did it in HATS.\""]]],
 }
 ## And everybody else.
 const OTHERS := {
@@ -42,18 +42,18 @@ const OTHERS := {
 	"Ansel": "The little hand. Or is it the big one? Oh, dear.", "Darlene": "The cat, hon. Then you can shut the door.", "Gladys": "The nozzle.", "Some Kid": "Me! I'm first!",
 }
 const ANYBODY := ["In where?", "Is this a survey?", "Whatever's nearest.", "I'd have to ask my wife.", "Is there a prize?", "...Into what, though?"]
-const NO := ["That's not one of them. That's somebody who's never stood in that KITCHEN.", "Nothing. Not a flicker. They're either innocent, or they're very HIGH up.", "No. I'm crossing them off. In PENCIL."]
+const NO := ["That's not one of them. That's somebody who's never stood in that kitchen.", "Nothing. Not a flicker. They're either innocent, or they're very HIGH up.", "No. I'm crossing them off. In pencil."]
 
 ## What he's got to say about it from then on, and what he's told.
 const THEORIES := [
 	[["Norb", "Forty trucks a week come out of that lid factory. I've never seen a lid in a shop. So who's KEEPING them?"], [PERCY, "You are, son. You're Keeper of the Lid."], ["Norb", "..."], ["Norb", "How far up does this go?"]],
-	[["Norb", "The church has two hundred and six folding chairs. It's a church of forty. And you've got a full table every night, and you've never bought a CHAIR."], [PERCY, "We borrow them."], ["Norb", "So there's a TUNNEL."], [PERCY, "There's a hand truck."], ["Norb", "That's exactly what you'd need, for a TUNNEL."]],
-	[["Norb", "This is Last Street. But there's another one AFTER it. Skillet Road. So who decided this was the last one, and what did they know about SKILLET?"], [PERCY, "I believe they'd already painted the sign."], ["Norb", "They always have, Percy. They've always already painted the SIGN."]],
-	[["Norb", "There's a spoon in the corn. A hundred feet long. You can only see it from UP. And you're the LADLE. So who are THEY?"], [PERCY, "We don't talk about the Spoons."], ["Norb", "..."], [PERCY, "I'm pulling your leg, son."], ["Norb", "That's what a SPOON would say."]],
+	[["Norb", "The church has two hundred and six folding chairs. It's a church of forty. And you've got a full table every night, and you've never bought a chair."], [PERCY, "We borrow them."], ["Norb", "So there's a tunnel."], [PERCY, "There's a hand truck."], ["Norb", "That's exactly what you'd need, for a tunnel."]],
+	[["Norb", "This is Last Street. But there's another one AFTER it. Skillet Road. So who decided this was the last one, and what did they know about skillet?"], [PERCY, "I believe they'd already painted the sign."], ["Norb", "They always have, Percy. They've always already painted the sign."]],
+	[["Norb", "There's a spoon in the corn. A hundred feet long. You can only see it from up. And you're the ladle. So who are THEY?"], [PERCY, "We don't talk about the Spoons."], ["Norb", "..."], [PERCY, "I'm pulling your leg, son."], ["Norb", "That's what a SPOON would say."]],
 	[["Norb", "The door at the back hums. At two in the morning."], [PERCY, "That's the freezer."], ["Norb", "The freezer's on the OTHER wall."], [PERCY, "..."], [PERCY, "So it is."]],
-	[["Norb", "Every street's named for food. Every lane's named for what you serve it with. You never had to HIDE. You put it on the SIGNS."], [PERCY, "That was the town council, I think."], ["Norb", "And where did the town council have LUNCH?"], [PERCY, "...You know, I've got a picture of that somewhere."]],
+	[["Norb", "Every street's named for food. Every lane's named for what you serve it with. You never had to hide. You put it on the signs."], [PERCY, "That was the town council, I think."], ["Norb", "And where did the town council have lunch?"], [PERCY, "...You know, I've got a picture of that somewhere."]],
 	[["Norb", "It's been the same punch since 1904. What's in it?"], [PERCY, "Cherries. Ginger ale. And one more. It's just written down as \"the usual\"."], ["Norb", "What's the usual?"], [PERCY, "I don't know. There's always been a jar of it."], ["Norb", "Who fills the jar?"], [PERCY, "..."]],
-	[["Norb", "There's a box at the box factory. It's from 1922. It says \"DO NOT OPEN\". And there's a door in here that you don't open. It's the same HANDWRITING."], [PERCY, "It's a stencil."], ["Norb", "Whose stencil?"]],
+	[["Norb", "There's a box at the box factory. It's from 1922. It says \"DO NOT OPEN\". And there's a door in here that you don't open. It's the same handwriting."], [PERCY, "It's a stencil."], ["Norb", "Whose stencil?"]],
 ]
 
 
@@ -73,7 +73,7 @@ static func can(p: Place) -> bool:
 
 
 static func note() -> Dictionary:
-	if proved() == 3: return {"hint": "Three theories. Not one of them's what I THOUGHT. Tell Percy, at the lodge.", "at": "@" + PERCY}
+	if proved() == 3: return {"hint": "Three theories. Not one of them's what I thought. Tell Percy, at the lodge.", "at": "@" + PERCY}
 	var g: Game = Game.me
 	var slow := G.seconds - float(sub().get("t", 0.0)) > (60.0 if Settings.level == 0 else 150.0)
 	if many("st") == STUDS.size() and not has("line"): return {"hint": "That's all five studs. I ought to stand on one, and join them up."}
@@ -85,20 +85,20 @@ static func note() -> Dictionary:
 		return {"hint": hint}
 	if has("hats") and members() < MEMBERS.size():
 		var l := MEMBERS.keys().filter(func(w: String) -> bool: return not sub().get("a", {}).has(w)).map(func(w: String) -> String: return MEMBERS[w][0])
-		var hint := "Somebody's got a hat with %s in it. Go and talk to people. \"What goes in FIRST?\" Whoever says an onion is one of THEM." % " and somebody's got one with ".join(l.slice(0, 2))
-		if slow: hint += " I'd start with %s." % {"flour": "the church. They've got ROLLS", "a bus ticket": "the bus station", "a petal": "the flower shop", "a playing card": "Golden Hours. They play cards all DAY"}[l[0]]
+		var hint := "Somebody's got a hat with %s in it. Go and talk to people. \"What goes in FIRST?\" Whoever says an onion is one of them." % " and somebody's got one with ".join(l.slice(0, 2))
+		if slow: hint += " I'd start with %s." % {"flour": "the church. They've got rolls", "a bus ticket": "the bus station", "a petal": "the flower shop", "a playing card": "Golden Hours. They play cards all day"}[l[0]]
 		return {"hint": hint}
-	if not has("pics"): return {"hint": "Theory one: they don't get old. There's four pictures on the wall at the lodge, and it's the same MAN.", "at": "ld_grand0"}
-	if not has("book"): return {"hint": "Theory two: they built the town. There's a visitors' book at the lodge. I want to see the first PAGE.", "at": "ld_book"}
+	if not has("pics"): return {"hint": "Theory one: they don't get old. There's four pictures on the wall at the lodge, and it's the same man.", "at": "ld_grand0"}
+	if not has("book"): return {"hint": "Theory two: they built the town. There's a visitors' book at the lodge. I want to see the first page.", "at": "ld_book"}
 	return {"hint": "Theory three: they're everywhere. There's nine hats on the wall at the lodge. Somebody WEARS those.", "at": "ld_coats"}
 
 
 static func got() -> Array:
 	var l: Array = []
-	l.append("Theory one, they don't get old: " + ("no. It isn't the man that's the Grand Ladle. It's the LADLE." if has("pics") else "it's four pictures of the same man."))
+	l.append("Theory one, they don't get old: " + ("no. It isn't the man that's the Grand Ladle. It's the ladle." if has("pics") else "it's four pictures of the same man."))
 	l.append("Theory two, they built the town: " + ("no. It's how to get home after the punch." if has("line") else "%d of 5 brass studs." % many("st") if has("book") else "there's a visitors' book."))
 	for i in STUDS.size(): if stud(i) and not has("line"): l.append("%s: \"%s\"" % [STUDS[i][2], STUDS[i][3]])
-	l.append("Theory three, they're everywhere: " + ("yes. And none of them knows what it's FOR." if members() == MEMBERS.size() else "%d of 4 hats have somebody's things in them, and I know whose." % members() if has("hats") else "there's nine hats."))
+	l.append("Theory three, they're everywhere: " + ("yes. They do the supper in the hats. None of them knows what they were for before." if members() == MEMBERS.size() else "%d of 4 hats have somebody's things in them, and I know whose." % members() if has("hats") else "there's nine hats."))
 	return l
 
 
@@ -141,7 +141,7 @@ static func use(s: Story, id: String) -> bool:
 		await _line(s)
 		return true
 	if stud(i) or not Sides.on(SIDE.id):
-		s.g.bark("\"%s.\" %s" % [STUDS[i][3], Fresh.of(["It's good advice. It's held up.", "They did that with a hammer, in 1904, in the DARK."])])
+		s.g.bark("\"%s.\" %s" % [STUDS[i][3], Fresh.of(["It's good advice. It's held up.", "They did that with a hammer, in 1904, in the dark."])])
 		return true
 	if not sub().has("st"): sub()["st"] = {}
 	sub().st[str(i)] = 1
@@ -169,9 +169,9 @@ static func _percy(s: Story) -> void:
 	var g := s.g
 	if g.place.folk.has(PERCY): g.face(g.place.folk[PERCY], g.norb)
 	if Sides.at(SIDE.id) < Sides.ON:
-		await g.talk([["Norb", "I've been doing some MATH, Percy."], [PERCY, "Oh, yes?"], ["Norb", "The supper started in 1968. That was your father."], [PERCY, "That's right."], ["Norb", "And the lodge started in 1904. It's on your own WALL."], [PERCY, "Right again."],
+		await g.talk([["Norb", "I've been doing some MATH, Percy."], [PERCY, "Oh, yes?"], ["Norb", "The supper started in 1968. That was your father."], [PERCY, "That's right."], ["Norb", "And the lodge started in 1904. It's on your own wall."], [PERCY, "Right again."],
 			["Norb", "So what were they doing for sixty-four years?"], [PERCY, "..."], [PERCY, "Well, now."], [PERCY, "Do you know, I never thought to ask."], ["Norb", "What did your father say?"], [PERCY, "He said there's a door, back past the kitchen, and not to open it. So I never have."], ["Norb", "And you've never wondered?"], [PERCY, "Every night. While I do the pots."],
-			["Norb", "I've got three theories. One's on that wall, one's in that book, and one's hanging on those HOOKS."], [PERCY, "I'll put some coffee on."]])
+			["Norb", "I've got three theories. One's on that wall, one's in that book, and one's hanging on those hooks."], [PERCY, "I'll put some coffee on."]])
 		Sides.begin(g, SIDE.id)
 		sub()["t"] = G.seconds
 	elif Sides.at(SIDE.id) == Sides.DONE:
@@ -180,19 +180,19 @@ static func _percy(s: Story) -> void:
 		await g.talk(THEORIES[k % THEORIES.size()])
 		if k == THEORIES.size() - 1: await g.talk([[PERCY, "I do look forward to these."]])
 	elif proved() == 3: await _end(s)
-	else: await g.talk([[[PERCY, "How's it coming?"], ["Norb", "%s. And they're all getting WORSE." % ["I've got three theories", "I've got two theories left", "There's one left"][proved()]]], [["Norb", "Did they ever say what they did in here?"], [PERCY, "My father said it was mostly hats."]]][int(G.seconds / 20.0) % 2])
+	else: await g.talk([[[PERCY, "How's it coming?"], ["Norb", "%s. And they're all getting worse." % ["I've got three theories", "I've got two theories left", "There's one left"][proved()]]], [["Norb", "Did they ever say what they did in here?"], [PERCY, "My father said it was mostly hats."]]][int(G.seconds / 20.0) % 2])
 
 
 # ---------------------------------------------------------------- one: they don't get old
 
 static func _pictures(s: Story) -> void:
 	var g := s.g
-	await g.talk([["Norb", "1904. 1911. 1912. 1968. Look at him. Same hat. Same mustache. Same MAN."], ["Norb", "He'd be a hundred and FIFTY."], ["Norb", "Theory one. They don't get OLD. But nobody's perfect. There's always one thing that changes."]])
+	await g.talk([["Norb", "1904. 1911. 1912. 1968. Look at him. Same hat. Same mustache. Same man."], ["Norb", "He'd be a hundred and fifty."], ["Norb", "Theory one. They don't get old. But nobody's perfect. There's always one thing that changes."]])
 	if await g.play(Same.new()) <= 0.0: return
-	await g.talk([["Norb", "It's the LADLE. Everything in all four of them's the same, but the ladle's different every TIME."], ["Norb", "\"GRAND LADLE, 1904 TO 1911.\" That's not who HE is. That's not a title. That's a LABEL."], ["Norb", "It's how long they had the ladle."],
-		["Norb", "And the one from 1911 to 1911's all bent and black. The church burned down in 1911. It was the potluck."], ["Norb", "And 1968's got no end on it, because they're still USING it."]] + ([["Norb", "Then who's the MAN?"], [PERCY, "Four different fellas, I believe. There was only the one robe."], ["Norb", "And the mustache?"], [PERCY, "It's on a string."]] if g.place.folk.has(PERCY) else []))
+	await g.talk([["Norb", "It's the ladle. Everything in all four of them's the same, but the ladle's different every time."], ["Norb", "\"GRAND LADLE, 1904 TO 1911.\" That's not who HE is. That's not a title. That's a label."], ["Norb", "It's how long they had the ladle."],
+		["Norb", "And the one from 1911 to 1911's all bent and black. The church burned down in 1911. It was the potluck."], ["Norb", "And 1968's got no end on it, because they're still USING it."]] + ([["Norb", "Then who's the man?"], [PERCY, "Four different fellas, I believe. There was only the one robe."], ["Norb", "And the mustache?"], [PERCY, "It's on a string."]] if g.place.folk.has(PERCY) else []))
 	sub()["pics"] = true
-	_got(g, "Theory one's a no. The Grand Ladle isn't a man. It's a LADLE.")
+	_got(g, "Theory one's a no. The Grand Ladle isn't a man. It's a ladle.")
 
 
 static func _got(g: Game, words: String) -> void:
@@ -203,7 +203,7 @@ static func _got(g: Game, words: String) -> void:
 # ---------------------------------------------------------------- two: they built the town
 
 static func _read(s: Story) -> void:
-	await s.g.talk([["Norb", "It's all \"PUNCH: YES\". But here's the first page. It's from 1904. It's a DRAWING."], ["Norb", "\"LAID FIVE STUDS TODAY. BRASS. ONE TO A STREET, FROM OUR DOOR TO MAPLE, STRAIGHT AS WE COULD.\""], ["Norb", "That's a survey. Before there was hardly any TOWN."], ["Norb", "Theory two. They didn't move here. They laid the place OUT. And I live on MAPLE."]])
+	await s.g.talk([["Norb", "It's all \"PUNCH: YES\". But here's the first page. It's from 1904. It's a drawing."], ["Norb", "\"LAID FIVE STUDS TODAY. BRASS. ONE TO A STREET, FROM OUR DOOR TO MAPLE, STRAIGHT AS WE COULD.\""], ["Norb", "That's a survey. Before there was hardly any town."], ["Norb", "Theory two. They didn't move here. They laid the place out. And I live on Maple."]])
 	sub()["book"] = true
 	_lay(s.g.place)
 	_got(s.g, "Five brass studs, one to a street, from the lodge to Maple Street. Pickle Street's the nearest.")
@@ -214,15 +214,15 @@ static func _line(s: Story) -> void:
 	await g.talk([["Norb", "That's all five. Hold on. If I join them up..."]])
 	g.lock()
 	await g.play(Atlas.new())
-	await g.talk([["Norb", "It's a LADLE. The whole TOWN'S a ladle. That's the handle, and that's the bowl, and we're IN it."], ["Norb", "We're the SOUP."], ["Norb", "..."], ["Norb", "No. Do it properly. Read them in order, from the lodge."],
+	await g.talk([["Norb", "It's a ladle. The whole TOWN'S a ladle. That's the handle, and that's the bowl, and we're in it."], ["Norb", "We're the soup."], ["Norb", "..."], ["Norb", "No. Do it properly. Read them in order, from the lodge."],
 		["Norb", "Mind the curb. Not that way, Walter. Halfway, sit down. Sing quieter. Nearly, keys."], ["Norb", "So what are they for?"]])
 	for n in 6:
 		var i := await g.ask(WHAT_FOR)
 		if g.robot and n > 1: i = 1
 		g.hush()
 		if i == 1: break
-		await g.talk([["Norb", ["For WHAT? It'd have to land on Walter.", "", "You don't measure a thing and tell it to sit DOWN."][i]]])
-	await g.talk([["Norb", "\"PUNCH: YES.\" All nine of them. Every week."], ["Norb", "It's how to get HOME."], ["Norb", "They put it in the sidewalk in brass, so nobody'd get lost. They did it for WALTER."]])
+		await g.talk([["Norb", ["For WHAT? It'd have to land on Walter.", "", "You don't measure a thing and tell it to sit down."][i]]])
+	await g.talk([["Norb", "\"PUNCH: YES.\" All nine of them. Every week."], ["Norb", "It's how to get home."], ["Norb", "They put it in the sidewalk in brass, so nobody'd get lost. They did it for Walter."]])
 	g.loose()
 	sub()["line"] = true
 	_got(g, "Theory two's a no. It's the way home from the lodge, for anybody who's had the punch.")
@@ -248,10 +248,10 @@ static func frame() -> Vector3: return Vector3(79.0, 108.0, 1.6) if many("st") =
 # ---------------------------------------------------------------- three: they're everywhere
 
 static func _hats(s: Story) -> void:
-	await s.g.talk([["Norb", "Nine hats. All the same on the outside. So I looked on the INSIDE."], ["Norb", "This one's got flour in it. This one's got a bus ticket. There's a petal in that one. And that's the queen of HEARTS."], ["Norb", "The other five are clean. They're TOO clean. That's five professionals."],
-		["Norb", "Theory three. They're everywhere. They've got JOBS. They say good MORNING to me."], ["Norb", "But anybody who's ever stood in that kitchen knows what goes in first. So I'll just ASK. Quick, before they can stop themselves."]])
+	await s.g.talk([["Norb", "Nine hats. All the same on the outside. So I looked on the inside."], ["Norb", "This one's got flour in it. This one's got a bus ticket. There's a petal in that one. And that's the queen of hearts."], ["Norb", "The other five are clean. They're TOO clean. That's five professionals."],
+		["Norb", "Theory three. They're everywhere. They've got jobs. They say good MORNING to me."], ["Norb", "But anybody who's ever stood in that kitchen knows what goes in first. So I'll just ask. Quick, before they can stop themselves."]])
 	sub()["hats"] = true
-	_got(s.g, "Flour, a bus ticket, a petal and a playing card. Ask people what goes in FIRST.")
+	_got(s.g, "Flour, a bus ticket, a petal and a playing card. Ask people what goes in first.")
 
 
 static func _ask(s: Story, who: String) -> bool:
@@ -262,7 +262,7 @@ static func _ask(s: Story, who: String) -> bool:
 	if MEMBERS.has(who):
 		await g.talk(MEMBERS[who][1])
 		_got(g, "The one with %s in it is %s. %d of 4." % [MEMBERS[who][0], who, members()])
-		if members() == MEMBERS.size(): await g.talk([["Norb", "That's four. They all got the hat off somebody else. And not one of them knows what it's FOR."], ["Norb", "I should tell PERCY."]])
+		if members() == MEMBERS.size(): await g.talk([["Norb", "That's four. They all got the hat off somebody else, and they do the supper in it. And not one of them knows what it was for BEFORE the supper."], ["Norb", "I should tell Percy."]])
 		return true
 	var n := many("a")
 	await g.talk([["Norb", "What goes in first?"], [who, OTHERS.get(who, ANYBODY[n % ANYBODY.size()])]] + ([["Norb", NO[n / 3 % NO.size()]]] if n % 3 == 1 else []))
@@ -278,10 +278,10 @@ static var NAMES_OF_TOWN := func(who: String) -> bool: return MEMBERS.has(who) o
 static func _end(s: Story) -> void:
 	var g := s.g
 	g.lock()
-	await g.talk([["Norb", "They got old. They didn't build the town. And they ARE everywhere, and they don't know WHY."], [PERCY, "I've got something for you. I went looking, while you were out. It was on top of the punch bowl cabinet."], [PERCY, "It's the minutes. All sixty-four years."], ["Norb", "...Can I?"],
+	await g.talk([["Norb", "They got old. They didn't build the town. And they ARE everywhere, and they don't know why."], [PERCY, "I've got something for you. I went looking, while you were out. It was on top of the punch bowl cabinet."], [PERCY, "It's the minutes. All sixty-four years."], ["Norb", "...Can I?"],
 		["Norb", "\"MAY 1904. ALL NINE PRESENT. AGREED IT IS A SECRET. PUNCH.\""], ["Norb", "\"JUNE 1904. WALTER ASKED WHAT THE SECRET IS. PUT OFF TILL JULY.\""], ["Norb", "\"JULY. PUT OFF.\" \"AUGUST. PUT OFF.\" There's... it's ALL that. \"1929. WALTER ASKED AGAIN.\""], [PERCY, "They never had one."],
-		["Norb", "They had a hall. They had hats, and an oath, and a HANDSHAKE. And they didn't know what it was for, so they just... kept meeting."], [PERCY, "Go to the last page."],
-		["Norb", "\"NOVEMBER 1968. YOUNG LUDLOW SAYS THERE ARE FOLKS ON PICKLE STREET WITH NO SUPPER, AND WOULD WE MIND.\""], ["Norb", "\"WALTER SAID, IS THAT IT, THEN? IS THAT WHAT IT'S FOR?\""], ["Norb", "\"ALL IN FAVOR. NINE.\""], ["Norb", "..."], [PERCY, "Walter would've been about ninety."], ["Norb", "He waited sixty-four YEARS."],
+		["Norb", "They had a hall. They had hats, and an oath, and a handshake. And they didn't know what it was for, so they just... kept meeting."], [PERCY, "Go to the last page."],
+		["Norb", "\"NOVEMBER 1968. YOUNG LUDLOW SAYS THERE ARE FOLKS ON PICKLE STREET WITH NO SUPPER, AND WOULD WE MIND.\""], ["Norb", "\"WALTER SAID, IS THAT IT, THEN? IS THAT WHAT IT'S FOR?\""], ["Norb", "\"ALL IN FAVOR. NINE.\""], ["Norb", "..."], [PERCY, "Walter would've been about ninety."], ["Norb", "He waited sixty-four years."],
 		[PERCY, "They kept the lights on, that's all. In case it turned out to be for something."], ["Norb", "..."], ["Norb", "I've got a forum like that."],
 		[PERCY, "There's a bit more. In pencil."], ["Norb", "\"P.S. LEAVE THE BACK DOOR SHUT. IT LIKES IT SHUT.\""], ["Norb", "..."], [PERCY, "Now, that one I can't help you with."], ["Norb", "GOOD."], [PERCY, "There's only the nine hooks. So I put up a nail."]])
 	g.loose()
@@ -315,7 +315,7 @@ static func prop(kind: String, m: Kit.Mesher, _o: Dictionary) -> bool:
 class Same extends Mini:
 	## Everything's alike in all four, but for one thing.
 	const PARTS := [["The hat", Rect2(56, 14, 76, 46)], ["The mustache", Rect2(66, 92, 56, 22)], ["The medals", Rect2(98, 146, 46, 30)], ["The sash", Rect2(44, 176, 66, 44)], ["The ladle", Rect2(2, 60, 42, 190)], ["The chair", Rect2(34, 236, 122, 40)]]
-	const SAYS := ["It's the same hat. It's got the same THREAD hanging off it. Four times.", "Same mustache. It's a bit crooked in all of them. That's a man with a STYLE.", "Three medals. Three, three, three, and three. What did he WIN?", "The sash is the same. It's got the same soup on it.", "", "Same chair. I've SAT in that chair. It's that one there."]
+	const SAYS := ["It's the same hat. It's got the same THREAD hanging off it. Four times.", "Same mustache. It's a bit crooked in all of them. That's a man with a style.", "Three medals. Three, three, three, and three. What did he win?", "The sash is the same. It's got the same soup on it.", "", "Same chair. I've SAT in that chair. It's that one there."]
 	const WHEN := ["1904 TO 1911", "1911 TO 1911", "1912 TO 1968", "1968"]
 	var pick := 0
 	var said := ""

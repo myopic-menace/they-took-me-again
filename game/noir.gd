@@ -5,7 +5,7 @@ extends RefCounted
 ## Everything is black and white until the power comes back. Steps work as in story.gd.
 
 const ME := "Norb, narrating"
-const FACTS := {"nr_brad": "It breathed through its NOSE.", "nr_mom": "It smelled like ranch, and meatloaf.", "nr_steve": "It wore a HAT. A good one.", "nr_plate": "It was the height of a man, and the width of two."}
+const FACTS := {"nr_brad": "It breathed through its nose.", "nr_mom": "It smelled like ranch, and meatloaf.", "nr_steve": "It wore a hat. A good one.", "nr_plate": "It was the height of a man, and the width of two."}
 
 var s: Story
 var g: Game:
@@ -88,7 +88,7 @@ func _all_four() -> void:
 	if G.did("nr_brad") and G.did("nr_mom") and G.did("nr_steve") and G.did("nr_plate"):
 		g.lock()
 		await g.wait(0.4)
-		await talk([[ME, "Four facts. One hat. I laid them end to end. They pointed in every direction but one."], [ME, "And that's when I saw him. Through the glass. White coat. Orange shoes. Leaving."], [null, "honk"], ["Norb", "The MAYOR."]])
+		await talk([[ME, "Four facts. One hat. I laid them end to end. They pointed in every direction but one."], [ME, "And that's when I saw him. Through the glass. White coat. Orange shoes. Leaving."], [null, "honk"], ["Norb", "The mayor."]])
 		s.done("nr_facts")
 		g.loose()
 
@@ -108,11 +108,11 @@ func steps() -> Array:
 			w.face_to(g.norb.position)
 			await say(ME, "Then SHE walked in. She had legs. I counted them. Two. I counted again, to be polite.")
 			await say("Wanda", "Norb, hon? What're you doing in the coat closet?")
-			await say(ME, "She called me \"hon\". I'd been called worse. By better. In CAPITALS.")
+			await say(ME, "She called me \"hon\". I'd been called worse. By better. In capitals.")
 			g.hush()
 			g.loose(),
 		"on": {"@Wanda": func() -> void:
-			await talk([["Wanda", "The lights went out. Nine seconds. And when I got a candle lit, the last tender was GONE."], [ME, "A missing tender. The LAST tender. I'd seen men cry over less. I'd been the men."],
+			await talk([["Wanda", "The lights went out. Nine seconds. And when I got a candle lit, the last tender was gone."], [ME, "A missing tender. The LAST tender. I'd seen men cry over less. I'd been the men."],
 				["Wanda", "It was on the plate, on the counter. It had a little flag in it and everything."], [ME, "I lit a match. I don't smoke. I just like to see what I'm sighing at."], ["Wanda", "Norb. You know you're saying all of this out loud?"], ["Norb", "All of what?"], ["Wanda", "\"She had legs. I counted them.\""],
 				["Norb", "..."], [ME, "She was good. She could read a man like a menu."], ["Wanda", "I'm right HERE, hon."],
 				["Norb", "I'll take the case. Two hundred a day, plus ranch."], ["Wanda", "I'll give you a coffee."], [ME, "She drove a hard bargain. I respected that. I hate coffee."], [null, "lock"]])
@@ -126,23 +126,23 @@ func steps() -> Array:
 				if G.did("nr_plate"):
 					g.bark("One plate. Empty. We had that in common.")
 					return
-				await talk([[ME, "The scene of the crime. One plate. One smear of ranch. The smear was still warm. The plate was a stranger to me."], ["Norb", "The flag's gone. He took the FLAG. That's a trophy hunter."], ["Norb", "And there's a belly print in the pie dust. Counter height. That's a man. That's about a man and three QUARTERS."]])
+				await talk([[ME, "The scene of the crime. One plate. One smear of ranch. The smear was still warm. The plate was a stranger to me."], ["Norb", "The flag's gone. He took the flag. That's a trophy hunter."], ["Norb", "And there's a belly print in the pie dust. Counter height. That's a man. That's about a man and three quarters."]])
 				await _fact("nr_plate"),
 			"@Brad": _brad, "@Mom, singing": _mom, "@Regular Steve": _steve,
 			"@Wanda": func() -> void: await _all_four() if _next_fact() == "@Wanda" else await talk([["Wanda", "You're doing great, hon. Do you want a candle?"], [ME, "I told her no. I do my best work in the dark. That's what the electric company tells me."]]),
 			"@Sheriff Buckley": func() -> void: await talk([[ME, "Buckley. Dirtiest cop in the city. He'd been on the take for years. Mostly he took pie."], ["Sheriff Buckley", "I paid for this pie, Norbert."], [ME, "That's what they all say. He had a receipt. The good ones always do."]]),
 			"@Gus": func() -> void: await talk([[ME, "The piano man knew one note. He played it like it owed him money."], ["Gus", "...Is this on?"]]),
 			"@Mrs. Hendershot": func() -> void: await talk([["Mrs. Hendershot", "I saw the whole thing, young man."], ["Norb", "What did you see?"], ["Mrs. Hendershot", "Nothing. It was dark. I saw ALL of it."]]),
-			"nr_don": func() -> void: await talk([[ME, "The Don. He ran the alley. Nothing went in a trash can in this town without him hearing about it."], ["Norb", "I'll be back, Don. When I've got something SHINY."]])}},
+			"nr_don": func() -> void: await talk([[ME, "The Don. He ran the alley. Nothing went in a trash can in this town without him hearing about it."], ["Norb", "I'll be back, Don. When I've got something shiny."]])}},
 
 	{"id": "nr_tail", "aside": true, "no_cases": true, "place": "noir", "back": "street", "goal": "Tail the big man", "sub": "White coat. Orange shoes. He's out in the rain, by the lamppost.", "at": "nr_boss", "need": ["nr_flag"],
 		"cast": folk,
 		"on": {"nr_boss": _tail,
 			"@Wanda": func() -> void: await talk([["Wanda", "It's raining out there, Norb. Take a menu."], [ME, "She gave me a menu to put on my head. It was the kindest thing anybody'd done for me since the coffee."]])}},
 
-	{"id": "nr_wrong", "aside": true, "no_cases": true, "place": "noir", "back": "alley", "goal": "Lean on the piano man", "sub": "The Blue Casserole. He's got a hat. He's got a NOSE. It all fits.", "at": "@Gus", "need": ["nr_wrong"], "cast": folk, "verbs": {"@Gus": "Accuse him"},
+	{"id": "nr_wrong", "aside": true, "no_cases": true, "place": "noir", "back": "alley", "goal": "Lean on the piano man", "sub": "The Blue Casserole. He's got a hat. He's got a nose. It all fits.", "at": "@Gus", "need": ["nr_wrong"], "cast": folk, "verbs": {"@Gus": "Accuse him"},
 		"on": {"@Gus": _wrong,
-			"@Wanda": func() -> void: await talk([["Wanda", "Any luck, hon?"], [ME, "I told her it was nearly over. It was. For SOMEBODY."]])}},
+			"@Wanda": func() -> void: await talk([["Wanda", "Any luck, hon?"], [ME, "I told her it was nearly over. It was. For somebody."]])}},
 
 	{"id": "nr_quiet", "aside": true, "no_cases": true, "place": "noir", "back": "club", "goal": "Go and think, in the rain", "sub": "The alley, out past the club. He's in a trash can.", "at": "nr_don", "need": ["nr_told"], "cast": folk, "verbs": {"nr_don": "Talk to the Don"},
 		"on": {"nr_don": _quiet}},
@@ -152,10 +152,10 @@ func steps() -> Array:
 		"run": func() -> void:
 			g.ui.fade(0.0, 0.6)
 			await g.wait(0.8)
-			await talk([[ME, "I got them all in one room. It's what you do. It was that, or go home."], ["Norb", "One of you is a THIEF."], ["Brad", "Can we do this FASTER? I've got a two drink minimum, and I've had nine."], ["Sheriff Buckley", "I put a sheet up, like you asked. And a lamp. I don't know who's behind it. I just told folks to stand somewhere."]]),
+			await talk([[ME, "I got them all in one room. It's what you do. It was that, or go home."], ["Norb", "One of you is a thief."], ["Brad", "Can we do this faster? I've got a two drink minimum, and I've had nine."], ["Sheriff Buckley", "I put a sheet up, like you asked. And a lamp. I don't know who's behind it. I just told folks to stand somewhere."]]),
 		"on": {"nr_sheet": _lineup}},
 
-	{"id": "nr_song", "aside": true, "no_cases": true, "place": "noir", "back": "club", "goal": "Sing one", "sub": "\"NEXT UP: NORB.\" The microphone's on the little stage. They're all LOOKING.", "at": "nr_stand", "need": ["nr_sung"], "cast": folk, "verbs": {"nr_stand": "Take the microphone"},
+	{"id": "nr_song", "aside": true, "no_cases": true, "place": "noir", "back": "club", "goal": "Sing one", "sub": "\"NEXT UP: NORB.\" The microphone's on the little stage. They're all looking.", "at": "nr_stand", "need": ["nr_sung"], "cast": folk, "verbs": {"nr_stand": "Take the microphone"},
 		"on": {"nr_stand": _song,
 			"@Gus": func() -> void: await talk([["Gus", ["Go on, Norb. I'm after you. I'm ON the list.", "Go on, Norb. I'm doing the one about my mother. After.", "Go on, Norb. Show me how you do it badly."][int(G.choices.get("nr_gus", 0))]]]),
 			"@Wanda": func() -> void: await talk([["Wanda", "It's only us, hon."]]),
@@ -172,12 +172,12 @@ func steps() -> Array:
 
 func _brad() -> void:
 	if G.did("nr_brad"):
-		await talk([["Brad", "I told you EVERYTHING. I've got nothing LEFT. Can you move the lamp?"]])
+		await talk([["Brad", "I told you everything. I've got nothing left. Can you move the lamp?"]])
 		return
 	g.lock()
-	await talk([[ME, "They called him the Weasel. His name was Brad. I don't know which was worse."], ["Brad", "It was a blown FUSE, Norb. The power's out. It's just WEATHER."], [ME, "He was sweating. I turned the lamp on him. It's battery operated. So am I."]])
+	await talk([[ME, "They called him the Weasel. His name was Brad. I don't know which was worse."], ["Brad", "It was a blown FUSE, Norb. The power's out. It's just weather."], [ME, "He was sweating. I turned the lamp on him. It's battery operated. So am I."]])
 	await g.play(Lamp.new())
-	await talk([["Brad", "OKAY! Okay! I heard something! In the dark! It was right NEXT to me!"], ["Norb", "What did you hear?"], ["Brad", "BREATHING! Through the NOSE! Like a kettle that's given UP! And then a sort of... \"mmf\"!"], [ME, "\"Mmf.\" I wrote it down. I'd heard that sound before. I couldn't place it."]])
+	await talk([["Brad", "OKAY! Okay! I heard something! In the dark! It was right next to me!"], ["Norb", "What did you hear?"], ["Brad", "BREATHING! Through the NOSE! Like a kettle that's given UP! And then a sort of... \"mmf\"!"], [ME, "\"Mmf.\" I wrote it down. I'd heard that sound before. I couldn't place it."]])
 	g.loose()
 	await _fact("nr_brad")
 
@@ -189,7 +189,7 @@ func _mom() -> void:
 	g.lock()
 	await talk([[ME, "She was on stage. Red dress. A voice like warm gravy. There was something familiar about her. She looked like a woman who knew my middle name."], ["Mom, singing", "It's Eugene, honey. Do you want to play the bass? Gary's gone to move his car."], [ME, "I didn't play. But my FINGERS did."]])
 	await g.play(Bass.new())
-	await talk([["Mom, singing", "Oh, that was LOVELY. Your father used to play that. Badly."], ["Norb", "Where were you when the lights went out, ma'am?"], ["Mom, singing", "Right here, Norbert. I'm your mother."], [ME, "That's what she WANTED me to think."],
+	await talk([["Mom, singing", "Oh, that was lovely. Your father used to play that. Badly."], ["Norb", "Where were you when the lights went out, ma'am?"], ["Mom, singing", "Right here, Norbert. I'm your mother."], [ME, "That's what she WANTED me to think."],
 		["Mom, singing", "Somebody went by me in the dark, though. Smelled like ranch. And MY meatloaf. I'd know it anywhere."], ["Norb", "Who's had your meatloaf?"], ["Mom, singing", "...Well, hon. Only the one person."], [ME, "She clammed up. She was protecting somebody. I almost envied the guy."]])
 	g.loose()
 	await _fact("nr_mom")
@@ -201,13 +201,13 @@ func _steve() -> void:
 		return
 	await talk([[ME, "The docks. Fog. Brushes the size of trees. A sign said \"WAX, $4\". Everybody's got a price."], ["Regular Steve", "I AM THE MUSCLE. I HAVE SEVERAL."], ["Norb", "You were in there, when it went dark. What did you see?"], ["Regular Steve", "MY EYES ARE VERY GOOD IN THE DARK. THEY ARE REGULAR EYES."],
 		["Regular Steve", "I SAW A HAT. IT WAS A GOOD HAT. IT WENT TO THE TENDER. THERE WAS A MEETING. ONLY THE HAT LEFT."], ["Norb", "Did you see a face?"], ["Regular Steve", "YES."], ["Norb", "Whose?"], ["Regular Steve", "IS THIS A TRICK."],
-		[ME, "He wouldn't talk. He just looked at me. Right at me. For a long, long time."], ["Regular Steve", "I AM POINTING."], [ME, "He was pointing at me. I looked behind me. There was nobody there. Clever."]])
+		[ME, "He wouldn't talk. He just looked at me. Right at me. For a long, long time."], ["Regular Steve", "I AM pointing."], [ME, "He was pointing at me. I looked behind me. There was nobody there. Clever."]])
 	await _fact("nr_steve")
 
 
 func _tail() -> void:
 	g.lock()
-	await talk([[ME, "The Big Man. He ran this city. Nobody crossed him. You couldn't. He'd bite you on the leg."], [null, "honk"], [ME, "I turned my collar up. It was already up. I turned it up MORE."]])
+	await talk([[ME, "The Big Man. He ran this city. Nobody crossed him. You couldn't. He'd bite you on the leg."], [null, "honk"], [ME, "I turned my collar up. It was already up. I turned it up more."]])
 	await g.play(Tail.new())
 	await g.ui.fade(1.0, 0.4)
 	g.place.remove("nr_boss")
@@ -216,8 +216,8 @@ func _tail() -> void:
 	g.place.enter(g.norb.position)
 	g.ui.fade(0.0, 0.5)
 	await g.wait(0.4)
-	await talk([[ME, "He led me into an alley. Then he went to sleep in a puddle. He's a professional. Or he's a goose."], [null, "chitter"], [ME, "But somebody else was awake. The DON."], ["Norb", "I'm looking for a tender, Don. And a flag."], [null, "chitter"], [ME, "He wanted a nickel. I gave him a nickel. He washed it. Then he slid something across the lid."],
-		["Norb", "It's the FLAG. It's the little FLAG, off the tender. It was on the FLOOR. Somebody DROPPED it."], ["Norb", "There's writing on it. \"RESERVED. N.P.\""], [ME, "N.P. Those letters. They'd been following me all over town."], ["Norb", "They're not INITIALS. It's a JOB. NOTE. PLAYER."], [ME, "I looked back at the bar. Somebody in there was playing a note. He only had the one."]])
+	await talk([[ME, "He led me into an alley. Then he went to sleep in a puddle. He's a professional. Or he's a goose."], [null, "chitter"], [ME, "But somebody else was awake. The Don."], ["Norb", "I'm looking for a tender, Don. And a flag."], [null, "chitter"], [ME, "He wanted a nickel. I gave him a nickel. He washed it. Then he slid something across the lid."],
+		["Norb", "It's the flag. It's the little FLAG, off the tender. It was on the floor. Somebody dropped it."], ["Norb", "There's writing on it. \"RESERVED. N.P.\""], [ME, "N.P. Those letters. They'd been following me all over town."], ["Norb", "They're not initials. It's a job. NOTE. PLAYER."], [ME, "I looked back at the bar. Somebody in there was playing a note. He only had the one."]])
 	g.loose()
 	s.done("nr_flag")
 
@@ -229,8 +229,8 @@ func _wrong() -> void:
 	await talk([[null, "slam"], ["Norb", "The game's UP, piano man."], [func() -> void:
 			gus.pose = "panic"
 			await g.wait(0.5)],
-		["Gus", "Oh no."], ["Norb", "You wear a HAT. You breathe through your NOSE. You're a man and three quarters, if you count the stool."], ["Gus", "Oh NO."], ["Norb", "And when the lights went out, the note STOPPED. What did you TAKE, Gus?"],
-		["Gus", "..."], ["Gus", "All right. I took it. I take it every WEEK."], [ME, "There it was. They always talk. You just have to stand there, and be large."], ["Norb", "Where's the tender?"], ["Gus", "What tender? I took the MICROPHONE."], [func() -> void:
+		["Gus", "Oh no."], ["Norb", "You wear a hat. You breathe through your nose. You're a man and three quarters, if you count the stool."], ["Gus", "Oh no."], ["Norb", "And when the lights went out, the note stopped. What did you TAKE, Gus?"],
+		["Gus", "..."], ["Gus", "All right. I took it. I take it every week."], [ME, "There it was. They always talk. You just have to stand there, and be large."], ["Norb", "Where's the tender?"], ["Gus", "What tender? I took the microphone."], [func() -> void:
 			gus.pose = "sit"
 			Sound.play("item")
 			await g.wait(0.5)],
@@ -238,8 +238,8 @@ func _wrong() -> void:
 		["Gus", "I put my name on the list. Every week. And then I think, what if they CALL it? So I hide the mic. And Wanda finds another one."], ["Gus", "I've never sung in front of anybody. I drive a cab. I sing to the back seat."], [ME, "I'd come for a thief. I'd found a man who was scared of a Wednesday."]])
 	var i := await g.ask(["\"Put your name back on the list.\"", "\"What would you SING?\"", "\"I do everything badly in public. It's fine.\""])
 	G.choices["nr_gus"] = i
-	await talk([[["Gus", "Now?"], ["Norb", "I'll go first. Then whatever you do, it's BETTER."], ["Gus", "...That's the nicest thing anybody's ever said to me."]], [["Gus", "It's one about my mother. It's got four verses. She's in three of them."], ["Norb", "I'd listen to that."], ["Gus", "Would you?"], ["Norb", "I'm SITTING DOWN, aren't I?"]], [["Gus", "And nobody minds?"], ["Norb", "They ALL mind. You just carry on. After about twenty years, they save you a chair."]]][i])
-	await talk([["Gus", "So... am I under arrest?"], ["Norb", "What did you have for dinner?"], ["Gus", "The soup."], [ME, "The soup. Nobody'd make that up. I had the wrong man."], [ME, "I'd been wrong before. I'd read about it. It was my first time doing it in PERSON."]])
+	await talk([[["Gus", "Now?"], ["Norb", "I'll go first. Then whatever you do, it's better."], ["Gus", "...That's the nicest thing anybody's ever said to me."]], [["Gus", "It's one about my mother. It's got four verses. She's in three of them."], ["Norb", "I'd listen to that."], ["Gus", "Would you?"], ["Norb", "I'm SITTING DOWN, aren't I?"]], [["Gus", "And nobody minds?"], ["Norb", "They ALL mind. You just carry on. After about twenty years, they save you a chair."]]][i])
+	await talk([["Gus", "So... am I under arrest?"], ["Norb", "What did you have for dinner?"], ["Gus", "The soup."], [ME, "The soup. Nobody'd make that up. I had the wrong man."], [ME, "I'd been wrong before. I'd read about it. It was my first time doing it in person."]])
 	gus.pose = "type"
 	g.loose()
 	s.done("nr_wrong")
@@ -253,7 +253,7 @@ func _quiet() -> void:
 	await talk([[null, "chitter"], [ME, "The rain came down. The Don was eating a napkin. I sat on a crate. We'd both had a long night."], ["Norb", "I got the wrong guy, Don."], [null, "chitter"], ["Norb", "...Can I tell you something?"],
 		["Norb", "When I say it like THAT, all low, with the rain and everything... people lean in. Wanda laughed. At the thing about the legs."], ["Norb", "When I say it the other way, they look for their coat."], [null, "chitter"],
 		["Norb", "I know it's the coat closet, Don."], ["Norb", "I know it's the CAR WASH. I'm not stupid."], ["Norb", "It's just nice in here. Somebody walks in, and they need something, and it's ME they need."], ["Norb", "Don't tell Wanda. She held a candle for me and everything."],
-		[null, "item"], [ME, "He slid the nickel back."], [ME, "In this town, that's a love letter."], ["Norb", "Yeah. All right. Somebody in there still did it. And I've got a list, and a hat."], ["Norb", "I'm calling everybody IN."]])
+		[null, "item"], [ME, "He slid the nickel back."], [ME, "In this town, that's a love letter."], ["Norb", "Yeah. All right. Somebody in there still did it. And I've got a list, and a hat."], ["Norb", "I'm calling everybody in."]])
 	g.norb.pose = "stand"
 	g.stage.want_zoom = Game.ZOOM.noir
 	g.loose()
@@ -266,14 +266,14 @@ func _song() -> void:
 	g.norb.turn(0.0, true)
 	g.place.enter(g.norb.position)
 	g.stage.want_zoom = 8.0
-	await talk([["Norb", "Is this... on? This one's called \"The Last Tender\". It's about a tender."], ["Mom, singing", "That's my BOY."]])
+	await talk([["Norb", "Is this... on? This one's called \"The Last Tender\". It's about a tender."], ["Mom, singing", "That's my boy."]])
 	await g.play(Song.new())
 	for n: String in ["Wanda", "Brad", "Sheriff Buckley", "Mrs. Hendershot", "Gus", "Regular Steve", "Mom, singing"]:
 		if g.place.folk.has(n): g.place.folk[n].pose = "cheer"
 	Sound.play("cheer")
 	await g.wait(1.4)
 	for n: String in g.place.folk: g.place.folk[n].pose = "stand"
-	await talk([["Wanda", "Here, hon. Fresh out. I did a new flag."], ["Norb", "\"RESERVED. N.P.\""], ["Norb", "...Not Pork."], ["Wanda", "Not Pork."], ["Norb", "It's the last one, though. Isn't it? Somebody else might..."], [ME, "I broke it in half. I'd never done that before. It made a sound like a small door."], ["Norb", "Gus. You're up next. You'll want something in your STOMACH."], ["Gus", "...Thanks, Norb."],
+	await talk([["Wanda", "Here, hon. Fresh out. I did a new flag."], ["Norb", "\"RESERVED. N.P.\""], ["Norb", "...Not Pork."], ["Wanda", "Not Pork."], ["Norb", "It's the last one, though. Isn't it? Somebody else might..."], [ME, "I broke it in half. I'd never done that before. It made a sound like a small door."], ["Norb", "Gus. You're up next. You'll want something in your stomach."], ["Gus", "...Thanks, Norb."],
 		["Gus", "This one's for my mother. She's not in. She's got a thing on Wednesdays."], [ME, "The city never sleeps. But it had work in the morning. So I heard four verses, and I went home."], ["Wanda", "Still out loud, hon."]])
 	g.loose()
 	s.done("nr_sung")
@@ -281,9 +281,9 @@ func _song() -> void:
 
 func _lineup() -> void:
 	g.lock()
-	await talk([["Norb", "Four facts. It breathes through its NOSE. It smells like ranch. It wears a hat. And it's a man and three quarters. Whoever's still standing when I'm done: that's him."]])
+	await talk([["Norb", "Four facts. It breathes through its nose. It smells like ranch. It wears a hat. And it's a man and three quarters. Whoever's still standing when I'm done: that's him."]])
 	await g.play(Lineup.new())
-	await talk([["Norb", "NUMBER THREE! I've GOT you! Drop the sheet!"], [func() -> void:
+	await talk([["Norb", "NUMBER THREE! I've got you! Drop the sheet!"], [func() -> void:
 			g.place.remove("nr_sheet")
 			Sound.play("whoosh")
 			g.stage.want_zoom = 6.5
@@ -293,13 +293,13 @@ func _lineup() -> void:
 			g.place.things["@" + ME].reach = 0.0
 			me.scale.z *= 0.03
 			await g.wait(1.6)],
-		["Norb", "Look at him. LOOK at him. Shifty. Narrow brim. He's taking NOTES. He's got crumbs in his..."], ["Norb", "...He's doing everything I'm doing."], ["Sheriff Buckley", "That's the mirror, Norbert."], ["Norb", "..."],
-		[ME, "And then it hit me. Like a tender, in the dark."], ["Norb", "It was ME. It was me the WHOLE TIME. I ate it. In the dark. I didn't even TASTE it. I've been following myself around in the RAIN."],
+		["Norb", "Look at him. LOOK at him. Shifty. Narrow brim. He's taking notes. He's got crumbs in his..."], ["Norb", "...He's doing everything I'm doing."], ["Sheriff Buckley", "That's the mirror, Norbert."], ["Norb", "..."],
+		[ME, "And then it hit me. Like a tender, in the dark."], ["Norb", "It was me. It was me the WHOLE TIME. I ate it. In the dark. I didn't even taste it. I've been following myself around in the rain."],
 		[func() -> void:
 			g.norb.pose = "cower"
 			g.place.folk[ME].pose = "cower"
 			await g.wait(1.2)],
-		["Wanda", "We know, hon."], ["Norb", "You knew?"], ["Brad", "Everybody knew! You went \"mmf\"!"], ["Mrs. Hendershot", "You said \"I'll just have the one\". Out LOUD."], ["Norb", "Then why'd you hire me?"], ["Wanda", "Well, you'd put the hat on, and gone in the closet. You seemed to be having such a nice time."],
+		["Wanda", "We know, hon."], ["Norb", "You knew?"], ["Brad", "Everybody knew! You went \"mmf\"!"], ["Mrs. Hendershot", "You said \"I'll just have the one\". Out loud."], ["Norb", "Then why'd you hire me?"], ["Wanda", "Well, you'd put the hat on, and gone in the closet. You seemed to be having such a nice time."],
 		[null, "clunk"], [func() -> void:
 			g.norb.pose = "stand"
 			g.place.folk[ME].pose = "stand"
@@ -313,7 +313,7 @@ func _lineup() -> void:
 		["Norb", "But the flag. \"RESERVED, N.P.\" If I ate it, then whose tender WAS it? Who's N.P.?"], [func() -> void:
 			for n: String in ["Wanda", "Brad", "Sheriff Buckley", "Mrs. Hendershot"]: (g.place.folk[n] as Person).face_to(g.place.folk["Mom, singing"].position)
 			await g.wait(1.4)],
-		["Wanda", "It's... \"Not Pork\"."], ["Norb", "Oh. That makes SENSE. That's a RELIEF."], ["Mom, singing", "Norbert, hon? The little screen says it's YOU."]])
+		["Wanda", "It's... \"Not Pork\"."], ["Norb", "Oh. That makes sense. That's a relief."], ["Mom, singing", "Norbert, hon? The little screen says it's you."]])
 	g.loose()
 	s.done("nr_solved")
 
@@ -404,7 +404,7 @@ class Lamp extends Mini:
 
 class Song extends Mini:
 	## Up and down, along with the tune. Nobody minds if it isn't. The better it goes, the more of them join in.
-	const WORDS := ["It was dark. It was late. There was ONE on the plate.", "And I swore that I'd leave it alone.", "But the lights, they went out, and there wasn't a doubt", "that the tender was calling me HOME.", "So forgive me, the town. I have let you all down.", "It was crisp. It was golden. Like DAWN.", "And I'd do it again! I'd do ALL of it again!", "...With some ranch. And the little flag."]
+	const WORDS := ["It was dark. It was late. There was ONE on the plate.", "And I swore that I'd leave it alone.", "But the lights, they went out, and there wasn't a doubt", "that the tender was calling me home.", "So forgive me, the town. I have let you all down.", "It was crisp. It was golden. Like dawn.", "And I'd do it again! I'd do ALL of it again!", "...With some ranch. And the little flag."]
 	const TUNE := [[4, 4, 5, 7, 7, 5, 4, 2], [2, 2, 4, 5, 5, 4, 2, 0], [4, 4, 5, 7, 7, 9, 7, 5], [5, 5, 7, 9, 7, 5, 4, 4], [9, 9, 7, 5, 9, 9, 7, 5], [7, 7, 5, 4, 5, 4, 2, 2], [4, 5, 7, 9, 11, 11, 12, 12], [7, 7, 5, 4, 4, 2, 0, 0]]
 	const BEAT := 0.5
 	const SINGS := [["Mom", "d890a8"], ["Wanda", "f0b0c0"], ["Mrs. Hendershot", "c8d0e8"], ["Sheriff", "c8a870"], ["Steve", "a48cc4"], ["Brad", "ffe08a"], ["Gus", "8ab0c8"]]
@@ -511,7 +511,7 @@ class Bass extends Mini:
 			if hit[i] == 0 and t > when(i) + 0.17:
 				hit[i] = -1
 				running = 0
-				said = ["That was a rest. I was RESTING.", "Jazz is the notes you DON'T play.", "I'm behind the beat. On PURPOSE."][i % 3]
+				said = ["That was a rest. I was resting.", "Jazz is the notes you DON'T play.", "I'm behind the beat. On purpose."][i % 3]
 		if t > when(WALK.size() - 1) + 0.9: end(clampf(float(good) / WALK.size() * 1.15, 0.2, 1.0))
 
 	func _input(e: InputEvent) -> void:
@@ -524,7 +524,7 @@ class Bass extends Mini:
 				running += 1
 				poof(area.position + Vector2(290, 200 - WALK[i] * 3.0), "%d IN A ROW" % running if running % 8 == 0 else "", UI.GREEN, 5 if running % 8 else 16)
 				Sound.play("bassnote", -2.0, pow(2.0, WALK[i] / 12.0))
-				if good % 8 == 0: said = ["Smooth. Like a buttered banister.", "They're SWAYING. Mrs. Hendershot's SWAYING.", "I'm so cool, I need a second COAT.", "My fingers hurt. So do the ears of everybody in the room."][good / 8 % 4]
+				if good % 8 == 0: said = ["Smooth. Like a buttered banister.", "They're swaying. Mrs. Hendershot's swaying.", "I'm so cool, I need a second coat.", "My fingers hurt. So do the ears of everybody in the room."][good / 8 % 4]
 				return
 		Sound.play("bonk", -14.0)
 
@@ -686,8 +686,8 @@ class Tail extends Mini:
 class Lineup extends Mini:
 	## Five shapes. Four facts. Send home whoever it can't be.
 	const WHO := [[1, 1, 0, 1], [1, 1, 1, 0], [1, 1, 1, 1], [0, 1, 1, 1], [1, 0, 1, 1]] # breath, ranch, hat, width
-	const ASK := ["It breathes through its NOSE. Who DOESN'T?", "It smells like RANCH. Who doesn't?", "It wears a HAT. Who doesn't?", "It's a man and three QUARTERS. Who isn't?"]
-	const SHOW := ["Number four's breathing through a STRAW. ...It's a lamp.", "Number five smells like lavender. That's a coat rack with a WIFE.", "Number one's got no hat. He's got a PLANT on his head. He IS a plant.", "Number two's as thin as a rake. It's a rake."]
+	const ASK := ["It breathes through its nose. Who doesn't?", "It smells like ranch. Who doesn't?", "It wears a hat. Who doesn't?", "It's a man and three quarters. Who isn't?"]
+	const SHOW := ["Number four's breathing through a straw. ...It's a lamp.", "Number five smells like lavender. That's a coat rack with a wife.", "Number one's got no hat. He's got a PLANT on his head. He is a plant.", "Number two's as thin as a rake. It's a rake."]
 	const NO := ["That one matches. I'm not letting him go. LOOK at him.", "No. That one fits. My gut says so. My gut's been RIGHT before. In 2014.", "Not him. ...There's something about number three. I LIKE him."]
 	var pick := 0
 	var gone := [false, false, false, false, false]
@@ -764,4 +764,4 @@ class Lineup extends Mini:
 					draw_line(c, c + Vector2(0, -210), k, 10); draw_colored_polygon(PackedVector2Array([c + Vector2(-54, -40), c + Vector2(54, -40), c + Vector2(34, -180), c + Vector2(-34, -180)]), k)
 					draw_line(c + Vector2(-44, -212), c + Vector2(44, -212), k, 8); draw_rect(Rect2(c + Vector2(-26, -248), Vector2(52, 38)), k)
 			if fact >= 4: draw_arc(c + Vector2(0, -120), 130 + sin(t * 8.0) * 6, 0, TAU, 40, Color("ff4a3a"), 6)
-		middle(r.position + Vector2(420, 50), said if said != "" else ("NUMBER THREE. It was ALWAYS number three." if fact >= 4 else ASK[fact]), 23, UI.AMBER if said == "" else UI.TEXT)
+		middle(r.position + Vector2(420, 50), said if said != "" else ("NUMBER THREE. It was always number three." if fact >= 4 else ASK[fact]), 23, UI.AMBER if said == "" else UI.TEXT)

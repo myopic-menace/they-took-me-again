@@ -9,26 +9,26 @@ const IN := ", in line"
 const CASES := [
 	{"id": "line", "from": 2, "sticker": "question", "tell": 2, "title": "Please Wait", "lead": "There's a LINE in the square. Five people, one behind the other. I've asked what it's for. They said, \"The back's over there.\"",
 		"stops": [
-			{"at": "@Lyle, in line", "place": "pudding", "hint": "Five people in a line, by the statue. I'll start at the BACK. That's where the rules are.", "got": "Nobody told Lyle what it's for. He saw a line, and he shut the SHOP.",
-				"talk": [["Norb", "What's it for?"], ["Lyle", "I couldn't tell you, friend. I only just got here. I shut the shop."], ["Norb", "You shut the shop, and you don't know what it's FOR?"], ["Lyle", "Look at it, though. You don't get a line like that for NOTHING."], ["Norb", "..."], ["Norb", "I'd better hold a place. While I look into it."]],
-				"mini": "turns:shuffle", "then": [["Norb", "We've moved up FIVE times. I'm nearly there."], ["Norb", "Nobody's gone IN. Nobody's come OUT. ...We've just all squeezed up."]]},
+			{"at": "@Lyle, in line", "place": "pudding", "hint": "Five people in a line, by the statue. I'll start at the back. That's where the rules are.", "got": "Nobody told Lyle what it's for. He saw a line, and he shut the shop.",
+				"talk": [["Norb", "What's it for?"], ["Lyle", "I couldn't tell you, friend. I only just got here. I shut the shop."], ["Norb", "You shut the shop, and you don't know what it's for?"], ["Lyle", "Look at it, though. You don't get a line like that for nothing."], ["Norb", "..."], ["Norb", "I'd better hold a place. While I look into it."]],
+				"mini": "turns:shuffle", "then": [["Norb", "We've moved up FIVE times. I'm nearly there."], ["Norb", "Nobody's gone in. Nobody's come out. ...We've just all squeezed up."]]},
 			{"at": "@Marlene, in line", "place": "pudding", "hint": "Marlene runs the bank. She won't stand in just any line. She's second. She'll KNOW something.", "got": "Marlene says it's a sale. Monty says it's a premiere. And Tyler's got PIGEONS on his feet.",
 				"talk": [["Norb", "You're second, Marlene. You've got to be able to SEE it."], ["Marlene", "I can see Tyler."], ["Norb", "What have you heard?"], ["Marlene", "I heard it's a dollar off."], ["Norb", "Off what?"], ["Marlene", "It's a dollar, Norbert. You don't ask it questions."],
-					["Monty", "It's a premiere, sir. They've rolled out a carpet. It's a brown one."], ["Otis", "I was here first. Then I was here third. I was playing myself."], ["Norb", "And why's Tyler got PIGEONS? He's got one on each foot. They're EATING something."], ["Marlene", "I assumed he was popular."]]},
-			{"at": "ln_sign", "place": "pudding", "hint": "There's a sign, right at the front. They're all looking at it. Has anybody READ it?", "got": "\"PLEASE WAIT.\" The bottom half's torn off. It's in front of a square of DIRT. Somebody's raked it.",
-				"talk": [["Norb", "The whole square's under snow. Except HERE. Somebody's brushed it off. Who DUSTS the ground?", "snow"], ["Norb", "\"PLEASE WAIT.\" That's it. That's all it says. They've been told to wait, so they're WAITING."], ["Norb", "It's torn. All along the bottom. There was more of it, and the wind took it."], ["Norb", "And that's not a carpet. That's DIRT. It's got string around it. Somebody's raked it, and they've watered it. Who WATERS dirt?"]]}],
-		"at": "@Tyler, in line", "place": "pudding", "hint": "A sign with no bottom. Wet dirt, with string around it. And pigeons, eating off the feet of the man in FRONT. Tell Tyler what he's been waiting for.", "talk": [["Norb", "How long have you been here, Tyler?"], ["Tyler", "Since eight. I walked across that. It was kind of squishy. I stopped to look at my feet, and there was a lady behind me."], ["Norb", "And you didn't ask her why?"], ["Tyler", "She looked really sure."]],
+					["Monty", "It's a premiere, sir. They've rolled out a carpet. It's a brown one."], ["Otis", "I was here first. Then I was here third. I was playing myself."], ["Norb", "And why's Tyler got pigeons? He's got one on each foot. They're EATING something."], ["Marlene", "I assumed he was popular."]]},
+			{"at": "ln_sign", "place": "pudding", "hint": "There's a sign, right at the front. They're all looking at it. Has anybody READ it?", "got": "\"PLEASE WAIT.\" The bottom half's torn off. It's in front of a square of dirt. Somebody's raked it.",
+				"talk": [["Norb", "The whole square's under snow. Except here. Somebody's brushed it off. Who DUSTS the ground?", "snow"], ["Norb", "\"PLEASE WAIT.\" That's it. That's all it says. They've been told to wait, so they're waiting."], ["Norb", "It's torn. All along the bottom. There was more of it, and the wind took it."], ["Norb", "And that's not a carpet. That's dirt. It's got string around it. Somebody's raked it, and they've watered it. Who WATERS dirt?"]]}],
+		"at": "@Tyler, in line", "place": "pudding", "hint": "A sign with no bottom. Wet dirt, with string around it. And pigeons, eating off the feet of the man in front. Tell Tyler what he's been waiting for.", "talk": [["Norb", "How long have you been here, Tyler?"], ["Tyler", "Since breakfast. I walked across that. It was kind of squishy. I stopped to look at my feet, and there was a lady behind me."], ["Norb", "And you didn't ask her why?"], ["Tyler", "She looked really sure."]],
 		"q": ["They're picking a CREW. It's for the ship", "It doesn't have a front. It's a CIRCLE", "It's SEED. You're watching grass GROW"], "right": 2,
 		"wrong": ["I can't go to space, man. I've got work at four.", "But I'm the front. I've been kind of proud of it.", ""],
-		"after": [["Tyler", "...It's for grass?"], ["Tyler", "In the snow?", "snow"], ["Norb", "It's a HARDY kind!", "snow"], ["Norb", "It's for SEED! You walked through it! It's all over your SHOES! Then you stood next to a sign!"], ["Tyler", "Huh. I thought the birds just liked me."], ["Norb", "Everybody! EVERYBODY! It's GRASS! Five hours! You've been standing in line to watch grass GROW!"],
-			["Otis", "..."], ["Monty", "..."], ["Marlene", "Is it up?"], ["Norb", "That's not the POINT, Marlene!"], ["Lyle", "But IS it?"], ["Norb", "..."], ["Norb", "...There's ONE."], ["Marlene", "Then I'm second."]],
-		"encore": {"mini": "turns:torn", "then": [["Norb", "\"THERE IS NO NEED TO FORM A LINE.\" It SAYS so! It's in WRITING!"], ["Tyler", "Wow. That would've been really useful."], ["Lyle", "Are you staying, friend? There's a pigeon behind you."], ["Norb", "..."], ["Norb", "I was here before the PIGEON."]]},
-		"truth": "Five people stood outside all day, and watched some grass grow. They had no information, no leader and no plan. I was SIXTH.",
+		"after": [["Tyler", "...It's for grass?"], ["Tyler", "In the snow?", "snow"], ["Norb", "It's a HARDY kind!", "snow"], ["Norb", "It's for SEED! You walked through it! It's all over your SHOES! Then you stood next to a sign!"], ["Tyler", "Huh. I thought the birds just liked me."], ["Norb", "Everybody! EVERYBODY! It's GRASS! You've been standing in line for hours, to watch grass GROW!"],
+			["Otis", "..."], ["Monty", "..."], ["Marlene", "Is it up?"], ["Norb", "That's not the POINT, Marlene!"], ["Lyle", "But IS it?"], ["Norb", "..."], ["Norb", "...There's one."], ["Marlene", "Then I'm second."]],
+		"encore": {"mini": "turns:torn", "then": [["Norb", "\"THERE IS NO NEED TO FORM A LINE.\" It says so! It's in WRITING!"], ["Tyler", "Wow. That would've been really useful."], ["Lyle", "Are you staying, friend? There's a pigeon behind you."], ["Norb", "..."], ["Norb", "I was here before the pigeon."]]},
+		"truth": "Five people stood outside all day, and watched some grass grow. They had no information, no leader and no plan. I was sixth.",
 		"end": "It came up a week later. I had it all to myself, in my socks, for four minutes. It was very good grass. Then Marlene said, \"Next.\"",
 		"post": ["LAWN OPENS TO LARGE CROWD", "\"Worth the wait,\" says man with pigeons", "A new lawn in the town square drew a line of six people before it had any grass on it. It is five feet wide. The Parks Department has four more to plant, and has asked everybody to please stay home."]},
 ]
 
-const FACTS := ["The average person spends five years of their life waiting in LINE. I've been saving mine up. I'm going to use them all at once."]
+const FACTS := ["The average person spends five years of their life waiting in line. I've been saving mine up. I'm going to use them all at once."]
 
 
 ## Not in the middle of something else: they'd be stood in front of it.
@@ -65,7 +65,7 @@ static func tick(g: Game, dt: float) -> void:
 ## They've all got something to say about it, whoever he's meant to be asking.
 static func use(s: Story, id: String) -> bool:
 	if not id.ends_with(IN): return false
-	await s.g.talk({"Tyler": [["Tyler", "I'm the front, man. I don't make the rules."]], "Marlene": [["Marlene", "One at a time, please."], ["Norb", "I'm only ONE."], ["Marlene", "Then you're doing very well."]],
+	await s.g.talk({"Tyler": [["Tyler", "I'm the front, man. I don't make the rules."]], "Marlene": [["Marlene", "One at a time, please."], ["Norb", "I'm only one."], ["Marlene", "Then you're doing very well."]],
 		"Otis": [["Otis", "I'm letting myself go ahead of me. It's only fair."]], "Monty": [["Monty", "No talking during the line, sir."]], "Lyle": [["Lyle", "This is the back. It's a good back. I've made some friends."]]}[id.substr(1).trim_suffix(IN)])
 	return true
 

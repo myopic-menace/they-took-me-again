@@ -80,10 +80,10 @@ class Rig extends Hands:
 	const NEAR := [[8.0, "WPUD: \"...and that was forty minutes of accordion. Coming up: more.\""], [19.0, "A trucker: \"Breaker, breaker. I've eaten a second, larger breakfast.\""], [30.0, "A preacher: \"And LO, the casserole was WITHOUT PEAS.\""],
 		[41.0, "A lady: \"Seven. Nine. Four. Eggs. Milk. Four.\""], [52.0, "Two teenagers. \"You hang up.\" \"No, YOU.\""], [76.0, "The Sheriff: \"Dispatch, there's gas out here. Swamp type.\""], [87.0, "A man, crying, and a goal in Spanish."], [96.0, "Polka. It's only ever polka up here."]]
 	const SPOTS := [Vector2(-0.55, 0.72), Vector2(0.86, 0.2), Vector2(0.42, 0.93)] # across, and up
-	const COLD := ["Nothing. That's just the FRIDGE.", "That's polka. BACK. Go back.", "Worse. How is that WORSE?", "That's my own stomach."]
-	const WARM := ["Something! Do that AGAIN.", "There's somebody IN there.", "Warmer. My ARM'S getting warmer."]
+	const COLD := ["Nothing. That's just the fridge.", "That's polka. back. Go back.", "Worse. How is that worse?", "That's my own stomach."]
+	const WARM := ["Something! Do that again.", "There's somebody IN there.", "Warmer. My arm's getting warmer."]
 	const HOT := ["THERE. Don't move. Don't even BLINK.", "Hold it. HOLD it.", "That's it. My leg's gone. Leave it."]
-	const GOT := ["That's a WORD. That's a whole WORD!", "Mom, upstairs: \"NORBERT! Are you on the FURNITURE?\"", ""]
+	const GOT := ["That's a word. That's a whole WORD!", "Mom, upstairs: \"NORBERT! Are you on the FURNITURE?\"", ""]
 	const JUNK := "#%&*~/=+"
 	var words: Array = []
 	var part := 0 # the dial, then the hanger
@@ -103,7 +103,7 @@ class Rig extends Hands:
 		at = o.get("at", 64.0)
 		var side: float = [-1.0, 1.0].pick_random()
 		for q: Vector2 in SPOTS: spots.append(Vector2(q.x * side, q.y))
-		say("It's in here SOMEWHERE. Between the stations.")
+		say("It's in here somewhere. Between the stations.")
 
 	func him() -> bool: return o.get("who", "Norb") == "Norb"
 
@@ -141,13 +141,13 @@ class Rig extends Hands:
 			var on := ""
 			for q: Array in NEAR:
 				if absf(dial - q[0]) < 2.6: on = q[1]
-			if near(): say("That isn't a station. That's NEXT to a station.", UI.AMBER)
+			if near(): say("That isn't a station. That's next to a station.", UI.AMBER)
 			elif on != "": say(on, Color("a8e0cc"))
 			elif close() > 0.3: say("...sss... hhh... al... sss...", UI.AMBER)
 			elif said_t > 1.2: say("...shhhkkk...", UI.DIM)
 			if hold > 0.55:
 				Sound.play("lock", -4.0)
-				say("Got you. You're FAINT. It needs the hanger UP." if him() else "There! It's faint. The hanger's got to go UP.", UI.GREEN)
+				say("Got you. You're faint. It needs the hanger up." if him() else "There! It's faint. The hanger's got to go UP.", UI.GREEN)
 				rest = 1.6
 			return
 		h = (h + Vector2(s.x, -s.y) * dt * 1.25).clamp(Vector2(-1.0, 0.0), Vector2(1.0, 1.0))
@@ -213,7 +213,7 @@ class Rig extends Hands:
 
 	func _draw() -> void:
 		var move := Controls.key("move")
-		frame("RADIO RIG", ("%s turns the dial. Let go where the voice is." if part == 0 else "%s holds the hanger up. Find the spot, and STAY there.") % move)
+		frame("RADIO RIG", ("%s turns the dial. Let go where the voice is." if part == 0 else "%s holds the hanger up. Find the spot, and stay there.") % move)
 		var r := pic()
 		var wall := Color("3a332c") if him() else Color("2c3a3a")
 		draw_rect(r, wall)
@@ -321,8 +321,8 @@ class Rig extends Hands:
 class Dishes extends Hands:
 	## Rub till it's clean. He washes and Mom dries, so it's five for him, and none of the five is quite like the last.
 	const KINDS := ["plain", "note", "noodle", "old", "hovers"]
-	const ASK := ["In circles. Like a CROP.", "There's writing under this one. It's EVIDENCE.", "Macaroni. A lot of it.", "That's from 1994. It's stuck on EMOTIONALLY.", "This one's from upstairs. The OTHER upstairs."]
-	const CLEAN := ["I can see my own hat in it.", "She KNEW. How did she KNOW?", "It got away three times. I RESPECT it.", "It's out. Twenty four years. It's FREE now.", "It dried itself. It says thank you, I think."]
+	const ASK := ["In circles. Like a crop.", "There's writing under this one. It's evidence.", "Macaroni. A lot of it.", "That's from 1994. It's stuck on emotionally.", "This one's from upstairs. The other upstairs."]
+	const CLEAN := ["I can see my own hat in it.", "She knew. How did she KNOW?", "It got away three times. I respect it.", "It's out. Twenty four years. It's free now.", "It dried itself. It says thank you, I think."]
 	const FACE := [Color("e8e2d2"), Color("8ab4c0"), Color("d8a05a"), Color("c87a6a"), Color("8ad0bc")]
 	const SPEED := 520.0
 	var n := 0
@@ -376,7 +376,7 @@ class Dishes extends Hands:
 				if n + 1 >= KINDS.size():
 					by.say("done")
 					Sound.play("win")
-					say("Ten dishes. My fingers are RAISINS.", UI.GREEN)
+					say("Ten dishes. My fingers are raisins.", UI.GREEN)
 					end(clampf(1.0 - (t - 60.0) * 0.006, 0.66, 1.0), 1.2)
 				else:
 					n += 1
@@ -408,7 +408,7 @@ class Dishes extends Hands:
 			if noodle == Vector2.INF:
 				noodle = Vector2(-60, 10)
 				Sound.play("squeak", -6.0, 1.5)
-				say("One of them's still MOVING.", UI.AMBER)
+				say("One of them's still moving.", UI.AMBER)
 			_crawl(now_ - dish(), dt)
 			return
 		_done()
@@ -443,7 +443,7 @@ class Dishes extends Hands:
 		rub(was, sponge.move_toward(was, maxf(0.0, was.distance_to(sponge) - 40.0)), 0.016)
 
 	func _draw() -> void:
-		frame("THE DISHES", "%s scrubs. Get ALL of it." % Controls.key("move"))
+		frame("THE DISHES", "%s scrubs. Get all of it." % Controls.key("move"))
 		var r := pic()
 		Looker.room(self, r, "kitchen")
 		draw_rect(Rect2(r.position + Vector2(120, 108), Vector2(620, 262)), Color("8a96a0")) # the sink
@@ -535,8 +535,8 @@ class Dishes extends Hands:
 
 class Bag extends Hands:
 	## One golden one, somewhere at the bottom. He can't see it, but he's got fingers. What it feels like, and what it was.
-	const IN := [["CRUMBLY. LONG. LUKEWARM.", "It's a tender. It's only a TENDER. I've never been sad about a tender before.", "tender"], ["COLD. HEAVY. ...ROUND.", "A quarter! I'm up a QUARTER. No. FOCUS.", "coin"], ["SMALL. ROUND. SMUG.", "That's a NUGGET. Who let a NUGGET in?", "nugget"],
-		["LONG. SOFT. WARM. IT MOVED.", "That's my own THUMB.", "thumb"], ["FLAT. LONG. PAPERY.", "\"BUY NINE, GET ONE FREE.\" I HAVE bought nine.", "coupon"], ["COLD. LONG. ...NO WEIGHT.", "A free straw. In a bag of CHICKEN.", "straw"], ["HEAVY. HARD. WHEELS?", "A toy truck. It's shaped like a tender. I'm KEEPING that.", "truck"]]
+	const IN := [["CRUMBLY. LONG. LUKEWARM.", "It's a tender. It's only a TENDER. I've never been sad about a tender before.", "tender"], ["COLD. HEAVY. ...ROUND.", "A quarter! I'm up a quarter. No. focus.", "coin"], ["SMALL. ROUND. SMUG.", "That's a NUGGET. Who let a nugget in?", "nugget"],
+		["LONG. SOFT. WARM. IT MOVED.", "That's my own thumb.", "thumb"], ["FLAT. LONG. PAPERY.", "\"BUY NINE, GET ONE FREE.\" I have bought nine.", "coupon"], ["COLD. LONG. ...NO WEIGHT.", "A free straw. In a bag of chicken.", "straw"], ["HEAVY. HARD. WHEELS?", "A toy truck. It's shaped like a tender. I'm keeping that.", "truck"]]
 	const GOLD := ["COLD. HEAVY. LONG. HUMMING.", "", "gold"]
 	var hand := Vector2(420, 130)
 	var things: Array = [] # [where, what it is, felt it already]
@@ -553,7 +553,7 @@ class Bag extends Hands:
 		l.shuffle()
 		var gold := range(8).filter(func(i: int) -> bool: return i not in [1, 2]).pick_random() as int # not right under his hand
 		for i in 8: things.append([at[i], GOLD if i == gold else l.pop_back(), false])
-		say("Gold would be COLD. And HEAVY. And LONG. I've given this some thought.")
+		say("Gold would be cold. And heavy. And long. I've given this some thought.")
 
 	func step(dt: float) -> void:
 		said_t += dt
@@ -563,7 +563,7 @@ class Bag extends Hands:
 			rest -= dt
 			if rest <= 0.0:
 				out = {}
-				say("Cold. Heavy. LONG.")
+				say("Cold. Heavy. long.")
 			return
 		hand = (hand + Controls.stick() * 380.0 * dt).clamp(Vector2(110, 150), Vector2(730, 340))
 		_feel()
@@ -585,7 +585,7 @@ class Bag extends Hands:
 		if ended or rest > 0.0 or not used(e): return
 		if on < 0:
 			Sound.play("rustle", -4.0)
-			say("A handful of crumbs. I ate them. I'm not made of STONE.")
+			say("A handful of crumbs. I ate them. I'm not made of stone.")
 			return
 		var q: Array = things[on][1]
 		out = {"what": q[2], "t": 0.0, "from": hand}
@@ -671,10 +671,10 @@ class Bag extends Hands:
 
 class Brush extends Hands:
 	## Brush while he's enjoying it, and stop the moment he isn't. The belly's worth three times as much, and it's a trap.
-	const LEFT := ["He's allowing it.", "That's the spot. He's gone SOFT.", "He's purring. I can feel it in my TEETH.", "There's more cat under this cat."]
-	const LOOKS := ["He's LOOKED at me.", "The tail. The TAIL.", "Nobody moves. Nobody BREATHES."]
-	const SWAT := ["He SAW that.", "I've been SERVED.", "That's going in my file.", "He didn't even look. He just KNEW."]
-	const OVER := "The BELLY. It's a trap. It's always a trap."
+	const LEFT := ["He's allowing it.", "That's the spot. He's gone soft.", "He's purring. I can feel it in my teeth.", "There's more cat under this cat."]
+	const LOOKS := ["He's looked at me.", "The tail. The TAIL.", "Nobody moves. Nobody breathes."]
+	const SWAT := ["He SAW that.", "I've been SERVED.", "That's going in my file.", "He didn't even look. He just knew."]
+	const OVER := "The belly. It's a trap. It's always a trap."
 	const SPEED := 540.0
 	var at := Vector2(420, 60)
 	var hair := 0.0 # 1 is a whole second cat
@@ -760,7 +760,7 @@ class Brush extends Hands:
 			hair = 1.0
 			Sound.play("win")
 			poof(area.position + Vector2(744, 300), "", Color("e8a860"), 26, "dot")
-			say("...It BLINKED. Tell me it didn't just BLINK.", UI.GREEN)
+			say("...It BLINKED. Tell me it didn't just blink.", UI.GREEN)
 			end(maxf(0.66, 1.0 - caught * 0.1), 2.0)
 
 	func _gui_input(e: InputEvent) -> void:

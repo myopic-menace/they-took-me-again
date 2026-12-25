@@ -147,7 +147,7 @@ class Pool extends Mini:
 				said = "The eight went down. It takes the table WITH it." if lost else "The white one went in. It does that." if scratched else "Out of shots. %d still up." % to_go()
 				Sound.play("bad", -6.0)
 				wait = 2.4
-			elif scratched: said = "The white one went in. Chalky puts it back. He doesn't say ANYTHING."
+			elif scratched: said = "The white one went in. Chalky puts it back. He doesn't say anything."
 			return
 		var s := Controls.stick()
 		_spin = move_toward(_spin, s.x, dt * (0.9 if absf(s.x) > 0.1 else 9.0)) if signf(_spin) == signf(s.x) or s.x == 0.0 or _spin == 0.0 else 0.0
@@ -242,14 +242,14 @@ class Hush extends Mini:
 	const BAG := 11.0 # seconds of chewing in a bag
 	## bits: [how long, whether it's loud, what can be heard]
 	const FILMS := [
-		{"name": "Two Trains, One Whistle", "says": "One leaves at noon. So does the other one. It's a PROBLEM.", "bits": [[4.0, true, "[CHUFFING]"], [2.6, false, "[a very meaningful look]"], [4.4, true, "[CHUFFING, FASTER]"], [2.0, false, "[she folds a letter]"], [2.6, true, "[WHISTLE]"], [3.4, false, "[\"...Harold?\"]"], [6.0, true, "[BOTH TRAINS AT ONCE]"], [2.8, false, "[smoke, clearing]"], [3.6, true, "[THE OTHER WHISTLE]"]],
+		{"name": "Two Trains, One Whistle", "says": "One leaves at noon. So does the other one. It's a problem.", "bits": [[4.0, true, "[CHUFFING]"], [2.6, false, "[a very meaningful look]"], [4.4, true, "[CHUFFING, FASTER]"], [2.0, false, "[she folds a letter]"], [2.6, true, "[WHISTLE]"], [3.4, false, "[\"...Harold?\"]"], [6.0, true, "[BOTH TRAINS AT ONCE]"], [2.8, false, "[smoke, clearing]"], [3.6, true, "[THE OTHER WHISTLE]"]],
 			"end": [["Norb", "They were on different TRACKS. The entire time. Nobody'd thought to look down."], ["Norb", "They wave at each other. That's all. They just wave."], ["Norb", "I've had relationships like that. With trains."]]},
-		{"name": "Revenge Of The Meatloaf", "says": "They didn't finish it. Now it's going to finish THEM.", "bits": [[2.4, false, "[a spoon is put down]"], [3.6, true, "[BUBBLING]"], [2.2, false, "[the oven door is... open]"], [5.4, true, "[SCREAMING. SOME MOOING]"], [3.0, false, "[\"Is it still hot?\"]"], [2.2, true, "[SPLAT]"], [1.8, false, "[nobody move]"], [6.4, true, "[SPLAT SPLAT SPLAT]"], [2.6, false, "[a small burp]"]],
+		{"name": "Revenge Of The Meatloaf", "says": "They didn't finish it. Now it's going to finish them.", "bits": [[2.4, false, "[a spoon is put down]"], [3.6, true, "[BUBBLING]"], [2.2, false, "[the oven door is... open]"], [5.4, true, "[SCREAMING. SOME MOOING]"], [3.0, false, "[\"Is it still hot?\"]"], [2.2, true, "[SPLAT]"], [1.8, false, "[nobody move]"], [6.4, true, "[SPLAT SPLAT SPLAT]"], [2.6, false, "[a small burp]"]],
 			"end": [["Norb", "It was peas. It was PEAS in there. That's why they never finished it."], ["Norb", "The meatloaf's crying. It just wanted to be somebody's favorite."], ["Norb", "...There were some people in Row C crying, too. QUIETLY. I checked."]]},
 		{"name": "The Slowest Gun", "says": "He's never lost a duel. He's never got to the END of one.", "bits": [[3.0, true, "[WIND]"], [3.8, false, "[squinting]"], [2.4, true, "[A SHUTTER, BANGING]"], [3.2, false, "[more squinting]"], [4.6, true, "[STAMPEDE]"], [2.0, false, "[the cows have gone]"], [4.4, true, "[STAMPEDE, COMING BACK]"], [4.2, false, "[his fingers twitch]"], [3.6, true, "[BANG. BANG. SORRY. BANG]"]],
-			"end": [["Norb", "They both missed. They were both so SLOW. The town had moved."], ["Norb", "They're sharing a sandwich now. In the middle of the road."], ["Norb", "\"You're quick,\" he says. He ISN'T. That's what makes it kind."]]},
-		{"name": "Whisper Island", "says": "Nobody on the island can speak above a whisper. There's a VOLCANO.", "bits": [[3.4, false, "[whispering]"], [2.2, true, "[A PARROT]"], [2.4, false, "[everybody looks at the parrot]"], [3.0, true, "[WAVES]"], [3.0, false, "[whispering, about the parrot]"], [5.0, true, "[THE VOLCANO]"], [1.8, false, "[\"shh\"]"], [5.2, true, "[THE VOLCANO, ANYWAY]"], [3.2, false, "[one coconut]"]],
-			"end": [["Norb", "The volcano says it's sorry. It says it in a WHISPER."], ["Norb", "And the parrot says, \"That's all right.\" It's the only one who's ever spoken UP for anybody."], ["Norb", "That's the best acting I've ever seen from a parrot. And I've seen them ALL."]]}]
+			"end": [["Norb", "They both missed. They were both so SLOW. The town had moved."], ["Norb", "They're sharing a sandwich now. In the middle of the road."], ["Norb", "\"You're quick,\" he says. He isn't. That's what makes it kind."]]},
+		{"name": "Whisper Island", "says": "Nobody on the island can speak above a whisper. There's a volcano.", "bits": [[3.4, false, "[whispering]"], [2.2, true, "[A PARROT]"], [2.4, false, "[everybody looks at the parrot]"], [3.0, true, "[WAVES]"], [3.0, false, "[whispering, about the parrot]"], [5.0, true, "[THE VOLCANO]"], [1.8, false, "[\"shh\"]"], [5.2, true, "[THE VOLCANO, ANYWAY]"], [3.2, false, "[one coconut]"]],
+			"end": [["Norb", "The volcano says it's sorry. It says it in a WHISPER."], ["Norb", "And the parrot says, \"That's all right.\" It's the only one who's ever spoken UP for anybody."], ["Norb", "That's the best acting I've ever seen from a parrot. And I've seen them all."]]}]
 	var film := {}
 	var at_ := 0 # which bit
 	var into := 0.0 # and how far into it

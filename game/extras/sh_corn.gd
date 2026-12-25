@@ -4,15 +4,15 @@ extends RefCounted
 ## writes something on the back, there's an answer the next time.
 ## In the shops' box: corn_n notes answered, corn_a what he wrote last, corn_next, corn_ate.
 
-const MEDALS := {"sh_corn": ["Honest Corn", "We've never met. It's the best conversation I've had all YEAR.", "Answer every note at the farm stand."]}
-const FACTS := ["There's one bit of silk for every bit of corn. EVERY one. It's all WIRED. I've been eating a switchboard.", "An honor box works because you think somebody's watching. Nobody IS. I looked for an hour."]
-const NEWS := {"sh_corn": {"when": ["card", 16], "in": "pudding", "thing": "corn_box", "say": ["Somebody's selling corn", "The far west end of Skillet Road. No people. Just corn, and a NOTE."], "c": "f0d860"}}
+const MEDALS := {"sh_corn": ["Honest Corn", "We've never met. It's the best conversation I've had all year.", "Answer every note at the farm stand."]}
+const FACTS := ["There's one bit of silk for every bit of corn. EVERY one. It's all wired. I've been eating a switchboard.", "An honor box works because you think somebody's watching. Nobody is. I looked for an hour."]
+const NEWS := {"sh_corn": {"when": ["card", 16], "in": "pudding", "thing": "corn_box", "say": ["Somebody's selling corn", "The far west end of Skillet Road. No people. Just corn, and a note."], "c": "f0d860"}}
 ## [the note, the two things he can write, what comes back]
-const NOTES := [["CORN, $1. PUT IT IN THE BOX. WE TRUST YOU.", ["Who's WE?", "You shouldn't trust ANYBODY."], ["IT'S JUST ME. \"WE\" SOUNDED LIKE MORE CORN.", "TOO LATE. I'VE STARTED."]],
-	["SOMEBODY PAID WITH A BUTTON. I LEFT THEM CHANGE.", ["What's the change from a BUTTON?", "It wasn't ME."], ["A SMALLER BUTTON.", "I KNOW. YOURS ARE ALL ON."]],
-	["THE SCARECROW QUIT. I'M NOT UPSET. I'D JUST LIKE TO KNOW HOW.", ["Which way did he GO?", "Did he leave a NOTE?"], ["THE POST IS STILL HERE. SO, UP.", "YES, BUT IT WAS STRAW."]],
-	["DO YOU LIKE THE CORN? NOBODY EVER SAYS.", ["It's very HONEST.", "It's the best corn in TOWN."], ["I'LL TELL IT.", "IT'S THE ONLY CORN IN TOWN. THANK YOU, THOUGH."]],
-	["I'VE NEVER SEEN YOU. I SEE A HAT GO BY, OVER THE CORN.", ["What does the hat look LIKE?", "I've never seen you EITHER."], ["LIKE IT'S THINKING.", "LET'S KEEP IT LIKE THIS. IT'S GOING WELL."]],
+const NOTES := [["CORN, $1. PUT IT IN THE BOX. WE TRUST YOU.", ["Who's WE?", "You shouldn't trust anybody."], ["IT'S JUST ME. \"WE\" SOUNDED LIKE MORE CORN.", "TOO LATE. I'VE STARTED."]],
+	["SOMEBODY PAID WITH A BUTTON. I LEFT THEM CHANGE.", ["What's the change from a button?", "It wasn't me."], ["A SMALLER BUTTON.", "I KNOW. YOURS ARE ALL ON."]],
+	["THE SCARECROW QUIT. I'M NOT UPSET. I'D JUST LIKE TO KNOW HOW.", ["Which way did he go?", "Did he leave a note?"], ["THE POST IS STILL HERE. SO, UP.", "YES, BUT IT WAS STRAW."]],
+	["DO YOU LIKE THE CORN? NOBODY EVER SAYS.", ["It's very honest.", "It's the best corn in town."], ["I'LL TELL IT.", "IT'S THE ONLY CORN IN TOWN. THANK YOU, THOUGH."]],
+	["I'VE NEVER SEEN YOU. I SEE A HAT GO BY, OVER THE CORN.", ["What does the hat look like?", "I've never seen you either."], ["LIKE IT'S THINKING.", "LET'S KEEP IT LIKE THIS. IT'S GOING WELL."]],
 	["THERE'S A DOLLAR TOO MANY IN THE BOX. WAS THAT YOU?", ["Yes.", "No. (It was.)"], ["THOUGHT SO. THERE'S A SPARE EAR UNDER THE TABLE. IT'S GOT A HAT ON.", "THAT'S WHAT YOU'D SAY IF IT WAS. THERE'S A SPARE EAR UNDER THE TABLE. IT'S GOT A HAT ON."]]]
 const LAST := "YOU KNOW THE ONE WHO WAVES, FROM THE TRACTOR? THAT'S ME. YOU CAN WAVE BACK."
 
@@ -42,26 +42,26 @@ static func use(s: Story, id: String) -> bool:
 	var g := s.g
 	if G.hero != "Norb": return false
 	if id == "corn_stand":
-		if await Shops.pick(g, ["Norb", "One ear, one dollar. Nobody's looking. That's what makes it so SERIOUS. (He's got $%d.)" % Purse.cash()], ["Put a dollar in the box"], "(Leave the corn)") < 0: return true
+		if await Shops.pick(g, ["Norb", "One ear, one dollar. Nobody's looking. That's what makes it so serious. (He's got $%d.)" % Purse.cash()], ["Put a dollar in the box"], "(Leave the corn)") < 0: return true
 		if not Purse.spend(1):
-			g.bark("I don't have a dollar. I told the box. I felt it should KNOW.")
+			g.bark("I don't have a dollar. I told the box. I felt it should know.")
 			return true
 		G.nerve = 1.0
 		Sound.play("item", -6.0)
-		g.bark(Fresh.of(["I ate it standing up, looking at where it came from. That's called being INFORMED.", "It's sweet. It's still warm from the SUN. I put the husk in the husk bucket. There's a BUCKET.", "Left to right, like a typewriter. My mother does it around and around. We don't discuss it at dinner."]))
+		g.bark(Fresh.of(["I ate it standing up, looking at where it came from. I said thank you to the field.", "It's sweet. It's still warm from the sun. I put the husk in the husk bucket. There's a bucket.", "Left to right, like a typewriter. My mother does it around and around. We sit at opposite ends."]))
 		Shops.add("corn_ate")
 		G.save()
 		return true
 	if id != "corn_box": return false
 	var n := Shops.num("corn_n")
 	if n > NOTES.size():
-		g.bark(Fresh.of(["\"CORN, $1.\" And there's a little drawing of a hat.", "I heard a tractor. I WAVED. It went BEEP."]))
+		g.bark(Fresh.of(["\"CORN, $1.\" And there's a little drawing of a hat.", "I heard a tractor. I waved. It went beep."]))
 		return true
 	if not Shops.rested("corn_next", 150.0):
-		g.bark(Fresh.of(["No answer yet. It's got to get all the way to the TRACTOR.", "My note's still there. I read it again. It's good."]))
+		g.bark(Fresh.of(["No answer yet. It's got to get all the way to the tractor.", "My note's still there. I read it again. It's good."]))
 		return true
 	if n: await g.talk([["A note", "\"%s\"" % NOTES[n - 1][2][Shops.num("corn_a")]]])
-	if n == NOTES.size(): await g.talk([["A note", "\"%s\"" % LAST], ["Norb", "I thought that was a SIGNAL."], ["Norb", "...It was. It was \"hello\"."]])
+	if n == NOTES.size(): await g.talk([["A note", "\"%s\"" % LAST], ["Norb", "I thought that was a signal."], ["Norb", "...It was. It was \"hello\"."]])
 	else:
 		var i := await Shops.pick(g, ["A note", "\"%s\"" % NOTES[n][0]], NOTES[n][1], "(Put it back)")
 		if i < 0:

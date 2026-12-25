@@ -13,62 +13,62 @@ const PINK := Color("e87aa8")
 ## towards them, what's said, their words, the sentence (a number's a gap) and what goes in it, and what he makes of it.
 const FILES := [
 	{"id": "bell", "ask": "WHO RINGS OUR BELL AND RUNS AWAY?", "note": "EVERY SUNDAY. THERE'S A PIE. MOM SAYS THE PIE IS \"A MYSTERY\". I'M ON IT.",
-		"a": ["pudding", 7.9, 35.4, 0, "A pie tin", "It's a pie tin, with a geranium in it. On the bottom, it says \"RETURN TO H.\" Nobody HAS.", ["PIE", "GERANIUM"]],
-		"b": ["pudding", 22.9, 36.6, 0, "A path in the grass", "There's a path worn in this grass, from her gate to our step and back. The way back's DEEPER. Somebody was running.", ["IN A HURRY", "GRASS"]],
+		"a": ["pudding", 7.9, 35.4, 0, "A pie tin", "It's a pie tin, with a geranium in it. On the bottom, it says \"RETURN TO H.\" Nobody has.", ["PIE", "GERANIUM"]],
+		"b": ["pudding", 22.9, 36.6, 0, "A path in the grass", "There's a path worn in this grass, from her gate to our step and back. The way back's deeper. Somebody was running.", ["IN A HURRY", "GRASS"]],
 		"who": "Mrs. Hendershot", "where": "Somebody next door had a lot of pie.",
-		"talk": [["Norb", "Mrs. Hendershot. Sixty years ago. Sundays. Our BELL."], ["Mrs. Hendershot", "..."], ["Mrs. Hendershot", "I'd just moved in. I was twenty two. I didn't know a soul."], ["Mrs. Hendershot", "I only knew how to bake for eleven. There'd always been eleven of us. And then there was me."],
-			["Norb", "So you rang the bell, and you RAN?"], ["Mrs. Hendershot", "I was going to stay. Every week, I was going to stay. I got as far as the bell."]], "c": ["MRS. HENDERSHOT", "SHY", "ELEVEN"],
+		"talk": [["Norb", "Mrs. Hendershot. Sixty years ago. Sundays. Our bell."], ["Mrs. Hendershot", "..."], ["Mrs. Hendershot", "I'd just moved in. I was twenty two. I didn't know a soul."], ["Mrs. Hendershot", "I only knew how to bake for eleven. There'd always been eleven of us. And then there was me."],
+			["Norb", "So you rang the bell, and you ran?"], ["Mrs. Hendershot", "I was going to stay. Every week, I was going to stay. I got as far as the bell."]], "c": ["MRS. HENDERSHOT", "SHY", "ELEVEN"],
 		"line": [0, " rang it, and ran. She'd made too much ", 1, ", and she was too ", 2, " to stay."], "fill": ["MRS. HENDERSHOT", "PIE", "SHY"],
 		"end": [["Norb", "She watches our house through binoculars. I always thought that was SPYING."], ["Norb", "She's still working up to it."]]},
 	{"id": "nose", "ask": "WHO ATE THE SNOWMAN'S NOSE?", "note": "HE WAS FINE AT BEDTIME. THERE WERE FOOTPRINTS. SOME OF THEM WERE ROUND.",
-		"a": ["pudding", 94.4, 35.6, 0, "An old photo, in a frame", "\"THE BIG SNOW.\" There's a snowman, with no nose. He's still smiling. There's small boots, going off up the road. And next to them there's HOOVES.", ["BOOTS", "SNOW"]],
+		"a": ["pudding", 94.4, 35.6, 0, "An old photo, in a frame", "\"THE BIG SNOW.\" There's a snowman, with no nose. He's still smiling. There's small boots, going off up the road. And next to them there's hooves.", ["BOOTS", "SNOW"]],
 		"b": ["farm", 16.6, 14.6, 0, "A brass plate", "\"BUTTERCUP. BORN THE SECOND OF JANUARY. LIKED A CARROT.\" Somebody still POLISHES this.", ["BUTTERCUP", "CARROT", "BIRTHDAY"]],
 		"who": "Gus", "where": "Somebody walked a cow into town.",
-		"talk": [["Norb", "Gus. The Big Snow. There was a SNOWMAN."], ["Gus", "Yep."], ["Norb", "He had a NOSE."], ["Gus", "I was six. Walked her into town, so she could see it all white."], ["Gus", "It was her birthday. I hadn't gotten her anything."], ["Norb", "So you TOOK it."], ["Gus", "I asked him first. He didn't say no."]], "c": ["GUS", "SIX"],
+		"talk": [["Norb", "Gus. The Big Snow. There was a snowman."], ["Gus", "Yep."], ["Norb", "He had a nose."], ["Gus", "I was six. Walked her into town, so she could see it all white."], ["Gus", "It was her birthday. I hadn't gotten her anything."], ["Norb", "So you TOOK it."], ["Gus", "I asked him first. He didn't say no."]], "c": ["GUS", "SIX"],
 		"line": [0, " took the ", 1, " for ", 2, ", because it was her ", 3, ". He asked first."], "fill": ["GUS", "CARROT", "BUTTERCUP", "BIRTHDAY"],
 		"end": [["Norb", "He asked the SNOWMAN. That's the most polite crime in the history of the county."]]},
 	{"id": "frog", "ask": "WHO'S GOT THE FROG BOOK?", "note": "IT'S BEEN OUT ALL SUMMER. THE LIBRARY LADY WON'T TELL. SHE SAYS IT'S \"A BOY\".",
 		"a": ["pudding", 64.6, 31.8, 0, "\"Frogs: A Closer Look\"", "The slip's still in the back. The same two letters, eleven times, all down it. And at the bottom, in crayon: \"AT LAST. B.\"", ["ELEVEN TIMES", "IN CRAYON"]],
-		"b": ["pudding", 81.9, 28.6, 0, "A china frog", "It's on the Sheriff's shelf, behind the coffee. It's got a tiny badge on, and it's facing the WALL.", ["THE WALL", "A BADGE"]],
+		"b": ["pudding", 81.9, 28.6, 0, "A china frog", "It's on the Sheriff's shelf, behind the coffee. It's got a tiny badge on, and it's facing the wall.", ["THE WALL", "A BADGE"]],
 		"who": "Sheriff Buckley", "where": "D.B. It's somebody with a badge.",
-		"talk": [["Norb", "Sheriff. What's your position on FROGS?"], ["Sheriff Buckley", "..."], ["Sheriff Buckley", "Who's been talking?"], ["Norb", "A LIBRARY SLIP."], ["Sheriff Buckley", "There was one in my boot, when I was seven. I put my foot in, and it said something."], ["Sheriff Buckley", "I figured if I read up on them, I'd stop being scared."], ["Norb", "Did it work?"], ["Sheriff Buckley", "I know a great deal about frogs, Norbert."]], "c": ["DALE BUCKLEY", "SCARED", "HIS BOOT"],
+		"talk": [["Norb", "Sheriff. What's your position on frogs?"], ["Sheriff Buckley", "..."], ["Sheriff Buckley", "Who's been talking?"], ["Norb", "A LIBRARY SLIP."], ["Sheriff Buckley", "There was one in my boot, when I was seven. I put my foot in, and it said something."], ["Sheriff Buckley", "I figured if I read up on them, I'd stop being scared."], ["Norb", "Did it work?"], ["Sheriff Buckley", "I know a great deal about frogs, Norbert."]], "c": ["DALE BUCKLEY", "SCARED", "HIS BOOT"],
 		"line": [0, " had it out ", 1, ". There'd been one in ", 2, ", and he was ", 3, "."], "fill": ["DALE BUCKLEY", "ELEVEN TIMES", "HIS BOOT", "SCARED"],
 		"end": [["Norb", "\"THINGS I AM NOT SCARED OF. NUMBER TWO. FROGS.\" She read it ONCE."]]},
 	{"id": "sign", "ask": "WHO TOOK THE \"O\" OFF THE DINER?", "note": "IT SAID \"THE GREASY C MET\" FOR A WEEK. THEN IT CAME BACK. UPSIDE DOWN. (I THINK.)",
 		"a": ["pudding", 17.4, 64.3, 0, "The old \"O\"", "They kept it, when they got the new sign. There's two worn patches on it, right where you'd put your hands. Like a STEERING WHEEL. Or a very big doughnut.", ["STEERING WHEEL", "DOUGHNUT"]],
-		"b": ["pudding", 16.3, 58.0, 0, "A very old menu", "There's a road drawn on the back, in pencil. \"HERE. TREE. OTHER TREE. NEBRASKA.\" It's a better map than MINE.", ["NEBRASKA", "OTHER TREE"]],
+		"b": ["pudding", 16.3, 58.0, 0, "A very old menu", "There's a road drawn on the back, in pencil. \"HERE. TREE. OTHER TREE. NEBRASKA.\" It's a better map than mine.", ["NEBRASKA", "OTHER TREE"]],
 		"who": "Wanda", "where": "Somebody at the diner went on a drive.",
-		"talk": [["Norb", "Wanda. Have you ever been to NEBRASKA?"], ["Wanda", "Once, hon. I was five. It took all week."], ["Wanda", "My daddy ran this place. He got a new refrigerator, and it came in a BOX."], ["Norb", "And you DROVE it."], ["Wanda", "Right out back. He'd bring my lunch to the window. He'd say, \"How's Nebraska?\" I'd say, \"Flat.\""]], "c": ["WANDA", "BOX", "REFRIGERATOR"],
+		"talk": [["Norb", "Wanda. Have you ever been to Nebraska?"], ["Wanda", "Once, hon. I was five. It took all week."], ["Wanda", "My daddy ran this place. He got a new refrigerator, and it came in a box."], ["Norb", "And you DROVE it."], ["Wanda", "Right out back. He'd bring my lunch to the window. He'd say, \"How's Nebraska?\" I'd say, \"Flat.\""]], "c": ["WANDA", "BOX", "REFRIGERATOR"],
 		"line": [0, " needed a ", 1, ". She was driving a ", 2, " to ", 3, "."], "fill": ["WANDA", "STEERING WHEEL", "BOX", "NEBRASKA"],
 		"end": [["Norb", "She went to Nebraska and back, and never left the PARKING LOT. That's how you do it."]]},
 	{"id": "tub", "ask": "WHO'S IN THE BATHTUB?", "note": "IT'S DOWN THE PLUG HOLE. IT KNOWS ONE SONG. IT KNOWS IT WRONG.",
-		"a": ["pudding", 22.6, 38.6, 0, "A drain", "If you get right down on the ground, you can hear our bathtub. I can hear a DUCK.", ["DRAIN", "DUCK"]],
+		"a": ["pudding", 22.6, 38.6, 0, "A drain", "If you get right down on the ground, you can hear our bathtub. I can hear a duck.", ["DRAIN", "DUCK"]],
 		"b": ["hill", 36.0, 14.2, 0, "A small black case", "It's the shape of a squeezebox. A very SMALL squeezebox. There's a label on it, in a grown up's writing. \"LOUIS. OUTSIDE.\"", ["SQUEEZEBOX", "OUTSIDE"]],
 		"who": "Lonesome Lou", "where": "Somebody on the hill still plays it.",
-		"talk": [["Norb", "Lou. Did you ever play down a DRAIN?"], ["Lonesome Lou", "..."], ["Lonesome Lou", "I was six. I wasn't allowed to do it in the house. So I walked till I found a hole nobody minded."], ["Lonesome Lou", "I only knew the one song. I'd get to the end, and I'd wait. And one night, way down there, somebody clapped."], ["Lonesome Lou", "I've been on the radio ever since, buddy. I'm still waiting on the second one."]], "c": ["LOU", "CLAPPED", "WAITED"],
+		"talk": [["Norb", "Lou. Did you ever play down a drain?"], ["Lonesome Lou", "..."], ["Lonesome Lou", "I was six. I wasn't allowed to do it in the house. So I walked till I found a hole nobody minded."], ["Lonesome Lou", "I only knew the one song. I'd get to the end, and I'd wait. And one night, way down there, somebody clapped."], ["Lonesome Lou", "I've been on the radio ever since, buddy. I'm still waiting on the second one."]], "c": ["LOU", "CLAPPED", "WAITED"],
 		"line": [0, " had to play his ", 1, " ", 2, ". He played it down the ", 3, ". And somebody ", 4, "."], "fill": ["LOU", "SQUEEZEBOX", "OUTSIDE", "DRAIN", "CLAPPED"],
-		"end": [["Norb", "It was HER. She was in the TUB."], ["Norb", "She's got his show on in the kitchen, all day. She claps at the end of every song. At a RADIO. I thought that was just a thing she did."]]},
+		"end": [["Norb", "It was HER. She was in the TUB."], ["Norb", "She's got his show on in the kitchen, all day. She claps at the end of every song. At a radio. I thought that was just a thing she did."]]},
 	{"id": "girl", "ask": "WHY WON'T THE NEW GIRL TALK?", "note": "SHE'S GOT A BOOK IN FRONT OF HER FACE. IT'S BEEN THE SAME BOOK SINCE MONDAY. I WAVED.",
-		"a": ["pudding", 94.1, 26.9, 0, "A scratch on a bench", "Under the arm, very small and very neat. \"E.Q. SAT HERE. M. T. W. T. F.\" All WEEK.", ["ALL WEEK", "ONCE"]],
-		"b": ["pudding", 72.0, 27.0, 0, "\"The Brave Little Horse\"", "It falls open at page twelve, all by itself. Page thirteen's never been TOUCHED.", ["PAGE TWELVE", "PAGE THIRTEEN"]],
+		"a": ["pudding", 94.1, 26.9, 0, "A scratch on a bench", "Under the arm, very small and very neat. \"E.Q. SAT HERE. M. T. W. T. F.\" All week.", ["ALL WEEK", "ONCE"]],
+		"b": ["pudding", 72.0, 27.0, 0, "\"The Brave Little Horse\"", "It falls open at page twelve, all by itself. Page thirteen's never been touched.", ["PAGE TWELVE", "PAGE THIRTEEN"]],
 		"who": "Ms. Quill", "where": "E.Q. knows her way around a book.",
-		"talk": [["Norb", "Ms. Quill. \"The Brave Little Horse.\" What's it ABOUT?"], ["Ms. Quill", "..."], ["Ms. Quill", "Would you say that again, Mr. Plunkett?"], ["Norb", "What's it about?"], ["Ms. Quill", "I was new. I'd decided that if I held it up for long enough, somebody would ask. I kept to the one page, so that I'd be ready."], ["Ms. Quill", "It's about a horse who stands at a gate. You're the first."]], "c": ["MS. QUILL", "ASK", "GALLOP"],
+		"talk": [["Norb", "Ms. Quill. \"The Brave Little Horse.\" What's it about?"], ["Ms. Quill", "..."], ["Ms. Quill", "Would you say that again, Mr. Plunkett?"], ["Norb", "What's it about?"], ["Ms. Quill", "I was new. I'd decided that if I held it up for long enough, somebody would ask. I kept to the one page, so that I'd be ready."], ["Ms. Quill", "It's about a horse who stands at a gate. You're the first."]], "c": ["MS. QUILL", "ASK", "GALLOP"],
 		"line": [0, " stayed on ", 1, " ", 2, ". She was waiting for somebody to ", 3, "."], "fill": ["MS. QUILL", "PAGE TWELVE", "ALL WEEK", "ASK"],
 		"end": [["Norb", "She's shushed me every day of my LIFE. And all I had to do was ask her about a horse."]]},
 	{"id": "golf", "ask": "WHO THROWS GOLF BALLS IN MY CLUBHOUSE?", "note": "I'VE GOT 31. I SAY SOMETHING EVERY TIME. IT'S RUDE NOT TO.",
-		"a": ["east", 19.4, 53.6, 0, "A small brass plate", "\"THE WORST ROUND EVER PLAYED HERE. THIRTY ONE BALLS, IN THE ROCKS, IN A ROW.\" Nobody's that bad by ACCIDENT.", ["BY ACCIDENT", "THIRTY TWO"]],
+		"a": ["east", 19.4, 53.6, 0, "A small brass plate", "\"THE WORST ROUND EVER PLAYED HERE. THIRTY ONE BALLS, IN THE ROCKS, IN A ROW.\" Nobody's that bad by accident.", ["BY ACCIDENT", "THIRTY TWO"]],
 		"b": ["ws_cave", 28.6, 15.0, 0, "Golf balls, with writing on", "It's pencil. \"HELLO.\" \"HELLO AGAIN.\" \"ARE YOU A GIRL OR A CAVE.\"", ["HELLO", "FORE"]],
 		"who": "Carl", "where": "Somebody at the golf course has a terrible slice.",
-		"talk": [["Norb", "Carl. Thirty one balls. In a ROW."], ["Carl", "I was seven. I hit ONE bad one. It went in the rocks, over by the falls. And the rocks said \"thank you\"."], ["Norb", "So you hit another."], ["Carl", "On purpose. I've never told anybody that. I let them put up the PLAQUE."], ["Carl", "Best friend I had, that summer. I figured it was a cave."]], "c": ["CARL", "ON PURPOSE", "THANK YOU"],
+		"talk": [["Norb", "Carl. Thirty one balls. In a row."], ["Carl", "I was seven. I hit ONE bad one. It went in the rocks, over by the falls. And the rocks said \"thank you\"."], ["Norb", "So you hit another."], ["Carl", "On purpose. I've never told anybody that. I let them put up the plaque."], ["Carl", "Best friend I had, that summer. I figured it was a cave."]], "c": ["CARL", "ON PURPOSE", "THANK YOU"],
 		"line": [0, " hit them in ", 1, ". One of them said ", 2, ". And every time, a cave said ", 3, "."], "fill": ["CARL", "ON PURPOSE", "HELLO", "THANK YOU"],
 		"end": [["Norb", "And now he runs a golf course, by a hole that never gives the ball back. He's still waiting for it to say something."]]},
 	{"id": "pop", "ask": "WHO LEAVES THE POPSICLE?", "note": "RIGHT OUTSIDE. IT'S NEVER EVEN MELTED. BUT NOBODY KNOWS I'M IN HERE!!!",
-		"a": ["ws_cave", 13.2, 5.3, 0, "Popsicle sticks", "She's written on every single one. FRIDAY. FRIDAY. FRIDAY. She never ate one without FILING it.", ["FRIDAY", "SUNDAY"]],
-		"b": ["east", 82.8, 20.6, 0, "A flat rock", "You can see the way in from here, and the way in can't see YOU. The rock's worn smooth. It's been sat on. For YEARS.", ["A FLAT ROCK", "THE FALLS"]],
+		"a": ["ws_cave", 13.2, 5.3, 0, "Popsicle sticks", "She's written on every single one. FRIDAY. FRIDAY. FRIDAY. She never ate one without filing it.", ["FRIDAY", "SUNDAY"]],
+		"b": ["east", 82.8, 20.6, 0, "A flat rock", "You can see the way in from here, and the way in can't see you. The rock's worn smooth. It's been sat on. For years.", ["A FLAT ROCK", "THE FALLS"]],
 		"who": "Mom", "where": "There's only one person left to ask. She's in the kitchen.",
 		"talk": [["Norb", "Mom? Did GRANDMA know about the clubhouse?"], ["Mom", "What clubhouse, honey?"], ["Norb", "MOM."], ["Mom", "...Oh. You've got my box."], ["Mom", "No. Nobody knew. That was the whole point of it."], ["Norb", "Where was she on Fridays?"], ["Mom", "Shopping. She always came home with her shoes wet. I used to say, \"Mom, where do you SHOP?\""], ["Mom", "..."], ["Mom", "Norbert. Where did she shop?"]], "c": ["GRANDMA", "WET SHOES", "SHOPPING"],
 		"line": [0, " did. She sat on ", 1, " every ", 2, ". She came home with ", 3, ". She never said."], "fill": ["GRANDMA", "A FLAT ROCK", "FRIDAY", "WET SHOES"],
-		"end": [["Mom", "She knew. The whole time."], ["Norb", "She must've thought you'd be embarrassed."], ["Mom", "I thought I was so CLEVER."], ["Mom", "..."], ["Mom", "Honey, you know the stairs? There's one that creaks."], ["Norb", "The fourth one. It's my ALARM."], ["Mom", "I sit on the fifth."], ["Norb", "..."], ["Norb", "How OFTEN?"], ["Mom", "Just Fridays."],
+		"end": [["Mom", "She knew. The whole time."], ["Norb", "She must've thought you'd be embarrassed."], ["Mom", "I thought I was so clever."], ["Mom", "..."], ["Mom", "Honey, you know the stairs? There's one that creaks."], ["Norb", "The fourth one. It's my alarm."], ["Mom", "I sit on the fifth."], ["Norb", "..."], ["Norb", "How often?"], ["Mom", "Just Fridays."],
 			["Norb", "There's always a sandwich on a Friday."], ["Mom", "Is there?"]]}]
 ## Who's come to see the clubhouse, once it's all closed.
 const GUESTS := [
@@ -76,8 +76,8 @@ const GUESTS := [
 	["Gus", [["Gus", "Brought a cow."], ["Mom", "Where is she?"], ["Gus", "Didn't fit. She's got her head in the front. She can hear us."], [null, "moo"]]],
 	["Sheriff Buckley", [["Mom", "Dale, don't move. There's one on your hat."], ["Sheriff Buckley", "There is not."], ["Mom", "No. There isn't."], [null, "ribbit"], ["Sheriff Buckley", "...You haven't changed one bit, Barb."]]],
 	["Wanda", [["Wanda", "This is a nice box you've got, hon."], ["Mom", "How's Nebraska?"], ["Wanda", "Flat."]]],
-	["Lonesome Lou", [["Lonesome Lou", "I only know the one song. I know it wrong."], ["Mom", "That's how it GOES."], [null, "honk"], [null, "honk"], ["Mom", "..."], ["Norb", "She's clapping. He's got to the end, and she's CLAPPING."], ["Lonesome Lou", "That's two."]]],
-	["Ms. Quill", [["Ms. Quill", "Chapter three. The horse considers the gate."], ["Mom", "Does it open?"], ["Ms. Quill", "Barbara. There's a hand for that. One puts it up."], ["Norb", "I've put mine up. I want to know, TOO."]]],
+	["Lonesome Lou", [["Lonesome Lou", "I only know the one song. I know it wrong."], ["Mom", "That's how it goes."], [null, "honk"], [null, "honk"], ["Mom", "..."], ["Norb", "She's clapping. He's got to the end, and she's clapping."], ["Lonesome Lou", "That's two."]]],
+	["Ms. Quill", [["Ms. Quill", "Chapter three. The horse considers the gate."], ["Mom", "Does it open?"], ["Ms. Quill", "Barbara. There's a hand for that. One puts it up."], ["Norb", "I've put mine up. I want to know, too."]]],
 	["Carl", [["Carl", "Thank you."], ["Mom", "You're welcome."], ["Carl", "...I just wanted to say it back."]]]]
 const MEDALS := {"wb_closed": ["B. Was Here", "Sixty years late. She kept the box.", "Close every case in the box at the back of the clubhouse."]}
 const NEWS := {"barb": {"in": "basement", "thing": "ws_book", "after": ["barb", "open"], "say": ["Behind the falls", "There was a box, at the back of the clubhouse. I didn't open it."], "c": "e87aa8"}}
@@ -203,8 +203,8 @@ static func use(s: Story, id: String) -> bool:
 
 static func _find(s: Story) -> void:
 	var g := s.g
-	await Workshop.say(s, [["Norb", "It's a shoe box. It's right at the back. \"OPEN FILES. PROPERTY OF B. SHE HAD TO GO HOME FOR SUPPER.\""], ["Norb", "There's eight of them. She's done the question, and what she saw, and then there's a GAP. She never got to the end."],
-		["Norb", "It's Mom's. It's Mom, when she was EIGHT."], ["Norb", "..."], ["Norb", "You don't leave a case open. I don't care if it's been sixty YEARS."], ["Norb", "And there's a ball of wool. Pink. \"TIE ON EVIDENCE.\" Well. I'm not going to argue with PROCEDURE."]])
+	await Workshop.say(s, [["Norb", "It's a shoe box. It's right at the back. \"OPEN FILES. PROPERTY OF B. SHE HAD TO GO HOME FOR SUPPER.\""], ["Norb", "There's eight of them. She's done the question, and what she saw, and then there's a gap. She never got to the end."],
+		["Norb", "It's Mom's. It's Mom, when she was eight."], ["Norb", "..."], ["Norb", "You don't leave a case open. I don't care if it's been sixty years."], ["Norb", "And there's a ball of wool. Pink. \"TIE ON EVIDENCE.\" Well. I'm not going to argue with procedure."]])
 	put("box")
 	g.place.remove("wb_box")
 	Sound.play("item")
@@ -216,7 +216,7 @@ static func _box(s: Story) -> void:
 	var g := s.g
 	var l := active()
 	if l.is_empty():
-		g.bark(Fresh.of(["Eight cases. All closed. It's the only box in this basement with NOTHING in it to worry about.", "I put my name under hers. \"AND N.\" She'd left ROOM."]))
+		g.bark(Fresh.of(["Eight cases. All closed. It's the only box in this basement with NOTHING in it to worry about.", "I put my name under hers. \"AND N.\" She'd left room."]))
 		return
 	var names: Array = l.map(func(q: Dictionary) -> String: return q.ask)
 	var i := await Workshop.choose(s, names + ["Put the lid back on."])
@@ -313,10 +313,10 @@ class Blank extends Workshop.Paper:
 			return
 		Sound.play("bonk", -8.0)
 		if "" in gaps:
-			says = "There's a gap in it. She'd never have let that go." if have.size() > 6 else "I don't have all the words yet. I'll look for more WOOL."
+			says = "There's a gap in it. She'd never have let that go." if have.size() > 6 else "I don't have all the words yet. I'll look for more wool."
 			return
 		WsBarb.put("tries_" + q.id, WsBarb.at("tries_" + q.id) + 1)
-		says = "One of these is wrong. Just ONE." if bad == 1 else "That's not it. There's more than one thing wrong."
+		says = "One of these is wrong. Just one." if bad == 1 else "That's not it. There's more than one thing wrong."
 		if Settings.easy or WsBarb.at("tries_" + q.id) >= 3:
 			_sure()
 			if not known.is_empty(): says += " I'm sure about the green."

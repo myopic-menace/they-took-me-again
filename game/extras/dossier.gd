@@ -258,7 +258,7 @@ class Page extends Mini:
 		var words := "%d %s on file" % [who.size(), "person" if who.size() == 1 else "people"]
 		text(area.position + Vector2(196, 39), words, 20, UI.DIM)
 		if who.is_empty():
-			middle(area.get_center(), "Nobody yet. I should go UPSTAIRS.", 26, UI.TEXT, Kit.hand)
+			middle(area.get_center(), "Nobody yet. I should go upstairs.", 26, UI.TEXT, Kit.hand)
 			sheet.hide()
 			return
 		for i in who.size():
@@ -325,7 +325,7 @@ class Page extends Mini:
 		for s: String in got[k]:
 			sheet.draw_circle(Vector2(24, y + 15), 4, Color("a83028"))
 			y = _para(y, s, Color("2a2420"), 38, 350) + 7
-		if got[k].is_empty(): y = _para(y, "That's all I've got. For NOW.", Color("8a8070"), 16, 372)
+		if got[k].is_empty(): y = _para(y, "That's all I've got. For now.", Color("8a8070"), 16, 372)
 		tall = y + scroll + 6
 
 	func _para(y: float, s: String, c: Color, x: float, wide: float) -> float:

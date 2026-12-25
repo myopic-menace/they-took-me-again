@@ -7,8 +7,8 @@ extends RefCounted
 ## (which of them he's talked to), t (when he last got anywhere), k and w (talks since).
 
 const SIDE := {"id": "sd_knock", "n": 2.7, "title": "And Then It Stops", "sticker": "question",
-	"lead": "\"WHOEVER IS KNOCKING AT NIGHT: PLEASE FINISH IT.\" Finish WHAT? The whole street's signed it. One of them signed it lying DOWN.",
-	"truth": "Somebody does the five, and somebody does the two. If you only ever hear the five, go and find OUT."}
+	"lead": "\"WHOEVER IS KNOCKING AT NIGHT: PLEASE FINISH IT.\" Finish WHAT? The whole street's signed it. One of them signed it lying down.",
+	"truth": "Somebody does the five, and somebody does the two. If you only ever hear the five, go and find out."}
 const BRAD := "Brad, Whispering"
 const FIVE := "Roxanne"
 const TWO := "Kip"
@@ -17,7 +17,7 @@ const LOOKS := {
 	BRAD: {"skin": "e8b898", "hair": "e0c070", "hair_style": "spike", "top": "e8e8ee", "print": "ff4a4a", "legs": "2a3444", "shoes": "f0f0f0", "sleeves": false, "tall": 1.03},
 	FIVE: {"skin": "c89878", "hair": "a83a2a", "hair_style": "curlers", "dress": "3a9a8a", "belly": 0.2, "tall": 1.04},
 	TWO: {"skin": "e8c0a0", "hair": "3a2c24", "hair_style": "messy", "beard": "stubble", "glasses": "2a2a2a", "top": "8ab0d8", "legs": "8ab0d8", "shoes": "e8e0d0", "tall": 0.93, "wide": 0.9}}
-const FACTS := ["\"Shave and a haircut\" is over a hundred years old. So somebody knocked it once, for the FIRST time, and had to explain it.", ["night", "Sound goes four times faster through a pipe than it does through the air. That's why you never hear a plumber COMING."],
+const FACTS := ["\"Shave and a haircut\" is over a hundred years old. So somebody knocked it once, for the FIRST time, and had to explain it.", ["night", "Sound goes four times faster through a pipe than it does through the air. That's why you never hear a plumber coming."],
 	"The other half of a secret knock is somebody who's been told. That's the expensive half."]
 
 const SIGN := [87.6, 92.4]
@@ -27,15 +27,15 @@ const HIS := "n3" # Noodle Street
 const BEAT := 0.4
 const SONG := [0.0, 1.0, 1.5, 2.0, 3.0, 5.0, 6.0] # five, and then two
 const SHOWN := ["TOK", "TOK, tok", "TOK, tok-a", "TOK, tok-a TOK", "TOK, tok-a TOK TOK", "tok", "tok TOK"]
-const CLOSER := ["Louder. That's louder, bro. Why are we going where it's LOUDER?", "Okay, that one had bass.", "I felt that one in my shoes.", "Getting warmer. I hate warmer.", "That was close. That was, like, neighbor close."]
+const CLOSER := ["Louder. That's louder, bro. Why are we going where it's louder?", "Okay, that one had bass.", "I felt that one in my shoes.", "Getting warmer. I hate warmer.", "That was close. That was, like, neighbor close."]
 const FARTHER := ["That's quieter. I love quieter. Can we live here?", "It's fading. Great. Good job, everybody.", "Farther off. My heart's slowing down, bro.", "Less. That was less. Let's keep doing less."]
 const WALKING := ["Shh. You walk really loud. You walk like a guy with a clipboard.", "Stop a second. I can't hear it when we're going.", "Bro. Bro. Was that us?", "Every time we stop, it's like it was waiting for us to stop."]
-const PATTER := [[TWO, "I'm not in a hurry. This is just how I walk."], [TWO, "Is she still mad?"], ["Norb", "She was mad when I got THERE."], [BRAD, "Bro. Is this a date?"], [TWO, "No."], [BRAD, "That was a really fast no."], [TWO, "How's my hair? Don't tell me. I don't care."]]
-const RULE := ["He does it on her DOOR. At ten", "You take TURNS", "Somebody has to STOP"]
+const PATTER := [[TWO, "I'm not in a hurry. This is just how I walk."], [TWO, "Is she still mad?"], ["Norb", "She was mad when I got there."], [BRAD, "Bro. Is this a date?"], [TWO, "No."], [BRAD, "That was a really fast no."], [TWO, "How's my hair? Don't tell me. I don't care."]]
+const RULE := ["He does it on her door. At ten", "You take TURNS", "Somebody has to STOP"]
 const RULED := [
-	[["Norb", "Ten o'clock. On the DOOR. Leave the pipes out of it."], [TWO, "I'm not walking four streets every night to knock twice."], [FIVE, "Nobody asked you to."], [TWO, "..."], [TWO, "Ten, or ten fifteen?"]],
+	[["Norb", "Ten o'clock. On the door. Leave the pipes out of it."], [TWO, "I'm not walking four streets every night to knock twice."], [FIVE, "Nobody asked you to."], [TWO, "..."], [TWO, "Ten, or ten fifteen?"]],
 	[["Norb", "One night she does the five. The next night HE does."], [FIVE, "He'd rush it."], [TWO, "I'd rush it?"], [FIVE, "Come in here and show me, then."]],
-	[["Norb", "Somebody's got to STOP."], [FIVE, "Him."], [TWO, "Her."], [BRAD, "...Bro, nobody's stopping."]],
+	[["Norb", "Somebody's got to stop."], [FIVE, "Him."], [TWO, "Her."], [BRAD, "...Bro, nobody's stopping."]],
 ]
 const AFTER := {
 	HERS: [
@@ -43,11 +43,11 @@ const AFTER := {
 		[["Norb", "Are you getting along?"], [FIVE, "No! He does the dishes wrong. He's done them wrong four nights this week."]],
 		[[FIVE, "He was late. I had it all ready to go, what I was going to say. And he'd brought ice cream. Who DOES that?"]]],
 	HIS: [
-		[[TWO, "I'm not here."], ["Norb", "It's only NORB."], [TWO, "Oh. I'm here."]],
-		[["Norb", "Do you still do the two?"], [TWO, "I said I'd stop by if I was passing."], ["Norb", "It's four STREETS."], [TWO, "I pass a lot."]],
+		[[TWO, "I'm not here."], ["Norb", "It's only Norb."], [TWO, "Oh. I'm here."]],
+		[["Norb", "Do you still do the two?"], [TWO, "I said I'd stop by if I was passing."], ["Norb", "It's four streets."], [TWO, "I pass a lot."]],
 		[[TWO, "She did six last night. Six. What am I supposed to do with that? I've been up since five trying things."]]],
 }
-const SIGNED := ["\"THANK YOU.\" It's the same sign, on the other side. And somebody's written, \"I TOLD YOU. NELL.\"", "\"THANK YOU.\" They've all signed it again. The handwriting's a lot BETTER. They've slept.", "Somebody's drawn two little lines under Nell's name. She wants that KEPT."]
+const SIGNED := ["\"THANK YOU.\" It's the same sign, on the other side. And somebody's written, \"I TOLD YOU. NELL.\"", "\"THANK YOU.\" They've all signed it again. The handwriting's a lot better. They've slept.", "Somebody's drawn two little lines under Nell's name. She wants that kept."]
 
 
 static func sub() -> Dictionary: return Sides.sub(SIDE.id)
@@ -61,21 +61,21 @@ static func can(p: Place) -> bool:
 static func note() -> Dictionary:
 	var g := Game.me
 	if not dark(): return {"hint": "It only happens at NIGHT, on Biscuit Street. I could lie on my bed till the sun goes away."}
-	if not has("brad"): return {"hint": "It's dark. There's somebody by that sign on Biscuit Street, and he's WHISPERING.", "at": "@" + BRAD if g.place.folk.has(BRAD) else "sd_kn_sign"}
-	if st() == 2: return {"hint": "I'm bringing Kip to her door. It's on Biscuit Street. He says he's not in a hurry. I can't keep UP.", "at": "hs_k_" + HERS}
+	if not has("brad"): return {"hint": "It's dark. There's somebody by that sign on Biscuit Street, and he's whispering.", "at": "@" + BRAD if g.place.folk.has(BRAD) else "sd_kn_sign"}
+	if st() == 2: return {"hint": "I'm bringing Kip to her door. It's on Biscuit Street. He says he's not in a hurry. I can't keep up.", "at": "hs_k_" + HERS}
 	var slow := G.seconds - float(sub().get("t", 0.0)) > (45.0 if Settings.level == 0 else 100.0)
 	var way := func(id: String) -> String: return " I make it %s." % Sides.bearing(g.norb.position, g.place.things[id].at) if slow and g.place.key == "pudding" and g.norb != null and g.place.things.has(id) else ""
-	if st() == 0: return {"hint": "I can't hear it over my own FEET. Walk a bit, stand STILL, and go where it's loudest." + way.call(TUB)}
-	if has("five"): return {"hint": "That's the five. Now for the two. It's FAINT. It's south of here, a couple of streets down. Walk, and stand still, and listen." + way.call("hs_k_" + HIS)}
+	if st() == 0: return {"hint": "I can't hear it over my own feet. Walk a bit, stand STILL, and go where it's loudest." + way.call(TUB)}
+	if has("five"): return {"hint": "That's the five. Now for the two. It's faint. It's south of here, a couple of streets down. Walk, and stand still, and listen." + way.call("hs_k_" + HIS)}
 	if has("two"): return {"hint": "I've got the two. Now for the five. That's the LOUD one. Walk, and stand still, and listen." + way.call("hs_k_" + HERS)}
 	return {"hint": "Two of them. The loud one does five, the faint one two. Stand still, and see which way." + way.call("hs_k_" + HERS)}
 
 
 static func got() -> Array:
 	var l: Array = ["The sign: \"It's always the same five.\" \"I got up and did the last two myself. It didn't help.\"", "Also on the sign: \"There ARE two more, a long way off.\" \"You're dreaming, Nell.\""]
-	if st() > 0: l.append("I did two. We heard FOUR. There's two of them out there. ...NELL.")
-	if has("five"): l.append("Roxanne does the five. The man next door always did the two. It's a WAR. He's stopped, and she thinks he's doing it on purpose.")
-	if has("two"): l.append("Kip does the two. He says he doesn't. He moved four streets to get away from the five, and it comes up his RADIATOR.")
+	if st() > 0: l.append("I did two. We heard four. There's two of them out there. ...NELL.")
+	if has("five"): l.append("Roxanne does the five. The man next door always did the two. It's a war. He's stopped, and she thinks he's doing it on purpose.")
+	if has("two"): l.append("Kip does the two. He says he doesn't. He moved four streets to get away from the five, and it comes up his radiator.")
 	if Sides.at(SIDE.id) == Sides.DONE: l.append("Mother does two, as well. And something under the floor.")
 	return l
 
@@ -191,7 +191,7 @@ static func _warmer(g: Game, p: Place) -> void:
 	var was := _far
 	_far = d
 	if d < 5.0:
-		g.bark("It's coming out of the BATHTUB." if st() == 0 else "It's in THERE. Behind that door.")
+		g.bark("It's coming out of the bathtub." if st() == 0 else "It's in there. Behind that door.")
 		return
 	if was < 0.0 or absf(was - d) < 5.0: return
 	_said += 1
@@ -247,7 +247,7 @@ static func first(s: Story, id: String) -> bool:
 static func _sign(s: Story) -> void:
 	var g := s.g
 	await g.talk([["Norb", "\"WHOEVER IS KNOCKING AT NIGHT: PLEASE FINISH IT.\""], ["Norb", "Finish what?"], ["Norb", "People have written on it. \"It's always the same five.\" \"I got up and did the last two myself. It didn't help.\""],
-		["Norb", "\"There ARE two more, a long way off.\" And under that, \"You're dreaming, Nell.\""], ["Norb", "So it's five knocks. In the dark. And then it stops, and the whole street lies there and WAITS."], ["Norb", "I've got to HEAR this."]])
+		["Norb", "\"There ARE two more, a long way off.\" And under that, \"You're dreaming, Nell.\""], ["Norb", "So it's five knocks. In the dark. And then it stops, and the whole street lies there and waits."], ["Norb", "I've got to HEAR this."]])
 	Sides.begin(g, SIDE.id)
 	people(g.place)
 
@@ -264,12 +264,12 @@ static func _along(s: Story) -> void:
 	await g.talk([[BRAD, "...fine. I'm totally fine."]])
 	b.pose = "stand"
 	await g.talk([["Norb", "Why are you whispering?"], [BRAD, "It's for the video, bro. It's called \"It's Only Pipes\"."], ["Norb", "Then why haven't you gone and looked?"], [BRAD, "I'm debunking it from here."],
-		["Norb", "What does it do?"], [BRAD, "Five knocks. But only when you're standing still. You walk, and there's nothing. You stop, and it's like it was waiting for you to stop."], ["Norb", "So we walk, and we STOP. And we go wherever it's loudest."], [BRAD, "Toward it?"], ["Norb", "TOWARD it."],
+		["Norb", "What does it do?"], [BRAD, "Five knocks. But only when you're standing still. You walk, and there's nothing. You stop, and it's like it was waiting for you to stop."], ["Norb", "So we walk, and we stop. And we go wherever it's loudest."], [BRAD, "Toward it?"], ["Norb", "TOWARD it."],
 		[BRAD, "...I'll hold the light. Behind you. Facing the other way."]])
 	sub()["brad"] = 1
 	sub()["t"] = G.seconds
 	_far = -1.0
-	Sides.found(g, SIDE.id, "Walk a bit, then stand STILL. It's loudest where it's coming from.")
+	Sides.found(g, SIDE.id, "Walk a bit, then stand still. It's loudest where it's coming from.")
 
 
 ## The song, or a bit of it, in the middle of a scene.
@@ -289,28 +289,28 @@ static func _tub(s: Story) -> void:
 	if p.folk.has(BRAD): g.face(p.folk[BRAD], g.norb)
 	g.cam(p.things[TUB].at, 6.5)
 	await _play(g, 0, 5, -2.0)
-	await g.talk([["Norb", "It's coming out of the BATHTUB."], [BRAD, "There's somebody in the pipes."], ["Norb", "It's a very SMALL pipe, Brad."], [BRAD, "That's worse, bro."],
-		["Norb", "Shave and a haircut. And no two bits."], [BRAD, "Every night. I lie there. I've got, like, a whole brand, and I'm lying there at two in the morning going, TWO BITS. TWO BITS."], ["Norb", "Has anybody tried answering?"], [BRAD, "Why would you want it to know you're HOME?"]])
+	await g.talk([["Norb", "It's coming out of the bathtub."], [BRAD, "There's somebody in the pipes."], ["Norb", "It's a very SMALL pipe, Brad."], [BRAD, "That's worse, bro."],
+		["Norb", "Shave and a haircut. And no two bits."], [BRAD, "Every night. I lie there. I've got, like, a whole brand, and I'm lying there at two in the morning going, TWO BITS. TWO BITS."], ["Norb", "Has anybody tried answering?"], [BRAD, "Why would you want it to know you're home?"]])
 	var how := await g.play(Answer.new())
 	if how <= 0.0:
-		await g.talk([["Norb", "I lost my place. It's very patient. It's gone back to the BEGINNING."]])
+		await g.talk([["Norb", "I lost my place. It's very patient. It's gone back to the beginning."]])
 		g.cam_back()
 		g.loose()
 		return
-	await g.talk([[BRAD, "Bro. You did the last two. You FINISHED it."], ["Norb", "It's only MANNERS."]])
+	await g.talk([[BRAD, "Bro. You did the last two. You FINISHED it."], ["Norb", "It's only manners."]])
 	await g.wait(0.7)
 	await _play(g, 5, 7, -19.0)
 	await g.talk([["Norb", "..."], ["Norb", "I did two."], [BRAD, "I heard four."], ["Norb", "Did YOU do two?"], [BRAD, "I'm holding the light with both hands."]])
 	await g.wait(0.4)
 	await _play(g, 0, 5, -8.0)
 	await _play(g, 5, 7, -19.0)
-	await g.talk([["Norb", "The five's from over THERE. And that two's from the south. That's streets away."], ["Norb", "There's TWO of them. And there's somebody on this street who said so. She wrote it on the SIGN."], [BRAD, "..."], [BRAD, "Nell."], ["Norb", "NELL."]])
+	await g.talk([["Norb", "The five's from over there. And that two's from the south. That's streets away."], ["Norb", "There's TWO of them. And there's somebody on this street who said so. She wrote it on the sign."], [BRAD, "..."], [BRAD, "Nell."], ["Norb", "NELL."]])
 	sub()["st"] = 1
 	sub()["t"] = G.seconds
 	_far = -1.0
 	g.cam_back()
 	g.loose()
-	Sides.found(g, SIDE.id, "One does five, and it's loud. One does two, and it's faint. They're both in HOUSES.")
+	Sides.found(g, SIDE.id, "One does five, and it's loud. One does two, and it's faint. They're both in houses.")
 
 
 static func door(s: Story, lot: String) -> bool:
@@ -351,15 +351,15 @@ static func _hers(s: Story) -> void:
 	var g := s.g
 	g.lock()
 	await g.talk([[FIVE, "WHAT?"], ["Norb", "Are you the one knocking on the pipes?"], [FIVE, "Did HE send you? What did he say? Did he say I started it?"], ["Norb", "Who?"],
-		[FIVE, "Next door! I do five on the pipe under the sink. That's all I do. Then HE's got to do the two. Every night. He can't leave it. He's got to have the last word."], ["Norb", "How long has this been going on?"], [FIVE, "Six years. I brush my teeth, I do the five, he does the two, and I lie there just FURIOUS. I sleep like a baby."]])
-	await g.talk([[FIVE, "And three weeks ago, he quits! Nothing! Who does that? So I do it louder. I know he's in there. He's sitting in the dark, not doing it. AT me."], ["Norb", "There's no curtains, next door. There's no FURNITURE."], [FIVE, "That's how far he'll go."]])
+		[FIVE, "Next door! I do five on the pipe under the sink. That's all I do. Then HE's got to do the two. Every night. He can't leave it. He's got to have the last word."], ["Norb", "How long has this been going on?"], [FIVE, "Six years. I brush my teeth, I do the five, he does the two, and I lie there just furious. I sleep like a baby."]])
+	await g.talk([[FIVE, "And three weeks ago, he quits! Nothing! Who does that? So I do it louder. I know he's in there. He's sitting in the dark, not doing it. AT me."], ["Norb", "There's no curtains, next door. There's no furniture."], [FIVE, "That's how far he'll go."]])
 	sub()["five"] = 1
 	sub()["t"] = G.seconds
 	_far = -1.0
 	if has("two"):
-		await g.talk([["Norb", "He MOVED. He's on Noodle Street. He's been doing the two the whole TIME."], [FIVE, "He MOVED? And he didn't say? Where on Noodle Street? What for? Is it nicer?"]])
+		await g.talk([["Norb", "He moved. He's on Noodle Street. He's been doing the two the whole time."], [FIVE, "He moved? And he didn't say? Where on Noodle Street? What for? Is it nicer?"]])
 		await _fetch(s)
-	else: await g.talk([["Norb", "Somebody IS doing the two. He's a long way off. You've been too loud to HEAR him."], [FIVE, "I'm not loud! WHO'S LOUD? ...Which way?"]])
+	else: await g.talk([["Norb", "Somebody IS doing the two. He's a long way off. You've been too loud to hear him."], [FIVE, "I'm not loud! WHO'S LOUD? ...Which way?"]])
 	g.loose()
 	Sides.found(g, SIDE.id, "Roxanne, and the pipe under her sink. That's the five." if st() < 2 else "I've got the five, and I've got the two. Now they've got to have a DOOR between them.")
 
@@ -367,18 +367,18 @@ static func _hers(s: Story) -> void:
 static func _his(s: Story) -> void:
 	var g := s.g
 	g.lock()
-	await g.talk([[TWO, "I'm asleep."], ["Norb", "You're TALKING."], [TWO, "This is the machine."], ["Norb", "..."], [TWO, "Beep."], ["Norb", "Are you the one who does the two?"], [TWO, "No."]])
+	await g.talk([[TWO, "I'm asleep."], ["Norb", "You're talking."], [TWO, "This is the machine."], ["Norb", "..."], [TWO, "Beep."], ["Norb", "Are you the one who does the two?"], [TWO, "No."]])
 	await _play(g, 0, 5, -20.0)
 	await _play(g, 5, 7, -4.0)
-	await g.talk([["Norb", "That was YOU."], [TWO, "That was the machine."], ["Norb", "..."], [TWO, "Okay! Okay. She does five. And then she stops, and it just sits there. You try it! You try lying there!"], [BRAD, "THANK you."],
+	await g.talk([["Norb", "That was you."], [TWO, "That was the machine."], ["Norb", "..."], [TWO, "Okay! Okay. She does five. And then she stops, and it just sits there. You try it! You try lying there!"], [BRAD, "THANK you."],
 		[TWO, "I moved four streets to get away from that woman. First night, it comes up the radiator. And I did the two. I was already in bed."], ["Norb", "Couldn't you just not do it?"], [TWO, "I tried that. My teeth itched."], ["Norb", "Did you tell her you moved?"], [TWO, "And let her think she won?"]])
 	sub()["two"] = 1
 	sub()["t"] = G.seconds
 	_far = -1.0
 	if has("five"): await _fetch(s)
-	else: await g.talk([["Norb", "She's getting LOUDER. It's coming out of a bathtub. The whole street's up."], [TWO, "Good. I hope she's exhausted."], [TWO, "...Is she all right? I'm not asking. That was the machine."]])
+	else: await g.talk([["Norb", "She's getting louder. It's coming out of a bathtub. The whole street's up."], [TWO, "Good. I hope she's exhausted."], [TWO, "...Is she all right? I'm not asking. That was the machine."]])
 	g.loose()
-	Sides.found(g, SIDE.id, "Kip. He's been doing the two. He'd like it known that he HASN'T." if st() < 2 else "I've got the five, and I've got the two. Now they've got to have a DOOR between them.")
+	Sides.found(g, SIDE.id, "Kip. He's been doing the two. He'd like it known that he hasn't." if st() < 2 else "I've got the five, and I've got the two. Now they've got to have a DOOR between them.")
 
 
 ## He's heard about both of them, and Kip comes along. If it's her that he talked to last, he's come by himself.
@@ -391,14 +391,14 @@ static func _fetch(s: Story) -> void:
 		await g.talk([[BRAD, "So now we've got to go all the way back down to Noodle Street, and..."]])
 		_kip(p, g.norb.position + Vector3(-2.2, 0, 0.8))
 		g.face(p.folk[TWO], g.norb)
-		await g.talk([[TWO, "Which house is it? I just happened to be going by."], ["Norb", "You lived next DOOR to it. You're in your PAJAMAS."], [TWO, "They're running pants."]])
+		await g.talk([[TWO, "Which house is it? I just happened to be going by."], ["Norb", "You lived next DOOR to it. You're in your pajamas."], [TWO, "They're running pants."]])
 		return
 	await g.talk([["Norb", "She thinks you're sitting in the dark, not doing it AT her."], [TWO, "I do it every night!"], ["Norb", "She can't HEAR you."], [TWO, "..."], [TWO, "She thinks I quit?"]])
 	Sound.play("door")
 	await g.wait(0.4)
 	_kip(p, p.things["hs_k_" + HIS].at + Vector3(0.9, 0, 1.0))
 	g.face(p.folk[TWO], g.norb)
-	await g.talk([["Norb", "Those are your PAJAMAS."], [TWO, "Good. I want her to see what she's done."]])
+	await g.talk([["Norb", "Those are your pajamas."], [TWO, "Good. I want her to see what she's done."]])
 
 
 static func _finish(s: Story) -> void:
@@ -446,7 +446,7 @@ static func _finish(s: Story) -> void:
 	await g.wait(0.7)
 	g.face(brad, g.norb)
 	g.face(g.norb, brad)
-	await g.talk([[BRAD, "So that's it? There's no ghost?"], ["Norb", "There's PIE."], [BRAD, "That's the worst video I ever shot. It's two people yelling at a door."], ["Norb", "What are you going to call it?"], [BRAD, "\"It's Only Pie\"."],
+	await g.talk([[BRAD, "So that's it? There's no ghost?"], ["Norb", "There's pie."], [BRAD, "That's the worst video I ever shot. It's two people yelling at a door."], ["Norb", "What are you going to call it?"], [BRAD, "\"It's Only Pie\"."],
 		[BRAD, "..."], [BRAD, "The other side of my wall's a garage. In case you were wondering. I wasn't, like, wondering."]])
 	g.norb.pose = "point"
 	await _play(g, 0, 5, -8.0)
@@ -472,11 +472,11 @@ static func _home(s: Story) -> void:
 	g.cam(g.norb.position, 6.0)
 	g.ui.fade(0.0, 1.0)
 	await g.wait(1.4)
-	await g.talk([["Norb", "I test the pipe, every night. The one over my bed. It's for SECURITY."]])
+	await g.talk([["Norb", "I test the pipe, every night. The one over my bed. It's for security."]])
 	await _play(g, 0, 5, -6.0)
 	await g.wait(0.5)
 	await _play(g, 5, 7, -13.0)
-	await g.talk([["Norb", "And she bangs on the floor. She's done that since I was SIX."], ["Norb", "I always thought it meant, turn it DOWN."], ["Norb", "..."]])
+	await g.talk([["Norb", "And she bangs on the floor. She's done that since I was six."], ["Norb", "I always thought it meant, turn it down."], ["Norb", "..."]])
 	await _play(g, 0, 5, -6.0)
 	await g.wait(0.4)
 	await _play(g, 5, 7, -13.0)
@@ -494,14 +494,14 @@ static func _home(s: Story) -> void:
 class Answer extends Mini:
 	## It knocks, and he knocks the same. The last time, it stops after five, and he does the other two.
 	const ROUNDS := [ # when it knocks, when he's got to, what he says first
-		[[0.0, 1.0], [0.0, 1.0], "Two. It's being POLITE. I'll do the same."],
-		[[0.0, 1.0, 1.5, 2.0, 3.0], [0.0, 1.0, 1.5, 2.0, 3.0], "That's the five. I'll do the FIVE."],
-		[[0.0, 0.5, 1.0, 2.0, 2.5, 3.0], [0.0, 0.5, 1.0, 2.0, 2.5, 3.0], "It's galloping. It's got a HORSE."],
-		[[0.0, 0.75, 1.0, 2.0, 3.0, 4.0], [0.0, 0.75, 1.0, 2.0, 3.0, 4.0], "...Is it somebody's BIRTHDAY?"],
-		[[0.0, 1.0, 1.5, 2.0, 3.0], [5.0, 6.0], "It's stopped. It wants the last TWO."],
+		[[0.0, 1.0], [0.0, 1.0], "Two. It's being polite. I'll do the same."],
+		[[0.0, 1.0, 1.5, 2.0, 3.0], [0.0, 1.0, 1.5, 2.0, 3.0], "That's the five. I'll do the five."],
+		[[0.0, 0.5, 1.0, 2.0, 2.5, 3.0], [0.0, 0.5, 1.0, 2.0, 2.5, 3.0], "It's galloping. It's got a horse."],
+		[[0.0, 0.75, 1.0, 2.0, 3.0, 4.0], [0.0, 0.75, 1.0, 2.0, 3.0, 4.0], "...Is it somebody's birthday?"],
+		[[0.0, 1.0, 1.5, 2.0, 3.0], [5.0, 6.0], "It's stopped. It wants the last two."],
 	]
-	const YES := ["Again! It likes me.", "It did a little extra one. That's a LAUGH.", "Brad's gone behind the hedge.", "Many happy RETURNS.", "Two BITS."]
-	const NO := ["Close. It's doing it again, SLOWER. It thinks I'm new.", "Not quite. It waited. That's a very patient PIPE."]
+	const YES := ["Again! It likes me.", "It did a little extra one. That's a laugh.", "Brad's gone behind the hedge.", "Many happy returns.", "Two bits."]
+	const NO := ["Close. It's doing it again, slower. It thinks I'm new.", "Not quite. It waited. That's a very patient pipe."]
 	const BEAT := 0.46
 	var n := 0
 	var clock := -0.9 # since the first knock

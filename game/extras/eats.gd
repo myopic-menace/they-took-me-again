@@ -264,10 +264,10 @@ static func medal(id: String) -> bool:
 
 
 const MEDALS := {
-	"et_rack": ["Behind No Eight", "I've cleared every table he's got. It's only ANGLES. I've been saying that about everything.", "Clear every one of Chalky's tables at Behind the Eight."],
+	"et_rack": ["Behind No Eight", "I've cleared every table he's got. It's only angles. I've been saying that about everything.", "Clear every one of Chalky's tables at Behind the Eight."],
 	"et_fizz": ["Fully Carbonated", "Fifteen sodas. I've gone up a hat size.", "Try every mix at Fizzy's."],
 	"et_menu": ["Off The Menu", "I know all four words. I can't tell you. It took me MONTHS to be somebody who can't tell you.", "Order everything on the secret menu at Bun Intended."],
-	"et_films": ["Silent Movie", "Four films. Four whole bags. Nobody turned AROUND.", "Finish your popcorn at every film at The Bijou-ish, without being shushed."]}
+	"et_films": ["Silent Movie", "Four films. Four whole bags. Nobody turned around.", "Finish your popcorn at every film at The Bijou-ish, without being shushed."]}
 
 
 static func left() -> Array:

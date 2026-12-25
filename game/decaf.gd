@@ -81,7 +81,7 @@ func _near(spot: String, flag: String, far := 2.6) -> void:
 
 func steps() -> Array:
 	return [
-	_step({"id": "dc_wake", "spot": "hall", "turn": 90.0, "hour": 5.3, "title": ["MAPLE STREET, 5:18 AM.", "The Decaf Incident"], "goal": "See if Mom's all right", "sub": "She's in the kitchen. She's making a NOISE.", "at": "@Mom", "need": ["dc_seen"],
+	_step({"id": "dc_wake", "spot": "hall", "turn": 90.0, "hour": 5.3, "title": ["MAPLE STREET, 5:18 AM.", "The Decaf Incident"], "goal": "See if Mom's all right", "sub": "She's in the kitchen. She's making a noise.", "at": "@Mom", "need": ["dc_seen"],
 		"cast": func() -> void:
 			_put("Mom", 17.4, 29.8, 200, "shamble")
 			_props(),
@@ -90,10 +90,10 @@ func steps() -> Array:
 			Sound.music("decaf")
 			g.ui.fade(0.0, 0.8)
 			await g.wait(0.9)
-			await talk([["Norb", "It's five in the MORNING. Nobody's up at five in the morning. That's when I go to BED."], [null, "groan"], ["Norb", "...Mother?"]]),
+			await talk([["Norb", "It's five in the morning. Nobody's up at five in the morning. That's when I go to bed."], [null, "groan"], ["Norb", "...Mother?"]]),
 		"on": {"@Mom": func() -> void:
 				var m: Person = g.place.folk["Mom"]
-				await talk([["Norb", "Mother? Why are you walking like that?"], [func() -> void: m.face_to(g.norb.position); Sound.play("groan"); await g.wait(1.0)], ["Mom", "Cof... feeeee..."], ["Norb", "..."], ["Mom", "Sit up... straight... they're all... behind the couch..."], ["Norb", "WHO'S behind the couch?"], ["Norb", "It's happened. It's finally HAPPENED."], ["Norb", "I've planned for this. I've got a KIT. It's under the TV. Behind the Christmas things. Behind the OTHER Christmas things."]])
+				await talk([["Norb", "Mother? Why are you walking like that?"], [func() -> void: m.face_to(g.norb.position); Sound.play("groan"); await g.wait(1.0)], ["Mom", "Cof... feeeee..."], ["Norb", "..."], ["Mom", "Sit up... straight... they're all... behind the couch..."], ["Norb", "WHO'S behind the couch?"], ["Norb", "It's happened. It's finally happened."], ["Norb", "I've planned for this. I've got a kit. It's under the TV. Behind the Christmas things. Behind the OTHER Christmas things."]])
 				s.done("dc_seen")}}),
 
 	_step({"id": "dc_kit", "back": "kitchen", "goal": "Get the kit", "sub": "By the TV, in the living room. IN CASE OF END.", "at": "dc_kit", "need": ["dc_kitted"],
@@ -102,7 +102,7 @@ func steps() -> Array:
 			_props(),
 		"run": func() -> void: _fresh(0),
 		"on": {"dc_kit": func() -> void:
-			await talk([["Norb", "\"IN CASE OF END.\" One water cannon. One thermos. One hat, spare. One can of coffee, best before 1999."], ["Norb", "They're groaning for coffee. So we GIVE them coffee. In the face. From a DISTANCE."], [null, "item"], [func() -> void:
+			await talk([["Norb", "\"IN CASE OF END.\" One water cannon. One thermos. One hat, spare. One can of coffee, best before 1999."], ["Norb", "They're groaning for coffee. So we GIVE them coffee. In the face. From a distance."], [null, "item"], [func() -> void:
 				g.place.remove("dc_kit")
 				_fresh(8)
 				g.norb.pose = "hold"
@@ -114,8 +114,8 @@ func steps() -> Array:
 		"cast": func() -> void: _props(),
 		"run": func() -> void:
 			if night == null or night.cap == 0: _fresh(8)
-			g.ui.goal("Wake Mom up", "{lecture}: coffee. Point it at her. Say SORRY.")
-			s.now["sub"] = "{lecture}: coffee. Point it at her. Say SORRY."
+			g.ui.goal("Wake Mom up", "{lecture}: coffee. Point it at her. Say sorry.")
+			s.now["sub"] = "{lecture}: coffee. Point it at her. Say sorry."
 			night.add(_put("Mom", 17.4, 30.4, 270, "shamble"), 1, "Oh! ...Is it Thursday?")
 			night.on_wake = func(p: Person) -> void:
 				if p.who == "Mom": _mom_up()}),
@@ -127,7 +127,7 @@ func steps() -> Array:
 			_pots(13)
 			_crowd()
 			Sound.music("decaf")
-			await talk([["Norb", "Oh, boy. It's ALL of them. It's the whole TOWN."], ["Norb", "They can't see so well. They can hear RUNNING. And if enough of them lean on me, I'll go too. It's very WARM."]]),
+			await talk([["Norb", "Oh, boy. It's ALL of them. It's the whole town."], ["Norb", "They can't see so well. They can hear running. And if enough of them lean on me, I'll go too. It's very warm."]]),
 		"tick": func(dt: float) -> void:
 			if night: night.tick(dt)
 			_near("diner", "dc_there", 3.0),
@@ -144,7 +144,7 @@ func steps() -> Array:
 		"on": {"@Wanda": _wanda,
 			"dc_sacks": func() -> void: await talk([["Norb", "\"SLEEPY JOE'S. HALF PRICE.\" There's little writing. There's ALWAYS little writing. \"DECAFFEINATED.\""], ["Norb", "...Who DOES that?"]])}}),
 
-	_step({"id": "dc_siege", "back": "diner", "hour": 6.3, "goal": "Find out what they're dreaming", "sub": "They're all in here, and they're all TALKING. The Sheriff's the loudest.", "at": _next_said, "need": ["dc_held"], "hints": func() -> String: return "%s: listen" % Controls.key("use"),
+	_step({"id": "dc_siege", "back": "diner", "hour": 6.3, "goal": "Find out what they're dreaming", "sub": "They're all in here, and they're all talking. The Sheriff's the loudest.", "at": _next_said, "need": ["dc_held"], "hints": func() -> String: return "%s: listen" % Controls.key("use"),
 		"cast": func() -> void:
 			_props()
 			_put("Wanda", 12.4, 56.8, 0)
@@ -157,11 +157,11 @@ func steps() -> Array:
 			said = 0
 			quiet = 0.0
 			Sound.music("decaf")
-			await talk([[null, "door"], ["Norb", "They're IN! They're all IN! They're..."], ["Norb", "..."], ["Norb", "They've gone to their usual SEATS."], ["Wanda", "The urn wants a minute and a half, hon. Don't wake them till there's something to give them."], ["Norb", "They're talking. Every one of them. ...It's all the same CONVERSATION."]]),
+			await talk([[null, "door"], ["Norb", "They're IN! They're all IN! They're..."], ["Norb", "..."], ["Norb", "They've gone to their usual seats."], ["Wanda", "The urn wants a minute and a half, hon. Don't wake them till there's something to give them."], ["Norb", "They're talking. Every one of them. ...It's all the same conversation."]]),
 		"tick": func(dt: float) -> void: if g.busy == 0: quiet += dt,
 		"on": _said_uses()}),
 
-	_step({"id": "dc_rain", "spot": "square2", "turn": 200.0, "hour": 6.8, "goal": "Hook the urn up to the hydrant", "sub": "Forty gallons. One town. One HOSE.", "at": "dc_urn", "need": ["dc_poured"],
+	_step({"id": "dc_rain", "spot": "square2", "turn": 200.0, "hour": 6.8, "goal": "Hook the urn up to the hydrant", "sub": "Forty gallons. One town. One hose.", "at": "dc_urn", "need": ["dc_poured"],
 		"cast": func() -> void:
 			_props()
 			_put("Wanda", 82.8, 64.0, 90)
@@ -183,7 +183,7 @@ func steps() -> Array:
 			s.come_back()})]
 
 
-const ASLEEP := [["Sheriff Buckley", "Swamp... GAS! What? Who? What time's it?"], ["Mrs. Hendershot", "I wasn't asleep. I was listening with my eyes shut."], ["Brad", "Bro. BRO. I was having the SAME DREAM as everybody."], ["Gus", "...Is it cows?"], ["Ms. Quill", "Shhh. Oh. Sorry. Reflex."], ["Dot", "Who's minding the STORE? ...Me? ME?"], ["Kiran", "Did I miss Thursday?"], ["Carl", "Fore! ...Where am I?"]]
+const ASLEEP := [["Sheriff Buckley", "Swamp... GAS! What? Who? What time's it?"], ["Mrs. Hendershot", "I wasn't asleep. I was listening with my eyes shut."], ["Brad", "Bro. BRO. I was having the SAME DREAM as everybody."], ["Gus", "...Is it cows?"], ["Ms. Quill", "Shhh. Oh. Sorry. Reflex."], ["Dot", "Who's minding the store? ...Me? ME?"], ["Kiran", "Did I miss Thursday?"], ["Carl", "Fore! ...Where am I?"]]
 
 
 ## What's put out for the morning, if it isn't out already.
@@ -191,9 +191,9 @@ func _props() -> void:
 	var p := g.place
 	var id: String = s.now.id
 	if id in ["dc_wake", "dc_kit"] and not p.things.has("dc_kit"):
-		p.put("dc_kit", 13.7, 33.3, 0, {}, Places.u("dc_kit", "A crate", "\"IN CASE OF END.\" It's not the end YET. I'm not allowed to open it till it's the end.", {"reach": 1.7}))
+		p.put("dc_kit", 13.7, 33.3, 0, {}, Places.u("dc_kit", "A crate", "\"IN CASE OF END.\" It's not the end yet. I'm not allowed to open it till it's the end.", {"reach": 1.7}))
 	if id in ["dc_beans", "dc_siege"] and not p.things.has("dc_sacks"):
-		p.put("dc_sacks", 16.4, 57.2, 0, {}, Places.u("dc_sacks", "Sacks of beans", "Decaf. Forty pounds of it. It smells like NOTHING."))
+		p.put("dc_sacks", 16.4, 57.2, 0, {}, Places.u("dc_sacks", "Sacks of beans", "Decaf. Forty pounds of it. It smells like nothing."))
 	if id == "dc_rain" and not p.things.has("dc_urn"):
 		p.put("dc_urn", 85.8, 65.6, 0, {}, Places.u("dc_urn", "The big urn", "", {"reach": 1.9}))
 	p._mark_paths()
@@ -224,28 +224,28 @@ func _mom_up() -> void:
 	await g.wait(0.7)
 	var m: Person = g.place.folk["Mom"]
 	g.face(m, g.norb)
-	await talk([["Mom", "NORBERT! Why am I WET? What TIME is it?"], ["Norb", "You were one of THEM, Mother. You've been asleep on your feet."], ["Mom", "I've been up all night, hon. We ALL have."], ["Norb", "Who's ALL? Doing WHAT?"], ["Mom", "..."], ["Mom", "Bingo."], ["Norb", "Bingo's been canceled for SIX YEARS."], ["Mom", "I had three cups of Wanda's this morning, and it didn't touch the sides. Go and see if she's all right. And wear a JACKET."], ["Norb", "I'm WEARING a jacket."]])
+	await talk([["Mom", "NORBERT! Why am I wet? What time is it?"], ["Norb", "You were one of THEM, Mother. You've been asleep on your feet."], ["Mom", "I've been up all night, hon. We ALL have."], ["Norb", "Who's all? Doing WHAT?"], ["Mom", "..."], ["Mom", "Bingo."], ["Norb", "Bingo's been canceled for SIX YEARS."], ["Mom", "I had three cups of Wanda's this morning, and it didn't touch the sides. Go and see if she's all right. And wear a jacket."], ["Norb", "I'm WEARING a jacket."]])
 	s.done("dc_momup")
 
 
 func _wanda() -> void:
 	await talk([["Norb", "Wanda. WANDA. I'm sorry about this."], [null, "splash"], [func() -> void:
 		g.place.folk["Wanda"].pose = "stand"
-		await g.wait(0.6)], ["Wanda", "...Two eggs, over ea... Norb? I've poured four hundred cups since midnight. They just keep COMING."], ["Norb", "Where'd you get the beans?"], ["Wanda", "They were half PRICE, hon."],
-		["Norb", "Wanda. Read me the BAG."], ["Wanda", "\"Sleepy Joe's. De...\""], ["Wanda", "\"...caffeinated.\""], ["Wanda", "Oh, no."], ["Norb", "You've given an entire town a hot drink and a bedtime STORY."], ["Norb", "I've got a tin. It's from 1999. It's more of a BRICK. How big's your urn?"], ["Wanda", "Forty gallons. It'll take a minute and a half."], [null, "groan"], ["Norb", "...They can SMELL it."]])
+		await g.wait(0.6)], ["Wanda", "...Two eggs, over ea... Norb? I've poured four hundred cups since midnight. They just keep coming."], ["Norb", "Where'd you get the beans?"], ["Wanda", "They were half PRICE, hon."],
+		["Norb", "Wanda. Read me the bag."], ["Wanda", "\"Sleepy Joe's. De...\""], ["Wanda", "\"...caffeinated.\""], ["Wanda", "Oh, no."], ["Norb", "You've given an entire town a hot drink and a bedtime story."], ["Norb", "I've got a tin. It's from 1999. It's more of a brick. How big's your urn?"], ["Wanda", "Forty gallons. It'll take a minute and a half."], [null, "groan"], ["Norb", "...They can SMELL it."]])
 	s.done("dc_brew")
 
 
 ## One long sentence, and each of them has a bit of it: [who, where, which way they're facing, what they say, what he makes of it].
 ## Whoever comes next is in what they say. If he can't tell who that is, the arrow can, after a while.
 const SAID := [["Sheriff Buckley", 14.6, 58.9, 60, [["Sheriff Buckley", "Zzz... places... everybody, places... Ida... is he on the step?"], ["Norb", "Is WHO on the step?"]]],
-	["Mrs. Hendershot", 16.4, 61.9, 200, [["Mrs. Hendershot", "Zzz... he's at the gate, dear... he's tying his shoe... Would the curtain please stop breathing..."], ["Norb", "I tie my shoe at the gate. It's a good gate for it. ...What CURTAIN?"]]],
-	["Gus", 20.4, 58.7, 300, [["Gus", "Zzz... I'm a curtain... I'm doin' my best... who's got the string..."], ["Norb", "He's standing very STILL. He's better at it than some curtains."]]],
+	["Mrs. Hendershot", 16.4, 61.9, 200, [["Mrs. Hendershot", "Zzz... he's at the gate, dear... he's tying his shoe... Would the curtain please stop breathing..."], ["Norb", "I tie my shoe at the gate. It's a good gate for it. ...What curtain?"]]],
+	["Gus", 20.4, 58.7, 300, [["Gus", "Zzz... I'm a curtain... I'm doin' my best... who's got the string..."], ["Norb", "He's standing very still. He's better at it than some curtains."]]],
 	["Dot", 11.4, 59.0, 90, [["Dot", "Zzz... I've got the string, hon... there's two hundred on it... I'm not letting go till Carl's done counting..."], ["Norb", "Two hundred WHAT?"]]],
-	["Carl", 18.2, 58.4, 180, [["Carl", "Zzz... thirty two... thirty three... it's a lot to light... would somebody tell the bro to get off his phone..."], ["Norb", "They're all hiding. In the dark. They're waiting for some poor MAN."]]],
+	["Carl", 18.2, 58.4, 180, [["Carl", "Zzz... thirty two... thirty three... it's a lot to light... would somebody tell the bro to get off his phone..."], ["Norb", "They're all hiding. In the dark. They're waiting for some poor man."]]],
 	["Brad", 13.4, 61.2, 120, [["Brad", "Zzz... I'm not filming, bro... I'm on the light switch... she said no talking... she's got a FINGER up..."], ["Norb", "I know that finger. I've had that finger since second grade."]]],
-	["Ms. Quill", 17.6, 60.4, 270, [["Ms. Quill", "Zzz... shhh... not until we hear the door... Kiran... has he left the basement?"], ["Norb", "He lives in a BASEMENT? They're going to jump out at a man who lives in a..."]]],
-	["Kiran", 15.4, 60.4, 0, [["Kiran", "Zzz... he never leaves, man... he's never going to... wait... wait..."], ["Kiran", "...He's LEFT."]]]]
+	["Ms. Quill", 17.6, 60.4, 270, [["Ms. Quill", "Zzz... shhh... not until we hear the door... Kiran... has he left the basement?"], ["Norb", "He lives in a basement? They're going to jump out at a man who lives in a..."]]],
+	["Kiran", 15.4, 60.4, 0, [["Kiran", "Zzz... he never leaves, man... he's never going to... wait... wait..."], ["Kiran", "...He's left."]]]]
 var said := 0 # how far through it he is
 var quiet := 0.0 # since the last of it
 
@@ -291,7 +291,7 @@ func _leap() -> void:
 		p.face_to(g.norb.position)
 		p.pose = "cower"
 	await g.wait(1.0)
-	await say("Norb", "They've all got DOWN. All at once. Wanda? What are they DOING?")
+	await say("Norb", "They've all got down. All at once. Wanda? What are they doing?")
 	await say("Sheriff Buckley", "Zzz... not yet... not yet... NOW...")
 	g.ui.fade(0.0, 0.1)
 	g.stage.shake = 0.4
@@ -301,7 +301,7 @@ func _leap() -> void:
 	Sound.play("ding")
 	await g.wait(0.6)
 	for q: Array in SAID: g.place.folk[q[0]].pose = "shamble"
-	await talk([["Wanda", "That's the urn! It's DONE!"], ["Norb", "SUR? Sur WHAT? They never finished it!"], ["Norb", "...SURRENDER. They were going to tell him to SURRENDER."], ["Wanda", "..."], ["Wanda", "That'll be it, hon. Help me with this. It goes out the back."], ["Norb", "Is there a back?"], ["Wanda", "There's a hatch. For the pies."]])
+	await talk([["Wanda", "That's the urn! It's DONE!"], ["Norb", "SUR? Sur WHAT? They never finished it!"], ["Norb", "...SURRENDER. They were going to tell him to surrender."], ["Wanda", "..."], ["Wanda", "That'll be it, hon. Help me with this. It goes out the back."], ["Norb", "Is there a back?"], ["Wanda", "There's a hatch. For the pies."]])
 	g.loose()
 	await g.ui.fade(1.0, 0.5)
 	s.done("dc_held")
@@ -309,7 +309,7 @@ func _leap() -> void:
 
 func _rain() -> void:
 	g.lock()
-	await say("Norb", "Hose on the urn. Urn on the hydrant. This is the hydrant that does the whole TOWN.")
+	await say("Norb", "Hose on the urn. Urn on the hydrant. This is the hydrant that does the whole town.")
 	await say("Norb", "Good MORNING, Pudding Falls.")
 	g.norb.pose = "hold"
 	Sound.play("clunk")
@@ -338,12 +338,12 @@ func _rain() -> void:
 	await say("Norb", "Sheriff, you walked into a mailbox, and you APOLOGIZED to it.")
 	await say("Sheriff Buckley", "...")
 	await say("Sheriff Buckley", "Is there any left?")
-	await say("Norb", "What were you all DOING? Up all night? The whole town?")
+	await say("Norb", "What were you all doing? Up all night? The whole town?")
 	await say("Sheriff Buckley", "...")
 	await say("Ms. Quill", "Book club.")
 	await say("Dot", "Bowling.")
 	await say("Sheriff Buckley", "Swamp gas.")
-	await say("Norb", "ONE of those isn't true. And you all talk in your SLEEP. I've got it on my hand. \"Is he on the step? Not yet. NOW.\"")
+	await say("Norb", "ONE of those isn't true. And you all talk in your sleep. I've got it on my hand. \"Is he on the step? Not yet. NOW.\"")
 	await say("Mrs. Hendershot", "That's a very old lullaby, dear.")
 	await say("Norb", "Who's the man in the basement?")
 	await say("Sheriff Buckley", "...It's a very sad lullaby, son.")
@@ -444,7 +444,7 @@ func _long() -> void:
 	g.loose()
 	g.ui.fade(0.0, 0.8)
 	if first: night.teach()
-	else: night.say_so("Stay awake until breakfast", "It's at nine. Fill up wherever there's steam. The arrow points at something GOOD.")
+	else: night.say_so("Stay awake until breakfast", "It's at nine. Fill up wherever there's steam. The arrow points at something good.")
 
 
 func _over(won: bool) -> void:
@@ -544,13 +544,13 @@ func _again(hard := _hard()) -> void:
 # ================================================================ the sleepers
 
 class Night extends RefCounted:
-	const WOKE := ["Is it NINE?", "I was having a lovely dream about a filing cabinet.", "Who's driving? WHO'S DRIVING?", "Five more minutes. ...No? Okay.", "Is this DECAF? ...Oh, thank goodness.", "I left the oven on in 1986.", "It's a school day! ...I'm fifty.", "Did somebody say pancakes?", "I'm UP. I'm up, I'm up, I'm up.", "Ow. HOT. Thank you."]
+	const WOKE := ["Is it nine?", "I was having a lovely dream about a filing cabinet.", "Who's driving? WHO'S DRIVING?", "Five more minutes. ...No? Okay.", "Is this decaf? ...Oh, thank goodness.", "I left the oven on in 1986.", "It's a school day! ...I'm fifty.", "Did somebody say pancakes?", "I'm up. I'm up, I'm up, I'm up.", "Ow. HOT. Thank you."]
 	const MOAN := ["Cof... feeee...", "Fiiive... more... minutes...", "Snooooze...", "Miiilk... no sugar...", "Mondaaay...", "Laaatte..."]
 	## What the ones he knows are saying in their sleep. They've all been up since midnight, practicing the same thing.
 	const DREAMS := {"Sheriff Buckley": ["Is it now? ...Is it NOW?", "Surp... no... not yet..."], "Mrs. Hendershot": ["Get down... he'll see your hat...", "Somebody's breathing... it's Gus..."], "Brad": ["I'm not... filming it, bro...", "My foot's... asleep..."],
 		"Gus": ["I'm behind... the curtain...", "Yep... I'm a curtain..."], "Ms. Quill": ["Shhh... he's on the step...", "Everybody... shhh..."], "Dot": ["Two hundred... blow... blow...", "Who's got... the string..."],
 		"Kiran": ["Gerald says... he hasn't left...", "He never... leaves..."], "Carl": ["Thirty three... thirty four...", "That's a lot... of candles..."]}
-	const HEARD := {1: "They're talking in their SLEEP. I'll write it on my hand.", 3: "It's all the same DREAM. And it isn't about coffee.", 5: "I'm running out of HAND."}
+	const HEARD := {1: "They're talking in their sleep. I'll write it on my hand.", 3: "It's all the same dream. And it isn't about coffee.", 5: "I'm running out of hand."}
 	var heard := {}
 	var g: Game
 	var list: Array[Dictionary] = []
@@ -580,10 +580,10 @@ class Night extends RefCounted:
 	var left := 0.0
 	var made := 0
 	# lying about in the street, for ten or twelve seconds each
-	const FINDS := {"shot": ["Double espresso", "Twice the speed. Half the BLINKING.", 14.0], "clock": ["Alarm clock", "It's got two bells and no manners.", 0.0], "thermos": ["Thermos", "Two more cups. For good.", 0.0], "tender": ["Breakfast tender", "It was on the ground. It's STILL breakfast.", 0.0],
-		"record": ["Accordion record", "They can't resist it. Nobody knows why.", 13.0], "brim": ["Very wide brim", "Nobody can lean on me. They can't REACH.", 16.0]}
+	const FINDS := {"shot": ["Double espresso", "Twice the speed. Half the blinking.", 14.0], "clock": ["Alarm clock", "It's got two bells and no manners.", 0.0], "thermos": ["Thermos", "Two more cups. For good.", 0.0], "tender": ["Breakfast tender", "It was on the ground. It's STILL breakfast.", 0.0],
+		"record": ["Accordion record", "They can't resist it. Nobody knows why.", 13.0], "brim": ["Very wide brim", "Nobody can lean on me. They can't reach.", 16.0]}
 	# people worth waking up: [how many cups, what they say, where, what they do]
-	const FRIENDS := {"Mom": [2, "Norbert! You're UP! ...Have you got a jacket?", Vector3(20, 0, 41.4), "Mom's put a pot on. AWAKE goes down slower."], "Wanda": [2, "Who's making this coffee? It's TERRIBLE. Move over.", Vector3(18, 0, 64.6), "Wanda's filled every pot in town."], "Sheriff Buckley": [3, "Everybody BACK! Nothing to lean on here!", Vector3(82, 0, 37.0), "The Sheriff's moved everybody along."],
+	const FRIENDS := {"Mom": [2, "Norbert! You're UP! ...Have you got a jacket?", Vector3(20, 0, 41.4), "Mom's put a pot on. AWAKE goes down slower."], "Wanda": [2, "Who's making this coffee? It's terrible. Move over.", Vector3(18, 0, 64.6), "Wanda's filled every pot in town."], "Sheriff Buckley": [3, "Everybody BACK! Nothing to lean on here!", Vector3(82, 0, 37.0), "The Sheriff's moved everybody along."],
 		"Mrs. Hendershot": [2, "Is it a school night? Pass me that broom.", Vector3(34, 0, 41.4), "Mrs. Hendershot's got a broom. She's on YOUR side."], "Kiran": [3, "Man. I've got forty alarm clocks in the back.", Vector3(108, 0, 41.4), "Every alarm clock in Circuit Barn went off."]}
 	var perks := {}
 	var lying := {} # what's on the ground: the thing's id, and which it is
@@ -713,7 +713,7 @@ class Night extends RefCounted:
 					awake = 1.0
 					Saves.note("decaf", Saves.at("decaf"), {"taught": true, "at": int(Time.get_unix_time_from_system())})
 					g.ui.toast("That's all there is to it", "Coffee, pots, shoving. Now the rest of them.", UI.GREEN)
-					say_so("Stay awake until breakfast", "It's at nine. The arrow points at something GOOD.")
+					say_so("Stay awake until breakfast", "It's at nine. The arrow points at something good.")
 
 	# ---------------------------------------------------------------- the top of the hour
 
@@ -770,7 +770,7 @@ class Night extends RefCounted:
 					if front.is_empty():
 						front = q
 						q.front = true
-						q.line = "I was LEADING? Leading WHERE?"
+						q.line = "I was leading? Leading WHERE?"
 						q.p.wear(q.p.look.merged({"hat": "nightcap", "top": "e85a4a", "legs": "e85a4a"}, true)) # so he can be told from the rest
 					else:
 						q.behind = front
@@ -800,7 +800,7 @@ class Night extends RefCounted:
 			list[-1].v = 2.3
 			list[-1].jog = true
 			list[-1].sure = 9.0
-			list[-1].line = Fresh.of(["Nine miles! ...What? WHERE?", "Did we WIN?", "I don't even LIKE running.", "Is this still the warm-up?"])
+			list[-1].line = Fresh.of(["Nine miles! ...What? WHERE?", "Did we win?", "I don't even LIKE running.", "Is this still the warm-up?"])
 
 	func _event(dt: float) -> void:
 		since += dt
@@ -941,7 +941,7 @@ class Night extends RefCounted:
 		if not bus:
 			for q in list:
 				if q.state != "up" and q.p.position.distance_to(truck.position) < 5.0:
-					q.line = Fresh.of(["Is it TRASH day?", "I haven't put the BLUE one out!", "It's THURSDAY? Since WHEN?"])
+					q.line = Fresh.of(["Is it TRASH day?", "I haven't put the BLUE one out!", "It's Thursday? Since WHEN?"])
 					_wake(q)
 		if absf(truck.position.x - me.x) < 3.0 and absf(truck.position.z - me.z) < 1.5:
 			g.norb.position = g.place.nearest_free(Vector3(me.x, 0, truck.position.z + (3.0 if me.z >= truck.position.z else -3.0)))
@@ -976,7 +976,7 @@ class Night extends RefCounted:
 			"tender":
 				awake = 1.0
 				Sound.play("munch")
-				g.bark("Crumb's gone a bit SOFT. Still got it.")
+				g.bark("Crumb's gone a bit soft. Still got it.")
 			"clock": ring(at, 13.0)
 			"record":
 				decoy = at
@@ -1087,7 +1087,7 @@ class Night extends RefCounted:
 			awake = 0.6
 			scatter(g.norb.position)
 			Sound.play("munch")
-			g.ui.toast("The sandwich", "It was in your pocket. It was still WARM.", UI.AMBER)
+			g.ui.toast("The sandwich", "It was in your pocket. It was still warm.", UI.AMBER)
 		if awake <= 0.0:
 			awake = 0.0
 			if long > 0.0: over = true
@@ -1210,7 +1210,7 @@ class Night extends RefCounted:
 					q.state = "lean"
 					q.side = atan2(p.position.z - me.z, p.position.x - me.x)
 					Sound.play("thump", -6.0)
-					if leaning() == 1 and randf() < 0.5: g.bark(Fresh.of(["Get OFF. You're so WARM.", "No! No LEANING!", "He's DROOLING. On the COAT."]))
+					if leaning() == 1 and randf() < 0.5: g.bark(Fresh.of(["Get off. You're so warm.", "No! No LEANING!", "He's DROOLING. On the coat."]))
 
 	func _along(q: Dictionary, v: float, dt: float) -> void:
 		var p: Person = q.p
@@ -1243,7 +1243,7 @@ class Night extends RefCounted:
 		if cap == 0 or over: return
 		if cups <= 0:
 			if Input.is_action_just_pressed("g_lecture"):
-				g.bark(Fresh.of(["Empty. EMPTY! I need a pot!", "It just WHEEZED.", "That's the last drop. Good to the... no. It's GONE."]))
+				g.bark(Fresh.of(["Empty. EMPTY! I need a pot!", "It just WHEEZED.", "That's the last drop. Good to the... no. It's gone."]))
 				Sound.play("fizz", -10.0)
 			return
 		var q := aim()
@@ -1351,7 +1351,7 @@ class Night extends RefCounted:
 		if id in decaf:
 			awake = maxf(0.08, awake - 0.15)
 			Sound.play("sleep", -6.0)
-			g.bark("That's DECAF. I can feel my eyebrows going to BED.")
+			g.bark("That's decaf. I can feel my eyebrows going to bed.")
 			return
 		cups = cap
 		awake = minf(1.0, awake + 0.35)
@@ -1360,15 +1360,15 @@ class Night extends RefCounted:
 			_pot(id, true, "dry")
 		Sound.play("item", -4.0)
 		Sound.play("fizz", -8.0)
-		g.bark(Fresh.of(["Full. And one for ME.", "Black. Like my COAT.", "That's hot. That's HOT. That's perfect."]))
+		g.bark(Fresh.of(["Full. And one for me.", "Black. Like my coat.", "That's hot. That's HOT. That's perfect."]))
 
 	func nail() -> void:
 		if boards >= 8:
-			g.bark("It's more board than DOOR.")
+			g.bark("It's more board than door.")
 			return
 		for q in list:
 			if q.p.position.distance_to(g.place.things[door].at) < 1.0 and boards <= 0:
-				g.bark("There's somebody IN it. I can't shut it on SOMEBODY.")
+				g.bark("There's somebody IN it. I can't shut it on somebody.")
 				return
 		boards = mini(8, maxi(boards, 0) + 2)
 		lock_door(true)

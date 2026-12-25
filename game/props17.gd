@@ -177,7 +177,7 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 			m.size = v(3.0, 0, 0.1)
 			m.box(v(0, 1.5, 0.03), v(3.0, 1.7, 0.06), WOOD, 1).box(v(0, 1.5, 0.07), v(2.84, 1.54, 0.02), Color("28382e"))
 			m.say(v(0, 2.1, 0.085), v(0, 0, 0), "ORDERS", 0.24, WHITE)
-			for i in 4: m.say(v(0, 1.78 - i * 0.27, 0.085), v(0, 0, 0), ["TAMMY   200 BOXES", "HANK    200 BOXES", "DOT     ALL OF THEM", "N.P.    ONE (6 FT)"][i], 0.17, Color("e8e0b8") if i < 3 else Color("ffd84a"), "pc")
+			for i in 4: m.say(v(0, 1.78 - i * 0.27, 0.085), v(0, 0, 0), ["TAMMY   200 BOXES", "HANK    200 BOXES", "DOT     ALL OF THEM", "N.P.    ONE (6 ft)"][i], 0.17, Color("e8e0b8") if i < 3 else Color("ffd84a"), "pc")
 		"payroll":
 			m.size = v(1.8, 0, 0.1)
 			m.box(v(0, 1.5, 0.03), v(1.8, 1.3, 0.04), WHITE)

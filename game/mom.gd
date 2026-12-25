@@ -5,17 +5,17 @@ extends RefCounted
 ## Steps work as in story.gd. While one of these is on, G.hero is "Barb".
 
 const LOOKS := {
-	"b_party": "Five candles, one blanket, and four chairs nobody's sat in. Brad came. Brad's sitting on the PRESENTS.",
+	"b_party": "Five candles, one blanket, and four chairs nobody's sat in. Brad came. Brad's sitting on the presents.",
 	"b_cake": "I made it myself. It's supposed to be a rocket. It's a very SUPPORTIVE rocket.",
 	"b_trophies": "Second place. Second place. \"Most Improved Cardigan.\" Second place.",
 	"b_juke": "It only plays one song. Everybody's pretending they've got a favorite.",
-	"b_arcade": "Gnome Invaders. I'm not allowed on it anymore. I made a man CRY.",
+	"b_arcade": "Gnome Invaders. I'm not allowed on it anymore. I made a man cry.",
 	"b_score": "I don't look at it, hon. It's rude to look.",
 	"b_phone": "I ought to call my sister. She'll want to know about my knees.",
 	"b_rights": "All rights. Not one left. It's like a very sad army.",
 	"b_lost": "Lost property. Eleven left mittens and somebody's uncle.",
 	"b_door13": "\"STAFF ONLY.\" There's a draft. And it hums. Somebody ought to put a towel along that.",
-	"b_snacks": "Tenders. A dollar ten. They're not as good as mine, but they're TRYING.",
+	"b_snacks": "Tenders. A dollar ten. They're not as good as mine, but they're trying.",
 	"b_wagon": "My car. It'll be paid off in 1997.",
 	"slab": "It's got a crease in the paper. I'll just turn it over.",
 	"probe": "It's a thermometer, isn't it? Bless them. They've gone and frightened everybody.",
@@ -27,10 +27,10 @@ const LOOKS := {
 	"alienplant": "You want a bigger pot, don't you? Yes, you do.",
 	"cow47": "Hello, hon. Are they feeding you?",
 	"hand": "Oh, go on, then. There. Good boy.",
-	"slimebar": "Green, Pink, Regret and Corn. And not one of them's been given a LID.",
+	"slimebar": "Green, Pink, Regret and Corn. And not one of them's been given a lid.",
 	"shipfridge": "Eleven yogurts and a boot. This is a house full of boys.",
 	"goovend": "\"Exact feelings only.\" I've got a purse full.",
-	"yogurt": "Somebody's name's on it. That's just MANNERS.",
+	"yogurt": "Somebody's name's on it. That's just manners.",
 	"hab_couch": "It's a couch, facing the wall. I've been to houses like that.",
 	"hab_stove": "There's a shoe in it. It needs another ten minutes.",
 	"hab_fridge": "A smaller fridge. They're doing their best.",
@@ -38,18 +38,18 @@ const LOOKS := {
 	"globe": "There's nothing on it but Ohio. That's about right.",
 	"porthole": "That's everybody I've ever met. Down there. And I left the iron on.",
 	"lostfound": "They could do with a system.",
-	"files": "It needs alphabetizing. It needs an ALPHABET.",
+	"files": "It needs alphabetizing. It needs an alphabet.",
 	"incident": "\"Days since last incident: 0.\" Is that me? I'm so sorry.",
 	"gusreview": "\"Five stars. - Gus.\" So THAT'S where he goes.",
 	"fountain": "It threw a coin at me. I threw it back. We did that for a while.",
 	"snackstall": "Gravel. In a cone. Well, there's a jar of pickles in the car.",
-	"giftshop": "Little houses, in snow. I'll take one. Do you take a CHECK?",
-	"shoestall": "Left shoes. So THAT'S... oh, Dale's going to be livid.",
-	"museumcar": "That's my CAR. They've put a rope around it. It still needs an oil change.",
+	"giftshop": "Little houses, in snow. I'll take one. Do you take a check?",
+	"shoestall": "Left shoes. So that's... oh, Dale's going to be livid.",
+	"museumcar": "That's my car. They've put a rope around it. It still needs an oil change.",
 	"glornacouch": "She's kept the plastic on. I like her.",
 	"glornatv": "It's Dr. Lance! He's just about to lose his memory. I won't say a word.",
-	"glornafridge": "One meatloaf. No crust on it. We'll have to have a TALK.",
-	"glornatupper": "Bowls. All sizes. And not one lid. This woman needs ME.",
+	"glornafridge": "One meatloaf. No crust on it. We'll have to have a talk.",
+	"glornatupper": "Bowls. All sizes. And not one lid. This woman needs me.",
 	"customs": "I've nothing to declare, hon. I've got mints.",
 	"mothercar": "Parked across two spaces. I'm not judging. I drove a Burdick.",
 	"mildstreet": "Mild Street. It looks it.",
@@ -57,7 +57,7 @@ const LOOKS := {
 	"crossing": "\"HUMAN CROSSING.\" I look both ways. It's just good sense.",
 	"zibdown": "It's dark down there. Somebody ought to put a boy in it.",
 	"contube": "No, thank you. I get dizzy on an escalator.",
-	"b_counter": "Dale keeps it very neat. He's got a ruler back there. He's got a ruler for the RULER.",
+	"b_counter": "Dale keeps it very neat. He's got a ruler back there. He's got a ruler for the ruler.",
 	"b_lane": "Lane five. It pulls to the left. So does Walt.",
 	"ticket": "I took a number. It's four hundred and six billion. That's all right, hon. I brought a crossword.",
 	"formrack": "Fifty slots, and one form. And somebody dusts around it. Every day, by the look of it.",
@@ -66,17 +66,17 @@ const LOOKS := {
 	"locker2": "Somebody's lunch. It looks worried. I've told it he'll probably get a sandwich out.",
 	"locker3": "\"HANG IN THERE.\" It's a man on a table. He's got no blanket. That's what I'D have put on the poster.",
 	"locker4": "A hook, with nothing on it. That's where a cardigan goes.",
-	"locker5": "Deodorant, for nine armpits. Well, good for HIM.",
+	"locker5": "Deodorant, for nine armpits. Well, good for him.",
 	"cellbed0": "They've left a battery on the pillow. It's meant to be a mint. I've put a real one next to it, so they can see.",
 	"cellbed1": "Hospital corners. Somebody's mother did a nice job on whoever does these.",
 	"cellbed2": "This one's been slept in by somebody who worried all night. You can tell by the blanket.",
 	"lamppod": "\"HUMAN CHIEFTAIN. SHY.\" It's a lamp, hon. He's got lovely posture, though.",
 	"gnomepod": "\"SMALL GENERAL.\" That's IDA'S! She's been blaming the paperboy since Easter.",
-	"hab_tv": "There's a man on there, watching television. I told him he's sitting too close. He moved BACK.",
+	"hab_tv": "There's a man on there, watching television. I told him he's sitting too close. He moved back.",
 	"hab_toilet": "They've put flowers in it. I don't have the heart.",
 	"hab_pic": "It's a family photo. It's four mops. Everybody's looking at the camera. We've never once managed that.",
-	"shippad": "Is that how you get off? There isn't even a HANDRAIL.",
-	"hide1": "You could fit a whole person in there. I've propped it open. Somebody'd only get STUCK.",
+	"shippad": "Is that how you get off? There isn't even a handrail.",
+	"hide1": "You could fit a whole person in there. I've propped it open. Somebody'd only get stuck.",
 	"hide2": "There's a uniform in here with a button off. I've got a needle. I'm not made of stone.",
 	"hide3": "Room for one. And a sandwich.",
 	"case0": "A little stapler. It's all right. I like one with some WEIGHT to it.",
@@ -88,27 +88,27 @@ const LOOKS := {
 	"glornatable": "One chair pulled out, and two cups. She lives with a little boy. I think she sets the other one just in case.",
 	"homepad": "Lane 13, from the other end. If you're very quiet, you can hear Ida reading out the rules.",
 }
-const SHRUGS := ["Well, isn't that something.", "I'll just give that a wipe.", "That needs a coaster.", "I'm sure it's very good, hon. I don't know what it IS.", "Somebody's put work into that.", "I had one of those. Somebody sat on it.", "That's lovely. It could stand to be somewhere else.", "Somebody's proud of that. You can always tell.", "I won't touch it, hon. I'll just move it an inch.", "That'll be there when I get back.", "My knees have an opinion about that."]
-const ACTUALLYS := ["I don't like to say anything. But since you ASK.", "My sister had one of those. It was her hip, in the end.", "You'll want a cardigan. It turns.", "It's all in the wrist, hon. And the grudge.", "I'm not telling you how to do it. I'm just going to stand HERE.", "You know what'd fix that? A lid."]
+const SHRUGS := ["Well, isn't that something.", "I'll just give that a wipe.", "That needs a coaster.", "I'm sure it's very good, hon. I don't know what it is.", "Somebody's put work into that.", "I had one of those. Somebody sat on it.", "That's lovely. It could stand to be somewhere else.", "Somebody's proud of that. You can always tell.", "I won't touch it, hon. I'll just move it an inch.", "That'll be there when I get back.", "My knees have an opinion about that."]
+const ACTUALLYS := ["I don't like to say anything. But since you ask.", "My sister had one of those. It was her hip, in the end.", "You'll want a cardigan. It turns.", "It's all in the wrist, hon. And the grudge.", "I'm not telling you how to do it. I'm just going to stand here.", "You know what'd fix that? A lid."]
 ## What people say to her, and not to Norb: [name, which steps ([] for all of them), lines].
 const SAYS := [
-	["Vleem", ["b_bridge"], ["I've been asleep. In PEAS. Don't tell the boss."]],
-	["Vleem", ["b_exam", "b_crew"], ["The pilot's BUSY. He's looking at a map. He's looking at it very hard."]],
-	["Vleem", [], ["There's cake, and nobody's SHOUTED. I've had two.", "I put a napkin on my lap. It stayed there. I feel like a KING."]],
+	["Vleem", ["b_bridge"], ["I've been asleep. In peas. Don't tell the boss."]],
+	["Vleem", ["b_exam", "b_crew"], ["The pilot's busy. He's looking at a map. He's looking at it very hard."]],
+	["Vleem", [], ["There's cake, and nobody's shouted. I've had two.", "I put a napkin on my lap. It stayed there. I feel like a king."]],
 	["Vleem 2", ["b_staple"], ["THE BANNER FALLS DOWN. IT HAS ALWAYS FALLEN DOWN. WE CLAP."]],
 	["Vleem 2", [], ["IT JOINS WHAT WAS APART. IT GOES \"KA-CHUNK\". I HAVE NOT STOPPED THINKING ABOUT IT.", "I HAVE STAPLED TWO NAPKINS. NOW THEY HAVE EACH OTHER."]],
 	["Vleem 3", [], ["I CAME FOR THE CAKE. I STAYED FOR THE CORNER PIECE.", "WE WERE GOING TO PLAY A GAME. BUT THE BOY WITH THE RULES IS UNDER THE TABLE."]],
-	["Glorna", ["b_exam", "b_crew"], ["One minute, dear, whoever you are. I had a red light and a green light, and they've SWAPPED."]],
-	["Glorna", ["b_staple"], ["Those are the good napkins, Barb. I've been saving them for four PLANETS."]],
+	["Glorna", ["b_exam", "b_crew"], ["One minute, dear, whoever you are. I had a red light and a green light, and they've swapped."]],
+	["Glorna", ["b_staple"], ["Those are the good napkins, Barb. I've been saving them for four planets."]],
 	["Glorna", ["b_zib"], ["He's been under there since the candles, Barb. I don't know what to DO with him."]],
 	["Glorna", ["b_door"], ["It's that one, Barb. The one that smells like shoes."]],
 	["Little Zib", ["b_staple"], ["There's nobody under here."]],
 	["Little Zib", [], ["Is he REALLY five?", "I turned the light off, to save it. Then I turned it on, to see if it was off."]],
 	["Dale, 1989", ["b_home"], ["It came out of the WALL, Mrs. Plunkett. I'm writing it up. I've put \"swamp gas\"."]],
-	["Wanda, 1989", ["b_home"], ["Three days, Barb. I've had a lot of time to think about that gravy. The pie STAYS."]],
+	["Wanda, 1989", ["b_home"], ["Three days, Barb. I've had a lot of time to think about that gravy. The pie stays."]],
 	["Ida, 1989", ["b_home"], ["Sixty one hours, Barbara. I've got every one of them written down. I left a space for you."]],
 	["Walt, 1989", ["b_home"], ["He wouldn't come out, Barb. So I didn't go home."]],
-	["The Mattress Prince", ["b_home"], ["I'm going to lie down. I'm going to lie down for a LIVING."]],
+	["The Mattress Prince", ["b_home"], ["I'm going to lie down. I'm going to lie down for a living."]],
 ]
 const FILES := "I've got my purse, hon. That's all the files I need."
 const TEAM := {"@Wanda, 1989": "b_wanda", "@Ida, 1989": "b_ida", "@Walt, 1989": "b_walt"}
@@ -223,8 +223,8 @@ func steps() -> Array:
 			g.norb.pose = "sit" # the way she'll do it again, a long way from here
 			g.face(g.norb, n)
 			await g.wait(0.6)
-			await say("Little Norb", ["Good. It's a base. You can see everybody's SHOES.", "...Okay. But you have to be quiet. It's a base.", "No. ...Maybe. You'd have to know the password. It's \"password\"."][i])
-			await say("Little Norb", "Well, ACTUALLY, there's something else. It's dark in the back. I need my flashlight.")
+			await say("Little Norb", ["Good. It's a base. You can see everybody's shoes.", "...Okay. But you have to be quiet. It's a base.", "No. ...Maybe. You'd have to know the password. It's \"password\"."][i])
+			await say("Little Norb", "Well, actually, there's something else. It's dark in the back. I need my flashlight.")
 			await say("Barb", "It's in the car, hon. I'll fetch it as soon as I've bowled.")
 			await say("Little Norb", "Promise?")
 			await say("Barb", "I promise.")
@@ -248,12 +248,12 @@ func steps() -> Array:
 			if G.did("b_wanda"):
 				g.bark("She's stretching. You leave her to it.")
 				return
-			await g.talk([["Wanda, 1989", "Barb. BARB. It's the Mattress King's boy. He's brought his own TOWEL."], ["Barb", "It's a lovely towel."], ["Wanda, 1989", "He bowled a two ninety last week. He's ten points off God."],
-				["Barb", "And how's the pie coming, hon?"], ["Wanda, 1989", "I put gravy in it. By mistake."], ["Barb", "..."], ["Barb", "Write that DOWN."]])
+			await g.talk([["Wanda, 1989", "Barb. BARB. It's the Mattress King's boy. He's brought his own towel."], ["Barb", "It's a lovely towel."], ["Wanda, 1989", "He bowled a two ninety last week. He's ten points off God."],
+				["Barb", "And how's the pie coming, hon?"], ["Wanda, 1989", "I put gravy in it. By mistake."], ["Barb", "..."], ["Barb", "Write that down."]])
 			s.done("b_wanda"),
 		"@Ida, 1989": func() -> void:
 			if G.did("b_ida"):
-				g.bark("She's reading the rules. For FUN.")
+				g.bark("She's reading the rules. For fun.")
 				return
 			await g.talk([["Ida, 1989", "I have read the League rules, Barbara. All of them. Twice."], ["Barb", "Of course you have."], ["Ida, 1989", "Rule nineteen. Nobody may leave the building until the last ball stops rolling."],
 				["Barb", "Well, that's only sensible."], ["Ida, 1989", "I also need a team name for the trophy. We can't go on being \"Lane Five And Walt\"."], ["Barb", "It'll come to us."]])
@@ -284,7 +284,7 @@ func steps() -> Array:
 			Sound.play("cheer")
 			for n: String in ["Wanda, 1989", "Dale, 1989"]:
 				g.place.folk[n].pose = "cheer"
-			await say("Dale, 1989", "ELEVEN. That's ELEVEN STRIKES. That's never... I need to sit down. I need to sit down and call SOMEBODY.")
+			await say("Dale, 1989", "ELEVEN. That's ELEVEN STRIKES. That's never... I need to sit down. I need to sit down and call somebody.")
 			await say("Barb", "Is it? I wasn't counting. I had the phone." if k > 0.6 else "Is it? I dropped a napkin in the middle. I was very upset about it.")
 			await say("Ida, 1989", "One more, Barbara. One more, and it's a perfect game. There's never been a perfect game in this county.")
 			await say("The Mattress Prince", "She won't do it. NOBODY does it. Not with that slipper.")
@@ -319,13 +319,13 @@ func steps() -> Array:
 			g.beam(car.position)
 			await g.wait(0.8)
 			await say("A voice from above", "THERE IT IS. FOUR WHEELS. HARD SHELL. THAT'S A HUMAN, ALL RIGHT.")
-			await say("Vleem", "It's a BIG one. Look at its EYES. It's got a little tree in it.")
+			await say("Vleem", "It's a BIG one. Look at its eyes. It's got a little tree in it.")
 			await say("Barb", "Excuse me? That's my BURDICK!")
 			g.hush()
 			var t := g.create_tween()
 			t.tween_property(car, "position:y", 1.7, 1.8).set_trans(Tween.TRANS_SINE)
 			await g.wait(1.2)
-			await say("Barb", "Oh, no you DON'T. There's a casserole in there!")
+			await say("Barb", "Oh, no you don't. There's a casserole in there!")
 			g.hush()
 			g.norb.position = car.position + Vector3(1.3, 0, 0.6)
 			g.norb.pose = "float"
@@ -350,7 +350,7 @@ func steps() -> Array:
 			await g.wait(1.2)
 			await say("Plorb", "Hello, human. I am Plorb. This is my first day. Please state your name.")
 			await g.wait(0.6)
-			await say("Plorb", "...It's not saying anything. It's very STRONG.")
+			await say("Plorb", "...It's not saying anything. It's very strong.")
 			await say("Plorb", "Are you comfortable? Is the floor too floory?")
 			await say("Barb", "Well, this isn't the parking lot.")
 			g.hush()
@@ -365,15 +365,15 @@ func steps() -> Array:
 			await say("Plorb", "AAAAAH! SOMETHING'S COME OUT OF THE HUMAN!")
 			await say("Barb", "There, there. Deep breath. In through the... whichever one of those is a nose.")
 			p.pose = "stand"
-			await say("Plorb", "You TALK? The soft parasite TALKS?")
+			await say("Plorb", "You talk? The soft parasite talks?")
 			var i := await g.ask(["\"I'm Barb. I'm a human. That's a car.\"", "\"When did you last eat, sweetheart?\"", "\"Who is your MOTHER?\""])
-			await say("Barb", ["I'm Barb. I'm a human, hon. That's my car.", "When did you last eat, sweetheart?", "And who is your MOTHER?"][i])
-			await say("Plorb", ["But it has a FACE. It has a grille. ...I've just spent an hour asking it about its feelings.", "...Tuesday. There's only goo. I don't like goo. I've never TOLD anybody that.", "She's in Accounts. She said I'd be good at this. ...I don't think I'm good at this."][i])
-			await say("Plorb", "It's my first DAY. Everybody's upset. We've been flying in circles since lunch, and nobody will ASK for DIRECTIONS.")
+			await say("Barb", ["I'm Barb. I'm a human, hon. That's my car.", "When did you last eat, sweetheart?", "And who is your mother?"][i])
+			await say("Plorb", ["But it has a face. It has a grille. ...I've just spent an hour asking it about its feelings.", "...Tuesday. There's only goo. I don't like goo. I've never TOLD anybody that.", "She's in Accounts. She said I'd be good at this. ...I don't think I'm good at this."][i])
+			await say("Plorb", "It's my first day. Everybody's upset. We've been flying in circles since lunch, and nobody will ASK for directions.")
 			await say("Barb", "Right. Well. I've got a tuna casserole in that trunk, and I've got nowhere to be for ten minutes.")
 			await say("Barb", "Where do you keep your forks?")
 			await say("Plorb", "What's a fork?")
-			await say("Barb", "Oh, HONEY.")
+			await say("Barb", "Oh, honey.")
 			g.hush()
 			g.loose()
 			Sound.play("item")
@@ -408,13 +408,13 @@ func steps() -> Array:
 			g.lock()
 			await say("Vleem", "I'm the pilot. I'm not lost.")
 			await say("Barb", "Nobody said you were lost.")
-			await say("Vleem", "I'm not lost, and I'm not tired, and I'm not CRYING.")
+			await say("Vleem", "I'm not lost, and I'm not tired, and I'm not crying.")
 			var i := await g.ask(["Say nothing. Pass the napkins", "\"Would you like me to look at the map?\"", "\"Sit down before you fall down.\""])
 			await say("Barb", ["...", "Would you like me to look at the map? I won't tell anybody.", "Sit down before you fall down, hon."][i])
-			await say("Vleem", ["...It's upside down, isn't it. The map. It's been upside down since JUPITER.", "It's got NO WORDS on it. Why's it got no words? ...Oh. That's the back.", "...I've been standing up since Jupiter. Nobody SAID I could sit down."][i])
+			await say("Vleem", ["...It's upside down, isn't it. The map. It's been upside down since Jupiter.", "It's got NO WORDS on it. Why's it got no words? ...Oh. That's the back.", "...I've been standing up since Jupiter. Nobody said I could sit down."][i])
 			await say("Vleem", "What's this crunchy bit? On the top?")
 			await say("Barb", "That's potato chips.")
-			await say("Vleem", "You put... FOOD... on top of FOOD?")
+			await say("Vleem", "You put... FOOD... on top of food?")
 			g.hush()
 			g.place.folk["Vleem"].pose = "asleep"
 			g.loose()
@@ -425,7 +425,7 @@ func steps() -> Array:
 				return
 			await g.talk([["Blurna", "Kitchen's closed, dear."], ["Barb", "It smells like it. What's the special?"], ["Blurna", "Goo."], ["Barb", "What was it yesterday?"], ["Blurna", "Older goo."],
 				["Barb", "I'm not here to step on anybody's toes. I'll just set this down. And if some of it falls into a bowl, it falls into a bowl."], ["Blurna", "..."], ["Blurna", "What IS that."], ["Barb", "It's a casserole."],
-				["Blurna", "Thirty years I've fed this ship. Nobody's ever fed ME."], ["Barb", "I know, sweetie. I know. It's always the cook."], ["Blurna", "...The pilot's boss wants to see you. On the bridge. She's in a mood. It's her boy's hatch day."]])
+				["Blurna", "Thirty years I've fed this ship. Nobody's ever fed me."], ["Barb", "I know, sweetie. I know. It's always the cook."], ["Blurna", "...The pilot's boss wants to see you. On the bridge. She's in a mood. It's her boy's hatch day."]])
 			s.done("b_blurna")}},
 
 	{"id": "b_bridge", "hero": "Barb", "no_cases": true, "place": "ship", "back": "lunch", "goal": "Meet the boss", "sub": "The bridge. End of the main corridor. She's got her curlers in.", "at": "@Glorna", "need": ["b_glorna"], "cast": cast,
@@ -435,7 +435,7 @@ func steps() -> Array:
 			g.face(g.norb, o)
 			g.face(o, g.norb)
 			g.cam(o.position + Vector3(0.6, 0, 1.0), 8.0)
-			await say("Glorna", "I sent them for ONE human. One. They've brought me a STATION WAGON.")
+			await say("Glorna", "I sent them for ONE human. One. They've brought me a station wagon.")
 			await say("Barb", "They were very careful with it.")
 			await say("Glorna", "...Are you what was inside?")
 			await say("Barb", "I'm Barb.")
@@ -476,7 +476,7 @@ func steps() -> Array:
 		"on": {"b_banner": func() -> void:
 			g.lock()
 			g.cam(Vector3(66.0, 0, 11.6), 8.5)
-			await say("Glorna", "It won't stay UP. I've tried string. I've tried goo. I've tried asking it.")
+			await say("Glorna", "It won't stay up. I've tried string. I've tried goo. I've tried asking it.")
 			await say("Glorna", "We've got nothing that joins things. We never have. Everything here's just... NEAR other things.")
 			await say("Barb", "Hold that end.")
 			await say("Barb", "Purse. Mints. Coupons. Mints... there he is.")
@@ -488,7 +488,7 @@ func steps() -> Array:
 			g.place.put("partybanner", 66.0, 9.12, 0, {"t": "HAPPY HATCH DAY ZIB", "up": 1}, Places.u("b_banner", "The banner", "It's up. It's STAYING up. They keep touching it.", {"reach": 1.8, "free": true}))
 			Sound.play("slam")
 			await say("Glorna", "...")
-			await say("Glorna", "It has JOINED. What was APART.")
+			await say("Glorna", "It has joined. What was apart.")
 			await say("Barb", "It's a stapler, hon. It was two ninety nine.")
 			await say("Vleem", "THE BINDER.")
 			await say("Vleem 2", "THE BINDER OF ALL THINGS.")
@@ -508,14 +508,14 @@ func steps() -> Array:
 			g.norb.pose = "sit"
 			g.cam(Vector3(66.6, 0, 12.2), 6.5)
 			await say("Barb", "Knock knock.")
-			await say("Little Zib", "I'm not HERE.")
+			await say("Little Zib", "I'm not here.")
 			await say("Barb", "That's all right. I'll just sit on this side.")
 			g.hush()
 			await g.wait(1.0)
 			await say("Little Zib", "...What are you?")
 			var i := await g.ask(["\"I'm a mom.\"", "\"I'm a human, hon.\"", "\"I'm a little lost, to be honest.\""])
 			await say("Barb", ["I'm a mom.", "I'm a human, hon.", "I'm a little lost, to be honest with you."][i])
-			await say("Little Zib", ["We've got one of those.", "No, you're not. Humans have WHEELS. ...That's a very good costume, though.", "You can be lost here. It's a base."][i])
+			await say("Little Zib", ["We've got one of those.", "No, you're not. Humans have wheels. ...That's a very good costume, though.", "You can be lost here. It's a base."][i])
 			await say("Little Zib", "It's too loud out there. And everybody looks at you.")
 			await say("Barb", "...")
 			s.score("mom")
@@ -532,7 +532,7 @@ func steps() -> Array:
 			await g.wait(0.8)
 			await say("Barb", "Here. You'd better have this. It's for bases.")
 			Sound.play("item")
-			await say("Little Zib", "It makes LIGHT? Out of a STICK?")
+			await say("Little Zib", "It makes light? Out of a stick?")
 			await say("Little Zib", "...You can have this, then. It's off my radio. It's the best bit. It hears far away things.")
 			Sound.play("clue")
 			g.ui.toast("A crystal", "Blue. Warm. It's humming. It's a good one.", UI.AMBER)
@@ -557,10 +557,10 @@ func steps() -> Array:
 			g.face(g.norb, g.place.folk["Glorna"])
 			g.cam(Vector3(10.4, 0, 41.4), 8.0)
 			await say("Glorna", "It comes out behind a bowling alley. In some place called Pudding Falls. The boys use it. For the shoes.")
-			await say("Barb", "...Behind lane THIRTEEN?")
+			await say("Barb", "...Behind lane thirteen?")
 			await say("Glorna", "You KNOW it?")
 			await say("Barb", "I'm in the middle of a game there.")
-			await say("Glorna", "Oh, dear. It's SUNDAY.")
+			await say("Glorna", "Oh, dear. It's Sunday.")
 			await say("Barb", "It's WHAT?")
 			await say("Barb", "I've got a perfect game going! I've got one ball left! And I promised that boy a flashlight!")
 			await say("Glorna", "Then throw it from here.")
@@ -577,7 +577,7 @@ func steps() -> Array:
 			await say("Barb", "I don't look, hon. It's rude to look.")
 			await say("Glorna", "Barb? I don't... I don't have many... Would you want a coffee? Some time?")
 			var i := await g.ask(["\"What are you doing Thursday?\"", "\"I thought you'd never ask.\"", "\"Only if you let me do the lids.\""])
-			await say("Barb", ["What are you doing Thursday?", "I thought you'd never ask.", "Only if you let me sort out those LIDS."][i])
+			await say("Barb", ["What are you doing Thursday?", "I thought you'd never ask.", "Only if you let me sort out those lids."][i])
 			await say("Glorna", "Thursday.")
 			await say("Barb", "Thursday.")
 			await say("Glorna", "What about the boys? Do we TELL them?")
@@ -596,8 +596,8 @@ func steps() -> Array:
 			g.ui.fade(0.0, 1.2)
 			await g.wait(1.4)
 			await say("Ida, 1989", "Rule nineteen. Nobody leaves until the last ball stops rolling.")
-			await say("Wanda, 1989", "Ida. It's been three DAYS.")
-			await say("Ida, 1989", "It hasn't STOPPED, Wanda. It hasn't been THROWN.")
+			await say("Wanda, 1989", "Ida. It's been three days.")
+			await say("Ida, 1989", "It hasn't STOPPED, Wanda. It hasn't been thrown.")
 			g.hush()
 			Sound.play("roll")
 			await g.wait(1.0)
@@ -618,10 +618,10 @@ func steps() -> Array:
 			g.norb.visible = true
 			g.cam_back()
 			await say("Barb", "Sorry I'm late. What did I miss?")
-			await say("Wanda, 1989", "BARB! Where have you BEEN?")
+			await say("Wanda, 1989", "BARB! Where have you been?")
 			await say("Barb", "...The car wouldn't start.")
 			await say("Ida, 1989", "There isn't a car, Barbara. There's a very clean rectangle.")
-			await say("Wanda, 1989", "It's like you were ABDUCTED.")
+			await say("Wanda, 1989", "It's like you were abducted.")
 			await say("Barb", "...")
 			await say("Barb", "Ida, honey. I've got us a team name.")
 			g.hush()
@@ -637,7 +637,7 @@ func steps() -> Array:
 			await say("Barb", "Knock knock.")
 			await say("Little Norb", "...Password.")
 			await say("Barb", "\"Password.\"")
-			await say("Little Norb", "You said you were going to the CAR.")
+			await say("Little Norb", "You said you were going to the car.")
 			await say("Barb", "I know, sweetheart. I'm so sorry.")
 			await say("Little Norb", "That was sixty one hours. I counted. I did it in tenders.")
 			await say("Little Norb", "Brad said you weren't coming back. I said ACTUALLY, you were.")
@@ -648,9 +648,9 @@ func steps() -> Array:
 			await g.wait(1.2)
 			var i := await g.ask(["\"What makes you say that?\"", "\"What would you do, if it was?\"", "(Fix his collar.)"])
 			await say("Barb", ["What makes you say that, hon?", "What would you do, if it was?", "You've got frosting on you, hon. Hold still."][i])
-			await say("Little Norb", "Because you PROMISED. So it had to be something really big.")
+			await say("Little Norb", "Because you promised. So it had to be something really big.")
 			await say("Little Norb", "I had a plan. If you didn't come back, I was going to get a radio. And a really big antenna. And I was going to find them.")
-			await say("Little Norb", "And I was going to tell them to give you BACK.")
+			await say("Little Norb", "And I was going to tell them to give you back.")
 			g.hush()
 			await g.wait(2.0)
 			await say("Barb", "...")
@@ -661,8 +661,8 @@ func steps() -> Array:
 			await g.wait(1.0)
 			await say("Barb", "I lost your flashlight, hon. I gave it to somebody who needed it. But he sent you this.")
 			Sound.play("clue")
-			await say("Little Norb", "It's HUMMING.")
-			await say("Walt, 1989", "Is that... Barb, is that a CRYSTAL? That's a GOOD one. Where on EARTH did you...")
+			await say("Little Norb", "It's humming.")
+			await say("Walt, 1989", "Is that... Barb, is that a crystal? That's a GOOD one. Where on Earth did you...")
 			await say("Barb", "Not on Earth, no.")
 			await say("Little Norb", "What does it do?")
 			s.score("mom")
@@ -767,7 +767,7 @@ class Sew extends Mini:
 class Eleven extends Mini:
 	## She never misses. The bowling isn't the hard part. The hard part is everybody who wants something in between.
 	const JOBS := [["left", "Brad's got a splinter.", "He'll live."], ["right", "The phone. It's your sister.", "It's her hip."], ["up", "Norb wants a napkin.", "Both hands, hon."], ["down", "Your slipper's coming off.", "There we go."],
-		["left", "Wanda needs a hug.", "You're doing GREAT."], ["right", "Somebody's put a cup down with no coaster.", "Honestly."], ["up", "Walt's explaining a fuse.", "That's nice, Walter."], ["down", "There's a gutter ball. It's not yours. It's sad.", "Up you come, sweetie."]]
+		["left", "Wanda needs a hug.", "You're doing great."], ["right", "Somebody's put a cup down with no coaster.", "Honestly."], ["up", "Walt's explaining a fuse.", "That's nice, Walter."], ["down", "There's a gutter ball. It's not yours. It's sad.", "Up you come, sweetie."]]
 	const WAY := {"left": Vector2.LEFT, "right": Vector2.RIGHT, "up": Vector2.UP, "down": Vector2.DOWN}
 	var turn := 0
 	var jobs: Array = []

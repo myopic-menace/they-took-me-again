@@ -8,73 +8,73 @@ extends RefCounted
 ## A thing never goes down where it would stop him getting to anything else, so no arrangement can block the story.
 
 const HATS := [["lr_crown", "The Paper Crown", "From a children's meal. Mom's kept it since 1991. It still fits. I've been a KING this whole time.", "won"]]
-const MEDALS := {"lr_king": ["Lord Of The Basement", "I've had seven guests. SEVEN. That's six more than ever.", "Impress all seven guests who come to see the lair."], "lr_fort": ["Fort Crunch", "It'll stand for a thousand years. Or until somebody wants a chip.", "Finish the snack fort."], "lr_sets": ["Interior Decorator", "It's all about the FLOW. The flow's blocked by a tub.", "Put out seven matching sets, one time or another."], "lr_cover": ["Cover Star", "Ten covers. My mother's got them ALL. The mailman's got one.", "Be on the front of Modern Basement, every issue."], "lr_air": ["Fresh Air", "I felt a DRAFT. I've never had my own draft before.", "Get the basement down to Stuffy 10 or less."]}
+const MEDALS := {"lr_king": ["Lord Of The Basement", "I've had seven guests. SEVEN. That's six more than ever.", "Impress all seven guests who come to see the lair."], "lr_fort": ["Fort Crunch", "It'll stand for a thousand years. Or until somebody wants a chip.", "Finish the snack fort."], "lr_sets": ["Interior Decorator", "It's all about the flow. The flow's blocked by a tub.", "Put out seven matching sets, one time or another."], "lr_cover": ["Cover Star", "Ten covers. My mother's got them all. The mailman's got one.", "Be on the front of Modern Basement, every issue."], "lr_air": ["Fresh Air", "I felt a draft. I've never had my own draft before.", "Get the basement down to Stuffy 10 or less."]}
 const ROOM := Rect2(1, 1, 9, 9)
 ## Everything: [id, name, where ("floor", "wall", "flat"), points (0 if it's found), majesty, comfort, weirdness, smell, what he says about it]
 const THINGS := [
-	["rope", "Velvet rope", "floor", 1, 3, 0, 0, 0, "It's there to keep people OUT. It's never been tested."],
+	["rope", "Velvet rope", "floor", 1, 3, 0, 0, 0, "It's there to keep people out. It's never been tested."],
 	["fern", "Plastic fern", "floor", 1, 1, 2, 0, 0, "I water it. It seems rude not to."],
 	["candle", "Candle: Grandpa's Garage", "floor", 1, 0, 2, 0, -12, "Oil, sawdust, and a radio that's always on low. It's the best one they do."],
 	["lights", "String lights", "wall", 1, 1, 3, 0, 0, "One bulb went, so they all went. I replaced sixty bulbs. It was the plug."],
-	["fan", "Box fan", "floor", 1, 0, 1, 0, -12, "It's the same air. It just feels like it's got PLANS."],
-	["trees", "Sixteen little paper trees", "wall", 1, 0, 0, 1, -14, "One's for a car. Sixteen's a FOREST."],
-	["globe", "Globe", "floor", 2, 2, 0, 2, 0, "It's got one country too many. I've counted. I've written to the COUNTRY."],
-	["knight", "Suit of armor", "floor", 3, 5, 0, 1, 0, "He's got one arm. He's never complained. That's CHIVALRY."],
-	["couch", "Half a couch", "floor", 0, 0, 4, 1, 6, "It's the left half. The right half's with HER."],
+	["fan", "Box fan", "floor", 1, 0, 1, 0, -12, "It's the same air. It just feels like it's got plans."],
+	["trees", "Sixteen little paper trees", "wall", 1, 0, 0, 1, -14, "One's for a car. Sixteen's a forest."],
+	["globe", "Globe", "floor", 2, 2, 0, 2, 0, "It's got one country too many. I've counted. I've written to the country."],
+	["knight", "Suit of armor", "floor", 3, 5, 0, 1, 0, "He's got one arm. He's never complained. That's chivalry."],
+	["couch", "Half a couch", "floor", 0, 0, 4, 1, 6, "It's the left half. The right half's with her."],
 	["cone", "Traffic cone lamp", "floor", 0, 0, 2, 3, 0, "It was a cone. I put a bulb in it. Now it's a cone that KNOWS something."],
 	["barrel", "Barrel table", "floor", 0, 1, 2, 1, 0, "It says \"PICKLES 1974\". I haven't looked. I'm not ready."],
-	["sign", "Road sign: NO OUTLET", "wall", 0, 0, 0, 3, 0, "It was lying down. A sign that's lying down is just a METAL."],
+	["sign", "Road sign: NO OUTLET", "wall", 0, 0, 0, 3, 0, "It was lying down. A sign that's lying down is just a metal."],
 	["brenda", "Brenda", "floor", 0, 0, 0, 4, 0, "That's Brenda. She was in ladies' coats. She doesn't talk about it."],
 	["fishy", "A fish on a board", "wall", 0, 1, 0, 3, 4, "You press the button, and he sings. I've lost the button. He still sings."],
-	["stain", "Rug in the shape of a stain", "flat", 0, 0, 3, 1, 0, "It's covering a stain. In the shape of a RUG."],
+	["stain", "Rug in the shape of a stain", "flat", 0, 0, 3, 1, 0, "It's covering a stain. In the shape of a rug."],
 	["signal", "Traffic light", "floor", 0, 1, 0, 3, 0, "It still works. I waited fifteen minutes to get to bed."],
-	["tub", "A bathtub", "floor", 0, 1, 3, 2, -6, "There's no taps. It isn't for WASHING. I THINK in it."],
-	["tapestry", "Tapestry of a hunt", "wall", 2, 4, 1, 0, 0, "Six men and a dog, chasing a pig. If you look closely, the pig's WINNING."],
-	["portrait", "Portrait of him", "wall", 3, 5, 0, 1, 0, "I posed for it. The painter asked me to stop TALKING. I said nobody'd know who it WAS."],
+	["tub", "A bathtub", "floor", 0, 1, 3, 2, -6, "There's no taps. It isn't for washing. I THINK in it."],
+	["tapestry", "Tapestry of a hunt", "wall", 2, 4, 1, 0, 0, "Six men and a dog, chasing a pig. If you look closely, the pig's winning."],
+	["portrait", "Portrait of him", "wall", 3, 5, 0, 1, 0, "I posed for it. The painter asked me to stop talking. I said nobody'd know who it was."],
 	["map", "Map of the county, with string", "wall", 1, 1, 0, 2, 0, "The red string means it's connected. The blue string means I ran out of red."],
 	["disco", "Mirror ball", "flat", 2, 1, 1, 3, 0, "Sixty little mirrors. I'm in ALL of them."],
-	["moat", "The Moat", "flat", 1, 3, 1, 1, 0, "It's a blue rug. You have to go AROUND. I can't stop you. But you'd KNOW."],
+	["moat", "The Moat", "flat", 1, 3, 1, 1, 0, "It's a blue rug. You have to go around. I can't stop you. But you'd know."],
 	["popcorn", "Popcorn cart", "floor", 2, 0, 3, 0, -4, "It's from a movie theater that closed. There's one piece left in it, from the last show."],
-	["bubble", "Bubble lamp", "floor", 1, 0, 2, 2, 0, "It's just water that's had some good NEWS."],
-	["periscope", "Periscope", "floor", 1, 1, 0, 3, 0, "It goes up through the flowerbed. I can see a snail. The snail can see ME."],
+	["bubble", "Bubble lamp", "floor", 1, 0, 2, 2, 0, "It's just water that's had some good news."],
+	["periscope", "Periscope", "floor", 1, 1, 0, 3, 0, "It goes up through the flowerbed. I can see a snail. The snail can see me."],
 	["jukebox", "Jukebox", "floor", 0, 1, 3, 1, 0, "It's got one record. It's the B side. It's the B side on BOTH sides."],
 	["meter", "Parking meter", "floor", 0, 0, 0, 3, 0, "I put a quarter in it every hour. I'd get a TICKET otherwise. From me."],
 	["gator", "Inflatable alligator", "floor", 0, 0, 2, 3, 0, "He leaks. So do I. We top each other up."],
-	["clock", "Cuckoo clock", "wall", 0, 1, 1, 2, 0, "It's six minutes slow. The bird's doing its BEST."],
-	["booth", "Booth from the Greasy Comet", "floor", -1, 1, 5, 0, 2, "Booth four. I've cried in it twice. Now I can do it at HOME."],
-	["strip", "Glowing strips", "wall", -1, 2, 2, 2, 0, "They change color with my MOOD. They've been on beige for a week."],
+	["clock", "Cuckoo clock", "wall", 0, 1, 1, 2, 0, "It's six minutes slow. The bird's doing its best."],
+	["booth", "Booth from the Greasy Comet", "floor", -1, 1, 5, 0, 2, "Booth four. I've cried in it twice. Now I can do it at home."],
+	["strip", "Glowing strips", "wall", -1, 2, 2, 2, 0, "They change color with my mood. They've been on beige for a week."],
 	["normal", "A NORMAL LAMP", "floor", -1, 0, 1, 5, 0, "Steve gave it to me. It's warm. It isn't plugged in."],
 	["barrier", "Sheriff's barricade", "floor", -1, 3, 0, 2, 0, "\"DO NOT CROSS.\" I've crossed it. I live DANGEROUSLY, near my own bed."],
 	["drawers", "Card catalog", "floor", -1, 4, 1, 1, 0, "Every thought I've ever had, by subject. There's a lot under \"HAM\"."],
 	["lookout", "Binoculars on a stand", "floor", -1, 1, 0, 4, 0, "She gave me her SECOND best ones. They're still pointing at our house."],
-	["sword", "The Blade, on its stand", "floor", -2, 6, 0, 1, 0, "It rests. It has earned it. It's cut a MELON."],
-	["case", "Display case", "floor", -3, 3, 0, 1, 0, "They can see OUT. I hadn't thought about that."],
+	["sword", "The Blade, on its stand", "floor", -2, 6, 0, 1, 0, "It rests. It has earned it. It's cut a melon."],
+	["case", "Display case", "floor", -3, 3, 0, 1, 0, "They can see out. I hadn't thought about that."],
 	["neon", "Neon sign: LAIR", "wall", -3, 2, 0, 3, 0, "It buzzes. It buzzes the word \"LAIR\"."],
-	["fizz", "Fizz machine", "floor", -3, 1, 4, 1, 0, "My own machine. In my own ROOM."],
+	["fizz", "Fizz machine", "floor", -3, 1, 4, 1, 0, "My own machine. In my own room."],
 	["massage", "Massage chair", "floor", -3, 1, 6, 0, 0, "It's got five settings. They're all \"FISTS\"."],
 	["gong", "The Gong", "floor", -3, 4, 0, 2, 0, "It's for announcements. I've got a LOT of announcements."],
-	["tank", "Castle, in a fish tank", "floor", -3, 2, 1, 2, 0, "There's a castle. There's no fish. They're under SIEGE."],
+	["tank", "Castle, in a fish tank", "floor", -3, 2, 1, 2, 0, "There's a castle. There's no fish. They're under siege."],
 	["swing", "Bookcase that swings", "floor", -3, 3, 0, 3, 0, "You pull the third book, and it swings open. Behind it, there's a wall."],
 	["chandelier", "Chandelier", "flat", -3, 6, 1, 0, 0, "It's got eight bulbs. I've got a nine foot ceiling and an eight foot HAT situation."],
 	["goodrug", "The Good Rug", "flat", -3, 3, 3, 0, 0, "It's not for STEPPING on. It's a rug that's LOOKED at."],
-	["foosball", "Foosball table", "floor", -3, 0, 4, 1, 0, "Me against me. I know all my MOVES."],
-	["bust", "Bust of himself", "floor", -3, 6, 0, 1, 0, "He's ten percent larger than me. He's what I'm growing INTO."],
-	["fog", "Fog machine", "floor", -3, 1, 0, 4, 0, "It's only on low. It's only ever on LOW."],
-	["cooler", "Water cooler", "floor", -3, 0, 2, 1, 0, "It's where people talk at work. I stand here. I'm READY."],
-	["pinball", "Pinball table", "floor", -3, 1, 5, 3, 0, "It's called THE TRUTH IS UP HERE. It's down here. That's the first CLUE."],
-	["tall", "The Tall Shelf", "floor", -4, 2, 0, 2, 0, "It's for the ones that don't fit in the CASE. Socially."],
+	["foosball", "Foosball table", "floor", -3, 0, 4, 1, 0, "Me against me. I know all my moves."],
+	["bust", "Bust of himself", "floor", -3, 6, 0, 1, 0, "He's ten percent larger than me. He's what I'm growing into."],
+	["fog", "Fog machine", "floor", -3, 1, 0, 4, 0, "It's only on low. It's only ever on low."],
+	["cooler", "Water cooler", "floor", -3, 0, 2, 1, 0, "It's where people talk at work. I stand here. I'm ready."],
+	["pinball", "Pinball table", "floor", -3, 1, 5, 3, 0, "It's called THE TRUTH IS UP HERE. It's down here. That's the first clue."],
+	["tall", "The Tall Shelf", "floor", -4, 2, 0, 2, 0, "It's for the ones that don't fit in the case. Socially."],
 	["bigdie", "A die, to sit on", "floor", -4, 0, 2, 3, 0, "It's got twenty sides. I've sat on eleven of them. Seventeen's the COMFY one."],
 	["tapes", "Tower of tapes", "floor", -4, 0, 1, 2, 0, "Forty hours of a show that ran for thirty. There's a lot of WEATHER on them."],
-	["vexman", "Captain Vex, in cardboard", "floor", -4, 3, 0, 3, 0, "He's life size. We don't know what size his life IS."],
-	["pegs", "Wall for tools", "wall", -5, 2, 0, 2, 0, "There's an outline for every tool. There aren't any TOOLS. It's a memorial."],
-	["ring", "The Big One", "floor", -5, 1, 1, 4, 0, "I've walked all the way around it. There's no front. There's no back. It's just DONUT."],
-	["slot", "Returns box", "floor", -5, 1, 0, 3, 0, "\"RETURNS. WE KNOW.\" It's in MY house now. It's stopped being a threat. It's a FRIEND."],
-	["trap", "Carol", "floor", -5, 0, 1, 3, -2, "She's a flytrap. She keeps the air moving. She's got more teeth than a ZIPPER."],
-	["recline", "The Recliner", "floor", -5, 0, 3, 2, -1, "It leans back. You think that's all it does. Then it leans back MORE."],
+	["vexman", "Captain Vex, in cardboard", "floor", -4, 3, 0, 3, 0, "He's life size. We don't know what size his life is."],
+	["pegs", "Wall for tools", "wall", -5, 2, 0, 2, 0, "There's an outline for every tool. There aren't any tools. It's a memorial."],
+	["ring", "The Big One", "floor", -5, 1, 1, 4, 0, "I've walked all the way around it. There's no front. There's no back. It's just donut."],
+	["slot", "Returns box", "floor", -5, 1, 0, 3, 0, "\"RETURNS. WE KNOW.\" It's in MY house now. It's stopped being a threat. It's a friend."],
+	["trap", "Carol", "floor", -5, 0, 1, 3, -2, "She's a flytrap. She keeps the air moving. She's got more teeth than a zipper."],
+	["recline", "The Recliner", "floor", -5, 0, 3, 2, -1, "It leans back. You think that's all it does. Then it leans back more."],
 	["granddad", "Grandfather clock", "floor", -5, 2, 1, 3, 1, "It strikes thirteen. Everybody else's clock is just too scared to SAY it."],
-	["witness", "Tank, with somebody in it", "floor", -5, 0, 3, 3, 0, "His name's Witness. He's behind the castle. He'll come out when he's ready to TALK."],
-	["wail", "Theremin", "floor", -5, 3, 0, 4, 0, "You play it by not touching it. It's the only instrument that lets you keep your DISTANCE."],
-	["grail", "The Grail", "wall", -4, 8, 0, 1, 0, "Captain Vex, number one. The first printing. I've turned the light down. He's seen enough LIGHT."],
+	["witness", "Tank, with somebody in it", "floor", -5, 0, 3, 3, 0, "His name's Witness. He's behind the castle. He'll come out when he's ready to talk."],
+	["wail", "Theremin", "floor", -5, 3, 0, 4, 0, "You play it by not touching it. It's the only instrument that lets you keep your distance."],
+	["grail", "The Grail", "wall", -4, 8, 0, 1, 0, "Captain Vex, number one. The first printing. I've turned the light down. He's seen enough light."],
 ]
 ## The ones he pays for with his own money (extras/paint.gd has what they look like, and what they do)
 const PRICES := {"case": 35, "neon": 40, "fizz": 90, "massage": 60, "gong": 45, "tank": 40, "swing": 55, "chandelier": 50, "goodrug": 30, "foosball": 45, "bust": 60, "fog": 25, "cooler": 20, "pinball": 100}
@@ -89,15 +89,15 @@ const SETS := [
 	["road", "The Road Home", ["cone", "sign", "signal", "meter"], {"w": 4}, "You could drive through here. You'd have to STOP a lot."],
 	["garage", "Grandpa's Garage", ["candle", "barrel", "trees", "fan"], {"s": -10}, "It smells like a man who knows where his wrench is."],
 	["diner", "The Late Shift", ["booth", "jukebox", "popcorn"], {"c": 4}, "All I need's a waitress who's disappointed in me. MOTHER?"],
-	["water", "The Water Feature", ["tub", "fishy", "moat", "gator"], {"c": 2, "w": 2}, "It's a whole ecosystem. There's no water. That's what makes it SAFE."],
-	["watch", "The Watch Room", ["map", "globe", "periscope", "lookout"], {"w": 2, "m": 2}, "Nothing gets past me. Nothing's TRIED."],
-	["club", "Club Basement", ["lights", "strip", "disco", "bubble"], {"c": 2, "w": 2}, "There's a dress code. I'm the only one who meets it. I'm the only one HERE."],
-	["office", "The Executive Floor", ["cooler", "massage", "bust", "fizz"], {"m": 2, "c": 2}, "I've promoted myself. I had to let some people GO. It was the cat."],
-	["palace", "The Palace", ["chandelier", "goodrug", "gong", "tank"], {"m": 4}, "All it needs is a servant. ...She says she'll be down in a MINUTE."],
+	["water", "The Water Feature", ["tub", "fishy", "moat", "gator"], {"c": 2, "w": 2}, "It's a whole ecosystem. There's no water. That's what makes it safe."],
+	["watch", "The Watch Room", ["map", "globe", "periscope", "lookout"], {"w": 2, "m": 2}, "Nothing gets past me. Nothing's tried."],
+	["club", "Club Basement", ["lights", "strip", "disco", "bubble"], {"c": 2, "w": 2}, "There's a dress code. I'm the only one who meets it. I'm the only one here."],
+	["office", "The Executive Floor", ["cooler", "massage", "bust", "fizz"], {"m": 2, "c": 2}, "I've promoted myself. I had to let some people go. It was the cat."],
+	["palace", "The Palace", ["chandelier", "goodrug", "gong", "tank"], {"m": 4}, "All it needs is a servant. ...She says she'll be down in a minute."],
 ]
 ## "Modern Basement", and what it wants to see on the cover: [the issue, what it wants, the letter, what they print]
 const ISSUES := [
-	["Cozy Corners", {"c": 12}, "Dear reader: is your basement SOFT? Send a picture of somewhere to sit.", "\"We sat down. It took three of us to get up.\""],
+	["Cozy Corners", {"c": 12}, "Dear reader: is your basement soft? Send a picture of somewhere to sit.", "\"We sat down. It took three of us to get up.\""],
 	["Found Objects", {"curb": 4}, "Dear reader: one man's curb is another man's cover.", "\"All of this was free. You can tell. It's wonderful.\""],
 	["The Glow Issue", {"lamps": 4}, "Dear reader: show us your lamps. All your lamps.", "\"Our photographer has asked for the afternoon off, and an eye test.\""],
 	["Less Is Less", {"few": 3, "c": 5}, "Dear reader: three things. No more. Still comfortable, please.", "\"He let go of so much. You can see it in the pile behind the door.\""],
@@ -114,31 +114,31 @@ const FLAVORS := ["Ranch Regret", "Extra Beige", "Cheese (Alleged)", "Sour Cream
 const THRONE := [
 	[1, "Armrests", "Two of them. One for each opinion."],
 	[1, "The platform", "It's a pallet. It's four inches up. The AIR'S different up here."],
-	[2, "The backrest of yardsticks", "Eleven yardsticks, fanned out. It's thirty three feet of POWER."],
+	[2, "The backrest of yardsticks", "Eleven yardsticks, fanned out. It's thirty three feet of power."],
 	[2, "The canopy", "It's a shower curtain. There are ducks on it. They're HERALDIC ducks."],
 	[3, "Gold spray paint", "I did it indoors. I saw a horse. The horse called me \"sire\"."],
 ]
-const FORT := ["The foundation. It's crunchy.", "Walls. Real walls. Don't lean on the ranch.", "A gate. It's a flap. You have to know which FLAP.", "Towers. For looking at the washing machine.", "A flag, and a roof. It's finished. It's got a better roof than the HOUSE."]
+const FORT := ["The foundation. It's crunchy.", "Walls. Real walls. Don't lean on the ranch.", "A gate. It's a flap. You have to know which flap.", "Towers. For looking at the washing machine.", "A flag, and a roof. It's finished. It's got a better roof than the house."]
 const SMELLS := [[10, "Fresh. It's unsettling."], [25, "A Room"], [40, "Lived In"], [55, "Vintage"], [70, "Under A House"], [85, "Load Bearing"], [100, "Visible"]]
 ## What makes it stuffy, and how much.
 const NOSE := {
-	"pizza": [24, "An empty box, in an empty box, in an empty box. I stopped at the fourth. It might go DOWN."],
-	"clothes": [20, "A sweater, behind the heater. It's been drying since the SPRING. It's very dry."],
-	"cat": [16, "The Commander's been keeping a fish. For LEVERAGE."],
-	"cans": [10, "Eleven cans, all still fizzing. It sounds like a very small AUDIENCE."],
-	"norb": [14, "It's my thinking cushion. I've been thinking on it since Monday. I've given it a SHAKE."],
-	"wall": [16, "It's behind the paneling. It's a ham. I don't remember a HAM."]}
+	"pizza": [24, "An empty box, in an empty box, in an empty box. I stopped at the fourth. It might go down."],
+	"clothes": [20, "A sweater, behind the heater. It's been drying since the spring. It's very dry."],
+	"cat": [16, "The Commander's been keeping a fish. For leverage."],
+	"cans": [10, "Eleven cans, all still fizzing. It sounds like a very small audience."],
+	"norb": [14, "It's my thinking cushion. I've been thinking on it since Monday. I've given it a shake."],
+	"wall": [16, "It's behind the paneling. It's a ham. I don't remember a ham."]}
 ## [who, what they need, hello, what they ask about a thing, happy, what they leave him]
 const GUESTS := [
 	["Wanda", {"c": 8, "s": 60}, "Well, look at this. It's like a diner with no doors, hon.", "Now what's THAT, sugar?", "I sat down. I didn't want to get up. I don't say that about much.", "booth"],
-	["Kiran", {"w": 6, "f": 2}, "Whoa. You LIVE down here? Like, on purpose?", "Dude. Is that legal?", "This is the best room I've ever been in. I'm not being ironic. It's FRIGHTENING.", "strip"],
+	["Kiran", {"w": 6, "f": 2}, "Whoa. You LIVE down here? Like, on purpose?", "Dude. Is that legal?", "This is the best room I've ever been in. I'm not being ironic. It's frightening.", "strip"],
 	["Sheriff Buckley", {"m": 9, "s": 55}, "I'm not here as the law. The hat's just on.", "And you've got a receipt for that?", "Now THAT'S a chair. I saluted it. It just happened.", "barrier"],
 	["Regular Steve", {"w": 13}, "HELLO. I AM INSIDE YOUR HOUSE WITH PERMISSION.", "WHAT DOES THIS ONE EAT.", "THIS IS VERY LIKE MY HOME. I MEAN MY HOUSE. I MEAN NOTHING.", "normal"],
-	["Ms. Quill", {"m": 11, "s": 30}, "I can give you ten minutes, Mr. Plunkett. I've brought my own chair.", "And how is that FILED?", "Orderly. Grand. And I can breathe. I'm going to have to rewrite your card.", "drawers"],
-	["Mrs. Hendershot", {"c": 11, "w": 11, "s": 40}, "So this is where the noises are.", "I've been wondering about that one. Since MARCH.", "I couldn't find anything wrong. I've been here an hour. I'm FURIOUS.", "lookout"],
+	["Ms. Quill", {"m": 11, "s": 30}, "I can give you ten minutes, Mr. Plunkett. I've brought my own chair.", "And how is that filed?", "Orderly. Grand. And I can breathe. I'm going to have to rewrite your card.", "drawers"],
+	["Mrs. Hendershot", {"c": 11, "w": 11, "s": 40}, "So this is where the noises are.", "I've been wondering about that one. Since March.", "I couldn't find anything wrong. I've been here an hour. I'm furious.", "lookout"],
 	["Mom", {"m": 15, "c": 14, "s": 30, "t": 5}, "Is it all right to come down, hon? I knocked. I always knock.", "And what's this one, sweetie?", "", ""],
 ]
-const NEED := {"m": ["Majesty", "It could be GRANDER in here."], "c": ["Comfort", "There's nowhere soft to sit."], "w": ["Weirdness", "It's a bit... normal."], "s": ["Stuffy", "It's a bit close down here. Is there a window? ...No."], "f": ["Snack fort", "I heard there was a FORT."], "t": ["Throne", "Is that chair finished?"]}
+const NEED := {"m": ["Majesty", "It could be GRANDER in here."], "c": ["Comfort", "There's nowhere soft to sit."], "w": ["Weirdness", "It's a bit... normal."], "s": ["Stuffy", "It's a bit close down here. Is there a window? ...No."], "f": ["Snack fort", "I heard there was a fort."], "t": ["Throne", "Is that chair finished?"]}
 
 
 static func box() -> Dictionary:
@@ -259,7 +259,7 @@ static func _cover(s: Story) -> void:
 	box()["issue"] = num("issue") + 1
 	box()["post"] = G.seconds + 600.0
 	G.points += 1
-	await g.talk([["Norb", "I'm on the COVER. It says:"], ["Norb", q[3]]])
+	await g.talk([["Norb", "I'm on the cover. It says:"], ["Norb", q[3]]])
 	Sound.play("win")
 	g.ui.toast("Modern Basement: %s" % q[0], "%d of %d covers. +1 Good Boy Point" % [num("issue"), ISSUES.size()], Color("ffb070"))
 
@@ -312,11 +312,11 @@ static func people(p: Place) -> void:
 					sub("at").erase(q[0])
 		if sub("at").has("fort"): _put(p, "fort", sub("at").fort[0], sub("at").fort[1], sub("at").fort[2])
 	_throne(p)
-	if score().s > 85 and not p.things.has("lr_flies"): p.put("lr_flies", 4.7, 7.6, 0, {}, {"id": "lr_flies", "name": "The air", "free": true, "look": "It's so stuffy, it's got a SHAPE. I've named it Roland. He's a good listener.", "reach": 0.9})
+	if score().s > 85 and not p.things.has("lr_flies"): p.put("lr_flies", 4.7, 7.6, 0, {}, {"id": "lr_flies", "name": "The air", "free": true, "look": "It's so stuffy, it's got a shape. I've named it Roland. He's a good listener.", "reach": 0.9})
 
 
 ## He's got a plan.
-const NEWS := {"lair": {"when": ["board", 9], "in": "basement", "thing": "lr_plans", "say": ["The Master Plan", "It's on the floor by the comics. This isn't a basement. It's a LAIR."], "c": "ffb070"}}
+const NEWS := {"lair": {"when": ["board", 9], "in": "basement", "thing": "lr_plans", "say": ["The Master Plan", "It's on the floor by the comics. This isn't a basement. It's a lair."], "c": "ffb070"}}
 
 
 static func _throne(p: Place) -> void:
@@ -428,7 +428,7 @@ static func use(s: Story, id: String) -> bool:
 		g.near = ""
 		Sound.play("item")
 		g.ui.toast(q[1], "It's in the basement. Place it with The Master Plan.", Color("ffb070"))
-		g.bark(Fresh.of(["Somebody threw this OUT. Somebody's got no vision.", "I'll carry it home under the coat. It's a big coat.", "One man's trash is ALSO mine.", "There's nothing wrong with this. It's just been lonely.", "I had one of these in my head already. It goes by the lamp."]))
+		g.bark(Fresh.of(["Somebody threw this out. Somebody's got no vision.", "I'll carry it home under the coat. It's a big coat.", "One man's trash is ALSO mine.", "There's nothing wrong with this. It's just been lonely.", "I had one of these in my head already. It goes by the lamp."]))
 		G.save()
 	elif id.begins_with("lr_crate"):
 		var k := int(id.substr(8))
@@ -452,12 +452,12 @@ static func spare() -> int:
 static func _thing(g: Game, id: String) -> void:
 	var line: String = find(id)[8]
 	match id:
-		"brenda": line = [line, "Brenda? ...She's thinking.", "She says it's the lizards. She DIDN'T. But she would.", "I moved her arm on Sunday. She moved it back."].pick_random()
+		"brenda": line = [line, "Brenda? ...She's thinking.", "She says it's the lizards. She didn't. But she would.", "I moved her arm on Sunday. She moved it back."].pick_random()
 		"fishy": Sound.play("hum")
 		"signal": Sound.play("clunk", -6.0)
 		"tub":
 			G.nerve = minf(1.0, G.nerve + 0.2)
-			line = [line, "No water. Water's a DISTRACTION.", "Eureka. ...No. It's gone."].pick_random()
+			line = [line, "No water. Water's a distraction.", "Eureka. ...No. It's gone."].pick_random()
 		"couch", "booth": G.nerve = minf(1.0, G.nerve + 0.2)
 	g.bark(line)
 
@@ -468,7 +468,7 @@ static func _fort(s: Story) -> void:
 		g.bark(FORT[num("fort") - 1])
 		return
 	var said: Array = [
-		[["Norb", "Halt. Who goes there?"], ["Norb", "It's me."], ["Norb", "What's the password?"], ["Norb", "I'm not telling you. You might be ANYBODY."], ["Norb", "...Correct."]],
+		[["Norb", "Halt. Who goes there?"], ["Norb", "It's me."], ["Norb", "What's the password?"], ["Norb", "I'm not telling you. You might be anybody."], ["Norb", "...Correct."]],
 		[["Norb", "It's quiet in here. It's all crumbs and quiet."], ["Norb", "I ate the north wall. Tactically."]],
 		[["Mom", "Are you in the fort, hon?"], ["Norb", "There's no fort, Mother."], ["Mom", "All right. I'll put your sandwich by the no fort."]],
 		[["Norb", "I've drawn up a constitution. Article one: no shoes."], ["Norb", "Article two: no other people."], ["Norb", "There's no article three. It's a very GOOD constitution."]]]
@@ -530,7 +530,7 @@ static func _plans(s: Story) -> void:
 				else: back_again(g.place)
 				if g.norb and g.place.grid.is_point_solid(g.place.cell(g.norb.position)): g.norb.position = g.place.nearest_free(g.norb.position)
 				Sound.play("thump")
-				g.bark("It's all in the pile. It echoes. I don't like what it's SAYING." if m.pick[0] == "clear" else "Everything's back. I missed it. I missed the CONE.")
+				g.bark("It's all in the pile. It echoes. I don't like what it's saying." if m.pick[0] == "clear" else "Everything's back. I missed it. I missed the cone.")
 				break
 			"cover":
 				await _cover(s)
@@ -544,13 +544,13 @@ static func _plans(s: Story) -> void:
 static func _sniff(g: Game) -> void:
 	var dirty: Array = NOSE.keys().filter(func(k: String) -> bool: return G.seconds - float(sub("cleaned").get(k, -99999.0)) > 300.0)
 	if dirty.is_empty():
-		g.bark("I've just done it. It needs time to come BACK.")
+		g.bark("I've just done it. It needs time to come back.")
 		return
 	var m := Sniff.new({"what": dirty})
 	await g.play(m)
 	for k: String in m.found: sub("cleaned")[k] = G.seconds
 	if m.found.is_empty():
-		g.bark("I couldn't find it. It's found ME.")
+		g.bark("I couldn't find it. It's found me.")
 		return
 	box()["sniffs"] = num("sniffs") + 1
 	var n: int = score().s
@@ -628,7 +628,7 @@ static func guest(s: Story, who: String) -> void:
 		await g.say(who, line)
 		await g.say("Norb", Fresh.of(["It's a WORK IN PROGRESS. So's the pyramids.", "I'll be taking that to the committee. I'm the committee.", "Noted. And RESENTED.", "I'll fix it. I'll fix it by getting used to it.", "She's right. I'm not telling her."]))
 	elif who == "Mom":
-		for l: Array in [["Mom", "Oh, Norbert."], ["Mom", "When your father left all his boxes down here, I thought, well, that's what it is now. It's where things go."], ["Mom", "And you went and made it a PLACE."], ["Norb", "It's a lair, Mother."], ["Mom", "It's a lovely lair, hon."], ["Mom", "I've got something. You had it on for three days, when you were little. You wouldn't take it off in the tub."]]: await g.say(l[0], l[1])
+		for l: Array in [["Mom", "Oh, Norbert."], ["Mom", "When your father left all his boxes down here, I thought, well, that's what it is now. It's where things go."], ["Mom", "And you went and made it a place."], ["Norb", "It's a lair, Mother."], ["Mom", "It's a lovely lair, hon."], ["Mom", "I've got something. You had it on for three days, when you were little. You wouldn't take it off in the tub."]]: await g.say(l[0], l[1])
 	else: await g.say(who, q[4])
 	g.hush()
 	await g.ui.fade(1.0, 0.3)
@@ -642,7 +642,7 @@ static func guest(s: Story, who: String) -> void:
 	else:
 		sub("own")[q[5]] = true
 		G.points += 2
-		g.ui.toast(find(q[5])[1], "%s left it. And two Good Boy Points, from Mom, for having a FRIEND." % who, Color("ffb070"))
+		g.ui.toast(find(q[5])[1], "%s left it. And two Good Boy Points, from Mom, for having a friend." % who, Color("ffb070"))
 
 
 static func robot(g: Game) -> void:
@@ -734,20 +734,20 @@ static func hobbies() -> Array:
 		if not Blade.box().get("got", false): l.append(["look", "", "The Blade", "not yet", "There's a long box out in the yard. I ordered it myself. I signed for it as \"A Warlord\"."])
 		else:
 			add.call("The Blade: lessons", Blade.done(), Blade.TAPES.size(), "The next tape's out there. The Way is long, and it's on VHS.")
-			if Blade.done() >= Blade.TAPES.size(): add.call("The Blade: rivals", Blade.beaten(), Blade.RIVALS.size(), "%s wants a turn. At the TV in the yard." % Blade.RIVALS[mini(Blade.beaten(), Blade.RIVALS.size() - 1)][0], "I'll take on the whole street at once, if they ask NICELY.")
+			if Blade.done() >= Blade.TAPES.size(): add.call("The Blade: rivals", Blade.beaten(), Blade.RIVALS.size(), "%s wants a turn. At the TV in the yard." % Blade.RIVALS[mini(Blade.beaten(), Blade.RIVALS.size() - 1)][0], "I'll take on the whole street at once, if they ask nicely.")
 	if Mint.ready():
 		var left: int = Mint.PACKS.size() - Mint.sub("packs").size()
-		add.call("Cards", Mint.found(), Mint.CARDS.size(), "%d pack%s still lying about. After that it's swaps, and beating people." % [left, "" if left == 1 else "s"] if left > 0 else "The packs are all found. The rest are in people's drawers. Talk to them about CARDS.")
+		add.call("Cards", Mint.found(), Mint.CARDS.size(), "%d pack%s still lying about. After that it's swaps, and beating people." % [left, "" if left == 1 else "s"] if left > 0 else "The packs are all found. The rest are in people's drawers. Talk to them about cards.")
 		add.call("Small plastic people", Mint.figs(), Mint.FIGS.size(), "They're on the ground somewhere. In eight different kinds of danger.")
-		add.call("Who'd Win", Mint.beaten(), Mint.TABLE.size(), "Somebody in town still thinks they're better than me at RECTANGLES.")
-		if Mint.beaten() >= 4: add.call("The Kitchen Table Open", mini(1, int(Mint.box().get("cups", 0))), 1, "It's held at The Collection. I'm the host. I'm also the FAVORITE.", "I've won it %d time%s. The mug's full of smaller mugs." % [int(Mint.box().get("cups", 0)), "" if int(Mint.box().get("cups", 0)) == 1 else "s"])
+		add.call("Who'd Win", Mint.beaten(), Mint.TABLE.size(), "Somebody in town still thinks they're better than me at rectangles.")
+		if Mint.beaten() >= 4: add.call("The Kitchen Table Open", mini(1, int(Mint.box().get("cups", 0))), 1, "It's held at The Collection. I'm the host. I'm also the favorite.", "I've won it %d time%s. The mug's full of smaller mugs." % [int(Mint.box().get("cups", 0)), "" if int(Mint.box().get("cups", 0)) == 1 else "s"])
 		if Mint.spare() >= 3 or Mint.sub("gilt").size() > 0: add.call("Gold edges", Mint.sub("gilt").size(), Mint.CARDS.size(), "Three spare cards make one gold edge. It's in the binder.")
 	if Snacks.ready():
 		add.call("Snack recipes", Snacks.made(), Snacks.RECIPES.size(), "The notebook at the laboratory has a clue for every one of them. In my HANDWRITING, sadly.")
-		add.call("Cravings", Snacks.fed(), Snacks.WANTS.size(), "Somebody in town's got a craving. They'll say so, if I've got something in my HAND.")
-		if SnackStand.open(): add.call("Snack stand stars", SnackStand.all_stars(), SnackStand.SHIFTS.size() * 3, "It's at the end of the driveway. The people are HUNGRY. Some of them are people.")
+		add.call("Cravings", Snacks.fed(), Snacks.WANTS.size(), "Somebody in town's got a craving. They'll say so, if I've got something in my hand.")
+		if SnackStand.open(): add.call("Snack stand stars", SnackStand.all_stars(), SnackStand.SHIFTS.size() * 3, "It's at the end of the driveway. The people are hungry. Some of them are people.")
 		else: l.append(["look", "", "???", "three recipes", "I've got a business idea. I need three things to SELL first."])
-	if has("pinball"): add.call("Pinball: names beaten", Pinball.beaten(), Pinball.SCORES.size(), "Best yet: %d. Somebody's still ahead. Somebody with an APRON." % Pinball.best())
+	if has("pinball"): add.call("Pinball: names beaten", Pinball.beaten(), Pinball.SCORES.size(), "Best yet: %d. Somebody's still ahead. Somebody with an apron." % Pinball.best())
 	add.call("The lair: guests", sub("guests").size(), GUESTS.size(), "Somebody still hasn't been impressed. They're on their own page.")
 	add.call("The lair: matching sets", sub("sets").size(), SETS.size(), "Some things belong together. It's under Plans.")
 	add.call("Modern Basement covers", num("issue"), ISSUES.size(), "They want a picture. It's under Plans.")
@@ -794,26 +794,26 @@ class Plan extends Mini:
 			for q: Array in Lair.THINGS:
 				if not Lair.has(q[0]) and q[3] == -5: l.append(["none", q[0], q[1], "in a store in town", "It's $%d, at %s. I've stood NEAR it." % [Shops.PRICES[q[0]], Shops.info(Shops.SOLD_AT[q[0]]).name]])
 			for q: Array in Lair.THINGS:
-				if not Lair.has(q[0]) and q[3] <= 0 and q[3] > -3: l.append(["none", q[0], "???", "on a curb" if q[3] == 0 else ("from a guest" if q[3] == -1 else "from the yard"), ["It's out there. By the side of a road. In the RAIN, probably.", "Somebody'll bring it. If they like it down here.", "It has to be EARNED. With tapes."][-q[3]]])
+				if not Lair.has(q[0]) and q[3] <= 0 and q[3] > -3: l.append(["none", q[0], "???", "on a curb" if q[3] == 0 else ("from a guest" if q[3] == -1 else "from the yard"), ["It's out there. By the side of a road. In the RAIN, probably.", "Somebody'll bring it. If they like it down here.", "It has to be earned. With tapes."][-q[3]]])
 		elif page == 1: l = Paint.page()
 		elif page == 2:
 			var n := Lair.num("throne")
-			if n < 5: l.append(["throne", "", "The Throne: " + Lair.THRONE[n][1], "%d point%s" % [Lair.THRONE[n][0], "" if Lair.THRONE[n][0] == 1 else "s"], "%d of 5 done. It began as a chair. We all began as SOMETHING." % n])
-			else: l.append(["none", "", "The Throne", "finished", "There's nothing left to add. I've added the NOTHING."])
+			if n < 5: l.append(["throne", "", "The Throne: " + Lair.THRONE[n][1], "%d point%s" % [Lair.THRONE[n][0], "" if Lair.THRONE[n][0] == 1 else "s"], "%d of 5 done. It began as a chair. We all began as something." % n])
+			else: l.append(["none", "", "The Throne", "finished", "There's nothing left to add. I've added the nothing."])
 			var f := Lair.num("fort")
 			if f < 5: l.append(["fort", "", "Snack fort: level %d" % (f + 1), "2 crates", "%d crate%s to use. They fall off trucks. All over the county." % [Lair.spare(), "" if Lair.spare() == 1 else "s"]])
-			if f > 0: l.append(["move", "", "Move the snack fort", "", "It's never moved in its LIFE. I'll need you to be brave."])
+			if f > 0: l.append(["move", "", "Move the snack fort", "", "It's never moved in its life. I'll need you to be brave."])
 			var s: int = Lair.score().s
-			l.append(["nose", "", "Find out why it's so stuffy", "%d, %s" % [s, Lair.smell(s)], "Follow the nose. It's the only part of me that's TRAINED."])
+			l.append(["nose", "", "Find out why it's so stuffy", "%d, %s" % [s, Lair.smell(s)], "Follow the nose. It's the only part of me that's trained."])
 			var i := Lair.num("issue")
 			if i < Lair.ISSUES.size():
 				var q: Array = Lair.ISSUES[i]
-				if G.seconds < float(Lair.box().get("post", 0.0)): l.append(["none", "", "Modern Basement", "in the mail", "The next issue's on its way. I've told the mailman to HURRY. He tipped his hat. I tipped mine."])
+				if G.seconds < float(Lair.box().get("post", 0.0)): l.append(["none", "", "Modern Basement", "in the mail", "The next issue's on its way. I've told the mailman to hurry. He tipped his hat. I tipped mine."])
 				else:
 					var want := ""
 					for k: String in q[1]: want += ("" if want == "" else ", ") + Lair.ASKS[k] % q[1][k] + (" (it's %d)" % Lair.count(k) if k not in ["m", "c", "w"] else "")
 					l.append(["cover", "", "Modern Basement: " + q[0], "take the picture" if Lair.short_of(q[1]).is_empty() else "not yet", "%s It wants: %s." % [q[2], want]])
-			if not (Lair.box().get("kept", {}) as Dictionary).is_empty(): l.append(["back", "", "Put it all back", "%d things" % Lair.box().kept.size(), "Just how it was. I took a picture. In my MIND."])
+			if not (Lair.box().get("kept", {}) as Dictionary).is_empty(): l.append(["back", "", "Put it all back", "%d things" % Lair.box().kept.size(), "Just how it was. I took a picture. In my mind."])
 			elif Lair.out_().size() > 3: l.append(["clear", "", "Clear the room", "%d things" % Lair.out_().size(), "It all goes in the pile, and I'll remember where it was. I've got a gift."])
 			for q: Array in Lair.SETS:
 				var in_: int = q[2].filter(func(id: String) -> bool: return Lair.sub("at").has(id)).size()
@@ -887,7 +887,7 @@ class Plan extends Mini:
 			"throne": if G.points >= int(Lair.THRONE[Lair.num("throne")][0]): cost = r[3]
 		if cost != "" and sure != r[0] + str(r[1]):
 			sure = r[0] + str(r[1])
-			said = "That's %s, and they don't do refunds. %s again if I'm SURE." % [cost, Controls.key("use")]
+			said = "That's %s, and they don't do refunds. %s again if I'm sure." % [cost, Controls.key("use")]
 			return
 		sure = ""
 		choose()
@@ -924,7 +924,7 @@ class Plan extends Mini:
 					end(1.0)
 					return
 			"paint":
-				if Paint.up(r[1]): said = "That's what's there NOW."
+				if Paint.up(r[1]): said = "That's what's there now."
 				elif not Paint.has(r[1]):
 					if not Purse.spend(Paint.find(r[1])[2], r[2]): said = "He's got $%d. Somebody in town needs something doing. Somebody ALWAYS does." % Purse.cash()
 					else: Paint.sub("own")[r[1]] = true
@@ -1093,7 +1093,7 @@ class Sniff extends Mini:
 	var found: Array = []
 	var digs := 6
 	var holes: Array = []
-	var said := "Sniff about. Dig where it's STUFFIEST."
+	var said := "Sniff about. Dig where it's stuffiest."
 	var puff := 0.0
 	var over_ := false
 	const ROOM_ := Rect2(28, 66, 560, 410)
@@ -1128,7 +1128,7 @@ class Sniff extends Mini:
 		if puff <= 0.0:
 			puff = 1.4
 			Sound.play("puff" if false else "tick", -16.0 + bad(at) * 8.0, 0.7 + bad(at) * 0.7)
-		if left <= 0.0: finish("I have to stop. I can taste COLORS.")
+		if left <= 0.0: finish("I have to stop. I can taste colors.")
 
 	func finish(s: String) -> void:
 		over_ = true

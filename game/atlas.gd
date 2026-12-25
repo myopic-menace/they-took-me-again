@@ -24,7 +24,7 @@ const NOTES := {
 	"sim": [[28, 19, "\"Maple Street\""], [60, 12, "the back of EVERYTHING"], [65, 26, "Options"]],
 	"quest": [[13, 9, "Inn. Soggy."], [18, 22, "Village"], [42, 20, "Bridge (toll?)"], [57, 20, "Forest. Badgers."], [70, 21, "Hall Of Coasters"], [70, 9, "MIRROR"], [83, 10, "Mittens"]],
 	"lint": [[21, 31, "where I fell"], [15, 23, "Town"], [40, 22, "THE GREAT FLOOR"], [61, 22, "Under The Bed"], [75, 29, "Shop"], [19, 8, "a dial??"]],
-	"ohioland": [[9, 30, "way in"], [20, 16, "Traffic. For FUN."], [34, 20, "a LINE"], [20, 42, "Lawn. Don't touch."], [35, 37, "\"food\""], [62, 43, "Stage"], [49, 17, "MY ROOM"]],
+	"ohioland": [[9, 30, "way in"], [20, 16, "Traffic. For fun."], [34, 20, "a LINE"], [20, 42, "Lawn. Don't touch."], [35, 37, "\"food\""], [62, 43, "Stage"], [49, 17, "MY ROOM"]],
 	"court": [[14, 22, "Sign the book"], [14, 14, "Lost things"], [14, 7, "JAIL"], [30, 14, "JUSTICE"], [26, 7, "The judge"], [36, 7, "Evidence"], [44, 15, "Justice snacks"], [44, 7, "Jury. 12 bowls."]],
 	"bunker": [[6, 15, "Way out"], [15, 8, "Reception"], [28, 6, "\"NO.\""], [41, 7, "NOT aliens (sure)"], [13, 21, "Coats"], [22, 21, "Coffee. Beige."], [32, 21, "GAS"], [44, 21, "Reading room"]],
 	"lanes89": [[13, 5, "Lanes"], [28, 5, "PARTY"], [28, 15, "Shoes"], [24, 27, "Cars (OLD)"]],

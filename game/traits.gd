@@ -1,5 +1,5 @@
 class_name Traits
-## Who he is: good points and known issues, picked at the start, and skills that go up by doing things. Mostly sitting.
+## Who he is: good points and known issues, picked on his first trip up, and skills that go up by doing things. Mostly sitting.
 
 ## [id, name, what it costs (or gives back, below nought), what it says, what it does]
 const LIST := [
@@ -13,7 +13,7 @@ const LIST := [
 	["stomach", "Iron Stomach", 2, "It's not \"expired\". It's \"experienced\".", "Food does twice the good."],
 	["breather", "Loud Breather", -3, "You can hear him from the porch. NEXT door's porch.", "Guards notice him from further off."],
 	["flat", "Flat Feet", -3, "They go \"pap\". Pap. Pap. Pap.", "Runs slower, and not as far."],
-	["thirsty", "Always Thirsty", -2, "Water's for fish. Fish that've given UP.", "Fizz runs out faster."],
+	["thirsty", "Always Thirsty", -2, "Water's for fish. Fish that've given up.", "Fizz runs out faster."],
 	["shy", "Easily Peopled", -2, "A man said \"morning\" to him. It took all day.", "People tire him out faster."],
 	["fussy", "Fussy Eater", -2, "Tenders. Plain. Not touching.", "Food does half the good."],
 	["pale", "Indoor Skin", -2, "He's see-through at noon.", "Burns in the sun twice as fast."],
@@ -23,14 +23,14 @@ const LIST := [
 const JOBS := ["Independent Researcher", "Between Things (11 years)", "Forum Moderator (unpaid)", "Night Watchman (his own house)", "Gifted Child (retired)"]
 ## [id, name, what it does, what he says when it goes up]
 const SKILLS := [
-	["explain", "Explaining", "People drop off sooner.", ["I've found a new way to say \"actually\".", "I can do footnotes now. OUT LOUD.", "That one snored before I'd BEGUN.", "I've cut it down to the good parts. It's all good parts.", "Somebody said \"go on\". I think they meant it.", "I drew it in the AIR. They nodded at the air.", "I can do the whole thing between two bus stops.", "He asked a QUESTION. It was \"where's the door\". It still counts.", "I explained it to a parking meter first. As a warm up.", "They finished my sentence. They finished it RIGHT."]],
-	["sneak", "Sneaking", "He's quicker on tiptoe.", ["My knees only click on the way DOWN now.", "I'm like a shadow. A wide one.", "I snuck up on MYSELF.", "The third stair creaks. So I don't have a third stair.", "A cat didn't look up. A CAT.", "I breathed in, and I went behind a lamppost. Nearly all of me.", "I walked past a mirror. Nobody was in it. ...It was a picture.", "It's all in the toes. Nobody credits the toes.", "I sat in a room for an hour. They turned the lights off.", "I said \"boo\", and then I had to say where I WAS."]],
-	["cardio", "Cardio", "Running uses less fizz, and he can keep it up for longer.", ["I ran. On PURPOSE. Don't tell Mother.", "My lungs sent a complaint. In WRITING.", "I've got a second wind. I never used the first.", "I passed a jogger. He was tying his shoe. I PASSED him.", "Something in my leg woke up. It said, \"Who's this?\"", "I ran for a bus I didn't need.", "A man on a bench said I had \"a pace\". I'm having it framed.", "I've learned to breathe in AND out.", "The hat stayed on the whole way. That's technique.", "I wasn't being chased. I checked. I just WENT."]],
-	["rummage", "Rummaging", "There's more in the drawers.", ["I know what's in it by the SQUEAK.", "Every sock tells a story. Usually the same one.", "I've got the fingers of a much worse person.", "It's never the top drawer. It's never EVER the top drawer.", "I put it all back neater. That's how they'll know.", "There's always one key that doesn't fit anything. I love that key.", "I can find a dime in the dark. It says so on the dime.", "You start at the back. The front's what they WANT you to see."]],
-	["talk", "Small Talk", "People wear him out less.", ["I said \"how are you\". And then I WAITED.", "I made it all the way to the weather.", "Somebody laughed. I'd made a joke. It was on PURPOSE.", "I asked about her knee. She's got TWO of them. We did both.", "There was a silence. I didn't put a fact in it.", "I said \"you too\", and it was the right time to say it.", "Somebody waved. I waved back. We were BOTH finished at the same time.", "I remembered his kid's name. He had to look it up."]],
-	["snack", "Snacking", "Food does more good.", ["I can taste the YEAR.", "I've started bringing my own NAPKIN. It's got my initials on it.", "I've stopped chewing the easy ones.", "I had one now, and I saved one for later. Later was the porch.", "I can tell which side it was fried on.", "I shared one. I gave him the good one. I don't know what's happening to me.", "There's a right order. It's crispy, soft, crispy."]],
-	["detect", "Detecting", "Each case he closes is worth 1 more credibility.", ["I'm starting to see how it all fits. It doesn't. But I can SEE it.", "I've got a feeling about this. It's in my neck.", "Everybody's hiding something. Some of it's nice.", "I didn't say anything. I just raised the brim. He told me EVERYTHING.", "It's never who you think. So I've started thinking of somebody else.", "I looked at the shoes first. It's always in the shoes.", "I was wrong twice, and I got there quicker."]],
-	["sit", "Sitting", "Nothing. He just gets better at it.", ["Lower back: loose. Mind: sharp. Chair: warm.", "I've found a new part of the chair.", "There are only four men alive who can sit like this.", "I sat so well that somebody asked me where the restroom was.", "I got up, and the chair stayed DOWN. That's respect.", "I can do a bench now. A bench is hard. There's no arms to help you."]],
+	["explain", "Explaining", "People drop off sooner.", ["I've found a new way to say \"actually\".", "I can do footnotes now. OUT LOUD.", "That one snored before I'd begun.", "I've cut it down to the good parts. It's all good parts.", "Somebody said \"go on\". I think they meant it.", "I drew it in the air. They nodded at the air.", "I can do the whole thing between two bus stops.", "He asked a question. It was \"where's the door\". It still counts.", "I explained it to a parking meter first. As a warm up.", "They finished my sentence. They finished it right."]],
+	["sneak", "Sneaking", "He's quicker on tiptoe.", ["My knees only click on the way DOWN now.", "I'm like a shadow. A wide one.", "I snuck up on myself.", "The third stair creaks. So I don't have a third stair.", "A cat didn't look up. A cat.", "I breathed in, and I went behind a lamppost. Nearly all of me.", "I walked past a mirror. Nobody was in it. ...It was a picture.", "It's all in the toes. Nobody credits the toes.", "I sat in a room for an hour. They turned the lights off.", "I said \"boo\", and then I had to say where I was."]],
+	["cardio", "Cardio", "Running uses less fizz, and he can keep it up for longer.", ["I ran. On purpose. Don't tell Mother.", "My lungs sent a complaint. In writing.", "I've got a second wind. I never used the first.", "I passed a jogger. He was tying his shoe. I PASSED him.", "Something in my leg woke up. It said, \"Who's this?\"", "I ran for a bus I didn't need.", "A man on a bench said I had \"a pace\". I'm having it framed.", "I've learned to breathe in AND out.", "The hat stayed on the whole way. That's technique.", "I wasn't being chased. I checked. I just went."]],
+	["rummage", "Rummaging", "There's more in the drawers.", ["I know what's in it by the squeak.", "Every sock tells a story. Usually the same one.", "I've got the fingers of a much worse person.", "It's never the top drawer. It's never EVER the top drawer.", "I put it all back neater. That's how they'll know.", "There's always one key that doesn't fit anything. I love that key.", "I can find a dime in the dark. It says so on the dime.", "You start at the back. The front's what they WANT you to see."]],
+	["talk", "Small Talk", "People wear him out less.", ["I said \"how are you\". And then I waited.", "I made it all the way to the weather.", "Somebody laughed. I'd made a joke. It was on purpose.", "I asked about her knee. She's got TWO of them. We did both.", "There was a silence. I didn't put a fact in it.", "I said \"you too\", and it was the right time to say it.", "Somebody waved. I waved back. We were BOTH finished at the same time.", "I remembered his kid's name. He had to look it up."]],
+	["snack", "Snacking", "Food does more good.", ["I can taste the year.", "I've started bringing my own napkin. It's got my initials on it.", "I've stopped chewing the easy ones.", "I had one now, and I saved one for later. Later was the porch.", "I can tell which side it was fried on.", "I shared one. I gave him the good one. I don't know what's happening to me.", "There's a right order. It's crispy, soft, crispy."]],
+	["detect", "Detecting", "Each case he closes is worth 1 more credibility.", ["I'm starting to see how it all fits. It doesn't. But I can SEE it.", "I've got a feeling about this. It's in my neck.", "Everybody's hiding something. Some of it's nice.", "I didn't say anything. I just raised the brim. He told me everything.", "It's never who you think. So I've started thinking of somebody else.", "I looked at the shoes first. It's always in the shoes.", "I was wrong twice, and I got there quicker."]],
+	["sit", "Sitting", "Nothing. He just gets better at it.", ["Lower back: loose. Mind: sharp. Chair: warm.", "I've found a new part of the chair.", "There are only four men alive who can sit like this.", "I sat so well that somebody asked me where the restroom was.", "I got up, and the chair stayed down. That's respect.", "I can do a bench now. A bench is hard. There's no arms to help you."]],
 ]
 const TOP := 10
 
@@ -113,7 +113,7 @@ static func food() -> float:
 
 # ================================================================ the form
 class Form extends Mini:
-	## Filled in once, at the start. Good points cost something, and known issues pay for them.
+	## Filled in once, at the reception desk of a spaceship (story.gd, "waiting"). Good points cost something, and known issues pay for them.
 	var at_ := 0
 	var side := 0 # 0 good points, 1 known issues, 2 the job and the button
 	var got: Array = []
@@ -211,7 +211,7 @@ class Form extends Mini:
 		for id: String in all:
 			if got.size() < 5 and (Traits.find(id)[2] < 0 or Traits.spare(got) >= int(Traits.find(id)[2])):
 				got.append(id)
-		said = "That's uncanny. That's HIM."
+		said = "That's uncanny. That's him."
 
 	## How this sort of man gets an answer out of somebody.
 	func _way(id: String) -> String:

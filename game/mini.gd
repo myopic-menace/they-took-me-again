@@ -898,8 +898,8 @@ class Board extends Mini:
 	var glow_ := 0.0
 	var _at := 0 # which one what he said was about
 	static var _missed := 0 # pairs that were wrong, while the story's waiting for the right one
-	const NUDGE := "The Tupperware had letters on it. So did my FILE."
-	const NOPE := ["No. That's crazy. And I know crazy.", "I pinned it. I stared at it. I unpinned it.", "Those two have never met.", "Even the forum wouldn't buy that.", "My string is wasted on this.", "No. They'd have nothing to TALK about.", "It looked so good from across the room.", "That's two facts. They're good facts. They're just not a COUPLE.", "I tried it with my eyes half shut. Still no.", "If that's connected, then so's everything. ...No. One thing at a time.", "I've taken it down. I've apologized to the thumbtack."]
+	const NUDGE := "The Tupperware had letters on it. So did my file."
+	const NOPE := ["No. That's crazy. And I know crazy.", "I pinned it. I stared at it. I unpinned it.", "Those two have never met.", "Even the forum wouldn't buy that.", "My string is wasted on this.", "No. They'd have nothing to TALK about.", "It looked so good from across the room.", "That's two facts. They're good facts. They're just not a couple.", "I tried it with my eyes half shut. Still no.", "If that's connected, then so's everything. ...No. One thing at a time.", "I've taken it down. I've apologized to the thumbtack."]
 
 	func auto() -> void:
 		end()

@@ -30,15 +30,15 @@ const HELLO := {
 	"Beekeeper": ["Forty thousand of them did this. I only drove.", "Nobody's been stung today. It's early.", "They're good workers. They won't discuss the queen."],
 	"Pickle Maker": ["Anything will hold still long enough to pickle.", "Take a toothpick. Take a pickle. Leave the toothpick.", "This batch is mild. This batch is not. I've lost the labels."],
 	"Flower Farmer": ["Smell that one. No, the other one. That one's a sponge.", "They last a week in water. So would I.", "I plant them in rows. They do what they like after that."]}
-const EATEN := {"tomatoes": "I ate it like an APPLE. There's no law. I checked for a law.", "corn": "I bought it from the man who GREW it. There's no middle. Somebody's very upset about that, in an OFFICE.", "squash": "It's a decoration, a dinner and a DOORSTOP. That's three jobs. It ought to have a union.", "onions": "It's all layers. I got to the middle, and it was just more ONION. I should've stopped at the coat.",
-	"honey": "Every spoonful's two million flowers. They've got RECORDS. I'd love to see the records.", "comb": "Six sides. Every time. Nobody TOLD them six. That's how you know somebody told them.", "candle": "It smells like a church and a picnic. I'm saving it for a BLACKOUT. There's one coming.", "sticks": "It's a straw, and it's got honey in it. It's the only straw I TRUST.",
-	"dills": "Crunch. That's not a sound. That's a DECISION.", "beets": "My fingers are pink. I'll have to be careful what I TOUCH. They'd have me in an hour.", "relish": "It's a pickle that's been REDACTED.", "peppers": "It's not hot. It's not. ...I can hear my EARS.",
-	"sunflowers": "They all face the same way. Nobody asks what they're LOOKING at.", "basil": "I'll put it by the basement window. It can keep WATCH.", "moss": "It's just getting on with it. No flowers, no speeches. I bought it a POT.", "bulbs": "You bury it, and you wait six months. That's a dead drop. I've BOUGHT a dead drop."}
+const EATEN := {"tomatoes": "I ate it like an apple. There's no law. I checked for a law.", "corn": "I bought it from the man who GREW it. There's no middle. Somebody's very upset about that, in an office.", "squash": "It's a decoration, a dinner and a doorstop. That's three jobs. It ought to have a union.", "onions": "It's all layers. I got to the middle, and it was just more onion. I should've stopped at the coat.",
+	"honey": "Every spoonful's two million flowers. They've got records. I'd love to see the records.", "comb": "Six sides. Every time. Nobody TOLD them six. That's how you know somebody told them.", "candle": "It smells like a church and a picnic. I'm saving it for a blackout. There's one coming.", "sticks": "It's a straw, and it's got honey in it. It's the only straw I trust.",
+	"dills": "Crunch. Somebody three stalls down turned around.", "beets": "My fingers are pink. I'll have to be careful what I touch. They'd have me in an hour.", "relish": "It's a pickle that's been redacted.", "peppers": "It's not hot. It's not. ...I can hear my ears.",
+	"sunflowers": "They all face the same way. Nobody asks what they're LOOKING at.", "basil": "I'll put it by the basement window. It can keep watch.", "moss": "It's just getting on with it. No flowers, no speeches. I bought it a pot.", "bulbs": "You bury it, and you wait six months. That's a dead drop. I've BOUGHT a dead drop."}
 const TUNES := [["Something quick", [7, 9, 11, 12, 11, 9, 7, 4, 5, 7, 9, 5, 4, 2, 0, 0], 0.17], ["Something slow", [0, 4, 7, 9, 7, 4, 5, 2, 0], 0.42], ["Something for walking", [0, 0, 7, 7, 5, 4, 2, 4, 5, 5, 4, 2, 0, 7, 0], 0.27]]
 const KEEPS := ["lf_market"]
-const MEDALS := {"lf_market": ["Good With Produce", "She said what it was LIKE, and I said what it WAS. That's the whole job. That's all a detective IS.", "Fill three baskets at the farmers' market with nothing wrong in them."]}
-const FACTS := ["Carrots used to be purple. Somebody in Holland made them orange. On PURPOSE. For a KING.", "A tomato's a berry. A strawberry isn't. Somebody in an office decided that, and then went to LUNCH.", "There's one kind of banana in every store in America. ONE. They're all the same banana. I'd like to know who PICKED it.",
-	["@Beekeeper", "A bee makes a twelfth of a teaspoon of honey. In its LIFE. Think about that when you're having TOAST."], ["@Man With A Fiddle", "A fiddle and a violin are the same thing. It depends who's ASKING."], ["@Pickle Maker", "They've found pickles that were four thousand years old. They were FINE."]]
+const MEDALS := {"lf_market": ["Good With Produce", "She said what it was LIKE, and I said what it was. That's the whole job. That's all a detective is.", "Fill three baskets at the farmers' market with nothing wrong in them."]}
+const FACTS := ["Carrots used to be purple. Somebody in Holland made them orange. On purpose. For a king.", "A tomato's a berry. A strawberry isn't. Somebody in an office decided that, and then went to lunch.", "There's one kind of banana in every store in America. ONE. They're all the same banana. I'd like to know who picked it.",
+	["@Beekeeper", "A bee makes a twelfth of a teaspoon of honey. In its life. Think about that when you're having toast."], ["@Man With A Fiddle", "A fiddle and a violin are the same thing. It depends who's asking."], ["@Pickle Maker", "They've found pickles that were four thousand years old. They were fine."]]
 
 
 static func box() -> Dictionary: return Extras.box("lf_market")
@@ -161,7 +161,7 @@ static func _shopper(s: Story) -> void:
 		b.got = []
 		b.n = num("n") + 1
 		if n == 3: b.right = num("right") + 1
-		await g.talk([["Norb", "One basket. As DESCRIBED."]] + ([[SHOPPER, "That's it! That's all of it! It was in my other coat, you know. The list."], [SHOPPER, Fresh.of(["You'd be surprised how many people bring me a cabbage.", "How did you do that? My husband's had forty years, and he brings me string.", "You listen. Nobody listens. They all just start naming vegetables."])]] if n == 3 else \
+		await g.talk([["Norb", "One basket. As described."]] + ([[SHOPPER, "That's it! That's all of it! It was in my other coat, you know. The list."], [SHOPPER, Fresh.of(["You'd be surprised how many people bring me a cabbage.", "How did you do that? My husband's had forty years, and he brings me string.", "You listen. Nobody listens. They all just start naming vegetables."])]] if n == 3 else \
 			[[SHOPPER, "%s? Well. That's very nice, too." % of(wrong[0])[0]], [SHOPPER, "%s" % ["I'll have to think of another dinner. All of it.", "One of them's right. That's a side dish.", "Two out of three! That's nearly a meal."][n]]]))
 		if PAY[n] > 0: Purse.earn(g, PAY[n], "She let him keep the change")
 		G.save()
@@ -171,7 +171,7 @@ static func _shopper(s: Story) -> void:
 		return
 	await g.talk([[SHOPPER, "Young man? You've got a noticing sort of face."], ["Norb", "I've been TOLD that."], [SHOPPER, "I've come out without my list. There were three things on it. I can remember what they were like. I can't remember what they were."]] if num("n") == 0 else \
 		[[SHOPPER, Fresh.of(["Oh, good, it's you. I've done it again.", "I wrote it down this time. I've left it by the phone.", "I had a list. I've got a shopping bag full of old lists, and not that one."])]])
-	var i := await Shops.pick(g, ["Norb", "Three things, and all she's got is a DESCRIPTION."], ["\"Describe them. Leave nothing out.\""], "\"I'm on a case.\"")
+	var i := await Shops.pick(g, ["Norb", "Three things, and all she's got is a description."], ["\"Describe them. Leave nothing out.\""], "\"I'm on a case.\"")
 	if i < 0: return
 	b.asked = true
 	var l: Array = []
@@ -196,11 +196,11 @@ static func _stall(s: Story, who: String) -> void:
 	var k: String = l[i]
 	if for_her:
 		if k in b.got:
-			g.bark("That's in there already. Nobody needs TWO.")
+			g.bark("That's in there already. Nobody needs two.")
 			return
 		b.got.append(k)
 		Sound.play("item")
-		g.bark("That's three. Back to the lady with the BASKET." if b.got.size() == b.want.size() else Fresh.of(["In it goes. I'm committed.", "That's the one. I'd put a DOLLAR on it. It's her dollar.", "It fits the description. It fits it TOO well."]))
+		g.bark("That's three. Back to the lady with the basket." if b.got.size() == b.want.size() else Fresh.of(["In it goes. I'm committed.", "That's the one. I'd put a DOLLAR on it. It's her dollar.", "It fits the description. It fits it too well."]))
 		return
 	if not Purse.spend(1):
 		Sound.play("bonk", -8.0)
@@ -214,7 +214,7 @@ static func _plays(s: Story) -> void:
 	var g := s.g
 	var i := await Shops.pick(g, [FIDDLE, Fresh.of(["A dollar in the case, and you pick.", "I know three songs. I know them very well.", "I play for the vegetables, mostly. They're a quiet crowd."])], TUNES.map(func(q: Array) -> String: return "%s: $1" % q[0]), "(Just listen)")
 	if i < 0:
-		g.bark(Fresh.of(["He's got his eyes shut. I could be ANYBODY.", "It's got four strings. He's only using three. He's SAVING one.", "My foot's tapping. I didn't authorize that."]))
+		g.bark(Fresh.of(["He's got his eyes shut. I could be anybody.", "It's got four strings. He's only using three. He's SAVING one.", "My foot's tapping. I didn't authorize that."]))
 		return
 	if not Purse.spend(1):
 		await g.talk([[FIDDLE, "That's all right. You can hum it."]])
@@ -226,7 +226,7 @@ static func _plays(s: Story) -> void:
 		Sound.play("cn_pin", -4.0, pow(2.0, (n - 5) / 12.0))
 		await g.wait(TUNES[i][2])
 	g.loose()
-	g.bark(Fresh.of(["That was over very fast. I want my dollar to have LASTED.", "I felt something. In my chest. It was either the music or the FIZZ.", "There's a message in that. Every fourth note. ...No. It's just NICE."]))
+	g.bark(Fresh.of(["That was over very fast. I want my dollar to have lasted.", "I felt something. In my chest. It was either the music or the fizz.", "There's a message in that. Every fourth note. ...No. It's just nice."]))
 
 
 # ================================================================

@@ -12,36 +12,36 @@ const ASKED := 4 # how many of them won't say, before he sees a pattern
 const NOTICE := [["Norb", "Hold on. N.P. Those two letters. They're on everything I shut."], ["Norb", "%s Always at the bottom. Always the same two letters."]]
 const GUESSES := [["National Pastry", "National Pastry. It'd explain the pie. It'd explain everybody being so NICE about it."],
 	["Nobody's Pigeon", "Nobody's Pigeon. So whose pigeon IS it? I've never liked that question."],
-	["Not Pudding Falls", "Not Pudding Falls. That's every other town in the WORLD. That's a lot of suspects."]]
+	["Not Pudding Falls", "Not Pudding Falls. That's every other town in the world. That's a lot of suspects."]]
 
-const TURN := [["Norb", "I've been an idiot. N.P. isn't a secret society. It's a MAN."],
+const TURN := [["Norb", "I've been an idiot. N.P. isn't a secret society. It's a man."],
 	["Norb", "They've got a day circled. They've got a list. It's never \"love from N.P.\" It's always \"N.P. must not know.\""],
-	["Norb", "He doesn't KNOW. The whole town's in on it, and nobody's told him. Some poor man's just sitting at home."],
+	["Norb", "He doesn't know. The whole town's in on it, and nobody's told him. Some poor man's just sitting at home."],
 	["Norb", "...Somebody's got to warn him."]]
 ## If he's shut the one with the hats, he's got to get round it somehow.
-const DISGUISE := ["Norb", "And the hats are all in MY size because I'm the DISGUISE. They'll walk right up to him, and he'll think it's only ME."]
+const DISGUISE := ["Norb", "And the hats are all in MY size because I'm the disguise. They'll walk right up to him, and he'll think it's only me."]
 const WAYS := [["\"THEY'RE COMING ON A TUESDAY. TRUST NOBODY.\"", "Short. It gives him a day to pack."],
-	["\"ACT NATURAL. DON'T EAT THE PIE.\"", "That's going to hurt him, about the pie. But he's got to LIVE."],
+	["\"ACT NATURAL. DON'T EAT THE PIE.\"", "That's going to hurt him, about the pie. But he's got to live."],
 	["\"YOU'RE NOT ALONE. THERE'S TWO OF US.\"", "I didn't plan to write that one. It just came out."]]
-const MAILED := [["Norb", "Signed, \"A FRIEND\". And on the front, just \"N.P., PUDDING FALLS\". I don't have an address."], ["Norb", "The mailman'll know him. The mailman knows EVERYBODY."]]
+const MAILED := [["Norb", "Signed, \"A FRIEND\". And on the front, just \"N.P., PUDDING FALLS\". I don't have an address."], ["Norb", "The mailman'll know him. The mailman knows everybody."]]
 
 ## Each of them's been asked not to say. None of them's any good at it.
 const SAYS := {
-	"Wanda": [["Wanda", "N.P.? Oh. That's... Nice Pie, sugar."], ["Norb", "You'd write that on a PIE?"], ["Wanda", "I would if it was nice."]],
-	"Sheriff Buckley": [["Sheriff Buckley", "No Parking."], ["Norb", "On a CALENDAR?"], ["Sheriff Buckley", "You can't park there either, son."]],
-	"Dot": [["Dot", "Not Paid."], ["Norb", "What hasn't he paid FOR?"], ["Dot", "You'd be amazed."]],
+	"Wanda": [["Wanda", "N.P.? Oh. That's... Nice Pie, sugar."], ["Norb", "You'd write that on a pie?"], ["Wanda", "I would if it was nice."]],
+	"Sheriff Buckley": [["Sheriff Buckley", "No Parking."], ["Norb", "On a calendar?"], ["Sheriff Buckley", "You can't park there either, son."]],
+	"Dot": [["Dot", "Not Paid."], ["Norb", "What hasn't he paid for?"], ["Dot", "You'd be amazed."]],
 	"Kiran": [["Kiran", "No problem, man."], ["Norb", "I haven't asked you for anything yet."], ["Kiran", "No, that's... N.P. No Problem. That's what it is. Phew."], ["Norb", "Why did you say \"phew\"?"]],
 	"Ms. Quill": [["Ms. Quill", "New Paperbacks."], ["Norb", "It was on a hat, Ms. Quill."], ["Ms. Quill", "They're very popular, Mr. Plunkett."]],
-	"Mrs. Hendershot": [["Mrs. Hendershot", "I couldn't tell you, Norbert."], ["Norb", "You've told me what's in Steve's RECYCLING."], ["Mrs. Hendershot", "And I'd do it again. But I couldn't tell you that."]],
-	"Regular Steve": [["Regular Steve", "THAT IS EASY. IT IS NORBERT PLUN."], ["Regular Steve", "..."], ["Regular Steve", "IT IS NOT EASY. I DO NOT KNOW. GOODBYE."], ["Norb", "He thinks everybody's ME. It's sort of sweet."]],
+	"Mrs. Hendershot": [["Mrs. Hendershot", "I couldn't tell you, Norbert."], ["Norb", "You've told me what's in Steve's recycling."], ["Mrs. Hendershot", "And I'd do it again. But I couldn't tell you that."]],
+	"Regular Steve": [["Regular Steve", "THAT IS EASY. IT IS NORBERT PLUN."], ["Regular Steve", "..."], ["Regular Steve", "IT IS NOT EASY. I DO NOT KNOW. GOODBYE."], ["Norb", "He thinks everybody's me. It's sort of sweet."]],
 	"Mom": [["Mom", "Nap. ...Please."], ["Norb", "\"Nap Please\"?"], ["Mom", "I'm not very good at this, hon. Are you hungry?"]],
 	"Gus": [["Gus", "Nope."], ["Norb", "Nope, you don't know? Or it STANDS for \"Nope\"?"], ["Gus", "Yep."]],
 	"Brad": [["Brad", "Bro, I was told to say \"New Protein\". Was that good? Did I do it good?"], ["Norb", "TOLD by who?"], ["Brad", "New Protein, bro."]]}
 ## Not yet, he doesn't. He's saving it till the letter's come back.
 const STEVE := [["Regular Steve", "I HAVE BEEN ASKED NOT TO BE ASKED."], ["Norb", "By WHO?"], ["Regular Steve", "I HAVE ALSO BEEN ASKED THAT."]]
-const PATTERN := [["Norb", "That's four of them. They all know who he is, and they all went the same shade of pink."], ["Norb", "It's like the whole town's been reading the same BOOK."]]
+const PATTERN := [["Norb", "That's four of them. They all know who he is, and they all went the same shade of pink."], ["Norb", "It's like the whole town's been reading the same book."]]
 
-const LETTER := [["Mom", "There's a letter for you, honey. It came this morning."], ["Norb", "That's MY letter. That's my WRITING. \"N.P., PUDDING FALLS.\" It's come back!"], ["Mom", "Well, it says N.P., sweetie."],
+const LETTER := [["Mom", "There's a letter for you, honey. It came this morning."], ["Norb", "That's MY letter. That's my writing. \"N.P., PUDDING FALLS.\" It's come back!"], ["Mom", "Well, it says N.P., sweetie."],
 	["Norb", "I know what it says! They couldn't FIND him. So they just put it through the nearest door!"], ["Mom", "..."], ["Norb", "He's further underground than I thought."], ["Mom", "Yes, hon. He's right down there. I'll do you a sandwich."]]
 
 
@@ -64,7 +64,7 @@ static func think(s: Story) -> void:
 		b["sent"] = G.seconds
 	elif n >= WONDERS and not b.has("wondered"):
 		var l: Array = s.ends().slice(0, 3)
-		await s._case_talk([NOTICE[0], ["Norb", (NOTICE[1][1] as String) % " ".join(l)], ["Norb", "What's it stand FOR?"]])
+		await s._case_talk([NOTICE[0], ["Norb", (NOTICE[1][1] as String) % " ".join(l)], ["Norb", "What's it stand for?"]])
 		b["wondered"] = 1 + await _choose(s, GUESSES)
 
 
