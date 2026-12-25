@@ -8,18 +8,18 @@ extends RefCounted
 ## "beat" [machines he's ever beaten her on], "tickets", "prizes" [], "told" things said once, "job" {which: [times, when next]}
 
 const KEEPS := ["quarters"]
-const HATS := [["ql_crown", "The Ticket Crown", "It's three hundred tickets. It's PAPER. I've never been this tall.", "won"]]
-const MEDALS := {"ql_mom": ["Sorry, Mother", "She said she was proud. She said it through her TEETH.", "Beat Mom's score on the four machines where it can be done."],
-	"ql_all": ["Quarter Life Crisis", "Five machines. One me. My thumbs have got their own PULSE.", "Play every machine at the arcade."]}
+const HATS := [["ql_crown", "The Ticket Crown", "It's three hundred tickets. It's paper. I've never been this tall.", "won"]]
+const MEDALS := {"ql_mom": ["Sorry, Mother", "She said she was proud. She said it through her teeth.", "Beat Mom's score on the four machines where it can be done."],
+	"ql_all": ["Quarter Life Crisis", "Five machines. One me. My thumbs have got their own pulse.", "Play every machine at the arcade."]}
 const FACTS := [
-	"Pigeons can recognize a face. That one on the tower knows MINE.",
-	"A bowling ball can't feel you lean. I lean anyway. It's about RESPECT.",
-	"Wrapping paper is sold by the yard and regretted by the FOOT.",
-	["mall", "The first arcade game was in a bar in 1972. It broke in two weeks. It was too full of QUARTERS."],
-	["mall", "Raccoons can remember how to open a lock for three years. I can't remember my LOCKER."],
-	"A quarter's got a hundred and nineteen ridges on it. A dime's got a hundred and eighteen. And the dime KNOWS.",
+	"Pigeons can recognize a face. That one on the tower knows mine.",
+	"A bowling ball can't feel you lean. I lean anyway. I'd want somebody to lean for me.",
+	"Wrapping paper is sold by the yard and regretted by the foot.",
+	["mall", "The first arcade game was in a bar in 1972. It broke in two weeks. It was too full of quarters."],
+	["mall", "Raccoons can remember how to open a lock for three years. I can't remember my locker."],
+	"A quarter's got a hundred and nineteen ridges on it. A dime's got a hundred and eighteen. And the dime knows.",
 	"The first lawn mower was invented by a man who trimmed carpets. He looked outside and thought, \"That. But BIGGER.\"",
-	"Receipts fade. It's the heat. In five years nobody'll be able to prove I bought ANYTHING.",
+	"Receipts fade. It's the heat. In five years nobody'll be able to prove I bought anything.",
 ]
 
 ## The machines: which thing, what it plays, its name, and who's on the board, best first. Mom's own can't be beaten on the first.
@@ -32,17 +32,17 @@ const BOARDS := {
 }
 const PER := {"invaders": 250, "raccoon": 100, "tax": 200, "lawn": 120, "pigeon": 200} # points to a ticket
 const PRIZES := [
-	["ring", 25, "A spider ring", "It's a spider. It's a RING. It fits my smallest finger, up to the first knuckle."],
-	["comb", 65, "One comb", "I'm keeping it in the wrapper. It's worth more if it's never seen a BEARD."],
-	["specs", 110, "X-ray glasses", "I can see right through these. So they're fakes. Or they WORK."],
-	["hand", 180, "A sticky hand", "It's on the ceiling. It's stuck to the ceiling. It's the best four seconds I've had all YEAR."],
+	["ring", 25, "A spider ring", "It's a spider. It's a ring. It fits my smallest finger, up to the first knuckle."],
+	["comb", 65, "One comb", "I'm keeping it in the wrapper. It's worth more if it's never seen a beard."],
+	["specs", 110, "X-ray glasses", "I can see right through these. So they're fakes. Or they work."],
+	["hand", 180, "A sticky hand", "It's on the ceiling. It's stuck to the ceiling. It's the best four seconds I've had all year."],
 	["crown", 300, "The Ticket Crown", ""],
 	["radio", 9000000, "One radio", ""],
 ]
 const NORB := {
-	"record": ["That's my best. That's my best EVER. Is anybody WRITING this DOWN?", "New record. My thumbs have gone numb. It's a GOOD numb.", "Look at that. That's a number I MADE."],
-	"close": ["%d short. That's NOTHING. That's one more go.", "I was %d away. I could SMELL it.", "%d points. I had it. The machine FLINCHED."],
-	"else": ["I was only warming up. In front of everybody.", "The joystick's sticky. Everything's sticky. It's all one big piece of EVIDENCE.", "It's my thumbs. They've been in my POCKETS.", "It ate my quarter, and then it ate ME.", "I blinked. That's when they GET you.", "Again. I'm not ANGRY. Again."],
+	"record": ["That's my best. That's my best ever. Is anybody WRITING this down?", "New record. My thumbs have gone numb. It's a good numb.", "Look at that. That's a number I made."],
+	"close": ["%d short. That's nothing. That's one more go.", "I was %d away. I could SMELL it.", "%d points. I had it. The machine flinched."],
+	"else": ["I was only warming up. In front of everybody.", "The joystick's sticky. Everything's sticky. It's all one big piece of evidence.", "It's my thumbs. They've been in my pockets.", "It ate my quarter, and then it ate me.", "I blinked. That's when they get you.", "Again. I'm not angry. Again."],
 }
 const JOB_EVERY := 600.0
 
@@ -138,7 +138,7 @@ static func _sit(s: Story, id: String) -> void:
 			sub("back")[id] = G.seconds + 300.0
 		var again := await g.play(Board.new({"id": id, "score": score, "won": won, "was": was})) > 0.5
 		if again and not g.robot: continue
-		if above.is_empty() and score > was: g.bark("I beat MOTHER. ...I'll have to tell her. I'll have to tell her GENTLY." if list("beat").size() == 1 else "Mother's second. MOTHER'S SECOND. I feel TERRIBLE. I feel AMAZING.")
+		if above.is_empty() and score > was: g.bark("I beat mother. ...I'll have to tell her. I'll have to tell her gently." if list("beat").size() == 1 else "Mother's second. MOTHER'S SECOND. I feel terrible. I feel amazing.")
 		elif score > was: g.bark(Fresh.of(NORB.record))
 		elif not above.is_empty() and above[-1][1] - score < above[-1][1] * 0.12: g.bark(Fresh.of(NORB.close) % (above[-1][1] - score))
 		else: g.bark(Fresh.of(NORB["else"]))
@@ -162,7 +162,7 @@ static func hello(s: Story, who: String) -> bool:
 	if who == "Mom" and G.special == "" and G.hero == "Norb" and box().has("news") and not s.now.has("no_cases"):
 		var id: String = box().news
 		box().erase("news")
-		await s.g.talk([["Mom", "I stopped by the arcade, hon. Somebody'd been on my machine."], ["Norb", "Which... which machine?"], ["Mom", "%s. They did very WELL." % str(BOARDS[id][1]).capitalize()], ["Norb", "And you left it alone."], ["Mom", "Oh, I had a quarter in my pocket, sweetie."]] if int(sub("times").get(id, 0)) < 3
+		await s.g.talk([["Mom", "I stopped by the arcade, hon. Somebody'd been on my machine."], ["Norb", "Which... which machine?"], ["Mom", "%s. They did very well." % str(BOARDS[id][1]).capitalize()], ["Norb", "And you left it alone."], ["Mom", "Oh, I had a quarter in my pocket, sweetie."]] if int(sub("times").get(id, 0)) < 3
 			else [["Mom", "I took another turn at %s." % str(BOARDS[id][1]).capitalize()], ["Norb", "Mother. PLEASE."], ["Mom", "Just the one. If you beat that, honey, it's yours. I've got a casserole in the oven."]])
 		return true
 	return false
@@ -177,9 +177,9 @@ static func chat(s: Story, who: String) -> Array:
 
 
 const JOBS := {
-	"mow": ["mow", "Mrs. Hendershot", "The grass is back. It's always BACK. It's the one thing in this town that never learns.", ["\"Straight lines, Norbert. I've got a RULER.\"", "\"I've put out a few more gnomes. For the COMPANY.\"", "\"My sister's coming. I want it to look like nobody LIVES here.\""]],
+	"mow": ["mow", "Mrs. Hendershot", "The grass is back. It's always back. It's the one thing in this town that never learns.", ["\"Straight lines, Norbert. I've got a RULER.\"", "\"I've put out a few more gnomes. For the COMPANY.\"", "\"My sister's coming. I want it to look like nobody LIVES here.\""]],
 	"fry": ["catch", "Wanda", "", ["Fryer's in one of its moods, hon. Watch your eyebrows.", "It's spitting faster than yesterday. I think it KNOWS you.", "Same as before, sugar. Only more."]],
-	"tower": ["stack", "Wanda", "", ["Higher than last time, hon. And quicker. There's a party of six who like to WATCH.", "Same tower. The table's got a wobble on it now.", "You know what to do, sugar. Don't sneeze."]],
+	"tower": ["stack", "Wanda", "", ["Higher than last time, hon. And quicker. There's a party of six who like to watch.", "Same tower. The table's got a wobble on it now.", "You know what to do, sugar. Don't sneeze."]],
 }
 
 
@@ -210,7 +210,7 @@ static func _job(s: Story, k: String) -> void:
 	var pay := 2 + roundi(how * 3.0) + hard / 2
 	var top: bool = roundi(how * 100) > int(sub("how").get(k, 0))
 	sub("how")[k] = maxi(int(sub("how").get(k, 0)), roundi(how * 100))
-	await g.talk([[q[1], (["That'll do, hon. That'll more than do.", "You've got a gift, sugar. Don't tell your mother."] if q[1] == "Wanda" else ["9:41 AM. He's getting QUICKER.", "I've measured it. I've nothing to say. That's never HAPPENED before."])[n % 2] if how > 0.75 else "Well. It's more than there was, hon." if q[1] == "Wanda" else "I've seen a goat do it better. I've seen a goat do it for FREE."]])
+	await g.talk([[q[1], (["That'll do, hon. That'll more than do.", "You've got a gift, sugar. Don't tell your mother."] if q[1] == "Wanda" else ["{clock}. He's getting quicker.", "I've measured it. I've nothing to say. That's never HAPPENED before."])[n % 2] if how > 0.75 else "Well. It's more than there was, hon." if q[1] == "Wanda" else "I've seen a goat do it better. I've seen a goat do it for free."]])
 	Purse.earn(g, pay, ("His best yet: %d%%. " % roundi(how * 100) if top and n > 0 else "") + "It'll want doing again in a while.")
 	G.save()
 
@@ -219,7 +219,7 @@ static func _counter(s: Story) -> void:
 	var g := s.g
 	if not box().has("radio"):
 		box()["radio"] = true
-		await g.talk([["Norb", "%d tickets. Every one of them EARNED." % tickets()], ["Norb", "The radio's nine million. I've done the math. I'll be six thousand and FOUR."]])
+		await g.talk([["Norb", "%d tickets. Every one of them earned." % tickets()], ["Norb", "The radio's nine million. I've done the math. I'll be six thousand and four."]])
 	var pick := int(await g.play(Counter.new()))
 	if pick < 0: return
 	var p: Array = PRIZES[pick]
@@ -390,7 +390,7 @@ class Raccoon extends Mini:
 				c[1] = true
 				points += 50
 				Sound.play("item", -8.0)
-				_say(Fresh.of(["TRASH!", "Half a burrito. In SPACE.", "Somebody threw this AWAY?", "It's still warm.", "Somebody's homework. He got a C.", "A boot. There's never TWO."]))
+				_say(Fresh.of(["TRASH!", "Half a burrito. In space.", "Somebody threw this away?", "It's still warm.", "Somebody's homework. He got a C.", "A boot. There's never two."]))
 		cam = lerpf(cam, minf(float(list[on].p.y) - 60.0, cam), 1.0 - exp(-dt * 4.0))
 
 	func _land(i: int) -> void:
@@ -420,7 +420,7 @@ class Raccoon extends Mini:
 			_say("LOST IN SPACE. LIKE A SOCK.")
 			end(clampf(points / 14000.0, 0.0, 1.0), 1.3)
 			return
-		_say(["He's fine. He bounced off a STAR.", "He's back. He's got nine of these. No. That's cats."][lives % 2])
+		_say(["He's fine. He bounced off a star.", "He's back. He's got nine of these. No. That's cats."][lives % 2])
 		flying = false
 		a = PI / 2
 		round_ = 0.0
@@ -548,7 +548,7 @@ class Tax extends Mini:
 			points += 100 + 20 * mini(streak - 1, 10) + int(60.0 * clock / full)
 			Sound.play("stamp" if file else "paper", -6.0)
 			if streak % 10 == 0:
-				_say("%d in a row. The Bureau's NERVOUS." % streak)
+				_say("%d in a row. The Bureau's nervous." % streak)
 				Sound.play("good", -6.0)
 			_after()
 		else: _wrong("THAT WAS A %s." % ("FILER" if not file else "SHREDDER"))
@@ -648,7 +648,7 @@ class Lawn extends Mini2.Mow:
 		left += Settings.by(34.0, 27.0) - minf(lawn * 1.2, 9.0)
 		o["gnomes"] = mini(4 + lawn, 10)
 		_place()
-		said = ["ANOTHER ONE.", "It grew BACK?", "This street goes on FOREVER.", "I can hear more grass."][lawn % 4]
+		said = ["ANOTHER ONE.", "It grew back?", "This street goes on forever.", "I can hear more grass."][lawn % 4]
 		said_t = 1.8
 
 	func auto() -> void:

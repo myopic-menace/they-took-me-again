@@ -24,22 +24,22 @@ const PICKS := {
 ## [name, what to know, what he says]. One an hour, from five on, and never the same one twice in a morning.
 const EVENTS := {
 	"fog": ["Fog's come in", "They can't see far in it. Neither can you.", "Fog. It came in low, and it's got SLIPPERS on."],
-	"bus": ["The early bus", "It's letting off eight at once. Look for it on the road.", "That's the early bus. NOBODY on it's awake. Who's DRIVING?"],
-	"conga": ["A conga line", "Wake whoever's in FRONT, and you've woken all of them.", "They're holding on to each OTHER. It's a very slow CONGA."],
-	"power": ["The power's out", "No streetlights. Your flashlight still works.", "Who's leaned on the FUSE BOX?"],
-	"big": ["Big Gus", "He's worth five cups, and he leans like three.", "That's not a BUILDING. That's GUS."],
+	"bus": ["The early bus", "It's letting off eight at once. Look for it on the road.", "That's the early bus. NOBODY on it's awake. Who's driving?"],
+	"conga": ["A conga line", "Wake whoever's in FRONT, and you've woken all of them.", "They're holding on to each other. It's a very slow conga."],
+	"power": ["The power's out", "No streetlights. Your flashlight still works.", "Who's leaned on the fuse box?"],
+	"big": ["Big Gus", "He's worth five cups, and he leans like three.", "That's not a building. That's Gus."],
 	"joggers": ["The running club", "They run in their sleep. Get out of the way, or get them all.", "They do it every morning. They don't have to be THERE for it."],
-	"beans": ["Somebody's mixed up the pots", "The ones with the BLUE sign are decaf. They'll put you to SLEEP.", "Blue sign. BLUE SIGN. That's not coffee, that's a LULLABY."],
-	"trash": ["It's trash day", "The truck keeps coming down the main street. It wakes them. It won't stop for you.", "The GARBAGE truck. Everybody out of the ROAD!"]}
+	"beans": ["Somebody's mixed up the pots", "The ones with the BLUE sign are decaf. They'll put you to sleep.", "Blue sign. BLUE SIGN. That's not coffee, that's a lullaby."],
+	"trash": ["It's trash day", "The truck keeps coming down the main street. It wakes them. It won't stop for you.", "The garbage truck. Everybody out of the ROAD!"]}
 
 const LAST := [ # over breakfast
-	[["Mom", "There you are, hon! It's eggs."], ["Norb", "Mother. I've been up since FOUR. I held back the whole TOWN."], ["Mom", "That's lovely. Sit up straight."]],
-	[["Mom", "Norbert! You're up before NOON!"], ["Norb", "I've seen things, Mother. I've seen the PAPERBOY."], ["Mom", "He's a nice boy. Toast?"]],
-	[["Norb", "It's over. The sun's up. I'm the last man AWAKE."], ["Mom", "I've been up since six, sweetie."], ["Norb", "...You saw all that? You could have HELPED."], ["Mom", "You looked busy."]],
+	[["Mom", "There you are, hon! It's eggs."], ["Norb", "Mother. I've been up since four. I held back the whole town."], ["Mom", "That's lovely. Sit up straight."]],
+	[["Mom", "Norbert! You're up before NOON!"], ["Norb", "I've seen things, Mother. I've seen the paperboy."], ["Mom", "He's a nice boy. Toast?"]],
+	[["Norb", "It's over. The sun's up. I'm the last man awake."], ["Mom", "I've been up since six, sweetie."], ["Norb", "...You saw all that? You could have helped."], ["Mom", "You looked busy."]],
 	[["Mom", "You've got coffee on your coat, hon."], ["Norb", "It isn't mine, Mother."], ["Mom", "Whose is it?"], ["Norb", "EVERYBODY'S."]]]
 
 ## And what might go better, by what went wrong.
-const TIPS := {"empty": "You ran dry. A pot with steam on it is full. One without is still brewing.", "leaned": "Shove the ones who are leaning. It costs a little, and leaning costs a LOT.", "slow": "You get sleepy faster as it gets later. Every full pot wakes you up too.", "loud": "They hear running from a long way off. Walk when there's a crowd."}
+const TIPS := {"empty": "You ran dry. A pot with steam on it is full. One without is still brewing.", "leaned": "Shove the ones who are leaning. It costs a little, and leaning costs a lot.", "slow": "You get sleepy faster as it gets later. Every full pot wakes you up too.", "loud": "They hear running from a long way off. Walk when there's a crowd."}
 
 
 # ================================================================ choosing
@@ -194,7 +194,7 @@ class Check extends Mini.Menu:
 		middle(c, head, 32, UI.TEXT, Kit.title)
 		middle(c + Vector2(0, 44), "Rank: %s" % RANKS[rank(o.score)], 28, UI.AMBER, Kit.bold)
 		var up := rank(o.score) + 1
-		middle(c + Vector2(0, 74), "%s is %d points away." % [RANKS[up], up * STEP - int(o.score)] if up < RANKS.size() else "There's nothing above that. It's just SKY.", 20, UI.DIM)
+		middle(c + Vector2(0, 74), "%s is %d points away." % [RANKS[up], up * STEP - int(o.score)] if up < RANKS.size() else "There's nothing above that. It's just sky.", 20, UI.DIM)
 		middle(c + Vector2(0, 112), "Your best yet!" if o.score > o.best else "Your best: %d" % o.best, 23, UI.GREEN if o.score > o.best else UI.TEXT)
 		if o.tip != "": draw_multiline_string(Kit.ui, c + Vector2(-185, 150), o.tip, HORIZONTAL_ALIGNMENT_CENTER, 370, 20, 4, UI.TEXT)
 		for i in rows.size():

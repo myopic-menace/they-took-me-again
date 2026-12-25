@@ -118,7 +118,7 @@ class Deal extends Mini:
 			if i == at_: r.position.y -= 8
 			_thing(r, o.items[i], i == at_)
 		var need := SwapMeet.worth(o.items[at_]) - mine()
-		var w := "That's fair." if need == 0 else "They'd do that in a SECOND." if need < 0 else "I'm short by %d. I could walk away, SLOWLY." % need if need <= 2 else "I'm short by %d. They'd laugh. I'd laugh." % need
+		var w := "That's fair." if need == 0 else "They'd do that in a second." if need < 0 else "I'm short by %d. I could walk away, slowly." % need if need <= 2 else "I'm short by %d. They'd laugh. I'd laugh." % need
 		middle(a + Vector2(440, 396), w, 26, UI.GREEN if need <= 0 else UI.AMBER if need <= 2 else SwapGames.RED, Kit.bold)
 		var d := SwapMeet.today()
 		var left: int = maxi(SwapMeet.HOURS.size() - 1 - int(d.get("hour", 0)), 0)
@@ -184,7 +184,7 @@ class Walk extends Mini:
 			Sound.play("bad")
 			end(0.1, 1.2)
 		elif far >= 1.0:
-			out = "I've walked all the way to the CAR."
+			out = "I've walked all the way to the car."
 			Sound.play("bad")
 			end(0.1, 1.2)
 
@@ -252,7 +252,7 @@ class Dig extends Mini:
 			q.turn += dt * 7.0
 		gone = gone.filter(func(q: Dictionary) -> bool: return q.at.y < 470 and q.at.x > 50 and q.at.x < 830)
 		if left <= 0.0:
-			out = "Merle's rung the BELL."
+			out = "Merle's rung the bell."
 			end(0.1, 1.2)
 
 	func _input(e: InputEvent) -> void:
@@ -276,7 +276,7 @@ class Dig extends Mini:
 			goes -= 1
 			Sound.play(["rustle", "clunk", "squeak", "bonk"][randi() % 4], -6.0)
 			if goes <= 0:
-				out = "That's my arm DONE."
+				out = "That's my arm done."
 				end(0.1, 1.2)
 			return
 

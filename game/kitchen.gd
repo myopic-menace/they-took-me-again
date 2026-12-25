@@ -34,14 +34,14 @@ class Dip extends Mini:
 					hold_t += dt
 					deep += dt * (0.34 + hold_t * 0.5 + marks.size() * 0.05) * Settings.by(0.75, 1.0)
 					if deep >= 1.0:
-						_mark(0, Fresh.of(["It's GONE. It belongs to the %s now." % str(o.get("sauce", "ranch")).to_lower(), "I lost it. I lost a GOOD one.", "Tell its family it was delicious."]))
+						_mark(0, Fresh.of(["It's gone. It belongs to the %s now." % str(o.get("sauce", "ranch")).to_lower(), "I lost it. I lost a GOOD one.", "Tell its family it was delicious."]))
 						state = "gone"
 						Sound.play("fizz", -4.0, 0.7)
 				elif held:
 					held = false
 					var off := absf(deep - line)
 					var k := 3 if off < 0.045 else (2 if off < 0.11 else (1 if off < 0.2 else 0))
-					_mark(k, [Fresh.of(["That's a dry end. That's a CRIME.", "That's not a dip. That's a RUMOR.", "He barely got his feet wet."]) if deep < line else Fresh.of(["I can taste my own FINGERS.", "That's soup. You've made SOUP.", "It's drowned. We should say a few words."]), "Acceptable.", "Good coverage.", Fresh.of(["PERFECT. Frame it.", "It's like it was BORN in there.", "That's a dip they'll talk about.", "Two thirds, and a drip. TEXTBOOK."])][k])
+					_mark(k, [Fresh.of(["That's a dry end. That's a crime.", "That's not a dip. That's a rumor.", "He barely got his feet wet."]) if deep < line else Fresh.of(["I can taste my own fingers.", "That's soup. You've made soup.", "It's drowned. We should say a few words."]), "Acceptable.", "Good coverage.", Fresh.of(["PERFECT. Frame it.", "It's like it was BORN in there.", "That's a dip they'll talk about.", "Two thirds, and a drip. TEXTBOOK."])][k])
 					state = "up"
 					Sound.play(["bonk", "tick", "item", "win"][k], -6.0)
 			_:
@@ -148,7 +148,7 @@ class Line extends Mini:
 			b[0] += dt * pace
 		if not belt.is_empty() and belt[0][0] > 806.0:
 			belt.pop_front()
-			_miss(Fresh.of(["On the FLOOR. Five seconds! It's still GOOD!", "It got AWAY.", "One for the pigeon.", "It rolled. I saw where. I'll be back for it.", "That one wanted to live."]))
+			_miss(Fresh.of(["On the floor. Five seconds! It's still GOOD!", "It got away.", "One for the pigeon.", "It rolled. I saw where. I'll be back for it.", "That one wanted to live."]))
 		for f: Array in fly: f[2] += dt * 4.0
 		fly = fly.filter(func(f: Array) -> bool: return f[2] < 1.0)
 		if left <= 0.0:
@@ -185,7 +185,7 @@ class Line extends Mini:
 			if running % 8 == 0: poof(box(i).get_center(), "%d IN A ROW" % running, UI.AMBER, 16, "crumb")
 			Sound.play("item", -10.0, 0.9 + i * 0.1)
 			if good in [6, 13, 20]:
-				said = {6: "I'm GOOD at this. Oh no. I'm good at a JOB.", 13: "Is this what a CAREER is?", 20: "I AM the machine."}[good]
+				said = {6: "I'm GOOD at this. Oh no. I'm good at a job.", 13: "Is this what a CAREER is?", 20: "I AM the machine."}[good]
 				said_t = 2.0
 		else:
 			_miss(Fresh.of(["That's a %s. In the %s box. ANARCHY." % [SHAPES[b[1]], SHAPES[i]], "WRONG BOX. Nobody look.", "They'll never know. ...They'll know."]))

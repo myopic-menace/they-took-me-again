@@ -108,9 +108,9 @@ class Round extends Shift:
 	const ME := 170.0 # how far along the picture he is
 	const MAT := 176.0 # where the mats are, down the picture
 	const AIM := 28.0
-	const CRASH := ["That was a BIN. It came out of nowhere. It's been there since 1986.", "I'm all RIGHT. The wagon's all right. The dignity's gone.", "Who puts a road in the ROAD?", "Ow. That's the front page. That's IN me."]
-	const HIT := ["On the MAT.", "Right on the \"WEL\" of WELCOME.", "I'm an ARTIST.", "Special delivery. It's regular delivery, but I'M special."]
-	const GLASS := ["That's a WINDOW. That WAS a window.", "They've got news in the BATH now.", "It's gone through. It's a DELIVERY. Technically it's IN."]
+	const CRASH := ["That was a bin. It came out of nowhere. It's been there since 1986.", "I'm all right. The wagon's all right. The dignity's gone.", "Who puts a road in the road?", "Ow. That's the front page. That's IN me."]
+	const HIT := ["On the mat.", "Right on the \"WEL\" of welcome.", "I'm an artist.", "Special delivery. It's regular delivery, but I'M special."]
+	const GLASS := ["That's a window. That WAS a window.", "They've got news in the BATH now.", "It's gone through. It's a delivery. Technically it's in."]
 	var x := 0.0
 	var y := 330.0
 	var v := 0.0
@@ -193,8 +193,8 @@ class Round extends Shift:
 				if s.p.x - x > 120.0: s.p += (Vector2(x + 30.0, y) - s.p).limit_length((40.0 + grade * 5.0) * dt)
 				else: s.p.x -= 46.0 * dt # and it's jumped. It can't turn round in the air
 			if absf(s.p.x - x) < (44.0 if s.kind == "car" else 27.0) and absf(s.p.y - y) < (21.0 if s.kind != "bundle" else 34.0): _bump(s)
-		if x > far() + 60.0 and flying.is_empty(): close_up("That's the bottom of the hill." if points < most / 2 else "That's the end of the ROAD. I want another road.")
-		elif papers <= 0 and flying.is_empty() and power < 0.0 and not stuff.any(func(s: Dictionary) -> bool: return s.kind == "bundle" and not s.hit and s.p.x > x): close_up("I'm out of papers. I'm out of NEWS.")
+		if x > far() + 60.0 and flying.is_empty(): close_up("That's the bottom of the hill." if points < most / 2 else "That's the end of the road. I want another road.")
+		elif papers <= 0 and flying.is_empty() and power < 0.0 and not stuff.any(func(s: Dictionary) -> bool: return s.kind == "bundle" and not s.hit and s.p.x > x): close_up("I'm out of papers. I'm out of news.")
 
 	static func tri(p: float) -> float: return pingpong(p, 1.0)
 
@@ -225,7 +225,7 @@ class Round extends Shift:
 		papers = maxi(0, papers - 1)
 		v = 20.0
 		noise("bonk")
-		say_("It's only being FRIENDLY. With its TEETH." if s.kind == "dog" else "\"On your LEFT!\" That was my RIGHT." if s.kind == "jogger" else "Beep yourself." if s.kind == "car" else CRASH[falls % CRASH.size()], 2.2)
+		say_("It's only being friendly. With its teeth." if s.kind == "dog" else "\"On your LEFT!\" That was my right." if s.kind == "jogger" else "Beep yourself." if s.kind == "car" else CRASH[falls % CRASH.size()], 2.2)
 
 	func _land(p: Vector2) -> void:
 		var at := Vector2(p.x - x + ME, p.y)
@@ -252,7 +252,7 @@ class Round extends Shift:
 				points = maxi(0, points - 3)
 				streak = 0
 				smashed.append(lot.who)
-				talk.append([lot.who, ["I had a window there, Norbert. It was my favorite one. You could see through it.", "The paper came. It came right IN.", "I've put cardboard up. It says \"NOT YOU\" on it."][smashed.size() % 3]])
+				talk.append([lot.who, ["I had a window there, Norbert. It was my favorite one. You could see through it.", "The paper came. It came right in.", "I've put cardboard up. It says \"NOT YOU\" on it."][smashed.size() % 3]])
 				noise("slam", -2.0, 1.5)
 				say_(GLASS[smashed.size() % GLASS.size()], 2.4)
 				pop_(at, "-3", Color("ff9a8a"))
@@ -284,7 +284,7 @@ class Round extends Shift:
 			if lot.cookie:
 				lot.cookie = false
 				tips += 1
-				say_("They've left me a COOKIE. There's a dollar under it.")
+				say_("They've left me a cookie. There's a dollar under it.")
 			elif streak % 5 == 0:
 				tips += 1
 				say_(HIT[(streak / 5) % HIT.size()])
@@ -478,7 +478,7 @@ class Cross extends Shift:
 		"leash": ["Lady With A Leash", 74.0, 2, "e8b898", "c86a8a", "5a4a6a", "8a5a3a", 1, 0.0, "Come along, Duchess."],
 		"jog": ["Jogging Man", 150.0, 1, "d8a07a", "e8e04a", "d8a07a", "3a2a20", 0, 0.0, "On your LEFT!"],
 	}
-	const NEAR := ["That was CLOSE. That was a bumper. That was a bumper and a KNEE.", "Everybody BREATHE. You with the car, breathe OUT.", "I saw that. We ALL saw that. Nobody's writing it down."]
+	const NEAR := ["That was close. That was a bumper. That was a bumper and a knee.", "Everybody breathe. You with the car, breathe out.", "I saw that. We ALL saw that. Nobody's writing it down."]
 	var stop := [false, false]
 	var cars: Array = [] # {lane, x, v, c, wait, kind, gone}
 	var folk: Array = [] # waiting: {kind, side, wait}
@@ -510,7 +510,7 @@ class Cross extends Shift:
 		if first and k == "jog": k = "man"
 		folk.append({"kind": k, "side": randi() % 2, "wait": 0.0, "go": 2.4 if k == "jog" else -1.0})
 		most += WALKERS[k][2]
-		if k == "jog": say_("There's a runner coming. He won't STOP.", 1.6)
+		if k == "jog": say_("There's a runner coming. He won't stop.", 1.6)
 
 	func step(dt: float) -> void:
 		if ended or over_: return
@@ -540,7 +540,7 @@ class Cross extends Shift:
 				pop_(Vector2(300 if w.side == 0 else 530, 70 if w.side == 0 else 400), "went home", Color("c8c0b0"))
 		_walk(dt)
 		_drive(dt)
-		if last and folk.is_empty() and out.is_empty() or clock > secs() + 14.0: close_up("Everybody's where they were GOING. I did that. With a STICK.")
+		if last and folk.is_empty() and out.is_empty() or clock > secs() + 14.0: close_up("Everybody's where they were going. I did that. With a stick.")
 
 	func _off(w: Dictionary) -> void:
 		folk.erase(w)
@@ -774,10 +774,10 @@ class Lost extends Shift:
 	const MARKS := ["plain", "spots", "stripes", "a star"]
 	const HINT := {"umbrella": ["It keeps the rain off."], "hat": ["You wear it. Not on your hands or feet."], "glove": ["There used to be two. They go on hands."], "case": ["You put other things in it."], "bear": ["He's a good listener."], "boot": ["You'd want a foot."], "mug": ["It's no good without coffee."], "horn": ["The neighbors were glad when I lost it."]}
 	const FOLK := [["Wanda", "e8b898", "c86a3a", "bun", "e87a9a"], ["Kiran", "a87850", "1c1a1e", "mop", "4a7ab8"], ["Ms. Quill", "e8d0b8", "b8b4ac", "bun", "6a5a7a"], ["Regular Steve", "e8c8a8", "4a3a2a", "flat", "c8b48a"], ["Gus", "c89070", "d8d4cc", "cap", "8a4a3a"], ["Mrs. Hendershot", "f0d0b8", "d8d4d0", "curls", "8a6a9a"], ["Dot", "e0b090", "8a3a2a", "curls", "5a8a5a"], ["A Man", "8a5a3c", "1c1a1e", "flat", "7a8a9a"], ["Some Kid", "f0c8a0", "f0d050", "mop", "5ab84a"], ["Mom", "f0c8b0", "a86a4a", "curls", "d88aa0"]]
-	const YES := ["That's the one! How did you KNOW?", "Oh, I've missed you. Not you.", "That's mine. I'd know it anywhere. I couldn't DESCRIBE it, but I'd know it.", "It's got my SANDWICH in it."]
-	const NO := ["That's not mine. ...I'll take it, though.", "I've never seen that before in my LIFE.", "No. But it's NICE. Now I've lost two things.", "Did you hear ANYTHING I said?"]
+	const YES := ["That's the one! How did you know?", "Oh, I've missed you. Not you.", "That's mine. I'd know it anywhere. I couldn't DESCRIBE it, but I'd know it.", "It's got my SANDWICH in it."]
+	const NO := ["That's not mine. ...I'll take it, though.", "I've never seen that before in my life.", "No. But it's nice. Now I've lost two things.", "Did you hear ANYTHING I said?"]
 	const NONE := ["Well, I'll keep looking. It might be on my head.", "Not here? ...Then where am I?", "Thanks for telling me the truth. Nobody does."]
-	const WAS := ["It was RIGHT THERE.", "It's on the SHELF, dear. I can see it. I've got glasses. That's my OTHER thing I lost."]
+	const WAS := ["It was RIGHT THERE.", "It's on the SHELF, dear. I can see it. I've got glasses. That's my other thing I lost."]
 	const N := 8
 	var shelf: Array = [] # {kind, color, mark}
 	var at_ := 0 # 0 to 7, and 8 for "it isn't here"
@@ -882,7 +882,7 @@ class Lost extends Shift:
 		if after > 0.0:
 			after -= dt
 			if after <= 0.0:
-				if served >= total(): close_up("That's everybody. The shelf's got a lot of ROOM on it. It's mostly SHELF.")
+				if served >= total(): close_up("That's everybody. The shelf's got a lot of ROOM on it. It's mostly shelf.")
 				else: _next()
 			return
 		heard += dt
@@ -907,11 +907,11 @@ class Lost extends Shift:
 			noise("good", -4.0, 1.0 + streak * 0.04)
 			say_(Fresh.of(YES) if k < N else Fresh.of(NONE), 1.9)
 			pop_(Vector2(120, 250), "+%d%s" % [n, "" if n == 3 else "  (slow)"], Color("a8f0b0"))
-			if k < N and randf() < 0.3: talk.append([name_, "You found my %s, hon. I didn't think I'd described it right. I hadn't." % KINDS[shelf[k].kind] if name_ in ["Wanda", "Dot", "Mom"] else "You found my %s. I'd given up. I'd given it a FUNERAL." % KINDS[shelf[k].kind]])
+			if k < N and randf() < 0.3: talk.append([name_, "You found my %s, hon. I didn't think I'd described it right. I hadn't." % KINDS[shelf[k].kind] if name_ in ["Wanda", "Dot", "Mom"] else "You found my %s. I'd given up. I'd given it a funeral." % KINDS[shelf[k].kind]])
 		else:
 			streak = 0
 			noise("bad", -5.0)
-			say_("They've gone. They got BORED." if k < 0 else WAS[served % 2] if k == N else Fresh.of(NO), 1.9)
+			say_("They've gone. They got bored." if k < 0 else WAS[served % 2] if k == N else Fresh.of(NO), 1.9)
 		if k >= 0 and k < N: # it's gone, and there's always something else been lost
 			shelf[k] = _new()
 			fresh = k

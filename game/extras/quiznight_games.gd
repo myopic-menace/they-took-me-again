@@ -9,13 +9,13 @@ const GOLD := Color("ffd86a")
 const RED := Color("ff6a5a")
 ## The rounds: what they're called, how many cards, how long he's got for each, and what to do.
 const KINDS := {
-	"norb": ["True, Or Norb?", 10, 9.0, "%s: TRUE on the left, NORB on the right."],
+	"norb": ["True, Or Norb?", 10, 9.0, "%s: TRUE on the left, Norb on the right."],
 	"near": ["Nearest Wins", 5, 22.0, "%s to slide it, %s when it's close."],
 	"order": ["Put Them In Order", 3, 34.0, "%s to move along, %s picks one up, and puts it down."],
 	"odd": ["Odd One Out", 5, 14.0, "%s to choose, %s for the one that doesn't belong."],
 	"know": ["General Knowledge", 5, 14.0, "%s to choose, %s to answer."],
 	"town": ["The Local Round", 5, 14.0, "%s to choose, %s to answer. It's all from YOUR files."],
-	"look": ["The Picture Round", 5, 17.0, "%s to choose, %s to answer. It's two points if you're QUICK."],
+	"look": ["The Picture Round", 5, 17.0, "%s to choose, %s to answer. It's two points if you're quick."],
 	"last": ["The Last Question", 1, 22.0, "%s to choose, %s to answer."]}
 
 
@@ -192,8 +192,8 @@ class TrueNorb extends Round:
 		var good: bool = pick >= 0 and (pick == 0) == q()[1]
 		var words: String
 		if pick < 0: words = "Too slow. It's %s." % ["true" if q()[1] else "one of MINE"]
-		elif good: words = ["Told you.", "Obviously.", "I KNEW that.", "Next.", "I'm on FIRE."][i % 5] if q()[1] else ["I DID say that.", "How do they know I SAID that?", "That's MINE. That's word for word.", "I said that on a TUESDAY.", "That's from the PAMPHLET.", "I should've known I'd come UP."][i % 6]
-		else: words = ["It's true? Since WHEN?", "It's TRUE. I've been telling people it isn't for TWENTY YEARS.", "Well, they've changed it.", "True. TRUE? I'll have to call some people.", "Huh. Good for IT."][i % 5] if q()[1] else ["It SHOULD be true.", "That's not a no. That's a \"Norb\".", "They're wrong. The CARD'S wrong.", "It's false NOW. It was true when I said it.", "I'd have bet the hat. I'm glad I didn't bet the hat."][i % 5]
+		elif good: words = ["Told you.", "Obviously.", "I KNEW that.", "Next.", "I'm on fire."][i % 5] if q()[1] else ["I DID say that.", "How do they know I SAID that?", "That's mine. That's word for word.", "I said that on a Tuesday.", "That's from the pamphlet.", "I should've known I'd come up."][i % 6]
+		else: words = ["It's true? Since WHEN?", "It's true. I've been telling people it isn't for TWENTY YEARS.", "Well, they've changed it.", "True. TRUE? I'll have to call some people.", "Huh. Good for it."][i % 5] if q()[1] else ["It SHOULD be true.", "That's not a no. That's a \"Norb\".", "They're wrong. The CARD'S wrong.", "It's false now. It was true when I said it.", "I'd have bet the hat. I'm glad I didn't bet the hat."][i % 5]
 		mark(1 if good else 0, words, 1.7)
 
 	func step(dt: float) -> void:
@@ -251,7 +251,7 @@ class Near extends Round:
 		var off := absf(at_ - q()[1]) / float(q()[3] - q()[2])
 		var p := 2 if off <= maxf(0.02, q()[4] * 1.01 / (q()[3] - q()[2])) else 1 if off <= Settings.by(0.16, 0.11) else 0
 		var ans := "%d." % q()[1]
-		mark(p, ans + " " + [["Nowhere NEAR. It's a trick.", "That's what they TELL you.", "I was rounding."], ["Close. Close is a POINT.", "I'll take it.", "I was in the right ROOM."], ["ON THE NOSE.", "I'm a MACHINE.", "I didn't even look."]][p][i % 3], 2.6)
+		mark(p, ans + " " + [["Nowhere near. It's a trick.", "That's what they TELL you.", "I was rounding."], ["Close. Close is a point.", "I'll take it.", "I was in the right room."], ["ON THE NOSE.", "I'm a machine.", "I didn't even look."]][p][i % 3], 2.6)
 
 	func _draw() -> void:
 		page()
@@ -319,7 +319,7 @@ class Sorted extends Round:
 	func lock_in() -> void:
 		var k := right()
 		var p := (4 if i == 0 else 3) if k == 4 else 1 if k == 2 else 0
-		mark(p, ["%s first. I KNEW that. I knew it a second ago.", "Two out of four. That's HALF. %s first.", "In a ROW. Like DUCKS."][0 if k < 2 else 1 if k < 4 else 2].replace("%s", q()[1][0]), 3.4)
+		mark(p, ["%s first. I KNEW that. I knew it a second ago.", "Two out of four. That's half. %s first.", "In a row. Like ducks."][0 if k < 2 else 1 if k < 4 else 2].replace("%s", q()[1][0]), 3.4)
 
 	func _draw() -> void:
 		page()
@@ -381,9 +381,9 @@ class Four extends Round:
 	func lock_in() -> void:
 		var good: bool = clock > 0.0 and opts[pick] == right
 		var p := 0 if not good else int(o.get("bet", 0)) if o.kind == "last" else 1 if o.kind == "look" and shown() > 0.6 else 2
-		var words: String = ["It's in the NAME.", "I've got that written on my ARM.", "Correct. I'm a very deep man.", "They should put ME on the card.", "I heard that from a bird.", "I read that on a cereal box. In 1992.", "That's one for the brim.", "I didn't guess. I FELT it.", "Don't look so surprised. ...I'm surprised."][i % 9] if good else ["Too slow. I was BUILDING up to it.", "That was my second one. It's always the second one.", "They changed it. Overnight.", "I want to see that in WRITING.", "I'll be looking that up. In a different book.", "I had it. It was on the tip of my hat.", "That's a trick. That's a trick QUESTION, with a trick ANSWER.", "I knew the one next to it."][0 if clock <= 0.0 else 1 + i % 7]
+		var words: String = ["It's in the name.", "I've got that written on my arm.", "Correct. I'm a very deep man.", "They should put ME on the card.", "I heard that from a bird.", "I read that on a cereal box. In 1992.", "That's one for the brim.", "I didn't guess. I FELT it.", "Don't look so surprised. ...I'm surprised."][i % 9] if good else ["Too slow. I was BUILDING up to it.", "That was my second one. It's always the second one.", "They changed it. Overnight.", "I want to see that in writing.", "I'll be looking that up. In a different book.", "I had it. It was on the tip of my hat.", "That's a trick. That's a trick QUESTION, with a trick answer.", "I knew the one next to it."][0 if clock <= 0.0 else 1 + i % 7]
 		if o.kind == "odd": words = q()[4]
-		elif o.kind == "town": words = "I was THERE. I solved it." if good else "I SOLVED that one. I was THERE."
+		elif o.kind == "town": words = "I was there. I solved it." if good else "I SOLVED that one. I was there."
 		mark(p, words, 2.8 if o.kind == "odd" else 2.4)
 		if good and p == 0: got = 1 # right is right, even for nothing
 

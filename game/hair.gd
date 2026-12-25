@@ -84,7 +84,7 @@ func _proof(k: String, lines: Array) -> void:
 	Sound.play("item", -5.0)
 	for q: String in PROOF:
 		if not G.did("ap_" + q): return
-	await talk([["Norb", "Let's review. They put them to sleep. They take their HAIR. They sit them under an ENGINE. And they come out saying they feel LOVELY."], ["Norb", "There's one door left. It says \"STAFF ONLY\". It's always the one that says staff only."]])
+	await talk([["Norb", "Let's review. They put them to sleep. They take their hair. They sit them under an engine. And they come out saying they feel lovely."], ["Norb", "There's one door left. It says \"STAFF ONLY\". It's always the one that says staff only."]])
 	g.place.unlock("ap_d5")
 	s.done("ap_enough")
 
@@ -97,17 +97,17 @@ func steps() -> Array:
 			g.lock()
 			g.ui.fade(0.0, 0.8)
 			await g.wait(1.0)
-			await say("Norb", "The airport. I've lived here thirty four years. I've never seen a plane. Not ONE. Not in, not out.")
-			await say("Norb", "But the parking lot's FULL. Every day. So where are they all GOING?")
+			await say("Norb", "The airport. I've lived here thirty four years. I've never seen a plane. Not one. Not in, not out.")
+			await say("Norb", "But the parking lot's full. Every day. So where are they all going?")
 			g.hush()
 			g.loose(),
 		"on": {
-			"@Different Lady": func() -> void: await talk([["Norb", "Excuse me. Have you just come out of there?"], ["Different Lady", "I have! Don't I look DIFFERENT?"], ["Norb", "...Different from what?"], ["Different Lady", "My own husband won't know me!"], ["Norb", "..."], ["Norb", "They don't even HIDE it."]]),
+			"@Different Lady": func() -> void: await talk([["Norb", "Excuse me. Have you just come out of there?"], ["Different Lady", "I have! Don't I look different?"], ["Norb", "...Different from what?"], ["Different Lady", "My own husband won't know me!"], ["Norb", "..."], ["Norb", "They don't even HIDE it."]]),
 			"ap_sign": func() -> void: await talk([["Norb", "\"AIRPORT\". It's a bit over to the right. There's a pale patch next to it. Like there used to be something there."], ["Norb", "They've REMOVED something. Probably a warning."]]),
 			"ap_bush": func() -> void: await talk([["Norb", "There's something big in that hedge. It's got leaves on it. It's been there for years. ...It's not my hedge."]]),
 			"@Lorraine": func() -> void:
-				await talk([["Lorraine", "Hi, hon! Have you been in with us before?"], ["Norb", "Would I remember, if I had?"], ["Lorraine", "Some don't! They nod right off. So. Are we thinking about taking off today?"], ["Norb", "...Taking off WHAT?"], ["Lorraine", "Just a little. Or we can take it ALL off."], ["Norb", "I'm keeping my coat ON."],
-					["Lorraine", "Most people do, for the first part. Any layers?"], ["Norb", "Two sweaters."], ["Lorraine", "And how long's it been since your last one?"], ["Norb", "I've never flown. I've been to SPACE. I've never FLOWN."], ["Lorraine", "Never?"], ["Lorraine", "...No. No, I can see that."], ["Lorraine", "I'll put you with the Captain. He's wonderful. Nobody's ever felt a THING."], ["Norb", "That's what worries me."], [null, "stamp"],
+				await talk([["Lorraine", "Hi, hon! Have you been in with us before?"], ["Norb", "Would I remember, if I had?"], ["Lorraine", "Some don't! They nod right off. So. Are we thinking about taking off today?"], ["Norb", "...Taking off WHAT?"], ["Lorraine", "Just a little. Or we can take it ALL off."], ["Norb", "I'm keeping my coat on."],
+					["Lorraine", "Most people do, for the first part. Any layers?"], ["Norb", "Two sweaters."], ["Lorraine", "And how long's it been since your last one?"], ["Norb", "I've never flown. I've been to space. I've never flown."], ["Lorraine", "Never?"], ["Lorraine", "...No. No, I can see that."], ["Lorraine", "I'll put you with the Captain. He's wonderful. Nobody's ever felt a thing."], ["Norb", "That's what worries me."], [null, "stamp"],
 					["Lorraine", "Go on through to Duane. He'll want your pockets empty. We had a man lean back on a fork."]])
 				g.place.unlock("ap_d2")
 				s.done("ap_pass")}},
@@ -115,20 +115,20 @@ func steps() -> Array:
 	{"id": "ap_scan", "aside": true, "no_cases": true, "place": "airport", "back": "desk", "goal": "Get through security", "sub": "I've got nothing to hide. I've got a LOT of it.", "at": "@Duane", "need": ["ap_scanned"],
 		"cast": folk,
 		"on": {"@Duane": func() -> void:
-				await talk([["Duane", "Shoes on. Hat off."], ["Norb", "The hat STAYS."], ["Duane", "Everybody's hat comes off, sir. It's sort of the whole thing."], ["Norb", "Is that a threat?"], ["Duane", "Pockets on the belt. I'll call it out, you show it to me."]])
+				await talk([["Duane", "Shoes on. Hat off."], ["Norb", "The hat stays."], ["Duane", "Everybody's hat comes off, sir. It's sort of the whole thing."], ["Norb", "Is that a threat?"], ["Duane", "Pockets on the belt. I'll call it out, you show it to me."]])
 				await g.play(Scan.new())
 				await talk([["Duane", "...That's a gnome."], ["Norb", "He's with me."], ["Duane", "And no liquids. The Captain likes to use his own."], ["Norb", "His own WHAT?"], ["Duane", "It's sort of a foam."], [null, "clunk"]])
 				g.place.unlock("ap_d3")
 				s.done("ap_scanned"),
 			"@Lorraine": func() -> void: await talk([["Lorraine", "Straight ahead, hon. Watch the hose."]])}},
 
-	{"id": "ap_lounge", "aside": true, "no_cases": true, "place": "airport", "back": "desk", "goal": "Find out what happens to them", "sub": "The departure lounge. Look at everything. Sit on NOTHING.", "at": _next_proof, "need": ["ap_enough"],
+	{"id": "ap_lounge", "aside": true, "no_cases": true, "place": "airport", "back": "desk", "goal": "Find out what happens to them", "sub": "The departure lounge. Look at everything. Sit on nothing.", "at": _next_proof, "need": ["ap_enough"],
 		"cast": folk,
-		"on": {"ap_board": func() -> void: await _proof("ap_board", [["Norb", "\"2:15. TRIM. NOW BOARDING.\" Trim? Is that in WALES?"], ["Norb", "\"2:40. PERM. DELAYED.\" That's in Russia. I know that one."], ["Norb", "\"3:00. BANGS. CANCELED. SHE'D ONLY REGRET IT.\" ...That's a very HONEST airline."]]),
-			"@Mr. Olmstead": func() -> void: await _proof("@Mr. Olmstead", [["Norb", "Where are you headed?"], ["Mr. Olmstead", "Denver! Any minute now."], ["Norb", "When does it leave?"], ["Mr. Olmstead", "I got here in 1996."], ["Norb", "..."], ["Mr. Olmstead", "They do call me in. I sit down. A man asks about my vacation. I have a little nap. And when I wake up, I'm still HERE."], ["Mr. Olmstead", "But I feel TERRIFIC."], ["Norb", "How many times has this happened?"], ["Mr. Olmstead", "Every six weeks."]]),
-			"ap_sweep": func() -> void: await _proof("ap_sweep", [["Norb", "It's HAIR. It's a whole heap. There's brown. There's gray. There's a bit that's BLUE."], ["Norb", "That's nine people. That's at LEAST nine people. And somebody's swept them into a CORNER."]]),
-			"ap_engines": func() -> void: await _proof("ap_engines", [["Norb", "Engines. Four of them. In a row. There's no plane. It's just the ENGINES."], ["Norb", "And there's a chair under each one. They make you sit UNDER it. With a MAGAZINE."], ["Norb", "This one's still warm."]]),
-			"@Mrs. Pell": func() -> void: await talk([["Mrs. Pell", "It's my daughter's wedding. I've told them, I want the works. I want to walk out of here a new WOMAN."], ["Norb", "What'll they do with the old one?"], ["Mrs. Pell", "Oh, good riddance to her."], ["Norb", "She KNOWS. She's PAID for it."]]),
+		"on": {"ap_board": func() -> void: await _proof("ap_board", [["Norb", "\"2:15. TRIM. NOW BOARDING.\" Trim? Is that in Wales?"], ["Norb", "\"2:40. PERM. DELAYED.\" That's in Russia. I know that one."], ["Norb", "\"3:00. BANGS. CANCELED. SHE'D ONLY REGRET IT.\" ...That's a very HONEST airline."]]),
+			"@Mr. Olmstead": func() -> void: await _proof("@Mr. Olmstead", [["Norb", "Where are you headed?"], ["Mr. Olmstead", "Denver! Any minute now."], ["Norb", "When does it leave?"], ["Mr. Olmstead", "I got here in 1996."], ["Norb", "..."], ["Mr. Olmstead", "They do call me in. I sit down. A man asks about my vacation. I have a little nap. And when I wake up, I'm still here."], ["Mr. Olmstead", "But I feel TERRIFIC."], ["Norb", "How many times has this happened?"], ["Mr. Olmstead", "Every six weeks."]]),
+			"ap_sweep": func() -> void: await _proof("ap_sweep", [["Norb", "It's hair. It's a whole heap. There's brown. There's gray. There's a bit that's blue."], ["Norb", "That's nine people. That's at LEAST nine people. And somebody's swept them into a corner."]]),
+			"ap_engines": func() -> void: await _proof("ap_engines", [["Norb", "Engines. Four of them. In a row. There's no plane. It's just the engines."], ["Norb", "And there's a chair under each one. They make you sit UNDER it. With a magazine."], ["Norb", "This one's still warm."]]),
+			"@Mrs. Pell": func() -> void: await talk([["Mrs. Pell", "It's my daughter's wedding. I've told them, I want the works. I want to walk out of here a new woman."], ["Norb", "What'll they do with the old one?"], ["Mrs. Pell", "Oh, good riddance to her."], ["Norb", "She knows. She's PAID for it."]]),
 			"@Duane": func() -> void: await talk([["Duane", "I tried it once. On my lunch hour. I came out a redhead."], ["Norb", "..."]])}},
 
 	{"id": "ap_heads", "aside": true, "no_cases": true, "place": "airport", "back": "lounge", "goal": "Look behind \"STAFF ONLY\"", "sub": "Gate two. Nobody comes out of gate two.", "at": "ap_heads", "need": ["ap_caught"],
@@ -141,22 +141,22 @@ func steps() -> Array:
 			await g.wait(0.9)
 			await say("Norb", "HEADS! It's HEADS! There's forty HEADS!")
 			g.norb.pose = "stand"
-			await say("Norb", "They're LABELED. \"LINDA.\" \"LINDA, SUMMER.\" \"THE BARBARA.\" \"DISCONTINUED.\"")
-			await say("Norb", "They take your head. They put it on a SHELF. And they send you home with a NEWER one.")
-			await say("Norb", "That's why Mrs. Hendershot looked ten years younger. She IS. She was made on TUESDAY.")
+			await say("Norb", "They're labeled. \"LINDA.\" \"LINDA, SUMMER.\" \"THE BARBARA.\" \"DISCONTINUED.\"")
+			await say("Norb", "They take your head. They put it on a shelf. And they send you home with a NEWER one.")
+			await say("Norb", "That's why Mrs. Hendershot looked ten years younger. She is. She was made on Tuesday.")
 			Sound.play("creak")
 			var c := _put("Captain Marcel", 50.4, 11.0, 160)
 			g.norb.face_to(c.position)
 			await g.wait(0.7)
 			await say("Captain Marcel", "Good afternoon, sir. This is your captain speaking.")
-			await say("Norb", "I can SEE you. You're right THERE.")
+			await say("Norb", "I can SEE you. You're right there.")
 			await say("Captain Marcel", "I believe you're my two o'clock.")
 			g.hush()
 			await g.ui.fade(1.0, 0.5)
 			g.loose()
 			s.done("ap_caught")}},
 
-	{"id": "ap_chair", "aside": true, "no_cases": true, "place": "airport", "spot": "chair", "turn": 180.0, "goal": "Survive", "sub": "He's got a sheet around my neck. That's so there's no EVIDENCE.", "at": "@Captain Marcel", "need": ["ap_landed"],
+	{"id": "ap_chair", "aside": true, "no_cases": true, "place": "airport", "spot": "chair", "turn": 180.0, "goal": "Survive", "sub": "He's got a sheet around my neck. That's so there's no evidence.", "at": "@Captain Marcel", "need": ["ap_landed"],
 		"cast": folk,
 		"run": func() -> void:
 			g.lock()
@@ -173,7 +173,7 @@ func steps() -> Array:
 			await say("Captain Marcel", "Lovely. Did you go with the family?")
 			await say("Norb", "...A bit.")
 			await say("Captain Marcel", "Now. What are we doing with THIS?")
-			await say("Norb", "That's my PONYTAIL. We're LEAVING it.")
+			await say("Norb", "That's my ponytail. We're LEAVING it.")
 			await say("Captain Marcel", "Sir. I've been doing this for thirty years. I've brought down a perm in a thunderstorm. Let me bring this one home.")
 			g.hush()
 			g.loose()
@@ -181,10 +181,10 @@ func steps() -> Array:
 			g.lock()
 			await say("Captain Marcel", "...")
 			await say("Captain Marcel", "I can't. It's load-bearing. If I take the back, the front goes.")
-			await say("Norb", "It's a SYSTEM.")
+			await say("Norb", "It's a system.")
 			await say("Captain Marcel", "I've never seen one in the wild. The curve of it. The neglect. You can't TEACH that.")
 			await say("Captain Marcel", "Sir, I need you on the runway. Tonight.")
-			await say("Norb", "The RUNWAY. This is it. They're shipping me OUT.")
+			await say("Norb", "The runway. This is it. They're shipping me out.")
 			g.hush()
 			g.cam_back()
 			g.norb.pose = "stand"
@@ -198,7 +198,7 @@ func steps() -> Array:
 		"run": func() -> void:
 			g.ui.fade(0.0, 0.8)
 			await g.wait(0.9)
-			await talk([["Captain Marcel", "Ladies and gentlemen. We've shown you a swan. We've shown you a tower. We've shown you Lorraine's nephew."], ["Captain Marcel", "Now. Something nobody's touched. Not us. Not ANYBODY. All natural. No product. Possibly no soap."], ["Norb", "He's DISTRACTING them. This is my chance."]]),
+			await talk([["Captain Marcel", "Ladies and gentlemen. We've shown you a swan. We've shown you a tower. We've shown you Lorraine's nephew."], ["Captain Marcel", "Now. Something nobody's touched. Not us. Not anybody. All natural. No product. Possibly no soap."], ["Norb", "He's DISTRACTING them. This is my chance."]]),
 		"on": {"ap_strip": func() -> void:
 				await g.play(Strut.new())
 				await _strut(),
@@ -214,12 +214,12 @@ func steps() -> Array:
 			g.ui.fade(0.0, 0.8)
 			await g.wait(1.0)
 			g.norb.pose = "stand"
-			await say("Norb", "There wasn't a plane. It's just a BIT that sticks OUT. I went off the end and straight into the shrubs.")
+			await say("Norb", "There wasn't a plane. It's just a BIT that sticks out. I went off the end and straight into the shrubs.")
 			await say("Norb", "...I landed on something. Something big.")
 			g.hush()
 			g.loose(),
 		"on": {"ap_bush": _letter,
-			"@Captain Marcel": func() -> void: await talk([["Captain Marcel", "Are you hurt, sir? Did it get in the LEAVES?"]])},
+			"@Captain Marcel": func() -> void: await talk([["Captain Marcel", "Are you hurt, sir? Did it get in the leaves?"]])},
 		"after": func() -> void:
 			g.lock()
 			await g.ui.fade(1.0, 0.3)
@@ -238,12 +238,12 @@ func _strut() -> void:
 	Sound.play("cheer")
 	g.norb.pose = "hips"
 	await g.wait(1.0)
-	await say("Norb", "They're CLAPPING. Why are they CLAPPING? What do they KNOW?")
+	await say("Norb", "They're clapping. Why are they clapping? What do they know?")
 	await say("Captain Marcel", "Look at him! He's not even TRYING!")
 	await say("Norb", "I'm trying VERY HARD!")
 	await say("Lorraine", "It's like a sad HORSE! It's BEAUTIFUL!")
 	g.norb.pose = "stand"
-	await say("Norb", "Now or never. Goodbye, Pudding Falls. Goodbye, Mom. Tell Zib he can have the ACCORDION.")
+	await say("Norb", "Now or never. Goodbye, Pudding Falls. Goodbye, Mom. Tell Zib he can have the accordion.")
 	g.hush()
 	Sound.play("whoosh")
 	await g.walk(g.norb, Vector3(68.0, 0, 25.0), 5.0)
@@ -274,12 +274,12 @@ func _letter() -> void:
 	g.cam_back()
 	var c: Person = g.place.folk["Captain Marcel"]
 	g.face(g.norb, c)
-	await say("Captain Marcel", "It blew off in a storm. We kept meaning to put it back. Then people started turning up with SUITCASES.")
+	await say("Captain Marcel", "It blew off in a storm. We kept meaning to put it back. Then people started turning up with suitcases.")
 	await say("Norb", "And you didn't tell them?")
 	await say("Captain Marcel", "We gave them a wash and a magazine. They seemed so happy to sit down. One of them tipped. In a coin we can't lift.")
-	await say("Norb", "The ENGINES.")
+	await say("Norb", "The engines.")
 	await say("Captain Marcel", "Dryers.")
-	await say("Norb", "The HEADS.")
+	await say("Norb", "The heads.")
 	await say("Captain Marcel", "Wigs.")
 	await say("Norb", "There's a CONTROL TOWER.")
 	await say("Captain Marcel", "That's the big dryer. For weddings.")
@@ -304,7 +304,7 @@ func _letter() -> void:
 	tw.parallel().tween_property(ch, "position:y", 0.88, 3.0).set_trans(Tween.TRANS_SINE)
 	Sound.play("whir")
 	await say("Captain Marcel", "Ladies and gentlemen, we've reached our cruising height. It's about three feet.")
-	await say("Norb", "...I can see my HOUSE.")
+	await say("Norb", "...I can see my house.")
 	await say("Captain Marcel", "That's a poster, sir.")
 	await say("Norb", "Don't RUIN it.")
 	g.hush()
@@ -456,7 +456,7 @@ class Level extends Mini:
 		if safe >= 13.0: end(clampf(1.0 - snips * 0.1, 0.3, 1.0), 0.4)
 
 	func _draw() -> void:
-		frame("PLEASE REMAIN LEVEL", "Left and right. Keep your head STRAIGHT.")
+		frame("PLEASE REMAIN LEVEL", "Left and right. Keep your head straight.")
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 420))
 		draw_rect(r, Color("c8b8c0"))
 		for i in 15: draw_rect(Rect2(r.position + Vector2(i * 56, 0), Vector2(28, 420)), Color("d4c6cc"))
@@ -538,7 +538,7 @@ class Strut extends Mini:
 				if k == CUES[i] and off < Settings.by(0.42, 0.3):
 					good_ += 1
 					cheer = 0.7
-					said = ["Somebody's WEEPING.", "A camera went off. I didn't DO anything.", "They're standing UP.", "A lady's fainted. She's FINE.", "Lorraine said \"stunning\". It's a CODE."][good_ % 5]
+					said = ["Somebody's weeping.", "A camera went off. I didn't DO anything.", "They're standing up.", "A lady's fainted. She's fine.", "Lorraine said \"stunning\". It's a code."][good_ % 5]
 					Sound.play("tick", 0.0, 1.0 + good_ * 0.03)
 				else:
 					said = "Wrong hip. It's a BOLD choice."

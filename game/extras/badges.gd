@@ -6,18 +6,18 @@ extends RefCounted
 ## be seen by, or to play}, and "run", how it's going right now, so that it's still there after a break.
 
 const MEDALS := {
-	"bg_ten": ["Scout's Honor", "Ten merit badges. The Scouts asked me to leave in 1994. I corrected a KNOT.", "Earn ten merit badges. The Files says how."],
-	"bg_forty": ["Eagle Scout (Self-Appointed)", "Forty. I've sewn them on a SASH. I've sewn the sash to a CHAIR.", "Earn forty merit badges."],
-	"bg_full": ["Full Marks", "One mission, every badge. There's nothing left to teach me about it. I've told IT.", "Earn every badge there is for one mission."]}
+	"bg_ten": ["Scout's Honor", "Ten merit badges. The Scouts asked me to leave in 1994. I corrected a knot.", "Earn ten merit badges. The Files says how."],
+	"bg_forty": ["Eagle Scout (Self-Appointed)", "Forty. I've sewn them on a sash. I've sewn the sash to a chair.", "Earn forty merit badges."],
+	"bg_full": ["Full Marks", "One mission, every badge. There's nothing left to teach me about it. I've told it.", "Earn every badge there is for one mission."]}
 const HATS := [["bg_ranger", "The Ranger", "It's a real ranger's hat. I found it, over and over, until they said I could KEEP it.", "won"]]
 
 ## [what it's called, what he has to do, what he says]
 const LIST := {
-	"hands": ["STEADY HANDS", "Do well at everything in it, and skip nothing.", "Steady hands. They're only steady when it's IMPORTANT."],
+	"hands": ["STEADY HANDS", "Do well at everything in it, and skip nothing.", "Steady hands. They're only steady when it's important."],
 	"unseen": ["NOT THERE", "Don't get caught, not even once.", "Nobody saw me. I'd like somebody to KNOW that."],
-	"walked": ["NO SWEAT", "Never run.", "I walked it. The whole thing. A gentleman doesn't JOG."],
-	"spicy": ["THE HARD WAY", "Do it all on Tricky or harder.", "The hard way. There's an easy way. I looked it in the EYE."],
-	"quick": ["AHEAD OF HIMSELF", "Beat his own best time.", "Faster than last time. Last time's FURIOUS."]}
+	"walked": ["NO SWEAT", "Never run.", "I walked it. The whole thing. A gentleman doesn't jog."],
+	"spicy": ["THE HARD WAY", "Do it all on Tricky or harder.", "The hard way. There's an easy way. I looked it in the eye."],
+	"quick": ["AHEAD OF HIMSELF", "Beat his own best time.", "Faster than last time. Last time's furious."]}
 const GOOD := 0.8 # how well is well
 const WATCHED := ["fj", "cu"] # the missions with somebody to hide from
 const KEEPS := ["badges"] # they come along when he starts the story again
@@ -121,7 +121,7 @@ static func _over(g: Game) -> void:
 	var best := float(sub("best").get(k, 0.0))
 	r["quick"] = best > 0.0 and float(r.t) < best
 	if best <= 0.0 or r.t < best: sub("best")[k] = snappedf(r.t, 0.1)
-	if g.robot and (r.has("guards") != (k in WATCHED) or r.has("games") == (k in IDLE)) and r.t > 1.0 and k != "gt": print("Badges.WATCHED or IDLE could do with %s: %s" % [k, r])
+	if g.robot and (r.has("guards") != (k in WATCHED) or r.has("games") == (k in IDLE)) and r.t > 1.0 and k != "gt": print("Badges.WATCHED or idle could do with %s: %s" % [k, r])
 	var mine: Dictionary = won(k)
 	var new: Array = of(k).filter(func(b: String) -> bool: return r.get(b, false) and not mine.has(b))
 	for b: String in new: mine[b] = true

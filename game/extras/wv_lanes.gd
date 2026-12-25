@@ -5,14 +5,14 @@ extends RefCounted
 ##
 ## Extras.box("wv_lanes"): at (how many lanes he's beaten), best (the most in three frames), told.
 
-const MEDALS := {"wv_lanes": ["Every Lane There Is", "I beat lanes 9, 10, 11 and 12. The cat's asked for a REMATCH.", "Beat the house on all four lanes at Pudding Lanes. The balls are on the rack."]}
+const MEDALS := {"wv_lanes": ["Every Lane There Is", "I beat lanes 9, 10, 11 and 12. The cat's asked for a rematch.", "Beat the house on all four lanes at Pudding Lanes. The balls are on the rack."]}
 const NEWS := {"wv_lanes": {"when": ["after", 999], "in": "pudding", "thing": "balls", "say": ["Pudding Lanes has open bowling", "Lanes 9 to 12, a dollar for the shoes. I've got UNFINISHED business with those pins."], "c": "ff9ad0"}}
-const FACTS := ["Bowling lanes are oiled every morning. In a pattern. They won't tell you WHICH pattern.", "A bowling pin only has to lean seven and a half degrees to fall over. I've leaned more than that at a WEDDING."]
+const FACTS := ["Bowling lanes are oiled every morning. In a pattern. They won't tell you WHICH pattern.", "A bowling pin only has to lean seven and a half degrees to fall over. I've leaned more than that at a wedding."]
 ## The sign over it, what there is to beat, and what he says the first time he sees it.
 const LANES := [["LANE 9", 20, "Lane 9. It's flat, it's lit and there's nothing on it. I don't TRUST it."],
-	["LANE 10", 19, "Lane 10. \"LEANS A BIT. SORRY.\" Which WAY? They've left that out."],
-	["LANE 11", 18, "Lane 11. The alley cat's on it. He was here first. He's got a small MAT."],
-	["LANE 12", 19, "Lane 12. The light's out. The pins glow. Who makes pins that GLOW?"]]
+	["LANE 10", 19, "Lane 10. \"LEANS A BIT. SORRY.\" Which way? They've left that out."],
+	["LANE 11", 18, "Lane 11. The alley cat's on it. He was here first. He's got a small mat."],
+	["LANE 12", 19, "Lane 12. The light's out. The pins glow. Who makes pins that glow?"]]
 
 
 static func box() -> Dictionary: return Extras.box("wv_lanes")
@@ -32,7 +32,7 @@ static func use(s: Story, id: String) -> bool:
 		if q < 0: return true
 		k = q
 	if not Purse.spend(1):
-		g.bark("It's a dollar for the shoes. I've got the FEET. I haven't got the dollar.")
+		g.bark("It's a dollar for the shoes. I've got the feet. I haven't got the dollar.")
 		return true
 	if not box().has("saw%d" % k):
 		box()["saw%d" % k] = true
@@ -45,16 +45,16 @@ static func use(s: Story, id: String) -> bool:
 	if m.mine > num("best"): box()["best"] = m.mine
 	if how < 0.9:
 		G.save()
-		g.bark(Fresh.of(["The house won. The house doesn't even have ARMS.", "I'll get it. I know where it LIVES.", "I was reading the lane. It's a slow READER.", "Close. I've written down what the third pin did."]))
+		g.bark(Fresh.of(["The house won. The house doesn't even have arms.", "I'll get it. I know where it lives.", "I was reading the lane. It's a slow reader.", "Close. I've written down what the third pin did."]))
 		return true
 	if first: box()["at"] = k + 1
 	Purse.earn(g, 4 if first else 2, "He beat the house on %s, %d to %d." % [LANES[k][0].capitalize().to_lower(), m.mine, m.his])
 	if first and k == LANES.size() - 1:
 		G.save()
 		Sound.play("win", -6.0)
-		await g.talk([["Norb", "There's a ball on the rack that wasn't there before. It's green. It says \"NORB\"."], ["Norb", "It's got three finger holes. Somebody MEASURED."], ["Norb", "...And there's a tag, in pencil. \"PAID FOR, 1989. HOLD UNTIL HE'S BIG ENOUGH.\""], ["Norb", "I'm thirty FOUR. ...It fits."]])
-	elif first: g.bark(["That's 9. There's a 10. It's got a SIGN on it.", "I leaned, and it leaned. We met in the MIDDLE. Next is 11.", "The cat's shaken my hand. Well, he sat on it. That leaves 12."][k])
-	else: g.bark(Fresh.of(["%d. I'd like that in WRITING." % m.mine, "They all went down. It's nothing PERSONAL.", "That's how it's done. I don't know HOW it's done, but that's how."]))
+		await g.talk([["Norb", "There's a ball on the rack that wasn't there before. It's green. It says \"NORB\"."], ["Norb", "It's got three finger holes. Somebody measured."], ["Norb", "...And there's a tag, in pencil. \"PAID FOR, 1989. HOLD UNTIL HE'S BIG ENOUGH.\""], ["Norb", "I'm thirty four. ...It fits."]])
+	elif first: g.bark(["That's 9. There's a 10. It's got a SIGN on it.", "I leaned, and it leaned. We met in the middle. Next is 11.", "The cat's shaken my hand. Well, he sat on it. That leaves 12."][k])
+	else: g.bark(Fresh.of(["%d. I'd like that in writing." % m.mine, "They all went down. It's nothing personal.", "That's how it's done. I don't know HOW it's done, but that's how."]))
 	G.save()
 	return true
 

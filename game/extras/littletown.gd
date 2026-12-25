@@ -15,38 +15,38 @@ const LOOKS := {
 	"Pete": {"skin": "d8a488", "hair": "8a8078", "hair_style": "short", "beard": "full", "top": "8a7a5a", "legs": "4a4238", "belly": 0.3, "tall": 0.98},
 }
 const PLACES := {HALL: {"door": "door", "zoom": 12.0, "clock": "ALL TRAINS ON TIME", "notes": [[17, 25, "The door"], [17, 12, "Pudding Falls (small)"], [5, 8, "The signal box"], [29, 8, "Pete's bench"], [29, 20, "Tea. Real size"]]}}
-const MEDALS := {"ry_map": ["On The Map", "I'm three quarters of an INCH. I've checked the hat.", "See the open weekend through, at the Little Town."], "ry_shift": ["Station Master", "It's a real whistle. I'm not allowed to BLOW it.", "Work all five shifts in the signal box."]}
+const MEDALS := {"ry_map": ["On The Map", "I'm three quarters of an inch. I've checked the hat.", "See the open weekend through, at the Little Town."], "ry_shift": ["Station Master", "It's a real whistle. I'm not allowed to BLOW it.", "Work all five shifts in the signal box."]}
 const CASES := [
-	{"id": "littletown", "from": 2, "sticker": "eye", "post": ["ENTIRE TOWN FOUND IN HALL", "It has been there since 1962, says man in cap", "A complete copy of Pudding Falls, the size of a parking space, opened this weekend. \"We update it Thursdays,\" said the Society. Residents found themselves. Several asked for better parking."], "title": "The Other Pudding Falls", "lead": "There's ANOTHER one. Another whole Pudding Falls. It's got my street. It's got my HOUSE. And somebody's been keeping it up to date.",
+	{"id": "littletown", "from": 2, "sticker": "eye", "post": ["ENTIRE TOWN FOUND IN HALL", "It has been there since 1962, says man in cap", "A complete copy of Pudding Falls, the size of a parking space, opened this weekend. \"We update it Thursdays,\" said the Society. Residents found themselves. Several asked for better parking."], "title": "The Other Pudding Falls", "lead": "There's ANOTHER one. Another whole Pudding Falls. It's got my street. It's got my house. And somebody's been keeping it up to date.",
 		"stops": [
-			{"at": "mailbox", "place": "pudding", "hint": "There's something in the mailbox at home. It's a very SMALL envelope.", "talk": [["Norb", "There's a light bulb in here. It's the size of a LENTIL."], ["Norb", "\"Dear Mr. Plunkett. Yours burned out again. We've put a white one in for now. Is it more of a yellow?\""], ["Norb", "My what's burned out? My light's ON. I've just come from UNDER it."], ["Norb", "\"We'd ask in person, but one of us has only ever seen it from the bus. The Old Grange Hall, all weekend. There's cake.\""], ["Norb", "Seen WHAT from the bus? I need a van. I need Kiran's van. And I'm not having the CAKE."]], "story": "ry_open"}],
-		"at": "cork", "place": "basement", "hint": "It goes on The Board. Next to the MAP. It's a better map.", "talk": [["Norb", "Every street. Every lamp. They've even got the pothole. They've got the pothole in the right MOOD."], ["Norb", "So why would four people build a whole town, that they already LIVE in?"]],
+			{"at": "mailbox", "place": "pudding", "hint": "There's something in the mailbox at home. It's a very SMALL envelope.", "talk": [["Norb", "There's a light bulb in here. It's the size of a LENTIL."], ["Norb", "\"Dear Mr. Plunkett. Yours burned out again. We've put a white one in for now. Is it more of a yellow?\""], ["Norb", "My what's burned out? My light's on. I've just come from UNDER it."], ["Norb", "\"We'd ask in person, but one of us has only ever seen it from the bus. The Old Grange Hall, all weekend. There's cake.\""], ["Norb", "Seen WHAT from the bus? I need a van. I need Kiran's van. And I'm not having the cake."]], "story": "ry_open"}],
+		"at": "cork", "place": "basement", "hint": "It goes on The Board. Next to the map. It's a better map.", "talk": [["Norb", "Every street. Every lamp. They've even got the pothole. They've got the pothole in the right mood."], ["Norb", "So why would four people build a whole town, that they already LIVE in?"]],
 		"q": ["To plan an INVASION", "To have one where the trains run on time", "So nobody gets left out of it"], "right": 2,
-		"wrong": ["It's one to eighty seven. They'd have to invade us one SHOE at a time.", "The 4:15's never been on time. There's a CAT.", ""],
-		"after": [["Norb", "I thought somebody was watching my window so they'd know when I was OUT."], ["Norb", "He was on the last bus. He saw a light on. He thought, there's another one who can't sleep. And he went home and painted me."], ["Norb", "Three quarters of an inch. He'd done the BUTTONS."], ["Norb", "..."], ["Norb", "I've been on somebody's map for nine years. And I've been down here the whole time, thinking I was HIDING."]],
+		"wrong": ["It's one to eighty seven. They'd have to invade us one SHOE at a time.", "The 4:15's never been on time. There's a cat.", ""],
+		"after": [["Norb", "I thought somebody was watching my window so they'd know when I was out."], ["Norb", "He was on the last bus. He saw a light on. He thought, there's another one who can't sleep. And he went home and painted me."], ["Norb", "Three quarters of an inch. He'd done the buttons."], ["Norb", "..."], ["Norb", "I've been on somebody's map for nine years. And I've been down here the whole time, thinking I was hiding."]],
 		"truth": "If you leave a light on, somebody sees it. That's all watching IS, mostly. It's somebody on a bus, being glad you're up.", "end": "There's a bench on the little Main Street, under the clock. It isn't on the real one. There's a plate on it, the size of a crumb. I used three magnifying glasses. \"RESERVED. N.P. 1991.\""},
 ]
-const JOBS := [["ry_j1", "Look around: the signal box", "Lionel's got levers. He's got a CHART. I've never wanted anything so much.", "@Lionel"], ["ry_j2", "Look around: Pete's bench", "There's a man putting people down with TWEEZERS.", "ry_bench"], ["ry_j3", "Look around: last week's photograph", "Winnie says things keep MOVING. She says it like it's nothing.", "@Winnie"]]
-const ASKS := [["ry_a1", "Who put me in there? Ask Gordon", "He's got the cap. It goes to the TOP.", "@Gordon"], ["ry_a2", "Who put me in there? Ask Lionel", "He measures things. Has he measured ME?", "@Lionel"], ["ry_a3", "Who put me in there? Ask Winnie", "She did my hedge. She got the dead patch RIGHT.", "@Winnie"]]
+const JOBS := [["ry_j1", "Look around: the signal box", "Lionel's got levers. He's got a chart. I've never wanted anything so much.", "@Lionel"], ["ry_j2", "Look around: Pete's bench", "There's a man putting people down with tweezers.", "ry_bench"], ["ry_j3", "Look around: last week's photograph", "Winnie says things keep moving. She says it like it's nothing.", "@Winnie"]]
+const ASKS := [["ry_a1", "Who put me in there? Ask Gordon", "He's got the cap. It goes to the top.", "@Gordon"], ["ry_a2", "Who put me in there? Ask Lionel", "He measures things. Has he measured ME?", "@Lionel"], ["ry_a3", "Who put me in there? Ask Winnie", "She did my hedge. She got the dead patch right.", "@Winnie"]]
 const SHIFTS := ["Monday, the quiet one", "Tuesday, with a parade", "Wednesday, gravy day", "Thursday, everybody's late", "Friday, all of it"]
 ## Little things that turn up on the layout as he gets better at it: [what it is, where, what he says].
 const BITS := [
-	["cow", -4.9, 1.7, "There's a cow on the line. She's got a TICKET."],
+	["cow", -4.9, 1.7, "There's a cow on the line. She's got a ticket."],
 	["stand", 1.9, 1.5, "A tender stand! It's got a little sign! \"TENDERS. VERY SMALL.\""],
 	["goose", -1.6, 2.7, "It's a goose. It's a quarter of an inch, and I STILL don't like it."],
-	["saucer", 4.4, -1.6, "There's a flying saucer over the water tower. It's on a WIRE. Or that's what they want me to think."],
+	["saucer", 4.4, -1.6, "There's a flying saucer over the water tower. It's on a wire. Or that's what they want me to think."],
 	["van", -3.0, -1.75, "It's Kiran's van! It says \"WEEKENDS\". You need a glass to see it."],
 	["mom", -5.2, -1.0, "That's Mom, with the wash. She's hung up my OTHER coat."],
 	["castle", -5.75, 2.65, "The Realm. It's a very small castle. So it's exactly like the BIG one."],
-	["steve", 3.2, 2.75, "There's Regular Steve, standing in a hedge. He's looking UP. He's the only one who is."],
-	["hats", 0.4, -1.8, "It's a hat shop. There's eleven hats in the window. One's a trilby. ...They KNOW."],
+	["steve", 3.2, 2.75, "There's Regular Steve, standing in a hedge. He's looking up. He's the only one who is."],
+	["hats", 0.4, -1.8, "It's a hat shop. There's eleven hats in the window. One's a trilby. ...They know."],
 	["band", -0.4, 1.2, "There's a brass band. If you put your ear down, you can hear GORDON, humming."],
 ]
 const TALK := {
 	"Gordon": [[["Gordon", "Thirty nine years I drove a bus. It never once ran on time. Then I built one that does."], ["Norb", "And does it?"], ["Gordon", "There's a cat."]], [["Gordon", "Don't lean on the county."]], [["Gordon", "My wife said it was the trains or her. So we made her a bakery. She's in it Thursdays."]]],
 	"Winnie": [[["Winnie", "That oak took me nine evenings. It's a bath sponge."], ["Norb", "What about the grass?"], ["Winnie", "That's a different bath sponge."]], [["Winnie", "I used to do the real gardens, for the city. These ones stay how you left them."], ["Norb", "Is that better?"], ["Winnie", "It's quieter."]]],
-	"Lionel": [[["Lionel", "One to eighty seven."], ["Norb", "What is?"], ["Lionel", "Everything. If it's done properly."]], [["Lionel", "That man there is one to eighty SIX."], ["Norb", "Does he know?"], ["Lionel", "I've put him behind a bush."]]],
-	"Pete": [[["Pete", "..."], ["Norb", "..."], ["Norb", "This is NICE."], ["Pete", "Mm."]], [["Pete", "I did your friend's jacket again. He had a new pen."], ["Norb", "You saw that?"], ["Pete", "It was a good pen."]], [["Pete", "I don't talk much. I look."]]],
+	"Lionel": [[["Lionel", "One to eighty seven."], ["Norb", "What is?"], ["Lionel", "Everything. If it's done properly."]], [["Lionel", "That man there is one to eighty six."], ["Norb", "Does he know?"], ["Lionel", "I've put him behind a bush."]]],
+	"Pete": [[["Pete", "..."], ["Norb", "..."], ["Norb", "This is nice."], ["Pete", "Mm."]], [["Pete", "I did your friend's jacket again. He had a new pen."], ["Norb", "You saw that?"], ["Pete", "It was a good pen."]], [["Pete", "I don't talk much. I look."]]],
 	"Kiran": [[["Kiran", "I found me! I'm sweeping! I look, like, really dedicated."]], [["Kiran", "There's a tiny Circuit Barn and it's got a tiny sale on. It's ending Sunday. It's always ending Sunday."]]],
 	"Regular Steve": [[["Regular Steve", "I LIKE THIS TOWN. YOU CAN SEE ALL OF IT AT ONCE. THAT IS THE USUAL WAY."], ["Norb", "The usual way for WHO?"], ["Regular Steve", "BIRDS. THE USUAL WAY FOR BIRDS."]]]}
 
@@ -94,8 +94,8 @@ static func place(key: String, p: Place) -> void:
 	p.put("ry_photo", 9.6, 3.0, 0, {}, u("ry_photo", "Last week's photograph", "", {"reach": 1.7}))
 	p.put("ry_cab", 24.4, 18.2, 200, {}, u("ry_cab", "The 4:15", "", {"reach": 1.8}))
 	p.put("ry_basket", 6.2, 18.6, 30, {}, u("ry_basket", "A Weather Event", "", {"reach": 1.7}))
-	p.put("ry_cake", 28.6, 20.6, 90, {}, u("ry_tea", "Tea and cake", "The cake's shaped like a train. Nobody's cut it. Nobody wants to be the one who cuts the ENGINE."))
-	for q: Array in [[5.0, 14.0, 90, "The Hall", "It's a model of this hall. With a model in it. With a TINY... I'm not going to look any closer. Somebody in it might LOOK UP.", "a8583f"], [29.6, 13.4, 270, "Ohio", "\"OHIO, 1:87.\" It's an empty board. There's a card. \"NOBODY COULD CONFIRM IT.\"", "8a8a84"], [14.6, 3.2, 0, "The mall, 1989", "They've done the fountain. They've done the food court. You can smell the CINNAMON. No. That's Gordon.", "b87aa0"], [19.6, 3.2, 0, "The lake", "It's resin. There's a sign, the size of a tooth. \"NO MONSTER\". So they know about it TOO.", "4a8ab0"]]: p.put("ry_dio", q[0], q[1], q[2], {"c": q[5]}, u("ry_d_%d" % int(q[0]), q[3], q[4]))
+	p.put("ry_cake", 28.6, 20.6, 90, {}, u("ry_tea", "Tea and cake", "The cake's shaped like a train. Nobody's cut it. Nobody wants to be the one who cuts the engine."))
+	for q: Array in [[5.0, 14.0, 90, "The Hall", "It's a model of this hall. With a model in it. With a tiny... I'm not going to look any closer. Somebody in it might LOOK UP.", "a8583f"], [29.6, 13.4, 270, "Ohio", "\"OHIO, 1:87.\" It's an empty board. There's a card. \"NOBODY COULD CONFIRM IT.\"", "8a8a84"], [14.6, 3.2, 0, "The mall, 1989", "They've done the fountain. They've done the food court. You can smell the cinnamon. No. That's Gordon.", "b87aa0"], [19.6, 3.2, 0, "The lake", "It's resin. There's a sign, the size of a tooth. \"NO MONSTER\". So they know about it too.", "4a8ab0"]]: p.put("ry_dio", q[0], q[1], q[2], {"c": q[5]}, u("ry_d_%d" % int(q[0]), q[3], q[4]))
 	for i in 10: p.put("chair", 8.4 + (i % 5) * 1.3, 20.2 + (i / 5) * 1.5, 180)
 	p.put("rug", 17.5, 22.6, 0, {}, {"free": true})
 	p.put("plant", 3.2, 23.6)
@@ -320,7 +320,7 @@ static func use(st: Story, id: String) -> bool:
 		else: await st._travel("pudding", "circuit")
 		return true
 	if G.step_id.begins_with("ry_"): # one thing at a time
-		c.g.bark({"ry_layout": "There's the bakery. There's the bus. There's a man with a ladder. What's he looking AT?", "ry_basket": "\"A WEATHER EVENT\". It's on his bowl.", "ry_cab": "It says \"DRIVERS ONLY\". It's so small. It's so OFFICIAL."}.get(id, "I'll ask first. They've got tweezers."))
+		c.g.bark({"ry_layout": "There's the bakery. There's the bus. There's a man with a ladder. What's he looking at?", "ry_basket": "\"A WEATHER EVENT\". It's on his bowl.", "ry_cab": "It says \"DRIVERS ONLY\". It's so small. It's so official."}.get(id, "I'll ask first. They've got tweezers."))
 		return true
 	match id:
 		"ry_layout": await c.look()
@@ -350,7 +350,7 @@ func look() -> void:
 	var n := bits()
 	var i := int(G.looked.get("ry_look", 0))
 	G.looked["ry_look"] = i + 1
-	var l: Array = [["There I am, in my window. The light's ON.", "There I am, on the platform. I look like I'm GOING somewhere.", "There I am, outside the hats. There's a man behind me. I'm in a LINE."][clampi(int(box().get("where", 0)), 0, 2)]]
+	var l: Array = [["There I am, in my window. The light's on.", "There I am, on the platform. I look like I'm GOING somewhere.", "There I am, outside the hats. There's a man behind me. I'm in a line."][clampi(int(box().get("where", 0)), 0, 2)]]
 	for k in n: l.append(BITS[k][3])
 	await talk([["Norb", l[i % l.size()]]])
 	if n < BITS.size() and i % l.size() == 0: await talk([["Gordon", "There's more to come. You get the trains right, and Pete paints. That's how it works here."]])
@@ -366,7 +366,7 @@ func again(which: String, called: String, game := "", o := {}) -> void:
 	b["best"][which] = maxf(was, k)
 	Flyer.tell("town", {"key": which, "n": roundi(k * 100)})
 	Sound.play("win" if k > was else "good")
-	g.ui.toast("%s: %d" % [called, roundi(k * 100)], "A record! Gordon's written it in the BOOK." if k > was else "Best: %d" % roundi(was * 100), UI.AMBER)
+	g.ui.toast("%s: %d" % [called, roundi(k * 100)], "A record! Gordon's written it in the book." if k > was else "Best: %d" % roundi(was * 100), UI.AMBER)
 	_new(had)
 
 
@@ -382,7 +382,7 @@ func shift() -> void:
 	var b := box()
 	var n := int(b.get("shift", 0))
 	var l := range(mini(n + 1, SHIFTS.size())).map(func(i: int) -> String: return SHIFTS[i] + ("" if i < n else "  (next)"))
-	if n >= SHIFTS.size(): l.append("Holiday schedule. It doesn't END")
+	if n >= SHIFTS.size(): l.append("Holiday schedule. It doesn't end")
 	var i := await ask(l + ["Not now"])
 	if i < 0 or i >= l.size(): return
 	var had := bits()
@@ -392,7 +392,7 @@ func shift() -> void:
 		var sent: int = roundi(k * 100.0)
 		var was := int(b.get("holiday", 0))
 		b["holiday"] = maxi(was, sent)
-		g.ui.toast("Holiday schedule: %d trains" % sent, "A record. Lionel had to sit DOWN." if sent > was else "Best: %d" % was, UI.AMBER)
+		g.ui.toast("Holiday schedule: %d trains" % sent, "A record. Lionel had to sit down." if sent > was else "Best: %d" % was, UI.AMBER)
 	elif k < 0.7: await talk([["Lionel", "%d in a hundred." % roundi(k * 100)], ["Norb", "Is that good?"], ["Lionel", "I'd want seventy. They've got jobs to go to."]])
 	else:
 		await talk([["Lionel", ["A quiet day, well kept.", "The parade wasn't even late.", "Not a drop spilled.", "Everybody's late, but to the RIGHT place.", "...I've got nothing to say. That's never happened."][i]]])
@@ -412,7 +412,7 @@ func _after(l: Array) -> String:
 
 func _asked(flag: String, l: Array) -> void:
 	if G.did(flag):
-		await talk([["Norb", "I'll be BACK."]])
+		await talk([["Norb", "I'll be back."]])
 		return
 	await talk(l)
 	s.done(flag)
@@ -420,10 +420,10 @@ func _asked(flag: String, l: Array) -> void:
 
 func _steps() -> Array:
 	return [
-	{"id": "ry_open", "aside": true, "no_cases": true, "place": HALL, "spot": "door", "turn": 180.0, "hour": 10.0, "title": ["THE OLD GRANGE HALL, SATURDAY.", "The Other Pudding Falls"], "goal": "Find who's in charge", "sub": "There's a man in a cap. There's always a man in a CAP.", "goals": [["ry_in", "Find who's in charge", "There's a man in a cap. There's always a man in a CAP.", "@Gordon"]] + JOBS, "need": ["ry_in", "ry_j1", "ry_j2", "ry_j3"], "at": func() -> String: return _after([["ry_in", "", "", "@Gordon"]] + JOBS),
+	{"id": "ry_open", "aside": true, "no_cases": true, "place": HALL, "spot": "door", "turn": 180.0, "hour": 10.0, "title": ["THE OLD GRANGE HALL, SATURDAY.", "The Other Pudding Falls"], "goal": "Find who's in charge", "sub": "There's a man in a cap. There's always a man in a cap.", "goals": [["ry_in", "Find who's in charge", "There's a man in a cap. There's always a man in a cap.", "@Gordon"]] + JOBS, "need": ["ry_in", "ry_j1", "ry_j2", "ry_j3"], "at": func() -> String: return _after([["ry_in", "", "", "@Gordon"]] + JOBS),
 		"run": func() -> void:
 			g.ui.fade(0.0, 0.9)
-			await talk([["Norb", "It's all HERE. That's the diner. That's the bus. That's the POTHOLE."], ["Kiran", "They got the pothole really good."], ["Norb", "Don't touch ANYTHING. We might be connected to it."]]),
+			await talk([["Norb", "It's all here. That's the diner. That's the bus. That's the pothole."], ["Kiran", "They got the pothole really good."], ["Norb", "Don't touch anything. We might be connected to it."]]),
 		"on": {
 			"@Gordon": func() -> void:
 				if G.did("ry_in"):
@@ -435,10 +435,10 @@ func _steps() -> Array:
 				if G.did("ry_j1") or not G.did("ry_in"):
 					await hello(s, "Lionel")
 					return
-				await talk([["Lionel", "Four towns. Three levers. Every train is painted for where it's going."], ["Norb", "And what happens if one goes wrong?"], ["Lionel", "It arrives somewhere else."], ["Norb", "Like PEOPLE."], ["Lionel", "...I'd never thought of that. Please don't lean."]])
+				await talk([["Lionel", "Four towns. Three levers. Every train is painted for where it's going."], ["Norb", "And what happens if one goes wrong?"], ["Lionel", "It arrives somewhere else."], ["Norb", "Like people."], ["Lionel", "...I'd never thought of that. Please don't lean."]])
 				var k := await g.play(LittleGames.play("box", {"i": 0}))
 				if k >= 0.7: box()["shift"] = maxi(int(box().get("shift", 0)), 1)
-				await talk([["Lionel", "That's better than Gordon's first day."], ["Norb", "What did GORDON do?"], ["Lionel", "He sent a wedding to a quarry."]] if k >= 0.7 else [["Lionel", "Well. Everybody's somewhere."], ["Norb", "That's all anybody can ASK."]])
+				await talk([["Lionel", "That's better than Gordon's first day."], ["Norb", "What did GORDON do?"], ["Lionel", "He sent a wedding to a quarry."]] if k >= 0.7 else [["Lionel", "Well. Everybody's somewhere."], ["Norb", "That's all anybody can ask."]])
 				s.done("ry_j1"),
 			"ry_bench": func() -> void: await _bench(),
 			"@Pete": func() -> void: await _bench(),
@@ -446,46 +446,46 @@ func _steps() -> Array:
 				if G.did("ry_j3") or not G.did("ry_in"):
 					await hello(s, "Winnie")
 					return
-				await talk([["Winnie", "We take a photograph every week. Then on Thursday we walk around the real one, and see what's different."], ["Norb", "You walk around the TOWN? Writing things DOWN?"], ["Winnie", "Somebody paints a door, we paint a door. Would you check it for me, hon? My eyes are only good for hedges."]])
+				await talk([["Winnie", "We take a photograph every week. Then on Thursday we walk around the real one, and see what's different."], ["Norb", "You walk around the town? Writing things down?"], ["Winnie", "Somebody paints a door, we paint a door. Would you check it for me, hon? My eyes are only good for hedges."]])
 				await g.play(LittleGames.play("changed"))
-				await talk([["Winnie", "You're good at this."], ["Norb", "I've been noticing things since I was NINE."], ["Winnie", "And you never missed one?"], ["Norb", "Not a SINGLE...", ], ["Norb", "...Winnie. Whose house is that?"]])
+				await talk([["Winnie", "You're good at this."], ["Norb", "I've been noticing things since I was nine."], ["Winnie", "And you never missed one?"], ["Norb", "Not a single...", ], ["Norb", "...Winnie. Whose house is that?"]])
 				s.done("ry_j3")},
 		"after": func() -> void: await g.ui.fade(1.0, 0.5)},
 
 	{"id": "ry_who", "aside": true, "no_cases": true, "place": HALL, "spot": "town", "turn": 180.0, "hour": 14.0, "goal": ASKS[0][1], "sub": ASKS[0][2], "goals": ASKS, "need": ["ry_a1", "ry_a2", "ry_a3"], "at": func() -> String: return _after(ASKS),
 		"run": func() -> void:
 			g.ui.fade(0.0, 0.7)
-			await talk([["Norb", "That's Maple Street. That's MY hedge. That's my basement window. It's got a LIGHT in it."], ["Norb", "And that's..."], [null, "tick"], ["Norb", "That's ME. I'm THREE QUARTERS OF AN INCH. I'm at my DESK."], ["Kiran", "Aw. You've got a little hat."], ["Norb", "Nobody's SEEN that, Kiran. Nobody's seen me at my desk. It's one in the morning, in there. I can tell by my SHOULDERS."], ["Norb", "Somebody in this room's been WATCHING me."]]),
+			await talk([["Norb", "That's Maple Street. That's MY hedge. That's my basement window. It's got a light in it."], ["Norb", "And that's..."], [null, "tick"], ["Norb", "That's ME. I'm THREE QUARTERS OF AN INCH. I'm at my DESK."], ["Kiran", "Aw. You've got a little hat."], ["Norb", "Nobody's SEEN that, Kiran. Nobody's seen me at my desk. It's one in the morning, in there. I can tell by my shoulders."], ["Norb", "Somebody in this room's been WATCHING me."]]),
 		"on": {
 			"@Gordon": func() -> void: await _asked("ry_a1", [["Norb", "WHO PUT ME IN THE WINDOW?"], ["Gordon", "I do trains, son. I don't do people."], ["Norb", "Then who DOES people?"], ["Gordon", "Well, they sort of turn up. I came in one Thursday and there was my wife, outside the bakery. With the good coat on."], ["Gordon", "She'd been gone two years, by then."], ["Norb", "..."], ["Gordon", "I never asked. I didn't want him to stop."]]),
-			"@Lionel": func() -> void: await _asked("ry_a2", [["Norb", "Have you been measuring me?"], ["Lionel", "I checked your trilby. It's correct to a fifth of a millimeter."], ["Norb", "It's a TRILBY. You KNEW."], ["Lionel", "It says so underneath. In pencil. You'd need a glass."], ["Norb", "Who wrote it?"], ["Lionel", "He's got very small handwriting. I'd look for somebody with very small handwriting."]]),
-			"@Winnie": func() -> void: await _asked("ry_a3", [["Norb", "You did my HEDGE."], ["Winnie", "I did. It's got a dead patch. I felt bad for it."], ["Norb", "And who did ME?"], ["Winnie", "You've been in that window nine years, hon. I dust you."], ["Norb", "You DUST me?"], ["Winnie", "Every Thursday. Just the hat."]])},
+			"@Lionel": func() -> void: await _asked("ry_a2", [["Norb", "Have you been measuring me?"], ["Lionel", "I checked your trilby. It's correct to a fifth of a millimeter."], ["Norb", "It's a trilby. You knew."], ["Lionel", "It says so underneath. In pencil. You'd need a glass."], ["Norb", "Who wrote it?"], ["Lionel", "He's got very small handwriting. I'd look for somebody with very small handwriting."]]),
+			"@Winnie": func() -> void: await _asked("ry_a3", [["Norb", "You did my hedge."], ["Winnie", "I did. It's got a dead patch. I felt bad for it."], ["Norb", "And who did ME?"], ["Winnie", "You've been in that window nine years, hon. I dust you."], ["Norb", "You DUST me?"], ["Winnie", "Every Thursday. Just the hat."]])},
 		"after": func() -> void:
 			await talk([["Regular Steve", "EXCUSE ME. THERE IS A VERY LARGE ANIMAL DOWNTOWN."], [null, "meow"], ["Gordon", "Oh no. It's a Weather Event."], ["Norb", "A WHAT?"], ["Gordon", "That's his name. We had to put something in the log."], ["Winnie", "Not the bakery. Somebody get the red dot!"]])
 			await g.play(LittleGames.play("cat"))
 			G.flags["ry_cat"] = true
 			await g.ui.fade(1.0, 0.5)},
 
-	{"id": "ry_gone", "aside": true, "no_cases": true, "place": HALL, "spot": "town", "turn": 180.0, "hour": 16.2, "title": ["AFTER THE WEATHER EVENT.", "Missing"], "goal": "Tell Gordon somebody's missing", "sub": "It's ME. I'm missing. I'm not in my WINDOW.", "at": "@Gordon", "need": ["ry_drove"],
+	{"id": "ry_gone", "aside": true, "no_cases": true, "place": HALL, "spot": "town", "turn": 180.0, "hour": 16.2, "title": ["AFTER THE WEATHER EVENT.", "Missing"], "goal": "Tell Gordon somebody's missing", "sub": "It's me. I'm missing. I'm not in my window.", "at": "@Gordon", "need": ["ry_drove"],
 		"run": func() -> void:
 			g.ui.fade(0.0, 0.7)
-			await talk([["Winnie", "Two chimneys and a fence. We've had worse. We've had a toddler."], ["Norb", "Wait. The light's on, but there's nobody IN it."], ["Norb", "I've been TAKEN."], ["Kiran", "Again?"]]),
+			await talk([["Winnie", "Two chimneys and a fence. We've had worse. We've had a toddler."], ["Norb", "Wait. The light's on, but there's nobody IN it."], ["Norb", "I've been taken."], ["Kiran", "Again?"]]),
 		"on": {
 			"@Gordon": func() -> void:
 				if G.did("ry_drove"): return
-				await talk([["Gordon", "He got knocked off, that's all. They turn up. I found the mayor in my sandwich."], [null, "hoot"], ["Regular Steve", "THE SMALL ONE IS ON THE ROOF OF THE TRAIN."], ["Norb", "I'm on the 4:15! I'm on the ROOF of the 4:15!"], ["Gordon", "It'll throw him, on the bend by the carpet. Somebody's got to bring it in gently."], ["Norb", "Give me the CONTROLS."], ["Gordon", "Nobody drives the 4:15 but me."], ["Norb", "Gordon. It's ME up there."], ["Gordon", "..."], ["Gordon", "She pulls to the left."]])
+				await talk([["Gordon", "He got knocked off, that's all. They turn up. I found the mayor in my sandwich."], [null, "hoot"], ["Regular Steve", "THE SMALL ONE IS ON THE ROOF OF THE TRAIN."], ["Norb", "I'm on the 4:15! I'm on the ROOF of the 4:15!"], ["Gordon", "It'll throw him, on the bend by the carpet. Somebody's got to bring it in gently."], ["Norb", "Give me the controls."], ["Gordon", "Nobody drives the 4:15 but me."], ["Norb", "Gordon. It's ME up there."], ["Gordon", "..."], ["Gordon", "She pulls to the left."]])
 				var k := await g.play(LittleGames.play("cab"))
-				await talk([["Gordon", "That's the smoothest she's ever run." if k > 0.7 else "Well, he's still got his hat on. That's what we'll put in the log."], ["Norb", "He's all right. He's holding ON."], ["Norb", "...He's looking at the station. He's never BEEN to the station."]])
+				await talk([["Gordon", "That's the smoothest she's ever run." if k > 0.7 else "Well, he's still got his hat on. That's what we'll put in the log."], ["Norb", "He's all right. He's holding on."], ["Norb", "...He's looking at the station. He's never BEEN to the station."]])
 				s.done("ry_drove"),
-			"@Pete": func() -> void: await talk([["Pete", "..."], ["Norb", "He's gone very PALE."]])},
+			"@Pete": func() -> void: await talk([["Pete", "..."], ["Norb", "He's gone very pale."]])},
 		"after": func() -> void: await g.ui.fade(1.0, 0.8)},
 
-	{"id": "ry_pete", "aside": true, "no_cases": true, "place": HALL, "spot": "bench", "turn": 60.0, "hour": 20.5, "title": ["EVERYBODY'S GONE HOME.", "The Man With The Tweezers"], "goal": "Talk to Pete", "sub": "He's got very small HANDWRITING.", "at": "@Pete", "need": ["ry_done"],
+	{"id": "ry_pete", "aside": true, "no_cases": true, "place": HALL, "spot": "bench", "turn": 60.0, "hour": 20.5, "title": ["EVERYBODY'S GONE HOME.", "The Man With The Tweezers"], "goal": "Talk to Pete", "sub": "He's got very small handwriting.", "at": "@Pete", "need": ["ry_done"],
 		"cast": func() -> void:
 			if G.place == HALL: people(g.place),
 		"run": func() -> void:
 			g.ui.fade(0.0, 0.8)
-			await talk([["Norb", "They've left the little lights on. You can see everybody's KITCHEN."]]),
+			await talk([["Norb", "They've left the little lights on. You can see everybody's kitchen."]]),
 		"on": {"@Pete": _pete, "ry_bench": _pete},
 		"after": func() -> void:
 			box()["open"] = true
@@ -500,7 +500,7 @@ func _bench() -> void:
 	if G.did("ry_j2") or not G.did("ry_in"):
 		await hello(s, "Pete")
 		return
-	await talk([["Pete", "..."], ["Norb", "Are those PEOPLE?"], ["Pete", "Mm."], ["Norb", "Can I..."], ["Pete", "Hold your breath. They blow over."]])
+	await talk([["Pete", "..."], ["Norb", "Are those people?"], ["Pete", "Mm."], ["Norb", "Can I..."], ["Pete", "Hold your breath. They blow over."]])
 	var k := await g.play(LittleGames.play("people"))
 	await talk([["Pete", "That's good. That's a good bride." if k > 0.6 else "He's upside down. That's all right. Some people are."], ["Norb", "How many have you done?"], ["Pete", "All of them."]])
 	s.done("ry_j2")
@@ -508,15 +508,15 @@ func _bench() -> void:
 
 func _pete() -> void:
 	if G.did("ry_done"): return
-	await talk([["Norb", "It was YOU. You did me."], ["Pete", "Mm."], ["Norb", "WHY? Who SENT you?"], ["Pete", "I drove the night bus. The 9. Eighteen years."], ["Pete", "There's nobody on it, after one. You just drive around in the dark. And everybody's asleep."], ["Pete", "And there was this one window."], ["Norb", "..."], ["Pete", "Every night. I'd come around the corner of Spoon Lane, and I'd think, please be on. And it was always on."], ["Pete", "So I wasn't the only one up."], ["Norb", "I thought that bus was following me."], ["Pete", "It sort of was."], [null, "tick"], ["Norb", "I used to look up, when it went by. I used to think, there he goes. I never knew there was a HE."], ["Pete", "I'm retired now. So I leave yours on for me."], ["Norb", "..."], ["Pete", "Here. You've had a big day. Where do you want to go?"]])
+	await talk([["Norb", "It was you. You did me."], ["Pete", "Mm."], ["Norb", "WHY? Who sent you?"], ["Pete", "I drove the night bus. The 9. Eighteen years."], ["Pete", "There's nobody on it, after one. You just drive around in the dark. And everybody's asleep."], ["Pete", "And there was this one window."], ["Norb", "..."], ["Pete", "Every night. I'd come around the corner of Spoon Lane, and I'd think, please be on. And it was always on."], ["Pete", "So I wasn't the only one up."], ["Norb", "I thought that bus was following me."], ["Pete", "It sort of was."], [null, "tick"], ["Norb", "I used to look up, when it went by. I used to think, there he goes. I never knew there was a he."], ["Pete", "I'm retired now. So I leave yours on for me."], ["Norb", "..."], ["Pete", "Here. You've had a big day. Where do you want to go?"]])
 	var i := await ask(["Back in my window", "On the platform, with everybody", "In line, at the hat shop"]) if not g.robot else 1
 	i = clampi(i, 0, 2)
 	box()["where"] = i
 	await talk([
-		[["Norb", "Back in the window. Somebody might be going BY."], ["Pete", "Mm."], ["Pete", "I'll make you a new bulb."]],
-		[["Norb", "On the platform. Next to that lady with the dog."], ["Pete", "She's nice. She's waiting for the 4:15."], ["Norb", "She'll be there a WHILE."], ["Pete", "That's why I put a bench."]],
+		[["Norb", "Back in the window. Somebody might be going by."], ["Pete", "Mm."], ["Pete", "I'll make you a new bulb."]],
+		[["Norb", "On the platform. Next to that lady with the dog."], ["Pete", "She's nice. She's waiting for the 4:15."], ["Norb", "She'll be there a while."], ["Pete", "That's why I put a bench."]],
 		[["Norb", "Is there a line, at the hat shop?"], ["Pete", "There can be."], [null, "tick"], ["Pete", "There. You're second."], ["Norb", "...Who's first?"], ["Pete", "Me."]]][i])
-	await talk([["Norb", "Pete? You haven't done a YOU. Not a real one. I looked."], ["Pete", "Nobody sees the driver."], ["Norb", "Give me the TWEEZERS."]])
+	await talk([["Norb", "Pete? You haven't done a YOU. Not a real one. I looked."], ["Pete", "Nobody sees the driver."], ["Norb", "Give me the tweezers."]])
 	s.done("ry_done")
 
 

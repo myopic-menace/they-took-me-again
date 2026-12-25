@@ -9,23 +9,23 @@ extends RefCounted
 const KEEPS := ["pinball"]
 const SCORES := [["Mom", 350000], ["Grandpa", 250000], ["Mrs. Hendershot", 160000], ["Kiran", 100000], ["Wanda", 60000], ["Gus", 30000], ["The cat", 10000]]
 const BEATEN := {
-	"The cat": "I've beaten the CAT. He was asleep on the button. It still counts.",
-	"Gus": "Gus used one hand. The other one had a sandwich in it. I've beaten his HAND.",
+	"The cat": "I've beaten the cat. He was asleep on the button. It still counts.",
+	"Gus": "Gus used one hand. The other one had a sandwich in it. I've beaten his hand.",
 	"Wanda": "Wanda did it on her break. She's only GOT four minutes. ...I took nineteen.",
-	"Kiran": "I've beaten a TEENAGER. At something with BUTTONS. Call the newspaper.",
+	"Kiran": "I've beaten a teenager. At something with buttons. Call the newspaper.",
 	"Mrs. Hendershot": "She said she'd \"never touched such a thing\". There's a cardigan button in the COIN SLOT.",
 	"Grandpa": "Grandpa's score. It's been up there since before I had a beard. ...Sorry, Grandpa. Thanks, Grandpa.",
-	"Mom": "I've beaten MOTHER. ...She says she wasn't really trying. She says she was DUSTING."}
-const MEDALS := {"pb_truth": ["Full Tilt", "All six. In one go. The table went quiet. So did I.", "Solve every case on the pinball table."], "pb_mom": ["Highest In The House", "She's asked for a rematch. She's cracking her KNUCKLES.", "Beat everybody on the pinball table's board."]}
+	"Mom": "I've beaten Mother. ...She says she wasn't really trying. She says she was dusting."}
+const MEDALS := {"pb_truth": ["Full Tilt", "All six. In one go. The table went quiet. So did I.", "Solve every case on the pinball table."], "pb_mom": ["Highest In The House", "She's asked for a rematch. She's cracking her knuckles.", "Beat everybody on the pinball table's board."]}
 const FACTS := [
-	"Pinball was against the law in New York until 1976. A man had to prove it was SKILL. He called his shot. He's my HERO.",
+	"Pinball was against the law in New York until 1976. A man had to prove it was skill. He called his shot. He's my hero.",
 	"The metal ball's about eighty grams. So's a hamster. I've never tried it. I've never SAID I've tried it.",
 	["basement", "The flippers didn't come along until 1947. Before that you just had to BELIEVE in the ball."],
 ]
 ## [name, what counts, how many, what he says once it's solved]
 const JOBS := [
 	["Lean on the witnesses", "bump", 12, "They ALL talked. They said \"ding\"."],
-	["Find the paperwork", "drop", 5, "It was filed under T. For TRUTH."],
+	["Find the paperwork", "drop", 5, "It was filed under T. For truth."],
 	["Follow that car", "spin", 3, "It went round and round. It was a TRAFFIC CIRCLE."],
 	["Check the perimeter", "ufo", 4, "It's all still there. It's a GOOD perimeter."],
 	["Shake something loose", "sling", 6, "Something came loose. I think it was the table."],
@@ -58,7 +58,7 @@ static func use(s: Story, id: String) -> bool:
 		g.ui.toast("Past %s on the board" % SCORES[SCORES.size() - beaten()][0], "%d of %d. +%d Good Boy Point%s" % [beaten(), SCORES.size(), beaten() - was, "" if beaten() - was == 1 else "s"], Color("ffb070"))
 		g.bark(BEATEN[SCORES[SCORES.size() - beaten()][0]])
 	elif record: g.bark("My best yet. I've told the table. It LIT UP.")
-	else: g.bark(Fresh.of(["The table's tilted. The HOUSE is tilted. It's a tilted WORLD.", "I'd have had it, if the ball had gone somewhere ELSE.", "It went straight down the middle. Like a COWARD.", "I had it. I had it, and then I had a THOUGHT.", "The flippers are fine. It's the BALL that's not committed.", "That's one ball I'll be thinking about in bed."]))
+	else: g.bark(Fresh.of(["The table's tilted. The HOUSE is tilted. It's a tilted world.", "I'd have had it, if the ball had gone somewhere else.", "It went straight down the middle. Like a coward.", "I had it. I had it, and then I had a thought.", "The flippers are fine. It's the BALL that's not committed.", "That's one ball I'll be thinking about in bed."]))
 	G.nerve = minf(1.0, G.nerve + 0.2)
 	G.save()
 	return true
@@ -219,7 +219,7 @@ class Table extends Mini:
 		if open: count("hole")
 		elif total() % JOBS.size() == 0 and not multi(): # that was all six
 			truths += 1
-			said = "THE TRUTH. There's THREE of them."
+			said = "THE TRUTH. There's three of them."
 			noise("cheer")
 			for i in 2: balls.append({"p": HOLE + Vector2(-26 + i * 52, 22), "v": Vector2(-90 + i * 180, 60), "lane": false, "hole": 0.5 + i * 0.7})
 			saver = Settings.by(16.0, 9.0)
@@ -271,7 +271,7 @@ class Table extends Mini:
 		ways[0 if b.p.x < 30.0 else (2 if b.p.x > 260.0 else 1)] += 1
 		if saver > 0.0 and tilt <= 0.0:
 			noise("honk", -10.0)
-			said = "That one didn't COUNT."
+			said = "That one didn't count."
 			b.merge({"p": Vector2(305, 500), "v": Vector2(0, -900), "lane": true}, true)
 			saver = maxf(0.0, saver - 3.0)
 			return
@@ -415,7 +415,7 @@ class Table extends Mini:
 		if shoves > 2.6:
 			tilt = 1.0
 			saver = 0.0
-			said = "TILT. It knows what I DID."
+			said = "TILT. It knows what I did."
 			noise("bad")
 
 	func _input(e: InputEvent) -> void:

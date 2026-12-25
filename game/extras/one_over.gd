@@ -10,14 +10,14 @@ const PAINT := [262.4, -21.2]
 const CASES := [
 	{"id": "over", "from": 2, "sticker": "locked", "tell": 2, "turn": 9, "title": "Try Next Door", "lead": "There's one letter on Syrup Street that nobody will open. It's been to every house on the block. They've all sent it NEXT DOOR.",
 		"stops": [
-			{"at": "tq_post", "place": "pudding", "hint": "Syrup Street's up on the north side, on the hill. It's east of Ladle Lane. There's a letter tied to a mailbox, so I'm ALLOWED to look at it.", "got": "It's been to five houses. Four wrote, \"Not us! Try next door.\" And there's nobody in the fifth one at ALL.",
-				"talk": [["Norb", "It's addressed to number 5. Number 5 wrote, \"Not us! Try next door.\""], ["Norb", "And number 6 wrote, \"Not us! Try next door.\" And so did 7. And 8."], ["Norb", "Number 9 hasn't written anything. There's nobody IN. Every light's on, and there's nobody in."],
-					["Norb", "So that's a whole block, and not ONE of them's who they're supposed to be."], ["Norb", "What have they done with the PEOPLE?"]]},
-			{"at": "tq_board", "place": "pudding", "hint": "There's a notice board farther east on Syrup Street, near Colander Lane. If five people have gone MISSING, somebody will have put up a poster.", "got": "Four polite notes. One of them says, \"Did I always have a PIANO?\"",
+			{"at": "tq_post", "place": "pudding", "hint": "Syrup Street's up on the north side, on the hill. It's east of Ladle Lane. There's a letter tied to a mailbox, so I'm ALLOWED to look at it.", "got": "It's been to five houses. Four wrote, \"Not us! Try next door.\" And there's nobody in the fifth one at all.",
+				"talk": [["Norb", "It's addressed to number 4. There ISN'T a number 4. The numbers start at 5."], ["Norb", "And number 5 wrote, \"Not us! Try next door.\""], ["Norb", "So it went to number 6. \"Not us! Try next door.\" And so did 7. And 8."], ["Norb", "Number 9 hasn't written anything. There's nobody in. Every light's on, and there's nobody in."],
+					["Norb", "So there's a whole HOUSE gone, and everybody on the block's being very nice about it."], ["Norb", "What have they done with the people?"]]},
+			{"at": "tq_board", "place": "pudding", "hint": "There's a notice board farther east on Syrup Street, near Colander Lane. If a whole house has gone MISSING, somebody will have put up a poster.", "got": "Four polite notes. One of them says, \"Did I always have a PIANO?\"",
 				"talk": [["Norb", "\"FOUND: a much nicer kitchen. It's in my house. Whose is it?\""], ["Norb", "\"My stairs have moved to the left. Not complaining. HOWIE.\""], ["Norb", "\"To whoever's been doing my dishes: thank you. I've been doing yours. PRUE.\""], ["Norb", "\"Did I always have a piano? EUNICE.\""],
-					["Norb", "They've all NOTICED. They've all noticed, and they've put up a NOTE."], ["Norb", "That's just what you'd write if you were a COPY."]]},
-			{"at": "tq_paint", "place": "pudding", "hint": "Somebody's left a stepladder out on Syrup Street, a bit farther east. There's a can of white paint. It's right under a house NUMBER.", "got": "All the numbers have been painted fresh. This one's a 6. There's a 5 showing through UNDER it.",
-				"talk": [["Norb", "It's house numbers. Somebody's given them all a fresh coat. It's very neat."], ["Norb", "This is number 6. ...There's another number underneath. It's a 5."], ["Norb", "And there's a list. \"4 to 5, done. 5 to 6, done. 6 to 7, done.\" That's the whole BLOCK."],
+					["Norb", "They've all noticed. They've all noticed, and they've put up a note."], ["Norb", "That's just what you'd write if you were a copy."]]},
+			{"at": "tq_paint", "place": "pudding", "hint": "Somebody's left a stepladder out on Syrup Street, a bit farther east. There's a can of white paint. It's right under a house number.", "got": "All the numbers have been painted fresh. This one's a 6. There's a 5 showing through UNDER it.",
+				"talk": [["Norb", "It's house numbers. Somebody's given them all a fresh coat. It's very neat."], ["Norb", "This is number 6. ...There's another number underneath. It's a 5."], ["Norb", "And there's a list. \"4 to 5, done. 5 to 6, done. 6 to 7, done.\" That's the whole block."],
 					["Norb", "The can says \"SAME DOORMAT, SAME LOCK, SAME PAINT. BUY SIX.\" They bought SIX of everything."], ["Norb", "And it says, \"Property of the clock.\""]]}],
 		"at": "@Dudley", "place": "pudding", "hint": "There's only one clock up here that's big enough to own a PAINT can. It's on Syrup Street, by Ladle Lane. Tell Dudley what's happened to everybody.",
 		"talk": [["Norb", "Is that PAINT on your sleeve, Dudley?"], ["Dudley", "The numbers had faded. I did them over, back in the spring."], ["Norb", "And did you CHECK them?"], ["Dudley", "They're one ahead. It was April. EVERYTHING was one ahead."]],
@@ -25,15 +25,16 @@ const CASES := [
 		"wrong": ["Copies? They'd have gotten the hair better.", "I'd have heard them. I'm up at four. It's five.", ""],
 		"after": [["Dudley", "..."], ["Dudley", "Well, they've all got the same door."], ["Norb", "And the same MAT! And the same KEY! You go home, you look for your number, the key works, and you sit DOWN!"], ["Dudley", "Somebody would've said something."],
 			["Norb", "They DID! They said it on a BOARD! Eunice thinks she's just never noticed the PIANO!"], ["Dudley", "How long has it been?"], ["Norb", "Since SPRING, Dudley!"], ["Dudley", "..."],
-			["Dudley", "I got home that night, and there wasn't a number 4. I looked twice."], ["Norb", "So where have you been SLEEPING?"], ["Dudley", "In the clock."], ["Norb", "And you didn't think that was STRANGE?"], ["Dudley", "I thought it was me. ...That's a terrible thing to find out about a whole street."]],
-		"encore": {"mini": "turns:homes", "then": [["Eunice", "My ceiling! Oh, look at it. It's still got the STAIN."], ["Howie", "There's a closet in here that's nothing but pants. I'd wondered."], ["Prue", "I got home early! ...I got HOME."],
+			["Dudley", "I got home that night, and there wasn't a number 4. I looked twice."], ["Norb", "So where have you been sleeping?"], ["Dudley", "In the clock."], ["Norb", "And you didn't think that was strange?"], ["Dudley", "I thought it was me. ...That's a terrible thing to find out about a whole street."],
+			["Norb", "Then this letter's yours. It's been up the whole block. Who's it from?"], ["Dudley", "It's the paint store. \"HOW DID WE DO?\""]],
+		"encore": {"mini": "turns:homes", "then": [["Eunice", "My ceiling! Oh, look at it. It's still got the stain."], ["Howie", "There's a closet in here that's nothing but pants. I'd wondered."], ["Prue", "I got home early! ...I got home."],
 			["Dudley", "It's not ticking. How does anybody sleep?"], ["Norb", "You'll have to paint the numbers BACK, Dudley."], ["Dudley", "I've done it. They're one behind now. It evens out."]]},
-		"truth": "Four people lived in the wrong house for months, and one lived in a clock. They all thought it was just THEM. If they'd compared notes, it'd have taken a minute. I compare notes with EVERYBODY. That's why I'm never in the wrong house.",
+		"truth": "Four people lived in the wrong house for months, and one lived in a clock. They all thought it was just them. If they'd compared notes, it'd have taken a minute. I compare notes with everybody. That's why I'm never in the wrong house.",
 		"end": "They all still have each other's keys. They've all got the same one. On Sundays Eunice goes next door and plays the piano, and Howie does her dishes. Nobody's put up a note about it.",
 		"post": ["FIVE FOUND SAFE NEXT DOOR", "\"I thought the light was different,\" says one", "Five residents of Syrup Street have gone home, after several months next door, or in a clock. Nobody had noticed, and everybody had wondered. The street would like to thank whoever left the lasagna."]},
 ]
 
-const FACTS := ["There are houses in this country with no number at all. The mail still gets there. So who's TELLING them?", ["@Dudley", "He's got a very big clock, and he's never once been on TIME."]]
+const FACTS := ["There are houses in this country with no number at all. The mail still gets there. So who's TELLING them?", ["@Dudley", "He's got a very big clock, and he's never once been on time."]]
 
 
 static func at() -> int: return int(G.cases.get("over", 0)) if G.hero == "Norb" else 0
@@ -44,9 +45,9 @@ static func people(p: Place) -> void:
 	if out(p) and at() == 3: _dudley(p)
 	if not out(p) or p.things.has("tq_post") or at() >= 0 and not Cases.is_open("over"): return
 	var done := at() < 0
-	p.put("tq_post", POST[0], POST[1], 0, {} if done else {"tied": 1}, {"id": "tq_post", "name": "A mailbox", "look": "It's got the right number on it. There's a card inside. \"Thank you, 6. Love, 5.\"" if done else "It's the most traveled letter in town. It's gone sixty YARDS."})
-	p.put("tq_board", BOARD[0], BOARD[1], 0, {}, {"id": "tq_board", "name": "The Syrup Street board", "look": "\"SUNDAY: piano. Bring a dish. Bring back MY dish.\" That's all it says now." if done else "It's the politest cry for help I've ever READ."})
-	if not done: p.put("tq_paint", PAINT[0], PAINT[1], 0, {}, {"id": "tq_paint", "name": "A stepladder, and paint", "look": "It's dry. He never came back for his LADDER."})
+	p.put("tq_post", POST[0], POST[1], 0, {} if done else {"tied": 1}, {"id": "tq_post", "name": "A mailbox", "look": "It's got the right number on it. There's a card inside. \"Thank you, 6. Love, 5.\"" if done else "It's the most traveled letter in town. It's gone sixty yards."})
+	p.put("tq_board", BOARD[0], BOARD[1], 0, {}, {"id": "tq_board", "name": "The Syrup Street board", "look": "\"SUNDAY: piano. Bring a dish. Bring back MY dish.\" That's all it says now." if done else "It's the politest cry for help I've ever read."})
+	if not done: p.put("tq_paint", PAINT[0], PAINT[1], 0, {}, {"id": "tq_paint", "name": "A stepladder, and paint", "look": "It's dry. He never came back for his ladder."})
 
 
 ## They go in early up there. Not while somebody's got something to tell him.
@@ -201,5 +202,5 @@ class Movers extends Turns.Desk:
 		var n := Rect2(r.position + Vector2(24, 262), Vector2(800, 92))
 		paper(n)
 		if done: block(n.grow(-12), o.all, 26, INK, Kit.hand, true)
-		else: block(n.grow(-12), "Number %d is EMPTY. %s" % [e + 4, o.who[e][1]], 26, INK, Kit.hand, true)
+		else: block(n.grow(-12), "Number %d is empty. %s" % [e + 4, o.who[e][1]], 26, INK, Kit.hand, true)
 		speaks(436)

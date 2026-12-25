@@ -7,7 +7,7 @@ extends RefCounted
 const LOOKS := {
 	"duckpond": "Office.", "statue": "Man. Hard. Sat on him.", "newsbox": "Paper. My face. Ate it.", "pigeon": "Staff.", "swing": "No.", "copcar": "Warm lid. Good lid.", "busstop": "They wait here. For me? For me.",
 	"mailbox": "Bit this. Would again.", "stevebox": "\"NO JUNK MAIL.\" Is a man in a coat. Is four of something in a coat. Don't care.", "fizz": "Hums. I hum back.", "watertower": "High pond. Cruel.", "gnome0": "Small men. All stopped. Good.",
-	"townflag": "Not bread.", "mayordesk": "Desk. Mine.", "oldmayors": "All the ones before. None of them could swim.", "holemap": "Holes. Every one's a small pond. FIX SOME. KEEP SOME.", "lawbooks": "Ate nine. Now I am the law.", "oldsandwich": "Sandwich. Under GLASS. Who does this. WHO DOES THIS.",
+	"townflag": "Not bread.", "mayordesk": "Desk. Mine.", "oldmayors": "All the ones before. None of them could swim.", "holemap": "Holes. Every one's a small pond. FIX SOME. KEEP SOME.", "lawbooks": "Ate nine. Now I am the law.", "oldsandwich": "Sandwich. Under glass. Who does this. WHO DOES THIS.",
 	"nbush": "This bush has knees.", "redphone": "Loud egg.", "bradvan": "Slept on it. Did other things on it.", "bench": "Mine.", "tree": "Tall. Dirty. Full of cousins.", "helium": "Bird food? No. Bad.", "pump": "Not a drink. Checked.",
 	"dinerbin": "Second office.", "dinerstar": "\"ALL YOU CAN EAT.\" They changed the sign. After me.", "jukebox": "It starts. I scream. It stops.", "bingodoor": "Something in there smells like cake.", "watersign": "Danger? Yes. Me.", "gazebo": "Good roof.",
 }
@@ -15,13 +15,13 @@ const SHRUGS := ["Not bread.", "Mine.", "I'll allow it.", "Fought it. Won.", "Hm
 ## What people say to him, and not to Norb: [name ("" for anybody else), which steps ([] for all of them), lines].
 const SAYS := [
 	["Sheriff Buckley", [], ["Mr. Mayor. Nothing to report. The bench is clear, if you want it."]],
-	["Wanda", [], ["No shoes, no service, sugar. ...Oh, go ahead. You're the MAYOR."]],
+	["Wanda", [], ["No shoes, no service, sugar. ...Oh, go ahead. You're the mayor."]],
 	["Brad", [], ["Bro. Mr. Bro. Can I get a picture? ...Ow. OW. Okay. No picture."]],
 	["Kiran", [], ["We don't take bread, Mr. Mayor. ...Okay. I'll take the bread."]],
 	["Mom", [], ["Hello, Mr. Mayor. You've got something on your beak, hon. ...There."]],
 	["Ms. Quill", [], ["Shh. ...I'm so sorry, Mr. Mayor. It's a habit."]],
 	["Regular Steve", [], ["MR. MAYOR. I ALSO HAVE A NECK."]],
-	["", [], ["I voted for you, Mr. Mayor. I'd do it AGAIN.", "Oh! Go ahead, Mr. Mayor. You were here first.", "Mr. Mayor, about my taxes. ...No. No, you're right.", "I don't have any bread, Mr. Mayor. I'm sorry. I'll bring some Thursday.",
+	["", [], ["I voted for you, Mr. Mayor. I'd do it again.", "Oh! Go ahead, Mr. Mayor. You were here first.", "Mr. Mayor, about my taxes. ...No. No, you're right.", "I don't have any bread, Mr. Mayor. I'm sorry. I'll bring some Thursday.",
 		"You're shorter than I expected, Mr. Mayor. In a good way.", "There's a pothole on my street, Mr. Mayor. ...You've been IN it?", "I shook your wing at the fair. I've still got the mark.", "My kid wants to be you when she grows up. We've had a talk.", "He looked at me. The MAYOR looked at me.", "Nobody's ever listened to me like that, Mr. Mayor."]],
 ]
 const ACTUALLYS := ["HONK."]
@@ -245,10 +245,10 @@ func _eat(i: int) -> void:
 	var n := CRUSTS.size() - range(CRUSTS.size()).filter(func(k: int) -> bool: return not G.did("h_c%d" % k)).size()
 	match n:
 		1: await say("Norb", "He eats. Sourdough. White. He's not a CRUST snob. He's a man of the people.")
-		2: await say("Norb", "Where does the bread COME from? It's there every morning. FIVE pieces. There's a budget. There's a SHADOW budget.")
+		2: await say("Norb", "Where does the bread COME from? It's there every morning. Five pieces. There's a budget. There's a shadow budget.")
 		3: await say("Norb", "He's staring at my bush. Everybody stay calm. By everybody, I mean the spider.")
 		4: await say("Norb", "My leg's asleep. My leg's the only one who GOT any.")
-		5: await say("Norb", "Breakfast's over. He's getting out. He's shaking himself off. ...He's looking at his WATCH. No. It's a leg.")
+		5: await say("Norb", "Breakfast's over. He's getting out. He's shaking himself off. ...He's looking at his watch. No. It's a leg.")
 	g.hush()
 	g.loose()
 	s.done("h_c%d" % i)
@@ -260,8 +260,8 @@ func _greet(who: String) -> void:
 	var l: Array = {
 		"Gus": [["Gus", "Mornin', Mr. Mayor."], ["Goose", "HONK."], ["Gus", "Yep. ...Yep. You're not wrong."], ["Gus", "That's the best talk I've had all week."]],
 		"Dot": [["Dot", "Morning, hon. I sorted your mail. It's mostly birdseed, and one from the Governor. I ate the birdseed."], ["Goose", "HONK?"], ["Dot", "It was dark."]],
-		"Some Kid": [["Some Kid", "Is it true you've got teeth on your TONGUE?"], ["Goose", "HONK!"], [null, "shake"], ["Some Kid", "..."], ["Some Kid", "It's TRUE. Best mayor EVER."]],
-		"Mrs. Hendershot": [["Mrs. Hendershot", "You stepped on my begonias, Mr. Mayor."], ["Goose", "HONK."], ["Mrs. Hendershot", "Well. If it's for the TOWN."], ["Mrs. Hendershot", "There's a bush behind you, dear. It wasn't there a minute ago. It's got a hat on."]]}[who]
+		"Some Kid": [["Some Kid", "Is it true you've got teeth on your tongue?"], ["Goose", "HONK!"], [null, "shake"], ["Some Kid", "..."], ["Some Kid", "It's true. Best mayor ever."]],
+		"Mrs. Hendershot": [["Mrs. Hendershot", "You stepped on my begonias, Mr. Mayor."], ["Goose", "HONK."], ["Mrs. Hendershot", "Well. If it's for the town."], ["Mrs. Hendershot", "There's a bush behind you, dear. It wasn't there a minute ago. It's got a hat on."]]}[who]
 	await talk(l)
 	s.done(VOTERS[who])
 
@@ -286,9 +286,9 @@ func steps() -> Array:
 	var on_crusts := {"nbush": func() -> void: await talk([["Goose", "HONK?"], ["Norb", "...Tweet."]])}
 	for i in CRUSTS.size(): on_crusts["h_crust%d" % i] = _eat.bind(i)
 	var on_voters := {"nbush": func() -> void:
-		await talk([["Goose", "HONK."], ["Norb", "I'm a BUSH, Your Honor. I'm on MY side of the sidewalk."]])}
+		await talk([["Goose", "HONK."], ["Norb", "I'm a bush, Your Honor. I'm on MY side of the sidewalk."]])}
 	for k: String in VOTERS: on_voters["@" + k] = _greet.bind(k)
-	var on_park := {"nbush": func() -> void: await talk([["Norb", "Psst. Your Honor. There's MEN. There's a truck full of ROAD."], ["Norb", "I'd help. But I'm rooted here."]]),
+	var on_park := {"nbush": func() -> void: await talk([["Norb", "Psst. Your Honor. There's men. There's a truck full of road."], ["Norb", "I'd help. But I'm rooted here."]]),
 		"h_truck": func() -> void: g.bark("Hot. Black. Smells like the end of ponds."),
 		"h_sign": func() -> void: g.bark("\"COMING SOON.\" No."),
 		"@Mr. Paverly": _paverly}
@@ -304,14 +304,14 @@ func steps() -> Array:
 			await g.wait(1.2)
 			g.stage.watch = g.place.things.nbush.node
 			await g.wait(0.6)
-			await say("Norb", "Six thirty A.M. I'm in a bush. I've been in it since FOUR. There's a spider. We've got an understanding.")
-			await say("Norb", "Nobody knows what the mayor DOES all day. Today, I find out. All of it. On TAPE.")
+			await say("Norb", "Six thirty A.M. I'm in a bush. I've been in it since four. There's a spider. We've got an understanding.")
+			await say("Norb", "Nobody knows what the mayor DOES all day. Today, I find out. All of it. On tape.")
 			g.stage.watch = null
 			await g.wait(0.5)
 			g.norb.pose = "stand"
 			await say("Goose", "honk.")
-			await say("Norb", "He's up. The most powerful bird in Pudding Falls. He looks at the town. The town looks AWAY.")
-			await say("Norb", "He's seen me. ...No. He's seen a BUSH. I'm GREAT at this.")
+			await say("Norb", "He's up. The most powerful bird in Pudding Falls. He looks at the town. The town looks away.")
+			await say("Norb", "He's seen me. ...No. He's seen a bush. I'm GREAT at this.")
 			g.hush()
 			g.loose()
 			g.ui.toast("You are the mayor", "%s honks. Whoever's nearest will take it personally." % Controls.key("lecture"), Color("9ac0ff")),
@@ -322,16 +322,16 @@ func steps() -> Array:
 
 	{"id": "h_press", "hero": "Goose", "no_cases": true, "place": "pudding", "spot": Vector3(92.4, 0, 33.6), "turn": 60.0, "hour": 9.0, "goal": "Face the press", "sub": "The town square. There are microphones. They're about beak height.", "at": "h_stand", "need": ["h_pressed"],
 		"cast": folk,
-		"on": {"nbush": func() -> void: await talk([["Norb", "Ask him about the PENSION. Somebody. ANYBODY. I can't. I'm FLORA."]]),
+		"on": {"nbush": func() -> void: await talk([["Norb", "Ask him about the pension. Somebody. ANYBODY. I can't. I'm FLORA."]]),
 			"h_stand": func() -> void:
 			g.norb.position = Vector3(97.2, 0, 31.9)
 			g.norb.turn(0, true)
-			await talk([["Ms. Quill", "The mayor will take five questions. One at a time. In a WHISPER."], ["Brad", "I've got a question. Why is he a GOOSE?"], ["Ms. Quill", "The mayor will take five OTHER questions."]])
+			await talk([["Ms. Quill", "The mayor will take five questions. One at a time. In a whisper."], ["Brad", "I've got a question. Why is he a goose?"], ["Ms. Quill", "The mayor will take five OTHER questions."]])
 			await g.play(Press.new())
 			g.norb.pose = "honk"
 			Sound.play("cheer", -4.0)
 			await talk([["Wanda", "He just GETS it, you know?"], ["Brad", "It's a GOOSE! It's a goose at a MICROPHONE! He doesn't know what he's SAYING!"], ["Ms. Quill", "Neither did the last one. And he was flat."],
-				["Regular Steve", "I ALSO SUPPORT THE LARGE DUCK."], ["Norb", "Not ONE slip. Five questions, and he never once said \"no comment\". He's either honest, or he's the best I've ever SEEN."]])
+				["Regular Steve", "I ALSO SUPPORT THE LARGE DUCK."], ["Norb", "Not ONE slip. Five questions, and he never once said \"no comment\". He's either honest, or he's the best I've ever seen."]])
 			g.norb.pose = "stand"
 			s.done("h_pressed")}},
 
@@ -340,7 +340,7 @@ func steps() -> Array:
 		"run": func() -> void:
 			g.ui.fade(0.0, 0.6)
 			await g.wait(0.6)
-			await talk([["Norb", "I got IN. Nobody's stopped me. I'm a plant. In BOTH senses."]]),
+			await talk([["Norb", "I got in. Nobody's stopped me. I'm a plant. In BOTH senses."]]),
 		"on": {"nbush": func() -> void: await talk([["Goose", "HONK?"], ["Ms. Quill", "I don't remember ordering a fern, Mr. Mayor. ...It's breathing very heavily, for a fern."], ["Norb", "..."], ["Norb", "Photosynthesis."]]),
 			"mayordesk": func() -> void:
 			g.norb.position = Vector3(8.0, 0, 3.9)
@@ -348,7 +348,7 @@ func steps() -> Array:
 			await talk([["Ms. Quill", "The usual, Mr. Mayor. If it's good for the town, sit on it, and I'll call that a stamp."], ["Ms. Quill", "If it isn't, bite it. I've brought spare paper. I've brought a lot of spare paper."]])
 			await g.play(Budget.new())
 			await talk([["Ms. Quill", "That's the whole year done. The last mayor took nine. He never turned a page."], ["Ms. Quill", "There's just this one. It's odd. It's already been approved."], [null, "paper"], ["Ms. Quill", "\"DUCK POND. TO BE FILLED IN, AND PAVED. FORTY PARKING SPACES. TODAY, THREE O'CLOCK.\""],
-				["Goose", "..."], ["Norb", "The POND? They can't pave the POND! That's where I didn't learn to SWIM!"], ["Ms. Quill", "Did that fern just shout?"], [func() -> void: g.norb.pose = "honk"], ["Goose", "HONK!"], ["Ms. Quill", "Yes, Mr. Mayor. I'll hold your calls."]])
+				["Goose", "..."], ["Norb", "The pond? They can't pave the POND! That's where I didn't learn to SWIM!"], ["Ms. Quill", "Did that fern just shout?"], [func() -> void: g.norb.pose = "honk"], ["Goose", "HONK!"], ["Ms. Quill", "Yes, Mr. Mayor. I'll hold your calls."]])
 			s.done("h_signed")}},
 
 	{"id": "h_pave", "hero": "Goose", "no_cases": true, "place": "pudding", "spot": Vector3(31.0, 0, 44.9), "turn": 90.0, "hour": 15.0, "goal": "Save the pond", "sub": "Pull up the four stakes. Then have a word with the men. You've only got one word.", "at": _next_job, "need": ["h_saved"],
@@ -392,7 +392,7 @@ func _stake(i: int) -> void:
 	g.norb.pose = "stand"
 	G.flags["h_s%d" % i] = true
 	g.loose()
-	g.bark(["Stick. Mine.", "Also mine.", "Mine. Bad stick.", "That's all the sticks. Now the MEN."][range(4).filter(func(k: int) -> bool: return G.did("h_s%d" % k)).size() - 1])
+	g.bark(["Stick. Mine.", "Also mine.", "Mine. Bad stick.", "That's all the sticks. Now the men."][range(4).filter(func(k: int) -> bool: return G.did("h_s%d" % k)).size() - 1])
 	s.done("h_s%d" % i)
 
 
@@ -404,7 +404,7 @@ func _len(i: int) -> void:
 		g.place.folk[who].pose = "panic"
 		g.stage.shake = 0.4]
 	var l: Array = [
-		[["Len", "I've paved a hornet's nest. I've paved a MIME. I'm not frightened of a..."], honk_, ["Goose", "HONK!"], ["Len", "I've got a FAMILY!"]],
+		[["Len", "I've paved a hornet's nest. I've paved a Mime. I'm not frightened of a..."], honk_, ["Goose", "HONK!"], ["Len", "I've got a FAMILY!"]],
 		[["Other Len", "Nice birdie. Nice... boss? BOSS? It's making EYE CONTACT."], honk_, ["Goose", "HONK!"], ["Other Len", "I'm in the truck! I LIVE in the truck now!"]],
 		[["Young Len", "Hello. It's my first day."], honk_, ["Goose", "HONK!"], ["Young Len", "It's my last day."]]][i]
 	g.lock()
@@ -422,9 +422,9 @@ func _paverly() -> void:
 	g.lock()
 	var p: Person = g.place.folk["Mr. Paverly"]
 	p.face_to(g.norb.position)
-	await say("Mr. Paverly", "Now, now. No need for that. I've got a CONTRACT. It's all legal. I asked the mayor himself.")
+	await say("Mr. Paverly", "Now, now. No need for that. I've got a contract. It's all legal. I asked the mayor himself.")
 	await say("Goose", "HONK?")
-	await say("Mr. Paverly", "The one BEFORE. I said, \"Mr. Mayor, can I pave the pond?\" And he looked me right in the eye, and he didn't say no.")
+	await say("Mr. Paverly", "The one before. I said, \"Mr. Mayor, can I pave the pond?\" And he looked me right in the eye, and he didn't say no.")
 	await say("Mr. Paverly", "I went back every Friday, for nine years. Never once said no. Lovely fella. Never blinked.")
 	await say("Norb", "He was CARDBOARD!")
 	await say("Mr. Paverly", "...Who said that?")
@@ -444,15 +444,15 @@ func _paverly() -> void:
 	await say("Mr. Paverly", "You know what? Fine. I never even LIKED paving. It was Dad's thing. \"One day, son, all this will be flat.\"")
 	await say("Mr. Paverly", "I just like it when there's a hole, and then there isn't one.")
 	await say("Norb", "...")
-	await say("Norb", "Sir. Mister. I'm speaking as a bush. This town's got thirty four POTHOLES. I've fallen in every one.")
+	await say("Norb", "Sir. Mister. I'm speaking as a bush. This town's got thirty four potholes. I've fallen in every one.")
 	await say("Mr. Paverly", "Forty ONE?")
 	await say("Norb", "Nobody's touched them since 1996. There's one on Pickle Street with a FISH in it.")
 	p.pose = "stand"
-	await say("Mr. Paverly", "Oh, Mr. Mayor. I'd do that for NOTHING.")
+	await say("Mr. Paverly", "Oh, Mr. Mayor. I'd do that for nothing.")
 	g.norb.pose = "cheer"
 	await say("Goose", "HONK.")
 	Sound.play("stamp")
-	await say("Norb", "He's sitting on the man's foot. That's a STAMP. It's OFFICIAL. I've just watched a government WORK.")
+	await say("Norb", "He's sitting on the man's foot. That's a stamp. It's official. I've just watched a government work.")
 	Sound.play("cheer", -4.0)
 	g.norb.pose = "stand"
 	g.hush()
@@ -495,9 +495,9 @@ func _dusk() -> void:
 	him.turn(PI * 0.5)
 	him.pose = "ground"
 	await say("Norb", "That's them, isn't it? One, Two and Three. From the fair.")
-	await say("Norb", "They got OUT. They're going SOUTH. They looked really good up there.")
+	await say("Norb", "They got out. They're going south. They looked really good up there.")
 	await say("Goose", "honk.")
-	await say("Norb", "You could go. You've got WINGS. I've got a bus pass, and I get nervous past the MOTEL.")
+	await say("Norb", "You could go. You've got wings. I've got a bus pass, and I get nervous past the motel.")
 	if g._robot: s.right = 1
 	var i := await g.ask(["Spread your wings", "Look at the town", "Honk"])
 	s.right = -1
@@ -507,7 +507,7 @@ func _dusk() -> void:
 			await g.wait(1.4)
 			g.norb.pose = "sit"
 			await say("Norb", "...")
-			await say("Norb", "And you put them AWAY again. Yeah. I do that with my SUITCASE.")
+			await say("Norb", "And you put them AWAY again. Yeah. I do that with my suitcase.")
 		1:
 			g.norb.turn(PI)
 			await g.wait(0.9)
@@ -531,7 +531,7 @@ func _dusk() -> void:
 	cop.speed = 0.0
 	cop.face_to(g.norb.position)
 	await say("Sheriff Buckley", "Evenin', Mr. Mayor. Got you the heel off the... oh. Norbert.")
-	await say("Norb", "It's YOU. You're the BREAD.")
+	await say("Norb", "It's you. You're the bread.")
 	await say("Sheriff Buckley", "I had ducks here, once. I got to likin' it. Then they went. I wrote down that it was gas.")
 	await say("Sheriff Buckley", "...You didn't see me here, son.")
 	await say("Norb", "See who? I'm a bush.")
@@ -606,7 +606,7 @@ class Press extends Mini:
 	const WAYS := ["HONK.", "HONK?", "HONK!", "(stare)"]
 	const Q := [
 		["Wanda", "What are you going to do about the potholes?", ["\"He says it's in hand.\"", "\"He wants to know WHOSE potholes.\"", "\"He says NOT ON HIS WATCH!\"", "\"He's looking at MY pothole. He KNOWS.\""]],
-		["Some Kid", "Could you beat a SWAN?", ["\"He says it's been done.\"", "\"He asked what's a swan. SAVAGE.\"", "\"He says bring TWO.\"", "\"He's thinking about the swan. He's SMILING.\""]],
+		["Some Kid", "Could you beat a swan?", ["\"He says it's been done.\"", "\"He asked what's a swan. SAVAGE.\"", "\"He says bring TWO.\"", "\"He's thinking about the swan. He's SMILING.\""]],
 		["Sheriff Buckley", "Do I still get Tuesdays off?", ["\"That's a yes. I'm hearin' a yes.\"", "\"He asked when I'm ON. Fair.\"", "\"He says take WEDNESDAY too!\"", "\"...I'll come in Tuesday.\""]],
 		["Dot", "Taxes, hon. Up, or down?", ["\"Flat. He said flat.\"", "\"He says what taxes. I like him.\"", "\"UP THE LAKE! He said it!\"", "\"I'm going to go and pay mine. Right now.\""]],
 		["Brad", "Do you even UNDERSTAND the question?", ["\"He says he does. He sounds disappointed.\"", "\"He asked if YOU do, Brad.\"", "\"He says next question!\"", "\"Brad looked away first. Write that down.\""]]]
@@ -760,7 +760,7 @@ class Budget extends Mini:
 		elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT: deal(-1 if mouse_at(e).x < area.get_center().x else 1)
 
 	func _draw() -> void:
-		frame("THE TOWN BUDGET", "Left: BITE it, if it's bad.        Right: SIT on it, if it's good.")
+		frame("THE TOWN BUDGET", "Left: BITE it, if it's bad.        Right: Sit on it, if it's good.")
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 420))
 		draw_rect(r, Color("4a3222"))
 		for i in 7: draw_line(r.position + Vector2(0, 30 + i * 60), r.position + Vector2(840, 26 + i * 60), Color("3e2a1c"), 3)

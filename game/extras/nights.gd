@@ -9,32 +9,32 @@ extends RefCounted
 ## end_<job> (what he chose), was_<job>_<twist> (a night with a twist that went well), hour (what time it was when he set off), runs. A shift that's walked out on isn't
 ## remembered at all. He clocks in again.
 
-const FACTS := [["night", "There used to be a man who knocked on your window to wake you up. With a STICK. It was a whole job. Who woke HIM up?"], ["night", "Cows only lie down about half the night. The other half, they're THINKING."]]
+const FACTS := [["night", "There used to be a man who knocked on your window to wake you up. With a stick. It was a whole job. Who woke HIM up?"], ["night", "Cows only lie down about half the night. The other half, they're thinking."]]
 const JOBS := {
-	"gulp": {"name": "Gulp 'n' Go", "place": "nw_gulp", "boss": "Dot", "want": "MIND THE STORE", "how": "Somebody wants something. Find out WHAT. Bring it to the register.", "pay": "All the hot dogs that are left", "found": "Five customers. One mustache."},
+	"gulp": {"name": "Gulp 'n' Go", "place": "nw_gulp", "boss": "Dot", "want": "MIND THE STORE", "how": "Somebody wants something. Find out what. Bring it to the register.", "pay": "All the hot dogs that are left", "found": "Five customers. One mustache."},
 	"lib": {"name": "The Library", "place": "nw_lib", "boss": "Ms. Quill", "want": "SHELVE THE BOOKS", "how": "Quietly. There's an automatic floor polisher. It has the right of way.", "pay": "One (1) fine, forgiven", "found": "Two people, in one margin."},
 	"store": {"name": "Bodkin's", "place": "nw_store", "boss": "Gary", "want": "NIGHT WATCHMAN", "how": "Five boxes, five keys. The store's been shut since 1984. Keep LOOKING at things.", "pay": "Staff discount", "found": "Somebody's still doing the windows."},
-	"farm": {"name": "Tillery Farm", "place": "nw_farm", "boss": "Gus", "want": "COUNT MY COWS", "how": "He's got twelve. He keeps getting thirteen. One of them isn't a COW.", "pay": "Milk", "found": "It was a very good costume."},
-	"inn": {"name": "The Restless Inn", "place": "nw_inn", "boss": "the day man", "want": "ANSWER THE BELLS", "how": "They ring. They want something. They want it NOW.", "pay": "A pillow (used)", "found": "There's an eleventh bell."},
+	"farm": {"name": "Tillery Farm", "place": "nw_farm", "boss": "Gus", "want": "COUNT MY COWS", "how": "He's got twelve. He keeps getting thirteen. One of them isn't a cow.", "pay": "Milk", "found": "It was a very good costume."},
+	"inn": {"name": "The Restless Inn", "place": "nw_inn", "boss": "the day man", "want": "ANSWER THE BELLS", "how": "They ring. They want something. They want it now.", "pay": "A pillow (used)", "found": "There's an eleventh bell."},
 	"phone": {"name": "The Telephone Exchange", "place": "nw_phone", "boss": "the last girl", "want": "WORK THE SWITCHBOARD", "how": "Lights come on. They want somebody. Put the plug in the right hole.", "pay": "One free call", "found": "At the tone, the time will be Opal."},
 }
 const NEWS := {"nights": {"in": "pudding", "thing": "nw_board", "after": ["shop", "book"], "say": ["Night work", "There's a board of cards by the duck pond, off Spoon Lane."]}}
 const ORDER := ["gulp", "lib", "store", "farm", "inn", "phone"]
 ## Once he's worked one, every night there after that has something the matter with it: [id, what it's called, what he's told]
 const TWISTS := {
-	"gulp": [["rush", "THE LATE BUS", "The late bus just got in. They've all got a bus to CATCH. Nobody's going to stand around."], ["moved", "SOMEBODY'S TIDIED", "Dot's been tidying. The signs are right. What's UNDER the signs isn't."], ["mumble", "QUIET CUSTOMERS", "They'll say it once. Then they'll only look at me. I've got to LISTEN."]],
-	"lib": [["two", "THE OTHER BUFFER", "They've bought a second one. It's got a second EYE. I mean, it's got its own."], ["dark", "LIGHTS OUT", "The lights are on a timer. The timer's gone to BED. I've got a flashlight."]],
-	"store": [["sale", "MIDNIGHT SALE", "It's the sale. They're ALL awake. From the first box."], ["order", "IN THAT ORDER", "The boxes have to go in order tonight. One to five. Or it rings, and it starts AGAIN."]],
-	"farm": [["restless", "A FULL MOON", "There's a full moon. The herd won't settle. They've been walking around since TEN."], ["friend", "FOURTEEN", "I've counted fourteen. He's brought somebody. There's TWO of them."]],
-	"inn": [["full", "NO VACANCY", "Every room's taken. There's a convention. It's for bell people."], ["shy", "SHY GUESTS", "They'll call. They won't shout. I've got to go to the door, and ASK."]],
-	"phone": [["storm", "CROSSED LINES", "There's a storm on the wires. Everybody's in a hurry, and nobody can HEAR."], ["blank", "NO LABELS", "Somebody's washed the board. The labels came off. I'll have to go from MEMORY."]],
+	"gulp": [["rush", "THE LATE BUS", "The late bus just got in. They've all got a bus to catch. Nobody's going to stand around."], ["moved", "SOMEBODY'S TIDIED", "Dot's been tidying. The signs are right. What's UNDER the signs isn't."], ["mumble", "QUIET CUSTOMERS", "They'll say it once. Then they'll only look at me. I've got to listen."]],
+	"lib": [["two", "THE OTHER BUFFER", "They've bought a second one. It's got a second eye. I mean, it's got its own."], ["dark", "LIGHTS OUT", "The lights are on a timer. The timer's gone to bed. I've got a flashlight."]],
+	"store": [["sale", "MIDNIGHT SALE", "It's the sale. They're ALL awake. From the first box."], ["order", "IN THAT ORDER", "The boxes have to go in order tonight. One to five. Or it rings, and it starts again."]],
+	"farm": [["restless", "A FULL MOON", "There's a full moon. The herd won't settle. They've been walking around since ten."], ["friend", "FOURTEEN", "I've counted fourteen. He's brought somebody. There's TWO of them."]],
+	"inn": [["full", "NO VACANCY", "Every room's taken. There's a convention. It's for bell people."], ["shy", "SHY GUESTS", "They'll call. They won't shout. I've got to go to the door, and ask."]],
+	"phone": [["storm", "CROSSED LINES", "There's a storm on the wires. Everybody's in a hurry, and nobody can hear."], ["blank", "NO LABELS", "Somebody's washed the board. The labels came off. I'll have to go from memory."]],
 }
 const PLACES := {
 	"nw_gulp": {"door": "in", "out": "nw_out", "zoom": 10.5}, "nw_lib": {"door": "in", "out": "nw_out", "zoom": 11.0, "clock": "AFTER HOURS"},
 	"nw_store": {"door": "in", "out": "nw_out", "zoom": 11.0, "clock": "AFTER HOURS"}, "nw_farm": {"door": "in", "out": "nw_out", "zoom": 12.5},
 	"nw_inn": {"door": "in", "out": "nw_out", "zoom": 11.0, "clock": "TOO LATE"},
 	"nw_phone": {"door": "in", "out": "nw_out", "zoom": 9.5, "clock": "AT THE TONE"}}
-const HATS := [["nightvisor", "Employee Of The Night", "It's green, and you can see through it. Everything looks like a casino.", "won"], ["nightcrown", "The Night Manager", "There's a little moon on it, and it lights up. I'm in charge of the DARK.", "won"]]
+const HATS := [["nightvisor", "Employee Of The Night", "It's green, and you can see through it. Everything looks like a casino.", "won"], ["nightcrown", "The Night Manager", "There's a little moon on it, and it lights up. I'm in charge of the dark.", "won"]]
 const MEDALS := {"nw_twists": ["Nothing Fazes Him", "Thirteen bad nights. I had a sandwich through ALL of them.", "See every kind of trouble on the night work board, and come out with two stars."], "nw_all": ["The Graveyard Shift", "I've had six jobs. I kept ALL of them. For a night.", "Work every night shift on the board."]}
 const NAMES := {"Opal": "c8b8f0", "Merv": "a8d8a0", "Mr. Fabrice": "f0b0d8", "Mr. Hobb": "e8c890", "A Rancher": "a8d8a0", "A Builder": "a8d8a0", "A Wealthy Man": "a8d8a0", "A Schoolboy": "a8d8a0", "A Lady": "a8d8a0"}
 const FACES := {"The Buffer": ["nw_buffer", 0.4, 0.9]}
@@ -51,7 +51,7 @@ const LOOKS := {
 	"Mr. Hobb": {"skin": "e0b8a0", "hair": "d8d4cc", "beard": "full", "top": "8a3a3a", "coat": "6a4a3a", "legs": "4a4238", "glasses": "3a3a40", "tall": 0.95},
 }
 const BOARD := Vector3(50.4, 0, 48.2) # in town, by the lake
-const RATINGS := ["", "I was THERE. That counts.", "That's a solid B.", "Not one mistake. I should be in CHARGE."]
+const RATINGS := ["", "I was there. That counts.", "That's a solid B.", "Not one mistake. I should be in charge."]
 
 const WAGE := 8 # dollars a star. He used to do it for the milk (OddJobs.owed)
 
@@ -197,7 +197,7 @@ static func use(s: Story, id: String) -> bool:
 			if on == null: await start(s, job_at(G.place))
 			else: g.bark("%s. It's a long time till six." % ["Ten past twelve", "Twenty to two", "Quarter past three", "Ten to five"][clampi(int(on.done * 4.0), 0, 3)])
 		"nw_window":
-			g.bark(["", "It's ME. It's me, looking through a dish at a paper moon. He's got the BELLY right.", "It's Maple Street, all in felt. There's Mom, at the sink. The sink's got real WATER in it."][at("end_store")])
+			g.bark(["", "It's me. It's me, looking through a dish at a paper moon. He's got the belly right.", "It's Maple Street, all in felt. There's Mom, at the sink. The sink's got real water in it."][at("end_store")])
 		_:
 			if on == null or not await on.used(id): _idle(s, id)
 	return true
@@ -205,16 +205,16 @@ static func use(s: Story, id: String) -> bool:
 
 static func _idle(s: Story, id: String) -> void:
 	var name_: String = s.g.place.things[id].name
-	if id.begins_with("nw_cow"): s.g.bark(["Evening.", "She's off the clock. So am I.", "That's a cow. I've got a CERTIFICATE now."][Workshop._next("nwcow", 3)] if stars("farm") > 0 else "It's a cow. I'd better clock in before I start having OPINIONS.")
+	if id.begins_with("nw_cow"): s.g.bark(["Evening.", "She's off the clock. So am I.", "That's a cow. I've got a CERTIFICATE now."][Workshop._next("nwcow", 3)] if stars("farm") > 0 else "It's a cow. I'd better clock in before I start having opinions.")
 	elif G.place == "nw_inn" and id == "nw_bells": s.g.bark("Eleven bells. I've counted the doors.")
 	elif on == null: s.g.bark("%s. I haven't clocked in. I don't touch ANYTHING for free." % name_)
-	else: s.g.bark("Not now. I'm WORKING.")
+	else: s.g.bark("Not now. I'm working.")
 
 
 static func _board(s: Story) -> void:
 	var g := s.g
 	if not s.cases_open():
-		g.bark("Not NOW. I've already got something on. I can't be in two places. I've TRIED.")
+		g.bark("Not now. I've already got something on. I can't be in two places. I've tried.")
 		return
 	if at("read") == 0:
 		put("read")
@@ -304,8 +304,8 @@ static func _said(s: Story, who: String) -> bool:
 			l = [[["Merv", "A lady asked me for directions today."], ["Norb", "To where?"], ["Merv", "Away from the pumps. But she ASKED, Norbert."]],
 				[["Merv", "I sold a gum. I've framed the wrapper."], ["Norb", "What did you do with the gum?"], ["Merv", "He took it. That's how SELLING works."]],
 				[["Merv", "I still do the hats. Not to fool anybody. It's nice to have a busy day."]]]
-			if at("end_gulp") == 1: l.append([["Merv", "Dot comes Thursdays. She buys a milk. I give her a coupon. Then I go over there and buy it BACK."], ["Norb", "That's just the economy."]])
-			else: l.append([["Merv", "You came in on Tuesday. In the sombrero."], ["Norb", "That was a RANCHER."], ["Merv", "...Course it was. He tipped very well."]])
+			if at("end_gulp") == 1: l.append([["Merv", "Dot comes Thursdays. She buys a milk. I give her a coupon. Then I go over there and buy it back."], ["Norb", "That's just the economy."]])
+			else: l.append([["Merv", "You came in on Tuesday. In the sombrero."], ["Norb", "That was a rancher."], ["Merv", "...Course it was. He tipped very well."]])
 		"Gary":
 			if G.place != "pudding": return false
 			l = [[["Gary", "I'M ON A BREAK."], ["Norb", "Who's watching the mall?"], ["Gary", "NOBODY. IT'S BEEN FINE."], ["Gary", "I'VE BEEN SHOUTING. SORRY. I WRITE LIKE THIS, TOO."]],
@@ -317,15 +317,15 @@ static func _said(s: Story, who: String) -> bool:
 				[["Big Lorraine", "Two years I pictured him tall."], ["Norb", "And?"], ["Big Lorraine", "I'm tall. It's covered."]],
 				[["Big Lorraine", "He's teaching me a knot. I've known it since I was six. Don't you say a word."]]]
 		"Mr. Fabrice":
-			l = [[["Mr. Fabrice", "Spring next. I'm thinking yellow. I'm thinking one enormous EGG."], ["Norb", "What does the egg mean?"], ["Mr. Fabrice", "It means \"Spring\", dear."]],
+			l = [[["Mr. Fabrice", "Spring next. I'm thinking yellow. I'm thinking one enormous egg."], ["Norb", "What does the egg mean?"], ["Mr. Fabrice", "It means \"Spring\", dear."]],
 				[["Mr. Fabrice", "You're standing with your weight on the left. The dummies noticed."], ["Norb", "The dummies noticed?"], ["Mr. Fabrice", "I notice. I tell them. It's a small staff."]],
-				[["Mr. Fabrice", "A woman stopped. In the street. She put her bags DOWN."], ["Mr. Fabrice", "Forty years. It was worth it for the bags."]]]
+				[["Mr. Fabrice", "A woman stopped. In the street. She put her bags down."], ["Mr. Fabrice", "Forty years. It was worth it for the bags."]]]
 		"Mr. Hobb":
 			l = [[["Mr. Hobb", "Front desk. ...That's what she used to say. I've got her voice for it, nearly."]],
-				[["Mr. Hobb", "Somebody called at three. I answered it. Do you know how good that is? Being the one who ANSWERS?"]],
+				[["Mr. Hobb", "Somebody called at three. I answered it. Do you know how good that is? Being the one who answers?"]],
 				[["Mr. Hobb", "I've put you down for Room 11. Whenever you like. The bell works."], ["Norb", "What if nobody comes?"], ["Mr. Hobb", "I'm right downstairs, son."]]]
 		"Opal":
-			l = [[["Opal", "At the tone, the time will be... oh, it's you. It'll be five past YOU."]],
+			l = [[["Opal", "At the tone, the time will be... oh, it's you. It'll be five past you."]],
 				[["Opal", "I had a whole night's sleep. I got up, and I didn't know what time it was."], ["Norb", "Was it terrible?"], ["Opal", "I had TOAST, baby."]],
 				[["Opal", "You said \"three seventeen\" like you were telling on it."], ["Norb", "It KNEW what it did."]]]
 		"Regular Steve":

@@ -12,7 +12,7 @@ const FROM := [
 	["cv_power_gate", "mains", 30.0, -9.0, 1.0, false], ["cv_water_gate", "mains", 22.0, -14.0, 0.7, false],
 	["arcade", "bleeps", 7.0, -11.0, 1.0, true], ["dinerfridge", "mains", 6.0, -16.0, 1.3, true],
 ]
-const FACTS := ["Every power line in America hums the same note. It's between a B flat and a B. That's not a note. That's a PASSWORD."]
+const FACTS := ["Every power line in America hums the same note. It's between a B flat and a B. So who's HOLDING it there?"]
 const CARRIES := 17.0 # metres, for a car
 
 static var _place: Place = null

@@ -7,21 +7,21 @@ extends RefCounted
 ## found), no (wrong doors since the last one), asked {lot: 1}, put (what he sent it back with), out (where it is these days), gone (when it moved).
 
 const SIDE := {"id": "sd_dish", "n": 1, "any_door": true, "title": "Whose Dish Is This?", "sticker": "dish",
-	"lead": "A casserole dish. It says \"PLEASE RETURN TO\", and then it's worn OFF. I've eaten what was in it. So now I'm INVOLVED.",
+	"lead": "A casserole dish. It says \"PLEASE RETURN TO\", and then it's worn off. I've eaten what was in it. So now I'm involved.",
 	"truth": "Twenty-four years, all over town, and nobody ever once sent it back empty. It was Mom's. It isn't now. It's everybody's."}
 const VOICE := HsLots.VOICE
 const STOPS := 6
 const HOME := [12.7, 36.9] # by his own mailbox, and a bit along from it
-const FACTS := ["A casserole's the only food that's named after its own FURNITURE.", "Every dish at a potluck goes home with somebody else. That's how they keep TABS.", "You can tell how long a family's lived somewhere by how many of their lids don't FIT."]
+const FACTS := ["A casserole's the only food that's named after its own furniture.", "Every dish at a potluck goes home with somebody else. That's how they keep tabs.", "You can tell how long a family's lived somewhere by how many of their lids don't fit."]
 
 ## How people put it, for each thing there can be in a yard (HsYards.LIST).
 const YARDS := {
-	"flamingos": "the ones with all the FLAMINGOS", "boat": "the folks with the BOAT. It's got flowers in it", "pool": "that house with the wading POOL", "tarp": "the fella with the car under a SHEET", "birdhouses": "the one with all the BIRDHOUSES, up a pole",
-	"well": "the house with the wishing WELL", "veg": "the vegetable people. There's LABELS", "swan": "the ones with the SWAN. It used to be a tire", "washing": "whoever's always got their LAUNDRY out", "hoop": "the family with the basketball HOOP",
-	"mower": "the guy with half a LAWN. He stopped for lunch", "snowman": "the people with a SNOWMAN up. All year", "chess": "the house where the GNOMES play chess", "ants": "the one with a TELESCOPE. It's pointing at the grass", "sale": "the place with too many SIGNS. Ask Don",
-	"sandbox": "the ones with a SANDBOX, and all the dinosaurs", "goose": "the lady with the concrete GOOSE. It's got a bonnet", "vanes": "the house with four WEATHER VANES", "bath": "the folks with a BATHTUB out front", "cards": "the ones with the giant CARD game",
+	"flamingos": "the ones with all the FLAMINGOS", "boat": "the folks with the boat. It's got flowers in it", "pool": "that house with the wading POOL", "tarp": "the fella with the car under a SHEET", "birdhouses": "the one with all the BIRDHOUSES, up a pole",
+	"well": "the house with the wishing WELL", "veg": "the vegetable people. There's labels", "swan": "the ones with the swan. It used to be a tire", "washing": "whoever's always got their LAUNDRY out", "hoop": "the family with the basketball HOOP",
+	"mower": "the guy with half a lawn. He stopped for lunch", "snowman": "the people with a SNOWMAN up. All year", "chess": "the house where the GNOMES play chess", "ants": "the one with a telescope. It's pointing at the grass", "sale": "the place with too many signs. Ask Don",
+	"sandbox": "the ones with a SANDBOX, and all the dinosaurs", "goose": "the lady with the concrete goose. It's got a bonnet", "vanes": "the house with four WEATHER VANES", "bath": "the folks with a BATHTUB out front", "cards": "the ones with the giant CARD game",
 	"phone": "the house with a TELEPHONE in the flowerbed", "boots": "the guy with BOOTS sticking out of the leaves", "trampoline": "the ones with the TRAMPOLINE", "kennel": "the people with the very nice DOGHOUSE", "rocks": "the family that's painted themselves on ROCKS",
-	"tie": "the house with the SCARECROW. He's in a tie", "rocket": "wherever that kid with the ROCKET lives", "hose": "the ones whose garden HOSE has got eyes"}
+	"tie": "the house with the scarecrow. He's in a tie", "rocket": "wherever that kid with the ROCKET lives", "hose": "the ones whose garden HOSE has got eyes"}
 ## Shorter, for his notes.
 const NOTES := {
 	"flamingos": "flamingos", "boat": "a boat full of flowers", "pool": "a wading pool", "tarp": "a car under a sheet", "birdhouses": "birdhouses on a pole", "well": "a wishing well", "veg": "vegetables, with labels", "swan": "a swan made of tire", "washing": "laundry on the line",
@@ -30,26 +30,26 @@ const NOTES := {
 
 ## Behind each door, the last one to have it first. %s is who they had it from.
 const DOORS := [
-	[[VOICE, "Is that the DISH? Is it EMPTY?"], ["Norb", "...I was testing it."], [VOICE, "Good! That's what it's FOR, hon! We heard you'd been up all week with your aliens. We said, that boy needs FEEDING."], ["Norb", "This was for ME? On PURPOSE?"], [VOICE, "It's not ours, though! It came to us when the car died! We had it from %s!"]],
-	[[VOICE, "Shh! They're ASLEEP. Both of them. At the same TIME."], ["Norb", "(Is this your DISH?)"], [VOICE, "(No! It came the week we had the twins! There was macaroni in it! I ate it standing up, and I CRIED!)"], ["Norb", "(Where did it come FROM?)"], [VOICE, "(From %s!)"]],
+	[[VOICE, "Is that the dish? Is it empty?"], ["Norb", "...I was testing it."], [VOICE, "Good! That's what it's FOR, hon! We heard you'd been up all week with your aliens. We said, that boy needs feeding."], ["Norb", "This was for ME? On purpose?"], [VOICE, "It's not ours, though! It came to us when the car died! We had it from %s!"]],
+	[[VOICE, "Shh! They're asleep. Both of them. At the same time."], ["Norb", "(Is this your dish?)"], [VOICE, "(No! It came the week we had the twins! There was macaroni in it! I ate it standing up, and I CRIED!)"], ["Norb", "(Where did it come from?)"], [VOICE, "(From %s!)"]],
 	[[VOICE, "I know that dish! I broke my leg in 2011! Fell off the roof!"], ["Norb", "What were you doing up there?"], [VOICE, "Putting up a sign! \"MIND THE ROOF\"!"], [VOICE, "It had tuna in it! I can't STAND tuna! I never told a soul! I had seconds!"], ["Norb", "Who made it?"], [VOICE, "Never knew! It was left by %s!"]],
 	[[VOICE, "Oh! It's still going AROUND!"], [VOICE, "That was our first night here. We didn't know anybody. We had one chair. We were taking turns in the chair."], [VOICE, "And there was a knock, and nobody there. Only that."], ["Norb", "How'd you find out who it was?"], [VOICE, "We gave it a year, and then we asked everybody. It was %s."]],
-	[[VOICE, "...I haven't seen that since my Helen went."], [VOICE, "I couldn't cook. I could do toast. It turned up every Thursday that month. Something different in it every time, and always that dish."], ["Norb", "..."], [VOICE, "So I learned one thing. Chili. So I could send it on with something IN it. You don't send a dish back empty, son."], ["Norb", "It's... it's empty NOW."], [VOICE, "Well. You've got till you find her."], ["Norb", "HER?"], [VOICE, "That's all I know! Try %s!"]],
+	[[VOICE, "...I haven't seen that since my Helen went."], [VOICE, "I couldn't cook. I could do toast. It turned up every Thursday that month. Something different in it every time, and always that dish."], ["Norb", "..."], [VOICE, "So I learned one thing. Chili. So I could send it on with something IN it. You don't send a dish back empty, son."], ["Norb", "It's... it's empty now."], [VOICE, "Well. You've got till you find her."], ["Norb", "HER?"], [VOICE, "That's all I know! Try %s!"]],
 	[[VOICE, "Come up close, dear, where I can see it. Turn it over. ...Well, I never."], [VOICE, "October, 1994. I'd put my back out. I was four days on the kitchen floor. I could see right under the refrigerator."], [VOICE, "And she came in with that. She had her little boy with her. He had a colander on. He told me what the refrigerator was REALLY for. It took an hour."],
-		["Norb", "What did he say it was for?"], [VOICE, "Listening."], ["Norb", "...He sounds very BRIGHT."], [VOICE, "It was the week his father went out for solder. She had nothing in that house but noodles, and him. And she made supper for ME."], [VOICE, "Her name's on the bottom, dear. Under the tape. It's always been on the bottom."]],
+		["Norb", "What did he say it was for?"], [VOICE, "Listening."], ["Norb", "...He sounds very bright."], [VOICE, "It was the week his father went out for solder. She had nothing in that house but noodles, and him. And she made supper for me."], [VOICE, "Her name's on the bottom, dear. Under the tape. It's always been on the bottom."]],
 ]
-const LAST := [["Norb", "There's more tape. It's the old kind. It's gone brown."], ["Norb", "\"B. PLUNKETT.\""], ["Norb", "That's... that's a very common NAME."], ["Norb", "That's my mother's HANDWRITING. That's how she does her K's."], ["Norb", "I can't give it back empty."]]
+const LAST := [["Norb", "There's more tape. It's the old kind. It's gone brown."], ["Norb", "\"B. PLUNKETT.\""], ["Norb", "That's... that's a very common name."], ["Norb", "That's my mother's handwriting. That's how she does her K's."], ["Norb", "I can't give it back empty."]]
 
 ## At the wrong door. Each says so in a way of its own, and he's told how near he is.
-const NOT_OURS := ["That's not OURS! Ours has a chicken on it!", "Is it full? ...Then it's not for us!", "We had it ONCE! It went off down the street without so much as a goodbye!", "Never seen it! It's a lovely dish! I'd SAY if I had!", "Is it a RAFFLE? What do I win? ...I don't want it!", "No, hon! But you keep GOING!"]
+const NOT_OURS := ["That's not OURS! Ours has a chicken on it!", "Is it full? ...Then it's not for us!", "We had it ONCE! It went off down the street without so much as a goodbye!", "Never seen it! It's a lovely dish! I'd SAY if I had!", "Is it a raffle? What do I win? ...I don't want it!", "No, hon! But you keep GOING!"]
 ## What he's got out of each, for his notes.
-const GOT := ["It was for ME. Because I'd been up all week. Somebody NOTICED.", "They had it when the twins came. There was macaroni in it.", "He broke his leg in 2011. He had seconds, and he HATES tuna.",
-	"Their first night in town. One chair. A knock, and nobody there.", "It came every Thursday, the month he lost his wife. You don't send a dish back EMPTY.", "October, 1994. There's a name on the bottom. It's my MOTHER'S."]
+const GOT := ["It was for me. Because I'd been up all week. Somebody noticed.", "They had it when the twins came. There was macaroni in it.", "He broke his leg in 2011. He had seconds, and he HATES tuna.",
+	"Their first night in town. One chair. A knock, and nobody there.", "It came every Thursday, the month he lost his wife. You don't send a dish back empty.", "October, 1994. There's a name on the bottom. It's my mother's."]
 ## What he sends it back with: [his words, what happens].
 const FILL := [
 	["My last tender. The GOOD one.", [["Norb", "It's got something in it. It's only the one."], ["Mom", "Is this out of the bag you hide behind the radio?"], ["Norb", "...You know about the bag?"], ["Mom", "I fill the bag, hon."]]],
-	["A drawing. It's the refrigerator. LISTENING.", [["Norb", "It's got something in it. I drew it."], ["Mom", "Oh, it's the Hallorans' refrigerator!"], ["Norb", "How'd you know it was THEIRS?"], ["Mom", "It's got the same ears you gave it the first time, sweetie. I've still got that one."]]],
-	["A note. \"SOURCE: MY MOTHER.\"", [["Mom", "\"Source.\" Is that good, hon?"], ["Norb", "It's the best one there IS."], ["Mom", "..."], ["Mom", "I'm going to have to sit on the counter a minute."]]],
+	["A drawing. It's the refrigerator. LISTENING.", [["Norb", "It's got something in it. I drew it."], ["Mom", "Oh, it's the Hallorans' refrigerator!"], ["Norb", "How'd you know it was theirs?"], ["Mom", "It's got the same ears you gave it the first time, sweetie. I've still got that one."]]],
+	["A note. \"SOURCE: MY MOTHER.\"", [["Mom", "\"Source.\" Is that good, hon?"], ["Norb", "It's the best one there is."], ["Mom", "..."], ["Mom", "I'm going to have to sit on the counter a minute."]]],
 ]
 
 
@@ -170,13 +170,13 @@ static func people(p: Place) -> void:
 static func use(s: Story, id: String) -> bool:
 	var g := s.g
 	if id == "sd_dishout":
-		g.bark(Fresh.of(["It's out again. Somebody in there's having a WEEK.", "There's foil on it. It's lasagna. I didn't LOOK. I leaned.", "It's not my turn. That's all right. That means I'm FINE.", "I straightened the foil. I'm part of the CHAIN.", "There's a dish out. There's a fork, too. Somebody's thought about it."]))
+		g.bark(Fresh.of(["It's out again. Somebody in there's having a week.", "There's foil on it. It's lasagna. I didn't look. I leaned.", "It's not my turn. That's all right. That means I'm fine.", "I straightened the foil. I'm part of the chain.", "There's a dish out. There's a fork, too. Somebody's thought about it."]))
 		return true
 	if id != "sd_dish": return false
 	g.place.remove("sd_dish")
-	if Seasons.white(g.place): await g.talk([["Norb", "Something's melted a hole in the snow. It's the exact shape of SUPPER."]])
-	await g.talk([["Norb", "It's a casserole. Right next to our own MAILBOX. There's nobody THERE."], ["Norb", "It could be from ANYBODY. There's no NAME on it. ...It's still warm."], ["Norb", "...It was noodles, with the crunchy bits on. I'd just like that WRITTEN DOWN."],
-		["Norb", "There's tape on the lid. \"PLEASE RETURN TO\". And the rest's worn off."], ["Norb", "I can't keep it. It said PLEASE."]])
+	if Seasons.white(g.place): await g.talk([["Norb", "Something's melted a hole in the snow. It's the exact shape of supper."]])
+	await g.talk([["Norb", "It's a casserole. Right next to our own mailbox. There's nobody there."], ["Norb", "It could be from anybody. There's no NAME on it. ...It's still warm."], ["Norb", "...It was noodles, with the crunchy bits on. I'd just like that WRITTEN DOWN."],
+		["Norb", "There's tape on the lid. \"PLEASE RETURN TO\". And the rest's worn off."], ["Norb", "I can't keep it. It said please."]])
 	run()
 	Sides.begin(g, SIDE.id)
 	await g.talk([["Norb", "There's a card stuck to the bottom. \"FROM ACROSS TOWN. WE'RE ON %s.\"" % road(run()[0]).to_upper()], ["Norb", "And somebody's drawn what's in their yard. It's %s." % NOTES[sub().yards[0]]]])
@@ -197,7 +197,7 @@ static func door(s: Story, lot: String) -> bool:
 	await g.wait(0.7)
 	g.loose()
 	if lot != l[n]:
-		if lot in l.slice(0, n): await g.talk([[VOICE, "It's not back AGAIN, is it? Go ON! You're doing fine!"]])
+		if lot in l.slice(0, n): await g.talk([[VOICE, "It's not back again, is it? Go ON! You're doing fine!"]])
 		else:
 			if not sub().has("asked"): sub()["asked"] = {}
 			if not sub().asked.has(lot): sub()["no"] = num("no") + 1
@@ -225,15 +225,15 @@ static func chat(s: Story, who_: String) -> Array:
 static func _home(s: Story) -> void:
 	var g := s.g
 	g.lock()
-	await g.talk([["Norb", "Mother. I've got something of YOURS."], ["Mom", "What is it, hon?"], ["Mom", "...Oh."], ["Mom", "Well, look at THAT. I did wonder where that got to."], ["Norb", "It's been around the whole TOWN. It's been to everybody. It's been going for twenty-four YEARS."],
-		["Norb", "You were... it was the week that... why'd you make supper for somebody ELSE?"], ["Mom", "She'd hurt her back, sweetie."], ["Norb", "But WE didn't have..."], ["Mom", "I know what we didn't have. I'd have only sat and looked at it."], ["Mom", "It's a good dish. It ought to be OUT."]])
+	await g.talk([["Norb", "Mother. I've got something of yours."], ["Mom", "What is it, hon?"], ["Mom", "...Oh."], ["Mom", "Well, look at that. I did wonder where that got to."], ["Norb", "It's been around the whole town. It's been to everybody. It's been going for twenty-four years."],
+		["Norb", "You were... it was the week that... why'd you make supper for somebody else?"], ["Mom", "She'd hurt her back, sweetie."], ["Norb", "But WE didn't have..."], ["Mom", "I know what we didn't have. I'd have only sat and looked at it."], ["Mom", "It's a good dish. It ought to be out."]])
 	g.lock()
 	var i := await g.ask(FILL.map(func(q: Array) -> String: return q[0]))
 	g.hush()
 	g.loose()
 	sub()["put"] = i
 	await g.talk(FILL[i][1])
-	await g.talk([["Mom", "Now, then. There's a girl on %s who's got the flu, and a deadline." % road(run()[2])], ["Norb", "You're sending it OUT again? I only just got it HOME!"], ["Mom", "That's what it's for, hon. You had some, didn't you?"], ["Norb", "...It had the crunchy bits on."],
+	await g.talk([["Mom", "Now, then. There's a girl on %s who's got the flu, and a deadline." % road(run()[2])], ["Norb", "You're sending it out again? I only just got it HOME!"], ["Mom", "That's what it's for, hon. You had some, didn't you?"], ["Norb", "...It had the crunchy bits on."],
 		["Mom", "I know. I gave them the recipe."]] + ([["Mom", "Your father asked me where it went, you know. First thing he said. Not \"how are you\". \"Where's the good dish?\""]] if int(G.cases.get("solder", 0)) < 0 else []))
 	g.loose()
 	Purse.earn(g, 12, "From Mom, for shoe leather. He'd said he didn't want it. She'd put it in his pocket already.")

@@ -6,7 +6,7 @@ extends RefCounted
 
 const LOOKS := {"Plorb, Out": {"alien": true, "skin": "a48cc4", "lanyard": "e8c84a", "tie": "c84a42", "eyes": 2, "hat": "fedora"},
 	"Dad, Hatless": {"skin": "ecc4aa", "hair": "a8a098", "hair_style": "pony", "beard": "neck", "jowl": 1.0, "belly": 0.8, "top": "6a7a5a", "pat": 16, "legs": "7a6a50", "socks": "e8e4d8", "sandals": true, "glasses": "3a3a44", "tall": 1.0}}
-const FACTS := ["You can't catch yourself. I've tried it. It's called sitting DOWN."]
+const FACTS := ["You can't catch yourself. I've tried it. It's called sitting down."]
 const BENCH := Vector3(63.0, 0, 36.0)
 const HERE := Vector3(61.3, 0, 37.3) # where he stands to do it, so that falling backward is sideways to look at
 
@@ -46,14 +46,14 @@ static func _fall(s: Story) -> void:
 	g.cam(BENCH + Vector3(0.4, 0, 1.6), 7.0)
 	await g.walk(g.norb, HERE, 2.4, 200)
 	g.face(g.norb, p)
-	await g.say("Norb", "PLORB? You're outside. You're on a BENCH.")
+	await g.say("Norb", "PLORB? You're outside. You're on a bench.")
 	await g.say("Plorb", "I'm blending in. A man lent me his hat. He said I looked cold.")
-	await g.say("Norb", "That's a FEDORA.")
+	await g.say("Norb", "That's a fedora.")
 	await g.say("Plorb", "Is that bad?")
 	await g.say("Norb", "...No. It's a good one.")
 	await g.say("Plorb", "I've finished your file. Ten experiments. There's only one box I never filled in.")
 	await g.say("Norb", "Which one?")
-	await g.say("Plorb", "Experiment Two. The trust fall. It says, \"Caught by.\" I put my own name. In PENCIL.")
+	await g.say("Plorb", "Experiment Two. The trust fall. It says, \"Caught by.\" I put my own name. In pencil.")
 	await g.say("Norb", "Well, it WAS you back there.")
 	await g.say("Plorb", "I was being paid.")
 	await g.say("Norb", "...You want to do it now? HERE?")
@@ -65,7 +65,7 @@ static func _fall(s: Story) -> void:
 	var i := await g.ask(["(Fall.)", "\"Is there a TABLE?\"", "\"...Who's back there?\""])
 	s.right = -1
 	if i == 1:
-		await g.say("Norb", "Is there a TABLE?")
+		await g.say("Norb", "Is there a table?")
 		await g.say("Plorb", "There's no table. I had it taken out.")
 	elif i == 2:
 		await g.say("Norb", "...Who's back there?")
@@ -75,7 +75,7 @@ static func _fall(s: Story) -> void:
 	await g.ui.fade(1.0, 0.9)
 	Traffic.clear(g) # and whoever was already on the way
 	await g.wait(0.5)
-	await g.say("Norb", "(He's over THERE. I can hear the pencil.)")
+	await g.say("Norb", "(He's over there. I can hear the pencil.)")
 	g.hush()
 	Sound.play("whoosh", -8.0, 0.7)
 	await g.wait(1.3)

@@ -13,20 +13,20 @@ const MOTIONS := {
 	"hats": ["HATS", [["EVERYBODY", "ANYBODY TALL", "THE WHOLE TOWN", "EACH PERSON"], ["WEAR", "CONSIDER", "RESPECT", "BE NEAR"], ["A HAT", "A GOOD HAT", "THE HAT", "ONE HAT EACH"], ["INDOORS", "ON THURSDAYS", "LIKE THEY MEAN IT", "TILL FURTHER NOTICE"]],
 		"The whole of Pudding Falls is in a hat. A BRIMMED one. I've waited my whole life."],
 	"gnomes": ["GNOMES", [["MORE GNOMES", "SOME GNOMES", "A NUMBER OF GNOMES", "GNOMES"], ["BE PUT OUT", "BE ALLOWED", "BE ENCOURAGED", "STAND"], ["ALONG MAPLE STREET", "WHERE THEY LIKE", "IN A ROW", "FACING THE ROAD"], ["FOR SAFETY", "FOR MORALE", "FOR NO REASON", "FOR EVER"]],
-		"They came in the NIGHT. I didn't hear a cart. There's a dozen of them, and they're all looking at the bus stop."],
+		"They came in the night. I didn't hear a cart. There's a dozen of them, and they're all looking at the bus stop."],
 	"carpet": ["A CARPET", [["A RED CARPET", "A CARPET", "SOMETHING SOFT", "THE GOOD CARPET"], ["BE LAID", "BE UNROLLED", "BE LEFT OUT", "GO DOWN"], ["FROM NORBERT'S DOOR", "FROM A CERTAIN DOOR", "FROM THE GREEN HOUSE", "FROM NO. 1"], ["TO THE ROAD", "AS FAR AS IT GOES", "TOWARD THE BUS", "TO THE EDGE"]],
 		"It goes from my front door to the road. I can arrive ANYWHERE now. As long as it's the road."],
 	"cloud": ["WEATHER", [["A CLOUD", "A SMALL CLOUD", "LIGHT RAIN", "SOME WEATHER"], ["FOLLOW", "KEEP AN EYE ON", "OCCUR TO", "GET TO KNOW"], ["BRAD", "ONE BRAD", "THE BRADS", "WHOEVER'S BRAD"], ["TILL HE SAYS SORRY", "ON WEEKDAYS", "IN MODERATION", "FOR HIS OWN GOOD"]],
-		"It's a very small cloud. It's only on BRAD. He says there's a rational explanation. He's holding an umbrella while he says it."],
+		"It's a very small cloud. It's only on Brad. He says there's a rational explanation. He's holding an umbrella while he says it."],
 	"bunting": ["BUNTING", [["BUNTING", "LITTLE FLAGS", "SOME FLAGS", "TRIANGLES"], ["GO UP", "BE HUNG", "BE TRIED", "FLY"], ["ALL ALONG THE STREET", "BETWEEN THE LAMPS", "WHERE THERE'S ROOM", "OVER THE ROAD"], ["FOR AN OCCASION", "IN CASE", "SINCE IT'S TUESDAY", "AND STAY UP"]],
-		"It says it's for an occasion. It doesn't say WHICH. I've been walking like it's mine."],
+		"It says it's for an occasion. It doesn't say which. I've been walking like it's mine."],
 	"balloons": ["BALLOONS", [["A BALLOON", "ONE BALLOON", "A GOOD BALLOON", "A STRING"], ["BE ISSUED", "BE GIVEN", "BE LENT", "BE TIED"], ["TO EVERYBODY", "TO ANYBODY ASKING", "TO THE QUIET ONES", "TO ALL PARTIES"], ["ON ARRIVAL", "WITHOUT COMMENT", "AND NOT TAKEN BACK", "AT THEIR OWN RISK"]],
-		"Every single person's got a balloon. Nobody's asked WHY. The sheriff's got a yellow one."],
+		"Every single person's got a balloon. Nobody's asked why. The sheriff's got a yellow one."],
 	"parking": ["PARKING", [["A PARKING SPACE", "ONE SPACE", "THE BEST SPACE", "A RECTANGLE"], ["BE KEPT", "BE PAINTED", "BE SET ASIDE", "BE GUARDED"], ["FOR NORBERT", "FOR A NON-DRIVER", "FOR THE HAT", "FOR THE PARTY CONCERNED"], ["AT ALL HOURS", "AND NOT BE USED", "NEAR THE SQUARE", "IN WHITE"]],
-		"It's got my NAME on it. I don't have a car. I'm going to go and STAND in it."],
+		"It's got my NAME on it. I don't have a car. I'm going to go and stand in it."],
 	"statue": ["A STATUE", [["A STATUE", "A LARGE STATUE", "A BUST", "SOMETHING IN BRONZE"], ["BE PUT UP", "BE UNVEILED", "BE PUT UP WITH", "APPEAR"], ["OF NORBERT", "OF A MAN IN A HAT", "OF THE TRUTH", "OF WHOEVER ASKED"], ["WHERE PIGEONS GO", "SOMEWHERE NICE", "FACING THE SKY", "TWICE LIFE SIZE"]],
-		"It's ME. It's bronze. They've got the hat right. They've got the hat BETTER than right."]}
-const MEDALS := {"mt_all": ["Carried", "Eight motions. All of them his. Nobody's asked who he IS.", "Get every one of your own motions through the meeting."]}
+		"It's me. It's bronze. They've got the hat right. They've got the hat BETTER than right."]}
+const MEDALS := {"mt_all": ["Carried", "Eight motions. All of them his. Nobody's asked who he is.", "Get every one of your own motions through the meeting."]}
 const FACTS := ["Every meeting there's ever been has had one person in it who thought it was a DIFFERENT meeting.", "A \"motion\" doesn't have to move. That's the first thing they get you on.", ["@Brad", "Clouds weigh about a million pounds, Brad. EACH. I'd stay on your feet."]]
 
 
@@ -119,18 +119,18 @@ static func use(s: Story, id: String) -> bool:
 	var g := s.g
 	match id:
 		"mt_box": await _box(s)
-		"mt_gnomes": g.bark(["There's twelve. I counted them. Then I looked away, and I counted them AGAIN.", "One of them's got a clipboard. I don't like that one.", "They're waiting for the bus. I'm not going to be the one to TELL them."][Workshop._next("mt_gnomes", 3)])
+		"mt_gnomes": g.bark(["There's twelve. I counted them. Then I looked away, and I counted them again.", "One of them's got a clipboard. I don't like that one.", "They're waiting for the bus. I'm not going to be the one to TELL them."][Workshop._next("mt_gnomes", 3)])
 		"mt_carpet": g.bark(["Eleven feet of it. That's further than most kings get.", "Mom's already VACUUMED it."][Workshop._next("mt_carpet", 2)])
 		"mt_parking": g.bark(["Nobody can park here. I'M here.", "It's a good space. It's got a view of the other spaces.", "I've been here six minutes. I could stay ALL DAY."][Workshop._next("mt_parking", 3)])
-		"mt_statue": g.bark(["\"HE LOOKED UP.\" That's what it says. That's all it SAYS.", "There's a pigeon on me. It's fine. He's being RESPECTFUL.", "They've made me taller. They've made me the right height."][Workshop._next("mt_statue", 3)])
+		"mt_statue": g.bark(["\"HE LOOKED UP.\" That's what it says. That's all it says.", "There's a pigeon on me. It's fine. He's being respectful.", "They've made me taller. They've made me the right height."][Workshop._next("mt_statue", 3)])
 	return true
 
 
 static func _box(s: Story) -> void:
 	var g := s.g
 	if at("met") == 0:
-		await Workshop.say(s, [["Norb", "\"ANY OTHER BUSINESS\". It's a box. It's got a slot in it. There's nothing IN it."], ["Roger", "Nobody's ever put one in. We leave it out to be polite."], ["Norb", "So if I put one in... it gets DECIDED? Like the hot dog buns?"], ["The Chair, 1978", "If there's five hands up, it's carried. If it's carried, it happens. We don't know how. We've never liked to ask."],
-			["Joan, minutes", "I'll read it out, you change the wording till everybody's happy. There's four parts to a motion."], ["Somebody's Husband", "They've each got two they mind about. They won't tell you which. A whole hand's both of them. Half a hand's one."], ["Norb", "Half a HAND?"], ["Roger", "It's a system."]])
+		await Workshop.say(s, [["Norb", "\"ANY OTHER BUSINESS\". It's a box. It's got a slot in it. There's nothing IN it."], ["Roger", "Nobody's ever put one in. We leave it out to be polite."], ["Norb", "So if I put one in... it gets decided? Like the hot dog buns?"], ["The Chair, 1978", "If there's five hands up, it's carried. If it's carried, it happens. We don't know how. We've never liked to ask."],
+			["Joan, minutes", "I'll read it out, you change the wording till everybody's happy. There's four parts to a motion."], ["Somebody's Husband", "They've each got two they mind about. They won't tell you which. A whole hand's both of them. Half a hand's one."], ["Norb", "Half a hand?"], ["Roger", "It's a system."]])
 		put("met")
 	var m := Agenda.new({})
 	await g.play(m)
@@ -149,7 +149,7 @@ static func _box(s: Story) -> void:
 	var n := int(await g.play(v))
 	n = g.fair(n)
 	if n == 0:
-		await Workshop.say(s, [["The Chair, 1978", "It's five to five. We'll have to table it."], ["Roger", "We've still got the last one on the table. It's LUNCH."], ["Norb", "I'll be BACK."]])
+		await Workshop.say(s, [["The Chair, 1978", "It's five to five. We'll have to table it."], ["Roger", "We've still got the last one on the table. It's lunch."], ["Norb", "I'll be back."]])
 		return
 	var first := at("was_" + k) == 0
 	put("was_" + k)
@@ -158,8 +158,8 @@ static func _box(s: Story) -> void:
 	G.points += 3 if first else 1
 	Sound.play("win")
 	g.ui.toast("CARRIED. " + "★".repeat(n) + "☆".repeat(3 - n), MOTIONS[k][2], UI.GREEN)
-	if first: await Workshop.say(s, [["Joan, minutes", "\"That %s.\" Carried." % v.words()], [["The Chair, 1978", "Well, that's done. It's probably done already."], ["Roger", "I'd like it noted that I liked that one."], ["The Intern", "I've never carried anything before. I've only ever carried COFFEE."], ["Somebody's Husband", "They used to be about paper clips, you know. This is much better."]][carried() % 4]])
-	if first and carried() == MOTIONS.size(): await Workshop.say(s, [["The Chair, 1978", "That's the box empty."], ["Norb", "It was always empty."], ["The Chair, 1978", "No. It was only ever not FULL."], ["Roger", "We took a vote, while you were out. You're not from Upstairs, are you?"], ["Norb", "...No. I'm from DOWNSTAIRS."], ["Joan, minutes", "I'll change it. \"A man came in. He's one of ours.\""]])
+	if first: await Workshop.say(s, [["Joan, minutes", "\"That %s.\" Carried." % v.words()], [["The Chair, 1978", "Well, that's done. It's probably done already."], ["Roger", "I'd like it noted that I liked that one."], ["The Intern", "I've never carried anything before. I've only ever carried coffee."], ["Somebody's Husband", "They used to be about paper clips, you know. This is much better."]][carried() % 4]])
+	if first and carried() == MOTIONS.size(): await Workshop.say(s, [["The Chair, 1978", "That's the box empty."], ["Norb", "It was always empty."], ["The Chair, 1978", "No. It was only ever not full."], ["Roger", "We took a vote, while you were out. You're not from Upstairs, are you?"], ["Norb", "...No. I'm from downstairs."], ["Joan, minutes", "I'll change it. \"A man came in. He's one of ours.\""]])
 	G.save()
 
 
@@ -320,11 +320,11 @@ class Vote extends Mini:
 			Sound.play("good")
 			end(3.0 if past.size() <= Settings.by(9, 7) else 2.0, 0.1 if robot else 2.6)
 		elif past.size() >= turns():
-			said = "It's five to five. There's enough hands. It'll DO." if full >= 3 else "It's five to five. They've put their coats on."
+			said = "It's five to five. There's enough hands. It'll do." if full >= 3 else "It's five to five. They've put their coats on."
 			Sound.play("clunk")
 			end(1.0 if full >= 3 else 0.0, 0.1 if robot else 2.6)
 		else:
-			said = ["Nobody. Not a FINGER.", "Somebody's thinking about it.", "That's a start. Somebody LIKES some of that.", "They're warming up. It's got words in it that they know.", "Nearly. It's one word. It's always ONE word."][clampi(h.reduce(func(x: int, y: int) -> int: return x + y) / 2, 0, 4)]
+			said = ["Nobody. Not a finger.", "Somebody's thinking about it.", "That's a start. Somebody LIKES some of that.", "They're warming up. It's got words in it that they know.", "Nearly. It's one word. It's always ONE word."][clampi(h.reduce(func(x: int, y: int) -> int: return x + y) / 2, 0, 4)]
 
 	func auto() -> void: # one part at a time, like anybody would
 		var c := past.size()

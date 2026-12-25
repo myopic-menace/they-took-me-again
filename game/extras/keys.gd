@@ -13,36 +13,36 @@ const LOCKS := {
 		"shut": "Locked. The key's on a nail, by the window. It's got its own little board, so nobody LOSES it.",
 		"got": "The key to the cell. It says \"KEY TO THE CELL\". He's a very TRUSTING man.", "open": "It's open. I've broken INTO jail. Nobody's ever done it in that direction."},
 	"libdoor": {"place": "pudding", "in": Rect2(60, 24, 13, 11), "key": "libkey", "at": ["ky_lib", "ky_rock", 69.4, 36.0, 0, "A rock"], "hours": [20.0, 8.0],
-		"shut": "\"CLOSED. OPEN AT EIGHT.\" It's after hours. ...There's a rock by the bush. Since when has a library got a ROCK?",
-		"got": "It's hollow. It's got a KEY in it. It's got a due date on it, too.", "open": "After hours. The books are all still here. THEY don't get to go home.",
-		"after": "Just the rock, now. It's still a very suspicious ROCK."},
+		"shut": "\"CLOSED. OPEN AT EIGHT.\" It's after hours. ...There's a rock by the bush. Since when has a library got a rock?",
+		"got": "It's hollow. It's got a KEY in it. It's got a due date on it, too.", "open": "After hours. The books are all still here. They don't get to go home.",
+		"after": "Just the rock, now. It's still a very suspicious rock."},
 	"boothdoor": {"place": "east", "in": Rect2(45, 55, 5, 4), "key": "boothkey", "at": ["ky_booth", "ky_hook", 5.7, 55.09, 0, "Nail on the wall"], "hours": [6.0, 18.0],
 		"shut": "Locked till it's dark. There's a note. \"KEY'S AT THE GOLF HUT, WITH ALL THE OTHER THINGS I'VE LOST.\"",
-		"got": "\"BOOTH\". It was on a nail, under a visor. That's where I'd keep a SECRET.", "open": "Nobody's in. It's just me and the Large Man."},
+		"got": "\"BOOTH\". It was on a nail, under a visor. That's where I'd keep a secret.", "open": "Nobody's in. It's just me and the Large Man."},
 	"transdoor": {"place": "hill", "in": Rect2(36, 13, 9, 8), "key": "transkey", "at": ["ky_trans", "ky_hook", 24.09, 11.6, 90, "Nail on the wall"],
 		"shut": "\"1,000 WATTS. KEEP OUT. KEY'S IN WITH THE RECORDS, LOU, WHERE YOU ALWAYS LEAVE IT.\" He writes to himself. He's very POLITE to himself.",
-		"got": "It's warm. Everything in here's a bit WARM.", "open": "A thousand watts, and one lock. I'd have gone the other way around."},
+		"got": "It's warm. Everything in here's a bit warm.", "open": "A thousand watts, and one lock. I'd have gone the other way around."},
 	"barndoor": {"place": "pudding", "in": Rect2(103, 25, 12, 10), "key": "barnkey", "at": ["ky_barn", "ky_peg", 115.6, 22.0, 0, "A key on a peg"], "hours": [21.0, 9.0], "empty": true,
-		"shut": "\"SHUT. SPARE KEY'S OUT BACK, BY THE DISH. IT GETS A BETTER SIGNAL THERE.\" That's just good SCIENCE.",
-		"got": "It's on a peg. By the dish. So THAT'S what it's been listening to.", "open": "All the TVs are off. They look bigger, when they're not BUSY."},
+		"shut": "\"SHUT. SPARE KEY'S OUT BACK, BY THE DISH. IT GETS A BETTER SIGNAL THERE.\" That's just good science.",
+		"got": "It's on a peg. By the dish. So THAT'S what it's been listening to.", "open": "All the TVs are off. They look bigger, when they're not busy."},
 	"up_d_barber": {"place": "up_town", "in": Rect2(20, 7, 9, 9), "key": "lylekey", "at": ["ky_lyle", "ky_pot", 28.4, 16.7, 0, "A flower pot"], "hours": [19.0, 8.0], "empty": true,
-		"shut": "\"GONE HOME. LYLE.\" There's a flower in a pot, out here. It's PLASTIC. Somebody's been watering it.",
-		"got": "It was under the pot. The flower knew. It never said a WORD.", "open": "Nobody's in. There's just the chairs. They're all facing the MIRROR. They've been talking.",
+		"shut": "\"GONE HOME. LYLE.\" There's a flower in a pot, out here. It's plastic. Somebody's been watering it.",
+		"got": "It was under the pot. The flower knew. It never said a word.", "open": "Nobody's in. There's just the chairs. They're all facing the mirror. They've been talking.",
 		"after": "It's a plastic flower. It's doing REALLY well."},
 	"up_d_wash": {"place": "up_town", "in": Rect2(67, 6, 11, 10), "key": "washkey", "at": ["ky_wash", "ky_sock", 77.2, 16.9, 0, "One sock"], "hours": [22.0, 7.0], "empty": true,
-		"shut": "\"CLOSED. LOST A SOCK? IT'S OUTSIDE.\" There's one, over there. It's got a very pointy TOE.",
-		"got": "There's a key in the toe. That's why it was lost. Somebody lost it on PURPOSE.", "open": "All of the machines are empty. One of them's still WARM.",
+		"shut": "\"CLOSED. LOST A SOCK? IT'S OUTSIDE.\" There's one, over there. It's got a very pointy toe.",
+		"got": "There's a key in the toe. That's why it was lost. Somebody lost it on purpose.", "open": "All of the machines are empty. One of them's still warm.",
 		"after": "One sock. The other one's at large."},
 	"nd_door": {"place": "up_town", "in": Rect2(4, 8, 12, 8), "key": "comickey", "at": ["ky_comic", "ky_box", 14.0, 17.0, 0, "A box marked FREE"], "hours": [22.0, 9.0], "empty": true,
 		"shut": "\"BACK AT NINE. IF YOU'RE BARNABY, IT'S IN THE FREE BOX.\" I'm not Barnaby. But I CAN read.",
-		"got": "It was under issue one of \"KEYS OF THE WORLD\". Nobody's ever wanted issue ONE.", "open": "Every comic there is, and nobody to say \"are you going to BUY that\".",
+		"got": "It was under issue one of \"KEYS OF THE WORLD\". Nobody's ever wanted issue one.", "open": "Every comic there is, and nobody to say \"are you going to BUY that\".",
 		"after": "The rest of it's all issue two. Of DIFFERENT things."},
 	"up_d_bank": {"place": "up_town", "in": Rect2(33, 6, 12, 10), "hours": [18.0, 8.0], "empty": true,
-		"shut": "It's a bank. It opens at eight. There's no key under anything. I looked under EVERYTHING."},
+		"shut": "It's a bank. It opens at eight. There's no key under anything. I looked under everything."},
 }
 const MEDALS := {"ky_all": ["Key Witness", "Every lock. Every key. I put them all back. ...I put ONE back.", "Open every locked door in town that's got a key."]}
-const FACTS := ["Most locks only keep out people who'd have KNOCKED.", "There are only so many shapes a key can be. Somewhere, there's a stranger who could open my HOUSE. I think about him.",
-	"The first locks were made of wood. So were the first burglars' EXCUSES.", ["night", "Everything's locked at night. That's when the good stuff's in there, THINKING."]]
+const FACTS := ["Most locks only keep out people who'd have knocked.", "There are only so many shapes a key can be. Somewhere, there's a stranger who could open my house. I think about him.",
+	"The first locks were made of wood. So were the first burglars' excuses.", ["night", "Everything's locked at night. That's when the good stuff's in there, thinking."]]
 
 static var _next := 0.0
 
@@ -171,7 +171,7 @@ static func verb(id: String) -> String:
 
 static func use(s: Story, id: String) -> bool:
 	if id == "ky_bunk":
-		s.g.bark("There's a MINT on the pillow. He leaves one for the criminals. ...There's never been a criminal. That's the SAME mint.")
+		s.g.bark("There's a MINT on the pillow. He leaves one for the criminals. ...There's never been a criminal. That's the same mint.")
 		return true
 	for k: String in LOCKS:
 		var q: Dictionary = LOCKS[k]
@@ -186,7 +186,7 @@ static func use(s: Story, id: String) -> bool:
 			return true
 		if id != k: continue
 		if k == "celldoor" and opened(k):
-			s.g.bark("It's open. He'll never notice. He's never noticed ANYTHING.")
+			s.g.bark("It's open. He'll never notice. He's never noticed anything.")
 			return true
 		if k != "celldoor" and not s.g.place.doors.any(func(d: Dictionary) -> bool: return d.id == k and d.lock == q.shut): return false
 		if q.get("key", "") not in G.items:

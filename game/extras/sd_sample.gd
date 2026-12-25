@@ -7,12 +7,12 @@ extends RefCounted
 ## Sides.sub("sd_sample"): how far he's got, a key each, see step(). seen {lib, vid, mot}: whose handwriting he's matched. k: talks since.
 
 const SIDE := {"id": "sd_sample", "n": 5.35, "long": true, "title": "The Example", "sticker": "question",
-	"lead": "John Sample's the name on every FORM in town. It shows you where to write yours. He isn't real. And he owes the library for a BOOK.",
+	"lead": "John Sample's the name on every FORM in town. It shows you where to write yours. He isn't real. And he owes the library for a book.",
 	"truth": "There was no such man, and everybody needed him. So we saw him off properly. And then he got off the next bus."}
 const JOHN := "John Sample"
 const NAMES := {JOHN: "d8d0b8"}
 const LOOKS := {JOHN: {"skin": "ecc8ac", "hair": "7a6a58", "beard": "tache", "top": "8a8a70", "coat": "6a5438", "legs": "3a3630", "glasses": "2a2a2a", "hat": "bowler", "hat_c": "2a2622", "tall": 1.0}}
-const FACTS := ["Everybody who's ever filled in a form has copied a man who doesn't EXIST. He's the most influential person in the country.", "\"Any Street\" is the longest street in America. It's got a house on it in every town, and nobody's ever been BURGLED there."]
+const FACTS := ["Everybody who's ever filled in a form has copied a man who doesn't exist. He's the most influential person in the country.", "\"Any Street\" is the longest street in America. It's got a house on it in every town, and nobody's ever been BURGLED there."]
 const ENOUGH := 9 # cases he's closed, before anybody trusts him with this
 
 const NOTICE := [154.2, 89.6] # out in front of City Hall, clear of the columns
@@ -27,9 +27,9 @@ const SIGNED := {
 	"mot": {"who": "Cal", "at": ["@Cal", "et_mt_door"], "where": "the motel, on Last Street, the far east side (after 2 PM)"},
 }
 const GOT := {
-	"lib": "The library: he takes out \"How To Whisper\", every Thursday, since 1987. In Regular Steve's writing.",
+	"lib": "The library: he's had \"How To Whisper\" for eight years. He's in every Thursday. In Regular Steve's writing.",
 	"vid": "The video store: he's on volume four of \"So You Want To Tango\". In the SHERIFF'S writing.",
-	"mot": "The motel: one night a year, with the curtain shut. In MRS. HENDERSHOT'S writing. With the time on it.",
+	"mot": "The motel: one night a year, with the curtain shut. In Mrs. HENDERSHOT'S writing. With the time on it.",
 }
 
 
@@ -65,19 +65,19 @@ static func note() -> Dictionary:
 				var id := SdInch.point(SIGNED[k].at)
 				if p.things.has(id) and (near == "" or SdInch._far(id) < SdInch._far(near)): near = id
 			return {"hint": "He's signed for things all over town. " + ". ".join(l.map(func(k: String) -> String: return SIGNED[k].where.left(1).to_upper() + SIGNED[k].where.substr(1))) + ".", "at": near}
-		"tell": return {"hint": "There's a man whose whole JOB is counting people, and he's always out by ONE. He walks up and down Custard Street, south of Biscuit. (By day.)", "at": SdInch.point(["@" + COUNT, "sd_sa_doors"])}
-		"read": return {"hint": "He's reading it all out loud, at Golden Hours. That's Custard Street, the far EAST end. (By day.) I've got to STOP him.", "at": SdInch.point(["@" + COUNT + IN, "cv_old_door5"])}
-	return {"hint": "John Sample's leaving town. The bus station's right next to Golden Hours. (By day.) Somebody ought to WAVE.", "at": SdInch.point(["@" + COUNT + OFF, "sd_sa_case"])}
+		"tell": return {"hint": "There's a man whose whole JOB is counting people, and he's always out by one. He walks up and down Custard Street, south of Biscuit. (By day.)", "at": SdInch.point(["@" + COUNT, "sd_sa_doors"])}
+		"read": return {"hint": "He's reading it all out loud, at Golden Hours. That's Custard Street, the far EAST end. (By day.) I've got to stop him.", "at": SdInch.point(["@" + COUNT + IN, "cv_old_door5"])}
+	return {"hint": "John Sample's leaving town. The bus station's right next to Golden Hours. (By day.) Somebody ought to wave.", "at": SdInch.point(["@" + COUNT + OFF, "sd_sa_case"])}
 
 
 static func got() -> Array:
-	var l: Array = ["\"FINAL NOTICE. JOHN SAMPLE, 1 ANY STREET.\" He's thirty one years late with a book.", "I've got a letter from him. It's the only fan letter I've ever HAD. \"Dear Norbert. I think you're very brave. P.S. It's cold out.\""]
-	if has("hall"): l.append("Roberta: he's the example. He's been the example since there were forms. And he pays his WATER.")
+	var l: Array = ["\"FINAL NOTICE. JOHN SAMPLE, 1 ANY STREET.\" He's eight years late with a book.", "I've got a letter from him. It's the only fan letter I've ever had. \"Dear Norbert. I think you're very brave. P.S. It's cold out.\""]
+	if has("hall"): l.append("Roberta: he's the example. He's been the example since there were forms. And he pays his water.")
 	for k: String in SIGNED: if seen(k): l.append(GOT[k])
-	if many() == 3: l.append("There's no John Sample. He's who you are when you'd rather it wasn't YOU.")
-	if has("told"): l.append("I told the Census Man. It was a MISTAKE. He's got to read out everything John ever signed, and ask whose it is.")
+	if many() == 3: l.append("There's no John Sample. He's who you are when you'd rather it wasn't you.")
+	if has("told"): l.append("I told the Census Man. It was a mistake. He's got to read out everything John ever signed, and ask whose it is.")
 	if has("read"): l.append("Night watchman. Lives alone. Six foot. Six people in one room were all him. So he's got to leave town.")
-	if over(): l.append("He's just moved here. He's never been here before in his LIFE. He says he didn't write the letter. He's being careful.")
+	if over(): l.append("He's just moved here. He's never been here before in his life. He says he didn't write the letter. He's being careful.")
 	return l
 
 
@@ -158,11 +158,11 @@ static func use(s: Story, id: String) -> bool:
 	match id:
 		"sd_sa_notice":
 			if Sides.at(SIDE.id) == Sides.WAITING: await _begin(g)
-			else: g.bark("\"FINAL NOTICE.\" It's the fourth one. They keep giving him another CHANCE.")
-		"sd_sa_doors": g.bark("Chalk marks, in fives. And then a big one, with a question mark. Somebody's been counting DOORS.")
+			else: g.bark("\"FINAL NOTICE.\" It's the fourth one. They keep giving him another chance.")
+		"sd_sa_doors": g.bark("Chalk marks, in fives. And then a big one, with a question mark. Somebody's been counting doors.")
 		"sd_sa_case":
 			if on("bus") and g.place.folk.has(COUNT + OFF): await _bus(g)
-			else: g.bark("It's empty. He travels LIGHT.")
+			else: g.bark("It's empty. He travels light.")
 	return true
 
 
@@ -173,10 +173,10 @@ static func first(s: Story, id: String) -> bool:
 		var k := int(sub().get("k", 0))
 		sub()["k"] = k + 1
 		await g.talk([
-			[[JOHN, "Everybody's very friendly here. A man I'd never met shook my hand, and said he was sorry I'd LEFT."], ["Norb", "What did you say?"], [JOHN, "I said I was back."]],
-			[[JOHN, "I got a letter this morning. It says I'm thirty one years late with a book."], ["Norb", "Are you going to PAY it?"], [JOHN, "I thought I'd read it first."]],
+			[[JOHN, "Everybody's very friendly here. A man I'd never met shook my hand, and said he was sorry I'd left."], ["Norb", "What did you say?"], [JOHN, "I said I was back."]],
+			[[JOHN, "I got a letter this morning. It says I'm eight years late with a book."], ["Norb", "Are you going to PAY it?"], [JOHN, "I thought I'd read it first."]],
 			[["Norb", "Have you found a place to live?"], [JOHN, "They keep asking for my address. I say, \"I haven't got one yet.\" And they say, \"We've got it here.\""]],
-			[[JOHN, "Your sheriff showed me how to tango."], ["Norb", "Was he any GOOD?"], [JOHN, "He leads."]]][k % 4])
+			[[JOHN, "Your sheriff showed me how to tango."], ["Norb", "Was he any good?"], [JOHN, "He leads."]]][k % 4])
 		return true
 	if on("hall") and id == "@Roberta": await _hall(g)
 	elif on("three") and id.begins_with("@") and SIGNED.keys().any(func(k: String) -> bool: return id == SIGNED[k].at[0] and not seen(k)):
@@ -187,7 +187,7 @@ static func first(s: Story, id: String) -> bool:
 	elif on("tell") and id == "@" + COUNT: await _tell(g)
 	elif on("read") and id.ends_with(IN):
 		if id == "@" + COUNT + IN: await _read(g)
-		else: await g.talk({"Roberta": [["Roberta", "He's got a folder, hon. It's got TABS."]], "Mrs. Hendershot": [["Mrs. Hendershot", "I'm only here for the chairs, dear."]], "Regular Steve": [["Regular Steve", "I HAVE COME TO SIT. IN A NORMAL WAY."]], "Sheriff Buckley": [["Sheriff Buckley", "Routine visit, son."], ["Norb", "You're SWEATING."], ["Sheriff Buckley", "Routinely."]]}[id.trim_prefix("@").trim_suffix(IN)])
+		else: await g.talk({"Roberta": [["Roberta", "He's got a folder, hon. It's got tabs."]], "Mrs. Hendershot": [["Mrs. Hendershot", "I'm only here for the chairs, dear."]], "Regular Steve": [["Regular Steve", "I HAVE COME TO SIT. IN A NORMAL WAY."]], "Sheriff Buckley": [["Sheriff Buckley", "Routine visit, son."], ["Norb", "You're sweating."], ["Sheriff Buckley", "Routinely."]]}[id.trim_prefix("@").trim_suffix(IN)])
 	elif on("bus") and id.ends_with(OFF): await _bus(g)
 	else: return false
 	return true
@@ -197,8 +197,8 @@ static func first(s: Story, id: String) -> bool:
 
 static func _begin(g: Game) -> void:
 	g.lock()
-	await g.talk([["Norb", "\"FINAL NOTICE. JOHN SAMPLE, 1 ANY STREET. YOUR LIBRARY BOOK IS THIRTY ONE YEARS LATE.\""], ["Norb", "I know that name. That's the man on the FORMS. It says \"John Sample\", so that you can see where YOURS goes."], ["Norb", "He's an EXAMPLE. He isn't real."], ["Norb", "..."],
-		["Norb", "So how's he got a BOOK?"], ["Norb", "And who wrote me my fan letter?"]])
+	await g.talk([["Norb", "\"FINAL NOTICE. JOHN SAMPLE, 1 ANY STREET. YOUR LIBRARY BOOK IS EIGHT YEARS LATE.\""], ["Norb", "I know that name. That's the man on the forms. It says \"John Sample\", so that you can see where YOURS goes."], ["Norb", "He's an example. He isn't real."], ["Norb", "..."],
+		["Norb", "So how's he got a book?"], ["Norb", "And who wrote me my fan letter?"]])
 	g.loose()
 	Sides.begin(g, SIDE.id)
 	people(g.place)
@@ -219,17 +219,17 @@ static func _hall(g: Game) -> void:
 static func _card(g: Game, k: String) -> void:
 	g.lock()
 	var ask := {
-		"lib": [["Norb", "I'm looking for John Sample."], ["Ms. Quill", "Shh. He'll be in on Thursday, Mr. Plunkett. He's had \"How To Whisper\" since 1987."], ["Norb", "He comes IN?"], ["Ms. Quill", "Every week. He's the quietest reader I have."], ["Norb", "Let me see his CARD."]],
+		"lib": [["Norb", "I'm looking for John Sample."], ["Ms. Quill", "Shh. He'll be in on Thursday, Mr. Plunkett. He's had \"How To Whisper\" for eight years."], ["Norb", "He comes in?"], ["Ms. Quill", "Every week. He's the quietest reader I have."], ["Norb", "Let me see his card."]],
 		"vid": [["Norb", "Do you know a John Sample?"], ["Rory", "Sure. Best customer I've got. \"So You Want To Tango\". He's on volume four."], ["Norb", "What does he LOOK like?"], ["Rory", "Hat. Sunglasses. If he's late, he writes himself a ticket."], ["Norb", "Has he SIGNED anything?"]],
-		"mot": [["Norb", "Has a John Sample ever stayed here?"], ["Cal", "One night a year, man. Room 2. He shuts the curtain, and he doesn't look out of it once."], ["Norb", "What does he DO in there?"], ["Cal", "That's the thing, man. Nothing. He says it's wonderful."], ["Norb", "I'll need to see the BOOK."]],
+		"mot": [["Norb", "Has a John Sample ever stayed here?"], ["Cal", "One night a year, man. Room 2. He shuts the curtain, and he doesn't look out of it once."], ["Norb", "What does he DO in there?"], ["Cal", "That's the thing, man. Nothing. He says it's wonderful."], ["Norb", "I'll need to see the book."]],
 	}
 	await g.talk(ask[k])
 	if await g.play(Hands.new({"k": k})) <= 0.0:
 		g.loose()
 		return
 	var then := {
-		"lib": [["Norb", "This is STEVE. It's all in capitals. It's leaning on the LINE."], ["Ms. Quill", "Not on Thursdays."], ["Norb", "Steve can't whisper! I've heard him read a MENU!"], ["Ms. Quill", "No, Mr. Plunkett. Steve can't."], ["Ms. Quill", "Mr. Sample can."]],
-		"vid": [["Norb", "It's got a star over it. That's the SHERIFF."], ["Rory", "No way, man. The Sheriff's got a badge."], ["Norb", "He's learning to TANGO?"], ["Rory", "John is. He asked if it comes with a second person."]],
+		"lib": [["Norb", "This is Steve. It's all in capitals. It's leaning on the line."], ["Ms. Quill", "Not on Thursdays."], ["Norb", "Steve can't whisper! I've heard him read a MENU!"], ["Ms. Quill", "No, Mr. Plunkett. Steve can't."], ["Ms. Quill", "Mr. Sample can."]],
+		"vid": [["Norb", "It's got a star over it. That's the Sheriff."], ["Rory", "No way, man. The Sheriff's got a badge."], ["Norb", "He's learning to tango?"], ["Rory", "John is. He asked if it comes with a second person."]],
 		"mot": [["Norb", "\"9:04 PM.\" Who puts the TIME by their name?"], ["Norb", "...Mrs. HENDERSHOT does."], ["Cal", "Never heard of her."], ["Norb", "She's watched our street every night for thirty years!"], ["Cal", "Sounds tiring, man."], ["Cal", "John gets one off."]],
 	}
 	await g.talk(then[k])
@@ -238,18 +238,18 @@ static func _card(g: Game, k: String) -> void:
 	Sides.found(g, SIDE.id, GOT[k])
 	if many() == 3:
 		await g.wait(0.8)
-		await g.talk([["Norb", "There isn't a John Sample. There's THREE of him. At least."], ["Norb", "He's who you are, when you'd rather it wasn't you."], ["Norb", "..."], ["Norb", "I know somebody who's been looking for him. He's always out by ONE."]])
+		await g.talk([["Norb", "There isn't a John Sample. There's THREE of him. At least."], ["Norb", "He's who you are, when you'd rather it wasn't you."], ["Norb", "..."], ["Norb", "I know somebody who's been looking for him. He's always out by one."]])
 	g.loose()
 
 
 static func _tell(g: Game) -> void:
 	g.lock()
-	await g.talk([["Norb", "I've found your ONE."], [COUNT, "Four hundred and... My what?"], ["Norb", "You count the doors going up, and you count them coming back, and you're out by one."], ["Norb", "It's JOHN SAMPLE! 1 Any Street! He's got a library card and a water bill, and there's nobody IN him!"], [COUNT, "..."], [COUNT, "Nine years."], ["Norb", "You're WELCOME."],
-		[COUNT, "Then I'll have to open the file."], ["Norb", "What file?"], [COUNT, "If he's nobody, then everything he's signed for belongs to somebody else. I read it out, in public, one item at a time, and I ask whose it is. County rules."], ["Norb", "...ALL of it?"], [COUNT, "Books. Tapes. Room 2. There's a tab for each."], ["Norb", "In front of EVERYBODY?"], [COUNT, "Golden Hours has the most chairs."], ["Norb", "..."], ["Norb", "(What have I DONE?)"]])
+	await g.talk([["Norb", "I've found your one."], [COUNT, "Four hundred and... My what?"], ["Norb", "You count the doors going up, and you count them coming back, and you're out by one."], ["Norb", "It's JOHN SAMPLE! 1 Any Street! He's got a library card and a water bill, and there's nobody in him!"], [COUNT, "..."], [COUNT, "Nine years."], ["Norb", "You're welcome."],
+		[COUNT, "Then I'll have to open the file."], ["Norb", "What file?"], [COUNT, "If he's nobody, then everything he's signed for belongs to somebody else. I read it out, in public, one item at a time, and I ask whose it is. County rules."], ["Norb", "...ALL of it?"], [COUNT, "Books. Tapes. Room 2. There's a tab for each."], ["Norb", "In front of everybody?"], [COUNT, "Golden Hours has the most chairs."], ["Norb", "..."], ["Norb", "(What have I done?)"]])
 	sub()["told"] = true
 	people(g.place)
 	g.loose()
-	Sides.found(g, SIDE.id, "I told him. And now he's going to read it all out, at Golden Hours, and ask whose it is. The whispering. The TANGO. I've got to stop him.")
+	Sides.found(g, SIDE.id, "I told him. And now he's going to read it all out, at Golden Hours, and ask whose it is. The whispering. The tango. I've got to stop him.")
 
 
 # ================================================================ Golden Hours
@@ -259,19 +259,19 @@ static func _read(g: Game) -> void:
 	g.lock()
 	_out(p, true)
 	g.cam(p.spots.cv_old_in + Vector3(0.4, 0.6, -2.2), 8.0)
-	await g.talk([[COUNT, "Item one. A library book. \"How To Whisper.\" Would whoever had it please stand up?"], ["Regular Steve", "..."], ["Norb", "(I've never heard him not say anything BEFORE.)"], [COUNT, "Item two. \"So You Want To Tango.\" Volumes one to four."], ["Norb", "(The Sheriff's looking at his boots. They're very SHINY. They're DANCING boots.)"],
+	await g.talk([[COUNT, "Item one. A library book. \"How To Whisper.\" Would whoever had it please stand up?"], ["Regular Steve", "..."], ["Norb", "(I've never heard him not say anything before.)"], [COUNT, "Item two. \"So You Want To Tango.\" Volumes one to four."], ["Norb", "(The Sheriff's looking at his boots. They're very shiny. They're DANCING boots.)"],
 		[COUNT, "If nobody owns up, it goes in the Post. With a drawing."], ["Morty", "What page?"], ["Norb", "..."], ["Norb", "He's REAL!"], [COUNT, "Who is?"], ["Norb", "John Sample! I've met him! He's a very private PERSON!"], [COUNT, "Then you can help me fill this in."]])
 	if await g.play(Form.new()) <= 0.0:
 		g.cam_back()
 		g.loose()
 		return
-	await g.talk([[COUNT, "Night watchman. Lives alone. Six foot."], [COUNT, "He sounds nice."], ["Norb", "He IS."], [COUNT, "Then I only need him to sign it. In person."], ["Norb", "..."], ["Regular Steve", "I AM JOHN SAMPLE."], ["Sheriff Buckley", "Sit down, Steve. I'm John Sample."], ["Mrs. Hendershot", "Don't be silly, Dale. I'm John Sample."], ["Roberta", "I'm him on the first of the month."], ["Alma", "I'm John Sample at the hairdresser's, dear."], ["Morty", "I'm John Sample! What do I win?"],
-		[COUNT, "..."], [COUNT, "That's six."], ["Norb", "He's very POPULAR."], [COUNT, "I was out by one. Now I'm out by five."], ["Norb", "He's LEAVING!"], ["Sheriff Buckley", "He is?"], ["Norb", "He's leaving town. Today, on the bus. All of him. And then you're not out by ANYTHING."], [COUNT, "It'd come out even?"], ["Norb", "It'd come out EVEN."], [COUNT, "..."], [COUNT, "I'd have to see him go."]])
+	await g.talk([[COUNT, "Night watchman. Lives alone. Six foot."], [COUNT, "He sounds nice."], ["Norb", "He is."], [COUNT, "Then I only need him to sign it. In person."], ["Norb", "..."], ["Regular Steve", "I AM JOHN SAMPLE."], ["Sheriff Buckley", "Sit down, Steve. I'm John Sample."], ["Mrs. Hendershot", "Don't be silly, Dale. I'm John Sample."], ["Roberta", "I'm him on the first of the month."], ["Alma", "I'm John Sample at the hairdresser's, dear."], ["Morty", "I'm John Sample! What do I win?"],
+		[COUNT, "..."], [COUNT, "That's six."], ["Norb", "He's very popular."], [COUNT, "I was out by one. Now I'm out by five."], ["Norb", "He's LEAVING!"], ["Sheriff Buckley", "He is?"], ["Norb", "He's leaving town. Today, on the bus. All of him. And then you're not out by anything."], [COUNT, "It'd come out even?"], ["Norb", "It'd come out even."], [COUNT, "..."], [COUNT, "I'd have to see him go."]])
 	sub()["read"] = true
 	g.cam_back()
 	people(p)
 	g.loose()
-	Sides.found(g, SIDE.id, "He's leaving town. I only said it to HELP. The bus station's next door. Alma's lending him a suitcase.")
+	Sides.found(g, SIDE.id, "He's leaving town. I only said it to help. The bus station's next door. Alma's lending him a suitcase.")
 
 
 # ================================================================ the Number 9
@@ -285,10 +285,10 @@ static func _bus(g: Game) -> void:
 	g.norb.position = p.nearest_free(b + Vector3(4.5, 0, 1.6))
 	g.norb.turn(deg_to_rad(50))
 	g.cam(b + Vector3(6.0, 0.6, 2.4), 10.0)
-	await g.talk([["Virgil", "Number 9, for anywhere else. One passenger. No luggage?"], ["Norb", "He's got a SUITCASE. There's nothing in it."], ["Mrs. Hendershot", "Well, that's no way to send a man off."]])
+	await g.talk([["Virgil", "Number 9, for anywhere else. One passenger. No luggage?"], ["Norb", "He's got a suitcase. There's nothing in it."], ["Mrs. Hendershot", "Well, that's no way to send a man off."]])
 	await g.wait(0.4)
 	await g.talk([["Roberta", "There's his water money. For wherever it is."], ["Sheriff Buckley", "Volume five. He never did get to it."], ["Norb", "YOU could, Dale. As you."], ["Sheriff Buckley", "I don't know the steps, son."], ["Mrs. Hendershot", "Yes, you do, dear. I can see your kitchen."], ["Sheriff Buckley", "..."],
-		["Mrs. Hendershot", "It was only one night a year. Somebody has to watch the street."], ["Norb", "I could do it, Ida. One night. I've got the EYES for it."], ["Mrs. Hendershot", "..."], ["Mrs. Hendershot", "I'll leave you the thermos."], ["Regular Steve", "thank you, john."], ["Norb", "..."], ["Norb", "Nobody say anything. He did it as HIMSELF."],
+		["Mrs. Hendershot", "It was only one night a year. Somebody has to watch the street."], ["Norb", "I could do it, Ida. One night. I've got the EYES for it."], ["Mrs. Hendershot", "..."], ["Mrs. Hendershot", "I'll leave you the thermos."], ["Regular Steve", "thank you, john."], ["Norb", "..."], ["Norb", "Nobody say anything. He did it as himself."],
 		["Norb", "I've got his letter here. I was going to put it in. \"I think you're very brave. P.S. It's cold out. Wear the blue one.\""], ["Norb", "...I'm KEEPING it."]])
 	var i := await g.ask(["Goodbye, John", "Don't look back", "Send us a postcard"])
 	g.hush()
@@ -301,9 +301,9 @@ static func _bus(g: Game) -> void:
 	for q: String in p.folk: if q.ends_with(OFF): p.folk[q].act = "one"
 	await _drive(g, bus, bus.position + Vector3(46, 0, 0), 4.5)
 	p.remove("sd_sa_bus")
-	await g.talk([["Mrs. Hendershot", "He didn't wave."], ["Norb", "He's SHY."]])
+	await g.talk([["Mrs. Hendershot", "He didn't wave."], ["Norb", "He's shy."]])
 	await g.wait(0.8)
-	await g.talk([[COUNT, "Four hundred and six. ...Four hundred and six."], [COUNT, "It's even. It's the same going up as it is coming back."], ["Norb", "How does it FEEL?"], [COUNT, "Nine years, I've gone to bed thinking there was somebody out there I'd missed."], [COUNT, "..."], [COUNT, "It's very quiet, isn't it?"]])
+	await g.talk([[COUNT, "Four hundred and six. ...Four hundred and six."], [COUNT, "It's even. It's the same going up as it is coming back."], ["Norb", "How does it feel?"], [COUNT, "Nine years, I've gone to bed thinking there was somebody out there I'd missed."], [COUNT, "..."], [COUNT, "It's very quiet, isn't it?"]])
 	await g.wait(1.2)
 	Sound.play("roll", -6.0, 0.6)
 	p.put("bus", BUS.x - 60.0, BUS.z, 90, {}, {"id": "sd_sa_bus", "name": "The Number 9", "reach": 0.1, "free": true})
@@ -316,9 +316,9 @@ static func _bus(g: Game) -> void:
 	for q: String in p.folk: if q.ends_with(OFF): g.face(p.folk[q], him)
 	g.face(g.norb, him)
 	await g.wait(0.6)
-	await g.talk([[JOHN, "Hello. Is this Pudding Falls? I've just moved here."], ["Norb", "What's your NAME?"], [JOHN, "John."], [JOHN, "John Sample."]])
+	await g.talk([[JOHN, "Hello. Is this Pudding Falls? I've just moved here."], ["Norb", "What's your name?"], [JOHN, "John."], [JOHN, "John Sample."]])
 	await g.wait(1.4)
-	await g.talk([[COUNT, "Four hundred and SEVEN."], ["Sheriff Buckley", "Son, you owe the library for a book."], [JOHN, "I only just got here."], ["Norb", "Where do you LIVE?"], [JOHN, "I haven't found anywhere yet. The form said I could put any street."], ["Norb", "..."], ["Norb", "Did you ever write me a LETTER?"], [JOHN, "No?"], ["Norb", "(He's being CAREFUL.)"]])
+	await g.talk([[COUNT, "Four hundred and seven."], ["Sheriff Buckley", "Son, you owe the library for a book."], [JOHN, "I only just got here."], ["Norb", "Where do you live?"], [JOHN, "I haven't found anywhere yet. The form said I could put any street."], ["Norb", "..."], ["Norb", "Did you ever write me a letter?"], [JOHN, "No?"], ["Norb", "(He's being careful.)"]])
 	g.cam_back()
 	g.loose()
 	Sides.finish(g, SIDE.id)
@@ -349,7 +349,7 @@ class Hands extends Mini:
 		"lib": {"head": "HIS LIBRARY CARD", "right": "steve", "notes": [["gus", "Gus", "Need more books on eggs"], ["steve", "Regular Steve", "I liked the quiet part"], ["wanda", "Wanda", "Ask Ms. Quill about pie"]]},
 		"vid": {"head": "HIS VIDEO CARD", "right": "dale", "notes": [["brad", "Brad", "More dog films bro"], ["kiran", "Kiran", "It was all right"], ["dale", "Sheriff Buckley", "Rewound it. Twice"]]},
 		"mot": {"head": "THE MOTEL BOOK", "right": "ida", "notes": [["ida", "Mrs. Hendershot", "Nice towels"], ["barb", "Barb", "Lovely soaps"], ["quill", "Ms. Quill", "Quiet. Thank you"]]}}
-	const WRONG := {"gus": "No. Gus writes like he TALKS. With a period.", "wanda": "No. She'd have put a HEART on it.", "brad": "No. His letters won't sit STILL.", "kiran": "No. There'd be more of a GAP.", "barb": "No. That leans, but there's a heart on it.", "quill": "No. She'd have underlined it."}
+	const WRONG := {"gus": "No. Gus writes like he talks. With a period.", "wanda": "No. She'd have put a HEART on it.", "brad": "No. His letters won't sit still.", "kiran": "No. There'd be more of a gap.", "barb": "No. That leans, but there's a heart on it.", "quill": "No. She'd have underlined it."}
 	var k := "lib"
 	var pick := 1
 	var says := "Look at the letters, and not at the name."
@@ -368,7 +368,7 @@ class Hands extends Mini:
 		var who: String = ROUND[k].notes[pick][0]
 		if who == ROUND[k].right:
 			gone = 0.01
-			says = "It's the same HAND."
+			says = "It's the same hand."
 			Sound.play("clue")
 			return
 		slips += 1
@@ -472,7 +472,7 @@ class Form extends Mini:
 		Sound.play("paper", -8.0)
 		n += 1
 		pick = 0
-		says = "He's writing it DOWN." if n < 4 else "That's a whole PERSON."
+		says = "He's writing it down." if n < 4 else "That's a whole person."
 		if n == 4:
 			gone = 0.01
 			Sound.play("good", -4.0)

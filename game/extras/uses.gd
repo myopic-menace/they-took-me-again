@@ -21,15 +21,15 @@ const KINDS := {
 const FIDDLE := {
 	"dentures": "Clack. Clack clack. ...It agrees with me.",
 	"password": "I've memorized it. I'm not telling you what it is.",
-	"cdrom": "It makes a lovely rainbow. That's nine hundred hours of RAINBOW.",
+	"cdrom": "It makes a lovely rainbow. That's nine hundred hours of rainbow.",
 	"doll": "I made him tip his hat. He's got better posture than me.",
-	"zcoupon": "It doesn't say when it runs out. It doesn't say when it STARTS.",
+	"zcoupon": "It doesn't say when it runs out. It doesn't say when it starts.",
 	"eyedrops": "It's a very long straw. I waved it. I felt like a conductor.",
 	"zbadge": "I said \"well done, Plorb\". Somebody should.",
 	"golfball": "I rolled it. It came back. Good ball.",
 	"arrowhead": "It's pointing at me. Whichever way I hold it.",
-	"taxes": "I slid the little door open. I slid it shut. That's what they're FOR.",
-	"modem": "I made the noise. With my mouth. BEEE. KRRRR. I'm online.",
+	"taxes": "I slid the little door open. I slid it shut. That's what they're for.",
+	"modem": "I made the noise. With my mouth. BEEE. Krrrr. I'm online.",
 	"bottlecap": "I tried again. It's still sorry.",
 	"button": "I held it up to my coat. It outranks me.",
 	"token": "I flipped it. It came down train side up.",
@@ -71,7 +71,7 @@ const STORY := {
 	"form": "It gets handed in. I'll be asked for it.",
 }
 const LINES := 4 # of what it's for: there's room for that many over the button
-const FACTS := ["A coat's got eleven pockets. Ten for evidence, and one for the HOLE.", "The first pocket was just a bag on a string. Then somebody sewed it down, and LOST something in it.", "It isn't junk if it's sorted. It's a COLLECTION.", "Raccoons can feel shapes in the dark. So can I. It's how I find the CHEESE."]
+const FACTS := ["A proper coat's got nineteen pockets. Eighteen for evidence, and one for the hole.", "The first pocket was just a bag on a string. Then somebody sewed it down, and LOST something in it.", "It isn't junk if it's sorted. It's a collection.", "Raccoons can feel shapes in the dark. So can I. It's how I find the cheese."]
 
 
 # ================================================================ what he's found
@@ -167,7 +167,7 @@ static func thing(id: String) -> Dictionary:
 			var there: String = {"key": "Stor-Mor Storage, across from the bowling.", "hook": "the drainpipe on the side of the Gulp 'n' Go.", "whistle": "the hole in the hedge, in the park behind the diner.", "goggles": "Route 9, around the back of the falls.", "badge": "the beige door, at the far end of the mall.", "balloon": "the winch by the mast, up on WPUD Hill."}[k]
 			return {"name": q.name, "words": q.norb, "say": ("It's for " if Workshop.at("part_" + k) == 0 else "It's done its job. It still works, at ") + there, "to": [q.at, q.gate, "there"]}
 		"mail":
-			return {"name": "Somebody's letter", "words": "It's addressed to %s. It isn't MINE. I haven't held it up to the light. Much." % TownDays.letter().to, "say": "Take it to %s. Street signs are on the corners, and the numbers go up toward the east." % TownDays.letter().to, "to": []}
+			return {"name": "Somebody's letter", "words": "It's addressed to %s. It isn't mine. I haven't held it up to the light. Much." % TownDays.letter().to, "say": "Take it to %s. Street signs are on the corners, and the numbers go up toward the east." % TownDays.letter().to, "to": []}
 		"hum":
 			return {"name": "The radio, and the hanger", "words": "It's humming. It isn't MY hum.", "say": ("The strings cross. It's on the map." if Hum.num("met") else "Hold it to a telephone pole, and turn it till it's loudest. Two poles, a good way apart, and the strings cross."), "to": []}
 		"jar":

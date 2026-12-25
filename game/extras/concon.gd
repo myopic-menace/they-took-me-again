@@ -30,15 +30,15 @@ const LOOKS := {
 	"An Elf": {"skin": "f0d0b8", "hair": "e8d890", "hair_style": "long", "dress": "3a7a4a", "tall": 1.22},
 }
 const PLACES := {"concon": {"door": "curb", "zoom": 11.5, "clock": "CON TIME", "notes": [[33, 32, "Badges"], [33, 19, "The Floor"], [14, 19, "Ballroom B (no ball)"], [52, 19, "Hall of Quasar"], [51, 32, "Main Stage"], [19, 32, "Free chips"], [10, 32, "Room 214 (four of us)"], [33, 39, "THE LINE"]]}}
-const HATS := [["cc_norm", "The Norm", "It's got a badge on the band. It says \"NORM\". I was the best Norm they've ever HAD.", "won"]]
+const HATS := [["cc_norm", "The Norm", "It's got a badge on the band. It says \"NORM\". I was the best Norm they've ever had.", "won"]]
 const CASES := [
 	{"id": "concon", "from": 2, "sticker": "visitor", "post": ["CONCON FILLS EXPO HALL", "Fire marshal attends, wins door prize", "The county's annual convention of conventions drew two thousand people and one working elevator. A local man was seen in the line, then in another line. \"His name was Norm,\" said everybody. \"He was wonderful.\" We have been unable to find a Norm."], "title": "The Line For The Line", "lead": "Two thousand people. Three days. One hall, and it used to be a CARPET warehouse. What are they all doing in there?",
 		"stops": [
-			{"at": "@Kiran", "place": "pudding", "hint": "Kiran's packing a van, at Circuit Barn. He's packing it like a man who isn't telling me something.", "talk": [["Kiran", "I'm shut this weekend. It's ConCon."], ["Norb", "A convention for CON MEN?"], ["Kiran", "It's a convention for conventions. There's a costume contest. There's a man who sells one dice."], ["Norb", "Two thousand people, in one building, all wearing DISGUISES. And nobody's asked WHY?"], ["Kiran", "I've got a spare pass, if you'll carry a box."], ["Norb", "...Is there a line?"], ["Kiran", "Norb. There's a line for the LINE."], ["Norb", "I'll get my folding stool."]], "story": "cc_line"}],
-		"at": "cork", "place": "basement", "hint": "It all goes on The Board. The badge goes in the middle.", "talk": [["Norb", "Two thousand people. Three days. No windows, and the coffee's a kind of PAINT."], ["Norb", "I've got my notes. I've got a tote bag with a tote bag in it. So what's it really FOR?"]],
+			{"at": "@Kiran", "place": "pudding", "hint": "Kiran's packing a van, at Circuit Barn. He's packing it like a man who isn't telling me something.", "talk": [["Kiran", "I'm shut this weekend. It's ConCon."], ["Norb", "A convention for CON MEN?"], ["Kiran", "It's a convention for conventions. There's a costume contest. There's a man who sells one dice."], ["Norb", "Two thousand people, in one building, all wearing disguises. And nobody's asked WHY?"], ["Kiran", "I've got a spare pass, if you'll carry a box."], ["Norb", "...Is there a line?"], ["Kiran", "Norb. There's a line for the line."], ["Norb", "I'll get my folding stool."]], "story": "cc_line"}],
+		"at": "cork", "place": "basement", "hint": "It all goes on The Board. The badge goes in the middle.", "talk": [["Norb", "Two thousand people. Three days. No windows, and the coffee's a kind of paint."], ["Norb", "I've got my notes. I've got a tote bag with a tote bag in it. So what's it really for?"]],
 		"q": ["Recruiting an ARMY, one badge at a time", "The free pens", "Being a bit odd, NEXT to somebody"], "right": 2,
 		"wrong": ["I saw them try to line up for a photograph. It took an hour. It's not an army.", "I've tried them. They're out of ink. They were ALWAYS out of ink.", ""],
-		"after": [["Norb", "I kept looking for the secret room. With the secret people. In the secret HATS."], ["Norb", "I FOUND it. It was six chairs and a blanket."], ["Norb", "And nobody in there asked me what I was supposed to be."], ["Norb", "..."], ["Norb", "They all said \"See you next year, Norm.\" I nearly told them. But he's got so many FRIENDS."]],
+		"after": [["Norb", "I kept looking for the secret room. With the secret people. In the secret hats."], ["Norb", "I FOUND it. It was six chairs and a blanket."], ["Norb", "And nobody in there asked me what I was supposed to be."], ["Norb", "..."], ["Norb", "They all said \"See you next year, Norm.\" I nearly told them. But he's got so many friends."]],
 		"truth": "Two thousand people, and every one of them thought they were the only one. It takes about four hours, in a line, to find out.", "end": "Deb's got a clipboard of who's got the hall. After us there's a carpet sale. And then: \"TUESDAY. ONE BANNER, THIRTY FEET. COLLECT FROM LOADING BAY. N.P.\""},
 ]
 ## Who he plays on the weekend pass, one after the other: [who, their score out of three events, what they say first, and after]
@@ -46,52 +46,52 @@ const LADDER := [
 	["Kyle", 1.35, "I'm going to go easy on you. I'm going to go easy on everyone. I've got a bad ankle.", "It's the ankle."],
 	["Other Kyle", 1.65, "People say I'm the good one.", "Tell Kyle I beat you. Please. He'll be unbearable."],
 	["Kyle With A Cane", 1.95, "Observe the cane.", "You didn't observe the cane."],
-	["Trent", 2.3, "I've cleared my afternoon.", "Best of five. Best of NINE. What are you doing next weekend?"],
+	["Trent", 2.3, "I've cleared my afternoon.", "Best of five. Best of nine. What are you doing next weekend?"],
 	["Linda", 2.6, "I've been at this since before you had a hat, sweetheart.", "Well, now. I haven't lost since the carpet was new."]]
 ## What he says about a blue ribbon: the first, the second, and so on.
-const BLUES := ["It's BLUE. I've never had a blue one. I'm going to need a bigger COAT.", "Two blues. That's a PATTERN. I know about patterns.", "Three. I've had to move the green ones around the back.", "Four. I rustle now, when I turn around.", "Five. Somebody asked if I was a PRIZE COW. I said \"best in show\".", "Six. The coat's leaning.", "All seven. I can't sit down. I can't bend. I'll have to be CARRIED home. It's the best day of my life."]
+const BLUES := ["It's blue. I've never had a blue one. I'm going to need a bigger coat.", "Two blues. That's a pattern. I know about patterns.", "Three. I've had to move the green ones around the back.", "Four. I rustle now, when I turn around.", "Five. Somebody asked if I was a PRIZE COW. I said \"best in show\".", "Six. The coat's leaning.", "All seven. I can't sit down. I can't bend. I'll have to be CARRIED home. It's the best day of my life."]
 const MEDALS := {"cc_book": ["Twenty Two Famous People", "One of them's a dinosaur.", "Get everybody at ConCon to sign the autograph book."], "cc_reign": ["Best Of Nine", "Trent's asked for best of eleven.", "Defend the ConCon weekend pass three times running."]}
 ## Once he's the champion they come back for him, all of them, and they've been practicing.
 const BACK := {
 	"Kyle": ["I've had the ankle LOOKED at.", "It's the other ankle."],
 	"Other Kyle": ["I've been training. With Kyle. Don't tell people it helped.", "He's going to be so nice about this. I can't bear it."],
 	"Kyle With A Cane": ["I've brought the long cane.", "It was too long."],
-	"Trent": ["Best of nine. You said. You didn't say NO.", "Best of ELEVEN."],
+	"Trent": ["Best of nine. You said. You didn't say no.", "Best of eleven."],
 	"Linda": ["I've left the curlers in. That's how serious it is, sweetheart.", "Same time next week? I'll bring the soup."]}
 ## The things in the Hall of Quasar: [the name, what he reads out, which questions it settles]
 const EXHIBITS := [
-	["The bridge of the Adequate", "\"THE BRIDGE OF THE STARSHIP ADEQUATE.\" There's the crate. \"THE CRATE CONTAINED THE OTHER CRATE.\" ...I've wondered since I was SEVEN.", ["ship", "crate"]],
+	["The bridge of the Adequate", "\"THE BRIDGE OF THE STARSHIP ADEQUATE.\" There's the crate. \"THE CRATE CONTAINED THE OTHER CRATE.\" ...I've wondered since I was seven.", ["ship", "crate"]],
 	["The last script", "\"EPISODE ELEVEN, THE FINAL EPISODE.\" And at the end, like always: \"Not on MY shift.\" There's gravy on it. It's REAL gravy.", ["count", "words"]],
 	["The robot's head", "\"LIEUTENANT COLANDER, LOYAL ROBOT. THE ACTOR ALSO PLAYED THE THEME TUNE, ON THE KAZOO.\" You can see the dent. From EPISODE FOUR.", ["robot", "tune"]],
-	["The Emperor's throne", "\"EMPEROR DOUG RULED THE EVIL GALAXY ON WEEKDAYS.\" And there's a photo of the Planet of Glass. It's the back of a CARPET WAREHOUSE. ...It's the back of THIS carpet warehouse.", ["villain", "set"]],
-	["The glove and the cape", "\"LEFT GLOVE. THE CAPTAIN LOST THE HAND IN A DOOR.\" \"CAPE. PINK FROM EPISODE TWO ON. SOMEBODY WASHED IT.\" They made it part of the STORY. That's art.", ["hand", "cape"]],
-	["The Beast of Rigel", "\"THE BEAST OF RIGEL, PLAYED BY THE DIRECTOR'S DOG.\" He's holding a jar of gravy. \"GRAVY WAS IN EVERY SCENE, FOR LEGAL REASONS.\" That dog had such RANGE.", ["dog", "gravy"]],
+	["The Emperor's throne", "\"EMPEROR DOUG RULED THE EVIL GALAXY ON WEEKDAYS.\" And there's a photo of the Planet of Glass. It's the back of a CARPET WAREHOUSE. ...It's the back of this carpet warehouse.", ["villain", "set"]],
+	["The glove and the cape", "\"LEFT GLOVE. THE CAPTAIN LOST THE HAND IN A DOOR.\" \"CAPE. PINK FROM EPISODE TWO ON. SOMEBODY WASHED IT.\" They made it part of the story. That's art.", ["hand", "cape"]],
+	["The Beast of Rigel", "\"THE BEAST OF RIGEL, PLAYED BY THE DIRECTOR'S DOG.\" He's holding a jar of gravy. \"GRAVY WAS IN EVERY SCENE, FOR LEGAL REASONS.\" That dog had such range.", ["dog", "gravy"]],
 ]
-const SCRAPS := [["cc_got_cone", "Find a costume: something orange", "There's nobody on the floor. There's just me, and everything they've left BEHIND.", "cc_cones"], ["cc_got_foil", "Find a costume: something shiny", "The nacho counter. Nobody counts the FOIL.", "cc_nachos"], ["cc_got_box", "Find a costume: something brown", "There's a heap of boxes behind the comics. Boxes are just armor that hasn't been ASKED.", "cc_heap"], ["cc_got_hoover", "Find a costume: something that hums", "They've left the vacuum out, by the door to the ballroom. It's looking at me.", "cc_hoover"]]
+const SCRAPS := [["cc_got_cone", "Find a costume: something orange", "There's nobody on the floor. There's just me, and everything they've left behind.", "cc_cones"], ["cc_got_foil", "Find a costume: something shiny", "The nacho counter. Nobody counts the foil.", "cc_nachos"], ["cc_got_box", "Find a costume: something brown", "There's a heap of boxes behind the comics. Boxes are just armor that hasn't been asked.", "cc_heap"], ["cc_got_hoover", "Find a costume: something that hums", "They've left the vacuum out, by the door to the ballroom. It's looking at me.", "cc_hoover"]]
 ## What people say when there's nothing else going on. They take turns.
 const TALK := {
-	"Linda": [[["Linda", "Wednesday. I got here Wednesday. The doors weren't built."], ["Norb", "The doors weren't LOCKED?"], ["Linda", "Built, sweetheart."]], [["Linda", "I don't go in. I've been in. It's all booths."], ["Norb", "Then what are you in line FOR?"], ["Linda", "The company."]], [["Linda", "You want thick socks, a hat, and somebody to hold your spot."], ["Norb", "I've got the hat."], ["Linda", "Then I'll be the somebody."]]],
+	"Linda": [[["Linda", "Wednesday. I got here Wednesday. The doors weren't built."], ["Norb", "The doors weren't locked?"], ["Linda", "Built, sweetheart."]], [["Linda", "I don't go in. I've been in. It's all booths."], ["Norb", "Then what are you in line for?"], ["Linda", "The company."]], [["Linda", "You want thick socks, a hat, and somebody to hold your spot."], ["Norb", "I've got the hat."], ["Linda", "Then I'll be the somebody."]]],
 	"Walt": [[["Walt", "I've been to thirty one of these. I met my wife in a line."], ["Norb", "Is she here?"], ["Walt", "She got in."]], [["Walt", "That's not a fedora, is it. That's a trilby."], ["Norb", "..."], ["Norb", "Can I SIT with you?"]]],
-	"Deb": [[["Deb", "Badge?"], ["Norb", "It says NORM. My name isn't Norm."], ["Deb", "I can reprint it. There's a line."], ["Norb", "...Norm's fine."]], [["Deb", "The lost and found's a sword, a sword, a wing, and a grandfather."], ["Norb", "Whose is the wing?"]], [["Deb", "I sell insurance, the rest of the year. Nobody there has ever once hugged me in a cardboard hat."]]],
+	"Deb": [[["Deb", "Badge?"], ["Norb", "It says Norm. My name isn't Norm."], ["Deb", "I can reprint it. There's a line."], ["Norb", "...Norm's fine."]], [["Deb", "The lost and found's a sword, a sword, a wing, and a grandfather."], ["Norb", "Whose is the wing?"]], [["Deb", "I sell insurance, the rest of the year. Nobody there has ever once hugged me in a cardboard hat."]]],
 	"Nacho Man": [[["Nacho Man", "Cheese?"], ["Norb", "What KIND of cheese?"], ["Nacho Man", "Pump."]], [["Nacho Man", "Don't carry them across the hall, man. I've seen things. I've seen men come back with an empty tray."]]],
 	"Swag Lady": [[["Swag Lady", "Take one. Take two. I'm not allowed to bring any home. My husband's put his foot down, and it was on a stress cube."]], [["Swag Lady", "The tote's free. The tote inside the tote is a surprise."]]],
 	"Doug": [[["Doug", "KNEEL before Emperor Doug!"], ["Norb", "That's a very good Emperor Doug."], ["Doug", "Thanks. My name's Doug. It saved on the badge."]], [["Doug", "I rule the Evil Galaxy on weekdays. Weekends I've got the kids. That's them, in the asteroid."]]],
 	"Wing Lady": [[["Wing Lady", "Did I just hit you?"], ["Norb", "Twice."], ["Wing Lady", "I'm so sorry. I'll turn around."], [null, "bonk"], ["Wing Lady", "Was that you too?"]], [["Wing Lady", "Four hundred hours. Every feather's a bank statement."]]],
-	"A Knight": [[["A Knight", "Good morrow."], ["Norb", "Is that REAL metal?"], ["A Knight", "It's real metal, it's real hot, and I've really needed the bathroom since ten."]], [["A Knight", "I can't sit down. I mean I CAN. But then that's where I live."]]],
+	"A Knight": [[["A Knight", "Good morrow."], ["Norb", "Is that REAL metal?"], ["A Knight", "It's real metal, it's real hot, and I've really needed the bathroom since ten."]], [["A Knight", "I can't sit down. I mean I can. But then that's where I live."]]],
 	"The Dinosaur": [[["The Dinosaur", "..."], ["Norb", "He's got a zipper. I'm not going to say anything. He KNOWS he's got a zipper."]], [["The Dinosaur", "Roar. Sorry. Is there a step? I can't see down."]]],
-	"Photographer": [[["Photographer", "Can I get one of you? Great. Now one with the costume ON."], ["Norb", "..."], ["Norb", "This is my COAT."]], [["Photographer", "Look like you're not cold."]]],
+	"Photographer": [[["Photographer", "Can I get one of you? Great. Now one with the costume on."], ["Norb", "..."], ["Norb", "This is my coat."]], [["Photographer", "Look like you're not cold."]]],
 	"An Elf": [[["An Elf", "Elen something something. I've only got the ears. I haven't read the book."]], [["An Elf", "I'm not supposed to be an elf. I'm supposed to be a TALL nurse. Everyone's been so nice about it."]]],
-	"Hal Brandt": [[["Hal Brandt", "Eleven episodes, son. Forty years ago. And there's a man out there with my face on his calf."], ["Norb", "Which man?"], ["Hal Brandt", "...It's always the ones who ask."]], [["Hal Brandt", "I went into a door, that week. That's all it was. They had to write it in."], ["Norb", "And the smaller hand?"], ["Hal Brandt", "What smaller hand?"], ["Norb", "...I'll leave you a COPY."]]],
-	"Lieutenant Colander": [[["Lieutenant Colander", "Beep."], ["Norb", "He SAID it. He said it to ME."]], [["Lieutenant Colander", "I had a line in episode six. They cut it. Do you want to hear it?"], ["Norb", "I've waited my whole LIFE."], ["Lieutenant Colander", "\"Boop.\""]]],
+	"Hal Brandt": [[["Hal Brandt", "Eleven episodes, son. Forty years ago. And there's a man out there with my face on his calf."], ["Norb", "Which man?"], ["Hal Brandt", "...It's always the ones who ask."]], [["Hal Brandt", "I went into a door, that week. That's all it was. They had to write it in."], ["Norb", "And the smaller hand?"], ["Hal Brandt", "What smaller hand?"], ["Norb", "...I'll leave you a copy."]]],
+	"Lieutenant Colander": [[["Lieutenant Colander", "Beep."], ["Norb", "He SAID it. He said it to me."]], [["Lieutenant Colander", "I had a line in episode six. They cut it. Do you want to hear it?"], ["Norb", "I've waited my whole life."], ["Lieutenant Colander", "\"Boop.\""]]],
 	"Reginald": [[["Reginald", "I was invited to judge the hats. I've been here an hour. I may need a second monocle."], ["Norb", "What about mine?"], ["Reginald", "Yours is a trilby, Norbert. It's the only thing in this building I'm sure of."]]],
 	"Kiran": [[["Kiran", "I've sold one cable. To the man at the next booth. I bought it back at lunch."]], [["Kiran", "Four of us in one room, and Steve doesn't lie down. He just stops."]]],
 	"Regular Steve": [[["Regular Steve", "HELLO NORM. I AM HERE AS A HUMAN."], ["Norb", "That's... yeah. That's really good, Steve."], ["Regular Steve", "A CHILD ASKED WHERE I BOUGHT IT."]], [["Regular Steve", "EVERYBODY HERE IS WEARING A FACE. I HAVE NEVER FELT SO RELAXED."]]],
 	"Ms. Quill": [[["Ms. Quill", "I run the panels. It's like the library, but they've all got opinions, and one of them's got a sword."], ["Norb", "How do you keep them quiet?"], ["Ms. Quill", "I take my glasses off."]]],
-	"Some Kid": [[["Some Kid", "I'm a judge. They gave me a sticker."], ["Norb", "What are you looking FOR?"], ["Some Kid", "Lasers."]]],
+	"Some Kid": [[["Some Kid", "I'm a judge. They gave me a sticker."], ["Norb", "What are you looking for?"], ["Some Kid", "Lasers."]]],
 	"Kyle": [[["Kyle", "M'lord."], ["Norb", "M'lord."], ["Kyle", "...This is going really well."]], [["Kyle", "I'm the first Kyle. People don't know that."]]],
 	"Other Kyle": [[["Other Kyle", "I joined in March. There was already a Kyle."]], [["Other Kyle", "Do you want to know my last name?"], ["Norb", "What is it?"], ["Other Kyle", "It's Kyle."]]],
 	"Kyle With A Cane": [[["Kyle With A Cane", "I don't need it. It's for pointing."]], [["Kyle With A Cane", "There's a sword in it."], ["Norb", "Is there?"], ["Kyle With A Cane", "There's a smaller cane."]]],
-	"Trent": [[["Trent", "Norm."], ["Norb", "Trent."], ["Trent", "Fedora."], ["Norb", "TRILBY."], ["Trent", "...I look forward to this all YEAR."]], [["Trent", "I've been reading up. There's a school of thought that says the brim's only a suggestion."], ["Norb", "Who SAID that?"], ["Trent", "Me. At a school."]]],
+	"Trent": [[["Trent", "Norm."], ["Norb", "Trent."], ["Trent", "Fedora."], ["Norb", "TRILBY."], ["Trent", "...I look forward to this all year."]], [["Trent", "I've been reading up. There's a school of thought that says the brim's only a suggestion."], ["Norb", "Who SAID that?"], ["Trent", "Me. At a school."]]],
 }
 
 var s: Story
@@ -153,7 +153,7 @@ func event(id: String, o := {}) -> float:
 	var b: Dictionary = box().get_or_add("best", {})
 	var was := ribbon(best(id))
 	if k > best(id): b[id] = snappedf(k, 0.001)
-	if ribbon(k) > was: g.ui.toast("Ribbon: " + ["", "YOU CAME", "NOT BAD", "BEST IN SHOW"][ribbon(k)], [ "", Fresh.of(["It's green. Everybody gets a green one. Mine's GREENER.", "Green again. They're going to think it's my COLOR."]), Fresh.of(["It's red. It's a real ribbon. It's got a SAFETY PIN.", "Red. That's the color of WARNINGS. They're warning the others.", "It's red, and it's only a bit chewed."]), BLUES[(ConGames.LIST.filter(func(q: Array) -> bool: return ribbon(best(q[0])) == 3).size() + 6) % 7] if ribbon(k) == 3 else ""][ribbon(k)], UI.AMBER)
+	if ribbon(k) > was: g.ui.toast("Ribbon: " + ["", "YOU CAME", "NOT BAD", "BEST IN SHOW"][ribbon(k)], [ "", Fresh.of(["It's green. Everybody gets a green one. Mine's GREENER.", "Green again. They're going to think it's my color."]), Fresh.of(["It's red. It's a real ribbon. It's got a SAFETY PIN.", "Red. That's the color of WARNINGS. They're warning the others.", "It's red, and it's only a bit chewed."]), BLUES[(ConGames.LIST.filter(func(q: Array) -> bool: return ribbon(best(q[0])) == 3).size() + 6) % 7] if ribbon(k) == 3 else ""][ribbon(k)], UI.AMBER)
 	return k
 
 
@@ -208,7 +208,7 @@ static func place(key: String, p: Place) -> void:
 	# ---- outside, where most of it happens
 	p.put("cc_banner", 33.0, 36.1, 0, {}, {"free": true}).set_meta("wall", true)
 	for i in 9: p.put("cc_rope", 4.5 + i * 3.0, 38.0, 0, {}, {"free": true})
-	p.put("cc_tent", 29.0, 40.6, 0, {}, u("cc_tent", "A tent", "\"PLEASE KNOCK.\" There's a doormat. There's a MAILBOX. She's getting mail here."))
+	p.put("cc_tent", 29.0, 40.6, 0, {}, u("cc_tent", "A tent", "\"PLEASE KNOCK.\" There's a doormat. There's a mailbox. She's getting mail here."))
 	p.put("cc_linesign", 5.2, 41.2, 30, {"t": "LINE FOR\nTHE LINE"}, u("cc_linesign", "A sign", "\"LINE FOR THE LINE.\" And underneath, smaller: \"FOR THE LINE FOR THE LINE, ASK WALT.\""))
 	p.put("busstop", 45.0, 41.4, 0, {}, u("cc_bus", "The shuttle", "", {"reach": 2.2}))
 	for q: Array in [[2.0, 47.0], [18.0, 48.4], [40.0, 48.4], [63.0, 40.0], [2.6, 24.0], [63.2, 22.0]]: p.put("tree", q[0], q[1], q[0] * 31.0) if q[1] < 30 else p.put("lamppost", q[0], q[1] - 4.0, 0)
@@ -223,12 +223,12 @@ static func place(key: String, p: Place) -> void:
 	# ---- the floor
 	p.put("cc_swag", 26.0, 13.2, 0, {}, u("cc_tote", "The free table", "", {"reach": 2.0}))
 	p.put("cc_nacho", 41.0, 13.2, 0, {}, u("cc_nachos", "Nachos", "", {"reach": 2.0}))
-	var stalls := [[31.0, 13.4, 0, "dice", "One dice", "He's only got one. It's twelve dollars. It's got SIX on it."], [35.6, 13.4, 0, "swords", "Foam swords", "\"PLEASE DON'T.\" It doesn't say don't WHAT."], [27.4, 18.4, 0, "comics", "Comics", "\"ISSUE ONE.\" \"ISSUE ONE, AGAIN.\" \"ISSUE ONE (GRITTY).\""], [27.4, 22.6, 0, "hats", "Reginald's hats", "He's brought eleven hats and a chair for them."], [38.6, 18.4, 0, "figures", "Figures", "\"MINT.\" \"NEARLY MINT.\" \"HE'S BEEN LOVED.\" I'd like the last one."], [38.6, 22.6, 0, "cables", "Kiran's booth", "\"CABLES.\" He's alphabetized them. They're all under C."]]
+	var stalls := [[31.0, 13.4, 0, "dice", "One dice", "He's only got one. It's twelve dollars. It's got SIX on it."], [35.6, 13.4, 0, "swords", "Foam swords", "\"PLEASE DON'T.\" It doesn't say don't what."], [27.4, 18.4, 0, "comics", "Comics", "\"ISSUE ONE.\" \"ISSUE ONE, AGAIN.\" \"ISSUE ONE (GRITTY).\""], [27.4, 22.6, 0, "hats", "Reginald's hats", "He's brought eleven hats and a chair for them."], [38.6, 18.4, 0, "figures", "Figures", "\"MINT.\" \"NEARLY MINT.\" \"HE'S BEEN LOVED.\" I'd like the last one."], [38.6, 22.6, 0, "cables", "Kiran's booth", "\"CABLES.\" He's alphabetized them. They're all under C."]]
 	for q: Array in stalls: p.put("cc_stall", q[0], q[1], q[2], {"sort": q[3], "t": q[4].to_upper()}, u("cc_st_" + q[3], q[4], q[5]))
-	p.put("cc_rocket", 33.0, 19.6, 0, {}, u("cc_rocket", "The Starship Adequate", "It's to scale. It's to the scale of the MODEL."))
+	p.put("cc_rocket", 33.0, 19.6, 0, {}, u("cc_rocket", "The Starship Adequate", "It's to scale. It's to the scale of the model."))
 	p.put("cc_heap", 23.4, 25.4, 0, {}, u("cc_heap", "A heap of boxes", "They came with things in. The things are gone. The boxes are the good part."))
-	p.put("cc_cones", 42.6, 25.6, 0, {}, u("cc_cones", "Traffic cones", "\"WET FLOOR.\" It isn't. I've checked, with my SOCK."))
-	p.put("cc_hoover", 23.0, 16.6, 90, {}, u("cc_hoover", "A vacuum", "It's industrial. It's eaten somebody's TAIL."))
+	p.put("cc_cones", 42.6, 25.6, 0, {}, u("cc_cones", "Traffic cones", "\"WET FLOOR.\" It isn't. I've checked, with my sock."))
+	p.put("cc_hoover", 23.0, 16.6, 90, {}, u("cc_hoover", "A vacuum", "It's industrial. It's eaten somebody's tail."))
 	for q: Array in [["CONCON", 33.0, 11.12, 5.0]]: p.put("clothbanner", q[1], q[2], 0, {"t": q[0], "w": q[3], "c": "5a3a9a", "px": 0.5}, {"free": true})
 	# ---- the ballroom
 	p.put("cc_panel", 14.0, 13.6, 0, {}, u("cc_panelt", "The panel table", "Three microphones, three waters, and a sign that says \"PLEASE DON'T ASK HAL ABOUT THE HAND\"."))
@@ -246,12 +246,12 @@ static func place(key: String, p: Place) -> void:
 	p.put("seats", 46.4, 31.4, 90, {"rows": 2, "n": 3}, {"free": true})
 	p.put("seats", 55.6, 34.0, 270, {"rows": 2, "n": 3}, {"free": true})
 	# ---- the chips
-	p.put("cc_chips", 19.4, 28.0, 0, {}, u("cc_chips", "Free chips", "It's a kiddie pool of CHIPS. There's a shovel."))
+	p.put("cc_chips", 19.4, 28.0, 0, {}, u("cc_chips", "Free chips", "It's a kiddie pool of chips. There's a shovel."))
 	p.put("couch", 16.4, 33.2, 90, {"c": "8a6a9a"})
 	p.put("vending", 22.8, 28.0, 0, {}, u("cc_vend", "A machine", "It only takes exact change. Nobody in this building has EVER had exact change."))
 	# ---- the room
 	p.put("bed", 7.4, 29.0, 0, {"c": "5a7a5a"}, u("cc_bed1", "Kiran's bed", "He's put a cable down the middle. That's my half, over there. There isn't one."))
-	p.put("bed", 9.8, 29.0, 0, {"c": "8a5a5a"}, u("cc_bed2", "My bed", "It's a foldaway. It's folded away TWICE."))
+	p.put("bed", 9.8, 29.0, 0, {"c": "8a5a5a"}, u("cc_bed2", "My bed", "It's a foldaway. It's folded away twice."))
 	p.put("cc_sew", 13.4, 28.4, 0, {}, u("cc_sew", "Tape, scissors, glue", "", {"reach": 1.8}))
 	p.put("boxes", 7.2, 34.6, 0)
 	for q: Array in [[33, 15, "fff0d8", 0.9], [27, 21, "ffe8d8", 0.85], [39, 21, "ffe8d8", 0.85], [33, 25, "fff0d8", 0.6], [14, 14, "ffe0b0", 0.9], [14, 22, "ffd8b0", 0.7], [52, 15, "a8c0ff", 0.9], [52, 23, "c0b0ff", 0.9], [33, 31, "fff0d8", 0.9], [51, 31, "ffb0e8", 1.0], [19, 31, "f0ffe0", 0.8], [10, 31, "ffd8a0", 0.8]]: p.put("tube", q[0], q[1], 0, {"lc": q[2], "e": q[3], "r": 11.0}, {"free": true})
@@ -478,10 +478,10 @@ static func use(st: Story, id: String) -> bool:
 		"cc_flyer": await st._travel("concon", "curb")
 		"cc_bus":
 			if free: await st._travel("pudding", "busstop")
-			else: c.g.bark("It's the shuttle. It goes HOME. I've only just got here.")
+			else: c.g.bark("It's the shuttle. It goes home. I've only just got here.")
 		"cc_board", "cc_tote", "cc_nachos", "cc_mic", "cc_quiz", "cc_runway", "cc_sew":
 			if free: await c.hub(id)
-			else: c.g.bark({"cc_board": "\"TOTES. NACHOS. QUESTIONS. QUIZ. COSTUMES.\" It's my whole LIFE, in a list.", "cc_tote": "I've got a tote. It's got a tote in it.", "cc_nachos": "Not now. I'd only DROP them.", "cc_mic": "It's not on. I said \"hello\" into it. It didn't say anything BACK.", "cc_quiz": "The buzzers are locked. I pressed them anyway. I made the NOISE.", "cc_runway": "It's a small road, for clothes.", "cc_sew": "Tape. Scissors. Glue. That's three of the four things you NEED."}[id])
+			else: c.g.bark({"cc_board": "\"TOTES. NACHOS. QUESTIONS. QUIZ. COSTUMES.\" It's my whole LIFE, in a list.", "cc_tote": "I've got a tote. It's got a tote in it.", "cc_nachos": "Not now. I'd only DROP them.", "cc_mic": "It's not on. I said \"hello\" into it. It didn't say anything back.", "cc_quiz": "The buzzers are locked. I pressed them anyway. I made the noise.", "cc_runway": "It's a small road, for clothes.", "cc_sew": "Tape. Scissors. Glue. That's three of the four things you need."}[id])
 		_: return false
 	return true
 
@@ -514,7 +514,7 @@ func read(i: int) -> void:
 	await talk([["Norb", EXHIBITS[i][1]]])
 	if new:
 		var n := known().size() / 2
-		g.ui.toast("Quasar facts: %d of %d" % [n * 2, 12], "It'll rule out half the answers, in the Quiz." if n < 6 else "I know everything there is to KNOW. It took fifteen minutes.", UI.GREEN)
+		g.ui.toast("Quasar facts: %d of %d" % [n * 2, 12], "It'll rule out half the answers, in the Quiz." if n < 6 else "I know everything there is to know. It took fifteen minutes.", UI.GREEN)
 
 
 # ================================================================ after the weekend
@@ -561,7 +561,7 @@ func weekend() -> void:
 		if n >= LADDER.size():
 			b["reign"] = 0
 			b["next"] = (int(b.get("next", 0)) + 1) % LADDER.size()
-		await talk([["Norb", "%d points. They got %d. I want a RECOUNT." % [roundi(sum * 100), roundi(need * 100)]], [them[0], "Same time in ten minutes?"]])
+		await talk([["Norb", "%d points. They got %d. I want a recount." % [roundi(sum * 100), roundi(need * 100)]], [them[0], "Same time in ten minutes?"]])
 		return
 	Sound.play("win")
 	b["wins"] = n + 1

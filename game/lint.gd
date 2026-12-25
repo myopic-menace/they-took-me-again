@@ -86,8 +86,8 @@ func folk_look() -> void:
 	G.flags["lt_down"] = true
 	g.lock()
 	await g.wait(0.5)
-	await say("Norb", "Diamonds. Worn at the heel. Always on the left. Last seen going up a LEG.")
-	await say("Norb", "Whose leg? Who'd wear the same sock for eleven YEARS? What kind of an ANIMAL would...")
+	await say("Norb", "Diamonds. Worn at the heel. Always on the left. Last seen going up a leg.")
+	await say("Norb", "Whose leg? Who'd wear the same sock for eleven years? What kind of an ANIMAL would...")
 	g.stage.want_zoom = 6.0
 	await g.wait(1.2)
 	await say("Norb", "...")
@@ -110,27 +110,27 @@ func steps() -> Array:
 			await g.wait(1.3)
 			await say("Norb", "Ow.")
 			g.norb.pose = "stand"
-			await say("Norb", "...Everything's got BIG.")
-			await say("Norb", "That's a battery. It's up to my CHEST. That's a sugar puff. It's the size of my HEAD. That's my dream, but not like THIS.")
+			await say("Norb", "...Everything's got big.")
+			await say("Norb", "That's a battery. It's up to my chest. That's a sugar puff. It's the size of my head. That's my dream, but not like this.")
 			await say("Norb", "Don't panic. There's an explanation. Either the whole world's grown, overnight, at once...")
 			await say("Norb", "...Yes. It's that one.")
 			Sound.play("chime")
-			await say("Norb", "Somebody's singing. Behind the WASHER. I've lived here thirty four years, and there's a CHOIR.")
+			await say("Norb", "Somebody's singing. Behind the washer. I've lived here thirty four years, and there's a choir.")
 			g.hush()
 			g.loose(),
 		"on": {"@Tube": _halt,
-			"@Nan Darn": func() -> void: await talk([["Nan Darn", "Don't look at it, Bootie. It's got TOES."]]),
-			"@Bootie": func() -> void: await talk([["Bootie", "Nan! NAN! The foot's got a FACE on the other end!"]]),
+			"@Nan Darn": func() -> void: await talk([["Nan Darn", "Don't look at it, Bootie. It's got toes."]]),
+			"@Bootie": func() -> void: await talk([["Bootie", "Nan! NAN! The foot's got a face on the other end!"]]),
 			"@King Argyle": _halt}},
 
 	{"id": "lt_clues", "aside": true, "no_cases": true, "place": "lint", "back": "square", "goal": "Find the King's other half", "sub": "Ask around Odd. Somebody must've seen her.", "at": _next_clue, "need": ["lt_queen"],
 		"cast": folk,
 		"on": {
-			"@Tube": func() -> void: await _clue("Tube", [["Norb", "The Queen. When did you last see her?"], ["Tube", "Eleven years ago. Laundry day. Big hand came down. Took two of us, in the dark, no match, didn't even LOOK."], ["Tube", "Last I saw, she was going up a LEG. The left one."], ["Norb", "What kind of leg?"], ["Tube", "Long. Pale. Went up into a robe like a chimney. And way up top, somebody was explaining something. He never looked down ONCE."]]),
-			"@Nan Darn": func() -> void: await _clue("Nan Darn", [["Norb", "What did the Queen look like?"], ["Nan Darn", "Oh, she was lovely. Diamonds, all down one side. Wool, mind. None of your blends."], ["Nan Darn", "You'd know her by the heel, now, poor love. Eleven years on the same foot, up and down, up and down. He must do a lot of THINKING."], ["Norb", "That's awful. Who'd do that?"], ["Nan Darn", "A monster, dear. In sandals."]]),
-			"@Bootie": func() -> void: await _clue("Bootie", [["Bootie", "Are you a foot?"], ["Norb", "I'm a man. I've got feet. They come with it."], ["Bootie", "I had a foot once. It got TOO BIG. They always get too big."], ["Norb", "...Yeah. They do."], ["Bootie", "The King cries at night. He says she only ever goes on the LEFT. Do YOU know any lefts?"], ["Norb", "I know ONE."]]),
+			"@Tube": func() -> void: await _clue("Tube", [["Norb", "The Queen. When did you last see her?"], ["Tube", "Eleven years ago. Laundry day. Big hand came down. Took two of us, in the dark, no match, didn't even look."], ["Tube", "Last I saw, she was going up a leg. The left one."], ["Norb", "What kind of leg?"], ["Tube", "Long. Pale. Went up into a robe like a chimney. And way up top, somebody was explaining something. He never looked down once."]]),
+			"@Nan Darn": func() -> void: await _clue("Nan Darn", [["Norb", "What did the Queen look like?"], ["Nan Darn", "Oh, she was lovely. Diamonds, all down one side. Wool, mind. None of your blends."], ["Nan Darn", "You'd know her by the heel, now, poor love. Eleven years on the same foot, up and down, up and down. He must do a lot of thinking."], ["Norb", "That's awful. Who'd do that?"], ["Nan Darn", "A monster, dear. In sandals."]]),
+			"@Bootie": func() -> void: await _clue("Bootie", [["Bootie", "Are you a foot?"], ["Norb", "I'm a man. I've got feet. They come with it."], ["Bootie", "I had a foot once. It got too big. They always get too big."], ["Norb", "...Yeah. They do."], ["Bootie", "The King cries at night. He says she only ever goes on the left. Do YOU know any lefts?"], ["Norb", "I know one."]]),
 			"@King Argyle": _reunion,
-			"lt_book": func() -> void: await talk([["Norb", "The register of Odd. \"ARRIVED: RIGHT SOCK, NAVY. WAITING FOR: LEFT SOCK, NAVY.\" There's nine hundred pages."], ["Norb", "They're all RIGHT ones. Every one. ...What happened to the LEFT ones?"]])}},
+			"lt_book": func() -> void: await talk([["Norb", "The register of Odd. \"ARRIVED: RIGHT SOCK, NAVY. WAITING FOR: LEFT SOCK, NAVY.\" There's nine hundred pages."], ["Norb", "They're all RIGHT ones. Every one. ...What happened to the left ones?"]])}},
 
 	{"id": "lt_floor", "aside": true, "no_cases": true, "place": "lint", "back": "square", "goal": "Cross the Great Floor", "sub": "East, through the gate. Deborah's under the bed. The hat's right behind me.", "at": "lt_cat", "need": ["lt_crossed"],
 		"cast": folk,
@@ -138,24 +138,24 @@ func steps() -> Array:
 			"@Priscilla": func() -> void: await talk([["Priscilla", "I know everything about you, Norbert. I was there for ALL of it. I was there for the ice rink."], ["Norb", "We said we'd never talk about the ice rink."]]),
 			"@King Argyle": func() -> void: await talk([["King Argyle", "Mind the beast. It's never been known to lose. Or to get up before four."]]),
 			"@Bootie": func() -> void: await talk([["Bootie", "I'm on the hat! I'm a LEG!"]]),
-			"@Tube": func() -> void: await talk([["Tube", "Forty volunteers, all up under the brim. On my whistle, she WALKS."]]),
-			"lt_figure": func() -> void: await talk([["Norb", "Captain Quasar. Limited edition. 1998. I turned this room upside DOWN for you."], ["Norb", "...You're TALLER than me."], ["Norb", "You've got a removable hand. I never knew that. Because I never took you out of the BOX. ...Who took you out of the box?"]])}},
+			"@Tube": func() -> void: await talk([["Tube", "Forty volunteers, all up under the brim. On my whistle, she walks."]]),
+			"lt_figure": func() -> void: await talk([["Norb", "Captain Quasar. Limited edition. 1998. I turned this room upside DOWN for you."], ["Norb", "...You're TALLER than me."], ["Norb", "You've got a removable hand. I never knew that. Because I never took you out of the box. ...Who took you out of the box?"]])}},
 
 	{"id": "lt_bed", "aside": true, "no_cases": true, "place": "lint", "spot": "bed", "turn": 45.0, "goal": "Find Deborah", "sub": "Under the bed. She does hats.", "at": func() -> String: return "lt_monster" if not G.did("lt_maurice") else "lt_deborah", "need": ["lt_fitted"],
 		"cast": folk,
 		"run": func() -> void:
 			g.ui.fade(0.0, 0.6)
 			await g.wait(0.7)
-			await talk([["Norb", "Under the bed. MY bed. I haven't looked under here since I was seven."], ["Norb", "There was a REASON I stopped looking under here."]]),
+			await talk([["Norb", "Under the bed. MY bed. I haven't looked under here since I was seven."], ["Norb", "There was a reason I stopped looking under here."]]),
 		"on": {"lt_monster": _maurice, "lt_deborah": _deborah,
-			"lt_orders": func() -> void: await talk([["Norb", "Deborah's order book. \"ONE THIMBLE, RELINED. ONE VEIL, FOR A MOTH.\""], ["Norb", "\"ONE PARTY HAT. SIZE: ENORMOUS. FOR TUESDAY. HE'LL SAY IT DOESN'T FIT. IT WILL. N.P.\" ...Who's got a head that BIG?"]]),
+			"lt_orders": func() -> void: await talk([["Norb", "Deborah's order book. \"ONE THIMBLE, RELINED. ONE VEIL, FOR A MOTH.\""], ["Norb", "\"ONE PARTY HAT. SIZE: ENORMOUS. FOR TUESDAY. HE'LL SAY IT DOESN'T FIT. IT WILL. N.P.\" ...Who's got a head that big?"]]),
 			"@Tube": func() -> void: await talk([["Tube", "Forty out, forty in. Private Ankle got licked. He'll be all right. He's a wash and wear."]]),
-			"@Bootie": func() -> void: await talk([["Bootie", "There's a MONSTER. He's NICE. He's got my old button."]])}},
+			"@Bootie": func() -> void: await talk([["Bootie", "There's a monster. He's nice. He's got my old button."]])}},
 
 	{"id": "lt_vac", "aside": true, "no_cases": true, "place": "lint", "back": "shop", "goal": "Get back to the washer", "sub": "With the hat. Before it's Thursday.", "at": "lt_hall2", "need": ["lt_home"],
 		"cast": folk,
 		"on": {"lt_hall2": _vacuum,
-			"lt_deborah": func() -> void: await talk([["Deborah", "Go, go! And keep it off the damp, darling! It's FELT, it's got FEELINGS!"]]),
+			"lt_deborah": func() -> void: await talk([["Deborah", "Go, go! And keep it off the damp, darling! It's felt, it's got FEELINGS!"]]),
 			"lt_monster": func() -> void: await talk([["Maurice", "Will you look? Sometimes? You don't have to say anything. Just look."], ["Norb", "Every night, buddy."]])}},
 
 	{"id": "lt_out", "aside": true, "no_cases": true, "place": "basement", "spot": "hatch", "turn": 200.0, "hour": 17.5, "goal": "Explain yourself", "sub": "Mom's got questions.", "at": "@Mom", "need": ["lt_told"],
@@ -176,8 +176,8 @@ func steps() -> Array:
 			g.hush()
 			g.loose(),
 		"on": {"@Mom": func() -> void:
-			await talk([["Mom", "There's a sign on it, sweetheart. I made that sign in 1987. For YOU."], ["Norb", "It shrinks things, Mother! On HOT! It shrinks EVERYTHING!"], ["Mom", "Well, of course it does. Why do you think I only ever wash on warm?"], ["Norb", "You knew?"],
-				["Mom", "How do you think your father fit in that little car?"], ["Norb", "..."], ["Mom", "Your hat came out nice."], ["Norb", "It FITS. It never used to fit. There's a little bow inside."], ["Mom", "And you've only got one sock on."],
+			await talk([["Mom", "There's a sign on it, sweetheart. I made that sign in 1987. For you."], ["Norb", "It shrinks things, Mother! On HOT! It shrinks EVERYTHING!"], ["Mom", "Well, of course it does. Why do you think I only ever wash on warm?"], ["Norb", "You knew?"],
+				["Mom", "How do you think your father fit in that little car?"], ["Norb", "..."], ["Mom", "Your hat came out nice."], ["Norb", "It fits. It never used to fit. There's a little bow inside."], ["Mom", "And you've only got one sock on."],
 				["Norb", "She's gone home, Mother."], ["Mom", "...I'll put some coffee on."]])
 			s.done("lt_told")},
 		"after": func() -> void:
@@ -198,7 +198,7 @@ func _halt() -> void:
 	await talk([["Tube", "HALT! Who goes... It's a FOOT! It's got a FOOT! It's got TWO!"], [func() -> void:
 			for n: String in ["Nan Darn", "Bootie", "Second Sock", "Third Sock"]: g.place.folk[n].pose = "panic"
 			await g.wait(0.8)],
-		["Bootie", "Is it going to put us ON?"], ["Norb", "What? No! I'm not going to put ANYBODY on!"], ["Norb", "You're SOCKS. You're talking SOCKS."], ["Tube", "You're a talking LEG. Nobody's making a fuss about it."],
+		["Bootie", "Is it going to put us on?"], ["Norb", "What? No! I'm not going to put ANYBODY on!"], ["Norb", "You're socks. You're talking socks."], ["Tube", "You're a talking leg. Nobody's making a fuss about it."],
 		[func() -> void:
 			for n: String in ["Tube", "Nan Darn", "Bootie", "Second Sock", "Third Sock"]: g.place.folk[n].pose = "stand"
 			var k: Person = g.place.folk["King Argyle"]
@@ -211,8 +211,8 @@ func _halt() -> void:
 			g.cam(g.place.things["lt_hall"].node)
 			await g.wait(2.2)], ["Norb", "You've put a DOOR in it."], ["King Argyle", "It fell from the sky on Monday. We took it as a sign. We've already had two weddings and a dance."],
 		[func() -> void: g.cam_back()],
-		["Norb", "I need it BACK. And I need to get BIG again. In that order."], ["King Argyle", "The big, I can help with. There's a way. It's cold. We don't speak of it."], ["King Argyle", "But a hat's a roof, Norb. And I've only one thing to trade a roof for."],
-		["King Argyle", "My wife. Priscilla. We were a pair. She was the left."], ["Norb", "What happened to her?"], ["King Argyle", "She was PICKED."], [func() -> void:
+		["Norb", "I need it back. And I need to get BIG again. In that order."], ["King Argyle", "The big, I can help with. There's a way. It's cold. We don't speak of it."], ["King Argyle", "But a hat's a roof, Norb. And I've only one thing to trade a roof for."],
+		["King Argyle", "My wife. Priscilla. We were a pair. She was the left."], ["Norb", "What happened to her?"], ["King Argyle", "She was picked."], [func() -> void:
 			for n: String in ["Tube", "Nan Darn", "Bootie"]: g.place.folk[n].pose = "cower"
 			await g.wait(0.8)
 			for n: String in ["Tube", "Nan Darn", "Bootie"]: g.place.folk[n].pose = "stand"],
@@ -227,7 +227,7 @@ func _reunion() -> void:
 		return
 	g.lock()
 	var k: Person = g.place.folk["King Argyle"]
-	await talk([["Norb", "Your Majesty. I've got good news and I've got bad news."], ["King Argyle", "Is she alive?"], ["Norb", "She's... very alive. She's been to the MOON."], ["Norb", "The bad news is, I've been WALKING on her."], ["King Argyle", "..."],
+	await talk([["Norb", "Your Majesty. I've got good news and I've got bad news."], ["King Argyle", "Is she alive?"], ["Norb", "She's... very alive. She's been to the moon."], ["Norb", "The bad news is, I've been WALKING on her."], ["King Argyle", "..."],
 		[func() -> void:
 			g.norb.pose = "ground"
 			Sound.play("rustle")
@@ -240,7 +240,7 @@ func _reunion() -> void:
 			q.face_to(k.position)
 			k.face_to(q.position)
 			await g.wait(0.8)],
-		["Priscilla", "..."], ["Priscilla", "Eleven years, Argie. I've been to a comic convention. I've been to NINE."], ["King Argyle", "Priscilla. You've got a hole."], ["Priscilla", "So have you, hon."], [func() -> void:
+		["Priscilla", "..."], ["Priscilla", "Eleven years, Argie. I've been to a comic convention. I've been to nine."], ["King Argyle", "Priscilla. You've got a hole."], ["Priscilla", "So have you, hon."], [func() -> void:
 			var q: Person = g.place.folk["Priscilla"]
 			k.pose = "cheer"
 			q.pose = "cheer"
@@ -248,9 +248,9 @@ func _reunion() -> void:
 			Sound.play("win")
 			for n: String in ["Tube", "Nan Darn", "Bootie", "Second Sock", "Third Sock"]: g.place.folk[n].pose = "cheer"
 			await g.wait(1.6)],
-		["Norb", "There's something in my eye. It's LINT. It's actually lint."], ["Norb", "What about the rest of them? They're all RIGHT socks. Where'd all the LEFT ones go?"],
+		["Norb", "There's something in my eye. It's lint. It's actually lint."], ["Norb", "What about the rest of them? They're all RIGHT socks. Where'd all the left ones go?"],
 		["Nan Darn", "They got picked UP, dear. A light came, one night, very polite. It only took the lefts. They write to us."], ["Norb", "They write?"], ["Nan Darn", "Postcards. It's all gray, and there's no weather. They say it's lovely and dry."], ["Nan Darn", "They'll come back for the rights. They only had the one bag."],
-		["Norb", "...I'm going to need a bigger FILE."], ["King Argyle", "A roof for a queen. The hat's yours, Norb. But she's shrunk. She won't go near that head of yours."], ["King Argyle", "You want Deborah. Under the bed. She'll let it out. Across the Great Floor."], ["Norb", "How do I carry a HAT the size of a HOUSE?"],
+		["Norb", "...I'm going to need a bigger file."], ["King Argyle", "A roof for a queen. The hat's yours, Norb. But she's shrunk. She won't go near that head of yours."], ["King Argyle", "You want Deborah. Under the bed. She'll let it out. Across the Great Floor."], ["Norb", "How do I carry a HAT the size of a house?"],
 		["Tube", "You don't. FORTY VOLUNTEERS! UNDER THE BRIM! ...She'll walk."]])
 	for n: String in g.place.folk: g.place.folk[n].pose = "stand"
 	g.place.remove("lt_gate")
@@ -260,7 +260,7 @@ func _reunion() -> void:
 
 func _cross() -> void:
 	g.lock()
-	await talk([["Norb", "Commander Biscuits. Asleep. He's the size of a BUS. He's never looked so RESPECTED."], ["Norb", "He'd never hurt me. I raised him. I've seen him with a MOTH, though. He raised that too, for about a minute."], ["Tube", "When the ear twitches, nobody moves. You're a hat. Be a HAT."]])
+	await talk([["Norb", "Commander Biscuits. Asleep. He's the size of a bus. He's never looked so respected."], ["Norb", "He'd never hurt me. I raised him. I've seen him with a MOTH, though. He raised that too, for about a minute."], ["Tube", "When the ear twitches, nobody moves. You're a hat. Be a hat."]])
 	await g.play(Creep.new())
 	await g.ui.fade(1.0, 0.4)
 	g.loose()
@@ -275,11 +275,11 @@ func _maurice() -> void:
 	g.stage.want_zoom = 9.5
 	g.norb.pose = "panic"
 	Sound.play("scream", -6.0)
-	await talk([["Norb", "It's the MONSTER! There's a monster under the BED! I was RIGHT! I was SIX, and I was RIGHT!"], [func() -> void:
+	await talk([["Norb", "It's the MONSTER! There's a monster under the BED! I was RIGHT! I was six, and I was RIGHT!"], [func() -> void:
 			await g.wait(0.6)
 			g.norb.pose = "stand"],
-		["Maurice", "Hello, Norbert."], ["Norb", "...You know my name."], ["Maurice", "You used to say goodnight. You'd say it very fast, and then you'd jump."], ["Norb", "I thought you were going to grab my ANKLES."],
-		["Maurice", "I was going to say goodnight BACK. I've got a quiet voice. You were always under the blanket by then."], ["Norb", "..."], ["Maurice", "Then one day you were eight, and you stopped checking. That's all right. They all do. It means it's going well."],
+		["Maurice", "Hello, Norbert."], ["Norb", "...You know my name."], ["Maurice", "You used to say goodnight. You'd say it very fast, and then you'd jump."], ["Norb", "I thought you were going to grab my ankles."],
+		["Maurice", "I was going to say goodnight back. I've got a quiet voice. You were always under the blanket by then."], ["Norb", "..."], ["Maurice", "Then one day you were eight, and you stopped checking. That's all right. They all do. It means it's going well."],
 		["Norb", "You've been here the whole time? What do you do?"], ["Maurice", "I keep the bad dreams off, mostly. They come in along the floor. I sit on them."], ["Maurice", "There was a big one in 1994. When your dad went out. I sat on that one for a year."], ["Norb", "...What's your name?"], ["Maurice", "Maurice."],
 		["Norb", "Goodnight, Maurice."], ["Maurice", "It's three thirty, Norbert."], ["Norb", "I owe you about nine thousand five hundred."]])
 	g.stage.want_zoom = Game.ZOOM.lint
@@ -292,14 +292,14 @@ func _deborah() -> void:
 		await talk([["Deborah", "With you in a moment, darling. Say hello to Maurice first. He's been combing."]])
 		return
 	g.lock()
-	await talk([["Norb", "That's a spider. That's a spider with a TAPE MEASURE."], ["Deborah", "And that's a man with no hat, so we've both had a shock. Turn around. Chin up. Oh, dear. Oh, that's a big one."], ["Norb", "It's mostly BRAIN."], ["Deborah", "It's mostly SKULL, darling. I've done melons."],
-		["Deborah", "Who washed this? On HOT? I could weep. I've got eight eyes, it'd take all day."], ["Norb", "Can you let it out?"], ["Deborah", "WE can let it out. You pull, I'll pin. Not too little. Not too much. If it goes over the ears, you're a lampshade."]])
+	await talk([["Norb", "That's a spider. That's a spider with a tape measure."], ["Deborah", "And that's a man with no hat, so we've both had a shock. Turn around. Chin up. Oh, dear. Oh, that's a big one."], ["Norb", "It's mostly brain."], ["Deborah", "It's mostly SKULL, darling. I've done melons."],
+		["Deborah", "Who washed this? On hot? I could weep. I've got eight eyes, it'd take all day."], ["Norb", "Can you let it out?"], ["Deborah", "WE can let it out. You pull, I'll pin. Not too little. Not too much. If it goes over the ears, you're a lampshade."]])
 	await g.play(Fitting.new())
-	await talk([["Deborah", "There. Look at that. That's a hat with its shoulders back."], ["Norb", "It's never sat like that. It's always been a bit loose. And then it was a bit TIGHT."], ["Deborah", "I've put a little bow on the inside. Nobody'll know. You'll know."], ["Norb", "What do I owe you?"], ["Deborah", "Stop vacuuming under here."],
-		["Norb", "I've never vacuumed under here in my LIFE."], ["Deborah", "Somebody does. Thursdays, about four."], ["Norb", "What's today?"], ["Deborah", "..."], [null, "vacuum"], [func() -> void:
+	await talk([["Deborah", "There. Look at that. That's a hat with its shoulders back."], ["Norb", "It's never sat like that. It's always been a bit loose. And then it was a bit tight."], ["Deborah", "I've put a little bow on the inside. Nobody'll know. You'll know."], ["Norb", "What do I owe you?"], ["Deborah", "Stop vacuuming under here."],
+		["Norb", "I've never vacuumed under here in my life."], ["Deborah", "Somebody does. Thursdays, about four."], ["Norb", "What's today?"], ["Deborah", "..."], [null, "vacuum"], [func() -> void:
 			g.stage.shake = 0.9
 			await g.wait(1.2)],
-		["Mom", "Laaa, la la, a nice clean floor for my nice clean boooy..."], ["Norb", "It's THURSDAY."]])
+		["Mom", "Laaa, la la, a nice clean floor for my nice clean boooy..."], ["Norb", "It's Thursday."]])
 	g.loose()
 	s.done("lt_fitted")
 
@@ -328,7 +328,7 @@ func _vacuum() -> void:
 	g.cam(at + Vector3(1.4, 3.3, 1.2), 13.0)
 	g.ui.fade(0.0, 0.5)
 	await g.wait(0.6)
-	await talk([["Norb", "The dial. It's right up there. So what's the secret?"], ["King Argyle", "Hot makes you small. So what do you suppose COLD does?"], ["Norb", "COLD. There's a cold? I thought that side was the CLOCK."], ["Priscilla", "In THIS house? They think that side of the dial's for DECORATION."],
+	await talk([["Norb", "The dial. It's right up there. So what's the secret?"], ["King Argyle", "Hot makes you small. So what do you suppose COLD does?"], ["Norb", "COLD. There's a cold? I thought that side was the clock."], ["Priscilla", "In this house? They think that side of the dial's for decoration."],
 		["Bootie", "I can reach it! I CAN REACH IT!"], [func() -> void:
 			pile[3].pose = "cheer"
 			await g.wait(0.7)
@@ -351,8 +351,8 @@ static func play(which: String) -> Mini:
 
 class Creep extends Mini:
 	## Walk while he sleeps. When the ear goes, be a hat.
-	const NAPS := ["He's dreaming. He's chasing something. It's going WELL.", "That's a snore. That's a snore with a WHISTLE in it.", "His paw's twitching. It's as big as my BED.", "Nice kitty. Nice, enormous, kitty."]
-	const CAUGHT := ["He's put us BACK. Like a PEN.", "He batted us. He's not even angry. He's BORED.", "Three feet. One paw. No REGRETS."]
+	const NAPS := ["He's dreaming. He's chasing something. It's going well.", "That's a snore. That's a snore with a WHISTLE in it.", "His paw's twitching. It's as big as my bed.", "Nice kitty. Nice, enormous, kitty."]
+	const CAUGHT := ["He's put us back. Like a pen.", "He batted us. He's not even angry. He's bored.", "Three feet. One paw. No regrets."]
 	var at := 0.0
 	var state := 0 # asleep, stirring, looking
 	var left := 2.2
@@ -385,11 +385,11 @@ class Creep extends Mini:
 					line = Fresh.of(NAPS)
 				1:
 					left = Settings.by(0.95, 0.62)
-					line = "The EAR."
+					line = "The ear."
 					Sound.play("purr", -4.0)
 				2:
 					left = randf_range(0.9, 1.7)
-					line = "Be a hat. Be a hat. Be a HAT."
+					line = "Be a hat. Be a hat. Be a hat."
 		went = go_on()
 		if went:
 			if state == 2:
@@ -406,7 +406,7 @@ class Creep extends Mini:
 			at += dt * (0.085 + 0.02 * at)
 			if floorf(before / PI) != floorf(walk / PI): Sound.play("step", -14.0, 1.6)
 		if at >= 1.0:
-			line = "We're through. Nobody SPEAK."
+			line = "We're through. Nobody speak."
 			end(clampf(1.0 - tries * 0.12, 0.3, 1.0), 0.8)
 
 	func _draw() -> void:
@@ -462,7 +462,7 @@ class Creep extends Mini:
 
 class Fitting extends Mini:
 	## Hold to stretch. Let go when it fits. She's got eight eyes on you.
-	const JOBS := [["The BRIM first. Wide as a dinner plate. A small one.", 0.5, 0.085, 0.42], ["Now the CROWN. For the brain. Such as it is.", 0.68, 0.065, 0.55], ["And the BAND. This is the bit that says: I'm somebody.", 0.8, 0.045, 0.7]]
+	const JOBS := [["The BRIM first. Wide as a dinner plate. A small one.", 0.5, 0.085, 0.42], ["Now the crown. For the brain. Such as it is.", 0.68, 0.065, 0.55], ["And the band. This is the bit that says: I'm somebody.", 0.8, 0.045, 0.7]]
 	const SMALL := ["That's a hat for an egg, darling.", "It's a thimble with ambition.", "That'd fit a very confident grape."]
 	const BIG := ["That's a tent. I could rent that out.", "Now it's a lampshade. Hello, lampshade.", "You could keep a dog in that."]
 	var job := 0
@@ -606,7 +606,7 @@ class Sweep extends Mini:
 				gap = 0.6
 				things.clear()
 				next = 1.0
-				say_("She changed the BAG. She threw us back.")
+				say_("She changed the bag. She threw us back.")
 				Sound.play("pop")
 			return
 		gone += dt
@@ -627,11 +627,11 @@ class Sweep extends Mini:
 				trip = 0.4
 				gap -= 0.22
 				Sound.play("bonk", -4.0)
-				say_({"domino": "Double six! Right in the SHIN!", "die": "I rolled a ONE. I rolled a one with my FACE.", "peg": "Who left a PEG there? ...Me. In 2009.", "crumb": "I tripped on my own TENDER."}[q[0]])
+				say_({"domino": "Double six! Right in the SHIN!", "die": "I rolled a one. I rolled a one with my face.", "peg": "Who left a peg there? ...Me. In 2009.", "crumb": "I tripped on my own tender."}[q[0]])
 				if gap <= 0.06:
 					swallowed = 1.6
 					hits += 2
-					say_("It's got US! It's all HAIR in here! It's all MINE!")
+					say_("It's got US! It's all hair in here! It's all MINE!")
 					Sound.play("whoosh")
 					return
 		things = things.filter(func(q: Array) -> bool: return q[1] > -60.0)

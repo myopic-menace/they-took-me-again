@@ -6,15 +6,15 @@ extends RefCounted
 ##
 ## Extras.box("wv_cards"): in_ (he's sat down once), won, played, card (how many postcards he's heard).
 
-const HATS := [["wv_visor", "The Dealer's Visor", "It's green, and you can see through it. Everybody looks like they're lying. They ARE.", "won"]]
-const MEDALS := {"wv_cards": ["Sitting In", "I finished a man's hand for him. It had been his turn since MARCH.", "Win five hands at the card table at Golden Hours."]}
-const NEWS := {"wv_cards": {"when": ["sheriff", 1], "in": "pudding", "thing": "wv_table", "say": ["There's an empty chair", "Golden Hours, on Custard Street. They're a player short, and the cards are already DEALT."], "c": "a8b8e8"}}
-const FACTS := [["@Alma", "She doesn't look at your cards. She looks at your HAT. I've started keeping it very still."], "The king of hearts is the only king without a mustache. The other three KNOW something.",
-	["@Morty", "Hardly anybody can move their ears. He can't STOP. It's cost him about forty dollars."]]
+const HATS := [["wv_visor", "The Dealer's Visor", "It's green, and you can see through it. Everybody looks like they're lying. They are.", "won"]]
+const MEDALS := {"wv_cards": ["Sitting In", "I finished a man's hand for him. It had been his turn since March.", "Win five hands at the card table at Golden Hours."]}
+const NEWS := {"wv_cards": {"when": ["sheriff", 1], "in": "pudding", "thing": "wv_table", "say": ["There's an empty chair", "Golden Hours, on Custard Street. They're a player short, and the cards are already dealt."], "c": "a8b8e8"}}
+const FACTS := [["@Alma", "She doesn't look at your cards. She looks at your hat. I've started keeping it very still."], "The king of hearts is the only king without a mustache. The other three KNOW something.",
+	["@Morty", "Hardly anybody can move their ears. He can't stop. It's cost him about forty dollars."]]
 const POSTCARDS := [ # from the man in the third chair, after a hand Norb's won
-	["\"IT WAS NOT MY BUS. LOVELY PEOPLE. WHO'S WINNING?\"", "He got on the wrong bus in MARCH?", "It's a very long bus, son."],
+	["\"IT WAS NOT MY BUS. LOVELY PEOPLE. WHO'S WINNING?\"", "He got on the wrong bus in March?", "It's a very long bus, son."],
 	["\"SAW A DAM. THEY GAVE ME A HAT. TELL ALMA I KNOW ABOUT THE FOUR.\"", "What four?", "I don't know what he's talking about, dear. Deal."],
-	["\"THE DRIVER RETIRED. I'M DRIVING NOW. HEADED YOUR WAY, MORE OR LESS. KEEP MY SEAT WARM.\"", "I've been keeping it warm. Am I in his WAY?", "He says keep it warm, son. He doesn't say get up."]]
+	["\"THE DRIVER RETIRED. I'M DRIVING NOW. HEADED YOUR WAY, MORE OR LESS. KEEP MY SEAT WARM.\"", "I've been keeping it warm. Am I in his way?", "He says keep it warm, son. He doesn't say get up."]]
 const WON := 3 # hands, for the visor
 
 
@@ -29,10 +29,10 @@ static func use(s: Story, id: String) -> bool:
 	if id != "wv_table" or G.hero != "Norb": return false
 	var g := s.g
 	if not g.place.folk.has("Morty") or not g.place.folk.has("Alma"):
-		g.bark("They've left their cards face down. I'm not going to look. I'm going to look at the CEILING.")
+		g.bark("They've left their cards face down. I'm not going to look. I'm going to look at the ceiling.")
 		return true
 	if not box().get("in_", false):
-		await g.talk([["Morty", "Don't touch those. Those are Sid's."], ["Norb", "Where's SID?"], ["Alma", "He went to see who was honking, dear."], ["Norb", "When?"], ["Alma", "March."],
+		await g.talk([["Morty", "Don't touch those. Those are Sid's."], ["Norb", "Where's Sid?"], ["Alma", "He went to see who was honking, dear."], ["Norb", "When?"], ["Alma", "March."],
 			["Norb", "..."], ["Norb", "Then the two of you have been sitting here, waiting for HIM?"], ["Morty", "It might be his turn."], ["Norb", "I could... I could just hold them FOR him. Till he's back."], ["Alma", "Morty. Pull out the chair."]])
 		box()["in_"] = true
 		G.save()
@@ -54,7 +54,7 @@ static func use(s: Story, id: String) -> bool:
 		box()["card"] = num("card") + 1
 		await g.talk([["Alma", "There's a postcard from Sid, dear. Read it out."], ["Norb", q[0]], ["Norb", q[1]], ["Alma" if "dear" in q[2] else "Morty", q[2]]])
 	if n == WON and "wv_visor" not in G.owned:
-		await g.talk([["Morty", "Here. House rules. Three hands, and you get the visor."], ["Norb", "Who had it LAST?"], ["Morty", "It's always been on that hook. Nobody's ever got to three."]])
+		await g.talk([["Morty", "Here. House rules. Three hands, and you get the visor."], ["Norb", "Who had it last?"], ["Morty", "It's always been on that hook. Nobody's ever got to three."]])
 		await s._new_hat("wv_visor")
 	if n == 5: await g.talk([["Alma", "We've put your name on the chair, dear."], ["Norb", "\"SID'S.\" And under it, \"OR NORBERT'S.\""], ["Morty", "It's the \"or\" that took a vote."]])
 	G.save()
@@ -199,7 +199,7 @@ class Cheat extends Mini:
 		if state != 1 or k == who: return
 		caller = k
 		by_ = k
-		words = ["That's a LIE.", "I don't think it is.", "Turn it over, dear."][k]
+		words = ["That's a lie.", "I don't think it is.", "Turn it over, dear."][k]
 		state = 2
 		var loser := who if lying else k
 		wait = 2.6

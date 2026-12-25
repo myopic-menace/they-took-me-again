@@ -32,12 +32,12 @@ static func hill(p: Place) -> void:
 	p.put("notice", 49.0, 15.6, 0, {"post": 1, "t": "DO NOT CLIMB.\nYOU KNOW\nWHO YOU ARE.", "w": 1.8, "h": 1.0, "px": 0.2}, u("towersign", "Notice", "\"DO NOT CLIMB. YOU KNOW WHO YOU ARE.\" I do. It's nice to be thought of.", {"reach": 1.8}))
 	p.put("transmitter", 55.4, 15.2, 0, {"c": "6a7a6a"}, u("junction", "Junction box", "It's humming. It's humming the ACCORDION one."))
 	# the overlook
-	p.put("binoculars", 10.0, 1.8, 180, {}, u("hillscope", "Pay binoculars", "Gravy Boulevard. Maple Street. There's my window. The light's on. ...There's Mother. She's dancing. By HERSELF."))
-	p.put("binoculars", 13.6, 1.8, 180, {}, u("hillscope2", "Pay binoculars", "Mrs. Hendershot's house. Mrs. Hendershot's window. Mrs. Hendershot's BINOCULARS."))
+	p.put("binoculars", 10.0, 1.8, 180, {}, u("hillscope", "Pay binoculars", "Gravy Boulevard. Maple Street. There's my window. The light's on. ...There's Mother. She's dancing. By herself."))
+	p.put("binoculars", 13.6, 1.8, 180, {}, u("hillscope2", "Pay binoculars", "Mrs. Hendershot's house. Mrs. Hendershot's window. Mrs. Hendershot's binoculars."))
 	p.put("sign", 6.2, 3.0, 0, {"t": "SCENIC OVERLOOK\nELEVATION 212 FT", "w": 2.6, "h": 0.9, "px": 0.24}, u("overlooksign", "Scenic overlook", "\"MAY CAUSE ALTITUDE SICKNESS.\" I felt it. Around a hundred and ninety.", {"reach": 1.8}))
 	p.put("bench", 8.2, 4.8, 180, {}, u("lookbench", "Bench", "\"IN MEMORY OF THE OTHER BENCH.\""))
 	p.put("bench", 13.4, 4.8, 180)
-	p.put("picnic", 4.6, 9.4, 0, {"n": 1}, u("picnic1", "Picnic table", "A whole picnic, and nobody near it. Six deviled eggs, all facing ME. It's a TRAP. A delicious trap."))
+	p.put("picnic", 4.6, 9.4, 0, {"n": 1}, u("picnic1", "Picnic table", "A whole picnic, and nobody near it. Six deviled eggs, all facing me. It's a trap. A delicious trap."))
 	p.put("picnic", 9.6, 10.8, 20, {})
 	p.put("bin", 12.4, 9.2, 0, {}, u("hillbin", "Trash can", "Four hundred bus transfers and a pizza box. The box says \"FOR LOU. LEAVE AT DOOR. DO NOT LOOK AT LOU.\""))
 	# the smallest mountain in Ohio
@@ -96,7 +96,7 @@ static func _station(p: Place) -> void:
 	# studio A
 	p.put("mixdesk", 39.6, 7.2, 0, {}, u("mixdesk", "Mixing desk", "Sixteen faders. Fifteen are labeled \"ACCORDION\". One says \"MOUTH\".", {"reach": 1.9}))
 	p.put("chair", 38.2, 8.8, 180)
-	p.put("studiomic", 41.6, 8.8, 0, {}, u("wpudmic", "The microphone", "The WPUD microphone. A thousand watts. My whole life, I've been shouting. I just needed a better STICK.", {"reach": 1.7}))
+	p.put("studiomic", 41.6, 8.8, 0, {}, u("wpudmic", "The microphone", "The WPUD microphone. A thousand watts. My whole life, I've been shouting. I just needed a better stick.", {"reach": 1.7}))
 	p.put("accordion", 36.0, 6.4, 20, {}, u("accordion", "Accordion", "It's still warm."))
 	p.put("onairlight", 39.6, 5.06, 0, {}, {"free": true})
 	p.put("poster", 43.2, 5.08, 0, {"c": "e8d8b0", "t": "HANG IN\nTHERE,\nLISTENER", "px": 0.18}, u("hangposter", "Poster", "\"HANG IN THERE, LISTENER.\" There's a picture of a cat. The cat's got headphones on.", {"reach": 1.8}))

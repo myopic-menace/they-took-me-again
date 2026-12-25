@@ -5,7 +5,7 @@ static var _left := {}
 
 static func of(l: Array) -> Variant:
 	if l.size() < 2: return l.pick_random()
-	var k := "" # by how they end, because what's in the middle can change: "That's $4. In COINS."
+	var k := "" # by how they end, because what's in the middle can change: "That's $4. In coins."
 	for t: Variant in l: k += str(t).right(9)
 	var had: Array = _left.get_or_add(k, [])
 	var can := range(l.size()).filter(func(i: int) -> bool: return i not in had)

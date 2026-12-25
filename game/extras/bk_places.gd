@@ -232,25 +232,25 @@ static func _things(p: Place) -> void:
 	p.put("bk_out", 78, 83.4, 0, {}, u("bk_out", "Back to Maple Street", "", {"reach": 1.8, "free": true}))
 	# where the trails meet
 	p.put("bk_parks", 69.6, 55.6, 0, {}, u("bk_parks", "An old parks sign", "", {"reach": 2.0}))
-	p.put("picnic", 73.4, 60.6, 90, {}, u("bk_picnic", "Picnic table", ["Somebody's carved \"R + D\" in it. That's not a couple. That's a DEPARTMENT.", "There's a second one underneath. \"R + D + SNACKS\". They got FUNDING."]))
+	p.put("picnic", 73.4, 60.6, 90, {}, u("bk_picnic", "Picnic table", ["Somebody's carved \"R + D\" in it. That's not a couple. That's a department.", "There's a second one underneath. \"R + D + SNACKS\". They got funding."]))
 	p.put("stumpseat", 66.4, 57.6)
-	p.put("bin", 66.2, 62.6, 0, {}, u("bk_bin", "Trash can", "It's empty, and it's got a clean bag in it. Somebody comes all the way out here to change a bag that nobody's USED."))
+	p.put("bin", 66.2, 62.6, 0, {}, u("bk_bin", "Trash can", "It's empty, and it's got a clean bag in it. Somebody comes all the way out here to change a bag that nobody's used."))
 	# the light
 	p.put("zebra", 54.5, 58.4, 90, {"w": 3.0, "c": "e8e4d4"}, {"free": true})
 	for z: float in [52.0, 54.6, 62.4, 65.0]: p.put("zebra", 54.5, z, 0, {"w": 0.12, "c": "b8ac5a"}, {"free": true, "s": 0.3})
 	p.put("bk_button", 58.0, 61.0, 0, {}, u("bk_button", "A button", "", {"reach": 1.4}))
-	p.put("bench", 64.4, 54.9, 0, {}, u("bk_wait", "A bench, for waiting", "There's a plaque. \"IN MEMORY OF THE TIME WE SPENT HERE.\" It doesn't say WHO. It doesn't say how LONG."))
+	p.put("bench", 64.4, 54.9, 0, {}, u("bk_wait", "A bench, for waiting", "There's a plaque. \"IN MEMORY OF THE TIME WE SPENT HERE.\" It doesn't say who. It doesn't say how long."))
 	# somebody's living room
 	p.put("rug", 36, 60, 0, {"w": 4.4, "d": 3.2, "c": "8a4a4a"})
 	p.put("couch", 36, 58.0, 0, {"c": "7a8a5a"}, u("bk_couch", "A couch", "", {"reach": 1.7}))
 	p.put("tv", 36, 62.3, 180, {}, u("bk_tv", "A television", "", {"reach": 1.7}))
 	p.put("coffee", 36, 60.0, 0, {}, u("bk_coffee", "Coffee table", "", {"reach": 1.4}))
-	p.put("lamp", 34.2, 57.8, 0, {}, u("bk_lamp", "A lamp", ["It's on. It isn't plugged in. It's just POSITIVE.", "I turned it off, to be polite. It came back on. It was BEING polite. It was here FIRST."]))
+	p.put("lamp", 34.2, 57.8, 0, {}, u("bk_lamp", "A lamp", ["It's on. It isn't plugged in. It's just positive.", "I turned it off, to be polite. It came back on. It was BEING polite. It was here first."]))
 	p.put("armchair", 39.0, 60.2, 270, {"c": "8a6a4a"}, u("bk_chair", "An armchair", "It's got a dent in it. It's the shape of somebody who's sat very still for a very long time. I put my hand in it. It FITS me."))
 	p.put("bk_door", 40.6, 57.0, 0, {}, u("bk_door", "A front door", "", {"reach": 1.6}))
 	# over the water
 	p.put("bk_plank", CREEK_AT[0] + 0.2, 43.4, 8, {"up": 1}, u("bk_plank", "A long plank", "", {"reach": 2.4, "free": true}))
-	p.put("logseat", 30.6, 55.6, 60, {}, u("bk_log", "A log", "It's a log. It's facing the water. Somebody's worn the bark smooth, on ONE side. They've been coming here to look at that TRUCK."))
+	p.put("logseat", 30.6, 55.6, 60, {}, u("bk_log", "A log", "It's a log. It's facing the water. Somebody's worn the bark smooth, on ONE side. They've been coming here to look at that truck."))
 	p.put("bk_truck", 23.4, 39.4, 90, {}, u("bk_truck", "An ice cream truck", "", {"reach": 2.7}))
 	# the drive-through
 	p.put("bk_menu", 73.6, 34.6, 0, {}, u("bk_menu", "A menu", "", {"reach": 1.9}))
@@ -269,8 +269,8 @@ static func _things(p: Place) -> void:
 	p.put("bk_gate", 8, 82.6, 0, {}, u("bk_gate", "A gate", "", {"reach": 2.0}))
 	p.put("bk_box", 92, 18.4, 0, {}, u("bk_box", "A mailbox", "", {"reach": 1.5}))
 	p.put("stumpseat", 93.8, 20.6)
-	p.put("lawnchair", 47.6, 33.0, 0, {"c": "d8a03a"}, u("bk_lawn", "A lawn chair", ["It's facing the creek. There's a sign on the back. \"LIFEGUARD\". The water's eight inches DEEP.", "I sat in it for a minute. I didn't see anybody drown. I'm GOOD at this."]))
-	p.put("hydrant", 58.2, 76.8, 0, {}, u("bk_hydrant", "A fire hydrant", ["It's a fire hydrant. There's no pipe. There's no STREET. There's a dog bowl.", "The bowl's been filled. Today. So there's a dog who KNOWS about this, and he hasn't told ANYBODY."]))
+	p.put("lawnchair", 47.6, 33.0, 0, {"c": "d8a03a"}, u("bk_lawn", "A lawn chair", ["It's facing the creek. There's a sign on the back. \"LIFEGUARD\". The water's eight inches deep.", "I sat in it for a minute. I didn't see anybody drown. I'm GOOD at this."]))
+	p.put("hydrant", 58.2, 76.8, 0, {}, u("bk_hydrant", "A fire hydrant", ["It's a fire hydrant. There's no pipe. There's no street. There's a dog bowl.", "The bowl's been filled. Today. So there's a dog who KNOWS about this, and he hasn't told anybody."]))
 	for id: String in Prints.LIST: # on boards, which he can see past
 		var q: Array = Prints.LIST[id]
 		if q[1] != p.key: continue

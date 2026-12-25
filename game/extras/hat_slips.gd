@@ -3,7 +3,7 @@ extends Turns.Desk
 ## SPOILERS. "The Fedora Copycat": five order slips with the names blacked out, and whose HEAD is each one for? The hat goes on it when it's right.
 ## rows: [[what the slip says, [three heads], which, what he says when he's got it], ...]. The heads are the ones _head can draw. no: when he hasn't.
 
-const HEADS := {"bun": "One with a BUN", "curlers": "One in CURLERS", "badge": "One with a hat ON", "small": "A very SMALL one", "round": "A very ROUND one", "tall": "One with tall HAIR", "gnome": "One with a POINT", "goat": "One with HORNS"}
+const HEADS := {"bun": "One with a BUN", "curlers": "One in CURLERS", "badge": "One with a hat ON", "small": "A very SMALL one", "round": "A very ROUND one", "tall": "One with tall hair", "gnome": "One with a POINT", "goat": "One with HORNS"}
 var on := 0
 var pick := 0
 var had: Array = []

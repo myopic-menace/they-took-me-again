@@ -39,7 +39,7 @@ there's something in every bowl. One has a pickle in it and is crossed out. At t
 (landmarks.gd) asks two things: what goes in first (the onion), and what never does (the pickle). It's all on the mission's page, and
 he can try again as often as he likes.
 
-The Loyal Order of the Ladle gives supper to anybody who's short that week. Under a banner nobody came. As a secret society, thirty
+The Loyal Order of the Ladle gives supper to anybody who's short that week. It's at six, so if he's there at any other hour he waits for it. Under a banner nobody came. As a secret society, thirty
 came the first week. He sees somebody he knows in there, and says he didn't see anybody, which is the oath. The door stays shut to him,
 Percy Ludlow comes out. Afterwards every other knock on the slot is Percy's, and the rest are what they always were.
 
@@ -81,7 +81,7 @@ hears a new theory each time (eight of them).
 
 ## Four Seconds Left (sd_four.gd)
 Delmar Fitch sits on the bench at the football field. In 1972 the fog came in on the last play, at 0 to 61. He ran the ball in, nobody saw,
-and they told him it was the weather. He left his lucky spoon in the ground two steps past a goalpost and never found it. Three people heard
+and they told him it was the weather. He left his lucky spoon in the ground two steps past a goalpost, and by Monday there was new grass on it. He doesn't know which end it was. Three people heard
 him go by: Morty (back to the school, feet went to his right, so east), Roberta (on the scoreboard's ladder, the east end) and Darlene (on
 the bleachers side, and it was the OTHER post that rang, so south). That leaves the southeast post, `sd_post3`. One wrong dig is free, then
 he has to ask somebody. Then the kick after: line it up against the wind. The scoreboard says 7 to 61 with one second to go, for good.
@@ -96,7 +96,7 @@ They both read it, and each goes to where the other one was. He tells the first 
 ## Flowers For Whoever (sd_whoever.gd)
 Greta's knee is bad, so Norb takes the Thursday flowers to the graveyard for Gunnar. The cards don't say who for. Harold Beem: poppies. Doris
 Pell: daisies. Opal and Edie: ferns. J. Moss: sunflowers (it's sand from the beach). Bernard Baker: tulips. The sixth is for whoever, and goes
-on the stone with no name, and he writes the card. Greta's paid for it for thirty years out of Gunnar's sandwich money.
+on the stone with no name, and he writes the card. Greta's paid for it for thirty years out of Gunnar's sandwich money. She never would say, till he asked her today, half asleep.
 
 After five bunches, Harold's and Doris's are swapped behind his back. He puts them back, and they're swapped again at once, so he hides behind
 the angel. It's Mrs. Beem (Harold's wife) and Mr. Pell (Doris's husband), next-door neighbors for thirty years, still fighting over a window box
@@ -105,7 +105,7 @@ and a roof. He settles it one of three ways. It won't stay settled. `sw` 0 to 4 
 
 ## The Dog Knows The Way (sd_dog.gd)
 Colonel walks himself, with the leash in his mouth: pet shop, butcher's (ten after ten, one bone), fire house, a bench with room left on it,
-and the window at Golden Hours. It's Harlan's walk. His hip went, and dogs can't live there. Norb signs Colonel in as a visitor.
+and the window at Golden Hours. The dog won't set off till ten, so the clock is put to ten when Norb begins. It's Harlan's walk. His hip went, and dogs can't live there. Norb signs Colonel in as a visitor.
 
 ## Where She Stood (sd_stood.gd)
 Clement Abernathy, on the bench in Pocket Park, has five of his late wife's photographs, and she never took one of him. Each is made from the
@@ -161,6 +161,7 @@ A sign on Biscuit Street: "WHOEVER IS KNOCKING AT NIGHT: PLEASE FINISH IT." Ever
 
 ## Return To Sender (sd_sender.gd)
 A slip by his own mailbox: a package, held at the post office for eighteen years, to N. Plunkett, from N. Plunkett. When he was sixteen he mailed it to himself, with a note: "DO NOT GIVE THIS TO ANYBODY CLAIMING TO BE ME. THEY'LL BE VERY GOOD."
+- Why now: the note also says to send him a slip when he's thirty-four, he'll have it all figured out by then.
 - Odessa goes by the note. So he can only have it if he's not him. He takes a false mustache off a wanted poster in there, has to go outside with it, and come back in.
 - He'd thought of that, too. She reads out a list of wrong facts, and he mustn't correct one (`Tongue`: hold to keep it in, let go to breathe. The last is "Nice fedora."). Three goes at the most, and then he passes anyway.
 - He passes. So he isn't Norbert Plunkett. So it isn't his package.
@@ -182,6 +183,7 @@ The middle school calls Norb's name over the loudspeaker. He still owes an hour 
 - He passes four notes (`Pass`: hold to pass it, let go when the chalk stops). There was a test, and nobody ever got it. Miss Frye went out at 10:02, and the bell rang
   at 10:10. Miss Frye married a Crisp.
 - Then he puts his hand up. Blaming Brad or Steve gets an answer, and another try. It was her first week, and she'd left the test on the bus.
+  She called him back because the old book has to be signed off, and she couldn't sign his line. She hoped somebody would put a hand up.
 - So it's her hour. Somebody's got to sit with her while she does it. "Can I ring the bell?" "...ONE time."
 
 ## Copy That (sd_radio.gd)

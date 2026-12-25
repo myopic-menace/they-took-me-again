@@ -3,7 +3,7 @@ extends RefCounted
 ## The first time he's near one of his lawn chairs (see stakeout.gd), he says what it's doing there. Once, and never over anything else.
 ## G.flags: so_told.
 
-const SAYS := "That's MY lawn chair. I leave them where there's somebody worth watching. I sit down, and I take NOTES."
+const SAYS := "That's MY lawn chair. I leave them where there's somebody worth watching. I sit down, and I take notes."
 static var _wait := 0.0
 
 

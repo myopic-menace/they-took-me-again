@@ -35,7 +35,7 @@ static func lake(p: Place) -> void:
 	p.put("bench", 38.4, 45.0, 0)
 	p.put("sign", 31.4, 44.6, 0, {"t": "LAKE DISAPPOINTMENT\n0.4 MILES\n(IT'S RIGHT THERE)", "w": 3.2, "h": 1.3, "px": 0.26, "c": "4a3a28"}, u("roadsign", "Road sign", "\"LAKE DISAPPOINTMENT.\" We came here once, when I was nine. It delivered.", {"reach": 1.9}))
 	p.put("rangertruck", 45.6, 44.2, 90, {}, u("truck", "Ranger's truck", "There's a paddle on the roof with a bite out of it. It's a very ROUND bite.", {"reach": 2.6}))
-	p.put("bin", 41.2, 44.6, 0, {}, u("lakebin", "Trash can", "It's got a padlock, a chain, and a brick on it. And it's EMPTY. Something in these woods can do PADLOCKS."))
+	p.put("bin", 41.2, 44.6, 0, {}, u("lakebin", "Trash can", "It's got a padlock, a chain, and a brick on it. And it's empty. Something in these woods can do padlocks."))
 	Places.lampposts(p, 45.4, [6.0, 28.0, 50.0, 68.0])
 	p.spots = {"bus": Vector3(36.0, 0, 44.0), "dock": Vector3(26.0, 0, 18.6), "grove": Vector3(14.8, 0, 36.8), "camp": Vector3(50.0, 0, 27.0), "den": Vector3(64.6, 0, 40.6)}
 
@@ -51,9 +51,9 @@ static func _water(p: Place) -> void:
 	for q: Array in [[37.4, 16.6], [21.4, 20.6], [31.0, 20.4], [12.6, 20.8], [39.4, 9.0]]:
 		p.put("reeds", q[0], q[1], q[0] * 33.0, {"n": int(q[0])}, {"free": true})
 	p.put("sign", 23.0, 22.6, 0, {"t": "NOTICE\nNO SWIMMING\nNO FISHING\nNO MONSTER", "w": 1.9, "h": 1.5, "px": 0.26, "y": 0.8, "c": "e8dcb8", "tc": "8a2a20"}, u("lakesign", "Notice", "\"NO MONSTER.\" In red. Underlined.", {"reach": 1.7}))
-	p.put("lifeguard", 32.6, 21.0, 200, {}, u("lifeguard", "Lifeguard chair", "Nobody's sat in it since 1986. There's a whistle on the arm. I'm not touching it. It's got a LEGACY.", {"reach": 1.8}))
+	p.put("lifeguard", 32.6, 21.0, 200, {}, u("lifeguard", "Lifeguard chair", "Nobody's sat in it since 1986. There's a whistle on the arm. I'm not touching it. It's got a legacy.", {"reach": 1.8}))
 	p.put("lamppost", 28.2, 21.6, 0)
-	p.put("binoculars", 18.6, 21.8, 180, {}, u("lakescope", "Pay binoculars", "Fog. Fog. A log. More fog. ...That log's got a NECK."))
+	p.put("binoculars", 18.6, 21.8, 180, {}, u("lakescope", "Pay binoculars", "Fog. Fog. A log. More fog. ...That log's got a neck."))
 
 
 static func _camp(p: Place) -> void:
@@ -67,8 +67,8 @@ static func _camp(p: Place) -> void:
 		p.put("picnic", q[0], q[1], 0, {})
 	p.put("counter", 54.0, 6.7, 0, {"w": 3.4}, u("messhatch", "Serving hatch", "\"TODAY'S MENU: BEANS. TOMORROW'S MENU: YOU'LL SEE.\"", {"reach": 1.7}))
 	p.put("stove", 56.9, 6.7, 0)
-	p.put("notice", 47.2, 6.1, 0, {"t": "CAMP SONG\nVERSE 1 OF 90", "w": 1.4, "h": 1.0, "px": 0.18}, u("campsong", "The camp song", "\"Oh, Soggy Bottom, Soggy Bottom, we're damp and we're proud...\" There's a verse about a boy who talked through the whole hike. It's got a NAME in it. It's MY name.", {"reach": 1.8}))
-	p.put("picture", 50.4, 6.1, 0, {}, u("campphoto", "Camp photo, 1986", "Forty kids and nine counselors. One of the counselors is only half in the picture. He's behind a bush. He's GRINNING."))
+	p.put("notice", 47.2, 6.1, 0, {"t": "CAMP SONG\nVERSE 1 OF 90", "w": 1.4, "h": 1.0, "px": 0.18}, u("campsong", "The camp song", "\"Oh, Soggy Bottom, Soggy Bottom, we're damp and we're proud...\" There's a verse about a boy who talked through the whole hike. It's got a name in it. It's MY name.", {"reach": 1.8}))
+	p.put("picture", 50.4, 6.1, 0, {}, u("campphoto", "Camp photo, 1986", "Forty kids and nine counselors. One of the counselors is only half in the picture. He's behind a bush. He's grinning."))
 	p.put("piano", 45.0, 13.4, 90, {}, u("messpiano", "Piano", "Every key's a different kind of damp."))
 	p.put("bulb", 51.0, 11.0, 0, {"lc": "ffc070", "e": 1.4, "r": 8.0}, {"free": true})
 	# cabin four
@@ -79,7 +79,7 @@ static func _camp(p: Place) -> void:
 	p.window(68, 24, 0, 2)
 	p.put("board", 66.5, 24.1, 0, {"t": "CABIN 4", "w": 1.6, "h": 0.4, "c": "4a3422", "tc": "f0dca8"}, {"free": true})
 	p.put("bunk", 64.1, 18.4, 0, {}, u("bunk1", "Bunk", "Somebody's carved \"DOUG WUZ IT\". There's a second one under it. \"DOUG IZ STILL IT\"."))
-	p.put("bunk", 69.9, 18.4, 0, {"c": "7a3a3a"}, u("cabinbunk", "The counselor's bunk", "A sleeping bag, rolled. A flashlight. A diary, with a lock you could open with a LOOK."))
+	p.put("bunk", 69.9, 18.4, 0, {"c": "7a3a3a"}, u("cabinbunk", "The counselor's bunk", "A sleeping bag, rolled. A flashlight. A diary, with a lock you could open with a look."))
 	p.put("bunk", 69.9, 22.4, 0, {"c": "4a6a4a"})
 	p.put("poster", 67.0, 16.08, 0, {"c": "c84a3a", "t": "HIDE\nAND SEEK\nCHAMPION\n1983-86", "px": 0.18, "tc": "ffe8b0"}, u("hideposter", "Certificate", "\"HIDE AND SEEK CHAMPION. FOUR YEARS RUNNING.\" There's no photo. He says there's one, and we haven't found it.", {"reach": 1.8}))
 	p.put("bulb", 67.0, 20.0, 0, {"lc": "ffb060", "e": 1.1, "r": 5.0}, {"free": true})
@@ -90,11 +90,11 @@ static func _camp(p: Place) -> void:
 	p.put("flagpole", 41.6, 24.4, 0, {"t": "CAMP"}, u("campflag", "Flagpole", "There's a pair of trunks up it. They're at half mast."))
 	p.put("bigsign", 38.8, 31.6, 0, {"t": "CAMP SOGGY BOTTOM\nEST. 1952\nSORRY ABOUT 1986", "c": "4a3422", "tc": "f0dca8"}, u("campsign", "Camp Soggy Bottom", "\"SORRY ABOUT 1986.\" What HAPPENED in 1986?", {"reach": 2.6}))
 	p.put("notice", 43.2, 23.4, 0, {"post": 1, "t": "MISSING:\nTODD", "w": 1.4, "h": 1.2, "px": 0.26}, u("campboard", "Camp notices", "\"SWIM TEST: CANCELED (LAKE).\" \"CANOES: CANCELED (LAKE).\" \"LAKE: SEE NOTICE.\"", {"reach": 1.7}))
-	p.put("canoerack", 40.4, 17.4, 90, {}, u("canoes", "Canoe rack", "Nine canoes. Nine holes. All the same HEIGHT."))
+	p.put("canoerack", 40.4, 17.4, 90, {}, u("canoes", "Canoe rack", "Nine canoes. Nine holes. All the same height."))
 	p.put("archery", 60.4, 28.6, 270, {}, u("archery", "Archery target", "Every arrow's in the tree behind it."))
 	p.put("tent", 53.6, 32.4, 20, {}, u("tent1", "Tent", "It's up. It's INSIDE OUT. But it's up."))
 	p.put("tent", 45.2, 33.2, -30, {"c": "c8803a"}, u("tent2", "Tent", "\"SLEEPS TWO.\" Two what?"))
-	p.put("outhouse", 62.4, 29.4, 0, {}, u("outhouse", "Outhouse", "There's a moon cut in the door. So they can watch it. Or so it can watch THEM."))
+	p.put("outhouse", 62.4, 29.4, 0, {}, u("outhouse", "Outhouse", "There's a moon cut in the door. So they can watch it. Or so it can watch them."))
 	p.put("lamppost", 56.0, 24.4, 0)
 
 
@@ -103,29 +103,29 @@ static func _grove(p: Place) -> void: # men in hats meet here
 		var a := i * TAU / 9.0 + 0.35
 		p.put("monolith", 14.0 + cos(a) * 5.2, 37.6 + sin(a) * 4.6, rad_to_deg(-a) + 90, {"n": i})
 	p.put("brimstone", 14.0, 37.4, 0, {}, u("brimstone", "The Brim Stone", "A stone hat. Five feet across. The brim's been rubbed smooth. By HUNDREDS of hands. Or one very nervous man.", {"reach": 2.2}))
-	p.put("snacktable", 8.4, 41.4, 0, {}, u("snacktable", "Something under a sheet", "A long table, with a black sheet on it. It's the size of a PERSON. It smells like... barbecue.", {"reach": 1.9}))
+	p.put("snacktable", 8.4, 41.4, 0, {}, u("snacktable", "Something under a sheet", "A long table, with a black sheet on it. It's the size of a person. It smells like... barbecue.", {"reach": 1.9}))
 	for q: Array in [[9.4, 34.0], [18.6, 34.0], [18.8, 41.0], [9.8, 42.6]]:
 		p.put("torchpole", q[0], q[1], 0, {}, {})
-	p.put("hatstump", 11.6, 31.0, 0, {}, u("hatstump", "Hat on a stump", "A fedora. On a stump. In the WOODS. It's a real felt. It's been BRUSHED.", {"reach": 1.7}))
+	p.put("hatstump", 11.6, 31.0, 0, {}, u("hatstump", "Hat on a stump", "A fedora. On a stump. In the woods. It's a real felt. It's been brushed.", {"reach": 1.7}))
 	for q: Array in [[11.0, 38.6, 60], [17.0, 38.6, 300], [14.0, 41.2, 180]]:
 		p.put("lawnchair", q[0], q[1], q[2])
 
 
 static func _woods(p: Place) -> void:
-	p.put("hollowtree", 30.4, 33.6, 0, {}, u("hollowtree", "Hollow tree", "There's a hole in it. The hole's got a WELCOME MAT.", {"reach": 2.0}))
+	p.put("hollowtree", 30.4, 33.6, 0, {}, u("hollowtree", "Hollow tree", "There's a hole in it. The hole's got a welcome mat.", {"reach": 2.0}))
 	p.put("crumbs", 43.6, 42.2, 20, {}, u("crumbs1", "Crumbs", "Golden. Crisp. Out HERE?", {"reach": 1.6, "free": true}))
 	p.put("crumbs", 50.4, 39.4, 60, {"n": 2}, {"free": true})
 	p.put("dumpster", 55.4, 38.6, 0, {}, u("campbins", "Camp dumpster", "It's got two bear locks and a keypad. It's wide open. The code was \"1234\". They KNEW that.", {"reach": 2.1}))
 	p.put("crumbs", 58.4, 40.6, 130, {"n": 3}, {"free": true})
 	p.put("hollowlog", 66.6, 38.6, 0, {}, u("hollowlog", "Hollow log", "There's a tiny doorbell.", {"reach": 2.2}))
 	p.put("thedon", 63.6, 40.2, 0, {}, u("thedon", "Somebody in a hat", "He's a raccoon. In a hat. He's washing a nickel. He hasn't looked up."))
-	p.put("shinypile", 69.6, 40.0, 0, {}, u("shinypile", "A pile of shiny things", "Bottle caps, forks, a bike bell, four wedding rings, and the key to the CITY.", {"reach": 1.7}))
+	p.put("shinypile", 69.6, 40.0, 0, {}, u("shinypile", "A pile of shiny things", "Bottle caps, forks, a bike bell, four wedding rings, and the key to the city.", {"reach": 1.7}))
 	p.put("tenderboxes", 63.4, 37.0, 0, {}, {})
 	p.put("torchpole", 69.4, 36.6, 0, {}, {})
 	p.put("rock", 27.0, 40.8, 0, {"n": 1})
 	p.put("rock", 22.6, 31.6, 0, {"n": 2})
 	p.put("notice", 24.4, 30.2, 0, {"post": 1, "t": "BIGFOOT\nCROSSING\nNEXT 2 MI", "w": 1.3, "h": 1.0, "px": 0.2, "c": "e8c83a"}, u("bigfootsign", "Road sign", "\"BIGFOOT CROSSING.\" Somebody's crossed out \"BIG\" and put \"AVERAGE\".", {"reach": 1.7}))
-	p.put("bigprint", 24.6, 33.8, 30, {}, u("bigprint", "Enormous footprint", "Size THIRTY. Five toes. There's a price sticker in the heel. \"NOVELTY SLIPPERS, $9.\"", {"reach": 1.5, "free": true}))
+	p.put("bigprint", 24.6, 33.8, 30, {}, u("bigprint", "Enormous footprint", "Size thirty. Five toes. There's a price sticker in the heel. \"NOVELTY SLIPPERS, $9.\"", {"reach": 1.5, "free": true}))
 	p.put("stumpseat", 21.0, 42.6, 0, {}, u("chessstump", "Chess on a stump", "Somebody's playing chess against a squirrel. The squirrel's got BOTH queens.", {"reach": 1.6}))
 	# trees, and plenty of them, but never in the way
 	var rng := RandomNumberGenerator.new()

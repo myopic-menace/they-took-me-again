@@ -4,14 +4,14 @@ extends NwShift
 ## which one isn't, three times over, because it gets away and gets better at it. It's Regular Steve. He can't sleep in
 ## a bed on his own. Where he grew up, everybody slept in a heap.
 
-const COWS := ["She's got four legs. I've counted them twice. It's four BOTH times.", "She's chewing. She's been chewing the same thing since I got here. I RESPECT that.", "She looked at my hat. She looked at me. She looked at the hat again.", "She's leaning on another cow. The other cow's fine with it. I've never had that.", "There's grass on her nose. She's not going to do anything ABOUT it.", "She's asleep standing up. I've done that. I did that at a WEDDING.",
-	"She breathed on me. It was like being hugged by a SHED.", "She's got a tag in her ear. It says \"PAULA\". That checks out.", "She's looking at the moon. Not like she knows anybody. Just LOOKING.", "She licked my badge. I don't have a badge. ...I've got a clean PATCH.", "Her tail went. There's no flies. She's just keeping it LOOSE.", "She's got eyes like two wet plates. I told her about the lint. She LISTENED.", "She mooed. It went on a bit too long. You can't TEACH that.", "She's standing on my foot. She's a cow. She's ALL of a cow.",
-	"She sneezed. Four other cows moved over. They've got a system.", "She's got a leaf on her back. It's been there a while. It's got a smaller leaf.", "She's staring at the gate. The gate's shut. She's waiting for it to say SORRY.", "She tried my sleeve. She gave it back.", "She's scratching on the trough. Her whole face went LONG. I'd like one of those.", "She burped. She looked right at me the whole time. I nodded. That's just manners, from a cow.", "She's following a moth. Only with the ears.", "She walked around me once. Then she walked around me the other way, to undo it."]
+const COWS := ["She's got four legs. I've counted them twice. It's four BOTH times.", "She's chewing. She's been chewing the same thing since I got here. I'd have swallowed it, out of nerves.", "She looked at my hat. She looked at me. She looked at the hat again.", "She's leaning on another cow. The other cow's fine with it. I've never had that.", "There's grass on her nose. She's not going to do anything ABOUT it.", "She's asleep standing up. I've done that. I did that at a wedding.",
+	"She breathed on me. It was like being hugged by a shed.", "She's got a tag in her ear. It says \"PAULA\". That checks out.", "She's looking at the moon. Not like she knows anybody. Just looking.", "She licked my badge. I don't have a badge. ...I've got a clean patch.", "Her tail went. There's no flies. She's just keeping it loose.", "She's got eyes like two wet plates. I told her about the lint. She listened.", "She mooed. It went on a bit too long. You can't TEACH that.", "She's standing on my foot. She's a cow. She's all of a cow.",
+	"She sneezed. Four other cows moved over. They've got a system.", "She's got a leaf on her back. It's been there a while. It's got a smaller leaf.", "She's staring at the gate. The gate's shut. She's waiting for it to say sorry.", "She tried my sleeve. She gave it back.", "She's scratching on the trough. Her whole face went long. I'd like one of those.", "She burped. She looked right at me the whole time. I nodded. That's just manners, from a cow.", "She's following a moth. Only with the ears.", "She walked around me once. Then she walked around me the other way, to undo it."]
 ## what gives it away, easy to begin with
-const TELLS := [["She's got four legs. The front two are walking. The back two are FOLLOWING.", "She's wearing a wristwatch. It's over the hoof. It's set to a time I've never SEEN.", "There's a button on her. There's a ROW of buttons.", "She checked her pocket.", "She said \"moo\". She didn't moo. She SAID it. She said \"MOO.\""],
-	["She's chewing. She's got no grass. She's just being POLITE.", "I looked at her, and she looked at the other cows, to see what THEY were doing.", "She's got a tag in her ear. It says \"COW\".", "There's a moo coming out of her. Her mouth's SHUT.", "She's lying down. She's got her back legs crossed at the ANKLE."],
-	["She nodded at the moon. Not a big one. How you'd nod at a NEIGHBOR.", "She's standing with the rest of them. She's standing a tiny bit too STRAIGHT.", "I asked her if she was a cow. She thought about it.", "She let another cow go first. Then she let ANOTHER cow go first.", "I patted her. She said thank you. Not out loud. But she'd clearly been brought UP."]]
-const FRIEND := ["She's a cow. She's a cow in the way that a sofa's a cow.", "She shook my hand.", "I said \"moo\". She said \"after you\".", "She's facing the wrong way. I don't mean where she's looking. I mean the LEGS."]
+const TELLS := [["She's got four legs. The front two are walking. The back two are following.", "She's wearing a wristwatch. It's over the hoof. It's set to a time I've never seen.", "There's a button on her. There's a ROW of buttons.", "She checked her pocket.", "She said \"moo\". She didn't moo. She said it. She said \"MOO.\""],
+	["She's chewing. She's got no grass. She's just being polite.", "I looked at her, and she looked at the other cows, to see what THEY were doing.", "She's got a tag in her ear. It says \"COW\".", "There's a moo coming out of her. Her mouth's shut.", "She's lying down. She's got her back legs crossed at the ankle."],
+	["She nodded at the moon. Not a big one. How you'd nod at a neighbor.", "She's standing with the rest of them. She's standing a tiny bit too straight.", "I asked her if she was a cow. She thought about it.", "She let another cow go first. Then she let ANOTHER cow go first.", "I patted her. She said thank you. Not out loud. But she'd clearly been brought up."]]
+const FRIEND := ["She's a cow. She's a cow in the way that a sofa's a cow.", "She shook my hand.", "I said \"moo\". She said \"after you\".", "She's facing the wrong way. I don't mean where she's looking. I mean the legs."]
 const HERD := [Vector3(18.4, 0, 21.0), Vector3(11.0, 0, 14.6), Vector3(14.6, 0, 12.0), Vector3(18.0, 0, 14.0), Vector3(22.8, 0, 12.4), Vector3(26.6, 0, 13.4), Vector3(29.6, 0, 15.6), Vector3(12.6, 0, 18.0), Vector3(16.6, 0, 17.4), Vector3(21.0, 0, 16.8), Vector3(25.0, 0, 17.6), Vector3(14.4, 0, 21.8), Vector3(24.4, 0, 21.4), Vector3(28.4, 0, 20.0)]
 
 var round_ := -1
@@ -35,7 +35,7 @@ static func herd(p: Place, n: int) -> void:
 
 
 func began() -> void:
-	await say([["Norb", "Twelve cows. I'll count them. One, two, that's a trough, three..."], ["Norb", "..."], ["Norb", "Thirteen."], ["Norb", "One of these isn't a cow. One of these is somebody who WANTS me to think it's a cow. I've been waiting for this my whole LIFE."]] if not again else [["Norb", "One, two, three... thirteen. That's RIGHT now. But he's asked me to try anyway. He says it keeps him SHARP."]])
+	await say([["Norb", "Twelve cows. I'll count them. One, two, that's a trough, three..."], ["Norb", "..."], ["Norb", "Thirteen."], ["Norb", "One of these isn't a cow. One of these is somebody who WANTS me to think it's a cow. I've been waiting for this my whole life."]] if not again else [["Norb", "One, two, three... thirteen. That's right now. But he's asked me to try anyway. He says it keeps him sharp."]])
 	if twist == "friend": all = 14
 	await _deal()
 
@@ -59,7 +59,7 @@ func _deal() -> void:
 	if not fast: await g.ui.fade(0.0, 0.3)
 	g.loose()
 	if pal >= 0: g.ui.toast("There's TWO that aren't", "I've got to find the pair of them. Each time.", UI.AMBER)
-	else: g.ui.toast(["Which one ISN'T a cow?", "It's got away. It's mixed itself back IN", "One more time. It's getting GOOD at this"][round_], ["Look at them one by one. If it's TRYING to be a cow, that's him.", "They've started to wander about. Keep track of who I've talked to.", "I'm not looking for what's odd. I'm looking for what's POLITE."][round_], UI.AMBER)
+	else: g.ui.toast(["Which one ISN'T a cow?", "It's got away. It's mixed itself back in", "One more time. It's getting good at this"][round_], ["Look at them one by one. If it's TRYING to be a cow, that's him.", "They've started to wander about. Keep track of who I've talked to.", "I'm not looking for what's odd. I'm looking for what's polite."][round_], UI.AMBER)
 	_sign()
 
 
@@ -111,8 +111,8 @@ func used(id: String) -> bool:
 	if a == 1: return true
 	if i not in [him, pal]:
 		wrong += 1
-		if wrong <= 2: slip("I've shouted at a COW.")
-		await say([["Norb", ["GOTCHA! ...That's an udder. That's a real UDDER. I'm so sorry, ma'am.", "GOTCHA! ...No. She's crying. Is she CRYING? It's a fly. Oh, thank God.", "GOTCHA! ...She's a cow. She's a cow, and now she's a cow with a STORY."][wrong % 3]]])
+		if wrong <= 2: slip("I've shouted at a cow.")
+		await say([["Norb", ["GOTCHA! ...That's an udder. That's a real udder. I'm so sorry, ma'am.", "GOTCHA! ...No. She's crying. Is she crying? It's a fly. Oh, thank God.", "GOTCHA! ...She's a cow. She's a cow, and now she's a cow with a story."][wrong % 3]]])
 		return true
 	if pal >= 0: # that's one. There's still the other
 		if i == him:
@@ -121,7 +121,7 @@ func used(id: String) -> bool:
 		pal = -1
 		g.place.remove(id)
 		Sound.play("alert")
-		await say([["Norb", ["GOTCHA! One down. It's gone over the FENCE. It said \"excuse me\" to the fence.", "GOTCHA! That's one. Where's your FRIEND?", "GOTCHA! It's running. It's holding its own UDDER."][round_]]])
+		await say([["Norb", ["GOTCHA! One down. It's gone over the fence. It said \"excuse me\" to the fence.", "GOTCHA! That's one. Where's your friend?", "GOTCHA! It's running. It's holding its own udder."][round_]]])
 		return true
 	await _him()
 	return true
@@ -131,7 +131,7 @@ func _him() -> void:
 	Sound.play("alert")
 	hours((round_ + 1) / 3.0)
 	if round_ < 2:
-		await say([["Norb", "GOTCHA!"], [null, "moo"], ["Norb", ["It's RUNNING! It's running on its BACK legs! It's gone in with the OTHERS!", "It curtsied. It CURTSIED, and it ran off. Cows don't CURTSY!"][round_]]])
+		await say([["Norb", "GOTCHA!"], [null, "moo"], ["Norb", ["It's RUNNING! It's running on its back legs! It's gone in with the OTHERS!", "It curtsied. It curtsied, and it ran off. Cows don't CURTSY!"][round_]]])
 		await _deal()
 		return
 	g.ui.banner("", Color.WHITE)
@@ -140,17 +140,17 @@ func _him() -> void:
 		herd(g.place, 12)
 		await Nights.finish("farm", slips)
 		return
-	await say([["Norb", "GOTCHA. And I've got your TAIL."], ["Norb", "..."], ["Norb", "It's come OFF."], [null, "pop"]])
+	await say([["Norb", "GOTCHA. And I've got your tail."], ["Norb", "..."], ["Norb", "It's come off."], [null, "pop"]])
 	var at: Vector3 = g.place.things["nw_cow%d" % him].at
 	g.place.remove("nw_cow%d" % him)
 	var st := g.place.person("Regular Steve", at.x, at.z, 0)
 	g.face(g.norb, st)
-	await say([["Regular Steve", "HELLO, NORBERT. I AM A COW."], ["Norb", "STEVE?"], ["Regular Steve", "I AM ALSO STEVE. IT IS A COMMON NAME FOR A COW."], ["Norb", "What are you DOING here? Is it the milk? Are you doing something to the MILK?"], ["Regular Steve", "NO. I AM GOING TO SLEEP."], ["Norb", "You've got a house. You've got a BED. I've seen it through the window."],
+	await say([["Regular Steve", "Hello, Norbert. I AM A COW."], ["Norb", "STEVE?"], ["Regular Steve", "I AM ALSO STEVE. IT IS A COMMON NAME FOR A COW."], ["Norb", "What are you DOING here? Is it the milk? Are you doing something to the milk?"], ["Regular Steve", "NO. I AM GOING TO SLEEP."], ["Norb", "You've got a house. You've got a bed. I've seen it through the window."],
 		["Regular Steve", "THE BED IS VERY GOOD. IT IS FOR ONE."], ["Regular Steve", "WHERE I GREW UP, WE SLEPT IN A PILE. MY MOTHER. MY OTHER MOTHER. MY UNCLES. YOU COULD NOT TELL WHOSE ARM IT WAS."], ["Regular Steve", "HERE, EVERYBODY SAYS \"GOOD NIGHT\", AND SHUTS A DOOR."], ["Regular Steve", "I SHUT MINE. I LIE DOWN NORMALLY. IT IS SO QUIET. SO I COME HERE. THEY DO NOT MIND ABOUT ARMS."],
-		["Norb", "..."], ["Norb", "I sleep under a VENT. So I can hear my mom's TV."], ["Regular Steve", "YES. YOU SEE."]])
+		["Norb", "..."], ["Norb", "I sleep under a vent. So I can hear my mom's TV."], ["Regular Steve", "YES. YOU SEE."]])
 	var i := await choose(["Give him an ear tag of his own. \"13\".", "\"I'll tell Gus it was the wind. Go back to bed, Steve.\" (and point at the cows)"])
 	Nights.put("end_farm", i + 1)
-	await say([["Regular Steve", "IT HAS A NUMBER. I AM ON THE LIST."], ["Norb", "Gus'll count thirteen. And he'll be RIGHT. It's better for everybody."], ["Regular Steve", "I DO NOT KNOW WHAT MY FACE IS DOING."], ["Norb", "It's smiling, Steve. It's nearly the right way UP."]] if i == 0 else [["Regular Steve", "THE WIND. YES. I AM OFTEN THAT."], ["Norb", "There's a gap next to that brown one."], ["Regular Steve", "THAT IS DEBORAH. SHE SAVED IT."]])
+	await say([["Regular Steve", "IT HAS A NUMBER. I AM ON THE LIST."], ["Norb", "Gus'll count thirteen. And he'll be right. It's better for everybody."], ["Regular Steve", "I DO NOT KNOW WHAT MY FACE IS DOING."], ["Norb", "It's smiling, Steve. It's nearly the right way up."]] if i == 0 else [["Regular Steve", "THE WIND. YES. I AM OFTEN THAT."], ["Norb", "There's a gap next to that brown one."], ["Regular Steve", "THAT IS DEBORAH. SHE SAVED IT."]])
 	g.place.drop("Regular Steve")
 	g.place.person("Regular Steve", 12.4, 12.6, 150, "lie")
 	await Nights.finish("farm", slips)
@@ -173,7 +173,7 @@ func mime() -> void:
 		s.right = 0
 		await say([["Norb", lines[i]]])
 		wrong = 1
-		slip("I've shouted at a COW.")
+		slip("I've shouted at a cow.")
 		fast = true
 	if pal >= 0: await s.use("nw_cow%d" % (pal if randf() < 0.5 else him))
 	await s.use("nw_cow%d" % him)

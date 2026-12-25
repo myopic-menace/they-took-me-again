@@ -6,8 +6,8 @@ extends RefCounted
 ## "five" the hand he's picked, "cups" tournaments won, "gilt" cards with a gold edge.
 
 const NAMES := {"The Box": "ffb0b0"}
-const HATS := [["mt_cardhelm", "The Captain's Helmet", "Made of the box a second box came in. Not THE box. Obviously not THE box.", "won"]]
-const MEDALS := {"mt_set": ["All Thirty Six", "In order. In sleeves. In a DRAWER.", "Find every Monster of the Midwest."], "mt_shut": ["Never Opened", "I have wanted things before. I've never NOT had them this hard.", "Leave something shut. Repeatedly."], "mt_wins": ["Who'd Win", "Me. I would.", "Beat everybody in town at cards."], "mt_cup": ["Kitchen Table Champion", "It's a mug. It's got a handle. It COUNTS.", "Win the Kitchen Table Open."], "mt_gold": ["Gilt Trip", "I've got a dozen gold ones. I've got gold on my FACE.", "Put a gold edge on twelve cards."]}
+const HATS := [["mt_cardhelm", "The Captain's Helmet", "Made of the box a second box came in. Not THE box. Obviously not the box.", "won"]]
+const MEDALS := {"mt_set": ["All Thirty Six", "In order. In sleeves. In a drawer.", "Find every Monster of the Midwest."], "mt_shut": ["Never Opened", "I have wanted things before. I've never NOT had them this hard.", "Leave something shut. Repeatedly."], "mt_wins": ["Who'd Win", "Me. I would.", "Beat everybody in town at cards."], "mt_cup": ["Kitchen Table Champion", "It's a mug. It's got a handle. It counts.", "Win the Kitchen Table Open."], "mt_gold": ["Gilt Trip", "I've got a dozen gold ones. I've got gold on my face.", "Put a gold edge on twelve cards."]}
 const RARE := ["Common", "Odd", "Rare", "Foil"]
 const TINT := ["8a9a7a", "c8963a", "8a5ab8", "4ab8c8"]
 const STATS := ["Dread", "Appetite", "Paperwork"]
@@ -47,7 +47,7 @@ const CARDS := [
 	["The Unanswered Door", 2, 9, 1, 8, ["tall", "7a4a34", 1, 0, ""], "Don't. They'll go away. They've never gone away."],
 	["Moon, Close Up", 2, 9, 3, 6, ["ball", "e8e4c8", 2, 0, "crater"], "It's fine. It just wanted a better look."],
 	["Grandma Lightning", 2, 9, 8, 5, ["ball", "f0d860", 2, 2, "curl"], "Struck eleven times. Still drives."],
-	["The First Fedora", 3, 9, 7, 9, ["blob", "26262c", 2, 0, "fedora"], "It wasn't made. It was FOUND. On a rock. In the rain."],
+	["The First Fedora", 3, 9, 7, 9, ["blob", "26262c", 2, 0, "fedora"], "It wasn't made. It was found. On a rock. In the rain."],
 	["Your Mother, 50 Feet Tall", 3, 9, 9, 9, ["tall", "c87a8a", 2, 2, "curl"], "She isn't angry. She's just very, very large."],
 ]
 ## Packs, lying about where somebody would have dropped one: outside where they're sold, under a bench, by the swings. [place, x, z]
@@ -57,12 +57,12 @@ const PACKS := [["basement", 3.4, 6.7], ["pudding", 7.0, 31.0], ["pudding", 31.4
 ## Loose figures: [id, name, place, x, z, colours, what he thinks]
 const FIGS := [
 	["timmy", "Sidekick Timmy", "pudding", 12.4, 47.2, ["e8c848", "3a6aa8"], "Sidekick Timmy. He's missing an arm. In the show he's missing the OTHER arm."],
-	["accountant", "The Accountant", "pudding", 67.8, 36.8, ["6a6a74", "3a3a44"], "The Accountant! He was in one episode. He did Vex's TAXES. It was the best episode."],
-	["gloop", "General Gloop", "farm", 24.0, 31.0, ["6ab84a", "3a6a2a"], "General Gloop. A cow's been at him. He looks BETTER."],
+	["accountant", "The Accountant", "pudding", 67.8, 36.8, ["6a6a74", "3a3a44"], "The Accountant! He was in one episode. He did Vex's taxes. It was the best episode."],
+	["gloop", "General Gloop", "farm", 24.0, 31.0, ["6ab84a", "3a6a2a"], "General Gloop. A cow's been at him. He looks better."],
 	["quasar", "Lady Quasar", "east", 25.0, 28.0, ["c84ab8", "e8c8e8"], "Lady Quasar. My first love. She had six points of articulation."],
 	["horse", "Vex's Horse, Horse", "fair", 23.0, 44.0, ["a87848", "6a4428"], "It's called Horse. It's a horse. The writers were tired."],
-	["landlord", "The Moon Landlord", "mall", 25.0, 18.0, ["c8c4b8", "8a4a3a"], "The Moon Landlord. Pull the string, and he raises the RENT."],
-	["mother", "Captain Vex's Mother", "lake", 48.0, 30.0, ["d87a8a", "e8e0d0"], "They made a figure of his MOTHER. She comes with a tiny sandwich."],
+	["landlord", "The Moon Landlord", "mall", 25.0, 18.0, ["c8c4b8", "8a4a3a"], "The Moon Landlord. Pull the string, and he raises the rent."],
+	["mother", "Captain Vex's Mother", "lake", 48.0, 30.0, ["d87a8a", "e8e0d0"], "They made a figure of his mother. She comes with a tiny sandwich."],
 	["lamp", "A Lamp (Rare)", "hill", 22.6, 20.6, ["f0e0a0", "8a6a4a"], "It's just the lamp from his office. They made four. FOUR."],
 ]
 ## Who plays, in the order they're hard: [who, what they always go for (or -1), how strong, hello, when he wins, when he doesn't]
@@ -73,7 +73,7 @@ const TABLE := [
 	["Gus", 1, 1, "I only play the ones with legs.", "Cow could've told you that. Cow DID tell you that.", "Shouldn't have led with the boat, son."],
 	["Sheriff Buckley", 0, 1, "Is this gambling? I'd have to look it up. I'm not going to look it up.", "I'm letting you off with a win.", "That's one for the law."],
 	["Ms. Quill", 2, 2, "I have been sorting these since you were eleven, Mr. Plunkett.", "Hm. I'll make a note. In pencil.", "Paperwork, Mr. Plunkett. It always comes down to paperwork."],
-	["Mrs. Hendershot", 0, 2, "I've been watching you play. All week. With binoculars.", "3:14 PM. I lost. I'm leaving that OUT.", "3:14 PM. He picked the boat. AGAIN."],
+	["Mrs. Hendershot", 0, 2, "I've been watching you play. All week. With binoculars.", "3:14 PM. I lost. I'm leaving that out.", "3:14 PM. He picked the boat. AGAIN."],
 	["Regular Steve", -1, 3, "I ENJOY THE GAME OF RECTANGLES.", "YOUR RECTANGLES WERE BETTER RECTANGLES.", "MY RECTANGLE HAD THE BIGGER NUMBER. IS THAT GOOD."],
 	["Mom", -1, 3, "Oh, are we playing? I'll get my deck, hon.", "Well done, sweetie. I wasn't even letting you.", "Sorry, hon. Do you want the crusts cut off your sandwich?"],
 ]
@@ -100,19 +100,19 @@ const TWISTS := {
 	"under": ["Underdogs", "Every common card gets 3 more."],
 	"open": ["Nothing Up My Sleeve", "Their cards are face up. So is their face."]}
 const VEX := {
-	"look": ["Captain Vex. First run. 1989. He's got a cape. I can see a CORNER of the cape.", "There's a sticker. \"PRESS HERE TO HEAR VEX.\" Through the PLASTIC. Nobody's ever pressed it. Nobody EVER will.", "His little hand's up against the window. He isn't waving. It's the packaging.", "The back says there's a secret compartment. It doesn't say what's IN it. It just says there's ONE."],
-	"shake": ["Something rattled. Something in there's LOOSE. Is it him? Is it an accessory? Is it his FOOT?", "I'm not shaking it. I'm holding it, and I'M shaking.", "It rattled twice. There are supposed to be THREE accessories.", "It's stopped rattling. That's WORSE."],
-	"light": ["I can see a shape. It's him, or it's the instructions.", "If I hold it up to the bulb, there's a shadow that isn't on the LIST.", "He's facing the wrong way. He was facing the RIGHT way.", "I can read some of the leaflet. Backwards. It says \"MAY\". May WHAT?"],
-	"smell": ["1989. It smells like 1989. Carpet, and hope.", "I've got my nose on the seal. I'm not opening it. This is just what LOVE looks like.", "It's changed. It's getting fainter. He's running OUT."],
+	"look": ["Captain Vex. First run. 1989. He's got a cape. I can see a CORNER of the cape.", "There's a sticker. \"PRESS HERE TO HEAR VEX.\" Through the plastic. Nobody's ever pressed it. Nobody EVER will.", "His little hand's up against the window. He isn't waving. It's the packaging.", "The back says there's a secret compartment. It doesn't say what's IN it. It just says there's one."],
+	"shake": ["Something rattled. Something in there's loose. Is it him? Is it an accessory? Is it his foot?", "I'm not shaking it. I'm holding it, and I'M shaking.", "It rattled twice. There are supposed to be THREE accessories.", "It's stopped rattling. That's worse."],
+	"light": ["I can see a shape. It's him, or it's the instructions.", "If I hold it up to the bulb, there's a shadow that isn't on the list.", "He's facing the wrong way. He was facing the RIGHT way.", "I can read some of the leaflet. Backwards. It says \"MAY\". May WHAT?"],
+	"smell": ["1989. It smells like 1989. Carpet, and hope.", "I've got my nose on the seal. I'm not opening it. This is just what LOVE looks like.", "It's changed. It's getting fainter. He's running out."],
 }
 const NEARLY := [
 	[["Norb", "I'm just resting my thumb on the flap."], ["Norb", "It's a thumb. It lives on my hand. It's allowed to rest."], ["Norb", "...NO."]],
-	[["Norb", "What if I opened it PERFECTLY? And closed it PERFECTLY?"], ["Norb", "There's a man in Dayton who tried that. He sells insurance now."]],
-	[["Norb", "The tape's lifting. By ITSELF. If it opened by itself, that's not ME."], ["Norb", "..."], ["Norb", "I've pressed it back down. My thumbs aren't allowed in that room anymore."]],
-	[["Norb", "I could cut the BOTTOM. Nobody ever looks at the bottom."], ["Mom", "Everything all right down there, hon?"], ["Norb", "NOTHING'S HAPPENING, MOTHER."]],
-	[["Norb", "I had the dream again. I opened it. There was a smaller box."], ["Norb", "And in the smaller box there was a tiny ME. And he was holding a BOX."]],
-	[["Norb", "Think about it logically. He's a toy. Toys want to be played with. Everybody's seen that MOVIE."], ["Norb", "He's not a toy. He's an INVESTMENT. He doesn't want ANYTHING."]],
-	[["Mom", "Is that the one from the closet? I can get you the good scissors."], ["Norb", "PUT THEM DOWN. Put them down, and walk BACKWARD."], ["Mom", "They're only for coupons, sweetie."]],
+	[["Norb", "What if I opened it perfectly? And closed it perfectly?"], ["Norb", "There's a man in Dayton who tried that. He sells insurance now."]],
+	[["Norb", "The tape's lifting. By itself. If it opened by itself, that's not me."], ["Norb", "..."], ["Norb", "I've pressed it back down. My thumbs aren't allowed in that room anymore."]],
+	[["Norb", "I could cut the bottom. Nobody ever looks at the bottom."], ["Mom", "Everything all right down there, hon?"], ["Norb", "NOTHING'S HAPPENING, MOTHER."]],
+	[["Norb", "I had the dream again. I opened it. There was a smaller box."], ["Norb", "And in the smaller box there was a tiny me. And he was holding a box."]],
+	[["Norb", "Think about it logically. He's a toy. Toys want to be played with. Everybody's seen that movie."], ["Norb", "He's not a toy. He's an INVESTMENT. He doesn't want anything."]],
+	[["Mom", "Is that the one from the closet? I can get you the good scissors."], ["Norb", "PUT THEM DOWN. Put them down, and walk backward."], ["Mom", "They're only for coupons, sweetie."]],
 	[["Norb", "I know what this is. It isn't about what's in the box."], ["Norb", "It's that she got me the right one. She stood in a line. She got the RIGHT one. And as long as it's shut, it's still my birthday."], ["Norb", "..."], ["Norb", "I'm getting it a second box."]],
 ]
 
@@ -288,13 +288,13 @@ static func _pack(s: Story, k: int) -> void:
 	g.near = ""
 	G.save()
 	if first:
-		await g.talk([["Norb", "Monsters of the Midwest. It's SEALED. I haven't seen one of these since I was eight."], ["Norb", "I had all thirty six. I lent them to somebody. I can't remember who. I've been to three HYPNOTISTS."]])
+		await g.talk([["Norb", "Monsters of the Midwest. It's sealed. I haven't seen one of these since I was eight."], ["Norb", "I had all thirty six. I lent them to somebody. I can't remember who. I've been to three HYPNOTISTS."]])
 	await g.play(Open.new({"cards": l, "new": new_}))
 	g.ui.toast("Monsters of the Midwest: %d of %d" % [found(), CARDS.size()], "Packs left out there: %d" % (PACKS.size() - sub("packs").size()), Color("ffb070"))
 	if first:
-		await g.talk([["Norb", "There'll be more. People drop things. People have always been CARELESS with what matters."], ["Norb", "And half this town's got a few at the back of a drawer. I'll ask. Politely. With my ELBOWS."]])
+		await g.talk([["Norb", "There'll be more. People drop things. People have always been CARELESS with what matters."], ["Norb", "And half this town's got a few at the back of a drawer. I'll ask. Politely. With my elbows."]])
 		if g.place.key == "basement": _shelf(g.place)
-	else: g.bark(Fresh.of(["The gum's from 1989. I've left it in. It's a WITNESS.", "A double. That isn't a waste. That's CURRENCY.", "I opened that with my teeth. Like a gentleman.", "I know this ink. They only made that blue for ONE summer.", "Nine commons, and a coupon. The coupon's from a DIFFERENT country.", "I sorted them by how they made me feel. Then by number.", "They've spelled \"gauntlet\" wrong. That's either a mistake, or it's RETIREMENT.", "I kept the wrapper flat. You never know. I've got forty of them, never knowing."]))
+	else: g.bark(Fresh.of(["The gum's from 1989. I've left it in. It's a witness.", "A double. That isn't a waste. That's CURRENCY.", "I opened that with my teeth. Like a gentleman.", "I know this ink. They only made that blue for ONE summer.", "Nine commons, and a coupon. The coupon's from a DIFFERENT country.", "I sorted them by how they made me feel. Then by number.", "They've spelled \"gauntlet\" wrong. That's either a mistake, or it's retirement.", "I kept the wrapper flat. You never know. I've got forty of them, never knowing."]))
 	_all(s)
 
 
@@ -302,7 +302,7 @@ static func _pack(s: Story, k: int) -> void:
 static func _all(s: Story) -> void:
 	if found() < CARDS.size() or figs() < FIGS.size() or box().get("all", false): return
 	box()["all"] = true
-	await s.g.talk([["Norb", "That's it. That's ALL of them. Every card. Every small plastic person."], ["Norb", "I thought I'd feel different. I feel exactly the same, but in ORDER."]])
+	await s.g.talk([["Norb", "That's it. That's ALL of them. Every card. Every small plastic person."], ["Norb", "I thought I'd feel different. I feel exactly the same, but in order."]])
 	await s._new_hat("mt_cardhelm")
 
 
@@ -341,7 +341,7 @@ static func _swap(s: Story, of: Array) -> void:
 	var g := s.g
 	var who: String = of[1]
 	if spare() == 0:
-		await g.talk([[who, "What have you got for it?"], ["Norb", "I've only got ONE of each. I can't break up a FAMILY."], ["Norb", "I need some doubles. There are packs all over town."]])
+		await g.talk([[who, "What have you got for it?"], ["Norb", "I've only got ONE of each. I can't break up a family."], ["Norb", "I need some doubles. There are packs all over town."]])
 		return
 	var tries := sub("offers")
 	var n := int(tries.get(str(of[0]), 0))
@@ -365,14 +365,14 @@ static func _swap(s: Story, of: Array) -> void:
 		else:
 			box()["fakes"] = int(box().get("fakes", 0)) + 1
 			Sound.play("bad")
-			await g.talk([["Norb", "Pleasure doing BUSINESS."], ["Norb", "...Wait."], ["Norb", "%s It's a FAKE. I've been had, by somebody who doesn't know they've had me." % m.why()], [who, "Is it? Oh, no. I'll see if there's another one."]])
+			await g.talk([["Norb", "Pleasure doing business."], ["Norb", "...Wait."], ["Norb", "%s It's a fake. I've been had, by somebody who doesn't know they've had me." % m.why()], [who, "Is it? Oh, no. I'll see if there's another one."]])
 			if int(box().fakes) % 2 == 0: await _fakes(s)
 	elif real:
-		await g.talk([["Norb", "Nice try. That's a FAKE."], [who, "Is it? It's been in the family for years."], ["Norb", "...It's real. I can see that now. From over HERE."], [who, "Well, I'll hang on to it. Come back when you're less sure of yourself."]])
+		await g.talk([["Norb", "Nice try. That's a fake."], [who, "Is it? It's been in the family for years."], ["Norb", "...It's real. I can see that now. From over here."], [who, "Well, I'll hang on to it. Come back when you're less sure of yourself."]])
 	else:
 		G.cred += 1
 		Traits.learn("detect", 4.0)
-		await g.talk([["Norb", "%s It's a fake!" % m.why()], [who, "Well, I never. You've got an eye, hon." if who in ["Wanda", "Mom"] else "Huh. You can tell that from THERE?"], ["Norb", "I've got TWO eyes. And they've both been hurt."], [who, "I think there's another one somewhere. Ask me again."]])
+		await g.talk([["Norb", "%s It's a fake!" % m.why()], [who, "Well, I never. You've got an eye, hon." if who in ["Wanda", "Mom"] else "Huh. You can tell that from there?"], ["Norb", "I've got TWO eyes. And they've both been hurt."], [who, "I think there's another one somewhere. Ask me again."]])
 	_all(s)
 	G.save()
 
@@ -382,7 +382,7 @@ static func _fakes(s: Story) -> void:
 	var l := missing(1)
 	if l.is_empty(): return
 	gain(l[0])
-	await s.g.talk([["Norb", "There's a man on the forum who collects FAKES. \"GenuineGerry\". He says they're the only ones nobody's faked."], ["Norb", "Two of mine for one of his. It was a good trade. I've washed my hands TWICE."]])
+	await s.g.talk([["Norb", "There's a man on the forum who collects fakes. \"GenuineGerry\". He says they're the only ones nobody's faked."], ["Norb", "Two of mine for one of his. It was a good trade. I've washed my hands twice."]])
 	s.g.ui.toast("%s (%d of %d)" % [CARDS[l[0] - 1][0], found(), CARDS.size()], "From GenuineGerry. It came in a sock.", Color("ffb070"))
 
 
@@ -436,7 +436,7 @@ static func open_(s: Story) -> void:
 			else: return
 		var m := Duel.new({"who": q[0], "likes": q[1], "strong": q[2], "twist": rule})
 		if await g.play(m) < 1.0:
-			await g.talk([[q[0], q[5]], ["Norb", ["Out in the first round. To somebody I INVITED.", "Two rounds. I peaked at ONE.", "One off the final. I could smell the MUG.", "Second. Second's just first, for people who've got a MOTHER."][k]]])
+			await g.talk([[q[0], q[5]], ["Norb", ["Out in the first round. To somebody I invited.", "Two rounds. I peaked at one.", "One off the final. I could smell the mug.", "Second. Second's just first, for people who've got a mother."][k]]])
 			return
 		Sound.play("good")
 	var first := int(box().get("cups", 0)) == 0
@@ -445,8 +445,8 @@ static func open_(s: Story) -> void:
 	if first:
 		G.points += 2
 		G.cred += 2
-		await g.talk([["Mom", "And the winner is my little boy! I've got you a mug, hon."], ["Norb", "It says \"WORLD'S OKAYEST GOLFER\"."], ["Mom", "It was that or the one with the chip."], ["Norb", "I'll treasure it. I'll never drink from it. I might drink from it ONCE."]])
-	else: g.bark(Fresh.of(["Still the champion. The sandwiches were stale. VICTORY wasn't.", "They keep coming back. I keep having better RECTANGLES.", "I'd like to thank me."]))
+		await g.talk([["Mom", "And the winner is my little boy! I've got you a mug, hon."], ["Norb", "It says \"WORLD'S OKAYEST GOLFER\"."], ["Mom", "It was that or the one with the chip."], ["Norb", "I'll treasure it. I'll never drink from it. I might drink from it once."]])
+	else: g.bark(Fresh.of(["Still the champion. The sandwiches were stale. VICTORY wasn't.", "They keep coming back. I keep having better rectangles.", "I'd like to thank me."]))
 	Sound.play("win")
 	g.ui.toast("Kitchen Table Champion", "Three spare cards%s." % (", two Good Boy Points, and a mug" if first else ""), Color("ffb070"))
 	if g.place.key == "basement": _shelf(g.place)
@@ -469,9 +469,9 @@ static func _gift(s: Story) -> void:
 		["Norb", "\"To Norbert. Happy 6th birthday. Hid it too well! Love, Mom.\""]])
 	Sound.play("clue")
 	await g.talk([
-		["Norb", "It's him. It's Captain Vex. First run. In the BOX. It's never been opened."],
+		["Norb", "It's him. It's Captain Vex. First run. In the box. It's never been opened."],
 		["Mom", "Oh! You found it! I turned this house upside down for that, hon. I stood in line four hours."],
-		["Norb", "Mother. Do you know what this is WORTH?"],
+		["Norb", "Mother. Do you know what this is worth?"],
 		["Mom", "It was $6.99, sweetie. Aren't you going to open it?"],
 		["Norb", "..."],
 		["Norb", "I must NEVER open it."]])
@@ -792,7 +792,7 @@ class Binder extends Mini:
 			Mint.box()["five"] = five.duplicate()
 		elif Mint.gild(n):
 			Sound.play("win")
-			said = "GOLD. He did it with a pen. I'd like to know where he got the PEN."
+			said = "GOLD. He did it with a pen. I'd like to know where he got the pen."
 			G.save()
 		elif not Mint.sub("gilt").has(str(n)):
 			said = "I need three spares for a gold edge. I've got %d." % Mint.spare()
@@ -856,8 +856,8 @@ class Loupe extends Mini:
 		"name": ["The printer is GRUBB & SONS. Two Bs.", "\"GRUB & SONS\". One B."],
 		"year": ["It says 1989.", "1998. The factory burned down in 1990."],
 		"cherry": ["The little pudding has a cherry.", "There's no CHERRY on the pudding."],
-		"looks": ["They all look to the RIGHT.", "It's looking LEFT. They never look left."],
-		"eleven": ["No number is over 9.", "An appetite of ELEVEN? It only goes to nine."]}
+		"looks": ["They all look to the right.", "It's looking left. They never look left."],
+		"eleven": ["No number is over 9.", "An appetite of eleven? It only goes to nine."]}
 	var bad := ""
 	var lens := Vector2(300, 200)
 	var asking := false

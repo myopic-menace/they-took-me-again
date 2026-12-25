@@ -8,34 +8,34 @@ const LOOKS := {KID: {"skin": "d8a078", "hair": "3a2a22", "hair_style": "short",
 const NAMES := {KID: "ffd86a"}
 const EVERY := 1300.0 # seconds between visits
 const CUT := 500.0 # and after one that Norb walked out on
-const MEDALS := {"smallguest": ["Open House", "Nobody let him in. Nobody EVER lets him in. He's just IN.", "Show somebody small around the basement, three times."]}
+const MEDALS := {"smallguest": ["Open House", "Nobody let him in. Nobody EVER lets him in. He's just in.", "Show somebody small around the basement, three times."]}
 
 ## [what he's looking at, what he says, how it goes if he's talked to]
 const TOUR := [
-	["pc", "Is that a TV?", [["Norb", "It's a COMMAND CENTER."], [KID, "Has it got cartoons?"], ["Norb", "..."], ["Norb", "It's got TWO."]]],
-	["minifridge", "You've got a small fridge.", [["Norb", "It's a full size fridge. For a BASEMENT."], [KID, "I'm small too."], ["Norb", "...It's a very good size to BE."]]],
-	["cork", "Who did all the string?", [["Norb", "I did. It all CONNECTS."], [KID, "We did that with yarn. You get a sticker."], ["Norb", "What KIND of sticker?"], [KID, "A frog."], ["Norb", "...I've been doing this for NOTHING."]]],
+	["pc", "Is that a TV?", [["Norb", "It's a COMMAND CENTER."], [KID, "Has it got cartoons?"], ["Norb", "..."], ["Norb", "It's got two."]]],
+	["minifridge", "You've got a small fridge.", [["Norb", "It's a full size fridge. For a basement."], [KID, "I'm small too."], ["Norb", "...It's a very good size to be."]]],
+	["cork", "Who did all the string?", [["Norb", "I did. It all CONNECTS."], [KID, "We did that with yarn. You get a sticker."], ["Norb", "What KIND of sticker?"], [KID, "A frog."], ["Norb", "...I've been doing this for nothing."]]],
 	["toys", "Can I play with these?", [["Norb", "They're COLLECTIBLES. You don't play with them. You LOOK at them."], [KID, "Is that why they're sad?"], ["Norb", "..."], ["Norb", "Ten minutes. SUPERVISED."]]],
 	["radio", "What's this one do?", [["Norb", "It listens to the stars."], [KID, "What do they say?"], ["Norb", "\"Ksssshhhh.\""], [KID, "My baby sister says that."], ["Norb", "...How LONG has she been saying it?"]]],
-	["treadmill", "What's this for?", [["Norb", "It's for clothes."], [KID, "It's got a button."], ["Norb", "We don't press the button."], [KID, "What happens?"], ["Norb", "The clothes LEAVE."]]],
+	["treadmill", "What's this for?", [["Norb", "It's for clothes."], [KID, "It's got a button."], ["Norb", "We don't press the button."], [KID, "What happens?"], ["Norb", "The clothes leave."]]],
 	["washer", "It's looking at me.", [["Norb", "It's a WASHING machine."], [KID, "What's it washing?"], ["Norb", "Nothing. It's been off since Sunday."], [KID, "Then why's it looking?"], ["Norb", "...I'll put a towel over it."]]],
-	["bed", "You've got a spaceship bed.", [["Norb", "It's an ADULT spaceship bed."], [KID, "I had one. I got too big."], ["Norb", "That's not a thing that HAPPENS to you. That's a thing you ALLOW."]]],
+	["bed", "You've got a spaceship bed.", [["Norb", "It's an ADULT spaceship bed."], [KID, "I had one. I got too big."], ["Norb", "That's not a thing that HAPPENS to you. That's a thing you allow."]]],
 	["redphone", "Hello? ...It's for you.", [["Norb", "WHO is it?"], [KID, "It's nobody."], ["Norb", "Did they SAY they were nobody?"], [KID, "They went \"mmmmmm\"."], ["Norb", "That's them. That's THEM."]]],
-	["gamechair", "This is my chair now.", [["Norb", "That's the THRONE."], [KID, "It goes around."], ["Norb", "I know it goes around."], [KID, "You do it, then."], ["Norb", "..."], [KID, "You went around really good."], ["Norb", "I've had YEARS."]]],
+	["gamechair", "This is my chair now.", [["Norb", "That's the throne."], [KID, "It goes around."], ["Norb", "I know it goes around."], [KID, "You do it, then."], ["Norb", "..."], [KID, "You went around really good."], ["Norb", "I've had years."]]],
 	["oldtrophies", "Did you win?", [["Norb", "I TOOK PART."], [KID, "My mom says that's when you lose."], ["Norb", "It's when you lose with a LID on it."]]],
-	["litter", "You've got a sandbox!", [["Norb", "That's NOT a sandbox."], [KID, "There's somebody in it."], ["Norb", "He's BUSY. We don't look at him when he's busy."]]],
-	["boiler", "Is that the monster?", [["Norb", "That's the BOILER. The monster's a different corner."], [KID, "Okay."], ["Norb", "You're very calm about it."], [KID, "I've got one too. He's called Dennis."]]],
+	["litter", "You've got a sandbox!", [["Norb", "That's NOT a sandbox."], [KID, "There's somebody in it."], ["Norb", "He's busy. We don't look at him when he's busy."]]],
+	["boiler", "Is that the monster?", [["Norb", "That's the boiler. The monster's a different corner."], [KID, "Okay."], ["Norb", "You're very calm about it."], [KID, "I've got one too. He's called Dennis."]]],
 	["pizza", "You live like a birthday.", [["Norb", "..."], ["Norb", "That's the nicest anybody's ever PUT it."]]],
-	["comics", "Can you read all of these?", [["Norb", "I've read them ALL. Twice. In GLOVES."], [KID, "I can read \"cat\"."], ["Norb", "That's where I started. Look at me now."], [KID, "..."], ["Norb", "You don't have to look for that LONG."]]],
-	["poster", "\"They're out.\"", [["Norb", "\"They're out THERE.\""], [KID, "When are they back?"], ["Norb", "..."], ["Norb", "I've had it up for sixteen years. I've never thought to ASK."]]],
-	["crate89", "Are there that many in it?", [["Norb", "That many WHAT?"], [KID, "It says one thousand nine hundred and eighty nine."], ["Norb", "That's the YEAR."], [KID, "I don't have a year. I've got a Tuesday."]]],
+	["comics", "Can you read all of these?", [["Norb", "I've read them all. Twice. In gloves."], [KID, "I can read \"cat\"."], ["Norb", "That's where I started. Look at me now."], [KID, "..."], ["Norb", "You don't have to look for that long."]]],
+	["poster", "\"They're out.\"", [["Norb", "\"They're out THERE.\""], [KID, "When are they back?"], ["Norb", "..."], ["Norb", "I've had it up for sixteen years. I've never thought to ask."]]],
+	["crate89", "Are there that many in it?", [["Norb", "That many WHAT?"], [KID, "It says one thousand nine hundred and eighty nine."], ["Norb", "That's the year."], [KID, "I don't have a year. I've got a Tuesday."]]],
 ]
 ## What he thinks of it, on the way out: hardly shown round, shown some of it, shown all of it.
 const SAYS := [
 	[[KID, "It's dark."], [KID, "Bye."]],
 	[[KID, "It's good. It smells like a dog."], ["Norb", "We don't HAVE a dog."], [KID, "Okay. Bye."]],
-	[[KID, "When I'm big, I'm going to live in a basement."], ["Norb", "..."], ["Norb", "You'll want to start saving for the FIZZ."], [KID, "Bye, basement man."]]]
-const FACTS := [["@Somebody Small", "You're standing next to an EXPERT. Don't lean on anything."], ["@Somebody Small", "When I was your size, I was bigger. They don't make sizes like that now."], "A child asks three hundred questions a day. I've kept mine UP."]
+	[[KID, "When I'm big, I'm going to live in a basement."], ["Norb", "..."], ["Norb", "You'll want to start saving for the fizz."], [KID, "Bye, basement man."]]]
+const FACTS := [["@Somebody Small", "You're standing next to an expert. Don't lean on anything."], ["@Somebody Small", "When I was your size, I was bigger. They don't make sizes like that now."], "A child asks three hundred questions a day. I've kept mine up."]
 
 static var now := {} # the visit that's going on. If he goes upstairs, it's over
 
@@ -49,7 +49,7 @@ static func people(p: Place) -> void:
 	if p.key != "basement": return
 	for i in mini(num("rocks"), 5):
 		var id := "sg_rock%d" % i
-		if not p.things.has(id): p.put("sg_rock", 1.35, 3.98 + i * 0.22, 60 + i * 12, {"n": i}, {"id": id, "name": "A rock", "look": ["He gave me this. It's a rock. I've had it TESTED. It's a rock.", "Another one. This one's got a FACE. He says it was already on it.", "It's the same as the first one. He says it's its MOTHER.", "This one's a potato. I haven't SAID anything.", "It's painted gold. He said, \"It's for your hat.\" It weighs four POUNDS."][i], "reach": 1.2, "free": true})
+		if not p.things.has(id): p.put("sg_rock", 1.35, 3.98 + i * 0.22, 60 + i * 12, {"n": i}, {"id": id, "name": "A rock", "look": ["He gave me this. It's a rock. I've had it tested. It's a rock.", "Another one. This one's got a face. He says it was already on it.", "It's the same as the first one. He says it's its mother.", "This one's a potato. I haven't SAID anything.", "It's painted gold. He said, \"It's for your hat.\" It weighs four pounds."][i], "reach": 1.2, "free": true})
 
 
 static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
@@ -86,7 +86,7 @@ static func start(g: Game) -> void:
 	box()["next"] = G.seconds + CUT
 	now = {"g": g, "at": p, "l": l, "i": -1, "wait": 3.2, "path": PackedVector3Array(), "shown": 0, "said": false, "kid": null}
 	Sound.play("ding")
-	g.bark(Fresh.of(["That's the front door. Mom'll get it.", "That's the door. It's not for me. It's NEVER for me.", "Somebody's knocking. Mother's got her shoes on. She'll go.", "Someone's at the door. If it's for me, I'm a rumor.", "Knocking. Three knocks. That's a person with PLANS."]) if num("n") == 0 else "That's the front door. That's a very LOW knock.")
+	g.bark(Fresh.of(["That's the front door. Mom'll get it.", "That's the door. It's not for me. It's NEVER for me.", "Somebody's knocking. Mother's got her shoes on. She'll go.", "Someone's at the door. If it's for me, I'm a rumor.", "Knocking. Three knocks. That's a person with plans."]) if num("n") == 0 else "That's the front door. That's a very LOW knock.")
 
 
 static func _go(g: Game, dt: float) -> void:
@@ -139,7 +139,7 @@ static func _there(g: Game) -> void:
 		return
 	kid.face_to(g.place.things[now.l[now.i][0]].at)
 	g.bark(now.l[now.i][1], kid)
-	if kid.position.x > 10.0 and g.norb.position.x < 10.0: g.bark("He's gone around the CORNER.")
+	if kid.position.x > 10.0 and g.norb.position.x < 10.0: g.bark("He's gone around the corner.")
 	now.wait = 7.5
 
 
@@ -152,7 +152,7 @@ static func hello(s: Story, who: String) -> bool:
 	var g := s.g
 	g.face(g.place.folk[KID], g.norb)
 	if not wants("@" + KID):
-		await g.talk([[["Norb", "Does your mother know you're here?"], [KID, "She's outside."], ["Norb", "Does she know you're INSIDE?"], [KID, "She's outside."]], [["Norb", "Whose ARE you?"], [KID, "I'm mine."]], [["Norb", "You can't just walk INTO people's houses."], [KID, "I did, though."]], [["Norb", "Can I HELP you?"], [KID, "No, thank you."]]].pick_random())
+		await g.talk([[["Norb", "Does your mother know you're here?"], [KID, "She's outside."], ["Norb", "Does she know you're inside?"], [KID, "She's outside."]], [["Norb", "Whose ARE you?"], [KID, "I'm mine."]], [["Norb", "You can't just walk INTO people's houses."], [KID, "I did, though."]], [["Norb", "Can I HELP you?"], [KID, "No, thank you."]]].pick_random())
 		return true
 	now.said = true
 	now.shown += 1
@@ -169,7 +169,7 @@ static func _leave(g: Game) -> void:
 	box()["next"] = G.seconds + EVERY
 	kid.face_to(g.norb.position)
 	var gift := n >= 3
-	await g.talk(SAYS[2 if n >= 4 else 1 if n >= 2 else 0] + ([[KID, "This is for you."], ["Norb", "...It's a ROCK."], [KID, "Yes."]] if gift else []))
+	await g.talk(SAYS[2 if n >= 4 else 1 if n >= 2 else 0] + ([[KID, "This is for you."], ["Norb", "...It's a rock."], [KID, "Yes."]] if gift else []))
 	Sound.play("steps")
 	if g.place.folk.has(KID): g.place.drop(KID)
 	if gift:
@@ -178,8 +178,8 @@ static func _leave(g: Game) -> void:
 		G.nerve = minf(1.0, G.nerve + 0.2)
 		if num("rocks") <= 5: G.cred += 1
 	if num("n") == 1: await g.talk([["Mom", "Who was that, sweetie?"], ["Norb", "I thought YOU let him in."], ["Mom", "I thought he was one of yours."]])
-	else: g.bark(Fresh.of(["He never wipes his FEET. ...Neither do I.", "He's shorter than last time. Or I'm TALLER.", "I should lock that door. ...I'm not GOING to.", "He knocked. Nobody's making him. He just DOES.", "I've put the good chair out. I'm not going to mention it."]))
-	if gift: g.ui.toast("A present" if num("rocks") <= 5 else "Another rock", "It's by the little fridge. It's a rock." if num("rocks") <= 5 else "I've put it with the others. It's a QUARRY.", UI.AMBER)
+	else: g.bark(Fresh.of(["He never wipes his feet. ...Neither do I.", "He's shorter than last time. Or I'm taller.", "I should lock that door. ...I'm not GOING to.", "He knocked. Nobody's making him. He just does.", "I've put the good chair out. I'm not going to mention it."]))
+	if gift: g.ui.toast("A present" if num("rocks") <= 5 else "Another rock", "It's by the little fridge. It's a rock." if num("rocks") <= 5 else "I've put it with the others. It's a quarry.", UI.AMBER)
 	Medals.give(g)
 
 

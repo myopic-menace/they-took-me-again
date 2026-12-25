@@ -6,10 +6,10 @@ extends RefCounted
 ##
 ## Extras.box("wv_route"): runs (how many he's finished), best (out of STOPS.size()), told.
 
-const MEDALS := {"wv_route": ["The Whole Number 9", "I've driven the entire route, by heart, with a clean record. I never left the LOT.", "Drive the spare bus at the station until Virgil's happy with it."]}
-const NEWS := {"wv_route": {"when": ["bowl", 7], "in": "pudding", "thing": "wv_bus", "say": ["A spare bus is open", "At the bus station. The door's folded back, and there's nobody in the driver's SEAT."], "c": "e8907a"}}
-const FACTS := [["@Virgil", "He keeps the horn button in his shirt pocket. They let him have it when he left. The new horn's just a STICKER."],
-	"A bus has a bigger steering wheel so that the driver can lean on it and think. It isn't in the MANUAL."]
+const MEDALS := {"wv_route": ["The Whole Number 9", "I've driven the entire route, by heart, with a clean record. I never left the lot.", "Drive the spare bus at the station until Virgil's happy with it."]}
+const NEWS := {"wv_route": {"when": ["bowl", 7], "in": "pudding", "thing": "wv_bus", "say": ["A spare bus is open", "At the bus station. The door's folded back, and there's nobody in the driver's seat."], "c": "e8907a"}}
+const FACTS := [["@Virgil", "He keeps the horn button in his shirt pocket. They let him have it when he left. The new horn's just a sticker."],
+	"A bus has a bigger steering wheel so that the driver can lean on it and think. It isn't in the manual."]
 ## What comes along, and what to do there: -1 is left, 1 is right, 0 is a stop.
 const STOPS := [["The mattress store", 1], ["The big elm", -1], ["Lady with a harp", 0], ["The dog on the porch", -1], ["The low bridge", 1], ["The twins", 0],
 	["The church", 1], ["The yellow house", -1], ["The dip", -1], ["Man with a lamp", 0], ["The feed store", 1], ["The depot", 0]]
@@ -37,12 +37,12 @@ static func use(s: Story, id: String) -> bool:
 		return true
 	var run := num("runs")
 	if run == 0 and not box().get("in_", false):
-		await g.talk([["Norb", "It's open. I'm only going to sit. I want to see what HE sees."], ["Virgil, on the radio", "Number 9, this is the station."], ["Norb", "I didn't touch ANYTHING."], ["Virgil, on the radio", "You've got your seat too far back."],
+		await g.talk([["Norb", "It's open. I'm only going to sit. I want to see what HE sees."], ["Virgil, on the radio", "Number 9, this is the station."], ["Norb", "I didn't touch anything."], ["Virgil, on the radio", "You've got your seat too far back."],
 			["Norb", "Where are you?"], ["Virgil, on the radio", "In the window. Straight ahead of you. ...There's no gas in her, son. There's no engine, either. So where are we going?"], ["Norb", "...Route 9?"], ["Virgil, on the radio", "Then watch me. When I lean, you turn. When I put my hand up, that's a stop, and you get the doors."]])
 		box()["in_"] = true
 		G.save()
 	elif run == 1: await g.talk([["Virgil, on the radio", "Again? All right. I'll be a little slower on the lean. You ought to be learning the road by now."]])
-	elif run == 2: await g.talk([["Virgil, on the radio", "I've got a kettle on. I might not be in the window the whole way."], ["Norb", "Who's going to LEAN?"], ["Virgil, on the radio", "You know the road, son. I'll say what's coming up."]])
+	elif run == 2: await g.talk([["Virgil, on the radio", "I've got a kettle on. I might not be in the window the whole way."], ["Norb", "Who's going to lean?"], ["Virgil, on the radio", "You know the road, son. I'll say what's coming up."]])
 	var m := Drive.new({"run": mini(run, 3)})
 	m.set_meta("once", true)
 	await g.play(m)
@@ -54,12 +54,12 @@ static func use(s: Story, id: String) -> bool:
 		return true
 	box()["runs"] = run + 1
 	match run:
-		0: await g.talk([["Virgil, on the radio", "Four minutes early. I never once got her in early."], ["Norb", "There wasn't any TRAFFIC."], ["Virgil, on the radio", "No. It's a nice time of day for it."]])
+		0: await g.talk([["Virgil, on the radio", "Four minutes early. I never once got her in early."], ["Norb", "There wasn't any traffic."], ["Virgil, on the radio", "No. It's a nice time of day for it."]])
 		1: await g.talk([["Norb", "The man with the lamp. Where does he GO with it?"], ["Virgil, on the radio", "To his sister's. Then he brings it home. It was twelve years before I asked."], ["Norb", "And?"], ["Virgil, on the radio", "She likes to read in the evening. He likes to read at night."]])
 		2:
 			box()["told"] = true
 			G.save()
-			await g.talk([["Virgil, on the radio", "I wasn't in the window from the church on."], ["Norb", "I know. I was watching the WINDOW."], ["Virgil, on the radio", "You got the dip."], ["Norb", "I went \"whee\"."], ["Virgil, on the radio", "I heard. I was in the kitchen with a cup in each hand, and I leaned."],
+			await g.talk([["Virgil, on the radio", "I wasn't in the window from the church on."], ["Norb", "I know. I was watching the window."], ["Virgil, on the radio", "You got the dip."], ["Norb", "I went \"whee\"."], ["Virgil, on the radio", "I heard. I was in the kitchen with a cup in each hand, and I leaned."],
 				["Virgil, on the radio", "There's a coffee can under your seat. Fares that rolled. Twenty two years. You take that, driver."]])
 			Sound.play("win", -6.0)
 			Purse.earn(g, 9, "Fares that rolled under the seat.")
@@ -153,7 +153,7 @@ class Drive extends Mini:
 			word = Fresh.of(["Clean.", "Smooth.", "Right on it.", "Like butter."]) if way != 0 else Fresh.of(["Doors.", "Watch your step.", "Good afternoon."])
 			word_c = UI.GREEN
 			Sound.play("door" if way == 0 else "item", -8.0)
-		else: _wrong("That's a STOP. You turned." if right == 0 else "You opened the doors on a corner." if way == 0 else "That's somebody's lawn.")
+		else: _wrong("That's a stop. You turned." if right == 0 else "You opened the doors on a corner." if way == 0 else "That's somebody's lawn.")
 
 	func _wrong(s: String) -> void:
 		word = s

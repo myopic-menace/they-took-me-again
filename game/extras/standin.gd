@@ -13,34 +13,34 @@ extends RefCounted
 const NEWS := {"standin": {"when": ["card", 7], "in": "pudding", "thing": "si_papers", "say": ["Somebody's got to do it", "The paper route, the crossing, the lost and found. They're all short of a person."], "c": "9ad07a"}}
 const KEEPS := ["standin"]
 const HATS := [["si_cap", "The Regional Cap", "It says \"PRESS\". You're not supposed to press it. I've PRESSED it.", "won"]]
-const MEDALS := {"si_three": ["Pillar Of The Community", "Three stars, three jobs, no contract. That's called being a FREELANCER.", "Get three stars at each of the jobs he stands in for."],
+const MEDALS := {"si_three": ["Pillar Of The Community", "Three stars, three jobs, and I got to keep my own HAT on.", "Get three stars at each of the jobs he stands in for."],
 	"si_grade": ["Employee Of The Year", "They've run out of ways to make it harder. I've asked.", "Get to the top grade at one of them."]}
-const FACTS := ["In New York they used to fold a paper so that it'd fly. Now it's on a PHONE. You can't hit a dog with a PHONE.", "The man who invented the crosswalk never got to the other side. I can't prove that.",
-	"The most common thing on lost and found shelves is one umbrella. Not umbrellas. It's the SAME one.", "The first stop sign was in Detroit. It was white. Nobody stopped. They thought it was SHY.",
-	"Pigeons know when it's safe to cross. They've got the whole street TIMED.", ["pudding", "Every newspaper's upside down to somebody."], ["@Sheriff Buckley", "Finders keepers isn't the law, Sheriff. I've looked it up. It's only a RHYME."]]
+const FACTS := ["In New York they used to fold a paper so that it'd fly. Now it's on a phone. You can't hit a dog with a phone.", "The man who invented the crosswalk never got to the other side. I can't prove that.",
+	"The most common thing on lost and found shelves is one umbrella. Not umbrellas. It's the SAME one.", "The first stop sign was in Detroit. It was white. Nobody stopped. They thought it was shy.",
+	"Pigeons know when it's safe to cross. They've got the whole street timed.", ["pudding", "Every newspaper's upside down to somebody."], ["@Sheriff Buckley", "Finders keepers isn't the law, Sheriff. I've looked it up. It's only a rhyme."]]
 
 const JOBS := {
 	"round": {"name": "The Paper Route", "id": "si_papers", "at": [47.6, 43.3], "thing": "A wagon full of papers", "verb": "Do the paper route",
-		"first": [["Norb", "It's a wagon. There's forty papers in it, and a note. \"BACK'S GONE. SOMEBODY ELSE THROW THEM. R. PAPERBOY.\""], ["Norb", "I've got two arms. I've got a wagon, and it's DOWNHILL. What else is there to know?"]],
+		"first": [["Norb", "It's a wagon. There's forty papers in it, and a note. \"BACK'S GONE. SOMEBODY ELSE THROW THEM. R. PAPERBOY.\""], ["Norb", "I've got two arms. I've got a wagon, and it's downhill. What else is there to know?"]],
 		"how": "The doormat's best. Not the windows. NOT the windows."},
 	"cross": {"name": "The Crossing", "id": "si_sign", "at": [44.7, 36.7], "thing": "A stop sign on a stick", "verb": "Mind the crossing",
-		"first": [["Norb", "\"CROSSING GUARD WANTED. LAST ONE CROSSED.\" There's a sign, on a stick. There's a VEST."], ["Norb", "It says STOP on both sides. I've been waiting my whole life to be this CLEAR."]],
+		"first": [["Norb", "\"CROSSING GUARD WANTED. LAST ONE CROSSED.\" There's a sign, on a stick. There's a vest."], ["Norb", "It says STOP on both sides. I've been waiting my whole life to be this clear."]],
 		"how": "Stop the cars. Wave the people over. Not the other way around."},
 	"lost": {"name": "Lost Property", "id": "si_lost", "at": [82.5, 36.4], "thing": "The lost property table", "verb": "Mind the lost property",
-		"first": [["Norb", "It's the lost property. The Sheriff's lost the man who does it."], ["Norb", "People come up, and they describe things. BADLY. I've been waiting for people to describe things to me since I was SIX."]],
+		"first": [["Norb", "It's the lost property. The Sheriff's lost the man who does it."], ["Norb", "People come up, and they describe things. BADLY. I've been waiting for people to describe things to me since I was six."]],
 		"how": "Listen to what they say. One thing on the shelf fits. Sometimes nothing does."},
 }
 const GRADES := ["First day", "Second day", "They know my name", "Old hand", "Nobody does it better", "It's a calling", "Legend"]
 const TWISTS := {
-	"round": {"wind": ["A BIT OF A BREEZE", "Watch the flag. The papers do."], "fog": ["FOG", "I can see as far as my own feet. They're not on the route."], "sunday": ["THE SUNDAY EDITION", "It's got nine sections. It's like throwing a DOG."], "dogs": ["DOG DAY", "They're all out. They've had a MEETING."], "wet": ["SPRINKLERS", "Every lawn's on. If it lands on grass, it's SOUP. Mats only."]},
-	"cross": {"rush": ["RUSH HOUR", "All seven cars. At the same TIME."], "slick": ["IT'S BEEN RAINING", "They can't stop. They'd LIKE to. Give them more room."], "ducks": ["DUCK SEASON", "They're moving house. All of them. In a LINE."], "jog": ["FUN RUN", "They don't stop. They CAN'T stop. It's for charity."]},
-	"lost": {"fib": ["EVERYBODY'S A BIT WRONG", "One thing each of them says isn't so. Just the ONE."], "back": ["OPPOSITE DAY", "It's all backward. Every WORD of it. It's nobody's fault."], "quiet": ["MUMBLERS", "They only say one thing at a time. I've got to WAIT for it."]},
+	"round": {"wind": ["A BIT OF A BREEZE", "Watch the flag. The papers do."], "fog": ["FOG", "I can see as far as my own feet. They're not on the route."], "sunday": ["THE SUNDAY EDITION", "It's got nine sections. It's like throwing a dog."], "dogs": ["DOG DAY", "They're all out. They've had a meeting."], "wet": ["SPRINKLERS", "Every lawn's on. If it lands on grass, it's soup. Mats only."]},
+	"cross": {"rush": ["RUSH HOUR", "All seven cars. At the same time."], "slick": ["IT'S BEEN RAINING", "They can't stop. They'd LIKE to. Give them more room."], "ducks": ["DUCK SEASON", "They're moving house. All of them. In a line."], "jog": ["FUN RUN", "They don't stop. They CAN'T stop. It's for charity."]},
+	"lost": {"fib": ["EVERYBODY'S A BIT WRONG", "One thing each of them says isn't so. Just the one."], "back": ["OPPOSITE DAY", "It's all backward. Every WORD of it. It's nobody's fault."], "quiet": ["MUMBLERS", "They only say one thing at a time. I've got to WAIT for it."]},
 }
 const PAY := [2, 5, 8, 12]
 const AGAIN := 300.0 # seconds till it's a whole day's pay again
-const DONE := {"round": ["It's all over the STREET. Some of it's in the right houses.", "They've got news. Most of them've got windows.", "That's a good route. I've got ink on my BEARD.", "EVERY one. I don't throw papers. I ADDRESS them."],
-	"cross": ["Everybody's home. Not on the side they WANTED.", "They got over. Some of them said thank you. One of them was a DUCK.", "That's a tidy crossing. I've got an ARM now.", "Not a scratch. Not a HONK. Moses had it easier, he only did it ONCE."],
-	"lost": ["They've all got SOMETHING. It's a start.", "Half of them are happy. The other half have got a new umbrella.", "Nearly all of it's gone home. The shelf looks LONELY.", "All of it. Every one. I looked them in the eye, and I KNEW."]}
+const DONE := {"round": ["It's all over the street. Some of it's in the right houses.", "They've got news. Most of them've got windows.", "That's a good route. I've got ink on my beard.", "EVERY one. I don't throw papers. I address them."],
+	"cross": ["Everybody's home. Not on the side they wanted.", "They got over. Some of them said thank you. One of them was a duck.", "That's a tidy crossing. I've got an ARM now.", "Not a scratch. Not a honk. Moses had it easier, he only did it once."],
+	"lost": ["They've all got something. It's a start.", "Half of them are happy. The other half have got a new umbrella.", "Nearly all of it's gone home. The shelf looks lonely.", "All of it. Every one. I looked them in the eye, and I knew."]}
 
 
 static func box() -> Dictionary: return Extras.box("standin")
@@ -114,7 +114,7 @@ static func use(s: Story, id: String) -> bool:
 	if job == "": return false
 	var g := s.g
 	if not s.cases_open():
-		g.bark("Not NOW. I've got something on already. I've got a whole CASE on.")
+		g.bark("Not now. I've got something on already. I've got a whole CASE on.")
 		return true
 	var j: Dictionary = JOBS[job]
 	if job not in box().get_or_add("met", []):

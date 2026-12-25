@@ -7,12 +7,12 @@ extends RefCounted
 const ASLEEP := "@Sleeper"
 const KEEPS := ["nodoff"]
 const MEDALS := {"nd_many": ["Good Morning To You", "Forty people. And not ONE of them said good morning back.", "Wake up forty people who've nodded off in the street."],
-	"nd_shift": ["The Early Shift", "I saw nine o'clock. From the WRONG SIDE.", "Get to breakfast on one of Wanda's early shifts."]}
-const FACTS := ["You can't catch up on sleep. It's got a head start, and it isn't CARRYING anything.", "A nap's twenty minutes. Any longer and it's a LIFESTYLE.", "Coffee was found by a goat. It ate the berries and it wouldn't go to BED. I've never met a goat I didn't respect.",
-	["@Wanda", "Decaf's still got some caffeine in it, Wanda. A bit. It's like a haunted house with ONE ghost."], ["morning", "People walk in their sleep. Nobody ever says where they were trying to GO."]]
+	"nd_shift": ["The Early Shift", "I saw nine o'clock. From the wrong side.", "Get to breakfast on one of Wanda's early shifts."]}
+const FACTS := ["You can't catch up on sleep. It's got a head start, and it isn't CARRYING anything.", "A nap's twenty minutes. Any longer and it's a lifestyle.", "Coffee was found by a goat. It ate the berries and it wouldn't go to bed. I've never met a goat I didn't respect.",
+	["@Wanda", "Decaf's still got some caffeine in it, Wanda. A bit. It's like a haunted house with ONE ghost."], ["morning", "People walk in their sleep. Nobody ever says where they were trying to go."]]
 ## What's different about it, in turn. The first one's only people.
 const KINDS := ["", "conga", "big", "", "joggers"]
-const WHY := ["Somebody's been at the Goodnight Joe.", "The Goodnight Joe's in the wrong pot AGAIN.", "They've had the biscuit AND the Goodnight Joe.", "Somebody read the town the minutes of the last meeting.", "WPUD's played the whale song. ALL of it."]
+const WHY := ["Somebody's been at the Goodnight Joe.", "The Goodnight Joe's in the wrong pot again.", "They've had the biscuit AND the Goodnight Joe.", "Somebody read the town the minutes of the last meeting.", "WPUD's played the whale song. All of it."]
 const FIRST := 150.0 # seconds from closing the case till the first
 const QUIET := 25.0 # this long with nobody woken up, and they all come to him
 const LIMIT := 210.0
@@ -72,7 +72,7 @@ static func start(g: Game) -> void:
 	g.place._mark_paths()
 	Sound.play("alert", -8.0)
 	Sound.music("decaf")
-	g.bark("They've gone. They're all ASLEEP. Standing UP." if nth == 0 else Fresh.of(["Not AGAIN.", "They're leaning. I can see them LEANING.", "I've got a thermos for this."]))
+	g.bark("They've gone. They're all asleep. Standing up." if nth == 0 else Fresh.of(["Not again.", "They're leaning. I can see them leaning.", "I've got a thermos for this."]))
 	g.ui.toast("Half the street's nodded off", "%s %s throws coffee, in the face. Or walk away. They'll be all right." % [WHY[nth % WHY.size()], Controls.key("lecture")], Color("ffb070"))
 	box()["times"] = nth + 1
 
@@ -96,7 +96,7 @@ static func _go(dt: float, g: Game) -> void:
 	var near := asleep.any(func(q: Dictionary) -> bool: return q.p.position.distance_to(g.norb.position) < 45.0)
 	if n.gone > LIMIT or not near:
 		Astir.note("Half the street nodded off standing up. The sun got in their eyes, and they went home. Nobody's mentioned it.")
-		g.bark("They'll wake up by themselves. PROBABLY." if not near else "The sun's got them. I softened them UP for it.")
+		g.bark("They'll wake up by themselves. PROBABLY." if not near else "The sun's got them. I softened them up for it.")
 		over(g)
 
 
@@ -146,7 +146,7 @@ static func _nodded(g: Game) -> void:
 	Astir.note("You fell asleep in the street, with six people leaning on you. Mrs. Hendershot says you looked peaceful.")
 	g.loose()
 	await g.ui.fade(0.0, 0.6)
-	g.bark("I wasn't asleep. I was UNDERCOVER.")
+	g.bark("I wasn't asleep. I was undercover.")
 
 
 static func people(_p: Place) -> void:
@@ -168,7 +168,7 @@ static func chat(s: Story, who: String) -> Array:
 
 static func _ask(s: Story) -> void:
 	var best := num("best")
-	await s.g.talk([["Wanda", "Four till nine, sugar. The whole town's in my window, and not one of them's got their eyes open."], ["Norb", "What does it PAY?"], ["Wanda", "Pie. And you did %d last time." % best if best > 0 else "Pie, hon. And points, if your mother asks me how you did."]])
+	await s.g.talk([["Wanda", "Four till nine, sugar. The whole town's in my window, and not one of them's got their eyes open."], ["Norb", "What does it pay?"], ["Wanda", "Pie. And you did %d last time." % best if best > 0 else "Pie, hon. And points, if your mother asks me how you did."]])
 	var rows: Array = Decaf.HARD.map(func(q: Array) -> String: return q[0])
 	var i := await s.g.ask(rows + ["\"I'll be ASLEEP at four.\""])
 	s.g.hush()

@@ -6,16 +6,16 @@ extends RefCounted
 
 const INFO := {"name": "For Now", "sign": "FOR NOW", "wide": 4.6, "who": ["Muriel", "Terry", "Tess", "Chet"], "hours": [8, 17, "\"NOTHING IS FOREVER. ASK ABOUT TUESDAYS.\""], "stands": [7.2, 2.4, 0],
 	"wall": "9a94a8", "brick": 9, "trim": "5a4a8a", "floor": "7a7a8a", "floor_p": 4, "paint": "dcd8e4", "light": "eef0ff", "roof": "4a4858",
-	"shut": "Shut. The sign says \"BACK SOON\". It doesn't say WHO.", "poor": "You're $%d short. I think. It's my first day.",
+	"shut": "Shut. The sign says \"BACK SOON\". It doesn't say who.", "poor": "You're $%d short. I think. It's my first day.",
 	"quiet": "There's nothing in the tray. Is there meant to be something in the tray? It's my first day.",
 	"verbs": {"sv_slips": "Take an afternoon's work", "sv_tmchairs": "Look at the chairs", "sv_tmplant": "Look at the plant", "sv_tmwall": "Employee of the month"}}
 const NAMES := {"Muriel": "c8b8f0", "Terry": "c8b8f0", "Tess": "c8b8f0", "Chet": "c8b8f0"}
 const LOOKS := {"Muriel": {"skin": "e8c0a8", "hair": "e0dcd8", "hair_style": "bun", "top": "8a6aa8", "legs": "4a4450", "glasses": "8a3a5a", "tall": 0.9}, "Terry": {"skin": "a87450", "hair": "2a2220", "hair_style": "short", "beard": "tache", "top": "e8e8ec", "tie": "5a4a8a", "legs": "3a3a48", "tall": 1.03},
 	"Tess": {"skin": "e4b090", "hair": "e0b850", "hair_style": "long", "top": "5a8ab0", "legs": "3a3a48", "tall": 0.99}, "Chet": {"skin": "d8a888", "hair": "8a5a3a", "hair_style": "spike", "top": "c8b8a0", "tie": "a83a3a", "legs": "5a5048", "belly": 0.5, "tall": 0.97}}
-const NEWS := {"sv_tm": {"when": ["card", 16], "in": "pudding", "thing": "sv_tm_door", "say": ["A temp agency", "For Now. A job, but only for an AFTERNOON."], "c": "c8b8f0"}}
-const FACTS := ["Somebody invented the paper clip, and everybody else just went ALONG with it.", ["@Muriel", "It's her first day. She was very good at it."], ["@Terry", "It's his first day. The mug says \"TERRY\". So does the one under it. How many Terrys have there BEEN?"], ["@Tess", "It's her first day. She found the light switch. She's MANAGEMENT material."], ["@Chet", "It's his first day. He asked me where the bathroom was. I KNEW. That's power."]]
+const NEWS := {"sv_tm": {"when": ["card", 16], "in": "pudding", "thing": "sv_tm_door", "say": ["A temp agency", "For Now. A job, but only for an afternoon."], "c": "c8b8f0"}}
+const FACTS := ["Somebody invented the paper clip, and everybody else just went ALONG with it.", ["@Muriel", "It's her first day. She was very good at it."], ["@Terry", "It's his first day. The mug says \"TERRY\". So does the one under it. How many Terrys have there been?"], ["@Tess", "It's her first day. She found the light switch. She's MANAGEMENT material."], ["@Chet", "It's his first day. He asked me where the bathroom was. I knew. That's power."]]
 const HELLO := [["*", "Hello! Welcome to For Now. It's my first day."], ["Norb", "Who was here yesterday?"], ["*", "I don't know. They left a note. It says, \"Good luck. It was my first day.\""], ["Norb", "...So who RUNS it?"], ["*", "I think it's a temp."],
-	["*", "Would you like some work? It's only an afternoon. Somebody's got paper, and the paper's in the wrong trays."], ["Norb", "I don't have a job. On PRINCIPLE."], ["*", "It's not a job. It says here it's an \"assignment\"."], ["Norb", "...Go ON."]]
+	["*", "Would you like some work? It's only an afternoon. Somebody's got paper, and the paper's in the wrong trays."], ["Norb", "I don't have a job. On principle."], ["*", "It's not a job. It says here it's an \"assignment\"."], ["Norb", "...Go on."]]
 const TALK := [
 	[["Norb", "What happens at five o'clock?"], ["*", "I go home."], ["Norb", "And who comes back?"], ["*", "...Oh. Nobody's said."]],
 	[["*", "There's a form for quitting. I found forty of them. They're all blank."], ["Norb", "They left before they could FILL them in."]],
@@ -24,12 +24,12 @@ const TALK := [
 	[["*", "I've been here since eight. I'm the longest serving employee."], ["Norb", "How does it feel?"], ["*", "Lonely, at the top. The chair's nice."]]]
 ## Where the paper is: [the place, what the three trays are for, how it went].
 const OFFICES := [
-	["The Bureau of Lost Umbrellas", ["WET", "INSIDE OUT", "DRY"], "There were nine hundred umbrellas. It rained on the way home. I didn't say ANYTHING."],
-	["The Department of Benches", ["SIT", "LEAN", "DON'T"], "They're putting one more in, somewhere. I know where. I've signed a THING."],
-	["Pudding Power & Light, Lost Socks", ["LEFT", "UNKNOWN", "RIGHT"], "It's an electric company. It's got a sock department. Nobody there thinks it's STRANGE."],
+	["The Bureau of Lost Umbrellas", ["WET", "INSIDE OUT", "DRY"], "There were nine hundred umbrellas. It rained on the way home. I didn't say anything."],
+	["The Department of Benches", ["SIT", "LEAN", "DON'T"], "They're putting one more in, somewhere. I know where. I've signed a thing."],
+	["Pudding Power & Light, Lost Socks", ["LEFT", "UNKNOWN", "RIGHT"], "It's an electric company. It's got a sock department. Nobody there thinks it's strange."],
 	["The Office of Small Bridges", ["OVER", "UNDER", "NEITHER"], "\"Neither\" was the biggest pile. I don't want to talk about it."],
-	["The County Echo Registry", ["LOUD", "LOUD", "LOUD"], "I asked where to sign out. Somebody said, \"OUT.\" There was nobody THERE."],
-	["The Committee on Committees", ["YES", "LATER", "NO"], "They're forming a group to look into it. They asked if I was free. I'm never FREE."]]
+	["The County Echo Registry", ["LOUD", "LOUD", "LOUD"], "I asked where to sign out. Somebody said, \"OUT.\" There was nobody there."],
+	["The Committee on Committees", ["YES", "LATER", "NO"], "They're forming a group to look into it. They asked if I was free. I'm never free."]]
 
 
 static func inside(p: Place, x: int, z: int) -> void:
@@ -56,9 +56,9 @@ static func uses(s: Story, id: String) -> bool:
 			if float(Services.box().get("next_tm", 0.0)) != had:
 				Services.add("tm_sent")
 				s.g.bark(OFFICES[k][2])
-		"sv_tmchairs": Services.mull(s, "tmchairs", ["Four chairs. None of them match. They were only meant to be here till FRIDAY.", "I sat down. I felt like I should be going somewhere. That's a very good chair, for what they DO here.", "There's a coat on this one. It's got a name tag in it. It says \"HELLO, I'M\"."])
-		"sv_tmplant": Services.mull(s, "tmplant", ["It's plastic. It's been here longer than anybody. It ought to be in CHARGE.", "Somebody's been watering it. It's PLASTIC. It's wet, plastic, and very loved."])
-		"sv_tmwall": Services.mull(s, "tmwall", ["\"EMPLOYEE OF THE MONTH.\" It's a mirror. ...It's an HONOR. I'd like to thank my mother.", "It's a mirror. I've won AGAIN. I'm starting to think it's fixed."])
+		"sv_tmchairs": Services.mull(s, "tmchairs", ["Four chairs. None of them match. They were only meant to be here till Friday.", "I sat down. I felt like I should be going somewhere. That's a very good chair, for what they DO here.", "There's a coat on this one. It's got a name tag in it. It says \"HELLO, I'M\"."])
+		"sv_tmplant": Services.mull(s, "tmplant", ["It's plastic. It's been here longer than anybody. It ought to be in charge.", "Somebody's been watering it. It's plastic. It's wet, plastic, and very loved."])
+		"sv_tmwall": Services.mull(s, "tmwall", ["\"EMPLOYEE OF THE MONTH.\" It's a mirror. ...It's an honor. I'd like to thank my mother.", "It's a mirror. I've won again. I'm starting to think it's fixed."])
 		_: return false
 	return true
 

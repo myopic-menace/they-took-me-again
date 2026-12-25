@@ -18,54 +18,54 @@ const WHEEL := 0.27
 ## Where things are. A place can have a spot of the same name, and then it's there instead.
 const SPOTS := {"bi_hedge": Vector3(24.5, 0, 32.6), "bi_wheel": Vector3(74.6, 0, 36.2), "bi_chain": Vector3(90.0, 0, 62.4), "bi_seat": Vector3(38.6, 0, 46.2), "bi_home": Vector3(13.6, 0, 36.6)}
 const PAINT := [["red", "Factory red", "d23a2e"], ["blue", "Undercover blue", "2f6ac8"], ["green", "Vleem green", "5ab04a"], ["yellow", "Honey mustard", "e0a830"], ["purple", "Classified purple", "7a4ab0"], ["black", "Night black", "2a2a30"]]
-const BITS := [["bi_stream", "Streamers", 8, "They come out of the handlebars. They're for measuring WIND."], ["bi_horn", "A big horn", 14, "It says HONK. The bell only ever said \"ding\". It wasn't being HEARD."],
-	["bi_cards", "Cards for the spokes", 6, "It makes a noise like a motorcycle. A very SMALL motorcycle."], ["bi_lamp", "A headlight", 18, "So I can see THEM. And they can see that I've SEEN them."]]
-const MEDALS := {"bi_far": ["Three Miles, Sitting Down", "It's the most exercise I've ever had on a CHAIR.", "Ride the bicycle three miles."]}
-const FACTS := ["A bicycle stays up by itself, as long as it's MOVING. Nobody's completely sure why. I've asked it.", "The first bicycle didn't have any pedals. It was just a man, RUNNING, with extra steps.",
-	"A bicycle's the only thing on the road that runs on LUNCH.",
-	"If you look at a pothole, you ride into it. So I look at everything EXCEPT the potholes.", "A doorway's three feet wide. A person's half that. Nobody will say who the other half is FOR.", ["pudding", "A hedge grows about a foot a year. You can't hear it. I've SAT there."]]
+const BITS := [["bi_stream", "Streamers", 8, "They come out of the handlebars. They're for measuring wind."], ["bi_horn", "A big horn", 14, "It says honk. The bell only ever said \"ding\". It wasn't being heard."],
+	["bi_cards", "Cards for the spokes", 6, "It makes a noise like a motorcycle. A very SMALL motorcycle."], ["bi_lamp", "A headlight", 18, "So I can see them. And they can see that I've seen them."]]
+const MEDALS := {"bi_far": ["Three Miles, Sitting Down", "It's the most exercise I've ever had on a chair.", "Ride the bicycle three miles."]}
+const FACTS := ["A bicycle stays up by itself, as long as it's moving. Nobody's completely sure why. I've asked it.", "The first bicycle didn't have any pedals. It was just a man, RUNNING, with extra steps.",
+	"A bicycle's the only thing on the road that runs on lunch.",
+	"If you look at a pothole, you ride into it. So I look at everything EXCEPT the potholes.", "A doorway's three feet wide. A person's half that. Nobody will say who the other half is for.", ["pudding", "A hedge grows about a foot a year. You can't hear it. I've sat there."]]
 const CASES := [
 	{"id": CASE, "from": 2, "sticker": "locked", "tell": 3, "post": ["BICYCLE FOUND IN HEDGE", "Hedge will not be charged", "A bicycle reported stolen twenty five years ago has turned up next to the place it was left. \"We never stopped looking,\" said the Sheriff, who was then asked when he had started. The file has been closed. It was in crayon."],
-		"title": "The Bicycle Job", "lead": "Somebody took my bicycle, twenty five years ago. The Sheriff's finally got to it. I was next in the PILE.",
+		"title": "The Bicycle Job", "lead": "Somebody took my bicycle, twenty five years ago. The Sheriff's finally got to it. I was next in the pile.",
 		"stops": [
-			{"at": "@Sheriff Buckley", "place": "pudding", "hint": "The Sheriff's got to the bottom of his drawer. There's a file with my name on it, in crayon.", "got": "I left it by a hedge, and went in for a popsicle. When I came out, it was GONE.", "talk": [
+			{"at": "@Sheriff Buckley", "place": "pudding", "hint": "The Sheriff's got to the bottom of his drawer. There's a file with my name on it, in crayon.", "got": "I left it by a hedge, and went in for a popsicle. When I came out, it was gone.", "talk": [
 				["Sheriff Buckley", "Norbert. I've got to the bottom of my drawer."], ["Norb", "What was down there?"], ["Sheriff Buckley", "You were. \"STOLEN: ONE BICYCLE.\" It's in crayon. You drew me a suspect."],
-				["Norb", "The FACT FINDER. Banana seat. A flag on the back. A crate, for EVIDENCE. I was NINE, Dale."], ["Sheriff Buckley", "Says you left it by the hedge at home, and went in for a popsicle."],
-				["Norb", "Cherry. And when I came out, it was GONE. That was twenty five YEARS ago."], ["Sheriff Buckley", "Well. I've been busy, son."], ["Norb", "And what did you find, when you looked in the hedge?"], ["Sheriff Buckley", "In it?"], ["Norb", "..."], ["Sheriff Buckley", "..."]]},
+				["Norb", "The FACT FINDER. Banana seat. A flag on the back. A crate, for evidence. I was nine, Dale."], ["Sheriff Buckley", "Says you left it by the hedge at home, and went in for a popsicle."],
+				["Norb", "Cherry. And when I came out, it was gone. That was twenty five YEARS ago."], ["Sheriff Buckley", "Well. I've been busy, son."], ["Norb", "And what did you find, when you looked in the hedge?"], ["Sheriff Buckley", "In it?"], ["Norb", "..."], ["Sheriff Buckley", "..."]]},
 			{"at": "bi_hedge", "place": "pudding", "hint": "The hedge at home. It's had twenty five years to think about what it's done.", "got": "It's IN the hedge. No wheel, no chain, no seat. And a note, for the thief.", "talk": [
-				["Norb", "That's a handlebar."], ["Norb", "That's MY handlebar."], ["Norb", "It's been in here the whole time. The hedge just grew around it. Like a HUG."], ["Norb", "Somebody's had the front wheel off. And the chain. And the SEAT."],
-				["Norb", "There's a sandwich bag, tied to the frame. With a note in it."], ["Norb", "\"DEAR THIEF. HA HA. YOU CAN'T RIDE IT NOW. THE WHEEL IS HELPING SOME BEANS.\""], ["Norb", "He's TAUNTING me. In crayon. What sort of a MANIAC uses crayon?"]]},
-			{"at": "bi_wheel", "place": "pudding", "hint": "\"THE WHEEL IS HELPING SOME BEANS.\" Somebody's growing beans up a wheel.", "got": "The wheel was helping some beans. Who hides a thing, and leaves DIRECTIONS?", "talk": [
-				["Norb", "Beans. And they're growing up a bicycle WHEEL."], ["Norb", "Excuse me, beans. ...They let go. They were very nice about it."], ["Norb", "There's another bag. \"WRONG AGAIN, THIEF. THE CHAIN IS GUARDING A GATE.\""],
-				["Norb", "Who hides something, and then leaves directions?"], ["Norb", "...I would. But I'm THOROUGH."]]},
-			{"at": "bi_chain", "place": "pudding", "hint": "\"THE CHAIN IS GUARDING A GATE.\" It'll be the best guarded gate in town.", "got": "He dots his I's. They're CAPITALS. Nobody dots a capital. Nobody but ME.", "talk": [
-				["Norb", "One gate. No fence. And it's chained SHUT."], ["Norb", "Twenty five years, and nobody's got through it. They've all gone AROUND."], ["Norb", "Bag number three. \"THE SEAT IS UNDER A SMALL MAN. HE SAID IT WAS FINE.\""],
-				["Norb", "And he dots his I's. They're CAPITALS. Nobody dots a capital."], ["Norb", "...I do."], ["Norb", "So he's been STUDYING me."]]},
+				["Norb", "That's a handlebar."], ["Norb", "That's MY handlebar."], ["Norb", "It's been in here the whole time. The hedge just grew around it. Like a hug."], ["Norb", "Somebody's had the front wheel off. And the chain. And the seat."],
+				["Norb", "There's a sandwich bag, tied to the frame. With a note in it."], ["Norb", "\"DEAR THIEF. HA HA. YOU CAN'T RIDE IT NOW. THE WHEEL IS HELPING SOME BEANS.\""], ["Norb", "He's TAUNTING me. In crayon. What sort of a maniac uses crayon?"]]},
+			{"at": "bi_wheel", "place": "pudding", "hint": "\"THE WHEEL IS HELPING SOME BEANS.\" Somebody's growing beans up a wheel.", "got": "The wheel was helping some beans. Who hides a thing, and leaves directions?", "talk": [
+				["Norb", "Beans. And they're growing up a bicycle wheel."], ["Norb", "Excuse me, beans. ...They let go. They were very nice about it."], ["Norb", "There's another bag. \"WRONG AGAIN, THIEF. THE CHAIN IS GUARDING A GATE.\""],
+				["Norb", "Who hides something, and then leaves directions?"], ["Norb", "...I would. But I'm thorough."]]},
+			{"at": "bi_chain", "place": "pudding", "hint": "\"THE CHAIN IS GUARDING A GATE.\" It'll be the best guarded gate in town.", "got": "He dots his I's. They're capitals. Nobody dots a capital. Nobody but me.", "talk": [
+				["Norb", "One gate. No fence. And it's chained shut."], ["Norb", "Twenty five years, and nobody's got through it. They've all gone around."], ["Norb", "Bag number three. \"THE SEAT IS UNDER A SMALL MAN. HE SAID IT WAS FINE.\""],
+				["Norb", "And he dots his I's. They're capitals. Nobody dots a capital."], ["Norb", "...I do."], ["Norb", "So he's been STUDYING me."]]},
 			{"at": "bi_seat", "place": "pudding", "hint": "\"UNDER A SMALL MAN.\" He'll be very small. And very comfortable.", "got": "\"YOU ARE VERY SMART. NOW PUT IT BACK.\" That's a very supportive THIEF.", "talk": [
-				["Norb", "Excuse me, sir. You're on my SEAT."], ["Norb", "He's not budging. He's a professional."], ["Norb", "I've given him a brick instead. He's higher up. He can see more CRIME."],
+				["Norb", "Excuse me, sir. You're on my seat."], ["Norb", "He's not budging. He's a professional."], ["Norb", "I've given him a brick instead. He's higher up. He can see more crime."],
 				["Norb", "The last bag. \"IF YOU FOUND THIS, YOU ARE VERY SMART. NOW PUT IT BACK.\""], ["Norb", "I AM very smart."], ["Norb", "...Why would a thief want me to put it back?"]]},
-			{"at": "bi_hedge", "place": "pudding", "mini": "bike:fix", "hint": "One wheel, one chain, one seat. And there's a bicycle in the hedge, waiting.", "got": "It wasn't broken. It was taken apart, CAREFULLY. By somebody who liked it.", "talk": [
-				["Norb", "Come on out. It's all right. It's only ME."], ["Norb", "One wheel. One chain. One seat. And half a stick of butter, for the squeaks."]], "then": [
-				["Norb", "There's one screw left over. There's ALWAYS one left over. It's a SPARE. It came with a bike."], ["Norb", "The FACT FINDER rides again."], ["Norb", "It's smaller than I remember. ...EVERYTHING was bigger, then."], ["Norb", "Now. Who took it?"]]},
+			{"at": "bi_hedge", "place": "pudding", "mini": "bike:fix", "hint": "One wheel, one chain, one seat. And there's a bicycle in the hedge, waiting.", "got": "It wasn't broken. It was taken apart, carefully. By somebody who liked it.", "talk": [
+				["Norb", "Come on out. It's all right. It's only me."], ["Norb", "One wheel. One chain. One seat. And half a stick of butter, for the squeaks."]], "then": [
+				["Norb", "There's one screw left over. There's ALWAYS one left over. It's a spare. It came with a bike."], ["Norb", "The FACT FINDER rides again."], ["Norb", "It's smaller than I remember. ...EVERYTHING was bigger, then."], ["Norb", "Now. Who took it?"]]},
 		],
-		"at": "@Mom", "place": "pudding", "hint": "Mom was home that day. Mom sees everything. She just doesn't SAY.", "talk": [
-			["Norb", "Mother. The bicycle. I've got a suspect."], ["Mom", "You FOUND it! Oh, honey."], ["Norb", "Somebody took it apart, and hid it in a hedge, and left NOTES."], ["Mom", "Mm hm. And who do you think that was, hon?"]],
+		"at": "@Mom", "place": "pudding", "hint": "Mom was home that day. Mom sees everything. She just doesn't say.", "talk": [
+			["Norb", "Mother. The bicycle. I've got a suspect."], ["Mom", "You FOUND it! Oh, honey."], ["Norb", "Somebody took it apart, and hid it in a hedge, and left notes."], ["Mom", "Mm hm. And who do you think that was, hon?"]],
 		"q": ["A raccoon", "ME", "The gnomes"], "right": 1,
 		"wrong": ["With a sandwich bag, sweetie? He'd have eaten the sandwich.", "", "Oh, they were home all day, hon. They don't get out."],
 		"after": [["Mom", "You'd read a book about bicycle thieves. So you hid it, where NOBODY could find it."], ["Norb", "And then I had a popsicle."], ["Mom", "And then you had a popsicle. And you came back out, and you screamed."],
-			["Norb", "You knew? For twenty five years?"], ["Mom", "You made me sign something, sweetie."], ["Norb", "...That's good. That's what I'd have DONE."]],
+			["Norb", "You knew? For twenty five years?"], ["Mom", "You made me sign something, sweetie."], ["Norb", "...That's good. That's what I'd have done."]],
 		"truth": "I built the perfect defense against bicycle thieves. It's never been beaten. It beat ME, and I only turned my back for one popsicle.", "end": "Mom's still got what she signed. Clause four: \"IF I FORGET, DON'T TELL ME. IT MEANS IT'S WORKING.\" What ELSE have I hidden?"},
 ]
-const BONK := ["It came out of NOWHERE.", "I meant to do that. I was testing the FRONT.", "That's been there since 1974. It's never been in my WAY before.", "The brakes work. They're just very POLITE.", "Nobody saw that. ...The gnomes saw that.", "I've stopped. It wasn't my idea, but I've STOPPED.", "The bell didn't even get a CHANCE.", "It's fine. It was already bent. It was bent the OTHER way.", "I looked at it, and I thought, 'Don't hit that.' That's how they GET you."]
+const BONK := ["It came out of nowhere.", "I meant to do that. I was testing the front.", "That's been there since 1974. It's never been in my WAY before.", "The brakes work. They're just very polite.", "Nobody saw that. ...The gnomes saw that.", "I've stopped. It wasn't my idea, but I've stopped.", "The bell didn't even get a chance.", "It's fine. It was already bent. It was bent the OTHER way.", "I looked at it, and I thought, 'Don't hit that.' And it heard me."]
 const WHOA := ["On your LEFT, citizen!", "Coming THROUGH! It's official!", "Ding! I'm saying it AND ringing it!", "Pardon me! Momentum!", "Watch the coat! It STEERS!", "I can stop! I just can't stop HERE!", "Good day! Can't wave! Need both hands!"]
-const EEK := ["Norbert! There are SIDEWALKS!", "Is that a FLAG?", "Oh! ...Oh, he's got a bicycle.", "Slow down! ...Is that BUTTER?", "I'm walking HERE. Well. I was.", "He's got WHEELS now. Tell the others."]
-const SKID := ["It's not skidding. It's DRIFTING.", "Wet leaves. Nature's BANANAS."]
+const EEK := ["Norbert! There are SIDEWALKS!", "Is that a flag?", "Oh! ...Oh, he's got a bicycle.", "Slow down! ...Is that butter?", "I'm walking here. Well. I was.", "He's got WHEELS now. Tell the others."]
+const SKID := ["It's not skidding. It's drifting.", "Wet leaves. Nature's bananas."]
 ## What he says to whatever was going on in the street, when he'd rather go for a ride. By what it was (trouble.gd).
-const LET_GO := {"goose": "Keep it, goose. I've got WHEELS now.", "roll": "It can roll. I'm going to roll, too.", "paper": "The wind can have the paper. It's READ it by now.", "chicks": "The chickens know where they live.",
-	"duchess": "She'll come home. I'll keep an ear out for PANTING.", "power": "The lights will come back. They always want to know who's WATCHING.", "cow": "The cow's in no hurry. She's got four STOMACHS to get through.",
-	"row": "They can finish the argument without me. I'd have WON it.", "tourist": "He'll find it. It's a town. It's all AROUND him.", "parade": "I don't join parades. I overtake them. On the other STREET.", "balloon": "Goodbye, balloon. Say hello to THEM."}
+const LET_GO := {"goose": "Keep it, goose. I've got WHEELS now.", "roll": "It can roll. I'm going to roll, too.", "paper": "The wind can have the paper. It's read it by now.", "chicks": "The chickens know where they live.",
+	"duchess": "She'll come home. I'll keep an ear out for panting.", "power": "The lights will come back. They always want to know who's watching.", "cow": "The cow's in no hurry. She's got four STOMACHS to get through.",
+	"row": "They can finish the argument without me. I'd have WON it.", "tourist": "He'll find it. It's a town. It's all around him.", "parade": "I don't join parades. I overtake them. On the other street.", "balloon": "Goodbye, balloon. Say hello to them."}
 const HOP := ["I'm not leaving it. I'm PARKING it.", "Stay.", "Kickstand. Down. PERFECT.", "Guard the street.", "We both need a minute.", "I've got my land legs back. I never liked them.", "There. If anybody asks, it's mine. ASK me."]
-const BACK := ["That's the bicycle. I left that on the other side of TOWN. There's a note. \"Found this, hon. Love, Mom.\"", "It's back. It's got a sticker on it. \"PROPERTY OF BARB'S SON.\""]
+const BACK := ["That's the bicycle. I left that on the other side of town. There's a note. \"Found this, hon. Love, Mom.\"", "It's back. It's got a sticker on it. \"PROPERTY OF BARB'S SON.\""]
 
 static var on := false
 static var speed := 0.0
@@ -130,10 +130,10 @@ static func _lay(p: Place) -> void:
 	_laid = [p, n]
 	if p.key != "pudding": return
 	var look := {
-		"bi_hedge": ["A hedge", "There's something shiny in there. It's probably more HEDGE."] if n < 6 and not built() else ["A hole in a hedge", "There's a hole in it, the shape of a bicycle. A bird's moved in. He's got a FRONT DOOR."],
-		"bi_wheel": ["Beans", "Beans. They're climbing something. They've got AMBITIONS."] if n < 3 else ["Beans", "They've got a coat hanger now. It's one of my GOOD ones. We're even."],
-		"bi_chain": ["A gate", "It's chained shut. There's no fence. It's the THOUGHT that's locked."] if n < 4 else ["A gate", "It's wide open. Anybody could walk in. Or out. Whichever this SIDE is."],
-		"bi_seat": ["A gnome, sitting down", "He's got a very good seat. He doesn't want to talk about it."] if n < 5 else ["A gnome on a brick", "He's gone up in the world. By one BRICK."]}
+		"bi_hedge": ["A hedge", "There's something shiny in there. It's probably more hedge."] if n < 6 and not built() else ["A hole in a hedge", "There's a hole in it, the shape of a bicycle. A bird's moved in. He's got a front door."],
+		"bi_wheel": ["Beans", "Beans. They're climbing something. They've got ambitions."] if n < 3 else ["Beans", "They've got a coat hanger now. It's one of my GOOD ones. We're even."],
+		"bi_chain": ["A gate", "It's chained shut. There's no fence. It's the THOUGHT that's locked."] if n < 4 else ["A gate", "It's wide open. Anybody could walk in. Or out. Whichever this side is."],
+		"bi_seat": ["A gnome, sitting down", "He's got a very good seat. He doesn't want to talk about it."] if n < 5 else ["A gnome on a brick", "He's gone up in the world. By one brick."]}
 	var gone := {"bi_hedge": n >= 6 or built(), "bi_wheel": n >= 3, "bi_chain": n >= 4, "bi_seat": n >= 5}
 	for id: String in look:
 		if p.things.has(id) and p.things[id].get("gone") == gone[id]: continue
@@ -202,8 +202,8 @@ static func notes(which: String) -> Array:
 static func why(g: Game) -> String:
 	if G.hero != "Norb" or G.special != "" or g.place == null or g.norb == null: return "Not now."
 	if g.place.key not in RIDES or g.place.room_of(g.norb.position) >= 0: return "Not indoors. It's got OPINIONS about carpet."
-	if not g.guards.is_empty(): return "It squeaks. This is a job for SOCKS."
-	if Wind.scared(g) or ["slow", "no_cases", "aside", "grounded"].any(func(k: String) -> bool: return g.story.now.has(k)): return "Not NOW. Some things you do on FOOT."
+	if not g.guards.is_empty(): return "It squeaks. This is a job for socks."
+	if Wind.scared(g) or ["slow", "no_cases", "aside", "grounded"].any(func(k: String) -> bool: return g.story.now.has(k)): return "Not now. Some things you do on foot."
 	return ""
 
 
@@ -246,7 +246,7 @@ static func _hop_in(g: Game) -> void:
 	var c := Kit.prop("cats_cat", {"who": "chip", "pose": "sit"})
 	node.add_child(c)
 	c.position = Vector3(0, 0.6, -0.68)
-	if not _chip: g.bark(Fresh.of(["Chip's in the crate. She's got a better VIEW than me.", "She fell over, INTO the crate. I'm calling that a yes.", "Somebody's got to watch behind us. She's watching a LEAF.", "She's in the crate. She's leaning into the corners.", "Chip's got the wind in her ears. I've got it in my COAT.", "She barked at a mailbox. I rang the bell. We're a UNIT."]))
+	if not _chip: g.bark(Fresh.of(["Chip's in the crate. She's got a better VIEW than me.", "She fell over, into the crate. I'm calling that a yes.", "Somebody's got to watch behind us. She's watching a leaf.", "She's in the crate. She's leaning into the corners.", "Chip's got the wind in her ears. I've got it in my coat.", "She barked at a mailbox. I rang the bell. We're a unit."]))
 	_chip = true
 
 
@@ -345,7 +345,7 @@ static func ring(g: Game) -> void:
 	Sound.play("horn" if horn else "bell", -6.0, 1.25 if horn else 1.5)
 	if _bump <= 0.0:
 		_bump = 4.0
-		g.bark(Fresh.of(["HONK. That's the LAW.", "It's got range. I felt that in my HAT."] if horn else ["Ding. DING. That's official.", "Ding! Bicycle business.", "That's one ring for \"hello\". Two's for \"I've got PROOF\"."]))
+		g.bark(Fresh.of(["HONK. That's the law.", "It's got range. I felt that in my hat."] if horn else ["Ding. DING. That's official.", "Ding! Bicycle business.", "That's one ring for \"hello\". Two's for \"I've got PROOF\"."]))
 
 
 # ================================================================ riding
@@ -580,7 +580,7 @@ static func use(s: Story, id: String) -> bool:
 		else:
 			if not ev.is_empty():
 				Trouble._over()
-				s.g.bark(LET_GO.get(ev.kind, "That can wait. I've got WHEELS."))
+				s.g.bark(LET_GO.get(ev.kind, "That can wait. I've got wheels."))
 			get_on(s.g)
 		return true
 	if id == "bi_counter":
@@ -594,7 +594,7 @@ static func use(s: Story, id: String) -> bool:
 static func _shop(s: Story) -> void:
 	var g := s.g
 	if not built():
-		g.bark("It's all for people with BICYCLES. I had one. It was STOLEN. It's an open case.")
+		g.bark("It's all for people with bicycles. I had one. It was stolen. It's an open case.")
 		return
 	var at := 0
 	while true:
@@ -613,14 +613,14 @@ static func _shop(s: Story) -> void:
 		if i < BITS.size():
 			var q: Array = BITS[i]
 			if own().has(q[0]): g.bark("I've got that one. It's ON it.")
-			elif not Purse.spend(q[2], q[1]): g.bark("I don't have $%d. I've got a very good BUTTON." % q[2])
+			elif not Purse.spend(q[2], q[1]): g.bark("I don't have $%d. I've got a very good button." % q[2])
 			else:
 				own()[q[0]] = true
 				Sound.play("item")
 		else:
 			var q: Array = PAINT[i - BITS.size()]
-			if box().get("c", "red") == q[0]: g.bark("It's that color NOW. That's how good it is.")
-			elif not Purse.spend(5): g.bark("Five dollars. For a COLOR. I've got colors at home.")
+			if box().get("c", "red") == q[0]: g.bark("It's that color now. That's how good it is.")
+			elif not Purse.spend(5): g.bark("Five dollars. For a color. I've got colors at home.")
 			else:
 				box()["c"] = q[0]
 				Sound.play("shake")
@@ -797,7 +797,7 @@ static func play(_which: String) -> Mini: return Fix.new()
 class Fix extends Mini:
 	## Three parts, a chain to wind on, and a tire to pump up. There's no wrong way for it to end, and no clock.
 	const PARTS := {"wheel": ["The wheel", Vector2(-120, 74)], "chain": ["The chain", Vector2(61, 74)], "seat": ["The seat", Vector2(70, -86)]}
-	const WRONG := {"wheel": "It's a wheel. It goes where the ROUND bit isn't.", "chain": "Not there. It goes in the middle. Like a BELT.", "seat": "Not there. I'd have to ride it LYING DOWN."}
+	const WRONG := {"wheel": "It's a wheel. It goes where the ROUND bit isn't.", "chain": "Not there. It goes in the middle. Like a belt.", "seat": "Not there. I'd have to ride it lying down."}
 	var hand := Vector2(300, 60) # from the middle
 	var at := {"wheel": Vector2(270, -120), "chain": Vector2(294, 20), "seat": Vector2(270, 130)}
 	var fitted := {}
@@ -807,7 +807,7 @@ class Fix extends Mini:
 	var air := 0.0
 	var up := false
 	var press := 0.0
-	var said := "Three parts. Three gaps. And I've seen the BOX."
+	var said := "Three parts. Three gaps. And I've seen the box."
 	var _ang := 0.0
 
 	func auto() -> void:
@@ -820,7 +820,7 @@ class Fix extends Mini:
 		fitted[k] = true
 		holding = ""
 		Sound.play("clunk", -6.0)
-		said = {"wheel": "It fits. It's REMEMBERED.", "chain": "That's on. It's only RESTING there, though.", "seat": "Banana seat. For concentration."}[k]
+		said = {"wheel": "It fits. It's remembered.", "chain": "That's on. It's only RESTING there, though.", "seat": "Banana seat. For concentration."}[k]
 		if fitted.size() == PARTS.size():
 			stage_ = 1
 			said = "Now wind it on. And BUTTER it."
@@ -832,7 +832,7 @@ class Fix extends Mini:
 		if wound >= 4.0 and stage_ == 1:
 			stage_ = 2
 			Sound.play("good")
-			said = "It goes AROUND. Now for the tire. It's flat."
+			said = "It goes around. Now for the tire. It's flat."
 
 	func pump(down: bool) -> void:
 		if down == up or stage_ != 2 or air >= 1.0: return

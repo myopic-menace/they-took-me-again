@@ -5,24 +5,24 @@ extends RefCounted
 
 const SPOT := Vector3(25.0, 0, 35.0)
 const HATS := [["st_paper", "The Paper Hat", "It says \"MANAGER\". I wrote it. That's how you get to BE one.", "won"]]
-const MEDALS := {"st_stars": ["Small Business Owner", "It's the smallest there IS. It's got one employee, and he's always late.", "Get three stars on every shift at the snack stand."], "st_hundred": ["A Hundred Served", "It's on a sign. I had to add a zero. By HAND.", "Serve a hundred people at the snack stand."]}
+const MEDALS := {"st_stars": ["Small Business Owner", "It's the smallest there is. It's got one employee, and he's always late.", "Get three stars on every shift at the snack stand."], "st_hundred": ["A Hundred Served", "It's on a sign. I had to add a zero. By hand.", "Serve a hundred people at the snack stand."]}
 ## [id, name, what he says about it, how long (0 is until three walk off), things in a tray, seconds between customers at the start and the end, what one, two and three stars take, a goose]
 const SHIFTS := [
 	["tue", "A Quiet Tuesday", "Nobody's out. It's just me, and the wind, and the ENTIRE Peterson family.", 60.0, 3, 5.6, 4.2, [20, 34, 48], false],
 	["league", "Little League", "They lost. They want sugar. There are NINETEEN of them.", 75.0, 4, 4.6, 3.3, [35, 60, 85], false],
 	["bowl", "League Night", "It's bowlers. They tip in quarters. The goose knows it's League Night.", 90.0, 5, 4.2, 2.7, [45, 80, 120], true],
-	["town", "Until I Drop", "Everybody. The whole town. It ends when three of them walk off, or I DO.", 0.0, 5, 4.6, 1.5, [60, 140, 250], true],
+	["town", "Until I Drop", "Everybody. The whole town. It ends when three of them walk off, or I do.", 0.0, 5, 4.6, 1.5, [60, 140, 250], true],
 ]
 ## [who, skin, hair, how it's done, what they're wearing, what they say when they get it, and when they don't]
 const FOLK := [
-	["Wanda", "e8b898", "c86a3a", "bun", "e87a9a", "Oh, that's AWFUL. Give me another.", "I'll be inside, hon. With food."],
-	["Kiran", "a87850", "1c1a1e", "mop", "4a7ab8", "This is so bad it's BACK.", "I've got, like, a life."],
+	["Wanda", "e8b898", "c86a3a", "bun", "e87a9a", "Oh, that's awful. Give me another.", "I'll be inside, hon. With food."],
+	["Kiran", "a87850", "1c1a1e", "mop", "4a7ab8", "This is so bad it's back.", "I've got, like, a life."],
 	["Sheriff", "d8a888", "8a6a4a", "hat", "a88a58", "I'm going to need to impound this.", "I'm walking away. Officially."],
 	["Ms. Quill", "e8d0b8", "b8b4ac", "bun", "6a5a7a", "Adequate. Astonishingly.", "I have waited, and I have NOTED it."],
 	["Regular Steve", "e8c8a8", "4a3a2a", "flat", "c8b48a", "IT HAS THREE LAYERS. LIKE A PERSON.", "I MUST GO AND BE SOMEWHERE."],
-	["Little Brad", "f0c8a0", "f0d050", "mop", "5ab84a", "My teeth HURT. YES.", "I'm telling."],
+	["Little Brad", "f0c8a0", "f0d050", "mop", "5ab84a", "My teeth hurt. YES.", "I'm telling."],
 	["Gus", "c89070", "d8d4cc", "cap", "8a4a3a", "Cow'd like that.", "I've got a cow in the truck, son."],
-	["Tammy", "e8b898", "8a3a2a", "curls", "e8c848", "Now that takes me BACK.", "Break's over, hon."],
+	["Tammy", "e8b898", "8a3a2a", "curls", "e8c848", "Now that takes me back.", "Break's over, hon."],
 ]
 
 
@@ -84,7 +84,7 @@ static func use(s: Story, id: String) -> bool:
 	if id != "st_stand": return false
 	var g := s.g
 	g.lock()
-	await g.say("Norb", Fresh.of(["Welcome to Norb's. It's not a restaurant. It's a HYPOTHESIS.", "Open for business. No refunds. No napkins. No QUESTIONS.", "We're open. I've washed everything. I've washed the SIGN.", "Snacks! Made by one man! In ONE coat!", "Form a line. If there's only one of you, form it ANYWAY."]))
+	await g.say("Norb", Fresh.of(["Welcome to Norb's. It's not a restaurant. It's a hypothesis.", "Open for business. No refunds. No napkins. No questions.", "We're open. I've washed everything. I've washed the sign.", "Snacks! Made by one man! In ONE coat!", "Form a line. If there's only one of you, form it anyway."]))
 	var rows: Array = []
 	for k in SHIFTS.size():
 		var q: Array = SHIFTS[k]
@@ -94,7 +94,7 @@ static func use(s: Story, id: String) -> bool:
 	g.loose()
 	if i >= SHIFTS.size() or i < 0: return true
 	if not can(i):
-		g.bark("I'm not ready. I need a star first. Then I'll have a STAR.")
+		g.bark("I'm not ready. I need a star first. Then I'll have a star.")
 		return true
 	g.bark(SHIFTS[i][2])
 	var m := Rush.new({"shift": i})
@@ -121,7 +121,7 @@ static func paid(s: Story, i: int, money: int, served: int) -> void:
 	elif money > was: g.ui.toast("Best yet: $%d" % money, "At the snack stand.", Color("ffb070"))
 	var kept := mini(2 if g.skipped else 30, money / 5) # what's left once he's paid for the ingredients
 	Purse.earn(g, kept, "From the snack stand, after costs.")
-	g.bark(Fresh.of(["$%d. In COINS. I'm a businessman. I can hardly walk." % money, "$%d! I'm going to invest it. In chips." % money, "$%d. After costs, that's... I don't know what costs are." % money]) if money >= int(SHIFTS[i][7][0]) else Fresh.of(["$%d. The market's not ready." % money, "It's a soft launch. It was very SOFT."]))
+	g.bark(Fresh.of(["$%d. In coins. I'm a businessman. I can hardly walk." % money, "$%d! I'm going to invest it. In chips." % money, "$%d. After costs, that's... I don't know what costs are." % money]) if money >= int(SHIFTS[i][7][0]) else Fresh.of(["$%d. The market's not ready." % money, "It's a soft launch. It was very soft."]))
 	if all_stars() >= 6 and "st_paper" not in G.owned: await s._new_hat("st_paper")
 	G.save()
 
@@ -252,7 +252,7 @@ class Rush extends Mini:
 		for p: Dictionary in pay: p.t += dt
 		pay = pay.filter(func(p: Dictionary) -> bool: return p.t < 1.2)
 		if q[3] > 0.0 and clock >= q[3] and line.is_empty():
-			finish("CLOSED. I've got no more CUPS.")
+			finish("CLOSED. I've got no more cups.")
 			return
 		next -= dt
 		if next <= 0.0 and line.size() < 5 and (q[3] <= 0.0 or clock < q[3]):
@@ -268,7 +268,7 @@ class Rush extends Mini:
 				say(SnackStand.FOLK[c.who][6])
 				noise("bad", -6.0)
 				if q[3] <= 0.0 and gone >= 3:
-					finish("That's three. I'm CLOSED. I'm emotionally closed.")
+					finish("That's three. I'm closed. I'm emotionally closed.")
 					return
 		if q[8]:
 			if goose > 0.0: goose -= dt
@@ -297,7 +297,7 @@ class Rush extends Mini:
 
 	func put(i: int, k: int) -> void:
 		if stolen(i, k):
-			say("Give it BACK.")
+			say("Give it back.")
 			noise("honk", -6.0)
 			return
 		cup[i] = k

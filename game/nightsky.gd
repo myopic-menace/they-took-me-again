@@ -6,32 +6,32 @@ extends Mini
 
 ## [id, name, what he says about it, where it is (0 to 1 across, 0 to 1 down), the stars, the lines, and color]
 const SHAPES := [
-	["tender", "The Tender", "The Tender. It points north. It points to the DINER.", Vector2(0.09, 0.42), [Vector2(-70, 10), Vector2(-50, -22), Vector2(0, -30), Vector2(52, -20), Vector2(72, 8), Vector2(30, 30), Vector2(-34, 28)], "0123456"],
-	["trilby", "Trilby Major", "Trilby Major. The Greeks called it something else. The Greeks were WRONG.", Vector2(0.2, 0.68), [Vector2(-90, 20), Vector2(-44, 12), Vector2(-34, -44), Vector2(0, -34), Vector2(34, -46), Vector2(44, 12), Vector2(80, 18)], "0123456"],
+	["tender", "The Tender", "The Tender. It points north. It points to the diner.", Vector2(0.09, 0.42), [Vector2(-70, 10), Vector2(-50, -22), Vector2(0, -30), Vector2(52, -20), Vector2(72, 8), Vector2(30, 30), Vector2(-34, 28)], "0123456"],
+	["trilby", "Trilby Major", "Trilby Major. The Greeks called it something else. The Greeks were wrong.", Vector2(0.2, 0.68), [Vector2(-90, 20), Vector2(-44, 12), Vector2(-34, -44), Vector2(0, -34), Vector2(34, -46), Vector2(44, 12), Vector2(80, 18)], "0123456"],
 	["trilby2", "Trilby Minor", "Trilby Minor. It's for travel.", Vector2(0.27, 0.25), [Vector2(-46, 12), Vector2(-20, 4), Vector2(-14, -26), Vector2(14, -28), Vector2(20, 4), Vector2(46, 10)], "01234"],
 	["goose", "The Goose", "The Goose. It's always there. You can go inside. It'll still be there.", Vector2(0.38, 0.55), [Vector2(-76, -58), Vector2(-52, -66), Vector2(-40, -20), Vector2(-20, 24), Vector2(40, 30), Vector2(80, -4), Vector2(10, -6), Vector2(-24, -14)], "012345672"],
 	["dale", "Dale", "Those three stars are called Dale. They don't DO anything. That's why.", Vector2(0.48, 0.2), [Vector2(-50, 6), Vector2(0, -4), Vector2(52, 4)], "012"],
 	["lamp", "The Lamp", "The Lamp. Regular Steve cried when I showed him. From all THREE eyes.", Vector2(0.56, 0.7), [Vector2(-50, -8), Vector2(-24, -58), Vector2(24, -58), Vector2(50, -8), Vector2(0, -8), Vector2(0, 46), Vector2(-30, 58), Vector2(30, 58)], "012304567"],
 	["cow", "The Cow, Ascending", "The Cow, Ascending. I used to think that one was a joke.", Vector2(0.66, 0.36), [Vector2(-70, 50), Vector2(-60, 0), Vector2(50, -24), Vector2(76, -52), Vector2(98, -40), Vector2(60, 26), Vector2(-46, 48)], "01234526"],
 	["chair", "The Recliner", "The Recliner. It only leans back in the winter. Same.", Vector2(0.76, 0.66), [Vector2(-66, -60), Vector2(-40, 10), Vector2(30, 10), Vector2(72, 34), Vector2(30, 48), Vector2(-40, 48)], "0123"],
-	["fork", "The Big Fork", "The Big Fork. There's a Big Spoon too. But it's BEHIND us. It's always BEHIND us.", Vector2(0.86, 0.3), [Vector2(-26, -66), Vector2(-26, -20), Vector2(0, -66), Vector2(0, -16), Vector2(26, -66), Vector2(26, -20), Vector2(0, 70)], "0132"],
-	["mom", "The Curtain", "That one's called The Curtain. It twitches on Thursdays. ...I named it before I KNEW.", Vector2(0.94, 0.6), [Vector2(-60, -60), Vector2(60, -60), Vector2(-52, 10), Vector2(-66, 62), Vector2(52, 10), Vector2(66, 62)], "0123"],
+	["fork", "The Big Fork", "The Big Fork. There's a Big Spoon too. But it's BEHIND us. It's always behind us.", Vector2(0.86, 0.3), [Vector2(-26, -66), Vector2(-26, -20), Vector2(0, -66), Vector2(0, -16), Vector2(26, -66), Vector2(26, -20), Vector2(0, 70)], "0132"],
+	["mom", "The Curtain", "That one's called The Curtain. It twitches on Thursdays. ...I named it before I knew.", Vector2(0.94, 0.6), [Vector2(-60, -60), Vector2(60, -60), Vector2(-52, 10), Vector2(-66, 62), Vector2(52, 10), Vector2(66, 62)], "0123"],
 ]
 const JOINS := {"tender": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 0]], "trilby": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [1, 5]], "trilby2": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [1, 4]],
 	"goose": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 2]], "dale": [[0, 1], [1, 2]], "lamp": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 0], [4, 5], [5, 6], [5, 7]], "cow": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [2, 5], [1, 6], [5, 6]],
 	"chair": [[0, 1], [1, 2], [2, 3], [2, 4], [1, 5], [5, 4]], "fork": [[0, 1], [2, 3], [4, 5], [1, 3], [3, 5], [3, 6]], "mom": [[0, 1], [0, 2], [2, 3], [1, 4], [4, 5]]}
 ## Things that go by: [id, name, what he writes down]
 const PASSING := [
-	["sat", "A Satellite", "It blinked. I blinked BACK."],
-	["geese", "Geese, In Formation", "Nine of them. In a V. For VICTORY? ...Whose?"],
+	["sat", "A Satellite", "It blinked. I blinked back."],
+	["geese", "Geese, In Formation", "Nine of them. In a V. For victory? ...Whose?"],
 	["balloon", "An Actual Weather Balloon", "It's a weather balloon. It's a REAL one. I don't know what to believe in any more."],
-	["saucer", "A Craft", "It stopped. It waved. I waved. We've got a RELATIONSHIP."],
+	["saucer", "A Craft", "It stopped. It waved. I waved. We've got a relationship."],
 	["sock", "One Sock", "Left foot. Going up. SO THAT'S HOW."],
 	["mattress", "A Mattress", "A mattress. At nine thousand feet. King size. With somebody ON it."],
-	["cow", "Cow, Commuting", "She's got a little bag. She's got a JOB."],
+	["cow", "Cow, Commuting", "She's got a little bag. She's got a job."],
 	["comet", "A Comet", "Greasy. It's actually greasy. It's NAMED after a diner."],
 	["toast", "A Slice Of Toast", "I'm not writing that one down. ...I've written it down."],
-	["gus", "Gus?", "It's Gus. In a deck chair. He tipped his cap. He's done this BEFORE."],
+	["gus", "Gus?", "It's Gus. In a deck chair. He tipped his cap. He's done this before."],
 ]
 const WIDE := 3400.0
 const TALL := 1000.0
@@ -42,7 +42,7 @@ var dust: Array = [] # stars that aren't in anything
 var lit := {} # shape: {star: true}
 var going: Array = [] # [which, where, how fast]
 var next := 3.0
-var said := "Two mugs, a drainpipe, and a lens from a man called Kevin. She's PERFECT."
+var said := "Two mugs, a drainpipe, and a lens from a man called Kevin. She's perfect."
 var said_t := 4.5
 var fresh := {} # shape: how brightly it's shining, just done
 
@@ -111,7 +111,7 @@ func press() -> void:
 					said = q[2]
 					said_t = 6.0
 				return
-	said = Fresh.of(["That's just a star. There are LOADS.", "Not that one. That one's nobody.", "It's a dot. I respect it. But it's a dot.", "That's a very nice one. It isn't DOING anything.", "I've got that one written down as \"no\".", "That's an airplane. Somebody up there's having peanuts."])
+	said = Fresh.of(["That's just a star. There are loads.", "Not that one. That one's nobody.", "It's a dot. I respect it. But it's a dot.", "That's a very nice one. It isn't DOING anything.", "I've got that one written down as \"no\".", "That's an airplane. Somebody up there's having peanuts."])
 	said_t = 1.8
 
 
@@ -244,7 +244,7 @@ static func use(s: Story) -> void:
 	var day := hour > 6.0 and hour < 20.0
 	if day: # he can wait. It's what he's best at
 		g.lock()
-		g.bark(Fresh.of(["It's daytime. I'll WAIT.", "That's the sun. I don't look at that one. It KNOWS what it did.", "It's day. They're still up there. They're just being POLITE."]))
+		g.bark(Fresh.of(["It's daytime. I'll wait.", "That's the sun. I don't look at that one. It KNOWS what it did.", "It's day. They're still up there. They're just being polite."]))
 		await g.wait(1.4)
 		await g.ui.fade(1.0, 0.6)
 		g.set_hour(22.5, true)
@@ -256,8 +256,8 @@ static func use(s: Story) -> void:
 	G.nerve = minf(1.0, G.nerve + 0.2)
 	if drawn() == SHAPES.size() and "stargazer" not in G.owned:
 		await s._new_hat("stargazer")
-		g.bark("That's the whole sky. I've NAMED it. They'll have to change the BOOKS.")
+		g.bark("That's the whole sky. I've NAMED it. They'll have to change the books.")
 	elif spotted() == PASSING.size() and saw < spotted():
-		g.bark("I've seen everything that goes by. Now I've just got to work out where it's GOING.")
-	elif drawn() == was: g.bark(Fresh.of(["Nothing. The sky's hiding something. It's hiding ALL of it.", "Clear skies. SUSPICIOUSLY clear.", "I'll be back. Don't move, any of you.", "Nothing up there tonight. That's what they'd WANT it to look like.", "I watched for an hour. One star blinked. So did I. We're even."]))
+		g.bark("I've seen everything that goes by. Now I've just got to work out where it's going.")
+	elif drawn() == was: g.bark(Fresh.of(["Nothing. The sky's hiding something. It's hiding ALL of it.", "Clear skies. SUSPICIOUSLY clear.", "I'll be back. Don't move, any of you.", "Nothing up there tonight. That's what they'd want it to look like.", "I watched for an hour. One star blinked. So did I. We're even."]))
 	G.save()

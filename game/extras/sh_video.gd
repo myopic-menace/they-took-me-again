@@ -6,17 +6,17 @@ extends RefCounted
 
 const INFO := {"name": "Rewind Or Else", "sign": "REWIND OR ELSE", "wide": 6.4, "who": "Rory", "hours": [11, 23, "\"LATE FEES ARE A STATE OF MIND. ALSO $2.\""], "stands": [7.8, 2.0, 0],
 	"wall": "3a4a7a", "trim": "e8a020", "ink": "1c1a2a", "floor": "4a3a5a", "floor_p": 4, "paint": "5a5a8a", "glow": "ffd890", "light": "e8e0ff", "roof": "2a2a3a",
-	"shut": "Shut. There's a slot in the door for returns. I said \"hello\" into it. It said \"thunk\".", "poor": "That's, like, $%d short. The computer'd know. It's not on, but it'd KNOW.",
-	"quiet": "Everybody's got a tape. They're watching them. That's the business model.", "wants": "It's a box you put things in, and they're somebody else's problem. I've wanted one my whole LIFE.",
+	"shut": "Shut. There's a slot in the door for returns. I said \"hello\" into it. It said \"thunk\".", "poor": "That's, like, $%d short. The computer'd know. It's not on, but it'd know.",
+	"quiet": "Everybody's got a tape. They're watching them. That's the business model.", "wants": "It's a box you put things in, and they're somebody else's problem. I've wanted one my whole life.",
 	"verbs": {"sh_tapes": "Help people pick a tape", "sh_demo": "Put a dollar in the demo set", "sh_slot": "Look at the returns box", "sh_back": "Peek behind the curtain", "lr_slot": "Drop something in"}}
 const NAMES := {"Rory": "ffc860"}
 const LOOKS := {"Rory": {"skin": "c89070", "hair": "2a2024", "hair_style": "long", "top": "e8a020", "legs": "2a3050", "badge": true, "tall": 1.05}}
 const NEWS := {"sh_vi": {"when": ["card", 8], "in": "pudding", "thing": "sh_vi_door", "say": ["A video store", "Rewind Or Else. TAPES. It's like a library with threats."], "c": "ffc860"}}
 const MEDALS := {"sh_endings": ["Spoiled", "I've seen how everything ends. I'm very calm now.", "See the last five minutes of every film at Rewind Or Else."]}
-const FACTS := ["If you pause a tape, it isn't still. It's running on the SPOT.", "There's more than a mile of tape in some of those. If you got lost, you could follow it OUT.", "Every time you watch a tape, it wears out a bit. I've got one that's mostly my MOTHER, taping over it.",
+const FACTS := ["If you pause a tape, it isn't still. It's running on the spot.", "There's more than a mile of tape in some of those. If you got lost, you could follow it out.", "Every time you watch a tape, it wears out a bit. I've got one that's mostly my MOTHER, taping over it.",
 	["@Rory", "He's got a shelf called \"STAFF PICKS\". It's empty. He says he's still thinking."], ["@Rory", "He's never been late with a tape. He's never TAKEN one."]]
 const HELLO := [["Rory", "Hey. Welcome to Rewind Or Else."], ["Norb", "Or else what?"], ["Rory", "Nobody's found out. Everybody rewinds."], ["Norb", "What's good?"], ["Rory", "I don't know. I haven't seen any of them."], ["Norb", "You work in a VIDEO STORE."],
-	["Rory", "I don't want to be biased."], ["Norb", "...That's the most professional thing I've ever HEARD."]]
+	["Rory", "I don't want to be biased."], ["Norb", "...That's the most professional thing I've ever heard."]]
 const TALK := [
 	[["Rory", "A lady brought one back from 1991."], ["Norb", "What did she owe?"], ["Rory", "Six thousand dollars. I said, \"Did you like it?\" She said, \"It was all right.\" I let her go."]],
 	[["Norb", "What do people rent the most?"], ["Rory", "\"Dog Mayor.\""], ["Norb", "What do they rent the least?"], ["Rory", "\"Dog Mayor 2: The Recount.\""]],
@@ -26,18 +26,18 @@ const TALK := [
 const TAGS := ["funny", "scary", "sad", "romance", "loud", "quiet", "animals", "food", "boats", "cars", "long"]
 ## [name, color, what sort of thing it is, what it says on the back, how it ends]
 const FILMS := [
-	["Dog Mayor", "d8902a", ["funny", "animals", "loud"], "He ran for the ball. He won the ELECTION. A hilarious tail, with barking.", [["Norb", "The dog gives the keys back. He says he only wanted to run."], ["Norb", "He's running. He's just RUNNING. There's nobody chasing him."], ["Norb", "...I stopped the tape there. I want him to still be RUNNING."]]],
-	["Dog Mayor 2: The Recount", "7a6a8a", ["sad", "animals", "long"], "He's older now. Every vote is counted. On screen. Bring tissues.", [["Norb", "They've counted them all again. He lost by one."], ["Norb", "It was HIS. He voted for the other dog."], ["Norb", "That's integrity. That's three hours and ten minutes of INTEGRITY."]]],
-	["Nobody's Submarine", "2a5a6a", ["scary", "boats", "quiet"], "Two hundred feet down. The engine stops. Someone knocks on the hull. From outside.", [["Norb", "It's a knock. They open the hatch. It's the pizza."], ["Norb", "How'd he get down there?"], ["Norb", "They never say. He's just standing there, in the credits. He's DRY."]]],
-	["The Long Driveway", "8a8a7a", ["sad", "cars", "long"], "A father. A son. A sedan. It won't start for most of the picture, and neither will they.", [["Norb", "The car starts. They both look at it."], ["Norb", "He says, \"Well.\" And the son says, \"Well.\""], ["Norb", "I need to go and stand next to my DAD for a minute."]]],
-	["Volcano Wedding", "c8482a", ["romance", "loud", "scary"], "She said \"I do\". The mountain said \"BOOM\". Not for the nervous.", [["Norb", "The volcano stops. It was never angry. Nobody'd sent it an INVITATION."], ["Norb", "They've put it at table six. With the cousins."], ["Norb", "It's having a nice time."]]],
-	["Grandma Karate", "b83a8a", ["funny", "loud", "food"], "They took her recipe. She took a CLASS. Contains nineteen explosions and a pie.", [["Norb", "She's got the recipe back. She opens it. It says \"Follow the box.\""], ["Norb", "All that KICKING."], ["Norb", "She winks at me. Right at me. I'd follow that woman into a KITCHEN."]]],
+	["Dog Mayor", "d8902a", ["funny", "animals", "loud"], "He ran for the ball. He won the election. A hilarious tail, with barking.", [["Norb", "The dog gives the keys back. He says he only wanted to run."], ["Norb", "He's running. He's just running. There's nobody chasing him."], ["Norb", "...I stopped the tape there. I want him to still be running."]]],
+	["Dog Mayor 2: The Recount", "7a6a8a", ["sad", "animals", "long"], "He's older now. Every vote is counted. On screen. Bring tissues.", [["Norb", "They've counted them all again. He lost by one."], ["Norb", "It was his. He voted for the other dog."], ["Norb", "That's integrity. That's three hours and ten minutes of integrity."]]],
+	["Nobody's Submarine", "2a5a6a", ["scary", "boats", "quiet"], "Two hundred feet down. The engine stops. Someone knocks on the hull. From outside.", [["Norb", "It's a knock. They open the hatch. It's the pizza."], ["Norb", "How'd he get down there?"], ["Norb", "They never say. He's just standing there, in the credits. He's dry."]]],
+	["The Long Driveway", "8a8a7a", ["sad", "cars", "long"], "A father. A son. A sedan. It won't start for most of the picture, and neither will they.", [["Norb", "The car starts. They both look at it."], ["Norb", "He says, \"Well.\" And the son says, \"Well.\""], ["Norb", "There's a driveway at home. I'm going to go and STAND in it for a minute."]]],
+	["Volcano Wedding", "c8482a", ["romance", "loud", "scary"], "She said \"I do\". The mountain said \"BOOM\". Not for the nervous.", [["Norb", "The volcano stops. It was never angry. Nobody'd sent it an invitation."], ["Norb", "They've put it at table six. With the cousins."], ["Norb", "It's having a nice time."]]],
+	["Grandma Karate", "b83a8a", ["funny", "loud", "food"], "They took her recipe. She took a class. Contains nineteen explosions and a pie.", [["Norb", "She's got the recipe back. She opens it. It says \"Follow the box.\""], ["Norb", "All that kicking."], ["Norb", "She winks at me. Right at me. I'd follow that woman into a kitchen."]]],
 	["The Butter Affair", "e8c850", ["romance", "food", "quiet"], "Two rival dairies. One small spoon. They hardly say a word.", [["Norb", "She passes him the butter. That's it. That's the end."], ["Norb", "There was a whole SENTENCE in how she did it."], ["Norb", "I'm fine. I've gone very warm in the ears."]]],
-	["Six Men In A Barn", "8a5a34", ["quiet", "animals", "long"], "Winter. A cow. Six men, and what they don't say to each other. Four stars. Four hours.", [["Norb", "The sixth man leaves the barn. He shuts the door behind him."], ["Norb", "There's six more minutes of the DOOR."], ["Norb", "The cow knew. The cow knew from the START."]]],
-	["Captain Lunch", "2a7ab8", ["boats", "food", "funny"], "He sails the seven seas. He's looking for a SANDWICH. Laughs ahoy.", [["Norb", "He finds it. It's been in his hat the entire time."], ["Norb", "He's eating it, and he's crying, and there's a dolphin CLAPPING."], ["Norb", "I'm going to go home and check my hat."]]],
-	["Love In The Parking Structure", "7a7ab0", ["romance", "cars", "sad"], "She was on Level 2. He was on Level 3. Neither would back up.", [["Norb", "They're both at the exit. There's one gate."], ["Norb", "He lets her go first. She lets HIM go first. The gate comes down."], ["Norb", "They're still in there. It's been six YEARS. They look happy."]]],
-	["Regatta Of Blood", "8a1a2a", ["scary", "boats", "loud"], "Everyone at the boat race is screaming. Turn it down, the neighbors will call.", [["Norb", "It was the man with the flag. It was always going to be the man with the FLAG."], ["Norb", "He just wanted to be in a boat. Nobody'd ever asked him."], ["Norb", "You could stop so much crime with one extra SEAT."]]],
-	["Speed Limit", "3a8a4a", ["cars", "funny", "quiet"], "The world's slowest car chase. You could hear a pin drop. You'll be laughing too much.", [["Norb", "He's caught him. They were both doing twelve miles an hour."], ["Norb", "He writes him a ticket. He helps him find his glasses to READ it."], ["Norb", "That's Sheriff Buckley. Somebody's just been FOLLOWING him."]]],
+	["Six Men In A Barn", "8a5a34", ["quiet", "animals", "long"], "Winter. A cow. Six men, and what they don't say to each other. Four stars. Four hours.", [["Norb", "The sixth man leaves the barn. He shuts the door behind him."], ["Norb", "There's six more minutes of the door."], ["Norb", "The cow knew. The cow knew from the start."]]],
+	["Captain Lunch", "2a7ab8", ["boats", "food", "funny"], "He sails the seven seas. He's looking for a sandwich. Laughs ahoy.", [["Norb", "He finds it. It's been in his hat the entire time."], ["Norb", "He's eating it, and he's crying, and there's a dolphin clapping."], ["Norb", "I'm going to go home and check my hat."]]],
+	["Love In The Parking Structure", "7a7ab0", ["romance", "cars", "sad"], "She was on Level 2. He was on Level 3. Neither would back up.", [["Norb", "They're both at the exit. There's one gate."], ["Norb", "He lets her go first. She lets HIM go first. The gate comes down."], ["Norb", "They're still in there. It's been six years. They look happy."]]],
+	["Regatta Of Blood", "8a1a2a", ["scary", "boats", "loud"], "Everyone at the boat race is screaming. Turn it down, the neighbors will call.", [["Norb", "It was the man with the flag. It was always going to be the man with the flag."], ["Norb", "He just wanted to be in a boat. Nobody'd ever asked him."], ["Norb", "You could stop so much crime with one extra seat."]]],
+	["Speed Limit", "3a8a4a", ["cars", "funny", "quiet"], "The world's slowest car chase. You could hear a pin drop. You'll be laughing too much.", [["Norb", "He's caught him. They were both doing twelve miles an hour."], ["Norb", "He writes him a ticket. He helps him find his glasses to READ it."], ["Norb", "That's Sheriff Buckley. Somebody's just been following him."]]],
 ]
 
 
@@ -61,8 +61,8 @@ static func uses(s: Story, id: String) -> bool:
 		"sh_tapes": await Shops.work(s, "vi", Picks.new(), ["They're going to hate those. I mean, I don't KNOW that. Nobody's told me how they end.", "Not bad. One guy smiled. It's on the security tape. We rent that, too.", "Dude. They all said \"thank you\". Nobody's ever said that. They say \"where's the bathroom.\""])
 		"sh_demo": await _demo(s)
 		"sh_slot": await Shops.buy(s, "slot")
-		"sh_back": g.bark(Fresh.of(["Behind the curtain. I braced myself. It's documentaries.", "It's the documentaries. There's a man in there. He's holding one about SOIL. We didn't make eye contact."]))
-		"lr_slot": g.bark(Fresh.of(["I dropped a sock in. It went \"thunk\". It's somebody else's sock now.", "Mom's started leaving notes in it. The last one said \"IS THIS A HAMPER? LOVE, MOM.\"", "I've returned five things. I never borrowed them. I feel WONDERFUL."]))
+		"sh_back": g.bark(Fresh.of(["Behind the curtain. I braced myself. It's documentaries.", "It's the documentaries. There's a man in there. He's holding one about soil. We didn't make eye contact."]))
+		"lr_slot": g.bark(Fresh.of(["I dropped a sock in. It went \"thunk\". It's somebody else's sock now.", "Mom's started leaving notes in it. The last one said \"IS THIS A HAMPER? LOVE, MOM.\"", "I've returned five things. I never borrowed them. I feel wonderful."]))
 		_: return false
 	return true
 
@@ -79,7 +79,7 @@ static func _demo(s: Story) -> void:
 	if await Shops.short(s, "vi", 1): return
 	var q: Array = FILMS[three[i]]
 	Sound.play("static", -8.0)
-	await g.talk([["Norb", "\"%s.\" Here we go. Nobody TALK." % q[0]]] + q[4])
+	await g.talk([["Norb", "\"%s.\" Here we go. Nobody talk." % q[0]]] + q[4])
 	if not seen.has(q[0]):
 		seen[q[0]] = true
 		g.ui.toast(q[0], "He's seen the end of %d of %d." % [seen.size(), FILMS.size()], Color("ffc860"))
@@ -110,10 +110,10 @@ static func test(s: Story, bad: Callable) -> void:
 # ================================================================ "something good"
 class Picks extends ShJob:
 	## They want two things, and there's one they can't stand. The boxes say, on the back, if he reads them.
-	const WANT := {"funny": ["I could do with a laugh", "something to make me snort"], "scary": ["I want to sleep with the light on", "I want a good scare"], "sad": ["I'd like a good long cry", "I want to be sad, on purpose"], "romance": ["I want two people to end up together", "something with a bit of KISSING"],
+	const WANT := {"funny": ["I could do with a laugh", "something to make me snort"], "scary": ["I want to sleep with the light on", "I want a good scare"], "sad": ["I'd like a good long cry", "I want to be sad, on purpose"], "romance": ["I want two people to end up together", "something with a bit of kissing"],
 		"loud": ["I'm a little deaf, so make it a noisy one", "I want things to blow up"], "quiet": ["I want something peaceful", "I'd like one with no shouting"], "animals": ["there's got to be an animal in it", "my kid likes creatures"], "food": ["I like it when they eat", "I want to come away hungry"],
-		"boats": ["I used to be in the navy", "I like it when there's water"], "cars": ["I like a car in a picture", "I want something with an engine"], "long": ["I've got the whole weekend", "I want my money's worth, by the HOUR"]}
-	const HATE := {"funny": "I don't care for comedies. I had one once.", "scary": "Nothing scary. I live alone.", "sad": "Nothing sad. It's my birthday.", "romance": "No love stuff. I've just signed the papers.", "loud": "Nothing noisy. The baby's asleep.", "quiet": "Not a quiet one. I'll hear the CLOCK.",
+		"boats": ["I used to be in the navy", "I like it when there's water"], "cars": ["I like a car in a picture", "I want something with an engine"], "long": ["I've got the whole weekend", "I want my money's worth, by the hour"]}
+	const HATE := {"funny": "I don't care for comedies. I had one once.", "scary": "Nothing scary. I live alone.", "sad": "Nothing sad. It's my birthday.", "romance": "No love stuff. I've just signed the papers.", "loud": "Nothing noisy. The baby's asleep.", "quiet": "Not a quiet one. I'll hear the clock.",
 		"animals": "No animals. I worry about them.", "food": "No food. I'm on a diet.", "boats": "Nothing at sea. I get sick.", "cars": "No cars. I drive a bus all day.", "long": "And not a long one. I've got a roast in the oven."}
 	const PEOPLE := ["A man in slippers", "A woman with a roast in the oven", "A grandmother, and her cane", "Two sisters who can't agree", "A man who's had a week", "A babysitter", "A trucker", "A very polite teenager", "A man with one hour to live his life", "Somebody on a first date"]
 	const GOOD := ["\"That's the ONE. How did you know?\"", "\"Oh, this looks just like my LIFE.\"", "\"You should have your own shelf.\""]

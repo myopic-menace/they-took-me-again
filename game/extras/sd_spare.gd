@@ -5,8 +5,8 @@ extends RefCounted
 ## Sides.sub("sd_spare"): saw {what: 1}, same (he's laid it over his own), k {what: how often}, home (the last bit, in his own basement).
 
 const SIDE := {"id": "sd_spare", "n": 3.3, "title": "The Other Basement", "sticker": "locked",
-	"lead": "There's a basement in Unit 2, at Stow & Go. It's got my chair in it. It's got my RUG. I'm not in it, so whose IS it?",
-	"truth": "Everything I own, twice, all the way across town. In CASE. She says there's only one thing she couldn't get a spare of, and I'm to look after her."}
+	"lead": "There's a basement in Unit 2, at Stow & Go. It's got my chair in it. It's got my rug. I'm not in it, so whose IS it?",
+	"truth": "Everything I own, twice, all the way across town. In case. She says there's only one thing she couldn't get a spare of, and I'm to look after her."}
 const KEY := "sd_spare"
 const PLACES := {KEY: {"door": "in", "out": "sd_sp_out", "zoom": 11.5, "clock": "HOME?", "notes": [[3, 1, "Rig"], [3, 10, "Bed"], [9, 3, "Up?"]]}}
 const UNIT := "sv_unit2"
@@ -15,28 +15,28 @@ const WHO := "Somebody With A Duster"
 const NAMES := {WHO: "c8b0d0"}
 const FACES := {WHO: ["sd_sp_duster", 0.42, 0.95]}
 const NEED := 3
-const FACTS := ["You're never more than ten feet from a thing you've already got ANOTHER one of.", "A spare tire's the only part of the car that hopes it never gets to GO anywhere.", "The President's got two of the same plane. So nobody knows which one's got the good PILLOW."]
+const FACTS := ["You're never more than ten feet from a thing you've already got ANOTHER one of.", "A spare tire's the only part of the car that hopes it never gets to GO anywhere.", "The President's got two of the same plane. So nobody knows which one's got the good pillow."]
 
 ## What gives it away: [what he says when he sees it, for his notes, and what it is once he knows].
 const CLUES := {
-	"chair": ["That's my chair. It's got the duct tape. It's got every STRIP. And the corners are folded UNDER. Who folds a CORNER?", "The duct tape's on neatly. The corners are folded UNDER.", "She missed a bit. Because I missed a bit."],
-	"fridge": ["Eleven cans of Mountain Fizz, and one grape. That's right. That's what I've got. ...It's a FRESH one. Somebody's been changing the GRAPE.", "Eleven cans, and one grape. The grape's FRESH.", "Eleven cans and one grape. It's a good grape. It's never known HARDSHIP."],
-	"radio": ["That's my rig. It isn't plugged in. There's a label on the back. \"SPARE.\" It's in PENCIL.", "The radio's got a label on the back. \"SPARE.\" In pencil.", "It isn't plugged in. She doesn't want it to catch anything."],
-	"bed": ["It's MADE. It's got CORNERS. I've never made a bed in my LIFE. ...Mine's always made, though. I've never looked INTO that.", "The bed's made. So's mine. I don't make MINE, either.", "Somebody makes both of them. It was never the Bureau."],
+	"chair": ["That's my chair. It's got the duct tape. It's got every strip. And the corners are folded under. Who folds a corner?", "The duct tape's on neatly. The corners are folded under.", "She missed a bit. Because I missed a bit."],
+	"fridge": ["Eleven cans of Mountain Fizz, and one grape. That's right. That's what I've got. ...It's a FRESH one. Somebody's been changing the grape.", "Eleven cans, and one grape. The grape's fresh.", "Eleven cans and one grape. It's a good grape. It's never known HARDSHIP."],
+	"radio": ["That's my rig. It isn't plugged in. There's a label on the back. \"SPARE.\" It's in pencil.", "The radio's got a label on the back. \"SPARE.\" In pencil.", "It isn't plugged in. She doesn't want it to catch anything."],
+	"bed": ["It's made. It's got corners. I've never made a bed in my life. ...Mine's always made, though. I've never looked INTO that.", "The bed's made. So's mine. I don't make MINE, either.", "Somebody makes both of them. It was never the Bureau."],
 	"poster": ["\"They're out there.\" There's still a sticker on it. \"TWO FOR FIVE DOLLARS.\" ...TWO.", "The poster was two for five dollars. I've got the OTHER one.", "Two for five dollars. She'd have gotten it for one."],
 	"cup": ["There's a little blue cup. I don't have a cup like that. ...I USED to.", "There's a blue cup. I had one of those, when I was five.", "It's the blue cup. It's still got the STICKER on it. It's never had to be used."]}
 ## And what doesn't, but it's nice to know: [before, after].
 const REST := {
-	"cat": ["That's not Commander Biscuits. He's STUFFED. ...He's a lot more polite.", "He's a very good listener. The real one just WAITS."],
-	"stairs": ["Nine steps, and then a CEILING. They built the part I'd notice.", "Nine steps, and then a ceiling. She says you can't get EVERYTHING."],
-	"pizza": ["Pizza boxes. They're empty. They've been WIPED.", "She wipes the pizza boxes. In CASE."],
-	"comics": ["\"DO NOT BREATHE.\" That's not my writing. Mine's got more FEAR in it.", "It's full of coupons. She couldn't get the comics. She TRIED."],
-	"cork": ["That's my Board. It's all here. All the string. ...This one's STRAIGHT. You can follow it. That's how I know it's not MINE.", "She did the string from memory. She's got the Moon joined up to the pharmacy. ...HANG on."]}
-const ASK := ["The Bureau. It's a SET", "It's a museum", "Somebody who knows me"]
+	"cat": ["That's not Commander Biscuits. He's stuffed. ...He's a lot more polite.", "He's a very good listener. The real one just waits."],
+	"stairs": ["Nine steps, and then a ceiling. They built the part I'd notice.", "Nine steps, and then a ceiling. She says you can't get everything."],
+	"pizza": ["Pizza boxes. They're empty. They've been wiped.", "She wipes the pizza boxes. In case."],
+	"comics": ["\"DO NOT BREATHE.\" That's not my writing. Mine's got more FEAR in it.", "It's full of coupons. She couldn't get the comics. She tried."],
+	"cork": ["That's my Board. It's all here. All the string. ...This one's straight. You can follow it. That's how I know it's not mine.", "She did the string from memory. She's got the Moon joined up to the pharmacy. ...HANG on."]}
+const ASK := ["The Bureau. It's a set", "It's a museum", "Somebody who knows me"]
 const GUESS := [
-	[["Norb", "It's for when they've TAKEN me. They put another one in here, and nobody ever knows."], ["Norb", "He'd be better at CORNERS."]],
-	[["Norb", "It's a museum. \"NORBERT PLUNKETT LIVED HERE.\" It's got everything but the ROPE."], ["Norb", "...Where's the gift shop? There's always a gift shop."]],
-	[["Norb", "It's somebody who knows me really WELL."], ["Norb", "So it can't be that. I've been VERY careful."]]]
+	[["Norb", "It's for when they've TAKEN me. They put another one in here, and nobody ever knows."], ["Norb", "He'd be better at corners."]],
+	[["Norb", "It's a museum. \"NORBERT PLUNKETT LIVED HERE.\" It's got everything but the rope."], ["Norb", "...Where's the gift shop? There's always a gift shop."]],
+	[["Norb", "It's somebody who knows me really well."], ["Norb", "So it can't be that. I've been VERY careful."]]]
 
 
 static func sub() -> Dictionary: return Sides.sub(SIDE.id)
@@ -50,15 +50,15 @@ static func _front(p: Place) -> Vector3: return p.things[UNIT].at + Vector3(0, 0
 static func note() -> Dictionary:
 	var here := Game.me != null and Game.me.place != null and Game.me.place.key == KEY
 	var at := {"place": KEY if here else "pudding", "at": "" if here else UNIT}
-	if has("same"): return {"hint": "It's as good as mine, and it isn't mine. So who'd BUILD one? I'm going to sit in that chair and THINK.", "at": "sd_sp_chair" if here else UNIT, "place": at.place}
-	if saw().size() >= NEED: return {"hint": "I know where everything in my basement IS. I'll stand on the rug, and compare.", "at": "sd_sp_rug" if here else UNIT, "place": at.place}
-	return {"hint": "My basement, in Unit 2, at Stow & Go, on Last Street. Something in there's WRONG. Look at everything. (%d of %d.)" % [saw().size(), NEED]}.merged(at)
+	if has("same"): return {"hint": "It's as good as mine, and it isn't mine. So who'd BUILD one? I'm going to sit in that chair and think.", "at": "sd_sp_chair" if here else UNIT, "place": at.place}
+	if saw().size() >= NEED: return {"hint": "I know where everything in my basement is. I'll stand on the rug, and compare.", "at": "sd_sp_rug" if here else UNIT, "place": at.place}
+	return {"hint": "My basement, in Unit 2, at Stow & Go, on Last Street. Something in there's wrong. Look at everything. (%d of %d.)" % [saw().size(), NEED]}.merged(at)
 
 
 static func got() -> Array:
-	var l: Array = ["Unit 2, at Stow & Go. My rug was sticking out from under the door. I followed it IN."]
+	var l: Array = ["Unit 2, at Stow & Go. My rug was sticking out from under the door. I followed it in."]
 	for k: String in CLUES: if saw().has(k): l.append(CLUES[k][1])
-	if has("same"): l.append("I laid it over my own, in my head. Three things out of place. Whoever it is, they're GOOD.")
+	if has("same"): l.append("I laid it over my own, in my head. Three things out of place. Whoever it is, they're good.")
 	return l
 
 
@@ -140,7 +140,7 @@ static func use(s: Story, id: String) -> bool:
 		"out": await g.go("pudding", _front(g.get_place("pudding")))
 		"rug":
 			if Sides.on(SIDE.id) and not has("same") and saw().size() >= NEED: await _same(s)
-			else: g.bark("It's my rug. It doesn't know it's the OTHER one." if not over() else "This one's never been stood on by anybody WORRIED.")
+			else: g.bark("It's my rug. It doesn't know it's the OTHER one." if not over() else "This one's never been stood on by anybody worried.")
 		"chair":
 			if Sides.on(SIDE.id) and has("same"): await _wait(s)
 			else: _look(g, k)
@@ -160,7 +160,7 @@ static func _look(g: Game, k: String) -> void:
 	if saw().has(k): return
 	if not has("saw"): sub()["saw"] = {}
 	saw()[k] = 1
-	if saw().size() == NEED: Sides.found(g, SIDE.id, "That's three things. I'm going to stand on the RUG.")
+	if saw().size() == NEED: Sides.found(g, SIDE.id, "That's three things. I'm going to stand on the rug.")
 	else:
 		Sound.play("clue", -8.0)
 		G.save()
@@ -171,13 +171,13 @@ static func _look(g: Game, k: String) -> void:
 static func _begin(s: Story) -> void:
 	var g := s.g
 	g.lock()
-	await g.talk([["Norb", "There's a light on in there. And there's a bit of RUG sticking out."], ["Norb", "That's a good rug. I've got a rug like that."], ["Norb", "It's got a burn on the corner, from the soldering. Like MINE has."], ["Norb", "...That's my RUG."]])
+	await g.talk([["Norb", "There's a light on in there. And there's a bit of RUG sticking out."], ["Norb", "That's a good rug. I've got a rug like that."], ["Norb", "It's got a burn on the corner, from the soldering. Like MINE has."], ["Norb", "...That's my rug."]])
 	Sound.play("creak")
 	await g.ui.fade(1.0, 0.4)
 	await g.go(KEY, "in", 180.0)
 	g.norb.turn(PI, true)
 	await g.wait(0.5)
-	await g.talk([["Norb", "That's my chair."], ["Norb", "That's my RADIO."], ["Norb", "I just came FROM here. I went up the stairs, and I went out, and I walked all the way across town. And I'm HOME."], ["Norb", "...Hello?"], ["Norb", "(It smells like fabric softener. So it isn't me.)"]])
+	await g.talk([["Norb", "That's my chair."], ["Norb", "That's my radio."], ["Norb", "I just came FROM here. I went up the stairs, and I went out, and I walked all the way across town. And I'm home."], ["Norb", "...Hello?"], ["Norb", "(It smells like fabric softener. So it isn't me.)"]])
 	Sides.begin(g, SIDE.id)
 	g.loose()
 
@@ -186,12 +186,12 @@ static func _same(s: Story) -> void:
 	var g := s.g
 	g.lock()
 	g.norb.turn(PI)
-	await g.talk([["Norb", "I know where everything IS. I could do it in the dark. I DO do it in the dark. The bulb's eighty cents."]])
+	await g.talk([["Norb", "I know where everything is. I could do it in the dark. I DO do it in the dark. The bulb's eighty cents."]])
 	var n := await g.play(Same.new())
 	if n > 0.0:
 		sub()["same"] = 1
-		await g.talk([["Norb", "Three things. In the whole ROOM."], ["Norb", "I couldn't have done it that well, and I LIVE there."]])
-		Sides.found(g, SIDE.id, "Somebody's built all of this. I need to sit down in my chair and THINK. In THEIR chair.")
+		await g.talk([["Norb", "Three things. In the whole room."], ["Norb", "I couldn't have done it that well, and I LIVE there."]])
+		Sides.found(g, SIDE.id, "Somebody's built all of this. I need to sit down in my chair and think. In THEIR chair.")
 	g.loose()
 
 
@@ -200,29 +200,29 @@ static func _wait(s: Story) -> void:
 	var p := g.place
 	g.lock()
 	_sit(g)
-	await g.talk([["Norb", "Who'd build a whole other one of THESE?"]])
+	await g.talk([["Norb", "Who'd build a whole other one of these?"]])
 	var i := await g.ask(ASK)
 	g.hush()
 	await g.talk(GUESS[i])
 	Sound.play("creak")
 	await g.wait(0.6)
-	await g.talk([["Norb", "(That's the DOOR. They're coming BACK. HIDE.)"], ["Norb", "(Where do you hide in your own basement? They'd know every PLACE.)"], ["Norb", "(There's a basement, and there's no Norb in it. So that's what's MISSING.)"], ["Norb", "(I'm the SPARE. I'm the spare Norb. I'm not even BREATHING.)"]])
+	await g.talk([["Norb", "(That's the door. They're coming back. HIDE.)"], ["Norb", "(Where do you hide in your own basement? They'd know every place.)"], ["Norb", "(There's a basement, and there's no Norb in it. So that's what's missing.)"], ["Norb", "(I'm the spare. I'm the spare Norb. I'm not even breathing.)"]])
 	p.person("Mom", 6.6, 8.9, 180, "stand", MOM)
 	p.things["@" + MOM].name = "Mom"
 	var mom: Person = p.folk[MOM]
 	g.cam(Vector3(4.2, 0.6, 3.8), 7.0)
 	await _to(g, mom, Vector3(5.9, 0, 2.7))
 	g.face(mom, p.things.sd_sp_radio.node)
-	await g.talk([[WHO, "Doo de doo. Doo de DOO."], ["Norb", "(I can't look. A spare one wouldn't LOOK.)"], ["Norb", "(That's a DUSTER. They've sent a professional.)"]])
+	await g.talk([[WHO, "Doo de doo. Doo de DOO."], ["Norb", "(I can't look. A spare one wouldn't look.)"], ["Norb", "(That's a duster. They've sent a professional.)"]])
 	await _to(g, mom, Vector3(2.4, 0, 3.7))
 	g.face(mom, p.things.sd_sp_fridge.node)
 	Sound.play("creak", -8.0)
-	await g.talk([[WHO, "There we go. That's a nice firm one."], ["Norb", "(She's changed the GRAPE.)"]])
+	await g.talk([[WHO, "There we go. That's a nice firm one."], ["Norb", "(She's changed the grape.)"]])
 	await _to(g, mom, Vector3(2.5, 0, 3.5))
 	g.face(mom, g.norb)
 	g.cam(Vector3(3.0, 0.7, 3.1), 4.6)
 	await g.wait(0.7)
-	await g.talk([[WHO, "..."], [WHO, "Well. You're new."], ["Norb", "(...)"], ["Norb", "(She's dusting my HAT.)"], ["Norb", "(She's dusting my NOSE.)"], [WHO, "They've got him slouching. He does do that."],
+	await g.talk([[WHO, "..."], [WHO, "Well. You're new."], ["Norb", "(...)"], ["Norb", "(She's dusting my hat.)"], ["Norb", "(She's dusting my nose.)"], [WHO, "They've got him slouching. He does do that."],
 		["Norb", "(I'm not slouching. I'm CONCENTRATED.)"], [WHO, "Sit up, hon. You'll crease."], ["Norb", "MOTHER?"]])
 	Sound.play("clue")
 	g.norb.pose = "stand"
@@ -238,7 +238,7 @@ static func _wait(s: Story) -> void:
 	await g.talk([["Norb", "The man at the chair store must think there's TWO of me."], ["Mom", "He sends you both a card."], ["Norb", "I put that tape on MYSELF!"], ["Mom", "And then I came down here and did this one. You'd missed a bit. So I missed it too."],
 		["Norb", "What's it all for?"], ["Mom", "Fires. Floods. Those men you're always worried about."], ["Norb", "..."], ["Norb", "You think they're real?"], ["Mom", "I think you'd want your chair."]])
 	await g.wait(0.8)
-	await g.talk([["Norb", "..."], ["Norb", "There isn't a spare CAT."], ["Mom", "I brought him down once. He looked at the other one, and he went home on his own."], ["Norb", "There isn't a spare YOU."], ["Mom", "No, hon. That one you'll have to look after."], ["Norb", "..."], ["Norb", "Give me the bag."]])
+	await g.talk([["Norb", "..."], ["Norb", "There isn't a spare cat."], ["Mom", "I brought him down once. He looked at the other one, and he went home on his own."], ["Norb", "There isn't a spare you."], ["Mom", "No, hon. That one you'll have to look after."], ["Norb", "..."], ["Norb", "Give me the bag."]])
 	await _home(s)
 
 
@@ -267,7 +267,7 @@ static func _home(s: Story) -> void:
 	g.ui.fade(0.0, 1.0)
 	await g.wait(1.0)
 	Sound.play("creak", -8.0)
-	await g.talk([["Norb", "Home. The real one."], ["Norb", "Eleven cans of Mountain Fizz, and one grape."], ["Norb", "...It's a FRESH one."], ["Norb", "..."], ["Norb", "(Which one am I IN?)"]])
+	await g.talk([["Norb", "Home. The real one."], ["Norb", "Eleven cans of Mountain Fizz, and one grape."], ["Norb", "...It's a FRESH one."], ["Norb", "..."], ["Norb", "(Which one am I in?)"]])
 	await g.talk([["Mom", "Norbert! %s!" % ("Breakfast" if G.hour < 10.5 else "Lunch" if G.hour < 16.0 else "Supper")], ["Norb", "...It's the real one."]])
 	g.cam_back()
 	Sides.finish(g, SIDE.id)
@@ -280,10 +280,10 @@ static func _home(s: Story) -> void:
 class Same extends Mini:
 	## Two pictures of one shelf: his, out of his head, and theirs. One thing's different each time. There's no hurry.
 	const THINGS := ["can", "mug", "frame", "clock", "figure", "lamp", "pizza", "hat"]
-	const FOUND := {"can": "Mine's got its label to the WALL. So it can't read my screen.", "mug": "The handle's on the LEFT. I'm not a LEFT.", "frame": "Mine's crooked. Two degrees. It's on PURPOSE.",
-		"clock": "That clock's RIGHT. Mine hasn't been right since March.", "figure": "He's facing FORWARD. I've never seen their faces. ...He looks NICE.", "lamp": "Mine leans. It's had a hard LIFE.",
-		"pizza": "Three boxes. Mine's FOUR. It's load bearing.", "hat": "There's a FEATHER in it. I took mine out. I'm not a show-off."}
-	const NO := ["No. Mine's like THAT.", "That's right. That's EXACTLY right. I don't like it.", "Same. Down to the DUST."]
+	const FOUND := {"can": "Mine's got its label to the wall. So it can't read my screen.", "mug": "The handle's on the left. I'm not a left.", "frame": "Mine's crooked. Two degrees. It's on purpose.",
+		"clock": "That clock's right. Mine hasn't been right since March.", "figure": "He's facing forward. I've never seen their faces. ...He looks nice.", "lamp": "Mine leans. It's had a hard life.",
+		"pizza": "Three boxes. Mine's four. It's load bearing.", "hat": "There's a FEATHER in it. I took mine out. I'm not a show-off."}
+	const NO := ["No. Mine's like that.", "That's right. That's EXACTLY right. I don't like it.", "Same. Down to the dust."]
 	const NEEDED := 3
 	const CELL := Vector2(124, 142)
 	var row: Array = [] # the six on this shelf

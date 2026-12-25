@@ -31,7 +31,7 @@ static func square(p: Place) -> void:
 		p.set_meta("goosed", true)
 		p.set_meta("goose", p.put("goosemayor", 98.6, 32.0, 330, {}, {"free": true}))
 		p.things.mayor.name = "The mayor"
-		p.things.mayor.look = "The mayor. He's got a sash. He's got a STARE. He's never once said \"no comment\"."
+		p.things.mayor.look = "The mayor. He's got a sash. He's got a stare. He's never once said \"no comment\"."
 
 
 ## The sign by the pond, once he's been at it with a marker.
@@ -102,7 +102,7 @@ static func tidy() -> void:
 func _yard(i: int) -> void:
 	var f := "m_p%d" % i
 	if G.did(f):
-		g.bark("It's up. It's level. It's the best looking sign in the COUNTY.")
+		g.bark("It's up. It's level. It's the best looking sign in the county.")
 		return
 	G.flags[f] = true
 	Sound.play("bonk")
@@ -110,7 +110,7 @@ func _yard(i: int) -> void:
 	match i:
 		0: await g.talk([["Mrs. Hendershot", "Norbert. What's that on my verge?"], ["Norb", "It's DEMOCRACY, Mrs. Hendershot."], ["Mrs. Hendershot", "It's crooked. I'm writing that down. \"Democracy is crooked.\""]])
 		1: await g.talk([["Ms. Quill", "I've corrected your sign, Mr. Plunkett."], ["Norb", "There wasn't anything WRONG with it."], ["Ms. Quill", "It was missing a period. Now it means it."]])
-		2: await g.talk([["Norb", "\"BRAD. PROBABLY NOTHING.\" That's his SLOGAN? That's not a slogan. That's a DIAGNOSIS."]])
+		2: await g.talk([["Norb", "\"BRAD. PROBABLY NOTHING.\" That's his slogan? That's not a slogan. That's a DIAGNOSIS."]])
 		3: await g.talk([["Norb", "And who's THIS? There's no name. There's no slogan. It's just a picture of a goose."], ["Norb", "...It's very good."]])
 	s.done(f)
 
@@ -135,7 +135,7 @@ func steps() -> Array:
 			await say("Sheriff Buckley", "Norbert.")
 			await say("Norb", "There was a pulse! I felt CORRUGATION!")
 			await say("Sheriff Buckley", "Town ordinance number nine. Whoever knocks over the mayor...")
-			await say("Norb", "Goes to PRISON?")
+			await say("Norb", "Goes to prison?")
 			await say("Sheriff Buckley", "Runs for mayor.")
 			await say("Norb", "...")
 			await say("Norb", "Could I have prison?")
@@ -153,7 +153,7 @@ func steps() -> Array:
 			await say("Some Kid", "What's your slogan?")
 			var i := await g.ask(["\"Ask questions. Tip hats.\"", "\"He's already looked into it.\"", "\"Less sun. More tenders.\""])
 			G.looked["slogan"] = i
-			await say("Some Kid", ["It's got manners. Old people are going to cry.", "It sounds like a threat. I love it.", "You could put that on a HAT."][i])
+			await say("Some Kid", ["It's got manners. Old people are going to cry.", "It sounds like a threat. I love it.", "You could put that on a hat."][i])
 			await say("Some Kid", "I charge two tenders an hour. Here's four signs and a hammer.")
 			await say("Norb", "Who gave you a hammer?")
 			await say("Some Kid", "Why?")
@@ -170,7 +170,7 @@ func steps() -> Array:
 		"on": {"@Chuck": func() -> void:
 			await g.talk([["Chuck", "LADIES AND GENTLEMEN, THE CANDIDATE! FORM A LINE! HE'S HAD HIS SHOTS!"], ["Norb", "How many hands is that?"], ["Some Kid", "All of them."]])
 			await g.play(Fair.Hands.new())
-			await g.talk([["Norb", "I've touched forty people. FORTY. I've got other people all OVER me."], ["Some Kid", "You're up nine points."], ["Norb", "Because of my policies?"], ["Some Kid", "Because of the noise you make."],
+			await g.talk([["Norb", "I've touched forty people. FORTY. I've got other people all over me."], ["Some Kid", "You're up nine points."], ["Norb", "Because of my policies?"], ["Some Kid", "Because of the noise you make."],
 				["Some Kid", "There's a man over by the wheel. He says he's nobody. He's very beige."]])
 			s.done("m_shook")}},
 
@@ -192,23 +192,23 @@ func steps() -> Array:
 			await say("Agent Taupe", "Drop out of the race. And we'll give you one answer. Any question you like. The real one.")
 			await say("Norb", "...ANY question?")
 			var i := await g.ask(["\"Who built the MOON?\"", "\"Where do my left socks GO?\"", "\"What happens on TUESDAY?\""])
-			await say("Agent Taupe", ["We kept the receipt. It's in the envelope.", "Oh, we've got a man on that. He's got nine thousand of them. It's in the envelope.", "...Not that one. We all signed a CARD."][i])
+			await say("Agent Taupe", ["We kept the receipt. It's in the envelope.", "Oh, we've got a man on that. He's got nine thousand of them. It's in the envelope.", "...Not that one. We all signed a card."][i])
 			G.looked["m_asked"] = i
-			await say("Norb", "Eleven years. Eleven thousand posts. And it's in an ENVELOPE.")
+			await say("Norb", "Eleven years. Eleven thousand posts. And it's in an envelope.")
 			await say("Agent Taupe", "All you've got to do is go home. You like home.")
 			await say("Norb", "...")
 			await say("Norb", "I LOVE home.")
-			await say("Norb", "But if it was worth knowing, you wouldn't need me to stop ASKING.")
+			await say("Norb", "But if it was worth knowing, you wouldn't need me to stop asking.")
 			await say("Agent Taupe", "I thought you'd say that. So there are two envelopes. This one goes to the newspaper.")
 			await say("Norb", "It's a photo. It's me. It's me with a...")
-			await say("Norb", "...That's a NUGGET.")
+			await say("Norb", "...That's a nugget.")
 			await say("Agent Taupe", "It's very well lit. Drop out, and nobody ever sees it. She'd never have to know.")
-			await say("Norb", "Wanda reads that paper with her COFFEE.")
+			await say("Norb", "Wanda reads that paper with her coffee.")
 			i = await g.ask(["\"Then print it.\"", "\"...How big is the FIRST envelope?\"", "\"It was for a CASE.\""])
 			await say("Agent Taupe", ["You're sure? It's the front page. There's an arrow.", "Letter size.", "They're always for a case, Mr. Plunkett."][i])
-			await say("Norb", "I'd rather she saw it than never get to ASK. Print it. ...Can I see the arrow?")
+			await say("Norb", "I'd rather she saw it than never get to ask. Print it. ...Can I see the arrow?")
 			await say("Agent Taupe", "No. It'll be on her counter at six.")
-			await say("Norb", "What time is it NOW? Stop the wheel. STOP THE WHEEL!")
+			await say("Norb", "What time is it now? Stop the wheel. STOP THE WHEEL!")
 			await say("Agent Taupe", "It doesn't stop.")
 			await say("Norb", "...How long have you been on here?")
 			await say("Agent Taupe", "What month is it?")
@@ -222,19 +222,19 @@ func steps() -> Array:
 			g.loose()
 			s.done("m_refused")}},
 
-	{"id": "m_nugget", "no_cases": true, "place": "pudding", "back": "busstop", "goal": "Get to Wanda before the paper does", "sub": "It comes out at six. She ought to hear it from ME.", "need": ["m_paper", "m_forgiven"],
+	{"id": "m_nugget", "no_cases": true, "place": "pudding", "back": "busstop", "goal": "Get to Wanda before the paper does", "sub": "It comes out at six. She ought to hear it from me.", "need": ["m_paper", "m_forgiven"],
 		"at": "pudding:@Wanda",
-		"goals": [["m_forgiven", "Get to Wanda before the paper does", "It comes out at six. She ought to hear it from ME."]],
+		"goals": [["m_forgiven", "Get to Wanda before the paper does", "It comes out at six. She ought to hear it from me."]],
 		"cast": folk,
 		"on": {"newsbox": func() -> void:
 			if not G.did("m_paper"):
-				await g.talk([["Norb", "\"CANDIDATE PLUNKETT SEEN WITH NUGGET.\""], ["Norb", "There's a PHOTO. It's got my good side. It's got the NUGGET'S good side."], ["Norb", "It was ONE TIME. It was for a CASE. I was UNDERCOVER."],
+				await g.talk([["Norb", "\"CANDIDATE PLUNKETT SEEN WITH NUGGET.\""], ["Norb", "There's a photo. It's got my good side. It's got the NUGGET'S good side."], ["Norb", "It was ONE TIME. It was for a case. I was undercover."],
 					["Norb", "\"Local diner owner declined to comment. She just looked out the window.\""], ["Norb", "...Wanda."]])
 				s.done("m_paper")
-			else: g.bark("I can't look at it. It's so well LIT."),
+			else: g.bark("I can't look at it. It's so well lit."),
 		"@Wanda": func() -> void:
 			g.lock()
-			await say("Norb", "Wanda! Don't open the... there's a photo. It's me. I had a NUGGET. I wanted to tell you before the paper did.")
+			await say("Norb", "Wanda! Don't open the... there's a photo. It's me. I had a nugget. I wanted to tell you before the paper did.")
 			await say("Wanda", "It comes at five, sugar. It says six on the box.")
 			await say("Norb", "...Oh.")
 			await say("Wanda", "You're out of breath. Did you RUN here?")
@@ -244,17 +244,17 @@ func steps() -> Array:
 				await say("Norb", "What happens on Tuesday.")
 				await say("Wanda", "...Did you? Well. I'm sure it's nothing, hon.")
 			await say("Wanda", "Twenty years of tenders. And you let them print it.")
-			await say("Norb", "I thought you'd rather be mad at me than not KNOW.")
+			await say("Norb", "I thought you'd rather be mad at me than not know.")
 			await say("Wanda", "...")
 			await say("Wanda", "Was it crispy?")
 			s.right = 2
 			var i := await g.ask(["\"It was FINE.\"", "\"It was mostly BREADING.\"", "\"I thought about yours the whole time.\""])
 			s.right = -1
 			await say("Wanda", ["\"Fine.\" He says it was FINE, Desmond.", "They always are, hon. It's mostly coat.", "...Did you, sugar?"][i])
-			await say("Norb", "I closed my EYES, Wanda. I pretended it was LONGER.")
+			await say("Norb", "I closed my EYES, Wanda. I pretended it was longer.")
 			await say("Wanda", "...")
 			await say("Wanda", "Sit down. You look thin.")
-			await say("Norb", "I'm going to have that FRAMED.")
+			await say("Norb", "I'm going to have that framed.")
 			await say("Some Kid", "Debate's in ten minutes. At the fair. Have you got any policies?")
 			await say("Norb", "Is \"tenders\" a policy?")
 			await say("Some Kid", "It's two. One for the front, one for the back.")
@@ -278,17 +278,17 @@ func steps() -> Array:
 			await _honk()
 			await say("Lonesome Lou", "Strong stuff, from the goose. Norb?")
 			var i := await g.ask(["\"There are thirty four. I've got a MAP.\"", "\"They're not potholes. They're EXITS.\"", "\"Fill them with RANCH.\""])
-			for l: Array in [[["Lonesome Lou", "Thirty four. You counted?"], ["Norb", "It's so I know where they ARE."], ["Dot", "He still finds them."]], [["Lonesome Lou", "Exits for who, son?"], ["Gus", "I been down one. It don't go anyplace."], ["Norb", "That's what they SAY, when they come back."]], [["Gus", "I can have a truck here by Thursday."], ["Lonesome Lou", "That's the first promise of the campaign with a DATE on it, folks."]]][i]:
+			for l: Array in [[["Lonesome Lou", "Thirty four. You counted?"], ["Norb", "It's so I know where they are."], ["Dot", "He still finds them."]], [["Lonesome Lou", "Exits for who, son?"], ["Gus", "I been down one. It don't go anyplace."], ["Norb", "That's what they SAY, when they come back."]], [["Gus", "I can have a truck here by Thursday."], ["Lonesome Lou", "That's the first promise of the campaign with a DATE on it, folks."]]][i]:
 				await say(l[0], l[1])
 			await say("Lonesome Lou", "Second question. What would you change about this town?")
 			await say("Brad", "Less mystery. More parking.")
 			await _honk()
 			await say("Lonesome Lou", "He's really connecting with people. Norb?")
 			i = await g.ask(["\"Nothing. Don't tell anybody I said that.\"", "\"The SUN. Turn it DOWN.\"", "\"Every house gets a BASEMENT.\""])
-			for l: Array in [[["Lonesome Lou", "You're on a microphone, Norb."], ["Mom", "WE HEARD, HON!"]], [["Goose", "Honk."], ["Lonesome Lou", "The goose would like to second that."], ["Norb", "...I didn't think we'd agree on ANYTHING."]], [["Mrs. Hendershot", "What would we do with them all, dear?"], ["Norb", "Nothing. That's what they're FOR. You'd just have somewhere to be, when it's loud."], ["Sheriff Buckley", "...I'd like one of those."]]][i]:
+			for l: Array in [[["Lonesome Lou", "You're on a microphone, Norb."], ["Mom", "WE HEARD, HON!"]], [["Goose", "Honk."], ["Lonesome Lou", "The goose would like to second that."], ["Norb", "...I didn't think we'd agree on anything."]], [["Mrs. Hendershot", "What would we do with them all, dear?"], ["Norb", "Nothing. That's what they're for. You'd just have somewhere to be, when it's loud."], ["Sheriff Buckley", "...I'd like one of those."]]][i]:
 				if l[0] == "Goose": Sound.play("honk")
 				await say(l[0], l[1])
-			await say("Brad", "Can I just say something? This guy ate a NUGGET. It's in the paper. There's an arrow.")
+			await say("Brad", "Can I just say something? This guy ate a nugget. It's in the paper. There's an arrow.")
 			for n: String in ["Gus", "Dot", "Mrs. Hendershot"]:
 				if g.place.folk.has(n): g.place.folk[n].pose = "panic"
 			await say("Wanda", "HE TOLD ME HIMSELF, BRADLEY. SIT DOWN.")
@@ -300,7 +300,7 @@ func steps() -> Array:
 			await say("Norb", "I don't know. I don't go outside much. You all WAVE at me, and I've got a file on why.")
 			await say("Norb", "But I know there's thirty four potholes. Because I've fallen in all of them.")
 			await say("Norb", "And every single time, somebody came out of their house, and asked me if I was okay.")
-			await say("Norb", "I thought that was SUSPICIOUS.")
+			await say("Norb", "I thought that was suspicious.")
 			await say("Norb", "...")
 			await say("Norb", "I'd put up a sign. \"WATCH THE HOLE.\" That's it. That's my whole plan.")
 			g.hush()
@@ -313,8 +313,8 @@ func steps() -> Array:
 			await _honk()
 			await _honk()
 			g.stage.shake = 0.4
-			await say("Lonesome Lou", "Good LORD.")
-			await say("Norb", "...He's GOOD.")
+			await say("Lonesome Lou", "Good Lord.")
+			await say("Norb", "...He's good.")
 			g.hush()
 			g.cam_back()
 			g.loose()
@@ -329,7 +329,7 @@ func steps() -> Array:
 			await say("Ms. Quill", "Your mother, Bradley.")
 			await say("Brad", "...Thanks, Mom.")
 			await say("Ms. Quill", "Norbert Plunkett. Two hundred and six.")
-			await say("Norb", "...WHO? Who voted for ME? I want NAMES. I want to THANK them. Suspiciously.")
+			await say("Norb", "...WHO? Who voted for me? I want names. I want to thank them. Suspiciously.")
 			await say("Ms. Quill", "And the goose. Two hundred and six.")
 			await say("Sheriff Buckley", "Well, that's a tie.")
 			await say("Ms. Quill", "There's one more in the box. It's blank. It's got a thumbprint on it, in honey mustard.")
@@ -340,14 +340,14 @@ func steps() -> Array:
 			if i == 0:
 				await say("Ms. Quill", "Norbert Plunkett wins. By one.")
 				Sound.play("cheer")
-				await say("Norb", "I WON? I won. I'm the mayor. I'm the GOVERNMENT.")
-				await say("Norb", "...Oh no. I'm THEM.")
+				await say("Norb", "I won? I won. I'm the mayor. I'm the government.")
+				await say("Norb", "...Oh no. I'm them.")
 				await say("Sheriff Buckley", "Here's the key to the office, Mr. Mayor. The door sticks.")
 			else:
 				await say("Ms. Quill", "The goose wins. By one.")
 				Sound.play("cheer")
 				await say("Norb", "He's never lied to me. He's never asked me how I AM. He's got my vote.")
-				await say("Mom", "You came SECOND, honey! Out of THREE!")
+				await say("Mom", "You came second, honey! Out of THREE!")
 				await say("Sheriff Buckley", "Somebody ought to show him the office, son. Loser gets the key. It's tradition. The door sticks.")
 			g.hush()
 			g.loose()
@@ -363,14 +363,14 @@ func steps() -> Array:
 			g.hush()
 			g.loose(),
 		"on": {"oldmayors": func() -> void:
-			await g.talk([["Norb", "All the mayors. They start out smiling. Then they get older. Then they get CARDBOARD."]])
+			await g.talk([["Norb", "All the mayors. They start out smiling. Then they get older. Then they get cardboard."]])
 			s.done("m_o1"),
 		"holemap": func() -> void:
-			await g.talk([["Norb", "It's a map. There's thirty four pins in it. Thirty four... it's the POTHOLES."], ["Norb", "Somebody's drawn a little hat next to six of them. That's where I fell in."], ["Norb", "...Somebody was keeping TRACK."]])
+			await g.talk([["Norb", "It's a map. There's thirty four pins in it. Thirty four... it's the potholes."], ["Norb", "Somebody's drawn a little hat next to six of them. That's where I fell in."], ["Norb", "...Somebody was keeping track."]])
 			s.done("m_o2"),
 		"mayordesk": func() -> void:
 			if not G.did("m_o1") or not G.did("m_o2"):
-				g.bark("The desk. I'm saving the desk. You always save the DESK.")
+				g.bark("The desk. I'm saving the desk. You always save the desk.")
 				return
 			await _drawer()
 			s.done("m_o3")},
@@ -392,18 +392,18 @@ func _honk() -> void:
 
 func _drawer() -> void:
 	g.lock()
-	await say("Norb", "Bottom drawer. Locked. \"FOR THE MAYOR'S EYES ONLY.\" This is what it's all been FOR.")
+	await say("Norb", "Bottom drawer. Locked. \"FOR THE MAYOR'S EYES ONLY.\" This is what it's all been for.")
 	Sound.play("lock")
 	await say("Norb", "One envelope. It's old. It's from Mayor Dobbs.")
 	await say("Norb", "\"DEAR MAYOR. I'VE LOOKED EVERYWHERE. THERE ISN'T A SECRET. IT'S JUST POTHOLES. SORRY. GONE FOR A SANDWICH.\"")
 	await say("Norb", "...")
-	await say("Norb", "It's just POTHOLES.")
+	await say("Norb", "It's just potholes.")
 	await say("Norb", "...That's what they'd WANT a mayor to think.")
 	Sound.play("honk", -4.0)
 	await g.wait(0.8)
 	if G.did("m_self"):
-		await say("Norb", "You're right. I can't be the mayor. Who'd investigate ME? I'd see me COMING.")
-		await say("Norb", "This town needs somebody on the outside. Well. Not OUTSIDE. In a basement.")
+		await say("Norb", "You're right. I can't be the mayor. Who'd investigate ME? I'd see me coming.")
+		await say("Norb", "This town needs somebody on the outside. Well. Not outside. In a basement.")
 		await say("Norb", "And it needs somebody in here who can't be bought. Somebody who bites.")
 	else:
 		await say("Norb", "It's all yours. The chair spins. The drawer sticks. Don't sign anything beige.")

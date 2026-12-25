@@ -6,27 +6,27 @@ extends RefCounted
 ##
 ## Sides.sub("sd_four"): heard {who: 1}, dug {n: 1}, tries (since he was last told something), spoon (he's got it), k (talks since).
 
-const SIDE := {"id": "sd_four", "n": 7, "title": "Four Seconds Left", "sticker": "idea",
-	"lead": "It says THEM 61, SPOONS 0. It's said that since 1972. And there's a man on the bench who says it's WRONG. By six.",
-	"truth": "They haven't lost. There's still one second LEFT."}
+const SIDE := {"id": "sd_four", "n": 3.9, "title": "Four Seconds Left", "sticker": "idea",
+	"lead": "It says THEM 61, spoons 0. It's said that since 1972. And there's a man on the bench who says it's wrong. By six.",
+	"truth": "They haven't lost. There's still one second left."}
 const DELMAR := "Delmar Fitch"
 const NAMES := {DELMAR: "e8b070"}
 const LOOKS := {DELMAR: {"skin": "b07850", "hair": "d8d8d4", "hair_style": "short", "top": "8a3a34", "coat": "8a3a34", "legs": "4a5468", "tall": 1.06, "belly": 0.35}}
-const FACTS := ["Fog's only a cloud that came down to look at something.", "If nobody sees a thing happen, it still HAPPENED. That's my whole forum.", "A football's the only ball that's got corners. You can't predict it. That's why they USE it."]
+const FACTS := ["Fog's only a cloud that came down to look at something.", "If nobody sees a thing happen, it still happened. That's my whole forum.", "A football's the only ball that's got corners. You can't predict it. That's why they USE it."]
 
 ## Who else was there, what they heard, and what he puts on the page. Between them there's only one post it can be.
 const HEARD := {
-	"Morty": {"where": "Golden Hours", "says": "Morty, the referee: he had his back to the school. Somebody ran past in front of him, going to his RIGHT.",
-		"talk": [["Norb", "1972. The Spoons game. You were the REFEREE."], ["Morty", "Never saw a thing. That wasn't only the fog. That was my whole style."], ["Norb", "Did you hear anything?"], ["Morty", "Sure. I'm on the fifty. I've got my back to the school, so nobody can throw anything at me. And feet go by, right in front of me."], ["Norb", "Which way?"], ["Morty", "To my right. Going like the devil. I blew the whistle. Then I found out it was a mint."]]},
+	"Morty": {"where": "Golden Hours", "says": "Morty, the referee: he had his back to the school. Somebody ran past in front of him, going to his right.",
+		"talk": [["Norb", "1972. The Spoons game. You were the referee."], ["Morty", "Never saw a thing. That wasn't only the fog. That was my whole style."], ["Norb", "Did you hear anything?"], ["Morty", "Sure. I'm on the fifty. I've got my back to the school, so nobody can throw anything at me. And feet go by, right in front of me."], ["Norb", "Which way?"], ["Morty", "To my right. Going like the devil. I blew the whistle. Then I found out it was a mint."]]},
 	"Roberta": {"where": "City Hall", "says": "Roberta, on the scoreboard: the ladder shook. Somebody was at HER end.",
 		"talk": [["Norb", "Who did the scoreboard, in 1972?"], ["Roberta", "I did. I was seventeen. I liked to be up where the numbers were."], ["Norb", "Did anything happen up there? At the end?"], ["Roberta", "Something ran right by the ladder. The whole board shook. I dropped the seven."], ["Norb", "You had a seven?"], ["Roberta", "I'd brought one. Just to be hopeful."]]},
 	"Darlene": {"where": "Shady Acres, the trailer park", "says": "Darlene, on the pom-poms: she was by the post on the bleachers side. It was the OTHER one that rang.",
-		"talk": [["Norb", "Were you at the Spoons game? The one with the fog?"], ["Darlene", "Hon, I was the cheerleader."], ["Norb", "Which one?"], ["Darlene", "THE cheerleader. There was a flu."], ["Norb", "Did you hear anything?"], ["Darlene", "I'm holding on to the goalpost, so I don't get lost. I've got the one on the bleachers side. And the other one goes BONG."], ["Norb", "Like somebody hit it?"], ["Darlene", "Like somebody hit it and said \"excuse me\"."]]},
+		"talk": [["Norb", "Were you at the Spoons game? The one with the fog?"], ["Darlene", "Hon, I was the cheerleader."], ["Norb", "Which one?"], ["Darlene", "THE cheerleader. There was a flu."], ["Norb", "Did you hear anything?"], ["Darlene", "I'm holding on to the goalpost, so I don't get lost. I've got the one on the bleachers side. And the other one goes bong."], ["Norb", "Like somebody hit it?"], ["Darlene", "Like somebody hit it and said \"excuse me\"."]]},
 }
 ## Four posts: [across and down the field, what's there]. The last one's his.
 const POSTS := [
-	[1.9, 9.2, "It's a tin. \"TIME CAPSULE. OPEN IN 1990.\" There's a note in it. \"SORRY WE'RE LATE.\" So somebody already DID."],
-	[1.9, 14.8, "It's a mint. It's in the shape of a WHISTLE. I'm not going to tell anybody about this."],
+	[1.9, 9.2, "It's a tin. \"TIME CAPSULE. OPEN IN 1990.\" There's a note in it. \"SORRY WE'RE LATE.\" So somebody already did."],
+	[1.9, 14.8, "It's a mint. It's in the shape of a whistle. I'm not going to tell anybody about this."],
 	[54.2, 9.2, "It's a pom-pom. It's gone green. It used to be white. It's become PART of things."],
 	[54.2, 14.8, ""],
 ]
@@ -35,7 +35,7 @@ const AFTER := [
 	[[DELMAR, "Still one second."], ["Norb", "It hasn't moved?"], [DELMAR, "Roberta comes by at lunch and checks."]],
 	[[DELMAR, "Fella stopped his car today. Rolled the window down. \"Is that right?\" he says. \"Seven?\""], ["Norb", "What did you say?"], [DELMAR, "I said, \"I was there.\""]],
 	[["Norb", "Do you want to finish it?"], [DELMAR, "You ever have a really good sandwich, and you don't eat the last bite?"], ["Norb", "No."], [DELMAR, "...No. Me neither. But I know a man who did."]],
-	[[DELMAR, "I told my grandson. He looked it up. He says there's nothing on the computer about it."], ["Norb", "There is NOW."]],
+	[[DELMAR, "I told my grandson. He looked it up. He says there's nothing on the computer about it."], ["Norb", "There is now."]],
 ]
 
 
@@ -52,18 +52,18 @@ static func can(p: Place) -> bool:
 
 
 static func note() -> Dictionary:
-	if has("spoon"): return {"hint": "I've got the spoon. He's on the bench, at the football field. He's been on it for a WHILE.", "at": "@" + DELMAR}
+	if has("spoon"): return {"hint": "I've got the spoon. He's on the bench, at the football field. He's been on it for a while.", "at": "@" + DELMAR}
 	var l := HEARD.keys().filter(func(w: String) -> bool: return not heard(w))
 	if not l.is_empty():
-		var hint := "Nobody SAW it. So who HEARD it? " + " ".join(l.map(func(w: String) -> String: return {"Morty": "The referee plays cards at Golden Hours.", "Roberta": "Whoever did the scoreboard works at City Hall.", "Darlene": "The cheerleader's at the trailer park."}[w]))
-		return {"hint": hint + (" Or I can dig by a goalpost, and be WRONG." if count() > 0 else "")}
-	return {"hint": "Three people heard him go by. Work out where they were standing. There's only one goalpost it can be. Dig by THAT one." + (" The scoreboard's at the EAST end, and the bleachers are on the NORTH side." if Settings.level == 0 or int(sub().get("tries", 0)) > 0 else "")}
+		var hint := "Nobody SAW it. So who heard it? " + " ".join(l.map(func(w: String) -> String: return {"Morty": "The referee plays cards at Golden Hours.", "Roberta": "Whoever did the scoreboard works at City Hall.", "Darlene": "The cheerleader's at the trailer park."}[w]))
+		return {"hint": hint + (" Or I can dig by a goalpost, and be wrong." if count() > 0 else "")}
+	return {"hint": "Three people heard him go by. Work out where they were standing. There's only one goalpost it can be. Dig by THAT one." + (" The scoreboard's at the EAST end, and the bleachers are on the north side." if Settings.level == 0 or int(sub().get("tries", 0)) > 0 else "")}
 
 
 static func got() -> Array:
 	var l: Array = ["Delmar Fitch: he ran it in. He doesn't know which end. He left his spoon in the ground, two steps past a goalpost."]
 	for w: String in HEARD: if heard(w): l.append(HEARD[w].says)
-	if has("spoon"): l.append("A spoon. \"D. FITCH, 1972.\" Right where they SAID.")
+	if has("spoon"): l.append("A spoon. \"D. FITCH, 1972.\" Right where they said.")
 	return l
 
 
@@ -107,7 +107,7 @@ static func use(s: Story, id: String) -> bool:
 
 static func first(s: Story, id: String) -> bool:
 	if id == "cv_field_score" and Sides.at(SIDE.id) == Sides.DONE:
-		s.g.bark(Fresh.of(["\"SPOONS 7, THEM 61.\" One second to go. They're only fifty four BEHIND.", "It's 0:01. I looked at it for a minute. It's still 0:01."]))
+		s.g.bark(Fresh.of(["\"SPOONS 7, THEM 61.\" One second to go. They're only fifty four behind.", "It's 0:01. I looked at it for a minute. It's still 0:01."]))
 		return true
 	var who := id.trim_prefix("@")
 	if not id.begins_with("@") or not Sides.on(SIDE.id) or not HEARD.has(who) or heard(who): return false
@@ -116,14 +116,14 @@ static func first(s: Story, id: String) -> bool:
 	sub()["tries"] = 0
 	await s.g.talk(HEARD[who].talk)
 	Sides.found(s.g, SIDE.id, HEARD[who].says)
-	if count() == HEARD.size(): await s.g.talk([["Norb", "That's all three. So the feet went one way, and the bong came from one side."], ["Norb", "I don't need to have SEEN it. I just need to know where everybody was STANDING."]])
+	if count() == HEARD.size(): await s.g.talk([["Norb", "That's all three. So the feet went one way, and the bong came from one side."], ["Norb", "I don't need to have SEEN it. I just need to know where everybody was standing."]])
 	return true
 
 
 static func _dig(s: Story, i: int) -> void:
 	var g := s.g
 	if int(sub().get("tries", 0)) > 0 and count() < HEARD.size() and i != RIGHT or int(sub().get("tries", 0)) > 0 and count() == 0:
-		g.bark("I can't dig up the whole FIELD. Somebody must have heard which post it was.")
+		g.bark("I can't dig up the whole field. Somebody must have heard which post it was.")
 		return
 	if not sub().has("dug"): sub()["dug"] = {}
 	sub().dug[str(i)] = 1
@@ -137,7 +137,7 @@ static func _dig(s: Story, i: int) -> void:
 		await g.talk([["Norb", POSTS[i][2]], ["Norb", "It isn't a spoon."]])
 		G.save()
 		return
-	await g.talk([["Norb", "There's something. It's about a foot down. It's..."], ["Norb", "It's a SPOON."], ["Norb", "\"D. FITCH, 1972.\""], ["Norb", "He was telling the TRUTH. The whole time. And everybody told him it was the WEATHER."]])
+	await g.talk([["Norb", "There's something. It's about a foot down. It's..."], ["Norb", "It's a spoon."], ["Norb", "\"D. FITCH, 1972.\""], ["Norb", "He was telling the truth. The whole time. And everybody told him it was the weather."]])
 	sub()["spoon"] = true
 	for k in POSTS.size(): g.place.remove("sd_post%d" % k)
 	Sides.found(g, SIDE.id, "His spoon. Two steps past the goalpost, right where %s." % ("they said" if count() == HEARD.size() else "he fell"))
@@ -154,12 +154,12 @@ static func _delmar(s: Story) -> void:
 	elif Sides.at(SIDE.id) != Sides.ON:
 		await g.talk([[DELMAR, "You're sitting out the last four seconds too, huh?"], ["Norb", "Of what?"], [DELMAR, "This. It's still going. 1972. We're down sixty-one to nothing, and the fog comes in. You couldn't see your own shoes. And everybody just went home."], [DELMAR, "Nobody ever called it."],
 			["Norb", "So who's got the ball?"], [DELMAR, "I do."], ["Norb", "..."], [DELMAR, "I had it when the fog came. So I ran. I ran till I hit a goalpost. Two more steps, and I fell over. I'd scored. The only one we'd have had all year."], [DELMAR, "I stood up, and I yelled. And there was nobody there."],
-			["Norb", "Did anybody believe you?"], [DELMAR, "My mother said it was very nice. They told me I'd got turned around in the weather."], ["Norb", "...So you saw something. And nobody else saw it. And they said it was WEATHER."], [DELMAR, "That's about it."],
-			["Norb", "I believe you."], [DELMAR, "...You do?"], ["Norb", "Sir, I'm the one who ANSWERS those letters."], ["Norb", "But I'm going to need evidence. For THEM."],
-			[DELMAR, "We all carried a spoon, for luck. I stuck mine in the ground, right where I fell, so I could show people. Then I couldn't find it again. I don't even know which END it was."]])
+			["Norb", "Did anybody believe you?"], [DELMAR, "My mother said it was very nice. They told me I'd got turned around in the weather."], ["Norb", "...So you saw something. And nobody else saw it. And they said it was weather."], [DELMAR, "That's about it."],
+			["Norb", "I believe you."], [DELMAR, "...You do?"], ["Norb", "Sir, I'm the one who ANSWERS those letters."], ["Norb", "But I'm going to need evidence. For them."],
+			[DELMAR, "We all carried a spoon, for luck. I stuck mine in the ground, right where I fell, so I could show people. By Monday they'd put new grass down. The whole field."], ["Norb", "And you never dug?"], [DELMAR, "There's four posts, and I don't know which END it was. And I've got knees for about one hole."]])
 		Sides.begin(g, SIDE.id)
 		people(g.place)
-	elif not has("spoon"): await g.talk([[[DELMAR, "Any luck?"], ["Norb", "I'm interviewing WITNESSES."], [DELMAR, "There weren't any."], ["Norb", "There weren't any who SAW it."]], [[DELMAR, "It was about forty yards. Or it was four, a lot of times. It's hard to say, in fog."]]][int(G.seconds / 20.0) % 2])
+	elif not has("spoon"): await g.talk([[[DELMAR, "Any luck?"], ["Norb", "I'm interviewing witnesses."], [DELMAR, "There weren't any."], ["Norb", "There weren't any who SAW it."]], [[DELMAR, "It was about forty yards. Or it was four, a lot of times. It's hard to say, in fog."]]][int(G.seconds / 20.0) % 2])
 	else: await _kick(s)
 
 
@@ -168,9 +168,9 @@ static func _kick(s: Story) -> void:
 	var p := g.place
 	g.lock()
 	if not has("told"):
-		await g.talk([["Norb", "Hold out your hand."], [DELMAR, "What's this?"], [DELMAR, "..."], [DELMAR, "That's my name."], ["Norb", "It was two steps past the post. Scoreboard end. You went the RIGHT WAY." + (" The referee heard you, and the scoreboard heard you, and the cheerleader heard you say \"excuse me\"." if count() == HEARD.size() else " I just KNEW. It's what I'd have done, in fog.")],
-			[DELMAR, "..."], [DELMAR, "Give me a second. I've got one left."], ["Norb", "There's no WIND. ...Yes. It's very windy."], [DELMAR, "Forty-six years. I'd started to think I made it up."],
-			["Norb", "So that's six. You're down sixty-one to SIX."], [DELMAR, "Well. You get a kick, after."], ["Norb", "You get a what?"], [DELMAR, "After a touchdown. You get to kick it. It's one more point."], ["Norb", "...Have you still got the ball?"], [DELMAR, "What do you think I'm sitting on?"]])
+		await g.talk([["Norb", "Hold out your hand."], [DELMAR, "What's this?"], [DELMAR, "..."], [DELMAR, "That's my name."], ["Norb", "It was two steps past the post. Scoreboard end. You went the RIGHT WAY." + (" The referee heard you, and the scoreboard heard you, and the cheerleader heard you say \"excuse me\"." if count() == HEARD.size() else " I just knew. It's what I'd have done, in fog.")],
+			[DELMAR, "..."], [DELMAR, "Give me a second. I've got one left."], ["Norb", "There's no wind. ...Yes. It's very windy."], [DELMAR, "Forty-six years. I'd started to think I made it up."],
+			["Norb", "So that's six. You're down sixty-one to six."], [DELMAR, "Well. You get a kick, after."], ["Norb", "You get a what?"], [DELMAR, "After a touchdown. You get to kick it. It's one more point."], ["Norb", "...Have you still got the ball?"], [DELMAR, "What do you think I'm sitting on?"]])
 		sub()["told"] = true
 		G.save()
 	g.ui.fade(1.0, 0.5)
@@ -190,12 +190,12 @@ static func _kick(s: Story) -> void:
 	var how := await g.play(Kick.new())
 	if how > 0.0:
 		Sound.play("cheer")
-		await g.talk([["Darlene", "S! P! O! O! ...It's a LONG one!"], ["Morty", "It's good! It's GOOD! I SAW that one!"], ["Roberta", "There. Seven."], ["Morty", "All right. Start the clock. Four seconds."]])
+		await g.talk([["Darlene", "S! P! O! O! ...It's a LONG one!"], ["Morty", "It's good! It's GOOD! I saw that one!"], ["Roberta", "There. Seven."], ["Morty", "All right. Start the clock. Four seconds."]])
 		for q: String in ["0:03", "0:02", "0:01"]:
 			_tell(p, q)
 			Sound.play("tick")
 			await g.wait(0.8)
-		await g.talk([[DELMAR, "Hold it."], [DELMAR, "Roberta. Leave it there."], ["Roberta", "There's a second left, Delmar."], [DELMAR, "I know."], ["Norb", "But then it's never OVER."], [DELMAR, "That's right."], [DELMAR, "So nobody's lost."], ["Norb", "I've been doing it all WRONG."]])
+		await g.talk([[DELMAR, "Hold it."], [DELMAR, "Roberta. Leave it there."], ["Roberta", "There's a second left, Delmar."], [DELMAR, "I know."], ["Norb", "But then it's never over."], [DELMAR, "That's right."], [DELMAR, "So nobody's lost."], ["Norb", "I've been doing it all wrong."]])
 	else: await g.talk([[DELMAR, "No hurry. We've got four seconds."]])
 	g.ui.fade(1.0, 0.4)
 	await g.wait(0.6)
