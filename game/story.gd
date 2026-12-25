@@ -971,6 +971,9 @@ func look(id: String) -> void:
 		var shrugs: Array = other().SHRUGS
 		g.bark(other().LOOKS.get(id, shrugs[absi(id.hash()) % shrugs.size()]))
 		return
+	if id == "gobag" and at_least("pants"):
+		g.bark(Fresh.of(["They came. And it was sitting right HERE. Eleven feet away.", "Twenty five years it's been packed. It's never once been ANYWHERE.", "I've moved it closer to the bed. Then I moved it back. It's got its spot."]))
+		return
 	if id == "golfballs" and at_least("signs"): # he's met him since
 		g.bark("There's one with a name on it. \"KEVIN.\" ...I KNOW a Kevin.")
 		return
@@ -1353,6 +1356,9 @@ var _walked_in := ""
 func _process(dt: float) -> void:
 	if g.playing and not g.robot and not now.is_empty(): _scoring(dt)
 	if not g.playing or g.robot or g.norb == null or g.place == null or now.is_empty() or G.hero != "Norb" or G.special != "": return
+	if now.id == "pie" and G.place == "pudding" and g.place.inside_house == "" and not g.tied() and not G.did("daylight"):
+		G.flags["daylight"] = true
+		g.bark("Daylight. I'd heard it was still going." if Hours.light(g.hour) else "Outside. At NIGHT. It's just a bigger basement.")
 	if _walked_in != now.id:
 		_walked_in = now.id
 		_walked = 0.0
@@ -1709,6 +1715,9 @@ func _hello(who: String) -> void:
 
 # ---------------------------------------------------------------- the interweb
 
+## What sets it all off: the first thing he sees on the board, the first time he looks.
+const PIE_POST := "MY PIE IS GONE AGAIN.\n\nFORTY BAKED. THIRTY NINE LEFT. EVERY SINGLE NIGHT.\n\nSHERIFF SAYS SWAMP GAS. THEY WASHED THE FORK.\n\nIF ANYBODY OUT THERE LOOKS INTO THINGS, I'M AT THE DINER. THERE'S COFFEE."
+
 func _forum() -> Array:
 	var ch := chapter()
 	var l: Array = []
@@ -1720,6 +1729,7 @@ func _forum() -> Array:
 		l.append({"title": "WHAT IS A GNOME. PLEASE ANSWER.", "from": "BelieverInSurface, 2 replies", "text": "I saw a picture of small bearded men who look at the sky. ARE THEY REAL. ARE THEY IN CHARGE.\n\nI have been searching for proof of you for nine years. My mother says to go outside.\n\n> TruthHound_88: dude. Same.\n\n> TruthHound_88: %s" % str(GNOMES[clampi(int(G.choices.get("gnome", 1)), 0, 2)]).trim_prefix("\"").trim_suffix("\"")})
 	l.append_array(Inbox.threads(self))
 	l.append_array(Photos.threads())
+	if not at_least("parts"): l.push_front({"title": "WHO IS EATING MY PIE", "from": "WandaAtTheComet, just now, 0 replies", "text": PIE_POST})
 	l.append({"title": "RULES (READ BEFORE POSTING)", "from": "TruthHound_88, moderator", "text": "1. All posts must be true.\n2. Truth is decided by the moderator.\n3. I am the moderator.\n4. No swamp gas. DALE.\n5. It is a trilby."})
 	l.append({"title": "Lights over Pudding Falls, night 4,017", "from": "TruthHound_88, 0 replies", "text": "Three lights. Triangle shape. Hovered over my house for six minutes. My mother says it was \"probably nothing\" and closed the curtains, smiling.\n\nWhy smiling?\n\n(edit: bump)\n(edit: bump)\n(edit: hello?)"})
 	l.append({"title": "Anyone else hear a voice at 1280 on the dial?", "from": "BelieverInSurface, 1 reply", "text": "I am a normal human person who lives above ground. I am asking for a friend. Is there a voice. Is it a man. Does he eat loudly.\n\n> TruthHound_88: I'll check my rig. Finally, someone serious."})
@@ -1824,12 +1834,15 @@ func _one() -> Array:
 			await g.wait(0.7)
 			await say("Norb", "Another day on the front line. The skies. The birds. The mattress stores. Somebody has to watch ALL of it.")
 			await say("Norb", "From down here. You'd be surprised how much you can see from UNDER something.")
+			g.cam(Vector3(3.2, 0, 6.0), 7.0)
+			await say("Norb", "And one of these nights, they'll come for me. I've had a bag packed since I was nine.")
 			g.hush()
+			g.cam_back(10.0)
 			g.loose(),
 		"on": {"pc": func() -> void:
 			await _computer()
 			await g.talk([["Norb", "Forty one thousand posts on the board. Not one says \"you were right, Norbert\"."],
-				["Norb", "But this one's local. Wanda, at the diner. \"MY PIE IS GONE AGAIN. FORTY BAKED. THIRTY NINE LEFT. EVERY SINGLE NIGHT.\""], ["Norb", "Every single night. That's not hunger. That's a PATTERN."], ["Norb", "I'm opening a file."]])
+				["Norb", "But the one on top's LOCAL. That's Wanda, at the diner. Forty pies, and then thirty nine."], ["Norb", "Every single night. That's not hunger. That's a PATTERN."], ["Norb", "I'm opening a file."]])
 			G.flags["files"] = true
 			G.follow = "pie"
 			done("read")}},
@@ -1837,19 +1850,19 @@ func _one() -> Array:
 	{"id": "pie", "place": "basement", "hour": 14.5, "only_case": "pie", "goal": "Solve the case of the missing pie", "at": func() -> String: return "pudding:" + str(Cases.next("pie").get("at", "@Wanda")), "need": ["case_pie"], "cases": {"pie": -1},
 		"run": func() -> void: now["sub"] = ("The green arrow follows the case." if Settings.arrow else "The map shows where the case goes.") + " {board} opens your files.",
 		"arrive": func(p: String) -> void:
-			if p == "pudding" and not G.did("daylight"):
-				G.flags["daylight"] = true
-				g.bark("Daylight. I'd heard it was still going." if Hours.light(g.hour) else "Outside. At NIGHT. It's just a bigger basement.")},
+			if p == "pudding" and not G.did("upstairs"):
+				G.flags["upstairs"] = true
+				await _going_out()},
 
 	{"id": "parts", "place": "basement", "hour": 17.0,
-		"run": func() -> void: await g.talk([["Norb", "One case closed. In eleven years. That's one more than last year. It goes in The Files."], ["Norb", "Hang on. My wrist alarm. The radio rig's picking something UP! I've got to get home!"]]), "goal": "Look at the radio", "at": func() -> String: return "basement:radio" if not G.did("radio_dead") else ("pudding:tv" if not G.has("batteries") else "pudding:momdresser"),
+		"run": func() -> void: await g.talk([["Norb", "One case closed. In eleven years. That's one more than last year. It goes in The Files."], ["Norb", "Hang on. My wrist alarm. That's the radio rig. Something just came THROUGH! I've got to get home!"]]), "goal": "Look at the radio", "at": func() -> String: return "basement:radio" if not G.did("radio_dead") else ("pudding:tv" if not G.has("batteries") else "pudding:momdresser"),
 		"need": ["radio_dead", "got_batteries", "got_hanger"], "gives": ["batteries", "hanger"],
-		"goals": [["radio_dead", "Look at the radio", "It coughed. Radios don't cough."], ["got_batteries", "Find AA batteries", "The TV remote upstairs has some. Had some."], ["got_hanger", "Find some antenna wire", "Mom's room. A coat hanger will do."]],
+		"goals": [["radio_dead", "Look at the radio", "Something came through. It always does, the one time I'm out."], ["got_batteries", "Find AA batteries", "The TV remote upstairs has some. Had some."], ["got_hanger", "Find some antenna wire", "Mom's room. A coat hanger will do."]],
 		"on": {"radio": func() -> void:
 				if G.did("radio_dead"):
 					g.bark("Batteries. Wire. Then destiny.")
 					return
-				await g.talk([["Norb", "It HAD something. It had something, and then it gave out. The booster needs batteries, and the antenna's just a fork."],
+				await g.talk([["Norb", "It heard something. And then the batteries died. They always go at the good part."], ["Norb", "And the antenna's a fork. It's a good fork. But it's a fork."],
 					["Norb", "Batteries: TV remote. Wire: a coat hanger, from Mom's room."],
 					["Norb", "Upstairs AGAIN. That's twenty six steps in one day. The doctor said to build up SLOWLY."]])
 				done("radio_dead"),
@@ -1870,7 +1883,8 @@ func _one() -> Array:
 				if not G.did("radio_dead") or G.has("hanger"):
 					look("momdresser")
 					return
-				await g.talk([["Norb", "Coat hanger. Copper core, dry cleaner stock. Beautiful."], ["Norb", "Why does Mom have a bowling glove with three fingers? And why's it so LONG?"], ["Norb", "...Not relevant. Moving on."]])
+				await _which_hanger()
+				await g.talk([["Norb", "Why does Mom have a bowling glove with three fingers? And why's it so long?"], ["Norb", "...Somebody at the lanes had an accident. And she kept their glove. That's Mother all over."]])
 				g.give("hanger")
 				done("got_hanger"),
 			"@Mom": func() -> void:
@@ -1903,7 +1917,7 @@ func _one() -> Array:
 			g.lock()
 			score("")
 			await say("The Radio", "...IS... HUMAN... REAL...")
-			await say("Norb", "Oh my gosh. OH my gosh. Okay. Be cool.")
+			await say("Norb", "I've got a speech for this. It's nine pages. ...I can't remember any of it.")
 			var i := await g.ask(["\"Yes. Human real. Human VERY real.\"", "\"Who is this? Identify yourself!\"", "\"Is this the pizza place?\""])
 			G.choices["radio"] = i # somebody remembers it word for word
 			await say("Norb", ["Yes! Human real! Human very real! Human has a TRILBY!", "This is TruthHound_88! Identify yourself, or I'll... keep listening!", "Hi, yes, is this... is this the pizza place?"][i])
@@ -1943,7 +1957,9 @@ func _one() -> Array:
 			await say("Plorb", "Sir. Sir. There's a sign.")
 			await say("Norb", "Do your worst, space monster! Take my organs! Not the appendix, I lent that out!")
 			await say("Plorb", "I'm Plorb. I'll be your examiner. Are you comfortable? Is the table too tabley?")
-			await say("Norb", "Is this the PROBING?")
+			await say("Norb", "Wait. My bag. I had a bag PACKED for this!")
+			await say("Plorb", "It's one item per human, sir. You brought the hat.")
+			await say("Norb", "...That's fair. Is this the PROBING?")
 			await say("Plorb", "Ew. No. Why does everyone ask that? What is WRONG with your planet?")
 			await say("Plorb", "Tonight is Experiment One. It is the most painful one. I'm so sorry.")
 			await say("Plorb", "You will now... make eye contact.")
@@ -1979,7 +1995,7 @@ func _one() -> Array:
 					g.bark("One number per abduction.")
 					return
 				g.give("ticket")
-				await g.talk([["Norb", "Number 812,556,071. Now serving... 4."], ["Norb", "I've been to this DMV."], ["Norb", "There's a rack of forms, all taken. Except one slot. 88-B. That's full to the TOP. It's got dust on."]])
+				await g.talk([["Norb", "Number 812,556,071. Now serving... 4."], ["Norb", "And a rack of forms, all taken. Except 88-B. It's full to the top, and it's got dust on it."], ["Norb", "...I've been to this DMV."]])
 				done("numbered"),
 			"@Vleem 2": func() -> void:
 				await g.talk([["Vleem 2", "Number five. I'm next. I've been next since I was little."]]),
@@ -1988,8 +2004,17 @@ func _one() -> Array:
 					await g.talk([["Vleem", "Number, please."], ["Norb", "I'm being ABDUCTED."], ["Vleem", "And we're thrilled. Number, please."]])
 					return
 				g.lock()
-				await say("Vleem", "Number... four. That's you, sir. We go by hats. This is Form 12. Press hard. It's in quadruplicate.")
+				if not g.robot: await g.walk(g.norb, g.place.spots["desk"], 2.4, 0.0) # not round the back, on top of Vleem
+				g.face(g.norb, g.place.folk["Vleem"])
+				await say("Vleem", "Number... four. That's you, sir. We go by hats.")
 				await say("Vleem 2", "...Next time.")
+				if G.looks.get("job", "") == "": # a game from before this has filled it in already
+					await say("Vleem", "First visit? Then it's Form 1-A. \"Know Yourself\". Take your time. Some of our guests are still on it.")
+					await say("Norb", "I've been ready for this form my whole life.")
+					g.hush()
+					var signed := await g._form()
+					await say("Vleem", "Thank you, sir. That's the most anybody's ever put." if signed else "Blank. Yes. That's what the cone put.")
+				await say("Vleem", "And this is Form 12. Press hard. It's in quadruplicate.")
 				g.hush()
 				g.loose()
 				await g.play(FirstGames.play("form")) # it goes in his file
@@ -2005,6 +2030,46 @@ func _one() -> Array:
 				g.loose()
 				done("served")}, },
 	]
+
+
+## The first time he's come up on purpose in a good while. She's heard the stairs.
+func _going_out() -> void:
+	var mom: Person = g.place.folk.get("Mom")
+	if mom == null: return
+	g.lock()
+	var at: Vector3 = g.place.nearest_free(Vector3(10.4, 0, 30.6))
+	FirstGames.stay(mom, at, 200.0, "stand", [mom.position, mom.rotation.y, "stand"])
+	await g.walk(g.norb, g.place.nearest_free(Vector3(9.4, 0, 29.4)), 2.4, 0.0)
+	g.face(mom, g.norb)
+	g.face(g.norb, mom)
+	await say("Mom", "Norbert? You're up here.")
+	await say("Norb", "I'm going out, Mother. There's a case.")
+	await say("Mom", "Out out?")
+	await say("Norb", "Across the street. I may be some time.")
+	await say("Mom", "Wear a jacket.")
+	await say("Norb", "This is a coat, Mother.")
+	await say("Mom", "...I'll leave the porch light on.")
+	await say("Norb", "It's the middle of the afternoon." if Hours.light(g.hour) else "I'll be able to see it from there.")
+	await say("Mom", "You take as long as you like, sweetie. Take all night.")
+	g.hush()
+	g.loose()
+
+
+## There's a right one. He'd have told you which.
+func _which_hanger() -> void:
+	await g.talk([["Norb", "Three kinds of hanger. This is where the amateurs go wrong."]])
+	g.lock()
+	var left := ["The padded one, with a bow on it", "The wire one, from the dry cleaner", "The big wooden one"]
+	while left.size() > 1:
+		right = left.find("The wire one, from the dry cleaner")
+		var it: String = left[await g.ask(left)]
+		right = -1
+		if it.begins_with("The wire"): break
+		left.erase(it)
+		await say("Norb", "Satin. They'd all come through sounding nice. Then how would I know?" if "bow" in it else "Cedar. I'd get perfect reception, from moths.")
+	await say("Norb", "Copper core, dry cleaner stock. Beautiful.")
+	g.hush()
+	g.loose()
 
 
 ## She's got things to drop off. She's behind whatever it is he's pointing at, all afternoon, and it doesn't cross his mind.
