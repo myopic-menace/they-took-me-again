@@ -211,6 +211,7 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 static func robot(g: Game) -> void:
 	var s := g.story
 	for c: Dictionary in Cases.LIST + Chores.LIST: G.cases[c.id] = -1
+	for k: String in Afters.CODA: Afters.box()["told_" + k] = 1 # what came of a case is said first, and it's been said
 	for id: String in TALES:
 		if TALES[id].parts[0][0] == "Dad" and G.place != "basement": await g.go("basement", "room")
 		if TALES[id].parts[0][0] == "Dad" and not g.place.folk.has("Dad"): g.place.person("Dad", 12.2, 2.4, 180)

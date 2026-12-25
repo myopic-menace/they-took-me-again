@@ -251,7 +251,7 @@ static func _glamour(p: Place) -> void:
 static func _south(p: Place) -> void:
 	# he never left
 	p.put("santachair", 11.4, 36.2, 0, {}, u("santachair", "Santa's chair", "Velvet. Load tested. There's a groove.", {"reach": 1.6}))
-	p.put("xmas", 6.2, 36.4, 0, {}, u("xmastree", "Christmas tree", "\"MERRY CHRISTMAS 1998.\" The lights are still on. The electric company must LOVE this place."))
+	p.put("xmas", 6.2, 36.4, 0, {}, u("xmastree", "Christmas tree", "\"MERRY CHRISTMAS 1993.\" The lights are still on. The electric company must LOVE this place."))
 	p.put("xmas", 16.6, 36.4, 0)
 	p.put("gifts", 8.4, 36.2, 0, {}, u("santagifts", "Presents", "I shook one. Something in there shook back."))
 	p.put("gifts", 14.4, 36.0, 0)

@@ -92,7 +92,7 @@ const CULPRITS := [
 	["It's SEVERAL geese", "It isn't one thing. It's several geese, working together. Like a jazz band.", "\"I KNEW it,\" says everybody. Everybody always knew it."],
 	["It's the WEATHER", "It's the weather. They make it in a shed. I know which SHED.", "Somebody's posted a photo of a shed. Eight hundred people have gasped."],
 	["It's a MISPRINT", "It's a misprint. Somebody typed this town up wrong, in 1961, and everybody's been too polite to say.", "Three people have found spelling mistakes in their cars."],
-	["It's the man who paints the ROADS", "It's the man who paints the lines on the road. Think about it. He decides where EVERYBODY goes.", "Nobody's ever met him. Eleven people have driven around him."],
+	["It's the man who paints the ROADS", "It's the man who paints the lines on the road. Think about it. He decides where EVERYBODY goes.", "Nobody's ever met him. Six people have driven around him."],
 	["It's a very LONG STORY", "It's a long story. I know the start, and I know the end. The middle's mostly gravy.", "There's one reply. \"go on\""],
 ]
 const GOLD := 18 # how many he closes before they send the gold phone

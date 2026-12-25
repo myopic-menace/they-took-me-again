@@ -268,7 +268,7 @@ func steps() -> Array:
 			Sound.play("win")
 			g.stage.flash(0.5) if g.stage.has_method("flash") else null
 			await g.wait(1.2)
-			await say("Mom", "...I'm not crying. It's the FLASH.")
+			await say("Mom", "That's the best one I've ever taken. I had my eyes shut.")
 			g.hush()
 			await g.ui.fade(1.0, 0.8)
 			g.cam_back()
