@@ -1,7 +1,7 @@
 # SPOILERS: people's houses
 
 The houses along the streets come from `game/extras/hs_*.gd`. A mat and a lit lamp by the door: he can go in. Otherwise he can knock.
-Eighteen homes he can go into have nothing to do with the plot. `done_<home>` in `Extras.box("houses")` says he's seen the best of it.
+Twenty two homes he can go into have nothing to do with the plot. `done_<home>` in `Extras.box("houses")` says he's seen the best of it.
 
 | Home | Who | What | How it ends |
 |---|---|---|---|
@@ -23,6 +23,10 @@ Eighteen homes he can go into have nothing to do with the plot. `done_<home>` in
 | letters | Floyd | Writes to companies to say that things work. Norb picks a word | The third letter's to his brother. He writes back: "So is mine." |
 | paint | Harriet | Can't settle on a color for the wall behind the dresser | It's where her son's heights are marked. She paints up to the edge |
 | fish | Cecil | Pays rent to a goldfish. One question a visit | The house was left to a lawyer of the same name, who doesn't mind |
+| sitter | Cleo | Has been watching somebody's house for three years, out of a suitcase. One thing unpacked a visit | They gave her the house long ago. She never got the first card |
+| lift | Abner | Runs his front room as an elevator. One floor a visit | He'd never been told to get out at the roof. He's made it stars |
+| museum | Lenore | A museum of one ordinary Wednesday. One exhibit a visit | Everybody she knew was home by six. Norb gives her something from today |
+| weather | Otha | Forecasts the weather indoors. Norb does one room a visit | He got the parade wrong. He tries tomorrow: "Some." |
 
 All of them go on having something to say afterwards.
 
