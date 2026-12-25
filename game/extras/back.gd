@@ -9,7 +9,7 @@ extends RefCounted
 ## polite (crossings on green), jay (on red), order (what's coming), due, book (pages read), signed, n_<id> (times used).
 
 const PLACES := {"bk_woods": {"door": "in", "out": "bk_out", "zoom": 13.0, "cases": true}}
-const NEWS := {"back": {"when": ["trust", 3], "in": "pudding", "thing": "bk_way", "say": ["There's a gap in the trees", "At the top of Spoon Lane, by the library. It's not on the map. HE drew the map."], "c": "9ad07a"}}
+const NEWS := {"back": {"when": ["trust", 3], "in": "pudding", "thing": "bk_way", "say": ["There's a gap in the trees", "At the top of Spoon Lane, by the library. It's not on the map."], "c": "9ad07a"}}
 const HATS := [["blazefedora", "Blaze Fedora", "It's what you wear in the woods, so nobody takes you for a deer. The DEER gave it to me.", "won"]]
 const MEDALS := {"bk_all": ["Off My Own Map", "Thirteen things. All behind my HOUSE. I've been facing the wrong WAY.", "Find everything there is to find behind Maple Street."],
 	"bk_toys": ["Collect All Six", "I've got the set. I'm not going to PLAY with them. ...I'm going to play with them.", "Get all six toys from the second window."],

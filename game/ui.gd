@@ -773,6 +773,7 @@ func case_line(text: String, sub: String) -> void:
 		return
 	case_label.text = text
 	case_sub.text = sub
+	case_sub.visible = sub != ""
 	if case_box.size.y > case_box.get_combined_minimum_size().y:
 		case_box.size.y = 0
 

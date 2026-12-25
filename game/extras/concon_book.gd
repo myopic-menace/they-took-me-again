@@ -67,7 +67,7 @@ static func ask(c: ConCon, who: String) -> void:
 	var b := ConCon.box()
 	if not b.has("book"):
 		b["book"] = []
-		c.g.ui.toast("The autograph book", "It was in the tote, inside the tote. Twenty two people in here, and every one's FAMOUS. To me.", UI.GREEN)
+		c.g.ui.toast("The autograph book", "Twenty two people in here, and every one's FAMOUS. To me.", UI.GREEN)
 	if not ready(who):
 		await c.talk(PAGES[who][1])
 		return

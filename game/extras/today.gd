@@ -14,7 +14,7 @@ extends RefCounted
 ## Extras.box("today"): "list" [id], "was" [what it counted when it was written down], "ok" [0 or 1], "day" how many lists, "seen" he's looked at it,
 ## "good" how many suppers, "menu", "had" [ids lately], "swaps", "hide" 1 if it isn't to be in the corner
 
-const NEWS := {"today": {"when": ["post", 4], "in": "basement", "thing": "td_pad", "say": ["I've made a list", "It's on the pad by the desk. Three things, for whenever I like. When they're crossed off, there's supper."], "c": "f0e2a0"}}
+const NEWS := {"today": {"when": ["post", 4], "in": "basement", "thing": "td_pad", "say": ["I've made a list", "On the pad by the desk. Three things, for whenever I like."], "c": "f0e2a0"}}
 const KEEPS := ["today"]
 const HATS := [["td_napkin", "The Napkin", "Mom folded it. It's a boat. It's also a HAT. It's the only thing we've both ever been right about.", "won"]]
 const MEDALS := {"td_five": ["Home For Supper", "Five times. I sat on a CHAIR. I used the fork she wanted.", "Finish the day's list, and go up for supper, five times."],

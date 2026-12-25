@@ -10,7 +10,7 @@ const TURN := 210.0 # seconds
 static var _part := -1 # of the day, when he last looked
 static var _wet := false # and the weather
 const FOLK := ["Mrs. Hendershot", "Sheriff Buckley", "Ms. Quill", "Kiran", "Wanda", "Dot", "Mom"]
-const NEWS := {"astir": {"when": ["card", 4], "in": "pudding", "thing": "@Mrs. Hendershot", "say": ["The town's up to something", "People fall out, and go places, whether I'm looking or not. Ask Mrs. Hendershot what I missed."], "c": "8ad0a0"}}
+const NEWS := {"astir": {"when": ["card", 4], "in": "pudding", "thing": "@Mrs. Hendershot", "say": ["The town's up to something", "Ask Mrs. Hendershot what I missed."], "c": "8ad0a0"}}
 const MEDALS := {"astir": ["Justice Of The Peace", "They asked for the truth. I had it WITH me.", "Find the truth in five fallings out."]}
 
 ## [id, what it's about, the complaint, the other side of it, what everybody else says, who's right: {a: the one complaining, b: the other one, n: neither}, how it's left]

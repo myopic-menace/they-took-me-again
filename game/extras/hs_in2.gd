@@ -275,7 +275,7 @@ static func _wire(s: Story) -> void:
 	if i == 0:
 		HsHomes.put("heat_told", 1)
 		await Workshop.say(s, [["Norb", "It's not connected. To anything. It never was."], ["Burt", "..."], ["Enid", "..."], ["Burt", "Then what have we been arguing about?"], ["Norb", "NOTHING. For twenty nine years."], ["Enid", "..."], ["Enid", "It's been lovely, though."], ["Burt", "It has, hasn't it?"]])
-		g.ui.toast("Seventy degrees", "They're holding hands. His is hot. Hers is cold. It comes out about RIGHT.", UI.AMBER)
+		g.ui.toast("Seventy degrees", "They're holding hands. It comes out about RIGHT.", UI.AMBER)
 	else:
 		HsHomes.put("heat_told", 2)
 		await Workshop.say(s, [["Norb", "It's a very nice plant."], ["Enid", "It's PLASTIC."], ["Burt", "It's WILTING. It's the heat."], ["Enid", "It's the COLD."], ["Norb", "...I know a cover up when I see one. This one's holding up the HOUSE."]])
@@ -328,7 +328,7 @@ static func _which(s: Story, i: int) -> void:
 			HsHomes.done("clocks")
 			G.nerve = minf(1.0, G.nerve + 0.3)
 			G.cred += 1
-			g.ui.toast("Exactly on time", "He's put my name on one of them. It's nine minutes slow. He says it's a COMPLIMENT.", UI.AMBER)
+			g.ui.toast("Exactly on time", "He's put my name on one. It's nine minutes slow.", UI.AMBER)
 		_: await Workshop.say(s, [["Mortimer", ["That's it! I'm late for something. Isn't it marvelous?", "Correct. Now look away, and I'll hide it."][n % 2]]])
 	_right = (i + 1 + randi() % (DIALS.size() - 1)) % DIALS.size()
 
@@ -421,7 +421,7 @@ static func _listen(s: Story) -> void:
 		HsHomes.done("noises")
 		G.nerve = minf(1.0, G.nerve + 0.3)
 		G.cred += 1
-		g.ui.toast("The tenth noise", "I listened to it all the way home. It isn't IN there. It's only at the house.", UI.AMBER)
+		g.ui.toast("The tenth noise", "It isn't IN there. It's only at the house.", UI.AMBER)
 
 
 # ================================================================ the ball

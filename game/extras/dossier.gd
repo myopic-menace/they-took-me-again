@@ -6,7 +6,7 @@ extends RefCounted
 ## Who there is, and what they do, is in folk.gd. What he has learned comes from every file with an about(who), see docs/extras.md.
 
 const FOLK := "res://extras/folk.gd"
-const NEWS := {"dossier": {"when": ["post", 3], "say": ["I've started a DOSSIER", "Everybody I've met, and what I've got on them. Open The Files ({board}) and turn the page."], "c": "7ddc78"}}
+const NEWS := {"dossier": {"when": ["post", 3], "say": ["I've started a DOSSIER", "Everybody I've met. It's in The Files ({board}), over a page."], "c": "7ddc78"}}
 
 ## When the story introduces somebody. A save from before there was a dossier only has this to go by, and the cases.
 const STORY := {"Mom": "wake", "Wanda": "pie", "Sheriff Buckley": "pie", "Mrs. Hendershot": "pants", "Kiran": "camera", "Regular Steve": "cf_show",

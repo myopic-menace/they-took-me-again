@@ -264,7 +264,7 @@ static func buy(s: Story, thing: String) -> void:
 	if await short(s, id, PRICES[thing], q[1]): return
 	Lair.sub("own")[thing] = true
 	Sound.play("win")
-	g.ui.toast(q[1], "It's in the pile by the comics, in the basement. Put it wherever he likes.", Color("ffb070"))
+	g.ui.toast(q[1], "In the pile by the comics, in the basement.", Color("ffb070"))
 	g.bark(q[8])
 	G.save()
 

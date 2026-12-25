@@ -59,7 +59,7 @@ func _deal() -> void:
 	if not fast: await g.ui.fade(0.0, 0.3)
 	g.loose()
 	if pal >= 0: g.ui.toast("There's TWO that aren't", "I've got to find the pair of them. Each time.", UI.AMBER)
-	else: g.ui.toast(["Which one ISN'T a cow?", "It's got away. It's mixed itself back IN", "One more time. It's getting GOOD at this"][round_], ["Look at them one by one. A cow's just a cow. If it's TRYING to be a cow, that's him.", "They've started to wander about. Keep track of who I've talked to.", "I'm not looking for what's odd. I'm looking for what's POLITE."][round_], UI.AMBER)
+	else: g.ui.toast(["Which one ISN'T a cow?", "It's got away. It's mixed itself back IN", "One more time. It's getting GOOD at this"][round_], ["Look at them one by one. If it's TRYING to be a cow, that's him.", "They've started to wander about. Keep track of who I've talked to.", "I'm not looking for what's odd. I'm looking for what's POLITE."][round_], UI.AMBER)
 	_sign()
 
 

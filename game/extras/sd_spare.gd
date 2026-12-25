@@ -51,8 +51,8 @@ static func note() -> Dictionary:
 	var here := Game.me != null and Game.me.place != null and Game.me.place.key == KEY
 	var at := {"place": KEY if here else "pudding", "at": "" if here else UNIT}
 	if has("same"): return {"hint": "It's as good as mine, and it isn't mine. So who'd BUILD one? I'm going to sit in that chair and THINK.", "at": "sd_sp_chair" if here else UNIT, "place": at.place}
-	if saw().size() >= NEED: return {"hint": "I know where every single thing in my basement IS. I'll stand on the rug, and lay the two of them on top of each other. In my HEAD.", "at": "sd_sp_rug" if here else UNIT, "place": at.place}
-	return {"hint": "It's my basement, in Unit 2, at Stow & Go. It's on Last Street. Something in there's got to be WRONG with it. Look at everything. (%d of %d.)" % [saw().size(), NEED]}.merged(at)
+	if saw().size() >= NEED: return {"hint": "I know where everything in my basement IS. I'll stand on the rug, and compare.", "at": "sd_sp_rug" if here else UNIT, "place": at.place}
+	return {"hint": "My basement, in Unit 2, at Stow & Go, on Last Street. Something in there's WRONG. Look at everything. (%d of %d.)" % [saw().size(), NEED]}.merged(at)
 
 
 static func got() -> Array:

@@ -65,10 +65,10 @@ static func note() -> Dictionary:
 	if st() == 2: return {"hint": "I'm bringing Kip to her door. It's on Biscuit Street. He says he's not in a hurry. I can't keep UP.", "at": "hs_k_" + HERS}
 	var slow := G.seconds - float(sub().get("t", 0.0)) > (45.0 if Settings.level == 0 else 100.0)
 	var way := func(id: String) -> String: return " I make it %s." % Sides.bearing(g.norb.position, g.place.things[id].at) if slow and g.place.key == "pudding" and g.norb != null and g.place.things.has(id) else ""
-	if st() == 0: return {"hint": "I can't hear it over my own FEET. So I walk a bit, and I stand STILL, and I go where it's loudest." + way.call(TUB)}
+	if st() == 0: return {"hint": "I can't hear it over my own FEET. Walk a bit, stand STILL, and go where it's loudest." + way.call(TUB)}
 	if has("five"): return {"hint": "That's the five. Now for the two. It's FAINT. It's south of here, a couple of streets down. Walk, and stand still, and listen." + way.call("hs_k_" + HIS)}
 	if has("two"): return {"hint": "I've got the two. Now for the five. That's the LOUD one. Walk, and stand still, and listen." + way.call("hs_k_" + HERS)}
-	return {"hint": "There's two of them. The loud one does five. The faint one does two. They're both coming out of HOUSES. Stand still, and see which way." + way.call("hs_k_" + HERS)}
+	return {"hint": "Two of them. The loud one does five, the faint one two. Stand still, and see which way." + way.call("hs_k_" + HERS)}
 
 
 static func got() -> Array:

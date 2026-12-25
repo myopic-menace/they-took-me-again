@@ -190,7 +190,7 @@ func _steps() -> Array:
 				s.done("ml_gift")},
 		"after": func() -> void: await g.ui.fade(1.0, 0.6)},
 
-	{"id": "ml_supper", "aside": true, "no_cases": true, "place": "pudding", "spot": "diner", "turn": 180.0, "hour": 19.0, "title": ["THE GREASY COMET, 7 PM.", "Singles Supper"], "goal": "Go and sit down", "sub": "Corner booth. There's a person in it. She's reading the menu like it's got a FAULT.", "at": "@Joyce", "need": ["ml_ate"],
+	{"id": "ml_supper", "aside": true, "no_cases": true, "place": "pudding", "spot": "diner", "turn": 180.0, "hour": 19.0, "title": ["THE GREASY COMET, 7 PM.", "Singles Supper"], "goal": "Go and sit down", "sub": "Corner booth. She's reading the menu like it's got a FAULT.", "at": "@Joyce", "need": ["ml_ate"],
 		"cast": func() -> void:
 			if G.place != "pudding": return
 			for q: Array in [["Joyce", 21.0, 59.6, 180], ["Bernard", 11.6, 60.0, 180], ["Philippa", 9.0, 60.0, 200], ["Ozzie", 14.4, 59.4, 120]]:

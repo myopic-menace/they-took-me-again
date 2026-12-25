@@ -267,7 +267,7 @@ static func use(s: Story, id: String) -> bool:
 				g.place.remove(id)
 				g.near = ""
 				Sound.play("item")
-				g.ui.toast("%s (%d of %d)" % [q[1], figs(), FIGS.size()], "On the shelf in the basement, with the others.", Color("ffb070"))
+				g.ui.toast("%s (%d of %d)" % [q[1], figs(), FIGS.size()], "On the shelf in the basement", Color("ffb070"))
 				g.bark(q[6])
 		_all(s)
 		G.save()

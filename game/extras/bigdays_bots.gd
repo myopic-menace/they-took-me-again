@@ -322,7 +322,7 @@ func _steps() -> Array:
 				s.done("bdb_won")},
 		"after": func() -> void:
 			box()["open"] = true
-			g.ui.toast("Kiran's van", "It's outside Circuit Barn. It goes to the rink. Three more to beat, and he's fixed the TRIANGLE.", UI.AMBER)
+			g.ui.toast("Kiran's van", "Outside Circuit Barn. Three more to beat, at the rink.", UI.AMBER)
 			await g.ui.fade(1.0, 0.6)
 			G.flags["resume_spot"] = "circuit"
 			s.come_back()},
