@@ -528,7 +528,9 @@ func _use(id: String) -> void:
 		"chart":
 			if G.did("files"):
 				G.looked["chart"] = true
-				await g.play(Chores.Page.new())
+				var chart := Chores.Page.new()
+				await g.play(chart)
+				await Treats.scene(self, chart.after)
 			else:
 				g.bark("Mom's chart. \"GOOD BOY POINTS\". I'm THIRTY FOUR. ...What do I get for ten?")
 		"cabinet": await g.papers("files" if G.did("files") else "board")

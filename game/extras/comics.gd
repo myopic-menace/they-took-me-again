@@ -875,6 +875,7 @@ class Rack extends Mini:
 			return
 		if offer > Purse.cash():
 			said = say("poor")
+			if at_ >= 6: Purse.want(ComicBooks.title(list[at_]), full())
 			Sound.play("bonk", -8.0)
 			return
 		if offer < full():
@@ -890,7 +891,7 @@ class Rack extends Mini:
 				if calm == 1: said = say("last")
 				Sound.play("bonk", -8.0)
 				return
-		Purse.spend(offer)
+		Purse.spend(offer, ComicBooks.title(list[at_]))
 		var id: String = list[at_]
 		if at_ >= 6: ComicBooks.sub("figs")[id] = true
 		else: ComicBooks.sub("own")[id] = 0

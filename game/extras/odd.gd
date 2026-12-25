@@ -152,6 +152,8 @@ const AGAIN := {"couch": ["It's got to go back. I've changed my mind. It was bet
 const PAID := ["It's a mess. They paid me ANYWAY. I think it was to stop.", "It's done. Nobody said it was GOOD. Somebody said \"oh\".", "That's good work. I'd have had ME back.", "PERFECT. They don't make them like me. There was only the one."]
 const PAY := [4, 8, 11, 15] # by stars
 const FIRST := 5 # and that much more the first time
+const FAR := 8 # and up to that much for going to see them, instead of doing it from the card
+const AT := Vector3(35.7, 0, 61.6) # where the card is
 
 
 static func box() -> Dictionary:
@@ -233,7 +235,7 @@ static func tick(_g: Game, dt: float) -> void:
 
 
 static func people(p: Place) -> void:
-	if p.key == "pudding" and ready() and not p.things.has("od_board"): p.put("od_board", 35.7, 61.6, 0, {}, {"id": "od_board", "name": "Norb's card", "free": true, "reach": 1.7})
+	if p.key == "pudding" and ready() and not p.things.has("od_board"): p.put("od_board", AT.x, AT.z, 0, {}, {"id": "od_board", "name": "Norb's card", "free": true, "reach": 1.7})
 
 
 static func wants(id: String) -> bool:
@@ -248,7 +250,7 @@ static func use(s: Story, id: String) -> bool:
 	if id != "od_board": return false
 	if at("met") == 0:
 		await Workshop.say(s, [["Norb", "\"ODD JOBS. ODD IS FINE. ASK FOR NORBERT. NO MORNINGS.\""], ["Norb", "That's my card. That's been up since MARCH. It's had one reply, and it was the gas bill."], ["Norb", "...There's slips under it. There's THREE. With MONEY on them."],
-			["Norb", "I'm not getting a JOB. I want that understood. A job's every day. This is only NOW and THEN."]])
+			["Norb", "\"MORE IF YOU COME AND SEE US.\" It's on all of them. ...That's a LOT to ask."], ["Norb", "I'm not getting a JOB. I want that understood. A job's every day. This is only NOW and THEN."]])
 		put("met")
 		var back := owed()
 		if back > 0:
@@ -271,11 +273,18 @@ static func chat(s: Story, who: String) -> Array:
 	if not ready() or at("met") == 0 or not s.g.at_large(): return []
 	for i in 3:
 		var k := slip(i)
-		if k != "" and JOBS[k][1] == who: return [["Do that odd job", func() -> void: await OddJobs.work(s, k)]]
+		if k != "" and JOBS[k][1] == who: return [["Do that odd job", func() -> void: await OddJobs.work(s, k, OddJobs.walked(s.g))]]
 	return []
 
 
-static func work(s: Story, k: String) -> void:
+## What going to see them is worth: nothing from around the corner, and most if he's left town for it.
+static func walked(g: Game) -> int:
+	if g.place.key != "pudding": return FAR
+	var off := Vector2(g.norb.position.x - AT.x, g.norb.position.z - AT.z).length()
+	return 0 if off < 40.0 else FAR / 2 if off < 120.0 else FAR
+
+
+static func work(s: Story, k: String, extra := 0) -> void:
 	var g := s.g
 	var j: Array = JOBS[k]
 	var kind: String = j[0]
@@ -298,7 +307,7 @@ static func work(s: Story, k: String) -> void:
 			box().erase("slip_%d" % i)
 			box()["wait_%d" % i] = WAIT
 	if first or n > 1: await Workshop.say(s, j[5] if first and n > 0 else [["Norb", PAID[n]]])
-	Purse.earn(g, PAY[n] + (FIRST if first else 0), "★".repeat(n) + "☆".repeat(3 - n) + "  " + PAID[n])
+	Purse.earn(g, PAY[n] + (FIRST if first else 0) + extra, "★".repeat(n) + "☆".repeat(3 - n) + "  " + PAID[n] + (" And $%d for coming all this WAY." % extra if extra > 0 else ""))
 	G.points += 1 + (2 if first else 0)
 	if j[1] in Astir.FOLK and (n == 3 or n == 0): Astir.nudge(j[1], 1 if n == 3 else -1) # they talk
 	if done() == JOBS.size() and "od_bag" not in G.owned: await s._new_hat("od_bag")
@@ -420,6 +429,10 @@ static func robot(g: Game) -> void:
 	await g.go("pudding", "gulp")
 	g.ui.fade(0.0, 0.0)
 	if not need.call(g.place.things.has("od_board") and wants("od_board"), "no card"): return
+	need.call(walked(g) == 0, "$%d for walking nowhere" % walked(g))
+	g.norb.position.x += 60.0
+	need.call(walked(g) == FAR / 2, "$%d for a walk" % walked(g))
+	g.norb.position.x -= 60.0
 	var q: Dictionary = g.place.things["od_board"]
 	var way := g.place.path(g.place.nearest_free(g.norb.position), q.at)
 	if not need.call(not way.is_empty() and way[-1].distance_to(q.at) < 1.8, "can't get to the card"): return

@@ -262,7 +262,7 @@ static func shelf(g: Game, now := true) -> void:
 	await g.play(m)
 	var k := m.chosen
 	if k == "": return
-	if not Purse.spend(int(GEAR[k][1])): return
+	if not Purse.spend(int(GEAR[k][1]), GEAR[k][0]): return
 	Sound.play("cash" if FileAccess.file_exists("res://sounds/cash.wav") else "item")
 	if now: await _take(g, k)
 	else:
@@ -449,6 +449,7 @@ class Catalog extends Workshop.Paper:
 					Sound.play("paper")
 					no = 0.4
 				"poor":
+					Purse.want(Spy.GEAR[k][0], int(Spy.GEAR[k][1]))
 					letter = "I've got $%d. It's $%d. I've counted it TWICE. I've checked the couch." % [Purse.cash(), Spy.GEAR[k][1]]
 					Sound.play("bonk", -8.0)
 					no = 0.4

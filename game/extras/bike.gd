@@ -387,7 +387,7 @@ static func ride(g: Game, dt: float, run: bool) -> void:
 	var wet := g.weather.soaked()
 	var floor_ := p.underfoot(n.position)
 	var soft := floor_ in [6, 12, 15, 11]
-	var top := (FAST if run else TOP) * (0.74 if soft else 1.0) * (0.9 if wet else 1.0)
+	var top := (FAST if run else TOP) * Treats.tires() * (0.74 if soft else 1.0) * (0.9 if wet else 1.0)
 	var turned := 0.0
 	if dir != Vector3.ZERO:
 		var off := angle_difference(head, atan2(dir.x, dir.z))
@@ -561,7 +561,7 @@ static func _shop(s: Story) -> void:
 		if i < BITS.size():
 			var q: Array = BITS[i]
 			if own().has(q[0]): g.bark("I've got that one. It's ON it.")
-			elif not Purse.spend(q[2]): g.bark("I don't have $%d. I've got a very good BUTTON." % q[2])
+			elif not Purse.spend(q[2], q[1]): g.bark("I don't have $%d. I've got a very good BUTTON." % q[2])
 			else:
 				own()[q[0]] = true
 				Sound.play("item")
