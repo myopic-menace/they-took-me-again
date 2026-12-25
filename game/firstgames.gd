@@ -15,6 +15,10 @@ static func play(which: String, with := {}) -> Mini:
 		"rack": return Rack.new()
 		"numberplate": return Numberplate.new()
 		"mail": return Envelopes.new()
+		"aloud": return Aloud.new(with)
+		"likeness": return Likeness.new()
+		"form": return Form12.new()
+		"file": return HisFile.new()
 		"duckpond", "stevebox", "gnome0": return Shot.new({"of": which})
 	return Mini.new()
 
@@ -96,6 +100,45 @@ const WRONG := {
 	"portrait trophy": "Same year. Same curlers. Same SMILE. How did I miss the smile?",
 	"lane13 cows": "You'd never get a cow through it. I've measured the door. I've measured the COW.",
 }
+
+
+## And what he makes of something that isn't what he's looking for, once each. {step: {thing: what he says}}
+const ODD := {
+	"parts": {"couch": "Down the back: a dime, and a raffle ticket. \"PUDDING LANES. FIRST PRIZE: A TRIP.\" No batteries.",
+		"phone": "No batteries in it. It runs on SOMEBODY ELSE'S power. That's how you know it's the phone company.",
+		"photo": "There's a wire holding this up. ...No. It's holding MOTHER up.",
+		"fridge": "Some people keep batteries in the fridge. Mother keeps a list of who's borrowed LIDS.",
+		"microwave": "It says 88:88. If there's a battery in there, it's seen some THINGS.",
+		"redphone": "The Tip Line takes four batteries. It's got NONE in. ...That explains the last six years.",
+		"toys": "Fourteen figures, and nine of them light up. I couldn't. They're MINT.",
+		"treadmill": "There's a wire in there. It's attached to the part that makes you RUN. Forget it."},
+	"bp_home": {"momchair": "Her crossword. Six letters: \"An old friend.\" She's put GLORNA. That's not even a WORD. ...It fits.",
+		"stove": "One plate. Foil on. It's got my NAME on it. That isn't evidence. That's just dinner.",
+		"phone": "I dialed the last number she dialed. You can't. It's ROTARY. It doesn't remember. That's why she LIKES it.",
+		"mombed": "Nothing under the bed. Not even DUST. Who's got nothing under the bed? Somebody who KNEW I'd look.",
+		"couch": "The plastic's still on. \"For guests\", she says. WHAT guests? What kind of a guest needs to be WIPED DOWN?",
+		"mirror": "You. Where were you on the night of... no. You were with ME."},
+	"cow_plan": {"scarecrow": "I could go as HIM. He's got the hat for it. ...They've never taken one, though. He's been waiting for YEARS."},
+	"suit": {"scarecrow": "Don't look at me like that. It's the COW they want."},
+	"lanyard": {"ticket": "I took a number. With a HOOF. That's the most believable thing I've done all day.",
+		"magazines": "\"Probe Monthly.\" I'm a cow. I'll just look at the PICTURES.",
+		"goovend": "It takes exact feelings. I put in what a cow would feel. It gave me GRASS."},
+	"coat": {"fakeplant": "I could go as a plant. ...No. It feels like somebody's already DOING that one.",
+		"beigesofa": "If I took off the cover, I could WEAR it. And then somebody would sit on me. That's how I'd go.",
+		"bureausign": "I can't wear a SIGN. People would READ me."},
+}
+
+
+## He's in the middle of a step, and he's tried something that isn't it.
+static func odd(s: Story, id: String) -> bool:
+	var step: String = s.now.get("id", "")
+	var said: String = ODD.get(step, {}).get(id, "")
+	if said == "" or G.special != "" or G.hero != "Norb" or Track.now() != Track.STORY: return false
+	if step == "parts" and not G.did("radio_dead"): return false
+	if G.looked.has("odd_%s_%s" % [step, id]): return false
+	G.looked["odd_%s_%s" % [step, id]] = true
+	s.g.bark(said)
+	return true
 
 
 static func wrong_pair(a: String, b: String) -> String:
@@ -1902,3 +1945,442 @@ class Envelopes extends Mini:
 		draw_rect(r, UI.LINE, false, 2)
 		if show_ > 0.0: middle(area.position + Vector2(440, 454), "Norb: \"%s\"" % (POST[order[n]][3] if ok else "...No. That one's the other one. FOCUS."), 22, UI.GREEN if ok else Color("ff9a7a"))
 		else: middle(area.position + Vector2(440, 454), "%d of %d" % [n + 1, POST.size()], 20, UI.TEXT)
+
+
+# ================================================================ reading one out loud
+
+## The Reading Room. He reads a report the way he wrote it, and he picks which words get SAID. Two a line, that's all the breath he's got.
+class Aloud extends Mini:
+	## For each report, three lines: [the words, the ones they came for, who can't stand it, and what they say].
+	const REPORTS := [
+		[["There is a hum under Maple Street.", ["hum", "under"], "Taupe", "It's UNDER us?"],
+			["I asked the road, and the road said nothing.", ["nothing."], "Beige", "That's what WE say."],
+			["And that is exactly what a road would say.", ["exactly", "would"], "Taupe", "It IS. It IS what it'd say."]],
+		[["The mail carrier says he walks alone.", ["says", "alone."], "Taupe", "He SAYS."],
+			["But I found two sets of footprints in the snow.", ["two"], "Beige", "I've gone cold."],
+			["And one of them was skipping.", ["skipping."], "Taupe", "WHO SKIPS?"]],
+		[["Figure one is a perfectly ordinary duck.", ["ordinary", "perfectly"], "Beige", "It never is."],
+			["Figure two is the same duck, from underneath.", ["same", "underneath."], "Taupe", "How did he get UNDERNEATH?"],
+			["I drew figure three while I was running.", ["running."], "Beige", "So THAT'S what the lines are."]]]
+	const SMALL := ["the", "a", "is", "of", "and", "i", "in", "he", "but", "that", "from", "one", "there"]
+	var line := 0
+	var word := -1
+	var clock := 0.0
+	var said: Array = [[], [], []] # which words he leaned on, line by line
+	var got: Array = [0.0, 0.0, 0.0]
+	var show_ := 0.0
+	var who := ""
+	var remark := ""
+	var lean := 0.0
+
+	func matters() -> int: return 1
+
+	func auto() -> void: end(1.0)
+
+	func lines() -> Array: return REPORTS[clampi(int(o.get("n", 0)), 0, 2)]
+
+	func words() -> PackedStringArray: return String(lines()[line][0]).split(" ")
+
+	func secs() -> float: return Settings.by(0.95, 0.66)
+
+	func breath() -> int: return 2 - said[line].size()
+
+	func step(dt: float) -> void:
+		if ended or t < 1.0: return
+		if show_ > 0.0:
+			show_ -= dt
+			if show_ <= 0.0:
+				if line == 2:
+					end(maxf(0.3, (got[0] + got[1] + got[2]) / 3.0), 0.1)
+					return
+				line += 1
+				word = -1
+				clock = 0.0
+				remark = ""
+			return
+		clock += dt
+		var w := words()
+		# they can feel a good one coming
+		var near := false
+		for q in [word, word + 1]: near = near or (q >= 0 and q < w.size() and w[q].to_lower() in lines()[line][1])
+		lean = move_toward(lean, 1.0 if near else 0.0, dt * 4.0)
+		if clock < (secs() * 1.6 if word == -1 else secs()): return
+		clock = 0.0
+		word += 1
+		if word >= w.size(): _hear_it()
+		else: Sound.play("tick", -14.0)
+
+	## What the two of them make of that one.
+	func _hear_it() -> void:
+		var l: Array = lines()[line]
+		var w := words()
+		var best := false
+		var small := ""
+		for q: int in said[line]:
+			if w[q].to_lower() in l[1]: best = true
+			elif w[q].to_lower().trim_suffix(".").trim_suffix(",") in SMALL: small = w[q].to_upper().trim_suffix(".").trim_suffix(",")
+		got[line] = 1.0 if best else (0.5 if said[line].size() else 0.3)
+		who = l[2]
+		remark = l[3]
+		if not best:
+			who = "Taupe" if l[2] == "Beige" else "Beige"
+			if small != "": remark = "He said \"%s\". Like it OWED him something." % small
+			elif said[line].size(): remark = ["That isn't where I'd have put it. ...It's BETTER.", "I've been reading that one all WRONG.", "Nobody else would've gone for that word."][line]
+			else: remark = ["He's holding back. There's something COMING.", "So QUIET. I can't bear it.", "He just let it lie there. What a PROFESSIONAL."][line]
+		show_ = Settings.by(2.8, 2.2)
+		Sound.play("good" if best else "tick", -8.0)
+
+	func _input(e: InputEvent) -> void:
+		if ended or t < 1.0 or show_ > 0.0 or not Mini.pressed(e): return
+		get_viewport().set_input_as_handled()
+		if word < 0 or word >= words().size() or word in said[line]: return
+		if breath() <= 0:
+			Sound.play("bonk", -12.0)
+			return
+		said[line].append(word)
+		Sound.play("alert", -10.0)
+		var at := _spots()[word] as Rect2
+		poof(at.get_center(), "", UI.AMBER, 8)
+
+	## Where every word goes. Each has room for itself in capitals, so nothing moves when he leans on one.
+	func _spots() -> Array:
+		var px := 36
+		var gap := 15.0
+		var w := words()
+		var rows: Array = [[]]
+		var long := 0.0
+		for q in w.size():
+			var wide := Kit.bold.get_string_size(w[q].to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
+			if long + wide > 700.0:
+				rows.append([])
+				long = 0.0
+			rows[-1].append([q, wide])
+			long += wide + gap
+		var l: Array = []
+		l.resize(w.size())
+		for r in rows.size():
+			var sum := -gap
+			for q: Array in rows[r]: sum += q[1] + gap
+			var x := area.position.x + 440.0 - sum / 2.0
+			for q: Array in rows[r]:
+				l[q[0]] = Rect2(x, area.position.y + (104.0 if rows.size() == 1 else 82.0) + r * 46.0, q[1], 42)
+				x += q[1] + gap
+		return l
+
+	func _agent(at: Vector2, c: Color, side: float, talks: bool) -> void:
+		var up := show_ > 0.0 and talks
+		var tip := side * (0.05 + lean * 0.16) + (sin(t * 22.0) * 0.03 if up else 0.0)
+		draw_rect(Rect2(at + Vector2(-62, -96), Vector2(124, 96)), Color("6a3a34")) # an armchair
+		draw_circle(at + Vector2(-52, -96), 14, Color("6a3a34")); draw_circle(at + Vector2(52, -96), 14, Color("6a3a34"))
+		draw_set_transform(at + Vector2(0, -14), tip, Vector2.ONE)
+		draw_rect(Rect2(-34, -76, 68, 80), c)
+		draw_colored_polygon([Vector2(-10, -76), Vector2(10, -76), Vector2(0, -44)], Color("efe8d8"))
+		draw_line(Vector2(0, -72), Vector2(0, -46), c.darkened(0.3), 5)
+		Net.Pic._oval(self, Vector2(0, -102), Vector2(21, 25), Color("e2c6a8"))
+		draw_rect(Rect2(-21, -126, 42, 12), c.darkened(0.25)) # the hair. It's hard to say what color
+		for q: float in [-1.0, 1.0]:
+			draw_circle(Vector2(q * 8, -102), 2.4 + lean * 1.6 + (1.5 if up else 0.0), Color("2a2420"))
+			draw_line(Vector2(q * 30, -58), Vector2(q * (20 - lean * 14), -24 - lean * 60), c.lightened(0.08), 11)
+		if up: Net.Pic._oval(self, Vector2(0, -89), Vector2(5, 7), Color("5a2a24"))
+		else: draw_line(Vector2(-5, -89), Vector2(5, -89), Color("5a2a24"), 2.5)
+		draw_set_transform(Vector2.ZERO)
+
+	func _draw() -> void:
+		frame("OUT LOUD", "%s on a word to SAY it. Two to a line, that's all the breath he's got." % Controls.key("use"))
+		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 366))
+		var a := r.position
+		draw_rect(r, Color("7a4a3a"))
+		for q in 3: # his reports, bound
+			draw_rect(Rect2(a + Vector2(0, 178 + q * 62), Vector2(840, 6)), Color("4a2a20"))
+			for i in 52: draw_rect(Rect2(a + Vector2(4 + i * 16, 136 + q * 62 + (i * 7 + q * 5) % 9), Vector2(13, 42 - (i * 7 + q * 5) % 9)), Color("c8b088").darkened(0.12 * ((i * 5 + q) % 4)))
+		draw_rect(Rect2(a + Vector2(0, 322), Vector2(840, 44)), Color("5a3a2c"))
+		draw_rect(Rect2(a + Vector2(30, 8), Vector2(780, 112)), Color("f4eedc")); draw_rect(Rect2(a + Vector2(30, 8), Vector2(780, 112)), Color("a89c80"), false, 3)
+		_agent(a + Vector2(150, 344), Color("cdb896"), 1.0, who == "Beige")
+		_agent(a + Vector2(690, 344), Color("a99a86"), -1.0, who == "Taupe")
+		var big: float = 1.0 if show_ <= 0.0 and word in said[line] else 0.0
+		FirstGames.norb(self, a + Vector2(420, 352), sin(t * 2.0) * 0.03, false, big, 1.3)
+		draw_colored_polygon([a + Vector2(384, 278), a + Vector2(420, 288), a + Vector2(456, 278), a + Vector2(456, 306), a + Vector2(420, 316), a + Vector2(384, 306)], Color("8a5a44")) # the book
+		draw_line(a + Vector2(420, 288), a + Vector2(420, 316), Color("5a3428"), 2)
+		var w := words()
+		var l := _spots()
+		for q in w.size():
+			var on: bool = q in said[line]
+			var b: Rect2 = l[q]
+			if q == word and show_ <= 0.0: draw_rect(b.grow_individual(6, 0, 6, 2), Color("f0c050"))
+			middle(Vector2(b.get_center().x, b.position.y + 33), w[q].to_upper() if on else w[q], 36, Color("b02418") if on else (Color("2a2a34") if q <= word else Color("6a6458")), Kit.bold)
+		if remark != "":
+			middle(area.position + Vector2(440, 454), "Agent %s: \"%s\"" % [who, remark], 22, UI.GREEN if got[line] >= 1.0 else UI.TEXT)
+		else:
+			for q in 2: draw_circle(area.position + Vector2(426 + q * 28, 447), 8, UI.AMBER if q < breath() else Color("3a3e44"))
+
+
+# ================================================================ Form 12, and where it ends up
+
+## What it asks, what he can put, and what the receptionist makes of each.
+const FORM := [
+	["visit", "REASON FOR YOUR VISIT", ["Kidnapped", "Business", "Pleasure"], ["Kidnapped. Is that one P or two?", "Which business? ...Never mind. I've put \"hat\".", "Oh! Nobody ever puts pleasure. You get a sticker."]],
+	["enjoyed", "DID YOU ENJOY YOUR EXPERIMENT? (FROM ONE TO GREEN)", ["One", "Three", "Green"], ["One. Out of GREEN. I'm so sorry. I'll be gentle with him.", "Three's a good solid number. It's got a top and a bottom.", "GREEN? Oh, Plorb's going to need a minute."]],
+	["declare", "ANYTHING TO DECLARE?", ["A hat", "A duck", "The truth"], ["There's no box for a trilby. I'll draw one.", "So THAT'S where it went. Would you put it back, please?", "Is it more than three ounces of truth? You're allowed three ounces."]],
+	["kin", "WHO SHOULD WE CALL, IF IT COMES TO THAT?", ["Mother", "The forum", "Nobody"], ["Yes. ...I mean, IS there one? I'll write that down. For the first time.", "Six people. And four of them live at your address.", "...I'll leave that one open, sir. In pencil."]]]
+## And what somebody's added by the time it's in his file.
+const FILED := {"visit": ["KIDNAPPPED.", "HAT.", "PLEASURE."], "enjoyed": ["ONE.", "THREE.", "GREEN."], "declare": ["TRILBY. (BOX DRAWN IN)", "DUCK. (PUT BACK)", "TRUTH. (OVER THE LIMIT)"], "kin": ["MOTHER.", "THE FORUM.", "NOBODY."]}
+const NOTED := {"visit": ["(We asked around. It's three P's.)", "(It's a very good hat.)", "(He got a sticker!!)"], "enjoyed": ["(Plorb took the day off.)", "(Average. Out of what, nobody knows.)", "(Plorb's had this framed. This is a copy.)"],
+	"declare": ["(Don't say fedora. He gets upset.)", "(Duck says it was a misunderstanding.)", "(He's still got most of it.)"], "kin": ["(YES. WE KNOW.)", "(We looked. It's mostly him.)", "(Not true. Not even a bit. Ask upstairs.)"]}
+
+
+class Form12 extends Mini:
+	var row := 0
+	var pick := 0
+	var show_ := 0.0
+	var flick := 0.0
+
+	func matters() -> int: return 0
+
+	func auto() -> void: end(1.0)
+
+	func step(dt: float) -> void:
+		if ended: return
+		if show_ > 0.0:
+			show_ -= dt
+			if show_ <= 0.0: _on()
+			return
+		var s := Controls.stick().x
+		flick = maxf(0.0, flick - dt)
+		if absf(s) < 0.4: flick = 0.0
+		elif flick <= 0.0:
+			pick = clampi(pick + int(signf(s)), 0, 2)
+			flick = 0.3
+
+	func _on() -> void:
+		show_ = 0.0
+		row += 1
+		pick = 0
+		if row >= FORM.size():
+			row = FORM.size() - 1
+			end(1.0, 0.1)
+
+	func _spot(r: int, q: int) -> Rect2: return Rect2(area.position + Vector2(56 + q * 176, 112 + r * 78), Vector2(166, 34))
+
+	func _input(e: InputEvent) -> void:
+		if ended or t < 0.6 or not Mini.pressed(e): return
+		get_viewport().set_input_as_handled()
+		if show_ > 0.0:
+			if show_ < 2.6: _on()
+			return
+		if e is InputEventMouseButton:
+			var hit := -1
+			for q in 3: if _spot(row, q).grow(5).has_point(mouse_at(e)): hit = q
+			if hit < 0: return
+			pick = hit
+		G.choices[FORM[row][0]] = pick
+		show_ = 3.2
+		Sound.play("stamp")
+
+	func _draw() -> void:
+		frame("FORM 12", "%s picks one. %s puts a cross in it." % [Controls.key("move"), Controls.key("use")])
+		var a := area.position
+		draw_rect(Rect2(a + Vector2(20, 60), Vector2(840, 366)), Color("3a4a6a"))
+		draw_rect(Rect2(a + Vector2(600, 352), Vector2(260, 74)), Color("5a4a7a"))
+		draw_rect(Rect2(a + Vector2(38, 70), Vector2(562, 346)), Color("f2eedc")); draw_rect(Rect2(a + Vector2(38, 70), Vector2(562, 346)), Color("a8a088"), false, 3)
+		for r in FORM.size():
+			var on := r == row
+			var ink := Color("2a2a34") if r <= row else Color("6a675c")
+			text(_spot(r, 0).position + Vector2(0, -12), FORM[r][1], 19, ink, Kit.bold)
+			for q in 3:
+				var b := _spot(r, q)
+				var put: bool = (r < row or (on and show_ > 0.0)) and int(G.choices.get(FORM[r][0], -1)) == q
+				if on and q == pick and show_ <= 0.0: draw_rect(b, Color("f0c050"))
+				draw_rect(Rect2(b.position + Vector2(8, 8), Vector2(18, 18)), ink, false, 2.5)
+				if put:
+					draw_line(b.position + Vector2(4, 4), b.position + Vector2(30, 30), Color("2a3a9a"), 4)
+					draw_line(b.position + Vector2(30, 5), b.position + Vector2(5, 30), Color("2a3a9a"), 4)
+				text(b.position + Vector2(36, 26), FORM[r][2][q], 25, ink, Kit.hand)
+		# the receptionist, behind the desk
+		var c := a + Vector2(730, 226)
+		var skin := Color("b890b8")
+		var up := show_ > 0.0 and show_ < 3.0
+		draw_rect(Rect2(c + Vector2(-60, 76), Vector2(120, 60)), Color("5ac0b0"))
+		draw_line(c + Vector2(0, 50), c + Vector2(0, 90), skin, 26)
+		Net.Pic._oval(self, c, Vector2(74, 66), skin)
+		for q in 5: draw_circle(c + Vector2(-46 + q * 23, -48 + absf(q - 2) * 8), 5, Color("8a5a90"))
+		for q: float in [-1.0, 1.0]:
+			draw_circle(c + Vector2(q * 28, -8), 22, Color("f2efe6"))
+			if fmod(t, 3.4) < 0.12: draw_circle(c + Vector2(q * 28, -8), 22, skin.darkened(0.12))
+			else: draw_circle(c + Vector2(q * 28 + (0.0 if up else -8.0), -6 + (0.0 if up else 7.0)), 9, Color("2a221e"))
+		if up and fmod(t, 0.28) < 0.15: Net.Pic._oval(self, c + Vector2(0, 36), Vector2(13, 8), Color("4a2a4a"))
+		else: draw_line(c + Vector2(-13, 36), c + Vector2(13, 36), Color("4a2a4a"), 4)
+		draw_rect(Rect2(a + Vector2(620, 340), Vector2(240, 86)), Color("4a3a68")); draw_rect(Rect2(a + Vector2(636, 362), Vector2(188, 38)), Color("1a1a24"))
+		middle(a + Vector2(730, 387), "NOW SERVING: 4", 19, UI.AMBER, Kit.bold)
+		draw_rect(Rect2(a + Vector2(20, 60), Vector2(840, 366)), UI.LINE, false, 2)
+		if show_ > 0.0: middle(a + Vector2(440, 454), "Vleem: \"%s\"" % FORM[row][3][int(G.choices.get(FORM[row][0], 0))], 22, UI.GREEN)
+
+
+## The front of his file. It's what he wrote himself, two abductions ago, and somebody's been going through it with a pencil.
+class HisFile extends Mini:
+	func _init(opts := {}) -> void:
+		super(opts)
+		page_only = true
+
+	func auto() -> void: end(1.0)
+
+	func _input(e: InputEvent) -> void:
+		if ended or t < 0.6: return
+		if Mini.pressed(e) or e.is_action_pressed("g_back"):
+			get_viewport().set_input_as_handled()
+			end(1.0)
+
+	func _draw() -> void:
+		frame("HUMANS, INDOORS", "%s turns it over." % Controls.key("use"))
+		var a := area.position
+		draw_rect(Rect2(a + Vector2(20, 60), Vector2(840, 396)), Color("4a3a68"))
+		draw_rect(Rect2(a + Vector2(44, 74), Vector2(210, 34)), Color("d8c088")); draw_rect(Rect2(a + Vector2(36, 100), Vector2(808, 346)), Color("d8c088"))
+		text(a + Vector2(56, 97), "PLUNKETT, NORBERT", 19, Color("3a3020"), Kit.bold)
+		draw_rect(Rect2(a + Vector2(54, 112), Vector2(772, 324)), Color("f4eedc"))
+		draw_rect(Rect2(a + Vector2(70, 128), Vector2(190, 214)), Color("fffaf0")); draw_rect(Rect2(a + Vector2(80, 138), Vector2(170, 162)), Color("6a86a8"))
+		FirstGames.norb(self, a + Vector2(165, 298), 0.06, false, 1.0, 1.12) # mid air, from the look of it
+		middle(a + Vector2(165, 330), "On arrival. Lovely.", 22, Color("3a4a8a"), Kit.hand)
+		draw_rect(Rect2(a + Vector2(142, 120), Vector2(46, 16)), Color(0.9, 0.85, 0.6, 0.8))
+		var y := 140.0
+		for q: Array in FORM:
+			var said := int(G.choices.get(q[0], -1))
+			text(a + Vector2(284, y), {"visit": "REASON FOR VISIT", "enjoyed": "ENJOYED IT", "declare": "DECLARED", "kin": "WHO TO CALL"}[q[0]], 17, Color("6a5a44"), Kit.bold)
+			text(a + Vector2(432, y), FILED[q[0]][said] if said >= 0 else "(LEFT BLANK)", 22, Color("2a2a34"), Kit.bold)
+			text(a + Vector2(432, y + 26), NOTED[q[0]][said] if said >= 0 else "(He was in a hurry.)", 23, Color("a03a4a"), Kit.hand)
+			y += 58.0
+		if int(G.choices.get("visit", -1)) == 2: # the sticker
+			draw_circle(a + Vector2(780, 142), 21, Color("f0c040")); draw_circle(a + Vector2(773, 137), 3, Color("5a3a10")); draw_circle(a + Vector2(787, 137), 3, Color("5a3a10")); draw_arc(a + Vector2(780, 143), 11, 0.3, PI - 0.3, 12, Color("5a3a10"), 3)
+		draw_line(a + Vector2(70, 366), a + Vector2(810, 366), Color("c8bca0"), 2)
+		text(a + Vector2(70, 394), "STAFF NOTES:  Screams politely.  Stands near fridges.  Explained lunch to a guard.", 20, Color("2a2a34"))
+		text(a + Vector2(70, 422), "Keep.", 26, Color("a03a4a"), Kit.hand)
+
+
+# ================================================================ a likeness
+
+## The Sheriff's got a description from 1989, and he never got around to the drawing. Every word of it's Mom's.
+class Likeness extends Mini:
+	## [what it's for, what she said, what there is, which it is]
+	const SAID := [["EYES", "Lovely big ones. She looked at me as if I was the interesting one.", ["Narrow", "Shades", "Big"], 2],
+		["COLORING", "A soft green. You know. Like the good bathroom.", ["Green", "Pink", "Beige"], 0],
+		["HAIR", "She had MY hair. I said, where did you get that? She said, just now.", ["A hat", "Mom's", "None"], 1],
+		["MOUTH", "Such a nice smile. I don't think anybody'd told her how many teeth.", ["Stern", "None", "A smile"], 2],
+		["WEARING", "My apron. Well, I'd said, if you're STAYING.", ["An apron", "A suit", "A cape"], 0]]
+	const NO := ["Son, that's ME.", "That's the fella from the bank.", "That's just a man. I've got a drawer of those.", "Your mother wouldn't have given that one a RIDE.", "Now it looks like it wants a loan."]
+	var n := 0
+	var pick := 0
+	var on: Array = [0, 1, 0, 0, 1] # what's on the paper
+	var miss := 0
+	var show_ := 0.0
+	var quip := ""
+	var right := false
+	var flick := 0.0
+
+	func matters() -> int: return 0
+
+	func auto() -> void: end(1.0)
+
+	func step(dt: float) -> void:
+		if ended: return
+		if show_ > 0.0:
+			show_ -= dt
+			if show_ <= 0.0: _on()
+			return
+		var s := Controls.stick().x
+		flick = maxf(0.0, flick - dt)
+		if absf(s) < 0.4: flick = 0.0
+		elif flick <= 0.0:
+			pick = clampi(pick + int(signf(s)), 0, 2)
+			flick = 0.3
+		on[n] = pick
+
+	func _on() -> void:
+		show_ = 0.0
+		quip = ""
+		if not right: return
+		right = false
+		n += 1
+		if n >= SAID.size():
+			n = SAID.size() - 1
+			end(maxf(0.4, 1.0 - miss * 0.12), 0.1)
+		else: pick = on[n]
+
+	func _spot(q: int) -> Rect2: return Rect2(area.position + Vector2(376 + q * 154, 300), Vector2(144, 58))
+
+	func _input(e: InputEvent) -> void:
+		if ended or t < 0.6 or not Mini.pressed(e): return
+		get_viewport().set_input_as_handled()
+		if show_ > 0.0:
+			if show_ < 1.8: _on()
+			return
+		if e is InputEventMouseButton:
+			var hit := -1
+			for q in 3: if _spot(q).has_point(mouse_at(e)): hit = q
+			if hit < 0: return
+			pick = hit
+		on[n] = pick
+		right = pick == SAID[n][3]
+		show_ = 2.4
+		if right:
+			quip = ["That's what I've got.", "I had a bathroom like that.", "I did wonder about that part.", "She did say it was a LOT of teeth.", "...Huh. That's just how I pictured her."][n]
+			Sound.play("good", -6.0)
+		else:
+			quip = NO[miss % NO.size()]
+			miss += 1
+			Sound.play("bonk", -10.0)
+
+	func _face(c: Vector2) -> void:
+		var skin: Color = [Color("98b8a4"), Color("eab4a0"), Color("dcc8a4")][on[1]]
+		match on[4]: # what's on them
+			0:
+				draw_colored_polygon([c + Vector2(-70, 150), c + Vector2(70, 150), c + Vector2(50, 78), c + Vector2(-50, 78)], Color("b4687c"))
+				draw_rect(Rect2(c + Vector2(-32, 92), Vector2(64, 58)), Color("f0e4e8"))
+				for q in 4: draw_circle(c + Vector2(-24 + q * 16, 92), 9, Color("f0e4e8"))
+			1:
+				draw_colored_polygon([c + Vector2(-84, 150), c + Vector2(84, 150), c + Vector2(56, 76), c + Vector2(-56, 76)], Color("4a4a56"))
+				draw_colored_polygon([c + Vector2(-16, 76), c + Vector2(16, 76), c + Vector2(0, 126)], Color.WHITE)
+				draw_line(c + Vector2(0, 84), c + Vector2(0, 124), Color("a03030"), 7)
+			2:
+				draw_colored_polygon([c + Vector2(-104, 150), c + Vector2(104, 150), c + Vector2(66, 48), c + Vector2(-66, 48)], Color("5a2030"))
+				draw_colored_polygon([c + Vector2(-46, 150), c + Vector2(46, 150), c + Vector2(34, 78), c + Vector2(-34, 78)], Color("26242a"))
+		draw_line(c + Vector2(0, 56), c + Vector2(0, 86), skin.darkened(0.08), 30)
+		Net.Pic._oval(self, c, Vector2(68, 78), skin)
+		match on[2]:
+			0:
+				Net.Pic._oval(self, c + Vector2(0, -58), Vector2(86, 13), Color("6a5030"))
+				draw_rect(Rect2(c + Vector2(-46, -106), Vector2(92, 48)), Color("6a5030")); draw_rect(Rect2(c + Vector2(-46, -72), Vector2(92, 11)), Color("3a2c1c"))
+			1:
+				for q in 11: draw_circle(c + Vector2(cos(PI + q * PI / 10.0) * 66, -22 + sin(PI + q * PI / 10.0) * 62), 19, Color("a8a29c"))
+				for q in 5: draw_circle(c + Vector2(-40 + q * 20, -74), 16, Color("b8b2ac"))
+		for q: float in [-1.0, 1.0]:
+			var e := c + Vector2(q * 28, -8)
+			match on[0]:
+				0: draw_line(e + Vector2(-14, 0), e + Vector2(14, 0), Color("20202a"), 6)
+				1: draw_rect(Rect2(e + Vector2(-23, -13), Vector2(46, 26)), Color("20202a"))
+				2:
+					draw_circle(e, 25, Color("f6f3ea")); draw_circle(e, 25, Color("20202a"), false, 2.5)
+					draw_circle(e + Vector2(0, 3), 12, Color("20202a")); draw_circle(e + Vector2(-4, -2), 4, Color.WHITE)
+		if on[0] == 1: draw_line(c + Vector2(-10, -12), c + Vector2(10, -12), Color("20202a"), 5)
+		match on[3]:
+			0: draw_arc(c + Vector2(0, 56), 18, PI + 0.5, TAU - 0.5, 12, Color("5a2a24"), 5)
+			2:
+				draw_colored_polygon([c + Vector2(-38, 28), c + Vector2(38, 28), c + Vector2(24, 52), c + Vector2(-24, 52)], Color.WHITE)
+				for q in 9: draw_line(c + Vector2(-32 + q * 8, 28), c + Vector2(-24 + q * 6, 52), Color("8a8a90"), 1.5)
+				draw_polyline([c + Vector2(-38, 28), c + Vector2(38, 28), c + Vector2(24, 52), c + Vector2(-24, 52), c + Vector2(-38, 28)], Color("5a2a24"), 3)
+
+	func _draw() -> void:
+		frame("HAVE YOU SEEN THIS FRIEND?", "%s tries one. %s keeps it." % [Controls.key("move"), Controls.key("use")])
+		var a := area.position
+		draw_rect(Rect2(a + Vector2(20, 60), Vector2(840, 366)), Color("5a4632"))
+		draw_rect(Rect2(a + Vector2(44, 72), Vector2(296, 342)), Color("f6f0de")); draw_rect(Rect2(a + Vector2(44, 72), Vector2(296, 342)), Color("a89c80"), false, 3)
+		_face(a + Vector2(192, 214))
+		draw_rect(Rect2(a + Vector2(44, 368), Vector2(296, 46)), Color("f6f0de"))
+		middle(a + Vector2(192, 400), "1989. DO NOT APPROACH. SAY HI.", 20, Color("3a3428"), Kit.bold)
+		draw_rect(Rect2(a + Vector2(364, 72), Vector2(476, 342)), Color("e8d8a8"))
+		text(a + Vector2(384, 108), SAID[n][0], 28, Color("3a3020"), Kit.bold)
+		text(a + Vector2(384, 134), "In her own words:", 19, Color("6a5a44"))
+		draw_multiline_string(Kit.hand, a + Vector2(384, 178), "\"%s\"" % SAID[n][1], HORIZONTAL_ALIGNMENT_LEFT, 440, 29, 4, Color("2a3a7a"))
+		for q in 3:
+			var b := _spot(q)
+			draw_rect(b, Color("f0c050") if q == pick else Color("fbf5e2")); draw_rect(b, Color("8a7a58"), false, 2)
+			middle(b.get_center() + Vector2(0, 9), SAID[n][2][q], 24, Color("2a2a34"), Kit.bold)
+		for q in SAID.size(): draw_circle(a + Vector2(566 + q * 24, 388), 6, Color("4a7a4a") if q < n or (q == n and right) else Color("b8a878"))
+		if quip != "": middle(a + Vector2(440, 454), "Sheriff: \"%s\"" % quip, 22, UI.GREEN if right else Color("ff9a7a"))

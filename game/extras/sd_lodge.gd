@@ -46,7 +46,7 @@ const NO := ["That's not one of them. That's somebody who's never stood in that 
 
 ## What he's got to say about it from then on, and what he's told.
 const THEORIES := [
-	[["Norb", "Forty trucks a week come out of that lid factory. Nobody's ever bought a lid. So who's KEEPING them?"], [PERCY, "You are, son. You're Keeper of the Lid."], ["Norb", "..."], ["Norb", "How far UP does this go?"]],
+	[["Norb", "Forty trucks a week come out of that lid factory. I've never seen a lid in a shop. So who's KEEPING them?"], [PERCY, "You are, son. You're Keeper of the Lid."], ["Norb", "..."], ["Norb", "How far UP does this go?"]],
 	[["Norb", "The church has two hundred and six folding chairs. It's a church of forty. And you've got a full table every night, and you've never bought a CHAIR."], [PERCY, "We borrow them."], ["Norb", "So there's a TUNNEL."], [PERCY, "There's a hand truck."], ["Norb", "That's exactly what you'd need, for a TUNNEL."]],
 	[["Norb", "This is Last Street. But there's another one AFTER it. Skillet Road. So who decided this was the last one, and what did they know about SKILLET?"], [PERCY, "I believe they'd already painted the sign."], ["Norb", "They always have, Percy. They've always already painted the SIGN."]],
 	[["Norb", "There's a spoon in the corn. A hundred feet long. You can only see it from UP. And you're the LADLE. So who are THEY?"], [PERCY, "We don't talk about the Spoons."], ["Norb", "..."], [PERCY, "I'm pulling your leg, son."], ["Norb", "That's what a SPOON would say."]],

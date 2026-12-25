@@ -777,7 +777,7 @@ class Battle extends Mini:
 		{"n": "SKULLCRUSHER", "c": "8a5a3a", "hp": 40, "moves": [["CRUSH SKULL", "A very big hit.", 14, "\"She's HUMMING while she does it.\""], ["A NICE CUP OF TEA", "Everybody feels better.", 99, "\"There's a biscuit. Plus eight.\""]]},
 		{"n": "BRAD", "c": "e8e8ee", "hp": 18, "moves": [["AUDIT", "Hurts more than it looks.", 7, "\"They kept no RECORDS. They're FINISHED.\""], ["DOESN'T BELIEVE IN IT", "Its next go does nothing.", 50, "\"You can't be bitten by an ALLEGATION.\""]]},
 		{"n": "NOT THE SHERIFF", "c": "2a2a34", "hp": 26, "moves": [["SNEAK ATTACK", "Enormous. Or nothing.", 0, ""], ["PARKING TICKET", "A hit, and it misses a go.", 51, "\"Forty gold. Payable at the DESK.\""]]},
-		{"n": "THE CHAIR", "c": "a8743a", "hp": 60, "moves": [["BE SAT ON", "One of us gets a proper rest.", 98, "\"Oh, that's LOVELY. That's lumbar.\""], ["BE A CHAIR", "It'll trip over him.", 6, "\"It never SAW him. It just thought, 'chair'.\""]]}]
+		{"n": "THE CHAIR", "c": "a8743a", "hp": 60, "moves": [["BE SAT ON", "One of us gets a REAL rest.", 98, "\"Oh, that's LOVELY. That's lumbar.\""], ["BE A CHAIR", "It'll trip over him.", 6, "\"It never SAW him. It just thought, 'chair'.\""]]}]
 	const BITES := {"badgers": ["The badger bites %s. It's not even ANGRY. It's just thorough.", "The badger does paperwork at %s.", "The badger stands on %s's foot, and doesn't say sorry.", "The badger tells %s about its week."],
 		"dragon": ["Mittens breathes fire on %s. It's more of a warm draft.", "Mittens CLAPS on %s. With the thumb.", "Mittens takes %s's tray out of the oven too early.", "Mittens looks at %s like a dad."]}
 	var foe := "badgers"

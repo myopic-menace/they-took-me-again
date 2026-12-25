@@ -23,7 +23,7 @@ var looked := {}
 var boxes: Array = []
 var standing_in := {} # who's in what, and for how many frames
 var quits := false
-var quit_at := ""
+var quit_at := {} # every moment he has quit at: once each, or two places in one step send him back and forth for good
 var film := "" # folder for pictures
 var lines := 0
 var aim := ""
@@ -1193,8 +1193,8 @@ func _process(dt: float) -> void:
 		return
 	if quits and g.ui.over.get_child_count() == 0 and not g.story._busy_enter:
 		var sign_ := str([id, G.flags.size(), G.items, G.cases, G.place])
-		if sign_ != quit_at:
-			quit_at = sign_
+		if not quit_at.has(sign_):
+			quit_at[sign_] = true
 			set_process(false)
 			await _quit()
 			set_process(true)

@@ -251,6 +251,9 @@ const EXPLAINS := {
 		"My blood type's B positive. That's not medical. It was on a MUG.",
 		# laws, etiquette, small rules
 		"You can't be arrested if you're still talking. That's not the law. But they're usually too POLITE.",
+		"Capital letters are a thousand years older than the small ones. People were shouting FIRST. The whispering came later.",
+		"The very first crossword had the same answer in it twice. DOVE. And then DOVE. Nobody's ever explained the second DOVE.",
+		"A man once read a book without moving his lips, and somebody wrote it DOWN. That's how odd it was. Everybody else did it out LOUD.",
 		"The first license plates were made of LEATHER. You had to make your own. They were trusting people. It didn't last.",
 		"A cow eats about a hundred pounds a day. EVERY day. Nobody's asking what she's getting READY for.",
 		"If somebody stops to tie a slip-on, they know you're there. Wave. It confuses them.",

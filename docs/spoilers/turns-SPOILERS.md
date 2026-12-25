@@ -26,3 +26,12 @@
 **Small games of their own** (`game/extras/fairgames.gd`, `game/extras/homemade.gd`): shouting from the big wheel, the light that decides when to scream, walking beside the goose, going around the block (let go!), writing a review with Brad, turning the milk carton around, and pulling up the carrot on the third knock.
 
 **After the answer** (`encore`): geese, spook, pages, crunch, hoa.
+
+**More new cases**
+- reserved (`game/extras/reserved.gd`, drawn in `sketch.gd`): a booth kept since 1987 for a man everybody says they know. Nobody's met him; they all fibbed, Norb too. Then he walks in, and he looks exactly like the sketch.
+- clocks (`game/extras/town_clock.gd`): the bus isn't early. The whole town sets its clocks by somebody else, and it all starts with Norb's bedroom light, after three snoozes.
+- suggest (`game/extras/suggest.gd`): Regular Steve found the suggestion box and has been doing all of it, word for word.
+- stars (`game/extras/two_stars.gd`): the reviewer is a pigeon, walking up and down on Kiran's tablet while he's at lunch.
+- fedora (`game/extras/hat_slips.gd`, "slips"): five order slips with the names blacked out, and whose head is each for. That everybody's getting one isn't said before the question any more.
+- book ("word"): the whispering points at one man with many disguises. After the answer he works out the scratched out word by crossing out things you can throw, and gets it wrong.
+- line, "Please Wait" (`game/extras/the_line.gd`): five people in a line, and nobody knows what for. It's some grass that's only just been planted, and the bottom half of the sign's torn off. "shuffle" and "torn" are its games.

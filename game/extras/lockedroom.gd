@@ -294,9 +294,9 @@ func _mate(who: String) -> void:
 			if t == 0:
 				live.told = 1
 				live.left = float(live.left) + 60.0
-				await talk([["Linda", "Sit down a second, sweetheart. Have some soup."], ["Norb", "There's no TIME."], ["Linda", "There's always time for soup. I had a word with the girl."]])
-				g.ui.toast("One more minute", "Linda's had a word. Nobody says no to LINDA.", UI.GREEN)
-			else: await talk([[["Linda", "I've been in here since before the professor."]], [["Linda", "You're doing fine. You've gone a bit pink."]], [["Linda", "I'd try the ones that aren't done, sweetheart."]]][t % 3])
+				await talk([["Linda", "Sit down a second, sweetheart. Have some soup."], ["Norb", "There's no TIME."], ["Linda", "There's always time for soup. I talked to the girl."]])
+				g.ui.toast("One more minute", "Linda's talked to her. Nobody says no to LINDA.", UI.GREEN)
+			else: await talk([[["Linda", "I've been in here since before the professor."]], [["Linda", "You're doing fine. You're turning a little pink."]], [["Linda", "I'd try the ones that aren't done, sweetheart."]]][t % 3])
 		"Kiran":
 			if t == 0 and not left.is_empty():
 				live.told = 1

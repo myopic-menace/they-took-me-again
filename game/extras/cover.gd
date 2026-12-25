@@ -105,10 +105,12 @@ func _town() -> void:
 
 
 func _wigs() -> void:
+	var tops: Array = G.choices.get("cu_tops", [])
 	for q: Array in [["Vleem", {"hat": "wig", "coat": "7a5a8a"}], ["Vleem 2", {"hat": "bowler", "coat": "5a6a4a", "tache": true}], ["Vleem 3", {"hat": "straw", "coat": "8a6a4a", "tie": "c84a42"}]]:
 		if g.place.folk.has(q[0]):
 			var l: Dictionary = Cast.look(q[0]).duplicate()
 			l.merge(q[1], true)
+			if tops.size() == 3: l["hat"] = tops[["Vleem", "Vleem 2", "Vleem 3"].find(q[0])]
 			g.place.folk[q[0]].wear(l)
 
 
@@ -219,7 +221,7 @@ func _steps() -> Array:
 				if G.did("cu_keyed"):
 					g.bark("He's smiling. He's got the headphones on. He's listening to the HUM.")
 					return
-				await g.play(Mini.Timing.new({"title": "THE KEY", "yes": "HE SMILED.", "no": "HE SNORED AT YOU.", "rounds": [["It's on his belt. Breathe when he breathes.", 0.2, 0.9], ["Unhook it. Don't JINGLE.", 0.15, 1.1], ["He's holding your sleeve. He thinks it's a cat.", 0.13, 1.3]]}))
+				await g.play(CoverGames.play("key"))
 				await talk([[MIKE, "Mmf. ...B flat."], ["Norb", "He's DREAMING in it."], [null, "key"]])
 				G.flags["cu_keyed"] = true
 				g.place.unlock("tv_d_edit")
@@ -320,7 +322,7 @@ func _hide() -> void:
 		return
 	await talk([["Norb", "Forty feet of flying saucer. And it's on a YELLOW line."], ["Glorna", "I put my hazards on, dear."], ["Norb", "We can't move it. So we've got to make it into something ELSE. What's round, and big, and nobody'd ask about?"]])
 	var i := await pick("cu_ship", ["A water feature", "A bouncy castle", "The biggest hat in Ohio"])
-	await g.play(Mini.Timing.new({"title": "THE DISGUISE", "yes": "THAT'LL HOLD.", "no": "IT BEEPED.", "rounds": [[["Hose. Rocks. More rocks.", "Pump. Pump. PUMP.", "Felt. Every bedspread in the MOTEL."][i], 0.2, 0.9], [["Turn the water on. Not THAT much.", "Tie it down before it takes off.", "The band. It's Mrs. Hendershot's curtains."][i], 0.16, 1.1], ["Turn the hazards off. It's the button that ISN'T \"launch\".", 0.12, 1.35]]}))
+	await g.play(CoverGames.play("tied%d" % i))
 	g.lock()
 	await g.ui.fade(1.0, 0.35)
 	G.flags["cu_j_ship"] = true
@@ -352,7 +354,9 @@ func _booth() -> void:
 		await talk([["Vleem", "I'm called DEBBIE now!"]])
 		return
 	await talk([["Vleem", "HELLO! We're on a mini break!"], ["Norb", "There's a man coming with a camera. You've all got to look like PEOPLE."], ["Vleem", "Ooh! Which ones?"], ["Norb", "I've got a wig, a mustache, and a box of my dad's coats. Hold STILL."]])
-	await g.play(Mini.Timing.new({"title": "THREE COATS, ELEVEN EYES", "yes": "THAT'S A PERSON.", "no": "THAT'S A LAMP.", "rounds": [["The wig. It goes on the TOP. Which one's the top?", 0.2, 0.9], ["The mustache. Under the... between the... just GUESS.", 0.16, 1.15], ["Sunglasses. Two pairs. Overlap them.", 0.13, 1.35]]}))
+	var m := CoverGames.play("coats")
+	await g.play(m)
+	G.choices["cu_tops"] = m.o.get("tops", []) # kept, since they go about in them till morning
 	_wigs()
 	await talk([["Vleem", "How do I look?"], ["Norb", "Like my aunt."], ["Vleem", "Is that GOOD?"], ["Norb", "She was in REAL ESTATE."], ["Vleem 3", "I AM A MAN WITH A JOB."], ["Wanda", "Sold him a pension, hon. He's thrilled."]])
 	s.done("cu_j_wigs")
