@@ -861,6 +861,7 @@ func _got(k: String) -> void:
 func _case_talk(lines: Array) -> void:
 	g.lock()
 	for l: Array in lines:
+		if l.size() > 2 and l[2] is String and not OnTheDay.fits(l[2]): continue
 		if l[0] == null:
 			g.hush()
 			Sound.play(l[1])
