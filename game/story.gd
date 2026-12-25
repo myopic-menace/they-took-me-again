@@ -822,6 +822,9 @@ func _case(k: String) -> void:
 	g.stage.shake = 0.35
 	g.loose()
 	await _case_talk(c.after)
+	if c.has("encore"): # and he's right, and it isn't over
+		await g.play(Chores.play(c.encore.mini))
+		await _case_talk(c.encore.then)
 	G.cases[k] = -1
 	Plus.shut(k, first)
 	if G.follow == k: G.follow = Pace.after(k)

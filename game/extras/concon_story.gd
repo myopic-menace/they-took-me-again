@@ -87,7 +87,7 @@ func _steps() -> Array:
 		"goals": [["cc_toted", "Fill a tote", "There's a table on the floor. It says FREE. I've gone a bit light headed."], ["cc_bet", "Somebody said something about your hat", "Four men. Four HATS. They're in the Hall of Quasar, and they're smirking.", "@Trent"]],
 		"run": func() -> void:
 			g.ui.fade(0.0, 0.6)
-			await talk([["Doug", "Hey! Norm! First time?"], ["Norb", "How does he know my... Yes. Yes. I'm Norm. I like SPORTS."], ["Doug", "Me neither! Free stuff's at the back!"]]),
+			await talk([["Doug", "Hey! Norm! First time?"], ["Norb", "How does he know my... Yes. Yes. I'm Norm. I like SPORTS."], ["Doug", "Me neither! Free stuff's at the back! And the other thing's behind the curtain, if you need it."], ["Norb", "WHAT other thing?"], ["Doug", "You'll know when you need it."]]),
 		"on": c.folk({
 			"cc_tote": func() -> void:
 				if G.did("cc_toted"):
@@ -109,7 +109,7 @@ func _steps() -> Array:
 			return "cc_quiz",
 		"run": func() -> void:
 			g.ui.fade(0.0, 0.8)
-			await talk([["Kiran", "Morning, Norm. You talk in your sleep."], ["Norb", "What did I SAY?"], ["Kiran", "\"Trilby.\" About every ninety seconds. Steve wrote them down."], ["Norb", "Nachos. The panel. The Quiz. If I beat Trent at everything ELSE, he'll be soft by Sunday."]]),
+			await talk([["Kiran", "Morning, Norm. You talk in your sleep."], ["Norb", "What did I SAY?"], ["Kiran", "\"Trilby.\" About every ninety seconds. Steve wrote them down."], ["Norb", "There's a curtain, behind the comics. They go in LOUD. They come out QUIET. I logged nine of them yesterday. The knight went in TWICE."], ["Kiran", "That's just the, uh. You should go in, man."], ["Norb", "That's what they'd WANT. Later. When it's dark."], ["Norb", "First, nachos. The panel. The Quiz. If I beat Trent at everything ELSE, he'll be soft by Sunday."]]),
 		"on": c.folk({
 			"cc_nachos": _nachos, "cc_mic": _mic, "cc_quiz": _quiz,
 			"@Trent": func() -> void:
@@ -130,7 +130,12 @@ func _steps() -> Array:
 		"on": {
 			"cc_cones": func() -> void: await _scrap("cc_got_cone", [["Norb", "A cone. A safety vest. And a CARROT. Somebody's going home without a carrot."]], "Something orange"),
 			"cc_nachos": func() -> void: await _scrap("cc_got_foil", [["Norb", "Eleven yards of tinfoil. It's been near the cheese. It's been SEASONED."], ["Norb", "And a colander. They must be draining the... I don't want to know what they're draining."]], "Something shiny"),
-			"cc_heap": func() -> void: await _scrap("cc_got_box", [["Norb", "Boxes. A tube. There's a pair of wings in here, made out of a REFRIGERATOR carton."], ["Norb", "\"SORRY. THEY WERE TOO WIDE FOR THE BUS.\" ...They'll never be too wide for ME."]], "Something brown"),
+			"cc_heap": func() -> void: await _scrap("cc_got_box", [["Norb", "Boxes. A tube. There's a pair of wings in here, made out of a REFRIGERATOR carton."], ["Norb", "\"SORRY. THEY WERE TOO WIDE FOR THE BUS.\" ...They'll never be too wide for ME."],
+				["Norb", "And there's the CURTAIN. Nobody's guarding it."], [null, "rustle"], ["Norb", "..."], ["Norb", "It's a lamp, six chairs, and a blanket. There's a sign. \"TOO LOUD? SIT DOWN. YOU DON'T HAVE TO BE ANYBODY IN HERE.\""],
+				["Norb", "The knight's asleep in the corner. He's got his helmet on his knee. He looks like somebody's UNCLE."], ["Norb", "I kept a LOG on these people."], ["Norb", "I'll sit down. One minute. For the investigation."], [func() -> void:
+					await g.ui.fade(1.0, 0.6 if not g.robot else 0.01)
+					await g.wait(0.6)
+					await g.ui.fade(0.0, 0.6 if not g.robot else 0.01)], ["Norb", "That was forty minutes. Don't tell Trent."]], "Something brown"),
 			"cc_hoover": func() -> void: await _scrap("cc_got_hoover", [["Norb", "Easy. Easy, boy. I'm not going to plug you IN."], [null, "vacuum"], ["Norb", "He wasn't plugged in. He WASN'T plugged IN!"], [null, "honk"], ["Norb", "...Good boy. You can be the back."]], "Something that hums")},
 		"after": func() -> void: await g.ui.fade(1.0, 0.4)},
 

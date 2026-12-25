@@ -34,6 +34,14 @@ const SETS := {
 		"says": [["I was asleep by ten, sweetie.", -1, "Ida writes it down, hon. I can always look it up, if I'm not sure."], ["I'd never touch your comics. I dusted one in 2003, and you didn't speak till supper.", -1, "It was meat loaf. You held out till the gravy."],
 			["And I've got very small feet.", -1, "Size five, honey. You borrowed my slippers once. They went on your thumbs."]],
 		"no": ["That doesn't say I did, hon. It says I DIDN'T. Read me the end again.", "Careful of the chart, sweetie. You're leaning on my nose.", "Take your time. I've got a pie in."]},
+	"nine": {"kind": "sink", "title": "CLEVELAND'S ON THE LINE", "who": "Cleveland", "stamp": ["THAT'S TRUE", "EXPLAINED"], "true": "Say nothing. For once in my LIFE.",
+		"ask": "I wrote these people four pages. Now I've got to talk them out of ME.",
+		"papers": ["The flood report. \"Aisle nine. EIGHT FEET of water.\" Signed, Rhonda.", "My hearing test. \"HEARS THINGS.\" Mom had it framed.", "The rule book. \"Say WELCOME TO OODLEMART to every customer. Four hundred a day.\""],
+		"says": [["Mr. Plunkett? You wrote to us. \"There is a gap, eight feet wide, and I have PACED it.\"", 0, "Eight feet of water. Eight feet of gap. ...That does add up. I like it when it adds up."],
+			["Page two. \"I put my ear to the door, and I could hear BUBBLING.\"", 1, "\"Hears things.\" It's got a stamp on it. ...I'm sorry, Mr. Plunkett. I had no idea."],
+			["Page three. \"The boy said they'd PRACTICED.\" What have they been practicing?", 2, "Four hundred a day. Well, you'd have to. I say it myself, in the car."],
+			["So the last aisle's ten, and there are nine of them. Is that what you're telling me?", -1, "...You've gone very quiet. Then it's my list that's wrong. I'll take one off."]],
+		"no": ["I don't see what that's got to do with it, sir. I'm writing down that you said it.", "That isn't what I asked. I've been on this call for ninety four seconds. I count them.", "Take your time, sir. It's Cleveland's dime."]},
 	"gerald": {"kind": "who", "title": "WHO'S GERALD WATCHING?", "ask": "Everybody goes in. Even me. It has to be FAIR.",
 		"them": [["Jogging Man", "Out by five every morning. Comes back. Goes out again."], ["Mrs. Hendershot", "Hardly goes out. Wouldn't wear a hat. It'd flatten her."], ["Regular Steve", "Stays in. Owns a hat. Asked me what a basement was."],
 			["Norb", "Me. Innocent. I'm only in this to be fair."], ["Brad", "Never home. He films himself not being home."], ["Paperboy", "Every street in town, every morning. Twice, if it's windy."]],
@@ -349,6 +357,18 @@ class Sink extends Desk:
 
 	func many() -> int: return o.papers.size() + 1
 
+	## Whoever it is, they've only rung up.
+	func _phone(r: Rect2) -> void:
+		draw_rect(r, Color("3a4a4c"))
+		var c := r.get_center() + Vector2(0, 26)
+		var hop := absf(sin(t * 22.0)) * 5.0 * float(back == "" and shown < 60.0)
+		draw_colored_polygon(PackedVector2Array([c + Vector2(-46, -34), c + Vector2(46, -34), c + Vector2(74, 48), c + Vector2(-74, 48)]), Color("a83028"))
+		draw_circle(c + Vector2(0, 8), 28, PAPER)
+		for i in 10: draw_circle(c + Vector2(0, 8) + Vector2.from_angle(i * TAU / 11.0 - 0.6) * 20, 4, INK)
+		draw_circle(c + Vector2(0, 8), 9, Color("a83028"))
+		draw_rect(Rect2(c + Vector2(-70, -62 - hop), Vector2(140, 20)), Color("8a2620"))
+		for x: float in [-1.0, 1.0]: draw_rect(Rect2(c + Vector2(x * 62 - 20, -58 - hop), Vector2(40, 30)), Color("8a2620"))
+
 	func which() -> int: return pick if pick < o.papers.size() else -1
 
 	func auto() -> void:
@@ -418,7 +438,8 @@ class Sink extends Desk:
 		var since := t - hit
 		var shake := sin(t * 60.0) * 8.0 * clampf(0.5 - since, 0.0, 0.5) if back != "" and not fine else 0.0
 		var f := Rect2(area.position + Vector2(32 + shake, 72), Vector2(212, 212))
-		face(o.who, f)
+		if Art.FACES.has(o.who): face(o.who, f)
+		else: _phone(f)
 		draw_rect(f, UI.LINE, false, 2)
 		var b := Rect2(area.position + Vector2(268, 72), Vector2(580, 150))
 		draw_rect(b, PAPER)
@@ -430,7 +451,7 @@ class Sink extends Desk:
 		if back != "" and since < 0.8:
 			var k := clampf(since / 0.14, 0.0, 1.0)
 			draw_set_transform(b.get_center(), -0.09, Vector2.ONE * lerpf(2.0, 1.0, k))
-			var s := "FAIR ENOUGH" if fine else "THAT ISN'T SO"
+			var s: String = o.get("stamp", ["FAIR ENOUGH", "THAT ISN'T SO"])[0 if fine else 1]
 			var c := Color("2f6a38") if fine else RED
 			draw_rect(Rect2(-190, -36, 380, 68), Color(PAPER, 0.9))
 			draw_rect(Rect2(-190, -36, 380, 68), c, false, 5)
@@ -443,5 +464,5 @@ class Sink extends Desk:
 			if back != "" and i == pick: p.position.y -= 22.0 * clampf(since * 6.0, 0.0, 1.0)
 			var last: bool = i == o.papers.size()
 			paper(p, Color("dce8cc") if last else PAPER, on)
-			block(p.grow_individual(-10, -10, -10, -6), TRUE if last else o.papers[i], 20, Color("2f6a38") if last else BLUE, Kit.hand, last)
+			block(p.grow_individual(-10, -10, -10, -6), o.get("true", TRUE) if last else o.papers[i], 20, Color("2f6a38") if last else BLUE, Kit.hand, last)
 		speaks(436)

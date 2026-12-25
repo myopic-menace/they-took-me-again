@@ -36,7 +36,7 @@ const CASES := [
 		"q": ["To see something get SMASHED", "So somebody'd ask how it WORKS", "The machines told them to"], "right": 1,
 		"wrong": ["They all brought a dustpan. And tape. They'd got more tape than HAMMERS.", "", "I asked the toaster. I asked it TWICE."],
 		"after": [["Norb", "Dolores spent two years on that hinge. In a garage. On her OWN. And there's nobody on her street who wants to hear about a hinge."], ["Norb", "And I said \"how's it do THAT?\", and she lit up like a... like a toaster."], ["Norb", "They don't come to fight. The fight's four minutes. They come for the bit AFTER, with the lids off."], ["Norb", "..."], ["Norb", "I've got a corkboard. It's got nine hundred bits of string. Nobody's ever asked me about the HINGE."], [null, "tick"], ["Norb", "Mom has. Mom asks every TUESDAY."]],
-		"truth": "The machines aren't rising. They're just being shown to somebody. Everybody's got a thing in the garage. You only have to say \"how's it DO that?\" and then get comfortable.", "end": "There's a robot in the rink's lost property. It's from 1991. It still goes. It says \"HELLO, N\" and then it stops. Property tag: \"N.P.\""},
+		"truth": "The machines aren't rising. The worst one in the county's been driven all year by a four year old, under a table. They're just being shown to somebody. Everybody's got a thing in the garage. You only have to say \"how's it DO that?\" and then get comfortable.", "end": "There's a robot in the rink's lost property. It's from 1991. It still goes. It says \"HELLO, N\" and then it stops. Property tag: \"N.P.\""},
 ]
 ## What Susan can wear: name, what it says, then speed, grip, weight, bite, reach. Later ones are won.
 const PARTS := [
@@ -297,27 +297,28 @@ func _steps() -> Array:
 			g.ui.fade(0.0, 0.9)
 			await talk([["Kiran", "WHOA. Hi. Testing. Whoa."], ["Norb", "Stay close, Susan. Don't tell anybody your VOLTAGE."]]),
 		"on": {
-			"@Marv": func() -> void: await _fight("bdb_w1", 0, [["Norb", "Is it... AWAKE?"], ["Marv", "He's plugged in. It's the same thing."]], [["Norb", "She PUSHED him. She's never pushed anybody."], ["Marv", "Look at his little springs! You want to see his springs?"], ["Norb", "...Yes. Yes, I DO."]]),
-			"@Trish": func() -> void: await _fight("bdb_w2", 1, [["Trish", "Is that a VACUUM?"], ["Norb", "Is that a MAT?"], ["Trish", "...Fair."]], [["Kiran", "Whoa! WHOA! And the final's gonna be, um, Susan! And... oh no."], ["Norb", "What do you mean, OH NO?"], ["Dolores", "Is it me, dear? Oh, good. I'll just take his cozy off."]])},
+			"@Marv": func() -> void: await _fight("bdb_w1", 0, [["Norb", "Is it... AWAKE?"], ["Marv", "He's plugged in. It's the same thing."]], [["Norb", "She PUSHED him. She's never pushed anybody."], ["Marv", "Look at his little springs! You want to see his springs?"], ["Norb", "...Yes. Yes, I DO."], ["Marv", "You're all right. So here's a tip. The triangle, in the corner. Dolores's. I've NEVER seen her touch the controls."]]),
+			"@Trish": func() -> void: await _fight("bdb_w2", 1, [["Trish", "Is that a VACUUM?"], ["Norb", "Is that a MAT?"], ["Trish", "...Fair."]], [["Trish", "Okay. Before you go in with the triangle. Watch her hands. She KNITS."], ["Norb", "During the FIGHT?"], ["Trish", "She did a whole sleeve in the spring."], ["Kiran", "Whoa! WHOA! And the final's gonna be, um, Susan! And... oh no."], ["Norb", "What do you mean, OH NO?"], ["Dolores", "Is it me, dear? Oh, good. I'll just take his cozy off."]])},
 		"after": func() -> void: await g.ui.fade(1.0, 0.6)},
 
 	{"id": "bdb_final", "aside": true, "no_cases": true, "place": RINK, "spot": "pit", "turn": 90.0, "hour": 20.4, "title": ["THE FINAL.", "Murder Triangle"], "goal": "Face Dolores", "sub": "She's knitted it a HAT.", "at": "@Dolores", "need": ["bdb_won"],
 		"run": func() -> void:
 			g.ui.fade(0.0, 0.8)
-			await talk([["Neville", "She's beaten everyone since the spring. He threw my cousin's rice cooker into the parking lot."], ["Norb", "Susan. Look at me. You've done the STAIRS. There's thirteen of them. You can do this."]]),
+			await talk([["Neville", "She's beaten everyone since the spring. He threw my cousin's rice cooker into the parking lot."], ["Norb", "And nobody's DRIVING him. I've been watching her hands. They're full of WOOL. It's happened. One of them's looked UP."], ["Norb", "Susan. Look at me. You've done the STAIRS. There's thirteen of them. You can do this."]]),
 		"on": {
 			"@Marv": func() -> void: await talk([["Marv", "Go for the back wheels. That's what I'd do, if I still had a toaster."]]),
 			"@Dolores": func() -> void:
 				if G.did("bdb_won"): return
-				await talk([["Dolores", LADDER[4][7]], ["Norb", "He's got BUTTONS for eyes."], ["Dolores", "He picked them himself."]])
+				await talk([["Dolores", LADDER[4][7]], ["Norb", "He's got BUTTONS for eyes."], ["Dolores", "He picked them himself."], ["Norb", "Who's got the CONTROLS, Dolores?"], ["Dolores", "Oh, I never touch them, dear. He knows what he wants."], ["Norb", "...That's what I was AFRAID of."]])
 				await g.play(Pit.new({"i": 4, "short": true}))
-				await talk([[null, "pop"], ["Kiran", "Whoa. He's stopped. The triangle's stopped."], ["Dolores", "Oh dear. Oh, it's his hinge. It's his poor hinge."], ["Norb", "She's got him right by the edge. One PUSH. That's the whole thing. That's the RIBBON."], ["Norb", "..."], ["Norb", "...How's it DO that? With the hinge?"], ["Dolores", "What, dear?"], ["Norb", "It went two ways at once. I SAW it. How's it do that?"], ["Dolores", "..."], ["Dolores", "Nobody's ever asked. They mostly just scream."], ["Dolores", "Well. You take a corset spring. Hold this. Now, in 1974..."]])
+				await talk([[null, "pop"], ["Kiran", "Whoa. He's stopped. The triangle's stopped."], ["A Voice Under The Table", "Uh oh."], ["Norb", "..."], ["Norb", "Dolores. Your tablecloth SPOKE."], ["Dolores", "That's my grandson, dear. He's four. He likes it under there."], ["Norb", "HE'S been driving? Since the SPRING?"], ["A Voice Under The Table", "Vroom."],
+					 ["Dolores", "Oh dear. Oh, it's his hinge. It's his poor hinge."], ["Norb", "She's got him right by the edge. One PUSH. That's the whole thing. That's the RIBBON."], ["Norb", "..."], ["Norb", "...How's it DO that? With the hinge?"], ["Dolores", "What, dear?"], ["Norb", "It went two ways at once. I SAW it. How's it do that?"], ["Dolores", "..."], ["Dolores", "Nobody's ever asked. They mostly just scream."], ["Dolores", "Well. You take a corset spring. Hold this. Now, in 1974..."]])
 				await g.ui.fade(1.0, 0.7)
 				g.lock()
 				await g.wait(0.6)
 				g.loose()
 				g.ui.fade(0.0, 0.8)
-				await talk([["Ambrose", "...and THAT'S why you never use the low setting."], ["Trish", "Can I see in the vacuum? Can I look in her?"], ["Norb", "She's shy. ...Go ON, then."], ["Marv", "That's a beautiful belt."], ["Norb", "I did that. That was ME."], ["Dolores", "He's going again! Look at him! Mind your ankles!"], ["Kiran", "So, like, who won?"], ["Norb", "..."], ["Norb", "What time do they shut?"], ["Kiran", "An hour ago."]])
+				await talk([["Ambrose", "...and THAT'S why you never use the low setting."], ["Trish", "Can I see in the vacuum? Can I look in her?"], ["Norb", "She's shy. ...Go ON, then."], ["Marv", "That's a beautiful belt."], ["Norb", "I did that. That was ME."], ["Dolores", "He's going again! Look at him! Mind your ankles!"], ["Norb", "What time do they shut?"], ["Kiran", "An hour ago. So, like. Who won?"], ["Norb", "..."], ["A Voice Under The Table", "ME."]])
 				s.done("bdb_won")},
 		"after": func() -> void:
 			box()["open"] = true

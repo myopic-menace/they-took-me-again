@@ -9,6 +9,7 @@ const SLIDES := ["sm_s0", "sm_s1", "sm_s2", "sm_s3"]
 
 var s: Story
 var many: Array[Person] = []
+var bulb: Node3D # on Mrs. Hendershot's porch
 var g: Game:
 	get: return s.g
 
@@ -106,7 +107,7 @@ func steps() -> Array:
 		"on": {
 			"@Mrs. Hendershot": func() -> void:
 				var h: Person = g.place.folk["Mrs. Hendershot"]
-				await talk([["Norb", "Mrs. Hendershot. You've got your arms out."], ["Mrs. Hendershot", "Nice weather we're having."], ["Norb", "Are you all RIGHT?"], ["Mrs. Hendershot", "Nice weather we're having."], ["Norb", "What's nine times SEVEN?"], ["Mrs. Hendershot", "Have you heard about the sewers?"], ["Norb", "...What ABOUT the sewers?"], [func() -> void:
+				await talk([["Norb", "Mrs. Hendershot. You've got your arms out."], ["Mrs. Hendershot", "Nice weather we're having."], ["Norb", "Your porch light's on. It's two in the AFTERNOON."], ["Mrs. Hendershot", "Nice weather we're having."], ["Norb", "What's nine times SEVEN?"], ["Mrs. Hendershot", "Have you heard about the sewers?"], ["Norb", "...What ABOUT the sewers?"], [func() -> void:
 					h.turn(h.rotation.y + PI)
 					await g.wait(0.7)], ["Mrs. Hendershot", "Nice weather we're having."]])
 				await _odd("sm_loop"),
@@ -127,7 +128,7 @@ func steps() -> Array:
 		"cast": folk,
 		"on": {"sm_gap": func() -> void:
 			g.lock()
-			await talk([["Norb", "There. A gap. The width of one PIXEL. I'm nine hundred pixels, easily. It's about the WIGGLE."]])
+			await talk([["Norb", "There. A gap. The width of one PIXEL. I'm nine hundred pixels, easily. It's about the WIGGLE."], ["Mrs. Hendershot", "You can't get out that way, dear."], ["Norb", "...That's a THIRD line. You've only got two."], ["Mrs. Hendershot", "You're walking into a SHELF."], ["Norb", "They don't want me to leave. They've started IMPROVISING."]])
 			await g.play(Wiggle.new())
 			Sound.play("whoosh")
 			g.stage.shake = 0.8
@@ -135,7 +136,7 @@ func steps() -> Array:
 			await talk([["Norb", "I'm through! I'm in the wall! I'm... there's no FLOOR. Why's there no..."], [null, "scream"]])
 			g.loose()
 			s.done("sm_through"),
-			"@Mrs. Hendershot": func() -> void: await talk([["Mrs. Hendershot", "Nice weather we're having."], ["Norb", "I'll come back for you. I'll come back for ALL of you."], ["Mrs. Hendershot", "Have you heard about the sewers?"]])}},
+			"@Mrs. Hendershot": func() -> void: await talk([["Norb", "Nobody here is REAL. You're just saying what he told you to say."], ["Mrs. Hendershot", "Have you heard about the sewers?"], ["Norb", "I told YOU about the sewers. In 2011. You're quoting ME."], ["Mrs. Hendershot", "Nice weather we're having."], ["Norb", "...I'm losing an argument to a WEATHER report."]])}},
 
 	{"id": "sm_back", "aside": true, "no_cases": true, "place": "sim", "spot": "back", "turn": 40.0, "goal": "Find somebody who's real", "sub": "Behind everything. It's all held up with STICKS.", "at": "@Blorb", "need": ["sm_blorb"],
 		"cast": folk,
@@ -197,17 +198,86 @@ func steps() -> Array:
 			g.hush()
 			g.loose(),
 		"on": {"@Kiran": func() -> void:
-			await talk([["Norb", "I took it OFF, Kiran. After four seconds. I took it off, and I walked out."], ["Kiran", "You took off your GLASSES, man."], ["Norb", "..."], ["Kiran", "You've been standing there for nine hours. I've had to dust around you. A lady tried to buy you."],
+			await talk([["Norb", "I took it OFF, Kiran. After four seconds. I took it off, and I walked out."], ["Kiran", "You took off your GLASSES, man."], ["Norb", "..."], ["Kiran", "You've been standing there for nine hours. I've had to dust around you. Mrs. Hendershot came in for batteries. She said you were walking into my shelf."], ["Norb", "That was HER? ...That was the third line."], ["Kiran", "And a lady tried to buy you."],
 				["Norb", "How MUCH?"], ["Kiran", "Eleven dollars."], ["Norb", "...So it's all real. The town. The cows. The whole..."], ["Kiran", "I mean, I THINK so. How'd you like the game?"], ["Norb", "It's about a man who won't stop explaining things, and he gets on everybody's nerves."], ["Kiran", "Yeah."],
-				["Norb", "It's not very REALISTIC."], ["Kiran", "..."], ["Kiran", "No. I'll fix that."], ["Norb", "Kiran. There's a guy in there. Behind everything. He's called Blorb. He's got no neck."], ["Kiran", "The first one? I thought I DELETED him."], ["Norb", "Put him in. Give him a hat. A GOOD one."], ["Kiran", "...Okay, man. Sure."]])
-			s.done("sm_told")},
+				["Norb", "It's not very REALISTIC."], ["Kiran", "..."], ["Kiran", "No. I'll fix that."], ["Norb", "You put a note on Mrs. Hendershot. About her porch light."], ["Kiran", "I just wrote down what it does, man. I drive home past it. It's on, and then you go in, and it's off."], ["Norb", "When WHO goes in?"], ["Kiran", "...It's eleven o'clock, Norb. Go look."], ["Norb", "Kiran. There's a guy in there. Behind everything. He's called Blorb. He's got no neck."], ["Kiran", "The first one? I thought I DELETED him."], ["Norb", "Put him in. Give him a hat. A GOOD one."], ["Kiran", "...Okay, man. Sure."]])
+			s.done("sm_told")}},
+
+	{"id": "sm_light", "aside": true, "no_cases": true, "place": "pudding", "back": "circuit", "hour": 23.1, "goal": "Look at Mrs. Hendershot's porch", "sub": "It's a loose bulb. It's a LOOSE BULB, and I can prove it.", "at": func() -> String: return "sm_home" if G.did("sm_saw") else "sm_porch", "need": ["sm_proved"],
+		"verbs": {"sm_home": "Go in, and come out again"},
+		"cast": func() -> void:
+			if is_instance_valid(bulb): return
+			var p := g.place
+			bulb = p.put("hs_lamp", 30.3, 34.12, 0, {}, Places.u("sm_porch", "Mrs. Hendershot's porch light", "", {"reach": 2.0}))
+			p.put("hs_mat", 11.5, 34.7, 0, {}, Places.u("sm_home", "My own front door", "", {"reach": 1.6}))
+			p._mark_paths(),
+		"on": {"sm_porch": func() -> void:
+				if G.did("sm_saw"):
+					g.bark("It's ON. I'm not touching it. I'm going to go home and be SCIENTIFIC.")
+					return
+				await talk([["Norb", "It's on. It's gone eleven, and it's ON."], ["Norb", "One minute past ten, every night. I've never known what the MINUTE'S for. But some nights it's half past one. Some nights it's four."], ["Norb", "I know what I was doing on those nights. I was up on the roof, with a radio. That's NOTHING to do with it."], ["Norb", "I'll go in. I'll shut the door. And NOTHING will happen."]])
+				G.flags["sm_saw"] = true
+				g.ui.goal("Go home, and shut the door", "Then open it again. That's how SCIENCE is done.")
+				s.now["goal"] = "Go home, and shut the door"
+				s.now["sub"] = "Then open it again. That's how SCIENCE is done.",
+			"sm_home": _in_and_out},
 		"after": func() -> void:
 			g.lock()
 			await g.ui.fade(1.0, 1.0)
 			if not g.robot:
-				await g.ui.title("NONE OF THIS IS REAL", "Except The Cow.", 2.8)
+				await g.ui.title("NONE OF THIS IS REAL", "Except The Cow. And One Bulb.", 2.8)
+			bulb = null
+			for id: String in ["sm_porch", "sm_home"]: g.place.remove(id)
 			g.loose()
 			s.come_back()}]
+
+
+## In, and it goes out. Out, and it comes on. He has to do it more than once to be sure.
+func _in_and_out() -> void:
+	if not G.did("sm_saw"):
+		g.bark("Not yet. I want to see that PORCH first.")
+		return
+	var n := int(G.flags.get("sm_tries", 0)) + 1
+	G.flags["sm_tries"] = n
+	g.lock()
+	g.norb.position = g.place.nearest_free(g.place.spots.porch)
+	Sound.play("door", -4.0)
+	g.norb.visible = n == 3 # one foot
+	g.cam(Vector3(25.0, 0, 35.0), 15.0)
+	await g.wait(0.9)
+	_bulb(false)
+	await g.wait(1.0)
+	g.norb.visible = true
+	Sound.play("door", -6.0, 1.2)
+	await g.wait(0.7)
+	_bulb(true)
+	await g.wait(0.7)
+	match n:
+		1: await say("Norb", "I went in, and it went out. I came out, and it came ON. That's a coincidence. Those happen.")
+		2: await say("Norb", "Twice. Once is a bulb. Twice is a PATTERN.")
+		_:
+			await say("Norb", "I only put one FOOT in that time. It FLICKERED.")
+			await say("Mrs. Hendershot", "NORBERT! In or OUT! I've got gnomes to turn in the morning!")
+			await say("Norb", "...IN, Mrs. Hendershot!")
+			await say("Mrs. Hendershot", "Then SHUT it! You're letting the night in!")
+			g.norb.visible = false
+			Sound.play("thud")
+			await g.wait(1.4)
+			_bulb(false)
+			await g.wait(1.2)
+			await say("Norb", "Fourteen years of notes on that light. It's a whole binder. And it's about ME.")
+			await say("Norb", "I don't think I'll read it tonight.")
+			await g.ui.fade(1.0, 0.8)
+			g.norb.visible = true
+	g.cam_back()
+	g.hush()
+	g.loose()
+	if n >= 3: s.done("sm_proved")
+
+
+func _bulb(on: bool) -> void:
+	Sound.play("tick", 0.0, 1.0 if on else 0.8)
+	if is_instance_valid(bulb): bulb.visible = on # there's nothing to see of it in the dark
 
 
 func _blorb() -> void:
@@ -332,7 +402,8 @@ func _quit() -> void:
 			g.bark("\"QUIT.\" Not yet. I've got SETTINGS to look at.")
 			return
 	g.lock()
-	await talk([["Norb", "\"QUIT.\" It's a big red button. It's just... there."], ["Norb", "If I press it, what's on the other SIDE? What if there's nothing? What if I'm a brain, in a JAR? What if it's not even a good JAR?"], ["Blorb", "What did you have for dinner last night?"], ["Norb", "Meatloaf. It had the crispy bit. She always gives me the crispy bit."],
+	await talk([["Norb", "\"QUIT.\" It's a big red button. It's just... there."], ["Norb", "If I press it, what's on the other SIDE? What if there's nothing? What if I'm a brain, in a JAR? What if it's not even a good JAR?"], ["Blorb", "I've got the notes. He writes one down for everybody, before he makes them. Do you want to hear one?"], ["Blorb", "\"MRS. HENDERSHOT. LIKES: gnomes. PORCH LIGHT: off at 10:01. Stays on if he's still out.\""], ["Norb", "If WHO'S still out?"], ["Blorb", "It just says \"he\". It's on now."],
+		["Norb", "That light's a SIGNAL. I've got a binder about that light. Fourteen YEARS. I've never cracked it."], ["Norb", "...What kind of simulation knows something I DON'T?"], ["Blorb", "What did you have for dinner last night?"], ["Norb", "Meatloaf. It had the crispy bit. She always gives me the crispy bit."],
 		["Blorb", "Nobody'd program that."], ["Norb", "..."], ["Norb", "No. They wouldn't, would they?"], ["Norb", "Thanks, Blorb."], [null, "clunk"]])
 	await g.play(Saving.new())
 	Sound.play("static")

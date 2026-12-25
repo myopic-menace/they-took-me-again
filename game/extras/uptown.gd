@@ -156,6 +156,15 @@ const MESSAGES := [
 	["A Beep", "Beeeeeeeeeep. ...Beep beep. Beeeep."],
 	["The Navigator", "Hi. We met you by the fountain. We're at a phone booth. Could you look out of your window and tell us if we're outside?"],
 ]
+## Left in the seat of a cart, by whoever had it last. It's every other one, and it's always the same handwriting.
+const LISTS := [
+	[["Norb", "There's a shopping list in this one. \"Bread. Soap. One pear.\""], ["Norb", "...There's a PEAR."]],
+	[["Norb", "It's the same handwriting. \"Bread. Soap. Did you eat the pear?\""], ["Norb", "I DID eat the pear. That's not a shopping list. That's an INTERVIEW."]],
+	[["Norb", "\"Soap. Matches. It's turning cold. Do your robe up.\""], ["Norb", "I'm being WATCHED. By somebody who's running low on soap."]],
+	[["Norb", "I left a marble in this one, last time. It was in the middle. It's rolled up against the front."], ["Norb", "And there's a list. \"Bread. Thank you for the marble.\""], ["Norb", "It wasn't a PRESENT. It was a TEST."]],
+	[["Norb", "\"Thank you for bringing him home. He wanders.\""], ["Norb", "It's a HE. I've been driving him about by the EARS."]],
+	[["Norb", "I'm writing on the bottom of this one. \"WHO IS THIS?\" ...I've put \"please\"."]],
+	[["Norb", "It's ANSWERED. \"Bread. Put him away, and watch your marble.\""], ["Norb", "...Watch it do WHAT?"]]]
 const HOME := Vector3(9.35, 0, 8.1) # where the machine sits
 const STRAYS := [Vector3(28.6, 0, 44.6), Vector3(90.6, 0, 47.4), Vector3(43.6, 0, 30.6), Vector3(62.4, 0, 18.2), Vector3(9.4, 0, 39.4), Vector3(103.8, 0, 47.0), Vector3(47.0, 0, 55.2), Vector3(79.6, 0, 25.0), Vector3(30.6, 0, 25.4), Vector3(112.0, 0, 25.2), Vector3(14.0, 0, 30.4)]
 const FACTS := [["up_town", "This street's called Upper Street. It's four inches lower than Maple. I took a MARBLE."], ["up_town", "A store that size has its own weather. It rained in aisle six. That was a sprinkler. That's what they SAID."], ["up_town", "The average shopping cart travels eleven miles in its life. Nobody ever goes with it."], ["up_town", "There are nine aisles and the last one's ten. I want everybody to THINK about that."], ["@Lyle", "Beard hair grows five inches a year. Mine's been the same since 2003. It's RESTING."], ["@Marlene", "Money's only paper everybody agrees about. That's a CULT. It's a good one. I'd join."], ["@Otis", "There are more games of chess than atoms. I've lost most of them."], ["@Gladys", "You can't put out a grease fire with water. You can't put out a birthday cake with a HOSE either. Not twice."], ["@Odell", "Hello was invented for the telephone. Before that people just walked up and STOOD there."], "The barcode on everything starts with the same two lines. I'm not going to tell you what they mean. I don't know. THAT'S what they mean."]
@@ -164,14 +173,15 @@ const CASES := [
 	{"id": "aisle9", "from": 3, "sticker": "question", "post": ["AISLE NINE FOUND", "It was next to aisle ten", "A missing aisle at Oodlemart was located this week by a customer in a bathrobe. \"We've no idea what you mean,\" said the staff, all nine of them, at once. Cleveland has been told that everything is fine. It is."],
 		"title": "The Missing Aisle", "lead": "Oodlemart's got ten aisles. I've COUNTED them. There are NINE. It goes seven, eight, TEN. You don't just lose an AISLE. That's forty feet of FLOOR. What did they have on it? And who's BUYING it?",
 		"stops": [
-			{"at": "up_aisle10", "place": "up_town", "hint": "Oodlemart, in Upper Pudding. The turn's just past Circuit Barn. Look at the sign that says 10.", "talk": [["Norb", "Eight. TEN. There's eight feet between them. I've paced it."], ["Norb", "There's a mark on the ceiling, where a sign used to hang. It was the same SIZE as the others."], ["Norb", "They didn't forget how to count. Somebody took nine DOWN."]]},
+			{"at": "up_aisle10", "place": "up_town", "hint": "Oodlemart, in Upper Pudding. The turn's just past Circuit Barn. Look at the sign that says 10.", "talk": [["Norb", "Eight. TEN. There's eight feet between them. I've paced it."], ["Norb", "There's a mark on the ceiling, where a sign used to hang. It was the same SIZE as the others."], ["Norb", "They didn't forget how to count. Somebody took nine DOWN."], ["Norb", "I've written to Cleveland. That's where the head office is. Four PAGES. They ought to know they've been ROBBED."]]},
 			{"at": "@Tyler", "place": "up_town", "hint": "Somebody stacks these shelves. The one with the hair, at the back.", "talk": [["Norb", "What was in aisle NINE?"], ["Tyler", "There's no aisle nine."], ["Norb", "You said that very FAST."], ["Tyler", "We practiced."], ["Norb", "Who's \"WE\"?"], ["Tyler", "...Beans. I've got to do some beans."]]},
 			{"at": "up_staff", "place": "up_town", "hint": "There's a door at the back, with no sign on it. Put an EAR on it.", "talk": [["Norb", "It's locked. It's WARM. I can hear bubbling."], ["Norb", "And somebody just said, \"Your go, Rhonda.\""], ["Norb", "...\"Twenty minutes, everybody. Feet UP.\""], ["Norb", "Feet up WHAT?"]]}],
 		"at": "@Odell", "place": "up_town", "hint": "He's at the front door all day. He sees everybody go in. Ask Odell.", "talk": [["Norb", "Odell. There's no chair here."], [GREET, "No, son. Cleveland doesn't hold with chairs. No sitting, on the shop floor. It's in the book."], ["Norb", "You're eighty four."], [GREET, "Eighty five, Thursday."], ["Norb", "So where do you SIT?"], [GREET, "..."]],
-		"q": ["Aisle nine's a LABORATORY", "Aisle nine never existed", "Aisle nine's where you all sit down"], "right": 2,
-		"wrong": ["There's a kettle in there with a mind of its own. But no, son.", "It had pet food in it. I remember it very well.", ""],
-		"after": [[GREET, "Rhonda did it. Three winters back. She told Cleveland that aisle nine had flooded, and it was cheaper not to have one."], [GREET, "Tyler brought the couch in at two in the morning. In pieces. Under some beans."], ["Norb", "A whole aisle. So nine people could sit down for twenty minutes."], [GREET, "You going to tell?"], ["Norb", "..."], ["Norb", "I'm going to write down that it goes seven, eight, ten. And that it's a very common MISTAKE."], [GREET, "There's an armchair going spare, son. If you ever get tired of standing about."]],
-		"truth": "Nobody stole an aisle. Somebody noticed that Odell's knees hurt.", "end": "The door's not locked to me now. There's tape on the back of the good chair. \"N.P. (CUSTOMER).\""},
+		"q": ["You've rented it to SOMEBODY", "You're testing things on the BEANS", "It's where you all sit down"], "right": 2,
+		"wrong": ["Who'd want it, son? It's got no window.", "The beans are all right. It's Tyler I worry about.", ""],
+		"after": [[GREET, "Rhonda did it. Three winters back. She told Cleveland that aisle nine had flooded, and it was cheaper not to have one."], [GREET, "Tyler brought the couch in at two in the morning. In pieces. Under some beans."], ["Norb", "A whole aisle. So nine people could sit down for twenty minutes."], [GREET, "Three years. And nobody's ever told Cleveland."], ["Norb", "..."], ["Norb", "What if somebody HAD? What if they'd sent, say. Four pages?"], [null, "ring"], [GREET, "Welcome to Oodlemart! ...Yes, sir. ...He's right here, sir."], [GREET, "It's Cleveland, son. They want to know who N. Plunkett is."]],
+		"encore": {"mini": "turns:nine", "then": [["Norb", "I told a man on the phone there was nothing going on."], ["Norb", "I've never said that before in my LIFE. It tasted like a penny."], [GREET, "What did he say?"], ["Norb", "He said thank you. He said nobody ever picks up. Then he counted to ten, and he left out the NINE."], [GREET, "..."], [GREET, "There's an armchair going spare, son. If you ever get tired of standing about."]]},
+		"truth": "Nobody stole an aisle. Somebody noticed that Odell's knees hurt. I've got four pages of proof, and I've had to tell Cleveland I imagined it.", "end": "The door's not locked to me now. There's tape on the back of the good chair. \"N.P. (CUSTOMER).\""},
 ]
 
 static var pushing: Node3D = null # the cart he's got hold of
@@ -293,7 +303,7 @@ static func use(s: Story, id: String) -> bool:
 		await _shop(s, int(id.trim_prefix("up_aisle")))
 		return true
 	if id.begins_with("up_cart"):
-		_take_cart(g, id)
+		await _take_cart(g, id)
 		return true
 	match id:
 		"up_way":
@@ -308,7 +318,7 @@ static func use(s: Story, id: String) -> bool:
 			g.get_place("pudding").spots["up_way"] = Vector3(115.4, 0, 38.0)
 			await s._travel("pudding", "up_way")
 		"up_corral":
-			if pushing: _home_cart(g)
+			if pushing: await _home_cart(g)
 			else: g.bark("\"CARTS SLEEP HERE. $2 EACH.\" %s" % ("There's %d of them still out there. In the DARK." % sub("strays").size() if not sub("strays").is_empty() else "They're all in. I counted them. I said good NIGHT to them."))
 		"up_inndoor": await _knock(g)
 		"up_ghost":
@@ -453,6 +463,10 @@ static func _take_cart(g: Game, id: String) -> void:
 	Sound.play("squeak")
 	g.bark("This one's got a wheel that wants to go LEFT. It's got a wheel with IDEAS." if wonky else ["Come on. Let's get you home. You've had a big day.", "It's all right. I've got you. You're a long way from CHEESE.", "Don't look at the other ones. They KNOW what they did."][num("carts") % 3])
 	if num("carts") == 0: g.ui.toast("A stray cart", "Walk it back to Oodlemart's parking lot. $2 each.", Color("ffd24a"))
+	elif num("carts") % 2 == 0 and num("lists") < LISTS.size(): # what's in the seat of it
+		put("lists", num("lists") + 1)
+		Sound.play("paper")
+		await g.talk(LISTS[num("lists") - 1])
 
 
 static func _home_cart(g: Game) -> void:
@@ -466,7 +480,34 @@ static func _home_cart(g: Game) -> void:
 	if sub("strays").is_empty():
 		put("next_cart", int(G.seconds) + 1200)
 		Purse.earn(g, 5, "That's all of them. Odell put a bit extra in.")
+	if num("lists") == LISTS.size() and num("slope") == 0:
+		put("slope", 1)
+		await _slope(g)
+		return
 	g.bark(["That's one. Go to SLEEP.", "In you go. There's room at the back.", "Two dollars. I'd have done it for ONE. Don't tell Odell."][num("carts") % 3])
+
+
+## Where they all get to, and who's been writing to him.
+static func _slope(g: Game) -> void:
+	g.lock()
+	Sound.play("roll")
+	await g.talk([["Norb", "It's rolling. My marble's ROLLING. It's gone past the first cart."], ["Norb", "It's gone down the lot. It's gone out of the gate. It's gone LEFT."], ["Norb", "...Nobody takes them. Nobody's EVER taken them. It's a SLOPE."]])
+	var o: Person = g.place.folk.get(GREET)
+	var was := o.position if o else Vector3.ZERO
+	if o:
+		await g.ui.fade(1.0, 0.3 if not g.robot else 0.01)
+		o.position = g.place.nearest_free(g.norb.position + Vector3(-1.6, 0, 0.7))
+		g.face(o, g.norb)
+		g.face(g.norb, o)
+		await g.ui.fade(0.0, 0.3 if not g.robot else 0.01)
+	await g.talk([[GREET, "Four inches, from the door to the road. I had a rock under the first one, for a year."], ["Norb", "So put it BACK! It only needs a ROCK!"], [GREET, "Nobody came in, that year. Nobody had to tell me there was a cart in the pond."], ["Norb", "..."], ["Norb", "You pay TWO DOLLARS. For every one."],
+		[GREET, "It's cheaper than cable."], ["Norb", "And the LISTS?"], [GREET, "I say \"welcome to Oodlemart\" four hundred times a day, son. By the time I've said it, they've gone by. I had some left over."], ["Norb", "..."], ["Norb", "It was a very good pear."]])
+	if o:
+		await g.ui.fade(1.0, 0.3 if not g.robot else 0.01)
+		o.position = was
+		o.turn(deg_to_rad(STAND[GREET][2]), true)
+		await g.ui.fade(0.0, 0.3 if not g.robot else 0.01)
+	g.loose()
 
 
 ## He's walked off with it. It'll be somewhere else tomorrow.
@@ -620,6 +661,12 @@ static func robot(g: Game) -> void:
 		if not pushing: bad.call("he can't push a cart")
 		await s.use("up_corral")
 	if num("carts") != was + 5: bad.call("%d carts home, not 5" % (num("carts") - was))
+	for i in 12: # and what's written in them
+		sub("strays")["0"] = 1
+		await g.go("up_town", "in")
+		await s.use("up_cart0")
+		await s.use("up_corral")
+	if num("slope") != 1: bad.call("nobody wrote to him")
 	for n in VISITS.size():
 		put("next_van", 0.0)
 		await g.go("up_town", "in")
