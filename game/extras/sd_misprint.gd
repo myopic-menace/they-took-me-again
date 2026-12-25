@@ -27,7 +27,7 @@ const PAPERS := [
 ]
 const AFTER := [
 	[[ROSA, "I set the whole front page last night. Not one mistake."], ["Norb", "I know. I went through it TWICE. What are you HIDING?"]],
-	[["Norb", "Do you miss putting them in?"], [ROSA, "I put a comma in upside down on Tuesday. Just for you."], ["Norb", "...Page THREE."], [ROSA, "Page three."]],
+	[["Norb", "Do you miss putting them in?"], [ROSA, "I put a comma in upside down this week. Just for you."], ["Norb", "...Page THREE."], [ROSA, "Page three."]],
 	[[ROSA, "Those two came by. She's got him wearing a scarf."], ["Norb", "Is he all right?"], [ROSA, "He's leaning into it."]],
 ]
 
@@ -189,7 +189,7 @@ static func _rosa(s: Story) -> void:
 			[ROSA, "I never knew who they were. So I put it in the paper, one letter a day, in case they still took it. I didn't like to make a fuss."], ["Norb", "That's the WORST way to tell anybody anything."], ["Norb", "It's the way I'D have done it."], [ROSA, "I've still got it. Look. In my apron."], ["Norb", "...It's so SMALL."]])
 		sub()["rosa"] = true
 		Sides.found(g, SIDE.id, "Two people. A V. and an A. One of them went to the bus, and one went to the bust.")
-	elif not (has("v") and has("a")): await g.talk([[ROSA, "I've looked at everybody in this town who starts with a V. There's a Vernon. He's six."], ["Norb", "Who'd wait at a bus for sixty YEARS?"], [ROSA, "Somebody very patient, hon. Or somebody who worked there."]])
+	elif not (has("v") and has("a")): await g.talk([[ROSA, "I've looked at everybody in this town who starts with a V. There's a Vernon. He's six."], ["Norb", "Who'd wait at a bus for sixty YEARS?"], [ROSA, "Somebody very patient. Or somebody who worked there."]])
 	else:
 		if not has("told"):
 			sub()["told"] = true
@@ -214,7 +214,7 @@ static func _there(s: Story, w: String) -> void:
 	else: await g.talk([["Alma", "He was at the bus, dear. It's in the paper. So I've come to the bus."], ["Norb", "There's nobody HERE."], ["Alma", "No. I'm used to that part."]])
 	if one == "":
 		sub()["first"] = w
-		await g.talk([["Norb", "She's read it TOO."] if v else ["Norb", "He's read it TOO."], ["Norb", "Listen to me. Stay HERE. Don't move. Don't be POLITE. Just stand there."], ["Virgil", "Son, it's what I'm best at."] if v else ["Alma", "I've got a new coat on. I'm not going anywhere."]])
+		await g.talk([["Norb", "She's read it TOO."] if v else ["Norb", "He's read it TOO."], ["Norb", "Listen to me. Stay HERE. Don't move. Don't be POLITE. Just stand there."], ["Virgil", "It's what I'm best at."] if v else ["Alma", "I've got a new coat on. I'm not going anywhere."]])
 		Sides.found(g, SIDE.id, "One of them's staying put. Now for the other one.")
 		return
 	g.lock()
@@ -235,8 +235,8 @@ static func _there(s: Story, w: String) -> void:
 	g.cam(stays.position + Vector3(0.7, 0, 1.0), 6.0)
 	g.ui.fade(0.0, 0.8)
 	await g.wait(1.0)
-	await g.talk([["Virgil", "..."], ["Alma", "You're late."], ["Virgil", "I was early."], ["Alma", "..."], ["Virgil", "It's a nice coat."], ["Alma", "It's the second one. I wore the first one out."], ["Virgil", "I drove by your house, I expect. About eleven thousand times."], ["Alma", "The Number 9? You always slowed down."], ["Virgil", "..."], ["Alma", "I thought it was the brakes."],
-		["Virgil", "There's a place does a decent cup of coffee. It's a bit of a walk."], ["Alma", "Is there a bus?"], ["Virgil", "It doesn't stop here."], ["Alma", "Well, then. We'll walk."], ["Norb", "I'm not crying. It's NEWSPRINT. It gets in your eyes."]])
+	await g.talk([["Virgil", "..."], ["Alma", "You're late."], ["Virgil", "I was early."], ["Alma", "..."], ["Virgil", "It's a nice coat."], ["Alma", "It's the second one. I wore the first one out."], ["Virgil", "I drove by your house, I expect. Twice a day. Three times when they cut the 14."], ["Alma", "The Number 9? You always slowed down."], ["Virgil", "..."], ["Alma", "I thought it was the brakes."],
+		["Virgil", "There's a place does a decent cup of coffee. It's a bit of a walk."], ["Alma", "Is there a bus?"], ["Virgil", "It doesn't stop here."], ["Alma", "Well, then. We'll walk."], ["Norb", "No bus. No BUST. Just the two of them, going the same WAY. I'd print that."]])
 	g.ui.fade(1.0, 0.5)
 	await g.wait(0.7)
 	g.cam_back()

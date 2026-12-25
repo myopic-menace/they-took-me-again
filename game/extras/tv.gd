@@ -324,7 +324,7 @@ func _steps() -> Array:
 					await talk([["Makeup Lady", "Don't sweat, honey."], ["Norb", "It's not sweat. It's ANTICIPATION."]])
 					return
 				await talk([["Makeup Lady", "Sit down, honey. Let's take that shine off."], ["Norb", "That's not shine. That's NATURAL."], ["Makeup Lady", "Is any of this a chin?"]])
-				await g.play(Mini.Timing.new({"title": "MAKEUP", "yes": "LOVELY.", "no": "YOU MOVED.", "rounds": [["Hold still for the powder. Don't sneeze.", 0.2, 0.9], ["Hold still for the beard. She's got a COMB.", 0.16, 1.1], ["Don't cry. Nobody's combed it since 2009.", 0.13, 1.3]]}))
+				await g.play(CoverGames.play("still"))
 				await talk([["Makeup Lady", "There. You look like yourself, but on purpose."], ["Norb", "...My neck feels SEEN."]])
 				G.flags["tv_powder"] = true
 				G.cred += 2,

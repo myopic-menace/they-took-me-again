@@ -518,7 +518,7 @@ static func _stor(s: Story, id: String) -> void:
 		"ws_cones":
 			if at("cones") == 0:
 				put("cones")
-				await say(s, [["Norb", "Traffic cones. There's got to be a hundred and eleven of them."], ["Norb", "They've all got a label on. \"PROPERTY OF THE SHERIFF\"."], ["Norb", "He's only got FOUR. He's told me about it. He's told me about it with a TEAR in his eye. What kind of a MONSTER would..."],
+				await say(s, [["Norb", "Traffic cones. There's got to be a hundred and eleven of them."], ["Norb", "They've all got a label. \"PROPERTY OF THE SHERIFF\"."], ["Norb", "He's only got FOUR. He's told me about it. He's told me about it with a TEAR in his eye. What kind of a MONSTER would..."],
 					["Norb", "There's a rental card. \"UNIT 3. N. PLUNKETT. AGE 14.\""], ["Norb", "..."], ["Norb", "\"PURPOSE: IN CASE OF SAUCER.\""], ["Norb", "I was a very ORGANIZED teenager."]])
 				var i := await choose(s, ["Leave them. Saucers could still come.", "Drop one off at the Sheriff's."])
 				if i == 1:
@@ -584,7 +584,7 @@ static func _roof(s: Story, id: String) -> void:
 		"ws_iou":
 			if at("iou") == 0:
 				put("iou")
-				await say(s, [["Norb", "It's got a bow on. \"FOR CHAMP.\" This is IT."], [null, "clunk"], ["Norb", "It's empty. There's a piece of paper."], ["Norb", "\"I.O.U. ONE AERIAL. IT WAS THE FINALS. I DIDN'T SAY THIS OUT LOUD.\""], ["Norb", "There's no name. It's just got a little drawing of a man, leaning on nothing."]])
+				await say(s, [["Norb", "It's got a bow on it. \"FOR CHAMP.\" This is IT."], [null, "clunk"], ["Norb", "It's empty. There's a piece of paper."], ["Norb", "\"I.O.U. ONE AERIAL. IT WAS THE FINALS. I DIDN'T SAY THIS OUT LOUD.\""], ["Norb", "There's no name. It's just got a little drawing of a man, leaning on nothing."]])
 				g.ui.toast("I.O.U. one aerial", "Somebody up here borrowed it. Somebody who doesn't say things out loud. There's another roof, the other way.", UI.AMBER)
 			else: g.bark("Paid in full. I've kept the bow." if at("part_hook") > 0 else "\"I.O.U. ONE AERIAL.\" Signed by a man leaning on nothing.")
 		"ws_aerial":
@@ -807,7 +807,7 @@ static func _sky(s: Story, id: String) -> void:
 			else: g.bark("Two hundred and one balloons. And ELEVEN. I'm having \"ELEVEN\" printed on a shirt.")
 		"ws_ballast":
 			if at("part_balloon") > 0: g.bark("I've left them my other sandal. It's the right weight. It's a very serious sandal.")
-			elif at("logs") == 0: g.bark("Sandbags. And one tin, with a bow on. \"DO NOT MOVE. IT'S KEEPING US LEVEL. ASK FIRST.\"")
+			elif at("logs") == 0: g.bark("Sandbags. And one tin, with a bow on it. \"DO NOT MOVE. IT'S KEEPING US LEVEL. ASK FIRST.\"")
 			else:
 				await say(s, [["Norb", "There it is. \"FOR CHAMP.\" It's wedged in between two sandbags."], ["Weatherman Dell", "He came up on the wire. Man with a tie. He said, \"Would you mind something for my boy?\" We said we'd be up here anyway."], ["Weatherman Nell", "Right. When you lift it, we'll tip. Lean the other way till Dell's tied something on."], ["Norb", "I've trained for this. I've been leaning the other way my whole LIFE."]])
 				await g.play(Balance.new({"title": "HOLD HER LEVEL", "hint": "keep her level", "far": 11.0, "sky": true, "lines": ["There goes the kettle.", "That's my HOUSE. That's my house, but SIDEWAYS.", "Dell! TIE FASTER!"], "oops": "OTHER way! The OTHER way!"}))

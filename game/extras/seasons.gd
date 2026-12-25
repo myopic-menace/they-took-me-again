@@ -48,7 +48,7 @@ const TALK := {
 	"autumn": {"Mom": [["Mom", "I've got the good blanket down, hon. It's by the ladder."], ["Norb", "I'm not COLD, Mother."], ["Mom", "No, sweetie. It's for the chair. It looked chilly."]],
 		"Mrs. Hendershot": [["Mrs. Hendershot", "Eleven thousand and four, Norbert."], ["Norb", "Leaves?"], ["Mrs. Hendershot", "So far. Don't talk to me. ...Eleven thousand and ONE."]],
 		"Regular Steve": [["Regular Steve", "THE TREES ARE COMING APART. I HAVE BEEN PUTTING THEM BACK."], ["Norb", "With WHAT?"], ["Regular Steve", "TAPE."]],
-		"Gus": [["Gus", "Nights are drawing in."], ["Norb", "Who's DRAWING them?"], ["Gus", "...Good question."]],
+		"Gus": [["Gus", "Nights are getting longer."], ["Norb", "Who's been STRETCHING them?"], ["Gus", "...Good question."]],
 		"Wanda": [["Wanda", "I put pumpkin in everything this time of year, sugar."], ["Norb", "Everything?"], ["Wanda", "How's your water?"]],
 		"Ms. Quill": [["Ms. Quill", "They used to press leaves in the encyclopedias, Mr. Plunkett. I've found an entire oak. It was under \"M\"."], ["Norb", "What's \"M\" for?"], ["Ms. Quill", "Misfiled."]]},
 	"winter": {"Mom": [["Mom", "Have you got a vest on?"], ["Norb", "I've got a vest, a shirt, a robe, a coat and a PLAN."], ["Mom", "Two vests, then, hon. One for the plan."]],
@@ -99,7 +99,7 @@ const HATS := [["sn_wreath", "The Year Hat", "It's got a bit of each season in t
 const FACTS := ["Leaves don't turn orange. They were orange all ALONG. The green goes, and there it is. It's the biggest cover-up in the WOODS.",
 	["pudding", "The seasons aren't about how close the sun is. It's closest in JANUARY. It's all in the tilt. Everything's all in the TILT."],
 	"One tree can drop two hundred thousand leaves. Nobody's ever charged it with ANYTHING.", "Snow isn't white. It's clear. It just won't let you see it that way.",
-	["pudding", "A pond freezes from the top DOWN. The fish are underneath the whole time, with a lid on. They've got a ROOF, and they never paid for it."],
+	["pudding", "A pond freezes from the top DOWN. The fish are underneath the whole time, with a lid on them. They've got a ROOF, and they never paid for it."],
 	"Tire tracks in the snow only tell you where the car WAS. That's still more than most people will tell you.",
 	["@Mrs. Hendershot", "Crickets chirp faster when it's hot. You can count them and work out the TEMPERATURE. She does."]]
 

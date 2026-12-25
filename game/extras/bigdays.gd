@@ -253,7 +253,7 @@ static func use(st: Story, id: String) -> bool:
 			if i >= 0 and i < to.size(): await st._travel(to[i][1], to[i][2])
 		"bd_vanhome":
 			if free: await st._travel("pudding", "circuit")
-			else: c.g.bark("It's got my good hat box in. I'm not leaving till it's OVER.")
+			else: c.g.bark("It's got my good hat box in it. I'm not leaving till it's OVER.")
 		"bd_lists": await c.again("joust", "The lists")
 		"bd_soup": await c.again("soup", "The soup run")
 		"bd_ringboard": await c.ring()

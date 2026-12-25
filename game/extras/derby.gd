@@ -17,7 +17,7 @@ const HATS := [["dy_helmet", "The Crash Hat", "It's a colander. It's got a numbe
 const CASES := [
 	{"id": "derby", "from": 2, "needs": ["concon"], "sticker": "question", "post": ["EMPTY CART LAST AGAIN", "Forty sixth year running", "Cart 13 came last in the Gravy Hill Derby on Saturday, as it has every year since 1972. There was nobody in it. \"There's never anybody in it,\" said a spokesman. \"It's a lovely tidy finish, though.\""], "title": "Cart 13", "lead": "The same cart's come LAST in the soapbox derby for forty six years. And there's NOBODY IN IT.",
 		"stops": [
-			{"at": "@Kiran", "place": "pudding", "hint": "Kiran's outside Circuit Barn. There's a BATHTUB on his van.", "talk": [["Kiran", "Dude. Do you want a bathtub?"], ["Norb", "What's WRONG with it?"], ["Kiran", "Nothing. It's got wheels on. It's for the soapbox derby. My cousin was going to drive it, but he saw the hill."], ["Norb", "The derby with the EMPTY CART? Cart THIRTEEN?"], ["Kiran", "I guess? It comes last every year. It's kind of nice."], ["Norb", "It's kind of a GHOST, Kiran."], ["Kiran", "...So do you want the bathtub?"]], "story": "dy_in"}],
+			{"at": "@Kiran", "place": "pudding", "hint": "Kiran's outside Circuit Barn. There's a BATHTUB on his van.", "talk": [["Kiran", "Dude. Do you want a bathtub?"], ["Norb", "What's WRONG with it?"], ["Kiran", "Nothing. It's got wheels. It's for the soapbox derby. My cousin was going to drive it, but he saw the hill."], ["Norb", "The derby with the EMPTY CART? Cart THIRTEEN?"], ["Kiran", "I guess? It comes last every year. It's kind of nice."], ["Norb", "It's kind of a GHOST, Kiran."], ["Kiran", "...So do you want the bathtub?"]], "story": "dy_in"}],
 		"at": "@Mom", "place": "pudding", "hint": "Elmer won't say WHY. I'll ask Mom. She knows everybody who's ever had a cart.", "talk": [["Mom", "There's hay in your hat, honey."], ["Norb", "I came LAST, Mother. On PURPOSE. With a man called Elmer."], ["Mom", "Oh, how IS he?"], ["Norb", "He's done it for forty six years. He could WIN. Why would anybody want to come LAST?"]],
 		"q": ["He's measuring the hill. For THEM", "He's old. It doesn't go any faster", "So that nobody else has to"], "right": 2,
 		"wrong": ["With a cushion, honey?", "He drove an ambulance for thirty years. He goes slow when he wants to.", ""],
@@ -224,7 +224,7 @@ static func use(st: Story, id: String) -> bool:
 		"dy_bench":
 			if free: await c.build()
 			else: c.g.bark("There's wheels. There's all SORTS of wheels. I need a word with that woman first.")
-		"dy_mine": c.g.bark({"tub": "It's a bathtub with wheels on. It's what baths have always WANTED.", "couch": "I've never been this comfortable and this AFRAID."}.get(cart().tub, DerbyGames.TUBS[cart().tub][4]))
+		"dy_mine": c.g.bark({"tub": "It's a bathtub with wheels. It's what baths have always WANTED.", "couch": "I've never been this comfortable and this AFRAID."}.get(cart().tub, DerbyGames.TUBS[cart().tub][4]))
 		"dy_board":
 			var l: Array = box().get("best", {}).keys().map(func(k: String) -> String: return "%s, %.1f seconds" % [DerbyGames.HILLS[int(k)][0], float(box().best[k])])
 			c.g.bark("My best: %s. LAST: Cart 13." % ". ".join(l) if not l.is_empty() else "\"LAST: 13.\" \"LAST: 13.\" \"LAST: 13.\" They've stopped rubbing it OUT.")

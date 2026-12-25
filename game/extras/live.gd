@@ -13,7 +13,7 @@ const HATS := [["onairfedora", "The On Air Fedora", "It's got a red light on the
 const MEDALS := {"endings": ["Four Sides To Every Story", "I've lived it four ways. In every one of them, I'm the one who's sweating.", "See every way chapter nine can end."]}
 const CASES := [
 	{"id": "ch9", "from": 7, "needs": ["ch8"], "gift": "onairfedora", "sticker": "television", "title": "Chapter Nine: Live At Nine", "lead": "They've got Zib in a trailer. At nine o'clock, he's going to be on every television in the country. And so am I.",
-		"post": ["LIVE SHOW GOES OUT LIVE", "Nine o'clock program was on at nine o'clock", "Millions saw a local man talk about a brim for nine minutes. Nobody turned over. What happened next is a matter of opinion, and this paper hasn't got one. The celery has been given to the goose."],
+		"post": ["LIVE SHOW GOES OUT LIVE", "Nine o'clock program was on at nine o'clock", "Millions saw a local man talk about a brim for nine minutes. Nobody changed the channel. What happened next is a matter of opinion, and this paper hasn't got one. The celery has been given to the goose."],
 		"stops": [
 			{"at": "@Sheriff Buckley", "place": "pudding", "hint": "The Sheriff saw where the truck went. He gave it a ticket.", "talk": [["Sheriff Buckley", "They've got him over at the lot, Norbert. In a trailer. I looked in the window."], ["Norb", "Is he in CHAINS?"], ["Sheriff Buckley", "He's in a robe. There's a fella peeling him a grape."], ["Norb", "They're SOFTENING him. Dale, get the whole town. Get EVERYBODY."], ["Sheriff Buckley", "They've already gone, son. There's free seats."]], "story": "lv_lot"}],
 		"at": "@Mom", "place": "pudding", "hint": "It's over. Go and tell Mom. She was there, but go and tell her.", "talk": [["Mom", "Well, that was a lovely evening. What was he after, that poor man? In the end?"]],
@@ -222,7 +222,7 @@ func _live() -> void:
 	G.choices["lv_fill"] = k
 	await say("Everyone at home", "...")
 	if k > 0.6:
-		await say(PAM, "Nine minutes. On a BRIM. Nobody's turned over. Nobody's even BLINKED.")
+		await say(PAM, "Nine minutes. On a BRIM. Nobody's changed the channel. Nobody's even BLINKED.")
 		await say(MIKE, "I've got goose bumps. I've got them on TAPE.")
 	else:
 		await say(PAM, "You said \"submarines\", and then you just looked at the camera for a minute.")

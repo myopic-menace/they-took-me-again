@@ -190,7 +190,7 @@ static func use(s: Story, id: String) -> bool:
 	if id.begins_with("@"):
 		var k := whose(id.substr(1))
 		if k == "" or G.hero != "Norb": return false
-		if not await meet(s, k): await chatter(s, k)
+		if not await meet(s, k) and not await Neighbors.hello(s, id.substr(1)): await chatter(s, k)
 		return true
 	if not id.begins_with("sv_"): return false
 	for k: String in all():
@@ -214,8 +214,7 @@ static func meet(s: Story, id: String) -> bool:
 
 
 static func chatter(s: Story, id: String) -> void:
-	var l: Array = all()[id].TALK
-	await s.g.talk(as_said(id, l[(add("t_" + id) - 1) % l.size()]))
+	await s.g.talk(as_said(id, Regulars.says("*" if info(id).who is Array else keeper(id), all()[id].TALK, add("t_" + id))))
 
 
 static func short(s: Story, id: String, cost: int) -> bool:
@@ -288,7 +287,7 @@ static func robot(g: Game) -> void:
 				continue
 			for k in 4: await s.use(t)
 		if never(id): continue
-		for n in all()[id].TALK.size() + 1: await s.use("@" + keeper(id))
+		for n in Regulars.turns("*" if info(id).who is Array else keeper(id), all()[id].TALK) + 1: await s.use("@" + keeper(id))
 		if all()[id].has_method("test"): await all()[id].test(s, bad)
 		# shut, with him in and with him out
 		g.set_hour(fmod(float(i.hours[1]) + 0.5, 24.0), true)

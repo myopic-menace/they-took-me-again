@@ -5,14 +5,14 @@ extends RefCounted
 ##
 ## Sides.sub("sd_ducks"): quack (who's doing it), asked (who he's tried), show (how well it went, 0 to 1), k (which line's next).
 
-const SIDE := {"id": "sd_ducks", "n": 2.5, "title": "Six Ducks (Please Count)", "sticker": "eye",
+const SIDE := {"id": "sd_ducks", "n": 1.5, "title": "Six Ducks (Please Count)", "sticker": "eye",
 	"lead": "There's a letter taped over the duck sign. The COUNTY's coming to count them. And the Park Keeper's gone the color of MILK.",
 	"truth": "I've spent my life looking for the man behind the cover-up. He was up to his neck in a pond. He had a RING on."}
 const KEEPER := "Park Keeper"
 const HIM := "Inspector Crisp"
 const NAMES := {HIM: "d8b878"}
-const LOOKS := {HIM: {"skin": "e0b090", "hair": "6a5a48", "hair_style": "ring", "beard": "tache", "top": "e8e4d8", "coat": "4a5a50", "legs": "3a4440", "hat": "cap", "badge": true, "glasses": "3a3a44", "tall": 1.1}}
-const FACTS := ["A decoy's a wooden duck that tells the other ducks it's SAFE here. That's not a toy. That's a PRESS OFFICE.", "A duck can sleep with one eye open. The ones on the outside of the group do it. That's ME. I'm on the OUTSIDE of the group."]
+const LOOKS := {HIM: {"skin": "e0b090", "hair": "6a5a48", "hair_style": "ring", "beard": "tache", "top": "e8e4d8", "coat": "4a5a50", "legs": "3a4440", "hat": "cap", "hat_c": "3e4e46", "badge": true, "glasses": "3a3a44", "tall": 1.1}}
+const FACTS := ["A decoy's a wooden duck that tells the other ducks it's SAFE here. It's got one job, and it's PUBLIC RELATIONS.", "A duck can sleep with one eye open. The ones on the outside of the group do it. That's ME. I'm on the OUTSIDE of the group."]
 const OUT := ", by the pond"
 const SPOT := {"sign": Vector2(32.8, 28.8), "reeds": Vector2(30.3, 29.9), "in": Vector2(28.7, 27.1), "him": Vector2(32.0, 25.4), "keeper": Vector2(33.0, 27.0), "bush": Vector2(31.6, 30.8), "cap": Vector2(26.6, 26.4)}
 
