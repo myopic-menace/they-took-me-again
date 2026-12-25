@@ -5,7 +5,7 @@ extends RefCounted
 const CASES := [
 	{"id": "stars", "from": 2, "sticker": "television", "tell": 3, "title": "Two Stars", "lead": "Somebody's been reviewing this town. EVERYTHING in it. The bench got five stars. The statue got five stars. I got TWO.",
 		"stops": [
-			{"at": "@Kiran", "place": "pudding", "hint": "Kiran looks after the town's web page. He'll know who's been doing it. He's at Circuit Barn.", "got": "They're all posted at noon, from the tablet on Kiran's counter. He's at LUNCH at noon. The door's propped open.",
+			{"at": "@Kiran", "place": "pudding", "hint": "Kiran looks after the town's web page. He'll know who's been doing it. He's at Circuit Barn.", "got": "They're all posted at noon, from the tablet on Kiran's counter. He's at LUNCH at noon. The door's open.",
 				"talk": [["Norb", "I've been REVIEWED, Kiran. \"MAN IN HAT. Two stars.\" Who does that?"], ["Kiran", "Oh, yeah, that guy. He's done, like, four hundred. He did the MOON."], ["Norb", "What did the moon get?"], ["Kiran", "Three. \"Far.\""], ["Norb", "...That's FAIR."],
 					["Kiran", "It's weird, though. They all come from the tablet on my counter. Always at noon."], ["Norb", "Who's in here at noon?"], ["Kiran", "Nobody. That's my lunch. I just prop the door open, for the breeze."]]},
 			{"at": "statue", "place": "pudding", "hint": "\"STATUE. Five stars. Never moves. Good shoulders.\" It's in the square. I want to see these SHOULDERS.", "got": "Ezekiel's shoulders are worn SHINY. You'd have to be ten feet up to know that.",

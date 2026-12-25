@@ -396,7 +396,7 @@ class Sea extends Control:
 				draw_line(Vector2(x - 9, y + 30), Vector2(x + 8, y + 21), Color("a83a34"), 1.5)
 			if n == 3 and i == 4:
 				draw_rect(Rect2(x - 27, y + 18, 56, 19), Color("f6eed8"))
-				draw_string(Kit.bold, Vector2(x - 24, y + 31), "300 MAPLE ST.", HORIZONTAL_ALIGNMENT_LEFT, 52, 8, Color("2a2420"))
+				draw_string(Kit.bold, Vector2(x - 24, y + 31), "300 MAPLE ST.", HORIZONTAL_ALIGNMENT_LEFT, -1, 7, Color("2a2420"))
 				for e: float in [-27.0, 27.0]: draw_circle(Vector2(x + e, y + 28), 3, Color("e8dcc8"))
 
 
