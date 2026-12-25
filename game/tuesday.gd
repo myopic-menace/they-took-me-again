@@ -423,7 +423,7 @@ func _bill() -> void:
 	await say("Sheriff Buckley", "My car's in the pond, Norbert.")
 	await say("Norb", "How do you REMEMBER that?")
 	await say("Sheriff Buckley", "I was in it.")
-	await say("Sheriff Buckley", "I was having a lie down in the back.")
+	await say("Sheriff Buckley", "I was lying down in the back.")
 	await say("Norb", "...")
 	await say("Norb", "Hold on. You remember. You ALL remember. Then it wasn't a loop.")
 	await say("Norb", "Then you all did the SAME THING. Five days in a row. On PURPOSE. With a LADDER.")

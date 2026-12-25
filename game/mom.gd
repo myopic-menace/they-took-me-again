@@ -14,14 +14,14 @@ const LOOKS := {
 	"b_phone": "I ought to call my sister. She'll want to know about my knees.",
 	"b_rights": "All rights. Not one left. It's like a very sad army.",
 	"b_lost": "Lost property. Eleven left mittens and somebody's uncle.",
-	"b_door13": "\"STAFF ONLY.\" There's a draft. And it hums. Somebody wants to put a towel along that.",
+	"b_door13": "\"STAFF ONLY.\" There's a draft. And it hums. Somebody ought to put a towel along that.",
 	"b_snacks": "Tenders. A dollar ten. They're not as good as mine, but they're TRYING.",
 	"b_wagon": "My car. It's paid off in 1997.",
 	"slab": "It's got a crease in the paper. I'll just turn it over.",
 	"probe": "It's a thermometer, isn't it? Bless them. They've gone and frightened everybody.",
 	"duck": "Well, he's happy in his work.",
 	"cone": "\"EARTH ROYALTY.\" I won't say anything.",
-	"scream": "\"Please do not scream at staff.\" I should think NOT.",
+	"scream": "\"Please do not scream at staff.\" I should HOPE not.",
 	"waitbench": "It's warm. Somebody's been sitting here worrying.",
 	"magazines": "All two years old. I've read that one. He does it.",
 	"alienplant": "You want a bigger pot, don't you? Yes, you do.",
@@ -32,13 +32,13 @@ const LOOKS := {
 	"goovend": "\"Exact feelings only.\" I've got a purse full.",
 	"yogurt": "Somebody's name's on it. That's just MANNERS.",
 	"hab_couch": "It's a couch, facing the wall. I've been to houses like that.",
-	"hab_stove": "There's a shoe in it. It wants another ten minutes.",
+	"hab_stove": "There's a shoe in it. It needs another ten minutes.",
 	"hab_fridge": "A smaller fridge. They're doing their best.",
 	"helm": "\"GO\" and \"APOLOGIZE\". I could use one of those in the kitchen.",
 	"globe": "There's nothing on it but Ohio. That's about right.",
 	"porthole": "That's everybody I've ever met. Down there. And I left the iron on.",
 	"lostfound": "They could do with a system.",
-	"files": "It wants alphabetizing. It wants an ALPHABET.",
+	"files": "It needs alphabetizing. It needs an ALPHABET.",
 	"incident": "\"Days since last incident: 0.\" Is that me? I'm so sorry.",
 	"gusreview": "\"Five stars. - Gus.\" So THAT'S where he goes.",
 	"fountain": "It threw a coin at me. I threw it back. We did that for a while.",
@@ -53,7 +53,7 @@ const LOOKS := {
 	"customs": "I've nothing to declare, hon. I've got mints.",
 	"mothercar": "Parked across two spaces. I'm not judging. I drove a Burdick.",
 	"mildstreet": "Mild Street. It looks it.",
-	"auditsign": "\"Is your planet worth keeping?\" That's a bit personal.",
+	"auditsign": "\"Is your planet worth keeping?\" That's a little personal.",
 	"crossing": "\"HUMAN CROSSING.\" I look both ways. It's just good sense.",
 	"zibdown": "It's dark down there. Somebody ought to put a boy in it.",
 	"contube": "No, thank you. I get dizzy on an escalator.",
@@ -385,7 +385,7 @@ func steps() -> Array:
 			await say("Glorna", "Glorna. I'd shake your hand, but I don't know which one you use.")
 			await say("Barb", "What did you want a human FOR, hon? If you don't mind me asking.")
 			await say("Glorna", "...It's silly.")
-			await say("Glorna", "It's my boy. It's his hatch day. He's mad about humans. He's got the pajamas. He's never met one. Nobody has.")
+			await say("Glorna", "It's my boy. It's his hatch day. He's crazy about humans. He's got the pajamas. He's never met one. Nobody has.")
 			await say("Glorna", "I thought, if I got him a real one. For the party. He might come out from under the table.")
 			g.hush()
 			await g.wait(1.4)
@@ -456,8 +456,8 @@ func steps() -> Array:
 			g.hush()
 			await g.wait(1.0)
 			await say("Little Zib", "...What are you?")
-			var i := await g.ask(["\"I'm a mom.\"", "\"I'm a human, hon.\"", "\"I'm a bit lost, to be honest.\""])
-			await say("Barb", ["I'm a mom.", "I'm a human, hon.", "I'm a bit lost, to be honest with you."][i])
+			var i := await g.ask(["\"I'm a mom.\"", "\"I'm a human, hon.\"", "\"I'm a little lost, to be honest.\""])
+			await say("Barb", ["I'm a mom.", "I'm a human, hon.", "I'm a little lost, to be honest with you."][i])
 			await say("Little Zib", ["We've got one of those.", "No, you're not. Humans have WHEELS. ...That's a very good costume, though.", "You can be lost here. It's a base."][i])
 			await say("Little Zib", "It's too loud out there. And everybody looks at you.")
 			await say("Barb", "...")
@@ -502,7 +502,7 @@ func steps() -> Array:
 			await say("Barb", "...Behind lane THIRTEEN?")
 			await say("Glorna", "You KNOW it?")
 			await say("Barb", "I'm in the middle of a game there.")
-			await say("Glorna", "Oh, love. It's SUNDAY.")
+			await say("Glorna", "Oh, dear. It's SUNDAY.")
 			await say("Barb", "It's WHAT?")
 			await say("Barb", "I've got a perfect game going! I've got one ball left! And I promised that boy a flashlight!")
 			await say("Glorna", "Then throw it from here.")
@@ -804,7 +804,7 @@ class Eleven extends Mini:
 		return Vector2(area.position.x + 590, area.position.y + 300)
 
 	func _draw() -> void:
-		frame("BARB PLUNKETT, LANE FIVE", ("%s bowls. It'll be a strike. It's always a strike." % Controls.key("use")) if jobs.is_empty() else "%s: see to whoever wants something." % Controls.key("move"))
+		frame("BARB PLUNKETT, LANE FIVE", ("%s bowls. It'll be a strike. It's always a strike." % Controls.key("use")) if jobs.is_empty() else "%s: see to whoever needs something." % Controls.key("move"))
 		# the lane
 		var x := area.position.x + 180
 		var top := area.position.y + 70
