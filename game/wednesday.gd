@@ -59,12 +59,15 @@ func steps() -> Array:
 
 	{"id": "plate", "place": "pudding", "goal": "Ask Mrs. Hendershot what she saw", "sub": "Next door. She'll have the time, the plate, and an opinion.", "at": "pudding:@Mrs. Hendershot", "need": ["plate"],
 		"on": {"@Mrs. Hendershot": func() -> void:
-			await g.talk([["Mrs. Hendershot", "9:02 AM. Beige car. Two men, beige. They parked PROPERLY. I didn't like it."], ["Norb", "Did you get the plate?"], ["Mrs. Hendershot", "\"N, zero, T, dash, one.\" I've got a photo, a sketch, and a rubbing."], ["Norb", "Ida, you're wasted on begonias."],
-				["Mrs. Hendershot", "They went out to Route 9. By the mattress stores."], ["Norb", "...The mattress stores."], ["Mrs. Hendershot", "Two of them. Side by side. I've watched for thirty years and I've never seen anybody carry out a mattress."], ["Norb", "I KNEW it. I've ALWAYS known it. I've got a PAMPHLET."]])
+			await g.talk([["Mrs. Hendershot", "9:02 AM. Beige car. Two men, beige. They parked PROPERLY. I didn't like it."], ["Norb", "Did you get the plate?"], ["Mrs. Hendershot", "I got a photo, a sketch, and a rubbing."], ["Norb", "Show me EVERYTHING."]])
+			await g.play(FirstGames.play("numberplate"))
+			await g.talk([["Norb", "\"N0T-1.\" ...NOT ONE. Not one WHAT?"], ["Mrs. Hendershot", "I've got it written down here too, dear. In ink. With the time."], ["Norb", "You had it WRITTEN DOWN?"], ["Mrs. Hendershot", "You were enjoying yourself."], ["Norb", "...Ida, you're wasted on begonias."],
+				["Mrs. Hendershot", "They went out to Route 9. By the mattress stores."], ["Norb", "...The mattress stores."], ["Mrs. Hendershot", "Two of them. Side by side. I've watched for thirty years and I've never seen anybody carry out a mattress."], ["Norb", "I KNEW it. I've ALWAYS known it. I've got a PAMPHLET."], ["Mrs. Hendershot", "Will you take a cookie for the bus?"], ["Norb", "There's no TIME."], ["Mrs. Hendershot", "No. Well. They keep, dear."]])
 			s.done("plate")}},
 
 	{"id": "bus", "place": "pudding", "goal": "Take the bus to Route 9", "sub": "The Number 9 stops on Gravy Boulevard, south of the lanes.", "at": "pudding:busstop", "need": ["rode"], "verbs": {"busstop": "Take the Number 9"},
 		"on": {"busstop": func() -> void:
+			await _first_bus()
 			await g.talk([["Norb", "Public transport. Strangers. Seats with a PATTERN. This had better be worth it."]])
 			await s._travel("east", "bus")
 			await g.talk([["Norb", "Route 9. I haven't been out here since the school trip. I wasn't invited then, either."], ["Norb", "And there they are. Two mattress stores. One beige car. Zero customers."]])
@@ -294,6 +297,25 @@ func steps() -> Array:
 			g.loose()
 			s.done("bused")}},
 	]
+
+
+## Somebody at the stop talks to him, and he's been trained for it.
+func _first_bus() -> void:
+	const HIM := "Grandpa With A Thermos"
+	if G.looked.get("chatted", false) or g.place == null or g.place.key != "pudding": return
+	g.lock()
+	var at: Vector3 = g.place.nearest_free(g.norb.position + Vector3(4.4, 0, 1.2))
+	var k: Person = g.place.person(HIM, at.x, at.z, 270, "stand", "Grandpa, at the stop")
+	if not g.robot: await g.walk(k, g.place.nearest_free(g.norb.position + Vector3(1.4, 0, 0.2)), 1.7)
+	g.face(k, g.norb)
+	g.face(g.norb, k)
+	g.loose()
+	await g.talk([[HIM, "Is this where the Nine stops?"], ["Norb", "(He's talking. There's nobody else here. He means ME.)"], ["Norb", "(It's Experiment Two. You've had TRAINING for this, Norbert.)"]])
+	var i := await g.ask(["\"How about that weather?\"", "\"Do you have any hobbies?\"", "(Look at your sandals.)"])
+	await g.talk([[[HIM, "I can't complain. My knees would, but I don't ask them."], ["Norb", "I've got knees."], [HIM, "Well, there you go."]], [[HIM, "Birds. I'm no good at it. They see me coming."], ["Norb", "They see EVERYBODY coming. That's what they're FOR."], [HIM, "Is that so."]],
+		[[HIM, "Those are good sandals."], ["Norb", "...Thank you. I've had them since they were NEW."], [HIM, "That's the time to get them."]]][i])
+	await g.talk([["Norb", "(That was a whole CONVERSATION. Nobody was hurt.)"], ["Norb", "Here it comes. After you, sir."], [HIM, "Oh, I'm not going anywhere, son. I just like to ask."]])
+	G.looked["chatted"] = true
 
 
 ## The King locks up, and he's waiting for the same bus.

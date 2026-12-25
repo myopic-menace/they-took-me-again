@@ -22,7 +22,7 @@ const FACTS := [
 ]
 
 const CASES := [
-	{"id": "dayoff", "from": 7, "needs": ["ch9"], "sticker": "stamp", "gift": "ao_form", "tell": 4, "title": "No Further Action", "lead": "There's a notice on my trash can. It's got a number, and a STAMP. Somebody's inspecting this town. AGAIN.",
+	{"id": "dayoff", "from": 7, "needs": ["ch9"], "sticker": "print", "gift": "ao_form", "tell": 0, "title": "No Further Action", "lead": "There's a notice on my trash can. It's got a number, and a STAMP. Somebody's inspecting this town. AGAIN.",
 		"post": ["TOWN FOUND ADEQUATE", "\"We'll take it,\" says Sheriff", "Pudding Falls gave a full civic welcome on Thursday to a man who'd come to read a meter. He has asked if he can come back next month. He has asked if there'll be a band."],
 		"stops": [
 			{"at": "normbin", "place": "pudding", "hint": "The trash can, out front. There's something STAPLED to it.", "got": "\"No. 1. Trash can.\" He'd only just gotten here. He hadn't warmed up.", "talk": [["Norb", "\"NO. 1. TRASH CAN. HOLDS TRASH. ADEQUATE.\""], ["Norb", "It's got a number. It's got a stamp. It's in very NEAT handwriting."], ["Norb", "I know what this is. Somebody's INSPECTING us. The last time we got inspected, they took the town UP."], ["Norb", "...And it says number ONE. So there's a number TWO."]], "story": "ao_notes"}],

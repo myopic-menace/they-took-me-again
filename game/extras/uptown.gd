@@ -96,7 +96,7 @@ const TALK := {
 		[["Norb", "What happens at the END?"], ["Monty", "They find it was only lonely, sir. It wanted to watch the film."], ["Norb", "..."], ["Norb", "Does it get to SEE the film?"]],
 		[["Monty", "I must ask you not to sit in Row F."], ["Norb", "There ISN'T a Row F."], ["Monty", "Thank you, sir. You'd be amazed how many try."]]],
 	"Noreen": [
-		[["Noreen", "Is that robe a WASH robe, or a robe you've WASHED?"], ["Norb", "It's a robe with a HISTORY."], ["Noreen", "I can see that, love. That's a 1988 collar. They don't make them that KIND any more."]],
+		[["Noreen", "Is that robe a WASH robe, or a robe you've WASHED?"], ["Norb", "It's a robe with a HISTORY."], ["Noreen", "I can see that, hon. That's a 1988 collar. They don't make them that KIND any more."]],
 		[["Noreen", "I've been in here nineteen years, and I've never found two that match."], ["Norb", "Two WHAT?"], ["Noreen", "Socks. People. Take your pick."]],
 		[["Norb", "What does the \"Doctor\" stand for? In \"Spin Doctor\"?"], ["Noreen", "I got the stains out of a dentist, once. He said, \"You should have been a doctor.\" So I got a SIGN."]],
 		[["Noreen", "You can tell everything about a man from his pockets. Ticket stubs. Half a mint. You know what's in yours?"], ["Norb", "You've been in my POCKETS?"], ["Noreen", "Your mother brings them in. It's lists. It's all lists. And one drawing of your cat."]]],
@@ -120,7 +120,7 @@ const KNOCKS := [
 	[["Norb", "*KNOCK KNOCK*"], ["Somebody At The Door", "Do you snore?"], ["Norb", "No."], ["Somebody At The Door", "They ALL say that."], ["Norb", "I've got it in WRITING."], ["Somebody At The Door", "From who?"], ["Norb", "...From across the STREET."], ["Somebody At The Door", "Goodbye."]],
 	[["Norb", "Can I see a ROOM? I'm from the... Room Inspectorate."], ["Somebody At The Door", "Are you living?"], ["Norb", "Am I living WHERE?"], ["Somebody At The Door", "That's a yes. It's extra."]],
 	[["Norb", "What time's BREAKFAST?"], ["Somebody At The Door", "Midnight. There's soup. There's chili. There's a shake, but it's more of a shiver."], ["Norb", "...I've never wanted to be let in anywhere so MUCH."]],
-	[["Somebody At The Door", "You again."], ["Norb", "You KNOW me?"], ["Somebody At The Door", "We've got you down. You've a booking."], ["Norb", "When FOR?"], ["Somebody At The Door", "Oh, not for ages. AGES. You have a nice walk."]],
+	[["Somebody At The Door", "You again."], ["Norb", "You KNOW me?"], ["Somebody At The Door", "We've got you down. You've got a table."], ["Norb", "When FOR?"], ["Somebody At The Door", "Oh, not for ages. AGES. You have a nice walk."]],
 ]
 const PLUGS := [["Norb", "I've brought you EARPLUGS. For the snoring. Forty pairs."], ["Somebody At The Door", "...Oh. Oh, that's so thoughtful."], ["Somebody At The Door", "Hold on."], ["Norb", "What's HAPPENING?"], ["Somebody At The Door", "They've gone straight through. They're on the floor. All eighty."], ["Norb", "Through your EARS?"], ["Somebody At The Door", "Through everything, dear. But nobody's ever TRIED. We'll put you down for a room with a window."]]
 
@@ -180,7 +180,7 @@ const CASES := [
 		"q": ["You've rented it to SOMEBODY", "You're testing things on the BEANS", "It's where you all sit down"], "right": 2,
 		"wrong": ["Who'd want it, son? It's got no window.", "The beans are all right. It's Tyler I worry about.", ""],
 		"after": [[GREET, "Rhonda did it. Three winters back. She told Cleveland that aisle nine had flooded, and it was cheaper not to have one."], [GREET, "Tyler brought the couch in at two in the morning. In pieces. Under some beans."], ["Norb", "A whole aisle. So nine people could sit down for twenty minutes."], [GREET, "Three years. And nobody's ever told Cleveland."], ["Norb", "..."], ["Norb", "What if somebody HAD? What if they'd sent, say. Four pages?"], [null, "ring"], [GREET, "Welcome to Oodlemart! ...Yes, sir. ...He's right here, sir."], [GREET, "It's Cleveland, son. They want to know who N. Plunkett is."]],
-		"encore": {"mini": "turns:nine", "then": [["Norb", "I told a man on the phone there was nothing going on."], ["Norb", "I've never said that before in my LIFE. It tasted like a penny."], [GREET, "What did he say?"], ["Norb", "He said thank you. He said nobody ever picks up. Then he counted to ten, and he left out the NINE."], [GREET, "..."], [GREET, "There's an armchair going spare, son. If you ever get tired of standing about."]]},
+		"encore": {"mini": "turns:nine", "then": [["Norb", "I told a man on the phone there was nothing going on."], ["Norb", "I've never said that before in my LIFE. It tasted like a penny."], [GREET, "What did he say?"], ["Norb", "He said thank you. He said nobody ever picks up. Then he counted to ten, and he left out the NINE."], [GREET, "..."], [GREET, "There's an armchair free, son. If you ever get tired of standing around."]]},
 		"truth": "Nobody stole an aisle. Somebody noticed that Odell's knees hurt. I've got four pages of proof, and I've had to tell Cleveland I imagined it.", "end": "The door's not locked to me now. There's tape on the back of the good chair. \"N.P. (CUSTOMER).\""},
 ]
 
@@ -375,7 +375,7 @@ static func _shop(s: Story, n: int) -> void:
 	for q: Array in GOODS:
 		if q[3] == n and not (q[0] in got() or num(q[0]) > 0 or q[4] != "" and sub("given").has(q[4])): l.append(q)
 	if l.is_empty():
-		g.bark(["I've had what I wanted out of this one. I'm just enjoying the FLOOR.", "Forty kinds of the same thing. They're all made by one MAN.", "I came in for something. I've got no idea. That's how they DO it."][n % 3])
+		g.bark(["I've had what I wanted out of this one. I'm just enjoying the FLOOR.", "Forty kinds of the same thing. They're all made by one MAN.", "I came in for something. I've got no idea what. They've gotten it OUT of me."][n % 3])
 		return
 	if got().size() >= 3:
 		g.bark("I've got two hands and a robe pocket. They're FULL. I've got to give something to somebody first.")

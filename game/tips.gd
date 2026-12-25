@@ -157,7 +157,7 @@ static func answer(s: Story, which := "") -> void:
 		g.bark("It's the Tip Line. It's never rung. It's waiting for me to be READY.")
 		return
 	if on():
-		g.bark("One tip at a time. I've only got the one pencil.")
+		g.bark("One tip at a time. I've only got one pencil.")
 		G.follow = "tip"
 		return
 	if not s.cases_open():

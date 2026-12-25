@@ -385,7 +385,7 @@ func _pike() -> void:
 	await say("Judge Pike", "That could be anybody's bass!")
 	await say("Norb", "You signed in as A. CAT!")
 	await g.wait(0.5)
-	await say("Judge Pike", "...I panicked. I'd got the pen in my hand.")
+	await say("Judge Pike", "...I panicked. I had the pen in my hand.")
 	await say("Judge Pike", "Yes. I took him down. It's only a loan. A... a person asked me. They want to have him fitted.")
 	await say("Norb", "Fitted with WHAT?")
 	await say("Judge Pike", "He's going to sing.")

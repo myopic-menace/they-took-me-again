@@ -41,7 +41,7 @@ const BEHIND := [
 	["the mailman", [["Norb", "There's a FACE in here."], ["Wendell", "Hi. Is it still Thursday?"], ["Norb", "...Who ARE you?"], ["Wendell", "Wendell. I had something that needed signing. I took a left at the ficus."], ["Ivy", "Wendell! I thought you were a HAT RACK."], ["Wendell", "It's fine. It's very peaceful. One of them's been holding my bag."]]],
 	["the back door", [["Norb", "It's a DOOR. You've got a back door."], ["Ivy", "I've got a back YARD?"], ["Norb", "..."], ["Ivy", "Is there room in it?"], ["Norb", "Don't tell THEM. ...They heard. They all just turned around."]]]]
 const IVY := [
-	[["Ivy", "Mind the... yes. That one bites. Not you. It's more of a general policy."], ["Norb", "This is a JUNGLE."], ["Ivy", "It was a spider plant. Somebody gave me ONE. For the windowsill."], ["Norb", "Where's the windowsill?"], ["Ivy", "Now you're asking. There's a whole front room in here somewhere. If you find any of it, sing out."]],
+	[["Ivy", "Watch the... yes. That one bites. Not you. It's more of a general policy."], ["Norb", "This is a JUNGLE."], ["Ivy", "It was a spider plant. Somebody gave me ONE. For the windowsill."], ["Norb", "Where's the windowsill?"], ["Ivy", "Now you're asking. There's a whole front room in here somewhere. If you find any of it, sing out."]],
 	[["Ivy", "I talk to them. They say it helps."], ["Norb", "WHO says?"], ["Ivy", "They do."]],
 	[["Norb", "What do you feed them?"], ["Ivy", "Water, light, and the crossword. They won't touch the sports pages."]],
 	[["Ivy", "That big one's leaning toward you."], ["Norb", "Is that GOOD?"], ["Ivy", "It leaned toward the last fellow. He's got a lovely tan now."]]]
@@ -449,7 +449,7 @@ static func _band(s: Story) -> void:
 	var out := g.place.nearest_free(g.norb.position) # it's bigger than it was
 	if out.distance_to(g.norb.position) > 0.3: g.norb.position = out
 	if GROWN.has(n): await Workshop.say(s, GROWN[n])
-	else: g.bark(Fresh.of(["Snap. It's got MY fingerprints on it now.", "It's bigger. I can tell. It's got its own WEATHER.", "One more. I don't know what it's FOR. That's how you know it's important.", "It hummed. Did it hum? It HUMMED."]))
+	else: g.bark(Fresh.of(["Snap. It's got MY fingerprints on it now.", "It's bigger. I can tell. It's got its own WEATHER.", "One more. I don't know what it's FOR. It knows. It's not SAYING.", "It hummed. Did it hum? It HUMMED."]))
 	if n == 10:
 		HsHomes.done("ball")
 		G.cred += 1

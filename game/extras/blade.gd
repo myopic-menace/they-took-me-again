@@ -332,7 +332,7 @@ static func _rival(s: Story) -> void:
 		await g.play(m)
 		var was := best("gauntlet")
 		_keep("gauntlet", m.won)
-		if m.won == l.size(): g.bark("ALL of them. In a ROW. I'm going to need a sit down, and a statue.")
+		if m.won == l.size(): g.bark("ALL of them. In a ROW. I'm going to need a chair, and a statue.")
 		else: g.bark("%d of eight%s. They brought SNACKS. It's hard to focus." % [m.won, ", and that's my best" if m.won > was else ""])
 		G.save()
 		return

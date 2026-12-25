@@ -30,7 +30,7 @@ const OF := {
 	"radio": ["Somebody used to sit in there all night, and talk to people who couldn't sleep. That was the JOB. I'd have been so good at it.", "The mast's still up. If you've got a mast up and nothing to say, you're LISTENING."],
 	"trailers": ["Houses on WHEELS. That's not poor. That's PREPARED.", "Everybody here knows everybody. They've got a potluck, and no locks. It's either very nice, or it's a very good FRONT. ...It's very nice. I checked."],
 	"church": ["The bell goes at noon, and it's always two minutes late. She says God's not in a HURRY.", "I went in once, to look for bugs. There weren't any. There was a CASSEROLE. They let me have it."],
-	"garden": ["They all share the one hose. There's a sign-up sheet. I've seen wars start over LESS.", "Everybody's got a square of dirt, and they come and look at it every day. I've got a forum. It's the same THING."],
+	"garden": ["They all share ONE hose. There's a sign-up sheet. I've seen wars start over LESS.", "Everybody's got a square of dirt, and they come and look at it every day. I've got a forum. It's the same THING."],
 	"used_cars": ["\"ONE OWNER.\" They ALL had one owner. It's the second one that's the QUESTION.", "Those little flags don't mean anything. I looked them up. They're not any COUNTRY."],
 	"car_wash": ["They wash it, and then they WAX it. You only wax a thing if you don't want something to STICK.", "It goes in dirty and comes out clean, and nobody sees what happens in the middle. I've got a WORD for that."],
 	"storage": ["Forty doors, and they're all orange. It's a whole town, for THINGS. Nobody's ever asked the things.", "People pay every month so as not to throw out a chair. I understand that better than anybody."],

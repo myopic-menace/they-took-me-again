@@ -46,7 +46,7 @@ func _ida() -> void:
 	if G.did("cf_ida"):
 		g.bark("She's sharpening a pencil. A SECOND pencil.")
 		return
-	await talk([["Norb", "Mrs. Hendershot. You're the closest thing this town's got to a free press."], ["Mrs. Hendershot", "I write down who goes past my window, dear."], ["Norb", "That's what the TIMES does. Eight o'clock. My house."], ["Mrs. Hendershot", "Will there be chairs?"], ["Norb", "There'll be TEN chairs."], ["Mrs. Hendershot", "Then I'll come and look at them."]])
+	await talk([["Norb", "Mrs. Hendershot. You're the closest thing this town's got to a free press."], ["Mrs. Hendershot", "I write down who goes past my window, dear."], ["Norb", "That's what the TIMES does. Eight o'clock. My house."], ["Mrs. Hendershot", "Will there be chairs?"], ["Norb", "There'll be TEN chairs."], ["Mrs. Hendershot", "Then I'll come and look at them. There's nine cookies left, dear, if you've got a minute."], ["Norb", "The press can't BRIBE me. I'm bribing the PRESS."]])
 	Sound.play("clue")
 	s.done("cf_ida")
 

@@ -37,7 +37,7 @@ const LINES := {
 	"gt_drift": "Crumbs. A drift of them. It's PANKO. It's what's left when a legend moves on.",
 	"gt_drift3": "He's got a crust, and nowhere to be. That's my whole RETIREMENT.",
 	"gt_form": "It's nine pages. I initialed the part about my SOUL.",
-	"gt_hen": "She's typing. She's only got the one key. She's getting a lot out of it.",
+	"gt_hen": "She's typing. She's only got one key. She's getting a lot out of it.",
 	"gt_hen2": "She's on hold. She's been on hold since she was an EGG.",
 	"gt_orders": "Orders. From everywhere. I'm in there twice.",
 	"gt_pumps": "Eleven pumps. Eleven sauces. I'd want to wash my hands first. That's how SERIOUS this is.",

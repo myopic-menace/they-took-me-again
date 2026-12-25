@@ -454,7 +454,7 @@ static func _pet(s: Story, what: String) -> void:
 			Sound.play("locked")
 			g.bark("It's locked. So's the other one. It's the same lock. But they can't be the same MAN. There's got to be a difference. (%d of 3)" % _odd())
 			return
-		await say(s, [["Norb", "One of them's older. One of them can't keep a plant. They've only got the one bear. They're not the same. They're not the same at ALL."], ["Norb", "And the key's taped under the bear."], [null, "key"], ["Norb", "It's a birthday card. It's at the back, under the socks. It's been opened so much it's gone SOFT."], ["Norb", "\"To my favorite. Don't tell your brother. Love, Mom.\""], ["Norb", "...Oh. That's why. That's why they won't stand next to each other. One of them's got THIS."],
+		await say(s, [["Norb", "One of them's older. One of them can't keep a plant. They've only got one bear. They're not the same. They're not the same at ALL."], ["Norb", "And the key's taped under the bear."], [null, "key"], ["Norb", "It's a birthday card. It's at the back, under the socks. It's been opened so much it's gone SOFT."], ["Norb", "\"To my favorite. Don't tell your brother. Love, Mom.\""], ["Norb", "...Oh. That's why. That's why they won't stand next to each other. One of them's got THIS."],
 			["Norb", "I'll just check the other drawer."], [null, "key"], ["Norb", "..."], ["Norb", "\"To my favorite. Don't tell your brother. Love, Mom.\""], ["Norb", "They've BOTH got one. They've each been feeling bad about it for thirty YEARS."]])
 		var i := await Workshop.choose(s, ["Swap the cards.", "Put them back. She did it on purpose."])
 		put("swap", 1 if i == 0 else 2)
@@ -660,7 +660,7 @@ static func _sev(s: Story, id: String) -> void:
 	var g := s.g
 	match id:
 		"hm_7_chair":
-			await say(s, [["Norb", "Somebody's worn a dip in it. It's not ONE dip. It's six dips. On top of each other."], ["Norb", "It points out of the window. It points at a house. It's got a green dish in the yard, and a... "], ["Norb", "That's MY house."]] if at("chair") == 0 else [["Norb", "It fits. It didn't fit yesterday. ...That's seven dips."]])
+			await say(s, [["Norb", "Somebody's worn a dip in it. It's not ONE dip. It's six dips. On top of each other."], ["Norb", "It points out the window. It points at a house. It's got a green dish in the yard, and a... "], ["Norb", "That's MY house."]] if at("chair") == 0 else [["Norb", "It fits. It didn't fit yesterday. ...That's seven dips."]])
 			put("chair")
 		"hm_7_scope": g.bark("That's my dish. That's my lawn. That's my WINDOW. I can see my other hat." if at("log") == 0 else "There's nobody in. He's over HERE.")
 		"hm_7_rota": g.bark("\"MON, DALE. TUE, A PETERSON.\" It goes all the way around. \"SUN\" just says \"...\"" if at("log") == 0 else "\"SUN: NORBERT.\" I've filled it in. In PEN.")
