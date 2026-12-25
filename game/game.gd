@@ -689,8 +689,8 @@ func at_a_page() -> bool:
 ## And another. If he can walk about, he ought to be able to see where: somebody went through a door and never put the lights on.
 var _black := 0.0
 func _lights_on(dt: float) -> void:
-	_black = _black + dt if busy == 0 and ui.black.color.a > 0.9 and ui.fading > 0.9 and not story._busy_enter and not robot else 0.0
-	if _black < 0.7: return
+	_black = _black + dt if busy == 0 and ui.black.color.a > 0.9 and ui.fading > 0.9 and not ui.carding and not story._busy_enter and not robot else 0.0
+	if _black < (8.0 if story.parting else 0.7): return # one step's turning into the next, and it's dark for both
 	_black = 0.0
 	push_warning("nobody put the lights on: in %s, at %s, %s" % [G.step_id, place.key, story._doing])
 	ui.fade(0.0, 0.4)
@@ -831,6 +831,21 @@ func hush() -> void:
 	if playing and not ui.advanced.get_connections().is_empty(): ui.advanced.emit()
 
 
+## Whether he had Norb finish the last one by himself ("Skip this bit"). It counts as done, but nobody pays full price for it.
+var skipped := false
+
+
+## Stars for a paid job: whoever skipped it gets the least there is for having done it.
+func fair(stars: int) -> int: return mini(stars, 1) if skipped else stars
+
+
+## And the same for a shift that adds up its own pay.
+func fair_pay(out: Dictionary, many: int) -> void:
+	if not skipped: return
+	out.pay = mini(int(out.pay), 2)
+	for k: String in ["good", "clean"]: if out.has(k): out[k] = mini(int(out[k]), many - 1)
+
+
 func play(m: Mini) -> float:
 	lock()
 	hush()
@@ -848,7 +863,8 @@ func play(m: Mini) -> float:
 		m = script_.new(o_.duplicate(true))
 		s = await _go(m)
 		best = maxf(best, s)
-	Badges.played(m, best, m.robot and not robot)
+	skipped = m.robot and not robot
+	Badges.played(m, best, skipped)
 	m.queue_free()
 	Settings.helping = false
 	ui.way_out.visible = false
