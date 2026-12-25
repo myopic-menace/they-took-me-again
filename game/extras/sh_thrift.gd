@@ -35,7 +35,7 @@ const NOTES := [
 	["J", "I was by the toaster. J."],
 	["M", "Green scarf? M."],
 	["J", "Green scarf. Thursday, two o'clock, by the coat. I'll be the one who isn't trying it on. J."]]
-const SAID := ["There's a note. In a pocket. It's not to me. It's to WHOEVER. That's also me.", "Somebody ANSWERED. In the same pocket. It's a mail system. It's got no stamps. It's PERFECT.", "I folded it back up. Same creases. You'd never KNOW.", "It's a cake tin NOW. That's how it starts.",
+const SAID := ["There's a note. In a pocket. It's not to me. It's to WHOEVER. That's also me.", "Somebody ANSWERED. In the same pocket. It's a mail system. It's got no stamps. It's PERFECT.", "I folded it back up. Same creases. You'd never KNOW.", "It's a cake tin NOW. It doesn't talk about the war.",
 	"They're asking questions. That's good technique. I'd have asked about the coat.", "He keeps his hats in a cake tin. That's... that would WORK.", "They were in the same ROOM. They were both in the ROOM.", "He was by the toaster. HE WAS BY THE TOASTER.", "She KNOWS. She's put it together from a SCARF. She's better than me.",
 	"Thursday. I'm not going to come and look. That's THEIRS. ...I've written down that it's Thursday."]
 
@@ -58,7 +58,7 @@ static func job() -> ShJob: return Sort.new()
 static func uses(s: Story, id: String) -> bool:
 	var g := s.g
 	match id:
-		"sh_bags": await Shops.work(s, "th", Sort.new(), ["You've put a lamp in with the pants. Somebody's going to try it ON.", "That's a good clean pile, sugar. I'll fish the spoon out of the books.", "Not one thing out of place. You've got a gift. I'd have thought it was the hat."])
+		"sh_bags": await Shops.work(s, "th", Sort.new(), ["You've put a lamp in with the pants. Somebody's going to try it ON.", "That's a good clean pile, sugar. I'll fish the spoon out of the books.", "Not one thing out of place. You've got a gift. I'd have guessed it was the hat."])
 		"sh_recline": await Shops.buy(s, "recline")
 		"sh_mugs": g.bark(Fresh.of(["\"WORLD'S BEST DAD.\" There's six of them. There can't be SIX. Somebody's LYING.", "\"I HATE MONDAYS.\" It doesn't say why. It's scared to.", "This one says \"TODD\". Just \"TODD\". He gave it away. What happened, TODD?", "\"WORLD'S OKAYEST GOLFER.\" That's a man who's looked at the EVIDENCE."]))
 		"sh_coat": await _coat(s)

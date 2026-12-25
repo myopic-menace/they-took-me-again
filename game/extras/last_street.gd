@@ -52,11 +52,11 @@ const TALKS := {
 		[["Norb", "Any BITES?"], ["Man On The Pier", "One. In March."], ["Norb", "What WAS it?"], ["Man On The Pier", "A mole. I put him back."]],
 		[["Norb", "What are you using for BAIT?"], ["Man On The Pier", "Patience."], ["Norb", "...Where do you BUY that?"]],
 		[["Norb", "There was a sea here, you know. Eighty million years ago."], ["Man On The Pier", "Huh."], ["Man On The Pier", "I must have just missed it."]],
-		[["Man On The Pier", "It's a good spot, this."], ["Norb", "You haven't caught ANYTHING."], ["Man On The Pier", "No. But there's nobody in my way."]],
+		[["Man On The Pier", "This is a good spot."], ["Norb", "You haven't caught ANYTHING."], ["Man On The Pier", "No. But there's nobody in my way."]],
 		[["Man On The Pier", "Shh. He's thinking about it."], ["Norb", "WHO is?"], ["Man On The Pier", "The mole."]]],
 }
 const PASSING := {
-	"Man With A Deck Chair": ["Tide's coming in.", "Mind the towel."],
+	"Man With A Deck Chair": ["Tide's coming in.", "Watch the towel."],
 	"Woman In Flippers": ["Flap. Flap. Flap.", "Don't let me near a sandwich."],
 	"Man On The Pier": ["Shh.", "He's circling."],
 	"Bernard": ["Mind the tide.", "Clear today."],
@@ -161,7 +161,7 @@ static func street(p: Place) -> void: # with the map, before it's finished
 	p.put("es_pier", x, z + 10.6, 0, {}, {"free": true})
 	p.put("es_tide", x + 2.5, z + 7.1, 0, {}, u("es_tide", "The tide table", ["\"HIGH TIDE: PENDING. LOW TIDE: SEE HIGH TIDE.\" Somebody's initialed it every day since 1962.", "It's very REGULAR. I've never seen a tide this well behaved."]))
 	p.put("lawnchair", x + 0.75, z + 14.4, 180, {}, {"free": true})
-	p.put("es_float", x, z + 17.6, 0, {}, u("es_float", "The end of the pier", ["There's a line. There's a float. It's sitting in the CLOVER. It's perfectly still. That's how you know it's DEEP.", "\"DANGER. DEEP LAWN.\""], {"reach": 1.6, "free": true}))
+	p.put("es_float", x, z + 17.6, 0, {}, u("es_float", "The end of the pier", ["There's a line. There's a float. It's sitting in the CLOVER. It's perfectly still. Whatever's down there, it's PATIENT.", "\"DANGER. DEEP LAWN.\""], {"reach": 1.6, "free": true}))
 
 
 static func _bath(p: Place) -> void:

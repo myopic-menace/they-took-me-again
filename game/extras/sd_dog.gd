@@ -189,7 +189,7 @@ static func _look(s: Story) -> void:
 		if g.robot and n > 0: j = 2
 		g.hush()
 		if j == 2: break
-		await g.talk([["Norb", ["Then who's he REPORTING to? He's only got the one quarter.", "Then why does he keep looking at the empty SEAT?"][j]]])
+		await g.talk([["Norb", ["Then who's he REPORTING to? He's only got one quarter.", "Then why does he keep looking at the empty SEAT?"][j]]])
 	await g.talk([["Norb", "There's a man, in the window. He's got a hat on. INDOORS. He's got a watch in his hand."], ["Norb", "He waved."], ["Norb", "...The dog stood up STRAIGHTER."]])
 	sub()["knows"] = true
 	g.loose()

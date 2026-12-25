@@ -95,7 +95,7 @@ const MURMUR := [
 	["\"He looked at me.\" \"He's concrete, Hubert.\" \"He LOOKED at me.\"", "I believe Hubert."],
 	["\"If anybody asks, it's a birdbath.\"", "What IS it?"],
 	["\"We're not taking sides. We've got a duck.\"", "That's what they ALL say, till the duck gets involved."],
-	["\"They've got a big one now.\" \"How big?\" \"You can see it from the BATH.\"", "That's how you know it's serious. You can see it from the BATH."],
+	["\"They've got a big one now.\" \"How big?\" \"You can see it from the BATH.\"", "You don't look out of a BATH unless you've been told to."],
 ]
 const LATE := [["\"Turn the light off. They'll see we're in.\"", "WHO will?"], ["\"I heard a thermos.\" \"Go to sleep.\"", "Who hears a THERMOS? ...I'd hear a thermos."], ["\"Zzz. ...Flank them. ...Zzz.\"", ""]]
 ## And when he knocks.

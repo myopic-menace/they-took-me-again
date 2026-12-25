@@ -128,7 +128,7 @@ class Row extends Mini:
 		if went < 1.0:
 			bar(Vector2(40, 78), 260, went, UI.AMBER)
 			draw_rect(Rect2(c.x - 220, size.y - 68, 440, 46), Color(0, 0, 0, 0.6))
-			middle(Vector2(c.x, size.y - 36), "%s: row. Mind the logs." % Controls.key("move"), 26, UI.TEXT)
+			middle(Vector2(c.x, size.y - 36), "%s: row. Watch the logs." % Controls.key("move"), 26, UI.TEXT)
 		else:
 			middle(Vector2(c.x, size.y - 36), "%s takes the picture. Wait for the neck." % Controls.key("use"), 26, UI.AMBER)
 		if said_t > 0.0:

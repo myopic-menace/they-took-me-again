@@ -12,7 +12,7 @@ const PERFECT := ["TEXTBOOK. I WROTE THE BOOK.", "WITNESSES! I NEED WITNESSES!",
 const WELL := ["A PROFESSIONAL.", "THAT'LL DO. THAT'LL MORE THAN DO.", "I MEANT TO DO THAT.", "NOBODY'S MORE SURPRISED THAN ME.", "STEADY HANDS. MOSTLY.", "TIP OF THE HAT TO ME.", "I'VE STILL GOT IT. WHATEVER IT IS."]
 ## And when it didn't, and he can have another go
 const WORSE := [["NOT MY FINEST WORK", "I had a hair in my eye. It was my OWN hair."], ["THAT WAS THE PRACTICE ONE", "Everybody gets a practice one. It's in the Constitution."], ["THE WIND GOT IT", "Indoors. I KNOW. That's what makes it suspicious."],
-	["NOBODY SAW THAT", "I've looked round. Nobody saw. We could just... go again."], ["I WAS BEING MODEST", "I didn't want to show off. I'm ready to show off now."], ["IT'S RIGGED", "I can't prove it's rigged. I'd need to have another go."]]
+	["NOBODY SAW THAT", "I've looked round. Nobody saw. We could just... go again."], ["I WAS BEING MODEST", "I didn't want to show off. I'm ready to show off now."], ["IT'S RIGGED", "I can't prove it's rigged. I'd need another try."]]
 
 var bits: Array = [] # [where, how fast, color, how long it's got, what it is, how it's turned, how fast it turns]
 var ups: Array = [] # [where, words, color, size, how long it's been up]

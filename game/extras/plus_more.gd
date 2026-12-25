@@ -255,7 +255,7 @@ static func robot(g: Game) -> void:
 		for c: Dictionary in plain:
 			var told := await wrong(s, Cases.find(c.id))
 			if told != {"hats": "", "goose": "told", "map": "", "sure": "back"}[k]: push_error("ROBOT FAILED a wrong guess, %s: %s" % [k, told])
-			if k == "sure" and int(G.cases[c.id]) != c.stops.size() - 1: push_error("ROBOT FAILED it didn't go back")
+			if k == "sure" and int(G.cases[c.id]) != Cases.find(c.id).stops.size() - 1: push_error("ROBOT FAILED it didn't go back: %s, at %s of %d" % [c.id, G.cases[c.id], Cases.find(c.id).stops.size()])
 		G.cases.clear()
 		if lost(g) != (k == "map"): push_error("ROBOT FAILED lost: " + k)
 		if k == "goose":

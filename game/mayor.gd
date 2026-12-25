@@ -226,7 +226,7 @@ func steps() -> Array:
 		"on": {"newsbox": func() -> void:
 			if not G.did("m_paper"):
 				await g.talk([["Norb", "\"CANDIDATE PLUNKETT SEEN WITH NUGGET.\""], ["Norb", "There's a PHOTO. It's got my good side. It's got the NUGGET'S good side."], ["Norb", "It was ONE TIME. It was for a CASE. I was UNDERCOVER."],
-					["Norb", "\"Local diner owner declined to comment. She just looked out of the window.\""], ["Norb", "...Wanda."]])
+					["Norb", "\"Local diner owner declined to comment. She just looked out the window.\""], ["Norb", "...Wanda."]])
 				s.done("m_paper")
 			else: g.bark("I can't look at it. It's so well LIT."),
 		"@Wanda": func() -> void:

@@ -28,7 +28,7 @@ const GAMES := {
 	"catch": ["The Fryer", "Catch the tenders. Don't catch the vegetables.", 0, 9.0, 27.0],
 	"invaders": ["Gnome Invaders", "Three lives, forty five seconds, and they only want your lawn.", 45, 3000.0, 10500.0],
 	"eat": ["Tenders By The Clock", "Chew left and right. Swallow in the green.", 0, 7.0, 19.0],
-	"mow": ["Mow The Lawn", "Cut all of it before the soda gets warm. Mind the gnomes.", 0, 72.0, 108.0],
+	"mow": ["Mow The Lawn", "Cut all of it before the soda gets warm. Watch the gnomes.", 0, 72.0, 108.0],
 	"slice": ["Fruit, Respectfully", "Push the way the arrow points. No arrow? Leave it be.", 0, 4.0, 13.0],
 	"still": ["One Leg, One Cinder Block", "Stay up. That's all. It gets worse.", 0, 7.0, 34.0],
 	"soup": ["Soup", "A very full bowl, and a battle in the way.", 0, 20.0, 92.0],

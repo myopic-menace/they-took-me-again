@@ -194,7 +194,7 @@ static func inside(home: String, r: HsHomes.Fit) -> void:
 			r.put("plant", 8.4, 4.6, 0, {}, "plant", "A plant", "\"FREE.\" ...What's WRONG with it?")
 		"brad":
 			r.put("bulb", 8.4, 3.4, 0, {"e": 0.9})
-			r.put("bed", 9.7, 1.2, 0, {"c": "3a4a5a"}, "bed", "His bed", "There's a night light. It's a little moon. I won't tell the Debunkers. It's a very GOOD moon.")
+			r.put("bed", 9.7, 1.2, 0, {"c": "3a4a5a"}, "bed", "His bed", "There's a night light. It's a little moon. I won't tell the Debunkers. He's got it on a TIMER.")
 			r.put("fk_set", 3.0, 0.3, 0, {}, "set", "His bookshelf", "It's a PAINTING of books. \"SCIENCE.\" \"MORE SCIENCE.\" \"FACTS (SIGNED).\"")
 			r.put("rug", 3.0, 2.2, 0, {"w": 2.6, "d": 1.6, "c": "7a3a3a"}, "", "", "", {"free": true})
 			r.put("desk", 1.0, 1.3, 90, {}, "desk", "His desk", "One side of it's been polished. It's the side the camera sees. The other side's got a sandwich on it.")

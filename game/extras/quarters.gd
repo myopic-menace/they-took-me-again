@@ -34,7 +34,7 @@ const PER := {"invaders": 250, "raccoon": 100, "tax": 200, "lawn": 120, "pigeon"
 const PRIZES := [
 	["ring", 25, "A spider ring", "It's a spider. It's a RING. It fits my smallest finger, up to the first knuckle."],
 	["comb", 65, "One comb", "I'm keeping it in the wrapper. It's worth more if it's never seen a BEARD."],
-	["specs", 110, "X-ray glasses", "I can see right through these. That's how you know they're fakes. Or that they WORK."],
+	["specs", 110, "X-ray glasses", "I can see right through these. So they're fakes. Or they WORK."],
 	["hand", 180, "A sticky hand", "It's on the ceiling. It's stuck to the ceiling. It's the best four seconds I've had all YEAR."],
 	["crown", 300, "The Ticket Crown", ""],
 	["radio", 9000000, "One radio", ""],
@@ -42,7 +42,7 @@ const PRIZES := [
 const NORB := {
 	"record": ["That's my best. That's my best EVER. Is anybody WRITING this DOWN?", "New record. My thumbs have gone numb. It's a GOOD numb.", "Look at that. That's a number I MADE."],
 	"close": ["%d short. That's NOTHING. That's one more go.", "I was %d away. I could SMELL it.", "%d points. I had it. The machine FLINCHED."],
-	"else": ["I was only warming up. In front of everybody.", "The joystick's sticky. Everything's sticky. That's how you know it's REAL.", "It's my thumbs. They've been in my POCKETS.", "It ate my quarter, and then it ate ME.", "I blinked. That's when they GET you.", "Again. I'm not ANGRY. Again."],
+	"else": ["I was only warming up. In front of everybody.", "The joystick's sticky. Everything's sticky. It's all one big piece of EVIDENCE.", "It's my thumbs. They've been in my POCKETS.", "It ate my quarter, and then it ate ME.", "I blinked. That's when they GET you.", "Again. I'm not ANGRY. Again."],
 }
 const JOB_EVERY := 600.0
 
@@ -163,7 +163,7 @@ static func hello(s: Story, who: String) -> bool:
 		var id: String = box().news
 		box().erase("news")
 		await s.g.talk([["Mom", "I popped by the arcade, hon. Somebody'd been on my machine."], ["Norb", "Which... which machine?"], ["Mom", "%s. They did very WELL." % str(BOARDS[id][1]).capitalize()], ["Norb", "And you left it alone."], ["Mom", "Oh, I had a quarter in my pocket, sweetie."]] if int(sub("times").get(id, 0)) < 3
-			else [["Mom", "I had another go at %s." % str(BOARDS[id][1]).capitalize()], ["Norb", "Mother. PLEASE."], ["Mom", "Just the one. If you beat that, honey, it's yours. I've got a casserole on."]])
+			else [["Mom", "I took another turn at %s." % str(BOARDS[id][1]).capitalize()], ["Norb", "Mother. PLEASE."], ["Mom", "Just the one. If you beat that, honey, it's yours. I've got a casserole on."]])
 		return true
 	return false
 
