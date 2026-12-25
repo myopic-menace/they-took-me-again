@@ -110,7 +110,7 @@ const TALKS := {
 		["Would you sign this? It's for a crosswalk.", ">There's a crosswalk right THERE.", "It's four inches too far to the left."],
 		["I need one more name.", ">You can have MINE.", "I have yours. You signed for the other side, too."],
 		["They moved the crosswalk.", ">You WON!", "Four inches too far to the right."],
-		["This one's a petition to have fewer petitions.", ">How's it GOING?", "Everybody signed. I had to go back for more paper."]],
+		["This one's a petition to have fewer petitions.", ">How's it GOING?", "Everybody signed. We're on page nine."]],
 	"Piano Tuner": [
 		["Your left sandal's flat.", ">It's SUPPOSED to be flat.", "I meant the note."],
 		["I tuned a doorbell this morning.", ">Did they ASK you to?", "They'll thank me when somebody visits."],
@@ -119,7 +119,7 @@ const TALKS := {
 	"Grandpa With A Thermos": [
 		["I filled this at six this morning. Go on. Guess.", ">Is it still HOT?", "It's a good thermos."],
 		["My wife gave me this the year we met.", ">That's a long time for a THERMOS.", "It's on its third lid. We're still on our first argument."],
-		["I walk to the end of the street and I have a sip. Then I walk home.", ">What's at the END of the street?", "The sip."],
+		["I walk as far as the last mailbox and I have a sip. Then I walk home.", ">What's at the last MAILBOX?", "The sip."],
 		["My grandson got me a mug that keeps itself warm. You plug it in.", ">Do you USE it?", "I keep pencils in it. They're very comfortable."]],
 	"Night Nurse": [
 		["I just came off a double.", ">A double WHAT?", "You're sweet. A double shift."],
@@ -173,7 +173,7 @@ const RUMORS := [
 	[["A man on Pickle Street got a letter with no stamp on it.", "Then somebody brought it on FOOT."], ["It was from next door. He won't say what was in it.", "That means it was GOOD."], ["He wrote back. They've been writing to each other for a week. They wave, too.", "They could TALK. There's a fence. That's what it's for."],
 		["They're finally going to meet. They've picked a restaurant in Toledo.", "They live NEXT DOOR."], ["It didn't go well. They're back to letters. They're both much happier.", "Some people are better on PAPER."]],
 	[["Somebody put raisins in the potato salad at the block party.", "On PURPOSE?"], ["It's down to three people. One of them was seen with a raisin.", "One raisin's not PROOF. It takes a box."], ["All three of them confessed. Nobody believes any of them.", "I'd have to see them all in a ROW."],
-		["They weren't raisins. They were olives. Somebody needs glasses, and nobody wants to be the one to say it.", "WHO needs glasses?"], ["Now everybody wants the olives in it. There's a list.", "Put me DOWN."]],
+		["They weren't raisins. They were olives. Somebody needs glasses, and it's being passed along very gently.", "WHO needs glasses?"], ["Now everybody wants the olives in it. There's a list.", "Put me DOWN."]],
 	[["A man got the wrong haircut. It was supposed to be somebody else's.", "How do you give it BACK?"], ["The man it belonged to saw it from across the street. He knew it right away.", "You WOULD."], ["They've worked it out. They're each getting it every other month.", "That's very ADULT of them."],
 		["There are five of them with that haircut now. They've started a softball team.", "How do they tell who's on SECOND?"], ["They've never lost a game. The other side can't tell who's on second, either.", "That's not cheating. That's GROOMING."]],
 	[["There's a man in a long coat going around asking questions.", "What KIND of questions?"], ["He's very tall, the man in the coat. They say he never sleeps.", "He sounds like a PROFESSIONAL."], ["I heard there are two of them, in coats. One of them does the talking.", "Which one's got the HAT?"],
@@ -208,7 +208,7 @@ static func hello(s: Story, who: String) -> bool:
 		l = SmallTalk.lines(who, TALKS[who][i % TALKS[who].size()])
 	Walks.stop(s.g, who)
 	await s.g.talk(l)
-	if handed: s.g.ui.toast("A letter for %s" % TownDays.letter().to, "The street signs are on the corners. The numbers go up as he walks east.")
+	if handed: s.g.ui.toast("A letter for %s" % TownDays.letter().to, "Find the street, then the number. The numbers go up as he walks east.")
 	return true
 
 

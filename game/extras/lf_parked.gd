@@ -6,6 +6,7 @@ extends RefCounted
 
 const BAY := 5.4 # metres to a car
 const MOVE := ["bush", "bench"] # what's only there to look nice gives way to them
+const PLENTY := 5 # more than this on one stretch, and there'd be no room in the frame for the ones that move
 const LINE := Color("b8b2a0")
 
 
@@ -46,6 +47,11 @@ static func busy(p: Place, at: Vector3) -> bool:
 	for c: Vector2i in p.get_meta("lf_shops"):
 		if at.z - c.y > 0.0 and at.z - c.y < 20.0 and absf(at.x - c.x - 7.0) < 26.0: return true
 	return false
+
+
+## How many are parked near him.
+static func near(p: Place, at: Vector3) -> int:
+	return p.get_meta("lf_left", []).filter(func(n: Variant) -> bool: return is_instance_valid(n) and n.position.distance_squared_to(at) < 3600.0).size()
 
 
 ## Nothing there, and no corner too near to see round.
@@ -95,6 +101,7 @@ static func people(p: Place) -> void:
 		var full: float = (0.12 if night else 0.7) if q[2] else (0.75 if night else 0.35)
 		var dice := absi(hash([q[3], part, int(G.seconds / 900.0)]))
 		if dice % 100 >= full * 100: continue
+		if l.filter(func(n: Node3D) -> bool: return Vector2(n.position.x, n.position.z).distance_to(Vector2(q[0], q[1])) < 75.0).size() >= PLENTY: continue
 		var kind: String = ["car", "car", "car", "lf_pickup", "lf_van"][dice / 100 % 5]
 		l.append(p.put(kind, q[0], q[1], 90, {"c": Traffic.PAINT[dice / 1000 % Traffic.PAINT.size()]}))
 	p.set_meta("lf_left", l)
