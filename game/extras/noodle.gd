@@ -252,7 +252,7 @@ static func _noodle(p: Place) -> void:
 	_lay(p, "nk_hop", 71.0, z + 4.9, 20.0, {}, {"free": true})
 	p.put("nk_mark", 62.0, z + 5.0, 0, {}, _look("nk_hop", "Hopscotch", {"free": true, "reach": 1.1}))
 	p.put("nk_mark", 80.0, z + 5.0, 0, {}, _look("nk_hop2", "The end of the hopscotch", {"free": true, "reach": 1.1}))
-	_lay(p, "nk_house", 75.0, z + 9.4, 5.2, {}, _look("nk_house", "A long doghouse", {"reach": 2.0}))
+	_lay(p, "nk_house", 77.0, z + 7.4, 5.2, {}, _look("nk_house", "A long doghouse", {"reach": 2.0}))
 	for i in 16: _lay(p, "picket", 84.5 + i, z + 9.0, 1.0)
 	p.put("nk_scarf", 92.0, z + 9.0, 0, {}, {"free": true})
 	p.put("nk_mark", 91.0, z + 8.6, 0, {}, _look("nk_scarf", "A scarf", {"free": true, "reach": 1.6}))
@@ -269,14 +269,14 @@ static func _pickle(p: Place) -> void:
 	p.put("bench", at.x + 11.2, at.y + 7.6, 0)
 	p.put("nk_stand", at.x + 4.0, at.y + 8.0, 0, {}, _look("nk_stand", "An empty shelf"))
 	_lay(p, "nk_birds", 14.0, z + 8.6, 4.4, {}, _look("nk_birds", "Flamingos", {"reach": 2.1}))
-	_lay(p, "nk_paint", 28.0, z + 9.0, 4.2, {}, _look("nk_paint", "A painted deck", {"reach": 2.5, "free": true}), 0, 3.0)
+	_lay(p, "nk_paint", -2.0, z + 8.9, 4.2, {}, _look("nk_paint", "A painted deck", {"reach": 2.5, "free": true}), 0, 3.0)
 	_lay(p, "couch", 73.1, z + 7.6, 5.0, {"c": "8a5a7a"}, {"id": "nk_couch", "name": "The couch", "look": "It's a nice couch. It's got a very good view of two houses it isn't in.", "reach": 1.2})
-	_lay(p, "nk_mower", 87.0, z + 9.2, 5.4, {}, _look("nk_mower", "A lawn mower", {"reach": 2.5, "free": true}), 0, 3.4)
+	_lay(p, "nk_mower", 66.0, z + 9.0, 5.4, {}, _look("nk_mower", "A lawn mower", {"reach": 2.5, "free": true}), 0, 3.4)
 	_room(99.8, z + 7.6, 6.0)
 	p.put("lawnchair", 99.0, z + 7.7, 180, {}, {"free": true})
 	_lay(p, "nk_half", 115.0, z + 8.6, 1.4, {}, {"id": "nk_half", "name": "Something small, by a stump", "look": "It's a front door. It's as big as a playing CARD.", "reach": 1.2}, 40)
 	_lay(p, "nk_gate", -20.0, z + 8.2, 2.4, {}, _look("nk_gate", "A gate", {"reach": 1.7}), 0, 2.6)
-	_lay(p, "nk_saw", -8.0, z + 8.6, 4.4, {}, _look("nk_saw", "A seesaw", {"reach": 2.2}))
+	_lay(p, "nk_saw", -9.6, z + 8.6, 4.4, {}, _look("nk_saw", "A seesaw", {"reach": 2.2}))
 
 
 # ================================================================ what changes, and who's about
@@ -791,6 +791,8 @@ static func robot(g: Game) -> void:
 		if id.right(1) != "2" and p.things.has(id) and p.path(g.norb.position, p.things[id].at).is_empty(): bad.call("can't walk to %s" % id)
 	if not crew.is_empty(): bad.call("they're out, and he's across town")
 	_all_out(g)
+	for q: Array in p.get_meta("lf_bays", []):
+		if absf(q[1] - edge("n") - 5.0) < 1.0 and q[0] > -66.0 and q[0] < 120.0 or absf(q[1] - edge("p") - 5.0) < 1.0 and q[0] > -24.0 and q[0] < 120.0: bad.call("there's a parking space at %s" % [q])
 	# there and back again, and nobody walks through anything
 	for who: String in WALKERS:
 		if not crew.has(who): bad.call("%s isn't out" % who); continue
