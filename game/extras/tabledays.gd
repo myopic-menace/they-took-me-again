@@ -216,6 +216,9 @@ static func _turn(k: String, n: int) -> int:
 
 ## Everybody's got something to say about it, once.
 static func hello(s: Story, who: String) -> bool:
+	if who == "Lloyd": # when there's nothing on, he's still got the table
+		await s.g.talk([["Lloyd", HANDS_OFF[_turn("hands", HANDS_OFF.size())]]])
+		return true
 	if not open_() or who == "Norb" or Extras.wants("@" + who): return false
 	var said: Array = box().get_or_add("said", [])
 	if who in said or not DAYS[on()].folk.has(who): return false
