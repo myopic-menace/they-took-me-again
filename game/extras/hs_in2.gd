@@ -36,9 +36,9 @@ const MORTIMER := [
 ## Behind each of the five big ones: [what he finds, the talk]
 const BEHIND := [
 	["the couch", [["Norb", "There's a COUCH in here."], ["Ivy", "Oh, THAT'S where I sat."], ["Norb", "When?"], ["Ivy", "It was a smaller room then. I mean, it was the same room."]]],
-	["the phone", [["Norb", "There's a phone. It's got a tendril around it. It's DIALING."], ["Ivy", "It does that. It rings the garden center."], ["Norb", "What does it SAY?"], ["Ivy", "It breathes. They know who it is."]]],
+	["the phone", [["Norb", "There's a phone. It's got a tendril around it. It's DIALING."], ["Ivy", "It does that. It calls the garden center."], ["Norb", "What does it SAY?"], ["Ivy", "It breathes. They know who it is."]]],
 	["the television", [["Norb", "It's a TV. It's ON. It's a gardening show."], ["Ivy", "They found the remote before I did."], ["Norb", "They're WATCHING it. They're leaning."], ["Ivy", "They like the one with the shears. It's a horror movie, to them."]]],
-	["the mailman", [["Norb", "There's a FACE in here."], ["Wendell", "Hi. Is it still Tuesday?"], ["Norb", "...Who ARE you?"], ["Wendell", "Wendell. I had something that needed signing. I took a left at the ficus."], ["Ivy", "Wendell! I thought you were a HAT STAND."], ["Wendell", "It's fine. It's very peaceful. One of them's been holding my bag."]]],
+	["the mailman", [["Norb", "There's a FACE in here."], ["Wendell", "Hi. Is it still Thursday?"], ["Norb", "...Who ARE you?"], ["Wendell", "Wendell. I had something that needed signing. I took a left at the ficus."], ["Ivy", "Wendell! I thought you were a HAT RACK."], ["Wendell", "It's fine. It's very peaceful. One of them's been holding my bag."]]],
 	["the back door", [["Norb", "It's a DOOR. You've got a back door."], ["Ivy", "I've got a back YARD?"], ["Norb", "..."], ["Ivy", "Is there room in it?"], ["Norb", "Don't tell THEM. ...They heard. They all just turned around."]]]]
 const IVY := [
 	[["Ivy", "Mind the... yes. That one bites. Not you. It's more of a general policy."], ["Norb", "This is a JUNGLE."], ["Ivy", "It was a spider plant. Somebody gave me ONE. For the windowsill."], ["Norb", "Where's the windowsill?"], ["Ivy", "Now you're asking. There's a whole front room in here somewhere. If you find any of it, sing out."]],
@@ -57,7 +57,7 @@ const CANDACE := [
 	[["Candace", "What would it take to get you into this home today?"], ["Norb", "I'm IN it."], ["Candace", "...You're good."]]]
 const CANDACE_AFTER := [
 	[["Candace", "I've put a real plant in. Look. It's DYING. It's wonderful."]],
-	[["Candace", "I had soup last night. At the table. In a bowl that wasn't glued down."], ["Norb", "How was it?"], ["Candace", "It moved."]],
+	[["Candace", "I had spaghetti last night. At the table. In a bowl that wasn't glued down."], ["Norb", "How was it?"], ["Candace", "It moved."]],
 	[["Candace", "I showed a couple around this morning. They said it felt lived in. I said, \"Thank you.\""]]]
 const REAL := ["fridge", "couch", "oven"] # the three things in it that aren't made of cardboard
 

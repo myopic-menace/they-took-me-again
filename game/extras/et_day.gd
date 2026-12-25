@@ -42,10 +42,10 @@ class Pizza:
 		[["Norb", "You'd do well on the FORUM."], ["Paulie", "What do they do there?"], ["Norb", "It's like this. But with one true thing."]]]
 	## [two that are true, one that isn't, what he says once it's out]
 	const ROUNDS := [
-		["Honey never goes bad.", "A day on Venus is longer than its year.", "A goldfish only remembers for three seconds.", "They remember for MONTHS. That fish in the bank knows what I said about the bank."],
-		["An octopus has got three hearts.", "A banana's a berry, and a strawberry isn't.", "You only use ten percent of your brain.", "You use all of it. I've been saving mine for NOTHING."],
-		["The national animal of Scotland is the unicorn.", "A lot of flamingos is called a flamboyance.", "You can see the Great Wall from the Moon.", "It's too thin. It'd be like seeing one hair from two miles off. I've TRIED."],
-		["There was once a war that was over in under an hour.", "Cleopatra lived closer to the Moon landing than to the building of the Great Pyramid.", "Napoleon was the shortest man in his army.", "He was AVERAGE. The English drew him small. That's how they win."],
+		["Honey never goes bad.", "Venus spins backward. Nobody told it.", "A goldfish only remembers for three seconds.", "They remember for MONTHS. That fish in the bank knows what I said about the bank."],
+		["A shrimp's heart is in its head.", "A banana's a berry, and a strawberry isn't.", "You only use ten percent of your brain.", "You use all of it. I've been saving mine for NOTHING."],
+		["The national animal of Scotland is the unicorn.", "A lot of pugs is called a grumble.", "Carrots help you see in the dark.", "That was a story, in the war, to hide the RADAR. They hid a machine behind a CARROT."],
+		["There was once a war that was over in under an hour.", "There were still mammoths about when the pyramids went up.", "Napoleon was the shortest man in his army.", "He was AVERAGE. The English drew him small. That's how they win."],
 		["There were sharks before there were trees.", "There's a forest in Utah that's all one tree.", "Lightning never strikes the same place twice.", "It hits the same tower twenty times a YEAR. It's got a favorite."],
 		["They used to sell ketchup as medicine.", "Maine is the only state with one syllable.", "Bulls get angry when they see red.", "They can't even SEE red. It's the waving. I'd be angry, too."],
 		["Oxford University's older than the Aztec Empire.", "There are earthquakes on the Moon.", "Chameleons change color to match the wall behind them.", "It's their MOOD. It's a lizard with its feelings on the outside. I couldn't live like that."],
