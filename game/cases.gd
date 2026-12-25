@@ -709,7 +709,7 @@ const TOWN := [
 		"stops": [
 			{"at": "butternorb", "place": "fair", "hint": "The Butter Room, at the Harvest Fair. The Number 9 goes there.", "talk": [["Norb", "It's life size. It's got my coat. It's got my FINGER."], ["Norb", "It's even got the mole. NOBODY knows about the mole."]]},
 			{"at": "@Nan", "place": "fair", "hint": "Somebody's holding the knife. Ask her.", "talk": [["Norb", "WHO ORDERED THIS?"], ["Nan", "Folks vote, dear. Every spring. Last year was the cow."], ["Norb", "And this year it was ME? Out of EVERYBODY?"], ["Nan", "It wasn't close, dear."], ["Norb", "...That's what worries me."]]},
-			{"at": "butterfridge", "place": "fair", "hint": "If they voted, there are ballots. Try the refrigerator.", "talk": [["Norb", "They're in with the salted. Four hundred ballots. \"NORBERT. NORBERT. NORBERT.\""], ["Norb", "One of them says \"THE COW AGAIN.\" ...That's Brad. I'd know that Y anywhere. So who are the REST of them?"]],
+			{"at": "butterfridge", "place": "fair", "turn": true, "hint": "If they voted, there are ballots. Try the refrigerator.", "talk": [["Norb", "They're in with the salted. Four hundred ballots. \"NORBERT. NORBERT. NORBERT.\""], ["Norb", "One of them says \"THE COW AGAIN.\" ...That's Brad. I'd know that Y anywhere. So who are the REST of them?"]],
 				"mini": "turns:butter", "then": [["Norb", "It's ALL of them. They're all IN on it."]]}],
 		"at": "@Nan", "place": "fair", "hint": "Get the truth out of the butter lady.", "talk": [["Norb", "Why would a whole town want me in BUTTER?"], ["Nan", "Why do you think, dear?"]],
 		"q": ["It's for VOODOO", "It's a BODY DOUBLE", "...Because they LIKE me?"], "right": 2,
@@ -836,7 +836,7 @@ const TOWN := [
 
 	{"id": "snooze", "from": 3, "title": "The Tenth Minute", "lead": "Every alarm clock in the world snoozes for NINE minutes. Not ten. Nine. Where's the tenth minute going? Who's USING it?",
 		"stops": [
-			{"at": "bed", "place": "basement", "hint": "I'm the world's leading expert on snooze. Go back to the lab. The bed.", "talk": [["Norb", "Nine minutes. I've done it six thousand times. But today, I've got a PLAN."]],
+			{"at": "bed", "place": "basement", "turn": true, "hint": "I'm the world's leading expert on snooze. Go back to the lab. The bed.", "talk": [["Norb", "Nine minutes. I've done it six thousand times. But today, I've got a PLAN."]],
 				"mini": "turns:snooze", "then": [["Norb", "Nine minutes. Then it goes off. And right BEFORE it goes off, there's a creak. On the stairs."]]},
 			{"at": "@Kiran", "hint": "Clocks are Kiran's department. Circuit Barn.", "talk": [["Norb", "Nine minutes. Where's the TENTH one, Kiran?"], ["Kiran", "It's just the gears, man. In the old clocks. Ten wouldn't fit."], ["Norb", "The TRUTH wouldn't fit?"], ["Kiran", "The GEAR. The gear wouldn't fit."]]}],
 		"at": "@Mom", "hint": "There was a creak on the stairs. Only one person in that house makes that creak.", "talk": [["Norb", "Every morning. Nine minutes. And then somebody's on the STAIRS."], ["Mom", "It's the afternoon, hon. But go on."]],
