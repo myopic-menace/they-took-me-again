@@ -125,12 +125,18 @@ func _clear() -> void:
 		if id.begins_with("cu_"): g.place.remove(id)
 
 
+func _got_the_key() -> void:
+	s.now["goal"] = "Swap the tape in the editing trailer"
+	s.now["sub"] = "It's the blue one. \"REALITY IN PROGRESS.\" Not on MY watch."
+
+
 func _night_lot() -> void:
 	if G.place != "lot": return
 	for n: String in g.place.folk.keys(): g.place.drop(n)
 	_put(MIKE, 25.4, 31.2, 0, "asleep")
 	if G.did("cu_keyed"): g.place.unlock("tv_d_edit")
 	if s.now.id == "cu_sneak":
+		if G.did("cu_keyed"): _got_the_key()
 		g.guard(GUARDED, GUARDED, [Vector3(22, 0, 15.4), Vector3(48, 0, 15.4), Vector3(48, 0, 18.4), Vector3(22, 0, 18.4)], {"speed": 1.4})
 		g.guard("Other Gate Guard", GUARDED, [Vector3(42, 0, 27.0), Vector3(42, 0, 36.0), Vector3(54, 0, 36.0), Vector3(54, 0, 27.0)], {"speed": 1.5})
 
@@ -227,8 +233,7 @@ func _steps() -> Array:
 				await talk([[MIKE, "Mmf. ...B flat."], ["Norb", "He's DREAMING in it."], [null, "key"]])
 				G.flags["cu_keyed"] = true
 				g.place.unlock("tv_d_edit")
-				s.now["goal"] = "Swap the tape in the editing trailer"
-				s.now["sub"] = "It's the blue one. \"REALITY IN PROGRESS.\" Not on MY watch."
+				_got_the_key()
 				g.ui.goal(s.now.goal, s.now.sub),
 			"tv_edit": func() -> void:
 				if not G.did("cu_keyed"):

@@ -52,6 +52,7 @@ func _table() -> void:
 		p._mark_paths()
 	for who: String in ROUND:
 		_put(who, ROUND[who][0], ROUND[who][1], ROUND[who][2], "sit")
+	if s.now.id == "rs_table" and ROUND.keys().all(func(q: String) -> bool: return G.did("rs_met_" + q)): _all_met() # he's come back to it
 
 
 func _met(who: String, lines: Array) -> void:
@@ -61,11 +62,14 @@ func _met(who: String, lines: Array) -> void:
 	Sound.play("item", -5.0)
 	for q: String in ROUND:
 		if not G.did("rs_met_" + q): return
-	s.now["goal"] = "Start the game"
-	s.now["sub"] = "Nobody can lie while they're in character. It's in the RULES."
-	s.now["at"] = "rs_table"
+	_all_met()
 	g.ui.goal(s.now.goal, s.now.sub)
 	await talk([["Norb", "Everybody got a character? Everybody happy? DON'T answer that."]])
+
+
+func _all_met() -> void:
+	s.now["goal"] = "Start the game"
+	s.now["sub"] = "Nobody can lie while they're in character. It's in the RULES."
 
 
 # ================================================================ everybody else in the quest
