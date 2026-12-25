@@ -149,7 +149,7 @@ static func school(p: Place) -> void:
 	p.put("waitbench", 56.0, 16.4, 0)
 	# the hall
 	p.put("lockerrow", 7.0, 18.5, 0, {"n": 8, "c": "8a3a3a"})
-	p.put("lockerrow", 15.4, 18.5, 0, {"n": 12, "c": "8a3a3a", "t": "88", "at": 5}, Places.u("n_locker", "Locker 88", "Eighty eight. Like TruthHound. That's where it CAME from. ...I've said too much.", {"reach": 1.5}))
+	p.put("lockerrow", 15.4, 18.5, 0, {"n": 12, "c": "8a3a3a", "t": "88", "at": 5}, Places.u("n_locker", "Locker 88", "Eighty eight. Like TruthHound. That's where it CAME from.", {"reach": 1.5}))
 	p.put("lockerrow", 30.4, 18.5, 0, {"n": 13, "c": "3a5a7a"})
 	p.put("trophycase", 48.2, 18.5, 0, {}, Places.u("n_trophies", "Trophy case", "Spelling. Sousaphone. \"MOST IMPROVED PARKING.\" There's a space where mine would go."))
 	p.put("clothbanner", 53.4, 18.0, 0, {"t": "GO, SPOONS", "w": 3.4}, {"free": true})
