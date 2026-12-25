@@ -2234,9 +2234,16 @@ func _cow_school() -> void:
 	g.face(g.norb, gus)
 	g.loose()
 	await g.talk([["Gus", "Three Christmases runnin'. She did the front half. Then she took up bowlin'."], ["Norb", "And who was the BACK half?"], ["Gus", "Friend of hers. Never got a name. Tall fella, or a tall lady. Real good knees."], ["Norb", "...I'll look into that. I've got a ship to catch."],
-		["Gus", "Not walkin' like that, you ain't. You walk like a fella who's late. Come stand in with the girls. If they buy it, anybody will."]])
-	var s := await g.play(FirstGames.play("herd"))
+		["Gus", "Not walkin' like that, you ain't. You walk like a fella who's late. I'll walk the girls up to the circle tonight. You get on the end of the line."]])
 	G.looked["half"] = true
+
+
+## And that night, in the corn. If they buy it, anybody will.
+func _in_line() -> void:
+	if G.looked.get("lined", false): return
+	await g.talk([["Gus", "Evenin'. That's Twelve, Thirty One, Eight and Forty. Do whatever the one next to you does. When she does it, not before."], ["Norb", "What if they KNOW?"], ["Gus", "Oh, they know. They don't mind."]])
+	var s := await g.play(FirstGames.play("herd", {"night": true}))
+	G.looked["lined"] = true
 	await g.talk([["Gus", "Well, I'll be. I'd have milked you." if s > 0.75 else "They think you're from another county. But they think you're a COW." if s > 0.4 else "Number Eight's goin' to have nightmares. You'll do in the dark."]])
 
 
@@ -2340,12 +2347,20 @@ func _three() -> Array:
 			done("suited")}},
 
 	{"id": "circle", "place": "farm", "hour": 23.5, "back": "barn", "goal": "Wait in the crop circle", "sub": "Through the corn maze. The way in is by the sign.", "at": "sorry", "need": ["mooed"], "clues": ["apology"],
+		"cast": func() -> void:
+			if G.place != "farm" or g.place.things.has("linecow0"): return
+			for i in 4: g.place.put("cow", 39.6, 9.4 + i * 1.9, 90, {"c": "c09a78"} if i == 2 else {}, {"id": "linecow%d" % i, "free": true})
+			g.place.person("Gus", 38.0, 12.4, 90),
 		"run": func() -> void:
 			if G.has("torch"): G.flags["torch_on"] = true,
 		"on": {"sorry": func() -> void:
 			g.lock()
 			await say("Norb", "\"SORRY ABOUT THE COW.\" It's laminated. They burned a message into a cornfield, and then got worried it wasn't clear.")
 			g.clue("apology")
+			g.hush()
+			g.loose()
+			await _in_line()
+			g.lock()
 			await say("Norb", "Okay. Here comes a light. Be the cow, Norbert.")
 			g.cam("circle", 13.0)
 			await say("A voice from above", "There's one! ...It's only half.")
@@ -2417,7 +2432,8 @@ func _three() -> Array:
 			g.hush()
 			var tried: Array = []
 			while not g.robot: # he'll know it when he sees it
-				var i := await g.ask(["\"HUMANS, DANGEROUS.\"", "\"HUMANS, QUIET.\"", "\"HUMANS, INDOORS.\""])
+				var left := [0, 1, 2].filter(func(q: int) -> bool: return tried.count(q) < 2)
+				var i: int = left[await g.ask(left.map(func(q: int) -> String: return ["\"HUMANS, DANGEROUS.\"", "\"HUMANS, QUIET.\"", "\"HUMANS, INDOORS.\""][q]))]
 				if i == 2: break
 				await say("Norb", ["It's empty. There's a note. \"Will let you know.\"" if 0 not in tried else "Still empty. I could write MYSELF in. ...I haven't got a pen.", "It's the traffic cone. There's nine pages on it. They LOVED that cone." if 1 not in tried else "\"Subject did not complain once.\" All RIGHT. I get it."][i])
 				tried.append(i)

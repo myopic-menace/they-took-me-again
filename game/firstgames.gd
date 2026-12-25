@@ -3,13 +3,13 @@ extends RefCounted
 ## SPOILERS. Small games that belong to one scene each in the first chapters of the story, and to nothing else.
 
 
-static func play(which: String) -> Mini:
+static func play(which: String, with := {}) -> Mini:
 	match which:
 		"fall": return Fall.new()
 		"snack": return Snack.new()
 		"stories": return Stories.new()
 		"bore": return Bore.new()
-		"herd": return Herd.new()
+		"herd": return Herd.new(with)
 		"cupboards": return Cupboards.new()
 		"stairs": return Stairs.new()
 		"rack": return Rack.new()
@@ -1121,15 +1121,21 @@ class Herd extends Mini:
 		frame("BE A COW", "Do what the cow next to you just did: %s, when it's your turn." % Controls.key("move"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 360))
 		var a := r.position
-		draw_rect(r, Color("9acbe0"))
-		draw_circle(a + Vector2(720, 60), 30, Color("fff0b0"))
-		draw_rect(Rect2(a + Vector2(60, 60), Vector2(130, 100)), Color("a83a32")) # the barn
-		draw_colored_polygon([a + Vector2(46, 64), a + Vector2(204, 64), a + Vector2(170, 24), a + Vector2(80, 24)], Color("5a4a48"))
-		draw_rect(Rect2(a + Vector2(104, 100), Vector2(42, 60)), Color("f0e8d8"), false, 5)
-		draw_rect(Rect2(a + Vector2(0, 150), Vector2(840, 210)), Color("7aa84e"))
+		var night: bool = o.get("night", false)
+		draw_rect(r, Color("1c2440") if night else Color("9acbe0"))
+		draw_circle(a + Vector2(720, 60), 30, Color("f4f0d8") if night else Color("fff0b0"))
+		if night: for i in 26: draw_circle(a + Vector2(fmod(i * 173.0, 840), 8 + fmod(i * 47.0, 120)), 1.6, Color(1, 1, 1, 0.6))
+		if night: # in the corn
+			for i in 55: draw_line(a + Vector2(i * 15.2 + 5, 154), a + Vector2(i * 15.2 + 4 + sin(i * 2.1 + t) * 4.0, 78 + fmod(i * 37.0, 34)), Color("3a5a3a") if i % 2 else Color("466a40"), 7)
+		else: # the barn
+			draw_rect(Rect2(a + Vector2(60, 60), Vector2(130, 100)), Color("a83a32"))
+			draw_colored_polygon([a + Vector2(46, 64), a + Vector2(204, 64), a + Vector2(170, 24), a + Vector2(80, 24)], Color("5a4a48"))
+			draw_rect(Rect2(a + Vector2(104, 100), Vector2(42, 60)), Color("f0e8d8"), false, 5)
+		draw_rect(Rect2(a + Vector2(0, 150), Vector2(840, 210)), Color("5a6a48") if night else Color("7aa84e"))
 		for i in 60: draw_line(a + Vector2(fmod(i * 137.0, 840), 170 + fmod(i * 61.0, 180)), a + Vector2(fmod(i * 137.0, 840) + 5, 160 + fmod(i * 61.0, 180)), Color("5e8a3c"), 2)
-		for i in 14: draw_rect(Rect2(a + Vector2(i * 60 + 26, 142), Vector2(8, 34)), Color("8a6a48"))
-		draw_rect(Rect2(a + Vector2(0, 150), Vector2(840, 6)), Color("8a6a48"))
+		if not night:
+			for i in 14: draw_rect(Rect2(a + Vector2(i * 60 + 26, 142), Vector2(8, 34)), Color("8a6a48"))
+			draw_rect(Rect2(a + Vector2(0, 150), Vector2(840, 6)), Color("8a6a48"))
 		for i in 5: _cow(a + Vector2(WHERE[i], 190), i)
 		if stare <= 0.0 and not waves.is_empty() and not ended: # his turn's coming
 			var w: Array = waves[0]
@@ -1582,12 +1588,12 @@ class Rack extends Mini:
 		if on.size() <= n and clock > 1.3:
 			on.append(BRINGS[n])
 			b += BRINGS[n][1] * 0.42
-			v += BRINGS[n][1] * 0.22
+			v += BRINGS[n][1] * Settings.by(0.11, 0.22)
 			Sound.play("item", -10.0)
 		var push := Controls.stick().x
 		if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT): push = clampf((get_local_mouse_position().x - area.position.x - 440.0) / 120.0, -1.0, 1.0)
 		v += (b + sin(th) * Settings.by(1.3, 2.0) + push * 1.9) * dt
-		v *= 1.0 - dt * 0.9
+		v *= 1.0 - dt * Settings.by(1.6, 0.9)
 		th += v * dt
 		if absf(th) > 0.62:
 			drops += 1
@@ -1804,7 +1810,7 @@ class Envelopes extends Mini:
 		["N. PLUNKETT", "From: N. Plunkett. I mail myself everything. It proves the DATE.", false, "Still sealed. GOOD."],
 		["PUDDING LANES", "\"League fees for Thursday. Paid in full. In casserole.\"", true, "They take CASSEROLE?"],
 		["CURRENT RESIDENT", "\"You may ALREADY be a winner!\"", false, "I've been a current resident for thirty four years. NOTHING."],
-		["THE HAIRDRESSER", "\"We've got you down for Thursdays, Barb. We've had you down since 1991. Are you coming?\"", true, "She said she was at the HAIRDRESSER."]]
+		["THE HAIRDRESSER", "\"You're down for Thursdays, Barb. You've been down for Thursdays since 1991. You only ever come TUESDAYS.\"", true, "She TOLD me Thursdays."]]
 	var order: Array = []
 	var n := 0
 	var clock := 0.0
