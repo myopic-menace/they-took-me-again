@@ -204,7 +204,7 @@ func steps() -> Array:
 			await say("Norb", "Wanda reads that paper with her COFFEE.")
 			i = await g.ask(["\"Then print it.\"", "\"...How big is the FIRST envelope?\"", "\"It was for a CASE.\""])
 			await say("Agent Taupe", ["You're sure? It's the front page. There's an arrow.", "Letter size.", "They're always for a case, Mr. Plunkett."][i])
-			await say("Norb", "I'd sooner she saw it than I didn't get to ASK. Print it. ...Can I see the arrow?")
+			await say("Norb", "I'd rather she saw it than never get to ASK. Print it. ...Can I see the arrow?")
 			await say("Agent Taupe", "No. It'll be on her counter at six.")
 			await say("Norb", "What time is it NOW? Stop the wheel. STOP THE WHEEL!")
 			await say("Agent Taupe", "It doesn't stop.")
@@ -241,7 +241,7 @@ func steps() -> Array:
 				await say("Norb", "What happens on Tuesday.")
 				await say("Wanda", "...Did you? Well. I'm sure it's nothing, hon.")
 			await say("Wanda", "Twenty years of tenders. And you let them print it.")
-			await say("Norb", "I thought you'd sooner be mad at me than not KNOW.")
+			await say("Norb", "I thought you'd rather be mad at me than not KNOW.")
 			await say("Wanda", "...")
 			await say("Wanda", "Was it crispy?")
 			s.right = 2
@@ -255,7 +255,7 @@ func steps() -> Array:
 			await say("Some Kid", "Debate's in ten minutes. At the fair. Have you got any policies?")
 			await say("Norb", "Is \"tenders\" a policy?")
 			await say("Some Kid", "It's two. One for the front, one for the back.")
-			await say("Wanda", "I'm shutting early. I want to sit somewhere that Bradley can see me.")
+			await say("Wanda", "I'm closing early. I want to sit somewhere that Bradley can see me.")
 			G.flags["m_paper"] = true
 			g.hush()
 			g.loose()
