@@ -208,7 +208,8 @@ static func robot(g: Game) -> void:
 		if q[0] != "": G.cases[q[0]] = -1
 		G.flags["after_in"] = true
 		var c: Dictionary = {"ch7": Tv, "ch8": Cover, "ch9": Live, "ch10": Candle, "ch11": Everybody, "dayoff": DayOff, "escaped": Escaped, "": Story}
-		if not (c[q[0]] as GDScript).source_code.contains("\"%s\"" % q[2]): push_error("ROBOT FAILED: nobody ever asks him %s" % q[2])
+		var code: String = (c[q[0]] as GDScript).source_code # there's none of it in the built game
+		if code != "" and not code.contains("\"%s\"" % q[2]): push_error("ROBOT FAILED: nobody ever asks him %s" % q[2])
 		for k in 3:
 			for l: Array in q[3][k]: if (l[1] as String).length() > 175: push_error("ROBOT FAILED too long: " + l[1])
 			if (q[3][k] as Array).is_empty(): continue
