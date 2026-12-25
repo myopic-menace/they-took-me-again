@@ -54,8 +54,8 @@ const TALKS := {
 	"Dudley": [
 		[["Norb", "Your clock's WRONG."], ["Dudley", "No, sir. It's an hour ahead."], ["Norb", "That's what wrong IS."], ["Dudley", "Not up here."]],
 		[["Dudley", "April, 1966. They said to set the clocks ahead. So I did."], ["Norb", "And in the fall?"], ["Dudley", "Nobody came by."]],
-		[["Norb", "So if I stand HERE, it's an hour from now?"], ["Dudley", "That's right."], ["Norb", "What happens?"], ["Dudley", "You're still standing there. You're very happy about it."]],
-		[["Dudley", "I can't put it back. We had an hour to put back, and somebody lost it."], ["Norb", "Where did you LAST have it?"], ["Dudley", "All over. That's the trouble. It came apart. There's a sign."]],
+		[["Norb", "So if I stand here, it's an hour from now?"], ["Dudley", "That's right."], ["Norb", "What happens?"], ["Dudley", "You're still standing there. You're very happy about it."]],
+		[["Dudley", "I can't put it back. We had an hour to put back, and somebody lost it."], ["Norb", "Where did you last have it?"], ["Dudley", "All over. That's the trouble. It came apart. There's a sign."]],
 		[["Dudley", "I wind it every morning. It takes till lunch."], ["Norb", "Whose lunch?"], ["Dudley", "...That's a very good question."]],
 		[["Dudley", "Look at that. It's later than you think."]]],
 	"Dudley, after": [
@@ -75,7 +75,7 @@ const TALKS := {
 	"Howie": [
 		[["Howie", "It's all in the paper. It says there's going to be some weather."], ["Norb", "That's TODAY'S paper."], ["Howie", "I know. I got it an hour before you did."]],
 		[["Norb", "What does it say about ME?"], ["Howie", "\"Man in hat asks question.\""], ["Norb", "It does NOT."], ["Howie", "Page nine. It's a slow day."]],
-		[["Howie", "Don't get the ham."], ["Norb", "WHAT ham? WHERE?"], ["Howie", "I've said too much."]],
+		[["Howie", "Don't get the ham."], ["Norb", "What ham? Where?"], ["Howie", "I've said too much."]],
 		[["Norb", "Who wins the game?"], ["Howie", "I can't tell you that. It wouldn't be right."], ["Norb", "You don't KNOW."], ["Howie", "It says \"see tomorrow's paper\"."]],
 		[["Norb", "Why are you in your pajamas?"], ["Howie", "I got up. Then it was an hour later. I'd missed the part with the pants."]],
 		[["Howie", "Your horoscope says you'll meet a man in pajamas. ...I read them all. I like to be useful."]]],
@@ -83,7 +83,7 @@ const TALKS := {
 		[["Howie", "The paper's the same as everybody's now. I've had to start reading the articles."]],
 		[["Howie", "It turns out there WAS a part with the pants. I had an hour. I still didn't care for it."]]],
 	"Eunice": [
-		[["Eunice", "You'll have heard of me."], ["Norb", "...Have I?"], ["Eunice", "I was on the radio in 1966. I guessed how many beans were in a jar."], ["Norb", "How many WERE there?"], ["Eunice", "Fewer."]],
+		[["Eunice", "You'll have heard of me."], ["Norb", "...Have I?"], ["Eunice", "I was on the radio in 1966. I guessed how many beans were in a jar."], ["Norb", "How many were there?"], ["Eunice", "Fewer."]],
 		[["Eunice", "They told me I'd get fifteen minutes. I've still got them. I never knew where to put them down."]],
 		[["Norb", "Can I have your autograph?"], ["Eunice", "It's in the cement. Watch your foot. That's the E."]],
 		[["Eunice", "People still stop me on the street. Mostly it's Prue. She walks right into me."]]],
@@ -348,7 +348,7 @@ static func _stand(g: Game, n: int) -> void:
 	g.hush()
 	g.loose()
 	if i == 1:
-		await g.talk([["Norb", "I'll wait."], ["Norb", "..."], ["Norb", "They're not COMING, are they."]])
+		await g.talk([["Norb", "I'll wait."], ["Norb", "...They're not COMING, are they."]])
 		return
 	await g.talk([["Norb", "Nobody's coming back for these. I'll take them somewhere they're WANTED."]])
 	_quarter(g, "sign")

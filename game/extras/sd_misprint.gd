@@ -26,7 +26,7 @@ const PAPERS := [
 	["ONE HUNDRED TODAY", "She was a hundred on Friday. There was cake, and a slice of hay for everyone. She ate hers standing up. She says that the secret is to sit down first. Nobody has asked her what she means.", "hay", "ham", "Y", "A slice of HAY? It's \"ham\". There's a Y in the ham."],
 ]
 const AFTER := [
-	[[ROSA, "I set the whole front page last night. Not one mistake."], ["Norb", "I know. I went through it TWICE. What are you HIDING?"]],
+	[[ROSA, "I set the whole front page last night. Not one mistake."], ["Norb", "I know. I went through it twice. What are you hiding?"]],
 	[["Norb", "Do you miss putting them in?"], [ROSA, "I put a comma in upside down this week. Just for you."], ["Norb", "...Page THREE."], [ROSA, "Page three."]],
 	[[ROSA, "Those two came by. She's got him wearing a scarf."], ["Norb", "Is he all right?"], [ROSA, "He's leaning into it."]],
 ]
@@ -143,7 +143,7 @@ static func _paper(s: Story, i: int) -> void:
 	sub()["t"] = G.seconds
 	Sides.found(g, SIDE.id, "%s. %d of 5." % [letters(), count()])
 	if count() == 5:
-		await g.talk([["Norb", "S. O. R. R. Y."], ["Norb", "It's an ACRONYM. Secret... Operations... Regarding..."], ["Norb", "Regarding..."], ["Norb", "..."], ["Norb", "No. I think it's just \"sorry\"."], ["Norb", "Sorry for WHAT? To WHO?"]])
+		await g.talk([["Norb", "S. O. R. R. Y."], ["Norb", "It's an ACRONYM. Secret... Operations... Regarding..."], ["Norb", "Regarding..."], ["Norb", "...No. I think it's just \"sorry\"."], ["Norb", "Sorry for what? To who?"]])
 		people(g.place)
 
 
@@ -152,28 +152,28 @@ static func first(s: Story, id: String) -> bool:
 	if Sides.at(SIDE.id) == Sides.DONE:
 		if id == "@Virgil" and not has("dv"):
 			sub()["dv"] = true
-			await g.talk([["Virgil", "I'm off at noon, Sundays."], ["Norb", "Since WHEN?"], ["Virgil", "Since Sunday."]])
+			await g.talk([["Virgil", "I'm off at noon, Sundays."], ["Norb", "Since when?"], ["Virgil", "Since Sunday."]])
 			return true
 		if id == "@Alma" and not has("da"):
 			sub()["da"] = true
-			await g.talk([["Alma", "He's coming for cards, dear. Morty's beside himself."], ["Norb", "Is he any GOOD?"], ["Alma", "He waits too long. But then he would."]])
+			await g.talk([["Alma", "He's coming for cards, dear. Morty's beside himself."], ["Norb", "Is he any good?"], ["Alma", "He waits too long. But then he would."]])
 			return true
 		return false
 	if not Sides.on(SIDE.id): return false
 	if id == "@Josephine" and count() > 0 and not has("jo") and not has("rosa"):
 		sub()["jo"] = true
-		await g.talk([["Norb", "There are mistakes in your paper."], ["Josephine", "Not mine. I write it. Rosalind sets it, by hand, one letter at a time. She's done it since 1960."], ["Norb", "And she gets them WRONG?"], ["Josephine", "She's never made a mistake in her life."], ["Josephine", "...She says she made one."]])
+		await g.talk([["Norb", "There are mistakes in your paper."], ["Josephine", "Not mine. I write it. Rosalind sets it, by hand, one letter at a time. She's done it since 1960."], ["Norb", "And she gets them wrong?"], ["Josephine", "She's never made a mistake in her life."], ["Josephine", "...She says she made one."]])
 		return true
 	if not has("rosa") or has("set"): return false
 	if id == "@Virgil" and not has("v"):
 		sub()["v"] = true
-		await g.talk([["Norb", "How'd you get into BUSES, Virgil?"], ["Virgil", "I was waiting for somebody."], ["Norb", "...When?"], ["Virgil", "Sunday. 1961. I'd put a thing in the paper, asking her. \"Meet me at the bus.\" I had a clean shirt on."], ["Virgil", "She didn't come. That's all right. People don't."],
-			["Norb", "How long did you WAIT?"], ["Virgil", "Till Monday. Then the fella said, \"If you're going to stand there, you may as well drive it.\""], ["Norb", "..."], ["Virgil", "I've gone past everybody's house in this town. I always slowed down a little. Never knew which was hers."]])
+		await g.talk([["Norb", "How'd you get into buses, Virgil?"], ["Virgil", "I was waiting for somebody."], ["Norb", "...When?"], ["Virgil", "Sunday. 1961. I'd put a thing in the paper, asking her. \"Meet me at the bus.\" I had a clean shirt on."], ["Virgil", "She didn't come. That's all right. People don't."],
+			["Norb", "How long did you wait?"], ["Virgil", "Till Monday. Then the fella said, \"If you're going to stand there, you may as well drive it.\""], ["Norb", "..."], ["Virgil", "I've gone past everybody's house in this town. I always slowed down a little. Never knew which was hers."]])
 		_known(g, "V. is Virgil. He waited till Monday.")
 		return true
 	if id == "@Alma" and not has("a"):
 		sub()["a"] = true
-		await g.talk([["Norb", "Did you ever wait for anybody at the BUST?"], ["Alma", "What a thing to ask. I did, though. 1961. There was a piece in the paper. \"A. Meet me at the bust.\" I'd have known that V. anywhere."], ["Alma", "I had a new coat. He never came, dear. It rained."],
+		await g.talk([["Norb", "Did you ever wait for anybody at the bust?"], ["Alma", "What a thing to ask. I did, though. 1961. There was a piece in the paper. \"A. Meet me at the bust.\" I'd have known that V. anywhere."], ["Alma", "I had a new coat. He never came, dear. It rained."],
 			["Norb", "How long did you wait?"], ["Alma", "Till a nice man with an umbrella asked if I was the statue. I was married to him for forty years."], ["Norb", "Was he a V.?"], ["Alma", "He was a Leonard. I wouldn't swap a day of it."], ["Alma", "I've always wondered what I'd said, though. That made the other one change his mind."]])
 		_known(g, "A. is Alma. It rained.")
 		return true
@@ -196,20 +196,20 @@ static func _rosa(s: Story) -> void:
 		await g.talk(AFTER[k % AFTER.size()])
 	elif has("set"): await g.talk([[ROSA, "Well? Did they read it?"], ["Norb", "I'm going to go and LOOK."]])
 	elif not has("rosa"):
-		await g.talk([["Norb", "S, O, R, R, Y."], [ROSA, "..."], [ROSA, "Well. It only took sixty years for somebody to read it properly."], ["Norb", "Sorry for WHAT?"], [ROSA, "1961. I was nineteen, and it was late. It was the little ads. There was a sweet one. It came in an envelope, with fifty cents."],
-			[ROSA, "\"A. MEET ME AT THE BUS. SUNDAY, NOON. V.\""], [ROSA, "And I set \"BUST\"."], ["Norb", "There's a BUST?"], [ROSA, "Ezekiel, in the square. That's what we all called him, the Bust. He was only a head, back then. They bought the rest of him in 1970."], ["Norb", "So V. was at the bus..."], [ROSA, "And A. was at the bust. And I found the T in the wrong box on Monday morning."],
+		await g.talk([["Norb", "S, O, R, R, Y."], [ROSA, "..."], [ROSA, "Well. It only took sixty years for somebody to read it properly."], ["Norb", "Sorry for what?"], [ROSA, "1961. I was nineteen, and it was late. It was the little ads. There was a sweet one. It came in an envelope, with fifty cents."],
+			[ROSA, "\"A. MEET ME AT THE BUS. SUNDAY, NOON. V.\""], [ROSA, "And I set \"BUST\"."], ["Norb", "There's a bust?"], [ROSA, "Ezekiel, in the square. That's what we all called him, the Bust. He was only a head, back then. They bought the rest of him in 1970."], ["Norb", "So V. was at the bus..."], [ROSA, "And A. was at the bust. And I found the T in the wrong box on Monday morning."],
 			[ROSA, "I never knew who they were. So I put it in the paper, one letter a day, in case they still took it. I didn't like to make a fuss."], ["Norb", "That's the WORST way to tell anybody anything."], ["Norb", "It's the way I'D have done it."], [ROSA, "I've still got it. Look. In my apron."], ["Norb", "...It's so SMALL."]])
 		sub()["rosa"] = true
 		sub()["t"] = G.seconds
 		Sides.found(g, SIDE.id, "Two people. A V. and an A. One of them went to the bus, and one went to the bust.")
-	elif not (has("v") and has("a")): await g.talk([[ROSA, "I've looked at everybody in this town who starts with a V. There's a Vernon. He's six."], ["Norb", "Who'd wait at a bus for sixty YEARS?"], [ROSA, "Somebody very patient. Or somebody who worked there."]])
+	elif not (has("v") and has("a")): await g.talk([[ROSA, "I've looked at everybody in this town who starts with a V. There's a Vernon. He's six."], ["Norb", "Who'd wait at a bus for sixty years?"], [ROSA, "Somebody very patient. Or somebody who worked there."]])
 	else:
 		if not has("told"):
 			sub()["told"] = true
 			await g.talk([["Norb", "It's Virgil. And it's Alma."], [ROSA, "...I've been buying my ticket from him for years."], ["Norb", "I want to put in a CORRECTION."], [ROSA, "You'd better do it, then. I've had my turn. Mind, it's all backward. What looks like a D is a B."], [ROSA, "And if there's a T left over, I want it."]])
 		if await g.play(Setting.new()) <= 0.0: return
 		sub()["set"] = true
-		await g.talk([["Norb", "\"CORRECTION. JUNE 1961. FOR 'BUST', READ 'BUS'. V. WAS AT THE BUS. A. WAS AT THE BUST. THE POST IS SORRY.\""], [ROSA, "Read it again."], ["Norb", "I read it four TIMES."], [ROSA, "...All right. Pull the lever."], [ROSA, "He was at the bus, and she was at the bust. Well, now they'll both know right where to go."], ["Norb", "Yes."], ["Norb", "..."], ["Norb", "Oh, NO."]])
+		await g.talk([["Norb", "\"CORRECTION. JUNE 1961. FOR 'BUST', READ 'BUS'. V. WAS AT THE BUS. A. WAS AT THE BUST. THE POST IS SORRY.\""], [ROSA, "Read it again."], ["Norb", "I read it four TIMES."], [ROSA, "...All right. Pull the lever."], [ROSA, "He was at the bus, and she was at the bust. Well, now they'll both know right where to go."], ["Norb", "Yes."], ["Norb", "Oh, NO."]])
 		Sides.found(g, SIDE.id, "It's in the paper. They'll both have read it. That's what I'm worried about.")
 		people(g.place)
 
@@ -223,7 +223,7 @@ static func _there(s: Story, w: String) -> void:
 	if one == w:
 		await g.talk([["Virgil" if v else "Alma", "I haven't moved."], ["Norb", "GOOD."]])
 		return
-	if v: await g.talk([["Virgil", "It says she was at the bust. In the paper. All that time. So I thought, well. I'll go to the bust."], ["Norb", "And where are the BUSES?"], ["Virgil", "They'll keep."]])
+	if v: await g.talk([["Virgil", "It says she was at the bust. In the paper. All that time. So I thought, well. I'll go to the bust."], ["Norb", "And where are the buses?"], ["Virgil", "They'll keep."]])
 	else: await g.talk([["Alma", "He was at the bus, dear. It's in the paper. So I've come to the bus."], ["Norb", "There's nobody HERE."], ["Alma", "No. I'm used to that part."]])
 	if one == "":
 		sub()["first"] = w

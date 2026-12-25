@@ -56,7 +56,7 @@ func _lids() -> void:
 		g.bark("She's watching me not look at it.")
 		return
 	await talk([["Mom", "Are you after something, hon?"], ["Norb", "No. ...A LID. I'm after a lid."], ["Mom", "Second shelf. Sign for it."], ["Norb", "There's a ledger. \"IDA: ONE LID, BLUE. DALE: TWO LIDS. RETURNED ONE. DISAPPOINTED.\""],
-		["Norb", "And then there's one that's just a letter. \"G.\" It goes on for PAGES. \"TUNA. TUNA. HAM. TUNA.\" Every Thursday. Since 1989."], ["Norb", "Who's G? Who eats that much TUNA?"], ["Norb", "..."], ["Norb", "The GOVERNMENT. They've got her FEEDING them."], ["Mom", "Did you find the blue one?"], ["Norb", "I've found MORE than that, Mother."], ["Mom", "Well, put them all back when you're done."]])
+		["Norb", "And then there's one that's just a letter. \"G.\" It goes on for PAGES. \"TUNA. TUNA. HAM. TUNA.\" Every Thursday. Since 1989."], ["Norb", "Who's G? Who eats that much TUNA?"], ["Norb", "The GOVERNMENT. They've got her FEEDING them."], ["Mom", "Did you find the blue one?"], ["Norb", "I've found MORE than that, Mother."], ["Mom", "Well, put them all back when you're done."]])
 	_found("bp_lids")
 
 
@@ -64,7 +64,7 @@ func _glove() -> void:
 	if G.did("bp_glove"):
 		g.bark("I'm not opening that drawer again. It's just CARDIGANS. They go all the way DOWN.")
 		return
-	await talk([["Norb", "Jewelry. Coupons. And there's that bowling glove again. With three fingers."], ["Norb", "Mother's got FIVE. I've counted. So it's not HERS."], ["Norb", "And a photo. It's face down. There's a note stuck to the back."], ["Norb", "\"NORBERT. PUT IT DOWN, HON.\""], ["Norb", "..."], ["Norb", "I'm putting it down. How did she KNOW?"], [null, "steps"], ["Mom", "Are you in my room, hon?"], ["Norb", "NO."], ["Mom", "All right, sweetheart."]])
+	await talk([["Norb", "Jewelry. Coupons. And there's that bowling glove again. With three fingers."], ["Norb", "Mother's got FIVE. I've counted. So it's not HERS."], ["Norb", "And a photo. It's face down. There's a note stuck to the back."], ["Norb", "\"NORBERT. PUT IT DOWN, HON.\""], ["Norb", "...I'm putting it down. How did she know?"], [null, "steps"], ["Mom", "Are you in my room, hon?"], ["Norb", "NO."], ["Mom", "All right, sweetheart."]])
 	_found("bp_glove")
 
 
@@ -80,10 +80,10 @@ func _ida() -> void:
 	if G.did("bp_ida"):
 		g.bark("She's already gone back to her page. I'm ON it.")
 		return
-	await talk([["Norb", "Mrs. Hendershot. I need everything you've got on Barbara Plunkett."], ["Mrs. Hendershot", "That's your mother, dear."], ["Norb", "I KNOW that. That's why I'm worried."], ["Mrs. Hendershot", "Thursdays. Twenty four minutes past seven, she goes out, with a casserole. Twenty past ten, she's back. No casserole."], ["Norb", "And where does it GO?"], ["Mrs. Hendershot", "I've always assumed somebody eats it."]])
+	await talk([["Norb", "Mrs. Hendershot. I need everything you've got on Barbara Plunkett."], ["Mrs. Hendershot", "That's your mother, dear."], ["Norb", "I KNOW that. That's why I'm worried."], ["Mrs. Hendershot", "Thursdays. Twenty four minutes past seven, she goes out, with a casserole. Twenty past ten, she's back. No casserole."], ["Norb", "And where does it go?"], ["Mrs. Hendershot", "I've always assumed somebody eats it."]])
 	var i := await pick("bp_ida", ["\"For THIRTY YEARS?\"", "\"Why did nobody TELL me?\"", "\"Does she ever look back?\""])
 	await talk([[["Mrs. Hendershot", "She's a very good cook."]], [["Mrs. Hendershot", "You'd have had to come outside, dear."]], [["Mrs. Hendershot", "Every time. At your window. Then she goes."], ["Norb", "...Checking she's not being FOLLOWED."], ["Mrs. Hendershot", "I expect that's it, dear."]]][i])
-	await talk([["Mrs. Hendershot", "There's four left in the tin, dear."], ["Norb", "Four WHAT?"], ["Mrs. Hendershot", "...It doesn't matter. You're busy. Go on."]])
+	await talk([["Mrs. Hendershot", "There's four left in the tin, dear."], ["Norb", "Four what?"], ["Mrs. Hendershot", "...It doesn't matter. You're busy. Go on."]])
 	_found("bp_ida")
 
 
@@ -91,7 +91,7 @@ func _quill() -> void:
 	if G.did("bp_quill"):
 		g.bark("She's put a finger to her lips. It's her whole ANSWER.")
 		return
-	await talk([["Norb", "Ms. Quill. My mother. What does she READ?"], ["Ms. Quill", "That's private, Mr. Plunkett."], ["Norb", "I'm her next of KIN."], ["Ms. Quill", "She's had the same book out since 1989. She renews it every three weeks. She brings it in to show me it's clean."], ["Norb", "WHAT book?"], ["Ms. Quill", "\"So You're Having Company.\""], ["Norb", "..."], ["Norb", "The COMPANY, Ms. Quill. That's what they call the CIA."], ["Ms. Quill", "It's mostly about napkins."], ["Norb", "That's how DEEP it goes."]])
+	await talk([["Norb", "Ms. Quill. My mother. What does she read?"], ["Ms. Quill", "That's private, Mr. Plunkett."], ["Norb", "I'm her next of KIN."], ["Ms. Quill", "She's had the same book out since 1989. She renews it every three weeks. She brings it in to show me it's clean."], ["Norb", "What book?"], ["Ms. Quill", "\"So You're Having Company.\""], ["Norb", "The COMPANY, Ms. Quill. That's what they call the CIA."], ["Ms. Quill", "It's mostly about napkins."], ["Norb", "That's how DEEP it goes."]])
 	_found("bp_quill")
 
 
@@ -99,13 +99,13 @@ func _dale() -> void:
 	if G.did("bp_dale"):
 		g.bark("He's ironing the folder again. He says it's how she'd want it.")
 		return
-	await talk([["Norb", "Sheriff. Has my mother got a record?"], ["Sheriff Buckley", "Barb? It's the cleanest one I've got. I lent it to her. She sent it back ironed."], ["Norb", "There's got to be SOMETHING."], ["Sheriff Buckley", "There's one call. 1989. She reported her car missing. Then she called back, and said not to worry. They'd only wanted to look at it."], ["Norb", "WHO'D only wanted to look at it?"], ["Sheriff Buckley", "I wrote down \"friends\"."]])
+	await talk([["Norb", "Sheriff. Has my mother got a record?"], ["Sheriff Buckley", "Barb? It's the cleanest one I've got. I lent it to her. She sent it back ironed."], ["Norb", "There's got to be SOMETHING."], ["Sheriff Buckley", "There's one call. 1989. She reported her car missing. Then she called back, and said not to worry. They'd only wanted to look at it."], ["Norb", "Who'd only wanted to look at it?"], ["Sheriff Buckley", "I wrote down \"friends\"."]])
 	if not G.looked.has("sketch"):
 		await talk([["Sheriff Buckley", "I did ask her what they looked like. She went on for two pages. I never got around to the drawing."], ["Norb", "Give me the PENCIL."]])
 		await g.play(FirstGames.play("likeness"))
 		G.looked["sketch"] = true
 		await talk([["Norb", "Dale. That's an ALIEN."], ["Sheriff Buckley", "I put \"out of towner\"."], ["Norb", "And this isn't a DESCRIPTION. It's two pages of COMPLIMENTS."], ["Sheriff Buckley", "She does that. You should see what she wrote about the fella who backed into her."]])
-	if int(G.looked.get("framed", 0)) > 1: await talk([["Sheriff Buckley", "And I've been looking at those photographs of yours. In the GOOD drawer."], ["Norb", "FINALLY. The gnomes? The mailbox?"], ["Sheriff Buckley", "Your mother's in every one, son. Behind it. Holding a dish."], ["Norb", "..."], ["Norb", "I took those MYSELF. I was looking right AT them."]])
+	if int(G.looked.get("framed", 0)) > 1: await talk([["Sheriff Buckley", "And I've been looking at those photographs of yours. In the GOOD drawer."], ["Norb", "FINALLY. The gnomes? The mailbox?"], ["Sheriff Buckley", "Your mother's in every one, son. Behind it. Holding a dish."], ["Norb", "...I took those MYSELF. I was looking right AT them."]])
 	var i := await pick("bp_dale", ["\"And you never DREW it?\"", "\"And you BELIEVED her?\"", "\"What if they've gotten to HER?\""])
 	await talk([[["Sheriff Buckley", "She'd brought a pie, Norbert."]], [["Sheriff Buckley", "Son, if your mother told me I was a teapot, I'd find somewhere to pour."]], [["Sheriff Buckley", "Then they're lucky to have her."], ["Norb", "...That isn't the POINT, Dale."]]][i])
 	_found("bp_dale")
@@ -135,7 +135,7 @@ func _hall() -> void:
 
 
 func _raid() -> void:
-	await talk([[null, "alert"], ["Guard", "ATTENTION. ROUTINE ELBOW INSPECTION. EVERYBODY PLEASE HAVE ALL FOUR ELBOWS READY."], ["Norb", "I've got TWO. I've got two, and one of them CLICKS."], ["Guard", "WE WILL NOT BE INSPECTING THE EXHIBITS. THEY HAVE BEEN THROUGH ENOUGH."], ["Norb", "..."], ["Norb", "There's an armchair over there. \"HUMAN AT REST.\" And it's EMPTY."], ["Norb", "I've done ELEVEN YEARS of this. For NOTHING. I'd have done it for a FRAME."]])
+	await talk([[null, "alert"], ["Guard", "ATTENTION. ROUTINE ELBOW INSPECTION. EVERYBODY PLEASE HAVE ALL FOUR ELBOWS READY."], ["Norb", "I've got TWO. I've got two, and one of them CLICKS."], ["Guard", "WE WILL NOT BE INSPECTING THE EXHIBITS. THEY HAVE BEEN THROUGH ENOUGH."], ["Norb", "There's an armchair over there. \"HUMAN AT REST.\" And it's EMPTY."], ["Norb", "I've done ELEVEN YEARS of this. For NOTHING. I'd have done it for a FRAME."]])
 
 
 func _exhibit() -> void:
@@ -167,7 +167,7 @@ func _exhibit() -> void:
 	await talk([["Little Vleem", "YOU BLINKED."], ["Norb", "..."], ["Little Vleem", "ARE YOU REAL?"]])
 	var i := await pick("exhibit", ["\"No.\"", "\"Are YOU?\"", "\"It's a TRILBY.\""])
 	await talk([[["Little Vleem", "OKAY."], ["Little Vleem", "I AM NOT SUPPOSED TO TALK TO REAL ONES. SO THAT IS GOOD."]], [["Little Vleem", "I THINK SO. I HAVE A LUNCHBOX."], ["Norb", "That's better proof than I'VE got."]], [["Little Vleem", "I KNOW. THE BRIM IS NARROW."], ["Norb", "...You're going to go FAR, kid."]]][i])
-	await talk([["Little Vleem", "THERE IS A SLOT. IT SAYS \"PLEASE GIVE\"."], [null, "item"], ["Little Vleem", "THAT IS FOR YOUR LUNCH."], ["Norb", "..."], ["Norb", "I did a whole shift for Wanda, for eleven dollars. This one, I did SITTING DOWN."], ["Norb", "Right. Mild Street. There WAS a Mild Street. It just wasn't on MY map."]])
+	await talk([["Little Vleem", "THERE IS A SLOT. IT SAYS \"PLEASE GIVE\"."], [null, "item"], ["Little Vleem", "THAT IS FOR YOUR LUNCH."], ["Norb", "...I did a whole shift for Wanda, for eleven dollars. This one, I did SITTING DOWN."], ["Norb", "Right. Mild Street. There WAS a Mild Street. It just wasn't on MY map."]])
 	g.norb.pose = "stand"
 	g.norb.position = Vector3(17.6, 0, 19.0)
 	s.done("exhibited")

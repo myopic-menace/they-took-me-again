@@ -25,7 +25,7 @@ const HENRIETTA := [
 	[["Henrietta", "Good, a voter. Polls are open. They close when I sit down."], ["Norb", "What are we voting on?"], ["Henrietta", "Today's question. There's a new one whenever I've finished counting."], ["Norb", "Who asks for these?"], ["Henrietta", "That was question six. It lost."]],
 	[["Norb", "Do YOU vote?"], ["Henrietta", "I count. You can't do both. You'd start rooting for something."]],
 	[["Henrietta", "I knock on forty doors a week. Thirty of them pretend it's a radio."], ["Norb", "And the other ten?"], ["Henrietta", "Those are radios."]],
-	[["Norb", "What's the margin of ERROR?"], ["Henrietta", "One. It's always one. It depends if you come."]]]
+	[["Norb", "What's the margin of error?"], ["Henrietta", "One. It's always one. It depends if you come."]]]
 const POLLS := [ # [the question, what can be ticked, what she says to each]
 	["\"Should the stop sign say please?\"", ["Yes", "No"], ["Yes. One hundred percent. I'll tell the sign.", "No. One hundred percent. That's a strong feeling about a sign."]],
 	["\"Which is the better chair?\"", ["The one by the window", "The one by the door"], ["The window. I'll let the other one down gently.", "The door. That's an upset. The window's been ahead since spring."]],
@@ -50,9 +50,9 @@ const QUESTIONS := [ # [the card, three answers with the right one first, what h
 	["What's the hardest thing in your body?", ["Tooth enamel", "Your skull", "Your knee"], "Teeth. That's why I keep them where I can SEE them."]]
 
 const TRUMAN := [
-	[["Truman", "Watch the edge. It's two thousand pieces, and they're all sky."], ["Norb", "What's it a picture of?"], ["Truman", "Sky."], ["Norb", "Nothing in it? No planes? No LIGHTS?"], ["Truman", "I'll let you know. I'm not done."]],
+	[["Truman", "Watch the edge. It's two thousand pieces, and they're all sky."], ["Norb", "What's it a picture of?"], ["Truman", "Sky."], ["Norb", "Nothing in it? No planes? No lights?"], ["Truman", "I'll let you know. I'm not done."]],
 	[["Truman", "I flew mail for thirty years. You'd think I'd recognize some of it."]],
-	[["Norb", "How do you tell them APART?"], ["Truman", "By the shape. You stop seeing the blue after a week. Then you go outdoors, and there it is again."]],
+	[["Norb", "How do you tell them apart?"], ["Truman", "By the shape. You stop seeing the blue after a week. Then you go outdoors, and there it is again."]],
 	[["Truman", "There's a man upstate doing the ocean. We write to each other. He's got a boat in his. We don't discuss it."]]]
 const TRUMAN_AFTER := [
 	[["Truman", "It took me a while to sit down again, after that last piece."], ["Norb", "Are you going to frame it?"], ["Truman", "I'm going to have breakfast on it. It's the only table I've got."]],
@@ -63,7 +63,7 @@ const PIECES := [ # [what he's after, three pieces with the right one first, wha
 	["This gap's in the middle. Three knobs pointing in, and one hole.", ["Three holes, and a knob", "Three knobs, and a hole", "Four holes"], ["Other way around. It's what the gap isn't.", "Close. It'd rattle."]]]
 
 const FLOYD := [
-	[["Floyd", "Come in. I'm writing to a company."], ["Norb", "What did they do?"], ["Floyd", "They made a door stop. My door has stopped."], ["Norb", "...That's a COMPLAINT?"], ["Floyd", "No. I thought somebody ought to tell them."]],
+	[["Floyd", "Come in. I'm writing to a company."], ["Norb", "What did they do?"], ["Floyd", "They made a door stop. My door has stopped."], ["Norb", "...That's a complaint?"], ["Floyd", "No. I thought somebody ought to tell them."]],
 	[["Floyd", "People only write when a thing breaks. Think what that does to a man who makes hinges."]],
 	[["Norb", "Do they write back?"], ["Floyd", "The hinge people send a card at Christmas. It opens beautifully."]],
 	[["Floyd", "I buy stamps by the roll. They're very good stamps. I've told them so."]]]
@@ -90,13 +90,13 @@ const CECIL := [
 	[["Cecil", "He goes to the left for yes, and to the right for no. If he goes to the back, he wants to think it over."]],
 	[["Cecil", "I asked him about a new rug in October. He's still at the back."]]]
 const CECIL_AFTER := [
-	[["Cecil", "I haven't told him. He's got a lot of plants depending on him."], ["Norb", "What if the other Prentiss COMES?"], ["Cecil", "Then they can sort it out between them. I'll make coffee."]],
+	[["Cecil", "I haven't told him. He's got a lot of plants depending on him."], ["Norb", "What if the other Prentiss comes?"], ["Cecil", "Then they can sort it out between them. I'll make coffee."]],
 	[["Cecil", "I got the rug. He went to the left."]]]
 const FISH := [ # [what he asks, what the fish does, what's said about it]
-	["\"Is something going on in this town?\"", [["Norb", "He went to the LEFT. That's a yes. That's a WITNESS."], ["Cecil", "He went left because you're standing on the right."], ["Norb", "Then why am I standing on the right? Who PUT me here?"]]],
+	["\"Is something going on in this town?\"", [["Norb", "He went to the LEFT. That's a yes. That's a WITNESS."], ["Cecil", "He went left because you're standing on the right."], ["Norb", "Then why am I standing on the right? Who put me here?"]]],
 	["\"Is Cecil a good tenant?\"", [["Norb", "He's gone behind the castle."], ["Cecil", "..."], ["Cecil", "I was late once. It was one morning. I'd had a dentist."], ["Norb", "He's coming out. He's gone LEFT."], ["Cecil", "Oh, thank goodness."]]],
 	["\"Can I see the lease?\"", [["Norb", "Left. That's a yes."], ["Cecil", "It's in the drawer. My aunt left it. \"The house goes to Prentiss, who has looked after me so well.\" That's him. He was hers."], ["Norb", "...It's typed. There's a letterhead. \"Prentiss and Prentiss, Attorneys At LAW.\""], ["Cecil", "..."],
-		["Cecil", "She did have a lawyer."], ["Norb", "So it's HIS house. The other one's. Has he ever come by?"], ["Cecil", "He sent a card once. It said, \"Hope you're settling in.\" I read it out to the tank."], ["Norb", "..."], ["Norb", "I don't think he minds. I think that's what the card SAID."]]]]
+		["Cecil", "She did have a lawyer."], ["Norb", "So it's his house. The other one's. Has he ever come by?"], ["Cecil", "He sent a card once. It said, \"Hope you're settling in.\" I read it out to the tank."], ["Norb", "...I don't think he minds. I think that's what the card SAID."]]]]
 
 
 # ---------------------------------------------------------------- what's in there
@@ -238,7 +238,7 @@ static func _vote(s: Story) -> void:
 	await Workshop.say(s, [["Henrietta", "That's one vote in. Counting."], ["Henrietta", "..."], ["Henrietta", q[2][i]]])
 	if n + 1 != POLLS.size(): return
 	await Workshop.say(s, [["Henrietta", "That's all five this season. I've got a sticker for that. I had them printed a while ago."], ["Norb", "\"I VOTED FIVE TIMES.\""], ["Norb", "...That's usually a CRIME."],
-		["Henrietta", "I went door to door with those questions, you know. People said, \"Who'd care what I think?\""], ["Norb", "..."], ["Norb", "EVERYBODY should. I've been saying what I think for years."], ["Henrietta", "I know. I can hear it from here. I put you down as likely."]])
+		["Henrietta", "I went door to door with those questions, you know. People said, \"Who'd care what I think?\""], ["Norb", "EVERYBODY should. I've been saying what I think for years."], ["Henrietta", "I know. I can hear it from here. I put you down as likely."]])
 	_won(s, "polls", "A likely voter", "I'm one hundred percent of the electorate. I'm a LANDSLIDE.")
 
 
@@ -279,7 +279,7 @@ static func _round(s: Story) -> void:
 		Purse.earn(g, 5, "For knowing things.")
 	if n + 1 != 3: return
 	await Workshop.say(s, [["Norb", "You knew ALL of those. You could go on the real one."], ["Rhoda", "..."], ["Rhoda", "I did. That's the tape that's in backward."], ["Rhoda", "I buzzed first. Every single time. I was so quick, I hadn't read the question."],
-		["Norb", "What did you say?"], ["Rhoda", "\"Toaster.\" Nine times."], ["Norb", "..."], ["Norb", "Was it ever right?"], ["Rhoda", "Once. They gave me the toaster."], ["Rhoda", "I've learned them all since. I only needed somebody to play."]])
+		["Norb", "What did you say?"], ["Rhoda", "\"Toaster.\" Nine times."], ["Norb", "...Was it ever right?"], ["Rhoda", "Once. They gave me the toaster."], ["Rhoda", "I've learned them all since. I only needed somebody to play."]])
 	_won(s, "quiz", "Half right", "She made me some TOAST. It did all four at once. We CLAPPED.")
 
 
@@ -312,11 +312,11 @@ static func _piece(s: Story) -> void:
 		_sky(HsHomes.at_home(g.place, "jigsaw"))
 		await Workshop.say(s, [["Truman", ["There. Click. That's the best sound there is.", "That's the ground done. There isn't any ground, but that's where it'd be.", "That's it. That's the middle of the sky. I used to have to find it with a compass."][n]]])
 		return
-	await Workshop.say(s, [["Truman", "One left. Just the one. And it isn't here."], ["Truman", "I've had the rug up. I've been through the vacuum. I've written to the ocean man."], ["Norb", "..."], ["Norb", "What does it look like?"], ["Truman", "Blue. About so big. Two knobs."],
-		["Norb", "..."], ["Norb", "I found something like that the first day. It was on my SHOE. I thought it was EVIDENCE."], [func() -> void: Sound.play("tick")], ["Truman", "..."], ["Truman", "Well, would you look at that."]])
+	await Workshop.say(s, [["Truman", "One left. Just the one. And it isn't here."], ["Truman", "I've had the rug up. I've been through the vacuum. I've written to the ocean man."], ["Norb", "What does it look like?"], ["Truman", "Blue. About so big. Two knobs."],
+		["Norb", "...I found something like that the first day. It was on my SHOE. I thought it was EVIDENCE."], [func() -> void: Sound.play("tick")], ["Truman", "..."], ["Truman", "Well, would you look at that."]])
 	HsHomes.put("pieces", 4)
 	_sky(HsHomes.at_home(g.place, "jigsaw"))
-	await Workshop.say(s, [["Norb", "What do we do NOW?"], ["Truman", "Same as I always did. You look at it for a minute, and then you go home."]])
+	await Workshop.say(s, [["Norb", "What do we do now?"], ["Truman", "Same as I always did. You look at it for a minute, and then you go home."]])
 	_won(s, "jigsaw", "Clear skies", "Two thousand pieces, and there's NOTHING in it. I checked. It's the best news I've had all week.")
 
 
@@ -354,9 +354,9 @@ static func _letter(s: Story) -> void:
 			await Workshop.say(s, [["Floyd", ["The lamp people have hung it in the lobby. Next to a photo of a different lamp.", "They used the stamp to send me two stamps. I don't know where this ends.", "They've sent it back. It was still on. The box was warm."][HsHomes.num("letter_b")]],
 				["Norb", "What's THIS one? It's got a stamp on it already. It's an old stamp."], ["Floyd", "That's not to a company."], ["Norb", "..."], ["Floyd", "It's to my brother. \"The door stopped. The lamp's still on.\" I never know how those ones will go over."]])
 			if await Workshop.choose(s, ["Mail it", "Put it back"]) == 0: HsHomes.put("mailed", 1)
-			await Workshop.say(s, [["Norb", "I'm going right past the MAILBOX."], ["Floyd", "..."], ["Floyd", "It's a very good mailbox."]] if HsHomes.num("mailed") else [["Floyd", "It'll keep. It's good paper."], ["Norb", "..."], ["Norb", "It wouldn't cost any more than the LAMP one."], ["Floyd", "..."], ["Floyd", "I'll walk it down myself. If I think about it, I won't."]])
+			await Workshop.say(s, [["Norb", "I'm going right past the MAILBOX."], ["Floyd", "..."], ["Floyd", "It's a very good mailbox."]] if HsHomes.num("mailed") else [["Floyd", "It'll keep. It's good paper."], ["Norb", "It wouldn't cost any more than the LAMP one."], ["Floyd", "..."], ["Floyd", "I'll walk it down myself. If I think about it, I won't."]])
 		3:
-			await Workshop.say(s, [["Floyd", "He wrote back."], ["Norb", "What did he say?"], ["Floyd", "\"So is mine.\""], ["Norb", "..."], ["Norb", "That's three WORDS."], ["Floyd", "He was always the talker."]])
+			await Workshop.say(s, [["Floyd", "He wrote back."], ["Norb", "What did he say?"], ["Floyd", "\"So is mine.\""], ["Norb", "...That's three WORDS."], ["Floyd", "He was always the talker."]])
 			_won(s, "letters", "It got there", "I'm going to write to somebody. I'm going to tell them something WORKS.")
 	HsHomes.put("letters", n + 1)
 	_desk(HsHomes.at_home(g.place, "letters"))
@@ -393,7 +393,7 @@ static func _color(s: Story) -> void:
 		await Workshop.say(s, [["Harriet", l[i][2]], ["Harriet", ["No. We'll try another one when that's dry.", "It isn't that. Leave it with me a few minutes.", "I don't think it's the color."][n]]])
 		return
 	await Workshop.say(s, [["Norb", "There's a part you keep going AROUND."], ["Harriet", "Where?"], ["Norb", "There. By the door frame. Nineteen colors, and there's a stripe with NONE of them on it."], ["Harriet", "..."], ["Harriet", "That was behind the dresser."],
-		["Norb", "It's pencil. \"THREE.\" \"FOUR.\" \"FOUR, IN SHOES.\" It goes up to..."], ["Harriet", "Six foot one. He's in Denver."], ["Norb", "..."], ["Norb", "You don't have to pick a color that goes over it. You can STOP. You just paint up to the edge."],
+		["Norb", "It's pencil. \"THREE.\" \"FOUR.\" \"FOUR, IN SHOES.\" It goes up to..."], ["Harriet", "Six foot one. He's in Denver."], ["Norb", "You don't have to pick a color that goes over it. You can STOP. You just paint up to the edge."],
 		["Harriet", "And leave it showing?"], ["Norb", "It's a MEASUREMENT. You don't paint over your data."], ["Harriet", "..."], ["Harriet", "Hand me the little brush."]])
 	HsHomes.put("coats", 4)
 	_wall(HsHomes.at_home(g.place, "paint"))

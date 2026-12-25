@@ -32,13 +32,13 @@ const NOTES := {
 const DOORS := [
 	[[VOICE, "Is that the DISH? Is it EMPTY?"], ["Norb", "...I was testing it."], [VOICE, "Good! That's what it's FOR, hon! We heard you'd been up all week with your aliens. We said, that boy needs FEEDING."], ["Norb", "This was for ME? On PURPOSE?"], [VOICE, "It's not ours, though! It came to us when the car died! We had it from %s!"]],
 	[[VOICE, "Shh! They're ASLEEP. Both of them. At the same TIME."], ["Norb", "(Is this your DISH?)"], [VOICE, "(No! It came the week we had the twins! There was macaroni in it! I ate it standing up, and I CRIED!)"], ["Norb", "(Where did it come FROM?)"], [VOICE, "(From %s!)"]],
-	[[VOICE, "I know that dish! I broke my leg in 2011! Fell off the roof!"], ["Norb", "What were you DOING up there?"], [VOICE, "Putting up a sign! \"MIND THE ROOF\"!"], [VOICE, "It had tuna in it! I can't STAND tuna! I never told a soul! I had seconds!"], ["Norb", "Who MADE it?"], [VOICE, "Never knew! It was left by %s!"]],
-	[[VOICE, "Oh! It's still going AROUND!"], [VOICE, "That was our first night here. We didn't know anybody. We had one chair. We were taking turns in the chair."], [VOICE, "And there was a knock, and nobody there. Only that."], ["Norb", "How'd you find out who it WAS?"], [VOICE, "We gave it a year, and then we asked everybody. It was %s."]],
+	[[VOICE, "I know that dish! I broke my leg in 2011! Fell off the roof!"], ["Norb", "What were you doing up there?"], [VOICE, "Putting up a sign! \"MIND THE ROOF\"!"], [VOICE, "It had tuna in it! I can't STAND tuna! I never told a soul! I had seconds!"], ["Norb", "Who made it?"], [VOICE, "Never knew! It was left by %s!"]],
+	[[VOICE, "Oh! It's still going AROUND!"], [VOICE, "That was our first night here. We didn't know anybody. We had one chair. We were taking turns in the chair."], [VOICE, "And there was a knock, and nobody there. Only that."], ["Norb", "How'd you find out who it was?"], [VOICE, "We gave it a year, and then we asked everybody. It was %s."]],
 	[[VOICE, "...I haven't seen that since my Helen went."], [VOICE, "I couldn't cook. I could do toast. It turned up every Thursday that month. Something different in it every time, and always that dish."], ["Norb", "..."], [VOICE, "So I learned one thing. Chili. So I could send it on with something IN it. You don't send a dish back empty, son."], ["Norb", "It's... it's empty NOW."], [VOICE, "Well. You've got till you find her."], ["Norb", "HER?"], [VOICE, "That's all I know! Try %s!"]],
 	[[VOICE, "Come up close, dear, where I can see it. Turn it over. ...Well, I never."], [VOICE, "October, 1994. I'd put my back out. I was four days on the kitchen floor. I could see right under the refrigerator."], [VOICE, "And she came in with that. She had her little boy with her. He had a colander on. He told me what the refrigerator was REALLY for. It took an hour."],
-		["Norb", "What did he SAY it was for?"], [VOICE, "Listening."], ["Norb", "...He sounds very BRIGHT."], [VOICE, "It was the week his father went out for solder. She had nothing in that house but noodles, and him. And she made supper for ME."], [VOICE, "Her name's on the bottom, dear. Under the tape. It's always been on the bottom."]],
+		["Norb", "What did he say it was for?"], [VOICE, "Listening."], ["Norb", "...He sounds very BRIGHT."], [VOICE, "It was the week his father went out for solder. She had nothing in that house but noodles, and him. And she made supper for ME."], [VOICE, "Her name's on the bottom, dear. Under the tape. It's always been on the bottom."]],
 ]
-const LAST := [["Norb", "There's more tape. It's the old kind. It's gone brown."], ["Norb", "\"B. PLUNKETT.\""], ["Norb", "That's... that's a very common NAME."], ["Norb", "That's my mother's HANDWRITING. That's how she does her K's."], ["Norb", "..."], ["Norb", "I can't give it back empty."]]
+const LAST := [["Norb", "There's more tape. It's the old kind. It's gone brown."], ["Norb", "\"B. PLUNKETT.\""], ["Norb", "That's... that's a very common NAME."], ["Norb", "That's my mother's HANDWRITING. That's how she does her K's."], ["Norb", "I can't give it back empty."]]
 
 ## At the wrong door. Each says so in a way of its own, and he's told how near he is.
 const NOT_OURS := ["That's not OURS! Ours has a chicken on it!", "Is it full? ...Then it's not for us!", "We had it ONCE! It went off down the street without so much as a goodbye!", "Never seen it! It's a lovely dish! I'd SAY if I had!", "Is it a RAFFLE? What do I win? ...I don't want it!", "No, hon! But you keep GOING!"]
@@ -47,7 +47,7 @@ const GOT := ["It was for ME. Because I'd been up all week. Somebody NOTICED.", 
 	"Their first night in town. One chair. A knock, and nobody there.", "It came every Thursday, the month he lost his wife. You don't send a dish back EMPTY.", "October, 1994. There's a name on the bottom. It's my MOTHER'S."]
 ## What he sends it back with: [his words, what happens].
 const FILL := [
-	["My last tender. The GOOD one.", [["Norb", "It's got something in it. It's only the one."], ["Mom", "Is this out of the bag you hide behind the radio?"], ["Norb", "...You KNOW about the bag?"], ["Mom", "I fill the bag, hon."]]],
+	["My last tender. The GOOD one.", [["Norb", "It's got something in it. It's only the one."], ["Mom", "Is this out of the bag you hide behind the radio?"], ["Norb", "...You know about the bag?"], ["Mom", "I fill the bag, hon."]]],
 	["A drawing. It's the refrigerator. LISTENING.", [["Norb", "It's got something in it. I drew it."], ["Mom", "Oh, it's the Hallorans' refrigerator!"], ["Norb", "How'd you know it was THEIRS?"], ["Mom", "It's got the same ears you gave it the first time, sweetie. I've still got that one."]]],
 	["A note. \"SOURCE: MY MOTHER.\"", [["Mom", "\"Source.\" Is that good, hon?"], ["Norb", "It's the best one there IS."], ["Mom", "..."], ["Mom", "I'm going to have to sit on the counter a minute."]]],
 ]
@@ -175,7 +175,7 @@ static func use(s: Story, id: String) -> bool:
 	if id != "sd_dish": return false
 	g.place.remove("sd_dish")
 	if Seasons.white(g.place): await g.talk([["Norb", "Something's melted a hole in the snow. It's the exact shape of SUPPER."]])
-	await g.talk([["Norb", "It's a casserole. Right next to our own MAILBOX. There's nobody THERE."], ["Norb", "It could be from ANYBODY. There's no NAME on it. ...It's still warm."], ["Norb", "..."], ["Norb", "It was noodles, with the crunchy bits on. I'd just like that WRITTEN DOWN."],
+	await g.talk([["Norb", "It's a casserole. Right next to our own MAILBOX. There's nobody THERE."], ["Norb", "It could be from ANYBODY. There's no NAME on it. ...It's still warm."], ["Norb", "...It was noodles, with the crunchy bits on. I'd just like that WRITTEN DOWN."],
 		["Norb", "There's tape on the lid. \"PLEASE RETURN TO\". And the rest's worn off."], ["Norb", "I can't keep it. It said PLEASE."]])
 	run()
 	Sides.begin(g, SIDE.id)

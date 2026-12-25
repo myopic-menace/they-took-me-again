@@ -30,18 +30,18 @@ const RED := Color("e0442e")
 const AGAIN := {
 	LUNCH: [[LUNCH, "You find him yet?"], ["Norb", "I'm CLOSE."], [LUNCH, "I'd say so."]],
 	RUSH: [["Norb", "You're still HERE."], [RUSH, "I'm late. I've been late since eight. It's a hurry, it's not a DIRECTION."]],
-	YOYO: [[YOYO, "Turn around again."], ["Norb", "WHY?"], [YOYO, "No reason."]],
+	YOYO: [[YOYO, "Turn around again."], ["Norb", "Why?"], [YOYO, "No reason."]],
 }
 const ASK := ["The man in the black coat's got it", "The people with the stripes have got it", "It's on my BACK"]
 const NO := [
-	[["Norb", "The man in the black coat. He's big. He's got my hat. He's got my SOCKS."], ["Norb", "So where IS he? Everybody's seen him. And every time, I was standing right..."], ["Norb", "..."], ["Norb", "I'll start again."]],
+	[["Norb", "The man in the black coat. He's big. He's got my hat. He's got my SOCKS."], ["Norb", "So where IS he? Everybody's seen him. And every time, I was standing right..."], ["Norb", "...I'll start again."]],
 	[["Norb", "They've all got the stripes, so they're all in on it. They hand it along."], ["Norb", "But not one of them had anything in their hands. Except the sandwich. I LOOKED at the sandwich."], ["Norb", "I'll start again."]],
 ]
 const LEAN := ["What sign?", "I've been here the whole TIME", "Have you tried looking at the BENCH?"]
 const LEANT := [
-	[["Norb", "What SIGN?"], [TWEED, "The one you're leaning on, sir."], ["Norb", "Oh. THAT one."]],
+	[["Norb", "What sign?"], [TWEED, "The one you're leaning on, sir."], ["Norb", "Oh. THAT one."]],
 	[["Norb", "I've been here the whole TIME."], [TWEED, "Then you'll have seen who took it."], ["Norb", "Took WHAT? It's right behind me."]],
-	[["Norb", "Have you tried looking at the BENCH?"], [TWEED, "...It wasn't there a minute ago."], ["Norb", "They never ARE."]],
+	[["Norb", "Have you tried looking at the bench?"], [TWEED, "...It wasn't there a minute ago."], ["Norb", "They never ARE."]],
 ]
 const DRY := ["It's dry now. I checked with a PIGEON.", "Four boards. I'll never look at four of anything the same way.", "I'm not sitting down. That's how it got me the LAST time."]
 
@@ -158,7 +158,7 @@ static func use(s: Story, id: String) -> bool:
 ## Mom's the first to say anything about his coat.
 static func first(s: Story, id: String) -> bool:
 	if id != "@" + MOM or not has("mark") or Sides.at(SIDE.id) != Sides.DONE: return false
-	await s.g.talk([[MOM, "Norbert, who's Tew Tniap?"], ["Norb", "WHO? Where did you hear that NAME?"], [MOM, "It's on your coat, hon."], ["Norb", "..."], ["Norb", "He SIGNED it."], [MOM, "Give it here. I've got the good soap out."]])
+	await s.g.talk([[MOM, "Norbert, who's Tew Tniap?"], ["Norb", "Who? Where did you hear that name?"], [MOM, "It's on your coat, hon."], ["Norb", "He SIGNED it."], [MOM, "Give it here. I've got the good soap out."]])
 	sub().erase("mark")
 	G.save()
 	return true
@@ -198,8 +198,8 @@ static func _ask(s: Story, who: String) -> void:
 	var him: Person = p.folk.get(who)
 	g.lock()
 	match who:
-		LUNCH: await g.talk([["Norb", "Did you see anybody go by with a piece of paper?"], [LUNCH, "Sure."], ["Norb", "You SAW him? What's he look like?"], [LUNCH, "Big. Long black coat. Hat."], ["Norb", "What KIND of hat?"], [LUNCH, "Like yours."], ["Norb", "..."], ["Norb", "He's dressed as ME."],
-			[LUNCH, "He's done a good job."], ["Norb", "Which way did he GO?"], [LUNCH, "He came over here."], ["Norb", "HERE? When?"], [LUNCH, "You want half of this?"]])
+		LUNCH: await g.talk([["Norb", "Did you see anybody go by with a piece of paper?"], [LUNCH, "Sure."], ["Norb", "You saw him? What's he look like?"], [LUNCH, "Big. Long black coat. Hat."], ["Norb", "What kind of hat?"], [LUNCH, "Like yours."], ["Norb", "...He's dressed as ME."],
+			[LUNCH, "He's done a good job."], ["Norb", "Which way did he go?"], [LUNCH, "He came over here."], ["Norb", "Here? When?"], [LUNCH, "You want half of this?"]])
 		RUSH:
 			await g.talk([["Norb", "Stop right there. I'm looking for a piece of paper."], [RUSH, "Hold on. Stand still."]])
 			if him:
@@ -209,9 +209,9 @@ static func _ask(s: Story, who: String) -> void:
 			Sound.play("bonk", -12.0)
 			await g.wait(0.8)
 			if him: him.pose = "stand"
-			await g.talk([[RUSH, "Nope. Still tacky."], ["Norb", "TACKY? It's a CLASSIC."], [RUSH, "It says an hour. I'd give it two."], ["Norb", "WHAT says an hour?"], [RUSH, "The paper."], ["Norb", "You've READ it? Where IS it?"], [RUSH, "Right where I read it. I'm late."]])
-		YOYO: await g.talk([[YOYO, "HA!"], ["Norb", "WHAT?"], [YOYO, "Nothing."], ["Norb", "There's a man going around dressed as me. He's got a piece of paper. This is SERIOUS."], [YOYO, "Ha ha ha HA!"], ["Norb", "You KNOW something."], [YOYO, "I'm not allowed to say. My mom says you don't point things out on people."],
-			["Norb", "On WHAT people?"], [YOYO, "Are you gonna sit in anybody's car today?"], ["Norb", "I don't think so. WHY?"], [YOYO, "Good."]])
+			await g.talk([[RUSH, "Nope. Still tacky."], ["Norb", "TACKY? It's a CLASSIC."], [RUSH, "It says an hour. I'd give it two."], ["Norb", "What says an hour?"], [RUSH, "The paper."], ["Norb", "You've READ it? Where IS it?"], [RUSH, "Right where I read it. I'm late."]])
+		YOYO: await g.talk([[YOYO, "HA!"], ["Norb", "What?"], [YOYO, "Nothing."], ["Norb", "There's a man going around dressed as me. He's got a piece of paper. This is SERIOUS."], [YOYO, "Ha ha ha HA!"], ["Norb", "You KNOW something."], [YOYO, "I'm not allowed to say. My mom says you don't point things out on people."],
+			["Norb", "On what people?"], [YOYO, "Are you gonna sit in anybody's car today?"], ["Norb", "I don't think so. Why?"], [YOYO, "Good."]])
 	sub()[KEYS[who]] = 1
 	if him and p.folk.get(who) == him:
 		him.face_to(him.position * 2.0 - _eye(g, him)) # they turn around, and there it is
@@ -239,7 +239,7 @@ static func _eye(g: Game, him: Person) -> Vector3:
 static func _think(s: Story) -> void:
 	var g := s.g
 	g.lock()
-	if not has("no"): await g.talk([["Norb", "Big. Black coat. My hat. Everybody's seen him, and everybody's READ it. Nobody's got it."], ["Norb", "So where's the PAPER?"]])
+	if not has("no"): await g.talk([["Norb", "Big. Black coat. My hat. Everybody's seen him, and everybody's READ it. Nobody's got it."], ["Norb", "So where's the paper?"]])
 	var i := await g.ask(ASK)
 	if g.robot and has("no"): i = 2
 	g.hush()
@@ -258,7 +258,7 @@ static func _think(s: Story) -> void:
 	tick(g, 0.0)
 	g.norb.turn(0.0)
 	await g.wait(0.4)
-	await g.talk([["Norb", "GOT it."], ["Norb", "\"WET PAINT. BACK IN AN HOUR.\""], ["Norb", "..."], ["Norb", "I'm the MAN."]])
+	await g.talk([["Norb", "GOT it."], ["Norb", "\"WET PAINT. BACK IN AN HOUR.\""], ["Norb", "I'm the MAN."]])
 	g.cam(g.place.things.sd_pa_bench.at + Vector3(0, 0.5, 0), 5.0)
 	await g.wait(0.8)
 	await g.talk([["Norb", "Four boards."], ["Norb", "It's not an organization. It's a BENCH."], ["Norb", "I took the sign. And then everybody in town sat DOWN."]])

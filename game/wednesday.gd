@@ -51,7 +51,7 @@ func steps() -> Array:
 				if not G.did("no_mouse"):
 					await s._chat("Mom")
 					return
-				await g.talk([["Norb", "Mother. Who was in my basement?"], ["Mom", "Oh! Two nice young men. Such soft voices. I gave them meatloaf."], ["Norb", "What did they LOOK like?"], ["Mom", "You know, I couldn't tell you. I was looking right at them."], ["Mom", "They were sort of... beige."],
+				await g.talk([["Norb", "Mother. Who was in my basement?"], ["Mom", "Oh! Two nice young men. Such soft voices. I gave them meatloaf."], ["Norb", "What did they look like?"], ["Mom", "You know, I couldn't tell you. I was looking right at them."], ["Mom", "They were sort of... beige."],
 					["Norb", "The Men in BLACK, Mother?"], ["Mom", "No, hon. Beige. It was very slimming."], ["Mom", "They left a card. They asked me not to read it, so I had it laminated."]])
 				g.give("card")
 				await g.talk([["Norb", "\"BUREAU OF NOT ALIENS. WE WEREN'T HERE.\" And an address, crossed out."], ["Norb", "If anyone saw which way they went, it's the woman who's never once looked away."]])
@@ -61,7 +61,7 @@ func steps() -> Array:
 		"on": {"@Mrs. Hendershot": func() -> void:
 			await g.talk([["Mrs. Hendershot", "9:02 AM. Beige car. Two men, beige. They parked PROPERLY. I didn't like it."], ["Norb", "Did you get the plate?"], ["Mrs. Hendershot", "I got a photo, a sketch, and a rubbing."], ["Norb", "Show me EVERYTHING."]])
 			var saw := await g.play(FirstGames.play("numberplate"))
-			await g.talk(([["Mrs. Hendershot", "It took ME one look, dear. But I've had the practice."]] if saw < 0.7 else []) + [["Norb", "\"N0T-1.\" ...NOT ONE. Not one WHAT?"], ["Mrs. Hendershot", "I've got it written down here too, dear. In ink. With the time."], ["Norb", "You had it WRITTEN DOWN?"], ["Mrs. Hendershot", "You were enjoying yourself."], ["Norb", "...Ida, you're wasted on begonias."],
+			await g.talk(([["Mrs. Hendershot", "It took ME one look, dear. But I've had the practice."]] if saw < 0.7 else []) + [["Norb", "\"N0T-1.\" ...NOT ONE. Not one WHAT?"], ["Mrs. Hendershot", "I've got it written down here too, dear. In ink. With the time."], ["Norb", "You had it written down?"], ["Mrs. Hendershot", "You were enjoying yourself."], ["Norb", "...Ida, you're wasted on begonias."],
 				["Mrs. Hendershot", "They went out to Route 9. By the mattress stores."], ["Norb", "...The mattress stores."], ["Mrs. Hendershot", "Two of them. Side by side. I've watched for thirty years and I've never seen anybody carry out a mattress. Not in daylight, dear."], ["Norb", "I KNEW it. I've ALWAYS known it. I've got a PAMPHLET."], ["Mrs. Hendershot", "Will you take a cookie for the bus?"], ["Norb", "There's no TIME."], ["Mrs. Hendershot", "No. Well. They keep, dear."]])
 			s.done("plate")}},
 
@@ -251,7 +251,7 @@ func steps() -> Array:
 			await say("Agent Taupe", "There's nobody here. Sir, there's nobody... wait.")
 			await say("Agent Beige", "The hat. The socks. It's HIM.")
 			await say("Agent Taupe", "TruthHound_88?")
-			await say("Norb", "...You READ them?")
+			await say("Norb", "...You read them?")
 			await say("Agent Beige", "Every Wednesday. Out loud. We've had them bound.")
 			await say("Norb", ["It's report 88. Somebody's kept their place. With a ribbon. With a CLOVER.", "It's all the hums. They've put my hums TOGETHER. There's footnotes.", "\"Gnomes: see Lawns. Lawns: see Gnomes.\" That's... that's how I'd have done it."][await g.ask(["(Open the one with a ribbon in it.)", "(Open the thickest one.)", "(Look something up in the index.)"])])
 			await say("Agent Taupe", "Report 114. The geese. I had to go and stand in the corridor.")
@@ -345,8 +345,8 @@ func _last_bus() -> void:
 	g.face(g.norb, k)
 	g.loose()
 	await g.talk([["The Mattress King", "Is this the line?"], ["Norb", "It's a bench."], ["The Mattress King", ["Somebody was HUMMING under bed four. All afternoon. I didn't sell a thing.", "Somebody was walking around under bed four. Then they were SKIPPING.", "Somebody was shouting about a duck. Under bed four. For an HOUR."][int(G.choices.get("report", 0)) % 3]], ["Norb", "...There's nothing under there."], ["The Mattress King", "That's what the two gentlemen said."],
-		["The Mattress King", "You lay down on all of them today. I went home at lunch and told my mother."], ["Norb", "Do you ever SELL one?"],
-		["The Mattress King", "Once. In 1989. A lady came in at midnight, in curlers. She wanted eight and a half feet of it."], ["Norb", "Who's eight and a half feet TALL?"], ["The Mattress King", "A friend who was staying over, she said. She paid in casserole."], ["Norb", "...In CURLERS."]])
+		["The Mattress King", "You lay down on all of them today. I went home at lunch and told my mother."], ["Norb", "Do you ever sell one?"],
+		["The Mattress King", "Once. In 1989. A lady came in at midnight, in curlers. She wanted eight and a half feet of it."], ["Norb", "Who's eight and a half feet tall?"], ["The Mattress King", "A friend who was staying over, she said. She paid in casserole."], ["Norb", "...In CURLERS."]])
 	G.looked["nine"] = true
 	var i := await g.ask(["\"What kind of casserole?\"", "\"Which way did she go?\"", "\"It was a good store today.\""])
 	await g.talk([[["The Mattress King", "Tuna, sir. I wrote it on the receipt."], ["Norb", "Lots of people make tuna. It's a very popular FISH."]], [["The Mattress King", "Up, sir. I've always said \"up the road\". But it was more just up."]],

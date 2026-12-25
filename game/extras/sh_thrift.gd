@@ -15,7 +15,7 @@ const NEWS := {"sh_th": {"when": ["card", 9], "in": "pudding", "thing": "sh_th_d
 const MEDALS := {"sh_coat": ["Out Of Pocket", "I read all the notes, and I put every one of them back. That's not snooping. That's being a LIBRARY.", "Read all ten notes in the brown coat at Second Helpings."]}
 const FACTS := ["The first people to wear secondhand clothes were everybody. There was only the one BEAR.", "Every lost sock's got a brother somewhere, telling people he's an only CHILD.",
 	["@Bernadine", "She can tell you who gave anything in here, and why. She doesn't. She just raises one EYEBROW."], ["@Bernadine", "She's never thrown out a photograph. There's a whole wall of other people's uncles. She says good morning to them."]]
-const HELLO := [["Bernadine", "Come in, sugar. Are you dropping off, or picking up?"], ["Norb", "I'm investigating."], ["Bernadine", "Picking up, then."], ["Norb", "Is any of this STOLEN?"], ["Bernadine", "It's donated."], ["Norb", "And nobody's ASKED for any of it back?"],
+const HELLO := [["Bernadine", "Come in, sugar. Are you dropping off, or picking up?"], ["Norb", "I'm investigating."], ["Bernadine", "Picking up, then."], ["Norb", "Is any of this stolen?"], ["Bernadine", "It's donated."], ["Norb", "And nobody's asked for any of it back?"],
 	["Bernadine", "Sugar, your mother brings me a bag every spring."], ["Norb", "...What's in it?"], ["Bernadine", "Things you haven't noticed."]]
 const TALK := [
 	[["Bernadine", "A man bought a lamp on Monday. He donated it on Wednesday. He bought it again this morning."], ["Norb", "What does he want?"], ["Bernadine", "I think he likes the drive."]],
@@ -85,7 +85,7 @@ static func _coat(s: Story) -> void:
 	await g.say("Norb", SAID[n])
 	if n == NOTES.size() - 1:
 		await g.say("Bernadine", "You can read it, sugar. Everybody has. Why do you think nobody'll buy it?")
-		await g.say("Norb", "You KNEW?")
+		await g.say("Norb", "You knew?")
 		await g.say("Bernadine", "Who do you think keeps it on the end of the rack?")
 	g.hush()
 	g.loose()
