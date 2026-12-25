@@ -12,6 +12,8 @@ const MEDALS := {
 	"cn_sit": ["She Never Got Up", "A whole evening. She had her FEET up. I've got a PHOTO.", "Give Mom a whole evening off without her once getting up."]}
 const NEWS := {"ch10": {"when": ["after", 999], "case": "ch10", "say": ["There's something wrong with my cake", "I've had another look at it. I've COUNTED. It's in The Files ({board})."]}}
 const FACTS := [
+	"The heat from ONE person is about a hundred watt bulb. A surprise party's an OVEN with hats on.",
+	"Most of the light in a candle flame is glowing SOOT. For a thousand years, people read by DIRT.",
 	"\"Happy Birthday\" was by two sisters from Kentucky. It was called \"Good Morning To All\". It didn't have a CAKE in it.",
 	"Put twenty three people in a room, and it's about EVENS that two of them share a birthday. That's MATH.",
 	"The candle doesn't burn. The wax turns into GAS, and the gas burns. I've been saying it's gas for YEARS.",
@@ -192,10 +194,12 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			for i in 14: m.ball(Vector3(cos(i * TAU / 14) * 0.31, 1.03, sin(i * TAU / 14) * 0.31), Vector3(0.035, 0.03, 0.035), Color("e8708a") if i % 2 else Color("fff4f6"))
 			_stub(m, Vector3(0, 1.01, 0), o.has("lit"))
 		"cn_step": # one candle, on a saucer, on the step
-			m.size = Vector3(0.4, 0.3, 0.4)
-			m.cyl(Vector3(0, 0.03, 0), 0.15, 0.15, 0.02, Color("f4f0e6"), 0, 0, 18).cyl(Vector3(0, 0.05, 0), 0.09, 0.09, 0.06, Color("f8d8e0"), 0, 0, 14)
+			m.size = Vector3(0.9, 0.46, 2.4)
+			m.box(Vector3(0, 0.22, 0), Vector3(0.9, 0.44, 2.4), Color("9a958c"), 13)
+			m.at(Vector3(0.22, 0.44, 0)).cyl(Vector3(0, 0.03, 0), 0.15, 0.15, 0.02, Color("f4f0e6"), 0, 0, 18).cyl(Vector3(0, 0.05, 0), 0.09, 0.09, 0.06, Color("f8d8e0"), 0, 0, 14)
 			_stub(m, Vector3(0, 0.11, 0), o.has("lit"))
-			if o.has("lit"): m.light(Vector3(0, 0.45, 0), Color("ffb860"), 2.6, 4.5)
+			m.at()
+			if o.has("lit"): m.light(Vector3(0.22, 0.89, 0), Color("ffb860"), 2.6, 4.5)
 		_: return false
 	return true
 
@@ -432,6 +436,10 @@ func _party() -> void:
 	p._mark_paths()
 
 
+func _arms_down() -> void:
+	for q: Array in HERE: g.place.folk[q[0]].pose = "stand"
+
+
 func _hide() -> void:
 	await _open()
 	await talk([["Dad", "I've left you the last eight. It was only right."], ["Norb", "I've GOT it. Nobody talk. It's going out of my EAR."]])
@@ -457,15 +465,17 @@ func _hide() -> void:
 	Sound.play("cheer")
 	await g.wait(0.5)
 	g.loose()
-	await talk([["Everybody", "SURPRISE!"], ["Mom", "Oh! Oh, my goodness!"], ["Mom", "Oh, isn't this lovely? Whose birthday is it? I don't have a CARD."], ["Norb", "It's YOURS, Mother."], ["Mom", "..."], ["Mom", "No, sweetie. It's yours."], ["Norb", "It was yours FIRST."], ["Mom", "..."], ["Mom", "Who told you?"], ["Norb", "A cake."], ["Dad", "Happy birthday, Barb. I'm a little late."], ["Mom", "Oh, you silly things. All of you. Look at you all, you must be STARVING. I'll just get some plates..."], ["Norb", "SIT DOWN, MOTHER."]])
-	for q: Array in HERE: g.place.folk[q[0]].pose = "stand"
+	await talk([["Everybody", "SURPRISE!"], ["Mom", "Oh! Oh, my goodness!"], ["Mom", "Oh, isn't this lovely? Whose birthday is it? I don't have a CARD."], ["Norb", "It's YOURS, Mother."], [_arms_down], ["Mom", "..."], ["Mom", "No, sweetie. It's yours."], ["Norb", "It was yours FIRST."], ["Mom", "..."], ["Mom", "Who told you?"], ["Norb", "A cake."], ["Dad", "Happy birthday, Barb. I'm a little late."], ["Mom", "Oh, you silly things. All of you. Look at you all, you must be STARVING. I'll just get some plates..."], ["Norb", "SIT DOWN, MOTHER."]])
+	_arms_down()
 	var sit := CandleGames.play("sit")
 	sit.o["out"] = {}
 	await g.play(sit)
 	var ups := int(sit.o.out.get("ups", 0))
 	g.lock()
 	mom.position = Vector3(7.0, 0, 6.6)
-	mom.turn(deg_to_rad(230), true)
+	mom.turn(deg_to_rad(300), true)
+	mom.pose = "sit"
+	if not g.place.things.has("cn_chair"): g.place.put("chair", 7.0, 6.6, 300, {}, {"id": "cn_chair", "free": true})
 	g.loose()
 	await talk([["Mom", "I sat DOWN." if ups == 0 else "I nearly sat down the whole time." if ups < 3 else "I've never sat down so many times."], ["Mrs. Hendershot", "Forty one minutes. I've put it in PEN."], ["Wanda", "Here you go, Barb. It's hot. You didn't make it."], ["Mom", "Oh, that IS nice."], ["Wanda", "And there's cake. It's round."], ["Mom", "I'll have the... where's the end?"], ["Norb", "There ISN'T one. It's a circle. It's ALL middle. I did the GEOMETRY."], ["Mom", "..."], ["Mom", "Then I'll have a little of the middle."],
 		["Dad", "There's this, as well. It was wrapped. It was in a blanket."], ["Mom", "Oh, you FOUND it. I didn't like to say I'd kept it."], ["Dad", "I got the solder, Barb."], ["Dad", "Push it down."], [null, "clunk"]])
@@ -491,12 +501,12 @@ func _yard() -> void:
 	for id: String in ["momcar"]: if p.things.has(id): p.remove(id)
 	for n: String in ["Mom", "Dad"]: p.drop(n)
 	_put("Mom", 20.8, 31.9, 90, "sit")
-	if not p.things.has("cn_one"): p.put("cn_step", 21.35, 31.2, 0, {}, {"id": "cn_one", "free": true})
+	if not p.things.has("cn_one"): p.put("cn_step", 20.75, 31.3, 0, {}, {"id": "cn_one", "free": true})
 
 
 func _light(on: bool) -> void:
 	g.place.remove("cn_one")
-	g.place.put("cn_step", 21.35, 31.2, 0, {"lit": 1} if on else {}, {"id": "cn_one", "free": true})
+	g.place.put("cn_step", 20.75, 31.3, 0, {"lit": 1} if on else {}, {"id": "cn_one", "free": true})
 
 
 ## The back door, kept shut while they're sat next to it. It'd swing out across him.

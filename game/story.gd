@@ -3450,6 +3450,7 @@ func _wanda_falls() -> void:
 	g.hush()
 	g.loose()
 	_falling = false
+	g.walk(w, WANDA, 1.6) # or she's stood on top of whoever he goes to next
 	_sign("@Wanda")
 
 
@@ -3533,7 +3534,7 @@ func _six() -> Array:
 			_missed = 0
 			_loose_ones = []
 			for q: Array in LOOSE: _loose_ones.append(g.place.put(q[0], q[1], q[2], 0, {}, {"free": true, "y": 1.0}))
-			for q: Array in [["Sheriff Buckley", 94.2, 34.0, 60, "stand"], ["Mrs. Hendershot", 98.8, 34.6, 300, "arms"], ["Wanda", WANDA.x, WANDA.z, 270, "stand" if G.did("sig_wanda") else "float"], ["Kiran", 94.0, 30.6, 90, "arms"], ["Brad", 97.6, 27.9, 0, "cower"], ["Gus", 92.8, 36.6, 100, "cheer"], ["Ms. Quill", 100.2, 35.8, 280, "stand"], ["Dot", 95.2, 36.6, 20, "stand"]]:
+			for q: Array in [["Sheriff Buckley", 94.2, 34.0, 60, "stand"], ["Mrs. Hendershot", 98.8, 34.6, 300, "arms"], ["Wanda", WANDA.x, WANDA.z, 270, "stand" if G.did("sig_wanda") else "float"], ["Kiran", 94.0, 30.6, 90, "arms"], ["Brad", 97.6, 27.9, 0, "cower"], ["Gus", 92.8, 36.6, 100, "cheer"], ["Ms. Quill", 101.8, 34.4, 280, "stand"], ["Dot", 95.2, 36.6, 20, "stand"]]:
 				g.place.person(q[0], q[1], q[2], q[3], q[4])
 			g._hover(Vector3(96.0, 10.0, 26.0)),
 		"run": func() -> void:
@@ -3541,9 +3542,10 @@ func _six() -> Array:
 			g.dress("shoes", "")
 			g.lock()
 			g.ui.fade(0.0, 1.2)
-			g.cam(Vector3(96, 0, 31), 17.0)
+			g.cam(Vector3(96, 5, 28), 23.0) # what they're all looking at, and then them
 			await g.wait(1.2)
 			await say("Loudspeaker", "GOOD MORNING, PUDDING FALLS. YOU ARE BEING REPOSSESSED. PLEASE REMAIN PORTABLE.")
+			g.cam(Vector3(96, 0, 31), 17.0)
 			await say("Sheriff Buckley", "Nobody panic. That's just a real big... gas... with windows.")
 			await say("Norb", "People of Pudding Falls! It's me! TruthHound!")
 			await say("Wanda", "Who?")
@@ -3704,8 +3706,10 @@ func _six() -> Array:
 			g.hush()
 			await g.wait(1.6)
 			await say("Little Vleem", "...woo.")
-			for n: String in ["Glorna", "Plorb"]:
+			for n: String in ["Mom, bowling", "Glorna", "Zib", "Plorb"]:
 				if g.place.folk.has(n): g.place.folk[n].pose = "stand"
+			for n: String in ["Vleem", "Vleem 2", "Little Vleem"]:
+				if g.place.folk.has(n): g.place.folk[n].pose = "sit"
 			g.norb.pose = "stand"
 			await say("Plorb", "I still have to stamp it. It's a very loud stamp.")
 			g.hush()
@@ -3780,7 +3784,10 @@ func _six() -> Array:
 	{"id": "after", "place": "basement", "spot": "room", "hour": 15.0, "title": ["A FEW THURSDAYS LATER", "The Command Center"], "goal": "", "sub": "",
 		"cast": func() -> void:
 			if G.place == "basement":
-				g.place.person("Zib", 7.2, 3.4, 200)
+				var chair: bool = G.flags.get("ending", "") == "zib" # he's put one out for him
+				g.place.person("Zib", 7.3, 4.5, 270, "sit" if chair else "stand")
+				if chair and not g.place.things.has("zib_chair"):
+					g.place.put("chair", 7.3, 4.5, 270, {}, {"id": "zib_chair", "free": true, "name": "Zib's chair", "look": "It's got his name on it. I laminated it."})
 				g.place.unlock("storage_door")
 			elif G.place == "home":
 				g.place.person("Glorna", 66.4, 12.6, 0),
@@ -3810,7 +3817,7 @@ func _where_he_lives() -> Array:
 ## What he kept, on the ground, in the daylight.
 func _sunup() -> void:
 	g.lock()
-	g.cam(Vector3(96.5, 0, 33.0), 15.0)
+	g.cam(Vector3(96, 5, 28), 23.0)
 	g.ui.fade(0.0, 1.4)
 	await g.wait(1.4)
 	await say("Loudspeaker", "PUDDING FALLS IS RETURNED WITH THANKS. PLEASE CHECK THAT YOU HAVE ALL OF YOUR BELONGINGS.")
@@ -3828,7 +3835,8 @@ func _sunup() -> void:
 		Sound.play("whoosh")
 		var away := create_tween()
 		away.tween_property(g._saucer, "position", Vector3(84.0, 34.0, -8.0), 3.0).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
-	await g.wait(1.2)
+	await g.wait(1.8)
+	g.cam(Vector3(96.5, 0, 33.0), 15.0)
 	await say("Sheriff Buckley", "Well. That cleared up.")
 	await say("Brad", "I didn't film it. Any of it. I've got forty minutes of my own SHOES.")
 	await say("Kiran", "We open at nine. You're going to come in and touch everything, aren't you?")
@@ -3847,6 +3855,7 @@ func _sunup() -> void:
 	await say("Mom", "They're going, hon. Don't you want to look? You always look.")
 	await say("Norb", "I've seen them.")
 	g.norb.face_to(Vector3(99.6, 0, 25.8))
+	g.cam(Vector3(98.6, 1.0, 28.6), 12.0) # all of it, up to the top
 	await g.wait(0.8)
 	await say("Norb", "...Mom? Has that tree always been there?")
 	await say("Mom", "Thirty four years, Norbert.")
@@ -3870,11 +3879,11 @@ func _court() -> void:
 	p.person("Zib", 19.4, 11.0, 300)
 	p.person("Plorb", 20.6, 8.6, 300)
 	p.person("Guard", 25.6, 9.0, 270)
-	p.person("Vleem", 8.0, 14.3, 180, "sit")
-	p.person("Vleem 2", 11.0, 14.3, 180, "sit")
-	p.person("Vleem 3", 21.0, 14.3, 180, "sit")
-	p.person("Little Vleem", 24.0, 14.3, 180, "sit")
-	p.person("Blurna", 24.4, 16.5, 180, "sit")
+	p.person("Vleem", 8.0, 14.85, 180, "sit")
+	p.person("Vleem 2", 24.0, 14.85, 180, "sit")
+	p.person("Vleem 3", 21.0, 14.85, 180, "sit")
+	p.person("Little Vleem", 11.0, 14.85, 180, "sit")
+	p.person("Blurna", 24.4, 17.05, 180, "sit")
 	if p.folk.has("Vleem"):
 		for n: String in ["Vleem", "Vleem 2", "Vleem 3", "Little Vleem", "Blurna", "The Auditor"]:
 			p.folk[n].set_meta("always", true)
