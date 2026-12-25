@@ -40,7 +40,7 @@ static func job() -> ShJob: return Tune.new()
 static func uses(s: Story, id: String) -> bool:
 	var g := s.g
 	match id:
-		"sh_tune": await Shops.work(s, "mu", Tune.new(), ["They're all a bit out. If they play together, it might cancel.", "That's not bad. There's a ukulele crying, but they do that.", "Every one. You've got an EAR, kid. Now you'll never enjoy a parade again."])
+		"sh_tune": await Shops.work(s, "mu", Tune.new(), ["They're all a little off. If they play together, it might cancel.", "That's not bad. There's a ukulele crying, but they do that.", "Every one. You've got an EAR, kid. Now you'll never enjoy a parade again."])
 		"sh_wail": await Shops.buy(s, "wail")
 		"sh_guitars": g.bark(Fresh.of(["They're on the wall so people can't TOUCH them. It's a museum of not yet.", "That one's got twelve strings. That's six for him, and six for his LAWYER.", "I plucked one. Inez said, \"E.\" She was in the BACK."]))
 		"sh_piano":

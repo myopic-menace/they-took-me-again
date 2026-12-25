@@ -16,8 +16,12 @@ const TELL := 25
 
 const EXPLAINS := {
 	"any": [
+		"A sourdough starter gets fed every day, and it never leaves the house. Nobody calls IT a shut in.",
+		"A street sign tells you where you are. It never says how it KNOWS.",
 		"Ring toss is just PARKING. For rings.",
 		"A sign-up sheet's only a sheet till the first name. Then it's a TREATY.",
+		"Clouds have been seeded since 1946. They'll TELL you that. It's in the library. Nobody ever checks it out.",
+		"Peas are never lonely. I find that very restful in a vegetable.",
 		"Well, ACTUALLY, it's a trilby.", "A common misconception. Let me explain.", "There are fourteen kinds of saucer. One:", "First, some background on the Roswell filing system.",
 		"You'd know this if you'd read my pamphlet.", "I'll keep it brief. It began in 1947.", "No, see, a tomato is legally a vegetable.", "It's pronounced \"jif\". I have a chart.",
 		"Technically, Frankenstein was the landlord.", "I timed it. It's four minutes, if you hold your questions.", "Page one. There are sixty one pages.", "You're nodding. That's good. Keep NODDING.",
@@ -368,7 +372,7 @@ const EXPLAINS := {
 	"moon": ["One sixth gravity. I weigh forty eight pounds. I've never felt so much like a CHILD.", "There's no wind. So who's been moving the FLAG? Me. I moved it. It was CROOKED."],
 	"concon": ["A convention's just a town where everybody's read the same book.", "That's not the original belt. The original's got a SCUFF. I could draw you the scuff.", "Technically, the captain never says that line. He says it with the words the other way AROUND."],
 	"@Mom": [
-		"Mother, a basement isn't \"downstairs\". It's SUBTERRANEAN.", "You don't have to separate the whites, Mother. That's what they WANT.", "I've worked out what you'd save if I didn't move out. It's in a SPREADSHEET.",
+		"Mother, a basement isn't \"downstairs\". It's SUBTERRANEAN.", "You don't have to separate the whites, Mother. The SOAP companies started that.", "I've worked out what you'd save if I didn't move out. It's in a SPREADSHEET.",
 		"A crust's just bread that's seen some things. ...Yes. Cut them off anyway.", "Technically, Mother, I'm the man of the house. You're the rest of it.", "Thirty four's the new nineteen. I read it. I WROTE it, and then I read it.",
 	],
 	"@Wanda": ["Coffee isn't a bean, Wanda. It's a SEED. I'll give you a moment. With the menu.", "\"Bottomless.\" I tested that. There was a bottom. It was CLOSING TIME.", "The special isn't special if it's every day, Wanda. Then it's just the REGULAR.", "You carry those plates like a woman who's been to WAR. With plates."],

@@ -118,5 +118,5 @@ static func robot(g: Game) -> void:
 		for q: Dictionary in Traffic.legs(p):
 			if Traffic.blocked(p, q.a, q.b): push_error("ROBOT FAILED: %s is standing in %s, between %s and %s" % [Traffic.culprit(p, q.a, q.b), q.name, q.a, q.b])
 		for n: Node3D in l:
-			if p.path(g.norb.position, n.position + Vector3(0, 0, 2.0)).is_empty(): push_error("ROBOT FAILED: nobody can walk round the car at %s" % n.position)
+			if p.path(g.norb.position, n.position + Vector3(0, 0, 2.0)).is_empty(): push_error("ROBOT FAILED: nobody can walk around the car at %s" % n.position)
 		print("LF: %d of %d bays full at %s" % [l.size(), p.get_meta("lf_bays").size(), h])

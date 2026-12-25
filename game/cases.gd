@@ -635,16 +635,16 @@ const TOWN := [
 		"truth": "Nobody's stealing socks. Somebody's keeping the lonely ones company.", "end": "The box with my name on it has a second label. \"DELIVER TUESDAY. HE'LL NEED THEM. N.P.\""},
 
 	# ---------------------------------------------------------------- things that are only what they are
-	{"id": "loaf", "from": 1, "title": "What's In The Meatloaf", "lead": "I've eaten it four thousand times. There's something IN it. It's warm. It's sweet. It makes me feel SAFE. That's a SEDATIVE.",
+	{"id": "loaf", "from": 1, "title": "What's In The Meatloaf", "lead": "I've eaten it four thousand times. There's a secret ingredient. If the frozen food people ever get hold of it, she's FINISHED. I've got to find it first.",
 		"stops": [
-			{"at": "stove", "hint": "Start at the source. Mom's stove, in the kitchen.", "talk": [["Norb", "It's simmering. It's always simmering. She never writes anything down."], ["Norb", "It smells like being six. What KIND of chemical smells like being SIX?"]]},
+			{"at": "stove", "hint": "Start at the source. Mom's stove, in the kitchen.", "talk": [["Norb", "It's simmering. It's always simmering. She never writes anything down."], ["Norb", "It smells like being six. How do you get THAT in a pan?"]]},
 			{"at": "fridge", "hint": "Take a sample. The fridge.", "talk": [["Norb", "One sample. For science."], ["Norb", "...And a second sample. To check the first one."], ["Norb", "The science is going very well."]]},
 			{"at": "tupper", "hint": "There might be a recipe. Look in the Tupperware.", "talk": [["Norb", "There's a card, under the lids. \"MEATLOAF. BEEF. ONION. EGG. AND...\""], ["Norb", "And then it's just a heart. She's REDACTED it. With a HEART."]]}],
-		"at": "@Mom", "hint": "Confront the chef.", "talk": [["Norb", "Mom. I know about the loaf."], ["Mom", "Did you find the hair, hon? That's mine."]],
-		"q": ["It's a SEDATIVE", "It's from SPACE", "It's KETCHUP"], "right": 2,
-		"wrong": ["You fell asleep because it was four in the morning, honey.", "Only the onions, hon. I'm kidding. Eat.", ""],
+		"at": "@Mom", "hint": "Ask the chef.", "talk": [["Norb", "Mom. I know about the loaf."], ["Mom", "I should hope so, hon. You've had four slices."]],
+		"q": ["It's CINNAMON", "It's from SPACE", "It's KETCHUP"], "right": 2,
+		"wrong": ["I tried cinnamon once, honey. In 1994. We had pancakes.", "Only the onions, hon. I'm kidding. Eat.", ""],
 		"after": [["Mom", "It's ketchup, honey. It's always been ketchup."], ["Norb", "Then what's the HEART for?"], ["Mom", "That's how long it needs. It's about one song. So I hum one."], ["Norb", "What song?"], ["Mom", "The one that used to get you to sleep."], ["Norb", "...Could you hum it now? For the FILE."]],
-		"truth": "Beef, onion, egg, ketchup, and one song. It isn't a sedative. It's just home.", "end": "There's a second card behind the first. \"MEATLOAF FOR ONE HUNDRED. TUESDAY. HE MUSTN'T SMELL IT. N.P.\""},
+		"truth": "Beef, onion, egg, ketchup, and one song. The frozen food people can have the list. They'll never get the song.", "end": "There's a second card behind the first. \"MEATLOAF FOR ONE HUNDRED. TUESDAY. DON'T LET HIM SMELL IT. N.P.\""},
 
 	{"id": "hatgnome", "from": 4, "title": "Hat A Gnome", "lead": "There's a stall at the fair. You throw hats at gnomes. Nobody's won since 1988. The prize is under a cloth. WHY'S IT UNDER A CLOTH?",
 		"stops": [

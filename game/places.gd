@@ -184,7 +184,7 @@ static func _plunketts(p: Place) -> void:
 	p.put("lamp", 8.5, 28.5, 0)
 	p.put("plant", 14.5, 28.5)
 	p.put("phone", 13.4, 28.08, 0, {}, u("phone", "Telephone", "Rotary. The government can't hack a circle."))
-	p.put("fridge", 15.5, 28.5, 0, {"c": "b8c8a4"}, u("fridge", "Fridge", "Meatloaf, labeled \"NOT YOURS\". Meatloaf, labeled \"NORBERT\". A third meatloaf, unlabeled. Ominous."))
+	p.put("fridge", 15.5, 28.5, 0, {"c": "b8c8a4"}, u("fridge", "Fridge", "Meatloaf, labeled \"NOT YOURS\". Meatloaf, labeled \"NORBERT\". A third meatloaf, unlabeled. That's for EMERGENCIES."))
 	p.put("counter", 16.5, 28.35, 0, {"on": "microwave"}, u("microwave", "Microwave", "Set to 88:88. It has always been 88:88."))
 	p.put("sink", 17.5, 28.35, 0, {}, u("sink", "Sink", "Eleven cups. All mine. I use one a day and I plan ahead."))
 	p.put("stove", 18.45, 28.4, 0, {}, u("stove", "Stove", "Something is simmering. It's always simmering. The pot has never been washed. That IS the recipe."))

@@ -81,7 +81,7 @@ const CULPRITS := [
 	["It's a WARNING", "It's a warning. I don't know what about. That's what makes it such a good one.", "Six people have boarded up their windows. One's boarded up his neighbor's."],
 	["It's a guy named DOUG", "It's just a guy. A guy named Doug. That's the scariest one of all.", "Four Dougs have come forward. None of them know what they did."],
 	["It's TIME TRAVEL", "It's time travel. I'll prove it yesterday.", "The first reply was posted before the question."],
-	["It's the TOASTERS", "It's the toasters. They talk to each other. Why do you think they go down TOGETHER?", "Eleven people have unplugged. One of them's sleeping in the car."],
+	["It's the STOPLIGHTS", "It's the stoplights. They talk to each other. There's a WIRE. Why do you think they're all red at once?", "Nine people have stopped stopping. The Sheriff would like a word."],
 	["It's MAGNETS", "Magnets. Next question. There ISN'T a next question. MAGNETS.", "A physicist replied, at length. Nobody's read it."],
 	["It's a very small CIRCUS", "It's a circus. A very, very small one. It'd explain the smell.", "Someone's asked where to buy tickets. Very small tickets."],
 	["It's the BIRDS", "The birds. Who's got wings, a grudge, and nothing on the calendar? BIRDS.", "The replies have been signed off, one after another, with \"tweet\"."],
