@@ -124,7 +124,7 @@ class Laundry extends Small:
 		p.put("bar", x + 8.4, z + 3.0, 0, {"w": 1.8, "c": "e8c040", "till": 1})
 		p.put("sh_dryers", x + 0.5, z + 4.6, 90, {}, Shops.u("sh_dryers", "The dryers", "Number three's got a note on it. \"HOT.\" That's the whole REVIEW."))
 		p.put("sh_socks", x + 7.2, z + 0.12, 0, {}, Shops.u("sh_socks", "The sock board", "", 3.4).merged({"free": true}))
-		for i in 3: p.put("chair", x + 3.4 + i * 0.9, z + 4.4, 180, {}, {"free": i == 1})
+		for i in 3: p.put("chair", x + 3.4 + i * 0.9, z + 4.4, 180)
 
 	static func uses(s: Story, id: String) -> bool:
 		var g := s.g

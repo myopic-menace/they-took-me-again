@@ -46,9 +46,10 @@ static func inside(p: Place, x: int, z: int) -> void:
 	p.put("sh_uncles", x + 7.4, z + 0.12, 0, {}, Shops.u("sh_uncles", "Other people's uncles", "Forty photographs of men holding fish. It's the same fish. It has to be the same FISH.", 3.4).merged({"free": true}))
 	p.put("sh_mugs", x + 0.4, z + 3.6, 90, {}, Shops.u("sh_mugs", "The mugs"))
 	p.put("sh_recline", x + 3.9, z + 4.1, 0, {}, Shops.u("sh_recline", "The Recliner"))
-	p.put("lamp", x + 5.1, z + 4.0, 0, {}, {"free": true})
+	p.put("lamp", x + 5.1, z + 4.0)
 	p.put("sh_bags", x + 1.6, z + 6.8, 180, {}, Shops.u("sh_bags", "Bags to sort"))
-	p.put("boxes", x + 9.2, z + 6.8, 0, {}, {"free": true})
+	var full := p.put("boxes", x + 9.2, z + 6.8, 0, {}, {"free": true}) # nothing in them to find, but he can't walk through them
+	p.block(full.position, full.get_meta("size"), 0, full)
 
 
 static func job() -> ShJob: return Sort.new()
