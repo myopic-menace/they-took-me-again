@@ -51,6 +51,11 @@ static func make(which: String) -> Place:
 	return p
 
 
+## In the driveway, unless she's out in it. A mission that needed it gone gives it back this way.
+static func moms_car(p: Place) -> void:
+	if not p.things.has("momcar"): p.put("car", 21.6, 31.6, 0, {"c": "7a8a6a", "t": "BARB 1"}, u("momcar", "Mom's car", "Mom's Buick. There are 214 miles on it. She bought it in '91."))
+
+
 static func u(id: String, name_: String, look := "", more := {}) -> Dictionary:
 	var d := {"id": id, "name": name_, "look": look}
 	d.merge(more)
@@ -203,7 +208,7 @@ static func _plunketts(p: Place) -> void:
 	# yard
 	p.ground(11, 34, 1, 3, WALK, 13)
 	p.ground(20, 28, 3, 9, Color("7c7a74"), 13)
-	p.put("car", 21.6, 31.6, 0, {"c": "7a8a6a", "t": "BARB 1"}, u("momcar", "Mom's car", "Mom's Buick. There are 214 miles on it. She bought it in '91."))
+	moms_car(p)
 	p.put("mailbox", 10.4, 35.6, 0, {}, u("mailbox", "Mailbox"))
 	p.put("flowerbed", 14.5, 34.5, 0, {"w": 3.6})
 	p.put("flowerbed", 9.2, 34.5, 0, {"w": 1.6})
