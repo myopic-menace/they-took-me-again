@@ -139,7 +139,7 @@ static func can(id: String) -> bool:
 		"dream": return Dreams.dreamed() < Dreams.LIST.size()
 		"comic": return ComicBooks.ready() and Purse.cash() >= 12
 		"tale": return _tale() != ""
-		"cat": return true
+		"cat": return false # they only turn up now and then, these days. It may still be on a page from before that
 		"debate": return G.chapter >= 2 and Pace.open("debate")
 		"goings": return Goings.on() and Goings.now() != "" and not Goings.box().get("done", false)
 		"arcade": return G.did("been_mall")
@@ -180,9 +180,8 @@ static func where(id: String) -> Array:
 			for k: String in Uptown.sub("strays"): return ["up_town", "up_cart" + k]
 			return ["up_town", "up_cart0"]
 		"cat":
-			for p: String in [G.place, "basement", "pudding"]: # whoever's nearest, for these few minutes
-				var l: Array = Cats.plan(int(G.seconds / Cats.TURN)).get(p, [])
-				if not l.is_empty(): return [p, "cats_" + l[0]]
+			var out := Cats.due(Game.me)
+			if not out.is_empty(): return [Cats.HAUNTS[out[0]][out[1]][0], "cats_" + str(out[0])]
 	return more(id).get("to", [])
 
 
