@@ -112,7 +112,7 @@ class Sunny extends Mini:
 		var r := Rect2(a + Vector2(2, 58), Vector2(876, 380))
 		draw_rect(r, Color("8accec"))
 		draw_circle(r.position + Vector2(800, 46), 26 + day * 4 + sin(t * 2.0) * 2.0, Color("ffe07a"))
-		draw_rect(Rect2(r.position + Vector2(0, 150), Vector2(876, 90)), Color("6a9a4e"))
+		draw_rect(Rect2(r.position + Vector2(0, 150), Vector2(876, 90)), Looker.ground(Color("6a9a4e")))
 		for i in 4: # the houses
 			var h := Rect2(r.position + Vector2(20 + i * 222, 64), Vector2(170, 104))
 			var c: Color = [Color("c8a888"), Color("a8b8a0"), Color("b8a0b0"), Color("d0c090")][i]

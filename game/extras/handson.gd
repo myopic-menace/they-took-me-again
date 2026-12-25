@@ -237,6 +237,8 @@ class Rig extends Hands:
 		var d := Rect2(b.position + Vector2(142, 20), Vector2(172, 58))
 		draw_rect(d, Color("f0c868").lerp(Color("fff0b0"), close() * 0.6))
 		for i in 21: draw_line(d.position + Vector2(6 + i * 8, 0), d.position + Vector2(6 + i * 8, 20 if i % 5 == 0 else 11), Color("4a3014"), 2)
+		for i in 6: # it says 128 where the voice is, for anybody who's read about it
+			middle(d.position + Vector2(6.5 + (6.0 + i * 20.0) / 1.156 * 1.6, 44), str(60 + i * 20), 15, Color("4a3014"), Kit.bold)
 		draw_rect(Rect2(d.position + Vector2(4 + dial * 1.6, -4), Vector2(5, 66)), Color("d8322a"))
 		for i in 6: # lamps
 			var lit := close() * 6.0 > i + 0.3

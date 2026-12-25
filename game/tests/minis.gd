@@ -96,7 +96,6 @@ func _ready() -> void:
 		if w.begins_with("map"): m.page = int(w.right(1))
 		if w == "dip": m.deep = 0.5; m.marks = [3, 1, 2]; m.t = 0.0; m.said = "Good coverage."; m.said_t = 9.0
 		if w == "mustard": m.deep = 0.02; m.marks = [3]; m.t = 0.0; m.said = "Good coverage."; m.said_t = 9.0
-		if w == "dishes": m.layers = [[290, 300], [300, 280], [310, 262], [310, 262], [330, 240], [330, 240]]; m.said = "SPOTLESS."
 		if w == "hands": m.n = 3; m.kind = 1; m.clock = 0.5; m.t = 0.0
 		if w == "toss": m.gnomes[1][2] = true; m.gnomes[3][2] = true; m.gnomes[2][3] = 0.6; m.left = 4; m.power = 0.6; m.x = 0.3; m.said_t = 9.0; m.litter = [Vector2(0.1, 0.3)]
 		if w == "eat": m.eaten = 5; m.carl = 9.0; m.chew = 0.8; m.arm = 0.6; m.jaw = 0.8; m.t = 0.0

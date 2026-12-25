@@ -11,8 +11,9 @@ const TOWN := [
 				["Norb", "What did the Sheriff say?"], ["Wanda", "Swamp gas."],
 				["Norb", "Who has keys to this place?"], ["Wanda", "We don't lock it. It's a diner."], ["Norb", "Then everyone's a suspect. Nobody leave town."], ["Wanda", "Nobody's ever left town, sugar."],
 				["Wanda", "And Norbert? Whoever it is does the dishes after. Somebody's that hungry, and that polite, and won't ask me. I'd like to know who."]]},
-			{"at": "dinerfridge", "hint": "Search the fridge in the diner kitchen, behind the counter.", "talk": [
-				["Norb", "Thirty eight, thirty nine... forty. All here. So he hasn't struck yet today."], ["Norb", "One's got a tag on it. \"HOLD FOR N.P.\" N.P... National Pastry. This goes HIGH."],
+			{"at": "dinerfridge", "turn": true, "hint": "Search the fridge in the diner kitchen, behind the counter.", "talk": [
+				["Norb", "Forty this morning, she said. If there's one missing, he's been. ...Nobody TALK to me."], ["Wanda", "Talk to you about WHAT, hon?"]], "mini": "handson:pies", "then": [
+				["Norb", "Forty. All here. So he hasn't struck yet today."], ["Norb", "One's got a tag on it. \"HOLD FOR N.P.\" N.P... National Pastry. This goes HIGH."],
 				["Norb", "Here's where he sits. There's a fork. He's WASHED it. There's a napkin, folded into a triangle. Who brings a NAPKIN to a robbery?"], ["Norb", "And on the floor, a trail. Sugar. Crust. And a very small star. Off a uniform."]]},
 			{"at": "copcoffee", "turn": true, "hint": "Follow the star. The Sheriff's office is on Maple Street, east of the library.", "talk": [
 				["Norb", "Decaf. A napkin. It's folded into a TRIANGLE. And a fork, hidden in a pencil cup. Oh, you're GOOD, Dale."], ["Sheriff Buckley", "Can I help you, Norbert?"], ["Norb", "Just admiring your... CUP."]],

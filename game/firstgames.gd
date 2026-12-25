@@ -324,7 +324,9 @@ static func mom(on: Mini, foot: Vector2, k: float, up := false, dishes := 0) -> 
 		on.draw_rect(Rect2(-9, -47 - i * 9, 34, 8), Color("e8e4d8"))
 		on.draw_rect(Rect2(-11, -48 - i * 9, 38, 3), Color("4a9ac8"))
 	on.draw_circle(Vector2(0, -68), 11, Color("e6b498"))
-	for i in 5: on.draw_circle(Vector2(-11 + i * 5.5, -76 - 3.0 * sin(i * PI / 4.0)), 4.5, Color("a8a29c"))
+	on.draw_circle(Vector2(0, -74), 10, Color("a8a29c"))
+	on.draw_circle(Vector2(0, -66), 8.5, Color("e6b498"))
+	for i in 5: on.draw_circle(Vector2(-11 + i * 5.5, -76 - 4.0 * sin(i * PI / 4.0)), 4.2, Color("e88aa8") if i % 2 else Color("8ac0d8")) # curlers, always
 	on.draw_set_transform(Vector2.ZERO)
 
 
@@ -851,7 +853,11 @@ class Stories extends Mini:
 		var h := c + Vector2(-20 - lean, -176)
 		draw_colored_polygon([h + Vector2(-26, 32), h + Vector2(30, 32), c + Vector2(48, -60), c + Vector2(-60, -60)], Color("b4687c"))
 		draw_circle(h, 36, Color("e6b498"))
-		for i in 6: draw_circle(h + Vector2.from_angle(PI + 0.25 + i * 0.55) * 36.0, 13, Color("a8a29c"))
+		draw_arc(h, 32, PI + 0.1, TAU + 0.3, 24, Color("a8a29c"), 14)
+		for i in 6: # her curlers
+			var q := h + Vector2.from_angle(PI + 0.25 + i * 0.55) * 38.0
+			draw_circle(q, 12, Color("e88aa8") if i % 2 else Color("8ac0d8"))
+			draw_circle(q, 5, Color("a86080") if i % 2 else Color("5a8aa0"))
 		if watch: # one eye, and it's all television
 			draw_circle(h + Vector2(-20, -2), 9, Color.WHITE); draw_circle(h + Vector2(-24, -2), 4, Color.BLACK)
 			draw_circle(h + Vector2(-26, 17), 5, Color("8a3a3a"))
@@ -1335,13 +1341,13 @@ class Herd extends Mini:
 		draw_circle(a + Vector2(720, 60), 30, Color("f4f0d8") if night else Color("fff0b0"))
 		if night: for i in 26: draw_circle(a + Vector2(fmod(i * 173.0, 840), 8 + fmod(i * 47.0, 120)), 1.6, Color(1, 1, 1, 0.6))
 		if night: # in the corn
-			for i in 55: draw_line(a + Vector2(i * 15.2 + 5, 154), a + Vector2(i * 15.2 + 4 + sin(i * 2.1 + t) * 4.0, 78 + fmod(i * 37.0, 34)), Color("3a5a3a") if i % 2 else Color("466a40"), 7)
+			for i in 55: draw_line(a + Vector2(i * 15.2 + 5, 154), a + Vector2(i * 15.2 + 4 + sin(i * 2.1 + t) * 4.0, 78 + fmod(i * 37.0, 34)), (Color("3a5a3a") if i % 2 else Color("466a40")).lerp(Color("aab6c6"), 0.62 if Looker.white() else 0.0), 7)
 		else: # the barn
 			draw_rect(Rect2(a + Vector2(60, 60), Vector2(130, 100)), Color("a83a32"))
 			draw_colored_polygon([a + Vector2(46, 64), a + Vector2(204, 64), a + Vector2(170, 24), a + Vector2(80, 24)], Color("5a4a48"))
 			draw_rect(Rect2(a + Vector2(104, 100), Vector2(42, 60)), Color("f0e8d8"), false, 5)
-		draw_rect(Rect2(a + Vector2(0, 150), Vector2(840, 210)), Looker.ground(Color("5a6a48"), 0.35) if night and Looker.white() else Color("5a6a48") if night else Looker.ground(Color("7aa84e")))
-		for i in 60: draw_line(a + Vector2(fmod(i * 137.0, 840), 170 + fmod(i * 61.0, 180)), a + Vector2(fmod(i * 137.0, 840) + 5, 160 + fmod(i * 61.0, 180)), Looker.ground(Color("5e8a3c"), 0.7), 2)
+		draw_rect(Rect2(a + Vector2(0, 150), Vector2(840, 210)), Color("8c9bb2") if night and Looker.white() else Color("5a6a48") if night else Looker.ground(Color("7aa84e")))
+		for i in 60: draw_line(a + Vector2(fmod(i * 137.0, 840), 170 + fmod(i * 61.0, 180)), a + Vector2(fmod(i * 137.0, 840) + 5, 160 + fmod(i * 61.0, 180)), Color("6e7e98") if night and Looker.white() else Looker.ground(Color("5e8a3c"), 0.7), 2)
 		if not night:
 			for i in 14: draw_rect(Rect2(a + Vector2(i * 60 + 26, 142), Vector2(8, 34)), Color("8a6a48"))
 			draw_rect(Rect2(a + Vector2(0, 150), Vector2(840, 6)), Color("8a6a48"))

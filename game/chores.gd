@@ -65,8 +65,17 @@ const REWARDS := [
 static func find(id: String) -> Dictionary:
 	for c: Dictionary in LIST:
 		if c.id == id:
-			return c
+			return now(c)
 	return {}
+
+
+## With snow on the ground there's another way to do some of them. Nobody mows that.
+const WHITE := {
+	"c_lawn": {"title": "Shovel the yard", "lead": "\"The snow's up to the gnomes' eyes. Ida's written to me about it. Twice.\"",
+		"stops": [{"at": "shed", "hint": "The shovel's in the shed, behind the house on the left.", "talk": [["Norb", "Outside. On PURPOSE. To move some of the sky somewhere else."]], "mini": "shovel", "then": [["Norb", "It's gone. It's all... over there. I did that."], ["Mrs. Hendershot", "9:40 AM. Norbert Plunkett does something. I'll need a new page."]]}]},
+}
+
+static func now(c: Dictionary) -> Dictionary: return c.merged(WHITE[c.id], true) if WHITE.has(c.id) and Seasons.snowed() else c
 
 
 static func reward(id: String) -> Array:
@@ -77,7 +86,7 @@ static func reward(id: String) -> Array:
 
 
 static func open() -> Array:
-	return LIST.filter(func(c: Dictionary) -> bool: return Cases.is_open(c.id))
+	return LIST.filter(func(c: Dictionary) -> bool: return Cases.is_open(c.id)).map(now)
 
 
 static func left() -> int:
@@ -89,6 +98,7 @@ static func play(which: String) -> Mini:
 	match which:
 		"snipe": return Net.play("snipe")
 		"mow": return Mini2.Mow.new()
+		"shovel": return Mini2.Mow.new({"title": "SHOVEL THE YARD", "snow": true})
 		"pairs": return Mini2.Pairs.new({"by": "lids"})
 		"catch": return Mini2.Catch.new()
 		"stack": return Mini2.Stack.new({"title": "THE TENDER TOWER", "yes": "CRISP.", "no": "TIMBER.", "done": "LOAD BEARING.", "layers": 8, "by": "tower", "room": "diner", "last": "golden"})

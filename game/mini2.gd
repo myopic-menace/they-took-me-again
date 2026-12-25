@@ -82,7 +82,8 @@ class Mow extends Mini:
 			end(float(cut.size()) / total(), 0.9)
 
 	func _draw() -> void:
-		frame(o.get("title", "MOW THE LAWN"), "%s drives. Cut it all. Watch the gnomes." % Controls.key("move"))
+		var snow: bool = o.get("snow", false) # then it's a shovel, and it all comes off in one go
+		frame(o.get("title", "MOW THE LAWN"), ("%s pushes. Shift it all. Watch the gnomes." if snow else "%s drives. Cut it all. Watch the gnomes.") % Controls.key("move"))
 		var k := 52.0
 		var o_ := area.position + Vector2(50, 62)
 		for y in H:
@@ -90,11 +91,14 @@ class Mow extends Mini:
 				var c := Vector2i(x, y)
 				var r := Rect2(o_ + Vector2(c) * k, Vector2(k, k))
 				var short := cut.has(c)
-				draw_rect(r, (Color("7fb04f") if (x + y) % 2 else Color("77a849")) if short else Color("3f6a2e"))
+				if snow: draw_rect(r, (Color("7d8f6a") if (x + y) % 2 else Color("758763")) if short else Color("dfe8f2"))
+				else: draw_rect(r, (Color("7fb04f") if (x + y) % 2 else Color("77a849")) if short else Color("3f6a2e"))
 				if not short and cut.size() > total() * 0.85: draw_rect(r, Color(1.0, 0.9, 0.4, 0.22 + 0.16 * sin(t * 6.0))) # where the last of it is
 				if not short:
-					if hid.has(c) and fmod(t + x * 0.37, 2.2) < 0.3: draw_circle(r.position + Vector2(34, 16), 4, Color(1, 1, 0.85))
-					for i in 5:
+					if hid.has(c) and fmod(t + x * 0.37, 2.2) < 0.3: draw_circle(r.position + Vector2(34, 16), 4, Color(0.9, 0.62, 0.2) if snow else Color(1, 1, 0.85))
+					if snow:
+						for i in 3: draw_arc(r.position + Vector2(10 + i * 16, 18 + (i * 13 + x * 7) % 24), 6, PI, TAU, 8, Color("b4c2d4"), 2)
+					else: for i in 5:
 						var a := r.position + Vector2(6 + i * 10, 44 - (i * 7 + x) % 9)
 						draw_line(a, a + Vector2(3 - (i % 3) * 3, -16), Color("6a9a40"), 3)
 		for g: Vector2i in gnomes:
@@ -104,10 +108,15 @@ class Mow extends Mini:
 			draw_circle(p + Vector2(0, 6), 9, Color("f0ece0"))
 			draw_colored_polygon(PackedVector2Array([p + Vector2(-12, -8), p + Vector2(12, -8), p + Vector2(2, -34)]), Color("c83a32"))
 		draw_set_transform(o_ + pos * k, dir.angle())
-		draw_rect(Rect2(-26, -20, 46, 40), Color("c8382e"))
-		draw_rect(Rect2(-14, -12, 22, 24), Color("3a3e42"))
-		draw_line(Vector2(-26, -11), Vector2(-42, -11), Color("9aa0a4"), 5)
-		draw_line(Vector2(-26, 11), Vector2(-42, 11), Color("9aa0a4"), 5)
+		if snow:
+			draw_line(Vector2(6, 0), Vector2(-42, 0), Color("a87c50"), 6)
+			draw_rect(Rect2(4, -24, 16, 48), Color("c8382e"))
+			for i in 4: draw_circle(Vector2(24, -18 + i * 12), 8, Color("f4f8fc")) # what he's pushing
+		else:
+			draw_rect(Rect2(-26, -20, 46, 40), Color("c8382e"))
+			draw_rect(Rect2(-14, -12, 22, 24), Color("3a3e42"))
+			draw_line(Vector2(-26, -11), Vector2(-42, -11), Color("9aa0a4"), 5)
+			draw_line(Vector2(-26, 11), Vector2(-42, 11), Color("9aa0a4"), 5)
 		draw_circle(Vector2(-48, 0), 16, Color("2b2a30"))
 		draw_circle(Vector2(-46, 0), 10, Color("33313a"))
 		draw_set_transform(Vector2.ZERO)

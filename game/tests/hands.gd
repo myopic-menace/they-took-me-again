@@ -1515,7 +1515,7 @@ func holding() -> void:
 	a.call(false)
 	await frames(110)
 	check(score[0] == 1.0, "the last tender takes three dips, score %s" % score[0])
-	run.call(Chores.play("dishes"))
+	run.call(Chores.play("stack"))
 	for i in 6000:
 		var m := page() as Mini2.Stack
 		if m == null or m.ended:
@@ -1524,7 +1524,19 @@ func holding() -> void:
 			await press(JOY_BUTTON_A)
 		await frames(1)
 	await frames(90)
-	check(score[0] == 1.0, "nine dishes can be stacked, score %s" % score[0])
+	check(score[0] == 1.0, "nine tenders can be stacked, score %s" % score[0])
+	run.call(Chores.play("dishes"))
+	for i in 6000:
+		var m := page() as HandsOn.Dishes
+		if m == null or m.ended:
+			break
+		if m.noodle != Vector2.INF: stick((m.dish() + m.noodle - m.sponge) / 60.0)
+		elif not m.bits.is_empty(): stick((m.dish() + m.bits[0][0] + Vector2(sin(m.t * 14.0) * 50.0, cos(m.t * 9.0) * 14.0) - m.sponge) / 30.0)
+		else: stick(Vector2.ZERO)
+		await frames(1)
+	stick(Vector2.ZERO)
+	await frames(100)
+	check(score[0] == 1.0, "five dishes can be scrubbed, score %s" % score[0])
 	run.call(Mini2.Pairs.new({}))
 	await frames(60)
 	var pairs := page() as Mini2.Pairs

@@ -45,7 +45,7 @@ class Pies extends HandsOn.Hands:
 		elif n >= 40.0:
 			n = 40.0
 			Sound.play("win")
-			say("FORTY. All here.", UI.GREEN)
+			say("FORTY. In your FACE, Wanda. ...Sorry, Wanda.", UI.GREEN)
 			end(maxf(0.7, 1.0 - wrong * 0.1), 1.2)
 
 	func rolls() -> Array: return ["left", "right"]
@@ -140,7 +140,7 @@ class Bare extends HandsOn.Hands:
 			if go <= l[i + 1][0]: return lerpf(l[i][1], l[i + 1][1], clampf((go - l[i][0]) / (l[i + 1][0] - l[i][0]), 0.0, 1.0))
 		return l[-1][1]
 
-	func hidden() -> bool: return absf(where() - s) < Settings.by(0.42, 0.33)
+	func hidden() -> bool: return absf(where() - s) < Settings.by(0.5, 0.42)
 
 	func step(dt: float) -> void:
 		said_t += dt
@@ -151,7 +151,7 @@ class Bare extends HandsOn.Hands:
 		if go < 0.0: return
 		if absf(where()) < 0.98 and not seen:
 			nope = nope + dt if not hidden() else maxf(0.0, nope - dt)
-			if nope > Settings.by(0.55, 0.36):
+			if nope > Settings.by(0.85, 0.62):
 				seen = true
 				shame = 2.0
 				Sound.play("bonk", -3.0)
@@ -884,7 +884,7 @@ class Ball extends HandsOn.Hands:
 		var a := r.position
 		var grass := smoothstep(13.4, 14.2, go)
 		var lane := smoothstep(20.9, 21.7, go)
-		draw_rect(r, Color("0c1022").lerp(Color("3e6a34"), grass).lerp(Color("2a1e2e"), lane))
+		draw_rect(r, Color("0c1022").lerp(Color("d2dce8") if Looker.white() else Color("3e6a34"), grass).lerp(Color("2a1e2e"), lane))
 		if grass < 1.0:
 			for i in 70: draw_circle(a + Vector2(spread(i) * 836.0, fmod(spread(i + 90) * 370.0 + go * (60 + i % 4 * 40), 370.0)), 1.2 + i % 3 * 0.6, Color(1, 1, 1, 0.7 * (1.0 - grass)))
 		if go < 7.4: # the floor of a very long corridor
@@ -892,7 +892,7 @@ class Ball extends HandsOn.Hands:
 				var y := fmod(i * 52.0 + go * 126.0, 416.0) - 42.0
 				draw_rect(Rect2(a + Vector2(130, y), Vector2(580, 26)).intersection(r), Color(0.5, 0.6, 0.8, 0.13))
 		if grass > 0.5 and lane < 1.0:
-			for i in 40: draw_line(a + Vector2(spread(i) * 830.0, fmod(spread(i + 90) * 360.0 + go * 126.0, 360.0)), a + Vector2(spread(i) * 830.0 + 3, fmod(spread(i + 90) * 360.0 + go * 126.0, 360.0) + 10), Color("5a8a44"), 3)
+			for i in 40: draw_line(a + Vector2(spread(i) * 830.0, fmod(spread(i + 90) * 360.0 + go * 126.0, 360.0)), a + Vector2(spread(i) * 830.0 + 3, fmod(spread(i + 90) * 360.0 + go * 126.0, 360.0) + 10), Color("b0bccc") if Looker.white() else Color("5a8a44"), 3)
 			draw_rect(Rect2(a + Vector2(388, 0), Vector2(64, 374)), Color(0.35, 0.35, 0.38, 0.6 * (1.0 - lane))) # Maple Street
 			var h := a + Vector2(96, y_of(15.2))
 			if h.y > a.y + 70 and h.y < a.y + 340: # from right above
