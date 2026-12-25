@@ -38,7 +38,7 @@ const SIGNS := [
 ]
 ## And when it's somebody who saw it: the same, in anybody's words.
 const HEARD := [
-	[["It was little. I nearly stepped on it. It said \"watch it\".", "Whatever it was, it went out through the keyhole."], ["It was BIG. I thought somebody'd parked.", "It had to go sideways to get past the church. We don't have a church any more."]],
+	[["It was little. I nearly stepped on it. It said \"watch it\".", "Whatever it was, it went out through the keyhole."], ["It was BIG. I thought somebody'd parked.", "It had to go sideways to get past the church. We don't have a church anymore."]],
 	[["It was the middle of the day. I was having my sandwich.", "Two in the afternoon. In front of everybody. Not a care in the world."], ["It was the middle of the night. I only got up for a glass of water.", "It was pitch dark. I saw it when it went past the streetlight. It nodded."]],
 	[["That's what bothered me. It didn't make a sound.", "It was so quiet, I could hear myself not hearing it."], ["Oh, I HEARD it. My plates came off the wall.", "It was singing. If you can call it that. I called the Sheriff that."]],
 	[["It left dirt all up my step. I've swept it twice.", "There was soil in the mailbox. A cupful. Quite good soil."], ["Crumbs. Everywhere. Who eats and WALKS?", "It'd been eating. I found crumbs in a hat I wasn't wearing."], ["It dripped. I had to put a bucket down, and then it drank the bucket.", "The floor was soaking. And it had put a little towel down, as if that helped."], ["It left fluff on everything. I've got enough for a pillow.", "It was sort of... fuzzy at the edges. There's a bit of it on the lampshade."]],
