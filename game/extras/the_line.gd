@@ -1,9 +1,9 @@
 class_name TheLine
 extends RefCounted
-## SPOILERS. There's a line in the square, and nobody in it knows what it's for. It's for a bench. The paint's wet.
+## SPOILERS. There's a line in the square, and nobody in it knows what it's for. It's some grass. It's only just been planted.
 ## The five of them live up in Upper Pudding, so down here they go by another name: a night can't send that one home.
 
-const WHO := [["Tyler", 94.4, 28.7, 200], ["Marlene", 94.4, 29.8, 180], ["Otis", 94.4, 30.9, 180], ["Monty", 94.4, 32.0, 180], ["Lyle", 94.4, 33.1, 180]]
+const WHO := [["Tyler", 94.4, 33.7, 10], ["Marlene", 94.4, 32.5, 0], ["Otis", 94.4, 31.3, 0], ["Monty", 94.4, 30.1, 0], ["Lyle", 94.4, 28.9, 0]]
 const IN := ", in line"
 
 const CASES := [
@@ -12,20 +12,20 @@ const CASES := [
 			{"at": "@Lyle, in line", "place": "pudding", "hint": "Five people in a line, by the statue. I'll start at the BACK. That's where the rules are.", "got": "Nobody told Lyle what it's for. He saw a line, and he shut the SHOP.",
 				"talk": [["Norb", "What's it FOR?"], ["Lyle", "I couldn't tell you, friend. I only just got here. I shut the shop."], ["Norb", "You shut the shop, and you don't know what it's FOR?"], ["Lyle", "Look at it, though. You don't get a line like that for NOTHING."], ["Norb", "..."], ["Norb", "I'd better hold a place. While I look into it."]],
 				"mini": "turns:shuffle", "then": [["Norb", "We've moved up FIVE times. I'm nearly there."], ["Norb", "Nobody's gone IN. Nobody's come OUT. ...We've just all squeezed up."]]},
-			{"at": "@Marlene, in line", "place": "pudding", "hint": "Marlene runs the bank. She won't stand in just any line. She's second. She'll KNOW something.", "got": "Marlene says it's a sale. Monty says it's a premiere. And Tyler's got green STRIPES on his back.",
+			{"at": "@Marlene, in line", "place": "pudding", "hint": "Marlene runs the bank. She won't stand in just any line. She's second. She'll KNOW something.", "got": "Marlene says it's a sale. Monty says it's a premiere. And Tyler's got PIGEONS on his feet.",
 				"talk": [["Norb", "You're second, Marlene. You've got to be able to SEE it."], ["Marlene", "I can see Tyler."], ["Norb", "What have you HEARD?"], ["Marlene", "I heard it's a dollar off."], ["Norb", "Off WHAT?"], ["Marlene", "It's a dollar, Norbert. You don't ask it questions."],
-					["Monty", "It's a premiere, sir. You can smell the new curtain."], ["Otis", "I was here first. Then I was here third. I was playing myself."], ["Norb", "And what's Tyler got on his BACK? He's got STRIPES. Three of them. Green."], ["Marlene", "I assumed he'd been promoted."]]},
-			{"at": "ln_sign", "place": "pudding", "hint": "There's a sign, right at the front. They're all looking at it. Has anybody READ it?", "got": "\"PLEASE WAIT.\" The bottom half's torn off. It's leaning on a very SHINY bench.",
-				"talk": [["Norb", "\"PLEASE WAIT.\" That's it. That's all it says. They've been told to wait, so they're WAITING."], ["Norb", "It's torn. All along the bottom. There was more of it, and the wind's had it."], ["Norb", "And that's a very shiny bench. It wasn't that green on Monday."]]}],
-		"at": "@Tyler, in line", "place": "pudding", "hint": "A sign with no bottom. A smell of new curtain. A shiny bench. And stripes on the man in FRONT. Tell Tyler what he's been waiting for.", "talk": [["Norb", "How long have you BEEN here, Tyler?"], ["Tyler", "Since eight. I sat down for a second. It was kind of sticky. I got up, and there was a lady behind me."], ["Norb", "And you didn't ask her WHY?"], ["Tyler", "She looked really sure."]],
-		"q": ["They're picking a CREW. It's for the ship", "It hasn't got a front. It's a CIRCLE", "It's wet PAINT. You're in line for a BENCH"], "right": 2,
+					["Monty", "It's a premiere, sir. They've rolled out a carpet. It's a brown one."], ["Otis", "I was here first. Then I was here third. I was playing myself."], ["Norb", "And why's Tyler got PIGEONS? He's got one on each foot. They're EATING something."], ["Marlene", "I assumed he was popular."]]},
+			{"at": "ln_sign", "place": "pudding", "hint": "There's a sign, right at the front. They're all looking at it. Has anybody READ it?", "got": "\"PLEASE WAIT.\" The bottom half's torn off. It's in front of a square of DIRT. Somebody's raked it.",
+				"talk": [["Norb", "\"PLEASE WAIT.\" That's it. That's all it says. They've been told to wait, so they're WAITING."], ["Norb", "It's torn. All along the bottom. There was more of it, and the wind's had it."], ["Norb", "And that's not a carpet. That's DIRT. It's got string around it. Somebody's raked it, and they've watered it. Who WATERS dirt?"]]}],
+		"at": "@Tyler, in line", "place": "pudding", "hint": "A sign with no bottom. Wet dirt, with string around it. And pigeons, eating off the feet of the man in FRONT. Tell Tyler what he's been waiting for.", "talk": [["Norb", "How long have you BEEN here, Tyler?"], ["Tyler", "Since eight. I walked across that. It was kind of squishy. I stopped to look at my feet, and there was a lady behind me."], ["Norb", "And you didn't ask her WHY?"], ["Tyler", "She looked really sure."]],
+		"q": ["They're picking a CREW. It's for the ship", "It hasn't got a front. It's a CIRCLE", "It's SEED. You're watching grass GROW"], "right": 2,
 		"wrong": ["I can't go to space, man. I've got work at four.", "But I'm the front. I've been kind of proud of it.", ""],
-		"after": [["Tyler", "...It's for a bench?"], ["Norb", "It's for PAINT! You sat on it! You've got the whole bench on your BACK! Then you stood next to a sign!"], ["Tyler", "Huh. Rhonda asked if I was a bee."], ["Norb", "Everybody! EVERYBODY! It's a BENCH! Five hours! You've been standing in line for a place to SIT!"],
-			["Otis", "..."], ["Monty", "..."], ["Marlene", "Is it dry?"], ["Norb", "That's not the POINT, Marlene!"], ["Lyle", "But IS it?"], ["Norb", "..."], ["Norb", "...Nearly."], ["Marlene", "Then I'm second."]],
+		"after": [["Tyler", "...It's for grass?"], ["Norb", "It's for SEED! You walked through it! It's all over your SHOES! Then you stood next to a sign!"], ["Tyler", "Huh. I thought the birds just liked me."], ["Norb", "Everybody! EVERYBODY! It's GRASS! Five hours! You've been standing in line to watch grass GROW!"],
+			["Otis", "..."], ["Monty", "..."], ["Marlene", "Is it up?"], ["Norb", "That's not the POINT, Marlene!"], ["Lyle", "But IS it?"], ["Norb", "..."], ["Norb", "...There's ONE."], ["Marlene", "Then I'm second."]],
 		"encore": {"mini": "turns:torn", "then": [["Norb", "\"THERE IS NO NEED TO FORM A LINE.\" It SAYS so! It's in WRITING!"], ["Tyler", "Wow. That would've been really useful."], ["Lyle", "Are you staying, friend? Only, there's a pigeon behind you."], ["Norb", "..."], ["Norb", "I was here before the PIGEON."]]},
-		"truth": "Five people waited all day for some paint to dry. They had no information, no leader and no plan. I was SIXTH.",
-		"end": "I got my turn at 4:40. I had the whole bench, for four minutes. It was a very good bench. Then Marlene said, \"Next.\"",
-		"post": ["BENCH OPENS TO LARGE CROWD", "\"Worth the wait,\" says man with stripes", "A bench in the town square drew a line of six people and a pigeon on its first day in green. The Parks Department says there are eleven more benches to paint, and has asked everybody to please stay home."]},
+		"truth": "Five people stood in the sun all day, and watched some grass grow. They had no information, no leader and no plan. I was SIXTH.",
+		"end": "It came up a week later. I had it all to myself, in my socks, for four minutes. It was very good grass. Then Marlene said, \"Next.\"",
+		"post": ["LAWN OPENS TO LARGE CROWD", "\"Worth the wait,\" says man with pigeons", "A new lawn in the town square drew a line of six people before it had any grass on it. It is five feet wide. The Parks Department has four more to plant, and has asked everybody to please stay home."]},
 ]
 
 const FACTS := ["The average person spends five years of their life waiting in LINE. I've been saving mine up. I'm going to use them all at once."]
@@ -42,8 +42,9 @@ static func people(p: Place) -> void:
 static func put_out(p: Place) -> void:
 	for q: Array in WHO: if not p.folk.has(q[0] + IN): p.person(q[0], q[1], q[2], q[3], "stand", q[0] + IN)
 	if p.things.has("ln_sign"): return
-	p.put("ln_bench", 93.2, 28.0, 90, {}, {"free": true}) # over the one that's there
-	p.put("ln_sign", 93.2, 29.7, 45, {}, {"id": "ln_sign", "name": "A sign", "look": "\"PLEASE WAIT.\" I've been waiting since 1994."})
+	p.put("ln_grass", 94.5, 35.3, 0, {}, {"free": true})
+	for q: Array in [[94.1, 34.2, 40], [94.8, 34.3, 300]]: p.put("pigeon", q[0], q[1], q[2], {}, {"free": true})
+	p.put("ln_sign", 95.9, 35.2, 30, {}, {"id": "ln_sign", "name": "A sign", "look": "\"PLEASE WAIT.\" I've been waiting since 1994."})
 
 
 static var _wait := 0.0
@@ -55,7 +56,7 @@ static func tick(g: Game, dt: float) -> void:
 	if _wait > 0.0: return
 	_wait = 1.0
 	if g.place.key != "pudding" or g.busy > 0 or g.place.things.has("ln_sign") or at() < 0: return
-	if G.follow == "line" or g.norb.position.distance_to(Vector3(94.0, 0, 30.0)) > 15.0: people(g.place)
+	if G.follow == "line" or g.norb.position.distance_to(Vector3(94.5, 0, 32.0)) > 15.0: people(g.place)
 
 
 ## They've all got something to say about it, whoever he's meant to be asking.
@@ -67,12 +68,15 @@ static func use(s: Story, id: String) -> bool:
 
 
 static func prop(kind: String, m: Kit.Mesher, _o: Dictionary) -> bool:
-	if kind == "ln_bench":
-		var c := Color("3f9a50")
-		m.size = Vector3(1.62, 0.86, 0.57)
-		for i in 3: m.box(Vector3(0, 0.452, -0.12 + i * 0.16), Vector3(1.62, 0.05, 0.13), c)
-		for i in 2: m.box(Vector3(0, 0.65 + i * 0.17, -0.24), Vector3(1.62, 0.13, 0.055), c)
-		for i in 3: m.box(Vector3(-0.3, 0.66 + i * 0.07, -0.21), Vector3(0.34, 0.03, 0.006), Color("b8a070")) # where Tyler's been
+	if kind == "ln_grass": # what there is of it
+		m.size = Vector3(1.9, 0.2, 1.5)
+		m.box(Vector3(0, 0.03, 0), Vector3(1.8, 0.06, 1.4), Color("5a4030"))
+		for i in 7: m.box(Vector3(-0.78 + i * 0.26, 0.066, 0), Vector3(0.05, 0.012, 1.3), Color("46301f"))
+		for x: float in [-0.92, 0.92]:
+			for z: float in [-0.72, 0.72]: m.bar(Vector3(x, 0, z), Vector3(x, 0.34, z), 0.045, Color("b08a5a"))
+			m.bar(Vector3(x, 0.28, -0.72), Vector3(x, 0.28, 0.72), 0.018, Color("f0ead8"))
+		for z: float in [-0.72, 0.72]: m.bar(Vector3(-0.92, 0.28, z), Vector3(0.92, 0.28, z), 0.018, Color("f0ead8"))
+		m.bar(Vector3(0.3, 0.06, 0.2), Vector3(0.33, 0.2, 0.2), 0.02, Color("5ac04a")) # there's ONE
 		return true
 	if kind != "ln_sign": return false
 	m.size = Vector3(0.7, 1.3, 0.2)
@@ -170,16 +174,18 @@ class Shuffle extends Turns.Desk:
 			var hop := absf(sin(at_[i] * 0.16)) * 7.0 if absf(at_[i] - spot(i, mini(went + (1 if i < 5 and wave >= i else 0), o.good.size()))) > 1.0 else 0.0
 			_one(who, g + Vector2(x, -hop), i)
 		if cut:
-			var p := g + Vector2((float(at_[4]) + float(at_[5])) / 2.0, 6)
-			draw_set_transform(p + Vector2(0, -20), -0.1, Vector2(1.5, 1.0))
-			draw_circle(Vector2.ZERO, 12, Color("8a94a4"))
-			draw_set_transform(Vector2.ZERO)
-			draw_line(p + Vector2(-10, -24), p + Vector2(-15, -40), Color("5a8a7a"), 9)
-			draw_circle(p + Vector2(-16, -42), 7, Color("6a7a90"))
-			draw_circle(p + Vector2(-18, -43), 2, Color("f0a040"))
-			draw_line(p + Vector2(-22, -42), p + Vector2(-30, -39), Color("3a3a40"), 4)
-			for d: float in [-4.0, 5.0]: draw_line(p + Vector2(d, -9), p + Vector2(d, 0), Color("e07a5a"), 3)
+			_bird(g + Vector2((float(at_[4]) + float(at_[5])) / 2.0, 6))
 		speaks(436)
+
+	func _bird(p: Vector2) -> void:
+		draw_set_transform(p + Vector2(0, -20), -0.1, Vector2(1.5, 1.0))
+		draw_circle(Vector2.ZERO, 12, Color("8a94a4"))
+		draw_set_transform(Vector2.ZERO)
+		draw_line(p + Vector2(-10, -24), p + Vector2(-15, -40), Color("5a8a7a"), 9)
+		draw_circle(p + Vector2(-16, -42), 7, Color("6a7a90"))
+		draw_circle(p + Vector2(-18, -43), 2, Color("f0a040"))
+		draw_line(p + Vector2(-22, -42), p + Vector2(-30, -39), Color("3a3a40"), 4)
+		for d: float in [-4.0, 5.0]: draw_line(p + Vector2(d, -9), p + Vector2(d, 0), Color("e07a5a"), 3)
 
 	## Nobody's got a painting this small, so they're cut out of paper, from how they look in town.
 	func _one(who: String, p: Vector2, i: int) -> void:
@@ -191,7 +197,7 @@ class Shuffle extends Turns.Desk:
 		if q.has("apron"): draw_rect(Rect2(p + Vector2(-27, -112), Vector2(30, 62)), Color(q.apron))
 		draw_line(p + Vector2(6, -128), p + Vector2(2, -78), Color(q.get("top", q.get("dress", "8a7a5a"))).darkened(0.18), 13)
 		draw_circle(p + Vector2(1, -74), 7, skin)
-		if i == 0: for k in 3: draw_rect(Rect2(p + Vector2(12, -126 + k * 24), Vector2(16, 11)), Color("4aa84e"))
+		if i == 0: _bird(p + Vector2(-22, 4))
 		var h := p + Vector2(0, -166)
 		if q.get("hair_style", "") == "long": draw_rect(Rect2(h + Vector2(-2, -14), Vector2(29, 44)), hair)
 		draw_circle(h + Vector2(3, -5), 30, hair)

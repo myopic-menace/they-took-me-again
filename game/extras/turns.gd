@@ -254,11 +254,11 @@ const SETS := {
 		"no": {"COUP": "It fits. That's what's worrying me. It FITS."},
 		"last": "The whole town. In the dark. And then they LEAP. I know what you call that."},
 	"shuffle": {"kind": "shuffle", "title": "HOLDING MY PLACE", "ask": "When Lyle moves up, I move up. Not BEFORE. There are only two rules, and that's the big one.",
-		"good": ["One step! We're MOVING. It's really happening.", "Another one. They must be letting people IN.", "I can smell the front. It smells like a new CURTAIN.", "That's four. I can see what Lyle uses in his HAIR.", "Five. I'm standing in Lyle's SHOES. I mean I'm IN them."],
+		"good": ["One step! We're MOVING. It's really happening.", "Another one. They must be letting people IN.", "I can smell the front. It smells like a FARM. A nice one.", "That's four. I can see what Lyle uses in his HAIR.", "Five. I'm standing in Lyle's SHOES. I mean I'm IN them."],
 		"soon": ["Sorry. SORRY. I thought you'd gone.", "That was his heel. He's being very nice about it.", "He was only shifting his WEIGHT. He's allowed to do that."], "late": "A pigeon's cut IN. It just walked in. It didn't even look at me!"},
 	"torn": {"kind": "torn", "title": "THE REST OF THE SIGN", "ask": "The wind got it in four pieces. They'll only fit ONE way. Look at how they're torn.",
-		"says": ["PLEASE WAIT", "UNTIL THIS BENCH IS DRY.", "THERE IS NO NEED", "TO FORM A LINE."], "stray": ["LOST: ONE GLOVE. HAVE THE OTHER.", "PIANO LESSONS. BRING A PIANO.", "FREE KITTENS. ALL GONE.", "FOUND: ONE GLOVE.", "YARD SALE. YARD NOT FOR SALE.", "HAVE YOU SEEN THIS SIGN?"],
-		"good": ["It FITS. I knew it. I said PAINT, and it's paint.", "\"There is no need.\" No need for WHAT? Don't stop THERE!", "...Oh, for..."],
+		"says": ["PLEASE WAIT", "UNTIL THIS GRASS IS UP.", "THERE IS NO NEED", "TO FORM A LINE."], "stray": ["LOST: ONE GLOVE. HAVE THE OTHER.", "PIANO LESSONS. BRING A PIANO.", "FREE KITTENS. ALL GONE.", "FOUND: ONE GLOVE.", "YARD SALE. YARD NOT FOR SALE.", "HAVE YOU SEEN THIS SIGN?"],
+		"good": ["It FITS. I knew it. I said GRASS, and it's grass.", "\"There is no need.\" No need for WHAT? Don't stop THERE!", "...Oh, for..."],
 		"no": ["That's off a different sign. This square's FULL of opinions.", "It doesn't fit. There's a gap you could mail a LETTER through.", "No. Follow the edge along. It goes up where the other one goes UP."]},
 }
 
