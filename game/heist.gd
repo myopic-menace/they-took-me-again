@@ -128,7 +128,7 @@ func steps() -> Array:
 			await say("Norb", "The Pudding County Museum. Behind these walls, for one night only: the First Fedora. The FIRST one. The one all the others came from.")
 			await say("Norb", "They've had it for forty years. In a CRATE. And nobody's allowed to read the label. Why? What does it SAY?")
 			await say("Norb", "We go in tonight. We read the label. We get out. Nobody gets hurt, unless it's Brad.")
-			await say("Ms. Quill", "Norbert, there's something you ought to know about the...")
+			await say("Ms. Quill", "Mr. Plunkett, there's something you ought to know about the...")
 			await say("Norb", "LATER.")
 			g.hush()
 			g.loose(),
