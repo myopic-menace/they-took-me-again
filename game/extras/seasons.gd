@@ -94,7 +94,7 @@ const THING := {
 		"three": [["Norb", "There's a second one. I didn't MAKE a second one. She's got CURLERS in."], ["Mom", "Has she? How about that."], ["Norb", "Mother, your gloves are WET."], ["Mom", "It's snowing, sweetie."]],
 		"end": [[["Norb", "They're standing very close."], ["Mom", "It's cold out."], ["Norb", "She's fixed his hat."], ["Mom", "It was crooked, hon."]], [["Norb", "He's still got the bucket. She's got a tiny MOP."], ["Mom", "It's so he won't feel silly."]], [["Norb", "They've BOTH got foil on."], ["Mom", "Well, he looked so sure about it, hon."]]]}}
 
-const MEDALS := {"sn_year": ["All Four Of Them", "Spring, summer, autumn and winter. I was OUTSIDE for all of it. Some of it was on purpose.", "Finish the thing in the front yard in every season."]}
+const MEDALS := {"sn_year": ["All Four Of Them", "Spring, summer, fall and winter. I was OUTSIDE for all of it. Some of it was on purpose.", "Finish the thing in the front yard in every season."]}
 const HATS := [["sn_wreath", "The Year Hat", "It's got a bit of each season in the band. The snow's cotton. I'm not a WIZARD.", "won"]]
 const FACTS := ["Leaves don't turn orange. They were orange all ALONG. The green goes, and there it is. It's the biggest cover-up in the WOODS.",
 	["pudding", "The seasons aren't about how close the sun is. It's closest in JANUARY. It's all in the tilt. Everything's all in the TILT."],

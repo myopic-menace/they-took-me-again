@@ -280,7 +280,7 @@ func _fight(flag: String, i: int, before: Array, after: Array, rule := "") -> vo
 
 func _steps() -> Array:
 	return [
-	{"id": "bdb_build", "aside": true, "no_cases": true, "place": "pudding", "spot": "living", "turn": 90.0, "hour": 11.0, "title": ["SPOON LANE, SATURDAY MORNING.", "Rise Of The Machines"], "goal": "Get the vacuum", "sub": "She's Mom's. I'll have to ask. I'll have to ask NICELY.", "at": "@Mom", "need": ["bdb_susan"],
+	{"id": "bdb_build", "aside": true, "no_cases": true, "place": "pudding", "spot": "living", "turn": 90.0, "hour": 11.0, "title": ["MAPLE STREET, SATURDAY MORNING.", "Rise Of The Machines"], "goal": "Get the vacuum", "sub": "She's Mom's. I'll have to ask. I'll have to ask NICELY.", "at": "@Mom", "need": ["bdb_susan"],
 		"run": func() -> void:
 			g.ui.fade(0.0, 0.8)
 			await talk([["Norb", "Somebody in this house has WHEELS. And a grudge against crumbs."]]),

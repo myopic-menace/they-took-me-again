@@ -235,7 +235,7 @@ func _fetch(flag: String, lines: Array, item: String) -> void:
 
 func _steps() -> Array:
 	return [
-	{"id": "sh_out", "aside": true, "no_cases": true, "place": "pudding", "spot": "porch", "turn": 90.0, "hour": 15.0, "title": ["SPOON LANE, 3 PM. NO SINK.", "The Great Shower"], "goal": OUT[0][1], "sub": OUT[0][2], "goals": OUT, "need": ["sh_ida", "sh_law", "sh_note"], "at": func() -> String: return _after(OUT),
+	{"id": "sh_out", "aside": true, "no_cases": true, "place": "pudding", "spot": "porch", "turn": 90.0, "hour": 15.0, "title": ["MAPLE STREET, 3 PM. NO SINK.", "The Great Shower"], "goal": OUT[0][1], "sub": OUT[0][2], "goals": OUT, "need": ["sh_ida", "sh_law", "sh_note"], "at": func() -> String: return _after(OUT),
 		"run": func() -> void:
 			g.ui.fade(0.0, 0.8)
 			await talk([["Norb", "Bathing or BOLOGNA. My own mother."], ["Norb", "I'm perfectly CLEAN. I do it at the sink, a bit at a time, with a cloth. That's how they do CATHEDRALS."], ["Norb", "There'll be a way out of it. There's three people in this town who owe me a favor. They don't know they do."]]),
@@ -277,7 +277,7 @@ func _steps() -> Array:
 				s.done("sh_caught")},
 		"after": func() -> void: await g.ui.fade(1.0, 0.4)},
 
-	{"id": "sh_arm", "aside": true, "no_cases": true, "place": "pudding", "spot": "hall", "turn": 0.0, "hour": 19.0, "title": ["SPOON LANE, 7 PM.", "The Gathering Of Things"], "goal": KIT[0][1], "sub": KIT[0][2], "goals": KIT + [["sh_go", "Get in", "The bathroom's across the hall. It's humming. It KNOWS.", "sh_tub"]], "need": ["sh_k_towel", "sh_k_soap", "sh_k_duck", "sh_go"], "at": func() -> String: return _after(KIT + [["sh_go", "", "", "sh_tub"]]),
+	{"id": "sh_arm", "aside": true, "no_cases": true, "place": "pudding", "spot": "hall", "turn": 0.0, "hour": 19.0, "title": ["MAPLE STREET, 7 PM.", "The Gathering Of Things"], "goal": KIT[0][1], "sub": KIT[0][2], "goals": KIT + [["sh_go", "Get in", "The bathroom's across the hall. It's humming. It KNOWS.", "sh_tub"]], "need": ["sh_k_towel", "sh_k_soap", "sh_k_duck", "sh_go"], "at": func() -> String: return _after(KIT + [["sh_go", "", "", "sh_tub"]]),
 		"run": func() -> void:
 			g.ui.fade(0.0, 0.7)
 			await talk([["Norb", "Nobody goes in there without EQUIPMENT."]]),
@@ -315,7 +315,7 @@ func _steps() -> Array:
 			"sh_ducky": func() -> void: await talk([[null, "squeak"], ["Norb", "He says to go for the HANDLES."] if not G.did("sh_f_knobs") else ["Norb", "He says he's proud of me. He says not to let it go to my HAT."]])},
 		"after": func() -> void: await g.ui.fade(1.0, 1.0, Color("dff4ff"))},
 
-	{"id": "sh_dry", "aside": true, "no_cases": true, "place": "pudding", "spot": "porch", "turn": 90.0, "hour": 21.6, "title": ["TWO HOURS LATER. THERE'S NO HOT WATER LEFT ON SPOON LANE.", "Squeaky"], "goal": "See what the noise is", "sub": "There's people in the street. They've brought CHAIRS.", "at": "@Mrs. Hendershot", "need": ["sh_done"],
+	{"id": "sh_dry", "aside": true, "no_cases": true, "place": "pudding", "spot": "porch", "turn": 90.0, "hour": 21.6, "title": ["TWO HOURS LATER. THERE'S NO HOT WATER LEFT ON MAPLE STREET.", "Squeaky"], "goal": "See what the noise is", "sub": "There's people in the street. They've brought CHAIRS.", "at": "@Mrs. Hendershot", "need": ["sh_done"],
 		"cast": func() -> void:
 			if G.place != "pudding": return
 			for q: Array in [[MOM, 12.9, 34.9, 220], ["Mrs. Hendershot", 14.0, 38.2, 320], ["Regular Steve", 12.4, 38.8, 0], ["Sheriff Buckley", 15.6, 38.0, 310], ["Ms. Quill", 10.6, 38.6, 30], ["Kiran", 9.2, 38.0, 40]]: g.place.person(q[0], q[1], q[2], q[3], "cheer" if q[0] == "Regular Steve" else "stand"),
