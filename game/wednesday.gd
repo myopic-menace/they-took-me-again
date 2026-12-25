@@ -275,6 +275,7 @@ func steps() -> Array:
 			await say("Norb", "\"Nothing\" is underlined. Twice.")
 			g.clue("beige")
 			await say("Agent Taupe", "We can't stop anything, you know. There are only nine of us, and one of us is a plant.")
+			s.score("cozy")
 			await say("Agent Beige", "But you keep writing. Every week. And as long as somebody's asking, they have to keep paying us to say no.")
 			await say("Agent Beige", "Here's your mouse. We cleaned it. We only wanted to see where the MAGIC happened.")
 			g.give("mouse")
