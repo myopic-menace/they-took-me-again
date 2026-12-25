@@ -27,7 +27,7 @@ const SIGNED := {
 	"mot": {"who": "Cal", "at": ["@Cal", "et_mt_door"], "where": "the motel, on Last Street, the far east side (after 2 PM)"},
 }
 const GOT := {
-	"lib": "The library: he takes out \"How To Whisper\", every Thursday, since 1987. In Regular Steve's writing.",
+	"lib": "The library: he's had \"How To Whisper\" for eight years. He's in every Thursday. In Regular Steve's writing.",
 	"vid": "The video store: he's on volume four of \"So You Want To Tango\". In the SHERIFF'S writing.",
 	"mot": "The motel: one night a year, with the curtain shut. In MRS. HENDERSHOT'S writing. With the time on it.",
 }
@@ -71,7 +71,7 @@ static func note() -> Dictionary:
 
 
 static func got() -> Array:
-	var l: Array = ["\"FINAL NOTICE. JOHN SAMPLE, 1 ANY STREET.\" He's thirty one years late with a book.", "I've got a letter from him. It's the only fan letter I've ever HAD. \"Dear Norbert. I think you're very brave. P.S. It's cold out.\""]
+	var l: Array = ["\"FINAL NOTICE. JOHN SAMPLE, 1 ANY STREET.\" He's eight years late with a book.", "I've got a letter from him. It's the only fan letter I've ever HAD. \"Dear Norbert. I think you're very brave. P.S. It's cold out.\""]
 	if has("hall"): l.append("Roberta: he's the example. He's been the example since there were forms. And he pays his WATER.")
 	for k: String in SIGNED: if seen(k): l.append(GOT[k])
 	if many() == 3: l.append("There's no John Sample. He's who you are when you'd rather it wasn't YOU.")
@@ -174,7 +174,7 @@ static func first(s: Story, id: String) -> bool:
 		sub()["k"] = k + 1
 		await g.talk([
 			[[JOHN, "Everybody's very friendly here. A man I'd never met shook my hand, and said he was sorry I'd LEFT."], ["Norb", "What did you say?"], [JOHN, "I said I was back."]],
-			[[JOHN, "I got a letter this morning. It says I'm thirty one years late with a book."], ["Norb", "Are you going to PAY it?"], [JOHN, "I thought I'd read it first."]],
+			[[JOHN, "I got a letter this morning. It says I'm eight years late with a book."], ["Norb", "Are you going to PAY it?"], [JOHN, "I thought I'd read it first."]],
 			[["Norb", "Have you found a place to live?"], [JOHN, "They keep asking for my address. I say, \"I haven't got one yet.\" And they say, \"We've got it here.\""]],
 			[[JOHN, "Your sheriff showed me how to tango."], ["Norb", "Was he any GOOD?"], [JOHN, "He leads."]]][k % 4])
 		return true
@@ -197,7 +197,7 @@ static func first(s: Story, id: String) -> bool:
 
 static func _begin(g: Game) -> void:
 	g.lock()
-	await g.talk([["Norb", "\"FINAL NOTICE. JOHN SAMPLE, 1 ANY STREET. YOUR LIBRARY BOOK IS THIRTY ONE YEARS LATE.\""], ["Norb", "I know that name. That's the man on the FORMS. It says \"John Sample\", so that you can see where YOURS goes."], ["Norb", "He's an EXAMPLE. He isn't real."], ["Norb", "..."],
+	await g.talk([["Norb", "\"FINAL NOTICE. JOHN SAMPLE, 1 ANY STREET. YOUR LIBRARY BOOK IS EIGHT YEARS LATE.\""], ["Norb", "I know that name. That's the man on the FORMS. It says \"John Sample\", so that you can see where YOURS goes."], ["Norb", "He's an EXAMPLE. He isn't real."], ["Norb", "..."],
 		["Norb", "So how's he got a BOOK?"], ["Norb", "And who wrote me my fan letter?"]])
 	g.loose()
 	Sides.begin(g, SIDE.id)
@@ -219,7 +219,7 @@ static func _hall(g: Game) -> void:
 static func _card(g: Game, k: String) -> void:
 	g.lock()
 	var ask := {
-		"lib": [["Norb", "I'm looking for John Sample."], ["Ms. Quill", "Shh. He'll be in on Thursday, Mr. Plunkett. He's had \"How To Whisper\" since 1987."], ["Norb", "He comes IN?"], ["Ms. Quill", "Every week. He's the quietest reader I have."], ["Norb", "Let me see his CARD."]],
+		"lib": [["Norb", "I'm looking for John Sample."], ["Ms. Quill", "Shh. He'll be in on Thursday, Mr. Plunkett. He's had \"How To Whisper\" for eight years."], ["Norb", "He comes IN?"], ["Ms. Quill", "Every week. He's the quietest reader I have."], ["Norb", "Let me see his CARD."]],
 		"vid": [["Norb", "Do you know a John Sample?"], ["Rory", "Sure. Best customer I've got. \"So You Want To Tango\". He's on volume four."], ["Norb", "What does he LOOK like?"], ["Rory", "Hat. Sunglasses. If he's late, he writes himself a ticket."], ["Norb", "Has he SIGNED anything?"]],
 		"mot": [["Norb", "Has a John Sample ever stayed here?"], ["Cal", "One night a year, man. Room 2. He shuts the curtain, and he doesn't look out of it once."], ["Norb", "What does he DO in there?"], ["Cal", "That's the thing, man. Nothing. He says it's wonderful."], ["Norb", "I'll need to see the BOOK."]],
 	}

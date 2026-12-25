@@ -140,7 +140,7 @@ static func _begin(s: Story) -> void:
 	g.face(p.folk[MISS], g.norb)
 	g.face(g.norb, p.folk[MISS])
 	await g.wait(0.5)
-	await g.talk([[MISS, "Vice Principal Crisp. I've been through the old detention book. There are five of you who never finished."], ["Norb", "Never finished what?"], [MISS, "\"Plunkett, N. Seventh grade. Rang the bell in the middle of a test. One hour.\""],
+	await g.talk([[MISS, "Vice Principal Crisp. The old detention book has to be signed off, every line. There are four of you who never finished."], ["Norb", "Never finished what?"], [MISS, "\"Plunkett, N. Seventh grade. Rang the bell in the middle of a test. One hour.\""],
 		["Norb", "I didn't ring it! I said so at the TIME!"], [MISS, "Everybody says so at the time."], ["Norb", "Nobody ever found out who DID!"], [MISS, "..."], [MISS, "It's an hour, Norbert. The room's being painted, so you'll all be on the grass."]]
 		+ ([["Norb", "There's SNOW on the grass."], [MISS, "Then nobody will be tempted to nap."]] if Seasons.white(p) else []) + [
 		["Norb", "What if I just go home?"], [MISS, "It goes on your permanent record."], ["Norb", "..."], ["Norb", "(There IS one. I KNEW it.)"]])
@@ -219,6 +219,7 @@ static func _hand_up(s: Story) -> void:
 	await g.wait(0.6)
 	await g.talk([["Everybody", "Ooooooooh."], [MISS, "..."], [MISS, "It was my first week. There were thirty of you, all sharpening. And I'd left the test on the BUS."], [MISS, "So I rang the bell. And you all ran outside, and it was the loveliest morning."],
 		["Norb", "You wrote down ME!"], [MISS, "You were standing right next to it. You were having your lunch."], ["Officer Tweed", "At ten past ten, sir?"], ["Norb", "I ate with the bell. We had an UNDERSTANDING."], [MISS, "You'd given it a name."], ["Norb", "...Belinda."], ["Norb", "Belinda wouldn't go off for NOTHING. I TOLD them that."],
+		["Norb", "But if you KNEW, why did you call me back?"], [MISS, "I got to your line, and I couldn't sign it. Twenty two years, I've been meaning to say so."], [MISS, "I got as far as the loudspeaker. And then I said it was an hour."], [MISS, "I did rather hope somebody would put a hand up."],
 		["Norb", "That's ONE HOUR, Miss Frye."], [MISS, "...That's fair."]])
 	await g.ui.fade(1.0, 0.4)
 	for c: Array in CLASS: p.drop(c[0] + AS)

@@ -6,7 +6,7 @@ extends RefCounted
 ##
 ## Sides.sub("sd_misprint"): got {n: 1}, rosa (he's heard about the T), v, a (he's asked them), set (it's printed), first (who he's told to stay put), k.
 
-const SIDE := {"id": "sd_misprint", "n": 8, "title": "The Misprint", "sticker": "print",
+const SIDE := {"id": "sd_misprint", "n": 5.5, "title": "The Misprint", "sticker": "print",
 	"lead": "There's one wrong letter in the paper. ONE. Nobody gets ONE letter wrong. You get them all right, or you're telling somebody something.",
 	"truth": "It was one letter. It's always one letter. That's why I CHECK."}
 const ROSA := "Rosalind Tibbs"
@@ -167,13 +167,13 @@ static func first(s: Story, id: String) -> bool:
 	if not has("rosa") or has("set"): return false
 	if id == "@Virgil" and not has("v"):
 		sub()["v"] = true
-		await g.talk([["Norb", "How'd you get into buses, Virgil?"], ["Virgil", "I was waiting for somebody."], ["Norb", "...When?"], ["Virgil", "Sunday. 1961. I'd put a thing in the paper, asking her. \"Meet me at the bus.\" I had a clean shirt on."], ["Virgil", "She didn't come. That's all right. People don't."],
+		await g.talk([["Norb", "How'd you get into buses, Virgil?"], ["Virgil", "I was waiting for somebody."], ["Norb", "...When?"], ["Virgil", "Sunday. 1961. We'd only ever written, in the little ads. One letter each. I'd never seen her face. So I put, \"Meet me at the bus.\" I had a clean shirt on."], ["Virgil", "She didn't come. That's all right. People don't."],
 			["Norb", "How long did you wait?"], ["Virgil", "Till Monday. Then the fella said, \"If you're going to stand there, you may as well drive it.\""], ["Norb", "..."], ["Virgil", "I've gone past everybody's house in this town. I always slowed down a little. Never knew which was hers."]])
 		_known(g, "V. is Virgil. He waited till Monday.")
 		return true
 	if id == "@Alma" and not has("a"):
 		sub()["a"] = true
-		await g.talk([["Norb", "Did you ever wait for anybody at the bust?"], ["Alma", "What a thing to ask. I did, though. 1961. There was a piece in the paper. \"A. Meet me at the bust.\" I'd have known that V. anywhere."], ["Alma", "I had a new coat. He never came, dear. It rained."],
+		await g.talk([["Norb", "Did you ever wait for anybody at the bust?"], ["Alma", "What a thing to ask. I did, though. 1961. There was a piece in the paper. \"A. Meet me at the bust.\""], ["Alma", "We'd been writing back and forth in there since March. I didn't know him from Adam, but I'd have known that V. anywhere."], ["Alma", "I had a new coat. He never came, dear. It rained."],
 			["Norb", "How long did you wait?"], ["Alma", "Till a nice man with an umbrella asked if I was the statue. I was married to him for forty years."], ["Norb", "Was he a V.?"], ["Alma", "He was a Leonard. I wouldn't swap a day of it."], ["Alma", "I've always wondered what I'd said, though. That made the other one change his mind."]])
 		_known(g, "A. is Alma. It rained.")
 		return true
@@ -202,7 +202,7 @@ static func _rosa(s: Story) -> void:
 		sub()["rosa"] = true
 		sub()["t"] = G.seconds
 		Sides.found(g, SIDE.id, "Two people. A V. and an A. One of them went to the bus, and one went to the bust.")
-	elif not (has("v") and has("a")): await g.talk([[ROSA, "I've looked at everybody in this town who starts with a V. There's a Vernon. He's six."], ["Norb", "Who'd wait at a bus for sixty years?"], [ROSA, "Somebody very patient. Or somebody who worked there."]])
+	elif not (has("v") and has("a")): await g.talk([[ROSA, "I've been through every V in the phone book. Vetter. Voss. Vickery. I got right to the end before I noticed it goes by LAST names."], ["Norb", "Who'd wait at a bus for sixty years?"], [ROSA, "Somebody very patient. Or somebody who worked there."]])
 	else:
 		if not has("told"):
 			sub()["told"] = true

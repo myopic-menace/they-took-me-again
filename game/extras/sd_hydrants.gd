@@ -21,7 +21,7 @@ const ALL := [
 	[-7.4, 24.0, "Farm Lane", "bee", "It's a bee. It's wearing SHOES. Only the one pair. I don't know what the other legs are supposed to DO.", "Farm Lane, near ours: a bee, in shoes. One pair."],
 	[-0.6, -6.0, "Farm Lane", "space", "It's an ASTRONAUT. There's a flag on the arm. It isn't OUR flag. It's got a hydrant on it.", "Farm Lane, in the middle: an astronaut. Not one of ours."],
 	[-7.4, -30.0, "Farm Lane", "cat", "It's a cat. It's got one ear up. It can hear something. It won't say WHAT.", "Farm Lane, at the top: a cat, listening."],
-	[-74.0, -19.4, "Syrup Street", "penguin", "A PENGUIN. In a bow tie. At nine in the MORNING. He's overdressed, and he KNOWS it.", "Syrup Street: a penguin, in a bow tie."],
+	[-74.0, -19.4, "Syrup Street", "penguin", "A PENGUIN. In a bow tie. To stand by the ROAD. He's overdressed, and he KNOWS it.", "Syrup Street: a penguin, in a bow tie."],
 	[-62.6, 22.0, "Whisk Lane", "sheriff", "That's the SHERIFF. That's his mustache. It's the first time I've ever seen him stand up STRAIGHT.", "Whisk Lane: the Sheriff. It's very like him."],
 ]
 const EYE := [-55.6, -47.4] # the hydrant that's always been there, on Butter Street

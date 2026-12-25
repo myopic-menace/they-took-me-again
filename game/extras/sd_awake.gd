@@ -157,7 +157,7 @@ static func _cecil(g: Game) -> void:
 
 
 static func _floyd(g: Game) -> void:
-	await g.talk([[FLOYD, "\"Dear Sirs. It is four in the morning. I have no complaints.\""], ["Norb", "It's YOU! You're the typing!"], [FLOYD, "I'm writing to the noise people."], ["Norb", "WHAT noise?"], [FLOYD, "The one that keeps me up. It's very well made, whatever it is. It hasn't missed once."], ["Norb", "What's it SOUND like?"], [FLOYD, "Hold on. It's about due."]])
+	await g.talk([[FLOYD, "\"Dear Sirs. It is the middle of the night. I have no complaints.\""], ["Norb", "It's YOU! You're the typing!"], [FLOYD, "I'm writing to the noise people."], ["Norb", "WHAT noise?"], [FLOYD, "The one that keeps me up. It's very well made, whatever it is. It hasn't missed once."], ["Norb", "What's it SOUND like?"], [FLOYD, "Hold on. It's about due."]])
 	Sound.play("pop", -12.0, 0.6)
 	await g.talk([["...", "(...twang.)"], [FLOYD, "There."], ["Norb", "..."], ["Norb", "That's a RUBBER BAND."]])
 	Sound.play("clue")

@@ -6,7 +6,7 @@ extends RefCounted
 ##
 ## Sides.sub("sd_whoever"): sw (0 to 4: how far it's got with somebody swapping Harold's flowers and Doris's), read {stone: 1}, put {stone: 1}, wrote (what he put on the last card), told (Gunnar's said who pays), k.
 
-const SIDE := {"id": "sd_whoever", "n": 10, "title": "Flowers For Whoever", "sticker": "question",
+const SIDE := {"id": "sd_whoever", "n": 5.8, "title": "Flowers For Whoever", "sticker": "question",
 	"lead": "Five bunches of flowers, five cards, and not one NAME. They're for the graveyard. Somebody down there's expecting them.",
 	"truth": "It said \"for whoever\". It turns out that's somebody. It's always SOMEBODY."}
 const MAN := "Gunnar"
@@ -124,7 +124,7 @@ static func first(s: Story, id: String) -> bool:
 			await g.talk(AFTER[k])
 			return true
 		if down(LAST):
-			await g.talk([["Norb", "They're all down. Nobody complained."], [MAN, "Good. And the last one?"], ["Norb", "He was found SMILING. Nobody ever got his name."], ["Norb", "Who pays for that one? There's four dollars in it. EVERY week. That's a paper trail."], [MAN, "I ask this, too. Thirty years, I ask. She says, \"It's in the sandwich money.\""],
+			await g.talk([["Norb", "They're all down. Nobody complained."], [MAN, "Good. And the last one?"], ["Norb", "He was found SMILING. Nobody ever got his name."], ["Norb", "Who pays for that one? There's four dollars in it. EVERY week. That's a paper trail."], [MAN, "Thirty years, I ask this. She won't tell me. Today I ask when she is half asleep. She says, \"It's in the sandwich money.\""],
 				["Norb", "Whose sandwich money?"], [MAN, "Mine. Thirty years I think, this is a small sandwich."], ["Norb", "...Are you angry?"], [MAN, "..."], [MAN, "No. I think it's the best thing I ever did, and I was only hungry."],
 				[MAN, "Here. There is one more."], ["Norb", "That's SEVEN. You said six."], [MAN, "Six is for the graveyard. This one Greta says goes home with whoever carried them."], ["Norb", "What's it say on the card?"], [MAN, "It never says."], ["Norb", "I'm WHOEVER."]])
 			Purse.earn(g, 12, "He says it's what a sandwich costs, these days.")
@@ -281,7 +281,7 @@ static func _caught(s: Story) -> void:
 	people(p)
 	g.cam_back()
 	g.ui.fade(0.0, 0.5)
-	await g.talk([["Norb", "They've gone out by the same gate. They're still at it. They're sharing an UMBRELLA."], ["Norb", "Anyway. There's one left."]])
+	await g.talk([["Norb", "They've gone out by the same gate. They're still at it. He's holding it open for her, and she says he's holding it WRONG."], ["Norb", "Anyway. There's one left."]])
 	g.loose()
 	Sides.found(g, SIDE.id, "It's settled. It won't STAY settled.")
 
