@@ -18,7 +18,7 @@ void vertex() {
 void fragment() {
 	int kind = int(UV2.x + 0.5);
 	vec3 paint = COLOR.rgb;
-	if (world_at.y < 500.0) paint = kind == 20 ? leaf(paint) : kind == 6 && world_at.y < 0.35 ? lawn(paint) : paint;
+	if (world_at.y < 500.0) paint = kind == 20 ? leaf(paint) : kind == 6 && world_at.y < 0.35 ? lawn(paint) : kind == 23 ? dried(paint) : paint;
 	vec3 c = pattern(kind, paint, UV);
 	vec2 at = (world_at.xz + world_n.xz * 0.35 - vision_rect.xy) / vision_rect.zw;
 	if (snow > 0.0 && UV2.y < 0.01) { // it lies on whatever faces up, out of doors
@@ -29,8 +29,9 @@ void fragment() {
 			float rut = smoothstep(0.18, 0.4, abs(fract(world_at.z * 0.5 + 0.25) - 0.5));
 			lie *= 0.35 + 0.6 * rut * (0.7 + 0.3 * hash(floor(world_at.xz * 1.5)));
 		}
-		vec3 white = vec3(0.62, 0.70, 0.86) * (0.93 + 0.09 * hash(floor(world_at.xz * 28.0)) + 0.05 * hash(floor(world_at.xz * 0.8)));
-		c = mix(c, white, clamp(lie, 0.0, 1.0) * patchy());
+		if (kind != 6 && kind != 7 && kind != 19 && world_at.y < 0.12) lie *= trodden(); // so that he can see where the paths go
+		vec3 white = mix(vec3(0.62, 0.70, 0.86), vec3(0.41, 0.48, 0.60), turf.w) * (0.93 + 0.09 * hash(floor(world_at.xz * 28.0)) + 0.05 * hash(floor(world_at.xz * 0.8)));
+		c = kind == 19 ? mix(c, ice(white), clamp(lie, 0.0, 1.0) * snow) : mix(c, white, clamp(lie, 0.0, 1.0) * patchy());
 	}
 	if (wet > 0.01 && UV2.y < 0.01) c = rained_on(c, kind);
 	float seen = sight(at);
