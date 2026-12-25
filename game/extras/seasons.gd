@@ -66,7 +66,7 @@ const THING := {
 		"ask": ["A chicken tender", "A nickel", "A seed, like a NORMAL person"],
 		"hi": [["Mom", "Put something in, hon. Your father always did."], ["Norb", "What did HE put in?"], ["Mom", "A fence. It didn't take."]],
 		"go": [[["Norb", "In you go. Think of the TREE."]], [["Norb", "Five cents. If this works, I'm telling NOBODY."]], [["Norb", "It says \"MIXED\" on the packet. Mixed WHAT?"]]],
-		"two": [["Norb", "Drink up. I've talked to it. It's a very good listener. It's mostly EAR."]],
+		"two": [["Norb", "Drink up. I've talked to it. It doesn't interrupt. It's mostly EAR."]],
 		"three": [["Norb", "There's a green bit! It's come UP! I did that! With DIRT!"], ["Mrs. Hendershot", "[Over the fence.] Eleven sixteen, Norbert. I've written it down."]],
 		"end": [[["Norb", "It's a sunflower. It's round. It's GOLDEN. It's facing the deep fryer at the Comet."], ["Mom", "It takes after you, sweetie."]], [["Norb", "It's a dandelion. I blew on it, and the whole thing FLOATED OFF."], ["Mom", "That's money for you, hon."]], [["Norb", "It's a flower. It's just a flower. It's orange."], ["Mom", "It's lovely."], ["Norb", "...It IS, isn't it. What's its GAME?"]]]},
 	"summer": {"name": "A kiddie pool", "verb": ["Get in", "Get in", "Get in", "Get in"], "wait": ["I'm still pruney from last time.", "The water's getting its strength back."],
@@ -83,7 +83,7 @@ const THING := {
 		"hi": [["Mom", "You could do the leaves, hon. If you're not busy."], ["Norb", "I'm extremely busy."], ["Mom", "The rake's by the door."]],
 		"go": [[["Norb", "In a heap. In ORDER of heap."]], [["Norb", "One. Two. Three. ...That one's a wrapper. One."]], [["Norb", "They can't see me. I can't see THEM. It's crunchy, and it's private. I'm never coming out."]]],
 		"two": [["Norb", "Somebody's put them BACK. All over. While I was INSIDE."], ["Mom", "It was the wind, sweetie."], ["Norb", "That's what the wind would want you to THINK."]],
-		"three": [["Norb", "It's a glove. It's MOM'S. It's got \"1994\" knitted in it."], ["Mom", "Oh! I wondered where he'd got to."], ["Norb", "HE?"], ["Mom", "They come in pairs, hon. She's been in the drawer all this time."]],
+		"three": [["Norb", "It's a glove. It's MOM'S. It's got \"1994\" knitted in it."], ["Mom", "Oh! I wondered where he went."], ["Norb", "HE?"], ["Mom", "They come in pairs, hon. She's been in the drawer all this time."]],
 		"end": [[["Mom", "Well, go on."], ["Norb", "I spent an AGE on that pile."], ["Mom", "I know, hon. That's what it's for."], ["Norb", "...GERONIMO!"]], [["Norb", "Four thousand, two hundred and six."], ["Mom", "Now jump in it, sweetie."], ["Norb", "That's not SCIENCE."], ["Mom", "Go on."], ["Norb", "...GERONIMO!"]], [["Norb", "Move over, leaves. I'm coming HOME."], ["Mom", "Mind your glasses, hon!"], ["Norb", "...GERONIMO!"]]]},
 	"winter": {"name": "A snowman", "verb": ["Build a snowman", "Give it a face", "There's another one", "Say hello to them"], "wait": ["He's setting. You can't rush a MAN.", "My fingers have resigned. I'll come back when they've cooled off. Warmed up."],
 		"todo": ["See to the SNOWMAN. He's not finished.", "The front yard. He's the quiet one."],
@@ -91,7 +91,7 @@ const THING := {
 		"hi": [["Norb", "Two balls of snow. One of them's a HEAD. It needs something on it."]],
 		"go": [[["Norb", "It suits him. It suits him more than it suits ME. I'm not going to look at him from the side."]], [["Norb", "A bucket. He looks like he's about to mop. He looks EMPLOYED."]], [["Norb", "Now nobody can get into his head. It's solid. But STILL."]]],
 		"two": [["Norb", "Two bottle caps, one carrot. He's looking RIGHT at me. ...I've turned him a bit."]],
-		"three": [["Norb", "There's a second one. I didn't MAKE a second one. She's got CURLERS in."], ["Mom", "Has she? Fancy that."], ["Norb", "Mother, your gloves are WET."], ["Mom", "It's snowing, sweetie."]],
+		"three": [["Norb", "There's a second one. I didn't MAKE a second one. She's got CURLERS in."], ["Mom", "Has she? How about that."], ["Norb", "Mother, your gloves are WET."], ["Mom", "It's snowing, sweetie."]],
 		"end": [[["Norb", "They're standing very close."], ["Mom", "It's cold out."], ["Norb", "She's fixed his hat."], ["Mom", "It was crooked, hon."]], [["Norb", "He's still got the bucket. She's got a tiny MOP."], ["Mom", "It's so he won't feel silly."]], [["Norb", "They've BOTH got foil on."], ["Mom", "Well, he looked so sure about it, hon."]]]}}
 
 const MEDALS := {"sn_year": ["All Four Of Them", "Spring, summer, autumn and winter. I was OUTSIDE for all of it. Some of it was on purpose.", "Finish the thing in the front yard in every season."]}

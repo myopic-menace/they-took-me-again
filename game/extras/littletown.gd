@@ -46,7 +46,7 @@ const TALK := {
 	"Gordon": [[["Gordon", "Forty one years I drove a bus. It never once ran on time. Then I built one that does."], ["Norb", "And does it?"], ["Gordon", "There's a cat."]], [["Gordon", "Don't lean on the county."]], [["Gordon", "My wife said it was the trains or her. So we made her a bakery. She's in it Thursdays."]]],
 	"Winnie": [[["Winnie", "That oak took me nine evenings. It's a bath sponge."], ["Norb", "What about the grass?"], ["Winnie", "That's a different bath sponge."]], [["Winnie", "I used to do the real gardens, for the city. These ones stay how you left them."], ["Norb", "Is that BETTER?"], ["Winnie", "It's quieter."]]],
 	"Lionel": [[["Lionel", "One to eighty seven."], ["Norb", "What is?"], ["Lionel", "Everything. If it's done properly."]], [["Lionel", "That man there is one to eighty SIX."], ["Norb", "Does he KNOW?"], ["Lionel", "I've put him behind a bush."]]],
-	"Pete": [[["Pete", "..."], ["Norb", "..."], ["Norb", "This is NICE."], ["Pete", "Mm."]], [["Pete", "I did your friend's jacket again. He'd got a new pen."], ["Norb", "You SAW that?"], ["Pete", "It was a good pen."]], [["Pete", "I don't talk much. I look."]]],
+	"Pete": [[["Pete", "..."], ["Norb", "..."], ["Norb", "This is NICE."], ["Pete", "Mm."]], [["Pete", "I did your friend's jacket again. He had a new pen."], ["Norb", "You SAW that?"], ["Pete", "It was a good pen."]], [["Pete", "I don't talk much. I look."]]],
 	"Kiran": [[["Kiran", "I found me! I'm sweeping! I look, like, really dedicated."]], [["Kiran", "There's a tiny Circuit Barn and it's got a tiny sale on. It's ending Sunday. It's always ending Sunday."]]],
 	"Regular Steve": [[["Regular Steve", "I LIKE THIS TOWN. YOU CAN SEE ALL OF IT AT ONCE. THAT IS THE USUAL WAY."], ["Norb", "The usual way for WHO?"], ["Regular Steve", "BIRDS. THE USUAL WAY FOR BIRDS."]]]}
 
@@ -429,7 +429,7 @@ func _steps() -> Array:
 				if G.did("ry_in"):
 					await hello(s, "Gordon")
 					return
-				await talk([["Gordon", "Welcome to Pudding Falls! Mind the lake."], ["Norb", "Who's this FOR?"], ["Gordon", "How do you mean?"], ["Norb", "Who are you REPORTING to?"], ["Gordon", "There's a newsletter."], ["Norb", "..."], ["Gordon", "We're one pair of hands short, if you'd like a turn. Levers, tweezers, or spotting what's wrong. That's all it is, really. That's all of it."], ["Norb", "I'll do all three. I'll see how DEEP it goes."]])
+				await talk([["Gordon", "Welcome to Pudding Falls! Watch the lake."], ["Norb", "Who's this FOR?"], ["Gordon", "How do you mean?"], ["Norb", "Who are you REPORTING to?"], ["Gordon", "There's a newsletter."], ["Norb", "..."], ["Gordon", "We're one pair of hands short, if you'd like a turn. Levers, tweezers, or spotting what's wrong. That's all it is, really. That's all of it."], ["Norb", "I'll do all three. I'll see how DEEP it goes."]])
 				s.done("ry_in"),
 			"@Lionel": func() -> void:
 				if G.did("ry_j1") or not G.did("ry_in"):

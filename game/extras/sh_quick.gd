@@ -96,7 +96,7 @@ class Tailor extends Small:
 		if await Shops.short(s, "ta", 5): return true
 		Shops.add("ta_n")
 		Sound.play("rustle")
-		await g.talk([["Winona", ["Done. You may breathe.", "Done. You twitched. I sewed around it.", "Done. That one is on the bias. You won't know what that means.", "Done. Mind the hole. It's on purpose.", "Done. I have never charged for less.", "Done. Hands get cold. That's all that is."][n]], ["Norb", POCKETS[n][1]]])
+		await g.talk([["Winona", ["Done. You may breathe.", "Done. You twitched. I sewed around it.", "Done. That one is on the bias. You won't know what that means.", "Done. Watch the hole. It's on purpose.", "Done. I have never charged for less.", "Done. Hands get cold. That's all that is."][n]], ["Norb", POCKETS[n][1]]])
 		G.save()
 		return true
 
@@ -375,7 +375,7 @@ class Surplus extends Small:
 	const HELLO := [["Edith", "Shoulders."], ["Norb", "...What about them?"], ["Edith", "Better. What do you need?"], ["Norb", "I'm preparing for SOMETHING."], ["Edith", "Good. What?"], ["Norb", "I don't know YET."], ["Edith", "Then you'll want socks. It's nearly always socks."]]
 	const TALK := [[["Norb", "What do I wear if I don't want to be SEEN?"], ["Edith", "A clipboard."]], [["Edith", "I fed four hundred men, three times a day, out of two pots."], ["Norb", "What was in the pots?"], ["Edith", "One was coffee."], ["Norb", "What was the OTHER one?"], ["Edith", "We had a vote. It was inconclusive."]],
 		[["Norb", "What's the most useful thing in here?"], ["Edith", "A second blanket."], ["Norb", "What's the first one for?"], ["Edith", "Whoever's next to you."]], [["Edith", "Whose canteen is that? It's not regulation."], ["Norb", "It's got a cat on it. It was a GIFT."], ["Edith", "Then it's regulation."]]]
-	const CANS := ["Peaches. PEACHES! I shouted it. Edith said, \"At ease.\"", "Beans. It's all right. Somebody has to be beans.", "It's another can. It was inside the first one. I'm leaving the next one for the EXPERTS.", "Gravy. Just gravy. Cold. I stood there and had a think about my CHOICES. They were good.", "It's pudding. In THIS town. They've been hiding it in the ARMY.",
+	const CANS := ["Peaches. PEACHES! I shouted it. Edith said, \"At ease.\"", "Beans. It's all right. Somebody has to be beans.", "It's another can. It was inside the first one. I'm leaving the next one for the EXPERTS.", "Gravy. Just gravy. Cold. I stood there and went over my CHOICES. They were good.", "It's pudding. In THIS town. They've been hiding it in the ARMY.",
 		"Corn. That's coals to Newcastle, around here. Whatever Newcastle is.", "It's crackers. In a can. They'd held up better than I have.", "Fruit salad. I got the cherry. There's only ever one, and I GOT it.", "It's bread. In a CAN. It's got a crust. It's got a crust on the shape of a CAN.", "Spaghetti. From before I was born. It's the same age as the MOON landing, and it's holding up."]
 
 	static func inside(p: Place, x: int, z: int) -> void:

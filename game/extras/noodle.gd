@@ -110,7 +110,7 @@ const TALKS := {
 	"Connie": [
 		[["Norb", "Are you all right out here?"], ["Connie", "I'm fine. I'm looking at my house."], ["Norb", "Why aren't you IN it?"], ["Connie", "You can't see it from in there."]],
 		[["Norb", "Are you locked OUT?"], ["Connie", "No. The house is locked in."]],
-		[["Connie", "I do have a spare key. I put it somewhere nobody'd ever get at it."], ["Norb", "WHERE?"], ["Connie", "..."], ["Connie", "It's a very good jar."]],
+		[["Connie", "I do have a spare key. I put it somewhere nobody'd ever get at it."], ["Norb", "WHERE?"], ["Connie", "..."], ["Connie", "...I can't get at it either."]],
 		[["Connie", "That's my phone ringing. I like to guess who it is."], ["Norb", "Who is it?"], ["Connie", "It's a wrong number. You can tell. They're so hopeful."]],
 		[["Connie", "I can see my couch from here. It looks comfortable."]],
 		[["Connie", "It's nearly time for my show. I can see it, if she leans to the left."], ["Norb", "If WHO does?"], ["Connie", "The lamp."]]],
@@ -132,7 +132,7 @@ const TALKS := {
 }
 const SHARE := {"Wilma": "Stan", "Arlene": "Gene"} # they've got one conversation between them
 ## Said as he goes by.
-const PASSING := {"Herb": ["Come on, Lasagna. All of you.", "Morning. Mind his middle."], "Cora": ["A hundred and ninety... no. A hundred and ninety...", "Mind the paper, hon!"], "Lyman": ["Clank. Pardon me.", "Clank. Step. Clank."], "Ned": ["Forty one... forty two... NO.", "Excuse me. Big box."],
+const PASSING := {"Herb": ["Come on, Lasagna. All of you.", "Morning. Mind his middle."], "Cora": ["A hundred and ninety... no. A hundred and ninety...", "Watch the paper, hon!"], "Lyman": ["Clank. Pardon me.", "Clank. Step. Clank."], "Ned": ["Forty one... forty two... NO.", "Excuse me. Big box."],
 	"Stan": ["Well!", "I should really get on the road."], "Wilma": ["Call when you get there!", "Did you get your dish back?"], "Connie": ["Just enjoying the air. The OUTDOOR air.", "I'm not waiting for anything."], "Gene": ["Left. LEFT.", "On three. ...Whose three?"], "Arlene": ["Lift with your KNEES, Gene.", "My end's fine. It's always been fine."]}
 
 ## Things to look at, and what he says about them, one after the other.

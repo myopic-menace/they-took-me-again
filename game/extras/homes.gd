@@ -454,7 +454,7 @@ static func _pet(s: Story, what: String) -> void:
 			Sound.play("locked")
 			g.bark("It's locked. So's the other one. It's the same lock. But they can't be the same MAN. There's got to be a difference. (%d of 3)" % _odd())
 			return
-		await say(s, [["Norb", "One of them's older. One of them can't keep a plant. They've only got the one bear. They're not the same. They're not the same at ALL."], ["Norb", "And the key's taped under the bear."], [null, "key"], ["Norb", "It's a birthday card. It's at the back, under the socks. It's been opened so much it's gone SOFT."], ["Norb", "\"To my favorite. Don't tell your brother. Love, Mom.\""], ["Norb", "...Oh. That's why. That's why they won't stand next to each other. One of them's got THIS."],
+		await say(s, [["Norb", "One of them's older. One of them can't keep a plant. They've only got one bear. They're not the same. They're not the same at ALL."], ["Norb", "And the key's taped under the bear."], [null, "key"], ["Norb", "It's a birthday card. It's at the back, under the socks. It's been opened so much it's gone SOFT."], ["Norb", "\"To my favorite. Don't tell your brother. Love, Mom.\""], ["Norb", "...Oh. That's why. That's why they won't stand next to each other. One of them's got THIS."],
 			["Norb", "I'll just check the other drawer."], [null, "key"], ["Norb", "..."], ["Norb", "\"To my favorite. Don't tell your brother. Love, Mom.\""], ["Norb", "They've BOTH got one. They've each been feeling bad about it for thirty YEARS."]])
 		var i := await Workshop.choose(s, ["Swap the cards.", "Put them back. She did it on purpose."])
 		put("swap", 1 if i == 0 else 2)

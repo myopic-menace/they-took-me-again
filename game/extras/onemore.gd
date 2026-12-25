@@ -236,7 +236,7 @@ func _dale() -> void:
 	if G.did("el_cone_got"):
 		g.bark("He said to put it on the end. By the turn. The end nearest HOME.")
 		return
-	await talk([[DALE, "Evening, son. Mind the hole. It's a pothole. It's my first one."], [KID, "You've got ten cones."], [DALE, "That's what they come in."], [KID, "It stops before the TURN. If you were driving home, and you were tired, you'd get to the last cone and you wouldn't know."], [DALE, "Know what?"], [KID, "That it's just around the corner."]])
+	await talk([[DALE, "Evening, son. Watch the hole. It's a pothole. It's my first one."], [KID, "You've got ten cones."], [DALE, "That's what they come in."], [KID, "It stops before the TURN. If you were driving home, and you were tired, you'd get to the last cone and you wouldn't know."], [DALE, "Know what?"], [KID, "That it's just around the corner."]])
 	var i := await pick("el_dale", ["\"Have you got one MORE?\"", "\"It's for public safety.\"", "\"I'll give you half a sandwich.\""])
 	await talk([[[DALE, "I've got one in the trunk. I was keeping it. In case I ever got lonely."]], [[DALE, "...Son, I took an OATH about public safety."]], [[DALE, "What's in it?"], [KID, "Tender."], [DALE, "You keep it. You hang on to that. Here."]]][i])
 	await talk([[DALE, "You put it wherever you think, Deputy."], [KID, "I'm not a deputy."], [DALE, "I've only been one since Monday. It's not a big jump."]])

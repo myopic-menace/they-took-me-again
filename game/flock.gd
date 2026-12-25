@@ -338,7 +338,7 @@ func steps() -> Array:
 				["Goose", "..."], ["Norb", "The POND? They can't pave the POND! That's where I didn't learn to SWIM!"], ["Ms. Quill", "Did that fern just shout?"], [func() -> void: g.norb.pose = "honk"], ["Goose", "HONK!"], ["Ms. Quill", "Yes, Mr. Mayor. I'll hold your calls."]])
 			s.done("h_signed")}},
 
-	{"id": "h_pave", "hero": "Goose", "no_cases": true, "place": "pudding", "spot": Vector3(31.0, 0, 44.9), "turn": 90.0, "hour": 15.0, "goal": "Save the pond", "sub": "Pull up the four stakes. Then have a word with the men. You've only got the one word.", "at": _next_job, "need": ["h_saved"],
+	{"id": "h_pave", "hero": "Goose", "no_cases": true, "place": "pudding", "spot": Vector3(31.0, 0, 44.9), "turn": 90.0, "hour": 15.0, "goal": "Save the pond", "sub": "Pull up the four stakes. Then have a word with the men. You've only got one word.", "at": _next_job, "need": ["h_saved"],
 		"cast": folk, "tick": swim,
 		"run": func() -> void:
 			g.lock()

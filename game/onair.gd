@@ -3,7 +3,7 @@ class_name OnAir
 
 ## [id, where on the dial, name, from which chapter, what they say, one after the other]
 const STATIONS := [
-	["lou", 5.0, "WPUD, the voice of Pudding Falls", 1, [["Lonesome Lou, radio", "WPUD, the voice of Pudding Falls. That was forty minutes of accordion. Here's forty more."], ["Lonesome Lou, radio", "Weather. There's some."], ["Lonesome Lou, radio", "Traffic. It's Gus. ...He's moved."], ["Lonesome Lou, radio", "Lost and found. Somebody's found a glove. Somebody else has lost a goose. Draw your own conclusions."]]],
+	["lou", 5.0, "WPUD, the voice of Pudding Falls", 1, [["Lonesome Lou, radio", "WPUD, the voice of Pudding Falls. That was forty minutes of accordion. Here's forty more."], ["Lonesome Lou, radio", "Weather. There's some."], ["Lonesome Lou, radio", "Traffic. It's Gus. ...He's moved."], ["Lonesome Lou, radio", "Lost and found. Somebody's found a glove. Somebody else has lost a goose. Draw your own conclusions."], ["Lonesome Lou, radio", "Oh, and Gus is short one cow. If she passes you, she'll have her blinker on."]]],
 	["truck", 11.0, "Truckers", 1, [["Big Cheryl", "Breaker breaker, this is Big Cheryl. I've eaten a second, larger breakfast."], ["Tiny", "Copy that, Cheryl. This is Tiny. I'm stuck behind a cow."], ["Big Cheryl", "Whose cow?"], ["Tiny", "Its own cow, Cheryl. It's DRIVING."], ["Big Cheryl", "...Is it speeding?"], ["Tiny", "It's being very considerate."]]],
 	["police", 17.0, "The sheriff's band", 1, [["Sheriff Buckley, radio", "Dispatch, I've got a suspicious individual on Maple. Hat. Shorts. Muttering."], ["Dispatch", "That's Norbert, Sheriff."], ["Sheriff Buckley, radio", "...He's STILL suspicious."], ["Dispatch", "Sheriff, we've had a report of lights in the sky."], ["Sheriff Buckley, radio", "Close the curtains, Marge."], ["Dispatch", "It's from YOU, Sheriff."]]],
 	["ida", 23.0, "The numbers", 1, [["The Numbers", "Seven. Nine. Four. Eggs. Milk. Four."], ["The Numbers", "Prunes. I repeat. Prunes."], ["The Numbers", "Eleven. Two. Not the cheap ones, Dot."]]],
@@ -314,7 +314,7 @@ class Dial extends Mini:
 		var p := Rect2(area.position + Vector2(550, 176), Vector2(300, 300))
 		draw_rect(p, Color("efe8d2"))
 		text(p.position + Vector2(14, 26), "LOGBOOK  %d/%d" % [OnAir.found(), OnAir.STATIONS.size()], 20, Color("a83028"), Kit.bold)
-		text(p.position + Vector2(178, 26), "tonight: %d of %d" % Airwaves.count(), 17, Color("2a7a4a"), Kit.hand)
+		text(p.position + Vector2(178, 26), Airwaves.tally(), 17, Color("2a7a4a"), Kit.hand)
 		for i in OnAir.STATIONS.size():
 			var q: Array = OnAir.STATIONS[i]
 			var have := G.looked.has("st_" + q[0])
@@ -424,7 +424,7 @@ class Hunt extends Mini:
 	## Turn the loop until the hiss is loudest, and mark the line. Three lines cross at the house.
 	const FROM := [Vector2(90, 300), Vector2(330, 60), Vector2(620, 320)]
 	const HOUSE := Vector2(250, 214)
-	const NAMES := ["Taking a bearing from the west side.", "Now the north side. Mind the goose.", "And the summit. Two hundred and twelve feet of science."]
+	const NAMES := ["Taking a bearing from the west side.", "Now the north side. Watch the goose.", "And the summit. Two hundred and twelve feet of science."]
 	var n := 0
 	var turn := 0.4
 	var lines: Array = []
@@ -587,7 +587,7 @@ class Climb extends Mini:
 		get_viewport().set_input_as_handled()
 		bird = 0.99
 		Sound.play("flutter")
-		say(Fresh.of(["Shoo. PLEASE. Thank you.", "Excuse me, sir. SIR.", "Mind the gust. Safe FLIGHT."]))
+		say(Fresh.of(["Shoo. PLEASE. Thank you.", "Excuse me, sir. SIR.", "Watch the gust. Safe FLIGHT."]))
 		poof(size / 2 + Vector2(0, -96), "", Color("c8ccd8"), 12, "paper")
 
 	func say(s: String) -> void:

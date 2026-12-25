@@ -120,7 +120,7 @@ func steps() -> Array:
 				await talk([["Duane", "...That's a gnome."], ["Norb", "He's with me."], ["Duane", "And no liquids. The Captain likes to use his own."], ["Norb", "His own WHAT?"], ["Duane", "It's sort of a foam."], [null, "clunk"]])
 				g.place.unlock("ap_d3")
 				s.done("ap_scanned"),
-			"@Lorraine": func() -> void: await talk([["Lorraine", "Straight on, hon. Mind the hose."]])}},
+			"@Lorraine": func() -> void: await talk([["Lorraine", "Straight on, hon. Watch the hose."]])}},
 
 	{"id": "ap_lounge", "aside": true, "no_cases": true, "place": "airport", "back": "desk", "goal": "Find out what happens to them", "sub": "The departure lounge. Look at everything. Sit on NOTHING.", "at": _next_proof, "need": ["ap_enough"],
 		"cast": folk,

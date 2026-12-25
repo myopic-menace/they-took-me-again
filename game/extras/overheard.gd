@@ -64,7 +64,7 @@ const PAIRS := {
 				[["Mitch", "It was, wasn't it?"], ["Ernie", "I'll miss him."], ["Norb", "I'd have known him anywhere. He had a HAT."]]]}]},
 	"papers": {"who": ["Glenda", "Norris"], "as": {1: ["Not Glenda", "Not Norris"]}, "again": [[0, "Would you ask him if he's Norris?"], [1, "Would you tell her I'm not?"]], "goes": [
 		{"hear": [[0, "Are you Norris Dunphy?"], [1, "Never heard of him."], [0, "It's on your shirt."], [1, "It's his shirt."], [0, "Then where's he?"], [1, "Cold, I'd think."]],
-			"say": [["Glenda", "Nine months I've been after this man. All I have to do is hand him an envelope."], ["Norris", "I'm only a fella in a shirt."], ["Norb", "Don't TAKE it. That's how they GET you. It's always an ENVELOPE."], ["Norris", "See, he understands. Norris would've liked him."]],
+			"say": [["Glenda", "Nine months I've been after this man. All I have to do is hand him an envelope."], ["Norris", "I'm only a fella in a shirt."], ["Norb", "Don't TAKE it. It's always an ENVELOPE. Nobody was ever ruined by a BAG."], ["Norris", "See, he understands. Norris would've liked him."]],
 			"ask": ["RUN, Norris", "What's IN the envelope?"], "then": [
 				[["Norris", "I can't run. I'm not Norris, and I've got a knee."]],
 				[["Glenda", "I'm not allowed to look. I'm allowed to wonder."], ["Norb", "What do you WONDER?"], ["Glenda", "If I should've been a dentist."]]]},

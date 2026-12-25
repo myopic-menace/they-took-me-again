@@ -22,7 +22,7 @@ const NEIGHBORS := {
 		["#night", "It's late, Norbert. Nothing good happens after ten.", ">You're out here.", "I rest my case."],
 		["#rain", "I don't mind the rain. Keeps the crime down.", ">What crime?", "See?"],
 		["Fella came in to confess to a library book.", ">What did you do?", "I gave him a cup of coffee, and I walked him over there."],
-		["What's a radar gun say if you point it at the sky?", ">I've ASKED that.", "\"Error.\" I only did it the once."],
+		["What's a radar gun say if you point it at the sky?", ">I've ASKED that.", "\"Error.\" I only did it one time."],
 		["#busy", "You've closed more than I have this year, Norbert.", ">How many have you closed?", "I shut the window in the break room. That's holding up well."],
 		["I've got a cell with nobody in it. I keep it tidy. You never know who'll drop by."],
 		["My doctor says less salt.", ">What does he KNOW?", "He's a doctor, Norbert."]],

@@ -375,7 +375,7 @@ static func _shop(s: Story, n: int) -> void:
 	for q: Array in GOODS:
 		if q[3] == n and not (q[0] in got() or num(q[0]) > 0 or q[4] != "" and sub("given").has(q[4])): l.append(q)
 	if l.is_empty():
-		g.bark(["I've had what I wanted out of this one. I'm just enjoying the FLOOR.", "Forty kinds of the same thing. They're all made by one MAN.", "I came in for something. I've got no idea. That's how they DO it."][n % 3])
+		g.bark(["I've had what I wanted out of this one. I'm just enjoying the FLOOR.", "Forty kinds of the same thing. They're all made by one MAN.", "I came in for something. I've got no idea what. They've gotten it OUT of me."][n % 3])
 		return
 	if got().size() >= 3:
 		g.bark("I've got two hands and a robe pocket. They're FULL. I've got to give something to somebody first.")

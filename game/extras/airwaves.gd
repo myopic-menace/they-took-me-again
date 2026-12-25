@@ -6,6 +6,7 @@ extends RefCounted
 ## there can be another night, "over" 1 once he has heard the last one, "gus" 1 when Gus has had his say.
 
 const ENOUGH := 7 # stations heard to the end, and it's a night
+const LAST := ["swap", "golf"] # and on the last night, these two have to be among them: it's how it ends
 const GAP := 240.0
 
 const FACTS := ["Radio goes further at NIGHT. It bounces off the sky. So the sky's in on it.", "Cows have a best friend. They get upset if you split them UP. Somebody did a STUDY.",
@@ -18,11 +19,11 @@ const NIGHTS := [
 		"lou": [["Lonesome Lou", "That was forty minutes of accordion. We had a request. It was to stop. So here's a slow one."], ["Lonesome Lou", "Traffic. There's a station wagon going north on Gravy Boulevard at nine miles an hour. It's being driven by a cow."], ["Lonesome Lou", "Lost and found. Gus has lost a cow. A fella called Dennis has lost a station wagon. ...Folks, I'm only one man."]],
 		"truck": [["Tiny", "Cheryl. The cow's changing lanes."], ["Big Cheryl", "Did she signal?"], ["Tiny", "For about a mile."], ["Big Cheryl", "That's more than you do, Tiny."], ["Tiny", "There's something on the back seat. Long neck. It's looking right at me."], ["Big Cheryl", "...Is it buckled up?"], ["Tiny", "It's the only one of 'em that is."]],
 		"police": [["Sheriff Buckley", "Dispatch, I've pulled over a station wagon."], ["Dispatch", "What's the driver look like, Sheriff?"], ["Sheriff Buckley", "Big. Brown eyes. Not saying much."], ["Dispatch", "Did you ask for a license?"], ["Sheriff Buckley", "She ate it."], ["Dispatch", "She ate her license?"], ["Sheriff Buckley", "She ate MINE, Marge. I had to let her go."]],
-		"ida": [["The Numbers", "Nine. Nine. Two. Butter. Eggs."], ["The Numbers", "Cow. I repeat. Cow."], ["The Numbers", "That isn't an item, Dot. I'm looking out of the window."]],
+		"ida": [["The Numbers", "Nine. Nine. Two. Butter. Eggs."], ["The Numbers", "Cow. I repeat. Cow."], ["The Numbers", "That isn't an item, Dot. I'm looking out the window."]],
 		"lance": [["Announcer", "Previously, on Dr. Lance, Space Surgeon! He's found a leg! It isn't his!"], ["The Nurse", "Doctor! We know who it belongs to!"], ["Dr. Lance", "Don't tell me. I want to diagnose it."], ["Dr. Lance", "It's a left. So we're looking for somebody who goes in circles."], ["Announcer", "Tune in tomorrow! He's going to try it on!"]],
 		"preach": [["The Preacher", "And LO, the collection plate hath come BACK."], ["The Preacher", "And there was a hoofprint in the crust. And I said, who among us has done this?"], ["The Preacher", "And nobody spoke. But somebody went 'moo'."]],
 		"swap": [["The Swap Man", "You're on Swap Shop. What have you got?"], ["Dennis", "I want my station wagon back."], ["The Swap Man", "And what are you offering?"], ["Dennis", "Nothing! It's MINE! I only went in to ask what a number five was. I left it running!"], ["The Swap Man", "So who's got it now, Dennis?"], ["Dennis", "...I'd rather not say on the radio."]],
-		"baby": [["A tired dad", "Hush little baby, don't you cry. Papa's just going to make a call."], ["A tired dad", "Hi. Is that Swap Shop? I've got a boat. I've never even taken it out. I want some sleep."], ["A tired dad", "No, sir. That's what I want FOR it."]],
+		"baby": [["A tired dad", "Hush little baby, don't you cry. Papa's just going to make a call."], ["A tired dad", "Hi. Is this Swap Shop? I've got a boat. I've never even taken it out. I want some sleep."], ["A tired dad", "No, sir. That's what I want FOR it."]],
 		"drive": [["Drive-through", "Welcome to Burger Canoe, can I take your order?"], ["A customer", "Moo."], ["Drive-through", "...Do you want fries with that?"], ["A customer", "Moo."], ["Drive-through", "And a number five for the goose. Pull on up, ma'am."]],
 		"golf": [["Golf whisperer", "Hour nine of hole one. He has finished the sandwich."], ["Golf whisperer", "He's asked his caddy for the mustard. The caddy has shaken his head."], ["Golf whisperer", "They've been together twenty years. You could hear a pin drop. ...That was the pin."]],
 		"calm": [["A calm lady", "You are calm. You are a lake."], ["A calm lady", "The man in the lake has asked to use my phone. His name's Dennis."], ["A calm lady", "Dennis saw his headlights go by on the other side. So he took the short way."], ["A calm lady", "You are calm. Dennis is not calm."]],
@@ -33,12 +34,12 @@ const NIGHTS := [
 		"moon": [["Kevin", "You're still number one in the line, sir. There's somebody behind you now."], ["Kevin", "She's calling from a car. She doesn't say a lot."], ["Kevin", "Would you mind if she went ahead of you? She's only got the one question."]],
 	},
 	{
-		"lou": [["Lonesome Lou", "That was four minutes of accordion. I'd do you the other thirty six, but I keep getting up to look out of the window."], ["Lonesome Lou", "Traffic. Everybody's behind the cow. Nobody's honked. It's the best manners I've ever seen on that road."], ["Lonesome Lou", "Gus called in. He's not worried. He says she'll come home when she's seen the golf course."]],
+		"lou": [["Lonesome Lou", "That was four minutes of accordion. I'd do you the other thirty six, but I keep getting up to look out the window."], ["Lonesome Lou", "Traffic. Everybody's behind the cow. Nobody's honked. It's the best manners I've ever seen on that road."], ["Lonesome Lou", "Gus called in. He's not worried. He says she'll come home when she's seen the golf course."]],
 		"truck": [["Big Cheryl", "How many have you got behind you now, Tiny?"], ["Tiny", "Forty cars, two buses and a wedding."], ["Big Cheryl", "Where's everybody going?"], ["Tiny", "Nobody knows. We're all just following the one in front."], ["Big Cheryl", "And who's the one in front following?"], ["Tiny", "...She's got a map out, Cheryl."]],
 		"police": [["Sheriff Buckley", "Dispatch, I'm in a parade."], ["Dispatch", "What parade?"], ["Sheriff Buckley", "I put my lights on to stop it. And a band joined in."], ["Dispatch", "Do you need backup?"], ["Sheriff Buckley", "We could use a trombone."]],
 		"ida": [["The Numbers", "Forty cars. Two buses. One bride."], ["The Numbers", "Cancel the eggs, Dot. I can't get across the road."], ["The Numbers", "...Oh, she's waving. The bride. She's having a lovely time."]],
 		"lance": [["The Nurse", "Doctor! The patient's stuck in traffic! There's some kind of a parade!"], ["Dr. Lance", "Then I'll operate on whoever's here."], ["Dr. Lance", "...Nurse. Why is it only you and me?"], ["Announcer", "Will the Nurse be all right? Tune in tomorrow! She's asked for the day off!"]],
-		"preach": [["The Preacher", "And the cow went FORTH. And the cars went after her. And no man asked WHERE."], ["The Preacher", "That isn't scripture, folks. I'm just looking out of the door."], ["The Preacher", "Let us all go and stand on the steps."]],
+		"preach": [["The Preacher", "And the cow went FORTH. And the cars went after her. And no man asked WHERE."], ["The Preacher", "That isn't scripture, folks. I'm just looking out the door."], ["The Preacher", "Let us all go and stand on the steps."]],
 		"swap": [["The Swap Man", "So you've got a boat, and you want some sleep. Hold on. I've got Dennis on line two. He's in a lake."], ["A tired dad", "...Has Dennis got any sleep?"], ["Dennis", "I've got my evenings free till I find that car."], ["A tired dad", "Can you hold a baby?"], ["The Swap Man", "Gentlemen, that's a SWAP."]],
 		"baby": [["A tired dad", "Hush little baby, the boat's all gone. Dennis is coming at half past one."], ["A tired dad", "He's a little damp. He seems very nice. He's lost his car."], ["A tired dad", "Karen. KAREN. It's stopped crying. ...No, it's me. I've stopped."]],
 		"drive": [["Drive-through", "Welcome to Burger Canoe. How many of you ARE there?"], ["A hungry man", "We're with the cow."], ["Drive-through", "Okay. What'll it be?"], ["A hungry man", "What did she have?"], ["Drive-through", "...That's sixty two number fours."]],
@@ -106,9 +107,22 @@ static func out(q: Array) -> bool:
 	return box().out.has(q[0])
 
 
-## [how many he's heard out tonight, how many it takes]
-static func count() -> Array:
-	return [mini(box().out.size(), ENOUGH), ENOUGH]
+## The one he still has to hear before the last night's over, or "".
+static func missing() -> String:
+	if night() < NIGHTS.size() or over() or box().out.size() < ENOUGH: return ""
+	for q: Array in OnAir.STATIONS:
+		if q[0] in LAST and not out(q) and G.chapter >= int(q[3]): return q[2]
+	return ""
+
+
+static func enough() -> bool:
+	return box().out.size() >= ENOUGH and missing() == ""
+
+
+## What it says at the top of the logbook.
+static func tally() -> String:
+	if missing() != "": return "one more to hear"
+	return "tonight: %d of %d" % [mini(box().out.size(), ENOUGH), ENOUGH]
 
 
 static func medal(id: String) -> bool:
@@ -122,7 +136,7 @@ static func left() -> Array:
 ## He's sat down to listen. It's another night, if he heard enough of the last one and it's been a while.
 static func tune(g: Game) -> void:
 	var b := box()
-	if b.out.size() < ENOUGH or G.seconds < float(b.get("next", 0.0)): return
+	if not enough() or G.seconds < float(b.get("next", 0.0)): return
 	b["night"] = (night() + 1) % (NIGHTS.size() + 1)
 	b["at"] = {}
 	b["out"] = {}
@@ -138,11 +152,14 @@ static func off(g: Game) -> void:
 	if b.out.size() < ENOUGH:
 		if b.out.size() > 1 and not over(): g.ui.toast("Tonight on the dial", "%d heard out to the end. %d would be the whole picture, nearly." % [b.out.size(), ENOUGH], UI.AMBER)
 		return
+	if missing() != "":
+		g.ui.toast("Tonight on the dial", "I can't go to bed NOW. I haven't heard what happened on \"%s\"." % missing(), UI.AMBER)
+		return
 	if b.has("told"): return
 	b["told"] = 1
 	b["next"] = G.seconds + GAP
 	if night() < NIGHTS.size() or over():
-		if not over(): g.ui.toast("Tonight on the dial", "That's most of it. I'll try them again in a while. There's something GOING ON out there.", UI.AMBER)
+		if not over(): g.ui.toast("Tonight on the dial", "That's most of it. I'll try them again in a while. That COW's still out there.", UI.AMBER)
 		return
 	b["over"] = 1
 	for l: Array in [["Norb", "A whole dial full of stations. One COW."], ["Norb", "They all had a little piece of it. And nobody had the WHOLE thing. Nobody but me."], ["Norb", "I've been saying it for twenty years. It's all CONNECTED."],

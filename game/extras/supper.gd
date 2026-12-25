@@ -58,10 +58,10 @@ const DID := {
 
 ## What she asks him: [the question, [what he can say, what she says to that], [or this, and that]]
 const ASKS := [
-	["Do you want the end piece, or the middle?", ["\"The END. It's got a hard edge.\"", "You and your father. I've never once had to fight for the middle."], ["\"The middle. Nobody can sneak UP on it.\"", "I'll put the end by for later. I know you."]],
+	["Do you want the end piece, or the middle?", ["\"The END. It's got a hard edge.\"", "You and your father. I've never once had to fight for the middle."], ["\"The middle. Nobody can sneak UP on it.\"", "I'll save the end for later. I know you."]],
 	["Is it cold down there? I can turn it up.", ["\"It's the right temperature for the EQUIPMENT.\"", "I've left a blanket on the stairs. It's for the equipment."], ["\"...A bit.\"", "There. That wasn't hard. I'll turn it up."]],
 	["Who was that you were talking to, out on the street?", ["\"A SOURCE.\"", "Well, your source has left their glove on our mailbox."], ["\"A friend. I THINK.\"", "You bring them in, next time. There's a chair."]],
-	["What are you going to do with your money, hon?", ["\"Keep it by. For when it all COMES OUT.\"", "I'll get you a jar."], ["\"I've got my eye on something. It's in a BOX.\"", "Is it the kind you open, or the kind you don't?"]],
+	["What are you going to do with your money, hon?", ["\"Keep it SAFE. For when it all comes out.\"", "I'll get you a jar."], ["\"I've got my eye on something. It's in a BOX.\"", "Is it the kind you open, or the kind you don't?"]],
 	["Do you ever think you'd like to do something different, Norbert?", ["\"No. I'm needed HERE.\"", "Well. You are, you know."], ["\"I'd like a bigger BOARD.\"", "I'll ask at the hardware store. They know me there."]],
 	["Shall we have the radio on?", ["\"Yes. LOW. I want to know who's on it.\"", "It's a man singing about a river, hon."], ["\"No. This is all right.\"", "...Yes. It is, isn't it."]],
 	["Will you do the dishes, or shall I?", ["\"I'll do them.\"", "I'm putting that on the chart. In the GOOD pen."], ["\"I'll dry. I like to see them COME OUT of it.\"", "I'll wash slowly, then. So you don't miss any."]],
@@ -70,7 +70,7 @@ const ASKS := [
 	["Are you sleeping all right, sweetie?", ["\"I sleep with one ear OPEN.\"", "You get that from the cat."], ["\"Like a LOG. A vigilant one.\"", "I know. I stop on the stairs and listen. I've always done it."]],
 	["Do you remember when you wouldn't come off that swing?", ["\"I was CONDUCTING something.\"", "You were six. That's just what you said then, too."], ["\"It was a good SWING.\"", "It still is, hon. It's only over by the pond."]],
 	["If you had them all here at this table, what would you ask them?", ["\"What do you WANT?\"", "They'd want what everybody wants, hon. Seconds."], ["\"Who's DRIVING?\"", "That's a good one. You'd want to know that."]],
-	["Is that hat staying on for supper?", ["\"It's a LOAD BEARING hat.\"", "Then you'd better keep it on, sweetie. I've just done the ceiling."], ["\"...I can put it on the chair.\"", "I'll set it a place."]],
+	["Is that hat staying on for supper?", ["\"It's a LOAD BEARING hat.\"", "Then you'd better keep it on, sweetie. I just painted the ceiling."], ["\"...I can put it on the chair.\"", "I'll set it a place."]],
 	["Does that computer of yours ever get any fresh air?", ["\"It's got a FAN, Mother.\"", "I'm glad. Everybody should have one."], ["\"Air's how they get IN.\"", "I'll do the window from this side, then."]],
 ]
 
@@ -78,7 +78,7 @@ const ASKS := [
 const NOTES := [
 	["GONE TO IDA'S. IT'S %s. THE TOP PLATE'S A LID. LOVE, MOM", "A plate, with a plate ON it. That's how they do it in hotels."],
 	["BACK SOON. IT'S %s. THERE'S MORE BEHIND THE MILK. SIT DOWN TO EAT IT. MOM", "\"Sit down to eat it.\" She's not even HERE, and I'm sitting down."],
-	["HAD TO POP OUT. %s. I'VE WRITTEN YOUR NAME ON IT, IN PEAS. MOM", "It says \"NORBE\". She ran out of PEAS. I'm not going to finish it. ...I'm going to finish it."],
+	["HAD TO RUN OUT. %s. I'VE WRITTEN YOUR NAME ON IT, IN PEAS. MOM", "It says \"NORBE\". She ran out of PEAS. I'm not going to finish it. ...I'm going to finish it."],
 	["%s, HON. DON'T WAIT FOR ME. TELL ME WHAT YOU DID WHEN I'M BACK. MOM", "I'll write it DOWN for her. I'll do headings."],
 ]
 
@@ -88,7 +88,7 @@ const READS := ["There's a P on the fridge. In red. P, for PATTERN.", "P, R. Pub
 	"\"PROUD.\" Of WHAT, Mother? You can't just leave that there.", "\"PROUD O.\" He sounds Irish. I'd trust him.", "\"PROUD OF.\" She's building UP to something.", "\"PROUD OF Y.\" It's a fridge. It's going to be YOGURT.",
 	"\"PROUD OF YO.\" I KNEW it. Yogurt.", "\"PROUD OF YOU.\" Who's been in the kitchen? Who's she TALKING to?", "There's an S now. \"PROUD OF YOUS.\" There's more than ONE of them.", "S, W. Southwest. It's a HEADING. What's southwest of the fridge?",
 	"S, W, E. Sweden. She's proud of SWEDEN.", "\"SWEE.\" That's the noise the kettle makes.", "\"SWEET.\" It's about the PIE. It's been about the pie this whole TIME.", "\"SWEETI.\" She's run out of E's. I know where there's an E. It's in my CEREAL.", "..."]
-const AFTER := ["That's supper. With a PERSON. I'll go and write it up.", "I had seconds. I'm not going to say what of. It's between me and the DISH.", "She said \"same time tomorrow\". Just like that. Like it's a THING.", "I'm full. I'm going to stand here and be full.", "I ate it at a table. Like in a FILM."]
+const AFTER := ["That's supper. With a PERSON. I'll go and write it up.", "I had seconds. I'm not going to say what of. It's between me and the DISH.", "She said \"same time tomorrow\". Just like that. Like it's a THING.", "I'm full. I'm going to stand here and be full.", "I ate it at a table. Like in a MOVIE."]
 const PAY := 8
 const NORB := Vector3(17.6, 0, 32.55)
 const MOM := Vector3(16.6, 0, 30.9)

@@ -56,7 +56,7 @@ const TALKS := {
 		[["Man On The Pier", "Shh. He's thinking about it."], ["Norb", "WHO is?"], ["Man On The Pier", "The mole."]]],
 }
 const PASSING := {
-	"Man With A Deck Chair": ["Tide's coming in.", "Mind the towel."],
+	"Man With A Deck Chair": ["Tide's coming in.", "Watch the towel."],
 	"Woman In Flippers": ["Flap. Flap. Flap.", "Don't let me near a sandwich."],
 	"Man On The Pier": ["Shh.", "He's circling."],
 	"Bernard": ["Mind the tide.", "Clear today."],
@@ -161,7 +161,7 @@ static func street(p: Place) -> void: # with the map, before it's finished
 	p.put("es_pier", x, z + 10.6, 0, {}, {"free": true})
 	p.put("es_tide", x + 2.5, z + 7.1, 0, {}, u("es_tide", "The tide table", ["\"HIGH TIDE: PENDING. LOW TIDE: SEE HIGH TIDE.\" Somebody's initialed it every day since 1962.", "It's very REGULAR. I've never seen a tide this well behaved."]))
 	p.put("lawnchair", x + 0.75, z + 14.4, 180, {}, {"free": true})
-	p.put("es_float", x, z + 17.6, 0, {}, u("es_float", "The end of the pier", ["There's a line. There's a float. It's sitting in the CLOVER. It's perfectly still. That's how you know it's DEEP.", "\"DANGER. DEEP LAWN.\""], {"reach": 1.6, "free": true}))
+	p.put("es_float", x, z + 17.6, 0, {}, u("es_float", "The end of the pier", ["There's a line. There's a float. It's sitting in the CLOVER. It's perfectly still. Whatever's down there, it's PATIENT.", "\"DANGER. DEEP LAWN.\""], {"reach": 1.6, "free": true}))
 
 
 static func _bath(p: Place) -> void:

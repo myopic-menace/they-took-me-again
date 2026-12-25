@@ -35,7 +35,7 @@ const CLUB := {
 const CASES := [
 	{"id": "mlady", "from": 2, "sticker": "hat", "post": ["LOCAL MAN ASKED A QUESTION, WAITED", "Diner \"went quiet\"", "Witnesses at the Greasy Comet say a resident of Spoon Lane asked somebody how they were on Friday, and then didn't say anything. \"He just listened,\" said a waitress. \"I dropped a pie.\" His mother has bought three copies of this paper."], "title": "M'lady", "lead": "There's a word I say. It comes out by ITSELF. And now Mom's gone and put my name on a list.",
 		"stops": [
-			{"at": "@Mom", "place": "pudding", "hint": "Mom's in the kitchen, and she's humming. She only hums when she's DONE something.", "talk": [["Mom", "Now don't be cross, honey. I put your name down."], ["Norb", "Down for WHAT?"], ["Mom", "Wanda's doing a singles supper. Friday. It's two for one on soup."], ["Norb", "I've got a very full SCHEDULE, mother."], ["Mom", "You've got it on the fridge, hon. It says \"watch the sky\"."], ["Norb", "And who'll be watching it, if I'm eating SOUP?"], ["Mom", "I'll pop out and look."], ["Norb", "..."], ["Norb", "You've got to look UP. Not just out."], ["Mom", "They want a few words about you, for the card. Go on. Be yourself. But a bit less."]], "story": "ml_card"}],
+			{"at": "@Mom", "place": "pudding", "hint": "Mom's in the kitchen, and she's humming. She only hums when she's DONE something.", "talk": [["Mom", "Now don't be cross, honey. I put your name down."], ["Norb", "Down for WHAT?"], ["Mom", "Wanda's doing a singles supper. Friday. It's two for one on soup."], ["Norb", "I've got a very full SCHEDULE, mother."], ["Mom", "You've got it on the fridge, hon. It says \"watch the sky\"."], ["Norb", "And who'll be watching it, if I'm eating SOUP?"], ["Mom", "I'll run out and look."], ["Norb", "..."], ["Norb", "You've got to look UP. Not just out."], ["Mom", "They want a few words about you, for the card. Go on. Be yourself. But a bit less."]], "story": "ml_card"}],
 		"at": "pc", "place": "basement", "hint": "Write it up, on the computer. I've got a crumb trail and a NAPKIN.", "talk": [["Norb", "Every other time, I've said the word, and they've LEFT. Eleven out of eleven. The bus DRIVER left."], ["Norb", "This one stayed for pie. What did I do DIFFERENT?"]],
 		"q": ["It was the HAT", "I asked her something, and shut UP", "It was the soup"], "right": 1,
 		"wrong": ["It's the same hat. It's always been the same hat.", "", "The last fella left before the crackers."],
@@ -232,7 +232,7 @@ func _date() -> void:
 		[["Joyce", "It's jerky."], ["Norb", "It's got a BOW."], ["Joyce", "I've had flowers. You can't eat flowers in a shaft."]],
 		[["Joyce", "Is this a real extinguisher?"], ["Norb", "It'll do a CANDLE."], ["Joyce", "...You had it INSPECTED?"]]][clampi(gift, 0, 2)])
 	var a := await g.play(Talk.new({"who": "Joyce"}))
-	await talk([["Joyce", "You're all right at this." if a > 0.6 else "You breathe a lot when you're thinking."], ["Norb", "I had LESSONS."], ["Wanda", "Two soups. Mind the spoons, they're hot."]])
+	await talk([["Joyce", "You're all right at this." if a > 0.6 else "You breathe a lot when you're thinking."], ["Norb", "I had LESSONS."], ["Wanda", "Two soups. Watch the spoons, they're hot."]])
 	var b := await g.play(Dinner.new({"who": "Joyce"}))
 	await talk([["Joyce", "You didn't get any on you. I did." if b > 0.6 else "You've got soup on your eyebrow."], ["Joyce", "So. The hat. Is there something under it?"], ["Norb", "..."], ["Norb", "Just the TOP of me."]])
 	var off := await ask(["Take it off", "\"It stays on. I'll tell you why.\""]) == 0

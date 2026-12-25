@@ -4,7 +4,7 @@ extends RefCounted
 ## One at a time, minutes apart, only out of doors, and never on a mission. He can help, or he can walk on: it sorts itself out,
 ## and Mrs. Hendershot will have written it down.
 
-const NEWS := {"trouble": {"when": ["card", 2], "in": "pudding", "say": ["Mind how you go", "Things turn up, in this town. You can help, or you can walk on. I don't think I CAN walk on."], "c": "ffb070"}}
+const NEWS := {"trouble": {"when": ["card", 2], "in": "pudding", "say": ["Watch your step", "Things turn up, in this town. You can help, or you can walk on. I don't think I CAN walk on."], "c": "ffb070"}}
 const MEDALS := {"trouble": ["Neighborhood Watch", "I didn't go looking for it. It came down the ROAD.", "Sort out ten bits of trouble in the street."]}
 
 ## A goose has got it: [whose, what, what they shout, what he says, what they say when it's back]
@@ -15,8 +15,8 @@ const GOOSE := [
 	["Sheriff Buckley", "the Sheriff's badge", "Officer down! Badge down! BADGE!", "It's got a badge. It's got more AUTHORITY than me.", "Thank you, son. It made two arrests. They're both good ones."],
 	["Mrs. Hendershot", "the binoculars", "NORBERT! It's got my EYES!", "It's looking at me through them. It's looking at me CLOSE UP.", "It's been watching the street with them, Norbert. It's left them on a better setting."],
 	["Kiran", "a remote control", "Dude! The goose has got the REMOTE!", "Every TV in the window's gone to channel nine. It LIKES channel nine.", "Aw, thanks, man. It taped something. I'm going to leave it on there."],
-	["Ms. Quill", "a library book", "That is a REFERENCE copy!", "\"Birds Of The World.\" It's gone straight to the INDEX.", "It's turned down a page, Mr. Plunkett. It's the page with itself on."],
-	["Dot", "the restroom key", "Hey! That's the only KEY!", "It's got the restroom key. It's got the hubcap as WELL.", "Took you long enough. There's a man in there. He's been very calm."],
+	["Ms. Quill", "a library book", "That is a REFERENCE copy!", "\"Birds Of The World.\" It's gone straight to the INDEX.", "It's turned down a page, Mr. Plunkett. It's the page with itself on it."],
+	["Dot", "the restroom key", "Hey! That's the only KEY!", "It's got the restroom key. It's got the hubcap TOO.", "Took you long enough. There's a man in there. He's been very calm."],
 	["Mom", "a clean pair of underpants", "Sweetie! It's got your UNDERPANTS!", "Those are the rocket ones. EVERYBODY can see the rocket ones.", "I'll wash them again, hon. Wave to the people, they've been worried."],
 	["Desmond", "the key to room six", "Not THAT key! Any key but THAT key!", "It\'s got the key to room six. It\'s checking IN.", "It\'s had it copied. I can tell. There\'s a feather in the lock."],
 	["Ranger Pip", "the ranger\'s hat", "My HAT! That\'s federal PROPERTY!", "It\'s wearing it. It looks more like a ranger than the RANGER.", "It gave a tour while it had it. They tipped."],
@@ -512,7 +512,7 @@ static func verb(id: String) -> String: return "Open it" if id == "tb_fuse" else
 static func use(s: Story, id: String) -> bool:
 	if id != "tb_fuse": return false
 	var g := s.g
-	await g.talk([["Norb", "\"TOWN OF PUDDING FALLS. TWO FUSES. DON'T.\""], ["Norb", "Two fuses. For a TOWN. It's all on the one, and it's BLOWN."]])
+	await g.talk([["Norb", "\"TOWN OF PUDDING FALLS. TWO FUSES. DON'T.\""], ["Norb", "Two fuses. For a TOWN. It's all on ONE, and it's BLOWN."]])
 	var k := await g.play(Fuses.new({}))
 	if ev.get("kind", "") != "power": return true
 	if k < 0.2:
@@ -536,7 +536,7 @@ static func play(_what: String) -> Mini: return Fuses.new({})
 
 class Fuses extends Mini:
 	## Two fuses, and everything in town on one of them. Share it out so neither goes.
-	const THINGS := [["The Comet's fryer", 31], ["Kiran's TVs", 27], ["Mom's hot rollers", 24], ["The Gulp's freezer", 22], ["The bingo machine", 18], ["Steve's lamps", 17], ["The library lamp", 6], ["Ida's floodlight", 14], ["The Sheriff's kettle", 11], ["My fan", 5], ["The streetlights", 20], ["Somebody's train set", 9], ["The pie display", 13], ["The \"OPEN\" sign", 7]]
+	const THINGS := [["The Comet's fryer", 31], ["Kiran's TVs", 27], ["Mom's hot rollers", 24], ["The Gulp's freezer", 22], ["The bingo machine", 18], ["Steve's lamps", 17], ["The library lamp", 6], ["Ida's floodlight", 14], ["The Sheriff's coffee pot", 11], ["My fan", 5], ["The streetlights", 20], ["Somebody's train set", 9], ["The pie display", 13], ["The \"OPEN\" sign", 7]]
 	var l: Array = [] # [name, load, which side]
 	var cap := 60
 	var at_ := 0
