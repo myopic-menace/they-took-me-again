@@ -234,7 +234,7 @@ class Pictures:
 class Fancy:
 	const INFO := {"name": "Le Spoon", "sign": "Le Spoon", "wide": 3.6, "d": 10, "who": "Anton", "hours": [17, 24, "\"BY ARRANGEMENT. NOT WITH YOU.\""], "stands": [4.0, 7.6, 0],
 		"wall": "e8e0d0", "brick": 13, "trim": "2a2a30", "ink": "e8d8a0", "floor": "e0dcd4", "floor_p": 14, "paint": "3a4038", "roof": "3a3a40", "light": "fff0d0",
-		"shut": "Shut. There's a menu in the window. There aren't any PRICES on it. That's how you know.", "poor": "Monsieur is $%d short. We shall say no more about it. We shall say it to each other, later.",
+		"shut": "Shut. There's a menu in the window. There aren't any PRICES on it. That's the price.", "poor": "Monsieur is $%d short. We shall say no more about it. We shall say it to each other, later.",
 		"quiet": "", "verbs": {"et_list": "Ask for a table", "et_coats": "Look at the coats", "et_fmenu": "Read the menu"}}
 	const HELLO := [["Anton", "Good evening. Monsieur has a reservation?"], ["Norb", "I've got LOTS of reservations. I've got them about the carpet."], ["Anton", "..."], ["Anton", "We are full, monsieur."], ["Norb", "I can't hear ANYBODY."], ["Anton", "They are very well brought up."]]
 	const TALK := [

@@ -953,7 +953,8 @@ class Board extends Mini:
 				glow_ = 1.0
 				Sound.play("clue")
 				return
-		said = Fresh.of(NOPE)
+		said = FirstGames.wrong_pair(a, b)
+		if said == "": said = Fresh.of(NOPE)
 		if stuck(): _missed += 1
 		Sound.play("bonk", -8.0)
 

@@ -144,7 +144,7 @@ const SAYS := {
 		["", [["Brad", "I've known about this for SIX YEARS, man. My whole thing is telling people stuff."], ["Norb", "You debunked my own birthday to my FACE."], ["Brad", "And it HURT."]]]],
 	"Regular Steve": [["", [["Regular Steve", "I WAS THE LAMP."], ["Norb", "You were very good. I nearly hung my coat on you."], ["Regular Steve", "THAT IS A DIFFERENT PART. I ALSO AUDITIONED FOR THAT."]]],
 		["", [["Regular Steve", "I HAVE BROUGHT YOU A GIFT. IT IS A LAMP. HIS NAME IS ALSO STEVE."]]]],
-	"Zib": [["smallstep", [["Zib", "Norb! Look out of the window! Somebody's turned your Moon to PARTY! It's PINK!"], ["Norb", "That's Kevin. He's closed early for us."]]],
+	"Zib": [["smallstep", [["Zib", "Norb! Look out the window! Somebody's turned your Moon to PARTY! It's PINK!"], ["Norb", "That's Kevin. He's closed early for us."]]],
 		["", [["Zib", "I've never seen one of these from the TOP side of the table."], ["Norb", "I keep wanting to get under it."], ["Zib", "We could go under it for a BIT."]]]],
 	"Glorna": [["", [["Glorna", "Is this the one where you hit something with a stick till candy falls out? I've brought a stick."], ["Norb", "That's a different party."], ["Glorna", "I'll keep it by me, love. You never know."]]]],
 	"Dad": [["", [["Dad", "I got you a present, champ. I got it on the way home."], ["Norb", "...It's solder."], ["Dad", "It's the RIGHT solder. I took my time."]]],

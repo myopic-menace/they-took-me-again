@@ -37,7 +37,7 @@ const STORY := {
 		["The Form Of Doom", "Captain Vex has defeated the Moon Landlord. Again. The galaxy is safe.", "\"Not so fast,\" says a voice. It's The Accountant. \"You claimed the spaceship as a HOME OFFICE.\"", "\"It has a DESK in it,\" says Vex. But his eyes say otherwise. TO BE CONTINUED."],
 		["Audit On Asteroid Nine", "\"Show me a receipt,\" says The Accountant, \"for this laser.\"", "Vex pats every pocket he has. He has no pockets. It is a LEOTARD.", "\"It was a gift,\" says Vex. From behind the asteroid, somebody gasps."],
 		["Who Gave Vex The Laser?", "It was Lady Quasar. It was their anniversary. He'd forgotten there WAS an anniversary.", "\"Six points of articulation,\" she says, \"and not one of them's your HEART.\"", "He gives her the asteroid. It's a rental."],
-		["The Horse's Tale", "While the grown-ups argue, Vex's horse, Horse, looks out of the window.", "He can see a planet with grass on it. Nobody's asked him. Nobody ever asks him.", "He presses the big red button. It was the one for the door."],
+		["The Horse's Tale", "While the grown-ups argue, Vex's horse, Horse, looks out the window.", "He can see a planet with grass on it. Nobody's asked him. Nobody ever asks him.", "He presses the big red button. It was the one for the door."],
 		["Horse Alone", "Four pages with no words. It's just a horse, in space, looking all right about it.", "On page five he meets another horse. They stand near each other.", "It won eleven awards. The writer never spoke about it, and then he retired."],
 		["The Return", "Vex finds Horse. Vex says he's sorry. He says it to the wrong horse.", "The right horse forgives him, by standing slightly closer.", "\"Deductible,\" whispers The Accountant, and wipes his glasses. THE END. (Until the reboot.)"]],
 	"beige": [
@@ -91,7 +91,7 @@ const STORY := {
 		["The Wedding", "It's a very expensive photograph of a very empty church.", "Two rings, about four feet off the ground. The vicar's looking somewhere in the MIDDLE.", "If you hold the last page up to a lamp, there's nothing there. They look so HAPPY. THE END."]],
 	"night": [
 		["Ten Till Six", "He took an oath to guard the gate. It's a gas station. It's got a gate. It's for the PROPANE.", "\"Halt,\" he tells a man in pajamas. \"State thy purpose.\" \"Milk,\" says the man.", "\"Then PASS,\" says the knight. It's $3.19. He bows to every single one of them."],
-		["The Dragon On Pump Four", "It's enormous. It's breathing fire. It's parked across TWO bays.", "\"No smoking by the pumps,\" says the knight, and he points at the sign with his lance.", "The dragon's ever so sorry. It's been a long drive. It buys a little paper tree for the mirror."],
+		["The Dragon On Pump Four", "It's enormous. It's breathing fire. It's parked across TWO bays.", "\"No smoking by the pumps,\" says the knight, and he points at the sign with his lance.", "The dragon's very sorry. It's been a long drive. It buys a little paper tree for the mirror."],
 		["The Coffee", "It's been on since the reign of the last king. It doesn't pour any more. It has to be CUT.", "He drinks it. All of it. A quest's a quest.", "He sees through time. He sees the start of the world. He restocks the gum."],
 		["The Black Knight", "He works at the gas station across the road. It's a penny cheaper.", "They meet at dawn, on the yellow line. They've both got name tags.", "\"Our restroom's CLEAN,\" says the Black Knight. The whole restaurant puts its fork down."],
 		["Ye Olde Break Room", "It's one chair and a microwave. Somebody's eaten the king's burrito.", "\"It had my NAME on it,\" says the king. It's a small kingdom. He does Tuesdays.", "The knight confesses. They give him a mop. It's the heaviest sword he's ever held."],
@@ -154,7 +154,7 @@ const TOYS := [
 	["mimef", "Mime In A Box (No Box)", 14, ["f4f0ec", "1c1a1e"], "(He's opened a door. There's no door. There's a DRAFT.)", "(He's crying. He's leaning on it. It's holding.)", "The box is empty. The box was ALWAYS empty. You pay extra for that."],
 	["mothf", "The Mothman's Accountant", 18, ["5a4a5a", "c8a048"], "\"Before anybody turns that lamp on, I'd like to see the BILL.\"", "\"We can't keep spending like this, Kenneth.\"", "He's got a briefcase. In the briefcase there's a tiny sweater, with a hole in it."],
 	["pigf", "The Pig From The Trial", 20, ["e8a0a0", "4a2a34"], "\"I'd like a different lawyer.\"", "\"I was at home. I'm ALWAYS at home. I'm a PIG.\"", "France. 1386. It's the only courtroom set they ever made."],
-	["gold", "Golden Horse (1 Of 11)", 60, ["e8b830", "a87818"], "The horse gazes at something none of them will ever understand.", "The horse stands slightly closer.", "Sixty dollars. SIXTY. ...He's looking out of the window. I've put him by the WINDOW. There's no window."],
+	["gold", "Golden Horse (1 Of 11)", 60, ["e8b830", "a87818"], "The horse gazes at something none of them will ever understand.", "The horse stands slightly closer.", "Sixty dollars. SIXTY. ...He's looking out the window. I've put him by the WINDOW. There's no window."],
 	["mystery", "The One Under The Cloth", 60, ["3a2a4a", "c8b8e0"], "\"You may take off the cloth,\" it says. \"ONCE.\"", "Something under the cloth's laughing. It's a nice laugh. That's WORSE.", "She made me sign for it. I haven't looked. I've looked. I'm not going to TALK about it."],
 ]
 ## The shop's own

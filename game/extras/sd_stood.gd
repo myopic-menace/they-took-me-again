@@ -133,7 +133,7 @@ static func _clement(s: Story) -> void:
 	else:
 		g.lock()
 		await g.talk([["Norb", "I had it down as five men, one umbrella supplier, and a TRAINING program."], [HIM, "My goodness. And is it?"], ["Norb", "It's one man. He's in all of them. He's never in the middle. He's got a crooked tie, and she's painted his umbrella yellow."], [HIM, "..."], [HIM, "It was black. The umbrella."], ["Norb", "She did it by HAND. With a tiny brush."],
-			[HIM, "I used to walk on ahead. I never could walk slowly. She'd call out, \"Wait there!\" and I'd stop, and I'd stand about. I thought she was fixing her shoe."],
+			[HIM, "I used to walk on ahead. I never could walk slowly. She'd call out, \"Wait there!\" and I'd stop, and I'd stand around. I thought she was fixing her shoe."],
 			[HIM, "I asked her for forty years, why there weren't any of me."], ["Norb", "They're ALL of you. She just put some town behind it."], [HIM, "..."], [HIM, "\"I've got plenty of you.\""], ["Norb", "There's hundreds, you said."], [HIM, "There's hundreds."], [HIM, "Well. I'd better get my glasses."]])
 		g.loose()
 		Sides.finish(g, SIDE.id)

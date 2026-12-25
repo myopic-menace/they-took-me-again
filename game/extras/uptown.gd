@@ -96,7 +96,7 @@ const TALK := {
 		[["Norb", "What happens at the END?"], ["Monty", "They find it was only lonely, sir. It wanted to watch the film."], ["Norb", "..."], ["Norb", "Does it get to SEE the film?"]],
 		[["Monty", "I must ask you not to sit in Row F."], ["Norb", "There ISN'T a Row F."], ["Monty", "Thank you, sir. You'd be amazed how many try."]]],
 	"Noreen": [
-		[["Noreen", "Is that robe a WASH robe, or a robe you've WASHED?"], ["Norb", "It's a robe with a HISTORY."], ["Noreen", "I can see that, love. That's a 1988 collar. They don't make them that KIND any more."]],
+		[["Noreen", "Is that robe a WASH robe, or a robe you've WASHED?"], ["Norb", "It's a robe with a HISTORY."], ["Noreen", "I can see that, hon. That's a 1988 collar. They don't make them that KIND any more."]],
 		[["Noreen", "I've been in here nineteen years, and I've never found two that match."], ["Norb", "Two WHAT?"], ["Noreen", "Socks. People. Take your pick."]],
 		[["Norb", "What does the \"Doctor\" stand for? In \"Spin Doctor\"?"], ["Noreen", "I got the stains out of a dentist, once. He said, \"You should have been a doctor.\" So I got a SIGN."]],
 		[["Noreen", "You can tell everything about a man from his pockets. Ticket stubs. Half a mint. You know what's in yours?"], ["Norb", "You've been in my POCKETS?"], ["Noreen", "Your mother brings them in. It's lists. It's all lists. And one drawing of your cat."]]],
@@ -375,7 +375,7 @@ static func _shop(s: Story, n: int) -> void:
 	for q: Array in GOODS:
 		if q[3] == n and not (q[0] in got() or num(q[0]) > 0 or q[4] != "" and sub("given").has(q[4])): l.append(q)
 	if l.is_empty():
-		g.bark(["I've had what I wanted out of this one. I'm just enjoying the FLOOR.", "Forty kinds of the same thing. They're all made by one MAN.", "I came in for something. I've got no idea. That's how they DO it."][n % 3])
+		g.bark(["I've had what I wanted out of this one. I'm just enjoying the FLOOR.", "Forty kinds of the same thing. They're all made by one MAN.", "I came in for something. I've got no idea what. They've gotten it OUT of me."][n % 3])
 		return
 	if got().size() >= 3:
 		g.bark("I've got two hands and a robe pocket. They're FULL. I've got to give something to somebody first.")

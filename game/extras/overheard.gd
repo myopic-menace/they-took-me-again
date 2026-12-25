@@ -21,7 +21,7 @@ const PAIRS := {
 			"say": [["Boggs", "The paper's dried out. You can read some of it now."], ["Norb", "WELL?"], ["Boggs", "B. O. G. And then it's mustard."], ["Norb", "...The BOG. It's for the BOG."], ["Rudy", "What's a bog want with a couch?"], ["Norb", "Have you ever BEEN in one? There's nowhere to SIT."]],
 			"ask": ["Look for somebody who's STANDING", "Get the MUSTARD off"], "then": [
 				[["Boggs", "That's everybody, pal."], ["Rudy", "That fella's leaning."], ["Boggs", "Write him down."]],
-				[["Boggs", "That's evidence, that is."], ["Rudy", "That's my lunch, that is."]]]},
+				[["Boggs", "Now THAT'S evidence."], ["Rudy", "That's my lunch."]]]},
 		{"hear": [[0, "Read it again."], [1, "C. Boggs."], [0, "There can't be two of us, Rudy."], [1, "Well, who's the other one?"], [0, "That's what I'd like to know."]],
 			"say": [["Boggs", "Somebody's going around with my name. He's bought himself a couch with it."], ["Norb", "And he lives in a GREEN house."], ["Boggs", "I live in a green house!"], ["Rudy", "He knows where you live, Boggs."], ["Norb", "...Did YOU ever order a couch?"], ["Boggs", "In March. It never came. I've left them nine messages. It's a terrible company."], ["Rudy", "...That's you? In the messages? You're very rude."]],
 			"ask": ["Sit DOWN, Boggs. It's YOURS", "He'll have to SIGN for it"], "then": [
@@ -39,7 +39,7 @@ const PAIRS := {
 			"ask": ["There's a BUS", "Try it BACKWARDS"], "then": [
 				[["Lamar", "We were on the bus. We only got off to ask."]],
 				[["Darla", "Backwards?"], ["Norb", "The road thinks you're COMING. It lets you go."], ["Lamar", "...Get the mirror, Darla."]]]},
-		{"hear": [[0, "A man asked me the way to the library."], [1, "What'd you tell him?"], [0, "Left at the pie."], [1, "That's right, that is."], [0, "I know it's right. We've been past it thirty times."]],
+		{"hear": [[0, "A man asked me the way to the library."], [1, "What'd you tell him?"], [0, "Left at the pie."], [1, "Well, that's right."], [0, "I know it's right. We've been past it thirty times."]],
 			"was": [[], [["Lamar", "We did it backwards. It worked. We waved at everybody we'd ever met."]]],
 			"say": [["Norb", "You're STILL here."], ["Darla", "We got to Toledo, hon."], ["Norb", "And?"], ["Lamar", "Nobody knew us."], ["Darla", "So we came home. Well. We came here."], ["Lamar", "First time we've ever done it on purpose."]],
 			"ask": ["Welcome to Pudding Falls. AGAIN", "What was IN Toledo?"], "then": [
@@ -50,7 +50,7 @@ const PAIRS := {
 			"say": [["Norb", "How big IS this fish?"], ["Ernie", "Three foot."], ["Mitch", "Five. And it gave me a look."], ["Norb", "What KIND of look?"], ["Mitch", "Like it knew my brother."]],
 			"ask": ["I believe the THREE FOOT", "I believe the LOOK"], "then": [
 				[["Ernie", "Thank you. It was four."]],
-				[["Mitch", "He's a mechanic, my brother. I think it was about a bill."]]]},
+				[["Mitch", "My brother's a mechanic. I think it was about a bill."]]]},
 		{"hear": [[0, "Eight foot, nose to tail."], [1, "Mine didn't have a tail."], [0, "How'd it steer?"], [1, "It leaned."]],
 			"was": [[["Ernie", "Here's the man who believes me. Tell him it was eight."]], [["Mitch", "You believed the look. I went back. It's still got it."]]],
 			"say": [["Norb", "WHERE was this?"], ["Ernie", "The creek."], ["Norb", "The creek's FOUR FEET across."], ["Ernie", "It had to turn around in sections."], ["Mitch", "Mine had a hat."], ["Norb", "...What BRIM?"], ["Mitch", "About two inches."], ["Norb", "That's nearly a TRILBY."], ["Ernie", "You're not going to ask about my sections?"]],
@@ -64,7 +64,7 @@ const PAIRS := {
 				[["Mitch", "It was, wasn't it?"], ["Ernie", "I'll miss him."], ["Norb", "I'd have known him anywhere. He had a HAT."]]]}]},
 	"papers": {"who": ["Glenda", "Norris"], "as": {1: ["Not Glenda", "Not Norris"]}, "again": [[0, "Would you ask him if he's Norris?"], [1, "Would you tell her I'm not?"]], "goes": [
 		{"hear": [[0, "Are you Norris Dunphy?"], [1, "Never heard of him."], [0, "It's on your shirt."], [1, "It's his shirt."], [0, "Then where's he?"], [1, "Cold, I'd think."]],
-			"say": [["Glenda", "Nine months I've been after this man. All I have to do is hand him an envelope."], ["Norris", "I'm only a fella in a shirt."], ["Norb", "Don't TAKE it. That's how they GET you. It's always an ENVELOPE."], ["Norris", "See, he understands. Norris would've liked him."]],
+			"say": [["Glenda", "Nine months I've been after this man. All I have to do is hand him an envelope."], ["Norris", "I'm only a fella in a shirt."], ["Norb", "Don't TAKE it. It's always an ENVELOPE. Nobody was ever ruined by a BAG."], ["Norris", "See, he understands. Norris would've liked him."]],
 			"ask": ["RUN, Norris", "What's IN the envelope?"], "then": [
 				[["Norris", "I can't run. I'm not Norris, and I've got a knee."]],
 				[["Glenda", "I'm not allowed to look. I'm allowed to wonder."], ["Norb", "What do you WONDER?"], ["Glenda", "If I should've been a dentist."]]]},
@@ -139,7 +139,9 @@ static func can() -> bool:
 
 
 static func tick(g: Game, dt: float) -> void:
-	if not _on.is_empty() and (_on.place != g.place or not _on.p.all(func(q: Variant) -> bool: return is_instance_valid(q))): _on = {}
+	if not _on.is_empty() and (_on.place != g.place or not _on.p.all(func(q: Variant) -> bool: return is_instance_valid(q))):
+		if is_instance_valid(_on.place) and _on.place.things.has("ov_couch"): _on.place.remove("ov_couch") # he's left town, and it's kept as it was
+		_on = {}
 	if _on.is_empty():
 		_look -= dt
 		if _look > 0.0 or g.robot: return

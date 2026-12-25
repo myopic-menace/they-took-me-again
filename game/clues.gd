@@ -40,7 +40,7 @@ const GOT := {
 	"golden": [1, "Five golden tenders. Five people get to look inside.", "I've been in. They made me sign something at the DOOR."],
 	"smallhat": [1, "She washed it. You don't WASH a hat.", "A whole town of right socks, behind the washer. They leave the LIGHTS on."],
 	"lasttender": [0, "It was dark. It took nine seconds. And everybody in there already KNEW."],
-	"notreal": [0, "I leaned on every tree. The only thing he'd got wrong was on my HEAD."],
+	"notreal": [0, "I leaned on every tree. The only thing he got wrong was on my HEAD."],
 	"airport": [0, "One chair. One captain. He asked about my vacation, and he WAITED."],
 	"dice": [0, "It's back in its box. It's got a little HOLE drilled in it."],
 	"fedorajob": [0, "I've read the label. It's named after a PRINCESS."],

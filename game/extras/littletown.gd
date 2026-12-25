@@ -429,7 +429,7 @@ func _steps() -> Array:
 				if G.did("ry_in"):
 					await hello(s, "Gordon")
 					return
-				await talk([["Gordon", "Welcome to Pudding Falls! Mind the lake."], ["Norb", "Who's this FOR?"], ["Gordon", "How do you mean?"], ["Norb", "Who are you REPORTING to?"], ["Gordon", "There's a newsletter."], ["Norb", "..."], ["Gordon", "We're one pair of hands short, if you'd like a turn. Levers, tweezers, or spotting what's wrong. That's all it is, really. That's all of it."], ["Norb", "I'll do all three. I'll see how DEEP it goes."]])
+				await talk([["Gordon", "Welcome to Pudding Falls! Watch the lake."], ["Norb", "Who's this FOR?"], ["Gordon", "How do you mean?"], ["Norb", "Who are you REPORTING to?"], ["Gordon", "There's a newsletter."], ["Norb", "..."], ["Gordon", "We're one pair of hands short, if you'd like a turn. Levers, tweezers, or spotting what's wrong. That's all it is, really. That's all of it."], ["Norb", "I'll do all three. I'll see how DEEP it goes."]])
 				s.done("ry_in"),
 			"@Lionel": func() -> void:
 				if G.did("ry_j1") or not G.did("ry_in"):

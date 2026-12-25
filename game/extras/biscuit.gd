@@ -42,7 +42,7 @@ const STAY := {"Biscuit Street Emmett": [80.6, 99.2, 150.0], "Custard Street Pam
 const PASSING := {
 	"Welcome Basket Lady": ["There's a pineapple in it, dear. It's getting heavy.", "They're not in. They're NEVER in. The curtains moved.", "I'll just try one more door."],
 	"Census Man": ["Six. Seven. ...Did that one just CLOSE?", "How many of you are there? Just the one? Good.", "I had nine doors this morning."],
-	"Biscuit Street Emmett": ["You've come from CUSTARD, haven't you. I can tell.", "Fine street, this. Straight. Not like some.", "We had the hydrant first."],
+	"Biscuit Street Emmett": ["You've come from CUSTARD, haven't you. I can tell.", "This is a fine street. Straight. Not like some.", "We had the hydrant first."],
 	"Custard Street Pam": ["Watch the grass, hon. It's Custard Street grass.", "Is Emmett looking? Don't look. Is he?", "Biggest spoon in three counties. They've got a HYDRANT."]}
 const SAYS := {
 	"Welcome Basket Lady": [

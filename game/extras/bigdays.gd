@@ -40,7 +40,7 @@ const BRIDGE := [
 	["A Peasant", "I've got turnips to deliver."], ["The Other Peasant", "Did he get past? He's got my turnips."],
 	["A Tax Collector", "It's four percent. It's only FOUR PERCENT."], ["Somebody's Dad", "I'm just looking for the bathroom."],
 	["The Bard", "I'll be doing this in SONG."], ["The Front Of A Horse", "We're a horse."], ["The Back Of A Horse", "He went without me."],
-	["The King's Accountant", "This bridge has never made a penny."], ["A Dragon", "Roar. Mind the wing. It's rented."],
+	["The King's Accountant", "This bridge has never made a penny."], ["A Dragon", "Roar. Watch the wing. It's rented."],
 	["A Man Selling Swords", "Take that. Now, how did it FEEL? Fourteen dollars."], ["Three Goblins, One Coat", "We are one tall man."],
 	["Death", "It's Gary. From the parking."]]
 const TALK := {

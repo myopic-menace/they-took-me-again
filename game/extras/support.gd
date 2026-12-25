@@ -216,7 +216,7 @@ func _meet() -> void:
 	_sit()
 	g.place.enter(g.norb.position)
 	g.stage.want_zoom = 7.5
-	await talk([[MAUREEN, "Right! I'm Mo. I was taken in 1994, for four minutes. They gave me a leaflet, and put me back."], [PRIS, "Pearl. I've been eleven times. You get a better cabin, if you go in the spring."], [RON, "Ron. Just the once. Me and eleven tons of pickles."], [NEIL, "Neil. I was also taken. There were lasers."],
+	await talk([[MAUREEN, "Right! I'm Mo. I was taken in 1994, for four minutes. They gave me a leaflet, and put me back."], [PRIS, "Pearl. I've been eleven times. You get a better cabin, if you go in the spring."], [RON, "Ron. One time. Me and eleven tons of pickles."], [NEIL, "Neil. I was also taken. There were lasers."],
 		[MAUREEN, "And who are you, love?"], ["Norb", "..."], ["Norb", "I've never said this in a ROOM before."]])
 	var i := await pick("tt_hello", ["\"I'm Norb. They took me. FOUR times.\"", "\"I'm not saying ANYTHING. You could be ANYBODY.\"", "\"Is that lemon?\""])
 	await talk([[[MAUREEN, "Hello, Norb."], [RON, "Hello, Norb."], [PRIS, "Hello, dear."], ["Norb", "...You're not going to LAUGH?"], [MAUREEN, "Were we meant to? Was there a funny bit?"]], [[RON, "Fair."], [MAUREEN, "That's how I did my first six months, love. I came as \"a friend\"."]], [[PRIS, "It IS lemon."], ["Norb", "They took me. They took me four times."], [PRIS, "I know, dear. You've got the look. Have the end piece."]]][i])
@@ -261,7 +261,7 @@ func _book() -> void:
 		return
 	await talk([[PRIS, "\"NAME OF SPECIMEN.\" Pearl. \"REASON FOR VISIT.\""]])
 	var i := await pick("tt_book", ["\"Sunshine.\"", "\"My sister recommended it.\"", "\"To get away from my sister.\""])
-	await talk([[PRIS, ["There isn't any. But it's a nice idea to give them.", "She didn't. She said I'd been drinking. But it reads well.", "I'll put a smiley. So they know I'm only half joking."][i]], [PRIS, "\"COMPLAINTS.\" The mints ran out on Wednesday. I'll not make a fuss. I'll just underline it."]])
+	await talk([[PRIS, ["There isn't any. But it's a nice idea to give them.", "She didn't. She said I'd been drinking. But it reads well.", "I'll put a smiley. So they know I'm only half joking."][i]], [PRIS, "\"COMPLAINTS.\" The mints ran out on Wednesday. I won't make a fuss. I'll just underline it."]])
 	Sound.play("stamp")
 	s.done("tt_p_book")
 
@@ -272,7 +272,7 @@ func _quoits() -> void:
 		return
 	await talk([[PRIS, "Now. I've brought my own rings. Who's going to be the post?"], ["Plorb", "No. Pearl. No. Not AGAIN."], [PRIS, "Stand up straight, dear. Both eyes."]])
 	var sc := await g.play(Quoits.new())
-	await talk([["Plorb", "That was all of them. How was that ALL of them?" if sc > 0.75 else "One of those went down my LANYARD."], [PRIS, "And you didn't blink once! You're getting ever so good."], ["Plorb", "..."], ["Plorb", "Same time in the spring?"], [PRIS, "I'll bring fudge."]])
+	await talk([["Plorb", "That was all of them. How was that ALL of them?" if sc > 0.75 else "One of those went down my LANYARD."], [PRIS, "And you didn't blink once! You're getting so good."], ["Plorb", "..."], ["Plorb", "Same time in the spring?"], [PRIS, "I'll bring fudge."]])
 	s.done("tt_p_quoits")
 
 

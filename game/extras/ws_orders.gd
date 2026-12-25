@@ -20,7 +20,7 @@ const SORTS := {
 ## something to eat in it, something shiny, anything else.
 const ORDERS := [
 	{"id": "gate", "who": "Mrs. Hendershot", "ask": "Somebody's been LEANING on my gate. I don't want it stopped. I want to be TOLD.",
-		"a": ["noise", "It ought to make a fuss"], "b": ["stick", "It mustn't fall off the gate"], "name": "The Gate Alarm",
+		"a": ["noise", "It ought to make a fuss"], "b": ["stick", "It can't fall off the gate"], "name": "The Gate Alarm",
 		"out": [[["Mrs. Hendershot", "It smells of lunch. There's a squirrel leaning on it now. There's a LINE."], ["Norb", "Is it working?"], ["Mrs. Hendershot", "I haven't been so busy in YEARS."]], [["Mrs. Hendershot", "It's very bright. I went out to see who it was, and it was me."], ["Norb", "Did you report it?"], ["Mrs. Hendershot", "I let myself off with a warning."]], [["Mrs. Hendershot", "It went off at six. It was the milk. It went off at seven. It was the SUN."], ["Mrs. Hendershot", "It's the best thing I own."]]]},
 	{"id": "keys", "who": "Sheriff Buckley", "ask": "I keep losing the keys to the truck. Yesterday I lost them while I was driving it.",
 		"a": ["key", "It'd help if it LOOKED like keys"], "b": ["noise", "So they can shout, and I can come and get them"], "name": "Keys That Yell",

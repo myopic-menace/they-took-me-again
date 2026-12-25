@@ -520,6 +520,10 @@ func shaped() -> void:
 	g.story.use("tupper")
 	await frames(3)
 	await read_on()
+	if page() != null and int(G.cases.loaf) == 2: # there's something to do with it, once it's found
+		page().end(1.0)
+		await frames(100)
+		await read_on()
 	check(int(G.cases.loaf) == 3, "and the right one")
 	G.cases["forecast"] = 3
 	G.follow = "forecast"

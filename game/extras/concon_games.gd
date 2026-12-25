@@ -90,7 +90,7 @@ static func bubble(m: Mini, at: Vector2, w: String, c: Color, px := 21) -> void:
 class Line extends Mini:
 	## Step up when there's a gap, and not before. Stop anybody who's cutting in. Not everybody is.
 	const CUTTERS := [["Oh, is this the LINE?", "I'm just looking at the sign."], ["My friend's up there. Somewhere.", "You look like somebody's friend."], ["I'm only small.", "I was here in SPIRIT."], ["Is that a UFO?", "Made you look."]]
-	const STAFF := ["Staff. Coming through.", "Water? No? Okay.", "Mind the cable.", "Lost child. He's thirty."]
+	const STAFF := ["Staff. Coming through.", "Water? No? Okay.", "Watch the cable.", "Lost child. He's thirty."]
 	const BEHIND := ["How long have YOU been here?", "What's it a line FOR?", "I've named my spot.", "Is that the front? No. That's a different front.", "I met my wife in this line.", "Somebody up there's got a TENT."]
 	const TOPS := ["a8492e", "3f6a8f", "6a8a4a", "8a5a9a", "c8963a", "4a4a5a", "b85a7a", "3f8f8a"]
 	const HATS := ["", "horns", "", "wings", "cone", "", "helmet", ""]
