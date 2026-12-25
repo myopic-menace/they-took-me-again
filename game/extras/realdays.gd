@@ -280,6 +280,7 @@ static func confetti(g: Game) -> void:
 
 ## Everybody has one thing to say about it.
 static func hello(s: Story, who: String) -> bool:
+	if not s.g.place.folk.has(who): return false # just gone home
 	if not told(): return false
 	var l: Dictionary = day(today()).town
 	if not l.has(who) or str(sub("said").get(who, "")) == date(): return false

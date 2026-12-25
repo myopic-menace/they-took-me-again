@@ -374,7 +374,7 @@ static func use(s: Story, id: String) -> bool:
 # ================================================================ talking
 
 static func hello(s: Story, who: String) -> bool:
-	if not on() or who not in FOLK + Hours.MORE or s.g.place.key != "pudding" or not s.cases_open(): return false
+	if not on() or who not in FOLK + Hours.MORE or s.g.place.key != "pudding" or not s.cases_open() or not s.g.place.folk.has(who): return false
 	var g := s.g
 	var p: Person = g.place.folk[who]
 	var n := num("turn")
