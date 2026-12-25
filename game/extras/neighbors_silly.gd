@@ -20,12 +20,12 @@ const TALES := {
 		["Dot", [["Dot", "Jar's back. I'm going to have to count them."], ["Norb", "You never COUNTED them?"], ["Dot", "I had eighty dollars in quarters. It didn't come up."], ["Norb", "..."], ["Dot", "So I sat up last night, and I did it. Every one, on the counter, in tens. You want to know?"], ["Norb", "YES."], ["Dot", "Four thousand and twelve."], [null, "shake"], ["Norb", "I'm... That's... I allowed for the SHOULDERS!"], ["Dot", "Then I went to find a pen. And Kiran came in. And he'd missed his lunch."]],
 			["\"How many did he EAT?\"", "\"They were EVIDENCE.\"", "\"But you KNOW. You SAW it.\""], [
 				[["Dot", "I asked him. He says, \"a lot\"."]],
-				[["Dot", "They were navy beans. He had them on toast."]],
+				[["Dot", "They were dry beans, hon. He said they were a little crunchy."]],
 				[["Dot", "I know what was there last night. Contest says how many's in the jar."]]]],
 		["Sheriff Buckley", [["Sheriff Buckley", "I counted what's left, son. Twice. I got three thousand nine hundred, and then the phone rang. Then I got three thousand eight hundred, and I'd been leaning on some."], ["Norb", "I had it RIGHT, Dale. To the BEAN."], ["Sheriff Buckley", "You did. Last night, for about a minute, there was nobody in this state more right than you."], ["Norb", "So who WON?"], ["Sheriff Buckley", "Well, I went down the whole sheet. There's only one answer on there that's still true."], ["Norb", "..."], ["Norb", "Don't SAY it."], ["Sheriff Buckley", "\"A lot.\""]]],
 		["Mom", [["Mom", "Kiran came by, hon. He won a jar of beans, and he doesn't own a pan. So I've made chili."], ["Norb", "How many are IN there?"], ["Mom", "How many what, sweetie?"], ["Norb", "BEANS, Mother."], ["Mom", "Enough."], ["Norb", "..."], ["Norb", "THAT'S what I should've put."]],
 			["\"I was right for a whole MINUTE.\"", "\"Did you save Ida one?\"", "\"Is there CORNBREAD?\""], [
-				[["Mom", "I know, hon. The Sheriff called. He's never heard anybody so quiet."]],
+				[["Mom", "I know, hon. The Sheriff called. I wrote it on the calendar."]],
 				[["Mom", "I took her one bean, in an envelope. She said, \"Sixty two.\" She was thrilled."], ["Norb", "...That IS how many she was up to."]],
 				[["Mom", "There's four thousand and twelve pieces, sweetheart."], ["Norb", "..."], ["Mom", "There's six."]]]],
 	]},

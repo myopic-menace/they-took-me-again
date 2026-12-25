@@ -336,7 +336,7 @@ func night(mate: String, first := false) -> bool:
 		if num("wins") <= 3: G.cred += 2
 		if "tr_fez" not in G.owned:
 			G.owned.append("tr_fez")
-			g.ui.toast("They've given me a FEZ", "It's for winners. It's in the wardrobe, with the others.", UI.GREEN)
+			g.ui.toast("They've given me a FEZ", "It's for winners. It's in the closet, with the others.", UI.GREEN)
 	if end > best and best > 0: g.ui.toast("My best yet: %d" % end, "It was %d. I'm getting SMARTER." % best, UI.GREEN)
 	g.loose()
 	_on = false

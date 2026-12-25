@@ -123,7 +123,7 @@ static func tell(ev: String, d: Dictionary) -> void:
 	if n >= 5 and "fl_van" not in G.owned: G.owned.append("fl_van")
 	if n >= 15 and "fl_flags" not in G.owned: G.owned.append("fl_flags")
 	Sound.play("stamp")
-	Game.me.ui.toast("Kiran's card: STAMPED", "That's %d. %s" % [n, "And there's a HAT. It's in the wardrobe." if n in [5, 15] else "There'll be a new one on the board, by the van."], UI.GREEN)
+	Game.me.ui.toast("Kiran's card: STAMPED", "That's %d. %s" % [n, "And there's a HAT. It's in the closet." if n in [5, 15] else "There'll be a new one on the board, by the van."], UI.GREEN)
 	deal()
 
 
