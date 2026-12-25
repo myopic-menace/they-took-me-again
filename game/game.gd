@@ -1542,8 +1542,11 @@ func _process(dt: float) -> void:
 		G.save(true)
 	_medal += dt
 	if _medal > 7.0 and not tied() and G.special == "":
-		_medal = 0.0
-		if G.hero == "Norb": Medals.give(self)
+		if G.hero != "Norb": _medal = 0.0
+		elif robot:
+			_medal = 0.0
+			Medals.give(self)
+		elif Medals.some(self): _medal = 0.0
 	place.tick(dt, norb.position)
 	_lecture(dt)
 	_guards(dt)
@@ -1720,19 +1723,58 @@ func _in_reach(id: String) -> float:
 
 var _about: Array[String] = [] # what's close enough to bother with, out of the thousand things in town, and everybody
 var _about_was: Array = []
-var _about_for := 0
+var _about_ids: Array = []
+var _about_next: Array[String] = [] # what's been found of the next lot, and how far through them all it's got
+var _about_at := 0
+var _about_from := Vector3.ZERO # where he was when it began on them
 
 func _look_about() -> void:
-	_about_for -= 1
 	var was := _about_was
-	if _about_for > 0 and was[0] == place and was[1] == place.things.size() and (was[2] as Vector3).distance_squared_to(norb.position) < 1.0: return
-	_about_for = 12
-	_about_was = [place, place.things.size(), norb.position]
-	_about.clear()
-	for id: String in place.things:
-		var q: Dictionary = place.things[id]
-		if id.begins_with("@") or Vector2(q.at.x - norb.position.x, q.at.z - norb.position.z).length() < q.reach + 3.0: _about.append(id)
+	if was.is_empty() or was[0] != place or robot and was[1] != place.things.size() or (was[2] as Vector3).distance_squared_to(norb.position) > 9.0: # all of them
+		_about_was = [place, place.things.size(), norb.position]
+		_about_ids = place.things.keys()
+		_about = _close_by(0, _about_ids.size())
+		_about_next = []
+		_about_at = 0
+		_about_from = norb.position
+		place.fresh.clear()
+		return
+	if not place.fresh.is_empty(): # what's only just been put down, straight away
+		for id in place.fresh:
+			if id not in _about: _about.append(id)
+			if id not in _about_next: _about_next.append(id)
+		place.fresh.clear()
+	var each := ceili(_about_ids.size() / 8.0) # or else an eighth of them each frame: all of them every so often is a hitch
+	_about_next += _close_by(_about_at, _about_at + each)
+	_about_at += each
+	if _about_at < _about_ids.size(): return
+	if was[1] != place.things.size():
+		was[1] = place.things.size()
+		_about_ids = place.things.keys()
+	was[2] = _about_from
+	_about_from = norb.position
+	_about = _about_next
+	_about_next = []
+	_about_at = 0
 
+
+func _close_by(from: int, till: int) -> Array[String]:
+	var l: Array[String] = []
+	var x := norb.position.x
+	var z := norb.position.z
+	for i in range(from, mini(till, _about_ids.size())):
+		var id: String = _about_ids[i]
+		var q: Variant = place.things.get(id)
+		if q == null: continue
+		var far: float = q.reach + 3.0
+		var at: Vector3 = q.at
+		if absf(at.x - x) < far and absf(at.z - z) < far or id.begins_with("@"): l.append(id)
+	return l
+
+
+var _verb := ""
+var _verb_of := ""
+var _verb_for := 0
 
 ## Which one he'd use from here, facing this way. What it was a moment ago stays, unless something's clearly nearer, so it
 ## doesn't flicker between two of them.
@@ -1775,7 +1817,12 @@ func _reach(dt := 0.0) -> void:
 		_prompt_at(norb.position + Vector3(0, 2.3, 0))
 	elif near != "" and not (Bike.on and Bike.speed > 3.0):
 		ui.prompt.visible = ui.over.get_child_count() == 0
-		ui.prompt_label.text = "%s  %s" % [Controls.key("use"), story.verb(near)]
+		_verb_for -= 1
+		if near != _verb_of or _verb_for <= 0 or robot: # there are ninety files to ask, and it hardly ever changes
+			_verb_of = near
+			_verb_for = 12
+			_verb = story.verb(near)
+		ui.prompt_label.text = "%s  %s" % [Controls.key("use"), _verb]
 		_prompt_at(place.things[near].at + Vector3(0, 2.05 if near.begins_with("@") else _top_of(place.things[near]), 0))
 	else:
 		ui.prompt.visible = false

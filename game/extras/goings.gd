@@ -412,6 +412,7 @@ static func _furnish(g: Game, p: Place = null) -> void:
 	var key := str(w)
 	if _put == key: return
 	var all := true
+	var up: Array[Node3D] = [] # what's new
 	for t: String in p.things.keys(): # away with what's old, if he isn't looking
 		if not (t.begins_with("go_was_") or t.begins_with("go_clue") or t == "go_it"): continue
 		if w.has(t) and p.things[t].get("go", "") == str(w[t]): continue
@@ -437,11 +438,9 @@ static func _furnish(g: Game, p: Place = null) -> void:
 			p.put(d.prop, at.x, at.z, 0.0, o, {"id": t, "name": d.name, "reach": 2.3 if w[t].id == "knit" else 1.9, "free": true})
 			if t == "go_it" and o.n < 2: _crowd(p, int(d.get("crowd", 0)) * (1 + int(o.n)))
 		p.things[t]["go"] = str(w[t])
+		up.append(p.things[t].node)
 	if all: _put = key
-	if not first: # and if he's indoors, he can't read the new signs through the wall
-		var shut := p._hushed
-		p._find_writing()
-		p.hush(shut)
+	if not first: for n in up: p._note_writing(n) # and if he's indoors, he can't read the new signs through the wall
 
 
 static func _unseen(g: Game, p: Place, at: Vector3) -> bool: return g.robot or at.distance_to(g.norb.position) > 15.0 or not p.seen(at)

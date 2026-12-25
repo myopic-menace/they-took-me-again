@@ -125,8 +125,7 @@ static func _see_to(p: Place, id: String, here: Vector3) -> void:
 		p.put("sh_hours", c.x + at[0], c.y + at[1], 0, {"open": int(is_open)}, hung(sign, "Opening hours", "%s to %s. %s" % [clock(i.hours[0]), clock(i.hours[1]), i.hours[2]], 0.9))
 		p.things[sign]["open"] = is_open
 		p._outdoors.append([p.things[sign].node, "et_" + id]) # it goes when he's inside
-		p._find_writing()
-		p.hush(p.inside >= 0)
+		p._note_writing(p.things[sign].node)
 	var he := _in(p, id, here)
 	var in_ := is_open or he
 	if in_: p.unlock("et_%s_door" % id)

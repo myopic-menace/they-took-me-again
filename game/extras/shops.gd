@@ -126,8 +126,7 @@ static func _see_to(p: Place, id: String, here: Vector3) -> void:
 		p.put("sh_hours", c.x + size(id)[2] - 0.7, c.y + size(id)[1] + 0.1, 0, {"open": int(is_open)}, u(sign, "Opening hours", "%s to %s. %s" % [clock(i.hours[0]), clock(i.hours[1]), i.hours[2]], 0.9).merged({"free": true}))
 		p.things[sign]["open"] = is_open
 		p.remove_meta("shops_in")
-		p._find_writing()
-		p.hush(p.inside >= 0)
+		p._note_writing(p.things[sign].node)
 	var in_ := is_open or _within(p, id, here)
 	if in_:
 		p.unlock("sh_%s_door" % id)
