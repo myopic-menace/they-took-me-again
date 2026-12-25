@@ -26,7 +26,7 @@ const FACTS := ["Every secret society starts with somebody who couldn't get into
 ## [x, z, which way the handle goes, what's in the bowl, its color, which street, what he says]
 const ALL := [
 	[30.0, 71.0, "east", "an onion", "e8d8a8", "Gravy Boulevard", ""],
-	[51.0, 73.0, "south", "a carrot", "e8843a", "Spoon Lane, at the top", "Another one. It's got a CARROT in it. Same hand. Whoever it is, they draw a very confident carrot."],
+	[51.0, 73.0, "south", "a carrot", "e8843a", "Spoon Lane, at the top", "A CARROT. And there's something by the handle, in very small letters. \"NOT THAT WAY.\" I WAS looking that way. How did it KNOW?"],
 	[51.0, 121.0, "east", "a potato", "b08a5a", "Custard Street, at Spoon Lane", "There's a potato in this one. It might be a rock. It's got a FACE, so it's a potato."],
 	[88.0, 121.0, "east", "an ear of corn", "f0d04a", "Custard Street, the middle", "Somebody's done a hopscotch right over it. I had to do the hopscotch. It's the only way to READ it. Corn."],
 	[121.0, 121.0, "south", "a green bean", "6ab85a", "Custard Street, at Fork Lane", "A green bean. ONE. That's a very careful amount."],

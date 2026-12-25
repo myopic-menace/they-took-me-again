@@ -100,6 +100,7 @@ on the stone with no name, and he writes the card. Greta's paid for it for thirt
 After five bunches, Harold's and Doris's are swapped behind his back. He puts them back, and they're swapped again at once, so he hides behind
 the angel. It's Mrs. Beem (Harold's wife) and Mr. Pell (Doris's husband), next-door neighbors for thirty years, still fighting over a window box
 and a roof. He settles it one of three ways. It won't stay settled. `sw` 0 to 4 is how far it's got; a save past the last bunch counts as 4.
+- At the end there's a seventh bunch, which goes home with whoever carried the rest. "I'm WHOEVER."
 
 ## The Dog Knows The Way (sd_dog.gd)
 Colonel walks himself, with the leash in his mouth: pet shop, butcher's (ten after ten, one bone), fire house, a bench with room left on it,

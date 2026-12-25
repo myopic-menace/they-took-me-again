@@ -107,9 +107,9 @@ static func wants(id: String) -> bool: return id == "@" + MAN and Sides.at(SIDE.
 ## He asks, once Norb's somebody he's met.
 static func use(s: Story, id: String) -> bool:
 	if not wants(id): return false
-	await s.g.talk([[MAN, "Mister Norb. You have good shoes for walking?"], ["Norb", "They're SANDALS."], [MAN, "Is fine. Every Thursday, Greta takes the flowers down to the graveyard. People telephone, she writes the card, she walks it over. But today is the knee."], [MAN, "And if I shut the shop, it is only mufflers."],
-		["Norb", "Who are they FOR?"], [MAN, "This is the problem. She doesn't write who. She just knows."], ["Norb", "And you can't ASK her?"], [MAN, "She is asleep. First time since Sunday. I would sooner wake a bear."], [MAN, "Five bunches. You read the card, you read the stone, you use your head."], ["Norb", "It's a CODE."], [MAN, "...Sure."],
-		["Norb", "There's SIX here."], [MAN, "Yes. That one is always there. There is nothing on the card. Greta says, it's for whoever."]])
+	await s.g.talk([[MAN, "Mister Norb. Hold this."], ["Norb", "It's FLOWERS. There's a card. \"FOR WHOEVER.\" Whoever WHAT?"], [MAN, "There is no name. There is never a name. But every week, somebody pays."], ["Norb", "WHO pays?"], [MAN, "Greta won't tell me. I am only the husband."],
+		[MAN, "It goes to the graveyard, with these five. Greta walks them over. But today is the knee."], ["Norb", "And who are THESE for?"], [MAN, "Also she doesn't write. She just knows."], ["Norb", "And you can't ASK her?"], [MAN, "She is asleep. First time since Sunday. I would sooner wake a bear."],
+		[MAN, "You read the card, you read the stone, you use your head."], ["Norb", "It's a CODE."], [MAN, "...Sure."]])
 	Sides.begin(s.g, SIDE.id)
 	return true
 
@@ -125,7 +125,8 @@ static func first(s: Story, id: String) -> bool:
 			return true
 		if down(LAST):
 			await g.talk([["Norb", "They're all down. Nobody complained."], [MAN, "Good. And the last one?"], ["Norb", "He was found SMILING. Nobody ever got his name."], ["Norb", "Who pays for that one? There's four dollars in it. EVERY week. That's a paper trail."], [MAN, "I ask this, too. Thirty years, I ask. She says, \"It's in the sandwich money.\""],
-				["Norb", "WHOSE sandwich money?"], [MAN, "Mine. Thirty years I think, this is a small sandwich."], ["Norb", "...Are you ANGRY?"], [MAN, "..."], [MAN, "No. I think it's the best thing I ever did, and I was only hungry."]])
+				["Norb", "WHOSE sandwich money?"], [MAN, "Mine. Thirty years I think, this is a small sandwich."], ["Norb", "...Are you ANGRY?"], [MAN, "..."], [MAN, "No. I think it's the best thing I ever did, and I was only hungry."],
+				[MAN, "Here. There is one more."], ["Norb", "That's SEVEN. You said six."], [MAN, "Six is for the graveyard. This one Greta says goes home with whoever carried them."], ["Norb", "What's it say on the CARD?"], [MAN, "It never says."], ["Norb", "..."], ["Norb", "I'm WHOEVER."]])
 			Purse.earn(g, 12, "He says it's what a sandwich costs, these days.")
 			Sides.finish(g, SIDE.id)
 			return true
