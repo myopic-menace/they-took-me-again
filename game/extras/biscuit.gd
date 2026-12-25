@@ -115,7 +115,7 @@ static var _reply: Array = [] # [how long till, what]
 static func box() -> Dictionary: return Extras.box("biscuit")
 static func num(k: String) -> int: return int(box().get(k, 0))
 static func u(id: String, name_: String, look: Variant = "", more := {}) -> Dictionary: return UpPlaces.u(id, name_, look, more)
-static func left() -> Array: return [["Custard Street's secret", num("box"), 1, "Pam on Custard Street has got a story about her grandpa.", "South of the bowling, there are two more streets. One's got a SPOON."]] if OUT else []
+static func left() -> Array: return [["Custard Street's secret", num("box"), 1, "Pam on Custard Street has got a story about her grandpa.", "South of the bowling there's Biscuit Street, and then there's Custard. One of them's got a SPOON."]] if OUT else []
 
 
 # ================================================================ the yards
@@ -233,7 +233,7 @@ static func _yard(p: Place, x0: float, x1: float, z0: float, z1: float, c: Strin
 ## Over the road from Custard Street, where the town gives up.
 static func _south(p: Place) -> void:
 	_put(p, "picnic", 24.0, 130.4)
-	p.put("sign", 40.0, 128.6, 0, {"t": "END OF TOWN (SO FAR)", "w": 2.4, "h": 0.4, "y": 0.7, "px": 0.19}, u("bsc_end", "A sign", ["\"END OF TOWN (SO FAR).\" It's the \"SO FAR\" that keeps me up.", "It's been moved. You can see where it USED to be the end."]))
+	p.put("sign", 40.0, 128.6, 0, {"t": "END OF TOWN (SO FAR)", "w": 2.4, "h": 0.4, "y": 0.7, "px": 0.19}, u("bsc_end", "A sign", ["\"END OF TOWN (SO FAR).\" It's the \"SO FAR\" that keeps me up.", "They've built the rest of the town BEHIND it. Nobody's told the SIGN."]))
 	_put(p, "swing", 84.0, 130.8)
 
 

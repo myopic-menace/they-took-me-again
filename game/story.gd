@@ -232,7 +232,7 @@ func _enter(fresh := false) -> void:
 		print("STEP ", s.id)
 	if s.has("hour"):
 		if s.has("title") and not s.get("aside", false) and float(s.hour) < g.hour and not fresh: Hours._midnight()
-		g.set_hour(Hours.due(s, g.hour), fresh or s.has("title") or s.has("spot"))
+		g.set_hour(Hours.due(s, G.hour if fresh else g.hour), fresh or s.has("title") or s.has("spot")) # the title screen's got a clock of its own
 	elif fresh:
 		g.set_hour(G.hour, true)
 	if fresh and not s.has("spot"):
