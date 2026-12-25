@@ -59,8 +59,10 @@ func steps() -> Array:
 
 	{"id": "plate", "place": "pudding", "goal": "Ask Mrs. Hendershot what she saw", "sub": "Next door. She'll have the time, the plate, and an opinion.", "at": "pudding:@Mrs. Hendershot", "need": ["plate"],
 		"on": {"@Mrs. Hendershot": func() -> void:
-			await g.talk([["Mrs. Hendershot", "9:02 AM. Beige car. Two men, beige. They parked PROPERLY. I didn't like it."], ["Norb", "Did you get the plate?"], ["Mrs. Hendershot", "\"N, zero, T, dash, one.\" I've got a photo, a sketch, and a rubbing."], ["Norb", "Ida, you're wasted on begonias."],
-				["Mrs. Hendershot", "They went out to Route 9. By the mattress stores."], ["Norb", "...The mattress stores."], ["Mrs. Hendershot", "Two of them. Side by side. I've watched for thirty years and I've never seen anybody carry out a mattress."], ["Norb", "I KNEW it. I've ALWAYS known it. I've got a PAMPHLET."]])
+			await g.talk([["Mrs. Hendershot", "9:02 AM. Beige car. Two men, beige. They parked PROPERLY. I didn't like it."], ["Norb", "Did you get the plate?"], ["Mrs. Hendershot", "I got a photo, a sketch, and a rubbing."], ["Norb", "Show me EVERYTHING."]])
+			await g.play(FirstGames.play("numberplate"))
+			await g.talk([["Norb", "\"N0T-1.\" ...NOT ONE. Not one WHAT?"], ["Mrs. Hendershot", "I've got it written down here too, dear. In ink. With the time."], ["Norb", "You had it WRITTEN DOWN?"], ["Mrs. Hendershot", "You were enjoying yourself."], ["Norb", "...Ida, you're wasted on begonias."],
+				["Mrs. Hendershot", "They went out to Route 9. By the mattress stores."], ["Norb", "...The mattress stores."], ["Mrs. Hendershot", "Two of them. Side by side. I've watched for thirty years and I've never seen anybody carry out a mattress."], ["Norb", "I KNEW it. I've ALWAYS known it. I've got a PAMPHLET."], ["Mrs. Hendershot", "Will you take a cookie for the bus?"], ["Norb", "There's no TIME."], ["Mrs. Hendershot", "No. Well. They keep, dear."]])
 			s.done("plate")}},
 
 	{"id": "bus", "place": "pudding", "goal": "Take the bus to Route 9", "sub": "The Number 9 stops on Gravy Boulevard, south of the lanes.", "at": "pudding:busstop", "need": ["rode"], "verbs": {"busstop": "Take the Number 9"},
