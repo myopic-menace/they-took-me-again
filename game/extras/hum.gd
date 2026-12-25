@@ -190,7 +190,9 @@ static func _crosses() -> bool:
 
 
 static func _found(g: Game) -> void:
-	if num("met") == 0 or num("n") >= FINDS.size(): return g.place.remove("hu_spot")
+	if num("met") == 0 or num("n") >= FINDS.size():
+		g.place.remove("hu_spot")
+		return g.bark("It's STOPPED.")
 	var q: Array = FINDS[num("n")]
 	Sound.play("creak", -6.0)
 	await g.talk(q[4])
