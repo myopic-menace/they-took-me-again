@@ -289,9 +289,14 @@ class Tail extends Mini:
 			Sound.play("win")
 			end(clampf(3.0 - slips, 0.0, 3.0), 0.1 if robot else 1.6)
 
+	## What he says goes for a man, unless what he's written down says she.
+	func them_(s: String) -> String:
+		if not (o.notes as Array).any(func(w: String) -> bool: return "She" in w or "she's" in w): return s
+		return s.replace("He's", "She's").replace("He did", "She did").replace(" him", " her").replace("his gum", "her gum")
+
 	func _slip(why: String) -> void:
 		slips += 1
-		say(why)
+		say(them_(why))
 		Sound.play("bad")
 
 	func _draw() -> void:
@@ -307,8 +312,8 @@ class Tail extends Mini:
 		if seen > 0.02:
 			bar(r.position + Vector2(300, 12), 248, seen, Color("ff6a4a"))
 			if up < 0.3: draw_rect(Rect2(r.position + Vector2(300, 28), Vector2(248, 28)), Color(0, 0, 0, 0.75))
-			if up < 0.3: middle(r.position + Vector2(424, 48), "He's looking RIGHT AT ME", 20, Color("ff8a6a"))
-		elif lost > 0.4: shout(r.position + Vector2(424, 34 if up < 0.3 else 90), "He's getting AWAY", 24, UI.AMBER) # under the paper's name
+			if up < 0.3: middle(r.position + Vector2(424, 48), them_("He's looking RIGHT AT ME"), 20, Color("ff8a6a"))
+		elif lost > 0.4: shout(r.position + Vector2(424, 34 if up < 0.3 else 90), them_("He's getting AWAY"), 24, UI.AMBER) # under the paper's name
 		if said_t > 0.0:
 			var ls := said
 			draw_rect(Rect2(r.position + Vector2(0, 340), Vector2(848, 52)), Color(0, 0, 0, 0.72))
