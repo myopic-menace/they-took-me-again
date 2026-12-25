@@ -17,11 +17,11 @@ const PLACES := {"lot": {"door": "gate", "zoom": 12.0, "clock": "ON AIR", "notes
 const CASES := [
 	{"id": "ch7", "from": 7, "sticker": "broadcast", "post": ["TV CREW IN TOWN", "Nobody has been told to act normal, but everybody is", "A truck with a face on it has been given a ticket. The star of the show said our town was \"nice\", and asked if it could stop. Mrs. Hendershot's gnomes were interviewed. They had no comment."], "title": "Chapter Seven: What Are They Hiding?", "lead": "Somebody's read my posts. All of them. He's got a truck, a scarf, and fourteen seasons.",
 		"stops": [
-			{"at": "pc", "place": "basement", "hint": "There's an email. It isn't a coupon. It's in the basement, on the computer.", "talk": [["Norb", "\"You've got mail.\" I've GOT mail. And it isn't a coupon."], ["Norb", "\"Dear Mr. Plunkett. We've read your posts. All eleven thousand.\""], ["Norb", "\"We'll be in the square at ten. Yours, Rex Verity.\""], ["Norb", "..."], ["Norb", "REX VERITY. From \"What Are They HIDING?\", with REX VERITY. I've got him on a MUG."], ["Norb", "He READ them. Somebody READ them."], [null, "scream"], ["Norb", "That was the cat."]], "story": "tv_arrive"}],
+			{"at": "pc", "place": "basement", "hint": "There's an email. It isn't a coupon. It's in the basement, on the computer.", "talk": [["Norb", "\"You've got mail.\" I've GOT mail. And it isn't a coupon."], ["Norb", "\"Dear Mr. Plunkett. We've read your posts. All eleven thousand.\""], ["Norb", "\"We'll be in the square at ten. Yours, Rex Verity.\""], ["Norb", "...REX VERITY. From \"What Are They HIDING?\", with REX VERITY. I've got him on a MUG."], ["Norb", "He READ them. Somebody READ them."], [null, "scream"], ["Norb", "That was the cat."]], "story": "tv_arrive"}],
 		"at": "cork", "place": "basement", "hint": "Put him on The Board. There's a gap, next to Bigfoot.", "talk": [["Norb", "I need a new string. The good red. This one goes in the MIDDLE."], ["Norb", "He asks what everybody else is hiding. So what's Rex Verity hiding?"]],
 		"q": ["He's an ALIEN", "He's never found ANYTHING", "That's not his real HAIR"], "right": 1,
 		"wrong": ["I've met aliens. They're nicer. And they'd have found the snack table.", "", "It IS real. I checked. I stood behind him for a while."],
-		"after": [["Norb", "Fourteen seasons. Not one light. Not one footprint. Just a drawer, and a note that says \"ONE DAY\"."], ["Norb", "I've found EVERYTHING. I've been to the MOON. And I'm the one nobody believes."], ["Norb", "Nobody but a green PEN. That goes up here too. On its own. With a question mark."], ["Norb", "..."], ["Norb", "And now I've got to make sure he goes home with NOTHING."]],
+		"after": [["Norb", "Fourteen seasons. Not one light. Not one footprint. Just a drawer, and a note that says \"ONE DAY\"."], ["Norb", "I've found EVERYTHING. I've been to the MOON. And I'm the one nobody believes."], ["Norb", "Nobody but a green PEN. That goes up here too. On its own. With a question mark."], ["Norb", "And now I've got to make sure he goes home with NOTHING."]],
 		"truth": "Rex Verity's never found a thing. He's got rubber feet, pie tins, and one empty drawer. And tomorrow night he's walking through Lane Thirteen, because of my MOUTH.", "end": "There's a line crossed out on the crew's schedule. \"TUESDAY: DO NOT FILM THE BINGO HALL. WE PROMISED.\" Promised WHO?"},
 ]
 ## Where the crew stands, by how much of the tour is done: Rex, Pam, Mike.
@@ -342,7 +342,7 @@ func _steps() -> Array:
 				if not (G.did("tv_l_feet") and G.did("tv_l_pie")):
 					g.bark("\"REAL EVIDENCE.\" I'm saving it for LAST. Like a yolk.")
 					return
-				await _look("tv_l_real", [["Norb", "\"REAL EVIDENCE.\" All of it. Fourteen seasons. Just me, and the truth, and a drawer."], [null, "creak"], ["Norb", "..."], ["Norb", "It's empty."], ["Norb", "There's a sticky note. It's old. It says \"ONE DAY\"."]])},
+				await _look("tv_l_real", [["Norb", "\"REAL EVIDENCE.\" All of it. Fourteen seasons. Just me, and the truth, and a drawer."], [null, "creak"], ["Norb", "...It's empty."], ["Norb", "There's a sticky note. It's old. It says \"ONE DAY\"."]])},
 		"after": func() -> void: await g.ui.fade(1.0, 0.4)},
 
 	{"id": "tv_shoot", "aside": true, "no_cases": true, "place": "lot", "spot": "chair", "turn": 90.0, "hour": 18.0, "goal": "", "sub": "", "need": ["tv_shot"],
@@ -350,13 +350,15 @@ func _steps() -> Array:
 			lot()
 			if G.place != "lot": return
 			g.place.drop(REX)
-			_put(REX, 34.0, 24.0, 270, "sit"),
+			_put(REX, 34.0, 24.0, 270, "sit")
+			_put(PAM, 30.6, 27.8, 160, "arms") # in the picture with them, not under the words
+			_put(MIKE, 28.6, 27.4, 150, "hold"),
 		"run": func() -> void:
 			g.lock()
 			g.norb.position = Vector3(30.0, 0, 24.0)
 			g.norb.turn(PI / 2, true)
 			g.norb.pose = "sit"
-			g.cam(Vector3(32.0, 0, 25.6), 8.5)
+			g.cam(Vector3(32.0, 0, 26.8), 9.5)
 			g.ui.fade(0.0, 0.8)
 			await g.wait(0.9)
 			await say(PAM, "Local expert, take one. Norbert, when he talks, you just nod.")
@@ -402,7 +404,6 @@ func _steps() -> Array:
 			await say("Zib", "You were wonderful. You said \"mops\" like you MEANT it.")
 			await say("Norb", "He's going through Lane Thirteen. On television. With a CAMERA.")
 			await say("Mom", "Tomorrow? But that's Thursday, hon. Glorna's bringing a tray bake.")
-			await say("Norb", "...")
 			await say("Norb", "Eleven thousand posts. I just wanted ONE person to look at this town.")
 			await say("Norb", "He's LOOKING, Mother.")
 			await say("Mom", "What do you want to do, sweetheart?")
@@ -435,7 +436,7 @@ func _meet() -> void:
 	await g.walk(g.norb, Vector3(99.3, 0, 33.2), 2.4, 225) # he's waited nine years for this. So it's close up, with both their faces in it
 	g.face(g.norb, rex)
 	g.face(rex, g.norb)
-	await talk([[REX, "You must be Norbert."], ["Norb", "..."], ["Norb", "...Hhhhhh."], [PAM, "Is he all right?"], [REX, "They all do it. Give him a second."], ["Norb", "I've got your MUG."]])
+	await talk([[REX, "You must be Norbert."], ["Norb", "...Hhhhhh."], [PAM, "Is he all right?"], [REX, "They all do it. Give him a second."], ["Norb", "I've got your MUG."]])
 	var i := await pick("tv_hello", ["\"I've seen every episode. TWICE.\"", "\"There was a mistake in episode forty one.\"", "\"Is that the REAL scarf?\""])
 	await talk([[REX, ["Twice! Pam. That's MORE than us. He's the one.", "...There was. Nobody ever wrote in. Pam, he's the one.", "...Pam. He's the one."][i]],
 		[REX, "Every town's got a man who KNOWS, Norbert. He's usually in a basement."], ["Norb", "I've got a DEHUMIDIFIER down there."], ["Norb", "And you READ them. All of them. You read my POSTS."], [PAM, "They come in the mail. Printed out. An envelope every Friday, for nine years."], ["Norb", "...From who?"], [PAM, "There's never a name. We thought it was you."], ["Norb", "I'd have used a better ENVELOPE."],
@@ -509,8 +510,7 @@ func _lanes() -> void:
 	Sound.play("static")
 	g.stage.shake = 0.1
 	await g.wait(1.0)
-	await say("Norb", "...")
-	await say("Norb", "Twelve. It's twelve.")
+	await say("Norb", "...Twelve. It's twelve.")
 	await say(REX, "You said \"thir\".")
 	await say(MIKE, "He said \"thir\". I've got it. It's a lovely clean \"thir\".")
 	await say(REX, "Norbert. What's behind lane THIRTEEN?")

@@ -338,7 +338,7 @@ func _ida() -> void:
 	if G.did("cn_j_ida"):
 		_again(["\"The little one. Down by the ground.\"", "She's written \"6:00\" in the good notebook. She's underlined it."])
 		return
-	await talk([["Mrs. Hendershot", "9:06. You've come out of the house walking QUICKLY. You've been talking to your father."], ["Norb", "You KNEW. You've known for thirty YEARS."], ["Mrs. Hendershot", "I was asked not to say, dear. Through the hedge. In 1995."], ["Norb", "What does she do, out there?"], ["Mrs. Hendershot", "She lights it. She says, \"Many happy returns,\" real quiet. And she blows it out. And then she stays there, about four minutes. It's the only time I ever saw her do it."],
+	await talk([["Mrs. Hendershot", "9:06. You've come out of the house walking QUICKLY. You've been talking to your father."], ["Norb", "You KNEW. You've known the whole time."], ["Mrs. Hendershot", "I was asked not to say, dear. Through the hedge. In 1995."], ["Norb", "What does she do, out there?"], ["Mrs. Hendershot", "She lights it. She says, \"Many happy returns,\" real quiet. And she blows it out. And then she stays there, about four minutes. It's the only time I ever saw her do it."],
 		["Norb", "Blow a candle out?"], ["Mrs. Hendershot", "Sit down, dear."], ["Norb", "..."]])
 	var i := await pick("cn_ida", ["\"Did she ever look SAD?\"", "\"What did she wish for?\"", "\"Why didn't you go OVER?\""])
 	await talk([[["Mrs. Hendershot", "No. That's what I could never work out. She looked like somebody waiting for a kettle."]], [["Mrs. Hendershot", "She never said it out loud. She isn't silly."]], [["Mrs. Hendershot", "I did think about it. Every year. I'd get as far as my slippers."]]][i])

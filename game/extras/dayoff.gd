@@ -26,10 +26,10 @@ const CASES := [
 		"post": ["TOWN FOUND ADEQUATE", "\"We'll take it,\" says Sheriff", "Pudding Falls gave a full civic welcome on Wednesday to a man who'd come to read a meter. He has asked if he can come back next month. He has asked if there'll be a band."],
 		"stops": [
 			{"at": "normbin", "place": "pudding", "hint": "The trash can, out front. There's something STAPLED to it.", "got": "\"No. 1. Trash can.\" He'd only just gotten here. He hadn't warmed up.", "talk": [["Norb", "\"NO. 1. TRASH CAN. HOLDS TRASH. ADEQUATE.\""], ["Norb", "It's got a number. It's got a stamp. It's in very NEAT handwriting."], ["Norb", "I know what this is. Somebody's INSPECTING us. The last time we got inspected, they took the town UP."], ["Norb", "...And it says number ONE. So there's a number TWO."]], "story": "ao_notes"}],
-		"at": "@Mrs. Hendershot", "place": "pudding", "hint": "He's gone home. There's one thing left in the file. Mrs. Hendershot had her BINOCULARS on him all day.", "talk": [["Norb", "I don't get it, Mrs. Hendershot. It was his day OFF. He still put a notice on everything he saw."], ["Mrs. Hendershot", "Not everything, dear. \"8:52. Walked right by the bank.\""], ["Norb", "..."], ["Mrs. Hendershot", "What do you suppose they ARE?"]],
+		"at": "@Mrs. Hendershot", "place": "pudding", "hint": "He's gone home. There's one thing left in the file. Mrs. Hendershot had her BINOCULARS on him all day.", "talk": [["Norb", "I don't get it, Mrs. Hendershot. It was his day OFF. He still put a notice on everything he saw."], ["Mrs. Hendershot", "Not everything, dear. \"8:52. Walked right by the bank.\""], ["Mrs. Hendershot", "What do you suppose they ARE?"]],
 		"q": ["It's a LIST. We're being REMOVED", "They're thank you notes. With a STAMP", "He can't help it. It's a condition"], "right": 1,
 		"wrong": ["He didn't take a thing, dear. He brought a dish BACK.", "", "He helped it from six o'clock till nine, dear. I've got it here. \"Put down pencil. Had seconds.\""],
-		"after": [["Mrs. Hendershot", "Some people say it with flowers. I don't suppose they've got any, where he works."], ["Norb", "He gave my trash can an \"adequate\"."], ["Mrs. Hendershot", "That was five in the morning, dear. He hadn't warmed up."], ["Norb", "And I spent all DAY with him. He didn't put one on ME."], ["Mrs. Hendershot", "It was on the back of your robe. All afternoon. I thought you KNEW."], ["Mrs. Hendershot", "It came off in my hedge. I've been keeping it flat for you."], [null, "paper"], ["Norb", "\"NO. 7. NORBERT PLUNKETT. SEE NO. 5.\""], ["Norb", "What's number five?"], ["Norb", "..."], ["Norb", "...It's the BENCH."], ["Mrs. Hendershot", "And what did he say about the bench, dear?"], ["Norb", "He crossed out \"adequate\"."]],
+		"after": [["Mrs. Hendershot", "Some people say it with flowers. I don't suppose they've got any, where he works."], ["Norb", "He gave my trash can an \"adequate\"."], ["Mrs. Hendershot", "That was five in the morning, dear. He hadn't warmed up."], ["Norb", "And I spent all DAY with him. He didn't put one on ME."], ["Mrs. Hendershot", "It was on the back of your robe. All afternoon. I thought you KNEW."], ["Mrs. Hendershot", "It came off in my hedge. I've been keeping it flat for you."], [null, "paper"], ["Norb", "\"NO. 7. NORBERT PLUNKETT. SEE NO. 5.\""], ["Norb", "What's number five?"], ["Norb", "...It's the BENCH."], ["Mrs. Hendershot", "And what did he say about the bench, dear?"], ["Norb", "He crossed out \"adequate\"."]],
 		"truth": "He had one day off in eleven thousand years. He spent the first half of it on our porch, working up to the DOORBELL.", "end": "Melvin came back on Monday. We don't have a meter on Mondays. He brought his own sash."},
 ]
 ## [flag, what to do, about it, the notice, whoever's there]
@@ -71,10 +71,10 @@ static func people(p: Place) -> void:
 ## His other days off, in order. He's getting better at it. After that they go around, a bit shorter.
 const VISITS := [
 	[[AUD, "Day Off, Two. I was late."], ["Norb", "YOU were late?"], [AUD, "There was a cloud. I pulled over."], ["Norb", "What did it look like?"], [AUD, "I am not at liberty to... No. I am. It was a DUCK."]],
-	[[AUD, "Day Off, Three. I have brought the stapler."], ["Norb", "To do some stapling?"], [AUD, "No. It is also having a day off."], ["Norb", "..."], ["Norb", "Hello, stapler."], [AUD, "It does not have to answer."]],
+	[[AUD, "Day Off, Three. I have brought the stapler."], ["Norb", "To do some stapling?"], [AUD, "No. It is also having a day off."], ["Norb", "...Hello, stapler."], [AUD, "It does not have to answer."]],
 	[[AUD, "Day Off, Four. I said \"some weather\" to a man at the bus stop."], ["Norb", "What did he say?"], [AUD, "He said, \"You can say that again.\""], ["Norb", "So what did you do?"], [AUD, "I said it again."]],
 	[[AUD, "Day Off, Five. I turned one down."], ["Norb", "One of yours?"], [AUD, "No. A cloud. It was not very good."], ["Norb", "You're getting PICKY."], [AUD, "I am getting picky. ...I will put that on the form. Under \"progress\"."]],
-	[[AUD, "Day Off, Six. Somebody in Filing asked me for one."], ["Norb", "A day OFF? What did you say?"], [AUD, "I said, \"Who will cover?\" It is what I always say."], ["Norb", "..."], [AUD, "And then I said that I would."], ["Norb", "..."], [AUD, "There is a chart now. It has stickers. Some of them are ducks."]]]
+	[[AUD, "Day Off, Six. Somebody in Filing asked me for one."], ["Norb", "A day OFF? What did you say?"], [AUD, "I said, \"Who will cover?\" It is what I always say."], [AUD, "And then I said that I would."], ["Norb", "..."], [AUD, "There is a chart now. It has stickers. Some of them are ducks."]]]
 const LATER := [
 	[[AUD, "I wasted a stamp this morning. I stamped the TABLE."], ["Norb", "How was it?"], [AUD, "Approved."]],
 	[[AUD, "Mrs. Hendershot kept me for forty minutes."], ["Norb", "What about?"], [AUD, "I could not tell you. It was marvelous."]],
@@ -213,7 +213,7 @@ func _n3() -> void:
 		_again(["\"LEFT BREAD.\" He did, too. It's been cut into very EVEN squares.", "The Sheriff's duck has got a price on it. It's facing the wrong WAY."])
 		return
 	await _note("ao_n3", [["Norb", "\"NO. 3. DUCK POND. COUNTED THE DUCKS. NONE. COUNTED THEM AGAIN. NONE. LEFT BREAD.\""], ["Norb", "What are you doing, Dale?"], ["Sheriff Buckley", "Putting a duck in. I'm not getting written up for an empty pond."], ["Norb", "That one's WOOD."], ["Sheriff Buckley", "It's a start."],
-		["Norb", "What kind of inspector leaves bread?"], ["Sheriff Buckley", "The kind that's planning on ducks."], ["Norb", "..."], ["Norb", "That's the smartest thing you've ever SAID."], ["Sheriff Buckley", "I read it on one of your posters."], ["Norb", "\"NEXT: WAS TOLD THERE IS PIE.\""]])
+		["Norb", "What kind of inspector leaves bread?"], ["Sheriff Buckley", "The kind that's planning on ducks."], ["Norb", "...That's the smartest thing you've ever SAID."], ["Sheriff Buckley", "I read it on one of your posters."], ["Norb", "\"NEXT: WAS TOLD THERE IS PIE.\""]])
 
 
 func _n4() -> void:
@@ -229,7 +229,7 @@ func _n5() -> void:
 	if G.did("ao_n5"):
 		_again(["\"NICE.\" That isn't even a CATEGORY.", "There's a piece of yellow wool on the armrest. He got up and sat down a LOT."])
 		return
-	await _note("ao_n5", [["Norb", "\"NO. 5. BENCH. SAT. STOOD UP. SAT AGAIN. ADEQUATE.\""], ["Norb", "..."], ["Norb", "He's crossed out \"ADEQUATE\"."], ["Norb", "He's put \"NICE\"."], ["Kiran", "Is that bad? That feels bad, man. That's like when my dad says \"interesting\"."],
+	await _note("ao_n5", [["Norb", "\"NO. 5. BENCH. SAT. STOOD UP. SAT AGAIN. ADEQUATE.\""], ["Norb", "He's crossed out \"ADEQUATE\"."], ["Norb", "He's put \"NICE\"."], ["Kiran", "Is that bad? That feels bad, man. That's like when my dad says \"interesting\"."],
 		["Norb", "He was here for two HOURS. There's wool on it. There's a mark, where he put his clipboard down. It's got round CORNERS."], ["Norb", "There's no \"NEXT\" on this one."], ["Norb", "So this is the last thing he looked at. And then he went to write his REPORT."]])
 	var i := await pick("ao_theory", ["\"He's going to close the TOWN.\"", "\"He's going to close the BENCH.\"", "\"We've got till NOON.\""])
 	await talk([[["Kiran", "Again? I just restocked."]], [["Kiran", "Dude. It's the only one with a back."]], [["Kiran", "Why noon?"], ["Norb", "It's ALWAYS noon."]]][i])
@@ -287,7 +287,7 @@ func _noon_run() -> void:
 	g.loose()
 	var i := await pick("ao_ask", ["\"Is there anything ELSE you'd like, sir?\"", "\"How are we DOING, sir?\"", "\"Can I see your PEN, sir?\""])
 	await talk([[[MEL, "Well. If it's no trouble. ...Is there a band?"], ["Gus", "I've got a kazoo."], [MEL, "I'd love a kazoo."]], [[MEL, "You're doing GREAT. This is the best house on my route."], ["Norb", "We're the best house?"]], [[MEL, "It's a ballpoint. It says \"PUDDING POWER & LIGHT\"."], ["Norb", "...That's a big department."]]][i])
-	await talk([["Norb", "...The notices are pink. That form's YELLOW. Sir. What does it SAY on your clipboard?"], [MEL, "\"300 Maple Street. Read meter. Beware of hat.\""], ["Norb", "..."], ["Norb", "He's the METER man."], ["Everybody", "..."],
+	await talk([["Norb", "...The notices are pink. That form's YELLOW. Sir. What does it SAY on your clipboard?"], [MEL, "\"300 Maple Street. Read meter. Beware of hat.\""], ["Norb", "...He's the METER man."], ["Everybody", "..."],
 		["Sheriff Buckley", "You mean I bought a DUCK for the electric company?"], [MEL, "Do I have to give back the sash?"], ["Mrs. Hendershot", "No, dear. It's got your measurements."], ["Norb", "Then who's been sitting on our BENCH?"], [MEL, "Oh. Is it a tall fella? Yellow cardigan?"], [MEL, "He's on your porch. He's been there since I pulled up. I thought he was a coat rack."]])
 	s.done("ao_wrongman")
 
@@ -323,8 +323,8 @@ func _met() -> void:
 		["Norb", "In what capacity?"], [AUD, "None. It is my day off."]])
 	var i := await pick("ao_when", ["\"When was your LAST one?\"", "\"You get DAYS OFF?\"", "\"Who's doing the AUDITING?\""])
 	await talk([[[AUD, "This is it."], ["Norb", "This is your last one?"], [AUD, "It is also my first."]], [[AUD, "I get one. I am having it now."]], [[AUD, "Nobody. I left a cone."]]][i])
-	await talk([[AUD, "I have applied every year. For eleven thousand years. It was always turned down."], ["Norb", "That's MONSTROUS. Who turned it DOWN?"], [AUD, "I did."], ["Norb", "..."], [AUD, "There was nobody to cover."], ["Norb", "So what changed?"], [AUD, "Somebody put a cardigan on me. I was asleep for nine hours. And when I woke up, nothing had gone wrong."], [AUD, "It was very upsetting."],
-		["Norb", "Mother's at the store. Supper's not till six."], [AUD, "That is five hours. ...What does one DO?"], ["Norb", "On a day OFF?"], [AUD, "I have brought a pencil."], ["Norb", "..."], ["Norb", "Sir. I haven't had a MONDAY since 2006. You have come to the greatest living EXPERT."]])
+	await talk([[AUD, "I have applied every year. For eleven thousand years. It was always turned down."], ["Norb", "That's MONSTROUS. Who turned it down?"], [AUD, "I did."], [AUD, "There was nobody to cover."], ["Norb", "So what changed?"], [AUD, "Somebody put a cardigan on me. I was asleep for nine hours. And when I woke up, nothing had gone wrong."], [AUD, "It was very upsetting."],
+		["Norb", "Mother's at the store. Supper's not till six."], [AUD, "That is five hours. ...What does one DO?"], ["Norb", "On a day OFF?"], [AUD, "I have brought a pencil."], ["Norb", "...Sir. I haven't had a MONDAY since 2006. You have come to the greatest living EXPERT."]])
 	g.cam_back()
 	Sides.back()
 	s.done("ao_porched")
@@ -419,16 +419,15 @@ func _pond() -> void:
 	g.cam(Vector3(36.0, 0, 45.6), 8.5)
 	await say(AUD, "Now what?")
 	await say("Norb", "Now you let GO of it.")
-	await say(AUD, "...")
-	await say(AUD, "It will get wet.")
-	await say("Norb", "It'll get SO wet.")
+	var ice := Seasons.white(g.place) # the pond's shut for the winter, and it goes even better
+	await say(AUD, "...It is frozen." if ice else "...It will get wet.")
+	await say("Norb", "Then it's got nothing to hold it back." if ice else "It'll get SO wet.")
 	g.hush()
 	await g.wait(0.9)
-	Sound.play("splash", -6.0)
+	Sound.play("whoosh" if ice else "splash", -6.0)
 	_boat(0)
 	await g.wait(1.2)
-	await say(AUD, "...")
-	await say(AUD, "It is going around.")
+	await say(AUD, "...It is going around.")
 	await say(AUD, "Nobody is stopping it.")
 	g.hush()
 	await g.wait(0.8)
@@ -437,7 +436,7 @@ func _pond() -> void:
 	await g.ui.fade(1.0, 0.5)
 	for k in range(1, BOATS.size()): _boat(k)
 	g.set_hour(17.7, true)
-	Sound.play("splash", -4.0)
+	Sound.play("whoosh" if ice else "splash", -4.0)
 	if not g.robot: await g.ui.title("FOUR HOURS LATER.", "", 1.8)
 	_auditor(36.4, 44.0, 0).wear(_dressed(true))
 	await g.ui.fade(0.0, 0.8)

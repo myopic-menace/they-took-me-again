@@ -1873,7 +1873,7 @@ func _one() -> Array:
 				if not G.did("radio_dead") or G.has("hanger"):
 					look("momdresser")
 					return
-				await g.talk([["Norb", "Coat hanger. Copper core, dry cleaner stock. Beautiful."], ["Norb", "Why does Mom have a bowling glove with three fingers? And why's it so LONG?"], ["Norb", "...Not relevant. Moving on."]])
+				await g.talk([["Norb", "Coat hanger. Copper core, dry cleaner stock. Beautiful."], ["Norb", "Why does Mom have a bowling glove with three fingers? And why's it so long?"]])
 				g.give("hanger")
 				done("got_hanger"),
 			"@Mom": func() -> void:
@@ -2527,7 +2527,7 @@ func _three() -> Array:
 
 	{"id": "cow_plan", "place": "farm", "hour": 12.0, "back": "gus", "goal": "Ask Gus how they pick the cows", "sub": "They've got Mom's Tupperware. Gus would know how they pick a cow.", "at": "@Gus", "need": ["plan"],
 		"on": {"@Gus": func() -> void:
-			await g.talk([["Norb", "Gus, I've got to get back up there. They've got my mother's Tupperware."], ["Gus", "Barb's? Well, sure they do. She's a generous woman."], ["Norb", "What?"], ["Gus", "What?"], ["Norb", "Never mind. I've got a PLAN. I'm going up there in DISGUISE."]])
+			await g.talk([["Norb", "Gus, I've got to get back up there. They've got my mother's Tupperware."], ["Gus", "Barb's? Well, sure they do. She's a generous woman."], ["Norb", "What?"], ["Gus", "What?"], ["Norb", "...I've got a plan. I'm going up there in DISGUISE."]])
 			var as_ := await g.ask(["\"I'll go up as a CHAIR.\"", "\"I'll go up as a RANGER.\"", "\"I'll go up as ME. Again.\""])
 			await g.talk([["Gus", ["They've got chairs. Good ones.", "They don't take staff.", "They've had you, Norb. Did they KEEP you?"][as_]], ["Norb", ["Then they'd never notice one MORE.", "I've got the HAT for it.", "...They sent me home. In another man's PANTS."][as_]],
 				["Gus", "They come for a cow most nights. From the circle in the corn. They only want cows, though. One of 'em's still missin'. Forty Seven."], ["Norb", "Then tonight... I'll be a cow."], ["Gus", "Got half a costume in the barn, from the Christmas play. By my bench."], ["Norb", "Which half?"], ["Gus", "The good half."]])
@@ -3924,8 +3924,17 @@ func _lull(n: int) -> void:
 		[_he_checks, _he_yawns, _he_sleeps][n], ["You have stopped. I feel refreshed.", "Is that all? Which cabinet?", "...And then what?"][n])
 
 
+## Whoever's walked up to the bench stands between him and everybody looking. So he steps to one side for it, and we look closer.
+func _beside_him(zoom: float) -> void:
+	var a: Person = g.place.folk["The Auditor"]
+	g.cam(Vector3(16.6, 0, 8.6), zoom)
+	await g.walk(g.norb, g.place.nearest_free(Vector3(17.7, 0, 7.3)), 2.4)
+	g.face(g.norb, a)
+
+
 func _he_checks() -> void:
 	g.lock()
+	await _beside_him(9.0)
 	var a: Person = g.place.folk["The Auditor"]
 	a.pose = "point"
 	Sound.play("slam")
@@ -3942,12 +3951,14 @@ func _he_checks() -> void:
 	await _topic(["How many rivets there are in a saucer.", "What the bus has cost, year by year.", "The sound of Mom doing the dishes."], 2, ["Four thousand and six. I counted them one weekend. It was a WONDERFUL weekend.", "You have left out the surcharge of 1981. I would never have forgiven myself."], ["Something he can't look UP, Norb.", "What do you hear, hon, when you're on the couch, and I'm in the kitchen?"])
 	await say("Norb", "...I've never told anybody this one. It doesn't have a POINT.")
 	g.hush()
+	g.cam_back()
 	g.loose()
 	_lull(1)
 
 
 func _he_yawns() -> void:
 	g.lock()
+	await _beside_him(7.5)
 	await say("The Auditor", "Which... what date was this?")
 	await say("Norb", "I didn't write it down.")
 	await say("The Auditor", "You didn't write it DOWN? Then how would anybody... how would one...")
@@ -3959,6 +3970,7 @@ func _he_yawns() -> void:
 	await say("The Auditor", "...What happened... on Sunday?")
 	await say("Norb", "Oh, you'll love this.")
 	g.hush()
+	g.cam_back()
 	g.loose()
 	_lull(2)
 
@@ -3966,6 +3978,7 @@ func _he_yawns() -> void:
 func _he_sleeps() -> void:
 	g.lock()
 	var a: Person = g.place.folk["The Auditor"]
+	await _beside_him(6.0)
 	await say("The Auditor", "...And then what?")
 	await say("Norb", "Then it was Monday.")
 	a.pose = "asleep"

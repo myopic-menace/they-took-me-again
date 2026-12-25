@@ -186,7 +186,7 @@ class Clouds extends Mini:
 	func _draw() -> void:
 		frame("WHAT DOES IT LOOK LIKE?", "Left and right, and %s. No hurry." % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 312))
-		for i in 13: draw_rect(Rect2(r.position + Vector2(0, i * 24), Vector2(840, 24)), Color("4a98d0").lerp(Color("b8e0f0"), i / 12.0))
+		for i in 13: draw_rect(Rect2(r.position + Vector2(0, i * 24), Vector2(840, 24)), Color("4a98d0").lerp(Color("b8e0f0"), i / 12.0).lerp(Color("6f8ea8"), 0.55 if Looker.white() else 0.0))
 		for i in 3: # some others, a long way off, that aren't anything
 			var fx := fposmod(i * 330.0 + t * 7.0, 760.0) + 40.0
 			for k in 3: draw_circle(r.position + Vector2(fx + k * 16 - 16, 36 + i * 22), 9 + k % 2 * 4, Color(1, 1, 1, 0.35))
@@ -204,8 +204,9 @@ class Clouds extends Mini:
 		_puffs(l, c, Color(1, 1, 1, a), Vector2.ZERO)
 		if good and sky[n][0] == "duck": draw_circle(c + Vector2(-78, -42), 4, Color(0.3, 0.4, 0.5, a)) # once you've seen it
 		if good and sky[n][0] == "hat": draw_rect(Rect2(c + Vector2(-70, 20), Vector2(140, 10)), Color(0.55, 0.68, 0.8, a))
-		draw_rect(Rect2(r.position + Vector2(0, 270), Vector2(840, 42)), Color("4a8a3a"))
-		for i in 42: draw_line(r.position + Vector2(i * 20 + 6, 272), r.position + Vector2(i * 20 + 9 + (i % 3) * 2, 260), Color("4a8a3a"), 4)
+		draw_rect(Rect2(r.position + Vector2(0, 270), Vector2(840, 42)), Color("e6edf4") if Looker.white() else Color("4a8a3a"))
+		for i in 42: # in the winter there's only a blade here and there that's taller than the snow
+			if not Looker.white() or i % 9 == 4: draw_line(r.position + Vector2(i * 20 + 6, 272), r.position + Vector2(i * 20 + 9 + (i % 3) * 2, 260), Color("4a8a3a"), 4)
 		var left := r.position + Vector2(300, 286) # the backs of two heads
 		draw_circle(left, 30, Color("4a3018")); draw_rect(Rect2(left + Vector2(-48, -30), Vector2(96, 10)), Color("26242c")); draw_rect(Rect2(left + Vector2(-28, -54), Vector2(56, 28)), Color("26242c"))
 		var far := r.position + Vector2(540, 262)
