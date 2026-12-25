@@ -189,7 +189,7 @@ class Walk extends Mini:
 			end(0.1, 1.2)
 
 	func _draw() -> void:
-		frame("WALKING AWAY", "I walk, and they come down. Hold %s to look BACK when they've nearly had enough." % Controls.key("use"))
+		frame("WALKING AWAY", "Hold %s to look BACK, just before they've had enough." % Controls.key("use"))
 		var a := area.position
 		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 250)), Color("a8c8d4")); draw_rect(Rect2(a + Vector2(2, 308), Vector2(876, 170)), Color("7f9450"))
 		draw_rect(Rect2(a + Vector2(2, 420), Vector2(876, 40)), Color("a89468"))

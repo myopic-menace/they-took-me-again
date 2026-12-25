@@ -168,6 +168,14 @@ func _opening() -> void:
 		if i == 1 and (_fresh().size() > 5 or Pace.open("lair") or Pace.open("shop") or Pace.open("blade")): fail("too much at the start: %s" % [_fresh()])
 		if s.steps[i].id == "after": break
 	if most > 24: fail("%d new cases at once" % most)
+	var line: Array = Pace.news().keys().filter(func(id: String) -> bool: return not Pace.open(id) and Pace.in_turn(Pace.news()[id])) # what waits its turn comes one at a time, and all of it does
+	G.place = "pudding"
+	for i in line.size():
+		var had := Pace.sub("on").size()
+		Pace._next_one(s)
+		Pace._next_one(s)
+		if Pace.sub("on").size() != had + 1: fail("%d new things in town at once" % (Pace.sub("on").size() - had))
+		G.seconds += Pace.APART + 1.0
 	for id: String in Pace.news():
 		if not Pace.open(id): fail("never told about " + id)
 	var was: Dictionary = G.cases # it's what he's found that opens the last one, and not how much he's closed

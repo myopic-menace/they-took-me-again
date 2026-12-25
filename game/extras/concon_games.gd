@@ -198,7 +198,7 @@ class Line extends Mini:
 				away()
 
 	func _draw() -> void:
-		frame("THE LINE", "%s right: step up, when there's room.   %s: \"The line starts BACK THERE.\" Yellow lanyards work here." % [Controls.key("move"), Controls.key("use")])
+		frame("THE LINE", "%s right: step up, when there's room.   %s: send line cutters back. Yellow lanyards work here." % [Controls.key("move"), Controls.key("use")])
 		var a := area.position
 		draw_rect(Rect2(a + Vector2(2, 60), Vector2(876, 260)), Color("8aa0b0"))
 		draw_rect(Rect2(a + Vector2(2, 60), Vector2(876, 150)), Color("a8b8c0"))
@@ -533,7 +533,7 @@ class Comment extends Mini:
 			end(1.0 - strikes * 0.15, 1.0)
 
 	func _draw() -> void:
-		frame("MORE OF A COMMENT", "Hold %s to talk. Let go before she looks up. Don't stop for LONG." % Controls.key("use"))
+		frame("MORE OF A COMMENT", "Hold %s to talk. Let go before she looks up." % Controls.key("use"))
 		var a := area.position
 		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 262)), Color("4a3f56"))
 		draw_rect(Rect2(a + Vector2(2, 250), Vector2(876, 70)), Color("6a4a34"))
@@ -984,7 +984,7 @@ class Costume extends Mini:
 	func row(i: int) -> Rect2: return Rect2(area.position + Vector2(28, 74 + i * 74), Vector2(300, 64))
 
 	func _draw() -> void:
-		frame("THE COSTUME", "%s up and down picks a part, left and right changes it.   Tries left: %d" % [Controls.key("move"), maxi(0, int(ConGames.by(6, 4)) - tries)])
+		frame("THE COSTUME", "%s: pick a part, and change it.   Tries left: %d" % [Controls.key("move"), maxi(0, int(ConGames.by(6, 4)) - tries)])
 		for i in 5:
 			var r := row(i)
 			draw_rect(r, Color(0.54, 1.0, 0.78, 0.16) if i == at_ else Color(1, 1, 1, 0.04)); draw_rect(r, UI.GREEN if i == at_ else UI.LINE, false, 1.5)

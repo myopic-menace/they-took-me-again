@@ -30,10 +30,10 @@ const WHAT_FOR := ["Landing LIGHTS", "Getting home after the PUNCH", "Measuring 
 
 ## Whose hats they are, by what's in them.
 const MEMBERS := {
-	"Pastor Faye": ["flour", [["Norb", "What goes in FIRST?"], ["Pastor Faye", "An onion, dear."], ["Pastor Faye", "..."], ["Pastor Faye", "Oh, that was good. That was very quick."], ["Norb", "There's FLOUR in your hat."], ["Pastor Faye", "It was my grandfather's. He told my grandmother it was for gardening. He didn't have a garden."]]],
-	"Virgil": ["a bus ticket", [["Norb", "What goes in FIRST?"], ["Virgil", "An onion. Why, who's... aw, shoot."], ["Norb", "There's a bus ticket in your HAT."], ["Virgil", "That's my uncle's hat. He told my aunt it was choir practice. Thirty years. She'd heard him sing."], ["Norb", "What did she SAY?"], ["Virgil", "\"Have a nice time at choir.\""]]],
-	"Gunnar": ["a petal", [["Norb", "What goes in FIRST?"], ["Gunnar", "Onion."], ["Gunnar", "...This is trick question."], ["Norb", "There's a petal in your HAT."], ["Gunnar", "Is Greta's hat. Before, is her father's. He says to her, \"One day you will know what it is for.\""], ["Norb", "And does she?"], ["Gunnar", "No. But she has kept it very nice."]]],
-	"Alma": ["a playing card", [["Norb", "What goes in FIRST?"], ["Alma", "An onion. ...Morty, he's got me."], ["Norb", "There's a card in your HAT."], ["Alma", "So that's where that queen went."], ["Alma", "It was my mother's. I asked her what they did in there. She said, \"Very little, dear. But we did it in HATS.\""]]],
+	"Pastor Faye": ["flour", [["Norb", "What goes in first?"], ["Pastor Faye", "An onion, dear."], ["Pastor Faye", "..."], ["Pastor Faye", "Oh, that was good. That was very quick."], ["Norb", "There's FLOUR in your hat."], ["Pastor Faye", "It was my grandfather's. He told my grandmother it was for gardening. He didn't have a garden."]]],
+	"Virgil": ["a bus ticket", [["Norb", "What goes in first?"], ["Virgil", "An onion. Why, who's... aw, shoot."], ["Norb", "There's a bus ticket in your HAT."], ["Virgil", "That's my uncle's hat. He told my aunt it was choir practice. Thirty years. She'd heard him sing."], ["Norb", "What did she say?"], ["Virgil", "\"Have a nice time at choir.\""]]],
+	"Gunnar": ["a petal", [["Norb", "What goes in first?"], ["Gunnar", "Onion."], ["Gunnar", "...This is trick question."], ["Norb", "There's a petal in your HAT."], ["Gunnar", "Is Greta's hat. Before, is her father's. He says to her, \"One day you will know what it is for.\""], ["Norb", "And does she?"], ["Gunnar", "No. But she has kept it very nice."]]],
+	"Alma": ["a playing card", [["Norb", "What goes in first?"], ["Alma", "An onion. ...Morty, he's got me."], ["Norb", "There's a card in your HAT."], ["Alma", "So that's where that queen went."], ["Alma", "It was my mother's. I asked her what they did in there. She said, \"Very little, dear. But we did it in HATS.\""]]],
 }
 ## And everybody else.
 const OTHERS := {
@@ -46,14 +46,14 @@ const NO := ["That's not one of them. That's somebody who's never stood in that 
 
 ## What he's got to say about it from then on, and what he's told.
 const THEORIES := [
-	[["Norb", "Forty trucks a week come out of that lid factory. I've never seen a lid in a shop. So who's KEEPING them?"], [PERCY, "You are, son. You're Keeper of the Lid."], ["Norb", "..."], ["Norb", "How far UP does this go?"]],
+	[["Norb", "Forty trucks a week come out of that lid factory. I've never seen a lid in a shop. So who's KEEPING them?"], [PERCY, "You are, son. You're Keeper of the Lid."], ["Norb", "..."], ["Norb", "How far up does this go?"]],
 	[["Norb", "The church has two hundred and six folding chairs. It's a church of forty. And you've got a full table every night, and you've never bought a CHAIR."], [PERCY, "We borrow them."], ["Norb", "So there's a TUNNEL."], [PERCY, "There's a hand truck."], ["Norb", "That's exactly what you'd need, for a TUNNEL."]],
 	[["Norb", "This is Last Street. But there's another one AFTER it. Skillet Road. So who decided this was the last one, and what did they know about SKILLET?"], [PERCY, "I believe they'd already painted the sign."], ["Norb", "They always have, Percy. They've always already painted the SIGN."]],
 	[["Norb", "There's a spoon in the corn. A hundred feet long. You can only see it from UP. And you're the LADLE. So who are THEY?"], [PERCY, "We don't talk about the Spoons."], ["Norb", "..."], [PERCY, "I'm pulling your leg, son."], ["Norb", "That's what a SPOON would say."]],
 	[["Norb", "The door at the back hums. At two in the morning."], [PERCY, "That's the freezer."], ["Norb", "The freezer's on the OTHER wall."], [PERCY, "..."], [PERCY, "So it is."]],
 	[["Norb", "Every street's named for food. Every lane's named for what you serve it with. You never had to HIDE. You put it on the SIGNS."], [PERCY, "That was the town council, I think."], ["Norb", "And where did the town council have LUNCH?"], [PERCY, "...You know, I've got a picture of that somewhere."]],
-	[["Norb", "It's been the same punch since 1904. What's IN it?"], [PERCY, "Cherries. Ginger ale. And one more. It's just written down as \"the usual\"."], ["Norb", "What's the usual?"], [PERCY, "I don't know. There's always been a jar of it."], ["Norb", "Who FILLS the jar?"], [PERCY, "..."]],
-	[["Norb", "There's a box at the box factory. It's from 1922. It says \"DO NOT OPEN\". And there's a door in here that you don't open. It's the same HANDWRITING."], [PERCY, "It's a stencil."], ["Norb", "WHOSE stencil?"]],
+	[["Norb", "It's been the same punch since 1904. What's in it?"], [PERCY, "Cherries. Ginger ale. And one more. It's just written down as \"the usual\"."], ["Norb", "What's the usual?"], [PERCY, "I don't know. There's always been a jar of it."], ["Norb", "Who fills the jar?"], [PERCY, "..."]],
+	[["Norb", "There's a box at the box factory. It's from 1922. It says \"DO NOT OPEN\". And there's a door in here that you don't open. It's the same HANDWRITING."], [PERCY, "It's a stencil."], ["Norb", "Whose stencil?"]],
 ]
 
 
@@ -170,7 +170,7 @@ static func _percy(s: Story) -> void:
 	if g.place.folk.has(PERCY): g.face(g.place.folk[PERCY], g.norb)
 	if Sides.at(SIDE.id) < Sides.ON:
 		await g.talk([["Norb", "I've been doing some MATH, Percy."], [PERCY, "Oh, yes?"], ["Norb", "The supper started in 1968. That was your father."], [PERCY, "That's right."], ["Norb", "And the lodge started in 1904. It's on your own WALL."], [PERCY, "Right again."],
-			["Norb", "So what were they doing for sixty-four YEARS?"], [PERCY, "..."], [PERCY, "Well, now."], [PERCY, "Do you know, I never thought to ask."], ["Norb", "What did your father SAY?"], [PERCY, "He said there's a door, back past the kitchen, and not to open it. So I never have."], ["Norb", "And you've never WONDERED?"], [PERCY, "Every night. While I do the pots."],
+			["Norb", "So what were they doing for sixty-four years?"], [PERCY, "..."], [PERCY, "Well, now."], [PERCY, "Do you know, I never thought to ask."], ["Norb", "What did your father say?"], [PERCY, "He said there's a door, back past the kitchen, and not to open it. So I never have."], ["Norb", "And you've never wondered?"], [PERCY, "Every night. While I do the pots."],
 			["Norb", "I've got three theories. One's on that wall, one's in that book, and one's hanging on those HOOKS."], [PERCY, "I'll put some coffee on."]])
 		Sides.begin(g, SIDE.id)
 		sub()["t"] = G.seconds
@@ -180,7 +180,7 @@ static func _percy(s: Story) -> void:
 		await g.talk(THEORIES[k % THEORIES.size()])
 		if k == THEORIES.size() - 1: await g.talk([[PERCY, "I do look forward to these."]])
 	elif proved() == 3: await _end(s)
-	else: await g.talk([[[PERCY, "How's it coming?"], ["Norb", "%s. And they're all getting WORSE." % ["I've got three theories", "I've got two theories left", "There's one left"][proved()]]], [["Norb", "Did they ever say what they DID in here?"], [PERCY, "My father said it was mostly hats."]]][int(G.seconds / 20.0) % 2])
+	else: await g.talk([[[PERCY, "How's it coming?"], ["Norb", "%s. And they're all getting WORSE." % ["I've got three theories", "I've got two theories left", "There's one left"][proved()]]], [["Norb", "Did they ever say what they did in here?"], [PERCY, "My father said it was mostly hats."]]][int(G.seconds / 20.0) % 2])
 
 
 # ---------------------------------------------------------------- one: they don't get old
@@ -190,7 +190,7 @@ static func _pictures(s: Story) -> void:
 	await g.talk([["Norb", "1904. 1911. 1912. 1968. Look at him. Same hat. Same mustache. Same MAN."], ["Norb", "He'd be a hundred and FIFTY."], ["Norb", "Theory one. They don't get OLD. But nobody's perfect. There's always one thing that changes."]])
 	if await g.play(Same.new()) <= 0.0: return
 	await g.talk([["Norb", "It's the LADLE. Everything in all four of them's the same, but the ladle's different every TIME."], ["Norb", "\"GRAND LADLE, 1904 TO 1911.\" That's not who HE is. That's not a title. That's a LABEL."], ["Norb", "It's how long they had the ladle."],
-		["Norb", "And the one from 1911 to 1911's all bent and black. The church burned down in 1911. It was the potluck."], ["Norb", "And 1968's got no end on it, because they're still USING it."]] + ([["Norb", "Then who's the MAN?"], [PERCY, "Four different fellas, I believe. There was only the one robe."], ["Norb", "And the MUSTACHE?"], [PERCY, "It's on a string."]] if g.place.folk.has(PERCY) else []))
+		["Norb", "And the one from 1911 to 1911's all bent and black. The church burned down in 1911. It was the potluck."], ["Norb", "And 1968's got no end on it, because they're still USING it."]] + ([["Norb", "Then who's the MAN?"], [PERCY, "Four different fellas, I believe. There was only the one robe."], ["Norb", "And the mustache?"], [PERCY, "It's on a string."]] if g.place.folk.has(PERCY) else []))
 	sub()["pics"] = true
 	_got(g, "Theory one's a no. The Grand Ladle isn't a man. It's a LADLE.")
 
@@ -215,7 +215,7 @@ static func _line(s: Story) -> void:
 	g.lock()
 	await g.play(Atlas.new())
 	await g.talk([["Norb", "It's a LADLE. The whole TOWN'S a ladle. That's the handle, and that's the bowl, and we're IN it."], ["Norb", "We're the SOUP."], ["Norb", "..."], ["Norb", "No. Do it properly. Read them in order, from the lodge."],
-		["Norb", "Mind the curb. Not that way, Walter. Halfway, sit down. Sing quieter. Nearly, keys."], ["Norb", "So what are they FOR?"]])
+		["Norb", "Mind the curb. Not that way, Walter. Halfway, sit down. Sing quieter. Nearly, keys."], ["Norb", "So what are they for?"]])
 	for n in 6:
 		var i := await g.ask(WHAT_FOR)
 		if g.robot and n > 1: i = 1
@@ -265,7 +265,7 @@ static func _ask(s: Story, who: String) -> bool:
 		if members() == MEMBERS.size(): await g.talk([["Norb", "That's four. They all got the hat off somebody else. And not one of them knows what it's FOR."], ["Norb", "I should tell PERCY."]])
 		return true
 	var n := many("a")
-	await g.talk([["Norb", "What goes in FIRST?"], [who, OTHERS.get(who, ANYBODY[n % ANYBODY.size()])]] + ([["Norb", NO[n / 3 % NO.size()]]] if n % 3 == 1 else []))
+	await g.talk([["Norb", "What goes in first?"], [who, OTHERS.get(who, ANYBODY[n % ANYBODY.size()])]] + ([["Norb", NO[n / 3 % NO.size()]]] if n % 3 == 1 else []))
 	return false # and then it's whatever they were going to say
 
 

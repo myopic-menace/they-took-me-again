@@ -27,8 +27,8 @@ const DIALS := [
 	[0.07, 1.5, 90, {"c": "8a5a3a"}, 4.45, "The numbers are all twelve. I've checked. They're ALL twelve."],
 	[0.09, 3.1, 90, {"c": "4a6a4a", "bird": true}, 8.2, "This one's bird isn't a bird. I'm not going to say what it is till I'm SURE."]]
 const MORTIMER := [
-	[["Mortimer", "Come in. You're early. Or it's Wednesday."], ["Norb", "Why's every clock in here DIFFERENT?"], ["Mortimer", "Because one of them's right, and I don't like the others to know."], ["Norb", "Which one?"], ["Mortimer", "Ah. I've forgotten. I've been late for dinner since the spring."], ["Mortimer", "You look like you'd know what time it is. Find me the right one."]],
-	[["Mortimer", "The trouble with one clock is, you believe it."], ["Norb", "..."], ["Norb", "Can I write that down?"]],
+	[["Mortimer", "Come in. You're early. Or it's Wednesday."], ["Norb", "Why's every clock in here different?"], ["Mortimer", "Because one of them's right, and I don't like the others to know."], ["Norb", "Which one?"], ["Mortimer", "Ah. I've forgotten. I've been late for dinner since the spring."], ["Mortimer", "You look like you'd know what time it is. Find me the right one."]],
+	[["Mortimer", "The trouble with one clock is, you believe it."], ["Norb", "Can I write that down?"]],
 	[["Norb", "What happens at midnight?"], ["Mortimer", "Which one?"], ["Norb", "All of them."], ["Mortimer", "It takes from about eight till four. The neighbors have been very decent."]],
 	[["Mortimer", "I was a railroad man. Forty years, never a minute late. When I retired, I said, that's it. I'm going to be late for EVERYTHING."], ["Norb", "How is it?"], ["Mortimer", "Restful. I missed the war on drugs."]],
 	[["Mortimer", "My wife gave me a watch."], ["Norb", "Is it right?"], ["Mortimer", "It's in a drawer. I can hear it, being right."]]]
@@ -38,7 +38,7 @@ const BEHIND := [
 	["the couch", [["Norb", "There's a COUCH in here."], ["Ivy", "Oh, THAT'S where I sat."], ["Norb", "When?"], ["Ivy", "It was a smaller room then. I mean, it was the same room."]]],
 	["the phone", [["Norb", "There's a phone. It's got a tendril around it. It's DIALING."], ["Ivy", "It does that. It calls the garden center."], ["Norb", "What does it say?"], ["Ivy", "It breathes. They know who it is."]]],
 	["the television", [["Norb", "It's a TV. It's ON. It's a gardening show."], ["Ivy", "They found the remote before I did."], ["Norb", "They're WATCHING it. They're leaning."], ["Ivy", "They like the one with the shears. It's a horror movie, to them."]]],
-	["the mailman", [["Norb", "There's a FACE in here."], ["Wendell", "Hi. Is it still Thursday?"], ["Norb", "...Who ARE you?"], ["Wendell", "Wendell. I had something that needed signing. I took a left at the ficus."], ["Ivy", "Wendell! I thought you were a HAT RACK."], ["Wendell", "It's fine. It's very peaceful. One of them's been holding my bag."]]],
+	["the mailman", [["Norb", "There's a FACE in here."], ["Wendell", "Hi. Is it still Thursday?"], ["Norb", "...Who are you?"], ["Wendell", "Wendell. I had something that needed signing. I took a left at the ficus."], ["Ivy", "Wendell! I thought you were a HAT RACK."], ["Wendell", "It's fine. It's very peaceful. One of them's been holding my bag."]]],
 	["the back door", [["Norb", "It's a DOOR. You've got a back door."], ["Ivy", "I've got a back YARD?"], ["Norb", "..."], ["Ivy", "Is there room in it?"], ["Norb", "Don't tell THEM. ...They heard. They all just turned around."]]]]
 const IVY := [
 	[["Ivy", "Watch the... yes. That one bites. Not you. It's more of a general policy."], ["Norb", "This is a JUNGLE."], ["Ivy", "It was a spider plant. Somebody gave me ONE. For the windowsill."], ["Norb", "Where's the windowsill?"], ["Ivy", "Now you're asking. There's a whole front room in here somewhere. If you find any of it, sing out."]],
@@ -48,10 +48,10 @@ const IVY := [
 const WENDELL := [
 	[["Wendell", "I should finish my route."], ["Norb", "How much is left?"], ["Wendell", "Wednesday. And after that, I suppose, all of them."]],
 	[["Wendell", "They made me a chair. Out of a branch. Nobody at the post office ever made me a chair."]],
-	[["Norb", "Is anybody LOOKING for you?"], ["Wendell", "They sent a letter. I'd have been the one to deliver it."]]]
+	[["Norb", "Is anybody looking for you?"], ["Wendell", "They sent a letter. I'd have been the one to deliver it."]]]
 
 const CANDACE := [
-	[["Candace", "Welcome HOME! That's just what I say. This is a three bed, two bath, one of everything. Nobody lives here!"], ["Norb", "Somebody's LIVING here."], ["Candace", "Nobody lives here!"], ["Norb", "..."], ["Norb", "That's fake fruit."], ["Candace", "Everything's fake! It's the FUTURE!"]],
+	[["Candace", "Welcome HOME! That's just what I say. This is a three bed, two bath, one of everything. Nobody lives here!"], ["Norb", "Somebody's LIVING here."], ["Candace", "Nobody lives here!"], ["Norb", "...That's fake fruit."], ["Candace", "Everything's fake! It's the FUTURE!"]],
 	[["Norb", "The books are all called \"BOOK.\""], ["Candace", "Buyers don't like to feel judged."]],
 	[["Norb", "Who's the family in the picture?"], ["Candace", "They came with the frame."], ["Norb", "They look HAPPY."], ["Candace", "They've never had to refinance."]],
 	[["Candace", "What would it take to get you into this home today?"], ["Norb", "I'm IN it."], ["Candace", "...You're good."]]]
@@ -73,14 +73,14 @@ const NOISES := [
 	["flutter", 1.0, "(FWP FWP FWP FWP)", "A bird taking off", "A pair of gloves", "Somebody shuffling cards", "Gloves! A pair of leather gloves. I've flown the whole Atlantic in those gloves."],
 	["bell", 1.0, "(DINNNNNG)", "A bicycle", "A hotel desk", "A very good idea", "It's a bicycle bell. But if I'd told you it was a good idea, you'd have HAD one."]]
 const FOLEY := [
-	[["Mr. Foley", "Shhh! ...All right. Clear. Come in."], ["Norb", "What are you doing?"], ["Mr. Foley", "Thirty seven years, radio. Sound effects. Every door you ever heard shut, that was me."], ["Norb", "Every door?"], ["Mr. Foley", "And the horses. And the kiss at the end. That was a sponge."], ["Norb", "..."], ["Norb", "What's real?"], ["Mr. Foley", "The applause, mostly. Come over to the bench. I'll do you a few, and you tell me what they are."]],
+	[["Mr. Foley", "Shhh! ...All right. Clear. Come in."], ["Norb", "What are you doing?"], ["Mr. Foley", "Thirty seven years, radio. Sound effects. Every door you ever heard shut, that was me."], ["Norb", "Every door?"], ["Mr. Foley", "And the horses. And the kiss at the end. That was a sponge."], ["Norb", "What's real?"], ["Mr. Foley", "The applause, mostly. Come over to the bench. I'll do you a few, and you tell me what they are."]],
 	[["Mr. Foley", "Nobody wants the real thing. I played them a real punch once. They wrote in. They said it sounded fake."]],
 	[["Norb", "Have you ever done a flying saucer?"], ["Mr. Foley", "Once. I used the vacuum, and a lid. Then a fellow in a gray suit came and asked me how I KNEW."], ["Norb", "..."], ["Mr. Foley", "He was from the vacuum company."]],
 	[["Mr. Foley", "I did a whole blizzard with a bag of cornstarch. Folks in Cleveland put on a coat."]],
 	[["Norb", "What does quiet sound like?"], ["Mr. Foley", "Ah. That's the hard one. You've got to put something in it. A clock. A dog, two streets away. Or nobody believes you."]]]
 
 const ARNIE := [
-	[["Arnie", "Careful! She's bigger than she looks."], ["Norb", "She looks ENORMOUS."], ["Arnie", "Thank you. Nine thousand rubber bands. I started with the one off the newspaper."], ["Norb", "WHY?"], ["Arnie", "..."], ["Arnie", "You know, you're the first person to ask, and I don't have anything ready."], ["Arnie", "Here. Put one on. Go on. Everybody who comes in puts one on."]],
+	[["Arnie", "Careful! She's bigger than she looks."], ["Norb", "She looks ENORMOUS."], ["Arnie", "Thank you. Nine thousand rubber bands. I started with the one off the newspaper."], ["Norb", "Why?"], ["Arnie", "..."], ["Arnie", "You know, you're the first person to ask, and I don't have anything ready."], ["Arnie", "Here. Put one on. Go on. Everybody who comes in puts one on."]],
 	[["Norb", "Does it bounce?"], ["Arnie", "We don't KNOW. We only get to find out once."]],
 	[["Arnie", "I dream about it. It rolls up to the bed, and it says, \"Arnie. More.\""], ["Norb", "That's not a dream. That's a DEMAND."]],
 	[["Norb", "How will you get it out of the house?"], ["Arnie", "Out?"], ["Norb", "It won't go through the door."], ["Arnie", "...I hadn't thought about OUT."]],
@@ -91,7 +91,7 @@ const GROWN := {
 	3: [["Arnie", "She's gone up a shoe size. Look at that."], ["Norb", "It doesn't HAVE shoes."], ["Arnie", "Not that fit."]],
 	5: [["Arnie", "I had to move the lamp."], ["Norb", "You had to move the WALL."]],
 	7: [["Arnie", "The record people wrote back! The biggest one in the world's in Florida. It weighs nine thousand pounds."], ["Norb", "How far off are we?"], ["Arnie", "About nine thousand pounds."], ["Norb", "...That's only a number."]],
-	10: [["Arnie", "That's it. She won't go through the door now. I've measured. She lives here."], ["Norb", "And you?"], ["Arnie", "I'm in the kitchen. I've got a cot."], ["Norb", "..."], ["Norb", "I'm going to say something, and I want you to know I'm an EXPERT. You're in too deep, and I respect it."],
+	10: [["Arnie", "That's it. She won't go through the door now. I've measured. She lives here."], ["Norb", "And you?"], ["Arnie", "I'm in the kitchen. I've got a cot."], ["Norb", "...I'm going to say something, and I want you to know I'm an EXPERT. You're in too deep, and I respect it."],
 		["Arnie", "I named it, you know. This morning. I thought, it ought to have a name, if it's staying."], ["Norb", "What did you name it?"], ["Arnie", "Norb."], ["Norb", "..."], ["Arnie", "It's round, it's stubborn, and everybody who meets it goes home and talks about it."], ["Norb", "That's the nicest thing anybody's ever named after me. It's the ONLY thing."]]}
 
 
@@ -270,7 +270,7 @@ static func _wire(s: Story) -> void:
 	if HsHomes.num("ties") < 2:
 		g.bark("It's a plant. There's a bit of wire behind it. It's probably nothing. ...It's NEVER nothing.")
 		return
-	await Workshop.say(s, [["Norb", "There's the wire. It comes out of the thermostat, it goes behind the plant, and it..."], ["Norb", "..."], ["Norb", "It stops. It isn't connected to ANYTHING."], ["Norb", "Twenty nine years. It's been seventy degrees the whole TIME."], ["Enid", "What have you found, dear?"], ["Burt", "Is it bad?"]])
+	await Workshop.say(s, [["Norb", "There's the wire. It comes out of the thermostat, it goes behind the plant, and it..."], ["Norb", "It stops. It isn't connected to ANYTHING."], ["Norb", "Twenty nine years. It's been seventy degrees the whole TIME."], ["Enid", "What have you found, dear?"], ["Burt", "Is it bad?"]])
 	var i := await Workshop.choose(s, ["\"It's not connected.\"", "\"It's a very nice plant.\""])
 	if i == 0:
 		HsHomes.put("heat_told", 1)
@@ -278,7 +278,7 @@ static func _wire(s: Story) -> void:
 		g.ui.toast("Seventy degrees", "They're holding hands. His is hot. Hers is cold. It comes out about RIGHT.", UI.AMBER)
 	else:
 		HsHomes.put("heat_told", 2)
-		await Workshop.say(s, [["Norb", "It's a very nice plant."], ["Enid", "It's PLASTIC."], ["Burt", "It's WILTING. It's the heat."], ["Enid", "It's the COLD."], ["Norb", "..."], ["Norb", "I know a cover up when I see one. This one's holding up the HOUSE."]])
+		await Workshop.say(s, [["Norb", "It's a very nice plant."], ["Enid", "It's PLASTIC."], ["Burt", "It's WILTING. It's the heat."], ["Enid", "It's the COLD."], ["Norb", "...I know a cover up when I see one. This one's holding up the HOUSE."]])
 		g.ui.toast("A secret, kept", "I tell everybody everything. I'm not telling anybody THIS.", UI.AMBER)
 	HsHomes.done("heat")
 	G.cred += 1
@@ -324,7 +324,7 @@ static func _which(s: Story, i: int) -> void:
 			Purse.earn(g, 5, "For knowing what time it was.")
 		1: await Workshop.say(s, [["Mortimer", "Right again! How do you do it?"], ["Norb", "I look at the CORNER of things."], ["Mortimer", "...So that's where they keep it."]])
 		2:
-			await Workshop.say(s, [["Mortimer", "Three times running. I had a stationmaster like you. We called him Noon."], ["Norb", "What HAPPENED to him?"], ["Mortimer", "He was exactly on time for everything. And then one day he was early, and he saw what they all do before you get there."], ["Norb", "What do they do?"], ["Mortimer", "They wait for you."], ["Norb", "..."], ["Norb", "I've always thought everybody else was in the MIDDLE of something."]])
+			await Workshop.say(s, [["Mortimer", "Three times running. I had a stationmaster like you. We called him Noon."], ["Norb", "What happened to him?"], ["Mortimer", "He was exactly on time for everything. And then one day he was early, and he saw what they all do before you get there."], ["Norb", "What do they do?"], ["Mortimer", "They wait for you."], ["Norb", "..."], ["Norb", "I've always thought everybody else was in the MIDDLE of something."]])
 			HsHomes.done("clocks")
 			G.nerve = minf(1.0, G.nerve + 0.3)
 			G.cred += 1
@@ -374,11 +374,11 @@ static func _real(s: Story, what: String) -> void:
 		"couch": [["Norb", "There's a sleeping bag behind the couch."], ["Candace", "That's for scale!"], ["Norb", "It's got a teddy bear in it."], ["Candace", "He's ALSO for scale."]],
 		"oven": [["Norb", "It's a cardboard turkey. And a toothbrush. In a MUG."], ["Candace", "It's a very flexible kitchen!"], ["Norb", "It's WET."]]}[what])
 	if HsHomes.num("real") < 7: return
-	await Workshop.say(s, [["Norb", "Candace."], ["Candace", "Nobody lives here!"], ["Norb", "..."], ["Norb", "I live in a basement. My mother's upstairs. I know what it looks like when somebody LIVES somewhere and doesn't want to say."], ["Candace", "..."], ["Candace", "It didn't sell. Three years. I kept coming to turn on the lights, and then I didn't see the point of going home to turn them on THERE."]])
+	await Workshop.say(s, [["Norb", "Candace."], ["Candace", "Nobody lives here!"], ["Norb", "I live in a basement. My mother's upstairs. I know what it looks like when somebody LIVES somewhere and doesn't want to say."], ["Candace", "..."], ["Candace", "It didn't sell. Three years. I kept coming to turn on the lights, and then I didn't see the point of going home to turn them on THERE."]])
 	var i := await Workshop.choose(s, ["\"It's a nice house.\"", "\"I'll give you forty dollars.\""])
 	if i == 0: await Workshop.say(s, [["Norb", "It's a nice house."], ["Candace", "It IS, isn't it? It gets the sun in the morning. I never put that in the listing. I didn't want anybody to know."], ["Norb", "You should buy it."]])
 	else: await Workshop.say(s, [["Norb", "I'll give you forty dollars."], ["Candace", "It's eighty nine thousand."], ["Norb", "Forty ONE."], ["Candace", "...You know, that's the first offer. That's the first offer I've ever had."], ["Norb", "You should take a better one. YOURS."]])
-	await Workshop.say(s, [["Candace", "..."], ["Candace", "Can I do that? Can I sell it to me?"], ["Norb", "What would it take to get you into this home TODAY?"], ["Candace", "...You're GOOD."], [null, "stamp"]])
+	await Workshop.say(s, [["Candace", "..."], ["Candace", "Can I do that? Can I sell it to me?"], ["Norb", "What would it take to get you into this home today?"], ["Candace", "...You're GOOD."], [null, "stamp"]])
 	HsHomes.done("show")
 	G.cred += 1
 	g.ui.toast("Sold", "Eighty nine thousand dollars. She knocked herself down to eighty five.", UI.AMBER)

@@ -164,7 +164,7 @@ func _input(e: InputEvent) -> void:
 
 func _draw() -> void:
 	corner = false # there's something there already
-	frame("THE SKY OVER PUDDING FALLS", "Look about. %s, on each bright star of a shape. %s goes in." % [Controls.key("use"), Controls.key("back")])
+	frame("THE SKY OVER PUDDING FALLS", "%s, on each bright star of a shape. %s goes in." % [Controls.key("use"), Controls.key("back")])
 	var o_ := area.position + Vector2(20, 56)
 	var r := Rect2(o_, VIEW)
 	draw_rect(r, Color("070b18"))

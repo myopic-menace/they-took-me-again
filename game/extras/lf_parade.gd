@@ -157,6 +157,7 @@ static func _noise(g: Game, dt: float, going: bool) -> void:
 		_on.beat = 0.42
 		_on.step += 1
 		if far < 40.0 and not g.robot:
+			Sound.aside(1.2 - far / 40.0)
 			var i: int = _on.step % 8
 			if i % 2 == 0: Sound.play("bassnote", -9.0 - far * 0.4, [1.0, 0.75, 1.0, 0.84][i / 2])
 			Sound.play("thump", (-13.0 if i % 2 == 0 else -19.0) - far * 0.4, 1.3)

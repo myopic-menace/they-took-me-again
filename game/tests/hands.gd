@@ -256,7 +256,7 @@ func menus() -> void:
 	await press(JOY_BUTTON_A)
 	check(int(G.finds.tender) == 1 and coat.said != "", "A eats it")
 	await press(JOY_BUTTON_DPAD_RIGHT)
-	check(coat.said == "" and Uses.of(coat.list()[coat.at_]).say != "", "the next thing says what it's for")
+	check(coat.said == "" and Uses.KINDS.has(Uses.of(coat.list()[coat.at_]).kind), "the next thing says what it's for")
 	await press(JOY_BUTTON_A)
 	check(coat.said != "" and G.finds.size() == 3 and page() == coat, "A has something to say about what can't be eaten")
 	G.finds = had_finds
@@ -695,7 +695,53 @@ func bound() -> void:
 	check("Tracking" in f.does(far) and Controls.key("use") in f.does(far), "and how to stop: " + f.does(far))
 	f.choose()
 	check(G.follow == "", "which stops")
+	f.at_ = f.ids().find(near)
+	check(f.mappable(), "and the map button shows where one is")
 	f.free()
+	m = Atlas.new({"show": near})
+	g.ui.over.add_child(m)
+	check(m.page == 0 and m.open_[m.sel][0] == near and G.follow == "", "the map opens on the one he was reading about, without tracking it")
+	m._track()
+	check(G.follow == near and m.sel == 0 and m.open_[0][0] == near, "and can track it")
+	m.free()
+	m = Atlas.new({"show": far})
+	g.ui.over.add_child(m)
+	check(m.page == 1 and Atlas.WORLD[m.at_][0] == "lake", "or the page with everywhere, if it's far off")
+	m.free()
+	g.playing = true
+	while page() != null: page().free()
+	await press(JOY_BUTTON_BACK)
+	var a: Atlas = page()
+	await press(JOY_BUTTON_Y)
+	var then: String = a.open_[a.sel][0]
+	check(a.sel == 1 and then != near, "Y looks at another lead: " + then)
+	await press(JOY_BUTTON_A)
+	check(page() == a and Track.now() == then, "A tracks it, and the map stays open")
+	await press(JOY_BUTTON_A)
+	await frames(4)
+	check(page() == null, "and then A folds it")
+	addresses()
+
+
+## With no arrow, every case in town is somewhere he can say in words, and find by a name on his map.
+func addresses() -> void:
+	var on := Streets.notes().map(func(n: Array) -> String: return n[2]) + Atlas.NOTES.pudding.map(func(n: Array) -> String: return n[2])
+	var names := Streets.names().map(func(n: Array) -> String: return n[2])
+	for k: String in Streets.ROWS: check(Streets.ROWS[k][0] in names, "%s is on his map" % Streets.ROWS[k][0])
+	for k: String in Streets.LANES: check(Streets.LANES[k][0] in names, "%s is on his map" % Streets.LANES[k][0])
+	check(Streets.on(82, 28) == "Maple Street" and Streets.on(12, 56) == "Gravy Boulevard" and Streets.on(124, 28) == "Fork Lane", "he knows what street he's on")
+	check(Atlas.address(g.place, Vector3(79, 0, 28)) == "Sheriff, Maple Street", "and what building: " + Atlas.address(g.place, Vector3(79, 0, 28)))
+	var bad_ := []
+	for c: Dictionary in Cases.LIST:
+		for q: Dictionary in c.get("stops", []) + [c]:
+			var id := str(q.get("at", ""))
+			var a: Variant = g.story.target(id) if q.get("place", "pudding") == "pudding" and ":" not in id else null
+			if a == null: continue
+			var said := Atlas.address(g.place, a)
+			if said == "" or said == "A house": bad_.append("%s: %s" % [c.id, id])
+			for s: String in names if "across" not in str(q.get("hint", "")) else []: # and the hint doesn't say it's on another
+				if s in str(q.get("hint", "")) and not s in said and not names.any(func(b: String) -> bool: return b != s and b in str(q.hint)): bad_.append("%s: \"%s\" but it's %s" % [c.id, q.hint, said])
+	check(bad_.is_empty(), "every case in town has an address, and the hint agrees: " + "\n".join(bad_))
 
 
 ## The arrow points straight at the thing, walls or no walls, and turns no more than he moves. It can be turned off, and then there's the map.

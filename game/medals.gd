@@ -164,7 +164,7 @@ static func give(g: Game) -> void:
 	if due.size() > 1:
 		for k: String in due: G.looked["medal_" + k] = 1
 		Sound.play("good")
-		g.ui.toast("%d medals, self-awarded" % due.size(), ", ".join(due.map(func(k: String) -> String: return LIST[k][0])) + ". They're in the coat.", Color("ffd05a"))
+		g.ui.toast("%d medals, self-awarded" % due.size(), ", ".join(due.map(func(k: String) -> String: return LIST[k][0])), Color("ffd05a"))
 		return
 	for id: String in due:
 		G.looked["medal_" + id] = 1
