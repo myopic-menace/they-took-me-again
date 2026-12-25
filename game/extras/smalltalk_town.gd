@@ -266,7 +266,7 @@ const NEIGHBORS := {
 		["Rooster's been late all week.", ">What's he blame it ON?", "Won't discuss it. Just stands there, like it's still dark."],
 		["Lady asked if my eggs are free range.", ">ARE they?", "I said, \"Ma'am, I don't know where they go.\""],
 		["I waved at a fella on the highway in '92.", ">And?", "That's it. It was a good wave."],
-		["Fella wants to put a cell tower in my field.", ">What did you TELL him?", "I said he'd have to ask the cow. She's been looking at him ever since."],
+		["Fella wants to put a cell tower in my field.", ">Did you tell him NO?", "I said he'd have to ask the cow. She's been looking at him ever since."],
 		["I don't own a watch.", ">Then how do you know what TIME it is?", "It's about now."],
 		["Barn's leaning.", ">Which WAY?", "Home."],
 		["#rain", "Cows are lying down.", ">That means it's going to RAIN.", "Means they're tired."],
