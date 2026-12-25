@@ -1141,8 +1141,8 @@ func walk(p: Person, to: Variant, speed := 2.2, face := -999.0) -> void:
 			p.turn(deg_to_rad(face))
 
 
-func face(a: Person, b: Node3D) -> void:
-	if a and b:
+func face(a: Variant, b: Variant) -> void: # either may have gone home by now
+	if is_instance_valid(a) and is_instance_valid(b):
 		a.face_to(b.global_position)
 
 
