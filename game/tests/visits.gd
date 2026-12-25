@@ -114,4 +114,11 @@ func shots() -> Array:
 		["ward-after", "", func(_g: Game) -> Mini: return WvWard.Desk.new({"out": {"pay": 0, "good": 0, "done": 0, "met": []}}), func(m: Mini) -> void:
 			m.line_[0] = 18
 			m.choose()],
+		["lanes-lean", "", func(_g: Game) -> Mini: return WvLanes.Lane.new({"lane": 1, "title": "LANE 10", "who": "HOUSE"})],
+		["lanes-cat", "", func(_g: Game) -> Mini: return WvLanes.Lane.new({"lane": 2, "title": "LANE 11", "who": "HOUSE"}), func(m: Mini) -> void: m.batted = 0.9],
+		["lanes-dark", "", func(_g: Game) -> Mini: return WvLanes.Lane.new({"lane": 3, "title": "LANE 12", "who": "HOUSE"})],
+		["socks-one", "", func(_g: Game) -> Mini: return WvSocks.Board.new({"hard": 0}), func(m: Mini) -> void: m.pick(4)],
+		["socks-hard", "", func(_g: Game) -> Mini: return WvSocks.Board.new({"hard": 3}), func(m: Mini) -> void:
+			m.pick(m.socks.find(m.socks[0]))
+			m.pick(5 if m.socks[0] != m.socks[5] else 6)],
 	]

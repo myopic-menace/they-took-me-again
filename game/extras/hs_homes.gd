@@ -253,6 +253,7 @@ static func verb(id: String) -> String:
 
 static func use(s: Story, id: String) -> bool:
 	if not id.begins_with("hs_"): return false
+	if await WvKind.leave(s, id): return true
 	var more := HsAgain.inside(s.g.place.things.get(id, {}), id)
 	if more != "":
 		s.g.bark(more)
