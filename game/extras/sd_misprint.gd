@@ -16,7 +16,7 @@ const NAMES := {ROSA: "c0b8e8"}
 const LOOKS := {ROSA: {"skin": "8a5a3e", "hair": "c8c4c0", "hair_style": "bun", "top": "5a5a8a", "legs": "3a3a48", "apron": "4a4a4e", "glasses": "c8a050", "tall": 0.9}}
 const FACTS := ["\"Mind your P's and Q's\" is from printing. The letters are all backward, and those two look like each OTHER.", "There used to be a letter for \"th\". It looked like a Y. So \"ye olde\" was always just \"the\". They've been LYING on signs."]
 const DAYS := ["MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY"]
-const BOXES := [[21.0, 65.0, "Gravy Boulevard"], [-30.0, 121.0, "Custard Street"], [150.0, 37.0, "the east end of Maple"], [204.0, 149.0, "Noodle Street"], [92.0, 205.0, "Last Street"]]
+const BOXES := [[21.0, 65.0, "Gravy Boulevard"], [-30.0, 121.0, "Custard Street"], [150.0, 37.0, "the downtown end of Maple Street"], [204.0, 149.0, "Noodle Street"], [92.0, 205.0, "Last Street"]]
 ## The headline, the story, the word that's wrong, what it should have been, the letter that's in there, and what he makes of it.
 const PAPERS := [
 	["SOCIAL A SUCCESS", "Everybody came to the church social on Friday. There was a hot seal for all. A man sang. He had been asked to. Then he was asked not to. The chairs have been counted, and there is one more than before.", "seal", "meal", "S", "A hot SEAL. For ALL. ...No. It's \"meal\". There's an S where the M goes."],
