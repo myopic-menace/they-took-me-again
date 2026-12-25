@@ -241,7 +241,7 @@ func steps() -> Array:
 			await say("Norb", "I shouldn't. It's private. It's a federal CRIME. ...I'm already wanted.")
 			await say("Mom", "\"Dear Santa. It's Barb. Nothing for me, thank you. I've got everything.\"")
 			await say("Mom", "\"But if you've got a minute. My boy's downstairs. He's working on something very important. I don't like to bother him.\"")
-			await say("Mom", "\"If he could come up for dinner. Just one time. At the table. I'd do the good plates.\"")
+			await say("Mom", "\"If he could come up for dinner. Just the once. At the table. I'd do the good plates.\"")
 			await say("Mom", "\"P.S. No hat.\"")
 			await say("Norb", "...")
 			await say("Norb", "No HAT?")
