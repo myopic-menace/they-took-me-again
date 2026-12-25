@@ -230,12 +230,12 @@ func steps() -> Array:
 			await say("Norb", "You want comedy? You've come to the right man. I'm the funniest person on four forums.")
 			await say("Plorb", "This is your audience. They have never laughed. Please be gentle.")
 			await say("Norb", "Okay. OKAY. Good evening, low orbit! Why did the chicken cross the road?")
-			await pick(["\"To get to the other SIDE!\"", "\"It was BREADED, and it RAN!\"", "\"I don't know. I haven't crossed one since April.\""],
+			await pick(["\"To get to the other SIDE!\"", "\"It was BREADED, and it RAN!\"", "\"I don't know. I gave up roads in April.\""],
 				[["Vleem", "And did it? ...Is it all right?"], ["Blurna", "THAT IS NOT A JOKE. THAT IS A RECIPE."], [""]])
-			await say("Norb", "I don't KNOW if it's all right. I haven't crossed a road since April.")
+			await say("Norb", "I don't KNOW if it's all right. I gave up roads in April. I've only just gone back. They're very WIDE.")
 			await _roar()
 			await say("Norb", "...That wasn't the joke.")
-			await say("Plorb", "Subject... does not... go outside. Audience... delighted. Please continue.")
+			await say("Plorb", "Subject... gave up... roads. Audience... delighted. Please continue.")
 			await say("Norb", "So I went to the doctor. He says, you've got to get out more.")
 			await pick(["\"So I went OUT. Of his OFFICE!\"", "\"I said, doc, I've been to SPACE!\"", "\"He was right. It's on the fridge.\""],
 				[["Guard", "That is the normal way to leave an office, sir."], ["Vleem 2", "Which space? This one? This one's only all right."], [""]])
