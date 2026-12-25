@@ -177,7 +177,7 @@ class Counter extends Mini:
 		if on: middle(c + Vector2(0, 92), "blup" if hops[i] > 0.25 else "...", 21, Color("fff0d0"), Kit.bold)
 
 	func _draw() -> void:
-		frame("WHOSE IS WHOSE?", "%s and %s to lean in and listen, %s to hand it over." % [Controls.key("left"), Controls.key("right"), Controls.key("use")])
+		frame("WHOSE IS WHOSE?", "%s to lean in and listen, %s to hand it over." % [Controls.key("move"), Controls.key("use")])
 		var a := area.position
 		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 360)), Color("6a4c38"))
 		for i in 12: draw_rect(Rect2(a + Vector2(2 + i * 74, 58), Vector2(2, 290)), Color("5c4030"))

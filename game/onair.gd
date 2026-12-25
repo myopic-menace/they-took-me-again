@@ -341,9 +341,12 @@ class Bleep extends Mini:
 	var said := ""
 	var said_t := 0.0
 
+	var by: Looker = null
+
 	func matters() -> int: return 2
 
 	func begin() -> void:
+		by = Looker.new("bleep")
 		var at := 0.0
 		var tale: String = STORY if told % 2 == 0 else AGAIN
 		told += 1
@@ -357,6 +360,7 @@ class Bleep extends Mini:
 		x = -620.0
 
 	func step(dt: float) -> void:
+		by.step(dt)
 		if ended:
 			return
 		flash = maxf(0.0, flash - dt * 3.0)
@@ -368,10 +372,12 @@ class Bleep extends Mini:
 				if w[2] and not w[3]:
 					said = ["THEY HEARD THAT.", "IT'S OUT THERE NOW.", "NO. NO NO NO."][hits % 3]
 					said_t = 1.0
+					by.say("ok")
 					running = 0
 					Sound.play("bonk")
 		if x > words[-1][1] + 420.0:
 			Sound.play("win" if hits * 2 > bad else "bonk")
+			by.say("done")
 			end(clampf(float(hits) / bad - oops * 0.06, 0, 1), 0.8)
 
 	func _input(e: InputEvent) -> void:
@@ -386,6 +392,7 @@ class Bleep extends Mini:
 				if w[2]:
 					hits += 1
 					running += 1
+					by.say("good")
 					poof(area.get_center() + Vector2(w[1] - x, 98), "%d IN A ROW" % running if running > 2 else "", UI.AMBER if running > 2 else UI.GREEN, 10 if running < 3 else 18, "star" if running > 2 else "dot")
 					said = ["SAVED.", "NOBODY HEARD.", "CLEAN."][hits % 3]
 				else:
@@ -399,6 +406,11 @@ class Bleep extends Mini:
 		frame("SEVEN SECOND DELAY", "%s bleeps. Get the red words as they cross the light." % Controls.key("use"))
 		var c := area.get_center()
 		var r := Rect2(area.position.x + 20, c.y - 70, 840, 120)
+		Looker.room(self, Rect2(area.position + Vector2(16, 54), Vector2(848, 446)), "studio")
+		by.face(self, Rect2(Vector2(area.position.x + 34, c.y + 72), Vector2(136, 136)))
+		by.words(self, Vector2(area.position.x + 184, c.y + 84), 190, 120)
+		var ouch := said_t > 0.0 and by.mood < 0.0
+		FirstGames.norb(self, Vector2(area.position.x + 752, c.y + 224), 0.0, ouch, 0.9 if ouch else 0.15 + flash * 0.4, 1.2)
 		draw_rect(r, Color("0a0c0d"))
 		draw_rect(Rect2(c.x - 46, r.position.y, 92, r.size.y), Color(1.0, 0.35, 0.3, 0.16 + flash * 0.6))
 		for w: Array in words:

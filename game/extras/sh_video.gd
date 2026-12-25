@@ -157,6 +157,7 @@ class Picks extends ShJob:
 	func _draw() -> void:
 		if shelf.is_empty(): return
 		frame("SOMETHING GOOD: %d of %d" % [mini(n + 1, many()), many()], "%s: read the boxes. %s: \"You want THIS one.\" %s: stop" % [Controls.key("move"), Controls.key("use"), Controls.key("back")])
+		room("studio")
 		var a := area.position
 		text(a + Vector2(40, 84), them[n % them.size()], 21, UI.AMBER, Kit.bold)
 		words(Rect2(40, 92, 800, 62), words_, 23, UI.TEXT, Kit.hand)

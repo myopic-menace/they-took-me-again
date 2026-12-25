@@ -131,6 +131,7 @@ class Hands extends ShJob:
 	func _draw() -> void:
 		if them.is_empty(): return
 		frame("SET THE CLOCKS: %d of %d" % [mini(n + 1, many()), many()], "%s: turn the hands. %s: start it. %s: stop" % [Controls.key("move"), Controls.key("use"), Controls.key("back")])
+		room("shop")
 		var a := area.position
 		var c := a + Vector2(230, 282)
 		draw_circle(c, 196, Color("5a4030"))

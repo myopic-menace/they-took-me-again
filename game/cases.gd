@@ -58,7 +58,7 @@ const TOWN := [
 		"stops": [
 			{"at": "pump", "hint": "Count the pumps at the Gulp 'n' Go, on Gravy Boulevard.", "talk": [["Norb", "One. Two. And no three. You don't skip a number unless you're hiding a number."], ["Norb", "Somebody's shoveled a path around the back. You don't shovel a path to NOTHING.", "snow"], ["Norb", "There's a hose. It goes around the back of the building. Follow the hose, Norbert."]]},
 			{"at": "pump4", "turn": true, "hint": "Follow the hose behind the Gulp 'n' Go.", "talk": [["Norb", "Pump four. It's REAL. It's got a smiley face on it, and it's the least happy thing I've ever seen."], ["Norb", "I'll just take a small sample. For science."]],
-				"play": {"title": "ONE SMALL SAMPLE", "yes": "SQUEAK.", "no": "COUGH.", "rounds": [["In through the nose.", 0.24, 0.9], ["Hold it. Think of something LOW.", 0.18, 1.1], ["Now say \"Norbert Plunkett\".", 0.13, 1.25]]},
+				"mini": "turns:sample",
 				"then": [[null, "squeak"], ["Norb", "Norbert PLUNK... oh. OH. My voice is up HERE now. What have they DONE to me?"], ["Norb", "There's a coffee can behind the pump. It's full of string. Two hundred pieces, and nobody's CUT them. Every one's been untied."],
 					["Norb", "\"SAVE FOR NEXT YEAR.\" It says that six times. The first five are crossed out."]]}],
 		"at": "@Dot", "hint": "Confront Dot at the Gulp 'n' Go counter.", "talk": [["Dot", "There's no pump four."], [null, "squeak"], ["Norb", "Then what did I just breathe, Dot?"], ["Dot", "...Say that again."], [null, "squeak"], ["Norb", "This is a serious INQUIRY."],

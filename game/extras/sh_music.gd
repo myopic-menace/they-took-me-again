@@ -140,6 +140,7 @@ class Tune extends ShJob:
 	func _draw() -> void:
 		if them.is_empty(): return
 		frame("TUNE IT: %d of %d" % [mini(n + 1, many()), many()], "%s: turn it. [%s]: hear the right note. %s: that's it! %s: stop" % ["Left and right" if Controls.pad else "%s / %s" % [Controls.key("left"), Controls.key("right")], Controls.key("next"), Controls.key("use"), Controls.key("back")])
+		room("studio")
 		var a := area.position
 		var q: Array = them[n % them.size()]
 		text(a + Vector2(40, 88), q[0], 22, UI.AMBER, Kit.bold)
