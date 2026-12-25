@@ -184,6 +184,7 @@ func about_town() -> void:
 	await secs(3.0)
 	check(G.hour > 13.9 and G.hour < 14.5 and days.call() == before, "looking in on a night job takes no time in town: %s, and it was %s, at %.1f in %s" % [days.call(), before, G.hour, g.place.key])
 	# what there is to do in the yard turns up while he's in town
+	if RealDays.today() != "": RealDays.sub("seen")[RealDays.today()] = RealDays.date().left(4) # his watch isn't to go off in the middle of it, if it's Christmas
 	g.norb.position = g.place.nearest_free(Vector3(100, 0, 68))
 	for q: Array in [[3.05, false], [3.5, true], [4.05, false], [4.3, true]]:
 		Seasons.box()["t"] = fposmod(q[0] - Seasons.START, 4.0) / 4.0 * Seasons.YEAR
