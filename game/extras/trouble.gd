@@ -244,7 +244,7 @@ static func start(g: Game, kind: String) -> void:
 			ev.with = false
 			ev.way = []
 			Sound.play("moo")
-			_shout(g, "", "There's a cow in the road", "She's one of Gus's. Go up to her and she'll follow. Take it SLOW. It's the farm road, at the west end of Maple Street.")
+			_shout(g, "", "There's a cow in the road", "She's one of Gus's. Go up to her and she'll follow. Take it SLOW. It's the farm road, off Maple Street, just west of the house.")
 			g.bark("That's a cow. That's a cow, on a STREET. She's not even using the crosswalk.")
 		"row":
 			var l: Array = Astir._list("rows").filter(func(r: Dictionary) -> bool: return p.folk.has(r.a) and p.folk.has(r.b))
@@ -356,7 +356,7 @@ static func _go(g: Game, dt: float) -> void:
 					b.to = n.position + ((n.position - me) * Vector3(1, 0, 1)).normalized().rotated(Vector3.UP, randf_range(-1.1, 1.1)) * 3.0
 				g.life._go(b, b.to, 3.7 if b.dash > 0.9 else 0.0 if b.dash > 0.0 else 0.5, dt)
 			if ev.birds.is_empty(): won(g, "Gus", "All five hens", "They've been put back. The one with the spoon's been put back SEPARATELY.")
-			elif ev.t > ev.limit: missed(g, "Five hens got out. They walked round the block, and went back in. One of them held the gate.", "They're going home. In a LINE. They only wanted to see if they could.")
+			elif ev.t > ev.limit: missed(g, "Five hens got out. They walked around the block, and went back in. One of them held the gate.", "They're going home. In a LINE. They only wanted to see if they could.")
 		"duchess": _dog(g, dt, me)
 		"power":
 			if fmod(ev.t, 0.3) < dt: g.stage._lamps(0.0 if randf() > 0.06 else 0.5)

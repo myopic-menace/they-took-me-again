@@ -162,7 +162,7 @@ static func yard(p: Place, x: int, z: int, id: String, q: Dictionary, door: Vect
 			if b - a > 2.4: p.put("flowerbed", (a + b) / 2.0, wall, 0, {"w": 2.4})
 		2:
 			for i in int((b - a) / 1.5): p.put("bush", a + 0.8 + i * 1.5, wall, i * 70.0, {"flowers": ["d87a9a", "e8d05a", "e8e4d8"][_roll(id, "bloom", 3)]} if _roll(id, "blooms", 2) else {})
-	if _roll(id, "tree", 3) == 0: p.put("tree", x + 0.9, z + 4.5, 0, {"n": _roll(id, "leaf", 6), "s": 0.8})
+	if _roll(id, "tree", 3) == 0 and o.get("home", "") == "": p.put("tree", x + 0.9, z + 4.5, 0, {"n": _roll(id, "leaf", 6), "s": 0.8})
 	elif _roll(id, "tree", 3) == 1: p.put("bush", x + 0.9, z + 6.2)
 	if _roll(id, "cans", 2): p.put("bin", floori(door.x - q.door - q.w / 2.0) - 0.55, z + 7.4, 0, {"c": ["6a7074", "4a6a8a", "5a6a50"][_roll(id, "can", 3)]})
 
@@ -278,4 +278,5 @@ static func robot(g: Game) -> void:
 			for h: float in [12.0, 12.0, 12.0, 12.0, 3.0, 3.0]:
 				g.hour = h
 				await g.story.use("hs_k_" + str(n.get_meta("lot")))
+				await g.get_tree().process_frame # or it's one long knock, all over town
 				if g.busy != 0: push_error("ROBOT FAILED, stuck at the door of " + str(n.get_meta("lot")))

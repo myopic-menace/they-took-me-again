@@ -256,7 +256,7 @@ func bout(i: int) -> float:
 		b["won"] = i + 1
 		var new := []
 		for r in 3: if have(r) > had[r]: new.append(PARTS[r][1][have(r) - 1][0])
-		g.ui.toast("%d of %d beaten" % [i + 1, LADDER.size()], ("New on the bench: %s." % " and ".join(new).to_lower() if not new.is_empty() else "She's got a RIBBON. She's got it round her neck."), UI.AMBER)
+		g.ui.toast("%d of %d beaten" % [i + 1, LADDER.size()], ("New on the bench: %s." % " and ".join(new).to_lower() if not new.is_empty() else "She's got a RIBBON. She's got it around her neck."), UI.AMBER)
 	return k
 
 

@@ -25,7 +25,7 @@ const NORB := [
 	["The far side of the Moon never gets any sun.", false], ["Lemmings jump off cliffs on purpose. It's a CULT.", false], ["Science says a bumblebee can't fly.", false],
 	["A cloud doesn't weigh anything.", false], ["The fedora was invented by a man called Fred Dora.", false], ["Crop circles are done by deer, with a grudge.", false],
 	["All birds go home to the one big nest.", false], ["Deja vu is when they've changed the channel.", false], ["The Moon's only there at night.", false],
-	["Wednesdays used to be longer.", false], ["The Sun goes round the Earth. I've WATCHED it.", false], ["Ohio has its own moon. They don't talk about it.", false],
+	["Wednesdays used to be longer.", false], ["The Sun goes around the Earth. I've WATCHED it.", false], ["Ohio has its own moon. They don't talk about it.", false],
 	["Dinosaurs died out because of dairy.", false], ["Thunder is two clouds having it out.", false], ["Quicksand pulls you all the way under.", false],
 	["Humans and dinosaurs lived at the same time. I've seen the CARTOON.", false], ["Toilets flush the other way in Australia. All of them.", false]]
 
@@ -34,7 +34,7 @@ const NEAR := [
 	["How many bones are there in a grown man?", 206, 100, 400, 2], ["How many keys are there on a piano?", 88, 40, 140, 1], ["What year did the Eiffel Tower open?", 1889, 1780, 1980, 1],
 	["What year did the Titanic sink?", 1912, 1850, 1980, 1], ["What year did somebody first walk on the Moon?", 1969, 1930, 2000, 1], ["How high is Mount Everest, to the nearest thousand feet?", 29000, 10000, 60000, 500],
 	["How many squares are there on a chess board?", 64, 16, 144, 1], ["How long is a marathon, to the nearest mile?", 26, 5, 60, 1], ["How many teeth should a grown man have?", 32, 12, 60, 1],
-	["How many days does Mercury take to go round the Sun?", 88, 10, 400, 2], ["How many countries are there in Africa?", 54, 20, 90, 1], ["How many hours are there in a week?", 168, 100, 260, 2],
+	["How many days does Mercury take to go around the Sun?", 88, 10, 400, 2], ["How many countries are there in Africa?", 54, 20, 90, 1], ["How many hours are there in a week?", 168, 100, 260, 2],
 	["What year was the telephone patented?", 1876, 1780, 1960, 1], ["How many spots are there on a pair of dice?", 42, 20, 80, 1], ["How fast is sound, near enough, in miles an hour?", 767, 200, 1600, 10],
 	["How tall is the Statue of Liberty, with what it stands on, in feet?", 305, 100, 900, 5], ["What year did the Berlin Wall come down?", 1989, 1950, 2010, 1], ["How many months is an elephant pregnant?", 22, 4, 40, 1],
 	["How hot is boiling water, in Fahrenheit?", 212, 100, 400, 2], ["How many stripes are there on the American flag?", 13, 4, 40, 1], ["How many minutes does sunlight take to get here?", 8, 1, 40, 1],

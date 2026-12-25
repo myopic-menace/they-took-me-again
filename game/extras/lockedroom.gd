@@ -443,7 +443,7 @@ func _steps() -> Array:
 			"@Regular Steve": func() -> void: await talk([["Regular Steve", "I ENJOYED BEING TRAPPED WITH YOU."]])},
 		"after": func() -> void:
 			box()["open"] = true
-			g.ui.toast("Kiran's van", "It's outside Circuit Barn. It goes to Locked In. Tasha's got four more rooms, and she moves everything round.", UI.AMBER)
+			g.ui.toast("Kiran's van", "It's outside Circuit Barn. It goes to Locked In. Tasha's got four more rooms, and she moves everything around.", UI.AMBER)
 			await g.ui.fade(1.0, 0.7)
 			G.flags["resume_spot"] = "circuit"
 			s.come_back()},

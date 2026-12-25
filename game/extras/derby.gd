@@ -431,7 +431,7 @@ func _steps() -> Array:
 		"cast": cast,
 		"on": {
 			"dy_13": func() -> void:
-				await talk([["Elmer", "Down holds it back. Go round the holes. If it's over fifteen, my back'll tell you."], ["Norb", "Do I have to lie DOWN?"], ["Elmer", "Not you, son. You're the brake."]])
+				await talk([["Elmer", "Down holds it back. Go around the holes. If it's over fifteen, my back'll tell you."], ["Norb", "Do I have to lie DOWN?"], ["Elmer", "Not you, son. You're the brake."]])
 				await thirteen(true)
 				await talk([["Mavis", "Cart Thirteen! LAST!"], ["Norb", "They're CHEERING. They didn't cheer like that for whoever WON."], ["Elmer", "No. They don't."], ["Norb", "But why do you DO it?"], ["Elmer", "You used to have a laundry basket, didn't you?"], ["Norb", "...How do you know about the LAUNDRY BASKET?"], ["Elmer", "Ask your mother, son. I've got hay to pick up."]])
 				s.done("dy_last")},
