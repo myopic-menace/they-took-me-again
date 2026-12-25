@@ -42,7 +42,7 @@ func _ready() -> void:
 		for who: String in g.place.folk.keys():
 			var id := "@" + who
 			if g.story.now.get("on", {}).has(id) or not g.place.things.has(id) or not g.story.usable(id) or g.story.case_at(id) != "": continue
-			if g.story.now.has("horde"): continue
+			if g.story.now.has("horde") or ids[i] == "tail" and who == "Mom, bowling": continue # nobody gets near enough: she sees him first
 			if not g.place.folk.has(who): continue
 			ears.heard.clear()
 			_talk(who)
