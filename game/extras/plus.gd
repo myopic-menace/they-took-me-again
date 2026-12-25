@@ -348,7 +348,7 @@ static func mix(c: Dictionary) -> Dictionary:
 		var m: Dictionary = MIXED[c.id]
 		for f: String in ["q", "right", "wrong", "after", "truth", "end"]:
 			if m.has(f): n[f] = m[f]
-		n.stops = c.stops.duplicate()
+		n.stops = c.stops.filter(func(q: Dictionary) -> bool: return not q.has("once")) # a stop that only fits the first answer
 		var s: Dictionary = c.stops[m.clue[0]].duplicate()
 		if s.has("turn"): # it's all in what he works out there, and he's worked it out
 			for f: String in ["mini", "play", "then"]: s.erase(f)
