@@ -131,19 +131,21 @@ static func look_round(s: Story, chapter := false) -> void:
 
 static func _tell(s: Story, just: Array, at_once: bool) -> void:
 	if just.is_empty(): return
-	var title: String = "New case: " + just[0].title
-	var words: String = just[0].lead
-	if just.size() > 1: # nobody reads a dozen of them, one on top of the other
-		title = "%d new cases" % just.size()
-		words = "\"%s\"%s \"%s\"%s in The Files (%s), for whenever you like." % [just[0].title, " and" if just.size() == 2 else ",", just[1].title, " are" if just.size() == 2 else ", and more. They're", Controls.key("board")]
-	if at_once and not hush(s): s.g.ui.toast(title, words, UI.AMBER)
-	else: later(title, words, UI.AMBER)
+	var w := _words(just)
+	if at_once and not hush(s): s.g.ui.toast(w[0], w[1], UI.AMBER)
+	else: later(w[0], w[1], UI.AMBER, just.map(func(c: Dictionary) -> String: return c.id))
+
+
+static func _words(just: Array) -> Array:
+	if just.size() == 1: return ["New case: " + just[0].title, just[0].lead] # nobody reads a dozen of them, one on top of the other
+	return ["%d new cases" % just.size(), "\"%s\"%s \"%s\"%s in The Files (%s), for whenever you like." % [just[0].title, " and" if just.size() == 2 else ",", just[1].title, " are" if just.size() == 2 else ", and more. They're", Controls.key("board")]]
 
 
 ## Something to say once it's quiet, and not on top of anything else.
-static func later(title: String, words: String, c: Color) -> void:
+## If it's about new cases, ids says which: he may have started on them before he's told.
+static func later(title: String, words: String, c: Color, ids := []) -> void:
 	if not box().get("wait") is Array: box()["wait"] = []
-	box()["wait"].append([title, words, c.to_html(false)])
+	box()["wait"].append([title, words, c.to_html(false), ids])
 
 
 const CARD := 150.0 # seconds that a new chapter has to itself
@@ -188,5 +190,11 @@ static func tick(g: Game, dt: float) -> void:
 	var l: Variant = box().get("wait")
 	if l is Array and not l.is_empty():
 		var q: Array = l.pop_front()
+		if q.size() > 3 and not q[3].is_empty():
+			var fresh: Array = q[3].filter(func(id: String) -> bool: return int(G.cases.get(id, 0)) == 0 and G.follow != id).map(Cases.find).filter(func(k: Dictionary) -> bool: return not k.is_empty())
+			if fresh.is_empty(): return
+			var now := _words(fresh)
+			q[0] = now[0]
+			q[1] = now[1]
 		g.ui.toast(q[0], q[1], Color(q[2]))
 		box()["next"] = G.seconds + GAP
