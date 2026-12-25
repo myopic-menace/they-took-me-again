@@ -303,22 +303,26 @@ func _new() -> void:
 		return
 	G.wipe()
 	Wind.reset()
-	if not await _form(): # the title's still there, underneath
-		return
 	var several := not robot and Saves.last() > 0
+	var name_ := ""
+	if several:
+		var q := await _whose()
+		if not q[0]: return # the title's still there, underneath
+		name_ = q[1]
 	Saves.take("story", n)
-	if several: await _whose(n)
+	if name_ != "": Saves.note("story", n, {"name": name_})
 	_from_title()
 
 
-## The second one somebody starts here. It's only a name, and they needn't.
-func _whose(n: int) -> void:
+## The second one somebody starts here. It's only a name, and they needn't. [whether he's starting at all, the name]
+func _whose() -> Array:
 	var name_ := [null]
-	var m := Saves.NameIt.new({"was": "", "no": "never mind", "done": func(s: String) -> void: name_[0] = s, "back": func() -> void: name_[0] = ""})
+	var m := Saves.NameIt.new({"was": "", "no": "never mind", "done": func(s: String) -> void: name_[0] = [true, s], "back": func() -> void: name_[0] = [false, ""]})
 	ui.over.add_child(m)
 	while name_[0] == null: await get_tree().process_frame
 	m.ended = true
-	if name_[0] != "": Saves.note("story", n, {"name": name_[0]})
+	if not name_[0][0]: m.queue_free()
+	return name_[0]
 
 
 ## One night in December.
@@ -1256,7 +1260,7 @@ func taken() -> void:
 	if place.sky:
 		_hover(norb.position + Vector3(0, 9, 0))
 	await wait(0.9)
-	bark(["OH NO. OH YES. OH NO.", "MY SODA'S STILL OPEN!", "MOM! MOM, IT'S HAPPENING! MOM!", "NOT THE HAIR!", "TELL THE FORUM!"][int(G.flags.get("times", 0)) % 5])
+	bark(["OH NO. OH YES. THE BAG! I FORGOT THE BAG!", "MY SODA'S STILL OPEN!", "MOM! MOM, IT'S HAPPENING! MOM!", "NOT THE HAIR!", "TELL THE FORUM!"][int(G.flags.get("times", 0)) % 5])
 	norb.pose = "float"
 	var t := create_tween()
 	t.set_parallel()

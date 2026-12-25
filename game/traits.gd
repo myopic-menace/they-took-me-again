@@ -1,5 +1,5 @@
 class_name Traits
-## Who he is: good points and known issues, picked at the start, and skills that go up by doing things. Mostly sitting.
+## Who he is: good points and known issues, picked on his first trip up, and skills that go up by doing things. Mostly sitting.
 
 ## [id, name, what it costs (or gives back, below nought), what it says, what it does]
 const LIST := [
@@ -113,7 +113,7 @@ static func food() -> float:
 
 # ================================================================ the form
 class Form extends Mini:
-	## Filled in once, at the start. Good points cost something, and known issues pay for them.
+	## Filled in once, at the reception desk of a spaceship (story.gd, "waiting"). Good points cost something, and known issues pay for them.
 	var at_ := 0
 	var side := 0 # 0 good points, 1 known issues, 2 the job and the button
 	var got: Array = []

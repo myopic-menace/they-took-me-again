@@ -414,6 +414,7 @@ func tick(dt: float) -> void:
 		_change_over()
 	var b := Extras.box("life") # "next": how long till the next odd thing. It's saved, or every time he sat down to play there'd be one
 	b.next = float(b.get("next", 75.0 if odd_count() == 0 else randf_range(180.0, 480.0))) - dt
+	if G.special == "" and not g.story.at_least("pants"): b.next = maxf(b.next, 30.0) # the first day's strange enough, and nothing should talk over his first case
 	if b.next <= 0.0 and (place.inside < 0 or not place.sky):
 		var l := ODD.filter(func(o: Array) -> bool: return place.key in o[3] and not G.looked.has("odd_" + o[0]) and (o[0] != "lamps" or g.hour > 20.0 or g.hour < 5.5))
 		b.next = 20.0 if l.is_empty() else randf_range(480.0, 900.0) # there are only thirteen, and it's a big town
