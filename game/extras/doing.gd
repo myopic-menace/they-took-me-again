@@ -518,7 +518,7 @@ class Duck extends Turns.Desk:
 		for i in 21: draw_circle(z + Vector2(22 + i * 40, 128 + sin(i * 2.3) * 8.0 + (absf(sin(t * 5.0 + i)) * -5.0 if n > 0 else 0.0)), 17, [Color("8a6a5a"), Color("5a6a8a"), Color("a8886a"), Color("6a8a6a")][i % 4]) # they've driven a long way for this
 		draw_rect(Rect2(z + Vector2(0, 134), Vector2(848, 22)), Color("8a4a3a"))
 		draw_rect(Rect2(z + Vector2(0, 300), Vector2(848, 76)), Color("b8a488"))
-		for q: Array in [[0.0, Color("e8b040"), o.signs[0]], [640.0, Color("d8503a"), o.signs[1]]]:
+		for q: Array in [[0.0, Color("8a5a10"), o.signs[0]], [640.0, Color("a83424"), o.signs[1]]]:
 			draw_rect(Rect2(z + Vector2(q[0], 14), Vector2(208, 62)), q[1])
 			block(Rect2(z + Vector2(q[0] + 6, 18), Vector2(196, 54)), q[2], 24, Color("fff8e8"), Kit.bold, true)
 		var her := z + Vector2(742, 214)
