@@ -12,6 +12,7 @@ var _skirt: Node3D
 var _lap: Node3D
 var _sat := false # cheering in his chair, and not up through it
 var speed := 0.0 # metres a second, for the legs
+var heed: Node3D = null # who he's listening to: his head goes round to them, as far as a head does
 var act := "" # what his hands are doing while he says something, for as long as the line's up: see acting()
 var sneaking := false
 var talking := 0.0
@@ -1084,6 +1085,10 @@ func _process(dt: float) -> void:
 					a0.x -= 0.5 + sin(_t * 4.0) * 0.25 * on; f0.x -= 0.7
 				_:
 					a1.x -= 0.5 + sin(_t * 4.0) * 0.25 * on; f1.x -= 0.7
+	if heed and is_instance_valid(heed) and walk < 0.1 and pose in ["stand", "sit", "arms", "hips", "hold"]:
+		var to := heed.global_position - global_position
+		var round_ := wrapf(atan2(to.x, to.z) - global_rotation.y, -PI, PI)
+		if absf(round_) < 2.3: head.y = clampf(round_, -0.95, 0.95)
 	_hips.position = _hips.position.lerp(hip, k)
 	_hips.rotation = _hips.rotation.lerp(hipr, k)
 	_torso.rotation = _torso.rotation.lerp(tor, k)

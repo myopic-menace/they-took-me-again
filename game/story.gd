@@ -2024,7 +2024,7 @@ func _two() -> Array:
 			g.ui.fade(0.0, 0.5)
 			await g.talk([["Norb", "(That was a VERY long red light. I got through capacitors, and most of resistors.)"], ["Norb", "(He said \"huh\" twice. I think that's how it STARTS, with people.)"]]),
 		"on": {"@Wanda": func() -> void:
-			await g.talk([["Wanda", "Norb, sugar, thank goodness. See that fella in the corner booth?"], ["Norb", "BRAD. My nemesis."], ["Wanda", "He's been filming his pancakes for six hours. He won't leave. He keeps telling people the syrup's fake."], ["Wanda", "I've seen what you do to people, hon. The talking. How their eyes go."],
+			await g.talk([["Wanda", "Norb, sugar, thank goodness. See that fella in the corner booth?"], [func() -> void: g.cam(Vector3(19.2, 0, 61.4), 7.0)], ["Norb", "BRAD. My nemesis."], ["Wanda", "He's been filming his pancakes for six hours. He won't leave. He keeps telling people the syrup's fake."], [func() -> void: g.cam_back()], ["Wanda", "I've seen what you do to people, hon. The talking. How their eyes go."],
 				["Norb", "It's called EDUCATION, Wanda."], ["Wanda", "I'll pay you eleven dollars to go educate that man until he stops."]])
 			done("hired")}},
 
@@ -2506,11 +2506,18 @@ func _three() -> Array:
 			done("file")}},
 
 	{"id": "snack", "place": "ship", "spot": "habitat", "turn": 180.0, "title": ["HUMAN HABITAT", "Experiment Three: Share A Snack"], "need": ["snacked"], "wears": {"hat": "fedora"}, "takes": ["cowsuit"],
-		"cast": func() -> void: _ship_doors([]),
+		"cast": func() -> void:
+			_ship_doors([])
+			if G.place != "ship" or g.place.things.has("snackcurtain0"): return
+			for i in 9: g.place.put("curtain", 17.2 + i * 0.42, 18.7, 0, {"c": "8a5a9a"}, {"id": "snackcurtain%d" % i, "free": true, "name": "", "look": "It's a curtain. It's BREATHING."})
+			g.place.person("Plorb", 22.0, 20.6, 260),
 		"run": func() -> void:
 			g.take("cowsuit")
 			g.dress("hat", "fedora")
 			g.lock()
+			g.norb.position = Vector3(19.4, 0, 20.4)
+			g.norb.turn(PI, true)
+			g.cam(Vector3(20.4, 0, 21.0), 8.0)
 			g.ui.fade(0.0, 0.9)
 			await g.wait(0.8)
 			await say("Plorb", "Behind this curtain is another subject. You each have half a kitchen. Together, you'll make... one sandwich.")
@@ -2531,8 +2538,10 @@ func _three() -> Array:
 			await say("Norb", "WHO. IS. B.P.?")
 			await say("Plorb", "Oh, look at the time. It's nearly Wednesday. Bye!")
 			g.hush()
+			g.cam_back()
 			g.loose()
 			await g.taken()
+			for i in 9: g.place.remove("snackcurtain%d" % i)
 			done("snacked")},
 	]
 
@@ -2991,10 +3000,12 @@ func _five() -> Array:
 func _truth() -> void:
 	g.lock()
 	var m: Person = g.place.folk["Mom, bowling"]
+	g.cam(Vector3(68.6, 0, 12.8), 7.5)
+	await g.walk(g.norb, Vector3(69.5, 0, 12.4), 2.6, 280) # right in, where everybody can be seen
 	g.face(g.norb, m)
 	g.face(m, g.norb)
 	var z := g.place.person("Zib", 69.0, 14.6, 230)
-	g.walk(z, Vector3(68.2, 0, 13.8), 2.0, 230)
+	g.walk(z, Vector3(70.7, 0, 11.4), 2.4, 280)
 	await say("Norb", "MOTHER.")
 	await say("Mom, bowling", "Norbert! You found the... is that Zib? Did you two MEET? Glorna, they MET!")
 	await say("Norb", "You had me ABDUCTED. By ALIENS. THREE TIMES!")
@@ -3043,6 +3054,7 @@ func _truth() -> void:
 	await say("Norb", "...Say it again.")
 	g.hush()
 	await g.ui.fade(1.0, 0.6)
+	g.cam_back()
 	g.loose()
 	done("truth")
 
