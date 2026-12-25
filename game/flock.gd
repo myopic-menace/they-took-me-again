@@ -439,7 +439,7 @@ func _paverly() -> void:
 	g.norb.pose = "cheer"
 	await say("Goose", "HONK.")
 	Sound.play("stamp")
-	await say("Norb", "He's sat on the man's foot. That's a STAMP. It's OFFICIAL. I've just watched a government WORK.")
+	await say("Norb", "He's sitting on the man's foot. That's a STAMP. It's OFFICIAL. I've just watched a government WORK.")
 	Sound.play("cheer", -4.0)
 	g.norb.pose = "stand"
 	g.hush()
@@ -503,7 +503,7 @@ func _dusk() -> void:
 			g.norb.pose = "honk"
 			await say("Goose", "HONK!")
 			g.norb.pose = "sit"
-			await say("Norb", "...They're not turning round. But they HEARD you.")
+			await say("Norb", "...They're not turning around. But they HEARD you.")
 	g.norb.pose = "sit"
 	await say("Norb", "Everybody asks why I never left. Like it's a thing that's WRONG with me.")
 	await say("Norb", "Somebody's got to know where all the potholes are.")
@@ -679,10 +679,10 @@ class Budget extends Mini:
 	## Sit on what's good for the town. Bite what isn't.
 	const P := [
 		["Fill the pothole on Elm Street", "$40. Fish to be rehomed.", true, "SAT ON. The fish says thank you."],
-		["A fence, round the duck pond", "To keep the public safe from \"whatever's in there\".", false, "BITTEN. He's what's in there."],
+		["A fence, around the duck pond", "To keep the public safe from \"whatever's in there\".", false, "BITTEN. He's what's in there."],
 		["A new lamp for the library", "Ms. Quill's been reading by toaster.", true, "SAT ON."],
 		["A solid gold statue of Brad", "From: Brad.", false, "BITTEN. Twice."],
-		["Mend the swings", "One child is still on them. Going round.", true, "SAT ON. Get that kid some juice."],
+		["Mend the swings", "One child is still on them. Going around.", true, "SAT ON. Get that kid some juice."],
 		["Rename the town \"New Brad\"", "From: a concerned citizen (Brad).", false, "BITTEN. Then the envelope."],
 		["Bread, assorted", "For \"meetings\".", true, "SAT ON. Very firmly."],
 		["Forty dogs", "No reason given.", false, "BITTEN. HARD."],

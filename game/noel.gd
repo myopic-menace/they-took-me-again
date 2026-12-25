@@ -164,7 +164,7 @@ func steps() -> Array:
 			await say("Norb", "AHA! I'm AWAKE! I was RESTING my...")
 			await say("Norb", "The bell. The flour. THE TENDERS!")
 			await say("Norb", "Nine! He ate NINE! In the time it takes to BLINK!")
-			await say("Norb", "Boot prints. Out of the hearth. Round the table. And straight out of the FRONT DOOR.")
+			await say("Norb", "Boot prints. Out of the hearth. Around the table. And straight out of the FRONT DOOR.")
 			await say("Norb", "...You came down the chimney, and you left by the DOOR? You could have used the door the WHOLE TIME?")
 			g.norb.pose = "stand"
 			g.hush()
@@ -197,10 +197,10 @@ func steps() -> Array:
 
 	{"id": "x_ask", "place": "noel", "back": "porch", "hour": 3.3, "goal": "Question every Santa in town", "at": who, "need": ASKED, "cast": folk,
 		"sub": "They're all over. They're all hiding from EACH OTHER.",
-		"goals": [["x_steve", "Question every Santa in town", "There's one in Mrs. Hendershot's gnomes, next door. He's TALKING to them."], ["x_gus", "Question every Santa in town", "There's one with a COW, outside Steve's."], ["x_dot", "Question every Santa in town", "There's one at the library. She's up to something."], ["x_quill", "Question every Santa in town", "One's heading for the farm. West end of Maple Street."], ["x_wanda", "Question every Santa in town", "One's outside the Gulp 'n' Go. South, on Gravy Boulevard."], ["x_cop", "Question every Santa in town", "One's stuck in the front of the diner."]],
+		"goals": [["x_steve", "Question every Santa in town", "There's one in Mrs. Hendershot's gnomes, next door. He's TALKING to them."], ["x_gus", "Question every Santa in town", "There's one with a COW, outside Steve's."], ["x_dot", "Question every Santa in town", "There's one at the library. She's up to something."], ["x_quill", "Question every Santa in town", "One's heading for the farm. West on Maple Street, just past my house."], ["x_wanda", "Question every Santa in town", "One's outside the Gulp 'n' Go. South, on Gravy Boulevard."], ["x_cop", "Question every Santa in town", "One's stuck in the front of the diner."]],
 		"on": {"@Mrs. Hendershot": func() -> void: await talk([["Mrs. Hendershot", "Not a word, Norbert. I've got a REPUTATION."], ["Norb", "As WHAT?"], ["Mrs. Hendershot", "As a nosy old bat. I worked hard for it."]]),
 		"@Regular Steve": func() -> void: await ask("x_steve", [["Regular Steve", "HO. HO. HO. I AM A NORMAL AMOUNT OF JOLLY."], ["Norb", "Steve, why are you Santa?"], ["Regular Steve", "I READ THAT IT IS MANDATORY."], ["Norb", "It's not MANDATORY. Who told you that?"], ["Regular Steve", "EVERY SONG."], ["Regular Steve", "EACH YEAR I BRING HER A SMALL STONE MAN. SHE HAS NINE. I GAVE HER ALL NINE."], ["Norb", "Those are from YOU? She thinks they're BREEDING."], ["Regular Steve", "PLEASE DO NOT TELL HER. SHE WAVES AT THEM. IT IS THE BEST PART OF MY YEAR."], ["Norb", "...Did you eat nine tenders?"], ["Regular Steve", "I ATE NINE BATTERIES."]], [["Regular Steve", "THE BEARD IS A MOP. IT IS A NEW MOP."]]),
-		"@Gus": func() -> void: await ask("x_gus", [["Gus", "Evenin'. You never saw me."], ["Norb", "Gus, you've got a cow in ANTLERS."], ["Gus", "She ain't happy about it neither."], ["Norb", "You're supposed to go down the CHIMNEY."], ["Gus", "Tried it with the cow. Once."], ["Gus", "It's a lamp. Fella's only got the three. First winter he come here, he stood at his window all night, lookin' at other folks' lights."], ["Gus", "So I bring him one. Every year. Reckon he thinks they GROW there."], ["Norb", "And the tenders?"], ["Gus", "Son, I raise 'em. I can't look 'em in the breadcrumb."]], [["Gus", "Shh. She's asleep. She sleeps standin'. So do I."]]),
+		"@Gus": func() -> void: await ask("x_gus", [["Gus", "Evenin'. You never saw me."], ["Norb", "Gus, you've got a cow in ANTLERS."], ["Gus", "She ain't happy about it neither."], ["Norb", "You're supposed to go down the CHIMNEY."], ["Gus", "Tried it with the cow. Once."], ["Gus", "It's a lamp. Fella's only got the three. First winter he come here, he stood at his window all night, lookin' at other folks' lights."], ["Gus", "So I bring him one. Every year. I figure he thinks they GROW there."], ["Norb", "And the tenders?"], ["Gus", "Son, I raise 'em. I can't look 'em in the breadcrumb."]], [["Gus", "Shh. She's asleep. She sleeps standin'. So do I."]]),
 		"@Ms. Quill": func() -> void: await ask("x_quill", [["Ms. Quill", "Whisper, please. I'm at work."], ["Norb", "You're in a FIELD. It's three in the morning."], ["Ms. Quill", "Then you'll have no trouble whispering."], ["Ms. Quill", "It's a book about towers. He's got a STACKING problem. I thought, if he read up on it."], ["Norb", "Does he read them?"], ["Ms. Quill", "He returns them. In March. With a jar of cream on top. He thinks it's a very slow library."], ["Norb", "Did you eat my tenders?"], ["Ms. Quill", "There's no eating in the library."], ["Norb", "This is a FIELD."], ["Ms. Quill", "It's an outreach program."]], [["Ms. Quill", "Shh."]]),
 		"@Dot": func() -> void: await ask("x_dot", [["Dot", "We're closed."], ["Norb", "Dot, you're in ANTLERS. You're climbing into the LIBRARY."], ["Dot", "I'm returning a book."], ["Norb", "It's got an EXTENSION CORD."], ["Dot", "...It's a sign. It lights up. It says SHHH. She's going to hate it. She's going to LOVE it."], ["Dot", "Last year I got her a bell with no clapper. She rang it for an HOUR."], ["Norb", "And who does YOU?"], ["Dot", "Nobody. I mean, him. The real one. I always get pie. And earplugs. I figure he's heard my door."], ["Norb", "Did HE eat nine tenders tonight?"], ["Dot", "I wouldn't touch a tender that's been out. I know what we do to ours."]], [["Dot", "You were never here. I was never here. The sign was ALWAYS here."]]),
 		"@Wanda": func() -> void: await ask("x_wanda", [["Wanda", "Oh! Honey! I'm just... getting gas."], ["Norb", "You haven't got a CAR. You've got a SACK."], ["Wanda", "It's a big purse."], ["Wanda", "Earplugs. That's all. That door of hers goes BING. All night long. I can hear it from the diner. I thought, that poor girl."], ["Wanda", "And a pie. You can't just give somebody earplugs, hon. It looks like you're saying something."], ["Norb", "Pie number FORTY?"], ["Wanda", "Don't you start."], ["Norb", "Did you eat my tenders?"], ["Wanda", "I'm a cook, baby. I haven't sat down to eat since 1988."]], [["Wanda", "Go on home. It's freezing. You're in SHORTS."]]),
@@ -220,9 +220,9 @@ func steps() -> Array:
 			await say("Norb", "...")
 			await say("Norb", "HEY.")
 			await say("Norb", "Thirty eight years. She's been outside my window for thirty eight years with a pair of BINOCULARS. She was making a LIST.")
-			await say("Norb", "Fine. So it's a circle. Everybody does one, and everybody gets one. Eight people, and me makes nine. So it goes all the way round, and back to...")
+			await say("Norb", "Fine. So it's a circle. Everybody does one, and everybody gets one. Eight people, and me makes nine. So it goes all the way around, and back to...")
 			await say("Norb", "No. It doesn't. There's a gap. Nobody's got Mom.")
-			await say("Norb", "Who's not doing their ONE? Who's sat at the end of the line, getting a present every year, and not passing it ON? What kind of a selfish, lazy...")
+			await say("Norb", "Who's not doing their ONE? Who's sitting at the end of the line, getting a present every year, and not passing it ON? What kind of a selfish, lazy...")
 			await say("Norb", "...")
 			await say("Norb", "Oh.")
 			await say("Norb", "It's me. I'm the gap.")
@@ -623,7 +623,7 @@ class Ring extends Mini:
 			if pick[q[0]] == q[1]: ok[q[0]] = true
 			elif pick[q[0]] != "": wrong += 1; pick[q[0]] = ""
 		if ok.size() == Noel.RING.size():
-			said = "It goes ROUND. It goes all the way... nearly."
+			said = "It goes AROUND. It goes all the way... nearly."
 			glow = 1.0
 			Sound.play("win")
 			end(1.0, 2.6)

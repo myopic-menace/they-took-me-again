@@ -45,6 +45,10 @@ const STORY := {
 	"libkey": "It opens the library, after hours.",
 	"boothkey": "It opens the projection booth, at the drive-in, by day.",
 	"transkey": "It opens the transmitter room, at WPUD.",
+	"barnkey": "It opens Circuit Barn, at night.",
+	"lylekey": "It opens Lyle's, at night.",
+	"washkey": "It opens Spin Doctor, at night.",
+	"comickey": "It opens The Longest Box, at night.",
 	"hanger": "It goes on top of the radio, in the basement.",
 	"camera": "For proof. {photo} takes a picture, any time I'm out walking.",
 	"torch": "For the dark. {torch} turns it on and off.",
@@ -146,6 +150,8 @@ static func carried() -> Array:
 	for k: String in Workshop.ORDER:
 		if Workshop.at("made_" + k) > 0: l.append("made:" + k)
 	if String(Snacks.box().get("carry", "")) != "": l.append("jar:" + String(Snacks.box().carry))
+	if Hum.num("got") > 0 and Hum.num("n") < Hum.FINDS.size(): l.append("hum:radio")
+	if not TownDays.letter().is_empty(): l.append("mail:letter")
 	return l
 
 
@@ -158,8 +164,12 @@ static func thing(id: String) -> Dictionary:
 				if q.id == k: return {"name": q.name, "words": "\"%s\"" % q.ask, "say": "I built it for %s. Take it over, and say hello." % q.who, "to": [G.place, "@" + q.who, q.who] if Game.me.place.things.has("@" + q.who) else []}
 		"made":
 			var q: Dictionary = Workshop.GADGETS[k]
-			var there: String = {"key": "Stor-Mor Storage, across from the bowling.", "hook": "the drainpipe on the side of the Gulp 'n' Go.", "whistle": "the hole in the hedge, in the park behind the diner.", "goggles": "Route 9, round the back of the falls.", "badge": "the beige door, at the far end of the mall.", "balloon": "the winch by the mast, up on WPUD Hill."}[k]
+			var there: String = {"key": "Stor-Mor Storage, across from the bowling.", "hook": "the drainpipe on the side of the Gulp 'n' Go.", "whistle": "the hole in the hedge, in the park behind the diner.", "goggles": "Route 9, around the back of the falls.", "badge": "the beige door, at the far end of the mall.", "balloon": "the winch by the mast, up on WPUD Hill."}[k]
 			return {"name": q.name, "words": q.norb, "say": ("It's for " if Workshop.at("part_" + k) == 0 else "It's done its job. It still works, at ") + there, "to": [q.at, q.gate, "there"]}
+		"mail":
+			return {"name": "Somebody's letter", "words": "It's addressed to %s. It isn't MINE. I haven't held it up to the light. Much." % TownDays.letter().to, "say": "Take it to %s. Street signs are on the corners, and the numbers go up toward the east." % TownDays.letter().to, "to": []}
+		"hum":
+			return {"name": "The radio, and the hanger", "words": "It's humming. It isn't MY hum.", "say": ("The strings cross. It's on the map." if Hum.num("met") else "Hold it to a telephone pole, and turn it till it's loudest. Two poles, a good way apart, and the strings cross."), "to": []}
 		"jar":
 			return {"name": Snacks.find(k)[1], "words": "It's in a jar. It's moving.", "say": "Somebody in town has a craving for one of these. Ask people about snacks.", "to": []}
 	if id == "postcard" and int(G.cases.get("postcard", 0)) < 0: return {"name": G.ITEMS[id][0], "words": G.ITEMS[id][1], "say": "She's read it. She let me keep hold of it. Just to keep.", "to": []}

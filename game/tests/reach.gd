@@ -38,7 +38,7 @@ func go():
 		for dd in p.doors: dd.lock=""
 		for id in load("res://prints.gd").LIST: # pinned to a wall, and not across a door or a window
 			var l = load("res://prints.gd").LIST[id]
-			if l[1] == n and p.edges.get(Vector3i(l[3], l[4], 0 if l[2] == "n" else 1), {}).get("kind", "") != "wall": print(id, " isn't on a wall"); failed = true
+			if l[1] == n and p.edges.get(Vector3i(l[3], l[4], 0 if l[2] == "n" else 1), {}).get("kind", "") not in ["wall", "board"]: print(id, " isn't on a wall"); failed = true
 		for q in load("res://stakeout.gd").LIST: # his lawn chairs, all of them
 			if q.place == n: p.put("lawnchair", q.chair[0], q.chair[1], q.chair[2], {}, {"id": "so_" + q.id, "free": true, "reach": 1.3})
 		load("res://notices.gd").furnish(p)
@@ -73,8 +73,11 @@ func go():
 			if p.hits(Vector3(c.x*.5+.25,0,c.y*.5+.25),0.24): stuckc+=1
 		for id in p.things:
 			var t=p.things[id]; var ok=false
-			for c in seen:
-				if Vector2(c.x*.5+.25-t.at.x,c.y*.5+.25-t.at.z).length()<t.reach+0.35: 
+			var r := int(ceilf((t.reach + 0.35) * 2)) + 1
+			var mid := Vector2i(floori(t.at.x * 2), floori(t.at.z * 2))
+			for i in (2 * r + 1) * (2 * r + 1): # the bits of floor round it
+				var c := mid + Vector2i(i % (2 * r + 1) - r, i / (2 * r + 1) - r)
+				if seen.has(c) and Vector2(c.x*.5+.25-t.at.x,c.y*.5+.25-t.at.z).length()<t.reach+0.35: 
 					var a=Vector3(c.x*.5+.25,0,c.y*.5+.25)
 					if t.has("door") or p.clear(a,t.at+(a-t.at).limit_length(t.get("near",.1))): ok=true;break
 			if not ok:
@@ -84,6 +87,7 @@ func go():
 			for j in range(int(pen["in"].position.y * 2), int(pen["in"].end.y * 2)):
 				for i in range(int(pen["in"].position.x * 2), int(pen["in"].end.x * 2)):
 					if pen.shut and not seen.has(p.cell(p.nearest_free(Vector3(i * .5 + .25, 0, j * .5 + .25)))): bad.append("shut in at %d, %d" % [i, j])
+		bad.append_array(load("res://extras/closed.gd").wrong(p))
 		for k in p._still.get_children(): # bars and fences stop him
 			if k.has_meta("kind") and k.get_meta("kind") in p.BARS and not p.hits(k.position, 0.1): bad.append("walks through " + k.get_meta("kind"))
 		for h in load("res://loot.gd").HATS:

@@ -135,7 +135,7 @@ static func _throw(s: Story) -> void:
 	await Workshop.say(s, [["The Clerk", "..."], ["Princess", "..."], ["Mr. Business", "..."], ["Gravy", "BALL."], ["Buddy", "Steady."], ["Gravy", "BALL. BALL. IT'S THE BALL."], ["Buddy", "Eleven generations. My father sat here. He used to tell us about the arc of it."], ["Norb", "Do you want me to..."], ["Buddy", "If it isn't any trouble."]])
 	g.set_hour(17.0)
 	var n := 0
-	var said := ["Gravy's got it. Gravy's run right through the hedge with it. There's a Gravy shaped HOLE.", "Mr. Business brought it back. He wants a receipt.", "Princess can't get her mouth round it. She's PUSHING it. With her FACE. Nobody's allowed to say anything.", "The Clerk's got it. She's never run before. She's got ears. I didn't know she had EARS.", "Buddy went. With the hip. He didn't even think about it.", "They've stopped having turns. It's just a lot of dog, coming at me, with a ball in it."]
+	var said := ["Gravy's got it. Gravy's run right through the hedge with it. There's a Gravy shaped HOLE.", "Mr. Business brought it back. He wants a receipt.", "Princess can't get her mouth around it. She's PUSHING it. With her FACE. Nobody's allowed to say anything.", "The Clerk's got it. She's never run before. She's got ears. I didn't know she had EARS.", "Buddy went. With the hip. He didn't even think about it.", "They've stopped having turns. It's just a lot of dog, coming at me, with a ball in it."]
 	while true:
 		Sound.play("whoosh")
 		await g.wait(0.7)

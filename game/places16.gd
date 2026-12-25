@@ -63,7 +63,7 @@ static func airport(p: Place) -> void:
 	p.put("hp_poster", 30.0, 14.1, 0, {"t": "NO", "u": "gum. seriously", "c": "a83a3a"}, u("ap_p3", "A poster", "\"NO GUM. SERIOUSLY.\" There's a photo. I wish there wasn't.", {"free": true}))
 	p.put("bin", 34.8, 24.8)
 	# baggage claim
-	p.put("hp_carousel", 21.6, 8.4, 0, {}, u("ap_bags", "The carousel", "One suitcase. It's been round so many times it's got a favorite BIT."))
+	p.put("hp_carousel", 21.6, 8.4, 0, {}, u("ap_bags", "The carousel", "One suitcase. It's been around so many times it's got a favorite BIT."))
 	p.put("hp_poster", 15.0, 4.1, 0, {"t": "LOST IT?", "u": "it grows back", "c": "8a5ac8"}, u("ap_p4", "A poster", "\"LOST IT? IT GROWS BACK.\" My LUGGAGE?", {"free": true}))
 	p.put("hp_cart", 31.0, 6.0, 90)
 	p.put("washer", 28.6, 4.7, 0, {}, u("ap_towels", "Washing machines", "It's full of towels. Hundreds of towels. What are they WIPING?"))
@@ -84,7 +84,7 @@ static func airport(p: Place) -> void:
 	p.put("plant", 57.0, 25.0)
 	p.put("hp_poster", 38.2, 14.1, 0, {"t": "LANDED", "u": "on my shoulders", "c": "3a9a8a"}, {"free": true})
 	# gate one: the cockpit
-	p.put("hp_mirror", 41.6, 4.3, 0, {}, u("ap_window", "The windshield", "It's got bulbs all round it. I can't see OUT. I can only see some GUY."))
+	p.put("hp_mirror", 41.6, 4.3, 0, {}, u("ap_window", "The windshield", "It's got bulbs all around it. I can't see OUT. I can only see some GUY."))
 	p.put("hp_seat", 41.6, 7.4, 0, {}, u("ap_seat", "The captain's chair", "It's got a LEVER. It's got a FOOTREST. It's the most comfortable thing I've ever been frightened of."))
 	p.put("hp_tray", 44.8, 6.0, 0, {}, u("ap_tray", "The instruments", "Eleven combs in blue water. They're all at the same HEIGHT. That's altitude."))
 	p.put("basin", 45.8, 9.4, 270)

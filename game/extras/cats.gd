@@ -1,10 +1,12 @@
 class_name Cats
 extends RefCounted
-## Five cats who live round about, and none of them is his. They move on every few minutes: there's always one in the
-## basement, always a couple on Maple Street, and one further out. Nothing depends on them. They're just nice to see.
+## Five cats who live round about, and none of them is his. They're hard to come by: now and then ONE of them is out, somewhere
+## that suits it, a little out of the way, for a while. Nobody says where, and nothing depends on it. Once he's met all five
+## there's an evening when they've all come to his (and on Cat Day).
 ## Ash can't stand it if somebody else gets the attention, Margot yells, Magnus chases string (and his tail), Chip rolls
 ## about, and Alice gets into things.
-## Kept in Extras.box("cats"): "met" {who: how many times he's said hello}, "pile" how often he's seen them all at once.
+## Kept in Extras.box("cats"): "met" {who: how many times he's said hello}, "pile" how often he's seen them all at once, "now"
+## [which while this is, who's out, which of its spots], "nowt" how many whiles since anybody was.
 
 const KEEPS := ["cats"]
 const WHO := ["ash", "margot", "magnus", "chip", "alice"]
@@ -37,17 +39,24 @@ const FACTS := [
 	"Cats sleep most of the day. So does everybody who's ever cracked a CASE.",
 	["pudding", "Two people in a doorway each step aside. The SAME side. It's the oldest dance there is."],
 ]
-## Where they like to be: [x, z]. They end up on the nearest bit of floor.
-const SPOTS := {
-	"basement": [[4.2, 5.4], [6.4, 4.6], [6.2, 7.2], [3.9, 3.9], [7.6, 6.8]],
-	"pudding": [[19.5, 36.9], [27.0, 37.2], [36.0, 37.2], [47.0, 37.2], [22.0, 43.4], [34.0, 43.6], [60.0, 37.2], [68.0, 43.6]],
-	"mall": [[41, 20], [58, 26]], "lake": [[36, 28], [30, 24]], "fair": [[31, 22.4], [48, 22.4]], "farm": [[24, 32], [40, 20]], "east": [[24, 30], [46, 30]], "longbox": [[5.4, 3.4], [7.8, 3.4]], "up_town": [[13.0, 18.6], [27.0, 18.6], [18.0, 40.0], [7.0, 14.2]],
+## Where each of them goes: [place, x, z], or [place, a lot or one of the GROUNDS in Streets, and how far from its corner].
+## They end up on the nearest bit of floor. The first is for a town that hasn't got its new streets yet.
+const HAUNTS := {
+	"ash": [["pudding", 22.0, 43.4], ["fair", 31.0, 22.4], ["longbox", 5.4, 3.4], ["pudding", "big_park", 57.0, 24.0], ["pudding", "B6", 12.0, 10.0], ["pudding", "community", 2.0, 16.5]], # wherever there'd be people looking
+	"margot": [["pudding", 34.0, 43.6], ["mall", 41.0, 20.0], ["up_town", 18.0, 40.0], ["pudding", "church", 17.5, 37.0], ["pudding", "radio", 36.5, 14.5], ["pudding", "middle", 2.0, 19.0]], # wherever it carries
+	"magnus": [["pudding", 68.0, 43.6], ["lake", 36.0, 28.0], ["up_town", 7.0, 14.2], ["pudding", "C5", 12.0, 10.0], ["pudding", "P5", 12.0, 10.0], ["pudding", "M1", 12.0, 10.0]], # yarn, socks, rope, fishing line
+	"chip": [["pudding", 19.5, 36.9], ["lake", 30.0, 24.0], ["farm", 24.0, 32.0], ["pudding", "small_park", 40.0, 38.0], ["pudding", "garden", 25.0, 16.0], ["pudding", "big_park", 80.0, 38.0]], # grass, and room
+	"alice": [["pudding", 60.0, 37.2], ["mall", 58.0, 26.0], ["east", 46.0, 30.0], ["pudding", "storage", 46.5, 16.0], ["pudding", "grocery", 46.5, 16.0], ["pudding", "C3", 12.0, 10.0]], # where there's something to get into
 }
-const FAR := ["mall", "lake", "fair", "farm", "east", "longbox", "up_town"]
-const TURN := 420.0 # how long they stay in one place
+const HOME := [[4.2, 5.4], [6.4, 4.6], [6.2, 7.2], [3.9, 3.9], [7.6, 6.8]] # when they've all come to his
+const TURN := 1500.0 # how long one stays out, or nobody does
+const OUT := 0.55 # how often there's anybody at all
+const DRY := 3 # but never longer than this many whiles in a row without
+const PARTY := 9 # and this often, once he's met them all, it's everybody at his
 
 static var here := {} # who's in this place now: {who: {node, body, mode, t, ...}}
 static var _at: Place
+static var _look := 0.0
 
 
 static func box() -> Dictionary: return Extras.box("cats")
@@ -59,24 +68,48 @@ static func met() -> Dictionary:
 
 
 static func medal(id: String) -> bool: return (id == "cats_all" and met().size() >= 5) or (id == "cats_pile" and int(box().get("pile", 0)) > 0)
-static func left() -> Array: return [["Cats he's met", met().size(), 5, "They move about. There's always one near home.", "Somebody's cat is on Maple Street."]]
+static func left() -> Array: return [["Cats he's met", met().size(), 5, "They turn up when they like. It's never when you're looking.", "I saw a tail go around a corner."]]
 static func called(who: String) -> String: return who.capitalize() if met().has(who) else STRANGER[who]
 
 
-## Who's where, for these few minutes: {place: [who, ...]}
-static func plan(turn: int) -> Dictionary:
-	var r := RandomNumberGenerator.new()
-	r.seed = hash([turn, "cats"])
-	if met().size() >= 5 and turn % 4 == 3: return {"basement": WHO.duplicate()} # all of them, at his
-	var l := ["margot", "magnus", "chip", "alice"]
-	for i in range(3, 0, -1):
-		var j := r.randi_range(0, i)
-		var k: String = l[i]
-		l[i] = l[j]
-		l[j] = k
-	var d := {"basement": [l[0]], "pudding": [l[1], l[2]], FAR[r.randi_range(0, FAR.size() - 1)]: [l[3]]}
-	d["basement" if r.randf() < 0.35 else "pudding"].append("ash") # wherever somebody might get petted
-	return d
+## Which while this is.
+static func turn_() -> int: return int(G.seconds / TURN)
+
+
+## Who's out just now, and where: [who, which of its spots], or nobody. It's settled once for each while, and saved, so going
+## back in and out doesn't bring another one.
+static func due(g: Game) -> Array:
+	var b := box()
+	if b.get("now") is Array and int(b.now[0]) == turn_(): return [] if str(b.now[1]) == "" else [str(b.now[1]), int(b.now[2])]
+	var who := ""
+	var spot := 0
+	if randf() < OUT or int(b.get("nowt", 0)) >= DRY:
+		var fresh := WHO.filter(func(k: String) -> bool: return not met().has(k))
+		who = (fresh if not fresh.is_empty() and randf() < 0.75 else WHO).pick_random()
+		var l := range(HAUNTS[who].size()).filter(func(i: int) -> bool: return open(HAUNTS[who][i], g))
+		var near := l.filter(func(i: int) -> bool: # more often than not it's this end of town, or he'd never see one
+			var q: Array = HAUNTS[who][i]
+			return g.place != null and g.norb != null and q[0] == g.place.key and spot_at(q).distance_to(g.norb.position) < 130.0)
+		spot = (near if not near.is_empty() and randf() < 0.6 else l).pick_random()
+	b["nowt"] = 0 if who != "" else int(b.get("nowt", 0)) + 1
+	b["now"] = [turn_(), who, spot]
+	return [] if who == "" else [who, spot]
+
+
+static func spot_at(q: Array) -> Vector3:
+	if not q[1] is String: return Vector3(q[1], 0, q[2])
+	var c: Vector2i = (Streets.GROUNDS[q[1]][0] as Rect2i).position if Streets.GROUNDS.has(q[1]) else Streets.corner(q[1])
+	return Vector3(c.x + q[2], 0, c.y + q[3])
+
+
+## Whether there's such a place yet, and he could be in it.
+static func open(q: Array, _g: Game) -> bool:
+	if q[1] is String: return Streets.out(q[1])
+	return q[0] == "pudding" or q[0] == "longbox" or G.did("been_" + q[0])
+
+
+## Whether they've all come to his.
+static func all_home() -> bool: return RealDays.today() == "cats" or met().size() >= 5 and (int(box().get("pile", 0)) == 0 or turn_() % PARTY == PARTY - 1)
 
 
 static func out_(g: Game) -> bool:
@@ -84,29 +117,45 @@ static func out_(g: Game) -> bool:
 
 
 static func people(p: Place) -> void:
-	if Game.me == null or not SPOTS.has(p.key): return
+	if Game.me == null: return
+	here = {}
+	_at = p
+	_clear(p)
+	if out_(Game.me): _settle(Game.me, p)
+
+
+static func _clear(p: Place) -> void:
 	for who: String in WHO: p.remove("cats_" + who)
 	if p.has_meta("cats"):
 		for n: Variant in p.get_meta("cats"): if is_instance_valid(n): n.queue_free()
 	p.set_meta("cats", [])
+
+
+static func _settle(g: Game, p: Place) -> void:
+	if p.key == "basement" and all_home():
+		for i in 5: add(p, WHO[i], p.nearest_free(Vector3(HOME[i][0], 0, HOME[i][1])))
+		if int(box().get("piled", -1)) != turn_(): box()["pile"] = int(box().get("pile", 0)) + 1
+		box()["piled"] = turn_()
+		return
+	var d := due(g)
+	if d.is_empty() or HAUNTS[d[0]][d[1]][0] != p.key: return
+	add(p, d[0], p.nearest_free(spot_at(HAUNTS[d[0]][d[1]])))
+
+
+## He can be in town for hours. When it's somebody else's turn, they change over while he isn't there to see.
+static func _change(g: Game) -> void:
+	if not out_(g) or g.place.key != "pudding" or Bike.carries(): return
+	var b := box()
+	if b.get("now") is Array and int(b.now[0]) == turn_(): return
+	var me := g.norb.position
+	for who: String in here: if is_instance_valid(here[who].node) and here[who].node.position.distance_to(me) < SEEN: return
 	here = {}
-	_at = p
-	if out_(Game.me): bring(p, plan(int(G.seconds / TURN)).get(p.key, []), int(G.seconds / TURN))
+	_clear(g.place)
+	var d := due(g)
+	if not d.is_empty() and spot_at(HAUNTS[d[0]][d[1]]).distance_to(me) > SEEN: _settle(g, g.place)
 
 
-static func bring(p: Place, l: Array, turn: int) -> void:
-	var from := absi(hash([turn, p.key]))
-	var pile := l.size() == 5
-	var spot := Vector3.ZERO
-	for i in l.size():
-		var who: String = l[i]
-		var q: Array = SPOTS[p.key][(from + i * 3) % SPOTS[p.key].size()]
-		var at := Vector3(q[0], 0, q[1])
-		if who == "ash" and i > 0 and not pile: at = spot + Vector3(1.1, 0, 0.4) # next to whoever's here
-		at = p.nearest_free(at)
-		spot = at
-		add(p, who, at)
-	if pile: box()["pile"] = int(box().get("pile", 0)) + 1
+const SEEN := 45.0
 
 
 static func add(p: Place, who: String, at: Vector3) -> void:
@@ -184,12 +233,17 @@ static func pose(c: Dictionary, k: String) -> void:
 
 
 static func tick(g: Game, dt: float) -> void:
-	if here.is_empty() or _at != g.place: return
+	if _at != g.place: return
+	_look -= dt
+	if _look <= 0.0:
+		_look = 4.0
+		_change(g)
 	for who: String in here:
 		var c: Dictionary = here[who]
 		if not is_instance_valid(c.node):
 			here = {}
 			return
+		if c.node.position.distance_to(g.norb.position) > 40.0: continue
 		c.t -= dt
 		live(g, who, c, dt)
 		if g.place.things.has("cats_" + who): g.place.things["cats_" + who]["at"] = c.node.position
@@ -263,10 +317,10 @@ static func live(g: Game, who: String, c: Dictionary, dt: float) -> void:
 		"ash": if far < 6.0: face(n, off, dt) # is anybody looking?
 		"margot":
 			if far < 7.0: face(n, off, dt)
-			if c.t <= 0.0 and far < 8.0 and g.busy == 0:
+			if c.t <= 0.0 and far < 18.0 and not g.tied(): # she's heard before she's seen
 				c.t = randf_range(9.0, 16.0)
 				Sound.play("meow", -9.0 - far, 0.85)
-				g.bark(Fresh.of(YELLS), n)
+				if far < 8.0: g.bark(Fresh.of(YELLS), n)
 		"magnus":
 			if c.t <= 0.0:
 				c.mode = "spin"
@@ -427,51 +481,74 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 
 
 static func robot(g: Game) -> void:
+	var clock := G.seconds
+	var outs := 0
 	var seen := {}
-	for turn in 60: # everybody turns up, and there's always somebody near home
-		var d := plan(turn)
-		if d.get("basement", []).is_empty(): push_error("ROBOT FAILED no cat in the basement")
-		if d.get("pudding", []).size() < 2: push_error("ROBOT FAILED no cats on the street")
-		for k: String in d: for who: String in d[k]: seen[who + k] = true
-		if d.values().reduce(func(n: int, l: Array) -> int: return n + l.size(), 0) != 5: push_error("ROBOT FAILED lost a cat: %s" % d)
-	for who: String in WHO: if not seen.has(who + "pudding") or not seen.has(who + "basement"): push_error("ROBOT FAILED %s never comes" % who)
-	for k: String in SPOTS:
-		if k == "longbox" and not g.places.has("pudding"): await g.go("pudding", "porch")
-		await g.go(k, g.get_place(k).spots.keys()[0])
-		g.ui.fade(0.0, 0.0)
-		var rolls := 0
-		for i in SPOTS[k].size() * 2:
-			people(g.place)
-			for who: String in WHO: g.place.remove("cats_" + who)
+	for t in 400: # not often, and never two at once
+		G.seconds = clock + t * TURN
+		var d := due(g)
+		if d != due(g): push_error("ROBOT FAILED it changed its mind")
+		if d.is_empty(): continue
+		outs += 1
+		seen[d[0]] = int(seen.get(d[0], 0)) + 1
+		if not open(HAUNTS[d[0]][d[1]], g): push_error("ROBOT FAILED %s is somewhere that isn't there" % d[0])
+	if outs < 160 or outs > 290: push_error("ROBOT FAILED they're out %d times in 400" % outs)
+	if seen.size() < 5: push_error("ROBOT FAILED somebody never comes: %s" % seen)
+	print("CATS out %d times in 400, %s" % [outs, seen])
+	if all_home(): push_error("ROBOT FAILED they've all come, and he hasn't met them")
+	await g.go("pudding", "porch")
+	for who: String in WHO:
+		for q: Array in HAUNTS[who]:
+			if q[1] is String and not Streets.out(q[1]): continue
+			if g.place.key != q[0]:
+				if q[0] == "longbox": await g.go("pudding", "porch")
+				await g.go(q[0], g.get_place(q[0]).spots.keys()[0])
+				g.ui.fade(0.0, 0.0)
+			var p := g.place
+			var bad := func(why: String) -> void: push_error("ROBOT FAILED %s, %s: %s" % [who, q, why])
+			_clear(p)
 			here = {}
-			bring(g.place, ["chip", "margot", "ash"] if i % 2 else ["alice", "magnus", "ash"], i)
-			for who: String in here:
-				var way := g.place.path(g.norb.position, here[who].home)
-				if way.is_empty() or way[-1].distance_to(here[who].home * Vector3(1, 0, 1)) > 1.2: push_error("ROBOT FAILED can't walk to %s in %s, at %s" % [who, k, here[who].home])
-			if here.has("chip"): g.norb.position = g.place.nearest_free(here.chip.home + Vector3(2.5, 0, 0)) # she only does it for company
+			_at = p
+			var at := p.nearest_free(spot_at(q))
+			box()["now"] = [turn_(), "", 0] # and nobody else
+			add(p, who, at)
+			var c: Dictionary = here[who]
+			if at.distance_to(spot_at(q)) > 2.6: bad.call("that's a long way from it, %s" % at)
+			if q[0] == "pudding" and p.room_of(at) >= 0: bad.call("it's indoors")
+			var way := p.path(p.nearest_free(p.spots.values()[0]), at)
+			if way.is_empty() or way[-1].distance_to(at) > 1.0: bad.call("he can't walk to it")
+			g.norb.position = p.nearest_free(at + Vector3(2.5, 0, 0)) # she only does it for company
+			var rolls := 0
 			for t in 300:
 				tick(g, 0.05)
-				if here.has("chip"): # over she goes, but not into anything
-					rolls += int(here.chip.mode == "roll")
-					if g.place.hits(here.chip.node.position, 0.12): push_error("ROBOT FAILED Chip's in the wall in %s, at %s" % [k, here.chip.node.position])
-				if here.has("magnus") and here.magnus.home.distance_to(here.magnus.node.position) > 0.3: push_error("ROBOT FAILED Magnus is wandering off in %s" % k)
-			for who: String in here: # and if he's standing where one of them is, it moves
-				if who == "alice": continue
-				var c: Dictionary = here[who]
+				rolls += int(c.mode == "roll")
+				if who == "chip" and p.hits(c.node.position, 0.12): bad.call("in the wall at %s" % c.node.position)
+				if who == "magnus" and c.home.distance_to(c.node.position) > 0.3: bad.call("wandering off")
+			if who == "chip" and rolls == 0: bad.call("no room to roll")
+			if who != "alice": # and if he's standing where it is, it moves
 				c.mode = ""
 				g.norb.position = c.node.position * Vector3(1, 0, 1)
 				for t in 40: tick(g, 0.05)
-				var off: Vector3 = (c.node.position - g.norb.position) * Vector3(1, 0, 1)
-				if off.length() < 0.42: push_error("ROBOT FAILED he's standing in %s in %s" % [who, k])
-				if c.node.position.y > 0.1 or g.place.hits(c.node.position, 0.12): push_error("ROBOT FAILED %s got out of his way into something in %s" % [who, k])
-			for who: String in here.keys():
-				await use(g.story, "cats_" + who)
-				for t in 100: tick(g, 0.05)
-				if here[who].node.position.y > 0.6: push_error("ROBOT FAILED %s has taken off" % who)
-		if rolls == 0: push_error("ROBOT FAILED no room for Chip in " + k)
+				if ((c.node.position - g.norb.position) * Vector3(1, 0, 1)).length() < 0.42: bad.call("he's standing in it")
+				if c.node.position.y > 0.1 or p.hits(c.node.position, 0.12): bad.call("it got out of his way into something")
+			await use(g.story, "cats_" + who)
+			for t in 100: tick(g, 0.05)
+			if c.node.position.y > 0.6: bad.call("it's taken off")
 	if not medal("cats_all"): push_error("ROBOT FAILED he hasn't met them all: %s" % [met()])
-	if plan(3).basement.size() != 5: push_error("ROBOT FAILED they never all come")
 	await g.go("basement", "room")
-	for who: String in WHO: g.place.remove("cats_" + who)
-	bring(g.place, WHO, 3)
-	if not medal("cats_pile") or here.size() != 5: push_error("ROBOT FAILED no pile")
+	if not medal("cats_pile") or here.size() != 5: push_error("ROBOT FAILED they haven't all come")
+	for who: String in ["magnus", "chip"]: # and somebody's jealous
+		await use(g.story, "cats_" + who)
+		for t in 100: tick(g, 0.05)
+	G.seconds += TURN * (PARTY - turn_() % PARTY)
+	await g.go("pudding", "porch")
+	if all_home(): push_error("ROBOT FAILED they never go home")
+	# in town for hours: they change over, but never where he can see it
+	var came := 0
+	for t in 40:
+		G.seconds += TURN
+		tick(g, 5.0)
+		if here.is_empty(): continue
+		came += 1
+		if here.values()[0].node.position.distance_to(g.norb.position) < SEEN and Streets.STAGE > 0: push_error("ROBOT FAILED one came out of nowhere")
+	print("CATS came %d times in 40 while he was in town" % came)

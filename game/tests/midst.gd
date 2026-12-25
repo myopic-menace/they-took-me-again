@@ -65,6 +65,7 @@ func _ready() -> void:
 	await hidden()
 	await away()
 	await news()
+	await held()
 	print("MIDST PASSED" if bad == 0 else "MIDST FAILED: %d" % bad)
 	Game.leave(0 if bad == 0 else 1)
 
@@ -177,3 +178,35 @@ func news() -> void:
 	G.seconds += Pace.CARD + 1.0
 	check(not Pace.hush(g.story), "and then the town goes on")
 	for who: String in Life.PASSING: check(Life.PASSING[who].size() >= 6, "%s has enough to say" % who)
+
+
+## A scene that never lets go of him, in a street where somebody's always walking by.
+func held() -> void:
+	await jump("after")
+	await g.go("pudding", "porch")
+	await g.ui.fade(0.0, 0.0)
+	await read_on()
+	for c: Dictionary in g.life.crew: g.place.drop(c.p.who)
+	g.life.crew.clear()
+	var them := g.place.person("Dot", g.norb.position.x + 4.0, g.norb.position.z + 1.0)
+	var strolls := func() -> void:
+		if is_instance_valid(them): them.speed = 1.4
+	get_tree().process_frame.connect(strolls)
+	await frames(60)
+	g.lock()
+	var t := 0
+	while g.busy > 0 and t < 60 * 30:
+		await frames(1)
+		t += 1
+	check(g.busy == 0, "somebody forgot to let go of him, and he's free after %.0f s, with a passer-by about" % (t / 60.0))
+	await frames(300)
+	g.story.now = g.story.now.duplicate()
+	g.story.now["on"] = {"@Dot": func() -> void: g.lock()}
+	g.story.use("@Dot")
+	t = 0
+	while (g.busy > 0 or t < 5) and t < 60 * 30:
+		await frames(1)
+		t += 1
+	check(g.busy == 0 and t < 60 * 8, "and after using something, %.0f s" % (t / 60.0))
+	get_tree().process_frame.disconnect(strolls)
+	g.place.drop("Dot")

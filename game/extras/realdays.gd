@@ -35,7 +35,7 @@ const MOVES := {"mom": [5, 0, 2], "dad": [6, 0, 3], "clocks": [11, 0, 1], "thank
 const DAYS := {
 	"newyear": {"note": "New year. Same robe.", "say": ["The watch says January first. It's a whole new YEAR.", "I've made one resolution. It's to stop making resolutions. I've already BROKEN it."],
 		"town": {"Mom": "Happy New Year, sweetie! Did you make a resolution? I put \"air the basement\" down for you.", "Wanda": "New year, sugar? Then it's a new pie. It's the same pie. But it's got a new attitude.",
-			"Sheriff Buckley": "Happy New Year, son. No arrests so far. It's my best year yet.", "Regular Steve": "HAPPY NEW YEAR. I ALSO WENT ROUND THE SUN. I DID NOT GET OUT.",
+			"Sheriff Buckley": "Happy New Year, son. No arrests so far. It's my best year yet.", "Regular Steve": "HAPPY NEW YEAR. I ALSO WENT AROUND THE SUN. I DID NOT GET OUT.",
 			"Mrs. Hendershot": "January first, is it? I'll need a new notebook. I've been saving one with a cat on.", "Kiran": "Happy New Year, dude. I'm going to finish a game this year. Like, one.",
 			"Dot": "New year. The hot dogs aren't. But the year is.", "Ms. Quill": "Happy New Year, Mr. Plunkett. Your fines have had a birthday.", "Gus": "Year's in.", "Brad": "New year, new me, bro. I'm keeping the old hair."}},
 	"groundhog": {"note": "It saw its shadow. It also saw ME.", "say": ["It's February second. There's a man in a top hat asking a RODENT about the weather.", "And nobody's laughing. They're writing it DOWN. And I'M the odd one."],
@@ -102,7 +102,7 @@ const DAYS := {
 			"Sheriff Buckley": "I'm thankful it's quiet. ...Why'd you make that face, son? What have you DONE?", "Regular Steve": "I AM THANKFUL FOR EVERYTHING. I MADE A LIST. IT IS A LIST OF EVERYTHING.",
 			"Mrs. Hendershot": "I'm thankful for sheer curtains, Norbert. And for you. You never close yours.", "Gus": "Turkeys got out.", "Dot": "We're open. We're always open. I'm thankful for the chair."}},
 	"eve": {"note": "Christmas Eve. They put the lights up. I only MENTIONED it.", "say": ["My watch just beeped. It's December twenty fourth. It's Christmas EVE.", "The town's calendar says October. But the town's calendar's run by the TOWN.", "I trust the watch. It came out of a CEREAL box. It's got nothing to gain."],
-		"town": {"Mom": "Christmas Eve? Is it? Well, if your watch says so, sweetie. ...I'll get the boxes down. I'll call round and tell everybody.", "Wanda": "Your mom called, sugar. Christmas Eve, she says. I've put a hat on the pie.",
+		"town": {"Mom": "Christmas Eve? Is it? Well, if your watch says so, sweetie. ...I'll get the boxes down. I'll call around and tell everybody.", "Wanda": "Your mom called, sugar. Christmas Eve, she says. I've put a hat on the pie.",
 			"Sheriff Buckley": "I hear it's Christmas Eve. I've put the lights on the car, son. They were already on the car. But now they're FESTIVE.", "Regular Steve": "IT IS THE NIGHT THE FAT MAN COMES DOWN THE PIPE. I HAVE LEFT HIM A SANDWICH AND A WAY OUT.",
 			"Mrs. Hendershot": "I had October down, Norbert. I've crossed it out. I used PEN. I hope you're sure.", "Kiran": "Dude, it's Christmas Eve? I haven't got anybody anything. ...Do you want a cable?",
 			"Dot": "Christmas Eve. That's when they all come in for batteries. I'd better find the batteries.", "Ms. Quill": "Merry Christmas Eve, Mr. Plunkett. You may talk at a normal volume. Until five.",

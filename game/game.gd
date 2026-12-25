@@ -664,17 +664,51 @@ func _lights_on(dt: float) -> void:
 	ui.fade(0.0, 0.4)
 
 
+## Who's about anyway, and would be walking whether there was a scene on or not: they were at it while he was free.
+var _abroad := {}
+var _abroad_t := 0.0
+func _passers(dt: float) -> void:
+	if busy > 0: return
+	_abroad_t -= dt
+	if _abroad_t > 0.0: return
+	_abroad_t = 0.5
+	_abroad.clear()
+	for p: Variant in place.folk.values():
+		if is_instance_valid(p) and p.speed > 0.0: _abroad[p.get_instance_id()] = true
+
+
+var least := 0 # the fewest things that have held him since Story._held began to look
+
+
 ## A safety net. If a scene's over and forgot to let go of him, nobody should have to quit to get out of it. Every scene says
 ## something, moves somebody or has a page up long before this runs out.
 var _held := 0.0
+var _kept_for := 0.0
 func _let_go(dt: float) -> void:
-	if busy == 0 or robot and _robot.life_on or ui.talk.visible or ui.over.get_child_count() > 0 or ui.black.color.a > 0.05 or norb.speed > 0.0 or story._busy_enter \
-			or place.folk.values().any(func(p: Variant) -> bool: return is_instance_valid(p) and p is Person and p.speed > 0.0 and p.visible and not life.crew.any(func(c: Dictionary) -> bool: return is_same(c.p, p))):
+	_passers(dt)
+	if busy == 0 or robot and _robot.life_on or ui.talk.visible or ui.over.get_child_count() > 0 or ui.black.color.a > 0.05 or norb.speed > 0.0 or story._busy_enter:
 		_held = 0.0
+		_kept_for = 0.0
 		return
-	_held += dt
-	if _held < 15.0: return
+	_kept_for += dt # and nobody walks across a room for as long as this without a word
+	if somebody_moves(): _held = 0.0
+	else: _held += dt
+	if _held < 15.0 and _kept_for < 40.0: return
+	_free_him()
+
+
+## Somebody's on the move near him who's part of what's going on, and not just passing by.
+func somebody_moves() -> bool:
+	for p: Variant in place.folk.values():
+		if is_instance_valid(p) and p is Person and p.speed > 0.0 and p.visible and not _abroad.has(p.get_instance_id()) and p.position.distance_to(norb.position) < 25.0 \
+				and not life.crew.any(func(c: Dictionary) -> bool: return is_same(c.p, p)): return true
+	return false
+
+
+## Whatever was still holding him, isn't.
+func _free_him() -> void:
 	_held = 0.0
+	_kept_for = 0.0
 	push_warning("nobody let go of him: busy %d, in %s, at %s, %s" % [busy, G.step_id, place.key, story._doing])
 	if robot: push_error("ROBOT FAILED: nobody let go of him, in %s, %s" % [G.step_id, story._doing])
 	busy = 0
@@ -686,6 +720,7 @@ func _let_go(dt: float) -> void:
 
 func loose() -> void:
 	busy = maxi(0, busy - 1)
+	least = mini(least, busy)
 	free_for = 0.0
 
 
@@ -1264,6 +1299,9 @@ func _draw_cone(q: Dictionary, reach: float) -> void:
 
 func _lecture(dt: float) -> void:
 	if story.now.has("horde"): return # it squirts, on mornings like that
+	if Bike.on:
+		if not tied() and Input.is_action_just_pressed("g_lecture"): Bike.ring(self)
+		return
 	var on := Input.is_action_pressed("g_lecture") and not tied() and locker == ""
 	if G.hero == "Goose":
 		if on and Input.is_action_just_pressed("g_lecture"): Flock.honk(self)
@@ -1341,6 +1379,7 @@ func _process(dt: float) -> void:
 	free_for += dt
 	Sound.air(_air(), 1.0 if weather.amount < 0.3 else 0.35)
 	_puffing = false
+	Bike.watch(self, dt)
 	if not tied():
 		_move(dt)
 		if norb: _excuse_me(dt)
@@ -1381,7 +1420,7 @@ func _process(dt: float) -> void:
 	var eye := stage.watch
 	var to := (eye.global_position if eye and is_instance_valid(eye) else norb.position) + Vector3(0, 0.8, 0)
 	if not (eye and is_instance_valid(eye)):
-		to += norb.facing() * minf(norb.speed, 3.0) * 0.18
+		to += Bike.look(dt) if Bike.on else norb.facing() * minf(norb.speed, 3.0) * 0.18
 	stage.focus = stage.focus.lerp(to, 1.0 - exp(-dt * 5.0))
 	RenderingServer.global_shader_parameter_set("player_at", norb.position)
 	torch.light_energy = lerpf(torch.light_energy, (3.0 if G.did("torch_on") else 0.0) * (1.0 if sin(Time.get_ticks_msec() * 0.011) > -0.985 else 0.4), 0.3)
@@ -1403,7 +1442,7 @@ func _process(dt: float) -> void:
 	ui.clock.text = "%d:%02d %s" % [(hh + 11) % 12 + 1, int(fmod(hour, 1.0) * 60), "AM" if hh < 12 else "PM"] if place.sky and place.key not in ["home", "hill", "lake", "fair"] or place.key == "basement" else {"home": "HALF PAST GOO", "moon": "STILL THURSDAY", "mall": "ALWAYS NOON", "hill": "LATE", "lake": "BUG O'CLOCK", "fair": "TENDER O'CLOCK", "office": "OFFICE HOURS", "plant": "TOUR TIME", "airport": "NOW BOARDING", "sim": "12:00 12:00", "noir": "8:14, STILL", "lint": "LAUNDRY DAY", "dream": "ZZZ O'CLOCK", "school": "PAST THE BELL", "under": "3:33 AM", "zib": "HALF PAST GOO", "con": "HUMAN O'CLOCK"}.get(place.key, Extras.table("PLACES").get(place.key, {}).get("clock", "??:??"))
 	if busy == 0 and ui.over.get_child_count() == 0:
 		Hints.tick(self, dt)
-		var bit := Hints.one(self, dt)
+		var bit := "" if Bike.on else Hints.one(self, dt)
 		if bit != "" and ui.hints.text != bit:
 			ui.hints.text = bit
 			ui.hint_box.reset_size()
@@ -1436,6 +1475,9 @@ func _move(dt: float) -> void:
 	if s.length() < 0.1 and route.is_empty(): _running = false
 	var run := (_running if Settings.run_on else Input.is_action_pressed("g_run")) and not norb.sneaking
 	run = run and G.fizz > 0.05 and Wind.can(self)
+	if Bike.on:
+		Bike.ride(self, dt, run)
+		return
 	var pace := Traits.pace(run, norb.sneaking)
 	if run: pace *= Wind.pace(self)
 	if story.now.has("slow"): pace *= float(story.now.slow.call())
@@ -1537,7 +1579,7 @@ func _reach() -> void:
 	if not tied() and locker == "":
 		var best := 90.0
 		for id: String in place.things:
-			var d := _in_reach(id)
+			var d := _in_reach(id) + (0.6 if id == Bike.THING else 0.0) # whatever it's parked by comes first
 			if d < best and story.usable(id):
 				best = d
 				near = id
@@ -1552,7 +1594,7 @@ func _reach() -> void:
 		ui.prompt.visible = not tied()
 		ui.prompt_label.text = "%s  Step out" % Controls.key("use")
 		_prompt_at(norb.position + Vector3(0, 2.3, 0))
-	elif near != "":
+	elif near != "" and not (Bike.on and Bike.speed > 3.0):
 		ui.prompt.visible = ui.over.get_child_count() == 0
 		ui.prompt_label.text = "%s  %s" % [Controls.key("use"), story.verb(near)]
 		_prompt_at(place.things[near].at + Vector3(0, 2.05 if near.begins_with("@") else _top_of(place.things[near]), 0))
@@ -1595,6 +1637,7 @@ func _tint(n: Node3D, a: float) -> void:
 func use(id: String) -> void:
 	if tied() or not place.things.has(id):
 		return
+	Bike.leave(self)
 	var q: Dictionary = place.things[id]
 	norb.face_to(q.at)
 	Sound.play("tick", -10.0)
@@ -1640,6 +1683,7 @@ func _unhandled_input(e: InputEvent) -> void:
 	if not playing or tied() or norb == null or ui.over.get_child_count() > 0:
 		return
 	Hints.pressed(e, self)
+	if Bike.pressed(self, e): return
 	if e.is_action_pressed("g_use"):
 		if locker != "":
 			locker = ""

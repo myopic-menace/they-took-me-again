@@ -32,6 +32,13 @@ func _ready() -> void:
 		if G.looked.has("nt_rake"): Notices.furnish(p)
 		Neighbors.people(p)
 		Town.people(p)
+		if p.key in ["pudding", "bk_woods"]:
+			G.hero = "Norb"
+			Back.people(p)
+		if p.has_meta("parks") or p.key in ["east", "bk_woods"]:
+			G.hero = "Norb"
+			G.hour = f[2].to_float()
+			Parks.people(p)
 		if RealDays.now_ != "":
 			RealDays.hang(p)
 			RealDays.put_out(p, RealDays.today())
@@ -41,6 +48,9 @@ func _ready() -> void:
 		var norb := p.person("Norb", at.x, at.z, 45)
 		norb.show_through()
 		p.enter(at)
+		if p.has_meta("parks"): # what tick() would do
+			Parks._glow(p, G.hour, at)
+			if p.key == "bk_woods": Parks._flicker(p, G.hour)
 		for k in 14: p.tick(0.1, at)
 		if f.size() > 4: p.reveal()
 		st.light(f[2].to_float())
