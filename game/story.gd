@@ -860,9 +860,13 @@ func _got(k: String) -> void:
 
 ## Case talk: like any talk, but a line with nobody saying it is a sound.
 func _case_talk(lines: Array) -> void:
+	var from := Vector3.INF
 	g.lock()
 	for l: Array in lines:
 		if l.size() > 2 and l[2] is String and not OnTheDay.fits(l[2]): continue
+		if l[0] == null and (l[1] as String).begins_with("at:"):
+			from = await _look_in(l[1].substr(3), from)
+			continue
 		if l[0] == null:
 			g.hush()
 			Sound.play(l[1])
@@ -877,6 +881,25 @@ func _case_talk(lines: Array) -> void:
 		await say(l[0], l[1])
 	g.hush()
 	g.loose()
+
+
+## [null, "at:freezer"] in the middle of a case's talk: he goes and looks at it, so he's seen what he says he's seen.
+## [null, "at:"] brings him back to where he was.
+func _look_in(what: String, from: Vector3) -> Vector3:
+	var was := g.norb.position
+	var to := from
+	if what != "":
+		if not g.place.things.has(what): return from
+		to = g.place.nearest_free(g.place.things[what].at + Vector3(0, 0, 1.1))
+	if not to.is_finite(): return from
+	g.hush()
+	await g.ui.fade(1.0, 0.25)
+	g.norb.position = to
+	if what != "": g.face(g.norb, g.place.things[what].node)
+	g.place.enter(to)
+	g.stage.focus = to + Vector3(0, 0.8, 0)
+	await g.ui.fade(0.0, 0.3)
+	return was if what != "" else Vector3.INF
 
 
 ## How many of these it takes before he sees it. It's what he's found that counts, and not how many cases he's closed.
@@ -2101,7 +2124,7 @@ func _two() -> Array:
 			g.ui.fade(0.0, 0.5)
 			await g.talk([["Norb", "(That was a VERY long red light. I got through capacitors, and most of resistors.)"], ["Norb", "(He said \"huh\" twice. I think that's how it STARTS, with people.)"]]),
 		"on": {"@Wanda": func() -> void:
-			await g.talk([["Wanda", "Norb, sugar, thank goodness. See that fella in the corner booth?"], [func() -> void: g.cam(Vector3(19.2, 0, 61.4), 7.0)], ["Norb", "BRAD. My nemesis."], ["Wanda", "He's been filming his pancakes for six hours. He won't leave. He keeps telling people the syrup's fake."], [func() -> void: g.cam_back()], ["Wanda", "I've seen what you do to people, hon. The talking. How their eyes go."],
+			await g.talk([["Wanda", "Norb, sugar, thank goodness. See that fella in the corner booth?"], [func() -> void: g.cam(Vector3(21.0, 0, 61.4), 7.0)], ["Norb", "BRAD. My nemesis."], ["Wanda", "He's been filming his pancakes for six hours. He won't leave. He keeps telling people the syrup's fake."], [func() -> void: g.cam_back()], ["Wanda", "I've seen what you do to people, hon. The talking. How their eyes go."],
 				["Norb", "It's called EDUCATION, Wanda."], ["Wanda", "I'll pay you eleven dollars to go educate that man until he stops."]])
 			done("hired")}},
 
@@ -2120,7 +2143,7 @@ func _two() -> Array:
 
 	{"id": "paid", "place": "pudding", "back": "diner", "goal": "Collect your wages from Wanda", "sub": "She's behind the counter, at the diner.", "at": "@Wanda", "need": ["paid"], "gives": ["cash"], "cast": func() -> void: _brad_booth("asleep"),
 		"on": {"@Wanda": func() -> void:
-			await g.talk([[func() -> void: g.cam(Vector3(19.2, 0, 61.4), 7.0)], ["Wanda", "Well, he didn't leave."], ["Norb", "But he's not TALKING."], [func() -> void: g.cam_back()], ["Wanda", "Best eleven dollars I ever spent."], ["Norb", "My first paycheck. I should frame it. I should spend it immediately."]])
+			await g.talk([[func() -> void: g.cam(Vector3(21.0, 0, 61.4), 7.0)], ["Wanda", "Well, he didn't leave."], ["Norb", "But he's not TALKING."], [func() -> void: g.cam_back()], ["Wanda", "Best eleven dollars I ever spent."], ["Norb", "My first paycheck. I should frame it. I should spend it immediately."]])
 			g.give("cash")
 			var k: Person = g.place.folk.get("Kiran")
 			if k == null:
@@ -2299,7 +2322,7 @@ func _lunch() -> void:
 
 func _brad_booth(pose := "sit") -> void:
 	_lunch()
-	var b := g.place.person("Brad", 18.6, 60.36, 0, pose)
+	var b := g.place.person("Brad", 21.0, 60.36, 0, pose)
 	if pose == "sit":
 		b.position.z = 60.5
 	b.turn(0.0, true)

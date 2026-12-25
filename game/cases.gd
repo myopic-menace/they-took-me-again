@@ -36,8 +36,8 @@ const TOWN := [
 		"doubt": {"mini": "turns:elbow", "then": [["Wanda", "You know what, sugar? You're wasted on that basement."], ["Norb", "Nobody ate them. Nobody's GOING to eat them. So what are they FOR?"]]},
 		"q": ["You're building something", "The chickens have unionized", "They're a very quiet AUDIENCE"], "right": 0,
 		"wrong": ["", "Good for them. No.", "They'd be the best one I've had since the karaoke, hon. No."],
-		"after": [["Wanda", "...You weren't supposed to look in the freezer."], ["Norb", "I DIDN'T look in the freezer."], ["Wanda", "Oh. Then there's nothing in the freezer."], ["Norb", "Wanda, there's a four foot TOWER in there. It's got TIERS."], ["Wanda", "It's structural, hon."],
-			["Norb", "Nobody stacks tenders like that. Not for lunch. That's a MONUMENT."], ["Wanda", "Here's your basket. And stay out of my freezer till Tuesday."]],
+		"after": [["Wanda", "...You weren't supposed to look in the freezer."], ["Norb", "I DIDN'T look in the freezer."], ["Wanda", "Oh. Then there's nothing in the freezer."], [null, "at:dinerfreezer"], [null, "creak"], ["Norb", "Wanda, there's a four foot TOWER in here. It's got TIERS."],
+			["Norb", "Nobody stacks tenders like that. Not for lunch. That's a MONUMENT."], [null, "at:"], ["Wanda", "It's structural, hon."], ["Wanda", "Here's your basket. And stay out of my freezer till Tuesday."]],
 		"truth": "Wanda has four hundred chicken tenders in her freezer. She hasn't eaten one. They're load bearing.", "end": "A tower of tenders, three tiers high. Holes drilled in the top. Thirty four of them."},
 
 	{"id": "fedora", "from": 1, "title": "The Fedora Copycat", "lead": "Somebody's putting fedoras on things. My look. MY look. And they're not even trilbies.",
