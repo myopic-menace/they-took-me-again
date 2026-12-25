@@ -4,6 +4,7 @@ extends RefCounted
 
 const CARD := Color("a9824f")
 const INK := Color("2a2420")
+const WHITE_CARD := Color("f8f4e8")
 
 
 static func v(x: float, y: float, z: float) -> Vector3:
@@ -180,6 +181,53 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			for i in 4: m.bar(v(-0.62 + i * 0.09, 0.82, 0.1), v(-0.6 + i * 0.09 + (i % 2) * 0.05, 1.12 + (i % 3) * 0.08, 0.1), 0.018, Color("4a9a5a"), 6, 0, 4, 0.004)
 			m.ball(v(-0.08, 1.14, 0.16), v(0.14, 0.09, 0.055), Color("f08a30"), 0, 0.15, 5, 8).tri(v(-0.2, 1.14, 0.16), v(-0.34, 1.24, 0.16), v(-0.34, 1.04, 0.16), v(0, 0, 1), v(0, 0, 1), v(0, 0, 1), Color("f0a040"), Vector2.ZERO, Vector2.ZERO, Vector2.ZERO, Vector2(0, 0.15))
 			m.ball(v(-0.0, 1.16, 0.205), v(0.022, 0.022, 0.014), INK, 0, 0, 3, 5).box(v(0, 0.55, 0.345), v(0.62, 0.12, 0.01), Color("c8a850")).say(v(0, 0.55, 0.352), v(0, 0, 0), "MR. PRENTISS", 0.075, INK)
+		"hs_in_suitcase": # with less in it every time, on a low table
+			m.size = v(1.2, 0.8, 0.7)
+			m.box(v(0, 0.4, 0), v(1.2, 0.06, 0.7), Color("7a5a3c"), 1)
+			for x: float in [-0.52, 0.52]: m.box(v(x, 0.19, 0), v(0.07, 0.38, 0.6), Color("5e4430"), 1)
+			var c := Color("4a6a80")
+			m.box(v(0, 0.53, 0), v(0.92, 0.2, 0.56), c)
+			if o.get("shut", false): m.box(v(0, 0.67, 0), v(0.92, 0.08, 0.56), c.lightened(0.08)).box(v(0, 0.6, 0.3), v(0.22, 0.05, 0.04), INK).box(v(0.3, 0.72, 0.1), v(0.18, 0.008, 0.1), Color("f0e8d4"))
+			else:
+				m.at(v(0, 0.63, -0.28), v(-14, 0, 0)).box(v(0, 0.26, 0), v(0.92, 0.52, 0.07), c.lightened(0.08)).box(v(0, 0.26, 0.04), v(0.82, 0.42, 0.01), Color("d8c8a8")).at()
+				m.box(v(0, 0.632, 0), v(0.84, 0.012, 0.48), Color("d8c8a8").darkened(0.2))
+				for i in int(o.get("left", 3)): m.soft(v(-0.27 + i * 0.27, 0.68, 0), v(0.25, 0.12, 0.4), 0.04, [Color("c86a4a"), Color("d8b860"), Color("6a8a6a")][i], 16, 0, 4, 6)
+		"hs_in_lift": # the buttons, and the hand that says which floor it is
+			m.size = v(1.5, 1.2, 0.3)
+			var brass := Color("c8a04a")
+			m.box(v(0, 1.05, 0), v(1.5, 2.1, 0.12), Color("5a2e28"), 1).box(v(0, 1.0, 0.07), v(0.62, 1.1, 0.03), brass)
+			for i in 5: m.at(v(-0.14, 0.62 + i * 0.19, 0.085), v(90, 0, 0)).cyl(v(0, 0, 0), 0.05, 0.05, 0.025, Color("fff0c0") if i <= int(o.get("at", 0)) else Color("7a6a50"), 0, 0.6 if i <= int(o.get("at", 0)) else 0.0, 8).at().say(v(0.1, 0.62 + i * 0.19, 0.09), v(0, 0, 0), ["1", "2", "3", "4", "R"][i], 0.12, INK)
+			for i in 9: m.at(v(-cos(PI * i / 8.0) * 0.42, 1.72 + sin(PI * i / 8.0) * 0.26, 0.075), v(0, 0, 0)).box(v(0, 0, 0), v(0.17, 0.05, 0.02), brass).at()
+			var a := PI * int(o.get("at", 0)) / 4.0
+			m.bar(v(0, 1.72, 0.1), v(-cos(a) * 0.36, 1.72 + sin(a) * 0.22, 0.1), 0.02, Color("f0ece0"), 0, 0, 5).ball(v(0, 1.72, 0.1), v(0.05, 0.05, 0.03), brass, 0, 0, 4, 6)
+		"hs_in_stars": # foil, on the wall and as high as he could reach
+			m.size = Vector3.ZERO
+			for i in 16:
+				var at := v(-3.6 + i * 0.5, 2.0 + (i * 7 % 5) * 0.1, 0.02)
+				if absf(at.x) < 1.3 and i % 2: at.y = 2.42
+				for t: float in [0.0, 45.0]: m.at(at, v(0, 0, t)).box(v(0, 0, 0), v(0.09, 0.09, 0.012), Color("fff4c0"), 0, 0.8).at()
+		"hs_in_vitrine": # an ordinary day, under glass
+			m.size = v(2.2, 1.0, 0.8)
+			m.box(v(0, 0.42, 0), v(2.2, 0.84, 0.8), Color("5a4634"), 1).box(v(0, 0.86, 0), v(2.1, 0.03, 0.7), Color("7a2e38"))
+			for x: float in [-1.07, 1.07]:
+				for z: float in [-0.37, 0.37]: m.box(v(x, 0.97, z), v(0.04, 0.24, 0.04), Color("c8a04a"))
+			for z: float in [-0.37, 0.37]: m.box(v(0, 1.09, z), v(2.18, 0.03, 0.04), Color("c8a04a"))
+			m.box(v(-0.75, 0.885, 0), v(0.12, 0.01, 0.42), Color("f4f0e4")).box(v(-0.3, 0.885, 0), v(0.26, 0.014, 0.18), Color("d8b878")).box(v(0.2, 0.885, 0), v(0.42, 0.02, 0.5), Color("dcd8cc")).box(v(0.2, 0.897, -0.12), v(0.34, 0.006, 0.08), INK)
+			for x: float in [-0.75, -0.3, 0.2, 0.75]: m.box(v(x, 0.885, 0.29), v(0.22, 0.012, 0.07), WHITE_CARD)
+			match int(o.get("new", 0)):
+				1: m.bar(v(0.6, 0.91, 0.05), v(0.92, 0.91, -0.08), 0.022, Color("e8b830"), 0, 0, 6)
+				2: m.box(v(0.75, 0.885, 0), v(0.28, 0.012, 0.14), Color("8ab0a0"))
+				3: m.cyl(v(0.75, 0.875, 0), 0.07, 0.07, 0.025, Color("3a342e"), 0, 0, 10)
+			m.box(v(0, 0.5, 0.405), v(1.0, 0.2, 0.01), Color("c8a04a")).say(v(0, 0.5, 0.415), v(0, 0, 0), "A WEDNESDAY", 0.12, INK)
+		"hs_in_map": # the house, and what it's doing in there
+			m.size = Vector3.ZERO
+			var up := int(o.get("up", 0))
+			m.box(v(0, 1.5, 0.02), v(2.6, 1.5, 0.04), Color("6a4a30"), 1).box(v(0, 1.5, 0.04), v(2.48, 1.38, 0.02), Color("7ab08a"))
+			m.box(v(0, 1.45, 0.055), v(1.5, 0.95, 0.012), Color("f0e8d4")).box(v(-0.05, 1.45, 0.063), v(0.025, 0.95, 0.008), INK).box(v(0.35, 1.4, 0.063), v(0.8, 0.025, 0.008), INK)
+			if up > 0: m.ball(v(-0.45, 1.45, 0.08), v(0.18, 0.08, 0.02), Color("9ab0c8"), 0, 0, 4, 8).ball(v(-0.38, 1.52, 0.08), v(0.1, 0.08, 0.02), Color("9ab0c8"), 0, 0, 4, 8)
+			if up > 1: m.ball(v(0.32, 1.66, 0.08), v(0.12, 0.12, 0.02), Color("f0a030"), 0, 0.2, 4, 10)
+			if up > 2: m.ball(v(0.35, 1.16, 0.08), v(0.16, 0.07, 0.02), Color("6a7080"), 0, 0, 4, 8)
+			if up > 3: m.at(v(1.0, 2.0, 0.08), v(0, 0, 9)).ball(v(0, 0, 0), v(0.16, 0.16, 0.02), Color("ffd040"), 0, 0.5, 4, 10).at().say(v(0, 0.87, 0.075), v(0, 0, 0), "TOMORROW: SOME", 0.12, INK, "hand")
 		"hs_in_fern": # as tall as he is, and it's got plans
 			var s: float = o.get("s", 1.0)
 			m.size = v(0.8 * s, 1.6 * s, 0.8 * s)
