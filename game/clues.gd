@@ -80,7 +80,7 @@ const GOT := {
 	"shapes": [0, "The sign says HELP W NTED. There's a BOOT for the A.", "He's been one man short since the spring.", "I decoded a whole shift. It just says AAAAA."],
 	"crow": [1, "\"PAID IN FULL. IN BOTTLE CAPS.\"", "About forty small gentlemen, in black coats.", "Every night, they come and SIT on him."],
 	"realm": [0, "Four hundred thousand hits, and nobody EVER said they'd felt one."],
-	"rumble": [0, "Nobody minded LOSING. They all wanted to talk about their machine."],
+	"rumble": [0, "Kiran asked who won. Somebody under the table told him."],
 	"ch7": [0, "Fourteen seasons. Rubber feet. Pie tins. One EMPTY drawer."],
 	"ch8": [0, "Nobody pushed him. He walked out by himself, and he WAVED."],
 	"ch9": [0, "He told me about Greg. Greg saw a light. NOBODY believed him."],

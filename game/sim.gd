@@ -321,7 +321,7 @@ func _shake() -> void:
 
 func _slides() -> void:
 	for i in 4:
-		if i != 2 and G.did(SLIDES[i]): _knob(i, true)
+		if i not in [1, 2] and G.did(SLIDES[i]): _knob(i, true)
 
 
 func _knob(i: int, on: bool) -> void:
@@ -347,21 +347,14 @@ func _slide(i: int) -> void:
 			await say("Mom", "NORBERT! ARE YOU WARM ENOUGH! HAVE YOU EATEN! ARE YOU WEARING THE GOOD SOCKS!")
 			await say("Norb", "TOO MUCH! TOO MUCH MOM! ...How's she that loud on THREE?")
 		1:
-			await say("Norb", "\"GRAVITY.\" That's just a suggestion, is it?")
-			g.norb.pose = "float"
-			var tw := g.create_tween()
-			tw.tween_property(g.norb, "position:y", 1.9, 1.4).set_trans(Tween.TRANS_SINE)
-			await tw.finished
-			await say("Norb", "I'm light! I'm a FEATHER! I haven't seen my FEET in years! They look TERRIBLE!")
-			tw = g.create_tween()
-			tw.tween_property(g.norb, "position:y", 0.0, 0.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-			await tw.finished
-			g.norb.pose = "lie"
-			Sound.play("slam")
-			g.stage.shake = 0.8
-			await g.wait(0.8)
-			g.norb.pose = "stand"
-			await say("Norb", "It SNAPS back. That should be on the LABEL.")
+			await say("Norb", "\"BEING RIGHT.\" It's at two PERCENT. I knew it. I KNEW somebody was holding me back.")
+			g.stage.shake = 0.5
+			Sound.play("ding")
+			await talk([["Norb", "There. A hundred. Blorb! The moon's a LID."], ["Blorb", "It is."], ["Norb", "...Pigeons run on batteries."], ["Blorb", "Two each."], ["Norb", "They put something in the TENDERS."], ["Blorb", "They do. It's love."],
+				["Norb", "..."], ["Norb", "Aren't you going to ARGUE?"], ["Blorb", "You're right. I should."], ["Norb", "I hadn't finished! I've got a PAMPHLET! There's a DIAGRAM!"], ["Blorb", "I don't need it. You're right."]])
+			await say("Norb", "...Put it back. Put it back to two. I've got nothing to DO in here.")
+			Sound.play("clunk")
+			_knob(1, false)
 		2:
 			await say("Norb", "\"NUMBER OF NORBS.\" It's set to one. Well. That's a WASTE.")
 			for k in 9:

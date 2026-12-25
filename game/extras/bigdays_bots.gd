@@ -32,11 +32,11 @@ const CASES := [
 	{"id": "rumble", "from": 2, "sticker": "toaster", "post": ["MACHINES SEEN FIGHTING", "Crowd of sixty \"cheered them on\"", "Kitchen appliances did battle at the old roller rink on Saturday. A toaster was thrown eleven feet. The winner, a vacuum cleaner, was returned to a house on Spoon Lane, where it did the stairs. Its owner's mother says it's never run better."], "title": "Rise Of The Machines", "lead": "Toasters are going missing. And mixers. And a perfectly good CROCKPOT. They're not being stolen. They're being RECRUITED.",
 		"stops": [
 			{"at": "microwave", "place": "pudding", "hint": "There's a gap on our kitchen counter, next to the microwave. That's where the TOASTER goes.", "talk": [["Norb", "It's gone. There's four little clean marks where it stood. And a WHEEL."], ["Norb", "And there's a note. \"GONE TO THE RINK. BACK BY NINE.\""], ["Norb", "..."], ["Norb", "The toaster left a NOTE."], ["Norb", "Dot's mixer went on Wednesday. Gus's crockpot went Friday. Nobody's TAKING them. They're walking OUT."], ["Norb", "I need somebody on the INSIDE. A machine I can trust. One that's never let me down."], ["Norb", "...I'll need my mother's vacuum."]], "story": "bdb_build"}],
-		"at": "pc", "place": "basement", "hint": "Write it up, on the computer. Susan's charging. She's EARNED it.", "talk": [["Norb", "Sixty people, in a cold rink, with a toaster on a string. I thought the machines had a PLAN."], ["Norb", "So what were they all really there for?"]],
-		"q": ["To see something get SMASHED", "So somebody'd ask how it WORKS", "The machines told them to"], "right": 1,
-		"wrong": ["They all brought a dustpan. And tape. They had more tape than HAMMERS.", "", "I asked the toaster. I asked it TWICE."],
-		"after": [["Norb", "Dolores spent two years on that hinge. In a garage. On her OWN. And there's nobody on her street who wants to hear about a hinge."], ["Norb", "And I said \"how's it do THAT?\", and she lit up like a... like a toaster."], ["Norb", "They don't come to fight. The fight's four minutes. They come for the bit AFTER, with the lids off."], ["Norb", "..."], ["Norb", "I've got a corkboard. It's got nine hundred bits of string. It'd be nice if somebody stayed for the LIDS."], [null, "tick"], ["Norb", "Mom does. Mom asks what's new on it every TUESDAY."]],
-		"truth": "The machines aren't rising. The worst one in the county's been driven all year by a four year old, under a table. They're just being shown to somebody. Everybody's got a thing in the garage. You only have to say \"how's it DO that?\" and then get comfortable.", "end": "The toaster's home. It's got a dent, a ribbon, and a look in its eye. Mom says to give it a day before I put any bread near it."},
+		"at": "pc", "place": "basement", "hint": "Everybody on the forum wants the RESULT. It's on the computer. Susan's charging. She's EARNED it.", "talk": [["Norb", "\"RUMBLE FINAL. WINNER:\" and then there's a box."]],
+		"q": ["SUSAN", "MURDER TRIANGLE", "ME"], "right": 2,
+		"wrong": ["She had him by the edge. Then I asked about a hinge. That's on MY record, not hers.", "He was in nine pieces, on a blanket. He looked very happy.", ""],
+		"after": [["Norb", "They've written back already. \"Who's ME?\""], ["Norb", "\"Undefeated since the spring. Three foot two. In bed by eight.\""]],
+		"truth": "The machines aren't rising. The worst one in the county's been driven all year by a four year old, under a table. He says \"vroom\". I've closed the file.", "end": "The toaster's home. It's got a dent, a ribbon, and a look in its eye. Mom says to give it a day before I put any bread near it."},
 ]
 ## What Susan can wear: name, what it says, then speed, grip, weight, bite, reach. Later ones are won.
 const PARTS := [
@@ -242,10 +242,10 @@ func open_pit() -> void:
 
 
 ## One fight, and what's said on either side of it. Says how it went.
-func bout(i: int) -> float:
+func bout(i: int, rule := "") -> float:
 	var q: Array = LADDER[i]
 	await talk([[q[0], q[7]]])
-	var k := await g.play(Pit.new({"i": i}))
+	var k := await g.play(Pit.new({"i": i, "rule": rule}))
 	if k < 0.5:
 		await talk([["Norb", "She let him have that one. She's POLITE."], [q[0], "Bring her over. I've got tape."]])
 		return k
@@ -268,12 +268,12 @@ func _after(l: Array) -> String:
 	return l[-1][3]
 
 
-func _fight(flag: String, i: int, before: Array, after: Array) -> void:
+func _fight(flag: String, i: int, before: Array, after: Array, rule := "") -> void:
 	if G.did(flag):
 		await hello(s, LADDER[i][0])
 		return
 	await talk(before)
-	await bout(i)
+	await bout(i, rule)
 	await talk(after)
 	s.done(flag)
 
@@ -298,7 +298,7 @@ func _steps() -> Array:
 			await talk([["Kiran", "WHOA. Hi. Testing. Whoa."], ["Norb", "Stay close, Susan. Don't tell anybody your VOLTAGE."]]),
 		"on": {
 			"@Marv": func() -> void: await _fight("bdb_w1", 0, [["Norb", "Is it... AWAKE?"], ["Marv", "He's plugged in. It's the same thing."]], [["Norb", "She PUSHED him. She's never pushed anybody."], ["Marv", "Look at his little springs! You want to see his springs?"], ["Norb", "...Yes. Yes, I DO."], ["Marv", "You're all right. So here's a tip. The triangle, in the corner. Dolores's. I've NEVER seen her touch the controls."]]),
-			"@Trish": func() -> void: await _fight("bdb_w2", 1, [["Trish", "Is that a VACUUM?"], ["Norb", "Is that a MAT?"], ["Trish", "...Fair."]], [["Trish", "Okay. Before you go in with the triangle. Watch her hands. She KNITS."], ["Norb", "During the FIGHT?"], ["Trish", "She did a whole sleeve in the spring."], ["Kiran", "Whoa! WHOA! And the final's gonna be, um, Susan! And... oh no."], ["Norb", "What do you mean, OH NO?"], ["Dolores", "Is it me, dear? Oh, good. I'll just take his cozy off."]])},
+			"@Trish": func() -> void: await _fight("bdb_w2", 1, [["Trish", "Is that a VACUUM?"], ["Norb", "Is that a MAT?"], ["Trish", "...Fair."], [null, "thump"], ["Kiran", "Whoa. Uh. Who leaned on the lights?"], ["Trish", "That'd be me."], ["Norb", "Leave them OFF. Susan's got a HEADLIGHT. She does under the BEDS."]], [["Trish", "Okay. Before you go in with the triangle. Watch her hands. She KNITS."], ["Norb", "During the FIGHT?"], ["Trish", "She did a whole sleeve in the spring."], ["Kiran", "Whoa! WHOA! And the final's gonna be, um, Susan! And... oh no."], ["Norb", "What do you mean, OH NO?"], ["Dolores", "Is it me, dear? Oh, good. I'll just take his cozy off."]], "dark")},
 		"after": func() -> void: await g.ui.fade(1.0, 0.6)},
 
 	{"id": "bdb_final", "aside": true, "no_cases": true, "place": RINK, "spot": "pit", "turn": 90.0, "hour": 20.4, "title": ["THE FINAL.", "Murder Triangle"], "goal": "Face Dolores", "sub": "She's knitted it a HAT.", "at": "@Dolores", "need": ["bdb_won"],
@@ -583,6 +583,7 @@ class Pit extends Mini:
 				for j in 19:
 					var p := R.position + Vector2(i * 20, j * 20)
 					var far := clampf((minf(p.distance_to(me.at), p.distance_to(it.at) + 60.0) - 95.0) / 150.0, 0.0, 0.86)
+					if absf(angle_difference(me.a, (p - me.at).angle())) < 0.38: far *= clampf((p.distance_to(me.at) - 220.0) / 160.0, 0.12, 1.0) # she's got a headlight
 					if far > 0.0: draw_rect(Rect2(a + p, Vector2(20, 20)), Color(0.02, 0.02, 0.05, far))
 		if rule != "": draw_string(Kit.bold, a + Vector2(440, 452), Bots.RULES[rule][0], HORIZONTAL_ALIGNMENT_RIGHT, 400, 18, Color(1, 1, 1, 0.6))
 		for w in 2:
