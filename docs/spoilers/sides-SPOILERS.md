@@ -236,6 +236,15 @@ end of the last, and it comes back to LIGHTHOUSE). He means to wake them up to i
 Maple Street: somebody who heard it all. It's his own basement window. He puts it out, can't sleep, puts it on again, and a long way off
 something goes twang. The bed goes in, and the microphone stays.
 
+## Inspected By 9 (sd_slips.gd)
+A chair on the sidewalk on Custard Street, on the East Side, with a slip on it: INSPECTED BY 9. He sits on it, and then the slip's on him.
+Three more, on Gravy Boulevard, Biscuit Street and Pickle Street, say 12, 4 (SORRY) and 9 again. He thinks there are twelve of them. It's the
+Man With A Tape Measure, and nine isn't who, it's when: he likes to be done by nine. Twelve, he slept in. Four, there was a goose.
+
+Norb gets the book: PASS or FAIL for any six of the 23 yards on the East Side, by a time (120 seconds). Late only means "ish". There's a reason
+for and against every one (WHY). The tags stay, and whoever lives there writes back, once. He gets asked about the first he failed, and then
+he inspects the inspector. His own slip says lean, fine, wobble, fine, and general attitude's been left blank.
+
 ## Mom's Shelf (momshelf.gd)
 In the front room, after the first finished side mission. Whatever he brings home goes through the wash in his coat, so Mom's put it out, with a card for each. She
 knows more than he thinks (she'd signed the slip before he finished asking), and she never says so. A new mission needs a line in `THINGS` and a shape in `_thing`.

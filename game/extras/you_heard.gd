@@ -35,6 +35,9 @@ const HEARD := {
 	"sd_four": {
 		"Sheriff Buckley": [["Sheriff Buckley", "I was at that game, son. I was in the band. All these years, I thought we lost."], ["Norb", "It's sixty one to seven, Dale."], ["Sheriff Buckley", "There's a second left."]],
 		"Gus": [["Gus", "Delmar's got his spoon back."], ["Norb", "How'd you know?"], ["Gus", "He had soup."]]},
+	"sd_slips": {
+		"Mrs. Hendershot": [["Mrs. Hendershot", "A man's measured my hedge, Norbert. He wrote \"PASSED\", and he left."], ["Norb", "By nine?"], ["Mrs. Hendershot", "By twenty past, dear. I've written that down as well."]],
+		"Dot": [["Dot", "Some fella put a slip on my hot dogs. \"WOBBLE: SOME.\""], ["Norb", "Did they PASS?"], ["Dot", "They've been here since Sunday, hon. They've passed everybody."]]},
 	"sd_awake": {
 		"Kiran": [["Kiran", "I had the radio on last night, man. For, like, a minute. And then it was Thursday."], ["Norb", "What did you think of it?"], ["Kiran", "There was a fly. I think I was the fly."]],
 		"Wanda": [["Wanda", "I heard you on the radio, sugar."], ["Norb", "How much of it?"], ["Wanda", "\"Attention.\""]],
