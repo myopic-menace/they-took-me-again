@@ -74,8 +74,8 @@ const LIST := [
 			["She's a WITCH", "You hit it, and it LIVED. Where I come from, that's a witch.", "You come from Maple Street."]],
 		"after": [["Dot", "Jar was my dad's. One over, off every job he did. Never had a thing come back. I figured it was luck, so I kept on."], ["Norb", "The whole town's running on one bolt less than it should be. It explains the SWINGS."]]},
 	{"id": "gus", "place": "farm", "who": "Gus", "chair": [22.6, 30.6, 230], "title": "The Leaning", "at": "6:10",
-		"from": "Tillery Farm. 6:10 AM. I've been up since 6:09. It's the worst thing I've ever done for the TRUTH.",
-		"log": [["6:11", "He's said good morning to a cow. The cow looked at ME.", {"turn": 200, "talk": 1.5}],
+		"from": "Tillery Farm. 6:10 AM. I've been up since SIX. It's the worst thing I've ever done for the TRUTH.",
+		"log": [["6:11", "He's tipped his hat to a cow. The cow looked at ME.", {"turn": 200, "talk": 1.5}],
 			["6:14", "He's leaning. That's all he's doing. It's going GREAT.", {"pose": "bored"}],
 			["6:20", "Still leaning. He's changed ELBOWS.", {"pose": "arms", "turn": 120}],
 			["6:26", "He's picked up some straw. He's looked at it. He's put it back where he GOT it.", {"pose": "hold", "turn": 60}],
@@ -155,8 +155,9 @@ const LIST := [
 ## What he writes when he missed it.
 const BLINKED := ["I blinked.", "I blinked. What did I MISS?", "Something happened. I was BLINKING.", "Betrayed. By my own EYELIDS.", "I blinked. It sounded IMPORTANT."]
 const DRY := ["They're so DRY.", "I can hear them CRACKING.", "I can't feel my eyes. I can feel EVERYTHING ELSE."]
-const PERFECT := "Not one blink. I've got every second of it. My eyes have their own PULSE."
-const ALL_SHUT := "I missed all of it. But I've got a FEELING."
+const PERFECT := ["Not one blink. I've got every second of it. My eyes have their own PULSE.", "All of it. In WRITING. The pencil's half the size it was.",
+	"I didn't miss a thing. I've got a cramp in my LOOKING.", "Every minute, in ink. My eyelids have asked for a day OFF.", "That's a full page, front and back. I could teach a CLASS."]
+const ALL_SHUT := ["I missed all of it. But I've got a FEELING.", "I've got five times, and next to every one it says \"BLINKED\". There's a pattern THERE, too."]
 const NOT_YET := "It's a lawn chair. It's facing somebody. I've got a feeling I'm going to need it."
 const GONE := "There's nobody there. I'll write that down. \"Nobody.\" That's the most suspicious one YET."
 const BUSY := "No time to sit. I never thought I'd SAY that."
@@ -166,6 +167,33 @@ static func find(id: String) -> Dictionary:
 	for q: Dictionary in LIST:
 		if q.id == id: return q
 	return {}
+
+
+## The same one, with the times in it moved to what the clock in the corner says. He writes down the EXACT time, so it had better be.
+static func by_the_clock(o: Dictionary, h: float) -> Dictionary:
+	if o.id == "norb" or o.place not in ["pudding", "farm", "east"]: return o # it's never any time at all in the others
+	var hm: PackedStringArray = str(o.at).split(":")
+	var by := roundi(h * 60.0) - (int(hm[0]) * 60 + int(hm[1]))
+	return str_to_var(_moved(var_to_str(o), by))
+
+
+static func _moved(t: String, by: int) -> String:
+	var re := RegEx.create_from_string("\\b(\\d{1,2}):(\\d\\d)\\b( [AP]M)?")
+	var to := ""
+	var from := 0
+	for m in re.search_all(t):
+		var at := posmod(int(m.get_string(1)) * 60 + int(m.get_string(2)) + by, 24 * 60)
+		to += t.substr(from, m.get_start() - from) + "%d:%02d" % [(at / 60 + 11) % 12 + 1, at % 60]
+		if m.get_string(3) != "": to += " AM" if at < 12 * 60 else " PM"
+		from = m.get_end()
+	return to + t.substr(from)
+
+
+## How long he sat there, in seconds of walking about.
+static func _took(o: Dictionary) -> float:
+	var a: PackedStringArray = str(o.at).split(":")
+	var b: PackedStringArray = str(o.log[-1][0]).split(":")
+	return posmod(int(b[0]) * 60 + int(b[1]) - int(a[0]) * 60 - int(a[1]), 12 * 60) / 60.0 * Hours.DAY
 
 
 ## His own twelve. The thirteenth isn't his.
@@ -210,6 +238,7 @@ static func sit(s: Story, id: String) -> void:
 	if p == null:
 		g.bark(GONE)
 		return
+	q = by_the_clock(q, g.hour)
 	var here := g.place
 	var was := {"at": p.position, "turn": p.rotation.y, "pose": p.pose}
 	var up := g.norb.position
@@ -226,6 +255,7 @@ static func sit(s: Story, id: String) -> void:
 	g.stage.want_zoom = 5.2
 	var saw := await g.play(m)
 	g.cam_back()
+	if q.id != "norb" and not g.robot and Hours.going(g): Hours.pass_(g, _took(q))
 	lens.queue_free()
 	if is_instance_valid(p) and p != g.norb:
 		p.speed = 0.0
@@ -234,9 +264,9 @@ static func sit(s: Story, id: String) -> void:
 		p.pose = "stand" if was.pose == "asleep" else was.pose
 	if saw >= 1.0:
 		G.looked["so_perfect"] = int(G.looked.get("so_perfect", 0)) + 1
-		await s.say("Norb", PERFECT)
+		await s.say("Norb", Fresh.of(PERFECT))
 	elif saw <= 0.0:
-		await s.say("Norb", ALL_SHUT)
+		await s.say("Norb", Fresh.of(ALL_SHUT))
 	var i := await g.ask(q.says.map(func(l: Array) -> String: return l[0]))
 	g.norb.pose = "stand"
 	if q.id != "norb":

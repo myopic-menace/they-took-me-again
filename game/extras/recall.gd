@@ -8,7 +8,7 @@ const AWAY := 4.0 * 3600.0 # how long he has to have been gone
 const STORY := [
 	["pie", "I solved the fortieth pie. NOBODY'S made me a plaque."],
 	["tune", "I fixed the radio with a coat hanger. And something ANSWERED."],
-	["waiting", "I got taken. They looked me in the EYE. For a whole minute."],
+	["waiting", "I got taken. They looked me in the EYE. For ELEVEN SECONDS."],
 	["pants", "I got put back. In somebody else's PANTS. They'd been ironed."],
 	["buy", "I had a job. For a DAY. I've got a camera, and I'm never doing it again."],
 	["post", "I got the photos, and I posted the proof. It went the way proof goes."],

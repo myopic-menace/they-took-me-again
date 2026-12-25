@@ -566,7 +566,7 @@ func _desk() -> void:
 	if i < 2: await talk([["Vleem", ["It was your number, sir.", "A little like you, sir. A little farther from the phone."][i]], ["Norb", "..."], ["Norb", "That was me."]])
 	await talk([["Wanda", "Sugar. You told them there was NOBODY?"], ["Norb", "I thought it was a TRAP."], ["Vleem", "It's only a correction, sir. There's a form. It's one line. It says \"I was\", and then you put what you were."]])
 	await _wrong()
-	await talk([["Norb", "\"I was wrong.\" There. It's in PEN."], ["Mrs. Hendershot", "10:52 AM. Norbert is wrong."], ["Norb", "You don't have to write it DOWN."], ["Mrs. Hendershot", "I've had that page ready since 1994, dear."],
+	await talk([["Norb", "\"I was wrong.\" There. It's in PEN."], ["Mrs. Hendershot", "{clock}. Norbert is wrong."], ["Norb", "You don't have to write it DOWN."], ["Mrs. Hendershot", "I've had that page ready since 1994, dear."],
 		["Vleem", "Lovely. Then I just need the responsible adult to sign them out."], ["Norb", "I TOLD you. She's in Niagara. She's in a LINE."], ["Vleem", "Not her, sir. The other one. The one she put."], ["Norb", "WHAT other one?"], ["Vleem", "There's always another one, when she's away. The beam can't pick them up. It's for safety. It goes right around."],
 		["Vleem", "It went around somebody last night, sir. In a basement. Twice."], ["Norb", "..."], ["Norb", "Who did she put?"], ["Vleem", "It'd be on her list."], ["Norb", "All she left ME was one that says \"Eat something.\""], ["Norb", "..."], ["Norb", "...Number eleven."]])
 	await g.play(play("gravy"))

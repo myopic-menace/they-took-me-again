@@ -662,7 +662,7 @@ const TOWN := [
 		"q": ["\"You've been waving at the Moon.\"", "\"You've been signaling the RUSSIANS.\"", "\"You owe the postage.\""], "right": 0,
 		"wrong": ["", "I'm ninety four, Norbert. I'm signaling for a sandwich.", "I'll owe it, then. Give it here."],
 		"after": [["Mrs. Hendershot", "\"Running late.\""], ["Mrs. Hendershot", "..."], ["Mrs. Hendershot", "He was late for his own BIRTH."], ["Norb", "He's got a good job. He's in customer service."], ["Mrs. Hendershot", "Is he eating?"], ["Norb", "There's a cheese counter."],
-			["Mrs. Hendershot", "9:14 PM. Norbert Plunkett did something kind. ...I'm putting that one in pen."]],
+			["Mrs. Hendershot", "{clock}. Norbert Plunkett did something kind. ...I'm putting that one in pen."]],
 		"truth": "Mrs. Hendershot isn't nosy. She's been looking up. She just had to look past me to do it.", "end": "The next page of her log's already filled in. \"TUESDAY, 8 PM. WEAR THE HAT. DON'T CRY. N.P.\""},
 
 	{"id": "smallstep", "from": 7, "title": "One Small Step, And Another One", "lead": "Two sets of footprints next to the lander. One's boots. The other's SLIPPERS. Who goes to the Moon in slippers?",
