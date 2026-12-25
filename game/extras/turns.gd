@@ -311,6 +311,18 @@ const SETS := {
 			["\"It's got legs! They weren't there before! They just came DOWN!\"", 1, "GAVE IT TWENTY MINUTES", "That's landing gear. If a turkey does that, you call a PRIEST.", "I told her that means it's done. She's going out there with a FORK."],
 			["\"My wife says to give it a poke, and see what comes out. I can't reach it. I'm on the roof.\"", 1, "TOLD HIM: DON'T OPEN IT UP", "The ROOF. Don't POKE it, sir! Not till it's LANDED!", "I told him to try a longer fork. He's asked his neighbor for a RAKE."]],
 		"won": "It's the same three answers. EVERY time. She's the best investigator this county's ever HAD."},
+	"tillery": {"kind": "pose", "title": "THE TRUTHHOUND_88 LOOKALIKE CONTEST", "by": "The Official Drawing. By Desmond.", "ask": "All I've got to do is look like ME. According to that DRAWING.",
+		"rounds": [["THE SIGH", [-1, -1, -1, -1], "I've never sighed like that in my LIFE. They're all standing UP."], ["THE POINT", [1, 0, -1, 1], "What am I pointing AT? Nobody's asked. That man in the front row's CRYING."], ["\"WELL, ACTUALLY\"", [-1, 1, 1, 1], "I went and did the FINGER. The whole room said it with me."]],
+		"slow": ["That's my REAL sigh! That's what it LOOKS like!", "I point with my ELBOW in! I've always pointed with my elbow in!", "I say it QUIETLY. I say it like a DOCTOR."],
+		"marks": [[9, 9, 3], [9, 10, 2], [10, 10, 2]], "third": ["\"He breathes in first. I've read about it.\"", "\"Too friendly.\"", "\"I've met him. He's taller.\""], "won": "Two of them loved me. Who's the one on the END? What's he got against me BEING me?"},
+	"putt": {"kind": "putt", "title": "HOLE NINE", "ask": "Around the rocks, and in between the TEETH. He blinks with his mouth. Everybody knows that.",
+		"tooth": ["That was a TOOTH. He didn't even flinch.", "The left tooth's a trap. I SAID it was a trap. I hit it anyway.", "He's CHEWING. He's chewing at me.", "That one had a crown on it. It RANG.", "I've flossed him. That's all I've DONE.", "He's smiling. He was painted like that. I don't CARE."],
+		"rest": ["I'm playing it from there. That's GOLF.", "It isn't level. NOTHING out here's level.", "I've been closer to the Moon. I've BEEN to the Moon."],
+		"one": "In ONE! IN ONE! Forty YEARS! Did anybody SEE that? Carl! CARL!", "won": "It's IN! Right down the THROAT! ...Why can I still hear it?", "lost": "He leaned DOWN. He leaned down, and he ATE it. That's in. I'm calling that IN."},
+	"growl": {"kind": "growl", "title": "GOOD NIGHT, WHOEVER YOU ARE", "ask": "There it goes. Same time EVERY night. It's rude not to answer.",
+		"says": [[[0.7], "Short one. That's \"hello\". I'm nearly sure it's \"hello\".", "Hello. We've said hello. My mother doesn't know about THIS."], [[1.6], "That's a long one. It's had a long DAY.", "Me too. I had to talk to a mailman."],
+			[[0.5, 0.5, 1.2], "That's a QUESTION. It went up at the end.", "I don't know what I just said yes to."], [[2.3], "That's the big one. It's got a whistle on the end. That's \"good night\".", "Good NIGHT. ...It bubbled. It's never BUBBLED before."]],
+		"no": ["It's gone quiet. I think I said something about its MOTHER.", "That wasn't a word. You can tell. It's thinking.", "I had something in my throat. PARDON me. Go again."], "won": "That's the best conversation I've had all WEEK."},
 }
 
 
@@ -335,6 +347,9 @@ static func play(which: String) -> Mini:
 		"torn": return TheLine.Torn.new(o)
 		"clips": return GiveItBack.Clips.new(o)
 		"harp": return GiveItBack.Harp.new(o)
+		"pose": return Doing.Pose.new(o)
+		"putt": return Doing.Putt.new(o)
+		"growl": return Doing.Growl.new(o)
 		"form": return RoastLine.Form.new(o)
 		"slide": return RoastLine.Slide.new(o)
 		"jacks": return RoastLine.Jacks.new(o)

@@ -167,7 +167,7 @@ const TOWN := [
 		"stops": [
 			{"at": "@Carl", "place": "east", "hint": "Ask Carl, in the golf hut at Putt-ing Falls on Route 9.", "talk": [["Norb", "Hole nine. What's the prize?"], ["Carl", "Don't know. Nobody's won it."], ["Norb", "What happens to the BALLS, Carl?"], ["Carl", "Clown gets 'em."]]},
 			{"at": "clown", "place": "east", "hint": "Play hole nine.", "talk": [["Norb", "Just you and me, Chuckles."]],
-				"play": {"title": "HOLE NINE", "yes": "ROLLING...", "no": "FORE.", "rounds": [["Line it up. The left tooth is a trap.", 0.22, 0.95], ["Wait for him to blink. He does blink.", 0.17, 1.15], ["Right down the throat.", 0.12, 1.3]]},
+				"mini": "turns:putt",
 				"then": [["Norb", "It went in! It's... still rolling. I can still hear it."], ["Norb", "It's been a full minute. That's a CHUTE. I'll send another one down. With a note on it. \"WHO'S THERE?\""], [null, "whoosh"], [null, "squeak"], ["Norb", "He SPIT it out. It's come back UP. There's an answer. It's typed."], ["Norb", "\"NOBODY.\" ...It's been STAMPED."]]},
 			{"at": "golfprizes", "place": "east", "hint": "Check the prize shelf in the golf hut.", "talk": [["Norb", "Hole nine's prize. A box. Wrapped. With a RIBBON."], ["Norb", "And a note: \"ALREADY CLAIMED\". By WHO? Nobody's ever WON it!"]]}],
 		"at": "@Carl", "place": "east", "hint": "Tell Carl where the balls go.", "talk": [["Carl", "Well? Where do they go?"]],
@@ -192,7 +192,7 @@ const TOWN := [
 		"stops": [
 			{"at": "@Desmond", "place": "east", "hint": "Sign in at the front desk of The Restless Inn, on Route 9.", "talk": [["Desmond", "Name for the badge?"], ["Norb", "TruthHound_88. THE TruthHound_88."], ["Desmond", "I've already given out four of those."], ["Norb", "FOUR?"], ["Desmond", "One of them had a better hat."]]},
 			{"at": "constage", "place": "east", "hint": "Enter the contest. The stage is at the back of The Pudding Room.", "talk": [["Norb", "Ladies and gentlemen. Prepare to be... reminded of me."]],
-				"play": {"title": "THE TRUTHHOUND_88 LOOKALIKE CONTEST", "yes": "UNCANNY.", "no": "TOO MUCH.", "rounds": [["Stand like yourself. Weight on the good sandal.", 0.22, 0.95], ["Push up the glasses. The slow way.", 0.17, 1.15], ["Now say \"well, ACTUALLY\".", 0.12, 1.3]]},
+				"mini": "turns:tillery",
 				"then": [["Desmond", "And in THIRD place... number six!"], ["Norb", "THIRD? I'm HIM!"], ["Desmond", "The judges didn't believe the walk."]]},
 			{"at": "mannequin", "place": "east", "hint": "Inspect the second-place mannequin.", "talk": [["Norb", "Second place. Beaten by a DUMMY. And it's got better posture."], ["Norb", "There's a sign-up sheet in its pocket. Forty names. \"PRACTICE ROUND. BRING YOUR OWN HAT.\" Practice for WHAT?"]]}],
 		"at": "@Desmond", "place": "east", "hint": "Ask Desmond who won. And WHY.", "talk": [["Norb", "Who took first place, Desmond?"], ["Desmond", "G. Tillery. Very moving. He did the sigh."], ["Norb", "Why's the whole town entering a contest to be ME?"]],
@@ -316,7 +316,7 @@ const TOWN := [
 
 	{"id": "forecast", "from": 4, "gift": "rainfedora", "title": "Thirty Five Years Of Showers", "lead": "Lonesome Lou's given the same forecast every morning since 1983. \"Showers.\" It's bone dry out there. He's not PREDICTING the weather. He's ORDERING it.",
 		"stops": [
-			{"at": "radio", "place": "basement", "hint": "Listen to the forecast, on the rig in the basement.", "talk": [["Lonesome Lou, radio", "And now the weather. Showers, starting at six. Clearing up by ten past."], ["Norb", "Ten PAST? Nobody knows that. Nobody knows when rain's going to STOP."], ["Norb", "Unless he's the one with his hand on the TAP."]]},
+			{"at": "radio", "place": "basement", "hint": "Listen to the forecast, on the rig in the basement.", "talk": [["Lonesome Lou, radio", "And now the weather. Showers, starting at six. Clearing up by ten past."], ["Norb", "Ten PAST? Nobody knows that. Nobody knows when rain's going to STOP."], ["Norb", "Unless he's the one with his hand on the FAUCET."]]},
 			{"at": "wxset", "place": "hill", "hint": "WPUD, up on the hill. Studio A. Find out where he keeps the weather.", "talk": [["Norb", "It's a TV. It says \"WEATHER\" on it. It's raining. On the TV."], ["Norb", "I just walked across that parking lot. I'm DRY. So where's THIS?"], ["Norb", "There's a gnome in it. There's a gnome in the corner of the WEATHER."]]},
 			{"at": "skycam", "place": "pudding", "hint": "The picture had a gnome in it. There's only one house with a gnome PROBLEM.", "talk": [["Norb", "\"WPUD SKYCAM 1.\" It's slipped. There's one screw left in it. It's been looking DOWN."], ["Norb", "It's not looking at the sky at all. It's looking at..."]]},
 			{"at": "sprinkler", "place": "pudding", "hint": "The skycam's pointing at Mrs. Hendershot's lawn. Be there at six in the MORNING, when the showers start.", "hours": [5.9, 6.4], "wait": 6.0, "early": "It's a lawn. It's DRY. If he says six, I want to be standing here at six.", "talk": [["Norb", "Every morning, at six. For ten minutes. Then it clears UP."], ["Norb", "Oh, Lou. Oh, LOU."]]}],
@@ -544,9 +544,9 @@ const TOWN := [
 
 	{"id": "gator", "from": 2, "title": "It's In The Pipes", "lead": "My toilet growled at me. I growled back. This has been going on for a YEAR.",
 		"stops": [
-			{"at": "toilet", "place": "pudding", "hint": "Upstairs bathroom. Approach with a plunger.", "talk": [["Norb", "There. Hear that? It's low. It's slow. It's got a WHISTLE at the end."], ["Norb", "That's not plumbing. That's BREATHING. I've got to get under this house."]]},
+			{"at": "toilet", "place": "pudding", "hint": "Upstairs bathroom. Approach with a plunger.", "talk": [["Norb", "There. Hear that? It's low. It's slow. It's got a WHISTLE at the end."]], "mini": "turns:growl", "then": [["Norb", "That's not plumbing. That's BREATHING. I've got to get under this house."]]},
 			{"at": "canalsign", "place": "under", "hint": "The hatch, in the basement laundry. The main drain's down there somewhere.", "talk": [["Norb", "\"NO FISHING. SHE DOESN'T LIKE IT.\""], ["Norb", "She. It's a SHE."]]},
-			{"at": "linda", "place": "under", "hint": "There's somebody in a deck chair.", "talk": [["Norb", "That's an alligator. That's an alligator, in a deck chair, reading a MAGAZINE."], ["Norb", "Nobody panic. I've got half a tender in my pocket. For emergencies. This is what it's FOR."]], "play": {"title": "FEED THE ALLIGATOR", "yes": "SNAP. PERFECT.", "no": "THAT WAS A SLEEVE.", "rounds": [["Hold out the tender. Let go at the right time.", 0.24, 0.8], ["She wants another. Let go SOONER.", 0.18, 1.05], ["Last one. She's looking at your hand.", 0.14, 1.25]]}, "then": [["Norb", "She took it so GENTLY. She's got better manners than ME."], ["Norb", "...She's patting the other deck chair. With her TAIL."]]}],
+			{"at": "linda", "place": "under", "hint": "There's somebody in a deck chair.", "talk": [["Norb", "That's an alligator. That's an alligator, in a deck chair, reading a MAGAZINE."], ["Norb", "Nobody panic. I've got half a tender in my pocket. For emergencies. This is what it's FOR."], [null, "munch"]], "then": [["Norb", "She took it so GENTLY. She's got better manners than ME."], ["Norb", "...She's patting the other deck chair. With her TAIL."]]}],
 		"at": "@Duke", "place": "under", "hint": "There's a man with a wrench. Ask him about the alligator.", "talk": [["Duke", "I see you've met Linda."], ["Norb", "LINDA?"]],
 		"q": ["\"You're breeding an ARMY of them.\"", "\"She's from SPACE. She's got the EYES for it.\"", "\"She WORKS here.\""], "right": 2,
 		"wrong": ["Just the one. She doesn't like a crowd.", "She's from the county fair.", ""],

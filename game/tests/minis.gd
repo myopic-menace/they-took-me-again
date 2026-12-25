@@ -165,6 +165,13 @@ func _ready() -> void:
 				for i in 600:
 					m.auto()
 					m.step(0.02)
+			elif m is Doing.Pose:
+				for i in 3: m.auto()
+				for i in 20: m.step(0.05)
+			elif m is Doing.Growl:
+				m.auto()
+				for i in 60: m.step(0.05)
+			elif m is Doing.Putt: m.step(0.4)
 			elif m is RoastLine.Form:
 				m.step(1.0)
 				for i in 5:
