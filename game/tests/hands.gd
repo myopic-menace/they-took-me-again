@@ -1423,8 +1423,10 @@ func photos() -> void:
 		g.photo()
 		await frames(6)
 		await read_on()
-		for i in 600:
-			if g.busy == 0: break
+		for i in 600: # and he takes it again, properly
+			if page() is FirstGames.Shot and not page().ended: page().end(1.0)
+			elif g.ui.talk.visible: await press(JOY_BUTTON_A)
+			elif g.busy == 0 and page() == null: break
 			await frames(1)
 	await there.call(g.place.things["gnome8"].at)
 	check(G.photos == ["gnome0"], "the farthest gnome is as odd as the first: %s" % [G.photos])
