@@ -13,7 +13,9 @@ func check(ok: bool, what: String) -> void:
 
 
 func secs(n: float) -> void:
-	for i in int(n * 30): await get_tree().process_frame
+	while n > 0.0: # however many frames that is
+		await get_tree().process_frame
+		n -= get_process_delta_time()
 
 
 ## Somebody who only wants to get on with it.

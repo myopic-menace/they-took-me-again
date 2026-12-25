@@ -56,7 +56,6 @@ static func learned() -> int:
 static func furnish(p: Place) -> void:
 	if p.key != "pudding" or not ready() or p.things.has("exmat"): return
 	p.put("exmat", MAT.x, MAT.z, 0, {}, {"id": "exmat", "name": "A mat", "free": true, "reach": 1.3})
-	p.spots["exmat"] = MAT + Vector3(0, 0, 0.3)
 
 
 ## The mat, when there isn't a case about it.
