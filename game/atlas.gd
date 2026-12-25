@@ -44,9 +44,9 @@ const WORLD := [
 	["basement", "My basement", Vector2(150, 330), "You're never far from it. In your heart."],
 	["under", "Under my basement", Vector2(150, 430), "Through the hatch, by Mom's laundry."],
 	["pudding", "Pudding Falls", Vector2(290, 250), "Up the stairs. Out the door. Sorry."],
-	["up_town", "Upper Pudding", Vector2(395, 222), "The east end of Maple Street, on foot."],
+	["up_town", "Upper Pudding", Vector2(395, 222), "The turn just past Circuit Barn, on foot."],
 	["bk_woods", "Out Back", Vector2(212, 206), "The gap in the trees, by the library."],
-	["farm", "Tillery Farm", Vector2(130, 180), "The west end of Maple Street, on foot."],
+	["farm", "Tillery Farm", Vector2(130, 180), "The turn by the house, on foot."],
 	["east", "Route 9", Vector2(470, 330), "The Number 9, from Gravy Boulevard."],
 	["mall", "Pudding Plaza", Vector2(620, 260), "The Number 9."],
 	["hill", "WPUD Hill", Vector2(520, 194), "The Number 9. It goes up."],
@@ -233,6 +233,7 @@ func _here() -> void:
 		if not Life.WHO.has(id):
 			var f: Vector3 = place.folk[id].position
 			sheet.draw_circle(spot(f.x, f.z), 4, Color("5a7a4a"))
+	Hum.sketch(self)
 	var st := Game.me.story
 	var me := Game.me.norb.position
 	var here := spot(me.x, me.z)

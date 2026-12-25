@@ -83,7 +83,7 @@ const TOWN := [
 
 	{"id": "numbers", "from": 3, "title": "The Numbers Station", "lead": "Every morning at six, a voice on the radio reads out numbers. \"Seven. Nine. Four. Eggs. Milk. Four.\"",
 		"stops": [
-			{"at": "tapes", "hint": "Circuit Barn sells blank tapes, at the east end of Maple Street. Some of them aren't.", "talk": [["Norb", "Tape forty one. Not blank. \"Seven. Nine. Four. Eggs. Milk.\" It's a woman. She sounds... disappointed."], ["Norb", "And a sound behind her. A little clink. Porcelain. Like somebody dusting a GNOME."]]},
+			{"at": "tapes", "hint": "Circuit Barn sells blank tapes, east on Maple Street, past the square. Some of them aren't.", "talk": [["Norb", "Tape forty one. Not blank. \"Seven. Nine. Four. Eggs. Milk.\" It's a woman. She sounds... disappointed."], ["Norb", "And a sound behind her. A little clink. Porcelain. Like somebody dusting a GNOME."]]},
 			{"at": "idaboard", "hint": "Get a look at Mrs. Hendershot's board. Her house is next to yours, and the back room's where she keeps it.", "talk": [["Norb", "A microphone. A sixty foot antenna, disguised as a clothesline. And a code book. \"EGGS. MILK. PRUNES.\""], ["Norb", "Prunes. What does PRUNES mean? Is that a CITY?"]]}],
 		"at": "@Mrs. Hendershot", "hint": "Confront Mrs. Hendershot.", "talk": [["Norb", "I've heard your broadcasts, Ida. If that IS your name."], ["Mrs. Hendershot", "It's on the mailbox, Norbert."], ["Norb", "What are the numbers?"]],
 		"q": ["Launch codes", "Your shopping list", "My weight, over time"], "right": 1,
@@ -116,7 +116,7 @@ const TOWN := [
 
 	{"id": "bingo", "from": 7, "title": "Bingo Is Canceled", "lead": "The bingo hall's been shut for six years. \"NUMBERS MISSING\". Which numbers?",
 		"stops": [
-			{"at": "bingodoor", "hint": "Try the bingo hall, at the east end of Gravy Boulevard.", "talk": [["Norb", "Locked. Curtains shut. But there's glitter under the door."], ["Norb", "Nobody has glitter by ACCIDENT. Well. Everybody has glitter by accident. That's how glitter works."]]},
+			{"at": "bingodoor", "hint": "Try the bingo hall, on Gravy Boulevard, east of the lanes.", "talk": [["Norb", "Locked. Curtains shut. But there's glitter under the door."], ["Norb", "Nobody has glitter by ACCIDENT. Well. Everybody has glitter by accident. That's how glitter works."]]},
 			{"at": "swampfile", "hint": "There must have been a police report. The Sheriff's filing cabinet, on Maple Street.", "talk": [["Norb", "Bingo, bingo... \"STOLEN: ONE NUMBER THREE. ONE NUMBER FOUR. SUSPECT: SWAMP GAS.\""], ["Norb", "A three and a four. Why would anybody need a three and a four?"], ["Sheriff Buckley", "Couldn't say, Norbert. Really could NOT say."]]}],
 		"at": "@Sheriff Buckley", "hint": "Tell the Sheriff what happened to the numbers.", "talk": [["Sheriff Buckley", "You've got that look again, son."], ["Norb", "The three and the four, Dale. I know what they are."]],
 		"q": ["A date. The third of April.", "Somebody needed a big 34", "Thirty four more to go"], "right": 1,
@@ -175,7 +175,7 @@ const TOWN := [
 		"stops": [
 			{"at": "bradcar9", "place": "east", "hint": "Brad's yellow hatchback is outside The Restless Inn, on Route 9.", "talk": [["Norb", "Brad's car. Parking slip: Room 6. A blanket. Nine empty batteries. And a book: \"So You've Seen A Light\"."], ["Norb", "Research, Brad? Know thy enemy?"]]},
 			{"at": "room6", "place": "east", "hint": "Knock on Room 6.", "cast": true, "talk": [["Norb", "Room service."], ["Brad", "I didn't order anything."], ["Norb", "It's... tenders."], ["Brad", "...What kind?"], ["Norb", "DINO."], ["Brad", "Hang on. Hang on, I'm coming."]]},
-			{"at": "bradcam", "place": "east", "hint": "Look round Brad's room.", "talk": [["Norb", "A camera. Pointed at the sky. Nine hundred hours of SKY."], ["Brad", "Dude. Where are the tenders?"], ["Norb", "There are no tenders, Brad. There never WERE. What's all this?"]]}],
+			{"at": "bradcam", "place": "east", "hint": "Look around Brad's room.", "talk": [["Norb", "A camera. Pointed at the sky. Nine hundred hours of SKY."], ["Brad", "Dude. Where are the tenders?"], ["Norb", "There are no tenders, Brad. There never WERE. What's all this?"]]}],
 		"at": "@Brad", "place": "east", "hint": "Ask Brad what he's doing here.", "talk": [["Brad", "It's for a video. It's a bit. It's a debunking bit."]],
 		"q": ["You're a spy for the Bureau", "You're behind on rent", "You BELIEVE"], "right": 2,
 		"wrong": ["I sent them my CV. They sent back a sticker.", "I mean, yeah. But that's not why.", ""],
@@ -546,7 +546,7 @@ const TOWN := [
 	{"id": "lost", "from": 7, "title": "Lost And Found", "lead": "Things I've lost: nine umbrellas, a retainer, and most of 2003. They didn't stop EXISTING. They went SOMEWHERE.",
 		"stops": [
 			{"at": "lostdesk", "place": "under", "hint": "Lower Maple Street, under the basement. Right at the far end. \"Lost Property\".", "talk": [["Norb", "\"RING ONCE. IF YOU'VE LOST THE BELL, SHOUT.\""], ["Norb", "HELLO?"], ["Doris", "Take a number, hon."], ["Norb", "It says nine thousand and four."], ["Doris", "You're next."]]},
-			{"at": "lostshelf3", "place": "under", "hint": "Doris says have a look round. Try the far shelf.", "talk": [["Norb", "That's my retainer. That's my library card. That's my imaginary FRIEND. Hello, Gary."], ["Norb", "It's ALL here. Everything anybody in this town ever dropped, or left, or gave up on."]]},
+			{"at": "lostshelf3", "place": "under", "hint": "Doris says have a look around. Try the far shelf.", "talk": [["Norb", "That's my retainer. That's my library card. That's my imaginary FRIEND. Hello, Gary."], ["Norb", "It's ALL here. Everything anybody in this town ever dropped, or left, or gave up on."]]},
 			{"at": "lostbox", "place": "under", "hint": "There's a box at the back, on its own. Somebody's been dusting it.", "talk": [["Norb", "There's no name on it. Just a date. My birthday. The year I turned nine."], ["Norb", "It's envelopes. Forty of them. They've got WATER on them. They've been down a drain."], ["Norb", "...That's my handwriting."]]}],
 		"at": "@Doris", "place": "under", "hint": "Ask Doris about the box.", "talk": [["Doris", "Ah. You found the box."], ["Norb", "What IS this place, Doris? What's it FOR?"]],
 		"q": ["\"You STEAL them. In the night.\"", "\"It's a PORTAL. Isn't it? Things fall THROUGH.\"", "\"You keep them. In case somebody comes back.\""], "right": 2,
@@ -855,7 +855,7 @@ static func next(id: String) -> Dictionary:
 	if id == "last":
 		if not G.cases.has("last") or G.cases.last < 0:
 			return {}
-		return [{"at": "basement:cork", "hint": "All those loose ends. Lay them out on The Board, in the basement."}, {"at": "bingodoor", "hint": "Tonight. The bingo hall. End of Gravy Boulevard."}][int(G.cases.last)]
+		return [{"at": "basement:cork", "hint": "All those loose ends. Lay them out on The Board, in the basement."}, {"at": "bingodoor", "hint": "Tonight. The bingo hall. Gravy Boulevard, east of the lanes."}][int(G.cases.last)]
 	var c := find(id)
 	var n := int(G.cases.get(id, 0))
 	if c.is_empty() or n < 0 or not is_open(id):
@@ -881,6 +881,19 @@ static func tally(id: String) -> String:
 
 
 ## Cases turn up as the story goes along.
+## The answers to a case, in the order they're offered. Every town has its own, or the right one's nearly always in the middle.
+static func dealt(c: Dictionary) -> Array:
+	var l: Array = range(c.q.size())
+	var r := RandomNumberGenerator.new() # what's left over when a hash is divided by three only goes by its last letter
+	r.seed = hash([NewTown.number(), "answers", str(c.id)])
+	for i in range(l.size() - 1, 0, -1):
+		var n := r.randi() % (i + 1)
+		var was: int = l[i]
+		l[i] = l[n]
+		l[n] = was
+	return l
+
+
 static func is_open(id: String) -> bool: return Pace.lets(id) and could(id)
 
 

@@ -150,7 +150,7 @@ static func _works(p: Place, x: int, z: int) -> void:
 	Closed.building(p, "ld_works", Rect2i(x + 1, z + 1, 46, 18), {"c": "8a5a48", "p": 2, "rc": "4a4440", "roof": "flat", "tall": 4.8, "doors": [
 		[x + 21, f, 0, "ld_w_main", {"name": "The big doors", "style": "shutter", "wide": 4, "c": "7a6a58", "says": ["Welded. Somebody welded it. You don't weld a door because you're finished with it. You weld it because IT'S not.", "I shook it. It's not a door any more. It's a wall that REMEMBERS."]}],
 		[x + 34, f, 0, "ld_w_side", {"name": "Where there was a door", "bricked": true, "says": ["There was a door here. They bricked it up. They used NICER bricks.", "It's bricked. I said hello to it. You never know who's leaning on the other side."]}]]})
-	for i: float in [3.0, 6.0, 9.0, 12.0, 15.0, 31.0, 38.6, 41.6, 44.6]: p.put("ld_boards", x + i, f + 0.07, 0, {"n": int(i)}, {"free": true})
+	p.put("ld_boards", x, f + 0.07, 0, {}, {"free": true})
 	p.put("ld_faded", x + 23.0, f + 0.08, 0, {"t": "PUDDING"}, {"free": true})
 	p.put("ld_stack", x + 40.0, z + 13.0, 0, {}, {"free": true})
 	p.put("ld_stack", x + 8.0, z + 14.0, 0, {"tall": 4.0}, {"free": true})
@@ -198,12 +198,16 @@ static func _boxes(p: Place, x: int, z: int) -> void:
 
 static func _park(p: Place, x: int, z: int) -> void:
 	for r: Array in [[0, 10, 104, 5], [0, 24, 104, 5], [0, 10, 3, 19], [94, 10, 4, 30]]: p.ground(x + r[0], z + r[1], r[2], r[3], Color("8a8272"), 13)
+	var lit_up: Array = []
+	p.set_meta("ld_lit_up", lit_up)
 	for i in HOMES.size():
 		var q: Array = HOMES[i]
 		var tx: float = x + q[0] + 4.5
 		var tz: float = z + q[1] + 1.5
 		p.put("ld_trailer", tx, tz, 0, {"c": q[2], "trim": q[3], "n": i})
-		p.put("ld_lamps", tx, tz, 0, {}, {"free": true}).visible = false
+		var lamps := p.put("ld_lamps", tx, tz, 0, {}, {"free": true})
+		lamps.visible = false
+		lit_up.append(lamps)
 		p.put("ld_spot", tx + 1.5, tz + 2.0, 0, {}, u("ld_t%d" % i, "Number %d" % (i + 1), HUSH[0], {"free": true, "reach": 1.4}))
 		var o := {"verb": "Knock", "says": HUSH, "who": "Number %d" % (i + 1)}
 		if not q[4].is_empty(): o.answer = q[4]
@@ -292,11 +296,9 @@ static func people(p: Place) -> void:
 
 static func _lights(p: Place) -> void:
 	if p.has_meta("ld_park"):
-		var i := 0
-		for n: Node in p._still.get_children():
-			if n.get_meta("kind", "") == "ld_lamps":
-				(n as Node3D).visible = G.hour >= 17.5 + i % 3 * 0.4 and G.hour < 21.8 + i * 0.35 or i == 5 and (G.hour >= 17.5 or G.hour < 7.0)
-				i += 1
+		var l: Array = p.get_meta("ld_lit_up")
+		for i in l.size(): # number six never goes to bed
+			(l[i] as Node3D).visible = G.hour >= 17.5 + i % 3 * 0.4 and G.hour < 21.8 + i * 0.15 or i == 5 and (G.hour >= 17.5 or G.hour < 7.0)
 	if p.has_meta("ld_works"): p.things.ld_window.node.visible = lit()
 
 
@@ -467,11 +469,11 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			for i in 9:
 				var x := -1.32 + i * 0.33
 				m.cyl(v(x, 1.4, 0.02), 0.13, 0.1, 0.2, Color("8a2a34")).bar(v(x, 1.61, 0.02), v(x + 0.13, 1.42, 0.08), 0.014, GOLD)
-		"ld_boards":
+		"ld_boards": # every window it's got
 			m.size = Vector3.ZERO
-			m.box(v(0, 1.7, 0), v(1.7, 1.9, 0.03), Color("26221f"))
-			var n: int = o.get("n", 0)
-			for i in 5: m.at(v(0, 0.98 + i * 0.37, 0.04), v(0, 0, ((n * 7 + i * 5) % 9 - 4) * 1.6)).box(Vector3.ZERO, v(1.86, 0.27, 0.04), Color("8a7458").darkened((n + i) % 3 * 0.09), 1).at()
+			for x: float in [3.0, 6.0, 9.0, 12.0, 15.0, 31.0, 38.6, 41.6, 44.6]:
+				m.box(v(x, 1.7, 0), v(1.7, 1.9, 0.03), Color("26221f"))
+				for i in 5: m.at(v(x, 0.98 + i * 0.37, 0.04), v(0, 0, ((int(x) * 7 + i * 5) % 9 - 4) * 1.6)).box(Vector3.ZERO, v(1.86, 0.27, 0.04), Color("8a7458").darkened((int(x) + i) % 3 * 0.09), 1).at()
 		"ld_lit": # somebody's in, or something is
 			m.size = Vector3.ZERO
 			m.box(v(0, 1.53, 0), v(1.5, 0.09, 0.03), Color("ffd890"), 0, 1.6).light(v(0, 1.5, 0.6), Color("ffcf80"), 0.7, 3.0)
@@ -490,9 +492,9 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.size = v(w, 1.6, 0.2)
 			for i in int(w) + 1: m.bar(v(i - w / 2, 0, 0), v(i - w / 2, 1.6, 0), 0.03, TIN)
 			m.bar(v(-w / 2, 1.58, 0), v(w / 2, 1.58, 0), 0.02, TIN)
-			for i in int(w * 5):
-				var x := -w / 2 + i * 0.2
-				for e: float in [0.0, 0.2]: m.bar(v(x + e, 0.05, 0), v(x + 0.2 - e, 1.55, 0), 0.007, TIN, 0, 0, 3)
+			for i in int(w * 3):
+				var x := -w / 2 + i / 3.0
+				for e: float in [0.0, 0.33]: m.bar(v(x + e, 0.05, 0), v(x + 0.33 - e, 1.55, 0), 0.007, TIN, 0, 0, 3)
 		"ld_vat":
 			m.size = v(3.2, 2.0, 2.2)
 			m.at(v(1.5, 1.0, 0), v(0, 0, 90)).cyl(Vector3.ZERO, 1.0, 1.0, 3.0, Color("b89a6a"), 0, 0, 18)
@@ -577,7 +579,7 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.box(v(0, 0.9, 0), v(4.3, 0.06, 0.4), WOOD, 1)
 			for i in 13:
 				var x := -1.93 + i * 0.322
-				m.soft(v(x, 1.06, 0), v(0.26, 0.26, 0.4), 0.08, Color(HOMES[i][2]).darkened(0.1)).box(v(x + 0.14, 1.12, 0.02), v(0.015, 0.16 if i in [1, 5] else 0.05, 0.05), Color("c83a30"))
+				m.soft(v(x, 1.06, 0), v(0.26, 0.26, 0.4), 0.08, Color(HOMES[i][2]).darkened(0.1), 0, 0.0, 2, 8).box(v(x + 0.14, 1.12, 0.02), v(0.015, 0.16 if i in [1, 5] else 0.05, 0.05), Color("c83a30"))
 				if i == 5:
 					for j in 4: m.at(v(x - 0.05 + j * 0.03, 1.08, 0.24), v(10 - j * 9, 0, j * 14 - 20)).box(Vector3.ZERO, v(0.2, 0.02 + j * 0.01, 0.16), Color("f4f0e4")).at()
 		"ld_tower":

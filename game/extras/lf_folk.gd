@@ -23,10 +23,11 @@ const WHO := {
 	"Woman In Gardening Gloves": {"out": [7.0, 20.5], "pace": 1.0, "news": "I was only weeding. I couldn't help hearing."},
 	"Boy Selling Candy Bars": {"out": [14.5, 19.5], "pace": 1.1, "with": "box", "news": "The candy's two dollars. This part's free."},
 	"Baker On The Early Shift": {"out": [1.0, 6.5], "pace": 1.4, "news": "It's early, so I'll keep it down."},
+	"Mail Carrier": {"out": [9.0, 16.0], "pace": 1.45, "with": "bag", "mail": true, "news": "It came postage due."},
 	"Bus Driver Off Duty": {"out": [18.5, 2.0], "pace": 1.1, "news": "Fella in the third row was saying."},
 }
 const NAMES := {"Retired Pilot": "a8c4e8", "Real Estate Agent": "f0b8a0", "Retired Crossing Guard": "ffb05a", "Substitute Teacher": "c8d890", "Man In An Interview Suit": "c0c8d8", "Woman Who's New Here": "f0c8e0", "Teenager": "a8a8b8", "Woman With A Petition": "e8d870",
-	"Piano Tuner": "c8b0f0", "Grandpa With A Thermos": "d8b890", "Night Nurse": "98d8d8", "Man Walking Backwards": "b8e0a8", "Girl With A Clipboard": "ff9a9a", "Woman In Gardening Gloves": "a0d8a0", "Boy Selling Candy Bars": "e8b870", "Baker On The Early Shift": "f0e4c8", "Bus Driver Off Duty": "90b8e8"}
+	"Piano Tuner": "c8b0f0", "Grandpa With A Thermos": "d8b890", "Night Nurse": "98d8d8", "Man Walking Backwards": "b8e0a8", "Girl With A Clipboard": "ff9a9a", "Woman In Gardening Gloves": "a0d8a0", "Boy Selling Candy Bars": "e8b870", "Baker On The Early Shift": "f0e4c8", "Bus Driver Off Duty": "90b8e8", "Mail Carrier": "a8c8ff"}
 const LOOKS := {
 	"Retired Pilot": {"skin": "e0b090", "hair": "d8d8d8", "hair_style": "short", "beard": "tache", "top": "f0f0f0", "tie": "26304a", "coat": "2a3654", "legs": "2a3044", "tall": 1.03},
 	"Real Estate Agent": {"skin": "c88a66", "hair": "3a2620", "hair_style": "bow", "top": "f4ece0", "coat": "c84a5a", "legs": "3a3440", "badge": true, "tall": 0.97},
@@ -44,6 +45,7 @@ const LOOKS := {
 	"Woman In Gardening Gloves": {"skin": "f0c4a8", "hair": "b8b0a8", "hair_style": "bun", "top": "f0e0c0", "straps": "4a7a4a", "legs": "4a7a4a", "hat": "straw", "belly": 0.3, "tall": 0.94},
 	"Boy Selling Candy Bars": {"skin": "e8b494", "hair": "8a5a30", "hair_style": "short", "top": "4a7ac8", "print": "f0f0f0", "legs": "8a7a58", "shorts": true, "tall": 0.66},
 	"Baker On The Early Shift": {"skin": "b07a58", "hair": "2a2220", "beard": "tache", "top": "f4f4f0", "legs": "8a96a4", "hat": "toque", "belly": 0.7, "tall": 0.99},
+	"Mail Carrier": {"skin": "b87a58", "hair": "3a3030", "hair_style": "neck", "top": "a8c0dc", "legs": "3a4660", "shorts": true, "socks": "f0f0f0", "shoes": "2a2a2a", "hat": "cap", "hat_c": "3a4660", "tall": 0.98},
 	"Bus Driver Off Duty": {"skin": "9a6448", "hair": "4a4040", "hair_style": "short", "top": "8ab0d8", "tie": "2a3a5a", "legs": "2a3a5a", "hat": "cap", "hat_c": "2a3a5a", "belly": 0.5, "tall": 1.0},
 }
 ## Said in passing, when he's close.
@@ -64,6 +66,7 @@ const PASSING := {
 	"Woman In Gardening Gloves": ["That lawn's been cut by a stranger.", "Somebody's overwatering.", "Watch the edging, please."],
 	"Boy Selling Candy Bars": ["Candy bars. Two dollars. It's for band.", "I've got forty left. I started with forty.", "The box is heavy. I'm only mentioning it."],
 	"Baker On The Early Shift": ["Rolls at six.", "Everybody's asleep. It's the best part.", "Good morning. Technically."],
+	"Mail Carrier": ["Nothing for you today. Nothing bad, either.", "Watch the gravel.", "Two more streets."],
 	"Bus Driver Off Duty": ["Next stop, my house.", "Watch your step.", "Move to the back, please. Sorry. Habit."],
 }
 ## Their own, in order, and around again. A ">" is Norb.
@@ -148,6 +151,11 @@ const TALKS := {
 		["I've never seen the end of a movie.", ">Which ONE?", "Pick one. I'm in bed by seven."],
 		["You smell that? That's nothing yet.", ">When's it SOMETHING?", "About five fifteen."],
 		["I know what everybody in this town has for breakfast. I'd never say.", ">What do I have?", "Two rolls. One's for later. There's never been a later."]],
+	"Mail Carrier": [
+		["People think it's the dogs.", ">It ISN'T?", "It's the gravel. Nobody warns you about gravel."],
+		["You're 300 Maple.", ">Who TOLD you that?", "It's on your mailbox."],
+		["I read the postcards. We all do.", ">What do they SAY?", "The weather's nice. It's always nice. You'd think one person would get rain."],
+		["Somebody on my route gets a letter from Norway every week.", ">What's in NORWAY?", "A dentist. It's a long story, and I've only read the outside."]],
 	"Bus Driver Off Duty": [
 		["I drive all day, and then I walk home.", ">There's a BUS.", "I know who's driving it."],
 		["Forty one years old, and I've never been asked where I'm going.", ">Where ARE you going?", "...Huh. Home, I guess. Thank you."],
@@ -189,7 +197,9 @@ static func left() -> Array:
 static func hello(s: Story, who: String) -> bool:
 	if not WHO.has(who): return false
 	var b := box()
-	var l := news(who)
+	var l := TownDays.hand_over(s.g) if who == "Mail Carrier" else []
+	var handed := not l.is_empty()
+	if not handed: l = news(who)
 	if l.is_empty():
 		var n: Dictionary = b.get_or_add("n", {})
 		var i := int(n.get(who, 0))
@@ -198,6 +208,7 @@ static func hello(s: Story, who: String) -> bool:
 		l = SmallTalk.lines(who, TALKS[who][i % TALKS[who].size()])
 	Walks.stop(s.g, who)
 	await s.g.talk(l)
+	if handed: s.g.ui.toast("A letter for %s" % TownDays.letter().to, "The street signs are on the corners. The numbers go up as he walks east.")
 	return true
 
 
