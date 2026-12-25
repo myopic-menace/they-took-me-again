@@ -18,7 +18,7 @@ const FACTS := ["The first parking meter was in Oklahoma City, in 1935. It was a
 const AT := [72.4, 36.7]
 const PLATES := ["NOTACAR", "HAT 1", "TRUTH 88"]
 const PLATED := [
-	[["Norb", "\"NOT A CAR.\""], [DOT, "Won't fit. I can do you \"NOTACAR\"."], ["Norb", "That looks like a kind of CAR."], [DOT, "Italian."]],
+	[["Norb", "\"NOT A CAR.\""], [DOT, "Won't fit. I can give you \"NOTACAR\"."], ["Norb", "That looks like a kind of CAR."], [DOT, "Italian."]],
 	[["Norb", "\"HAT 1.\""], [DOT, "One. You sure?"], ["Norb", "Is there ANOTHER one?"], [DOT, "Somebody's got \"HAT 2\". They've been waiting."]],
 	[["Norb", "\"TRUTH 88.\""], [DOT, "What's the eighty-eight for?"], ["Norb", "There were eighty-seven others."], [DOT, "Well, somebody's got to go last."]],
 ]
@@ -155,7 +155,7 @@ static func _ticket(s: Story) -> void:
 
 static func _form(s: Story) -> void:
 	var g := s.g
-	await g.talk([["Norb", "I'm here to contest a parking ticket. I'm not a car."], [CLERK, "Have you got proof?"], ["Norb", "LOOK at me."], [CLERK, "I see all sorts, hon. That's form 9. What's your plate number?"], ["Norb", "I haven't GOT a plate. That's the whole POINT."],
+	await g.talk([["Norb", "I'm here to contest a parking ticket. I'm not a car."], [CLERK, "Have you got proof?"], ["Norb", "LOOK at me."], [CLERK, "I see all sorts, hon. That's form 22. What's your plate number?"], ["Norb", "I haven't GOT a plate. That's the whole POINT."],
 		[CLERK, "Then I can't open the file. Only a vehicle can contest a parking ticket."], ["Norb", "So, to prove I'm not a car..."], [CLERK, "You'd have to be one."], ["Norb", "..."],
 		["Norb", "That's airtight. There isn't a gap in it ANYWHERE. Who WROTE this?"], [CLERK, "I'd have to look it up. You go and get your inspection. Dot does those, at the Gulp 'n' Go."]])
 	sub()["form"] = 1

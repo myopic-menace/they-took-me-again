@@ -152,13 +152,158 @@ static func _talk(s: Story) -> void:
 	await g.talk([[MISS, "Does anybody have anything they'd like to tell Mr. Plunkett?"]])
 	for w: String in KIDS: if p.folk.has(w): p.folk[w].pose = "cheer"
 	Sound.play("cheer", -10.0)
-	await g.talk([["Theo", "There's a noise in our wall!"], ["Priya", "My grandma says the moon's following her!"], ["Oscar", "I saw a SNAIL!"], ["Norb", "One at a time! I've got a NOTEBOOK! What was the snail DOING?"], ["Norb", "..."], [MISS, "That was a quarter of an hour past the bell, Mr. Plunkett."], ["Norb", "Nobody said \"that's nice\"."], [MISS, "I'm sorry?"], ["Norb", "I told them all of it. And nobody said \"that's nice\". They just wanted to know the NEXT bit."],
+	await g.talk([["Theo", "ME!"], ["Priya", "ME! ME!"], ["Oscar", "I had my hand up FIRST!"], ["Norb", "One at a time! I've got a NOTEBOOK!"]])
+	await g.play(Hands.new())
+	await g.talk([["Norb", "Four pages. BOTH sides."], [MISS, "That was a quarter of an hour past the bell, Mr. Plunkett."], ["Norb", "Nobody said \"that's nice\"."], [MISS, "I'm sorry?"], ["Norb", "I told them all of it. And nobody said \"that's nice\". They just wanted to know the NEXT bit."],
 		[MISS, "Would you come back? They'll have more."], ["Norb", "I'll need to check my..."], ["Norb", "Yes."]])
 	for w: String in KIDS: if p.folk.has(w): p.folk[w].pose = "stand"
 	g.cam_back()
 	g.loose()
 	Purse.earn(g, 10, "It's what they'd have given the astronaut. It's in a jar, with a drawing of me. I've got very good ARMS.")
 	Sides.finish(g, SIDE.id)
+
+
+# ================================================================ one at a time
+
+class Hands extends Mini:
+	## Three children, and every one of them's got something to report. Pick whoever's got a hand up, before they burst or forget.
+	const TELL := [ # who, what they've seen, and what goes in the notebook
+		[0, "There's a noise in our WALL!", "WALL. NOISE. WHOSE?"],
+		[1, "My grandma says the moon's FOLLOWING her!", "MOON. WHY HER?"],
+		[2, "I saw a SNAIL!", "SNAIL. ASK WHAT IT WAS DOING."],
+		[1, "Somebody ate my sandwich, and left the crusts NEATLY!", "CRUSTS. A PROFESSIONAL."],
+		[0, "The bus driver knows my NAME!", "BUS DRIVER. KNOWS TOO MUCH."],
+		[2, "I've got a loose TOOTH!", "TOOTH. LOOSE. WHO LOOSENED IT?"],
+		[0, "My dad's got a SECOND shed!", "TWO SHEDS. TWO."],
+		[1, "The lunch lady wrote something DOWN!", "GET HER NOTEBOOK. (SHE'LL WANT MINE.)"],
+		[2, "It was the SAME snail!", "SAME SNAIL. SAME. SNAIL."],
+		[1, "There's a door in the gym that's only for BALLS!", "BALLS HAVE A DOOR."],
+		[0, "Our cat looks at the corner, and there's NOTHING there!", "CAT AGREES WITH ME."],
+		[2, "It came OUT!", "TOOTH: ESCAPED."],
+	]
+	const WHERE := [Vector2(170, 236), Vector2(440, 226), Vector2(710, 250)]
+	const DOWN_ := ["I didn't say ANYTHING.", "I'm still thinking.", "It's not my TURN."]
+	const LONG := 0.95 # how long it takes to write one down
+	var up := [-1, -1, -1] # which of them each child's holding on to, or none
+	var left := [0.0, 0.0, 0.0] # how long till it's gone
+	var sulk := [0.0, 0.0, 0.0]
+	var next := 0
+	var gap := 0.5
+	var busy := 0.0
+	var good := 0
+	var over_ := 0 # said or forgotten
+	var says := ["", "", ""]
+	var page: Array = []
+	var ease := 1.0
+
+	func helped() -> void: ease = 1.6
+	func begin() -> void:
+		if Settings.easy: ease = 1.4
+
+	func patience() -> float: return lerpf(4.2, 3.0, next / float(TELL.size())) * ease
+
+	func step(dt: float) -> void:
+		if ended: return
+		busy = maxf(0.0, busy - dt)
+		if over_ >= TELL.size() and busy <= 0.0:
+			end(clampf(float(good) / TELL.size(), 0.1, 1.0), 0.9)
+			return
+		gap -= dt
+		if gap <= 0.0 and next < TELL.size() and up[TELL[next][0]] < 0 and sulk[TELL[next][0]] <= 0.0:
+			var w: int = TELL[next][0]
+			up[w] = next
+			left[w] = patience()
+			says[w] = ""
+			next += 1
+			gap = lerpf(1.5, 0.95, next / float(TELL.size())) * minf(ease, 1.25)
+			Sound.play("whoosh", -16.0)
+		for i in 3:
+			sulk[i] = maxf(0.0, sulk[i] - dt)
+			if up[i] < 0: continue
+			left[i] -= dt
+			if left[i] > 0.0: continue
+			up[i] = -1
+			over_ += 1
+			sulk[i] = 1.2
+			says[i] = "...I forgot."
+			Sound.play("bonk", -8.0)
+
+	func pick(i: int) -> void:
+		if ended or busy > 0.0: return
+		if up[i] < 0:
+			busy = 0.45
+			says[i] = DOWN_[i]
+			return
+		var q: Array = TELL[up[i]]
+		says = ["", "", ""]
+		says[i] = q[1]
+		page.append(q[2])
+		up[i] = -1
+		sulk[i] = 0.5
+		over_ += 1
+		good += 1
+		busy = LONG
+		Sound.play("good", -12.0)
+
+	func auto() -> void:
+		if t > 3.0: end(1.0)
+
+	func _input(e: InputEvent) -> void:
+		if ended: return
+		if e.is_action_pressed("g_back") and t > 0.2: end(0.0)
+		elif e.is_action_pressed("g_left"): pick(0)
+		elif e.is_action_pressed("g_up") or e.is_action_pressed("g_down") or e.is_action_pressed("g_use"): pick(1)
+		elif e.is_action_pressed("g_right"): pick(2)
+		elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
+			var x := mouse_at(e).x - area.position.x
+			pick(0 if x < 305 else 1 if x < 575 else 2)
+		else: return
+		get_viewport().set_input_as_handled()
+
+	func _draw() -> void:
+		frame("ONE AT A TIME", "Pick a hand before they forget: left, up or right")
+		var a := area.position
+		draw_rect(Rect2(a + Vector2(24, 62), Vector2(832, 250)), Color("a8c8d8"))
+		draw_rect(Rect2(a + Vector2(24, 262), Vector2(832, 50)), Color("7aa860"))
+		for i in 3:
+			var c: Vector2 = a + WHERE[i]
+			var l: Dictionary = LOOKS[KIDS[i]]
+			var skin := Color(l.skin)
+			var jump := absf(sin(t * 11.0)) * 9.0 if up[i] >= 0 and left[i] < 1.4 else 0.0
+			c.y -= jump
+			draw_rect(Rect2(c + Vector2(-36, 34), Vector2(72, 76)), Color(l.top))
+			if up[i] >= 0: # and there it is
+				draw_line(c + Vector2(36, 46), c + Vector2(56 + sin(t * 9.0) * 4.0, -44), Color(l.top), 17)
+				draw_circle(c + Vector2(57 + sin(t * 9.0) * 4.0, -54), 12, skin)
+				var k: float = clampf(left[i] / patience(), 0.0, 1.0)
+				draw_arc(c + Vector2(57, -54), 21, -PI / 2, -PI / 2 + TAU * k, 28, UI.GREEN.lerp(Color("ff5a3a"), 1.0 - k), 6)
+			else: draw_line(c + Vector2(38, 44), c + Vector2(46, 92), Color(l.top), 17)
+			draw_circle(c + Vector2(0, -5), 38, Color(l.hair))
+			if l.hair_style == "long": draw_rect(Rect2(c + Vector2(-38, -5), Vector2(76, 48)), Color(l.hair))
+			draw_circle(c + Vector2(0, 4), 32, skin)
+			for x: float in [-12.0, 12.0]:
+				draw_circle(c + Vector2(x, 0), 4 if sulk[i] < 0.6 or says[i] != "...I forgot." else 2, Color("2a2020"))
+				if l.has("glasses"): draw_arc(c + Vector2(x, 0), 10, 0, TAU, 20, Color(l.glasses), 3)
+			if up[i] >= 0 or says[i] != "" and busy > 0.0: draw_circle(c + Vector2(0, 17), 7, Color("7a2a2a"))
+			else: draw_line(c + Vector2(-8, 17), c + Vector2(8, 17), Color("7a3a36"), 3)
+		for i in 28: draw_line(a + Vector2(38 + i * 30, 250), a + Vector2(38 + i * 30, 312), Color(1, 1, 1, 0.55), 4) # the fence
+		draw_line(a + Vector2(24, 262), a + Vector2(856, 262), Color(1, 1, 1, 0.55), 4)
+		for i in 3:
+			if says[i] == "" or up[i] >= 0: continue
+			var px := fit(Kit.bold, says[i], 19, 400)
+			var w := Kit.bold.get_string_size(says[i], HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
+			var x := clampf(WHERE[i].x - w / 2, 40, 840 - w)
+			var y := 98 if says[i].length() > 24 else 134 # a long one, and somebody who's forgotten, can be up there at once
+			draw_rect(Rect2(a + Vector2(x - 10, y - 22), Vector2(w + 20, 32)), Color("fffdf4"))
+			text(a + Vector2(x, y), says[i], px, Color("2a2420"), Kit.bold)
+		draw_rect(Rect2(a + Vector2(24, 322), Vector2(832, 156)), Color("f4eed8")) # his notebook
+		for i in 4: draw_line(a + Vector2(24, 358 + i * 34), a + Vector2(856, 358 + i * 34), Color("a8c0d8"), 2)
+		var show := page.slice(-4)
+		for i in show.size():
+			var line: String = show[i]
+			if i == show.size() - 1 and busy > 0.0: line = line.left(ceili(line.length() * (1.0 - busy / LONG)))
+			draw_string(Kit.hand, a + Vector2(48, 352 + i * 34), line, HORIZONTAL_ALIGNMENT_LEFT, 640, 26, Color("2a3a6a"))
+		draw_string(Kit.hand, a + Vector2(700, 352), "%d of %d" % [good, TELL.size()], HORIZONTAL_ALIGNMENT_RIGHT, 130, 26, Color("a83a34"))
 
 
 # ================================================================ a test
@@ -195,5 +340,19 @@ static func robot(g: Game) -> void:
 	if Sides.at(SIDE.id) != Sides.DONE: bad.call("it isn't over")
 	for i in REPORTS.size() + 1: await s.use("@" + MISS)
 	if g.busy != 0: bad.call("he's stuck")
+	for how in 3: # somebody ordinary, somebody who only ever asks one of them, and nobody at all
+		var m := Hands.new()
+		m.begin()
+		var steps := 0
+		var wait := 0.0
+		while m.over_ < Hands.TELL.size() and steps < 9000:
+			var l := range(3).filter(func(i: int) -> bool: return m.up[i] >= 0)
+			l.sort_custom(func(x: int, y: int) -> bool: return m.left[x] < m.left[y])
+			wait = wait + 0.02 if not l.is_empty() and m.busy <= 0.0 else 0.0
+			if wait > 0.5 and how < 2: m.pick(l[0] if how == 0 else 1)
+			m.step(0.02)
+			steps += 1
+		if steps >= 9000 or how == 0 and m.good < 11 or how == 1 and m.good > 5 or how == 2 and m.good > 0: bad.call("%d of them get a turn" % m.good)
+		m.free()
 	print("ROBOT he doesn't know, and that's all right")
 	G.extra.erase("sides")

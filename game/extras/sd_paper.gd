@@ -26,6 +26,7 @@ const BENCH := [95.6, 34.6]
 const WHERE := {LUNCH: [91.2, 36.4, 40], RUSH: [73.6, 36.6, 300], YOYO: [105.4, 36.6, 330]} # all on the one sidewalk
 const KEYS := {LUNCH: "lunch", RUSH: "rush", YOYO: "yoyo"}
 const PAINT := Color("2c8f4a")
+const RED := Color("e0442e")
 const AGAIN := {
 	LUNCH: [[LUNCH, "You find him yet?"], ["Norb", "I'm CLOSE."], [LUNCH, "I'd say so."]],
 	RUSH: [["Norb", "You're still HERE."], [RUSH, "I'm late. I've been late since eight. It's a hurry, it's not a DIRECTION."]],
@@ -108,13 +109,14 @@ static func tick(g: Game, dt: float) -> void:
 	var mine := G.hero == "Norb" and G.special == ""
 	_wear(g.norb, "sd_paper", mine and Sides.on(SIDE.id) and not has("back"))
 	_wear(g.norb, "sd_mark", mine and has("mark"))
+	_wear(g.norb, "sd_own", mine and (Sides.on(SIDE.id) or has("mark")))
 	_t += dt
 	if _t > 1.0 and Sides.on(SIDE.id) and g.place.key == "pudding":
 		_t = 0.0
 		people(g.place)
 
 
-## What's on the back of his coat: the paper, or what came off it.
+## What's on the back of his coat: the stripes, and the paper, or what came off it.
 static func _wear(n: Person, called: String, on: bool) -> void:
 	var is_on := n._torso.has_node(called)
 	if is_on == on: return
@@ -123,9 +125,10 @@ static func _wear(n: Person, called: String, on: bool) -> void:
 		n._torso.remove_child(old)
 		old.queue_free()
 	elif called == "sd_paper": _on_back(n, "sd_pa_paper", called, Vector3(0, 0, -0.205))
+	elif called == "sd_own": _on_back(n, "sd_pa_own", called, Vector3(0, 0, -0.205))
 	else:
 		# it came off a sign, so it's the wrong way round: these are the words from behind
-		var l := Kit.label(Transform3D(Basis.IDENTITY, Vector3(0, 0.24, -0.215)), "WET\nPAINT", 0.15, PAINT.lightened(0.3), "bold")
+		var l := Kit.label(Transform3D(Basis.IDENTITY, Vector3(0, 0.24, -0.215)), "WET\nPAINT", 0.15, RED.lightened(0.6), "bold")
 		l.name = called
 		l.double_sided = true
 		n._torso.add_child(l)
@@ -217,7 +220,8 @@ static func _ask(s: Story, who: String) -> void:
 		await g.wait(1.3)
 	await g.talk([["Norb", "(Three green stripes. He's only SMALL. You must get the fourth one when you're tall.)" if who == YOYO else
 		"(Green stripes. Four of them, right across the back, as straight as a RULER.)" if asked() == 1 or asked() == 2 and has("yoyo") else "(Four stripes. The same green. The same HEIGHT. That's not a shirt. It's a RANK.)"]])
-	if asked() == 1: await g.talk([["Norb", "You've got stripes on your back."], [who, {LUNCH: "Thanks.", RUSH: "I've got a lot on my back.", YOYO: "So do YOU."}[who]]])
+	if asked() == 1: await g.talk([["Norb", "You've got stripes on your back."], [who, {LUNCH: "Thanks.", RUSH: "I've got a lot on my back.", YOYO: "I KNOW. They're GOOD, right?"}[who]]])
+	elif asked() == 3 and who == YOYO: await g.talk([["Norb", "You've got stripes on your back."], [YOYO, "So do YOU."], ["Norb", "...Nice TRY."], ["Norb", "All THREE of them. It's an organization. And they've got the PAPER."]])
 	elif asked() == 3: await g.talk([["Norb", "All THREE of them. It's an organization. And they've got the PAPER."]])
 	g.cam_back()
 	if him and p.folk.get(who) == him: g.face(him, g.norb)
@@ -297,12 +301,13 @@ static func _put_back(s: Story) -> void:
 	Sound.play("creak")
 	for k: String in spots: g.face(p.folk[k], g.norb)
 	await g.wait(0.7)
+	if n < 0.18: await g.talk([[TWEED, "Whatever it is, sir, I don't want to know."]])
 	await g.talk([["Norb", "(It's back. Lean on it. Lean NATURALLY.)"], [TWEED, "Sir. Have you seen a sign?"]])
 	var i := await g.ask(LEAN)
 	g.hush()
 	await g.talk(LEANT[i])
 	await g.wait(0.5)
-	await g.talk([[LUNCH, "...It's been there the whole time?"], [RUSH, "I sat right NEXT to it."], [TWEED, "Then there's been no crime. There's been four people who can't read."], ["Norb", "It happens."], [YOYO, "Ha ha ha..."], ["Norb", "And no one needs to say anything ELSE."]])
+	await g.talk([[LUNCH, "...It's been there the whole time?"], [RUSH, "I sat right NEXT to it."], [TWEED, "Then there's been no crime. There's been four of US who can't read."], ["Norb", "It happens."], [YOYO, "Ha ha ha..."], ["Norb", "And no one needs to say anything ELSE."]])
 	sub()["mark"] = 1
 	g.norb.pose = "stand"
 	g.norb.position = p.nearest_free(at + Vector3(0, 0, 0.95))
@@ -391,6 +396,9 @@ class Behind extends Mini:
 			looks.clear()
 			rest = 1.9
 			along = maxf(0.0, along - 0.07)
+			if missed == 4: # they've had enough of him
+				if is_inside_tree(): end(0.15, 1.2)
+				return
 			Sound.play("bonk", -6.0)
 
 	## Somebody else turns to look, and later on, two of them, but never from opposite sides of him.
@@ -464,11 +472,12 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			if n == 1: m.at(Vector3(0.05, 0.6, -0.16), Vector3(-20, 0, 7)).box(Vector3.ZERO, Vector3(0.4, 0.3, 0.012), Color("fbf8ee")).at()
 			elif n == 2:
 				m.at(Vector3(0, 0.82, -0.2), Vector3(0, 0, -3)).box(Vector3.ZERO, Vector3(0.52, 0.36, 0.012), Color("fbf8ee"))
-				m.say(Vector3(0, 0.0, 0.012), Vector3.ZERO, "WET\nPAINT", 0.13, PAINT.darkened(0.25)).at()
+				m.say(Vector3(0, 0.0, 0.012), Vector3.ZERO, "WET\nPAINT", 0.13, RED).at()
 		"sd_pa_stripes":
 			for i in int(o.get("n", 4)): m.box(Vector3(0, 0.44 - i * 0.115, 0), Vector3(0.34, 0.06, 0.012), PAINT.lightened(0.1))
+		"sd_pa_own":
+			for i in 4: m.box(Vector3(0, 0.5 - i * 0.125, 0.0), Vector3(0.42, 0.06, 0.012), PAINT.darkened(0.3))
 		"sd_pa_paper":
-			for i in 4: m.box(Vector3(0, 0.5 - i * 0.125, 0.0), Vector3(0.42, 0.06, 0.012), PAINT)
 			m.at(Vector3(0.02, 0.3, -0.016), Vector3(0, 0, 7)).box(Vector3.ZERO, Vector3(0.34, 0.26, 0.01), Color("fbf8ee"))
 			for i in 3: m.box(Vector3(0.02 * (i % 2), 0.07 - i * 0.065, -0.007), Vector3(0.24 - 0.05 * i, 0.026, 0.004), Color("6a7a6e"))
 			m.at()
@@ -521,7 +530,7 @@ static func robot(g: Game) -> void:
 			m.begin()
 			var steps := 0
 			var late: Array = []
-			while m.along < 0.99 and steps < 9000:
+			while m.along < 0.99 and m.missed < 4 and steps < 9000:
 				var v := Vector2.ZERO
 				for q: Array in m.looks: v += ((m.folk[q[0]][0] as Vector2) - m.me()).normalized()
 				late.append(v)
@@ -532,7 +541,7 @@ static func robot(g: Game) -> void:
 			worst = maxi(worst, m.missed) if how == 0 else worst + m.missed
 			m.free()
 		if how == 0 and worst > 1: bad.call("somebody who's paying attention gets caught %d times" % worst)
-		if how == 1 and worst < 24: bad.call("it can be won by doing nothing")
+		if how == 1 and worst < 36: bad.call("it can be won by doing nothing")
 		print("ROBOT seen ", worst)
 	print("ROBOT not a mark on him")
 	G.extra.erase("sides")

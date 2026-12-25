@@ -36,7 +36,7 @@ const CARS := [["Norb", "No. There's no car."], ["Norb", "It's more of a BUS. We
 const AFTER := [
 	[[WHO, "It moved."], ["Norb", "WHAT did?"], [WHO, "Your other one. I put it on the top shelf. This morning it's on the bottom shelf, and it's got a sticker on it. \"NICE TRY.\""], ["Norb", "..."], ["Norb", "I'm really GOOD."]],
 	[["Norb", "Could I just SHAKE it?"], [WHO, "There's a note about that."], ["Norb", "What does it SAY?"], [WHO, "\"HE'LL ASK TO SHAKE IT.\""]],
-	[["Norb", "Did anybody else come in for it?"], [WHO, "A fella called Rick."], ["Norb", "..."], [WHO, "Nice man. Terrible mustache."]],
+	[["Norb", "Did anybody else come in for it?"], [WHO, "A fella named Rick."], ["Norb", "..."], [WHO, "Nice man. Terrible mustache."]],
 ]
 
 
