@@ -10,6 +10,8 @@ const FACTS := ["You can't catch yourself. I've tried it. It's called sitting DO
 const BENCH := Vector3(63.0, 0, 36.0)
 const HERE := Vector3(61.3, 0, 37.3) # where he stands to do it, so that falling backward is sideways to look at
 
+const THERE := Vector3(66.2, 0, 36.6) # by the library door, too far off to have caught anybody
+
 
 static func box() -> Dictionary: return Extras.box("ct")
 static func ready() -> bool:
@@ -34,33 +36,34 @@ static func _fall(s: Story) -> void:
 	var g: Game = s.g
 	var p: Person = g.place.folk["Plorb"]
 	g.lock()
-	g.cam(BENCH + Vector3(-0.4, 0, 2.0), 7.0)
+	Sides.aside(g.place, HERE, 8.0, ["Plorb"]) # nobody going by stands in the middle of it
+	g.cam(BENCH + Vector3(0.4, 0, 1.6), 7.0)
 	await g.walk(g.norb, HERE, 2.4, 200)
 	g.face(g.norb, p)
 	await g.say("Norb", "PLORB? You're outside. You're on a BENCH.")
-	await g.say("Plorb", "I am blending in. A man lent me his hat. He said I looked cold.")
+	await g.say("Plorb", "I'm blending in. A man lent me his hat. He said I looked cold.")
 	await g.say("Norb", "That's a FEDORA.")
 	await g.say("Plorb", "Is that bad?")
 	await g.say("Norb", "...No. It's a good one.")
-	await g.say("Plorb", "I have finished your file. Ten experiments. There is only one box I never filled in.")
+	await g.say("Plorb", "I've finished your file. Ten experiments. There's only one box I never filled in.")
 	await g.say("Norb", "Which one?")
 	await g.say("Plorb", "Experiment Two. The trust fall. It says, \"Caught by.\" I put my own name. In PENCIL.")
-	await g.say("Norb", "Well, you DID catch me.")
+	await g.say("Norb", "Well, it WAS you back there.")
 	await g.say("Plorb", "I was being paid.")
 	await g.say("Norb", "...You want to do it now? HERE?")
 	await g.say("Plorb", "Close your eyes, and fall backward.")
 	await g.say("Norb", "And you'll catch me.")
 	await g.say("Plorb", "...")
-	await g.say("Plorb", "I will be over here. With the clipboard.")
+	await g.say("Plorb", "I'll be over here. With the clipboard.")
 	s.right = 0 if g.robot else -1
 	var i := await g.ask(["(Fall.)", "\"Is there a TABLE?\"", "\"...Who's back there?\""])
 	s.right = -1
 	if i == 1:
 		await g.say("Norb", "Is there a TABLE?")
-		await g.say("Plorb", "There is no table. I had it taken out.")
+		await g.say("Plorb", "There's no table. I had it taken out.")
 	elif i == 2:
 		await g.say("Norb", "...Who's back there?")
-		await g.say("Plorb", "That is the experiment.")
+		await g.say("Plorb", "That's the experiment.")
 	g.hush()
 	s.score("")
 	await g.ui.fade(1.0, 0.9)
@@ -73,6 +76,9 @@ static func _fall(s: Story) -> void:
 	await g.say("Somebody", "I've got you, champ.") # nobody's to see who it is till it's light
 	g.hush()
 	var d := g.place.person("Dad, Hatless", HERE.x - 0.44, HERE.z + 0.44, 135, "hold", "Dad")
+	p.position = THERE # over there with the clipboard, where he said he'd be
+	p.pose = "stand"
+	g.face(p, g.norb)
 	g.norb.position = HERE
 	g.norb.turn(PI * 0.75, true)
 	g.norb.rotation.x = -0.42
@@ -95,7 +101,7 @@ static func _fall(s: Story) -> void:
 	g.hush()
 	await g.wait(1.8)
 	Sound.play("paper")
-	await g.say("Plorb", "I have had to rub out a word. The paper is quite thin there now.")
+	await g.say("Plorb", "I've had to erase a word. The paper's very thin there now.")
 	g.face(g.norb, p)
 	await g.say("Norb", "What did you put?")
 	await g.say("Plorb", "The highest mark we have.")
@@ -118,6 +124,7 @@ static func _fall(s: Story) -> void:
 	await g.ui.fade(1.0, 0.8)
 	g.place.drop("Dad")
 	g.place.drop("Plorb")
+	Sides.back()
 	g.place.remove_meta("ct")
 	g.cam_back()
 	G.nerve = 1.0
@@ -136,5 +143,12 @@ static func robot(g: Game) -> void:
 	people(g.place)
 	if not wants("@Plorb"): push_error("ROBOT FAILED: he isn't on his bench")
 	g.norb.position = g.place.nearest_free(BENCH + Vector3(0.4, 0, 1.4)) # as near as he is when he presses the button
-	await use(g.story, "@Plorb")
+	var by: Person = g.place.person("Kid In A Cape", HERE.x, HERE.z + 0.6, 180, "stand", "Somebody Going By")
+	use(g.story, "@Plorb")
+	await g.wait(0.5)
+	if by.visible: push_error("ROBOT FAILED: somebody's standing in the middle of it")
+	while not box().has("done") or g.busy > 0: await g.wait(0.2)
+	await g.wait(0.2)
+	if by.has_meta("aside"): push_error("ROBOT FAILED: whoever went by is still out of the way")
+	g.place.drop("Somebody Going By")
 	if ready() or g.place.folk.has("Plorb") or g.place.folk.has("Dad") or absf(g.norb.rotation.x) > 0.01 or g.busy > 0: push_error("ROBOT FAILED: it isn't over: busy %d" % g.busy)
