@@ -2036,6 +2036,12 @@ func _two() -> Array:
 			await say("Sheriff Buckley", "Swamp gas.")
 			await say("Norb", "They have a SHIP. They have a WAITING ROOM.")
 			await say("Sheriff Buckley", "Roomy gas.")
+			await say("Sheriff Buckley", "Let's do it properly, then. Here's the chart. You point to the gas.")
+			await say("Norb", "It's got little PICTURES on it. This one's wearing a HAT.")
+			var gas := await g.ask(["(Point to \"ROOMY\".)", "(Point to \"SINGING\".)", "(Point to the one that's been left blank.)"])
+			G.choices["gas"] = gas
+			await say("Sheriff Buckley", ["Marsh, mostly. It'll be gone by the weekend.", "That one's no trouble. You open a window, and you hum along.", "Huh. I've had this chart eleven years, and I never saw that one. ...What d'you suppose it is?"][gas])
+			if gas == 2: await say("Norb", "Dale. That's what I'm TELLING you.")
 			await say("Norb", "Is that my last REPORT? Under your sandwich? It's got MUSTARD on it!")
 			await say("Sheriff Buckley", "Only on page four. I'd slowed down for page four.")
 			await say("Norb", "(He's using it as a PLACE MAT. That's how high this goes.)")
