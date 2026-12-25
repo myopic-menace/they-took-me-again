@@ -127,7 +127,7 @@ static func fit(home: String, r: HsHomes.Fit) -> void:
 			r.put("chair", 6.3, 1.5, 200)
 			r.put("shelf", 0.35, 3.0, 90, {"of": "books", "n": 5}, "boxes", "Finished ones", "\"FOG.\" \"A WHITE WALL.\" \"GRAVEL, FROM ABOVE.\" He's been in TRAINING.")
 			r.put("picture", 2.0, 0.07, 0, {"w": 0.9, "h": 0.6, "c": "9ac0dc"}, "photo", "A photograph", "It's a little mail plane, and a young man in goggles. He isn't looking at the camera. He's looking UP.")
-			r.put("coatrack", 8.4, 0.5, 0, {}, "jacket", "Flying jackets", "They still smell like sky. I don't know what sky smells of. THAT.")
+			r.put("coatrack", 8.4, 0.5, 0, {}, "jacket", "Flying jackets", "They still smell like sky. I don't know what sky smells like. THAT.")
 			r.put("couch", 8.3, 5.0, 270, {"c": "6a7a6a"})
 		"letters":
 			r.put("bulb", 4.6, 3.0, 0, {"e": 1.4})
