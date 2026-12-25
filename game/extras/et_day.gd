@@ -118,7 +118,7 @@ class Coffee:
 	const HELLO := [["Juniper", "Hi! What can I get you, and what's the name?"], ["Norb", "I'm not giving you my NAME."], ["Juniper", "It's only for the cup."], ["Norb", "That's what they'd put it ON."], ["Juniper", "OK. I'll write \"Man\"."],
 		["Norb", "...That's very discreet. Thank you."], ["Juniper", "Order for DAN?"], ["Norb", "..."], ["Norb", "I'm Dan."]]
 	const TALK := [
-		[["Norb", "Do you get them wrong on PURPOSE?"], ["Juniper", "I used to be a court reporter. I got every word right for twelve years."], ["Norb", "And?"], ["Juniper", "And now I don't have to."]],
+		[["Norb", "Do you get them wrong on PURPOSE?"], ["Juniper", "I used to be a court reporter. I got every word right for sixteen years."], ["Norb", "And?"], ["Juniper", "And now I don't have to."]],
 		[["Juniper", "There's a man who's been on that laptop since we opened."], ["Norb", "What's he WRITING?"], ["Juniper", "It's a screenplay about a man in a coffee shop."], ["Norb", "How does it end?"], ["Juniper", "He's waiting to see."]],
 		[["Norb", "Is there any DECAF in here?"], ["Juniper", "Behind that door. It's under a sheet."], ["Norb", "Good. Keep it there."]],
 		[["Juniper", "Your mother came in. I wrote \"Mob\"."], ["Norb", "What did she say?"], ["Juniper", "She said, \"Close enough, dear,\" and she tipped."]]]

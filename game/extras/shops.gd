@@ -20,7 +20,7 @@ const PLACES := {"sh_row": {"door": "sh_hw", "notes": []}} # only for the tests:
 
 static func all() -> Dictionary: return {"hw": ShHardware, "do": ShDonuts, "vi": ShVideo, "fl": ShFlowers, "th": ShThrift, "ck": ShClocks, "pt": ShPets, "mu": ShMusic,
 	"ta": ShQuick.Tailor, "la": ShQuick.Laundry, "an": ShQuick.Antiques, "cr": ShQuick.Cards, "mt": ShQuick.Beds, "pw": ShQuick.Pawn, "ar": ShQuick.Surplus, "ct": ShQuick.Crafts, "bi": ShQuick.Bikes, "ph": ShQuick.Drugs, "bu": ShQuick.Butcher, "po": ShQuick.Mail,
-	"bn": ShShut, "cm": ShShut}
+	"gr": ShGrocery, "bn": ShShut, "cm": ShShut}
 ## Every one that he can go in.
 static func inside() -> Array: return all().keys().filter(func(id: String) -> bool: return id not in SHUT)
 static func info(id: String) -> Dictionary: return all()[id].INFO
@@ -38,6 +38,10 @@ static func add(k: String, n := 1) -> int:
 	return num(k)
 
 
+## How wide and how deep it is, and how far along the door.
+static func size(id: String) -> Array: return info(id).get("size", [W, D, 5])
+
+
 static func u(id: String, name_: String, look := "", reach := 1.7) -> Dictionary: return {"id": id, "name": name_, "look": look, "reach": reach}
 
 
@@ -47,8 +51,12 @@ static func build(p: Place, id: String, x: int, z: int) -> void:
 	if id in SHUT:
 		ShShut.build(p, id, x, z)
 		return
+	if id == "gr":
+		ShGrocery.build(p, x, z)
+		return
 	var i := info(id)
 	var h := "sh_" + id
+	p.ground(x - 1, z + D, W + 2, 3, Places.WALK, 13) # out to the sidewalk
 	p.house(h, x, z, W, D, {"c": i.wall, "p": i.get("brick", 2), "rc": i.get("roof", "4a4448"), "roof": "flat"})
 	p.room(h, i.name, x, z, W, D, Color(i.floor), i.get("floor_p", 1), Color(i.paint), i.get("paint_p", 0))
 	p.door(x + 5, z + D, 0, {"id": h + "_door", "name": i.name, "c": i.trim})
@@ -70,9 +78,12 @@ static func build(p: Place, id: String, x: int, z: int) -> void:
 static func place(key: String, p: Place) -> void:
 	if key != "sh_row": return
 	var l := all().keys()
-	p.size_up("sh_row", 4 + l.size() * 14, 20, Places.GRASS, 6)
-	p.ground(0, 13, p.w, 7, Places.WALK, 13)
-	for i in l.size(): build(p, l[i], 4 + i * 14, 4)
+	p.size_up("sh_row", 40 + l.size() * 14, 26, Places.GRASS, 6)
+	p.ground(0, 18, p.w, 7, Places.WALK, 13)
+	l.erase("gr")
+	for i in l.size(): build(p, l[i], 4 + i * 14, 10)
+	build(p, "gr", 4 + l.size() * 14, 4)
+	ShCorn.build(p, p.w - 8.0, 16.0)
 
 
 # ================================================================ opening hours
@@ -89,7 +100,7 @@ static func clock(h: float) -> String: return "midnight" if h >= 24.0 else "noon
 
 static func _within(p: Place, id: String, at: Vector3) -> bool:
 	var c: Vector2i = p.get_meta("shops")[id]
-	return Rect2(c.x, c.y, W, D).grow(0.4).has_point(Vector2(at.x, at.z))
+	return Rect2(c.x, c.y, size(id)[0], size(id)[1]).grow(0.4).has_point(Vector2(at.x, at.z))
 
 
 ## Puts out the sign, locks up or opens up, and sees that there's somebody in. Nobody's ever locked in: they wait till he's gone.
@@ -100,7 +111,7 @@ static func _see_to(p: Place, id: String, here: Vector3) -> void:
 	var sign := "sh_%s_hours" % id
 	if not p.things.has(sign) or p.things[sign].get("open") != is_open:
 		p.remove(sign)
-		p.put("sh_hours", c.x + 4.3, c.y + D + 0.1, 0, {"open": int(is_open)}, u(sign, "Opening hours", "%s to %s. %s" % [clock(i.hours[0]), clock(i.hours[1]), i.hours[2]], 0.9).merged({"free": true}))
+		p.put("sh_hours", c.x + size(id)[2] - 0.7, c.y + size(id)[1] + 0.1, 0, {"open": int(is_open)}, u(sign, "Opening hours", "%s to %s. %s" % [clock(i.hours[0]), clock(i.hours[1]), i.hours[2]], 0.9).merged({"free": true}))
 		p.things[sign]["open"] = is_open
 		p.remove_meta("shops_in")
 		p._find_writing()
@@ -125,7 +136,7 @@ static func people(p: Place) -> void:
 
 static func _far(p: Place, id: String, at: Vector3) -> float:
 	var c: Vector2i = p.get_meta("shops")[id]
-	return Vector2(at.x, at.z).distance_to(Vector2(c.x + 5, c.y + 5))
+	return Vector2(at.x, at.z).distance_to(Vector2(c.x + size(id)[0] / 2, c.y + 5))
 
 
 ## From inside, the back of the sign on the door would hang in the air where the wall's cut away.
