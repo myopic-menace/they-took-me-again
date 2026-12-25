@@ -116,6 +116,13 @@ const SETS := {
 			["Pretend to be asleep.", "I heard the creak. Then somebody BREATHED. Then I was asleep. I'm very convincing."],
 			["Set two alarms.", "They both went off. Somebody'd put a sock on the second one, so it wouldn't startle me."]],
 		"last": "Somebody comes down the stairs, every morning. They stop halfway. And they don't TAKE anything."},
+	"loaf": {"kind": "tries", "title": "WHAT'S THE HEART?", "need": 3, "ask": "Beef, onion, egg, ketchup, and SOMETHING. Let's find out what's missing.",
+		"tries": [["Nothing. Just what's on the card.", "It's meatloaf. It's perfectly good meatloaf. It isn't HERS."],
+			["Cinnamon.", "It tastes like Christmas, but at a gas station. I've opened a window."],
+			["Twice the ketchup.", "That's not a loaf. That's a DRINK."],
+			["Make it in the shape of a heart.", "It tastes just the same. And now I feel bad about cutting it."],
+			["Say something nice to it.", "I told it that it was a good loaf. I felt like an idiot. It was a TINY bit better. That can't be right."]],
+		"last": "Same beef. Same onion. Same PAN. It isn't something she puts in. It's something she DOES."},
 }
 
 

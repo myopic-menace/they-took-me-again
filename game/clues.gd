@@ -62,7 +62,7 @@ const GOT := {
 	"postcard": [1, "The spare astronaut's mother lives next door to ME.", "\"9:00 PM. Waved.\" Every night, for forty six years."],
 	"smallstep": [0, "Slippers. They come out of the hut, and they STOP.", "\"BACK IN FIVE. PLEASE WAIT.\" Nobody saw the note."],
 	"socks": [0, "They've been washed. They've got NAMES. \"CEDRIC. BIT SHY.\"", "There's a box for me. She kept my birthday wishes."],
-	"loaf": [2, "It smells like being six.", "I took two samples. It's sweet. It's a bit RED.", "\"BEEF. ONION. EGG. AND...\" She's covered it with a HEART."],
+	"loaf": [2, "It smells like being six.", "I took two samples. It's sweet. It's a bit RED.", "I made it off her own card, five ways. It isn't what she puts IN. It's something she DOES."],
 	"hatgnome": [1, "I had a perfect throw. It bounced OFF.", "The hats came in a crate: \"AGES THREE TO FIVE.\""],
 	"contest": [2, "Four pounds of chicken. Carl's mostly CARDIGAN.", "He ate sixty two. There isn't a CRUMB on him.", "The crumbs go under the tablecloth. There's a very SMALL napkin."],
 	"butter": [2, "It's me. In butter. It's got the MOLE.", "Folks VOTE for it. It wasn't close.", "Four hundred ballots. NORBERT. NORBERT. NORBERT."],
