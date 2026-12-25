@@ -19,6 +19,8 @@ class Shift extends Mini:
 	var pops: Array = [] # [where, words, colour, how old]
 	var over_ := false
 
+	func matters() -> int: return 1
+
 	func begin() -> void:
 		grade = int(o.get("grade", 0))
 		twists = o.get("twists", [])
@@ -324,7 +326,7 @@ class Round extends Shift:
 			think = 0.1 + ai * 0.4
 
 	func _draw() -> void:
-		frame("PAPER ROUND", "Hold %s to aim up the lawn, let go to throw. %s: steer, and speed up or slow down." % [Controls.key("use"), Controls.key("move")])
+		frame("PAPER ROUTE", "Hold %s to aim up the lawn, let go to throw. %s: steer, and speed up or slow down." % [Controls.key("use"), Controls.key("move")])
 		head("papers: %d" % papers, "%d of %d" % [points, most])
 		done_draw()
 

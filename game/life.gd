@@ -3,15 +3,16 @@ extends Node
 ## Everyone who is only passing: walkers with a running joke each, traffic, birds, a goose, and the things that happen when nobody else is looking.
 
 ## who: where, how fast, from which chapter, and what they are like. "goes" are points to wander between, and the place's own list is used without it.
+## "out": from when till when they're about, once the day goes round (Hours.whole()). Anybody without it never goes home.
 const WHO := {
-	"Jogging Man": {"in": "pudding", "speed": 3.1},
-	"Lady With A Leash": {"in": "pudding", "speed": 1.1, "with": "leash"},
-	"Paperboy": {"in": "pudding", "speed": 1.6, "day": true},
-	"Some Kid": {"in": "pudding", "speed": 2.0, "day": true, "follows": true},
-	"One Peterson": {"in": "pudding", "speed": 1.4, "goes": [[62, 37.2], [84, 43.6], [98, 37.2]]},
-	"The Other Peterson": {"in": "pudding", "speed": 1.4, "goes": [[6, 43.6], [30, 64.8], [44, 37.2]]},
-	"Man With A Ladder": {"in": "pudding", "speed": 1.3, "day": true, "with": "ladder", "goes": [[70, 64.8], [104, 64.8]]},
-	"Town Mime": {"in": "pudding", "speed": 0.9, "goes": [[92, 35.6], [101, 36.0], [96, 43.6]]},
+	"Jogging Man": {"in": "pudding", "out": [5, 22], "speed": 3.1},
+	"Lady With A Leash": {"in": "pudding", "out": [6.5, 22.5], "speed": 1.1, "with": "leash"},
+	"Paperboy": {"in": "pudding", "out": [5.5, 19], "speed": 1.6, "day": true},
+	"Some Kid": {"in": "pudding", "out": [7.5, 20.5], "speed": 2.0, "day": true, "follows": true},
+	"One Peterson": {"in": "pudding", "out": [7, 22], "speed": 1.4, "goes": [[62, 37.2], [84, 43.6], [98, 37.2]]},
+	"The Other Peterson": {"in": "pudding", "out": [7, 22], "speed": 1.4, "goes": [[6, 43.6], [30, 64.8], [44, 37.2]]},
+	"Man With A Ladder": {"in": "pudding", "out": [8, 19], "speed": 1.3, "day": true, "with": "ladder", "goes": [[70, 64.8], [104, 64.8]]},
+	"Town Mime": {"in": "pudding", "out": [9, 23], "speed": 0.9, "goes": [[92, 35.6], [101, 36.0], [96, 43.6]]},
 	"Big Lorraine": {"in": "east", "speed": 1.3},
 	"Hitchhiker": {"in": "east", "speed": 0.0, "at": [33.0, 28.9], "turn": 0, "pose": "point"},
 	"Bev": {"in": "mall", "speed": 2.4},
@@ -139,25 +140,36 @@ const TALKS := {
 
 ## Said in passing, when he is close.
 const PASSING := {
-	"Jogging Man": ["On your left!", "Is it behind me? Don't tell me!"],
-	"Lady With A Leash": ["Duchess, heel.", "Don't jump up, Duchess. He's shy."],
-	"Paperboy": ["Extra! Extra! Not much!", "Mind your windows!"],
-	"Some Kid": ["Why?", "But WHY, though?", "What's that? What's THAT?", "Where are we going?"],
-	"One Peterson": ["Morning.", "Have you seen my brother?"],
-	"The Other Peterson": ["Morning.", "You've met my brother."],
-	"Man With A Ladder": ["Mind your head.", "Ladder coming through."],
-	"Big Lorraine": ["Ten four, hat.", "Eleven gears. I use six."],
-	"Bev": ["Nine hundred and one!", "Swing those arms, Lorna!"],
-	"Lorna": ["Pretzel lap!", "I'm right behind you, Bev!"],
-	"Birdwatcher": ["Shh!", "It's reloading.", "Don't look at it. LOG it."],
-	"Stargazer": ["Deep, man. It's all so deep.", "That's a worm. ...That's another worm."],
-	"Lost Dad": ["Kids? KIDS?", "Has anyone lost a pumpkin?"],
-	"Clown On A Break": ["Honk. There. That's your lot.", "The flower's off duty as well."],
-	"Goldfish Winner": ["Kenneth says hi.", "He's remembering something."],
-	"Balloon Lady": ["Balloons! Get your balloons off me!", "I'm a hundred and forty pounds, sir. TODAY."],
-	"Tour Guide": ["KEEP UP, PLEASE. HOLD A TENTACLE.", "ON YOUR RIGHT: THE SAME WALL."],
-	"Late Vleem": ["LATE LATE LATE.", "MOVE, PLEASE. I AM VERY BEHIND."],
-	"Definitely A Human": ["HA HA. TAXES.", "I MUST GO HOME TO MY WIFE AND MY LAWN."],
+	"Jogging Man": ["On your left!", "Is it behind me? Don't tell me!", "Four thousand and one! Four thousand and two!", "I've got a second wind! It's a different wind!", "Love the hat! Can't stop!", "Which way did I come from?", "These are new shoes! They're FAST!", "If I stop, I'll have to go home!", "I can't stop! I don't know how!", "Nine miles! I live next DOOR!", "On your right! No! Your OTHER left!"],
+	"Lady With A Leash": ["Duchess, heel.", "Don't jump up, Duchess. He's shy.", "She's only sniffing, dear.", "Duchess, leave the squirrel. He's got a family.", "Somebody wants a biscuit.", "Sit. ...Good girl. Did you see that?", "She's pulling today. It's the weather.", "Not on the lawn, Duchess. We've been written to.", "She only does that to people she respects.", "Duchess, leave the man's coat ALONE.", "We're not talking today, Duchess and I."],
+	"Paperboy": ["Extra! Extra! Not much!", "Mind your windows!", "Read all about it! It's short!", "Sports! Somebody lost!", "I'm four houses behind. Since Tuesday.", "Coupons on page two! Page two's all coupons!", "Weather: some!", "I had a paper for you. It's on your roof.", "Read all about it! There's two lines!", "Extra! Weather same as yesterday!", "Man buys bread! More on page nine!"],
+	"Some Kid": ["Why?", "But WHY, though?", "What's that? What's THAT?", "Where are we going?", "Do you know any spies?", "I can hold my breath for a whole street.", "Is it a big secret, or a little one?", "My mom says hi. She doesn't. But she WOULD.", "Is that a real hat?", "Are you somebody's dad?", "I can count to a hundred. Do you want to hear it?"],
+	"One Peterson": ["{Part}.", "Have you seen my brother?", "If he asks, I was never here.", "He's borrowed my rake. Again.", "Nice day. He'll say it isn't.", "People keep waving at me. It's him they know.", "I'm the one with the hedge.", "We flipped a coin for this side of the street.", "I'm the other one. No. He is.", "He's got my umbrella."],
+	"The Other Peterson": ["{Part}.", "You've met my brother.", "It was always MY rake.", "I'm the one WITHOUT the hedge.", "Don't tell him you saw me smile.", "I had this walk first.", "Somebody waved at me. I waved back. No idea.", "Nice day. He won't have noticed.", "I was just looking for me.", "Did he say anything about an umbrella?"],
+	"Man With A Ladder": ["Mind your head.", "Ladder coming through.", "It's lighter on the way back.", "Which way's up? No, don't tell me.", "It's got nine rungs. I've met one of them.", "Don't walk under it. It gets nervous.", "Can't wave. I've only got two hands.", "It isn't for anything. People always ask.", "Big turn! Everybody DOWN!"],
+	"Big Lorraine": ["Ten four, hat.", "Eleven gears. I use six.", "Coffee's fresh. It WAS fresh.", "That's my rig. Don't lean on her, she leans back.", "Two hundred miles by supper. Or I could have supper.", "Watch your toes. She's got eighteen wheels.", "I've got a bobblehead who looks like you."],
+	"Bev": ["Nine hundred and one!", "Swing those arms, Lorna!", "On your right, hon! No, your OTHER right!", "I can smell the finish line! It's cinnamon!", "She's gaining! Don't tell her she's gaining!", "Look at that floor! Not a BUMP in it!"],
+	"Lorna": ["Pretzel lap!", "I'm right behind you, Bev!", "She cuts the corner by the fountain. I've got it written down.", "My step counter's asked if I'm all right.", "That's a lap. That's a REAL lap.", "Lift your knees, Bev!"],
+	"Birdwatcher": ["Shh!", "It's reloading.", "Don't look at it. LOG it.", "That's the third time that one's gone past.", "Two short, one long. It's calling it IN.", "You've scared off a wren. Or it's changing shifts."],
+	"Stargazer": ["Deep, man. It's all so deep.", "That's a worm. ...That's another worm.", "There's an ant down here with PLANS.", "You're standing on the good part.", "Grass is just the ground's hair, man.", "Whoa. Gravel."],
+	"Lost Dad": ["Kids? KIDS?", "Has anyone lost a pumpkin?", "I had a map. One of them's got the map.", "If you hear somebody asking for ten dollars, that's them.", "I've been past that goat three times. He KNOWS.", "I said five minutes. That was at noon."],
+	"Clown On A Break": ["Honk. There. That's your lot.", "The flower's off duty as well.", "These shoes were a mistake. In 1998.", "Don't make me juggle.", "I used to be in insurance. THAT was funny.", "Somebody's sitting on my nose. Not this one. The good one."],
+	"Goldfish Winner": ["Kenneth says hi.", "He's remembering something.", "Don't tap the bag. He's thinking.", "Kenneth likes your hat. He'd like one.", "He's been all the way around. He says it's nice there.", "Shh. He's doing his numbers."],
+	"Balloon Lady": ["Balloons! Get your balloons off me!", "I'm a hundred and forty pounds, sir. TODAY.", "Don't let the red one hear you.", "If the wind gets up, tell my sister.", "Buy two, sir! I'd like to feel my heels!", "I can see the parking lot from here. I shouldn't."],
+	"Tour Guide": ["KEEP UP, PLEASE. HOLD A TENTACLE.", "ON YOUR RIGHT: THE SAME WALL.", "NO QUESTIONS UNTIL THE QUESTION AREA.", "THIS WAY TO THE OTHER WAY.", "PLEASE DO NOT FEED THE GUIDE. UNLESS IT IS SOUP.", "WE HAVE LOST GARY. WE LOSE GARY EVERY TOUR."],
+	"Late Vleem": ["LATE LATE LATE.", "MOVE, PLEASE. I AM VERY BEHIND.", "THE MEETING WAS YESTERDAY. I CAN STILL MAKE IT.", "I HAVE THREE WATCHES. THEY DISAGREE.", "IF ANYONE ASKS, I WAS HERE AT NINE.", "NO TIME. I LEFT IT ON THE BUS."],
+	"Definitely A Human": ["HA HA. TAXES.", "I MUST GO HOME TO MY WIFE AND MY LAWN.", "I SLEPT EIGHT HOURS. IN A ROW. LYING DOWN.", "WHAT A NICE DAY TO HAVE ELBOWS.", "I ENJOY SPORTS. MY TEAM IS THE BLUE ONE.", "EXCUSE ME WHILE I BLINK."],
+}
+
+## And once, by whoever's nearest, in the minutes after he's closed a case.
+const HEARD := {
+	"Jogging Man": ["I heard you cracked it! I heard it while PASSING!", "Good work! Can't clap! Need my arms!"],
+	"Lady With A Leash": ["Duchess heard you solved it. She hears everything.", "Well done, dear. Duchess would shake your hand."],
+	"Paperboy": ["You're in the paper, mister! Page one! There's a page one!", "Case closed! I've got forty of these to throw!"],
+	"Some Kid": ["You solved it! Did you use a magnifying glass?", "Can I help with the next one? I've got a flashlight."],
+	"One Peterson": ["Heard you closed one. My brother'll say he knew."],
+	"The Other Peterson": ["Heard you closed one. I knew."],
+	"Man With A Ladder": ["Heard you got to the bottom of it. That's where I like it."],
 }
 
 ## Things with no explanation. [id, name, words, where it can happen]
@@ -182,12 +194,15 @@ const GOES := {
 	"fair": [[8, 22.4], [23, 22.4], [31, 22.4], [48, 22.4], [62, 21], [71, 22.4], [38, 30], [38, 44], [56, 26], [55.6, 37.6], [16.6, 41], [27, 41]],
 	"mall": [[24, 26], [41, 20], [58, 26], [58, 40], [41, 44], [24, 40]],
 }
-## Traffic: [the road's line, which way along x, how far the road runs]
-const ROADS := {"pudding": [[39.1, 1, 118], [41.0, -1, 118], [67.1, 1, 118], [69.0, -1, 118]], "up_town": [[59.1, 1, 116], [61.0, -1, 116]], "east": [[31.1, 1, 92], [33.0, -1, 92]]}
+## Traffic: [the road's line, which way along x, how far the road runs]. It starts where the map does. On a long road, only the
+## stretch he's on has cars: they turn in from a side street, out of sight.
+const NEAR := 60.0
+const ROADS := {"pudding": [[39.1, 1, 378], [41.0, -1, 378], [67.1, 1, 378], [69.0, -1, 378], [-16.9, 1, 48], [95.1, 1, 378], [125.0, -1, 378], [151.1, 1, 378], [181.0, -1, 378], [207.1, 1, 378]], "up_town": [[59.1, 1, 116], [61.0, -1, 116]], "east": [[31.1, 1, 92], [33.0, -1, 92]]}
 ## Animals: [kind, how many, x, z, spread]
 const BEASTS := {
 	"pudding": [["bird", 6, 96, 35, 6], ["bird", 5, 60, 48, 8], ["bird", 4, 28, 45, 7], ["squirrel", 2, 24, 40, 12], ["squirrel", 2, 92, 46, 10], ["raccoon", 2, 40, 62, 10], ["goose", 1, 84, 47, 5]],
 	"up_town": [["bird", 6, 18, 48, 6], ["bird", 5, 62, 50, 9], ["squirrel", 2, 26, 32, 8], ["goose", 1, 9, 44, 5], ["raccoon", 1, 80, 48, 6]],
+	"bk_woods": [["bird", 5, 70, 60, 5], ["bird", 4, 36, 61, 5], ["squirrel", 2, 74, 66, 6], ["squirrel", 2, 40, 17, 5]],
 	"farm": [["chicken", 6, 16, 24, 6], ["bird", 6, 30, 30, 9], ["bird", 4, 52, 42, 7]],
 	"east": [["bird", 6, 46, 46, 10], ["bird", 4, 14, 34, 7], ["squirrel", 2, 70, 28, 7]],
 	"lake": [["goose", 2, 30, 20, 7], ["bird", 5, 44, 36, 9], ["squirrel", 3, 40, 40, 14], ["raccoon", 2, 62, 40, 5]],
@@ -206,13 +221,19 @@ var crew: Array = [] # {p, path, wait, bark, say}
 var cars: Array = []
 var beasts: Array = []
 var next := 75.0
+var _closed := 0 # how many cases he'd closed when somebody last said something about it
+var _closed_in := -1 # and which sitting that was
 var frozen := 0.0
+var _shift := 0.0
 var going := false # something odd is happening
 var _bits: Array = [] # what it left lying about
 
 
 ## Everyone is put out again whenever the place is peopled.
 func fill() -> void:
+	if _closed_in != g._sitting or _closed > Cases.closed(): # another save, or another day
+		_closed_in = g._sitting
+		_closed = Cases.closed()
 	var off: bool = G.hero != "Norb" or g.place == null or g.story.now.get("no_cases", false)
 	var same := place == g.place and place != null and not off
 	var were := {}
@@ -231,33 +252,75 @@ func fill() -> void:
 	if off:
 		place = null
 		return
-	var night: bool = g._light_to > 20.5 or g._light_to < 6.0
+	var night: bool = Hours.dark(g._light_to)
 	for who: String in WHO:
 		var w: Dictionary = WHO[who]
-		if w.in != place.key or (night and w.get("day", false)):
+		if w.in != place.key or (night and w.get("day", false)) or not _about(who):
 			continue
 		var at := Vector3(w.at[0], 0, w.at[1]) if w.has("at") else _stop(who)
-		at = were.get(who, place.nearest_free(at))
-		var p := place.person(who, at.x, at.z, w.get("turn", randf() * 360.0), w.get("pose", "stand"))
-		if who == "Some Kid" and int(G.looked.get("w_" + who, 0)) >= 4:
-			var l: Dictionary = Cast.look(who).duplicate()
-			l.hat = "fedora"
-			p.wear(l)
-		if w.has("with"):
-			_carry(p, w.with)
-		crew.append({"p": p, "who": who, "w": w, "path": PackedVector3Array(), "wait": randf() * 6.0, "said": randf() * 10.0, "with": 0.0, "last": at})
+		_join(who, were.get(who, place.nearest_free(at)))
 	if same:
 		return
 	for b: Array in BEASTS.get(place.key, []):
-		if b[0] == "raccoon" and not night and place.key == "pudding":
-			continue
+		if not _up(b[0], night): continue
 		for i in b[1]:
 			var at := place.nearest_free(Vector3(b[2] + randf_range(-b[4], b[4]), 0, b[3] + randf_range(-b[4], b[4])))
 			if place.room_of(at) < 0 or not place.sky:
 				beasts.append(_beast(b[0], at))
-	if ROADS.has(place.key):
-		for r: Array in ROADS[place.key]:
+	if ROADS.has(place.key) and not Traffic.on(place): # in town that's extras/lf_traffic.gd
+		for road: Array in ROADS[place.key]:
+			if road[0] > place.z0 + place.d: continue # that street isn't there yet
+			var r: Array = [road[0], road[1], mini(road[2], place.x0 + place.w), place.x0]
 			cars.append({"n": null, "r": r, "t": randf_range(2.0, 25.0), "v": 0.0, "honk": 0.0})
+
+
+func _join(who: String, at: Vector3) -> void:
+	var w: Dictionary = WHO[who]
+	var p := place.person(who, at.x, at.z, w.get("turn", randf() * 360.0), w.get("pose", "stand"))
+	if who == "Some Kid" and int(G.looked.get("w_" + who, 0)) >= 4:
+		var l: Dictionary = Cast.look(who).duplicate()
+		l.hat = "fedora"
+		p.wear(l)
+	if w.has("with"):
+		_carry(p, w.with)
+	crew.append({"p": p, "who": who, "w": w, "path": PackedVector3Array(), "wait": randf() * 6.0, "said": randf() * 10.0, "with": 0.0, "last": at})
+
+
+## Whether somebody's out at this hour, or he needs them to be.
+func _about(who: String) -> bool:
+	var q: Array = WHO[who].get("out", [])
+	return q.is_empty() or not Hours.whole() or WeeHours.between(q[0], q[1]) or WeeHours.needed(g, who)
+
+
+## Which animals are awake.
+func _up(kind: String, night: bool) -> bool:
+	if place.key not in ["pudding", "up_town"]: return true
+	if kind == "raccoon": return night or place.key == "up_town" and not Hours.whole()
+	return kind not in ["bird", "squirrel"] or not night or not Hours.whole()
+
+
+## The street changes over as it gets late, or early. Nobody comes or goes where he can see it.
+func _change_over() -> void:
+	if g.robot or not Hours.going(g) or not Hours.whole(): return
+	var me := g.norb.position
+	for c: Dictionary in crew.duplicate():
+		if _about(c.who) or not is_instance_valid(c.p) or c.p.position.distance_to(me) < 15.0 or place.seen(c.p.position): continue
+		crew.erase(c)
+		place.drop(c.who)
+	for who: String in WHO:
+		if WHO[who].in != place.key or place.folk.has(who) or not _about(who): continue
+		var at := place.nearest_free(_stop(who))
+		if at.distance_to(me) > 15.0 and not place.seen(at): _join(who, at)
+	var night := Hours.dark(g.hour)
+	for b: Dictionary in beasts.duplicate():
+		if _up(b.kind, night) or is_instance_valid(b.n) and (b.n.position.distance_to(me) < 15.0 or place.seen(b.n.position)): continue
+		beasts.erase(b)
+		if is_instance_valid(b.n): b.n.queue_free()
+	for b: Array in BEASTS.get(place.key, []):
+		if not _up(b[0], night) or beasts.any(func(q: Dictionary) -> bool: return q.kind == b[0] and Vector2(q.home.x - b[2], q.home.z - b[3]).length() < b[4] * 1.5): continue
+		for i in b[1]:
+			var at := place.nearest_free(Vector3(b[2] + randf_range(-b[4], b[4]), 0, b[3] + randf_range(-b[4], b[4])))
+			if place.room_of(at) < 0 and at.distance_to(me) > 15.0 and not place.seen(at): beasts.append(_beast(b[0], at))
 
 
 func _stop(who: String) -> Vector3:
@@ -331,12 +394,17 @@ func tick(dt: float) -> void:
 			if is_instance_valid(c.p):
 				_walk(c, dt, me)
 				c.last = c.p.position
-		for c: Dictionary in cars:
-			_drive(c, dt, me)
+		if Traffic.on(place): Traffic.tick(g, dt)
+		else:
+			for c: Dictionary in cars: _drive(c, dt, me)
 		for b: Dictionary in beasts:
 			_live(b, dt, me)
-	if g.busy > 0 or g.robot or going or not g.guards.is_empty() or g.story.now.has("tick"):
+	if g.tied() or g.robot or going or not g.guards.is_empty() or g.story.now.has("tick"):
 		return
+	_shift -= dt
+	if _shift <= 0.0:
+		_shift = 1.5
+		_change_over()
 	next -= dt
 	if next <= 0.0 and (place.inside < 0 or not place.sky):
 		var l := ODD.filter(func(o: Array) -> bool: return place.key in o[3] and not G.looked.has("odd_" + o[0]) and (o[0] != "lamps" or g.hour > 20.0 or g.hour < 5.5))
@@ -352,11 +420,11 @@ func _walk(c: Dictionary, dt: float, me: Vector3) -> void:
 	if g.busy > 0 and far < 2.4:
 		p.speed = 0.0
 		return
-	if far < 3.2 and c.said <= 0.0 and g.busy == 0 and PASSING.has(c.who) and not g.robot and g.guards.is_empty() and g.norb.talking <= 0.0:
+	if far < 3.2 and c.said <= 0.0 and not g.tied() and PASSING.has(c.who) and not g.robot and g.guards.is_empty() and g.norb.talking <= 0.0 and place.clear(p.position, me): # and not through a wall
 		c.said = randf_range(14.0, 30.0)
-		var l: Array = PASSING[c.who]
-		var t: String = Fresh.of(l)
-		g.bark(t, p)
+		var just := Cases.closed() > _closed and HEARD.has(c.who)
+		if just: _closed = Cases.closed()
+		g.bark(Fresh.of((HEARD if just else PASSING)[c.who]), p)
 		if c.w.get("follows", false):
 			c.with = 18.0
 	if c.w.speed == 0.0:
@@ -364,6 +432,11 @@ func _walk(c: Dictionary, dt: float, me: Vector3) -> void:
 			p.face_to(me)
 		return
 	c.with = maxf(0.0, c.with - dt)
+	if c.with > 0.0 and place.sky and place.inside >= 0: # it's rude to follow somebody indoors. He waits for a bit, and then he's bored
+		c.path = PackedVector3Array()
+		p.speed = 0.0
+		if far < 8.0: p.face_to(me)
+		return
 	if c.with > 0.0: # after him, asking
 		if far > 1.7 and far < 12.0:
 			c.wait -= dt
@@ -392,19 +465,53 @@ func _walk(c: Dictionary, dt: float, me: Vector3) -> void:
 		if q.n and is_instance_valid(q.n) and absf(q.n.position.x - p.position.x) < 6.0 and absf(q.n.position.z - p.position.z - signf(d.z) * 1.6) < 0.7 and absf(d.z) > absf(d.x):
 			p.speed = 0.0
 			return
-	p.position += d.limit_length(minf(d.length(), pace * dt))
+	var step := _round(p, d.limit_length(minf(d.length(), pace * dt)), me)
+	c["held"] = float(c.get("held", 0.0)) + dt if step == Vector3.ZERO else 0.0
+	if step == Vector3.ZERO and float(c.held) < 2.0:
+		p.speed = 0.0
+		if d.length() < 0.7: c.path.remove_at(0) # somebody's standing right there: on to the next bit
+		return
+	if step == Vector3.ZERO: step = d.limit_length(minf(d.length(), pace * dt)) # nobody waits for ever
+	p.position += step
 	p.speed = pace
-	p.turn(atan2(d.x, d.z))
+	p.turn(atan2(step.x, step.z))
+
+
+## The way past whoever's standing there, him or anybody else: straight on, a bit to one side, or not at all just now.
+func _round(p: Person, step: Vector3, me: Vector3) -> Vector3:
+	if g.robot: return step
+	var near: Array[Vector3] = []
+	if me.distance_to(p.position) < 1.2 and g.norb.visible: near.append(me)
+	for q: Variant in place.folk.values():
+		if is_instance_valid(q) and q != p and q.visible and q.position.distance_to(p.position) < 1.2: near.append(q.position)
+	if near.is_empty(): return step
+	for turn: float in [0.0, 0.6, -0.6, 1.2, -1.2, 1.7, -1.7]:
+		var by := step.rotated(Vector3.UP, turn)
+		var to := p.position + by
+		if turn != 0.0 and place.hits(to, 0.24): continue
+		if near.all(func(o: Vector3) -> bool:
+			var off := (o - to) * Vector3(1, 0, 1)
+			return off.length() > 0.62 or off.length() > ((o - p.position) * Vector3(1, 0, 1)).length()): return by
+	return Vector3.ZERO
 
 
 ## Something's standing in the road this evening: chairs, a truck. Then nobody drives there.
-func _shut(z: float) -> bool:
+func _shut(z: float, x: float) -> bool:
 	for n: Node3D in place._still.get_children():
-		if absf(n.position.z - z) < 2.6 and not n.is_queued_for_deletion():
+		if absf(n.position.z - z) < 2.6 and absf(n.position.x - x) < NEAR + 5.0 and not n.is_queued_for_deletion():
 			var s: Vector3 = n.get_meta("size", Vector3.ZERO)
 			var deep := s.x if absf(n.basis.z.x) > 0.7 else s.z
 			if s.y > 0.25 and n.position.y < 1.0 and absf(n.position.z - z) < 0.9 + deep * 0.5: return true
 	return false
+
+
+func _headlights(n: Node3D) -> void:
+	var m := Kit.Mesher.new()
+	for x: float in [-0.62, 0.62]:
+		m.box(Vector3(x, 0.64, 2.07), Vector3(0.34, 0.16, 0.02), Color("fff2c8"), 0, 3.0)
+		m.box(Vector3(x * 1.06, 0.66, -2.07), Vector3(0.28, 0.16, 0.02), Color("e83a2a"), 0, 1.6)
+	n.add_child(Kit.show(m.done()))
+	n.add_child(Kit.lamp(Vector3(0, 0.9, 4.2), Color("ffedc0"), 1.6, 6.5))
 
 
 func _drive(c: Dictionary, dt: float, me: Vector3) -> void:
@@ -412,11 +519,14 @@ func _drive(c: Dictionary, dt: float, me: Vector3) -> void:
 	if c.n == null:
 		c.t -= dt
 		if c.t <= 0.0:
-			var x0 := 2.5 if way > 0 else float(c.r[2]) - 2.5
+			if me.x < c.r[3] - NEAR or me.x > c.r[2] + NEAR or absf(me.z - c.r[0]) > 45.0:
+				c.t = 2.0
+				return
+			var x0 := maxf(c.r[3] + 2.5, me.x - NEAR) if way > 0 else minf(c.r[2] - 2.5, me.x + NEAR)
 			if absf(me.x - x0) < 13.0 and absf(me.z - c.r[0]) < 12.0:
 				c.t = 3.0 # not while he is watching the end of the world
 				return
-			if _shut(c.r[0]):
+			if _shut(c.r[0], me.x):
 				c.t = 6.0
 				return
 			c.n = Kit.prop("car", {"c": CARS[randi() % CARS.size()]})
@@ -424,6 +534,7 @@ func _drive(c: Dictionary, dt: float, me: Vector3) -> void:
 			c.n.position = Vector3(x0, 0, c.r[0])
 			c.n.rotation.y = PI / 2 * way
 			c.v = 5.0
+			if Hours.dark(g.hour): _headlights(c.n)
 		return
 	var n: Node3D = c.n
 	var want: float = c.get("top", 6.0)
@@ -450,7 +561,7 @@ func _drive(c: Dictionary, dt: float, me: Vector3) -> void:
 	n.visible = place.inside < 0 or place.seen(n.position)
 	if side < 1.15 and absf(ahead) < 2.3 and not g.robot and g.busy == 0: # nobody walks through a car
 		g.norb.position = place.slide(g.norb.position, Vector3(0, 0, (1.0 if me.z >= n.position.z else -1.0) * dt * 5.0))
-	if n.position.x < 2.0 or n.position.x > c.r[2] - 2.0:
+	if n.position.x < c.r[3] + 2.0 or n.position.x > c.r[2] - 2.0 or absf(n.position.x - me.x) > NEAR + 10.0 or absf(n.position.z - me.z) > 60.0:
 		if absf(me.x - n.position.x) > 13.0 or c.v > 3.0:
 			n.queue_free()
 			c.n = null
@@ -657,7 +768,7 @@ static func odd_count() -> int:
 func _near(far: float) -> Vector3:
 	for i in 24:
 		var at := g.norb.position + Vector3(far, 0, 0).rotated(Vector3.UP, randf() * TAU)
-		if at.x < 2 or at.z < 2 or at.x > place.w - 2 or at.z > place.d - 2:
+		if at.x < place.x0 + 2 or at.z < place.z0 + 2 or at.x > place.x0 + place.w - 2 or at.z > place.z0 + place.d - 2:
 			continue
 		at = place.nearest_free(at)
 		if place.clear(g.norb.position, at) and (not place.sky or place.room_of(at) < 0):
@@ -793,6 +904,7 @@ func happen(id: String) -> void:
 				await get_tree().process_frame
 			for n: Variant in l:
 				if is_instance_valid(n): n.queue_free()
+		"beige" when Traffic.on(place): await Traffic.beige(g)
 		"beige":
 			var r: Array = ROADS[place.key][0]
 			for q: Array in ROADS[place.key]:
@@ -802,7 +914,7 @@ func happen(id: String) -> void:
 					if c.n: c.n.queue_free()
 					c.n = Kit.prop("car", {"c": "b8a684"})
 					place.add_child(c.n)
-					c.n.position = Vector3(clampf(me.x - 11.0 * r[1], 3, r[2] - 3), 0, r[0])
+					c.n.position = Vector3(clampf(me.x - 11.0 * r[1], place.x0 + 3, r[2] - 3), 0, r[0])
 					c.n.rotation.y = PI / 2 * r[1]
 					c.v = 2.0
 					c.top = 2.0

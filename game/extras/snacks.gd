@@ -34,7 +34,7 @@ const RECIPES := [
 	["travel", "The Time Traveler", "expired", "onion", "jerky", "An eighties drink, a seventies meat, and something to cry about.", "find", "olden", "I can see the past. It's got a lot of CARPET."],
 	["camp", "Campfire Incident", "cola", "fluff", "pretzel", "Something white, on a stick, over something dark. Mind your eyebrows.", "bores", "sparks", "I know a story. It's about a man with a HOOK. It's four hours long."],
 	["breakfast", "Breakfast, Allegedly", "ginger", "jam", "chips", "Toast, jam, and something for the stomach. There's no toast.", "thirst", "cluck", "It's the most important meal. I've had it at ELEVEN PM."],
-	["ride", "Fair Warning", "grape", "fluff", "candy", "Purple, sticky, and from October. Go round twice.", "pace", "small", "WHEEE. I mean, noted."],
+	["ride", "Fair Warning", "grape", "fluff", "candy", "Purple, sticky, and from October. Go around twice.", "pace", "small", "WHEEE. I mean, noted."],
 	["cow", "Cow 49", "ginger", "ranch", "jerky", "For the stomach, from the dairy, and from the cow herself.", "people", "moo", "I feel calm. I feel four stomachs' worth of CALM."],
 	["fog", "Fog Machine", "swamp", "fluff", "puffs", "Lake, cloud and air. There's hardly anything there.", "learn", "bubbles", "I'm mist. Mist gets into EVERYTHING. That's how it learns."],
 	["toolbox", "Dad's Toolbox", "expired", "queso", "pretzel", "An old can, some grout, and a bent bit you can't throw out.", "find", "clunk", "I know where things ARE. I can hear a screw rolling, in OHIO."],
@@ -329,8 +329,8 @@ static func _left(p: Place) -> String:
 	var n := 0
 	for id: String in p.things:
 		if id.begins_with("mt_pack") or id.begins_with("mt_fig_") or id.begins_with("lr_curb_") or id.begins_with("lr_crate") or id.begins_with("sn_in_") or id == "bl_tape": n += 1
-	if n == 0: return "My elbow's quiet. There's nothing left to find round here."
-	return "My elbow's tingling. There's something round here I haven't picked up." if n == 1 else "My elbow's tingling. There are %d things round here I haven't picked up." % n
+	if n == 0: return "My elbow's quiet. There's nothing left to find around here."
+	return "My elbow's tingling. There's something around here I haven't picked up." if n == 1 else "My elbow's tingling. There are %d things around here I haven't picked up." % n
 
 
 # ================================================================ other people's stomachs
@@ -446,6 +446,8 @@ class Mix extends Mini:
 	var last := 0
 	var left := 9.0
 	var said := "A soda, a dip and a crunch."
+
+	func matters() -> int: return 1
 
 	func shelf(i: int) -> Array: return [Snacks.SODAS, Snacks.DIPS, Snacks.CRUNCH][i]
 

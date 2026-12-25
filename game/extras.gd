@@ -37,7 +37,10 @@ static func lists(what: String) -> Array:
 static func table(what: String) -> Dictionary:
 	if not _with.has("=" + what):
 		var d := {}
-		for f: GDScript in files(): d.merge(f.get_script_constant_map().get(what, {}))
+		for f: GDScript in files():
+			var own: Variant = f.get_script_constant_map().get(what, {})
+			if own is Dictionary: d.merge(own)
+			else: push_error("ROBOT FAILED: %s has a %s of its own, and it isn't a table" % [f.resource_path, what])
 		_with["=" + what] = d
 	return _with["=" + what]
 
@@ -58,6 +61,7 @@ static func tick(g: Game, dt: float) -> void:
 
 ## True if one of them had something to do with it.
 static func use(s: Story, id: String) -> bool:
+	if await Sides.first(s, id): return true # somebody he's helping out comes before whatever they usually say
 	for f: GDScript in having("use"):
 		if await f.call("use", s, id): return true
 	return false

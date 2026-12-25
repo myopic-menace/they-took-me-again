@@ -27,7 +27,7 @@ const CASES := [
 ## Where the crew stands, by how much of the tour is done: Rex, Pam, Mike.
 const STOPS := [[Vector3(49.2, 0, 36.0), Vector3(50.6, 0, 36.4), Vector3(48.6, 0, 37.2)], [Vector3(32.6, 0, 36.0), Vector3(34.0, 0, 36.4), Vector3(32.0, 0, 37.2)], [Vector3(69.8, 0, 63.4), Vector3(71.4, 0, 63.6), Vector3(70.4, 0, 64.4)]]
 const TOUR := [["tv_t_steve", "Show Rex something: Regular Steve", "He's on Maple Street. He's standing NORMALLY.", "@Regular Steve"], ["tv_t_ida", "Show Rex something: the gnomes", "Mrs. Hendershot's front yard. Nine gnomes. They all face EAST.", "@Mrs. Hendershot"], ["tv_t_lanes", "Show Rex something: Pudding Lanes", "It's only bowling. I'll show him the BOWLING.", "lanes"]]
-const DIG := [["tv_l_feet", "Look round the props trailer", "Rex says I can look at anything. ANYTHING.", "tv_feet"], ["tv_l_pie", "Look at the flying saucers", "There's a rack of them. In a TRAILER.", "tv_pies"], ["tv_l_real", "Open the drawer marked REAL EVIDENCE", "This is it. Fourteen seasons of it. My hands are DAMP.", "tv_real"]]
+const DIG := [["tv_l_feet", "Look around the props trailer", "Rex says I can look at anything. ANYTHING.", "tv_feet"], ["tv_l_pie", "Look at the flying saucers", "There's a rack of them. In a TRAILER.", "tv_pies"], ["tv_l_real", "Open the drawer marked REAL EVIDENCE", "This is it. Fourteen seasons of it. My hands are DAMP.", "tv_real"]]
 
 func toured() -> int:
 	var n := 0
@@ -513,6 +513,8 @@ class Swallow extends Mini:
 	var slips := 0
 	var burst := 0.0
 	var words := ""
+
+	func matters() -> int: return 1
 
 	func auto() -> void:
 		end(1.0)

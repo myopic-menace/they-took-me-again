@@ -19,6 +19,8 @@ class Toss extends Mini:
 	var said_t := 2.6
 	var litter: Array = [] # where the ones that missed came down
 
+	func matters() -> int: return 2
+
 	func begin() -> void:
 		var shelves := [0, 2, 1, 2, 0]
 		shelves.shuffle()
@@ -75,11 +77,13 @@ class Toss extends Mini:
 					Sound.play("squeak")
 				else:
 					q[2] = true
+					poof(spot(q[0], 0.35 + q[1] * 0.25) + Vector2(0, -80), "", UI.AMBER, 14, "star")
 					say(Fresh.of(["HATTED.", "M'gnome.", "It suits him. It suits him SO much.", "He looks distinguished."]))
 					Sound.play("item")
 				hit = true
 				break
 		if not hit:
+			if gnomes.any(func(q: Array) -> bool: return not q[2] and absf(q[0] - to.x) < 0.2 and absf(0.35 + q[1] * 0.25 - to.y) < 0.19): poof(spot(to.x, to.y) + Vector2(0, -60), "BY A BRIM", Color("ff8a7a"), 4)
 			litter.append(to)
 			say(Fresh.of(["That was a warm up.", "The wind. INDOORS. Suspicious.", "I've hatted a FISH.", "My wrist slipped. Both of them."]))
 			Sound.play("bonk", -6.0)
@@ -164,6 +168,11 @@ class Eat extends Mini:
 	var said_t := 2.4
 	var jaw := 0.0
 	var arm := 0.0
+	var running := 0 # swallowed just right, one after another
+
+	var _go := 0.0
+
+	func matters() -> int: return 2
 
 	func auto() -> void:
 		end(1.0)
@@ -196,18 +205,25 @@ class Eat extends Mini:
 			return
 		if chew >= 0.6 and chew <= 0.95:
 			eaten += 1
+			running += 1
+			poof(area.position + Vector2(290, 330), "%d IN A ROW" % running if running > 2 else "", UI.AMBER, 5 + mini(running, 6), "crumb")
+			if running % 4 == 0: # he's got a rhythm, and the next one's half chewed already
+				_go = 0.35
 			say(["Next.", "GONE.", "I didn't even taste that one.", "My ancestors are WATCHING.", "This is what it's FOR."][eaten % 5])
 			Sound.play("item", -8.0)
 		elif chew < 0.6:
 			stuck = 1.3
+			running = 0
 			say(Fresh.of(["It's SIDEWAYS.", "Hhhk. I'm fine. Hhhk.", "Too SOON."]))
 			Sound.play("bonk")
 		else:
 			eaten += 1
 			stuck = 0.5
+			running = 0
 			say("That was MOSTLY paste.")
 			Sound.play("fizz", -8.0)
-		chew = 0.0
+		chew = _go
+		_go = 0.0
 		last = 0.0
 		arm = 1.0
 
@@ -294,6 +310,8 @@ class Race extends Mini:
 	var said := "AND THEY'RE OFF! THEY REALLY, REALLY ARE!"
 	var said_t := 2.6
 	const CALLS := ["GOOSE TWO, WITH FEELING!", "GOOSE FOUR'S SMILING, FOLKS! DON'T LIKE THAT!", "THAT'S ANOTHER WORLD RECORD!", "GOOSE ONE'S LEFT THE COUNTY!", "NO BREAD ON THE TRACK, PLEASE!", "HE'S SAYING SOMETHING TO HER! IT ISN'T NICE!"]
+
+	func matters() -> int: return 2
 
 	func auto() -> void:
 		end(1.0)
@@ -432,6 +450,8 @@ class Hands extends Mini:
 	var said_t := 2.5
 	var last := -1 # how it went: 0 badly, 1 well
 
+	func matters() -> int: return 2
+
 	func begin() -> void:
 		_new()
 
@@ -479,6 +499,8 @@ class Hands extends Mini:
 		gap = 0.55
 		said_t = 1.2
 		if ok:
+			var quick := clock < time * 0.4 and kind != 3
+			poof(area.position + Vector2(380, 230), "QUICK!" if quick else "", UI.AMBER if quick else UI.GREEN, 12 if quick else 6, "star" if quick else "dot")
 			said = Fresh.of(WHO[kind])
 			Sound.play("item" if kind != 3 else "tick", -6.0)
 		else:

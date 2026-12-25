@@ -26,7 +26,7 @@ const FACTS := [
 	# the Realm
 	["bd_realm", "Real knights hired somebody to polish the armor. They used sand and VINEGAR. They smelled like chips."],
 	["bd_realm", "A squire wasn't a servant. He was an INTERN."],
-	["bd_realm", "Castle stairs go round clockwise, to annoy people coming up. That's one THEORY. It annoys me going down."],
+	["bd_realm", "Castle stairs go around clockwise, to annoy people coming up. That's one THEORY. It annoys me going down."],
 	["bd_realm", "Nobody in the middle ages said \"ye\". It's a T and an H that somebody printed WRONG."],
 	["bd_realm", "A moat wasn't for crocodiles. It was for tunnels. And for the TOILET."],
 	["bd_realm", "A long sword weighed about three pounds. A pool noodle's under one. I'm FASTER than a knight."],
@@ -141,7 +141,7 @@ const FACTS := [
 	["@Hector", "Tomatoes were called love apples, Hector. That soup's basically a VALENTINE."],
 	["@Ingrid", "There was an alarm clock that only rang at four, Ingrid. In the MORNING. He built it HIMSELF. For FUN."],
 	["@Stu", "The buttons at a crosswalk don't always do anything, Stu. I press them for the COMPANY."],
-	["@Clyde", "Shopping carts were a flop, Clyde. He had to pay people to push them round and look HAPPY."],
+	["@Clyde", "Shopping carts were a flop, Clyde. He had to pay people to push them around and look HAPPY."],
 	# the Plumley Arms
 	["ca_inn", "The butler almost never did it. They checked. It's just that nobody LEARNS his name."],
 	["ca_inn", "The world's longest running play's a murder mystery. They ask you not to tell. I'd have lasted ONE minute."],

@@ -110,6 +110,8 @@ class Line extends Mini:
 	var said_c := UI.GREEN
 	var walk := 0.0
 
+	func matters() -> int: return 1
+
 	func begin() -> void:
 		from = int(o.get("place", ConGames.by(16, 20)))
 		place = from
@@ -250,6 +252,8 @@ class Tote extends Mini:
 	var said := ""
 	var said_t := 0.0
 	var move := 0.0
+
+	func matters() -> int: return 1
 
 	func begin() -> void:
 		all = ConGames.by(150, 105)
@@ -460,7 +464,7 @@ class Tote extends Mini:
 
 class Comment extends Mini:
 	## Hold to talk. Let go before she looks up. Leave it too long and somebody else will have a question.
-	const SPEECH := "Hi, yes, thank you. Big fan. First time, long time. So this isn't so much a question, it's more of a comment. I've actually written something. In episode four, at eleven minutes and six seconds, the Captain opens a door with his LEFT hand. But he lost the left hand in episode three. So either the show has made a mistake, or, and hear me out, he has a second, smaller hand that he doesn't talk about. I've drawn it. I've got copies. I'll wait while they go round. Now, part two."
+	const SPEECH := "Hi, yes, thank you. Big fan. First time, long time. So this isn't so much a question, it's more of a comment. I've actually written something. In episode four, at eleven minutes and six seconds, the Captain opens a door with his LEFT hand. But he lost the left hand in episode three. So either the show has made a mistake, or, and hear me out, he has a second, smaller hand that he doesn't talk about. I've drawn it. I've got copies. I'll wait while they go around. Now, part two."
 	const LOOKS := ["Is there a question?", "Mm hm.", "There's a line behind you, sir.", "Shh. No. Sorry. Habit."]
 	const OTHERS := ["Somebody behind me is INHALING.", "A man's got his hand up. A man with a FOLDER.", "They're reaching for the mic!"]
 	var n := 0.0
@@ -473,6 +477,8 @@ class Comment extends Mini:
 	var look := 0
 	var flash := 0.0
 	var fake := false
+
+	func matters() -> int: return 1
 
 	func most() -> int: return int(ConGames.by(4, 3))
 
@@ -587,6 +593,8 @@ class Aisle extends Mini:
 	var said := ""
 	var said_t := 0.0
 	var falls: Array = []
+
+	func matters() -> int: return 1
 
 	func begin() -> void:
 		for r in ROWS:
@@ -728,6 +736,8 @@ class Quiz extends Mini:
 	var said := ""
 	var good := false
 	var goal := 5
+
+	func matters() -> int: return 1
 
 	func begin() -> void:
 		deck = ALL.duplicate()
@@ -871,6 +881,8 @@ class Costume extends Mini:
 	var tries := 0
 	var told := false
 	var said := "Three judges. I've got their notes. I found them. In their BAGS."
+
+	func matters() -> int: return 1
 
 	func begin() -> void:
 		var all: Array = []
@@ -1064,6 +1076,8 @@ class Runway extends Mini:
 	var pose := "stand"
 	var pose_t := 0.0
 	var crowd := 0.35
+
+	func matters() -> int: return 1
 
 	func beat() -> float: return ConGames.by(0.72, 0.56)
 

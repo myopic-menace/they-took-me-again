@@ -40,7 +40,7 @@ static func free_(g: Game) -> bool:
 static func tick(g: Game, _dt: float) -> void:
 	if not on.is_empty() or g.robot or not ready(): return
 	if not box().has("next") or float(box().next) > G.seconds + 4000.0: box()["next"] = G.seconds + FIRST # or the clock's been started over
-	if G.seconds >= float(box().next) and free_(g): start(g)
+	if G.seconds >= float(box().next) and free_(g) and not Pace.hush(g.story): start(g)
 
 
 ## Half a street of them, and enough coffee.
@@ -72,7 +72,7 @@ static func start(g: Game) -> void:
 	g.place._mark_paths()
 	Sound.play("alert", -8.0)
 	Sound.music("decaf")
-	g.bark("They've gone. They're all ASLEEP. Standing UP." if nth == 0 else Fresh.of(["Not AGAIN.", "They're leaning. I can see them LEANING.", "I've got a flask for this."]))
+	g.bark("They've gone. They're all ASLEEP. Standing UP." if nth == 0 else Fresh.of(["Not AGAIN.", "They're leaning. I can see them LEANING.", "I've got a thermos for this."]))
 	g.ui.toast("Half the street's nodded off", "%s %s throws coffee, in the face. Or walk away. They'll be all right." % [WHY[nth % WHY.size()], Controls.key("lecture")], Color("ffb070"))
 	box()["times"] = nth + 1
 
@@ -126,7 +126,7 @@ static func over(g: Game) -> void:
 		for i in Decaf.POTS.size(): was.at.remove("dc_pot%d" % i)
 	var s: Story = was.s
 	if s.now.has("among"): s.now = was.was # unless the story's gone on without them
-	if g.playing and g.place == was.at: Sound.music(g.place.tune if g.hour < 19.5 and g.hour > 6 else "night")
+	if g.playing and g.place == was.at: Sound.music(g.tune())
 
 
 ## They got him. It's not the end of the world. It's a nap.
@@ -202,6 +202,7 @@ static func robot(g: Game) -> void:
 	G.cases["decaf"] = -1
 	for i in KINDS.size() + 1:
 		if G.place != "pudding": await g.go("pudding", "square")
+		g.ui.fade(0.0, 0.0)
 		s.people("pudding")
 		while g.busy > 0: await g.get_tree().process_frame
 		var was: Dictionary = s.now
@@ -221,8 +222,8 @@ static func robot(g: Game) -> void:
 				await g.get_tree().process_frame
 			print("NODDED OFF %d %s: %d woken in %d s" % [i, KINDS[i], n.woken, n.gone])
 			if n.woken < 4: push_error("ROBOT FAILED they wouldn't wake up: %s" % KINDS[i])
-			for k: String in g.place.things:
-				if not k.begins_with("@") and k not in things and not k.begins_with("x_"): push_error("ROBOT FAILED still there: " + k)
+			for k: String in g.place.things: # his own things. The town puts out signs and trucks as it likes
+				if k not in things and (k.begins_with("dc_") or k.begins_with("nd_")): push_error("ROBOT FAILED still there: " + k)
 			if s.now != was: push_error("ROBOT FAILED the story isn't back where it was")
 		if not on.is_empty() or s.now.has("among"): push_error("ROBOT FAILED it never ended")
 	await g.go("pudding", "square")

@@ -193,7 +193,7 @@ func steps() -> Array:
 
 	{"id": "n_voice", "no_cases": true, "place": "school", "back": "gym", "goal": "See the principal", "sub": "Far end of the hall. Nobody's ever SEEN the principal. They've only ever heard him.", "need": ["n_hats", "n_told"],
 		"at": func() -> String: return "n_caps" if not G.did("n_hats") else "@Mr. Moss, principal",
-		"goals": [["n_hats", "Look round the office", "There are hats on the wall. Hats are his SUBJECT."], ["n_told", "Talk to the principal", "Politely. He's got a stamp."]],
+		"goals": [["n_hats", "Look around the office", "There are hats on the wall. Hats are his SUBJECT."], ["n_told", "Talk to the principal", "Politely. He's got a stamp."]],
 		"cast": folk,
 		"on": {"n_caps": func() -> void:
 			g.lock()
@@ -207,7 +207,7 @@ func steps() -> Array:
 			s.done("n_hats"),
 		"@Mr. Moss, principal": func() -> void:
 			if not G.did("n_hats"):
-				g.bark("He's busy. He's stamping something. I'll have a look round first.")
+				g.bark("He's busy. He's stamping something. I'll have a look around first.")
 				return
 			g.lock()
 			await say("Norb", "I know, Mr. Moss.")
@@ -306,6 +306,8 @@ class Exam extends Mini:
 	var mark := ""
 	var wait := 0.0
 
+	func matters() -> int: return 1
+
 	func auto() -> void:
 		if wait <= 0.0: choose(randi() % 3)
 
@@ -380,6 +382,8 @@ class Combo extends Mini:
 	var ticked := 0
 	var said := ""
 	var said_t := 0.0
+
+	func matters() -> int: return 1
 
 	func begin() -> void:
 		for i in 3: want.append((8 + randi() % 28) if i == 0 else (int(want[i - 1]) + 9 + randi() % 20) % 40)
@@ -466,6 +470,8 @@ class Dodge extends Mini:
 	var said_t := 4.0
 	const LOST := ["That's a SANDAL. I was USING that.", "My GLASSES! Everything's a SMUDGE!", "NOT THE HAT!"]
 	const BOX := Rect2(20, 60, 840, 420)
+
+	func matters() -> int: return 2
 
 	func auto() -> void:
 		clock = 0.0

@@ -15,7 +15,7 @@ const LOOKS := {
 	"Greg": {"skin": "e0b090", "hair": "5a4030", "top": "9ab0b8", "legs": "7a8a92", "tall": 1.0},
 }
 const PLACES := {REALM: {"door": "gate", "zoom": 14.0, "clock": "THE REALM. PARKING UNTIL 5", "notes": [[28, 39, "The gate"], [28, 7, "The castle. It's PALLETS"], [44, 18, "The ring"], [11, 16, "The lists"], [12, 31, "Ye soup"], [28, 20, "The battle"]]}}
-const MEDALS := {"bd_death": ["Best Death", "It's a little gold man, lying DOWN.", "Die well, in the Realm."], "bd_bridge": ["None Shall Pass", "Nobody passed. One of them went ROUND.", "Hold the bridge in the Realm against eight in a row."], "bd_squire": ["Sworn Sword", "It's a foam one. I've sworn it's a REAL one.", "Beat all five in the ring."]}
+const MEDALS := {"bd_death": ["Best Death", "It's a little gold man, lying DOWN.", "Die well, in the Realm."], "bd_bridge": ["None Shall Pass", "Nobody passed. One of them went AROUND.", "Hold the bridge in the Realm against eight in a row."], "bd_squire": ["Sworn Sword", "It's a foam one. I've sworn it's a REAL one.", "Beat all five in the ring."]}
 const CASES := [
 	{"id": "realm", "from": 2, "sticker": "cow", "post": ["BATTLE ENDS", "First casualty in eleven years", "The war in Upper Field is over. It began over a parking space. \"Somebody finally fell down,\" said the King, a dentist. \"It was beautiful. He went on for about four minutes.\" The field will be returned to the cows on Monday."], "title": "The Battle Of Upper Field", "lead": "There's been a WAR on, north of town. Every other weekend. For eleven years. And nobody's been hurt, and nobody's WON. That's not a war. That's a cover up.",
 		"stops": [
@@ -452,7 +452,7 @@ func bridge() -> void:
 	var hits := 0
 	var who: Array = BRIDGE.duplicate()
 	who.shuffle()
-	await talk([["King Randall", "It's only a plank, lad. But it's MY plank."], ["Norb", "None shall PASS."], ["King Randall", "Some of them'll need the bathroom."]])
+	await talk([["King Randall", "It's only a plank, son. But it's MY plank."], ["Norb", "None shall PASS."], ["King Randall", "Some of them'll need the bathroom."]])
 	while hits < 5:
 		var q: Array = who[n % who.size()]
 		var d := Duel.new({"q": [q[0], 0.84 + 0.05 * minf(n, 14), clampf(n * 0.04, 0.0, 0.4), 2, "", ""], "held": n, "hits": hits, "says": q[1]})
@@ -626,6 +626,8 @@ class Joust extends Mini:
 	var good := false
 	var brace := 0.0
 
+	func matters() -> int: return 1
+
 	func auto() -> void: end(1.0)
 
 	func step(dt: float) -> void:
@@ -701,6 +703,8 @@ class Soup extends Mini:
 	var said := ""
 	var said_t := 0.0
 	var drops: Array = []
+
+	func matters() -> int: return 1
 
 	func auto() -> void: end(1.0)
 
@@ -791,6 +795,8 @@ class Death extends Mini:
 	var lean := 0.0
 	var state := 0 # going, gone (for now)
 	var gap := 0.0
+
+	func matters() -> int: return 1
 
 	func beat() -> float: return Shower.by(0.72, 0.54) - act * 0.035
 

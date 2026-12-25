@@ -3,7 +3,7 @@ config_version=5
 [application]
 
 config/name="The Basement Files"
-config/version="0.57.0"
+config/version="0.58.0"
 run/flush_stdout_on_print=true
 run/main_scene="res://main.tscn"
 config/features=PackedStringArray("4.8", "Forward Plus")
@@ -38,4 +38,5 @@ renderer/rendering_method="forward_plus"
 textures/canvas_textures/default_texture_filter=0
 lights_and_shadows/directional_shadow/size=2048
 lights_and_shadows/positional_shadow/atlas_size=2048
+textures/webp_compression/compression_method=6
 environment/defaults/default_clear_color=Color(0, 0, 0, 1)

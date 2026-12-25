@@ -37,7 +37,7 @@ func shooed() -> void:
 func steps() -> Array:
 	return [
 	{"id": "card", "place": "basement", "spot": "room", "hour": 11.0, "title": ["WEDNESDAY", "The Men in Beige"], "goal": "Check the computer", "at": func() -> String: return "basement:pc" if not G.did("no_mouse") else "pudding:@Mom", "need": ["no_mouse", "card"], "gives": ["card"],
-		"goals": [["no_mouse", "Check the computer", "Something's different. It smells of... lemon."], ["card", "Ask Mom who's been down here", "She's by the front door. She's always by the front door."]],
+		"goals": [["no_mouse", "Check the computer", "Something's different. It smells of... lemon."], ["card", "Ask Mom who's been down here", "Upstairs. She'd open the front door to ANYBODY."]],
 		"run": func() -> void:
 			await g.dropped("They're getting closer. That was nearly the rug.")
 			await g.talk([["Norb", "Hang on. Somebody's been down here."], ["Norb", "My sodas are in ALPHABETICAL ORDER."]]),
@@ -200,9 +200,10 @@ func steps() -> Array:
 			await say("Norb", "So when Dale said it was swamp gas...")
 			await say("Norb", "...it WAS swamp gas.")
 			await say("Norb", "I need a minute.")
+			await say("Norb", ["\"DO NOT USE INDOORS. DO NOT USE NEAR A SHERIFF.\" It's all on the LABEL.", "It's a good floor. It's never told me it was something ELSE.", "You were only doing your job. I'm not angry at YOU."][await g.ask(["(Read the label again.)", "(Sit down on the floor.)", "(Say something to the machine.)"])])
 			g.hush()
 			await g.wait(0.8)
-			await say("Norb", "Right. The pipe goes up and out to the town. But if I turn a few of these round, it goes to the BREAK ROOM.")
+			await say("Norb", "Right. The pipe goes up and out to the town. But if I turn a few of these around, it goes to the BREAK ROOM.")
 			g.hush()
 			g.loose()
 			await g.play(Pipes.new({"title": "SWAMP GAS, MARK FOUR", "to": "BREAK ROOM"}))
@@ -242,6 +243,7 @@ func steps() -> Array:
 			await say("Agent Taupe", "TruthHound_88?")
 			await say("Norb", "...You READ them?")
 			await say("Agent Beige", "Every Wednesday. Out loud. We've had them bound.")
+			await say("Norb", ["It's report 88. Somebody's kept their place. With a ribbon. With a CLOVER.", "It's all the hums. They've put my hums TOGETHER. There's footnotes.", "\"Gnomes: see Lawns. Lawns: see Gnomes.\" That's... that's how I'd have done it."][await g.ask(["(Open the one with a ribbon in it.)", "(Open the thickest one.)", "(Look something up in the index.)"])])
 			await say("Agent Taupe", "Report 114. The geese. I had to go and stand in the corridor.")
 			await say("Norb", "You wrote back that it was a BALLOON! Two hundred and twelve TIMES!")
 			await say("Agent Beige", "We have to. It's the job. We're only allowed to say one word about any of it.")
@@ -267,8 +269,10 @@ func steps() -> Array:
 			await say("Agent Beige", "Here's your mouse. We cleaned it. We only wanted to see where the MAGIC happened.")
 			g.give("mouse")
 			await say("Norb", "Eleven years. I thought nobody was...")
-			await say("Norb", "...Well. ACTUALLY. The one you want is report 140. The hum. I did voices.")
-			await say("Agent Taupe", "He did VOICES.")
+			await say("Norb", "...Well. ACTUALLY. I could read you one.")
+			i = await g.ask(["(Report 140. The hum.)", "(Report 62. The mail carrier.)", "(Report 203. The one with a diagram.)"])
+			await say("Norb", ["The one you want is report 140. The hum. I did voices.", "The one you want is report 62. The mail carrier. You've got to do the WALK.", "The one you want is report 203. There's a diagram. It only works if it's read out LOUD."][i])
+			await say("Agent Taupe", ["He did VOICES.", "There's a WALK.", "We've had it upside DOWN."][i])
 			g.hush()
 			await g.ui.fade(1.0, 1.0)
 			if not g.robot:
@@ -278,7 +282,7 @@ func steps() -> Array:
 			g.loose()
 			s.done("read_out")}},
 
-	{"id": "busride", "place": "east", "spot": "road", "turn": 45.0, "hour": 19.0, "goal": "Catch the bus home", "sub": "Or have a look round first. Route 9's got files of its own now.", "at": "east:busback", "need": ["bused"], "verbs": {"busback": "Take the bus home to bed"},
+	{"id": "busride", "place": "east", "spot": "road", "turn": 45.0, "hour": 19.0, "goal": "Catch the bus home", "sub": "Or have a look around first. Route 9's got files of its own now.", "at": "east:busback", "need": ["bused"], "verbs": {"busback": "Take the bus home to bed"},
 		"run": func() -> void:
 			g.ui.fade(0.0, 0.8)
 			await g.talk([["Norb", "They clapped. People CLAPPED. Beige people. But people."], ["Norb", "1989. Pudding Lanes. Something happened on a Thursday. And tomorrow's Thursday."], ["Norb", "Bed first. In a bed that's a BED."]]),
@@ -330,6 +334,8 @@ class Pipes extends Mini:
 	var from := 1
 	var to := 2
 	var fill := 0.0
+
+	func matters() -> int: return 1
 
 	func begin() -> void:
 		for i in W * H:

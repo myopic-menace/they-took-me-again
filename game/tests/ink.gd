@@ -56,12 +56,12 @@ static func _note(c: CanvasItem, words: String, r: Rect2, px: float, col: Color,
 	_fresh(c)
 	if words.strip_edges() == "" or col.a * c.modulate.a < 0.35: return
 	var g: Transform2D = c.get_global_transform() * _at.get(c.get_instance_id(), Transform2D.IDENTITY)
-	var hole := c.get_parent() as Control
+	var hole: Control = c if c is Control and c.clip_contents else c.get_parent() as Control # one that rolls what's drawn on it, or what's in it
 	if hole and hole.clip_contents: # a page that rolls: what's gone past the edge isn't there, and what's going isn't wrong
 		var seen := hole.get_global_rect()
 		if (g * r).position.y < seen.position.y or (g * r).end.y > seen.end.y: return
 		cut = cut or (g * r).position.x < seen.position.x or (g * r).end.x > seen.end.x
-	drawn.append([c, words, g * r, px * g.get_scale().y, col, cut, absf(sin(g.get_rotation())) > 0.12, _stands_out(c, g * r, col), false, _sticks_out(c, g * r)])
+	drawn.append([c, words, g * r, px * absf(g.get_scale().y), col, cut, absf(sin(g.get_rotation())) > 0.12, _stands_out(c, g * r, col), false, _sticks_out(c, g * r)])
 
 
 ## A page that's started drawing itself again starts with nothing on it.
@@ -95,9 +95,17 @@ static func _labels(n: Node, out: Array) -> void:
 	for k in n.get_children(): _labels(k, out)
 
 
+## Part of some other page: one that's just been shut, or that this one's lying on top of.
+static func _elsewhere(root: Node, n: Node) -> bool:
+	while n and n != root:
+		if n is Mini: return true
+		n = n.get_parent()
+	return false
+
+
 ## Everything wrong on the screen now.
 static func wrong(root: Node, called: String) -> Array[String]:
-	var all: Array = drawn.filter(func(q: Array) -> bool: return is_instance_valid(q[0]) and q[0].is_visible_in_tree())
+	var all: Array = drawn.filter(func(q: Array) -> bool: return is_instance_valid(q[0]) and q[0].is_visible_in_tree() and not (root is Mini and _elsewhere(root, q[0])))
 	_labels(root, all)
 	var bad: Array[String] = []
 	for i in all.size():

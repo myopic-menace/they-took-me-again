@@ -7,6 +7,7 @@ const FAR := 24.0 # metres of it that matter just now
 
 static var _at := {} # what it leads to: [when it was looked at, where to head for now, how it's turned on the screen, where it is there]
 static var _in: Place
+static var _ways := {} # what it leads to: [the way there, how far along it he is, what the paths were then]
 static var _next: Variant = null # the corner he's making for, on the screen
 static var _key := Vector2i.ZERO # ...and which of them that was
 
@@ -19,12 +20,13 @@ static func toward(st: Stage, at: Vector3, straight: Vector2) -> Vector2:
 	if not is_same(_in, g.place):
 		_in = g.place
 		_at = {}
+		_ways = {}
 	var now := Time.get_ticks_msec() / 1000.0
 	var k := Vector2i(roundi(at.x), roundi(at.z))
 	_key = k
 	var q: Array = _at.get(k, [])
 	if q.is_empty() or now - float(q[0]) > LOOK:
-		var to: Variant = next(g.place, g.norb.position, at)
+		var to: Variant = next(g.place, g.norb.position, at, _way(g.place, g.norb.position, at))
 		if q.is_empty() or now - float(q[0]) > 1.0: q = [now, to, null, null]
 		else: q = [now, to, q[2], q[3]]
 		_at[k] = q
@@ -51,9 +53,26 @@ static func sits(edge: Vector2, room: Rect2, under: Callable) -> Vector2:
 	return a[3]
 
 
+## The rest of the way he was shown, as long as he keeps to it, and a new one when he doesn't.
+static func _way(p: Place, me: Vector3, at: Vector3) -> PackedVector3Array:
+	me.y = 0.0
+	var w: Array = _ways.get(_key, [])
+	if not w.is_empty() and w[2] == p.paths_made:
+		var all: PackedVector3Array = w[0]
+		var by := -1
+		for i in range(w[1], mini(all.size(), int(w[1]) + 48)):
+			if by < 0 or all[i].distance_to(me) < all[by].distance_to(me): by = i
+		if by >= 0 and all[by].distance_to(me) < 8.0 and p.clear(me, all[by]):
+			w[1] = by
+			return all.slice(by, by + 60) # more than next() looks at
+	if _ways.size() > 40: _ways.clear() # somebody who walks about leaves one behind at every step
+	w = [p.path(me, Vector3(at.x, 0, at.z)), 0, p.paths_made]
+	_ways[_key] = w
+	return w[0]
+
+
 ## The farthest bit of the way he can walk to in a straight line from here. Nothing if there's no way, or no corner to go round.
-static func next(p: Place, me: Vector3, at: Vector3) -> Variant:
-	var way := p.path(me, Vector3(at.x, 0, at.z))
+static func next(p: Place, me: Vector3, at: Vector3, way := p.path(me, Vector3(at.x, 0, at.z))) -> Variant:
 	if way.size() < 2: return null
 	me.y = 0.0
 	var gone := 0.0
@@ -62,7 +81,7 @@ static func next(p: Place, me: Vector3, at: Vector3) -> Variant:
 	for i in range(1, way.size()):
 		gone += way[i - 1].distance_to(way[i])
 		if gone > FAR: break
-		if gone > 3.0 and i % 2 and i < way.size() - 1: continue # every other one will do, that far off
+		if gone > 3.0 and i % (4 if gone > 8.0 else 2) and i < way.size() - 1: continue # every other one will do, that far off
 		if open(p, me, way[i], 0.32): best = way[i]
 		elif best != null and gone > 3.0 and (best as Vector3).distance_to(way[i]) > 5.0: break # round the corner by now
 		elif gone <= 1.6 and open(p, me, way[i], 0.25): tight = way[i]

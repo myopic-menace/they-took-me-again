@@ -23,7 +23,7 @@ const MOODS := {
 const CASES := [
 	{"id": "shower", "from": 2, "sticker": "slime", "post": ["WATER PRESSURE DROPS ACROSS TOWN", "Two hour event \"not a burst main\"", "Residents of Spoon Lane reported low pressure, steam, and singing. The water company sent a man. He stood in the street with his hat off. \"I didn't like to interrupt,\" he said. He has asked if there's one on Thursday."], "title": "The Great Shower", "lead": "I wash at the kitchen sink. Like a COWBOY. Mom's shut the kitchen. She's got a chart. I've been told there's something I have to do, and it's in the BATHROOM.",
 		"stops": [
-			{"at": "@Mom", "place": "pudding", "hint": "Mom's in the kitchen. She's standing in front of the sink. With her arms out.", "talk": [["Mom", "Norbert, honey. Step away from the sink."], ["Norb", "I'm having my WASH."], ["Mom", "I know, hon. You've been having it since the summer. I've got a colander to do."], ["Norb", "PRESIDENTS washed in a basin."], ["Mom", "We've got a shower, hon. You've not been near it for forty one days. I've done a chart."], ["Norb", "..."], ["Norb", "That's a very HIGH bar."], ["Mom", "There'll be no more tenders in this house till you've been in that shower."], [null, "thunder"], ["Norb", "...You wouldn't."], ["Mom", "It's bathing or it's bologna."]], "story": "sh_out"}],
+			{"at": "@Mom", "place": "pudding", "hint": "Mom's in the kitchen. She's standing in front of the sink. With her arms out.", "talk": [["Mom", "Norbert, honey. Step away from the sink."], ["Norb", "I'm having my WASH."], ["Mom", "I know, hon. You've been having it since the summer. I've got a colander to do."], ["Norb", "PRESIDENTS washed in a basin."], ["Mom", "We've got a shower, hon. You haven't been near it for forty one days. I've done a chart."], ["Norb", "..."], ["Norb", "That's a very HIGH bar."], ["Mom", "There'll be no more tenders in this house till you've been in that shower."], [null, "thunder"], ["Norb", "...You wouldn't."], ["Mom", "It's bathing or it's bologna."]], "story": "sh_out"}],
 		"at": "pc", "place": "basement", "hint": "Write it up, on the computer, while I'm still warm. The world should know what's in there.", "talk": [["Norb", "I've been inside. I was in there for two HOURS. I've looked right up into the holes."], ["Norb", "So why have I been scared of it since I was TWELVE?"]],
 		"q": ["Something in the WATER", "It's the only room with no SCREEN", "The duck"], "right": 1,
 		"wrong": ["I had it tested. It's water. The lab wrote \"PLEASE STOP\".", "", "The duck's been nothing but good to me."],
@@ -271,7 +271,7 @@ func _steps() -> Array:
 			"@Mom": func() -> void: await talk([[MOM, "I'm not looking, hon. I don't need to look."]]),
 			"table": func() -> void:
 				var k := await g.play(Downwind.new())
-				if k > 0.7: await talk([["Norb", "Every one. She never even turned ROUND."], [MOM, "Put them back, honey."], ["Norb", "HOW?"], [MOM, "That's your father's aftershave, hon. I'd know it through a wall."]])
+				if k > 0.7: await talk([["Norb", "Every one. She never even turned AROUND."], [MOM, "Put them back, honey."], ["Norb", "HOW?"], [MOM, "That's your father's aftershave, hon. I'd know it through a wall."]])
 				else: await talk([[MOM, "Norbert."], ["Norb", "I'm the MAILMAN."], [MOM, "The mailman doesn't smell like my wedding, honey."]])
 				await talk([[MOM, "Sit down a second, hon."], [MOM, "It's only water. What is it you think's going to happen in there?"], ["Norb", "..."], ["Norb", "It's LOUD. And then it's quiet."], [MOM, "I'll be right outside the door. I'll do my crossword."], ["Norb", "...The whole time?"], [MOM, "It's a big crossword."]])
 				s.done("sh_caught")},
@@ -318,7 +318,7 @@ func _steps() -> Array:
 	{"id": "sh_dry", "aside": true, "no_cases": true, "place": "pudding", "spot": "porch", "turn": 90.0, "hour": 21.6, "title": ["TWO HOURS LATER. THERE'S NO HOT WATER LEFT ON SPOON LANE.", "Squeaky"], "goal": "See what the noise is", "sub": "There's people in the street. They've brought CHAIRS.", "at": "@Mrs. Hendershot", "need": ["sh_done"],
 		"cast": func() -> void:
 			if G.place != "pudding": return
-			for q: Array in [[MOM, 12.9, 35.4, 220], ["Mrs. Hendershot", 14.0, 38.2, 320], ["Regular Steve", 12.4, 38.8, 0], ["Sheriff Buckley", 15.6, 38.0, 310], ["Ms. Quill", 10.6, 38.6, 30], ["Kiran", 9.2, 38.0, 40]]: g.place.person(q[0], q[1], q[2], q[3], "cheer" if q[0] == "Regular Steve" else "stand"),
+			for q: Array in [[MOM, 12.9, 34.9, 220], ["Mrs. Hendershot", 14.0, 38.2, 320], ["Regular Steve", 12.4, 38.8, 0], ["Sheriff Buckley", 15.6, 38.0, 310], ["Ms. Quill", 10.6, 38.6, 30], ["Kiran", 9.2, 38.0, 40]]: g.place.person(q[0], q[1], q[2], q[3], "cheer" if q[0] == "Regular Steve" else "stand"),
 		"run": func() -> void:
 			g.norb.wear(Game.norb_look())
 			g.ui.fade(0.0, 0.9)
@@ -382,7 +382,7 @@ func _bottle() -> void:
 	await g.play(Bottle.new())
 	g.lock()
 	Sound.play("splash")
-	await say("Norb", "\"REPEAT.\" It wants me to go round FOREVER. That's how it gets people.")
+	await say("Norb", "\"REPEAT.\" It wants me to go around FOREVER. That's how it gets people.")
 	await say("Norb", "Well, I've stopped. I just... stopped. You can DO that.")
 	await say(BOSS, "...")
 	await say(BOSS, "MOST PEOPLE DO.")
@@ -421,6 +421,8 @@ class Downwind extends Mini:
 	var out := 0.0
 	var said := ""
 	var said_t := 0.0
+
+	func matters() -> int: return 1
 
 	func auto() -> void: end(1.0)
 
@@ -522,6 +524,8 @@ class Knobs extends Mini:
 	var pipe: Array = [] # what the knob said a while ago
 	var yelp := 0.0
 
+	func matters() -> int: return 1
+
 	func need() -> float: return 9.0
 
 	func auto() -> void: end(1.0)
@@ -622,6 +626,8 @@ class Spray extends Mini:
 	var going := Vector2.ZERO
 	var duck := Vector2(120, 400)
 	var fog: Array = []
+
+	func matters() -> int: return 1
 
 	func begin() -> void:
 		mood = o.get("mood", "")
@@ -826,6 +832,8 @@ class Bottle extends Mini:
 	var slips := 0
 	var pick := 0
 	var extra := 0
+
+	func matters() -> int: return 1
 
 	func rounds() -> int: return 5 if not o.get("party", false) else 99
 

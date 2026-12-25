@@ -1,6 +1,6 @@
 class_name Ways
 ## Every kind of Norb has his own ways. What he ticked on Form 1-A, what he put down as his job, and whatever he's got good at
-## by doing it, each turn up twice over: as another way to close a case, and as something only he would have noticed on the way.
+## by doing it, each turn up twice over: as a way to rule out a name when it's time to say one, and as something only he would have noticed on the way.
 
 ## What each is called when it's offered, and how it goes. "@" is whoever he's talking to. A line with nobody saying it is a
 ## sound, and "*" is how he's standing. The last word before the answer always goes to the other one.
@@ -99,7 +99,7 @@ const HOW := {
 		[["Norb", "Left pocket: keys, a mint, a receipt. Right pocket: shame."], ["@", "How did you know about the mint?"], ["Norb", "It RATTLES."], ["@", "And the shame?"], ["Norb", "That's just a guess. There's usually some."], ["@", "...There's some. What did I do?"]],
 		[["Norb", "Nice coat. Two pockets outside, one inside, and a hole in the lining."], ["@", "What hole?"], ["Norb", "There's a dime down there, and a ticket stub, and a letter you never sent."], ["@", "I wondered where that letter went. You know everything, don't you?"], ["Norb", "I know LININGS. I need you to help me with the rest."], ["@", "Tell me how far you've got."]]]],
 	"sneak": ["Already be behind them", [
-		[["@", "Norbert? Where did he go?"], ["Norb", "Behind you."], ["@", "I turned AROUND."], ["Norb", "I'm behind you AGAIN."], ["@", "How long can you keep this up?"], ["Norb", "My knees say four minutes. But you didn't KNOW that."], ["@", "Come round the front and ask me properly."]],
+		[["@", "Norbert? Where did he go?"], ["Norb", "Behind you."], ["@", "I turned AROUND."], ["Norb", "I'm behind you AGAIN."], ["@", "How long can you keep this up?"], ["Norb", "My knees say four minutes. But you didn't KNOW that."], ["@", "Come around the front and ask me properly."]],
 		[["Norb", "Don't look now. There's somebody standing very close to you."], ["@", "It's you, isn't it?"], ["Norb", "It MIGHT be."], ["@", "I can feel the brim."], ["Norb", "Then you can feel that I'm SERIOUS."], ["@", "Mostly I can feel the brim. What do you think it is?"]]]],
 	"detect": ["Narrow both eyes", [
 		[["Norb", "..."], ["@", "Are you all right? Is it the light?"], ["Norb", "I'm NARROWING them."], ["@", "It's very effective. I feel looked at."], ["Norb", "I can go narrower. But then I can't see."], ["@", "No, stay there. That's perfect. What do you see?"]],
@@ -119,7 +119,7 @@ const SAW := {
 	"breather": [["I breathed on the glass, and there was a FINGERPRINT.", "detect"], ["They heard me coming, and hid the good stuff. Now I know there's GOOD stuff.", "detect"], ["The echo in here's lovely. Hhhh. Hhhh. It's like having company.", "nerve"]],
 	"flat": [["My feet left a perfect print. Now I know what a print LOOKS like.", "detect"], ["Pap. Pap. That board sounded different. Pap. No. It was my foot.", "detect"], ["I can feel a coin through this sandal. It's heads.", "rummage"]],
 	"thirsty": [["There's a tap back there. I've finished it.", "fizz"], ["Somebody'd left half a soda. I know. I KNOW. It was still cold.", "fizz"], ["There was a glass of water. It was standing on an envelope. It said \"CLUE\" on it. I had the water FIRST.", "detect"]],
-	"shy": [["I waited till everyone had gone. Then I had a really nice time.", "nerve"], ["Somebody waved. I waved back. They were waving at a DOG. I'm fine.", "talk"], ["I went the long way round, so I wouldn't have to say \"excuse me\". There was something round there.", "detect"]],
+	"shy": [["I waited till everyone had gone. Then I had a really nice time.", "nerve"], ["Somebody waved. I waved back. They were waving at a DOG. I'm fine.", "talk"], ["I went the long way around, so I wouldn't have to say \"excuse me\". There was something around there.", "detect"]],
 	"fussy": [["Two things were touching. I moved them apart. There was a CLUE in the gap.", "detect"], ["They offered me a free sample. I asked for a list of what's in it. They gave me a DOLLAR to go away.", "point"], ["The crumbs here are from the wrong brand. I'd know those anywhere. I've written LETTERS about those.", "snack"]],
 	"pale": [["I'm so pale that I lit up the back of the shelf. There was a whole other shelf.", "rummage"], ["Somebody used me to read a map.", "nerve"], ["I found a really good bit of shade. I've marked it on my map. With a heart.", "nerve"]],
 	"mutter": [["I said \"where would I hide it?\" and somebody TOLD me.", "talk"], ["I've been talking to myself. I made some good points. I've changed my mind TWICE.", "explain"], ["A lady said \"bless you\". I was only going over my notes.", "nerve"]],
@@ -143,6 +143,7 @@ static func used(k: String) -> int:
 
 ## Which one he'd use for this case, or nothing. Never a scene he's seen, and somebody has to be there to crack.
 static func pick(c: Dictionary) -> String:
+	if Cases.closed() == 0: return "" # the first time, he finds out what naming somebody's like
 	if G.hero != "Norb" or not str(c.get("at", "")).begins_with("@"): return ""
 	var l := mine().filter(func(k: String) -> bool: return used(k) < HOW[k][1].size())
 	if l.is_empty(): return ""
@@ -165,8 +166,8 @@ static func options(c: Dictionary) -> Array:
 	return c.q if k == "" else c.q + ["%s: %s" % [name_of(k), HOW[k][0]]]
 
 
-## His way. They crack, and he's right.
-static func solve(s: Story, c: Dictionary) -> void:
+## His way. They crack, and that's one name fewer. Which one it was, he still has to work out for himself.
+static func solve(s: Story, c: Dictionary, out := -1) -> void:
 	var k := pick(c)
 	var g := s.g
 	var by := str(c.at).substr(1)
@@ -180,10 +181,11 @@ static func solve(s: Story, c: Dictionary) -> void:
 		elif l[0] == "*": g.norb.pose = l[1]
 		else: await s.say(by if l[0] == "@" else l[0], l[1])
 	g.norb.pose = "stand"
-	await s.say("Norb", str(c.q[c.right]).trim_prefix("\"").trim_suffix("\"") + ("" if str(c.q[c.right])[-1] in "!?.\"" else "."))
+	if out < 0: out = 1 if int(c.right) == 0 else 0
+	await s.say("Norb", Fresh.of(["%s? No. That's one off the list.", "I can cross out %s. In PEN.", "Not %s. It was all in the EYEBROWS."]) % ("\"%s\"" % str(c.q[out]).replace("\"", "")))
 	if not G.did("ways_tip"):
 		G.flags["ways_tip"] = true
-		g.ui.toast("That was HIS way", "What he ticked on Form 1-A, his job, and what he's good at all turn into ways to close a case.", Color("9ad0ff"))
+		g.ui.toast("That was HIS way", "What he ticked on Form 1-A, his job, and what he's good at all turn into ways to rule a name out.", Color("9ad0ff"))
 
 
 ## How a closed case was closed, for its page. Nothing, if he just worked it out.

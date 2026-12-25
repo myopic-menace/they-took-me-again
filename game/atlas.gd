@@ -33,14 +33,24 @@ const NOTES := {
 
 
 static func notes(which: String) -> Array:
-	return NOTES.get(which, Extras.table("PLACES").get(which, {}).get("notes", []))
+	if which == "bk_woods": return Back.notes() + Bike.notes(which) # as he finds them
+	if which == "pudding": return NOTES[which] + Streets.notes() + Bike.notes(which)
+	var l: Array = NOTES.get(which, Extras.table("PLACES").get(which, {}).get("notes", []))
+	return l if l.is_empty() else l + Bike.notes(which)
+
+
+## Whether there's a map of it at all. It's asked every frame, and town has more on it than can be listed that often.
+static func mapped(which: String) -> bool: return which == "pudding" or not notes(which).is_empty()
+
+
 ## Everywhere: [place, name, where on the page, how you get there]
 const WORLD := [
 	["basement", "My basement", Vector2(150, 330), "You're never far from it. In your heart."],
 	["under", "Under my basement", Vector2(150, 430), "Through the hatch, by Mom's laundry."],
 	["pudding", "Pudding Falls", Vector2(290, 250), "Up the stairs. Out the door. Sorry."],
-	["up_town", "Upper Pudding", Vector2(395, 222), "The east end of Maple Street, on foot."],
-	["farm", "Tillery Farm", Vector2(130, 180), "The west end of Maple Street, on foot."],
+	["up_town", "Upper Pudding", Vector2(395, 222), "The turn just past Circuit Barn, on foot."],
+	["bk_woods", "Out Back", Vector2(212, 206), "The gap in the trees, by the library."],
+	["farm", "Tillery Farm", Vector2(130, 180), "The turn by the house, on foot."],
 	["east", "Route 9", Vector2(470, 330), "The Number 9, from Gravy Boulevard."],
 	["mall", "Pudding Plaza", Vector2(620, 260), "The Number 9."],
 	["hill", "WPUD Hill", Vector2(520, 194), "The Number 9. It goes up."],
@@ -81,7 +91,8 @@ func _input(e: InputEvent) -> void:
 	if ended:
 		return
 	if e.is_action_pressed("g_next") or e.is_action_pressed("g_prev"):
-		page = 1 - page
+		var l := [0, 2, 1] if vast() else [0, 1]
+		page = l[posmod(l.find(page) + (1 if e.is_action_pressed("g_next") else -1), l.size())]
 		Sound.play("tick")
 	elif page == 1 and e.is_action_pressed("g_right"): at_ = go(Vector2.RIGHT)
 	elif page == 1 and e.is_action_pressed("g_left"): at_ = go(Vector2.LEFT)
@@ -98,12 +109,17 @@ func _input(e: InputEvent) -> void:
 
 
 func step(dt: float) -> void:
-	sheet.visible = page == 0
+	sheet.visible = page != 1
 	sheet.position = area.position + Vector2(20, 66)
 	sheet.size = Vector2(840, 416)
+	if page == 2: sheet.queue_redraw()
 	if page == 0:
-		look = (look - Controls.stick() * dt * 420.0).limit_length(700.0)
+		look = (look - Controls.stick() * dt * 420.0).limit_length(maxf(700.0, (place.w + place.d) * k * 0.6))
 		sheet.queue_redraw()
+
+
+## A place so big that there's a page with all of it on, too.
+func vast() -> bool: return place.w + place.d > 300
 
 
 ## The nearest place that way on the page, or where he is, if there's nothing over there.
@@ -149,12 +165,29 @@ func quad(r: Rect2, c: Color) -> void:
 	sheet.draw_colored_polygon(PackedVector2Array([spot(r.position.x, r.position.y), spot(r.end.x, r.position.y), spot(r.end.x, r.end.y), spot(r.position.x, r.end.y)]), c)
 
 
+## Roads and water, scribbled in: [where, what color]. A big town has a lot of them, so they're only looked for once.
+func _roads() -> Array:
+	if place.has_meta("map_roads"): return place.get_meta("map_roads")
+	var l: Array = []
+	for z in range(0, place.d if place.key != "bk_woods" else 0, 2):
+		var from := -1
+		var was := -1
+		for x in place.w + 1:
+			var p := place._ground_p[z * place.w + x] if x < place.w and place.room_at[z * place.w + x] < 0 else -1
+			if p != was:
+				if was in [7, 19]: l.append([Rect2(place.x0 + from, place.z0 + z, x - from, 2), Color("b8ac92") if was == 7 else Color("9ab8c8")])
+				from = x
+				was = p
+	place.set_meta("map_roads", l)
+	return l
+
+
 func edge(r: Rect2, c: Color, w: float) -> void:
 	sheet.draw_polyline(PackedVector2Array([spot(r.position.x, r.position.y), spot(r.end.x, r.position.y), spot(r.end.x, r.end.y), spot(r.position.x, r.end.y), spot(r.position.x, r.position.y)]), c, w)
 
 
 func _draw() -> void:
-	frame("NORB'S MAP: " + ("RIGHT HERE" if page == 0 else "EVERYWHERE"), "")
+	frame("NORB'S MAP: " + (["RIGHT HERE", "EVERYWHERE", "ALL OF TOWN"][page]), "")
 	out_at("%s%s Turn it over     %s Fold it, badly" % [Controls.key("prev"), Controls.key("next"), Controls.key("back")])
 	var paper := Rect2(area.position + Vector2(20, 54), Vector2(840, 440))
 	draw_rect(paper, Color("e8dcc0"))
@@ -173,36 +206,38 @@ func _here() -> void:
 	var ink := Color("3a3f6a")
 	var w := float(place.w)
 	var d := float(place.d)
-	k = minf(paper.size.x * 0.94 / (w + d), paper.size.y * 0.9 / ((w + d) * 0.58))
+	var all := page == 2
+	var long_ := w + d if all else minf(w + d, 200.0) # a big town isn't drawn any smaller, but for the page with all of it on
+	k = minf(paper.size.x * 0.94 / long_, paper.size.y * 0.9 / (long_ * 0.58))
 	mid = Vector2(paper.get_center().x - (w - d) * k * 0.5, paper.get_center().y - (w + d) * k * 0.29)
-	if w + d > 110: # too big for the paper, so it's folded round where he is
+	if all: mid = paper.get_center() - spot(place.x0 + w / 2, place.z0 + d / 2) + mid
+	elif w + d > 110: # too big for the paper, so it's folded round where he is
 		k *= 1.75
 		var me := Game.me.norb.position
 		mid = Vector2.ZERO
-		mid = paper.get_center() - spot(lerpf(w / 2, me.x, 0.8), lerpf(d / 2, me.z, 0.8))
+		mid = paper.get_center() - spot(lerpf(place.x0 + w / 2, me.x, 0.8 if w + d < 200.0 else 1.0), lerpf(place.z0 + d / 2, me.z, 0.8 if w + d < 200.0 else 1.0))
 		if not opened and paper.size.x > 1.0: _open_at(paper, me)
+		var drawn := Sides.frame() if place.key == "pudding" else Vector3.ZERO
+		if drawn.z > 0.0: # what he's marked on it, all at once
+			k = drawn.z
+			mid = Vector2.ZERO
+			mid = paper.get_center() - spot(drawn.x, drawn.y)
 		mid += look
-	quad(Rect2(0, 0, w, d), Color("dccfae"))
-	for z in range(0, place.d, 2): # roads and water, scribbled in
-		var x0 := -1
-		var was := -1
-		for x in place.w + 1:
-			var p := place._ground_p[z * place.w + x] if x < place.w and place.room_at[z * place.w + x] < 0 else -1
-			if p != was:
-				if was in [7, 19]:
-					quad(Rect2(x0, z, x - x0, 2), Color("b8ac92") if was == 7 else Color("9ab8c8"))
-				x0 = x
-				was = p
+	quad(Rect2(place.x0, place.z0, w, d), Color("dccfae"))
+	if place.key == "bk_woods": Back.sketch(self) # only what he's walked on
+	for q: Array in _roads(): quad(q[0], q[1])
 	for r: Dictionary in place.rooms:
 		quad(Rect2(r.rect), Color("f4ecd8"))
 	for r: Dictionary in place.rooms:
 		edge(Rect2(r.rect), Color(ink, 0.45), 1.5)
 	for h: String in place.houses:
-		edge(Rect2(place.houses[h].rect), ink, 3.0)
-	for id: String in place.folk: # everyone he knows the name of
-		if not Life.WHO.has(id):
+		if all: quad(Rect2(place.houses[h].rect), Color(ink, 0.5))
+		else: edge(Rect2(place.houses[h].rect), ink, 3.0)
+	for id: String in place.folk if not all else {}: # everyone he knows the name of
+		if not Life.WHO.has(id) and not WeeHours.away(place.folk[id]):
 			var f: Vector3 = place.folk[id].position
 			sheet.draw_circle(spot(f.x, f.z), 4, Color("5a7a4a"))
+	Hum.sketch(self)
 	var st := Game.me.story
 	var me := Game.me.norb.position
 	var here := spot(me.x, me.z)
@@ -214,8 +249,10 @@ func _here() -> void:
 			var o := spot(a.x, a.z)
 			var long := 110.0
 			taken.append(Rect2(o + Vector2(-17 if o.x + long < sheet.size.x else 17 - long, -17), Vector2(long, 42)))
+	taken.append(Rect2(0, sheet.size.y - 46, 190, 46)) # and these have the bottom corners
+	taken.append(Rect2(sheet.size.x - 330, sheet.size.y - 40, 330, 40))
 	_compass(ink)
-	for n: Array in notes(place.key):
+	for n: Array in notes(place.key) if not all else Streets.parts():
 		var s: String = n[2]
 		var q := spot(n[0], n[1])
 		var wide := Kit.hand.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, 21).x
@@ -225,6 +262,7 @@ func _here() -> void:
 		q = room_for(q, wide)
 		sheet.draw_rect(Rect2(q + Vector2(-3, -16), Vector2(wide + 6, 21)), Color("e8dcc0", 0.75))
 		sheet.draw_string(Kit.hand, q, s, HORIZONTAL_ALIGNMENT_LEFT, -1, 21, ink)
+	if place.key == "pudding": Sides.sketch(self) # what he's marked on it for a mission
 	_others(st)
 	if c != st.goal_id(): _flag(st.goal_id(), Color("a83028"), "STORY")
 	_flag(c, Color("2a7a4a"), "GO HERE" if Track.bound() == place.key else "THIS WAY")
@@ -232,7 +270,7 @@ func _here() -> void:
 	var r := 11.0 + sin(t * 5.0) * 2.0
 	sheet.draw_line(q + Vector2(-r, -r), q + Vector2(r, r), Color("1a1a1e"), 5)
 	sheet.draw_line(q + Vector2(r, -r), q + Vector2(-r, r), Color("1a1a1e"), 5)
-	if place.w + place.d > 110: # it goes on past the edge of the paper
+	if place.w + place.d > 110 and not all: # it goes on past the edge of the paper
 		var way := "%s Look around" % Controls.key("move")
 		var long := Kit.ui.get_string_size(way, HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x + 22
 		sheet.draw_rect(Rect2(8, sheet.size.y - 42, long, 34), Color(0.05, 0.05, 0.06, 0.88))
@@ -248,8 +286,8 @@ func _others(st: Story) -> void:
 		var a: Variant = st.target(str(Cases.next(id).at).get_slice(":", str(Cases.next(id).at).count(":")))
 		if a == null: continue
 		n += 1
-		sheet.draw_circle(spot(a.x, a.z), 8, Color("e8dcc0"))
-		sheet.draw_circle(spot(a.x, a.z), 6, Color("c87818"))
+		sheet.draw_circle(spot(a.x, a.z), 8 if page == 0 else 5, Color("e8dcc0"))
+		sheet.draw_circle(spot(a.x, a.z), 6 if page == 0 else 4, Color("c87818"))
 	if n == 0: return
 	var words := "something else that's open"
 	var long := Kit.hand.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, 21).x
@@ -310,7 +348,7 @@ func _open_at(paper: Rect2, me: Vector3) -> void:
 	opened = true
 	var a: Variant = Game.me.story.target(_aim())
 	if a == null or Otherwise.lost(Game.me): return
-	var room := paper.grow(-60)
+	var room := paper.grow(-60).grow_individual(0, 0, 0, -20)
 	var to := spot(a.x, a.z)
 	var here := spot(me.x, me.z)
 	var by := to.clamp(room.position, room.end) - to
@@ -332,7 +370,7 @@ func _everywhere(ink: Color) -> void:
 	var o := area.position
 	var at := {}
 	for p: Array in WORLD: at[p[0]] = o + p[2]
-	for l: Array in [["basement", "pudding"], ["basement", "under"], ["pudding", "farm"], ["pudding", "east"], ["east", "mall"], ["pudding", "hill"], ["east", "lake"], ["east", "fair"], ["pudding", "school"], ["pudding", "home"], ["home", "con"], ["home", "moon"]]:
+	for l: Array in [["basement", "pudding"], ["basement", "under"], ["pudding", "farm"], ["pudding", "bk_woods"], ["pudding", "east"], ["east", "mall"], ["pudding", "hill"], ["east", "lake"], ["east", "fair"], ["pudding", "school"], ["pudding", "home"], ["home", "con"], ["home", "moon"]]:
 		if known(l[0]) and known(l[1]):
 			var a: Vector2 = at[l[0]]
 			var b: Vector2 = at[l[1]]

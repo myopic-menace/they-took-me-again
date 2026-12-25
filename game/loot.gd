@@ -179,7 +179,7 @@ const OWN_HATS := [
 	["hivisfedora", "The Safety Fedora", "You can see it from space. I ASKED.", "under:"],
 	["tenderfedora", "The Breaded Fedora", "Buttermilk. Panko. Three hundred and fifty degrees. Do not wear near raccoons.", "lake:"],
 	["pizzafedora", "The Corrugated Fedora", "Handmade, from one extra large pepperoni. It's still a bit warm.", "basement:"],
-	["mothership", "The Mothership", "The lights go round. Mine is the only head with a landing PAD.", "ship:"],
+	["mothership", "The Mothership", "The lights go around. Mine is the only head with a landing PAD.", "ship:"],
 	["woolfedora", "The Knitted Fedora", "Mom made it. She says it's a hat, hon, not a \"statement\".", "pudding:"],
 	["goofedora", "The Goo Fedora", "It's alive. It LIKES me.", "home:"],
 	["moonfedora", "The Crater Fedora", "One small brim for man.", "moon:"],
@@ -274,23 +274,23 @@ static func pool(p: Place, id: String) -> Array:
 
 
 ## How likely there's something in one that hasn't got anything he's bound to find. People keep junk in a box, and very
-## little in an oven. More than half of them all are empty.
+## little in an oven. How many have got something in is NewTown.SHARE, and this is which: the likelier ones go first.
 const LIKELY := {"kitchen": 0.25, "clothes": 0.3, "paper": 0.2, "garage": 0.35, "trash": 0.35, "couch": 0.35, "junk": 0.4, "shop": 0.25, "alien": 0.3, "moon": 0.35, "bureau": 0.25, "woods": 0.35, "below": 0.35}
 ## What he says when there's nothing.
 const NOTHING := {
-	"kitchen": ["Nothing. Just kitchen things, being USED.", "It's all plates. Not one SECRET plate."],
-	"clothes": ["It's just clothes. They're FOLDED. Who does that?", "Nothing in the pockets. I checked them twice."],
-	"paper": ["It's bills. It's only bills. Poor guy.", "Nothing. It's in alphabetical order, and it's STILL nothing."],
-	"garage": ["Just tools. And they're all where they GO.", "Sawdust. Ordinary sawdust."],
-	"trash": ["It's just trash. I've got STANDARDS.", "Somebody's already been through this. PROFESSIONALLY."],
-	"couch": ["Crumbs. I'll leave them for the next guy.", "Nothing down there but springs."],
-	"junk": ["It's packing paper. All the way DOWN.", "Empty. Somebody's keeping a box of NOTHING."],
-	"shop": ["It's all for sale. I'm not a THIEF.", "Just stock. In rows."],
-	"alien": ["Nothing. Or it's something, and I can't SEE it.", "Empty. Very clean. Suspiciously clean."],
-	"moon": ["Nothing. It's the Moon. It's MOSTLY nothing.", "Just more Moon."],
-	"bureau": ["It's empty. There's a form in it that says it's empty.", "Nothing. They're very good at nothing."],
-	"woods": ["Pine needles. I'm not falling for that.", "Nothing but a moth. He's got it nice in there."],
-	"below": ["Dust. And a bit of dark.", "Nothing. Somebody got here before me. In about 1961."]}
+	"kitchen": ["Nothing. Just kitchen things, being USED.", "It's all plates. Not one SECRET plate.", "Oven mitts. A left and a left. Somebody's got a SYSTEM.", "It's a whisk, and nothing to whisk. I know the feeling.", "Four measuring cups. They all agree with each other. That's REHEARSED.", "There's a drawer liner. Under it, there's more drawer.", "Clean. All the way to the back. Mom would like these people."],
+	"clothes": ["It's just clothes. They're FOLDED. Who does that?", "Nothing in the pockets. I checked them twice.", "It smells of lavender. Somebody's hiding something, or somebody's TIDY.", "Sweaters. They're in order. Light to dark. I respect it.", "Everything in here has been ironed. Even the sleeves of the scarf.", "Hangers. All facing the same way. Like they're WAITING.", "It's all beige. That's either no secrets or ONE secret."],
+	"paper": ["It's bills. It's only bills. Poor guy.", "Nothing. It's in alphabetical order, and it's STILL nothing.", "A warranty. For a toaster. They kept the ENVELOPE.", "Blank paper. Or very, very faint writing. ...No. Blank.", "It's a folder marked \"MISC\". There's a smaller folder in it, marked \"MISC\".", "Rubber stamps. \"PAID.\" \"PAID.\" \"PAID.\" Good for them.", "Somebody's kept every receipt since they moved in. None of them's for anything GOOD."],
+	"garage": ["Just tools. And they're all where they GO.", "Sawdust. Ordinary sawdust.", "Nails, by size. In baby food jars. This is the most honest man in town.", "An extension cord. Wound up PROPERLY. I closed it again, out of respect.", "There's an outline where a wrench goes. The wrench is in it. Nothing to see here.", "Half a can of white paint. I looked under it. It's a ring of white paint.", "Twine. A lot of twine. Not enough to be suspicious. I checked with my HANDS."],
+	"trash": ["It's just trash. I've got STANDARDS.", "Somebody's already been through this. PROFESSIONALLY.", "It's been rinsed. They rinse their TRASH here.", "Newspaper. Yesterday's. The crossword's done, in pen. Show-off.", "A pizza box, folded flat. No clues. No pizza either.", "It's a new bag. Somebody got here before the evidence did.", "Junk mail. They didn't even open it. That's how you MISS things."],
+	"couch": ["Crumbs. I'll leave them for the next guy.", "Nothing down there but springs.", "A cushion, and under it, the other side of the cushion.", "It's warm. I don't have any other findings.", "Somebody's vacuumed under here. Who VACUUMS under here?", "A zipper. It goes to more cushion.", "My hand went in up to the elbow. My hand came back. That's all I've got."],
+	"junk": ["It's packing paper. All the way DOWN.", "Empty. Somebody's keeping a box of NOTHING.", "It's a box for a lamp. There's no lamp. There's a drawing of a lamp.", "Bubble wrap. Every one's been popped. There's nothing left for ANYBODY.", "It says \"FRAGILE\". It's air. It was very well protected.", "There's a smaller box inside. I got my hopes up. It's boxes from here on.", "Cables. They don't go to anything. I've got the same box at home."],
+	"shop": ["It's all for sale. I'm not a THIEF.", "Just stock. In rows.", "There's a price on it. There's a price on ALL of it.", "It's the back of the shelf. The front was better.", "Eight of the same thing. The eighth one's facing the wall. I turned it around.", "Somebody's dusted. That's a store with nothing to hide, or a good DUSTER.", "The one behind it is the same as the one in front. I went four deep."],
+	"alien": ["Nothing. Or it's something, and I can't SEE it.", "Empty. Very clean. Suspiciously clean.", "It closed by itself. It was very polite about it.", "There's a hum in here. It stopped when I leaned in. It's SHY.", "It's a drawer inside a drawer inside a drawer. The last one's too small for my hand.", "It lit up. It looked at me. It went off again. I've had dates like that.", "There's a label. It's just a shape. It's a very STERN shape."],
+	"moon": ["Nothing. It's the Moon. It's MOSTLY nothing.", "Just more Moon.", "Dust. It's got one footprint in it. It's mine. Just now.", "It's a checklist. Everything's checked. They were very thorough about leaving.", "I opened it and nothing fell out. Nothing falls much, up here.", "A flag, folded. I folded it again. Tighter.", "It's cold, and it's empty, and it's got a great view. I've stayed in worse."],
+	"bureau": ["It's empty. There's a form in it that says it's empty.", "Nothing. They're very good at nothing.", "There's a sheet that says who opened it last. It's blank. That's a LIE, as of now.", "Paper clips. They're chained together. Then they're chained to the drawer.", "It's a tab that says \"P\". There's nothing behind it. I tried \"N\" as well.", "A ruler. It's got the numbers blacked out.", "Two identical ties. Neither one of them would talk."],
+	"woods": ["Pine needles. I'm not falling for that.", "Nothing but a moth. He's got it nice in there.", "Acorns. In a row. Somebody small has got a PLAN.", "It's damp, and it smells of pencils. That's just wood. That's what wood smells of.", "A leaf. I held it up to the light. It's a leaf.", "There's a spider. We looked at each other. We both had other things to do.", "Somebody's swept it. In the WOODS. I'd like to meet them."],
+	"below": ["Dust. And a bit of dark.", "Nothing. Somebody got here before me. In about 1961.", "A light bulb. It doesn't work. I put it back. It's got enough problems.", "It's a drip. I waited for the next one. It was the same drip.", "There's a chalk mark. It says \"CHECKED\". Well, now it's been checked TWICE.", "Nothing. But it echoes, so it sounds like more.", "A spare fuse box, for the fuse box. There's no spare fuse."]}
 
 
 ## Something to eat, or to build with. There's one of each in town to find, and after that they're rarer than the rest.
@@ -299,7 +299,7 @@ static func useful(k: String) -> bool:
 
 
 static func nothing(p: Place, id: String) -> String:
-	return (NOTHING.get(sort(p, id), NOTHING.junk) as Array).pick_random()
+	return Fresh.of(NOTHING.get(sort(p, id), NOTHING.junk))
 
 
 ## The same things are always in the same places, all through a game (newtown.gd). Mostly it's one thing or nothing: he
@@ -316,11 +316,22 @@ static func inside(p: Place, id: String) -> Array:
 	out += sure
 	rng.randi() # how many there were, once. What's in it is still what it was
 	var k: String = l[rng.randi() % l.size()] if not l.is_empty() else ""
-	var odds: float = (LIKELY.get(sort(p, id), 0.3) if sure.is_empty() else 0.0) + (0.3 if Traits.has("magpie") else 0.0) + Traits.level("rummage") * 0.015
-	if k != "" and useful(k): odds *= 0.4
-	if k != "" and k not in out and (rng.randf() < odds or out.is_empty() and not G.did("first_finds")): out.append(k)
+	var more := (0.3 if Traits.has("magpie") else 0.0) + Traits.level("rummage") * 0.015
+	var there := false
+	if NewTown.number() == 0:
+		var odds: float = (LIKELY.get(sort(p, id), 0.3) if sure.is_empty() else 0.0) + more
+		if k != "" and useful(k): odds *= 0.4
+		there = rng.randf() < odds
+	else:
+		if k != "" and useful(k) and rng.randf() > 0.4: # something else, then, most of the time
+			var rest := l.filter(func(q: String) -> bool: return not useful(q))
+			if not rest.is_empty(): k = rest[rng.randi() % rest.size()]
+		there = NewTown.by_chance(p, id) or rng.randf() < more * (0.4 if k != "" and useful(k) else 1.0)
+	if k != "" and k not in out and (there or out.is_empty() and not G.did("first_finds")): out.append(k)
 	return out
 
+
+static var _through := [null, 0, []] # the last place's things, how many, and which of them can be gone through
 
 ## Which container a hat is in: the one it names, or else one picked for good. If he'd been through that one before the hat
 ## was in it (an older version kept hats in odder places), it's in the next one along.
@@ -331,10 +342,16 @@ static func where(p: Place, h: Array) -> String:
 	var id := at.get_slice(":", 1)
 	if id != "" and NewTown.number() == 0:
 		return id
-	var all: Array = p.things.keys().filter(func(k: String) -> bool: return k.begins_with("x_") and p.things[k].has("kind"))
+	if not is_same(_through[0], p.things) or _through[1] != p.things.size(): # there are hundreds of them in town
+		_through = [p.things, p.things.size(), p.things.keys().filter(func(k: String) -> bool: return k.begins_with("x_") and p.things[k].has("kind") and not p.pens.any(func(q: Dictionary) -> bool: return (q["in"] as Rect2).has_point(Vector2(p.things[k].at.x, p.things[k].at.z))))] # never in the cell
+	var all: Array = _through[2].duplicate()
 	var good: Array = all.filter(func(k: String) -> bool: return p.things[k].kind in HATTY)
 	if good.is_empty(): good = all
 	if good.is_empty(): return ""
+	if h[0] not in G.owned: # not in the sheriff's cell, or anywhere else that's kept shut
+		var out := func(k: String) -> bool: return not p.pens.any(func(q: Dictionary) -> bool: return (q["in"] as Rect2).has_point(Vector2(p.things[k].at.x, p.things[k].at.z)))
+		if good.any(out): good = good.filter(out)
+		if all.any(out): all = all.filter(out)
 	good.sort()
 	all.sort()
 	var n := absi(NewTown.drawer(h[0]))

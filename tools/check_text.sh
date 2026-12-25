@@ -39,7 +39,7 @@ part() { # name, options
 if [ $# = 0 ]; then # the story, every case, every small game there is, and whatever has a test of its own
   set -- "cases1 --from=after --cases --half=1" "cases2 --from=after --cases --half=2" "cases3 --from=after --cases --half=3" "cases4 --from=after --cases --half=4" \
     "story1 --until=arrive" "story2 --from=arrive" "claus --claus" "fumble --fumble" "web --from=after --web" "petty --from=after --petty" "chairs --from=after --chairs" "daily --from=after --daily" "dreams --from=after --dreams" "air --from=after --air"
-  for f in game/extras/*.gd; do grep -q "^static func robot" "$f" && f=$(basename "$f" .gd) && set -- "$@" "$f --from=after --extra=$f"; done
+  for f in game/extras/*.gd; do grep -q "^static func robot(" "$f" && f=$(basename "$f" .gd) && set -- "$@" "$f --from=after --extra=$f"; done
 fi
 if [ -n "${SHARD:-}" ]; then # SHARD=2/3 plays the second third of it
   mine=()

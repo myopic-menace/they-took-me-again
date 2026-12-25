@@ -17,6 +17,9 @@ var _was: Variant = null
 var flip := false # turned over to the next page of the folder, rather than closed
 var leaf := 1 # or -1, back to the one before
 var sides: Array = ["", ""] # what those two are called
+var top_line := "" # what it says at the top, the first time it's drawn
+var _juice: Juice = null
+var _heard := [0, 0] # how often something had gone wrong, and right, by the sound of it, a moment ago
 
 
 func _init(opts := {}) -> void:
@@ -57,10 +60,33 @@ func begin() -> void:
 	pass
 
 
+## How well he does is a number from 0 to 1, and it matters: 1 says there's a fuss when it goes well, 2 that he can have another go when it doesn't.
+func matters() -> int:
+	return 0
+
+
+## Where the bits fly, see juice.gd. There's always one, so nobody has to ask. It does nothing for the robot.
+func juice() -> Juice:
+	if _juice == null:
+		_juice = Juice.new()
+		add_child(_juice)
+	return _juice
+
+
+## Bits, and a few words with them, if there are any.
+func poof(at: Vector2, words := "", c := UI.GREEN, n := 10, what := "dot") -> void:
+	if robot or not is_inside_tree(): return
+	juice().pop(at, c, n, what)
+	if words != "": juice().up(at - Vector2(0, 14), words, c)
+
+
 func end(score := 1.0, wait := 0.0) -> void:
 	if ended:
 		return
 	ended = true
+	if matters() > 0 and not robot and Game.me != null and not Game.me.robot and score >= Badges.GOOD:
+		juice().fuss(score, Settings.lent < 0 and not Settings.helping and Juice.keep(top_line, score))
+		wait = maxf(wait, 1.3)
 	if wait > 0.0:
 		await get_tree().create_timer(wait, false).timeout
 	over.emit(score)
@@ -90,8 +116,19 @@ func _process(dt: float) -> void:
 	if robot and t > 0.4 and not ended:
 		auto()
 	step(dt)
+	if not page_only and not robot: _hear()
 	_clicks()
 	queue_redraw()
+
+
+## What goes wrong shakes the page, and what goes right lights up the edge of it, in every small game there is.
+func _hear() -> void:
+	var now := [Sound.bad, Sound.nice]
+	if now == _heard: return
+	if _heard != [0, 0] and not Game.is_page(self) and t > 0.1:
+		if now[0] != _heard[0]: juice().flash(false)
+		elif now[1] != _heard[1]: juice().flash(true)
+	_heard = now
 
 
 func auto() -> void:
@@ -129,6 +166,7 @@ func grow(tall := 600.0) -> void:
 
 
 func frame(title: String, hint: String) -> void:
+	if top_line == "": top_line = title
 	if Controls.pad: hint = hint.replace("[", "").replace("]", "") # those are so that a "," looks like a key. RB can manage
 	grow()
 	draw_rect(Rect2(Vector2.ZERO, size), Color(0, 0, 0, 0.62))
@@ -388,19 +426,30 @@ class Eyes extends Mini:
 	var word := 0
 	var next := 0.0
 	var fill := 0.1
-	var jolt := 0.0
+	var warn := 0.0 # till it pulls: he's only noticed it
+	var held := false # his eyes haven't left, all through this one
+
+	func matters() -> int: return 2
 
 	func step(dt: float) -> void:
 		if ended:
 			return
 		next -= dt
+		warn -= dt
 		if next <= 0.0:
-			next = randf_range(1.6, 2.6)
-			word = randi() % PULLS.size()
+			if held and pull != Vector2.ZERO: # he saw it, and he didn't look
+				fill = minf(0.99, fill + 0.035)
+				Sound.play("ding", -12.0, 1.0 + fill * 0.5)
+				poof(area.get_center() + gaze - Vector2(0, 30), Fresh.of(["DIDN'T LOOK.", "NICE TRY, ROOM.", "EYES. ONLY EYES.", "I SAW NOTHING."]))
+			held = true
+			warn = 0.35
+			next = randf_range(1.6, 2.6) + warn
+			word = (word + randi_range(1, PULLS.size() - 1)) % PULLS.size()
 			pull = Vector2.from_angle(randf() * TAU) * (105.0 + fill * 70.0) * Settings.by(0.7, 1.0)
-		gaze += (Controls.stick() * 285.0 + pull) * dt
+		gaze += (Controls.stick() * 285.0 + (pull if warn <= 0.0 else Vector2.ZERO)) * dt
 		gaze = gaze.limit_length(260.0)
 		var good := gaze.length() < 74.0
+		if not good: held = false
 		fill = clampf(fill + (dt * 0.115 if good else -dt * 0.05), 0.0, 1.0)
 		if fill >= 1.0:
 			Sound.play("win")
@@ -444,6 +493,10 @@ class Eyes extends Mini:
 		draw_circle(g, 4, col)
 		bar(area.position + Vector2(240, 62), 400, fill, col)
 		text(area.position + Vector2(24, 76), "CONNECTION", 20, UI.DIM)
+		if not ended and pull != Vector2.ZERO: # where it's pulling from, a moment before it does
+			var out := (c + pull.normalized() * Vector2(330, 190)).clamp(area.position + Vector2(90, 122), area.end - Vector2(90, 96))
+			var big := maxf(0.0, warn) * 22.0
+			shout(out, PULLS[word].to_upper(), 23 + int(big), UI.AMBER, Kit.title)
 		middle(Vector2(area.get_center().x, area.end.y - 48), THOUGHTS[int(t / 3.2) % THOUGHTS.size()], 23, UI.TEXT, Kit.hand)
 
 
@@ -460,14 +513,33 @@ class Timing extends Mini:
 	var places: Array = []
 	var again := false # he's had his second go this round
 	var more := false # ...and this is it coming
+	var ways: Array = [] # what the green gets up to, each round: STILL, or one of the others
+	var since := 0.0 # how long this one's been going
+	const STILL := 0
+	const DRIFTS := 1
+	const SHUTS := 2
+	const HURRIES := 3
+	const TELLS := ["", "The green's wandering off. It does that.", "Quick, before it closes!", "It's getting faster. I can HEAR it."]
+
+	func matters() -> int: return 2
 
 	## The green. It's wider the second time round.
 	func wide() -> float:
-		return minf(0.6, float(o.rounds[n][1]) * Settings.by(1.7, 1.3) * (1.3 if again else 1.0))
+		var k := 1.12 if way_() == DRIFTS else lerpf(1.6, 0.8, clampf(since / 3.4, 0.0, 1.0)) if way_() == SHUTS else 1.0
+		return minf(0.6, float(o.rounds[n][1]) * Settings.by(1.7, 1.3) * (1.3 if again else k))
+
+	## The first one always keeps still, so does his second go, and so do they all with extra help.
+	func way_() -> int:
+		return STILL if again or Settings.helping or n >= ways.size() else ways[n]
+
+	func spot() -> float:
+		if way_() != DRIFTS: return places[n]
+		return clampf(places[n] + sin(since * 1.5) * 0.16, wide() / 2, 1.0 - wide() / 2)
 
 	func begin() -> void:
 		for r in o.rounds:
 			places.append(randf_range(0.25, 0.75) if not o.has("middle") else 0.5)
+			ways.append(STILL if ways.is_empty() else ([DRIFTS, SHUTS, HURRIES, STILL].filter(func(w: int) -> bool: return w != ways[-1] and not (w == DRIFTS and o.has("middle"))).pick_random()))
 
 	func step(dt: float) -> void:
 		if ended:
@@ -483,9 +555,11 @@ class Timing extends Mini:
 					again = false
 					n += 1
 				said = ""
-				pos = 0.0
+				since = 0.0
+				pos = float(randi() % 2) # from either end
 			return
-		pos = fmod(pos + dt * float(o.rounds[n][2]) * Settings.by(0.6, 0.82), 2.0)
+		since += dt
+		pos = fmod(pos + dt * float(o.rounds[n][2]) * Settings.by(0.6, 0.82) * (lerpf(0.7, 1.3, clampf(since / 4.0, 0.0, 1.0)) if way_() == HURRIES else 1.0), 2.0)
 
 	func at() -> float:
 		return pos if pos < 1.0 else 2.0 - pos
@@ -494,32 +568,41 @@ class Timing extends Mini:
 		if ended or pause > 0.0 or not pressed(e):
 			return
 		get_viewport().set_input_as_handled()
-		good = absf(at() - places[n]) < wide() / 2
+		var off := absf(at() - spot())
+		good = off < wide() / 2
+		var here := area.get_center() + Vector2(at() * 720.0 - 360.0, -66)
+		if good and off < wide() * 0.12: poof(here, "DEAD CENTER!", UI.AMBER, 22, "star")
+		elif good: poof(here)
+		elif off < wide() / 2 + 0.035: poof(here, "BY A HAIR", Color("ff8a7a"), 4)
+		places[n] = spot() # it stays where it was, so that he can see how near it was
 		hits += 1 if good else 0
 		if not good and not again: # everybody gets one more go at it
 			again = true
 			said = o.get("no", "OW.")
-			pause = 1.0
+			pause = 0.85
 			more = true
 			Sound.play("bonk")
 			return
 		went.append(good)
 		said = o.get("yes", "PERFECT.") if good else o.get("no", "OW.")
-		pause = 1.1
+		pause = 0.95
 		Sound.play("win" if good else "bonk")
 
 	func _draw() -> void:
 		frame(o.title, "%s when the needle is in the green." % Controls.key("use"))
 		var c := area.get_center()
 		middle(Vector2(c.x, area.position.y + 110), o.rounds[n][0], 28, UI.TEXT)
+		if said == "" and way_() != STILL: middle(Vector2(c.x, area.position.y + 150), TELLS[way_()], 22, UI.DIM, Kit.hand)
 		var shake := sin(t * 70.0) * 9.0 * maxf(0.0, pause - 0.7) if said != "" and not good else 0.0
 		var r := Rect2(c.x - 360 + shake, c.y - 40, 720, 84)
 		draw_rect(r.grow(8), Color("24282b"))
 		draw_rect(r, Color("0a0c0d"))
 		var w: float = wide()
+		var mid := spot() if said == "" else float(places[n])
 		for k in 5: # brighter towards the middle
 			var ww := w * (1.0 - k * 0.2)
-			draw_rect(Rect2(r.position + Vector2((places[n] - ww / 2) * r.size.x, 0), Vector2(ww * r.size.x, r.size.y)), Color(0.3, 0.8, 0.5, 0.42 if k == 0 else 0.16))
+			draw_rect(Rect2(r.position + Vector2((mid - ww / 2) * r.size.x, 0), Vector2(ww * r.size.x, r.size.y)), Color(0.3, 0.8, 0.5, 0.42 if k == 0 else 0.16))
+		draw_rect(Rect2(r.position + Vector2(mid * r.size.x - 2, 0), Vector2(4, r.size.y)), Color(0.8, 1.0, 0.85, 0.5))
 		for k in range(1, 20): draw_rect(Rect2(r.position + Vector2(k * r.size.x / 20.0 - 1, r.size.y - (22 if k % 5 == 0 else 12)), Vector2(2, 22 if k % 5 == 0 else 12)), Color(1, 1, 1, 0.13))
 		draw_rect(r, UI.LINE, false, 2)
 		var x := r.position.x + at() * r.size.x
@@ -551,6 +634,8 @@ class Bowl extends Mini:
 	var said := ""
 	var wait := 0.0
 
+	func matters() -> int: return 2
+
 	func begin() -> void:
 		rack()
 
@@ -575,7 +660,7 @@ class Bowl extends Mini:
 			1: power = absf(sin(t * 2.2 * Settings.by(0.7, 1.0)))
 			2:
 				ball += vel * dt
-				vel.x += spin * dt
+				vel.x += (spin + (Controls.stick().x * 170.0 if absf(ball.x) < 112.0 and ball.y > -150.0 else 0.0)) * dt # leaning helps. It isn't supposed to
 				for p: Array in pins:
 					p[0] += p[1] * dt
 					p[1] *= 1.0 - dt * 1.6
@@ -601,7 +686,11 @@ class Bowl extends Mini:
 						mine += down
 						his += 7
 						said = ["GUTTER. Like my mind.", "Technically pins.", "Technically pins.", "A respectable scatter.", "A respectable scatter.", "Most of a frame.", "Most of a frame.", "Lucky seven.", "So close.", "ONE PIN. ONE.", "STRIKE! Eat it, geometry!"][down]
-						Sound.play("win" if down > 6 else "bonk")
+						Sound.play("win" if down > 6 else "bonk" if down < 4 else "thud")
+						if down == 10:
+							Sound.play("cheer", -8.0)
+							poof(Vector2(area.get_center().x, area.position.y + 120), "", UI.AMBER, 40, "star")
+						elif down > 6: poof(Vector2(area.get_center().x, area.position.y + 120), "", UI.GREEN, 14)
 						state = 3
 						wait = 0.0
 			3:
@@ -635,7 +724,7 @@ class Bowl extends Mini:
 			Sound.play("roll")
 
 	func _draw() -> void:
-		frame("LEAGUE NIGHT", ["%s to set your aim." % Controls.key("use"), "%s to set your power. More is straighter." % Controls.key("use"), "", ""][state])
+		frame("LEAGUE NIGHT", ["%s to set your aim." % Controls.key("use"), "%s to set your power. More is straighter." % Controls.key("use"), "%s: LEAN. It isn't supposed to help." % Controls.key("move"), ""][state])
 		var c := area.get_center() + Vector2(0, 8)
 		draw_rect(Rect2(c.x - 150, area.position.y + 56, 300, 440), Color("3a3a40"))
 		draw_rect(Rect2(c.x - 112, area.position.y + 56, 224, 440), Color("d8a868"))
@@ -791,6 +880,8 @@ class Board extends Mini:
 	var said := "Pick two things that go together."
 	var glow_ := 0.0
 	var _at := 0 # which one what he said was about
+	static var _missed := 0 # pairs that were wrong, while the story's waiting for the right one
+	const NUDGE := "The Tupperware had letters on it. So did my FILE."
 	const NOPE := ["No. That's crazy. And I know crazy.", "I pinned it. I stared at it. I unpinned it.", "Those two have never met.", "Even the forum wouldn't buy that.", "My string is wasted on this."]
 
 	func auto() -> void:
@@ -832,6 +923,9 @@ class Board extends Mini:
 			else:
 				end()
 
+	## The story can't go on until he's pinned the two that say B.P.
+	func stuck() -> bool: return Game.me.story.now.get("id", "") == "board" and "bp" not in G.thoughts
+
 	func choose(i: int) -> void:
 		if first < 0:
 			first = i
@@ -856,6 +950,7 @@ class Board extends Mini:
 				Sound.play("clue")
 				return
 		said = Fresh.of(NOPE)
+		if stuck(): _missed += 1
 		Sound.play("bonk", -8.0)
 
 	func step(dt: float) -> void:
@@ -867,6 +962,7 @@ class Board extends Mini:
 	func _draw() -> void:
 		frame("THE BOARD", "")
 		text(area.position + Vector2(168, 39), "Thoughts: %d of %d" % [G.thoughts.size(), G.THOUGHTS.size()], 20, UI.DIM)
+		if stuck() and _missed >= 3: text(area.position + Vector2(348, 39), NUDGE, 20, UI.AMBER)
 		folder("Close" if first < 0 else "Never mind")
 		draw_rect(Rect2(area.position + Vector2(16, 54), Vector2(848, 388)), Color("8a6338").lerp(Color("c8a068"), glow_ * 0.5))
 		for i in 60:
@@ -875,6 +971,7 @@ class Board extends Mini:
 			var r := spot(i)
 			draw_rect(Rect2(r.position + Vector2(4, 5), r.size), Color(0, 0, 0, 0.3))
 			draw_rect(r, Color("efe8d2") if i % 3 else Color("dbe6ea"))
+			if stuck() and _missed >= 6 and G.clues[i] in ["tupperware", "file"]: draw_rect(r.grow(5), Color(UI.AMBER, 0.75 + 0.25 * sin(t * 4.0)), false, 4)
 			if i == at_ or i == first:
 				draw_rect(r.grow(2), UI.GREEN if i == at_ else Color("d8322a"), false, 4)
 			var c: Array = G.CLUES[G.clues[i]]

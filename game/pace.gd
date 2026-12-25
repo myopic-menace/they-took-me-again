@@ -63,7 +63,7 @@ static func lets(id: String) -> bool:
 
 
 static func rank(id: String) -> int:
-	var i := 3 if id == "ch10" else ORDER.find(id) # a chapter goes first. It isn't in the list, since NewTown counts from its places
+	var i := 3 if id == "ch10" else 4 if id == Bike.CASE else ORDER.find(id) # a chapter goes first, and he ought to have his wheels early on. They aren't in the list, since NewTown counts from its places
 	return i if i in range(5) else NewTown.order(i if i >= 0 else 1000, id)
 
 
@@ -136,7 +136,7 @@ static func _tell(s: Story, just: Array, at_once: bool) -> void:
 	if just.size() > 1: # nobody reads a dozen of them, one on top of the other
 		title = "%d new cases" % just.size()
 		words = "\"%s\"%s \"%s\"%s in The Files (%s), for whenever you like." % [just[0].title, " and" if just.size() == 2 else ",", just[1].title, " are" if just.size() == 2 else ", and more. They're", Controls.key("board")]
-	if at_once: s.g.ui.toast(title, words, UI.AMBER)
+	if at_once and not hush(s): s.g.ui.toast(title, words, UI.AMBER)
 	else: later(title, words, UI.AMBER)
 
 
@@ -146,9 +146,24 @@ static func later(title: String, words: String, c: Color) -> void:
 	box()["wait"].append([title, words, c.to_html(false)])
 
 
+const CARD := 150.0 # seconds that a new chapter has to itself
+static var _card := -INF
+
+## A chapter's just begun. One he's come back to has had its moment.
+static func card(fresh: bool) -> void: _card = -INF if fresh and G.step_id != "wake" else G.seconds
+
+
+## The big moments are the story's own. From the evening he follows his mother until he's home for good, and for a while after
+## each chapter card, the town keeps its news to itself.
+static func hush(s: Story) -> bool:
+	if G.special != "": return false
+	if s.at_least("tail") and not s.at_least("after"): return true
+	return G.seconds >= _card and G.seconds - _card < CARD
+
+
 ## Every frame that he's free to walk: one thing at a time, and never two close together.
 static func tick(g: Game, dt: float) -> void:
-	if not G.did("files") or not g.story.cases_open() or not g.story._open_at(G.place) or g.ui.toasts.get_child_count() > 0: # never in the middle of something only the story goes to
+	if not G.did("files") or hush(g.story) or not g.story.cases_open() or not g.story._open_at(G.place) or g.ui.toasts.get_child_count() > 0: # never in the middle of something only the story goes to
 		_still = 0.0
 		return
 	_still += dt

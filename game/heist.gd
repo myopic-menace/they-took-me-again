@@ -144,7 +144,7 @@ func steps() -> Array:
 			for id: String in ["fj_model", "fj_easel"]:
 				if g.place.things.has(id): g.place.remove(id)},
 
-	{"id": "fj_lawn", "aside": true, "no_cases": true, "place": "museum", "spot": "lawn", "turn": 200.0, "hour": 23.3, "title": ["PUDDING COUNTY MUSEUM", "11:20 PM. Not A Soul."], "goal": "Get in", "sub": "There's a ladder round the side. NOT the front door.", "at": "fj_ladder", "need": ["fj_in"],
+	{"id": "fj_lawn", "aside": true, "no_cases": true, "place": "museum", "spot": "lawn", "turn": 200.0, "hour": 23.3, "title": ["PUDDING COUNTY MUSEUM", "11:20 PM. Not A Soul."], "goal": "Get in", "sub": "There's a ladder around the side. NOT the front door.", "at": "fj_ladder", "need": ["fj_in"],
 		"cast": folk,
 		"run": func() -> void:
 			g.lock()
@@ -351,6 +351,8 @@ class Rope extends Mini:
 	var on := 0.0 # it's on him
 	var warned := false
 
+	func matters() -> int: return 2
+
 	func auto() -> void:
 		end()
 
@@ -385,7 +387,7 @@ class Rope extends Mini:
 			end(clampf(1.0 - seen * 0.12, 0.3, 1.0), 0.6)
 
 	func _draw() -> void:
-		frame("THE SKYLIGHT", "Hold %s to go down. Let go when the light comes round." % Controls.key("use"))
+		frame("THE SKYLIGHT", "Hold %s to go down. Let go when the light comes around." % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 420))
 		draw_rect(r, Color("141a26"))
 		for i in 4: # what they've got on the walls
@@ -430,6 +432,8 @@ class Safe extends Mini:
 	var said := "Forty years of nobody getting in. Let's hear you TALK."
 	var flash := 0.0
 	var bad := 0.0
+
+	func matters() -> int: return 1
 
 	func auto() -> void:
 		end()

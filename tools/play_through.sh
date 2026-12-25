@@ -6,7 +6,7 @@ cd "$(dirname "$0")/.."
 if [ -n "${1:-}" ]; then RUN=("$PWD/$1"); else RUN=(godot --path game); fi
 part() { # name, options
   local home; home=$(mktemp -d); SECONDS=0
-  HOME=$home XDG_DATA_HOME=$home timeout 480 "${RUN[@]}" --headless --fixed-fps 30 -- --robot "${@:2}" > "build/robot-$1.log" 2>&1
+  HOME=$home XDG_DATA_HOME=$home timeout 900 "${RUN[@]}" --headless --fixed-fps 30 -- --robot "${@:2}" > "build/robot-$1.log" 2>&1
   if grep -q "ROBOT DONE" "build/robot-$1.log" && ! grep -q "SCRIPT ERROR\|ROBOT FAILED" "build/robot-$1.log"; then echo "$1: finished in ${SECONDS}s"; else
     echo "$1: FAILED after ${SECONDS}s"; tail -3 "build/robot-$1.log"; grep -A3 "SCRIPT ERROR\|ROBOT FAILED\|STEP" "build/robot-$1.log" | tail -30; return 1; fi
 }
@@ -61,7 +61,7 @@ parts=(
 )
 rm -f build/robot-*
 for f in game/extras/*.gd; do # whatever has a test of its own
-  grep -q "^static func robot" "$f" && f=$(basename "$f" .gd) && parts+=("$f --from=after --extra=$f")
+  grep -q "^static func robot(" "$f" && f=$(basename "$f" .gd) && parts+=("$f --from=after --extra=$f")
 done
 if [ -n "${SHARD:-}" ]; then
   mine=()

@@ -142,7 +142,7 @@ const TALES := {
 		"after": [[["Milo", "I found four moms today."]], [["Milo", "You look a bit lost. It's all right."]], [["Milo", "I've got a whistle now. I only blow it if it's a DAD."]]]}}
 ## Beryl's pins: one for each place, and what's on it.
 const PINS := {"concon": "It's a badge, with a badge on it.", "bd_realm": "It's a tiny noodle. It says \"HIT\".", "bd_rumble": "It's a robot. It's been HIT. They've enameled the smoke.", "ry_hall": "It's a train. It's life size, for them.", "sw_lot": "It says \"SWAP\". You're not allowed to swap it.", "tr_lodge": "It's an otter with a very small hat.", "dy_hill": "It's a bathtub going down a line. The line's the hill.", "ca_inn": "It's two shoes, sticking out from under a sheet. They're very POLISHED.", "mn_lot": "It's a very small line. It's eleven pins long. I got the LAST one."}
-const TRUE_ := ["A wombat's droppings are cubes", "Venus spins the wrong way round", "Sharks are older than trees", "Oxford's older than the Aztecs", "Honey can keep for thousands of years", "Koalas have fingerprints", "Bubble wrap was going to be wallpaper", "Scotland's animal is the unicorn", "The first computer mouse was wooden", "A cloud can weigh a million pounds", "Carrots used to be purple", "Ohio's flag isn't a rectangle", "Cows have best friends", "Hot water can sound different from cold"]
+const TRUE_ := ["A wombat's droppings are cubes", "Venus spins the wrong way around", "Sharks are older than trees", "Oxford's older than the Aztecs", "Honey can keep for thousands of years", "Koalas have fingerprints", "Bubble wrap was going to be wallpaper", "Scotland's animal is the unicorn", "The first computer mouse was wooden", "A cloud can weigh a million pounds", "Carrots used to be purple", "Ohio's flag isn't a rectangle", "Cows have best friends", "Hot water can sound different from cold"]
 const FALSE_ := ["Bats are completely blind", "You can see the Great Wall from the Moon", "We only use a tenth of our brains", "Goldfish forget after three seconds", "Vikings had horns on their helmets", "Bulls get angry at red", "Lightning never strikes twice", "Napoleon was four feet tall", "Hair grows back thicker if you shave it", "Chameleons match any wallpaper", "Penguins fall over looking at planes", "Swallowed gum stays for seven years", "Ostriches bury their heads in sand", "The Sun is on fire, like a log"]
 
 static var _talking := false
@@ -222,7 +222,7 @@ static func tick(g: Game, _dt: float) -> void:
 	if p == null or not p.has_meta("wa_here") or g.busy > 0 or _talking: return
 	for who: String in p.get_meta("wa_here"):
 		if who in p.get_meta("wa_said") or p.has_meta("wa_c_" + who) or not p.folk.has(who): continue
-		if p.folk[who].position.distance_to(g.norb.position) < 4.6:
+		if p.folk[who].position.distance_to(g.norb.position) < 4.6 and p.clear(p.folk[who].position, g.norb.position):
 			p.set_meta("wa_c_" + who, true)
 			g.bark("Psst. Pins." if who == "Beryl" else TALES[who].call if not through(who) else "Hey, it's Norb!", p.folk[who])
 			return

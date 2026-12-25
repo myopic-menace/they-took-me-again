@@ -24,6 +24,20 @@ func _ready() -> void:
 		await _track()
 		Game.leave()
 		return
+	if "--finds" in OS.get_cmdline_user_args():
+		for c: Dictionary in Cases.LIST:
+			for q: Dictionary in c.stops:
+				if q.has("find"):
+					var m := Finds.make(q.find)
+					g.ui.over.add_child(m)
+					await _snap("fi_%s_%s" % [q.find.kind, c.id], 3.0)
+					m.free()
+		Game.leave()
+		return
+	if "--closing" in OS.get_cmdline_user_args():
+		await _closing()
+		Game.leave()
+		return
 	if "--buttons" in OS.get_cmdline_user_args():
 		await _buttons()
 		Game.leave()
@@ -192,6 +206,41 @@ func _track() -> void:
 	while g.ui.over.get_child_count() > 0:
 		g.ui.over.get_child(0).free()
 	await _moods()
+
+
+## What closing a case looks like: the card, the ranks, the pile on the cabinet and the hat.
+func _closing() -> void:
+	Controls.pad = true
+	G.wipe()
+	g.story.jump("after")
+	G.flags["after_in"] = true
+	G.flags["files"] = true
+	G.place = "basement"
+	G.cred = 212
+	var n := 0
+	for c: Dictionary in Cases.LIST:
+		n += 1
+		if n % 2 == 0: G.cases[c.id] = -1
+	g.begin()
+	await get_tree().create_timer(1.5).timeout
+	g.norb.position = Vector3(7.9, 0, 2.7)
+	g.norb.turn(PI, true)
+	g.dress("pick", "cr_press")
+	await _snap("cl_basement", 2.0)
+	g.norb.turn(0.3, true)
+	g.cam(Vector3(8.2, 0.9, 1.9), 3.2)
+	await _snap("cl_close", 2.0)
+	var long_: Array = Cases.LIST.filter(func(c: Dictionary) -> bool: return c.has("q"))
+	long_.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return (str(a.truth) + str(a.end)).length() > (str(b.truth) + str(b.end)).length())
+	await _page(Standing.Card.new({"c": Cases.find("pie"), "first": true, "points": 2, "was": 212, "cred": 9, "level": 2, "keep": false, "paper": true, "rank": 0, "loose": "LOOSE END"}), "cl_card", func() -> void: g.ui.over.get_child(-1).t = 3.0)
+	await _page(Standing.Card.new({"c": long_[0], "first": false, "points": 2, "was": 295, "cred": 7, "level": 0, "keep": true, "paper": false, "rank": 5, "loose": "LOOSE END. THAT'S 7, UP ON THE BOARD"}), "cl_card_long", func() -> void: g.ui.over.get_child(-1).t = 3.0)
+	for large in [false, true]:
+		Settings.large = large
+		Kit.grow_text(large)
+		var f := Cases.Files.new()
+		f.sides = ["Medals", "The dossier"]
+		await _page(f, "cl_files%s" % ("_large" if large else ""), func() -> void: f.at_ = 3)
+	await _page(Standing.Card.new({"c": long_[0], "first": true, "points": 3, "was": 295, "cred": 7, "level": 3, "keep": true, "paper": false, "rank": 5, "loose": "LOOSE END. THAT'S 7, UP ON THE BOARD"}), "cl_card_large", func() -> void: g.ui.over.get_child(-1).t = 3.0)
 
 
 ## The squares in the corner, new and read, and their page.

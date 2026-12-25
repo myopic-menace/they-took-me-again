@@ -275,6 +275,7 @@ static func finish(k: String, slips: int) -> void:
 	on = null
 	g.ui.banner("", Color.WHITE)
 	g.set_hour(6.0)
+	if Hours.whole(): Extras.box("nights")["hour"] = 6.0 # and it's the next morning when he gets home
 	if twist != "" and n >= 2 and at("was_%s_%s" % [k, twist]) == 0:
 		put("was_%s_%s" % [k, twist])
 		G.points += 2
@@ -316,7 +317,7 @@ static func _said(s: Story, who: String) -> bool:
 				[["Gary", "No running."], ["Norb", "I'm walking."], ["Gary", "I know. I was telling my heart."]]]
 		"Big Lorraine":
 			if stars("lib") == 0 or G.place != "pudding": return false
-			l = [[["Big Lorraine", "Hauled a load to Reno. Turned right round. There's a page he hadn't answered."], ["Norb", "You could just TALK to him. He's there."], ["Big Lorraine", "We do both, sugar."]],
+			l = [[["Big Lorraine", "Hauled a load to Reno. Turned right around. There's a page he hadn't answered."], ["Norb", "You could just TALK to him. He's there."], ["Big Lorraine", "We do both, sugar."]],
 				[["Big Lorraine", "Two years I pictured him tall."], ["Norb", "And?"], ["Big Lorraine", "I'm tall. It's covered."]],
 				[["Big Lorraine", "He's teaching me a knot. I've known it since I was six. Don't you say a word."]]]
 		"Mr. Fabrice":
@@ -397,7 +398,7 @@ static func robot(g: Game) -> void:
 			for who: String in g.place.folk.keys():
 				for i in 3: await s.use("@" + who)
 			await s.use("nw_out")
-			if not need.call(G.place == "pudding" and absf(g.hour - 15.0) < 0.1, "the wrong place, or the wrong time, after " + k): return
+			if not need.call(G.place == "pudding" and absf(g.hour - (6.0 if Hours.whole() else 15.0)) < 0.1, "the wrong place, or the wrong time, after " + k): return
 		if g._robot.film != "" and round == 0:
 			for q: Vector3 in [Vector3(40.4, 0, 63.4), Vector3(63.0, 0, 37.4), Vector3(48.6, 0, 48.4)]:
 				g.norb.position = g.place.nearest_free(q)

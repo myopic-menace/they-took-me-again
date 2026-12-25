@@ -28,6 +28,7 @@ A script in `game/extras/` hooks itself in. There's no list to add it to. Give i
 | `static func tale(which: String, s: Story) -> Array` | A game of its own, from a title row: the steps for `g.story.tell("yours")`, or nothing if it isn't yours. It gets its own save, `user://yours.save`. |
 | `static func about(who: String) -> Array` | What he has found out about somebody by now, for their page in The Dossier: plain lines in his words, oldest first. Only what he's seen or been told, never what's still to come. Who has a page is in `folk.gd`, and `Dossier.met()` is who he knows |
 | `static func left() -> Array` | Lines for "What's left to find", in the pause menu: `[["Raids", how many he's got, out of how many, "A nudge toward the next one", "Where to start, if he hasn't got any. No spoilers"]]`. Four words at most for the name, and one or two lines a file |
+| `static func todo() -> Dictionary` | One thing for the list on his fridge (`today.gd`), which picks three a day: `{"id": "xx", "kind": "work", "home" or "town", "words": "Do the THING.", "at": "Where it is, in his words.", "n": how often he's done it (it only goes up), "can": whether he could go now, "to": [place, thing], "name": "what the arrow calls it", "mom": [[["Norb", "..."], ["Mom", "..."]], [another way]]}`. `mom` is what gets said about it over supper. Not for closing a case, which pays by itself |
 | `const KEEPS := ["xx"]` | Boxes that come along when he starts the story again (plus.gd): collections and records, not story. Anything in them that's timed by `G.seconds` starts over with the clock |
 | `const NEWS := {"xx": {"when": ["card", 6], "in": "pudding", "thing": "xx_box", "say": ["Title", "A few words"], "c": "ffb070"}}` | The one notice that says it's there. See below |
 | `static func tick(g: Game, dt: float) -> void` | Every frame that he's free to walk. Keep it tiny |
@@ -49,7 +50,17 @@ Never rename or reuse a step id, case id, flag, hat, prop or place. Start ids, f
 
 Nothing new may turn up all at once. `pace.gd` tells him about one thing at a time, when he's free and it's been quiet, with minutes in between, so don't call `toast` to say that a feature exists: put it in `NEWS`. `when` is a step of the main story, or how many closed cases do instead, whichever comes first. Before that `Pace.open("xx")` is false, so ask it in your `ready()`. Leave `when` out if you've got a rule of your own. `in` is the place he has to be in, `thing` is what has to be there to see, and `after` is `[box, key]`, something he has to have done. A save from before `pace.gd` has everything open, as it always did.
 
+**Not everything opens.** Plenty of buildings never do, and in one that does, he doesn't get to see all of it. `closed.gd` does both, in any place, between its rooms and `finish()`:
+
+- `Closed.area(p, "house id", Rect2i(x, z, w, d), {"door": [x, z, 0], "id": "xx_staff", "t": "STAFF", "says": ["A line.", "Another."]})` blacks out a part of a house. Put it to the north or the west of the room he's in, where the wall between is one he can see. With `"open": true` there's no wall, only the dark. It takes the tiles over, so don't make a room there yourself.
+- `Closed.building(p, "xx_id", Rect2i(x, z, w, d), {"c": "8a5a4a", "p": 2, "roof": "flat", "windows": [[x, z, 0, 4]], "doors": [[x, z, 0, "xx_door", {...}]]})` is a building nobody gets into. `"tall"` is how high its walls are, 2.6 if you don't say and 5 at most, because it hides what's behind it.
+- `Closed.door(p, "xx_door", x, z, 0, {...})` is a door on any wall, only for looking at. `"style"` is `steel` or `shutter`, `"bricked": true` is one that used to be a door, `"wide"` is how many tiles, and `"verb": "Knock"` with `"answer": [...]` is for when somebody's in.
+
+There's no key to any of them, and nobody mentions one: `tests/reach.gd` fails if a line does, if anything he's meant to use is in there, or if there's a way in. A door that does have a key is an entry in `keys.gd`, and has a padlock.
+
 A new case needs its clues written down, too: `"got": "A line"` on each stop, in his words, and `"tell": 1` on the case for which of them gives it away. They're on its page in The Files and beside the names when he has to say one, with a ring round that one after a wrong guess. Under 110 letters, and never the answer. The ones that were here before are in `clues.gd`. The Files put a case under Quick Cases, or under Long Episodes if a stop turns into a mission.
+
+Not every stop should be "walk up to it and press the button". A stop can also have: `"find": {...}`, a small game from `finds.gd` (following somebody, a photograph, listening at a door) before the talk; `"hours": [20.9, 23.9], "wait": 21.0, "early": "What he says at the wrong time"`, and he can wait there; `"amiss": {"thing": "What he says when it isn't that one"}`, other things in the same room it could be, with no arrow till he's been wrong twice; or `"either": {"talk": [...], "next": [...]}` on the first of two stops that can go in either order (what's said if he starts with the second one, and then at this one). What a case pays when it's closed is in `standing.gd`, and so is credibility: add to `G.cred` and it counts.
 
 A new case waits its turn too: put its id in `Pace.ORDER`, small ones between big ones. In a new game only a handful he hasn't touched are there at a time, and the next few have a marker.
 
@@ -58,3 +69,19 @@ A small game opened with `Game.play()` waits 0.7 seconds before it takes a press
 A title row can say what it is: `[label, what to do, 0, "a few words about it"]`. Under 150 letters, and no spoilers.
 
 Write down how your story ends in a file of your own, `docs/spoilers/<name>-SPOILERS.md`. If everybody adds to the end of `story-SPOILERS.md`, every merge gets stuck.
+
+## The time of year
+
+`seasons.gd` turns the year over: about seven hours of walking about, from late summer. `Seasons.now()` is "spring", "summer", "autumn" or
+"winter", `Seasons.at()` goes from 0.0 (spring begins) to 4.0 and round again, and `Seasons.day()` is when the sun comes up and goes down.
+Hold it still for tests and pictures with `Seasons.hold = 2.7`.
+
+- The look is in the world shader, so it costs nothing extra however big the place is. It's on in every place in `Weather.PLACES`, unless the
+  place has a snow of its own (`p.snow`) or he's in another story.
+- Greenery from `Props` ("tree", "bush", "flowerbed", "tuft") joins in by itself, and so does ground with pattern 6. For leaves of your own use
+  pattern 20 for ones that fall and 22 for petals. The paint's alpha says how far they draw in when they're gone, in half metres: a ball
+  0.3 across the middle is `Color(green, 0.15)`. Pattern 6 stays green all year, for hedges and pines.
+- In winter pattern 19 (water) freezes over and stays free of snow, so a pond he can't cross can always be seen: use it for all water. Ground that
+  isn't grass shows through the snow, so give a path a pattern of its own (12, 13, 14). Pattern 23 is corn: green, and then straw.
+  Paint roads with pattern 7 whichever way they go: the ground works out which way the tire tracks run.
+- Nothing he needs should wait for one season, and nobody says what month it is: some cases do, and they'd disagree.

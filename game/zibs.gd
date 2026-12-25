@@ -31,12 +31,12 @@ const LOOKS := {
 	"glornapic": "Mother and her bowling friend. She's got a very good human costume. She never takes it OFF.",
 	"glornafridge": "\"NOT YOURS.\" \"ZIB.\" And one with nothing on it. That one's the government's.",
 	"glornatupper": "Mother's boxes. Half of them say \"B. PLUNKETT\". It must be a brand.",
-	"glornatable": "Two cups. Mother has a friend round every Thursday. She shuts the door.",
+	"glornatable": "Two cups. Mother has a friend over every Thursday. She shuts the door.",
 	"customs": "Transit. People go through there. They come back smelling of SHOES.",
 	"homepad": "The far end of Lane 13. Mother says it's just for bowling. I don't bowl. Bowling's just gravity for quitters.",
 	"mothercar": "Mother's saucer. I'm not insured. I'm not insured for ANYTHING.",
 	"mildstreet": "Mild Street. I've lived here my whole life. I've been on it twice.",
-	"auditsign": "Office of Planetary Audit. They keep saying they'll get round to Earth. As if it EXISTS.",
+	"auditsign": "Office of Planetary Audit. They keep saying they'll get around to Earth. As if it EXISTS.",
 	"crossing": "\"Human Crossing.\" It's a joke sign. For tourists. ...I waited here for four hours once.",
 	"conkit": "\"Build your own human.\" Some bones may be missing.",
 	"kneebooth": "\"DO HUMANS HAVE KNEES?\" Two pamphlets. One says yes. One says \"KNEES\", and has a drawing of an elbow.",
@@ -95,7 +95,7 @@ func _forum() -> Array:
 	return [["DoYourOwn", [
 		{"title": "HUMAN-CON TODAY. CIVIC DOME.", "from": "Blad_Debunks, 9,014 replies", "text": "Costumes compulsory. Come and laugh at the believers.\n\nSPECIAL EXHIBIT: \"NEW FOOTAGE\" of the so called BASEMENT MAN.\n\nIt's a guy in a suit. It's ALWAYS a guy in a suit.\n\n> BelieverInSurface: THEN WHO MADE THE SUIT, BLAD.\n\n> Blad_Debunks: a suit guy"},
 		{"title": "Rules of the forum", "from": "BelieverInSurface, moderator", "text": "1. Humans are real.\n2. See rule 1.\n3. No cave gas. BLAD.\n4. Please do not tell my mother I post here."},
-		{"title": "Lights UNDER my house, night 3,290", "from": "BelieverInSurface, 0 replies", "text": "Three lights. In a row. Going round a small green planet.\n\nMy mother says it's \"probably just Ohio\".\n\nWHAT IS AN OHIO.\n\n(edit: bump)\n(edit: hello)"},
+		{"title": "Lights UNDER my house, night 3,290", "from": "BelieverInSurface, 0 replies", "text": "Three lights. In a row. Going around a small green planet.\n\nMy mother says it's \"probably just Ohio\".\n\nWHAT IS AN OHIO.\n\n(edit: bump)\n(edit: hello)"},
 		{"title": "I SAW A KNEE", "from": "Anonymous, 2 replies", "text": "It was in the distance. It bent.\n\n> BelieverInSurface: Which WAY?\n\n> Anonymous: i ran"}]],
 		["Mail", [
 		{"title": "DINNER", "from": "Mother (from upstairs)", "text": "ZIBBERT\n\nMEATLOAF AT SIX\n\nIT IS THE NEW RECIPE FROM BARB\n\nIT HAS A \"CRUST\"\n\nLOVE MOTHER\n\nPS WHY ARE MY LETTERS SO BIG"},
@@ -328,7 +328,7 @@ func steps() -> Array:
 			await say("Glorna", "He CALLED somebody. He went OUT, Barb. He talked to people. He came home, and he CALLED somebody.")
 			await say("Glorna", "...")
 			await say("Glorna", "No, I'm not crying. YOU'RE crying.")
-			await say("Glorna", "Is yours wearing a jacket? ...Well. I'll send Plorb round tonight, then. Tell him not to scream.")
+			await say("Glorna", "Is yours wearing a jacket? ...Well. I'll send Plorb over tonight, then. Tell him not to scream.")
 			g.hush()
 			await g.ui.fade(1.0, 1.0)
 			if not g.robot:
@@ -353,6 +353,8 @@ class Footage extends Mini:
 	var pause := 0.0
 	var said := ""
 
+	func matters() -> int: return 1
+
 	func step(dt: float) -> void:
 		if ended:
 			return
@@ -362,7 +364,9 @@ class Footage extends Mini:
 				Sound.play("win")
 				end(1.0, 0.4)
 			return
-		at += dt
+		var s := Controls.stick().x # he can wind it, both ways
+		at = maxf(0.0, at + dt * (1.0 if absf(s) < 0.25 else s * 4.5))
+		if absf(s) >= 0.25 and fmod(t, 0.09) < dt: Sound.play("tick", -18.0, 1.5)
 		if at > 26.0:
 			at = 0.0
 			Sound.play("tick")
@@ -381,6 +385,7 @@ class Footage extends Mini:
 					got.append(i)
 					pause = 1.9
 					Sound.play("clue")
+					poof(area.position + Vector2(836, 150 + i * 40), "", UI.GREEN, 14, "star")
 
 	func blob(p: Vector2, r: Vector2, c: Color) -> void:
 		for k in 4: # out of focus, on purpose
@@ -389,7 +394,7 @@ class Footage extends Mini:
 		draw_set_transform(Vector2.ZERO)
 
 	func _draw() -> void:
-		frame("THE BASEMENT MAN (0:40)", "%s stops the film. Find three good frames: a knee, a face, and the truth." % Controls.key("use"))
+		frame("THE BASEMENT MAN (0:40)", "%s winds the film. %s stops it. Find a knee, a face, and the truth." % [Controls.key("move"), Controls.key("use")])
 		var r := Rect2(area.position + Vector2(100, 60), Vector2(680, 360))
 		draw_rect(r, Color("5a6a48"))
 		var sh := Vector2(sin(at * 7.0) * 6 + sin(at * 3.1) * 10, cos(at * 5.3) * 6) if pause <= 0.0 else Vector2.ZERO

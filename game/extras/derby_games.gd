@@ -32,7 +32,7 @@ const HILLS := [
 	["Gravy Hill", 900, 0.6, 0.08, 0.7, "cone", "8ac0e8", "6a9a4a", "The gentle one. My grandmother could do it. She DID."],
 	["Duck Pond Road", 1050, 0.8, 0.085, 0.9, "duck", "a8d8d8", "5a9a5a", "They've got right of way. They've always HAD right of way."],
 	["Cemetery Lane", 1100, 1.0, 0.09, 1.0, "hole", "3a3a5a", "3a5a4a", "It's got holes in. Don't ask what KIND of holes."],
-	["The Corkscrew", 1200, 1.6, 0.09, 0.85, "hay", "e8b088", "9a8a4a", "It goes round. And then it goes round AGAIN."],
+	["The Corkscrew", 1200, 1.6, 0.09, 0.85, "hay", "e8b088", "9a8a4a", "It goes around. And then it goes around AGAIN."],
 	["Dead Man's Driveway", 1300, 1.1, 0.115, 1.15, "ramp", "c86a5a", "7a5a4a", "He's not dead. He's just very TIRED of it."]]
 ## What can be in the way: how wide, how much speed is left after, whether it counts as a knock.
 const THINGS := {"cone": [0.5, 0.86, 0], "hole": [0.9, 0.72, 1], "hay": [1.3, 0.4, 1], "puddle": [1.5, 1.0, 0], "duck": [0.6, 0.62, 0], "ramp": [1.7, 1.0, 0], "gravy": [1.3, 1.0, 0]}
@@ -140,6 +140,8 @@ class Run extends Mini:
 	var place := 0
 	var sway := 0.0
 	var line := 0 # which of o.says is next
+
+	func matters() -> int: return 1
 
 	func begin() -> void:
 		h = o.get("course", {}) if o.has("course") else DerbyGames.hill(int(o.get("hill", 0)), float(o.get("short", 1.0)))

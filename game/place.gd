@@ -11,6 +11,8 @@ const UNSEEN := 66 # of 255: the ground round the far side of a building, and pa
 var key := ""
 var w := 40
 var d := 40
+var x0 := 0 # where its north west corner is
+var z0 := 0
 var sky := true # false aboard ships and underground
 var tint := Color("8fa0c8") # the light that is always there
 var glow := 0.35 # how strong it is
@@ -22,6 +24,7 @@ var room_at := PackedInt32Array()
 var edges := {} # Vector3i(x, z, dir): dir 0 lies along x on the north side of the tile, 1 along z on its west side
 var houses := {}
 var blocks := {} # tile -> [Rect2]
+var _held := {} # and the other way about: a node's id -> the tiles it's in
 var things := {} # id -> Dictionary(node, at, name, reach, look)
 var folk := {} # name -> Person
 var spots := {} # name -> Vector3
@@ -35,6 +38,7 @@ var _ground_c := PackedColorArray()
 var _ground_p := PackedByteArray()
 var _seen_now := PackedByteArray()
 var _seen_ever := PackedByteArray()
+var _all := true # he's only just got here
 var _img: PackedByteArray
 var _old: PackedByteArray
 var _tex: Array[ImageTexture] = []
@@ -47,14 +51,17 @@ var _outdoors: Array = [] # shop signs, which go when their house is opened up
 var _writing: Array = [] # words and paper out of doors, which don't go dark by themselves
 var _hushed := false
 var _indoors: Array = [] # props under a roof, hidden until their spot has been seen
-var _tufts: Array[Transform3D] = []
+var _tufts: Array = [] # by the piece of ground, so that only what's in sight is drawn
 
 
-func size_up(name_: String, ww: int, dd: int, c: Color, pat: int) -> void:
+## `x` and `z` are where the north west corner is. The town goes on past nought, to the west and north of where it began.
+func size_up(name_: String, ww: int, dd: int, c: Color, pat: int, x := 0, z := 0) -> void:
 	key = name_
 	name = name_
 	w = ww
 	d = dd
+	x0 = x
+	z0 = z
 	room_at.resize(w * d)
 	room_at.fill(-1)
 	_ground_c.resize(w * d)
@@ -66,10 +73,10 @@ func size_up(name_: String, ww: int, dd: int, c: Color, pat: int) -> void:
 
 
 func ground(x: int, z: int, ww: int, dd: int, c: Color, pat: int) -> void:
-	for j in range(maxi(z, 0), mini(z + dd, d)):
-		for i in range(maxi(x, 0), mini(x + ww, w)):
-			_ground_c[j * w + i] = c
-			_ground_p[j * w + i] = pat
+	for j in range(maxi(z, z0), mini(z + dd, z0 + d)):
+		for i in range(maxi(x, x0), mini(x + ww, x0 + w)):
+			_ground_c[tile(i, j)] = c
+			_ground_p[tile(i, j)] = pat
 
 
 # ---------------------------------------------------------------- buildings
@@ -84,7 +91,7 @@ func room(house_: String, name_: String, x: int, z: int, ww: int, dd: int, floor
 	ground(x, z, ww, dd, floor_c, floor_p)
 	for j in range(z, z + dd):
 		for i in range(x, x + ww):
-			room_at[j * w + i] = n
+			room_at[tile(i, j)] = n
 	for i in range(x, x + ww):
 		_edge(i, z, 0, house_)
 		_edge(i, z + dd, 0, house_)
@@ -142,14 +149,14 @@ func unlock(id: String) -> void:
 	for dd in doors:
 		if dd.id == id and dd.lock != "":
 			dd.lock = ""
-			_mark_paths()
+			_mark_paths(Rect2i(dd.edge.x - 1, dd.edge.y - 1, 3, 3))
 
 
 func lock(id: String, why: String) -> void:
 	for dd in doors:
 		if dd.id == id:
 			dd.lock = why
-			_mark_paths()
+			_mark_paths(Rect2i(dd.edge.x - 1, dd.edge.y - 1, 3, 3))
 
 
 # ---------------------------------------------------------------- props and people
@@ -193,17 +200,22 @@ func add_thing(id: String, n: Node3D, name_: String, look := "", reach := 1.2) -
 	things[id] = {"node": n, "at": n.position, "name": name_, "reach": reach, "look": look}
 
 
+var _new := Rect2i() # round everything that's been put down since the paths were last worked out
+
 func block(at: Vector3, s: Vector3, turn := 0.0, owner_: Node = null) -> void:
 	var side := absf(sin(deg_to_rad(turn))) > 0.7
 	var sx := s.z if side else s.x
 	var sz := s.x if side else s.z
 	var r := Rect2(at.x - sx / 2, at.z - sz / 2, sx, sz)
+	var over := Rect2i(floori(r.position.x), floori(r.position.y), floori(r.end.x) - floori(r.position.x) + 1, floori(r.end.y) - floori(r.position.y) + 1)
+	_new = _new.merge(over) if _new.has_area() else over
 	for j in range(floori(r.position.y), floori(r.end.y) + 1):
 		for i in range(floori(r.position.x), floori(r.end.x) + 1):
 			var t := Vector2i(i, j)
 			if not blocks.has(t):
 				blocks[t] = []
 			blocks[t].append([r, owner_])
+			if owner_ != null: _held.get_or_add(owner_.get_instance_id(), []).append(t)
 
 
 ## Takes a prop away, and whatever it blocked with it.
@@ -217,10 +229,17 @@ func remove(id: String) -> void:
 
 
 func unblock(n: Node) -> void:
-	for t: Vector2i in blocks:
-		blocks[t] = blocks[t].filter(func(b: Array) -> bool: return b[1] != n)
-	if grid.region.size.x > 0:
-		_mark_paths()
+	var tiles: Array = _held.get(n.get_instance_id(), []) if n != null else []
+	if tiles.is_empty(): return
+	_held.erase(n.get_instance_id())
+	var over := Rect2i(tiles[0], Vector2i.ONE)
+	for t: Vector2i in tiles:
+		blocks[t] = blocks[t].filter(func(b: Array) -> bool: return not is_same(b[1], n))
+		over = over.merge(Rect2i(t, Vector2i.ONE))
+	if grid.region.size.x > 0: _mark_paths(over.grow(1))
+
+
+var filling := false # while the people and their things are being put in, which ends with one look at where he can walk
 
 
 func person(who: String, x: float, z: float, turn := 0.0, pose := "stand", name_ := "") -> Person:
@@ -263,25 +282,30 @@ func finish() -> void:
 	_make_ground()
 	if sky and key != "quest": # that one's on a table
 		_make_beyond()
+	var walls := {} # each house's own
+	for k: Vector3i in edges:
+		if edges[k].kind != "dark": walls.get_or_add(edges[k].house, []).append(k)
 	for id: String in houses:
-		_make_house(id)
+		_make_house(id, walls.get(id, []))
 	for k: Vector3i in edges:
 		var e: Dictionary = edges[k]
 		if e.kind != "door":
 			var at := Vector3(k.x + 0.5, 0, k.y) if k.z == 0 else Vector3(k.x, 0, k.y + 0.5)
 			block(at, Vector3(1, 1, 0.12) if k.z == 0 else Vector3(0.12, 1, 1))
-	grid.region = Rect2i(0, 0, w * 2, d * 2)
+	grid.region = Rect2i(x0 * 2, z0 * 2, w * 2, d * 2)
 	grid.cell_size = Vector2(0.5, 0.5)
 	grid.offset = Vector2(0.25, 0.25)
 	grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
 	grid.update()
 	_mark_paths()
+	_new = Rect2i()
 	_seen_now.resize(w * d * 4)
 	_seen_ever.resize(w * d * 4)
 	_img.resize(w * d * 4)
 	for i in 2:
 		_tex.append(ImageTexture.create_from_image(Image.create_from_data(w * 2, d * 2, false, Image.FORMAT_R8, _img)))
 	for n: Node3D in _still.get_children():
+		var over := false
 		if n.has_meta("wall") and room_of(n.position + n.basis.z.normalized() * 0.3) < 0:
 			var back := room_of(n.position - n.basis.z.normalized() * 0.3)
 			if back >= 0:
@@ -289,7 +313,10 @@ func finish() -> void:
 		var big: Vector3 = n.get_meta("size", Vector3.ZERO)
 		if sky and n.position.y >= 2.9 and not n.has_meta("wall"): # up over the door, and gone when the roof is
 			for id: String in houses:
-				if houses[id].roof != null and Rect2(houses[id].rect).grow(0.6).has_point(Vector2(n.position.x, n.position.z)): _outdoors.append([n, id])
+				if houses[id].roof != null and Rect2(houses[id].rect).grow(0.6).has_point(Vector2(n.position.x, n.position.z)):
+					_outdoors.append([n, id])
+					over = true
+		if over: continue # on the roof, not in the room under it
 		if sky and big.x >= 2.0 and big.y >= 2.0 and room_of(n.position) < 0: # a stall by the front wall would hide the rooms behind it
 			for id: String in houses:
 				var f := Rect2(houses[id].rect)
@@ -304,42 +331,59 @@ func finish() -> void:
 			hang = [rooms[r].house, 1 if side else 0, roundi(n.position.x if side else n.position.z)]
 		_indoors.append([n, cell(at), hang, n.find_children("*", "Label3D", true, false).map(func(l: Label3D) -> Array: return [l, l.modulate])])
 	if snow:
-		var im := Image.create(w, d, false, Image.FORMAT_R8)
-		for z in d:
-			for x in w: im.set_pixel(x, z, Color.WHITE if room_at[z * w + x] < 0 else Color.BLACK)
-		_white = ImageTexture.create_from_image(im)
+		_white = open_air()
 		_tufts.clear()
 		add_child(Places11.Flakes.new())
 	if not _tufts.is_empty():
-		var mm := MultiMesh.new()
-		mm.transform_format = MultiMesh.TRANSFORM_3D
 		var m := Kit.Mesher.new()
 		Props.build("tuft", m, {})
-		mm.mesh = m.done()
-		mm.instance_count = _tufts.size()
-		for i in _tufts.size():
-			mm.set_instance_transform(i, _tufts[i])
-		var mi := MultiMeshInstance3D.new()
-		mi.multimesh = mm
-		mi.material_override = Kit.solid
-		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		add_child(mi)
+		var tuft := m.done()
+		for l: Array[Transform3D] in _tufts:
+			var mi := _many(tuft, l)
+			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			add_child(mi)
+
+
+## The pattern to draw a square of ground with. A road that goes north to south is 24 in place of 7, so that the snow on it gets
+## tire tracks the way the cars go.
+func _laid(i: int, j: int, p: int) -> int:
+	if p != 7: return p
+	var across := 1
+	var along := 1
+	for q: int in [-1, 1]:
+		var k := i + q
+		while across <= 6 and k >= x0 and k < x0 + w and _ground_p[tile(k, j)] == 7:
+			across += 1
+			k += q
+		k = j + q
+		while along <= 7 and k >= z0 and k < z0 + d and _ground_p[tile(i, k)] == 7:
+			along += 1
+			k += q
+	return 24 if across <= 6 and along > across else 7
 
 
 func _make_ground() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(key)
-	for cz in range(0, d, 16):
-		for cx in range(0, w, 16):
+	for cz in range(z0, z0 + d, 32):
+		for cx in range(x0, x0 + w, 32):
 			var m := Kit.Mesher.new()
-			for j in range(cz, mini(cz + 16, d)):
-				for i in range(cx, mini(cx + 16, w)):
-					var c := _ground_c[j * w + i]
-					var p := _ground_p[j * w + i]
-					if c.a == 0.0: continue
-					m.quad(Vector3(i, 0, j + 1), Vector3(i + 1, 0, j + 1), Vector3(i + 1, 0, j), Vector3(i, 0, j), c, p, 0.0, Vector2(i, -j - 1))
-					if p == 6 and room_at[j * w + i] < 0 and rng.randf() < 0.3:
-						_tufts.append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3.ONE * rng.randf_range(0.6, 1.15)), Vector3(i + rng.randf(), 0, j + rng.randf())))
+			var tufts: Array[Transform3D] = []
+			for j in range(cz, mini(cz + 32, z0 + d)):
+				var i := cx
+				while i < mini(cx + 32, x0 + w):
+					var n := tile(i, j)
+					var c := _ground_c[n]
+					var p := _ground_p[n]
+					var long := 1 # as far as it's all the same
+					while i + long < mini(cx + 32, x0 + w) and _ground_p[n + long] == p and _ground_c[n + long] == c: long += 1
+					if c.a > 0.0: m.quad(Vector3(i, 0, j + 1), Vector3(i + long, 0, j + 1), Vector3(i + long, 0, j), Vector3(i, 0, j), c, _laid(i, j, p), 0.0, Vector2(i, -j - 1))
+					if p == 6 and c.a > 0.0:
+						for q in long:
+							if room_at[n + q] < 0 and rng.randf() < 0.3:
+								tufts.append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3.ONE * rng.randf_range(0.6, 1.15)), Vector3(i + q + rng.randf(), 0, j + rng.randf())))
+					i += long
+			if not tufts.is_empty(): _tufts.append(tufts)
 			var mi := Kit.show(m.done())
 			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			add_child(mi)
@@ -351,24 +395,26 @@ func _make_beyond() -> void:
 	var m := Kit.Mesher.new()
 	var near := key != "hill" # there it's a long way down on two sides
 	var strip := func(x: float, z: float, ww: float, dd: float, i: int, j: int) -> void:
-		var c := _ground_c[j * w + i]
-		var p := _ground_p[j * w + i]
-		if room_at[j * w + i] >= 0: # the wall of something
+		var c := _ground_c[tile(i, j)]
+		var p := _ground_p[tile(i, j)]
+		if room_at[tile(i, j)] >= 0: # the wall of something
 			c = _ground_c[0]
 			p = _ground_p[0]
 		if c.a > 0.0:
-			m.quad(Vector3(x, 0, z + dd), Vector3(x + ww, 0, z + dd), Vector3(x + ww, 0, z), Vector3(x, 0, z), c, p, 0.0, Vector2(x, -z - dd))
-	for i in w:
-		if near: strip.call(i, -far, 1, far, i, 0)
-		strip.call(i, d, 1, far, i, d - 1)
-	for j in d:
-		if near: strip.call(-far, j, far, 1, 0, j)
-		strip.call(w, j, far, 1, w - 1, j)
-	strip.call(w, d, far, far, w - 1, d - 1)
+			m.quad(Vector3(x, 0, z + dd), Vector3(x + ww, 0, z + dd), Vector3(x + ww, 0, z), Vector3(x, 0, z), c, _laid(i, j, p), 0.0, Vector2(x, -z - dd))
+	var x1 := x0 + w
+	var z1 := z0 + d
+	for i in range(x0, x1):
+		if near: strip.call(i, z0 - far, 1, far, i, z0)
+		strip.call(i, z1, 1, far, i, z1 - 1)
+	for j in range(z0, z1):
+		if near: strip.call(x0 - far, j, far, 1, x0, j)
+		strip.call(x1, j, far, 1, x1 - 1, j)
+	strip.call(x1, z1, far, far, x1 - 1, z1 - 1)
 	if near:
-		strip.call(-far, -far, far, far, 0, 0)
-		strip.call(w, -far, far, far, w - 1, 0)
-		strip.call(-far, d, far, far, 0, d - 1)
+		strip.call(x0 - far, z0 - far, far, far, x0, z0)
+		strip.call(x1, z0 - far, far, far, x1 - 1, z0)
+		strip.call(x0 - far, z1, far, far, x0, z1 - 1)
 	var mi := Kit.show(m.done())
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(mi)
@@ -381,22 +427,22 @@ func _make_beyond() -> void:
 	for k in kinds:
 		stood.append([])
 	for n in int((w + d) * 1.6):
-		var x := rng.randf_range(-9, w + 9)
-		var z := rng.randf_range(-9, d + 9)
+		var x := rng.randf_range(x0 - 9, x1 + 9)
+		var z := rng.randf_range(z0 - 9, z1 + 9)
 		if rng.randf() < 0.5: # half of them along each pair of sides
-			x = rng.randf_range(-9, -1) if rng.randf() < 0.5 else rng.randf_range(w + 1, w + 9)
+			x = rng.randf_range(x0 - 9, x0 - 1) if rng.randf() < 0.5 else rng.randf_range(x1 + 1, x1 + 9)
 		else:
-			z = rng.randf_range(-9, -1) if rng.randf() < 0.5 else rng.randf_range(d + 1, d + 9)
+			z = rng.randf_range(z0 - 9, z0 - 1) if rng.randf() < 0.5 else rng.randf_range(z1 + 1, z1 + 9)
 		var k := rng.randi() % kinds.size()
 		var turn := rng.randf() * TAU
-		if not near and (x < 0 or z < 0):
+		if not near and (x < x0 or z < z0):
 			continue
-		if maxf(x - w, z - d) > 0.0 and maxf(x - w, z - d) < 5.0 and kinds[k][0] != "bush": # it'd stand in front of everything
+		if maxf(x - x1, z - z1) > 0.0 and maxf(x - x1, z - z1) < 5.0 and kinds[k][0] != "bush": # it'd stand in front of everything
 			k = kinds.size() - 1
 			if kinds[k][0] != "bush": continue
 		var road := false
 		for q: Vector2 in [Vector2.ZERO, Vector2(1.5, 0), Vector2(-1.5, 0), Vector2(0, 1.5), Vector2(0, -1.5)]:
-			if _ground_p[clampi(floori(z + q.y), 0, d - 1) * w + clampi(floori(x + q.x), 0, w - 1)] != 6: road = true
+			if underfoot(Vector3(x + q.x, 0, z + q.y)) != 6: road = true
 		for o: Transform3D in stood[k]:
 			if o.origin.distance_to(Vector3(x, 0, z)) < 2.0: road = true
 		if not road:
@@ -406,61 +452,57 @@ func _make_beyond() -> void:
 			continue
 		var t := Kit.Mesher.new()
 		Props.build(kinds[k][0], t, kinds[k][1])
-		var mm := MultiMesh.new()
-		mm.transform_format = MultiMesh.TRANSFORM_3D
-		mm.mesh = t.done()
-		mm.instance_count = stood[k].size()
-		for i in stood[k].size():
-			mm.set_instance_transform(i, stood[k][i])
-		var many := MultiMeshInstance3D.new()
-		many.multimesh = mm
-		many.material_override = Kit.solid
-		add_child(many)
+		var tree := t.done()
+		var pieces := {} # by where they stand: only what's in sight is drawn, and a piece is drawn all or not at all
+		for o: Transform3D in stood[k]: pieces.get_or_add(Vector2i(floori(o.origin.x / 24.0), floori(o.origin.z / 24.0)), []).append(o)
+		for l: Array in pieces.values(): add_child(_many(tree, l))
+
+
+## The same thing in a lot of places, drawn in one go.
+func _many(mesh: Mesh, at: Array) -> MultiMeshInstance3D:
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.mesh = mesh
+	mm.instance_count = at.size()
+	for i in at.size(): mm.set_instance_transform(i, at[i])
+	var mi := MultiMeshInstance3D.new()
+	mi.multimesh = mm
+	mi.material_override = Kit.solid
+	return mi
 
 
 func _side(k: Vector3i, front: bool, h: Dictionary) -> Array:
 	# the paint on one side of a wall: the room it faces, or the outside of the house
 	var x := k.x if k.z == 0 else (k.x if front else k.x - 1)
 	var z := (k.y if front else k.y - 1) if k.z == 0 else k.y
-	if x >= 0 and z >= 0 and x < w and z < d:
-		var r := room_at[z * w + x]
+	if within(x, z):
+		var r := room_at[tile(x, z)]
 		if r >= 0:
 			return [rooms[r].wall, rooms[r].wall_p]
 	return [Color(h.o.get("c", "a8a090")), int(h.o.get("p", 9))]
 
 
-func _make_house(id: String) -> void:
+func _make_house(id: String, walls: Array) -> void:
 	var h: Dictionary = houses[id]
+	var top: float = h.o.get("tall", TALL)
 	var lines := {}
-	for k: Vector3i in edges:
-		if edges[k].house == id:
-			var lk := Vector2i(k.z, k.y if k.z == 0 else k.x)
-			if not lines.has(lk):
-				lines[lk] = []
-			lines[lk].append(k)
+	for k: Vector3i in walls:
+		lines.get_or_add(Vector2i(k.z, k.y if k.z == 0 else k.x), []).append(k)
 	for lk: Vector2i in lines:
 		var full := Kit.Mesher.new()
-		var low := Kit.Mesher.new()
-		for k: Vector3i in lines[lk]:
-			_make_wall(full, k, h, TALL)
-			_make_wall(low, k, h, CUT)
-		var mesh := full.done()
-		var f := Kit.show(mesh)
-		f.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		var c := Kit.show(low.done())
-		c.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		c.visible = false
-		var s := Kit.show(mesh)
-		s.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
-		for n: Node3D in [f, c, s]:
-			add_child(n)
-		h.lines.append({"dir": lk.x, "at": lk.y, "full": f, "low": c})
+		for k: Vector3i in lines[lk]: _make_wall(full, k, h, top)
+		var f := Kit.show(full.done())
+		add_child(f)
+		h.lines.append({"dir": lk.x, "at": lk.y, "full": f, "low": null, "walls": lines[lk]})
 	var o: Dictionary = h.o
-	if o.get("roof", "gable") != "none":
+	if o.has("roof_by"): # made somewhere else, see hs_homes.gd
+		h.roof = o.roof_by.call()
+		add_child(h.roof)
+	elif o.get("roof", "gable") != "none":
 		var r: Rect2i = h.rect
 		var m := Kit.Mesher.new()
 		var rc := Color(o.get("rc", "5a4a48"))
-		var mid := Vector3(r.position.x + r.size.x / 2.0, TALL, r.position.y + r.size.y / 2.0)
+		var mid := Vector3(r.position.x + r.size.x / 2.0, top, r.position.y + r.size.y / 2.0)
 		if o.get("roof", "gable") == "gable":
 			var along := r.size.x >= r.size.y
 			var span := (r.size.y if along else r.size.x) + 0.9
@@ -539,7 +581,7 @@ func _make_wall(m: Kit.Mesher, k: Vector3i, h: Dictionary, tall: float) -> void:
 # ---------------------------------------------------------------- walking about
 
 func hits(p: Vector3, r: float) -> bool:
-	if p.x < r or p.z < r or p.x > w - r or p.z > d - r:
+	if p.x < x0 + r or p.z < z0 + r or p.x > x0 + w - r or p.z > z0 + d - r:
 		return true
 	for j in range(floori(p.z - r), floori(p.z + r) + 1):
 		for i in range(floori(p.x - r), floori(p.x + r) + 1):
@@ -574,17 +616,31 @@ func slide(p: Vector3, step: Vector3, r := 0.24) -> Vector3:
 	return p
 
 
-func _mark_paths() -> void:
-	grid.fill_solid_region(grid.region, false)
+## Where people can walk: everywhere, or, when only one thing has changed, in the tiles round it. A big town takes a while.
+func _mark_paths(near := Rect2i()) -> void:
+	if filling: return # once, when everything is in
+	_pockets.clear()
+	_instead.clear()
+	paths_made += 1
+	var over := grid.region
+	var tiles: Array = blocks.keys()
+	if near.has_area():
+		over = over.intersection(Rect2i(near.position * 2, near.size * 2))
+		tiles = []
+		for j in range(near.position.y - 1, near.end.y + 1):
+			for i in range(near.position.x - 1, near.end.x + 1):
+				if blocks.has(Vector2i(i, j)): tiles.append(Vector2i(i, j))
+	if not over.has_area(): return
+	grid.fill_solid_region(over, false)
 	var seen := {}
-	for t: Vector2i in blocks:
+	for t: Vector2i in tiles:
 		for b: Array in blocks[t]:
 			var r: Rect2 = (b[0] as Rect2).grow(0.245)
 			if seen.has(r):
 				continue
 			seen[r] = true
-			for j in range(maxi(0, ceili(r.position.y * 2 - 0.5)), mini(d * 2, floori(r.end.y * 2 - 0.5) + 1)):
-				for i in range(maxi(0, ceili(r.position.x * 2 - 0.5)), mini(w * 2, floori(r.end.x * 2 - 0.5) + 1)):
+			for j in range(maxi(over.position.y, ceili(r.position.y * 2 - 0.5)), mini(over.end.y, floori(r.end.y * 2 - 0.5) + 1)):
+				for i in range(maxi(over.position.x, ceili(r.position.x * 2 - 0.5)), mini(over.end.x, floori(r.end.x * 2 - 0.5) + 1)):
 					grid.set_point_solid(Vector2i(i, j))
 	for dd in doors:
 		if dd.lock != "":
@@ -592,12 +648,40 @@ func _mark_paths() -> void:
 			for i in 2:
 				var c := Vector2i(k.x * 2 + i, k.y * 2) if k.z == 0 else Vector2i(k.x * 2, k.y * 2 + i)
 				for q: Vector2i in [c, c - (Vector2i(0, 1) if k.z == 0 else Vector2i(1, 0))]:
-					if grid.is_in_boundsv(q):
+					if over.has_point(q):
 						grid.set_point_solid(q)
 
 
+## The paths round whatever's been put down since the last time.
+func mark_new() -> void:
+	if _new.has_area(): _mark_paths(_new)
+	_new = Rect2i()
+
+
+var _open_air: ImageTexture
+## Where there's no roof, white, for snow and rain.
+func open_air() -> ImageTexture:
+	if _open_air == null:
+		var l := PackedByteArray()
+		l.resize(w * d)
+		l.fill(255)
+		for q in rooms:
+			var r: Rect2i = q.rect
+			for z in range(r.position.y, r.end.y):
+				for x in range(r.position.x, r.end.x): l[tile(x, z)] = 0
+		_open_air = ImageTexture.create_from_image(Image.create_from_data(w, d, false, Image.FORMAT_R8, l))
+	return _open_air
+
+
+## Where that tile is in room_at and the rest.
+func tile(x: int, z: int) -> int: return (z - z0) * w + x - x0
+func within(x: int, z: int) -> bool: return x >= x0 and z >= z0 and x < x0 + w and z < z0 + d
+## And where that half of a half of one is in what he's seen.
+func _dot(c: Vector2i) -> int: return (c.y - z0 * 2) * w * 2 + c.x - x0 * 2
+
+
 func cell(p: Vector3) -> Vector2i:
-	return Vector2i(clampi(floori(p.x * 2), 0, w * 2 - 1), clampi(floori(p.z * 2), 0, d * 2 - 1))
+	return Vector2i(clampi(floori(p.x * 2), x0 * 2, (x0 + w) * 2 - 1), clampi(floori(p.z * 2), z0 * 2, (z0 + d) * 2 - 1))
 
 
 func nearest_free(p: Vector3) -> Vector3:
@@ -622,22 +706,92 @@ func nearest_free(p: Vector3) -> Vector3:
 	return best
 
 
+## The way from one to the other, or to as near as there's a way to.
 func path(a: Vector3, b: Vector3) -> PackedVector3Array:
 	var out := PackedVector3Array()
-	for q in grid.get_point_path(cell(nearest_free(a)), cell(nearest_free(b)), true):
+	var from := cell(nearest_free(a))
+	var to := _open_to(from, cell(nearest_free(b)))
+	# a long way is looked for more straight ahead: ten times as quick across the whole town, and a few steps longer at most
+	grid.default_estimate_heuristic = AStarGrid2D.HEURISTIC_MANHATTAN if Vector2(from).distance_to(to) > 80.0 else AStarGrid2D.HEURISTIC_EUCLIDEAN
+	for q in grid.get_point_path(from, to, true):
 		out.append(Vector3(q.x, 0, q.y))
+	if out.size() > 2: # not back to the middle of the square he's in, if he can set straight off
+		var way := (out[1] - a) * Vector3(1, 0, 1)
+		var ok := not hits(a, 0.24)
+		for i in 5: ok = ok and not hits(a + way * (i + 1) / 5.0, 0.24)
+		if ok: out.remove_at(0)
 	return out
+
+
+var paths_made := 0 # goes up when a door's unlocked or something's put down, and a way that was right may not be
+var _pockets := {} # Vector2i -> the room or rooms it's in, once looked at: {cell: true} when they're closed off, {} when he can get out of doors
+var _under := PackedByteArray() # 1 where there's a building
+var _instead := {} # Vector2i in a closed one -> the nearest there is outside
+
+
+## Where to head for to get to `to`. For what's in a building that's shut that's the nearest spot this side of it: looking
+## for a way in would go over every corner of town before it gave up.
+func _open_to(from: Vector2i, to: Vector2i) -> Vector2i:
+	var shut := _pocket(to)
+	if shut.has(from) or shut.is_empty() and not grid.is_point_solid(to): return to # it's solid in the middle of a shop that never opens
+	if _instead.has(to): return _instead[to]
+	var best := to
+	var far := INF
+	for r in range(1, 60):
+		if r > far: break
+		for j in range(-r, r + 1):
+			for i in ([-r, r] if absi(j) < r else range(-r, r + 1)):
+				var c := to + Vector2i(i, j)
+				var l := Vector2(i, j).length()
+				if l >= far or not grid.is_in_boundsv(c) or grid.is_point_solid(c) or shut.has(c): continue
+				var other := _pocket(c)
+				if other.is_empty() or other.has(from):
+					far = l
+					best = c
+	_instead[to] = best
+	return best
+
+
+## What's closed off together with that spot, or nothing when there's a way out of doors.
+func _pocket(c: Vector2i) -> Dictionary:
+	if _pockets.has(c): return _pockets[c]
+	if not sky or grid.is_point_solid(c): return {}
+	if _under.is_empty():
+		_under.resize(w * d)
+		for h: String in houses:
+			var r: Rect2i = houses[h].rect
+			for z in range(maxi(r.position.y, z0), mini(r.end.y, z0 + d)):
+				for x in range(maxi(r.position.x, x0), mini(r.end.x, x0 + w)): _under[tile(x, z)] = 1
+	if _under[tile(c.x >> 1, c.y >> 1)] == 0: return {}
+	var all := {c: true}
+	var list: Array[Vector2i] = [c]
+	var out := false
+	var n := 0
+	while n < list.size() and not out:
+		var q := list[n]
+		n += 1
+		for s: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+			var k := q + s
+			if all.has(k) or not grid.is_in_boundsv(k) or grid.is_point_solid(k): continue
+			if _under[tile(k.x >> 1, k.y >> 1)] == 0 or _pockets.has(k): # this one gets out, or that one's been to and did
+				out = true
+				break
+			all[k] = true
+			list.append(k)
+	var is_: Dictionary = {} if out else all
+	for q in list: _pockets[q] = is_
+	return is_
 
 
 ## The pattern of the floor there.
 func underfoot(p: Vector3) -> int:
-	return _ground_p[clampi(floori(p.z), 0, d - 1) * w + clampi(floori(p.x), 0, w - 1)]
+	return _ground_p[tile(clampi(floori(p.x), x0, x0 + w - 1), clampi(floori(p.z), z0, z0 + d - 1))]
 
 
 func room_of(p: Vector3) -> int:
 	var x := floori(p.x)
 	var z := floori(p.z)
-	return room_at[z * w + x] if x >= 0 and z >= 0 and x < w and z < d else -1
+	return room_at[tile(x, z)] if within(x, z) else -1
 
 
 ## Can something at `a` see `b`? Walls and shut doors are in the way, windows are not.
@@ -664,23 +818,28 @@ func _crosses(p: Vector3, q: Vector3) -> bool:
 
 func _shut(k: Vector3i) -> bool:
 	var e: Variant = edges.get(k)
-	if e == null or e.kind == "window":
+	if e == null or e.kind == "window" and not e.get("blind", false):
 		return false
-	return e.kind == "wall" or e.get("shut", true)
+	return e.kind != "door" or e.get("shut", true)
 
 
 # ---------------------------------------------------------------- every frame
 
 func tick(dt: float, at: Vector3) -> void:
+	var going: Array[Vector3] = [] # whoever's on the move
+	for n: String in folk:
+		if (folk[n] as Person).speed > 0.1: going.append(folk[n].position)
 	for dd in doors:
 		var near := false
 		if dd.lock == "":
 			near = Vector2(dd.at.x - at.x, dd.at.z - at.z).length() < 1.25
 			if not near:
-				for n: String in folk:
-					if (folk[n] as Person).speed > 0.1 and folk[n].position.distance_to(dd.at) < 1.1:
-						near = true
+				for q in going:
+					if q.distance_to(dd.at) < 1.1: near = true
 		var was: float = dd.open
+		var rests := was == 0.0 and not near
+		if rests and dd.get("rests", false): continue # shut, and it was the last time
+		dd["rests"] = rests
 		dd.open = move_toward(dd.open, 1.0 if near else 0.0, dt * 4.5)
 		if was == 0.0 and dd.open > 0.0 and absf(dd.at.x - at.x) + absf(dd.at.z - at.z) < 9.0:
 			Sound.play("whoosh" if dd.style == "ship" else "door", -10.0)
@@ -707,10 +866,43 @@ func tick(dt: float, at: Vector3) -> void:
 		p.visible = seen(p.position) or p.has_meta("always")
 
 
+## What stands right in front of the one he's in comes down as well, or it'd hide a corner of the room.
+func _fold(id: String, down: bool) -> void:
+	var r: Rect2i = houses[id].rect
+	for k: String in houses:
+		var q: Rect2i = houses[k].rect
+		var east: bool = q.position.x - r.end.x in range(-1, 5) and q.position.y < r.end.y and q.end.y > r.position.y
+		var south: bool = q.position.y - r.end.y in range(-1, 4) and q.position.x < r.end.x and q.end.x > r.position.x
+		if k == id or not east and not south: continue
+		var h: Dictionary = houses[k]
+		for o: Array in _outdoors:
+			if o[1] == k: (o[0] as Node3D).visible = not down
+		for n: Variant in [h.roof, h.get("shell")]:
+			if n is GeometryInstance3D: (n as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY if down else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+		for n: Variant in h.get("lamps", []): (n as Node3D).position.y = -50.0 if down else 0.0
+		for l: Dictionary in h.lines:
+			_cut(l, h, not down)
+		for dd in doors:
+			if dd.house == k: (dd.leaf as Node3D).scale.y = 0.16 if down else 1.0
+
+
+## A line of a house's walls: whole, or cut down so he can be seen behind it. Cut down it still keeps the sun out.
+func _cut(l: Dictionary, h: Dictionary, full: bool) -> void:
+	(l.full as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if full else GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+	if l.low == null and not full: # most houses are never gone into
+		var low := Kit.Mesher.new()
+		for k: Vector3i in l.walls: _make_wall(low, k, h, CUT)
+		l.low = Kit.show(low.done())
+		l.low.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(l.low)
+	if l.low != null: l.low.visible = not full
+
+
 func _open_house(id: String, open: bool) -> void:
 	if not houses.has(id):
 		return
 	var h: Dictionary = houses[id]
+	if sky: _fold(id, open)
 	for q: Array in _outdoors:
 		if q[1] == id:
 			(q[0] as Node3D).visible = not open
@@ -723,8 +915,7 @@ func _open_house(id: String, open: bool) -> void:
 		var full := true
 		if open:
 			full = l.at <= (r.position.y if l.dir == 0 else r.position.x)
-		l.full.visible = full
-		l.low.visible = not full
+		_cut(l, h, full)
 	for dd in doors:
 		if dd.house == id:
 			var k: Vector3i = dd.edge
@@ -736,17 +927,21 @@ func _open_house(id: String, open: bool) -> void:
 
 func seen(p: Vector3) -> bool:
 	var c := cell(p)
-	return not _img.is_empty() and maxi(_img[c.y * w * 2 + c.x], _old[c.y * w * 2 + c.x] if not _old.is_empty() else 0) > 140
+	return not _img.is_empty() and maxi(_img[_dot(c)], _old[_dot(c)] if not _old.is_empty() else 0) > 140
 
 
 ## Works out what can be seen, a quarter of the circle each frame, and paints it on the vision map.
-func _look(dt: float, at: Vector3) -> void:
+func _look(dt: float, at: Vector3, at_once := false) -> void:
 	_mix = minf(1.0, _mix + dt * 9.0)
 	RenderingServer.global_shader_parameter_set("vision_mix", _mix if _flip == 0 else 1.0 - _mix)
+	if _strip >= 0 and not at_once:
+		_paint(ceili(dt * 1300.0))
+		return
 	var n := 220
 	var reach := 18.5 if sky else 14.5 # the last three metres fade
 	var ww := w * 2
-	for i in range(_ray, _ray + n / 4):
+	var till := mini(n, _ray + (n / 4 if at_once else ceili(n * dt * 7.6))) # as much in a second, however many frames there are to one
+	for i in range(_ray, till):
 		var a := TAU * i / n
 		var dir := Vector2(cos(a), sin(a))
 		var p := Vector2(at.x, at.z)
@@ -760,60 +955,87 @@ func _look(dt: float, at: Vector3) -> void:
 			if nz != z and _shut(Vector3i(nx, maxi(nz, z), 0)):
 				break
 			x = nx; z = nz
-			if x < 0 or z < 0 or x >= w or z >= d:
+			if not within(x, z):
 				break
-			var c := floori(p.y * 2) * ww + floori(p.x * 2)
+			var c := (floori(p.y * 2) - z0 * 2) * ww + floori(p.x * 2) - x0 * 2
 			_seen_now[c] = 1
-	_ray += n / 4
+	_ray = till
 	if _ray < n:
 		return
 	_ray = 0
 	if _mix < 1.0:
 		return
-	var me := cell(at)
-	for j in range(-1, 2):
-		for i in range(-1, 2):
-			if grid.is_in_boundsv(me + Vector2i(i, j)):
-				_seen_now[(me.y + j) * ww + me.x + i] = 1
-	_old = _img.duplicate()
-	var r := int(reach) * 2 + 8
+	_by = at
+	_far = reach
+	_in_house = inside_house
+	_strip = 0
+	_paint(9999 if at_once else ceili(dt * 1300.0))
+
+
+var _strip := -1 # the next row to paint, when it's in the middle of that. All of them at once would be a hitch, several times a second
+var _by := Vector3.ZERO # where he stood when he looked
+var _far := 0.0
+var _in_house := ""
+
+
+## Puts what he can see on the map of it, so many rows at a time, and shows it when it's all there.
+func _paint(rows: int) -> void:
+	var ww := w * 2
+	var me := cell(_by)
+	if _strip == 0:
+		for j in range(-1, 2):
+			for i in range(-1, 2):
+				if grid.is_in_boundsv(me + Vector2i(i, j)):
+					_seen_now[_dot(me + Vector2i(i, j))] = 1
+		_old = _img.duplicate()
+	me -= Vector2i(x0, z0) * 2 # from here on it counts from the corner
+	var by := _by - Vector3(x0, 0, z0)
+	var r := int(_far) * 2 + 8
 	var out := UNSEEN if sky else 0
-	for j in range(maxi(0, me.y - r), mini(d * 2, me.y + r)):
+	var top := maxi(0, me.y - r)
+	var end := mini(d * 2, me.y + r)
+	for j in range(top + _strip, mini(end, top + _strip + rows)):
 		var row := j * ww
+		var above := (j >> 1) * w
 		for i in range(maxi(0, me.x - r), mini(ww, me.x + r)):
 			var c := row + i
 			var v := 0
 			if _seen_now[c]:
-				v = maxi(maxi(out, 46), int(255.0 * clampf((reach - Vector2(i * 0.5 + 0.25 - at.x, j * 0.5 + 0.25 - at.z).length()) / 3.0, 0.0, 1.0)))
-			if v == 0:
-				# fill the pinholes between rays
-				if i > 0 and i < ww - 1 and _seen_now[c - 1] and _seen_now[c + 1]:
-					v = maxi(_img[c - 1], 46) # as its neighbour, which has just been done
-				elif room_at[(j >> 1) * w + (i >> 1)] < 0 and sky:
-					v = out
-				elif _seen_ever[c]:
-					v = 46
-				elif sky and _open_top(rooms[room_at[(j >> 1) * w + (i >> 1)]].house):
-					v = SHUT # a room he hasn't been in: there, but only just
-			else:
+				v = maxi(maxi(out, 46), int(255.0 * clampf((_far - Vector2(i * 0.5 + 0.25 - by.x, j * 0.5 + 0.25 - by.z).length()) / 3.0, 0.0, 1.0)))
 				_seen_ever[c] = 1
+			# fill the pinholes between rays
+			elif i > 0 and i < ww - 1 and _seen_now[c - 1] and _seen_now[c + 1]:
+				v = maxi(_img[c - 1], 46) # as its neighbour, which has just been done
+			elif sky and room_at[above + (i >> 1)] < 0:
+				v = out
+			elif _seen_ever[c]:
+				v = 46
+			elif sky and _open_top(rooms[room_at[above + (i >> 1)]].house, _in_house):
+				v = SHUT # a room he hasn't been in: there, but only just
 			_img[c] = v
+	_strip += rows
+	if top + _strip < end: return
+	_strip = -1
 	_seen_now.fill(0)
 	_flip = 1 - _flip
 	_tex[_flip].update(Image.create_from_data(ww, d * 2, false, Image.FORMAT_R8, _img))
-	_hide_unseen()
+	_hide_unseen(cell(_by), r + 6)
 	# a is the older picture when _flip is 0
 	_mix = 0.0
 	RenderingServer.global_shader_parameter_set("vision_mix", 0.0 if _flip == 0 else 1.0)
 
 
 ## Whether a house can be looked down into: the one he's in, and any that never had a roof.
-func _open_top(id: String) -> bool:
-	return id == inside_house or houses[id].roof == null
+func _open_top(id: String, now := inside_house) -> bool:
+	return id == now or houses[id].roof == null
 
 
-func _hide_unseen() -> void:
+## Only what's round `me`: nothing has changed about the rest since he was last there. All of it, the first time.
+func _hide_unseen(me: Vector2i, near: int) -> void:
+	var all := _all or key == "lint"
+	_all = false
 	for q: Array in _indoors:
+		if not all and (absi(q[1].x - me.x) > near or absi(q[1].y - me.y) > near): continue
 		if not is_instance_valid(q[0]): # taken away
 			continue
 		var n: Node3D = q[0]
@@ -822,9 +1044,9 @@ func _hide_unseen() -> void:
 		var lit := 0 # how well the best of it can be seen
 		for o: Vector2i in [Vector2i.ZERO, Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
 			var z := c + o
-			if z.x >= 0 and z.y >= 0 and z.x < w * 2 and z.y < d * 2 and _img[z.y * w * 2 + z.x] >= (40 if room_at[(z.y >> 1) * w + (z.x >> 1)] >= 0 or key == "lint" else 300):
+			if grid.is_in_boundsv(z) and _img[_dot(z)] >= (40 if room_at[tile(z.x >> 1, z.y >> 1)] >= 0 or key == "lint" else 300):
 				on = true
-				lit = maxi(lit, _img[z.y * w * 2 + z.x])
+				lit = maxi(lit, _img[_dot(z)])
 				if q[3].is_empty() or lit == 255: break
 		if on and key != "lint": # writing isn't painted like the rest, so it has to be told that it's in the dark
 			for l: Array in q[3]:
@@ -838,7 +1060,8 @@ func _hide_unseen() -> void:
 ## He's jumped somewhere else in the same room: looks all the way round at once.
 func look_round(at: Vector3) -> void:
 	_ray = 0
-	for i in 8: _look(0.2, at)
+	_strip = -1
+	for i in 8: _look(0.2, at, true)
 
 
 ## Whether he's in a house, with an outside to keep out. `eye` is what a scene is looking at, if it isn't him.
@@ -872,11 +1095,14 @@ func enter(at: Vector3) -> void:
 	inside_house = ""
 	if sky:
 		_img.fill(UNSEEN)
-		for z in d * 2:
-			for x in w * 2:
-				var q := room_at[(z >> 1) * w + (x >> 1)]
-				if q >= 0:
-					_img[z * w * 2 + x] = SHUT if _open_top(rooms[q].house) else 0
+		for n in rooms.size():
+			var r: Rect2i = rooms[n].rect
+			var dim := SHUT if _open_top(rooms[n].house) else 0
+			for z in range(r.position.y, r.end.y):
+				for x in range(r.position.x, r.end.x):
+					if room_at[tile(x, z)] != n: continue
+					var c := _dot(Vector2i(x, z) * 2)
+					_img[c] = dim; _img[c + 1] = dim; _img[c + w * 2] = dim; _img[c + w * 2 + 1] = dim
 	else:
 		_img.fill(0)
 	for t in _tex:
@@ -884,13 +1110,14 @@ func enter(at: Vector3) -> void:
 	var rs := RenderingServer
 	rs.global_shader_parameter_set("vision_a", _tex[1])
 	rs.global_shader_parameter_set("vision_b", _tex[0])
-	rs.global_shader_parameter_set("vision_rect", Vector4(0, 0, w, d))
+	rs.global_shader_parameter_set("vision_rect", Vector4(x0, z0, w, d))
 	rs.global_shader_parameter_set("open_sky", 0.85 if sky else 0.0)
-	rs.global_shader_parameter_set("snow", 1.0 if snow else 0.0)
+	Seasons.show(self)
 	if snow: rs.global_shader_parameter_set("snow_mask", _white)
 	_mix = 1.0
-	for i in 6:
-		_look(0.2, at)
+	_strip = -1
+	_all = true
+	for i in 6: _look(0.2, at, true)
 
 
 ## Shows everything at once, for pictures and for when he looks from above.

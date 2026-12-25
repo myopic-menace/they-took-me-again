@@ -259,6 +259,7 @@ func _sweep(share: String) -> void:
 		g.story.now = s
 		G.chapter = g.story.chapter()
 		if s.has("hour"): g.set_hour(s.hour, true)
+		for f: String in s.get("need", []): G.flags.erase(f) # or the story goes on by itself, with him in the middle of this
 		G.flags["files"] = true
 		G.hero = s.get("hero", "Norb")
 		g.guards.clear()
@@ -307,7 +308,7 @@ func _sweep(share: String) -> void:
 					var had: Variant = G.cases.get(q[0])
 					G.cases[q[0]] = q[1]
 					G.follow = q[0]
-					if q[1] > 0 and (q[0] in ["knock", "solder", "hangup", "crunch", "todd", "spook", "room6"]): # somebody turns up
+					if q[1] > 0 and (q[0] in ["ch10", "knock", "solder", "hangup", "crunch", "todd", "spook", "room6"]): # somebody turns up
 						g.story.people(at)
 						await get_tree().process_frame
 					if g.story.case_wait(q[0]) != "": continue # and it says so
@@ -318,7 +319,8 @@ func _sweep(share: String) -> void:
 					elif not g.story.usable(id): bad["%s: not usable: %s" % [s.id, what]] = 1
 					else:
 						if g.story.case_at(id) != q[0]: bad["%s: answers to %s: %s" % [s.id, g.story.case_at(id), what]] = 1
-						Keys._look(g.story, g.place) # he's on it, so whatever it's behind is open
+						WeeHours.settle(g) # whoever it is has come back in
+						Keys._look(g.story, g.place) # and he's on it, so whatever it's behind is open
 						var way := g.place.path(from, g.place.things[id].at)
 						if way.is_empty() or (way[-1] - g.place.things[id].at).length() > g.place.things[id].reach + 0.8: bad["%s: can't walk to %s" % [s.id, what]] = 1
 					if had == null: G.cases.erase(q[0])
@@ -519,11 +521,13 @@ func _fumble() -> void:
 		for s: Dictionary in c.stops:
 			if s.has("mini"): games[s.mini] = s.mini
 			elif s.has("play"): games[s.play.title] = s.play
+			if s.has("find"): games["find " + c.id] = s.find
+	for k: String in Finds.SETS: games["finds:" + k] = "finds:" + k
 	var bad := 0
 	var mean := ["g_use", "g_left", "g_right", "g_up", "g_down", "g_back"]
 	for k: String in games:
 		for way: String in ["mashing"]:
-			var m: Mini = Mini.Timing.new(games[k]) if games[k] is Dictionary else Chores.play(games[k])
+			var m: Mini = Finds.make(games[k]) if games[k] is Dictionary and games[k].has("kind") else Mini.Timing.new(games[k]) if games[k] is Dictionary else Chores.play(games[k])
 			g.lock()
 			g.ui.over.add_child(m)
 			var over := [false, 0.0]
@@ -588,6 +592,7 @@ func flail(m: Mini) -> void:
 	var score := [-1.0]
 	m.over.connect(func(s: float) -> void: score[0] = s)
 	while is_instance_valid(m) and score[0] < 0.0:
+		stuck = 0.0 # it's got a clock of its own
 		if n == 30 * 60: m.robot = true
 		if n == 30 * 120:
 			fail("a small game never ends: " + what)

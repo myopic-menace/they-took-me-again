@@ -12,7 +12,7 @@ const CASES := [
 	{"id": "ch8", "from": 7, "needs": ["ch7"], "sticker": "eye", "title": "Chapter Eight: The Cover-Up", "lead": "Rex Verity's going through Lane Thirteen, on live television. I've got one night to make this town look BORING.",
 		"post": ["TOWN \"VERY NORMAL\", SAYS TOWN", "Residents seen being normal from as early as six", "The Post can confirm that nothing happened on Wednesday night. It didn't happen in four different places, and it took until dawn. A man was seen taking down his own posters. He was crying, but in a normal way."],
 		"stops": [
-			{"at": "@Mom", "place": "pudding", "hint": "Mom's upstairs. She's making sandwiches. That means she's got a PLAN.", "talk": [["Mom", "I've rung round. Dale's coming, and Steve, and that nice beige man from under the mattresses."], ["Norb", "You called the BUREAU?"], ["Mom", "He's in the book, hon. Under \"Nothing\"."], ["Norb", "They've covered things up for SEVENTY YEARS, Mother. They're the ENEMY."], ["Mom", "Well, then they'll know how it's done."]], "story": "cu_plan"}],
+			{"at": "@Mom", "place": "pudding", "hint": "Mom's upstairs. She's making sandwiches. That means she's got a PLAN.", "talk": [["Mom", "I've called everybody. Dale's coming, and Steve, and that nice beige man from under the mattresses."], ["Norb", "You called the BUREAU?"], ["Mom", "He's in the book, hon. Under \"Nothing\"."], ["Norb", "They've covered things up for SEVENTY YEARS, Mother. They're the ENEMY."], ["Mom", "Well, then they'll know how it's done."]], "story": "cu_plan"}],
 		"at": "cork", "place": "basement", "hint": "Something went wrong at the end. Take it to The Board, in the basement.", "talk": [["Norb", "It was PERFECT. It was the most boring thing I've ever done. And then Zib walked out and waved."], ["Norb", "Nobody made him. He KNEW. So why'd he DO it?"]],
 		"q": ["He was HYPNOTIZED", "For the MONEY", "Nobody's ever LOOKED at him before"], "right": 2,
 		"wrong": ["I've tried to hypnotize him. He just gets hungry.", "He thinks money's a kind of lettuce. He had eleven dollars, and he dressed it.", ""],
@@ -328,7 +328,7 @@ func _hide() -> void:
 	g.place._mark_paths()
 	await g.ui.fade(0.0, 0.35)
 	g.loose()
-	await talk([["Sheriff Buckley", ["That's lovely. Has that always been there?", "Can I have a go?", "...I'd salute that."][i]], ["Norb", ["Since 1911, Dale. Tell EVERYBODY.", "NO. It's got a POINTY bit in the middle.", "It's the best thing I've ever made. And I've got to say it's nothing SPECIAL."][i]], ["Glorna", "It's a big improvement, dear."]])
+	await talk([["Sheriff Buckley", ["That's lovely. Has that always been there?", "Can I have a turn?", "...I'd salute that."][i]], ["Norb", ["Since 1911, Dale. Tell EVERYBODY.", "NO. It's got a POINTY bit in the middle.", "It's the best thing I've ever made. And I've got to say it's nothing SPECIAL."][i]], ["Glorna", "It's a big improvement, dear."]])
 	s.done("cu_j_ship")
 
 
@@ -511,6 +511,8 @@ class Bland extends Mini:
 	var pool: Array = []
 
 	const TOTAL := 18
+
+	func matters() -> int: return 1
 
 	func begin() -> void:
 		var a := DULL.duplicate()
