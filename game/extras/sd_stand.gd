@@ -6,7 +6,7 @@ extends RefCounted
 ##
 ## Sides.sub("sd_stand"): asked {who: 1}, ok {who: 1}, said (what he told the kid), k (cups since).
 
-const SIDE := {"id": "sd_stand", "n": 4, "title": "A Stand For A Stand", "sticker": "locked",
+const SIDE := {"id": "sd_stand", "n": 5, "title": "A Stand For A Stand", "sticker": "locked",
 	"lead": "They've shut down a lemonade stand. A man came, with a CLIPBOARD. The owner's eight. He's under the table, and he isn't coming out.",
 	"truth": "Nobody ever needed a permit. They needed somebody to read down as far as the VERB."}
 const KID := "Some Kid"

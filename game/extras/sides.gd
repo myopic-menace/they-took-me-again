@@ -113,6 +113,7 @@ static func door(s: Story, lot: String) -> bool:
 
 ## Anything at all that he uses, and anybody he talks to, before anybody else has a say. For missions that need somebody else's people.
 static func first(s: Story, id: String) -> bool:
+	if G.special != "" or G.hero != "Norb": return false
 	for f: GDScript in _sorted():
 		if at(f.SIDE.id) >= ON and has(f, "first"):
 			if await f.call("first", s, id): return true
