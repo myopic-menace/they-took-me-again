@@ -33,6 +33,9 @@ const FACTS := [
 	"Siamese kittens are born white. They go dark where they're cold. They're a THERMOMETER.",
 	"A cat only meows at people. They don't do it to each other. It's CUSTOMER SERVICE.",
 	["basement", "Never make eye contact with a cat. Blink slowly. That's how you sign the CONTRACT."],
+	"A cat's whiskers are about as wide as the cat. It carries its own RULER.",
+	"Cats sleep most of the day. So does everybody who's ever cracked a CASE.",
+	["pudding", "Two people in a doorway each step aside. The SAME side. It's the oldest dance there is."],
 ]
 ## Where they like to be: [x, z]. They end up on the nearest bit of floor.
 const SPOTS := {
@@ -126,6 +129,26 @@ static func add(p: Place, who: String, at: Vector3) -> void:
 		c["mug"] = mug
 		p.get_meta("cats").append_array([b, mug])
 	here[who] = c
+	if who == "chip": # lying whichever way there's most room to roll
+		for i in 8:
+			if room(p, c, 1.0) or room(p, c, -1.0): break
+			n.rotation.y = i * TAU / 8.0
+
+
+## Whether she can roll over that way (1 or -1) without going through a wall, a couch or a person.
+static func room(p: Place, c: Dictionary, way: float) -> bool:
+	var a: float = c.node.rotation.y
+	var side := Vector3(cos(a), 0, -sin(a)) * way
+	for i in 5:
+		if p.hits(c.home + side * 0.225 * i, 0.2): return false
+	if not p.clear(c.home, c.home + side * 1.1): return false
+	var people_: Array = p.folk.values()
+	if Game.me and Game.me.norb: people_.append(Game.me.norb)
+	for q: Variant in people_:
+		if not is_instance_valid(q) or not q.visible: continue
+		var at: Vector3 = (q.position - c.home) * Vector3(1, 0, 1)
+		if (at - side * clampf(at.dot(side), 0.0, 0.9)).length() < 0.42: return false
+	return true
 
 
 ## How far up she has to be, part of the way around, for the lowest bit of her to touch the floor. She used to go through it.
@@ -180,6 +203,7 @@ static func live(g: Game, who: String, c: Dictionary, dt: float) -> void:
 		"go": # to somebody's feet
 			if walk(c, dt, 3.4):
 				c.mode = ""
+				n.position.y = 0.0
 				pose(c, "sit")
 				c.t = 3.0
 			return
@@ -187,6 +211,7 @@ static func live(g: Game, who: String, c: Dictionary, dt: float) -> void:
 			if c.t <= 0.0:
 				c.mode = ""
 				c.t = 2.0
+				n.position.y = 0.0
 				pose(c, "sit")
 				if g.place.things.has("cats_magnus"): g.place.things["cats_magnus"].reach = 1.35
 				return
@@ -199,6 +224,7 @@ static func live(g: Game, who: String, c: Dictionary, dt: float) -> void:
 				walk(c, dt, minf(4.4, 1.4 + far))
 			else: # a paw at it
 				pose(c, "sit")
+				n.position.y = 0.0
 				face(n, off, dt)
 				n.rotation.x = -absf(sin(c.t * 9.0)) * 0.22
 			return
@@ -208,15 +234,16 @@ static func live(g: Game, who: String, c: Dictionary, dt: float) -> void:
 			if c.t <= 0.0:
 				c.mode = ""
 				c.t = randf_range(2.5, 5.0)
+				n.position = c.home # or he'd creep a bit further each time, till he was in the wall
 				pose(c, "sit")
 			return
 		"roll": # over, and over, and back again
 			var a: float = 1.0 - maxf(0.0, c.t) / 3.6
 			var k: float = sin(a * PI)
-			var side := Vector3(cos(c.look), 0, -sin(c.look))
+			var side := Vector3(cos(c.look), 0, -sin(c.look)) * float(c.get("way", 1.0))
 			n.position = c.home + side * k * 0.9
-			c.poses.lie.rotation.z = -k * TAU
-			c.poses.lie.position.y = off_floor(c, k)
+			c.poses.lie.rotation.z = -k * TAU * float(c.get("way", 1.0))
+			c.poses.lie.position.y = off_floor(c, k if float(c.get("way", 1.0)) > 0.0 else 1.0 - k)
 			if c.t <= 0.0:
 				c.mode = ""
 				c.t = randf_range(3.0, 6.0)
@@ -225,6 +252,13 @@ static func live(g: Game, who: String, c: Dictionary, dt: float) -> void:
 				n.position = c.home
 			return
 	n.rotation.x = 0.0
+	if far < 0.42 and who != "alice" and g.norb.visible: # nobody gets stood in
+		for i in 8:
+			var to: Vector3 = g.place.nearest_free(n.position - (off.normalized() if far > 0.05 else Vector3(1, 0, 0)).rotated(Vector3.UP, (i + 1) / 2 * (1 if i % 2 else -1) * TAU / 8.0) * 0.9)
+			if to.distance_to(g.norb.position) < 0.7 or not g.place.clear(n.position * Vector3(1, 0, 1), to): continue
+			c.path = PackedVector3Array([to])
+			c.mode = "go"
+			return
 	match who:
 		"ash": if far < 6.0: face(n, off, dt) # is anybody looking?
 		"margot":
@@ -242,9 +276,14 @@ static func live(g: Game, who: String, c: Dictionary, dt: float) -> void:
 		"chip":
 			pose(c, "lie")
 			if c.t <= 0.0 and far < 5.5:
-				c.mode = "roll"
-				c.t = 3.6
-				c.look = n.rotation.y
+				c.t = 0.5
+				for way: float in [1.0, -1.0]:
+					if not room(g.place, c, way): continue
+					c.mode = "roll"
+					c.t = 3.6
+					c.look = n.rotation.y
+					c["way"] = way
+					break
 		"alice":
 			face(n, off, dt)
 			if c.has("mug") and is_instance_valid(c.mug) and not c.has("fell") and far < 3.0: c["fell"] = 0.0
@@ -400,7 +439,8 @@ static func robot(g: Game) -> void:
 		if k == "longbox" and not g.places.has("pudding"): await g.go("pudding", "porch")
 		await g.go(k, g.get_place(k).spots.keys()[0])
 		g.ui.fade(0.0, 0.0)
-		for i in SPOTS[k].size():
+		var rolls := 0
+		for i in SPOTS[k].size() * 2:
 			people(g.place)
 			for who: String in WHO: g.place.remove("cats_" + who)
 			here = {}
@@ -408,11 +448,27 @@ static func robot(g: Game) -> void:
 			for who: String in here:
 				var way := g.place.path(g.norb.position, here[who].home)
 				if way.is_empty() or way[-1].distance_to(here[who].home * Vector3(1, 0, 1)) > 1.2: push_error("ROBOT FAILED can't walk to %s in %s, at %s" % [who, k, here[who].home])
-			for t in 300: tick(g, 0.05)
+			if here.has("chip"): g.norb.position = g.place.nearest_free(here.chip.home + Vector3(2.5, 0, 0)) # she only does it for company
+			for t in 300:
+				tick(g, 0.05)
+				if here.has("chip"): # over she goes, but not into anything
+					rolls += int(here.chip.mode == "roll")
+					if g.place.hits(here.chip.node.position, 0.12): push_error("ROBOT FAILED Chip's in the wall in %s, at %s" % [k, here.chip.node.position])
+				if here.has("magnus") and here.magnus.home.distance_to(here.magnus.node.position) > 0.3: push_error("ROBOT FAILED Magnus is wandering off in %s" % k)
+			for who: String in here: # and if he's standing where one of them is, it moves
+				if who == "alice": continue
+				var c: Dictionary = here[who]
+				c.mode = ""
+				g.norb.position = c.node.position * Vector3(1, 0, 1)
+				for t in 40: tick(g, 0.05)
+				var off: Vector3 = (c.node.position - g.norb.position) * Vector3(1, 0, 1)
+				if off.length() < 0.42: push_error("ROBOT FAILED he's standing in %s in %s" % [who, k])
+				if c.node.position.y > 0.1 or g.place.hits(c.node.position, 0.12): push_error("ROBOT FAILED %s got out of his way into something in %s" % [who, k])
 			for who: String in here.keys():
 				await use(g.story, "cats_" + who)
 				for t in 100: tick(g, 0.05)
 				if here[who].node.position.y > 0.6: push_error("ROBOT FAILED %s has taken off" % who)
+		if rolls == 0: push_error("ROBOT FAILED no room for Chip in " + k)
 	if not medal("cats_all"): push_error("ROBOT FAILED he hasn't met them all: %s" % [met()])
 	if plan(3).basement.size() != 5: push_error("ROBOT FAILED they never all come")
 	await g.go("basement", "room")

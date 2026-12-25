@@ -259,6 +259,7 @@ func _sweep(share: String) -> void:
 		g.story.now = s
 		G.chapter = g.story.chapter()
 		if s.has("hour"): g.set_hour(s.hour, true)
+		for f: String in s.get("need", []): G.flags.erase(f) # or the story goes on by itself, with him in the middle of this
 		G.flags["files"] = true
 		G.hero = s.get("hero", "Norb")
 		g.guards.clear()
@@ -307,7 +308,7 @@ func _sweep(share: String) -> void:
 					var had: Variant = G.cases.get(q[0])
 					G.cases[q[0]] = q[1]
 					G.follow = q[0]
-					if q[1] > 0 and (q[0] in ["knock", "solder", "hangup", "crunch", "todd", "spook", "room6"]): # somebody turns up
+					if q[1] > 0 and (q[0] in ["ch10", "knock", "solder", "hangup", "crunch", "todd", "spook", "room6"]): # somebody turns up
 						g.story.people(at)
 						await get_tree().process_frame
 					if g.story.case_wait(q[0]) != "": continue # and it says so
@@ -519,11 +520,13 @@ func _fumble() -> void:
 		for s: Dictionary in c.stops:
 			if s.has("mini"): games[s.mini] = s.mini
 			elif s.has("play"): games[s.play.title] = s.play
+			if s.has("find"): games["find " + c.id] = s.find
+	for k: String in Finds.SETS: games["finds:" + k] = "finds:" + k
 	var bad := 0
 	var mean := ["g_use", "g_left", "g_right", "g_up", "g_down", "g_back"]
 	for k: String in games:
 		for way: String in ["mashing"]:
-			var m: Mini = Mini.Timing.new(games[k]) if games[k] is Dictionary else Chores.play(games[k])
+			var m: Mini = Finds.make(games[k]) if games[k] is Dictionary and games[k].has("kind") else Mini.Timing.new(games[k]) if games[k] is Dictionary else Chores.play(games[k])
 			g.lock()
 			g.ui.over.add_child(m)
 			var over := [false, 0.0]

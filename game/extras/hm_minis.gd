@@ -116,6 +116,8 @@ class Drums extends Mini:
 	var said := ""
 	var kick := 0.0
 
+	func matters() -> int: return 1
+
 	func speed() -> float:
 		return Workshop.by(0.8, 1.0)
 
@@ -176,6 +178,8 @@ class Mail extends Mini:
 	var way := 0.0
 	var clock := 0.0
 	var said := "Handwriting's a person. Capitals want MONEY."
+
+	func matters() -> int: return 1
 
 	func auto() -> void:
 		end(1.0)

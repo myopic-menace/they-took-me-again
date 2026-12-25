@@ -15,13 +15,14 @@ const NEWS := {"hours": {"when": ["after", 999], "in": "pudding", "say": ["It ge
 const MORE := ["Regular Steve", "Brad", "Gus"] # and everybody in Astir.FOLK
 const SHIFTS := {
 	"Mrs. Hendershot": [
+		[0, 6, 36.45, 27.95, 0, "lie", ["Zzz... four oh six. A cat. Not ours... zzz.", "Zzz... that's not your bin, Norbert... zzz."], [["Mrs. Hendershot", "Zzz... who's THAT?"], ["Norb", "Nobody. A gnome."], ["Mrs. Hendershot", "...Which one? ...Zzz."]]],
 		[6, 8.5, 34.0, 36.0, 0, "stand", ["Good morning, gnomes. Good morning, gnome. Good morning, gnome.", "Six fourteen. The sun was late."], [["Norb", "Are you TALKING to them?"], ["Mrs. Hendershot", "It's roll call, dear."], ["Norb", "Do they ANSWER?"], ["Mrs. Hendershot", "Forty of them do."]]],
 		[21, 24, 31.0, 26.8, 180, "stand", ["Nine PM. Everybody's in. Except you, dear.", "Shh. I'm writing up Wednesday."], [["Mrs. Hendershot", "I write it up at night, while it's fresh."], ["Norb", "What happened TODAY?"], ["Mrs. Hendershot", "You did, dear. Page four, and most of page five."]]]],
 	"Sheriff Buckley": [
 		[20.5, 23.5, 57.4, 37.0, 90, "stand", ["Evening, Norbert. Nothing to report. I've reported it.", "All quiet. I don't like to say it too LOUD."], [["Norb", "Night patrol?"], ["Sheriff Buckley", "I walk up to the library, and then I walk back."], ["Norb", "What are you looking FOR?"], ["Sheriff Buckley", "Bedtime, mostly."]]],
 		[1, 4, 13.6, 56.0, 180, "stand", ["I'm not here, son. This isn't pie.", "It's... evidence. It's cherry evidence."], [["Sheriff Buckley", "Couldn't sleep."], ["Norb", "How's the PIE?"], ["Sheriff Buckley", "What pie?"], ["Norb", "It's on your BADGE again, Dale."], ["Sheriff Buckley", "...It's very good. Sit down, if you want. There's two forks. I don't know why there's always two forks."]]]],
 	"Ms. Quill": [
-		[20.5, 23, 95.0, 34.6, 200, "stand", ["They're in no ORDER. Look at them. Any old where.", "Shh. I'm reading the sky. It's overdue."], [["Norb", "You're STARGAZING?"], ["Ms. Quill", "I'm shelving, Mr. Plunkett. In my head. It's very relaxing."], ["Norb", "Where does the Big Dipper go?"], ["Ms. Quill", "Kitchenware."]]]],
+		[20, 23, 95.0, 34.6, 200, "stand", ["They're in no ORDER. Look at them. Any old where.", "Shh. I'm reading the sky. It's overdue."], [["Norb", "You're STARGAZING?"], ["Ms. Quill", "I'm shelving, Mr. Plunkett. In my head. It's very relaxing."], ["Norb", "Where does the Big Dipper go?"], ["Ms. Quill", "Kitchenware."]]]],
 	"Kiran": [
 		[12, 13.2, 17.4, 58.2, 0, "stand", ["Lunch, man. It's grilled cheese. It's always grilled cheese.", "This jukebox only plays the B sides. I fixed it that way."], [["Norb", "Lunch AGAIN? You had it yesterday."], ["Kiran", "It's kind of a series, man."]]],
 		[21, 24, 113.6, 27.6, 90, "stand", ["One more life. ONE more, man.", "The raccoon can smell fear."], [["Norb", "The store's SHUT."], ["Kiran", "The store is. The raccoon isn't."], ["Norb", "What's the high score?"], ["Kiran", "It says \"N.P.\", man. It's, like, haunted me for six years."], ["Norb", "...Wow. Whoever that is, he must be VERY good with his hands."]]]],
@@ -30,11 +31,13 @@ const SHIFTS := {
 	"Dot": [
 		[21, 23, 37.6, 54.6, 200, "stand", ["Pump four's quieter at night. It's got nobody to show off to.", "Twenty five cents to stand there after nine."], [["Norb", "What are you DOING out here?"], ["Dot", "Tucking them in."], ["Norb", "The PUMPS?"], ["Dot", "They get cold. Then it's all ice, and then it's all complaints."]]]],
 	"Mom": [
+		[0, 6.5, 13.1, 25.6, 0, "lie", ["Zzz... two to one odds... zzz.", "Zzz... shoes, Norbert... zzz."], [["Mom", "Zzz... is that you, sweetie?"], ["Norb", "No."], ["Mom", "...That's nice... zzz."]]],
+		[22, 24, 13.1, 25.6, 0, "lie", ["Zzz... he's his own BROTHER... zzz.", "Zzz... there's meatloaf... zzz."], [["Mom", "Zzz... turn the light off, hon."], ["Norb", "In a MINUTE."], ["Mom", "...Good boy... zzz."]]],
 		[7, 9, 12.6, 36.4, 0, "stand", ["Norbert! It's MORNING! Are you coming or going?", "Look at that. The sun and everything."], [["Mom", "You're up with the birds, sweetie!"], ["Norb", "I haven't been to bed, Mother."], ["Mom", "Well, neither have the owls, and look how nice THEY are."]]],
 		[19.5, 22, 10.4, 30.8, 0, "stand", ["Shh, hon. Dr. Lance is taking his mask off.", "It's a two parter, sweetie. Somebody's in the wrong BODY."], [["Norb", "What's happened?"], ["Mom", "He's woken up, and he's his own brother."], ["Norb", "AGAIN?"], ["Mom", "The other brother, sweetie."]]]],
 	"Regular Steve": [
 		[21, 24, 50.6, 36.8, 0, "stand", ["I AM ENJOYING THE LACK OF SUN. AS WE DO.", "THIS LAMP IS NOT MINE. I AM VISITING IT."], [["Norb", "Steve. It's the middle of the NIGHT. Why are you under a streetlight?"], ["Regular Steve", "IT WAS ON. I THOUGHT IT WAS LONELY."]]],
-		[1, 5, 44.6, 35.8, 0, "stand", ["I AM ASLEEP. THIS IS HOW I SLEEP. GOOD NIGHT.", "SNORE. SNORE. HELLO, NORB HUMAN. SNORE."], [["Norb", "Are you sleeping STANDING UP?"], ["Regular Steve", "THE BOOK SAID \"UPRIGHT CITIZEN\"."]]]],
+		[0, 5, 44.6, 35.8, 0, "stand", ["I AM ASLEEP. THIS IS HOW I SLEEP. GOOD NIGHT.", "SNORE. SNORE. HELLO, NORB HUMAN. SNORE."], [["Norb", "Are you sleeping STANDING UP?"], ["Regular Steve", "THE BOOK SAID \"UPRIGHT CITIZEN\"."]]]],
 	"Brad": [
 		[21, 24, 91.0, 35.8, 0, "point", ["What's UP, Debunkers! It's dark! It's FAKE dark!", "Night. Debunked. It's just day with the lights off."], [["Norb", "Who's WATCHING at this hour?"], ["Brad", "Night crew, bro. There's nine of them."], ["Norb", "Nine THOUSAND?"], ["Brad", "...They're super engaged."]]]],
 	"Gus": [
@@ -46,7 +49,8 @@ const TURNS := [[5.5, 6.5, ["It's getting LIGHT. Who authorized this?", "The sun
 	[0.0, 0.8, ["Midnight. It's nobody's day at all.", "It's tomorrow. They changed it while I was looking right AT it."]],
 	[2.0, 2.6, ["Two in the morning. Finally. Office hours.", "Two AM. The TRUTH keeps the same hours I do."]]]
 const FACTS := ["A bus is only late if somebody's WAITING. That's why I don't look at it.", "You can't look around a room. You can only look around IN it. Nobody's been able to tell me why.", "Snow falls on everybody's street at once. Nobody's ever explained how it gets the WORD out.", "A suspect's never first on the list. People KNOW you check the first one.", "Most pens run out on the second to last letter. Watch for it. It's always the second to LAST.", "Midday's not at twelve. It's hardly ever at twelve. They ROUND it.", "There's no such thing as the crack of dawn. It doesn't crack. I've LISTENED.", "The day's getting longer. By about two thousandths of a second every hundred years. I can FEEL it.",
-	"Owls can't move their eyes. They've got to turn the whole HEAD. I've got a chair like that.", "In the old days they slept in two goes, with a bit in the middle for visiting. I've kept that UP. Nobody visits.", "Some flowers shut at night. So does the library. It's all the same PEOPLE."]
+	"Owls can't move their eyes. They've got to turn the whole HEAD. I've got a chair like that.", "In the old days they slept in two goes, with a bit in the middle for visiting. I've kept that UP. Nobody visits.", "Some flowers shut at night. So does the library. It's all the same PEOPLE.",
+	"Noon used to be three in the afternoon. It MOVED. Nobody was ever charged.", "A sundial's never been wrong. It just won't discuss the EVENING."]
 
 
 static func box() -> Dictionary: return Extras.box("hours")
@@ -90,10 +94,21 @@ static func pass_(g: Game, dt: float) -> void:
 	g.hour = h
 	g._light_to = h
 	G.hour = h
+	if (was < 6.0) != (h < 6.0) or (was < 19.5) != (h < 19.5): g.retune()
 	for q: Array in TURNS:
 		if h >= q[0] and h < q[1] and int(box().get("said", -1)) != int(q[0]):
 			box()["said"] = int(q[0])
 			if G.place != "basement" or q[0] in [0.0, 2.0]: g.bark(q[2][(int(G.seconds) / 7) % q[2].size()])
+
+
+## The time in words, for a line that has it in: {clock} is 2:31 PM, {about} is two, {part} is morning, afternoon or evening.
+static func fit(t: String) -> String:
+	if "{" not in t: return t
+	var h := int(G.hour) % 24
+	var part_ := "morning" if h < 12 else "afternoon" if h < 18 else "evening"
+	return t.replace("{clock}", "%d:%02d %s" % [(h + 11) % 12 + 1, int(fmod(G.hour, 1.0) * 60.0), "AM" if h < 12 else "PM"]) \
+		.replace("{about}", ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"][(h + 11) % 12]) \
+		.replace("{Part}", part_.capitalize()).replace("{part}", part_)
 
 
 ## Which part of the day it is, for whoever has to be somewhere.
@@ -142,7 +157,7 @@ static func robot(g: Game) -> void:
 		for q: Array in SHIFTS[who]:
 			var to := Vector3(q[2], 0, q[3])
 			var near := p.nearest_free(to)
-			if near.distance_to(to) > 1.0 or p.path(g.norb.position, near).is_empty(): push_error("ROBOT FAILED: %s can't be at %s, at %s" % [who, to, q[0]])
+			if near.distance_to(to) > (1.7 if q[5] == "lie" else 1.0) or p.path(g.norb.position, near).is_empty(): push_error("ROBOT FAILED: %s can't be at %s, at %s" % [who, to, q[0]])
 			G.hour = float(q[0]) + 0.1
 			if at(who).size() != 6: push_error("ROBOT FAILED: %s isn't due anywhere at %s" % [who, q[0]])
 	var now_ := g.story.now

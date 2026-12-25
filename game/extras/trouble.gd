@@ -55,6 +55,7 @@ const PAPER := [
 	["Nan", "the recipe cards", "My recipes! Don\'t let anybody READ them!", "\"Step one. Buy a pie.\" ...Nan. NAN.", "You didn\'t read any, did you, dear? You\'ve got a look on you."],
 	["Gus", "a year\'s milk labels", "Labels.", "\"MILK.\" \"MILK.\" \"MILK.\" \"MILK?\" He wasn\'t SURE about that one.", "Obliged. I\'d have had to guess."]]
 ## What can happen where, and the open stretch that things roll along: [z, how far east it goes].
+const LATE := ["goose", "roll", "power", "cow"] # nobody holds a parade at three in the morning
 const KINDS := {"pudding": ["goose", "roll", "paper", "duchess", "power", "cow", "row", "tourist", "parade", "balloon"], "farm": ["roll", "chicks", "paper"], "east": ["goose", "roll", "paper"], "lake": ["goose", "roll", "paper", "balloon"], "fair": ["goose", "roll", "paper", "chicks", "parade", "balloon"], "up_town": ["goose", "roll", "paper", "parade"]}
 const LINES := {"pudding": [[38.9, 118], [66.9, 118]], "farm": [[43.0, 66]], "east": [[30.5, 98]], "lake": [[48.0, 76]], "fair": [[24.0, 80]], "up_town": [[58.4, 112]]}
 ## Where there's a fuse box. It's the nearest.
@@ -102,14 +103,17 @@ static func tick(g: Game, dt: float) -> void:
 			return
 		_go(g, dt)
 		return
-	if g.robot or not free_(g): return
+	if g.robot or not free_(g) or Pace.hush(g.story): return
 	if not box().has("next"): box()["next"] = G.seconds + 70.0
 	if G.seconds < float(box().next) or g.ui.toasts.get_child_count() > 0: return
 	box()["next"] = G.seconds + randf_range(250.0, 420.0)
 	var had: Array = box().get("had", [])
-	var l: Array = KINDS[g.place.key].filter(func(k: String) -> bool: return k not in had and (k != "row" or not Astir._list("rows").is_empty()))
+	var late := Hours.dark(G.hour) and Hours.whole()
+	var all: Array = KINDS[g.place.key].filter(func(k: String) -> bool: return k in LATE or not late)
+	if all.is_empty(): return
+	var l: Array = all.filter(func(k: String) -> bool: return k not in had and (k != "row" or not Astir._list("rows").is_empty()))
 	if l.is_empty():
-		l = KINDS[g.place.key].filter(func(k: String) -> bool: return k != "row")
+		l = all.filter(func(k: String) -> bool: return k != "row")
 		for k: String in l: had.erase(k)
 	var k: String = l.pick_random()
 	had.append(k)
@@ -247,7 +251,7 @@ static func start(g: Game, kind: String) -> void:
 			_shout(g, "", "There's a cow in the road", "She's one of Gus's. Go up to her and she'll follow. Take it SLOW. It's the farm road, off Maple Street, just west of the house.")
 			g.bark("That's a cow. That's a cow, on a STREET. She's not even using the crosswalk.")
 		"row":
-			var l: Array = Astir._list("rows").filter(func(r: Dictionary) -> bool: return p.folk.has(r.a) and p.folk.has(r.b))
+			var l: Array = Astir._list("rows").filter(func(r: Dictionary) -> bool: return p.folk.has(r.a) and p.folk.has(r.b) and not WeeHours.away(p.folk[r.a]) and not WeeHours.away(p.folk[r.b]))
 			if l.is_empty(): return _over()
 			ev.q = l.pick_random()
 			ev.limit = 120.0
@@ -363,7 +367,7 @@ static func _go(g: Game, dt: float) -> void:
 			if ev.say <= 0.0:
 				ev.say = 14.0
 				for w: String in g.place.folk:
-					if w in Astir.FOLK and g.place.folk[w].position.distance_to(me) < 7.0:
+					if w in Astir.FOLK and g.place.folk[w].position.distance_to(me) < 7.0 and g.place.folk[w].pose != "lie":
 						g.bark(Fresh.of(["Who turned that OFF?", "I was in the middle of something.", "I can hear the fridge NOT humming."]), g.place.folk[w])
 						break
 			if ev.t > ev.limit: missed(g, "The power went out. The Sheriff hit the box with a shoe, and it came back on. He's kept the shoe.", "It's back on. I did that. With my MIND.")
@@ -540,6 +544,8 @@ class Fuses extends Mini:
 	var zap := 0.0
 	var done_ := false
 	var quip := ""
+
+	func matters() -> int: return 1
 
 	func begin() -> void:
 		var all := THINGS.duplicate()

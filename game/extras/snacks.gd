@@ -447,6 +447,8 @@ class Mix extends Mini:
 	var left := 9.0
 	var said := "A soda, a dip and a crunch."
 
+	func matters() -> int: return 1
+
 	func shelf(i: int) -> Array: return [Snacks.SODAS, Snacks.DIPS, Snacks.CRUNCH][i]
 
 	func auto() -> void:

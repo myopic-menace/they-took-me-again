@@ -473,6 +473,8 @@ class Quoits extends Mini:
 	var to := Vector2.ZERO
 	var what := 0
 
+	func matters() -> int: return 1
+
 	func auto() -> void:
 		end(1.0)
 
@@ -551,6 +553,8 @@ class Reverse extends Mini:
 	var sore := 0.0
 	var said := "\"LEFT. NO. THE OTHER ONE. THE THIRD ONE.\""
 	var beep := 0.0
+
+	func matters() -> int: return 1
 
 	func auto() -> void:
 		end(1.0)

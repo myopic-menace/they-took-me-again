@@ -344,6 +344,8 @@ class Lamp extends Mini:
 	var said := "\"You've got nothing on me, Plunkett.\""
 	var level := 0
 
+	func matters() -> int: return 1
+
 	func auto() -> void:
 		end()
 
@@ -407,6 +409,8 @@ class Song extends Mini:
 	var crowd := 0
 	var beat := -1
 	var trail: Array = []
+
+	func matters() -> int: return 2
 
 	func auto() -> void:
 		end()
@@ -478,8 +482,11 @@ class Bass extends Mini:
 	const BEAT := 0.52
 	var hit := []
 	var good := 0
+	var running := 0
 	var wob := 0.0
 	var said := "Hit it when it hits the line."
+
+	func matters() -> int: return 2
 
 	func auto() -> void:
 		end()
@@ -496,6 +503,7 @@ class Bass extends Mini:
 		for i in WALK.size():
 			if hit[i] == 0 and t > when(i) + 0.17:
 				hit[i] = -1
+				running = 0
 				said = ["That was a rest. I was RESTING.", "Jazz is the notes you DON'T play.", "I'm behind the beat. On PURPOSE."][i % 3]
 		if t > when(WALK.size() - 1) + 0.9: end(clampf(float(good) / WALK.size() * 1.15, 0.2, 1.0))
 
@@ -506,6 +514,8 @@ class Bass extends Mini:
 				hit[i] = 1
 				good += 1
 				wob = 1.0
+				running += 1
+				poof(area.position + Vector2(290, 200 - WALK[i] * 3.0), "%d IN A ROW" % running if running % 8 == 0 else "", UI.GREEN, 5 if running % 8 else 16)
 				Sound.play("bassnote", -2.0, pow(2.0, WALK[i] / 12.0))
 				if good % 8 == 0: said = ["Smooth. Like a buttered banister.", "They're SWAYING. Mrs. Hendershot's SWAYING.", "I'm so cool, I need a second COAT.", "My fingers hurt. So do the ears of everybody in the room."][good / 8 % 4]
 				return
@@ -558,6 +568,8 @@ class Tail extends Mini:
 	var said_t := 4.0
 	var walk := 0.0
 	var stung := 0.0
+
+	func matters() -> int: return 2
 
 	func auto() -> void:
 		end()
@@ -676,6 +688,8 @@ class Lineup extends Mini:
 	var tries := 0
 	var said := ""
 	var wait := 0.0
+
+	func matters() -> int: return 1
 
 	func auto() -> void:
 		end()
