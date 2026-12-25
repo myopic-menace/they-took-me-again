@@ -773,6 +773,7 @@ func _steps() -> Array:
 			g.norb.pose = "stand"
 			g.cam_back()
 			g.loose()
+			G.flags["resume_spot"] = "kitchen" # up the stairs from where he was
 			s.come_back()}]
 	for q: Dictionary in l: q.merge({"aside": true, "no_cases": true, "mom_away": true})
 	return l

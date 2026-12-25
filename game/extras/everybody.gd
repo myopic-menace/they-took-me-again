@@ -599,11 +599,16 @@ func _saturn() -> void:
 	await say("Gus", "Who's got the cows?")
 	g.hush()
 	await g.wait(1.3)
+	await say("Norb", "...")
+	g.hush()
 	g.loose()
 	var i := await pick("ev_saturn", ["\"...No.\"", "\"...Who HAS got the cows?\"", "\"...Supper's at SIX.\""])
 	await talk([[["Everybody", "AWWWW."]], [["Gus", "Nobody. That's what I'm sayin'."], ["Norb", "...Then no. We're going home."], ["Everybody", "AWWWW."]], [["Everybody", "AWWWW."]]][i])
 	await talk([["Norb", "There's forty pies down there. There's a library. There's four hundred dollars of gas in a BUCKET. You've all got things to be."], ["Brad", "Aw, man. WHY, though?"], ["Norb", "Because I SAID so."], ["Everybody", "..."], ["Norb", "..."], ["Norb", "That was MOTHER. That came out of ME."], ["Vleem", "That's him, all right."],
-		["Zib", "Norb? I'll take you. When I've got my P."], ["Norb", "What's the P?"], ["Zib", "It's what comes after the L."], ["Norb", "...I'll keep the bag packed."], ["Vleem", "They'll go down asleep, sir. It's easier on the knees. You'll just need to put them back."], ["Norb", "Back where?"], ["Vleem", "Where they go, sir. You'd know."]])
+		[func() -> void:
+			var z: Person = g.place.folk["Zib"] # out from behind the desk
+			z.position = g.place.nearest_free(g.norb.position + Vector3(-1.5, 0, 0.3))
+			g.face(z, g.norb)], ["Zib", "Norb? I'll take you. When I've got my P."], ["Norb", "What's the P?"], ["Zib", "It's what comes after the L."], ["Norb", "...I'll keep the bag packed."], ["Vleem", "They'll go down asleep, sir. It's easier on the knees. You'll just need to put them back."], ["Norb", "Back where?"], ["Vleem", "Where they go, sir. You'd know."]])
 	s.done("ev_signed")
 
 

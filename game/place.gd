@@ -955,7 +955,7 @@ func _look(dt: float, at: Vector3, at_once := false) -> void:
 		_paint(ceili(dt * 1300.0))
 		return
 	var n := 220
-	var reach := 18.5 if sky else 14.5 # the last three metres fade
+	var reach := 18.5 if sky or key == "audit" else 14.5 # the last three metres fade. He should see who's talking to him from the bench
 	var ww := w * 2
 	var till := mini(n, _ray + (n / 4 if at_once else ceili(n * dt * 7.6))) # as much in a second, however many frames there are to one
 	for i in range(_ray, till):

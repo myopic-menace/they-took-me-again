@@ -182,6 +182,7 @@ func _steps() -> Array:
 			if not g.robot:
 				await g.ui.title(e[0], e[1], 3.4)
 			g.loose()
+			G.flags["resume_spot"] = "kitchen" # up the stairs from where he was
 			s.come_back()
 			var n: int = (G.choices.get("endings", []) as Array).size()
 			g.ui.toast("Ending %d of %d: %s" % [n, ENDINGS.size(), e[0].capitalize()], "The town's going to remember this one." + (" It could have gone another way. The Files can play it again." if n < ENDINGS.size() else " That's all four."), UI.AMBER)}]
