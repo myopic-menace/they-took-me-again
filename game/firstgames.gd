@@ -1025,6 +1025,8 @@ class Shot extends Mini:
 		"duckpond": ["NO DUCKS", "Get the SIGN in the picture, and no ducks. Press %s.", ["That's a duck.", "Duck.", "Two ducks. They've brought a FRIEND.", "He's POSING now."], "There. A pond, with absolutely nothing in it. CHILLING."],
 		"stevebox": ["THE MAILBOX", "He leans in wherever you point. Lead him away, then whip back. Press %s.", ["AM I IN IT. I HOPED I WAS IN IT.", "I HAVE DONE MY BEST FACE. I HAVE THREE.", "THIS IS MY OUTDOOR FACE.", "SHALL I HOLD THE FLAG. I AM HOLDING THE FLAG."], "\"HUMAN.\" In his own HANDWRITING. And no Steve in it."],
 		"gnome0": ["NINE GNOMES", "It's dark under those hats. Hold %s and keep STILL till it clicks. Mind the sprinkler.", ["Water on the lens. It's the SPRINKLER.", "Now they're all SMEARED. They look like a parade.", "I moved. The gnomes didn't. That's how good they are.", "Drip. Drip."], "Nine gnomes. All looking up. Not ONE of them's told me why."]}
+	const COLD := ["NINE GNOMES", "It's dark under those hats. Hold %s and keep STILL till it clicks. Mind the snow blower.", ["That's SNOW. It's the SNOW BLOWER.", "Now they've all got two hats. One's SNOW.", "I moved. The gnomes didn't. That's how good they are.", "It's gone down my collar. It's gone all the way DOWN."], "Nine gnomes. All looking up. Not ONE of them's told me why."] # nobody waters a lawn in January
+	var what: Array = []
 	var view := Vector2(300, 210)
 	var clk := 0.0 # it all stops for a photograph
 	var of := ""
@@ -1049,6 +1051,7 @@ class Shot extends Mini:
 
 	func begin() -> void:
 		of = o.of
+		what = COLD if of == "gnome0" and snowy else WHAT[of]
 		it = {"duckpond": Vector2(300, 150), "stevebox": Vector2(280, 230), "gnome0": Vector2(420, 262)}[of]
 		if of == "gnome0": view = Vector2(540, 220)
 		at = Vector2(600, 200).clamp(view / 2, Vector2(840, 350) - view / 2)
@@ -1105,7 +1108,7 @@ class Shot extends Mini:
 	func _got() -> void:
 		good = true
 		hold = 0.0
-		said = WHAT[of][3]
+		said = what[3]
 		rest = 2.6
 		Sound.play("camera")
 		Sound.play("clue")
@@ -1113,7 +1116,7 @@ class Shot extends Mini:
 	func _miss() -> void:
 		hold = 0.0
 		ready_ = false
-		said = WHAT[of][2][misses % 4]
+		said = what[2][misses % 4]
 		if of != "gnome0" and not inside(it, -36) and (of == "duckpond" and not inside(duck(0), 6) and not inside(duck(1), 6) or of == "stevebox"): said = "It isn't IN it. That's a very good picture of some grass."
 		misses += 1
 		rest = 1.9
@@ -1121,7 +1124,7 @@ class Shot extends Mini:
 		Sound.play("bonk", -6.0)
 
 	func _draw() -> void:
-		frame(WHAT[of][0], WHAT[of][1] % Controls.key("use"))
+		frame(what[0], what[1] % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 350))
 		var a := r.position
 		draw_rect(r, Looker.sky(Color("8ec4dc")))
@@ -1222,7 +1225,8 @@ class Shot extends Mini:
 		for i in 16:
 			var k := (i + fmod(t * 3.0, 1.0)) / 16.0
 			var x := lerpf(840.0, 60.0, k)
-			if on > 0.0: draw_line(a + Vector2(x, 320 - sin(k * PI) * 190.0), a + Vector2(x - 26, 320 - sin(minf(1.0, k + 0.04) * PI) * 190.0), Color(0.85, 0.95, 1.0, on * 0.8), 4)
+			if on > 0.0 and snowy: for q in 3: draw_circle(a + Vector2(x - q * 15, 320 - sin(k * PI) * 190.0 + (i * 7 + q * 11) % 19 - 9), 5.0 + (i + q) % 4, Color(0.97, 0.98, 1.0, on * 0.9))
+			elif on > 0.0: draw_line(a + Vector2(x, 320 - sin(k * PI) * 190.0), a + Vector2(x - 26, 320 - sin(minf(1.0, k + 0.04) * PI) * 190.0), Color(0.85, 0.95, 1.0, on * 0.8), 4)
 			else:
 				var y := 326.0 - sin(k * PI) * 26.0
 				draw_line(a + Vector2(840 - k * 130.0 * (1.0 + side * 0.4), y), a + Vector2(834 - k * 130.0 * (1.0 + side * 0.4), y + 5), Color(0.85, 0.95, 1.0, 0.5), 3)

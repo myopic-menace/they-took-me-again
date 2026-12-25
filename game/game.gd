@@ -1980,6 +1980,9 @@ func _click(at: Vector2) -> void:
 
 
 func photo() -> void:
+	if story.no_camera():
+		bark(Fresh.of(["The camera's under the cow. I can't get to it without getting to all of me.", "I'm a cow. Cows don't take pictures. They only look like they're about to."] if story.now.id in ["cow47", "lanyard", "records"] else ["The camera's at reception. In a little tray, with my keys.", "They took my camera. They gave me a ticket for it. It's got nine digits."]))
+		return
 	lock()
 	norb.pose = "hold"
 	await wait(0.25)
@@ -2032,7 +2035,7 @@ func photo() -> void:
 		G.cred += 1
 		# while the story wants three, that's all he's told. The other seventeen can wait till he's got them
 		var three: bool = story.now.get("id", "") == "photos"
-		ui.toast("Photo %d of 3" % G.photos.size() if three else "Oddity %d of %d" % [G.photos.size(), Story.ODDITIES.size()], Story.ODDITIES[hit], UI.AMBER)
+		if not three or hit not in Story.ERRANDS: ui.toast("Photo %d of 3" % G.photos.size() if three else "Oddity %d of %d" % [G.photos.size(), Story.ODDITIES.size()], Story.ODDITIES[hit], UI.AMBER) # or he's got to take it again first
 		if not three and G.photos.size() < 6 and not G.looked.has("own_photos"):
 			G.looked["own_photos"] = true
 			ui.toast("Your own photos", "They're in the coat (%s)." % Controls.key("bag"))

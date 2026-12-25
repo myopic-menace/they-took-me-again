@@ -51,17 +51,18 @@ func steps() -> Array:
 				if not G.did("no_mouse"):
 					await s._chat("Mom")
 					return
-				await g.talk([["Norb", "Mother. Who was in my basement?"], ["Mom", "Oh! Two nice young men. Such soft voices. I gave them meatloaf."], ["Norb", "What did they look like?"], ["Mom", "You know, I couldn't tell you. I was looking right at them."], ["Mom", "They were sort of... beige."],
+				if G.did("dish"): await g.talk([["Norb", "Mother. I've brought your dish back. It was in space."], ["Mom", "Oh, good! Did they wash it?"], ["Norb", "(She's in shock.) ...They let it soak."], ["Mom", "And where's the lid, hon?"], ["Norb", "The lid's evidence."], ["Mom", "Then I'll put you down for one lid."]])
+				await g.talk([["Norb", "Now. Who was in my basement?" if G.did("dish") else "Mother. Who was in my basement?"], ["Mom", "Oh! Two nice young men. Such soft voices. I gave them meatloaf."], ["Norb", "What did they look like?"], ["Mom", "You know, I couldn't tell you. I was looking right at them."], ["Mom", "They were sort of... beige."],
 					["Norb", "The Men in BLACK, Mother?"], ["Mom", "No, hon. Beige. It was very slimming."], ["Mom", "They left a card. They asked me not to read it, so I had it laminated."]])
 				g.give("card")
-				await g.talk([["Norb", "\"BUREAU OF NOT ALIENS. WE WEREN'T HERE.\" And an address, crossed out."], ["Norb", "If anyone saw which way they went, it's the woman who's never once looked away."]])
+				await g.talk([["Norb", "\"BUREAU OF NOT ALIENS. WE WEREN'T HERE.\" And an address, crossed out."], ["Norb", "That's who WRITES BACK. Two hundred and twelve reports, and two hundred and twelve times it was a balloon. And now they've been in my chair."], ["Norb", "One more thing, Mother. BIG PASTA. What do you know?"], ["Mom", "I like the little bow ties, hon."], ["Norb", "...She doesn't know anything. If anyone saw which way they went, it's the woman who's never once looked away."]])
 				s.done("card")}},
 
 	{"id": "plate", "place": "pudding", "goal": "Ask Mrs. Hendershot what she saw", "sub": "Next door. She'll have the time, the plate, and an opinion.", "at": "pudding:@Mrs. Hendershot", "need": ["plate"],
 		"on": {"@Mrs. Hendershot": func() -> void:
-			await g.talk([["Mrs. Hendershot", "9:02 AM. Beige car. Two men, beige. They parked PROPERLY. I didn't like it."], ["Norb", "Did you get the plate?"], ["Mrs. Hendershot", "I got a photo, a sketch, and a rubbing."], ["Norb", "Show me EVERYTHING."]])
+			await g.talk([["Mrs. Hendershot", "9:02 AM. Beige car. Two men, beige. They parked PROPERLY. I didn't like it."], ["Norb", "Did you get the plate?"], ["Mrs. Hendershot", "I got a photo, a sketch, and a rubbing. And I don't like what they SAY."], ["Norb", "Show me EVERYTHING."]])
 			var saw := await g.play(FirstGames.play("numberplate"))
-			await g.talk(([["Mrs. Hendershot", "It took ME one look, dear. But I've had the practice."]] if saw < 0.7 else []) + [["Norb", "\"N0T-1.\" ...NOT ONE. Not one WHAT?"], ["Mrs. Hendershot", "I've got it written down here too, dear. In ink. With the time."], ["Norb", "You had it written down?"], ["Mrs. Hendershot", "You were enjoying yourself."], ["Norb", "...Ida, you're wasted on begonias."],
+			await g.talk(([["Mrs. Hendershot", "There. You only had to look at it properly, dear."]] if saw < 0.7 else []) + [["Norb", "\"N0T-1.\" ...NOT ONE. Not one WHAT?"], ["Mrs. Hendershot", "That's what I made it, dear. I thought it was my glasses. I've had them cleaned twice."], ["Norb", "It isn't your glasses, Ida."], ["Mrs. Hendershot", "...Well. That's nice to know. One does wonder."], ["Norb", "You're wasted on begonias."],
 				["Mrs. Hendershot", "They went out to Route 9. By the mattress stores."], ["Norb", "...The mattress stores."], ["Mrs. Hendershot", "Two of them. Side by side. I've watched for thirty years and I've never seen anybody carry out a mattress. Not in daylight, dear."], ["Norb", "I KNEW it. I've ALWAYS known it. I've got a PAMPHLET."], ["Mrs. Hendershot", "Will you take a cookie for the bus?"], ["Norb", "There's no TIME."], ["Mrs. Hendershot", "No. Well. They keep, dear."]])
 			s.done("plate")}},
 
@@ -159,7 +160,7 @@ func steps() -> Array:
 			await g.talk([["Norb", "There's a card in the pocket. \"WALK. DON'T RUN. DON'T SNEAK. DON'T EXPLAIN THINGS.\" ...Oh, this is going to be HARD."]])
 			s._check()}},
 
-	{"id": "blend", "place": "bunker", "back": "cloak", "goal": "Find out where they keep my file", "sub": "Department of Denials. Walk like a normal person. Don't run, and DON'T sneak.", "at": "@Agent Ecru", "need": ["blend"],
+	{"id": "blend", "place": "bunker", "back": "cloak", "goal": "Find out where they keep my reports", "sub": "Department of Denials. Walk like a normal person. Don't run, and DON'T sneak.", "at": "@Agent Ecru", "need": ["blend"],
 		"cast": func() -> void:
 			patrol()
 			agents([["Agent Ecru", 27.4, 13.6, 0, "stand"], ["Agent Oatmeal", 22.6, 8.0, 200, "sit"], ["Agent Fawn", 31.0, 12.2, 200, "sit"]]),
@@ -271,12 +272,12 @@ func steps() -> Array:
 			await say("Agent Taupe", "We definitely don't have a photo. And I'm definitely not leaving it on this table while I look at the ceiling.")
 			g.hush()
 			await g.wait(0.7)
-			await say("Norb", "\"PUDDING LANES, 1989. NOTHING HAPPENED.\" It's a photo of the bowling alley. At night. It's GLOWING.")
+			await say("Norb", "\"PUDDING LANES. A THURSDAY, 1989. NOTHING HAPPENED.\" It's a photo of the bowling alley. At night. It's GLOWING.")
 			await say("Norb", "\"Nothing\" is underlined. Twice.")
 			g.clue("beige")
 			await say("Agent Taupe", "We can't stop anything, you know. There are only nine of us, and one of us is a plant.")
 			s.score("cozy")
-			await say("Agent Beige", "But you keep writing. Every week. And as long as somebody's asking, they have to keep paying us to say no.")
+			await say("Agent Beige", "But you keep writing. And as long as somebody's asking, they have to keep paying us to say no.")
 			await say("Agent Beige", "Here's your mouse. We cleaned it. We only wanted to see where the MAGIC happened.")
 			g.give("mouse")
 			await say("Norb", "Eleven years. I thought nobody was...")

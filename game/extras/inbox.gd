@@ -89,7 +89,7 @@ static func tick(g: Game, dt: float) -> void:
 	_next -= dt
 	if _next > 0.0: return
 	_next = 4.0
-	if g.robot or g.busy > 0 or g.norb == null or g.place == null or g.place.key != "basement" or not g.story.cases_open(): return
+	if g.robot or g.busy > 0 or g.norb == null or g.place == null or g.place.key != "basement" or not g.story.cases_open() or g.story.at_least("card") and not g.story.at_least("busride"): return # and there's no reading it without a mouse
 	mail(g.story)
 	var n: int = box().came.size()
 	if n <= int(box().get("told", 0)): return
