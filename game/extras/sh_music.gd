@@ -17,7 +17,7 @@ const FACTS := ["A piano's got about twenty tons of pull in it. It's just standi
 const HELLO := [["Inez", "Don't touch the cymbals."], ["Norb", "I wasn't going to."], ["Inez", "You were looking at them. That's how it begins."], ["Norb", "What do you sell?"], ["Inez", "Hope, mainly. And strings."], ["Norb", "I don't play anything."], ["Inez", "Everybody plays something. Some people haven't been introduced."]]
 const TALK := [
 	[["Inez", "A man bought a trumpet on Saturday. On Sunday, his neighbor bought a drum kit."], ["Norb", "And on Monday?"], ["Inez", "On Monday, their wives came in together. I sold them earplugs."]],
-	[["Norb", "Is there a note so low that nobody can hear it?"], ["Inez", "There's plenty."], ["Norb", "Then how do you know they're THERE?"], ["Inez", "The dog leaves."]],
+	[["Norb", "Is there a note so low that nobody can hear it?"], ["Inez", "There's plenty."], ["Norb", "Then how do you know they're there?"], ["Inez", "The dog leaves."]],
 	[["Inez", "I had a band once. The Quiet Neighbors. We played one night."], ["Norb", "What happened?"], ["Inez", "We won."], ["Inez", "There was nowhere to go from there."]],
 	[["Norb", "My father had a harmonica. He only knew the one song."], ["Inez", "Which one?"], ["Norb", "I don't know. He only knew the first half."], ["Inez", "Hum it."], ["Norb", "..."], ["Inez", "...That's a real one, kid. I know the rest. You come back when you want it."]],
 	[["Inez", "Everybody who picks up a guitar in here plays the same seven notes."], ["Norb", "Maybe it's a MESSAGE."], ["Inez", "It is. It says, \"I am sixteen.\""]]]

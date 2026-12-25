@@ -13,7 +13,7 @@ static func go(g: Game) -> void:
 	await g.say("Wanda", "I've changed that bulb nine times this year, sugar. There was never a thing wrong with it.")
 	await g.say("Norb", "...That's STRANGE.")
 	await g.say("Wanda", "I keep the candles under the register now. It saves me a trip.")
-	await g.say("Norb", "You KNEW?")
+	await g.say("Norb", "You knew?")
 	await g.say("Wanda", "He tips double on his birthday, hon. What'd you wish for?")
 	await g.say("Norb", "Whipped cream.")
 	await g.say("Wanda", "It's right behind you.")

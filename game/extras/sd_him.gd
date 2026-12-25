@@ -58,7 +58,7 @@ const WHO := {
 		"says": [["Rosalind Tibbs", "It's a printer's term. It's cheaper than a name. I charge by the letter."], ["Norb", "It's LONGER than a name."], ["Rosalind Tibbs", "That depends on the name."], ["Norb", "This is YOUR type. That's your E. It leans."], ["Rosalind Tibbs", "..."], ["Rosalind Tibbs", "I went over it nine times, that note. There isn't a hair out of place."], ["Norb", "Why nine?"], ["Rosalind Tibbs", "Because if he ever did see it, he'd check."]],
 		"own": [["Rosalind Tibbs", "Mine's the first one off the press. It's in a frame."]], "got": "He checks things for MISTAKES. I think I'd get along with him.", "short": "He checks everything. Twice."},
 	"Tansy": {"of": "sd_hydrants", "id": "", "at": "", "where": "Tansy, at her window on Biscuit Street",
-		"says": [["Tansy", "COAT! I can't talk to you! I'm not even HERE!"], ["Norb", "Do you know him or DON'T you?"], ["Tansy", "He's in my log! He's in it more than ANYBODY!"], ["Norb", "What does he do?"], ["Tansy", "He walks up and down, and he helps people, and then he says he WASN'T!"], ["Norb", "That's very suspicious."], ["Tansy", "It's the best bit of my whole DAY!"]],
+		"says": [["Tansy", "COAT! I can't talk to you! I'm not even HERE!"], ["Norb", "Do you know him or don't you?"], ["Tansy", "He's in my log! He's in it more than ANYBODY!"], ["Norb", "What does he do?"], ["Tansy", "He walks up and down, and he helps people, and then he says he WASN'T!"], ["Norb", "That's very suspicious."], ["Tansy", "It's the best bit of my whole DAY!"]],
 		"own": [["Tansy", "Mine's in the LOG! It's page one!"]], "got": "He helps people, and then he says he WASN'T. What's his angle?", "short": "He goes around helping people, and then he denies it."},
 }
 const THEORY := ["They're VOTING on me", "They're moving the TOWN", "They've got a NEWER one"]
@@ -77,14 +77,14 @@ const MOM_SAYS := [
 ## What each of them says there, and where they stand: [how far across, how far down, which way they face].
 const THERE := {
 	"Mom": [11.0, 35.8, 20, [["Mom", "There's tenders. There's a lot of tenders."], ["Norb", "Who ordered all these?"], ["Mom", "Nobody ordered them, hon. I said bring a dish. Everybody brought the same dish."]]],
-	"Some Kid": [14.6, 34.6, 0, [["Some Kid", "It's NOT a party."], ["Norb", "I can see that. It's on the banner."], ["Some Kid", "I painted it. So you wouldn't be scared."], ["Norb", "..."], ["Norb", "It's very clear LETTERING."]]],
+	"Some Kid": [14.6, 34.6, 0, [["Some Kid", "It's NOT a party."], ["Norb", "I can see that. It's on the banner."], ["Some Kid", "I painted it. So you wouldn't be scared."], ["Norb", "...It's very clear LETTERING."]]],
 	"Gunnar": [7.4, 36.4, 70, [["Gunnar", "Greta sends these. From the sofa."], ["Norb", "They're the smallest flowers I ever saw."], ["Gunnar", "You did not see them."], ["Norb", "See what?"], ["Gunnar", "Good. She'll be very happy."]]],
 	"Ansel": [16.2, 36.6, 250, [["Ansel", "I'm on the bell. You take all the time you want. I did."], ["Norb", "How long have I had?"], ["Ansel", "Two minutes. I've stopped it a couple of times. I've got the knack of that."]]],
 	"Delmar Fitch": [8.4, 39.6, 120, [["Delmar Fitch", "How's this?"], ["Norb", "That's very good wiggling."], ["Delmar Fitch", "Forty-six years since the last time I had a crowd to do it with. I pulled something."]]],
 	"Harlan": [18.0, 38.0, 300, [["Harlan", "He's off duty. He's said hello to everybody. Some of them twice."], ["Norb", "Did anybody get past him?"], ["Harlan", "Just the one fella. He had a hat on. Colonel says we're not to mention it."]]],
 	"Clement Abernathy": [5.6, 38.6, 80, [["Clement Abernathy", "Don't turn around. I've got you just where I want you."], ["Norb", "Is it a good one?"], ["Clement Abernathy", "You're about the size of a pea, and there's a whole town around you."], ["Clement Abernathy", "I've got plenty of you, young man."]]],
 	"Ms. Whitlock": [13.4, 40.4, 170, [["Ms. Whitlock", "They've each brought one question. I've told them, just the one."], ["Norb", "Is it \"WHY\"?"], ["Ms. Whitlock", "It's nearly always \"why\"."]]],
-	"Oscar": [12.4, 41.2, 150, [["Oscar", "Are you scared?"], ["Norb", "..."], ["Norb", "A bit. Yes."], ["Oscar", "You can hold on to the chair. I tried it. It's a good one."]]],
+	"Oscar": [12.4, 41.2, 150, [["Oscar", "Are you scared?"], ["Norb", "A bit. Yes."], ["Oscar", "You can hold on to the chair. I tried it. It's a good one."]]],
 	"Priya": [14.4, 41.4, 190, [["Priya", "How do you KNOW it's for you?"], ["Norb", "It says \"you-know-who\". And everybody DID."], ["Priya", "That's good evidence."], ["Norb", "It's the best I've ever HAD."]]],
 	"Percy Ludlow": [9.6, 34.8, 10, [["Percy Ludlow", "Good evening, nobody."], ["Norb", "Good evening, nobody."], ["Percy Ludlow", "We were forty-one at supper last night. I had to buy a second pot."], ["Norb", "Did any of them ask about the door?"], ["Percy Ludlow", "One. I told him it's where we keep people who ask."]]],
 	"Rosalind Tibbs": [6.8, 40.6, 100, [["Rosalind Tibbs", "Sixteen notes, and not one mistake in them. Except for leaving you off. And we meant that one."], ["Norb", "It's the nicest type I've ever been left OUT in."]]],
@@ -96,7 +96,7 @@ const THERE := {
 	"Officer Tweed": [19.2, 40.0, 280, [["Officer Tweed", "You've been standing there for four minutes, sir."], ["Norb", "I'm IDLING."], ["Officer Tweed", "I can hear that. Carry on."]]],
 	"Kip": [3.6, 38.0, 80, [["Kip", "I just happened to be going by."], ["Roxanne", "He's been ready since three. He ironed his pants."], ["Kip", "They were already ironed."]]],
 	"Roxanne": [3.4, 39.6, 80, [["Roxanne", "I brought a pie. It's not for you. All right, it's for you. Don't make a face."], ["Norb", "This is my FACE."], ["Roxanne", "Well, put some pie in it."]]],
-	"Odessa": [8.2, 42.8, 140, [["Odessa", "A fella named Rick sends his regards."], ["Norb", "..."], ["Norb", "I hear he's very BUSY."], ["Odessa", "He was a nice man. He never once corrected me."]]],
+	"Odessa": [8.2, 42.8, 140, [["Odessa", "A fella named Rick sends his regards."], ["Norb", "...I hear he's very BUSY."], ["Odessa", "He was a nice man. He never once corrected me."]]],
 }
 const OF := {"Oscar": "sd_career", "Priya": "sd_career", "Gladys": "sd_hydrants", "Roberta": "sd_stand", "Virgil": "sd_misprint", "Alma": "sd_misprint", "Officer Tweed": "sd_ticket", "Kip": "sd_knock", "Roxanne": "sd_knock", "Odessa": "sd_sender"} # the rest are in WHO
 
@@ -390,7 +390,7 @@ static func _meet(s: Story, who: String) -> void:
 		var on := "Ansel" if "Ansel" in guests() else "Mom"
 		Sound.play("bell")
 		sub()["bell"] = true
-		await _say(g, [[on, "That's your four, son. No hard feelings." if on == "Ansel" else "That's four minutes, hon. You did very well."], ["Norb", "..."], ["Norb", "I could GO. Nobody'd mind. That's the whole point of it."], ["Norb", "...There's some of them I haven't got to YET."]])
+		await _say(g, [[on, "That's your four, son. No hard feelings." if on == "Ansel" else "That's four minutes, hon. You did very well."], ["Norb", "I could GO. Nobody'd mind. That's the whole point of it."], ["Norb", "...There's some of them I haven't got to YET."]])
 		Sides.found(g, SIDE.id, "That was the bell. The chair's by the gate, when I want to go.")
 	elif list("met").size() == guests().size(): await g.talk([["Norb", "That's all of them. I STARTED some of those."]])
 	G.save()
@@ -429,7 +429,7 @@ static func _sit(s: Story) -> void:
 		g.norb.pose = "sit"
 		g.cam(at(p, MID + Vector2(2.4, 1.4)), 9.0)
 		await g.wait(1.0)
-		await _say(g, [["Norb", "There."], ["Mom", "Comfortable, hon?"], ["Norb", "There's a lot of people."], ["Mom", "There are, aren't there?"], ["Norb", "..."], ["Norb", "I'll have that plate now."]])
+		await _say(g, [["Norb", "There."], ["Mom", "Comfortable, hon?"], ["Norb", "There's a lot of people."], ["Mom", "There are, aren't there?"], ["Norb", "...I'll have that plate now."]])
 		await g.wait(0.8)
 	g.loose()
 	await _home(g, i == 0)
@@ -466,7 +466,7 @@ static func _home(g: Game, sat: bool) -> void:
 	g.ui.fade(0.0, 0.4)
 	await g.wait(0.6)
 	Sound.play("paper")
-	await g.talk([["Norb", "There were sixteen notes. That's what it says in the corner. \"16 PRINTED.\" And everybody's still got THEIRS. Mother's is on the refrigerator."], ["Norb", "So who dropped this one?"], ["Norb", "It's got pencil on the back, too. It's very small."], ["Norb", "\"GO ON.\""], ["Norb", "..."], ["Norb", "I know everybody's handwriting. I've got samples."], ["Norb", "I don't know THIS one."]])
+	await g.talk([["Norb", "There were sixteen notes. That's what it says in the corner. \"16 PRINTED.\" And everybody's still got THEIRS. Mother's is on the refrigerator."], ["Norb", "So who dropped this one?"], ["Norb", "It's got pencil on the back, too. It's very small."], ["Norb", "\"GO ON.\""], ["Norb", "I know everybody's handwriting. I've got samples."], ["Norb", "I don't know THIS one."]])
 	g.cam_back()
 	Sides.finish(g, SIDE.id)
 	Purse.earn(g, 16, "They passed a hat around. Not MINE. Nobody mentioned mine.")

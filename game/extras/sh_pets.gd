@@ -14,14 +14,14 @@ const NEWS := {"sh_pt": {"when": ["card", 7], "in": "pudding", "thing": "sh_pt_d
 const MEDALS := {"sh_names": ["What's In A Name", "Eight of them. They all went home with somebody. They all took the NAME.", "Name eight animals at Fur The Time Being."]}
 const FACTS := ["A guinea pig's not a pig, and it's not from Guinea. It's got the most successful cover story in the ANIMAL KINGDOM.", "Hamsters run five miles a night. They're not going nowhere. They're going the SAME PLACE, very thoroughly.",
 	"A rabbit can see behind itself. You've never once snuck up on a rabbit. It was being POLITE.", ["@Marlow", "They talk to every animal by its first name. If it doesn't have one, they say \"friend\". It's a good SYSTEM."], ["@Marlow", "They only sell to people who look at the animal before they look at the price."]]
-const HELLO := [["Marlow", "Hi! Are you here for somebody?"], ["Norb", "I'm just looking."], ["Marlow", "So are they."], ["Norb", "..."], ["Norb", "They're ALL looking."], ["Marlow", "You've got a good face. They like a hat."],
+const HELLO := [["Marlow", "Hi! Are you here for somebody?"], ["Norb", "I'm just looking."], ["Marlow", "So are they."], ["Norb", "...They're ALL looking."], ["Marlow", "You've got a good face. They like a hat."],
 	["Marlow", "Are you any good with names? I've got a hamster I've been calling \"the hamster\" since last week, and I can feel him minding."]]
 const TALK := [
 	[["Marlow", "A man wanted something that wouldn't need feeding, walking or looking at."], ["Norb", "What did you sell him?"], ["Marlow", "I drew him a cat."]],
 	[["Norb", "Do they know what we're saying?"], ["Marlow", "They know the word \"dinner\". The rest is just weather."], ["Norb", "That's how I get through FAMILY EVENTS."]],
 	[["Marlow", "The tortoise is sixty. He's had four owners. He's outlived two of them."], ["Norb", "What does he say about it?"], ["Marlow", "Nothing yet."]],
 	[["Norb", "I've got a cat at home. Well. He's got me."], ["Marlow", "What's he like?"], ["Norb", "He sits on the evidence."], ["Marlow", "All of it?"], ["Norb", "He knows which bits MATTER."]],
-	[["Marlow", "A little girl came in every day for a month to see one rabbit. Didn't say a word."], ["Norb", "And then?"], ["Marlow", "Her dad came in. He said, \"I hear there's a rabbit.\" It was all packed. It had been packed since the first Monday."], ["Norb", "...Did she say something THEN?"], ["Marlow", "She said, \"He hops to the left.\" He does, too."]]]
+	[["Marlow", "A little girl came in every day for a month to see one rabbit. Didn't say a word."], ["Norb", "And then?"], ["Marlow", "Her dad came in. He said, \"I hear there's a rabbit.\" It was all packed. It had been packed since the first Monday."], ["Norb", "...Did she say something then?"], ["Marlow", "She said, \"He hops to the left.\" He does, too."]]]
 ## [id, what it is, the names on offer, who takes it home. %s is the name]
 const PETS := [
 	["ham", "It's a hamster. He's got one cheek full, and he's not saying what's in it.", ["Agent Cheeks", "Kevin", "The Accountant"], "\"%s\" went home with a dentist. He says they've got a lot to talk about."],

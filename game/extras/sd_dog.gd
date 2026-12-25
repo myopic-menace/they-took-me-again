@@ -19,13 +19,13 @@ const STOPS := [[213.4, 37.0, "outside the pet shop, on Maple Street"], [195.0, 
 const PACE := 2.7
 const SAYS := [
 	[],
-	[["Bruno", "Ten after ten! You could set a watch by him!"], ["Norb", "Is he a REGULAR?"], ["Bruno", "Fourteen years. One bone. He used to bring a fella. Now he brings himself."], ["Norb", "And who PAYS?"], ["Bruno", "There's a quarter in his collar. Every morning. I don't know who puts it there. I read three mysteries a week, chief, and I don't KNOW."], ["Norb", "A quarter. In the collar. That's a DEAD DROP. With a live DOG."]],
+	[["Bruno", "Ten after ten! You could set a watch by him!"], ["Norb", "Is he a regular?"], ["Bruno", "Fourteen years. One bone. He used to bring a fella. Now he brings himself."], ["Norb", "And who pays?"], ["Bruno", "There's a quarter in his collar. Every morning. I don't know who puts it there. I read three mysteries a week, chief, and I don't KNOW."], ["Norb", "A quarter. In the collar. That's a DEAD DROP. With a live DOG."]],
 	[["Norb", "It's the fire hydrant. In front of the FIRE HOUSE. He's looking at it."], ["Norb", "He's looking at the firemen."], ["Norb", "He nodded. And he walked AROUND it."], ["Norb", "He looked both ways, and then he looked at ME. Somebody TRAINED him."]],
-	[["Norb", "He's not getting up on the bench. He's sitting NEXT to it. Right at the one end."], ["Norb", "He's looking at the seat. There's nobody IN it."], ["Norb", "..."], ["Norb", "I sat down in it, to see. He got up, and he looked at me, and he moved over. He was very nice about it."], ["Norb", "It isn't MY seat."]],
+	[["Norb", "He's not getting up on the bench. He's sitting NEXT to it. Right at the one end."], ["Norb", "He's looking at the seat. There's nobody IN it."], ["Norb", "I sat down in it, to see. He got up, and he looked at me, and he moved over. He was very nice about it."], ["Norb", "It isn't MY seat."]],
 	[],
 ]
 const ON_THE_WAY := ["He looked back. He's checking that I'm KEEPING UP.", "He stopped at the curb. He looked both ways. He looked at ME till I did it.", "I said, \"Who do you work for?\" He's not a talker. GOOD."]
-const HANDS := [["Norb", "He's put the leash down. He's put it down on my SHOE."], ["Norb", "He's looking at me. He's looking at the leash."], ["Norb", "No. I'm TAILING you. You can't just..."], ["Norb", "..."], ["Norb", "I've got the leash."]]
+const HANDS := [["Norb", "He's put the leash down. He's put it down on my SHOE."], ["Norb", "He's looking at me. He's looking at the leash."], ["Norb", "No. I'm TAILING you. You can't just..."], ["Norb", "...I've got the leash."]]
 const HELD := ["He gave it a little tug. I said SORRY.", "A lady went by. She said, \"Aren't you being GOOD?\" She was looking at ME.", "I stopped to read a license plate. He waited. Then he COUGHED."]
 const WHOSE := ["A SPY'S. He's making the rounds.", "HIS. He just likes it.", "Somebody's who can't come."]
 const AS := ["Family", "A visitor", "His doctor"]
@@ -35,9 +35,9 @@ const BOOK := [
 	[["Norb", "\"NAME: DR. COLONEL.\""], [HIM, "He did do six weeks of school."], ["Norb", "That's more than some of them. He's signed it. You can't READ it. So that's going to hold up."]],
 ]
 const AFTER := [
-	[[HIM, "We did the whole route on Saturday. It took us till Sunday."], ["Norb", "Did you get to the BUTCHER?"], [HIM, "He came out to meet us. He'd shut the shop."]],
+	[[HIM, "We did the whole route on Saturday. It took us till Sunday."], ["Norb", "Did you get to the butcher?"], [HIM, "He came out to meet us. He'd shut the shop."]],
 	[["Norb", "Does he like it in here?"], [HIM, "He's got four laps. He only had the one, before."], [HIM, "Alma's been giving him her sandwich. He's playing her."]],
-	[[HIM, "He still goes off on his own, now and then. I don't ask."], ["Norb", "Do you want me to TAIL him?"], [HIM, "I'd say he'd want his privacy."]],
+	[[HIM, "He still goes off on his own, now and then. I don't ask."], ["Norb", "Do you want me to tail him?"], [HIM, "I'd say he'd want his privacy."]],
 ]
 const PATS := ["He's a very serious dog. He gave me one wag. I felt like I'd been PROMOTED.", "He's got a quarter in his collar. I didn't touch it. It's OPERATIONAL.", "He leaned on me. He's heavy. It's like being TRUSTED by a sofa."]
 
@@ -170,7 +170,7 @@ static func _look(s: Story) -> void:
 		g.bark(Fresh.of(HELD if has("holds") else ON_THE_WAY))
 		return
 	if Sides.at(SIDE.id) != Sides.ON:
-		await g.talk([["Norb", "Hello. Who are you WITH?"], ["Norb", "..."], ["Norb", "You've got your own leash. You're HOLDING it. In your mouth."], ["Norb", "There's a tag. \"COLONEL. IF FOUND, HE ISN'T LOST.\""], ["Norb", "He's looking at the clock across the street. Now he's looking at ME."], ["Norb", "He's going to be LATE for something."]])
+		await g.talk([["Norb", "Hello. Who are you with?"], ["Norb", "You've got your own leash. You're HOLDING it. In your mouth."], ["Norb", "There's a tag. \"COLONEL. IF FOUND, HE ISN'T LOST.\""], ["Norb", "He's looking at the clock across the street. Now he's looking at ME."], ["Norb", "He's going to be LATE for something."]])
 		Sides.begin(g, SIDE.id)
 		_on(g)
 		people(g.place)
@@ -223,10 +223,10 @@ static func _him(s: Story) -> void:
 		await g.talk([[HIM, "Not in front of the window, son. I'm expecting somebody."]])
 		return
 	g.lock()
-	await g.talk([["Norb", "Is that your DOG?"], [HIM, "Colonel. How was he? I had him at ten twenty-nine. He's usually ten thirty."], ["Norb", "I think I made him hurry."], [HIM, "Did he do the bench?"], ["Norb", "Four minutes. On the left."], [HIM, "..."], [HIM, "That's my boy."]] + ([] if not has("holds") else [["Norb", "He gave me the LEASH. At the fire house. I didn't ask for it."], [HIM, "Did he, now? He doesn't do that for just anybody."], [HIM, "He did it to me, the first day. I'd thought I was the one getting a dog."]]) + [
+	await g.talk([["Norb", "Is that your dog?"], [HIM, "Colonel. How was he? I had him at ten twenty-nine. He's usually ten thirty."], ["Norb", "I think I made him hurry."], [HIM, "Did he do the bench?"], ["Norb", "Four minutes. On the left."], [HIM, "..."], [HIM, "That's my boy."]] + ([] if not has("holds") else [["Norb", "He gave me the LEASH. At the fire house. I didn't ask for it."], [HIM, "Did he, now? He doesn't do that for just anybody."], [HIM, "He did it to me, the first day. I'd thought I was the one getting a dog."]]) + [
 		[HIM, "Fourteen years, we did that walk. Then the hip went. They don't take dogs in here, so he's with my sister, on Maple. First morning, he went to the door at ten, same as ever, and picked the leash up himself."], [HIM, "She called me up. She said, \"He's gone without you.\" I said, \"No. He hasn't.\""], ["Norb", "..."],
-		["Norb", "And the QUARTER?"], [HIM, "I let it down on a string. Don't tell the butcher. He's enjoying it."],
-		["Norb", "Where does it SAY no dogs?"], [HIM, "On the door. \"NO PETS. VISITORS WELCOME, TEN TO FOUR. PLEASE SIGN THE BOOK.\""], ["Norb", "Well, he isn't a PET. He's got a schedule. He's got an ACCOUNT at the butcher's."], ["Norb", "He's a VISITOR. All he's got to do is sign the book. What'll I put him down as?"]])
+		["Norb", "And the quarter?"], [HIM, "I let it down on a string. Don't tell the butcher. He's enjoying it."],
+		["Norb", "Where does it say no dogs?"], [HIM, "On the door. \"NO PETS. VISITORS WELCOME, TEN TO FOUR. PLEASE SIGN THE BOOK.\""], ["Norb", "Well, he isn't a PET. He's got a schedule. He's got an ACCOUNT at the butcher's."], ["Norb", "He's a VISITOR. All he's got to do is sign the book. What'll I put him down as?"]])
 	var i := await g.ask(AS)
 	g.hush()
 	g.ui.fade(1.0, 0.5)
