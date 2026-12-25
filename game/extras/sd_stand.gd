@@ -188,7 +188,7 @@ static func _back(s: Story) -> void:
 	came.call(MAN)
 	if p.folk.has(MAN): g.face(g.norb, p.folk[MAN])
 	g.cam(at + Vector3(0.4, 0.3, 1.4), 8.0)
-	Sound.play("click", -4.0)
+	Sound.play("tick", -4.0)
 	await g.talk([[MAN, "That's a stand."], ["Norb", "It's FURNITURE. Ask City Hall."], [MAN, "That's a sale."], ["Norb", "It's a JAR. Ask the hospital."], [MAN, "Hm."], [MAN, "Then I'll just watch. If I see two people waiting, it's a bus stop, and I shut it."]])
 	for k: String in ["Roberta", "Nurse Ginny", "Virgil"]: came.call(k)
 	Sound.play("steps", -6.0)
