@@ -291,7 +291,7 @@ static func bunker(p: Place) -> void:
 	p.put("beigebox", 38.4, 7.0, 0, {"t": "BIG KITE", "px": 0.11}, u("boxkite2", "Box marked BIG KITE", "It's humming. Kites don't hum. They flutter."))
 	p.put("tubepod", 40.4, 7.0, 0, {"of": "gnome"}, u("notgnome", "Gnome in a tube", "The label says \"DEFINITELY A GNOME\". Now I'm not sure."))
 	p.put("saucer", 42.6, 11.6, 0, {}, u("notsaucer", "\"Large dinner plate\"", "\"LARGE DINNER PLATE. FELL OFF A SHELF. IN NEW MEXICO.\"", {"s": 0.32, "reach": 2.0}))
-	p.put("golfballs", 38.0, 13.6, 0, {}, u("golfballs", "Crate of golf balls", "Four thousand golf balls. From ABOVE. The clown. The clown is an INTAKE."))
+	p.put("golfballs", 38.0, 13.6, 0, {}, u("golfballs", "Crate of golf balls", "Four thousand golf balls. It says \"NOT GOLF BALLS\" on the side. They're from ABOVE. The clown. The clown is an INTAKE."))
 	p.put("mannequin", 45.2, 7.2, 0, {}, u("notme", "Mannequin", "It's me. It's a me. The label says \"WEATHER BALLOON (LOCAL)\"."))
 	p.put("tube", 41.0, 11.0, 0, {"lc": "ffeccc", "e": 1.3}, {"free": true})
 	# cloakroom

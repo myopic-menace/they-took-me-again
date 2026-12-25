@@ -80,7 +80,7 @@ static func prop(kind: String, m: Kit.Mesher, _o: Dictionary) -> bool:
 	if kind != "ho_string": return false
 	m.size = Vector3(11, 0.6, 12)
 	var way := [Vector3(-3.8, 0.42, 5.9), Vector3(0.2, 0.34, 5.6), Vector3(5.4, 0.42, 5.6), Vector3(5.4, 0.32, 0.0), Vector3(5.4, 0.42, -5.6), Vector3(6.2, 0.86, -6.4)] # out along the front, and up the side to the back
-	for i in way.size() - 1: m.bar(way[i], way[i + 1], 0.03, Color("f4f0e0"))
+	for i in way.size() - 1: m.bar(way[i], way[i + 1], 0.03, Color("d8483a"), 0, 0.04) # red, or it's lost in the snow
 	for i: int in [2, 4]:
 		m.bar(Vector3(way[i].x, 0, way[i].z), way[i] + Vector3(0, 0.1, 0), 0.05, Color("b08a5a")) # he's done the corners with rulers
 	return true
