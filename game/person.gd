@@ -796,6 +796,10 @@ func _hat(m: Kit.Mesher, hat: String, y: float) -> void:
 			for i in 6:
 				var a := i * TAU / 6
 				m.bar(Vector3(cos(a) * 0.145, y + 0.05, sin(a) * 0.145), Vector3(cos(a) * 0.165, y + 0.15, sin(a) * 0.165), 0.035, Color("e8b83a"), 0, 0.1, 5, 0.006)
+		"visor": # open on top
+			var c := _c("hat_c", "f0ece0")
+			m.cyl(Vector3(0, y - 0.045, -0.01), 0.166, 0.162, 0.05, c, 0, 0, 18)
+			m.soft(Vector3(0, y - 0.03, 0.2), Vector3(0.24, 0.022, 0.17), 0.02, c.darkened(0.12))
 		"bucket": # it's pulled well down
 			var c := _c("hat_c", "7a8252")
 			m.cyl(Vector3(0, y - 0.03, 0), 0.24, 0.18, 0.055, c, 15, 0, 18).cyl(Vector3(0, y + 0.02, 0), 0.182, 0.145, 0.12, c, 15, 0, 16)
