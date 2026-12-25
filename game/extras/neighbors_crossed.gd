@@ -74,6 +74,12 @@ const TALES := {
 }
 
 
+## The Sheriff's got an opinion on how he sounded. It's kinder if he did it well.
+static func told(id: String, n: int, lines: Array) -> Array:
+	if id != "spoon" or n != 6 or float(Neighbors.box().get("spoon_voice", 0.0)) < 0.85: return lines
+	return lines.map(func(l: Array) -> Array: return [l[0], str(l[1]).replace("Terrible voice.", "Voice like a church basement.")])
+
+
 ## What's left behind when they're over.
 static func furnish(p: Place, add: Callable, over: Callable, _said: Callable) -> void:
 	if p.key != "pudding": return

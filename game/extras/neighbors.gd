@@ -122,7 +122,7 @@ static func hello(s: Story, who: String) -> bool:
 	var g := s.g
 	if id == "dog" and n == 4: await _bury(g)
 	g.face(g.place.folk[who], g.norb)
-	await s._case_talk(part[1])
+	await s._case_talk(NeighborsCrossed.told(id, n, part[1]))
 	if part.size() > 2:
 		g.lock()
 		var i := await g.ask(part[2])
@@ -130,6 +130,7 @@ static func hello(s: Story, who: String) -> bool:
 		g.loose()
 		box()["%s_%d" % [id, n]] = i
 		await s._case_talk(part[3][i])
+	if id == "spoon" and n == 5: await NeighborsSpoon.go(g)
 	box()[id] = n + 1
 	box()["t_" + id] = G.seconds + (3.0 if not over(id) and _warm(id) else GAP)
 	box()["breath"] = G.seconds + BREATH
