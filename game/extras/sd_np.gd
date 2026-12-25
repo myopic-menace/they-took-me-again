@@ -33,7 +33,7 @@ const WHO := {
 	"Ansel": {"of": "sd_key", "id": "@Ansel", "at": "sh_ck_door", "where": "Ansel, at the clock shop",
 		"says": [["Ansel", "N.P.? Oh! That's... Norman. Pendulum."], ["Norb", "You read that off the CLOCK behind you."], ["Ansel", "It's a big family."], ["Norb", "What's that one for? You've painted four minutes on it. In RED."],
 			["Ansel", "Well, that's how long he stays, at a thing. Somebody's to ring a bell, and then he can go home, and no hard feelings."], ["Norb", "Who goes to a thing for FOUR MINUTES?"], ["Ansel", "I thought it was plenty. I'm generally not there yet."]],
-		"own": [["Ansel", "Mine's here somewhere. I'd put it down as half past."]], "got": "He stays four minutes. They're going to ring a BELL for him, so he can leave.", "short": "He never stays more than four minutes."},
+		"own": [["Ansel", "Mine's here somewhere. I'd put it down as SEVEN. In pen."]], "got": "He stays four minutes. They're going to ring a BELL for him, so he can leave.", "short": "He never stays more than four minutes."},
 	"Delmar Fitch": {"of": "sd_four", "id": "@Delmar Fitch", "at": "@Delmar Fitch", "where": "Delmar, at the football field",
 		"says": [["Delmar Fitch", "That's football. N.P. No Pass."], ["Norb", "\"Everybody but no pass\"?"], ["Delmar Fitch", "It was a confusing game."], ["Norb", "What are you doing with your HANDS?"], ["Delmar Fitch", "Practicing. He can't take clapping. It goes off all around him. So we're not to clap, we're to do this. With the fingers."],
 			["Norb", "(It's a whole man, wiggling his fingers at me, and there's no noise at all.)"], ["Norb", "(...It's actually very nice.)"]],
@@ -283,7 +283,7 @@ static func _collar(s: Story) -> void:
 	var l := list("asked")
 	var lines: Array = [["Norb", "Mother. I'm looking for a man called N.P."], ["Mom", "...Are you, hon?"]]
 	for i in 3: lines.append(["Norb", WHO[l[i]].short])
-	lines += [["Mom", "He sounds nice."], ["Norb", "He's got no IDEA. The whole town's doing something on Wednesday, and they've all been told not to say a word to him. I think it's TERRIBLE. Somebody ought to find that poor man, and sit him down, and TELL him."],
+	lines += [["Mom", "He sounds nice."], ["Norb", "He's got no IDEA. The whole town's doing something on Wednesday, and they've all been told not to say a word."], ["Norb", "I think it's TERRIBLE. Somebody ought to find that poor man, and sit him down, and TELL him."],
 		["Mom", "..."], ["Mom", "Norbert. Look in your collar."], ["Norb", "What's my COLLAR got to do with it?"], ["Norb", "\"N.P.\" In red thread."], ["Mom", "I did that for camp."], ["Norb", "Why did you sew his name in MY..."], ["Norb", "..."], ["Norb", "..."], ["Norb", "N."], ["Norb", "P."], ["Mom", "There you go."],
 		["Norb", "It's ME. I'm the POOR GUY."], ["Norb", "What did I DO?"], ["Mom", "Not a thing, sweetie. But I promised, so that's all you're getting."], ["Norb", "Then I'll have to work it out. There's only three things it could BE."]]
 	g.lock()
