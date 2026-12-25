@@ -85,7 +85,7 @@ const TALES := {
 			[["Maxine", "I'll put that down as a yes."], ["Norb", "That's HOW they get you."]]]},
 		{"hi": [["Maxine", "Last one. \"Who's asking?\""], ["Norb", "YOU are."], ["Maxine", "No, that's the question. I don't know, either. They come in an envelope."], ["Norb", "They ALWAYS come in an envelope."]],
 			"ask": ["Follow the ENVELOPE", "Who reads the ANSWERS?"], "say": [
-			[["Maxine", "I did. It's from me. I mailed it in 2019, and then I moved."], ["Norb", "You've been surveying for YOURSELF?"], ["Maxine", "I wanted to know what people thought."]],
+			[["Maxine", "I did. It's from me. I mailed it in 2015, and then I moved."], ["Norb", "You've been surveying for YOURSELF?"], ["Maxine", "I wanted to know what people thought."]],
 			[["Maxine", "Nobody. They go in a room."], ["Norb", "Whose ROOM, Maxine?"], ["Maxine", "...It's my room."]]]},
 		{"hi": [["Maxine", "The results are in. Nine hundred people. I've worked out the most ordinary man in the county."], ["Norb", "Poor guy."], ["Maxine", "It's you."]],
 			"ask": ["Count it AGAIN", "...In EVERY way?"], "say": [

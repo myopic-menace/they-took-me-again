@@ -34,7 +34,7 @@ const TALKS := {
 	"Jogging Man": [
 		[["Norb", "You're in a hurry. WHO'S CHASING YOU?"], ["Jogging Man", "Nobody! It's for my health!"], ["Norb", "That's exactly what a CHASED man would say."]],
 		[["Jogging Man", "Can't stop! Heart rate!"], ["Norb", "What happens if you stop?"], ["Jogging Man", "I don't KNOW! I've never stopped!"]],
-		[["Norb", "How long have you been running?"], ["Jogging Man", "Since 2019!"], ["Norb", "What happened in 2019?"], ["Jogging Man", "A really big DOG!"]],
+		[["Norb", "How long have you been running?"], ["Jogging Man", "Since 2015!"], ["Norb", "What happened in 2015?"], ["Jogging Man", "A really big DOG!"]],
 		[["Norb", "The dog's gone. I looked."], ["Jogging Man", "He's GONE? ...Then who's been breathing on my neck?"]],
 		[["Jogging Man", "It was me. It was my own breath. I've been running from ME."], ["Norb", "How's that going?"], ["Jogging Man", "It's neck and neck!"]]],
 	"Lady With A Leash": [
