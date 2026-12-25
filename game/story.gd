@@ -2654,7 +2654,7 @@ func _four() -> Array:
 			"@Mom": func() -> void:
 				await g.talk([["Mom", "Don't get the mail, hon. I'll get the mail. I like the mail."], ["Norb", "...I bet you do."]])}},
 
-	{"id": "tail", "tune": "noir", "no_cases": true, "place": "pudding", "spot": "table", "turn": 180.0, "hour": 19.4, "goal": "Follow Mom to the bowling alley", "at": func() -> String: return "@Mom, bowling" if g.place.folk.has("Mom, bowling") and not g.robot else "lanesdoor", "need": ["tailed"], "mom_away": true, "verbs": {"tailcookie": "Look at the evidence"}, "on": {"tailcookie": _dead_drop},
+	{"id": "tail", "tune": "noir", "no_cases": true, "place": "pudding", "spot": "table", "turn": 180.0, "hour": 19.4, "goal": "Follow Mom to the bowling alley", "at": func() -> String: return "@Mom, bowling" if g.place.folk.has("Mom, bowling") and not g.robot else "lanesdoor", "need": ["tailed"], "mom_away": true, "verbs": {"tailcookie": "Look at the evidence"}, "on": {"tailcookie": _dead_drop, "@Mom, bowling": func() -> void: g.bark("If I say hello now, I'll never KNOW.")},
 		"cast": func() -> void: _mom_walk(),
 		"run": func() -> void:
 			g.norb.position = g.place.spots["porch"] + Vector3(-2.2, 0, -0.2)
