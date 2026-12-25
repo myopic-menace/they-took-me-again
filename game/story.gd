@@ -3572,6 +3572,7 @@ func _six() -> Array:
 			await g.walk(g.place.folk["Mom, bowling"], g.norb.position + Vector3(-0.9, 0, 0.9), 2.4) # where they can both be seen
 			g.face(g.place.folk["Mom, bowling"], g.norb)
 			g.face(g.norb, g.place.folk["Mom, bowling"])
+			score("mom")
 			await say("Mom, bowling", "You talked to a whole room, Norbert. With your eyes up.")
 			await say("Norb", "I told him about SUNDAY, Mom. I didn't have any notes.")
 			await say("Mom, bowling", "So. What now, honey? You can't stay down there forever.")

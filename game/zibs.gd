@@ -295,6 +295,7 @@ func steps() -> Array:
 	{"id": "z_barb", "hero": "Zib", "no_cases": true, "place": "con", "back": "stage", "goal": "Talk to Barb", "sub": "Contestant three. She's got a tray of something.", "at": "con:@Mom", "need": ["z_hanger"],
 		"cast": folk,
 		"on": {"@Mom": func() -> void:
+			s.score("mom") # nobody's told him who she is
 			await g.talk([["Mom", "You were robbed, sweetie. Have a lemon bar."], ["Zib", "I don't care about winning. I want PROOF. I've built a radio. It's nine years of work. And it only gets Dr. Lance."],
 				["Mom", "What've you got for an antenna, hon?"], ["Zib", "A fork."], ["Mom", "Oh, no. No, no. You want a coat hanger. Copper core. My son SWEARS by them. Here, have mine."],
 				["Zib", "You've got a SON? Does he like humans?"], ["Mom", "...He's never met enough of them to say."],

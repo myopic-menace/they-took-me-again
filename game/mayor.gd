@@ -185,6 +185,7 @@ func steps() -> Array:
 			var wheel: Props11.Ride = g.place.find_children("*", "", false, false).filter(func(n: Node) -> bool: return n is Props11.Ride and n.kind == "wheel")[0]
 			g.cam(wheel.board(["Norb", "Agent Taupe"], 3), 4.6)
 			Sound.play("whoosh")
+			s.score("noir")
 			await g.ui.fade(0.0, 0.6)
 			await say("Agent Taupe", "Nice evening. If you go in for those.")
 			await say("Norb", "I KNEW it. I knew you'd come. What do you want?")
