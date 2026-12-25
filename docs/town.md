@@ -29,7 +29,7 @@ Leaving the basement builds the whole town, so everything counts.
   metres, so what's off the screen costs nothing. One MultiMesh for the whole town is drawn whole, always.
 - Nothing goes over every thing or every person in town each frame. `g._about` has what's near him, `Life` only runs what's
   within 60 metres, and a `tick` starts with whatever sends it home soonest.
-- `place.path()` is quick to anywhere now (8 ms at worst, was 300), but it isn't free: ask once and keep the way, as `way.gd` does.
+- `place.path()` is quick to anywhere now (8 ms at worst, was 300), but it isn't free: ask once and keep the way.
 - When something's put down or taken away use `block` and `unblock`. `_mark_paths()` with nothing in it goes over all of town, 50 ms.
 - Whether there's a roof over a spot is in `place.open_air()`. Don't make another.
 - New pictures: WebP, `compress/mode=1` and `compress/lossy_quality=0.82` in the `.import` file, and no bigger than they're ever shown.
