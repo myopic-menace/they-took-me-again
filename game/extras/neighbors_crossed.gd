@@ -78,6 +78,8 @@ const TALES := {
 static func told(id: String, n: int, lines: Array) -> Array:
 	if id == "dish" and n == 0 and Sides.at("sd_dish") == Sides.DONE: # there's been one before
 		return lines.slice(0, 1) + [["Norb", "ANOTHER dish. That's TWO. There's a NETWORK."], ["Wanda", "It's a small town, sugar. There's about four dishes."]] + lines.slice(1)
+	if id == "wave" and n == 5 and float(Neighbors.box().get("wave_hose", 0.0)) >= 0.6:
+		return lines + [["Mom", "He waved on Wednesday, too. There wasn't a cloud in the sky. You were very good, sweetie."], ["Norb", "...I was in BED on Wednesday."], ["Mom", "You were in the hedge, hon."]]
 	if id == "don" and n == 6 and Neighbors.box().has("don_chair"):
 		return lines + ([["Sheriff Buckley", "That was good advice he gave, the other afternoon. Hardly said a word. He looked shorter."]] if float(Neighbors.box().don_chair) >= 0.8 else [["Sheriff Buckley", "He had an off afternoon last week. Folks said he wouldn't stop talking."], ["Norb", "Maybe he had a lot to SAY."]])
 	if id != "spoon" or n != 6 or float(Neighbors.box().get("spoon_voice", 0.0)) < 0.85: return lines
