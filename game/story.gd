@@ -355,6 +355,7 @@ func _use(id: String) -> void:
 		await on[id].call()
 		_check()
 		return
+	if c != "" and Sides.on(G.follow) and await Sides.first(self, id): return # what he's following comes before a case that could wait
 	if c == "petty":
 		await Petty.use(self, id)
 		return

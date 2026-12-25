@@ -17,9 +17,9 @@ const FACTS := ["In every photograph ever taken, there's somebody missing. It's 
 const SHOTS := [
 	{"from": [96.5, 45.6], "to": [96.5, 29.5], "him": [92.2, 31.0], "back": "\"The square. Sunday.\"", "says": [["Norb", "It lines up. The statue, and the lamp, and the curb. She was standing right HERE."], ["Norb", "There's a man in it, by the statue. He's got an umbrella. Somebody's painted it YELLOW."], ["Norb", "He's not doing anything. That's always how it STARTS."]]},
 	{"from": [148.0, 99.6], "to": [148.0, 84.0], "him": [143.6, 90.6], "back": "\"City Hall. He's gone on ahead.\"", "says": [["Norb", "City Hall. Dead center. And there he IS again. Same man. Same umbrella."], ["Norb", "It isn't even RAINING."], ["Norb", "That's two. Once is a man with an umbrella. Twice is a man with an ASSIGNMENT."]]},
-	{"from": [274.5, 128.0], "to": [274.5, 114.0], "him": [279.0, 119.6], "back": "\"Waiting for the 9.\"", "says": [["Norb", "The bus station. He's at the bus station. He's waiting, or he's PRETENDING to."], ["Norb", "Three. He's in ALL of them. Everywhere she went, he was already THERE."], ["Norb", "Somebody was following her. And she got PROOF. ...I've got to tell her husband."]]},
-	{"from": [-102.0, 129.0], "to": [-102.0, 112.0], "him": [-97.6, 121.0], "back": "\"First day. His, not theirs.\"", "says": [["Norb", "The school. He's at the gate. He's got a lunch box."], ["Norb", "He's got a lunch box, and an umbrella, and his tie's crooked. He looks TERRIFIED."], ["Norb", "You wouldn't send a man like that to follow anybody. He'd need to be WALKED there."]]},
-	{"from": [11.5, 45.8], "to": [11.5, 32.0], "him": [15.4, 36.6], "back": "\"Nice house. He says one day.\"", "says": [["Norb", "That's..."], ["Norb", "That's MY house."], ["Norb", "He's looking at my HOUSE. It's got a different door. He's smiling at it."], ["Norb", "\"He says one day.\""], ["Norb", "..."], ["Norb", "He isn't following HER. She's the one with the CAMERA."]]},
+	{"from": [274.5, 128.0], "to": [274.5, 114.0], "him": [277.6, 119.6], "back": "\"Waiting for the 9.\"", "says": [["Norb", "The bus station. He's at the bus station. He's waiting, or he's PRETENDING to."], ["Norb", "Three. He's in ALL of them. Everywhere she went, he was already THERE."], ["Norb", "Somebody was following her. And she got PROOF. ...I've got to tell her husband."]]},
+	{"from": [-102.0, 129.0], "to": [-102.0, 112.0], "him": [-98.9, 121.4], "back": "\"First day. His, not theirs.\"", "says": [["Norb", "The school. He's at the gate. He's got a lunch box."], ["Norb", "He's got a lunch box, and an umbrella, and his tie's crooked. He looks TERRIFIED."], ["Norb", "You wouldn't send a man like that to follow anybody. He'd need to be WALKED there."]]},
+	{"from": [8.6, 45.8], "to": [8.6, 32.0], "him": [11.9, 36.6], "back": "\"Nice house. He says one day.\"", "says": [["Norb", "That's..."], ["Norb", "That's MY house."], ["Norb", "He's looking at my HOUSE. It's got a different door. He's smiling at it."], ["Norb", "\"He says one day.\""], ["Norb", "..."], ["Norb", "He isn't following HER. She's the one with the CAMERA."]]},
 ]
 const NEAR := 2.2
 const AFTER := [
@@ -156,14 +156,14 @@ static func _take(g: Game, i: int) -> void:
 	view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	var c := Camera3D.new()
 	c.fov = 42.0
-	c.near = 0.3
+	c.near = 5.5 # whoever is walking past the camera is not in it
 	c.far = 90.0
 	c.environment = Environment.new()
 	c.environment.background_mode = Environment.BG_COLOR
 	c.environment.background_color = Color(0.86, 0.86, 0.86)
 	c.environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	c.environment.ambient_light_color = Color.WHITE
-	c.environment.ambient_light_energy = 1.1
+	c.environment.ambient_light_energy = 0.7
 	view.add_child(c)
 	g.add_child(view)
 	c.look_at_from_position(v(q.from) + Vector3(0, 1.9, 0), v(q.to) + Vector3(0, 1.75, 0))
@@ -202,7 +202,7 @@ const TINT := "shader_type canvas_item;
 void fragment() {
 	vec3 c = texture(TEXTURE, UV).rgb;
 	float hers = smoothstep(0.12, 0.3, min(c.r, c.b) - c.g);
-	float l = pow(clamp(dot(c, vec3(0.3, 0.55, 0.15)) * 1.15, 0.0, 1.0), 0.85);
+	float l = pow(clamp(dot(c, vec3(0.3, 0.55, 0.15)) * 1.02, 0.0, 1.0), 1.15);
 	float edge = smoothstep(0.86, 0.45, length((UV - 0.5) * vec2(1.0, 0.95)));
 	vec3 old = mix(vec3(0.16, 0.10, 0.06), vec3(0.96, 0.88, 0.72), l) * mix(0.72, 1.0, edge);
 	COLOR = vec4(mix(old, vec3(0.98, 0.80, 0.12), hers), 1.0);
@@ -230,7 +230,7 @@ class Snap extends Control:
 	var pic: TextureRect
 
 	func _ready() -> void:
-		set_anchors_preset(Control.PRESET_TOP_RIGHT)
+		set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 	func show_(n: int) -> void:
@@ -258,8 +258,8 @@ class Held extends Mini:
 
 	func begin() -> void:
 		var pic := SdStood.paper(i)
-		pic.size = Vector2(612, 408)
-		pic.position = Vector2(area.get_center().x - 306, area.position.y + 62)
+		pic.size = Vector2(570, 380)
+		pic.position = Vector2(area.get_center().x - 285, area.position.y + 62)
 		add_child(pic)
 
 	func _input(e: InputEvent) -> void:
@@ -270,8 +270,8 @@ class Held extends Mini:
 
 	func _draw() -> void:
 		frame("WHERE SHE STOOD", "%s: put it down" % Controls.key("use"))
-		draw_rect(Rect2(area.get_center().x - 316, area.position.y + 52, 632, 428), Color("f0e8d4"))
-		middle(Vector2(area.get_center().x, area.position.y + 505), "On the back: " + SdStood.SHOTS[i].back, 27, UI.TEXT, Kit.hand)
+		draw_rect(Rect2(area.get_center().x - 295, area.position.y + 52, 590, 400), Color("f0e8d4"))
+		middle(Vector2(area.get_center().x, area.position.y + 484), "On the back: " + SdStood.SHOTS[i].back, 27, UI.TEXT, Kit.hand)
 
 
 # ================================================================ a test
