@@ -1,0 +1,12 @@
+# SPOILERS. The museum's plaques (extras/plaques.gd, box "pq")
+
+Something small to do on Vleem once The Human Has Escaped is over. No case, no steps, nothing to get stuck in.
+
+- Professor Gloob, by the cases in the Museum of Man, asks the expert to look over his plaques. Then every one of the six cases (`case0` to `case5`) can be written on.
+- Three things to put on each: roughly the truth, the magic, and something of Norb's own. It goes up on the brass and under it.
+- Somebody has always read it, and taken it seriously: Vleem (stapler), Vleem 3 (remote), Little Vleem (sock), Vleem 2 (plunger), Glorna (toaster), the Guard (pants). They say so when he talks to them on the plaza or in the museum. Changing a plaque gives them something new to say.
+- When all six are up there's a seventh: "The Human, Soft". It's him. The Professor's only ever read about him. Three things to put, and it goes by the door (`pq_me`).
+- Then the Guard says "Goodnight, human," and this time it's to Norb.
+- Cap `pq_cap`, medal `pq_all`. The Guard and the Professor stay in the museum afterwards, with three things to say each.
+
+Leans on: "Goodnight, human" (zibs.gd, escaped.gd), the pants Norb and Zib had been wearing of each other's (story.gd, meet_zib), and the soft parasites on the big plaque (places.gd).
