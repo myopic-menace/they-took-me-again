@@ -62,7 +62,7 @@ const SETS := {
 			["Do nothing. Do nothing at ALL.", "\"2:19 PM. NORBERT IS DOING NOTHING, ON PURPOSE.\" How can it tell it's on PURPOSE?"],
 			["Eat a cracker. Under the blanket.", "\"2:21 PM. BLANKET. CRUNCHING.\""],
 			["Say something I've never said before.", "I said \"marmalade\". \"2:22 PM. NORBERT WOULD LIKE SOME MARMALADE.\" ...I WOULD, though."],
-			["Hide the hat.", "\"2:24 PM. HAT'S OFF. IT'LL BE BACK ON BY HALF PAST.\" It was back on by 2:25."]],
+			["Hide the hat.", "\"2:24 PM. HAT'S OFF. IT'LL BE BACK ON BY 2:30.\" It was back on by 2:25."]],
 		"last": "\"2:26 PM. HE'S STOPPED TESTING IT. HE'S GOING TO LOOK FOR A CAMERA.\""},
 	"crow": {"kind": "tries", "title": "ONE MAN, ONE SCARECROW", "need": 3, "ask": "Everybody talks in the end. You've only got to ask it the right WAY.",
 		"tries": [["\"Where were you last night?\"", "On that pole. Forty witnesses. He's got a better alibi than I'VE ever had."],
@@ -123,6 +123,11 @@ const SETS := {
 			["Make it in the shape of a heart.", "It tastes just the same. And now I feel bad about cutting it."],
 			["Say something nice to it.", "I told it that it was a good loaf. I felt like an idiot. It was a TINY bit better. That can't be right."]],
 		"last": "Same beef. Same onion. Same PAN. It isn't something she puts in. It's something she DOES."},
+	"klaus": {"kind": "pairs", "title": "FIVE KINDS OF GLUE", "ask": "Everybody fixes a thing with whatever's in their pocket. So whose POCKET was it?",
+		"left": ["Meringue. It's set like concrete. It's been piped on, with little PEAKS.", "Evidence tape. There's a case number on it. It says \"PENDING\".", "Solder. Somebody's SOLDERED a gnome.", "Library paste. It's perfectly straight. You can hardly see it. It's a bit SMUG.", "Something purple. It's still warm. It's humming."],
+		"right": ["Wanda", "Sheriff Buckley", "Kiran", "Ms. Quill", "Regular Steve"],
+		"yes": ["She's even browned it. That took a BLOWTORCH.", "He opened a case on himself. And then he didn't solve it. That's INTEGRITY.", "His ear conducts electricity now. That could come in useful.", "She's put the elbow back a tiny bit better than it was.", "He's put the left hand on the right arm. He'd have thought that was how they CAME."],
+		"last": "Five breaks. Five repairs. And five people who've been walking past this house a bit too FAST."},
 }
 
 

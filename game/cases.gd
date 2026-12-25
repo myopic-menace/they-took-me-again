@@ -272,7 +272,7 @@ const TOWN := [
 		"at": "@Dad", "place": "mall", "hint": "Talk to the man waiting at Circuit Hut.", "talk": [["Dad", "There's a line, son."], ["Norb", "You're the only one IN it."], ["Dad", "Well. Somebody's got to be first."]],
 		"q": ["The aliens dropped you HERE", "You're in witness protection", "You've been in LINE since 1994"], "right": 2,
 		"wrong": ["Aliens? No. Nice fellas, though. They asked if I was being served.", "Who from? The MILK?", ""],
-		"after": [["Dad", "It said five minutes."], ["Norb", "TWENTY FOUR YEARS, Dad!"], ["Dad", "You can't leave a line, Norbert. You'd lose your place."], ["Norb", "I thought you'd been TAKEN. I bought a DISH."], ["Dad", "Taken? Your mother brings me a casserole every Monday. Did she not say?"], ["Norb", "...She said you were at the shops."], ["Dad", "I'm AT the shops."],
+		"after": [["Dad", "It said five minutes."], ["Norb", "TWENTY FOUR YEARS, Dad!"], ["Dad", "You can't leave a line, Norbert. You'd lose your place."], ["Norb", "I thought you'd been TAKEN. I bought a DISH."], ["Dad", "Taken? Your mother brings me a casserole every Monday. Didn't she say?"], ["Norb", "...She said you were at the shops."], ["Dad", "I'm AT the shops."],
 			["Norb", "Dad. I've got some solder."], ["Dad", "..."], ["Dad", "Is that sixty forty? With the rosin core?"], ["Norb", "Yeah."], ["Dad", "Well, then. I suppose I can come home."], ["Dad", "...You grew into the hat."]],
 		"truth": "Nobody took Dad. Dad was in line.", "end": "There are six invitations in his cooler, one for every year. \"TUESDAY. N.P. WOULD LOVE YOU THERE.\" He'd have lost his place."},
 
@@ -297,7 +297,7 @@ const TOWN := [
 		"wrong": ["The government's on Wednesdays. Recycling.", "", "Then how did you know what it was about?"],
 		"after": [["Mrs. Hendershot", "Four hundred. Four hundred and one, when Mr. Pickles is in."], ["Norb", "FOUR HUNDRED? I've got..."], ["Mrs. Hendershot", "Two. And one's your mother. I know, dear. I'm the one who told her how to find it."], ["Norb", "..."],
 			["Mrs. Hendershot", "You're too fast, you mumble, and you eat on the air. But you mean it. People can hear when you mean it."], ["Mrs. Hendershot", "You can have the hour after me. I'll tell them to stay on."], ["Norb", "...Is that an ORDER?"], ["Mrs. Hendershot", "It's a lead in."]],
-		"truth": "Mrs. Hendershot's got four hundred listeners. I had two. Now I've got the hour after hers.", "listeners": 400, "end": "It's on her running order, in pencil. \"1:00 AM. NORBERT. IF HE MUMBLES, TURN THE TREBLE UP.\""},
+		"truth": "Mrs. Hendershot's got four hundred listeners. I had two. Now I've got the hour after hers.", "listeners": 400, "end": "It's on her schedule, in pencil. \"1:00 AM. NORBERT. IF HE MUMBLES, TURN THE TREBLE UP.\""},
 
 	{"id": "squeeze", "from": 4, "title": "Forty Minutes Of Accordion", "lead": "WPUD's played the same accordion record since 1983. Nobody's ever SEEN the DJ. What are they covering up? And why's it a WALTZ?",
 		"stops": [
@@ -643,7 +643,7 @@ const TOWN := [
 		"stops": [
 			{"at": "microfilm", "hint": "He left in 1972. The library keeps every old Pudding Post, on microfilm.", "talk": [["Norb", "1972. 1972. Here. \"LOCAL BOY CHOSEN AS SPARE ASTRONAUT. MOTHER PROUD, SAYS WEAR A COAT.\""], ["Norb", "\"KEVIN...\" Oh. Oh no. Oh, I know that name. It's on the MAILBOX next door."]]},
 			{"at": "idalog", "hint": "It's next door. Look at the log on Mrs. Hendershot's desk.", "talk": [["Norb", "Every night at nine. Same entry. Forty six years of it. \"9:00 PM. Waved.\""], ["Norb", "She was never watching ME. My house was just... underneath."]]}],
-		"at": "@Mrs. Hendershot", "hint": "Give Mrs. Hendershot her mail.", "talk": [["Norb", "Ida. I've got some post for you. It's a bit late."], ["Mrs. Hendershot", "How late?"], ["Norb", "...Forty six years."]],
+		"at": "@Mrs. Hendershot", "hint": "Give Mrs. Hendershot her mail.", "talk": [["Norb", "Ida. I've got some mail for you. It's a bit late."], ["Mrs. Hendershot", "How late?"], ["Norb", "...Forty six years."]],
 		"q": ["\"You've been waving at the Moon.\"", "\"You've been signaling the RUSSIANS.\"", "\"You owe the postage.\""], "right": 0,
 		"wrong": ["", "I'm ninety four, Norbert. I'm signaling for a sandwich.", "I'll owe it, then. Give it here."],
 		"after": [["Mrs. Hendershot", "\"Running late.\""], ["Mrs. Hendershot", "..."], ["Mrs. Hendershot", "He was late for his own BIRTH."], ["Norb", "He's got a good job. He's in customer service."], ["Mrs. Hendershot", "Is he eating?"], ["Norb", "There's a cheese counter."],
@@ -761,7 +761,7 @@ const TOWN := [
 		"q": ["They're PRISONERS", "They're FUGITIVES", "They had a FIGHT"], "right": 2,
 		"wrong": ["There isn't even a door on it. They could've got off any time.", "Nobody on the run goes in a CIRCLE.", ""],
 		"after": [["Vern", "She said I'd be the one to want to get off first."], ["Ruthie", "And he said it'd be me."], ["Norb", "That was in 2003!"], ["Vern", "And I haven't said a word."], ["Ruthie", "Best view in the county, hon. And nobody calls."], ["Norb", "...Do you even WANT to get down?"], ["Ruthie", "Shh. Don't tell him."], ["Vern", "Don't tell HER."]],
-		"truth": "Vern and Ruthie had a fight about who'd give up first. Neither of them wants to get off. That isn't a standoff. That's a MARRIAGE.", "end": "There was a note in the basket, going down. \"SAME AGAIN TOMORROW. ONE SHAKE. TWO STRAWS. WE'RE STILL NOT SPEAKING.\""},
+		"truth": "Vern and Ruthie had a fight about who'd give up first. Neither of them wants to get off. It's the longest they've ever agreed on anything.", "end": "There was a note in the basket, going down. \"SAME AGAIN TOMORROW. ONE SHAKE. TWO STRAWS. WE'RE STILL NOT SPEAKING.\""},
 
 	{"id": "star", "from": 2, "title": "What's The Star For?", "lead": "\"ALL YOU CAN EAT TENDERS*\". Look at the end. There's a little STAR. What's it a star FOR? What's it HIDING?",
 		"stops": [
