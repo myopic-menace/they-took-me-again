@@ -7,7 +7,7 @@ const INFO := {"name": "About Time", "sign": "ABOUT TIME", "wide": 5.6, "who": "
 	"wall": "6a5a48", "trim": "2a5a4a", "floor": "7a5a3e", "paint": "a8b8a0", "paint_p": 8, "glow": "e8f0c8", "light": "fff0d0", "roof": "3a4a44",
 	"shut": "Shut. I can hear them all ticking in there. They're not together. They're ARGUING.", "poor": "That's $%d short. I can wait. I'm famous for it.",
 	"quiet": "They're all wound. Now we wait. That's most of the job.", "wants": "It's seven feet tall, and it's WRONG. Once every hour. On PURPOSE. I've got to have it.",
-	"verbs": {"sh_bench": "Set some clocks", "sh_wall": "Work out what time it is", "sh_tall": "Look at the tall one", "sh_card": "Ask why he was late", "lr_tall": "Ask it the time"}}
+	"verbs": {"sh_bench": "Set some clocks", "sh_wall": "Work out what time it is", "sh_tall": "Look at the tall one", "sh_card": "Ask why he was late", "lr_granddad": "Ask it the time"}}
 const NAMES := {"Ansel": "a8d8b0"}
 const LOOKS := {"Ansel": {"skin": "e0b898", "hair": "b8b0a8", "hair_style": "short", "top": "5a7a5a", "pat": 13, "legs": "4a4038", "glasses": "c8ccd4", "apron": "4a3a30", "beard": "tache", "tall": 0.98}}
 const NEWS := {"sh_ck": {"when": ["card", 11], "in": "pudding", "thing": "sh_ck_door", "say": ["A clock shop", "About Time. There's sixty clocks in the window, and they all say something DIFFERENT. Somebody in there knows what time it REALLY is."], "c": "a8d8b0"}}
@@ -43,7 +43,7 @@ static func uses(s: Story, id: String) -> bool:
 	var g := s.g
 	match id:
 		"sh_bench": await Shops.work(s, "ck", Hands.new(), ["Well, they're all going. They're not going to the same PLACE.", "That's close. Close is all time ever is.", "All on the dot! I've never seen that. I don't think I LIKE it."])
-		"sh_tall": await Shops.buy(s, "tall")
+		"sh_tall": await Shops.buy(s, "granddad")
 		"sh_wall": g.bark(Fresh.of(["Twelve of them say it's %s. That's not a time. That's a GANG." % Shops.clock(float(1 + int(G.hour + 4.0) % 11)), "There's one going backwards. It's not wrong. It's going to MEET us.", "I've averaged them. It's %s. It's right! It's right, and nobody KNOWS." % Shops.clock(floorf(clampf(G.hour, 1.0, 23.0))), "They all ticked at once. Just the one time. They've noticed me."]))
 		"sh_card":
 			if not g.place.folk.has("Ansel"): return true
@@ -51,7 +51,7 @@ static func uses(s: Story, id: String) -> bool:
 			await g.talk([["Norb", Fresh.of(["You were late this morning.", "The sign says five minutes. It's been up since I got here.", "Where WERE you?"])], ["Ansel", LATE[n % LATE.size()]], ["Norb", LATE_NORB[n % LATE_NORB.size()]]] + ([["Ansel", "That's all of them, son. I'll have to be late again tomorrow."]] if n == LATE.size() - 1 else []))
 			Shops.add("ck_late")
 			G.save()
-		"lr_tall": g.bark(Fresh.of(["It struck thirteen. I said, \"THANK you.\"", "It says it's ten past. It won't say ten past WHAT. I respect that.", "Mother came down. She said, \"Was that thirteen?\" I said, \"You COUNTED.\""]))
+		"lr_granddad": g.bark(Fresh.of(["It struck thirteen. I said, \"THANK you.\"", "It says it's ten past. It won't say ten past WHAT. I respect that.", "Mother came down. She said, \"Was that thirteen?\" I said, \"You COUNTED.\""]))
 		_: return false
 	return true
 
