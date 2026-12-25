@@ -306,7 +306,7 @@ static func thing(id: String) -> String:
 
 
 const THINGS := {"idapic": "Mrs. Hendershot's front room", "duckpond": "the duck pond", "stevelamps": "Regular Steve's lamps", "stevebox": "Steve's mailbox", "copier": "the library copier", "microfilm": "the microfilm reader, in the library",
-	"statue": "the statue, in the square", "pigeon": "the pigeon in the square", "dinerbin": "the dumpster behind the diner", "alleycat": "the alley cat, by the lanes", "swing": "the swings, by the pond", "busstop": "the bus stop",
+	"statue": "the statue, in the square", "pigeon": "the pigeon in the square", "dinerbin": "the dumpster by the diner", "alleycat": "the alley cat, by the lanes", "swing": "the swings, by the pond", "busstop": "the bus stop",
 	"newsbox": "the newspaper box, on Maple Street", "trophies": "the trophy case, at the lanes", "watertower": "the water tower", "pump4": "pump four, at the gas station", "copcar": "the Sheriff's cruiser", "fizz": "the Fizz machine, outside Circuit Barn",
 	"balls": "the bowling balls, at the lanes", "lanepad": "lane thirteen", "mayor": "the mayor, in the square", "parts": "the parts, in Circuit Barn", "gassign": "the gas station sign", "dinerfridge": "the diner's refrigerator", "jukebox": "the jukebox, in the diner",
 	"mower": "Steve's mower", "gnome0": "Mrs. Hendershot's gnomes", "normbin": "our own trash can", "cooler": "the cooler, in the gas station", "shed": "our own shed", "dish": "my own satellite dish", "tapes": "the tapes, in Circuit Barn", "arcade": "Space Raccoon, in Circuit Barn",

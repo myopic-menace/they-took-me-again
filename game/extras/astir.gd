@@ -294,6 +294,8 @@ static func _furnish(g: Game, now := false) -> void:
 	var n := num("turn")
 	var all := true
 	for w: String in FOLK + Hours.MORE:
+		if p.folk.has(w) and p.folk[w].has_meta("stays"): # still where a scene left her
+			if now or FirstGames.her_show(): continue
 		if not p.folk.has(w) or WeeHours.away(p.folk[w]) or int(p.folk[w].get_meta("up", -1)) == Hours.part(): continue
 		var o := Hours.at(w) # what time it is comes first
 		var go := not o.is_empty() and off_duty(g, w) and not (wet(g) and p.room_of(Vector3(o[0], 0, o[1])) < 0) # nobody stands about in the rain

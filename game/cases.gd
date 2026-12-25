@@ -29,15 +29,15 @@ const TOWN := [
 				["Norb", "...The honey mustard TOO?"], ["Dot", "One tender left, behind the counter. It's yours, if you can dip it. House rules."]],
 				"mini": "mustard",
 				"then": [["Norb", "Crisp. Golden. Four out of four chicken. I'm myself again."], ["Norb", "There's a trail of breading out the door. It goes to the diner."]]},
-			{"at": "dinerbin", "turn": true, "hint": "The breading leads to the dumpster behind The Greasy Comet.", "find": {"kind": "follow", "him": "Wanda", "seed": 9,
-				"notes": ["Those are BAGS. She's got them under her APRON.", "She's stopped. She's counting. She's writing it on her HAND.", "She's patted one. She said \"not yet\". To a TENDER."]}, "talk": [["Norb", "Bags. Hundreds of bags. Dino tenders, star tenders, tenders shaped like OTHER tenders."], ["Norb", "And not one crumb. And look at the honey mustard. It's still SEALED."],
-				["Norb", "Four hundred tenders, and nobody's eaten ONE. Nobody's that strong. I'm not that strong."], ["Norb", "So she isn't hungry. That's so much WORSE."]]}],
+			{"at": "dinerbin", "turn": true, "hint": "The breading leads to the dumpster, around the side of The Greasy Comet.", "find": {"kind": "follow", "him": "Wanda", "seed": 9,
+				"notes": ["Those are BAGS. She's got them under her APRON.", "She's stopped. She's counting. She's writing it on her HAND.", "She's patted one. She said \"not yet\". To a TENDER."]}, "talk": [["Norb", "Bags. FORTY bags. Dino tenders, star tenders, tenders shaped like OTHER tenders."], ["Norb", "And not one crumb. And look at the honey mustard. It's still SEALED."],
+				["Norb", "Ten to a bag. That's four hundred tenders, and nobody's eaten ONE. Nobody's that strong. I'm not that strong."], ["Norb", "So she isn't hungry. That's so much WORSE."]]}],
 		"at": "@Wanda", "hint": "Ask Wanda. Try not to cry.", "talk": [["Norb", "Where are the tenders, Wanda?"], ["Wanda", "What tenders, hon?"], ["Norb", "You've got breading on your ELBOW."]],
 		"doubt": {"mini": "turns:elbow", "then": [["Wanda", "You know what, sugar? You're wasted on that basement."], ["Norb", "Nobody ate them. Nobody's GOING to eat them. So what are they FOR?"]]},
 		"q": ["You're building something", "The chickens have unionized", "They're a very quiet AUDIENCE"], "right": 0,
 		"wrong": ["", "Good for them. No.", "They'd be the best one I've had since the karaoke, hon. No."],
-		"after": [["Wanda", "...You weren't supposed to look in the freezer."], ["Norb", "I DIDN'T look in the freezer."], ["Wanda", "Oh. Then there's nothing in the freezer."], ["Norb", "Wanda, there's a four foot TOWER in there. It's got TIERS."], ["Wanda", "It's structural, hon."],
-			["Norb", "Nobody stacks tenders like that. Not for lunch. That's a MONUMENT."], ["Wanda", "Here's your basket. And stay out of my freezer till Tuesday."]],
+		"after": [["Wanda", "...You weren't supposed to look in the freezer."], ["Norb", "I DIDN'T look in the freezer."], ["Wanda", "Oh. Then there's nothing in the freezer."], [null, "at:dinerfreezer"], [null, "creak"], ["Norb", "Wanda, there's a four foot TOWER in here. It's got TIERS."],
+			["Norb", "Nobody stacks tenders like that. Not for lunch. That's a MONUMENT."], [null, "at:"], ["Wanda", "It's structural, hon."], ["Wanda", "Here's your basket. And stay out of my freezer till Tuesday."]],
 		"truth": "Wanda has four hundred chicken tenders in her freezer. She hasn't eaten one. They're load bearing.", "end": "A tower of tenders, three tiers high. Holes drilled in the top. Thirty four of them."},
 
 	{"id": "fedora", "from": 1, "title": "The Fedora Copycat", "lead": "Somebody's putting fedoras on things. My look. MY look. And they're not even trilbies.",
@@ -52,7 +52,7 @@ const TOWN := [
 		"wrong": ["I couldn't feed them, man. I've seen you with a tender.", "", "Then I'd have given him a discount."],
 		"after": [["Kiran", "Yeah. Okay. Everybody. All thirty four. It's a... theme. For a Tuesday."], ["Norb", "Who told you the size of my HEAD?"], ["Kiran", "Your mom brought the hat in. In tissue paper. She stood right there while I measured it. She wouldn't let me put it down."], ["Norb", "...She said it was at the CLEANER'S."],
 			["Kiran", "And I told them all, I can do your own size. They wanted yours."], ["Norb", "They're going to dress as ME. The whole town. And then what? They sit in my CHAIR?"], ["Kiran", "Nobody wants to sit in your chair, man."]],
-		"truth": "The whole town's bought fedoras, and they're all in MY size. Nobody will say why. Everybody giggles.", "end": "Thirty four fedoras, one for every resident. The slip says: \"FOR THE BIG MOMENT. N.P. MUST NOT KNOW.\""},
+		"truth": "The whole town's bought fedoras, and they're all in MY size. Nobody will say why. Everybody giggles.", "end": "Thirty four fedoras, and every one's signed for. The slip says: \"FOR THE BIG MOMENT. N.P. MUST NOT KNOW.\""},
 
 	{"id": "pump", "from": 2, "title": "Pump Four", "lead": "The Gulp 'n' Go has pumps one, two and four. Dot says there's no pump four. Dot also says there's no pump three.",
 		"stops": [
@@ -180,8 +180,8 @@ const TOWN := [
 	{"id": "drivein", "since": "busride", "title": "Now Showing: ???", "lead": "The drive-in plays the same movie, every single night. And every single night, they sell ONE ticket. So who's it FOR?",
 		"stops": [
 			{"at": "screen", "place": "east", "hint": "Watch the movie at the Starlite Drive-In, on Route 9.", "talk": [["Norb", "It's a man. A round man. In a bathtub. With a colander on his head."], ["Norb", "Strong jaw. Kind eyes. Who IS this handsome..."], ["Norb", "...That's ME. That's me when I was NINE. That's eight FEET of me!"]]},
-			{"at": "projector", "place": "east", "hint": "Get into the projection booth.", "talk": [["Norb", "The can says \"N.P., THE EARLY YEARS. REEL ONE OF NINE.\""], ["Norb", "Nine reels? I didn't DO nine reels of things!"], ["Norb", "And there's a window. It rained at lunch, and the whole lot's wet. Except one dry patch, right in the middle. It's the size of a CAR."], ["Norb", "There's a cracker in it. I know that cracker. That's one of Mom's GOOD crackers."]]},
-			{"at": "momcar", "place": "pudding", "once": true, "hint": "A dry patch the size of a car, and one of Mom's good crackers. Take a look at Mom's car. It's outside the house.", "talk": [["Norb", "There's a blanket on the front seat. There's half a sleeve of crackers. I KNEW it. She's been delivering the FILM."], ["Norb", "And the visor's full of little stubs. \"STARLITE. ADMIT ONE.\" That's March. That's all of March. That's April."], ["Norb", "...You don't need a ticket for a DELIVERY."]]}],
+			{"at": "projector", "place": "east", "hint": "Get into the projection booth.", "talk": [["Norb", "The can says \"N.P., THE EARLY YEARS. REEL ONE OF NINE.\""], ["Norb", "Nine reels? I didn't DO nine reels of things!"], ["Norb", "And there's a window. The whole lot's weeds. Except one bare patch, right in the middle. Somebody parks there every NIGHT. It's the size of a CAR."], ["Norb", "There's a cracker in it. I know that cracker. That's one of Mom's GOOD crackers."]]},
+			{"at": "momcar", "place": "pudding", "once": true, "hint": "A bare patch the size of a car, and one of Mom's good crackers. Take a look at Mom's car. It's outside the house.", "talk": [["Norb", "There's a blanket on the front seat. There's half a sleeve of crackers. I KNEW it. She's been delivering the FILM."], ["Norb", "And the visor's full of little stubs. \"STARLITE. ADMIT ONE.\" That's March. That's all of March. That's April."], ["Norb", "...You don't need a ticket for a DELIVERY."]]}],
 		"at": "@Mom", "hint": "Ask Mom about the home movies.", "talk": [["Norb", "Mother. Where's the home movie box?"], ["Mom", "Which one, hon?"], ["Norb", "The one with the BATHTUB."], ["Mom", "Oh, Kiran's cleaning them up for me. He has to test them on something."], ["Norb", "On a FORTY FOOT SCREEN? For WHO?"]],
 		"q": ["You sold my childhood to HOLLYWOOD", "There's a second Norbert", "You go and watch it every NIGHT"], "right": 2,
 		"wrong": ["I tried, hon. They had notes.", "Oh, honey. One was plenty.", ""],
@@ -320,12 +320,12 @@ const TOWN := [
 			["Lonesome Lou", "You should see my forearms."], ["Norb", "...Do you even LIKE the accordion?"], ["Lonesome Lou", "Son, I can't stand it."], ["Lonesome Lou", "But there's a lady on Maple who can't sleep without it. So."]],
 		"truth": "There's no record. Lou's been playing it live, by hand, for thirty five years, so nobody'd have to sit in the quiet.", "end": "There's one request pinned to the desk. \"TUESDAY. 'HAPPY BIRTHDAY'. THE FORTY MINUTE VERSION. N.P.\""},
 
-	{"id": "forecast", "from": 4, "gift": "rainfedora", "title": "Thirty Five Years Of Showers", "lead": "Lonesome Lou's given the same forecast every morning since 1983. \"Showers.\" It's bone dry out there. He's not PREDICTING the weather. He's ORDERING it.",
+	{"id": "forecast", "from": 4, "gift": "rainfedora", "title": "Thirty Five Years Of Showers", "lead": "Lonesome Lou's given the same forecast every morning since 1983. \"Showers.\" He's said it for a BLIZZARD. He's said it for an ECLIPSE. He's not PREDICTING the weather. He's ORDERING it.",
 		"stops": [
 			{"at": "radio", "place": "basement", "hint": "Listen to the forecast, on the rig in the basement.", "talk": [["Lonesome Lou, radio", "And now the weather. Showers, starting at six. Clearing up by ten past."], ["Norb", "Ten PAST? Nobody knows that. Nobody knows when rain's going to STOP."], ["Norb", "Unless he's the one with his hand on the FAUCET."]]},
-			{"at": "wxset", "place": "hill", "hint": "WPUD, up on the hill. Studio A. Find out where he keeps the weather.", "talk": [["Norb", "It's a TV. It says \"WEATHER\" on it. It's raining. On the TV."], ["Norb", "I just walked across that parking lot. I'm DRY. So where's THIS?"], ["Norb", "There's a gnome in it. There's a gnome in the corner of the WEATHER."]]},
+			{"at": "wxset", "place": "hill", "hint": "WPUD, up on the hill. Studio A. Find out where he keeps the weather.", "talk": [["Norb", "It's a TV. It says \"WEATHER\" on it. It's raining. On the TV."], ["Norb", "That's not the parking lot. That's not the HILL. So where's THIS?"], ["Norb", "There's a gnome in it. There's a gnome in the corner of the WEATHER."]]},
 			{"at": "skycam", "place": "pudding", "hint": "The picture had a gnome in it. There's only one house with a gnome PROBLEM.", "talk": [["Norb", "\"WPUD SKYCAM 1.\" It's slipped. There's one screw left in it. It's been looking DOWN."], ["Norb", "It's not looking at the sky at all. It's looking at..."]]},
-			{"at": "sprinkler", "place": "pudding", "hint": "The skycam's pointing at Mrs. Hendershot's lawn. Be there at six in the MORNING, when the showers start.", "hours": [5.9, 6.4], "wait": 6.0, "early": "It's a lawn. It's DRY. If he says six, I want to be standing here at six.", "talk": [["Norb", "Every morning, at six. For ten minutes. Then it clears UP."], ["Norb", "Oh, Lou. Oh, LOU."]]}],
+			{"at": "sprinkler", "place": "pudding", "hint": "The skycam's pointing at Mrs. Hendershot's lawn. Be there at six in the MORNING, when the showers start.", "hours": [5.9, 6.4], "wait": 6.0, "early": "It's a lawn. It isn't SIX yet. If he says six, I want to be standing here at six.", "talk": [["Norb", "Every morning, at six. For ten minutes. Then it clears UP."], ["Norb", "Oh, Lou. Oh, LOU."]]}],
 		"at": "@Lonesome Lou", "place": "hill", "hint": "Go and tell Lou. Gently. He's on.", "talk": [["Lonesome Lou", "Shh. I've got ninety seconds, and then it's the weather."], ["Norb", "It's the weather I've come about, Lou."]],
 		"q": ["\"You've got a machine that makes RAIN.\"", "\"It's not the SKY you've been looking at.\"", "\"Who's PAYING you to say showers?\""], "right": 1,
 		"wrong": ["Son, I don't have a machine that makes COFFEE.", "", "Nobody's paid me since 1991."],
@@ -387,11 +387,11 @@ const TOWN := [
 		"after": [["Mr. Moss", "I'd be mopping, and I'd hear you through the door. And I'd think, well, where DOES the sky end?"], ["Mr. Moss", "So I'd write it down, and I'd look it up. That's how I got to know enough to teach."], ["Norb", "You learned everything... from ME?"], ["Mr. Moss", "From the ASKING. Your answers were terrible."], ["Norb", "..."], ["Norb", "Can I see the last page?"], ["Mr. Moss", "\"Do not ever tell this boy to stop.\" That's Principal Dobbs's writing. He meant it as a warning. I've always read it the other way."]],
 		"truth": "The permanent record's real. Mine's just questions. Somebody kept them all.", "end": "There's a new card, at the back, in fresh ink. \"AGE THIRTY FOUR. HASN'T ASKED ABOUT TUESDAY YET. N.P.\""},
 
-	{"id": "carton", "from": 7, "needs": ["diploma"], "title": "The Boy On The Milk", "lead": "There's a boy on the milk cartons at the high school. MISSING. He's got glasses. He's got a hat that's too big. ...He's got MY FACE. How long have I been MISSING? And has anybody told MOM?",
+	{"id": "carton", "from": 7, "needs": ["diploma"], "title": "The Boy On The Milk", "lead": "There's a boy on the milk cartons at the high school. MISSING. He's got a hat that's too big. ...He's got MY NAME. How long have I been MISSING? And has anybody told MOM?",
 		"stops": [
-			{"at": "n_milk", "place": "school", "hint": "The milk, in the cafeteria at Pudding Falls High. Look at him. LOOK at him.", "talk": [["Norb", "\"MISSING. NORBERT PLUNKETT.\" There's no picture. There's just a gray square, with a hat drawn on it."], ["Norb", "And a phone number. Five five five, oh one four seven. That's the PUMP AND PANTRY."]]},
-			{"at": "@Dot", "hint": "The number's for the Pump & Pantry. Ask Dot how long she's been looking for me.", "talk": [["Norb", "I'm here, Dot. You can stop looking. I've been FOUND."], ["Dot", "That's nice, hon. Who lost you?"], ["Norb", "YOU did! You put me on the MILK!"], ["Dot", "...Oh! I was on the yearbook committee. We ran a notice. Gus did the printing, at the dairy."]]},
-			{"at": "@Gus", "place": "farm", "hint": "Gus printed the cartons. Ask him what it was SUPPOSED to say.", "talk": [["Norb", "You printed my face on eleven thousand cartons, Gus."], ["Gus", "Nope. Didn't have your face. That was the trouble."], ["Gus", "It was a long notice. Short carton. It goes around the back."]]}],
+			{"at": "n_milk", "place": "school", "hint": "The milk, in the cafeteria at Pudding Falls High. Look at him. LOOK at him.", "talk": [["Norb", "\"MISSING. NORBERT PLUNKETT.\" There's no picture. There's just a gray square, with a hat drawn on it."], ["Norb", "And a phone number. Five five five, oh one four seven. That's the GULP 'N' GO."]]},
+			{"at": "@Dot", "hint": "The number's for the Gulp 'n' Go. Ask Dot how long she's been looking for me.", "talk": [["Norb", "I'm here, Dot. You can stop looking. I've been FOUND."], ["Dot", "That's nice, hon. Who lost you?"], ["Norb", "YOU did! You put me on the MILK!"], ["Dot", "...Oh! I was on the yearbook committee. We ran a notice. Gus did the printing, at the dairy."]]},
+			{"at": "@Gus", "place": "farm", "hint": "Gus printed the cartons. Ask him what it was SUPPOSED to say.", "talk": [["Norb", "You put me on eleven thousand cartons, Gus."], ["Gus", "Nope. Didn't have your face. That was the trouble."], ["Gus", "It was a long notice. Short carton. It goes around the back."]]}],
 		"at": "n_milk", "place": "school", "hint": "Short carton. It goes around the BACK. Turn it over.", "talk": [["Norb", "\"MISSING. NORBERT PLUNKETT...\" Okay. Around the back. Slowly."]],
 		"doubt": {"mini": "turns:carton", "then": [["Norb", "It isn't \"Norbert Plunkett\". It's \"Norbert Plunkett'S\". So it was never ME that was missing. It was something of MINE."]]},
 		"q": ["\"...REWARD OFFERED.\"", "\"...PHOTO. PLEASE BRING ONE IN.\"", "\"...LAST SEEN IN A BASEMENT.\""], "right": 1,
@@ -405,7 +405,7 @@ const TOWN := [
 		"at": "mayor", "place": "pudding", "hint": "Go and see how the new mayor's getting on. He's in the square.", "talk": [["Norb", "Mr. Mayor. Norbert Plunkett. Independent press. Nobody gets to be this popular by ACCIDENT."], [null, "honk"]],
 		"q": ["He's a PLANT. Somebody put him there", "He's a SPY", "He's just GOOD at it"], "right": 2,
 		"wrong": ["He can't be a plant. He EATS plants. I've watched him do it.", "A spy would've asked me something by now.", ""],
-		"after": [["Norb", "Nine years, nobody fixed a pothole. He's done three since Friday."], ["Norb", "...He's sitting in them. People drive AROUND him."], [null, "honk"], ["Norb", "No further questions, Your Honor. ...Actually, one. Is it true about the PENSION?"], [null, "honk"], ["Norb", "Finally. A straight answer."]],
+		"after": [["Norb", "Twenty two years, nobody fixed a pothole. He's done three since Friday."], ["Norb", "...He's sitting in them. People drive AROUND him."], [null, "honk"], ["Norb", "No further questions, Your Honor. ...Actually, one. Is it true about the PENSION?"], [null, "honk"], ["Norb", "Finally. A straight answer."]],
 		"truth": "The last mayor was cardboard, and the new one's a goose. Things are looking up. I got two hundred and six votes. I've still got the list.", "end": "His first official order's pinned to the statue. It's a footprint. Nobody knows what it means. Everybody's doing their best."},
 
 	{"id": "golden", "from": 2, "gift": "goldfedora", "title": "The Golden Tender", "lead": "Every tender in this county comes from one place. Batterby's. Nobody's seen inside since 1961. Nobody goes IN. And now there's five golden tickets.",
@@ -422,7 +422,7 @@ const TOWN := [
 
 	{"id": "smallhat", "from": 3, "gift": "thimble", "title": "The Small Hat", "lead": "It was on the hook. It's ALWAYS on the hook. Now there's just a hook, and a smell. LAVENDER.",
 		"stops": [
-			{"at": "laundry", "place": "basement", "hint": "Something smells like lavender. The laundry basket, by the washer.", "talk": [["Norb", "It's a note. \"NORBERT. I washed your hat, for a surprise. Love, Mom.\""], ["Norb", "She WASHED it. You don't WASH a hat. You BRUSH it. On Sundays. With the NAP. There's NINE YEARS of thinking in that hat."]]},
+			{"at": "laundry", "place": "basement", "hint": "Something smells like lavender. The laundry basket, by the washer.", "talk": [["Norb", "It's a note. \"NORBERT. I washed your hat, for a surprise. Love, Mom.\""], ["Norb", "She WASHED it. You don't WASH a hat. You BRUSH it. On Sundays. With the NAP. There's TWENTY SIX YEARS of thinking in that hat."]]},
 			{"at": "washer", "place": "basement", "hint": "It's still in there. The washing machine.", "talk": [["Norb", "\"DO NOT CLIMB IN.\" I'm not climbing. I'm LEANING."], ["Norb", "I can see it. It's right at the back. It looks... far AWAY. It looks... SMALL."], ["Norb", "I'll just lean a bit more. It's fine. I've got excellent..."], [null, "meow"], ["Norb", "Biscuits. No. Biscuits, that's the DIAL. Don't SIT on the..."], [null, "splash"]], "story": "lt_town"}],
 		"at": "@Mom", "hint": "Mom's got a sock in her hand. ONE sock. She'll be in the kitchen.", "talk": [["Mom", "That's another odd one. Where do they all GO, Norbert?"], ["Norb", "..."]],
 		"q": ["\"The dryer eats them.\"", "\"They're waiting for somebody.\"", "\"It's the GOVERNMENT.\""], "right": 1,
@@ -498,7 +498,7 @@ const TOWN := [
 		"q": ["Our secrets, for the INVASION", "Our tenders", "They just wanted to know what it's LIKE"], "right": 2,
 		"wrong": ["Secrets? They asked me how to leave a BARBECUE.", "He only ate ONE. And he asked to have the bag framed.", ""],
 		"after": [["Norb", "They're not studying our weaknesses. They're studying our DOORS. And our knees. And how you stand in a driveway."], ["Norb", "Nobody goes four light years for THAT. Unless they think it's... good."], ["Norb", "..."], ["Norb", "I'm putting it under \"Threats\". But in PENCIL."]],
-		"truth": "Seven experiments, and one finding. They don't know how we do it, and they'd quite like to. I told them we don't know either. They wrote that down TWICE.", "end": "The card's got an eleventh square. Somebody's drawn it on, by hand. \"JUST COME OVER.\""},
+		"truth": "Ten experiments, and one finding. They don't know how we do it, and they'd quite like to. I told them we don't know either. They wrote that down TWICE.", "end": "The card's got an eleventh square. Somebody's drawn it on, by hand. \"JUST COME OVER.\""},
 
 	{"id": "people", "from": 4, "gift": "wigfedora", "title": "The People V. My Cat", "lead": "They've arrested Commander Biscuits. A forty one pound fish has gone missing from the courthouse, and he was asleep in its box. He's got no alibi. He's got no lawyer. He's got ME.",
 		"stops": [
@@ -548,7 +548,7 @@ const TOWN := [
 			["Norb", "What do you want?"], ["Mr. Underhill", "I'd like you to stop jumping."], ["Norb", "I don't jump. That's just how I SIT."], ["Mr. Underhill", "..."], ["Mr. Underhill", "You're quite funny, you know. When you think there's nobody in."], ["Norb", "..."], ["Norb", "I could get a rug."], ["Mr. Underhill", "I would WEEP, Norbert."]],
 		"truth": "There's a man living under my basement. He's had eleven years of me, and nine brooms. I got a rug.", "gift": "quietrug", "end": "There's one loud day on his calendar. \"TUESDAY. STAMP FEET. SHOUT. MAKE A NOISE, FOR ONCE. N.P.\""},
 
-	{"id": "gator", "from": 2, "title": "It's In The Pipes", "lead": "My toilet growled at me. I growled back. This has been going on for a YEAR.",
+	{"id": "gator", "from": 2, "needs": ["knock"], "title": "It's In The Pipes", "lead": "My toilet growled at me. I growled back. This has been going on for a YEAR.",
 		"stops": [
 			{"at": "toilet", "place": "pudding", "hint": "Upstairs bathroom. Approach with a plunger.", "talk": [["Norb", "There. Hear that? It's low. It's slow. It's got a WHISTLE at the end."]], "mini": "turns:growl", "then": [["Norb", "That's not plumbing. That's BREATHING. I've got to get under this house."]]},
 			{"at": "canalsign", "place": "under", "hint": "The hatch, in the basement laundry. The main drain's down there somewhere.", "talk": [["Norb", "\"NO FISHING. SHE DOESN'T LIKE IT.\""], ["Norb", "She. It's a SHE."]]},
@@ -560,7 +560,7 @@ const TOWN := [
 			["Norb", "Then what's all the growling?"], ["Duke", "That's snoring. Your pipe comes down right over her bed."], ["Norb", "..."], ["Norb", "So every night, for a year. I've been saying good night to an ALLIGATOR."], ["Duke", "She says it back, you know."], ["Norb", "...I KNOW she does."]],
 		"truth": "There's an alligator in the drains. She's the best plumber in the county, and she's got dental. She says good night.", "end": "It's on the job board. \"TUESDAY. ONE HUNDRED GUESTS. TWO TOILETS. BOTH SHIFTS. GOD HELP US. N.P.\""},
 
-	{"id": "metro", "from": 3, "title": "The 3:33", "lead": "Every night, at 3:33 exactly, the whole house shakes. It's not a truck. It's not a quake. It's got a WHISTLE.",
+	{"id": "metro", "from": 3, "needs": ["knock"], "title": "The 3:33", "lead": "Every night, at 3:33 exactly, the whole house shakes. It's not a truck. It's not a quake. It's got a WHISTLE.",
 		"stops": [
 			{"at": "metroarrow", "place": "under", "hint": "It's coming from below. Down the hatch, in the laundry, and along the street.", "talk": [["Norb", "\"METRO.\" There's a METRO. In a town with one traffic light."], ["Norb", "Who's it FOR? Where does it GO? And why did nobody TELL me? I've been taking the BUS."]]},
 			{"at": "metromap", "place": "under", "hint": "Find the station. Read the map.", "talk": [["Norb", "Forty stations. \"Maple Street, OPEN.\" \"Town Hall, SOON.\" \"Paris, SOON.\""], ["Norb", "PARIS? There's a secret tunnel to PARIS?"]]},
@@ -572,12 +572,12 @@ const TOWN := [
 			["Norb", "..."], ["Norb", "One, please. Return."], ["Clarence", "Very good, sir. Where to?"], ["Norb", "...The end of the street."], ["Clarence", "An excellent choice, sir. It's lovely this time of year."]],
 		"truth": "There's a railroad under Pudding Falls. Ninety feet. Never late. Never been anywhere.", "gift": "traintoken", "end": "Clarence punched me a ticket, on my way out. It's good for one ride. It says \"THE OTHER DIRECTION, IF YOU CAN FIND IT.\""},
 
-	{"id": "hoa", "from": 4, "title": "The Lawn Beneath", "lead": "Somebody moved Mrs. Hendershot's gnome. Two inches to the left. And they stuck a note on it. \"BETTER.\"",
+	{"id": "hoa", "from": 4, "needs": ["knock"], "title": "The Lawn Beneath", "lead": "Somebody moved Mrs. Hendershot's gnome. Two inches to the left. And they stuck a note on it. \"BETTER.\"",
 		"stops": [
 			{"at": "gnome0", "place": "pudding", "hint": "Next door. The gnomes. One of them's got a note on him.", "talk": [["Norb", "\"BETTER.\" And there's a stamp. \"L.P.H.O.A.\" And a FINE. For four dollars. For MOSS."], ["Norb", "And he's got dirt on him. On the BOTTOM. Somebody moved this gnome from UNDERNEATH."]]},
 			{"at": "undergnome", "place": "under", "hint": "Down the hatch. There's a street under the street. Look for gnomes.", "talk": [["Norb", "It's a lawn. It's a plastic lawn, with a gnome on it. And he's looking straight UP."], ["Norb", "There's a whole other MAPLE STREET. With RULES."]]},
 			{"at": "lawnmap", "place": "under", "hint": "\"Homeowners Association.\" Go in. Wipe your feet.", "talk": [["Norb", "It's every garden in town, from below. There's Mrs. Hendershot's. \"PRESSURE WASHER. SUNDAYS. 6 AM. MONSTER.\""], ["Norb", "And there's ours. \"MOSS. AGAIN. ALSO A HOT TUB OF SOME KIND?\" That's just where I SPILLED something."]]}],
-		"at": "@Marjorie", "place": "under", "hint": "Talk to the lady with the stamps.", "talk": [["Marjorie", "Plunkett. Number forty two. You've got a FILE, young man."], ["Norb", "I've got a file on YOU."]],
+		"at": "@Marjorie", "place": "under", "hint": "Talk to the lady with the stamps.", "talk": [["Marjorie", "Plunkett. Number three hundred. You've got a FILE, young man."], ["Norb", "I've got a file on YOU."]],
 		"q": ["\"You're going to INVADE. Lawn by LAWN.\"", "\"You're after our GNOMES.\"", "\"You just want us to trim our ROOTS.\""], "right": 2,
 		"wrong": ["Up THERE? With that SKY? It's not up to code.", "We've got gnomes, dear. OURS are level.", ""],
 		"after": [["Marjorie", "Forty years, we've lived under your gardens. Do you know what's on my ceiling? YOUR HYDRANGEA."], ["Norb", "I don't garden. I've never touched a plant. I've been touched BY one."], ["Marjorie", "There's a carrot in my HALL, Mr. Plunkett. It's six feet long. It's got a DOORMAT on it now. We've had to be NICE to it."],
@@ -585,7 +585,7 @@ const TOWN := [
 		"encore": {"mini": "turns:hoa", "then": [["Marjorie", "There's a hole in my ceiling now, Mr. Plunkett."], ["Norb", "I'm sorry. I can FILL it."], ["Marjorie", "Don't you dare. There's a star in it."], ["Marjorie", "...I'll have to fine it, of course."]]},
 		"truth": "There's a street under our street, and they've been fining us for moss since 1983. They just want somebody to trim the roots.", "end": "There's a new fine on my mat. It's for minus one dollar. In the box for the reason, she's put \"THANK YOU.\""},
 
-	{"id": "lost", "from": 7, "title": "Lost And Found", "lead": "Things I've lost: six umbrellas, a retainer, and most of 2003. They didn't stop EXISTING. They went SOMEWHERE.",
+	{"id": "lost", "from": 7, "needs": ["knock"], "title": "Lost And Found", "lead": "Things I've lost: six umbrellas, a retainer, and most of 2003. They didn't stop EXISTING. They went SOMEWHERE.",
 		"stops": [
 			{"at": "lostdesk", "place": "under", "hint": "Lower Maple Street, under the basement. Right at the far end. \"Lost Property\".", "talk": [["Norb", "\"RING ONCE. IF YOU'VE LOST THE BELL, SHOUT.\""], ["Norb", "HELLO?"], ["Doris", "Take a number, hon."], ["Norb", "It says nine thousand and four."], ["Doris", "You're next."]]},
 			{"at": "lostshelf3", "place": "under", "hint": "Doris says have a look around. Try the far shelf.", "talk": [["Norb", "That's my retainer. That's my library card. That's my imaginary FRIEND. Hello, Gary."], ["Norb", "It's ALL here. Everything anybody in this town ever dropped, or left, or gave up on."], ["Doris", "You look like you notice things, hon. Would you do me a tray?"]],
@@ -821,7 +821,7 @@ const TOWN := [
 		"stops": [
 			{"at": "pc", "place": "basement", "hint": "Read his latest review. It's on the computer, in the basement. Bring a tissue.", "talk": [["Norb", "\"There is a moment, just before the bite, when the whole world holds its breath.\""], ["Norb", "\"The tender knows. You know. And then... thunder.\""], ["Norb", "...I read it out to the TOASTER. It popped."], ["Norb", "He posted it from The Greasy Comet. Eleven minutes ago. He's LOCAL."]]},
 			{"at": "@Wanda", "hint": "He eats at The Greasy Comet. Wanda sees everybody. Ask her.", "talk": [["Norb", "I'm looking for a poet, Wanda. He'd be alone. He'd be CHEWING."], ["Wanda", "Back booth. Hood up. Sunglasses. Orders a salad, real loud."], ["Norb", "A SALAD?"], ["Wanda", "Then he whispers \"and the usual\". Then he cries a little. Good tipper."]]},
-			{"at": "dinerbin", "cast": true, "hint": "Somebody ordered a salad, and never ate it. Check the dumpster, behind the diner.", "talk": [["Norb", "Salads. Forty salads. Not one of them's been touched. Somebody wants to be SEEN with a salad."], ["Norb", "And a protein shake. And a parking ticket. For a truck with a SAUCER crossed out on the door."]]}],
+			{"at": "dinerbin", "cast": true, "hint": "Somebody ordered a salad, and never ate it. Check the dumpster, around the side of the diner.", "talk": [["Norb", "Salads. Forty salads. Not one of them's been touched. Somebody wants to be SEEN with a salad."], ["Norb", "And a protein shake. And a parking ticket. For a truck with a SAUCER crossed out on the door."]]}],
 		"at": "@Brad", "hint": "Somebody's crossed out a SAUCER on the door of his own truck. I only know one man who'd do that. Take a tender. Watch his EYES.", "talk": [["Norb", "Nice day, Brad. Tender?"], ["Brad", "Nah, bro. I'm clean. Chicken, rice, abs."], ["Norb", "It's going cold, Brad. It's losing its THUNDER."], ["Brad", "...Don't."]],
 		"q": ["\"You KNOW CrunchDaddy!\"", "\"You're scared of chicken!\"", "\"You ARE CrunchDaddy!\""], "right": 2,
 		"wrong": ["I... yeah. He's a friend. He's a really good writer. Everybody says.", "I'm not SCARED of it, bro. That's the whole problem.", ""],
@@ -994,7 +994,7 @@ static func could(id: String) -> bool:
 	var c := find(id)
 	if id == "last":
 		return true
-	if c.get("needs", []).any(func(k: String) -> bool: return int(G.cases.get(k, 0)) >= 0):
+	if int(G.cases.get(id, 0)) == 0 and c.get("needs", []).any(func(k: String) -> bool: return int(G.cases.get(k, 0)) >= 0):
 		return false
 	return Game.me.story.at_least(c.since) if c.has("since") else G.chapter >= int(c.get("from", 1))
 
