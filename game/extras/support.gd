@@ -377,7 +377,7 @@ func _floor(q: Array) -> void:
 		PRIS: [["Norb", "The waiting room. On the ship. What was the FLOOR like?"], [PRIS, "Carpet, dear! Wall to wall. A sort of plum. I took my shoes off."], ["Norb", "...It IS plum."]],
 		RON: [["Norb", "Did you see the waiting room? What was the floor like?"], [RON, "They sat me in there, while the bulb went in. Carpet. Good stuff. I wiped my boots. The fella with the arms said nobody ever does."]],
 		"Mo": [["Norb", "The waiting room. What was the floor like?"], [MAUREEN, "It's all I remember, love. Four minutes, and I never looked up. There was a little burn, by the door, in the shape of a boot."], ["Norb", "...I DID that one."]],
-		NEIL: [["Norb", "What was the floor like, Neil? In the waiting room?"], [NEIL, "The floor? It was... metal. Cold. Cold metal. With a sort of a... grille. And steam."], ["Norb", "Steam."], [NEIL, "Coming up. Through the grille."], [NEIL, "Would you like my biscuit?"]]}[q[0].substr(1)])
+		NEIL: [["Norb", "What was the floor like, Neil? In the waiting room?"], [NEIL, "The floor? It was... metal. Cold. Cold metal. With a sort of a... grille. And steam."], ["Norb", "Steam."], [NEIL, "Coming up. Through the grille."], [NEIL, "Would you like my cookie?"]]}[q[0].substr(1)])
 	Sound.play("clue", -6.0)
 	s.done(flag)
 
@@ -385,7 +385,7 @@ func _floor(q: Array) -> void:
 func _accuse() -> void:
 	for q: Array in TELL:
 		if not G.did("tt_f_" + q[1]):
-			g.bark("Not yet. I haven't got everybody's FLOOR.")
+			g.bark("Not yet. I don't have everybody's FLOOR.")
 			return
 	g.lock()
 	await say("Norb", "Ladies. Gentlemen. One of you has never been on that ship.")

@@ -19,7 +19,7 @@ const GOT := {
 	"falls": [2, "The waterfall gets turned off at nine.", "There's a FAUCET on it.", "A hose, all the way to town. \"PROPERTY OF GULP 'N' GO.\""],
 	"hole9": [1, "Nobody's ever won. The clown keeps the balls.", "I sent a note down. The answer came back TYPED. And stamped.", "The prize is wrapped, and it's \"ALREADY CLAIMED\"."],
 	"drivein": [2, "It's ME up there. In the bath. I was nine.", "One dry patch in a wet lot, the size of a CAR. One good cracker.", "Mom's car's full of ticket stubs. \"ADMIT ONE.\" Every night since March."],
-	"truthcon": [2, "Four other people signed in as me.", "I came third. At being ME.", "Forty names on a sheet: \"PRACTICE ROUND.\""],
+	"truthcon": [2, "Four other people signed in as me.", "I came in third. At being ME.", "Forty names on a sheet: \"PRACTICE ROUND.\""],
 	"room6": [2, "In his car: blankets, batteries, \"So You've Seen A Light\".", "He's been in there a month, and he hides when you knock.", "Six hundred hours of film. It's all SKY."],
 	"trilby": [2, "Reginald made this hat. He KNEW it.", "The customer wanted room in it for WIRES.", "The hat book, 1993: \"Sold to W. PLUNKETT.\""],
 	"tenderwar": [1, "Tammy says a nugget's a tender that gave up.", "Hank wants to know how she's DOING. He said it ANGRY.", "It's the same chicken, out of the same box. For SEVEN YEARS."],

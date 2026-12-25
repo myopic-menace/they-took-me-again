@@ -267,7 +267,7 @@ static func hello(st: Story, who: String) -> bool:
 			await c.talk([["Gordy", ["It's THURSDAY, it's the OTTER, and it's NORB!", "There's an envelope. There's ALWAYS an envelope.", "Grab a chair, friend. Watch the otter."][n % 3]]])
 			await c.sit()
 		"Agnes": await c.talk([[["Agnes", "I don't know much, dear. I've just been around for most of it."]], [["Norb", "How do you know about the MOON?"], ["Agnes", "I had a very good seat, dear. It was on the television."]], [["Agnes", "Don't rush. I never do. The clock's only a clock."]], [["Agnes", "I knew your grandmother. She was wrong about things too. It was lovely."]]][n % 4])
-		"Reginald": await c.talk([["Reginald", ["One doesn't GUESS, Norbert. One recalls.", "I came second in 1994. It was in the program."][n % 2]]])
+		"Reginald": await c.talk([["Reginald", ["One doesn't GUESS, Norbert. One recalls.", "I came in second in 1994. It was in the program."][n % 2]]])
 		"Hank", "Barb": await c.talk([[["Barb", "We do it for the nuts."], ["Hank", "They're free. All of them."]], [["Hank", "I put \"Belgium\" for all of them. One day it'll BE Belgium."]]][n % 2])
 		"Kyle", "Other Kyle": await c.talk([["Kyle", "We've got one pencil."], ["Other Kyle", "It's my turn."]])
 		_: return false

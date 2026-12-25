@@ -60,7 +60,7 @@ const THANKS := {
 	"Kiran": [["Kiran", "Dude. It's a jacket."], ["Norb", "For Number Four. You said she gets cold."], ["Kiran", "You REMEMBERED that?"], ["Norb", "It's in the FILE."], ["Kiran", "...It's got her little window and everything. I'm not going to tell the other ones who it's from, man. They'd all want to meet you."]],
 	"Lonesome Lou": [["Lonesome Lou", "A strap. The old one's string, friend. It's been string since '91."], ["Norb", "I could HEAR it. There's a sort of twang. At four in the morning."], ["Lonesome Lou", "You're up at four?"], ["Norb", "SOMEBODY'S got to be."], ["Lonesome Lou", "..."], ["Lonesome Lou", "Well, then. This next one's for you."]],
 }
-const NOPE := [["For me? It's lovely. It's not for me, though, is it.", "It might be SOMEBODY'S."], ["What would I do with that?", "...I didn't get that FAR."], ["That's very kind. No.", "It's a no with a KIND in it. I'll take it."]]
+const NOPE := [["For me? It's lovely. It's not for me, though, is it.", "It might be SOMEBODY'S."], ["What would I do with that?", "...I hadn't gotten that FAR."], ["That's very kind. No.", "It's a no with a KIND in it. I'll take it."]]
 
 ## What the people up there say, a bit at a time and then round again.
 const TALK := {

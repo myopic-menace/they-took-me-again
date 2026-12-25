@@ -48,7 +48,7 @@ const NIGHTS := [
 		"time": [["The Time Lady", "At the tone, the time will be stuck behind a cow, like everybody else."], ["The Time Lady", "At the tone, it'll be too late to call your sister. Call her anyway. She's up. She's watching the parade."]],
 		"bureau": [["Agent Beige", "The cow isn't happening."], ["Agent Taupe", "She's wearing the lanyard."], ["Agent Beige", "Did she swipe in?"], ["Agent Taupe", "She's got better clearance than I have."], ["Agent Beige", "Don't look at her. What did she want?"], ["Agent Taupe", "I think she only came in to turn around."]],
 		"zib": [["The Radio", "FACT SEVEN. WHEN HUMANS FIND SOMETHING BEAUTIFUL, THEY GO VERY SLOWLY BEHIND IT. IT IS CALLED 'TRAFFIC'."], ["The Radio", "FACT EIGHT. I HAVE BEEN SENT TO BED. I HAVE TAKEN THE RADIO."]],
-		"teens": [["Earl", "June? There's a whole lot of cars up here now."], ["June", "Is somebody playing a trombone?"], ["Earl", "They're playing our song."], ["June", "We haven't got a song, Earl."], ["Earl", "...I think that's it."]],
+		"teens": [["Earl", "June? There's a whole lot of cars up here now."], ["June", "Is somebody playing a trombone?"], ["Earl", "They're playing our song."], ["June", "We don't have a song, Earl."], ["Earl", "...I think that's it."]],
 		"moon": [["Kevin", "Thank you for holding. The lady behind you had a question. It was, 'Is there any grass?'"], ["Kevin", "I had to say no. She took it very well."], ["Kevin", "I've put her through to golf."]],
 	},
 	{

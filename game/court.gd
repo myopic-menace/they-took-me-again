@@ -155,7 +155,7 @@ func steps() -> Array:
 			"jd_plaque": func() -> void:
 				await _find("jd_e_hook", "screws", [["Norb", "\"BIG DENNIS. 41 LBS. HE PUT UP A FIGHT.\" And nothing. Just a clean bit of wall. In the shape of a FISH."], ["Norb", "Four screws. Undone. And somebody's laid them out in a ROW. On a hankie."], ["Norb", "He's never put anything in a row in his LIFE."]]),
 			"jd_box": func() -> void:
-				await _find("jd_e_box", "box", [["Norb", "The scene of the crime. It's cardboard. It's fish scented. It's three feet LONG."], ["Norb", "...I'd have got in it."], ["Norb", "And there's a dent. That's him. I'd know that dent anywhere. He's slept ALL night. You don't get a dent like that from a QUICK one."]]),
+				await _find("jd_e_box", "box", [["Norb", "The scene of the crime. It's cardboard. It's fish scented. It's three feet LONG."], ["Norb", "...I'd have gotten in it."], ["Norb", "And there's a dent. That's him. I'd know that dent anywhere. He's slept ALL night. You don't get a dent like that from a QUICK one."]]),
 			"jd_book": func() -> void:
 				await _find("jd_e_book", "book", [["Norb", "\"5:02 PM. W. PIKE, OUT.\" \"2:14 AM...\""], ["Norb", "\"A. CAT.\" In fountain PEN."], ["Norb", "That's lovely handwriting. That's the handwriting of a much older cat."]]),
 			"jd_lost": func() -> void:

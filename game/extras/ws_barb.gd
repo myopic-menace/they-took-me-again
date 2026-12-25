@@ -313,7 +313,7 @@ class Blank extends Workshop.Paper:
 			return
 		Sound.play("bonk", -8.0)
 		if "" in gaps:
-			says = "There's a gap in it. She'd never have let that go." if have.size() > 6 else "I haven't got all the words yet. I'll look for more WOOL."
+			says = "There's a gap in it. She'd never have let that go." if have.size() > 6 else "I don't have all the words yet. I'll look for more WOOL."
 			return
 		WsBarb.put("tries_" + q.id, WsBarb.at("tries_" + q.id) + 1)
 		says = "One of these is wrong. Just ONE." if bad == 1 else "That's not it. There's more than one thing wrong."

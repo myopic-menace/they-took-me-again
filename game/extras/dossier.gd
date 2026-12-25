@@ -76,7 +76,7 @@ static func fresh(who: String, n: int) -> bool: return n > int(sub("read").get(w
 
 
 static func left() -> Array:
-	return [["People in town", met().size(), maxi(1, folk().size()), "Say hello to somebody I haven't got a page on.", "Talk to people. They KNOW things."]]
+	return [["People in town", met().size(), maxi(1, folk().size()), "Say hello to somebody I don't have a page on.", "Talk to people. They KNOW things."]]
 
 
 ## The way to them, for the arrow. They have to be about, or be somewhere he's been.
