@@ -129,7 +129,7 @@ const TALKS := {
 	"Park Keeper": [
 		[["Park Keeper", "Evening. Or whatever it is."], ["Norb", "There's a CANOE in your tree."], ["Park Keeper", "There's a lot of things in my tree. Fifty years, I've never had the heart to pull one down."], ["Norb", "Why NOT?"], ["Park Keeper", "Somebody might come back for it."]],
 		[["Norb", "How did half a SOFA get up there?"], ["Park Keeper", "There was a wind. There was a sofa."], ["Norb", "Where's the other half?"], ["Park Keeper", "That's the kind of question that'd spoil it."]],
-		[["Park Keeper", "Some of it's still got a string on. Runs right down the trunk and off through the grass."], ["Norb", "Where do they GO?"], ["Park Keeper", "I don't pull. You never know who's on the other end of somebody's string."], ["Norb", "...I could just LOOK."]],
+		[["Park Keeper", "Some of it's still got a string on it. Runs right down the trunk and off through the grass."], ["Norb", "Where do they GO?"], ["Park Keeper", "I don't pull. You never know who's on the other end of somebody's string."], ["Norb", "...I could just LOOK."]],
 		[["Park Keeper", "I count the ducks at noon. Six."], ["Norb", "Five of them are WOOD."], ["Park Keeper", "Keep your voice down. Lambert doesn't know."]],
 		[["Park Keeper", "Best tree in the county. It's never once let anybody down."]]],
 	"Man With His Arm Up": [
