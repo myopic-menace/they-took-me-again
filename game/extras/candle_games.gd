@@ -292,7 +292,7 @@ class Calls extends Mini:
 		get_viewport().set_input_as_handled()
 
 	func _draw() -> void:
-		frame("MOM'S PHONE", ("%s to choose, %s to say it. What would MOM say?" % [Controls.key("move"), Controls.key("use")]) if told < 0 else "%s: hang up" % Controls.key("use"))
+		frame("MOM'S PHONE", ("%s: choose. %s: say it. What would MOM say?" % [Controls.key("move"), Controls.key("use")]) if told < 0 else "%s: hang up" % Controls.key("use"))
 		var a := area.position
 		var q: Array = deck[i]
 		for k in deck.size(): draw_circle(a + Vector2(844 - (deck.size() - 1 - k) * 22, 32), 7, UI.AMBER if k == i else Color("5a8a6a") if k < i else Color("3a4048"))
@@ -788,7 +788,7 @@ class Sit extends Mini:
 			get_viewport().set_input_as_handled()
 
 	func _draw() -> void:
-		frame("SIT DOWN, MOTHER", "%s: go to whatever needs doing.  %s: do it, before she does." % [Controls.key("move"), Controls.key("use")])
+		frame("SIT DOWN, MOTHER", "%s: go to a job.  %s: do it, before she does." % [Controls.key("move"), Controls.key("use")])
 		var a := area.position
 		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 270)), Color("4a4038"))
 		draw_rect(Rect2(a + Vector2(2, 328), Vector2(876, 100)), Color("6a5a4a"))

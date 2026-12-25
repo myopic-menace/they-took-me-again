@@ -863,7 +863,7 @@ class Eleven extends Mini:
 		return Vector2(area.position.x + 590, area.position.y + 300)
 
 	func _draw() -> void:
-		frame("BARB PLUNKETT, LANE FIVE", ("%s bowls. It'll be a strike. It's always a strike." % Controls.key("use")) if jobs.is_empty() else "%s: see to whoever needs something." % Controls.key("move"))
+		frame("BARB PLUNKETT, LANE FIVE", ("%s bowls. It's always a strike." % Controls.key("use")) if jobs.is_empty() else "%s: help whoever needs something." % Controls.key("move"))
 		# the lane
 		var x := area.position.x + 180
 		var top := area.position.y + 70

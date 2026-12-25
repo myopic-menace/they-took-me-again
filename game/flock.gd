@@ -759,7 +759,7 @@ class Budget extends Mini:
 		elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT: deal(-1 if mouse_at(e).x < area.get_center().x else 1)
 
 	func _draw() -> void:
-		frame("THE TOWN BUDGET", "Left: BITE it. It's bad for the town.        Right: SIT on it. It's good for the town.")
+		frame("THE TOWN BUDGET", "Left: BITE it, if it's bad.        Right: SIT on it, if it's good.")
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 420))
 		draw_rect(r, Color("4a3222"))
 		for i in 7: draw_line(r.position + Vector2(0, 30 + i * 60), r.position + Vector2(840, 26 + i * 60), Color("3e2a1c"), 3)

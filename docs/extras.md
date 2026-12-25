@@ -48,7 +48,7 @@ What he's working on is one thing at a time, and he picks it in The Files: `Trac
 
 Never rename or reuse a step id, case id, flag, hat, prop or place. Start ids, flags and props with your own prefix.
 
-Nothing new may turn up all at once. `pace.gd` tells him about one thing at a time, when he's free and it's been quiet, with minutes in between, so don't call `toast` to say that a feature exists: put it in `NEWS`. `when` is a step of the main story, or how many closed cases do instead, whichever comes first. Before that `Pace.open("xx")` is false, so ask it in your `ready()`. Leave `when` out if you've got a rule of your own. `in` is the place he has to be in, `thing` is what has to be there to see, and `after` is `[box, key]`, something he has to have done. A save from before `pace.gd` has everything open, as it always did.
+Nothing new may turn up all at once. `pace.gd` tells him about one thing at a time, when he's free and it's been quiet, with minutes in between, so don't call `toast` to say that a feature exists: put it in `NEWS`. `when` is a step of the main story, or how many closed cases do instead, whichever comes first. Before that `Pace.open("xx")` is false, so ask it in your `ready()`. Leave `when` out if you've got a rule of your own. Everything with `"card"` opens one at a time, three minutes apart, in the order of its number, and up to three cases early when nothing new has turned up for seven minutes. `in` is the place he has to be in, `thing` is what has to be there to see, and `after` is `[box, key]`, something he has to have done. A save from before `pace.gd` has everything open, as it always did.
 
 **Not everything opens.** Plenty of buildings never do, and in one that does, he doesn't get to see all of it. `closed.gd` does both, in any place, between its rooms and `finish()`:
 
@@ -58,17 +58,21 @@ Nothing new may turn up all at once. `pace.gd` tells him about one thing at a ti
 
 There's no key to any of them, and nobody mentions one: `tests/reach.gd` fails if a line does, if anything he's meant to use is in there, or if there's a way in. A door that does have a key is an entry in `keys.gd`, and has a padlock.
 
-A new case needs its clues written down, too: `"got": "A line"` on each stop, in his words, and `"tell": 1` on the case for which of them gives it away. They're on its page in The Files and beside the names when he has to say one, with a ring round that one after a wrong guess. Under 110 letters, and never the answer. The ones that were here before are in `clues.gd`. The Files put a case under Quick Cases, or under Long Episodes if a stop turns into a mission.
+A new case needs its clues written down, too: `"got": "A line"` on each stop, in his words, and `"tell": 1` on the case for which of them gives it away. They're on its page in The Files and beside the names when he has to say one, with a ring round that one after a wrong guess. Under 110 letters, and never the answer. The ones that were here before are in `clues.gd`. Use the whole town: `tests/travel.tscn` prints how far from home everything sends him, and it ought to get farther with each chapter. A case or a tip that goes more than 110 metres from his house pays by the distance (`Purse.fare`), so don't pay for the walk yourself. The Files put a case under Quick Cases, or under Long Episodes if a stop turns into a mission.
 
 Not every stop should be "walk up to it and press the button". A stop can also have: `"find": {...}`, a small game from `finds.gd` (following somebody, a photograph, listening at a door) before the talk; `"hours": [20.9, 23.9], "wait": 21.0, "early": "What he says at the wrong time"`, and he can wait there; `"amiss": {"thing": "What he says when it isn't that one"}`, other things in the same room it could be, with no arrow till he's been wrong twice; or `"either": {"talk": [...], "next": [...]}` on the first of two stops that can go in either order (what's said if he starts with the second one, and then at this one). What a case pays when it's closed is in `standing.gd`, and so is credibility: add to `G.cred` and it counts.
 
-A new case waits its turn too: put its id in `Pace.ORDER`, small ones between big ones. In a new game only a handful he hasn't touched are there at a time, and the next few have a marker.
+A new case waits its turn too: put its id in `Pace.ORDER`, small ones between big ones. Or put `"turn": 7` on the case itself: that's its place in the order, it isn't shuffled, and anything under 5 comes as soon as it opens. The next one in is whichever of the first five in line is least like the last ones: another small game, another person at the end, another end of town. If it leads far from home to things that only turn up once it has begun, give it `"far": true`. In a new game only a handful he hasn't touched are there at a time, and the next few have a marker.
 
 A small game opened with `Game.play()` waits 0.7 seconds before it takes a press, so nobody starts it by accident. A page, something to read rather than to win, sets `page_only = true` in its `_init()`: then it opens at once and the pause menu doesn't offer to skip it.
 
 A title row can say what it is: `[label, what to do, 0, "a few words about it"]`. Under 150 letters, and no spoilers.
 
 Write down how your story ends in a file of your own, `docs/spoilers/<name>-SPOILERS.md`. If everybody adds to the end of `story-SPOILERS.md`, every merge gets stuck.
+
+## Sound
+
+`Sound.play("door")` plays one of `game/sounds` once. Ask for 0.0 decibels unless it's further off or less important: `Sound.TRIM` has already evened them out. If something plays a tune of its own out in the town, call `Sound.aside(1.0)` every frame while it does, less from further away, and the town's tune makes way. Something that goes on and on beside a thing (water, a motor) is a line in `earshot.gd`. `tests/ears.tscn` fails if a sound that's asked for isn't there, or if one gets stuck.
 
 ## The time of year
 

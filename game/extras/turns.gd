@@ -7,6 +7,8 @@ extends RefCounted
 ## A stop has "mini": "turns:key", and the key's in SETS. What goes in each is written out over the class that plays it.
 
 const SETS := {
+	"sample": {"kind": "squeak", "title": "ONE SMALL SAMPLE", "ask": "It's not breathing in if it's for SCIENCE.",
+		"words": ["This", "is a", "SERIOUS", "inquiry.", "I'm a", "calm", "and", "ordinary", "man."], "name": "NORBERT PLUN...", "last": "\"...KETT!\" ...Who SAID that?"},
 	"elbow": {"kind": "sink", "title": "WHAT TENDERS?", "who": "Wanda", "ask": "She's going to say things. I've got three papers. One of them's got her NAME on it, more or less.",
 		"papers": ["The Gulp 'n' Go sold every tender it had. Paid in quarters, and one pie.", "Forty bags. Empty. Not one crumb, and the sauce is still sealed.", "She patted a tender. She told it \"not yet\"."],
 		"says": [["I haven't bought a tender since June, hon. I've gone right off them.", 0, "It's a very common pie, sugar. Lots of people have that pie."],
@@ -336,7 +338,8 @@ static func play(which: String) -> Mini:
 		"who": return Who.new(o)
 		"order": return Order.new(o)
 		"sink": return Sink.new(o)
-		"tries": return Tries.new(o)
+		"tries": return Tries.new(o.merged({"key": which}))
+		"squeak": return Goes.Sample.new(o)
 		"pairs": return Pairs.new(o)
 		"ride": return FairGames.Ride.new(o)
 		"scream": return FairGames.Scream.new(o)
@@ -807,14 +810,16 @@ class Sink extends Desk:
 # ================================================================ see what gives
 class Tries extends Desk:
 	## tries: [[what he could do, what comes of it], ...], up to five. need: how many before he's seen enough.
-	## None of them's wrong. last: what he makes of it all.
+	## None of them's wrong. last: what he makes of it all. What he does for each is in goes.gd: a few seconds of really doing it.
 	var pick := 0
 	var did: Array = []
 	var shown := 0.0
 	var clock := 0.0
 	var done := false
+	var go_: Goes = null # what he's in the middle of doing
+	var oops := ""
 
-	func matters() -> int: return 0
+	func matters() -> int: return 1
 
 	func begin() -> void: said = o.get("ask", "")
 
@@ -822,8 +827,11 @@ class Tries extends Desk:
 
 	func spot(i: int) -> Rect2: return Rect2(area.position + Vector2(36, 68 + i * 48), Vector2(396, 42))
 
+	func rolls() -> Array: return [] if go_ else super()
+
 	func auto() -> void:
-		if clock > 0.0: clock = 0.0
+		if go_: did_it()
+		elif clock > 0.0: clock = 0.0
 		else:
 			for i: int in many():
 				if i not in did:
@@ -833,6 +841,10 @@ class Tries extends Desk:
 
 	func _input(e: InputEvent) -> void:
 		if ended or done: return
+		if go_:
+			go_.input(e)
+			if Mini.pressed(e): get_viewport().set_input_as_handled()
+			return
 		var w := way(e)
 		if w.y != 0 or w.x != 0: pick = posmod(pick + (w.y if w.y != 0 else w.x), many())
 		elif e is InputEventMouseMotion:
@@ -844,15 +856,33 @@ class Tries extends Desk:
 			elif hush <= 0.0 and pick not in did: go()
 
 	func go() -> void:
+		oops = ""
+		said = ""
+		Sound.play("paper")
+		if Goes.has(o.get("key", ""), pick): go_ = Goes.new(self, o.key, pick)
+		else: came()
+
+	## However it went, something comes of it.
+	func did_it() -> void:
+		if go_.over < 0:
+			slips += 1
+			oops = Fresh.of(Goes.OOPS[go_.kind])
+		go_ = null
+		came()
+
+	func came() -> void:
 		did.append(pick)
 		shown = 0.0
 		hush = 0.6
 		clock = 4.0
-		said = ""
 		Sound.play("item")
 
 	func step(dt: float) -> void:
 		super(dt)
+		if go_:
+			go_.step(dt)
+			if go_.out > 0.75: did_it()
+			return
 		shown += dt * 46.0
 		if did.is_empty() or done: return
 		if shown < (o.tries[did[-1]][1] as String).length(): return
@@ -861,9 +891,15 @@ class Tries extends Desk:
 		done = true
 		say(o.last)
 		Sound.play("win")
-		end(1.0, 3.4)
+		end(marks(), 3.4)
+
+	func marks() -> float: return clampf(1.0 - slips * 0.15, 0.5, 1.0)
 
 	func _draw() -> void:
+		if go_:
+			frame(o.title, go_.hint())
+			go_.draw()
+			return
 		frame(o.title, "%s: pick     %s: try it     %d of %d" % [Controls.key("move"), Controls.key("use"), mini(did.size(), int(o.get("need", 3))), int(o.get("need", 3))])
 		cork(Rect2(area.position + Vector2(16, 54), Vector2(848, 376)))
 		for i in many():
@@ -882,7 +918,8 @@ class Tries extends Desk:
 			while px > 16 and Kit.hand.get_multiline_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, b.size.x - 40, px).y > b.size.y - 40: px -= 1
 			block(b.grow(-20), words.left(int(shown)), px, INK)
 		for i in int(o.get("need", 3)): draw_circle(area.position + Vector2(470 + i * 26, 326), 8, UI.GREEN if i < did.size() else Color(0, 0, 0, 0.35))
-		if said != "": block(Rect2(area.position + Vector2(40, 346), Vector2(800, 76)), said, 26, PAPER, Kit.hand, true)
+		if oops != "" and not done: block(Rect2(area.position + Vector2(40, 346), Vector2(800, 76)), oops, 24, Color("ffc9a0"), Kit.hand, true)
+		elif said != "": block(Rect2(area.position + Vector2(40, 346), Vector2(800, 76)), said, 26, PAPER, Kit.hand, true)
 
 
 # ================================================================ whose is it?

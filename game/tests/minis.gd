@@ -228,7 +228,7 @@ func _ready() -> void:
 				for i in 260:
 					m.hold = m.went < 1300.0
 					if m.gap > 120.0: m.step(0.03)
-			elif m is Turns.Tries: m.auto(); m.shown = 999.0; m.auto(); m.auto(); m.shown = 999.0
+			elif m is Turns.Tries: m.pick = 0; m.go() # in the middle of the first of them
 			elif m is Turns.Pairs: m.auto(); m.auto(); m._take(true)
 			elif m is Turns.Order:
 				m.row = [0, 1, 3, 2, 4].slice(0, m.row.size()); m.check()

@@ -196,9 +196,9 @@ func _call() -> void:
 	await say("Norb", "...He used them all TELLING me.")
 	Sound.play("static")
 	await say("Zib, radio", "I'm back! I sat on the batteries. They like that.")
-	await say("Norb", "Zib. Is there somebody THERE with you?")
+	await say("Norb", "Zib. Is there somebody there with you?")
 	await say("Zib, radio", "No! Is there somebody there with YOU?")
-	await say("Norb", "No! Why would there BE?")
+	await say("Norb", "No! Why would there be?")
 	await say("Zib, radio", "No reason!")
 	await say("Norb", "(He said that very FAST.)")
 	await say("Norb", "Okay! So I'll just tell you a JOKE, then. It's about a brim. (And I'll listen to what's BEHIND him.)")
@@ -286,7 +286,7 @@ func _box() -> void:
 		_again(["They're in the laundry basket. I've put a towel over them. It's only till Saturday.", "Nobody BREATHE."])
 		return
 	await talk([["Norb", "Out you come, issue one. It's all right. You're only going in the laundry basket."], [null, "paper"], ["Norb", "...I've never seen the bottom of this box. There's a note from MOTHER in it."],
-		["Norb", "\"These are lovely, hon. I read them all. I was very careful.\""], ["Norb", "..."], ["Norb", "She was. There isn't a MARK."]])
+		["Norb", "\"These are lovely, hon. I read them all. I was very careful.\""], ["Norb", "She was. There isn't a MARK."]])
 	s.done("wg_box")
 
 
@@ -705,7 +705,7 @@ func _together() -> void:
 	await say(SPOON, "...Sorry.")
 	await say("Zib", "It SPOKE! MOTHER! It SPOKE!")
 	await say("Glorna", "I'm right here, dear.")
-	await say("Norb", "Who IS this?")
+	await say("Norb", "Who is this?")
 	await say(SPOON, "Nobody. I was only listening. You two are so good at it.")
 	await say("Zib", "How long have you been there?")
 	await say(SPOON, "Since \"human real\". I dropped my bowl.")
@@ -773,6 +773,7 @@ func _steps() -> Array:
 			g.norb.pose = "stand"
 			g.cam_back()
 			g.loose()
+			G.flags["resume_spot"] = "kitchen" # up the stairs from where he was
 			s.come_back()}]
 	for q: Dictionary in l: q.merge({"aside": true, "no_cases": true, "mom_away": true})
 	return l

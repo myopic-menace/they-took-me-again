@@ -101,7 +101,7 @@ static func _go(g: Game, dt: float) -> void:
 		now.wait = 2.6
 		Sound.play("steps")
 		g.bark("Hi.", now.kid)
-		if num("n") == 0 and not box().has("told"): g.ui.toast("Somebody small", "Nobody let him in. He's having a look around. Talk to him when he stops at something.", Color("ffd86a"))
+		if num("n") == 0 and not box().has("told"): g.ui.toast("Somebody small", "Nobody let him in. Talk to him when he stops at something.", Color("ffd86a"))
 		box()["told"] = 1
 		return
 	var kid: Person = now.kid

@@ -69,7 +69,7 @@ static func medal(id: String) -> bool:
 static func pick(g: Game, go: Callable) -> void:
 	var rows := WAYS.keys().map(func(k: String) -> Array: return [WAYS[k][0], go.bind(k), 0, WAYS[k][1]])
 	rows.append(["Not now", g._shut])
-	g.ui.over.add_child(Mini.Menu.new({"head": "SOMETHING'S DIFFERENT", "back": g._shut, "rows": rows, "sub": "What is it, this time? It's the same story. Mom can put a stop to it, whenever he asks."}))
+	g.ui.over.add_child(Mini.Menu.new({"head": "SOMETHING'S DIFFERENT", "back": g._shut, "rows": rows, "sub": "Mom can put a stop to it, whenever he asks."}))
 
 
 # ================================================================ the hats

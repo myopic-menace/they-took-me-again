@@ -320,7 +320,7 @@ func finish() -> void:
 					_outdoors.append([n, id])
 					over = true
 		if over: continue # on the roof, not in the room under it
-		if sky and big.x >= 2.0 and big.y >= 2.0 and room_of(n.position) < 0: # a stall by the front wall would hide the rooms behind it
+		if sky and (big.y >= 1.7 or n.get_meta("kind", "") == "el_note") and room_of(n.position) < 0: # a stall, a tree or a lamppost by the front wall would hide who's in the rooms behind it
 			for id: String in houses:
 				var f := Rect2(houses[id].rect)
 				if f.grow_individual(0, 0, 3, 3).has_point(Vector2(n.position.x, n.position.z)): _outdoors.append([n, id])
@@ -989,7 +989,7 @@ func _look(dt: float, at: Vector3, at_once := false) -> void:
 		_paint(ceili(dt * 1300.0))
 		return
 	var n := 220
-	var reach := 18.5 if sky else 14.5 # the last three metres fade
+	var reach := 18.5 if sky or key == "audit" else 14.5 # the last three metres fade. He should see who's talking to him from the bench
 	var ww := w * 2
 	var till := mini(n, _ray + (n / 4 if at_once else ceili(n * dt * 7.6))) # as much in a second, however many frames there are to one
 	for i in range(_ray, till):
@@ -1208,6 +1208,8 @@ func _sort_part(n: Node) -> void:
 		return
 	var kind: String = n.get_meta("kind", "")
 	if kind != "rangertruck" and (kind == "" or kind in TREES or box.end.y < 2.2 or minf(box.size.x, box.size.z) < 1.8): return
+	var stands: Vector3 = n.get_meta("size", Vector3.ZERO)
+	if stands != Vector3.ZERO and minf(stands.x, stands.z) < 1.0: return # an umbrella's wide at the top, and there's nobody in it
 	id = "%s %s" % [kind, mid]
 	_parts[id] = [[], [], Rect2(box.position.x, box.position.z, box.size.x, box.size.z)]
 	_claim(n, id)
@@ -1281,7 +1283,30 @@ func enter(at: Vector3) -> void:
 	_mix = 1.0
 	_strip = -1
 	_all = true
+	if sky: _been_through(at)
 	for i in 6: _look(0.2, at, true)
+
+
+## He starts off inside a house, so he's walked in: whatever part of it opens onto where he is, with no door between, he has seen.
+## Without this the room next to him stood empty, after a save, until he'd taken a few steps.
+func _been_through(at: Vector3) -> void:
+	var r := room_of(at)
+	if r < 0: return
+	var id: String = rooms[r].house
+	var had := {}
+	var todo: Array[Vector2i] = [Vector2i(floori(at.x), floori(at.z))]
+	while not todo.is_empty():
+		var t: Vector2i = todo.pop_back()
+		if had.has(t) or not within(t.x, t.y): continue
+		var on := room_at[tile(t.x, t.y)]
+		if on < 0 or rooms[on].house != id: continue
+		had[t] = true
+		var c := _dot(t * 2)
+		for q: int in [c, c + 1, c + w * 2, c + w * 2 + 1]: _seen_ever[q] = 1
+		if not edges.has(Vector3i(t.x, t.y, 0)): todo.append(t + Vector2i(0, -1))
+		if not edges.has(Vector3i(t.x, t.y + 1, 0)): todo.append(t + Vector2i(0, 1))
+		if not edges.has(Vector3i(t.x, t.y, 1)): todo.append(t + Vector2i(-1, 0))
+		if not edges.has(Vector3i(t.x + 1, t.y, 1)): todo.append(t + Vector2i(1, 0))
 
 
 ## Shows everything at once, for pictures and for when he looks from above.

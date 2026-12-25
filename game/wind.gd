@@ -25,7 +25,7 @@ static func reset() -> void:
 
 ## How many seconds he can run for.
 static func lasts() -> float:
-	return Settings.by(16.0, 12.0) * (0.85 if Traits.has("flat") else 1.0) * (1.0 + Traits.level("cardio") * 0.06)
+	return Settings.by(16.0, 12.0) * (0.85 if Traits.has("flat") else 1.0) * (1.0 + Traits.level("cardio") * 0.06) * Treats.soles()
 
 
 ## How many seconds it takes to get all of it back, standing still. Walking takes twice that.

@@ -531,7 +531,7 @@ class Bench extends Mini:
 		get_viewport().set_input_as_handled()
 
 	func _draw() -> void:
-		frame("THE BENCH", "%s to choose, %s when it's right. Fast ones slide. Steady ones don't. It's all SCIENCE." % [Controls.key("move"), Controls.key("use")])
+		frame("THE BENCH", "%s to choose, %s when it's right. Fast ones slide. Steady ones don't." % [Controls.key("move"), Controls.key("use")])
 		var a := area.position
 		for i in 3:
 			var r := line(i)

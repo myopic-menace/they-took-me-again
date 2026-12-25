@@ -10,8 +10,8 @@ const MEDALS := {"barrow": ["No Rush", "One wheel, one letter, and a whole town 
 
 const TALES := {
 	"barrow": {"title": "Whose Wheelbarrow Is It?", "slow": [3], "after": "after", "at": {6: "basement"}, "end": "It's out there somewhere. I've oiled the wheel. Only a LITTLE. You've got to be able to hear it coming.", "parts": [
-		["Dot", [["Dot", "Is that your wheelbarrow? It's been at pump two since eight."], ["Norb", "I don't HAVE a wheelbarrow."], ["Dot", "I'm charging it for parking. It hasn't said anything."], ["Norb", "So somebody left it. Who LEAVES a wheelbarrow?"], ["Dot", "Somebody who walked home. It's got till noon. Then I call the Sheriff."]]],
-		["Sheriff Buckley", [["Norb", "You TOWED it?"], ["Sheriff Buckley", "I wheeled it, son. It's a very easy tow. It does half of it for you."], ["Norb", "Whose is it?"], ["Sheriff Buckley", "No plates. But I lay down and had a look underneath. There's paint. \"NO RUSH. W.\""], ["Norb", "...W."]],
+		["Dot", [["Dot", "Is that your wheelbarrow? It's been at pump two since eight."], ["Norb", "I don't HAVE a wheelbarrow."], ["Dot", "I'm charging it for parking. It hasn't said anything."], ["Norb", "So somebody left it. Who leaves a wheelbarrow?"], ["Dot", "Somebody who walked home. It's got till noon. Then I call the Sheriff."]]],
+		["Sheriff Buckley", [["Norb", "You towed it?"], ["Sheriff Buckley", "I wheeled it, son. It's a very easy tow. It does half of it for you."], ["Norb", "Whose is it?"], ["Sheriff Buckley", "No plates. But I lay down and had a look underneath. There's paint. \"NO RUSH. W.\""], ["Norb", "...W."]],
 			["\"WANDA.\"", "\"It's an M. It's UPSIDE DOWN.\"", "\"W for WHEELBARROW.\""], [
 				[["Sheriff Buckley", "I'd go in easy. She'll be near a griddle."]],
 				[["Sheriff Buckley", "I was upside down too, son. So that's a W again."], ["Norb", "...Then it's WANDA."]],
@@ -25,10 +25,10 @@ const TALES := {
 		["Regular Steve", [["Regular Steve", "NORBERT. COME AND MEET MY CAR."], ["Norb", "Steve. That's a WHEELBARROW."], ["Regular Steve", "IT HAS ONE WHEEL. I AM A BEGINNER."], ["Norb", "Didn't you ask who it belongs to?"], ["Regular Steve", "I READ THE PART UNDERNEATH. IT SAYS \"NO RUSH\". I HAVE NEVER BEEN SO WELL UNDERSTOOD BY A VEHICLE."]],
 			["\"Where have you BEEN in it?\"", "\"It's EVIDENCE, Steve.\"", "\"You have to give it BACK.\""], [
 				[["Regular Steve", "THE MAILBOX. AND HOME AGAIN. I STOPPED HALFWAY, FOR LUNCH."]],
-				[["Regular Steve", "MAY I FINISH MY TRIP?"], ["Norb", "Where are you GOING?"], ["Regular Steve", "HERE."]],
-				[["Regular Steve", "YES. TO WHOM?"], ["Norb", "..."], ["Norb", "That's the whole CASE, Steve."]]]],
-		["Mom", [["Norb", "Mother. Did you ever borrow a WHEELBARROW?"], ["Mom", "Every spring, hon. For the mulch. It's out front now. I always leave it nice for the next person."], ["Norb", "There's a W on it. It's not Wanda. It's not Winona. I've looked into WEDNESDAY."], ["Mom", "Is it a W with a little tail on the end?"], ["Norb", "...How do you KNOW that?"], ["Mom", "It's on my marriage license, sweetie."], ["Norb", "..."], ["Mom", "He's downstairs. Take him a muffin."]]],
-		["Dad", [["Norb", "Dad. Did you ever have a WHEELBARROW?"], ["Dad", "I've got one. Harold's got it. He had a stump."], ["Norb", "That was twenty four YEARS ago."], ["Dad", "I told him there was no rush."], ["Norb", "It's been to everybody, Dad. The whole TOWN'S had it. Nobody knew whose it was."], ["Dad", "Did they use it?"], ["Norb", "Every DAY."], ["Dad", "How's the wheel?"], ["Norb", "It squeaks."], ["Dad", "It always did. ...Did Harold get his stump out?"]],
+				[["Regular Steve", "MAY I FINISH MY TRIP?"], ["Norb", "Where are you going?"], ["Regular Steve", "HERE."]],
+				[["Regular Steve", "YES. TO WHOM?"], ["Norb", "That's the whole CASE, Steve."]]]],
+		["Mom", [["Norb", "Mother. Did you ever borrow a wheelbarrow?"], ["Mom", "Every spring, hon. For the mulch. It's out front now. I always leave it nice for the next person."], ["Norb", "There's a W on it. It's not Wanda. It's not Winona. I've looked into WEDNESDAY."], ["Mom", "Is it a W with a little tail on the end?"], ["Norb", "...How do you know that?"], ["Mom", "It's on my marriage license, sweetie."], ["Norb", "..."], ["Mom", "He's downstairs. Take him a muffin."]]],
+		["Dad", [["Norb", "Dad. Did you ever have a wheelbarrow?"], ["Dad", "I've got one. Harold's got it. He had a stump."], ["Norb", "That was twenty four YEARS ago."], ["Dad", "I told him there was no rush."], ["Norb", "It's been to everybody, Dad. The whole TOWN'S had it. Nobody knew whose it was."], ["Dad", "Did they use it?"], ["Norb", "Every DAY."], ["Dad", "How's the wheel?"], ["Norb", "It squeaks."], ["Dad", "It always did. ...Did Harold get his stump out?"]],
 			["\"The stump's still THERE.\"", "\"Do you want it BACK?\"", "\"Steve DRIVES it.\""], [
 				[["Dad", "Well. There's no rush."]],
 				[["Dad", "What for? I'd only put it in the garage."], ["Norb", "We don't HAVE a garage."], ["Dad", "Then it's better where it is, champ."]],

@@ -158,7 +158,7 @@ static func use(s: Story, id: String) -> bool:
 		sub()["hand"] = i + 1
 		Sound.play("squeak")
 		_hand(g.place)
-		await g.talk([["Norb", ALL[i][4]], ["Norb", "That's four. I'm leaning on this one, to think."], ["Norb", "..."], ["Norb", "It's WET."], ["Norb", "That's my HAND. That's all five of them, clear as a bell. I've been careful about those since 2009."],
+		await g.talk([["Norb", ALL[i][4]], ["Norb", "That's four. I'm leaning on this one, to think."], ["Norb", "...It's WET."], ["Norb", "That's my HAND. That's all five of them, clear as a bell. I've been careful about those since 2009."],
 			["Norb", "I can't wipe it off. That's TAMPERING. I can't leave it. That's a CONFESSION."], ["Norb", "I'll have to solve it before anybody LOOKS."]])
 		Sides.found(g, SIDE.id, "Four on the map. One of them's got my hand on it.")
 	else:
@@ -201,8 +201,8 @@ static func _wait(s: Story) -> void:
 	g.cam(at + Vector3(0, 0.5, 0), 7.0)
 	g.ui.fade(0.0, 0.8)
 	await g.wait(0.9)
-	await g.talk([["Norb", "(Somebody's coming. They've got a LADDER.)"], ["Gladys", "Hold this, rookie. Not like that. Like you mean it."], ["Norb", "...You KNEW I was there?"], ["Gladys", "I'm ninety-one, I'm not deaf. You were humming."],
-		["Norb", "It's YOU. You're the one who's painting the hydrants."], ["Gladys", "They're my hydrants."], ["Norb", "They make a FACE. On the map. It's a signal. Who's it FOR?"],
+	await g.talk([["Norb", "(Somebody's coming. They've got a LADDER.)"], ["Gladys", "Hold this, rookie. Not like that. Like you mean it."], ["Norb", "...You knew I was there?"], ["Gladys", "I'm ninety-one, I'm not deaf. You were humming."],
+		["Norb", "It's YOU. You're the one who's painting the hydrants."], ["Gladys", "They're my hydrants."], ["Norb", "They make a face. On the map. It's a signal. Who's it for?"],
 		["Gladys", "Tansy, over on Biscuit Street. She's ten. She came off a trampoline. That's eight weeks in bed, and the bed's by the window."],
 		["Gladys", "I went up there to see how we'd get her out, if there was ever a fire. So I sat on the end of the bed, and I said, what can you see from here?"], ["Gladys", "And she said, \"Hydrants.\""], ["Norb", "..."], ["Gladys", "Well. That's MY department."],
 		["Norb", "You did six of these. In the dark. Up a LADDER."], ["Gladys", "They're two feet tall, rookie. The ladder's to sit on."]] + ([] if hand() < 0 else [["Gladys", "And you'll be the one who patted my %s." % ["duck", "bee", "astronaut", "cat", "penguin", "Sheriff"][hand()]], ["Norb", "I was LEANING. It was an ACCIDENT."], ["Gladys", "I've left it on. It looks like somebody's fond of it."]]) + [
@@ -219,7 +219,7 @@ static func _wait(s: Story) -> void:
 	_eye(g.place)
 	g.ui.fade(0.0, 0.7)
 	await g.wait(0.8)
-	await g.talk(DONE_IT[pick] + [["Gladys", "She'll be awake by seven. Somebody ought to be there to hear her. Don't say it was me. Say it was the Department."], ["Norb", "How many ARE there, in the Department?"], ["Gladys", "One."], ["Gladys", "...Two, tonight."]])
+	await g.talk(DONE_IT[pick] + [["Gladys", "She'll be awake by seven. Somebody ought to be there to hear her. Don't say it was me. Say it was the Department."], ["Norb", "How many are there, in the Department?"], ["Gladys", "One."], ["Gladys", "...Two, tonight."]])
 	g.ui.fade(1.0, 0.6)
 	await g.wait(0.8)
 	g.place.drop("Gladys")
@@ -245,8 +245,8 @@ static func door(s: Story, lot: String) -> bool:
 		await g.talk([["Tansy", "Up HERE! I've got a report!"], ["Tansy", q[0]], ["Norb", q[1]]])
 		return true
 	g.lock()
-	await g.talk([["Tansy", "Up here! At the window! You're COAT!"], ["Norb", "I'm WHAT?"], ["Tansy", "In my log! \"Coat. 2:14. Stood by the duck for a long time. Took his hat off to it.\""], ["Tansy", "\"Coat. 2:31. Went the wrong way. Came back. Pretended he MEANT to.\""]] + ([] if hand() < 0 else [["Tansy", "\"Coat. 2:40. Hid one hand in his pocket. Waved with the other one. Nobody was there.\""]]) + [
-		["Norb", "...You keep a LOG?"], ["Tansy", "I've got eight weeks! I've done five! I've got every car on this street!"], ["Norb", "What do you put when nothing happens?"], ["Tansy", "\"Nothing.\" And the time."], ["Norb", "..."], ["Norb", "That's the most important KIND."],
+	await g.talk([["Tansy", "Up here! At the window! You're COAT!"], ["Norb", "I'm what?"], ["Tansy", "In my log! \"Coat. 2:14. Stood by the duck for a long time. Took his hat off to it.\""], ["Tansy", "\"Coat. 2:31. Went the wrong way. Came back. Pretended he MEANT to.\""]] + ([] if hand() < 0 else [["Tansy", "\"Coat. 2:40. Hid one hand in his pocket. Waved with the other one. Nobody was there.\""]]) + [
+		["Norb", "...You keep a log?"], ["Tansy", "I've got eight weeks! I've done five! I've got every car on this street!"], ["Norb", "What do you put when nothing happens?"], ["Tansy", "\"Nothing.\" And the time."], ["Norb", "That's the most important KIND."],
 		SEEN[eye() - 1], ["Tansy", "It's got both its EYES now! It's a FACE! Who did it?"], ["Norb", "The Department."], ["Tansy", "...Wow."],
 		["Tansy", "Mom says it isn't good for me. Looking out of a window all day, writing things down."], ["Norb", "My mom says that."], ["Tansy", "How old are YOU?"], ["Norb", "That's classified."], ["Norb", "Look. You ought to have this."]])
 	g.lock()
