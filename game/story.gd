@@ -1516,7 +1516,12 @@ func people(p: String) -> void:
 	if p == "dream":
 		Dreams.people(pl)
 	elif now.has("cast"):
+		var was := {}
+		for n: String in pl.folk: was[n] = pl.folk[n].position
 		now.cast.call()
+		if now.has("need"): # the story's put them there, so they don't wander off till it's done with them (astir.gd)
+			for n: String in pl.folk:
+				if not was.has(n) or was[n] != pl.folk[n].position: pl.folk[n].set_meta("cast", now.id)
 	var pl_doors := {"wait_door": "waiting_done", "exam_door": "", "cow_door": "", "records_door": "", "bridge_door": ""}
 	if p == "pudding" and at_least("lane13"):
 		pl.unlock("staffdoor")

@@ -733,7 +733,7 @@ func _let_go(dt: float) -> void:
 ## themselves has "out" on them.
 func somebody_moves() -> bool:
 	for p: Variant in place.folk.values():
-		if is_instance_valid(p) and p is Person and p.speed > 0.0 and p.visible and not _abroad.has(p.get_instance_id()) and not p.has_meta("out") and p.position.distance_to(norb.position) < 25.0 \
+		if is_instance_valid(p) and p is Person and p.speed > 0.0 and p.visible and (p.has_meta("called") or not _abroad.has(p.get_instance_id()) and not p.has_meta("out")) and p.position.distance_to(norb.position) < 25.0 \
 				and not life.crew.any(func(c: Dictionary) -> bool: return is_same(c.p, p)): return true
 	return false
 
@@ -1121,11 +1121,37 @@ func cam_back(zoom := 0.0) -> void:
 	stage.want_zoom = zoom if zoom > 0.0 else _closeness()
 
 
+## Somebody who's called over from the other end of town does the part that nobody can see all at once. He's not kept standing there for it.
+func _from_near(p: Person, way: PackedVector3Array) -> PackedVector3Array:
+	const NEAR := 14.0
+	var far := 0.0
+	for i in way.size(): far += way[i].distance_to(way[i - 1] if i > 0 else p.position)
+	if far < NEAR or place._img.is_empty() or place.seen(p.position): return way
+	var at := p.position
+	var start := at
+	var left := way
+	for i in way.size():
+		while at.distance_to(way[i]) > 0.5:
+			at = at.move_toward(way[i], 0.5)
+			if place.seen(at) or at.distance_to(norb.position) < 5.0:
+				p.position = start
+				return left
+			start = at
+			left = way.slice(i)
+		at = way[i]
+	p.position = start
+	return left
+
+
 ## Walks somebody somewhere and comes back when they are there.
 func walk(p: Person, to: Variant, speed := 2.2, face := -999.0) -> void:
 	var b: Vector3 = place.spots[to] if to is String else to
 	var here := place
-	for q in place.path(p.position, b):
+	var way := place.path(p.position, b)
+	if busy > 0:
+		way = _from_near(p, way)
+		p.set_meta("called", true)
+	for q in way:
 		while is_instance_valid(p) and p.position.distance_to(q) > 0.08:
 			var dt := get_process_delta_time()
 			var d := q - p.position
@@ -1137,6 +1163,7 @@ func walk(p: Person, to: Variant, speed := 2.2, face := -999.0) -> void:
 				return
 	if is_instance_valid(p):
 		p.speed = 0.0
+		p.remove_meta("called")
 		if face > -900.0:
 			p.turn(deg_to_rad(face))
 
