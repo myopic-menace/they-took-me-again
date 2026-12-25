@@ -232,7 +232,7 @@ class Tip extends Mini:
 		draw_circle(hand, 13, skin)
 
 	func _draw() -> void:
-		frame("THE CHALLENGE OF THE BRIM", "Wait for the OWL. Then %s, to tip your hat. Not before." % Controls.key("use"))
+		frame("THE CHALLENGE OF THE BRIM", "Wait for the OWL. Then %s, to tip your hat." % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(40, 62), Vector2(800, 410))
 		draw_rect(r, Color("141c26"))
 		draw_circle(r.position + Vector2(400, 90), 50, Color("e8e4d0"))

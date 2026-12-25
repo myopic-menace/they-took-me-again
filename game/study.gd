@@ -666,7 +666,7 @@ class Reply extends Mini:
 		tap = 0.12
 
 	func _draw() -> void:
-		frame("EXPERIMENT 5: DO NOT REPLY", "%s takes a letter back. Tap it, or hold it. Don't let him finish." % Controls.key("use") if n < 5 else "He's got nothing to take back.")
+		frame("EXPERIMENT 5: DO NOT REPLY", "%s takes a letter back. Don't let him finish." % Controls.key("use") if n < 5 else "He's got nothing to take back.")
 		var o := area.position + Vector2(40, 66)
 		draw_rect(Rect2(o, Vector2(800, 150)), Color("d6cfb8")); draw_rect(Rect2(o, Vector2(800, 30)), Color("1c2c6a"))
 		text(o + Vector2(12, 22), "DoYourOwn: somebody is typing, and he is wrong" if n < 5 else "DoYourOwn: somebody is typing", 18, Color.WHITE, Kit.bold)

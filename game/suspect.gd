@@ -320,7 +320,7 @@ class Tongue extends Mini:
 		Sound.play("slam", -4.0)
 
 	func _draw() -> void:
-		frame("DON'T CORRECT THEM", "Hold %s to bite his tongue. Let go to breathe, but NOT while they're looking." % Controls.key("use"))
+		frame("DON'T CORRECT THEM", "Hold %s to bite his tongue. Breathe when they're NOT looking." % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 300))
 		draw_rect(r, Color("8a7aa0")); draw_rect(Rect2(r.position + Vector2(0, 220), Vector2(840, 80)), Color("5a5068"))
 		draw_rect(Rect2(r.position + Vector2(300, 40), Vector2(240, 230)), Color("a89ab8")); draw_rect(Rect2(r.position + Vector2(300, 40), Vector2(240, 230)), Color("d8b050"), false, 6)

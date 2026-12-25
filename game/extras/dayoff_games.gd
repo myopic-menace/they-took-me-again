@@ -184,7 +184,7 @@ class Clouds extends Mini:
 		for q: Array in l: draw_circle(c + Vector2(q[0], q[1]) + by, q[2], col)
 
 	func _draw() -> void:
-		frame("WHAT DOES IT LOOK LIKE?", "Left and right, and %s. There's no hurry. There's NO hurry." % Controls.key("use"))
+		frame("WHAT DOES IT LOOK LIKE?", "Left and right, and %s. No hurry." % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 312))
 		for i in 13: draw_rect(Rect2(r.position + Vector2(0, i * 24), Vector2(840, 24)), Color("4a98d0").lerp(Color("b8e0f0"), i / 12.0))
 		for i in 3: # some others, a long way off, that aren't anything

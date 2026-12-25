@@ -392,7 +392,7 @@ static func use(s: Story, id: String) -> bool:
 		await g.talk(HELLO[who])
 		if met().size() == 5:
 			G.points += 1
-			g.ui.toast("That's all five cats", "Ash, Margot, Magnus, Chip and Alice. A Good Boy Point, from somebody with fur on their cardigan.", Color("ffb070"))
+			g.ui.toast("That's all five cats", "Ash, Margot, Magnus, Chip and Alice. +1 Good Boy Point", Color("ffb070"))
 			if not g.robot: Sound.play("win")
 		Medals.give(g)
 		G.save()

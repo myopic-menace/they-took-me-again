@@ -99,7 +99,7 @@ class Whose extends Mini:
 				return
 
 	func _draw() -> void:
-		frame("WHOSE NOISE IS THAT?", "Left if it's yours, right if it's Zib's, up if it isn't EITHER of you.")
+		frame("WHOSE NOISE IS THAT?", "Left: yours. Right: Zib's. Up: NEITHER.")
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 250))
 		draw_rect(r, Color("0c1a14"))
 		for i in 21: draw_line(r.position + Vector2(i * 42, 0), r.position + Vector2(i * 42, 250), Color("12281e"), 2)
@@ -200,7 +200,7 @@ class Block extends Mini:
 		if e is InputEventMouse: mouse = mouse_at(e) if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) or e is InputEventMouseButton and e.pressed else Vector2.INF
 
 	func _draw() -> void:
-		frame("NOTHING BEHIND MY BACK", "Left, right, or up on your toes. Lean the way %s leans." % ("NORB" if zib else "ZIB"))
+		frame("NOTHING BEHIND MY BACK", "Left, right or up: lean the way %s leans." % ("NORB" if zib else "ZIB"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 340))
 		var c := r.position + Vector2(420, 0)
 		draw_rect(r, Color("5a4a6c") if zib else Color("4e463c"))

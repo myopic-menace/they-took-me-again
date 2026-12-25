@@ -117,7 +117,7 @@ static func paid(s: Story, i: int, money: int, served: int) -> void:
 		sub("stars")[id] = now
 		G.points += now - had
 		Sound.play("win")
-		g.ui.toast("%d star%s: %s" % [now, "" if now == 1 else "s", SHIFTS[i][1]], "%d Good Boy Point%s, for earning your own money." % [now - had, "" if now - had == 1 else "s"], Color("ffb070"))
+		g.ui.toast("%d star%s: %s" % [now, "" if now == 1 else "s", SHIFTS[i][1]], "+%d Good Boy Point%s" % [now - had, "" if now - had == 1 else "s"], Color("ffb070"))
 	elif money > was: g.ui.toast("Best yet: $%d" % money, "At the snack stand.", Color("ffb070"))
 	var kept := mini(30, money / 5) # what's left once he's paid for the ingredients
 	Purse.earn(g, kept, "From the snack stand, after costs.")
@@ -400,7 +400,7 @@ class Rush extends Mini:
 	func _draw() -> void:
 		if q.is_empty(): return
 		var a := area.position
-		frame("THE SNACK STAND: " + (q[1] as String).to_upper(), "%s: left and right to pick, up to take one out. %s: in it goes. %s: close up" % [Controls.key("move"), Controls.key("use"), Controls.key("back")])
+		frame("THE SNACK STAND: " + (q[1] as String).to_upper(), "%s: pick, or up to take one out. %s: in it goes. %s: close up" % [Controls.key("move"), Controls.key("use"), Controls.key("back")])
 		draw_rect(Rect2(a + Vector2(22, 56), Vector2(836, 210)), Color("5a86a8"))
 		draw_rect(Rect2(a + Vector2(22, 206), Vector2(836, 60)), Color("6a9a50"))
 		for i in 12: draw_colored_polygon(PackedVector2Array([a + Vector2(22 + i * 69.7, 56), a + Vector2(22 + (i + 1) * 69.7, 56), a + Vector2(22 + (i + 0.5) * 69.7, 74)]), Color("d8484a") if i % 2 else Color("f0ece0"))

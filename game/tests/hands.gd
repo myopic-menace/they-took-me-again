@@ -256,7 +256,7 @@ func menus() -> void:
 	await press(JOY_BUTTON_A)
 	check(int(G.finds.tender) == 1 and coat.said != "", "A eats it")
 	await press(JOY_BUTTON_DPAD_RIGHT)
-	check(coat.said == "" and Uses.of(coat.list()[coat.at_]).say != "", "the next thing says what it's for")
+	check(coat.said == "" and Uses.KINDS.has(Uses.of(coat.list()[coat.at_]).kind), "the next thing says what it's for")
 	await press(JOY_BUTTON_A)
 	check(coat.said != "" and G.finds.size() == 3 and page() == coat, "A has something to say about what can't be eaten")
 	G.finds = had_finds

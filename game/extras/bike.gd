@@ -229,7 +229,7 @@ static func get_on(g: Game) -> void:
 	Sound.play("clunk", -14.0, 1.4)
 	if not box().has("told"):
 		box()["told"] = true
-		g.ui.toast("The Fact Finder", "Push the way you want to go. Hold %s to stand on the pedals, %s for the bell, and %s to get off." % [Controls.key("run"), Controls.key("lecture"), Controls.key("use")], UI.AMBER)
+		g.ui.toast("The Fact Finder", "Hold %s to go faster. %s: the bell. %s: get off." % [Controls.key("run"), Controls.key("lecture"), Controls.key("use")], UI.AMBER)
 
 
 ## Whether there's anybody in the crate.

@@ -184,7 +184,7 @@ func _steps() -> Array:
 			g.loose()
 			s.come_back()
 			var n: int = (G.choices.get("endings", []) as Array).size()
-			g.ui.toast("Ending %d of %d: %s" % [n, ENDINGS.size(), e[0].capitalize()], "The town's going to remember this one." + (" It could have gone another way. The Files can play it again." if n < ENDINGS.size() else " That's all four."), UI.AMBER)}]
+			g.ui.toast("Ending %d of %d: %s" % [n, ENDINGS.size(), e[0].capitalize()], "The Files can play it again, another way." if n < ENDINGS.size() else "That's all four.", UI.AMBER)}]
 
 
 func _asked(flag: String, lines: Array) -> void:

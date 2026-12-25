@@ -417,7 +417,7 @@ class Fall extends Mini:
 
 	func _draw() -> void:
 		var use := Controls.key("use")
-		frame("EXPERIMENT 2: TRUST FALL", "Hold %s to lean back. Let go to fall. Then don't touch ANYTHING till he's got you." % use)
+		frame("EXPERIMENT 2: TRUST FALL", "Hold %s to lean back. Let go to fall. Then touch NOTHING." % use)
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 420))
 		draw_rect(r, Color("22303a"))
 		for i in 6: draw_rect(Rect2(r.position + Vector2(20 + i * 138, 16), Vector2(126, 250)), Color("2a3a46"))
@@ -628,7 +628,7 @@ class Snack extends Mini:
 
 	func _draw() -> void:
 		var use := Controls.key("use")
-		frame("EXPERIMENT 3: SHARE A SNACK", ["Left and right, then %s to cut. You cut, they pick." % use, "They cut, you pick. Left or right, then %s." % use, "Hold %s, let go, and slide it to the curtain. Or push left and keep it." % use][mini(part, 2)])
+		frame("EXPERIMENT 3: SHARE A SNACK", ["Left and right, then %s to cut. They pick first." % use, "They cut, you pick. Left or right, then %s." % use, "Hold %s and let go to slide it over. Or push left to keep it." % use][mini(part, 2)])
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 420))
 		draw_rect(r, Color("5a4a3a"))
 		for i in 9: draw_line(r.position + Vector2(0, 110 + i * 36), r.position + Vector2(840, 110 + i * 36), Color(0, 0, 0, 0.1), 2)
@@ -1310,7 +1310,7 @@ class Herd extends Mini:
 			_wrong("Other way. Now they're ALL lookin'.")
 
 	func _draw() -> void:
-		frame("BE A COW", "Do what the cow next to you just did: %s, when it's your turn." % Controls.key("move"))
+		frame("BE A COW", "Copy the cow next to you: %s, on your turn." % Controls.key("move"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 360))
 		var a := r.position
 		var night: bool = o.get("night", false)
@@ -1493,7 +1493,7 @@ class Cupboards extends Mini:
 		draw_string(Kit.bold, at + Vector2(-34, -2), "B.P.", HORIZONTAL_ALIGNMENT_CENTER, 68, 17, Color("4a6a8a"))
 
 	func _draw() -> void:
-		frame("NOTHING TO DECLARE", "%s picks a dish up, and puts it down. Keep both out of wherever he looks NEXT." % Controls.key("use"))
+		frame("NOTHING TO DECLARE", "%s: pick up, put down. Keep both dishes away from where he looks NEXT." % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 366))
 		var a := r.position
 		draw_rect(r, Color("b0a8b8"))
@@ -1704,7 +1704,7 @@ class Stairs extends Mini:
 		draw_circle(h + Vector2(3, -4), 4.5, Color.WHITE); draw_circle(h + Vector2(3 + 2.0 * (1.0 - look * 2.0), -4 - look * 2.0), 2.6, Color.BLACK)
 
 	func _draw() -> void:
-		frame("THE WAY DOWN", "%s holds the hay out. Near enough that she WANTS it, not so near that she gets it." % Controls.key("move"))
+		frame("THE WAY DOWN", "%s holds the hay out. Close, but not close enough to EAT." % Controls.key("move"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 360))
 		var a := r.position
 		draw_rect(r, Color("f0c8a0"))
@@ -1833,7 +1833,7 @@ class Rack extends Mini:
 				Net.Pic._oval(self, p + Vector2(0, 12), Vector2(30, 6), Color("6a8a5a")); draw_rect(Rect2(p + Vector2(-15, -8), Vector2(30, 19)), Color("6a8a5a"))
 
 	func _draw() -> void:
-		frame("A PERFECTLY ORDINARY COAT RACK", "%s to stay upright. They keep hanging things on ONE SIDE." % Controls.key("move"))
+		frame("A PERFECTLY ORDINARY COAT RACK", "%s to stay upright." % Controls.key("move"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 360))
 		var a := r.position
 		draw_rect(r, Color("5a5474"))
@@ -2244,7 +2244,7 @@ class Aloud extends Mini:
 		draw_set_transform(Vector2.ZERO)
 
 	func _draw() -> void:
-		frame("OUT LOUD", "%s on a word to SAY it. Two to a line, that's all the breath he's got." % Controls.key("use"))
+		frame("OUT LOUD", "%s on a word to SAY it. Two to a line." % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 366))
 		var a := r.position
 		draw_rect(r, Color("7a4a3a"))

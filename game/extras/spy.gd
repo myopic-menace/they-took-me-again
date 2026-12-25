@@ -151,7 +151,7 @@ static func tick(g: Game, dt: float) -> void:
 		var w := float(box().get("way_" + k, 0.0))
 		if w <= 0.1: continue
 		box()["way_" + k] = maxf(0.1, w - dt)
-		if w - dt <= 0.1: g.ui.toast("Something's come", "It's behind the brick, by the library. It said six weeks. That was a very FAST six weeks.", Color("7ad8c8"))
+		if w - dt <= 0.1: g.ui.toast("Something's come", "It's behind the brick, by the library.", Color("7ad8c8"))
 
 
 static func here() -> Array: # what's behind the brick and hasn't been fetched
@@ -219,8 +219,8 @@ static func mom(s: Story) -> void:
 	await Workshop.say(s, [["Norb", "\"TELL NOBODY EXCEPT YOUR MOTHER.\""], ["Mom", "That'll be Colin."], ["Norb", "Mom. There's a form, in the back of the catalog. It says I've got to have a signed note. From you."], ["Mom", "\"My son is allowed to have a newspaper with holes in it.\" Well, I don't see why not. You've been very patient."]])
 	put("level")
 	G.cred += 1
-	s.g.ui.toast("Allowed: a boy with a note from his mother", "That's three more things in the catalog. All I need now is MONEY.", UI.GREEN)
-	s.g.ui.toast("There's a loose brick in town", "It's in the wall between the library and the station. That's where a professional would leave a NOTE.", UI.AMBER)
+	s.g.ui.toast("Allowed: a boy with a note from his mother", "Three more things in the catalog.", UI.GREEN)
+	s.g.ui.toast("There's a loose brick in town", "In the wall between the library and the station.", UI.AMBER)
 	G.save()
 
 
@@ -267,7 +267,7 @@ static func shelf(g: Game, now := true) -> void:
 	if now: await _take(g, k)
 	else:
 		box()["way_" + k] = WAIT
-		g.ui.toast("Sent off for: %s" % GEAR[k][0], "\"Allow six weeks.\" They leave it behind the loose brick, in town. I've told them NOT to ring the bell.", Color("7ad8c8"))
+		g.ui.toast("Sent off for: %s" % GEAR[k][0], "\"Allow six weeks.\" It'll be behind the loose brick, in town.", Color("7ad8c8"))
 	G.save()
 
 
@@ -346,7 +346,7 @@ static func work(s: Story, k: String) -> void:
 	G.points += 1 + (2 if first else 0)
 	if j[1] in Astir.FOLK and n == 3: Astir.nudge(j[1], 1)
 	if first and done() == NEED[2] and at("level") == 1: g.ui.toast("People are talking", "Quietly. The Sheriff might give me a LICENSE now.", UI.AMBER)
-	if first and done() == NEED[3] and at("level") == 2: g.ui.toast("That's a lot of secrets for one man", "It's practically a DEPARTMENT. I should see Ms. Quill about a form.", UI.AMBER)
+	if first and done() == NEED[3] and at("level") == 2: g.ui.toast("That's a lot of secrets for one man", "I should see Ms. Quill about a form.", UI.AMBER)
 	if done() == JOBS.size() and "sp_dish" not in G.owned: await s._new_hat("sp_dish")
 	G.save()
 

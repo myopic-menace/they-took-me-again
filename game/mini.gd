@@ -376,7 +376,7 @@ class Radio extends Mini:
 			fine = clampf(fine - e.relative.y * 0.003, 0, 1)
 
 	func _draw() -> void:
-		frame("RADIO RIG", "%s: left and right tune, up and down trim. Make the two waves one." % Controls.key("move") if not o.has("free") else "%s: tune.   %s: leave it" % [Controls.key("move"), Controls.key("back")])
+		frame("RADIO RIG", "%s: tune and trim. Make the two waves one." % Controls.key("move") if not o.has("free") else "%s: tune.   %s: leave it" % [Controls.key("move"), Controls.key("back")])
 		var r := Rect2(area.position + Vector2(40, 70), Vector2(800, 220))
 		draw_rect(r, Color("0a1a12"))
 		for i in 9:
@@ -728,7 +728,7 @@ class Bowl extends Mini:
 			Sound.play("roll")
 
 	func _draw() -> void:
-		frame("LEAGUE NIGHT", ["%s to set your aim." % Controls.key("use"), "%s to set your power. More is straighter." % Controls.key("use"), "%s: LEAN. It isn't supposed to help." % Controls.key("move"), ""][state])
+		frame("LEAGUE NIGHT", ["%s to set your aim." % Controls.key("use"), "%s to set your power." % Controls.key("use"), "%s: LEAN." % Controls.key("move"), ""][state])
 		var c := area.get_center() + Vector2(0, 8)
 		draw_rect(Rect2(c.x - 150, area.position.y + 56, 300, 440), Color("3a3a40"))
 		draw_rect(Rect2(c.x - 112, area.position.y + 56, 224, 440), Color("d8a868"))
@@ -868,6 +868,7 @@ class Menu extends Mini:
 		if rows[at_].size() > 3:
 			var about: String = rows[at_][3].call() if rows[at_][3] is Callable else rows[at_][3]
 			var under := row_rect(rows.size() - 1).end.y
+			if about == "": return
 			if left:
 				var words := Rect2(90, under + 10, row_rect(0).size.x, 106 if Settings.large else 78)
 				draw_rect(words, Color(0.05, 0.05, 0.06, 0.8))

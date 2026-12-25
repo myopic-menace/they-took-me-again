@@ -406,7 +406,7 @@ class Pairs extends Mini:
 			end(clampf(1.0 - (turns - 11) * 0.07, 0.5, 1.0), 0.7)
 
 	func _draw() -> void:
-		frame(o.get("title", "MATCH THE LIDS"), o.get("hint", "%s lifts a lid. Find the two that belong together. Tries: %d") % [Controls.key("use"), turns])
+		frame(o.get("title", "MATCH THE LIDS"), o.get("hint", "%s lifts a lid. Find the pairs. Tries: %d") % [Controls.key("use"), turns])
 		for i in N:
 			var r := spot(i)
 			var on: bool = i in up or gone.has(i)

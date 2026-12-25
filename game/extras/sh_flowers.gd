@@ -92,7 +92,7 @@ static func give(s: Story, w: String) -> void:
 	var n := Shops.sub("fl_gave").size()
 	Sound.play("good")
 	if n == 8: G.points += 1
-	g.ui.toast("Flowers for %s" % w, "%d of 8.%s" % [mini(8, n), " A Good Boy Point, for thinking of people." if n == 8 else ""], Color("a8e8a0"))
+	g.ui.toast("Flowers for %s" % w, "%d of 8.%s" % [mini(8, n), " +1 Good Boy Point" if n == 8 else ""], Color("a8e8a0"))
 	G.save()
 
 

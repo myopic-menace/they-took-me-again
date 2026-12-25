@@ -616,7 +616,7 @@ class Fuses extends Mini:
 	func lever() -> Rect2: return Rect2(area.position + Vector2(340, 440), Vector2(200, 46))
 
 	func _draw() -> void:
-		frame("TWO FUSES", "Up and down to pick, left and right to move it across. %s pulls the lever." % Controls.key("use"))
+		frame("TWO FUSES", "Up and down: pick. Left and right: move it. %s pulls the lever." % Controls.key("use"))
 		for side in 2:
 			var a := area.position + Vector2(40 + side * 430, 62)
 			var n := load_(side)

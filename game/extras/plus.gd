@@ -254,7 +254,7 @@ static var _was := {} # each of the cases he's looked at, as they are this time
 
 static func rows(g: Game) -> Array:
 	if not G.saved().get("flags", {}).get("after_in", false): return []
-	return [["Again, from the top", _ask.bind(g), 0, "He remembers it all, more or less. Keep your hats, skills and collections, and start over. Some of the cases have changed."]]
+	return [["Again, from the top", _ask.bind(g), 0, "Start over with your hats, skills and collections."]]
 
 
 static func _ask(g: Game) -> void:

@@ -212,7 +212,7 @@ class Mow extends Mini:
 			get_viewport().set_input_as_handled()
 
 	func _draw() -> void:
-		frame("THE LAWN", "%s: which way. It stops when it hits something          hold %s: start again" % [Controls.key("move"), Controls.key("use")])
+		frame("THE LAWN", "%s: which way          hold %s: start again" % [Controls.key("move"), Controls.key("use")])
 		var p := area.position
 		texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		draw_texture_rect(view.get_texture(), Rect2(p + Vector2(16, 54), Vector2(848, 424)), false)

@@ -97,25 +97,25 @@ static func of(id: String) -> Dictionary:
 	var don := "raccoonhat" not in G.owned
 	var knows_don := don and int(G.cases.get("rustle", 0)) < 0
 	var later: bool = build.is_empty() and orders.is_empty() and (not _pages(id, Workshop.ORDER).is_empty() or WsOrders.ORDERS.any(func(q: Dictionary) -> bool: return Workshop.at("built_" + q.id) == 0 and _fits(id, q)))
-	var it := {"kind": "KEEP", "say": "It isn't for anything. I just like having it.", "to": []}
+	var it := {"kind": "KEEP", "say": "", "to": []}
 	if not build.is_empty():
-		it = {"kind": "BUILD", "say": "It's a part for %s, in Dad's notebook. That's on his workbench, in the basement." % Workshop.GADGETS[build[0]].name, "to": ["basement", "ws_book", "Dad's workbench"]}
+		it = {"kind": "BUILD", "say": "A part for %s, at Dad's workbench in the basement." % Workshop.GADGETS[build[0]].name, "to": ["basement", "ws_book", "Dad's workbench"]}
 	elif not orders.is_empty():
-		it = {"kind": "ORDER", "say": "It'd do for what %s ordered. The slips are on Dad's workbench, in the basement." % orders[0].who, "to": ["basement", "ws_spike", "Dad's workbench"]}
+		it = {"kind": "ORDER", "say": "It fits the order from %s, at Dad's workbench." % orders[0].who, "to": ["basement", "ws_spike", "Dad's workbench"]}
 	elif shiny and knows_don:
 		var n := Loot.count()
-		it = {"kind": "SWAP", "say": "The Don likes shiny things. He's by the hollow log, at the lake. He'll want eight, and I've got %s." % ("enough" if n >= 8 else str(n)), "to": ["lake", "thedon", "The Don"] if n >= 8 else []}
+		it = {"kind": "SWAP", "say": "The Don likes shiny things. He's at the lake. He'll want eight, and I've got %s." % ("enough" if n >= 8 else str(n)), "to": ["lake", "thedon", "The Don"] if n >= 8 else []}
 	elif later and ready and Workshop.at("book") == 0:
-		it = {"kind": "SAVE", "say": "It might be a part for something. There's a notebook on Dad's workbench, in the basement.", "to": ["basement", "ws_book", "Dad's workbench"]}
+		it = {"kind": "SAVE", "say": "It might be a part. There's a notebook on Dad's workbench, in the basement.", "to": ["basement", "ws_book", "Dad's workbench"]}
 	elif later:
-		it = {"kind": "SAVE", "say": "There's nothing to do with it yet. It'll be good for building something, later on.", "to": []}
+		it = {"kind": "SAVE", "say": "It'll be good for building something, later on.", "to": []}
 	elif shiny and don:
-		it = {"kind": "SAVE", "say": "There's nothing to do with it yet. Somebody out there collects shiny things.", "to": []}
+		it = {"kind": "SAVE", "say": "Somebody out there collects shiny things.", "to": []}
 	elif not orders_open.is_empty():
-		it.say = "It isn't for anything special. Every order has room for one thing I pick myself, though, and this would do."
+		it.say = "Every order has room for one thing I pick myself. This would do."
 	if food:
-		var also: String = {"BUILD": " It's a part for %s, too." % (Workshop.GADGETS[build[0]].name if not build.is_empty() else ""), "ORDER": " It'd do for %s's order, too." % (orders[0].who if not orders.is_empty() else "")}.get(it.kind, "")
-		it = {"kind": "EAT", "say": "It fills up fizz, for running. It helps if I'm socially tired, too." + (" I'm full just now, so it'll keep." if G.fizz > 0.98 and G.nerve > 0.98 else "") + also, "to": []}
+		var also: String = {"BUILD": " Also a part for %s." % (Workshop.GADGETS[build[0]].name if not build.is_empty() else ""), "ORDER": " Also fits %s's order." % (orders[0].who if not orders.is_empty() else "")}.get(it.kind, "")
+		it = {"kind": "EAT", "say": "Fills up fizz, for running. Helps when I'm socially tired." + (" I'm full just now." if G.fizz > 0.98 and G.nerve > 0.98 else "") + also, "to": []}
 	return it
 
 
@@ -191,7 +191,7 @@ static func robot(g: Game) -> void:
 		var d := {}
 		for k: String in Loot.FINDS:
 			var u := of(k)
-			if u.say == "" or not KINDS.has(u.kind): bad.call(k + " doesn't say what it's for")
+			if u.say == "" and u.kind != "KEEP" or not KINDS.has(u.kind): bad.call(k + " doesn't say what it's for")
 			if not fits.call(u.say): bad.call("%s, too long: %s" % [k, u.say])
 			d[u.kind] = int(d.get(u.kind, 0)) + 1
 		return d
