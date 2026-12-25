@@ -216,7 +216,7 @@ func steps() -> Array:
 				if G.did("sm_saw"):
 					g.bark("It's ON. I'm not touching it. I'm going to go home and be SCIENTIFIC.")
 					return
-				await talk([["Norb", "It's on. It's gone eleven, and it's ON."], ["Norb", "One minute past ten, every night. I've never known what the MINUTE'S for. But some nights it's half past one. Some nights it's four."], ["Norb", "I know what I was doing on those nights. I was up on the roof, with a radio. That's NOTHING to do with it."], ["Norb", "I'll go in. I'll shut the door. And NOTHING will happen."]])
+				await talk([["Norb", "It's on. It's past eleven, and it's ON."], ["Norb", "One minute past ten, every night. I've never known what the MINUTE'S for. But some nights it's half past one. Some nights it's four."], ["Norb", "I know what I was doing on those nights. I was up on the roof, with a radio. That's NOTHING to do with it."], ["Norb", "I'll go in. I'll shut the door. And NOTHING will happen."]])
 				s.done("sm_saw"),
 			"sm_home": _in_and_out},
 		"after": func() -> void:

@@ -303,7 +303,7 @@ func steps() -> Array:
 			g.norb.pose = "lie"
 			await g.wait(1.0)
 			g.norb.pose = "stand"
-			await say("Norb", "Nailed it. I'm blind, I'm black, and there's a BIRD in my shirt.")
+			await say("Norb", "Nailed it. I can't see, I'm covered in SOOT, and there's a BIRD in my shirt.")
 			g.hush()
 			g.loose()},
 
