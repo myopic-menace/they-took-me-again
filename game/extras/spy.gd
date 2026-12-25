@@ -44,7 +44,7 @@ const JOBS := {
 		[["Kiran", "He had the high score for nineteen years. Then he left town. He left that."], ["Norb", "He left a CIPHER? On an ARCADE MACHINE?"], ["Kiran", "He left a sock too. I dealt with the sock."]],
 		[["Kiran", "\"It was unplugged.\" ...The whole time?"], ["Norb", "Nineteen YEARS."], ["Kiran", "So who's been playing it?"], ["Norb", "...I've got to go."]]],
 	"d_wanda": ["ring", "Wanda", "BOOTH FOUR LEAVES A NOTE EVERY WEEK, HON. I THOUGHT IT WAS POLISH.", {"msg": "PLEASE STOP GIVING ME EXTRA PEAS"},
-		[["Wanda", "He folds it up under the plate. Every Thursday. Then he runs."], ["Norb", "He RUNS?"], ["Wanda", "Well, he's got good shoes for it."]],
+		[["Wanda", "He folds it up under the plate. Every Thursday. Then he runs."], ["Norb", "He runs?"], ["Wanda", "Well, he's got good shoes for it."]],
 		[["Wanda", "Oh, that poor man. I thought he LIKED them. He always looked so surprised."], ["Norb", "What are you going to do?"], ["Wanda", "Carrots, hon."]]],
 	"d_lou": ["ring", "Lonesome Lou", "FAN MAIL. I THINK. IT'S EITHER FAN MAIL OR A SCRATCHED TRUCK.", {"msg": "WE ARE LISTENING ALL ELEVEN OF US"},
 		[["Lonesome Lou", "It came in the mail, friend. There's no name on it. I get so little, I didn't like to complain about the spelling."], ["Norb", "It's not the spelling. It's a CIPHER, Lou."]],
@@ -56,13 +56,13 @@ const JOBS := {
 		[["Gary", "I do rounds. He does rounds. There's only so much round."], ["Norb", "You want me to follow the police?"], ["Gary", "Discreetly. If he arrests you, you never met me."], ["Norb", "I've met you about ninety times."]],
 		[["Norb", "He says goodnight to the meters, Gary. By NAME. That's all it is."], ["Gary", "..."], ["Gary", "I say goodnight to the escalator."], ["Norb", "You two should have LUNCH."]]],
 	"t_quill": ["paper", "Ms. Quill", "MR. STEVE HAS TAKEN OUT THE SAME BOOK EIGHT TIMES. IT IS ABOUT WALKING. KINDLY LOOK INTO IT.", {"him": "Regular Steve", "seed": 3, "notes": ["He's stopped. He's looked at his wrist. There's no WATCH on it. He's nodded.", "He's waved at a trash can. He said \"HELLO, DAVID\". It didn't say anything.", "He's got a newspaper out. It's got HOLES in it. He's reading it at a hedge."]},
-		[["Ms. Quill", "It's called \"Your First Steps\". It has pictures of a bear."], ["Norb", "And you want me to see where he WALKS?"], ["Ms. Quill", "I want to know if he's reached chapter two."]],
+		[["Ms. Quill", "It's called \"Your First Steps\". It has pictures of a bear."], ["Norb", "And you want me to see where he walks?"], ["Ms. Quill", "I want to know if he's reached chapter two."]],
 		[["Norb", "He was following somebody. To see how it's done. He'd picked out one ordinary person, and he was copying his WALK."], ["Ms. Quill", "Whose?"], ["Norb", "I couldn't work it out. We went around the block four times. He was always right there in front of..."], ["Norb", "..."], ["Norb", "It was ME."], ["Ms. Quill", "He could've done worse, Mr. Plunkett. He could have picked Bradley."]]],
 	"p_dale": ["kit", "Sheriff Buckley", "SOMEBODY'S BEEN AT THE EVIDENCE DOUGHNUTS. THERE WERE SIX. THERE'S A BOX.", {"on": "On the lid of the box", "what": "Six people have been in the station today.", "yes": "It's a MATCH. It's got powdered sugar in it. That's a CONFESSION.", "who": [["Sheriff Buckley", [0, 0.0, 1.2, 0.6]], ["Gary", [0, 0.0, 0.9, -10.0]], ["Brad", [1, 0.2, 1.1, -10.0]], ["Wanda", [2, 0.0, 1.0, -10.0]], ["Regular Steve", [3, 0.0, 1.0, -10.0]], ["Mrs. Hendershot", [4, 0.3, 1.1, 0.6]]]},
 		[["Sheriff Buckley", "They were evidence, son. In the Doughnut Case."], ["Norb", "What's the Doughnut Case?"], ["Sheriff Buckley", "Well, it's this one, now."]],
 		[["Norb", "They're YOURS, Dale."], ["Sheriff Buckley", "No."], ["Norb", "All SIX."], ["Sheriff Buckley", "...I do get up in the night."], ["Sheriff Buckley", "I'd better read me my rights. You'll want to step outside. I might take it badly."]]],
 	"p_pip": ["kit", "Ranger Pip", "SOMEBODY'S EATING THE PICNICS! THEY'RE LEAVING THE PLATES REALLY CLEAN!", {"on": "On a very clean plate", "what": "Everybody who was at the falls. EVERYBODY.", "yes": "That's not a finger. That's not even a HAND.", "who": [["Biter", [5, 0.0, 1.0, -10.0]], ["Carl", [0, 0.2, 1.1, -10.0]], ["Lady With A Leash", [2, -0.2, 1.0, -10.0]], ["Ranger Pip", [4, 0.0, 1.2, -10.0]], ["Gus", [1, 0.0, 1.3, 0.9]], ["Brad", [1, 0.2, 1.1, -10.0]]]},
-		[["Ranger Pip", "Three picnics! This week! They even folded the napkins!"], ["Norb", "What kind of a monster folds the NAPKINS?"], ["Ranger Pip", "I've got a print of everybody! They thought it was finger painting!"]],
+		[["Ranger Pip", "Three picnics! This week! They even folded the napkins!"], ["Norb", "What kind of a monster folds the napkins?"], ["Ranger Pip", "I've got a print of everybody! They thought it was finger painting!"]],
 		[["Norb", "It's a raccoon. You did finger painting with a RACCOON?"], ["Ranger Pip", "He got in LINE!"], ["Norb", "Why's he called Biter?"], ["Ranger Pip", "He's really sorry about that."]]],
 	"p_mom": ["kit", "Mom", "Norbert, there's a mark on the inside of the pantry door. I know whose it is. See if you do. Mom x", {"on": "Inside the pantry door, quite low down", "what": "It's small. It's got jam in it.", "yes": "...That's MINE. That's mine from when I was SMALL.", "who": [["Me", [4, 0.0, 1.0, 0.0]], ["Mom", [2, 0.0, 1.0, -10.0]], ["Dad", [4, 0.0, 1.35, -10.0]], ["Mrs. Hendershot", [4, 0.3, 1.1, 0.6]], ["Sheriff Buckley", [0, 0.0, 1.2, 0.6]], ["Zib", [3, 0.0, 0.7, 1.2]]]},
 		[["Norb", "It's two feet off the floor, Mom. We're looking for somebody SHORT."], ["Mom", "Are we, hon?"], ["Norb", "Somebody short, with JAM."]],
@@ -102,7 +102,7 @@ const NOSE := {
 	"Mrs. Hendershot": [["Mrs. Hendershot", "Eleven oh four. Strange man on the path. Norbert's shoes."], ["Norb", "Lots of people have these shoes."], ["Mrs. Hendershot", "Nobody has those shoes."]],
 	"Brad": [["Brad", "Hey, man. You new in town?"], ["Norb", "YES. I'm new. I'm from... Away."], ["Brad", "Cool. There's a guy here called Norbert. You'd like him. He's kind of a legend."], ["Norb", "..."], ["Norb", "Say that AGAIN."]],
 	"Ms. Quill": [["Ms. Quill", "Do you have a library card, sir?"], ["Norb", "I'm only passing THROUGH."], ["Ms. Quill", "Then you won't mind paying Mr. Plunkett's fine. He speaks very highly of you."]],
-	"Regular Steve": [["Regular Steve", "AT LAST. ANOTHER ONE."], ["Norb", "Another WHAT?"], ["Regular Steve", "ANOTHER REGULAR PERSON. WITH A FACE THAT COMES OFF. I WILL SAY NO MORE."]],
+	"Regular Steve": [["Regular Steve", "AT LAST. ANOTHER ONE."], ["Norb", "Another what?"], ["Regular Steve", "ANOTHER REGULAR PERSON. WITH A FACE THAT COMES OFF. I WILL SAY NO MORE."]],
 	"Gary": [["Gary", "Hold it. Nose."], ["Norb", "What about it?"], ["Gary", "No masks in the mall. It's on the sign."], ["Norb", "We're not IN the mall."], ["Gary", "...No masks near me."]],
 	"Carl": [["Carl", "Hello there! First time? You've got a face I'd remember."], ["Norb", "It's my first time. I've never been here BEFORE."], ["Carl", "Then I'll give you your usual putter."]],
 	"Gus": [["Gus", "Cows know it's you."], ["Norb", "How do YOU know it's me?"], ["Gus", "Cows told me."]],
@@ -210,7 +210,7 @@ static func chat(s: Story, who: String) -> Array:
 
 static func mom(s: Story) -> void:
 	await Workshop.say(s, [["Norb", "Mom. When I was seven, I sent off for a ring. It said to allow six weeks."], ["Mom", "Oh, Norbert."], ["Mom", "It came, sweetheart. It came on the first day of the seventh week. You'd stopped waiting by the mailbox the night before."],
-		["Norb", "WHAT?"], ["Mom", "It had a chip in it. I sent it back. They sent another one, and that had a chip in it too. I've been writing to them ever since."], ["Mom", "This one came on Tuesday. It doesn't have a chip."], ["Norb", "..."], ["Norb", "You've been writing to them for THIRTY YEARS?"], ["Mom", "They're very nice. One of them's called Colin."]])
+		["Norb", "What?"], ["Mom", "It had a chip in it. I sent it back. They sent another one, and that had a chip in it too. I've been writing to them ever since."], ["Mom", "This one came on Tuesday. It doesn't have a chip."], ["Norb", "..."], ["Norb", "You've been writing to them for thirty years?"], ["Mom", "They're very nice. One of them's called Colin."]])
 	put("got_ring")
 	Sound.play("win")
 	s.g.ui.toast("The Decoder Ring", "It fits. It's adjustable. It's ALWAYS been adjustable.", Color("7ad8c8"))

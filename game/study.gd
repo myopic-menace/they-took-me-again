@@ -322,7 +322,7 @@ func steps() -> Array:
 			g.face(g.norb, g.place.folk["Plorb"])
 			await _open(Vector3(50.2, 0, 9.8), 8.5)
 			await say("Plorb", "Experiment Seven. Memory. Next door, in the lockers, there is a small umbrella. Please bring it to me.")
-			await say("Norb", "That's IT? An umbrella? From next DOOR?")
+			await say("Norb", "That's it? An umbrella? From next door?")
 			await say("Plorb", "That is it.")
 			await say("Norb", "I remember the serial number of a radio I had when I was NINE. I think I can manage an UMBRELLA.")
 			g.hush()
@@ -385,7 +385,7 @@ func steps() -> Array:
 			await pick(["Put your coat on", "Start a whole new story", "Say goodbye"],
 				[["Norb", "A COAT? A coat means you MEAN it! It's far too soon!"], ["Norb", "Now somebody remembers something. It's got to be LONG. And it can't have an ENDING."], ["Norb", "Don't say it out LOUD! They'll think you're LEAVING!"]], 1)
 			await say("Vleem", "That reminds me. My cousin is a liquid.")
-			await say("Norb", "PERFECT. How long have you got?")
+			await say("Norb", "Perfect. How long have you got?")
 			await say("Vleem", "He's in a jar. No. He's in TWO jars.")
 			for q: Array in [["Vleem", 20.4, 17.4, 320], ["Blurna", 22.4, 17.2, 340], ["Vleem 2", 19.4, 18.6, 40]]:
 				if g.place.folk.has(q[0]):
@@ -464,7 +464,7 @@ func steps() -> Array:
 				g.face(g.norb, g.place.folk["Plorb"])
 				await g.wait(0.7)
 				await say("Norb", "...")
-				await say("Norb", "How long have you been THERE?")
+				await say("Norb", "How long have you been there?")
 				await say("Plorb", "Since twenty. I was taking notes. You talk to yourself. It is mostly about snacks.")
 				await say("Norb", "Behind me. The WHOLE TIME. I've been saying that about you people for ELEVEN YEARS.")
 				await say("Plorb", "May I ask something? You could have stopped. When you had four. Four is a lot.")
@@ -483,7 +483,7 @@ func steps() -> Array:
 			await say("Vleem", "Ten stamps. Congratulations. The tenth one's free.")
 			await say("Norb", "Free HOW? They were ALL free. You TOOK me.")
 			await say("Vleem", "The tenth one's YOURS. You do it. Here's the clipboard.")
-			await say("Norb", "...I get to experiment on YOU?")
+			await say("Norb", "...I get to experiment on you?")
 			await say("Plorb", "I have moved the duck, so that you can reach it.")
 			await say("Norb", "Eleven years I've waited for this. All right, space man. No more GAMES. I ask the questions.")
 			await pick(["\"What do you do when you're NOT doing this?\"", "\"Do you ever get anything RIGHT?\"", "\"What's the DUCK for?\""],
@@ -508,7 +508,7 @@ func steps() -> Array:
 			await pick(["\"Subject is all right.\"", "\"Needs more testing. A LOT more.\"", "\"Friend. UNCONFIRMED.\""],
 				[["Plorb", "All right. ...ALL right. Can I have that framed?"], ["Plorb", "Oh, good. I was worried it was over."], ["Plorb", "Unconfirmed is the best one we have. That is how we file the Moon."]])
 			await say("Vleem", "I'm meant to give you a gift now. It's a tote bag. We've run out of tote bags.")
-			await say("Norb", "Then what's THAT?")
+			await say("Norb", "Then what's that?")
 			await say("Vleem", "That's the duck.")
 			await say("Norb", "...I'll need it on a HAT.")
 			await _close(6)),
