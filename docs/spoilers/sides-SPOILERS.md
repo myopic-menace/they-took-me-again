@@ -175,3 +175,12 @@ On Maple Street, by the statue, by day. Norb won't pick up a piece of paper that
   everybody sat down.
 - The small game (`Behind`) is getting the sign back to the bench with his front to whoever's looking.
 - He leans on it, so as to look natural, and gets away with it: "There's not a MARK on me." It's printed on his coat, backward. Mom reads it out: "Who's Tew Tniap?"
+
+## The Same Boat (sd_boat.gd)
+A painting's been thrown out, near the library. There's a lantern on the boat in it, and it blinks. It's 1 of 5, "for waiting rooms".
+- Post office: nearer, and seven people looking this way. One's waving. City Hall: suitcases, and a map. The dentist's: at the dock, and somebody's holding a card
+  that says 300 MAPLE ST. ("It used to be a bowl of fruit," says Loretta.) Any order.
+- The last one's in a private home: it's been over Norb's own couch his whole life. There's nobody in it. There are wet footprints, and they go off the edge.
+- "Well, I hope they wiped their feet," says Mom. There are seven pairs of wet shoes on the mat. "Norbert? Did you use all the towels?"
+- Nobody ever explains it, and nobody should. Look at the one at home a few times afterward.
+- The small game (`Glass`) is a reading glass, moved over a dark painting.
