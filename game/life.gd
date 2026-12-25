@@ -139,13 +139,13 @@ const TALKS := {
 
 ## Said in passing, when he is close.
 const PASSING := {
-	"Jogging Man": ["On your left!", "Is it behind me? Don't tell me!"],
-	"Lady With A Leash": ["Duchess, heel.", "Don't jump up, Duchess. He's shy."],
-	"Paperboy": ["Extra! Extra! Not much!", "Mind your windows!"],
-	"Some Kid": ["Why?", "But WHY, though?", "What's that? What's THAT?", "Where are we going?"],
-	"One Peterson": ["Morning.", "Have you seen my brother?"],
-	"The Other Peterson": ["Morning.", "You've met my brother."],
-	"Man With A Ladder": ["Mind your head.", "Ladder coming through."],
+	"Jogging Man": ["On your left!", "Is it behind me? Don't tell me!", "I can't stop! I don't know how!", "Nine miles! I live next DOOR!", "On your right! No! Your OTHER left!"],
+	"Lady With A Leash": ["Duchess, heel.", "Don't jump up, Duchess. He's shy.", "She only does that to people she respects.", "Duchess, leave the man's coat ALONE.", "We're not talking today, Duchess and I."],
+	"Paperboy": ["Extra! Extra! Not much!", "Mind your windows!", "Read all about it! There's two lines!", "Extra! Weather same as yesterday!", "Man buys bread! More on page nine!"],
+	"Some Kid": ["Why?", "But WHY, though?", "What's that? What's THAT?", "Where are we going?", "Is that a real hat?", "Are you somebody's dad?", "I can count to a hundred. Do you want to hear it?"],
+	"One Peterson": ["Morning.", "Have you seen my brother?", "I'm the other one. No. He is.", "He's got my umbrella."],
+	"The Other Peterson": ["Morning.", "You've met my brother.", "I was just looking for me.", "Did he say anything about an umbrella?"],
+	"Man With A Ladder": ["Mind your head.", "Ladder coming through.", "It isn't for anything. People always ask.", "Big turn! Everybody DOWN!"],
 	"Big Lorraine": ["Ten four, hat.", "Eleven gears. I use six."],
 	"Bev": ["Nine hundred and one!", "Swing those arms, Lorna!"],
 	"Lorna": ["Pretzel lap!", "I'm right behind you, Bev!"],
@@ -258,7 +258,7 @@ func fill() -> void:
 			var at := place.nearest_free(Vector3(b[2] + randf_range(-b[4], b[4]), 0, b[3] + randf_range(-b[4], b[4])))
 			if place.room_of(at) < 0 or not place.sky:
 				beasts.append(_beast(b[0], at))
-	if ROADS.has(place.key):
+	if ROADS.has(place.key) and not Traffic.on(place): # in town that's extras/lf_traffic.gd
 		for road: Array in ROADS[place.key]:
 			if road[0] > place.z0 + place.d: continue # that street isn't there yet
 			var r: Array = [road[0], road[1], mini(road[2], place.x0 + place.w), place.x0]
@@ -336,8 +336,9 @@ func tick(dt: float) -> void:
 			if is_instance_valid(c.p):
 				_walk(c, dt, me)
 				c.last = c.p.position
-		for c: Dictionary in cars:
-			_drive(c, dt, me)
+		if Traffic.on(place): Traffic.tick(g, dt)
+		else:
+			for c: Dictionary in cars: _drive(c, dt, me)
 		for b: Dictionary in beasts:
 			_live(b, dt, me)
 	if g.busy > 0 or g.robot or going or not g.guards.is_empty() or g.story.now.has("tick"):
@@ -801,6 +802,7 @@ func happen(id: String) -> void:
 				await get_tree().process_frame
 			for n: Variant in l:
 				if is_instance_valid(n): n.queue_free()
+		"beige" when Traffic.on(place): await Traffic.beige(g)
 		"beige":
 			var r: Array = ROADS[place.key][0]
 			for q: Array in ROADS[place.key]:

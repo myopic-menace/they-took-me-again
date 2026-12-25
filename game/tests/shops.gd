@@ -29,6 +29,7 @@ func _ready() -> void:
 	for id: String in Shops.all():
 		for what: String in ["front", "inside", "job", "job2"]:
 			if not only.is_empty() and id not in only and "%s:%s" % [id, what] not in only: continue
+			if what != "front" and (id in Shops.SHUT or what != "inside" and Shops.all()[id].job() == null): continue
 			G.hour = hour
 			await g.go("sh_row", "sh_" + id + ("" if what == "front" else "_in"), 200.0, true)
 			g.set_hour(hour, true)
@@ -47,7 +48,9 @@ func _ready() -> void:
 						if id == "do": m.heard = 99.0
 						m.choose()
 					if id == "do" or "--ribbon" in OS.get_cmdline_user_args(): m.other()
-				else: m.choose()
+				elif id == "pt":
+					while not m.still(): m.step(0.05)
+				elif id != "th": m.choose()
 				for i in 6: await get_tree().process_frame
 			await RenderingServer.frame_post_draw
 			get_viewport().get_texture().get_image().save_png("%s/%s-%s.png" % [out, id, what])

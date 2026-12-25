@@ -1,28 +1,28 @@
 class_name ShVideo
 extends RefCounted
-## Rewind Or Else. Wendell's nineteen, and he's never seen any of them, so as not to be biased. People want "something good", and
+## Rewind Or Else. Rory's nineteen, and he's never seen any of them, so as not to be biased. People want "something good", and
 ## Norb reads the backs of the boxes for them. A dollar in the demo set plays the last five minutes of anything.
 ## In the shops' box: vi_seen {film: true}.
 
-const INFO := {"name": "Rewind Or Else", "sign": "REWIND OR ELSE", "wide": 6.4, "who": "Wendell", "hours": [11, 23, "\"LATE FEES ARE A STATE OF MIND. ALSO $2.\""], "stands": [7.8, 2.0, 0],
+const INFO := {"name": "Rewind Or Else", "sign": "REWIND OR ELSE", "wide": 6.4, "who": "Rory", "hours": [11, 23, "\"LATE FEES ARE A STATE OF MIND. ALSO $2.\""], "stands": [7.8, 2.0, 0],
 	"wall": "3a4a7a", "trim": "e8a020", "ink": "1c1a2a", "floor": "4a3a5a", "floor_p": 4, "paint": "5a5a8a", "glow": "ffd890", "light": "e8e0ff", "roof": "2a2a3a",
 	"shut": "Shut. There's a slot in the door for returns. I said \"hello\" into it. It said \"thunk\".", "poor": "That's, like, $%d short. The computer'd know. It's not on, but it'd KNOW.",
 	"quiet": "Everybody's got a tape. They're watching them. That's the business model.", "wants": "It's a box you put things in, and they're somebody else's problem. I've wanted one my whole LIFE.",
 	"verbs": {"sh_tapes": "Help people pick a tape", "sh_demo": "Put a dollar in the demo set", "sh_slot": "Look at the returns box", "sh_back": "Peek behind the curtain", "lr_slot": "Post something"}}
-const NAMES := {"Wendell": "ffc860"}
-const LOOKS := {"Wendell": {"skin": "c89070", "hair": "2a2024", "hair_style": "long", "top": "e8a020", "legs": "2a3050", "badge": true, "tall": 1.05}}
+const NAMES := {"Rory": "ffc860"}
+const LOOKS := {"Rory": {"skin": "c89070", "hair": "2a2024", "hair_style": "long", "top": "e8a020", "legs": "2a3050", "badge": true, "tall": 1.05}}
 const NEWS := {"sh_vi": {"when": ["card", 8], "in": "pudding", "thing": "sh_vi_door", "say": ["A video store", "Rewind Or Else. TAPES. You take them home, and then you have to bring them BACK. It's like a library with threats."], "c": "ffc860"}}
 const MEDALS := {"sh_endings": ["Spoiled", "I've seen how everything ends. I'm very calm now.", "See the last five minutes of every film at Rewind Or Else."]}
 const FACTS := ["If you pause a tape, it isn't still. It's running on the SPOT.", "There's more than a mile of tape in some of those. If you got lost, you could follow it OUT.", "Every time you watch a tape, it wears out a bit. I've got one that's mostly my MOTHER, taping over it.",
-	["@Wendell", "He's got a shelf called \"STAFF PICKS\". It's empty. He says he's still thinking."], ["@Wendell", "He's never been late with a tape. He's never TAKEN one."]]
-const HELLO := [["Wendell", "Hey. Welcome to Rewind Or Else."], ["Norb", "Or else WHAT?"], ["Wendell", "Nobody's found out. Everybody rewinds."], ["Norb", "What's good?"], ["Wendell", "I don't know. I haven't seen any of them."], ["Norb", "You work in a VIDEO STORE."],
-	["Wendell", "I don't want to be biased."], ["Norb", "..."], ["Norb", "That's the most professional thing I've ever HEARD."]]
+	["@Rory", "He's got a shelf called \"STAFF PICKS\". It's empty. He says he's still thinking."], ["@Rory", "He's never been late with a tape. He's never TAKEN one."]]
+const HELLO := [["Rory", "Hey. Welcome to Rewind Or Else."], ["Norb", "Or else WHAT?"], ["Rory", "Nobody's found out. Everybody rewinds."], ["Norb", "What's good?"], ["Rory", "I don't know. I haven't seen any of them."], ["Norb", "You work in a VIDEO STORE."],
+	["Rory", "I don't want to be biased."], ["Norb", "..."], ["Norb", "That's the most professional thing I've ever HEARD."]]
 const TALK := [
-	[["Wendell", "A lady brought one back from 1991."], ["Norb", "What did she owe?"], ["Wendell", "Eleven thousand dollars. I said, \"Did you like it?\" She said, \"It was all right.\" I let her go."]],
-	[["Norb", "What do people rent the MOST?"], ["Wendell", "\"Dog Mayor.\""], ["Norb", "What do they rent the least?"], ["Wendell", "\"Dog Mayor 2: The Recount.\""]],
-	[["Wendell", "Somebody taped over one. It's meant to be a car chase. It's forty minutes of a birthday."], ["Norb", "Did you take it off the shelf?"], ["Wendell", "No, it's our second most popular tape. He gets a bike."]],
-	[["Norb", "Don't you ever wonder how they END?"], ["Wendell", "Every night, man."], ["Norb", "So WATCH one."], ["Wendell", "Then I'd have one less."]],
-	[["Wendell", "They keep saying video stores are finished."], ["Norb", "Who's THEY?"], ["Wendell", "Everybody who comes in to rent a video."]]]
+	[["Rory", "A lady brought one back from 1991."], ["Norb", "What did she owe?"], ["Rory", "Six thousand dollars. I said, \"Did you like it?\" She said, \"It was all right.\" I let her go."]],
+	[["Norb", "What do people rent the MOST?"], ["Rory", "\"Dog Mayor.\""], ["Norb", "What do they rent the least?"], ["Rory", "\"Dog Mayor 2: The Recount.\""]],
+	[["Rory", "Somebody taped over one. It's meant to be a car chase. It's forty minutes of a birthday."], ["Norb", "Did you take it off the shelf?"], ["Rory", "No, it's our second most popular tape. He gets a bike."]],
+	[["Norb", "Don't you ever wonder how they END?"], ["Rory", "Every night, man."], ["Norb", "So WATCH one."], ["Rory", "Then I'd have one less."]],
+	[["Rory", "They keep saying video stores are finished."], ["Norb", "Who's THEY?"], ["Rory", "Everybody who comes in to rent a video."]]]
 const TAGS := ["funny", "scary", "sad", "romance", "loud", "quiet", "animals", "food", "boats", "cars", "long"]
 ## [name, color, what sort of thing it is, what it says on the back, how it ends]
 const FILMS := [
@@ -33,11 +33,11 @@ const FILMS := [
 	["Volcano Wedding", "c8482a", ["romance", "loud", "scary"], "She said \"I do\". The mountain said \"BOOM\". Not for the nervous.", [["Norb", "The volcano stops. It was never angry. Nobody'd sent it an INVITATION."], ["Norb", "They've put it at table six. With the cousins."], ["Norb", "It's having a nice time."]]],
 	["Grandma Karate", "b83a8a", ["funny", "loud", "food"], "They took her recipe. She took a CLASS. Contains nineteen explosions and a pie.", [["Norb", "She's got the recipe back. She opens it. It says \"Follow the box.\""], ["Norb", "All that KICKING."], ["Norb", "She winks at me. Right at me. I'd follow that woman into a KITCHEN."]]],
 	["The Butter Affair", "e8c850", ["romance", "food", "quiet"], "Two rival dairies. One small spoon. They hardly say a word.", [["Norb", "She passes him the butter. That's it. That's the end."], ["Norb", "There was a whole SENTENCE in how she did it."], ["Norb", "I'm fine. I've gone very warm in the ears."]]],
-	["Six Men In A Barn", "8a5a34", ["quiet", "animals", "long"], "Winter. A cow. Six men, and what they don't say to each other. Four stars. Four hours.", [["Norb", "The sixth man leaves the barn. He shuts the door behind him."], ["Norb", "There's eleven more minutes of the DOOR."], ["Norb", "The cow knew. The cow knew from the START."]]],
+	["Six Men In A Barn", "8a5a34", ["quiet", "animals", "long"], "Winter. A cow. Six men, and what they don't say to each other. Four stars. Four hours.", [["Norb", "The sixth man leaves the barn. He shuts the door behind him."], ["Norb", "There's six more minutes of the DOOR."], ["Norb", "The cow knew. The cow knew from the START."]]],
 	["Captain Lunch", "2a7ab8", ["boats", "food", "funny"], "He sails the seven seas. He's looking for a SANDWICH. Laughs ahoy.", [["Norb", "He finds it. It's been in his hat the entire time."], ["Norb", "He's eating it, and he's crying, and there's a dolphin CLAPPING."], ["Norb", "I'm going to go home and check my hat."]]],
 	["Love In The Parking Structure", "7a7ab0", ["romance", "cars", "sad"], "She was on Level 2. He was on Level 3. Neither would back up.", [["Norb", "They're both at the exit. There's one gate."], ["Norb", "He lets her go first. She lets HIM go first. The gate comes down."], ["Norb", "They're still in there. It's been six YEARS. They look happy."]]],
 	["Regatta Of Blood", "8a1a2a", ["scary", "boats", "loud"], "Everyone at the boat race is screaming. Turn it down, the neighbors will call.", [["Norb", "It was the man with the flag. It was always going to be the man with the FLAG."], ["Norb", "He just wanted to be in a boat. Nobody'd ever asked him."], ["Norb", "You could stop so much crime with one extra SEAT."]]],
-	["Speed Limit", "3a8a4a", ["cars", "funny", "quiet"], "The world's slowest car chase. You could hear a pin drop. You'll be laughing too much.", [["Norb", "He's caught him. They were both doing eleven miles an hour."], ["Norb", "He writes him a ticket. He helps him find his glasses to READ it."], ["Norb", "That's Sheriff Buckley. That's not an actor. That's a DOCUMENTARY."]]],
+	["Speed Limit", "3a8a4a", ["cars", "funny", "quiet"], "The world's slowest car chase. You could hear a pin drop. You'll be laughing too much.", [["Norb", "He's caught him. They were both doing twelve miles an hour."], ["Norb", "He writes him a ticket. He helps him find his glasses to READ it."], ["Norb", "That's Sheriff Buckley. That's not an actor. That's a DOCUMENTARY."]]],
 ]
 
 
@@ -61,8 +61,8 @@ static func uses(s: Story, id: String) -> bool:
 		"sh_tapes": await Shops.work(s, "vi", Picks.new(), ["They're going to hate those. I mean, I don't KNOW that. Nobody's told me how they end.", "Not bad. One guy smiled. It's on the security tape. We rent that, too.", "Dude. They all said \"thank you\". Nobody's ever said that. They say \"where's the bathroom.\""])
 		"sh_demo": await _demo(s)
 		"sh_slot": await Shops.buy(s, "slot")
-		"sh_back": g.bark(["Behind the curtain. I braced myself. It's documentaries.", "It's the documentaries. There's a man in there. He's holding one about SOIL. We didn't make eye contact."].pick_random())
-		"lr_slot": g.bark(["I posted a sock. It went \"thunk\". It's somebody else's sock now.", "Mom's started leaving notes in it. The last one said \"IS THIS A HAMPER? LOVE, MOM.\"", "I've returned eleven things. I never borrowed them. I feel WONDERFUL."].pick_random())
+		"sh_back": g.bark(Fresh.of(["Behind the curtain. I braced myself. It's documentaries.", "It's the documentaries. There's a man in there. He's holding one about SOIL. We didn't make eye contact."]))
+		"lr_slot": g.bark(Fresh.of(["I posted a sock. It went \"thunk\". It's somebody else's sock now.", "Mom's started leaving notes in it. The last one said \"IS THIS A HAMPER? LOVE, MOM.\"", "I've returned five things. I never borrowed them. I feel WONDERFUL."]))
 		_: return false
 	return true
 
@@ -85,7 +85,7 @@ static func _demo(s: Story) -> void:
 		g.ui.toast(q[0], "He's seen the end of %d of %d." % [seen.size(), FILMS.size()], Color("ffc860"))
 		if seen.size() == FILMS.size():
 			G.points += 1
-			await g.talk([["Wendell", "You've seen all of them? The ends?"], ["Norb", "Every one."], ["Wendell", "Does the submarine guy..."], ["Norb", "Do you WANT to know?"], ["Wendell", "..."], ["Wendell", "No. But it's nice that somebody does."]])
+			await g.talk([["Rory", "You've seen all of them? The ends?"], ["Norb", "Every one."], ["Rory", "Does the submarine guy..."], ["Norb", "Do you WANT to know?"], ["Rory", "..."], ["Rory", "No. But it's nice that somebody does."]])
 	G.save()
 
 

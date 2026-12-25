@@ -67,9 +67,13 @@ const THINGS := [
 	["tapes", "Tower of tapes", "floor", -4, 0, 1, 2, 0, "Forty hours of a show that ran for thirty. There's a lot of WEATHER on them."],
 	["vexman", "Captain Vex, in cardboard", "floor", -4, 3, 0, 3, 0, "He's life size. We don't know what size his life IS."],
 	["pegs", "Wall for tools", "wall", -5, 2, 0, 2, 0, "There's an outline for every tool. There aren't any TOOLS. It's a memorial."],
-	["ring", "The Big One", "floor", -5, 1, 1, 4, 0, "It's a donut the size of a door. I've walked all the way round it. There's no way IN."],
+	["ring", "The Big One", "floor", -5, 1, 1, 4, 0, "I've walked all the way around it. There's no front. There's no back. It's just DONUT."],
 	["slot", "Returns box", "floor", -5, 1, 0, 3, 0, "\"RETURNS. WE KNOW.\" It's in MY house now. It's stopped being a threat. It's a FRIEND."],
 	["trap", "Carol", "floor", -5, 0, 1, 3, -2, "She's a flytrap. She keeps the air moving. She's got more teeth than a ZIPPER."],
+	["recline", "The Recliner", "floor", -5, 0, 3, 2, -1, "It leans back. You think that's all it does. Then it leans back MORE."],
+	["tall", "Grandfather clock", "floor", -5, 2, 1, 3, 1, "It strikes thirteen. Everybody else's clock is just too scared to SAY it."],
+	["tank", "Tank, with somebody in it", "floor", -5, 0, 3, 3, 0, "His name's Witness. He's behind the castle. He'll come out when he's ready to TALK."],
+	["wail", "Theremin", "floor", -5, 3, 0, 4, 0, "You play it by not touching it. It's the only instrument that lets you keep your DISTANCE."],
 	["grail", "The Grail", "wall", -4, 8, 0, 1, 0, "Captain Vex, number one. The first printing. I've got to sit down. I'm SITTING down."],
 ]
 ## The ones he pays for with his own money (extras/paint.gd has what they look like, and what they do)

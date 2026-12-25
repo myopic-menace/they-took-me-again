@@ -83,7 +83,7 @@ const TOWN := [
 
 	{"id": "numbers", "from": 3, "title": "The Numbers Station", "lead": "Every morning at six, a voice on the radio reads out numbers. \"Seven. Nine. Four. Eggs. Milk. Four.\"",
 		"stops": [
-			{"at": "tapes", "hint": "Circuit Barn sells blank tapes, at the east end of Maple Street. Some of them aren't.", "talk": [["Norb", "Tape forty one. Not blank. \"Seven. Nine. Four. Eggs. Milk.\" It's a woman. She sounds... disappointed."], ["Norb", "And a sound behind her. A little clink. Porcelain. Like somebody dusting a GNOME."]]},
+			{"at": "tapes", "hint": "Circuit Barn sells blank tapes, east on Maple Street, past the square. Some of them aren't.", "talk": [["Norb", "Tape forty one. Not blank. \"Seven. Nine. Four. Eggs. Milk.\" It's a woman. She sounds... disappointed."], ["Norb", "And a sound behind her. A little clink. Porcelain. Like somebody dusting a GNOME."]]},
 			{"at": "idaboard", "hint": "Get a look at Mrs. Hendershot's board. Her house is next to yours, and the back room's where she keeps it.", "talk": [["Norb", "A microphone. A sixty foot antenna, disguised as a clothesline. And a code book. \"EGGS. MILK. PRUNES.\""], ["Norb", "Prunes. What does PRUNES mean? Is that a CITY?"]]}],
 		"at": "@Mrs. Hendershot", "hint": "Confront Mrs. Hendershot.", "talk": [["Norb", "I've heard your broadcasts, Ida. If that IS your name."], ["Mrs. Hendershot", "It's on the mailbox, Norbert."], ["Norb", "What are the numbers?"]],
 		"q": ["Launch codes", "Your shopping list", "My weight, over time"], "right": 1,
@@ -116,7 +116,7 @@ const TOWN := [
 
 	{"id": "bingo", "from": 7, "title": "Bingo Is Canceled", "lead": "The bingo hall's been shut for six years. \"NUMBERS MISSING\". Which numbers?",
 		"stops": [
-			{"at": "bingodoor", "hint": "Try the bingo hall, at the east end of Gravy Boulevard.", "talk": [["Norb", "Locked. Curtains shut. But there's glitter under the door."], ["Norb", "Nobody has glitter by ACCIDENT. Well. Everybody has glitter by accident. That's how glitter works."]]},
+			{"at": "bingodoor", "hint": "Try the bingo hall, on Gravy Boulevard, east of the lanes.", "talk": [["Norb", "Locked. Curtains shut. But there's glitter under the door."], ["Norb", "Nobody has glitter by ACCIDENT. Well. Everybody has glitter by accident. That's how glitter works."]]},
 			{"at": "swampfile", "hint": "There must have been a police report. The Sheriff's filing cabinet, on Maple Street.", "talk": [["Norb", "Bingo, bingo... \"STOLEN: ONE NUMBER THREE. ONE NUMBER FOUR. SUSPECT: SWAMP GAS.\""], ["Norb", "A three and a four. Why would anybody need a three and a four?"], ["Sheriff Buckley", "Couldn't say, Norbert. Really could NOT say."]]}],
 		"at": "@Sheriff Buckley", "hint": "Tell the Sheriff what happened to the numbers.", "talk": [["Sheriff Buckley", "You've got that look again, son."], ["Norb", "The three and the four, Dale. I know what they are."]],
 		"q": ["A date. The third of April.", "Somebody needed a big 34", "Thirty four more to go"], "right": 1,
@@ -175,7 +175,7 @@ const TOWN := [
 		"stops": [
 			{"at": "bradcar9", "place": "east", "hint": "Brad's yellow hatchback is outside The Restless Inn, on Route 9.", "talk": [["Norb", "Brad's car. Parking slip: Room 6. A blanket. Nine empty batteries. And a book: \"So You've Seen A Light\"."], ["Norb", "Research, Brad? Know thy enemy?"]]},
 			{"at": "room6", "place": "east", "hint": "Knock on Room 6.", "cast": true, "talk": [["Norb", "Room service."], ["Brad", "I didn't order anything."], ["Norb", "It's... tenders."], ["Brad", "...What kind?"], ["Norb", "DINO."], ["Brad", "Hang on. Hang on, I'm coming."]]},
-			{"at": "bradcam", "place": "east", "hint": "Look round Brad's room.", "talk": [["Norb", "A camera. Pointed at the sky. Nine hundred hours of SKY."], ["Brad", "Dude. Where are the tenders?"], ["Norb", "There are no tenders, Brad. There never WERE. What's all this?"]]}],
+			{"at": "bradcam", "place": "east", "hint": "Look around Brad's room.", "talk": [["Norb", "A camera. Pointed at the sky. Nine hundred hours of SKY."], ["Brad", "Dude. Where are the tenders?"], ["Norb", "There are no tenders, Brad. There never WERE. What's all this?"]]}],
 		"at": "@Brad", "place": "east", "hint": "Ask Brad what he's doing here.", "talk": [["Brad", "It's for a video. It's a bit. It's a debunking bit."]],
 		"q": ["You're a spy for the Bureau", "You're behind on rent", "You BELIEVE"], "right": 2,
 		"wrong": ["I sent them my CV. They sent back a sticker.", "I mean, yeah. But that's not why.", ""],
@@ -546,7 +546,7 @@ const TOWN := [
 	{"id": "lost", "from": 7, "title": "Lost And Found", "lead": "Things I've lost: nine umbrellas, a retainer, and most of 2003. They didn't stop EXISTING. They went SOMEWHERE.",
 		"stops": [
 			{"at": "lostdesk", "place": "under", "hint": "Lower Maple Street, under the basement. Right at the far end. \"Lost Property\".", "talk": [["Norb", "\"RING ONCE. IF YOU'VE LOST THE BELL, SHOUT.\""], ["Norb", "HELLO?"], ["Doris", "Take a number, hon."], ["Norb", "It says nine thousand and four."], ["Doris", "You're next."]]},
-			{"at": "lostshelf3", "place": "under", "hint": "Doris says have a look round. Try the far shelf.", "talk": [["Norb", "That's my retainer. That's my library card. That's my imaginary FRIEND. Hello, Gary."], ["Norb", "It's ALL here. Everything anybody in this town ever dropped, or left, or gave up on."]]},
+			{"at": "lostshelf3", "place": "under", "hint": "Doris says have a look around. Try the far shelf.", "talk": [["Norb", "That's my retainer. That's my library card. That's my imaginary FRIEND. Hello, Gary."], ["Norb", "It's ALL here. Everything anybody in this town ever dropped, or left, or gave up on."]]},
 			{"at": "lostbox", "place": "under", "hint": "There's a box at the back, on its own. Somebody's been dusting it.", "talk": [["Norb", "There's no name on it. Just a date. My birthday. The year I turned nine."], ["Norb", "It's envelopes. Forty of them. They've got WATER on them. They've been down a drain."], ["Norb", "...That's my handwriting."]]}],
 		"at": "@Doris", "place": "under", "hint": "Ask Doris about the box.", "talk": [["Doris", "Ah. You found the box."], ["Norb", "What IS this place, Doris? What's it FOR?"]],
 		"q": ["\"You STEAL them. In the night.\"", "\"It's a PORTAL. Isn't it? Things fall THROUGH.\"", "\"You keep them. In case somebody comes back.\""], "right": 2,
@@ -838,6 +838,8 @@ static func find(id: String) -> Dictionary:
 		return Petty.now()
 	if id == "hiding":
 		return Secrets.now()
+	if Sides.mine(id):
+		return Sides.now(id)
 	var i := nth(id)
 	return Plus.mix(LIST[i]) if i >= 0 else Chores.find(id)
 
@@ -848,10 +850,12 @@ static func next(id: String) -> Dictionary:
 		return Petty.next()
 	if id == "hiding":
 		return Secrets.next()
+	if Sides.mine(id):
+		return Sides.next(id)
 	if id == "last":
 		if not G.cases.has("last") or G.cases.last < 0:
 			return {}
-		return [{"at": "basement:cork", "hint": "All those loose ends. Lay them out on The Board, in the basement."}, {"at": "bingodoor", "hint": "Tonight. The bingo hall. End of Gravy Boulevard."}][int(G.cases.last)]
+		return [{"at": "basement:cork", "hint": "All those loose ends. Lay them out on The Board, in the basement."}, {"at": "bingodoor", "hint": "Tonight. The bingo hall. Gravy Boulevard, east of the lanes."}][int(G.cases.last)]
 	var c := find(id)
 	var n := int(G.cases.get(id, 0))
 	if c.is_empty() or n < 0 or not is_open(id):
@@ -863,9 +867,11 @@ static func next(id: String) -> Dictionary:
 static func clues(id: String) -> Vector2i:
 	var c := find(id)
 	var all: int = c.get("stops", []).size()
-	if id == "last" or c.has("chore") or c.has("tip") or id in ["petty", "hiding"]: return Vector2i.ZERO
+	if id == "last" or c.has("chore") or c.has("tip") or id in ["petty", "hiding"] or Sides.mine(id): return Vector2i.ZERO
 	var n := int(G.cases.get(id, 0))
-	return Vector2i(all if n < 0 else mini(n, all), all)
+	if n < 0: return Vector2i(all, all)
+	n = mini(n, all)
+	return Vector2i(n - (1 if n > 0 and Clues.still_on(c.stops[n - 1]) else 0), all) # a mission's clue comes at the end of it
 
 
 ## The same, in words.
@@ -875,6 +881,19 @@ static func tally(id: String) -> String:
 
 
 ## Cases turn up as the story goes along.
+## The answers to a case, in the order they're offered. Every town has its own, or the right one's nearly always in the middle.
+static func dealt(c: Dictionary) -> Array:
+	var l: Array = range(c.q.size())
+	var r := RandomNumberGenerator.new() # what's left over when a hash is divided by three only goes by its last letter
+	r.seed = hash([NewTown.number(), "answers", str(c.id)])
+	for i in range(l.size() - 1, 0, -1):
+		var n := r.randi() % (i + 1)
+		var was: int = l[i]
+		l[i] = l[n]
+		l[n] = was
+	return l
+
+
 static func is_open(id: String) -> bool: return Pace.lets(id) and could(id)
 
 
@@ -924,12 +943,13 @@ static func part(id: String) -> int:
 	if id in ["ch7", "ch8", "ch9", "ch10", "last"]: return 0
 	if id == Track.STORY: return part(Track._mission().get("id", "")) if Track.kind(id) == "MISSION" else 0 # a mission goes where its case does
 	if id == "": return 2
+	if Sides.mine(id): return 3
 	return 2 if id == "hiding" or find(id).get("stops", []).any(func(s: Dictionary) -> bool: return s.has("story")) else 1
 
 
 ## The page that lists them all.
 class Files extends Mini:
-	const PARTS := ["MAIN STORY", "QUICK CASES", "LONG EPISODES", "CLOSED"]
+	const PARTS := ["MAIN STORY", "QUICK CASES", "LONG EPISODES", "AROUND TOWN", "CLOSED"]
 	const ROOM := 412.0 # how much of the list there's room for
 	var at_ := 0
 	var top := 0 # the first line on the page. A line is a case, or what a few of them come under
@@ -981,13 +1001,14 @@ class Files extends Mini:
 			l.append("petty")
 		if Secrets.on() and Secrets.ready():
 			l.push_front("hiding")
+		l += Sides.listed()
 		for c: Dictionary in Chores.open(): # the ones he's on
 			if G.follow == c.id or int(G.cases.get(c.id, 0)) > 0: l.append(c.id)
 		if Track.story_goal() != "": l.push_front(Track.STORY)
 		var out: Array = []
 		lines.clear()
 		for i in PARTS.size():
-			var some := l.filter(func(k: String) -> bool: return (3 if _shut(k) else Cases.part(k)) == i)
+			var some := l.filter(func(k: String) -> bool: return (4 if _shut(k) else Cases.part(k)) == i)
 			if some.is_empty(): continue
 			lines.append("%s: %d" % [PARTS[i], some.size()] if i > 0 else PARTS[i])
 			for k: String in some:
@@ -1080,6 +1101,7 @@ class Files extends Mini:
 	func _draw() -> void:
 		frame("THE BASEMENT FILES", "")
 		folder()
+		_standing()
 		var l := ids()
 		if l.is_empty(): # just a town, on a quiet day
 			middle(area.get_center() + Vector2(0, -14), "Nothing's open. Nothing's even AJAR.", 26, UI.TEXT)
@@ -1171,6 +1193,7 @@ class Files extends Mini:
 		sheet.draw_set_transform(Vector2.ZERO)
 		y = _para(y, Kit.bold, Track.title(id), 28, ink, 300)
 		if not _shut(id) and Track.title(id).to_upper() != "THE " + Track.kind(id): y = _para(y, Kit.bold, _sort(id), 19, Color("3a6a3a"), 300)
+		if not _shut(id) and c.has("q") and not c.has("tip") and not c.has("daily"): y = _para(y, Kit.bold, Standing.offer(id), 18, Color("7a5a20"), 300)
 		y += 6
 		y = maxf(y, 112.0 - scroll)
 		if id == Track.STORY:
@@ -1207,11 +1230,19 @@ class Files extends Mini:
 				for q: String in have: y = _para(y, Kit.hand, q, 22, Color("23407a")) + 5
 		tall = y + scroll
 
+	## What they make of him, along the bottom.
+	func _standing() -> void:
+		var at := area.position + Vector2(410, 516)
+		text(at, "Credibility %d: %s" % [G.cred, Standing.name_of()], 17 if Settings.large else 19, Standing.GOLD, Kit.bold)
+		draw_rect(Rect2(at + Vector2(0, 7), Vector2(300, 5)), Color(UI.DIM, 0.35))
+		draw_rect(Rect2(at + Vector2(0, 7), Vector2(300 * Standing.along(G.cred), 5)), Standing.GOLD)
+
 	## What sort of thing it is, and whether he's got time for it.
 	func _sort(id: String) -> String:
 		if id == Track.STORY or Track.kind(id) == "CHORE": return Track.kind(id)
 		if Cases.part(id) == 0: return "MAIN STORY"
 		if Cases.part(id) == 1: return "QUICK CASE"
+		if Cases.part(id) == 3: return "AROUND TOWN"
 		return "LONG EPISODE" + (". The main story waits." if Track.kind(Track.STORY) == "MAIN STORY" and Track.story_goal() != "" else "")
 
 	## The main story, or the mission he's in the middle of: what he's meant to be doing, and what's happened so far.

@@ -33,17 +33,20 @@ const NOTES := {
 
 
 static func notes(which: String) -> Array:
-	if which == "bk_woods": return Back.notes() # as he finds them
-	if which == "pudding": return NOTES[which] + Streets.notes()
-	return NOTES.get(which, Extras.table("PLACES").get(which, {}).get("notes", []))
+	if which == "bk_woods": return Back.notes() + Bike.notes(which) # as he finds them
+	if which == "pudding": return NOTES[which] + Streets.notes() + Bike.notes(which)
+	var l: Array = NOTES.get(which, Extras.table("PLACES").get(which, {}).get("notes", []))
+	return l if l.is_empty() else l + Bike.notes(which)
+
+
 ## Everywhere: [place, name, where on the page, how you get there]
 const WORLD := [
 	["basement", "My basement", Vector2(150, 330), "You're never far from it. In your heart."],
 	["under", "Under my basement", Vector2(150, 430), "Through the hatch, by Mom's laundry."],
 	["pudding", "Pudding Falls", Vector2(290, 250), "Up the stairs. Out the door. Sorry."],
-	["up_town", "Upper Pudding", Vector2(395, 222), "The east end of Maple Street, on foot."],
+	["up_town", "Upper Pudding", Vector2(395, 222), "The turn just past Circuit Barn, on foot."],
 	["bk_woods", "Out Back", Vector2(212, 206), "The gap in the trees, by the library."],
-	["farm", "Tillery Farm", Vector2(130, 180), "The west end of Maple Street, on foot."],
+	["farm", "Tillery Farm", Vector2(130, 180), "The turn by the house, on foot."],
 	["east", "Route 9", Vector2(470, 330), "The Number 9, from Gravy Boulevard."],
 	["mall", "Pudding Plaza", Vector2(620, 260), "The Number 9."],
 	["hill", "WPUD Hill", Vector2(520, 194), "The Number 9. It goes up."],
@@ -84,7 +87,8 @@ func _input(e: InputEvent) -> void:
 	if ended:
 		return
 	if e.is_action_pressed("g_next") or e.is_action_pressed("g_prev"):
-		page = 1 - page
+		var l := [0, 2, 1] if vast() else [0, 1]
+		page = l[posmod(l.find(page) + (1 if e.is_action_pressed("g_next") else -1), l.size())]
 		Sound.play("tick")
 	elif page == 1 and e.is_action_pressed("g_right"): at_ = go(Vector2.RIGHT)
 	elif page == 1 and e.is_action_pressed("g_left"): at_ = go(Vector2.LEFT)
@@ -101,12 +105,17 @@ func _input(e: InputEvent) -> void:
 
 
 func step(dt: float) -> void:
-	sheet.visible = page == 0
+	sheet.visible = page != 1
 	sheet.position = area.position + Vector2(20, 66)
 	sheet.size = Vector2(840, 416)
+	if page == 2: sheet.queue_redraw()
 	if page == 0:
 		look = (look - Controls.stick() * dt * 420.0).limit_length(maxf(700.0, (place.w + place.d) * k * 0.6))
 		sheet.queue_redraw()
+
+
+## A place so big that there's a page with all of it on, too.
+func vast() -> bool: return place.w + place.d > 300
 
 
 ## The nearest place that way on the page, or where he is, if there's nothing over there.
@@ -174,7 +183,7 @@ func edge(r: Rect2, c: Color, w: float) -> void:
 
 
 func _draw() -> void:
-	frame("NORB'S MAP: " + ("RIGHT HERE" if page == 0 else "EVERYWHERE"), "")
+	frame("NORB'S MAP: " + (["RIGHT HERE", "EVERYWHERE", "ALL OF TOWN"][page]), "")
 	out_at("%s%s Turn it over     %s Fold it, badly" % [Controls.key("prev"), Controls.key("next"), Controls.key("back")])
 	var paper := Rect2(area.position + Vector2(20, 54), Vector2(840, 440))
 	draw_rect(paper, Color("e8dcc0"))
@@ -193,15 +202,22 @@ func _here() -> void:
 	var ink := Color("3a3f6a")
 	var w := float(place.w)
 	var d := float(place.d)
-	var long_ := minf(w + d, 200.0) # a big town isn't drawn any smaller
+	var all := page == 2
+	var long_ := w + d if all else minf(w + d, 200.0) # a big town isn't drawn any smaller, but for the page with all of it on
 	k = minf(paper.size.x * 0.94 / long_, paper.size.y * 0.9 / (long_ * 0.58))
 	mid = Vector2(paper.get_center().x - (w - d) * k * 0.5, paper.get_center().y - (w + d) * k * 0.29)
-	if w + d > 110: # too big for the paper, so it's folded round where he is
+	if all: mid = paper.get_center() - spot(place.x0 + w / 2, place.z0 + d / 2) + mid
+	elif w + d > 110: # too big for the paper, so it's folded round where he is
 		k *= 1.75
 		var me := Game.me.norb.position
 		mid = Vector2.ZERO
 		mid = paper.get_center() - spot(lerpf(place.x0 + w / 2, me.x, 0.8 if w + d < 200.0 else 1.0), lerpf(place.z0 + d / 2, me.z, 0.8 if w + d < 200.0 else 1.0))
 		if not opened and paper.size.x > 1.0: _open_at(paper, me)
+		var drawn := Sides.frame() if place.key == "pudding" else Vector3.ZERO
+		if drawn.z > 0.0: # what he's marked on it, all at once
+			k = drawn.z
+			mid = Vector2.ZERO
+			mid = paper.get_center() - spot(drawn.x, drawn.y)
 		mid += look
 	quad(Rect2(place.x0, place.z0, w, d), Color("dccfae"))
 	if place.key == "bk_woods": Back.sketch(self) # only what he's walked on
@@ -211,11 +227,13 @@ func _here() -> void:
 	for r: Dictionary in place.rooms:
 		edge(Rect2(r.rect), Color(ink, 0.45), 1.5)
 	for h: String in place.houses:
-		edge(Rect2(place.houses[h].rect), ink, 3.0)
-	for id: String in place.folk: # everyone he knows the name of
+		if all: quad(Rect2(place.houses[h].rect), Color(ink, 0.5))
+		else: edge(Rect2(place.houses[h].rect), ink, 3.0)
+	for id: String in place.folk if not all else {}: # everyone he knows the name of
 		if not Life.WHO.has(id):
 			var f: Vector3 = place.folk[id].position
 			sheet.draw_circle(spot(f.x, f.z), 4, Color("5a7a4a"))
+	Hum.sketch(self)
 	var st := Game.me.story
 	var me := Game.me.norb.position
 	var here := spot(me.x, me.z)
@@ -228,7 +246,7 @@ func _here() -> void:
 			var long := 110.0
 			taken.append(Rect2(o + Vector2(-17 if o.x + long < sheet.size.x else 17 - long, -17), Vector2(long, 42)))
 	_compass(ink)
-	for n: Array in notes(place.key):
+	for n: Array in notes(place.key) if not all else Streets.parts():
 		var s: String = n[2]
 		var q := spot(n[0], n[1])
 		var wide := Kit.hand.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, 21).x
@@ -238,6 +256,7 @@ func _here() -> void:
 		q = room_for(q, wide)
 		sheet.draw_rect(Rect2(q + Vector2(-3, -16), Vector2(wide + 6, 21)), Color("e8dcc0", 0.75))
 		sheet.draw_string(Kit.hand, q, s, HORIZONTAL_ALIGNMENT_LEFT, -1, 21, ink)
+	if place.key == "pudding": Sides.sketch(self) # what he's marked on it for a mission
 	_others(st)
 	if c != st.goal_id(): _flag(st.goal_id(), Color("a83028"), "STORY")
 	_flag(c, Color("2a7a4a"), "GO HERE" if Track.bound() == place.key else "THIS WAY")
@@ -245,7 +264,7 @@ func _here() -> void:
 	var r := 11.0 + sin(t * 5.0) * 2.0
 	sheet.draw_line(q + Vector2(-r, -r), q + Vector2(r, r), Color("1a1a1e"), 5)
 	sheet.draw_line(q + Vector2(r, -r), q + Vector2(-r, r), Color("1a1a1e"), 5)
-	if place.w + place.d > 110: # it goes on past the edge of the paper
+	if place.w + place.d > 110 and not all: # it goes on past the edge of the paper
 		var way := "%s Look around" % Controls.key("move")
 		var long := Kit.ui.get_string_size(way, HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x + 22
 		sheet.draw_rect(Rect2(8, sheet.size.y - 42, long, 34), Color(0.05, 0.05, 0.06, 0.88))
@@ -261,8 +280,8 @@ func _others(st: Story) -> void:
 		var a: Variant = st.target(str(Cases.next(id).at).get_slice(":", str(Cases.next(id).at).count(":")))
 		if a == null: continue
 		n += 1
-		sheet.draw_circle(spot(a.x, a.z), 8, Color("e8dcc0"))
-		sheet.draw_circle(spot(a.x, a.z), 6, Color("c87818"))
+		sheet.draw_circle(spot(a.x, a.z), 8 if page == 0 else 5, Color("e8dcc0"))
+		sheet.draw_circle(spot(a.x, a.z), 6 if page == 0 else 4, Color("c87818"))
 	if n == 0: return
 	var words := "something else that's open"
 	var long := Kit.hand.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, 21).x

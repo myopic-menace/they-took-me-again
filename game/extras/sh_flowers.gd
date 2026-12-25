@@ -69,11 +69,11 @@ static func uses(s: Story, id: String) -> bool:
 			Shops.box()["fl_holding"] = 1
 			Sound.play("item")
 			g.ui.toast("A bunch of flowers", "They're in the coat. Talk to somebody he knows to give them away.", Color("a8e8a0"))
-			g.bark(["I'm carrying flowers. In PUBLIC. I've never felt so easy to see.", "They're for somebody. I'm not saying who. I don't KNOW who."].pick_random())
+			g.bark(Fresh.of(["I'm carrying flowers. In PUBLIC. I've never felt so easy to see.", "They're for somebody. I'm not saying who. I don't KNOW who."]))
 			G.save()
 		"sh_trap": await Shops.buy(s, "trap")
-		"sh_mufflers": g.bark(["He's put a ribbon on one. I asked who it was for. He said, \"A truck.\"", "\"WHISPER QUIET.\" It's hanging next to one that says \"NOT\". There's a customer for everybody."].pick_random())
-		"lr_trap": g.bark(["I gave Carol a crumb. She thought about it. She's THOUGHTFUL.", "She shut on my sleeve. She let go. We're setting BOUNDARIES.", "She hasn't eaten a fly in weeks. She says she's waiting for something with a STORY."].pick_random())
+		"sh_mufflers": g.bark(Fresh.of(["He's put a ribbon on one. I asked who it was for. He said, \"A truck.\"", "\"WHISPER QUIET.\" It's hanging next to one that says \"NOT\". There's a customer for everybody."]))
+		"lr_trap": g.bark(Fresh.of(["I gave Carol a crumb. She thought about it. She's THOUGHTFUL.", "She shut on my sleeve. She let go. We're setting BOUNDARIES.", "She hasn't eaten a fly in weeks. She says she's waiting for something with a STORY."]))
 		_: return false
 	return true
 
@@ -147,9 +147,9 @@ class Say extends ShJob:
 	## They say it in their own words, and he picks the flowers that say the same. A wrong one says something too, and so does a missing one.
 	const PEOPLE := [
 		["A man with a mailbox in his trunk", "It's for my wife. I backed over it again. She's a wonderful woman, and I'd like to go on living there.", ["daisy", "rose"]],
-		["A woman with two casserole dishes", "My neighbor cooked for me all week. She looks worn out. She should put her feet up.", ["tulip", "poppy"]],
+		["A woman with a clean pie plate", "My neighbor cooked for me all week. She looks worn out. She should put her feet up.", ["tulip", "poppy"]],
 		["A boy, on tiptoe", "It's for a girl in my class. She can't know it's from me. NOBODY can know. I think she's great.", ["rose", "fern"]],
-		["A woman in a very good suit", "My brother-in-law's got my ladder. And my drill. I'm not angry. I just want him to know that I can see his garage from here.", ["mari", "ivy"]],
+		["A woman in a very good suit", "My brother-in-law's got my rake. And my drill. I'm not angry. I just want him to know that I can see his garage from here.", ["mari", "ivy"]],
 		["A man with a trophy", "It's for my mother. She's eighty, and she just ran her first marathon. She lives a long way off, and the house is very quiet.", ["sun", "lily"]],
 		["A man holding a parking ticket", "It's for the fella who parks in my spot. I'd like him to stop. I'd like him to be somewhere else.", ["thistle"]],
 		["A woman with a cast on her arm", "My surgeon did a beautiful job. And I still haven't paid for lunch, so it's me who's grateful. That's all.", ["tulip", "sun"]],

@@ -101,6 +101,7 @@ func _ready() -> void:
 	await small_games()
 	await holding()
 	await winded()
+	await wheels()
 	await sneaking()
 	await photos()
 	await bus()
@@ -426,6 +427,34 @@ func tracks() -> void:
 
 
 ## What he's found out is on the page of the case, and beside the names when it's time to say one. A wrong one puts a ring round a clue.
+## The card for every case there is, with all it could ever say, and the ranks.
+func standing() -> void:
+	for large in [false, true]:
+		Settings.large = large
+		Kit.grow_text(large)
+		for c: Dictionary in Cases.LIST:
+			if not c.has("q"): continue
+			var m := Standing.Card.new({"c": c, "first": true, "points": 4, "was": 100, "cred": 17, "level": 10, "keep": true, "paper": true, "rank": 5, "loose": "LOOSE END. THAT'S 12, UP ON THE BOARD"})
+			g.ui.over.add_child(m)
+			if m.tall > 800.0: check(false, "%s fits on its card (%d)" % [c.id, m.tall])
+			m.free()
+	Settings.large = false
+	Kit.grow_text(false)
+	var was := G.cred
+	var owned: Array = G.owned.duplicate()
+	G.extra.erase("standing")
+	G.cred = 250
+	await frames(4)
+	check(int(Standing.box().get("rank", 0)) == 4 and "cr_press" in G.owned and g.ui._later.filter(func(q: Array) -> bool: return q[2] == Standing.GOLD and "Quoted" in q[0]).size() == 1, "an old save gets its rank at once, and one notice about it")
+	G.cred = 299
+	check(Standing.risen() == 0, "not a minute early")
+	G.cred = 300
+	check(Standing.risen() == 5 and Standing.risen() == 0 and Standing.people_() < 1.0, "and each one once")
+	G.cred = was
+	G.owned = owned
+	G.extra.erase("standing")
+
+
 func clued() -> void:
 	await jump("sheriff")
 	G.flags["files"] = true
@@ -443,7 +472,7 @@ func clued() -> void:
 	await frames(3)
 	check(not g.ui.notes.get_rect().intersects(g.ui.talk.get_rect()) and Rect2(Vector2.ZERO, g.ui.size).encloses(g.ui.notes.get_rect()), "beside the names, not over them")
 	await _think()
-	await press(JOY_BUTTON_DPAD_DOWN)
+	for i in (Cases.dealt(c).find(int(c.right)) + 1) % c.q.size(): await press(JOY_BUTTON_DPAD_DOWN) # one that's wrong, wherever this town has it
 	await press(JOY_BUTTON_A)
 	check(not g.ui.notes.visible, "and gone when he's said one")
 	for i in 200:
@@ -452,13 +481,21 @@ func clued() -> void:
 		await frames(3)
 	check(int(G.cases.tenders) == c.stops.size() and g.ui.notes.visible, "a wrong name, and he can look at them again")
 	await _think()
+	var had := [G.points, G.cred]
 	await press(JOY_BUTTON_A)
 	await read_on()
 	check(int(G.cases.tenders) == -1 and not g.ui.notes.visible, "the right one closes it")
+	check(page() is Standing.Card and G.points == had[0] + 1 and G.cred > had[1], "a card says what he got for it: one point, with a wrong name on the way")
+	await frames(45)
+	await press(JOY_BUTTON_A)
+	await frames(5)
+	check(page() == null and g.busy == 0, "and A files it")
+	await standing()
 	G.cases["golden"] = 2
 	var was := g.story.now
 	g.story.now = {"id": "gt_river"}
 	check(Clues.got("golden").size() == 1, "nothing about a mission till he's back from it")
+	check(Clues.away() == "golden" and Cases.clues("golden").x == 1, "and it isn't counted as a clue yet")
 	g.story.now = was
 	check(Clues.got("golden").size() == 2, "and then there is")
 	for q: Dictionary in Cases.LIST:
@@ -939,6 +976,116 @@ func helped(run: Callable) -> void:
 	page().end(1.0)
 	await frames(4)
 
+## His bicycle (extras/bike.gd): putting it together, and getting on, about and off it, with a thumb.
+func wheels() -> void:
+	await jump("after")
+	G.flags["files"] = true
+	await g.go("pudding", "porch")
+	await read_on()
+	var fix := Bike.Fix.new()
+	g.play(fix)
+	await frames(60)
+	for k: String in fix.PARTS:
+		for to: Vector2 in [fix.at[k], fix.PARTS[k][1]]:
+			for i in 200:
+				var off: Vector2 = to - fix.hand
+				if off.length() < 14.0: break
+				stick(off.normalized())
+				await frames(1)
+			stick(Vector2.ZERO)
+			await frames(2)
+			await press(JOY_BUTTON_A)
+	check(fix.stage_ == 1, "three parts go where they belong, with a stick and a button")
+	for i in 300:
+		if fix.stage_ != 1: break
+		stick(Vector2.from_angle(i * 0.25))
+		await frames(1)
+	check(fix.stage_ == 2, "round and round winds the chain on")
+	for i in 60:
+		if fix.ended: break
+		stick(Vector2(0, 1 if i % 2 else -1))
+		await frames(4)
+	stick(Vector2.ZERO)
+	check(fix.ended, "and up and down pumps the tire")
+	await frames(100)
+	for i in 6: # and somebody always wants a word
+		await read_on()
+		if page() == null and g.busy == 0: break
+		await press(JOY_BUTTON_B)
+		await frames(20)
+	G.cases[Bike.CASE] = -1
+	await frames(40)
+	check(Bike.built() and g.place.things.has(Bike.THING), "then it's there")
+	var road := g.place.nearest_free(Vector3(46.0, 0, 40.0))
+	var again := func() -> void: # on the road, sitting on it
+		await read_on()
+		Bike.get_off(g)
+		g.norb.position = road
+		Bike._put_at(g.place, road, PI / 2)
+		Bike._show(g.place)
+		await frames(3)
+		await press(JOY_BUTTON_A)
+	await again.call()
+	check(Bike.on and g.norb.pose == "ride", "A gets on")
+	var from := g.norb.position
+	stick(Vector2(0.707, 0.707))
+	await frames(75)
+	check(Bike.speed > 6.5 and g.norb.position.distance_to(from) > 3.5, "a push of the stick and he's off: %.1f m/s" % Bike.speed)
+	Wind.reset()
+	Input.action_press("g_run")
+	await frames(40)
+	check(Bike.speed > 8.5 and Wind.left < 1.0, "stood on the pedals it's faster, and it's work")
+	Wind.left = 0.0
+	Wind.spent = true
+	await frames(40)
+	check(Bike.on and Bike.speed > 6.0 and Bike.speed < 8.0, "out of breath, he sits down and it goes on rolling")
+	Input.action_release("g_run")
+	Wind.reset()
+	await press(JOY_BUTTON_X)
+	check(Bike.on and g.norb.pose == "ride", "X is the bell")
+	stick(Vector2.ZERO)
+	await frames(75)
+	check(Bike.speed == 0.0, "let go, and it stops")
+	g._map()
+	await frames(20)
+	var held := Bike.on
+	await press(JOY_BUTTON_B)
+	await frames(20)
+	check(held and Bike.on and g.busy == 0, "he can look at a map without getting down")
+	await press(JOY_BUTTON_B)
+	check(not Bike.on and g.norb.pose != "ride" and g.place.things.has(Bike.THING), "B gets off, and there it stands")
+	await again.call()
+	g.lock()
+	await frames(2)
+	check(not Bike.on, "he's off it for anything that wants him")
+	g.loose()
+	await again.call()
+	g.story.now["tick"] = func(_dt: float) -> void: pass
+	await frames(2)
+	check(not Bike.on and Bike.why(g) != "", "and there's no riding away from anybody")
+	g.story.now.erase("tick")
+	var door: Vector3 = g.place.doors.filter(func(d: Dictionary) -> bool: return d.id == "frontdoor")[0].at
+	await again.call()
+	g.norb.position = g.place.nearest_free(door + Vector3(0, 0, 2.2))
+	Bike.head = PI
+	stick(Vector2(0.707, -0.707)) # north
+	for i in 90:
+		if not Bike.on: break
+		await frames(1)
+	await frames(20)
+	stick(Vector2.ZERO)
+	check(not Bike.on and g.place.room_of(g.norb.position) >= 0 and g.place.room_of(g.place.things[Bike.THING].at) < 0, "it's left outside")
+	await again.call()
+	stick(Vector2(0.707, 0.707))
+	await frames(90)
+	G.save()
+	stick(Vector2.ZERO)
+	var here := g.norb.position
+	G.restore()
+	await g.go(G.place, here)
+	await frames(5)
+	check(not Bike.on and g.place.things.has(Bike.THING) and (g.place.things[Bike.THING].at as Vector3).distance_to(here) < 6.0, "saved in the middle of the road, it's beside him")
+
 
 ## Holding a direction, holding the button, and the ways out, in games that each had their own idea of it.
 ## Running, and getting tired of it. He's on the spot: put back every step, so there's nothing to run into.
@@ -1188,7 +1335,11 @@ func locks() -> void:
 		await frames(90)
 		check(shut.call() and Keys.closed(id), "but it does once he's gone")
 		g.set_hour(float(q.hours[1]) + 0.5, true)
-		await frames(90)
+		for i in 12: # somebody may be having a word with him, and doors wait for that
+			await frames(45)
+			if not shut.call(): break
+			if g.busy > 0: print("      busy, ", id)
+			await read_on()
 		check(not shut.call() and not Keys.closed(id), "and opens again in time")
 
 

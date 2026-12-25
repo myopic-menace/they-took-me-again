@@ -430,7 +430,7 @@ class Gauge extends Mini:
 		var w := 600.0 * Settings.by(0.8, 0.48) / 22.0
 		draw_rect(Rect2(r.position + Vector2(600.0 * GOAL / 22.0 - w / 2, -8), Vector2(w, 46)), Color(0.55, 1.0, 0.7, 0.75))
 		draw_rect(r, UI.LINE, false, 2)
-		text(at + Vector2(140, 420), "Goes left: %d" % maxi(0, 3 - goes), 24, UI.DIM)
+		text(at + Vector2(140, 420), "Tries left: %d" % maxi(0, 3 - goes), 24, UI.DIM)
 		if said != "":
 			middle(at + Vector2(440, 462), said, 32, UI.AMBER, Kit.title)
 
@@ -623,7 +623,7 @@ class Claw extends Mini:
 			said = ""
 
 	func _draw() -> void:
-		frame("GRABDUCTION", "%s moves the claw. %s drops it. Get a cow. Goes left: %d" % [Controls.key("move"), Controls.key("use"), goes])
+		frame("GRABDUCTION", "%s moves the claw. %s drops it. Get a cow. Tries left: %d" % [Controls.key("move"), Controls.key("use"), goes])
 		var o_ := area.position
 		draw_rect(Rect2(o_ + Vector2(40, 60), Vector2(800, 410)), Color("3a1a3a"))
 		draw_rect(Rect2(o_ + Vector2(40, 60), Vector2(800, 14)), Color("9aa0a4"))
