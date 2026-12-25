@@ -1565,7 +1565,7 @@ func _hello(who: String) -> void:
 		ch -= 1
 		l = all[ch]
 	if who == "Mom" and int(G.cases.get("solder", 0)) < 0:
-		l = ["Thirty years. And he wiped his FEET.", "He asked where the milk goes. Oh, I had to have a sit down."] + l
+		l = ["Twenty four years. And he wiped his FEET.", "He asked where the milk goes. Oh, I had to have a sit down."] + l
 	var k := "chat_%s_%d" % [who, ch]
 	var n := int(G.looked.get(k, 0))
 	G.looked[k] = n + 1
