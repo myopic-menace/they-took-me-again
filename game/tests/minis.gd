@@ -112,6 +112,20 @@ func _ready() -> void:
 			elif m is Turns.Sink: m.auto(); m.t += 0.4
 			elif m is FairGames.Ride: m.auto(); m.step(0.7 if w.ends_with("+") else 0.9)
 			elif m is FairGames.Scream: m._go(true); m.step(0.8)
+			elif m is FairGames.Stroll:
+				for i in 420: m.auto(); m.step(0.02)
+			elif m is HomeMade.Duet: m.auto(); m.step(2.0); m.auto()
+			elif m is HomeMade.Carton:
+				m.turn(1)
+				for i in 24: m.step(0.05)
+			elif m is HomeMade.Pull:
+				for i in 420:
+					m.auto()
+					if m.up < 5: m.step(0.05)
+			elif m is FairGames.Loop:
+				for i in 260:
+					m.hold = m.went < 1300.0
+					if m.gap > 120.0: m.step(0.03)
 			elif m is Turns.Tries: m.auto(); m.shown = 999.0; m.auto(); m.auto(); m.shown = 999.0
 			elif m is Turns.Pairs: m.auto(); m.auto(); m._take(true)
 			elif m is Turns.Order:

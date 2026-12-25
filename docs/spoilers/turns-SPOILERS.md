@@ -17,3 +17,12 @@
 - Also ranch, shapes, hole9, crunch, gasman, asleep, airport, golden, notreal, decaf, rumble, concon, aisle9, snooze, numbers, falls, hoa, smallhat and dice: read them in `game/extras/afters.gd`.
 
 **asleep** (`game/extras/asleep.gd`): somebody tidies his basement every night. It isn't his mother.
+
+**New cases**
+- klaus (`game/extras/klaus.gd`): everybody confesses to breaking the gnome, each to the wrong day. The owner did it herself, dusting.
+- pages (`game/extras/last_pages.gd`): the librarian took the last pages, so people would come and ask her how it ends. She wrote the list of suspects, and she isn't on it.
+- missed (`game/extras/just_missed.gd`): the man in the raincoat has been one minute behind him all day, and since 1992. He's got something Norb left on the bus. Standing still is the answer.
+
+**Small games of their own** (`game/extras/fairgames.gd`, `game/extras/homemade.gd`): shouting from the big wheel, the light that decides when to scream, walking beside the goose, going around the block (let go!), writing a review with Brad, turning the milk carton around, and pulling up the carrot on the third knock.
+
+**After the answer** (`encore`): geese, spook, pages, crunch, hoa.
