@@ -19,3 +19,12 @@ The strip of numbers on Dot's door says Norb's five foot eight. He's been six fo
 - Afterward: the horse has a mane and a name (There), the gate's hung (LOCAL), and Dot's put six foot on the strip in ballpoint, four inches down.
 - True 34 inches = 36 on a town stick. So: Norb 5'8", the ball 3'9", the hoop 9'5", the Sheriff 5'6", the field about 94 yards, the fire station 20 inches short for a 30 foot engine.
 - Small games: `Measure` (up a door, across a ball, tape against stick), `Toss`, `Sort`, `Heels`, `StepBack`.
+
+## The Example (sd_sample.gd)
+From nine closed cases. John Sample's the name on every form in town, "1 Any Street", so that people can see where theirs goes. He isn't real. So how does he owe the library for a book, and who wrote Norb the only fan letter he's ever had?
+- City Hall: Roberta says he's been the example since there were forms, and he pays his water, in cash. She sends him to three places, in any order.
+- The library ("How To Whisper", every Thursday): Regular Steve's writing. The video store ("So You Want To Tango"): the Sheriff's. The motel, one night a year with the curtain shut: Mrs. Hendershot's. "John gets one off."
+- He's who you are when you'd rather it wasn't you. Proudly, Norb tells the Census Man, who's been out by one for nine years. By county rules he now has to read out everything John ever signed, in public, and ask whose it is.
+- Golden Hours: Norb swears he's real and makes him up on the spot, to fit everything on file. Then six people stand up and say they're him. So he says he's leaving, today, on the bus.
+- The bus: they see off an empty suitcase. Steve says "thank you, john" without shouting. Norb offers to watch the street for one night. The bus goes, and the count's even, and it's very quiet. Then it comes back in and a man gets off: "John Sample. I've just moved here."
+- Never answered, on purpose: who wrote the letter ("P.S. It's cold out. Wear the blue one."). It was Mom, and Norb doesn't work it out. Her line in you_heard.gd is as near as it gets.

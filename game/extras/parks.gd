@@ -540,6 +540,7 @@ static func _come_and_go(p: Place) -> void:
 	for who: String in ParkWords.OUT:
 		var w: Dictionary = ParkWords.OUT[who]
 		if not has_(p, w.in): continue
+		if who == TheBump.MAN and TheBump.at() == 3 and p.folk.has(who): continue # it's his move
 		var up_ := up(who, G.hour)
 		if p.folk.has(who):
 			var far: float = p.folk[who].position.distance_to(me) if here else 0.0

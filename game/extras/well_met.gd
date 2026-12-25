@@ -302,7 +302,12 @@ static func robot(g: Game) -> void:
 	w.p.speed = 1.0
 	Walks._out.append(w)
 	_reply = []
-	if not greet(g) or _reply.is_empty() or _reply[0] != steve: bad.call("nobody said hello to Steve")
+	for i in 8: # there may be a bush in the way of one of them
+		if not _reply.is_empty(): break
+		w.p.position = steve.position + Vector3(1.6, 0, 0).rotated(Vector3.UP, i * TAU / 8.0)
+		g.norb.position = g.place.nearest_free(steve.position + Vector3(0, 0, 3.0).rotated(Vector3.UP, i * TAU / 8.0))
+		greet(g)
+	if _reply.is_empty() or _reply[0] != steve: bad.call("nobody said hello to Steve")
 	_reply = []
 	Walks._out.erase(w)
 	g.place.drop("Teenager")

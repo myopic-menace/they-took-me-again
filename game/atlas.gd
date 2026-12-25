@@ -367,6 +367,9 @@ static func address(p: Place, at: Vector3) -> String:
 	if p.key != "pudding": return name_
 	var on := Streets.on(at.x, at.z)
 	if name_ == "" and in_.has_area(): name_ = "A house"
+	if name_ == "" and on == "": # out on the grass somewhere
+		for g: Array in Streets.GROUNDS.values():
+			if g[1] <= Streets.STAGE and Rect2(g[0]).has_point(here): name_ = g[2]
 	return name_ if on == "" else on if name_ == "" else "%s, %s" % [name_, on]
 
 
