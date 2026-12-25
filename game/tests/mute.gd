@@ -32,7 +32,7 @@ func _ready() -> void:
 		g.busy = 0
 		g.story.start()
 		var w := 0
-		while w < 900 and (g.busy > 0 or g.story._busy_enter or w < 5):
+		while w < 9000 and (g.busy > 0 or g.story._busy_enter or w < 5): # some of them open with a long scene, and it can't be left halfway
 			await get_tree().process_frame
 			w += 1
 		if g.place == null or g.norb == null or g.busy > 0: continue # or it's still in the middle of a scene
