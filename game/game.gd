@@ -1409,7 +1409,7 @@ var _medal := 0.0 # since he last looked in the mirror
 
 
 func _process(dt: float) -> void:
-	if not robot: Kit.get_ahead(20.0 if playing and ui.black.color.a > 0.99 else 2.0 if playing else 4.0)
+	if not robot: Kit.get_ahead(20.0 if playing and ui.black.color.a > 0.99 else 2.0 if playing else 4.0, Person.get_ready)
 	if absf(hour - _light_to) > 0.01:
 		hour = Hours.wind(hour, _light_to, dt) if ui.black.color.a < 0.99 else _light_to # nobody sees the hands go round in the dark
 	stage.light(hour)
