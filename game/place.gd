@@ -786,10 +786,21 @@ func _fold(id: String, down: bool) -> void:
 			if n is GeometryInstance3D: (n as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY if down else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 		for n: Variant in h.get("lamps", []): (n as Node3D).position.y = -50.0 if down else 0.0
 		for l: Dictionary in h.lines:
-			l.full.visible = not down
-			l.low.visible = down
+			_cut(l, h, not down)
 		for dd in doors:
 			if dd.house == k: (dd.leaf as Node3D).scale.y = 0.16 if down else 1.0
+
+
+## A line of a house's walls: whole, or cut down so he can be seen behind it. Cut down it still keeps the sun out.
+func _cut(l: Dictionary, h: Dictionary, full: bool) -> void:
+	(l.full as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if full else GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+	if l.low == null and not full: # most houses are never gone into
+		var low := Kit.Mesher.new()
+		for k: Vector3i in l.walls: _make_wall(low, k, h, CUT)
+		l.low = Kit.show(low.done())
+		l.low.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(l.low)
+	if l.low != null: l.low.visible = not full
 
 
 func _open_house(id: String, open: bool) -> void:
@@ -809,14 +820,7 @@ func _open_house(id: String, open: bool) -> void:
 		var full := true
 		if open:
 			full = l.at <= (r.position.y if l.dir == 0 else r.position.x)
-		(l.full as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if full else GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY # it still keeps the sun out
-		if l.low == null and not full: # most houses are never gone into
-			var low := Kit.Mesher.new()
-			for k: Vector3i in l.walls: _make_wall(low, k, h, CUT)
-			l.low = Kit.show(low.done())
-			l.low.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			add_child(l.low)
-		if l.low != null: l.low.visible = not full
+		_cut(l, h, full)
 	for dd in doors:
 		if dd.house == id:
 			var k: Vector3i = dd.edge
