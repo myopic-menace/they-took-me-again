@@ -30,7 +30,7 @@ const HOMES := ["b1", "b2", "b4", "b5"] # hers is the first of these that's ther
 const EYES := ["An eye. WINKING.", "A man in a very good hat", "Somebody small and green, waving"]
 const KINDS := ["", "wink", "hat", "zib"]
 const DONE_IT := [
-	[["Gladys", "Winking. That's cheeky. She'll like that."], ["Norb", "It's not cheeky. It's a SIGNAL. It means \"I know, and I know you know.\""], ["Gladys", "That's what cheeky IS, son."]],
+	[["Gladys", "Winking. That's sassy. She'll like that."], ["Norb", "It's not sassy. It's a SIGNAL. It means \"I know, and I know you know.\""], ["Gladys", "That's what sassy IS, son."]],
 	[["Gladys", "Is that you?"], ["Norb", "It's a man in a HAT. It could be anybody."], ["Gladys", "He's got your chins."], ["Norb", "...He's got my BEARING."]],
 	[["Gladys", "Who's that, then?"], ["Norb", "I'm not at liberty to say. He's got a nice WAVE, though."], ["Gladys", "He's missing a finger."], ["Norb", "He ISN'T."]],
 ]
@@ -50,7 +50,7 @@ const REPORTS := [
 	["\"Nothing. 9:15. Nothing. 9:16. Mailman. 9:17. Nothing, but you could tell there'd been a mailman.\"", "That's BEAUTIFUL work."],
 	["\"Man with a ladder. He goes one way, and he comes back the other way. He's never once gone UP it.\"", "I KNOW. I've got a whole folder on him."],
 	["\"Coat. That's you. Walked past. Looked at my window. Pretended to look at a bird.\"", "There WAS a bird."],
-	["\"The lady across the road waters her plants. They're plastic. She TALKS to them.\"", "...Leave that one out. That one's hers."],
+	["\"The lady across the street waters her plants. They're plastic. She TALKS to them.\"", "...Leave that one out. That one's hers."],
 	["\"The same dog went by four times. It's one dog. I checked its ears.\"", "Or it's four dogs, with ONE set of ears."],
 	["\"My brother says he can see the pond from here. You can't. I didn't tell him.\"", "You'll go FAR."],
 	["\"The cast comes off on Friday. I can go down and look at them all.\" I don't know. What if they're only hydrants?", "They're the BACKS of hydrants, from down here. You've got the good side."],

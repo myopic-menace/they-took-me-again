@@ -21,7 +21,7 @@ const PAINT := [["red", "Factory red", "d23a2e"], ["blue", "Undercover blue", "2
 const BITS := [["bi_stream", "Streamers", 8, "They come out of the handlebars. They're for measuring WIND."], ["bi_horn", "A big horn", 14, "It says HONK. The bell only ever said \"ding\". It wasn't being HEARD."],
 	["bi_cards", "Cards for the spokes", 6, "It makes a noise like a motorcycle. A very SMALL motorcycle."], ["bi_lamp", "A headlight", 18, "So I can see THEM. And they can see that I've SEEN them."]]
 const MEDALS := {"bi_far": ["Three Miles, Sitting Down", "It's the most exercise I've ever had on a CHAIR.", "Ride the bicycle three miles."]}
-const FACTS := ["A bicycle stays up by itself, as long as it's MOVING. Nobody's completely sure why. I've asked it.", "The first bicycle hadn't got any pedals. It was just a man, RUNNING, with extra steps.",
+const FACTS := ["A bicycle stays up by itself, as long as it's MOVING. Nobody's completely sure why. I've asked it.", "The first bicycle didn't have any pedals. It was just a man, RUNNING, with extra steps.",
 	"Popsicles were invented by an eleven year old who left his drink OUTSIDE. I've left lots of drinks outside.", ["pudding", "A hedge grows about a foot a year. You can't hear it. I've SAT there."]]
 const CASES := [
 	{"id": CASE, "from": 2, "sticker": "locked", "tell": 3, "post": ["BICYCLE FOUND IN HEDGE", "Hedge will not be charged", "A bicycle reported stolen thirty years ago has turned up next to the place it was left. \"We never stopped looking,\" said the Sheriff, who was then asked when he had started. The file has been closed. It was in crayon."],
@@ -48,7 +48,7 @@ const CASES := [
 				["Norb", "There's one screw left over. There's ALWAYS one left over. That's how you know it's finished."], ["Norb", "The FACT FINDER rides again."], ["Norb", "It's smaller than I remember. ...EVERYTHING was bigger, then."], ["Norb", "Now. Who TOOK it?"]]},
 		],
 		"at": "@Mom", "place": "pudding", "hint": "Mom was home that day. Mom sees everything. She just doesn't SAY.", "talk": [
-			["Norb", "Mother. The bicycle. I've got a suspect."], ["Mom", "You FOUND it! Oh, honey."], ["Norb", "Somebody took it to bits, and hid it in a hedge, and left NOTES."], ["Mom", "Mm hm. And who do you think that was, hon?"]],
+			["Norb", "Mother. The bicycle. I've got a suspect."], ["Mom", "You FOUND it! Oh, honey."], ["Norb", "Somebody took it apart, and hid it in a hedge, and left NOTES."], ["Mom", "Mm hm. And who do you think that was, hon?"]],
 		"q": ["A raccoon", "ME", "The gnomes"], "right": 1,
 		"wrong": ["With a sandwich bag, sweetie? He'd have eaten the sandwich.", "", "Oh, they were home all day, hon. They don't get out."],
 		"after": [["Mom", "You'd read a book about bicycle thieves. So you hid it, where NOBODY could find it."], ["Norb", "..."], ["Norb", "And then I had a popsicle."], ["Mom", "And then you had a popsicle. And you came back out, and you screamed."],

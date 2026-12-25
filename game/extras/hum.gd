@@ -10,7 +10,7 @@ extends RefCounted
 const NEWS := {"hum": {"when": ["busride", 4], "in": "pudding", "thing": "hu_radio", "say": ["Something's humming", "It's coming from a telephone pole on Maple Street. The POLE doesn't know why."], "c": "8ad0e8"}}
 const HATS := [["hangerfedora", "Hanger Fedora", "It's got a coat hanger in it. I get three stations and a DENTIST.", "won"]]
 const MEDALS := {"hu_all": ["Curator", "Eight exhibits. One GIFT SHOP. The gift shop's a box. It's got a dollar in it.", "Find all eight things that hum."],
-	"hu_two": ["Dead Reckoning", "Two poles. Two strings. One go. That's not luck, that's GEOMETRY.", "Find one with only two strings on the map."]}
+	"hu_two": ["Dead Reckoning", "Two poles. Two strings. One try. That's not luck, that's GEOMETRY.", "Find one with only two strings on the map."]}
 const FACTS := [
 	"Two lines cross in one place. That's not me saying it. That's been true since GREECE.",
 	"A telephone pole's a tree that got a JOB.",
@@ -23,7 +23,7 @@ const FACTS := [
 const FINDS := [
 	["fridge", -59.0, -28.0, "The Fridge That's On", [["Norb", "It's a REFRIGERATOR. It's standing on the grass. It's ON."], ["Norb", "It's plugged into the ground. Not a socket. The GROUND."], ["Norb", "There's a pickle in it. There's a light on it. Somebody wants me to have this PICKLE."]],
 		["It's still on. I haven't plugged it in. I haven't told it that it's MOVED.", "The pickle's looking well. I check on it. We've got an UNDERSTANDING."]],
-	["bulb", 113.0, 92.0, "The Big Idea", [["Norb", "It's a light bulb. It's the size of a PIG."], ["Norb", "It isn't screwed into anything. It's just... having a think."], ["Norb", "I'm not saying it was somebody's idea. I'm saying it's an IDEA. And it was lying about."]],
+	["bulb", 113.0, 92.0, "The Big Idea", [["Norb", "It's a light bulb. It's the size of a PIG."], ["Norb", "It isn't screwed into anything. It's just... having a think."], ["Norb", "I'm not saying it was somebody's idea. I'm saying it's an IDEA. And it was lying around."]],
 		["It gets brighter when I'm near it. That's not physics. That's MANNERS.", "I've stood next to it for an hour. I've had two ideas. One of them was STAND NEARER."]],
 	["bees", 206.0, 60.0, "It Was Bees", [["Norb", "It's a box. It's humming. It's got a label on it. \"THIS IS NOT A TRANSMITTER.\""], ["Norb", "That's exactly what a transmitter would SAY."], ["Norb", "I opened it."], ["Norb", "..."], ["Norb", "It was bees."], ["Norb", "They were very nice about it. They MOVED. They left me the box."]],
 		["\"THIS IS NOT A TRANSMITTER.\" It's the only honest sign in TOWN.", "There's one bee left. He's the security GUARD."]],
@@ -228,7 +228,7 @@ static func _count(g: Game, n: int) -> void:
 		g.bark(["It's empty. It's EARLY.", "There's a button in it, and a note. \"LOVELY FRIDGE.\"", "Nobody's been since last time. I've counted the footprints. They're MINE."][n % 3])
 		return
 	put("paid", G.seconds)
-	Purse.earn(g, due, ["It's all in quarters. They're WARM. People really thought about it.", "And a note. \"IS THE PICKLE FOR SALE?\" No.", "And a note. \"VERY GOOD. A BIT NEAR THE WASHING.\""][n % 3])
+	Purse.earn(g, due, ["It's all in quarters. They're WARM. People really thought about it.", "And a note. \"IS THE PICKLE FOR SALE?\" No.", "And a note. \"VERY GOOD. A LITTLE CLOSE TO THE LAUNDRY.\""][n % 3])
 
 
 ## It ticks faster, the closer he gets.
