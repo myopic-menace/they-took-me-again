@@ -87,6 +87,7 @@ static func robot(g: Game) -> void:
 	g.story.now = was
 	for q: Array in SAID: G.cases[q[0]] = -1
 	for q: Array in SAID:
+		if not g.place.folk.has(q[1]): g.place.person(q[1], 96.0, 38.0)
 		for i in 60: # whatever else they've got to say goes first
 			if box().get(q[0] + "_" + q[1], false): break
 			await hello(g.story, q[1])

@@ -260,7 +260,7 @@ func _rope() -> void:
 
 func _floor() -> void:
 	if G.did("he_floor"):
-		_again(["It's two grooves. You could play a RECORD on that floor.", "It smells of lemon down here. And tuna. Museums always do."])
+		_again(["It's two grooves. You could play a RECORD on that floor.", "It smells like lemon down here. And tuna. Museums always do."])
 		return
 	await talk([["Norb", "A clean rectangle. And tire marks, going out by the big doors."], ["Zib", "It's FEET marks."], ["Norb", "...They go out by the doors. And they come back. And they go out. There's a GROOVE, Zib. It's worn a groove in the TILE."], ["Zib", "It's been PACING. Oh, the poor thing."]])
 	await _scene("he_floor")
@@ -353,7 +353,7 @@ func _v3() -> void:
 	if G.did("he_v3"):
 		_again(["He's still waving. I waved back. Now I'm INVOLVED.", "He's picked out a ring. It's a gasket."])
 		return
-	await _saw("he_v3", [["Vleem 3", "IT WAVED AT ME. I WAVED BACK. I THINK WE'RE ENGAGED."], ["Norb", "What did it wave WITH?"], ["Vleem 3", "A HAND. THEN ANOTHER HAND. THEN TWO MORE. IT WAS VERY FRIENDLY."], ["Vleem 3", "IT SMELLED OF TUNA."]])
+	await _saw("he_v3", [["Vleem 3", "IT WAVED AT ME. I WAVED BACK. I THINK WE'RE ENGAGED."], ["Norb", "What did it wave WITH?"], ["Vleem 3", "A HAND. THEN ANOTHER HAND. THEN TWO MORE. IT WAS VERY FRIENDLY."], ["Vleem 3", "IT SMELLED LIKE TUNA."]])
 
 
 func _v4() -> void:
@@ -364,7 +364,7 @@ func _v4() -> void:
 
 
 func _add() -> void:
-	await talk([["Norb", "So. It goes WOO. In two parts. It's got four hands. It smells of tuna. It laughs at cones, and it says SORRY to them."], ["Zib", "Norb."], ["Norb", "What?"], ["Zib", "My mother makes tuna."], ["Norb", "EVERYBODY'S mother makes tuna, Zib."]])
+	await talk([["Norb", "So. It goes WOO. In two parts. It's got four hands. It smells like tuna. It laughs at cones, and it says SORRY to them."], ["Zib", "Norb."], ["Norb", "What?"], ["Zib", "My mother makes tuna."], ["Norb", "..."], ["Norb", "EVERYBODY'S mother makes tuna, Zib."]])
 	var i := await pick("he_guess", ["\"It's TEENAGERS.\"", "\"It's a cry for HELP.\"", "\"...You don't think it's...\""])
 	await talk([[["Zib", "Do teenagers put the cone back?"], ["Norb", "The really DANGEROUS ones do."]], [["Zib", "It sounded like it was having a nice time."], ["Norb", "That's how you know it's SERIOUS."]], [["Zib", "What?"], ["Norb", "No. She's got two hundred and fourteen miles on that car. She doesn't GO anywhere. And she's never said WOO in her life."], ["Zib", "Mine said \"whee\" once. She was falling off a chair."], ["Norb", "There you go, then. It's NOT them."]]][i])
 	await talk([["Norb", "It went east. Get behind me, Zib. I'm going to TRACK it."]])
@@ -428,7 +428,7 @@ func _look_run() -> void:
 	g.face(g.place.folk["Zib"], gl)
 	await say("Norb", "Every Thursday. You said it was BOWLING.")
 	await say("Zib", "You said it was COFFEE.")
-	await say("Mom", "It is, hon. We've got a flask.")
+	await say("Mom", "It is, hon. We've got a thermos.")
 	await say("Norb", "Since WHEN?")
 	await say("Glorna", "We only went to look at it. In 1989. She missed it. And the big doors were open, and that nice guard had gone for his sandwich.")
 	await say("Mom", "It's four and a half miles, out to here. And then it's four and a half back. We've never once been late.")
