@@ -174,7 +174,7 @@ static func _look(s: Story) -> void:
 		Sides.begin(g, SIDE.id)
 		if absf(G.hour - 10.0) > 0.3: # everybody on his way can tell the time by him
 			g.lock()
-			await g.talk([["Norb", "...He's sat down again. He won't go till it's TIME. Fine. I can WAIT."]])
+			await g.talk([["Norb", "...He sat down again. He won't go till it's TIME. Fine. I can WAIT."]])
 			g.ui.fade(1.0, 0.5)
 			await g.wait(0.7)
 			g.set_hour(10.0, true)
