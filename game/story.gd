@@ -1541,6 +1541,7 @@ func _chat(who: String) -> void:
 func _hello(who: String) -> void:
 	if await Extras.hello(self, who): return
 	var wx := g.weather.small_talk(who)
+	if wx.is_empty() and G.hero == "Norb": wx = FirstGames.word(self, who)
 	if wx.is_empty() and G.hero == "Norb": wx = Gossip.next(who)
 	if who == "Sheriff Buckley" and Petty.ready() and cases_open() and not G.petty.has("solved") and not G.did("petty_told"):
 		G.flags["petty_told"] = true

@@ -141,6 +141,33 @@ static func odd(s: Story, id: String) -> bool:
 	return true
 
 
+## Word gets around about the story, too. [who, from this step, until this one, what's said], once each.
+const WORD := [
+	["Wanda", "sheriff", "paid", [["Wanda", "Ida says you came down in her begonias, sugar."], ["Norb", "From SPACE, Wanda."], ["Wanda", "Well, sit down, then. That's a long way on an empty stomach."]]],
+	["Some Kid", "sheriff", "sneak1", [["Some Kid", "Did it have cup holders?"], ["Norb", "Did WHAT have cup holders?"], ["Some Kid", "The SHIP."], ["Norb", "...I didn't look. I had ONE job, and I didn't look."]]],
+	["Ms. Quill", "sheriff", "sneak1", [["Ms. Quill", "I've moved the books on flying saucers, Mr. Plunkett. They're at your height now."], ["Norb", "So you BELIEVE me."], ["Ms. Quill", "I believe you've been using the globe as a stepstool."]]],
+	["Brad", "paid", "board", [["Brad", "Bro. How does it END?"], ["Norb", "How does WHAT end?"], ["Brad", "The thing about the balloon. I was out before the end."], ["Norb", "It doesn't end, Brad. That's the POINT of it."], ["Brad", "...I've GOT to know, bro."]]],
+	["Dot", "paid", "board", [["Dot", "I hear you had a job, hon. How was it?"], ["Norb", "It was a whole DAY, Dot."], ["Dot", "They do come like that."]]],
+	["Wanda", "post", "board", [["Wanda", "Dale can't stop talking about your slides, sugar."], ["Norb", "FINALLY. Which one?"], ["Wanda", "The otter."], ["Norb", "The otter wasn't PART of it!"], ["Wanda", "I'd have opened with the otter, hon."]]],
+	["Sheriff Buckley", "post", "board", [["Sheriff Buckley", "Your photographs went in the good drawer, son."], ["Norb", "And who's going to LOOK at them in there?"], ["Sheriff Buckley", "Me. It's where I keep the forks."]]],
+	["Mrs. Hendershot", "post", "board", [["Mrs. Hendershot", "I kept the chair, dear."], ["Norb", "That's OUR chair."], ["Mrs. Hendershot", "I know. I've got it written down."]]],
+	["Kiran", "post", "board", [["Kiran", "How'd the presentation go, man?"], ["Norb", "They asked about the CHAIRS."], ["Kiran", "Dude. They asked QUESTIONS? That's huge."]]],
+	["Some Kid", "post", "board", [["Some Kid", "Who won?"], ["Norb", "It was a press conference. It isn't a CONTEST."], ["Some Kid", "My mom says it was the sausages."]]],
+	["Gus", "card", "lane13", [["Gus", "You see Forty Seven, while you were up there?"], ["Norb", "She goes by DENISE now. She's got a parking spot."], ["Gus", "..."], ["Gus", "I always said she'd do well."]]],
+	["Sheriff Buckley", "board", "lane13", [["Sheriff Buckley", "There's a smell out on Route 9, son. I've had six calls."], ["Norb", "It's swamp gas, Dale."], ["Sheriff Buckley", "..."], ["Sheriff Buckley", "Is that what it's like, when I say it?"]]],
+	["Wanda", "board", "lane13", [["Wanda", "We had two fellas in from out of town. Or one. I know I poured a coffee."], ["Norb", "What did they SAY?"], ["Wanda", "\"No.\" To everything. I asked if they'd like the check. They tipped lovely, though."]]],
+	["Dot", "board", "lane13", [["Dot", "Man was in for lemon polish. Nine cans."], ["Norb", "What did he LOOK like?"], ["Dot", "I rang him up, hon. I couldn't swear I was there."]]]]
+
+
+static func word(s: Story, who: String) -> Array:
+	for i in WORD.size():
+		var q: Array = WORD[i]
+		if q[0] != who or G.looked.has("word_%s_%s" % [q[1], who]) or not s.at_least(q[1]) or s.at_least(q[2]): continue
+		G.looked["word_%s_%s" % [q[1], who]] = 1
+		return q[3]
+	return []
+
+
 static func wrong_pair(a: String, b: String) -> String:
 	return WRONG.get(a + " " + b, WRONG.get(b + " " + a, ""))
 
