@@ -160,6 +160,7 @@ static func asleep(s: Story, who: String) -> bool:
 	if i == 1:
 		await g.talk(woken)
 		rise(g, p)
+		YouDid.saw("woke", who)
 	g.loose()
 	return i != 1
 
