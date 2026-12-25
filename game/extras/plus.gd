@@ -355,6 +355,7 @@ static func mix(c: Dictionary) -> Dictionary:
 		s["then" if s.has("then") else "talk"] = m.clue[1]
 		n.stops[m.clue[0]] = s
 		n.erase("doubt")
+		n.erase("encore")
 	else: # the same as it was, but not in the same order
 		var l: Array = range(c.q.size())
 		var by := absi(k.hash())

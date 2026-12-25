@@ -18,6 +18,8 @@ const TURN := [["Norb", "I've been an idiot. N.P. isn't a secret society. It's a
 	["Norb", "They've got a day circled. They've got a list. It's never \"love from N.P.\" It's always \"N.P. must not know.\""],
 	["Norb", "He doesn't KNOW. The whole town's in on it, and nobody's told him. Some poor man's just sitting at home."],
 	["Norb", "...Somebody's got to warn him."]]
+## If he's shut the one with the hats, he's got to get round it somehow.
+const HATS := ["Norb", "And the hats are all in MY size because I'm the DISGUISE. They'll walk right up to him, and he'll think it's only ME."]
 const WAYS := [["\"THEY'RE COMING ON A TUESDAY. TRUST NOBODY.\"", "Short. It gives him a day to pack."],
 	["\"ACT NATURAL. DON'T EAT THE PIE.\"", "That's going to hurt him, about the pie. But he's got to LIVE."],
 	["\"YOU'RE NOT ALONE. THERE'S TWO OF US.\"", "I didn't plan to write that one. It just came out."]]
@@ -35,6 +37,8 @@ const SAYS := {
 	"Mom": [["Mom", "Nap. ...Please."], ["Norb", "\"Nap Please\"?"], ["Mom", "I'm not very good at this, hon. Are you hungry?"]],
 	"Gus": [["Gus", "Nope."], ["Norb", "Nope, you don't know? Or it STANDS for \"Nope\"?"], ["Gus", "Yep."]],
 	"Brad": [["Brad", "Bro, I was told to say \"New Protein\". Was that good? Did I do it good?"], ["Norb", "TOLD by who?"], ["Brad", "New Protein, bro."]]}
+## Not yet, he doesn't. He's saving it till the letter's come back.
+const STEVE := [["Regular Steve", "I HAVE BEEN ASKED NOT TO BE ASKED."], ["Norb", "By WHO?"], ["Regular Steve", "I HAVE ALSO BEEN ASKED THAT."]]
 const PATTERN := [["Norb", "That's four of them. They all know who he is, and they all went the same shade of pink."], ["Norb", "It's like the whole town's been reading the same BOOK."]]
 
 const LETTER := [["Mom", "There's a letter for you, honey. It came this morning."], ["Norb", "That's MY letter. That's my WRITING. \"N.P., PUDDING FALLS.\" It's come back!"], ["Mom", "Well, it says N.P., sweetie."],
@@ -54,7 +58,7 @@ static func think(s: Story) -> void:
 	var b := box()
 	if n >= SURE and not b.has("sent"):
 		b["wondered"] = 1
-		await s._case_talk(TURN)
+		await s._case_talk(TURN.slice(0, 3) + ([HATS] if int(G.cases.get("fedora", 0)) == -1 else []) + TURN.slice(3))
 		b["way"] = await _choose(s, WAYS)
 		await s._case_talk(MAILED)
 		b["sent"] = G.seconds
@@ -81,6 +85,7 @@ static func due(who: String) -> bool: return who == "Mom" and on() and box().has
 
 static func letter(s: Story) -> void:
 	box()["back"] = 1
+	box().erase("asked_Regular Steve")
 	await s._case_talk(LETTER)
 
 
@@ -91,7 +96,7 @@ static func chat(s: Story, who: String) -> Array:
 
 static func ask(s: Story, who: String) -> void:
 	box()["asked_" + who] = 1
-	await s._case_talk(SAYS[who])
+	await s._case_talk(STEVE if who == "Regular Steve" and not box().has("back") else SAYS[who])
 	if not box().has("pattern") and SAYS.keys().filter(func(w: String) -> bool: return box().has("asked_" + w)).size() >= ASKED:
 		box()["pattern"] = 1
 		await s._case_talk(PATTERN)
@@ -121,6 +126,8 @@ static func robot(g: Game) -> void:
 	box()["sent"] = G.seconds - POST
 	if not due("Mom"): bad.call("it never came")
 	if not await Afters.hello(g.story, "Mom") or due("Mom"): bad.call("Mom's kept it")
+	if chat(g.story, "Regular Steve").is_empty(): bad.call("Steve never gets to say it")
+	else: await ask(g.story, "Regular Steve")
 	G.cases["last"] = 1
 	if on(): bad.call("he's still wondering, at the end")
 	for t: Array in [NOTICE, TURN, MAILED, PATTERN, LETTER] + SAYS.values(): for q: Array in t: if (q[1] as String).length() > 175: bad.call("too long: " + q[1])
