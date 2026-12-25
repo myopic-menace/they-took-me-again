@@ -1816,13 +1816,16 @@ func _one() -> Array:
 			g.loose()
 			await g.play(Mini.Radio.new({"at": 64.0, "fine": 0.7, "from": g.hour}))
 			g.lock()
+			score("")
 			await say("The Radio", "...IS... HUMAN... REAL...")
 			await say("Norb", "Oh my gosh. OH my gosh. Okay. Be cool.")
 			var i := await g.ask(["\"Yes. Human real. Human VERY real.\"", "\"Who is this? Identify yourself!\"", "\"Is this the pizza place?\""])
 			G.choices["radio"] = i # somebody remembers it word for word
 			await say("Norb", ["Yes! Human real! Human very real! Human has a TRILBY!", "This is TruthHound_88! Identify yourself, or I'll... keep listening!", "Hi, yes, is this... is this the pizza place?"][i])
+			score("title")
 			await say("The Radio", ["HUMAN REAL. HUMAN REAL! MOTHER! MOTHER, COME DOWN HERE! IT SPOKE!", "IT HAS A NAME. IT HAS NUMBERS IN THE NAME. MOTHER! MOTHER!", "WHAT IS PIZZA. IT IS A CODE. MOTHER! MOTHER, THEY HAVE CODES!"][i])
 			await say("The Radio", "...sorry, I have to go, she wants the line...")
+			score("")
 			await say("Norb", "Wait! WAIT!")
 			g.hush()
 			g.clue("signal")
@@ -2553,6 +2556,7 @@ func _three() -> Array:
 			g.loose()
 			var s := await g.play(FirstGames.play("snack"))
 			g.lock()
+			score("cozy")
 			await say("Voice behind the curtain", "It gave me the bigger half. On PURPOSE. Is somebody writing this down?" if s > 0.5 else "It wanted the pickle. ...I'd have wanted the pickle.")
 			await say("Norb", "...Good sandwich.")
 			await say("Voice behind the curtain", "...Good sandwich.")
@@ -2794,7 +2798,7 @@ func _mom_walk() -> void:
 			while now.id == mine and g.norb.position.distance_to(Vector3(68.5, 0, 63.6)) > 5.0:
 				await get_tree().process_frame
 			if now.id == mine:
-				await g.talk([["Norb", "She went into the lanes. Alone. With a hot dish."], ["Norb", "And she held the door. For nobody. For about as long as it'd take somebody to catch up."]])
+				await g.talk([["Norb", "She went into the lanes. Alone. With a hot dish."], [score.bind("mom")], ["Norb", "And she held the door. For nobody. For about as long as it'd take somebody to catch up."]])
 				done("tailed")).call()
 
 
