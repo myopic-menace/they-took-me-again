@@ -1491,12 +1491,16 @@ func _process(dt: float) -> void:
 	place.tick(dt, norb.position)
 	_lecture(dt)
 	_guards(dt)
-	_reach()
+	_reach(dt)
+	if norb == null or place == null: return
 	_moods(dt)
 	var eye := stage.watch
 	var to := (eye.global_position if eye and is_instance_valid(eye) else norb.position) + Vector3(0, 0.8, 0)
 	if not (eye and is_instance_valid(eye)):
-		to += Bike.look(dt) if Bike.on else norb.facing() * minf(norb.speed, 3.0) * 0.18
+		_ahead = _ahead.lerp(norb.facing() * minf(norb.speed, 4.8) * 0.36, 1.0 - exp(-dt * 2.4)) if not Bike.on else Vector3.ZERO
+		to += Bike.look(dt) if Bike.on else _ahead
+	else: _ahead = Vector3.ZERO
+	stage.wide = lerpf(stage.wide, 0.13 * clampf(Bike.speed / Bike.TOP, 0.0, 1.0) if Bike.on and not tied() else 0.0, 1.0 - exp(-dt * 1.6))
 	stage.focus = stage.focus.lerp(to, 1.0 - exp(-dt * 5.0))
 	RenderingServer.global_shader_parameter_set("player_at", norb.position)
 	torch.light_energy = lerpf(torch.light_energy, (3.0 if G.did("torch_on") else 0.0) * (1.0 if sin(Time.get_ticks_msec() * 0.011) > -0.985 else 0.4), 0.3)
@@ -1533,6 +1537,7 @@ func _process(dt: float) -> void:
 
 
 var _going := Vector3.ZERO # he takes a moment to get up to speed, and another to stop
+var _ahead := Vector3.ZERO # what's in front of him matters more than what's behind, so the camera leans that way
 var _running := false
 var _puffing := false # he ran, this step
 
@@ -1592,7 +1597,7 @@ func _move(dt: float) -> void:
 			return
 	if step.length() > 0.0001:
 		var before := norb.position
-		norb.position = place.slide(norb.position, step)
+		norb.position = place.round_off(norb.position, step) if not robot else place.slide(norb.position, step)
 		norb.speed = (norb.position - before).length() / maxf(dt, 0.0001)
 		if norb.speed > 0.4: norb.turn(atan2(step.x, step.z))
 		if norb.pose in ["sit", "lie", "type"]:
@@ -1640,6 +1645,9 @@ func _excuse_me(dt: float) -> void:
 const ROUND := 0.5 # how close he gets to anybody
 
 
+const SECOND := ["sp_catalog"] # it's right up against something he'd rather have: the cat
+
+
 func _in_reach(id: String) -> float:
 	var q: Dictionary = place.things[id]
 	var d: Vector3 = (q.at - norb.position) * Vector3(1, 0, 1)
@@ -1650,7 +1658,7 @@ func _in_reach(id: String) -> float:
 	var there: Vector3 = q.at + (norb.position - q.at).limit_length(q.get("near", 0.1))
 	if not q.has("door") and not place.clear(norb.position, there):
 		return 99.0
-	return d.length() - (0.55 if norb.facing().dot(d.normalized()) > 0.5 else 0.0) - ((1.0 if norb.facing().dot(d.normalized()) > 0.3 else 0.25) if story.wants(id) else 0.0) - (0.8 if id in _aims else 0.0) - (0.2 if id.begins_with("@") else 0.0) + (0.5 if id.begins_with("x_") or id.begins_with("so_") or Life.WHO.has(id.substr(1)) else 0.0)
+	return d.length() - (0.4 + 0.4 * smoothstep(0.6, 0.95, norb.facing().dot(d.normalized())) if norb.facing().dot(d.normalized()) > 0.5 else 0.0) - ((1.0 if norb.facing().dot(d.normalized()) > 0.3 else 0.25) if story.wants(id) else 0.0) - (0.8 if id in _aims else 0.0) - (0.2 if id.begins_with("@") else 0.0) + (0.5 if id.begins_with("x_") or id.begins_with("so_") or Life.WHO.has(id.substr(1)) else 0.0) + (0.45 if id in SECOND else 0.0)
 
 
 var _about: Array[String] = [] # what's close enough to bother with, out of the thousand things in town, and everybody
@@ -1669,17 +1677,34 @@ func _look_about() -> void:
 		if id.begins_with("@") or Vector2(q.at.x - norb.position.x, q.at.z - norb.position.z).length() < q.reach + 3.0: _about.append(id)
 
 
-func _reach() -> void:
+## Which one he'd use from here, facing this way. What it was a moment ago stays, unless something's clearly nearer, so it
+## doesn't flicker between two of them.
+func _nearest(was := "") -> String:
+	var got := ""
+	var best := 90.0
+	for id in _about:
+		if not place.things.has(id): continue
+		var d := _in_reach(id) + (0.6 if id == Bike.THING else 0.0) - (0.12 if id == was else 0.0) # whatever it's parked by comes first
+		if d < best and story.usable(id):
+			best = d
+			got = id
+	return got
+
+
+var _pressed := 0.0 # he pressed the button a step too soon: it still counts for this long
+
+func _reach(dt := 0.0) -> void:
+	var was := near
 	near = ""
+	_pressed = maxf(0.0, _pressed - dt)
 	if not tied() and locker == "":
-		var best := 90.0
 		_look_about()
-		for id in _about:
-			if not place.things.has(id): continue
-			var d := _in_reach(id) + (0.6 if id == Bike.THING else 0.0) # whatever it's parked by comes first
-			if d < best and story.usable(id):
-				best = d
-				near = id
+		near = _nearest(was)
+		if _pressed > 0.0 and near != "" and not Bike.on and ui.over.get_child_count() == 0:
+			_pressed = 0.0
+			use(near)
+			return
+	else: _pressed = 0.0
 	var n: Node3D = place.things[near].node if near != "" else null
 	if n != _glow_on:
 		if _glow_on and is_instance_valid(_glow_on):
@@ -1793,6 +1818,7 @@ func _unhandled_input(e: InputEvent) -> void:
 			Sound.play("door")
 		elif near != "":
 			use(near)
+		elif norb.speed > 0.5: _pressed = 0.22
 	elif e.is_action_pressed("g_sneak"):
 		norb.sneaking = not norb.sneaking
 	elif e.is_action_pressed("g_pause"):
