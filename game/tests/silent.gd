@@ -102,7 +102,7 @@ func _use(id: String) -> bool:
 	ears.heard = 0
 	var was := [G.place, G.step_id, g.norb.pose, G.looks.hash(), Dreams.on]
 	var things := g.place.things.size()
-	var bits := g.place.get_child_count()
+	var bits := g.place.get_children()
 	var sign := [false]
 	var pages := g.ui.over.get_children()
 	var spoke := g.ui.talk.visible
@@ -118,8 +118,8 @@ func _use(id: String) -> bool:
 
 
 ## Something he's just thrown, and nobody walking by.
-func _thrown(from: int) -> bool:
-	return g.place != null and g.norb != null and g.place.get_children().slice(from).any(func(n: Node) -> bool: return n is Node3D and n is not Person and n != g.norb and n.position.distance_to(g.norb.position) < 12.0)
+func _thrown(before: Array[Node]) -> bool:
+	return g.place != null and g.norb != null and g.place.get_children().any(func(n: Node) -> bool: return n not in before and n is Node3D and n is not Person and n != g.norb and n.position.distance_to(g.norb.position) < 12.0)
 
 
 ## Something over his own head, or over whatever he used. People passing by say things too.

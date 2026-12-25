@@ -115,9 +115,9 @@ Ms. Whitlock needs somebody for Career Day, through the fence of the elementary 
 children ask questions. Two of them ask "why?" until the only thing left is "I don't know". The third has been listening, and says yes, he
 does know. From then on they give him reports.
 
-## Not A Word To Him (sd_him.gd)
+## Everybody But You-Know-Who (sd_him.gd)
 Only after the last case (`G.flags.party`), and five missions. It's a sequel to the surprise party: they surprised him once, and they've
-learned. A note on the ground by his mailbox: "WEDNESDAY, EIGHT O'CLOCK. EVERYBODY BUT HIM. NOT A WORD." He asks three people he's helped, who are
+learned. A note on the ground by his mailbox: "WEDNESDAY, EIGHT O'CLOCK. EVERYBODY BUT YOU-KNOW-WHO. NOT A WORD TO HIM." He asks three people he's helped, who are
 all terrible liars, and writes down what this poor guy is like. He reads it out to his mother, and slows down as he hears it. It's him.
 The place is in the pencil on the backs of the notes: Pocket Park. He hides in the bush. It's a thank-you, with a banner that says THIS IS
 NOT A PARTY, and they're having it without him so that he won't have to come. There's a chair by the gate that he can turn around. He stays

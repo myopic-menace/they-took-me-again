@@ -1,6 +1,6 @@
 class_name SdHim
 extends RefCounted
-## Not A Word To Him. A note on the sidewalk: the whole town's doing something on Wednesday, and one man's not to hear about it. Norb goes
+## Everybody But You-Know-Who. A note on the sidewalk: the whole town's doing something on Wednesday, and one man's not to hear about it. Norb goes
 ## around to everybody he's ever helped, and asks them who the poor guy is. It's what the other missions lead to: whoever he's helped is in it.
 ## It's only for after the last case (G.flags.party). They surprised him once. They've learned.
 ## SPOILERS: docs/spoilers/sides-SPOILERS.md
@@ -8,8 +8,8 @@ extends RefCounted
 ## Sides.sub("sd_him"): asked [who, in turn], knows (who it is), why (his theory), t (when he found that out), here (he's come out of the bush),
 ## met [whom he's talked to there], bell (it's rung), in (the chair's been turned around), k.
 
-const SIDE := {"id": "sd_him", "n": 14, "ahead": true, "title": "Not A Word To Him", "sticker": "question",
-	"lead": "\"WEDNESDAY, EIGHT O'CLOCK. EVERYBODY BUT HIM. NOT A WORD.\" Who's HIM? And what did he DO?",
+const SIDE := {"id": "sd_him", "n": 14, "ahead": true, "title": "Everybody But You-Know-Who", "sticker": "question",
+	"lead": "\"WEDNESDAY, EIGHT O'CLOCK. EVERYBODY BUT YOU-KNOW-WHO. NOT A WORD TO HIM.\" I DON'T know who. And what did he DO?",
 	"truth": "They held it without me, so I wouldn't have to come. I can't think of anything more POLITE. I've been trying since Wednesday."}
 const FACTS := ["A secret's safe with three people. After that it's a NEWSLETTER.", "The best seat at a party is the one nearest the coats. Every spy knows that. So does every AUNT."]
 const NEED := 3 # how many he's got to ask
@@ -28,15 +28,15 @@ const WHO := {
 			["Some Kid", "And there's no balloons at it! Because they go BANG, and he goes in the closet!"], ["Norb", "WHO does?"], ["Some Kid", "...We're closed."]],
 		"own": [["Some Kid", "Mine's under the table! I'm sitting on it!"]], "got": "He doesn't do balloons. They go BANG, and he goes in the closet.", "short": "He goes in the closet if there's a balloon."},
 	"Gunnar": {"of": "sd_whoever", "id": "@Gunnar", "at": "sh_fl_door", "where": "Gunnar, at the flower shop",
-		"says": [["Gunnar", "Him. Yes. Is... the cat."], ["Norb", "\"Everybody but the CAT\"?"], ["Gunnar", "He knows what he did."], ["Norb", "Who are those flowers for? They're TINY."], ["Gunnar", "For a man who does not like a fuss. So, a small fuss. So he can say he didn't see it."],
-			["Norb", "Is that HIM?"], ["Gunnar", "No, no. That is a cat."]],
+		"says": [["Gunnar", "You-know-who. Yes. A fine man."], ["Norb", "WHO is?"], ["Gunnar", "You know who."], ["Norb", "I DON'T."], ["Gunnar", "No. That is what is fine about him."], ["Norb", "Who are those flowers for? They're TINY."], ["Gunnar", "For a man who does not like a fuss. So, a small fuss. So he can say he didn't see it."],
+			["Norb", "Is that HIM?"], ["Gunnar", "I have said nothing. In two languages."]],
 		"own": [["Gunnar", "Mine is in the till. With the money. So it is serious."]], "got": "He doesn't like a fuss. So they've got him very SMALL flowers.", "short": "He doesn't like a fuss."},
 	"Ansel": {"of": "sd_key", "id": "@Ansel", "at": "sh_ck_door", "where": "Ansel, at the clock shop",
-		"says": [["Ansel", "Him? Oh! That's... Mr. Quartz."], ["Norb", "You read that off the CLOCK behind you."], ["Ansel", "It's a big family."], ["Norb", "What's that one for? You've painted four minutes on it. In RED."],
+		"says": [["Ansel", "You-know-who? Oh! That's... the clock."], ["Norb", "WHICH clock?"], ["Ansel", "He knows which."], ["Norb", "What's that one for? You've painted four minutes on it. In RED."],
 			["Ansel", "Well, that's how long he stays, at a thing. Somebody rings a bell, and then he can go home, and no hard feelings."], ["Norb", "Who goes to a thing for FOUR MINUTES?"], ["Ansel", "I thought it was plenty. I'm generally not there yet."]],
 		"own": [["Ansel", "Mine's here somewhere. I'd put it down as SEVEN. In pen."]], "got": "He stays four minutes. They're going to ring a BELL for him, so he can leave.", "short": "He never stays more than four minutes."},
 	"Delmar Fitch": {"of": "sd_four", "id": "@Delmar Fitch", "at": "@Delmar Fitch", "where": "Delmar, at the football field",
-		"says": [["Delmar Fitch", "Him? That's football. H.I.M. Hold It, Men."], ["Norb", "\"Everybody but hold it, men\"?"], ["Delmar Fitch", "It was a confusing game."], ["Norb", "What are you doing with your HANDS?"], ["Delmar Fitch", "Practicing. He can't take clapping. It goes off all around him. So we don't clap. We do this. With the fingers."],
+		"says": [["Delmar Fitch", "That's a football play. You-know-who goes long."], ["Norb", "And who's THAT?"], ["Delmar Fitch", "Nobody ever knew. It was a confusing game."], ["Norb", "What are you doing with your HANDS?"], ["Delmar Fitch", "Practicing. He can't take clapping. It goes off all around him. So we don't clap. We do this. With the fingers."],
 			["Norb", "(It's a whole man, wiggling his fingers at me, and there's no noise at all.)"], ["Norb", "(...It's actually very nice.)"]],
 		"own": [["Delmar Fitch", "Mine's in my boot. It's where I keep what I can't lose."]], "got": "He can't take clapping. So they're all going to wiggle their FINGERS at him.", "short": "He can't stand being clapped at."},
 	"Harlan": {"of": "sd_dog", "id": "@Harlan", "at": "cv_old_door5", "where": "Harlan, at Golden Hours",
@@ -44,7 +44,7 @@ const WHO := {
 			["Harlan", "A chair. It goes right by the way out, and it faces the way out. Nobody sits in it but the one fella."], ["Norb", "What if he doesn't COME?"], ["Harlan", "He won't. It's still his chair."]],
 		"own": [["Harlan", "Colonel's got ours. It's a bit damp."]], "got": "There's a chair for him. It faces the way OUT. Nobody else gets to sit in it.", "short": "He has to have the chair by the door."},
 	"Clement Abernathy": {"of": "sd_stood", "id": "@Clement Abernathy", "at": "@Clement Abernathy", "where": "Clement, on his bench in the park",
-		"says": [["Clement Abernathy", "Him? I believe he moved away."], ["Norb", "WHO did?"], ["Clement Abernathy", "I'm a poor liar, son. Estelle did the lying. Every birthday she'd tell me it was a surprise, and every birthday it was socks."], ["Norb", "You've got her CAMERA out."],
+		"says": [["Clement Abernathy", "You-know-who? I believe he moved away."], ["Norb", "WHO did?"], ["Clement Abernathy", "I'm a poor liar, son. Estelle did the lying. Every birthday she'd tell me it was a surprise, and every birthday it was socks."], ["Norb", "You've got her CAMERA out."],
 			["Clement Abernathy", "Just for the one picture. From a good long way off, with some town in front. He'd sooner not know he was in it."]],
 		"own": [["Clement Abernathy", "Mine's in the camera case. Next to her shopping list."]], "got": "There'll be one photograph. From a long way OFF, so he doesn't mind.", "short": "He doesn't like having his picture taken."},
 	"Ms. Whitlock": {"of": "sd_career", "id": "@Ms. Whitlock", "also": ["@Theo", "@Priya", "@Oscar"], "at": "cv_elem_gate", "where": "the kids at the elementary school (8 to 4)",
@@ -55,7 +55,7 @@ const WHO := {
 			["Percy Ludlow", "Ranch."], ["Norb", "That's a lot of ranch for one man."], ["Percy Ludlow", "That's what I told his mother. She said, \"More than that.\""]],
 		"own": [["Percy Ludlow", "I've never seen one of those in my life. And mine's in the safe."]], "got": "He's got a mother, and he likes ranch. So he can't be all BAD.", "short": "He gets through a lot of ranch."},
 	"Rosalind Tibbs": {"of": "sd_misprint", "id": "@Rosalind Tibbs", "at": "sv_nw_door", "where": "Rosalind, at the newspaper",
-		"says": [["Rosalind Tibbs", "\"Him\"? That's a misprint. It ought to say \"ham\"."], ["Norb", "\"Everybody but HAM\"?"], ["Rosalind Tibbs", "I've printed stranger."], ["Norb", "This is YOUR type. That's your E. It leans."], ["Rosalind Tibbs", "..."], ["Rosalind Tibbs", "I went over it nine times, that note. There isn't a hair out of place."], ["Norb", "Why nine?"], ["Rosalind Tibbs", "Because if he ever did see it, he'd check."]],
+		"says": [["Rosalind Tibbs", "It's a printer's term. It's cheaper than a name. I charge by the letter."], ["Norb", "It's LONGER than a name."], ["Rosalind Tibbs", "That depends on the name."], ["Norb", "This is YOUR type. That's your E. It leans."], ["Rosalind Tibbs", "..."], ["Rosalind Tibbs", "I went over it nine times, that note. There isn't a hair out of place."], ["Norb", "Why nine?"], ["Rosalind Tibbs", "Because if he ever did see it, he'd check."]],
 		"own": [["Rosalind Tibbs", "Mine's the first one off the press. It's in a frame."]], "got": "He checks things for MISTAKES. I think I'd get along with him.", "short": "He checks everything. Twice."},
 	"Tansy": {"of": "sd_hydrants", "id": "", "at": "", "where": "Tansy, at her window on Biscuit Street",
 		"says": [["Tansy", "COAT! I can't talk to you! I'm not even HERE!"], ["Norb", "Do you know him or DON'T you?"], ["Tansy", "He's in my log! He's in it more than ANYBODY!"], ["Norb", "What does he DO?"], ["Tansy", "He walks up and down, and he helps people, and then he says he WASN'T!"], ["Norb", "That's very suspicious."], ["Tansy", "It's the best bit of my whole DAY!"]],
@@ -85,7 +85,7 @@ const THERE := {
 	"Clement Abernathy": [5.6, 38.6, 80, [["Clement Abernathy", "Don't turn around. I've got you just where I want you."], ["Norb", "Is it a GOOD one?"], ["Clement Abernathy", "You're about the size of a pea, and there's a whole town around you."], ["Clement Abernathy", "I've got plenty of you, son."]]],
 	"Ms. Whitlock": [13.4, 40.4, 170, [["Ms. Whitlock", "They've each brought one question. I've told them, just the one."], ["Norb", "Is it \"WHY\"?"], ["Ms. Whitlock", "It's nearly always \"why\"."]]],
 	"Oscar": [12.4, 41.2, 150, [["Oscar", "Are you scared?"], ["Norb", "..."], ["Norb", "A bit. Yes."], ["Oscar", "You can hold on to the chair. I tried it. It's a good one."]]],
-	"Priya": [14.4, 41.4, 190, [["Priya", "How do you KNOW it's for you?"], ["Norb", "It says \"everybody but HIM\". There's only one of me."], ["Priya", "That's good evidence."], ["Norb", "It's the best I've ever HAD."]]],
+	"Priya": [14.4, 41.4, 190, [["Priya", "How do you KNOW it's for you?"], ["Norb", "It says \"you-know-who\". And everybody DID."], ["Priya", "That's good evidence."], ["Norb", "It's the best I've ever HAD."]]],
 	"Percy Ludlow": [9.6, 34.8, 10, [["Percy Ludlow", "Good evening, nobody."], ["Norb", "Good evening, nobody."], ["Percy Ludlow", "We were forty-one at supper last night. I had to buy a second pot."], ["Norb", "Did any of them ask about the DOOR?"], ["Percy Ludlow", "One. I told him it's where we keep people who ask."]]],
 	"Rosalind Tibbs": [6.8, 40.6, 100, [["Rosalind Tibbs", "Sixteen notes, and not one mistake in them. Except for leaving you off. And we meant that one."], ["Norb", "It's the nicest type I've ever been left OUT in."]]],
 	"Tansy": [15.4, 39.0, 230, [["Tansy", "They let me OUT! For an hour! Dad brought me in the wheelbarrow!"], ["Norb", "You're very tall, for a window."], ["Tansy", "\"Coat. Four minutes past eight. CAME TO THE PARTY.\" I'm putting it in PEN."]]],
@@ -137,7 +137,7 @@ static func note() -> Dictionary:
 		if far < least:
 			least = far
 			best = w
-	return {"hint": "Who's \"him\"? I know people, now. I'll ask the ones I've HELPED. They wouldn't lie to me. %s, for one." % (WHO[best].where as String).left(1).to_upper().insert(1, (WHO[best].where as String).substr(1)), "at": way(g.place, best)}
+	return {"hint": "Who's you-know-who? I know people, now. I'll ask the ones I've HELPED. They wouldn't lie to me. %s, for one." % (WHO[best].where as String).left(1).to_upper().insert(1, (WHO[best].where as String).substr(1)), "at": way(g.place, best)}
 
 
 ## What the arrow points to: them, or their front door if they're not to be seen from here.
@@ -240,7 +240,7 @@ static func _found(s: Story) -> void:
 	var g := s.g
 	g.place.remove("sd_him_note")
 	Sound.play("paper")
-	await g.talk([["Norb", "Somebody's dropped a note. It's PRINTED. It's folded in four."], ["Norb", "\"WEDNESDAY, EIGHT O'CLOCK. EVERYBODY BUT HIM. NOT A WORD.\""], ["Norb", "..."], ["Norb", "The whole town's in on it, and there's one guy who isn't. And he doesn't even KNOW."], ["Norb", "That poor GUY."],
+	await g.talk([["Norb", "Somebody's dropped a note. It's PRINTED. It's folded in four."], ["Norb", "\"WEDNESDAY, EIGHT O'CLOCK. EVERYBODY BUT YOU-KNOW-WHO. NOT A WORD TO HIM.\""], ["Norb", "I DON'T know who."], ["Norb", "The whole town's in on it, and there's one guy who isn't. And he doesn't even KNOW."], ["Norb", "That poor GUY."],
 		["Norb", "Somebody ought to find him. I've done things for people around here. They'll tell ME."]])
 	Sides.begin(g, SIDE.id)
 
@@ -269,7 +269,7 @@ static func _ask(s: Story, who: String) -> void:
 	var g := s.g
 	var q: Dictionary = WHO[who]
 	var n := list("asked").size()
-	var lines: Array = [["Norb", ["Who's \"him\"? On the note?", "There's a guy in this town, and he's in some kind of TROUBLE.", "I need to find this guy before WEDNESDAY."][mini(n, 2)]]]
+	var lines: Array = [["Norb", ["Who's you-know-who?", "There's a guy in this town, and he's in some kind of TROUBLE.", "I need to find this guy before WEDNESDAY."][mini(n, 2)]]]
 	lines += q.says + [["Norb", ["Is this yours? It was on our sidewalk.", "Did you drop this one?", "Then this isn't YOURS?"][mini(n, 2)]]] + q.own
 	if n < PENCIL.size(): lines.append(["Norb", ["(There's pencil on the back of it. %s)", "(And there's pencil on THAT one. %s)", "(More pencil. %s)"][n] % PENCIL[n]])
 	if n == 1: lines.append(["Norb", "(I like this guy. He sounds DIFFICULT. But he's got his reasons.)"])
@@ -285,7 +285,7 @@ static func _reads(s: Story) -> void:
 	var lines: Array = [["Norb", "Mother. There's a man in this town, and everybody's hiding something from him."], ["Mom", "...Is there, hon?"],
 		["Norb", "He's got no IDEA. I think it's TERRIBLE. Somebody ought to find that poor man, and sit him down, and TELL him."], ["Mom", "What's he like?"], ["Norb", "I've got it all written down."]]
 	for i in 3: lines += [["Norb", WHO[l[i]].short]] + ([["Mom", "He sounds nice."]] if i == 1 else [])
-	lines += [["Norb", "..."], ["Norb", "He's got a very good hat, probably."], ["Mom", "Probably, sweetie."], ["Norb", "..."], ["Norb", "Mother. This is ME."], ["Mom", "There you go."],
+	lines += [["Norb", "..."], ["Norb", "And they all know who he is. Everybody I've asked. Everybody in this whole town knows who, except..."], ["Norb", "..."], ["Norb", "Mother. This is ME."], ["Mom", "There you go."],
 		["Norb", "I'm the POOR GUY."], ["Norb", "What did I DO?"], ["Mom", "Not a thing, hon. But I promised, so that's all you're getting."], ["Norb", "Then I'll have to work it out. There's only three things it could BE."]]
 	g.lock()
 	await g.talk(lines)
@@ -332,7 +332,7 @@ static func _bush(s: Story) -> void:
 	await g.wait(0.6)
 	g.face(g.norb, p.folk["Mom" + OUT])
 	await _say(g, [["Mom", "Evening, hon."], ["Norb", "I'm not HERE."], ["Mom", "I know you're not. You're not invited."], ["Norb", "I SAW. It's in PRINT."], ["Mom", "It's for you, you know."], ["Norb", "What is?"], ["Mom", "All of it. It's to say thank you."], ["Norb", "Then why aren't I..."],
-		["Mom", "Well, we surprised you the once, sweetie. It was lovely, and you slept for two days. So we thought we'd have it for you, and you wouldn't have to come."], ["Norb", "..."], ["Norb", "You threw me a party, and you left me out of it. On PURPOSE."], ["Mom", "Everybody was very careful about it."], ["Norb", "..."], ["Norb", "That's exactly what I'd have WANTED."],
+		["Mom", "Well, we surprised you once, sweetie. It was lovely, and you slept for two days. So we thought we'd have it for you, and you wouldn't have to come."], ["Norb", "..."], ["Norb", "You threw me a party, and you left me out of it. On PURPOSE."], ["Mom", "Everybody was very careful about it."], ["Norb", "..."], ["Norb", "That's exactly what I'd have WANTED."],
 		["Mom", "I'll bring you out a plate. You can stay in there as long as you like."], ["Mom", "There's a chair, that's all. It's by the gate. It's just for four minutes, and somebody's got a bell."]])
 	var i := await g.ask(ASK_MOM)
 	g.hush()
@@ -388,7 +388,7 @@ static func _meet(s: Story, who: String) -> void:
 		sub()["bell"] = true
 		await _say(g, [[on, "That's your four, son. No hard feelings." if on == "Ansel" else "That's four minutes, hon. You did very well."], ["Norb", "..."], ["Norb", "I could GO. Nobody'd mind. That's the whole point of it."], ["Norb", "...There's some of them I haven't got to YET."]])
 		Sides.found(g, SIDE.id, "That was the bell. The chair's by the gate, when I want to go.")
-	elif list("met").size() == guests().size(): await g.talk([["Norb", "That's everybody. I've talked to EVERYBODY. On purpose."]])
+	elif list("met").size() == guests().size(): await g.talk([["Norb", "That's all of them. I STARTED some of those."]])
 	G.save()
 
 
