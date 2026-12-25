@@ -50,19 +50,23 @@ static func pic(name_: String) -> Texture2D:
 	return load("res://art/%s.webp" % name_)
 
 
-## The painting of somebody, if he has one and is dressed as he was when he sat for it.
+## The painting of somebody. What they've got on that day doesn't matter: a picture's a picture. Null only while it's still being painted (sitters.gd).
 static func face(who: String, look: Dictionary) -> Texture2D:
-	if who.begins_with("Agent"):
-		return pic("face-agent")
-	if not FACES.has(who):
-		return null
-	var usual: Dictionary = Cast.NORB if who == "Norb" else Cast.look(who)
-	var bare := ""
-	for k: String in ["hat", "coat", "top", "dress", "alien", "beard"]:
-		if str(look.get(k, "")) != str(usual.get(k, "")):
-			if who == "Norb" and k == "hat": bare = "-bare" # there's one of him without it. ui.gd puts the other hat on
-			else: return null
-	return pic("face-" + FACES[who] + bare)
+	if who.begins_with("Agent"): return pic("face-agent")
+	if Sitters.SAME.get(who, who) == "Norb": return Sitters.pic(norb(look))
+	return Sitters.pic(Sitters.file(who))
+
+
+## Which one of Norb. The ones called "bare" are without a hat, and ui.gd puts on whichever he's wearing.
+static func norb(look: Dictionary) -> String:
+	if look.is_empty(): return "norb"
+	var hat := str(look.get("hat", ""))
+	var top := str(look.get("top", ""))
+	if hat in ["fishbowl", "cow"]: return "norb-" + hat
+	if top == "5a78b0": return "norb-pajamas" # with the cap
+	var which: String = {"b8a684": "-beige", "16161c": "-black"}.get(str(look.get("coat", "")), "")
+	if which == "": which = {"c8d0d8": "-foil", "f08030": "-cone", "a87a4a": "-box", "5aa860": "-tree", "3a5a8a": "-shower"}.get(top, "")
+	return "norb" + which + ("" if hat == "fedora" else "-bare")
 
 
 static func sticker(case_: String) -> Rect2:
