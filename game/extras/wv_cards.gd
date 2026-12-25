@@ -1,6 +1,6 @@
 class_name WvCards
 extends RefCounted
-## The card table at Golden Hours. Morty and Alma have been at one hand since March, because the third player went out for a sandwich.
+## The card table at Golden Hours. Morty and Alma have been at one hand since March, because the third player went out to see who was honking and got on the wrong bus.
 ## Norb sits in for him. It's a real game of bluffing: Morty gives himself away with his ears, and Alma looks up over her cards.
 ## How it ends: docs/spoilers/visits-SPOILERS.md.
 ##
@@ -12,9 +12,9 @@ const NEWS := {"wv_cards": {"when": ["sheriff", 1], "in": "pudding", "thing": "w
 const FACTS := [["@Alma", "She doesn't look at your cards. She looks at your HAT. I've started keeping it very still."], "The king of hearts is the only king without a mustache. The other three KNOW something.",
 	["@Morty", "Hardly anybody can move their ears. He can't STOP. It's cost him about forty dollars."]]
 const POSTCARDS := [ # from the man in the third chair, after a hand Norb's won
-	["\"STILL IN LINE. THEY'RE ON 62. I'M 64. WHO'S WINNING?\"", "He's in CLEVELAND? For a sandwich?", "It's a very good sandwich, son."],
-	["\"63 HAD A LOT OF QUESTIONS. TELL ALMA I KNOW ABOUT THE FOUR.\"", "What four?", "I don't know what he's talking about, dear. Deal."],
-	["\"I GOT IT. I'M HOLDING IT. I'M TAKING THE SCENIC WAY HOME. KEEP MY SEAT WARM.\"", "I've been keeping it warm. Am I in his WAY?", "He says keep it warm, son. He doesn't say get up."]]
+	["\"IT WAS NOT MY BUS. LOVELY PEOPLE. WHO'S WINNING?\"", "He got on the wrong bus in MARCH?", "It's a very long bus, son."],
+	["\"SAW A DAM. THEY GAVE ME A HAT. TELL ALMA I KNOW ABOUT THE FOUR.\"", "What four?", "I don't know what he's talking about, dear. Deal."],
+	["\"THE DRIVER RETIRED. I'M DRIVING NOW. HEADED YOUR WAY, MORE OR LESS. KEEP MY SEAT WARM.\"", "I've been keeping it warm. Am I in his WAY?", "He says keep it warm, son. He doesn't say get up."]]
 const WON := 3 # hands, for the visor
 
 
@@ -32,7 +32,7 @@ static func use(s: Story, id: String) -> bool:
 		g.bark("They've left their cards face down. I'm not going to look. I'm going to look at the CEILING.")
 		return true
 	if not box().get("in_", false):
-		await g.talk([["Morty", "Don't touch those. Those are Eugene's."], ["Norb", "Where's EUGENE?"], ["Alma", "He went out for a sandwich, dear."], ["Norb", "When?"], ["Alma", "March."],
+		await g.talk([["Morty", "Don't touch those. Those are Sid's."], ["Norb", "Where's SID?"], ["Alma", "He went to see who was honking, dear."], ["Norb", "When?"], ["Alma", "March."],
 			["Norb", "..."], ["Norb", "Then the two of you have been sitting here, waiting for HIM?"], ["Morty", "It might be his turn."], ["Norb", "I could... I could just hold them FOR him. Till he's back."], ["Alma", "Morty. Pull out the chair."]])
 		box()["in_"] = true
 		G.save()
@@ -42,7 +42,7 @@ static func use(s: Story, id: String) -> bool:
 	if m.quit: return true
 	box()["played"] = num("played") + 1
 	if how < 0.9:
-		await g.talk([Fresh.of([["Alma", "You blink when it's a low one, dear."], ["Morty", "You had me worried, son. For about a second and a half."], ["Alma", "Never mind, dear. Eugene never won one either."], ["Morty", "Beginner's luck. Mine. I began in 1951."]])])
+		await g.talk([Fresh.of([["Alma", "You blink when it's a low one, dear."], ["Morty", "You had me worried, son. For about a second and a half."], ["Alma", "Never mind, dear. Sid never won one either."], ["Morty", "Beginner's luck. Mine. I began in 1951."]])])
 		G.save()
 		return true
 	box()["won"] = num("won") + 1
@@ -52,11 +52,11 @@ static func use(s: Story, id: String) -> bool:
 	if num("card") < POSTCARDS.size() and n >= [1, 2, 4][num("card")]:
 		var q: Array = POSTCARDS[num("card")]
 		box()["card"] = num("card") + 1
-		await g.talk([["Alma", "There's a postcard from Eugene, dear. Read it out."], ["Norb", q[0]], ["Norb", q[1]], ["Alma" if "dear" in q[2] else "Morty", q[2]]])
+		await g.talk([["Alma", "There's a postcard from Sid, dear. Read it out."], ["Norb", q[0]], ["Norb", q[1]], ["Alma" if "dear" in q[2] else "Morty", q[2]]])
 	if n == WON and "wv_visor" not in G.owned:
 		await g.talk([["Morty", "Here. House rules. Three hands, and you get the visor."], ["Norb", "Who had it LAST?"], ["Morty", "It's always been on that hook. Nobody's ever got to three."]])
 		await s._new_hat("wv_visor")
-	if n == 5: await g.talk([["Alma", "We've put your name on the chair, dear."], ["Norb", "\"EUGENE'S.\" And under it, \"OR NORBERT'S.\""], ["Morty", "It's the \"or\" that took a vote."]])
+	if n == 5: await g.talk([["Alma", "We've put your name on the chair, dear."], ["Norb", "\"SID'S.\" And under it, \"OR NORBERT'S.\""], ["Morty", "It's the \"or\" that took a vote."]])
 	G.save()
 	return true
 
@@ -274,7 +274,7 @@ class Cheat extends Mini:
 	func spot(i: int) -> Rect2:
 		var n: int = hands[0].size()
 		var gap := minf(82.0, 620.0 / maxf(n, 1.0))
-		return Rect2(area.position + Vector2(440 - gap * (n - 1) / 2.0 + i * gap - 36, 380 - (18 if i == at_ and state == 0 and who == 0 else 0)), Vector2(72, 100))
+		return Rect2(area.position + Vector2(440 - gap * (n - 1) / 2.0 + i * gap - 36, 373 - (18 if i == at_ and state == 0 and who == 0 else 0)), Vector2(72, 100))
 
 	func _card(r: Rect2, c: int, lit := false) -> void: # nought is its back
 		draw_rect(Rect2(r.position + Vector2(3, 4), r.size), Color(0, 0, 0, 0.35))
@@ -324,9 +324,9 @@ class Cheat extends Mini:
 		var hint := ""
 		if mine: hint = "%s: pick   %s: put it down" % [Controls.key("move"), Controls.key("use")]
 		elif state == 1 and who != 0: hint = "%s: \"That's a LIE.\"   Or let it go." % Controls.key("use")
-		frame("EUGENE'S HAND", hint + "   %s: leave" % Controls.key("back"))
-		draw_rect(Rect2(area.position + Vector2(24, 60), Vector2(832, 438)), Color("2e5a3e"))
-		draw_rect(Rect2(area.position + Vector2(24, 60), Vector2(832, 438)), Color("5a4030"), false, 8.0)
+		frame("SID'S HAND", hint + "   %s: leave" % Controls.key("back"))
+		draw_rect(Rect2(area.position + Vector2(24, 60), Vector2(832, 426)), Color("2e5a3e"))
+		draw_rect(Rect2(area.position + Vector2(24, 60), Vector2(832, 426)), Color("5a4030"), false, 8.0)
 		_head(1)
 		_head(2)
 		var c := area.position + Vector2(440, 268)

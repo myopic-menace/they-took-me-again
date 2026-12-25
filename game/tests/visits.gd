@@ -1,6 +1,6 @@
 extends Control
 ## Pictures of the places in extras/wv_*.gd and what there is to do in them:
-## xvfb-run godot --path game --rendering-method gl_compatibility res://tests/visits.tscn -- --window --out=/tmp/wv [--only=cards,arcade] [--large] [--pad]
+## xvfb-run godot --path game --fixed-fps 60 --rendering-driver opengl3 --rendering-method gl_compatibility res://tests/visits.tscn -- --window --out=/tmp/wv [--only=cards,arcade] [--large] [--pad]
 
 
 func _ready() -> void:
@@ -26,6 +26,8 @@ func _ready() -> void:
 	g.playing = true
 	DirAccess.make_dir_recursive_absolute(out)
 	seed(4)
+	# Drawing is off while it waits. That needs --fixed-fps 60 on the command line, and must go if the game ever gets GPU particles.
+	RenderingServer.render_loop_enabled = false
 	for q: Array in shots():
 		if not only.is_empty() and q[0].get_slice("-", 0) not in only: continue
 		if q[1] != "":
@@ -39,7 +41,9 @@ func _ready() -> void:
 			for i in 40: await get_tree().process_frame
 			if q.size() > 3: q[3].call(m)
 			for i in 12: await get_tree().process_frame
-		await RenderingServer.frame_post_draw
+		RenderingServer.render_loop_enabled = true
+		for i in 5: await RenderingServer.frame_post_draw
+		RenderingServer.render_loop_enabled = false
 		get_viewport().get_texture().get_image().save_png("%s/%s.png" % [out, q[0]])
 		if m: m.queue_free()
 	get_tree().quit()
