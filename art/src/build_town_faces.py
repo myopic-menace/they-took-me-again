@@ -2,7 +2,8 @@
 One picture each. They were painted a little farther off than the others, so each is cut in to match:
     git archive origin/town-faces astra | tar x -C /tmp/faces
     python art/src/build_town_faces.py /tmp/faces/astra/faces-3
-Then the names go in FACES in art.gd.
+Then the names go in FACES in art.gd. After Godot has imported them, a new .webp.import needs the same [params] as
+the other faces (compress/mode=1 and mipmaps), or the packaging stops.
 """
 import pathlib, sys
 from PIL import Image
