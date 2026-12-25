@@ -100,10 +100,6 @@ static func medal(id: String) -> bool:
 	return id == "nw_twists" and twists() == all_twists() or id == "nw_all" and finished() == ORDER.size()
 
 
-static func place(key: String, p: Place) -> void:
-	NwPlaces.place(key, p)
-
-
 static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 	return NwProps.prop(kind, m, o)
 

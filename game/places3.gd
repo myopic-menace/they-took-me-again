@@ -22,7 +22,7 @@ static func moon(p: Place) -> void:
 	p.put("stars", 0, 0, 0, {}, {"free": true})
 	# somebody left it running
 	p.put("earth", 16.0, -7.5, 0, {}, {"free": true, "y": 4.6})
-	p.put("notice", 16.0, 1.2, 0, {"t": "VIEW\n(IT'S JUST\nEARTH)", "w": 1.9, "h": 1.0, "px": 0.2}, u("viewsign", "Viewpoint", "\"VIEW. IT'S JUST EARTH.\" Three stars. \"Smaller than in the pictures.\"", {"reach": 1.9}))
+	p.put("notice", 16.0, 1.2, 0, {"post": 1, "t": "VIEW\n(IT'S JUST\nEARTH)", "w": 1.9, "h": 1.0, "px": 0.2}, u("viewsign", "Viewpoint", "\"VIEW. IT'S JUST EARTH.\" Three stars. \"Smaller than in the pictures.\"", {"reach": 1.9}))
 	p.put("binoculars", 18.6, 1.6, 180, {}, u("moonscope", "Pay binoculars", "I can see the whole world from here. I can see Ohio. ...I can see Mrs. Hendershot. She's WAVING."))
 	# the car park
 	p.put("hatchback", 8.4, 8.6, 0, {"t": "GLORNA 1"}, u("mooncar", "Glorna's saucer", "", {"reach": 2.6}))
@@ -110,7 +110,7 @@ static func _near(p: Place) -> void:
 	p.door(22, 33, 0, {"id": "staffout", "name": "Near side", "c": "a83a32"})
 	p.put("bulb", 23.0, 30.4, 0, {"lc": "ffe8b8", "e": 1.0}, {"free": true})
 	p.put("dustbag", 24.3, 28.8, 0, {}, u("dustbags", "Dust", "\"MOON DUST, GRAY, 40 LB.\" They bring it IN.", {"reach": 1.4}))
-	p.put("notice", 26.6, 33.8, 0, {"t": "RED LIGHT:\nEARTH LOOKING.\nBE A ROCK.", "w": 2.0, "h": 1.0, "px": 0.19}, u("redsign", "Notice", "\"RED LIGHT: EARTH LOOKING. BE A ROCK.\" I've been training for this. I've been a rock since 1998.", {"reach": 1.9}))
+	p.put("notice", 26.6, 33.8, 0, {"post": 1, "t": "RED LIGHT:\nEARTH LOOKING.\nBE A ROCK.", "w": 2.0, "h": 1.0, "px": 0.19}, u("redsign", "Notice", "\"RED LIGHT: EARTH LOOKING. BE A ROCK.\" I've been training for this. I've been a rock since 1998.", {"reach": 1.9}))
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 11
 	for q: Array in [[8, 40, 2.4], [16, 50, 3.0], [31, 40, 1.6], [36, 53, 2.6], [54, 38, 2.2], [60, 53, 2.8], [66, 41, 1.7], [12, 36.6, 1.2], [79, 40, 1.5], [26, 46, 1.4], [4, 24.6, 1.6], [12, 25, 1.0], [80, 26, 1.4], [70, 28, 1.0], [48, 28, 1.0]]:

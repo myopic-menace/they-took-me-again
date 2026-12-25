@@ -84,7 +84,7 @@ static func _hoa(p: Place) -> void:
 	p.put("filing", 17.0, 3.6, 0, {}, u("hoafiles", "Filing cabinet", "\"GRUDGES, A to M.\""))
 	p.put("filing", 17.9, 3.6, 0)
 	p.put("filing", 26.2, 3.6, 0, {}, u("hoafiles2", "Another filing cabinet", "\"GRUDGES, N to Z.\" The P drawer's got its own LIGHT."))
-	p.put("notice", 23.6, 3.1, 0, {"t": "RULE 1: SHH\nRULE 2: SEE RULE 1\nRULE 3: NO SKY", "w": 2.0, "h": 1.2, "px": 0.2}, u("hoarules", "The rules", "\"RULE 1: SHH. RULE 2: SEE RULE 1. RULE 3: NO SKY.\" There are ninety. Number forty's just my NAME.", {"reach": 1.8}))
+	p.put("notice", 16.1, 9.6, 90, {"t": "RULE 1: SHH\nRULE 2: SEE RULE 1\nRULE 3: NO SKY", "w": 2.0, "h": 1.2, "px": 0.2}, u("hoarules", "The rules", "\"RULE 1: SHH. RULE 2: SEE RULE 1. RULE 3: NO SKY.\" There are ninety. Number forty's just my NAME.", {"reach": 1.8}))
 	p.put("lawnmap", 20.0, 3.1, 0, {}, u("lawnmap", "Map of the lawns", "It's every garden on Maple Street. From BELOW. There's a red ring around ours. \"MOSS. AGAIN.\"", {"reach": 1.8}))
 	p.put("trophycup", 26.2, 7.0, 0, {}, u("hoacup", "Trophy", "\"TIDIEST CEILING, 1988.\""))
 	p.put("waitbench", 17.2, 9.0, 90, {}, u("hoabench", "Waiting area", "There's a skeleton in the end seat. It's got a ticket. It's number FOUR. ...It's plastic. It's plastic, right?"))
@@ -94,7 +94,7 @@ static func _hoa(p: Place) -> void:
 	p.put("cooler", 24.8, 3.6, 0)
 	p.put("rug", 21.6, 8.8, 0, {"w": 3.4, "d": 2.2, "c": "6a4a6a"}, {"free": true})
 	p.put("boxes", 19.2, 10.6, 0, {"t": "MOSS\nPHOTOS"}, u("hoaboxes", "Box: moss photos", "It's my moss. From every ANGLE. ...Some of these are really good."))
-	p.put("poster", 25.4, 3.08, 0, {"c": "6a8a5a", "t": "IS IT\nLEVEL?", "px": 0.2}, {"free": true})
+	p.put("poster", 16.08, 5.3, 90, {"c": "6a8a5a", "t": "IS IT\nLEVEL?", "px": 0.2}, {"free": true})
 	p.put("tube", 21.5, 7.6, 0, {"lc": "fff0c8", "e": 1.6}, {"free": true})
 
 
@@ -131,7 +131,7 @@ static func _lost(p: Place) -> void:
 	p.put("treadmill", 52.4, 10.4, 90, {}, u("losttread", "Treadmill", "Somebody lost a TREADMILL? How far did you get?"))
 	p.put("plushcow", 60.8, 5.8, 300)
 	p.put("rug", 54.8, 9.0, 0, {"w": 3.0, "d": 1.8, "c": "7a5a6a"}, {"free": true})
-	p.put("nowserving", 54.6, 3.1, 0, {}, u("lostnumber", "Now serving", "\"NOW SERVING: 2.\" The machine's giving out 9,000s."))
+	p.put("nowserving", 48.1, 11.0, 90, {}, u("lostnumber", "Now serving", "\"NOW SERVING: 2.\" The machine's giving out 9,000s.", {"reach": 2.0}))
 	p.put("tube", 55.0, 7.8, 0, {"lc": "ffe8d0", "e": 1.6}, {"free": true})
 
 

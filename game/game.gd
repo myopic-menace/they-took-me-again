@@ -1775,11 +1775,12 @@ func _prompt_at(p: Vector3) -> void:
 
 
 func _tint(n: Node3D, a: float) -> void:
+	var c := Color(1.0, 0.95, 0.85, a) if n is Person else Color(0.75, 1.0, 0.85, a) # green looks ill on a face
 	if n is MeshInstance3D:
-		n.set_instance_shader_parameter("flash", Color(0.75, 1.0, 0.85, a))
+		n.set_instance_shader_parameter("flash", c)
 	else:
 		for m in n.find_children("*", "MeshInstance3D", true, false):
-			m.set_instance_shader_parameter("flash", Color(0.75, 1.0, 0.85, a))
+			m.set_instance_shader_parameter("flash", c)
 
 
 func use(id: String) -> void:

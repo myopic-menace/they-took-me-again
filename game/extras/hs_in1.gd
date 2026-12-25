@@ -116,7 +116,7 @@ static func fit(home: String, r: HsHomes.Fit) -> bool:
 			r.put("plant", 8.3, 3.4, 0, {}, "plant", "A plant", "")
 			r.put("trophies", 1.2, 0.4, 0, {}, "cups", "Her trophies", "\"HIDE AND SEEK, COUNTY CHAMPION, 1987.\" \"1988.\" \"1989.\" After that they couldn't find her to GIVE her one.")
 			r.put("armchair", 7.4, 5.2, 225, {"c": "8a6a4a"}, "chair", "A chair", "I checked it. It's a chair. She's done a chair BEFORE, apparently.")
-			r.put("poster", 4.2, 0.07, 0, {"t": "HAVE YOU\nSEEN ME?\n(NO)", "px": 0.16}, "poster", "A poster", "It's her. She put it up HERSELF.")
+			r.put("poster", 3.3, 0.07, 0, {"t": "HAVE YOU\nSEEN ME?\n(NO)", "px": 0.16}, "poster", "A poster", "It's her. She put it up HERSELF.")
 		"table":
 			r.put("bulb", 4, 3.2, 0, {"lc": "ffc070", "e": 1.4})
 			r.put("rug", 4.0, 3.7, 0, {"w": 2.6, "d": 2.2, "c": "7a2e2e"}, "", "", "", {"free": true})

@@ -257,7 +257,7 @@ class Fancy:
 		for q: Array in [[2.0, 1.8], [5.0, 1.8], [8.2, 1.8], [2.0, 3.8], [5.0, 3.8]]: p.put("clubtable", x + q[0], z + q[1])
 		p.put("et_podium", x + 4.0, z + 8.4, 0, {}, Eats.u("et_list", "The list", "", 1.9))
 		p.put("coatrow", x + 1.4, z + 5.5, 0, {}, Eats.u("et_coats", "Coats"))
-		p.put("et_menu", x + 0.1, z + 8.0, 90, {"t": "la pea", "c": "2a2a30", "w": 0.9}, Eats.hung("et_fmenu", "The menu"))
+		p.put("et_menu", x + 0.1, z + 8.0, 90, {"t": "la pea", "c": "2a2a30", "w": 1.9}, Eats.hung("et_fmenu", "The menu"))
 		p.put("plant", x + 9.2, z + 5.8)
 		p.put("up_rope", x + 8.6, z + 8.6, 0, {}, {})
 
