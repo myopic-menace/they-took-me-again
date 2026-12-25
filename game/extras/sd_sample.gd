@@ -6,7 +6,7 @@ extends RefCounted
 ##
 ## Sides.sub("sd_sample"): how far he's got, a key each, see step(). seen {lib, vid, mot}: whose handwriting he's matched. k: talks since.
 
-const SIDE := {"id": "sd_sample", "n": 5.3, "long": true, "title": "The Example", "sticker": "question",
+const SIDE := {"id": "sd_sample", "n": 5.35, "long": true, "title": "The Example", "sticker": "question",
 	"lead": "John Sample's the name on every FORM in town. It shows you where to write yours. He isn't real. And he owes the library for a BOOK.",
 	"truth": "There was no such man, and everybody needed him. So we saw him off properly. And then he got off the next bus."}
 const JOHN := "John Sample"
