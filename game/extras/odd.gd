@@ -97,7 +97,7 @@ const JOBS := {
 		[["Mom", "It's only the garage, Norbert. It's gone a bit green."], ["Norb", "I'm a PROFESSIONAL. I'll be the judge of how green it is."], ["Mom", "Go gently at the bottom. It's only chalk paint."]],
 		[["Norb", "You never painted OVER it."], ["Mom", "Well, no. I had the ladder out once."], ["Mom", "You'd put your hat on me. In the picture. I've always liked that."], ["Norb", "...That's so they couldn't read your MIND."], ["Mom", "I know, sweetheart."]]],
 	"m_mom": ["mow", "Mom", "The back lawn, sweetheart. The mower's a little eager. Mom x", {"lawn": "mom"},
-		[["Mom", "It hasn't got a brake, Norbert. Your father took it off to save weight."], ["Norb", "How do you STOP it?"], ["Mom", "You run into something, dear."]],
+		[["Mom", "It doesn't have a brake, Norbert. Your father took it off to save weight."], ["Norb", "How do you STOP it?"], ["Mom", "You run into something, dear."]],
 		[["Mom", "That's lovely. You can see the hose."], ["Norb", "I thought that was a SNAKE. I've been going around that since April."]]],
 	"m_dale": ["mow", "Sheriff Buckley", "STATION LAWN. IT'S OVER THE LEGAL HEIGHT. I'D HAVE TO WRITE MYSELF UP.", {"lawn": "dale"},
 		[["Sheriff Buckley", "Four inches is the limit. I measured it with a doughnut."], ["Norb", "A doughnut's THREE inches."], ["Sheriff Buckley", "Then I've been awful hard on folks."]],

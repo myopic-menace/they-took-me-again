@@ -60,7 +60,7 @@ static func medal(id: String) -> bool: return id == "cn_happy" and over() or id 
 
 static func about(who: String) -> Array:
 	if not over(): return []
-	return {"Mom": ["Her birthday's the same day as mine. She had it FIRST.", "She'd like to sit down, something hot she didn't make, and a bit of quiet with everybody in it. I ASKED."],
+	return {"Mom": ["Her birthday's the same day as mine. She had it FIRST.", "She'd like to sit down, something hot she didn't make, and a little quiet with everybody in it. I ASKED."],
 		"Dad": ["He spent twenty four years eight pins short of a birthday present. He's finished it now."], "Mrs. Hendershot": ["She kept a secret for thirty years. It was four minutes long."], "Wanda": ["She can bake a cake without an END. It's round. I did the geometry."]}.get(who, [])
 
 
@@ -138,7 +138,7 @@ func _evening() -> void:
 	var first := not box().has("ups")
 	if first or ups < int(box().ups): box()["ups"] = ups
 	if ups == 0 and not g.robot: box()["sat"] = true
-	await talk([["Mom", ["I never got up ONCE. I've gone a bit numb.", "I only got up one time. That's as good as a vacation.", "That was very restful, hon. I got quite a lot done."][mini(ups, 2)]]])
+	await talk([["Mom", ["I never got up ONCE. I've gone a little numb.", "I only got up one time. That's as good as a vacation.", "That was very restful, hon. I got quite a lot done."][mini(ups, 2)]]])
 	if not first and ups > 0: g.bark("The best I've done is %s. She's FAST, for somebody who's sitting down." % ("one" if int(box().ups) == 1 else str(int(box().ups)) if int(box().ups) else "NONE"))
 
 
