@@ -325,7 +325,7 @@ const EXPLAINS := {
 		"I'm four feet below the street. I hear shoes. I know everybody in this town by the HEEL.",
 	],
 	"pudding": [
-		"Pudding Falls. There's no pudding, and there's no falls. The rest of the sign's TRUE.",
+		"Pudding Falls. There's no pudding, and the falls close at NINE. The rest of the sign's TRUE.",
 		"Every house on this street faces the street. Nobody finds that suspicious but ME.",
 		"That mailbox gets emptied at four. By a man. Who won't say where he TAKES it.",
 		"There are eleven streetlights on Maple. Ten of them flicker in order. The other one's LOOKING at me.",
