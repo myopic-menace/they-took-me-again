@@ -121,8 +121,20 @@ const OWN := {
 	"Regular Steve": ["YOU HAVE GROWN YOUR OLD HAT BACK.", "...Yes. I DID.", "MINE TAKES A WEEK."],
 }
 
+## And what somebody he's never met says as he goes by in it (lf_walk.gd).
+const SEEN := ["Nice hat.", "Good for you.", "Is that a hat?", "My cousin had one of those. Briefly.", "Somebody made that.", "I like it. I don't know why.", "Don't look, Harold. ...All right, look.",
+	"You've got something on your head.", "I'd never have the nerve.", "They let you out in that?", "Is it Friday already?", "That's a commitment.", "Where do you GET one?", "Does it come in brown?",
+	"I had a whole speech ready. It's gone.", "That's going to be in my dream.", "Tip it. Go on. ...Oh, that's lovely.", "I only came out for milk.", "He looks happy.", "Is there a parade?",
+	"Huh. It works.", "My wife's never going to believe me.", "You dropped a... no. That's part of it.", "Don't let anybody tell you to take it off."]
+
 
 static func box() -> Dictionary: return Extras.box("you_wore")
+
+
+## One in four of them can't let it pass. "" if there's nothing out of the ordinary up there.
+static func passing() -> String:
+	var hat := str(UI.wearing().get("hat", ""))
+	return Fresh.of(SEEN) if hat != Cast.NORB.hat and WORE.has(hat) and randf() < 0.25 else ""
 
 
 ## What they'd say about what's on his head this minute. [what it goes down as, the lines]
@@ -170,6 +182,7 @@ static func robot(g: Game) -> void:
 			if l.length() > 150: bad.call("too long: " + l)
 			if l.length() > 12 and said.has(l): bad.call("said twice: " + l)
 			said[l] = 1
+	for l: String in SEEN: if l.length() > 60: bad.call("too long to say in passing: " + l)
 	var pick: String = G.looks.get("pick", "")
 	var had: Dictionary = box().duplicate()
 	var heard := 0
@@ -180,9 +193,11 @@ static func robot(g: Game) -> void:
 		if not g.place.folk.has(who): g.place.person(who, g.norb.position.x + 1.5, g.norb.position.z)
 		g.dress("pick", "")
 		box().clear()
+		if range(40).any(func(_i: int) -> bool: return passing() != ""): bad.call("somebody's staring at his own hat")
 		if not due(who).is_empty(): bad.call("%s is glad to see a hat that never went away" % who)
 		var k: String = WORE.keys().filter(func(h: String) -> bool: return WORE[h][0] == who and not Loot.words(h).is_empty())[0]
 		g.dress("pick", k)
+		if range(80).all(func(_i: int) -> bool: return passing() == ""): bad.call("nobody turns around")
 		if not await hello(g.story, who): bad.call("%s didn't notice %s" % [who, k])
 		box()["last"] = -REST
 		if await hello(g.story, who): bad.call("%s says it again" % who)

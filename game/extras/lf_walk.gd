@@ -235,7 +235,8 @@ static func _walk(g: Game, w: Dictionary, dt: float) -> void:
 	if near < 3.2 and _hush <= 0.0 and w.said <= 0.0 and g.busy == 0 and not g.robot and g.guards.is_empty() and g.norb.talking <= 0.0 and g.place.inside < 0:
 		_hush = randf_range(16.0, 34.0)
 		w.said = 70.0
-		g.bark(Fresh.of(PassersBy.PASSING[w.who]), q)
+		var hat := YouWore.passing()
+		g.bark(hat if hat != "" else Fresh.of(PassersBy.PASSING[w.who]), q)
 	if near < 1.9 and w.met <= 0.0 and not w.cross: # a moment, in case he wants something
 		w.met = 22.0
 		w.stop = 2.6
