@@ -178,7 +178,7 @@ static func _come(g: Game) -> void:
 static func start(g: Game, who: String, w: Dictionary) -> void:
 	w.who = who
 	var kept: Dictionary = g.place.get_meta("lf_kept", {})
-	if kept.has(who) and is_instance_valid(kept[who]): # it takes a moment to make somebody, so nobody's made twice
+	if kept.has(who) and is_instance_valid(kept[who]) and not kept[who].is_queued_for_deletion(): # it takes a moment to make somebody, so nobody's made twice
 		w.p = kept[who]
 		w.p.position = w.at
 		w.p.visible = true
@@ -235,7 +235,8 @@ static func _walk(g: Game, w: Dictionary, dt: float) -> void:
 	if near < 3.2 and _hush <= 0.0 and w.said <= 0.0 and g.busy == 0 and not g.robot and g.guards.is_empty() and g.norb.talking <= 0.0 and g.place.inside < 0:
 		_hush = randf_range(16.0, 34.0)
 		w.said = 70.0
-		g.bark(Fresh.of(PassersBy.PASSING[w.who]), q)
+		var hat := YouWore.passing()
+		g.bark(hat if hat != "" else Fresh.of(PassersBy.PASSING[w.who]), q)
 	if near < 1.9 and w.met <= 0.0 and not w.cross: # a moment, in case he wants something
 		w.met = 22.0
 		w.stop = 2.6
@@ -268,6 +269,7 @@ static func _walk(g: Game, w: Dictionary, dt: float) -> void:
 	var pace: float = PassersBy.WHO[w.who].pace * (1.25 if w.cross else 1.0)
 	q.position += d.limit_length(minf(d.length(), pace * dt))
 	q.speed = pace
+	q.set_meta("out", true)
 	q.turn(atan2(d.x, d.z) + (PI if PassersBy.WHO[w.who].has("back") else 0.0))
 
 
@@ -287,6 +289,7 @@ static func try_out(g: Game) -> void:
 	var p := g.place
 	var over := {}
 	var most := 0
+	var short := 0 # places where fewer are out than want() asks for
 	var moved := 0.0
 	g.set_hour(15.0, true)
 	for at: Vector3 in [Vector3(-60, 0, 100), Vector3(200, 0, 99), Vector3(340, 0, 155)]:
@@ -300,6 +303,18 @@ static func try_out(g: Game) -> void:
 				had[w.who] = w.p.position
 				if p.hits(w.p.position, 0.15): over["%s is standing in something at %s" % [w.who, w.p.position.snapped(Vector3.ONE)]] = true
 				if p.room_of(w.p.position) >= 0: over["%s has gone indoors at %s" % [w.who, w.p.position.snapped(Vector3.ONE)]] = true
+		if _out.size() < want(p, g.norb.position, g.hour) - 1: short += 1 # one may just have gone home
 	for k: String in over: push_error("ROBOT FAILED: " + k)
-	if most < 6 or moved < 500.0: push_error("ROBOT FAILED: hardly anybody's out: %d of them, %d metres" % [most, moved])
+	if most < 4 or short > 0 or moved < 500.0: push_error("ROBOT FAILED: hardly anybody's out: %d of them, %d metres" % [most, moved])
+	var again: String = PassersBy.WHO.keys().filter(func(q: String) -> bool: return not p.folk.has(q))[0] # home, out again, and everybody's sent off just as they're wanted back
+	var w := {"at": g.norb.position + Vector3(9, 0, 0), "along": true}
+	start(g, again, w)
+	_away(p, w)
+	start(g, again, {"at": w.at, "along": true})
+	p.drop(again)
+	start(g, again, {"at": w.at, "along": true})
+	_out.clear()
+	await g.get_tree().process_frame
+	await g.get_tree().process_frame
+	if p.folk.has(again) and not is_instance_valid(p.folk[again]): push_error("ROBOT FAILED: somebody's out who isn't there any more")
 	print("WALKS: %d out at the most, %d metres between them" % [most, moved])

@@ -19,15 +19,15 @@ const ROWS := [
 		{"a": "A casserole dish, with a plant in it. There's a label. \"PROPERTY OF {b}.\" It's been written over ANOTHER label.", "b": "It's the dish. It's in {a}'s own recycling. The ribbon's still ON.", "n": "The dish. It's in the bushes. A goose is SITTING in it. He looks settled."},
 		"They're sharing it. It goes back and forth on Sundays."],
 	["wave", "the wave", "I waved at {b}. A FULL wave. From the shoulder. And I got nothing.", "I nodded! I had both hands full. It was a really BIG nod.", "Somebody waved, and somebody didn't. That's how WARS start.",
-		{"a": "A diary page, in the grass. \"Saw {a}. Pretended to be a HEDGE.\" It's signed. It's {b}'s.", "b": "It's a photo, from the Post. That's {b}, in the back. That's the biggest nod I've ever SEEN. There's motion blur.", "n": "It's a shop dummy, in a coat like {b}'s. Somebody's left it by the road. {a} waved at a DUMMY."},
+		{"a": "A diary page, in the grass. \"Saw {a}. Pretended to be a HEDGE.\" It's signed. It's {b}'s.", "b": "It's a photo, from the Post. That's {b}, in the back. That's the biggest nod I've ever SEEN. There's motion blur.", "n": "It's a store dummy, in a coat like {b}'s. Somebody's left it by the road. {a} waved at a DUMMY."},
 		"They wave at each other now. It's gone too far. They can't STOP."],
-	["park", "the parking space", "That's my space. Everybody knows it's my space. {b} was in it for ELEVEN MINUTES.", "There's no name on it. I looked. I looked for a name for eleven minutes.", "It's about a space. I don't think it's about the space.",
-		{"a": "There's a name on it. It's under a leaf. It says \"{a}\". The leaf's been TAPED DOWN.", "b": "I've measured it. This isn't the space. {a}'s space is the NEXT one along.", "n": "It's not a parking space. It's a loading bay for the library. They've BOTH got a ticket."},
+	["park", "the parking space", "That's my space. Everybody knows it's my space. {b} was in it for ELEVEN MINUTES.", "There's no name on it. I looked. I looked for a name for a quarter of an hour.", "It's about a space. I don't think it's about the space.",
+		{"a": "There's a name on it. It's under a leaf. It says \"{a}\". The leaf's been TAPED DOWN.", "b": "I've measured it. This isn't the space. {a}'s space is the NEXT one over.", "n": "It's not a parking space. It's a loading bay for the library. They've BOTH got a ticket."},
 		"They take turns. Neither of them drives."],
 	["recipe", "the secret ingredient", "{b} made my gravy. MY gravy. I never told anybody what's in it, and there it WAS.", "It's my grandmother's recipe. It says so. It's got her thumb on it.", "It's nutmeg. Everybody KNOWS it's nutmeg. Don't say I said.",
-		{"a": "A recipe card, in {b}'s writing. \"{a}'s gravy. LISTENED THROUGH THE WALL.\"", "b": "It's a very old card. There's a thumbprint in gravy, and it's dated 1931. {b}'s telling the TRUTH.", "n": "It's the back of a stock cube box. It's the same recipe. It's on EVERY box."},
+		{"a": "A recipe card, in {b}'s writing. \"{a}'s gravy. LISTENED THROUGH THE WALL.\"", "b": "It's a very old card. There's a thumbprint in gravy, and it's dated 1931. {b}'s telling the TRUTH.", "n": "It's the back of a bouillon cube box. It's the same recipe. It's on EVERY box."},
 		"They're making it together. It's got twice as much nutmeg in it. I can't feel my TEETH."],
-	["noise", "the noise", "There's a noise, from {b}'s. At night. It goes \"wub\".", "That's not me. I hear it as well. I thought it was {a}.", "Wub? No. It's more of a \"wob\".",
+	["noise", "the noise", "There's a noise, from {b}'s. At night. It goes \"wub\".", "That's not me. I hear it too. I thought it was {a}.", "Wub? No. It's more of a \"wob\".",
 		{"a": "It's a receipt. {b} bought a TUBA. In the SALE.", "b": "It's a washing machine, with one shoe in it. It's {a}'s shoe.", "n": "It's a frog. He's in the drain. The drain makes him sound like a much bigger FROG."},
 		"They've agreed on ten o'clock. After that it's got to be a \"wib\"."],
 	["birthday", "the birthday", "It was my birthday. {b} said, \"Oh, is it?\" And then walked OFF.", "I walked off to get the CAKE. And when I came back, there was nobody there.", "I signed a card. I don't know whose it was. I put \"Sorry\", to be safe.",
@@ -55,19 +55,19 @@ const ROWS := [
 		{"a": "There's a clothespin on it. Socks don't PIN themselves. {b} was using the line.", "b": "The weather report. \"Gusts. Hold on to your socks.\" It's in the Post. {b}'s in the clear.", "n": "It's MY sock. ...Oh no. It's my sock. I've been looking for him since JUNE."},
 		"The socks are a pair now. One each. They're trying it."],
 	["advice", "the haircut", "I asked {b} what they thought of my hair. And they said, \"It's hair.\"", "It IS hair. I panicked. It was a compliment by the time I got home.", "Is it different? I didn't like to say it was different. Is it?",
-		{"a": "It's a note. {b} wrote it. \"THINGS TO SAY INSTEAD OF 'MY GOD'.\" Number four's \"It's hair.\"", "b": "A letter, not posted. \"Dear {a}. I think your hair's WONDERFUL. I only said it's hair.\" It's four pages long.", "n": "It's a hat. It's not hair. {a} had a brown HAT on. All DAY."},
+		{"a": "It's a note. {b} wrote it. \"THINGS TO SAY INSTEAD OF 'MY GOD'.\" Number four's \"It's hair.\"", "b": "A letter, never mailed. \"Dear {a}. I think your hair's WONDERFUL. I only said it's hair.\" It's four pages long.", "n": "It's a hat. It's not hair. {a} had a brown HAT on. All DAY."},
 		"They've got the same haircut. It suits one of them."],
 ]
 
 ## How each of them starts. m: they're cross. d: it wasn't them. g: it's sorted out. b: he got it wrong. t: which way of telling the truth they can take.
 const VOICE := {
-	"Mrs. Hendershot": {"m": ["I'm not one to gossip, Norbert. Get a pen."], "d": ["I know what's being said. I've a log of who's been saying it."], "g": ["Well. I've written it down. In the GOOD column."], "b": ["I've got you down as \"unreliable\", Norbert. In ink."], "t": 2},
+	"Mrs. Hendershot": {"m": ["I'm not one to gossip, Norbert. Get a pen."], "d": ["I know what's being said. I've got a log of who's been saying it."], "g": ["Well. I've written it down. In the GOOD column."], "b": ["I've got you down as \"unreliable\", Norbert. In ink."], "t": 2},
 	"Sheriff Buckley": {"m": ["Off the record, son."], "d": ["I've investigated myself. I'm clean."], "g": ["Case closed. That's two I've had."], "b": ["That's a false report, son. I've got a form for that. I've got a LOT of that form."], "t": 0},
 	"Ms. Quill": {"m": ["I'll say this quietly, Mr. Plunkett. But I'll be saying it with FORCE."], "d": ["I believe you'll find I have a receipt."], "g": ["I've stamped it \"RESOLVED\". I've been wanting to use that one."], "b": ["I'd look that up again, if I were you. Under \"H\". For \"HASTY\"."], "t": 2},
 	"Kiran": {"m": ["Hey, man. I'm not mad. I'm, like, next door to mad."], "d": ["Whoa. Okay. That's not how it went."], "g": ["Aw, man. That's a weight off. That's, like, a whole microwave off."], "b": ["Dude. That was a LOT to say to a person. If it's wrong."], "t": 1},
 	"Wanda": {"m": ["Sit down, sugar. I'm going to say something about somebody."], "d": ["Is that what I did? Is it, now?"], "g": ["Well, bless your heart, hat and all. That's a pie on the house. In spirit."], "b": ["Sugar. I've poured coffee on people for less."], "t": 1},
 	"Dot": {"m": ["You want to know who I'm not talking to?"], "d": ["Prove it, hon."], "g": ["Huh. All right, then. I'll have to find something else to be mad at."], "b": ["You've got some nerve. I'd charge you for it, but it's not on the list."], "t": 0},
-	"Mom": {"m": ["I don't like to say anything, sweetie. So sit down, this'll take a while."], "d": ["Oh, I'd never. Well. I'd never on PURPOSE."], "g": ["You sorted it OUT? My Norbert? I'm calling your aunt."], "b": ["We don't say things like that about people, hon. Not until we're sure. Then we say them quietly."], "t": 1},
+	"Mom": {"m": ["I don't like to say anything, sweetie. So sit down, this'll take a while."], "d": ["Oh, I'd never. Well. I'd never on PURPOSE."], "g": ["You figured it OUT? My Norbert? I'm calling your aunt."], "b": ["We don't say things like that about people, hon. Not until we're sure. Then we say them quietly."], "t": 1},
 }
 const WAYS := ["Say it straight.", "Say it gently.", "Get the diagram out."]
 const TOLD := [ # what he says, each way
@@ -81,7 +81,7 @@ const CLUES := [[24.6, 45.6], [31.6, 49.4], [44.6, 46.6], [64.4, 44.6], [72.0, 4
 ## Out and about: [x, z, which way they face, how they stand, what they say as he goes by, what they say if he stops]
 const OUT := {
 	"Mrs. Hendershot": [[31.0, 35.2, 0, "stand", ["Forty one inches. It's GROWN.", "I'm not looking. I'm only facing this way."], [["Norb", "You're OUTSIDE."], ["Mrs. Hendershot", "The window's being cleaned, Norbert. I'm doing it by hand today."]]],
-		[63.0, 36.6, 0, "stand", ["Eleven minutes late. The bus. I've told them."], [["Mrs. Hendershot", "I've come to see the far end of the street. I only ever get it from the one side."], ["Norb", "How IS it?"], ["Mrs. Hendershot", "Shorter."]]]],
+		[63.0, 36.6, 0, "stand", ["Fourteen minutes late. The bus. I've told them."], [["Mrs. Hendershot", "I've come to see the far end of the street. I only ever get it from the one side."], ["Norb", "How IS it?"], ["Mrs. Hendershot", "Shorter."]]]],
 	"Sheriff Buckley": [[14.4, 63.4, 180, "stand", ["Just looking at the pie. Officially."], [["Norb", "Shouldn't you be at your DESK?"], ["Sheriff Buckley", "I'm on patrol, son."], ["Norb", "You're looking at a PIE."], ["Sheriff Buckley", "It's been looking at me."]]],
 		[41.4, 43.8, 0, "stand", ["No ducks. Same as yesterday."], [["Sheriff Buckley", "I come out here to think."], ["Norb", "What ABOUT?"], ["Sheriff Buckley", "Well, I was going to. Then you came."]]]],
 	"Ms. Quill": [[93.8, 30.0, 90, "sit", ["Shh. I'm on my lunch."], [["Norb", "Who's watching the BOOKS?"], ["Ms. Quill", "They're very good for an hour, Mr. Plunkett. It's the magazines I worry about."]]],
@@ -89,11 +89,11 @@ const OUT := {
 	"Kiran": [[101.6, 36.2, 200, "stand", ["Just getting some air. It's free, man. It's crazy."], [["Norb", "Who's minding the STORE?"], ["Kiran", "The microwaves, man. They beep if somebody comes in."]]],
 		[18.4, 46.6, 0, "stand", ["These swings are, like, for smaller people."], [["Kiran", "I come here on my break."], ["Norb", "To SWING?"], ["Kiran", "To think about swinging. I got stuck once."]]]],
 	"Wanda": [[23.6, 60.4, 90, "stand", ["Five minutes, sugar. My feet are ringing."], [["Norb", "You've got LEGS."], ["Wanda", "I've had them the whole time, hon. They're behind the counter."]]],
-		[34.0, 62.8, 270, "stand", ["I'm just here for the gas. I don't drive. I like the smell."], [["Wanda", "I come over and see what Dot's charging for coffee."], ["Norb", "And?"], ["Wanda", "Too much, sugar. She charges for the lid."]]]],
+		[34.0, 62.8, 270, "stand", ["I'm just here for the gas. I don't drive. I like the smell.", "Don't tell Dot I'm checking her prices, sugar.", "I came out for air, hon. This is what they had."], [["Wanda", "I come over and see what Dot's charging for coffee."], ["Norb", "And?"], ["Wanda", "Too much, sugar. She charges for the lid."]]]],
 	"Dot": [[45.4, 62.0, 20, "stand", ["I'm on a break. The pumps know."], [["Norb", "Who's on the REGISTER?"], ["Dot", "Honesty box."], ["Norb", "What's IN it?"], ["Dot", "A button. And a note that says \"sorry\"."]]],
 		[12.2, 45.2, 0, "stand", ["I came to see the grass. It's all right."], [["Dot", "Doctor says I need twenty minutes of nature."], ["Norb", "How long have you been out?"], ["Dot", "I can see a tree from here. I'm counting it."]]]],
 	"Mom": [[26.0, 35.6, 60, "stand", ["Yoo hoo! It's only me! And him!", "Have you got a coat, sweetie?"], [["Mom", "I'm heading over to Ida's, hon. She's got a new puzzle."], ["Norb", "What's it OF?"], ["Mom", "It's of our house, sweetie. It's a thousand pieces."]]],
-		[74.0, 36.4, 0, "stand", ["Look at you, out in the DAYLIGHT.", "Stand up straight, love."], [["Norb", "Mother. You're BLOWING my COVER."], ["Mom", "I know, sweetie. I brought you a sandwich for it."]]]],
+		[74.0, 36.4, 0, "stand", ["Look at you, out in the DAYLIGHT.", "Stand up straight, hon."], [["Norb", "Mother. You're BLOWING my COVER."], ["Mom", "I know, sweetie. I brought you a sandwich for it."]]]],
 }
 
 ## What went on while nobody was looking, and how it left them: [words, better or worse]
@@ -374,7 +374,7 @@ static func use(s: Story, id: String) -> bool:
 # ================================================================ talking
 
 static func hello(s: Story, who: String) -> bool:
-	if not on() or who not in FOLK + Hours.MORE or s.g.place.key != "pudding" or not s.cases_open(): return false
+	if not on() or who not in FOLK + Hours.MORE or s.g.place.key != "pudding" or not s.cases_open() or not s.g.place.folk.has(who): return false
 	var g := s.g
 	var p: Person = g.place.folk[who]
 	var n := num("turn")
@@ -428,7 +428,7 @@ static func chat(s: Story, who: String) -> Array:
 static func missed(s: Story) -> void:
 	var l := _list("log").duplicate()
 	_list("log").clear()
-	var says: Array = [["Mrs. Hendershot", Fresh.of(["I've a page and a half for you, Norbert.", "It's all here. In order of how much I minded.", "Sit down. I've used a new pen."])]]
+	var says: Array = [["Mrs. Hendershot", Fresh.of(["I've got a page and a half for you, Norbert.", "It's all here. In order of how much I minded.", "Sit down. I've used a new pen."])]]
 	for t: String in l: says.append(["Mrs. Hendershot", t])
 	says.append(["Norb", Fresh.of(["And NOBODY told me?", "You could run a COUNTRY.", "I was out for ten MINUTES."])])
 	await s.g.talk(says)
@@ -478,9 +478,9 @@ static func guess(s: Story, q: Dictionary, who: String) -> void:
 	if ["a", "b", "n"][i] == q.why:
 		q["clue"] = true
 		box()["furnished"] = -1
-		await g.talk([["Norb", "I've no evidence. I've just got a FEELING. It's in the hat."], [who, "..."], [who, "You know, that would make sense. Have you got anything to back it up?"], ["Norb", fill(_row(q.id)[5][q.why], q.a, q.b)], ["Norb", "...I had it in my POCKET. The whole TIME."]])
+		await g.talk([["Norb", "I don't have any evidence. I've just got a FEELING. It's in the hat."], [who, "..."], [who, "You know, that would make sense. Have you got anything to back it up?"], ["Norb", fill(_row(q.id)[5][q.why], q.a, q.b)], ["Norb", "...I had it in my POCKET. The whole TIME."]])
 		return
-	await g.talk([["Norb", "I've no evidence. I've just got a FEELING. It's in the hat."], [who, VOICE[who].b[0]]])
+	await g.talk([["Norb", "I don't have any evidence. I've just got a FEELING. It's in the hat."], [who, VOICE[who].b[0]]])
 	nudge(who, -1)
 	Sound.play("bad")
 	g.ui.toast("That wasn't it", "%s will remember that. There's evidence in town, and it doesn't guess." % who, Color("ff8a7a"))

@@ -23,7 +23,7 @@ const HATS := [["wa_pins", "The Pin Hat", "Nine pins. It rattles when I think.",
 const MEDALS := {"wa_all": ["Oh, It's YOU Again", "I know EVERYBODY. At all of it. They all know my hat.", "See every weekend regular's story to the end."]}
 const FACTS := [["@Alvin", "The most common color for a car is white, Alvin. It's also the most common color for a car to be when you can't FIND it."], ["@Gail", "The front of a boat's the bow. The back's the stern. The middle's where you say SORRY, Gail."], ["@Roz", "A bass is only a guitar that's calmed DOWN, Roz."],
 	["@Maxine", "Four out of five people will say \"four out of five\", Maxine."], ["@Ralph", "North wasn't always at the top. On the old maps it was EAST. That's why it's called \"orienting\", Ralph."], ["@Duncan", "The cup holder was on wagons first, Duncan. It was called a LAP."],
-	["@Beryl", "The safety pin was invented in an afternoon, Beryl. He sold it for four hundred dollars. He's still CROSS."], ["@Milo", "If you're lost, stay where you are. If EVERYBODY'S lost, that's a parade, Milo."]]
+	["@Beryl", "The safety pin was invented in an afternoon, Beryl. He sold it for four hundred dollars. He's still MAD about it."], ["@Milo", "If you're lost, stay where you are. If EVERYBODY'S lost, that's a parade, Milo."]]
 
 ## Each part of somebody's story: what's said, what he could say, and what happens. "was" is said first instead, going by what he picked the time before.
 const TALES := {
@@ -35,7 +35,7 @@ const TALES := {
 		{"was": [[["Alvin", "It's you! I've done the trees. All of them. It's not a tree thing."]], [["Alvin", "It's you! I've bought a sponge. For when it comes back."]]], "hi": [["Norb", "Then let's think like a CAR."]],
 			"ask": ["What was IN it?", "What's it CALLED?"], "say": [
 			[["Alvin", "A sandwich."], ["Norb", "What KIND?"], ["Alvin", "Cheese. From March."], ["Norb", "Then follow the FLIES, Alvin."]],
-			[["Alvin", "It hasn't got a name."], ["Norb", "That's why it won't COME."], ["Alvin", "...Deborah."], ["Norb", "Now SHOUT it."], ["Alvin", "DEBORAH!"], ["Norb", "Somebody waved. It's a start."]]]},
+			[["Alvin", "It doesn't have a name."], ["Norb", "That's why it won't COME."], ["Alvin", "...Deborah."], ["Norb", "Now SHOUT it."], ["Alvin", "DEBORAH!"], ["Norb", "Somebody waved. It's a start."]]]},
 		{"was": [[["Alvin", "I found the sandwich. It was in my coat."]], [["Alvin", "Four Deborahs. All very nice. None of them a car."]]], "hi": [["Alvin", "And I've remembered something. I had it in 2011."], ["Norb", "You've been looking since 2011?"], ["Alvin", "No, no. I SOLD it in 2011."]],
 			"ask": ["Then it isn't LOST", "Then it's MORE lost"], "say": [
 			[["Alvin", "Then what have I been doing?"], ["Norb", "WALKING, Alvin. You look great."]],
@@ -70,7 +70,7 @@ const TALES := {
 			[["Roz", "We've got one. It's the name, but it's on fire."], ["Norb", "On PURPOSE?"], ["Roz", "It is now."]]]},
 		{"hi": [["Roz", "%s are in trouble. The drummer wants to go slower. The singer wants to go home."]],
 			"ask": ["Go SLOWER", "Go HOME"], "say": [
-			[["Roz", "How slow?"], ["Norb", "Till they've got time to THINK about it."], ["Roz", "...Nobody's ever told us to go slow."]],
+			[["Roz", "How slow?"], ["Norb", "Till they've got time to THINK about it."], ["Roz", "...Slow. Huh. We've got a guy who can do slow. We've been trying to FIRE him."]],
 			[["Roz", "Like, quit?"], ["Norb", "No. Play it at HOME. In the basement. It's the best venue in the WORLD."], ["Roz", "...Her mom does sandwiches."]]]},
 		{"was": [[["Roz", "The song's forty minutes long now. There's a man who comes and KNITS to it."]], [["Roz", "We do every Friday in her basement now. There's a list to get in. It's her mom's list."]]], "hi": [["Roz", "And we wrote one about you."], ["Norb", "What's it CALLED?"], ["Roz", "\"Man In A Hat (He Explained It To Me)\"."], ["Norb", "How does it GO?"], ["Roz", "It starts. And then it keeps starting."], ["Norb", "...That's my whole LIFE."]]}],
 		"after": [[["Roz", "%s are number nine in the county."], ["Norb", "How many ARE there?"], ["Roz", "Nine."]], [["Roz", "We've got a T-shirt now. You have to share it."]], [["Roz", "Somebody asked for the hat song. Somebody who ISN'T her mom."]]]},
@@ -85,7 +85,7 @@ const TALES := {
 			[["Maxine", "I'll put that down as a yes."], ["Norb", "That's HOW they get you."]]]},
 		{"hi": [["Maxine", "Last one. \"Who's asking?\""], ["Norb", "YOU are."], ["Maxine", "No, that's the question. I don't know, either. They come in an envelope."], ["Norb", "They ALWAYS come in an envelope."]],
 			"ask": ["Follow the ENVELOPE", "Who reads the ANSWERS?"], "say": [
-			[["Maxine", "I did. It's from me. I mailed it in 2019, and then I moved."], ["Norb", "You've been surveying for YOURSELF?"], ["Maxine", "I wanted to know what people thought."]],
+			[["Maxine", "I did. It's from me. I mailed it in 2015, and then I moved."], ["Norb", "You've been surveying for YOURSELF?"], ["Maxine", "I wanted to know what people thought."]],
 			[["Maxine", "Nobody. They go in a room."], ["Norb", "Whose ROOM, Maxine?"], ["Maxine", "...It's my room."]]]},
 		{"hi": [["Maxine", "The results are in. Nine hundred people. I've worked out the most ordinary man in the county."], ["Norb", "Poor guy."], ["Maxine", "It's you."]],
 			"ask": ["Count it AGAIN", "...In EVERY way?"], "say": [
@@ -100,7 +100,7 @@ const TALES := {
 		{"was": [[["Ralph", "It's the map police."]], [["Paula", "It's the man who's against UP."]]], "hi": [["Paula", "We're not speaking."], ["Ralph", "SHE'S not speaking."], ["Paula", "HE'S not speaking."]],
 			"ask": ["What's it ABOUT?", "Good. It's nice and QUIET"], "say": [
 			[["Paula", "I said, how's the soup? He said, \"it's fine\"."], ["Norb", "And WAS it?"], ["Paula", "It was my MOTHER'S soup."], ["Ralph", "It was fine!"]],
-			[["Ralph", "...It is, isn't it?"], ["Paula", "It's quite nice."], ["Ralph", "Are we speaking?"], ["Paula", "Don't ruin it."]]]},
+			[["Ralph", "...It is, isn't it?"], ["Paula", "It's kind of nice."], ["Ralph", "Are we speaking?"], ["Paula", "Don't ruin it."]]]},
 		{"hi": [["Ralph", "It's our anniversary. Thirty years."], ["Paula", "Thirty ONE, Ralph."], ["Norb", "What did you GET her?"], ["Ralph", "...This. This is it. We're in it."]],
 			"ask": ["It's PERFECT", "Go and get her a CORN DOG"], "say": [
 			[["Paula", "It's a Saturday, hon."], ["Ralph", "You like Saturdays."], ["Paula", "..."], ["Paula", "I do like Saturdays."]],
@@ -109,11 +109,11 @@ const TALES := {
 			"ask": ["Then do what it SAYS", "Turn it OFF"], "say": [
 			[["Paula", "We turned around. We went right back to where we first met."], ["Ralph", "It's a bank now."], ["Paula", "We had lunch in the bank."]],
 			[["Ralph", "We turned it off, and we got lost."], ["Paula", "For three days. It's the best vacation we've ever had."], ["Ralph", "I've still got the map. It's got mustard on it."]]]}],
-		"after": [[["Ralph", "Tell her she's right. I've got my mouth full."]], [["Paula", "We're not lost. We're EARLY."]], [["Paula", "Thirty one years. Tell him."], ["Norb", "Thirty ONE, Ralph."], ["Ralph", "I KNOW."]]]},
+		"after": [[["Ralph", "Tell her she's right. I've got my mouth full."]], [["Paula", "We're not lost. We're EARLY."]], [["Paula", "Twenty eight years. Tell him."], ["Norb", "Thirty ONE, Ralph."], ["Ralph", "I KNOW."]]]},
 	"Duncan": {"call": "Nice van. Is that your ride?", "parts": [
 		{"hi": [["Duncan", "Came with the yellow one, did you? I'm Duncan. Weekends PLUS. We've got cup holders."]],
 			"ask": ["How MANY?", "I ride with KIRAN"], "say": [
-			[["Duncan", "One each."], ["Norb", "One EACH?"], ["Duncan", "Have a think about it."]],
+			[["Duncan", "One each."], ["Norb", "One EACH?"], ["Duncan", "You think about it."]],
 			[["Duncan", "Loyal. I like it. We've got a card for that. There's a hole in it already."]]]},
 		{"was": [[["Duncan", "You've been thinking about it."], ["Norb", "I've been thinking about it NIGHTS."]], [["Duncan", "It's the loyal guy."]]], "hi": [["Duncan", "Free trial. One seat. It RECLINES."]],
 			"ask": ["How far BACK?", "Kiran's seat has got a spring in it"], "say": [
@@ -123,7 +123,7 @@ const TALES := {
 			"ask": ["He WAITS for you", "He's never on TIME"], "say": [
 			[["Duncan", "Waits?"], ["Norb", "If you're late. He just sits there. He's got a BOOK."], ["Duncan", "...I leave at four. On the dot."], ["Norb", "That's the PLUS, Duncan. That's what's WRONG with it."]],
 			[["Duncan", "And people LIKE that?"], ["Norb", "You get to see how things END."], ["Duncan", "...I've never seen how anything ends."]]]},
-		{"hi": [["Duncan", "I've packed it in. I asked Kiran for a job."], ["Norb", "What did he SAY?"], ["Duncan", "He said, \"Sure, man, get in.\""], ["Duncan", "So now there's two of us, and one van. And Gary."], ["Norb", "Who gets GARY?"], ["Duncan", "We take turns."], ["Duncan", "I brought the cup holders."], ["Norb", "...One EACH."]]}],
+		{"hi": [["Duncan", "I've closed the company. I asked Kiran for a job."], ["Norb", "What did he SAY?"], ["Duncan", "He said, \"Sure, man, get in.\""], ["Duncan", "So now there's two of us, and one van. And Gary."], ["Norb", "Who gets GARY?"], ["Duncan", "We take turns."], ["Duncan", "I brought the cup holders."], ["Norb", "...One EACH."]]}],
 		"after": [[["Duncan", "I waited for a man today. Twenty minutes. He CRIED."]], [["Duncan", "Gary's getting worse. I love him."]], [["Duncan", "I've got a book now. It's about vans."]]]},
 	"Milo": {"call": "I'm not lost.", "parts": [
 		{"hi": [["Milo", "I'm not lost."], ["Norb", "Who SAID you were?"], ["Milo", "My mom's lost. I know where I am."]],
@@ -139,7 +139,7 @@ const TALES := {
 			[["Milo", "What do we do?"], ["Norb", "We stand here. We look like we MEANT to."], ["Milo", "...It's working."], ["Norb", "It ALWAYS works."], ["Milo", "That's her! She's found!"]],
 			[["Milo", "There's a man in it. He's reading."], ["Norb", "That's Kiran. He WAITS for people."], ["Milo", "...Can you walk me to the man?"], ["Norb", "I was going that WAY."]]]},
 		{"hi": [["Milo", "I'm seven now. I don't get lost."], ["Norb", "So what do you DO here?"], ["Milo", "I help. There was a grown up who couldn't find his CAR."], ["Norb", "That's ALVIN."], ["Milo", "I told him to stand still and yell."], ["Norb", "...You've got a real future in this."]]}],
-		"after": [[["Milo", "I found four moms today."]], [["Milo", "You look a bit lost. It's all right."]], [["Milo", "I've got a whistle now. I only blow it if it's a DAD."]]]}}
+		"after": [[["Milo", "I found four moms today."]], [["Milo", "You look a little lost. It's all right."]], [["Milo", "I've got a whistle now. I only blow it if it's a DAD."]]]}}
 ## Beryl's pins: one for each place, and what's on it.
 const PINS := {"concon": "It's a badge, with a badge on it.", "bd_realm": "It's a tiny noodle. It says \"HIT\".", "bd_rumble": "It's a robot. It's been HIT. They've enameled the smoke.", "ry_hall": "It's a train. It's life size, for them.", "sw_lot": "It says \"SWAP\". You're not allowed to swap it.", "tr_lodge": "It's an otter with a very small hat.", "dy_hill": "It's a bathtub going down a line. The line's the hill.", "ca_inn": "It's two shoes, sticking out from under a sheet. They're very POLISHED.", "mn_lot": "It's a very small line. It's eleven pins long. I got the LAST one."}
 const TRUE_ := ["A wombat's droppings are cubes", "Venus spins the wrong way around", "Sharks are older than trees", "Oxford's older than the Aztecs", "Honey can keep for thousands of years", "Koalas have fingerprints", "Bubble wrap was going to be wallpaper", "Scotland's animal is the unicorn", "The first computer mouse was wooden", "A cloud can weigh a million pounds", "Carrots used to be purple", "Ohio's flag isn't a rectangle", "Cows have best friends", "Hot water can sound different from cold"]
@@ -296,8 +296,8 @@ func beryl() -> void:
 		await talk([["Beryl", "So it is. Here you are."], ["Norb", PINS[key]]])
 		if pins().size() >= PINS.size() and "wa_pins" not in G.owned:
 			G.owned.append("wa_pins")
-			s.g.ui.toast("All nine pins", "They're on a hat now. It's in the wardrobe.", UI.GREEN)
-			await talk([["Beryl", "That's the lot. Nobody's ever got the lot."], ["Norb", "What do I DO now?"], ["Beryl", "You wear the hat, dear. And people ask."]])
+			s.g.ui.toast("All nine pins", "They're on a hat now. It's in the closet.", UI.GREEN)
+			await talk([["Beryl", "That's all of us. We'll have to start telling the truth now, and none of us are any good at it."], ["Norb", "What do I DO now?"], ["Beryl", "You wear the hat, dear. And people ask."]])
 		else: s.g.ui.toast("A pin: %d of %d" % [pins().size(), PINS.size()], "Beryl's got one for every weekend there is.", UI.GREEN)
 	else: await talk([["Beryl", "Ooh. No, dear. Everybody thinks that one."], ["Norb", "I've got it in a BOOK."], ["Beryl", "Try me next time."]])
 	G.save()

@@ -263,7 +263,7 @@ func _process(dt: float) -> void:
 ## Eases between out of doors and in. When a scene looks at something outside, the outside is what there is to see.
 func _shelter(dt: float) -> void:
 	if place == null: return
-	var at := place.sheltered(watch.global_position if watch and is_instance_valid(watch) else Vector3.INF)
+	var at := place.sheltered(watch.global_position if watch and is_instance_valid(watch) and watch.is_inside_tree() else Vector3.INF)
 	if place.inside != -2 and _landed: # he's only just got here, so there's nothing to ease from
 		_landed = false
 		indoors = 1.0 if at else 0.0

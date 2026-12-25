@@ -12,16 +12,16 @@ const NAMES := {"Ansel": "a8d8b0"}
 const LOOKS := {"Ansel": {"skin": "e0b898", "hair": "b8b0a8", "hair_style": "short", "top": "5a7a5a", "pat": 13, "legs": "4a4038", "glasses": "c8ccd4", "apron": "4a3a30", "beard": "tache", "tall": 0.98}}
 const NEWS := {"sh_ck": {"when": ["card", 11], "in": "pudding", "thing": "sh_ck_door", "say": ["A clock shop", "About Time. There's sixty clocks in the window, and they all say something DIFFERENT. Somebody in there knows what time it REALLY is."], "c": "a8d8b0"}}
 const MEDALS := {"sh_late": ["Better Late", "I've heard all twelve reasons. Every one of them's true. I CHECKED.", "Ask Ansel why he was late until he runs out of reasons."]}
-const FACTS := ["If you're one minute slow, you're right once every two YEARS. Broken clocks do better. Think about who you TRUST.", "Clockwise goes that way because of sundials. If they'd invented it in Australia, we'd all be going BACK.",
+const FACTS := ["If you're one minute slow, you're right once every two YEARS. Broken clocks do better. Think about who you TRUST.", "A clock's got a face and two hands, and in all these years nobody's ever asked it how it's DOING.",
 	"Railroads made up time zones. Before that it was whatever time you SAID it was.", ["@Ansel", "He's fixed every clock in town. He doesn't wear a watch. He says it'd be like a baker wearing a LOAF."], ["@Ansel", "He was born two weeks late. He says he's been trying to make it up ever since."]]
 const HELLO := [["Ansel", "Sorry, sorry. I'm here. What time is it?"], ["Norb", "You've got SIXTY CLOCKS."], ["Ansel", "Yes. That's the trouble with it."], ["Norb", "Which one's right?"], ["Ansel", "Oh, they're all right. They're just right about different things."], ["Norb", "..."], ["Norb", "I need a chair. Is that one RIGHT?"]]
 const TALK := [
 	[["Norb", "Do you ever get one fixed, and it breaks again?"], ["Ansel", "A clock doesn't break. It gets tired of being looked at."]],
-	[["Ansel", "The city hall clock's mine. I set it by the train."], ["Norb", "The train set its clock by city HALL."], ["Ansel", "Did it?"], ["Norb", "So who's it coming FROM?"], ["Ansel", "Oh, dear."]],
+	[["Ansel", "The city hall clock's mine. I set it by the train."], ["Norb", "The train set its clock by city HALL."], ["Ansel", "Did it?"], ["Norb", "So who's it coming from?"], ["Ansel", "Oh, dear."]],
 	[["Ansel", "A woman wanted hers to run slow. She said she wasn't done with the afternoon."], ["Norb", "What did you do?"], ["Ansel", "I took ten minutes off the front. She sent me a pie."]],
 	[["Norb", "Daylight saving. Where does the hour GO?"], ["Ansel", "I keep it in the back."], ["Norb", "I KNEW it."], ["Ansel", "That was a joke, son."], ["Norb", "That's what they'd TELL you to say."]],
 	[["Ansel", "My father wound every clock in here on a Sunday. It took him till Monday."], ["Norb", "And then?"], ["Ansel", "Then it was nearly Sunday."]]]
-const LATE := ["I set off early. I got so far ahead of myself that I had to wait for me.", "The clock by my bed said six. It's said six since April. I like it.", "I stopped for a turtle. He was crossing. We went at his pace.", "I was on time. Then I came back for my hat.", "There was a very good cloud.",
+const LATE := ["I left early. I got so far ahead of myself that I had to wait for me.", "The clock by my bed said six. It's said six since April. I like it.", "I stopped for a turtle. He was crossing. We went at his pace.", "I was on time. Then I came back for my hat.", "There was a very good cloud.",
 	"I met a man who asked me the time. I said, \"How long have you got?\" He had an hour.", "I got here at ten. I couldn't find the key. It was in the door. I'd been in for an hour.", "My wife said, \"You'll be late.\" I didn't like to make a liar of her.", "I wound the rooster. He's not one of mine. He's a real rooster. It took a while.",
 	"I came the pretty way. There isn't one. I had to look.", "I dreamed I was here already. I'd done half the day.", "I'm not late. I've been thinking about it, and I'm just very early for tomorrow."]
 const LATE_NORB := ["That's... that ADDS UP.", "I've got one like that.", "You did the right thing.", "I'd have gone back for the hat TWICE.", "What kind of cloud? ...No. You're right. You had to be THERE."]
@@ -44,16 +44,16 @@ static func uses(s: Story, id: String) -> bool:
 	match id:
 		"sh_bench": await Shops.work(s, "ck", Hands.new(), ["Well, they're all going. They're not going to the same PLACE.", "That's close. Close is all time ever is.", "All on the dot! I've never seen that. I don't think I LIKE it."])
 		"sh_tall": await Shops.buy(s, "granddad")
-		"sh_wall": g.bark(Fresh.of(["Twelve of them say it's %s. That's not a time. That's a GANG." % Shops.clock(float(1 + int(G.hour + 4.0) % 11)), "There's one going backwards. It's not wrong. It's going to MEET us.", "I've averaged them. It's %s. It's right! It's right, and nobody KNOWS." % Shops.clock(floorf(clampf(G.hour, 1.0, 23.0))), "They all ticked at once. Just the one time. They've noticed me."]))
+		"sh_wall": g.bark(Fresh.of(["Twelve of them say it's %s. They've all agreed. I wasn't CONSULTED." % Shops.clock(float(1 + int(G.hour + 4.0) % 11)), "There's one going backwards. It's not wrong. It's going to MEET us.", "I've averaged them. It's %s. It's right! It's right, and nobody KNOWS." % Shops.clock(floorf(clampf(G.hour, 1.0, 23.0))), "They all ticked at once. Just the one time. They've noticed me."]))
 		"sh_card":
 			if not g.place.folk.has("Ansel"):
 				g.bark("\"BACK IN 5 MINUTES.\" He's not in. I'll give him SIX.")
 				return true
 			var n := Shops.num("ck_late")
-			await g.talk([["Norb", Fresh.of(["You were late this morning.", "The sign says five minutes. It's been up since I got here.", "Where WERE you?"])], ["Ansel", LATE[n % LATE.size()]], ["Norb", LATE_NORB[n % LATE_NORB.size()]]] + ([["Ansel", "That's all of them, son. I'll have to be late again tomorrow."]] if n == LATE.size() - 1 else []))
+			await g.talk([["Norb", Fresh.of(["You were late this morning.", "The sign says five minutes. It's been up since I got here.", "Where WERE you?", "I've been here since nine. I've been ON TIME, with nobody to see it."])], ["Ansel", LATE[n % LATE.size()]], ["Norb", LATE_NORB[n % LATE_NORB.size()]]] + ([["Ansel", "That's all of them, son. I'll have to be late again tomorrow."]] if n == LATE.size() - 1 else []))
 			Shops.add("ck_late")
 			G.save()
-		"lr_granddad": g.bark(Fresh.of(["It struck thirteen. I said, \"THANK you.\"", "It says it's ten past. It won't say ten past WHAT. I respect that.", "Mother came down. She said, \"Was that thirteen?\" I said, \"You COUNTED.\""]))
+		"lr_granddad": g.bark(Fresh.of(["It struck thirteen. I said, \"THANK you.\"", "It says it's ten past. It won't say ten past WHAT. That's all you'll get out of it.", "Mother came down. She said, \"Was that thirteen?\" I said, \"You COUNTED.\""]))
 		_: return false
 	return true
 

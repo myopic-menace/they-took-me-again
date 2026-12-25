@@ -17,7 +17,7 @@ const LOOKS := {
 const PLACES := {REALM: {"door": "gate", "zoom": 14.0, "clock": "THE REALM. PARKING UNTIL 5", "notes": [[28, 39, "The gate"], [28, 7, "The castle. It's PALLETS"], [44, 18, "The ring"], [11, 16, "The lists"], [12, 31, "Ye soup"], [28, 20, "The battle"]]}}
 const MEDALS := {"bd_death": ["Best Death", "It's a little gold man, lying DOWN.", "Die well, in the Realm."], "bd_bridge": ["None Shall Pass", "Nobody passed. One of them went AROUND.", "Hold the bridge in the Realm against eight in a row."], "bd_squire": ["Sworn Sword", "It's a foam one. I've sworn it's a REAL one.", "Beat all five in the ring."]}
 const CASES := [
-	{"id": "realm", "from": 2, "sticker": "cow", "post": ["BATTLE ENDS", "First casualty in eleven years", "The war in Upper Field is over. It began over a parking space. \"Somebody finally fell down,\" said the King, a dentist. \"It was beautiful. He went on for about four minutes.\" The field will be returned to the cows on Monday."], "title": "The Battle Of Upper Field", "lead": "There's been a WAR on, north of town. Every other weekend. For eleven years. And nobody's been hurt, and nobody's WON. That's not a war. That's a cover up.",
+	{"id": "realm", "from": 2, "sticker": "cow", "post": ["BATTLE ENDS", "First casualty in eleven years", "The war in Upper Field is over. It began over a parking space. \"Somebody finally fell down,\" said the King, a dentist. \"It was beautiful. He went on for about four minutes.\" The field will be returned to the cows on Monday."], "title": "The Battle Of Upper Field", "lead": "There's been a WAR on, north of town. Every other weekend. For eleven years. And nobody's been hurt, and nobody's WON. They stop for LUNCH. What kind of war's got a lunch?",
 		"stops": [
 			{"at": "@Kiran", "place": "pudding", "hint": "Kiran's got a van and a cape. He's at Circuit Barn.", "talk": [["Norb", "Why's there a cape on the photocopier?"], ["Kiran", "It's the Realm this weekend. It's like, we've got a field. We've got a king and everything."], ["Norb", "Who VOTED for him?"], ["Kiran", "He's got the van insurance. Do you want to come? We're one short."], ["Norb", "One WHAT short?"], ["Kiran", "So, everybody wants to be a knight."], ["Norb", "I'll be a KNIGHT."], ["Kiran", "We need a peasant, man."], ["Norb", "..."], ["Norb", "I'll go. As an OBSERVER. In a peasant's clothing."]], "story": "bd_muster"}],
 		"at": "pc", "place": "basement", "hint": "Write it up, on the computer. I've got grass in my HAT.", "talk": [["Norb", "Eleven years. Forty people. Four hundred thousand hits. Not one single DEATH."], ["Norb", "So how come it took a peasant to END it?"]],
@@ -40,14 +40,14 @@ const BRIDGE := [
 	["A Peasant", "I've got turnips to deliver."], ["The Other Peasant", "Did he get past? He's got my turnips."],
 	["A Tax Collector", "It's four percent. It's only FOUR PERCENT."], ["Somebody's Dad", "I'm just looking for the bathroom."],
 	["The Bard", "I'll be doing this in SONG."], ["The Front Of A Horse", "We're a horse."], ["The Back Of A Horse", "He went without me."],
-	["The King's Accountant", "This bridge has never made a penny."], ["A Dragon", "Roar. Mind the wing. It's rented."],
+	["The King's Accountant", "This bridge has never made a penny."], ["A Dragon", "Roar. Watch the wing. It's rented."],
 	["A Man Selling Swords", "Take that. Now, how did it FEEL? Fourteen dollars."], ["Three Goblins, One Coat", "We are one tall man."],
 	["Death", "It's Gary. From the parking."]]
 const TALK := {
 	"King Randall": [[["King Randall", "Hark! And when did you last have a cleaning?"], ["Norb", "I'm a PEASANT."], ["King Randall", "So, never."]], [["King Randall", "Heavy lies the crown. Porcelain lies better. I can do you a deal."]]],
-	"Sir Brenda": [[["Sir Brenda", "I drive the number nineteen. Forty kids. This is how I relax."]], [["Sir Brenda", "Nobody's ever knocked me down. I don't mean here. I mean GENERALLY."], ["Norb", "Is that good?"], ["Sir Brenda", "It gets samey."]]],
+	"Sir Brenda": [[["Sir Brenda", "I drive the number nineteen. Forty kids. This is how I relax."]], [["Sir Brenda", "I've never been knocked down. I don't mean here. I mean GENERALLY. I'm a big fella. People go AROUND."], ["Norb", "Is that good?"], ["Sir Brenda", "It gets samey."]]],
 	"Wizard Keith": [[["Wizard Keith", "LIGHTNING!"], [null, "pop"], ["Norb", "That's a tennis ball."], ["Wizard Keith", "It's a tennis ball if you don't BELIEVE."]], [["Wizard Keith", "I retired from the post office. Now I throw things at people and they thank me."]]],
-	"Goblin Phil": [[["Goblin Phil", "Eleven of us are goblins. We're all from the same firm. It's a team building thing."], ["Norb", "And has it built a TEAM?"], ["Goblin Phil", "We bit a client."]], [["Goblin Phil", "The paint's deductible."]]],
+	"Goblin Phil": [[["Goblin Phil", "Twelve of us are goblins. We're all from the same firm. It's a team building thing."], ["Norb", "And has it built a TEAM?"], ["Goblin Phil", "We bit a client."]], [["Goblin Phil", "The paint's deductible."]]],
 	"Lady Maureen": [[["Lady Maureen", "Peasant Three. You're standing in the moat."], ["Norb", "It's GRASS."], ["Lady Maureen", "It's a very dry moat."]], [["Lady Maureen", "Parking's a quest. Did you validate your quest?"]]],
 	"Greg": [[["Greg", "You can't see me."], ["Norb", "Your hand's on your HEAD."], ["Greg", "That's how you know."]], [["Greg", "I've been invisible since Saturday morning. Could you scratch my nose?"], ["Norb", "...Where IS it?"]]],
 	"Kiran": [[["Kiran", "I'm the bard. I've got, like, one song."], ["Norb", "Is it GOOD?"], ["Kiran", "It's the hold music from work."]]],
@@ -253,7 +253,7 @@ static func use(st: Story, id: String) -> bool:
 			if i >= 0 and i < to.size(): await st._travel(to[i][1], to[i][2])
 		"bd_vanhome":
 			if free: await st._travel("pudding", "circuit")
-			else: c.g.bark("It's got my good hat box in. I'm not leaving till it's OVER.")
+			else: c.g.bark("It's got my good hat box in it. I'm not leaving till it's OVER.")
 		"bd_lists": await c.again("joust", "The lists")
 		"bd_soup": await c.again("soup", "The soup run")
 		"bd_ringboard": await c.ring()
@@ -374,7 +374,7 @@ func _steps() -> Array:
 				if k >= 0.5:
 					box()["ring"] = maxi(int(box().get("ring", 0)), 1)
 					await talk([["Goblin Phil", "Hang on. I had a shield."], ["Norb", "You had a BRIEFCASE."], ["Goblin Phil", RING[0][5]]])
-				else: await talk([["Norb", "That hit my cloak. I haven't got a cloak. That hit where a cloak would BE."], ["Goblin Phil", "You'll fit right in."]])
+				else: await talk([["Norb", "That hit my cloak. I don't have a cloak. That hit where a cloak would BE."], ["Goblin Phil", "You'll fit right in."]])
 				s.done("bd_t1"),
 			"bd_lists": func() -> void:
 				if G.did("bd_t2"):
@@ -438,7 +438,7 @@ func _fall() -> void:
 	var k := await g.play(Death.new())
 	g.norb.pose = "lie"
 	Sound.play("cheer")
-	await talk([["Sir Brenda", "I got him! I GOT somebody!"], ["King Randall", "Eleven years!"], ["Wizard Keith", "I felt that. In my own turnip." if k > 0.6 else "He sort of folded. It was very honest."], ["Goblin Phil", "You know what? That last one got me as well."], [null, "pop"], ["Kiran", "Oh, that's way better. Me too. I'm dead."], ["Norb", "...Is it all right if I get UP?"], ["Sir Brenda", "Give me your hand."]])
+	await talk([["Sir Brenda", "I got him! I GOT somebody!"], ["King Randall", "Eleven years!"], ["Wizard Keith", "I felt that. In my own turnip." if k > 0.6 else "He sort of folded. It was very honest."], ["Goblin Phil", "You know what? That last one got me too."], [null, "pop"], ["Kiran", "Oh, that's way better. Me too. I'm dead."], ["Norb", "...Is it all right if I get UP?"], ["Sir Brenda", "Give me your hand."]])
 	g.norb.pose = "stand"
 	s.done("bd_fell")
 

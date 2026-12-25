@@ -24,23 +24,23 @@ const FOLK := {
 	"Mrs. Hendershot": {"lines": [[2, "How's your mother, dear?"], [0, "They've moved the bus stop. Two feet. I've measured."], [1, "Well. There we are, then."], [0, "I had a cat that could open the fridge."], [2, "And what is it you DO all day?"], [1, "Mm."]]},
 	"Joyce": {"food": 0.11, "eyes": 0.15, "hat": 0.13, "lines": [[0, "I fix elevators. There's two in the county."], [2, "Your profile said \"seeker\". Of what?"], [1, "So."], [0, "People don't look at you in there. They look at the numbers."], [2, "Is that hat wool?"], [0, "One time I was stuck with a tuba player. Four hours."], [1, "Good fries."], [2, "What do you do on a Friday?"]]},
 	"Bernard": {"food": 0.1, "eyes": 0.12, "hat": 0.19, "lines": [[0, "I keep the lighthouse."], [1, "It's three hundred miles to the sea."], [0, "Not one ship. Not on my watch."], [2, "Are you a boat man?"], [1, "Hm. Fog."], [0, "The bulb's the size of a pig. I call him Leonard."], [2, "What do you do about gulls?"], [1, "Aye."]]},
-	"Philippa": {"food": 0.12, "eyes": 0.21, "hat": 0.12, "lines": [[0, "I nap for the county. We came third."], [2, "What pillow are you on?"], [0, "It's all in the ankles, people don't know that."], [1, "...Sorry. I was off there."], [2, "Do you snore, or do you whistle?"], [0, "I once slept through a parade. I was in it."], [1, "Zz."], [2, "How do you relax?"]]},
+	"Philippa": {"food": 0.12, "eyes": 0.21, "hat": 0.12, "lines": [[0, "I nap for the county. We came in third."], [2, "What pillow are you on?"], [0, "It's all in the ankles, people don't know that."], [1, "...Sorry. I was off there."], [2, "Do you snore, or do you whistle?"], [0, "I once slept through a parade. I was in it."], [1, "Zz."], [2, "How do you relax?"]]},
 	"Ozzie": {"food": 0.19, "eyes": 0.15, "hat": 0.14, "lines": [[0, "I cry at funerals. They pay me. It's a real job."], [2, "Have you had anybody go lately?"], [1, "..."], [0, "I did three on Saturday. I was dry by the last one. I used an onion."], [2, "What makes you laugh?"], [0, "I can't watch the weather. There's always somewhere it's raining."], [1, "Nice booth."], [2, "Would you want a big one, or just family?"]]},
 }
 const CLUB := {
-	"Joyce": [["Joyce", "Seat's warm. I told them it's reserved. They asked who for, and I said \"a hat\"."], ["Norb", "You SAID that?"], ["Joyce", "Sit down, Norbert."]],
-	"Bernard": [["Bernard", "Evening. Clear tonight. You can see all the way to the mattress place."], ["Norb", "And no SHIPS?"], ["Bernard", "And no ships."], ["Norb", "Then it's WORKING."], ["Bernard", "...Nobody's ever put it like that."]],
+	"Joyce": [["Joyce", "Seat's warm. I told them it's reserved. They asked who for, and I said \"a hat\"."], ["Norb", "You said that?"], ["Joyce", "Sit down, Norbert."]],
+	"Bernard": [["Bernard", "Evening. Clear tonight. You can see all the way to the mattress place."], ["Norb", "And no ships?"], ["Bernard", "And no ships."], ["Norb", "Then it's WORKING."], ["Bernard", "...Nobody's ever put it like that."]],
 	"Philippa": [["Philippa", "Keep it down till the soup. I've got regionals."], ["Norb", "I've slept through four FIRE alarms."], ["Philippa", "...Do you want to be on a team?"]],
 	"Ozzie": [["Ozzie", "I'm off duty. If I well up, it's the mustard."], ["Norb", "Could you do me? If I went?"], ["Ozzie", "For you? No charge."], ["Norb", "..."], ["Norb", "That's the nicest thing anybody's ever SAID."]]}
 const CASES := [
-	{"id": "mlady", "from": 2, "sticker": "hat", "post": ["LOCAL MAN ASKED A QUESTION, WAITED", "Diner \"went quiet\"", "Witnesses at the Greasy Comet say a resident of Spoon Lane asked somebody how they were on Friday, and then didn't say anything. \"He just listened,\" said a waitress. \"I dropped a pie.\" His mother has bought three copies of this paper."], "title": "M'lady", "lead": "There's a word I say. It comes out by ITSELF. And now Mom's gone and put my name on a list.",
+	{"id": "mlady", "from": 2, "sticker": "hat", "post": ["LOCAL MAN ASKED A QUESTION, WAITED", "Diner \"went quiet\"", "Witnesses at the Greasy Comet say a resident of Maple Street asked somebody how they were on Friday, and then didn't say anything. \"He just listened,\" said a waitress. \"I dropped a pie.\" His mother has bought three copies of this paper."], "title": "M'lady", "lead": "There's a word I say. It comes out by ITSELF. And now Mom's gone and put my name on a list.",
 		"stops": [
-			{"at": "@Mom", "place": "pudding", "hint": "Mom's in the kitchen, and she's humming. She only hums when she's DONE something.", "talk": [["Mom", "Now don't be cross, honey. I put your name down."], ["Norb", "Down for WHAT?"], ["Mom", "Wanda's doing a singles supper. Friday. It's two for one on soup."], ["Norb", "I've got a very full SCHEDULE, mother."], ["Mom", "You've got it on the fridge, hon. It says \"watch the sky\"."], ["Norb", "And who'll be watching it, if I'm eating SOUP?"], ["Mom", "I'll pop out and look."], ["Norb", "..."], ["Norb", "You've got to look UP. Not just out."], ["Mom", "They want a few words about you, for the card. Go on. Be yourself. But a bit less."]], "story": "ml_card"}],
+			{"at": "@Mom", "place": "pudding", "hint": "Mom's in the kitchen, and she's humming. She only hums when she's DONE something.", "talk": [["Mom", "Now don't be mad, honey. I signed you up."], ["Norb", "Down for what?"], ["Mom", "Wanda's doing a singles supper. Friday. It's two for one on soup."], ["Norb", "I've got a very full SCHEDULE, mother."], ["Mom", "You've got it on the fridge, hon. It says \"watch the sky\"."], ["Norb", "And who'll be watching it, if I'm eating SOUP?"], ["Mom", "I'll run out and look."], ["Norb", "..."], ["Norb", "You've got to look UP. Not just out."], ["Mom", "They want a few words about you, for the card. Go on. Be yourself. But a bit less."]], "story": "ml_card"}],
 		"at": "pc", "place": "basement", "hint": "Write it up, on the computer. I've got a crumb trail and a NAPKIN.", "talk": [["Norb", "Every other time, I've said the word, and they've LEFT. Eleven out of eleven. The bus DRIVER left."], ["Norb", "This one stayed for pie. What did I do DIFFERENT?"]],
 		"q": ["It was the HAT", "I asked her something, and shut UP", "It was the soup"], "right": 1,
-		"wrong": ["It's the same hat. It's always been the same hat.", "", "Nobody's ever stayed for SOUP."],
-		"after": [["Norb", "I always go in with a SPEECH. I've got cards. There's a bit about steel."], ["Norb", "And I said \"what's it like, between floors?\" And then I didn't have a card for the next bit. So I just WAITED."], ["Norb", "She talked for eleven minutes. She did the noises. Nobody had ever ASKED her."], ["Norb", "..."], ["Norb", "I don't think it's a word for ladies at all. I think it's what I say when I'm scared somebody's going to say SOMETHING."]],
-		"truth": "It isn't the hat. It isn't the word, either. The word's just a door I shut, very POLITELY. If you leave it open, people come in and tell you about elevators.", "end": "Joyce serviced the one in the town hall. It's got three buttons, and the building's got two floors. The bottom one's worn right down. There's a tag: \"KEEP RUNNING. N.P.\""},
+		"wrong": ["It's the same hat. It's always been the same hat.", "", "The last fella left before the crackers."],
+		"after": [["Norb", "I always go in with a SPEECH. I've got cards. There's a bit about steel."], ["Norb", "And I said \"what's it like, between floors?\" And then I didn't have a card for the next bit. So I just WAITED."], ["Norb", "She talked for twenty minutes. She did the noises. Nobody had ever ASKED her."], ["Norb", "..."], ["Norb", "I don't think it's a word for ladies at all. I think it's what I say when I'm scared somebody's going to say SOMETHING."]],
+		"truth": "That word's a door I shut, very POLITELY. If you leave it open, people come in and tell you about elevators.", "end": "Joyce serviced the one in the town hall. It's got three buttons, and the building's got two floors. The bottom one's worn right down. There's a tag: \"KEEP RUNNING. N.P.\""},
 ]
 const GIFTS := ["Flowers. They're for a grave. It says so", "Jerky, with a bow on it", "A tiny fire extinguisher"]
 
@@ -96,7 +96,7 @@ static func hello(st: Story, who: String) -> bool:
 		[["Joyce", "It's Friday somewhere, Norbert. There's a seat."]],
 		[["Joyce", "They've got music in the new one at the bank. It's just the one song."], ["Norb", "WHICH song?"], ["Joyce", "Nobody's ever stayed in long enough."]],
 		[["Joyce", "You didn't say it."], ["Norb", "I swallowed it. It was a big one."]],
-		[["Joyce", "Bernard's asked if you can come and look at Leonard."], ["Norb", "The BULB?"], ["Joyce", "He doesn't ask just anybody."]]][int(box().get("n", 0)) % 4])
+		[["Joyce", "Bernard's asked if you can come and look at Leonard."], ["Norb", "The bulb?"], ["Joyce", "He doesn't ask just anybody."]]][int(box().get("n", 0)) % 4])
 	return true
 
 
@@ -152,7 +152,7 @@ func _steps() -> Array:
 			if G.did("ml_wrote"): return
 			await talk([["Norb", "Mom says: keep what's TRUE. Cut anything that sounds like a duel."]])
 			var k := await g.play(Card.new())
-			await talk([["Norb", "\"Norb. Thirty four. Likes: the sky. Good with a radio. Kind to birds.\""], ["Norb", "That's IT? That's all that's left?"], ["Norb", "...It's not a bad little fellow, is it?" if k > 0.6 else "It still says \"SWORN ENEMIES: SEE OVER\". That's fine. That's just HONEST."], [null, "ding"], ["Norb", "There's an ANSWER. There's one. Somebody's ANSWERED."], ["Norb", "\"I fix elevators. I've got questions about the hat. Joyce.\""], ["Norb", "..."], ["Norb", "QUESTIONS. She's GOOD."], ["Norb", "I don't know how to do ANY of this. I'm going to need lessons."]])
+			await talk([["Norb", "\"Norb. Thirty four. Likes: the sky. Good with a radio. Kind to birds.\""], ["Norb", "That's it? That's all that's left?"], ["Norb", "...It's not a bad little fellow, is it?" if k > 0.6 else "It still says \"SWORN ENEMIES: SEE OVER\". That's fine. That's just HONEST."], [null, "ding"], ["Norb", "There's an ANSWER. There's one. Somebody's ANSWERED."], ["Norb", "\"I fix elevators. I've got questions about the hat. Joyce.\""], ["Norb", "..."], ["Norb", "QUESTIONS. She's GOOD."], ["Norb", "I don't know how to do ANY of this. I'm going to need lessons."]])
 			s.done("ml_wrote")},
 		"after": func() -> void: await g.ui.fade(1.0, 0.5)},
 
@@ -174,13 +174,13 @@ func _steps() -> Array:
 				if G.did("ml_talk"):
 					await talk([["Mrs. Hendershot", "Ask her about her mother, dear. No. Don't."]])
 					return
-				await talk([["Norb", "Ida. How do you talk to PEOPLE?"], ["Mrs. Hendershot", "You're doing it now, dear."], ["Norb", "This doesn't count. You're a SOURCE."], ["Mrs. Hendershot", "When they're telling you something, hush. When they stop, ask. When they ask, tell them, and then STOP."], ["Norb", "Stop WHEN?"], ["Mrs. Hendershot", "Before the sword, dear."]])
+				await talk([["Norb", "Ida. How do you talk to people?"], ["Mrs. Hendershot", "You're doing it now, dear."], ["Norb", "This doesn't count. You're a SOURCE."], ["Mrs. Hendershot", "When they're telling you something, hush. When they stop, ask. When they ask, tell them, and then STOP."], ["Norb", "Stop when?"], ["Mrs. Hendershot", "Before the sword, dear."]])
 				var k := await g.play(Talk.new({"who": "Mrs. Hendershot"}))
 				await talk([["Mrs. Hendershot", "That was a chat, Norbert."] if k > 0.6 else ["Mrs. Hendershot", "You told me about steel twice, dear."], ["Norb", "How long did I go?"], ["Mrs. Hendershot", "Four minutes. I've got it in the book."], ["Norb", "That's a RECORD."]])
 				s.done("ml_talk"),
 			"@Kiran": func() -> void:
 				if G.did("ml_gift"):
-					await talk([["Kiran", "No returns, man. It's got a bow on."]])
+					await talk([["Kiran", "No returns, man. It's got a bow on it."]])
 					return
 				await talk([["Norb", "I need a gift. It's for a lady of the SHAFTS."], ["Kiran", "The what?"], ["Norb", "She fixes elevators."], ["Kiran", "That's so cool. Okay, so I've got three things."]])
 				var i := maxi(await ask(GIFTS), 0)
@@ -197,19 +197,19 @@ func _steps() -> Array:
 				if not g.place.folk.has(q[0]): g.place.person(q[0], q[1], q[2], q[3]),
 		"run": func() -> void:
 			g.ui.fade(0.0, 0.9)
-			await talk([["Wanda", "Evening, sugar. You're on four. She's early."], ["Norb", "Is that BAD?"], ["Wanda", "Breathe, hon. In as well."]]),
+			await talk([["Wanda", "Evening, sugar. You're on four. She's early."], ["Norb", "Is that bad?"], ["Wanda", "Breathe, hon. In too."]]),
 		"on": {
 			"@Wanda": func() -> void: await talk([["Wanda", "Soup's on the house if you ask her one question. That's my rule."]]),
-			"@Bernard": func() -> void: await talk([["Bernard", "I keep the lighthouse."], ["Norb", "WHAT lighthouse?"], ["Bernard", "Exactly."]]) if LastStreet.num("w_Bernard") == 0 else await talk([["Norb", "Who's WATCHING it?"], ["Bernard", "Leonard."], ["Norb", "...That's FAIR."]]),
+			"@Bernard": func() -> void: await talk([["Bernard", "I keep the lighthouse."], ["Norb", "WHAT lighthouse?"], ["Bernard", "Exactly."]]) if LastStreet.num("w_Bernard") == 0 else await talk([["Norb", "Who's watching it?"], ["Bernard", "Leonard."], ["Norb", "...That's FAIR."]]),
 			"@Philippa": func() -> void: await talk([["Philippa", "..."], ["Norb", "She's ASLEEP. She's got a fork in her hand."]]),
-			"@Ozzie": func() -> void: await talk([["Ozzie", "I'm so sorry."], ["Norb", "What FOR?"], ["Ozzie", "Habit."]]),
+			"@Ozzie": func() -> void: await talk([["Ozzie", "I'm so sorry."], ["Norb", "What for?"], ["Ozzie", "Habit."]]),
 			"@Joyce": _date},
 		"after": func() -> void: await g.ui.fade(1.0, 0.7)},
 
 	{"id": "ml_home", "aside": true, "no_cases": true, "place": "pudding", "spot": "porch", "turn": 90.0, "hour": 21.8, "goal": "Go in and tell Mom", "sub": "She's up. She's got the light on, and she's pretending to do the CROSSWORD.", "at": "@Mom", "need": ["ml_told"],
 		"run": func() -> void:
 			g.ui.fade(0.0, 0.8)
-			await talk([["Norb", "It's Friday next FRIDAY as well. I checked."]]),
+			await talk([["Norb", "It's Friday next FRIDAY too. I checked."]]),
 		"on": {"@Mom": func() -> void:
 			await talk([["Mom", "Well?"], ["Norb", "She did a cable for me. With her MOUTH. \"Wub, wub, wub, ting.\""], ["Mom", "That's lovely, hon."], ["Norb", "The \"ting\"'s the door."], ["Mom", "Is she your girlfriend?"], ["Norb", "No. She's my Friday."], ["Mom", "..."], ["Mom", "That's the best sort, honey."], ["Norb", "Did you look at the sky?"], ["Mom", "I looked every ten minutes. I wrote it down."], ["Norb", "...\"Seven ten. Dark. Seven twenty. Dark. Seven thirty. A plane, I waved.\""], ["Norb", "Mother. This is the best LOG I've ever read."]])
 			s.done("ml_told")},
@@ -230,9 +230,9 @@ func _date() -> void:
 	await talk([["Norb", "I've brought you a TRIBUTE."]] + [
 		[["Joyce", "\"In Loving Memory.\""], ["Norb", "He said he'd pick that OFF."], ["Joyce", "No, leave it. There was a pump I was very fond of."]],
 		[["Joyce", "It's jerky."], ["Norb", "It's got a BOW."], ["Joyce", "I've had flowers. You can't eat flowers in a shaft."]],
-		[["Joyce", "Is this a real extinguisher?"], ["Norb", "It'll do a CANDLE."], ["Joyce", "Nobody's ever brought me anything up to code before."]]][clampi(gift, 0, 2)])
+		[["Joyce", "Is this a real extinguisher?"], ["Norb", "It'll do a CANDLE."], ["Joyce", "...You had it INSPECTED?"]]][clampi(gift, 0, 2)])
 	var a := await g.play(Talk.new({"who": "Joyce"}))
-	await talk([["Joyce", "You're all right at this." if a > 0.6 else "You breathe a lot when you're thinking."], ["Norb", "I had LESSONS."], ["Wanda", "Two soups. Mind the spoons, they're hot."]])
+	await talk([["Joyce", "You're all right at this." if a > 0.6 else "You breathe a lot when you're thinking."], ["Norb", "I had LESSONS."], ["Wanda", "Two soups. Watch the spoons, they're hot."]])
 	var b := await g.play(Dinner.new({"who": "Joyce"}))
 	await talk([["Joyce", "You didn't get any on you. I did." if b > 0.6 else "You've got soup on your eyebrow."], ["Joyce", "So. The hat. Is there something under it?"], ["Norb", "..."], ["Norb", "Just the TOP of me."]])
 	var off := await ask(["Take it off", "\"It stays on. I'll tell you why.\""]) == 0
@@ -241,14 +241,14 @@ func _date() -> void:
 		Sound.play("pop")
 		await talk([["Joyce", "Huh."], ["Norb", "WHAT? What is it?"], ["Joyce", "Nothing. It's a head. It's a good one."], ["Norb", "It's COLD out there."], ["Joyce", "Put it back on, then. I only wanted to see if you would."]])
 		g.norb.wear(Game.norb_look())
-	else: await talk([["Norb", "I'm not hiding anything. It's just, when it's on, I know which one's ME."], ["Joyce", "I've got a wrench like that."], ["Norb", "...Do you take it to WEDDINGS?"], ["Joyce", "It's in the bag."]])
-	await talk([["Norb", "I had a card for this bit. It's about steel. I don't... I haven't got the card."], ["Norb", "What's it like? BETWEEN floors?"], ["Joyce", "..."], ["Joyce", "Nobody's ever asked me that."]])
+	else: await talk([["Norb", "I'm not hiding anything. It's just, when it's on, I know which one's ME."], ["Joyce", "I've got a wrench like that."], ["Norb", "...Do you take it to weddings?"], ["Joyce", "It's in the bag."]])
+	await talk([["Norb", "I had a card for this bit. It's about steel. I don't... I don't have the card."], ["Norb", "What's it like? BETWEEN floors?"], ["Joyce", "..."], ["Joyce", "Nobody's ever asked me that."]])
 	await g.ui.fade(1.0, 0.7)
 	g.lock()
 	await g.wait(0.6)
 	g.loose()
 	g.ui.fade(0.0, 0.7)
-	await talk([["Joyce", "...and THEN it goes \"ting\"."], ["Norb", "It KNOWS."], ["Joyce", "That's what I've always said! It knows!"], ["Wanda", "Hon, we've been closed a half hour."], ["Joyce", "Listen. Norbert. I'm not after a boyfriend. I told my sister I'd come."], ["Norb", "I told my MOM."], ["Joyce", "I just don't like eating on my own on a Friday."], ["Norb", "..."], ["Norb", "You can just SAY that?"], ["Joyce", "Same time next week?"], ["Norb", "M'l"], ["Norb", "...Yes. Yes, PLEASE."]])
+	await talk([["Joyce", "...and THEN it goes \"ting\"."], ["Norb", "It KNOWS."], ["Joyce", "That's what I've always said! It knows!"], ["Wanda", "Hon, we've been closed a half hour."], ["Joyce", "Listen. Norbert. I'm not after a boyfriend. I told my sister I'd come."], ["Norb", "I told my MOM."], ["Joyce", "I just don't like eating on my own on a Friday."], ["Norb", "..."], ["Norb", "You can just say that?"], ["Joyce", "Same time next week?"], ["Norb", "M'l"], ["Norb", "...Yes. Yes, PLEASE."]])
 	s.done("ml_ate")
 
 

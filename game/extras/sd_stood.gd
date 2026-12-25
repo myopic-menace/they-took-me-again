@@ -15,17 +15,17 @@ const LOOKS := {HIM: {"skin": "c08a66", "hair": "e4e0d8", "hair_style": "ring", 
 const FACTS := ["In every photograph ever taken, there's somebody missing. It's whoever's HOLDING it.", "Old cameras took so long that people had to hold still for a minute. That's why nobody's smiling. They're CONCENTRATING."]
 ## Where the camera was, what it's pointed at, where he's standing, what's on the back, and what Norb makes of it.
 const SHOTS := [
-	{"from": [96.5, 45.6], "to": [96.5, 29.5], "him": [92.2, 31.0], "back": "\"The square. Sunday.\"", "says": [["Norb", "It lines up. The statue, and the lamp, and the curb. She was standing right HERE."], ["Norb", "There's a man in it, by the statue. He's got an umbrella. Somebody's painted it YELLOW."], ["Norb", "He's not doing anything. That's always how it STARTS."]]},
-	{"from": [148.0, 99.6], "to": [148.0, 84.0], "him": [143.6, 90.6], "back": "\"City Hall. He's gone on ahead.\"", "says": [["Norb", "City Hall. Dead center. And there he IS again. Same man. Same umbrella."], ["Norb", "It isn't even RAINING."], ["Norb", "That's two. Once is a man with an umbrella. Twice is a man with an ASSIGNMENT."]]},
-	{"from": [274.5, 128.0], "to": [274.5, 114.0], "him": [277.6, 119.6], "back": "\"Waiting for the 9.\"", "says": [["Norb", "The bus station. He's at the bus station. He's waiting, or he's PRETENDING to."], ["Norb", "Three. He's in ALL of them. Everywhere she went, he was already THERE."], ["Norb", "Somebody was following her. And she got PROOF. ...I've got to tell her husband."]]},
-	{"from": [-102.0, 129.0], "to": [-102.0, 112.0], "him": [-98.9, 121.4], "back": "\"First day. His, not theirs.\"", "says": [["Norb", "The school. He's at the gate. He's got a lunch box."], ["Norb", "He's got a lunch box, and an umbrella, and his tie's crooked. He looks TERRIFIED."], ["Norb", "You wouldn't send a man like that to follow anybody. He'd need to be WALKED there."]]},
-	{"from": [8.6, 45.8], "to": [8.6, 32.0], "him": [11.9, 36.6], "back": "\"Nice house. He says one day.\"", "says": [["Norb", "That's..."], ["Norb", "That's MY house."], ["Norb", "He's looking at my HOUSE. It's got a different door. He's smiling at it."], ["Norb", "\"He says one day.\""], ["Norb", "..."], ["Norb", "He isn't following HER. She's the one with the CAMERA."]]},
+	{"from": [96.5, 45.6], "to": [96.5, 29.5], "him": [92.2, 31.0], "back": "\"The square. Sunday.\"", "says": [["Norb", "It lines up. The statue, and the lamp, and the curb. She was standing right HERE."], ["Norb", "There's a man in it, by the statue. He's got an umbrella. Somebody's painted it YELLOW."], ["Norb", "He's not reading. He's not eating. He's just STANDING there. I know a lookout when I see one. I AM one."]]},
+	{"from": [148.0, 99.6], "to": [148.0, 84.0], "him": [143.6, 90.6], "back": "\"City Hall. He's gone on ahead.\"", "says": [["Norb", "City Hall. Dead center. And there's a man with a yellow umbrella."], ["Norb", "It isn't even RAINING. So what's it FOR?"], ["Norb", "And look at his shoes. They're drier than the last one's. This isn't the same man. There's TWO of them."]]},
+	{"from": [274.5, 128.0], "to": [274.5, 114.0], "him": [277.6, 119.6], "back": "\"Waiting for the 9.\"", "says": [["Norb", "The bus station. There's ANOTHER one. That's three. Three men, one hat size, and they bought the umbrellas in BULK."], ["Norb", "One on the square, one on City Hall, one on the buses. That's every way out of town."], ["Norb", "It's a network. And one woman with a camera was the only person who KNEW. ...I've got to be careful how I tell her husband."]]},
+	{"from": [-102.0, 129.0], "to": [-102.0, 112.0], "him": [-98.9, 121.4], "back": "\"First day. His, not theirs.\"", "says": [["Norb", "The elementary school. \"First day. His, not theirs.\" That's number FOUR. And he's NEW."], ["Norb", "He's got a lunch box. His tie's crooked. He's looking at the gate like it's going to go off."], ["Norb", "They're training them HERE. They've got a whole intake. Somebody packed him a SANDWICH."], ["Norb", "...Who packs a sandwich for a spy?"]]},
+	{"from": [8.6, 45.8], "to": [8.6, 32.0], "him": [11.9, 36.6], "back": "\"Nice house. He says one day.\"", "says": [["Norb", "That's..."], ["Norb", "That's MY house."], ["Norb", "Number five's got my ADDRESS. He's right by the mailbox. \"He says one day.\" One day WHAT?"], ["Norb", "..."], ["Norb", "He's smiling at it. Nobody casing a house looks at the CURTAINS like that."], ["Norb", "\"HE says one day.\" Not \"they\". And the tie's crooked in this one, too. It's crooked the same WAY."], ["Norb", "...Oh, no."], ["Norb", "There's only ONE of him. And he isn't following anybody. She's the one with the CAMERA."]]},
 ]
 const NEAR := 2.2
 const AFTER := [
 	[[HIM, "I've put them up in the hall. In order. I go for a walk every morning, and I don't get wet."]],
 	[["Norb", "Did you ever get the house?"], [HIM, "We got a smaller one. She said the other had too much roof."], ["Norb", "It DOES. It leaks."], [HIM, "She'd have liked to know that."]],
-	[[HIM, "Would you take one of me, son? With the umbrella?"], ["Norb", "I haven't got a CAMERA."], [HIM, "That's all right. You just look, and I'll hold still."]],
+	[[HIM, "Would you take one of me, young man? With the umbrella?"], ["Norb", "I don't have a CAMERA."], [HIM, "That's all right. You just look, and I'll hold still."]],
 ]
 
 static var _prints := {} # {which: its picture}, made from the town when it's first wanted
@@ -52,7 +52,7 @@ static func note() -> Dictionary:
 
 static func got() -> Array:
 	var l: Array = []
-	for i in done(): l.append("%s There's a man in it. He's got a yellow umbrella." % SHOTS[i].back)
+	for i in done(): l.append("%s %s" % [SHOTS[i].back, ["One man, one yellow umbrella. A lookout.", "Man number two. Same umbrella. Drier shoes.", "Man number three. He's got the buses covered.", "Man number four. It's his first day. Somebody packed him a sandwich.", "It's my HOUSE. And it's all ONE man."][i]])
 	if out(): l.append("%s I haven't found where that one was." % SHOTS[done()].back)
 	return l
 
@@ -126,14 +126,14 @@ static func _clement(s: Story) -> void:
 		sub()["k"] = k + 1
 		await g.talk(AFTER[k % AFTER.size()])
 	elif Sides.at(SIDE.id) != Sides.ON:
-		await g.talk([[HIM, "Do you know this town, son?"], ["Norb", "I've been WATCHING it. For years."], [HIM, "Then maybe you can tell me what these are of. They were my wife's. Ida's. She always had a camera. She took hundreds."], [HIM, "And not one of me. I did ask. She'd say, \"I've got plenty of you.\" Then she'd laugh."],
-			["Norb", "There's something on the backs."], [HIM, "Oh, she wrote on everything. But I can't make out what she was pointing it AT. There's a street, and there's a bit of sky. My eyes aren't up to it."], ["Norb", "Then somebody's got to go and STAND there."], [HIM, "Would you? It's a lot of walking."], ["Norb", "Sir, this is what I'm FOR."]])
+		await g.talk([[HIM, "Young man. Would you step a little to the left?"], ["Norb", "WHY?"], [HIM, "You're standing in my wife's photograph."], ["Norb", "..."], ["Norb", "That's HERE. That's this BENCH. Who's been taking pictures of where I STAND?"], [HIM, "Estelle. She took hundreds. I've got five in my pocket, and I can't tell what a single one of them is of."],
+			["Norb", "Didn't you ASK her?"], [HIM, "I asked her why there weren't any of me. She'd say, \"I've got plenty of you.\" Then she'd laugh."], ["Norb", "There's something on the backs."], [HIM, "Oh, she wrote on everything. But there's a street, and there's a bit of sky, and my eyes aren't up to the rest."], ["Norb", "Then somebody's got to go and STAND there."], [HIM, "Would you? It's a lot of walking."], ["Norb", "Sir, this is what I'm FOR."]])
 		Sides.begin(g, SIDE.id)
-	elif out(): await g.talk([[HIM, "Any luck?"], ["Norb", ["I've only just STARTED.", "There's a man in one. I'm not worried YET.", "It's the same man. In BOTH of them. Did Ida have any enemies?", "Three out of three. Sir, are you sitting DOWN?", "I've got a new theory. I need the last one."][mini(done(), 4)]], [HIM, "She'd have liked you. She liked a person who stood still."]])
+	elif out(): await g.talk([[HIM, "Any luck?"], ["Norb", ["I've only just STARTED.", "There's a man in one. With an umbrella. It's probably NOTHING.", "There's TWO of them. In matching umbrellas. Did Estelle have any ENEMIES?", "It's a network. Three men, that I know of. Sir, put the umbrella down SLOWLY.", "There's a fourth. They've got a LUNCH program. Don't answer the door."][mini(done(), 4)]], [HIM, ["She'd have liked you. She liked a person who stood still.", "In this town? You'd be surprised how many there were.", "She wasn't fond of her hairdresser.", "I'm on a bench, son.", "I never do. It's generally for her."][mini(done(), 4)]]])
 	else:
 		g.lock()
-		await g.talk([["Norb", "They're not pictures of buildings."], [HIM, "No?"], ["Norb", "There's a man. He's in all five. He's always in the middle distance. He's got a yellow umbrella."], [HIM, "..."], [HIM, "I had a yellow umbrella."], ["Norb", "I KNOW."],
-			[HIM, "I used to walk on ahead. I never could walk slowly. She'd call out, \"Wait there!\" and I'd stop, and I'd stand about. I thought she was fixing her shoe."], ["Norb", "She did the umbrella in by HAND. With a tiny brush. So you'd be easy to find."], [HIM, "..."],
+		await g.talk([["Norb", "I had it down as five men, one umbrella supplier, and a TRAINING program."], [HIM, "My goodness. And is it?"], ["Norb", "It's one man. He's in all of them. He's never in the middle. He's got a crooked tie, and she's painted his umbrella yellow."], [HIM, "..."], [HIM, "It was black. The umbrella."], ["Norb", "She did it by HAND. With a tiny brush."],
+			[HIM, "I used to walk on ahead. I never could walk slowly. She'd call out, \"Wait there!\" and I'd stop, and I'd stand around. I thought she was fixing her shoe."],
 			[HIM, "I asked her for forty years, why there weren't any of me."], ["Norb", "They're ALL of you. She just put some town behind it."], [HIM, "..."], [HIM, "\"I've got plenty of you.\""], ["Norb", "There's hundreds, you said."], [HIM, "There's hundreds."], [HIM, "Well. I'd better get my glasses."]])
 		g.loose()
 		Sides.finish(g, SIDE.id)

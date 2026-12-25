@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs the game: moves Norb, finds what he can use, keeps the guards honest, and gives the story its verbs.
 
-const VERSION := "0.58.0"
+const VERSION := "0.63.2"
 const ZOOM := {"court": 11.5, "ohioland": 12.5, "museum": 12.5, "quest": 13.0, "airport": 13.0, "sim": 12.5, "noir": 10.5, "lint": 12.0, "plant": 12.5, "basement": 10.0, "noelbase": 10.0, "pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "fair": 14.0, "lanes89": 13.0, "dream": 11.5, "school": 12.5, "noel": 12.5, "noelroof": 13.0, "under": 12.0, "ship": 12.0, "audit": 14.0}
 static var me: Game
 
@@ -85,8 +85,8 @@ static func norb_look() -> Dictionary:
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
-		if playing and not tied(): # in the middle of a scene, the last save is the one to come back to
-			G.save()
+		if playing and not midway(): # in the middle of a scene, the last save is the one to come back to
+			G.save(true)
 		leave()
 	elif what == NOTIFICATION_APPLICATION_FOCUS_OUT and not robot: # he's looking at something else
 		pause()
@@ -182,6 +182,7 @@ func studio() -> void:
 
 
 func title(shown := true) -> void:
+	if G.due and playing: G.save(true) # that was the end of it
 	playing = false
 	busy = 0
 	_sitting += 1
@@ -419,10 +420,10 @@ func pause(why := "") -> void:
 		return
 	if not playing or get_tree().paused:
 		return
-	var midway := tied() # somebody's talking, or there's a game on: he can stop, but it isn't a place to save from
+	var held := midway() # somebody's talking, or there's a game on: he can stop, but it isn't a place to save from
 	get_tree().paused = true
 	ui.over.z_index = 1 # over whatever's being said, and over a title card
-	ui.hints.modulate.a = 0.0 # those buttons do nothing in here
+	ui.hint_box.modulate.a = 0.0 # those buttons do nothing in here
 	ui.heads.hide() # or it's read through the rows. ui.gd puts it back
 	var back := func() -> void:
 		get_tree().paused = false
@@ -433,7 +434,7 @@ func pause(why := "") -> void:
 	if G.did("files") and G.special == "" and G.hero == "Norb": rows.insert(rows.size() - 1, ["What's left to find", func() -> void: ui.over.add_child(_awake(Left.Page.new({"back": _shut}))), 0, "How far along everything is, with a hint for each."])
 	if Dossier.on():
 		var with := {"back": _shut}
-		if not midway: with["go"] = func(way: Array) -> void:
+		if not held: with["go"] = func(way: Array) -> void:
 			_shut()
 			back.call()
 			lead(way)
@@ -454,17 +455,17 @@ func pause(why := "") -> void:
 		rows.insert(1, ["Skip this bit", func() -> void:
 			back.call()
 			story.let_him_by(), 0, "Nobody stops him this time, and the story goes on."])
-	if not midway and story.now.has("leave"): # something he took on, and can put down
+	if not held and story.now.has("leave"): # something he took on, and can put down
 		rows.insert(1, [story.now.leave[0], func() -> void:
 			back.call()
 			story.now.leave[1].call()])
-	if not midway: rows.append(["Title screen", func() -> void:
-		if G.save(): _shut(); title()
+	if not held: rows.append(["Title screen", func() -> void:
+		if G.save(true): _shut(); title()
 		else: _not_kept(func() -> void: _shut(); _shut_now(); title()), 0, "It saves first."])
 	rows.append(["Quit", func() -> void:
-		if midway or G.save(): leave()
-		else: _not_kept(leave), 0, "It saves first." if not midway else "It picks up from just before this."])
-	var m := Mini.Menu.new({"head": "TAKING A BREATHER", "sub": why if why else "The game saves by itself." if not midway else "He'll hold that thought. If you quit, it picks up from just before this.", "back": back, "rows": rows})
+		if held or G.save(true): leave()
+		else: _not_kept(leave), 0, "It saves first." if not held else "It picks up from just before this."])
+	var m := Mini.Menu.new({"head": "TAKING A BREATHER", "sub": why if why else "The game saves by itself." if not held else "He'll hold that thought. If you quit, it picks up from just before this.", "back": back, "rows": rows})
 	m.process_mode = Node.PROCESS_MODE_ALWAYS
 	ui.over.add_child(m)
 
@@ -607,7 +608,9 @@ func go(which: String, spot: Variant, turn := 45.0, quick := false) -> void:
 
 
 ## What's playing here at this hour.
-func tune() -> String: return place.tune if place.key not in ["pudding", "up_town"] or Hours.light(hour) else "night"
+func tune() -> String:
+	if story.now.has("tune") and place.key == story.now.place: return story.now.tune
+	return place.tune if place.key not in ["pudding", "up_town"] or Hours.light(hour) else "night"
 
 
 ## It's got dark, or light, while he was out in it.
@@ -670,6 +673,18 @@ func tied() -> bool:
 	return busy > 0 or story.parting or story.arriving or ui.going_dark() or story.between()
 
 
+var _quiet := 0.0 # how long it is that nothing's been going on
+
+## Whether something's begun and isn't over, so it's no moment to save. A scene can let go of him between two bits of it.
+func midway() -> bool:
+	return playing and (tied() or _quiet < 3.5 and (story._doing != "" or story._busy_enter))
+
+
+## At the computer, or a counter: a page he can be at for a long time, and each thing he does there is over when it's done.
+func at_a_page() -> bool:
+	return is_instance_valid(game_on) and not game_on.ended and is_page(game_on) and not ui.talk.visible
+
+
 ## And another. If he can walk about, he ought to be able to see where: somebody went through a door and never put the lights on.
 var _black := 0.0
 func _lights_on(dt: float) -> void:
@@ -713,10 +728,11 @@ func _let_go(dt: float) -> void:
 	_free_him()
 
 
-## Somebody's on the move near him who's part of what's going on, and not just passing by.
+## Somebody's on the move near him who's part of what's going on, and not just passing by. Whoever strolls about town by
+## themselves has "out" on them.
 func somebody_moves() -> bool:
 	for p: Variant in place.folk.values():
-		if is_instance_valid(p) and p is Person and p.speed > 0.0 and p.visible and not _abroad.has(p.get_instance_id()) and p.position.distance_to(norb.position) < 25.0 \
+		if is_instance_valid(p) and p is Person and p.speed > 0.0 and p.visible and not _abroad.has(p.get_instance_id()) and not p.has_meta("out") and p.position.distance_to(norb.position) < 25.0 \
 				and not life.crew.any(func(c: Dictionary) -> bool: return is_same(c.p, p)): return true
 	return false
 
@@ -756,7 +772,10 @@ func say(who: String, text: String, alias := "") -> void:
 	if who == "Goose": Flock.call_out(text)
 	var p: Person = norb if who == G.hero else (place.folk.get(who) if place else null)
 	if p:
+		ui.unbark(p)
 		p.talking = 0.2 + text.length() / ui.speed
+		p.act = Person.acting(text)
+	_heed(p)
 	if robot:
 		ui.finish_line()
 		_robot.count(text)
@@ -767,6 +786,15 @@ func say(who: String, text: String, alias := "") -> void:
 		if then != _sitting: await _never
 	if p and is_instance_valid(p):
 		p.talking = 0.0
+		p.act = ""
+	_heed(null)
+
+
+## Everybody close by looks at whoever's talking.
+func _heed(p: Person) -> void:
+	if place == null: return
+	for q: Variant in [norb] + place.folk.values():
+		if is_instance_valid(q) and q is Person: q.heed = p if p and q != p and q.position.distance_to(p.position) < 6.0 else null
 
 
 ## Several lines in a row: [who, words], [who, words]...
@@ -788,7 +816,11 @@ func ask(options: Array, first := 0) -> int:
 		var i := story.robot_pick(options)
 		ui._pick(i)
 		return i
-	return await ui.picked
+	if busy > 0: return await ui.picked
+	lock() # asked between two bits of a talk: he stands still for it, and no button hint pops up behind it
+	var got: int = await ui.picked
+	loose()
+	return got
 
 
 ## If somebody else was still in the middle of a line, they carry on, instead of waiting for a button that's gone.
@@ -990,7 +1022,7 @@ func leads(to: Array) -> bool:
 func lead(to: Array) -> void:
 	if not leads(to): return
 	errand = to
-	bark(Fresh.of(["The arrow knows. I've had a WORD with it.", "Right. I've got a heading. I've got a PURPOSE.", "On foot. It's how the pigeons did it."]))
+	bark(Fresh.of(["The arrow knows. I've had a WORD with it.", "Right. I've got a heading. I've got a PURPOSE.", "On foot. It's how the pigeons did it.", "Thataway. I'd have gone thataway ANYWAY.", "I'm not lost. I'm being ESCORTED.", "Follow the arrow. It hasn't lied to me YET.", "It's pointing at it. It's a bit rude, but it's CLEAR.", "All right. Lead on. Not too fast.", "I've got the coat, I've got the legs, I've got the direction. That's all three."]))
 
 
 func _still_going() -> bool:
@@ -1010,7 +1042,7 @@ func _errand() -> String:
 	var there: Variant = story.target(errand[1])
 	if there == null:
 		if tied(): return ""
-		bark(Fresh.of(["Not here. That's SUSPICIOUS.", "Gone OUT. Nobody said anything about going out."]))
+		bark(Fresh.of(["Not here. That's SUSPICIOUS.", "Gone OUT. Nobody said anything about going out.", "Not in. I'd have been in. I'm ALWAYS in.", "They were here. I can tell. There's a gap.", "Nobody. I had my opening line all ready.", "I've missed them. I've only missed them by an AFTERNOON."]))
 	if there == null or Vector2(there.x - norb.position.x, there.z - norb.position.z).length() < 2.6:
 		errand = []
 		return ""
@@ -1398,7 +1430,7 @@ func _lecture(dt: float) -> void:
 					var one: Person = napping.get_ref()
 					if one and one.pose == "asleep":
 						one.pose = "stand"
-						ui.bark(one, Fresh.of(["Huh? Yes. Fascinating.", "Mm? Is it over?", "I was resting my whole head."])))
+						ui.bark(one, Fresh.of(["Huh? Yes. Fascinating.", "Mm? Is it over?", "I was resting my whole head.", "Right. Right. The second thing you said.", "I'm with you. I was with you till \"actually\".", "No, no. Keep going. I've got my good ear shut.", "Is it still today?"])))
 
 
 # ================================================================ every frame
@@ -1417,6 +1449,8 @@ func _process(dt: float) -> void:
 		return
 	G.seconds += dt
 	free_for += dt
+	_quiet = 0.0 if tied() else _quiet + dt
+	if G.due and _quiet > 0.2 and not midway(): G.save(true)
 	Sound.air(_air(), 1.0 if weather.amount < 0.3 else 0.35)
 	_puffing = false
 	Bike.watch(self, dt)
@@ -1445,9 +1479,9 @@ func _process(dt: float) -> void:
 		Extras.tick(self, dt)
 		Pace.tick(self, dt)
 	_kept += dt
-	if _kept > 60.0 and not tied() and G.special == "" and not story._busy_enter: # in case the lights go out
+	if _kept > 60.0 and not midway() and G.special == "": # in case the lights go out
 		_kept = 0.0
-		G.save()
+		G.save(true)
 	_medal += dt
 	if _medal > 7.0 and not tied() and G.special == "":
 		_medal = 0.0
@@ -1516,7 +1550,7 @@ func _move(dt: float) -> void:
 	if Settings.run_on and Input.is_action_just_pressed("g_run"): _running = not _running
 	if s.length() < 0.1 and route.is_empty(): _running = false
 	var run := (_running if Settings.run_on else Input.is_action_pressed("g_run")) and not norb.sneaking
-	run = run and G.fizz > 0.05 and Wind.can(self)
+	run = run and (G.fizz > 0.05 or G.hero != "Norb") and Wind.can(self)
 	if Bike.on:
 		Bike.ride(self, dt, run)
 		return
@@ -1564,6 +1598,7 @@ func _move(dt: float) -> void:
 		_idle = 0.0
 		if run and norb.speed > 2.8:
 			_puffing = true
+		if run and norb.speed > 2.8 and G.hero == "Norb": # nobody else runs on his soda
 			G.fizz = maxf(0.0, G.fizz - dt * 0.006 * Traits.thirst() * Moods.running() * (1.0 - Traits.level("cardio") * 0.05))
 			Traits.learn("cardio", dt * 0.25)
 		if norb.sneaking and norb.speed > 0.5:
@@ -1711,8 +1746,13 @@ func use(id: String) -> void:
 
 func _moods(dt: float) -> void:
 	_mood_t -= dt
+	if G.hero != "Norb": # how he's doing keeps till he's back
+		if _mood_t <= 0.0:
+			_mood_t = 0.5
+			ui.show_moods([])
+		return
 	if norb.pose in ["sit", "type"]:
-		Traits.learn("sit", dt * 0.4)
+		Traits.learn("sit", dt * 0.4, busy == 0) # he learns it all the same, but not out loud in the middle of a scene
 	G.fizz = maxf(0.0, G.fizz - dt / 1500.0 * Traits.thirst())
 	var out := place.sky and not place.snow and place.key == "pudding" and place.inside < 0 and hour > 8 and hour < 18.5 and weather.amount < 0.3
 	if weather.soaked(): _damp = minf(1.0, _damp + dt / 25.0)
@@ -1840,7 +1880,7 @@ func photo() -> void:
 	loose()
 	if them:
 		G.looked["shot_" + them.who] = true
-		bark(Fresh.of(["Got you. For the FILE.", "Don't move. Too late. You moved.", "Say \"disclosure\".", "That's going on the line.", "Hold still. Holding still is ALSO suspicious."]))
+		bark(Fresh.of(["Got you. For the FILE.", "Don't move. Too late. You moved.", "Say \"disclosure\".", "That's going on the line.", "Hold still. Holding still is ALSO suspicious.", "You blinked. That's fine. That's EVIDENCE of blinking.", "One for me, and one for the drawer.", "That's your good side. I've got files on the other one.", "Lovely. I mean, NOTED.", "Look natural. ...No. More natural than THAT."]))
 		var back: String = Photos.SAYS.get(them.who.get_slice(",", 0), "")
 		if back != "":
 			await get_tree().create_timer(2.2, false).timeout
@@ -1848,15 +1888,18 @@ func photo() -> void:
 				bark(back, them)
 		if story.now.get("id", "") == "photos": ui.toast("People don't count, for this", story.still_odd(), UI.AMBER)
 	elif hit == "":
-		bark(Fresh.of(["Nothing weird. Which is weird.", "A photo of normal. For comparison.", "My thumb. A classic."]))
+		bark(Fresh.of(["Nothing weird. Which is weird.", "A photo of normal. For comparison.", "My thumb. A classic.", "That's going in the album. Under \"Miscellaneous, Calm\".", "I took it in case. You never know what's going to have BEEN something.", "It's a bit of sky, and some of my hat.", "I had the light behind me. And in front of me. It was DAYTIME.", "Nice. Boring. That's how you'd hide something.", "I'll keep it. Somebody might ask what today LOOKED like."]))
 		if story.now.get("id", "") == "photos": ui.toast("Something ODDER than that", story.still_odd(), UI.AMBER)
 	elif hit in G.photos:
 		bark("That one never came out. NOW it's come out." if new and im else "I have that one. From the same angle. With the same thumb.")
 	else:
 		G.photos.append(hit)
 		G.cred += 1
-		ui.toast("Oddity %d of %d" % [G.photos.size(), Story.ODDITIES.size()], Story.ODDITIES[hit], UI.AMBER)
-		if G.photos.size() == 1:
+		# while the story wants three, that's all he's told. The other seventeen can wait till he's got them
+		var three: bool = story.now.get("id", "") == "photos"
+		ui.toast("Photo %d of 3" % G.photos.size() if three else "Oddity %d of %d" % [G.photos.size(), Story.ODDITIES.size()], Story.ODDITIES[hit], UI.AMBER)
+		if not three and G.photos.size() < 6 and not G.looked.has("own_photos"):
+			G.looked["own_photos"] = true
 			ui.toast("Your own photos", "They go in the coat (%s), and they dry on a line in the basement. People count too." % Controls.key("bag"))
-		bark("Got it. In focus and everything.")
+		bark(Fresh.of(["Got it. In focus and everything.", "Got it. You can hardly see my THUMB.", "That's a good one. That's EVIDENCE.", "Got it. It was holding still. That's suspicious on its own.", "Click. That's going on the string.", "Got it. Both eyes open, and one of them was MINE."]))
 		story.photographed(hit)

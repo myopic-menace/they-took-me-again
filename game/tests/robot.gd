@@ -23,7 +23,7 @@ var looked := {}
 var boxes: Array = []
 var standing_in := {} # who's in what, and for how many frames
 var quits := false
-var quit_at := ""
+var quit_at := {} # every moment he has quit at: once each, or two places in one step send him back and forth for good
 var film := "" # folder for pictures
 var lines := 0
 var aim := ""
@@ -493,7 +493,7 @@ func _press(a: String, down: bool) -> void:
 func _quit() -> void:
 	var was := [G.step_id, G.place, G.flags.duplicate(), G.items.duplicate(), g.story.cases_open(), g.norb.position]
 	Input.action_release("g_lecture")
-	G.save()
+	G.save(true)
 	g.title()
 	for i in 3: await get_tree().process_frame
 	g._continue()
@@ -592,6 +592,7 @@ func flail(m: Mini) -> void:
 	var score := [-1.0]
 	m.over.connect(func(s: float) -> void: score[0] = s)
 	while is_instance_valid(m) and score[0] < 0.0:
+		stuck = 0.0 # it's got a clock of its own
 		if n == 30 * 60: m.robot = true
 		if n == 30 * 120:
 			fail("a small game never ends: " + what)
@@ -671,7 +672,7 @@ func _again() -> void:
 			return
 		n += 1
 		print("AGAIN ", c.id)
-	if n != Story.ASIDES.size() + Extras.lists("ASIDES").size():
+	if n != Story.ASIDES.size() + Extras.lists("ASIDES").size() - 1: # nobody gets a second first go at the last case
 		fail("only %d missions" % n)
 		return
 	G.cases["tenth"] = -1
@@ -777,8 +778,10 @@ func _web() -> void:
 	for way in 3: # every chat, with the first, second and third thing he could say
 		for q: String in G.looked.keys():
 			if q.begins_with("im_"): G.looked.erase(q)
-		for ch in 8:
-			G.chapter = ch
+		for t: Array in Net.TALKS: G.flags.erase("case_" + (t[2] as String).trim_prefix("+"))
+		for ch in 9: # and once more with every case closed, for what they say about those
+			G.chapter = mini(ch, 7)
+			if ch == 8: for t: Array in Net.TALKS: if (t[2] as String).begins_with("+"): G.flags["case_" + (t[2] as String).substr(1)] = true
 			for b: Array in Net.BUDDIES:
 				while Net.open_talk(b[0]) >= 0:
 					var m := Net.Browser.new({"apps": [["", []], ["", []], ["", []], ["Web", []], ["Buddies", []]]})
@@ -916,14 +919,14 @@ func _daily() -> void:
 		if Daily.on() or Daily.done() != n + 1:
 			fail("it won't close: " + Daily.today_)
 			return
-		G.save()
+		G.save(true)
 		G.restore()
 	if G.daily.pages.size() != Daily.PAGES.size(): fail("only %d pages in two rounds" % G.daily.pages.size())
 	for n in 6: # and old ones, from the pile
 		await g.go("basement", "room")
 		await g.story.use("daycal")
 		if not Daily.on() or G.daily.day == Daily.today_: fail("nothing in the pile")
-		G.save()
+		G.save(true)
 		G.restore()
 		for i in 4:
 			var at := Cases.next("daily")
@@ -1000,7 +1003,7 @@ func _petty() -> void:
 			fail("the drawer's stuck")
 			return
 		if n % 3 == 1: # saved, and picked up again
-			G.save()
+			G.save(true)
 			G.petty = {}
 			G.petty = G.saved().petty
 		var tries := 0
@@ -1192,8 +1195,8 @@ func _process(dt: float) -> void:
 		return
 	if quits and g.ui.over.get_child_count() == 0 and not g.story._busy_enter:
 		var sign_ := str([id, G.flags.size(), G.items, G.cases, G.place])
-		if sign_ != quit_at:
-			quit_at = sign_
+		if not quit_at.has(sign_):
+			quit_at[sign_] = true
 			set_process(false)
 			await _quit()
 			set_process(true)
@@ -1252,7 +1255,7 @@ func _process(dt: float) -> void:
 		return
 	var q: Dictionary = g.place.things[to]
 	if g._in_reach(to) < 90.0:
-		if id in ["lecture", "finish"] and to == g.story.goal_id():
+		if (id == "lecture" and to == g.story.goal_id()) or g.story.now.get("hold", "") == to:
 			if not Input.is_action_pressed("g_lecture"):
 				Input.action_press("g_lecture")
 			return
@@ -1267,5 +1270,5 @@ func _process(dt: float) -> void:
 		g.route = g.place.path(g.norb.position, q.at)
 		if g.route.is_empty():
 			fail("no way to %s from %s" % [to, g.norb.position])
-	if id not in ["lecture", "finish"]:
+	if id != "lecture" and not g.story.now.has("hold"):
 		Input.action_release("g_lecture")

@@ -20,7 +20,7 @@ const LOCKS := {
 		"shut": "Locked till it's dark. There's a note. \"KEY'S AT THE GOLF HUT, WITH ALL THE OTHER THINGS I'VE LOST.\"",
 		"got": "\"BOOTH\". It was on a nail, under a visor. That's where I'd keep a SECRET.", "open": "Nobody's in. It's just me and the Large Man."},
 	"transdoor": {"place": "hill", "in": Rect2(36, 13, 9, 8), "key": "transkey", "at": ["ky_trans", "ky_hook", 24.09, 11.6, 90, "Nail on the wall"],
-		"shut": "\"1,000 WATTS. KEEP OUT. KEY'S IN WITH THE RECORDS, LOU, WHERE YOU ALWAYS LEAVE IT.\" He writes to himself. I respect that.",
+		"shut": "\"1,000 WATTS. KEEP OUT. KEY'S IN WITH THE RECORDS, LOU, WHERE YOU ALWAYS LEAVE IT.\" He writes to himself. He's very POLITE to himself.",
 		"got": "It's warm. Everything in here's a bit WARM.", "open": "A thousand watts, and one lock. I'd have gone the other way around."},
 	"barndoor": {"place": "pudding", "in": Rect2(103, 25, 12, 10), "key": "barnkey", "at": ["ky_barn", "ky_peg", 115.6, 22.0, 0, "A key on a peg"], "hours": [21.0, 9.0], "empty": true,
 		"shut": "\"SHUT. SPARE KEY'S OUT BACK, BY THE DISH. IT GETS A BETTER SIGNAL THERE.\" That's just good SCIENCE.",
@@ -60,7 +60,7 @@ static func medal(id: String) -> bool: return id == "ky_all" and _keyed().all(fu
 
 
 static func left() -> Array:
-	return [["Locked doors", _keyed().filter(func(k: String) -> bool: return box().get("ever_" + k, false)).size(), _keyed().size(), "Try the handle. What's written on the door says where to look.", "Some doors are locked at some hours. There's always a key."]]
+	return [["Locked doors", _keyed().filter(func(k: String) -> bool: return box().get("ever_" + k, false)).size(), _keyed().size(), "Try the handle. What's written on the door says where to look.", "Some doors are locked at some hours. Most of them have a key, somewhere."]]
 
 
 ## Whether it's a time when that one's shut.

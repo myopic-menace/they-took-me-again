@@ -102,11 +102,11 @@ func steps() -> Array:
 			g.hush()
 			g.loose(),
 		"on": {
-			"@Different Lady": func() -> void: await talk([["Norb", "Excuse me. Have you just come out of there?"], ["Different Lady", "I have! Don't I look DIFFERENT?"], ["Norb", "...Different from WHAT?"], ["Different Lady", "My own husband won't know me!"], ["Norb", "..."], ["Norb", "They don't even HIDE it."]]),
+			"@Different Lady": func() -> void: await talk([["Norb", "Excuse me. Have you just come out of there?"], ["Different Lady", "I have! Don't I look DIFFERENT?"], ["Norb", "...Different from what?"], ["Different Lady", "My own husband won't know me!"], ["Norb", "..."], ["Norb", "They don't even HIDE it."]]),
 			"ap_sign": func() -> void: await talk([["Norb", "\"AIRPORT\". It's a bit over to the right. There's a pale patch next to it. Like there used to be something there."], ["Norb", "They've REMOVED something. Probably a warning."]]),
 			"ap_bush": func() -> void: await talk([["Norb", "There's something big in that hedge. It's got leaves on it. It's been there for years. ...It's not my hedge."]]),
 			"@Lorraine": func() -> void:
-				await talk([["Lorraine", "Hi, hon! Have you been in with us before?"], ["Norb", "Would I REMEMBER, if I had?"], ["Lorraine", "Some don't! They nod right off. So. Are we thinking about taking off today?"], ["Norb", "...Taking off WHAT?"], ["Lorraine", "Just a little. Or we can take it ALL off."], ["Norb", "I'm keeping my coat ON."],
+				await talk([["Lorraine", "Hi, hon! Have you been in with us before?"], ["Norb", "Would I remember, if I had?"], ["Lorraine", "Some don't! They nod right off. So. Are we thinking about taking off today?"], ["Norb", "...Taking off WHAT?"], ["Lorraine", "Just a little. Or we can take it ALL off."], ["Norb", "I'm keeping my coat ON."],
 					["Lorraine", "Most people do, for the first part. Any layers?"], ["Norb", "Two sweaters."], ["Lorraine", "And how long's it been since your last one?"], ["Norb", "I've never flown. I've been to SPACE. I've never FLOWN."], ["Lorraine", "Never?"], ["Lorraine", "...No. No, I can see that."], ["Lorraine", "I'll put you with the Captain. He's wonderful. Nobody's ever felt a THING."], ["Norb", "That's what worries me."], [null, "stamp"],
 					["Lorraine", "Go on through to Duane. He'll want your pockets empty. We had a man lean back on a fork."]])
 				g.place.unlock("ap_d2")
@@ -115,21 +115,21 @@ func steps() -> Array:
 	{"id": "ap_scan", "aside": true, "no_cases": true, "place": "airport", "back": "desk", "goal": "Get through security", "sub": "I've got nothing to hide. I've got a LOT of it.", "at": "@Duane", "need": ["ap_scanned"],
 		"cast": folk,
 		"on": {"@Duane": func() -> void:
-				await talk([["Duane", "Shoes on. Hat off."], ["Norb", "The hat STAYS."], ["Duane", "Everybody's hat comes off, sir. It's sort of the whole thing."], ["Norb", "Is that a THREAT?"], ["Duane", "Pockets on the belt. I'll call it out, you show it me."]])
+				await talk([["Duane", "Shoes on. Hat off."], ["Norb", "The hat STAYS."], ["Duane", "Everybody's hat comes off, sir. It's sort of the whole thing."], ["Norb", "Is that a threat?"], ["Duane", "Pockets on the belt. I'll call it out, you show it to me."]])
 				await g.play(Scan.new())
 				await talk([["Duane", "...That's a gnome."], ["Norb", "He's with me."], ["Duane", "And no liquids. The Captain likes to use his own."], ["Norb", "His own WHAT?"], ["Duane", "It's sort of a foam."], [null, "clunk"]])
 				g.place.unlock("ap_d3")
 				s.done("ap_scanned"),
-			"@Lorraine": func() -> void: await talk([["Lorraine", "Straight on, hon. Mind the hose."]])}},
+			"@Lorraine": func() -> void: await talk([["Lorraine", "Straight ahead, hon. Watch the hose."]])}},
 
 	{"id": "ap_lounge", "aside": true, "no_cases": true, "place": "airport", "back": "desk", "goal": "Find out what happens to them", "sub": "The departure lounge. Look at everything. Sit on NOTHING.", "at": _next_proof, "need": ["ap_enough"],
 		"cast": folk,
 		"on": {"ap_board": func() -> void: await _proof("ap_board", [["Norb", "\"2:15. TRIM. NOW BOARDING.\" Trim? Is that in WALES?"], ["Norb", "\"2:40. PERM. DELAYED.\" That's in Russia. I know that one."], ["Norb", "\"3:00. BANGS. CANCELED. SHE'D ONLY REGRET IT.\" ...That's a very HONEST airline."]]),
-			"@Mr. Olmstead": func() -> void: await _proof("@Mr. Olmstead", [["Norb", "Where are you headed?"], ["Mr. Olmstead", "Denver! Any minute now."], ["Norb", "When does it leave?"], ["Mr. Olmstead", "I got here in 1996."], ["Norb", "..."], ["Mr. Olmstead", "They do call me in. I sit down. A man asks about my vacation. I have a little nap. And when I wake up, I'm still HERE."], ["Mr. Olmstead", "But I feel TERRIFIC."], ["Norb", "How many times has this HAPPENED?"], ["Mr. Olmstead", "Every six weeks."]]),
+			"@Mr. Olmstead": func() -> void: await _proof("@Mr. Olmstead", [["Norb", "Where are you headed?"], ["Mr. Olmstead", "Denver! Any minute now."], ["Norb", "When does it leave?"], ["Mr. Olmstead", "I got here in 1996."], ["Norb", "..."], ["Mr. Olmstead", "They do call me in. I sit down. A man asks about my vacation. I have a little nap. And when I wake up, I'm still HERE."], ["Mr. Olmstead", "But I feel TERRIFIC."], ["Norb", "How many times has this happened?"], ["Mr. Olmstead", "Every six weeks."]]),
 			"ap_sweep": func() -> void: await _proof("ap_sweep", [["Norb", "It's HAIR. It's a whole heap. There's brown. There's gray. There's a bit that's BLUE."], ["Norb", "That's nine people. That's at LEAST nine people. And somebody's swept them into a CORNER."]]),
 			"ap_engines": func() -> void: await _proof("ap_engines", [["Norb", "Engines. Four of them. In a row. There's no plane. It's just the ENGINES."], ["Norb", "And there's a chair under each one. They make you sit UNDER it. With a MAGAZINE."], ["Norb", "This one's still warm."]]),
-			"@Mrs. Pell": func() -> void: await talk([["Mrs. Pell", "It's my daughter's wedding. I've told them, I want the works. I want to walk out of here a new WOMAN."], ["Norb", "What'll they do with the OLD one?"], ["Mrs. Pell", "Oh, good riddance to her."], ["Norb", "She KNOWS. She's PAID for it."]]),
-			"@Duane": func() -> void: await talk([["Duane", "I tried it once. In my lunch hour. I came out a redhead."], ["Norb", "..."]])}},
+			"@Mrs. Pell": func() -> void: await talk([["Mrs. Pell", "It's my daughter's wedding. I've told them, I want the works. I want to walk out of here a new WOMAN."], ["Norb", "What'll they do with the old one?"], ["Mrs. Pell", "Oh, good riddance to her."], ["Norb", "She KNOWS. She's PAID for it."]]),
+			"@Duane": func() -> void: await talk([["Duane", "I tried it once. On my lunch hour. I came out a redhead."], ["Norb", "..."]])}},
 
 	{"id": "ap_heads", "aside": true, "no_cases": true, "place": "airport", "back": "lounge", "goal": "Look behind \"STAFF ONLY\"", "sub": "Gate two. Nobody comes out of gate two.", "at": "ap_heads", "need": ["ap_caught"],
 		"cast": folk,
@@ -202,7 +202,7 @@ func steps() -> Array:
 		"on": {"ap_strip": func() -> void:
 				await g.play(Strut.new())
 				await _strut(),
-			"@Swan Lady": func() -> void: await talk([["Norb", "There's a SWAN on your head."], ["Swan Lady", "Thank you!"], ["Norb", "Is it OKAY?"]]),
+			"@Swan Lady": func() -> void: await talk([["Norb", "There's a SWAN on your head."], ["Swan Lady", "Thank you!"], ["Norb", "Is it okay?"]]),
 			"@Tall Paul": func() -> void: await talk([["Tall Paul", "It took nine hours. I can't get in my car."]])}},
 
 	{"id": "ap_hedge", "aside": true, "no_cases": true, "place": "airport", "spot": "hedge", "turn": 230.0, "hour": 22.0, "goal": "See what's in the hedge", "sub": "I ran until there wasn't any more runway. Then there was a hedge.", "at": "ap_bush", "need": ["ap_known"],
@@ -275,15 +275,15 @@ func _letter() -> void:
 	var c: Person = g.place.folk["Captain Marcel"]
 	g.face(g.norb, c)
 	await say("Captain Marcel", "It blew off in a storm. We kept meaning to put it back. Then people started turning up with SUITCASES.")
-	await say("Norb", "And you didn't TELL them?")
-	await say("Captain Marcel", "We gave them a wash and a magazine. They seemed so happy to sit down. Nobody's ever asked for their money back.")
+	await say("Norb", "And you didn't tell them?")
+	await say("Captain Marcel", "We gave them a wash and a magazine. They seemed so happy to sit down. One of them tipped. In a coin we can't lift.")
 	await say("Norb", "The ENGINES.")
 	await say("Captain Marcel", "Dryers.")
 	await say("Norb", "The HEADS.")
 	await say("Captain Marcel", "Wigs.")
 	await say("Norb", "There's a CONTROL TOWER.")
 	await say("Captain Marcel", "That's the big dryer. For weddings.")
-	await say("Norb", "What about the man from DENVER?")
+	await say("Norb", "What about the man from Denver?")
 	await say("Captain Marcel", "Mr. Olmstead. He's got lovely layers. We tried to tell him, in '98. He said he'd wait.")
 	await say("Norb", "...")
 	await say("Norb", "I've still never been on a plane.")

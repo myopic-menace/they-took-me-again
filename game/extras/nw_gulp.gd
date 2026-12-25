@@ -26,10 +26,10 @@ const POOL := [
 	["Wanda", "The grill's down and I've got four truckers. What've you got that's already COOKED?", "dog", "I'll put a leaf on it. They'll never know. They've never seen a LEAF."],
 	["Jogging Man", "Can't stop! Something cold! With a STRAW! I'll drink it on the MOVE!", "slush", "That's gone right to my EYES! Lovely!"],
 	["One Peterson", "The TV clicker's dead. He says he didn't do it. I know he did it. What does it EAT?", "battery", "He'll say it was working all along. He'll be so happy."],
-	["Ms. Quill", "The power's out at home. I'm on chapter eleven, Mr. Plunkett. Something with a FLAME.", "candle", "Quiet, warm, and it doesn't talk. You could learn from it."],
+	["Ms. Quill", "The power's out at home. I'm on chapter thirty, Mr. Plunkett. Something with a FLAME.", "candle", "Quiet, warm, and it doesn't talk. You could learn from it."],
 	["Bev", "I'm in the wrong state, hon. I've been in it since Tuesday.", "map", "Oh, Ohio's just the one I was IN. That's funny."],
 	["Night driver", "I need my hands. So, something I can eat with my KNEE. Long. Warm.", "dog", "That's the right shape. For a knee."],
-	["Mom", "Norbert? Is that YOU? ...I just came for something to put on your cereal, sweetie.", "milk", "Look at you, behind a counter. I'm not crying. It's the TUBES."],
+	["Mom", "Norbert? Is that YOU? ...I just came for something to put on your cereal, sweetie.", "milk", "Look at you, behind a counter. You've got a little pen."],
 	["Gary", "MY FLASHLIGHT WENT OUT AT FOUR. I DID THE SIX O'CLOCK ROUND BY FEEL.", "battery", "GOOD. IT'S GOOD. NOW I CAN SEE WHAT I TOUCHED."],
 	["Kiran", "Dude. I've got a tongue. I want it to be a different COLOR.", "slush", "Is it blue? It FEELS blue."],
 	["A Schoolboy", "Hello. I'm nine again. I've got a geography TEST. In the morning. At my school.", "map", "Thank you, mister. I'm going to pass \"where\"."],
@@ -50,7 +50,7 @@ var queue: Array = QUEUE
 
 
 func began() -> void:
-	await say([["Norb", "\"BE NICE. FIND OUT WHAT THEY WANT. PUT IT ON THE COUNTER.\""], ["Norb", "That's not a job. That's how you'd describe a CAT."]] if not again else [["Norb", "Night shift at the Gulp. The nod's coming back to me. You nod like THIS."]])
+	await say([["Norb", "\"BE NICE. FIND OUT WHAT THEY WANT. PUT IT ON THE COUNTER.\""], ["Norb", "You've just described a CAT."]] if not again else [["Norb", "Night shift at the Gulp. The nod's coming back to me. You nod like THIS."]])
 	if again:
 		queue = POOL.duplicate()
 		queue.shuffle()
@@ -90,7 +90,7 @@ func every(dt: float) -> void:
 	var was := left
 	left -= dt
 	if int(was) != int(left): _sign()
-	if was > 12.0 and left <= 12.0: g.bark("I haven't got all NIGHT. ...Well. I have.", who)
+	if was > 12.0 and left <= 12.0: g.bark("I don't have all NIGHT. ...Well. I do.", who)
 	if left <= 0.0:
 		slip("%s went away without anything." % queue[i][0])
 		g.bark("I'll try the other place.", who)
@@ -189,7 +189,7 @@ func used(id: String) -> bool:
 func _over() -> void:
 	g.ui.banner("", Color.WHITE)
 	if not again: await _merv()
-	else: await say([["Norb", ["That's everybody. My feet have gone FLAT. They've gone flat in the shape of a store.", "Six o'clock. Nobody's coming in. It's just me and the hot dogs. We've got an understanding.", "That's the lot. I said \"have a good one\" eight times. I meant about FIVE of them."][Workshop._next("nwgulpend", 3)]]])
+	else: await say([["Norb", ["That's everybody. My feet have gone FLAT. They've gone flat in the shape of a store.", "Six o'clock. Nobody's coming in. It's just me and the hot dogs. We've got an understanding.", "That's everybody. I said \"have a good one\" eight times. I meant about FIVE of them."][Workshop._next("nwgulpend", 3)]]])
 	await Nights.finish("gulp", slips)
 
 

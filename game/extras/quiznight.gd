@@ -21,7 +21,7 @@ const CASES := [
 		"at": "@Mom", "place": "pudding", "hint": "I've got to talk to Mom. She might have heard something. She hears EVERYTHING.", "talk": [["Mom", "How was the quiz, honey?"], ["Norb", "Somebody's been writing down what I SAY, Mother. For ELEVEN YEARS."], ["Mom", "Mm hm."]],
 		"q": ["It's Agnes. She's had the answers all along", "It's Gordy. He does the VOICE", "It's... YOU. You write them"], "right": 2,
 		"wrong": ["Agnes came to my baby shower, honey. She knitted you that hat.", "Gordy can't spell \"quiz\". He called to ask me.", ""],
-		"after": [["Mom", "Well. Somebody had to. Old Mr. Abbott gave it up, and they needed a hand."], ["Norb", "ELEVEN YEARS?"], ["Mom", "You come up for your dinner, and you tell me things. And I think, now, is that right? So I go to the library and I look it up."], ["Norb", "...And WAS it?"], ["Mom", "About half, honey."], ["Norb", "You only ever say \"mm hm\". I thought you weren't LISTENING."], ["Mom", "I was writing."]],
+		"after": [["Mom", "Well. Somebody had to. Old Mr. Abbott gave it up, and they needed a hand."], ["Norb", "ELEVEN YEARS?"], ["Mom", "You come up for your supper, and you tell me things. And I think, now, is that right? So I go to the library and I look it up."], ["Norb", "...And WAS it?"], ["Mom", "About half, honey."], ["Norb", "You only ever say \"mm hm\". I thought you weren't LISTENING."], ["Mom", "I was writing."]],
 		"truth": "Mom writes the quiz. For eleven years she's been writing down what I say at dinner, and going to check.", "end": "There's a shoebox on top of the fridge, with every card in it. The very first one says: \"N. says nobody listens to him.\" She's put FALSE."},
 ]
 ## The other tables: who's at them, how good they are, and which round they're best at.
@@ -264,12 +264,12 @@ static func hello(st: Story, who: String) -> bool:
 	var n := num("n")
 	match who:
 		"Gordy":
-			await c.talk([["Gordy", ["It's THURSDAY, it's the OTTER, and it's NORB!", "There's an envelope. There's ALWAYS an envelope.", "Grab a chair, friend. Mind the otter."][n % 3]]])
+			await c.talk([["Gordy", ["It's THURSDAY, it's the OTTER, and it's NORB!", "There's an envelope. There's ALWAYS an envelope.", "Grab a chair, friend. Watch the otter."][n % 3]]])
 			await c.sit()
-		"Agnes": await c.talk([[["Agnes", "I don't know much, dear. I've just been about for most of it."]], [["Norb", "How do you know about the MOON?"], ["Agnes", "I had a very good seat, dear. It was on the television."]], [["Agnes", "Don't rush. I never do. The clock's only a clock."]], [["Agnes", "I knew your grandmother. She was wrong about things too. It was lovely."]]][n % 4])
-		"Reginald": await c.talk([["Reginald", ["One doesn't GUESS, Norbert. One recalls.", "I came second in 1994. It was in the program."][n % 2]]])
+		"Agnes": await c.talk([[["Agnes", "I don't know much, dear. I've just been around for most of it."]], [["Norb", "How do you know about the moon?"], ["Agnes", "I had a very good seat, dear. It was on the television."]], [["Agnes", "Don't rush. I never do. The clock's only a clock."]], [["Agnes", "I knew your grandmother. She was wrong about things too. It was lovely."]]][n % 4])
+		"Reginald": await c.talk([["Reginald", ["One doesn't GUESS, Norbert. One recalls.", "I came in second in 1994. It was in the program."][n % 2]]])
 		"Hank", "Barb": await c.talk([[["Barb", "We do it for the nuts."], ["Hank", "They're free. All of them."]], [["Hank", "I put \"Belgium\" for all of them. One day it'll BE Belgium."]]][n % 2])
-		"Kyle", "Other Kyle": await c.talk([["Kyle", "We've got the one pencil."], ["Other Kyle", "It's my turn."]])
+		"Kyle", "Other Kyle": await c.talk([["Kyle", "We've got one pencil."], ["Other Kyle", "It's my turn."]])
 		_: return false
 	return true
 
@@ -336,12 +336,12 @@ func night(mate: String, first := false) -> bool:
 		if num("wins") <= 3: G.cred += 2
 		if "tr_fez" not in G.owned:
 			G.owned.append("tr_fez")
-			g.ui.toast("They've given me a FEZ", "It's for winners. It's in the wardrobe, with the others.", UI.GREEN)
+			g.ui.toast("They've given me a FEZ", "It's for winners. It's in the closet, with the others.", UI.GREEN)
 	if end > best and best > 0: g.ui.toast("My best yet: %d" % end, "It was %d. I'm getting SMARTER." % best, UI.GREEN)
 	g.loose()
 	_on = false
 	if not first:
-		await talk([["Gordy", "NORB! And a friend! I don't believe it! I REALLY don't!"], ["Agnes", "Well done, dear. I did leave you the hard ones."]] if won else [["Gordy", Fresh.of(["Good try, table five!", "Round of applause for the man in the hat!", "Same time next week, friend."])], ["Norb", Fresh.of(["The questions are BIASED. Against ANSWERS.", "I knew all of it. I just knew it LATER.", "My pencil was wrong."])]])
+		await talk([["Gordy", "NORB! And a friend! I don't believe it! I REALLY don't!"], ["Agnes", "Well done, dear. I did leave you the hard ones."]] if won else [["Gordy", Fresh.of(["Good try, table five!", "Round of applause for the man in the hat!", "Same time next week, friend."])], ["Norb", Fresh.of(["The questions are BIASED. Against ANSWERS.", "I knew all of it. I just knew it LATER.", "My pencil was wrong.", "I knew what they MEANT. They should've asked what they meant.", "We came close. Close is a kind of table."])]])
 	G.save()
 	return won
 
@@ -357,15 +357,15 @@ func _steps() -> Array:
 			await talk([["Ms. Quill", "Table five, Mr. Plunkett. Please don't touch the otter."], ["Norb", "He touched me FIRST."]]),
 		"on": {
 			"@Gordy": func() -> void:
-				await talk([["Gordy", "Welcome to the Loyal Order of the Otter! I'm Gordy! I'm your QUIZMASTER!"], ["Norb", "Who writes the questions, Gordy?"], ["Gordy", "No idea, friend. There's an envelope under the door, every Thursday. I just do the voice."], ["Norb", "And who WINS?"], ["Gordy", "Table One. Eleven years."], ["Norb", "Table One's an old LADY."], ["Gordy", "That's Agnes. She's ninety one."], ["Ms. Quill", "She was there for most of it, Mr. Plunkett."],
+				await talk([["Gordy", "Welcome to the Loyal Order of the Otter! I'm Gordy! I'm your QUIZMASTER!"], ["Norb", "Who writes the questions, Gordy?"], ["Gordy", "No idea, friend. There's an envelope under the door, every Thursday. I just do the voice."], ["Norb", "And who wins?"], ["Gordy", "Table One. Eleven years."], ["Norb", "Table One's an old LADY."], ["Gordy", "That's Agnes. She's ninety one."], ["Ms. Quill", "She was there for most of it, Mr. Plunkett."],
 					["Gordy", "Four rounds, ten points each. Then one last question, and you can bet on that. Stuck? Ask your friend. ONCE a round."]])
 				s.done("tr_told"),
-			"@Agnes": func() -> void: await talk([["Agnes", "Hello, dear. Are you Norbert? You've got tall. You'll do well tonight, I think. It's very much your sort of thing."], ["Norb", "What do you MEAN, my sort of thing?"], ["Agnes", "Have a nut."]]),
+			"@Agnes": func() -> void: await talk([["Agnes", "Hello, dear. Are you Norbert? You got tall. You'll do well tonight, I think. It's very much your sort of thing."], ["Norb", "What do you mean, my sort of thing?"], ["Agnes", "Have a nut."]]),
 			"@Reginald": func() -> void: await talk([["Reginald", "Norbert. I hear there may be a round on hats. I've had my hand up since six."]]),
 			"@Hank": func() -> void: await talk([["Hank", "We're just here for the nuts."]]),
 			"@Barb": func() -> void: await talk([["Barb", "We're just here for the nuts, hon."]]),
 			"@Kyle": func() -> void: await talk([["Kyle", "Trent's not coming. He said it was beneath him."], ["Other Kyle", "He's in the parking lot."]]),
-			"@Other Kyle": func() -> void: await talk([["Other Kyle", "Is it my go with the pencil?"]]),
+			"@Other Kyle": func() -> void: await talk([["Other Kyle", "Is it my turn with the pencil?"]]),
 			"@Ms. Quill": func() -> void: await talk([["Ms. Quill", "I'll take words, places and history. You take... the rest."]])}},
 
 	{"id": "tr_quiz", "aside": true, "no_cases": true, "place": ROOM, "back": "door", "goal": "Sit down at table five", "sub": "With Ms. Quill. Pencils up.", "at": "tr_sit", "need": ["tr_played"],
@@ -387,7 +387,7 @@ func _steps() -> Array:
 				if not G.did("tr_seen"):
 					await talk([["Agnes", "I'm just finding my other glove, dear."]])
 					return
-				await talk([["Norb", "Agnes. You've read every card there's been. Who IS it?"], ["Agnes", "I couldn't say, dear. But whoever it is thinks a great deal of somebody."], ["Norb", "How can you TELL?"], ["Agnes", "Well, you don't write down eleven years of a person if you're not fond of them."], ["Norb", "..."], ["Norb", "I need to ask my mother something."], ["Agnes", "I should think you do."]])
+				await talk([["Norb", "Agnes. You've read every card there's been. Who IS it?"], ["Agnes", "I couldn't say, dear. But whoever it is thinks a great deal of somebody."], ["Norb", "How can you tell?"], ["Agnes", "Well, you don't write down eleven years of a person if you're not fond of them."], ["Norb", "..."], ["Norb", "I need to ask my mother something."], ["Agnes", "I should think you do."]])
 				s.done("tr_hand")},
 		"after": func() -> void:
 			box()["open"] = true

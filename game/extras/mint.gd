@@ -103,12 +103,12 @@ const VEX := {
 	"look": ["Captain Vex. First run. 1989. He's got a cape. I can see a CORNER of the cape.", "There's a sticker. \"PRESS HERE TO HEAR VEX.\" Through the PLASTIC. Nobody's ever pressed it. Nobody EVER will.", "His little hand's up against the window. He isn't waving. It's the packaging.", "The back says there's a secret compartment. It doesn't say what's IN it. It just says there's ONE."],
 	"shake": ["Something rattled. Something in there's LOOSE. Is it him? Is it an accessory? Is it his FOOT?", "I'm not shaking it. I'm holding it, and I'M shaking.", "It rattled twice. There are supposed to be THREE accessories.", "It's stopped rattling. That's WORSE."],
 	"light": ["I can see a shape. It's him, or it's the instructions.", "If I hold it up to the bulb, there's a shadow that isn't on the LIST.", "He's facing the wrong way. He was facing the RIGHT way.", "I can read some of the leaflet. Backwards. It says \"MAY\". May WHAT?"],
-	"smell": ["1989. It smells of 1989. Carpet, and hope.", "I've got my nose on the seal. I'm not opening it. This is just what LOVE looks like.", "It's changed. It's getting fainter. He's running OUT."],
+	"smell": ["1989. It smells like 1989. Carpet, and hope.", "I've got my nose on the seal. I'm not opening it. This is just what LOVE looks like.", "It's changed. It's getting fainter. He's running OUT."],
 }
 const NEARLY := [
 	[["Norb", "I'm just resting my thumb on the flap."], ["Norb", "It's a thumb. It lives on my hand. It's allowed to rest."], ["Norb", "...NO."]],
 	[["Norb", "What if I opened it PERFECTLY? And closed it PERFECTLY?"], ["Norb", "There's a man in Dayton who tried that. He sells insurance now."]],
-	[["Norb", "The tape's lifting. By ITSELF. If it opened by itself, that's not ME."], ["Norb", "..."], ["Norb", "I've pressed it back down. I've never been so angry at my own hands."]],
+	[["Norb", "The tape's lifting. By ITSELF. If it opened by itself, that's not ME."], ["Norb", "..."], ["Norb", "I've pressed it back down. My thumbs aren't allowed in that room anymore."]],
 	[["Norb", "I could cut the BOTTOM. Nobody ever looks at the bottom."], ["Mom", "Everything all right down there, hon?"], ["Norb", "NOTHING'S HAPPENING, MOTHER."]],
 	[["Norb", "I had the dream again. I opened it. There was a smaller box."], ["Norb", "And in the smaller box there was a tiny ME. And he was holding a BOX."]],
 	[["Norb", "Think about it logically. He's a toy. Toys want to be played with. Everybody's seen that MOVIE."], ["Norb", "He's not a toy. He's an INVESTMENT. He doesn't want ANYTHING."]],
@@ -294,7 +294,7 @@ static func _pack(s: Story, k: int) -> void:
 	if first:
 		await g.talk([["Norb", "There'll be more. People drop things. People have always been CARELESS with what matters."], ["Norb", "And half this town's got a few at the back of a drawer. I'll ask. Politely. With my ELBOWS."]])
 		if g.place.key == "basement": _shelf(g.place)
-	else: g.bark(Fresh.of(["The gum's from 1989. I've left it in. It's a WITNESS.", "A double. That isn't a waste. That's CURRENCY.", "I opened that with my teeth. Like a gentleman.", "I know this ink. They only made that blue for ONE summer."]))
+	else: g.bark(Fresh.of(["The gum's from 1989. I've left it in. It's a WITNESS.", "A double. That isn't a waste. That's CURRENCY.", "I opened that with my teeth. Like a gentleman.", "I know this ink. They only made that blue for ONE summer.", "Nine commons, and a coupon. The coupon's from a DIFFERENT country.", "I sorted them by how they made me feel. Then by number.", "They've spelled \"gauntlet\" wrong. That's either a mistake, or it's RETIREMENT.", "I kept the wrapper flat. You never know. I've got forty of them, never knowing."]))
 	_all(s)
 
 
@@ -382,7 +382,7 @@ static func _fakes(s: Story) -> void:
 	var l := missing(1)
 	if l.is_empty(): return
 	gain(l[0])
-	await s.g.talk([["Norb", "There's a man on the forum who collects FAKES. \"GenuineGerry\". He says they're the only ones nobody's faked."], ["Norb", "Two of mine for one of his. I've never felt so dirty. Or so ORGANIZED."]])
+	await s.g.talk([["Norb", "There's a man on the forum who collects FAKES. \"GenuineGerry\". He says they're the only ones nobody's faked."], ["Norb", "Two of mine for one of his. It was a good trade. I've washed my hands TWICE."]])
 	s.g.ui.toast("%s (%d of %d)" % [CARDS[l[0] - 1][0], found(), CARDS.size()], "From GenuineGerry. It came in a sock.", Color("ffb070"))
 
 
@@ -785,14 +785,14 @@ class Binder extends Mini:
 		if Mint.have(n) == 0: return
 		if o.has("pick"):
 			if n in five: five.erase(n)
-			elif five.size() >= 5: said = "Five's the most. I've only got the ONE hand."
+			elif five.size() >= 5: said = "Five's the most. I've only got ONE hand."
 			elif Mint.cost(five + [n]) > Mint.MOST: said = "That's over %d. She's too GOOD for them." % Mint.MOST if n == 36 else "That's over %d points." % Mint.MOST
 			else: five.append(n)
 			Sound.play("bonk" if said != "" else "paper", -8.0)
 			Mint.box()["five"] = five.duplicate()
 		elif Mint.gild(n):
 			Sound.play("win")
-			said = "GOLD. He did it with a pen. It's a very GOOD pen."
+			said = "GOLD. He did it with a pen. I'd like to know where he got the PEN."
 			G.save()
 		elif not Mint.sub("gilt").has(str(n)):
 			said = "I need three spares for a gold edge. I've got %d." % Mint.spare()

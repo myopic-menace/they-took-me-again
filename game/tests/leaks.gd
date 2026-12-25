@@ -9,6 +9,7 @@ const TOWNS := ["pudding", "basement"]
 
 
 func _ready() -> void:
+	RealDays.now_ = "2026-03-03" # whatever day it really is: a holiday changes the town
 	g = load("res://main.tscn").instantiate()
 	add_child(g)
 	await _secs(1.0)
@@ -18,7 +19,7 @@ func _ready() -> void:
 	G.flags["after_in"] = true
 	G.place = "pudding"
 	G.step_id = "after"
-	G.save()
+	G.save(true)
 	var data := G.saved()
 	var plain := await _main(data)
 	var fresh := {} # each mode as it is with nothing before it
@@ -36,7 +37,7 @@ func _ready() -> void:
 			_same("%s, after %s" % [m, n], fresh[m], await _mode(m))
 	G.wipe() # and somebody else's game, not as far along
 	g.story.jump("beds")
-	G.save()
+	G.save(true)
 	var early := G.saved()
 	_forget_all()
 	var young := await _main(early)
@@ -67,6 +68,7 @@ func _main(data: Dictionary) -> Dictionary:
 	f.store_string(JSON.stringify(data))
 	f.close()
 	seed(7)
+	Overheard._look = 1e9 # the two on the sidewalk with a couch come and go by themselves
 	g._continue()
 	return await _look_and_leave(TOWNS)
 
@@ -94,7 +96,7 @@ func _look_and_leave(towns: Array) -> Dictionary:
 		if g.busy == 0: break
 		await _press()
 	if g.busy > 0: _no("still busy in %s" % G.step_id)
-	G.save()
+	G.save(true)
 	g.title()
 	await _secs(0.5)
 	d["on the title screen"] = _screen()

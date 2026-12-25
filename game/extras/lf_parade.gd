@@ -24,7 +24,7 @@ const WHO := [
 	[5.2, 0.65, "drum", {"skin": "a8704e", "hair": "2a2022", "hair_style": "bun", "glasses": "2a2a2a", "top": "c83a3a", "legs": "f4f0e8", "hat": "cap", "hat_c": "c83a3a", "tall": 0.95}],
 	[24.6, 0.0, "broom", {"skin": "ecc4a4", "hair": "d8d8d4", "hair_style": "ring", "top": "f0a030", "legs": "5a5a62", "belly": 0.3, "tall": 0.97}]]
 const FLOATS := [[10.4, "pudding"], [17.8, "hat"]]
-const SAID := ["That's a TUBA. You don't bring a tuba unless you want to cover up a NOISE.", "It's a parade. Everybody's looking at the road. So who's watching the BANK?", "They've closed a whole street, and nobody's said what it's FOR. I'm going to stand here and find out. With my hands OPEN."]
+const SAID := ["That's a TUBA. You don't bring a tuba unless you want to cover up a NOISE.", "It's a parade. Everybody's looking at the road. So who's watching the BANK?", "They've closed a whole street, and nobody's said what it's FOR. I'm going to stand here and find out. With my hands OPEN.", "There's a man twirling a stick. He's looking straight ahead. He's got a JOB, and it's a stick. I respect it.", "Everybody's waving at everybody. Nobody knows anybody. It's working ANYWAY.", "It's going about two miles an hour. That's my speed. I could be IN this."]
 const SAID_HAT := ["It's a HAT. It's a hat the size of a CAR. I've never felt so... REPRESENTED.", "They built a giant hat. MY kind of hat. That's either an honor, or it's a TRAP. I'd still get in it."]
 const CATCH := ["Got one. Butterscotch. That's a vote WINNER.", "That's MINE. I made eye contact with it.", "There was a child. He had plenty. I CHECKED.", "Peppermint. It's hard, it's loud, and it lasts. That's a good AGENT.", "It bounced off the hat. It still COUNTS."]
 
@@ -47,6 +47,7 @@ static func no_cars(p: Place, at: Vector3) -> bool: return not _on.is_empty() an
 
 
 static func tick(g: Game, dt: float) -> void:
+	if not _on.is_empty() and _on.p != g.place: _stop(g) # he's left town. The town stays as he left it, so it has to go now
 	if g.place.key != "pudding" or not there() or G.hero != "Norb":
 		return
 	if _on.is_empty() or not is_instance_valid(_on.p) or _on.p != g.place:
@@ -89,6 +90,8 @@ static func _stop(g: Game) -> void:
 	for c: Dictionary in _on.floats:
 		g.life.cars.erase(c)
 		if is_instance_valid(c.n): c.n.queue_free()
+	for q: Dictionary in _candy: if g.place != _on.p and is_instance_valid(q.n): q.n.queue_free()
+	if g.place != _on.p: _candy.clear()
 	Traffic.more_folk = PackedVector2Array()
 	_on = {}
 	_wait = 150.0 # and then it comes around again
@@ -97,10 +100,8 @@ static func _stop(g: Game) -> void:
 ## Called by Traffic.tick, so that it doesn't freeze while he's talking.
 static func step(g: Game, dt: float) -> void:
 	if _on.is_empty(): return
-	if not is_instance_valid(_on.p) or _on.p != g.place: # he's left town, and it's gone with it
-		for c: Dictionary in _on.floats: g.life.cars.erase(c)
-		Traffic.more_folk = PackedVector2Array()
-		_on = {}
+	if not is_instance_valid(_on.p) or _on.p != g.place or _on.floats.any(func(c: Dictionary) -> bool: return not is_instance_valid(c.n)): # he's been out of town: life.fill() has had the floats
+		_stop(g)
 		return
 	var me := g.norb.position
 	var room := true

@@ -15,14 +15,14 @@ const TAILS := ["LAW", "WAR", "SNACKS", "BONES"] # what each of them cares about
 const HUES := ["ffb870", "ff9ad0", "c8a080", "a8c0ff"]
 ## Who's raised it, what it is, then what carrying it does to each tail and what's said, then the same for not.
 const MOTIONS := [
-	["Princess", "That we bark at the vacuum BEFORE it starts.", [-1, 2, 0, 0], "A first strike. I've waited my whole LIFE.", [1, -2, 0, 0], "Then its blood's on YOUR paws. It hasn't got blood. It's got LINT."],
+	["Princess", "That we bark at the vacuum BEFORE it starts.", [-1, 2, 0, 0], "A first strike. I've waited my whole LIFE.", [1, -2, 0, 0], "Then its blood's on YOUR paws. It doesn't have blood. It's got LINT."],
 	["Gravy", "That everything is food until proven otherwise.", [-1, 0, 2, -1], "I've already eaten the paper it was written on.", [1, 0, -2, 1], "Even the couch? ...Even the corner of the couch?"],
 	["Mr. Business", "That a buried bone earns interest.", [0, 0, -1, 2], "In spring you'll dig up a bone and a QUARTER.", [0, 1, 1, -2], "Then what's in the ground is just... in the ground. I need to sit."],
 	["Buddy", "That \"sit\" means sit. Not \"nearly\".", [2, -1, -1, 0], "It's a hard law. It's a very low law.", [-2, 1, 1, 0], "Then we're all just... hovering."],
 	["Princess", "That the mailman be told in WRITING.", [1, -1, 0, 0], "He'll deliver it to HIMSELF. It's beautiful. I still want to use my mouth.", [-1, 1, 0, 0], "Good. Writing's for cats."],
 	["Gravy", "That we forgive the sprinkler.", [0, -2, 2, 0], "It only ever wanted to PLAY.", [0, 2, -1, 0], "It got me in the EAR, Gravy. It was AIMING."],
 	["Mr. Business", "That sticks over three feet be taxed.", [1, 0, -1, 1], "They can't get them through the gate, anyway.", [-1, 0, 1, -1], "It's chaos out there. There's a man with a BRANCH."],
-	["Gravy", "That nobody has to have a bath. Ever.", [-2, 1, 2, 0], "I'm going to roll in something, to celebrate. It's a fish.", [2, -1, -2, 0], "I'll go in the tub. But I won't LOOK at anybody."],
+	["Gravy", "That nobody has to take a bath. Ever.", [-2, 1, 2, 0], "I'm going to roll in something, to celebrate. It's a fish.", [2, -1, -2, 0], "I'll go in the tub. But I won't LOOK at anybody."],
 	["Princess", "That squirrels be tried in their absence.", [1, 1, 0, -1], "Guilty! All of them! I didn't even write down what FOR!", [-1, -1, 0, 1], "They're laughing at us. I can hear it. It's a CLICKING."],
 	["Mr. Business", "That one tennis ball equals two regular balls.", [0, 0, 0, 2], "The market's up! Somebody's fetched it! It's gone OVER THE FENCE!", [0, 0, 1, -2], "Then I'm ruined. It was all in FUZZ."],
 	["Buddy", "That circles be turned three times before lying down.", [2, 0, 0, -1], "Tradition. One for the bed, one for the dog, one for luck.", [-2, 0, 1, 1], "Two circles? What are we, HAMSTERS?"],
@@ -55,7 +55,7 @@ const MOTIONS := [
 const BALL := [
 	["The Clerk", "A standing item. THE BALL. Missing since October, 1994. Motion to keep looking.", "It wasn't just A ball. It was orange. It had a VOICE."],
 	["The Clerk", "THE BALL. A witness has come forward. He's very old. He saw a man throw it. In a tie.", "\"HE THREW IT UNTIL IT WAS DARK.\" It's in the minutes. It's underlined. She underlined it with her TEETH."],
-	["The Clerk", "THE BALL. A smell's been found, on the stump. It's thirty years old. It's solder. And sandwiches.", "...Norb? You've gone a funny color, for a man."],
+	["The Clerk", "THE BALL. A smell's been found, on the stump. It's twenty four years old. It's solder. And sandwiches.", "...Norb? You've gone a funny color, for a man."],
 	["The Clerk", "THE BALL. It got too dark to see it. He put his coat on. He put something in the POCKET.", "He didn't steal it. We'd like that in the minutes. He forgot he was holding it. It happens to all of us."],
 	["The Clerk", "THE BALL. Motion that somebody go and look in a certain tin, on a certain workbench.", "It's been on YOUR side of the hedge. All this time. We'd have asked, but you'd have had to understand us."]]
 
@@ -122,7 +122,7 @@ static func tin(s: Story) -> bool:
 	if at("ball") != 5 or at("ball_tin") > 0: return false
 	Workshop.put("ball_tin")
 	Sound.play("item")
-	await Workshop.say(s, [["Norb", "It's under the wingnuts. It's orange. It's got teeth marks in it. They're thirty years old."], ["Norb", "It goes \"SQUEE\". It's still got its VOICE."], ["Norb", "He must've found it in his pocket, when he got in. And he put it somewhere safe. So he could take it back."]])
+	await Workshop.say(s, [["Norb", "It's under the wingnuts. It's orange. It's got teeth marks in it. They're twenty four years old."], ["Norb", "It goes \"SQUEE\". It's still got its VOICE."], ["Norb", "He must've found it in his pocket, when he got in. And he put it somewhere safe. So he could take it back."]])
 	s.g.ui.toast("THE BALL", "There are five dogs behind a hedge who'd like a word about this.", UI.AMBER)
 	G.save()
 	return true

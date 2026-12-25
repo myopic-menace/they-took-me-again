@@ -200,18 +200,18 @@ func _ready() -> void:
 	warning.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9))
 	warning.add_theme_constant_override("shadow_outline_size", 8)
 	_place(warning, [0, 0, 1, 0], [0, 92, 0, 132])
-	hint_box = panel(Color(0.045, 0.045, 0.055, 0.86), Color(GREEN, 0.5), 5)
+	hint_box = panel(Color(0.045, 0.045, 0.055, 0.86), Color(GREEN, 0.5), 3)
 	var round_: StyleBoxFlat = hint_box.get_theme_stylebox("panel")
 	round_.set_corner_radius_all(24)
-	round_.content_margin_left = 14
-	round_.content_margin_right = 16
+	round_.content_margin_left = 10
+	round_.content_margin_right = 12
 	hint_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	hints = words("", 23, TEXT)
+	hints = words("", 17, TEXT)
 	hint_box.add_child(hints)
 	add_child(hint_box)
 	hint_box.modulate.a = 0.0
-	prompt = panel(Color(0.03, 0.03, 0.04, 0.86), Color(0.54, 1.0, 0.78, 0.6), 7)
-	prompt_label = words("", 21)
+	prompt = panel(Color(0.03, 0.03, 0.04, 0.86), Color(0.54, 1.0, 0.78, 0.6), 4)
+	prompt_label = words("", 17)
 	prompt.add_child(prompt_label)
 	add_child(prompt)
 	prompt.visible = false
@@ -583,6 +583,10 @@ func line_done() -> bool:
 
 ## `first` is the one that's picked out to begin with.
 func ask(options: Array, first := 0) -> void:
+	if not talk.visible and Engine.get_process_frames() - _hushed > 3: # it's not an answer to anybody, so nobody's last words are over it
+		_set_face(G.hero)
+		talk_name.text = ""
+		talk_text.text = ""
 	_asking = true
 	_asked_at = Time.get_ticks_msec()
 	_options = options
@@ -666,7 +670,11 @@ func note(lines: Array, ringed := -1) -> void:
 	notes.reset_size()
 
 
+var _hushed := -9 # the frame the box was last put away in
+
+
 func hush() -> void:
+	if talk.visible: _hushed = Engine.get_process_frames()
 	talk.visible = false
 	notes.visible = false
 	_asking = false
@@ -831,6 +839,12 @@ func bark(who: Node3D, text: String, c := TEXT, lift := 2.05) -> void:
 	var most := 540.0 if Settings.large else 420.0
 	l.custom_minimum_size.x = long if long <= most else minf(most, long / ceilf(long / (most - 20.0)) * 1.1 + 20.0) # lines about as long as each other, not one word left over
 	barks.append([who, l, (1.6 + text.length() * 0.062) * linger(), lift])
+
+
+## Nobody says two things at once: what was over their head goes when they start on a line of their own.
+func unbark(who: Node3D) -> void:
+	for b: Array in barks:
+		if b[0] == who: b[2] = minf(b[2], 0.25)
 
 
 ## How long what isn't waited for stays up. Unhurried is for everything, not only for talks.

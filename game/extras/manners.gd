@@ -6,7 +6,7 @@ extends RefCounted
 ## [whose house it is, what they say about their drawers, what they say when he walks in]
 const OWN := {
 	"norb": ["Mom", ["That's MY drawer, sweetie.", "If you're looking for a clean sock, that's not where I hide them.", "You could just ASK, hon.", "Put it back how you found it. I'll know."], []],
-	"ida": ["Mrs. Hendershot", ["I can see you, Norbert. I'm standing right HERE.", "That one's alphabetical. Mind the Ds.", "Third drawer sticks. Lift, and then pull.", "I'll be putting this in the book."],
+	"ida": ["Mrs. Hendershot", ["I can see you, Norbert. I'm standing right HERE.", "That one's alphabetical. Watch the Ds.", "Third drawer sticks. Lift, and then pull.", "I'll be putting this in the book."],
 		["Most people knock, Norbert.", "You let yourself in. {clock}. Noted.", "Feet, dear.", "The gnomes said you were coming."]],
 	"steve": ["Regular Steve", ["THAT IS WHERE I KEEP MY HUMAN THINGS.", "PLEASE LOOK. IT IS ALL NORMAL.", "YOU ARE SEARCHING. I ALSO ENJOY THIS."], ["WELCOME TO MY REGULAR HOUSE.", "YOU MAY ADMIRE THE LAMPS."]],
 	"cops": ["Sheriff Buckley", ["Son. That's police property. It's mostly crumbs, but it's police property.", "I'm going to look out of this window for a minute, Norbert.", "You need a warrant for that. I'd have to find the form."], []],

@@ -14,19 +14,19 @@ const ASKS := [
 		"lines": [["Dot", "You wrote that the streetlights are watching us."], ["Norb", "They come ON when it gets dark. Who TOLD them it was dark?"], ["Dot", "I've got a ladder, and a free afternoon. What do you want done to them?"]],
 		"say": ["\"Blindfolds.\"", "\"Give them EYES. So we know where they're looking.\"", "\"Little hats. Win them OVER.\""],
 		"then": [[["Dot", "All of them?"], ["Norb", "If you leave one, it'll tell the REST."]], [["Dot", "I've got a box of googly ones."], ["Norb", "Why?"], ["Dot", "It was cheaper than one eye."]], [["Dot", "Bribery."], ["Norb", "DIPLOMACY."]]],
-		"back": "Mrs. Hendershot", "moan": [[["Mrs. Hendershot", "Norbert, the streetlights have got their blindfolds on, and I can't see my gnomes. 9:14 PM. \"Something moved.\" 9:15. \"It was me.\""]], [["Mrs. Hendershot", "Norbert, there's a streetlight with eyes looking in at my bathroom."], ["Mrs. Hendershot", "I've started saying good night to it. I don't like how that feels."]], [["Mrs. Hendershot", "The wind had one of the little hats off, and put it on a dog. Now the streetlight's got nothing, and the dog won't give it back."]]]},
+		"back": "Mrs. Hendershot", "moan": [[["Mrs. Hendershot", "Norbert, the streetlights have got their blindfolds on, and I can't see my gnomes. 9:14 PM. \"Something moved.\" 9:15. \"It was me.\""]], [["Mrs. Hendershot", "Norbert, there's a streetlight with eyes looking in at my bathroom."], ["Mrs. Hendershot", "I've started saying good night to it. I don't like how that feels."]], [["Mrs. Hendershot", "The wind took one of the little hats, and put it on a dog. Now the streetlight's got nothing, and the dog won't give it back."]]]},
 	{"id": "water", "title": "The Water", "who": "Mrs. Hendershot", "ch": 3,
-		"lines": [["Mrs. Hendershot", "My tap's started ticking, Norbert. Is the water listening to us?"], ["Norb", "..."], ["Norb", "Who ELSE have you asked?"], ["Mrs. Hendershot", "Everybody. They all said, \"Ask Norbert.\""]],
+		"lines": [["Mrs. Hendershot", "My faucet's started ticking, Norbert. Is the water listening to us?"], ["Norb", "..."], ["Norb", "Who else have you asked?"], ["Mrs. Hendershot", "Everybody. They all said, \"Ask Norbert.\""]],
 		"say": ["\"Yes. So be POLITE to it.\"", "\"Only the HOT.\"", "\"No. It's TALKING. Nobody's listening.\""],
 		"then": [[["Mrs. Hendershot", "Should I wave?"], ["Norb", "It couldn't HURT."]], [["Mrs. Hendershot", "I knew it. I've never trusted a thing that steams."]], [["Mrs. Hendershot", "Oh, the poor thing. And I've been running it down the sink."]]],
 		"back": "Wanda", "moan": [[["Wanda", "Hon, I've got a line of people at my sink, saying \"after you\". To the SINK."], ["Wanda", "It's not going first, sugar. It never goes first."]], [["Wanda", "Nobody'll touch the hot. I've got forty people washing dishes in cold, and a coffee machine they call \"the snitch\"."]], [["Wanda", "They're all sitting around a hydrant with their heads on one side. Gus says it's told him about its childhood."]]]},
 	{"id": "birds", "title": "The Bird Question", "who": "Brad", "ch": 3,
 		"lines": [["Brad", "Bro. Kiran says that you say birds aren't real."], ["Norb", "I said SOME birds. I've got a chart."], ["Brad", "So what do we DO about it, bro? I've got a drill, and I'm really upset."]],
-		"say": ["\"Build them a charging station.\"", "\"Give them a complaints box.\"", "\"Give them a bus stop. See who LEAVES.\""],
+		"say": ["\"Build them a charging station.\"", "\"Give them a complaint box.\"", "\"Give them a bus stop. See who LEAVES.\""],
 		"then": [[["Brad", "Bro, what plug does a pigeon take?"], ["Norb", "You'll KNOW it when you see it."]], [["Brad", "What if they've got complaints about ME?"], ["Norb", "Then we'll finally have it in WRITING."]], [["Brad", "That's cold, bro."], ["Norb", "That's SCIENCE. It's always a bit cold."]]],
-		"back": "Ms. Quill", "moan": [[["Ms. Quill", "Mr. Plunkett. Nine people have asked me to charge their telephones on a pigeon."], ["Ms. Quill", "One of them says it worked."]], [["Ms. Quill", "I've emptied the birds' complaints box. There were forty one. It isn't all paper, Mr. Plunkett. Most of it isn't paper."]], [["Ms. Quill", "The birds are waiting at the bus stop. In a line. They let an old lady go first. It's better behaved than the library."]]]},
+		"back": "Ms. Quill", "moan": [[["Ms. Quill", "Mr. Plunkett. Nine people have asked me to charge their telephones on a pigeon."], ["Ms. Quill", "One of them says it worked."]], [["Ms. Quill", "I've emptied the birds' complaint box. There were forty one. It isn't all paper, Mr. Plunkett. Most of it isn't paper."]], [["Ms. Quill", "The birds are waiting at the bus stop. In a line. They let an old lady go first. It's better behaved than the library."]]]},
 	{"id": "sign", "title": "The Town Motto", "who": "Wanda", "ch": 4,
-		"lines": [["Wanda", "They're painting a new welcome sign, hon, and there's room for a motto. The old one was \"Mind The Step\"."], ["Norb", "What STEP?"], ["Wanda", "Exactly. So what do we say to people?"]],
+		"lines": [["Wanda", "They're painting a new welcome sign, hon, and there's room for a motto. The old one was \"Mind The Step\"."], ["Norb", "What step?"], ["Wanda", "Exactly. So what do we say to people?"]],
 		"say": ["\"NOTHING IS GOING ON.\"", "\"WE KNOW WHAT YOU DID.\"", "\"PLEASE COME IN. WE HAVE DIP.\""],
 		"then": [[["Wanda", "Won't that make them wonder?"], ["Norb", "It'll make the RIGHT ones wonder."]], [["Wanda", "What did they do?"], ["Norb", "THEY know."]], [["Wanda", "Oh, that's friendly."], ["Norb", "It's BAIT, Wanda. ...It's friendly bait."]]],
 		"back": "Sheriff Buckley", "moan": [[["Sheriff Buckley", "I've had sixty cars pull over at that sign, wanting to know what isn't going on."], ["Sheriff Buckley", "I told them I couldn't discuss it. I just meant I was on my lunch."]], [["Sheriff Buckley", "Eleven people have turned themselves in. ELEVEN. One of them drove here from Iowa. I've only got two cells, Norbert."]], [["Sheriff Buckley", "We're out of dip."], ["Norb", "..."], ["Sheriff Buckley", "There's a man at the town line with a carrot, and he's not leaving."]]]},
@@ -34,7 +34,7 @@ const ASKS := [
 		"lines": [["Gus", "I've been thinkin' about the week. There's somethin' wrong with it."], ["Norb", "FINALLY. I've been saying that for YEARS. Who decided on seven?"], ["Gus", "Mayor's said nothin' against it. So we can change it. What's it to be?"]],
 		"say": ["\"No more Mondays.\"", "\"TWO Saturdays.\"", "\"Everybody lies down at three o'clock.\""],
 		"then": [[["Gus", "What comes after Sunday?"], ["Norb", "A LONG Sunday."]], [["Gus", "One after the other?"], ["Norb", "One for DOING things. And one for saying you did."]], [["Gus", "Where?"], ["Norb", "Wherever they ARE, Gus. It's a matter of trust."]]],
-		"back": "Dot", "moan": [[["Dot", "There's no Mondays now, so nobody picks up the trash. It's a Monday thing. The trash thinks it's still Sunday."]], [["Dot", "Everybody's saying they'll do it on the second Saturday. I've got nineteen cars booked in for a day that I don't think is real."]], [["Dot", "It was three o'clock. I had a man on the pump. He lay down. The PUMP was still going."], ["Dot", "He looked happy, though."]]]}]
+		"back": "Dot", "moan": [[["Dot", "There's no Mondays now, so nobody picks up the trash. It's a Monday thing. The trash thinks it's still Sunday."]], [["Dot", "Everybody's saying they'll do it on the second Saturday. I've got nineteen cars down for a day that I don't think is real."]], [["Dot", "It was three o'clock. I had a man on the pump. He lay down. The PUMP was still going."], ["Dot", "He looked happy, though."]]]}]
 
 const MEDALS := {"townhall": ["Unelected Official", "They asked. I answered. It's all still there. You can SEE it from space.", "Settle all six of the town's big questions."]}
 
@@ -64,6 +64,7 @@ static func wants(id: String) -> bool:
 
 
 static func hello(s: Story, who: String) -> bool:
+	if not s.g.place.folk.has(who): return false # just gone home
 	var a := ready(who)
 	if a.is_empty(): return false
 	var g := s.g
@@ -71,7 +72,7 @@ static func hello(s: Story, who: String) -> bool:
 	g.face(g.place.folk[who], g.norb)
 	await s._case_talk(a.lines if n == 0 else a.moan[int(box().get(a.id + "_a", 0))])
 	g.lock()
-	var i := await g.ask(a.say if n == 0 else ["\"I STAND by it.\"", "\"...I'll put up a sorry.\""])
+	var i := await g.ask(a.say if n == 0 else ["\"I STAND by it.\"", "\"...I'll put up a SORRY.\""])
 	g.hush()
 	g.loose()
 	if n == 0:
@@ -206,6 +207,7 @@ static func robot(g: Game) -> void:
 	for c: Dictionary in Cases.LIST + Chores.LIST: G.cases[c.id] = -1
 	G.chapter = maxi(G.chapter, 4)
 	for id: String in Neighbors.TALES: Neighbors.box()[id] = 99
+	for k: String in Afters.CODA: Afters.box()["told_" + k] = 1
 	await g.go("pudding", "square")
 	for a: Dictionary in ASKS:
 		for who: String in [a.who, a.back]:

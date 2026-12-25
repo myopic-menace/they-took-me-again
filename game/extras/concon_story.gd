@@ -6,7 +6,7 @@ const TRENT := "Trent"
 const KYLE := "Kyle"
 const OTHER := "Other Kyle"
 const CANE := "Kyle With A Cane"
-const DAY := [["cc_nach", "Get nachos to your seat", "The panel's in Ballroom B. I'm not going in there UNFED.", "cc_nachos"], ["cc_comm", "Ask Captain Quasar a question", "Ballroom B. There's a microphone. I've got it all written DOWN.", "cc_mic"], ["cc_quizzed", "Beat Trent at the Quasar Quiz", "In the Hall of Quasar. The exhibits have got the ANSWERS on. Nobody else reads the signs.", "cc_quiz"]]
+const DAY := [["cc_nach", "Get nachos to your seat", "The panel's in Ballroom B. I'm not going in there UNFED.", "cc_nachos"], ["cc_comm", "Ask Captain Quasar a question", "Ballroom B. There's a microphone. I've got it all written DOWN.", "cc_mic"], ["cc_quizzed", "Beat Trent at the Quasar Quiz", "In the Hall of Quasar. The exhibits have got the ANSWERS on them. Nobody else reads the signs.", "cc_quiz"]]
 
 var c: ConCon
 var s: Story
@@ -42,7 +42,7 @@ func mark(flag: String, won: bool) -> void:
 func _steps() -> Array:
 	return [
 	{"id": "cc_line", "aside": true, "no_cases": true, "place": "concon", "spot": "back", "turn": 90.0, "hour": 8.0, "title": ["PUDDING COUNTY EXPO HALL. FRIDAY, 8 AM.", "ConCon"], "goal": "Get in the line", "sub": "It goes around the building. It goes around the building, and then it goes around ITSELF.", "at": func() -> String: return "@Walt" if not G.did("cc_lined") else "@Deb",
-		"need": ["cc_lined", "cc_badge"], "goals": [["cc_lined", "Get in the line", "Walt's at the back of it. The back's the only bit that's easy to FIND."], ["cc_badge", "Get a badge", "In through the blue doors. There's a DESK. There'll be a system."]],
+		"need": ["cc_lined", "cc_badge"], "goals": [["cc_lined", "Get in the line", "Walt's at the back of it. The back's the only part that's easy to FIND."], ["cc_badge", "Get a badge", "In through the blue doors. There's a DESK. There'll be a system."]],
 		"run": func() -> void:
 			g.lock()
 			g.ui.fade(0.0, 0.9)
@@ -83,11 +83,11 @@ func _steps() -> Array:
 			"cc_bus": func() -> void: g.bark("The shuttle's gone. It's just a sign with a view.")}),
 		"after": func() -> void: await g.ui.fade(1.0, 0.3)},
 
-	{"id": "cc_friday", "aside": true, "no_cases": true, "place": "concon", "spot": "lobby", "turn": 0.0, "hour": 11.0, "goal": "Fill a tote", "sub": "There's a table. It says FREE. I've gone a bit light headed.", "at": func() -> String: return "cc_tote" if not G.did("cc_toted") else "@Trent", "need": ["cc_toted", "cc_bet"],
-		"goals": [["cc_toted", "Fill a tote", "There's a table on the floor. It says FREE. I've gone a bit light headed."], ["cc_bet", "Somebody said something about your hat", "Four men. Four HATS. They're in the Hall of Quasar, and they're smirking.", "@Trent"]],
+	{"id": "cc_friday", "aside": true, "no_cases": true, "place": "concon", "spot": "lobby", "turn": 0.0, "hour": 11.0, "goal": "Fill a tote", "sub": "There's a table. It says FREE. I've gone light headed.", "at": func() -> String: return "cc_tote" if not G.did("cc_toted") else "@Trent", "need": ["cc_toted", "cc_bet"],
+		"goals": [["cc_toted", "Fill a tote", "There's a table on the floor. It says FREE. I've gone light headed."], ["cc_bet", "Somebody said something about your hat", "Four men. Four HATS. They're in the Hall of Quasar, and they're smirking.", "@Trent"]],
 		"run": func() -> void:
 			g.ui.fade(0.0, 0.6)
-			await talk([["Doug", "Hey! Norm! First time?"], ["Norb", "How does he know my... Yes. Yes. I'm Norm. I like SPORTS."], ["Doug", "Me neither! Free stuff's at the back!"]]),
+			await talk([["Doug", "Hey! Norm! First time?"], ["Norb", "How does he know my... Yes. Yes. I'm Norm. I like SPORTS."], ["Doug", "Me neither! Free stuff's at the back! And the other thing's behind the curtain, if you need it."], ["Norb", "WHAT other thing?"], ["Doug", "You'll know when you need it."]]),
 		"on": c.folk({
 			"cc_tote": func() -> void:
 				if G.did("cc_toted"):
@@ -95,7 +95,7 @@ func _steps() -> Array:
 					return
 				await talk([["Swag Lady", "One bag each. Whatever fits, you keep."], ["Norb", "WHATEVER fits?"], ["Swag Lady", "...You've done this before."], ["Norb", "I've packed a refrigerator, ma'am. I've packed it with the DOOR shut."]])
 				var k := await c.event("tote")
-				await talk([["Swag Lady", "I've never seen the bottom of this table. There's a drawing on it." if k >= 0.9 else "That's a good bag. That's a bag with some give in it."], ["Norb", "Eleven pens. None of them work. That's not a pen, that's a RELATIONSHIP."], [KYLE, "Nice fedora."], ["Norb", "..."], ["Norb", "WHO said that?"]])
+				await talk([["Swag Lady", "I've never seen the bottom of this table. There's a drawing on it." if k >= 0.9 else "That's a good bag. That's a bag with some give in it."], ["Norb", "Thirteen pens. None of them work. That's not a pen, that's a RELATIONSHIP."], [KYLE, "Nice fedora."], ["Norb", "..."], ["Norb", "WHO said that?"]])
 				s.done("cc_toted"),
 			"@Trent": func() -> void:
 				if G.did("cc_toted"): await _bet()
@@ -109,14 +109,14 @@ func _steps() -> Array:
 			return "cc_quiz",
 		"run": func() -> void:
 			g.ui.fade(0.0, 0.8)
-			await talk([["Kiran", "Morning, Norm. You talk in your sleep."], ["Norb", "What did I SAY?"], ["Kiran", "\"Trilby.\" About every ninety seconds. Steve wrote them down."], ["Norb", "Nachos. The panel. The Quiz. If I beat Trent at everything ELSE, he'll be soft by Sunday."]]),
+			await talk([["Kiran", "Morning, Norm. You talk in your sleep."], ["Norb", "What did I SAY?"], ["Kiran", "\"Trilby.\" About every ninety seconds. Steve wrote them down."], ["Norb", "There's a curtain, behind the comics. They go in LOUD. They come out QUIET. I logged nine of them yesterday. The knight went in TWICE."], ["Kiran", "That's just the, uh. You should go in, man."], ["Norb", "That's what they'd WANT. Later. When it's dark."], ["Norb", "First, nachos. The panel. The Quiz. If I beat Trent at everything ELSE, he'll be soft by Sunday."]]),
 		"on": c.folk({
 			"cc_nachos": _nachos, "cc_mic": _mic, "cc_quiz": _quiz,
 			"@Trent": func() -> void:
 				if G.did("cc_quizzed"): await c.natter(TRENT)
 				else: await talk([[TRENT, "The buzzers are warm, Norm. I warmed them."]])}),
 		"after": func() -> void:
-			await talk([["Norb", "That's %d out of three. And tomorrow, it's the costumes." % up()], ["Norb", "..."], ["Norb", "I haven't GOT a costume."]])
+			await talk([["Norb", "That's %d out of three. And tomorrow, it's the costumes." % up()], ["Norb", "..."], ["Norb", "I don't HAVE a costume."]])
 			await g.ui.fade(1.0, 0.5)},
 
 	{"id": "cc_night", "aside": true, "no_cases": true, "place": "concon", "spot": "floor", "turn": 0.0, "hour": 23.0, "title": ["SATURDAY, 11 PM. THEY'VE GONE HOME.", "Some Assembly Required"], "goal": ConCon.SCRAPS[0][1], "sub": ConCon.SCRAPS[0][2], "goals": ConCon.SCRAPS, "need": ["cc_got_cone", "cc_got_foil", "cc_got_box", "cc_got_hoover"],
@@ -126,11 +126,16 @@ func _steps() -> Array:
 			return "cc_cones",
 		"run": func() -> void:
 			g.ui.fade(0.0, 0.9)
-			await talk([["Norb", "Trent's had his costume since MARCH. I've got till ten o'clock tomorrow, and a coat."], ["Norb", "But they've left everything out. It's a whole hall of bits."], ["Norb", "It isn't stealing. It's a SCAVENGER hunt. I just haven't told anybody."]]),
+			await talk([["Norb", "Trent's had his costume since MARCH. I've got till ten o'clock tomorrow, and a coat."], ["Norb", "But they've left everything out. It's a whole hall of PARTS."], ["Norb", "It isn't stealing. It's a SCAVENGER hunt. I just haven't told anybody."]]),
 		"on": {
 			"cc_cones": func() -> void: await _scrap("cc_got_cone", [["Norb", "A cone. A safety vest. And a CARROT. Somebody's going home without a carrot."]], "Something orange"),
-			"cc_nachos": func() -> void: await _scrap("cc_got_foil", [["Norb", "Eleven yards of tinfoil. It's been near the cheese. It's been SEASONED."], ["Norb", "And a colander. They must be draining the... I don't want to know what they're draining."]], "Something shiny"),
-			"cc_heap": func() -> void: await _scrap("cc_got_box", [["Norb", "Boxes. A tube. There's a pair of wings in here, made out of a REFRIGERATOR carton."], ["Norb", "\"SORRY. THEY WERE TOO WIDE FOR THE BUS.\" ...They'll never be too wide for ME."]], "Something brown"),
+			"cc_nachos": func() -> void: await _scrap("cc_got_foil", [["Norb", "Seven yards of tinfoil. It's been near the cheese. It's been SEASONED."], ["Norb", "And a colander. They must be draining the... I don't want to know what they're draining."]], "Something shiny"),
+			"cc_heap": func() -> void: await _scrap("cc_got_box", [["Norb", "Boxes. A tube. There's a pair of wings in here, made out of a REFRIGERATOR carton."], ["Norb", "\"SORRY. THEY WERE TOO WIDE FOR THE BUS.\" ...They'll never be too wide for ME."],
+				["Norb", "And there's the CURTAIN. Nobody's guarding it."], [null, "rustle"], ["Norb", "..."], ["Norb", "It's a lamp, six chairs, and a blanket. There's a sign. \"TOO LOUD? SIT DOWN. YOU DON'T HAVE TO BE ANYBODY IN HERE.\""],
+				["Norb", "The knight's asleep in the corner. He's got his helmet on his knee. He looks like somebody's UNCLE."], ["Norb", "I kept a LOG on these people."], ["Norb", "I'll sit down. One minute. For the investigation."], [func() -> void:
+					await g.ui.fade(1.0, 0.6 if not g.robot else 0.01)
+					await g.wait(0.6)
+					await g.ui.fade(0.0, 0.6 if not g.robot else 0.01)], ["Norb", "That was forty minutes. Don't tell Trent."]], "Something brown"),
 			"cc_hoover": func() -> void: await _scrap("cc_got_hoover", [["Norb", "Easy. Easy, boy. I'm not going to plug you IN."], [null, "vacuum"], ["Norb", "He wasn't plugged in. He WASN'T plugged IN!"], [null, "honk"], ["Norb", "...Good boy. You can be the back."]], "Something that hums")},
 		"after": func() -> void: await g.ui.fade(1.0, 0.4)},
 
@@ -145,7 +150,7 @@ func _steps() -> Array:
 				await talk([["Norb", "Reginald. Ms. Quill. Some Kid. They've each written down what they like."], ["Norb", "It all fits TOGETHER. There's one costume in there that keeps all three of them happy. There's only ONE."]])
 				var k := await c.event("costume")
 				G.choices["cc_suit"] = k
-				await talk([["Norb", "Look at it. LOOK at it."], ["Kiran", "What is it?"], ["Norb", "It's what they WANT, Kiran."] if k > 0.5 else ["Norb", "It's what there was TAPE for, Kiran."], ["Kiran", "...I like the bit at the back."]])
+				await talk([["Norb", "Look at it. LOOK at it."], ["Kiran", "What is it?"], ["Norb", "It's what they WANT, Kiran."] if k > 0.5 else ["Norb", "It's what there was TAPE for, Kiran."], ["Kiran", "...I like the part at the back."]])
 				s.done("cc_sewn")},
 		"after": func() -> void: await g.ui.fade(1.0, 0.5)},
 
@@ -226,7 +231,7 @@ func _nachos() -> void:
 	if G.did("cc_nach"):
 		g.bark("I've had nachos. I'm still WEARING nachos.")
 		return
-	await talk([["Nacho Man", "Large nachos. You eating them here?"], ["Norb", "No. I've got a seat. It's on the other side."], ["Nacho Man", "The other side of the HALL? On a SATURDAY?"], ["Nacho Man", "..."], ["Nacho Man", "I'll do you extra cheese, brother. Go with God."], [KYLE, "I'm getting mine there too. I'm going around the EDGE."]])
+	await talk([["Nacho Man", "Large nachos. You eating them here?"], ["Norb", "No. I've got a seat. It's on the other side."], ["Nacho Man", "The other side of the HALL? On a SATURDAY?"], ["Nacho Man", "..."], ["Nacho Man", "I'll give you extra cheese, brother. Go with God."], [KYLE, "I'm getting mine there too. I'm going around the EDGE."]])
 	var k := await c.event("nachos")
 	mark("nach", k >= 0.55)
 	if k >= 0.55: await talk([["Norb", "They made it. MOST of them made it. I had to leave one behind. He told me to."], [KYLE, "I went around the edge. There's no nachos left on the EDGE side of my shirt. I'm wearing the whole tray."]])
@@ -277,7 +282,7 @@ func _quiz() -> void:
 
 func _scrap(flag: String, l: Array, name_: String) -> void:
 	if G.did(flag):
-		g.bark("I've had the best bits.")
+		g.bark("I've had the best parts.")
 		return
 	await talk(l)
 	Sound.play("item")
@@ -335,7 +340,7 @@ func _contest() -> void:
 	g.cam(Vector3(51.0, 0, 31.6), 9.0)
 	await say("Ms. Quill", "And... a great deal of foam. With a man showing through.")
 	await say("Some Kid", "It's got a hat on its hat.")
-	await say("Reginald", "I have to sit down.")
+	await say("Reginald", "Hold my cane. Hold ALL of my canes.")
 	Sound.play("cheer")
 	await g.wait(0.8)
 	await say("Ms. Quill", "The judges have conferred. One of them's asked for juice.")

@@ -242,7 +242,7 @@ static func use(s: Story, id: String) -> bool:
 			G.save()
 		"bk_box": await _book(g)
 		"bk_treecar": await _car(g, n)
-		"bk_meter": g.bark(["It's still got time on it. Eleven minutes. It's had eleven minutes since 1974. It's DARING somebody.", "I put a penny in. It gave me a nod. I'm good till THURSDAY."][n % 2])
+		"bk_meter": g.bark(["It's still got time on it. Nine minutes. It's had nine minutes since 1974. It's DARING somebody.", "I put a penny in. It gave me a nod. I'm good till THURSDAY."][n % 2])
 		"bk_cone":
 			g.bark(["It's nine feet tall. It's fiberglass. It's not melting. Mrs. Hendershot's written that down.", "People slow DOWN for it. A car stopped, and a man asked for two scoops. I said, \"It's an EXHIBIT.\"", "I found that. I walked, and I found it, and it's MINE."][n % 3])
 		_:
@@ -256,7 +256,7 @@ static func _in(s: Story, spot: String) -> void:
 	await s._travel("bk_woods", spot)
 	put("been", num("been") + 1)
 	if num("been") == 1:
-		await s.g.talk([["Norb", "I drew a map of this town. It took me eleven years. It stops at the LIBRARY."], ["Norb", "I thought that was the edge. I'd put \"EDGE\"."], ["Norb", "This isn't on it. NONE of this is on it. ...I'm going to need more place mats."]])
+		await s.g.talk([["Norb", "I drew a map of this town. It took me nine winters. It stops at the LIBRARY."], ["Norb", "I thought that was the edge. I'd put \"EDGE\"."], ["Norb", "This isn't on it. NONE of this is on it. ...I'm going to need more place mats."]])
 		s.g.ui.toast("The map's blank here", "It fills in as he walks. Have a look at it: %s" % Controls.key("map"), Color("9ad07a"))
 
 
@@ -337,7 +337,7 @@ const BITES := [["It's hot. It's crunchy. It's shaped like a LEAF. I'm not askin
 
 static func _window(g: Game, n: int) -> void:
 	if num("order") == 0:
-		g.bark(["There's a raccoon. He's got a VISOR. He pointed at a sign. \"PLEASE ORDER AT THE SPEAKER.\"", "He's looking at me. He's looking at my hands. I haven't GOT a receipt.", "He's washing a spoon. He's been washing it since I got here. That's a five star KITCHEN."][n % 3])
+		g.bark(["There's a raccoon. He's got a VISOR. He pointed at a sign. \"PLEASE ORDER AT THE SPEAKER.\"", "He's looking at me. He's looking at my hands. I don't HAVE a receipt.", "He's washing a spoon. He's been washing it since I got here. That's a five star KITCHEN."][n % 3])
 		return
 	if not ready_():
 		g.bark("He held up one finger. I think it's a finger. He's not DONE.")
@@ -375,7 +375,7 @@ static func _toll(g: Game, n: int) -> void:
 	g.loose()
 	if i == 2: return
 	if i == 0 and not Purse.spend(1):
-		await g.talk([["Norb", "I haven't GOT a dollar. I've got a button, and a very good REASON."], ["Norb", "...That's what the tray's for."]])
+		await g.talk([["Norb", "I don't HAVE a dollar. I've got a button, and a very good REASON."], ["Norb", "...That's what the tray's for."]])
 		i = 1
 	put("toll", 1)
 	Sound.play("ding")
@@ -436,7 +436,7 @@ const PAGES := [
 	[["Norb", "\"NICE TREES. VERY REGULAR.\" ...I wonder who THAT is."]],
 	[["Norb", "\"Good place to not talk. -- Gus.\" Under it, \"Yep. -- Gus.\" A YEAR later."]],
 	[["Norb", "\"I was never here. -- Sheriff B.\" He's put the date. He's put the TIME."]],
-	[["Norb", "\"Norbert would like it out here. I don't think he'd come. I'll bring a chair out, in case.\""], ["Norb", "..."], ["Norb", "That's Mom's handwriting."], ["Norb", "There's something in my eye. It's a PINECONE."]],
+	[["Norb", "\"Norbert would like it out here. I don't think he'd come. I'll bring a chair out, in case.\""], ["Norb", "..."], ["Norb", "That's Mom's handwriting."], ["Norb", "It got me in the eye. It's a PINECONE. The forest's started THROWING things."]],
 	[["Norb", "The next line's empty. There's a pen, on a string."], ["Norb", "\"I came. It's a good chair. -- N. Plunkett.\""], ["Norb", "\"P.S. There's a LOT wrong out here. I've started a LIST.\""]],
 ]
 

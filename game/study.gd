@@ -16,13 +16,13 @@ const LIST := [
 ]
 ## Regular Steve reads everything they send home.
 const HEARD := [
-	[["Regular Steve", "I HAVE HEARD ABOUT LAUGHTER. HA. HA. HA. WHERE DO YOU PUT IT WHEN YOU ARE DONE."], ["Norb", "...Who TOLD you about that?"]],
+	[["Regular Steve", "I HAVE HEARD ABOUT LAUGHTER. HA. HA. HA. WHERE DO YOU PUT IT WHEN YOU ARE DONE."], ["Norb", "...Who told you about that?"]],
 	[["Regular Steve", "THAT IS A NICE FEDORA."], ["Norb", "It's a TRILBY."], ["Regular Steve", "ONE SECOND. I WILL TELL THEM ONE SECOND."]],
 	[["Regular Steve", "AFTER YOU."], ["Norb", "We're OUTSIDE, Steve."], ["Regular Steve", "I HAVE THE WHOLE DAY FREE."]],
 	[["Regular Steve", "I CAME TO THIS TOWN FOR A REASON. THEN I WENT THROUGH A DOOR."], ["Norb", "When was that?"], ["Regular Steve", "EIGHT YEARS AGO."]],
 	[["Regular Steve", "WELP."], ["Norb", "You're off, then?"], ["Regular Steve", "NO. I JUST LIKE TO SAY IT."]],
 	[["Regular Steve", "I AM HIDING."], ["Norb", "You're standing right in FRONT of me."], ["Regular Steve", "AND YET IT TOOK YOU ALL DAY."]],
-	[["Regular Steve", "HOW WAS HE. DID HE LIKE THE TENDER."], ["Norb", "How do you know about the TENDER?"], ["Regular Steve", "WHAT TENDER. WELP."]],
+	[["Regular Steve", "HOW WAS HE. DID HE LIKE THE TENDER."], ["Norb", "How do you know about the tender?"], ["Regular Steve", "WHAT TENDER. WELP."]],
 ]
 const MAT := Vector3(7.4, 0, 32.4)
 
@@ -56,7 +56,6 @@ static func learned() -> int:
 static func furnish(p: Place) -> void:
 	if p.key != "pudding" or not ready() or p.things.has("exmat"): return
 	p.put("exmat", MAT.x, MAT.z, 0, {}, {"id": "exmat", "name": "A mat", "free": true, "reach": 1.3})
-	p.spots["exmat"] = MAT + Vector3(0, 0, 0.3)
 
 
 ## The mat, when there isn't a case about it.
@@ -148,6 +147,16 @@ func _stood(at: Vector3, turn: float, pose := "stand") -> void:
 	g.norb.pose = pose
 
 
+## The offer of another, and what he can say to it: yes, and no.
+const MORE := [
+	["There is another one ready. If you are not busy. Are you ever busy?", "\"I'm VERY busy. ...Go on, then.\"", "\"Take me home. I've left a soda open.\""],
+	["I have a new one. I have also moved the chair. Those are not connected.", "\"I never said they WERE. ...Go on, then.\"", "\"Take me home. I liked the chair where it was.\""],
+	["I practiced smiling for the next one. Tell me when it starts.", "\"It's STARTED. ...Go on, then.\"", "\"That's very good. Take me home.\""],
+	["The next one does not need the towel. ...I should not have said towel.", "\"WHAT towel? ...Go on, then.\"", "\"Take me home. I've got my own towel.\""]]
+const BYES := ["Please hold on to your hat. It is not attached. We checked.", "Mind the hat. We have grown fond of it.",
+	"Thank you. You were ninety percent. I am not allowed to say of what.", "You may feel taller. That is only the floor."]
+
+
 ## What they've learned, a stamp, and the offer of another.
 func _finish(k: int) -> void:
 	G.looked["study_%d" % k] = 1
@@ -156,10 +165,11 @@ func _finish(k: int) -> void:
 	g.ui.toast("Stamped: %d of 10" % (k + 4), "What we have learned: \"%s\"" % LIST[k][2], Color("c8a8ff"))
 	more = false
 	if k < LIST.size() - 1 and int(G.cases.get("tenth", 0)) >= 0:
-		await say("Plorb", "There is another one ready. If you are not busy. Are you ever busy?")
-		var i := await g.ask(["\"I'm VERY busy. ...Go on, then.\"", "\"Take me home. I've left a soda open.\""])
+		var o: Array = MORE[0] if k == 0 else Fresh.of(MORE)
+		await say("Plorb", o[0])
+		var i := await g.ask([o[1], o[2]])
 		more = i == 0
-	if not more: await say("Plorb", "Please hold on to your hat. It is not attached. We checked.")
+	if not more: await say("Plorb", BYES[0] if k == 0 else Fresh.of(BYES))
 
 
 func _step(k: int, spot: String, turn: float, cast: Callable, run: Callable, extra := {}) -> Dictionary:
@@ -231,7 +241,7 @@ func steps() -> Array:
 				[["Guard", "That is the normal way to leave an office, sir."], ["Vleem 2", "Which space? This one? This one's only all right."], [""]])
 			await say("Norb", "It isn't FUNNY! He wrote it DOWN! My mom's got it on the FRIDGE! Under a magnet shaped like a HAM!")
 			await _roar()
-			await say("Norb", "Stop it. Stop LAUGHING. I haven't got to the funny part!")
+			await say("Norb", "Stop it. Stop LAUGHING. I haven't gotten to the funny part!")
 			await say("Vleem", "There's a funny part?")
 			await say("Norb", "What's the deal with MATTRESS STORES?")
 			await pick(["\"There's FOUR of them! Who's BUYING?\"", "\"They never CLOSE! What are they HIDING?\"", "\"I watched one for eight months. On my own.\""],
@@ -253,9 +263,9 @@ func steps() -> Array:
 			_stood(Vector3(57.0, 0, 5.6), 180.0)
 			await _open(Vector3(55.8, 0, 6.6), 8.5)
 			await say("Plorb", "Experiment Five. Restraint. There is a screen. On the screen, somebody will be wrong.")
-			await say("Norb", "Wrong about WHAT?")
+			await say("Norb", "Wrong about what?")
 			await say("Plorb", "Everything. And you will not correct them.")
-			await say("Norb", "For how LONG?")
+			await say("Norb", "For how long?")
 			await say("Plorb", "One minute.")
 			await say("Norb", "...I'd like to speak to my MOTHER.")
 			g.hush()
@@ -284,7 +294,7 @@ func steps() -> Array:
 			_stood(Vector3(33.5, 0, 13.3), 0.0)
 			await _open(Vector3(33.8, 0, 14.4), 8.5)
 			await say("Plorb", "Experiment Six. Manners. Two of you would like to go through one door.")
-			await say("Norb", "That's not an experiment. That's CHURCH.")
+			await say("Norb", "I might need to bring a cushion.")
 			await say("Guard", "I have been practicing, sir. I have a wife. She will not walk down a hall with me now.")
 			await say("Plorb", "Begin.")
 			await say("Norb", "After you.")
@@ -296,7 +306,7 @@ func steps() -> Array:
 			g.norb.turn(PI, true)
 			await say("Guard", "You stood still, sir. So I went around you. It was like a DANCE.")
 			if k > 0.9: await say("Norb", "Not moving's my best sport. I've been in training since school.")
-			else: await say("Norb", "We hit each other. A LOT. Is your eye all right? You've only got the ONE.")
+			else: await say("Norb", "We hit each other. A LOT. Is your eye all right? You've only got ONE.")
 			await say("Plorb", "And who was meant to go first?")
 			await say("Norb", "Nobody KNOWS. Nobody's EVER known. People have DIED out there, Plorb. Of old AGE. In BANKS.")
 			await say("Plorb", "Finding. Two humans can be stopped by one door. We suggest more doors.")
@@ -393,7 +403,7 @@ func steps() -> Array:
 			await say("Vleem", "I really couldn't. ...Is there a lid?")
 			await say("Norb", "Oh, that's BEAUTIFUL. Now, the doorway. This is where most people DIE.")
 			await pick(["Go through it", "Stand in it, for forty minutes", "Wave"],
-				[["Norb", "Go THROUGH it? Nobody's ever just gone THROUGH it!"], ["Norb", "One foot in, one foot out. You're letting the heat out, and nobody's allowed to SAY so."], ["Norb", "The wave's for the CAR! You'll use it all UP!"]], 1)
+				[["Norb", "You can go THROUGH it? I thought it was a place you STOOD!"], ["Norb", "One foot in, one foot out. You're letting the heat out, and nobody's allowed to SAY so."], ["Norb", "The wave's for the CAR! You'll use it all UP!"]], 1)
 			await say("Vleem 2", "So. How is your knee?")
 			await say("Norb", "Which one?")
 			await say("Vleem 2", "Start with the left.")
@@ -521,7 +531,7 @@ func _doors(_dt: float) -> void:
 			g.bark("...What did I come in here for?")
 		else:
 			g.ui.goal(["Get the... brumella. The bumbershoe?", "My hand says \"UM\". Um WHAT?", "There's string on my finger. WHY?"][trick], "It's one of these. It's the FIRST one. I don't know how I know that.")
-			g.bark(["Umbrella umbrella umbrella brumella bramble... BANANA?", "It says \"UM\". I've SWEATED on it. It just says \"UM\".", "Who tied this on? Is it a CLUE?"][trick])
+			g.bark(["Umbrella umbrella umbrella brumella bramble... BANANA?", "It says \"UM\". I've SLEPT on it. It just says \"UM\".", "Who tied this on? Is it a CLUE?"][trick])
 	elif at.x > 44.0 and forgot:
 		forgot = false
 		if trick < 0: _remind()

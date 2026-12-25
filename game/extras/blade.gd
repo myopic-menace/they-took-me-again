@@ -5,7 +5,7 @@ extends RefCounted
 
 const SPOT := Vector3(22.2, 0, 19.8)
 
-const NAMES := {"Master Doug": "9ad8a8", "Carol, off camera": "e8b0c8", "Gerald": "7ac87a"}
+const NAMES := {"Master Doug": "9ad8a8", "Carol, off camera": "e8b0c8", "Winston": "7ac87a"}
 const LOOKS := {"Master Doug": {"skin": "e0b090", "hair": "b8b4ac", "hair_style": "long", "beard": "full", "top": "f0ece0", "coat": "e8e0c8", "legs": "8a7a5a", "belly": 0.5, "tall": 1.02}}
 const HATS := [["bl_headband", "The Headband", "It's a towel. Doug says it always was.", "won"]]
 const MEDALS := {"bl_way": ["The Way of the Blade", "I beat a melon. By not. It's hard to explain.", "Watch all of somebody's tapes."], "bl_rivals": ["Undefeated On This Street", "I bowed eight times. My back's gone. I'd do it AGAIN.", "Beat everybody who turns up with a pool noodle."], "bl_two": ["Two Car Garage", "There's nothing above it. There's a ROOF above it.", "Practice until the fruit writes to its family."]}
@@ -138,10 +138,10 @@ static func use(s: Story, id: String) -> bool:
 			G.save()
 		"bl_tv": await _television(s)
 		"bl_stand":
-			g.bark(Fresh.of(["That melon hasn't blinked since Tuesday.", "One of them's a tomato. We don't talk about it. It's a long argument.", "I nodded at the pineapple. It didn't nod back. RESPECT.", "The grape's got a look about it."]))
+			g.bark(Fresh.of(["That melon hasn't blinked since Tuesday.", "One of them's a tomato. He says he's a fruit. He's got a LETTER.", "I nodded at the pineapple. It didn't nod back. RESPECT.", "The grape's got a look about it.", "They're lined up smallest to tallest. It's like a school PHOTO.", "A banana's never beaten me. It's come close."]))
 		"bl_dummy":
 			Sound.play("squeak", -6.0)
-			g.bark(Fresh.of(["Mom's old dressmaking dummy. She's undefeated.", "I bowed. She didn't. That's how you know who's the master.", "She's a size eight. In COMBAT.", "I've apologized to her twice. It's called honor."]))
+			g.bark(Fresh.of(["Mom's old dressmaking dummy. She's undefeated.", "I bowed. She didn't. That's how you know who's the master.", "She's a size eight. In COMBAT.", "I've apologized to her twice. It's called honor.", "She's on a wheel. That's an unfair advantage. For somebody.", "We circled. Well, I circled. She let me TIRE myself."]))
 		_: return false
 	return true
 
@@ -254,10 +254,10 @@ static func _before(k: int) -> Array:
 		["Master Doug", "I'll be honest with you. I've never been in a fight. I've been in a carport."],
 		["Norb", "...That's the bravest thing anybody's ever said on a VIDEO."]],
 	[["Master Doug", "This is the last tape. I only made one. I thought, if somebody gets this far, I'd like to know who it is."],
-		["Master Doug", "There's a melon in the box. His name's Gerald. I've had him in front of me for eleven weeks. I couldn't do it."],
+		["Master Doug", "There's a melon in the box. His name's Winston. I've had him in front of me for eleven weeks. I couldn't do it."],
 		["Master Doug", "He isn't afraid of me. Maybe he'll be afraid of you."],
 		["Norb", "He's on the stand. He's been on the stand the whole TIME."],
-		["Gerald", "..."],
+		["Winston", "..."],
 		["Norb", "He's not even SWEATING."]],
 	][k]
 
@@ -282,7 +282,7 @@ static func _after(k: int) -> Array:
 		["Master Doug", "If you're seeing this bit, you didn't swing. Good. I hoped you wouldn't. I've never cut anything that didn't want to be lunch."],
 		["Master Doug", "That's the whole Way. You get very good at it. And then you make somebody a fruit salad."],
 		["Mom", "Norbert! What's all this? Is this for ME?"],
-		["Norb", "It's Gerald. He was very brave."],
+		["Norb", "It's Winston. He was very brave."],
 		["Mom", "Well, he's delicious. I'll take a bowl over to Ida."],
 		["Norb", "...Take her the pineapple. Tell her it had a haircut."]],
 	][k]
@@ -313,7 +313,7 @@ static func _practice(s: Story) -> void:
 		if best(l[i][0]) > was:
 			g.bark("%d! That's a RECORD. It's not a big sport, but I'm winning it." % best(l[i][0]))
 		else:
-			g.bark(Fresh.of(["The fruit had the sun behind it.", "I LET it win. That's called hospitality.", "Again. Tomorrow. When my arm's back."]))
+			g.bark(Fresh.of(["The fruit had the sun behind it.", "I LET it win. That's called hospitality.", "Again. Tomorrow. When my arm's back.", "That was a draw. The melon would tell you the same.", "I pulled that last one. It had a family."]))
 		if rank() != old:
 			Sound.play("win")
 			g.ui.toast("New rank: " + rank(), "There's no certificate. He's making one.", Color("ffd27a"))
@@ -332,7 +332,7 @@ static func _rival(s: Story) -> void:
 		await g.play(m)
 		var was := best("gauntlet")
 		_keep("gauntlet", m.won)
-		if m.won == l.size(): g.bark("ALL of them. In a ROW. I'm going to need a sit down, and a statue.")
+		if m.won == l.size(): g.bark("ALL of them. In a ROW. I'm going to need a chair, and a statue.")
 		else: g.bark("%d of eight%s. They brought SNACKS. It's hard to focus." % [m.won, ", and that's my best" if m.won > was else ""])
 		G.save()
 		return
@@ -383,9 +383,9 @@ static func _drill(g: Game, which: String) -> float:
 			return k
 		"gerald":
 			await g.play(play("gerald1"))
-			await g.talk([["Gerald", "..."], ["Norb", "He took that like it was WEATHER. Fine. The Forms. ALL the Forms."]])
+			await g.talk([["Winston", "..."], ["Norb", "He took that like it was WEATHER. Fine. The Forms. ALL the Forms."]])
 			await g.play(play("gerald2"))
-			await g.talk([["Gerald", "..."], ["Norb", "He's seen it before. He's seen EVERYTHING before. He's a MELON."], ["Norb", "Okay. One cut. Him and me. When it's time."]])
+			await g.talk([["Winston", "..."], ["Norb", "He's seen it before. He's seen EVERYTHING before. He's a MELON."], ["Norb", "Okay. One cut. Him and me. When it's time."]])
 			await g.play(play("gerald3"))
 			return 1.0
 	return 1.0
@@ -400,9 +400,9 @@ static func play(which: String) -> Mini:
 		"draw", "draw2", "practice": return Duel.new({"foes": FOES[which]})
 		"forms": return Forms.new({"from": 3, "to": 6})
 		"forms+": return Forms.new({"from": 3, "to": 99})
-		"gerald1": return Slice.new({"n": 12, "gap": 0.95, "gerald": true, "title": "GERALD, PART ONE"})
-		"gerald2": return Forms.new({"from": 5, "to": 6, "title": "GERALD, PART TWO", "gerald": true})
-		"gerald3": return Duel.new({"foes": [["Gerald", 1.0, "...", "melon"]], "never": true})
+		"gerald1": return Slice.new({"n": 12, "gap": 0.95, "gerald": true, "title": "WINSTON, PART ONE"})
+		"gerald2": return Forms.new({"from": 5, "to": 6, "title": "WINSTON, PART TWO", "gerald": true})
+		"gerald3": return Duel.new({"foes": [["Winston", 1.0, "...", "melon"]], "never": true})
 	return null
 
 

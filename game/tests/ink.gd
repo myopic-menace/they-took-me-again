@@ -61,7 +61,7 @@ static func _note(c: CanvasItem, words: String, r: Rect2, px: float, col: Color,
 		var seen := hole.get_global_rect()
 		if (g * r).position.y < seen.position.y or (g * r).end.y > seen.end.y: return
 		cut = cut or (g * r).position.x < seen.position.x or (g * r).end.x > seen.end.x
-	drawn.append([c, words, g * r, px * g.get_scale().y, col, cut, absf(sin(g.get_rotation())) > 0.12, _stands_out(c, g * r, col), false, _sticks_out(c, g * r)])
+	drawn.append([c, words, g * r, px * absf(g.get_scale().y), col, cut, absf(sin(g.get_rotation())) > 0.12, _stands_out(c, g * r, col), false, _sticks_out(c, g * r)])
 
 
 ## A page that's started drawing itself again starts with nothing on it.

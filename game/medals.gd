@@ -11,7 +11,7 @@ static func early(k: String) -> bool:
 	return k in HUSH and not Game.me.story.at_least("after")
 
 
-static func hint(k: String) -> String: return "Something I haven't got to yet." if early(k) else LIST[k][2]
+static func hint(k: String) -> String: return "Something I haven't gotten to yet." if early(k) else LIST[k][2]
 
 
 const OWN_LIST := {
@@ -58,12 +58,12 @@ const OWN_LIST := {
 	"people": ["The Family Album", "Fifteen people, photographed. None of them posed. One of them RAN.", "Point the camera at people."],
 	"manna": ["Manna", "Twenty nuggets, out of the sky, by mouth. I've been in TRAINING.", "Look up. Every time. One day it'll pay off."],
 	"fog": ["It Was A Gnome", "Three strangers in the fog. None of them was anybody.", "Go for a walk in the fog. All three times."],
-	"study": ["Frequent Flyer", "Ten stamps. The snack was a CRACKER.", "Fill the card in."],
+	"study": ["Frequent Flyer", "Ten stamps. The snack was a CRACKER.", "Fill in the card."],
 	"daily": ["Employee Of The Day", "Seven pages. I tore them off MYSELF.", "Solve seven days of the calendar."],
-	"dailyone": ["The Calendar Year (Abridged)", "Twenty pages, first guess. The calendar's afraid of ME now.", "Solve twenty days of the calendar, first go."],
+	"dailyone": ["The Calendar Year (Abridged)", "Twenty pages, first guess. The calendar's afraid of ME now.", "Solve twenty days of the calendar, first try."],
 	"ways": ["A Man Of Many Methods", "Ten cases closed MY way. There isn't a manual. I'd BE the manual.", "Close ten cases your own way."],
 	"petty": ["The Petty Cross", "Ten small crimes. Somebody had to CARE.", "The Sheriff's got a drawer."],
-	"streak": ["Never Wrong", "Five in a row, first go. I've told everyone. I've told STEVE.", "Name the right name, first time, five times running."],
+	"streak": ["Never Wrong", "Five in a row, first try. I've told everyone. I've told STEVE.", "Name the right name, first time, five times running."],
 	"medal": ["The Medal Medal", "For having every other medal. It's a picture of the other medals.", "Get the rest."],
 }
 

@@ -15,20 +15,20 @@ const NEWS := {"sh_vi": {"when": ["card", 8], "in": "pudding", "thing": "sh_vi_d
 const MEDALS := {"sh_endings": ["Spoiled", "I've seen how everything ends. I'm very calm now.", "See the last five minutes of every film at Rewind Or Else."]}
 const FACTS := ["If you pause a tape, it isn't still. It's running on the SPOT.", "There's more than a mile of tape in some of those. If you got lost, you could follow it OUT.", "Every time you watch a tape, it wears out a bit. I've got one that's mostly my MOTHER, taping over it.",
 	["@Rory", "He's got a shelf called \"STAFF PICKS\". It's empty. He says he's still thinking."], ["@Rory", "He's never been late with a tape. He's never TAKEN one."]]
-const HELLO := [["Rory", "Hey. Welcome to Rewind Or Else."], ["Norb", "Or else WHAT?"], ["Rory", "Nobody's found out. Everybody rewinds."], ["Norb", "What's good?"], ["Rory", "I don't know. I haven't seen any of them."], ["Norb", "You work in a VIDEO STORE."],
+const HELLO := [["Rory", "Hey. Welcome to Rewind Or Else."], ["Norb", "Or else what?"], ["Rory", "Nobody's found out. Everybody rewinds."], ["Norb", "What's good?"], ["Rory", "I don't know. I haven't seen any of them."], ["Norb", "You work in a VIDEO STORE."],
 	["Rory", "I don't want to be biased."], ["Norb", "..."], ["Norb", "That's the most professional thing I've ever HEARD."]]
 const TALK := [
 	[["Rory", "A lady brought one back from 1991."], ["Norb", "What did she owe?"], ["Rory", "Six thousand dollars. I said, \"Did you like it?\" She said, \"It was all right.\" I let her go."]],
-	[["Norb", "What do people rent the MOST?"], ["Rory", "\"Dog Mayor.\""], ["Norb", "What do they rent the least?"], ["Rory", "\"Dog Mayor 2: The Recount.\""]],
+	[["Norb", "What do people rent the most?"], ["Rory", "\"Dog Mayor.\""], ["Norb", "What do they rent the least?"], ["Rory", "\"Dog Mayor 2: The Recount.\""]],
 	[["Rory", "Somebody taped over one. It's meant to be a car chase. It's forty minutes of a birthday."], ["Norb", "Did you take it off the shelf?"], ["Rory", "No, it's our second most popular tape. He gets a bike."]],
 	[["Norb", "Don't you ever wonder how they END?"], ["Rory", "Every night, man."], ["Norb", "So WATCH one."], ["Rory", "Then I'd have one less."]],
 	[["Rory", "They keep saying video stores are finished."], ["Norb", "Who's THEY?"], ["Rory", "Everybody who comes in to rent a video."]]]
 const TAGS := ["funny", "scary", "sad", "romance", "loud", "quiet", "animals", "food", "boats", "cars", "long"]
 ## [name, color, what sort of thing it is, what it says on the back, how it ends]
 const FILMS := [
-	["Dog Mayor", "d8902a", ["funny", "animals", "loud"], "He ran for the ball. He won the ELECTION. A hilarious tail, with barking.", [["Norb", "The dog gives the keys back. He says he only wanted to run."], ["Norb", "He's running. He's just RUNNING. There's nobody chasing him."], ["Norb", "...I've got something in my eye. It's policy."]]],
+	["Dog Mayor", "d8902a", ["funny", "animals", "loud"], "He ran for the ball. He won the ELECTION. A hilarious tail, with barking.", [["Norb", "The dog gives the keys back. He says he only wanted to run."], ["Norb", "He's running. He's just RUNNING. There's nobody chasing him."], ["Norb", "...I stopped the tape there. I want him to still be RUNNING."]]],
 	["Dog Mayor 2: The Recount", "7a6a8a", ["sad", "animals", "long"], "He's older now. Every vote is counted. On screen. Bring tissues.", [["Norb", "They've counted them all again. He lost by one."], ["Norb", "It was HIS. He voted for the other dog."], ["Norb", "That's integrity. That's three hours and ten minutes of INTEGRITY."]]],
-	["Nobody's Submarine", "2a5a6a", ["scary", "boats", "quiet"], "Two hundred feet down. The engine stops. Someone knocks on the hull. From outside.", [["Norb", "It's a knock. They open the hatch. It's the pizza."], ["Norb", "How'd he get DOWN there?"], ["Norb", "They never say. He's just standing there, in the credits. He's DRY."]]],
+	["Nobody's Submarine", "2a5a6a", ["scary", "boats", "quiet"], "Two hundred feet down. The engine stops. Someone knocks on the hull. From outside.", [["Norb", "It's a knock. They open the hatch. It's the pizza."], ["Norb", "How'd he get down there?"], ["Norb", "They never say. He's just standing there, in the credits. He's DRY."]]],
 	["The Long Driveway", "8a8a7a", ["sad", "cars", "long"], "A father. A son. A sedan. It won't start for most of the picture, and neither will they.", [["Norb", "The car starts. They both look at it."], ["Norb", "He says, \"Well.\" And the son says, \"Well.\""], ["Norb", "I need to go and stand next to my DAD for a minute."]]],
 	["Volcano Wedding", "c8482a", ["romance", "loud", "scary"], "She said \"I do\". The mountain said \"BOOM\". Not for the nervous.", [["Norb", "The volcano stops. It was never angry. Nobody'd sent it an INVITATION."], ["Norb", "They've put it at table six. With the cousins."], ["Norb", "It's having a nice time."]]],
 	["Grandma Karate", "b83a8a", ["funny", "loud", "food"], "They took her recipe. She took a CLASS. Contains nineteen explosions and a pie.", [["Norb", "She's got the recipe back. She opens it. It says \"Follow the box.\""], ["Norb", "All that KICKING."], ["Norb", "She winks at me. Right at me. I'd follow that woman into a KITCHEN."]]],
@@ -37,7 +37,7 @@ const FILMS := [
 	["Captain Lunch", "2a7ab8", ["boats", "food", "funny"], "He sails the seven seas. He's looking for a SANDWICH. Laughs ahoy.", [["Norb", "He finds it. It's been in his hat the entire time."], ["Norb", "He's eating it, and he's crying, and there's a dolphin CLAPPING."], ["Norb", "I'm going to go home and check my hat."]]],
 	["Love In The Parking Structure", "7a7ab0", ["romance", "cars", "sad"], "She was on Level 2. He was on Level 3. Neither would back up.", [["Norb", "They're both at the exit. There's one gate."], ["Norb", "He lets her go first. She lets HIM go first. The gate comes down."], ["Norb", "They're still in there. It's been six YEARS. They look happy."]]],
 	["Regatta Of Blood", "8a1a2a", ["scary", "boats", "loud"], "Everyone at the boat race is screaming. Turn it down, the neighbors will call.", [["Norb", "It was the man with the flag. It was always going to be the man with the FLAG."], ["Norb", "He just wanted to be in a boat. Nobody'd ever asked him."], ["Norb", "You could stop so much crime with one extra SEAT."]]],
-	["Speed Limit", "3a8a4a", ["cars", "funny", "quiet"], "The world's slowest car chase. You could hear a pin drop. You'll be laughing too much.", [["Norb", "He's caught him. They were both doing twelve miles an hour."], ["Norb", "He writes him a ticket. He helps him find his glasses to READ it."], ["Norb", "That's Sheriff Buckley. That's not an actor. That's a DOCUMENTARY."]]],
+	["Speed Limit", "3a8a4a", ["cars", "funny", "quiet"], "The world's slowest car chase. You could hear a pin drop. You'll be laughing too much.", [["Norb", "He's caught him. They were both doing twelve miles an hour."], ["Norb", "He writes him a ticket. He helps him find his glasses to READ it."], ["Norb", "That's Sheriff Buckley. Somebody's just been FOLLOWING him."]]],
 ]
 
 
@@ -85,7 +85,7 @@ static func _demo(s: Story) -> void:
 		g.ui.toast(q[0], "He's seen the end of %d of %d." % [seen.size(), FILMS.size()], Color("ffc860"))
 		if seen.size() == FILMS.size():
 			G.points += 1
-			await g.talk([["Rory", "You've seen all of them? The ends?"], ["Norb", "Every one."], ["Rory", "Does the submarine guy..."], ["Norb", "Do you WANT to know?"], ["Rory", "..."], ["Rory", "No. But it's nice that somebody does."]])
+			await g.talk([["Rory", "You've seen all of them? The ends?"], ["Norb", "Every one."], ["Rory", "Does the submarine guy..."], ["Norb", "Do you want to know?"], ["Rory", "..."], ["Rory", "No. But it's nice that somebody does."]])
 	G.save()
 
 

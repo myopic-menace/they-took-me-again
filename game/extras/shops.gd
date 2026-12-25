@@ -17,8 +17,8 @@ const SOLD_AT := {"pegs": "hw", "ring": "do", "slot": "vi", "trap": "fl", "recli
 ## What else he says about the things that he can only look at.
 const MORE := {"sh_bins": ["There's a scoop. I put a scoop in, and I scooped. It's the most fun I've had with a NAIL.", "Two inch, three inch, four inch. Who needs a four inch nail? What are they holding DOWN?"],
 	"sh_rakes": ["There's a leaf rake, a garden rake, and one with no tag. I asked. She said, \"That's mine.\""], "sh_drums": ["I tapped one. With a FINGER. Inez said, \"There it is.\""],
-	"sh_uncles": ["That one looks like my uncle. He isn't. But he KNOWS he does."], "sh_cages": ["One of them's asleep in his food. He's got the whole day worked out."], "sh_food": ["It's forty pounds of birdseed. That's not a snack. That's an ARRANGEMENT."],
-	"sh_scale": ["There's one for a \"Current Resident\". That's everybody. That's a very POPULAR man."], "sh_boxwall": ["They've all got little windows, so that you can see you haven't got any MAIL."],
+	"sh_uncles": ["That one looks like my uncle. He isn't. But he KNOWS he does."], "sh_cages": ["One of them's asleep in his food. He's got the whole day worked out."], "sh_food": ["It's forty pounds of birdseed. Who's he EXPECTING?"],
+	"sh_scale": ["There's one for a \"Current Resident\". That's everybody. That's a very POPULAR man."], "sh_boxwall": ["They've all got little windows, so that you can see you don't have any MAIL."],
 	"sh_pills": ["There's a bottle up there with no label. He knows what it is. He says it's the glue for the LABELS."], "sh_block": ["He's folded down the corner on every page where somebody LIES. It's nearly all corners."],
 	"sh_slicer": ["He weighs his thumb first, and takes it off the total. He's the only honest thumb in TOWN."], "sh_gramo": ["You have to wind it. It's a man, laughing, and he only laughs if you WORK for it."],
 	"sh_dresser": ["There's one drawer that won't open. Tilda says that's what it's for."], "sh_chairs": ["One of them's got \"MINE\" cut in the bottom. It didn't say WHOSE. That's a mystery with four legs."],
@@ -205,7 +205,7 @@ static func use(s: Story, id: String) -> bool:
 	if id.begins_with("@"):
 		var k := who(id.substr(1))
 		if k == "" or G.hero != "Norb": return false
-		if not await meet(s, k): await chatter(s, k)
+		if not await meet(s, k) and not await Neighbors.hello(s, id.substr(1)): await chatter(s, k)
 		return true
 	for k: String in inside():
 		if info(k).verbs.has(id):
@@ -224,8 +224,7 @@ static func meet(s: Story, id: String) -> bool:
 
 
 static func chatter(s: Story, id: String) -> void:
-	var l: Array = all()[id].TALK
-	await s.g.talk(l[(add("t_" + id) - 1) % l.size()])
+	await s.g.talk(Regulars.says(info(id).who, all()[id].TALK, add("t_" + id)))
 
 
 ## A question with a way out of it. -1 if he took it, or there's nobody he can pay.
@@ -322,7 +321,7 @@ static func robot(g: Game) -> void:
 			var way := g.place.path(g.norb.position, to)
 			if way.is_empty() or way[-1].distance_to(to) > float(g.place.things[t].reach) + 0.2: bad.call("he can't get to " + t)
 			await s.use(t)
-		for n in all()[id].TALK.size() + 1: await s.use("@" + i.who)
+		for n in Regulars.turns(i.who, all()[id].TALK) + 1: await s.use("@" + i.who)
 		await all()[id].test(s, bad)
 		s.right = 0
 		for big: String in SOLD_AT:

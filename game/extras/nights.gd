@@ -18,14 +18,14 @@ const JOBS := {
 	"inn": {"name": "The Restless Inn", "place": "nw_inn", "boss": "the day man", "want": "ANSWER THE BELLS", "how": "They ring. They want something. They want it NOW.", "pay": "A pillow (used)", "found": "There's an eleventh bell."},
 	"phone": {"name": "The Telephone Exchange", "place": "nw_phone", "boss": "the last girl", "want": "WORK THE SWITCHBOARD", "how": "Lights come on. They want somebody. Put the plug in the right hole.", "pay": "One free call", "found": "At the tone, the time will be Opal."},
 }
-const NEWS := {"nights": {"in": "pudding", "thing": "nw_board", "after": ["shop", "book"], "say": ["Night work", "There's a board of cards by the lake, on Gravy Boulevard. People want things minded till SIX."]}}
+const NEWS := {"nights": {"in": "pudding", "thing": "nw_board", "after": ["shop", "book"], "say": ["Night work", "There's a board of cards by the duck pond, off Spoon Lane. People want things minded till SIX."]}}
 const ORDER := ["gulp", "lib", "store", "farm", "inn", "phone"]
 ## Once he's worked one, every night there after that has something the matter with it: [id, what it's called, what he's told]
 const TWISTS := {
-	"gulp": [["rush", "THE LATE BUS", "The late bus just got in. They've all got a bus to CATCH. Nobody's going to stand about."], ["moved", "SOMEBODY'S TIDIED", "Dot's been tidying. The signs are right. What's UNDER the signs isn't."], ["mumble", "QUIET CUSTOMERS", "They'll say it once. Then they'll only look at me. I've got to LISTEN."]],
+	"gulp": [["rush", "THE LATE BUS", "The late bus just got in. They've all got a bus to CATCH. Nobody's going to stand around."], ["moved", "SOMEBODY'S TIDIED", "Dot's been tidying. The signs are right. What's UNDER the signs isn't."], ["mumble", "QUIET CUSTOMERS", "They'll say it once. Then they'll only look at me. I've got to LISTEN."]],
 	"lib": [["two", "THE OTHER BUFFER", "They've bought a second one. It's got a second EYE. I mean, it's got its own."], ["dark", "LIGHTS OUT", "The lights are on a timer. The timer's gone to BED. I've got a flashlight."]],
 	"store": [["sale", "MIDNIGHT SALE", "It's the sale. They're ALL awake. From the first box."], ["order", "IN THAT ORDER", "The boxes have to go in order tonight. One to five. Or it rings, and it starts AGAIN."]],
-	"farm": [["restless", "A FULL MOON", "There's a full moon. The herd won't settle. They've been walking about since TEN."], ["friend", "FOURTEEN", "I've counted fourteen. He's brought somebody. There's TWO of them."]],
+	"farm": [["restless", "A FULL MOON", "There's a full moon. The herd won't settle. They've been walking around since TEN."], ["friend", "FOURTEEN", "I've counted fourteen. He's brought somebody. There's TWO of them."]],
 	"inn": [["full", "NO VACANCY", "Every room's taken. There's a convention. It's for bell people."], ["shy", "SHY GUESTS", "They'll call. They won't shout. I've got to go to the door, and ASK."]],
 	"phone": [["storm", "CROSSED LINES", "There's a storm on the wires. Everybody's in a hurry, and nobody can HEAR."], ["blank", "NO LABELS", "Somebody's washed the board. The labels came off. I'll have to go from MEMORY."]],
 }

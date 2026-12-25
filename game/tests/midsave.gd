@@ -1,0 +1,239 @@
+extends Node
+## Quitting in the middle of something: godot --headless --fixed-fps 30 --path game res://tests/midsave.tscn
+## A scene may save halfway through, before he's been given what he gets for it. That mustn't reach the disk till it's over, or
+## quitting there would lose it for good (G.save(), Game.midway()). And then it must.
+var g: Game
+var bad := 0
+var pressing := false
+
+
+func check(ok: bool, what: String) -> void:
+	print("ok    " if ok else "WRONG ", what)
+	if not ok: bad += 1
+
+
+func secs(n: float) -> void:
+	while n > 0.0: # however many frames that is
+		await get_tree().process_frame
+		n -= get_process_delta_time()
+
+
+## Somebody who only wants to get on with it.
+func _process(_dt: float) -> void:
+	if not pressing or Engine.get_process_frames() % 6 > 0: return
+	if is_instance_valid(g.game_on) and not g.game_on.ended: g.game_on.robot = true
+	for down: bool in [true, false]:
+		var e := InputEventJoypadButton.new()
+		e.button_index = JOY_BUTTON_A if Engine.get_process_frames() % 12 > 0 or g.ui.over.get_child_count() == 0 else JOY_BUTTON_B
+		e.pressed = down
+		Input.parse_input_event(e)
+
+
+## What the save says, at a path like "extra/purse/cash".
+func kept(at: String) -> Variant:
+	var d: Variant = G.saved()
+	for k: String in at.split("/"):
+		if not d is Dictionary or not d.has(k): return null
+		d = d[k]
+	return d
+
+
+## Does it, and looks at the file all the way through. "part" says whether it's half done in there.
+func through(what: String, scene: Callable, part: Callable) -> void:
+	var over := [false]
+	var half := false
+	var doing := func() -> void:
+		await scene.call()
+		over[0] = true
+	doing.call()
+	pressing = true
+	var n := 0
+	while not over[0] and n < 30 * 60:
+		await get_tree().process_frame
+		n += 1
+		if n % 5 == 0 and part.call(): half = true
+	pressing = false
+	check(over[0], what + " ends")
+	if not over[0]: print("busy %d, %s, paused %s, over %s, talk %s, place %s, step %s" % [g.busy, g.playing, get_tree().paused, g.ui.over.get_children(), g.ui.talk.visible, g.place.key, G.step_id])
+	check(not half, what + ": stopping halfway doesn't leave half of it")
+	await secs(1.0)
+	check(not G.due, what + ": and it's saved when it's over")
+
+
+func _ready() -> void:
+	RealDays.now_ = "2026-03-03" # whatever day it really is: a holiday changes the town
+	g = load("res://main.tscn").instantiate()
+	add_child(g)
+	await secs(1.0)
+	G.wipe()
+	g.story.jump("after")
+	for k: String in ["files", "after_in"]: G.flags[k] = true
+	G.place = "pudding"
+	G.step_id = "after"
+	G.save(true)
+	g._continue()
+	pressing = true
+	while not g.playing or g.story._busy_enter or g.busy > 0: await get_tree().process_frame
+	pressing = false
+	await g.go("pudding", "square")
+	await secs(2.0)
+	G.save(true)
+	var s := g.story
+	# five studs, and what they come to
+	Sides.put("sd_lodge", Sides.ON)
+	var sub := Sides.sub("sd_lodge")
+	sub["book"] = true
+	sub["st"] = {"0": 1, "1": 1, "2": 1, "3": 1}
+	G.save(true)
+	var file: GDScript = Sides.file("sd_lodge")
+	var held := func() -> bool:
+		var l := JSON.stringify(kept("extra"))
+		return l.contains("\"4\":1") and not l.contains("\"line\":true")
+	await through("the last stud", func() -> void: await file.use(s, "sd_st4"), held)
+	check(sub.get("line", false), "and he's joined them up")
+	sub.erase("line") # as it is in a save from 0.58.0 that was caught by it
+	pressing = true
+	await file.use(s, "sd_st2")
+	pressing = false
+	check(sub.get("line", false), "a save that lost it gets it back, at any stud")
+	# the log at Number 7
+	G.save(true)
+	await through("the log", func() -> void: await Homes._finale(s), func() -> bool: return kept("extra/homes/done_sev") != null and "watchfedora" not in G.saved().owned)
+	check("watchfedora" in G.saved().owned, "and the hat's in the save")
+	# a save asked for by somebody who's got nothing to do with a scene, just before one starts
+	G.points = 41
+	G.save(true)
+	G.points = 42
+	G.save()
+	g.lock()
+	await secs(3.0)
+	check(int(G.saved().points) == 41 and G.due, "it waits for as long as he's held")
+	g.loose()
+	await secs(1.0)
+	check(int(G.saved().points) == 42 and not G.due, "and is written when he's let go")
+	G.points = 43
+	G.save()
+	g.title()
+	check(int(G.saved().points) == 43, "going to the title writes it")
+	G.due = true
+	G.wipe()
+	check(not G.due, "a new game doesn't write the old one's")
+	# the days in town
+	G.extra = {}
+	G.hour = 8.0
+	var d := TownDays.day()
+	for i in 3:
+		Hours._midnight()
+		G.hour = 8.0
+	check(TownDays.day() == d + 3, "three nights slept at home are three days in town")
+	check(TownDays.day() == d + 3, "and only once")
+	await chapters()
+	await about_town()
+	print("MIDSAVE PASSED" if bad == 0 else "MIDSAVE FAILED: %d" % bad)
+	Game.leave(1 if bad else 0)
+
+
+## Out of town and back again, while something's going on in it. The town's kept as it was, so whatever belongs to a moment has to go.
+func about_town() -> void:
+	G.wipe()
+	g.story.jump("after")
+	for k: String in ["files", "after_in"]: G.flags[k] = true
+	G.place = "pudding"
+	G.step_id = "after"
+	G.save(true)
+	g._continue()
+	pressing = true
+	while not g.playing or g.story._busy_enter or g.busy > 0: await get_tree().process_frame
+	pressing = false
+	await g.go("pudding", "square")
+	var town := g.place
+	g.norb.position = town.nearest_free(Vector3(150, 0, TownParade.road() - 1.0))
+	for i in 40: # till there's room for one
+		if not TownParade._on.is_empty(): break
+		TownParade._start(g)
+		await secs(0.5)
+	check(not TownParade._on.is_empty(), "a parade")
+	var folk: Array = TownParade._on.get("folk", [])
+	var all := func() -> int: return town.get_child_count() + town._still.get_child_count()
+	await g.go("basement", "room")
+	await secs(1.0)
+	check(folk.all(func(q: Variant) -> bool: return not is_instance_valid(q)) and TownParade._on.is_empty(), "it's gone when he's been out of town")
+	await g.go("pudding", "square")
+	await secs(1.0)
+	await g.go("east", "bus")
+	await g.go("pudding", "square")
+	await secs(1.0)
+	var had: int = all.call()
+	for i in 3:
+		await g.go("east", "bus")
+		await secs(0.5)
+		await g.go("pudding", "square")
+		await secs(1.0)
+	check(all.call() < had + 12, "the parks aren't put out again on top of themselves: %d things, and it was %d" % [all.call(), had])
+	# a night job he only looks in on isn't a day gone by
+	g.set_hour(14.0, true)
+	await secs(3.0)
+	var days := func() -> Array: return [Eats.day(), int(Services.box().get("day", 0)), TownDays.day()]
+	var before: Array = days.call()
+	pressing = true
+	await Nights.go_to(g.story, "lib")
+	pressing = false # or he clocks in
+	await secs(3.0)
+	pressing = true
+	await Nights._leave(g.story)
+	pressing = false
+	await secs(3.0)
+	check(G.hour > 13.9 and G.hour < 14.5 and days.call() == before, "looking in on a night job takes no time in town: %s, and it was %s, at %.1f in %s" % [days.call(), before, G.hour, g.place.key])
+	# what there is to do in the yard turns up while he's in town
+	g.norb.position = g.place.nearest_free(Vector3(100, 0, 68))
+	for q: Array in [[3.05, false], [3.5, true], [4.05, false], [4.3, true]]:
+		Seasons.box()["t"] = fposmod(q[0] - Seasons.START, 4.0) / 4.0 * Seasons.YEAR
+		await secs(1.5)
+		check(g.place.things.has("sn_yard") == q[1], "%s in the yard at %.2f" % ["something" if q[1] else "nothing", q[0]])
+	# two jobs that both have something to say at doors
+	Sides.put("sd_dish", Sides.ON)
+	Sides.put("sd_hydrants", Sides.ON)
+	for f: String in ["sd_dish", "sd_hydrants"]:
+		G.follow = f
+		var order := Sides.at_doors()
+		check(order[0].SIDE.id == f, "%s has the first word at a door when he's following it" % f)
+	G.follow = ""
+	check(Sides.at_doors()[0].SIDE.id == "sd_hydrants", "and otherwise it's whoever wants that door")
+
+
+## Quitting while a chapter opens: what comes with a new one is still to come when he carries on, and only once.
+func chapters() -> void:
+	g.title()
+	G.wipe()
+	g.story.jump("pants")
+	G.step_id = g.story.steps[G.step].id
+	Pace.box()["paid"] = g.story.chapter() - 1 # the chapter before this one
+	G.points = 10
+	G.save(true)
+	for n in 3: # once and shut in the middle, then to the end, and then again
+		g._continue()
+		if n == 0:
+			while not g.playing or g.busy == 0: await get_tree().process_frame
+			await secs(1.0)
+			check(g.story._busy_enter and int(G.saved().points) == 10, "a chapter's opening")
+			g.title()
+			await secs(0.5)
+			continue
+		pressing = true
+		while not g.playing or g.story._busy_enter or g.busy > 0: await get_tree().process_frame
+		pressing = false
+		await secs(1.0)
+		check(G.points == 12 and int(G.saved().points) == 12, "it's 2 points, %s" % ["though he quit in the middle", "and only once"][n - 1])
+		g.title()
+		await secs(0.5)
+	# a save from before it was kept has had them
+	G.restore()
+	Pace.box().erase("paid")
+	G.save(true)
+	g._continue()
+	pressing = true
+	while not g.playing or g.story._busy_enter or g.busy > 0: await get_tree().process_frame
+	pressing = false
+	check(G.points == 12, "an older save isn't paid again")
+	g.title()
+	await secs(0.5)

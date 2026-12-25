@@ -14,7 +14,7 @@ const SHAPES := [
 	["lamp", "The Lamp", "The Lamp. Regular Steve cried when I showed him. From all THREE eyes.", Vector2(0.56, 0.7), [Vector2(-50, -8), Vector2(-24, -58), Vector2(24, -58), Vector2(50, -8), Vector2(0, -8), Vector2(0, 46), Vector2(-30, 58), Vector2(30, 58)], "012304567"],
 	["cow", "The Cow, Ascending", "The Cow, Ascending. I used to think that one was a joke.", Vector2(0.66, 0.36), [Vector2(-70, 50), Vector2(-60, 0), Vector2(50, -24), Vector2(76, -52), Vector2(98, -40), Vector2(60, 26), Vector2(-46, 48)], "01234526"],
 	["chair", "The Recliner", "The Recliner. It only leans back in the winter. Same.", Vector2(0.76, 0.66), [Vector2(-66, -60), Vector2(-40, 10), Vector2(30, 10), Vector2(72, 34), Vector2(30, 48), Vector2(-40, 48)], "0123"],
-	["fork", "The Big Fork", "The Big Fork. There's a Big Spoon as well. But it's BEHIND us. It's always BEHIND us.", Vector2(0.86, 0.3), [Vector2(-26, -66), Vector2(-26, -20), Vector2(0, -66), Vector2(0, -16), Vector2(26, -66), Vector2(26, -20), Vector2(0, 70)], "0132"],
+	["fork", "The Big Fork", "The Big Fork. There's a Big Spoon too. But it's BEHIND us. It's always BEHIND us.", Vector2(0.86, 0.3), [Vector2(-26, -66), Vector2(-26, -20), Vector2(0, -66), Vector2(0, -16), Vector2(26, -66), Vector2(26, -20), Vector2(0, 70)], "0132"],
 	["mom", "The Curtain", "That one's called The Curtain. It twitches on Thursdays. ...I named it before I KNEW.", Vector2(0.94, 0.6), [Vector2(-60, -60), Vector2(60, -60), Vector2(-52, 10), Vector2(-66, 62), Vector2(52, 10), Vector2(66, 62)], "0123"],
 ]
 const JOINS := {"tender": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 0]], "trilby": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [1, 5]], "trilby2": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [1, 4]],
@@ -111,7 +111,7 @@ func press() -> void:
 					said = q[2]
 					said_t = 6.0
 				return
-	said = Fresh.of(["That's just a star. There are LOADS.", "Not that one. That one's nobody.", "It's a dot. I respect it. But it's a dot."])
+	said = Fresh.of(["That's just a star. There are LOADS.", "Not that one. That one's nobody.", "It's a dot. I respect it. But it's a dot.", "That's a very nice one. It isn't DOING anything.", "I've got that one written down as \"no\".", "That's an airplane. Somebody up there's having peanuts."])
 	said_t = 1.8
 
 
@@ -244,7 +244,7 @@ static func use(s: Story) -> void:
 	var day := hour > 6.0 and hour < 20.0
 	if day: # he can wait. It's what he's best at
 		g.lock()
-		g.bark(Fresh.of(["It's daytime. I'll WAIT.", "That's the sun. I don't look at that one. It KNOWS what it did."]))
+		g.bark(Fresh.of(["It's daytime. I'll WAIT.", "That's the sun. I don't look at that one. It KNOWS what it did.", "It's day. They're still up there. They're just being POLITE."]))
 		await g.wait(1.4)
 		await g.ui.fade(1.0, 0.6)
 		g.set_hour(22.5, true)
@@ -259,5 +259,5 @@ static func use(s: Story) -> void:
 		g.bark("That's the whole sky. I've NAMED it. They'll have to change the BOOKS.")
 	elif spotted() == PASSING.size() and saw < spotted():
 		g.bark("I've seen everything that goes by. Now I've just got to work out where it's GOING.")
-	elif drawn() == was: g.bark(Fresh.of(["Nothing. The sky's hiding something. It's hiding ALL of it.", "Clear skies. SUSPICIOUSLY clear.", "I'll be back. Don't move, any of you."]))
+	elif drawn() == was: g.bark(Fresh.of(["Nothing. The sky's hiding something. It's hiding ALL of it.", "Clear skies. SUSPICIOUSLY clear.", "I'll be back. Don't move, any of you.", "Nothing up there tonight. That's what they'd WANT it to look like.", "I watched for an hour. One star blinked. So did I. We're even."]))
 	G.save()

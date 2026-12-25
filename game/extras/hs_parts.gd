@@ -185,25 +185,25 @@ static func top(m: Kit.Mesher, o: Dictionary) -> void:
 	var span := d + 0.9
 	var h: float = span * o.pitch
 	var at := v(0, y, 0)
-	match o.roof:
-		"gable": extrude(m.at(at), [[span / 2, 0.0], [0.0, h], [-span / 2, 0.0]], w + 0.9, 0.42, rc, c, p)
+	match o.roof: # the walls stick out 0.06, and the ends come a hair further than that, or the tops of the walls show under them
+		"gable": extrude(m.at(at), [[span / 2, 0.0], [0.0, h], [-span / 2, 0.0]], w + 0.9, 0.38, rc, c, p)
 		"front":
 			span = w + 0.9
 			h = span * o.pitch
 			var out := 1.7 if o.porch == "deep" else 0.0 # it comes out over the porch
-			extrude(m.at(at + v(0, 0, out / 2), v(0, 90, 0)), [[span / 2, 0.0], [0.0, h], [-span / 2, 0.0]], d + 0.9 + out, 0.4, rc, c, p)
-		"shed": extrude(m.at(at), [[span / 2, 0.0], [-span / 2 + 0.02, h], [-span / 2, 0.0]], w + 0.9, 0.42, rc, c, p)
+			extrude(m.at(at + v(0, 0, out / 2), v(0, 90, 0)), [[span / 2, 0.0], [0.0, h], [-span / 2, 0.0]], d + 0.9 + out, 0.38, rc, c, p)
+		"shed": extrude(m.at(at), [[span / 2, 0.0], [-span / 2 + 0.02, h], [-span / 2, 0.0]], w + 0.9, 0.38, rc, c, p)
 		"hip": hip(m.at(at), w + 0.9, span, h, rc)
-		"salt": extrude(m.at(at), [[span / 2, 0.0], [span * 0.14, h * 0.8], [-span / 2, 0.0]], w + 0.8, 0.4, rc, c, p)
-		"dutch": extrude(m.at(at), [[span / 2, 0.0], [span * 0.34, h * 0.62], [0.0, h * 0.86], [-span * 0.34, h * 0.62], [-span / 2, 0.0]], w + 0.8, 0.4, rc, c, p)
-		"tin": extrude(m.at(at), [[span / 2 - 0.3, 0.0], [0.0, h], [-span / 2 + 0.3, 0.0]], w + 0.3, 0.12, rc.lightened(0.3), c, p, 10)
+		"salt": extrude(m.at(at), [[span / 2, 0.0], [span * 0.14, h * 0.8], [-span / 2, 0.0]], w + 0.8, 0.33, rc, c, p)
+		"dutch": extrude(m.at(at), [[span / 2, 0.0], [span * 0.34, h * 0.62], [0.0, h * 0.86], [-span * 0.34, h * 0.62], [-span / 2, 0.0]], w + 0.8, 0.33, rc, c, p)
+		"tin": extrude(m.at(at), [[span / 2 - 0.3, 0.0], [0.0, h], [-span / 2 + 0.3, 0.0]], w + 0.3, 0.08, rc.lightened(0.3), c, p, 10)
 		"aframe":
 			var half := w / 2 + 0.5
 			extrude(m.at(v(0, 0.1, 0), v(0, 90, 0)), [[half, 0.0], [0.0, w * o.pitch], [-half, 0.0]], d + 1.2, 0.56, rc, c, 1)
 	if o.get("attic", false):
 		for q: Array in windows(o):
 			if q[2] > FLOOR:
-				m.at(v(0, 0, d / 2 + (1.75 if o.porch == "deep" else 0.06)))
+				m.at(v(0, 0, d / 2 + (1.77 if o.porch == "deep" else 0.07)))
 				window(m, q[1], q[2], q[3], q[4])
 	for i in int(o.get("dormers", 0)):
 		var x: float = (i - (o.dormers - 1) / 2.0) * w * 0.5

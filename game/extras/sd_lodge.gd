@@ -46,7 +46,7 @@ const NO := ["That's not one of them. That's somebody who's never stood in that 
 
 ## What he's got to say about it from then on, and what he's told.
 const THEORIES := [
-	[["Norb", "Forty trucks a week come out of that lid factory. Nobody's ever bought a lid. So who's KEEPING them?"], [PERCY, "You are, son. You're Keeper of the Lid."], ["Norb", "..."], ["Norb", "How far UP does this go?"]],
+	[["Norb", "Forty trucks a week come out of that lid factory. I've never seen a lid in a shop. So who's KEEPING them?"], [PERCY, "You are, son. You're Keeper of the Lid."], ["Norb", "..."], ["Norb", "How far UP does this go?"]],
 	[["Norb", "The church has two hundred and six folding chairs. It's a church of forty. And you've got a full table every night, and you've never bought a CHAIR."], [PERCY, "We borrow them."], ["Norb", "So there's a TUNNEL."], [PERCY, "There's a hand truck."], ["Norb", "That's exactly what you'd need, for a TUNNEL."]],
 	[["Norb", "This is Last Street. But there's another one AFTER it. Skillet Road. So who decided this was the last one, and what did they know about SKILLET?"], [PERCY, "I believe they'd already painted the sign."], ["Norb", "They always have, Percy. They've always already painted the SIGN."]],
 	[["Norb", "There's a spoon in the corn. A hundred feet long. You can only see it from UP. And you're the LADLE. So who are THEY?"], [PERCY, "We don't talk about the Spoons."], ["Norb", "..."], [PERCY, "I'm pulling your leg, son."], ["Norb", "That's what a SPOON would say."]],
@@ -76,6 +76,7 @@ static func note() -> Dictionary:
 	if proved() == 3: return {"hint": "Three theories. Not one of them's what I THOUGHT. Tell Percy, at the lodge.", "at": "@" + PERCY}
 	var g: Game = Game.me
 	var slow := G.seconds - float(sub().get("t", 0.0)) > (60.0 if Settings.level == 0 else 150.0)
+	if many("st") == STUDS.size() and not has("line"): return {"hint": "That's all five studs. I ought to stand on one, and join them up."}
 	if has("book") and not has("line"):
 		var hint := "Brass studs: %d of 5. There's one to a street, in a straight line from the lodge to Maple Street. Look on the sidewalks." % many("st")
 		if g.place.key == "pudding" and g.norb and slow:
@@ -136,6 +137,9 @@ static func use(s: Story, id: String) -> bool:
 		return true
 	if not id.begins_with("sd_st") or id == "sd_stand": return false
 	var i := int(id.trim_prefix("sd_st"))
+	if Sides.on(SIDE.id) and many("st") == STUDS.size() and not has("line"): # he quit in the middle of it, before 0.58.2
+		await _line(s)
+		return true
 	if stud(i) or not Sides.on(SIDE.id):
 		s.g.bark("\"%s.\" %s" % [STUDS[i][3], Fresh.of(["It's good advice. It's held up.", "They did that with a hammer, in 1904, in the DARK."])])
 		return true
@@ -183,10 +187,10 @@ static func _percy(s: Story) -> void:
 
 static func _pictures(s: Story) -> void:
 	var g := s.g
-	await g.talk([["Norb", "1904. 1911. 1912. 1968. Look at him. Same hat. Same moustache. Same MAN."], ["Norb", "He'd be a hundred and FIFTY."], ["Norb", "Theory one. They don't get OLD. But nobody's perfect. There's always one thing that changes."]])
+	await g.talk([["Norb", "1904. 1911. 1912. 1968. Look at him. Same hat. Same mustache. Same MAN."], ["Norb", "He'd be a hundred and FIFTY."], ["Norb", "Theory one. They don't get OLD. But nobody's perfect. There's always one thing that changes."]])
 	if await g.play(Same.new()) <= 0.0: return
 	await g.talk([["Norb", "It's the LADLE. Everything in all four of them's the same, but the ladle's different every TIME."], ["Norb", "\"GRAND LADLE, 1904 TO 1911.\" That's not who HE is. That's not a title. That's a LABEL."], ["Norb", "It's how long they had the ladle."],
-		["Norb", "And the one from 1911 to 1911's all bent and black. The church burned down in 1911. It was the potluck."], ["Norb", "And 1968's got no end on it, because they're still USING it."]] + ([["Norb", "Then who's the MAN?"], [PERCY, "Four different fellas, I believe. There was only the one robe."], ["Norb", "And the MOUSTACHE?"], [PERCY, "It's on a string."]] if g.place.folk.has(PERCY) else []))
+		["Norb", "And the one from 1911 to 1911's all bent and black. The church burned down in 1911. It was the potluck."], ["Norb", "And 1968's got no end on it, because they're still USING it."]] + ([["Norb", "Then who's the MAN?"], [PERCY, "Four different fellas, I believe. There was only the one robe."], ["Norb", "And the MUSTACHE?"], [PERCY, "It's on a string."]] if g.place.folk.has(PERCY) else []))
 	sub()["pics"] = true
 	_got(g, "Theory one's a no. The Grand Ladle isn't a man. It's a LADLE.")
 
@@ -300,6 +304,7 @@ static func hat(which: String, m: Kit.Mesher, y: float) -> bool:
 static func prop(kind: String, m: Kit.Mesher, _o: Dictionary) -> bool:
 	if kind != "sd_stud": return false
 	m.size = Vector3(0.5, 0.03, 0.5)
+	m.swept(Vector3(0, 0.002, 0), 1.3, 1.3)
 	m.cyl(Vector3.ZERO, 0.24, 0.22, 0.03, Color("d8a83a"), 0, 0.3, 14)
 	m.cyl(Vector3(-0.07, 0.03, 0), 0.075, 0.075, 0.006, Color("6a4a18"), 0, 0, 9)
 	m.box(Vector3(0.07, 0.033, 0), Vector3(0.18, 0.006, 0.03), Color("6a4a18"))
@@ -309,8 +314,8 @@ static func prop(kind: String, m: Kit.Mesher, _o: Dictionary) -> bool:
 # ================================================================ four pictures of the same man
 class Same extends Mini:
 	## Everything's alike in all four, but for one thing.
-	const PARTS := [["The hat", Rect2(56, 14, 76, 46)], ["The moustache", Rect2(66, 92, 56, 22)], ["The medals", Rect2(98, 146, 46, 30)], ["The sash", Rect2(44, 176, 66, 44)], ["The ladle", Rect2(2, 60, 42, 190)], ["The chair", Rect2(34, 236, 122, 40)]]
-	const SAYS := ["It's the same hat. It's got the same THREAD hanging off it. Four times.", "Same moustache. It's a bit crooked in all of them. That's a man with a STYLE.", "Three medals. Three, three, three, and three. What did he WIN?", "The sash is the same. It's got the same soup on it.", "", "Same chair. I've SAT in that chair. It's that one there."]
+	const PARTS := [["The hat", Rect2(56, 14, 76, 46)], ["The mustache", Rect2(66, 92, 56, 22)], ["The medals", Rect2(98, 146, 46, 30)], ["The sash", Rect2(44, 176, 66, 44)], ["The ladle", Rect2(2, 60, 42, 190)], ["The chair", Rect2(34, 236, 122, 40)]]
+	const SAYS := ["It's the same hat. It's got the same THREAD hanging off it. Four times.", "Same mustache. It's a bit crooked in all of them. That's a man with a STYLE.", "Three medals. Three, three, three, and three. What did he WIN?", "The sash is the same. It's got the same soup on it.", "", "Same chair. I've SAT in that chair. It's that one there."]
 	const WHEN := ["1904 TO 1911", "1911 TO 1911", "1912 TO 1968", "1968"]
 	var pick := 0
 	var said := ""

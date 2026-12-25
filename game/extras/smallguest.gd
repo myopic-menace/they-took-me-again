@@ -7,12 +7,13 @@ const KID := "Somebody Small"
 const LOOKS := {KID: {"skin": "d8a078", "hair": "3a2a22", "hair_style": "short", "top": "e8c83a", "pat": 16, "legs": "4a5a8a", "shorts": true, "shoes": "d84a4a", "tall": 0.5}}
 const NAMES := {KID: "ffd86a"}
 const EVERY := 1300.0 # seconds between visits
+const CUT := 500.0 # and after one that Norb walked out on
 const MEDALS := {"smallguest": ["Open House", "Nobody let him in. Nobody EVER lets him in. He's just IN.", "Show somebody small around the basement, three times."]}
 
 ## [what he's looking at, what he says, how it goes if he's talked to]
 const TOUR := [
 	["pc", "Is that a TV?", [["Norb", "It's a COMMAND CENTER."], [KID, "Has it got cartoons?"], ["Norb", "..."], ["Norb", "It's got TWO."]]],
-	["minifridge", "You've got a small fridge.", [["Norb", "It's a full size fridge. For a BASEMENT."], [KID, "I'm small as well."], ["Norb", "...It's a very good size to BE."]]],
+	["minifridge", "You've got a small fridge.", [["Norb", "It's a full size fridge. For a BASEMENT."], [KID, "I'm small too."], ["Norb", "...It's a very good size to BE."]]],
 	["cork", "Who did all the string?", [["Norb", "I did. It all CONNECTS."], [KID, "We did that with yarn. You get a sticker."], ["Norb", "What KIND of sticker?"], [KID, "A frog."], ["Norb", "...I've been doing this for NOTHING."]]],
 	["toys", "Can I play with these?", [["Norb", "They're COLLECTIBLES. You don't play with them. You LOOK at them."], [KID, "Is that why they're sad?"], ["Norb", "..."], ["Norb", "Ten minutes. SUPERVISED."]]],
 	["radio", "What's this one do?", [["Norb", "It listens to the stars."], [KID, "What do they say?"], ["Norb", "\"Ksssshhhh.\""], [KID, "My baby sister says that."], ["Norb", "...How LONG has she been saying it?"]]],
@@ -32,7 +33,7 @@ const TOUR := [
 ## What he thinks of it, on the way out: hardly shown round, shown some of it, shown all of it.
 const SAYS := [
 	[[KID, "It's dark."], [KID, "Bye."]],
-	[[KID, "It's good. It smells like a dog."], ["Norb", "We haven't GOT a dog."], [KID, "Okay. Bye."]],
+	[[KID, "It's good. It smells like a dog."], ["Norb", "We don't HAVE a dog."], [KID, "Okay. Bye."]],
 	[[KID, "When I'm big, I'm going to live in a basement."], ["Norb", "..."], ["Norb", "You'll want to start saving for the FIZZ."], [KID, "Bye, basement man."]]]
 const FACTS := [["@Somebody Small", "You're standing next to an EXPERT. Don't lean on anything."], ["@Somebody Small", "When I was your size, I was bigger. They don't make sizes like that now."], "A child asks three hundred questions a day. I've kept mine UP."]
 
@@ -82,9 +83,10 @@ static func start(g: Game) -> void:
 	if not far.is_empty(): l.insert(2, far[0])
 	for q: Array in l: used.append(q[0])
 	box()["used"] = used
+	box()["next"] = G.seconds + CUT
 	now = {"g": g, "at": p, "l": l, "i": -1, "wait": 3.2, "path": PackedVector3Array(), "shown": 0, "said": false, "kid": null}
 	Sound.play("ding")
-	g.bark(Fresh.of(["That's the front door. Mom'll get it.", "That's the door. It's not for me. It's NEVER for me.", "Somebody's knocking. Mother's got her shoes on. She'll go."]) if num("n") == 0 else "That's the front door. That's a very LOW knock.")
+	g.bark(Fresh.of(["That's the front door. Mom'll get it.", "That's the door. It's not for me. It's NEVER for me.", "Somebody's knocking. Mother's got her shoes on. She'll go.", "Someone's at the door. If it's for me, I'm a rumor.", "Knocking. Three knocks. That's a person with PLANS."]) if num("n") == 0 else "That's the front door. That's a very LOW knock.")
 
 
 static func _go(g: Game, dt: float) -> void:
@@ -99,7 +101,8 @@ static func _go(g: Game, dt: float) -> void:
 		now.wait = 2.6
 		Sound.play("steps")
 		g.bark("Hi.", now.kid)
-		if num("n") == 0: g.ui.toast("Somebody small", "Nobody let him in. He's having a look around. Talk to him when he stops at something.", Color("ffd86a"))
+		if num("n") == 0 and not box().has("told"): g.ui.toast("Somebody small", "Nobody let him in. He's having a look around. Talk to him when he stops at something.", Color("ffd86a"))
+		box()["told"] = 1
 		return
 	var kid: Person = now.kid
 	if g.busy > 0: # he's being spoken to
@@ -175,7 +178,7 @@ static func _leave(g: Game) -> void:
 		G.nerve = minf(1.0, G.nerve + 0.2)
 		if num("rocks") <= 5: G.cred += 1
 	if num("n") == 1: await g.talk([["Mom", "Who was that, sweetie?"], ["Norb", "I thought YOU let him in."], ["Mom", "I thought he was one of yours."]])
-	else: g.bark(Fresh.of(["He never wipes his FEET. ...Neither do I.", "He's shorter than last time. Or I'm TALLER.", "I should lock that door. ...I'm not GOING to."]))
+	else: g.bark(Fresh.of(["He never wipes his FEET. ...Neither do I.", "He's shorter than last time. Or I'm TALLER.", "I should lock that door. ...I'm not GOING to.", "He knocked. Nobody's making him. He just DOES.", "I've put the good chair out. I'm not going to mention it."]))
 	if gift: g.ui.toast("A present" if num("rocks") <= 5 else "Another rock", "It's by the little fridge. It's a rock." if num("rocks") <= 5 else "I've put it with the others. It's a QUARRY.", UI.AMBER)
 	Medals.give(g)
 

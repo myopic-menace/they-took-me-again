@@ -270,7 +270,7 @@ func steps() -> Array:
 			await g.talk([["Norb", "That's the best Tuesday yet. And nobody'll ever know. That's the only sad PART."]])
 			await g.ui.fade(1.0, 0.8)}),
 
-	_step({"id": "lo_four", "title": ["TUESDAY", "Somebody Has To Believe Me."], "goal": "Prove it to Kiran", "sub": "He's by the bus stop on Maple Street. He's seen all the same films.", "at": "@Kiran", "need": ["lo_proved"],
+	_step({"id": "lo_four", "title": ["TUESDAY", "Somebody Has To Believe Me."], "goal": "Prove it to Kiran", "sub": "He's by the stop sign on Maple Street. He's seen all the same films.", "at": "@Kiran", "need": ["lo_proved"],
 		"run": func() -> void: await _morning([["Norb", "...Yeah."], ["Mom", "Are you all right, hon?"], ["Norb", "I had thirty six tenders yesterday, Mother. And I'll never be able to TELL anybody."]]),
 		"on": {
 			"lo_cart": func() -> void: g.bark("I can't. Not today. I never thought I'd SAY that."),
@@ -289,7 +289,7 @@ func steps() -> Array:
 				if G.did("lo_g_paper"):
 					g.bark("He's counting his dollar. He's got to ONE.")
 					return
-				await talk([["Paperboy", "Paper, mist..."], [null, "pop"], ["Norb", "Got it. Nice arm. Here's a dollar."], ["Paperboy", "...That's not in the..."], ["Norb", "In the WHAT?"], ["Paperboy", "In the budget. I haven't got a budget for that. Thanks, mister."]])
+				await talk([["Paperboy", "Paper, mist..."], [null, "pop"], ["Norb", "Got it. Nice arm. Here's a dollar."], ["Paperboy", "...That's not in the..."], ["Norb", "In the WHAT?"], ["Paperboy", "In the budget. I don't have a budget for that. Thanks, mister."]])
 				s.done("lo_g_paper"),
 			"@Some Kid": func() -> void:
 				if G.did("lo_g_kid"):
@@ -320,7 +320,7 @@ func steps() -> Array:
 						return
 				await talk([["Wanda", "Oh! Look who it is! What a..."], ["Norb", "I've GOT it!"]])
 				var k := await g.play(Catch.new())
-				await talk([["Wanda", "..."], ["Wanda", "You caught the tray."] if k > 0.6 else ["Wanda", "You caught... some of the tray."], ["Norb", "I know where it GOES, Wanda. I know where all of it goes."], ["Wanda", "Nobody's ever caught the tray. You have them, hon. Have the lot."], ["Norb", "No. ONE each. It's TUESDAY."], [null, "munch"], ["Norb", "...And tomorrow's going to be WEDNESDAY."]])
+				await talk([["Wanda", "..."], ["Wanda", "You caught the tray."] if k > 0.6 else ["Wanda", "You caught... some of the tray."], ["Norb", "I know where it GOES, Wanda. I know where all of it goes."], ["Wanda", "I've dropped that tray forty times, hon. Tonight I let go of it, and it STAYED. You have them. Have all of them."], ["Norb", "No. ONE each. It's TUESDAY."], [null, "munch"], ["Norb", "...And tomorrow's going to be WEDNESDAY."]])
 				s.done("lo_tray")},
 		"after": func() -> void: await g.ui.fade(1.0, 1.0)}),
 
@@ -415,6 +415,7 @@ func _bill() -> void:
 	g.face(g.norb, g.place.folk["Wanda"])
 	for who: String in ["Wanda", "Sheriff Buckley", "Brad", "Ms. Quill", "Some Kid"]: g.face(g.place.folk[who], g.norb)
 	g.lock()
+	g.cam(Vector3(97.0, 0, 38.0), 8.0)
 	await say("Norb", "Wanda! You won't believe it. You won't remember. But I've lived this same day FIVE TIMES, and...")
 	await say("Wanda", "Thirty nine tenders.")
 	await say("Norb", "...What?")
@@ -423,7 +424,7 @@ func _bill() -> void:
 	await say("Sheriff Buckley", "My car's in the pond, Norbert.")
 	await say("Norb", "How do you REMEMBER that?")
 	await say("Sheriff Buckley", "I was in it.")
-	await say("Sheriff Buckley", "I was having a lie down in the back.")
+	await say("Sheriff Buckley", "I was resting my eyes in the back.")
 	await say("Norb", "...")
 	await say("Norb", "Hold on. You remember. You ALL remember. Then it wasn't a loop.")
 	await say("Norb", "Then you all did the SAME THING. Five days in a row. On PURPOSE. With a LADDER.")
@@ -448,6 +449,7 @@ func _bill() -> void:
 	await say("Norb", "...")
 	await say("Norb", "It was FINE, Brad.")
 	g.hush()
+	g.cam_back()
 	g.loose()
 	s.done("lo_told")
 

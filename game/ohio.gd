@@ -111,7 +111,7 @@ func steps() -> Array:
 					return
 				await talk([["Ride Vleem", "The Commute! It's our fastest ride! It doesn't move!"], ["Norb", "It's a traffic jam."], ["Ride Vleem", "Forty minutes! People come out WEEPING! When the light goes green, you honk at the one in front. That's all there is!"], ["Norb", "...That's all there IS."]])
 				var k := await g.play(Commute.new())
-				await talk([["Ride Vleem", "You honked like you MEANT it!"] if k > 0.6 else ["Ride Vleem", "You let somebody IN! Nobody's ever let somebody in!"], ["Norb", "I don't even know who I was ANGRY at."], ["Ride Vleem", "That's in the brochure!"]])
+				await talk([["Ride Vleem", "You honked like you MEANT it!"] if k > 0.6 else ["Ride Vleem", "You let somebody IN! There's a button for that! It had DUST on it!"], ["Norb", "I don't even know who I was ANGRY at."], ["Ride Vleem", "That's in the brochure!"]])
 				s.done("oh_r_commute"),
 			"@Line Vleem": func() -> void:
 				if G.did("oh_r_dmv"):
@@ -266,10 +266,10 @@ func _kitchen() -> void:
 	g.lock()
 	g.face(g.norb, gl)
 	await say("Norb", "This is Mom's KITCHEN.")
-	await say("Norb", "The tap drips. The clock's eight minutes fast. Everything else in this place is wrong, and this is PERFECT. Nobody up here could KNOW that.")
+	await say("Norb", "The faucet drips. The clock's eight minutes fast. Everything else in this place is wrong, and this is PERFECT. Nobody up here could KNOW that.")
 	await say("Glorna", "Nine minutes, dear. It lost one in the spring.")
 	await say("Norb", "...Glorna?")
-	await say("Glorna", "It's my park, dear. I drew it all on napkins. I've only ever really seen the one room, you see. And what's out of the window.")
+	await say("Glorna", "It's my park, dear. I drew it all on napkins. I've only ever really seen the one room, you see. And what's out the window.")
 	await say("Norb", "You built the whole of OHIO. From a WINDOW.")
 	await say("Glorna", "There was a man mowing. He looked so happy. And there was a bit of road, and the cars never moved, so I thought, well, that must be a ride.")
 	await say("Norb", "What about the DMV?")
@@ -318,7 +318,7 @@ func _show() -> void:
 	await g.wait(0.5)
 	g.face(g.norb, m)
 	await say("Mom", "Norbert! What are you doing up here?")
-	await say("Norb", "I came fourth, Mother.")
+	await say("Norb", "I came in fourth, Mother.")
 	await say("Mom", "Oh, WELL done, hon.")
 	g.cam(Vector3(56.5, 0, 18.5), 10.0)
 	m.position = Vector3(56.6, 0, 17.4)
@@ -331,7 +331,7 @@ func _show() -> void:
 	await say("Mom", "The clock's nine minutes fast.")
 	await say("Glorna", "I know, dear.")
 	await say("Mom", "I'll put the kettle on.")
-	await say("Norb", "In front of all these PEOPLE?")
+	await say("Norb", "In front of all these people?")
 	Sound.play("whoosh", -6.0)
 	await g.wait(0.8)
 	Sound.play("cheer")

@@ -24,7 +24,7 @@ func thursday() -> Array:
 		{"id": "bp_home", "place": "pudding", "spot": "kitchen", "turn": 200.0, "hour": 11.4, "title": ["UPSTAIRS, WHERE SHE LIVES", "Person Of Interest"], "goal": DIG[0][1], "sub": DIG[0][2], "goals": DIG, "need": DIG.map(func(q: Array) -> String: return q[0]), "at": func() -> String: return next_of(DIG),
 			"run": func() -> void:
 				g.ui.fade(0.0, 0.8)
-				await talk([["Mom", "You're up! It isn't even lunch. Are you sick?"], ["Norb", "I'm fine, Mother. I'm just going to stand here. And LOOK at things."], ["Mom", "That's nice, hon."], ["Norb", "She's covering for somebody. She's too NICE. That's how they'd have got to her."]]),
+				await talk([["Mom", "You're up! It isn't even lunch. Are you sick?"], ["Norb", "I'm fine, Mother. I'm just going to stand here. And LOOK at things."], ["Mom", "That's nice, hon."], ["Norb", "She's covering for somebody. She's too NICE. That's how they'd have gotten to her."]]),
 			"on": {"tupper": _lids, "momdresser": _glove, "momcar": _car}},
 		{"id": "bp_ask", "place": "pudding", "back": "porch", "goal": ASK[0][1], "sub": ASK[0][2], "goals": ASK, "need": ASK.map(func(q: Array) -> String: return q[0]), "at": func() -> String: return next_of(ASK),
 			"on": {"@Mrs. Hendershot": _ida, "@Ms. Quill": _quill, "@Sheriff Buckley": _dale}},
@@ -40,9 +40,9 @@ func thursday() -> Array:
 
 ## After the portrait.
 func museum() -> Array:
-	return [{"id": "exhibit", "no_cases": true, "place": "home", "back": "museum", "goal": "Hide!", "sub": "They're checking everybody's elbows. I haven't got ENOUGH.", "at": "bp_chair", "need": ["exhibited"], "cast": _hall, "run": _raid, "verbs": {"bp_chair": "Be an exhibit"}, "on": {"bp_chair": _exhibit},
+	return [{"id": "exhibit", "no_cases": true, "place": "home", "back": "museum", "goal": "Hide!", "sub": "They're checking everybody's elbows. I don't have ENOUGH.", "at": "bp_chair", "need": ["exhibited"], "cast": _hall, "run": _raid, "verbs": {"bp_chair": "Be an exhibit"}, "on": {"bp_chair": _exhibit},
 		"after": func() -> void:
-			for w: String in [GUIDE, "Guard", "Tourist", "Other Tourist", "Little Vleem"]:
+			for w: String in [GUIDE, "Guard", "Tourist", "Other Tourist", "Little Vleem"] + Story.CLASS:
 				if g.place.folk.has(w): g.place.drop(w)}]
 
 
@@ -56,7 +56,7 @@ func _lids() -> void:
 		g.bark("She's watching me not look at it.")
 		return
 	await talk([["Mom", "Are you after something, hon?"], ["Norb", "No. ...A LID. I'm after a lid."], ["Mom", "Second shelf. Sign for it."], ["Norb", "There's a ledger. \"IDA: ONE LID, BLUE. DALE: TWO LIDS. RETURNED ONE. DISAPPOINTED.\""],
-		["Norb", "And then there's one that's just a letter. \"G.\" It goes on for PAGES. \"TUNA. TUNA. HAM. TUNA.\" Every Thursday. Since 1989."], ["Norb", "Who's G? Who eats that much TUNA?"], ["Norb", "..."], ["Norb", "The GOVERNMENT. They've got her FEEDING them."], ["Mom", "Did you find the blue one?"], ["Norb", "I've found MORE than that, Mother."], ["Mom", "Well, pop them all back when you're done."]])
+		["Norb", "And then there's one that's just a letter. \"G.\" It goes on for PAGES. \"TUNA. TUNA. HAM. TUNA.\" Every Thursday. Since 1989."], ["Norb", "Who's G? Who eats that much TUNA?"], ["Norb", "..."], ["Norb", "The GOVERNMENT. They've got her FEEDING them."], ["Mom", "Did you find the blue one?"], ["Norb", "I've found MORE than that, Mother."], ["Mom", "Well, put them all back when you're done."]])
 	_found("bp_lids")
 
 
@@ -64,13 +64,13 @@ func _glove() -> void:
 	if G.did("bp_glove"):
 		g.bark("I'm not opening that drawer again. It's just CARDIGANS. They go all the way DOWN.")
 		return
-	await talk([["Norb", "Jewelry. Coupons. And there's that bowling glove again. With three fingers."], ["Norb", "Mother's got FIVE. I've counted. So it's not HERS."], ["Norb", "And a photo. It's face down. There's a note stuck to the back."], ["Norb", "\"NORBERT. PUT IT DOWN, LOVE.\""], ["Norb", "..."], ["Norb", "I'm putting it down. How did she KNOW?"], [null, "steps"], ["Mom", "Are you in my room, hon?"], ["Norb", "NO."], ["Mom", "All right, sweetheart."]])
+	await talk([["Norb", "Jewelry. Coupons. And there's that bowling glove again. With three fingers."], ["Norb", "Mother's got FIVE. I've counted. So it's not HERS."], ["Norb", "And a photo. It's face down. There's a note stuck to the back."], ["Norb", "\"NORBERT. PUT IT DOWN, HON.\""], ["Norb", "..."], ["Norb", "I'm putting it down. How did she KNOW?"], [null, "steps"], ["Mom", "Are you in my room, hon?"], ["Norb", "NO."], ["Mom", "All right, sweetheart."]])
 	_found("bp_glove")
 
 
 func _car() -> void:
 	if G.did("bp_car"):
-		g.bark("It smells of tuna, and pine, and somewhere ELSE.")
+		g.bark("It smells like tuna, and pine, and somewhere ELSE.")
 		return
 	await talk([["Norb", "Two hundred and fourteen miles. Since 1991. And they're all to the hairdresser."], ["Norb", "So how's she getting to BOWLING? It's every WEEK."], ["Norb", "There's something under the visor. It's a parking permit. It's round. It's PURPLE."], ["Norb", "\"MILD STREET. GUEST. NO HOVERING.\""], ["Norb", "There's no Mild Street in Pudding Falls. I've got every street on a MAP. Both of them."]])
 	_found("bp_car")
@@ -83,6 +83,7 @@ func _ida() -> void:
 	await talk([["Norb", "Mrs. Hendershot. I need everything you've got on Barbara Plunkett."], ["Mrs. Hendershot", "That's your mother, dear."], ["Norb", "I KNOW that. That's why I'm worried."], ["Mrs. Hendershot", "Thursdays. Twenty four minutes past seven, she goes out, with a casserole. Twenty past ten, she's back. No casserole."], ["Norb", "And where does it GO?"], ["Mrs. Hendershot", "I've always assumed somebody eats it."]])
 	var i := await pick("bp_ida", ["\"For THIRTY YEARS?\"", "\"Why did nobody TELL me?\"", "\"Does she ever look back?\""])
 	await talk([[["Mrs. Hendershot", "She's a very good cook."]], [["Mrs. Hendershot", "You'd have had to come outside, dear."]], [["Mrs. Hendershot", "Every time. At your window. Then she goes."], ["Norb", "...Checking she's not being FOLLOWED."], ["Mrs. Hendershot", "I expect that's it, dear."]]][i])
+	await talk([["Mrs. Hendershot", "There's four left in the tin, dear."], ["Norb", "Four WHAT?"], ["Mrs. Hendershot", "...It doesn't matter. You're busy. Go on."]])
 	_found("bp_ida")
 
 
@@ -99,13 +100,20 @@ func _dale() -> void:
 		g.bark("He's ironing the folder again. He says it's how she'd want it.")
 		return
 	await talk([["Norb", "Sheriff. Has my mother got a record?"], ["Sheriff Buckley", "Barb? It's the cleanest one I've got. I lent it to her. She sent it back ironed."], ["Norb", "There's got to be SOMETHING."], ["Sheriff Buckley", "There's one call. 1989. She reported her car missing. Then she called back, and said not to worry. They'd only wanted to look at it."], ["Norb", "WHO'D only wanted to look at it?"], ["Sheriff Buckley", "I wrote down \"friends\"."]])
-	var i := await pick("bp_dale", ["\"You didn't ASK?\"", "\"And you BELIEVED her?\"", "\"What if they've got to HER?\""])
+	if not G.looked.has("sketch"):
+		await talk([["Sheriff Buckley", "I did ask her what they looked like. She went on for two pages. I never got around to the drawing."], ["Norb", "Give me the PENCIL."]])
+		await g.play(FirstGames.play("likeness"))
+		G.looked["sketch"] = true
+		await talk([["Norb", "Dale. That's an ALIEN."], ["Sheriff Buckley", "I put \"out of towner\"."], ["Norb", "And this isn't a DESCRIPTION. It's two pages of COMPLIMENTS."], ["Sheriff Buckley", "She does that. You should see what she wrote about the fella who backed into her."]])
+	if int(G.looked.get("framed", 0)) > 1: await talk([["Sheriff Buckley", "And I've been looking at those photographs of yours. In the GOOD drawer."], ["Norb", "FINALLY. The gnomes? The mailbox?"], ["Sheriff Buckley", "Your mother's in every one, son. Behind it. Holding a dish."], ["Norb", "..."], ["Norb", "I took those MYSELF. I was looking right AT them."]])
+	var i := await pick("bp_dale", ["\"And you never DREW it?\"", "\"And you BELIEVED her?\"", "\"What if they've gotten to HER?\""])
 	await talk([[["Sheriff Buckley", "She'd brought a pie, Norbert."]], [["Sheriff Buckley", "Son, if your mother told me I was a teapot, I'd find somewhere to pour."]], [["Sheriff Buckley", "Then they're lucky to have her."], ["Norb", "...That isn't the POINT, Dale."]]][i])
 	_found("bp_dale")
 
 
 func _listen() -> void:
 	await talk([[null, "ring"], ["Norb", "One o'clock. There it goes. She lets it ring five times. She ALWAYS lets it ring five times."], ["Norb", "I've got a glass. I've got a stepladder. It's got one step."]])
+	s.score("clues")
 	var sc := await g.play(Eaves.new())
 	await talk([["Norb", "\"He doesn't suspect a thing.\" \"Same as always. The staff door.\""] if sc > 0.45 else ["Norb", "\"He doesn't inspect a swing.\" \"Tame as hallways. The giraffe door.\" ...It's in CODE."], ["Norb", "And she's bringing the TUNA."], ["Norb", "You don't bring tuna to a hostage situation. You bring tuna to a MEETING."], ["Norb", "My own mother. She's not in trouble. Nobody's MAKING her."], ["Norb", "...She's the HOSTESS."],
 		["Mom", "NORBERT! Why's there a ring on my floor?"], ["Norb", "...The mail comes at two. The phone company writes everything DOWN."]])
@@ -133,7 +141,7 @@ func _raid() -> void:
 func _exhibit() -> void:
 	g.lock()
 	await g.ui.fade(1.0, 0.5)
-	if g.place.folk.has("Guard"): g.place.drop("Guard")
+	for w: String in ["Guard"] + Story.CLASS: if g.place.folk.has(w): g.place.drop(w)
 	g.norb.position = Vector3(17.6, 0, 17.75)
 	g.norb.turn(0.0, true)
 	g.norb.pose = "sit"

@@ -58,7 +58,7 @@ static func use(s: Story, id: String) -> bool:
 		g.ui.toast("Past %s on the board" % SCORES[SCORES.size() - beaten()][0], "%d of %d. %d Good Boy Point%s, from somebody who used to be ahead of him." % [beaten(), SCORES.size(), beaten() - was, "" if beaten() - was == 1 else "s"], Color("ffb070"))
 		g.bark(BEATEN[SCORES[SCORES.size() - beaten()][0]])
 	elif record: g.bark("My best yet. I've told the table. It LIT UP.")
-	else: g.bark(Fresh.of(["The table's tilted. The HOUSE is tilted. It's a tilted WORLD.", "I'd have had it, if the ball had gone somewhere ELSE.", "It went straight down the middle. Like a COWARD."]))
+	else: g.bark(Fresh.of(["The table's tilted. The HOUSE is tilted. It's a tilted WORLD.", "I'd have had it, if the ball had gone somewhere ELSE.", "It went straight down the middle. Like a COWARD.", "I had it. I had it, and then I had a THOUGHT.", "The flippers are fine. It's the BALL that's not committed.", "That's one ball I'll be thinking about in bed."]))
 	G.nerve = minf(1.0, G.nerve + 0.2)
 	G.save()
 	return true
@@ -370,7 +370,7 @@ class Table extends Mini:
 					ufo.fill(false)
 					cat[1] = true
 					add(5000, Vector2(230, 280))
-					said = "U, F, O. The cat's watching the right side as well."
+					said = "U, F, O. The cat's watching the right side too."
 					noise("good")
 		if p.x < 40.0 and (b.p.y - 195.0) * (p.y - 195.0) < 0.0: # past the car
 			spin = 1.2

@@ -264,7 +264,7 @@ static func _dogs_end(p: Place, c: Vector2, _m: Kit.Mesher) -> void:
 	p.put("pk_tunnel", c.x + 12.4, c.y + 3.6, 0, {}, u("pk_tunnel", "A tunnel", ["It's a TUNNEL. It goes from here to there. They haven't even hidden the other END.", "I looked in. A dog looked back. We both pretended it was a mistake."]))
 	_lay(p, "pk_ramp", c.x + 5.4, c.y + 12.6)
 	_lay(p, "pk_bowls", c.x + 21.6, c.y + 14.0)
-	p.put("pk_hydrant", c.x + 11.6, c.y + 8.8, 0, {}, u("pk_hydrant", "Their notice board", ["It's a hydrant. It's not connected to anything. It's where they leave MESSAGES.", "It's a whole NETWORK. It's got no passwords. I'm not reading it. I don't have the NOSE."]))
+	p.put("pk_hydrant", c.x + 11.6, c.y + 8.8, 0, {}, u("pk_hydrant", "Their bulletin board", ["It's a hydrant. It's not connected to anything. It's where they leave MESSAGES.", "It's a whole NETWORK. It's got no passwords. I'm not reading it. I don't have the NOSE."]))
 	_bench(p, c, 17.4, 2.6, 0)
 	_bench(p, c, 19.0, 15.4, 180, "pk_sit_dogs")
 	_trees(p, c, [[22.4, 3.6], [2.6, 15.0]])
@@ -452,6 +452,16 @@ static func _flicker(p: Place, hour: float) -> void:
 
 static func _start(p: Place) -> void:
 	_in = p
+	for n: Variant in p.get_meta("pk_own", []): # he's been to another park since, and this one was kept as it was
+		if is_instance_valid(n):
+			p.unblock(n)
+			n.queue_free()
+	var had := p.get_children() + p._still.get_children()
+	_set_out(p)
+	p.set_meta("pk_own", (p.get_children() + p._still.get_children()).filter(func(n: Node) -> bool: return n not in had))
+
+
+static func _set_out(p: Place) -> void:
 	_walks.clear()
 	_afloat = []
 	_dogs = []
@@ -667,6 +677,7 @@ static func _step(g: Game, dt: float) -> void:
 			continue
 		q.position += d.limit_length(minf(d.length(), o.speed * dt))
 		q.speed = o.speed
+		q.set_meta("out", true)
 		q.turn(atan2(d.x, d.z))
 
 
@@ -757,7 +768,7 @@ static func _fetching(g: Game, dt: float) -> void:
 				if n + 1 >= 8: _done(g, "fetch")
 
 
-const BROUGHT := ["He brought it BACK. I throw it away, and he brings it BACK. That's the most loyal thing I've ever seen.", "That's not the ball. That's a SLIPPER. It's still warm.", "That's a tree. That's most of a TREE.",
+const BROUGHT := ["He brought it BACK. I throw it away, and he brings it BACK. That's the most loyal thing I've ever seen.", "That's not the ball. That's a SLIPPER. It's a LEFT. So somebody's hopping.", "That's a tree. That's most of a TREE.",
 	"It's a hubcap. There's a car out there going \"tink, tink, tink\".", "It's a GNOME. He's looking UP. They've got the dogs working on it, too.", "It's a sandwich. It's still WRAPPED. It's got a receipt. I'm going to have to find a man named Phil.",
 	"A traffic cone. So somebody, somewhere, has just driven into a HOLE.", "It's a sign. \"KEEP DOGS ON LEASHES.\" He carried it in his MOUTH. He's making a POINT."]
 const AGAIN := ["It's the ball. It's the ACTUAL ball. My face is doing something. I think it's a SMILE.", "That's the OTHER slipper. Somebody's floor is very cold right now.", "He dropped it on my foot. He looked at it. He looked at ME. It's a contract.", "I threw it. He sat down. He watched me go and get it. ...GOOD boy."]
@@ -792,6 +803,7 @@ static func _throw(g: Game) -> void:
 		to = at(p, "dogs", [YARD.position.x + 1.0 + randf() * 11.0, YARD.position.y + 1.0 + randf() * 11.0])
 	var ball := Kit.prop("pk_thing", {"k": "ball"})
 	p.add_child(ball)
+	p.get_meta("pk_own", []).append(ball)
 	ball.position = g.norb.position + Vector3(0, 1.2, 0)
 	g.norb.face_to(to)
 	Sound.play("whoosh", -8.0)

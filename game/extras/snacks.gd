@@ -24,7 +24,7 @@ const RECIPES := [
 	["mile", "The Green Mile An Hour", "fizz", "ranch", "puffs", "Bright green, bright white, bright orange. It should have a siren.", "pace", "squeak", "My legs are ahead of me. WAIT for me, legs."],
 	["ahem", "Grape Expectations", "grape", "onion", "pretzel", "The purple one, the one that makes you cry, and a knot.", "learn", "hiccup", "I'm learning. I can feel it going IN. Hic."],
 	["queso", "Queso Mundo", "fizz", "queso", "chips", "Green, gold and plain. Like the flag of somewhere hot.", "food", "truth", "I could eat a whole bench. I've looked at the bench. We've TALKED."],
-	["weekend", "The Long Weekend", "cola", "onion", "puffs", "Flat, sad and orange. It's Monday tomorrow.", "thirst", "yawn", "I don't need water. I don't need ANYTHING. I need a lie down."],
+	["weekend", "The Long Weekend", "cola", "onion", "puffs", "Flat, sad and orange. It's Monday tomorrow.", "thirst", "yawn", "I don't need water. I don't need ANYTHING. I need a FLOOR."],
 	["squared", "Cheese Squared", "cola", "queso", "puffs", "Cheese. And then, for balance, cheese. With bubbles that aren't trying.", "bores", "orange", "I can explain cheese. I can explain ALL of it."],
 	["ledger", "The Accountant", "grape", "ranch", "pretzel", "Purple ink, white paper, and a clip.", "learn", "numbers", "I've understood TAX. Quick, somebody ask me about TAX."],
 	["reign", "Purple Rain Check", "grape", "queso", "chips", "Purple and gold and plain. He'll be king, but not today.", "people", "tall", "Everybody seems further down. It's respect. It's DOWNWARD respect."],
@@ -32,7 +32,7 @@ const RECIPES := [
 	["bog", "The Bog Standard", "swamp", "ranch", "pickle", "From the lake, past the salad bar, to the jar. Nearly all green.", "learn", "green", "The swamp's very old. It's told me THINGS. They're mostly about mud."],
 	["feast", "Thanksgiving, Compressed", "ginger", "gravy", "pretzel", "The whole holiday through a straw: a settled stomach, a brown river, and bread.", "food", "yawn", "I'm full. I'm grateful. I'm having an argument with my UNCLE."],
 	["travel", "The Time Traveler", "expired", "onion", "jerky", "An eighties drink, a seventies meat, and something to cry about.", "find", "olden", "I can see the past. It's got a lot of CARPET."],
-	["camp", "Campfire Incident", "cola", "fluff", "pretzel", "Something white, on a stick, over something dark. Mind your eyebrows.", "bores", "sparks", "I know a story. It's about a man with a HOOK. It's four hours long."],
+	["camp", "Campfire Incident", "cola", "fluff", "pretzel", "Something white, on a stick, over something dark. Watch your eyebrows.", "bores", "sparks", "I know a story. It's about a man with a HOOK. It's four hours long."],
 	["breakfast", "Breakfast, Allegedly", "ginger", "jam", "chips", "Toast, jam, and something for the stomach. There's no toast.", "thirst", "cluck", "It's the most important meal. I've had it at ELEVEN PM."],
 	["ride", "Fair Warning", "grape", "fluff", "candy", "Purple, sticky, and from October. Go around twice.", "pace", "small", "WHEEE. I mean, noted."],
 	["cow", "Cow 49", "ginger", "ranch", "jerky", "For the stomach, from the dairy, and from the cow herself.", "people", "moo", "I feel calm. I feel four stomachs' worth of CALM."],
@@ -86,7 +86,7 @@ const NOISES := {
 	"float": ["whoosh", ["I'm not touching the ground. The ground hasn't NOTICED.", "If I sneeze, I'm in the next county."]]}
 ## [who, what they're after, how they put it, once they've had it]
 const WANTS := [
-	["Tammy", "courage", "I grew up behind the shoe counter at the lanes, hon. I'd give a week's tips to TASTE it again.", "That's it. That's lane four, on a Friday. I'm not crying. It's fryer oil."],
+	["Tammy", "courage", "I grew up behind the shoe counter at the lanes, hon. I'd give a week's tips to TASTE it again.", "That's it. That's lane four, on a Friday. I could tell you everybody's shoe size."],
 	["Hank", "queso", "I had a drink once, on a beach. It was green and gold, and it was crunchy at the end. I was so happy, I moved to the MIDDLE.", "There it is. There's the beach. I can hear the, the... that's the ice machine. Leave me with it."],
 	["Lonesome Lou", "weekend", "You know Sunday night? When it's gone all flat, and there's one sad puff in the bowl? I'd DRINK that, son.", "Mm. Sunday, 9 PM. School in the morning. Beautiful."],
 	["Marjorie", "ledger", "I want something with a clip in it. Purple. Neat. I don't want to DISCUSS it.", "Acceptable. I'll take another. In triplicate."],
@@ -221,7 +221,7 @@ static func _mixed(s: Story, pick: Array, score: float) -> void:
 		box()["browns"] = int(box().get("browns", 0)) + 1
 		Sound.play("groan", -6.0)
 		var near := RECIPES.any(func(q: Array) -> bool: return not sub("made").has(q[0]) and int(q[2] == pick[0]) + int(q[3] == pick[1]) + int(q[4] == pick[2]) == 2)
-		await g.talk([["Norb", Fresh.of(["It's Brown.", "It's gone Brown. It's a KIND of Brown.", "Brown. We meet again."])], ["Norb", "Two thirds of that was RIGHT, though. I can taste a better drink behind it." if near else "It isn't even close to anything. It's a drink with no NEIGHBORS."]])
+		await g.talk([["Norb", Fresh.of(["It's Brown.", "It's gone Brown. It's a KIND of Brown.", "Brown. We meet again.", "I had such hopes for that. They were Brown.", "It's Brown. But it's TRYING.", "That's Brown, with a bit of an accent."])], ["Norb", "Two thirds of that was RIGHT, though. I can taste a better drink behind it." if near else "It isn't even close to anything. It's a drink with no NEIGHBORS."]])
 		G.save()
 		return
 	var q := find(id)
@@ -273,7 +273,7 @@ static func tick(g: Game, dt: float) -> void:
 			box()["on"] = ""
 			G.fizz = maxf(0.15, G.fizz - 0.12)
 			Sound.play("groan", -6.0)
-			g.bark(Fresh.of(["It's worn off. I can feel my own CHIN again.", "And there's the bill.", "It's over. It wants to say goodbye. PERSONALLY."]))
+			g.bark(Fresh.of(["It's worn off. I can feel my own CHIN again.", "And there's the bill.", "It's over. It wants to say goodbye. PERSONALLY.", "That's it gone. I can hear my normal ears again.", "I'm back to regular. It's a bit quiet in here.", "It's worn off. I was somebody ELSE for a minute. I liked him."]))
 		return
 	var q := find(id)
 	var side: String = q[7]
@@ -600,7 +600,7 @@ class Mix extends Mini:
 			draw_multiline_string(Kit.ui, at + Vector2(0, 278), "But: " + Snacks.SIDES[q[7]].to_lower() + ".", HORIZONTAL_ALIGNMENT_LEFT, 192, 18, 3, Color("a8322a"))
 		else:
 			draw_multiline_string(Kit.hand, at + Vector2(0, 100), q[5], HORIZONTAL_ALIGNMENT_LEFT, 192, 21, 8, Color("3a342c"))
-			if not able: draw_multiline_string(Kit.ui, at + Vector2(0, 338), "I haven't got everything for this one yet.", HORIZONTAL_ALIGNMENT_LEFT, 192, 16, 2, Color("8a8068"))
+			if not able: draw_multiline_string(Kit.ui, at + Vector2(0, 338), "I don't have everything for this one yet.", HORIZONTAL_ALIGNMENT_LEFT, 192, 16, 2, Color("8a8068"))
 
 	func row_of(c: int, id: String) -> Array:
 		for q: Array in shelf(c):

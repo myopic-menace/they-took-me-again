@@ -51,6 +51,11 @@ static func make(which: String) -> Place:
 	return p
 
 
+## In the driveway, unless she's out in it. A mission that needed it gone gives it back this way.
+static func moms_car(p: Place) -> void:
+	if not p.things.has("momcar"): p.put("car", 21.6, 31.6, 0, {"c": "7a8a6a", "t": "BARB 1"}, u("momcar", "Mom's car", "Mom's Burdick. There are 214 miles on it. She bought it in '91."))
+
+
 static func u(id: String, name_: String, look := "", more := {}) -> Dictionary:
 	var d := {"id": id, "name": name_, "look": look}
 	d.merge(more)
@@ -203,7 +208,7 @@ static func _plunketts(p: Place) -> void:
 	# yard
 	p.ground(11, 34, 1, 3, WALK, 13)
 	p.ground(20, 28, 3, 9, Color("7c7a74"), 13)
-	p.put("car", 21.6, 31.6, 0, {"c": "7a8a6a", "t": "BARB 1"}, u("momcar", "Mom's car", "Mom's Buick. There are 214 miles on it. She bought it in '91."))
+	moms_car(p)
 	p.put("mailbox", 10.4, 35.6, 0, {}, u("mailbox", "Mailbox"))
 	p.put("flowerbed", 14.5, 34.5, 0, {"w": 3.6})
 	p.put("flowerbed", 9.2, 34.5, 0, {"w": 1.6})
@@ -221,7 +226,7 @@ static func _plunketts(p: Place) -> void:
 	p.put("scope", 3.6, 29.4, 20, {}, u("scope", "My telescope", "Two mugs and a drainpipe. NASA's got one that's bigger. They've got more MUGS."))
 	p.put("bin", 7.4, 33.4, 0, {}, u("normbin", "Trash can", "Mom sorted the recycling. The cans go back years. They tell a story. It's a thirsty one."))
 	p.put("bin", 6.7, 33.4, 0, {"c": "4a6a8a"})
-	p.spots.merge({"porch": Vector3(11.5, 0, 35.2), "hall": Vector3(9.9, 0, 26.8), "yard": Vector3(5.2, 0, 29.6), "momroom": Vector3(14.6, 0, 26.2), "kitchen": Vector3(18.6, 0, 30.4), "living": Vector3(12.0, 0, 31.6), "table": Vector3(17.6, 0, 32.4), "roof": Vector3(14.0, 0, 29.0)})
+	p.spots.merge({"exmat": Study.MAT + Vector3(0, 0, 0.3), "porch": Vector3(11.5, 0, 35.2), "hall": Vector3(9.9, 0, 26.8), "yard": Vector3(5.2, 0, 29.6), "momroom": Vector3(14.6, 0, 26.2), "kitchen": Vector3(18.6, 0, 30.4), "living": Vector3(12.0, 0, 31.6), "table": Vector3(17.6, 0, 32.4), "roof": Vector3(14.0, 0, 29.0)})
 
 
 static func _hendershots(p: Place) -> void:
@@ -291,7 +296,7 @@ static func _steves(p: Place) -> void:
 	p.put("lamp", 49.4, 27.4)
 	p.put("lamp", 49.4, 28.2, 0, {}, u("stevelamps", "Lamps", "Three lamps, in a line, all watching the toilet."))
 	p.put("picture", 47.4, 26.08, 0, {"w": 0.7, "c": "c8c4b4"}, u("stevepic", "Framed picture", "It's the photo that comes with the frame. He's written \"MY WIFE, LINDA\" on it."))
-	p.put("mower", 40.8, 33.6, 90, {}, u("mower", "Steve's mower", "He mows the lawn at 3 AM. Eleven minutes. Then he mows the driveway. Nine minutes. It's shorter."))
+	p.put("mower", 40.8, 33.6, 90, {}, u("mower", "Steve's mower", "He mows the lawn at 3 AM. Twelve minutes. Then he mows the driveway. Nine minutes. It's shorter."))
 	p.ground(45, 34, 1, 3, WALK, 13)
 	p.put("mailbox", 46.6, 35.6, 0, {"c": "5a5a5a"}, u("stevebox", "Steve's mailbox", "\"REGULAR STEVE. HUMAN. NO JUNK MAIL.\""))
 	p.put("tree", 41.0, 23.0, 0, {"n": 8})
@@ -368,7 +373,7 @@ static func _square(p: Place) -> void:
 	p.put("flowerbed", 96.5, 27.0, 0, {"w": 3.0})
 	p.put("tree", 93.4, 25.6, 0, {"n": 11, "s": 0.9})
 	p.put("tree", 99.6, 25.8, 0, {"n": 12, "s": 0.9})
-	p.spots.merge({"square": Vector3(96.5, 0, 33.5)})
+	p.spots.merge({"square": Vector3(96.5, 0, 33.5), "square2": Vector3(82.4, 0, 65.6)})
 
 
 static func _circuit(p: Place) -> void:
@@ -668,6 +673,7 @@ static func ship(p: Place) -> void:
 	p.put("alienplant", 12.6, 10.9, 0, {}, u("alienplant", "Potted something", "It waved. I waved back. We're not discussing it."))
 	p.put("coffee", 15.4, 7.6, 0, {}, u("magazines", "Magazines", "\"Better Domes and Goo\", \"Probe Monthly\", and a 1987 \"Reader's Digest\". It's the same waiting room everywhere."))
 	p.put("bulb", 17.0, 8.0, 0, {"lc": "ffd8f0", "e": 1.5}, {"free": true})
+	p.put("notice", 15.9, 4.08, 0, {"t": "FORMS.\nTAKE ONE.", "w": 1.1, "h": 0.6, "px": 0.15}, u("formrack", "Rack of forms", "Fifty slots, all empty. Except 88-B. It's full to the top, and somebody's DUSTED around it.", {"free": true, "reach": 1.8}))
 	p.put("notice", 13.0, 4.08, 0, {"t": "YOU ARE HERE.\nWE ARE SORRY.", "w": 1.3, "px": 0.14}, {"free": true})
 	# cow hold
 	for i in 4:
@@ -793,7 +799,7 @@ static func homeworld(p: Place) -> void:
 	for i in 6:
 		p.put("case", 8.6 + (i % 3) * 4.6, 10.8 + (i / 3) * 4.6, 0, {"of": cases[i][0], "t": cases[i][1]}, u("case%d" % i, "Exhibit", words[i]))
 	p.put("car", 21.4, 11.2, 0, {"c": "8a5a4a"}, u("museumcar", "Exhibit: The Human", "\"THE HUMAN. Four wheels, hard shell. Smaller soft parasites are often found inside.\""))
-	p.put("picture", 12.0, 8.08, 0, {"w": 1.4, "h": 1.0, "c": "9ab0a0"}, u("museumpic", "Portrait", "\"Barb the Unafraid, first Friend of Vleem, 1989.\" She's in curlers. That... that's my MOTHER.", {"reach": 1.5}))
+	p.put("picture", 12.0, 8.08, 0, {"w": 1.7, "h": 1.42, "c": "9ab0a0", "barb": true}, u("museumpic", "Portrait", "\"Barb the Unafraid, first Friend of Vleem, 1989.\" She's in curlers. That... that's my MOTHER.", {"reach": 1.5}))
 	for q: Vector2 in [Vector2(10, 13), Vector2(15, 13), Vector2(20.5, 15)]:
 		p.put("tube", q.x, q.y, 0, {"lc": "ffe8d0", "e": 1.3}, {"free": true})
 	# Zib's mother's house

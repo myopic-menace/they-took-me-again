@@ -159,7 +159,7 @@ static func page(id: String) -> Dictionary:
 		"cow":
 			return {"url": "www.grassreviews.web", "bg": "e4f0d4", "b": [
 				["h", "GRASS: A BLOG", "3a7a2a"], ["c", "By 47", "4a5a3a"], ["pic", "cow", 160],
-				["p", "MONDAY. The north field. Notes of dew. A confident finish. Four stomachs up.\n\nTUESDAY. Went up again. The grass up there is purple, and tastes of birthdays. Three stomachs up. One's undecided.\n\nWEDNESDAY. A man in a hat stood in my field for two hours. He explained the field to me.\n\nTHURSDAY. Bowling. I keep score. I'm the only one who CAN."],
+				["p", "MONDAY. The north field. Notes of dew. A confident finish. Four stomachs up.\n\nTUESDAY. Went up again. The grass up there is purple, and tastes like birthdays. Three stomachs up. One's undecided.\n\nWEDNESDAY. A man in a hat stood in my field for two hours. He explained the field to me.\n\nTHURSDAY. Bowling. I keep score. I'm the only one who CAN."],
 				["p", "Comments:\n\n46: moo\n\nTruthHound_88: WHO IS TYPING THIS\n\n47: Who do you think, Norbert."]]}
 		"humans":
 			return {"url": "goo://surface.vl/top-humans", "bg": "2a1840", "ink": "f0c8ff", "b": [
@@ -186,14 +186,14 @@ static func act(what: String) -> String: # what he says about it
 
 
 # ================================================================ people
-## People he chats to. Each talk happens once. "x" is a word from him: [[what he picks, what they say], ...]
+## People he chats to. Each talk happens once, and is remembered by its number: add new ones at the end. "x" is a word from him: [[what he picks, what they say], ...]
 const BUDDIES := [
 	["mom", "MOM_55", "c84a7a", "Away: MEATLOAF"], ["zib", "BelieverInSurface", "7a4ac8", "Away: UP. I MEAN DOWN"], ["kiran", "k1ran", "2a7a8a", "Away: working, technically"],
 	["brad", "Brad_Debunks", "1a7ac8", "Away: LEG DAY"], ["gus", "GusT", "7a5a1a", "Away: (he's just walked off)"], ["dale", "GasMan_Dale", "4a6a2a", "Away: gas"],
 	["quill", "LateFees", "6a3a3a", "Away: shh"], ["lurk", "User41207", "5a5a6a", "..."],
 ]
 const TALKS := [
-	["mom", 0, "", ["NORBERT", "IT'S MOM", "I'M UPSTAIRS"], [["I know where you are, Mother", "WELL I DON'T KNOW WHERE YOU ARE. YOU'VE GOT A LITTLE GREEN LIGHT ON"], ["This is a secure channel", "THEN I'LL WHISPER. norbert"], ["new phone who dis", "WHO DIS WHAT. NORBERT. HAVE YOU EATEN DIS"]], ["DO YOU WANT PEAS"], [["No", "I'VE DONE PEAS"], ["Are they touching the meatloaf", "THEY'RE HOLDING HANDS NORBERT. COME AND EAT"]]],
+	["mom", 0, "", ["NORBERT", "IT'S MOM", "I'M UPSTAIRS"], [["I know where you are, Mother", "WELL I DON'T KNOW WHERE YOU ARE. YOU'VE GOT A LITTLE GREEN LIGHT ON"], ["This is a secure channel", "THEN I'LL WHISPER. norbert"], ["new phone who dis", "WHO DIS WHAT. NORBERT. HAVE YOU EATEN DIS"]], ["DO YOU WANT CORN"], [["No", "I'VE DONE CORN"], ["Is it touching the meatloaf", "THEY'RE HOLDING HANDS NORBERT. COME AND EAT"]]],
 	["mom", 2, "", ["ARE YOU HOME", "YOUR BED'S MADE. IT'S FRIGHTENED ME"], [["I was abducted", "WELL TAKE A JACKET"], ["I slept elsewhere", "NORBERT!! WHO IS SHE"]], ["CAROL SAYS HI", "CAROL WANTS TO KNOW IF YOU'RE STILL \"DOING THE SKY\""], [["Tell Carol nothing", "TOO LATE. SHE'S BRINGING A LEMON CAKE"], ["The sky's doing ME, Mother", "I'LL TELL HER YOU'RE WELL"]]],
 	["mom", 4, "bingo", ["QUICK QUESTION. NO REASON", "WHAT SIZE IS YOUR HEAD"], [["Why?", "NO REASON"], ["Seven and three eighths", "THANK YOU HON. FORGET I ASKED. IT'S FOR A MELON"]], ["ALSO DO YOU LIKE CLOWNS"], [["Nobody likes clowns", "I'LL CALL HIM NOW"], ["WHY, Mother?", "NO REASON"]]],
 	["mom", 7, "", ["LOOK AT US CHATTING", "I'M IN THE NEXT ROOM"], [["You could just come in", "I COULD. BUT I LIKE THE LITTLE NOISE IT MAKES"], ["Do you miss it? Up there?", "ONLY THE BOWLING. THE BALLS COME BACK BY THEMSELVES"]]],
@@ -210,20 +210,37 @@ const TALKS := [
 	["gus", 5, "", ["there a ship over your place too"], [["GUS. There's a ship over EVERYONE'S place", "ok good. thought i was in trouble"], ["Are the cows all right?", "they packed"]]],
 	["dale", 1, "", ["Norbert. It's Dale. It was gas."], [["Who ARE you, Dale?", "I'm Dale."], ["You'd SAY that", "I did say that."]], ["Quit mailing the Sheriff empty jars."], [["How do YOU know about that?", "...He told me."], ["That was EVIDENCE", "It had a bow on it, Norbert."]]],
 	["dale", 7, "", ["It wasn't gas."], [["SAY THAT AGAIN", "No."], ["I've printed that", "It was a typo."], ["Thank you, Dale", "...Some of it was gas."]]],
-	["quill", 3, "", ["You have eleven books out."], [["They're RESEARCH", "One of them's a coloring book."], ["I need more time", "It's been since 1998. You've had all of it."]], ["The coloring book is overdue. How far have you got?"], [["I'm staying inside the lines", "Then you may renew it."], ["It's CLASSIFIED", "It's farm animals, Norbert."]]],
-	["lurk", 7, "", ["same"], [["...Who IS this?", "sorry", "i've been typing that for eleven years"], ["Hello, one view", "hi"]], ["are you up tomorrow"], [["I'm always up", "same"], ["Are you?", "i will be now"]]],
+	["quill", 3, "", ["You have thirteen books out."], [["They're RESEARCH", "One of them's a coloring book."], ["I need more time", "It's been since 1998. You've had all of it."]], ["The coloring book is overdue. How far have you got?"], [["I'm staying inside the lines", "Then you may renew it."], ["It's CLASSIFIED", "It's farm animals, Norbert."]]],
+	["lurk", 7, "", ["same"], [["...Who IS this?", "sorry", "i've been typing that since 2009"], ["Hello, one view", "hi"]], ["are you up tomorrow"], [["I'm always up", "same"], ["Are you?", "i will be now"]]],
 	["mom", 3, "", ["I'VE PUT A NOTE ON THE STAIRS", "IT SAYS LOOK AT THE COMPUTER"], [["I'm AT the computer", "THEN YOU CAN TAKE THE NOTE DOWN"], ["What did the computer say?", "IT SAYS DINNER"]]],
 	["quill", 7, "", ["You left something in a book. It was a tender."], [["That's my BOOKMARK", "It's on page 212. I've left it in. I didn't want to lose your place."], ["Is it still good?", "I'm a librarian, Norbert. I don't give reviews."]]],
 	["gus", 7, "", ["cow wants your address"], [["Which cow?", "you know which"], ["WHY?", "christmas card"]], ["shes done one for everybody. took her since march"], [["What does she write WITH?", "takes her time"], ["Tell her thank you", "she's standing right here norb"]]],
 	["dale", 4, "", ["Whatever you hear tonight, Norbert, it's gas."], [["Nothing's happened yet", "Good. Then I'm early."], ["What am I going to HEAR?", "Gas. I just said."]]],
 	["kiran", 5, "", ["ur printer called the shop", "like, it dialed us"], [["What did it SAY?", "printer noises. it sounded tired"], ["It's defecting", "it asked if we had any openings"]]],
+	["mom", 2, "+highscore", ["THEY SENT ME A TROPHY NORBERT", "IT'S A LITTLE GNOME WITH HIS HANDS UP"], [["He's SURRENDERING, Mother", "WELL HE SHOULD"], ["You never TOLD me", "YOU NEVER ASKED HON. YOU ASKED WHO MOVED YOUR CHAIR"]], ["DO YOU WANT A GAME AFTER DINNER"], [["Is it a TRAP?", "IT'S PLAYER TWO"], ["I'll bring the quarters", "BRING ONE. YOU WON'T BE LONG"]]],
+	["mom", 4, "+bingo", ["THERE'S STILL CAKE"], [["How MUCH cake?", "IT'S GOT ITS OWN SHELF NOW"], ["I'm coming UP", "BRING TWO FORKS. BRAD'S STILL HERE"]]],
+	["mom", 2, "+loaf", ["THE FROZEN FOOD MAN CALLED. HE WANTS TO KNOW WHAT I HUM"], [["DON'T tell him", "I SAID IT WAS THE FRIDGE"], ["What DO you hum?", "I DON'T KNOW HON. YOU'D HAVE TO ASK THE MEATLOAF"]]],
+	["dale", 2, "+pie", ["Norbert. How does a fella get cherry out of a cuff."], [["Is there cherry on your CUFF, Dale?", "It's gas."], ["Cold water. Then salt.", "...Much obliged."]], ["Asking for a friend."], [["You've got a FRIEND?", "I thought I might, yes."], ["Tell him to use a napkin", "He does. He runs out of napkin before he runs out of pie."]]],
+	["dale", 2, "+forecast", ["Your weather was right today, Norbert."], [["Say that AGAIN", "Fair. With a chance of gas."], ["I looked UP", "That'll do it."]]],
+	["brad", 2, "+crunch", ["bro", "do u ever eat something and just", "cry a little"], [["Every FRIDAY", "ok good. me neither"], ["Is this about a TENDER?", "its about a guy i know. who had a tender"]], ["the code of honor is sick btw"], [["I wrote it in one NIGHT", "u can tell. in a good way"], ["Which rule?", "the dinosaur one. nobody ever thinks about the dinosaur bro"]]],
+	["kiran", 2, "+deadair", ["heard ur show last night", "by accident. i was looking for static"], [["What did you THINK?", "u said \"dead air\" and then there was like four minutes of it", "best part"], ["Are you the one who COUGHS?", "its dusty in here man. its all ur returns"]]],
+	["gus", 2, "+geese", ["goose is in the truck"], [["Are YOU in the truck?", "was"], ["WHICH goose?", "the one"]], ["hes got the radio on"], [["What's he LISTENING to?", "talk"], ["Give him the truck, Gus", "yep. already signed it over"]]],
+	["quill", 4, "", ["Someone has returned a book you never borrowed."], [["It's a FRAME", "It's a novel, Norbert."], ["What's it ABOUT?", "A man builds a boat in his basement, and can't get it out."]], ["I've put it aside for you."], [["Is that a WARNING?", "It's a recommendation."], ["...How does it END?", "He takes the wall down."]]],
+	["zib", 7, "", ["NORB. WHAT IS A 'NAP'"], [["It's sleeping on PURPOSE", "ON PURPOSE. BOLD"], ["You've WATCHED me do it", "I THOUGHT YOU WERE READING THE CEILING"]], ["I TRIED ONE. I WOKE UP AND IT WAS STILL TODAY"], [["That's the DANGER", "I SAID GOOD MORNING TO EVERYBODY. NOBODY STOPPED ME"], ["Then you did it RIGHT", "I WILL DO ANOTHER. THERE IS SO MUCH TODAY LEFT"]]],
+	["lurk", 7, "", ["i posted something", "my first one"], [["I'm so PROUD", "i deleted it"], ["What did it SAY?", "\"first\"", "it was ninth"]], ["i might do another one"], [["Take your TIME", "i'm very good at that"], ["I'll read it. One view", "two. i'll look too"]]],
 ]
+
+
+## "" is always, "pie" is only until that case is closed, "+pie" is only after it
+static func _fits(case: String) -> bool:
+	if case == "": return true
+	return G.did("case_" + case.trim_prefix("+")) == case.begins_with("+")
 
 
 static func open_talk(who: String) -> int: # which talk is waiting, or -1
 	for i in TALKS.size():
 		var t: Array = TALKS[i]
-		if t[0] == who and G.chapter >= int(t[1]) and not G.looked.has("im_%d" % i) and (t[2] == "" or not G.did("case_" + t[2])):
+		if t[0] == who and G.chapter >= int(t[1]) and not G.looked.has("im_%d" % i) and _fits(t[2]):
 			return i
 	return -1
 
@@ -1013,7 +1030,7 @@ class Flame extends Mini:
 	const ANSWERS := [["\"ok.\"", "for SHOUTING"], ["40 LINKS", "for \"source?\""], ["\"She says hi.\"", "for your mom"], ["LOCK IT", "for \"first\""]]
 	const POSTS := [
 		[0, "THE EARTH IS A SHAPE AND I'LL FIGHT YOU"], [0, "WAKE UP. IT'S TWO IN THE AFTERNOON"], [0, "NOBODY ASKED!!! (I ASKED)"], [0, "MY CAPS LOCK IS STUCK BUT ALSO I'M ANGRY"], [0, "HATS ARE JUST HAIR FOR COWARDS"], [0, "GAS! IT WAS GAS! LET IT GO!"],
-		[1, "source?"], [1, "do you have a source for that source"], [1, "citation needed. for the hat"], [1, "interesting. says who"], [1, "link or it didn't happen"], [1, "peer reviewed? by which peer? you haven't got one"],
+		[1, "source?"], [1, "do you have a source for that source"], [1, "citation needed. for the hat"], [1, "interesting. says who"], [1, "link or it didn't happen"], [1, "peer reviewed? by which peer? you don't have one"],
 		[2, "does your mom know you're on here"], [2, "your mom follows me and she's lovely"], [2, "go ask your mom about the lights lol"], [2, "your mom liked this comment"], [2, "saw your mom bowling. respect"], [2, "tell your mom thanks for the casserole"],
 		[3, "first"], [3, "second"], [3, "first (edit: aw)"], [3, "who's watching in 2041"], [3, "like if you're breathing"], [3, "first to say first"]]
 	const WAYS := ["g_left", "g_up", "g_right", "g_down"]

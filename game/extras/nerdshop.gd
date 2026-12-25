@@ -43,7 +43,7 @@ const HEADS := [
 	["gary", "The Invisible Gary", 0, 0, ["8fb0a8", "f0ece0"], "It's an empty box. It's not a MISTAKE. Read the lid."],
 	["mom", "Moon Mom", 0, 1, ["e0b090", "8a4a2a"], "She's got a glass helmet. It's got a smudge. I'm not cleaning it. That'd be HER job."],
 	["vex", "Captain Vex", 0, 2, ["e0b090", "e8c848"], "His head's bigger than his ship. It always WAS."],
-	["duck", "Law Duck", 0, 3, ["f0e0a0", "f4f4f0"], "The wig comes off. I put it back. We don't TALK about it."],
+	["duck", "Law Duck", 0, 3, ["f0e0a0", "f4f4f0"], "The wig comes off. I put it back. He'd want me to say I saw NOTHING."],
 	["beige", "The Beige Avenger", 1, 0, ["d8c8a8", "a89878"], "I put it down, and I couldn't find it. It was in my HAND."],
 	["night", "Knight Shift", 1, 1, ["a8b0b8", "c83a34"], "The visor goes up. There's a tiny tired man in there."],
 	["snail", "The Fastest Snail", 1, 2, ["c8a070", "d8483a"], "It's a big head on a snail. It's just a LARGER snail."],
@@ -60,7 +60,7 @@ const HEAD_COST := 5
 ## Real ones. [id, name, dollars, the box's colors, what it says on the front, what he says about it, and again]
 const GAMES := [
 	["envoy", "Envoy", 35, ["1c2a4a", "e8b870"], "TALK FIRST", ["Envoy. It's about going to other worlds, and being POLITE to them. I'd have to bring a manual.", "You win it by LISTENING. I skipped that part. It turned out that was all the parts.", "I shook hands with a cloud. It took me NINE tries. We're pen pals now."]],
-	["fleet", "Fleet", 35, ["12181f", "5ad0ff"], "SPACE. WITH SHIPS IN IT", ["Fleet. You're in charge of SHIPS. I've been in charge of a bath. I know what I'm DOING.", "I've got to the first screen nine times. I just like the first SCREEN.", "It's still in the wrap. Two of me are arguing about it. One of them's got SCISSORS."]],
+	["fleet", "Fleet", 35, ["12181f", "5ad0ff"], "SPACE. WITH SHIPS IN IT", ["Fleet. You're in charge of SHIPS. I've been in charge of a bathtub. I know what I'm DOING.", "I've got to the first screen nine times. I just like the first SCREEN.", "It's still in the wrap. Two of me are arguing about it. One of them's got SCISSORS."]],
 ]
 const PRICES := {"tall": 30, "bigdie": 25, "tapes": 25, "vexman": 30, "grail": 120}
 const TITLES := {"nd_shelf": "The good shelf", "nd_games": "Boxed games"}
@@ -191,7 +191,7 @@ static func use(s: Story, id: String) -> bool:
 
 
 static func _tilly() -> String:
-	return Fresh.of(["I'm nine. I've been nine for AGES.", "I've got eleven dollars, and it's all his.", "You blink when you've got goblins. Everybody does. YOU do it with your whole coat.", "My mom thinks this is piano."])
+	return Fresh.of(["I'm nine. I've been nine for AGES.", "I've got six dollars, and it's all his.", "You blink when you've got goblins. Everybody does. YOU do it with your whole coat.", "My mom thinks this is piano."])
 
 
 static func _comics(s: Story, at: int) -> void:
@@ -274,7 +274,7 @@ static func _barnaby(s: Story) -> void:
 		G.points += 1
 		await g.talk([["Barnaby", "...Right. Again."], ["Barnaby", "I've been coming here for years. I've asked everybody. Nobody ever STAYS for eight."], ["Norb", "Nobody ever ASKED me eight."], ["Barnaby", "You're all right."], ["Norb", "Could I have that in WRITING?"]])
 		g.ui.toast("Verified", "A Good Boy Point, for having read them.", Color("ffb070"))
-	else: await g.talk([["Barnaby", ["...Correct. Technically.", "Lucky.", "Fine. FINE. That was an easy one.", "Hm. You move your lips when you remember."][n % 4]]])
+	else: await g.talk([["Barnaby", ["...Correct. Technically.", "Lucky.", "Fine. FINE. That was an easy one.", "Hm. You move your lips when you remember.", "That's right. I don't like how fast that was.", "Yes. Don't let it go to your hat."][n % 6]]])
 	G.save()
 
 
@@ -290,7 +290,7 @@ static func _sell(s: Story, games: bool) -> void:
 	g.lock()
 	var again: bool = box().has("shelf_games" if games else "shelf")
 	box()["shelf_games" if games else "shelf"] = true
-	await g.say("Norb", ((Fresh.of(["I'm only LOOKING.", "I can hear them. They're SHRINK-WRAPPED, and I can hear them.", "One more. For BALANCE."]) if again else "Real games. In BOXES. You can smell the manual.") if games else Fresh.of(["The good shelf. It's still good.", "I'm just seeing if it's all still here.", "I've measured the basement. There's ROOM."]) if again else "This is the good shelf. I can tell. I stopped BREATHING.") + " (He's got $%d.)" % Purse.cash())
+	await g.say("Norb", ((Fresh.of(["I'm only LOOKING.", "I can hear them. They're SHRINK-WRAPPED, and I can hear them.", "One more. For BALANCE.", "I'm not opening them all. I'm opening them all SLOWLY.", "Statistically, it's this one. I did the math on my HAND."]) if again else "Real games. In BOXES. You can smell the manual.") if games else Fresh.of(["The good shelf. It's still good.", "I'm just seeing if it's all still here.", "I've measured the basement. There's ROOM.", "They've moved one an inch to the left. I've moved it BACK.", "I don't need anything. I'm visiting."]) if again else "This is the good shelf. I can tell. I stopped BREATHING.") + " (He's got $%d.)" % Purse.cash())
 	var i := await g.ask(l.map(func(q: Array) -> String: return "%s: $%d" % [q[1], q[2]]) + ["(Keep his $%d)" % Purse.cash()])
 	g.hush()
 	g.loose()
@@ -425,7 +425,7 @@ static func _won(s: Story, who: String) -> void:
 	var first := not sub("won").has(who)
 	sub("won")[who] = int(sub("won").get(who, 0)) + 1
 	Sound.play("win")
-	await g.talk([[who, {"Barnaby": "That's statistically very unlikely. I'd like that noted.", "Tilly": "Best of nineteen?", "Odile": "HA! Forty years! Beaten by a man in a ROBE!"}[who]]] + ([[who, "Here. A Big Head. It's one you haven't got. I had a LOOK."]] if first and heads() < 12 else []))
+	await g.talk([[who, {"Barnaby": "That's statistically very unlikely. I did it on a NAPKIN.", "Tilly": "Best of nineteen?", "Odile": "HA! Forty years! Beaten by a man in a ROBE!"}[who]]] + ([[who, "Here. A Big Head. It's one you don't have. I had a LOOK."]] if first and heads() < 12 else []))
 	if first:
 		var need: Array = HEADS.filter(func(q: Array) -> bool: return q[0] != "norb" and not sub("heads").has(q[0]))
 		if need:
@@ -1004,7 +1004,7 @@ class Goblins extends Mini:
 		else: bust()
 
 	func bust() -> void:
-		said = "THREE goblins! They take the lot: %d." % pot
+		said = "THREE goblins! They take it ALL: %d." % pot
 		if turn == 1: said = "%s's lost %d to the goblins. HA." % [who, pot]
 		Sound.play("thud")
 		over_()

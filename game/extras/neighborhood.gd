@@ -38,11 +38,11 @@ const ROUNDS := {
 }
 const STAY := {"Mrs. Pruitt": [-30.6, 35.4, 20.0], "Craig From School": [-93.4, 35.4, -15.0]}
 const PASSING := {
-	"The Paper Kid": ["Paper!", "It's yesterday's. It's still GOOD.", "Thirty one to go."],
+	"The Paper Kid": ["Paper!", "It's yesterday's. It's still GOOD.", "Thirty one to go.", "Watch the gnome! ...Too late.", "I got one ON the mat today.", "If it's in the bush, it's still delivered."],
 	"Jogging Janice": ["Last lap!", "Can't stop!", "This is the last one!"],
-	"Man With A Leash": ["Heel.", "He's just up ahead.", "Good boy. Wherever you are."],
-	"Mrs. Pruitt": ["Stand up straight, Norbert.", "Is that a new hat?"],
-	"Craig From School": ["Hey! Norb! Basement Norb!", "Is it Saturday? It isn't Saturday."],
+	"Man With A Leash": ["Heel.", "He's just up ahead.", "Good boy. Wherever you are.", "He'd like you.", "Drop it. ...I said that to the wind.", "He always did love this corner."],
+	"Mrs. Pruitt": ["Stand up straight, Norbert.", "Is that a new hat?", "Shoelaces, Norbert.", "I can still name everybody on this street. And their mittens.", "Walk on the inside, dear."],
+	"Craig From School": ["Hey! Norb! Basement Norb!", "Is it Saturday? It isn't Saturday.", "I've got a flashlight on me. In case.", "I thought about calling out, and then I did.", "Tell your mom hi. Tell her it's Craig. She'll know. Will she know?"],
 }
 const SAYS := {
 	"Mrs. Pruitt": [
@@ -53,7 +53,7 @@ const SAYS := {
 		[["Mrs. Pruitt", "Say hello to your mother. And button that coat."]]],
 	"Craig From School": [
 		[["Craig From School", "Norb! We were lab partners. You set fire to the SINK."], ["Norb", "It was already on fire. I just NOTICED it."]],
-		[["Craig From School", "I've got a mortgage now. And a gutter guy."], ["Norb", "You've got a guy for GUTTERS?"], ["Craig From School", "You've got to, with gutters."], ["Norb", "What do they KNOW, Craig?"]],
+		[["Craig From School", "I've got a mortgage now. And a gutter guy."], ["Norb", "You've got a guy for gutters?"], ["Craig From School", "You've got to, with gutters."], ["Norb", "What do they know, Craig?"]],
 		[["Craig From School", "You still in your mom's basement?"], ["Norb", "It's a headquarters."], ["Craig From School", "Is it warm?"], ["Norb", "It's by the BOILER."], ["Craig From School", "...Man."]],
 		[["Craig From School", "I never got into that club of yours. I stood under that tree for an hour."], ["Norb", "Did you say the password?"], ["Craig From School", "I said \"please\"."], ["Norb", "...That would've been a good one."]],
 		[["Craig From School", "If you ever need somebody to hold a flashlight. I'm just saying. I'm free most of... all of it."]]],
@@ -61,19 +61,19 @@ const SAYS := {
 		[["Jogging Janice", "Can't stop! Last lap!"], ["Norb", "You've STOPPED."], ["Jogging Janice", "I'm jogging on the INSIDE!"]],
 		[["Norb", "How many laps is it?"], ["Jogging Janice", "One! It's always just one more!"], ["Norb", "That's how they GOT me. With tenders."]],
 		[["Norb", "What are you running from?"], ["Jogging Janice", "My forties!"], ["Norb", "Are they GAINING?"], ["Jogging Janice", "I'm fifty two! I've LAPPED them!"]],
-		[["Jogging Janice", "There's a chalk hat on Waffle Street! I jump over it! Every lap!"], ["Norb", "What does it SAY?"], ["Jogging Janice", "I don't know! I'm always in the AIR!"]],
+		[["Jogging Janice", "There's a chalk hat on Waffle Street! I jump over it! Every lap!"], ["Norb", "What does it say?"], ["Jogging Janice", "I don't know! I'm always in the AIR!"]],
 		[["Jogging Janice", "This is it! Last one! See you in nine minutes!"]]],
 	"The Paper Kid": [
 		[["The Paper Kid", "Paper, mister?"], ["Norb", "What's the news?"], ["The Paper Kid", "I just throw it."]],
 		[["Norb", "I had this route. For a DAY."], ["The Paper Kid", "You're HIM? They still talk about you. You read everybody theirs. Through the MAIL SLOT."], ["Norb", "They needed to KNOW."]],
-		[["The Paper Kid", "You've got to watch number four. He throws it back."], ["Norb", "Every DAY?"], ["The Paper Kid", "We've got a real good rally going."]],
+		[["The Paper Kid", "You've got to watch number four. He throws it back."], ["Norb", "Every day?"], ["The Paper Kid", "We've got a real good rally going."]],
 		[["The Paper Kid", "Some kid's drawn hats on the sidewalk. One on every street. They've got words by them."], ["Norb", "What words?"], ["The Paper Kid", "I'm in a hurry, mister. I read HEADLINES."]],
 		[["The Paper Kid", "Thirty one houses. Forty papers. I don't ask."]]],
 	"Man With A Leash": [
 		[["Norb", "There's nothing on the end of that."], ["Man With A Leash", "He's gone on ahead."], ["Norb", "How far?"], ["Man With A Leash", "It's a long leash. It WAS a long leash."]],
 		[["Norb", "What's he called?"], ["Man With A Leash", "Stay."], ["Norb", "...So when you call him."], ["Man With A Leash", "I see it now. I didn't see it then."]],
-		[["Man With A Leash", "He's not lost. He sends cards."], ["Norb", "WHO writes them?"], ["Man With A Leash", "It's paw prints. I don't pry."]],
-		[["Norb", "So why do you still WALK him?"], ["Man With A Leash", "Well. The doctor says it's good for one of us."]],
+		[["Man With A Leash", "He's not lost. He sends cards."], ["Norb", "Who writes them?"], ["Man With A Leash", "It's paw prints. I don't pry."]],
+		[["Norb", "So why do you still walk him?"], ["Man With A Leash", "Well. The doctor says it's good for one of us."]],
 		[["Man With A Leash", "If you see him, tell him it's bath day. That's why he left, but tell him."]]],
 }
 const AFTER := {
@@ -101,7 +101,7 @@ const HEARD := {
 	"y6": ["\"Smile! ...Okay. One where nobody's crying.\"", "\"Everybody say cheese.\" \"Dad's allergic.\" \"Everybody say HAM.\""],
 	"y8": ["\"It's a very nice sweater, Grandma.\" \"It's got three arms.\" \"It's a very GENEROUS sweater.\"", "\"Try it on.\" \"I'm IN it.\" \"Then who's that?\""],
 	"y9": ["\"We could move.\" \"We could.\" \"...We could move the COUCH.\"", "\"It looked better over there.\" \"It's BEEN over there.\""],
-	"y10": ["\"I heard something in the woods.\" \"What did it say?\" \"It said 'hon, have you seen my rake'.\"", "\"That's the last house before the trees, this. We get everything FIRST.\""],
+	"y10": ["\"I heard something in the woods.\" \"What did it say?\" \"It said 'hon, have you seen my rake'.\"", "\"This is the last house before the trees. We get everything FIRST.\""],
 	"w1": ["\"Butter, or syrup?\" \"That's where we USED to live.\"", "\"It's all squares, Diane. The whole street. I'm telling you. From ABOVE.\""],
 	"w2": ["*a vacuum cleaner* \"I SAID, HE'S AT THE DOOR.\" *it stops* \"WHO'S AT THE...\"", "\"HE CAN PROBABLY HEAR US.\" \"WHAT?\""],
 	"w3": ["\"Once upon a time there was a princess.\" \"Was she armed?\" \"...Once upon a time there was an ARMED princess.\"", "\"And they all lived.\" \"Happily?\" \"They all LIVED. Go to sleep.\""],
@@ -124,8 +124,8 @@ const YARDS := {
 	"nb_tent": ["A tent", ["Somebody's camping. Four yards from their own BED. That's the best kind.", "There's a flashlight on in there. And a sandwich. I'm not going to TELL anybody."]],
 	"nb_train": ["A very small railroad", ["It goes out, and it comes back. Nobody gets on. Nobody gets OFF.", "It's got a station. \"WAFFLE STREET, NORTH.\" There's a man waiting. He's been waiting since they GLUED him."]],
 	"nb_bees": ["Beehives", ["\"PLEASE KNOCK.\" On a BEEHIVE. ...I'm not going to.", "Sixty thousand of them, and they've all got a JOB. And they all know what it IS."]],
-	"nb_canoe": ["A canoe, upside down", ["It's upside down. So it's a very good boat, for AIR.", "It's called \"DRY RUN\". It's never been in the water. It's never been in the WAY of any."]],
-	"nb_golf": ["A golf hole", ["One hole. With a windmill. I'd have started with the HOLE as well.", "\"PAR 9.\" It's six feet. So something HAPPENS in the middle."]],
+	"nb_canoe": ["A canoe, upside down", ["It's upside down. So whatever's inside stays DRY. And doesn't get out.", "It's called \"DRY RUN\". It's never been in the water. It's never been in the WAY of any."]],
+	"nb_golf": ["A golf hole", ["One hole. With a windmill. I'd have started with the HOLE too.", "\"PAR 9.\" It's six feet. So something HAPPENS in the middle."]],
 	"nb_fire": ["A fire pit", ["Four stumps, and one's got a cushion. So that's who's in CHARGE.", "There's a marshmallow on a stick. Somebody LEFT it. I don't know what could make a person do that."]],
 	"nb_topiary": ["A hedge. It's a hat", ["Somebody's cut a hedge into a FEDORA. I don't know who you are. But I know who you ARE.", "It needs a trim. Along the brim. ...I'm not going to touch it. You don't touch a man's HAT."]],
 	"nb_drums": ["A drum kit", ["\"BY REQUEST.\" It doesn't say who asked for it to be OUTSIDE.", "I hit it. Once. ...Every curtain on the street MOVED."]],
@@ -260,6 +260,7 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 		"nb_chalk":
 			m.size = v(0, 0, 0)
 			var c := Color("f4f0e4")
+			m.swept(v(0, -0.004, 0.08), 1.7, 1.5)
 			m.box(v(0, 0.01, 0.1), v(0.8, 0.012, 0.07), c, 0, 0.12).box(v(-0.24, 0.01, -0.1), v(0.06, 0.012, 0.36), c, 0, 0.12).box(v(0.24, 0.01, -0.1), v(0.06, 0.012, 0.36), c, 0, 0.12).box(v(0, 0.01, -0.28), v(0.5, 0.012, 0.06), c, 0, 0.12).box(v(0, 0.01, -0.02), v(0.46, 0.012, 0.09), Color("e88a7a"), 0, 0.12)
 			m.say(v(0, 0.02, 0.32), v(-90, 0, 0), o.get("t", ""), 0.24, c, "hand")
 		"nb_fence":
@@ -426,7 +427,7 @@ static func tick(g: Game, dt: float) -> void:
 	for who: String in PASSING:
 		var q: Person = g.place.folk.get(who)
 		if q != null and q.position.distance_to(g.norb.position) < 3.2:
-			g.bark((PASSING[who] as Array).pick_random(), q)
+			g.bark(Fresh.of(PASSING[who]), q)
 			_rest = randf_range(14.0, 24.0)
 			return
 	for id: String in _doors:
@@ -481,7 +482,7 @@ static func _shout(s: Story) -> void:
 		return
 	if n < 5:
 		var got := CHALK.keys().filter(func(k: String) -> bool: return num("m_" + k) > 0).map(func(k: String) -> String: return CHALK[k][0])
-		await g.talk([[UPTHERE, "Password."], ["Norb", "\"%s\". And there's more. I haven't got the REST." % "... ".join(got)], [UPTHERE, "That's %s out of five. That's an F." % ["one", "two", "three", "four"][n - 1]]])
+		await g.talk([[UPTHERE, "Password."], ["Norb", "\"%s\". And there's more. I don't have the REST." % "... ".join(got)], [UPTHERE, "That's %s out of five. That's an F." % ["one", "two", "three", "four"][n - 1]]])
 		return
 	await g.talk([[UPTHERE, "Password."]])
 	g.lock()
@@ -522,7 +523,7 @@ static func robot(g: Game) -> void:
 	var p := g.place
 	_find(p)
 	for id: String in HEARD:
-		if not _doors.has(id): bad.call("%s hasn't got a door to knock at" % id)
+		if not _doors.has(id): bad.call("%s doesn't have a door to knock at" % id)
 	if _doors.has("u1") and not hear(g, "u1"): bad.call("nothing's heard through a door")
 	for id: String in Streets.LOTS:
 		if id[0] in ["u", "y", "w", "m", "g"] and id.length() < 4 and Streets.LOTS[id] == "locked" and Streets.corner(id).x < 52 and not HEARD.has(id): bad.call("nobody's in at " + id)

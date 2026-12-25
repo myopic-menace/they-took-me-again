@@ -10,14 +10,14 @@ extends RefCounted
 const LOOKS := {"The Tourist": {"skin": "e8b8a0", "hair": "b8925e", "hair_style": "short", "top": "e8703a", "legs": "c8b890", "shoes": "8a6a4a", "belly": 0.3},
 	"The Parade": {"skin": "c08a68", "hair": "3a2a20", "hair_style": "short", "top": "c8382e", "coat": "c8382e", "legs": "f0ece0", "belly": 0.35, "tall": 1.04}}
 const NAMES := {"The Tourist": "ffb880", "The Parade": "ff9a8a"}
-const MEDALS := {"gv_postcard": ["Local Guide", "He got there. In the end. He went by way of OHIO.", "See the tourist off."], "gv_parade": ["Grand Marshal", "It started as one man. Now it's a PROBLEM.", "March in the parade five times."]}
+const MEDALS := {"gv_postcard": ["Local Guide", "He got there. In the end. He went by way of INDIANA.", "See the tourist off."], "gv_parade": ["Grand Marshal", "It started as one man. Now it's a PROBLEM.", "March in the parade five times."]}
 const FACTS := ["The first parade had one float. It was a man who'd been told to MOVE.", "Balloons go up because they're lighter than air. So's a rumor. That's why you never catch EITHER.", "A goose never forgets a face. It's got a LIST.",
 	["pudding", "If somebody asks you the way, point. Always point. It doesn't matter WHERE. They only want to see an arm."]]
 
 ## What they say about it later. %s is the thing.
 const SAID := {
 	"goose": [["You got it back for me. From a GOOSE. I've been telling everybody.", "It's got a bite out of it now, %s. I wouldn't change it.", "I still can't get over it. You went after that goose like it owed you MONEY."], ["That goose has still got %s. I saw it. It's taken to it.", "You had a good view of that goose, didn't you. Going the other WAY."]],
-	"roll": [["You stood in front of it. On PURPOSE. Nobody's ever done that for me.", "I look at %s now, and I think of your stomach.", "I tell it as a story. You were taller, in the story."], ["It's still rolling, for all I know, %s. It had such a good start.", "You stepped out of the way. I'd have done the same. I'd have LIED about it, though."]],
+	"roll": [["You stood in front of it. On PURPOSE. People mostly stand behind ME.", "I look at %s now, and I think of your stomach.", "I tell it as a story. You were taller, in the story."], ["It's still rolling, for all I know, %s. It had such a good start.", "You stepped out of the way. I'd have done the same. I'd have LIED about it, though."]],
 	"paper": [["I counted them twice. You only bent the ones that needed it.", "I've put a brick on them now. I've put your name on the brick.", "You ran about after %s like a kitten, dear. It was lovely."], ["I found one in a tree. I've left it. It looks happy.", "They're still turning up, %s. There was one in my soup."]],
 }
 const SEEN := ["I saw you, with %s. The whole STREET saw you with %s.", "That was you, wasn't it. With %s. I said to myself, there goes somebody.", "Word gets around, you know. It's got as far as me. %s, eh?"]
@@ -77,7 +77,7 @@ static func helped(who: String, kind := "") -> int:
 ## What somebody shouts, when it's happened to them before, and who came.
 static func shout(who: String, kind: String, words: String) -> String:
 	if helped(who, kind) == 0: return words
-	return ["NORBERT! It's happened AGAIN!", "You! You're GOOD at this! It's happened AGAIN!", "Not AGAIN! Where's the one in the ROBE?"][(helped(who) + words.length()) % 3]
+	return ["NORBERT! It's happened AGAIN!", "You! You're GOOD at this! It's happened AGAIN!", "Not AGAIN! Where's the one in the ROBE?", "Oh, thank goodness. It's you. It's THAT again!", "Hey! HAT! We've got ANOTHER one!"][(helped(who) + words.length()) % 5]
 
 
 static func hello(s: Story, who: String) -> bool:
@@ -190,7 +190,7 @@ static func go(g: Game, ev: Dictionary, dt: float) -> void:
 			if on: ev.with += dt
 			if ev.say <= 0.0 and on:
 				ev.say = 4.6
-				g.bark(Fresh.of(["Left. Left. The OTHER left.", "I don't know what it's FOR. I've never felt so INCLUDED.", "Wave. You've got to WAVE. Nobody's there. Wave ANYWAY.", "I can hear a tuba. There isn't a tuba. I'm the TUBA."]))
+				g.bark(Fresh.of(["Left. Left. The OTHER left.", "I don't know what it's FOR. I've signed for it. I signed TWICE.", "Wave. You've got to WAVE. Nobody's there. Wave ANYWAY.", "I can hear a tuba. There isn't a tuba. I'm the TUBA."]))
 			if ev.with > MARCH:
 				box()["parade"] = num("parade") + 1
 				var n := num("parade")
@@ -225,7 +225,7 @@ static func use(s: Story, id: String) -> bool:
 	var g := s.g
 	var ev: Dictionary = Trouble.ev
 	if ev.get("kind", "") != "tourist":
-		await g.talk([["The Tourist", "I'm just having a sit down! I'm on VACATION!"]])
+		await g.talk([["The Tourist", "I'm just taking a rest! I'm on VACATION!"]])
 		return true
 	ev.limit = 9999.0 # he'll wait for the end of the sentence
 	var v := trip()
@@ -240,7 +240,7 @@ static func use(s: Story, id: String) -> bool:
 	s.right = -1
 	g.hush()
 	var ok := i < 2 and (i == 0) == east
-	await g.talk([["The Tourist", ["That way! Thank you! You've got a very honest BEARD!", "Marvelous! I'll tell them who SENT me!", "Off I go! If I'm not back in an hour, I'm HAPPY!"][n % 3]] if i < 2 else ["The Tourist", "Not the SIGNS? ...That explains so much."]])
+	await g.talk([["The Tourist", ["That way! Thank you! You've got a very honest BEARD!", "Marvelous! I'll tell them who SENT me!", "Off I go! If I'm not back in an hour, I'm HAPPY!", "Left at the donut! I'll REMEMBER that!", "You're a LANDMARK, sir! I'm marking you on the MAP!"][n % 5]] if i < 2 else ["The Tourist", "Not the SIGNS? ...That explains so much."]])
 	v[0] = n + 1
 	v[1] = int(v[1]) + (1 if ok else 0)
 	v[2] = to[0]

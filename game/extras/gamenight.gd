@@ -28,7 +28,7 @@ const GAMES := {
 	"catch": ["The Fryer", "Catch the tenders. Don't catch the vegetables.", 0, 9.0, 27.0],
 	"invaders": ["Gnome Invaders", "Three lives, forty five seconds, and they only want your lawn.", 45, 3000.0, 10500.0],
 	"eat": ["Tenders By The Clock", "Chew left and right. Swallow in the green.", 0, 7.0, 19.0],
-	"mow": ["Mow The Lawn", "Cut all of it before the soda gets warm. Mind the gnomes.", 0, 72.0, 108.0],
+	"mow": ["Mow The Lawn", "Cut all of it before the soda gets warm. Watch the gnomes.", 0, 72.0, 108.0],
 	"slice": ["Fruit, Respectfully", "Push the way the arrow points. No arrow? Leave it be.", 0, 4.0, 13.0],
 	"still": ["One Leg, One Cinder Block", "Stay up. That's all. It gets worse.", 0, 7.0, 34.0],
 	"soup": ["Soup", "A very full bowl, and a battle in the way.", 0, 20.0, 92.0],
@@ -699,7 +699,7 @@ class Pass extends Mini:
 		var is_town := o.has("town")
 		frame(str(GameNight.GAMES[o.id][0]).to_upper(), "%s: %s" % [Controls.key("use"), "go on" if is_town else "I'm ready"])
 		GameNight.face(self, who, Rect2(Vector2(c.x - 90, area.position.y + 92), Vector2(180, 180)))
-		middle(Vector2(c.x, area.position.y + 78), "%s takes a turn." % who if is_town else "Pass it to %s!" % who if o.get("pass", false) else "Your go.", 30, Color.WHITE, Kit.bold)
+		middle(Vector2(c.x, area.position.y + 78), "%s takes a turn." % who if is_town else "Pass it to %s!" % who if o.get("pass", false) else "Your turn.", 30, Color.WHITE, Kit.bold)
 		middle(Vector2(c.x, area.position.y + 312), "\"%s\"" % GameNight.WHO[who][1], 23, UI.DIM)
 		if is_town:
 			if shown >= 1.0: middle(Vector2(c.x, area.position.y + 372), GameNight.says(o.id, o.town), 38, UI.AMBER, Kit.bold)
@@ -814,7 +814,7 @@ class LastOne extends Mini:
 			for i in l.size():
 				if state == 2 and slot[i] < 0 and town[i] > 0.0 and clock <= town[i]: reach(i)
 			if state == 2 and clock <= 0.0:
-				if real: said = "Nobody? NOBODY? It's still WARM."
+				if real: said = "Nobody? NOBODY? It's got a NAPKIN."
 				next_()
 		elif state == 3 and clock <= 0.0: next_()
 

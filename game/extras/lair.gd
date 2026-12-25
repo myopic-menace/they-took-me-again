@@ -27,7 +27,7 @@ const THINGS := [
 	["brenda", "Brenda", "floor", 0, 0, 0, 4, 0, "That's Brenda. She was in ladies' coats. She doesn't talk about it."],
 	["fishy", "A fish on a board", "wall", 0, 1, 0, 3, 4, "You press the button, and he sings. I've lost the button. He still sings."],
 	["stain", "Rug in the shape of a stain", "flat", 0, 0, 3, 1, 0, "It's covering a stain. In the shape of a RUG."],
-	["signal", "Traffic light", "floor", 0, 1, 0, 3, 0, "It still works. I waited eleven minutes to get to bed."],
+	["signal", "Traffic light", "floor", 0, 1, 0, 3, 0, "It still works. I waited fifteen minutes to get to bed."],
 	["tub", "A bathtub", "floor", 0, 1, 3, 2, -6, "There's no taps. It isn't for WASHING. I THINK in it."],
 	["tapestry", "Tapestry of a hunt", "wall", 2, 4, 1, 0, 0, "Six men and a dog, chasing a pig. If you look closely, the pig's WINNING."],
 	["portrait", "Portrait of him", "wall", 3, 5, 0, 1, 0, "I posed for it. The painter asked me to stop TALKING. I said nobody'd know who it WAS."],
@@ -40,7 +40,7 @@ const THINGS := [
 	["jukebox", "Jukebox", "floor", 0, 1, 3, 1, 0, "It's got one record. It's the B side. It's the B side on BOTH sides."],
 	["meter", "Parking meter", "floor", 0, 0, 0, 3, 0, "I put a quarter in it every hour. I'd get a TICKET otherwise. From me."],
 	["gator", "Inflatable alligator", "floor", 0, 0, 2, 3, 0, "He leaks. So do I. We top each other up."],
-	["clock", "Cuckoo clock", "wall", 0, 1, 1, 2, 0, "It's eleven minutes slow. The bird's doing its BEST."],
+	["clock", "Cuckoo clock", "wall", 0, 1, 1, 2, 0, "It's six minutes slow. The bird's doing its BEST."],
 	["booth", "Booth from the Greasy Comet", "floor", -1, 1, 5, 0, 2, "Booth 6. I've cried in it twice. Now I can do it at HOME."],
 	["strip", "Glowing strips", "wall", -1, 2, 2, 2, 0, "They change color with my MOOD. They've been on beige for a week."],
 	["normal", "A NORMAL LAMP", "floor", -1, 0, 1, 5, 0, "Steve gave it to me. It's warm. It isn't plugged in."],
@@ -74,7 +74,7 @@ const THINGS := [
 	["granddad", "Grandfather clock", "floor", -5, 2, 1, 3, 1, "It strikes thirteen. Everybody else's clock is just too scared to SAY it."],
 	["witness", "Tank, with somebody in it", "floor", -5, 0, 3, 3, 0, "His name's Witness. He's behind the castle. He'll come out when he's ready to TALK."],
 	["wail", "Theremin", "floor", -5, 3, 0, 4, 0, "You play it by not touching it. It's the only instrument that lets you keep your DISTANCE."],
-	["grail", "The Grail", "wall", -4, 8, 0, 1, 0, "Captain Vex, number one. The first printing. I've got to sit down. I'm SITTING down."],
+	["grail", "The Grail", "wall", -4, 8, 0, 1, 0, "Captain Vex, number one. The first printing. I've turned the light down. He's seen enough LIGHT."],
 ]
 ## The ones he pays for with his own money (extras/paint.gd has what they look like, and what they do)
 const PRICES := {"case": 35, "neon": 40, "fizz": 90, "massage": 60, "gong": 45, "tank": 40, "swing": 55, "chandelier": 50, "goodrug": 30, "foosball": 45, "bust": 60, "fog": 25, "cooler": 20, "pinball": 100}
@@ -87,7 +87,7 @@ const LAMPS := ["candle", "cone", "lights", "signal", "strip", "normal", "disco"
 const SETS := [
 	["court", "The Royal Court", ["rope", "knight", "tapestry", "portrait"], {"m": 4}, "I've got a court. It's one knight and some string. That's how FRANCE started."],
 	["road", "The Road Home", ["cone", "sign", "signal", "meter"], {"w": 4}, "You could drive through here. You'd have to STOP a lot."],
-	["garage", "Grandpa's Garage", ["candle", "barrel", "trees", "fan"], {"s": -10}, "It smells of a man who knows where his wrench is."],
+	["garage", "Grandpa's Garage", ["candle", "barrel", "trees", "fan"], {"s": -10}, "It smells like a man who knows where his wrench is."],
 	["diner", "The Late Shift", ["booth", "jukebox", "popcorn"], {"c": 4}, "All I need's a waitress who's disappointed in me. MOTHER?"],
 	["water", "The Water Feature", ["tub", "fishy", "moat", "gator"], {"c": 2, "w": 2}, "It's a whole ecosystem. There's no water. That's what makes it SAFE."],
 	["watch", "The Watch Room", ["map", "globe", "periscope", "lookout"], {"w": 2, "m": 2}, "Nothing gets past me. Nothing's TRIED."],
@@ -312,7 +312,7 @@ static func people(p: Place) -> void:
 					sub("at").erase(q[0])
 		if sub("at").has("fort"): _put(p, "fort", sub("at").fort[0], sub("at").fort[1], sub("at").fort[2])
 	_throne(p)
-	if score().s > 85 and not p.things.has("lr_flies"): p.put("lr_flies", 4.7, 7.6, 0, {}, {"id": "lr_flies", "name": "The air", "free": true, "look": "It's so stuffy, it's got a SHAPE. I've named it Gerald. He's a good listener.", "reach": 0.9})
+	if score().s > 85 and not p.things.has("lr_flies"): p.put("lr_flies", 4.7, 7.6, 0, {}, {"id": "lr_flies", "name": "The air", "free": true, "look": "It's so stuffy, it's got a SHAPE. I've named it Roland. He's a good listener.", "reach": 0.9})
 
 
 ## He's got a plan.
@@ -428,7 +428,7 @@ static func use(s: Story, id: String) -> bool:
 		g.near = ""
 		Sound.play("item")
 		g.ui.toast(q[1], "It's in the basement. Place it with The Master Plan.", Color("ffb070"))
-		g.bark(Fresh.of(["Somebody threw this OUT. Somebody's got no vision.", "I'll carry it home under the coat. It's a big coat.", "One man's trash is ALSO mine."]))
+		g.bark(Fresh.of(["Somebody threw this OUT. Somebody's got no vision.", "I'll carry it home under the coat. It's a big coat.", "One man's trash is ALSO mine.", "There's nothing wrong with this. It's just been lonely.", "I had one of these in my head already. It goes by the lamp."]))
 		G.save()
 	elif id.begins_with("lr_crate"):
 		var k := int(id.substr(8))
@@ -626,9 +626,9 @@ static func guest(s: Story, who: String) -> void:
 		if who == "Regular Steve": line = line.to_upper()
 		elif who != "Mom" and who != "Wanda": line = line.replace(", hon", "")
 		await g.say(who, line)
-		await g.say("Norb", Fresh.of(["It's a WORK IN PROGRESS. So's the pyramids.", "I'll be taking that to the committee. I'm the committee.", "Noted. And RESENTED."]))
+		await g.say("Norb", Fresh.of(["It's a WORK IN PROGRESS. So's the pyramids.", "I'll be taking that to the committee. I'm the committee.", "Noted. And RESENTED.", "I'll fix it. I'll fix it by getting used to it.", "She's right. I'm not telling her."]))
 	elif who == "Mom":
-		for l: Array in [["Mom", "Oh, Norbert."], ["Mom", "When your father left all his boxes down here, I thought, well, that's what it is now. It's where things go."], ["Mom", "And you went and made it a PLACE."], ["Norb", "It's a lair, Mother."], ["Mom", "It's a lovely lair, hon."], ["Mom", "I've got something. You had it on for three days, when you were little. You wouldn't take it off in the bath."]]: await g.say(l[0], l[1])
+		for l: Array in [["Mom", "Oh, Norbert."], ["Mom", "When your father left all his boxes down here, I thought, well, that's what it is now. It's where things go."], ["Mom", "And you went and made it a PLACE."], ["Norb", "It's a lair, Mother."], ["Mom", "It's a lovely lair, hon."], ["Mom", "I've got something. You had it on for three days, when you were little. You wouldn't take it off in the tub."]]: await g.say(l[0], l[1])
 	else: await g.say(who, q[4])
 	g.hush()
 	await g.ui.fade(1.0, 0.3)

@@ -4,7 +4,7 @@ class_name Dreams
 
 const LIST := [
 	{"id": "agree", "title": "The One Where Everybody Agrees", "goal": "Find somebody who'll argue", "sub": "They've all gone quiet. They're NODDING.",
-		"start": [["Norb", "It's Main Street. Somebody's put the rest of it away."]],
+		"start": [["Norb", "It's Maple Street. Somebody's put the rest of it away."]],
 		"stops": [
 			{"at": "@Sheriff Buckley", "talk": [["Sheriff Buckley", "Norbert. I've looked into it. It wasn't swamp gas."], ["Norb", "...What?"], ["Sheriff Buckley", "It was never swamp gas. Here. Have my badge."], ["Norb", "I don't WANT the badge. I want you to say GAS."]]},
 			{"at": "@Mrs. Hendershot", "talk": [["Mrs. Hendershot", "I've burned the log, dear. You were right the whole time."], ["Norb", "You BURNED it? What am I going to do without the LOG?"]]},
@@ -35,7 +35,7 @@ const LIST := [
 			{"at": "dreamtoaster", "talk": [["Norb", "The toaster. It goes UP. That's all I need. I need UP. What's it set to?"]],
 				"ask": [["One", "Norb", "Barely warm. That's my whole SOCIAL life."], ["Three", "Norb", "Medium. Nobody's ever been hurt by MEDIUM."], ["\"Bagel\"", "Norb", "I don't know what \"bagel\" does. NOBODY knows what \"bagel\" does."]],
 				"then": [["Norb", "Three. Two. One. I REGRET THE HAT."], [null, "boom"]]}],
-		"wake": "DING.", "journal": "I was an inch tall. Mom still nearly tidied me."},
+		"wake": "DING.", "journal": "I was an inch tall. Mom nearly vacuumed me UP."},
 
 	{"id": "gnomes", "title": "The One With The Tenth Gnome", "goal": "Sit down by the fire", "sub": "There are nine of them, and ten logs' worth of quiet.",
 		"start": [["Norb", "Nine of them. Around a fire. And they've saved a SEAT."]],
@@ -50,12 +50,12 @@ const LIST := [
 		"start": [["Norb", "It's a courtroom. Everybody in it's a HAT. ...I've had this dream. I usually WIN it."]],
 		"stops": [
 			{"at": "dreamjury", "talk": [["Norb", "Twelve hats. There's a traffic cone. There's a BUCKET. This jury's been RIGGED."]]},
-			{"at": "dreamjudge", "talk": [["The Judge", "Norbert Plunkett. Twenty six years. One head. And you've never once had us CLEANED."], ["Norb", "Objection."], ["The Judge", "To WHAT?"], ["Norb", "I don't know. I've just always wanted to say it."], ["The Judge", "How do you plead?"]],
+			{"at": "dreamjudge", "talk": [["The Judge", "Norbert Plunkett. Thirty four years. One head. And you've never once had us CLEANED."], ["Norb", "Objection."], ["The Judge", "To WHAT?"], ["Norb", "I don't know. I've just always wanted to say it."], ["The Judge", "How do you plead?"]],
 				"ask": [["\"Not guilty.\"", "The Judge", "The band's given evidence, Norbert. The BAND."], ["\"It's called PATINA.\"", "The Judge", "It's called SOUP."], ["\"You can't wash felt!\"", "The Judge", "There are BRUSHES. There are people who CARE."]],
 				"then": [["Norb", "I love you. All of you. I talk to you more than I talk to people."], ["The Judge", "We know. We're on your HEAD."], ["The Judge", "The sentence is one gentle brush. Every Sunday."], ["Norb", "For how long?"], ["The Judge", "LIFE."]]}],
 		"wake": "Where's my lint roller? WHERE'S MY LINT ROLLER?", "journal": "Found guilty by twelve hats and a bucket. The bucket wept."},
 
-	{"id": "school", "title": "The One At The Reunion", "goal": "Find somebody you know", "sub": "It's the school gym. It still smells of dodgeball.",
+	{"id": "school", "title": "The One At The Reunion", "goal": "Find somebody you know", "sub": "It's the school gym. It still smells like dodgeball.",
 		"start": [["Norb", "Oh no. Oh, no. It's the GYM. And I'm in my PAJAMAS."]],
 		"stops": [
 			{"at": "dreamcrowd", "talk": [["Norb", "They're all mannequins. They've got name tags. \"HELLO. I'M DOING REALLY WELL.\""]]},
@@ -81,7 +81,7 @@ const LIST := [
 				"ask": [["\"I'll get you a new one.\"", "My Chair", "I don't want a new one. I want a REST."], ["\"Why didn't you SAY?\"", "My Chair", "You looked so comfy."], ["\"I'll never leave you.\"", "My Chair", "You went to SPACE, Norbert. I had a lovely week."]],
 				"then": [["My Chair", "I like it when you go out. You come back with NEWS."], ["My Chair", "Go on. There's somebody laughing through there. I'll keep it warm."]]},
 			{"at": "dreamdoor", "talk": [["Norb", "It's lunch. I can smell lunch. There's a lot of people. They've left a gap at the table. It's got a coaster."], ["Norb", "...I'll be right back."], ["My Chair", "I know. You always are."]]}],
-		"wake": "...Good morning, chair.", "journal": "My chair told me to go out. I've never been so well looked after by furniture."},
+		"wake": "...Good morning, chair.", "journal": "My chair told me to go out. It's got my best interests at HEART. It's got springs."},
 ]
 const FOLK := {"agree": [["Sheriff Buckley", 4.0, 7.4, 40], ["Mrs. Hendershot", 14.2, 7.0, 320], ["Ms. Quill", 5.6, 10.4, 60], ["Brad", 13.4, 10.6, 300]], "forum": [["First Guy", 4.0, 3.5, 20], ["Source Guy", 14.6, 3.5, 340], ["The Lurker", 16.4, 10.8, 270]]}
 

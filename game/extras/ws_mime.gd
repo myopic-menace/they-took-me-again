@@ -14,7 +14,7 @@ const ACTS := [
 	["fish", "Fishing, and it's a small one", ["Flying a kite", "Ringing a very big bell"], "I threw it BACK. Did you see? I always throw it back. He's got a family."],
 	["drive", "Stuck in traffic", ["Playing the piano", "A captain, at the wheel"], "Forty minutes, for a cone! I got out and I SPOKE to the cone."],
 	["row", "Rowing a boat", ["Doing his sit ups", "Pulling up a carrot"], "And I'm facing backwards! You never see where you're going! It's the only sport that's like LIFE."],
-	["sweep", "Sweeping up", ["Playing golf", "Stirring a big pot"], "My mother swept. She talked the whole time she swept. That's the BRUSH talking, that is."],
+	["sweep", "Sweeping up", ["Playing golf", "Stirring a big pot"], "My mother swept. She talked the whole time she swept. That's the BRUSH talking."],
 	["paint", "Painting a wall", ["Waving at a ship", "Petting a giraffe"], "It's magnolia. I wanted to do it in red, but you can't always tell with an audience."],
 	["weights", "Lifting something heavy, once", ["Putting a hat on a shelf", "Asking a cloud a question"], "I really did put my back out. For ART. Is there anything on my back? Is it still there?"],
 	["teeth", "Brushing his teeth", ["Playing the harmonica", "Eating a kebab"], "Two whole minutes, and you can't TALK! It's the worst two minutes of my day!"],
@@ -25,14 +25,14 @@ const ACTS := [
 	["violin", "Playing the violin", ["Sawing his own arm off", "Putting on a long glove"], "That was the sad one. I did the happy one once, and everybody asked what was wrong."],
 	["window", "Cleaning a window", [BOX, "Stopping the traffic"], "Everybody says box! I put a little squeak in for you. Could you hear my squeak?"],
 	["umbrella", "An umbrella, in a wind", ["Hailing a cab", "Holding on to a balloon"], "I lost it. It went over the Gulp 'n' Go. It was my good one."],
-	["dog", "Walking a big dog", ["Water skiing", "Opening a stuck door"], "His name's Gerald. He isn't there. He's never once been there, and I still miss him at weekends."],
+	["dog", "Walking a big dog", ["Water skiing", "Opening a stuck door"], "His name's Philippe. He isn't there. He's never once been there, and I still miss him on weekends."],
 	["jar", "A jar that won't open", ["Wringing out a sock", "Giving a snake a hug"], "And then somebody ELSE does it, first go, and they say \"you must've loosened it\". I DID loosen it!"],
 	["bowl", "Bowling, badly", ["Letting a cat out", "Feeding a duck"], "Straight in the gutter! We're right above it, you know. I can hear them being better than me."],
 	["baby", "Getting a baby to sleep", ["Carrying the shopping", "Polishing a trophy"], "Shh. SHH! ...Sorry. I got carried away. Don't wake him. He's got my eyes."],
 	["selfie", "Taking a picture of himself", ["Changing a light bulb", "Asking to leave the room"], "Did you get who it was? It's BRAD. I did it for Brad. He took a picture of it."],
 	["push", "Pushing a car", ["Leaning on a wall", BOX], "It was the handbrake. It's always the handbrake. I got to the bottom of the hill before I looked."],
 	["swim", "Swimming", ["Looking for his glasses", "Fighting off a goose"], "I'm wet THROUGH. In here. In my head. Have you got a towel? You don't have to have a towel. Just do the towel."],
-	["rope", "A tightrope", ["He's a plane", "Measuring a sofa"], "I did that one on the plank. For REAL. I told the plank everything. I've never been so honest."],
+	["rope", "A tightrope", ["He's a plane", "Measuring a sofa"], "I did that one on the plank. For REAL. I told the plank everything. The plank took it very well."],
 	["juggle", "Juggling", ["Weighing two melons", "A hot potato"], "Three! THREE of them! I can only do two with real ones."],
 	["box", BOX, ["Cleaning a window", "Feeling for a light switch"], "It IS the box! It was finally the box! Oh, I've waited so long for somebody to be right!"]]
 const HATS := [["wm_nohat", "The Invisible Trilby", "It's there. I can feel the brim. It's felt. I can feel the FELT.", "won"]]
@@ -90,7 +90,7 @@ static func offer(s: Story) -> bool:
 	G.nerve = 1.0
 	if stars > 0: G.points += stars
 	Sound.play("cheer" if stars > 1 else "clunk")
-	await Workshop.say(s, [[WHO, ["You got THREE of them wrong. That's not you, that's me. It's me. Is it my elbows? It's my elbows.", "You got there! I could see you getting there. It was like watching somebody park.", "Oh, you're GOOD. Did you see my knees go? You did. You're looking right at my knees.", "You had it before I'd STARTED! I've never been so understood in my life! I'm going to have to lie down and TALK about it!"][stars]]])
+	await Workshop.say(s, [[WHO, ["You got THREE of them wrong. That's not you, that's me. It's me. Is it my elbows? It's my elbows.", "You got there! I could see you getting there. It was like watching somebody park.", "Oh, you're GOOD. Did you see my knees go? You did. You're looking right at my knees.", "You had it before I'd STARTED! I've never been so understood in my life! I'm going to have to go home and TALK about it!"][stars]]])
 	g.ui.toast("The act: " + ("%d stars" % stars if stars != 1 else "one star") if stars > 0 else "The act", "%d of %d, he's got you down as knowing." % [got(), ACTS.size()] if got() < ACTS.size() else "That's all of them. He's gone a bit quiet. Talk to him.", UI.GREEN if stars > 1 else UI.AMBER)
 	G.save()
 	return true
@@ -100,7 +100,7 @@ static func _last(s: Story) -> void:
 	await Workshop.say(s, [[WHO, "That's all twenty four. You've seen all of it. Nobody's EVER seen all of it."], ["Norb", "Is there any more?"], [WHO, "..."], [WHO, "There's one. I don't do it in the park."]])
 	await s.g.play(Show.new({"bill": ["norb"], "last": true}))
 	await Workshop.say(s, [["Norb", "He's sat down. He's leaning forward. He's not doing anything."], ["Norb", "He's nodding. He's laughing. He's pointing at somebody. He's got his hands on his knees. He's not going anywhere."], ["Norb", "..."], ["Norb", "Is that ME?"], [WHO, "It's called \"Somebody Listening\"."], [WHO, "It's the hardest one there is. I couldn't get it right. I'd never seen it done."],
-		["Norb", "..."], ["Norb", "I'm VERY good at it."], [WHO, "You are! You interrupted eleven times, and I didn't mind ONE of them! Here. It's from the act. Put it on. It suits you. Mind the brim."]])
+		["Norb", "..."], ["Norb", "I'm VERY good at it."], [WHO, "You are! You interrupted seventeen times, and I didn't mind ONE of them! Here. It's from the act. Put it on. It suits you. Watch the brim."]])
 	put("last")
 	await s._new_hat("wm_nohat")
 	G.save()

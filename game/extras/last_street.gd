@@ -29,7 +29,7 @@ const OUT := {
 }
 
 const FACTS := [
-	"There WAS a sea here. Eighty million years ago, right down the middle of the country. It LEFT. Nobody's ever asked why.",
+	"There WAS a sea here. Eighty million years ago, right down the middle of the country. It LEFT. There wasn't even a NOTE.",
 	["@Bernard", "The first famous lighthouse stood for fifteen hundred years, Bernard. It took three EARTHQUAKES to talk it out of it."],
 	["@Man On The Pier", "Some fish can climb trees. So you're not in the wrong place. You're EARLY."],
 	["@Woman In Flippers", "Frogs drink through their skin. You could just STAND there, and see."],
@@ -37,29 +37,29 @@ const FACTS := [
 
 const TALKS := {
 	"Man With A Deck Chair": [
-		[["Man With A Deck Chair", "You can't stand there. That's the high water mark."], ["Norb", "Where's the WATER?"], ["Man With A Deck Chair", "It's very low."]],
-		[["Norb", "You keep MOVING it."], ["Man With A Deck Chair", "I was too close. You can hear it all night, if you're too close."], ["Norb", "Hear WHAT?"], ["Man With A Deck Chair", "My wife."]],
-		[["Man With A Deck Chair", "I've had a towel down since 1962."], ["Norb", "To save your SPOT?"], ["Man With A Deck Chair", "There's been no trouble."]],
+		[["Man With A Deck Chair", "You can't stand there. That's the high water mark."], ["Norb", "Where's the water?"], ["Man With A Deck Chair", "It's very low."]],
+		[["Norb", "You keep MOVING it."], ["Man With A Deck Chair", "I was too close. You can hear it all night, if you're too close."], ["Norb", "Hear what?"], ["Man With A Deck Chair", "My wife."]],
+		[["Man With A Deck Chair", "I've had a towel down since 1962."], ["Norb", "To save your spot?"], ["Man With A Deck Chair", "There's been no trouble."]],
 		[["Norb", "What if it comes in while you're ASLEEP?"], ["Man With A Deck Chair", "It's a deck chair. It'll be on a deck. I've thought it through."]],
 		[["Man With A Deck Chair", "About the same today."], ["Norb", "I'll put it in the LOG."]]],
 	"Woman In Flippers": [
 		[["Norb", "Are you going IN?"], ["Woman In Flippers", "Not for an hour. I just ate."]],
 		[["Norb", "It's been an HOUR."], ["Woman In Flippers", "I had a sandwich."], ["Norb", "...WHEN?"], ["Woman In Flippers", "I have one every hour."]],
-		[["Norb", "What if the sea never COMES?"], ["Woman In Flippers", "Then I'll never drown. Not many people can say that."], ["Norb", "I can. I've got a basement. It's the OPPOSITE of a boat."]],
-		[["Woman In Flippers", "I did a lap this morning."], ["Norb", "Of WHAT?"], ["Woman In Flippers", "The street."], ["Norb", "...What was your TIME?"]],
+		[["Norb", "What if the sea never comes?"], ["Woman In Flippers", "Then I'll never drown. Not many people can say that."], ["Norb", "I can. I've got a basement. It's the OPPOSITE of a boat."]],
+		[["Woman In Flippers", "I did a lap this morning."], ["Norb", "Of what?"], ["Woman In Flippers", "The street."], ["Norb", "...What was your TIME?"]],
 		[["Woman In Flippers", "I'm in no hurry. I've got sandwiches."]]],
 	"Man On The Pier": [
-		[["Norb", "Any BITES?"], ["Man On The Pier", "One. In March."], ["Norb", "What WAS it?"], ["Man On The Pier", "A mole. I put him back."]],
+		[["Norb", "Any bites?"], ["Man On The Pier", "One. In March."], ["Norb", "What was it?"], ["Man On The Pier", "A mole. I put him back."]],
 		[["Norb", "What are you using for BAIT?"], ["Man On The Pier", "Patience."], ["Norb", "...Where do you BUY that?"]],
 		[["Norb", "There was a sea here, you know. Eighty million years ago."], ["Man On The Pier", "Huh."], ["Man On The Pier", "I must have just missed it."]],
-		[["Man On The Pier", "It's a good spot, this."], ["Norb", "You haven't caught ANYTHING."], ["Man On The Pier", "No. But there's nobody in my way."]],
-		[["Man On The Pier", "Shh. He's thinking about it."], ["Norb", "WHO is?"], ["Man On The Pier", "The mole."]]],
+		[["Man On The Pier", "This is a good spot."], ["Norb", "You haven't caught ANYTHING."], ["Man On The Pier", "No. But there's nobody in my way."]],
+		[["Man On The Pier", "Shh. He's thinking about it."], ["Norb", "Who is?"], ["Man On The Pier", "The mole."]]],
 }
 const PASSING := {
-	"Man With A Deck Chair": ["Tide's coming in.", "Mind the towel."],
-	"Woman In Flippers": ["Flap. Flap. Flap.", "Don't let me near a sandwich."],
-	"Man On The Pier": ["Shh.", "He's circling."],
-	"Bernard": ["Mind the tide.", "Clear today."],
+	"Man With A Deck Chair": ["Tide's coming in.", "Watch the towel.", "I got here early, for a good spot.", "It's further out than it looks."],
+	"Woman In Flippers": ["Flap. Flap. Flap.", "Don't let me near a sandwich.", "They're a half size up. It's like walking in two canoes.", "Curbs are the worst of it. Flap."],
+	"Man On The Pier": ["Shh.", "He's circling.", "I had one THIS big. It was a leaf.", "He knows my name. I heard him say it."],
+	"Bernard": ["Mind the tide.", "Clear today.", "One long, two short. That's me. That's how you'll know.", "Nobody's run aground on MY shift."],
 }
 
 ## Said behind doors nobody's going to open, and what he makes of it.
@@ -135,7 +135,7 @@ static func street(p: Place) -> void: # with the map, before it's finished
 	var sheet := Kit.show(sand.done())
 	sheet.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	p.add_child(sheet)
-	p.put("es_board", c.x + 4.6, c.y + 11.6, 0, {"t": "BEACH", "u": "(SAMPLE)"}, u("es_beach", "The beach", ["\"BEACH (SAMPLE).\" It's nine feet across. There's a RULES board. It's bigger than the beach.", "\"NO RUNNING. NO DIVING. NO SURFING.\" They've all been VERY good.", "I built a sandcastle once. In the litter box. We don't talk about it."]))
+	p.put("es_board", c.x + 4.6, c.y + 11.6, 0, {"t": "BEACH", "u": "(SAMPLE)"}, u("es_beach", "The beach", ["\"BEACH (SAMPLE).\" It's nine feet across. There's a RULES board. It's bigger than the beach.", "\"NO RUNNING. NO DIVING. NO SURFING.\" They've all been VERY good.", "I built a sandcastle once. In the litter box. The cat moved IN."]))
 	p.put("es_anchor", c.x + 12.6, c.y + 12.6, 0, {}, u("es_anchor", "The anchor", ""))
 	p.put("es_horn", c.x + 1.9, c.y + 9.6, 0, {}, u("es_horn", "The foghorn", ""))
 	# along the street: [what, which lot from the west, how far across it, how far down it, options, what it is]
@@ -161,7 +161,7 @@ static func street(p: Place) -> void: # with the map, before it's finished
 	p.put("es_pier", x, z + 10.6, 0, {}, {"free": true})
 	p.put("es_tide", x + 2.5, z + 7.1, 0, {}, u("es_tide", "The tide table", ["\"HIGH TIDE: PENDING. LOW TIDE: SEE HIGH TIDE.\" Somebody's initialed it every day since 1962.", "It's very REGULAR. I've never seen a tide this well behaved."]))
 	p.put("lawnchair", x + 0.75, z + 14.4, 180, {}, {"free": true})
-	p.put("es_float", x, z + 17.6, 0, {}, u("es_float", "The end of the pier", ["There's a line. There's a float. It's sitting in the CLOVER. It's perfectly still. That's how you know it's DEEP.", "\"DANGER. DEEP LAWN.\""], {"reach": 1.6, "free": true}))
+	p.put("es_float", x, z + 17.6, 0, {}, u("es_float", "The end of the pier", ["There's a line. There's a float. It's sitting in the CLOVER. It's perfectly still. Whatever's down there, it's PATIENT.", "\"DANGER. DEEP LAWN.\""], {"reach": 1.6, "free": true}))
 
 
 static func _bath(p: Place) -> void:
@@ -384,16 +384,16 @@ static func _bernard(s: Story) -> void:
 	put("w_Bernard", n + 1)
 	G.nerve = maxf(0.0, G.nerve - 0.02 * Traits.people())
 	var l: Array = [
-		[["Bernard", "Mind the tide."], ["Norb", "WHAT tide?"], ["Bernard", "Exactly."], ["Norb", "...Is that a LIGHTHOUSE?"], ["Bernard", "Well, it's not for the moths. They think it is."]],
-		[["Bernard", "She came with a hat, this lighthouse. It's on the paperwork. \"HAT, ONE.\""], ["Norb", "WHERE is it?"], ["Bernard", "Keeper before me buried it. To keep it safe. He wrote down where, and he put that in a bottle, and he put the bottle in the sea."], ["Norb", "There's no SEA."], ["Bernard", "Aye. So it'll not have got far."]],
-		[["Norb", "How far IS the sea?"], ["Bernard", "Three hundred miles."], ["Norb", "Which WAY?"], ["Bernard", "That's never been settled."]],
+		[["Bernard", "Mind the tide."], ["Norb", "What tide?"], ["Bernard", "Exactly."], ["Norb", "...Is that a LIGHTHOUSE?"], ["Bernard", "Well, it's not for the moths. They think it is."]],
+		[["Bernard", "She came with a hat, this lighthouse. It's on the paperwork. \"HAT, ONE.\""], ["Norb", "Where is it?"], ["Bernard", "Keeper before me buried it. To keep it safe. He wrote down where, and he put that in a bottle, and he put the bottle in the sea."], ["Norb", "There's no SEA."], ["Bernard", "Aye. So it'll not have got far."]],
+		[["Norb", "How far is the sea?"], ["Bernard", "Three hundred miles."], ["Norb", "Which WAY?"], ["Bernard", "That's never been settled."]],
 		[["Norb", "What does it DO, if there's no ships?"], ["Bernard", "Nobody's ever hit us."], ["Norb", "That's a PERFECT record."], ["Bernard", "I don't like to boast."]],
 		[["Bernard", "The bulb's called Ignatius. He's up all night."], ["Norb", "So am I."], ["Bernard", "Aye. He's mentioned a light. In a basement."], ["Norb", "...Tell him I SAID hello."]]]
 	if num("hat"): l = [
 		[["Bernard", "She's been standing up straighter, since."], ["Norb", "It's the BRIM. It does that."]],
 		[["Bernard", "Truck stopped last night. Fella got out. He took his own hat off."], ["Norb", "That's just MANNERS."]],
-		[["Bernard", "Wind got under it last night. She tipped it."], ["Norb", "At WHO?"], ["Bernard", "There was nobody there."], ["Norb", "That's when it COUNTS."]]]
-	elif n >= l.size(): l = [[["Bernard", "Have you looked in the water, for that bottle?"], ["Norb", "WHAT water?"], ["Bernard", "Whatever there is."]], [["Bernard", "No ships."], ["Norb", "Good WORK."]]] if not num("bottle") else [[["Bernard", "Ten steps from the anchor. He'd short legs, mind."]], [["Bernard", "It'll be under the sand. That's what sand's for."]]]
+		[["Bernard", "Wind got under it last night. She tipped it."], ["Norb", "At who?"], ["Bernard", "There was nobody there."], ["Norb", "That's when it COUNTS."]]]
+	elif n >= l.size(): l = [[["Bernard", "Have you looked in the water, for that bottle?"], ["Norb", "What water?"], ["Bernard", "Whatever there is."]], [["Bernard", "No ships."], ["Norb", "Good WORK."]]] if not num("bottle") else [[["Bernard", "Ten steps from the anchor. He'd short legs, mind."]], [["Bernard", "It'll be under the sand. That's what sand's for."]]]
 	await g.talk(l[n % l.size()])
 	_out.hush = 8.0
 
@@ -404,7 +404,7 @@ static func _bottle(g: Game, n: int) -> void:
 		return
 	put("bottle", 1)
 	Sound.play("pop")
-	await g.talk([["Norb", "There's a bottle in it. It's gone round and round so long, it's worn a GROOVE."], ["Norb", "\"TO WHOEVER FINDS THIS. HER HAT'S WHERE IT'S DRY. STAND AT THE ANCHOR. TEN STEPS, STRAIGHT FOR THE LIGHT.\""], ["Norb", "\"P.S. SORRY ABOUT THE SEA.\""], ["Norb", "Somebody's buried a HAT. On PURPOSE. I've got to sit down. ...No. I've got to DIG."]])
+	await g.talk([["Norb", "There's a bottle in it. It's gone round and round so long, it's worn a GROOVE."], ["Norb", "\"TO WHOEVER FINDS THIS. HER HAT'S WHERE IT'S DRY. STAND AT THE ANCHOR. TEN STEPS, STRAIGHT FOR THE LIGHT.\""], ["Norb", "\"P.S. SORRY ABOUT THE SEA.\""], ["Norb", "Somebody's buried a HAT. On PURPOSE. Hold my coat. ...There's nobody here. I'll hold my OWN coat."]])
 	_bath(g.place)
 	G.save()
 
@@ -421,7 +421,7 @@ static func _dig(s: Story, id: String) -> void:
 		g.bark("I've had what's under THIS beach. I'm leaving the rest for the public." if q[4] == "" else "It's somebody's day at the beach. It's been going since 1962.")
 		return
 	if not num("bottle"):
-		g.bark(["It's a nice bit of sand. I'd need a REASON to dig in it.", "I could dig. I've got the hands for it. I haven't got the EVIDENCE."][num("n_" + id) % 2] if q[4] != DIGS[1][4] else "It's got a moat. It's got a flag. It's got better windows than MINE.")
+		g.bark(["It's a nice bit of sand. I'd need a REASON to dig in it.", "I could dig. I've got the hands for it. I don't have the EVIDENCE."][num("n_" + id) % 2] if q[4] != DIGS[1][4] else "It's got a moat. It's got a flag. It's got better windows than MINE.")
 		return
 	Sound.play("rustle")
 	if q[4] != "":
@@ -432,7 +432,7 @@ static func _dig(s: Story, id: String) -> void:
 	_redig(g.place, q, 1)
 	g.stage.shake = 0.3
 	Sound.play("thud")
-	await g.talk([["Norb", "Sand. Sand. More sand. A crab. It's a PLASTIC crab. Sand."], ["Norb", "CLUNK."], ["Norb", "It's a trunk. It's the size of a CAR. \"HAT, LIGHTHOUSE, ONE. DO NOT BEND.\""], ["Norb", "It's a trilby. It's nine feet ACROSS. It's got a silk band. It's got a little FEATHER."], ["Norb", "I'm not crying. It's sea AIR."]])
+	await g.talk([["Norb", "Sand. Sand. More sand. A crab. It's a PLASTIC crab. Sand."], ["Norb", "CLUNK."], ["Norb", "It's a trunk. It's the size of a CAR. \"HAT, LIGHTHOUSE, ONE. DO NOT BEND.\""], ["Norb", "It's a trilby. It's nine feet ACROSS. It's got a silk band. It's got a little FEATHER."], ["Norb", "It's been in there forty years. Somebody kept it out of the DAMP."]])
 	G.save()
 
 
@@ -471,7 +471,7 @@ static func _horn(g: Game, n: int) -> void:
 		[["Norb", "That's the loudest thing I've ever done on PURPOSE."], ["Bernard", "NOT YET!"], ["Norb", "...Every door on the street just SIGHED."]],
 		[["Bernard", "NOT YET!"], ["Norb", "They got all the way to their COATS that time."]],
 		[["Norb", "..."], ["Norb", "Something honked BACK. It was a long way off."], ["Bernard", "That'll be Nebraska."]],
-		[["Bernard", "You'll wear it out."], ["Norb", "What HAPPENS if it wears out?"], ["Bernard", "Then we wouldn't know if it was foggy."]]][n % 4])
+		[["Bernard", "You'll wear it out."], ["Norb", "What happens if it wears out?"], ["Bernard", "Then we wouldn't know if it was foggy."]]][n % 4])
 	_out.hush = 8.0
 
 
@@ -615,6 +615,7 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 		"es_dig":
 			m.size = v(0, 0, 0)
 			var sand := Color("d8c08a")
+			m.swept(v(0, 0.004, 0), 2.1, 1.6)
 			if int(o.get("dug", 0)) > 0:
 				m.cyl(v(0, 0.008, 0), 0.5, 0.42, 0.012, Color("7a6440"), 12, 0, 16)
 				m.ball(v(0.55, 0.02, 0.1), v(0.35, 0.22, 0.32), sand, 12).ball(v(-0.5, 0.02, -0.2), v(0.25, 0.13, 0.22), sand, 12)

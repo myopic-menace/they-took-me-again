@@ -19,8 +19,8 @@ const LATE := {"post": [20.5, 5.0], "circle": [21.5, 4.5]}
 const MORE := ["Regular Steve", "Brad", "Gus"] # and everybody in Astir.FOLK
 const SHIFTS := {
 	"Mrs. Hendershot": [
-		[0, 6, 36.45, 27.95, 0, "lie", ["Zzz... four oh six. A cat. Not ours... zzz.", "Zzz... that's not your bin, Norbert... zzz."], [["Mrs. Hendershot", "Zzz... who's THAT?"], ["Norb", "Nobody. A gnome."], ["Mrs. Hendershot", "...Which one? ...Zzz."]]],
-		[6, 8.5, 34.0, 36.0, 0, "stand", ["Good morning, gnomes. Good morning, gnome. Good morning, gnome.", "Six fourteen. The sun was late."], [["Norb", "Are you TALKING to them?"], ["Mrs. Hendershot", "It's roll call, dear."], ["Norb", "Do they ANSWER?"], ["Mrs. Hendershot", "Forty of them do."]]],
+		[0, 6, 36.45, 27.95, 0, "lie", ["Zzz... four oh six. A cat. Not ours... zzz.", "Zzz... that's not your trash can, Norbert... zzz."], [["Mrs. Hendershot", "Zzz... who's THAT?"], ["Norb", "Nobody. A gnome."], ["Mrs. Hendershot", "...Which one? ...Zzz."]]],
+		[6, 8.5, 34.0, 36.0, 0, "stand", ["Good morning, gnomes. Good morning, gnome. Good morning, gnome.", "Six fourteen. The sun was late."], [["Norb", "Are you TALKING to them?"], ["Mrs. Hendershot", "It's roll call, dear."], ["Norb", "Do they ANSWER?"], ["Mrs. Hendershot", "Eight of them do."]]],
 		[21, 24, 31.0, 26.8, 180, "stand", ["Nine PM. Everybody's in. Except you, dear.", "Shh. I'm writing up Wednesday."], [["Mrs. Hendershot", "I write it up at night, while it's fresh."], ["Norb", "What happened TODAY?"], ["Mrs. Hendershot", "You did, dear. Page four, and most of page five."]]]],
 	"Sheriff Buckley": [
 		[20.5, 23.5, 57.4, 37.0, 90, "stand", ["Evening, Norbert. Nothing to report. I've reported it.", "All quiet. I don't like to say it too LOUD."], [["Norb", "Night patrol?"], ["Sheriff Buckley", "I walk up to the library, and then I walk back."], ["Norb", "What are you looking FOR?"], ["Sheriff Buckley", "Bedtime, mostly."]]],
@@ -200,7 +200,7 @@ static func lie_down(g: Game) -> void:
 	g.norb.pose = "stand"
 	g.norb.position = g.place.nearest_free(Vector3(3.2, 0, 7.2))
 	g.loose()
-	g.bark(Fresh.of(["Nine PM. Good MORNING.", "I didn't sleep. I PATROLLED, lying down.", "It's dark. I feel PRESENTABLE."]) if to > 12.0 else Fresh.of(["Eight AM. I've never seen it from this SIDE.", "Morning. It smells of toast, and OTHER people.", "I was awake the whole time. My eyes were just INSIDE."]))
+	g.bark(Fresh.of(["Nine PM. Good MORNING.", "I slept through a whole afternoon. I hope it was a DULL one.", "Nine at night. The moon's already dressed.", "It's dark, and I'm rested. That's how OWLS feel.", "I didn't sleep. I PATROLLED, lying down.", "It's dark. I feel PRESENTABLE."]) if to > 12.0 else Fresh.of(["Eight AM. I've never seen it from this SIDE.", "Morning. It smells like toast, and OTHER people.", "I was awake the whole time. My eyes were just INSIDE.", "Eight AM. The paper's still WARM.", "I'm up. So's a rooster. We're not friends, but we're both UP.", "That was a whole night, and nothing got me. I'll put it in the log.", "Morning. There's a bird out there with a LOT to say about it."]))
 
 
 static func robot(g: Game) -> void:

@@ -137,7 +137,7 @@ func sign_up() -> void:
 	var b := box()
 	if not b.get("told", false):
 		b["told"] = true
-		await talk([["Kiran", "So, everybody from all the weekends kept asking when the next one is. So I just, like, did all of them at once."], ["Norb", "ALL of them?"], ["Kiran", "Five events out of a hat. You don't know which until you get there. Neither do I."], ["Norb", "What do I WIN?"], ["Kiran", "There's five cups. My aunt had a clear out."]])
+		await talk([["Kiran", "So, everybody from all the weekends kept asking when the next one is. So I just, like, did all of them at once."], ["Norb", "ALL of them?"], ["Kiran", "Five events out of a hat. You don't know which until you get there. Neither do I."], ["Norb", "What do I WIN?"], ["Kiran", "There's five cups. My aunt cleaned out her garage."]])
 	var n := int(b.get("cups", 0))
 	var l := range(mini(n + 1, CUPS.size())).map(func(i: int) -> String: return CUPS[i][0] + ("" if i < n else "  (next)"))
 	if n >= CUPS.size(): l.append("The Open. As many as I can in a row")
@@ -227,13 +227,13 @@ func compete(cup: int) -> void:
 		g.ui.toast("The Open: %d in a row" % (run + 1), "They've all got a bit BETTER. I can hear them practicing." , UI.AMBER)
 	elif cup == int(b.get("cups", 0)):
 		b["cups"] = cup + 1
-		await talk([["Kiran", "And the winner of %s is... oh, it's Norb." % (CUPS[cup][0][0].to_lower() + CUPS[cup][0].substr(1))], ["Norb", ["It's a TOASTER. It's a toaster that's WON something.", "I've always wanted a ladle with my name on. It says \"SUSAN'S LADLE\". I'll scratch it OFF.", "She's GOLD. She's a gold COW. I don't know where to look.", "It's a real one. It's got HANDLES.", "I can see why it was on the high shelf. It's TERRIFYING."][cup]]])
+		await talk([["Kiran", "And the winner of %s is... oh, it's Norb." % (CUPS[cup][0][0].to_lower() + CUPS[cup][0].substr(1))], ["Norb", ["It's a TOASTER. It's a toaster that's WON something.", "I've always wanted a ladle with my name on it. It says \"SUSAN'S LADLE\". I'll scratch it OFF.", "She's GOLD. She's a gold COW. I don't know where to look.", "It's a real one. It's got HANDLES.", "I can see why it was on the high shelf. It's TERRIFYING."][cup]]])
 		if g.place and g.place.things.has("wk_table"):
 			g.place.remove("wk_table")
 			people(g.place)
 		if cup + 1 == CUPS.size():
 			if "wk_stack" not in G.owned and not Loot.words("wk_stack").is_empty(): s._new_hat("wk_stack")
-			await talk([[them[0][0], "We all put one in."], ["Norb", "It's a HAT. It's got a hat on. That hat's got a hat ON."], ["Norb", "..."], ["Norb", "I'm not crying. It's heavy."]])
+			await talk([[them[0][0], "We all put one in."], ["Norb", "It's a HAT. It's got a hat on. That hat's got a hat ON."], ["Norb", "..."], ["Norb", "It'll never fit on the shelf. I'll move the SHELF."]])
 		else: g.ui.toast("Cups: %d of %d" % [cup + 1, CUPS.size()], "Next: %s." % CUPS[cup + 1][0], UI.AMBER)
 	else: await talk([["Kiran", "You've already got that one, man."], ["Norb", "I've got it TWICE."]])
 	G.save()

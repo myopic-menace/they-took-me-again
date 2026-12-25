@@ -52,7 +52,7 @@ const GEAR := {
 	"sun": ["Hat Of Mild Tanning", "head", "hp", 25, "+25 health. SPF 60. Level 60. Coincidence?"],
 	"pen": ["Pen That Still Works", "hand", "speech", 0.35, "Speeches come 35% sooner. It's on a little chain"],
 	"clause": ["Escape Clause", "back", "speed", 0.14, "+14% speed. Section 31"],
-	"lid": ["Lid Of The Good Trash Can", "hand", "hp", 30, "+30 health. It's got his name on, in marker"],
+	"lid": ["Lid Of The Good Trash Can", "hand", "hp", 30, "+30 health. It's got his name on it, in marker"],
 	"mask": ["Mask Of Bandit Knowledge", "head", "speed", 0.12, "+12% speed. It's just the eyes. It's always been the eyes"],
 	"ring": ["Ring Light Of Truth", "head", "hit", 0.12, "+12% damage. He looks AMAZING"],
 	"abs": ["Breastplate, With Abs On", "back", "hp", 35, "+35 health. They're painted. So were Brad's"],
@@ -89,7 +89,7 @@ const LINES := ["\"Hello? ...No, it's screaming again.\"", "\"Yes, I'll hold. ..
 
 const TOLD := [["SYSTEM", "Welcome back to EVERBRIM ONLINE! Players in the world right now: 6."], ["Norbius_the_Tall", "Level SIXTY. It doesn't go any higher. I've written to them."], ["GusT", "hey boss. we doin the stairs"], ["Norbius_the_Tall", "Knights Of The Basement! There are five raids nobody's ever cleared. Tonight, that changes."], ["k1ran", "u say that every nite"], ["Norbius_the_Tall", "And every night I MEAN it."]]
 const MOTHER := [["SYSTEM", "BARB_55 (level 1, healer) would like to join the KNIGHTS OF THE BASEMENT."], ["Norbius_the_Tall", "Barb? Who's BARB?"], ["BARB_55", "IT'S YOUR MOTHER NORBERT"], ["Norbius_the_Tall", "...WHAT? How are you on? There's one LINE."], ["BARB_55", "I'M AT CAROL'S. SHE'S GOT THE CABLE"], ["Norbius_the_Tall", "So all those times you needed the phone..."], ["BARB_55", "IT WAS THE HELP LINE. A NICE BOY CALLED KEVIN. IT TOOK US FIVE WEEKS TO DO THE NAME"], ["GusT", "hi mrs p"], ["BARB_55", "YOU SAID IT WAS THE LAST ONE. I THOUGHT I'D BETTER COME. HAVE THEY ALL EATEN"]]
-const ENDING := [["SYSTEM", "THE OUTSIDE has been defeated. World first. World ONLY."], ["FirstGuy", "first"], ["SourceGuy", "I'll have to change the wiki. Give me a moment. I'm not crying. Source: me."], ["BelieverInSurface", "WE BEAT THE SURFACE. I STILL LIKE IT"], ["Norbius_the_Tall", "Twenty years. Twenty YEARS, and we..."], ["Norbius_the_Tall", "What do we do NOW?"], ["BARB_55", "WELL I'M ONLY LEVEL TWO HON"], ["Norbius_the_Tall", "...Right. RIGHT. Everybody, back to the rats. We're leveling my MOM."]]
+const ENDING := [["SYSTEM", "THE OUTSIDE has been defeated. World first. World ONLY."], ["FirstGuy", "first"], ["SourceGuy", "I'll have to change the wiki. It's said \"impossible\" since 2006. I wrote that. I cited it."], ["BelieverInSurface", "WE BEAT THE SURFACE. I STILL LIKE IT"], ["Norbius_the_Tall", "Twenty years. Twenty YEARS, and we..."], ["Norbius_the_Tall", "What do we do NOW?"], ["BARB_55", "WELL I'M ONLY LEVEL TWO HON"], ["Norbius_the_Tall", "...Right. RIGHT. Everybody, back to the rats. We're leveling my MOM."]]
 
 ## What goes wrong between raids: [who, what, [answer, what comes back, spirits], ...]. Spirits are how quick they are on their feet.
 const DRAMAS := [
@@ -1245,7 +1245,7 @@ class Raid extends Mini:
 		m.hp -= n * Settings.by(0.8, 1.0)
 		if m.hp <= 0.0:
 			m.hp = 0.0
-			_log(m.n, Realm.DOWNS.get(m.n, "I'M HAVING A LIE DOWN"))
+			_log(m.n, Realm.DOWNS.get(m.n, "I'M HAVING A NAP"))
 			Sound.play("bonk", -10.0)
 
 	func _others(dt: float) -> void:

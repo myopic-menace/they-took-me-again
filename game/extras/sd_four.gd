@@ -19,7 +19,7 @@ const HEARD := {
 	"Morty": {"where": "Golden Hours", "says": "Morty, the referee: he had his back to the school. Somebody ran past in front of him, going to his RIGHT.",
 		"talk": [["Norb", "1972. The Spoons game. You were the REFEREE."], ["Morty", "Never saw a thing. That wasn't only the fog. That was my whole style."], ["Norb", "Did you HEAR anything?"], ["Morty", "Sure. I'm on the fifty. I've got my back to the school, so nobody can throw anything at me. And feet go by, right in front of me."], ["Norb", "Which WAY?"], ["Morty", "To my right. Going like the devil. I blew the whistle. Then I found out it was a mint."]]},
 	"Roberta": {"where": "City Hall", "says": "Roberta, on the scoreboard: the ladder shook. Somebody was at HER end.",
-		"talk": [["Norb", "Who did the scoreboard, in 1972?"], ["Roberta", "I did, hon. I was seventeen. I liked to be up where the numbers were."], ["Norb", "Did anything HAPPEN up there? At the end?"], ["Roberta", "Something ran right by the ladder. The whole board shook. I dropped the seven."], ["Norb", "You had a SEVEN?"], ["Roberta", "I'd brought one. Just to be hopeful."]]},
+		"talk": [["Norb", "Who did the scoreboard, in 1972?"], ["Roberta", "I did. I was seventeen. I liked to be up where the numbers were."], ["Norb", "Did anything HAPPEN up there? At the end?"], ["Roberta", "Something ran right by the ladder. The whole board shook. I dropped the seven."], ["Norb", "You had a SEVEN?"], ["Roberta", "I'd brought one. Just to be hopeful."]]},
 	"Darlene": {"where": "Shady Acres, the trailer park", "says": "Darlene, on the pom-poms: she was by the post on the bleachers side. It was the OTHER one that rang.",
 		"talk": [["Norb", "Were you at the Spoons game? The one with the FOG?"], ["Darlene", "Hon, I was the cheerleader."], ["Norb", "Which one?"], ["Darlene", "THE cheerleader. There was a flu."], ["Norb", "Did you hear anything?"], ["Darlene", "I'm holding on to the goalpost, so I don't get lost. I've got the one on the bleachers side. And the other one goes BONG."], ["Norb", "Like somebody hit it?"], ["Darlene", "Like somebody hit it and said \"excuse me\"."]]},
 }
@@ -107,7 +107,7 @@ static func use(s: Story, id: String) -> bool:
 
 static func first(s: Story, id: String) -> bool:
 	if id == "cv_field_score" and Sides.at(SIDE.id) == Sides.DONE:
-		s.g.bark(Fresh.of(["\"SPOONS 7, THEM 61.\" One second to go. They're only fifty-four BEHIND.", "It's 0:01. I looked at it for a minute. It's still 0:01."]))
+		s.g.bark(Fresh.of(["\"SPOONS 7, THEM 61.\" One second to go. They're only fifty four BEHIND.", "It's 0:01. I looked at it for a minute. It's still 0:01."]))
 		return true
 	var who := id.trim_prefix("@")
 	if not id.begins_with("@") or not Sides.on(SIDE.id) or not HEARD.has(who) or heard(who): return false
@@ -140,7 +140,7 @@ static func _dig(s: Story, i: int) -> void:
 	await g.talk([["Norb", "There's something. It's about a foot down. It's..."], ["Norb", "It's a SPOON."], ["Norb", "\"D. FITCH, 1972.\""], ["Norb", "..."], ["Norb", "He was telling the TRUTH. The whole time. And everybody told him it was the WEATHER."]])
 	sub()["spoon"] = true
 	for k in POSTS.size(): g.place.remove("sd_post%d" % k)
-	Sides.found(g, SIDE.id, "His spoon. Two steps past the goalpost, right where they said.")
+	Sides.found(g, SIDE.id, "His spoon. Two steps past the goalpost, right where %s." % ("they said" if count() == HEARD.size() else "he fell"))
 
 
 # ================================================================ Delmar
@@ -153,7 +153,7 @@ static func _delmar(s: Story) -> void:
 		await g.talk(AFTER[k % AFTER.size()])
 	elif Sides.at(SIDE.id) != Sides.ON:
 		await g.talk([[DELMAR, "You're sitting out the last four seconds too, huh?"], ["Norb", "Of WHAT?"], [DELMAR, "This. It's still going. 1972. We're down sixty-one to nothing, and the fog comes in. You couldn't see your own shoes. And everybody just went home."], [DELMAR, "Nobody ever called it."],
-			["Norb", "So who's got the BALL?"], [DELMAR, "I do."], ["Norb", "..."], [DELMAR, "I had it when the fog came. So I ran. I ran till I hit a goalpost. Two more steps, and I fell over. I'd scored, son. The only one we'd have had all year."], [DELMAR, "I stood up, and I yelled. And there was nobody there."],
+			["Norb", "So who's got the BALL?"], [DELMAR, "I do."], ["Norb", "..."], [DELMAR, "I had it when the fog came. So I ran. I ran till I hit a goalpost. Two more steps, and I fell over. I'd scored. The only one we'd have had all year."], [DELMAR, "I stood up, and I yelled. And there was nobody there."],
 			["Norb", "Did anybody BELIEVE you?"], [DELMAR, "My mother said it was very nice. They told me I'd got turned around in the weather."], ["Norb", "..."], ["Norb", "So you saw something. And nobody else saw it. And they said it was WEATHER."], [DELMAR, "That's about it."],
 			["Norb", "I believe you."], [DELMAR, "...You do?"], ["Norb", "Sir, I'm the one who ANSWERS those letters."], ["Norb", "But I'm going to need evidence. For THEM."],
 			[DELMAR, "We all carried a spoon, for luck. I stuck mine in the ground, right where I fell, so I could show people. Then I couldn't find it again. I don't even know which END it was."]])
@@ -168,9 +168,9 @@ static func _kick(s: Story) -> void:
 	var p := g.place
 	g.lock()
 	if not has("told"):
-		await g.talk([["Norb", "Hold out your hand."], [DELMAR, "What's this?"], [DELMAR, "..."], [DELMAR, "That's my name."], ["Norb", "It was two steps past the post. Scoreboard end. You went the RIGHT WAY. The referee heard you, and the scoreboard heard you, and the cheerleader heard you say \"excuse me\"."],
-			[DELMAR, "..."], [DELMAR, "I'm all right. It's just the wind."], ["Norb", "There's no WIND. ...Yes. It's very windy."], [DELMAR, "Fifty-some years. I'd started to think I made it up."],
-			["Norb", "So that's six. You're down sixty-one to SIX."], [DELMAR, "Well. You get a kick, after."], ["Norb", "You get a WHAT?"], [DELMAR, "After a touchdown. You get to kick it. It's one more point."], ["Norb", "...Have you still got the BALL?"], [DELMAR, "Son, what do you think I'm sitting on?"]])
+		await g.talk([["Norb", "Hold out your hand."], [DELMAR, "What's this?"], [DELMAR, "..."], [DELMAR, "That's my name."], ["Norb", "It was two steps past the post. Scoreboard end. You went the RIGHT WAY." + (" The referee heard you, and the scoreboard heard you, and the cheerleader heard you say \"excuse me\"." if count() == HEARD.size() else " I just KNEW. It's what I'd have done, in fog.")],
+			[DELMAR, "..."], [DELMAR, "Give me a second. I've got one left."], ["Norb", "There's no WIND. ...Yes. It's very windy."], [DELMAR, "Fifty-some years. I'd started to think I made it up."],
+			["Norb", "So that's six. You're down sixty-one to SIX."], [DELMAR, "Well. You get a kick, after."], ["Norb", "You get a WHAT?"], [DELMAR, "After a touchdown. You get to kick it. It's one more point."], ["Norb", "...Have you still got the BALL?"], [DELMAR, "What do you think I'm sitting on?"]])
 		sub()["told"] = true
 		G.save()
 	g.ui.fade(1.0, 0.5)
@@ -186,7 +186,7 @@ static func _kick(s: Story) -> void:
 	g.face(g.norb, p.folk[DELMAR])
 	g.cam(at(p, 45.0, 13.0), 9.0)
 	g.ui.fade(0.0, 0.6)
-	await g.talk([["Darlene", "I've still got the pom-poms. The other one's around here someplace."], ["Morty", "I've got a real whistle this time. I checked."], ["Roberta", "I brought the seven."], [DELMAR, "I can't see so far, these days. You line it up, son. I'll do the leg."]])
+	await g.talk([["Darlene", "I've still got the pom-poms. The other one's around here someplace."], ["Morty", "I've got a real whistle this time. I've been practicing."], ["Roberta", "I brought the seven."], [DELMAR, "I can't see so far, these days. You line it up. I'll do the leg."]])
 	var how := await g.play(Kick.new())
 	if how > 0.0:
 		Sound.play("cheer")
@@ -226,7 +226,8 @@ static func _tell(p: Place, t: String) -> void:
 static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 	if kind == "sd_turf":
 		m.size = Vector3(0.6, 0.05, 0.6)
-		for q: Array in [[0.0, 0.0, 0.3], [0.22, 0.12, 0.17], [-0.2, 0.16, 0.14]]: m.cyl(Vector3(q[0], 0.004, q[1]), q[2], q[2] * 0.8, 0.02, Color("7a6a44"), 6, 0, 9)
+		m.swept(Vector3(0, 0.003, 0.06), 1.4, 1.2)
+		for q: Array in [[0.0, 0.0, 0.3], [0.22, 0.12, 0.17], [-0.2, 0.16, 0.14]]: m.cyl(Vector3(q[0], 0.004, q[1]), q[2], q[2] * 0.8, 0.02, Color("7a6a44"), 6, 0.02, 9)
 		return true
 	if kind != "sd_score": return false
 	m.size = Vector3.ZERO

@@ -21,7 +21,7 @@ const FACTS := ["The milk's at the back so that you walk past everything else. I
 	["@Geneva", "She can tell you the price of anything in the store with her eyes shut. She had them shut when I came IN."]]
 
 const HELLO := [["Geneva", "Lane two's open."], ["Norb", "There's only ONE lane."], ["Geneva", "It's lane two, hon."], ["Norb", "What happened to..."], ["Geneva", "We don't open lane one."]]
-const TALK := [[["Norb", "How do they get the holes in the CHEESE?"], ["Geneva", "They don't. They get the cheese around the holes."], ["Norb", "..."], ["Norb", "I need to sit down."]],
+const TALK := [[["Norb", "How do they get the holes in the CHEESE?"], ["Geneva", "They don't. They get the cheese around the holes."], ["Norb", "..."], ["Norb", "Who's buying the holes?"]],
 	[["Geneva", "Twenty six years on this register. You know what people buy the day after a wedding?"], ["Norb", "What?"], ["Geneva", "Two of everything. Then they come back with one of them."]],
 	[["Norb", "The door opened before I TOUCHED it."], ["Geneva", "That's Kenny. He's holding it."], ["Norb", "...Hi, Kenny."]],
 	[["Geneva", "Your mother gets the same thing every Saturday, and she reads the label every Saturday."], ["Norb", "She's checking whether they CHANGED it."], ["Geneva", "So that's where you get it."]],
@@ -34,7 +34,7 @@ const AISLES := {
 	"ba": ["Baking", ["It's all powder, in this aisle. They only know which is which by the BAGS.", "Vanilla costs more than the cake. Somebody in vanilla is doing very WELL."], ["Flour, white", "Flour, brown", "Sugar", "Powdered sugar", "Birthday candles"]],
 	"ho": ["Soap and paper", ["This paper's \"twice as strong\". As WHAT?", "Mountain Fresh. I've smelled a mountain. It's mostly ROCK."], ["Paper towels, one roll", "Paper towels, twelve rolls", "Dish soap (lemon)", "Dish soap (no smell)", "A light bulb"]],
 	"co": ["Coolers", ["There's somebody BEHIND the milk. I saw a hand. It gave me a milk.", "The light goes on when I open it. I've tried to catch it OFF."], ["Eggs, a dozen", "Eggs, half a dozen", "Milk, whole", "Milk, skim", "Cheese, orange"]],
-	"pr": ["Fruit", ["They spray it so that it looks like it's been RAINING. In here. On the bananas.", "Every apple's got a sticker. They're all the same NUMBER. That's not a number. That's a PASSWORD."], ["Bananas, green", "Bananas, yellow", "Apples, red and sweet", "Apples, green and sour", "One very large pumpkin"]]}
+	"pr": ["Fruit", ["They spray it so that it looks like it's been RAINING. In here. On the bananas.", "Every apple's got a sticker. They're all the same NUMBER. I've tried it on the ATM."], ["Bananas, green", "Bananas, yellow", "Apples, red and sweet", "Apples, green and sour", "One very large pumpkin"]]}
 
 ## [what it's for, {aisle: [what she wrote, which one she meant, what Geneva says if it's another one]}, how she takes it when it's all right]
 const LISTS := [["SATURDAY", {"ce": ["Flakes. There are two of us, and you have seconds.", 2, "She wanted the big box of flakes, hon. She's met you."], "co": ["Eggs. I only need six. Don't let them talk you into more.", 1, "Half a dozen eggs. She was firm about it."], "ho": ["Dish soap. NOT the one that smells like a cough drop.", 3, "The soap with no smell. She says the lemon follows her around."]}, "She said, \"Well! Look at that.\" She's put it on the CALENDAR."],

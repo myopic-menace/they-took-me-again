@@ -142,7 +142,7 @@ static func school(p: Place) -> void:
 	p.put("vending", 50.8, 6.2, 0, {"t": "FRUIT?", "c": "4a8a4a"}, Places.u("n_vend", "Vending machine", "It only sells apples. One's been in there since I was fifteen. I named him."))
 	# the office
 	p.put("mayordesk", 60.0, 9.0, 0, {}, Places.u("n_pdesk", "Principal's desk", "\"PRINCIPAL.\" There's no name on it. There's a smudge where a name was.", {"reach": 1.6}))
-	p.put("mixdesk", 55.0, 6.2, 0, {}, Places.u("n_pa", "The PA", "The microphone. The VOICE. It's still warm.", {"reach": 1.5}))
+	p.put("mixdesk", 55.0, 6.2, 0, {}, Places.u("n_pa", "The PA", "The microphone. The VOICE. There's a cough drop stuck to it.", {"reach": 1.5}))
 	p.put("filing", 65.6, 6.2, 0, {}, Places.u("n_files", "Filing cabinet", "\"P: PARKING. PENCILS. PLUNKETT.\" Plunkett's the thick one."))
 	p.put("caprack", 60.4, 5.0, 0, {}, Places.u("n_caps", "Five hats on pegs", "Teacher. Coach. Lunch. Science. Principal. Five hats. Five JOBS. ...And they're all the same SIZE.", {"free": true, "reach": 1.8}))
 	p.put("plant", 53.0, 16.6)

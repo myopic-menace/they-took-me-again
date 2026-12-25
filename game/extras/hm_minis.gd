@@ -151,7 +151,7 @@ class Drums extends Mini:
 		if absf(off) <= window():
 			good += 1
 			next(["YES.", "THERE it is.", "My wrists were BORN for this.", "LOUDER.", "I'm the quiet one? YOU'RE the quiet one."][n % 5])
-		else: next(["Early. I'm KEEN.", "That was the stool.", "That was my KNEE."][n % 3])
+		else: next(["Early. I'm EAGER.", "That was the stool.", "That was my KNEE."][n % 3])
 
 	func _draw() -> void:
 		frame("SHH (REPRISE)", "%s: hit it when the ring lands" % Controls.key("use"))
@@ -172,7 +172,7 @@ class Drums extends Mini:
 
 class Mail extends Mini:
 	## Five years of it. Left's the trash, right's the pile.
-	const L := [["CURRENT RESIDENT", "GUTTERS! GUTTERS!", false], ["Miles", "(it's a birthday card)", true], ["THE HOMEOWNER", "YOU MAY ALREADY HAVE WON", false], ["YOU, YES, YOU", "Half price clams", false], ["M. Walker, No. 5", "From the library. It's thick.", true], ["VALUED RUNNER", "Shoes. Shoes. Shoes.", false], ["Miles", "From \"Your Sister\"", true], ["OCCUPANT", "Is your roof SAD?", false], ["Our Miles", "In crayon. There's a horse on it.", true], ["DEAR SIR", "Final notice. Final final notice.", false], ["M.W.", "Smells of cookies", true], ["TO WHOM IT MAY CONCERN", "It doesn't", false], ["Miles, if you're there", "It's got a stamp from every year", true]]
+	const L := [["CURRENT RESIDENT", "GUTTERS! GUTTERS!", false], ["Miles", "(it's a birthday card)", true], ["THE HOMEOWNER", "YOU MAY ALREADY HAVE WON", false], ["YOU, YES, YOU", "Half price clams", false], ["M. Walker, No. 5", "From the library. It's thick.", true], ["VALUED RUNNER", "Shoes. Shoes. Shoes.", false], ["Miles", "From \"Your Sister\"", true], ["OCCUPANT", "Is your roof SAD?", false], ["Our Miles", "In crayon. There's a horse on it.", true], ["DEAR SIR", "Final notice. Final final notice.", false], ["M.W.", "Smells like cookies", true], ["TO WHOM IT MAY CONCERN", "It doesn't", false], ["Miles, if you're there", "It's got a stamp from every year", true]]
 	var n := 0
 	var good := 0
 	var way := 0.0
@@ -198,7 +198,7 @@ class Mail extends Mini:
 				if n >= L.size():
 					n = L.size() - 1
 					way = 1.0
-					said = "That's the lot. %d out of %d. The post office has done WORSE." % [good, L.size()]
+					said = "That's all of it. %d out of %d. The post office has done WORSE." % [good, L.size()]
 					Sound.play("win")
 					end(good / float(L.size()), 1.0)
 			return
@@ -279,7 +279,7 @@ class Pages extends Workshop.Paper:
 
 class Album extends Pages:
 	## Fifteen years of photos of a lady and her dog.
-	const P := [["2006", "Duchess. Eight weeks. She ate the ribbon."], ["2008", "BEST IN SHOW! She ate the ribbon."], ["2011", "My good old girl."], ["2011", "The park. We always go to the park."], ["2014", "At the lake. She wouldn't come out of the water."], ["2019", "Somebody ran off SO fast. She only wanted to say hello."], ["last week", "She likes this spot."]]
+	const P := [["2006", "Duchess. Eight weeks. She ate the ribbon."], ["2008", "BEST IN SHOW! She ate the ribbon."], ["2011", "My good old girl."], ["2011", "The park. We always go to the park."], ["2014", "At the lake. She wouldn't come out of the water."], ["2017", "Somebody ran off SO fast. She only wanted to say hello."], ["last week", "She likes this spot."]]
 
 	func count() -> int:
 		return P.size()

@@ -3,10 +3,11 @@ extends RefCounted
 ## The Dog Knows The Way. There's a dog out on his own, holding his own leash. He's got a route, and he keeps to it, to the minute. Norb follows
 ## him, and works out whose walk it is. SPOILERS: docs/spoilers/sides-SPOILERS.md
 ##
-## Sides.sub("sd_dog"): leg (the stop he's at, or on his way to), there (he's got to it), knows (whose walk it is), k.
+## Sides.sub("sd_dog"): leg (the stop he's at, or on his way to), there (he's got to it), knows (whose walk it is), k,
+## holds (the dog's handed him the leash).
 
 const SIDE := {"id": "sd_dog", "n": 11, "title": "The Dog Knows The Way", "sticker": "eye",
-	"lead": "There's a dog out for a walk with NOBODY. He's holding the leash HIMSELF. He looked at his wrist. He hasn't got a WRIST.",
+	"lead": "There's a dog out for a walk with NOBODY. He's holding the leash HIMSELF. He looked at his wrist. He doesn't have a WRIST.",
 	"truth": "I thought there was nobody on the other end of that leash. It was just a very long LEASH."}
 const HIM := "Harlan"
 const DOG := "Colonel"
@@ -19,11 +20,13 @@ const PACE := 2.7
 const SAYS := [
 	[],
 	[["Bruno", "Ten after ten! You could set a watch by him!"], ["Norb", "Is he a REGULAR?"], ["Bruno", "Fourteen years. One bone. He used to bring a fella. Now he brings himself."], ["Norb", "And who PAYS?"], ["Bruno", "There's a quarter in his collar. Every morning. I don't know who puts it there. I read three mysteries a week, chief, and I don't KNOW."], ["Norb", "A quarter. In the collar. That's a DEAD DROP. With a live DOG."]],
-	[["Norb", "It's the fire hydrant. In front of the FIRE HOUSE. He's looking at it."], ["Norb", "He's looking at the firemen."], ["Norb", "He nodded. And he walked AROUND it."], ["Norb", "That's not an ordinary dog. That's a dog somebody had a WORD with."]],
+	[["Norb", "It's the fire hydrant. In front of the FIRE HOUSE. He's looking at it."], ["Norb", "He's looking at the firemen."], ["Norb", "He nodded. And he walked AROUND it."], ["Norb", "He looked both ways, and then he looked at ME. Somebody TRAINED him."]],
 	[["Norb", "He's not getting up on the bench. He's sitting NEXT to it. Right at the one end."], ["Norb", "He's looking at the seat. There's nobody IN it."], ["Norb", "..."], ["Norb", "I sat down in it, to see. He got up, and he looked at me, and he moved over. He was very nice about it."], ["Norb", "It isn't MY seat."]],
 	[],
 ]
 const ON_THE_WAY := ["He looked back. He's checking that I'm KEEPING UP.", "He stopped at the curb. He looked both ways. He looked at ME till I did it.", "I said, \"Who do you work for?\" He's not a talker. GOOD."]
+const HANDS := [["Norb", "He's put the leash down. He's put it down on my SHOE."], ["Norb", "He's looking at me. He's looking at the leash."], ["Norb", "No. I'm TAILING you. You can't just..."], ["Norb", "..."], ["Norb", "I've got the leash."]]
+const HELD := ["He gave it a little tug. I said SORRY.", "A lady went by. She said, \"Aren't you being GOOD?\" She was looking at ME.", "I stopped to read a license plate. He waited. Then he COUGHED."]
 const WHOSE := ["A SPY'S. He's making the rounds.", "HIS. He just likes it.", "Somebody's who can't come."]
 const AS := ["Family", "A visitor", "His doctor"]
 const BOOK := [
@@ -32,9 +35,9 @@ const BOOK := [
 	[["Norb", "\"NAME: DR. COLONEL.\""], [HIM, "He did do six weeks of school."], ["Norb", "That's more than some of them. He's signed it. You can't READ it. So that's going to hold up."]],
 ]
 const AFTER := [
-	[[HIM, "We did the whole route on Tuesday. It took us till Wednesday."], ["Norb", "Did you get to the BUTCHER?"], [HIM, "He came out to meet us. He'd shut the shop."]],
+	[[HIM, "We did the whole route on Saturday. It took us till Sunday."], ["Norb", "Did you get to the BUTCHER?"], [HIM, "He came out to meet us. He'd shut the shop."]],
 	[["Norb", "Does he like it in here?"], [HIM, "He's got four laps. He only had the one, before."], [HIM, "Alma's been giving him her sandwich. He's playing her."]],
-	[[HIM, "He still goes off on his own, now and then. I don't ask."], ["Norb", "Do you want me to TAIL him?"], [HIM, "Son, I'd say he'd want his privacy."]],
+	[[HIM, "He still goes off on his own, now and then. I don't ask."], ["Norb", "Do you want me to TAIL him?"], [HIM, "I'd say he'd want his privacy."]],
 ]
 const PATS := ["He's a very serious dog. He gave me one wag. I felt like I'd been PROMOTED.", "He's got a quarter in his collar. I didn't touch it. It's OPERATIONAL.", "He leaned on me. He's heavy. It's like being TRUSTED by a sofa."]
 
@@ -59,7 +62,7 @@ static func can(p: Place) -> bool:
 
 static func note() -> Dictionary:
 	if has("knows"): return {"hint": "It's somebody in Golden Hours. Second window along. It's open 7 to 8.", "at": "@" + HIM if Game.me != null and Game.me.place.folk.has(HIM) else "cv_old_door5"}
-	if walking(): return {"hint": "Follow the dog. He waits, if I fall behind. He knows where he's going, and I DON'T.", "at": "sd_dog"}
+	if walking(): return {"hint": "I'm being walked. I'll go where I'm TAKEN." if has("holds") else "Follow the dog. He waits, if I fall behind. He knows where he's going, and I DON'T.", "at": "sd_dog"}
 	return {"hint": "He's stopped %s. See what he does there." % STOPS[leg()][2], "at": "sd_dog"}
 
 
@@ -68,6 +71,7 @@ static func got() -> Array:
 	if leg() > 1 or leg() == 1 and has("seen"): l.append("The butcher: ten after ten. One bone. There's a quarter in his collar, and nobody knows who puts it there.")
 	if leg() > 2 or leg() == 2 and has("seen"): l.append("The fire house: he's very polite to the hydrant.")
 	if leg() > 3 or leg() == 3 and has("seen"): l.append("The bench: he sits at one end. He's leaving room for somebody.")
+	if has("holds") and not has("knows"): l.append("I've got the leash. That doesn't mean I'm in CHARGE.")
 	if has("knows"): l.append("Golden Hours: he sits under the window till somebody waves.")
 	return l
 
@@ -83,7 +87,7 @@ static func people(p: Place) -> void:
 		p.put("bench", STOPS[3][0] + 1.5, STOPS[3][1] - 0.5, 0)
 		p.put("chair", c.x + 8.6, c.y + 8.0, 0)
 	if not p.things.has("sd_dog"):
-		var n := Kit.prop("sd_dog", {"leash": 0 if Sides.at(SIDE.id) == Sides.DONE else 1})
+		var n := Kit.prop("sd_dog", {"leash": 0 if Sides.at(SIDE.id) == Sides.DONE or has("holds") else 1})
 		n.position = Vector3(c.x + 9.9, 0, c.y + 8.0) if Sides.at(SIDE.id) == Sides.DONE else stop(p, leg() if has("there") or leg() == 0 else leg() - 1)
 		n.rotation.y = PI
 		p.add_child(n)
@@ -93,6 +97,7 @@ static func people(p: Place) -> void:
 
 ## He walks when Norb's near enough to be following, and he waits when he isn't.
 static func tick(g: Game, dt: float) -> void:
+	if has("holds") and Sides.on(SIDE.id) and g.place != null and g.place.things.has("sd_dog"): _lead(g, g.place.things.sd_dog.node)
 	if not walking() or g.place == null or not g.place.things.has("sd_dog") or g.busy > 0: return
 	var p := g.place
 	var n: Node3D = p.things.sd_dog.node
@@ -129,6 +134,22 @@ static func tick(g: Game, dt: float) -> void:
 	p.things.sd_dog.at = Vector3(n.position.x, 0, n.position.z)
 
 
+## The leash, from him to the dog, while they're both on their feet.
+static func _lead(g: Game, n: Node3D) -> void:
+	var p := g.place
+	if not p.has_meta("sd_lead"):
+		var bar := Kit.prop("sd_lead")
+		p.add_child(bar)
+		p.set_meta("sd_lead", bar)
+	var l: Node3D = p.get_meta("sd_lead")
+	var a := g.norb.position + Vector3(0, 0.85, 0)
+	var b := n.position + Vector3(0, 0.5, 0)
+	l.visible = a.distance_to(b) < 6.0 and a.distance_to(b) > 0.2
+	if not l.visible: return
+	l.look_at_from_position(a, b, Vector3.UP, true)
+	l.scale = Vector3(1, 1, a.distance_to(b))
+
+
 static func verb(id: String) -> String: return "" if id != "sd_dog" else "Pat" if Sides.at(SIDE.id) == Sides.DONE or walking() or has("knows") else "Look closer"
 static func wants(id: String) -> bool: return id == "sd_dog" and (Sides.at(SIDE.id) == Sides.WAITING or Sides.on(SIDE.id) and has("there") and not has("knows"))
 
@@ -146,7 +167,7 @@ static func _look(s: Story) -> void:
 		g.bark(Fresh.of(PATS))
 		return
 	if walking():
-		g.bark(Fresh.of(ON_THE_WAY))
+		g.bark(Fresh.of(HELD if has("holds") else ON_THE_WAY))
 		return
 	if Sides.at(SIDE.id) != Sides.ON:
 		await g.talk([["Norb", "Hello. Who are you WITH?"], ["Norb", "..."], ["Norb", "You've got your own leash. You're HOLDING it. In your mouth."], ["Norb", "There's a tag. \"COLONEL. IF FOUND, HE ISN'T LOST.\""], ["Norb", "He's looking at the clock across the street. Now he's looking at ME."], ["Norb", "He's going to be LATE for something."]])
@@ -156,18 +177,19 @@ static func _look(s: Story) -> void:
 		return
 	var i := leg()
 	if i < 4:
-		await g.talk(SAYS[i])
+		await g.talk(SAYS[i] + (HANDS if i == 2 else []))
+		if i == 2: sub()["holds"] = true
 		Sides.found(g, SIDE.id, ["", "Ten after ten, at the butcher's. There's a quarter in his collar.", "He's polite to fire hydrants. Somebody taught him that.", "He's leaving room on the bench for somebody."][i])
 		_on(g)
 		return
 	g.lock()
-	await g.talk([["Norb", "He's stopped. He's sitting down. He's looking up at that window."], ["Norb", "A bone at ten after ten. Mind the hydrant. Both ways at the curb. Four minutes on the bench, on the LEFT."], ["Norb", "A dog doesn't make that up. That's somebody's WALK. So whose?"]])
+	await g.talk([["Norb", "He's stopped. He's sitting down. He's looking up at that window."], ["Norb", "A bone at ten after ten. Around the hydrant. Both ways at the curb. Four minutes on the bench, on the LEFT."], ["Norb", "A dog doesn't make that up. That's somebody's WALK. So whose?"]])
 	for n in 6:
 		var j := await g.ask(WHOSE)
 		if g.robot and n > 0: j = 2
 		g.hush()
 		if j == 2: break
-		await g.talk([["Norb", ["Then who's he REPORTING to? He's only got the one quarter.", "Then why does he keep looking at the empty SEAT?"][j]]])
+		await g.talk([["Norb", ["Then who's he REPORTING to? He's only got one quarter.", "Then why does he keep looking at the empty SEAT?"][j]]])
 	await g.talk([["Norb", "There's a man, in the window. He's got a hat on. INDOORS. He's got a watch in his hand."], ["Norb", "He waved."], ["Norb", "...The dog stood up STRAIGHTER."]])
 	sub()["knows"] = true
 	g.loose()
@@ -175,6 +197,12 @@ static func _look(s: Story) -> void:
 
 
 static func _on(g: Game) -> void:
+	if has("holds") and leg() == 2: # it isn't in his mouth any more
+		var was: Vector3 = g.place.things.sd_dog.at
+		g.place.remove("sd_dog")
+		people(g.place)
+		g.place.things.sd_dog.node.position = was
+		g.place.things.sd_dog.at = was
 	sub()["leg"] = leg() + 1
 	sub().erase("there")
 	_way = []
@@ -192,10 +220,10 @@ static func _him(s: Story) -> void:
 		await g.talk(AFTER[k % AFTER.size()])
 		return
 	if not has("knows"):
-		await g.talk([[HIM, "Mind the window, son. I'm expecting somebody."]])
+		await g.talk([[HIM, "Not in front of the window, son. I'm expecting somebody."]])
 		return
 	g.lock()
-	await g.talk([["Norb", "Is that your DOG?"], [HIM, "Colonel. How was he? I had him at ten twenty-nine. He's usually ten thirty."], ["Norb", "I think I made him hurry."], [HIM, "Did he do the bench?"], ["Norb", "Four minutes. On the left."], [HIM, "..."], [HIM, "That's my boy."],
+	await g.talk([["Norb", "Is that your DOG?"], [HIM, "Colonel. How was he? I had him at ten twenty-nine. He's usually ten thirty."], ["Norb", "I think I made him hurry."], [HIM, "Did he do the bench?"], ["Norb", "Four minutes. On the left."], [HIM, "..."], [HIM, "That's my boy."]] + ([] if not has("holds") else [["Norb", "He gave me the LEASH. At the fire house. I didn't ask for it."], [HIM, "Did he, now? He doesn't do that for just anybody."], [HIM, "He did it to me, the first day. I'd thought I was the one getting a dog."]]) + [
 		[HIM, "Fourteen years, we did that walk. Then the hip went. They don't take dogs in here, so he's with my sister, on Maple. First morning, he went to the door at ten, same as ever, and picked the leash up himself."], [HIM, "She called me up. She said, \"He's gone without you.\" I said, \"No. He hasn't.\""], ["Norb", "..."],
 		["Norb", "And the QUARTER?"], [HIM, "I let it down on a string. Don't tell the butcher. He's enjoying it."],
 		["Norb", "Where does it SAY no dogs?"], [HIM, "On the door. \"NO PETS. VISITORS WELCOME, TEN TO FOUR. PLEASE SIGN THE BOOK.\""], ["Norb", "Well, he isn't a PET. He's got a schedule. He's got an ACCOUNT at the butcher's."], ["Norb", "He's a VISITOR. All he's got to do is sign the book. What'll I put him down as?"]])
@@ -205,6 +233,7 @@ static func _him(s: Story) -> void:
 	await g.wait(0.7)
 	var p := g.place
 	p.remove("sd_dog")
+	if p.has_meta("sd_lead"): p.get_meta("sd_lead").visible = false
 	var n := Kit.prop("sd_dog", {"leash": 0})
 	var c := home(p)
 	n.position = Vector3(c.x + 9.9, 0, c.y + 8.0)
@@ -213,13 +242,17 @@ static func _him(s: Story) -> void:
 	p.add_thing("sd_dog", n, DOG, "", 1.4)
 	g.ui.fade(0.0, 0.7)
 	Sound.play("stamp")
-	await g.talk(BOOK[i] + [[HIM, "Hello, old man."], ["Norb", "He's put the leash down. It's the first time he's let GO of it."], [HIM, "..."], [HIM, "He always did find his own way. I only went along for the company."], [HIM, "I can do as far as the bench, I think. If somebody'd carry the hat."], ["Norb", "I'm VERY good with hats."]])
+	await g.talk(BOOK[i] + [[HIM, "Hello, old man."], ["Norb", "I held out the leash. The dog took it off me, and he gave it to HIM." if has("holds") else "He's put the leash down. It's the first time he's let GO of it."], [HIM, "..."], [HIM, "He always did find his own way. I only went along for the company."], [HIM, "I can do as far as the bench, I think. If somebody'd carry the hat."], ["Norb", "I'm VERY good with hats."]])
 	g.loose()
 	Sides.finish(g, SIDE.id)
 	Purse.earn(g, 12, "Forty-eight quarters. He's got a whole jar of them, for the string.")
 
 
 static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
+	if kind == "sd_lead":
+		m.size = Vector3.ZERO
+		m.bar(Vector3.ZERO, Vector3(0, 0, 1), 0.022, Color("a83a34"), 0, 0, 5)
+		return true
 	if kind != "sd_dog": return false
 	m.size = Vector3.ZERO
 	ParkProps.dog(m, DOG, ["b48a56", "efe2cc", 1.35, 1.1, false, false])
@@ -268,6 +301,7 @@ static func robot(g: Game) -> void:
 		if note().hint == "": bad.call("no hint")
 		await s.use("sd_dog")
 	if not has("knows"): bad.call("he doesn't know whose it is")
+	if not has("holds") or not p.has_meta("sd_lead"): bad.call("he never got the leash")
 	Sides.nip(g, p.spots.cv_old_in)
 	if not p.folk.has(HIM): return bad.call("there's nobody at the window")
 	await s.use("@" + HIM)

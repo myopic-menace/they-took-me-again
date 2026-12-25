@@ -16,7 +16,7 @@ const LETTERS := [
 	["wanda", "Wanda", "b8c4c4", "a04038", "SOMEBODY LEAVES A SLICE OF PIE ON YOUR BACK STEP AND THE RACCOON TAKES IT. WE USED TO THINK IT WAS SOMEBODY ELSE."],
 	["gus", "Gus", "a8443a", "6a4a34", "YOU SAY GOOD NIGHT TO EVERY COW. FROM UP HERE IT LOOKS LIKE YOU'RE COUNTING THEM. THEN YOU GO BACK AND DO ONE AGAIN."],
 	["quill", "Ms. Quill", "9a6a52", "6a6660", "YOU DANCE AFTER YOU'VE LOCKED UP. ONLY AS FAR AS THE CORNER."],
-	["lou", "Lonesome Lou", "7a8a9a", "4a5a6a", "YOU'RE THE ONLY STATION WE GET. DELL HAS LEARNED THE ACCORDION. HE HASN'T GOT ONE. HE HAS LEARNED WHERE IT WOULD BE."],
+	["lou", "Lonesome Lou", "7a8a9a", "4a5a6a", "YOU'RE THE ONLY STATION WE GET. DELL HAS LEARNED THE ACCORDION. HE DOESN'T HAVE ONE. HE HAS LEARNED WHERE IT WOULD BE."],
 	["steve", "Regular Steve", "8a8a94", "4a4a52", "YOU MOWED THE WHOLE STREET'S GRASS ON A TUESDAY. NOBODY SAID. WE THOUGHT YOU'D LIKE TO KNOW THAT IT LOOKS LOVELY FROM ABOVE."],
 	["brad", "Brad", "c8b070", "7a5a3a", "YOU CARRIED A DUCK ACROSS THE ROAD, AND THEN YOU CARRIED IT BACK. IT WAS A GOOD LONG TALK BY THE LOOK OF IT."],
 	["dot", "Dot", "c8c0a8", "3a6a4a", "YOU TURN YOUR SIGN OFF AT TWO, AND THEN ON AGAIN AT FIVE PAST. WE SET OUR WATCH BY YOU. IT'S BEEN WRONG SINCE 1991. DON'T CHANGE."],
@@ -64,7 +64,7 @@ static func use(s: Story, id: String) -> bool:
 	var g := s.g
 	var here := g.place.folk.has(WHO)
 	if at("rounds") == 0:
-		await Workshop.say(s, [["Norb", "It's letters. It's a whole SACK of letters. They're all in capitals. They've all got a name on, and none of them's got a stamp."]] + ([[WHO, "Oh, those. We see things, and then we want to tell somebody. So I write it down."], ["Weatherman Dell", "She writes to the people we've seen."], ["Norb", "Did you ever SEND any?"], [WHO, "There's no box up here, dear."]] if here else [["Norb", "There's a note. \"WE SEE THINGS, AND THEN WE WANT TO TELL SOMEBODY. THERE'S NO BOX UP HERE. IF YOU'RE EVER GOING THAT WAY. NELL.\""]]) +
+		await Workshop.say(s, [["Norb", "It's letters. It's a whole SACK of letters. They're all in capitals. They've all got a name on them, and none of them's got a stamp."]] + ([[WHO, "Oh, those. We see things, and then we want to tell somebody. So I write it down."], ["Weatherman Dell", "She writes to the people we've seen."], ["Norb", "Did you ever SEND any?"], [WHO, "There's no box up here, dear."]] if here else [["Norb", "There's a note. \"WE SEE THINGS, AND THEN WE WANT TO TELL SOMEBODY. THERE'S NO BOX UP HERE. IF YOU'RE EVER GOING THAT WAY. NELL.\""]]) +
 			[["Norb", "I'm IN a vehicle. I've got the mail. I've got a HAT."], ["Norb", "There's a burner, and there's a rope. Up, and down. How do you make it go SIDEWAYS?"], ["Weatherman Dell" if here else "Norb", "You don't. You go up or down till you find a wind that's going there anyway." if here else "There's a drawing. It doesn't GO sideways. You go up or down till you find a wind that's going there anyway."]])
 	elif got() == LETTERS.size() and at("mine") == 0:
 		await _mine(s, here)
@@ -78,7 +78,7 @@ static func use(s: Story, id: String) -> bool:
 	put("best", maxi(at("best"), stars))
 	G.points += stars
 	g.ui.toast("The mail route: " + ("%d stars" % stars if stars != 1 else "one star") if stars > 0 else "The mail route", "%d of %d letters have got there." % [got(), LETTERS.size()] if got() < LETTERS.size() else "The sack's empty. There's one stuck to the bottom." if at("mine") == 0 else "They've written the same ones again. They MEANT it.", UI.GREEN if stars > 1 else UI.AMBER)
-	if stars == 0: g.bark("The wind had other ideas. I respect that. I've got other ideas TOO.")
+	if stars == 0: g.bark("The wind had other ideas. I've got other ideas TOO.")
 	G.save()
 	return true
 
@@ -281,7 +281,7 @@ class Round extends Mini:
 			said_t = 9.0
 			Sound.play("good")
 		else:
-			_say(Fresh.of(["That's a TREE'S letter now.", "It's gone on the roof. They'll get it in the spring.", "Somebody's dog has got it. He's READING it.", "That's the wrong house. They'll be so CONFUSED."]), false)
+			_say(Fresh.of(["That's a TREE'S letter now.", "It's gone on the roof. They'll get it in the spring.", "Somebody's dog has got it. He's READING it.", "That's the wrong house. They'll be so CONFUSED.", "It's in the birdbath. It was only a bill.", "It landed standing up. In the wrong yard. But standing UP."]), false)
 			Sound.play("bonk", -8.0)
 
 	func _say(w: String, ok: bool) -> void:

@@ -16,7 +16,7 @@ const NAMES := {ROSA: "c0b8e8"}
 const LOOKS := {ROSA: {"skin": "8a5a3e", "hair": "c8c4c0", "hair_style": "bun", "top": "5a5a8a", "legs": "3a3a48", "apron": "4a4a4e", "glasses": "c8a050", "tall": 0.9}}
 const FACTS := ["\"Mind your P's and Q's\" is from printing. The letters are all backward, and those two look like each OTHER.", "There used to be a letter for \"th\". It looked like a Y. So \"ye olde\" was always just \"the\". They've been LYING on signs."]
 const DAYS := ["MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY"]
-const BOXES := [[21.0, 65.0, "Gravy Boulevard"], [-30.0, 121.0, "Custard Street"], [150.0, 37.0, "the east end of Maple"], [204.0, 149.0, "Noodle Street"], [92.0, 205.0, "Last Street"]]
+const BOXES := [[21.0, 65.0, "Gravy Boulevard"], [-30.0, 121.0, "Custard Street"], [150.0, 37.0, "the downtown end of Maple Street"], [204.0, 149.0, "Noodle Street"], [92.0, 205.0, "Last Street"]]
 ## The headline, the story, the word that's wrong, what it should have been, the letter that's in there, and what he makes of it.
 const PAPERS := [
 	["SOCIAL A SUCCESS", "Everybody came to the church social on Friday. There was a hot seal for all. A man sang. He had been asked to. Then he was asked not to. The chairs have been counted, and there is one more than before.", "seal", "meal", "S", "A hot SEAL. For ALL. ...No. It's \"meal\". There's an S where the M goes."],
@@ -27,7 +27,7 @@ const PAPERS := [
 ]
 const AFTER := [
 	[[ROSA, "I set the whole front page last night. Not one mistake."], ["Norb", "I know. I went through it TWICE. What are you HIDING?"]],
-	[["Norb", "Do you miss putting them in?"], [ROSA, "I put a comma in upside down on Tuesday. Just for you."], ["Norb", "...Page THREE."], [ROSA, "Page three."]],
+	[["Norb", "Do you miss putting them in?"], [ROSA, "I put a comma in upside down this week. Just for you."], ["Norb", "...Page THREE."], [ROSA, "Page three."]],
 	[[ROSA, "Those two came by. She's got him wearing a scarf."], ["Norb", "Is he all right?"], [ROSA, "He's leaning into it."]],
 ]
 
@@ -56,11 +56,21 @@ static func note() -> Dictionary:
 		if sub().get("first", "") == "a": return {"hint": "Alma's at the bus station, and she's not to MOVE. So Virgil's by the statue, in the square."}
 		return {"hint": "It's in the paper. V. was at the bus, and A. was at the bust. They'll both have READ it. Go and look."}
 	if has("v") and has("a"): return {"hint": "V.'s Virgil. A.'s Alma. Neither of them knows. Tell Rosalind Tibbs, at the newspaper.", "at": "@" + ROSA}
-	if has("rosa"): return {"hint": "\"A. MEET ME AT THE BUST. SUNDAY, NOON. V.\" He was at the BUS. She was at the BUST." + (" So who in this town starts with a V, and is still waiting for buses?" if not has("v") else "") + (" And who starts with an A, and is the right age? Try where people play cards." if not has("a") else "")}
+	var slow := G.seconds - float(sub().get("t", 0.0)) > (50.0 if Settings.level == 0 else 120.0)
+	if has("rosa"): return {"hint": "\"A. MEET ME AT THE BUST. SUNDAY, NOON. V.\" He was at the BUS. She was at the BUST." + (" There can't be many Vs in this town, or many As. And they'd remember it." if not slow else "") + ("" if not slow else " So who in this town starts with a V, and is still waiting for buses?" if not has("v") else "") + (" And who starts with an A, and is the right age? Try where people play cards." if slow and not has("a") else "")}
 	if count() == 5: return {"hint": "S, O, R, R, Y. Somebody at the Pudding Post put that in there by hand. One letter a day.", "at": "sv_nw_door"}
 	var l: Array = []
 	for i in 5: if not found(i): l.append(BOXES[i][2])
-	return {"hint": "%s. There's one old paper left in each of the yellow boxes. There's still %s." % [letters(), " and ".join([", ".join(l.slice(0, -1)), l[-1]]) if l.size() > 1 else l[0]]}
+	return {"hint": "%s. There's one old paper left in each of the yellow boxes. There's still %s.%s" % [letters(), " and ".join([", ".join(l.slice(0, -1)), l[-1]]) if l.size() > 1 else l[0], _near() if slow else ""]}
+
+
+## How far the nearest one is that he hasn't been to.
+static func _near() -> String:
+	var g: Game = Game.me
+	if g == null or g.norb == null or g.place.key != "pudding": return ""
+	var l := range(5).filter(func(i: int) -> bool: return not found(i)).map(func(i: int) -> Vector3: return Vector3(BOXES[i][0], 0, BOXES[i][1]))
+	l.sort_custom(func(a: Vector3, b: Vector3) -> bool: return a.distance_to(g.norb.position) < b.distance_to(g.norb.position))
+	return " The nearest's %s." % Sides.bearing(g.norb.position, l[0])
 
 
 static func got() -> Array:
@@ -122,7 +132,7 @@ static func _paper(s: Story, i: int) -> void:
 	if Sides.at(SIDE.id) == Sides.DONE or found(i):
 		g.bark("\"%s.\" I've read this one. It's got a %s in it." % [PAPERS[i][0], PAPERS[i][4]] if found(i) else "It's last year's.")
 		return
-	if Sides.at(SIDE.id) != Sides.ON: await g.talk([["Norb", "It's one of the old boxes. Nobody's emptied it. There's one paper left."], ["Norb", "I'll just have a look at the..."], ["Norb", "Hold on. There's something WRONG with this."]])
+	if Sides.at(SIDE.id) != Sides.ON: await g.talk([["Norb", "It's one of the old boxes. Nobody's emptied it. There's one paper left."], ["Norb", "I'll just take a look at the..."], ["Norb", "Hold on. There's something WRONG with this."]])
 	if await g.play(Proof.new({"i": i})) <= 0.0: return
 	await g.talk([["Norb", PAPERS[i][5]]])
 	if Sides.at(SIDE.id) != Sides.ON:
@@ -130,6 +140,7 @@ static func _paper(s: Story, i: int) -> void:
 		Sides.begin(g, SIDE.id)
 	if not sub().has("got"): sub()["got"] = {}
 	sub().got[str(i)] = 1
+	sub()["t"] = G.seconds
 	Sides.found(g, SIDE.id, "%s. %d of 5." % [letters(), count()])
 	if count() == 5:
 		await g.talk([["Norb", "S. O. R. R. Y."], ["Norb", "It's an ACRONYM. Secret... Operations... Regarding..."], ["Norb", "Regarding..."], ["Norb", "..."], ["Norb", "No. I think it's just \"sorry\"."], ["Norb", "Sorry for WHAT? To WHO?"]])
@@ -170,8 +181,9 @@ static func first(s: Story, id: String) -> bool:
 
 
 static func _known(g: Game, words: String) -> void:
+	sub()["t"] = G.seconds
 	Sides.found(g, SIDE.id, words)
-	if has("v") and has("a"): await g.talk([["Norb", "They've lived in the same TOWN. For SIXTY YEARS. And it was a T."], ["Norb", "I can't just TELL them. It was in the paper. It's got to be put right in the PAPER."]])
+	if has("v") and has("a"): await g.talk([["Norb", "They've lived in the same TOWN. For SIXTY YEARS. And it was a T."], ["Norb", "I can't just TELL them. It was in the paper. It's got to be fixed in the PAPER."]])
 
 
 # ================================================================ Rosalind
@@ -185,11 +197,12 @@ static func _rosa(s: Story) -> void:
 	elif has("set"): await g.talk([[ROSA, "Well? Did they read it?"], ["Norb", "I'm going to go and LOOK."]])
 	elif not has("rosa"):
 		await g.talk([["Norb", "S, O, R, R, Y."], [ROSA, "..."], [ROSA, "Well. It only took sixty years for somebody to read it properly."], ["Norb", "Sorry for WHAT?"], [ROSA, "1961. I was nineteen, and it was late. It was the little ads. There was a sweet one. It came in an envelope, with fifty cents."],
-			[ROSA, "\"A. MEET ME AT THE BUS. SUNDAY, NOON. V.\""], [ROSA, "And I set \"BUST\"."], ["Norb", "There's a BUST?"], [ROSA, "Ezekiel, in the square. He was only a bust, back then. They bought the rest of him in 1970."], ["Norb", "So V. was at the bus..."], [ROSA, "And A. was at the bust. And I found the T in the wrong box on Monday morning."],
+			[ROSA, "\"A. MEET ME AT THE BUS. SUNDAY, NOON. V.\""], [ROSA, "And I set \"BUST\"."], ["Norb", "There's a BUST?"], [ROSA, "Ezekiel, in the square. That's what we all called him, the Bust. He was only a head, back then. They bought the rest of him in 1970."], ["Norb", "So V. was at the bus..."], [ROSA, "And A. was at the bust. And I found the T in the wrong box on Monday morning."],
 			[ROSA, "I never knew who they were. So I put it in the paper, one letter a day, in case they still took it. I didn't like to make a fuss."], ["Norb", "That's the WORST way to tell anybody anything."], ["Norb", "It's the way I'D have done it."], [ROSA, "I've still got it. Look. In my apron."], ["Norb", "...It's so SMALL."]])
 		sub()["rosa"] = true
+		sub()["t"] = G.seconds
 		Sides.found(g, SIDE.id, "Two people. A V. and an A. One of them went to the bus, and one went to the bust.")
-	elif not (has("v") and has("a")): await g.talk([[ROSA, "I've looked at everybody in this town who starts with a V. There's a Vernon. He's six."], ["Norb", "Who'd wait at a bus for sixty YEARS?"], [ROSA, "Somebody very patient, hon. Or somebody who worked there."]])
+	elif not (has("v") and has("a")): await g.talk([[ROSA, "I've looked at everybody in this town who starts with a V. There's a Vernon. He's six."], ["Norb", "Who'd wait at a bus for sixty YEARS?"], [ROSA, "Somebody very patient. Or somebody who worked there."]])
 	else:
 		if not has("told"):
 			sub()["told"] = true
@@ -214,7 +227,7 @@ static func _there(s: Story, w: String) -> void:
 	else: await g.talk([["Alma", "He was at the bus, dear. It's in the paper. So I've come to the bus."], ["Norb", "There's nobody HERE."], ["Alma", "No. I'm used to that part."]])
 	if one == "":
 		sub()["first"] = w
-		await g.talk([["Norb", "She's read it TOO."] if v else ["Norb", "He's read it TOO."], ["Norb", "Listen to me. Stay HERE. Don't move. Don't be POLITE. Just stand there."], ["Virgil", "Son, it's what I'm best at."] if v else ["Alma", "I've got a new coat on. I'm not going anywhere."]])
+		await g.talk([["Norb", "She's read it TOO."] if v else ["Norb", "He's read it TOO."], ["Norb", "Listen to me. Stay HERE. Don't move. Don't be POLITE. Just stand there."], ["Virgil", "It's what I'm best at."] if v else ["Alma", "I've got a new coat on. I'm not going anywhere."]])
 		Sides.found(g, SIDE.id, "One of them's staying put. Now for the other one.")
 		return
 	g.lock()
@@ -235,8 +248,8 @@ static func _there(s: Story, w: String) -> void:
 	g.cam(stays.position + Vector3(0.7, 0, 1.0), 6.0)
 	g.ui.fade(0.0, 0.8)
 	await g.wait(1.0)
-	await g.talk([["Virgil", "..."], ["Alma", "You're late."], ["Virgil", "I was early."], ["Alma", "..."], ["Virgil", "It's a nice coat."], ["Alma", "It's the second one. I wore the first one out."], ["Virgil", "I drove by your house, I expect. About eleven thousand times."], ["Alma", "The Number 9? You always slowed down."], ["Virgil", "..."], ["Alma", "I thought it was the brakes."],
-		["Virgil", "There's a place does a decent cup of coffee. It's a bit of a walk."], ["Alma", "Is there a bus?"], ["Virgil", "It doesn't stop here."], ["Alma", "Well, then. We'll walk."], ["Norb", "I'm not crying. It's NEWSPRINT. It gets in your eyes."]])
+	await g.talk([["Virgil", "..."], ["Alma", "You're late."], ["Virgil", "I was early."], ["Alma", "..."], ["Virgil", "It's a nice coat."], ["Alma", "It's the second one. I wore the first one out."], ["Virgil", "I drove by your house, I expect. Twice a day. Three times when they cut the 14."], ["Alma", "The Number 9? You always slowed down."], ["Virgil", "..."], ["Alma", "I thought it was the brakes."],
+		["Virgil", "There's a place does a decent cup of coffee. It's a bit of a walk."], ["Alma", "Is there a bus?"], ["Virgil", "It doesn't stop here."], ["Alma", "Well, then. We'll walk."], ["Norb", "No bus. No BUST. Just the two of them, going the same WAY. I'd print that."]])
 	g.ui.fade(1.0, 0.5)
 	await g.wait(0.7)
 	g.cam_back()

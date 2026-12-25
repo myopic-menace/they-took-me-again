@@ -23,7 +23,7 @@ const FACTS := [
 const FINDS := [
 	["fridge", -59.0, -28.0, "The Fridge That's On", [["Norb", "It's a REFRIGERATOR. It's standing on the grass. It's ON."], ["Norb", "It's plugged into the ground. Not a socket. The GROUND."], ["Norb", "There's a pickle in it. There's a light on it. Somebody wants me to have this PICKLE."]],
 		["It's still on. I haven't plugged it in. I haven't told it that it's MOVED.", "The pickle's looking well. I check on it. We've got an UNDERSTANDING."]],
-	["bulb", 113.0, 92.0, "The Big Idea", [["Norb", "It's a light bulb. It's the size of a PIG."], ["Norb", "It isn't screwed into anything. It's just... having a think."], ["Norb", "I'm not saying it was somebody's idea. I'm saying it's an IDEA. And it was lying around."]],
+	["bulb", 113.0, 92.0, "The Big Idea", [["Norb", "It's a light bulb. It's the size of a PIG."], ["Norb", "It isn't screwed into anything. It's just... thinking it over."], ["Norb", "I'm not saying it was somebody's idea. I'm saying it's an IDEA. And it was lying around."]],
 		["It gets brighter when I'm near it. That's not physics. That's MANNERS.", "I've stood next to it for an hour. I've had two ideas. One of them was STAND NEARER."]],
 	["bees", 206.0, 60.0, "It Was Bees", [["Norb", "It's a box. It's humming. It's got a label on it. \"THIS IS NOT A TRANSMITTER.\""], ["Norb", "That's exactly what a transmitter would SAY."], ["Norb", "I opened it."], ["Norb", "..."], ["Norb", "It was bees."], ["Norb", "They were very nice about it. They MOVED. They left me the box."]],
 		["\"THIS IS NOT A TRANSMITTER.\" It's the only honest sign in TOWN.", "There's one bee left. He's the security GUARD."]],
@@ -31,7 +31,7 @@ const FINDS := [
 		["We're open. It says so. I can't get it to say anything ELSE.", "A man knocked at our door because of that sign. Mom sold him a LAMP."]],
 	["juke", 58.0, 238.0, "The One Song", [["Norb", "A jukebox. Out HERE. It's got one button."], ["Norb", "It says \"THE SONG\"."], ["Norb", "I pressed it. It cleared its THROAT. It's a hum. It's just somebody humming, for three minutes."], ["Norb", "...It's really catchy."]],
 		["I pressed it again. It's still in my head from LAST time.", "Gus came around to hear it. He nodded. That's a STANDING OVATION."]],
-	["brush", 304.0, 120.0, "The Toothbrush", [["Norb", "That's a toothbrush. That's a toothbrush for a HOUSE."], ["Norb", "It's electric. It's been left on. Since when? Since WHO?"], ["Norb", "It's off some dentist's roof. That's what they want you to think. The bristles are WORN."]],
+	["brush", 304.0, 120.0, "The Toothbrush", [["Norb", "That's a toothbrush. That's a toothbrush for a HOUSE."], ["Norb", "It's electric. It's been left on. Since when? Since WHO?"], ["Norb", "It's off some dentist's roof. Then why are the bristles WORN?"]],
 		["Somebody used that. I've put up a rope. I don't want anybody getting CLEANED.", "Two minutes. Twice a day. I turn it on, and I back AWAY."]],
 	["booth", 184.0, -28.0, "Hold, Please", [["Norb", "It's a phone booth. The phone's off the hook. There's MUSIC."], ["Norb", "It's hold music. Somebody's on HOLD. They've gone, and the hold's still going."], ["Norb", "I picked it up. \"YOU ARE CALLER NUMBER TWO.\""], ["Norb", "I'm going to need this at HOME. I might be next."]],
 		["\"YOU ARE CALLER NUMBER TWO.\" I've been number two for a while. Number one's got STAMINA.", "They came on. They said, \"Thank you for holding.\" I PANICKED. I said, \"You're welcome.\" They put me back."]],

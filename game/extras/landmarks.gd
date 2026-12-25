@@ -21,9 +21,9 @@ const TALK := {
 	PASTOR: [
 		[[PASTOR, "Norbert Plunkett! Sit anywhere. The front row's still got the plastic on."], ["Norb", "I'm only looking at the WINDOW."], [PASTOR, "Everybody's only looking at the window, dear. Have a roll."]],
 		[["Norb", "Why's it called Second Helpings?"], [PASTOR, "The first church burned down in 1911. It was the potluck."], ["Norb", "What did they do?"], [PASTOR, "They built this one. And then they had the potluck."]],
-		[[PASTOR, "Your mother brings the green bean one. We've got a shelf for it."], ["Norb", "In the FRIDGE?"], [PASTOR, "...We've got a shelf for it, dear."]],
+		[[PASTOR, "Your mother brings the green bean one. We've got a shelf for it."], ["Norb", "In the FRIDGE?"], [PASTOR, "...We've got a SHELF for it."]],
 		[["Norb", "What's behind that door?"], [PASTOR, "Folding chairs."], ["Norb", "How MANY?"], [PASTOR, "Two hundred and six. We're a church of forty. We like to be ready."]],
-		[[PASTOR, "You can ring the bell, if you like. Nobody ever does. They think you need a reason."], ["Norb", "What's the reason?"], [PASTOR, "It's a bell, dear."]]],
+		[[PASTOR, "You can ring the bell, if you like. Nobody ever does. They think you need a reason."], ["Norb", "What's the reason?"], [PASTOR, "It's a bell. It's for ringing."]]],
 	DARLENE: [
 		[[DARLENE, "You're Mom Plunkett's boy. With the RADIO."], ["Norb", "How do you know about the radio?"], [DARLENE, "Hon, I live in a tin box. I pick you up on my TOASTER."]],
 		[["Norb", "It says Shady Acres. There isn't any shade."], [DARLENE, "There aren't any acres, either. It's the \"and\" that's holding it up."], ["Norb", "There isn't an \"and\"."], [DARLENE, "Well, THERE you go."]],
@@ -32,13 +32,13 @@ const TALK := {
 		[[DARLENE, "Number six is quiet. Number six has always been quiet. I like number six."], ["Norb", "Who lives there?"], [DARLENE, "I never like to ask. It might stop."]]],
 }
 const FACTS := ["Every town's got a factory where you know what they make, and you've never MET anybody who bought one.", "A crop circle's got no corners. So that's where I'd START.",
-	"A mobile home's only been mobile once. It's like me with the HIGH JUMP.", "They say a church bell can be heard for two miles. Nobody's ever said what it HEARS.",
+	"A mobile home's only been mobile once. It's like me with the HIGH JUMP.", "They say a church bell can be heard for two miles. It must get an awful lot of CARS.",
 	"If you make lids, and somebody else makes jars, one of you has to go FIRST. That's how wars start.", ["night", "There's a factory that's been shut since 1971. It's got a very clean DOORSTEP."]]
 
 ## The trailers: [across, down, paint, trim, what's heard when he knocks].
 const HOMES := [
-	[3, 5, "d8d2c0", "4a8a90", ["Is it about the goat? We haven't GOT a goat!", "It's still not about the goat, is it?"]],
-	[16, 5, "9ab8b0", "e8e0cc", ["We gave at the office! We haven't got an office! We gave ANYWAY!"]],
+	[3, 5, "d8d2c0", "4a8a90", ["Is it about the goat? We don't HAVE a goat!", "It's still not about the goat, is it?"]],
+	[16, 5, "9ab8b0", "e8e0cc", ["We gave at the office! We don't have an office! We gave ANYWAY!"]],
 	[29, 5, "c8a878", "7a3a30", ["Shhh! I just got him DOWN!", "...He's up. Are you happy? He's UP."]],
 	[42, 5, "b8c0c8", "3a5a8a", ["Rudy! Somebody's out here in a trench COAT!", "Rudy! He's still there! He BUTTONED it!"]],
 	[55, 5, "e0c0b0", "8a4a5a", ["Leave it with number three! Whatever it is!"]],
@@ -46,12 +46,12 @@ const HOMES := [
 	[81, 5, "a8b890", "4a5a3a", ["It's open! ...No, it isn't! I always say that!"]],
 	[3, 18, "d0b8c8", "6a4a7a", ["If that's the cat, use the WINDOW!"]],
 	[16, 18, "c0c8a8", "8a6a2a", []],
-	[29, 18, "b0c4d0", "c86a4a", ["I can't come to the door! I'm ON something! ...It's a ladder!"]],
+	[29, 18, "b0c4d0", "c86a4a", ["I can't come to the door! I'm ON something! ...It's a chair, on a table!"]],
 	[55, 18, "e8d8a0", "a86a2a", ["Who is it? ...That's what I'd say, if I was in!"]],
 	[68, 18, "c8b8a0", "3a6a4a", ["We don't want any! ...What have you GOT?"]],
 	[81, 18, "9aa8b8", "e8c050", []],
 ]
-const HUSH := ["Nobody. There's a light on, and a fan going, and NOBODY.", "I knocked in Morse. It didn't knock back. So it knows Morse, and it's being RUDE."]
+const HUSH := ["Nobody. There's a light on, and a fan going, and NOBODY.", "I knocked in Morse. It didn't knock back. So it knows Morse, and it's being RUDE.", "I said it was only me. That usually WORKS.", "There's a kettle going. Somebody's about to be IN.", "A curtain moved. I moved my hat. We've got a DIALOGUE.", "I tried the other hand. It's a different knock. Still nobody.", "There's a coat on the hook. So he's in, or he's cold.", "I left a pause at the end, in case they were shy."]
 const ASKED := ["What's the word?", "That's not the word.", "That was the word in MARCH.", "Say it like you mean it.", "...No. But that was nice.", "Is that you, Clifford?", "You're not Clifford.", "We're having punch. It's the good punch."]
 const TRIED := ["Ladle.", "Punch?", "Spoon. No. BIG spoon.", "Is it \"please\"?", "I KNOW things about you.", "...Yes. It's Clifford.", "Clifford's got a COLD.", "What FLAVOR?"]
 const BOARD := ["\"ROLLS.\" Under it, it says \"AND A FEW WORDS\". So they know what they're DOING.", "\"ROLLS.\" It said that last week. They're either the same rolls, or it's a very good PLAN."]
@@ -105,7 +105,7 @@ static func _church(p: Place, x: int, z: int) -> void:
 	p.put("ld_glass", x + 7.0, z + 3.08, 0, {}, u("ld_glass", "The big window", "It's a covered dish. There's light coming off it. Everybody in the picture's got a PLATE. ...I've never seen myself in a window before.", {"free": true, "reach": 2.2})).set_meta("wall", true)
 	p.put("ld_lectern", x + 7.0, z + 4.9, 0, {}, u("ld_lectern", "The lectern", "There's a card on it. \"1. WELCOME. 2. ROLLS. 3. IS THE OVEN OFF.\" Number three's been underlined since 1911."))
 	p.put("piano", x + 1.6, z + 4.2, 0, {}, u("ld_piano", "The piano", "The middle key's gone. So they sing AROUND it. I've heard them. It's like a stair that isn't there."))
-	p.put("ld_potluck", x + 3.0, z + 10.6, 0, {}, u("ld_potluck", "The table", "Eleven dishes. Nine of them are beans. It's not a coincidence. It's a DEAL somebody made."))
+	p.put("ld_potluck", x + 3.0, z + 10.6, 0, {}, u("ld_potluck", "The table", "Fourteen dishes. Thirteen of them are beans. It's not a coincidence. It's a DEAL somebody made."))
 	p.put("ld_rope", x + 13.3, z + 5.4, 0, {}, u("ld_rope", "The bell rope", "", {"free": true, "reach": 1.4}))
 	for r in 3:
 		for i: float in [2.4, 4.6, 9.4, 11.6]:
@@ -190,7 +190,7 @@ static func _boxes(p: Place, x: int, z: int) -> void:
 	p.put("board", x + 13.6, f + 0.1, 0, {"t": "BOXES", "w": 6.0, "y": 2.7, "c": "7a4a2a", "tc": "ffe8c0", "px": 0.8}, {"free": true})
 	for q: float in [10.0, 40.0]: p.put("ld_vents", x + q, z + 7.0, 0, {}, {"free": true, "y": 3.4})
 	p.put("ld_flat", x + 12.4, f + 1.6, 0, {}, u("ld_b_flat", "Flat boxes", "A thousand boxes, and not one of them's a box YET. They're just waiting to be told."))
-	p.put("ld_truck", x + 5.0, f + 3.2, 0, {"c": "7a4a2a", "t": "BOXES"}, u("ld_b_truck", "A truck", "It's a box. With wheels. Full of boxes. I had to sit down."))
+	p.put("ld_truck", x + 5.0, f + 3.2, 0, {"c": "7a4a2a", "t": "BOXES"}, u("ld_b_truck", "A truck", "It's a box. With wheels. Full of boxes. Who's shipping the boxes to the BOXES?"))
 	p.put("ld_bigbox", x + 37.6, f + 2.4, 0, {}, u("ld_b_big", "A very big box", "It's the first one they ever made. \"DO NOT OPEN.\" It's been here since 1922. Everybody walks past it. EVERYBODY."))
 
 
@@ -316,11 +316,12 @@ static func tick(g: Game, dt: float) -> void:
 
 
 static func hello(s: Story, who: String) -> bool:
-	if not TALK.has(who): return false
+	if not s.g.place.folk.has(who): return false # just gone home
+	if not TALK.has(who) or Neighbors.ready(who) != "": return false
 	s.g.face(s.g.place.folk[who], s.g.norb)
 	var i := int(box().get("t_" + who, 0))
 	box()["t_" + who] = i + 1
-	await s.g.talk(TALK[who][i % TALK[who].size()])
+	await s.g.talk(Regulars.says(who, TALK[who], i + 1))
 	return true
 
 
@@ -392,7 +393,7 @@ static func robot(g: Game) -> void:
 	for w: String in TALK:
 		if not g.place.folk.has(w): bad.call("no " + w)
 		else:
-			for i in TALK[w].size(): await s.use("@" + w)
+			for i in Regulars.turns(w, TALK[w]): await s.use("@" + w)
 	for id: String in g.place.things.keys():
 		if id.begins_with("ld_") and not id.begins_with("ld_d_"):
 			for i in 2: await s.use(id)

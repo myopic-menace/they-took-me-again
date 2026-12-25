@@ -14,6 +14,7 @@ func check(ok: bool, what: String) -> void:
 
 func frames(n: int) -> void:
 	for i in n:
+		if g and g.ui and g.ui.over.get_child_count() > 0 and page() is Turns.Desk: page().robot = true # what a case has him work out first
 		await get_tree().process_frame
 
 
@@ -62,6 +63,7 @@ func jump(id: String) -> void:
 
 
 func _ready() -> void:
+	RealDays.now_ = "2026-03-03" # whatever day it really is: a holiday changes the town
 	process_mode = PROCESS_MODE_ALWAYS
 	var was := FileAccess.get_file_as_string(G.PATH) if FileAccess.file_exists(G.PATH) else ""
 	DirAccess.remove_absolute(G.PATH)
@@ -402,7 +404,7 @@ func tracks() -> void:
 	await frames(5)
 	check(g.ui.case_box.visible and g.ui.case_label.text.begins_with(Track.title(k)) and "TRACKING" in g.ui.case_tag.get_child(0).text and g.ui.second, "the corner says it's the case")
 	check(g.ui.goal_box.visible and g.ui.goal_tag.get_child(0).text == "MAIN STORY" and g.ui.goal_box.position.y > g.ui.case_box.position.y, "and the story's under it")
-	G.save()
+	G.save(true)
 	G.follow = ""
 	G.restore()
 	check(G.follow == k, "it's saved")
@@ -413,7 +415,7 @@ func tracks() -> void:
 	await press(JOY_BUTTON_B)
 	await frames(5)
 	check(Track.on_story() and not g.ui.case_box.visible and not g.ui.second, "and back to the main story")
-	G.save()
+	G.save(true)
 	G.flags.erase("track_story")
 	G.restore()
 	check(Track.on_story(), "that's saved too")
@@ -478,7 +480,7 @@ func own_way() -> void:
 	G.follow = "tenders"
 	g.story._case("tenders")
 	var asked := 0
-	for i in 400:
+	for i in 1200:
 		if g.ui._asking:
 			var n: int = g.ui.choices.get_child_count()
 			asked += 1
@@ -488,6 +490,7 @@ func own_way() -> void:
 			else:
 				check(n == 2 and int(G.cases.tenders) > 0, "his own way leaves two, and he has to say which (%d)" % n)
 				break
+		elif page() != null and not page().ended: page().end(1.0) # the last thing to work out, before the names
 		elif g.ui.talk.visible: await press(JOY_BUTTON_A)
 		await frames(3)
 	check(asked == 2, "and he's asked again")
@@ -518,6 +521,10 @@ func shaped() -> void:
 	g.story.use("tupper")
 	await frames(3)
 	await read_on()
+	if page() != null and int(G.cases.loaf) == 2: # there's something to do with it, once it's found
+		page().end(1.0)
+		await frames(100)
+		await read_on()
 	check(int(G.cases.loaf) == 3, "and the right one")
 	G.cases["forecast"] = 3
 	G.follow = "forecast"
@@ -561,9 +568,10 @@ func clued() -> void:
 	check(Clues.got("tenders").size() == c.stops.size() - 1, "a clue for every stop he's been to, and none for the rest")
 	G.cases["tenders"] = c.stops.size()
 	g.story._case("tenders")
-	for i in 200:
+	for i in 900:
 		if g.ui._asking: break
-		if g.ui.talk.visible: await press(JOY_BUTTON_A)
+		if page() != null and not page().ended: page().end(1.0) # there's one last thing to work out first
+		elif g.ui.talk.visible: await press(JOY_BUTTON_A)
 		await frames(3)
 	check(g.ui._asking and g.ui.notes.is_visible_in_tree(), "his clues are there when he's asked for a name")
 	await frames(3)
@@ -717,6 +725,12 @@ func hinted() -> void:
 	Settings.hints = 1
 	await frames(60)
 	check(g.ui.hint_box.modulate.a == 1.0, "or always")
+	g.pause()
+	await frames(10)
+	check(g.ui.hint_box.modulate.a == 0.0, "but not over the pause menu")
+	await press(JOY_BUTTON_B)
+	await frames(120)
+	check(g.ui.hint_box.modulate.a == 1.0 and g.ui.hints.modulate.a == 1.0, "and with their words when he's back from it")
 	Settings.hints = 2
 	await frames(800)
 	check(g.ui.hint_box.modulate.a == 0.0, "or never")
@@ -950,7 +964,7 @@ func pausing() -> void:
 		var list := Loot.inside(g.place, drawer)
 		g.story._rummage(drawer)
 		await frames(5)
-		check(int(many.call()) == had + list.size() and G.saved().get("finds", {}).size() == G.finds.size(), "what he found is his before the page shuts")
+		check(int(many.call()) == had + list.size() and G.due and G.saved().get("looked", {}).has("got_%s_%s" % [g.place.key, drawer]) == false, "what he found is his before the page shuts, and quitting there puts it back in the drawer")
 		await frames(200)
 		await press(JOY_BUTTON_A)
 		await frames(40)
@@ -1153,24 +1167,27 @@ func wheels() -> void:
 		Bike._show(g.place)
 		await frames(3)
 		await press(JOY_BUTTON_A)
-	for c: Dictionary in g.life.cars: # he brakes for them, and this is about how fast he goes
-		if is_instance_valid(c.n): c.n.queue_free()
-	g.life.cars.clear()
+	var alone := func(n: int) -> void: # he brakes for a car, and this is about how fast he goes
+		for i in n:
+			for c: Dictionary in g.life.cars:
+				if is_instance_valid(c.n): c.n.queue_free()
+			g.life.cars.clear()
+			await frames(1)
 	await again.call()
 	check(Bike.on and g.norb.pose == "ride", "A gets on")
 	var from := g.norb.position
 	stick(Vector2(0.707, 0.707))
-	await frames(75)
+	await alone.call(75)
 	check(Bike.speed > 6.5 and g.norb.position.distance_to(from) > 3.5, "a push of the stick and he's off: %.1f m/s" % Bike.speed)
 	Extras.box("trouble")["next"] = G.seconds + 9000.0 # with something going on in the street he'd forget he's tired
 	Trouble.ev = {}
 	Wind.reset()
 	Input.action_press("g_run")
-	await frames(40)
+	await alone.call(40)
 	check(Bike.speed > 8.5 and Wind.left < 1.0, "stood on the pedals it's faster, and it's work")
 	Wind.left = 0.0
 	Wind.spent = true
-	await frames(40)
+	await alone.call(40)
 	check(Bike.on and Bike.speed > 6.0 and Bike.speed < 8.0, "out of breath, he sits down and it goes on rolling")
 	Input.action_release("g_run")
 	Wind.reset()
@@ -1211,7 +1228,7 @@ func wheels() -> void:
 	await again.call()
 	stick(Vector2(0.707, 0.707))
 	await frames(90)
-	G.save()
+	G.save(true)
 	stick(Vector2.ZERO)
 	var here := g.norb.position
 	G.restore()
@@ -1306,7 +1323,7 @@ func winded() -> void:
 			await undisturbed.call()
 	Settings.level = was
 	Wind.reset()
-	G.save()
+	G.save(true)
 	check(not FileAccess.get_file_as_string(G.PATH).contains('"wind"'), "breath isn't in the save")
 
 
@@ -1411,8 +1428,10 @@ func photos() -> void:
 		g.photo()
 		await frames(6)
 		await read_on()
-		for i in 600:
-			if g.busy == 0: break
+		for i in 600: # and he takes it again, properly
+			if page() is FirstGames.Shot and not page().ended: page().end(1.0)
+			elif g.ui.talk.visible: await press(JOY_BUTTON_A)
+			elif g.busy == 0 and page() == null: break
 			await frames(1)
 	await there.call(g.place.things["gnome8"].at)
 	check(G.photos == ["gnome0"], "the farthest gnome is as odd as the first: %s" % [G.photos])
@@ -1473,6 +1492,7 @@ func locks() -> void:
 						g.place.folk[who].position.y = -40.0
 			await frames(90)
 			if shut.call(): break
+			await read_on() # and doors wait while anybody's having a word with him
 		check(shut.call() and Keys.closed(id), "but it does once he's gone")
 		g.set_hour(float(q.hours[1]) + 0.5, true)
 		for i in 12: # somebody may be having a word with him, and doors wait for that
@@ -1607,7 +1627,7 @@ func pick(row: String) -> void:
 
 ## More than one saved game, and the modes, from the title and with a controller only.
 func several() -> void:
-	G.save()
+	G.save(true)
 	g.errand = ["pudding", "@Wanda", "Wanda"]
 	g.title()
 	check(g.errand.is_empty(), "the way he'd looked up isn't there for the next save")

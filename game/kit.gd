@@ -145,6 +145,16 @@ class Mesher:
 		_quad(a, b, d, e, col, Vector2(pat, glow), off, _turned())
 		return self
 
+	## A patch of bare sidewalk under something drawn on the ground. It's only there when the town's under snow (world.gdshader).
+	func swept(mid: Vector3, wide: float, deep: float) -> Mesher:
+		var rim: Array[Vector3] = []
+		for i in 22:
+			var way := Vector2.from_angle(TAU * i / 22.0)
+			var r := (0.94 + 0.12 * fposmod(sin(i * 12.99) * 43758.5, 1.0)) / pow(pow(absf(way.x), 4.0) + pow(absf(way.y), 4.0), 0.25) # rounder than a box, squarer than an egg
+			rim.append(mid + Vector3(way.x * r * wide / 2, 0, way.y * r * deep / 2))
+		for i in 22: tri(mid, rim[(i + 1) % 22], rim[i], Vector3.UP, Vector3.UP, Vector3.UP, Color("5e5a56"), Vector2.ZERO, Vector2.ONE, Vector2.ONE, Vector2(28, 0))
+		return self
+
 	func _quad(a: Vector3, b: Vector3, d: Vector3, e: Vector3, col: Color, k: Vector2, off: Vector2, nx: Basis) -> void:
 		var w := (b - a).length()
 		var hh := (e - a).length()

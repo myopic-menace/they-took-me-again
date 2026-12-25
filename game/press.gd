@@ -46,7 +46,7 @@ func _ida() -> void:
 	if G.did("cf_ida"):
 		g.bark("She's sharpening a pencil. A SECOND pencil.")
 		return
-	await talk([["Norb", "Mrs. Hendershot. You're the closest thing this town's got to a free press."], ["Mrs. Hendershot", "I write down who goes past my window, dear."], ["Norb", "That's what the TIMES does. Eight o'clock. My house."], ["Mrs. Hendershot", "Will there be chairs?"], ["Norb", "There'll be TEN chairs."], ["Mrs. Hendershot", "Then I'll come and look at them."]])
+	await talk([["Norb", "Mrs. Hendershot. You're the closest thing this town's got to a free press."], ["Mrs. Hendershot", "I write down who goes past my window, dear."], ["Norb", "That's what the TIMES does. Eight o'clock. My house."], ["Mrs. Hendershot", "Will there be chairs?"], ["Norb", "There'll be TEN chairs."], ["Mrs. Hendershot", "Then I'll come and look at them. There's nine cookies left, dear, if you've got a minute."], ["Norb", "The press can't BRIBE me. I'm bribing the PRESS."]])
 	Sound.play("clue")
 	s.done("cf_ida")
 
@@ -57,7 +57,7 @@ func _stage() -> void:
 	if not p.things.has("cf_proj"):
 		p.put("bp_sheet", 15.0, 36.7, 0, {}, {"id": "cf_sheet", "free": true})
 		p.put("seats", 15.0, 39.4, 0, {"rows": 2, "n": 5}, {"id": "cf_seats", "free": true})
-		p.put("projector", 15.0, 42.0, 0, {}, Places.u("cf_proj", "The projector", "Four dollars, at our own yard sale. It's still WARM.", {"reach": 1.7}))
+		p.put("projector", 15.0, 42.0, 0, {}, Places.u("cf_proj", "The projector", "Four dollars, at our own yard sale. Mom threw in a LAMP.", {"reach": 1.7}))
 		p.put("bp_cone", 9.0, 40.0, 0, {}, {"id": "cf_cone", "free": true})
 		p._mark_paths()
 	for q: Array in [["Mom", 13.4, 39.4, "sit"], ["Mrs. Hendershot", 15.0, 39.4, "sit"], ["Sheriff Buckley", 16.6, 40.35, "sit"]]: _put(q[0], q[1], q[2] - 0.02, 180, q[3])
@@ -73,6 +73,8 @@ func _show() -> void:
 	g.loose()
 	await talk([["Norb", "Ladies. Gentlemen. Members of the PRESS."], ["Mom", "Hi, sweetheart!"], ["Norb", "What you're about to see will change how you see EVERYTHING."], ["Mrs. Hendershot", "Are these the only chairs, dear?"], ["Norb", "Hold your QUESTIONS. First slide."], [null, "tick"], ["Mom", "Oh, it's BRANSON!"], ["Norb", "It's... no. No, that isn't..."], ["Norb", "(Her whole vacation's in here. It's all MIXED UP.)"]])
 	var sc := await g.play(Slides.new({"photos": G.photos.slice(0, 3)}))
+	s.score("mom")
+	if int(G.looked.get("framed", 0)) > 0: await talk([["Mom", "Go back one, hon. That's a nice one of ME."], ["Norb", "It's a picture of EVIDENCE, Mother. You're just NEAR it."], ["Mrs. Hendershot", "Who were you waving to, Barbara?"], ["Mom", "Oh, I wave at everybody, Ida."]] if "gnome0" in G.photos.slice(0, 3) else [["Mom", "Go back one, hon. That's a nice one of ME."], ["Norb", "It's a picture of EVIDENCE, Mother. You're just NEAR it."]])
 	_put("Regular Steve", 18.6, 38.2, 230)
 	await talk([["Norb", "And that... is the TRUTH. Thank you. I'll take questions."], ["Mrs. Hendershot", "May I keep the chair?"], ["Sheriff Buckley", "That's the clearest thing I've ever seen, son. I still don't know what it was." if sc > 0.6 else "I think you've got a real case against that otter, son."], ["Regular Steve", "EXCELLENT PRESENTATION. I RECOGNIZED NOBODY."], ["Norb", "Who invited HIM?"], ["Regular Steve", "THERE WAS A CONE. I FOLLOWED IT."]])
 	var i := await pick("press", ["\"You're all in DENIAL.\"", "\"Did ANYBODY believe it?\"", "\"Thank you for coming.\""])

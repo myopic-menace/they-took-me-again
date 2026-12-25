@@ -21,13 +21,13 @@ const LIST := {
 		["RE: DECK", "\"Deck came down Sunday. Nobody hurt. Can I borrow your tape?\""],
 		["PARK\nANYWHERE", "\"It's up. It's level. There's two chairs on it. Park where you like.\" I've measured the car. It's exactly BETWEEN the lines."]]},
 	"eggs": {"place": "farm", "at": [23.4, 39.4, 0], "name": "Egg stand sign", "c": "f0e8d0", "over": "Three dozen eggs, two shirts, and nobody's asked a name.", "notes": [
-		["EGGS $2", "\"Eggs, two dollars. Honesty box.\" There's one dollar in it, and a button. A BUTTON. That's how it starts."],
+		["EGGS $2", "\"Eggs, two dollars. Honesty box.\" There's one dollar in it, and a button. A BUTTON. So somebody's walking around half OPEN."],
 		["TO THE\nBUTTON", "\"To whoever left the button: that's short.\""],
 		["RE:\nBUTTON", "\"It's a very good button.\" It's underlined. They've got NERVE."],
 		["RE:\nBUTTON", "\"It is. I've sewn it on. But now it's better than the shirt.\""],
 		["RE:\nSHIRT", "There's a shirt in the honesty box. It's been IRONED. There's a note in the pocket. \"Now it matches.\""],
 		["IT FITS", "\"It fits. How did you know my SIZE?\" ...That's what I'd like to know. That's what we'd ALL like to know."],
-		["NO CHARGE", "\"You hang it on the line on Tuesdays. I drive the bus.\" And there's three dozen eggs, with a bow on. There's dust in my eye. It's a FARM. It's mostly dust."]]},
+		["NO CHARGE", "\"You hang it on the line on Tuesdays. I drive the bus.\" And there's three dozen eggs, with a bow on top. There's dust in my eye. It's a FARM. It's mostly dust."]]},
 	"jigsaw": {"place": "pudding", "at": [63.05, 33.2, 0], "name": "Jigsaw", "c": "", "over": "They've started the thousand.", "notes": [
 		["", "A jigsaw. 480 pieces, and a note. \"Please don't help.\" Who'd HELP? ...I've put one in."],
 		["", "There's a second note. \"I only did the edges.\" The edges are DONE. All of them. It's the best PART."],

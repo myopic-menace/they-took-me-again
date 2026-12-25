@@ -4,7 +4,7 @@ extends RefCounted
 ## One at a time, minutes apart, only out of doors, and never on a mission. He can help, or he can walk on: it sorts itself out,
 ## and Mrs. Hendershot will have written it down.
 
-const NEWS := {"trouble": {"when": ["card", 2], "in": "pudding", "say": ["Mind how you go", "Things turn up, in this town. You can help, or you can walk on. I don't think I CAN walk on."], "c": "ffb070"}}
+const NEWS := {"trouble": {"when": ["card", 2], "in": "pudding", "say": ["Watch your step", "Things turn up, in this town. You can help, or you can walk on. I don't think I CAN walk on."], "c": "ffb070"}}
 const MEDALS := {"trouble": ["Neighborhood Watch", "I didn't go looking for it. It came down the ROAD.", "Sort out ten bits of trouble in the street."]}
 
 ## A goose has got it: [whose, what, what they shout, what he says, what they say when it's back]
@@ -15,8 +15,8 @@ const GOOSE := [
 	["Sheriff Buckley", "the Sheriff's badge", "Officer down! Badge down! BADGE!", "It's got a badge. It's got more AUTHORITY than me.", "Thank you, son. It made two arrests. They're both good ones."],
 	["Mrs. Hendershot", "the binoculars", "NORBERT! It's got my EYES!", "It's looking at me through them. It's looking at me CLOSE UP.", "It's been watching the street with them, Norbert. It's left them on a better setting."],
 	["Kiran", "a remote control", "Dude! The goose has got the REMOTE!", "Every TV in the window's gone to channel nine. It LIKES channel nine.", "Aw, thanks, man. It taped something. I'm going to leave it on there."],
-	["Ms. Quill", "a library book", "That is a REFERENCE copy!", "\"Birds Of The World.\" It's gone straight to the INDEX.", "It's turned down a page, Mr. Plunkett. It's the page with itself on."],
-	["Dot", "the restroom key", "Hey! That's the only KEY!", "It's got the restroom key. It's got the hubcap as WELL.", "Took you long enough. There's a man in there. He's been very calm."],
+	["Ms. Quill", "a library book", "That is a REFERENCE copy!", "\"Birds Of The World.\" It's gone straight to the INDEX.", "It's turned down a page, Mr. Plunkett. It's the page with itself on it."],
+	["Dot", "the restroom key", "Hey! That's the only KEY!", "It's got the restroom key. It's got the hubcap TOO.", "Took you long enough. There's a man in there. He's been very calm."],
 	["Mom", "a clean pair of underpants", "Sweetie! It's got your UNDERPANTS!", "Those are the rocket ones. EVERYBODY can see the rocket ones.", "I'll wash them again, hon. Wave to the people, they've been worried."],
 	["Desmond", "the key to room six", "Not THAT key! Any key but THAT key!", "It\'s got the key to room six. It\'s checking IN.", "It\'s had it copied. I can tell. There\'s a feather in the lock."],
 	["Ranger Pip", "the ranger\'s hat", "My HAT! That\'s federal PROPERTY!", "It\'s wearing it. It looks more like a ranger than the RANGER.", "It gave a tour while it had it. They tipped."],
@@ -30,7 +30,7 @@ const ROLL := [
 	["Noreen", "a drum out of a dryer", 0.5, 0.6, "a8b0b4", "That's number THREE! It's gone on SPIN!", "It's still WARM. There's a sock in it. ...It's MINE.", "It's gone to live on its own. They do, once they've had a taste of outside."],
 	["Wanda", "a wheel of cheese", 0.42, 0.3, "e8b83a", "It's the CHEESE! Somebody stop the CHEESE!", "I've got it. It's got a PULSE. No, that's mine.", "It went out past the town line. It's somebody else's cheese now."],
 	["Dot", "a tire", 0.4, 0.24, "2a2a2e", "TIRE! That's a loose TIRE!", "Stopped it. With my STOMACH. It's a good stomach for it.", "It's gone. It was going faster than the car it came off."],
-	["Kiran", "a very big speaker", 0.38, 0.4, "3a3a44", "The subwoofer! It's got AWAY from me, man!", "It's still playing. I can feel it in my TEETH.", "It's still going. You can hear it. You can hear it in OHIO."],
+	["Kiran", "a very big speaker", 0.38, 0.4, "3a3a44", "The subwoofer! It's got AWAY from me, man!", "It's still playing. I can feel it in my TEETH.", "It's still going. You can hear it. You can hear it in INDIANA."],
 	["Ms. Quill", "a globe", 0.42, 0.7, "4a8ab8", "Stop the WORLD, Mr. Plunkett!", "I've stopped the world. I'd like it WRITTEN DOWN that I stopped the world.", "The world got away from me. It happens to everybody."],
 	["Sheriff Buckley", "a giant donut", 0.45, 0.28, "d88a9a", "That's EVIDENCE! That's DELICIOUS evidence!", "It's three feet across. It's from a SHOP WINDOW. I've measured the HOLE, for science.", "It went right through the middle of town. It had a hole for it."],
 	["Mom", "a roast ham", 0.3, 0.44, "c87a6a", "NORBERT! It's the HAM! It's got LOOSE!", "I've got the ham, Mother. It put up a FIGHT.", "Tell Mom the ham died doing what it loved. Leaving."],
@@ -42,7 +42,7 @@ const ROLL := [
 	["Nan", "a prize pumpkin", 0.46, 0.75, "e0782a", "The PUMPKIN! It\'s going for the GATE!", "It weighs more than me. It\'s got a better RIBBON than me.", "It went out through the gate. It didn\'t even stop for the photograph."]]
 ## Blown all over the road: [whose, what, what they shout, what he says, thanks]
 const PAPER := [
-	["Marlene", "the bank statement", "That's the STATEMENT! That's the only ONE!", "\"$1.12.\" \"$1.12.\" \"$1.12.\" It's eleven years of $1.12. It's a good, STEADY number.", "Every penny. I counted them twice, dear. It took no time at all."],
+	["Marlene", "the bank statement", "That's the STATEMENT! That's the only ONE!", "\"$1.12.\" \"$1.12.\" \"$1.12.\" It's nineteen years of $1.12. It's a good, STEADY number.", "Every penny. I counted them twice, dear. It took no time at all."],
 	["Monty", "the script", "Sir! That's the SCRIPT! That's the only COPY!", "\"PAGE ONE. AAAAAAAAH.\" \"PAGE TWO. (More quietly.) AAAH.\"", "All ninety pages, sir. You've put them back in a different order. It's a comedy now."],
 	["Mom", "coupons", "My COUPONS! That's forty cents a PIECE!", "They're EXPIRED. Some of them expired before I was BORN. Save them ALL.", "You're a good boy. That's nine dollars off a ham."],
 	["Mrs. Hendershot", "the notes on everybody", "Don't READ them, Norbert! Just pick them UP!", "\"Plunkett, N. Same robe.\" \"Plunkett, N. SAME ROBE.\" There's a lot of me.", "There were thirty. There are twenty nine. I'll know which, Norbert."],
@@ -65,7 +65,7 @@ const COLD := ["Cold.", "Nothing here. Nothing that'll ADMIT to it.", "Cold. The
 const WARM := ["Warm. Something SNIFFED.", "Warmer. I can smell BISCUIT.", "There's a pant. Not a pair. One PANT.", "Warm. The air's got a wag in it.", "Warmer. A leaf just got SAT on.", "Warm. That's drool. That's floating DROOL."]
 const HOT := ["HOT. She's right HERE.", "Something licked my ANKLE.", "Hot. HOT. There's a tail. I heard a TAIL.", "BOILING. Something leaned on me.", "Hot! There's a cold nose! That's how you KNOW it's hot!"]
 
-const FACTS := ["A rolling stone gathers no moss. A rolling CHEESE gathers a crowd.", "In England they chase a cheese down a hill, for FUN. And the cheese usually wins.", "A goose has teeth on its TONGUE. I'd like that put on a SIGN.",
+const FACTS := ["A rolling stone gathers no moss. A rolling CHEESE gathers a crowd.", "There's a town in Spain where they throw tomatoes at each other for one hour a year. The rest of the year they just have to be NEIGHBORS.", "A goose can fly over the Himalayas. It's got a choice of the whole WORLD, and it comes here to look at me.",
 	"You can lead a cow upstairs, but not down. That's how you end up with an upstairs COW.", "Paper cuts hurt because paper's MADE of tiny saws. It's the trees. They REMEMBER."]
 
 static var ev := {} # what's going on now. It isn't saved: it's over by the time he's back
@@ -92,7 +92,7 @@ static func _over() -> void:
 
 
 static func free_(g: Game) -> bool:
-	return not Bike.on and G.hero == "Norb" and G.special == "" and Pace.open("trouble") and KINDS.has(g.place.key) and g.story.cases_open() and g.place.inside < 0 \
+	return g.life.place != null and not Bike.on and G.hero == "Norb" and G.special == "" and Pace.open("trouble") and KINDS.has(g.place.key) and g.story.cases_open() and g.place.inside < 0 \
 		and g.guards.is_empty() and not g.story.now.get("no_cases", false) and not g.story.now.has("tick") and not g.story.now.has("horde")
 
 
@@ -103,7 +103,7 @@ static func tick(g: Game, dt: float) -> void:
 			return
 		_go(g, dt)
 		return
-	if g.robot or not free_(g) or Pace.hush(g.story): return
+	if g.robot or not free_(g) or Pace.hush(g.story) or G.seconds - g.story.since < 20.0: return # not on top of the next bit of story
 	if not box().has("next"): box()["next"] = G.seconds + 70.0
 	if G.seconds < float(box().next) or g.ui.toasts.get_child_count() > 0: return
 	box()["next"] = G.seconds + randf_range(250.0, 420.0)
@@ -340,7 +340,7 @@ static func _go(g: Game, dt: float) -> void:
 					if ev.got == 3: g.bark(ev.q[3])
 			if ev.sheets.is_empty() or ev.t > ev.limit:
 				if ev.got >= 6:
-					g.bark(ev.q[4] if g.place.folk.has(ev.q[0]) and g.place.folk[ev.q[0]].position.distance_to(me) < 9.0 else "That's %d. I'll post them through the door." % ev.got)
+					g.bark(ev.q[4] if g.place.folk.has(ev.q[0]) and g.place.folk[ev.q[0]].position.distance_to(me) < 9.0 else "That's %d. I'll put them through the mail slot." % ev.got)
 					won(g, ev.q[0], "%d of 10" % ev.got, "%s: \"%s\"" % [ev.q[0], ev.q[4]])
 				else: missed(g, "It was windy. %s lost %s. They're in the pond. The ducks have been going through them." % [ev.q[0], ev.q[1]], "They've gone. The wind's got them. The wind's got EVERYTHING on us now." if ev.got > 0 else "")
 		"chicks":
@@ -368,7 +368,7 @@ static func _go(g: Game, dt: float) -> void:
 				ev.say = 14.0
 				for w: String in g.place.folk:
 					if w in Astir.FOLK and g.place.folk[w].position.distance_to(me) < 7.0 and g.place.folk[w].pose != "lie":
-						g.bark(Fresh.of(["Who turned that OFF?", "I was in the middle of something.", "I can hear the fridge NOT humming."]), g.place.folk[w])
+						g.bark(Fresh.of(["Who turned that OFF?", "I was in the middle of something.", "I can hear the fridge NOT humming.", "It's gone dark. This is EXACTLY what the pamphlet said.", "Nobody move. I know where everything is. ...That was my shin."]), g.place.folk[w])
 						break
 			if ev.t > ev.limit: missed(g, "The power went out. The Sheriff hit the box with a shoe, and it came back on. He's kept the shoe.", "It's back on. I did that. With my MIND.")
 		"cow": _cow(g, dt, me)
@@ -512,7 +512,7 @@ static func verb(id: String) -> String: return "Open it" if id == "tb_fuse" else
 static func use(s: Story, id: String) -> bool:
 	if id != "tb_fuse": return false
 	var g := s.g
-	await g.talk([["Norb", "\"TOWN OF PUDDING FALLS. TWO FUSES. DON'T.\""], ["Norb", "Two fuses. For a TOWN. It's all on the one, and it's BLOWN."]])
+	await g.talk([["Norb", "\"TOWN OF PUDDING FALLS. TWO FUSES. DON'T.\""], ["Norb", "Two fuses. For a TOWN. It's all on ONE, and it's BLOWN."]])
 	var k := await g.play(Fuses.new({}))
 	if ev.get("kind", "") != "power": return true
 	if k < 0.2:
@@ -536,7 +536,7 @@ static func play(_what: String) -> Mini: return Fuses.new({})
 
 class Fuses extends Mini:
 	## Two fuses, and everything in town on one of them. Share it out so neither goes.
-	const THINGS := [["The Comet's fryer", 31], ["Kiran's TVs", 27], ["Mom's hot rollers", 24], ["The Gulp's freezer", 22], ["The bingo machine", 18], ["Steve's lamps", 17], ["The library lamp", 6], ["Ida's floodlight", 14], ["The Sheriff's kettle", 11], ["My fan", 5], ["The streetlights", 20], ["Somebody's train set", 9], ["The pie display", 13], ["The \"OPEN\" sign", 7]]
+	const THINGS := [["The Comet's fryer", 31], ["Kiran's TVs", 27], ["Mom's hot rollers", 24], ["The Gulp's freezer", 22], ["The bingo machine", 18], ["Steve's lamps", 17], ["The library lamp", 6], ["Ida's floodlight", 14], ["The Sheriff's coffee pot", 11], ["My fan", 5], ["The streetlights", 20], ["Somebody's train set", 9], ["The pie display", 13], ["The \"OPEN\" sign", 7]]
 	var l: Array = [] # [name, load, which side]
 	var cap := 60
 	var at_ := 0

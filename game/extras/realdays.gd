@@ -36,12 +36,12 @@ const DAYS := {
 	"newyear": {"note": "New year. Same robe.", "say": ["The watch says January first. It's a whole new YEAR.", "I've made one resolution. It's to stop making resolutions. I've already BROKEN it."],
 		"town": {"Mom": "Happy New Year, sweetie! Did you make a resolution? I put \"air the basement\" down for you.", "Wanda": "New year, sugar? Then it's a new pie. It's the same pie. But it's got a new attitude.",
 			"Sheriff Buckley": "Happy New Year, son. No arrests so far. It's my best year yet.", "Regular Steve": "HAPPY NEW YEAR. I ALSO WENT AROUND THE SUN. I DID NOT GET OUT.",
-			"Mrs. Hendershot": "January first, is it? I'll need a new notebook. I've been saving one with a cat on.", "Kiran": "Happy New Year, dude. I'm going to finish a game this year. Like, one.",
+			"Mrs. Hendershot": "January first, is it? I'll need a new notebook. I've been saving one with a cat on it.", "Kiran": "Happy New Year, dude. I'm going to finish a game this year. Like, one.",
 			"Dot": "New year. The hot dogs aren't. But the year is.", "Ms. Quill": "Happy New Year, Mr. Plunkett. Your fines have had a birthday.", "Gus": "Year's in.", "Brad": "New year, new me, bro. I'm keeping the old hair."}},
 	"groundhog": {"note": "It saw its shadow. It also saw ME.", "say": ["It's February second. There's a man in a top hat asking a RODENT about the weather.", "And nobody's laughing. They're writing it DOWN. And I'M the odd one."],
 		"town": {"Mom": "Is it Groundhog Day? Did he see his shadow? You never see yours, hon, you've got to go OUT for that.", "Wanda": "Groundhog Day, sugar? Didn't you tell me that already? ...Didn't you tell me that already?",
 			"Sheriff Buckley": "A groundhog's got a better record than the weather man. Mind you, so's my knee.", "Regular Steve": "THE SMALL MAN IN THE GROUND HAS SPOKEN. I THOUGHT WE WERE NOT MEANT TO MENTION HIM."}},
-	"valentine": {"note": "One card. It was from Mom. It had a coupon in.", "say": ["February fourteenth. It's the day everybody gets a card with a HEART on.", "A heart doesn't look like that. I've seen the diagrams. Who are they PROTECTING?"],
+	"valentine": {"note": "One card. It was from Mom. It had a coupon in it.", "say": ["February fourteenth. It's the day everybody gets a card with a HEART on it.", "A heart doesn't look like that. I've seen the diagrams. Who are they PROTECTING?"],
 		"town": {"Mom": "I left you a card, sweetie. It says \"from a secret admirer\". It's from me. I didn't want you to worry.", "Wanda": "Happy Valentine's, sugar. That one's got a cherry in the middle. Don't read into it.",
 			"Sheriff Buckley": "I got a card, son. It's not signed. I've dusted it. It's Wanda's. Don't say anything.", "Regular Steve": "I HAVE GIVEN MY WIFE A HEART. SHE ASKED WHOSE. IT WAS CHOCOLATE. WE LAUGHED, IN THE USUAL WAY.",
 			"Ms. Quill": "Somebody has put a valentine in the returns slot. It's overdue, but I'll allow it.", "Mrs. Hendershot": "Eleven envelopes on this street this morning, Norbert. I know who sent nine."}},
@@ -52,7 +52,7 @@ const DAYS := {
 		"town": {"Wanda": "It's PIE day? Sugar, I've been getting ready for that my whole life.", "Mom": "Pie day! Well, isn't that nice. There ought to be one for meatloaf.",
 			"Ms. Quill": "Pi Day, Mr. Plunkett. We have a book of it. It's just the digits. It's been borrowed twice. Both times by you.", "Regular Steve": "THREE POINT ONE FOUR. I KNOW THE REST. I AM TOLD IT IS NOT A THING TO SAY OUT LOUD."}},
 	"pat": {"note": "Wore green. It was the robe. It's always been a bit green.", "say": ["It's March seventeenth. Everybody's wearing green, and they PINCH you if you don't.", "It's a uniform. With a PENALTY. I've read about places like that."],
-		"town": {"Wanda": "Pie's green today, sugar. It's lime. It was lime yesterday as well.", "Mom": "You've got green on, that's lovely. ...No, hon, don't scratch it.",
+		"town": {"Wanda": "Pie's green today, sugar. It's lime. It was lime yesterday too.", "Mom": "You've got green on, that's lovely. ...No, hon, don't scratch it.",
 			"Sheriff Buckley": "I put green in the coffee, for St. Patrick's. It's gone gray. Don't drink it.", "Regular Steve": "TODAY EVERYBODY IS PRETENDING TO BE GREEN. I HAVE NEVER FELT SO RELAXED."}},
 	"fools": {"note": "Trusted nobody. So, a Tuesday.", "say": ["April first. The one day of the year they ADMIT they're lying to you.", "I don't believe anything until midnight. That's the rule. I also don't believe THAT."],
 		"town": {"Mom": "There's a spider on you! ...No there isn't. Oh, your FACE. No, there is, hold still.", "Wanda": "We're out of pie. ...April Fools, sugar! Breathe. BREATHE. It's right there.",
@@ -67,9 +67,9 @@ const DAYS := {
 	"dad": {"note": "Father's Day. I polished his workbench.", "say": ["It's Father's Day.", "I'm not going to make a thing of it. I'm just going to go and look at the workbench for a minute."],
 		"town": {"Mom": "I know what day it is, hon. I've made his favorite. We'll have it anyway. It's meatloaf. It was always meatloaf.", "Wanda": "This one's on the house, sugar. No reason. Eat your pie.",
 			"Gus": "Cards are three dollars now. For a DAD.", "Regular Steve": "MY SON HAS GIVEN ME A TIE. I HAVE PUT IT WITH THE OTHERS. I DO NOT KNOW WHAT THEY ARE FOR, BUT THEY ARE FROM HIM."}},
-	"longday": {"note": "The longest day. I slept through the first half.", "say": ["June twenty first. It's the longest day of the YEAR.", "It isn't any longer. It's twenty four hours. It just doesn't get DARK. That's how they get you to mow."],
+	"longday": {"note": "The longest day. I slept through the first half.", "say": ["June twenty first. It's the longest day of the YEAR.", "It isn't any longer. It's twenty four hours. It just doesn't get DARK. It's a mower salesman's CHRISTMAS."],
 		"town": {"Mom": "Longest day of the year! You could get some sun, hon. Just a bit. Just your hands.", "Wanda": "I've been on my feet since five, sugar. You don't have to tell ME it's the longest day.",
-			"Mrs. Hendershot": "Fifteen hours of daylight, Norbert. I've had to have a lie down. There's just so much to SEE.", "Regular Steve": "THE SUN IS STAYING LATE. I HAVE OFFERED IT A SNACK."}},
+			"Mrs. Hendershot": "Fifteen hours of daylight, Norbert. I've had to start a second pen. There's just so much to SEE.", "Regular Steve": "THE SUN IS STAYING LATE. I HAVE OFFERED IT A SNACK."}},
 	"saucer": {"note": "World UFO Day. Nobody else came. That we KNOW of.", "say": ["July second. World UFO Day. This is it. This is MY Christmas.", "Everybody looks up today. One day a year I'm not strange. I'm FESTIVE."],
 		"town": {"Mom": "Happy Saucer Day, sweetie! I got you a paper plate. You can draw the windows on.", "Wanda": "UFO Day, sugar? I've put an egg on the ceiling fan. That's about as good as I can do.",
 			"Sheriff Buckley": "World Swamp Gas Day. Same to you, son.", "Regular Steve": "THERE IS NOTHING UP THERE TODAY. I CALLED AHEAD. I MEAN, I LOOKED.",
@@ -85,15 +85,15 @@ const DAYS := {
 			"Mrs. Hendershot": "Five cats past the window before lunch, Norbert. In a line. I've written \"parade?\"", "Regular Steve": "I SALUTED A CAT. IT DID NOT SALUTE BACK. IT OUTRANKS ME."}},
 	"lefty": {"note": "Left Handers' Day. The socks KNOW.", "say": ["August thirteenth. It's Left Handers' Day.", "So it's one day for them. And three hundred and sixty four for the RIGHT. Who's keeping COUNT? Somebody with a right hand."],
 		"town": {"Mom": "You were left handed till you were four, hon. Then you just stopped using it.", "Wanda": "I pour with both, sugar. You try carrying six plates and see if you've got a favorite.",
-			"Sheriff Buckley": "I'm left handed. The holster isn't. We don't talk about it.", "Regular Steve": "WHICH ONE IS LEFT. I HAVE BEEN MEANING TO ASK SINCE I GOT THEM."}},
+			"Sheriff Buckley": "I'm left handed. The holster isn't. I've been lucky, son.", "Regular Steve": "WHICH ONE IS LEFT. I HAVE BEEN MEANING TO ASK SINCE I GOT THEM."}},
 	"pirate": {"note": "Said \"arr\" once. By accident. I stubbed a toe.", "say": ["September nineteenth. It's Talk Like A Pirate Day.", "I won't be doing it. ...ARR. That was the STAIRS. That doesn't count."],
 		"town": {"Mom": "Shiver me timbers, Norbert! Take the trash out! ...ARR.", "Wanda": "What'll it be, matey? There. That's all you're getting. I've got my pride.",
 			"Sheriff Buckley": "No swords, no planks, and no parrots over ten pounds. Otherwise, arr.", "Regular Steve": "I ALSO HAVE A SHIP. ...A PIRATE ONE. IN THIS GAME WE ARE ALL PLAYING. ARR.",
 			"Dot": "Arr. That's nine doubloons for the gas."}},
 	"hallow": {"note": "Went as myself. Won second prize.", "say": ["My watch and the town AGREE. It's October. It's the thirty first. It's HALLOWEEN.", "One night a year I can walk down this street and people say \"nice costume\"."],
 		"town": {"Mom": "I've got the big bowl out, hon. They're for the CHILDREN. ...I counted them. I've got a number in my head.", "Wanda": "Nice costume, sugar. ...I know. I KNOW. It gets me every year.",
-			"Sheriff Buckley": "There's nine little sheriffs out there tonight. I've never been so proud. One of them gave me a ticket.", "Regular Steve": "I AM DRESSED AS AN ALIEN. IT TOOK NO TIME AT ALL.",
-			"Mrs. Hendershot": "Forty one trick or treaters, Norbert. Two of them were tall. One was the Sheriff.", "Kiran": "Boo, dude. That's it. That's all I've got. It's been a long shift."}},
+			"Sheriff Buckley": "There's nine little sheriffs out there tonight. I had to go and stand behind the cruiser. One of them gave me a ticket.", "Regular Steve": "I AM DRESSED AS AN ALIEN. IT TOOK NO TIME AT ALL.",
+			"Mrs. Hendershot": "Twenty six trick or treaters, Norbert. Two of them were tall. One was the Sheriff.", "Kiran": "Boo, dude. That's it. That's all I've got. It's been a long shift."}},
 	"clocks": {"note": "I've had the same hour twice. I wasted both of them.", "say": ["The clocks went back. It was two in the morning, and then it was ONE in the morning.", "They took an hour in the spring. They kept it all SUMMER. What did they USE it for?"],
 		"town": {"Mom": "I changed all the clocks, hon. Not the microwave. Nobody can do the microwave.", "Wanda": "Extra hour, sugar. I spent it asleep. Best tip I've had all year.",
 			"Sheriff Buckley": "Somebody robbed the Gulp at 1:30 last night. Or they didn't yet. I've got two reports.", "Regular Steve": "I HAVE AN HOUR LEFT OVER. WHERE DOES IT GO. I HAVE PUT IT IN THE FREEZER."}},
@@ -104,10 +104,10 @@ const DAYS := {
 	"eve": {"note": "Christmas Eve. They put the lights up. I only MENTIONED it.", "say": ["My watch just beeped. It's December twenty fourth. It's Christmas EVE.", "The town's calendar says October. But the town's calendar's run by the TOWN.", "I trust the watch. It came out of a CEREAL box. It's got nothing to gain."],
 		"town": {"Mom": "Christmas Eve? Is it? Well, if your watch says so, sweetie. ...I'll get the boxes down. I'll call around and tell everybody.", "Wanda": "Your mom called, sugar. Christmas Eve, she says. I've put a hat on the pie.",
 			"Sheriff Buckley": "I hear it's Christmas Eve. I've put the lights on the car, son. They were already on the car. But now they're FESTIVE.", "Regular Steve": "IT IS THE NIGHT THE FAT MAN COMES DOWN THE PIPE. I HAVE LEFT HIM A SANDWICH AND A WAY OUT.",
-			"Mrs. Hendershot": "I had October down, Norbert. I've crossed it out. I used PEN. I hope you're sure.", "Kiran": "Dude, it's Christmas Eve? I haven't got anybody anything. ...Do you want a cable?",
+			"Mrs. Hendershot": "I had October down, Norbert. I've crossed it out. I used PEN. I hope you're sure.", "Kiran": "Dude, it's Christmas Eve? I haven't gotten anybody anything. ...Do you want a cable?",
 			"Dot": "Christmas Eve. That's when they all come in for batteries. I'd better find the batteries.", "Ms. Quill": "Merry Christmas Eve, Mr. Plunkett. You may talk at a normal volume. Until five.",
 			"Gus": "Cows know. They've gone all quiet.", "Brad": "Christmas Eve? It's nowhere near, bro. ...Okay, it's snowing. I can explain the snow. Give me a minute."}},
-	"xmas": {"note": "Christmas. There was one under the tree with my name on.", "say": ["It's December twenty fifth. It's CHRISTMAS.", "I'm not getting excited. I'm thirty four. I'm just going to look under the tree. For SECURITY reasons."],
+	"xmas": {"note": "Christmas. There was one under the tree with my name on it.", "say": ["It's December twenty fifth. It's CHRISTMAS.", "I'm not getting excited. I'm thirty four. I'm just going to look under the tree. For SECURITY reasons."],
 		"town": {"Mom": "Merry Christmas, sweetie! There's something under the tree down there. Go on. I'm not looking. I'm looking.", "Wanda": "Merry Christmas, sugar. Pie's free today. Don't tell the pie.",
 			"Sheriff Buckley": "Merry Christmas, son. I got slippers. I'm wearing them. Don't look down.", "Regular Steve": "MERRY CHRISTMAS. I HAVE BEEN GIVEN A SWEATER WITH A DEER ON IT. I HAVE NAMED HIM. HE IS WARM.",
 			"Mrs. Hendershot": "Merry Christmas, Norbert. Everybody's in. Every light on the street's on. I've written \"nice\".", "Kiran": "Merry Christmas, man. Everybody I sold a game to is calling me. It's ALL batteries.",
@@ -116,8 +116,8 @@ const DAYS := {
 	"lastday": {"note": "The last one. I stayed up. I'm ALWAYS up.", "say": ["It's December thirty first. It's the LAST DAY. Of the YEAR.", "At midnight all the numbers change at once. One night they won't. And I'll be WATCHING."],
 		"town": {"Mom": "New Year's Eve! I'm going to stay up this year, hon. I'm going to see it in. ...What time does it start?", "Wanda": "Last pie of the year, sugar. I've been saying that since noon.",
 			"Sheriff Buckley": "If you hear a bang at midnight, that's me. It's a party popper. Don't call me about it.", "Regular Steve": "THE YEAR IS RUNNING OUT. DO NOT WORRY. THEY ALWAYS HAVE ANOTHER ONE.",
-			"Mrs. Hendershot": "I've filled the notebook, Norbert. On the last page. On the last DAY. I had to sit down.", "Kiran": "I'm watching the ball drop, dude. Nine TVs. Nine balls. It's a lot of ball.",
-			"Dot": "I'm working midnight. I'll do the countdown. I've got a till, it's basically the same thing.", "Gus": "Going to bed at eight. It'll come without me."}},
+			"Mrs. Hendershot": "I've filled the notebook, Norbert. On the last page. On the last DAY. I underlined the whole year.", "Kiran": "I'm watching the ball drop, dude. Nine TVs. Nine balls. It's a lot of ball.",
+			"Dot": "I'm working midnight. I'll do the countdown. I've got a register, it's basically the same thing.", "Gus": "Going to bed at eight. It'll come without me."}},
 	"friday": {"note": "Friday the 13th. Nothing happened. That's what WORRIES me.", "say": ["It's Friday the THIRTEENTH. Nobody touch anything. Nobody walk under anything.", "I broke a mirror in 1997. I've been keeping count. I'm fairly sure I'm OUT."],
 		"town": {"Mom": "Friday the thirteenth? Then be careful on the stairs, hon. ...Be careful on them anyway.", "Wanda": "I spilled the salt, sugar. I threw it over my shoulder. I hit Dale.",
 			"Sheriff Buckley": "Black cat, ladder, and a cracked sidewalk, before my first coffee. I just went back and started again.", "Regular Steve": "THIRTEEN IS ONLY A NUMBER. IT IS NOT EVEN ONE OF THE DANGEROUS ONES."}},
@@ -207,10 +207,11 @@ static func tell(g: Game, k: String) -> void:
 	await g.talk(day(k).say.map(func(w: String) -> Array: return ["Norb", w]))
 	if k in ["eve", "xmas"]:
 		var here := g.place
+		var town := here.key == "pudding"
 		g.lock()
-		if here.key == "pudding": await g.ui.fade(1.0, 0.6) # a whole town's snow doesn't come down between two steps
+		if town: await g.ui.fade(1.0, 0.6) # a whole town's snow doesn't come down between two steps
 		if is_instance_valid(here) and g.place == here: people(here)
-		if here.key == "pudding":
+		if town: # and that place may be gone by now
 			await g.get_tree().create_timer(0.4).timeout
 			await g.ui.fade(0.0, 0.9)
 		g.loose()
@@ -279,6 +280,7 @@ static func confetti(g: Game) -> void:
 
 ## Everybody has one thing to say about it.
 static func hello(s: Story, who: String) -> bool:
+	if not s.g.place.folk.has(who): return false # just gone home
 	if not told(): return false
 	var l: Dictionary = day(today()).town
 	if not l.has(who) or str(sub("said").get(who, "")) == date(): return false
@@ -324,7 +326,7 @@ static func put_out(p: Place, want: String) -> void:
 		return
 	for q: Array in LIGHTS: l.append(p.put("eaves", q[0], q[1], 0, {"w": q[2], "out": 0.42, "all": q[3]} if q.size() > 3 else {"w": q[2], "out": 0.42}, {"free": true, "y": 0.05}))
 	for q: Array in [[12.5, 34.08], [30.5, 34.08], [79.0, 35.4]]: l.append(p.put("wreath", q[0], q[1], 0, {}, {"free": true}))
-	p.put("bigtree", 95.2, 34.9, 0, {}, Places.u("rd_square", "The town tree", "They keep it in the fire station. It was up in nine MINUTES. They've been WAITING for somebody to say it.", {"free": true, "s": 1.5}))
+	p.put("bigtree", 92.0, 30.0, 0, {}, Places.u("rd_square", "The town tree", "They keep it in the fire station. It was up in nine MINUTES. They've been WAITING for somebody to say it.", {"free": true, "s": 1.5}))
 
 
 ## It lies on whatever faces up. (world.gdshader)
@@ -438,7 +440,7 @@ class Year extends Mini:
 		var y := area.position.y + 452
 		text(Vector2(area.position.x + 26, y), YEAR[at_][2] if seen.has(k) else "Something happens. My watch'll know.", 25, INK, Kit.bold)
 		text(Vector2(area.position.x + 26, y + 34), RealDays.day(k).note if seen.has(k) else "I haven't been up for that one yet.", 27, RED if seen.has(k) else Color("6a6450"), Kit.hand)
-		middle(Vector2(area.get_center().x, area.end.y - 14), "%s: look around      %s: close" % [Controls.key("move"), Controls.key("back")], 20, Color("5a5442"))
+		middle(Vector2(area.get_center().x, area.end.y - 14), "%s: close" % Controls.key("back"), 20, Color("5a5442"))
 
 
 ## For the picture of it: tests/minis.tscn --only=realdays:year

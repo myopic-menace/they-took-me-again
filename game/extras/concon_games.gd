@@ -90,7 +90,7 @@ static func bubble(m: Mini, at: Vector2, w: String, c: Color, px := 21) -> void:
 class Line extends Mini:
 	## Step up when there's a gap, and not before. Stop anybody who's cutting in. Not everybody is.
 	const CUTTERS := [["Oh, is this the LINE?", "I'm just looking at the sign."], ["My friend's up there. Somewhere.", "You look like somebody's friend."], ["I'm only small.", "I was here in SPIRIT."], ["Is that a UFO?", "Made you look."]]
-	const STAFF := ["Staff. Coming through.", "Water? No? Okay.", "Mind the cable.", "Lost child. He's thirty."]
+	const STAFF := ["Staff. Coming through.", "Water? No? Okay.", "Watch the cable.", "Lost child. He's thirty."]
 	const BEHIND := ["How long have YOU been here?", "What's it a line FOR?", "I've named my spot.", "Is that the front? No. That's a different front.", "I met my wife in this line.", "Somebody up there's got a TENT."]
 	const TOPS := ["a8492e", "3f6a8f", "6a8a4a", "8a5a9a", "c8963a", "4a4a5a", "b85a7a", "3f8f8a"]
 	const HATS := ["", "horns", "", "wings", "cone", "", "helmet", ""]
@@ -394,7 +394,7 @@ class Tote extends Mini:
 		if hand >= 0 and fits():
 			bits[hand].at = cur
 			Sound.play("thump", -4.0)
-			said = Fresh.of(["It's IN.", "That's coming home with me.", "I don't know what it is. It's MINE.", "Free."])
+			said = Fresh.of(["It's IN.", "That's coming home with me.", "I don't know what it is. It's MINE.", "They were just HANDING it out.", "Free."])
 			said_t = 1.4
 			hand = -1
 			if full() == W * H:
@@ -798,7 +798,7 @@ class Quiz extends Mini:
 		good = i >= 0 and opts[i] == q()[2][0]
 		if good:
 			mine += 1
-			said = ["CORRECT. Obviously.", "I've got that on a MUG.", "I knew that before I was BORN.", "Next. NEXT."][n % 4]
+			said = ["CORRECT. Obviously.", "I've got that on a MUG.", "I knew that before I was BORN.", "Next. NEXT.", "Ask me a HARD one.", "It's on page six. It's ALWAYS page six.", "I've argued with the man who wrote that."][n % 7]
 			Sound.play("good")
 		else:
 			his += 1

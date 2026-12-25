@@ -6,6 +6,7 @@ render_mode cull_back, specular_disabled;
 void vertex() {
 	own = hash(floor(MODEL_MATRIX[3].xz * 4.0));
 	int k = int(UV2.x + 0.5);
+	if (k == 28 && snow < 0.35) VERTEX = vec3(0.0); // a swept patch is only there when there's something to sweep
 	if (k == 20 || k == 22) {
 		float in_ = drawn_in(k);
 		VERTEX -= NORMAL * COLOR.a * 2.0 * in_;
@@ -23,7 +24,7 @@ void fragment() {
 	if (world_at.y < 500.0) paint = kind == 20 ? leaf(paint) : kind == 6 && world_at.y < 0.35 ? lawn(paint) : kind == 23 ? dried(paint) : paint;
 	vec3 c = pattern(kind, paint, UV);
 	vec2 at = (world_at.xz + world_n.xz * 0.35 - vision_rect.xy) / vision_rect.zw;
-	if (snow > 0.0 && UV2.y < 0.01) { // it lies on whatever faces up, out of doors
+	if (snow > 0.0 && UV2.y < 0.01 && kind != 28) { // it lies on whatever faces up, out of doors
 		float open = roofless();
 		vec2 grit = floor(world_at.xz * 14.0);
 		float lie = smoothstep(0.42, 0.62, world_n.y + (hash(grit) - 0.5) * 0.22) * open * (1.0 - dry);

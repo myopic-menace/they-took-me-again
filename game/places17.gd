@@ -28,7 +28,7 @@ static func quest(p: Place) -> void:
 	p.put("rs_milk", 25.0, 11.0, 270, {"t": "MILK"}, u("rs_house1", "A cottage", "A humble cottage. Two percent."))
 	p.put("rs_milk", 7.0, 28.6, 0, {"t": "OAT", "b": "8a6a3a", "c": "e8dcc0"}, u("rs_house2", "The mayor's house", "The rich end of the village. They've got OAT."))
 	p.put("rs_cards", 22.0, 30.4, 10, {}, u("rs_cards", "The castle", "The castle. It's stood for a thousand years. Nobody BREATHE."))
-	p.put("rs_mug", 13.6, 30.0, 20, {}, u("rs_mug", "The wizard's tower", "The wizard's tower. It's warm. It smells of Colombia. It says he's the number one MOM."))
+	p.put("rs_mug", 13.6, 30.0, 20, {}, u("rs_mug", "The wizard's tower", "The wizard's tower. It's warm. It smells like Colombia. It says he's the number one MOM."))
 	p.put("rs_can", 27.0, 28.6, 0, {}, u("rs_can", "The watchtower", "They can see an enemy coming for MILES. If you shake it, everybody dies."))
 	p.put("rs_sign", 28.6, 18.6, 0, {"t": "EAST: DOOM\nWEST: SNACKS", "px": 0.24}, u("rs_sign1", "A signpost", "\"EAST: DOOM. WEST: SNACKS.\" It's the hardest choice a hero ever has to make."))
 	p.put("rs_eraser", 17.4, 25.4, 30, {}, u("rs_eraser", "A bench", "It's the Bench of Regret. It says \"MISTAKES\". I use it a LOT."))

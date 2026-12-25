@@ -247,7 +247,7 @@ static func robot(g: Game) -> void:
 				var tw: Array = TWISTS[job].keys()
 				var got := [0.0, 0.0]
 				for who in 2:
-					for go in 12:
+					for go in 36 if level == 1 else 12: # a dozen can all be unlucky
 						var o := {"grade": n, "twists": [] if n == 0 else [tw[go % tw.size()]] if n < 4 else [tw[go % tw.size()], tw[(go + 1) % tw.size()]], "quiet": true, "broken": [], "mats": {}}
 						if "fib" in o.twists and "back" in o.twists: o.twists = ["fib", "quiet"]
 						var m := make(job, o)
@@ -258,7 +258,7 @@ static func robot(g: Game) -> void:
 							m.step(0.025)
 							secs += 0.025
 						if not m.ended: bad.call("%s never ends (%s)" % [job, o.twists])
-						got[who] += m.stars() / 12.0
+						got[who] += m.stars() / (36.0 if level == 1 else 12.0)
 						m.free()
 				line += "  grade %d: %.1f and %.1f" % [n, got[0], got[1]]
 				if level == 1 and got[0] < (2.0 if n < 3 else 1.5): bad.call("%s, grade %d: too hard, %.1f stars" % [job, n, got[0]])

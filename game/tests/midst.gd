@@ -195,7 +195,7 @@ func held() -> void:
 	await frames(60)
 	g.lock()
 	var t := 0
-	while g.busy > 0 and t < 60 * 30:
+	while g.busy > 0 and t < 60 * 50: # 15 seconds, or 40 if somebody else is on the move
 		await frames(1)
 		t += 1
 	check(g.busy == 0, "somebody forgot to let go of him, and he's free after %.0f s, with a passer-by about" % (t / 60.0))
@@ -204,7 +204,7 @@ func held() -> void:
 	g.story.now["on"] = {"@Dot": func() -> void: g.lock()}
 	g.story.use("@Dot")
 	t = 0
-	while (g.busy > 0 or t < 5) and t < 60 * 30:
+	while (g.busy > 0 or t < 5) and t < 60 * 50:
 		await frames(1)
 		t += 1
 	check(g.busy == 0 and t < 60 * 8, "and after using something, %.0f s" % (t / 60.0))

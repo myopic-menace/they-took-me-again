@@ -104,6 +104,9 @@ func _ready() -> void:
 		G.chapter = ch
 		G.looked = {}
 		var apps := [["DoYourOwn", g.story._forum() + OpenLine.posts() + Net.threads()], ["Mail", g.story._mail()], ["Shop", g.story._shop()], ["Web", []], ["Buddies", []]]
+		if ch == 7: # and every letter and thread there could ever be
+			apps[0][1] = Inbox.THREADS.map(Inbox._thread) + apps[0][1].filter(func(q: Dictionary) -> bool: return not Inbox.THREADS.any(func(v: Array) -> bool: return v[1] == q.title))
+			apps[1][1] = Inbox.MAIL.map(Inbox._letter)
 		await sit(apps)
 		for a in 3:
 			m.app = a

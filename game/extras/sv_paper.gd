@@ -14,11 +14,11 @@ const LOOKS := {"Josephine": {"skin": "e4b498", "hair": "c86a2a", "hair_style": 
 const NEWS := {"sv_nw": {"when": ["card", 12], "in": "pudding", "thing": "sv_nw_door", "say": ["The newspaper's got an office", "The Pudding Post. It's one woman and a very loud machine. She needs HEADLINES. I think in headlines."], "c": "f0d890"}}
 const MEDALS := {"sv_ads": ["Classified", "I put six ads in the paper, and six people wrote BACK. That's six more than I'd allowed for.", "Put every one of his ads in the Pudding Post, and read the answers."]}
 const FACTS := ["Newspapers used to come out twice a day. There was twice as much THEN, then.", "Upper case letters are called that because they were in the upper CASE. The truth's just lying around in there.", ["@Josephine", "She writes it, prints it and delivers it. If she ever stops, nothing will have HAPPENED."], ["@Josephine", "The press goes \"ka-CHUNK, whirr\". I've been listening. It's never said anything I could QUOTE."]]
-const HELLO := [["Josephine", "Talk fast, I'm on deadline."], ["Norb", "Who ISN'T?"], ["Josephine", "That's good. Did you make that up?"], ["Norb", "I've run a forum for eleven years. I do all the titles."], ["Josephine", "I've got five stories and no headlines. I'm all right at the news. I never know what to SHOUT."],
+const HELLO := [["Josephine", "Talk fast, I'm on deadline."], ["Norb", "Who isn't?"], ["Josephine", "That's good. Did you make that up?"], ["Norb", "I've run a forum for eleven years. I do all the titles."], ["Josephine", "I've got five stories and no headlines. I'm all right at the news. I never know what to SHOUT."],
 	["Norb", "I know what to shout."], ["Josephine", "Two rules. It's got to be true, and it's got to fit."], ["Norb", "...Both?"], ["Josephine", "Two dollars a headline."]]
 const TALK := [
 	[["Norb", "Who's your source?"], ["Josephine", "Your neighbor with the gnomes. She calls at seven, noon and nine."], ["Norb", "And who checks HER?"], ["Josephine", "She checks herself. She calls back at nine fifteen with corrections."]],
-	[["Josephine", "I had a complaint. I spelled a man's name right."], ["Norb", "Why would he COMPLAIN?"], ["Josephine", "He'd been telling people it was a different Kevin."]],
+	[["Josephine", "I had a complaint. I spelled a man's name right."], ["Norb", "Why would he complain?"], ["Josephine", "He'd been telling people it was a different Kevin."]],
 	[["Norb", "Do you ever print something you don't believe?"], ["Josephine", "The weather."]],
 	[["Josephine", "I threw one through a window on Friday."], ["Norb", "Did you apologize?"], ["Josephine", "Front page. Ten words. They threw it back, but it was open. I think they'd read it."]],
 	[["Norb", "What's the biggest story you've ever had?"], ["Josephine", "A man's hat blew off, and it landed on a horse."], ["Norb", "That's IT?"], ["Josephine", "It was the RIGHT SIZE."]]]
@@ -93,7 +93,7 @@ static func ads(s: Story) -> void:
 		return
 	var q: Array = ADS[placed()]
 	if await Shops.pick(g, ["Norb", "A dollar for an ad. The whole TOWN reads this. (He's got $%d.)" % Purse.cash()], ["Put it in: \"%s\"" % q[0]], "(Just read the others)") < 0:
-		g.bark(["\"FOUND: a glove. It's a LEFT. You know who you are.\"", "\"PIANO, free. You must also take the man.\"", "\"WILL TRADE.\" That's all it says. That's a NEGOTIATOR."].pick_random())
+		g.bark(Fresh.of(["\"FOUND: a glove. It's a LEFT. You know who you are.\"", "\"PIANO, free. You must also take the man.\"", "\"WILL TRADE.\" That's all it says. That's a NEGOTIATOR."]))
 		return
 	if await Services.short(s, "nw", 1): return
 	Services.box()["nw_ad"] = placed()
@@ -125,7 +125,7 @@ static func test(s: Story, bad: Callable) -> void:
 class Heads extends ShJob:
 	const ROOM := 330.0
 	const PX := 26
-	const LONG := ["\"It goes off the PAGE, hon. It goes onto the desk.\"", "\"It's true. It's all true. I haven't got the PAPER.\"", "\"I'd have to fold it.\""]
+	const LONG := ["\"It goes off the PAGE, hon. It goes onto the desk.\"", "\"It's true. It's all true. I don't have the PAPER.\"", "\"I'd have to fold it.\""]
 	const WRONG := ["\"That's not what HAPPENED.\"", "\"It'd sell. I'd go to JAIL.\"", "\"Read it again. The story, not the headline.\""]
 	const YES := ["\"PRINT it.\"", "\"Oh, that's good. That's going up on the wall.\"", "\"True, and short. Like my uncle.\"", "\"Stop the press. Well, START it.\""]
 	var them: Array = []

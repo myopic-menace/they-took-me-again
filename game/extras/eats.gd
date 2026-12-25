@@ -154,6 +154,7 @@ static func tick(g: Game, dt: float) -> void:
 	_next -= dt
 	if _next > 0.0 or G.hero != "Norb": return
 	_next = 1.0
+	if Extras.box("nights").has("hour"): return # a night job has a clock of its own, and he may walk out
 	if G.hour < float(box().get("hour", 0.0)) - 6.0: add("day") # it's tomorrow
 	box()["hour"] = G.hour
 	if g.place == null or not g.place.has_meta("eats") or g.norb == null: return
@@ -186,7 +187,7 @@ static func use(s: Story, id: String) -> bool:
 		var name_ := id.substr(1)
 		var k := who(name_)
 		if k == "": return false
-		if name_ != info(k).who or not await meet(s, k): await chatter(s, k, name_)
+		if (name_ != info(k).who or not await meet(s, k)) and not await Neighbors.hello(s, name_): await chatter(s, k, name_)
 		return true
 	if not id.begins_with("et_"): return false
 	for k: String in all():
@@ -214,7 +215,7 @@ static func chatter(s: Story, id: String, name_: String) -> void:
 		await s.g.talk(EtDay.TIPS[name_])
 		G.save()
 	elif name_ == "Amos": await EtNight.Bar.tale(s)
-	else: await s.g.talk(l[(n - 1) % l.size()])
+	else: await s.g.talk(Regulars.says(name_, l, n))
 
 
 static func pick(g: Game, said: Array, l: Array, no: String) -> int: return await Shops.pick(g, said, l, no)
@@ -299,7 +300,7 @@ static func robot(g: Game) -> void:
 			var way := g.place.path(g.norb.position, to)
 			if way.is_empty() or way[-1].distance_to(to) > float(g.place.things[t].reach) + 0.2: bad.call("he can't get to " + t)
 			await s.use(t)
-		for n in all()[id].TALK.size() + 2: await s.use("@" + i.who)
+		for n in Regulars.turns(i.who, all()[id].TALK) + 2: await s.use("@" + i.who)
 		for q: Array in i.get("too", []):
 			G.hour = fposmod(float(q[2]) + 0.1, 24.0)
 			g.place.remove_meta("et_seen_" + id)

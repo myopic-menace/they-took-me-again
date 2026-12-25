@@ -73,7 +73,7 @@ static func _street(p: Place) -> void:
 	p.put("bench", 41.0, 13.0, 0, {}, u("underbench", "Bench", "\"ENJOY THE VIEW.\" It's a wall."))
 	p.put("newsbox", 47.0, 13.0, 0, {}, u("undernews", "The Lower Post", "\"CEILING STILL UP. FULL STORY, PAGE 2.\""))
 	p.put("hydrant", 50.6, 13.4, 0)
-	p.put("board", 59.5, 12.1, 0, {"t": "METRO  >", "w": 2.6, "h": 0.6, "c": "2a4a8a", "tc": "ffffff", "glow": "8ab8ff", "px": 0.36}, u("metroarrow", "Metro sign", "\"METRO.\" We've got a METRO? We haven't got a TACO BELL.", {"reach": 2.4}))
+	p.put("board", 59.5, 12.1, 0, {"t": "METRO  >", "w": 2.6, "h": 0.6, "c": "2a4a8a", "tc": "ffffff", "glow": "8ab8ff", "px": 0.36}, u("metroarrow", "Metro sign", "\"METRO.\" We've got a METRO? We don't have a TRAFFIC LIGHT.", {"reach": 2.4}))
 	p.put("bin", 45.0, 18.2, 0)
 
 
@@ -89,7 +89,7 @@ static func _hoa(p: Place) -> void:
 	p.put("trophycup", 26.2, 7.0, 0, {}, u("hoacup", "Trophy", "\"TIDIEST CEILING, 1988.\""))
 	p.put("waitbench", 17.2, 9.0, 90, {}, u("hoabench", "Waiting area", "There's a skeleton in the end seat. It's got a ticket. It's number FOUR. ...It's plastic. It's plastic, right?"))
 	p.put("deadplant", 26.2, 11.0, 0)
-	p.put("copier", 17.2, 6.6, 90, {}, u("hoacopier", "Copier", "It's copying fines. It hasn't stopped since I came in. They've all got my FACE on."))
+	p.put("copier", 17.2, 6.6, 90, {}, u("hoacopier", "Copier", "It's copying fines. It hasn't stopped since I came in. They've all got my FACE on them."))
 	p.put("coatrack", 25.8, 9.0, 0)
 	p.put("cooler", 24.8, 3.6, 0)
 	p.put("rug", 21.6, 8.8, 0, {"w": 3.4, "d": 2.2, "c": "6a4a6a"}, {"free": true})
@@ -148,7 +148,7 @@ static func _metro(p: Place) -> void:
 	p.put("metromap", 16.0, 22.1, 0, {}, {"free": true})
 	p.put("sign", 48.0, 30.6, 0, {"t": "PUDDING FALLS\nMETRO\nEST. 1961", "w": 2.6, "h": 1.3, "y": 0.9, "px": 0.3, "c": "2a4a8a"}, u("metrosign", "Metro sign", "\"PUDDING FALLS METRO. EST. 1961.\" Under it: \"DAYS SINCE LAST PASSENGER\", and a number. It's a BIG number.", {"reach": 1.9}))
 	p.put("metromap", 44.0, 30.2, 0, {"stand": 1}, u("metromap", "Metro map", "Six lines. Forty stations. Thirty nine of them say \"SOON\".", {"reach": 1.8}))
-	p.put("turnstile", 55.4, 29.0, 90, {}, u("turnstile", "Turnstile", "It took my token. I haven't GOT a token. It took it anyway."))
+	p.put("turnstile", 55.4, 29.0, 90, {}, u("turnstile", "Turnstile", "It took my token. I don't HAVE a token. It took it anyway."))
 	p.put("turnstile", 55.4, 31.6, 90)
 	for x: float in [12.0, 20.0, 28.0]:
 		p.put("bench", x, 30.0, 0)

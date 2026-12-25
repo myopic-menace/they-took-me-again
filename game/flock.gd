@@ -9,9 +9,21 @@ const LOOKS := {
 	"mailbox": "Bit this. Would again.", "stevebox": "\"NO JUNK MAIL.\" Is a man in a coat. Is four of something in a coat. Don't care.", "fizz": "Hums. I hum back.", "watertower": "High pond. Cruel.", "gnome0": "Small men. All stopped. Good.",
 	"townflag": "Not bread.", "mayordesk": "Desk. Mine.", "oldmayors": "All the ones before. None of them could swim.", "holemap": "Holes. Every one's a small pond. FIX SOME. KEEP SOME.", "lawbooks": "Ate nine. Now I am the law.", "oldsandwich": "Sandwich. Under GLASS. Who does this. WHO DOES THIS.",
 	"nbush": "This bush has knees.", "redphone": "Loud egg.", "bradvan": "Slept on it. Did other things on it.", "bench": "Mine.", "tree": "Tall. Dirty. Full of cousins.", "helium": "Bird food? No. Bad.", "pump": "Not a drink. Checked.",
-	"dinerbin": "Second office.", "dinerstar": "\"ALL YOU CAN EAT.\" They changed the sign. After me.", "jukebox": "It starts. I scream. It stops.", "bingodoor": "Something in there smells of cake.", "watersign": "Danger? Yes. Me.", "gazebo": "Good roof.",
+	"dinerbin": "Second office.", "dinerstar": "\"ALL YOU CAN EAT.\" They changed the sign. After me.", "jukebox": "It starts. I scream. It stops.", "bingodoor": "Something in there smells like cake.", "watersign": "Danger? Yes. Me.", "gazebo": "Good roof.",
 }
-const SHRUGS := ["Not bread.", "Mine.", "I'll allow it.", "Fought it. Won.", "Hm. No.", "Looks at me. I look at it. It loses."]
+const SHRUGS := ["Not bread.", "Mine.", "I'll allow it.", "Fought it. Won.", "Hm. No.", "Looks at me. I look at it. It loses.", "Seen it from above. Better.", "Could sit on it. Won't.", "That's going to be mine later.", "Shiny. Not shiny enough.", "Turned my back on it. That's an insult."]
+## What people say to him, and not to Norb: [name ("" for anybody else), which steps ([] for all of them), lines].
+const SAYS := [
+	["Sheriff Buckley", [], ["Mr. Mayor. Nothing to report. The bench is clear, if you want it."]],
+	["Wanda", [], ["No shoes, no service, sugar. ...Oh, go ahead. You're the MAYOR."]],
+	["Brad", [], ["Bro. Mr. Bro. Can I get a picture? ...Ow. OW. Okay. No picture."]],
+	["Kiran", [], ["We don't take bread, Mr. Mayor. ...Okay. I'll take the bread."]],
+	["Mom", [], ["Hello, Mr. Mayor. You've got something on your beak, hon. ...There."]],
+	["Ms. Quill", [], ["Shh. ...I'm so sorry, Mr. Mayor. It's a habit."]],
+	["Regular Steve", [], ["MR. MAYOR. I ALSO HAVE A NECK."]],
+	["", [], ["I voted for you, Mr. Mayor. I'd do it AGAIN.", "Oh! Go ahead, Mr. Mayor. You were here first.", "Mr. Mayor, about my taxes. ...No. No, you're right.", "I don't have any bread, Mr. Mayor. I'm sorry. I'll bring some Thursday.",
+		"You're shorter than I expected, Mr. Mayor. In a good way.", "There's a pothole on my street, Mr. Mayor. ...You've been IN it?", "I shook your wing at the fair. I've still got the mark.", "My kid wants to be you when she grows up. We've had a talk.", "He looked at me. The MAYOR looked at me.", "Nobody's ever listened to me like that, Mr. Mayor."]],
+]
 const ACTUALLYS := ["HONK."]
 const FILES := "No pockets."
 const CRUSTS := [[37.0, 47.0], [40.6, 46.8], [39.0, 49.2], [41.6, 48.3], [36.3, 48.6]]
@@ -248,7 +260,7 @@ func _greet(who: String) -> void:
 		"Gus": [["Gus", "Mornin', Mr. Mayor."], ["Goose", "HONK."], ["Gus", "Yep. ...Yep. You're not wrong."], ["Gus", "That's the best talk I've had all week."]],
 		"Dot": [["Dot", "Morning, hon. I sorted your mail. It's mostly birdseed, and one from the Governor. I ate the birdseed."], ["Goose", "HONK?"], ["Dot", "It was dark."]],
 		"Some Kid": [["Some Kid", "Is it true you've got teeth on your TONGUE?"], ["Goose", "HONK!"], [null, "shake"], ["Some Kid", "..."], ["Some Kid", "It's TRUE. Best mayor EVER."]],
-		"Mrs. Hendershot": [["Mrs. Hendershot", "You trod on my begonias, Mr. Mayor."], ["Goose", "HONK."], ["Mrs. Hendershot", "Well. If it's for the TOWN."], ["Mrs. Hendershot", "There's a bush behind you, dear. It wasn't there a minute ago. It's got a hat on."]]}[who]
+		"Mrs. Hendershot": [["Mrs. Hendershot", "You stepped on my begonias, Mr. Mayor."], ["Goose", "HONK."], ["Mrs. Hendershot", "Well. If it's for the TOWN."], ["Mrs. Hendershot", "There's a bush behind you, dear. It wasn't there a minute ago. It's got a hat on."]]}[who]
 	await talk(l)
 	s.done(VOTERS[who])
 
@@ -317,7 +329,7 @@ func steps() -> Array:
 			await g.play(Press.new())
 			g.norb.pose = "honk"
 			Sound.play("cheer", -4.0)
-			await talk([["Wanda", "He just GETS it, you know?"], ["Brad", "It's a GOOSE! It's a goose at a MICROPHONE! He doesn't know what he's SAYING!"], ["Ms. Quill", "Neither did the last one, dear. And he was flat."],
+			await talk([["Wanda", "He just GETS it, you know?"], ["Brad", "It's a GOOSE! It's a goose at a MICROPHONE! He doesn't know what he's SAYING!"], ["Ms. Quill", "Neither did the last one. And he was flat."],
 				["Regular Steve", "I ALSO SUPPORT THE LARGE DUCK."], ["Norb", "Not ONE slip. Five questions, and he never once said \"no comment\". He's either honest, or he's the best I've ever SEEN."]])
 			g.norb.pose = "stand"
 			s.done("h_pressed")}},
@@ -338,14 +350,14 @@ func steps() -> Array:
 				["Goose", "..."], ["Norb", "The POND? They can't pave the POND! That's where I didn't learn to SWIM!"], ["Ms. Quill", "Did that fern just shout?"], [func() -> void: g.norb.pose = "honk"], ["Goose", "HONK!"], ["Ms. Quill", "Yes, Mr. Mayor. I'll hold your calls."]])
 			s.done("h_signed")}},
 
-	{"id": "h_pave", "hero": "Goose", "no_cases": true, "place": "pudding", "spot": Vector3(31.0, 0, 44.9), "turn": 90.0, "hour": 15.0, "goal": "Save the pond", "sub": "Pull up the four stakes. Then have a word with the men. You've only got the one word.", "at": _next_job, "need": ["h_saved"],
+	{"id": "h_pave", "hero": "Goose", "no_cases": true, "place": "pudding", "spot": Vector3(31.0, 0, 44.9), "turn": 90.0, "hour": 15.0, "goal": "Save the pond", "sub": "Pull up the four stakes. Then have a word with the men. You've only got one word.", "at": _next_job, "need": ["h_saved"],
 		"cast": folk, "tick": swim,
 		"run": func() -> void:
 			g.lock()
 			g.ui.fade(0.0, 0.6)
 			g.stage.watch = g.place.folk["Mr. Paverly"]
 			await g.wait(0.7)
-			await say("Mr. Paverly", "Lovely flat pond, that. Lovely. You'd hardly know you were standing on it. Right, Len. Pave it.")
+			await say("Mr. Paverly", "That's a lovely flat pond. Lovely. You'd hardly know you were standing on it. Right, Len. Pave it.")
 			await say("Len", "There's a goose, boss.")
 			await say("Mr. Paverly", "It says NO DUCKS, Len. Read the sign.")
 			await say("Len", "It's not a duck, boss.")
@@ -431,9 +443,9 @@ func _paverly() -> void:
 	await say("Mr. Paverly", "You know what? Fine. I never even LIKED paving. It was Dad's thing. \"One day, son, all this will be flat.\"")
 	await say("Mr. Paverly", "I just like it when there's a hole, and then there isn't one.")
 	await say("Norb", "...")
-	await say("Norb", "Sir. Mister. I'm speaking as a bush. This town's got forty one POTHOLES.")
+	await say("Norb", "Sir. Mister. I'm speaking as a bush. This town's got thirty four POTHOLES. I've fallen in every one.")
 	await say("Mr. Paverly", "Forty ONE?")
-	await say("Norb", "Nobody's touched them since 1996. There's one on Elm with a FISH in it.")
+	await say("Norb", "Nobody's touched them since 1996. There's one on Pickle Street with a FISH in it.")
 	p.pose = "stand"
 	await say("Mr. Paverly", "Oh, Mr. Mayor. I'd do that for NOTHING.")
 	g.norb.pose = "cheer"
@@ -678,7 +690,7 @@ class Press extends Mini:
 class Budget extends Mini:
 	## Sit on what's good for the town. Bite what isn't.
 	const P := [
-		["Fill the pothole on Elm Street", "$40. Fish to be rehomed.", true, "SAT ON. The fish says thank you."],
+		["Fill the pothole on Pickle Street", "$40. Fish to be rehomed.", true, "SAT ON. The fish says thank you."],
 		["A fence, around the duck pond", "To keep the public safe from \"whatever's in there\".", false, "BITTEN. He's what's in there."],
 		["A new lamp for the library", "Ms. Quill's been reading by toaster.", true, "SAT ON."],
 		["A solid gold statue of Brad", "From: Brad.", false, "BITTEN. Twice."],

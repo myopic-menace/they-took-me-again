@@ -124,6 +124,7 @@ const LOOKS := {
 	"Birdwatcher": {"skin": "e4bca4", "hair": "8a7a68", "hair_style": "ring", "top": "8a8a5a", "legs": "8a7a5a", "shorts": true, "socks": "c8c0a0", "hat": "straw", "glasses": "2a2a2a", "tall": 0.95},
 	"Commuter": {"skin": "dcd0c4", "hair": "b8b0a8", "beard": "full", "top": "4a4a50", "tie": "6a3a3a", "coat": "3a3a42", "legs": "3a3a42", "hat": "bowler", "tall": 1.0},
 	"Tour Guide": {"alien": true, "skin": "d89a6a", "sash": "4a8ad8", "lanyard": "e8c84a", "eyes": 2, "tall": 1.05},
+	"Small Vleem": {"alien": true, "skin": "9ab8c8", "eyes": 3, "tall": 0.66}, "Smaller Vleem": {"alien": true, "skin": "c8b070", "eyes": 1, "tall": 0.6}, "Smallest Vleem": {"alien": true, "skin": "d88a98", "eyes": 2, "tall": 0.5},
 	"Late Vleem": {"alien": true, "skin": "9ab87a", "tie": "d84a4a", "eyes": 3, "tall": 0.98, "wide": 0.9},
 	"Definitely A Human": {"alien": true, "skin": "e0b8a0", "hat": "bowler", "coat": "4a4a5a", "tie": "d84a4a", "tache": true, "eyes": 2, "tall": 1.0},
 	"Barb": {"skin": "ecbca0", "hair": "7a4a2a", "hair_style": "curlers", "top": "d86ab0", "print": "ffe8a0", "pat": 15, "legs": "3a4a7a", "shoes": "f0ece0", "glasses": "3a6ab0", "belly": 0.35, "tall": 0.93},

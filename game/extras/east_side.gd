@@ -43,47 +43,47 @@ const FACTS := [
 
 const TALKS := {
 	"Rosemary": [
-		[["Rosemary", "State your lawn."], ["Norb", "I've got a DRIVEWAY."], ["Rosemary", "A neutral. We had one of those. He put out a duck."]],
-		[["Norb", "How long's this been GOING on?"], ["Rosemary", "Since 1986."], ["Norb", "Who's WINNING?"], ["Rosemary", "The lady with the cart."]],
+		[["Rosemary", "State your lawn."], ["Norb", "I've got a driveway."], ["Rosemary", "A neutral. We had one of those. He put out a duck."]],
+		[["Norb", "How long's this been going on?"], ["Rosemary", "Since 1986."], ["Norb", "Who's winning?"], ["Rosemary", "The lady with the cart."]],
 		[["Rosemary", "They advance at night. Never while you look."], ["Norb", "That's what I say about the MOON."]],
-		[["Rosemary", "A flamingo stands on one leg so the other one's ready."], ["Norb", "Ready for WHAT?"], ["Rosemary", "Now you're getting it."]],
-		[["Norb", "What do you know about HIM? The gnome man?"], ["Rosemary", "I have nothing to say about that man."], ["Rosemary", "He takes three marshmallows."], ["Norb", "..."], ["Rosemary", "We've got files."]],
+		[["Rosemary", "A flamingo stands on one leg so the other one's ready."], ["Norb", "Ready for what?"], ["Rosemary", "Now you're getting it."]],
+		[["Norb", "What do you know about him? The gnome man?"], ["Rosemary", "I have nothing to say about that man."], ["Rosemary", "He takes three marshmallows."], ["Norb", "..."], ["Rosemary", "We've got files."]],
 		[["Rosemary", "Eyes front, dear. They can smell slouching."]]],
 	"Sheldon": [
-		[["Sheldon", "Hm."], ["Norb", "Is that a PASSWORD?"], ["Sheldon", "It's a hum."]],
-		[["Norb", "How many have you GOT?"], ["Sheldon", "Two hundred and six. And Humphrey."], ["Norb", "Who's HUMPHREY?"], ["Sheldon", "He's away."]],
+		[["Sheldon", "Hm."], ["Norb", "Is that a password?"], ["Sheldon", "It's a hum."]],
+		[["Norb", "How many have you got?"], ["Sheldon", "Two hundred and six. And Humphrey."], ["Norb", "Who's Humphrey?"], ["Sheldon", "He's away."]],
 		[["Sheldon", "A gnome holds ground. That's all he does."], ["Norb", "I do that. In a BASEMENT."], ["Sheldon", "You've got the build for it."]],
-		[["Norb", "What do you know about HER?"], ["Sheldon", "Nothing."], ["Sheldon", "She waters hers. Every morning. They're plastic."], ["Norb", "WHY?"], ["Sheldon", "I expect it's so they don't feel left out."]],
-		[["Norb", "If you could say ONE thing to her."], ["Sheldon", "..."], ["Sheldon", "I'd put out another gnome."]],
+		[["Norb", "What do you know about her?"], ["Sheldon", "Nothing."], ["Sheldon", "She waters hers. Every morning. They're plastic."], ["Norb", "Why?"], ["Sheldon", "I expect it's so they don't feel left out."]],
+		[["Norb", "If you could say one thing to her."], ["Sheldon", "..."], ["Sheldon", "I'd put out another gnome."]],
 		[["Sheldon", "Hm."], ["Norb", "...Hm."], ["Sheldon", "Good talk."]]],
 	"Lady With A Cart": [
-		[["Lady With A Cart", "Pink's four dollars. Pointy's four dollars."], ["Norb", "Whose SIDE are you on?"], ["Lady With A Cart", "The side with the four dollars."]],
+		[["Lady With A Cart", "Pink's four dollars. Pointy's four dollars."], ["Norb", "Whose side are you on?"], ["Lady With A Cart", "The side with the four dollars."]],
 		[["Norb", "You're selling to BOTH of them!"], ["Lady With A Cart", "I put three kids through college on this street."], ["Norb", "That's... that's the whole thing. That's how ALL of it works."]],
-		[["Lady With A Cart", "Sold a paper beak, once. And a cotton beard. Same afternoon."], ["Norb", "WHO to?"], ["Lady With A Cart", "One each. They both said it was for a nephew."]],
+		[["Lady With A Cart", "Sold a paper beak, once. And a cotton beard. Same afternoon."], ["Norb", "Who to?"], ["Lady With A Cart", "One each. They both said it was for a nephew."]],
 		[["Lady With A Cart", "I had a cease fire in '94. Worst Christmas of my life."]]],
 	"Man With A Tape Measure": [
 		[["Man With A Tape Measure", "Twelve and a quarter. Regulation's twelve."], ["Norb", "He's a GNOME."], ["Man With A Tape Measure", "It's mostly the hat."]],
-		[["Norb", "Which side are you ON?"], ["Man With A Tape Measure", "Vertical."]],
+		[["Norb", "Which side are you on?"], ["Man With A Tape Measure", "Vertical."]],
 		[["Man With A Tape Measure", "This one's moved four inches."], ["Norb", "I KNEW they moved."], ["Man With A Tape Measure", "Or the street has. I've written to the street."]],
 		[["Man With A Tape Measure", "Stand up straight a second. ...No, that's fine. That's within limits."]]],
 	"Woman With A White Flag": [
-		[["Woman With A White Flag", "Don't shoot. I'm only getting milk."], ["Norb", "With WHAT? They're ORNAMENTS."], ["Woman With A White Flag", "That's how it starts."]],
-		[["Woman With A White Flag", "I had one pot of pansies. ONE. By Friday I'd been annexed."], ["Norb", "By WHO?"], ["Woman With A White Flag", "They're very well meaning. They water in shifts."]],
-		[["Norb", "Does the flag WORK?"], ["Woman With A White Flag", "Six years. I've only been pecked one time."], ["Norb", "They're PLASTIC."], ["Woman With A White Flag", "I tripped. But it was the timing."]],
+		[["Woman With A White Flag", "Don't shoot. I'm only getting milk."], ["Norb", "With what? They're ORNAMENTS."], ["Woman With A White Flag", "That's how it starts."]],
+		[["Woman With A White Flag", "I had one pot of pansies. ONE. By Friday I'd been annexed."], ["Norb", "By who?"], ["Woman With A White Flag", "They're very well meaning. They water in shifts."]],
+		[["Norb", "Does the flag work?"], ["Woman With A White Flag", "Six years. I've only been pecked one time."], ["Norb", "They're plastic."], ["Woman With A White Flag", "I tripped. But it was the timing."]],
 		[["Woman With A White Flag", "It's a pillowcase. Don't tell either of them."]]],
 	"Man With A Flashlight": [
-		[["Man With A Flashlight", "Two hundred and four. Two hundred and five. ..."], ["Norb", "Who's MISSING?"], ["Man With A Flashlight", "Humphrey."]],
-		[["Norb", "Where does he GO?"], ["Man With A Flashlight", "Couldn't tell you. But somebody comes back over that lawn at three in the morning, and there's cocoa on the grass."], ["Norb", "COCOA?"], ["Man With A Flashlight", "Gnomes don't drink cocoa. I looked it up."]],
+		[["Man With A Flashlight", "Two hundred and four. Two hundred and five. ..."], ["Norb", "Who's missing?"], ["Man With A Flashlight", "Humphrey."]],
+		[["Norb", "Where does he go?"], ["Man With A Flashlight", "Couldn't tell you. But somebody comes back over that lawn at three in the morning, and there's cocoa on the grass."], ["Norb", "COCOA?"], ["Man With A Flashlight", "Gnomes don't drink cocoa. I looked it up."]],
 		[["Man With A Flashlight", "You can't see the daisy from here. That bothers me."]],
-		[["Man With A Flashlight", "All quiet. That's when I worry."], ["Norb", "I've got a whole WALL about that."]]],
+		[["Man With A Flashlight", "All quiet. That's when I worry."], ["Norb", "I've got a whole wall about that."]]],
 }
 const PASSING := {
-	"Rosemary": ["Wings in, ladies.", "Steady. Hold the hedge.", "Nobody slouches on my lawn."],
-	"Sheldon": ["Hm.", "As you were."],
-	"Lady With A Cart": ["Beaks! Beards! Buckets!", "Pink's four dollars!", "Three for ten, and I never saw you."],
-	"Man With A Tape Measure": ["Twelve. Twelve. Twelve and a half.", "Who moved this one?"],
-	"Woman With A White Flag": ["Coming through! No opinions!", "Just the milk!"],
-	"Man With A Flashlight": ["Who goes there? ...Evening.", "A hundred and nine. A hundred and ten."],
+	"Rosemary": ["Wings in, ladies.", "Steady. Hold the hedge.", "Nobody slouches on my lawn.", "Beaks front. BEAKS front.", "If you hear a clink, that's theirs. Ours are quiet."],
+	"Sheldon": ["Hm.", "As you were.", "At ease.", "I've got my eye on number forty."],
+	"Lady With A Cart": ["Beaks! Beards! Buckets!", "Pink's four dollars!", "Three for ten, and I never saw you.", "Slightly chipped! Very proud!", "I don't take sides! I take cash!"],
+	"Man With A Tape Measure": ["Twelve. Twelve. Twelve and a half.", "Who moved this one?", "It's moved. It's moved a THUMB.", "I only came out here to hang a gate."],
+	"Woman With A White Flag": ["Coming through! No opinions!", "Just the milk!", "Eggs! I'm only here for EGGS!", "It's a pillowcase! It's all I had!"],
+	"Man With A Flashlight": ["Who goes there? ...Evening.", "A hundred and nine. A hundred and ten.", "One of them blinked. I've written it down.", "Halt! ...Oh, it's a mailbox."],
 }
 
 ## Said behind doors nobody's going to open, and what he makes of it.
@@ -95,14 +95,14 @@ const MURMUR := [
 	["\"He looked at me.\" \"He's concrete, Hubert.\" \"He LOOKED at me.\"", "I believe Hubert."],
 	["\"If anybody asks, it's a birdbath.\"", "What IS it?"],
 	["\"We're not taking sides. We've got a duck.\"", "That's what they ALL say, till the duck gets involved."],
-	["\"They've got a big one now.\" \"How big?\" \"You can see it from the BATH.\"", "That's how you know it's serious. You can see it from the BATH."],
+	["\"They've got a big one now.\" \"How big?\" \"You can see it from the BATH.\"", "You don't look out of a BATH unless you've been told to."],
 ]
 const LATE := [["\"Turn the light off. They'll see we're in.\"", "WHO will?"], ["\"I heard a thermos.\" \"Go to sleep.\"", "Who hears a THERMOS? ...I'd hear a thermos."], ["\"Zzz. ...Flank them. ...Zzz.\"", ""]]
 ## And when he knocks.
 const HEARD := {
 	"me1": ["Friend or feather? ...That's not one of the ANSWERS!", "We gave at the nest!"], "me3": ["If it's about the flamingos, there's only forty!"], "me4": ["You'll have to use the back door! ...There isn't a back door!"],
 	"ge1": ["Slide your lawn under the door!"], "ge3": ["She's out front! She's ALWAYS out front!"],
-	"be2": ["Is it still today? The board says it's still today!", "We're on the FRONT here, you know! Put your head down!"], "be3": ["Go away! I'm a civilian!"], "be4": ["What's the password? ...No, I've forgotten it as well!"],
+	"be2": ["Is it still today? The board says it's still today!", "We're on the FRONT here, you know! Put your head down!"], "be3": ["Go away! I'm a civilian!"], "be4": ["What's the password? ...No, I've forgotten it too!"],
 	"ce1": ["Hat on or hat off? Think before you answer!"], "ce4": ["He's resting! He's lost a nose!"],
 	"ne1": ["Hm!", "He's taught us all to say it!"], "ne3": ["Humphrey? ...Oh. Sorry. You sounded short."], "ne4": ["We're under strength! Can you stand still?"],
 	"pe1": ["Mind the little fella on the step!"], "pe2": ["Nobody under twelve inches!"], "pe3": ["We surrender! ...Oh, it's you! We don't, then!"]}
@@ -285,7 +285,7 @@ static func use(s: Story, id: String) -> bool:
 		"ew_daisy":
 			if num("truce"): g.bark(["It's doing well. It gets a lot of COCOA.", "It's got a friend. There's TWO now."][n % 2])
 			elif num("beak") and num("beard"): g.bark("This is it. \"BY THE DAISY.\" So it's HERE. And it's MIDNIGHT. I'll be ready. I'm ALWAYS up at midnight.")
-			else: g.bark(["One daisy. Nobody's set foot here since 1986. ...The grass around it's FLAT. That's two pairs of FEET.", "It smells of CHOCOLATE. Daisies don't smell of chocolate. I've smelled a lot of things for the FILE."][n % 2])
+			else: g.bark(["One daisy. Nobody's set foot here since 1986. ...The grass around it's FLAT. That's two pairs of FEET.", "It smells like CHOCOLATE. Daisies don't smell like chocolate. I've smelled a lot of things for the FILE."][n % 2])
 		_:
 			var l: Array = UpPlaces.says[id]
 			g.bark(l[n % l.size()])
@@ -300,12 +300,13 @@ static func _note(g: Game, which: String, n: int) -> void:
 	put(which, 1)
 	Sound.play("paper")
 	var second := num("beak") + num("beard") == 2
-	await g.talk([["Norb", "That's not a flamingo. That's a GNOME. In a paper BEAK."], ["Norb", "There's a note tucked in his belt. \"MIDNIGHT. BY THE DAISY. BRING THE BIG THERMOS.\""]] if which == "beak" else [["Norb", "That's not a gnome. That's a FLAMINGO. In a cotton BEARD."], ["Norb", "There's a note, under her wing. \"SAME TIME, SAME DAISY. HE'S ASLEEP BY TEN. THEY ALL ARE.\""]])
-	await g.talk([["Norb", "One on each side. Same place. Same HOUR."], ["Norb", "There's a leak. And it goes all the way to the TOP."]] if second else [["Norb", "There's a spy. In the FLOWER BED. So if one side's got one..."]])
+	await g.talk([["Norb", "That's not a flamingo. That's a GNOME. In a paper beak."], ["Norb", "There's a note tucked in his belt. \"MIDNIGHT. BY THE DAISY. BRING THE BIG THERMOS.\""]] if which == "beak" else [["Norb", "That's not a gnome. That's a FLAMINGO. In a cotton beard."], ["Norb", "There's a note, under her wing. \"SAME TIME, SAME DAISY. HE'S ASLEEP BY TEN. THEY ALL ARE.\""]])
+	await g.talk([["Norb", "One on each side. Same place. Same hour."], ["Norb", "There's a leak. And It goes all the way to the TOP."]] if second else [["Norb", "There's a spy. In the FLOWER BED. So if one side's got one..."]])
 	G.save()
 
 
 static func hello(s: Story, who: String) -> bool:
+	if not s.g.place.folk.has(who): return false # just gone home
 	var g := s.g
 	if g.place.key != "pudding" or not out() or not TALKS.has(who): return false
 	if who in [PINK, RED] and g.place.things.has("ew_table") and late():
@@ -320,8 +321,8 @@ static func hello(s: Story, who: String) -> bool:
 	Traits.learn("talk", 1.5)
 	var l: Array = TALKS[who]
 	if num("truce") and who in [PINK, RED]: l = [
-		[["Rosemary", "I'll deny everything, dear. There's extra marshmallows in it for you."], ["Norb", "I never SAW any marshmallows."], ["Rosemary", "You're a natural."]],
-		[["Rosemary", "He's put another one out. With a little wheelbarrow."], ["Norb", "What does it MEAN?"], ["Rosemary", "It means he's had a nice day."]]] if who == PINK else [
+		[["Rosemary", "I'll deny everything, dear. There's extra marshmallows in it for you."], ["Norb", "I never saw any marshmallows."], ["Rosemary", "You're a natural."]],
+		[["Rosemary", "He's put another one out. With a little wheelbarrow."], ["Norb", "What does it mean?"], ["Rosemary", "It means he's had a nice day."]]] if who == PINK else [
 		[["Sheldon", "Hm."], ["Norb", "...Hm."], ["Sheldon", "She says you're all right."]],
 		[["Norb", "I see she's put out four more."], ["Sheldon", "I've read them twice."]]]
 	await g.talk(l[n % l.size() if num("truce") and who in [PINK, RED] else mini(n, l.size() - 1)])
@@ -337,19 +338,19 @@ static func _truce(s: Story) -> void:
 		put("w_night", n + 1)
 		await g.talk([
 			[["Rosemary", "Pull up a gnome, dear."], ["Norb", "I'm not HERE."], ["Sheldon", "That's the spirit."]],
-			[["Sheldon", "Three marshmallows."], ["Rosemary", "I know, Sheldon."], ["Norb", "It's in the FILES."]],
-			[["Norb", "Does Humphrey KNOW?"], ["Sheldon", "Humphrey carries the cups."]]][n % 3])
+			[["Sheldon", "Three marshmallows."], ["Rosemary", "I know, Sheldon."], ["Norb", "It's in the files."]],
+			[["Norb", "Does Humphrey know?"], ["Sheldon", "Humphrey carries the cups."]]][n % 3])
 		_out.hush = 8.0
 		return
 	await g.talk([["Norb", "That's the general. That's the OTHER general."], ["Rosemary", "Oh, fiddle."], ["Sheldon", "Stand down, Rosemary. He's seen the thermos."], ["Norb", "You're CONSPIRING."], ["Rosemary", "We're having cocoa."],
-		["Norb", "You're at WAR. There's a BOARD."], ["Sheldon", "I put one gnome out, in 1986. She put out one flamingo. So I put out two."], ["Rosemary", "He's not much of a talker, dear."], ["Norb", "That's four hundred ORNAMENTS."], ["Rosemary", "He had a lot to say."]])
-	await g.talk([["Norb", "So why don't you just STOP?"], ["Sheldon", "We did. One summer. Nobody came outside."], ["Rosemary", "They had nothing to argue about. Now they're out there every evening. They know each other's names."], ["Norb", "...It's a cover up. It's a cover up for being NICE."]])
+		["Norb", "You're at WAR. There's a board."], ["Sheldon", "I put one gnome out, in 1986. She put out one flamingo. So I put out two."], ["Rosemary", "He's not much of a talker, dear."], ["Norb", "That's four hundred ornaments."], ["Rosemary", "He had a lot to say."]])
+	await g.talk([["Norb", "So why don't you just stop?"], ["Sheldon", "We did. One summer. Nobody came outside."], ["Rosemary", "They had nothing to argue about. Now they're out there every evening. They know each other's names."], ["Norb", "...It's a cover up. It's a cover up for being NICE."]])
 	g.lock()
 	await g.say("Sheldon", "You'll be putting it in that notebook.")
 	var i := await g.ask(["I never saw a THING", "I've got to write SOMETHING"])
 	g.hush()
 	g.loose()
-	await g.talk([["Norb", "I never saw a THING. I'm not even up."], ["Sheldon", "Hm."], ["Rosemary", "That's him being very moved."]] if i == 0 else [["Norb", "\"LAWNS. INCONCLUSIVE.\""], ["Rosemary", "That's very good."], ["Norb", "It's the nicest thing I've ever covered UP."]])
+	await g.talk([["Norb", "I never saw a THING. I'm not even up."], ["Sheldon", "Hm."], ["Rosemary", "That's him being very moved."]] if i == 0 else [["Norb", "\"LAWNS. INCONCLUSIVE.\""], ["Rosemary", "That's very good."], ["Norb", "It's the nicest thing I've ever covered up."]])
 	put("truce", 1)
 	Sound.play("win")
 	await g.talk([["Rosemary", "We made something, for whoever caught us. It's been in the drawer since 1991."], ["Sheldon", "She did her half. I did mine."]])

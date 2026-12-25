@@ -52,6 +52,7 @@ func _table() -> void:
 		p._mark_paths()
 	for who: String in ROUND:
 		_put(who, ROUND[who][0], ROUND[who][1], ROUND[who][2], "sit")
+	if s.now.id == "rs_table" and ROUND.keys().all(func(q: String) -> bool: return G.did("rs_met_" + q)): _all_met() # he's come back to it
 
 
 func _met(who: String, lines: Array) -> void:
@@ -61,11 +62,14 @@ func _met(who: String, lines: Array) -> void:
 	Sound.play("item", -5.0)
 	for q: String in ROUND:
 		if not G.did("rs_met_" + q): return
-	s.now["goal"] = "Start the game"
-	s.now["sub"] = "Nobody can lie while they're in character. It's in the RULES."
-	s.now["at"] = "rs_table"
+	_all_met()
 	g.ui.goal(s.now.goal, s.now.sub)
 	await talk([["Norb", "Everybody got a character? Everybody happy? DON'T answer that."]])
+
+
+func _all_met() -> void:
+	s.now["goal"] = "Start the game"
+	s.now["sub"] = "Nobody can lie while they're in character. It's in the RULES."
 
 
 # ================================================================ everybody else in the quest
@@ -205,7 +209,7 @@ func steps() -> Array:
 		"on": {
 			"@Kiran": func() -> void: await _met("Kiran", [["Norb", "Who are you playing?"], ["Kiran", "I'm a chair."], ["Norb", "You can't be a CHAIR."], ["Kiran", "Page two hundred and six, man. \"Animated Furniture.\" Four hundred hit points. Can't be frightened. Can't be surprised. Never has to sleep."], ["Norb", "What can it DO?"], ["Kiran", "You can sit on it."], ["Norb", "..."], ["Norb", "That's the best character anybody's ever brought to this table. I HATE it."]]),
 			"@Mrs. Hendershot": func() -> void: await _met("Mrs. Hendershot", [["Norb", "And you, Mrs. Hendershot? A nice cleric? A lady with a harp?"], ["Mrs. Hendershot", "I'm Skullcrusher."], ["Norb", "..."], ["Mrs. Hendershot", "I was raised by wolves. Then I ate the wolves."], ["Norb", "It says here you've got NINE axes."], ["Mrs. Hendershot", "One for each day of the week, dear. And two for best."]]),
-			"@Brad": func() -> void: await _met("Brad", [["Brad", "I'm Brad."], ["Norb", "No. Who are you in the GAME?"], ["Brad", "Brad. He's an accountant. He's level one. He doesn't believe in magic, because it isn't REAL."], ["Norb", "You're in a world with a DRAGON in it."], ["Brad", "Allegedly."]]),
+			"@Brad": func() -> void: await _met("Brad", [["Brad", "I'm Brad."], ["Norb", "No. Who are you in the game?"], ["Brad", "Brad. He's an accountant. He's level one. He doesn't believe in magic, because it isn't REAL."], ["Norb", "You're in a world with a DRAGON in it."], ["Brad", "Allegedly."]]),
 			"@Sheriff Buckley": func() -> void: await _met("Sheriff Buckley", [["Sheriff Buckley", "I'm a thief."], ["Norb", "AHA!"], ["Sheriff Buckley", "In the GAME, Norbert."], ["Norb", "...What's his name?"], ["Sheriff Buckley", "Not The Sheriff."], ["Norb", "His NAME."], ["Sheriff Buckley", "That's it. That's what it says on the sheet. \"Not The Sheriff.\" So nobody suspects."], ["Norb", "He's still wearing the HAT."], ["Sheriff Buckley", "It's a disguise."]]),
 			"rs_table": func() -> void:
 				if G.did("rs_begun"): return
@@ -249,7 +253,7 @@ func steps() -> Array:
 			"rs_statue": func() -> void: await talk([["Norb", "\"TO THE STRANGER. WHOEVER HE IS. NICE HAT.\" The villagers put it up. I had nothing to DO with it."]]),
 			"@The Old Man (Norb)": _old_man})},
 
-	{"id": "rs_river", "aside": true, "no_cases": true, "place": "quest", "back": "village", "hour": 16.0, "goal": "Cross the Sticky River", "sub": "It's wide. It's brown. It's fizzing a bit.", "at": "@The Troll (Norb)", "need": ["rs_crossed"], "tick": tick,
+	{"id": "rs_river", "aside": true, "no_cases": true, "place": "quest", "back": "village", "hour": 16.0, "goal": "Cross the Sticky River", "sub": "It's wide. It's brown. It's fizzing.", "at": "@The Troll (Norb)", "need": ["rs_crossed"], "tick": tick,
 		"cast": folk,
 		"on": _with(talkers, {"@The Troll (Norb)": _troll,
 			"rs_river": func() -> void: await talk([["Norb", "The Sticky River. Nobody knows how deep it is. Nobody knows where it comes from."], ["The Chair", "I knocked my soda over, man. Sorry."], ["Norb", "It comes from the CHAIR."]])})},
@@ -292,7 +296,7 @@ func steps() -> Array:
 			"rs_disc": func() -> void: await talk([["Norb", "Mirror, mirror, on the... leaning on the other mirror. Show me a LIAR."], ["Norb", "It's showing me a tall man with all his own teeth. It's not WARMED UP yet."], ["Norb", "I'll question them. Here. In front of it."]]),
 			"@Skullcrusher": func() -> void: await _asked("@Skullcrusher", [["Norb", "Skullcrusher. Look in the mirror. Have you ever taken something that wasn't yours?"], ["Skullcrusher", "I took a village once."], ["Norb", "From MY HOUSE."], ["Skullcrusher", "...I read your mail, dear. All of it. Since 1991."], ["Norb", "WHAT?"], ["Skullcrusher", "I steam it. You write a lovely letter to the cereal people."], ["Norb", "The mirror's not cracked. She MEANS it."]]),
 			"@Brad, level one": func() -> void: await _asked("@Brad, level one", [["Norb", "Brad the accountant. The mirror sees ALL. What are you hiding?"], ["Brad, level one", "Nothing."], [null, "tick"], ["Norb", "It TICKED. That's a warning tick."], ["Brad, level one", "..."], ["Brad, level one", "I own a fedora."], ["Norb", "..."], ["Brad, level one", "It's in a box. I've only tried it ON. In the CAR."], ["Norb", "...How did it feel?"], ["Brad, level one", "Like coming home."], ["Norb", "I'll never speak of it. Except constantly."]]),
-			"rs_chair": func() -> void: await _asked("rs_chair", [["Norb", "Chair. Where were you on Friday night?"], ["The Chair", "Under somebody."], ["Norb", "What's your SECRET?"], ["The Chair", "Man. Okay. You know the tinfoil I sell you? The military stuff?"], ["Norb", "The Shield Nine."], ["The Chair", "It's from the grocery store. I take it out of the box."], ["Norb", "...That's why the SANDWICHES tasted right."]]),
+			"rs_chair": func() -> void: await _asked("rs_chair", [["Norb", "Chair. Where were you on Friday night?"], ["The Chair", "Under somebody."], ["Norb", "What's your secret?"], ["The Chair", "Man. Okay. You know the tinfoil I sell you? The military stuff?"], ["Norb", "The Shield Nine."], ["The Chair", "It's from the grocery store. I take it out of the box."], ["Norb", "...That's why the SANDWICHES tasted right."]]),
 			"@Not The Sheriff": func() -> void:
 				if not (G.did("rs_asked_@Skullcrusher") and G.did("rs_asked_@Brad, level one") and G.did("rs_asked_rs_chair")):
 					await talk([["Not The Sheriff", "I'll go last. I've got a... I'm guarding this bit of wall."]])
@@ -311,7 +315,7 @@ func steps() -> Array:
 			g.ui.fade(0.0, 0.6)
 			await g.wait(0.7)
 			await say("Norb", "It's down to one roll. Nineteen years, and it's down to one roll. Nothing but a TWENTY kills the dragon.")
-			await say("Norb", "And I haven't got Old Twenty. I've got THIS. It's beige.")
+			await say("Norb", "And I don't have Old Twenty. I've got THIS. It's beige.")
 			await say("Brad", "What if it's not a twenty?")
 			await say("Norb", "Then the dragon wins. Everybody's dead. The village, the barmaid, the chair. It's the RULES.")
 			g.hush()
@@ -343,8 +347,8 @@ func _chat(who: String) -> void:
 	match who:
 		"Skullcrusher": await talk([[["Skullcrusher", "Can I hit something yet, dear?"], ["Norb", "SOON."]], [["Skullcrusher", "I've named all the axes. This one's Keith."]], [["Skullcrusher", "What's my charisma?"], ["Norb", "Four."], ["Skullcrusher", "I'll take it out of somebody ELSE."]]][n % 3])
 		"Brad, level one": await talk([[["Brad, level one", "Can I claim this as a business trip?"]], [["Brad, level one", "There's no way a village this size supports a tavern. Who's the CUSTOMER?"], ["Norb", "YOU ARE, Brad."]], [["Brad, level one", "I'd like to roll to not believe in this."], ["Norb", "You rolled a three."], ["Brad, level one", "...It's quite well lit, for a dream."]]][n % 3])
-		"Not The Sheriff": await talk([[["Not The Sheriff", "Evening. I'm a criminal."], ["Norb", "I KNOW. You keep saying."]], [["Not The Sheriff", "I picked a lock back there. Then I locked it again. You can't be too careful."]], [["Not The Sheriff", "I've stolen nine gold pieces."], ["Norb", "From WHO?"], ["Not The Sheriff", "I've left a receipt."]]][n % 3])
-		_: await talk([[["The Chair", "I'm good, man. I'm just sitting."], ["Norb", "You're being SAT ON. It's different."]], [["Norb", "How are you even WALKING?"], ["The Chair", "Page two oh seven."]], [["The Chair", "Does anybody want to sit down? It's kind of my whole deal."]]][n % 3])
+		"Not The Sheriff": await talk([[["Not The Sheriff", "Evening. I'm a criminal."], ["Norb", "I KNOW. You keep saying."]], [["Not The Sheriff", "I picked a lock back there. Then I locked it again. You can't be too careful."]], [["Not The Sheriff", "I've stolen nine gold pieces."], ["Norb", "From who?"], ["Not The Sheriff", "I've left a receipt."]]][n % 3])
+		_: await talk([[["The Chair", "I'm good, man. I'm just sitting."], ["Norb", "You're being SAT ON. It's different."]], [["Norb", "How are you even walking?"], ["The Chair", "Page two oh seven."]], [["The Chair", "Does anybody want to sit down? It's kind of my whole deal."]]][n % 3])
 	if id == "rs_plates" and stood.has(who): await talk([["Norb", "STAY there."]])
 
 
@@ -576,7 +580,7 @@ func _dragon() -> void:
 	d.scale = Vector3(1.15, 0.45, 1.15)
 	for who: String in PARTY: g.place.folk[who].pose = "panic"
 	await g.wait(0.9)
-	await say("Mom", "There. Mind, the plate's hot.")
+	await say("Mom", "There. Careful, hon. The plate's hot.")
 	for who: String in PARTY: g.place.folk[who].pose = "stand"
 	await say("Norb", "MOTHER! You put it on the DRAGON!")
 	await say("Mom", "Is that my oven mitt?")
@@ -611,7 +615,7 @@ func _last_roll() -> void:
 	await g.wait(0.8)
 	await say("Norb", "That's a ONE. I've never rolled a one. Old Twenty never... I've never rolled anything but...")
 	await say("Norb", "...Well. That's it. That's the rules. Everybody's...")
-	await say("Mrs. Hendershot", "I haven't got my good glasses, dear. But that looks like a twenty to me.")
+	await say("Mrs. Hendershot", "I don't have my good glasses, dear. But that looks like a twenty to me.")
 	await say("Norb", "What? No. It's a...")
 	await say("Kiran", "I'm the closest. I'm a chair. Chair says twenty.")
 	await say("Sheriff Buckley", "I'm an officer of the law, Norbert. I'll put it in writing. That's a twenty.")
@@ -774,10 +778,10 @@ class Battle extends Mini:
 	## Take turns. Say what you do. The Basement Master decides what happens, and nobody's allowed to die.
 	const HEROES := [
 		{"n": "THE STRANGER", "c": "3a3440", "hp": 30, "moves": [["MAIL ORDER KATANA", "One big hit.", 9, "\"It's folded a THOUSAND times. The receipt says so.\""], ["WELL, ACTUALLY", "Bores all of them a bit.", -5, "\"The sting is, they KNOW he's right.\""]]},
-		{"n": "SKULLCRUSHER", "c": "8a5a3a", "hp": 40, "moves": [["CRUSH SKULL", "A very big hit.", 14, "\"She's HUMMING while she does it.\""], ["A NICE CUP OF TEA", "Everybody feels better.", 99, "\"There's a biscuit. Plus eight.\""]]},
+		{"n": "SKULLCRUSHER", "c": "8a5a3a", "hp": 40, "moves": [["CRUSH SKULL", "A very big hit.", 14, "\"She's HUMMING while she does it.\""], ["A NICE CUP OF TEA", "Everybody feels better.", 99, "\"There's a cookie. Plus eight.\""]]},
 		{"n": "BRAD", "c": "e8e8ee", "hp": 18, "moves": [["AUDIT", "Hurts more than it looks.", 7, "\"They kept no RECORDS. They're FINISHED.\""], ["DOESN'T BELIEVE IN IT", "Its next go does nothing.", 50, "\"You can't be bitten by an ALLEGATION.\""]]},
 		{"n": "NOT THE SHERIFF", "c": "2a2a34", "hp": 26, "moves": [["SNEAK ATTACK", "Enormous. Or nothing.", 0, ""], ["PARKING TICKET", "A hit, and it misses a go.", 51, "\"Forty gold. Payable at the DESK.\""]]},
-		{"n": "THE CHAIR", "c": "a8743a", "hp": 60, "moves": [["BE SAT ON", "One of us gets a proper rest.", 98, "\"Oh, that's LOVELY. That's lumbar.\""], ["BE A CHAIR", "It'll trip over him.", 6, "\"It never SAW him. It just thought, 'chair'.\""]]}]
+		{"n": "THE CHAIR", "c": "a8743a", "hp": 60, "moves": [["BE SAT ON", "One of us gets a REAL rest.", 98, "\"Oh, that's LOVELY. That's lumbar.\""], ["BE A CHAIR", "It'll trip over him.", 6, "\"It never SAW him. It just thought, 'chair'.\""]]}]
 	const BITES := {"badgers": ["The badger bites %s. It's not even ANGRY. It's just thorough.", "The badger does paperwork at %s.", "The badger stands on %s's foot, and doesn't say sorry.", "The badger tells %s about its week."],
 		"dragon": ["Mittens breathes fire on %s. It's more of a warm draft.", "Mittens CLAPS on %s. With the thumb.", "Mittens takes %s's tray out of the oven too early.", "Mittens looks at %s like a dad."]}
 	var foe := "badgers"

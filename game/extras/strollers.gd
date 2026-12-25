@@ -139,6 +139,7 @@ func _step(g: Game, dt: float) -> void:
 		var pace: float = folk[who].speed
 		q.position += d.limit_length(minf(d.length(), pace * dt))
 		q.speed = pace
+		q.set_meta("out", true)
 		q.turn(atan2(d.x, d.z))
 
 

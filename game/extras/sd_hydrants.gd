@@ -4,7 +4,8 @@ extends RefCounted
 ## the dots are a face with one eye. So he works out where the other eye goes, and waits there. SPOILERS: docs/spoilers/sides-SPOILERS.md
 ##
 ## Where they are only makes a face on the map, which is seen from the corner (Atlas.spot), so if a street moves, work them out again.
-## Sides.sub("sd_hydrants"): f {n: 1} (found), t (when he last found one), eye (what he painted, 1 to 3), told, r (how many reports he's had).
+## Sides.sub("sd_hydrants"): f {n: 1} (found), t (when he last found one), eye (what he painted, 1 to 3), told, r (how many reports he's had),
+## hand (which one he left his hand on, from 1).
 
 const SIDE := {"id": "sd_hydrants", "n": 2, "title": "Somebody's Painting The Hydrants", "sticker": "eye",
 	"lead": "It's a DUCK. It was a fire hydrant YESTERDAY. There's paint on the road, and it goes on. So there's MORE of them.",
@@ -20,7 +21,7 @@ const ALL := [
 	[-7.4, 24.0, "Farm Lane", "bee", "It's a bee. It's wearing SHOES. Only the one pair. I don't know what the other legs are supposed to DO.", "Farm Lane, near ours: a bee, in shoes. One pair."],
 	[-0.6, -6.0, "Farm Lane", "space", "It's an ASTRONAUT. There's a flag on the arm. It isn't OUR flag. It's got a hydrant on it.", "Farm Lane, in the middle: an astronaut. Not one of ours."],
 	[-7.4, -30.0, "Farm Lane", "cat", "It's a cat. It's got one ear up. It can hear something. It won't say WHAT.", "Farm Lane, at the top: a cat, listening."],
-	[-74.0, -19.4, "Syrup Street", "penguin", "A PENGUIN. In a bow tie. On a Thursday. He's overdressed, and he KNOWS it.", "Syrup Street: a penguin, in a bow tie."],
+	[-74.0, -19.4, "Syrup Street", "penguin", "A PENGUIN. In a bow tie. At nine in the MORNING. He's overdressed, and he KNOWS it.", "Syrup Street: a penguin, in a bow tie."],
 	[-62.6, 22.0, "Whisk Lane", "sheriff", "That's the SHERIFF. That's his mustache. It's the first time I've ever seen him stand up STRAIGHT.", "Whisk Lane: the Sheriff. It's very like him."],
 ]
 const EYE := [-55.6, -47.4] # the hydrant that's always been there, on Butter Street
@@ -30,7 +31,7 @@ const HOMES := ["b1", "b2", "b4", "b5"] # hers is the first of these that's ther
 const EYES := ["An eye. WINKING.", "A man in a very good hat", "Somebody small and green, waving"]
 const KINDS := ["", "wink", "hat", "zib"]
 const DONE_IT := [
-	[["Gladys", "Winking. That's sassy. She'll like that."], ["Norb", "It's not sassy. It's a SIGNAL. It means \"I know, and I know you know.\""], ["Gladys", "That's what sassy IS, son."]],
+	[["Gladys", "Winking. That's sassy. She'll like that."], ["Norb", "It's not sassy. It's a SIGNAL. It means \"I know, and I know you know.\""], ["Gladys", "That's what sassy IS, rookie."]],
 	[["Gladys", "Is that you?"], ["Norb", "It's a man in a HAT. It could be anybody."], ["Gladys", "He's got your chins."], ["Norb", "...He's got my BEARING."]],
 	[["Gladys", "Who's that, then?"], ["Norb", "I'm not at liberty to say. He's got a nice WAVE, though."], ["Gladys", "He's missing a finger."], ["Norb", "He ISN'T."]],
 ]
@@ -51,7 +52,7 @@ const REPORTS := [
 	["\"Man with a ladder. He goes one way, and he comes back the other way. He's never once gone UP it.\"", "I KNOW. I've got a whole folder on him."],
 	["\"Coat. That's you. Walked past. Looked at my window. Pretended to look at a bird.\"", "There WAS a bird."],
 	["\"The lady across the street waters her plants. They're plastic. She TALKS to them.\"", "...Leave that one out. That one's hers."],
-	["\"The same dog went by four times. It's one dog. I checked its ears.\"", "Or it's four dogs, with ONE set of ears."],
+	["\"The same dog went by four times. It's one dog. It's got the one bent ear.\"", "Or it's four dogs, with ONE set of ears."],
 	["\"My brother says he can see the pond from here. You can't. I didn't tell him.\"", "You'll go FAR."],
 	["\"The cast comes off on Friday. I can go down and look at them all.\" I don't know. What if they're only hydrants?", "They're the BACKS of hydrants, from down here. You've got the good side."],
 ]
@@ -114,6 +115,7 @@ static func people(p: Place) -> void:
 	if p.key != "pudding" or G.hero != "Norb" or Sides.at(SIDE.id) == Sides.NONE or p.things.has(name_of(0)): return
 	for i in ALL.size(): p.put("sd_hydrant", ALL[i][0], ALL[i][1], 25, {"k": ALL[i][3]}, {"id": name_of(i), "name": "A fire hydrant", "reach": 1.3})
 	_eye(p)
+	_hand(p)
 
 
 static func _eye(p: Place) -> void:
@@ -136,6 +138,9 @@ static func use(s: Story, id: String) -> bool:
 		else: g.bark(Fresh.of(["It's a hydrant. It's red. It's not trying to be ANYTHING.", "This one's plain. That's either nothing, or it's NEXT."]))
 		return true
 	var i := int(id.trim_prefix("sd_hy"))
+	if i == hand():
+		g.bark("It's still got my hand on it. She left it on. It's the most FAMOUS I've ever been." if eye() else Fresh.of(["I'm standing in front of it. Casually. Until everybody's gone.", "It's still my hand. I was hoping it'd be somebody ELSE'S by now."]))
+		return true
 	if Sides.at(SIDE.id) == Sides.DONE or found(i):
 		g.bark(Fresh.of(["I've got this one down already.", "It hasn't moved. I'd KNOW.", "Whoever did this did the BACK as well. Nobody does the back."]))
 		return true
@@ -149,10 +154,26 @@ static func use(s: Story, id: String) -> bool:
 		await g.talk([["Norb", ALL[i][4]], ["Norb", "That's SIX. And there's no more paint on the road."], ["Norb", "Hold on. They're not just anywhere. They're... I need to look at my MAP."]])
 		Sides.found(g, SIDE.id, "Six of them. They make something, on the map.")
 		if Sides.frame().z > 0.0: await g.play(Atlas.new())
+	elif how_many() == 4 and not sub().has("hand"): # he leans on it, to think
+		sub()["hand"] = i + 1
+		Sound.play("squeak")
+		_hand(g.place)
+		await g.talk([["Norb", ALL[i][4]], ["Norb", "That's four. I'm leaning on this one, to think."], ["Norb", "..."], ["Norb", "It's WET."], ["Norb", "That's my HAND. That's all five of them, clear as a bell. I've been careful about those since 2009."],
+			["Norb", "I can't wipe it off. That's TAMPERING. I can't leave it. That's a CONFESSION."], ["Norb", "I'll have to solve it before anybody LOOKS."]])
+		Sides.found(g, SIDE.id, "Four on the map. One of them's got my hand on it.")
 	else:
 		g.bark(ALL[i][4])
 		Sides.found(g, SIDE.id, "%d on the map." % how_many())
 	return true
+
+
+static func hand() -> int: return int(sub().get("hand", 0)) - 1
+
+static func _hand(p: Place) -> void:
+	if hand() < 0 or not p.things.has(name_of(hand())) or p.has_meta("sd_hand"): return
+	var n := Kit.prop("sd_hand")
+	p.things[name_of(hand())].node.add_child(n)
+	p.set_meta("sd_hand", n)
 
 
 static func _wait(s: Story) -> void:
@@ -180,11 +201,11 @@ static func _wait(s: Story) -> void:
 	g.cam(at + Vector3(0, 0.5, 0), 7.0)
 	g.ui.fade(0.0, 0.8)
 	await g.wait(0.9)
-	await g.talk([["Norb", "(Somebody's coming. They've got a LADDER.)"], ["Gladys", "Hold this, would you, son?"], ["Norb", "...You KNEW I was there?"], ["Gladys", "I'm ninety-one, I'm not deaf. You were humming."],
+	await g.talk([["Norb", "(Somebody's coming. They've got a LADDER.)"], ["Gladys", "Hold this, rookie. Not like that. Like you mean it."], ["Norb", "...You KNEW I was there?"], ["Gladys", "I'm ninety-one, I'm not deaf. You were humming."],
 		["Norb", "It's YOU. You're the one who's painting the hydrants."], ["Gladys", "They're my hydrants."], ["Norb", "They make a FACE. On the map. It's a signal. Who's it FOR?"],
-		["Gladys", "Tansy, over on Biscuit Street. She's eleven. She came off a trampoline. That's eight weeks in bed, and the bed's by the window."],
+		["Gladys", "Tansy, over on Biscuit Street. She's ten. She came off a trampoline. That's eight weeks in bed, and the bed's by the window."],
 		["Gladys", "I went up there to see how we'd get her out, if there was ever a fire. So I sat on the end of the bed, and I said, what can you see from here?"], ["Gladys", "And she said, \"Hydrants.\""], ["Norb", "..."], ["Gladys", "Well. That's MY department."],
-		["Norb", "You did six of these. In the dark. Up a LADDER."], ["Gladys", "They're two feet tall, son. The ladder's to sit on."],
+		["Norb", "You did six of these. In the dark. Up a LADDER."], ["Gladys", "They're two feet tall, rookie. The ladder's to sit on."]] + ([] if hand() < 0 else [["Gladys", "And you'll be the one who patted my %s." % ["duck", "bee", "astronaut", "cat", "penguin", "Sheriff"][hand()]], ["Norb", "I was LEANING. It was an ACCIDENT."], ["Gladys", "I've left it on. It looks like somebody's fond of it."]]) + [
 		["Gladys", "There's one eye to go, and my hand's stiff. You'd better do it."], ["Norb", "I don't... I'm more of a CHARTS person."], ["Gladys", "She's not going to mark it."]])
 	g.lock()
 	var pick := await g.ask(EYES)
@@ -224,7 +245,7 @@ static func door(s: Story, lot: String) -> bool:
 		await g.talk([["Tansy", "Up HERE! I've got a report!"], ["Tansy", q[0]], ["Norb", q[1]]])
 		return true
 	g.lock()
-	await g.talk([["Tansy", "Up here! At the window! You're COAT!"], ["Norb", "I'm WHAT?"], ["Tansy", "In my log! \"Coat. 2:14. Stood by the duck for a long time. Took his hat off to it.\""], ["Tansy", "\"Coat. 2:31. Went the wrong way. Came back. Pretended he MEANT to.\""],
+	await g.talk([["Tansy", "Up here! At the window! You're COAT!"], ["Norb", "I'm WHAT?"], ["Tansy", "In my log! \"Coat. 2:14. Stood by the duck for a long time. Took his hat off to it.\""], ["Tansy", "\"Coat. 2:31. Went the wrong way. Came back. Pretended he MEANT to.\""]] + ([] if hand() < 0 else [["Tansy", "\"Coat. 2:40. Hid one hand in his pocket. Waved with the other one. Nobody was there.\""]]) + [
 		["Norb", "...You keep a LOG?"], ["Tansy", "I've got eight weeks! I've done five! I've got every car on this street!"], ["Norb", "What do you put when nothing happens?"], ["Tansy", "\"Nothing.\" And the time."], ["Norb", "..."], ["Norb", "That's the most important KIND."],
 		SEEN[eye() - 1], ["Tansy", "It's got both its EYES now! It's a FACE! Who did it?"], ["Norb", "The Department."], ["Tansy", "...Wow."],
 		["Tansy", "Mom says it isn't good for me. Looking out of a window all day, writing things down."], ["Norb", "My mom says that."], ["Tansy", "How old are YOU?"], ["Norb", "That's classified."], ["Norb", "Look. You ought to have this."]])
@@ -263,6 +284,13 @@ static func _dot(a: Atlas, at: Vector2) -> void:
 # ================================================================ what they look like
 
 static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
+	if kind == "sd_hand": # his, in somebody else's paint
+		m.size = Vector3.ZERO
+		var ink := Color("3a3f6a")
+		m.ball(Vector3(0.01, 0.4, 0.135), Vector3(0.05, 0.05, 0.02), ink, 0, 0, 6, 10)
+		for i in 4: m.bar(Vector3(-0.026 + i * 0.024, 0.43, 0.14), Vector3(-0.044 + i * 0.036, 0.505 - absf(i - 1.5) * 0.012, 0.142), 0.01, ink, 0, 0, 5)
+		m.bar(Vector3(0.045, 0.4, 0.135), Vector3(0.095, 0.44, 0.115), 0.011, ink, 0, 0, 5)
+		return true
 	if kind == "sd_steps":
 		m.size = Vector3(0.5, 1.2, 0.6)
 		var c := Color("c8a878")
@@ -364,6 +392,7 @@ static func robot(g: Game) -> void:
 	if eye(): bad.call("it's done before it's begun")
 	for i in ALL.size():
 		await s.use(name_of(i))
+		if hand() != (3 if i > 2 else -1) or g.place.has_meta("sd_hand") != (i > 2): bad.call("his hand's on the wrong one")
 		if how_many() != i + 1: bad.call("number %d doesn't count" % i)
 		await s.use(name_of(i))
 		if how_many() != i + 1: bad.call("number %d counts twice" % i)

@@ -18,7 +18,7 @@ const RANKS := [
 const GOLD := Color("ffd05a")
 const HATS := [["cr_press", "The Press Hat", "There's a card in the band. It says PRESS. People tell you things. Mostly the time.", "won"]]
 const HELLO := {
-	2: ["Aren't you the one with the folder?", "Found anything good today?", "My cousin says you found something out. Good for you, dear.", "You're the detective. From Spoon Lane."],
+	2: ["Aren't you the one with the folder?", "Found anything good today?", "My cousin says you found something out. Good for you, dear.", "You're the detective. From Maple Street."],
 	4: ["I read about you. I cut it out, and put it on the fridge.", "They spelled your name right, in the Post. They never spell mine right.", "You look taller in the paper.", "I had a mystery once. I should've called you."],
 	6: ["Ask him. He'd know.", "If you say it was the wind, then it was the wind.", "We've started locking the door. And then we thought, well, he'd find out who.", "My boy wants to be you for Halloween. He's got the hat."],
 }
@@ -99,11 +99,6 @@ static func close(s: Story, c: Dictionary, first: bool) -> void:
 	Sound.play("win")
 	await s.g.play(Card.new(o))
 	if o.rank > 0: s.g.bark(RANKS[o.rank][3])
-
-
-## What the file says it pays, before he's closed it.
-static func offer(id: String) -> String:
-	return "Pays %d point%s, 1 more for a first try." % [pays(id), "" if pays(id) == 1 else "s"]
 
 
 ## The end of a chapter. He never sees who does it.

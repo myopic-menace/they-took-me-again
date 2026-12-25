@@ -16,16 +16,16 @@ const ITEMS := {
 	"ticket": ["Waiting room ticket", "Number 812,556,071. Now serving: 4."],
 	"disguise": ["Eyestalk headband", "$6.99 at the gift shop. \"LOOK LIKE A LOCAL!\""],
 	"foil": ["Tinfoil hat", "Heavy duty. The store brand lets thoughts through."],
-	"file": ["Subject file: NORBERT", "Purpose: ENRICHMENT. Sponsor: B.P. ...British Petroleum?!"],
+	"file": ["Subject file: NORBERT", "Purpose: ENRICHMENT. Sponsor: B.P. ...BIG PASTA?!"],
 	"card": ["Laminated business card", "\"BUREAU OF NOT ALIENS. WE WEREN'T HERE.\""],
-	"mouse": ["My mouse", "Returned. Cleaned. It smells of nothing, and it's never clicked better."],
+	"mouse": ["My mouse", "Returned. Cleaned. It smells like nothing, and it's never clicked better."],
 	"meatloaf": ["Emergency meatloaf", "Mom packed it. It has a half-life."],
 	"pumpkey": ["Pump key", "Found under forty thousand socks. It was on a hook the whole time. A SOCK hook."],
 	"postcard": ["Kevin's postcard", "\"Running late.\" No stamp. It's from the Moon. How much IS that?"],
 	"form": ["Form 88-B, signed", "Signed by everyone in Pudding Falls. One of them drew a horse."],
 	"cellkey": ["Key to the cell", "It's got a tag. \"KEY TO THE CELL\". That's not a clue. That's a CONFESSION."],
 	"libkey": ["Library key", "It was in a rock. It's due back in 1997."],
-	"boothkey": ["Projection booth key", "It smells of corn. Just corn. No pop."],
+	"boothkey": ["Projection booth key", "It smells like corn. Just corn. No pop."],
 	"transkey": ["Transmitter room key", "It hums. It's humming the ACCORDION one."],
 	"barnkey": ["Circuit Barn key", "It was by the dish. It gets a better signal there."],
 	"lylekey": ["Barber shop key", "There's one hair on it. It's not mine. I CHECKED."],
@@ -53,7 +53,7 @@ const CLUES := {
 const THOUGHTS := [
 	["gnomes", "cows", "tidy", "The gnomes, the cows. It's not an attack. They're TIDYING. Somebody up there likes things neat."],
 	["pants", "kindness", "care", "Pressed pants, kind experiments. These are the politest kidnappers in the galaxy."],
-	["tupperware", "file", "bp", "B.P. isn't British Petroleum. B.P. is on the TUPPERWARE. Barb. Plunkett."],
+	["tupperware", "file", "bp", "B.P. isn't Big Pasta. B.P. is on the TUPPERWARE. Barb. Plunkett."],
 	["trophy", "phone", "thursday", "Thursday is bowling night. The calls are on Thursday. Mom isn't calling FROM the lanes. She's calling AHEAD."],
 	["beige", "trophy", "nothing", "\"Nothing happened\" in 1989, and there's a team photo of it happening. Mom's in the front row."],
 	["steve", "apology", "steveguy", "Same handwriting. Regular Steve made the \"sorry\" sign. Regular Steve is not regular."],
@@ -99,6 +99,7 @@ var daily := {} # daily.gd: the calendar's page, and how many he's done
 
 
 func wipe() -> void:
+	due = false
 	step = 0
 	step_id = ""
 	flags = {}
@@ -138,18 +139,29 @@ const KEPT := ["step", "step_id", "flags", "items", "clues", "thoughts", "photos
 var _told := -INF # when he was last told it isn't saving
 
 
+## A save that's waiting for a scene to be over. See save().
+var due := false
+
+
 ## False if it couldn't be written. The one before is still there, then.
-func save() -> bool:
+## While he's playing it waits till nothing's going on (Game._process writes it, and Game.midway() says when): in the middle of a scene,
+## what he has done would be in it and what he gets for it wouldn't, and that would be gone for good if he quit there.
+## "now" is for the start of a step, and for leaving.
+func save(now := false) -> bool:
+	if not now and Game.me and Game.me.playing and (due or not Game.me.at_a_page()):
+		due = true
+		return true
+	due = false
 	var at: Array = Game.me.standing() if Game.me and special == "" else []
 	if not at.is_empty(): stood = at # in the middle of something, the last place he stood will do
 	var d := {}
 	for k: String in KEPT:
 		d[k] = get(k)
 	var kept := Disk.write(path, JSON.stringify(d), whole)
-	var now := Time.get_ticks_msec() / 1000.0
+	var at_ := Time.get_ticks_msec() / 1000.0
 	if kept: _told = -INF
-	elif now - _told > 240.0:
-		_told = now
+	elif at_ - _told > 240.0:
+		_told = at_
 		if Game.me: Game.me.ui.toast("The game couldn't be saved", "The disk may be full. It keeps trying, and your last save is safe.", UI.AMBER)
 	return kept
 
@@ -179,6 +191,7 @@ func saved(from := path) -> Dictionary:
 
 ## Finished with it: the spares go too, or it would come back.
 func forget(which := path) -> void:
+	if which == path: due = false
 	for end: String in Disk.SPARES:
 		if FileAccess.file_exists(which + end):
 			DirAccess.remove_absolute(which + end)

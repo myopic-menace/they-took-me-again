@@ -17,7 +17,7 @@ const FACTS := [
 	"Wrapping paper is sold by the yard and regretted by the FOOT.",
 	["mall", "The first arcade game was in a bar in 1972. It broke in two weeks. It was too full of QUARTERS."],
 	["mall", "Raccoons can remember how to open a lock for three years. I can't remember my LOCKER."],
-	"A pigeon can tell a Monet from a Picasso. They've TESTED it. Nobody's asked the pigeon which one it likes.",
+	"A quarter's got a hundred and nineteen ridges on it. A dime's got a hundred and eighteen. And the dime KNOWS.",
 	"The first lawn mower was invented by a man who trimmed carpets. He looked outside and thought, \"That. But BIGGER.\"",
 	"Receipts fade. It's the heat. In five years nobody'll be able to prove I bought ANYTHING.",
 ]
@@ -34,7 +34,7 @@ const PER := {"invaders": 250, "raccoon": 100, "tax": 200, "lawn": 120, "pigeon"
 const PRIZES := [
 	["ring", 25, "A spider ring", "It's a spider. It's a RING. It fits my smallest finger, up to the first knuckle."],
 	["comb", 65, "One comb", "I'm keeping it in the wrapper. It's worth more if it's never seen a BEARD."],
-	["specs", 110, "X-ray glasses", "I can see right through these. That's how you know they're fakes. Or that they WORK."],
+	["specs", 110, "X-ray glasses", "I can see right through these. So they're fakes. Or they WORK."],
 	["hand", 180, "A sticky hand", "It's on the ceiling. It's stuck to the ceiling. It's the best four seconds I've had all YEAR."],
 	["crown", 300, "The Ticket Crown", ""],
 	["radio", 9000000, "One radio", ""],
@@ -42,7 +42,7 @@ const PRIZES := [
 const NORB := {
 	"record": ["That's my best. That's my best EVER. Is anybody WRITING this DOWN?", "New record. My thumbs have gone numb. It's a GOOD numb.", "Look at that. That's a number I MADE."],
 	"close": ["%d short. That's NOTHING. That's one more go.", "I was %d away. I could SMELL it.", "%d points. I had it. The machine FLINCHED."],
-	"else": ["I was only warming up. In front of everybody.", "The joystick's sticky. Everything's sticky. That's how you know it's REAL.", "It's my thumbs. They've been in my POCKETS.", "It ate my quarter, and then it ate ME.", "I blinked. That's when they GET you.", "Again. I'm not ANGRY. Again."],
+	"else": ["I was only warming up. In front of everybody.", "The joystick's sticky. Everything's sticky. It's all one big piece of EVIDENCE.", "It's my thumbs. They've been in my POCKETS.", "It ate my quarter, and then it ate ME.", "I blinked. That's when they GET you.", "Again. I'm not ANGRY. Again."],
 }
 const JOB_EVERY := 600.0
 
@@ -162,8 +162,8 @@ static func hello(s: Story, who: String) -> bool:
 	if who == "Mom" and G.special == "" and G.hero == "Norb" and box().has("news") and not s.now.has("no_cases"):
 		var id: String = box().news
 		box().erase("news")
-		await s.g.talk([["Mom", "I popped by the arcade, hon. Somebody'd been on my machine."], ["Norb", "Which... which machine?"], ["Mom", "%s. They did very WELL." % str(BOARDS[id][1]).capitalize()], ["Norb", "And you left it alone."], ["Mom", "Oh, I had a quarter in my pocket, sweetie."]] if int(sub("times").get(id, 0)) < 3
-			else [["Mom", "I had another go at %s." % str(BOARDS[id][1]).capitalize()], ["Norb", "Mother. PLEASE."], ["Mom", "Just the one. If you beat that, honey, it's yours. I've got a casserole on."]])
+		await s.g.talk([["Mom", "I stopped by the arcade, hon. Somebody'd been on my machine."], ["Norb", "Which... which machine?"], ["Mom", "%s. They did very WELL." % str(BOARDS[id][1]).capitalize()], ["Norb", "And you left it alone."], ["Mom", "Oh, I had a quarter in my pocket, sweetie."]] if int(sub("times").get(id, 0)) < 3
+			else [["Mom", "I took another turn at %s." % str(BOARDS[id][1]).capitalize()], ["Norb", "Mother. PLEASE."], ["Mom", "Just the one. If you beat that, honey, it's yours. I've got a casserole in the oven."]])
 		return true
 	return false
 
@@ -178,7 +178,7 @@ static func chat(s: Story, who: String) -> Array:
 
 const JOBS := {
 	"mow": ["mow", "Mrs. Hendershot", "The grass is back. It's always BACK. It's the one thing in this town that never learns.", ["\"Straight lines, Norbert. I've got a RULER.\"", "\"I've put out a few more gnomes. For the COMPANY.\"", "\"My sister's coming. I want it to look like nobody LIVES here.\""]],
-	"fry": ["catch", "Wanda", "", ["Fryer's in one of its moods, hon. Mind your eyebrows.", "It's spitting faster than yesterday. I think it KNOWS you.", "Same as before, sugar. Only more."]],
+	"fry": ["catch", "Wanda", "", ["Fryer's in one of its moods, hon. Watch your eyebrows.", "It's spitting faster than yesterday. I think it KNOWS you.", "Same as before, sugar. Only more."]],
 	"tower": ["stack", "Wanda", "", ["Higher than last time, hon. And quicker. There's a party of six who like to WATCH.", "Same tower. The table's got a wobble on it now.", "You know what to do, sugar. Don't sneeze."]],
 }
 
@@ -218,7 +218,7 @@ static func _counter(s: Story) -> void:
 	var g := s.g
 	if not box().has("radio"):
 		box()["radio"] = true
-		await g.talk([["Norb", "%d tickets. Every one of them EARNED." % tickets()], ["Norb", "The radio's nine million. I've done the sums. I'll be six thousand and FOUR."]])
+		await g.talk([["Norb", "%d tickets. Every one of them EARNED." % tickets()], ["Norb", "The radio's nine million. I've done the math. I'll be six thousand and FOUR."]])
 	var pick := int(await g.play(Counter.new()))
 	if pick < 0: return
 	var p: Array = PRIZES[pick]
@@ -389,7 +389,7 @@ class Raccoon extends Mini:
 				c[1] = true
 				points += 50
 				Sound.play("item", -8.0)
-				_say(Fresh.of(["TRASH!", "Half a burrito. In SPACE.", "Somebody threw this AWAY?", "It's still warm."]))
+				_say(Fresh.of(["TRASH!", "Half a burrito. In SPACE.", "Somebody threw this AWAY?", "It's still warm.", "Somebody's homework. He got a C.", "A boot. There's never TWO."]))
 		cam = lerpf(cam, minf(float(list[on].p.y) - 60.0, cam), 1.0 - exp(-dt * 4.0))
 
 	func _land(i: int) -> void:

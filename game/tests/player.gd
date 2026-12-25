@@ -162,7 +162,6 @@ func _process(_dt: float) -> void:
 		return
 	var to := g.story.goal_id()
 	if part != "" and id == "after": to = g.story.case_id()
-	if id == "dc_siege": to = "dc_pot_in" # nobody nods off next to the coffee
 	var spot: Variant = g.place.things[to].at if g.place.things.has(to) else g.place.spots.get(to)
 	if spot == null:
 		stick(Vector2.ZERO)
@@ -170,7 +169,8 @@ func _process(_dt: float) -> void:
 	var me := g.norb.position
 	if to.begins_with("@") and "{lecture}" in str(g.story.now.get("sub", "")) and (g.near == to or me.distance_to(spot) < 2.2):
 		stick(Vector2.ZERO)
-		if not Input.is_action_pressed("g_lecture"): event("g_lecture", true)
+		var down := "--goes" not in OS.get_cmdline_user_args() or Engine.get_process_frames() % 105 < 90 # with --goes, somebody who holds it in short goes
+		if down != Input.is_action_pressed("g_lecture"): event("g_lecture", down)
 		return
 	if Input.is_action_pressed("g_lecture") and not held.has("g_lecture"): event("g_lecture", false)
 	if to == "cork" and g.near == to and G.thoughts.is_empty(): G.thoughts.append("bp") # it can't do the thinking for itself
