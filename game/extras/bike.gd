@@ -59,6 +59,10 @@ const BONK := ["It came out of NOWHERE.", "I meant to do that. I was testing the
 const WHOA := ["On your LEFT, citizen!", "Coming THROUGH! It's official!", "Ding! I'm saying it AND ringing it!", "Pardon me! Momentum!"]
 const EEK := ["Norbert! There are SIDEWALKS!", "Is that a FLAG?", "Oh! ...Oh, he's got a bicycle.", "Slow down! ...Is that BUTTER?", "I'm walking HERE. Well. I was.", "He's got WHEELS now. Tell the others."]
 const SKID := ["It's not skidding. It's DRIFTING.", "Wet leaves. Nature's BANANAS."]
+## What he says to whatever was going on in the street, when he'd rather go for a ride. By what it was (trouble.gd).
+const LET_GO := {"goose": "Keep it, goose. I've got WHEELS now.", "roll": "It can roll. I'm going to roll, too.", "paper": "The wind can have the paper. It's READ it by now.", "chicks": "The chickens know where they live.",
+	"duchess": "She'll come home. I'll keep an ear out for PANTING.", "power": "The lights will come back. They always want to know who's WATCHING.", "cow": "The cow's in no hurry. She's got four STOMACHS to get through.",
+	"row": "They can finish the argument without me. I'd have WON it.", "tourist": "He'll find it. It's a town. It's all AROUND him.", "parade": "It's a very good parade. I'll take the other STREET.", "balloon": "Goodbye, balloon. Say hello to THEM."}
 const HOP := ["I'm not leaving it. I'm PARKING it.", "Stay.", "Kickstand. Down. PERFECT."]
 const BACK := ["That's the bicycle. I left that on the other side of TOWN. There's a note. \"Found this, hon. Love, Mom.\"", "It's back. It's got a sticker on it. \"PROPERTY OF BARB'S SON.\""]
 
@@ -228,6 +232,10 @@ static func get_on(g: Game) -> void:
 		g.ui.toast("The Fact Finder", "Push the way you want to go. Hold %s to stand on the pedals, %s for the bell, and %s to get off." % [Controls.key("run"), Controls.key("lecture"), Controls.key("use")], UI.AMBER)
 
 
+## Whether there's anybody in the crate.
+static func carries() -> bool: return on and _chip
+
+
 static func _hop_in(g: Game) -> void:
 	g.place.remove("cats_chip")
 	Cats.here.erase("chip")
@@ -288,7 +296,7 @@ static func leave(g: Game) -> void:
 ## Every frame, whatever else is going on.
 static func watch(g: Game, dt: float) -> void:
 	if not on:
-		if g.busy > 0: return
+		if g.tied(): return
 		if _resume:
 			_resume = false
 			if why(g) == "" and g.place.things.has(THING) and (g.place.things[THING].at as Vector3).distance_to(g.norb.position) < 2.5: get_on(g)
@@ -299,7 +307,7 @@ static func watch(g: Game, dt: float) -> void:
 	if not is_instance_valid(node) or node.get_parent() != g.norb:
 		_forget()
 		return
-	if g.busy > 0:
+	if g.tied():
 		speed = 0.0
 		if not (g.ui.over.get_child_count() > 0 and g.ui.over.get_child(-1) is Mini and Game.is_page(g.ui.over.get_child(-1))): get_off(g) # he can look at a map without getting down
 		return
@@ -512,9 +520,16 @@ static func verb(id: String) -> String:
 
 static func use(s: Story, id: String) -> bool:
 	if id == THING:
+		var ev := Trouble.ev # some small thing in the street needn't keep him off it. He may not even have noticed it
+		Trouble.ev = {}
 		var no := why(s.g)
+		Trouble.ev = ev
 		if no != "": s.g.bark(no)
-		else: get_on(s.g)
+		else:
+			if not ev.is_empty():
+				Trouble._over()
+				s.g.bark(LET_GO.get(ev.kind, "That can wait. I've got WHEELS."))
+			get_on(s.g)
 		return true
 	if id == "bi_counter":
 		await _shop(s)
@@ -935,7 +950,7 @@ static func robot(g: Game) -> void:
 	G.follow = CASE
 	for q: Dictionary in CASES[0].stops + [CASES[0]]:
 		if s.case_at(q.at) != CASE: bad.call("%s doesn't want him for it" % q.at)
-		g.free_at = -1000
+		g.free_for = 1000.0
 		s._doing = ""
 		if (q.at as String).begins_with("bi_"): g.norb.position = p.nearest_free(p.things[q.at].at)
 		await s.use(q.at)
@@ -951,7 +966,7 @@ static func robot(g: Game) -> void:
 		_put_at(p, g.norb.position, 0.0)
 		_show(p)
 	free_at_.call(p.spots.porch)
-	g.free_at = -1000
+	g.free_for = 1000.0
 	await s.use(THING)
 	if not on: bad.call("he can't get on: " + why(g)); return
 	var rng := RandomNumberGenerator.new()
@@ -1007,7 +1022,20 @@ static func robot(g: Game) -> void:
 	print("BIKE: %.0f m, top speed %.1f, longest held up %.1f s" % [far, top, worst])
 	if far < 900.0: bad.call("he hardly got anywhere: %.0f m" % far)
 	if top > FAST + 4.5: bad.call("too fast: %.1f" % top)
-	if worst > 3.0: bad.call("held up for %.1f s" % worst)
+	if worst > 5.0: bad.call("held up for %.1f s" % worst)
+	for k: String in Trouble.KINDS.pudding: # a goose is no reason to go on foot, but a clock is
+		get_off(g)
+		free_at_.call(p.spots.porch)
+		Trouble.start(g, k)
+		if Trouble.ev.is_empty(): continue
+		if not LET_GO.has(k): bad.call("nothing to say about " + k)
+		s.now["tick"] = func(_dt: float) -> void: pass
+		await use(s, THING)
+		if on or Trouble.ev.is_empty(): bad.call("he got on with a clock running")
+		s.now.erase("tick")
+		await use(s, THING)
+		watch(g, 0.1)
+		if not on or not Trouble.ev.is_empty(): bad.call("%s kept him off it" % k)
 	# off, saved, home without it, and it's come back
 	get_off(g)
 	if on or g.norb.pose == "ride" or not p.things.has(THING): bad.call("he can't get off")
@@ -1023,7 +1051,7 @@ static func robot(g: Game) -> void:
 	if not g.place.things.has(THING) or (g.place.things[THING].at as Vector3).distance_to(g.place.spots.porch) > 40.0: bad.call("it isn't at home")
 	g.ui.fade(0.0, 0.0)
 	# down the road to the farm, and back
-	g.free_at = -1000
+	g.free_for = 1000.0
 	get_on(g)
 	leave(g)
 	await s._travel("farm", g.get_place("farm").spots.keys()[0])

@@ -143,6 +143,9 @@ static func won() -> int:
 
 
 ## Hands out one, if there's one due. Called every few seconds, when nothing else is happening.
+const APART := 45.0 # seconds between them
+static var _at := -INF
+
 static func give(g: Game) -> void:
 	if Settings.claus and "clausfedora" not in G.owned and G.did("daylight"):
 		G.owned.append("clausfedora")
@@ -151,12 +154,19 @@ static func give(g: Game) -> void:
 		return
 	if _recount(g): return
 	var due := LIST.keys().filter(func(k: String) -> bool: return not G.looked.has("medal_" + k) and earned(k))
+	if due.is_empty() or not g.robot and G.seconds >= _at and G.seconds - _at < APART: return # any more of them can wait, and come together
+	_at = G.seconds
 	if due.size() > 4: # a coat that's older than the medals are
 		for k: String in due: G.looked["medal_" + k] = 1
 		Sound.play("good")
 		g.ui.toast("%d medals, self-awarded" % due.size(), "There's been a backlog. They're in his coat.", Color("ffd05a"))
 		return
-	for id: String in due.slice(0, 1):
+	if due.size() > 1:
+		for k: String in due: G.looked["medal_" + k] = 1
+		Sound.play("good")
+		g.ui.toast("%d medals, self-awarded" % due.size(), ", ".join(due.map(func(k: String) -> String: return LIST[k][0])) + ". They're in the coat.", Color("ffd05a"))
+		return
+	for id: String in due:
 		G.looked["medal_" + id] = 1
 		Sound.play("good")
 		g.ui.toast("Self-awarded: " + LIST[id][0], LIST[id][1], Color("ffd05a"))

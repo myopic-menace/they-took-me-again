@@ -318,7 +318,7 @@ static func step(g: Game) -> void:
 		elif not box().get("done", false) and G.seconds > float(box().due) + LONG: _without_him()
 	if not free_(g): return
 	_furnish(g)
-	if now() == "" or box().get("seen", false) or box().get("done", false) or _put == "" or not Trouble.ev.is_empty() or g.ui.toasts.get_child_count() > 0: return
+	if now() == "" or box().get("seen", false) or box().get("done", false) or _put == "" or not Trouble.ev.is_empty() or g.ui.toasts.get_child_count() > 0 or Pace.hush(g.story): return
 	box()["seen"] = true
 	var d: Dictionary = ALL[now()]
 	Sound.play("alert", -10.0)

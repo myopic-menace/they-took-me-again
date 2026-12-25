@@ -21,7 +21,7 @@ const TALK := [
 	[["*", "There's a form for quitting. I found forty of them. They're all blank."], ["Norb", "They left before they could FILL them in."]],
 	[["*", "A man called. He wants somebody to stand next to him at a wedding."], ["Norb", "To do WHAT?"], ["*", "To be shorter."]],
 	[["Norb", "Is there anything PERMANENT here?"], ["*", "The marker. I found out on the whiteboard."]],
-	[["*", "I've been here since eight. I'm the longest serving member of staff."], ["Norb", "How does it FEEL?"], ["*", "Lonely, at the top. The chair's nice."]]]
+	[["*", "I've been here since eight. I'm the longest serving employee."], ["Norb", "How does it FEEL?"], ["*", "Lonely, at the top. The chair's nice."]]]
 ## Where the paper is: [the place, what the three trays are for, how it went].
 const OFFICES := [
 	["The Bureau of Lost Umbrellas", ["WET", "INSIDE OUT", "DRY"], "There were nine hundred umbrellas. It rained on the way home. I didn't say ANYTHING."],

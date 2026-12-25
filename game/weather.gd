@@ -5,7 +5,7 @@ extends Node
 
 const PLACES := ["pudding", "up_town", "bk_woods", "farm", "hill", "lake", "fair", "east"]
 const SLOT := 420.0
-const LASTS := {"rain": 170.0, "storm": 200.0, "fog": 260.0, "nuggets": 290.0} # and then it clears up
+const LASTS := {"rain": 170.0, "storm": 200.0, "fog": 260.0, "nuggets": 290.0, "snow": 230.0} # and then it clears up
 ## Hats a bread bag won't go over.
 const NO_BAG := ["", "fishbowl", "cow", "santa", "nightcap", "wigfedora", "lampshade", "colander", "duckfedora", "cone", "cornfedora", "ladyfedora", "toque", "partyfedora", "rainfedora"]
 
@@ -14,6 +14,7 @@ const SAID := {
 	"rain": [["Norb", "NOT the hat. Not the HAT. Where's my bread bag?"], ["Norb", "It's raining. On the one day I go outside. That's not weather. That's PERSONAL."], ["Norb", "Bag's on. Hat's dry. Everything else can fend for ITSELF."], ["Norb", "The government can't do rain. It's too organized."], ["Norb", "I'm waterproof from the chin up. That's the part that MATTERS."]],
 	"storm": [["Norb", "That wasn't thunder. That was somebody moving a very big FILING CABINET."], ["Norb", "I'm the tallest thing out here. I've never been the tallest thing ANYWHERE."], ["Norb", "One Mississippi. Two Mississippi. ...I've lost count. It's CLOSE."], ["Norb", "The sky's taking photos of me. With the FLASH on."]],
 	"fog": [["Norb", "Fog. It came in low and it didn't knock. I RESPECT that."], ["Norb", "I can't see a thing. That means they can't see ME. We're EVEN."], ["Norb", "It's not fog. It's a cloud that's come down for something."], ["Norb", "Somebody's rubbed the town OUT."]],
+	"snow": [["Norb", "It's SNOWING. It's landing on my hat, and it's not even asking."], ["Norb", "More of it. Somebody up there's shredding DOCUMENTS."], ["Norb", "I've caught one on my tongue. It tasted of the SKY."], ["Norb", "It's coming down sideways. That's not falling. That's ARRIVING."]],
 	"nuggets": [["Norb", "It's raining NUGGETS. Nobody panic. Nobody else LOOK UP."], ["Norb", "It's HAPPENING again. I've washed my hands for this."], ["Norb", "I've PRAYED for this. I didn't know who to. I just left it open."]],
 }
 ## And when it stops.
@@ -59,13 +60,19 @@ const TALK := {
 		"Brad": [["Brad", "I'm not lost. I'm debunking the street."]],
 		"Mom": [["Mom", "Is that you, Norbert?"], ["Norb", "It's ME, Mom."], ["Mom", "That's what somebody else would say. What's your favorite?"], ["Norb", "TENDERS."], ["Mom", "Come here, you."]],
 	},
+	"snow": {
+		"Mrs. Hendershot": [["Mrs. Hendershot", "It's covering up my gnomes, Norbert."], ["Norb", "They've got HATS on."], ["Mrs. Hendershot", "That's how I'm counting them."]],
+		"Regular Steve": [["Regular Steve", "EACH ONE IS DIFFERENT. I HAVE BEEN INTRODUCING MYSELF."]],
+		"Gus": [["Gus", "Snowing."], ["Norb", "I can SEE that."], ["Gus", "Just saying."]],
+		"Kid": [["Some Kid", "I'm building a FORT!"], ["Norb", "Who's it to keep OUT?"], ["Some Kid", "YOU!"], ["Norb", "...That's fair."]],
+	},
 	"nuggets": {
 		"Mrs. Hendershot": [["Mrs. Hendershot", "They're getting in the gutters, Norbert."], ["Norb", "I'll do your gutters. I'll do them NOW."]],
 		"Regular Steve": [["Regular Steve", "IS THIS NOT USUAL. I WAS ABOUT TO SAY \"TYPICAL\"."]],
 	},
 }
 ## His own forecasts, once WPUD has given him the job.
-const FORECAST := {"rain": ["Wet. I TOLD you.", "It's coming down. Everything does, in the end.", "Rain. Bag your hats."], "storm": ["Loud, with some very sharp light.", "Stay in. I'm not in. Do as I SAY.", "The sky's having a row with itself."], "fog": ["I can't see it, so I can't say.", "Gray. All the way down.", "Fog. If you can read this, you're too close to the radio."], "nuggets": ["Oh my GOD.", "Golden, with a light breading."]}
+const FORECAST := {"rain": ["Wet. I TOLD you.", "It's coming down. Everything does, in the end.", "Rain. Bag your hats."], "storm": ["Loud, with some very sharp light.", "Stay in. I'm not in. Do as I SAY.", "The sky's having a row with itself."], "fog": ["I can't see it, so I can't say.", "Gray. All the way down.", "Fog. If you can read this, you're too close to the radio."], "snow": ["White. Quiet. Up to SOMETHING.", "It's snowing. Walk like a penguin. I do ANYWAY.", "Cold, with bits in."], "nuggets": ["Oh my GOD.", "Golden, with a light breading."]}
 
 static var force := "" # for tests and pictures
 var g: Game
@@ -82,6 +89,7 @@ var _thunder := -1.0
 var _flash := 0.0
 var _cloud := 0.0
 var _noise: AudioStreamPlayer
+var _flakes: Node3D
 var _falling: Array = []
 var _next := 0.0
 var _ate := 0
@@ -130,6 +138,7 @@ func due() -> String:
 	if g.story.now.get("no_cases", false) or g.story.now.has("tick") or not g.guards.is_empty(): return ""
 	var k := drawn(int(G.seconds / SLOT))
 	if k != "" and not G.looked.has("wx_rain"): k = "rain" # it always starts with that
+	if k in ["rain", "storm"] and Seasons.here(g.place) and Seasons.cold(): k = "snow"
 	return "" if k == "" or fmod(G.seconds, SLOT) > LASTS[k] else k
 
 
@@ -185,7 +194,7 @@ func _process(dt: float) -> void:
 	rs.global_shader_parameter_set("wet", _wet if out else 0.0)
 	rs.global_shader_parameter_set("mist", (amount if kind == "fog" else amount * 0.22 if kind == "storm" else 0.0) if out else 0.0)
 	if _wet > 0.0 or kind == "fog":
-		var day := clampf(g.stage.sun.light_energy / 1.2 / (1.0 - 0.86 * _cloud), 0.0, 1.0) if g.stage.sun.visible and g.hour > 6.0 and g.hour < 19.5 else 0.0
+		var day := clampf(g.stage.sun.light_energy / 1.2 / (1.0 - 0.86 * _cloud), 0.0, 1.0) if g.stage.sun.visible and Hours.light(g.hour) else 0.0
 		var f := Color("1a2234").lerp(Color("8f9cab"), day)
 		if kind == "storm": f = f.darkened(0.45 * amount)
 		rs.global_shader_parameter_set("fog_colour", Vector4(f.r, f.g, f.b, 1.0))
@@ -194,11 +203,15 @@ func _process(dt: float) -> void:
 		_mat.set_shader_parameter("middle", g.stage.focus)
 		_mat.set_shader_parameter("amount", raining * (1.0 if kind == "storm" else 0.62))
 		_mat.set_shader_parameter("wind", Vector2(2.6, 0.9) if kind == "storm" else Vector2(0.7, 0.2))
-	var c := amount * {"rain": 0.75, "storm": 1.0, "fog": 0.6}.get(kind, 0.0) as float
+	var c := amount * {"rain": 0.75, "storm": 1.0, "fog": 0.6, "snow": 0.55}.get(kind, 0.0) as float
 	if absf(c - _cloud) > 0.02 or (c != _cloud and c in [0.0, 1.0]):
 		_cloud = c
 		g.stage.cloud = c
 		if out: g.stage.relight()
+	if kind == "snow" and amount > 0.3 and out and not is_instance_valid(_flakes):
+		_flakes = Places11.Flakes.new()
+		g.place.add_child(_flakes)
+	elif is_instance_valid(_flakes) and (kind != "snow" or amount < 0.1): _flakes.queue_free()
 	_sounds(out, raining)
 	_lightning(dt, out)
 	if out and g.norb and g.playing:

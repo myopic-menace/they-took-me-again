@@ -247,6 +247,10 @@ static func verb(id: String) -> String:
 
 static func use(s: Story, id: String) -> bool:
 	if not id.begins_with("hs_"): return false
+	var more := HsAgain.inside(s.g.place.things.get(id, {}), id)
+	if more != "":
+		s.g.bark(more)
+		return true
 	return await HsIn1.go(s, id) or await HsIn2.go(s, id) or await HsIn3.go(s, id)
 
 
@@ -304,4 +308,6 @@ static func _visit(g: Game, home: String) -> void:
 			g.norb.position = p.nearest_free(Vector3(from.x, 0, rect.end.y + 3.0))
 			for i in 40: await g.get_tree().process_frame
 	if home == "lava": await HsIn1.cross(g, bad)
+	for id: String in HsAgain.INSIDE:
+		if id.begins_with("hs_%s_" % home) and int(p.things.get(id, {}).get("again", 0)) < 2: bad.call("there's no %s to say a second thing about" % id)
 	if HOMES.has(home) and num("done_" + home) == 0: bad.call("never got to the best of it")

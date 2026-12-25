@@ -61,7 +61,7 @@ parts=(
 )
 rm -f build/robot-*
 for f in game/extras/*.gd; do # whatever has a test of its own
-  grep -q "^static func robot" "$f" && f=$(basename "$f" .gd) && parts+=("$f --from=after --extra=$f")
+  grep -q "^static func robot(" "$f" && f=$(basename "$f" .gd) && parts+=("$f --from=after --extra=$f")
 done
 if [ -n "${SHARD:-}" ]; then
   mine=()

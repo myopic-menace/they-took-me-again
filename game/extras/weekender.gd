@@ -201,6 +201,7 @@ func compete(cup: int) -> void:
 		await g.ui.title("EVENT %d OF %d%s" % [i + 1, five.size(), "   DOUBLE POINTS" if i == mine else ""], e.name, 0.1 if g.robot else 1.3)
 		var m := make(e.id, 5 if open and run > 4 else cup if not open else 3)
 		if e.twist != "": m.add_child(Wrong.new(m, e.twist))
+		m.set_meta("once", true) # it's a contest
 		var k := clampf(await g.play(m), 0.0, 1.0)
 		var got: Array = [roundi(k * 100.0) * (2 if i == mine else 1)]
 		for j in them.size(): got.append(roundi(theirs(them[j], e.takes, more) * 100.0) * (2 if best[j] == i else 1))

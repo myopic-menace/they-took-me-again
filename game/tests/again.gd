@@ -24,6 +24,16 @@ func _ready() -> void:
 		await _track()
 		Game.leave()
 		return
+	if "--finds" in OS.get_cmdline_user_args():
+		for c: Dictionary in Cases.LIST:
+			for q: Dictionary in c.stops:
+				if q.has("find"):
+					var m := Finds.make(q.find)
+					g.ui.over.add_child(m)
+					await _snap("fi_%s_%s" % [q.find.kind, c.id], 3.0)
+					m.free()
+		Game.leave()
+		return
 	if "--closing" in OS.get_cmdline_user_args():
 		await _closing()
 		Game.leave()

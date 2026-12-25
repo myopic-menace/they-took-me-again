@@ -851,6 +851,8 @@ class Hats extends Mini:
 	var was := false
 	const TINTS := ["2c2a32", "7a5a3a", "5a6a4a", "8a8a94", "6a3a3a"]
 
+	func matters() -> int: return 2
+
 	func begin() -> void:
 		for k in 10:
 			var a: Array = ASK[0] if k % 3 == 0 else ASK[1] if k % 3 == 1 else ASK[2 + randi() % 7]
@@ -918,8 +920,11 @@ class Popups extends Mini:
 	var next := 0.4
 	var shut_ := 0
 	var made := 0
+	var running := 0
 	const ALL := 26
 	const FULL := 8
+
+	func matters() -> int: return 2
 
 	func spawn() -> void:
 		made += 1
@@ -952,8 +957,11 @@ class Popups extends Mini:
 		if stack.back()[1] == way:
 			stack.pop_back()
 			shut_ += 1
-			Sound.play("key", -2.0)
+			running += 1
+			if running % 10 == 0: poof(area.position + Vector2(440, 250), "%d IN A ROW" % running, UI.AMBER, 20, "paper")
+			Sound.play("key", -2.0, 1.0 + minf(running, 20) * 0.02)
 		else:
+			running = 0
 			Sound.play("bad", -8.0)
 			if made < ALL + 6: spawn()
 
@@ -1018,6 +1026,8 @@ class Flame extends Mini:
 	var glow := 0.0
 	const GOAL := 24
 
+	func matters() -> int: return 2
+
 	func begin() -> void:
 		deal()
 
@@ -1055,6 +1065,7 @@ class Flame extends Mini:
 			return
 		run += 1
 		glow = 1.0
+		poof(area.position + Vector2(440, 150), "%d WON" % run if run % 6 == 0 else "", UI.AMBER if run % 6 == 0 else UI.GREEN, 18 if run % 6 == 0 else 5)
 		Sound.play("key", 0.0)
 		last = [["They've deleted their account.", "Devastating.", "He's typing. He's stopped."], ["They're reading all forty.", "Link nineteen got them.", "One of them was a recipe."], ["She does say hi.", "They've said hi back.", "Now they're all chatting. It's LOVELY."], ["Locked. Swept. Mopped.", "Peace has been restored.", "And stay first."]][k][randi() % 3]
 		if run >= GOAL: _out()
@@ -1101,6 +1112,8 @@ class Bid extends Mini:
 	var cash := 60
 	const RIVALS := ["HatDad_OH", "Grandma_Wins", "xX_LotLizard_Xx", "BarnOwl3"]
 	var who := ""
+
+	func matters() -> int: return 1
 
 	func begin() -> void:
 		price = o.start

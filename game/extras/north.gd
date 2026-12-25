@@ -345,6 +345,7 @@ static func _stand(g: Game, n: int) -> void:
 	g.lock()
 	var i := await g.ask(["Take the sign down", "WAIT"])
 	g.hush()
+	g.loose()
 	if i == 1:
 		await g.talk([["Norb", "I'll wait."], ["Norb", "..."], ["Norb", "They're not COMING, are they."]])
 		return
@@ -383,6 +384,7 @@ static func _clock(g: Game, n: int) -> void:
 	await g.wait(0.8)
 	await g.talk([["Norb", "...SIXTY."], ["Norb", "It's now NOW."]])
 	g.cam_back()
+	g.loose()
 	Purse.earn(g, 60, "It came out of the slot, in dimes. A dollar for every minute. They've been saving up.")
 	people(g.place)
 	G.save()
@@ -493,10 +495,16 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 
 # ================================================================ the robot
 
+## One thing used, and he has to be able to walk away from it afterwards.
+static func _tried(g: Game, id: String) -> void:
+	var was := g.busy
+	await g.story.use(id)
+	if g.busy != was: push_error("ROBOT FAILED: he can't move after \"%s\" (%d, and it was %d)" % [id, g.busy, was])
+
+
 static func robot(g: Game) -> void:
 	if not Streets.out(LOT): return print("The North Side isn't out yet")
 	var bad := func(t: String) -> void: push_error("ROBOT FAILED: the North Side, " + t)
-	var s := g.story
 	box().clear()
 	_last.clear()
 	g.set_hour(13.0, true)
@@ -523,25 +531,25 @@ static func robot(g: Game) -> void:
 				x += 0.2
 	for i in 3000: tick(g, 0.05)
 	if absf(crew.Prue.position.z - edge("u") + 0.55) > 0.5: bad.call("Prue's at %s" % crew.Prue.position)
-	await s.use("ah_key")
+	await _tried(g, "ah_key")
 	if num("back"): bad.call("the clock's right already")
-	await s.use("ah_lost")
-	await s.use("ah_lost")
-	for id: String in ["ah_nap", "ah_meter"]: await s.use(id)
+	await _tried(g, "ah_lost")
+	await _tried(g, "ah_lost")
+	for id: String in ["ah_nap", "ah_meter"]: await _tried(g, id)
 	for i in 12:
-		if num("q_sign") == 0: await s.use("ah_stand")
+		if num("q_sign") == 0: await _tried(g, "ah_stand")
 	if num("q_sign") == 0: _quarter(g, "sign")
-	await s.use("@Eunice")
-	await s.use("@Eunice")
+	await _tried(g, "@Eunice")
+	await _tried(g, "@Eunice")
 	if found() != 4: bad.call("he's only got %d" % found())
-	await s.use("ah_key")
+	await _tried(g, "ah_key")
 	if num("back") == 0 or not medal("ah_hour"): bad.call("the hour's still out")
 	if absf(angle_difference(p.get_meta("north")[0].rotation.z, -G.hour / 12.0 * TAU)) > 0.03: bad.call("the clock's still wrong")
 	for who: String in crew.keys():
-		for i in 5: await s.use("@" + who)
+		for i in 5: await _tried(g, "@" + who)
 	for id: String in p.things.keys():
 		if id.begins_with("ah_"):
-			for i in 2: await s.use(id)
+			for i in 2: await _tried(g, id)
 	G.extra["north"] = JSON.parse_string(JSON.stringify(box()))
 	g.set_hour(22.0, true)
 	await g.go("pudding", "porch")

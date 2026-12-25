@@ -117,6 +117,7 @@ static func tick(g: Game, dt: float) -> void:
 		_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_name.modulate.a = 0.0
 		g.ui.add_child(_name)
+		g.ui.move_child(_name, g.ui.over.get_index()) # behind any page he opens
 	_wait -= dt
 	if _wait <= 0.0:
 		_wait = 0.5

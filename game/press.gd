@@ -99,6 +99,8 @@ class Slides extends Mini:
 	var quip := ""
 	var slip := 0.0 # sliding in
 
+	func matters() -> int: return 1
+
 	func begin() -> void:
 		var k := 0
 		for id: String in o.get("photos", []):

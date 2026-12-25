@@ -6,6 +6,7 @@ extends RefCounted
 
 const BAY := 5.4 # metres to a car
 const MOVE := ["bush", "bench"] # what's only there to look nice gives way to them
+const PLENTY := 5 # more than this on one stretch, and there'd be no room in the frame for the ones that move
 ## Where somebody else has got something along the south side: the road, from x, to x. See noodle.gd and north.gd.
 const KEPT := [[150, -68, 120], [178, -26, 120], [10, 147, 155], [10, 165, 171], [10, 202, 210], [10, 318, 326], [-18, 222, 230], [-18, 266, 275], [-18, 331, 337], [-46, 210, 218], [-46, 326, 334]]
 const LINE := Color("b8b2a0")
@@ -50,13 +51,18 @@ static func busy(p: Place, at: Vector3) -> bool:
 	return false
 
 
+## How many are parked near him.
+static func near(p: Place, at: Vector3) -> int:
+	return p.get_meta("lf_left", []).filter(func(n: Variant) -> bool: return is_instance_valid(n) and n.position.distance_squared_to(at) < 3600.0).size()
+
+
 ## Nothing there, and no corner too near to see round.
 static func _room(p: Place, net: Dictionary, used: Dictionary, x: float, z: float) -> bool:
 	for l: Dictionary in net.lanes:
 		if x < l.at + 11.0 and x + BAY > l.at - 7.0: return false
 	for q: Array in KEPT:
 		if q[0] == int(z) and x + BAY + 2.0 > q[1] and x - 2.0 < q[2]: return false
-	for i in range(floori(x), ceili(x + BAY)):
+	for i in range(floori(x), ceili(x + BAY) + 2): # and nothing right behind the last one, like a pole
 		for j in range(4, 9):
 			for b: Array in p.blocks.get(Vector2i(i, int(z) + j), []):
 				if not b[1] is Node3D or not b[1].get_meta("kind", "") in MOVE or used.has(b[1]): return false
@@ -99,6 +105,7 @@ static func people(p: Place) -> void:
 		var full: float = (0.12 if night else 0.7) if q[2] else (0.75 if night else 0.35)
 		var dice := absi(hash([q[3], part, int(G.seconds / 900.0)]))
 		if dice % 100 >= full * 100: continue
+		if l.filter(func(n: Node3D) -> bool: return Vector2(n.position.x, n.position.z).distance_to(Vector2(q[0], q[1])) < 75.0).size() >= PLENTY: continue
 		var kind: String = ["car", "car", "car", "lf_pickup", "lf_van"][dice / 100 % 5]
 		l.append(p.put(kind, q[0], q[1], 90, {"c": Traffic.PAINT[dice / 1000 % Traffic.PAINT.size()]}))
 	p.set_meta("lf_left", l)

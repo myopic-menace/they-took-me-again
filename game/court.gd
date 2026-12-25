@@ -464,6 +464,8 @@ class Cross extends Mini:
 	var red := 0.0
 	var won := false
 
+	func matters() -> int: return 1
+
 	func auto() -> void:
 		end(1.0)
 
@@ -552,6 +554,8 @@ class Dot extends Mini:
 	var far := 0.0 # how much of the speech is done
 	var spent := 0.0
 	var meow := 3.0
+
+	func matters() -> int: return 2
 
 	func begin() -> void:
 		for i in 12: care.append(0.35)
