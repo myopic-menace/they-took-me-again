@@ -40,7 +40,7 @@ const CASES := [
 		"q": ["It was the HAT", "I asked her something, and shut UP", "It was the soup"], "right": 1,
 		"wrong": ["It's the same hat. It's always been the same hat.", "", "The last fella left before the crackers."],
 		"after": [["Norb", "I always go in with a SPEECH. I've got cards. There's a bit about steel."], ["Norb", "And I said \"what's it like, between floors?\" And then I didn't have a card for the next bit. So I just WAITED."], ["Norb", "She talked for eleven minutes. She did the noises. Nobody had ever ASKED her."], ["Norb", "..."], ["Norb", "I don't think it's a word for ladies at all. I think it's what I say when I'm scared somebody's going to say SOMETHING."]],
-		"truth": "It isn't the hat. It isn't the word, either. The word's just a door I shut, very POLITELY. If you leave it open, people come in and tell you about elevators.", "end": "Joyce serviced the one in the town hall. It's got three buttons, and the building's got two floors. The bottom one's worn right down. There's a tag: \"KEEP RUNNING. N.P.\""},
+		"truth": "That word's a door I shut, very POLITELY. If you leave it open, people come in and tell you about elevators.", "end": "Joyce serviced the one in the town hall. It's got three buttons, and the building's got two floors. The bottom one's worn right down. There's a tag: \"KEEP RUNNING. N.P.\""},
 ]
 const GIFTS := ["Flowers. They're for a grave. It says so", "Jerky, with a bow on it", "A tiny fire extinguisher"]
 

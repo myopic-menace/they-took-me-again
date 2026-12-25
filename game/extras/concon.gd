@@ -39,7 +39,7 @@ const CASES := [
 		"q": ["Recruiting an ARMY", "The free pens", "Being a bit odd, NEXT to somebody"], "right": 2,
 		"wrong": ["I saw them try to line up for a photograph. It took an hour. It's not an army.", "I've tried them. They're out of ink. They were ALWAYS out of ink.", ""],
 		"after": [["Norb", "I kept looking for the secret room. With the secret people. In the secret HATS."], ["Norb", "I FOUND it. It was six chairs and a blanket."], ["Norb", "And nobody in there asked me what I was supposed to be."], ["Norb", "..."], ["Norb", "They all said \"See you next year, Norm.\" I nearly told them. But he's got so many FRIENDS."]],
-		"truth": "It isn't a front for anything. It's two thousand people who each thought they were the only one, stood in a line, finding out.", "end": "Deb's got a clipboard of who's hired the hall. After us there's a carpet sale. And then: \"TUESDAY. ONE BANNER, THIRTY FEET. COLLECT FROM LOADING BAY. N.P.\""},
+		"truth": "Two thousand people, and every one of them thought they were the only one. It takes about four hours, in a line, to find out.", "end": "Deb's got a clipboard of who's hired the hall. After us there's a carpet sale. And then: \"TUESDAY. ONE BANNER, THIRTY FEET. COLLECT FROM LOADING BAY. N.P.\""},
 ]
 ## Who he plays on the weekend pass, one after the other: [who, their score out of three events, what they say first, and after]
 const LADDER := [

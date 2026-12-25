@@ -156,7 +156,7 @@ class Scream extends Turns.Desk:
 
 	func surprise() -> bool: return (o.shots[mini(shot, o.shots.size() - 1)] as Array).size() == 1
 
-	func when() -> float: return BEAT + wait_ + 0.7 if surprise() else o.shots[shot].size() * BEAT
+	func when() -> float: return BEAT + wait_ + 1.1 if surprise() else o.shots[shot].size() * BEAT
 
 	func auto() -> void: # held by step, when it's the robot
 		if shown > 0.0: shown = 0.01
@@ -261,7 +261,7 @@ class Scream extends Turns.Desk:
 		_norb(n, 1.0, 1.0 if loud else 0.0)
 		if loud: block(Rect2(room.position + Vector2(28, 16), Vector2(330, 60)), "A" + "A".repeat(int((1.0 - air) * 8)) + "GH", 44, UI.AMBER, Kit.bold, true)
 		var a := room.position + Vector2(600, 150)
-		var red := surprise() and clock > when() - 0.7 and shown <= 0.0 and not done
+		var red := surprise() and clock > when() - 1.1 and shown <= 0.0 and not done
 		_alien(a, 0.95, Color("8ac0a8"), fmod(t, 3.7) < 0.12, [-13.0, 13.0]) # Gleeb, in a straw hat
 		draw_rect(Rect2(a + Vector2(-46, -24), Vector2(92, 7)), Color("d8b868"))
 		draw_rect(Rect2(a + Vector2(-25, -46), Vector2(50, 24)), Color("d8b868"))

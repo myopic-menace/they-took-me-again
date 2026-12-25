@@ -51,7 +51,7 @@ const SETS := {
 		"no": {"Norb": "I can't cross out ME. I haven't been anywhere. That's my whole alibi."},
 		"last": "That only leaves me. And I'm not a suspect. So it's somebody I haven't MET."},
 	"mayor": {"kind": "tries", "title": "MAKE HIM TURN AROUND", "need": 3, "ask": "I only need to see the BACK of him. Three goes ought to do it.",
-		"tries": [["\"Free PIE, Mr. Mayor! Right behind you!\"", "Eleven people turned around. Not HIM. That's willpower."],
+		"tries": [["\"Free PIE, Mr. Mayor! Right behind you!\"", "The whole LINE turned around. Not HIM. That's willpower."],
 			["Drop a dollar. Loudly.", "Nothing. He looked straight past it. A politician who doesn't want a DOLLAR."],
 			["Ask him what he's going to do about the potholes.", "He's thinking. He's still thinking. That's the longest anybody's ever thought about POTHOLES."],
 			["Walk around behind him, very fast.", "He went THIN. For a second there wasn't any mayor at all. Then I ran out of breath."],
@@ -84,9 +84,9 @@ const SETS := {
 		"yes": ["She's voted for me, and she's still timed it.", "There's a LATE FEE on it. I'm flattered.", "He's drawn me. I'm a circle, with a smaller circle. It's a very good likeness.", "There's gravy on it. That's as good as a signature.", "He's crossed out \"swamp gas\". He's never crossed out swamp gas for ANYBODY."],
 		"last": "That's five. There are three hundred and ninety more. And they're all in different PENS."},
 	"lost": {"kind": "pairs", "title": "WHO LOST THAT?", "ask": "Doris says I've got a good eye. She's got a tray of things that nobody's come for.",
-		"left": ["A whistle, on a cord. It's full of cherry pie.", "A speech. \"Thank you for this award.\" It's never been unfolded.", "A list. \"1. Close early.\" It's from 1998. It isn't ticked.", "A pencil. It's an inch long. It's been sharpened every day of its LIFE.", "A pamphlet. \"SO YOU ARE A HUMAN NOW.\" Page one's very well read."],
+		"left": ["A whistle, on a cord. It's full of cherry pie.", "A speech. \"Thank you for this award.\" It's never been unfolded.", "A list. \"1. Close early.\" It's from 1998. Nothing's checked off.", "A pencil. It's an inch long. It's been sharpened every day of its LIFE.", "A pamphlet. \"SO YOU ARE A HUMAN NOW.\" Page one's very well read."],
 		"right": ["Sheriff Buckley", "Brad", "Dot", "Mrs. Hendershot", "Regular Steve"],
-		"yes": ["He told me he'd given it to a kid. He was too embarrassed to say.", "It thanks his mom, and it thanks \"Norb, for all the content\". ...I'm CONTENT?", "She's not lost that. She's just never had the chance to do it.", "Doris says there's a box of these. She keeps the short ones for best.", "Everybody's got to start somewhere."],
+		"yes": ["He told me he'd given it to a kid. He was too embarrassed to say.", "It thanks his mom, and it thanks \"Norb, for all the content\". ...I'm CONTENT?", "She didn't lose that. She just hasn't gotten around to it.", "Doris says there's a box of these. She keeps the short ones for GOOD.", "Everybody's got to start somewhere."],
 		"last": "Doris hasn't written any of it down. She just nodded. She KNEW whose they were."},
 	"spook": {"kind": "tries", "title": "HOW TO GET RID OF A GHOST", "need": 3, "ask": "Stay back. I've read a BOOK about this.",
 		"tries": [["Throw salt at them.", "\"OH. THERE IS SEASONING.\" The small one's opened its mouth for more."],
@@ -101,7 +101,7 @@ const SETS := {
 			["Which one of you actually wants to get off first?", "WHICH ONE OF YOU ACTUALLY WANTS", "\"The pickle.\" They BOTH said the pickle.", "\"HER.\" \"HIM.\" It came out at exactly the same time."]],
 		"last": "There's one blanket over there. There's two people under it. HOSTAGES don't tuck each other in."},
 	"scream": {"kind": "scream", "title": "ONE FOR THE ALBUM", "ask": "\"ON THREE. YOU WILL BE SCREAMING WHEN IT FLASHES.\"",
-		"shots": [["ONE.", "TWO.", "THREE."], ["ONE.", "TWO.", "SEVEN.", "THREE."], ["THIS TIME WE WILL NOT COUNT. IT IS MORE NATURAL."]],
+		"shots": [["ONE.", "TWO.", "THREE."], ["ONE.", "TWO.", "SEVEN.", "THREE."], ["NO COUNTING THIS TIME. WATCH THE RED LIGHT."]],
 		"early": "\"YOU HAVE FINISHED. WE HAVE A PICTURE OF A MAN WHO HAS FINISHED.\"", "late": "\"YOU LOOK CALM. WE CAN GET CALM AT HOME.\"",
 		"yes": ["\"OH, YOU CAN SEE HIS BREAKFAST.\"", "\"BEAUTIFUL. THE HAT HAS LIFTED.\"", "\"THAT ONE IS REAL. THAT ONE IS FOR MOTHER.\""],
 		"last": "Three pictures, and I'm not blinking in ANY of them. That's never happened. Not even in the yearbook."},
@@ -144,6 +144,27 @@ const SETS := {
 		"right": ["Wanda", "Sheriff Buckley", "Kiran", "Ms. Quill", "Regular Steve"],
 		"yes": ["She's even browned it. That took a BLOWTORCH.", "He opened a case on himself. And then he didn't solve it. That's INTEGRITY.", "His ear conducts electricity now. That could come in useful.", "She's put the elbow back a tiny bit better than it was.", "He's put the left hand on the right arm. He'd have thought that was how they CAME."],
 		"last": "Five breaks. Five repairs. And five people who've been walking past this house a bit too FAST."},
+	"chain": {"kind": "order", "title": "FWD: FWD: FWD: FWD:", "ask": "Five of them, all the same letter. Everybody who sent it on made it a little WORSE. So which came first?",
+		"cards": ["\"Hello. If you get this, please write back. It can be short. Carol's a ghost, and she likes mail.\"", "\"Please write back. Carol is a ghost, and she would like some mail.\"", "\"Write back. Carol is a ghost, and she is WAITING.\"", "\"Pass this on. Carol is a ghost. She knows if you DIDN'T.\"", "\"FORWARD THIS TO TEN PEOPLE, OR CAROL WILL BE DISAPPOINTED IN YOU.\""],
+		"tight": {1: "Somebody's taken out \"it can be short\". That was the nicest BIT.", 3: "And that's where it stopped asking for a letter, and started asking for TEN."},
+		"last": "It didn't start out as a threat. It was somebody saying please."},
+	"todd": {"kind": "sink", "title": "IT'S STILL GOING ON", "who": "Todd", "pic": "tree", "ask": "He thinks it's been an afternoon. I've got three things on me that say it HASN'T.",
+		"papers": ["A Pudding Post. It's today's. It's got the YEAR on it.", "The camp sign. \"CLOSED. AUGUST, 1986.\"", "Doug's business card. \"D. FENN. DENTIST. TWO LOCATIONS.\""],
+		"says": [["It hasn't been THAT long. They'll be putting lunch out.", 0, "...That's a very big number. Is that the PRICE?"],
+			["I can hear the other kids. They're just over there.", 1, "Then those are owls. ...They've been very good owls."],
+			["I've got to stay put. Doug's ten. He never gives up.", 2, "Doug's got a TIE? In this picture, he's got a tie."],
+			["I haven't been lonely. I've had the game.", -1, "There's two cups in there. One's for whoever finds him."]],
+		"no": ["SHH. He'll hear you unfolding it.", "That's a trick. That's what a TRICK looks like.", "I can't read that from here. I'm not leaning OUT."]},
+	"socks": {"kind": "pairs", "title": "WHO'S GOT THE OTHER ONE?", "ask": "I know feet. I've had to. So who's walking around with the RIGHT ones?",
+		"left": ["Tan. Ironed. There's a tiny gold star on the ankle.", "Flour in the heel. A bit of pie crust in the toe.", "Knee high. Very straight. There's a DUE DATE on it.", "It says \"NO DAYS OFF\". It looks exhausted.", "Somebody's written LEFT on it. And FOOT. And an arrow."],
+		"right": ["Sheriff Buckley", "Wanda", "Ms. Quill", "Brad", "Regular Steve"],
+		"yes": ["He reported it missing, in 2004. He wrote \"FOUL PLAY\".", "She's worn one green one ever since. I thought it was a STATEMENT.", "It's fourteen years overdue. She'll never forgive it.", "He tells people he only NEEDS the one.", "He's hung the other one on his door. I think he thought it was a FLAG."],
+		"last": "Forty thousand of them, and somebody's darned every HOLE."},
+	"record": {"kind": "pairs", "title": "WHO DID I ASK?", "ask": "There's no names on these. Just the question. Who'd I go and BOTHER?",
+		"left": ["Age seven. How does the gravy get INSIDE?", "Age eight. What's the siren saying, and is it all right?", "Age ten. Where does a book go, when nobody's reading it?", "Age eleven. Do the crows know it isn't a man?", "Age twelve. Can I be picked up later? I'm not done."],
+		"right": ["Wanda", "Sheriff Buckley", "Ms. Quill", "Gus", "Mom"],
+		"yes": ["She let me watch. I was in there four hours. I've never told a SOUL.", "He turned it off, and we sat and listened. He said, \"It's better now.\"", "\"It waits,\" she said. And she gave me a card. It's the first one I ever HAD.", "\"Yep,\" he said. That was the whole field trip.", "She brought a flashlight and a sandwich. She sat in the car till I was DONE."],
+		"last": "There's an answer next to every one of them, in pencil. Somebody went and looked them all UP."},
 }
 
 
@@ -441,7 +462,7 @@ class Order extends Desk:
 class Sink extends Desk:
 	## who: who's talking. papers: what's in the file, up to three, a line each.
 	## says: [[what they say, which paper shows it isn't so, or -1 if it's true, what they say to that], ...]
-	## no: [what they say to the wrong paper]
+	## no: [what they say to the wrong paper]. pic: "tree", for somebody who's in one. With no face and no pic, it's the phone
 	const TRUE := "That one's TRUE. Let them have it."
 	var pick := 0
 	var n := 0
@@ -466,6 +487,28 @@ class Sink extends Desk:
 		draw_circle(c + Vector2(0, 8), 9, Color("a83028"))
 		draw_rect(Rect2(c + Vector2(-70, -62 - hop), Vector2(140, 20)), Color("8a2620"))
 		for x: float in [-1.0, 1.0]: draw_rect(Rect2(c + Vector2(x * 62 - 20, -58 - hop), Vector2(40, 30)), Color("8a2620"))
+
+	## Two eyes, in a hole, in a tree.
+	func _tree(r: Rect2) -> void:
+		draw_rect(r, Color("2c4a34"))
+		for i in 26: draw_circle(r.position + Vector2(absi(hash(i * 5 + 2)) % int(r.size.x - 24) + 12, absi(hash(i * 11 + 3)) % int(r.size.y - 24) + 12), 9, Color("3d6a44", 0.6))
+		var w := r.size.x
+		var c := r.get_center()
+		draw_rect(Rect2(r.position + Vector2(w * 0.12, 0), Vector2(w * 0.76, r.size.y)), Color("6a4a30"))
+		for x: float in [0.2, 0.3, 0.71, 0.8]: draw_line(r.position + Vector2(w * x, 0), r.position + Vector2(w * (x + 0.02), r.size.y), Color("543a24"), 4)
+		draw_set_transform(c, 0.0, Vector2(1.0, 1.2))
+		draw_circle(Vector2.ZERO, w * 0.27, Color("8a6844"))
+		draw_circle(Vector2.ZERO, w * 0.23, Color("140e0a"))
+		draw_set_transform(Vector2.ZERO)
+		var shut := fmod(t, 3.1) < 0.14
+		var look := Vector2(sin(t * 1.7) * 4.0, 1.0)
+		for x: float in [-1.0, 1.0]:
+			var e := c + Vector2(x * w * 0.09, -12)
+			if shut: draw_line(e - Vector2(9, 0), e + Vector2(9, 0), Color("c8a888"), 3)
+			else:
+				draw_circle(e, 11, Color("f4f0e0"))
+				draw_circle(e + look, 5, INK)
+		for i in 7: draw_line(c + Vector2((i - 3) * 8, 16), c + Vector2((i - 3) * 9, 54 - absf(i - 3) * 5), Color("9a8a78"), 10) # that's a beard
 
 	func which() -> int: return pick if pick < o.papers.size() else -1
 
@@ -537,6 +580,7 @@ class Sink extends Desk:
 		var shake := sin(t * 60.0) * 8.0 * clampf(0.5 - since, 0.0, 0.5) if back != "" and not fine else 0.0
 		var f := Rect2(area.position + Vector2(32 + shake, 72), Vector2(212, 212))
 		if Art.FACES.has(o.who): face(o.who, f)
+		elif o.get("pic", "") == "tree": _tree(f)
 		else: _phone(f)
 		draw_rect(f, UI.LINE, false, 2)
 		var b := Rect2(area.position + Vector2(268, 72), Vector2(580, 150))
