@@ -165,6 +165,17 @@ func _ready() -> void:
 				for i in 600:
 					m.auto()
 					m.step(0.02)
+			elif m is RoastLine.Form:
+				m.step(1.0)
+				for i in 5:
+					m.auto()
+					m.step(1.2)
+			elif m is RoastLine.Slide:
+				m.auto()
+				for i in 330: m.step(0.02)
+			elif m is RoastLine.Jacks:
+				m.auto()
+				m.step(1.0)
 			elif m is HoldThis.Hold:
 				m.auto()
 				for i in 200: m.step(0.05)

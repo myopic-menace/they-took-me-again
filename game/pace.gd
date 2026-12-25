@@ -9,7 +9,7 @@ class_name Pace
 const ORDER := ["pie", "ch7", "ch8", "ch9", "bingo",
 	"tenders", "fedora", "loaf", "pump", "mayor", "el1", "shower", "crunch", "star", "klaus", "aisle9",
 	"golden", "birds", "line", "gator", "concon", "knock", "book", "mlady", "ducks", "ransom", "decaf", "stars", "ranch", "littletown", "fedorajob", "snooze", "lockedroom",
-	"numbers", "smallhat", "sniper", "suggest", "quiznight", "truthcon", "tenth", "metro", "realm", "gasman", "falls", "dice", "derby", "chain", "murder", "hole9", "midnight", "missed", "swapmeet", "airport",
+	"numbers", "smallhat", "sniper", "suggest", "quiznight", "truthcon", "tenth", "metro", "realm", "gasman", "falls", "dice", "derby", "chain", "murder", "hole9", "roast", "midnight", "missed", "swapmeet", "airport",
 	"room6", "reserved", "tuesday", "drivein", "rumble",
 	"solder", "el2", "tookme", "trilby", "deadair", "lasttender", "santa", "dessie", "highscore", "asleep", "people", "lakesays", "squeeze", "hatgnome", "hangup", "pages",
 	"forecast", "notreal", "brim", "clocks", "knows", "tenderwar", "holdthis", "contest", "hoa", "crow", "shapes",

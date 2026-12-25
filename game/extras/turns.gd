@@ -294,6 +294,23 @@ const SETS := {
 		"parts": ["BRAD.", "WE HAVE YOUR HARPSICHORD.", "\n", "IT IS", [["CRYING", "ASKING FOR YOU", "VERY, VERY HEAVY"], ["He'll go to PIECES. He can't even watch a sad dog.", "He's never been ASKED for. He'll run all the way.", "I'm not a MONSTER. He ought to bring gloves."]], "\n", "IT MISSES YOUR", [["ELBOWS", "CHANNEL", "LOVELY SHOES"], ["He does have good elbows. He'll wonder how we KNOW.", "He'll believe that. He'll put it in a VIDEO.", "They're new. He's been waiting for somebody to SAY."]], "\n",
 			"BRING FOUR DOLLARS AND", [["A STRONG FRIEND", "NO QUESTIONS", "A LONG ROPE"], ["That's Steve. That's TWO birds.", "He's never had one anyway.", "He'll figure out why. About halfway DOWN."]], "\n", "SIGNED,", [["DEFINITELY NOT NORB", "A PROFESSIONAL", "THE NIGHT"], ["He'd have thought of me. Now he CAN'T.", "I've done two of these. That's a CAREER.", "It gave me a chill. And I'm the one with the GLUE."]]],
 		"won": "Dot, have you got a stamp? ...She's got a whole ROLL. How many of these has she SENT?"},
+	"form": {"kind": "form", "title": "A FORM, FOR HOSTAGES", "head": "PERSON BEING HELD", "ask": "There it goes. Let them TALK. They always say more than they meant to.",
+		"calls": [["\"Hi! He's in the bathtub, like it says. He's twenty two pounds, and he keeps bobbing up. Do I put something on top of him?\"", ["WHERE THEY'VE GOT HIM", ["Ohio", "A bathtub", "A motel by the airport"], 1, ["It narrows it down. But it isn't what she SAID.", "A TUB. And he keeps coming up for air. GOOD for him.", "It's usually a motel. She said something with a FAUCET."]], ["HOW BIG HE IS", ["Twenty two pounds", "Two hundred and twenty pounds", "Wouldn't say"], 0, ["That's nothing. That's a man and a HALF. The other way.", "She said twenty two. I asked myself twice.", "She DID say. She was proud of it."]]],
+			["\"I've tied his legs, and I've rubbed him all over with butter. My husband says I should've done it the other way around. He's very slippery.\"", ["TIED BY", ["The hands", "The shoelaces", "The legs"], 2, ["She never said a word about HANDS. That worries me.", "He'd have to have SHOES. She'd have mentioned shoes.", "Just the legs. So his hands are FREE. ...What's he waiting for?"]], ["WHAT THEY'VE DONE TO HIM", ["Buttered him", "Questioned him", "Hurt his feelings"], 0, ["BUTTERED. I've never seen that on a form. I've had to draw a new box.", "They haven't asked him ONE question. It's just been butter.", "It's got to. But she didn't say so."]]],
+			["\"We got him Friday. He was right at the bottom, with nine of them on top of him. And now it says there's a little bag, and we can't find the bag.\"", ["LAST SEEN", ["Under nine others", "Getting on a bus", "In a good mood"], 0, ["NINE to one. He never stood a chance.", "With what for a TICKET? It's not that.", "Nobody's in a good mood with that many people on top of him."]], ["WHAT THEY'RE AFTER", ["The keys", "A little bag", "The recipe"], 1, ["It wasn't keys. It was smaller than that. You could hear them LOOKING.", "They can't find it, and he's not TALKING.", "Nobody wants a recipe that badly. It was a BAG."]]]],
+		"down": ["I've hung up. Quick, before I lose it. Where did she say he WAS?", "I hung up. My hand's shaking. Write it DOWN, Norbert.", "That's enough. That's all I can TAKE. What did he say?"], "won": "It's all here. It's everything but his NAME."},
+	"slide": {"kind": "slide", "title": "THREE MEN, ESCAPING", "ask": "They're so SMALL. They're so FAST. Get them into the other cart!",
+		"good": ["He went right IN! He didn't even look BACK!", "Got him! He's so cold. He's in SHOCK.", "That's the big one! He nearly took the cart with him!"], "fast": ["He bounced OUT! He doesn't want to be SAVED!", "Too fast! He hit the back, and kept GOING!", "He went in, and he went THROUGH."],
+		"short": ["He's stopped. He's only resting. I'll carry him. ...He's HEAVY.", "He's given up. Don't give UP, sir! I'll come and get you.", "He's run out of road. I'm coming, big fella."], "past": ["He's under a station wagon. He's safe. He's as safe as he's going to GET.", "Missed! He's gone behind the tires. I'll use the HOOK end.", "He's met the curb. The curb's all right. The curb's CRACKED."],
+		"won": "That's all three. They haven't said a WORD. They're so BRAVE.", "lost": "I had to pick them all up by hand. They're FREEZING. Who would DO this?"},
+	"jacks": {"kind": "jacks", "title": "GO AHEAD, CALLER", "ask": "Is it a bird, or is it one of MINE? They never SAY. You've got to listen.",
+		"calls": [["\"It's round, it's golden, and there's steam coming off it. My whole family's standing around it with forks.\"", 0, "RESTING NICELY", "Nobody takes a fork to a saucer. Not TWICE.", "With FORKS? I've sent her to look out the window. She's very hungry."],
+			["\"There's a bright light, and it's turning around, really slowly. It's right over the barn.\"", 1, "TOLD HIM: FOIL", "Over a BARN. That's one of mine.", "I told him to check the rack. He says there isn't a rack. There's a COW."],
+			["\"It's been up there for three hours, and it's not getting any browner.\"", 0, "WRONG SHELF", "Nobody ever waited for a saucer to get BROWN.", "I told her to run. She's run. It's still not BROWN."],
+			["\"I was just looking at it, and it beeped at me, and the light went off by itself.\"", 0, "IT'S THE TIMER", "That's a timer. I've been fooled by that myself. I've got it on TAPE.", "I told him they've made contact. It was the TIMER. He's put a tie on."],
+			["\"It's got legs! They weren't there before! They just came DOWN!\"", 1, "GAVE IT TWENTY MINUTES", "That's landing gear. If a turkey does that, you call a PRIEST.", "I told her that means it's done. She's going out there with a FORK."],
+			["\"My wife says to give it a poke, and see what comes out. I can't reach it. I'm on the roof.\"", 1, "TOLD HIM: DON'T OPEN IT UP", "The ROOF. Don't POKE it, sir! Not till it's LANDED!", "I told him to try a longer fork. He's asked his neighbor for a RAKE."]],
+		"won": "It's the same three answers. EVERY time. She's the best investigator this county's ever HAD."},
 }
 
 
@@ -318,6 +335,9 @@ static func play(which: String) -> Mini:
 		"torn": return TheLine.Torn.new(o)
 		"clips": return GiveItBack.Clips.new(o)
 		"harp": return GiveItBack.Harp.new(o)
+		"form": return RoastLine.Form.new(o)
+		"slide": return RoastLine.Slide.new(o)
+		"jacks": return RoastLine.Jacks.new(o)
 		"hold": return HoldThis.Hold.new(o)
 		"chart": return HoldThis.Chart.new(o)
 		"shouts": return LakeSays.Shouts.new(o)

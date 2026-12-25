@@ -14,9 +14,9 @@ const CASES := [
 			{"at": "phone", "place": "pudding", "hint": "They've got my note by now. They'll CALL. They always call. The telephone's in the house.", "got": "They called. I HEARD it. They said \"exact change\", and then they asked if I wanted a BAG.",
 				"talk": [[null, "ring"], ["Norb", "Talk."], ["A voice", "WE GOT YOUR NOTE. IT WAS VERY NICE."], ["Norb", "How do I know it's ALIVE? Put it ON."], [null, "ding"], [null, "bassnote"], ["Norb", "That's IT! That's MINE! I'd know it ANYWHERE!"], ["Norb", "Is it scared?"], ["A voice", "IT'S A HARPSICHORD, HO... IT'S A HARPSICHORD."],
 					["A voice", "PUT THE MONEY IN THE NEWSPAPER BOX, BY THE SQUARE. EXACT CHANGE. DO YOU WANT A BAG WITH TH... NO. NO BAG."], ["Norb", "What?"], ["A voice", "COME ALONE. AND PUSH HARD."]]},
-			{"at": "newsbox", "place": "pudding", "hint": "The newspaper box, by the square. Four dollars, in quarters. I'll come ALONE. I always do.", "got": "I got it BACK. It smells of gasoline. There's cheese on the pedals.",
+			{"at": "newsbox", "place": "pudding", "hint": "The newspaper box, by the square. Four dollars, in quarters. I'll come ALONE. I always do.", "got": "I got it BACK. It smells like gasoline. There's half a sign taped to the lid. It says \"REE\".",
 				"talk": [["Norb", "Sixteen quarters. They're in the box. Now I turn my back. That's how it's DONE."], [null, "horn"], [null, "groan"], [null, "slam"], ["Norb", "..."], ["Norb", "It's HERE! It's got a bow on it! It's so much BIGGER than I remember!"], ["Norb", "It's all right. I've got you. We're going HOME. It's only... it's the whole length of the STREET."]],
-				"mini": "turns:harp", "then": [["Norb", "It won't go through the door. It's never BEEN through that door. How did they get it OUT?"], ["Norb", "And there's cheese on the pedals. And it smells of GAS. It's been through something TERRIBLE."]]}],
+				"mini": "turns:harp", "then": [["Norb", "It won't go through the door. It's never BEEN through that door. How did they get it OUT?"], ["Norb", "There's a bit of tape on the lid. Somebody's torn a sign off it. All that's left is \"REE\"."], ["Norb", "...REE. That must be the MAKE."]]}],
 		"at": "@Dot", "place": "pudding", "hint": "\"Exact change. Have it ready. Do you want a bag?\" I KNOW that voice. I've bought jerky from it. It's at the Gulp 'n' Go.", "talk": [["Norb", "Dot. Say \"exact change\"."], ["Dot", "Exact change, hon."], ["Norb", "Now say \"we have your harpsichord\"."], ["Dot", "..."], ["Dot", "Is this about the harpsichord?"]],
 		"q": ["There's something INSIDE it. You had to get it out of town", "You're a GANG. You've got everybody's harpsichords", "Nobody'd take it. Not even for FREE"], "right": 2,
 		"wrong": ["There's a sandwich inside it, hon. I couldn't get it out, either.", "It's just me. I put \"we\" so it'd sound nicer.", ""],
@@ -28,7 +28,7 @@ const CASES := [
 		"post": ["RASH OF HARPSICHORD THEFTS", "Sheriff believes it is the same one", "Four residents have reported a stolen harpsichord, and each got it back the same day for four dollars. None can remember buying it. The public is asked to check at home for a harpsichord, and to say nothing if there isn't one."]},
 ]
 
-const FACTS := ["A harpsichord can't play loud or quiet. You can hit it as hard as you like. It doesn't CARE. I respect it more than most people."]
+const FACTS := ["A harpsichord can't play loud or quiet. You can hit it as hard as you like. It doesn't CARE. I like it more than most people."]
 const NAMES := {"A voice": "b0a8c8"}
 
 
