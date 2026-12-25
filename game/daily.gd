@@ -437,7 +437,7 @@ class Page extends Mini:
 				draw_line(c.position + Vector2(c.size.x - 8, 8), c.position + Vector2(8, c.size.y - 8), Color(red, 0.8), 4)
 		var y := area.position.y + 226 + 244 + 14
 		if look and known.is_empty():
-			middle(Vector2(area.get_center().x, y), "Three clues to find, and one of these six did it. Follow the green arrow.", 21, UI.TEXT)
+			middle(Vector2(area.get_center().x, y), "Three clues to find, and one of these six did it." + (" Follow the green arrow." if Settings.arrow else " They're on the map."), 21, UI.TEXT)
 		elif said != "": middle(Vector2(area.get_center().x, y), said, 21, Color("ff8a7a"))
 		else:
 			var bits := PackedStringArray()
