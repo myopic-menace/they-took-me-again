@@ -8,7 +8,7 @@ extends RefCounted
 
 const SETS := {
 	"elbow": {"kind": "sink", "title": "WHAT TENDERS?", "who": "Wanda", "ask": "She's going to say things. I've got three papers. One of them's got her NAME on it, more or less.",
-		"papers": ["The Gulp 'n' Go sold every tender it had. Paid in quarters, and one pie.", "Four hundred bags. Empty. Not one crumb, and the sauce is still sealed.", "She patted a tender. She told it \"not yet\"."],
+		"papers": ["The Gulp 'n' Go sold every tender it had. Paid in quarters, and one pie.", "Forty bags. Empty. Not one crumb, and the sauce is still sealed.", "She patted a tender. She told it \"not yet\"."],
 		"says": [["I haven't bought a tender since June, hon. I've gone right off them.", 0, "It's a very common pie, sugar. Lots of people have that pie."],
 			["All right. We had a rush on. Folks came in and ate everything.", 1, "...They were very tidy eaters."],
 			["I'd never let you go without, Norbert. You know that.", -1, "There's a basket under the counter. It's had your name on it since Monday."],

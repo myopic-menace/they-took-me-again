@@ -152,7 +152,7 @@ static func reach(_s: Story) -> Dictionary:
 ## A place is on the page once he could have been there.
 static func known(p: String) -> bool:
 	var s := Game.me.story
-	return {"basement": true, "pudding": true, "under": G.did("case_knock") or int(G.cases.get("knock", 0)) != 0, "farm": s.at_least("cows_look"), "east": s.at_least("busride"), "mall": G.chapter >= 4, "hill": G.chapter >= 4, "lake": G.chapter >= 4, "fair": G.chapter >= 4,
+	return {"basement": true, "pudding": true, "under": Story._hatch_open(), "farm": s.at_least("cows_look"), "east": s.at_least("busride"), "mall": G.chapter >= 4, "hill": G.chapter >= 4, "lake": G.chapter >= 4, "fair": G.chapter >= 4,
 		"home": s.at_least("arrive"), "moon": s.at_least("after") or G.did("moon_left"), "con": s.at_least("after"), "school": G.did("diploma")}.get(p, false) or G.did("been_" + p) or Game.me.place.key == p
 
 
@@ -246,7 +246,7 @@ func _here() -> void:
 	for id: String in [st.goal_id(), c]:
 		var a: Variant = st.target(id) if id != "" else null
 		if a != null:
-			var o := spot(a.x, a.z)
+			var o := on_paper(spot(a.x, a.z))
 			var long := 110.0
 			taken.append(Rect2(o + Vector2(-17 if o.x + long < sheet.size.x else 17 - long, -17), Vector2(long, 42)))
 	taken.append(Rect2(0, sheet.size.y - 46, 190, 46)) # and these have the bottom corners
@@ -355,13 +355,23 @@ func _open_at(paper: Rect2, me: Vector3) -> void:
 	look = (here + by).clamp(room.position, room.end) - here
 
 
+## Where on the paper that goes: right there, or at the edge that's nearest, when he hasn't looked that far.
+func on_paper(q: Vector2) -> Vector2: return q.clamp(Vector2(24, 24), sheet.size - Vector2(24, 64)) if sheet.size.x > 100.0 and not Rect2(Vector2.ZERO, sheet.size).grow(-10).has_point(q) else q
+
+
 func _flag(id: String, c: Color, words: String) -> void:
 	if Otherwise.lost(Game.me): return
 	var a: Variant = Game.me.story.target(id)
 	if a == null:
 		return
-	var q := spot(a.x, a.z)
-	sheet.draw_arc(q, 15 + sin(t * 4.0) * 2, 0, TAU, 24, c, 4)
+	var to := spot(a.x, a.z)
+	var q := on_paper(to)
+	if q == to: sheet.draw_arc(q, 15 + sin(t * 4.0) * 2, 0, TAU, 24, c, 4)
+	else: # off the edge of the paper, that way
+		var d := (to - q).normalized()
+		var tip := q + d * (12.0 + sin(t * 4.0) * 3.0)
+		sheet.draw_colored_polygon(PackedVector2Array([tip, tip - d * 26 + d.orthogonal() * 13, tip - d * 26 - d.orthogonal() * 13]), c)
+		words = words.replace("GO HERE", "THIS WAY")
 	var wide := Kit.hand.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, 24).x
 	sheet.draw_string(Kit.hand, q + Vector2(18 if q.x + 26 + wide < sheet.size.x else -18 - wide, 20), words, HORIZONTAL_ALIGNMENT_LEFT, -1, 24, c)
 

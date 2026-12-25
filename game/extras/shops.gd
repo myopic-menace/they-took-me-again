@@ -283,6 +283,7 @@ static func work(s: Story, id: String, m: ShJob, after: Array) -> void:
 	m.o["out"] = out
 	await g.play(m)
 	if out.done == 0: return # he changed his mind
+	g.fair_pay(out, many)
 	box()[k] = G.seconds + REST
 	var well := 2 if out.good >= many else 1 if out.pay > 0 else 0
 	if out.pay > 0: Purse.earn(g, out.pay, "%s. %s" % [info(id).name, cheer % [out.good, many]])

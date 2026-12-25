@@ -8,7 +8,7 @@ class_name Pace
 ## The order cases turn up in. Big ones have small ones in between. Any that aren't here come after these, as they open.
 const ORDER := ["pie", "ch7", "ch8", "ch9", "bingo",
 	"tenders", "fedora", "loaf", "pump", "mayor", "el1", "shower", "crunch", "star", "klaus", "aisle9",
-	"golden", "birds", "line", "gator", "concon", "knock", "book", "mlady", "ducks", "ransom", "decaf", "stars", "ranch", "littletown", "fedorajob", "snooze", "lockedroom",
+	"golden", "birds", "line", "knock", "concon", "gator", "book", "mlady", "ducks", "ransom", "decaf", "stars", "ranch", "littletown", "fedorajob", "snooze", "lockedroom",
 	"numbers", "smallhat", "suggest", "quiznight", "truthcon", "tenth", "metro", "realm", "gasman", "falls", "dice", "derby", "chain", "murder", "hole9", "roast", "missed", "swapmeet", "airport",
 	"room6", "midnight", "reserved", "sniper", "tuesday", "drivein", "rumble",
 	"solder", "el2", "tookme", "trilby", "deadair", "lasttender", "santa", "dessie", "highscore", "asleep", "people", "lakesays", "squeeze", "hatgnome", "hangup", "pages",
@@ -25,8 +25,8 @@ const QUIET := 20.0 # and it waits for a real gap, so that notices don't come on
 
 ## What isn't in extras/, and has to be told some time.
 const NEWS := {
-	"more": {"new": true, "when": ["sheriff", 1], "say": ["There's always another case", "They turn up in The Files ({board}) as you go. Pick one there and the arrow leads to it."]},
-	"track": {"when": ["parts", 1], "say": ["I can pick what I'm working on", "{board} opens The Files. {use} on the main story, a case or a mission, and the green arrow leads to that one."], "c": "7ddc78"},
+	"more": {"new": true, "when": ["sheriff", 1], "say": ["There's always another case", "They turn up in The Files ({board}) as you go. Pick one there and {arrow} leads to it."]},
+	"track": {"when": ["parts", 1], "say": ["I can pick what I'm working on", "{board} opens The Files. {use} on the main story, a case or a mission, and {arrow} leads to that one."], "c": "7ddc78"},
 	"ch7": {"when": ["after", 999], "case": "ch7", "say": ["You've got mail", "It's on the computer, in the basement. It isn't a coupon."]},
 	"daily": {"when": ["post", 3], "in": "basement", "thing": "daycal", "say": ["The calendar's got a new page", "A conspiracy a day, by the radio. One small case, and a different one every day you play."]}}
 
@@ -184,7 +184,7 @@ static func tick(g: Game, dt: float) -> void:
 			continue
 		if q.has("case") and Cases.next(q.case).is_empty() or not open(id) or q.has("in") and q["in"] != g.place.key or q.has("thing") and not g.place.things.has(q.thing) or q.has("after") and not (G.extra.get(q.after[0], {}) as Dictionary).get(q.after[1], false): continue
 		told[id] = 1
-		g.ui.toast(q.say[0], (q.say[1] as String).format({"map": Controls.key("map"), "use": Controls.key("use"), "board": Controls.key("board")}), Color(q.get("c", "ffd166")))
+		g.ui.toast(q.say[0], (q.say[1] as String).format({"arrow": "the green arrow" if Settings.arrow else "the map", "map": Controls.key("map"), "use": Controls.key("use"), "board": Controls.key("board")}), Color(q.get("c", "ffd166")))
 		box()["next"] = G.seconds + GAP
 		return
 	var l: Variant = box().get("wait")

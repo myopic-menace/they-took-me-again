@@ -2,7 +2,7 @@ extends Node
 ## Choices the player makes about the game itself, kept between runs.
 signal changed
 const PATH := "user://settings.cfg"
-const KEPT := ["music", "sound", "pixels", "outlines", "level", "full", "claus", "decaf", "decaf_hard", "title", "speed", "reading", "run_on", "hints", "rumble", "jolts", "near", "endless", "buttons", "last_save", "cards", "moved_in", "sits", "party", "large"]
+const KEPT := ["music", "sound", "pixels", "outlines", "level", "full", "claus", "decaf", "decaf_hard", "title", "speed", "reading", "run_on", "hints", "rumble", "jolts", "near", "endless", "buttons", "last_save", "cards", "moved_in", "sits", "party", "large", "arrow"]
 var music := 0.6
 var sound := 0.8
 var pixels := 2 # screen dots to one drawn dot, on an 800 line screen
@@ -22,6 +22,7 @@ var reading := 1 # how fast people talk: 0 unhurried, 1 as they do, 2 quick, 3 a
 var run_on := false # one press and he keeps running, till he stops
 var large := false # the words, a third bigger, on pages that fill the screen. See Kit.grow_text
 var hints := 0 # the buttons along the bottom: 0 while they're new, 1 always, 2 never. See hints.gd
+var arrow := true # the green arrow, at the screen's edge or over the thing itself. See arrowed() in ui.gd
 var rumble := true
 var jolts := true # the picture shakes, and there are bright flashes
 var buttons := {} # what he has moved, see controls.gd
@@ -64,6 +65,7 @@ func fresh() -> void:
 	run_on = false
 	large = false
 	hints = 0
+	arrow = true
 	rumble = true
 	jolts = true
 	level = 1

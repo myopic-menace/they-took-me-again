@@ -48,7 +48,7 @@ const PAGES := [
 	["spoons", "Who Is Taking One Spoon?", "Count your spoons. Now count them again. There's ONE FEWER than there was at Christmas. This is happening in EVERY HOME.", "sink", "Mom's been lending them out, one at a time. She calls it \"keeping in touch\"."],
 	["mailflag", "The Flag On The Mailbox", "The little flag is UP. You didn't put it up. Who is your mailbox SIGNALING?", "mailbox", "It was the mailman. He puts it up to say hi. He's been doing it for six years, and nobody's ever waved back."],
 	["bench", "The Bench Is Facing The Wrong Way", "Benches used to face the VIEW. Look at one today. What is it looking at NOW?", "statue", "The Sheriff turned it around. The sun was in Mrs. Hendershot's eyes. He's never mentioned it, and neither has she."],
-	["ducknum", "One Too Many Ducks", "Count the ducks at your local pond. There is always ONE that was not there YESTERDAY. What does it WANT?", "duckpond", "It's a decoy. It's been there since 1988. The other ducks elected it."],
+	["ducknum", "No Ducks. Says WHO?", "Count the ducks at your local pond. There are NONE. There is a SIGN about it. Who needs a sign for NOTHING?", "duckpond", "Somebody was tired of being asked. So they put it in writing."],
 	["swings", "Somebody Tall Is Using The Swings", "Children do not wear out swings from the TOP. Think about it. Think about it ALL DAY.", "swing", "It's Ms. Quill. Every morning, before she opens. She goes very high. She'd like it kept out of the library."],
 	["bins", "Why Is It Always The Same Trash Can?", "Every street has ONE trash can that is fuller than the rest. It's NOT YOURS. Is it? Go and LOOK.", "normbin", "Mr. Kowalski's been putting his cans in ours. They're all prune juice. He didn't want the neighbors to know. We're the neighbors."],
 	["pump3", "What Did The Vending Machine Give You LAST Time?", "Machines remember. They give the good snacks to the people who are KIND. When did YOU last thank a machine?", "snacks", "Dot fills it by hand, from behind, and if she likes you, you get two. I've only ever had one. I've got some work to do."],
@@ -76,7 +76,7 @@ const PAGES := [
 	["treecount", "The New Tree", "Count the trees. A tree does not MOVE IN. Or DOES IT?", "swing", "The Sheriff planted it. It's for a dog he had. He told me the dog's name, and I'm not writing it down."],
 	["thirdtap", "Hot, Cold, And WHAT?", "Some sinks have a THIRD handle. Nobody has ever turned it. YOU have been looking at it for years.", "sink", "It's soap. It's a soap thing. I turned it. I'm very clean, and I'm very let down."],
 	["samecar", "The Same Car, Every Night", "It goes past at 9:15. Every night. SLOWLY. What does it know about your HOUSE?", "mailbox", "It's Wanda, going home. She slows down to see if the basement light's on. Then she goes home."],
-	["ducksleft", "They Always Swim To The Left", "Ducks. Clockwise. ALWAYS. What are they WINDING UP?", "duckpond", "One of them's got a bad foot. He can only go left. The others go with him."],
+	["ducksleft", "It Always Goes To The Left", "Pond water. Clockwise. ALWAYS. What is it WINDING UP?", "duckpond", "There's a rock on the right. The water goes around it. So would you."],
 	["labelless", "The Can With No Label", "It's at the back of every cabinet. It has always BEEN there. NOBODY WILL OPEN IT.", "snacks", "Peaches. They were really good peaches. Dot had some. We didn't say much."],
 	["hum", "The Hum", "Stop. LISTEN. Under everything else, there is a HUM. It is in B FLAT. It has been there since 1974.", "watertower", "It's the freezers at the Gulp 'n' Go. They've never been turned off. If they were, nobody'd sleep."],
 	["bookmark", "Somebody Else's Bookmark", "It's in YOUR book. On page 34. You never got to page 34. WHO DID?", "libshelf1", "Mom's been reading what I read. She's nearly caught up. She's got questions about the lizards."],
@@ -431,7 +431,7 @@ class Page extends Mini:
 				draw_line(c.position + Vector2(c.size.x - 8, 8), c.position + Vector2(8, c.size.y - 8), Color(red, 0.8), 4)
 		var y := area.position.y + 226 + 244 + 14
 		if look and known.is_empty():
-			middle(Vector2(area.get_center().x, y), "Three clues to find, and one of these six did it. Follow the green arrow.", 21, UI.TEXT)
+			middle(Vector2(area.get_center().x, y), "Three clues to find, and one of these six did it." + (" Follow the green arrow." if Settings.arrow else " They're on the map."), 21, UI.TEXT)
 		elif said != "": middle(Vector2(area.get_center().x, y), said, 21, Color("ff8a7a"))
 		else:
 			var bits := PackedStringArray()

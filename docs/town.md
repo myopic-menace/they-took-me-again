@@ -29,7 +29,7 @@ Leaving the basement builds the whole town, so everything counts.
   metres, so what's off the screen costs nothing. One MultiMesh for the whole town is drawn whole, always.
 - Nothing goes over every thing or every person in town each frame. `g._about` has what's near him, `Life` only runs what's
   within 60 metres, and a `tick` starts with whatever sends it home soonest.
-- `place.path()` is quick to anywhere now (8 ms at worst, was 300), but it isn't free: ask once and keep the way, as `way.gd` does.
+- `place.path()` is quick to anywhere now (8 ms at worst, was 300), but it isn't free: ask once and keep the way.
 - When something's put down or taken away use `block` and `unblock`. `_mark_paths()` with nothing in it goes over all of town, 50 ms.
 - Whether there's a roof over a spot is in `place.open_air()`. Don't make another.
 - New pictures: WebP, `compress/mode=1` and `compress/lossy_quality=0.82` in the `.import` file, and no bigger than they're ever shown.
@@ -46,6 +46,10 @@ there's a house (`p.house` or `Closed.building`) inside it.
   just south of something he needs to see.
 - A mat and a lit lamp by the door: he can go in, now or later. Without them it's shut for good, and all he can do is knock.
 - What he can't get into is black, and nobody promises that it'll open. Plenty of it is only there.
+
+## So that he can see behind it
+
+A building he's near leaves out whatever's in front of something outdoors that he can see (`Place._see_round()`, `building.gdshader`). Its inside never shows. Houses, shut lots, and big props such as trailers get this by themselves. Trees don't. `tests/behind.tscn` says which things he can use can't be seen from where he'd stand; `-- --before` lists what buildings would hide without it.
 
 ## A spot for a story
 
