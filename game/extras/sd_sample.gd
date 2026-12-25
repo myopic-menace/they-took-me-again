@@ -21,7 +21,7 @@ const OFF := ", seeing somebody off"
 const COUNT := "Census Man"
 const FAR := 45.0
 const BUS := Vector3(284.0, 0, 124.4) # where it waits, on Custard Street
-const PLACES := {
+const SIGNED := {
 	"lib": {"who": "Ms. Quill", "at": ["@Ms. Quill", "libdoor"], "where": "the library, on Maple Street"},
 	"vid": {"who": "Rory", "at": ["@Rory", "sh_vi_door"], "where": "the video store, on Maple Street, downtown"},
 	"mot": {"who": "Cal", "at": ["@Cal", "et_mt_door"], "where": "the motel, on Last Street, the far east side (after 2 PM)"},
@@ -59,12 +59,12 @@ static func note() -> Dictionary:
 		"hall": return {"hint": "\"John Sample, 1 Any Street.\" Whoever hands out the forms must have MET him. Roberta, at City Hall. (By day.)", "at": SdInch.point(["@Roberta", "cv_hall_door14"])}
 		"three":
 			var p: Place = Game.me.place
-			var l: Array = PLACES.keys().filter(func(k: String) -> bool: return not seen(k))
+			var l: Array = SIGNED.keys().filter(func(k: String) -> bool: return not seen(k))
 			var near := ""
 			for k: String in l:
-				var id := SdInch.point(PLACES[k].at)
+				var id := SdInch.point(SIGNED[k].at)
 				if p.things.has(id) and (near == "" or SdInch._far(id) < SdInch._far(near)): near = id
-			return {"hint": "He's signed for things all over town. " + ". ".join(l.map(func(k: String) -> String: return PLACES[k].where.left(1).to_upper() + PLACES[k].where.substr(1))) + ".", "at": near}
+			return {"hint": "He's signed for things all over town. " + ". ".join(l.map(func(k: String) -> String: return SIGNED[k].where.left(1).to_upper() + SIGNED[k].where.substr(1))) + ".", "at": near}
 		"tell": return {"hint": "There's a man whose whole JOB is counting people, and he's always out by ONE. He walks up and down Custard Street, south of Biscuit. (By day.)", "at": SdInch.point(["@" + COUNT, "sd_sa_doors"])}
 		"read": return {"hint": "He's reading it all out loud, at Golden Hours. That's Custard Street, the far EAST end. (By day.) I've got to STOP him.", "at": SdInch.point(["@" + COUNT + IN, "cv_old_door5"])}
 	return {"hint": "John Sample's leaving town. The bus station's right next to Golden Hours. (By day.) Somebody ought to WAVE.", "at": SdInch.point(["@" + COUNT + OFF, "sd_sa_case"])}
@@ -73,7 +73,7 @@ static func note() -> Dictionary:
 static func got() -> Array:
 	var l: Array = ["\"FINAL NOTICE. JOHN SAMPLE, 1 ANY STREET.\" He's thirty one years late with a book.", "I've got a letter from him. It's the only fan letter I've ever HAD. \"Dear Norbert. I think you're very brave. P.S. It's cold out.\""]
 	if has("hall"): l.append("Roberta: he's the example. He's been the example since there were forms. And he pays his WATER.")
-	for k: String in PLACES: if seen(k): l.append(GOT[k])
+	for k: String in SIGNED: if seen(k): l.append(GOT[k])
 	if many() == 3: l.append("There's no John Sample. He's who you are when you'd rather it wasn't YOU.")
 	if has("told"): l.append("I told the Census Man. It was a MISTAKE. He's got to read out everything John ever signed, and ask whose it is.")
 	if has("read"): l.append("Night watchman. Lives alone. Six foot. Six people in one room were all him. So he's got to leave town.")
@@ -145,7 +145,7 @@ static func wants(id: String) -> bool:
 	if not Sides.on(SIDE.id): return false
 	match step():
 		"hall": return id == "@Roberta"
-		"three": return PLACES.keys().any(func(k: String) -> bool: return id == PLACES[k].at[0] and not seen(k))
+		"three": return SIGNED.keys().any(func(k: String) -> bool: return id == SIGNED[k].at[0] and not seen(k))
 		"tell": return id == "@" + COUNT
 		"read": return id == "@" + COUNT + IN
 		"bus": return id == "@" + COUNT + OFF or id == "sd_sa_case"
@@ -179,9 +179,9 @@ static func first(s: Story, id: String) -> bool:
 			[[JOHN, "Your sheriff showed me how to tango."], ["Norb", "Was he any GOOD?"], [JOHN, "He leads."]]][k % 4])
 		return true
 	if on("hall") and id == "@Roberta": await _hall(g)
-	elif on("three") and id.begins_with("@") and PLACES.keys().any(func(k: String) -> bool: return id == PLACES[k].at[0] and not seen(k)):
-		for k: String in PLACES:
-			if id == PLACES[k].at[0]:
+	elif on("three") and id.begins_with("@") and SIGNED.keys().any(func(k: String) -> bool: return id == SIGNED[k].at[0] and not seen(k)):
+		for k: String in SIGNED:
+			if id == SIGNED[k].at[0]:
 				await _card(g, k)
 				break
 	elif on("tell") and id == "@" + COUNT: await _tell(g)
@@ -244,7 +244,7 @@ static func _card(g: Game, k: String) -> void:
 
 static func _tell(g: Game) -> void:
 	g.lock()
-	await g.talk([["Norb", "I've found your ONE."], [COUNT, "Four hundred and... My what?"], ["Norb", "You count the doors going up, and you count them coming back, and you're out by one. It's JOHN SAMPLE! 1 Any Street! He's got a library card and a water bill, and there's nobody IN him!"], [COUNT, "..."], [COUNT, "Nine years."], ["Norb", "You're WELCOME."],
+	await g.talk([["Norb", "I've found your ONE."], [COUNT, "Four hundred and... My what?"], ["Norb", "You count the doors going up, and you count them coming back, and you're out by one."], ["Norb", "It's JOHN SAMPLE! 1 Any Street! He's got a library card and a water bill, and there's nobody IN him!"], [COUNT, "..."], [COUNT, "Nine years."], ["Norb", "You're WELCOME."],
 		[COUNT, "Then I'll have to open the file."], ["Norb", "What file?"], [COUNT, "If he's nobody, then everything he's signed for belongs to somebody else. I read it out, in public, one item at a time, and I ask whose it is. County rules."], ["Norb", "...ALL of it?"], [COUNT, "Books. Tapes. Room 2. There's a tab for each."], ["Norb", "In front of EVERYBODY?"], [COUNT, "Golden Hours has the most chairs."], ["Norb", "..."], ["Norb", "(What have I DONE?)"]])
 	sub()["told"] = true
 	people(g.place)
@@ -622,7 +622,7 @@ static func robot(g: Game) -> void:
 	await there.call("@" + JOHN, p.spots.cv_bus + Vector3(2.4, 0, 1.6))
 	for i in 5: await s.use("@" + JOHN)
 	if got().size() != 10: bad.call("his page has %d lines" % got().size())
-	for k: String in PLACES: # by hand: every wrong one, and then the right one
+	for k: String in SIGNED: # by hand: every wrong one, and then the right one
 		var m := Hands.new({"k": k})
 		m.begin()
 		for i in 3:
