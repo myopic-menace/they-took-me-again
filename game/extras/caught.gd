@@ -135,5 +135,6 @@ static func robot(g: Game) -> void:
 	await g.ui.fade(0.0, 0.1)
 	people(g.place)
 	if not wants("@Plorb"): push_error("ROBOT FAILED: he isn't on his bench")
+	g.norb.position = g.place.nearest_free(BENCH + Vector3(0.4, 0, 1.4)) # as near as he is when he presses the button
 	await use(g.story, "@Plorb")
 	if ready() or g.place.folk.has("Plorb") or g.place.folk.has("Dad") or absf(g.norb.rotation.x) > 0.01 or g.busy > 0: push_error("ROBOT FAILED: it isn't over: busy %d" % g.busy)
