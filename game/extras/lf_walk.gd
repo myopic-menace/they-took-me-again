@@ -18,7 +18,11 @@ static func want(p: Place, me: Vector3, h: float) -> int:
 	if Streets.STAGE < 1 or p.key != "pudding": return 0
 	var n := 1 if h < 5.5 or h >= 23.0 else 3 if h < 7.5 or h >= 20.5 else 6
 	if Rect2(-4, 20, 126, 56).has_point(Vector2(me.x, me.z)): return mini(n, 2)
-	return n + (2 if n > 1 and Parked.busy(p, me) else 0)
+	n += 2 if n > 1 and Parked.busy(p, me) else 0
+	var others := Traffic.more_folk.size() # twelve people about him, counting everybody, and a parade
+	for who: String in p.folk:
+		if not PassersBy.WHO.has(who) and is_instance_valid(p.folk[who]) and p.folk[who].position.distance_squared_to(me) < 3600.0: others += 1
+	return clampi(n, 0, maxi(1, 12 - others))
 
 
 static func home(who: String, h: float) -> bool:
@@ -160,7 +164,7 @@ static func step(g: Game, dt: float) -> void:
 	_next -= dt
 	if _next <= 0.0:
 		_next = randf_range(0.6, 2.0)
-		if _out.size() < want(p, me, g.hour) and p.inside < 0: _come(g)
+		if p.inside < 0 and _out.size() < want(p, me, g.hour): _come(g)
 
 
 static func _come(g: Game) -> void:

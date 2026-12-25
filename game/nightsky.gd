@@ -251,7 +251,7 @@ static func use(s: Story) -> void:
 		g.ui.fade(0.0, 0.6)
 		g.loose()
 	await g.play(NightSky.new())
-	if day: g.set_hour(hour)
+	if day and not Hours.whole(): g.set_hour(hour) # once days and nights go by, it just stays dark
 	if drawn() > was: Traits.learn("explain", 4.0)
 	G.nerve = minf(1.0, G.nerve + 0.2)
 	if drawn() == SHAPES.size() and "stargazer" not in G.owned:

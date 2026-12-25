@@ -110,6 +110,7 @@ static func doing(g: Game) -> Array:
 	if not c.is_empty() and not n.is_empty(): return [c.title, str(n.get("hint", ""))]
 	var left := open_cases()
 	if left > 0: return ["%d open case%s" % [left, "" if left == 1 else "s"], "They're in the filing cabinet, or press %s." % Controls.key("board")]
+	if Today.corner()[0] != "": return Today.corner()
 	return ["Nothing. OFFICIALLY.", "The radio, the forum and the calendar have usually got something."]
 
 

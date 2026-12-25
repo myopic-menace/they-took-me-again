@@ -138,7 +138,6 @@ static func tube(s: Story, n: int) -> void:
 	g.lock()
 	await g.talk([["The Tube", "How does she take it, dear?"]])
 	for q: Array in ORDER:
-		g.lock()
 		await g.say("The Tube", q[0])
 		var i := await g.ask(q[1])
 		g.hush()

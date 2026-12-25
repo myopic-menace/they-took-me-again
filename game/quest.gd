@@ -138,7 +138,11 @@ func tick(dt: float) -> void:
 		d.y = 0.0
 		var v := clampf((d.length() - 0.2) * 3.0, 0.0, 6.5)
 		if n.position.distance_to(me) < 1.0: v = 0.0
-		n.position += d.normalized() * v * dt
+		n.position = g.place.slide(n.position, d.normalized() * v * dt) if d.length() < 3.0 else n.position + d.normalized() * v * dt
+		for j in i: # not in each other, when he's doubled back
+			var o: Person = g.place.folk.get(PARTY[j])
+			var off: Vector3 = (n.position - o.position) * Vector3(1, 0, 1) if o else Vector3.RIGHT
+			if off.length() < 0.6: n.position = g.place.slide(n.position, (off.normalized() if off.length() > 0.02 else Vector3.RIGHT) * dt * 2.5)
 		if chair: # one hop at a time
 			n.position.y = absf(sin(Time.get_ticks_msec() * 0.011)) * 0.28 if v > 0.4 else 0.0
 			if v > 0.4: n.rotation.y = lerp_angle(n.rotation.y, atan2(d.x, d.z), dt * 6.0)

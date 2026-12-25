@@ -54,6 +54,6 @@ func _ready() -> void:
 	Game.leave()
 
 
-## The way the game does it: whoever has a file of their own is asked there first.
+## The way the game does it: whoever has a file of their own is asked there first. (In the midnight line they all want an answer.)
 func _talk(who: String) -> void:
-	if not (G.hero == "Norb" and await Extras.use(g.story, "@" + who)): await g.story._hello(who)
+	if not (G.hero == "Norb" and G.place != "mn_lot" and await Extras.use(g.story, "@" + who)): await g.story._hello(who)

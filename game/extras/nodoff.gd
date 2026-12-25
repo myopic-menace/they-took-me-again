@@ -40,7 +40,7 @@ static func free_(g: Game) -> bool:
 static func tick(g: Game, _dt: float) -> void:
 	if not on.is_empty() or g.robot or not ready(): return
 	if not box().has("next") or float(box().next) > G.seconds + 4000.0: box()["next"] = G.seconds + FIRST # or the clock's been started over
-	if G.seconds >= float(box().next) and free_(g): start(g)
+	if G.seconds >= float(box().next) and free_(g) and not Pace.hush(g.story): start(g)
 
 
 ## Half a street of them, and enough coffee.
@@ -126,7 +126,7 @@ static func over(g: Game) -> void:
 		for i in Decaf.POTS.size(): was.at.remove("dc_pot%d" % i)
 	var s: Story = was.s
 	if s.now.has("among"): s.now = was.was # unless the story's gone on without them
-	if g.playing and g.place == was.at: Sound.music(g.place.tune if g.hour < 19.5 and g.hour > 6 else "night")
+	if g.playing and g.place == was.at: Sound.music(g.tune())
 
 
 ## They got him. It's not the end of the world. It's a nap.
@@ -202,6 +202,7 @@ static func robot(g: Game) -> void:
 	G.cases["decaf"] = -1
 	for i in KINDS.size() + 1:
 		if G.place != "pudding": await g.go("pudding", "square")
+		g.ui.fade(0.0, 0.0)
 		s.people("pudding")
 		while g.busy > 0: await g.get_tree().process_frame
 		var was: Dictionary = s.now

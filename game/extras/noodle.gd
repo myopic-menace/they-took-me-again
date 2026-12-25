@@ -640,6 +640,7 @@ static func _welp(g: Game) -> void:
 	g.lock()
 	var i := await g.ask(["Slap your knees, and say \"WELP\"", "\"Do you HAVE to go?\"", "\"Is that the TIME?\""])
 	g.hush()
+	g.loose()
 	if i == 1:
 		await g.talk([["Stan", "Well. If you insist."], ["Wilma", "I'll put some coffee on."], ["Norb", "I've made it WORSE."]])
 		return
@@ -678,6 +679,7 @@ static func _plug(g: Game, n: int) -> void:
 	await g.wait(2.4)
 	await g.talk([["Norb", "...It's a NOODLE."], ["Norb", "It's been up there in the dark this whole time. It only needed an INCH."]])
 	g.cam_back()
+	g.loose()
 	Purse.earn(g, 40, "It was taped under the socket. \"FOR WHOEVER GETS AROUND TO IT.\"")
 	G.save()
 
@@ -694,11 +696,11 @@ static func _jar(g: Game, n: int) -> void:
 	g.lock()
 	var i := await g.ask(WAYS)
 	g.hush()
+	g.loose()
 	match i:
 		0: await g.talk([["Norb", "Nnnnnnngh."], ["Norb", "My HAT moved. The lid didn't."]])
 		1: await g.talk([["Norb", "You're a very good jar. You've made your POINT."], ["Norb", "...It's thinking about it."]])
 		2: await _open(g)
-		_: g.loose()
 
 
 static func _open(g: Game) -> void:
@@ -736,6 +738,7 @@ static func _crank(g: Game, n: int) -> void:
 	Sound.play("cheer", -8.0)
 	await g.talk([["Norb", "..."], ["Norb", "It's got a FACE."], ["Norb", "It's been smiling at the TREES. Since 1991."]])
 	g.cam_back()
+	g.loose()
 	g.ui.toast("The other side of the pickle", "The whole street can see it now.", Color("a8e07a"))
 	_changed(g.place)
 	G.save()
@@ -775,6 +778,13 @@ static func _deliver(g: Game) -> void:
 
 
 # ================================================================ the robot
+
+## One thing used, and he has to be able to walk away from it afterwards.
+static func _tried(g: Game, id: String) -> void:
+	var was := g.busy
+	await g.story.use(id)
+	if g.busy != was: push_error("ROBOT FAILED: he can't move after \"%s\" (%d, and it was %d)" % [id, g.busy, was])
+
 
 static func robot(g: Game) -> void:
 	if not Streets.out(P): return print("Noodle Street isn't out yet")
@@ -816,34 +826,34 @@ static func robot(g: Game) -> void:
 	var long: float = crew.Herb.bits[0].position.distance_to(crew.Herb.bits[14].position)
 	if long > 4.2: bad.call("the dog's %.1f long" % long)
 	# the cord
-	await s.use("nk_plug")
+	await _tried(g, "nk_plug")
 	if num("lit"): bad.call("it reached")
-	for id: String in ["nk_snag0", "nk_snag1", "nk_snag2"]: await s.use(id)
+	for id: String in ["nk_snag0", "nk_snag1", "nk_snag2"]: await _tried(g, id)
 	if caught_on() != 1: bad.call("it's caught on %d things" % caught_on())
 	for i in 12:
-		if num("un2") == 0: await s.use("@Stan")
+		if num("un2") == 0: await _tried(g, "@Stan")
 	if num("un2") == 0: await _said_it(g)
-	await s.use("nk_plug")
+	await _tried(g, "nk_plug")
 	if num("lit") == 0 or not medal("nk_noodle"): bad.call("it's still dark")
 	# the jar, and the balloon
-	await s.use("nk_crank")
+	await _tried(g, "nk_crank")
 	if num("face"): bad.call("the crank turned by itself")
 	for i in 12:
-		if num("jar") == 0: await s.use("nk_jar")
+		if num("jar") == 0: await _tried(g, "nk_jar")
 	if num("jar") == 0: await _open(g)
-	await s.use("nk_crank")
+	await _tried(g, "nk_crank")
 	if num("face") == 0 or not medal("nk_jar"): bad.call("it never turned around")
 	# the parcel
-	await s.use("nk_half")
-	await s.use("@Ned")
-	await s.use("nk_half")
+	await _tried(g, "nk_half")
+	await _tried(g, "@Ned")
+	await _tried(g, "nk_half")
 	if num("gave") == 0 or num("tip") == 0: bad.call("the parcel's still out")
 	if crew.has("Ned"): bad.call("Ned's still carrying it")
 	for who: String in crew.keys():
-		for i in TALKS[SHARE.get(who, who)].size() + 2: await s.use("@" + who)
+		for i in TALKS[SHARE.get(who, who)].size() + 2: await _tried(g, "@" + who)
 	for id: String in p.things.keys():
 		if id.begins_with("nk_") and s.usable(id):
-			for i in 3: await s.use(id)
+			for i in 3: await _tried(g, id)
 	# out of a save, and in the dark
 	G.extra["noodle"] = JSON.parse_string(JSON.stringify(box()))
 	g.set_hour(23.0, true)
@@ -851,7 +861,7 @@ static func robot(g: Game) -> void:
 	_all_out(g)
 	if num("lit") != 1 or p.things.nk_plug["as"].in != 1: bad.call("it's gone out again")
 	if crew.has("Herb") or not crew.has("Lyman") or crew.Gene.p.pose != "sit": bad.call("the wrong people are out at night: %s" % [crew.keys()])
-	await s.use("@Gene")
+	await _tried(g, "@Gene")
 	g.set_hour(9.0, true)
 	g.norb.position = Vector3(20, 0, 100)
 	_change_over(g, g.norb.position)

@@ -1039,21 +1039,22 @@ func _process(dt: float) -> void:
 	_fore[0].rotation = _fore[0].rotation.lerp(f0, k); _fore[1].rotation = _fore[1].rotation.lerp(f1, k)
 	_leg[0].rotation = _leg[0].rotation.lerp(l0, k); _leg[1].rotation = _leg[1].rotation.lerp(l1, k)
 	_shin[0].rotation = _shin[0].rotation.lerp(s0, k); _shin[1].rotation = _shin[1].rotation.lerp(s1, k)
-	var shut := 0.12 if fmod(_t, 3.7) < 0.12 or pose == "asleep" else (0.55 if pose == "bored" else 1.0)
+	var dozing := pose == "asleep" or pose == "lie" and has_meta("out") # in bed for the night (hours.gd)
+	var shut := 0.12 if fmod(_t, 3.7) < 0.12 or dozing else (0.55 if pose == "bored" else 1.0)
 	for i in _eyes.size():
 		_eyes[i].scale = Vector3(1, shut, 1)
 	for i in _stalks.size():
 		_stalks[i].rotation = Vector3(sin(_t * 1.3 + i * 1.7) * 0.13 - tor.x, 0, cos(_t * 1.1 + i) * 0.14 + (0.7 * (i * 2 - 1) if pose == "asleep" else 0.0))
 	_mouth.scale.y = 1.0 + (absf(sin(_t * 13.0)) * (4.0 if not alien else 2.6) if talking > 0.0 else (3.0 if pose in ["panic", "float"] else 0.0))
-	if pose == "asleep" and _zz == null:
+	if dozing and _zz == null:
 		_zz = Kit.label(Transform3D(Basis(), Vector3(0.2, 1.5, 0)), "z", 0.4, Color("cfe0ff"))
 		_zz.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		_zz.shaded = false
 		add_child(_zz)
 	if _zz:
-		_zz.visible = pose == "asleep"
+		_zz.visible = dozing
 		_zz.text = "z" if fmod(_t, 1.8) < 0.6 else ("zz" if fmod(_t, 1.8) < 1.2 else "zZz")
-		_zz.position.y = 1.35 + fmod(_t, 1.8) * 0.15
+		_zz.position = Vector3(0.2, 1.35 + fmod(_t, 1.8) * 0.15, 0) if pose == "asleep" else Vector3(0.15, 0.75 + fmod(_t, 1.8) * 0.15, -0.9)
 
 
 ## A small ball of static that says something is wrong with this person.

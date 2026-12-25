@@ -713,6 +713,7 @@ static func _fetching(g: Game, dt: float) -> void:
 		var n: Node3D = d.n
 		n.visible = there
 		p.things["pk_dog_" + d.who].at = n.position
+		p.things["pk_dog_" + d.who].reach = 1.1 if there else 0.0 # they've gone home
 		if not there: continue
 		if _toss.get("dog", {}) == d: continue
 		if d.wait > 0.0:
@@ -800,7 +801,9 @@ static func _throw(g: Game) -> void:
 # ---------------------------------------------------------------- stones on the water
 
 static func _skip(g: Game) -> void:
-	if not _skim.is_empty(): return
+	if not _skim.is_empty():
+		g.bark("Wait. It's still GOING.")
+		return
 	var n := num("threw")
 	put("threw", n + 1)
 	Sound.play("whoosh", -10.0)
@@ -1045,7 +1048,6 @@ static func use(s: Story, id: String) -> bool:
 
 
 static func _pat(g: Game, who: String, n: int) -> void:
-	if not _awake(g): return
 	for d: Dictionary in _dogs: if d.who == who: d.wait = 3.0
 	Sound.play("squeak", -16.0, 0.7)
 	G.nerve = maxf(0.0, G.nerve - 0.2)
