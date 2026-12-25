@@ -99,7 +99,9 @@ static func watch(s: Story) -> void:
 	var part: Array = PARTS[n % PARTS.size()]
 	g.lock()
 	await g.ui.fade(1.0, 0.35)
-	var up: Array = [Supper._seat(g.norb, Vector3(11.3, 0, 28.8), 25.0), Supper._seat(p.folk["Mom"], Vector3(8.75, 0, 31.4), 80.0)]
+	var up := Supper._seat(g.norb, Vector3(11.3, 0, 28.8), 25.0)
+	var mom: Person = p.folk["Mom"]
+	FirstGames.stay(mom, Vector3(8.75, 0, 31.4), 80.0, "sit", mom.get_meta("home", [mom.position, mom.rotation.y, mom.pose])) # and she stays for the next thing
 	Sound.play("static", -12.0)
 	await g.ui.fade(0.0, 0.4)
 	if n == 0: await g.say("Mom", "Sit down, hon. It's starting. He's lost his memory, and he's a surgeon, and it's in space. That's all you need to know.")
@@ -114,7 +116,7 @@ static func watch(s: Story) -> void:
 	else: await g.say("Mom", ["We'll see, hon.", "Ooh. You think so?", "Is that right.", "Two dollars says you're not sure.", "Write it on the envelope, hon.", "That's what I said in 1988."][n % 6])
 	g.hush()
 	await g.ui.fade(1.0, 0.35)
-	for back: Callable in up: back.call()
+	up.call()
 	g.norb.position = p.nearest_free(Vector3(12.0, 0, 31.6))
 	box().merge({"n": n + 1, "day": Today.num("day"), "guess": i}, true)
 	G.nerve = minf(1.0, G.nerve + 0.4)

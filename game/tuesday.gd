@@ -320,7 +320,7 @@ func steps() -> Array:
 						return
 				await talk([["Wanda", "Oh! Look who it is! What a..."], ["Norb", "I've GOT it!"]])
 				var k := await g.play(Catch.new())
-				await talk([["Wanda", "..."], ["Wanda", "You caught the tray."] if k > 0.6 else ["Wanda", "You caught... some of the tray."], ["Norb", "I know where it GOES, Wanda. I know where all of it goes."], ["Wanda", "I've dropped that tray forty times, hon. Tonight I let go of it, and it STAYED. You have them. Have all of them."], ["Norb", "No. ONE each. It's TUESDAY."], [null, "munch"], ["Norb", "...And tomorrow's going to be WEDNESDAY."]])
+				await talk([["Wanda", "..."], ["Wanda", "You caught the tray."] if k > 0.6 else ["Wanda", "You caught... some of the tray."], ["Norb", "I know where it GOES, Wanda. I know where all of it goes."], ["Wanda", "I've dropped that tray forty times, hon. Today I let go of it, and it STAYED. You have them. Have all of them."], ["Norb", "No. ONE each. It's TUESDAY."], [null, "munch"], ["Norb", "...And tomorrow's going to be WEDNESDAY."]])
 				s.done("lo_tray")},
 		"after": func() -> void: await g.ui.fade(1.0, 1.0)}),
 

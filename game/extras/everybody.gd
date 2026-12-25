@@ -338,7 +338,7 @@ func _dale() -> void:
 	if G.did("ev_dale"):
 		_again(["\"FOR PRISONERS.\" It's shaped like a little moon. It's warm.", "The cell's empty. It's got a mint on the pillow. He does TURNDOWN SERVICE."])
 		return
-	await talk([["Norb", "It's a pink card. \"UNATTENDED. WE'VE GOT THEM.\" It's where his chair's gone cold."], ["Norb", "Unattended? He's a SHERIFF. He's the one who ATTENDS."], ["Norb", "His hat's gone. His little pillow's gone. The top drawer's open."], ["Norb", "There's a night-light in it. It's a moon. There's a label. \"FOR PRISONERS.\""], ["Norb", "..."], ["Norb", "He hasn't had a prisoner since 1988. It's PLUGGED IN."]])
+	await talk([["Norb", "It's a pink card. \"UNATTENDED. WE'VE GOT THEM.\" It's where his chair's gone cold."], ["Norb", "Unattended? He's a SHERIFF. He's the one who ATTENDS."], ["Norb", "His hat's gone. His little pillow's gone. The top drawer's open."], ["Norb", "There's a night-light in it. It's a moon. There's a label. \"FOR PRISONERS.\""], ["Norb", "..."], ["Norb", "He hasn't had a prisoner since 1998. It's PLUGGED IN."]])
 	await _found("ev_dale")
 
 
