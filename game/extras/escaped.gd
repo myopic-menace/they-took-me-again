@@ -22,7 +22,7 @@ const CASES := [
 	{"id": "escaped", "from": 7, "needs": ["whospoon"], "sticker": "footprint", "gift": "he_net", "tell": 0, "title": "The Human Has Escaped", "lead": "Zib says there's a human loose on his planet. I told him, it's all right, I'm right HERE. He said not THAT one.",
 		"post": ["STREET LAMP \"FELT WATCHED\"", "\"By something with its lights on low,\" says lamp's owner", "No, this paper doesn't know either. The Sheriff has put it down as swamp gas. The lamp's fine."],
 		"stops": [
-			{"at": "radio", "place": "basement", "hint": "He'll be on the radio. 1280, on the rig, in the basement. It's Thursday. Mother's looking for her bowling shoes.", "got": "There's a HUMAN loose on Vleem. And I'm sitting down.", "talk": [["Norb", "Thursday. Mother's off to bowling, any minute. Then it's just me, and the hum."], ["Norb", "TruthHound to Believer. Come in, Bel..."], [null, "steps"], ["Norb", "...That's not the radio. That's the STAIRS."]], "story": "he_call"}],
+			{"at": "radio", "place": "basement", "hint": "He'll be on the radio. 1280, on the rig, in the basement. It's Thursday. Mother's looking for her bowling shoes.", "got": "There's a HUMAN loose on Vleem. And I'm sitting down.", "talk": [["Norb", "Thursday. Mother's off to bowling, any minute. Then it's just me, and the hum."], ["Norb", "Dad's at the movies. He's not seeing one. He likes the line.", "dad"], ["Norb", "TruthHound to Believer. Come in, Bel..."], [null, "steps"], ["Norb", "...That's not the radio. That's the STAIRS."]], "story": "he_call"}],
 		"at": "cork", "place": "basement", "hint": "Nine miles, and a WOO. It goes up on The Board, in the basement.", "talk": [["Norb", "Every Thursday. Nine miles. Tuna. A blinker. And a WOO."], ["Norb", "I had ALL of it. I had it in a list. I read it out LOUD."], ["Norb", "So why didn't I see it?"]],
 		"q": ["They'd covered their TRACKS", "I never thought she'd have somewhere to GO", "It was DARK"], "right": 1,
 		"wrong": ["There was a groove in the FLOOR. They've been wearing a groove in it since 1989.", "", "It had its lights on. It put its blinker on. For a whole BLOCK."],
@@ -208,8 +208,10 @@ func _call() -> void:
 	await say("Zib", "...")
 	await say("Zib", "It's LOOSE, Norb.")
 	await say("Norb", "They don't GET loose. Somebody got in it, and turned the key. That's not an escape. That's a HEIST.")
-	await say("Norb", "MOTHER! THEY'VE STOLEN YOUR... No. It's Thursday. She's at BOWLING.")
-	await say("Zib", "Mine's out having coffee. They're both out there! With that thing on the LOOSE!")
+	await say("Norb", "MOTHER! THEY'VE STOLEN YOUR... No. It's Thursday. She's at BOWLING. With YOURS.")
+	await say("Zib", "Mine said it was coffee.")
+	await say("Norb", "They've got a machine there, Zib.")
+	await say("Zib", "Then they're both out there! With that thing on the LOOSE!")
 	await say("Norb", "Then there's no time to lose. Get me into that MUSEUM.")
 	g.hush()
 	g.cam_back()
@@ -426,8 +428,7 @@ func _look_run() -> void:
 	await g.walk(g.place.folk["Zib"], Vector3(LOOK.x - 2.7, 0, LOOK.z - 1.9), 2.6)
 	g.face(g.norb, m)
 	g.face(g.place.folk["Zib"], gl)
-	await say("Norb", "Every Thursday. You said it was BOWLING.")
-	await say("Zib", "You said it was COFFEE.")
+	await say("Norb", "Every Thursday! First you said it was bowling. Then you said it was COFFEE. Then it was bowling again.")
 	await say("Mom", "It is, hon. We've got a thermos.")
 	await say("Norb", "Since when?")
 	await say("Glorna", "We only went to look at it. In 1989. She missed it. And the big doors were open, and that nice guard had gone for his sandwich.")
@@ -444,7 +445,7 @@ func _look_run() -> void:
 			await say("Mom", "You'd have made me a chart.")
 			await say("Norb", "...It would've been a GOOD chart.")
 		1:
-			await say("Mom", "Fifty, down by the goo plant. Don't tell your father.")
+			await say("Mom", "Fifty, down by the goo plant. Don't tell %s." % ("your father" if dad_home() else "Dale"))
 			await say("Norb", "You drive at NINETEEN!")
 			await say("Mom", "I do when you're in it, sweetheart.")
 		2:

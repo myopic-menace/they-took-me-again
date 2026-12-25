@@ -10,3 +10,7 @@ In chapter two Plorb says what the trust falls are for: "It's for next time. One
 - It's Dad. He says he was going by for milk. He's got the solder in his hand. Plorb had asked if he could spare four seconds, and he'd said he owed a few more than that.
 - Plorb erases his own name and writes the highest mark they have. It says DAD.
 - Dad gets the milk. Norb goes with him, this time.
+
+## Before he's home
+
+The man in the line outside Circuit Hut can be seen from chapter three. Until the case `solder` has reached the chin (stage 3), he's "Man In Line" everywhere on the screen, not "Dad": `Caught.LINE`, `MET` and `hello()`. `solder` turns up from chapter seven on. A save that has it open from earlier keeps it.

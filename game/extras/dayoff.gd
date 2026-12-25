@@ -23,7 +23,7 @@ const FACTS := [
 
 const CASES := [
 	{"id": "dayoff", "from": 7, "needs": ["ch9"], "sticker": "print", "gift": "ao_form", "tell": 0, "title": "No Further Action", "lead": "There's a notice on my trash can. It's got a number, and a STAMP. Somebody's inspecting this town. AGAIN.",
-		"post": ["TOWN FOUND ADEQUATE", "\"We'll take it,\" says Sheriff", "Pudding Falls gave a full civic welcome on Thursday to a man who'd come to read a meter. He has asked if he can come back next month. He has asked if there'll be a band."],
+		"post": ["TOWN FOUND ADEQUATE", "\"We'll take it,\" says Sheriff", "Pudding Falls gave a full civic welcome on Wednesday to a man who'd come to read a meter. He has asked if he can come back next month. He has asked if there'll be a band."],
 		"stops": [
 			{"at": "normbin", "place": "pudding", "hint": "The trash can, out front. There's something STAPLED to it.", "got": "\"No. 1. Trash can.\" He'd only just gotten here. He hadn't warmed up.", "talk": [["Norb", "\"NO. 1. TRASH CAN. HOLDS TRASH. ADEQUATE.\""], ["Norb", "It's got a number. It's got a stamp. It's in very NEAT handwriting."], ["Norb", "I know what this is. Somebody's INSPECTING us. The last time we got inspected, they took the town UP."], ["Norb", "...And it says number ONE. So there's a number TWO."]], "story": "ao_notes"}],
 		"at": "@Mrs. Hendershot", "place": "pudding", "hint": "He's gone home. There's one thing left in the file. Mrs. Hendershot had her BINOCULARS on him all day.", "talk": [["Norb", "I don't get it, Mrs. Hendershot. It was his day OFF. He still put a notice on everything he saw."], ["Mrs. Hendershot", "Not everything, dear. \"8:52. Walked right by the bank.\""], ["Norb", "..."], ["Mrs. Hendershot", "What do you suppose they ARE?"]],
@@ -173,7 +173,7 @@ func _just_us(at: Vector3) -> void:
 	Sides.aside(g.place, at, 6.0, [AUD])
 
 
-# ---------------------------------------------------------------- THURSDAY MORNING
+# ---------------------------------------------------------------- WEDNESDAY MORNING
 
 func _notices() -> void:
 	if G.place != "pudding" or s.now.id != "ao_notes": return
@@ -221,7 +221,7 @@ func _n4() -> void:
 		_again(["\"UNABLE TO FILE.\" There's a crumb on it. It's been LAMINATED by butter.", "Wanda's put out the good napkins. They've got a FOLD in them."])
 		return
 	await _note("ao_n4", [["Norb", "\"NO. 4. PIE. ASKED FOR ONE. WAS GIVEN ONE. WAS ASKED IF I WANTED MORE. UNABLE TO FILE.\""], ["Wanda", "Big quiet fella. He looked at that pie till it went cold, sugar. Then he ate it all at once, and he had to hold on to the table."],
-		["Norb", "What did he say?"], ["Wanda", "He said, \"Is it always this?\" I said, \"Thursdays it's cherry.\""], ["Norb", "That's CODE."], ["Wanda", "He left a tip. It's a receipt for a tip."], ["Norb", "Did he have anything with him?"], ["Wanda", "Something flat, under his arm. Blue. He wouldn't put it down. I set a plate on it, and he moved the plate."],
+		["Norb", "What did he say?"], ["Wanda", "He said, \"Is it always this?\" I said, \"Wednesdays it's cherry.\""], ["Norb", "That's CODE."], ["Wanda", "He left a tip. It's a receipt for a tip."], ["Norb", "Did he have anything with him?"], ["Wanda", "Something flat, under his arm. Blue. He wouldn't put it down. I set a plate on it, and he moved the plate."],
 		["Norb", "It's a CLIPBOARD. A blue one. That's the highest KIND."], ["Norb", "\"NEXT: SIT DOWN.\" ...That's either a bench or a THREAT."]])
 
 
@@ -480,6 +480,7 @@ func _table() -> void:
 	for n: String in p.folk.keys(): p.drop(n)
 	_put("Mom", 17.6, 29.7, 0)
 	_auditor(16.6, 30.8, 0, "sit")
+	if dad_home(): _put("Dad", 18.6, 29.9, 330)
 
 
 func _supper() -> void:
@@ -495,6 +496,7 @@ func _supper() -> void:
 	Sound.play("clunk")
 	await say("Mom", "All that way. You could have just rung the bell, sweetie.")
 	await say(AUD, "I was working up to it.")
+	if dad_home(): await say("Dad", "You don't want to rush a doorbell.")
 	await say("Mom", "Sit. It's tuna. There's a corner piece.")
 	await say(AUD, "...I asked you once what it was called.")
 	await say("Mom", "You did. And I said \"tuna casserole\", and your face fell right off.")
@@ -564,7 +566,7 @@ func _supper() -> void:
 
 func _steps() -> Array:
 	var l := [
-		{"id": "ao_notes", "place": "pudding", "spot": "porch", "turn": 0.0, "hour": 9.0, "title": ["THURSDAY. NINE IN THE MORNING.", "Adequate"], "goal": NOTES[0][1], "sub": NOTES[0][2], "goals": NOTES, "need": ["ao_called"], "at": func() -> String: return _next(NOTES), "cast": _notices, "run": _notes_run,
+		{"id": "ao_notes", "place": "pudding", "spot": "porch", "turn": 0.0, "hour": 9.0, "title": ["WEDNESDAY. NINE IN THE MORNING.", "Adequate"], "goal": NOTES[0][1], "sub": NOTES[0][2], "goals": NOTES, "need": ["ao_called"], "at": func() -> String: return _next(NOTES), "cast": _notices, "run": _notes_run,
 			"on": {"ao_t2": _n2, "ao_t3": _n3, "ao_t4": _n4, "ao_t5": _n5,
 				"@Mrs. Hendershot": func() -> void: await talk([["Mrs. Hendershot", "This one's a quarter inch over, dear. It's always that one."]]),
 				"@Sheriff Buckley": func() -> void: await talk([["Sheriff Buckley", "If anybody asks, son, it was here when I got here."]]),

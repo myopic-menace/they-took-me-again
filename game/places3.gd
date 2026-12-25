@@ -204,7 +204,7 @@ static func _hats(p: Place) -> void:
 
 
 static func _hut(p: Place) -> void:
-	p.put("shutter", 24.0, 7.2, 0, {"w": 9.0, "t": "BACK IN\n5 MINUTES"}, u("hutshutter", "Shutter", "\"BACK IN 5 MINUTES.\" There's thirty years of dust on that sign.", {"reach": 1.9}))
+	p.put("shutter", 24.0, 7.2, 0, {"w": 9.0, "t": "BACK IN\n5 MINUTES"}, u("hutshutter", "Shutter", "\"BACK IN 5 MINUTES.\" There's twenty four years of dust on that sign.", {"reach": 1.9}))
 	for i in 3:
 		p.put("ropeline", 21.4 + i * 2.1, 10.2, 0)
 		p.put("ropeline", 21.4 + i * 2.1, 12.8, 0)

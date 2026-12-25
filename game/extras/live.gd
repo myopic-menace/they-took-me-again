@@ -26,7 +26,7 @@ const ENDINGS := {
 	"truth": ["THE TRUTH", "He told everybody everything. Nobody believed a word."],
 	"hoax": ["THE BIGGEST LIAR IN OHIO", "He said he'd made it all up. It was the only lie he ever told."],
 	"camera": ["THE OTHER END OF THE CAMERA", "He showed them what Rex was hiding. It wasn't what he thought."],
-	"dark": ["OFF THE AIR", "He pulled out the plug. Four people know what happened next."]}
+	"dark": ["OFF THE AIR", "He pulled out the plug. The rest of the world missed it."]}
 const ASKS := [["lv_a_mom", "Ask Mom what to do", "She's by the bleachers. She's brought a cushion. She's brought TWO cushions.", "@Mom"], ["lv_a_steve", "Ask Regular Steve what to do", "He's got more to lose than anybody. He's got a hundred and seven lamps.", "@Regular Steve"], ["lv_a_pam", "Ask Pam what she wants", "She's by the cameras. She's holding a box.", "@Pam"], ["lv_a_rex", "Ask Rex what he's looking for", "He's in his trailer. The door's open.", "@Rex Verity"]]
 
 
@@ -108,7 +108,7 @@ func _full(on_stage := false) -> void:
 	_put(PAM, 34.6, 30.9, 180, "arms")
 	_put(MIKE, 26.4, 31.2, 180, "hold")
 	_put("Mom", 30.6, 32.6, 180)
-	for q: Array in [["Sheriff Buckley", 22.6, 32.6], ["Wanda", 24.2, 32.6], ["Mrs. Hendershot", 32.0, 32.6], ["Ms. Quill", 36.4, 32.6], ["Kiran", 37.8, 32.6], ["Gus", 39.4, 32.6], ["Regular Steve", 41.0, 32.6], ["Dot", 21.0, 32.6]]: _put(q[0], q[1], q[2], 180)
+	for q: Array in [["Sheriff Buckley", 22.6, 32.6], ["Wanda", 24.2, 32.6], ["Mrs. Hendershot", 32.0, 32.6], ["Ms. Quill", 36.4, 32.6], ["Kiran", 37.8, 32.6], ["Gus", 39.4, 32.6], ["Regular Steve", 41.0, 32.6], ["Dot", 21.0, 32.6]] + ([["Dad", 28.4, 32.6]] if dad_home() else []): _put(q[0], q[1], q[2], 180)
 	if not g.place.things.has("lv_card"):
 		g.place.put("tv_note", 58.6, 5.12, 0, {}, Places.u("lv_card", "A birthday card", "\"STILL LOOKING? G.\" There's one for every year, under it. They're all in GREEN PEN."))
 		g.place._mark_paths()

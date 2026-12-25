@@ -1492,7 +1492,9 @@ func people(p: String) -> void:
 			pl.person("Santa", 11.4, 36.5, 0, "sit")
 			pl.person("Gary", 54.4, 30.6, 300)
 			if int(G.cases.get("solder", 0)) >= 0:
-				pl.person("Dad", 24.6, 11.5, 0, "sit")
+				var knows := int(G.cases.get("solder", 0)) > 2 # till he's had a look at that chin, it's only somebody in a line
+				pl.drop(Caught.LINE if knows else "Dad")
+				pl.person("Dad", 24.6, 11.5, 0, "sit", "" if knows else Caught.LINE)
 		"hill":
 			pl.person("Lonesome Lou", 39.0, 8.9, 180, "sit")
 			pl.person("The Guru", 3.6, 16.9, 60, "sit")
@@ -1624,6 +1626,7 @@ const CHATS := {
 	"Hank": [["Nugget? Go on. It's a circle. It's infinity.", "What's she saying about me? Is it mean? ...Good.", "She's wiped that counter eleven times. I've done two. I'm SAVING it."]],
 	"Santa": [["Ho. Ho. Knees.", "I've had one cookie since 1993. I'm pacing it.", "A kid asked me for a pony. I wrote down \"pony\". I've still got the list. It's the only one on it."]],
 	"Gary": [["Unit One to Unit One. I have eyes on a hat. Over.", "Subject is walking. Subject is walking NORMALLY. I don't like it. Over.", "Forty two stores, and I've got keys to all six. That's classified. Over.", "I do my rounds at two, four, and six. At five, I do a secret one. You didn't get that from me. Out."]],
+	"Man In Line": [["It says five minutes.", "You can go ahead of me, if you're in a hurry.", "I like a line. You always know where you are.", "It moved, once. That was a big day.", "They'll have what I need. It's a very good store."]],
 	"Dad": [["It's a good radio. It only needed a little solder.", "Is milk still a dollar? Don't tell me. Let me have this.", "I like what you've done with the basement. It's very... down.", "Thirteen screws came out of that radio. Twelve went back. It works better. Don't tell your mother.", "I was second in line for eleven years, you know. Then the fella in front went for a sandwich. BIG day."]],
 	"Moon Lady": [["The first one was better. Bigger, too.", "I gave it two stars. One of them's for the parking."]],
 }
