@@ -54,6 +54,11 @@ func _ready() -> void:
 		if w == "fg_snack": m.x = 0.42; m.t = 3.0
 		if w == "bowl": m.mine = 6; m.his = 7; m.turn = 1; m.t = 0.8
 		if w == "board": G.clues = G.CLUES.keys(); G.thoughts = [G.THOUGHTS[0][2], G.THOUGHTS[1][2]]
+		if w == "cover_games:still": m.t = 6.6; m.said = m.HAPPENS[1][3]
+		if w == "cover_games:key": m.t = 9.0; m.up = 0.45; m.him_ = 0.9; m.me = 0.8; m.phase = PI
+		if w.begins_with("cover_games:tied"): m.t = 9.0; m.done_ = 0.99; m.lean = 0.35
+		if w == "cover_games:coats": m.got = [["wig"], ["tache"]]; m.n = 1; m.at_ = [0, 0]; m.row = 1; m.said = m.WHO[1][3]
+		if w == "dayoff:line": m.full = [0.9, 0.3, 0.6, 0.1, 0.45]; m.out[4] = 1.0; m.t = 9.0
 		if w == "atrest": m.lit = 1; m.doing = 1; m.show_ = 0.5; m.left = 1.8; m.t = 2.0; m.said = "He's pressed \"LOOKS FOR ITS GLASSES\"."
 		if w == "tv:margins": m.at = 3; m.found = true; m.said = "That pen's gone right THROUGH. It's been folded up small, and it's been opened a hundred times."
 		if w == "ex_reply": m.n = 4; m.typed = 24.0; m.t = 2.0; m.sent = 1
