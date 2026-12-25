@@ -16,6 +16,9 @@ const TELL := 25
 
 const EXPLAINS := {
 	"any": [
+		"Benches are bolted down so they won't wander. Somebody must've SEEN one.",
+		"A song gets stuck in your head because your brain wants the END. Mine's been waiting on one since 1998.",
+		"There's a drawer in every kitchen with one key in it. Nobody knows the door. The DOOR knows.",
 		"A sourdough starter gets fed every day, and it never leaves the house. Nobody calls IT a shut in.",
 		"A street sign tells you where you are. It never says how it KNOWS.",
 		"Ring toss is just PARKING. For rings.",
