@@ -1854,6 +1854,7 @@ func _one() -> Array:
 				g.lock()
 				await say("Vleem", "Form 12. Reason for your visit?")
 				var i := await g.ask(["\"You KIDNAPPED me.\"", "\"Business.\"", "\"Pleasure?\""])
+				G.choices["visit"] = i # it goes in his file
 				await say("Vleem", ["\"Kidnapped.\" Is that one P or two?", "Business. Which business? ...Never mind, I put \"hat\".", "Oh! Nobody ever puts pleasure. You get a sticker."][i])
 				await say("Vleem", "Did you enjoy your experiment? Please answer on a scale of one to green.")
 				await say("Norb", "What are you people DOING to me? What's the plan? World domination?")
@@ -2100,6 +2101,7 @@ func _two() -> Array:
 			await say("Plorb", ["Good. GOOD. That was almost a sentence people say.", "Oh, ours too! See, that's called COMMON GROUND.", "I'll write down \"passionate\"."][i])
 			await say("Plorb", "Next. \"Do you have any hobbies?\"")
 			i = await g.ask(["\"I hunt aliens.\"", "\"I moderate.\"", "\"What have you HEARD?\""])
+			G.choices["hobby"] = i
 			await say("Plorb", ["How's that going? ...No, really, I'm asking. That's the experiment.", "I don't know what that is, and I'm already sorry for you.", "Only that you eat loudly. It's in the radio logs."][i])
 			await say("Plorb", "And now, the final horror. You will close your eyes, and fall backward... and I will CATCH you.")
 			await say("Norb", "What if you don't?")
@@ -2370,6 +2372,7 @@ func _three() -> Array:
 			await say("A voice from above", "It's looking right at us. I think it WANTS to come.")
 			await say("Another voice", "...Is it wearing SANDALS?")
 			var i := await g.ask(["\"Moo.\"", "\"Moo?\"", "\"Greetings. I am a cow.\""])
+			G.choices["moo"] = i
 			g.bark(["Moo.", "Moo?", "Greetings. I am a cow. Moo is what I say."][i])
 			g.hush()
 			await g.wait(1.6)
@@ -2397,6 +2400,7 @@ func _three() -> Array:
 			g.lock()
 			g.face(g.norb, g.place.things["cow47"].node)
 			await say("Cow 47", "Everyone up here talks, eventually. There's nothing on TV.")
+			if G.choices.has("moo"): await say("Cow 47", ["So you're the one with the moo. It was all right. Bit flat.", "So you're the one who said it like a QUESTION. It isn't a question, chief.", "\"Greetings. I am a cow.\" They've played it to the whole SHIP."][int(G.choices.moo) % 3])
 			await say("Norb", "You're Cow 47! Gus is worried sick!")
 			await say("Cow 47", "Is he? Is he, though? He's got forty six others. Up here I'm the only one. I have a PARKING SPOT.")
 			var i := await g.ask(["\"Why do they want cows?\"", "\"What do they want with ME?\"", "\"Can I have your autograph?\""])
@@ -2442,6 +2446,7 @@ func _three() -> Array:
 			await say("Norb", "\"NORBERT.\" It's the only one in here. They have a FILE on me. I've always wanted a file.")
 			await say("Norb", "There's a page stuck to the back. \"Planet: EARTH. Purpose: UNCLEAR.\" ...That's a bit RUDE.")
 			await say("Norb", "\"Subject: PLUNKETT, NORBERT. Status: Indoors. Purpose of program: ENRICHMENT.\"")
+			if G.choices.has("visit"): await say("Norb", ["\"Reason for visit: KIDNAPPPED.\" They went with THREE P's.", "\"Reason for visit: HAT.\" ...That's fair.", "\"Reason for visit: PLEASURE.\" There's a sticker. It's a GOOD sticker."][int(G.choices.visit) % 3])
 			await say("Norb", "\"Goal: get him out of the house. Sponsor: B.P.\"")
 			await say("Norb", "B.P.?! BIG PASTA is funding my ABDUCTIONS?")
 			g.hush()
@@ -2607,6 +2612,7 @@ func _four() -> Array:
 			await say("Norb", "Lane 13. It isn't a lane. It's a door.")
 			await say("Norb", "Mom comes here every Thursday. With a CASSEROLE.")
 			var i := await g.ask(["Step on. For truth.", "Step on. For Mom.", "Step on. For the casserole."])
+			G.choices["through"] = i
 			await say("Norb", ["For truth. And for eleven years of being right.", "Hang on, Mom. I'm coming. I've got the shoes.", "It had better be the tuna one."][i])
 			g.hush()
 			g.norb.position = Vector3(78.4, 0.1, 55.6)
