@@ -7,7 +7,7 @@ const FINDS := {
 	"nugget": ["Decoy nugget", "A nugget. In a TENDER town. I'll eat it. We won't make eye contact.", "food"],
 	"fizzcan": ["Half a Mountain Fizz", "It's flat. It's warm. It's mine now.", "food"],
 	"cookie": ["Raisin cookie", "It let me believe it was chocolate. This is why I've got trust issues.", "food"],
-	"jerky": ["Gas station jerky", "Best before a year that hasn't got enough numbers in it.", "food"],
+	"jerky": ["Gas station jerky", "Best before a year that doesn't have enough numbers in it.", "food"],
 	"lemonbar": ["Lemon bar", "Mom's. I'd know that zest in the DARK.", "food"],
 	"soup": ["Can with no label", "It's either peaches or dog. Tonight, we find out.", "food"],
 	"cheese": ["Emergency cheese", "It's got a little door in the wrapper.", "food"],
@@ -712,7 +712,7 @@ class Pockets extends Mini:
 			elif page == 4 and at_ < Traits.SKILLS.size(): it = ["%s: %d" % [Traits.SKILLS[at_][1], Traits.level(id)], Traits.SKILLS[at_][2]]
 			elif page == 4: it = [Traits.find(id)[1], Traits.find(id)[3] + "\n\n" + Traits.find(id)[4]]
 			elif id in G.owned: it = [name_of(id), words_of(id)]
-			else: it = ["A hat I haven't got", "It's out there. " + hint(id)]
+			else: it = ["A hat I don't have", "It's out there. " + hint(id)]
 			draw_multiline_string(Kit.bold, x, it[0], HORIZONTAL_ALIGNMENT_LEFT, 296, 26, 2, UI.AMBER)
 			if said == "": draw_multiline_string(Kit.ui, x + Vector2(0, 66), it[1], HORIZONTAL_ALIGNMENT_LEFT, 296, 22, 8 if doing == "" else 5, UI.TEXT)
 		if said != "" and page > 1:

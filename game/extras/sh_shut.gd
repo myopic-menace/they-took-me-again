@@ -12,7 +12,7 @@ static func build(p: Place, id: String, x: int, z: int) -> void:
 	p.spots["sh_" + id] = Vector3(x + 5.5, 0, z + 9.4)
 	if id == "bn":
 		Closed.building(p, "sh_bn", r, BANK.merged({"windows": [[x + 1, z + 8, 0, 2], [x + 7, z + 8, 0, 2], [x + 10, z + 3, 1, 3]], "doors": [[x + 4, z + 8, 0, "sh_bn_door", {"wide": 2, "name": "First Pudding Savings", "c": "4a3a2a", "verb": "Knock",
-			"says": ["\"OPEN FIFTEEN MINUTES A DAY.\" It doesn't say WHICH fifteen. I saw the blind go down.", "There's a line painted on the sidewalk. \"WAIT HERE.\" I waited. I was first. I've never been FIRST.", "It's got a time lock. So does my mother's cookie tin. I respect them both.", "\"YOUR MONEY IS SAFE WITH US.\" I haven't got any in there. So that's one LESS thing."]}]]}))
+			"says": ["\"OPEN FIFTEEN MINUTES A DAY.\" It doesn't say WHICH fifteen. I saw the blind go down.", "There's a line painted on the sidewalk. \"WAIT HERE.\" I waited. I was first. I've never been FIRST.", "It's got a time lock. So does my mother's cookie tin. I respect them both.", "\"YOUR MONEY IS SAFE WITH US.\" I don't have any in there. So that's one LESS thing."]}]]}))
 		p.put("sh_pillars", x + 5.0, z + 8.35, 0, {}, {"free": true})
 		p.put("board", x + 5.0, z + 8.62, 0, {"t": "FIRST PUDDING SAVINGS", "y": 3.3, "h": 0.5, "w": 9.0, "c": "4a5a4a", "tc": "e8d8a0", "px": 0.34, "glow": "ffe8b0"}, {"free": true})
 	else:

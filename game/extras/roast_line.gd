@@ -1,0 +1,453 @@
+class_name RoastLine
+extends RefCounted
+## SPOILERS. Strangers keep calling about somebody small who's been in the tub since last night. He's a turkey. They're all turkeys, and they've got Norb's number on them.
+## And hers was on his posters, the wrong way around, for six years. Whichever they had, she told them to cover it with foil.
+
+const BRAD := "Brad, out of breath"
+
+const CASES := [
+	{"id": "roast", "from": 4, "sticker": "drumstick", "tell": 2, "title": "Twenty Two Pounds", "lead": "Strangers keep calling the house. They all ask the same thing. \"He's been in the tub since last night. Is he READY?\" ...Ready for WHAT?",
+		"stops": [
+			{"at": "phone", "place": "pudding", "hint": "The telephone's in the house. It'll ring again. It's rung four times since BREAKFAST.", "got": "They've got a man in a bathtub. He's twenty two pounds, he's tied by the legs, and he's been BUTTERED.",
+				"talk": [[null, "ring"], ["Norb", "Talk."], ["A caller", "Hi! He's been in the tub since last night. Is he ready?"], ["Norb", "Ready for WHAT?"], ["A caller", "Well, for tonight. There's ten of us coming."], ["Norb", "..."], ["Norb", "Who IS this?"], ["A caller", "He's still a little hard in the middle."], ["Norb", "So am I, lady. What do you WANT?"],
+					[null, "slam"], ["Norb", "They've got somebody. They've got him in a TUB. Next time it rings, I'm going to be ready. I've got a FORM."]],
+				"mini": "turns:form", "then": [["Norb", "Twenty two pounds. Tied by the legs. They've BUTTERED him, and he still won't say where the bag is."], ["Norb", "That's the bravest man I've ever HEARD of."]]},
+			{"at": "@Sheriff Buckley", "place": "pudding", "hint": "There's a man being held in a bathtub. That's one for the SHERIFF.", "got": "Dale's got one in the CELL, under a towel. He says they're half price, at Spoon & Save.",
+				"talk": [["Norb", "Dale. There's a HOSTAGE. He's in a tub. He's very small."], ["Sheriff Buckley", "Keep your voice down, son. I've got one resting."], ["Norb", "You've got one WHAT?"], ["Sheriff Buckley", "In the cell. He's got a towel on him. Nobody touches him for half an hour."], ["Norb", "What did he DO?"], ["Sheriff Buckley", "He was in there since six this morning. He's earned it."],
+					["Norb", "You're IN on it. How did you get mixed up in this, Dale?"], ["Sheriff Buckley", "They're half price, son. At Spoon & Save."], ["Norb", "..."], ["Norb", "HALF price?"]]},
+			{"at": "@" + BRAD, "place": "pudding", "hint": "Spoon & Save. It's the grocery store, downtown. They're selling them HALF PRICE, and there's somebody out front, yelling.", "got": "They're turkeys. They're ALL turkeys. And somebody's put my phone number on them.",
+				"talk": [["Brad", "BRO! They got OUT! I hit a bump, and the whole cart went over!"], ["Norb", "How MANY?"], ["Brad", "Three! They just washed the lot, bro! They're not STOPPING!"], ["Norb", "They've made a BREAK for it! Which way did they turn?"], ["Brad", "They don't turn! They're frozen SOLID!"], ["Norb", "Those poor little MEN. Give me that BROOM."]],
+				"mini": "turns:slide", "then": [["Norb", "You're SAFE, sir. It's all over. I'm just going to take this net off your..."], ["Norb", "..."], ["Norb", "Brad. This man's a TURKEY."], ["Brad", "...Yeah, bro."], ["Norb", "Are they ALL turkeys?"], ["Brad", "What did you think they WERE?"], ["Norb", "..."],
+					["Norb", "There's a sticker on him. \"QUESTIONS? CALL THE ROAST LINE.\" ...Brad. That's MY number."]]},
+			{"at": "rl_pole", "place": "pudding", "hint": "There's a pole in front of Spoon & Save, and there's a poster on it. It's one of MINE.", "got": "My posters have had the wrong number on them for six YEARS. I fixed this one on Sunday, with a pen.",
+				"talk": [["Norb", "This is my poster. I put up two hundred of them, six years ago. I was out here on Sunday, fixing it."], ["Norb", "\"IS IT BIG? IS IT ROUND? IS IT WARM? DON'T TOUCH IT. CALL...\""], ["Norb", "They'd printed the last two numbers BACKWARD. I only just saw it. I've put it right, with a pen."],
+					["Norb", "Six years, and nobody ever called. I thought they'd all stopped looking UP."], ["Norb", "..."], ["Norb", "So who's been getting the WRONG one?"]]}],
+		"at": "@Goldie", "place": "pudding", "hint": "There's a lady in front of Spoon & Save, at a folding table, with a telephone. The sign says \"THE ROAST LINE\".", "talk": [["Goldie", "The Roast Line. Go ahead, caller."], ["Norb", "I'm standing right HERE."], ["Goldie", "Go ahead, caller."], ["Norb", "Your turkeys have MY number on them."], ["Goldie", "Do they? I wondered. It's been so quiet today. I've only had the other kind."]],
+		"q": ["You're tapping my phone. With POULTRY", "The turkeys are trying to reach ME", "Somebody copied it off my POSTER"], "right": 2,
+		"wrong": ["I wouldn't know how, caller. It's a very small plug.", "They'd have been in touch before now, caller.", ""],
+		"after": [["Goldie", "The store lost my card. So Kenny ran out front, and there it was, on the pole. \"IS IT BIG? IS IT ROUND? IS IT WARM? DON'T TOUCH IT.\" He figured that was me."], ["Norb", "That's about SAUCERS!"], ["Goldie", "It's good advice, though."],
+			["Norb", "And till Sunday, it had the wrong number on it. It said five five five, oh one SEVEN FOUR."], ["Goldie", "..."], ["Goldie", "That's mine, caller."], ["Norb", "..."], ["Norb", "So for six years, if anybody saw something over the barn..."], ["Goldie", "They got me. About one a night. \"It's big, it's round, it's glowing, and it's just sitting there.\""],
+			["Norb", "And what did you TELL them?"], ["Goldie", "What I tell everybody. Don't open it up to look. Cover it with foil. Give it twenty minutes."], ["Norb", "..."], ["Norb", "That's PERFECT."], ["Goldie", "It's always gone by then."], ["Goldie", "Could you hold the fort, caller? I've been needing the bathroom since ten."]],
+		"encore": {"mini": "turns:jacks", "then": [[null, "ring"], ["Norb", "Roast Line. Go ahead, caller."], ["Mom", "Hello. I've got one that's been downstairs for thirty four years. How do I know when he's done?"], ["Norb", "Is he brown on top?"], ["Mom", "He's got a hat on."], ["Norb", "Cover him with foil, and give him..."], ["Mom", "He's done that himself."], ["Norb", "..."], ["Norb", "MOTHER?"], ["Mom", "Supper's at six, hon."]]},
+		"truth": "One lady's been telling this whole county the same three things for six years. Don't open it up to look. Cover it with foil. Give it twenty minutes. It works on a turkey, and it works on a SAUCER.",
+		"end": "We've left the numbers the way they are. She takes the lights, and I take the birds. I told a man twenty minutes a pound. He asked me how you WEIGH one. It was over his garage.",
+		"post": ["NO SMALL MEN IN DANGER", "Sheriff explains turkeys to resident", "Fears that a man was being held in bathtubs all over town were put to rest on Main Street, by a label. The Sheriff did have one in his cell at the time, under a towel. It has since been released, with potatoes."]},
+]
+
+const FACTS := ["A twenty pound turkey takes four DAYS to thaw in the refrigerator. That's longer than anybody's ever stayed at our house."]
+const NAMES := {"A caller": "b0a8c8", "Goldie": "e8c060"}
+const LOOKS := {"Goldie": {"skin": "c89070", "hair": "d8d4cc", "hair_style": "bun", "top": "c8902a", "sleeves": "c8902a", "legs": "5a4a4a", "glasses": "4a3a30", "tall": 0.95}}
+## The front of the store, on the sidewalk.
+const DESK := [200.6, 146.2]
+const POLE := [224.6, 146.6]
+const SPILT := [219.4, 146.9]
+
+
+static func at() -> int: return int(G.cases.get("roast", 0)) if G.hero == "Norb" else -1
+
+
+static func people(p: Place) -> void:
+	if p.key != "pudding" or at() < 0 or not Cases.is_open("roast") or not Streets.out("grocery") or p.folk.has(BRAD): return
+	put_out(p)
+
+
+static func put_out(p: Place) -> void:
+	p.person("Goldie", DESK[0], DESK[1] - 0.25, 0, "stand")
+	p.person("Brad", SPILT[0], SPILT[1], 0, "arms", BRAD)
+	if p.things.has("rl_pole"): return # his things stay where they are when people are put back
+	p.put("rl_desk", DESK[0], DESK[1] + 0.6, 0, {}, {"id": "rl_desk", "name": "A folding table", "look": "\"THE ROAST LINE. ANY BIRD, ANY DAY.\" There's one phone, and the cord goes in through the mail slot.", "reach": 1.6})
+	p.put("rl_pole", POLE[0], POLE[1], 0, {}, {"id": "rl_pole", "name": "One of my posters", "look": "\"IS IT BIG? IS IT ROUND? IS IT WARM?\" I wrote that. It still gives me a CHILL.", "reach": 1.8})
+	p.put("rl_cart", SPILT[0] + 1.7, SPILT[1] - 0.5, 0, {}, {"id": "rl_cart", "name": "A cart, on its side", "look": "One of its wheels wanted to go somewhere else. It WENT.", "reach": 1.6})
+
+
+static var _wait := 0.0
+
+
+## It can turn up while he's in town, but not right in front of him, unless he's on his way.
+static func tick(g: Game, dt: float) -> void:
+	_wait -= dt
+	if _wait > 0.0: return
+	_wait = 1.0
+	if g.place.key != "pudding" or g.busy > 0 or at() < 0 or g.place.folk.has(BRAD): return
+	if G.follow == "roast" or g.norb.position.distance_to(Vector3(212.0, 0, 146.0)) > 24.0: people(g.place)
+
+
+static func use(s: Story, id: String) -> bool:
+	if id == "@Goldie": await s.g.talk([["Goldie", "The Roast Line. Go ahead, caller."], ["Norb", "I haven't called."], ["Goldie", "Take your time, caller."]])
+	elif id == "@" + BRAD: await s.g.talk([["Brad", "They were half price, bro. Nobody TELLS you what a turkey weighs."]])
+	else: return false
+	return true
+
+
+static func prop(kind: String, m: Kit.Mesher, _o: Dictionary) -> bool:
+	match kind:
+		"rl_desk":
+			m.size = Vector3(1.7, 1.2, 0.7)
+			m.box(Vector3(0, 0.74, 0), Vector3(1.6, 0.05, 0.66), Color("e8e0d0"))
+			for x: float in [-0.7, 0.7]: m.bar(Vector3(x, 0, -0.24), Vector3(x, 0.72, 0.24), 0.035, Color("7a7a80")).bar(Vector3(x, 0, 0.24), Vector3(x, 0.72, -0.24), 0.035, Color("7a7a80"))
+			m.box(Vector3(0.46, 0.8, 0.02), Vector3(0.3, 0.09, 0.24), Color("c83a30")).bar(Vector3(0.3, 0.89, 0.02), Vector3(0.62, 0.89, 0.02), 0.06, Color("a82a24"))
+			m.box(Vector3(-0.4, 0.785, 0.0), Vector3(0.34, 0.03, 0.26), Color("f8f4ea"))
+			m.box(Vector3(0, 0.5, 0.335), Vector3(1.5, 0.42, 0.02), Color("c8902a")).say(Vector3(0, 0.5, 0.35), Vector3.ZERO, "THE ROAST LINE", 0.17, Color("fff4e0"))
+		"rl_pole":
+			m.size = Vector3(0.5, 2.6, 0.5)
+			m.cyl(Vector3(0, 1.3, 0), 0.08, 0.07, 2.6, Color("6a5a48"))
+			m.box(Vector3(0, 1.35, 0.1), Vector3(0.62, 0.8, 0.02), Color("f0e48a"))
+			m.say(Vector3(0, 1.6, 0.115), Vector3.ZERO, "IS IT BIG?\nIS IT ROUND?", 0.1, Color("2a2420")).say(Vector3(0, 1.3, 0.115), Vector3.ZERO, "CALL", 0.11, Color("2a2420"))
+			m.box(Vector3(0, 1.12, 0.115), Vector3(0.44, 0.09, 0.005), Color("c83a30"))
+		"rl_cart":
+			m.size = Vector3(1.1, 0.8, 0.8)
+			var steel := Color("a8acb4")
+			for y: float in [0.06, 0.34, 0.62]:
+				for z: float in [-0.32, 0.32]: m.bar(Vector3(-0.5, y, z), Vector3(0.46, y, z), 0.022, steel)
+			for x: float in [-0.5, -0.18, 0.14, 0.46]:
+				for z: float in [-0.32, 0.32]: m.bar(Vector3(x, 0.06, z), Vector3(x, 0.62, z), 0.022, steel)
+			for y: float in [0.06, 0.62]: m.bar(Vector3(0.46, y, -0.32), Vector3(0.46, y, 0.32), 0.022, steel)
+			m.bar(Vector3(-0.56, 0.34, -0.36), Vector3(-0.56, 0.34, 0.36), 0.05, Color("c83a30"))
+			for z: float in [-0.22, 0.22]: m.cyl(Vector3(0.62, 0.34, z), 0.07, 0.07, 0.04, Color("2a2a30"))
+		_: return false
+	return true
+
+
+## One of them, from above, and which way his legs are. In his wrapper, with a net on, or done.
+static func bird(c: CanvasItem, p: Vector2, big: float, spin := 0.0, done := false) -> void:
+	var skin := Color("c87a2c") if done else Color("e6ebf0")
+	var dark := Color("8a4a18") if done else Color("9aa8b8")
+	c.draw_set_transform(p, spin, Vector2.ONE * big)
+	for q: float in [-1.0, 1.0]:
+		c.draw_line(Vector2(14, 13 * q), Vector2(40, 9 * q), dark, 14)
+		c.draw_line(Vector2(14, 13 * q), Vector2(40, 9 * q), skin, 11)
+		c.draw_circle(Vector2(43, 9 * q), 6, Color("f8f0e0") if done else skin)
+		c.draw_circle(Vector2(-6, 23 * q), 9, dark) # his wings
+		c.draw_circle(Vector2(-6, 22 * q), 7.5, skin)
+	var body := PackedVector2Array()
+	for i in 24:
+		var a := i * TAU / 24.0
+		body.append(Vector2(cos(a) * 30.0 - 4.0, sin(a) * (24.0 - cos(a) * 5.0)))
+	c.draw_colored_polygon(body, skin)
+	body.append(body[0])
+	c.draw_polyline(body, dark, 2.0)
+	if done:
+		c.draw_line(Vector2(-26, 0), Vector2(12, 0), dark, 2.0)
+		c.draw_circle(Vector2(-10, -9), 5, Color("e8a85a"))
+	else:
+		for i in 4: # the net
+			c.draw_line(Vector2(-27 + i * 12, -13), Vector2(-15 + i * 12, 13), Color("e07a4a"), 1.5)
+			c.draw_line(Vector2(-27 + i * 12, 13), Vector2(-15 + i * 12, -13), Color("e07a4a"), 1.5)
+		c.draw_rect(Rect2(-13, -8, 18, 16), Color("d83a30"))
+		c.draw_rect(Rect2(-10, -3, 12, 3), Color.WHITE)
+	c.draw_line(Vector2(31, -15), Vector2(31, 15), Color("d83a30") if not done else Color("f4e8d0"), 4)
+	c.draw_set_transform(Vector2.ZERO)
+
+
+# ================================================================ a form for it
+class Form extends Turns.Desk:
+	## calls: [[what they say, [what the box on the form is, [three things he could put], which one it was, what he says to each]], ...]
+	var call := 0
+	var box_ := -1 # -1 while they're still talking
+	var pick := 0
+	var got: Array = [] # [box, what he put]
+	var talk_ := 0.0
+	var done := false
+
+	func begin() -> void:
+		said = o.get("ask", "")
+		Sound.play("ring", -6.0)
+
+	func auto() -> void:
+		if box_ < 0: down()
+		else: put_(field()[2])
+
+	func field() -> Array: return o.calls[call][1 + box_]
+
+	func spot(i: int) -> Rect2: return Rect2(area.position + Vector2(36, 236 + i * 60), Vector2(420, 50))
+
+	func _input(e: InputEvent) -> void:
+		if ended or done or hush > 0.0: return
+		var w := way(e)
+		if w != Vector2i.ZERO: pick = posmod(pick + w.x + w.y, 3)
+		elif e is InputEventMouseMotion:
+			for i in 3: if spot(i).has_point(mouse_at(e)): pick = i
+		elif Mini.pressed(e):
+			get_viewport().set_input_as_handled()
+			if box_ < 0: down()
+			elif e is InputEventMouseButton and not spot(pick).has_point(mouse_at(e)): return
+			else: put_(pick)
+
+	func down() -> void:
+		if talk_ < 0.5: return
+		box_ = 0
+		pick = 0
+		Sound.play("bonk", -8.0)
+		said = o.down[call]
+		good = true
+
+	func put_(i: int) -> void:
+		var f := field()
+		if i != f[2]:
+			say(f[3][i], false)
+			return
+		got.append([f[0], f[1][i]])
+		say(f[3][i])
+		Sound.play("paper", -4.0)
+		pick = 0
+		box_ += 1
+		if box_ + 1 < o.calls[call].size(): return
+		box_ = -1
+		call += 1
+		talk_ = 0.0
+		hush = 1.0
+		if call < o.calls.size(): return
+		call -= 1
+		done = true
+		said = o.won
+		Sound.play("stamp")
+		end(marks(), 5.5)
+
+	func step(dt: float) -> void:
+		super(dt)
+		if hush <= 0.0 and box_ < 0 and not done:
+			if talk_ == 0.0 and call > 0: Sound.play("ring", -6.0)
+			talk_ += dt
+
+	func _draw() -> void:
+		frame(o.title, "" if done else ("%s: hang up, and write it DOWN" % Controls.key("use") if box_ < 0 else "%s: look     %s: write it" % [Controls.key("move"), Controls.key("use")]))
+		draw_rect(Rect2(area.position + Vector2(16, 54), Vector2(848, 376)), Color("6a5238"))
+		var sheet := Rect2(area.position + Vector2(490, 66), Vector2(356, 352)) if not done else Rect2(area.position + Vector2(200, 62), Vector2(480, 360))
+		draw_rect(Rect2(sheet.position + Vector2(5, 6), sheet.size), Color(0, 0, 0, 0.3))
+		draw_rect(sheet, Color("f4eed8"))
+		block(Rect2(sheet.position + Vector2(10, 8), Vector2(sheet.size.x - 20, 34)), o.head, 25, Color("a82a24"), Kit.bold, true)
+		var n := 0
+		var wide := sheet.size.x - 28
+		for c: Array in o.calls:
+			for i in c.size() - 1:
+				var y := sheet.position.y + 50 + n * 50
+				block(Rect2(sheet.position.x + 14, y, wide, 18), c[1 + i][0], 15, Color("6a6256"), Kit.bold)
+				draw_line(Vector2(sheet.position.x + 14, y + 44), Vector2(sheet.end.x - 14, y + 44), Color("b8b09a"), 1.5)
+				if n < got.size(): block(Rect2(sheet.position.x + 20, y + 16, wide, 28), got[n][1], 24, Color("23407a"), Kit.hand)
+				n += 1
+		if done: return speaks(436)
+		var ph := area.position + Vector2(70, 128) # the phone, off the hook while they're on it
+		draw_rect(Rect2(ph + Vector2(-34, 4), Vector2(68, 40)), Color("c83a30"))
+		draw_circle(ph + Vector2(0, 24), 14, Color("f4e8d0"))
+		var up := Vector2(0, -22) + Vector2(sin(t * 40.0) * 2.0, 0) if box_ < 0 and hush <= 0.0 else Vector2(0, -4)
+		draw_line(ph + up + Vector2(-34, 0), ph + up + Vector2(34, 0), Color("a82a24"), 13)
+		for x: float in [-34.0, 34.0]: draw_circle(ph + up + Vector2(x, 4), 11, Color("a82a24"))
+		if box_ < 0 and hush <= 0.0:
+			var b := Rect2(area.position + Vector2(124, 70), Vector2(346, 170))
+			paper(b, Color("fbf8f0"))
+			block(b.grow(-12), o.calls[call][0], 25, INK, Kit.hand, true)
+		elif box_ >= 0:
+			block(Rect2(area.position + Vector2(124, 100), Vector2(330, 110)), field()[0], 30, Color("f4e8d0"), Kit.bold, true)
+			for i in 3:
+				var r := spot(i)
+				paper(r, Color("efe8d2"), i == pick)
+				block(r.grow_individual(-12, -4, -12, -4), field()[1][i], 25, INK, Kit.hand, true)
+		speaks(436)
+
+
+# ================================================================ they're getting away
+class Slide extends Turns.Desk:
+	## Three of them, over a wet parking lot, one after another. Sweep in front and he goes farther. Push him up or down, or he misses the cart.
+	const FROM := 70.0
+	const GOAL := 690.0
+	const MOUTH := 46.0
+	var on := 0
+	var x_ := FROM
+	var y_ := 0.0
+	var v := 0.0
+	var vy := 0.0
+	var spin := 0.0
+	var sweep := false
+	var in_ := 0
+	var rest := 0.0 # after one's stopped
+	var done := false
+	var shut := false # he's in
+	var bot := false
+	var ready_ := 3.5 # he's got to find the broom first
+
+	func begin() -> void:
+		said = o.get("ask", "")
+		go()
+
+	func go() -> void:
+		x_ = FROM
+		y_ = [-46.0, 58.0, -20.0][on]
+		v = [268.0, 252.0, 238.0][on]
+		vy = 0.0
+		shut = false
+		rest = 0.0
+		Sound.play("whoosh", -8.0)
+
+	func auto() -> void: bot = true
+
+	func _input(e: InputEvent) -> void:
+		if ended or done: return
+		if Mini.pressed(e):
+			get_viewport().set_input_as_handled()
+			sweep = true
+			ready_ = 0.0
+		elif e.is_action_released("g_use") or e is InputEventMouseButton and not e.pressed and e.button_index == MOUSE_BUTTON_LEFT: sweep = false
+
+	func push() -> float:
+		if bot: return clampf(-y_ * 0.08 - vy * 0.06, -1.0, 1.0)
+		return Input.get_axis("g_up", "g_down")
+
+	func step(dt: float) -> void:
+		super(dt)
+		if done: return
+		if ready_ > 0.0 and not bot:
+			ready_ -= dt
+			return
+		if rest > 0.0:
+			rest -= dt
+			if rest > 0.0: return
+			on += 1
+			if on >= 3:
+				done = true
+				say(o.won if in_ > 0 else o.lost)
+				end(0.5 + in_ / 6.0, 4.0)
+			else: go()
+			return
+		if bot: sweep = x_ + v * v / 164.0 < GOAL
+		v = maxf(0.0, v - (40.0 if sweep else 82.0) * dt)
+		vy = clampf(vy + (push() * 210.0 + sin(x_ * 0.011 + on * 2.0) * 46.0) * dt, -90.0, 90.0) * (1.0 - 0.9 * dt)
+		if v < 2.0: vy = 0.0
+		x_ += v * dt
+		y_ = clampf(y_ + vy * dt, -112.0, 112.0)
+		spin += v * dt * 0.012
+		if absf(x_ - GOAL) < 40.0 and v < 96.0 and absf(y_) < MOUTH:
+			shut = true
+			in_ += 1
+			landed(o.good[on], true)
+		elif x_ > GOAL + 6.0 and x_ < GOAL + 30.0 and v >= 96.0 and absf(y_) < MOUTH:
+			landed(o.fast[on], false)
+		elif x_ > 790.0: landed(o.past[on], false)
+		elif v <= 1.0: landed(o.short[on] if x_ < GOAL - 40.0 else o.past[on], false)
+
+	func landed(s: String, right: bool) -> void:
+		say(s, right)
+		Sound.play("thump" if right else "clunk", -3.0)
+		rest = 2.6
+
+	func _draw() -> void:
+		frame(o.title, "" if done else "Hold %s: sweep, and he goes farther     %s: up and down     %d of 3" % [Controls.key("use"), Controls.key("move"), mini(on + 1, 3)])
+		var r := Rect2(area.position + Vector2(16, 54), Vector2(848, 376))
+		draw_rect(r, Color("54565e"))
+		for i in 6: draw_line(r.position + Vector2(90 + i * 110, 0), r.position + Vector2(90 + i * 110, 62), Color("d8d4c4"), 4) # where the cars go
+		for i in 6: draw_line(r.position + Vector2(90 + i * 110, 314), r.position + Vector2(90 + i * 110, 376), Color("d8d4c4"), 4)
+		for i in 9: # it's wet
+			draw_set_transform(r.position + Vector2(60 + i * 92, 110 + (i * 67) % 160), 0.0, Vector2(2.6, 0.7))
+			draw_circle(Vector2.ZERO, 24, Color(0.72, 0.84, 0.92, 0.22))
+			draw_set_transform(Vector2.ZERO)
+		var mid := r.position.y + 188.0
+		var c := Vector2(area.position.x + 16 + GOAL, mid)
+		for q: float in [-1.0, 1.0]: draw_line(c + Vector2(-34, q * (MOUTH + 14)), c + Vector2(62, q * (MOUTH + 6)), Color("c8ccd4"), 7)
+		draw_line(c + Vector2(62, -MOUTH - 6), c + Vector2(62, MOUTH + 6), Color("c8ccd4"), 7)
+		for i in 4: draw_line(c + Vector2(-14 + i * 22, -MOUTH - 10), c + Vector2(-14 + i * 22, MOUTH + 10), Color("c8ccd4", 0.45), 2)
+		draw_line(c + Vector2(76, -MOUTH), c + Vector2(76, MOUTH), Color("c83a30"), 9)
+		for i in in_: if not (shut and i == in_ - 1): RoastLine.bird(self, c + Vector2(34, -24 + i * 26), 0.6, i * 0.9)
+		if on < 3 and not done or shut:
+			var p := Vector2(area.position.x + 16 + x_, mid + y_)
+			draw_set_transform(p + Vector2(5, 18), 0.0, Vector2(1.5, 0.5))
+			draw_circle(Vector2.ZERO, 22, Color(0, 0, 0, 0.25))
+			draw_set_transform(Vector2.ZERO)
+			RoastLine.bird(self, p, [0.85, 1.0, 1.2][mini(on, 2)], spin)
+			if rest <= 0.0: _sweeper(p)
+		speaks(436)
+
+	func _sweeper(p: Vector2) -> void:
+		var up := -1.0 if y_ > 0.0 else 1.0 # whichever side there's room
+		var me := p + Vector2(74, 78 * up)
+		var brush := p + Vector2(52 + (sin(t * 26.0) * 13.0 if sweep else 0.0), 8.0 * up)
+		var leg := sin(t * 13.0) * 9.0 if v > 8.0 else 0.0
+		draw_line(me + Vector2(leg, 4), me + Vector2(leg, 4) + Vector2(0, 14), Color("4a4a58"), 10)
+		draw_line(me + Vector2(-leg, 4), me + Vector2(-leg, 4) + Vector2(0, 14), Color("4a4a58"), 10)
+		draw_circle(me, 20, Color("8a7a5a"))
+		draw_line(me + Vector2(-6, -4 * up), brush, Color("c8a060"), 5)
+		draw_rect(Rect2(brush - Vector2(7, 14), Vector2(14, 28)), Color("e8c85a"))
+		draw_circle(me + Vector2(0, -10), 19, Color("3a322c")) # a hat, from above
+		draw_circle(me + Vector2(0, -12), 11, Color("4a4038"))
+		if sweep: for i in 3: draw_circle(brush + Vector2(-8 + i * 9, sin(t * 20.0 + i * 2.0) * 16.0), 3, Color(0.85, 0.93, 1.0, 0.7))
+
+
+# ================================================================ go ahead, caller
+class Jacks extends Turns.Desk:
+	## calls: [what they say, 0 the oven or 1 the sky, what she writes down after, what he says if he got it right, and if he didn't]. Nobody's ever in both.
+	var on := 0
+	var side := -1 # where the plug is
+	var show_ := 0.0
+	var ok := 0
+	var done := false
+
+	func begin() -> void:
+		said = o.get("ask", "")
+		Sound.play("ring", -6.0)
+
+	func auto() -> void: plug(o.calls[on][1])
+
+	func jack(i: int) -> Vector2: return area.position + Vector2(190 + i * 500, 330)
+
+	func _input(e: InputEvent) -> void:
+		if ended or done or show_ > 0.0: return
+		var w := way(e)
+		if w.x != 0: plug(0 if w.x < 0 else 1)
+		elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
+			for i in 2: if mouse_at(e).distance_to(jack(i)) < 90.0: plug(i)
+
+	func plug(i: int) -> void:
+		if show_ > 0.0 or done: return
+		side = i
+		var c: Array = o.calls[on]
+		var right: bool = i == c[1]
+		if right: ok += 1
+		say(c[3] if right else c[4], right)
+		show_ = 3.2
+
+	func step(dt: float) -> void:
+		super(dt)
+		if show_ <= 0.0 or done: return
+		show_ -= dt
+		if show_ > 0.0: return
+		if on + 1 >= o.calls.size():
+			done = true
+			said = o.won
+			good = true
+			Sound.play("clue")
+			end(marks(), 4.5)
+			return
+		on += 1
+		side = -1
+		Sound.play("ring", -8.0)
+
+	func _draw() -> void:
+		frame(o.title, "" if done else "%s: left for the OVEN, right for the SKY     %d of %d" % [Controls.key("move"), on + 1, o.calls.size()])
+		var r := Rect2(area.position + Vector2(16, 54), Vector2(848, 376))
+		draw_rect(r, Color("4a3a30"))
+		draw_rect(r.grow(-8), Color("5e4a3a"))
+		var card := Rect2(area.position + Vector2(130, 74), Vector2(620, 148))
+		paper(card, Color("fbf8f0"))
+		block(card.grow(-16), o.calls[on][0], 31, INK, Kit.hand, true)
+		for i in 2:
+			var j := jack(i)
+			var lit := side == i
+			draw_circle(j, 62, Color("3a2c24"))
+			draw_circle(j, 54, (Color("e8a040") if i == 0 else Color("5a7ac8")) if lit or side < 0 else Color("6a6058"))
+			if i == 0: RoastLine.bird(self, j + Vector2(-6, 2), 0.95, 0.0, true)
+			else:
+				draw_set_transform(j, 0.0, Vector2(1.0, 0.36))
+				draw_circle(Vector2.ZERO, 42, Color("d8dce4"))
+				draw_set_transform(Vector2.ZERO)
+				draw_circle(j + Vector2(0, -8), 17, Color("a8e8c0"))
+				for k in 3: draw_circle(j + Vector2(-22 + k * 22, 6), 4, Color("f4e04a"))
+			block(Rect2(j + Vector2(-100, 62), Vector2(200, 30)), ["IN THE OVEN", "IN THE SKY"][i], 24, Color("f4e8d0"), Kit.bold, true)
+		var from := area.position + Vector2(440, 424)
+		var to := jack(side) + Vector2(0, 26) if side >= 0 else area.position + Vector2(440 + sin(t * 2.0) * 30.0, 300)
+		var line := PackedVector2Array()
+		for k in 17: line.append(from.bezier_interpolate(from + Vector2(0, -90), to + Vector2(0, 70), to, k / 16.0))
+		draw_polyline(line, Color("c83a30"), 7)
+		draw_circle(to, 11, Color("d8b048"))
+		if show_ > 0.0 and show_ < 2.8 or done:
+			var s := Rect2(area.position + Vector2(310, 236), Vector2(260, 52))
+			paper(s, Color("ffe89a"))
+			block(s.grow_individual(-8, -4, -8, -4), o.calls[on][2], 22, INK, Kit.bold, true)
+		speaks(436)

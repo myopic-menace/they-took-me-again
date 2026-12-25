@@ -280,7 +280,7 @@ static func _round(s: Story) -> void:
 	if n + 1 != 3: return
 	await Workshop.say(s, [["Norb", "You knew ALL of those. You could go on the real one."], ["Rhoda", "..."], ["Rhoda", "I did. That's the tape that's in backward."], ["Rhoda", "I buzzed first. Every single time. I was so quick, I hadn't read the question."],
 		["Norb", "What did you SAY?"], ["Rhoda", "\"Toaster.\" Nine times."], ["Norb", "..."], ["Norb", "Was it ever RIGHT?"], ["Rhoda", "Once. They gave me the toaster."], ["Rhoda", "I've learned them all since. I only needed somebody to play."]])
-	_won(s, "quiz", "Half right", "She made me some TOAST. It did all four at once. I had to sit DOWN.")
+	_won(s, "quiz", "Half right", "She made me some TOAST. It did all four at once. We CLAPPED.")
 
 
 # ================================================================ two thousand pieces of sky
@@ -346,7 +346,7 @@ static func _letter(s: Story) -> void:
 			HsHomes.put("letter_a", await Workshop.choose(s, ["\"Sincerely\"", "\"Suspiciously\"", "\"Urgently\""]))
 			await Workshop.say(s, [["Floyd", "That's got some weight to it. I'll put it in the box."]])
 		1:
-			await Workshop.say(s, [["Floyd", "They wrote back!"], ["Floyd", ["\"Thank you.\" On good paper. Somebody pressed very hard.", "They've sent a man to look at the door. He was very nice. He says it's stopped.", "They've sent another one, overnight. I haven't got another door. I'm thinking about it."][HsHomes.num("letter_a")]],
+			await Workshop.say(s, [["Floyd", "They wrote back!"], ["Floyd", ["\"Thank you.\" On good paper. Somebody pressed very hard.", "They've sent a man to look at the door. He was very nice. He says it's stopped.", "They've sent another one, overnight. I don't have another door. I'm thinking about it."][HsHomes.num("letter_a")]],
 				["Floyd", "This next one's to the lamp people. \"Dear Sirs. It is still on.\" Should I put something in with it?"]])
 			HsHomes.put("letter_b", await Workshop.choose(s, ["A photo of the lamp", "A stamp, for the reply", "The lamp"]))
 			await Workshop.say(s, [["Floyd", "They'll be glad of that. I would."]])

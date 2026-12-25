@@ -35,7 +35,7 @@ const CLUB := {
 const CASES := [
 	{"id": "mlady", "from": 2, "sticker": "hat", "post": ["LOCAL MAN ASKED A QUESTION, WAITED", "Diner \"went quiet\"", "Witnesses at the Greasy Comet say a resident of Spoon Lane asked somebody how they were on Friday, and then didn't say anything. \"He just listened,\" said a waitress. \"I dropped a pie.\" His mother has bought three copies of this paper."], "title": "M'lady", "lead": "There's a word I say. It comes out by ITSELF. And now Mom's gone and put my name on a list.",
 		"stops": [
-			{"at": "@Mom", "place": "pudding", "hint": "Mom's in the kitchen, and she's humming. She only hums when she's DONE something.", "talk": [["Mom", "Now don't be cross, honey. I put your name down."], ["Norb", "Down for WHAT?"], ["Mom", "Wanda's doing a singles supper. Friday. It's two for one on soup."], ["Norb", "I've got a very full SCHEDULE, mother."], ["Mom", "You've got it on the fridge, hon. It says \"watch the sky\"."], ["Norb", "And who'll be watching it, if I'm eating SOUP?"], ["Mom", "I'll run out and look."], ["Norb", "..."], ["Norb", "You've got to look UP. Not just out."], ["Mom", "They want a few words about you, for the card. Go on. Be yourself. But a bit less."]], "story": "ml_card"}],
+			{"at": "@Mom", "place": "pudding", "hint": "Mom's in the kitchen, and she's humming. She only hums when she's DONE something.", "talk": [["Mom", "Now don't be mad, honey. I put your name down."], ["Norb", "Down for WHAT?"], ["Mom", "Wanda's doing a singles supper. Friday. It's two for one on soup."], ["Norb", "I've got a very full SCHEDULE, mother."], ["Mom", "You've got it on the fridge, hon. It says \"watch the sky\"."], ["Norb", "And who'll be watching it, if I'm eating SOUP?"], ["Mom", "I'll run out and look."], ["Norb", "..."], ["Norb", "You've got to look UP. Not just out."], ["Mom", "They want a few words about you, for the card. Go on. Be yourself. But a bit less."]], "story": "ml_card"}],
 		"at": "pc", "place": "basement", "hint": "Write it up, on the computer. I've got a crumb trail and a NAPKIN.", "talk": [["Norb", "Every other time, I've said the word, and they've LEFT. Eleven out of eleven. The bus DRIVER left."], ["Norb", "This one stayed for pie. What did I do DIFFERENT?"]],
 		"q": ["It was the HAT", "I asked her something, and shut UP", "It was the soup"], "right": 1,
 		"wrong": ["It's the same hat. It's always been the same hat.", "", "The last fella left before the crackers."],
@@ -242,7 +242,7 @@ func _date() -> void:
 		await talk([["Joyce", "Huh."], ["Norb", "WHAT? What is it?"], ["Joyce", "Nothing. It's a head. It's a good one."], ["Norb", "It's COLD out there."], ["Joyce", "Put it back on, then. I only wanted to see if you would."]])
 		g.norb.wear(Game.norb_look())
 	else: await talk([["Norb", "I'm not hiding anything. It's just, when it's on, I know which one's ME."], ["Joyce", "I've got a wrench like that."], ["Norb", "...Do you take it to WEDDINGS?"], ["Joyce", "It's in the bag."]])
-	await talk([["Norb", "I had a card for this bit. It's about steel. I don't... I haven't got the card."], ["Norb", "What's it like? BETWEEN floors?"], ["Joyce", "..."], ["Joyce", "Nobody's ever asked me that."]])
+	await talk([["Norb", "I had a card for this bit. It's about steel. I don't... I don't have the card."], ["Norb", "What's it like? BETWEEN floors?"], ["Joyce", "..."], ["Joyce", "Nobody's ever asked me that."]])
 	await g.ui.fade(1.0, 0.7)
 	g.lock()
 	await g.wait(0.6)

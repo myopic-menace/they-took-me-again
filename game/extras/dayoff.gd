@@ -222,7 +222,7 @@ func _n4() -> void:
 
 func _n5() -> void:
 	if G.did("ao_n5"):
-		_again(["\"NICE.\" That isn't even a CATEGORY.", "There's a bit of yellow wool on the armrest. He got up and sat down a LOT."])
+		_again(["\"NICE.\" That isn't even a CATEGORY.", "There's a piece of yellow wool on the armrest. He got up and sat down a LOT."])
 		return
 	await _note("ao_n5", [["Norb", "\"NO. 5. BENCH. SAT. STOOD UP. SAT AGAIN. ADEQUATE.\""], ["Norb", "..."], ["Norb", "He's crossed out \"ADEQUATE\"."], ["Norb", "He's put \"NICE\"."], ["Kiran", "Is that bad? That feels bad, man. That's like when my dad says \"interesting\"."],
 		["Norb", "He was here for two HOURS. There's wool on it. There's a mark, where he put his clipboard down. It's got round CORNERS."], ["Norb", "There's no \"NEXT\" on this one."], ["Norb", "So this is the last thing he looked at. And then he went to write his REPORT."]])

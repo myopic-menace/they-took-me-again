@@ -266,7 +266,7 @@ func _kitchen() -> void:
 	g.lock()
 	g.face(g.norb, gl)
 	await say("Norb", "This is Mom's KITCHEN.")
-	await say("Norb", "The tap drips. The clock's eight minutes fast. Everything else in this place is wrong, and this is PERFECT. Nobody up here could KNOW that.")
+	await say("Norb", "The faucet drips. The clock's eight minutes fast. Everything else in this place is wrong, and this is PERFECT. Nobody up here could KNOW that.")
 	await say("Glorna", "Nine minutes, dear. It lost one in the spring.")
 	await say("Norb", "...Glorna?")
 	await say("Glorna", "It's my park, dear. I drew it all on napkins. I've only ever really seen the one room, you see. And what's out the window.")

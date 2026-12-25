@@ -16,7 +16,7 @@ const LETTERS := [
 	["wanda", "Wanda", "b8c4c4", "a04038", "SOMEBODY LEAVES A SLICE OF PIE ON YOUR BACK STEP AND THE RACCOON TAKES IT. WE USED TO THINK IT WAS SOMEBODY ELSE."],
 	["gus", "Gus", "a8443a", "6a4a34", "YOU SAY GOOD NIGHT TO EVERY COW. FROM UP HERE IT LOOKS LIKE YOU'RE COUNTING THEM. THEN YOU GO BACK AND DO ONE AGAIN."],
 	["quill", "Ms. Quill", "9a6a52", "6a6660", "YOU DANCE AFTER YOU'VE LOCKED UP. ONLY AS FAR AS THE CORNER."],
-	["lou", "Lonesome Lou", "7a8a9a", "4a5a6a", "YOU'RE THE ONLY STATION WE GET. DELL HAS LEARNED THE ACCORDION. HE HASN'T GOT ONE. HE HAS LEARNED WHERE IT WOULD BE."],
+	["lou", "Lonesome Lou", "7a8a9a", "4a5a6a", "YOU'RE THE ONLY STATION WE GET. DELL HAS LEARNED THE ACCORDION. HE DOESN'T HAVE ONE. HE HAS LEARNED WHERE IT WOULD BE."],
 	["steve", "Regular Steve", "8a8a94", "4a4a52", "YOU MOWED THE WHOLE STREET'S GRASS ON A TUESDAY. NOBODY SAID. WE THOUGHT YOU'D LIKE TO KNOW THAT IT LOOKS LOVELY FROM ABOVE."],
 	["brad", "Brad", "c8b070", "7a5a3a", "YOU CARRIED A DUCK ACROSS THE ROAD, AND THEN YOU CARRIED IT BACK. IT WAS A GOOD LONG TALK BY THE LOOK OF IT."],
 	["dot", "Dot", "c8c0a8", "3a6a4a", "YOU TURN YOUR SIGN OFF AT TWO, AND THEN ON AGAIN AT FIVE PAST. WE SET OUR WATCH BY YOU. IT'S BEEN WRONG SINCE 1991. DON'T CHANGE."],
@@ -78,7 +78,7 @@ static func use(s: Story, id: String) -> bool:
 	put("best", maxi(at("best"), stars))
 	G.points += stars
 	g.ui.toast("The mail route: " + ("%d stars" % stars if stars != 1 else "one star") if stars > 0 else "The mail route", "%d of %d letters have got there." % [got(), LETTERS.size()] if got() < LETTERS.size() else "The sack's empty. There's one stuck to the bottom." if at("mine") == 0 else "They've written the same ones again. They MEANT it.", UI.GREEN if stars > 1 else UI.AMBER)
-	if stars == 0: g.bark("The wind had other ideas. I respect that. I've got other ideas TOO.")
+	if stars == 0: g.bark("The wind had other ideas. I've got other ideas TOO.")
 	G.save()
 	return true
 

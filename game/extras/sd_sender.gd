@@ -85,7 +85,7 @@ static func tick(g: Game, _dt: float) -> void:
 		return
 	if n == null: _stick(g)
 	if has("out") or g.place.key != "pudding" or not g.place.spots.has("sh_po"): return
-	if g.place.inside < 0 and g.norb.position.z > g.place.spots.sh_po.z + 0.2:
+	if g.place.inside < 0 and g.norb.position.z > g.place.spots.sh_po.z - 1.1: # out of the door is enough, he may go along the wall
 		sub()["out"] = 1
 		g.bark("I'm OUT. Now I'm somebody who's just ARRIVED.")
 

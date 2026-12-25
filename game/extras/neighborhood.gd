@@ -481,7 +481,7 @@ static func _shout(s: Story) -> void:
 		return
 	if n < 5:
 		var got := CHALK.keys().filter(func(k: String) -> bool: return num("m_" + k) > 0).map(func(k: String) -> String: return CHALK[k][0])
-		await g.talk([[UPTHERE, "Password."], ["Norb", "\"%s\". And there's more. I haven't got the REST." % "... ".join(got)], [UPTHERE, "That's %s out of five. That's an F." % ["one", "two", "three", "four"][n - 1]]])
+		await g.talk([[UPTHERE, "Password."], ["Norb", "\"%s\". And there's more. I don't have the REST." % "... ".join(got)], [UPTHERE, "That's %s out of five. That's an F." % ["one", "two", "three", "four"][n - 1]]])
 		return
 	await g.talk([[UPTHERE, "Password."]])
 	g.lock()

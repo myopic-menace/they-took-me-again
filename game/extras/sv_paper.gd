@@ -125,7 +125,7 @@ static func test(s: Story, bad: Callable) -> void:
 class Heads extends ShJob:
 	const ROOM := 330.0
 	const PX := 26
-	const LONG := ["\"It goes off the PAGE, hon. It goes onto the desk.\"", "\"It's true. It's all true. I haven't got the PAPER.\"", "\"I'd have to fold it.\""]
+	const LONG := ["\"It goes off the PAGE, hon. It goes onto the desk.\"", "\"It's true. It's all true. I don't have the PAPER.\"", "\"I'd have to fold it.\""]
 	const WRONG := ["\"That's not what HAPPENED.\"", "\"It'd sell. I'd go to JAIL.\"", "\"Read it again. The story, not the headline.\""]
 	const YES := ["\"PRINT it.\"", "\"Oh, that's good. That's going up on the wall.\"", "\"True, and short. Like my uncle.\"", "\"Stop the press. Well, START it.\""]
 	var them: Array = []

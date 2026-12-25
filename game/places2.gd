@@ -55,7 +55,7 @@ static func _beds(p: Place) -> void:
 	p.window(16, 16, 1, 3)
 	p.put("board", 10.0, 24.1, 0, {"t": "MATTRESS KING", "w": 6.6, "c": "8a2f36", "tc": "ffe08a", "glow": "ffd890"}, {"free": true})
 	p.put("crown", 10.0, 24.0, 0, {}, {"free": true, "y": 3.1})
-	p.put("sign", 6.0, 26.4, 0, {"t": "SALE ENDS\nNEVER", "w": 2.0, "h": 1.0, "px": 0.34, "c": "8a2f36"}, u("kingsign", "Sign", "\"SALE ENDS NEVER.\" That's not a sale. That's a price with a costume on."))
+	p.put("sign", 6.0, 26.4, 0, {"t": "SALE ENDS\nNEVER", "w": 2.0, "h": 1.0, "px": 0.34, "c": "8a2f36"}, u("kingsign", "Sign", "\"SALE ENDS NEVER.\" Then it's just the price. It's the price, in a COSTUME."))
 	p.put("tube_man", 13.4, 26.6, 20, {"c": "d8502a"}, u("tubeman", "Wobbly man", "He's been dancing here since 2009. Nobody has ever stopped him. Nobody has ever checked."))
 	var beds := [["bed1", 5.6, 15.4, {"c": "d8d2c4", "price": "$99"}, "The Budget"], ["bed2", 8.4, 15.4, {"c": "8fa8b8", "head": "4a5a6a", "price": "$299"}, "The Baron"], ["bed3", 11.2, 15.4, {"c": "b87a7a", "p": "check", "price": "$499"}, "The Duke"], ["bed4", 14.0, 15.4, {"c": "e0d8c0", "wrap": 1, "price": "$212"}, "The Agent"], ["bed5", 14.0, 20.4, {"c": "7a6aa0", "head": "c8a040", "price": "$9,999"}, "The King Himself"]]
 	for q: Array in beds:

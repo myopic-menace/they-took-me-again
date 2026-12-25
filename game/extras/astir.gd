@@ -61,7 +61,7 @@ const ROWS := [
 
 ## How each of them starts. m: they're cross. d: it wasn't them. g: it's sorted out. b: he got it wrong. t: which way of telling the truth they can take.
 const VOICE := {
-	"Mrs. Hendershot": {"m": ["I'm not one to gossip, Norbert. Get a pen."], "d": ["I know what's being said. I've a log of who's been saying it."], "g": ["Well. I've written it down. In the GOOD column."], "b": ["I've got you down as \"unreliable\", Norbert. In ink."], "t": 2},
+	"Mrs. Hendershot": {"m": ["I'm not one to gossip, Norbert. Get a pen."], "d": ["I know what's being said. I've got a log of who's been saying it."], "g": ["Well. I've written it down. In the GOOD column."], "b": ["I've got you down as \"unreliable\", Norbert. In ink."], "t": 2},
 	"Sheriff Buckley": {"m": ["Off the record, son."], "d": ["I've investigated myself. I'm clean."], "g": ["Case closed. That's two I've had."], "b": ["That's a false report, son. I've got a form for that. I've got a LOT of that form."], "t": 0},
 	"Ms. Quill": {"m": ["I'll say this quietly, Mr. Plunkett. But I'll be saying it with FORCE."], "d": ["I believe you'll find I have a receipt."], "g": ["I've stamped it \"RESOLVED\". I've been wanting to use that one."], "b": ["I'd look that up again, if I were you. Under \"H\". For \"HASTY\"."], "t": 2},
 	"Kiran": {"m": ["Hey, man. I'm not mad. I'm, like, next door to mad."], "d": ["Whoa. Okay. That's not how it went."], "g": ["Aw, man. That's a weight off. That's, like, a whole microwave off."], "b": ["Dude. That was a LOT to say to a person. If it's wrong."], "t": 1},
@@ -428,7 +428,7 @@ static func chat(s: Story, who: String) -> Array:
 static func missed(s: Story) -> void:
 	var l := _list("log").duplicate()
 	_list("log").clear()
-	var says: Array = [["Mrs. Hendershot", Fresh.of(["I've a page and a half for you, Norbert.", "It's all here. In order of how much I minded.", "Sit down. I've used a new pen."])]]
+	var says: Array = [["Mrs. Hendershot", Fresh.of(["I've got a page and a half for you, Norbert.", "It's all here. In order of how much I minded.", "Sit down. I've used a new pen."])]]
 	for t: String in l: says.append(["Mrs. Hendershot", t])
 	says.append(["Norb", Fresh.of(["And NOBODY told me?", "You could run a COUNTRY.", "I was out for ten MINUTES."])])
 	await s.g.talk(says)
@@ -478,9 +478,9 @@ static func guess(s: Story, q: Dictionary, who: String) -> void:
 	if ["a", "b", "n"][i] == q.why:
 		q["clue"] = true
 		box()["furnished"] = -1
-		await g.talk([["Norb", "I've no evidence. I've just got a FEELING. It's in the hat."], [who, "..."], [who, "You know, that would make sense. Have you got anything to back it up?"], ["Norb", fill(_row(q.id)[5][q.why], q.a, q.b)], ["Norb", "...I had it in my POCKET. The whole TIME."]])
+		await g.talk([["Norb", "I haven't got any evidence. I've just got a FEELING. It's in the hat."], [who, "..."], [who, "You know, that would make sense. Have you got anything to back it up?"], ["Norb", fill(_row(q.id)[5][q.why], q.a, q.b)], ["Norb", "...I had it in my POCKET. The whole TIME."]])
 		return
-	await g.talk([["Norb", "I've no evidence. I've just got a FEELING. It's in the hat."], [who, VOICE[who].b[0]]])
+	await g.talk([["Norb", "I haven't got any evidence. I've just got a FEELING. It's in the hat."], [who, VOICE[who].b[0]]])
 	nudge(who, -1)
 	Sound.play("bad")
 	g.ui.toast("That wasn't it", "%s will remember that. There's evidence in town, and it doesn't guess." % who, Color("ff8a7a"))

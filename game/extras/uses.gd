@@ -36,7 +36,7 @@ const FIDDLE := {
 	"spike": "I pointed it at my to-do list. The list's gone quiet.",
 }
 ## And with one that was for something, once that's all done.
-const DONE_WITH := ["Its work's done. It's retired. It LIVES here now.", "I haven't got a use for it. That's never stopped me loving anything.", "I had a look at it. It had a look at me.", "One day, somebody's going to ask for exactly this."]
+const DONE_WITH := ["Its work's done. It's retired. It LIVES here now.", "I don't have a use for it. That's never stopped me loving anything.", "I had a look at it. It had a look at me.", "One day, somebody's going to ask for exactly this."]
 
 ## What the story gave him. The story takes back whatever it needs, so there's never anything to work out.
 const STORY := {

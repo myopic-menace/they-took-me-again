@@ -228,7 +228,7 @@ class Form extends Mini:
 		end(1.0, 0.3)
 
 	func _draw() -> void:
-		frame("KNOW YOURSELF (FORM 1-A)", "%s: tick it. Good points cost, issues pay. Or just sign it. %s: never mind." % [Controls.key("use"), Controls.key("back")])
+		frame("KNOW YOURSELF (FORM 1-A)", "%s: check it. Good points cost, issues pay. Or just sign it. %s: never mind." % [Controls.key("use"), Controls.key("back")])
 		text(area.position + Vector2(24, 74), "Name: NORBERT PLUNKETT.  Age: 34.  Height: \"depends on the hat\".", 21, UI.DIM)
 		var k: int = Traits.spare(got)
 		text(area.position + Vector2(24, 104), said, 23, Color("ffe8b0"), Kit.hand)
