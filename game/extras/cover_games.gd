@@ -415,7 +415,7 @@ class Coats extends Mini:
 		get_viewport().set_input_as_handled()
 
 	func _draw() -> void:
-		frame("A PERSON HAS TWO EYES", "Up and down, left and right, and %s. There's only ONE of everything." % Controls.key("use"))
+		frame("A PERSON HAS TWO EYES", "Pick one, then %s. There's only ONE of everything." % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(414, 360))
 		draw_rect(r, Color("7a2f34")); draw_rect(Rect2(r.position + Vector2(0, 268), Vector2(414, 92)), Color("d8d0c0")) # the booth
 		for i in 5: draw_line(r.position + Vector2(46 + i * 80, 0), r.position + Vector2(46 + i * 80, 268), Color("6a262c"), 4)

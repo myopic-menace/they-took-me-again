@@ -90,14 +90,14 @@ func _shift() -> void:
 		await Nights.finish("phone", slips)
 		return
 	part = 1
-	await say([["Opal", "\"At the tone, the time will be. Three. Seventeen. And...\""], ["Norb", "..."], ["Norb", "And what?"], ["Norb", "It's stopped. The time's STOPPED."], [null, "ring"], ["Norb", "Every light on the board's come on. They all want to know what time it is. I don't KNOW what time it is."], ["Norb", "There's a door there. It says \"THE TIME\". There's somebody COUGHING behind it."]])
+	await say([["Opal", "\"At the tone, the time will be. Three. Seventeen. And...\""], ["Norb", "And what?"], ["Norb", "It's stopped. The time's STOPPED."], [null, "ring"], ["Norb", "Every light on the board's come on. They all want to know what time it is. I don't KNOW what time it is."], ["Norb", "There's a door there. It says \"THE TIME\". There's somebody COUGHING behind it."]])
 
 
 func _opal() -> void:
 	await say([["Opal", "Excuse me. Frog in my throat. Where was I? Three seventeen, and..."], ["Norb", "You're a PERSON."], ["Opal", "I'm Opal. Who did you think it was?"], ["Norb", "A MACHINE! I told you you were WRONG once! For an HOUR!"], ["Opal", "In 2009. I remember. You hung up on my forty seconds."],
 		["Norb", "How long have you been in here?"], ["Opal", "Since the seventh of May, 1971. Eight in the morning. And ten seconds."], ["Norb", "They must have a recording by now."], ["Opal", "Oh, I expect so. But nobody ever came to say. And you can't just STOP, baby. Somebody'd be boiling an egg."], ["Norb", "..."],
 		["Opal", "I get four seconds to myself, in between. I've done a lot in those. I've knitted a car cover."]])
-	await say([["Opal", "I'd like to have a proper cough. It takes about a minute. Could you hold it?"], ["Norb", "Hold WHAT?"], ["Opal", "The time. You just say it nice and level, and you don't tell it what you think."]])
+	await say([["Opal", "I'd like to have a proper cough. It takes about a minute. Could you hold it?"], ["Norb", "Hold what?"], ["Opal", "The time. You just say it nice and level, and you don't tell it what you think."]])
 	await g.play(Tone.new({}))
 	await say([["Norb", "That was a MINUTE? That was the longest... You've done that how many TIMES?"], ["Opal", "I don't count them, baby. I only say them."]])
 	var i := await choose(["\"I've got a tape recorder. Say them all once. Then go to bed.\"", "\"You do days. I'll find people for the nights. They're all UP anyway.\""])

@@ -85,7 +85,7 @@ static func ads(s: Story) -> void:
 		var n := Services.add("nw_ads")
 		Sound.play("good")
 		if n == ADS.size(): G.points += 1
-		g.ui.toast("Somebody answered", "%d of %d ads.%s" % [n, ADS.size(), " A Good Boy Point, for reaching out." if n == ADS.size() else ""], Color("f0d890"))
+		g.ui.toast("Somebody answered", "%d of %d ads.%s" % [n, ADS.size(), " +1 Good Boy Point" if n == ADS.size() else ""], Color("f0d890"))
 		G.save()
 		return
 	if placed() >= ADS.size():

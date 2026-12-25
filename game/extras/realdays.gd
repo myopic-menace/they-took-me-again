@@ -310,7 +310,9 @@ static func hang(p: Place) -> void:
 static func put_out(p: Place, want: String) -> void:
 	if str(p.get_meta("realday", "")) == want: return
 	p.set_meta("realday", want)
-	for n: Variant in p.get_meta("realday_things", []): if is_instance_valid(n): n.queue_free()
+	var old: Array = p.get_meta("realday_things", [])
+	p._outdoors = p._outdoors.filter(func(q: Array) -> bool: return is_instance_valid(q[0]) and q[0] not in old)
+	for n: Variant in old: if is_instance_valid(n): n.queue_free()
 	for id: String in ["rd_tree", "rd_gift", "rd_square"]: p.remove(id)
 	p.set_meta("realday_things", [])
 	if p.key != "basement": _snow(p, want != "") # it isn't only on Spoon Lane
@@ -326,7 +328,18 @@ static func put_out(p: Place, want: String) -> void:
 		return
 	for q: Array in LIGHTS: l.append(p.put("eaves", q[0], q[1], 0, {"w": q[2], "out": 0.42, "all": q[3]} if q.size() > 3 else {"w": q[2], "out": 0.42}, {"free": true, "y": 0.05}))
 	for q: Array in [[12.5, 34.08], [30.5, 34.08], [79.0, 35.4]]: l.append(p.put("wreath", q[0], q[1], 0, {}, {"free": true}))
+	for n: Variant in l: if n is Node3D and n.has_meta("wall"): _over(p, n)
 	p.put("bigtree", 92.0, 30.0, 0, {}, Places.u("rd_square", "The town tree", "They keep it in the fire station. It was up in nine MINUTES. They've been WAITING for somebody to say it.", {"free": true, "s": 1.5}))
+
+
+## Along the front of a house, so it's gone while he's in there and the front is folded down, or it'd hang across the room.
+static func _over(p: Place, n: Node3D) -> void:
+	for id: String in p.houses:
+		if not Rect2(p.houses[id].rect).grow(0.8).has_point(Vector2(n.position.x, n.position.z)): continue
+		if p._outdoors.any(func(q: Array) -> bool: return is_same(q[0], n)): return
+		p._outdoors.append([n, id])
+		n.visible = id != p.inside_house
+		return
 
 
 ## It lies on whatever faces up. (world.gdshader)

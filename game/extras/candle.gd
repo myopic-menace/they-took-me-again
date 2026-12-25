@@ -12,6 +12,8 @@ const MEDALS := {
 	"cn_sit": ["She Never Got Up", "A whole evening. She had her FEET up. I've got a PHOTO.", "Give Mom a whole evening off without her once getting up."]}
 const NEWS := {"ch10": {"when": ["after", 999], "case": "ch10", "say": ["There's something wrong with my cake", "I've had another look at it. I've COUNTED. It's in The Files ({board})."]}}
 const FACTS := [
+	"The heat from ONE person is about a hundred watt bulb. A surprise party's an OVEN with hats on.",
+	"Most of the light in a candle flame is glowing SOOT. For a thousand years, people read by DIRT.",
 	"\"Happy Birthday\" was by two sisters from Kentucky. It was called \"Good Morning To All\". It didn't have a CAKE in it.",
 	"Put twenty three people in a room, and it's about EVENS that two of them share a birthday. That's MATH.",
 	"The candle doesn't burn. The wax turns into GAS, and the gas burns. I've been saying it's gas for YEARS.",
@@ -27,9 +29,9 @@ const CASES := [
 		"post": ["WOMAN SITS DOWN", "\"It was very nice\"", "Mrs. B. Plunkett of Maple Street sat down on Saturday evening, and stayed sat down. The whole town went to see. She'd like it known that she's up again now, and does anybody want anything."],
 		"stops": [
 			{"at": "cake", "place": "pudding", "hint": "Start with the cake. It's still in the bingo hall. It's chicken. It KEEPS.", "talk": [["Norb", "Thirty four candles. I counted them on the night. I was EMOTIONAL, but I counted."], ["Norb", "And thirty five holes."], ["Norb", "There's a hole, right at the back, with nothing in it. There's wax around the edge."], ["Norb", "So it was LIT. Somebody lit a candle on my cake, and then they took it AWAY."], ["Norb", "I've been six years finding out who runs this town. And there's been a candle thief in it the whole TIME."]]},
-			{"at": "@Wanda", "place": "pudding", "hint": "Wanda made it. She's at the diner. Ask her if she can COUNT.", "talk": [["Norb", "How many candles did you put on my cake, Wanda?"], ["Wanda", "Thirty five, sugar."], ["Norb", "I was thirty FOUR."], ["Wanda", "You were. It's one over. It's always one over. It's on the order."], ["Norb", "Since WHEN?"], ["Wanda", "Since your first one, I guess. \"Norbert's cake, and pop one extra on the back.\" I never asked what for."], ["Norb", "And where does it go?"], ["Wanda", "Well, that's the funny thing. It's always gone before anybody cuts it. That, and the end piece."], ["Norb", "A candle AND an end piece. Somebody out there is having a whole separate PARTY."]]},
+			{"at": "@Wanda", "place": "pudding", "hint": "Wanda made it. She's at the diner. Ask her if she can COUNT.", "talk": [["Norb", "How many candles did you put on my cake, Wanda?"], ["Wanda", "Thirty five, sugar."], ["Norb", "I was thirty FOUR."], ["Wanda", "You were. It's one over. It's always one over. It's on the order."], ["Norb", "Since when?"], ["Wanda", "Since your first one, I guess. \"Norbert's cake, and pop one extra on the back.\" I never asked what for."], ["Norb", "And where does it go?"], ["Wanda", "Well, that's the funny thing. It's always gone before anybody cuts it. That, and the end piece."], ["Norb", "A candle AND an end piece. Somebody out there is having a whole separate PARTY."]]},
 			{"at": "@Mrs. Hendershot", "place": "pudding", "hint": "The night of my party. Somebody left with a candle. Mrs. Hendershot's next door. She'll have it to the MINUTE.", "talk": [["Norb", "The night of my party, Mrs. Hendershot. After. Who was around?"], ["Mrs. Hendershot", "Let me see. 11:02, the Sheriff walked into your gate. 11:04, he said sorry to it."], ["Mrs. Hendershot", "11:20. Kitchen light on. 11:21. Kitchen light off."], ["Mrs. Hendershot", "11:22. One small flame. Back step of the Plunkett house. Four minutes."], ["Norb", "A FLAME? That's a SIGNAL! Who to?"], ["Mrs. Hendershot", "It's the same every year, dear. I've got thirty of them."], ["Norb", "THIRTY? You never SAID!"], ["Mrs. Hendershot", "No. Some things you write down, Norbert, and some things you only see."], ["Norb", "Who was it?"], ["Mrs. Hendershot", "..."], ["Mrs. Hendershot", "I should go and ask your father."]]},
-			{"at": "@Dad", "place": "basement", "hint": "\"Ask your father.\" He's in the basement, at his bench.", "talk": [["Norb", "Dad. Every October, on the same night, somebody lights one candle on our back step. In the DARK. On her OWN."], ["Norb", "So I'm going to ask you this straight."], ["Norb", "Is Mother a WITCH?"], ["Dad", "..."], ["Dad", "What night's this, son?"], ["Norb", "My birthday."], ["Dad", "Oh, heck."], ["Dad", "Is it still the same day?"], ["Norb", "Is WHAT still the same day?"], ["Dad", "Give me a hand, champ. I've lost a toaster."]], "story": "cn_bench"}],
+			{"at": "@Dad", "place": "basement", "hint": "\"Ask your father.\" He's in the basement, at his bench.", "talk": [["Norb", "Dad. Every October, on the same night, somebody lights one candle on our back step. In the DARK. On her OWN."], ["Norb", "So I'm going to ask you this straight."], ["Norb", "Is Mother a WITCH?"], ["Dad", "..."], ["Dad", "What night's this, son?"], ["Norb", "My birthday."], ["Dad", "Oh, heck."], ["Dad", "Is it still the same day?"], ["Norb", "Is what still the same day?"], ["Dad", "Give me a hand, champ. I've lost a toaster."]], "story": "cn_bench"}],
 		"at": "@Mom", "place": "pudding", "hint": "One thing left. It's only for the file. Mom's in the kitchen.", "talk": [["Mom", "You've got your pencil out, hon."], ["Norb", "It's the last page. It's the bit that says \"WHY\"."], ["Mom", "And what've you got?"]],
 		"q": ["She was HIDING it. She hides everything", "She forgot", "She gave it to me"], "right": 2,
 		"wrong": ["I hid it under a cake, hon. With your name on it.", "I've never forgotten a birthday in my life. I send a card to a man in Toledo.", ""],
@@ -111,7 +113,7 @@ static func _has(who: String) -> bool:
 static func _told(s: Story, who: String) -> bool:
 	if not over():
 		box()["nudge"] = true
-		await s._case_talk([["Wanda", "It was a lovely party, sugar. Everybody was there."], ["Wanda", "...Well. Nearly everybody."], ["Norb", "Who WASN'T?"], ["Wanda", "Your daddy, hon. Did you ever look on that bench of his?"]])
+		await s._case_talk([["Wanda", "It was a lovely party, sugar. Everybody was there."], ["Wanda", "...Well. Nearly everybody."], ["Norb", "Who wasn't?"], ["Wanda", "Your daddy, hon. Did you ever look on that bench of his?"]])
 		return true
 	var says: Dictionary = {
 		"Wanda": [["Wanda", "I've changed the order, sugar. \"Plunkett, October. TWO.\""], ["Norb", "Both round?"], ["Wanda", "Both round."]],
@@ -192,10 +194,12 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			for i in 14: m.ball(Vector3(cos(i * TAU / 14) * 0.31, 1.03, sin(i * TAU / 14) * 0.31), Vector3(0.035, 0.03, 0.035), Color("e8708a") if i % 2 else Color("fff4f6"))
 			_stub(m, Vector3(0, 1.01, 0), o.has("lit"))
 		"cn_step": # one candle, on a saucer, on the step
-			m.size = Vector3(0.4, 0.3, 0.4)
-			m.cyl(Vector3(0, 0.03, 0), 0.15, 0.15, 0.02, Color("f4f0e6"), 0, 0, 18).cyl(Vector3(0, 0.05, 0), 0.09, 0.09, 0.06, Color("f8d8e0"), 0, 0, 14)
+			m.size = Vector3(0.9, 0.46, 2.4)
+			m.box(Vector3(0, 0.22, 0), Vector3(0.9, 0.44, 2.4), Color("9a958c"), 13)
+			m.at(Vector3(0.22, 0.44, 0)).cyl(Vector3(0, 0.03, 0), 0.15, 0.15, 0.02, Color("f4f0e6"), 0, 0, 18).cyl(Vector3(0, 0.05, 0), 0.09, 0.09, 0.06, Color("f8d8e0"), 0, 0, 14)
 			_stub(m, Vector3(0, 0.11, 0), o.has("lit"))
-			if o.has("lit"): m.light(Vector3(0, 0.45, 0), Color("ffb860"), 2.6, 4.5)
+			m.at()
+			if o.has("lit"): m.light(Vector3(0.22, 0.89, 0), Color("ffb860"), 2.6, 4.5)
 		_: return false
 	return true
 
@@ -250,7 +254,7 @@ func _cellar() -> void:
 func _bench_run() -> void:
 	await _open()
 	if G.did("cn_told"): return
-	await talk([["Dad", "It was right here. Second shelf. With its insides out."], ["Norb", "What were you doing with a TOASTER, Dad?"], ["Dad", "It was a present. In ninety four. It was meant to be for the both of you. For the day."], ["Norb", "The both of WHO?"], ["Dad", "Only then I went out for solder."],
+	await talk([["Dad", "It was right here. Second shelf. With its insides out."], ["Norb", "What were you doing with a toaster, Dad?"], ["Dad", "It was a present. In ninety four. It was meant to be for the both of you. For the day."], ["Norb", "The both of who?"], ["Dad", "Only then I went out for solder."],
 		["Norb", "You can't give a person a TOASTER."], ["Dad", "It wasn't going to BE a toaster, when I'd finished with it."], ["Dad", "I've looked and looked. I asked your mother. I said, \"Barb, where did it go?\" And she said, \"Where did what go, hon?\""], ["Norb", "That's a DEFLECTION. I know that one. I INVENTED that one."],
 		["Norb", "She's put it away. She's put it somewhere, and she doesn't want you to know she KEPT it."], ["Norb", "...Mom's storage. It's behind the bowling. It's ALWAYS behind the bowling."]])
 	s.done.call_deferred("cn_told")
@@ -286,7 +290,7 @@ func _dad() -> void:
 	await talk([["Dad", "That's her. That's the girl. Look at that. Somebody's been looking after her."], [func() -> void:
 		if not g.place.things.has("cn_out"): g.place.put("cn_toaster", 12.45, 1.75, 0, {"up": 0.92}, {"id": "cn_out", "free": true})], ["Norb", "Dad. There's thirty four candles in here. That's one a year. What are they FOR?"], ["Dad", "..."],
 		["Dad", "What did your mother tell you, about the day you were born?"], ["Norb", "That I was early. And I was LOUD."], ["Dad", "You were three weeks early. We hadn't packed. She'd just made a cake."], ["Norb", "What was she making a cake for?"], ["Dad", "For her, son. It was her birthday."],
-		["Dad", "She'd lit the candle. She'd gotten as far as shutting her eyes."], ["Norb", "..."], ["Dad", "On the way home she had me pull over. She had you in that blanket. She had a good long look at you, and she said, \"It's a nice one, October. He can have it.\""], ["Norb", "Have WHAT?"], ["Dad", "The day. The whole thing. I said, \"What about you, Barb?\" And she said, \"Oh, I've had lots.\""],
+		["Dad", "She'd lit the candle. She'd gotten as far as shutting her eyes."], ["Norb", "..."], ["Dad", "On the way home she had me pull over. She had you in that blanket. She had a good long look at you, and she said, \"It's a nice one, October. He can have it.\""], ["Norb", "Have what?"], ["Dad", "The day. The whole thing. I said, \"What about you, Barb?\" And she said, \"Oh, I've had lots.\""],
 		["Norb", "I've got nine hundred FILES. I've got one on the MAILMAN'S SHOES. And I never..."], ["Norb", "I live UNDER her."]])
 	var i := await pick("cn_dad", ["\"Why didn't anybody TELL me?\"", "\"She's been doing it on her OWN?\"", "\"We're going to fix this.\""])
 	await talk([[["Dad", "She made us promise. She said you'd only feel you'd taken it."], ["Norb", "I DID take it."], ["Dad", "No. You can't take a thing off somebody who's holding it out."]], [["Dad", "I used to sit out there with her. She'd blow, and I'd hold the plate."], ["Dad", "...And then I went out for solder."]], [["Dad", "That's the spirit. Pass me the pliers. No, son. Those are your glasses."]]][i])
@@ -346,11 +350,11 @@ func _glorna() -> void:
 	if G.did("cn_j_glorna"):
 		_again(["She's practicing not saying anything. She's saying it very LOUDLY.", "Three o'clock. A lane for TWO. I've never seen who the other one's for."])
 		return
-	await talk([["Glorna", "Norb, dear! She's not here yet. She's got a lane at three."], ["Norb", "I know. That's why I'M here."], ["Glorna", "Ooh. Are we whispering?"], ["Norb", "It's Mother's birthday. It WAS. It's been it for thirty four years."], ["Glorna", "In October? She told me that was a holiday."], ["Norb", "EVERY year?"], ["Glorna", "She said it was a small bank."],
+	await talk([["Glorna", "Norb, dear! She's not here yet. She's got a lane at three."], ["Norb", "I know. That's why I'M here."], ["Glorna", "Ooh. Are we whispering?"], ["Norb", "It's Mother's birthday. It WAS. It's been it for thirty four years."], ["Glorna", "In October? She told me that was a holiday."], ["Norb", "Every year?"], ["Glorna", "She said it was a small bank."],
 		["Norb", "You're her best friend, Glorna. What does she like?"], ["Glorna", "Oh, that's EASY, dear. She likes..."], ["Glorna", "She likes it when I've had a nice week."], ["Glorna", "She liked hearing about my sister's plant."], ["Glorna", "..."], ["Glorna", "I've bowled with that woman since before you had a beard. I've told her about my knees, and my Zib, and my other knees. And I've never once heard her finish a sentence that started with \"I'd like\"."]])
 	var i := await pick("cn_glorna", ["\"NOBODY knows. I've asked everybody.\"", "\"What does she say instead?\"", "\"Maybe she doesn't LIKE anything.\""])
 	await talk([[["Glorna", "Everybody but one, dear."]], [["Glorna", "\"I'd like... oh, is that your coat, hon? You'll want to hang that up.\""], ["Norb", "That's EXACTLY what she does."]], [["Glorna", "Everybody likes something, dear. She's just never had a gap to say it in."]]][i])
-	await talk([["Norb", "Then I'll have to ask HER."], ["Glorna", "You will. And then you'll have to not say anything."], ["Norb", "What, for how LONG?"], ["Glorna", "Till she's finished, dear."], ["Norb", "..."], ["Norb", "I've never DONE that."], ["Glorna", "Three o'clock. She's always got the same lane. She always books it for two."]])
+	await talk([["Norb", "Then I'll have to ask HER."], ["Glorna", "You will. And then you'll have to not say anything."], ["Norb", "What, for how long?"], ["Glorna", "Till she's finished, dear."], ["Norb", "..."], ["Norb", "I've never DONE that."], ["Glorna", "Three o'clock. She's always got the same lane. She always books it for two."]])
 	s.done("cn_j_glorna")
 
 
@@ -368,7 +372,7 @@ func _kitchen() -> void:
 func _phone() -> void:
 	await _open()
 	await talk([["Mom", "No, hon. This isn't the muffler place. ...No. ...Well, is it more of a rattle?"], ["Norb", "It's twenty to three, Mother. You've got a LANE."], ["Mom", "I know, hon, I'll just do this one. They've all got something today."], [null, "ring"], ["Mom", "And then I'll just do THAT one."], ["Norb", "It's been ringing since LUNCH."], ["Mom", "It's always been ringing, hon. You've had your headphones on."],
-		["Norb", "..."], ["Norb", "Give me the phone."], ["Mom", "You don't like the phone, hon."], ["Norb", "I've had twenty years of internet ARGUMENTS. I can do a PHONE."], ["Mom", "They're not arguments, hon. They only want somebody to say it'll be all right."], ["Norb", "What if it WON'T be?"], ["Mom", "Then you say it slower."]])
+		["Norb", "..."], ["Norb", "Give me the phone."], ["Mom", "You don't like the phone, hon."], ["Norb", "I've had twenty years of internet ARGUMENTS. I can do a PHONE."], ["Mom", "They're not arguments, hon. They only want somebody to say it'll be all right."], ["Norb", "What if it won't be?"], ["Mom", "Then you say it slower."]])
 	var got := await g.play(CandleGames.play("calls"))
 	await talk([["Mom", "You've got a lovely phone voice."], ["Norb", "I just said what YOU'D say. It's really tiring. It's all about THEM."]] if got > 0.6 else [["Mom", "Well! They'll all have something to think about."], ["Norb", "I was ACCURATE."], ["Mom", "You were, hon. We'll work on the other thing."]])
 	await talk([["Norb", "That was Kiran's MOTHER. It's her birthday, and he was going to give her a CABLE."], ["Mom", "It's the thought, hon."], ["Norb", "...It really isn't, though, is it?"], [null, "ring"], ["Mom", "I'd better just..."], ["Norb", "NO. It's covered."], [func() -> void:
@@ -410,7 +414,7 @@ func _lane() -> void:
 	var mine := int(out.get("mine", 0))
 	await talk([[m, "Thirty. That's not bad, for a Saturday."], ["Norb", "I got %d. It's not a COMPETITION." % mine if mine < 30 else "I got THIRTY. We've DRAWN. I've never drawn with anybody. I've never been in the ROOM for it."], [m, "I've had a lovely time, hon."], ["Norb", "What would you like, Mother?"], [m, "What, for supper?"], ["Norb", "No. You. If it was YOUR day. If it was all up to you."], [m, "..."], ["Norb", "...I'm not going to say anything. I'm going to wait. I'm going to do it with my MOUTH SHUT."]])
 	var got := await g.play(CandleGames.play("quiet"))
-	await talk([[m, "There. Isn't that silly? It's not much to ask a genie for."], ["Norb", "No. That's GOOD. That's very clear. Sit down. Something hot. Quiet, with everybody in it."], [m, "You were listening."], ["Norb", "I only said %s." % ("NOTHING. I said nothing. My ears are ringing" if got > 0.99 else "a BIT. Some of it got out. I'm new")], [func() -> void: await hum(CandleGames.LAST)], ["Norb", "What's THAT?"], [m, "What's what, hon?"], ["Norb", "That bit. You were humming. That's the END. I've never heard the END."], [m, "Haven't you? Well, I only do that bit when I've finished."], ["Norb", "And WHY have I never..."], [m, "I've never finished, hon."],
+	await talk([[m, "There. Isn't that silly? It's not much to ask a genie for."], ["Norb", "No. That's GOOD. That's very clear. Sit down. Something hot. Quiet, with everybody in it."], [m, "You were listening."], ["Norb", "I only said %s." % ("NOTHING. I said nothing. My ears are ringing" if got > 0.99 else "a BIT. Some of it got out. I'm new")], [func() -> void: await hum(CandleGames.LAST)], ["Norb", "What's that?"], [m, "What's what, hon?"], ["Norb", "That bit. You were humming. That's the END. I've never heard the END."], [m, "Haven't you? Well, I only do that bit when I've finished."], ["Norb", "And WHY have I never..."], [m, "I've never finished, hon."],
 		["Norb", "..."], ["Norb", "I've got to go. It's about a TOASTER. Come down to the basement. Six o'clock. It's the DRYER. It's making a NOISE."], [m, "What sort of noise?"], ["Norb", "An OFFICIAL one."]])
 	g.lock()
 	await g.ui.fade(1.0, 0.8)
@@ -432,6 +436,10 @@ func _party() -> void:
 	p._mark_paths()
 
 
+func _arms_down() -> void:
+	for q: Array in HERE: g.place.folk[q[0]].pose = "stand"
+
+
 func _hide() -> void:
 	await _open()
 	await talk([["Dad", "I've left you the last eight. It was only right."], ["Norb", "I've GOT it. Nobody talk. It's going out of my EAR."]])
@@ -447,7 +455,7 @@ func _hide() -> void:
 	g.cam(Vector3(6.6, 0, 6.0), 8.5)
 	await g.wait(0.8)
 	g.loose()
-	await talk([["Kiran", "This is what it was like, man."], ["Norb", "What WAS?"], ["Kiran", "Your party. Every year. All of us in the dark, just like this. And you'd be down here."], ["Norb", "How long did you wait?"], ["Mrs. Hendershot", "Until eleven, dear."], ["Norb", "Every YEAR?"], ["Dot", "The cake was good."], ["Norb", "..."], ["Norb", "What if she doesn't come DOWN?"], ["Dad", "She always comes down, son."],
+	await talk([["Kiran", "This is what it was like, man."], ["Norb", "What was?"], ["Kiran", "Your party. Every year. All of us in the dark, just like this. And you'd be down here."], ["Norb", "How long did you wait?"], ["Mrs. Hendershot", "Until eleven, dear."], ["Norb", "Every year?"], ["Dot", "The cake was good."], ["Norb", "..."], ["Norb", "What if she doesn't come down?"], ["Dad", "She always comes down, son."],
 		[null, "steps"], ["Mom", "Norbert? It's awful dark, hon. You'll hurt your eyes."], ["Mom", "Is it the dryer?"]])
 	g.lock()
 	var mom := _put("Mom", 9.3, 6.5, 270)
@@ -457,15 +465,17 @@ func _hide() -> void:
 	Sound.play("cheer")
 	await g.wait(0.5)
 	g.loose()
-	await talk([["Everybody", "SURPRISE!"], ["Mom", "Oh! Oh, my goodness!"], ["Mom", "Oh, isn't this lovely? Whose birthday is it? I don't have a CARD."], ["Norb", "It's YOURS, Mother."], ["Mom", "..."], ["Mom", "No, sweetie. It's yours."], ["Norb", "It was yours FIRST."], ["Mom", "..."], ["Mom", "Who told you?"], ["Norb", "A cake."], ["Dad", "Happy birthday, Barb. I'm a little late."], ["Mom", "Oh, you silly things. All of you. Look at you all, you must be STARVING. I'll just get some plates..."], ["Norb", "SIT DOWN, MOTHER."]])
-	for q: Array in HERE: g.place.folk[q[0]].pose = "stand"
+	await talk([["Everybody", "SURPRISE!"], ["Mom", "Oh! Oh, my goodness!"], ["Mom", "Oh, isn't this lovely? Whose birthday is it? I don't have a CARD."], ["Norb", "It's YOURS, Mother."], [_arms_down], ["Mom", "..."], ["Mom", "No, sweetie. It's yours."], ["Norb", "It was yours FIRST."], ["Mom", "..."], ["Mom", "Who told you?"], ["Norb", "A cake."], ["Dad", "Happy birthday, Barb. I'm a little late."], ["Mom", "Oh, you silly things. All of you. Look at you all, you must be STARVING. I'll just get some plates..."], ["Norb", "SIT DOWN, MOTHER."]])
+	_arms_down()
 	var sit := CandleGames.play("sit")
 	sit.o["out"] = {}
 	await g.play(sit)
 	var ups := int(sit.o.out.get("ups", 0))
 	g.lock()
 	mom.position = Vector3(7.0, 0, 6.6)
-	mom.turn(deg_to_rad(230), true)
+	mom.turn(deg_to_rad(300), true)
+	mom.pose = "sit"
+	if not g.place.things.has("cn_chair"): g.place.put("chair", 7.0, 6.6, 300, {}, {"id": "cn_chair", "free": true})
 	g.loose()
 	await talk([["Mom", "I sat DOWN." if ups == 0 else "I nearly sat down the whole time." if ups < 3 else "I've never sat down so many times."], ["Mrs. Hendershot", "Forty one minutes. I've put it in PEN."], ["Wanda", "Here you go, Barb. It's hot. You didn't make it."], ["Mom", "Oh, that IS nice."], ["Wanda", "And there's cake. It's round."], ["Mom", "I'll have the... where's the end?"], ["Norb", "There ISN'T one. It's a circle. It's ALL middle. I did the GEOMETRY."], ["Mom", "..."], ["Mom", "Then I'll have a little of the middle."],
 		["Dad", "There's this, as well. It was wrapped. It was in a blanket."], ["Mom", "Oh, you FOUND it. I didn't like to say I'd kept it."], ["Dad", "I got the solder, Barb."], ["Dad", "Push it down."], [null, "clunk"]])
@@ -491,12 +501,12 @@ func _yard() -> void:
 	for id: String in ["momcar"]: if p.things.has(id): p.remove(id)
 	for n: String in ["Mom", "Dad"]: p.drop(n)
 	_put("Mom", 20.8, 31.9, 90, "sit")
-	if not p.things.has("cn_one"): p.put("cn_step", 21.35, 31.2, 0, {}, {"id": "cn_one", "free": true})
+	if not p.things.has("cn_one"): p.put("cn_step", 20.75, 31.3, 0, {}, {"id": "cn_one", "free": true})
 
 
 func _light(on: bool) -> void:
 	g.place.remove("cn_one")
-	g.place.put("cn_step", 21.35, 31.2, 0, {"lit": 1} if on else {}, {"id": "cn_one", "free": true})
+	g.place.put("cn_step", 20.75, 31.3, 0, {"lit": 1} if on else {}, {"id": "cn_one", "free": true})
 
 
 ## The back door, kept shut while they're sat next to it. It'd swing out across him.

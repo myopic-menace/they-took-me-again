@@ -256,7 +256,7 @@ func menus() -> void:
 	await press(JOY_BUTTON_A)
 	check(int(G.finds.tender) == 1 and coat.said != "", "A eats it")
 	await press(JOY_BUTTON_DPAD_RIGHT)
-	check(coat.said == "" and Uses.of(coat.list()[coat.at_]).say != "", "the next thing says what it's for")
+	check(coat.said == "" and Uses.KINDS.has(Uses.of(coat.list()[coat.at_]).kind), "the next thing says what it's for")
 	await press(JOY_BUTTON_A)
 	check(coat.said != "" and G.finds.size() == 3 and page() == coat, "A has something to say about what can't be eaten")
 	G.finds = had_finds
@@ -799,7 +799,7 @@ func moods() -> void:
 		return l[0] if not l.is_empty() else []
 	check(not row.call("sun").is_empty() and "fizz" in Moods.small("sun"), "a bit of sun says what it does")
 	var small: Label = g.ui.moods.get_child(0).get_child(0).get_child(1)
-	check(small.visible and small.text == Moods.small("sun"), "the corner says so while it's new: " + small.text)
+	check(small.visible and small.text == Moods.small("sun", "\n"), "the corner says so while it's new: " + small.text)
 	stick(Vector2(1, 0))
 	for i in 7:
 		G.sun = 0.4
