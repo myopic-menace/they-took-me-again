@@ -49,7 +49,7 @@ const FACTS := [
 	"The inventor of the Pringles can is buried in one. That's COMMITMENT.",
 	"Carrots used to be purple. Then there was a MEETING.",
 	"Oxford's older than the Aztecs. And they've STILL not fixed the parking.",
-	"Nobody knows why we yawn. You've started, haven't you? That's how it SPREADS.",
+	"Nobody knows why we yawn. You've started, haven't you? So's the person behind you.",
 	"Your bones are wet. I'm sorry. Somebody had to TELL you.",
 	"Ketchup was sold as medicine. I've been saying it's a VEGETABLE. I undersold it.",
 	"There's a jellyfish that never dies. It just goes back and starts again. Like a Monday.",

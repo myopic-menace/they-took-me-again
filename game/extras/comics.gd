@@ -285,7 +285,7 @@ static func place(which: String, p: Place) -> void:
 	p.put("cx_rack", 6.0, 1.45, 0, {}, Places.u("cx_rack", "The rack", "", {"reach": 1.7}))
 	p.put("cx_rack", 8.4, 1.45, 0, {"n": 1}, Places.u("cx_rack2", "The other rack", "", {"reach": 1.7}))
 	p.put("bar", 11.2, 3.8, 0, {"w": 2.6, "c": "3a4a5a", "till": 1, "p": 1})
-	for i in 3: p.put("cx_long", 4.4 + i * 1.6, 4.9, 180, {"n": i}, Places.u("cx_long%d" % i, "A longbox", ["\"DAMAGED.\" By what? By EYES?", "They're in order. There's an order UNDER the order. I need to sit down.", "\"A TO B.\" That's the whole box. There's a lot of B."][i]))
+	for i in 3: p.put("cx_long", 4.4 + i * 1.6, 4.9, 180, {"n": i}, Places.u("cx_long%d" % i, "A longbox", ["\"DAMAGED.\" By what? By EYES?", "They're in order. There's an order UNDER the order. He's done it by how much they'd MISS each other.", "\"A TO B.\" That's the whole box. There's a lot of B."][i]))
 	p.put("cx_sign", 9.9, 1.06, 0, {}, Places.u("cx_sign", "A sign", "\"LOOK WITH YOUR EYES.\" I was GOING to.", {"free": true}))
 	p.put("stool", 9.6, 3.4, 0)
 	p.put("cx_exit", 1.1, 3.5, 90, {}, Places.u("cx_out", "Out of the truck", "", {"free": true, "reach": 1.6}))

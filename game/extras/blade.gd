@@ -138,7 +138,7 @@ static func use(s: Story, id: String) -> bool:
 			G.save()
 		"bl_tv": await _television(s)
 		"bl_stand":
-			g.bark(Fresh.of(["That melon hasn't blinked since Tuesday.", "One of them's a tomato. We don't talk about it. It's a long argument.", "I nodded at the pineapple. It didn't nod back. RESPECT.", "The grape's got a look about it."]))
+			g.bark(Fresh.of(["That melon hasn't blinked since Tuesday.", "One of them's a tomato. He says he's a fruit. He's got a LETTER.", "I nodded at the pineapple. It didn't nod back. RESPECT.", "The grape's got a look about it."]))
 		"bl_dummy":
 			Sound.play("squeak", -6.0)
 			g.bark(Fresh.of(["Mom's old dressmaking dummy. She's undefeated.", "I bowed. She didn't. That's how you know who's the master.", "She's a size eight. In COMBAT.", "I've apologized to her twice. It's called honor."]))

@@ -40,7 +40,7 @@ class Bar:
 		[["Amos", "So. It went from this side of the falls to the other side. Thirteen cents."], ["Norb", "THIRTEEN?"], ["Amos", "Twelve for you, and one for the goat."], ["Norb", "What GOAT?"], ["Amos", "...I'm getting ahead of myself."]],
 		[["Amos", "The goat had a ticket. Every day. Same time. On its own."], ["Norb", "Where was it GOING?"], ["Amos", "I asked. It's a goat."], ["Norb", "And it came BACK?"], ["Amos", "Every night, on the six fifteen. Wearing a scarf."]],
 		[["Amos", "One day, no goat."], ["Norb", "..."], ["Amos", "I held the boat. Twenty minutes. Forty people on it. Nobody said a word. They all looked at the hill."], ["Norb", "And THEN?"], ["Amos", "And then it's late, son, and that's my glass."]],
-		[["Amos", "She came over the hill at a run. No scarf. There was a little one behind her."], ["Norb", "A little GOAT?"], ["Amos", "A little goat. It was wearing it."], ["Norb", "..."], ["Norb", "I've got something in my EYE."], ["Amos", "So did I. I nearly hit the dock."]],
+		[["Amos", "She came over the hill at a run. No scarf. There was a little one behind her."], ["Norb", "A little GOAT?"], ["Amos", "A little goat. It was wearing it."], ["Norb", "..."], ["Norb", "...Did it GET there?"], ["Amos", "Got there Tuesday. It had its hoof on the rail the whole way."]],
 		[["Norb", "What happened to the FERRY?"], ["Amos", "They built the bridge. You could walk it, for nothing. Last trip, there were three of us on it. Me, and two goats."], ["Norb", "Did you charge them?"], ["Amos", "Thirteen cents."], ["Amos", "Then I gave them the change. One, for the goat."], ["Norb", "..."], ["Norb", "I believe every WORD of that. I'd like that written down."]]]
 	const THEIRS := {"Amos": TALE}
 	const DRINKS := [["Milk", 1, "It's milk. In a bar. I've never felt so DANGEROUS."], ["Ginger ale", 2, "I had it neat. It went up my nose. I told her it was EMOTION."], ["\"The usual\"", 2, "I haven't GOT a usual. She made me one anyway. It's got a cherry in it. I've got a USUAL."]]
@@ -366,7 +366,7 @@ class Doilies:
 		[["Norb", "What do you put UNDER a doily?"], ["Mrs. Crimm", "A table, dear. Or a smaller doily."]],
 		[["Mrs. Crimm", "Mr. Crimm used to say there were too many."], ["Norb", "What happened to MR. CRIMM?"], ["Mrs. Crimm", "He's in the garden, dear."], ["Norb", "..."], ["Mrs. Crimm", "He's doing the beans."]]]
 	const COUNTS := [214, 209, 214, 231, 198, 7]
-	const SAYS := ["%d. I did it with a finger on each one. That's the NUMBER.", "%d. There's five gone. Nobody's LEFT the room.", "%d. They're BACK. They've got doily written all over them.", "%d. I looked away for a SECOND. She's got a needle in that apron.", "%d. I did it with a pencil this time. She offered me a SHARPENER.", "%d. There's %d. There's only... they're standing BEHIND each other. I need to sit down. There's one on the CHAIR."]
+	const SAYS := ["%d. I did it with a finger on each one. That's the NUMBER.", "%d. There's five gone. Nobody's LEFT the room.", "%d. They're BACK. They've got doily written all over them.", "%d. I looked away for a SECOND. She's got a needle in that apron.", "%d. I did it with a pencil this time. She offered me a SHARPENER.", "%d. There's %d. There's only... they're standing BEHIND each other. I'd sit down, but there's one on the CHAIR."]
 
 	static func inside(p: Place, x: int, z: int) -> void:
 		p.put("et_tea", x + 6.6, z + 5.8, 0, {}, Eats.u("et_tea", "The tea table"))

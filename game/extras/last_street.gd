@@ -135,7 +135,7 @@ static func street(p: Place) -> void: # with the map, before it's finished
 	var sheet := Kit.show(sand.done())
 	sheet.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	p.add_child(sheet)
-	p.put("es_board", c.x + 4.6, c.y + 11.6, 0, {"t": "BEACH", "u": "(SAMPLE)"}, u("es_beach", "The beach", ["\"BEACH (SAMPLE).\" It's nine feet across. There's a RULES board. It's bigger than the beach.", "\"NO RUNNING. NO DIVING. NO SURFING.\" They've all been VERY good.", "I built a sandcastle once. In the litter box. We don't talk about it."]))
+	p.put("es_board", c.x + 4.6, c.y + 11.6, 0, {"t": "BEACH", "u": "(SAMPLE)"}, u("es_beach", "The beach", ["\"BEACH (SAMPLE).\" It's nine feet across. There's a RULES board. It's bigger than the beach.", "\"NO RUNNING. NO DIVING. NO SURFING.\" They've all been VERY good.", "I built a sandcastle once. In the litter box. The cat moved IN."]))
 	p.put("es_anchor", c.x + 12.6, c.y + 12.6, 0, {}, u("es_anchor", "The anchor", ""))
 	p.put("es_horn", c.x + 1.9, c.y + 9.6, 0, {}, u("es_horn", "The foghorn", ""))
 	# along the street: [what, which lot from the west, how far across it, how far down it, options, what it is]
@@ -404,7 +404,7 @@ static func _bottle(g: Game, n: int) -> void:
 		return
 	put("bottle", 1)
 	Sound.play("pop")
-	await g.talk([["Norb", "There's a bottle in it. It's gone round and round so long, it's worn a GROOVE."], ["Norb", "\"TO WHOEVER FINDS THIS. HER HAT'S WHERE IT'S DRY. STAND AT THE ANCHOR. TEN STEPS, STRAIGHT FOR THE LIGHT.\""], ["Norb", "\"P.S. SORRY ABOUT THE SEA.\""], ["Norb", "Somebody's buried a HAT. On PURPOSE. I've got to sit down. ...No. I've got to DIG."]])
+	await g.talk([["Norb", "There's a bottle in it. It's gone round and round so long, it's worn a GROOVE."], ["Norb", "\"TO WHOEVER FINDS THIS. HER HAT'S WHERE IT'S DRY. STAND AT THE ANCHOR. TEN STEPS, STRAIGHT FOR THE LIGHT.\""], ["Norb", "\"P.S. SORRY ABOUT THE SEA.\""], ["Norb", "Somebody's buried a HAT. On PURPOSE. Hold my coat. ...There's nobody here. I'll hold my OWN coat."]])
 	_bath(g.place)
 	G.save()
 

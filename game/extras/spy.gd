@@ -11,7 +11,7 @@ extends RefCounted
 
 const NEWS := {"spy": {"when": ["card", 5], "in": "basement", "thing": "sp_catalog", "say": ["Under the mattress", "There's a corner of something sticking out. He's had it since he was seven."], "c": "7ad8c8"}}
 const NAMES := {"The Catalog": "7ad8c8"}
-const HATS := [["sp_nose", "Disguise No. 4", "It's a hat, glasses, a nose, and a mustache. Underneath, I've got glasses, a nose and a mustache.", "won"], ["sp_dish", "The Big Ear (Wearable)", "It turns when I turn. I can hear my own HAT.", "won"]]
+const HATS := [["sp_nose", "Disguise No. 4", "It's a hat, glasses, a nose, and a mustache. Underneath, I've got glasses, a nose and a mustache.", "won"], ["sp_dish", "The Big Ear (Wearable)", "It turns when I turn. I heard a man two streets away decide against SOUP.", "won"]]
 const MEDALS := {"sp_gear": ["Fully Equipped", "Everything in the catalog. I was SEVEN when I circled it.", "Get one of everything in the spy catalog."],
 	"sp_jobs": ["Discreet Inquiries", "Fifteen secrets. I've told NOBODY. I've told Biscuits.", "Do every job that's left behind the loose brick."],
 	"sp_state": ["A Government", "Population: one. Possibly two. She's thinking about it.", "Get allowed to order from the last page of the catalog."]}

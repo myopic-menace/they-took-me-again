@@ -43,7 +43,7 @@ const HEADS := [
 	["gary", "The Invisible Gary", 0, 0, ["8fb0a8", "f0ece0"], "It's an empty box. It's not a MISTAKE. Read the lid."],
 	["mom", "Moon Mom", 0, 1, ["e0b090", "8a4a2a"], "She's got a glass helmet. It's got a smudge. I'm not cleaning it. That'd be HER job."],
 	["vex", "Captain Vex", 0, 2, ["e0b090", "e8c848"], "His head's bigger than his ship. It always WAS."],
-	["duck", "Law Duck", 0, 3, ["f0e0a0", "f4f4f0"], "The wig comes off. I put it back. We don't TALK about it."],
+	["duck", "Law Duck", 0, 3, ["f0e0a0", "f4f4f0"], "The wig comes off. I put it back. He'd want me to say I saw NOTHING."],
 	["beige", "The Beige Avenger", 1, 0, ["d8c8a8", "a89878"], "I put it down, and I couldn't find it. It was in my HAND."],
 	["night", "Knight Shift", 1, 1, ["a8b0b8", "c83a34"], "The visor goes up. There's a tiny tired man in there."],
 	["snail", "The Fastest Snail", 1, 2, ["c8a070", "d8483a"], "It's a big head on a snail. It's just a LARGER snail."],
