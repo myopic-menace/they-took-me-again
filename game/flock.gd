@@ -294,7 +294,7 @@ func steps() -> Array:
 	for i in STAKES.size(): on_park["h_stake%d" % i] = _stake.bind(i)
 	for i in PAVERS.size(): on_park["@" + PAVERS[i]] = _len.bind(i)
 	return [
-	{"id": "h_swim", "hero": "Goose", "no_cases": true, "place": "pudding", "spot": Vector3(33.4, 0, 47.6), "turn": 60.0, "hour": 6.6, "title": ["THE DUCK POND, 6:30 AM", "The Honorable Goose"], "goal": "Have breakfast", "sub": "There's bread on the pond. There's always bread. You can swim. You're EXCELLENT at it.", "at": _next_crust, "need": ["h_c0", "h_c1", "h_c2", "h_c3", "h_c4"],
+	{"id": "h_swim", "hero": "Goose", "no_cases": true, "place": "pudding", "spot": Vector3(33.4, 0, 47.6), "turn": 60.0, "hour": 6.6, "title": ["THE DUCK POND, 6:30 AM", "The Honorable Goose"], "goal": "Have breakfast", "sub": "There's bread on the pond. You can swim. You're EXCELLENT at it.", "at": _next_crust, "need": ["h_c0", "h_c1", "h_c2", "h_c3", "h_c4"],
 		"cast": folk, "tick": swim,
 		"run": func() -> void:
 			g.lock()

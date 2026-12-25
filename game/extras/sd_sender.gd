@@ -48,10 +48,10 @@ static func can(p: Place) -> bool: return p.key == "pudding" and p.spots.has("sh
 static func note() -> Dictionary:
 	var p: Place = Game.me.place
 	var her := "@" + WHO if p.key != "pudding" or p.folk.has(WHO) else "sh_po_door"
-	if has("passed"): return {"hint": "If I'm me, I can't have it. If I'm not me, it isn't MINE. There's got to be a way out. It's on the SLIP. It's always in the small print.", "at": her}
+	if has("passed"): return {"hint": "If I'm me, I can't have it. If I'm not me, it isn't MINE. Read the SLIP.", "at": her}
 	if has("out"): return {"hint": "I'm somebody ELSE now. I'm going back in, and I'm not going to correct ANYBODY. (8 to 5.)", "at": her}
 	if has("tash"): return {"hint": "I've got the mustache. She saw me put it ON. So I've got to go outside, and come back in as him.", "at": "" if p.key == "pudding" and p.inside < 0 else "sh_po_door"}
-	if has("met"): return {"hint": "I can only have it if I'm NOT me. So I need a disguise. There's got to be something in the post office. They've got a whole WALL of faces.", "at": WALL if p.folk.has(WHO) or p.key != "pudding" else "sh_po_door"}
+	if has("met"): return {"hint": "I can only have it if I'm NOT me. There's got to be a disguise in the post office. There's a WALL of faces.", "at": WALL if p.folk.has(WHO) or p.key != "pudding" else "sh_po_door"}
 	return {"hint": "It's at the post office, downtown. It's open 8 to 5. I'll just tell her who I am. How hard can it BE?", "at": her}
 
 

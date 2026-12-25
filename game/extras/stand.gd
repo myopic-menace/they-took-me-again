@@ -67,7 +67,7 @@ static func people(p: Place) -> void:
 	p._mark_paths()
 
 
-const NEWS := {"stand": {"in": "pudding", "thing": "st_stand", "say": ["The Snack Stand", "It's at the end of the driveway. The world's ready. The world's got no CHOICE."], "c": "ffb070"}}
+const NEWS := {"stand": {"in": "pudding", "thing": "st_stand", "say": ["The Snack Stand", "It's at the end of the driveway. The world's ready."], "c": "ffb070"}}
 
 
 static func verb(id: String) -> String:

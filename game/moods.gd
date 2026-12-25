@@ -6,15 +6,15 @@ extends RefCounted
 const READ := 8.0 # seconds the small print stays, when one turns up
 ## id: [what it does, what clears it]. Short: it has to fit in the corner, too.
 const WHAT := {
-	"fizz": ["At zero he can't run.", "A soda or a snack fills it."],
-	"dry": ["Have a soda, a snack or a rest.", ""],
+	"fizz": ["Soon he can't run.", "Eat or drink something."],
+	"dry": ["Eat, drink or take a break.", ""],
 	"sun": ["Running uses more fizz.", "Go indoors."],
-	"damp": ["Running uses less fizz.", "Dries off out of the rain."],
-	"nerve": ["Explaining takes longer.", "Rest in the basement, or eat."],
+	"damp": ["Running uses less fizz.", "Dries off indoors."],
+	"nerve": ["Explaining is slower.", "Rest at home, or eat."],
 	"probed": ["Light gravity: he's a bit quicker.", ""],
-	"pants": ["They stare: people tire him out faster.", ""],
-	"beige": ["Guards ignore him till he runs, sneaks or explains.", ""],
-	"foil": ["People tire him out less.", "Comes off with the hat."],
+	"pants": ["They stare. People tire him out faster.", ""],
+	"beige": ["Just walk, and guards ignore him.", ""],
+	"foil": ["People tire him out less.", ""],
 	"cow": ["Guards have to be closer to notice him.", ""],
 }
 

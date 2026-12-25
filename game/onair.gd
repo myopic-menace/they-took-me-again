@@ -131,7 +131,7 @@ static func rig(s: Story) -> void:
 			G.owned.append("qsl")
 			G.points += 5
 			Sound.play("win")
-			g.ui.toast("Every station on the dial", "+5 Good Boy Points, and a map for the wall. Some of those people know I'm here now.", UI.AMBER)
+			g.ui.toast("Every station on the dial", "+5 Good Boy Points, and a map for the wall.", UI.AMBER)
 			Chores.furnish(g.place)
 		elif found() > had:
 			g.ui.toast("Logbook", "%d of %d stations." % [found(), STATIONS.size()], UI.GREEN)

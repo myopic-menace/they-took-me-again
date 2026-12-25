@@ -95,7 +95,7 @@ static func note() -> Dictionary:
 	var g: Game = Game.me
 	var i := last()
 	if i == ALL.size() - 1:
-		if sub().get("no", false): return {"hint": "It's the hall on Last Street. They want to know what was in the bowls. The bowls I've looked in are on this one's page. If one's missing, I walked PAST it.", "at": door_id(g.place)}
+		if sub().get("no", false): return {"hint": "The hall on Last Street. They want to know what was in the bowls. If one's missing on this page, I walked PAST it.", "at": door_id(g.place)}
 		return {"hint": "It points at a hall, with its lights on. It's LAST Street. Of course it is. Knock.", "at": door_id(g.place)}
 	var hint := "The last ladle's on %s. The handle points %s." % [ALL[i][5], (ALL[i][2] as String).to_upper()]
 	var slow := G.seconds - float(sub().get("t", 0.0)) > (50.0 if Settings.level == 0 else 120.0)

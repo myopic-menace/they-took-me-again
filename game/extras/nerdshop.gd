@@ -8,7 +8,7 @@ extends RefCounted
 
 const KEEPS := ["nerd"]
 const AT := Vector2i(4, 8) # its corner in up_town
-const NEWS := {"nerd": {"when": ["card", 12], "in": "up_town", "thing": "nd_door", "say": ["The Longest Box", "It's a comic shop. It's a whole BUILDING of it. There's a table in there, and people are SITTING at it."], "c": "ffb070"}}
+const NEWS := {"nerd": {"when": ["card", 12], "in": "up_town", "thing": "nd_door", "say": ["The Longest Box", "A whole BUILDING of comics. There's a table, and people SITTING at it."], "c": "ffb070"}}
 const NAMES := {"Odile": "ffb0c8", "Barnaby": "b8d0a0", "Tilly": "ffd86a"}
 const LOOKS := {
 	"Odile": {"skin": "8a5a3c", "hair": "d8d4d0", "hair_style": "bun", "top": "d83a6a", "coat": "e8b830", "legs": "4a2a5a", "belly": 0.15, "glasses": "e8b830"},

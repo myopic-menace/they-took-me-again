@@ -154,7 +154,7 @@ static func hello(s: Story, who: String) -> bool:
 	if over(id):
 		G.cred += 3
 		Sound.play("win")
-		g.ui.toast("The end: " + t.title, {"dog": "He's in the basement, by the couch. He's settling in. He hasn't moved.", "soup": "There's a new sign outside the diner. It's in my handwriting.", "hedge": "There's a gate in the hedge. It isn't level. Nobody's to touch it.", "ticket": "There are two chairs by the pumps. One of them's reserved. It's police business.", "overdue": "Story time, Saturdays at ten. There's a sign. It's got my HAT on it."}.get(id, t.get("end", "")), UI.AMBER)
+		g.ui.toast("The end: " + t.title, {"dog": "He's in the basement, by the couch. He hasn't moved.", "soup": "There's a new sign outside the diner. It's in my handwriting.", "hedge": "There's a gate in the hedge. It isn't level.", "ticket": "There are two chairs by the pumps. One's reserved.", "overdue": "Story time, Saturdays at ten. My HAT's on the sign."}.get(id, t.get("end", "")), UI.AMBER)
 	elif t.has("slow"): g.ui.toast(t.title, "%s might know more." % t.parts[n + 1][0] if _warm(id) else "That's all for now. Give it a while, and then see %s." % t.parts[n + 1][0], UI.AMBER)
 	elif n == 0: g.ui.toast(t.title, "There's more to this. It'll keep. Say hello again in a while.", UI.AMBER)
 	else: Sound.play("clue", -8.0)

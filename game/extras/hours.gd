@@ -148,7 +148,7 @@ static func pass_(g: Game, dt: float) -> void:
 	if light(was) != light(h): g.retune()
 	if dark(h) and not dark(was) and whole() and not box().get("told", false) and not Pace.sub("told").has("hours") and G.place == "pudding":
 		box()["told"] = true
-		Pace.later("It gets dark now", "People go home, and some of the shops shut. Anybody you need stays up. Lying down in the basement skips the rest of it.", Color("8a9ae8"))
+		Pace.later("It gets dark now", "Some of the shops shut. Anybody you need stays up. Lying down in the basement skips it.", Color("8a9ae8"))
 	for q: Array in TURNS:
 		if h >= q[0] and h < q[1] and int(box().get("said", -1)) != int(q[0]):
 			box()["said"] = int(q[0])

@@ -10,7 +10,7 @@ const INFO := {"name": "Off Key", "sign": "OFF KEY", "wide": 4.6, "who": "Inez",
 	"verbs": {"sh_tune": "Tune something", "sh_piano": "Play one note", "sh_wail": "Wave at the theremin", "sh_guitars": "Look at the guitars", "lr_wail": "Play it"}}
 const NAMES := {"Inez": "ffd078"}
 const LOOKS := {"Inez": {"skin": "c08a60", "hair": "1e1a1c", "hair_style": "long", "top": "26262c", "legs": "6a2a3a", "glasses": "26262c", "tall": 1.02}}
-const NEWS := {"sh_mu": {"when": ["card", 13], "in": "pudding", "thing": "sh_mu_door", "say": ["A music store", "Off Key. There's a machine in the window that sings when you go NEAR it. Nobody's plugged it in. That I can SEE."], "c": "ffd078"}}
+const NEWS := {"sh_mu": {"when": ["card", 13], "in": "pudding", "thing": "sh_mu_door", "say": ["A music store", "Off Key. There's a machine in the window that sings when you go NEAR it."], "c": "ffd078"}}
 const MEDALS := {"sh_tune": ["One Note At A Time", "It took me sixteen visits. That's a normal speed. That's how they built CATHEDRALS.", "Play the whole tune on the piano at Off Key, one note at a time."]}
 const FACTS := ["A piano's got about twenty tons of pull in it. It's just standing there, being brave. In people's PARLORS.", "The theremin came out of a lab in Russia. They'd been trying to measure GAS. It started singing.",
 	"There's a hum in the key of A in most places. It's the electricity. We've all been listening to the same SONG.", ["@Inez", "She tuned the church organ by phone. She said, \"Hold it up to the pipe.\""], ["@Inez", "She's got perfect pitch. She says it's like having a dog that only she can hear, and it's always RIGHT."]]

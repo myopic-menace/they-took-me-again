@@ -80,7 +80,7 @@ const GUESTS := [
 	["Ms. Quill", [["Ms. Quill", "Chapter three. The horse considers the gate."], ["Mom", "Does it open?"], ["Ms. Quill", "Barbara. There's a hand for that. One puts it up."], ["Norb", "I've put mine up. I want to know, TOO."]]],
 	["Carl", [["Carl", "Thank you."], ["Mom", "You're welcome."], ["Carl", "...I just wanted to say it back."]]]]
 const MEDALS := {"wb_closed": ["B. Was Here", "Sixty years late. She kept the box.", "Close every case in the box at the back of the clubhouse."]}
-const NEWS := {"barb": {"in": "basement", "thing": "ws_book", "after": ["barb", "open"], "say": ["Behind the falls", "There was a box, at the back of the clubhouse. I didn't open it. I didn't know whose it WAS."], "c": "e87aa8"}}
+const NEWS := {"barb": {"in": "basement", "thing": "ws_book", "after": ["barb", "open"], "say": ["Behind the falls", "There was a box, at the back of the clubhouse. I didn't open it."], "c": "e87aa8"}}
 
 
 static func at(k: String) -> int:
@@ -208,7 +208,7 @@ static func _find(s: Story) -> void:
 	put("box")
 	g.place.remove("wb_box")
 	Sound.play("item")
-	g.ui.toast("B.'s box", "Look for pink wool. Everything worth a look has a bit tied on it. The box is by his Board.", PINK)
+	g.ui.toast("B.'s box", "Look for pink wool. The box is by his Board.", PINK)
 	set_out(g.place)
 
 
@@ -249,7 +249,7 @@ static func fill(s: Story, q: Dictionary) -> bool:
 	var n := done()
 	if n == FILES.size():
 		G.cred += 1
-		g.ui.toast("All eight, closed", "Mom's gone to see if the clubhouse is still there. She took a cushion.", UI.GREEN)
+		g.ui.toast("All eight, closed", "Mom's gone to see if the clubhouse is still there.", UI.GREEN)
 	elif n == FILES.size() - 1: g.ui.toast("CLOSED (%d of %d)" % [n, FILES.size()], "There's one left. It was at the bottom, folded up small.", UI.GREEN)
 	else: g.ui.toast("CLOSED (%d of %d)" % [n, FILES.size()], q.ask, UI.GREEN)
 	set_out(g.place)

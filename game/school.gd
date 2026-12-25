@@ -191,7 +191,7 @@ func steps() -> Array:
 			g.loose()
 			s.done("n_ball")}},
 
-	{"id": "n_voice", "no_cases": true, "place": "school", "back": "gym", "goal": "See the principal", "sub": "Far end of the hall. Nobody's ever SEEN the principal. They've only ever heard him.", "need": ["n_hats", "n_told"],
+	{"id": "n_voice", "no_cases": true, "place": "school", "back": "gym", "goal": "See the principal", "sub": "Far end of the hall. Nobody's ever SEEN him.", "need": ["n_hats", "n_told"],
 		"at": func() -> String: return "n_caps" if not G.did("n_hats") else "@Mr. Moss, principal",
 		"goals": [["n_hats", "Look around the office", "There are hats on the wall. Hats are his SUBJECT."], ["n_told", "Talk to the principal", "Politely. He's got a stamp."]],
 		"cast": folk,

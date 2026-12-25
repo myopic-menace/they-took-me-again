@@ -37,9 +37,9 @@ static func note() -> Dictionary:
 	if sub().has("told"): return {"hint": "Ansel's meeting me at City Hall. There's a little brass door in the wall, to the left of the way in.", "at": "sd_peg"}
 	var slow := G.seconds - float(sub().get("t", 0.0)) > (60.0 if Settings.level == 0 else 150.0)
 	var shop := "Ask at the clock shop, About Time. It's downtown."
-	if sub().has("peg"): return {"hint": "It goes on a peg, in the wall at City Hall. I gave it half a turn, and something a long way UP went clunk. Somebody in town must know what's up there. " + (shop if slow else ""), "at": "sh_ck_door" if slow else ""}
-	if tries() >= enough(): return {"hint": "It isn't for a lock at all. It goes over a square PEG. The one I found was for the SPRINKLERS. And the tag says TURNS. What gets turned twelve times, every Sunday?" + (" " + shop if slow else ""), "at": "sh_ck_door" if slow else ""}
-	if tries() >= 2: return {"hint": "%d locks, and it's not for any of them. And it's got no TEETH. What's a key with no teeth FOR? There's more on the back of the tag: \"TWELVE TURNS. NOT THIRTEEN.\"" % tries()}
+	if sub().has("peg"): return {"hint": "It fits a peg, in the wall at City Hall. Something a long way UP went clunk. Somebody in town must know what's up there. " + (shop if slow else ""), "at": "sh_ck_door" if slow else ""}
+	if tries() >= enough(): return {"hint": "It isn't for a lock. It goes over a square PEG. What gets turned twelve times, every Sunday?" + (" " + shop if slow else ""), "at": "sh_ck_door" if slow else ""}
+	if tries() >= 2: return {"hint": "%d locks, and none of them. It's got no TEETH. On the back of the tag: \"TWELVE TURNS. NOT THIRTEEN.\"" % tries()}
 	return {"hint": "It's the key to the CITY. So it opens something. Try it on a few doors that are always shut. There's no shortage."}
 
 

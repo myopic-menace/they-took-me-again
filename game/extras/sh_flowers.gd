@@ -11,7 +11,7 @@ const INFO := {"name": "Petal To The Metal", "sign": "PETAL TO THE METAL", "wide
 	"verbs": {"sh_vases": "Say it with flowers", "sh_bunch": "Buy a bunch for somebody", "sh_trap": "Look at the one with teeth", "sh_mufflers": "Look at the mufflers", "lr_trap": "Feed Carol"}}
 const NAMES := {"Gunnar": "a8e8a0"}
 const LOOKS := {"Gunnar": {"skin": "e0a888", "hair": "d8c080", "hair_style": "short", "beard": "full", "top": "4a5a6a", "legs": "3a3a40", "apron": "6ab07a", "belly": 0.4, "tall": 1.12}}
-const NEWS := {"sh_fl": {"when": ["card", 10], "in": "pudding", "thing": "sh_fl_door", "say": ["Flowers. And mufflers", "Petal To The Metal. Every flower means something. It's a CODE. They've been selling it over the COUNTER."], "c": "a8e8a0"}}
+const NEWS := {"sh_fl": {"when": ["card", 10], "in": "pudding", "thing": "sh_fl_door", "say": ["Flowers. And mufflers", "Petal To The Metal. Every flower means something. It's a CODE."], "c": "a8e8a0"}}
 const MEDALS := {"sh_bunches": ["In Bloom", "Eight people. Eight bunches. The whole TOWN smells like I meant it.", "Give flowers to eight people in town."]}
 const FACTS := ["A sunflower's about a thousand little flowers in a trench coat.", "People used to send whole letters in flowers. One wrong petal, and you were at WAR.", "Tulips keep growing after they're cut. I find that very ENCOURAGING.",
 	["@Gunnar", "He talks to the flowers in the morning, and the mufflers in the afternoon. The mufflers are better listeners. That's what they're FOR."], ["@Gunnar", "He's got the biggest hands in the county. He's never bent a STEM."]]

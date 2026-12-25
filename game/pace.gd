@@ -28,7 +28,7 @@ const NEWS := {
 	"more": {"new": true, "when": ["sheriff", 1], "say": ["There's always another case", "They turn up in The Files ({board}) as you go. Pick one there and {arrow} leads to it."]},
 	"track": {"when": ["parts", 1], "say": ["I can pick what I'm working on", "{board} opens The Files. {use} on the main story, a case or a mission, and {arrow} leads to that one."], "c": "7ddc78"},
 	"ch7": {"when": ["after", 999], "case": "ch7", "say": ["You've got mail", "It's on the computer, in the basement. It isn't a coupon."]},
-	"daily": {"when": ["post", 3], "in": "basement", "thing": "daycal", "say": ["The calendar's got a new page", "A conspiracy a day, by the radio. One small case, and a different one every day you play."]}}
+	"daily": {"when": ["post", 3], "in": "basement", "thing": "daycal", "say": ["The calendar's got a new page", "By the radio. One small case, a different one every day you play."]}}
 
 static var _front: Array = [] # what has a marker
 static var _still := 0.0

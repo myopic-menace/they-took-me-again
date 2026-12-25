@@ -144,7 +144,7 @@ func steps() -> Array:
 		"on": {"@Gus": _wrong,
 			"@Wanda": func() -> void: await talk([["Wanda", "Any luck, hon?"], [ME, "I told her it was nearly over. It was. For SOMEBODY."]])}},
 
-	{"id": "nr_quiet", "aside": true, "no_cases": true, "place": "noir", "back": "club", "goal": "Go and think, in the rain", "sub": "The alley, out past the club. The Don's a good listener. He's got no choice. He's in a trash can.", "at": "nr_don", "need": ["nr_told"], "cast": folk, "verbs": {"nr_don": "Talk to the Don"},
+	{"id": "nr_quiet", "aside": true, "no_cases": true, "place": "noir", "back": "club", "goal": "Go and think, in the rain", "sub": "The alley, out past the club. He's in a trash can.", "at": "nr_don", "need": ["nr_told"], "cast": folk, "verbs": {"nr_don": "Talk to the Don"},
 		"on": {"nr_don": _quiet}},
 
 	{"id": "nr_lineup", "aside": true, "no_cases": true, "place": "noir", "spot": "club", "turn": 180.0, "goal": "Name the thief", "sub": "They're all here. There's a line of shapes behind the sheet.", "at": "nr_sheet", "need": ["nr_solved"],

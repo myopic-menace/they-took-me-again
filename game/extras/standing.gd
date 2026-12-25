@@ -99,7 +99,7 @@ static func close(s: Story, c: Dictionary, first: bool) -> void:
 static func chapter() -> void:
 	if G.special != "": return
 	G.points += 2
-	Pace.later("+2 Good Boy Points", "They're on Mom's chart, in the kitchen. \"FOR GETTING OUT OF THE HOUSE.\" It's in pen.", UI.AMBER)
+	Pace.later("+2 Good Boy Points", "They're on Mom's chart, in the kitchen.", UI.AMBER)
 
 
 class Card extends Mini:

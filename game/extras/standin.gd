@@ -10,7 +10,7 @@ extends RefCounted
 ## Extras.box("standin"): <job>: {"grade", "stars" (the most), "best" (in points), "runs", "paid" (when), "had" [twists]},
 ## "broken" {who: 1}, "mats" {who: how often}, "talk" [[who, words, when]], "met" [jobs]
 
-const NEWS := {"standin": {"when": ["card", 10], "in": "pudding", "thing": "si_papers", "say": ["Somebody's got to do it", "The paper route, the crossing, and the lost and found. They're all short of a person. I'm a PERSON."], "c": "9ad07a"}}
+const NEWS := {"standin": {"when": ["card", 10], "in": "pudding", "thing": "si_papers", "say": ["Somebody's got to do it", "The paper route, the crossing, the lost and found. They're all short of a person."], "c": "9ad07a"}}
 const KEEPS := ["standin"]
 const HATS := [["si_cap", "The Regional Cap", "It says \"PRESS\". You're not supposed to press it. I've PRESSED it.", "won"]]
 const MEDALS := {"si_three": ["Pillar Of The Community", "Three stars, three jobs, no contract. That's called being a FREELANCER.", "Get three stars at each of the jobs he stands in for."],
@@ -182,7 +182,7 @@ static func finish(s: Story, job: String, n: int, m: Mini) -> void:
 	g.bark(DONE[job][stars])
 	Purse.earn(g, (PAY[stars] if full else 2) + tips, "%s  %s%s" % ["★".repeat(stars) + "☆".repeat(3 - stars), JOBS[job].name, "" if full else ". (He's had today's pay. That's a tip.)"])
 	G.points += new_
-	if up: g.ui.toast("Moved up: %s" % GRADES[n + 1], "It's a bit harder, next time. And there'll be something the matter with it.", UI.AMBER)
+	if up: g.ui.toast("Moved up: %s" % GRADES[n + 1], "It's a bit harder, next time.", UI.AMBER)
 	elif record: g.ui.toast("Best yet: %d" % m.points, JOBS[job].name, UI.AMBER)
 	for q: Array in m.talk: tell(q[0], q[1])
 	if job == "round":

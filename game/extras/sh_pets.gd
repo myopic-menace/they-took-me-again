@@ -10,7 +10,7 @@ const INFO := {"name": "Fur The Time Being", "sign": "FUR THE TIME BEING", "wide
 	"verbs": {"sh_tank": "Catch a fish for somebody", "sh_pen": "Name somebody", "sh_shy": "Look at the tank with nobody in it", "sh_book": "See who's been named", "lr_witness": "Talk to Witness"}}
 const NAMES := {"Marlow": "ffb878"}
 const LOOKS := {"Marlow": {"skin": "b07850", "hair": "3a2620", "hair_style": "short", "top": "e8803a", "legs": "5a5a48", "apron": "4a8a8a", "badge": true, "tall": 1.0}}
-const NEWS := {"sh_pt": {"when": ["card", 7], "in": "pudding", "thing": "sh_pt_door", "say": ["A pet shop", "Fur The Time Being. They're all in there, behind glass, WATCHING people. I'd like to know who's reporting back."], "c": "ffb878"}}
+const NEWS := {"sh_pt": {"when": ["card", 7], "in": "pudding", "thing": "sh_pt_door", "say": ["A pet shop", "Fur The Time Being. They're all behind glass, WATCHING people."], "c": "ffb878"}}
 const MEDALS := {"sh_names": ["What's In A Name", "Eight of them. They all went home with somebody. They all took the NAME.", "Name eight animals at Fur The Time Being."]}
 const FACTS := ["A guinea pig's not a pig, and it's not from Guinea. It's got the most successful cover story in the ANIMAL KINGDOM.", "Hamsters run five miles a night. They're not going nowhere. They're going the SAME PLACE, very thoroughly.",
 	"A rabbit can see behind itself. You've never once snuck up on a rabbit. It was being POLITE.", ["@Marlow", "They talk to every animal by its first name. If it doesn't have one, they say \"friend\". It's a good SYSTEM."], ["@Marlow", "They only sell to people who look at the animal before they look at the price."]]

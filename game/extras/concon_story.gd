@@ -154,7 +154,7 @@ func _steps() -> Array:
 				s.done("cc_sewn")},
 		"after": func() -> void: await g.ui.fade(1.0, 0.5)},
 
-	{"id": "cc_sunday", "aside": true, "no_cases": true, "place": "concon", "spot": "lobby", "turn": 90.0, "hour": 10.0, "title": ["SUNDAY, 10 AM.", "Best In Show"], "goal": "Get to the Main Stage", "sub": "Through the lobby. Everybody's in there. There's some kind of HOLD UP at the door.", "at": func() -> String: return "cc_mega" if not G.did("cc_jam") else "cc_runway", "need": ["cc_jam", "cc_walked"],
+	{"id": "cc_sunday", "aside": true, "no_cases": true, "place": "concon", "spot": "lobby", "turn": 90.0, "hour": 10.0, "title": ["SUNDAY, 10 AM.", "Best In Show"], "goal": "Get to the Main Stage", "sub": "Through the lobby. There's some kind of HOLD UP at the door.", "at": func() -> String: return "cc_mega" if not G.did("cc_jam") else "cc_runway", "need": ["cc_jam", "cc_walked"],
 		"goals": [["cc_jam", "Get to the Main Stage", "Through the lobby. There's something stuck in the DOOR."], ["cc_walked", "Walk the runway", "It's a small road, for clothes. I can do a small ROAD."]],
 		"cast": func() -> void:
 			if G.place != "concon": return
@@ -199,7 +199,7 @@ func _steps() -> Array:
 			"@Linda": func() -> void: await talk([["Linda", "It's next year's, sweetheart. Doors in fifty one weeks."]])}),
 		"after": func() -> void:
 			ConCon.box()["open"] = true
-			g.ui.toast("ConCon's staying open", "They can't get anybody to leave. There's a sign by the bus stop, in town.", UI.AMBER)
+			g.ui.toast("ConCon's staying open", "There's a sign by the bus stop, in town.", UI.AMBER)
 			await g.ui.fade(1.0, 0.6)
 			G.flags["resume_spot"] = "busstop"
 			s.come_back()},

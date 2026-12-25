@@ -138,7 +138,7 @@ func steps() -> Array:
 				s.done("oh_r_food")},
 		"after": func() -> void: await g.talk([["Norb", "They got the traffic right. And the DMV. And the lawn. It's all WRONG, and they got it right."], ["Norb", "It's three o'clock. There's an audition. For ME. I think I've got a CHANCE."]])},
 
-	{"id": "oh_audition", "aside": true, "no_cases": true, "place": "ohioland", "back": "stage", "goal": "Audition for the part of Norb", "sub": "The stage, at the far end of Main Street. I've been rehearsing for thirty four YEARS.", "at": "@Director Vlan", "need": ["oh_fourth"],
+	{"id": "oh_audition", "aside": true, "no_cases": true, "place": "ohioland", "back": "stage", "goal": "Audition for the part of Norb", "sub": "The stage, at the far end of Main Street.", "at": "@Director Vlan", "need": ["oh_fourth"],
 		"cast": folk,
 		"on": {"@Director Vlan": _audition,
 			"@Norb #1": func() -> void: await talk([["Norb #1", "WELL, ACTUALLY. WELL, ACTUALLY. WELL, ACTUALLY."], ["Norb", "What's he actually-ing?"], ["Norb #1", "I DO NOT KNOW. IS THERE A SECOND HALF?"]]),

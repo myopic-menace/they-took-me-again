@@ -316,7 +316,7 @@ static func people(p: Place) -> void:
 
 
 ## He's got a plan.
-const NEWS := {"lair": {"when": ["board", 9], "in": "basement", "thing": "lr_plans", "say": ["The Master Plan", "It's on the floor by the comics. This isn't a basement. It's a LAIR. It just doesn't know it yet."], "c": "ffb070"}}
+const NEWS := {"lair": {"when": ["board", 9], "in": "basement", "thing": "lr_plans", "say": ["The Master Plan", "It's on the floor by the comics. This isn't a basement. It's a LAIR."], "c": "ffb070"}}
 
 
 static func _throne(p: Place) -> void:
