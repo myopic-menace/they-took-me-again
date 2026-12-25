@@ -50,7 +50,7 @@ const ALL := {
 			[["Norb", "He's done it. It's got a hatch, and a lamp. You can hear a radio down there."], ["Regular Steve", "COME DOWN ANY TIME, NORB HUMAN. I HAVE ONE COUCH, AND A MOTHER ON ORDER."], ["Norb", "...He's got it just like MINE. He's even got the DAMP."]],
 			[["Norb", "The Sheriff's stopped him at nine feet. He'd packed a sandwich, and a tie."], ["Some Kid", "Is it far?"], ["Norb", "It's all DOWNHILL, kid. That's what they don't tell you."], ["Norb", "He's putting in a slide. That's what you do with a dream. You put a SLIDE in it."]]],
 		"left": ["Hole. It was here. I've stood on it. It feels like a floor with a SECRET.", "It's still going down. I asked it how it was. It said \"how it was\".", "Steve's basement. It's got a doormat. It says \"DOWN\".", "It's a slide, into a hole. There's a line of adults."],
-		"after": [["Mrs. Hendershot", "I've a line in the log that says \"hole: closed\". I've read that line to three people, Norbert. One of them was on the phone by mistake."], ["Wanda", "I take my break at the hole now, sugar. It's the only one around here that LISTENS."], ["Mom", "That nice Steve asked me how damp a basement ought to be, sweetie. I said, \"Ask my son. He's an expert.\""], ["Sheriff Buckley", "Boy asked me for a passport. For a hole. I stamped his hand."]]},
+		"after": [["Mrs. Hendershot", "I've got a line in the log that says \"hole: closed\". I've read that line to three people, Norbert. One of them was on the phone by mistake."], ["Wanda", "I take my break at the hole now, sugar. It's the only one around here that LISTENS."], ["Mom", "That nice Steve asked me how damp a basement ought to be, sweetie. I said, \"Ask my son. He's an expert.\""], ["Sheriff Buckley", "Boy asked me for a passport. For a hole. I stamped his hand."]]},
 	"door": {"name": "The Door", "where": "in the park, by the swings", "near": [["bench", "diner"], ["square", "post"]], "at": [19.2, 48.0], "prop": "go_door", "look": ["Try the door", "Try the door", "Look at the door"],
 		"new": ["There's a door in the park", "It's by the swings. There's no house on it. There's nothing on it. It's only a door."],
 		"one": [["Norb", "It's a door. It's got a frame, and a knob. It hasn't got a BUILDING."], ["Norb", "I've been around the back. It's the back of a door. That's EXACTLY what they'd want me to find."]],
@@ -175,7 +175,7 @@ const ALL := {
 			[["Norb", "We kept it warm. All of us. In shifts. For a week."], ["Norb", "It hasn't hatched. Nobody minds. The sign-up sheet's still up. People have started bringing SOUP."]],
 			[["Norb", "It fell off a parade, before I was BORN. It rolled into the trees, and it's been working its way back ever SINCE."], ["Norb", "They've put it on a truck. It's going around town, very slowly. It's going to FINISH."], ["Norb", "Everybody came out. An old lady saluted. She was the HEN."]],
 			[["Norb", "I knocked. She looked out. She looked at me like I was from the BANK."], ["Norb", "It's got two rooms. She's hung a picture. It's of an EGG."], ["Norb", "I've put her name on the door. That's nice. It's a chicken who's got out of her mother's... it's a chicken with her own PLACE."]]],
-		"left": ["It's half an egg. Brad's still doing the video. It's called \"EGG: DEBUNKED\".", "There's a nest, and a sign-up sheet, and a thermos. I've got Tuesdays. I LIKE Tuesdays.", "\"ON THIS SPOT, AN EGG. FIFTY YEARS LATE.\" It's got a little rosette.", "She's got a window box now. She's better at this than ME."],
+		"left": ["It's half an egg. Brad's still doing the video. It's called \"EGG: DEBUNKED\".", "There's a nest, and a sign-up sheet, and a thermos. I've got Tuesdays. I LIKE Tuesdays.", "\"ON THIS SPOT, AN EGG. FORTY FOUR YEARS LATE.\" It's got a little rosette.", "She's got a window box now. She's better at this than ME."],
 		"after": [["Mrs. Hendershot", "That boy was in the egg for three days, Norbert. I had him down as \"breakfast\"."], ["Sheriff Buckley", "I still go and sit there, son. There's no egg to speak of. I just like the shift."], ["Mom", "I was at that parade, sweetie! I was on the bus shelter! I told people there was an EGG, and nobody believed me."], ["Dot", "There's a hen in there paying more rent than you."]]},
 	"clock": {"name": "The Grandfather Clock", "where": "on Maple Street, by the Sheriff's", "near": [["library", "libbench"], ["bingo", "diner"]], "at": [88.6, 36.7], "prop": "go_clock", "look": ["Ask it the time", "Ask it the time", "Look at the clock"],
 		"new": ["There's a grandfather clock", "It's on Maple Street, by the Sheriff's. It's got the time. It's got the WRONG time."],
@@ -203,7 +203,7 @@ const ALL := {
 		"gossip": [["Wanda", "I sat down for one minute. My minute's up. I could see it from there."], ["Mrs. Hendershot", "A couch, Norbert. In the open. People are being COMFORTABLE where anybody can see."]],
 		"two": [[["Norb", "Everybody's looked down the back of it now. They've found twenty-six remotes. None of them work anything. One of them stopped a BUS."], ["Norb", "There's a line for the left cushion. The left cushion's where the money is."]], [["Norb", "Somebody's brought a lamp. Somebody's brought a rug. There's a coffee table, with a COASTER on it."], ["Norb", "It's a living room. There's traffic in it. A man came by in a truck, and he wiped his FEET."]]],
 		"clues": [[["A tape measure", "It's pulled out to seven feet two. There's a note on it. \"STAIRS: SEVEN FEET ONE.\" Somebody's CRIED on the one."], ["A moving company's cap", "\"GENTLE BROS. WE'LL GET IT IN.\" There's a dent in it from 1998. There's the same dent, from TODAY."]],
-			[["A list, on the fridge side of a magnet", "\"BRAD'S ROOM: 1. COUCH OUT. 2. TREADMILL IN. 3. TELL BRAD.\" There's no tick on the three."], ["A video camera", "It's Brad's. The last thing on it's his mom, and she's saying \"Hold the other end, honey.\" He thinks it's for a VIDEO."]]],
+			[["A list, on the fridge side of a magnet", "\"BRAD'S ROOM: 1. COUCH OUT. 2. TREADMILL IN. 3. TELL BRAD.\" There's no check mark by the three."], ["A video camera", "It's Brad's. The last thing on it's his mom, and she's saying \"Hold the other end, honey.\" He thinks it's for a VIDEO."]]],
 		"then": ["Take it home. To the BASEMENT.", "Point it at something better."],
 		"truth": ["It wouldn't go up the STAIRS. They went for help. In 1998.", "It's BRAD'S. His mom wants the room."],
 		"ends": [
@@ -336,6 +336,7 @@ static func _next() -> void:
 		var old: Dictionary = ends()
 		box()["ends_were"] = old.size()
 	if Seasons.at() > 2.5 or Seasons.at() < 0.15: l.erase("snow") # nobody would look twice, with snow on the ground or on the way
+	if not Cases.find("line").is_empty() and Cases.is_open("line") and int(G.cases.get("line", 0)) >= 0: l.erase("line") # there's a case about another one, across the street
 	if l.is_empty():
 		box()["due"] = G.seconds + REST
 		return
@@ -565,7 +566,7 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			if n == 1 and a == 1: m.box(Vector3(0, 0.6, 0.5), Vector3(0.18, 0.03, 0.03), Color("1c1a1e"))
 			if e == 0: m.cyl(Vector3(0, 0.06, 0), 0.3, 0.5, 0.42, shell, 0, 0, 16).cyl(Vector3(0, 0.47, 0), 0.44, 0.44, 0.012, Color("b8ac94"), 0, 0, 16)
 			if e == 1: post.call(0.9, 0.0, "SIGN UP\nTUES: NORB", 0.7, 0.45, 0.11)
-			if e == 2: post.call(0.0, 0.0, "ON THIS SPOT, AN EGG.\nFIFTY YEARS LATE.", 1.5, 0.5, 0.12, "3a5a8a", "fff0c0")
+			if e == 2: post.call(0.0, 0.0, "ON THIS SPOT, AN EGG.\nFORTY FOUR YEARS LATE.", 1.5, 0.5, 0.12, "3a5a8a", "fff0c0")
 			if e == 3: m.box(Vector3(0, 0.42, 0.46), Vector3(0.28, 0.42, 0.06), Color("b83a34")).ball(Vector3(0.08, 0.42, 0.51), Vector3(0.025, 0.025, 0.025), Color("e8c050")).box(Vector3(0, 0.88, 0.42), Vector3(0.22, 0.17, 0.05), Color("ffe08a"), 0, 0.9).box(Vector3(0, 0.76, 0.5), Vector3(0.3, 0.07, 0.1), Color("8a5a3a"))
 		"go_clock":
 			m.box(Vector3(0, 0.2, 0), Vector3(0.62, 0.4, 0.42), Color("6a4028"), 1).box(Vector3(0, 0.95, 0), Vector3(0.44, 1.2, 0.32), Color("7a4a2e"), 1).box(Vector3(0, 1.78, 0), Vector3(0.62, 0.56, 0.42), Color("6a4028"), 1).box(Vector3(0, 2.1, 0), Vector3(0.7, 0.08, 0.48), Color("5a3420"))
@@ -761,6 +762,7 @@ static func robot(g: Game) -> void:
 	var s := g.story
 	Pace.sub("on")["goings"] = 1
 	Pace.sub("on")["astir"] = 1
+	G.cases["line"] = -1 # while that case is open, the line of people is left out
 	await g.go("pudding", "porch")
 	g.ui.fade(0.0, 0.0)
 	box().clear()

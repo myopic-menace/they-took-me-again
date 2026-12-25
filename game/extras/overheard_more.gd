@@ -62,7 +62,7 @@ const PAIRS := {
 			"was": [[["The Whole Group", "It's the local! I told everybody at the hotel about the mailbox."]], []],
 			"say": [["Norb", "You're making this UP."], ["Tour Guide", "All right. What do YOU know about this street?"], ["Norb", "It was a creek. They put it in a PIPE. If you lie down you can hear it being ANGRY."], ["The Whole Group", "..."], ["The Whole Group", "I can hear it!"], ["Tour Guide", "...So can I."]],
 			"ask": ["Write that DOWN", "Where did you train for THIS?"], "then": [
-				[["Tour Guide", "I haven't got a pen. I've only got the umbrella."]],
+				[["Tour Guide", "I don't have a pen. I've only got the umbrella."]],
 				[["Tour Guide", "Tuesday."]]]},
 		{"hear": [[1, "Tell him."], [0, "I can't."], [1, "He'll understand. He's a professional."]],
 			"say": [["Tour Guide", "I'm not a guide. I got off the bus, and I held up my umbrella to get a cab."], ["Norb", "And?"], ["Tour Guide", "Twelve people got in line."], ["Norb", "Why didn't you SAY something?"], ["Tour Guide", "I did. I said, \"This way.\" It just came out."], ["The Whole Group", "It was the best vacation I've had."]],

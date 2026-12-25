@@ -211,7 +211,7 @@ class Casebook extends Mini:
 		Sound.play("tick")
 
 	func _input(e: InputEvent) -> void:
-		if ended or t < 0.3 or (e is InputEventKey and e.echo): return
+		if ended or t < 0.3 and not e.is_action("g_back") or (e is InputEventKey and e.echo): return
 		if e is InputEventMouseMotion:
 			for i in many(): if cell(i).has_point(mouse_at(e)): at = i
 			return
@@ -230,14 +230,14 @@ class Casebook extends Mini:
 				said = at == 3
 				Sound.play("stamp" if said else "paper")
 				end(1.0)
-		elif e.is_action_pressed("g_back") and many() == 5: # another look
+		elif e.is_action_pressed("g_back"): # another look, or once the time's up, a moment to think
 			Sound.play("paper")
 			end(1.0)
 		else: return
 		get_viewport().set_input_as_handled()
 
 	func _draw() -> void:
-		frame("THE CASEBOOK", "%s to look along and to change it. %s to pick.%s" % [Controls.key("move"), Controls.key("use"), "  %s for another look" % Controls.key("back") if many() == 5 else ""])
+		frame("THE CASEBOOK", "%s to look along and to change it. %s to pick.%s" % [Controls.key("move"), Controls.key("use"), ("  %s for another look" if many() == 5 else "  %s to think a moment") % Controls.key("back")])
 		var a := area.position
 		draw_rect(Rect2(a + Vector2(2, 54), Vector2(876, 336)), PAPER)
 		for i in o.clues.size():

@@ -37,7 +37,7 @@ func shooed() -> void:
 func steps() -> Array:
 	return [
 	{"id": "card", "place": "basement", "spot": "room", "hour": 11.0, "title": ["WEDNESDAY", "The Men in Beige"], "goal": "Check the computer", "at": func() -> String: return "basement:pc" if not G.did("no_mouse") else "pudding:@Mom", "need": ["no_mouse", "card"], "gives": ["card"],
-		"goals": [["no_mouse", "Check the computer", "Something's different. It smells of... lemon."], ["card", "Ask Mom who's been down here", "Upstairs. She'd open the front door to ANYBODY."]],
+		"goals": [["no_mouse", "Check the computer", "Something's different. It smells like... lemon."], ["card", "Ask Mom who's been down here", "Upstairs. She'd open the front door to ANYBODY."]],
 		"run": func() -> void:
 			await g.dropped("They're getting closer. That was nearly the rug.")
 			await g.talk([["Norb", "Hang on. Somebody's been down here."], ["Norb", "My sodas are in ALPHABETICAL ORDER."]]),
@@ -89,7 +89,7 @@ func steps() -> Array:
 				await say("The Mattress King", ["That sounds stressful for both of us.", "We don't have a bell. We have a button. We're not allowed to press the button.", "The King. I'm... I'm the King. I work for me. It's a small business."][i])
 				await say("Norb", "Whose beige car is that?")
 				await say("The Mattress King", "What car? What's beige? I've never seen a color in my life.")
-				await say("Norb", "Then I'll just have a lie down. On ALL of them.")
+				await say("Norb", "Then I'll just take a nap. On ALL of them.")
 				g.hush()
 				g.loose()
 				s.done("king"),
@@ -275,6 +275,7 @@ func steps() -> Array:
 			await say("Norb", "\"Nothing\" is underlined. Twice.")
 			g.clue("beige")
 			await say("Agent Taupe", "We can't stop anything, you know. There are only nine of us, and one of us is a plant.")
+			s.score("cozy")
 			await say("Agent Beige", "But you keep writing. Every week. And as long as somebody's asking, they have to keep paying us to say no.")
 			await say("Agent Beige", "Here's your mouse. We cleaned it. We only wanted to see where the MAGIC happened.")
 			g.give("mouse")

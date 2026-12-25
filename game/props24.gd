@@ -24,7 +24,8 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 			m.box(v(-0.7, 1.2, 0.1), v(0.5, 0.3, 0.03), WHITE).say(v(-0.7, 1.2, 0.12), v(0, 0, 0), "ONE EACH", 0.13, BLACK).light(v(0, 1.9, 0.4), Color("ffe0a0"), 0.5, 4.0)
 		"lo_x": # somebody has to stand here
 			m.size = v(0, 0, 0)
-			for a: float in [45.0, -45.0]: m.at(v(0, 0.022, 0), v(0, a, 0)).box(v(0, 0, 0), v(1.0, 0.008, 0.1), Color("f4f0e4")).at()
+			m.swept(v(0, 0.012, 0.25), 1.6, 1.8)
+			for a: float in [45.0, -45.0]: m.at(v(0, 0.022, 0), v(0, a, 0)).box(v(0, 0, 0), v(1.0, 0.008, 0.1), Color("f4f0e4"), 0, 0.03).at()
 			m.at(v(0, 0.03, 0.66), v(-90, 0, 0)).say(v(0, 0, 0), v(0, 0, 0), tag, 0.36, Color("f4f0e4"), "bold").at()
 		"lo_balloon":
 			m.size = v(0, 0, 0)

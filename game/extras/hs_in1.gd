@@ -10,9 +10,9 @@ const BOXES := [
 	["KITCHEN", "coatrack", "A coat rack", "It said KITCHEN. It's a coat rack. That box LIED for nine years.",
 		[["Hollis", "Here we go! Plates! I've been eating off a map."], ["Norb", "It's a coat rack."], ["Hollis", "...Where have my coats been?"], ["Norb", "You're wearing them. You're wearing FOUR."]]],
 	["MISC.", "lavalamp", "A lava lamp", "\"MISC.\" That's the most honest box in here.",
-		[["Norb", "It says MISC."], ["Hollis", "That's how you know I was tired."], ["Norb", "It's a lava lamp. ...It's still WARM."], ["Hollis", "Oh, THAT'S what the electric bill is."]]],
+		[["Norb", "It says MISC."], ["Hollis", "That's how you know I was tired."], ["Norb", "It's a lava lamp. ...It's stopped mid BLOB."], ["Hollis", "Oh, THAT'S what the electric bill is."]]],
 	["FRAGILE", "beanbag", "A beanbag", "It was marked FRAGILE. It's a BEAN BAG.",
-		[["Norb", "Careful. It says FRAGILE."], ["Hollis", "I've been walking around that one on TIPTOE. Since the first week."], ["Norb", "It's a beanbag."], ["Hollis", "...I've been sitting on the STAIRS."], ["Norb", "You haven't got any stairs."], ["Hollis", "Other people's."]]],
+		[["Norb", "Careful. It says FRAGILE."], ["Hollis", "I've been walking around that one on TIPTOE. Since the first week."], ["Norb", "It's a beanbag."], ["Hollis", "...I've been sitting on the STAIRS."], ["Norb", "You don't have any stairs."], ["Hollis", "Other people's."]]],
 	["DO NOT\nOPEN", "globe", "A globe", "There's a pin in it, and it isn't in Ohio.",
 		[["Norb", "It says DO NOT OPEN."], ["Hollis", "Who wrote that?"], ["Norb", "It's YOUR handwriting."], ["Hollis", "...Then I'd better hear me out. Open it."], ["Norb", "It's a globe. There's a pin in it."], ["Hollis", "That's where I was GOING to live. I got a flat tire outside a place called Pudding Falls."]]],
 	["BOXES", "boxes", "More boxes", "He's opened five, and he's got three more. That's how it GETS you.",
@@ -55,7 +55,7 @@ const FOUND := {
 	"laundry": [["Nora", "I folded myself."], ["Norb", "You're in with the towels."], ["Nora", "I'm a medium."]],
 	"clock": [["Nora", "Tick."], ["Norb", "..."], ["Nora", "Tock?"], ["Norb", "It was very GOOD. It's the cardigan."]],
 	"plant": [["Norb", "That plant's got glasses."], ["Nora", "It's reading."], ["Norb", "..."], ["Nora", "All right."]]}
-const NOT_THERE := ["Nobody. That's what she WANTS me to think.", "Dust. And a trophy. \"CHAMPION, 1987.\"", "Nope. It's a decoy. It's a decoy with NOTHING in it.", "She's been here. It's still WARM.", "Nothing. She's GOOD.", "A note. \"NO.\" It's signed and everything."]
+const NOT_THERE := ["Nobody. That's what she WANTS me to think.", "Dust. And a trophy. \"CHAMPION, 1987.\"", "Nope. It's a decoy. It's a decoy with NOTHING in it.", "She's been here. There's LIPSTICK on it.", "Nothing. She's GOOD.", "A note. \"NO.\" It's signed and everything."]
 
 ## [what it's called on the menu, what turns up, how it is]
 const DISHES := [

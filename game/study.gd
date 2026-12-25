@@ -230,7 +230,7 @@ func steps() -> Array:
 				[["Guard", "That is the normal way to leave an office, sir."], ["Vleem 2", "Which space? This one? This one's only all right."], [""]])
 			await say("Norb", "It isn't FUNNY! He wrote it DOWN! My mom's got it on the FRIDGE! Under a magnet shaped like a HAM!")
 			await _roar()
-			await say("Norb", "Stop it. Stop LAUGHING. I haven't got to the funny part!")
+			await say("Norb", "Stop it. Stop LAUGHING. I haven't gotten to the funny part!")
 			await say("Vleem", "There's a funny part?")
 			await say("Norb", "What's the deal with MATTRESS STORES?")
 			await pick(["\"There's FOUR of them! Who's BUYING?\"", "\"They never CLOSE! What are they HIDING?\"", "\"I watched one for eight months. On my own.\""],

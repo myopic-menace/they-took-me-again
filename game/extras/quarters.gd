@@ -218,7 +218,7 @@ static func _counter(s: Story) -> void:
 	var g := s.g
 	if not box().has("radio"):
 		box()["radio"] = true
-		await g.talk([["Norb", "%d tickets. Every one of them EARNED." % tickets()], ["Norb", "The radio's nine million. I've done the sums. I'll be six thousand and FOUR."]])
+		await g.talk([["Norb", "%d tickets. Every one of them EARNED." % tickets()], ["Norb", "The radio's nine million. I've done the math. I'll be six thousand and FOUR."]])
 	var pick := int(await g.play(Counter.new()))
 	if pick < 0: return
 	var p: Array = PRIZES[pick]

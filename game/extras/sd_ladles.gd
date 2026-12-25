@@ -157,6 +157,7 @@ static func use(s: Story, id: String) -> bool:
 	sub().f[str(i)] = 1
 	sub()["t"] = G.seconds
 	if not Sides.on(SIDE.id):
+		if Seasons.white(g.place): await g.talk([["Norb", "The whole sidewalk's under snow. Except HERE. Somebody's SWEPT this bit. So I'm MEANT to see it."]])
 		await g.talk([["Norb", "Somebody's drawn on the sidewalk. It's a ladle. It's got an ONION in it."], ["Norb", "It isn't kids. Kids don't do shading."], ["Norb", "And the handle's a lot longer than it needs to be. It's pointing east. So that's where I'm GOING."]])
 		Sides.begin(g, SIDE.id)
 		people(g.place)
@@ -306,12 +307,13 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 		return true
 	if kind != "sd_ladle": return false
 	m.size = Vector3(1.8, 0.02, 0.8)
+	m.swept(Vector3(0.05, -0.004, 0), 2.7, 1.5)
 	var c := Color("f4f2ea")
 	var y := 0.004
 	var line := func(a: Vector2, b: Vector2, col: Color, w := 0.045) -> void: # a stroke of chalk, flat on the ground
 		var d := (b - a).normalized().orthogonal() * w * 0.5
-		m.quad(Vector3(a.x - d.x, y, a.y - d.y), Vector3(b.x - d.x, y, b.y - d.y), Vector3(b.x + d.x, y, b.y + d.y), Vector3(a.x + d.x, y, a.y + d.y), col)
-		m.quad(Vector3(a.x + d.x, y, a.y + d.y), Vector3(b.x + d.x, y, b.y + d.y), Vector3(b.x - d.x, y, b.y - d.y), Vector3(a.x - d.x, y, a.y - d.y), col)
+		m.quad(Vector3(a.x - d.x, y, a.y - d.y), Vector3(b.x - d.x, y, b.y - d.y), Vector3(b.x + d.x, y, b.y + d.y), Vector3(a.x + d.x, y, a.y + d.y), col, 0, 0.03)
+		m.quad(Vector3(a.x + d.x, y, a.y + d.y), Vector3(b.x + d.x, y, b.y + d.y), Vector3(b.x - d.x, y, b.y - d.y), Vector3(a.x - d.x, y, a.y - d.y), col, 0, 0.03)
 	var mid := Vector2(-0.55, 0)
 	for i in 14: line.call(mid + Vector2.from_angle(TAU * i / 14.0) * 0.36, mid + Vector2.from_angle(TAU * (i + 1.15) / 14.0) * 0.36, c, 0.06)
 	line.call(Vector2(-0.19, 0.03), Vector2(0.92, 0.03), c, 0.06)

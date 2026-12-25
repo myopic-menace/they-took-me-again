@@ -51,7 +51,7 @@ const THANKS := {
 	"Regular Steve": [["Regular Steve", "BREAD. OF THE REGULAR KIND."], ["Norb", "I saw it, and I thought of you."], ["Regular Steve", "YOU THOUGHT OF ME. AND YOU THOUGHT: \"REGULAR\"."], ["Norb", "...It was the first word I thought."], ["Regular Steve", "THIS IS THE BEST DAY. I WILL PUT IT WITH THE LAMPS."]],
 	"Sheriff Buckley": [["Sheriff Buckley", "What's this, son?"], ["Norb", "It's nothing. It's a CAN."], ["Sheriff Buckley", "It says \"for pie\"."], ["Norb", "I didn't read it."], ["Sheriff Buckley", "...I didn't either."], ["Sheriff Buckley", "I'm putting it in the EVIDENCE drawer. You're a good boy, Norbert."]],
 	"Mom": [["Mom", "Oh, HON. It's got a LID."], ["Norb", "It's just a pan."], ["Mom", "Where'd you get the money?"], ["Norb", "I EARNED it. In small amounts. From people."], ["Mom", "..."], ["Mom", "I'm not crying, hon. It's the onion."], ["Norb", "There ISN'T an onion."], ["Mom", "There's going to be."]],
-	"Ms. Quill": [["Norb", "It's a present. You press it on people."], ["Ms. Quill", "*STAMP*"], ["Norb", "...That's my HAND."], ["Ms. Quill", "I know what it is, Mr. Plunkett."], ["Ms. Quill", "I've been shushing for twenty six years. I've got a dent in my LIP. Thank you."]],
+	"Ms. Quill": [["Norb", "It's a present. You press it on people."], ["Ms. Quill", "*STAMP*"], ["Norb", "...That's my HAND."], ["Ms. Quill", "I know what it is, Mr. Plunkett."], ["Ms. Quill", "I've been shushing for twenty four years. I've got a dent in my LIP. Thank you."]],
 	"Mrs. Hendershot": [["Mrs. Hendershot", "Gnome polish! Now, how did you know they were looking dull, dear?"], ["Norb", "I OBSERVE."], ["Mrs. Hendershot", "I'll do Reginald first. He's been a bit down."], ["Norb", "He's a GNOME."], ["Mrs. Hendershot", "So he's got further to go up, dear. It's going in the log. \"NORBERT. NICE. 1.\""]],
 	"Gus": [["Gus", "Forty eight."], ["Norb", "You've got forty seven cows."], ["Gus", "Yep."], ["Norb", "So it's for the next one."], ["Gus", "..."], ["Gus", "I'd stopped at forty seven. Didn't know why. Hadn't got the bell."], ["Gus", "...Yep."]],
 	"Brad": [["Brad", "Bro. What is this? Is this a DUCK?"], ["Norb", "It glows. It's for if you wanted to SEE something. At night. For CONTENT."], ["Brad", "..."], ["Brad", "Does it stay on? Like all the way till morning?"], ["Norb", "Eleven hours."], ["Brad", "...That's fake. That's so fake. Can I keep it?"]],
@@ -60,7 +60,7 @@ const THANKS := {
 	"Kiran": [["Kiran", "Dude. It's a jacket."], ["Norb", "For Number Four. You said she gets cold."], ["Kiran", "You REMEMBERED that?"], ["Norb", "It's in the FILE."], ["Kiran", "...It's got her little window and everything. I'm not going to tell the other ones who it's from, man. They'd all want to meet you."]],
 	"Lonesome Lou": [["Lonesome Lou", "A strap. The old one's string, friend. It's been string since '91."], ["Norb", "I could HEAR it. There's a sort of twang. At four in the morning."], ["Lonesome Lou", "You're up at four?"], ["Norb", "SOMEBODY'S got to be."], ["Lonesome Lou", "..."], ["Lonesome Lou", "Well, then. This next one's for you."]],
 }
-const NOPE := [["For me? It's lovely. It's not for me, though, is it.", "It might be SOMEBODY'S."], ["What would I do with that?", "...I hadn't got that FAR."], ["That's very kind. No.", "It's a no with a KIND in it. I'll take it."]]
+const NOPE := [["For me? It's lovely. It's not for me, though, is it.", "It might be SOMEBODY'S."], ["What would I do with that?", "...I hadn't gotten that FAR."], ["That's very kind. No.", "It's a no with a KIND in it. I'll take it."]]
 
 ## What the people up there say, a bit at a time and then round again.
 const TALK := {
@@ -103,7 +103,7 @@ const TALK := {
 	"Gladys": [
 		[["Gladys", "Is it a FIRE?"], ["Norb", "No."], ["Gladys", "...Is it a CAT?"], ["Norb", "No."], ["Gladys", "Well, I've got my HAT on now."]],
 		[["Norb", "Are you the whole fire department?"], ["Gladys", "I volunteered. In 1952. They asked who else was volunteering, and I looked around, and it was a mirror."]],
-		[["Gladys", "I've put out eleven fires. Nine were birthday cakes."], ["Norb", "And the other TWO?"], ["Gladys", "They were birthday cakes as well. But BIG."]],
+		[["Gladys", "I've put out eleven fires. Nine were birthday cakes."], ["Norb", "And the other TWO?"], ["Gladys", "They were birthday cakes too. But BIG."]],
 		[["Gladys", "Ninety one, I am. I still go down the pole."], ["Norb", "There's no upstairs."], ["Gladys", "That's what makes it HARD, son."]]],
 	"Otis": [
 		[["Otis", "Shh. He's thinking."], ["Norb", "WHO'S thinking?"], ["Otis", "Black."], ["Norb", "There's nobody THERE."], ["Otis", "That's why it's taking him so long."]],
@@ -175,7 +175,7 @@ const CASES := [
 		"stops": [
 			{"at": "up_aisle10", "place": "up_town", "hint": "Oodlemart, in Upper Pudding. The turn's just past Circuit Barn. Look at the sign that says 10.", "talk": [["Norb", "Eight. TEN. There's eight feet between them. I've paced it."], ["Norb", "There's a mark on the ceiling, where a sign used to hang. It was the same SIZE as the others."], ["Norb", "They didn't forget how to count. Somebody took nine DOWN."], ["Norb", "I've written to Cleveland. That's where the head office is. Four PAGES. They ought to know they've been ROBBED."]]},
 			{"at": "@Tyler", "place": "up_town", "hint": "Somebody stacks these shelves. The one with the hair, at the back.", "talk": [["Norb", "What was in aisle NINE?"], ["Tyler", "There's no aisle nine."], ["Norb", "You said that very FAST."], ["Tyler", "We practiced."], ["Norb", "Who's \"WE\"?"], ["Tyler", "...Beans. I've got to do some beans."]]},
-			{"at": "up_staff", "place": "up_town", "hint": "There's a door at the back, with no sign on it. Put an EAR on it.", "talk": [["Norb", "It's locked. It's WARM. I can hear bubbling."], ["Norb", "And somebody just said, \"Your go, Rhonda.\""], ["Norb", "...\"Twenty minutes, everybody. Feet UP.\""], ["Norb", "Feet up WHAT?"]]}],
+			{"at": "up_staff", "place": "up_town", "hint": "There's a door at the back, with no sign on it. Put an EAR on it.", "talk": [["Norb", "It's locked. It's WARM. I can hear bubbling."], ["Norb", "And somebody just said, \"Your turn, Rhonda.\""], ["Norb", "...\"Twenty minutes, everybody. Feet UP.\""], ["Norb", "Feet up WHAT?"]]}],
 		"at": "@Odell", "place": "up_town", "hint": "He's at the front door all day. He sees everybody go in. Ask Odell.", "talk": [["Norb", "Odell. There's no chair here."], [GREET, "No, son. Cleveland doesn't hold with chairs. No sitting, on the shop floor. It's in the book."], ["Norb", "You're eighty four."], [GREET, "Eighty five, in March."], ["Norb", "So where do you SIT?"], [GREET, "..."]],
 		"q": ["You've rented it to SOMEBODY", "You're testing things on the BEANS", "It's where you all sit down"], "right": 2,
 		"wrong": ["Who'd want it, son? It's got no window.", "The beans are all right. It's Tyler I worry about.", ""],
@@ -333,7 +333,7 @@ static func use(s: Story, id: String) -> bool:
 				await g.talk([["Norb", "Milk."], ["Norb", "He stood in a line for it for a very long TIME."]])
 				if await g.ask(["Buy it for Dad ($2)", "(Leave it)"]) == 0: _buy(g, ["milk", "A carton of milk", 2, 0, "Dad", "There's no LINE. I just picked it up. It took FOUR SECONDS."])
 		"up_massage":
-			if not Purse.spend(1): g.bark("It's a dollar. I haven't GOT a dollar. I'll just stand next to it.")
+			if not Purse.spend(1): g.bark("It's a dollar. I don't HAVE a dollar. I'll just stand next to it.")
 			else:
 				g.lock()
 				Sound.play("hum")
@@ -451,7 +451,7 @@ static func left() -> Array: return [["Presents for people", presents(), THANKS.
 
 static func _take_cart(g: Game, id: String) -> void:
 	if pushing:
-		g.bark("I can only drive ONE. I haven't got the license for TWO.")
+		g.bark("I can only drive ONE. I don't have the license for TWO.")
 		return
 	sub("strays").erase(id.trim_prefix("up_cart"))
 	put("out", 1)
@@ -552,6 +552,7 @@ static func tick(g: Game, dt: float) -> void:
 # ---------------------------------------------------------------- people
 
 static func hello(s: Story, who: String) -> bool:
+	if not s.g.place.folk.has(who): return false # just gone home
 	var g := s.g
 	if g.place.key != "up_town": return false
 	if who in [DRIVER, MAPS]:
@@ -561,7 +562,7 @@ static func hello(s: Story, who: String) -> bool:
 	g.face(g.place.folk[who], g.norb)
 	var i := num("t_" + who)
 	put("t_" + who, i + 1)
-	await g.talk(TALK[who][i % TALK[who].size()])
+	await g.talk(Regulars.says(who, TALK[who], i + 1))
 	return true
 
 
@@ -632,7 +633,7 @@ static func robot(g: Game) -> void:
 	for w: String in STAND:
 		if not g.place.folk.has(w): bad.call("no " + w)
 		else:
-			for i in TALK[w].size(): await s.use("@" + w)
+			for i in Regulars.turns(w, TALK[w]): await s.use("@" + w)
 	for i in KNOCKS.size() + 1: await s.use("up_inndoor")
 	for id: String in ["up_case", "up_massage", "up_fountain", "up_milk", "up_corral"]: await s.use(id)
 	G.flags["case_aisle9"] = true

@@ -66,7 +66,7 @@ class Pizza:
 		match id:
 			"et_slice": await _slice(s)
 			"et_oven": g.bark(["It's nine hundred degrees in there. The pizza's in it for ninety SECONDS. That's all it needs to know.", "There's a little door, and a fire, and it's all brick. If I was a wizard, that's where I'd be."].pick_random())
-			"et_wall": g.bark(["\"TRUE. TRUE. NOT TRUE.\" But the third one's true. So it's... I'm going to have to sit DOWN.", "Under it, very small: \"THIS POSTER IS UPSIDE DOWN.\" It isn't. I turned my head anyway."].pick_random())
+			"et_wall": g.bark(["\"TRUE. TRUE. NOT TRUE.\" But the third one's true. So it's... I'm going to need another WALL.", "Under it, very small: \"THIS POSTER IS UPSIDE DOWN.\" It isn't. I turned my head anyway."].pick_random())
 		return true
 
 	static func _slice(s: Story) -> void:
@@ -75,7 +75,7 @@ class Pizza:
 		if i < 0: return
 		if i == 1:
 			if await Eats.short(s, "pz", 3): return
-			Eats.had(g, ["It's pointy at one end, and it folds. It's the only food with an ARROW on it.", "The cheese won't let go. I respect it. I'm the same with MOST things.", "It's hot. It's too hot. I've had some anyway. That's called COURAGE."].pick_random())
+			Eats.had(g, ["It's pointy at one end, and it folds. It's the only food with an ARROW on it.", "The cheese won't let go. I'm the same with MOST things.", "It's hot. It's too hot. I've had some anyway. That's called COURAGE."].pick_random())
 			return
 		if not await Eats.rested(s, "pz"): return
 		var r: Array = ROUNDS[Eats.num("pz_at") % ROUNDS.size()]
@@ -478,7 +478,7 @@ class Yard:
 			"et_grill": await _burger(s)
 			"et_truck":
 				if not g.place.folk.has("Juan"):
-					g.bark("He's gone home. The counter's still here. It's still WARM.")
+					g.bark("He's gone home. The counter's still here. It's leaning toward the door.")
 					return true
 				var i := await Eats.pick(g, ["Juan", "$2 a taco, my friend. What's your way?"], ["Chicken", "Potato", "\"Whatever's good\""], "(Ask him for a minute)")
 				if i < 0: return true

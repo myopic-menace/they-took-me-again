@@ -12,7 +12,7 @@ const MEDALS := {"smallguest": ["Open House", "Nobody let him in. Nobody EVER le
 ## [what he's looking at, what he says, how it goes if he's talked to]
 const TOUR := [
 	["pc", "Is that a TV?", [["Norb", "It's a COMMAND CENTER."], [KID, "Has it got cartoons?"], ["Norb", "..."], ["Norb", "It's got TWO."]]],
-	["minifridge", "You've got a small fridge.", [["Norb", "It's a full size fridge. For a BASEMENT."], [KID, "I'm small as well."], ["Norb", "...It's a very good size to BE."]]],
+	["minifridge", "You've got a small fridge.", [["Norb", "It's a full size fridge. For a BASEMENT."], [KID, "I'm small too."], ["Norb", "...It's a very good size to BE."]]],
 	["cork", "Who did all the string?", [["Norb", "I did. It all CONNECTS."], [KID, "We did that with yarn. You get a sticker."], ["Norb", "What KIND of sticker?"], [KID, "A frog."], ["Norb", "...I've been doing this for NOTHING."]]],
 	["toys", "Can I play with these?", [["Norb", "They're COLLECTIBLES. You don't play with them. You LOOK at them."], [KID, "Is that why they're sad?"], ["Norb", "..."], ["Norb", "Ten minutes. SUPERVISED."]]],
 	["radio", "What's this one do?", [["Norb", "It listens to the stars."], [KID, "What do they say?"], ["Norb", "\"Ksssshhhh.\""], [KID, "My baby sister says that."], ["Norb", "...How LONG has she been saying it?"]]],
@@ -32,7 +32,7 @@ const TOUR := [
 ## What he thinks of it, on the way out: hardly shown round, shown some of it, shown all of it.
 const SAYS := [
 	[[KID, "It's dark."], [KID, "Bye."]],
-	[[KID, "It's good. It smells like a dog."], ["Norb", "We haven't GOT a dog."], [KID, "Okay. Bye."]],
+	[[KID, "It's good. It smells like a dog."], ["Norb", "We don't HAVE a dog."], [KID, "Okay. Bye."]],
 	[[KID, "When I'm big, I'm going to live in a basement."], ["Norb", "..."], ["Norb", "You'll want to start saving for the FIZZ."], [KID, "Bye, basement man."]]]
 const FACTS := [["@Somebody Small", "You're standing next to an EXPERT. Don't lean on anything."], ["@Somebody Small", "When I was your size, I was bigger. They don't make sizes like that now."], "A child asks three hundred questions a day. I've kept mine UP."]
 

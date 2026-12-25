@@ -48,7 +48,7 @@ const TALKS := {
 		[["Norb", "Aren't you a bit old for this?"], ["Paperboy", "I've got a five year plan."], ["Norb", "What year are you in?"], ["Paperboy", "Thirty four."]],
 		[["Paperboy", "I've never once hit a porch."], ["Norb", "That's statistically impossible."], ["Paperboy", "That's what the dentist said. About his window."]],
 		[["Norb", "What's the headline?"], ["Paperboy", "\"NOTHING HAPPENS.\""], ["Norb", "That's the same as YESTERDAY."], ["Paperboy", "It's been a slow century."]],
-		[["Paperboy", "They've made me REGIONAL paperboy."], ["Norb", "What's that mean?"], ["Paperboy", "Same bike. More hills."], ["Norb", "You haven't got a bike."], ["Paperboy", "That's year forty."]]],
+		[["Paperboy", "They've made me REGIONAL paperboy."], ["Norb", "What's that mean?"], ["Paperboy", "Same bike. More hills."], ["Norb", "You don't have a bike."], ["Paperboy", "That's year forty."]]],
 	"Some Kid": [
 		[["Some Kid", "Why have you got a hat?"], ["Norb", "To keep my thoughts in."], ["Some Kid", "Why?"], ["Norb", "They're CLASSIFIED."], ["Some Kid", "Why?"], ["Norb", "...You're very GOOD at this. Who do you work for?"]],
 		[["Some Kid", "Are you a wizard?"], ["Norb", "I'm an investigator."], ["Some Kid", "My mom says you're a cautionary tale."], ["Norb", "Is that higher, or lower?"]],
@@ -153,7 +153,7 @@ const PASSING := {
 	"Birdwatcher": ["Shh!", "It's reloading.", "Don't look at it. LOG it.", "That's the third time that one's gone past.", "Two short, one long. It's calling it IN.", "You've scared off a wren. Or it's changing shifts."],
 	"Stargazer": ["Deep, man. It's all so deep.", "That's a worm. ...That's another worm.", "There's an ant down here with PLANS.", "You're standing on the good part.", "Grass is just the ground's hair, man.", "Whoa. Gravel."],
 	"Lost Dad": ["Kids? KIDS?", "Has anyone lost a pumpkin?", "I had a map. One of them's got the map.", "If you hear somebody asking for ten dollars, that's them.", "I've been past that goat three times. He KNOWS.", "I said five minutes. That was at noon."],
-	"Clown On A Break": ["Honk. There. That's your lot.", "The flower's off duty as well.", "These shoes were a mistake. In 1998.", "Don't make me juggle.", "I used to be in insurance. THAT was funny.", "Somebody's sitting on my nose. Not this one. The good one."],
+	"Clown On A Break": ["Honk. There. That's your lot.", "The flower's off duty too.", "These shoes were a mistake. In 1998.", "Don't make me juggle.", "I used to be in insurance. THAT was funny.", "Somebody's sitting on my nose. Not this one. The good one."],
 	"Goldfish Winner": ["Kenneth says hi.", "He's remembering something.", "Don't tap the bag. He's thinking.", "Kenneth likes your hat. He'd like one.", "He's been all the way around. He says it's nice there.", "Shh. He's doing his numbers."],
 	"Balloon Lady": ["Balloons! Get your balloons off me!", "I'm a hundred and forty pounds, sir. TODAY.", "Don't let the red one hear you.", "If the wind gets up, tell my sister.", "Buy two, sir! I'd like to feel my heels!", "I can see the parking lot from here. I shouldn't."],
 	"Tour Guide": ["KEEP UP, PLEASE. HOLD A TENTACLE.", "ON YOUR RIGHT: THE SAME WALL.", "NO QUESTIONS UNTIL THE QUESTION AREA.", "THIS WAY TO THE OTHER WAY.", "PLEASE DO NOT FEED THE GUIDE. UNLESS IT IS SOUP.", "WE HAVE LOST GARY. WE LOSE GARY EVERY TOUR."],
@@ -424,7 +424,7 @@ func _walk(c: Dictionary, dt: float, me: Vector3) -> void:
 		c.said = randf_range(14.0, 30.0)
 		var just := Cases.closed() > _closed and HEARD.has(c.who)
 		if just: _closed = Cases.closed()
-		var side := "" if just or G.hero != "Norb" or place.key != "pudding" or randf() < 0.5 else Sides.echo(c.who) # something small he's seen through to the end
+		var side := "" if just or G.hero != "Norb" or place.key != "pudding" or randf() < 0.4 else Sides.echo(c.who) # something small he's seen through to the end, or hasn't found
 		g.bark(side if side != "" else Fresh.of((HEARD if just else PASSING)[c.who]), p)
 		if c.w.get("follows", false):
 			c.with = 18.0
@@ -689,17 +689,40 @@ func _go(b: Dictionary, to: Vector3, pace: float, dt: float) -> void:
 	n.rotation = Vector3(0, lerp_angle(n.rotation.y, atan2(d.x, d.z), 1.0 - exp(-dt * 12.0)), sin(b.v) * 0.12 if b.kind in ["goose", "duck", "chicken"] else 0.0)
 
 
+const GOOSE_LOOKS := ["It's looking at me.", "Nice goose. Nice... it's not a nice goose.", "Don't run. They can smell RUNNING.", "He's got his neck down. That's the BUSINESS end.", "I'm only passing, sir. It's a public POND.", "Same goose. Same LOOK."]
+const GOOSE_LEAVES := ["That's right. Walk away. ...PLEASE walk away.", "He's gone. I'll wait until my knees have heard.", "And STAY by your pond. If that suits you.", "I won that. On points."]
+const GOOSE_BITES := ["OW! I haven't got ANYTHING! I LIVE WITH MY MOTHER!", "OW! That's my GOOD elbow!", "OW! I only LOOKED at you!", "He got the coat. The coat's seen worse. The coat's been to SPACE.", "Again? What did I DO? Was it the HAT?"]
+const GOOSE_SNACKS := ["It BIT me. And it's got my SNACK.", "He went straight for the food. He's done this BEFORE.", "That's a toll. That's what that is. It's a toll GOOSE."]
+const GOOSE_ROBS := ["It's a MUGGING! I'm being mugged by a GOOSE!", "He's taken it. He doesn't even know what it's FOR.", "Fine! KEEP it! ...I'd like it back, please."]
+const GOOSE_PEACE := ["He nodded. I nodded. We've come to an UNDERSTANDING.", "Evening, sir. Just going around. The LONG way.", "He let me by. I think I'm on a list. The good one."]
+const TRUCE := 600 # seconds of play that two bites are good for
+
+
+## The next one of these, so that none comes round again until they've all been heard.
+func _in_turn(key: String, lines: Array) -> String:
+	var n := int(G.looked.get(key, 0))
+	G.looked[key] = n + 1
+	return lines[n % lines.size()]
+
+
 ## The goose has decided. True while it is busy with him.
 func _goose(b: Dictionary, dt: float, me: Vector3, far: float) -> bool:
 	var n: Node3D = b.n
 	if g.busy > 0 or g.robot or b.fear > 0.0 or place.inside >= 0:
 		return false
+	if G.seconds < float(G.looked.get("goose_truce", 0)): # he's been bitten enough for now, and the goose knows it
+		b.erase("mad")
+		if far < 3.0 and not b.has("nod"):
+			b.nod = true
+			Sound.play("honk", -12.0, 1.2)
+			n.rotation.y = atan2(me.x - n.position.x, me.z - n.position.z)
+			g.bark(_in_turn("goose_peace", GOOSE_PEACE))
+		return false
 	if not b.has("mad"):
 		if far < 4.2 and not g.norb.sneaking:
 			b.mad = 7.0
 			Sound.play("honk", -4.0)
-			g.bark(["It's looking at me.", "Nice goose. Nice... it's not a nice goose.", "Don't run. They can smell RUNNING."][int(G.looked.get("goose", 0)) % 3])
-			G.looked["goose"] = int(G.looked.get("goose", 0)) + 1
+			g.bark(_in_turn("goose", GOOSE_LOOKS))
 		return false
 	b.mad -= dt
 	if b.mad < 0.0 or n.position.distance_to(b.home) > 19.0:
@@ -707,7 +730,7 @@ func _goose(b: Dictionary, dt: float, me: Vector3, far: float) -> bool:
 		b.fear = 15.0
 		b.to = b.home
 		b.t = 9.0
-		if far < 8.0: g.bark("That's right. Walk away. ...PLEASE walk away.")
+		if far < 8.0: g.bark(_in_turn("goose_left", GOOSE_LEAVES))
 		return true
 	if fmod(b.mad, 1.7) < dt: Sound.play("honk", -7.0, randf_range(0.9, 1.15))
 	_go(b, me, 3.7, dt)
@@ -722,6 +745,9 @@ func _goose(b: Dictionary, dt: float, me: Vector3, far: float) -> bool:
 
 
 func _pecked() -> void:
+	var bites := int(G.looked.get("goose_bites", 0)) + 1
+	G.looked["goose_bites"] = bites
+	if bites % 2 == 0: G.looked["goose_truce"] = int(G.seconds) + TRUCE
 	var it := ""
 	for k: String in G.finds:
 		if int(G.finds[k]) > 0 and Loot.FINDS.has(k) and Loot.FINDS[k][2] != "":
@@ -732,10 +758,10 @@ func _pecked() -> void:
 	G.nerve = maxf(0.0, G.nerve - 0.15)
 	if it != "":
 		G.finds[it] = int(G.finds[it]) - 1
-		g.bark("It BIT me. And it's got my SNACK." if Loot.FINDS[it][2] == "food" else "It's a MUGGING! I'm being mugged by a GOOSE!")
+		g.bark(_in_turn("goose_snack", GOOSE_SNACKS) if Loot.FINDS[it][2] == "food" else _in_turn("goose_rob", GOOSE_ROBS))
 		g.ui.toast("Goose", "It took: %s." % Loot.FINDS[it][0], Color("ff8a7a"))
 	else:
-		g.bark("OW! I haven't got ANYTHING! I LIVE WITH MY MOTHER!")
+		g.bark(_in_turn("goose_bit", GOOSE_BITES))
 	await g.wait(1.1)
 	if g.norb and g.norb.pose == "panic":
 		g.norb.pose = "stand"
@@ -804,7 +830,7 @@ func happen(id: String) -> void:
 			n.rotation.x = 0.0
 			Sound.play("thud", -8.0)
 			await g.wait(0.7)
-			g.bark("A tender. From the SKY. ...It's still WARM.")
+			g.bark("A tender. From the SKY. ...I ASKED for a sign.")
 			G.finds["tender"] = int(G.finds.get("tender", 0)) + 1
 			await g.wait(2.2)
 			if is_instance_valid(n): n.queue_free()
@@ -969,8 +995,9 @@ func happen(id: String) -> void:
 				if t < 2.6 and t + dt >= 2.6: g.bark("Confetti. Who's CELEBRATING? ...This one says \"SOON\".")
 				t += dt
 				for i in l.size():
+					if not is_instance_valid(l[i]): continue # he's been away, and it was swept up
 					var n: Node3D = l[i]
-					if is_instance_valid(n) and n.position.y > 0.03:
+					if n.position.y > 0.03:
 						n.position += Vector3(sin(t * 2.0 + i), -1.6, cos(t * 1.7 + i)) * dt
 						n.rotation += Vector3(3, 2, 4) * dt
 				await get_tree().process_frame

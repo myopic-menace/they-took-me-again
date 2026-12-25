@@ -137,7 +137,7 @@ func sign_up() -> void:
 	var b := box()
 	if not b.get("told", false):
 		b["told"] = true
-		await talk([["Kiran", "So, everybody from all the weekends kept asking when the next one is. So I just, like, did all of them at once."], ["Norb", "ALL of them?"], ["Kiran", "Five events out of a hat. You don't know which until you get there. Neither do I."], ["Norb", "What do I WIN?"], ["Kiran", "There's five cups. My aunt had a clear out."]])
+		await talk([["Kiran", "So, everybody from all the weekends kept asking when the next one is. So I just, like, did all of them at once."], ["Norb", "ALL of them?"], ["Kiran", "Five events out of a hat. You don't know which until you get there. Neither do I."], ["Norb", "What do I WIN?"], ["Kiran", "There's five cups. My aunt cleaned out her garage."]])
 	var n := int(b.get("cups", 0))
 	var l := range(mini(n + 1, CUPS.size())).map(func(i: int) -> String: return CUPS[i][0] + ("" if i < n else "  (next)"))
 	if n >= CUPS.size(): l.append("The Open. As many as I can in a row")

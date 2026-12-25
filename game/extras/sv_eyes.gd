@@ -24,7 +24,7 @@ const TALK := [
 	[["Dr. Iris", "A man asked me for glasses that make him look smart."], ["Norb", "Did you HAVE any?"], ["Dr. Iris", "I sold him the ones he had on. I cleaned them first. Forty dollars."]]]
 ## What the chart says, a word at a time.
 const CHARTS := [["THE", "CHART", "KNOWS", "YOU ARE", "READING", "IT"], ["NOBODY", "EVER", "ASKS", "THE", "CHART", "ANYTHING"], ["PLEASE", "TELL HER", "I CAN", "ONLY", "SPELL", "SO MUCH"], ["FIVE", "MORE", "OF THESE", "THEN", "WE GET", "LUNCH"], ["E", "IS NOT", "THE ONLY", "LETTER", "WITH", "FEELINGS"]]
-const AFTER := ["\"THE CHART KNOWS YOU ARE READING IT.\" I KNEW it. I've always read them POLITELY.", "\"NOBODY EVER ASKS THE CHART ANYTHING.\" How ARE you? ...It hasn't got an \"F\" for \"fine\".", "\"I CAN ONLY SPELL SO MUCH.\" It's doing its BEST.", "\"THEN WE GET LUNCH.\" The chart gets LUNCH?", "I've had this wrong for years. I thought E was the HAPPY one."]
+const AFTER := ["\"THE CHART KNOWS YOU ARE READING IT.\" I KNEW it. I've always read them POLITELY.", "\"NOBODY EVER ASKS THE CHART ANYTHING.\" How ARE you? ...It doesn't have an \"F\" for \"fine\".", "\"I CAN ONLY SPELL SO MUCH.\" It's doing its BEST.", "\"THEN WE GET LUNCH.\" The chart gets LUNCH?", "I've had this wrong for years. I thought E was the HAPPY one."]
 
 
 static func inside(p: Place, x: int, z: int) -> void:
@@ -52,7 +52,7 @@ static func uses(s: Story, id: String) -> bool:
 				s.g.bark(AFTER[c])
 		"sv_chart": Services.mull(s, "chart", ["E. F P. T O Z. It's not a word YET.", "The bottom line says \"MADE IN AKRON\". It's the smallest writing in the room. So that's what they don't want READ.", "I closed one eye. I closed the other one. The chart moved. It went LEFT."])
 		"sv_frames": Services.mull(s, "frames", ["I tried a pair on. I looked like somebody who RETURNS things.", "Round ones. I looked wise. I said, \"Hmm.\" It WORKED.", "These ones have no glass in them. They're the most honest pair here. They're not promising ANYTHING."])
-		"sv_bigeye": Services.mull(s, "bigeye", ["It's an eye the size of a melon. It comes apart. I looked in it. It was looking OUT.", "There's a piece marked \"C\". I put it back. There's a hole marked \"D\". I'm not saying anything.", "We looked at each other for a while. It won. It hasn't got a LID."])
+		"sv_bigeye": Services.mull(s, "bigeye", ["It's an eye the size of a melon. It comes apart. I looked in it. It was looking OUT.", "There's a piece marked \"C\". I put it back. There's a hole marked \"D\". I'm not saying anything.", "We looked at each other for a while. It won. It doesn't have a LID."])
 		_: return false
 	return true
 

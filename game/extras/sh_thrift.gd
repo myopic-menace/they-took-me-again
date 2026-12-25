@@ -28,15 +28,15 @@ const NOTES := [
 	["M", "Whoever tries this on next: it looks good on you. I'm just guessing. M."],
 	["J", "It was too short in the arms. But thank you. Nobody'd said that in a while. J."],
 	["M", "Then I hope you've got short sleeves and a nice day. M."],
-	["J", "I have now. I came in for a cake tin. I came back for the coat. J."],
+	["J", "I have now. I came in for a cookie tin. I came back for the coat. J."],
 	["M", "What are you cooking? M."],
 	["J", "Nothing. It was for my hats. J."],
 	["M", "I laughed in the store and had to pretend it was the toaster. M."],
 	["J", "I was by the toaster. J."],
 	["M", "Green scarf? M."],
 	["J", "Green scarf. Thursday, two o'clock, by the coat. I'll be the one who isn't trying it on. J."]]
-const SAID := ["There's a note. In a pocket. It's not to me. It's to WHOEVER. That's also me.", "Somebody ANSWERED. In the same pocket. It's a mail system. It's got no stamps. It's PERFECT.", "I folded it back up. Same creases. You'd never KNOW.", "It's a cake tin NOW. It doesn't talk about the war.",
-	"They're asking questions. That's good technique. I'd have asked about the coat.", "He keeps his hats in a cake tin. That's... that would WORK.", "They were in the same ROOM. They were both in the ROOM.", "He was by the toaster. HE WAS BY THE TOASTER.", "She KNOWS. She's put it together from a SCARF. She's better than me.",
+const SAID := ["There's a note. In a pocket. It's not to me. It's to WHOEVER. That's also me.", "Somebody ANSWERED. In the same pocket. It's a mail system. It's got no stamps. It's PERFECT.", "I folded it back up. Same creases. You'd never KNOW.", "It's a cookie tin NOW. It doesn't talk about the war.",
+	"They're asking questions. That's good technique. I'd have asked about the coat.", "He keeps his hats in a cookie tin. That's... that would WORK.", "They were in the same ROOM. They were both in the ROOM.", "He was by the toaster. HE WAS BY THE TOASTER.", "She KNOWS. She's put it together from a SCARF. She's better than me.",
 	"Thursday. I'm not going to come and look. That's THEIRS. ...I've written down that it's Thursday."]
 
 
@@ -110,7 +110,7 @@ class Sort extends ShJob:
 	const PILES := [["Clothes", "g_left"], ["Books", "g_up"], ["Kitchen", "g_right"], ["Give it back", "g_down"]]
 	const THINGS := [["A sweater with a duck on it", 0], ["One glove", 0], ["Very loud pants", 0], ["A bow tie", 0], ["A robe, nearly new", 0], ["A raincoat for a dog", 0], ["Bowling shoes", 0], ["A scarf, still being knitted", 0],
 		["\"Pasta For One\"", 1], ["\"Know Your Moss\"", 1], ["A phone book from 1986", 1], ["\"So You've Bought A Boat\"", 1], ["A diary with nothing in it", 1], ["Half of an encyclopedia. A to M", 1], ["\"Teach Yourself Silence\"", 1], ["An atlas with Ohio torn out", 1],
-		["A colander", 2], ["Fourteen spoons, tied up with string", 2], ["A gravy boat", 2], ["A waffle iron", 2], ["An egg timer that's given up", 2], ["A mug that says \"TODD\"", 2], ["A cake tin", 2], ["A very serious ladle", 2],
+		["A colander", 2], ["Fourteen spoons, tied up with string", 2], ["A gravy boat", 2], ["A waffle iron", 2], ["An egg timer that's given up", 2], ["A mug that says \"TODD\"", 2], ["A cookie tin", 2], ["A very serious ladle", 2],
 		["Somebody's car keys", 3], ["A wedding ring, in a sock", 3], ["A wallet, with a man in it", 3], ["A cat. She's fine", 3], ["Somebody's homework", 3], ["A hearing aid", 3], ["The TV remote", 3], ["A lunch box. There's still lunch in it", 3]]
 	var bag: Array = []
 	var left_ := 3.0

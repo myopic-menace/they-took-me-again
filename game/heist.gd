@@ -52,6 +52,7 @@ func _brief() -> void:
 		p.put("fj_easel", 7.2, 3.5, -30, {}, Places.u("fj_easel", "A drawing", "It's to SCALE. It's not a scale anybody else USES.", {"reach": 1.4}))
 		p._mark_paths()
 	for who: String in CREW: _put(who, CREW[who][0], CREW[who][1], CREW[who][2])
+	if CREW.keys().all(func(q: String) -> bool: return G.did("fj_met_" + q)): _all_in() # he's come back to it
 
 
 func _hired(who: String, lines: Array) -> void:
@@ -61,10 +62,13 @@ func _hired(who: String, lines: Array) -> void:
 	Sound.play("item", -5.0)
 	for q: String in CREW:
 		if not G.did("fj_met_" + q): return
+	_all_in()
+	g.ui.goal(s.now.goal, s.now.sub)
+
+
+func _all_in() -> void:
 	s.now["goal"] = "Go over the plan"
 	s.now["sub"] = "It's got nine steps. Six of them are ME."
-	s.now["at"] = "fj_model"
-	g.ui.goal(s.now.goal, s.now.sub)
 
 
 # ================================================================ the museum
@@ -82,6 +86,14 @@ func folk() -> void:
 	if id in ["fj_vault", "fj_label"]:
 		p.unlock("fj_d5")
 		p.unlock("fj_d6")
+	if id == "fj_vault" and G.did("fj_open"): _opened()
+
+
+## The vault's open, and it still is when he comes back to it.
+func _opened() -> void:
+	if g.place.things.has("fj_safe"): g.place.remove("fj_safe")
+	s.now["goal"] = "Take the First Fedora"
+	s.now["sub"] = "It's on a pressure pad. I'll have to swap it for something that weighs the SAME."
 
 
 func _watch() -> void:
@@ -137,7 +149,7 @@ func steps() -> Array:
 						Sound.play("steps")
 						await g.wait(0.6)
 						g.face(g.norb, m)],
-					["Mom", "I've done some sandwiches, for the burglary."], ["Norb", "MOTHER! Who TOLD you?"], ["Mom", "You've been shouting, hon. Is this the museum? Only I've got a..."], ["Norb", "We haven't got TIME, Mother. Are those the ones with the crusts off?"], ["Mom", "...They are."], ["Norb", "We're bringing the sandwiches."]])
+					["Mom", "I made some sandwiches, for the burglary."], ["Norb", "MOTHER! Who TOLD you?"], ["Mom", "You've been shouting, hon. Is this the museum? Only I've got a..."], ["Norb", "We don't have TIME, Mother. Are those the ones with the crusts off?"], ["Mom", "...They are."], ["Norb", "We're bringing the sandwiches."]])
 				s.done("fj_planned")},
 		"after": func() -> void:
 			await g.ui.fade(1.0, 0.4)
@@ -199,7 +211,7 @@ func steps() -> Array:
 				g.place.unlock("fj_d6")
 				s.done("fj_past")}},
 
-	{"id": "fj_vault", "aside": true, "no_cases": true, "place": "museum", "back": "beams", "goal": "Open the vault", "sub": "It's a three number lock. There are a million combinations. I'm going to LISTEN to it.", "at": "fj_safe", "need": ["fj_swapped"], "tick": _beams,
+	{"id": "fj_vault", "aside": true, "no_cases": true, "place": "museum", "back": "beams", "goal": "Open the vault", "sub": "It's a three number lock. There are a million combinations. I'm going to LISTEN to it.", "at": func() -> String: return "fj_first" if G.did("fj_open") else "fj_safe", "need": ["fj_swapped"], "tick": _beams,
 		"cast": folk,
 		"on": {"fj_safe": func() -> void:
 				if not G.did("fj_open"):
@@ -207,11 +219,8 @@ func steps() -> Array:
 					G.flags["fj_open"] = true
 					Sound.play("clunk")
 					await talk([["Norb", "One. Two. Three."], ["Norb", "The combination's ONE, TWO, THREE. That's so stupid, nobody would ever... that's GENIUS."]])
-					g.place.remove("fj_safe")
 					Sound.play("creak")
-					s.now["goal"] = "Take the First Fedora"
-					s.now["sub"] = "It's on a pressure pad. I'll have to swap it for something that weighs the SAME."
-					s.now["at"] = "fj_first"
+					_opened()
 					g.ui.goal(s.now.goal, s.now.sub),
 			"fj_first": func() -> void:
 				if not G.did("fj_open"):
@@ -294,7 +303,7 @@ func _label() -> void:
 	await say("Ms. Toque", "Yes. I think so too.")
 	await say("Ms. Toque", "Yours is a trilby, of course.")
 	await say("Norb", "I KNOW it's a trilby. The brim's NARROW.")
-	await say("Ms. Toque", "That's from a play as well. She was called Trilby. She couldn't sing a note, unless she was hypnotized.")
+	await say("Ms. Toque", "That's from a play too. She was called Trilby. She couldn't sing a note, unless she was hypnotized.")
 	await say("Norb", "My hat's named after a woman who could only sing in a TRANCE?")
 	await say("Ms. Toque", "I'm afraid so.")
 	await say("Norb", "That's the most ME thing I've ever HEARD.")

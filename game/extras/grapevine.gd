@@ -10,7 +10,7 @@ extends RefCounted
 const LOOKS := {"The Tourist": {"skin": "e8b8a0", "hair": "b8925e", "hair_style": "short", "top": "e8703a", "legs": "c8b890", "shoes": "8a6a4a", "belly": 0.3},
 	"The Parade": {"skin": "c08a68", "hair": "3a2a20", "hair_style": "short", "top": "c8382e", "coat": "c8382e", "legs": "f0ece0", "belly": 0.35, "tall": 1.04}}
 const NAMES := {"The Tourist": "ffb880", "The Parade": "ff9a8a"}
-const MEDALS := {"gv_postcard": ["Local Guide", "He got there. In the end. He went by way of OHIO.", "See the tourist off."], "gv_parade": ["Grand Marshal", "It started as one man. Now it's a PROBLEM.", "March in the parade five times."]}
+const MEDALS := {"gv_postcard": ["Local Guide", "He got there. In the end. He went by way of INDIANA.", "See the tourist off."], "gv_parade": ["Grand Marshal", "It started as one man. Now it's a PROBLEM.", "March in the parade five times."]}
 const FACTS := ["The first parade had one float. It was a man who'd been told to MOVE.", "Balloons go up because they're lighter than air. So's a rumor. That's why you never catch EITHER.", "A goose never forgets a face. It's got a LIST.",
 	["pudding", "If somebody asks you the way, point. Always point. It doesn't matter WHERE. They only want to see an arm."]]
 
@@ -225,7 +225,7 @@ static func use(s: Story, id: String) -> bool:
 	var g := s.g
 	var ev: Dictionary = Trouble.ev
 	if ev.get("kind", "") != "tourist":
-		await g.talk([["The Tourist", "I'm just having a sit down! I'm on VACATION!"]])
+		await g.talk([["The Tourist", "I'm just taking a rest! I'm on VACATION!"]])
 		return true
 	ev.limit = 9999.0 # he'll wait for the end of the sentence
 	var v := trip()

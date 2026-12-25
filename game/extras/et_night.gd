@@ -141,7 +141,7 @@ class Pool:
 		await g.talk([["Chalky", racks[i][4]]])
 		if new and done.size() == racks.size():
 			G.points += 1
-			await g.talk([["Chalky", "That's all of them, String. I haven't got any more."], ["Norb", "You could make some UP."], ["Chalky", "You make one. I'll put your name on it."], ["Norb", "..."], ["Norb", "It'll need more string."]])
+			await g.talk([["Chalky", "That's all of them, String. I don't have any more."], ["Norb", "You could make some UP."], ["Chalky", "You make one. I'll put your name on it."], ["Norb", "..."], ["Norb", "It'll need more string."]])
 		G.save()
 
 	static func test(s: Story, bad: Callable) -> void:

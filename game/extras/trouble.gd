@@ -30,7 +30,7 @@ const ROLL := [
 	["Noreen", "a drum out of a dryer", 0.5, 0.6, "a8b0b4", "That's number THREE! It's gone on SPIN!", "It's still WARM. There's a sock in it. ...It's MINE.", "It's gone to live on its own. They do, once they've had a taste of outside."],
 	["Wanda", "a wheel of cheese", 0.42, 0.3, "e8b83a", "It's the CHEESE! Somebody stop the CHEESE!", "I've got it. It's got a PULSE. No, that's mine.", "It went out past the town line. It's somebody else's cheese now."],
 	["Dot", "a tire", 0.4, 0.24, "2a2a2e", "TIRE! That's a loose TIRE!", "Stopped it. With my STOMACH. It's a good stomach for it.", "It's gone. It was going faster than the car it came off."],
-	["Kiran", "a very big speaker", 0.38, 0.4, "3a3a44", "The subwoofer! It's got AWAY from me, man!", "It's still playing. I can feel it in my TEETH.", "It's still going. You can hear it. You can hear it in OHIO."],
+	["Kiran", "a very big speaker", 0.38, 0.4, "3a3a44", "The subwoofer! It's got AWAY from me, man!", "It's still playing. I can feel it in my TEETH.", "It's still going. You can hear it. You can hear it in INDIANA."],
 	["Ms. Quill", "a globe", 0.42, 0.7, "4a8ab8", "Stop the WORLD, Mr. Plunkett!", "I've stopped the world. I'd like it WRITTEN DOWN that I stopped the world.", "The world got away from me. It happens to everybody."],
 	["Sheriff Buckley", "a giant donut", 0.45, 0.28, "d88a9a", "That's EVIDENCE! That's DELICIOUS evidence!", "It's three feet across. It's from a SHOP WINDOW. I've measured the HOLE, for science.", "It went right through the middle of town. It had a hole for it."],
 	["Mom", "a roast ham", 0.3, 0.44, "c87a6a", "NORBERT! It's the HAM! It's got LOOSE!", "I've got the ham, Mother. It put up a FIGHT.", "Tell Mom the ham died doing what it loved. Leaving."],
@@ -103,7 +103,7 @@ static func tick(g: Game, dt: float) -> void:
 			return
 		_go(g, dt)
 		return
-	if g.robot or not free_(g) or Pace.hush(g.story): return
+	if g.robot or not free_(g) or Pace.hush(g.story) or G.seconds - g.story.since < 20.0: return # not on top of the next bit of story
 	if not box().has("next"): box()["next"] = G.seconds + 70.0
 	if G.seconds < float(box().next) or g.ui.toasts.get_child_count() > 0: return
 	box()["next"] = G.seconds + randf_range(250.0, 420.0)
@@ -340,7 +340,7 @@ static func _go(g: Game, dt: float) -> void:
 					if ev.got == 3: g.bark(ev.q[3])
 			if ev.sheets.is_empty() or ev.t > ev.limit:
 				if ev.got >= 6:
-					g.bark(ev.q[4] if g.place.folk.has(ev.q[0]) and g.place.folk[ev.q[0]].position.distance_to(me) < 9.0 else "That's %d. I'll post them through the door." % ev.got)
+					g.bark(ev.q[4] if g.place.folk.has(ev.q[0]) and g.place.folk[ev.q[0]].position.distance_to(me) < 9.0 else "That's %d. I'll put them through the mail slot." % ev.got)
 					won(g, ev.q[0], "%d of 10" % ev.got, "%s: \"%s\"" % [ev.q[0], ev.q[4]])
 				else: missed(g, "It was windy. %s lost %s. They're in the pond. The ducks have been going through them." % [ev.q[0], ev.q[1]], "They've gone. The wind's got them. The wind's got EVERYTHING on us now." if ev.got > 0 else "")
 		"chicks":

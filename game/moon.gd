@@ -115,7 +115,7 @@ func steps() -> Array:
 			G.looks["hat"] = "fishbowl"
 			g.dress("hat", "fishbowl")
 			g.lock()
-			g.cam(Vector3(9.4, 0, 9.6), 10.0)
+			g.cam(Vector3(10.6, 0, 11.4), 9.0)
 			g.ui.fade(0.0, 1.0)
 			await g.wait(0.8)
 			await say("Zib", "And... parked. Did you see that? I PARKED.")
@@ -159,7 +159,7 @@ func steps() -> Array:
 
 	{"id": "moonfuel", "no_cases": true, "place": "moon", "back": "lost", "goal": "Fill her up", "sub": "Pump one, in front of the shop.", "at": "moonpump", "need": ["fueled"], "takes": ["pumpkey"], "cast": folk, "verbs": {"moonpump": "Pump gas"},
 		"on": {"moonpump": func() -> void:
-			await g.talk([["Norb", "\"SWAMP GAS, UNLEADED.\" It's swamp gas. The ships run on SWAMP GAS."], ["Norb", "So when Dale wrote \"swamp gas\"... I'm not telling him. He'd be unbearable."], ["Norb", "Nineteen dollars and eighty nine cents. That's all we've got. Exactly that. Steady, Norbert."]])
+			await g.talk([["Norb", "\"SWAMP GAS, UNLEADED.\" It's swamp gas. The ships run on SWAMP GAS."], ["Norb", ["So when Dale wrote \"swamp gas\"... I'm not telling him. He'd be unbearable.", "Swamp gas. The BLANK one, on Dale's chart. ...I'm not telling him. He'd be unbearable."][int(G.choices.get("gas", 0) == 2)]], ["Norb", "Nineteen dollars and eighty nine cents. That's all we've got. Exactly that. Steady, Norbert."]])
 			var paid := await g.play(Mini2.Gauge.new())
 			await g.talk([["Norb", "To the PENNY. On the MOON. And there's nobody here to see it."]] if paid > 0.9 else [["Norb", "That's not nineteen eighty nine. That's NEAR nineteen eighty nine. I'll have to wash some dishes. Do they have DISHES?"]])
 			g.lock()
@@ -167,6 +167,7 @@ func steps() -> Array:
 			await g.walk(k, Vector3(40.0, 0, 20.4), 2.4, 200)
 			await say("Kevin", "That's Glorna's car. Her and her friend take it for a spin, some Thursdays. The friend leaves me a casserole on the counter.")
 			await say("Norb", "...In CURLERS?")
+			s.score("mom")
 			await say("Kevin", "Hang on. The BEARD. You're NORBERT. She tells me about you the whole time I'm counting her change.")
 			await say("Kevin", "She says you'd love it up here. She says you'd love it, and you'd never come.")
 			g.hush()
@@ -177,7 +178,8 @@ func steps() -> Array:
 			await say("Kevin", "That'll get you there. But you can't take off like this. They'll SEE you.")
 			await say("Norb", "Who will?")
 			await say("Kevin", "Everybody. It's a full moon. The whole planet's looking right at it.")
-			await say("Norb", "Then what do we DO?")
+			await say("Kevin", ["It IS night. That's what's wrong with it.", "It's a good hat. It'd need to be about two thousand miles across.", "We tried that in '78. People wrote IN."][await g.ask(["\"Then we'll go at NIGHT.\"", "\"We'll hide it. I've got a HAT.\"", "\"We'll dress the car up as a COW.\""])])
+			await say("Norb", "Then what do YOU do?")
 			await say("Kevin", "What I do every month. Turn it off.")
 			await say("Norb", "...Turn WHAT off?")
 			await say("Kevin", "The switch is around the front. Staff door's in the ridge. And when the red light's on, don't move. You're a rock.")
@@ -215,10 +217,13 @@ func steps() -> Array:
 		"cast": func() -> void:
 			folk()
 			if G.place == "moon":
-				g.place.person("Kevin", 8.6, 12.8, 100, "stand"),
+				g.place.person("Kevin", 7.9, 13.2, 100, "stand"),
 		"on": {"@Zib": func() -> void:
 			g.lock()
-			g.cam(Vector3(9.6, 0, 11.6), 9.0)
+			g.cam(Vector3(10.4, 0, 12.0), 8.0)
+			var shine := Kit.lamp(Vector3(10.6, 2.6, 13.4), Color("a8c8ff"), 2.4, 8.0) # the Earth, over his shoulder
+			g.place.add_child(shine)
+			await g.walk(g.norb, Vector3(9.4, 0, 12.7), 2.0, 60)
 			await say("Zib", "You turned off the MOON.")
 			await say("Norb", "I've had a busy week.")
 			await say("Norb", "Kevin. There's a seat. You could come home.")
@@ -240,6 +245,7 @@ func steps() -> Array:
 			await say("Zib", "I haven't gotten to that chapter.")
 			g.hush()
 			await g.ui.fade(1.0, 0.6)
+			shine.queue_free()
 			G.looks["hat"] = "fedora"
 			G.flags["moon_off"] = false
 			g.loose()

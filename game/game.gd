@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs the game: moves Norb, finds what he can use, keeps the guards honest, and gives the story its verbs.
 
-const VERSION := "0.61.0"
+const VERSION := "0.62.0"
 const ZOOM := {"court": 11.5, "ohioland": 12.5, "museum": 12.5, "quest": 13.0, "airport": 13.0, "sim": 12.5, "noir": 10.5, "lint": 12.0, "plant": 12.5, "basement": 10.0, "noelbase": 10.0, "pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "fair": 14.0, "lanes89": 13.0, "dream": 11.5, "school": 12.5, "noel": 12.5, "noelroof": 13.0, "under": 12.0, "ship": 12.0, "audit": 14.0}
 static var me: Game
 
@@ -608,7 +608,9 @@ func go(which: String, spot: Variant, turn := 45.0, quick := false) -> void:
 
 
 ## What's playing here at this hour.
-func tune() -> String: return place.tune if place.key not in ["pudding", "up_town"] or Hours.light(hour) else "night"
+func tune() -> String:
+	if story.now.has("tune") and place.key == story.now.place: return story.now.tune
+	return place.tune if place.key not in ["pudding", "up_town"] or Hours.light(hour) else "night"
 
 
 ## It's got dark, or light, while he was out in it.
@@ -770,7 +772,10 @@ func say(who: String, text: String, alias := "") -> void:
 	if who == "Goose": Flock.call_out(text)
 	var p: Person = norb if who == G.hero else (place.folk.get(who) if place else null)
 	if p:
+		ui.unbark(p)
 		p.talking = 0.2 + text.length() / ui.speed
+		p.act = Person.acting(text)
+	_heed(p)
 	if robot:
 		ui.finish_line()
 		_robot.count(text)
@@ -781,6 +786,15 @@ func say(who: String, text: String, alias := "") -> void:
 		if then != _sitting: await _never
 	if p and is_instance_valid(p):
 		p.talking = 0.0
+		p.act = ""
+	_heed(null)
+
+
+## Everybody close by looks at whoever's talking.
+func _heed(p: Person) -> void:
+	if place == null: return
+	for q: Variant in [norb] + place.folk.values():
+		if is_instance_valid(q) and q is Person: q.heed = p if p and q != p and q.position.distance_to(p.position) < 6.0 else null
 
 
 ## Several lines in a row: [who, words], [who, words]...
@@ -802,7 +816,11 @@ func ask(options: Array, first := 0) -> int:
 		var i := story.robot_pick(options)
 		ui._pick(i)
 		return i
-	return await ui.picked
+	if busy > 0: return await ui.picked
+	lock() # asked between two bits of a talk: he stands still for it, and no button hint pops up behind it
+	var got: int = await ui.picked
+	loose()
+	return got
 
 
 ## If somebody else was still in the middle of a line, they carry on, instead of waiting for a button that's gone.
@@ -1728,7 +1746,7 @@ func use(id: String) -> void:
 func _moods(dt: float) -> void:
 	_mood_t -= dt
 	if norb.pose in ["sit", "type"]:
-		Traits.learn("sit", dt * 0.4)
+		Traits.learn("sit", dt * 0.4, busy == 0) # he learns it all the same, but not out loud in the middle of a scene
 	G.fizz = maxf(0.0, G.fizz - dt / 1500.0 * Traits.thirst())
 	var out := place.sky and not place.snow and place.key == "pudding" and place.inside < 0 and hour > 8 and hour < 18.5 and weather.amount < 0.3
 	if weather.soaked(): _damp = minf(1.0, _damp + dt / 25.0)
@@ -1871,8 +1889,11 @@ func photo() -> void:
 	else:
 		G.photos.append(hit)
 		G.cred += 1
-		ui.toast("Oddity %d of %d" % [G.photos.size(), Story.ODDITIES.size()], Story.ODDITIES[hit], UI.AMBER)
-		if G.photos.size() == 1:
+		# while the story wants three, that's all he's told. The other seventeen can wait till he's got them
+		var three: bool = story.now.get("id", "") == "photos"
+		ui.toast("Photo %d of 3" % G.photos.size() if three else "Oddity %d of %d" % [G.photos.size(), Story.ODDITIES.size()], Story.ODDITIES[hit], UI.AMBER)
+		if not three and G.photos.size() < 6 and not G.looked.has("own_photos"):
+			G.looked["own_photos"] = true
 			ui.toast("Your own photos", "They go in the coat (%s), and they dry on a line in the basement. People count too." % Controls.key("bag"))
 		bark("Got it. In focus and everything.")
 		story.photographed(hit)

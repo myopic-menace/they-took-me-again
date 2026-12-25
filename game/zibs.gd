@@ -22,7 +22,7 @@ const LOOKS := {
 	"museumcar": "\"The Human.\" Four wheels. Hard shell. I've got NOTES about this exhibit.",
 	"museumpic": "\"Barb the Unafraid.\" They say she was a real human. They also say the Moon's real.",
 	"case0": "The Binder's little brother. Praise.",
-	"case2": "\"Food bag, worn.\" It smells of a foot, and of freedom.",
+	"case2": "\"Food bag, worn.\" It smells like a foot, and of freedom.",
 	"case3": "The royal scepter. Every human king has one, by the throne. For emergencies.",
 	"case4": "The Bread Prison. Two at a time. They're let out when they're SORRY.",
 	"case5": "Two hats, conjoined. For friends.",
@@ -49,9 +49,32 @@ const LOOKS := {
 	"trophytable": "First prize: a real human umbrella. Second: half of one.",
 	"coatman": "Contestant one. It hasn't moved. It's in its HEAD.",
 	"contoilet": "\"HUMANS\" and \"OTHER\". ...It's a TRICK.",
+	"case1": "The wand. You point it at the box, and you go still. We've got one at home. Mother says it's the REMOTE.",
+	"conglobe": "Earth. It's got Ohio in the middle. That's how you can tell it's by somebody who's read UP.",
+	"constage": "\"MOST HUMAN HUMAN.\" You'd have to go up there. And be looked at. On PURPOSE.",
+	"filmscreen": "Forty seconds. I can see it with my eyes shut. I've got eleven kinds of eyelid, and I can see it with ALL of them.",
+	"contube": "The tube. It goes everywhere. That's my whole problem with it.",
+	"zup": "Up to Mother's. She'll say I look pale. I'm GREEN.",
 }
 const SHRUGS := ["It's probably nothing. That's what they WANT.", "I'll look that up. When I get home. Soon.", "Outside is so big. Who's it all FOR?", "I've read about these.", "Normal. SUSPICIOUSLY normal."]
 const ACTUALLYS := ["Well, ACTUALLY, it's a Homo sapiens. Sapiens means \"with pants\".", "A common misconception. They have two eyes. TWO.", "There are nine kinds of human. One: Kevin.", "First, some background on the elbow.", "I'll keep it brief. It began with a duck.", "It's pronounced \"Ohio\". I have a chart."]
+## What people say to him, and not to Norb: [name, which steps ([] for all of them), lines].
+const SAYS := [
+	["Vleem", [], ["YOU ARE OUTSIDE. DOES YOUR MOTHER KNOW YOU ARE OUTSIDE?", "I SAW A HUMAN ONCE. IT WAS A PICTURE OF A HUMAN. I RAN."]],
+	["Vleem 2", [], ["IS IT TRUE THAT YOU LIVE UNDER A HOUSE? ON PURPOSE?", "THE SKY IS QUITE SAFE. I HAVE BEEN UNDER IT ALL DAY. IT HAS HARDLY MOVED."]],
+	["Vleem 3", [], ["SNOW DOMES. THERE IS A LITTLE HOUSE IN EVERY ONE. NOBODY IS EVER HOME.", "YOU MUST BE NEW. YOU WERE BORN NEXT DOOR? WELL. WELCOME."]],
+	["Little Vleem", [], ["ARE YOU THE BOY IN THE FLOOR?", "MY MOM SAYS IF I STAY INDOORS I'LL TURN INTO YOU. HOW LONG DOES IT TAKE?"]],
+	["Glorna", ["z_call"], ["You're back! It's nearly ten! Did you meet anybody NICE?", "There's a plate in the kitchen, dear. I've put another plate on it."]],
+	["Glorna", [], ["You're still here, Zibbert. It's that way, dear. It's the door with the LIGHT around it.", "Stand up straight, dear. No. ALL of you."]],
+	["Blurna", [], ["Have a nice time, dear. The panel's in the back. The coffee's on the left. I'd pick the panel.", "If you're sick, there's a bucket. If you're having fun, there's a form."]],
+	["Costume seller", [], ["Very convincing, sir. Slouch a little. ...Oh, you ARE.", "The beard's machine washable. The hat isn't. The hat's a commitment."]],
+	["Blad", [], ["ZIB? You came OUTSIDE? Is there a fire?", "I've got nine million viewers. It's my mom. She's got a lot of screens."]],
+	["Professor Gloob", [], ["Thirty years I've taught humans. I'd give anything to MEET one. But where would you even look?", "The knee, the elbow, and the other knee. That's the whole first year."]],
+	["Human Fan", [], ["I'm dressed as a \"Kevin\". It took me nine weeks. Do I look TIRED?", "I stood in a line for an hour! There was nothing at the end of it! It was so REAL!"]],
+	["Human Fan 2", [], ["I can't talk. I'm in character. I'm in a MEETING.", "How about this WEATHER? ...I've been practicing that since the spring."]],
+	["Mom", ["z_stage"], ["Are you nervous, sweetie? Look at the back wall. That's what my boy does. He's never been on a stage. He just likes a WALL."]],
+	["Mom", [], ["Still here, hon? You've got a radio to finish.", "Go on, sweetie. It's nearly ten. Somebody might be LISTENING."]],
+]
 const FILES := "My files are at home. On the wall. With the string."
 
 var s: Story
@@ -116,7 +139,7 @@ func _at_rest() -> void:
 	if k > 0.7:
 		await say("Guard", "Look at that. It's so SAD. You'd swear there was somebody in there.")
 	else:
-		await say("Guard", "It sticks a bit. ...It's trying, though. You can tell it's trying.")
+		await say("Guard", "It sticks a little. ...It's trying, though. You can tell it's trying.")
 	await say("Guard", "I know they're not real. But I always say goodnight to it.")
 	await say("Guard", "Goodnight, human.")
 	g.hush()
@@ -295,13 +318,14 @@ func steps() -> Array:
 	{"id": "z_barb", "hero": "Zib", "no_cases": true, "place": "con", "back": "stage", "goal": "Talk to Barb", "sub": "Contestant three. She's got a tray of something.", "at": "con:@Mom", "need": ["z_hanger"],
 		"cast": folk,
 		"on": {"@Mom": func() -> void:
+			s.score("mom") # nobody's told him who she is
 			await g.talk([["Mom", "You were robbed, sweetie. Have a lemon bar."], ["Zib", "I don't care about winning. I want PROOF. I've built a radio. It's nine years of work. And it only gets Dr. Lance."],
 				["Mom", "What've you got for an antenna, hon?"], ["Zib", "A fork."], ["Mom", "Oh, no. No, no. You want a coat hanger. Copper core. My son SWEARS by them. Here, have mine."],
 				["Zib", "You've got a SON? Does he like humans?"], ["Mom", "...He's never met enough of them to say."],
 				["Mom", "You could try 1280, on the dial. About ten at night. I'm not saying there's anybody there. I'm just saying, I'd LISTEN."], ["Zib", "How do you KNOW that?"], ["Mom", "Oh, I hear things. Through the floor."],
 				["Mom", "You'll need batteries. Double A. And a jacket."]])
 			Sound.play("item")
-			g.ui.toast("Coat hanger", "Copper core. It smells of a different planet.", UI.AMBER)
+			g.ui.toast("Coat hanger", "Copper core. It smells like a different planet.", UI.AMBER)
 			s.done("z_hanger")}},
 
 	{"id": "z_wand", "hero": "Zib", "no_cases": true, "place": "con", "back": "door", "goal": "Find double A batteries", "sub": "The only two on the planet are in the Museum of Man. In the Magic Wand. It's shut.", "at": "home:case1", "need": ["z_batteries"], "hour": 22.0,
@@ -692,7 +716,7 @@ class BePerson extends Mini:
 					still = 0.0 if walking else still + dt
 					if still > 1.1: _mark(true, "Professor Gloob: \"He's FORGOTTEN! Look at his little HANDS!\"")
 					elif x > at + 0.3 or forgot > Settings.by(5.0, 3.5): _mark(false, "Professor Gloob: \"He REMEMBERED. Nobody REMEMBERS.\"")
-				elif clock > 14.0: _mark(false, "Professor Gloob: \"He never came IN. ...That's quite human too.\"")
+				elif clock > 14.0: _mark(false, "Professor Gloob: \"He never came IN. ...That's very human too.\"")
 			1:
 				if walking: x += dt * 0.7
 				if x > 0.45: _mark(false, "Professor Gloob: \"He said he was leaving, and he LEFT? What IS he?\"")

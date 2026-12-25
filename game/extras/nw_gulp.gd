@@ -90,7 +90,7 @@ func every(dt: float) -> void:
 	var was := left
 	left -= dt
 	if int(was) != int(left): _sign()
-	if was > 12.0 and left <= 12.0: g.bark("I haven't got all NIGHT. ...Well. I have.", who)
+	if was > 12.0 and left <= 12.0: g.bark("I don't have all NIGHT. ...Well. I do.", who)
 	if left <= 0.0:
 		slip("%s went away without anything." % queue[i][0])
 		g.bark("I'll try the other place.", who)
@@ -189,7 +189,7 @@ func used(id: String) -> bool:
 func _over() -> void:
 	g.ui.banner("", Color.WHITE)
 	if not again: await _merv()
-	else: await say([["Norb", ["That's everybody. My feet have gone FLAT. They've gone flat in the shape of a store.", "Six o'clock. Nobody's coming in. It's just me and the hot dogs. We've got an understanding.", "That's the lot. I said \"have a good one\" eight times. I meant about FIVE of them."][Workshop._next("nwgulpend", 3)]]])
+	else: await say([["Norb", ["That's everybody. My feet have gone FLAT. They've gone flat in the shape of a store.", "Six o'clock. Nobody's coming in. It's just me and the hot dogs. We've got an understanding.", "That's everybody. I said \"have a good one\" eight times. I meant about FIVE of them."][Workshop._next("nwgulpend", 3)]]])
 	await Nights.finish("gulp", slips)
 
 

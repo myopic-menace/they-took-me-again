@@ -55,7 +55,7 @@ static func _beds(p: Place) -> void:
 	p.window(16, 16, 1, 3)
 	p.put("board", 10.0, 24.1, 0, {"t": "MATTRESS KING", "w": 6.6, "c": "8a2f36", "tc": "ffe08a", "glow": "ffd890"}, {"free": true})
 	p.put("crown", 10.0, 24.0, 0, {}, {"free": true, "y": 3.1})
-	p.put("sign", 6.0, 26.4, 0, {"t": "SALE ENDS\nNEVER", "w": 2.0, "h": 1.0, "px": 0.34, "c": "8a2f36"}, u("kingsign", "Sign", "\"SALE ENDS NEVER.\" That's not a sale. That's a price with a costume on."))
+	p.put("sign", 6.0, 26.4, 0, {"t": "SALE ENDS\nNEVER", "w": 2.0, "h": 1.0, "px": 0.34, "c": "8a2f36"}, u("kingsign", "Sign", "\"SALE ENDS NEVER.\" Then it's just the price. It's the price, in a COSTUME."))
 	p.put("tube_man", 13.4, 26.6, 20, {"c": "d8502a"}, u("tubeman", "Wobbly man", "He's been dancing here since 2009. Nobody has ever stopped him. Nobody has ever checked."))
 	var beds := [["bed1", 5.6, 15.4, {"c": "d8d2c4", "price": "$99"}, "The Budget"], ["bed2", 8.4, 15.4, {"c": "8fa8b8", "head": "4a5a6a", "price": "$299"}, "The Baron"], ["bed3", 11.2, 15.4, {"c": "b87a7a", "p": "check", "price": "$499"}, "The Duke"], ["bed4", 14.0, 15.4, {"c": "e0d8c0", "wrap": 1, "price": "$212"}, "The Agent"], ["bed5", 14.0, 20.4, {"c": "7a6aa0", "head": "c8a040", "price": "$9,999"}, "The King Himself"]]
 	for q: Array in beds:
@@ -84,7 +84,7 @@ static func _beds(p: Place) -> void:
 	p.put("picture", 25.0, 13.08, 0, {"w": 0.9, "c": "7a6a5a"}, u("queenpic", "Employee of the month", "Twelve frames. Twelve months. It's the same photo of the same beige man, and in every one he's a little more tired.", {"reach": 1.7}))
 	p.put("tube", 22.5, 18.0, 0, {}, {"free": true})
 	p.put("tube", 27.5, 18.0, 0, {}, {"free": true})
-	p.put("car", 17.6, 26.8, 90, {"c": "b8a684", "t": "N0T-1"}, u("beigecar", "Beige sedan", "Beige paint. Beige seats. Beige air freshener, and it smells of nothing. That's a GOVERNMENT car."))
+	p.put("car", 17.6, 26.8, 90, {"c": "b8a684", "t": "N0T-1"}, u("beigecar", "Beige sedan", "Beige paint. Beige seats. Beige air freshener, and it smells like nothing. That's a GOVERNMENT car."))
 	p.put("bags", 17.4, 15.0, 0, {}, u("bedbags", "Trash", "Twenty six bags of mattress tags. Somebody's been removing them. That's a FEDERAL CRIME."))
 	p.spots.merge({"king": Vector3(9.8, 0, 22.4), "queen": Vector3(24.6, 0, 22.4), "kingman": Vector3(9.8, 0, 19.7), "queenlady": Vector3(25.0, 0, 19.7), "beds": Vector3(17.6, 0, 25.4)})
 

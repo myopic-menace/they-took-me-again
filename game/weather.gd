@@ -14,7 +14,7 @@ const SAID := {
 	"rain": [["Norb", "NOT the hat. Not the HAT. Where's my bread bag?"], ["Norb", "It's raining. On the one day I go outside. That's not weather. That's PERSONAL."], ["Norb", "Bag's on. Hat's dry. Everything else can fend for ITSELF."], ["Norb", "The government can't do rain. It's too organized."], ["Norb", "I'm waterproof from the chin up. That's the part that MATTERS."]],
 	"storm": [["Norb", "That wasn't thunder. That was somebody moving a very big FILING CABINET."], ["Norb", "I'm the tallest thing out here. I've never been the tallest thing ANYWHERE."], ["Norb", "One Mississippi. Two Mississippi. ...I've lost count. It's CLOSE."], ["Norb", "The sky's taking photos of me. With the FLASH on."]],
 	"fog": [["Norb", "Fog. It came in low and it didn't knock. I RESPECT that."], ["Norb", "I can't see a thing. That means they can't see ME. We're EVEN."], ["Norb", "It's not fog. It's a cloud that's come down for something."], ["Norb", "Somebody's rubbed the town OUT."]],
-	"snow": [["Norb", "It's SNOWING. It's landing on my hat, and it's not even asking."], ["Norb", "More of it. Somebody up there's shredding DOCUMENTS."], ["Norb", "I've caught one on my tongue. It tasted of the SKY."], ["Norb", "It's coming down sideways. It's found the side DOOR."]],
+	"snow": [["Norb", "It's SNOWING. It's landing on my hat, and it's not even asking."], ["Norb", "More of it. Somebody up there's shredding DOCUMENTS."], ["Norb", "I've caught one on my tongue. It tasted like the SKY."], ["Norb", "It's coming down sideways. It's found the side DOOR."]],
 	"nuggets": [["Norb", "It's raining NUGGETS. Nobody panic. Nobody else LOOK UP."], ["Norb", "It's HAPPENING again. I've washed my hands for this."], ["Norb", "I've PRAYED for this. I didn't know who to. I just left it open."]],
 }
 ## And when it stops.
@@ -72,7 +72,7 @@ const TALK := {
 	},
 }
 ## His own forecasts, once WPUD has given him the job.
-const FORECAST := {"rain": ["Wet. I TOLD you.", "It's coming down. Everything does, in the end.", "Rain. Bag your hats."], "storm": ["Loud, with some very sharp light.", "Stay in. I'm not in. Do as I SAY.", "The sky's having a row with itself."], "fog": ["I can't see it, so I can't say.", "Gray. All the way down.", "Fog. If you can read this, you're too close to the radio."], "snow": ["White. Quiet. Up to SOMETHING.", "It's snowing. Walk like a penguin. I do ANYWAY.", "Cold, with bits in."], "nuggets": ["Oh my GOD.", "Golden, with a light breading."]}
+const FORECAST := {"rain": ["Wet. I TOLD you.", "It's coming down. Everything does, in the end.", "Rain. Bag your hats."], "storm": ["Loud, with some very sharp light.", "Stay in. I'm not in. Do as I SAY.", "The sky's having an argument with itself."], "fog": ["I can't see it, so I can't say.", "Gray. All the way down.", "Fog. If you can read this, you're too close to the radio."], "snow": ["White. Quiet. Up to SOMETHING.", "It's snowing. Walk like a penguin. I do ANYWAY.", "Cold, with bits in."], "nuggets": ["Oh my GOD.", "Golden, with a light breading."]}
 
 static var force := "" # for tests and pictures
 var g: Game

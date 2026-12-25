@@ -72,7 +72,7 @@ static func people(p: Place) -> void:
 			"He wrote BACK. \"MEDIUM POINT. GREEN. IT WAS THE COLOR. G.\" He's taped one to the page."][clampi(int(G.choices.lv_reply), 0, 2)], {"reach": 1.4}))
 		p._mark_paths()
 	if p.key == "basement" and e == "dark" and not p.things.has("lv_drawer"):
-		p.put("tv_real", 11.4, 8.9, 180, {}, Places.u("lv_drawer", "A drawer marked REAL EVIDENCE", "Rex left it here. It's locked. The note doesn't say \"ONE DAY\" any more. It says \"THURSDAY, 9:14 PM\"."))
+		p.put("tv_real", 11.4, 8.9, 180, {}, Places.u("lv_drawer", "A drawer marked REAL EVIDENCE", "Rex left it here. It's locked. The note doesn't say \"ONE DAY\" anymore. It says \"THURSDAY, 9:14 PM\"."))
 		p._mark_paths()
 
 
@@ -83,12 +83,13 @@ static func _sign(p: Place, id: String, x: float, z: float, words: String, name_
 
 
 static func hello(s_: Story, who: String) -> bool:
+	if not s_.g.place.folk.has(who): return false # just gone home
 	if came() == "" or s_.g.place.key != "pudding": return false
 	var l: Array = {MIKE: [[[MIKE, "I stayed. There's a hum under this bowling alley."], ["Norb", "I know."], [MIKE, "Don't tell me what it is."], ["Norb", "...I'd never."]], [[MIKE, "It goes up half a note on Thursdays."], ["Norb", "That's the tray bake."]], [[MIKE, "Listen."], ["Norb", "I can't hear anything."], [MIKE, "I know. Isn't it GOOD?"]]],
 		"Superfan": [[["Superfan", "I love your costume!"], ["Norb", "It's not a costume. It's my CLOTHES."], ["Superfan", "He's so in CHARACTER."]], [["Superfan", "I've been the Zib for three conventions."], ["Norb", "What's it like?"], ["Superfan", "People are nice to you. You just wave."]]],
 		"Glorna": [[["Glorna", "I've been to the SHOPS, dear. In the daytime. I held a melon."], ["Norb", "What did people say?"], ["Glorna", "\"Great costume.\" I said, \"Thank you, it's my skin.\" They LAUGHED."]], [["Glorna", "Barbara's showing me the mailbox."], ["Mom", "It's got a little flag, look."]]],
 		REX: [[[REX, "We're calling it \"What Were We Hiding?\" It's mostly me saying sorry to Utah."], ["Norb", "Is it popular?"], [REX, "It's on at four in the morning, Norbert. It's the best thing I've ever made."]], [[REX, "Greg said eleven words yesterday."], ["Norb", "What were they?"], [REX, "\"That scarf's silly. It's always been silly. Can I have it?\""], ["Norb", "...That IS eleven."]]],
-		"Greg": [[["Greg", "..."], ["Greg", "It was green."], ["Norb", "I believe you."], ["Greg", "...Yeah. Everyone keeps saying."]], [["Greg", "Miss the suit, a bit."], ["Norb", "I've got a coat you could try."], ["Greg", "...That's nice in there."]], [["Greg", "Your one about the dishwasher."], ["Norb", "I counted AGAIN."], ["Greg", "And?"], ["Norb", "...It was on rinse."], ["Greg", "Still. Good one."]]]}.get(who, [])
+		"Greg": [[["Greg", "..."], ["Greg", "It was green."], ["Norb", "I believe you."], ["Greg", "...Yeah. Everyone keeps saying."]], [["Greg", "Miss the suit, a little."], ["Norb", "I've got a coat you could try."], ["Greg", "...That's nice in there."]], [["Greg", "Your one about the dishwasher."], ["Norb", "I counted AGAIN."], ["Greg", "And?"], ["Norb", "...It was on rinse."], ["Greg", "Still. Good one."]]]}.get(who, [])
 	if l.is_empty(): return false
 	s_.g.face(s_.g.place.folk[who], s_.g.norb)
 	var k := "lv_chat_" + who
@@ -159,7 +160,7 @@ func _steps() -> Array:
 			"@Mom": func() -> void: await _asked("lv_a_mom", [["Mom", "Sit down, hon. You've gone gray."], ["Norb", "What do I DO, Mother? You've kept it quiet since 1989. Do you want me to stop it?"], ["Mom", "..."], ["Mom", "She's my best friend, Norbert. All these years, she's come in by the mops."], ["Mom", "I'd like to walk down Maple Street with her. Just the once. In the daytime. With our handbags."], ["Norb", "...You want me to TELL them?"], ["Mom", "I want you to do what you think's right. But you asked."]]),
 			"@Regular Steve": func() -> void: await _asked("lv_a_steve", [["Regular Steve", "THE TOWN KNOWS WHAT I AM. OHIO DOES NOT."], ["Regular Steve", "THERE IS A MAN AT THE POST OFFICE. HE SAYS \"MORNING, STEVE\". HE DOES NOT LOOK UP."], ["Regular Steve", "IT IS THE BEST PART OF MY WEEK."], ["Norb", "You want it kept quiet."], ["Regular Steve", "IT IS TOO LATE FOR QUIET. NOW SOMEBODY WOULD HAVE TO SAY IT WAS ALL A LIE. AND EVERYBODY WOULD LAUGH AT THEM. FOREVER."], ["Norb", "..."], ["Regular Steve", "IT IS TOO MUCH TO ASK. SO I AM NOT ASKING."]]),
 			"@" + PAM: func() -> void: await _asked("lv_a_pam", [["Norb", "What's in the box?"], [PAM, "Fourteen years. Everything I ever cut out."], [PAM, "The feet. The fishing line. Greg's zipper. Him asking a man in Utah to look MORE scared."], ["Norb", "You KEPT it?"], [PAM, "I was going to be a journalist, Norbert. I had a hat and everything."], [PAM, "One word from you, and this goes out instead. Nobody'd look at your friend twice. They'd all be looking at Rex."], ["Norb", "...That'd FINISH him."], [PAM, "I know. That's why it's still in the box."]]),
-			"@" + REX: func() -> void: await _asked("lv_a_rex", [["Norb", "You know what he is. You KNOW he's real."], [REX, "I knew the second he liked the foot. Nobody'd fake that."], ["Norb", "So what do you WANT?"], [REX, "..."], [REX, "I had a brother. HAVE a brother. Greg. He was eleven, and I was nine."], [REX, "He saw a light. Over the reservoir. He ran home and told EVERYBODY. They laughed for a year. And then he sort of... stopped. Telling anybody anything."], [REX, "I said, \"I'll find it, Greg. I'll find it, and I'll show them.\""], ["Norb", "\"Property of Greg.\" He's the BIGFOOT."], [REX, "He liked it in there. Nobody could see him."], [REX, "I don't even need it on TV, son. The TV's just how I pay for the gas."], ["Norb", "..."], ["Norb", "I need to go and stand somewhere."]])},
+			"@" + REX: func() -> void: await _asked("lv_a_rex", [["Norb", "You know what he is. You KNOW he's real."], [REX, "I knew the second he liked the foot. Nobody'd fake that."], ["Norb", "So what do you want?"], [REX, "..."], [REX, "I had a brother. HAVE a brother. Greg. He was eleven, and I was nine."], [REX, "He saw a light. Over the reservoir. He ran home and told EVERYBODY. They laughed for a year. And then he sort of... stopped. Telling anybody anything."], [REX, "I said, \"I'll find it, Greg. I'll find it, and I'll show them.\""], ["Norb", "\"Property of Greg.\" He's the BIGFOOT."], [REX, "He liked it in there. Nobody could see him."], [REX, "I don't even need it on TV, son. The TV's just how I pay for the gas."], ["Norb", "..."], ["Norb", "I need to go and stand somewhere."]])},
 		"after": func() -> void: await g.ui.fade(1.0, 0.5)},
 
 	{"id": "lv_live", "aside": true, "no_cases": true, "place": "lot", "spot": "chair", "turn": 90.0, "hour": 21.0, "title": ["9 PM.", "You're On"], "goal": "", "sub": "", "need": ["lv_done"],
@@ -171,7 +172,7 @@ func _steps() -> Array:
 		"cast": func() -> void:
 			if G.place != "basement": return
 			for n: String in g.place.folk.keys(): g.place.drop(n)
-			_put("Mom", 9.0, 6.8, 250)
+			_put("Mom", 7.6, 5.4, 250)
 			_put("Zib", 7.2, 3.4, 200),
 		"run": _home,
 		"after": func() -> void:
@@ -194,7 +195,7 @@ func _asked(flag: String, lines: Array) -> void:
 func _found() -> void:
 	await talk([["Norb", "ZIB! Don't PANIC! I'm breaking you OUT!"], ["Zib", "Out of what? They gave me a ROBE."], ["Zib", "And there's a basket. It's got a pineapple in it. I've called him Kevin."],
 		["Norb", "They're going to put you on TELEVISION, Zib."], ["Zib", "I KNOW."], ["Norb", "The whole PLANET'S going to look at you."], ["Zib", "That's, um. That's what I'd like."], ["Norb", "..."],
-		["Zib", "I got so good at nobody seeing me. Thirty one years. I was the BEST at it. I don't think I want to be good at it any more."], ["Norb", "They might be MEAN, Zib."], ["Zib", "Were they mean to you?"], ["Norb", "Every day. Since 2009."], ["Zib", "And you still went back on."],
+		["Zib", "I got so good at nobody seeing me. Thirty one years. I was the BEST at it. I don't think I want to be good at it anymore."], ["Norb", "They might be MEAN, Zib."], ["Zib", "Were they mean to you?"], ["Norb", "Every day. Since 2009."], ["Zib", "And you still went back on."],
 		["Norb", "...Yeah."], ["Zib", "What would you do? If you were the one who gets to decide?"], ["Norb", "Nobody's ever let me DECIDE anything. I'm going to need to ask EVERYBODY."]])
 	s.done("lv_found")
 
@@ -278,7 +279,7 @@ func _truth(z: Person) -> void:
 	await g.wait(1.5)
 	Sound.play("ring")
 	await say(PAM, "The phones are going. All of them.")
-	await say("Norb", "What do they SAY?")
+	await say("Norb", "What do they say?")
 	await say(PAM, "They say it's the best costume they've ever seen.")
 	await say("Norb", "...WHAT?")
 	await say(PAM, "They want to know who does the hands.")
@@ -425,6 +426,7 @@ func _dark(z: Person) -> void:
 
 func _home() -> void:
 	g.lock()
+	g.cam(Vector3(6.4, 0, 5.6), 7.0)
 	g.ui.fade(0.0, 0.8)
 	await g.wait(1.0)
 	match G.choices.get("ending", "truth"):
@@ -445,7 +447,7 @@ func _home() -> void:
 			await say("Mom", "They're good people, hon. They just can't say it out loud.")
 		"camera":
 			await say("Zib", "They've been on the phone for three hours. Rex and Greg.")
-			await say("Norb", "What are they TALKING about?")
+			await say("Norb", "What are they talking about?")
 			await say("Zib", "The reservoir. And who broke a bike.")
 			await say("Norb", "I wanted to catch him OUT. I had the box. I had him.")
 			await say("Mom", "You did catch him out, hon. You caught him being nice.")
@@ -454,7 +456,7 @@ func _home() -> void:
 			await say("Zib", "He shook all my hands. He did them in ORDER.")
 			await say("Norb", "He'll never tell anybody. It'd be the biggest story in the WORLD, and he'll never say a word.")
 			await say("Mom", "How do you know, hon?")
-			await say("Norb", "He gave me his drawer. The one that says REAL EVIDENCE. He said he doesn't need it any more.")
+			await say("Norb", "He gave me his drawer. The one that says REAL EVIDENCE. He said he doesn't need it anymore.")
 			await say("Norb", "...He LOCKED it, Mother. There's something IN it.")
 	g.hush()
 	await g.wait(0.8)
@@ -462,6 +464,7 @@ func _home() -> void:
 	await say("Norb", "...")
 	await say("Norb", "Has anybody got any TENDERS?")
 	g.hush()
+	g.cam_back()
 	g.loose()
 	s.done.call_deferred("lv_end")
 

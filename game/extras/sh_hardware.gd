@@ -12,7 +12,7 @@ const INFO := {"name": "Grommet & Daughter", "sign": "GROMMET & DAUGHTER", "wide
 const NAMES := {"Birdie": "8ab8e8"}
 const LOOKS := {"Birdie": {"skin": "d8a888", "hair": "c8ccd4", "hair_style": "bun", "top": "3a5a8a", "pat": 16, "legs": "4a4a50", "apron": "b87838", "tall": 0.92}}
 const NEWS := {"sh_hw": {"when": ["card", 6], "in": "pudding", "thing": "sh_hw_door", "say": ["A hardware store", "Grommet & Daughter. A whole store full of the SMALL parts of things. I've got to see the drawers."], "c": "8ab8e8"}}
-const MEDALS := {"sh_sticks": ["Stick With It", "Twenty paint sticks. I haven't got any paint. I've never BEEN so ready for paint.", "Take twenty free paint sticks from the hardware store."]}
+const MEDALS := {"sh_sticks": ["Stick With It", "Twenty paint sticks. I don't have any paint. I've never BEEN so ready for paint.", "Take twenty free paint sticks from the hardware store."]}
 const FACTS := ["A screw's just a ramp that's been wrapped around a nail. They don't put that on the BOX.", "They've been making nails for five thousand years, and they've never once improved the THUMB situation.",
 	"Duct tape doesn't work on ducts. It works on everything else. Somebody named it to throw us OFF.", ["@Birdie", "The sign says \"& Daughter\". She IS the daughter. She's outlasted the ampersand."], ["@Birdie", "There are twelve hundred drawers in here. One of them's got a sandwich in it. She won't say WHICH."]]
 const HELLO := [["Birdie", "Watch the rake. What's broken?"], ["Norb", "Nothing's BROKEN. I'm browsing."], ["Birdie", "In a hardware store? Something's broken, hon. You just haven't been told."], ["Norb", "Are you Grommet?"], ["Birdie", "I'm the daughter. I've been the daughter for sixty eight years."],

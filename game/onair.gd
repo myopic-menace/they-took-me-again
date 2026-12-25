@@ -561,7 +561,7 @@ class Climb extends Mini:
 			roosts.pop_front()
 			bird = 1.0
 			Sound.play("flutter", -8.0)
-			say(["There's a PIGEON. On my RUNG.", "It's the same pigeon.", "He's FOLLOWING me. I respect it."][2 - roosts.size()])
+			say(["There's a PIGEON. On my RUNG.", "It's the same pigeon.", "He's FOLLOWING me. He's got nice FORM."][2 - roosts.size()])
 		if slip > 0.0:
 			slip -= dt
 			up = maxf(0.0, up - dt * 0.12)

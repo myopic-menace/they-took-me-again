@@ -119,7 +119,7 @@ static func _wash(p: Place) -> void:
 	for i in 5: p.put("washer", 68.2 + i * 1.1, 6.5, 0, {}, {} if i != 2 else u("up_washer", "Machine three", ["It's been going since I came in. There's nobody's anything IN it.", "I put my ear on it. It's humming. It's humming the SAME TUNE as my boiler. They KNOW each other."]))
 	for i in 3: p.put("up_dryer", 74.6 + i * 1.0, 6.5, 0, {"on": i % 2}, {} if i != 1 else u("up_dryers", "The dryers", "Warm. Round. Full of one sock. I've stood next to a dryer for an hour before. I had NOWHERE to be."))
 	p.put("table", 71.0, 11.2, 0, {"w": 2.4, "d": 1.0}, u("up_fold", "Folding table", "There's a fitted sheet on it. Folded. With CORNERS. Two people had to KNOW each other to do that."))
-	p.put("laundry", 76.6, 11.6, 0, {}, u("up_socks", "Lost socks", ["One bin. Four hundred socks. Four hundred LEFT ones. I'm not saying anything. I'm WRITING IT DOWN.", "There's a motel key in with them. Red tag. \"11\". On the back it says \"CHECKOUT IS AT ELEVEN\". It's warm. It smells of somebody else's DREAM.", "I've put the key back. There's no motel in this county with that many ROOMS."]))
+	p.put("laundry", 76.6, 11.6, 0, {}, u("up_socks", "Lost socks", ["One bin. Four hundred socks. Four hundred LEFT ones. I'm not saying anything. I'm WRITING IT DOWN.", "There's a motel key in with them. Red tag. \"11\". On the back it says \"CHECKOUT IS AT ELEVEN\". It's warm. It smells like somebody else's DREAM.", "I've put the key back. There's no motel in this county with that many ROOMS."]))
 	for i in 3: p.put("chair", 68.4 + i * 0.9, 14.6, 180)
 	p.put("vending", 77.4, 14.2, 270, {"t": "SOAP", "c": "5a8ab8"}, u("up_soap", "Soap machine", "It's a dollar for soap. It gave me a gumball. I washed my robe with a GUMBALL. It smells AMAZING."))
 	p.put("tube", 70.0, 11.0, 0, {}, {"free": true})
@@ -189,7 +189,7 @@ static func _oodle(p: Place) -> void:
 	p.put("up_case", 75.6, 38.4, 0, {}, u("up_case", "The Security counter", "", {"reach": 1.9}))
 	for i in 3: p.put("up_till", 48.6 + i * 3.0, 42.8, 0, {"n": i + 1, "on": 1 if i == 1 else 0}, {} if i != 1 else u("up_till", "Checkout two", "It's the only one that's open. It's got nobody at it. There are three checkouts and they've agreed on NOBODY."))
 	p.put("up_self", 57.6, 41.6, 0, {}, u("up_self", "Self checkout", ["\"UNEXPECTED PERSON IN THE BAGGING AREA.\" That's the most anybody's ever UNDERSTOOD me.", "\"PLEASE WAIT FOR ASSISTANCE.\" I've been waiting for assistance since 1994.", "\"HAVE YOU BROUGHT YOUR OWN BAG?\" ...I'm WEARING it."]))
-	for q: Array in [[65.4, 42.6, 0, "BUY ONE.\nTHAT'S IT."], [68.6, 42.6, 0, "WAS $5.\nWAS."], [66.4, 39.0, 90, ""]]: p.put("up_pallet", q[0], q[1], q[2], {"t": q[3]}, {} if q[3] != "WAS $5.\nWAS." else u("up_deal", "Special offer", "\"WAS $5. WAS.\" It doesn't say what it IS. I respect that. That's a sign that's keeping its options OPEN."))
+	for q: Array in [[65.4, 42.6, 0, "BUY ONE.\nTHAT'S IT."], [68.6, 42.6, 0, "WAS $5.\nWAS."], [66.4, 39.0, 90, ""]]: p.put("up_pallet", q[0], q[1], q[2], {"t": q[3]}, {} if q[3] != "WAS $5.\nWAS." else u("up_deal", "Special offer", "\"WAS $5. WAS.\" It doesn't say what it IS. That's a sign that's keeping its options OPEN."))
 	for x: float in [49.0, 55.0, 61.0, 67.0, 75.6]:
 		p.put("tube", x, 32.0 if x < 70.0 else 31.0, 0, {}, {"free": true})
 		p.put("tube", x, 42.0, 0, {}, {"free": true})

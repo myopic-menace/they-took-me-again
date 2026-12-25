@@ -16,8 +16,14 @@ const TELL := 25
 
 const EXPLAINS := {
 	"any": [
+		"Every chair in town's got four legs. Three would do. Somebody's paying for the FOURTH one.",
+		"You can't hum with your nose shut. Go on. So who's TAUGHT you that? Me. Just now.",
+		"Music boxes only know one tune. So it had better be one you can live WITH.",
+		"Geese remember a face for years. So be polite. You don't know which one you're TALKING to.",
+		"People talk with their hands. Cover somebody's hands, and listen. You'll only get HALF of it.",
+		"The coat rack's the only thing in the house that's always got its arms out. And we hang WET things on it.",
 		"Benches are bolted down so they won't wander. Somebody must've SEEN one.",
-		"A song gets stuck in your head because your brain wants the END. That's not a tune. That's a HOSTAGE.",
+		"A song gets stuck in your head because your brain wants the END. It'll wait. It's got nowhere to BE.",
 		"There's a drawer in every kitchen with one key in it. Nobody knows the door. The DOOR knows.",
 		"A sourdough starter gets fed every day, and it never leaves the house. Nobody calls IT a shut in.",
 		"The first photograph of a person was of a man getting his shoes shined. Everybody ELSE had moved.",
@@ -135,7 +141,7 @@ const EXPLAINS := {
 		"Tug of war was in the Olympics. For twenty years. And then somebody let GO.",
 		"The first computer mouse was made out of WOOD. So it was a block of wood on a string. That's a PET.",
 		"Somebody sold the Eiffel Tower. Twice. The same man. For SCRAP. I'm not saying he was right. I'm saying he had a HAT.",
-		"Shakespeare spelled his own name six different ways. That's not a genius. That's a man with six LIBRARY CARDS.",
+		"Shakespeare spelled his own name six different ways. I'd like to see how many LIBRARY CARDS he had.",
 		"George Washington's teeth weren't wood. That's two hundred years of people not ASKING him.",
 		"The Hundred Years' War went on for a hundred and sixteen. There's always one guy who won't leave the PARTY.",
 		"Henry Ford once built a car out of soybeans. It smelled like a mortuary. That's what they SAID. Who took a mortuary for comparison?",
@@ -155,7 +161,7 @@ const EXPLAINS := {
 		"One hundred and eleven million, one hundred and eleven thousand, one hundred and eleven, times itself, is one to nine and back again. Go home. Try it. Tell NOBODY.",
 		"If you shuffle a deck of cards, nobody's ever had them in that order before. EVER. So I've done at least one new thing.",
 		"There are more ways to play a game of chess than there are atoms. And I've still lost in all of them.",
-		"Eleven plus two is twelve plus one. It's the same LETTERS, too. Eleven plus two. Twelve plus one. I had to lie down.",
+		"Eleven plus two is twelve plus one. It's the same LETTERS, too. Eleven plus two. Twelve plus one. I haven't trusted a dozen SINCE.",
 		"A \"moment\" used to be ninety seconds. So \"just a moment\" is a CONTRACT.",
 		"In a room of twenty three people, two of them have the same birthday. Probably. I've never been in a room with twenty three people. I'd need to be INVITED.",
 		"Forty is the only number with its letters in order. I've checked them all. I haven't. But I WILL.",
@@ -238,7 +244,7 @@ const EXPLAINS := {
 		"I don't get nervous. I get THOROUGH.",
 		"I'm a visual learner. I learn it, and then I make you LOOK at it.",
 		"I didn't drop out. I was finished early.",
-		"I could've been a pilot. I've got the sunglasses. I've got the mustache. I haven't got the LEGS for it.",
+		"I could've been a pilot. I've got the sunglasses. I've got the mustache. I don't have the LEGS for it.",
 		"I'm fluent in four languages. English. Dwarvish. Printer. And cat, but only the insults.",
 		"I speak a little Latin. \"E pluribus unum.\" Out of many, one. It's about nachos.",
 		"I've got a photographic memory. I just haven't had them DEVELOPED.",
@@ -322,7 +328,7 @@ const EXPLAINS := {
 		"I'm four feet below the street. I hear shoes. I know everybody in this town by the HEEL.",
 	],
 	"pudding": [
-		"Pudding Falls. There's no pudding, and there's no falls. The rest of the sign's TRUE.",
+		"Pudding Falls. There's no pudding, and the falls close at NINE. The rest of the sign's TRUE.",
 		"Every house on this street faces the street. Nobody finds that suspicious but ME.",
 		"That mailbox gets emptied at four. By a man. Who won't say where he TAKES it.",
 		"There are eleven streetlights on Maple. Ten of them flicker in order. The other one's LOOKING at me.",
@@ -406,6 +412,11 @@ const EXPLAINS := {
 
 static var _rest: Array = [] # the rest of what he was saying
 static var _wait := 0.0
+static var _kept := -9 # the last frame that a scene had him talking to somebody (Story._keep_on). Then he only says what's in _rest
+
+
+static func kept() -> void: _kept = Engine.get_process_frames()
+static func _keeping() -> bool: return Engine.get_process_frames() - _kept < 3
 static var _all := {}
 static var _round := {} # what he's said since he last ran out
 
@@ -474,7 +485,8 @@ static func pick(g: Game, to: Person) -> Variant:
 ## While he's holding the button. `first` is the moment he presses it.
 static func go(g: Game, to: Person, dt: float, first: bool) -> void:
 	_wait -= dt
-	if not first and _wait > 0.0: return
+	if _wait > 0.0 and (not first or _keeping()): return # in short goes, it all adds up
+	if _rest.is_empty() and _keeping(): return
 	var line: String
 	if not _rest.is_empty(): line = _rest.pop_front()
 	else:

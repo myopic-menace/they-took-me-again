@@ -52,7 +52,7 @@ const DAYS := {
 		"town": {"Wanda": "It's PIE day? Sugar, I've been getting ready for that my whole life.", "Mom": "Pie day! Well, isn't that nice. There ought to be one for meatloaf.",
 			"Ms. Quill": "Pi Day, Mr. Plunkett. We have a book of it. It's just the digits. It's been borrowed twice. Both times by you.", "Regular Steve": "THREE POINT ONE FOUR. I KNOW THE REST. I AM TOLD IT IS NOT A THING TO SAY OUT LOUD."}},
 	"pat": {"note": "Wore green. It was the robe. It's always been a bit green.", "say": ["It's March seventeenth. Everybody's wearing green, and they PINCH you if you don't.", "It's a uniform. With a PENALTY. I've read about places like that."],
-		"town": {"Wanda": "Pie's green today, sugar. It's lime. It was lime yesterday as well.", "Mom": "You've got green on, that's lovely. ...No, hon, don't scratch it.",
+		"town": {"Wanda": "Pie's green today, sugar. It's lime. It was lime yesterday too.", "Mom": "You've got green on, that's lovely. ...No, hon, don't scratch it.",
 			"Sheriff Buckley": "I put green in the coffee, for St. Patrick's. It's gone gray. Don't drink it.", "Regular Steve": "TODAY EVERYBODY IS PRETENDING TO BE GREEN. I HAVE NEVER FELT SO RELAXED."}},
 	"fools": {"note": "Trusted nobody. So, a Tuesday.", "say": ["April first. The one day of the year they ADMIT they're lying to you.", "I don't believe anything until midnight. That's the rule. I also don't believe THAT."],
 		"town": {"Mom": "There's a spider on you! ...No there isn't. Oh, your FACE. No, there is, hold still.", "Wanda": "We're out of pie. ...April Fools, sugar! Breathe. BREATHE. It's right there.",
@@ -69,7 +69,7 @@ const DAYS := {
 			"Gus": "Cards are three dollars now. For a DAD.", "Regular Steve": "MY SON HAS GIVEN ME A TIE. I HAVE PUT IT WITH THE OTHERS. I DO NOT KNOW WHAT THEY ARE FOR, BUT THEY ARE FROM HIM."}},
 	"longday": {"note": "The longest day. I slept through the first half.", "say": ["June twenty first. It's the longest day of the YEAR.", "It isn't any longer. It's twenty four hours. It just doesn't get DARK. It's a mower salesman's CHRISTMAS."],
 		"town": {"Mom": "Longest day of the year! You could get some sun, hon. Just a bit. Just your hands.", "Wanda": "I've been on my feet since five, sugar. You don't have to tell ME it's the longest day.",
-			"Mrs. Hendershot": "Fifteen hours of daylight, Norbert. I've had to have a lie down. There's just so much to SEE.", "Regular Steve": "THE SUN IS STAYING LATE. I HAVE OFFERED IT A SNACK."}},
+			"Mrs. Hendershot": "Fifteen hours of daylight, Norbert. I've had to start a second pen. There's just so much to SEE.", "Regular Steve": "THE SUN IS STAYING LATE. I HAVE OFFERED IT A SNACK."}},
 	"saucer": {"note": "World UFO Day. Nobody else came. That we KNOW of.", "say": ["July second. World UFO Day. This is it. This is MY Christmas.", "Everybody looks up today. One day a year I'm not strange. I'm FESTIVE."],
 		"town": {"Mom": "Happy Saucer Day, sweetie! I got you a paper plate. You can draw the windows on.", "Wanda": "UFO Day, sugar? I've put an egg on the ceiling fan. That's about as good as I can do.",
 			"Sheriff Buckley": "World Swamp Gas Day. Same to you, son.", "Regular Steve": "THERE IS NOTHING UP THERE TODAY. I CALLED AHEAD. I MEAN, I LOOKED.",
@@ -104,7 +104,7 @@ const DAYS := {
 	"eve": {"note": "Christmas Eve. They put the lights up. I only MENTIONED it.", "say": ["My watch just beeped. It's December twenty fourth. It's Christmas EVE.", "The town's calendar says October. But the town's calendar's run by the TOWN.", "I trust the watch. It came out of a CEREAL box. It's got nothing to gain."],
 		"town": {"Mom": "Christmas Eve? Is it? Well, if your watch says so, sweetie. ...I'll get the boxes down. I'll call around and tell everybody.", "Wanda": "Your mom called, sugar. Christmas Eve, she says. I've put a hat on the pie.",
 			"Sheriff Buckley": "I hear it's Christmas Eve. I've put the lights on the car, son. They were already on the car. But now they're FESTIVE.", "Regular Steve": "IT IS THE NIGHT THE FAT MAN COMES DOWN THE PIPE. I HAVE LEFT HIM A SANDWICH AND A WAY OUT.",
-			"Mrs. Hendershot": "I had October down, Norbert. I've crossed it out. I used PEN. I hope you're sure.", "Kiran": "Dude, it's Christmas Eve? I haven't got anybody anything. ...Do you want a cable?",
+			"Mrs. Hendershot": "I had October down, Norbert. I've crossed it out. I used PEN. I hope you're sure.", "Kiran": "Dude, it's Christmas Eve? I haven't gotten anybody anything. ...Do you want a cable?",
 			"Dot": "Christmas Eve. That's when they all come in for batteries. I'd better find the batteries.", "Ms. Quill": "Merry Christmas Eve, Mr. Plunkett. You may talk at a normal volume. Until five.",
 			"Gus": "Cows know. They've gone all quiet.", "Brad": "Christmas Eve? It's nowhere near, bro. ...Okay, it's snowing. I can explain the snow. Give me a minute."}},
 	"xmas": {"note": "Christmas. There was one under the tree with my name on it.", "say": ["It's December twenty fifth. It's CHRISTMAS.", "I'm not getting excited. I'm thirty four. I'm just going to look under the tree. For SECURITY reasons."],
@@ -207,10 +207,11 @@ static func tell(g: Game, k: String) -> void:
 	await g.talk(day(k).say.map(func(w: String) -> Array: return ["Norb", w]))
 	if k in ["eve", "xmas"]:
 		var here := g.place
+		var town := here.key == "pudding"
 		g.lock()
-		if here.key == "pudding": await g.ui.fade(1.0, 0.6) # a whole town's snow doesn't come down between two steps
+		if town: await g.ui.fade(1.0, 0.6) # a whole town's snow doesn't come down between two steps
 		if is_instance_valid(here) and g.place == here: people(here)
-		if here.key == "pudding":
+		if town: # and that place may be gone by now
 			await g.get_tree().create_timer(0.4).timeout
 			await g.ui.fade(0.0, 0.9)
 		g.loose()
@@ -279,6 +280,7 @@ static func confetti(g: Game) -> void:
 
 ## Everybody has one thing to say about it.
 static func hello(s: Story, who: String) -> bool:
+	if not s.g.place.folk.has(who): return false # just gone home
 	if not told(): return false
 	var l: Dictionary = day(today()).town
 	if not l.has(who) or str(sub("said").get(who, "")) == date(): return false
@@ -324,7 +326,7 @@ static func put_out(p: Place, want: String) -> void:
 		return
 	for q: Array in LIGHTS: l.append(p.put("eaves", q[0], q[1], 0, {"w": q[2], "out": 0.42, "all": q[3]} if q.size() > 3 else {"w": q[2], "out": 0.42}, {"free": true, "y": 0.05}))
 	for q: Array in [[12.5, 34.08], [30.5, 34.08], [79.0, 35.4]]: l.append(p.put("wreath", q[0], q[1], 0, {}, {"free": true}))
-	p.put("bigtree", 95.2, 34.9, 0, {}, Places.u("rd_square", "The town tree", "They keep it in the fire station. It was up in nine MINUTES. They've been WAITING for somebody to say it.", {"free": true, "s": 1.5}))
+	p.put("bigtree", 92.0, 30.0, 0, {}, Places.u("rd_square", "The town tree", "They keep it in the fire station. It was up in nine MINUTES. They've been WAITING for somebody to say it.", {"free": true, "s": 1.5}))
 
 
 ## It lies on whatever faces up. (world.gdshader)

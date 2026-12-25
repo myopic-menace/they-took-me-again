@@ -25,7 +25,7 @@ const CASES := [
 		"stops": [
 			{"at": "@Mom", "place": "pudding", "hint": "Mom's in the kitchen. She's standing in front of the sink. With her arms out.", "talk": [["Mom", "Norbert, honey. Step away from the sink."], ["Norb", "I'm having my WASH."], ["Mom", "I know, hon. You've been having it since the summer. I've got a colander to do."], ["Norb", "PRESIDENTS washed in a basin."], ["Mom", "We've got a shower, hon. You haven't been near it for forty one days. I've done a chart."], ["Norb", "..."], ["Norb", "That's a very HIGH bar."], ["Mom", "There'll be no more tenders in this house till you've been in that shower."], [null, "thunder"], ["Norb", "...You wouldn't."], ["Mom", "It's bathing or it's bologna."]], "story": "sh_out"}],
 		"at": "pc", "place": "basement", "hint": "Write it up, on the computer, while I'm still warm. The world should know what's in there.", "talk": [["Norb", "I've been inside. I was in there for two HOURS. I've looked right up into the holes."], ["Norb", "So why have I been scared of it since I was TWELVE?"]],
-		"q": ["Something in the WATER", "It's the only room with no SCREEN", "The duck"], "right": 1,
+		"q": ["There's something in the WATER. It THINKS", "It's the only room with no SCREEN", "The duck"], "right": 1,
 		"wrong": ["I had it tested. It's water. The lab wrote \"PLEASE STOP\".", "", "The duck's been nothing but good to me."],
 		"after": [["Norb", "Everywhere else I've got something ON. The radio. The other radio. Forty tabs."], ["Norb", "You can't take a screen in there. I've tried. It's just you, and a noise, and everything you've ever SAID."], ["Norb", "And then I sort of... sang over it."], ["Norb", "..."], ["Norb", "I had four good ideas in there. FOUR. I had to write them in the steam."]],
 		"truth": "It isn't the water. It's the quiet. It's the one room in the house where there's nobody in there but me. He turned out to be all right. He's got a decent TENOR.", "end": "There was a dry cleaning ticket on the back of the bathroom door. \"ONE SUIT. LET OUT AT THE MIDDLE. READY TUESDAY. N.P.\" Whose SUIT?"},
@@ -210,7 +210,7 @@ func rematch() -> void:
 	Flyer.tell("tub", {"n": roundi(sum * 100)})
 	Sound.play("win" if sum > was else "good")
 	g.ui.toast("Clean: %d out of 300" % roundi(sum * 100), "My best EVER. Somebody should be told." if sum > was else "Best: %d. I left a bit behind the ears." % roundi(was * 100), UI.AMBER)
-	g.bark(Fresh.of(["I SQUEAK. Listen. I squeak!", "I smell of a small pink shell. It's very DIGNIFIED.", "I'm pruney. I've got the hands of a WIZARD.", "I had another idea in there. It's gone. It was about HATS."]))
+	g.bark(Fresh.of(["I SQUEAK. Listen. I squeak!", "I smell like a small pink shell. It's very DIGNIFIED.", "I'm pruney. I've got the hands of a WIZARD.", "I had another idea in there. It's gone. It was about HATS."]))
 	G.save()
 
 
@@ -266,7 +266,7 @@ func _steps() -> Array:
 	{"id": "sh_wind", "aside": true, "no_cases": true, "place": "pudding", "spot": "living", "turn": 90.0, "hour": 18.0, "goal": "Get into the kitchen", "sub": "There's a plate on the table. I can hear it COOLING. She can't see me. It isn't her EYES I'm worried about. I've got Dad's aftershave on.", "at": "table", "need": ["sh_caught"],
 		"run": func() -> void:
 			g.ui.fade(0.0, 0.7)
-			await talk([[MOM, "I'm only popping these on the side. For nobody."], ["Norb", "Tenders. She's made TENDERS."], ["Norb", "And I don't NEED a shower. I found Dad's old aftershave. \"Stag At Dusk.\" It said to use a dab. I did a dab on EVERYTHING."], ["Norb", "I can do this. I'm silent. I'm a SHADOW. ...I'm a shadow with a stag in it."]]),
+			await talk([[MOM, "I'm only setting these on the counter. For nobody."], ["Norb", "Tenders. She's made TENDERS."], ["Norb", "And I don't NEED a shower. I found Dad's old aftershave. \"Stag At Dusk.\" It said to use a dab. I did a dab on EVERYTHING."], ["Norb", "I can do this. I'm silent. I'm a SHADOW. ...I'm a shadow with a stag in it."]]),
 		"on": {
 			"@Mom": func() -> void: await talk([[MOM, "I'm not looking, hon. I don't need to look."]]),
 			"table": func() -> void:
@@ -330,7 +330,7 @@ func _steps() -> Array:
 			"@Ms. Quill": func() -> void: await talk([["Ms. Quill", "It was very loud, Norbert. I didn't shush it."]]),
 			"@Kiran": func() -> void: await talk([["Kiran", "Dude. Do you take REQUESTS?"]]),
 			"@Mrs. Hendershot": func() -> void:
-				await talk([["Mrs. Hendershot", "\"October. Norbert. Eleven songs.\" I've had to start a new page."], ["Mrs. Hendershot", "Do the one about the moon again, dear."], ["Norb", "That was PRIVATE. That was for the DUCK."], [MOM, "Your dad used to sing in there. I'd do my crossword."], ["Norb", "..."], ["Norb", "Did you finish it?"], [MOM, "All but one."], ["Norb", "\"Long overdue.\" Six letters. It's SHOWER, mother."], [MOM, "So it is."], [null, "cheer"], [MOM, "There's tenders on the side. I made double."]])
+				await talk([["Mrs. Hendershot", "\"October. Norbert. Eleven songs.\" I've had to start a new page."], ["Mrs. Hendershot", "Do the one about the moon again, dear."], ["Norb", "That was PRIVATE. That was for the DUCK."], [MOM, "Your dad used to sing in there. I'd do my crossword."], ["Norb", "..."], ["Norb", "Did you finish it?"], [MOM, "All but one."], ["Norb", "\"Long overdue.\" Six letters. It's SHOWER, mother."], [MOM, "So it is."], [null, "cheer"], [MOM, "There's tenders on the counter. I made double."]])
 				s.done("sh_done")},
 		"after": func() -> void:
 			box()["beaten"] = true
@@ -796,7 +796,9 @@ class Spray extends Mini:
 			_man(a + me + Vector2(0, 40))
 			draw_rect(Rect2(a + me + Vector2(-21, -48), Vector2(42, 22)), UI.GREEN, false, 2)
 			for i in lather: draw_circle(a + me + Vector2(-16 + i * 16, 4), 11, Color(1, 0.92, 0.97, 0.95))
-		if lather == 3 and not ended: middle(a + me + Vector2(0, -62), "SCRUB!", 26, Color("ffc8e0"), Kit.bold)
+		if lather == 3 and not ended:
+			draw_rect(Rect2(a + me + Vector2(-58, -86), Vector2(116, 32)), Color(0.1, 0.08, 0.14, 0.9))
+			middle(a + me + Vector2(0, -62), "SCRUB!", 26, Color("ffc8e0"), Kit.bold)
 		if scrub > 0.0: draw_arc(a + me, (1.1 - scrub) * 420.0, 0, TAU, 50, Color(1, 0.85, 0.93, scrub), 22)
 		var b := Rect2(a + Vector2(300, 30), Vector2(330, 16)) # how much of it there is left
 		draw_rect(b, Color("2a1416")); draw_rect(Rect2(b.position, Vector2(330.0 * (1.0 - layer / 5.0), 16)), Color("c83a4a"))

@@ -23,7 +23,7 @@ const AGENT := "Agent Taupe"
 const GUARDED := "Gate Guard"
 const ROOM := ["A MOP CLOSET", "A ROOM FOR TIRED HUSBANDS", "THE COUNTY'S SMALLEST MUSEUM"]
 const POLES := [[13.4, 36.4], [41.6, 36.6], [61.0, 36.6], [84.6, 36.4], [100.6, 36.6]]
-const TORN := ["\"THE SHERIFF IS A HOLOGRAM.\" He's not. I've been hugged by him.", "\"WAKE UP, PUDDING FALLS.\" They ARE awake. They're all helping. In their SLIPPERS.", "\"THEY WALK AMONG US.\" They do. One of them's holding my LADDER.", "\"HAVE YOU SEEN THIS LIGHT?\" Yes. I've been IN that light. It's quite warm.", "\"NOBODY LISTENS TO NORB.\" ...I'll keep this one. It's out of date."]
+const TORN := ["\"THE SHERIFF IS A HOLOGRAM.\" He's not. I've been hugged by him.", "\"WAKE UP, PUDDING FALLS.\" They ARE awake. They're all helping. In their SLIPPERS.", "\"THEY WALK AMONG US.\" They do. One of them's holding my LADDER.", "\"HAVE YOU SEEN THIS LIGHT?\" Yes. I've been IN that light. It's very warm.", "\"NOBODY LISTENS TO NORB.\" ...I'll keep this one. It's out of date."]
 const JOBS := [["cu_j_ship", "Hide the flying saucer", "Glorna parked by the Sheriff's. It's forty feet of SAUCER. It's got its hazards on.", "cu_ship"], ["cu_j_steve", "Teach Regular Steve to be regular", "He's outside his house. He's been practicing BLINKING.", "@Regular Steve"], ["cu_j_wigs", "Do something about the tourists", "There are three of them in the diner. They've got five more eyes than they SHOULD.", "@Vleem"], ["cu_j_poles", "Take down all my posters", "Five poles. Years of work. I used the GOOD tape.", "cu_pole"]]
 const TAPES := ["\"The Brim: A History\", by me. Four hours", "Mom's answering machine, 1994 to now", "Zib opening a box. There's nothing in it"]
 
@@ -125,12 +125,18 @@ func _clear() -> void:
 		if id.begins_with("cu_"): g.place.remove(id)
 
 
+func _got_the_key() -> void:
+	s.now["goal"] = "Swap the tape in the editing trailer"
+	s.now["sub"] = "It's the blue one. \"REALITY IN PROGRESS.\" Not on MY watch."
+
+
 func _night_lot() -> void:
 	if G.place != "lot": return
 	for n: String in g.place.folk.keys(): g.place.drop(n)
 	_put(MIKE, 25.4, 31.2, 0, "asleep")
 	if G.did("cu_keyed"): g.place.unlock("tv_d_edit")
 	if s.now.id == "cu_sneak":
+		if G.did("cu_keyed"): _got_the_key()
 		g.guard(GUARDED, GUARDED, [Vector3(22, 0, 15.4), Vector3(48, 0, 15.4), Vector3(48, 0, 18.4), Vector3(22, 0, 18.4)], {"speed": 1.4})
 		g.guard("Other Gate Guard", GUARDED, [Vector3(42, 0, 27.0), Vector3(42, 0, 36.0), Vector3(54, 0, 36.0), Vector3(54, 0, 27.0)], {"speed": 1.5})
 
@@ -152,9 +158,10 @@ func _steps() -> Array:
 		"cast": func() -> void:
 			if G.place != "basement": return
 			for n: String in g.place.folk.keys(): g.place.drop(n)
-			for q: Array in [["Mom", 9.0, 6.8, 250], ["Zib", 7.2, 3.4, 200], ["Sheriff Buckley", 10.4, 5.0, 250], [AGENT, 8.8, 4.6, 230], ["Regular Steve", 10.6, 7.6, 230]]: _put(q[0], q[1], q[2], q[3]),
+			for q: Array in [["Mom", 7.5, 6.5, 230], ["Zib", 7.5, 4.0, 270], ["Sheriff Buckley", 4.6, 3.5, 30], [AGENT, 6.2, 3.1, 340], ["Regular Steve", 3.3, 4.9, 90]]: _put(q[0], q[1], q[2], q[3]),
 		"run": func() -> void:
 			g.lock()
+			g.cam(Vector3(5.9, 0, 5.7), 7.5) # all of them, in a ring
 			g.ui.fade(0.0, 0.9)
 			await g.wait(1.0)
 			await say("Norb", "Everything I've ever told anybody has to be NOT TRUE. By nine o'clock tomorrow.")
@@ -167,10 +174,11 @@ func _steps() -> Array:
 			await say("Zib", "I've never been in a cover-up. Is there a uniform? Can it have a SASH?")
 			await say("Norb", "First thing. When he opens that door, he's got to see SOMETHING. What's behind Lane Thirteen?")
 			g.hush()
+			g.cam_back()
 			g.loose(),
 		"on": {
 			"@Mom": func() -> void: await talk([["Mom", "There's egg, and there's ham. The ones with no crusts are for the government."]]),
-			"@Zib": func() -> void: await talk([["Zib", "He's really here? Rex VERITY? We get him on channel nine. It's all a bit late, but we get him."], ["Norb", "You can't meet him, Zib."], ["Zib", "No. I know. No. ...Is he tall?"]]),
+			"@Zib": func() -> void: await talk([["Zib", "He's really here? Rex VERITY? We get him on channel nine. It's all a little late, but we get him."], ["Norb", "You can't meet him, Zib."], ["Zib", "No. I know. No. ...Is he tall?"]]),
 			"@Sheriff Buckley": func() -> void: await talk([["Sheriff Buckley", "I've closed the road. I put my four cones out."]]),
 			"@" + AGENT: func() -> void: await talk([[AGENT, "A good lie is beige, Norbert. Nobody's ever picked up a beige thing to see what's under it."]]),
 			"@Regular Steve": func() -> void: await talk([["Regular Steve", "IF I AM FOUND OUT, YOU MAY HAVE MY LAMPS."], ["Norb", "You're not going to be found out, Steve."], ["Regular Steve", "YOU MAY HAVE TWO NOW."]]),
@@ -225,8 +233,7 @@ func _steps() -> Array:
 				await talk([[MIKE, "Mmf. ...B flat."], ["Norb", "He's DREAMING in it."], [null, "key"]])
 				G.flags["cu_keyed"] = true
 				g.place.unlock("tv_d_edit")
-				s.now["goal"] = "Swap the tape in the editing trailer"
-				s.now["sub"] = "It's the blue one. \"REALITY IN PROGRESS.\" Not on MY watch."
+				_got_the_key()
 				g.ui.goal(s.now.goal, s.now.sub),
 			"tv_edit": func() -> void:
 				if not G.did("cu_keyed"):
@@ -270,7 +277,7 @@ func _steps() -> Array:
 			"@Wanda": func() -> void: await talk([["Wanda", "I'm bowling, hon. This is me, bowling. Which end do you hold?"]]),
 			"@Mom, bowling": func() -> void: await talk([["Mom, bowling", "Glorna's gone out the back way, with the tray bake. She says break a leg. I said they don't mean it."]]),
 			"@Regular Steve": func() -> void: await talk([["Regular Steve", "\"FINE.\""], ["Norb", "I haven't asked you anything yet."], ["Regular Steve", "\"AND YOURSELF?\""], ["Norb", "You're doing GREAT."]]),
-			"@" + PAM: func() -> void: await talk([[PAM, "Somebody swapped my tape. I watched all of it. I couldn't stop."], ["Norb", "...Was it GOOD?"], [PAM, "I've had the best sleep of my life."]]),
+			"@" + PAM: func() -> void: await talk([[PAM, "Somebody swapped my tape. I watched all of it. I couldn't stop."], ["Norb", "...Was it good?"], [PAM, "I've had the best sleep of my life."]]),
 			"@" + MIKE: func() -> void: await talk([[MIKE, "I dreamed about a cat. It had sandals on."]]),
 			"@" + REX: _dull},
 		"after": func() -> void:
@@ -469,7 +476,8 @@ func _dull() -> void:
 	g.hush()
 	Sound.play("door")
 	var z := _put("Zib", 78.4, 60.6, 180)
-	await g.walk(z, Vector3(77.6, 0, 58.4), 1.6)
+	await g.walk(z, Vector3(78.2, 0, 54.5), 1.9) # right through the middle of them, to where the something was supposed to be
+	z.turn(deg_to_rad(0), true)
 	await say("Zib", "Um. Mr. Verity?")
 	await say("Norb", "Zib. NO.")
 	g.face(g.place.folk[REX], z)

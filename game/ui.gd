@@ -583,6 +583,10 @@ func line_done() -> bool:
 
 ## `first` is the one that's picked out to begin with.
 func ask(options: Array, first := 0) -> void:
+	if not talk.visible and Engine.get_process_frames() - _hushed > 3: # it's not an answer to anybody, so nobody's last words are over it
+		_set_face(G.hero)
+		talk_name.text = ""
+		talk_text.text = ""
 	_asking = true
 	_asked_at = Time.get_ticks_msec()
 	_options = options
@@ -666,7 +670,11 @@ func note(lines: Array, ringed := -1) -> void:
 	notes.reset_size()
 
 
+var _hushed := -9 # the frame the box was last put away in
+
+
 func hush() -> void:
+	if talk.visible: _hushed = Engine.get_process_frames()
 	talk.visible = false
 	notes.visible = false
 	_asking = false
@@ -831,6 +839,12 @@ func bark(who: Node3D, text: String, c := TEXT, lift := 2.05) -> void:
 	var most := 540.0 if Settings.large else 420.0
 	l.custom_minimum_size.x = long if long <= most else minf(most, long / ceilf(long / (most - 20.0)) * 1.1 + 20.0) # lines about as long as each other, not one word left over
 	barks.append([who, l, (1.6 + text.length() * 0.062) * linger(), lift])
+
+
+## Nobody says two things at once: what was over their head goes when they start on a line of their own.
+func unbark(who: Node3D) -> void:
+	for b: Array in barks:
+		if b[0] == who: b[2] = minf(b[2], 0.25)
 
 
 ## How long what isn't waited for stays up. Unhurried is for everything, not only for talks.

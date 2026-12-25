@@ -43,7 +43,7 @@ static func lake(p: Place) -> void:
 static func _water(p: Place) -> void:
 	p.put("dockposts", 26.0, 15.0, 0, {}, {"free": true})
 	p.put("rowboat", 22.7, 16.4, 12, {}, u("rowboat", "Rowboat", "\"THE UNSINKABLE III\".", {"reach": 2.7, "free": true}))
-	p.put("swanboat", 30.6, 15.4, 200, {}, {"free": true})
+	p.put("swanboat", 29.0, 16.6, 200, {}, u("lakeswan", "Swan boat", "\"FOUR DOLLARS. SHE PULLS TO THE LEFT.\" She's got one eye on me. I can't see what the OTHER one's doing.", {"reach": 3.0, "free": true}))
 	p.put("swanboat", 33.2, 12.6, 160, {"c": "e8a8c0"}, {"free": true})
 	p.put("dessie", 10.6, 7.4, 60, {}, {"free": true})
 	for q: Array in [[6.0, 13.0], [15.6, 14.8], [33.4, 6.8], [22.0, 4.6]]:
@@ -103,7 +103,7 @@ static func _grove(p: Place) -> void: # men in hats meet here
 		var a := i * TAU / 9.0 + 0.35
 		p.put("monolith", 14.0 + cos(a) * 5.2, 37.6 + sin(a) * 4.6, rad_to_deg(-a) + 90, {"n": i})
 	p.put("brimstone", 14.0, 37.4, 0, {}, u("brimstone", "The Brim Stone", "A stone hat. Five feet across. The brim's been rubbed smooth. By HUNDREDS of hands. Or one very nervous man.", {"reach": 2.2}))
-	p.put("snacktable", 8.4, 41.4, 0, {}, u("snacktable", "Something under a sheet", "A long table, with a black sheet on it. It's the size of a PERSON. It smells of... barbecue.", {"reach": 1.9}))
+	p.put("snacktable", 8.4, 41.4, 0, {}, u("snacktable", "Something under a sheet", "A long table, with a black sheet on it. It's the size of a PERSON. It smells like... barbecue.", {"reach": 1.9}))
 	for q: Array in [[9.4, 34.0], [18.6, 34.0], [18.8, 41.0], [9.8, 42.6]]:
 		p.put("torchpole", q[0], q[1], 0, {}, {})
 	p.put("hatstump", 11.6, 31.0, 0, {}, u("hatstump", "Hat on a stump", "A fedora. On a stump. In the WOODS. It's a real felt. It's been BRUSHED.", {"reach": 1.7}))

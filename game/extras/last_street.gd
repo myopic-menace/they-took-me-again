@@ -29,7 +29,7 @@ const OUT := {
 }
 
 const FACTS := [
-	"There WAS a sea here. Eighty million years ago, right down the middle of the country. It LEFT. Nobody's ever asked why.",
+	"There WAS a sea here. Eighty million years ago, right down the middle of the country. It LEFT. There wasn't even a NOTE.",
 	["@Bernard", "The first famous lighthouse stood for fifteen hundred years, Bernard. It took three EARTHQUAKES to talk it out of it."],
 	["@Man On The Pier", "Some fish can climb trees. So you're not in the wrong place. You're EARLY."],
 	["@Woman In Flippers", "Frogs drink through their skin. You could just STAND there, and see."],
@@ -421,7 +421,7 @@ static func _dig(s: Story, id: String) -> void:
 		g.bark("I've had what's under THIS beach. I'm leaving the rest for the public." if q[4] == "" else "It's somebody's day at the beach. It's been going since 1962.")
 		return
 	if not num("bottle"):
-		g.bark(["It's a nice bit of sand. I'd need a REASON to dig in it.", "I could dig. I've got the hands for it. I haven't got the EVIDENCE."][num("n_" + id) % 2] if q[4] != DIGS[1][4] else "It's got a moat. It's got a flag. It's got better windows than MINE.")
+		g.bark(["It's a nice bit of sand. I'd need a REASON to dig in it.", "I could dig. I've got the hands for it. I don't have the EVIDENCE."][num("n_" + id) % 2] if q[4] != DIGS[1][4] else "It's got a moat. It's got a flag. It's got better windows than MINE.")
 		return
 	Sound.play("rustle")
 	if q[4] != "":
@@ -615,6 +615,7 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 		"es_dig":
 			m.size = v(0, 0, 0)
 			var sand := Color("d8c08a")
+			m.swept(v(0, 0.004, 0), 2.1, 1.6)
 			if int(o.get("dug", 0)) > 0:
 				m.cyl(v(0, 0.008, 0), 0.5, 0.42, 0.012, Color("7a6440"), 12, 0, 16)
 				m.ball(v(0.55, 0.02, 0.1), v(0.35, 0.22, 0.32), sand, 12).ball(v(-0.5, 0.02, -0.2), v(0.25, 0.13, 0.22), sand, 12)

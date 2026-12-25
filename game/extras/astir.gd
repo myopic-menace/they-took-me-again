@@ -19,7 +19,7 @@ const ROWS := [
 		{"a": "A casserole dish, with a plant in it. There's a label. \"PROPERTY OF {b}.\" It's been written over ANOTHER label.", "b": "It's the dish. It's in {a}'s own recycling. The ribbon's still ON.", "n": "The dish. It's in the bushes. A goose is SITTING in it. He looks settled."},
 		"They're sharing it. It goes back and forth on Sundays."],
 	["wave", "the wave", "I waved at {b}. A FULL wave. From the shoulder. And I got nothing.", "I nodded! I had both hands full. It was a really BIG nod.", "Somebody waved, and somebody didn't. That's how WARS start.",
-		{"a": "A diary page, in the grass. \"Saw {a}. Pretended to be a HEDGE.\" It's signed. It's {b}'s.", "b": "It's a photo, from the Post. That's {b}, in the back. That's the biggest nod I've ever SEEN. There's motion blur.", "n": "It's a shop dummy, in a coat like {b}'s. Somebody's left it by the road. {a} waved at a DUMMY."},
+		{"a": "A diary page, in the grass. \"Saw {a}. Pretended to be a HEDGE.\" It's signed. It's {b}'s.", "b": "It's a photo, from the Post. That's {b}, in the back. That's the biggest nod I've ever SEEN. There's motion blur.", "n": "It's a store dummy, in a coat like {b}'s. Somebody's left it by the road. {a} waved at a DUMMY."},
 		"They wave at each other now. It's gone too far. They can't STOP."],
 	["park", "the parking space", "That's my space. Everybody knows it's my space. {b} was in it for ELEVEN MINUTES.", "There's no name on it. I looked. I looked for a name for eleven minutes.", "It's about a space. I don't think it's about the space.",
 		{"a": "There's a name on it. It's under a leaf. It says \"{a}\". The leaf's been TAPED DOWN.", "b": "I've measured it. This isn't the space. {a}'s space is the NEXT one over.", "n": "It's not a parking space. It's a loading bay for the library. They've BOTH got a ticket."},
@@ -27,7 +27,7 @@ const ROWS := [
 	["recipe", "the secret ingredient", "{b} made my gravy. MY gravy. I never told anybody what's in it, and there it WAS.", "It's my grandmother's recipe. It says so. It's got her thumb on it.", "It's nutmeg. Everybody KNOWS it's nutmeg. Don't say I said.",
 		{"a": "A recipe card, in {b}'s writing. \"{a}'s gravy. LISTENED THROUGH THE WALL.\"", "b": "It's a very old card. There's a thumbprint in gravy, and it's dated 1931. {b}'s telling the TRUTH.", "n": "It's the back of a bouillon cube box. It's the same recipe. It's on EVERY box."},
 		"They're making it together. It's got twice as much nutmeg in it. I can't feel my TEETH."],
-	["noise", "the noise", "There's a noise, from {b}'s. At night. It goes \"wub\".", "That's not me. I hear it as well. I thought it was {a}.", "Wub? No. It's more of a \"wob\".",
+	["noise", "the noise", "There's a noise, from {b}'s. At night. It goes \"wub\".", "That's not me. I hear it too. I thought it was {a}.", "Wub? No. It's more of a \"wob\".",
 		{"a": "It's a receipt. {b} bought a TUBA. In the SALE.", "b": "It's a washing machine, with one shoe in it. It's {a}'s shoe.", "n": "It's a frog. He's in the drain. The drain makes him sound like a much bigger FROG."},
 		"They've agreed on ten o'clock. After that it's got to be a \"wib\"."],
 	["birthday", "the birthday", "It was my birthday. {b} said, \"Oh, is it?\" And then walked OFF.", "I walked off to get the CAKE. And when I came back, there was nobody there.", "I signed a card. I don't know whose it was. I put \"Sorry\", to be safe.",
@@ -61,7 +61,7 @@ const ROWS := [
 
 ## How each of them starts. m: they're cross. d: it wasn't them. g: it's sorted out. b: he got it wrong. t: which way of telling the truth they can take.
 const VOICE := {
-	"Mrs. Hendershot": {"m": ["I'm not one to gossip, Norbert. Get a pen."], "d": ["I know what's being said. I've a log of who's been saying it."], "g": ["Well. I've written it down. In the GOOD column."], "b": ["I've got you down as \"unreliable\", Norbert. In ink."], "t": 2},
+	"Mrs. Hendershot": {"m": ["I'm not one to gossip, Norbert. Get a pen."], "d": ["I know what's being said. I've got a log of who's been saying it."], "g": ["Well. I've written it down. In the GOOD column."], "b": ["I've got you down as \"unreliable\", Norbert. In ink."], "t": 2},
 	"Sheriff Buckley": {"m": ["Off the record, son."], "d": ["I've investigated myself. I'm clean."], "g": ["Case closed. That's two I've had."], "b": ["That's a false report, son. I've got a form for that. I've got a LOT of that form."], "t": 0},
 	"Ms. Quill": {"m": ["I'll say this quietly, Mr. Plunkett. But I'll be saying it with FORCE."], "d": ["I believe you'll find I have a receipt."], "g": ["I've stamped it \"RESOLVED\". I've been wanting to use that one."], "b": ["I'd look that up again, if I were you. Under \"H\". For \"HASTY\"."], "t": 2},
 	"Kiran": {"m": ["Hey, man. I'm not mad. I'm, like, next door to mad."], "d": ["Whoa. Okay. That's not how it went."], "g": ["Aw, man. That's a weight off. That's, like, a whole microwave off."], "b": ["Dude. That was a LOT to say to a person. If it's wrong."], "t": 1},
@@ -374,7 +374,7 @@ static func use(s: Story, id: String) -> bool:
 # ================================================================ talking
 
 static func hello(s: Story, who: String) -> bool:
-	if not on() or who not in FOLK + Hours.MORE or s.g.place.key != "pudding" or not s.cases_open(): return false
+	if not on() or who not in FOLK + Hours.MORE or s.g.place.key != "pudding" or not s.cases_open() or not s.g.place.folk.has(who): return false
 	var g := s.g
 	var p: Person = g.place.folk[who]
 	var n := num("turn")
@@ -428,7 +428,7 @@ static func chat(s: Story, who: String) -> Array:
 static func missed(s: Story) -> void:
 	var l := _list("log").duplicate()
 	_list("log").clear()
-	var says: Array = [["Mrs. Hendershot", Fresh.of(["I've a page and a half for you, Norbert.", "It's all here. In order of how much I minded.", "Sit down. I've used a new pen."])]]
+	var says: Array = [["Mrs. Hendershot", Fresh.of(["I've got a page and a half for you, Norbert.", "It's all here. In order of how much I minded.", "Sit down. I've used a new pen."])]]
 	for t: String in l: says.append(["Mrs. Hendershot", t])
 	says.append(["Norb", Fresh.of(["And NOBODY told me?", "You could run a COUNTRY.", "I was out for ten MINUTES."])])
 	await s.g.talk(says)
@@ -478,9 +478,9 @@ static func guess(s: Story, q: Dictionary, who: String) -> void:
 	if ["a", "b", "n"][i] == q.why:
 		q["clue"] = true
 		box()["furnished"] = -1
-		await g.talk([["Norb", "I've no evidence. I've just got a FEELING. It's in the hat."], [who, "..."], [who, "You know, that would make sense. Have you got anything to back it up?"], ["Norb", fill(_row(q.id)[5][q.why], q.a, q.b)], ["Norb", "...I had it in my POCKET. The whole TIME."]])
+		await g.talk([["Norb", "I haven't got any evidence. I've just got a FEELING. It's in the hat."], [who, "..."], [who, "You know, that would make sense. Have you got anything to back it up?"], ["Norb", fill(_row(q.id)[5][q.why], q.a, q.b)], ["Norb", "...I had it in my POCKET. The whole TIME."]])
 		return
-	await g.talk([["Norb", "I've no evidence. I've just got a FEELING. It's in the hat."], [who, VOICE[who].b[0]]])
+	await g.talk([["Norb", "I haven't got any evidence. I've just got a FEELING. It's in the hat."], [who, VOICE[who].b[0]]])
 	nudge(who, -1)
 	Sound.play("bad")
 	g.ui.toast("That wasn't it", "%s will remember that. There's evidence in town, and it doesn't guess." % who, Color("ff8a7a"))

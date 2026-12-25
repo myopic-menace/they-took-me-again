@@ -84,14 +84,14 @@ const SAYS := {
 	"cv_court_out": ["The courthouse", 2.6, ["People sit on those steps with a folder and look at their SHOES. I brought a folder once, to fit in.", "\"JUSTICE FOR ALL, 9 TO 12.\" I'm a two o'clock person. There's nothing for me here.", "I got a jury letter once. I wrote back forty pages. They wrote back one WORD."]],
 	"cv_court_jail": ["The lockup", 2.2, ["It's the county's. The Sheriff's got one cell. They've got a whole ROW. He's never said he's jealous.", "The windows are nine feet up. You can't see out. You can't see IN. That's just a wall with ideas."]],
 	"cv_court_park": ["No parking", 1.6, ["\"NO PARKING. THIS MEANS THE JUDGE.\" There's oil on the ground. There's a LOT of oil.", "It's the only sign in town with a second sign under it. The second one says \"REALLY\"."]],
-	"cv_fire_out": ["The fire engine", 3.4, ["That's the engine. It's got a hose, a bell, and a hatchet. It hasn't got any FIREMEN. Upper Pudding's got the fireman. She's got a bicycle.", "It's got its nose out the door, like a dog in a car. It wants to GO.", "\"STATION 1.\" There isn't a two. I've asked where two IS. They said, \"What two?\""]],
+	"cv_fire_out": ["The fire engine", 3.4, ["That's the engine. It's got a hose, a bell, and a hatchet. It doesn't have any FIREMEN. Upper Pudding's got the fireman. She's got a bicycle.", "It's got its nose out the door, like a dog in a car. It wants to GO.", "\"STATION 1.\" There isn't a two. I've asked where two IS. They said, \"What two?\""]],
 	"cv_fire_tower": ["The tall bit", 2.2, ["That's for drying the hoses. Forty feet of tower, for LAUNDRY. And they call ME odd.", "You could see my house from up there. You could see everybody's. They SAY it's hoses."]],
 	"cv_hosp_out": ["The ambulance", 2.6, ["It says \"OW\" on it. Not \"AMBULANCE\". They had to pay by the LETTER.", "There's a plaid blanket in it. And a very small second blanket. I think they do cats."]],
 	"cv_hosp_dark": ["The way to the rooms", 2.4, ["It's lights out down there. People are getting BETTER. I'm going to stand here and be quiet about it.", "I was in there once, for a night. They woke me up at 5 a.m. to give me gelatin. I've never felt so LOOKED after."]],
 	"cv_hosp_eyes": ["An eye chart", 1.8, ["E. F, P. T, O, Z. ...It's not a WORD. I've had people on it for years.", "I can read the bottom line. It says \"PRINTED IN OHIO\"."]],
 	"cv_hosp_mag": ["Magazines", 1.6, ["The newest one's from 1994. \"WILL COMPUTERS CATCH ON?\" The crossword's done. In GREEN.", "\"TEN SIGNS YOU MAY BE A HYPOCHONDRIAC.\" I've got nine. I'm not WORRIED about nine."]],
 	"cv_bus_board": ["Departures", 2.2, ["\"9. ROUTE 9. LEAVES FROM: NOT HERE.\" At least they're HONEST.", "There's room for twelve buses on it. They've used one line. The rest is places they don't want us to GO."]],
-	"cv_bus_spares": ["The spare buses", 3.2, ["They're both the Number 9. Neither of them's the one I GET. So there's THREE nines. That's twenty seven.", "They've got cobwebs on the wheels. The spider's got a bus. I haven't got a BUS."]],
+	"cv_bus_spares": ["The spare buses", 3.2, ["They're both the Number 9. Neither of them's the one I GET. So there's THREE nines. That's twenty seven.", "They've got cobwebs on the wheels. The spider's got a bus. I don't have a BUS."]],
 	"cv_bus_clock": ["Two clocks", 1.8, ["\"HERE.\" \"THERE.\" They say the same time. So where's THERE?", "The one that says \"THERE\" has moved. By a minute. I'm writing down which MINUTE."]],
 	"cv_rec_board": ["Bulletin board", 1.8, ["\"MONDAY: KAYAK, DRY. THURSDAY: PEOPLE WHO DON'T LIKE GROUPS. SATURDAY: OWLS.\" That's three things I'd nearly go to.", "\"LOST: ONE YOGA. IF FOUND, STAY CALM.\"", "\"BEGINNERS' YODELING HAS MOVED. FURTHER AWAY.\""]],
 	"cv_rec_kayak": ["A kayak, for beginners", 2.2, ["It's a rowboat. On a floor. There's tape around it, where the lake would be.", "Somebody's put a rubber fish by it. For the REALISM."]],
@@ -550,7 +550,7 @@ static func use(s: Story, id: String) -> bool:
 		if not TALK.has(who): return false
 		if who == "Roberta" and num("number") > 0 and _up(): await _form(s)
 		else:
-			await g.talk(TALK[who][num("t_" + who) % TALK[who].size()])
+			await g.talk(Regulars.says(who, TALK[who], int(num("t_" + who)) + 1))
 			box()["t_" + who] = num("t_" + who) + 1
 		return true
 	if id == "cv_hall_number":
@@ -624,7 +624,7 @@ static func robot(g: Game) -> void:
 				if not p.folk.has(who):
 					bad.call("nobody's in at " + id)
 					continue
-				for n in TALK[who].size() + 1: await s.use("@" + who)
+				for n in Regulars.turns(who, TALK[who]) + 1: await s.use("@" + who)
 			if i.hours[1] - i.hours[0] >= 24: continue
 			g.set_hour(fposmod(i.hours[1] + 0.5, 24.0), true)
 			_see_to(p, id, in_)

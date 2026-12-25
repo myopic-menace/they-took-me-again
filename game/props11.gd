@@ -350,12 +350,15 @@ class Ride extends Node3D:
 			for i in 12:
 				var c := Kit.Mesher.new()
 				var col: Color = [Color("d84a4a"), Color("4a8ad8"), Color("e8b83a"), Color("5ab07a")][i % 4]
-				c.soft(Vector3(0, -0.95, 0), Vector3(1.0, 0.5, 0.95), 0.14, col).cyl(Vector3(0, -0.15, 0), 0.72, 0.08, 0.32, col.lightened(0.15), 0, 0, 10).bar(Vector3(0, 0, -0.6), Vector3(0, 0, 0.6), 0.05, Color("d8d4c8"))
+				c.soft(Vector3(0, -0.95, 0), Vector3(1.0, 0.5, 0.95), 0.14, col).bar(Vector3(0, 0, -0.6), Vector3(0, 0, 0.6), 0.05, Color("d8d4c8"))
 				for x: float in [-0.4, 0.4]: c.bar(Vector3(x, -0.75, 0), Vector3(x, -0.1, 0), 0.03, Color("d8d4c8"))
 				if i == 8: c.say(Vector3(0, -0.95, 0.5), Vector3.ZERO, "9", 0.5, Color.WHITE)
 				var n := Node3D.new()
 				var made := Kit.show(c.done())
 				n.add_child(made)
+				var lid := Kit.show(Kit.Mesher.new().cyl(Vector3(0, -0.15, 0), 0.72, 0.08, 0.32, col.lightened(0.15), 0, 0, 10).done())
+				lid.name = "roof"
+				n.add_child(lid)
 				for t: Array in c.texts: n.add_child(Kit.label(t[0], t[1], t[2], t[3], t[4]))
 				r.add_child(n)
 				r.seats.append(n)
@@ -401,3 +404,25 @@ class Ride extends Node3D:
 		p.scale = Vector3.ONE * 0.62
 		seats[car].add_child(p)
 		riders.append(p)
+
+	## Two people take a car up for a talk, near the top, with its roof off so they can be seen. What the camera should follow.
+	func board(who: Array, car: int) -> Node3D:
+		rim.rotation.z = TAU * 0.16 - car * TAU / seats.size()
+		seats[car].get_node("roof").visible = false
+		speed = 0.04
+		for i in who.size():
+			seat(who[i], car, -1.0 if i == 0 else 1.0)
+			riders[-1].position.y = -1.08
+		var under := Node3D.new()
+		under.position.y = -1.7
+		seats[car].add_child(under)
+		return under
+
+	## Everybody in a car gets off.
+	func empty(car: int) -> void:
+		seats[car].get_node("roof").visible = true
+		speed = 0.22
+		for p in riders.duplicate():
+			if p.get_parent() == seats[car]:
+				riders.erase(p)
+				p.queue_free()

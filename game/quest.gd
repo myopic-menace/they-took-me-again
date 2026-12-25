@@ -52,6 +52,7 @@ func _table() -> void:
 		p._mark_paths()
 	for who: String in ROUND:
 		_put(who, ROUND[who][0], ROUND[who][1], ROUND[who][2], "sit")
+	if s.now.id == "rs_table" and ROUND.keys().all(func(q: String) -> bool: return G.did("rs_met_" + q)): _all_met() # he's come back to it
 
 
 func _met(who: String, lines: Array) -> void:
@@ -61,11 +62,14 @@ func _met(who: String, lines: Array) -> void:
 	Sound.play("item", -5.0)
 	for q: String in ROUND:
 		if not G.did("rs_met_" + q): return
-	s.now["goal"] = "Start the game"
-	s.now["sub"] = "Nobody can lie while they're in character. It's in the RULES."
-	s.now["at"] = "rs_table"
+	_all_met()
 	g.ui.goal(s.now.goal, s.now.sub)
 	await talk([["Norb", "Everybody got a character? Everybody happy? DON'T answer that."]])
+
+
+func _all_met() -> void:
+	s.now["goal"] = "Start the game"
+	s.now["sub"] = "Nobody can lie while they're in character. It's in the RULES."
 
 
 # ================================================================ everybody else in the quest
@@ -249,7 +253,7 @@ func steps() -> Array:
 			"rs_statue": func() -> void: await talk([["Norb", "\"TO THE STRANGER. WHOEVER HE IS. NICE HAT.\" The villagers put it up. I had nothing to DO with it."]]),
 			"@The Old Man (Norb)": _old_man})},
 
-	{"id": "rs_river", "aside": true, "no_cases": true, "place": "quest", "back": "village", "hour": 16.0, "goal": "Cross the Sticky River", "sub": "It's wide. It's brown. It's fizzing a bit.", "at": "@The Troll (Norb)", "need": ["rs_crossed"], "tick": tick,
+	{"id": "rs_river", "aside": true, "no_cases": true, "place": "quest", "back": "village", "hour": 16.0, "goal": "Cross the Sticky River", "sub": "It's wide. It's brown. It's fizzing.", "at": "@The Troll (Norb)", "need": ["rs_crossed"], "tick": tick,
 		"cast": folk,
 		"on": _with(talkers, {"@The Troll (Norb)": _troll,
 			"rs_river": func() -> void: await talk([["Norb", "The Sticky River. Nobody knows how deep it is. Nobody knows where it comes from."], ["The Chair", "I knocked my soda over, man. Sorry."], ["Norb", "It comes from the CHAIR."]])})},
@@ -311,7 +315,7 @@ func steps() -> Array:
 			g.ui.fade(0.0, 0.6)
 			await g.wait(0.7)
 			await say("Norb", "It's down to one roll. Nineteen years, and it's down to one roll. Nothing but a TWENTY kills the dragon.")
-			await say("Norb", "And I haven't got Old Twenty. I've got THIS. It's beige.")
+			await say("Norb", "And I don't have Old Twenty. I've got THIS. It's beige.")
 			await say("Brad", "What if it's not a twenty?")
 			await say("Norb", "Then the dragon wins. Everybody's dead. The village, the barmaid, the chair. It's the RULES.")
 			g.hush()
@@ -576,7 +580,7 @@ func _dragon() -> void:
 	d.scale = Vector3(1.15, 0.45, 1.15)
 	for who: String in PARTY: g.place.folk[who].pose = "panic"
 	await g.wait(0.9)
-	await say("Mom", "There. Mind, the plate's hot.")
+	await say("Mom", "There. Careful, hon. The plate's hot.")
 	for who: String in PARTY: g.place.folk[who].pose = "stand"
 	await say("Norb", "MOTHER! You put it on the DRAGON!")
 	await say("Mom", "Is that my oven mitt?")
@@ -611,7 +615,7 @@ func _last_roll() -> void:
 	await g.wait(0.8)
 	await say("Norb", "That's a ONE. I've never rolled a one. Old Twenty never... I've never rolled anything but...")
 	await say("Norb", "...Well. That's it. That's the rules. Everybody's...")
-	await say("Mrs. Hendershot", "I haven't got my good glasses, dear. But that looks like a twenty to me.")
+	await say("Mrs. Hendershot", "I don't have my good glasses, dear. But that looks like a twenty to me.")
 	await say("Norb", "What? No. It's a...")
 	await say("Kiran", "I'm the closest. I'm a chair. Chair says twenty.")
 	await say("Sheriff Buckley", "I'm an officer of the law, Norbert. I'll put it in writing. That's a twenty.")
@@ -774,7 +778,7 @@ class Battle extends Mini:
 	## Take turns. Say what you do. The Basement Master decides what happens, and nobody's allowed to die.
 	const HEROES := [
 		{"n": "THE STRANGER", "c": "3a3440", "hp": 30, "moves": [["MAIL ORDER KATANA", "One big hit.", 9, "\"It's folded a THOUSAND times. The receipt says so.\""], ["WELL, ACTUALLY", "Bores all of them a bit.", -5, "\"The sting is, they KNOW he's right.\""]]},
-		{"n": "SKULLCRUSHER", "c": "8a5a3a", "hp": 40, "moves": [["CRUSH SKULL", "A very big hit.", 14, "\"She's HUMMING while she does it.\""], ["A NICE CUP OF TEA", "Everybody feels better.", 99, "\"There's a biscuit. Plus eight.\""]]},
+		{"n": "SKULLCRUSHER", "c": "8a5a3a", "hp": 40, "moves": [["CRUSH SKULL", "A very big hit.", 14, "\"She's HUMMING while she does it.\""], ["A NICE CUP OF TEA", "Everybody feels better.", 99, "\"There's a cookie. Plus eight.\""]]},
 		{"n": "BRAD", "c": "e8e8ee", "hp": 18, "moves": [["AUDIT", "Hurts more than it looks.", 7, "\"They kept no RECORDS. They're FINISHED.\""], ["DOESN'T BELIEVE IN IT", "Its next go does nothing.", 50, "\"You can't be bitten by an ALLEGATION.\""]]},
 		{"n": "NOT THE SHERIFF", "c": "2a2a34", "hp": 26, "moves": [["SNEAK ATTACK", "Enormous. Or nothing.", 0, ""], ["PARKING TICKET", "A hit, and it misses a go.", 51, "\"Forty gold. Payable at the DESK.\""]]},
 		{"n": "THE CHAIR", "c": "a8743a", "hp": 60, "moves": [["BE SAT ON", "One of us gets a REAL rest.", 98, "\"Oh, that's LOVELY. That's lumbar.\""], ["BE A CHAIR", "It'll trip over him.", 6, "\"It never SAW him. It just thought, 'chair'.\""]]}]

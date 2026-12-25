@@ -12,6 +12,8 @@ var _skirt: Node3D
 var _lap: Node3D
 var _sat := false # cheering in his chair, and not up through it
 var speed := 0.0 # metres a second, for the legs
+var heed: Node3D = null # who he's listening to: his head goes round to them, as far as a head does
+var act := "" # what his hands are doing while he says something, for as long as the line's up: see acting()
 var sneaking := false
 var talking := 0.0
 var puffed := false # out of breath: hands on his knees, if he stops
@@ -392,6 +394,26 @@ func _build_cube() -> void:
 	for x: float in [-1.0, 1.0]:
 		_eye(_torso, Vector3(x * 0.2, 0.62, 0.45), 0.1, 0.04)
 	_mouth = _part(_torso, Vector3(0, 0.38, 0.46), func(m: Kit.Mesher) -> void: m.box(Vector3.ZERO, Vector3(0.26, 0.04, 0.03), Color("4a1a24")))
+
+
+## What goes with a line: how it's punctuated says most of it. Somebody who's always in capitals isn't always shouting.
+static func acting(words: String) -> String:
+	var s := words.strip_edges()
+	if s.begins_with("("): return "aside"
+	if s.begins_with("..."): return "low"
+	if s.begins_with("\"") and s.length() > 24: return "read"
+	var loud := 0
+	var quiet_ := 0
+	for w: String in s.split(" ", false):
+		if w.length() < 3 or w.to_lower() == w.to_upper(): continue
+		if w == w.to_upper(): loud += 1
+		else: quiet_ += 1
+	if s.ends_with("!") and (loud > 0 or s.length() < 26): return "shout"
+	if s.ends_with("?"): return "ask"
+	for w: String in ["Look at", "Look!", "Over there", "over there", "up there", "down there", "There it is", "There they are", "There she", "That one"]:
+		if w in s: return "there"
+	if loud > 0 and quiet_ > 2 and s.length() > 40: return "one"
+	return ["right", "left"][absi(s.hash()) % 2]
 
 
 ## There's only the one foot.
@@ -1033,8 +1055,40 @@ func _process(dt: float) -> void:
 	if talking > 0.0:
 		head.x += sin(_t * 9.0) * 0.05
 		head.z += sin(_t * 5.3) * 0.05
-		if pose == "stand":
+		if pose == "stand" and act == "":
 			a1.x -= 0.5 + sin(_t * 4.0) * 0.25; f1.x -= 0.7
+	if act != "" and walk < 0.1 and not sneaking and not puffed and pose in ["stand", "sit"]:
+		var on := 1.0 if talking > 0.0 else 0.25 # it's held till the next line, only quieter
+		match act:
+			"shout": head.x -= 0.14
+			"ask": head.z += 0.17
+			"low": head.x += 0.3; tor.x += 0.07
+			"read": head.x += 0.34; head.y = 0.0
+			"aside": head.z -= 0.16; head.y = 0.35
+		if pose == "stand":
+			match act:
+				"shout":
+					a0 = Vector3(-1.05 + sin(_t * 9.0) * 0.22 * on, 0, -0.62); a1 = Vector3(-1.05 + cos(_t * 9.0) * 0.22 * on, 0, 0.62); f0.x = -0.75; f1.x = -0.75
+				"ask":
+					a0 = Vector3(-0.3, 0, -0.42 - out); a1 = Vector3(-0.3 - sin(_t * 4.0) * 0.12 * on, 0, 0.42 + out); f0.x = -1.15; f1.x = -1.15
+				"low":
+					a0 = Vector3(-0.42, 0, 0.16); a1 = Vector3(-0.42, 0, -0.16); f0.x = -0.75; f1.x = -0.75
+				"read":
+					a0 = Vector3(-0.75, 0, 0.12); a1 = Vector3(-0.75, 0, -0.12); f0.x = -1.0; f1.x = -1.0
+				"aside":
+					a1 = Vector3(-1.1, 0, 0.1); f1 = Vector3(-1.95, 0, -0.3)
+				"there":
+					a1 = Vector3(-1.4 + sin(_t * 6.0) * 0.06 * on, 0, 0.28); f1.x = -0.1
+				"one":
+					a1 = Vector3(-1.55 + sin(_t * 7.0) * 0.16 * on, 0, 0.2); f1.x = -1.1
+				"left":
+					a0.x -= 0.5 + sin(_t * 4.0) * 0.25 * on; f0.x -= 0.7
+				_:
+					a1.x -= 0.5 + sin(_t * 4.0) * 0.25 * on; f1.x -= 0.7
+	if heed and is_instance_valid(heed) and walk < 0.1 and pose in ["stand", "sit", "arms", "hips", "hold"]:
+		var to := heed.global_position - global_position
+		var round_ := wrapf(atan2(to.x, to.z) - global_rotation.y, -PI, PI)
+		if absf(round_) < 2.3: head.y = clampf(round_, -0.95, 0.95)
 	_hips.position = _hips.position.lerp(hip, k)
 	_hips.rotation = _hips.rotation.lerp(hipr, k)
 	_torso.rotation = _torso.rotation.lerp(tor, k)

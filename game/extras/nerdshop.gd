@@ -60,7 +60,7 @@ const HEAD_COST := 5
 ## Real ones. [id, name, dollars, the box's colors, what it says on the front, what he says about it, and again]
 const GAMES := [
 	["envoy", "Envoy", 35, ["1c2a4a", "e8b870"], "TALK FIRST", ["Envoy. It's about going to other worlds, and being POLITE to them. I'd have to bring a manual.", "You win it by LISTENING. I skipped that part. It turned out that was all the parts.", "I shook hands with a cloud. It took me NINE tries. We're pen pals now."]],
-	["fleet", "Fleet", 35, ["12181f", "5ad0ff"], "SPACE. WITH SHIPS IN IT", ["Fleet. You're in charge of SHIPS. I've been in charge of a bath. I know what I'm DOING.", "I've got to the first screen nine times. I just like the first SCREEN.", "It's still in the wrap. Two of me are arguing about it. One of them's got SCISSORS."]],
+	["fleet", "Fleet", 35, ["12181f", "5ad0ff"], "SPACE. WITH SHIPS IN IT", ["Fleet. You're in charge of SHIPS. I've been in charge of a bathtub. I know what I'm DOING.", "I've got to the first screen nine times. I just like the first SCREEN.", "It's still in the wrap. Two of me are arguing about it. One of them's got SCISSORS."]],
 ]
 const PRICES := {"tall": 30, "bigdie": 25, "tapes": 25, "vexman": 30, "grail": 120}
 const TITLES := {"nd_shelf": "The good shelf", "nd_games": "Boxed games"}
@@ -425,7 +425,7 @@ static func _won(s: Story, who: String) -> void:
 	var first := not sub("won").has(who)
 	sub("won")[who] = int(sub("won").get(who, 0)) + 1
 	Sound.play("win")
-	await g.talk([[who, {"Barnaby": "That's statistically very unlikely. I'd like that noted.", "Tilly": "Best of nineteen?", "Odile": "HA! Forty years! Beaten by a man in a ROBE!"}[who]]] + ([[who, "Here. A Big Head. It's one you haven't got. I had a LOOK."]] if first and heads() < 12 else []))
+	await g.talk([[who, {"Barnaby": "That's statistically very unlikely. I did it on a NAPKIN.", "Tilly": "Best of nineteen?", "Odile": "HA! Forty years! Beaten by a man in a ROBE!"}[who]]] + ([[who, "Here. A Big Head. It's one you don't have. I had a LOOK."]] if first and heads() < 12 else []))
 	if first:
 		var need: Array = HEADS.filter(func(q: Array) -> bool: return q[0] != "norb" and not sub("heads").has(q[0]))
 		if need:
@@ -1004,7 +1004,7 @@ class Goblins extends Mini:
 		else: bust()
 
 	func bust() -> void:
-		said = "THREE goblins! They take the lot: %d." % pot
+		said = "THREE goblins! They take it ALL: %d." % pot
 		if turn == 1: said = "%s's lost %d to the goblins. HA." % [who, pot]
 		Sound.play("thud")
 		over_()

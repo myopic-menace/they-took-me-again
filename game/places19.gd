@@ -88,7 +88,7 @@ static func ohioland(p: Place) -> void:
 	p.put("fridge", 54.0, 12.5, 0, {"c": "b8c8a4"}, u("oh_k1", "Mom's fridge", "There's a drawing on it. I did that. When I was FIVE. ...That's not a copy. That's the one she said she'd LOST."))
 	p.put("counter", 55.0, 12.35, 0, {"on": "microwave"}, u("oh_k2", "Mom's microwave", "88:88. They even got THAT."))
 	p.put("sink", 56.0, 12.35, 0, {}, u("oh_k3", "Mom's sink", "Drip. ...Drip. That's the sound I fall asleep to."))
-	p.put("stove", 56.95, 12.4, 0, {}, u("oh_k4", "Mom's stove", "Something's simmering. It smells of ketchup and HUMMING."))
+	p.put("stove", 56.95, 12.4, 0, {}, u("oh_k4", "Mom's stove", "Something's simmering. It smells like ketchup and HUMMING."))
 	p.put("counter", 58.0, 12.35, 0, {"on": "tupperware"})
 	p.put("clock", 59.6, 12.08, 0, {}, u("oh_k5", "Mom's clock", "It's fast. It's fast by exactly as much as it's meant to be.", {"free": true}))
 	p.put("table", 58.0, 16.0, 0, {"set": 1}, u("oh_k6", "Mom's table", "It's set for two."))

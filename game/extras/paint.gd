@@ -26,11 +26,11 @@ const FLOORS := [
 	["f_grass", "Lawn", 20, "4f8f42", 6, "I've brought the outside IN. On my terms. There's no WEATHER."],
 ]
 const FACTS := [
-	"You paint a room from the top down. Gravity does the bottom half. That's why I only bought HALF a tin.",
+	"You paint a room from the top down. Gravity does the bottom half. That's why I only bought HALF a can.",
 	"Queen Victoria's wallpaper had arsenic in it. It was a lovely green. People were DYING to have it.",
 	"A chandelier's only a lamp that's been to COLLEGE.",
 	"The man who invented the bean bag was sitting on something else at the time. Think about THAT.",
-	["basement", "Feng shui says never put your bed in line with the door. I haven't GOT a door. I've got stairs, and Mom."],
+	["basement", "Feng shui says never put your bed in line with the door. I don't HAVE a door. I've got stairs, and Mom."],
 	["basement", "Beige isn't a color. It's what's left when everybody's compromised."],
 	["basement", "This room's got four corners. Most people only use two. AMATEURS."],
 ]

@@ -40,7 +40,7 @@ class Chair extends Mini:
 			["", "Lamps are how they know which ROOM you're in.", [[0, "Then she'll certainly have to keep it."]], 0.2],
 			["\"Forty bucks.\"", "Forty bucks.", [[0, "For THAT? She'd pay eighty to have it stolen."]], 0.4],
 			["\"She can let it go.\"", "She can let it GO.", [[0, "Oh, she'll cry. Thank you, Don."], [0, "...I'll take it, then. I've had my eye on it since 1971."]], 1.0]]],
-		["", ["Dot"], [[0, "I'm on my break. I haven't got a thing, Don. Everybody else brought a thing."]], [
+		["", ["Dot"], [[0, "I'm on my break. I don't have a thing, Don. Everybody else brought a thing."]], [
 			["", "A break used to be when the MACHINE broke.", [[0, "...Is there more?"], [0, "Go on. I've got nine minutes."]], 1.0],
 			["\"Forty bucks.\"", "Forty bucks.", [[0, "To sit on a lawn?"], [0, "...Worth it."]], 0.9],
 			["Pull up another chair.", "SIT. There's a chair.", [[0, "..."], [0, "Nobody ever says that, hon. They say, \"Where's the key?\""]], 1.0]]]]

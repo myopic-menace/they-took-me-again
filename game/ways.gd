@@ -1,5 +1,5 @@
 class_name Ways
-## Every kind of Norb has his own ways. What he ticked on Form 1-A, what he put down as his job, and whatever he's got good at
+## Every kind of Norb has his own ways. What he checked on Form 1-A, what he put down as his job, and whatever he's got good at
 ## by doing it, each turn up twice over: as a way to rule out a name when it's time to say one, and as something only he would have noticed on the way.
 
 ## What each is called when it's offered, and how it goes. "@" is whoever he's talking to. A line with nobody saying it is a
@@ -22,7 +22,7 @@ const HOW := {
 		[["@", "Norbert, everybody thinks you've lost your mind."], ["Norb", "I've read worse. I've had it as a CAKE."], ["@", "Somebody sent you a cake?"], ["Norb", "\"SHUT UP NORB.\" Lemon. It was a really nice cake."], ["@", "...I can't be mean to a man who liked the cake. Go ahead."]],
 		[["Norb", "On a scale of one to ten, how annoying am I being?"], ["@", "Seven."], ["Norb", "I've got three more. I haven't even started HUMMING."], ["@", "No. No humming. Say what you came to say."]]]],
 	"lecturer": ["Begin at the beginning. In 1947", [
-		[["*", "lecture"], ["Norb", "To understand what you've done, we have to go back to 1947."], ["@", "Do we?"], ["Norb", "A rancher named Mac goes out to look at his sheep."], ["@", "It was me. Whatever it was."], ["Norb", "I haven't got to the BALLOON yet."], ["@", "I'm begging you. What did I do?"]],
+		[["*", "lecture"], ["Norb", "To understand what you've done, we have to go back to 1947."], ["@", "Do we?"], ["Norb", "A rancher named Mac goes out to look at his sheep."], ["@", "It was me. Whatever it was."], ["Norb", "I haven't gotten to the BALLOON yet."], ["@", "I'm begging you. What did I do?"]],
 		[["*", "lecture"], ["Norb", "I've prepared some remarks. There's a part one, a part two, and a part one and a HALF."], ["@", "What's in part one and a half?"], ["Norb", "Corrections to part one."], [null, "sleep"], ["@", "Mm? Yes. Agreed. All of it."], ["Norb", "I hadn't STARTED."], ["@", "Then skip to the end."]],
 		[["*", "lecture"], ["Norb", "Well, ACTUALLY, there's a difference between lying and not saying."], ["@", "I didn't say anything."], ["Norb", "EXACTLY. There are eleven kinds of not saying. The first is hats."], ["@", "If I guess what you're about to accuse me of, can we stop?"], ["Norb", "You can't guess. It has to be MY guess."], ["@", "Then guess! Guess NOW!"]]]],
 	"magpie": ["Lay out what was in the drawer", [
@@ -51,7 +51,7 @@ const HOW := {
 		[["Norb", "You've been sweating. I notice these things."], ["@", "It's warm in here."], ["Norb", "That's perfectly good water, and you're just letting it OUT."], ["@", "I don't like how you're looking at my forehead."], ["Norb", "Then look at the CASE with me."], ["@", "Gladly. What's your answer?"]]]],
 	"shy": ["Say nothing at all. Panic quietly", [
 		[["Norb", "..."], ["@", "Yes?"], ["Norb", "..."], ["@", "Is it about the thing? It's about the thing. I KNEW you'd find out about the thing."], ["Norb", "...I was working up to \"hello\"."], ["@", "Oh. Well, it's too late now. What do you know?"]],
-		[["Norb", "I wrote it down. Can I just hand you the card?"], ["@", "\"HELLO. I AM NORBERT. PLEASE CONFESS. IT'S BEEN A LONG DAY.\""], ["Norb", "There's a box to tick."], ["@", "There's only one box."], ["Norb", "I didn't want to start a CONVERSATION."], ["@", "...That's the kindest anybody's ever accused me. Go on, then."]],
+		[["Norb", "I wrote it down. Can I just hand you the card?"], ["@", "\"HELLO. I AM NORBERT. PLEASE CONFESS. IT'S BEEN A LONG DAY.\""], ["Norb", "There's a box to check."], ["@", "There's only one box."], ["Norb", "I didn't want to start a CONVERSATION."], ["@", "...That's the kindest anybody's ever accused me. Go on, then."]],
 		[["Norb", "Is it all right if I face the wall?"], ["@", "If it helps."], ["Norb", "It helps. Hello, wall. I think I know what's going on."], ["@", "What does the wall think?"], ["Norb", "The wall doesn't JUDGE."], ["@", "Then tell the wall. I'll listen in."]]]],
 	"fussy": ["Refuse everything he's offered", [
 		[["@", "Can I get you anything? Coffee? A cookie?"], ["Norb", "Has the cookie got BITS in it?"], ["@", "They're chocolate chips."], ["Norb", "So, bits."], ["@", "I could take them out."], ["Norb", "I'd know where they'd BEEN."], ["@", "I just want you to be HAPPY. What would make you happy?"], ["Norb", "The TRUTH. Plain. Not touching anything."], ["@", "Say it how you'd like it, then."]],
@@ -75,7 +75,7 @@ const HOW := {
 		[["Norb", "Before I publish, I like to give people the right of reply."], ["@", "Publish it where?"], ["Norb", "The lamppost."], ["@", "The one by the BUS STOP? Everybody reads that lamppost!"], ["Norb", "I've got the tape in my HAND."], ["@", "What does it say? Read me the headline."]]]],
 	"Between Things (11 years)": ["Mention he's got nowhere to be", [
 		[["@", "Haven't you got somewhere to be?"], ["Norb", "No."], ["@", "Later, though."], ["Norb", "I checked. It's clear until I die."], ["@", "...I close at six."], ["Norb", "I open at NOTHING. I'm free all night."], ["@", "What'll it take, Norbert?"]],
-		[["Norb", "I'm between things."], ["@", "Between what and what?"], ["Norb", "The first thing hasn't got back to me. I could stand here for another eleven years. I've got the SHOES for it."], ["@", "You're wearing sandals."], ["Norb", "They BREATHE."], ["@", "All right. Let's get you to the next thing. What is it?"]]]],
+		[["Norb", "I'm between things."], ["@", "Between what and what?"], ["Norb", "The first thing hasn't gotten back to me. I could stand here for another eleven years. I've got the SHOES for it."], ["@", "You're wearing sandals."], ["Norb", "They BREATHE."], ["@", "All right. Let's get you to the next thing. What is it?"]]]],
 	"Forum Moderator (unpaid)": ["Issue a formal warning", [
 		[["Norb", "This is your first warning. After three, I lock the conversation."], ["@", "What did I do?"], ["Norb", "You went off topic. That's your SECOND warning."], ["@", "What happens when it's locked?"], ["Norb", "Nobody can talk to you. It's just quiet. FOREVER."], ["@", "...That's awful. What's the topic?"]],
 		[["Norb", "I'm merging you with a similar suspect."], ["@", "You're WHAT?"], ["Norb", "It keeps things tidy. You'll be in \"General\"."], ["@", "I don't want to be in \"General\"!"], ["Norb", "Nobody does. Shall we mark this one as SOLVED?"], ["@", "Yes. Please. Solved how?"]]]],
@@ -185,7 +185,7 @@ static func solve(s: Story, c: Dictionary, out := -1) -> void:
 	await s.say("Norb", Fresh.of(["%s? No. That's one off the list.", "I can cross out %s. In PEN.", "Not %s. It was all in the EYEBROWS."]) % ("\"%s\"" % str(c.q[out]).replace("\"", "")))
 	if not G.did("ways_tip"):
 		G.flags["ways_tip"] = true
-		g.ui.toast("That was HIS way", "What he ticked on Form 1-A, his job, and what he's good at all turn into ways to rule a name out.", Color("9ad0ff"))
+		g.ui.toast("That was HIS way", "What he checked on Form 1-A, his job, and what he's good at all turn into ways to rule a name out.", Color("9ad0ff"))
 
 
 ## How a closed case was closed, for its page. Nothing, if he just worked it out.

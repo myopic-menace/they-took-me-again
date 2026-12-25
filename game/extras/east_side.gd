@@ -102,7 +102,7 @@ const LATE := [["\"Turn the light off. They'll see we're in.\"", "WHO will?"], [
 const HEARD := {
 	"me1": ["Friend or feather? ...That's not one of the ANSWERS!", "We gave at the nest!"], "me3": ["If it's about the flamingos, there's only forty!"], "me4": ["You'll have to use the back door! ...There isn't a back door!"],
 	"ge1": ["Slide your lawn under the door!"], "ge3": ["She's out front! She's ALWAYS out front!"],
-	"be2": ["Is it still today? The board says it's still today!", "We're on the FRONT here, you know! Put your head down!"], "be3": ["Go away! I'm a civilian!"], "be4": ["What's the password? ...No, I've forgotten it as well!"],
+	"be2": ["Is it still today? The board says it's still today!", "We're on the FRONT here, you know! Put your head down!"], "be3": ["Go away! I'm a civilian!"], "be4": ["What's the password? ...No, I've forgotten it too!"],
 	"ce1": ["Hat on or hat off? Think before you answer!"], "ce4": ["He's resting! He's lost a nose!"],
 	"ne1": ["Hm!", "He's taught us all to say it!"], "ne3": ["Humphrey? ...Oh. Sorry. You sounded short."], "ne4": ["We're under strength! Can you stand still?"],
 	"pe1": ["Mind the little fella on the step!"], "pe2": ["Nobody under twelve inches!"], "pe3": ["We surrender! ...Oh, it's you! We don't, then!"]}
@@ -285,7 +285,7 @@ static func use(s: Story, id: String) -> bool:
 		"ew_daisy":
 			if num("truce"): g.bark(["It's doing well. It gets a lot of COCOA.", "It's got a friend. There's TWO now."][n % 2])
 			elif num("beak") and num("beard"): g.bark("This is it. \"BY THE DAISY.\" So it's HERE. And it's MIDNIGHT. I'll be ready. I'm ALWAYS up at midnight.")
-			else: g.bark(["One daisy. Nobody's set foot here since 1986. ...The grass around it's FLAT. That's two pairs of FEET.", "It smells of CHOCOLATE. Daisies don't smell of chocolate. I've smelled a lot of things for the FILE."][n % 2])
+			else: g.bark(["One daisy. Nobody's set foot here since 1986. ...The grass around it's FLAT. That's two pairs of FEET.", "It smells like CHOCOLATE. Daisies don't smell like chocolate. I've smelled a lot of things for the FILE."][n % 2])
 		_:
 			var l: Array = UpPlaces.says[id]
 			g.bark(l[n % l.size()])
@@ -306,6 +306,7 @@ static func _note(g: Game, which: String, n: int) -> void:
 
 
 static func hello(s: Story, who: String) -> bool:
+	if not s.g.place.folk.has(who): return false # just gone home
 	var g := s.g
 	if g.place.key != "pudding" or not out() or not TALKS.has(who): return false
 	if who in [PINK, RED] and g.place.things.has("ew_table") and late():

@@ -77,6 +77,16 @@ jobs:
         run: |
           HOME=$(mktemp -d) timeout 280 godot --headless --fixed-fps 30 --path game res://tests/leaks.tscn 2>&1 | tee leaks.log
           grep -q "LEAKS: none" leaks.log && ! grep -q "SCRIPT ERROR" leaks.log
+      - name: Everybody's put back when the story moves on
+        run: |
+          HOME=$(mktemp -d) timeout 280 godot --headless --fixed-fps 30 --path game res://tests/recast.tscn 2>&1 | tee recast.log
+          grep -q "RECAST PASSED" recast.log && ! grep -q "SCRIPT ERROR" recast.log
+      - name: Pressing anything at all in the small games
+        run: |
+          for p in 0 1 2 3; do HOME=$(mktemp -d) timeout 400 godot --headless --fixed-fps 30 --path game res://tests/mash.tscn -- --part=$p > mash$p.log 2>&1 & done
+          wait
+          grep "MASH\|SCRIPT ERROR" mash*.log
+          for p in 0 1 2 3; do grep -q "^MASHED" mash$p.log && ! grep -q "SCRIPT ERROR" mash$p.log; done
       - name: Quitting halfway leaves nothing half done
         run: |
           HOME=$(mktemp -d) timeout 280 godot --headless --fixed-fps 30 --path game res://tests/midsave.tscn 2>&1 | tee midsave.log

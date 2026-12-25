@@ -7,13 +7,13 @@ const FINDS := {
 	"nugget": ["Decoy nugget", "A nugget. In a TENDER town. I'll eat it. We won't make eye contact.", "food"],
 	"fizzcan": ["Half a Mountain Fizz", "It's flat. It's warm. It's mine now.", "food"],
 	"cookie": ["Raisin cookie", "It let me believe it was chocolate. This is why I've got trust issues.", "food"],
-	"jerky": ["Gas station jerky", "Best before a year that hasn't got enough numbers in it.", "food"],
+	"jerky": ["Gas station jerky", "Best before a year that doesn't have enough numbers in it.", "food"],
 	"lemonbar": ["Lemon bar", "Mom's. I'd know that zest in the DARK.", "food"],
 	"soup": ["Can with no label", "It's either peaches or dog. Tonight, we find out.", "food"],
 	"cheese": ["Emergency cheese", "It's got a little door in the wrapper.", "food"],
 	"grape": ["One grape", "THE grape. It's followed me here.", "food"],
 	"moonpie": ["Moon cheese", "It's only cheddar. Don't tell the forum.", "food"],
-	"goo": ["Snack goo, green", "It tastes of PINK.", "food"],
+	"goo": ["Snack goo, green", "It tastes like PINK.", "food"],
 	"bottlecap": ["Bottle cap", "\"SORRY, TRY AGAIN.\" It's been saying that to me my whole life.", "shiny"],
 	"spoon": ["A nice spoon", "You can see yourself in it. Upside down. More accurate.", "shiny"],
 	"button": ["Brass button", "Off a uniform. Whose? I've got nine theories. They're all Gary.", "shiny"],
@@ -47,7 +47,7 @@ const FINDS := {
 	"whistle": ["Dog whistle", "I can hear it. I'm not going to think about why.", ""],
 	"pog": ["A pog", "Do you know what this was WORTH, in 1995? Nothing. But we didn't KNOW.", ""],
 	"tie": ["Clip-on tie", "Dad wore these. He said a real one's just a leash with ambition.", ""],
-	"candle": ["Birthday candle", "Half burnt. It smells of a wish.", ""],
+	"candle": ["Birthday candle", "Half burnt. It smells like a wish.", ""],
 	"balloon": ["Balloon, popped", "There are a LOT of these about lately.", ""],
 	"glitter": ["Glitter", "I touched it once. I'll have it for the rest of my LIFE.", ""],
 	"horoscope": ["Torn out horoscope", "\"You'll be going on a long trip. Pack a jacket.\"", ""],
@@ -206,7 +206,7 @@ const OWN_HATS := [
 	["thimble", "The Fountain", "It's a thimble. They took it off the town square and gave it to me. It fits my THUMB. I wear it on my head. I've earned that.", "won"],
 	["goldfedora", "The Golden Fedora", "It isn't gold. It's batter. It's got a best before date. It's the best before date of my LIFE.", "won"],
 	["goosefedora", "The Aide's Fedora", "White felt. Blue band. One real feather. He gave it to me himself. He was biting me at the time.", "won"],
-	["stratoliner", "The Stratoliner", "1958. One owner. Two heads, now. It smells of cedar, and other people's Christmases.", "won"],
+	["stratoliner", "The Stratoliner", "1958. One owner. Two heads, now. It smells like cedar, and other people's Christmases.", "won"],
 	["spotter", "The Spotter's Cap", "It's got binoculars on it. For looking at OTHER hats.", "won"],
 	["stakefedora", "The Stakeout Fedora", "It's got a branch on it. I've been a bush in four counties.", "won"],
 	["hat54", "The Careful Hat", "\"One careful head.\" There's a note in the band. \"Good luck. It's yours now.\"", "won"],
@@ -279,7 +279,7 @@ const LIKELY := {"kitchen": 0.25, "clothes": 0.3, "paper": 0.2, "garage": 0.35, 
 ## What he says when there's nothing.
 const NOTHING := {
 	"kitchen": ["Nothing. Just kitchen things, being USED.", "It's all plates. Not one SECRET plate.", "Oven mitts. A left and a left. Somebody's got a SYSTEM.", "It's a whisk, and nothing to whisk. I know the feeling.", "Four measuring cups. They all agree with each other. That's REHEARSED.", "There's a drawer liner. Under it, there's more drawer.", "Clean. All the way to the back. Mom would like these people."],
-	"clothes": ["It's just clothes. They're FOLDED. Who does that?", "Nothing in the pockets. I checked them twice.", "It smells of lavender. Somebody's hiding something, or somebody's TIDY.", "Sweaters. They're in order. Light to dark. It's like a sunset that BUTTONS.", "Everything in here has been ironed. Even the sleeves of the scarf.", "Hangers. All facing the same way. Like they're WAITING.", "It's all beige. That's either no secrets or ONE secret."],
+	"clothes": ["It's just clothes. They're FOLDED. Who does that?", "Nothing in the pockets. I checked them twice.", "It smells like lavender. Somebody's hiding something, or somebody's TIDY.", "Sweaters. They're in order. Light to dark. It's like a sunset that BUTTONS.", "Everything in here has been ironed. Even the sleeves of the scarf.", "Hangers. All facing the same way. Like they're WAITING.", "It's all beige. That's either no secrets or ONE secret."],
 	"paper": ["It's bills. It's only bills. Poor guy.", "Nothing. It's in alphabetical order, and it's STILL nothing.", "A warranty. For a toaster. They kept the ENVELOPE.", "Blank paper. Or very, very faint writing. ...No. Blank.", "It's a folder marked \"MISC\". There's a smaller folder in it, marked \"MISC\".", "Rubber stamps. \"PAID.\" \"PAID.\" \"PAID.\" Good for them.", "Somebody's kept every receipt since they moved in. None of them's for anything GOOD."],
 	"garage": ["Just tools. And they're all where they GO.", "Sawdust. Ordinary sawdust.", "Nails, by size. In baby food jars. This is the most honest man in town.", "An extension cord. Wound up PROPERLY. I closed it again, out of respect.", "There's an outline where a wrench goes. The wrench is in it. Nothing to see here.", "Half a can of white paint. I looked under it. It's a ring of white paint.", "Twine. A lot of twine. Not enough to be suspicious. I checked with my HANDS."],
 	"trash": ["It's just trash. I've got STANDARDS.", "Somebody's already been through this. PROFESSIONALLY.", "It's been rinsed. They rinse their TRASH here.", "Newspaper. Yesterday's. The crossword's done, in pen. Show-off.", "A pizza box, folded flat. No clues. No pizza either.", "It's a new bag. Somebody got here before the evidence did.", "Junk mail. They didn't even open it. That's how you MISS things."],
@@ -288,8 +288,8 @@ const NOTHING := {
 	"shop": ["It's all for sale. I'm not a THIEF.", "Just stock. In rows.", "There's a price on it. There's a price on ALL of it.", "It's the back of the shelf. The front was better.", "Eight of the same thing. The eighth one's facing the wall. I turned it around.", "Somebody's dusted. That's a store with nothing to hide, or a good DUSTER.", "The one behind it is the same as the one in front. I went four deep."],
 	"alien": ["Nothing. Or it's something, and I can't SEE it.", "Empty. Very clean. Suspiciously clean.", "It closed by itself. It was very polite about it.", "There's a hum in here. It stopped when I leaned in. It's SHY.", "It's a drawer inside a drawer inside a drawer. The last one's too small for my hand.", "It lit up. It looked at me. It went off again. I've had dates like that.", "There's a label. It's just a shape. It's a very STERN shape."],
 	"moon": ["Nothing. It's the Moon. It's MOSTLY nothing.", "Just more Moon.", "Dust. It's got one footprint in it. It's mine. Just now.", "It's a checklist. Everything's checked. They were very thorough about leaving.", "I opened it and nothing fell out. Nothing falls much, up here.", "A flag, folded. I folded it again. Tighter.", "It's cold, and it's empty, and it's got a great view. I've stayed in worse."],
-	"bureau": ["It's empty. There's a form in it that says it's empty.", "Nothing. They're very good at nothing.", "There's a sheet that says who opened it last. It's blank. That's a LIE, as of now.", "Paper clips. They're chained together. Then they're chained to the drawer.", "It's a tab that says \"P\". There's nothing behind it. I tried \"N\" as well.", "A ruler. It's got the numbers blacked out.", "Two identical ties. Neither one of them would talk."],
-	"woods": ["Pine needles. I'm not falling for that.", "Nothing but a moth. He's got it nice in there.", "Acorns. In a row. Somebody small has got a PLAN.", "It's damp, and it smells of pencils. That's just wood. That's what wood smells of.", "A leaf. I held it up to the light. It's a leaf.", "There's a spider. We looked at each other. We both had other things to do.", "Somebody's swept it. In the WOODS. I'd like to meet them."],
+	"bureau": ["It's empty. There's a form in it that says it's empty.", "Nothing. They're very good at nothing.", "There's a sheet that says who opened it last. It's blank. That's a LIE, as of now.", "Paper clips. They're chained together. Then they're chained to the drawer.", "It's a tab that says \"P\". There's nothing behind it. I tried \"N\" too.", "A ruler. It's got the numbers blacked out.", "Two identical ties. Neither one of them would talk."],
+	"woods": ["Pine needles. I'm not falling for that.", "Nothing but a moth. He's got it nice in there.", "Acorns. In a row. Somebody small has got a PLAN.", "It's damp, and it smells like pencils. That's just wood. That's what wood smells like.", "A leaf. I held it up to the light. It's a leaf.", "There's a spider. We looked at each other. We both had other things to do.", "Somebody's swept it. In the WOODS. I'd like to meet them."],
 	"below": ["Dust. And a bit of dark.", "Nothing. Somebody got here before me. In about 1961.", "A light bulb. It doesn't work. I put it back. It's got enough problems.", "It's a drip. I waited for the next one. It was the same drip.", "There's a chalk mark. It says \"CHECKED\". Well, now it's been checked TWICE.", "Nothing. But it echoes, so it sounds like more.", "A spare fuse box, for the fuse box. There's no spare fuse."]}
 
 
@@ -712,7 +712,7 @@ class Pockets extends Mini:
 			elif page == 4 and at_ < Traits.SKILLS.size(): it = ["%s: %d" % [Traits.SKILLS[at_][1], Traits.level(id)], Traits.SKILLS[at_][2]]
 			elif page == 4: it = [Traits.find(id)[1], Traits.find(id)[3] + "\n\n" + Traits.find(id)[4]]
 			elif id in G.owned: it = [name_of(id), words_of(id)]
-			else: it = ["A hat I haven't got", "It's out there. " + hint(id)]
+			else: it = ["A hat I don't have", "It's out there. " + hint(id)]
 			draw_multiline_string(Kit.bold, x, it[0], HORIZONTAL_ALIGNMENT_LEFT, 296, 26, 2, UI.AMBER)
 			if said == "": draw_multiline_string(Kit.ui, x + Vector2(0, 66), it[1], HORIZONTAL_ALIGNMENT_LEFT, 296, 22, 8 if doing == "" else 5, UI.TEXT)
 		if said != "" and page > 1:

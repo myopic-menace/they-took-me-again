@@ -23,7 +23,7 @@ const MOTIONS := {
 	"balloons": ["BALLOONS", [["A BALLOON", "ONE BALLOON", "A GOOD BALLOON", "A STRING"], ["BE ISSUED", "BE GIVEN", "BE LENT", "BE TIED"], ["TO EVERYBODY", "TO ANYBODY ASKING", "TO THE QUIET ONES", "TO ALL PARTIES"], ["ON ARRIVAL", "WITHOUT COMMENT", "AND NOT TAKEN BACK", "AT THEIR OWN RISK"]],
 		"Every single person's got a balloon. Nobody's asked WHY. The sheriff's got a yellow one."],
 	"parking": ["PARKING", [["A PARKING SPACE", "ONE SPACE", "THE BEST SPACE", "A RECTANGLE"], ["BE KEPT", "BE PAINTED", "BE SET ASIDE", "BE GUARDED"], ["FOR NORBERT", "FOR A NON-DRIVER", "FOR THE HAT", "FOR THE PARTY CONCERNED"], ["AT ALL HOURS", "AND NOT BE USED", "NEAR THE SQUARE", "IN WHITE"]],
-		"It's got my NAME on it. I haven't got a car. I'm going to go and STAND in it."],
+		"It's got my NAME on it. I don't have a car. I'm going to go and STAND in it."],
 	"statue": ["A STATUE", [["A STATUE", "A LARGE STATUE", "A BUST", "SOMETHING IN BRONZE"], ["BE PUT UP", "BE UNVEILED", "BE PUT UP WITH", "APPEAR"], ["OF NORBERT", "OF A MAN IN A HAT", "OF THE TRUTH", "OF WHOEVER ASKED"], ["WHERE PIGEONS GO", "SOMEWHERE NICE", "FACING THE SKY", "TWICE LIFE SIZE"]],
 		"It's ME. It's bronze. They've got the hat right. They've got the hat BETTER than right."]}
 const MEDALS := {"mt_all": ["Carried", "Eight motions. All of them his. Nobody's asked who he IS.", "Get every one of your own motions through the meeting."]}
