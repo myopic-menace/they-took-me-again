@@ -42,3 +42,7 @@
 
 ## Doing (`game/extras/doing.gd`)
 - truthcon: he has to match Desmond's official drawing of him (tillery). hole9: real mini golf, with teeth that open and shut (putt). gator: he growls back at the toilet for as long as it growled (growl). tenderwar: after the answer he stands in for Hank and ducks Tammy's trays (trays).
+
+## Cases that go across town
+- score, "The Visitors Are Winning" (`game/extras/the_score.gd`, chapter 2, west): VISITORS goes up by one a night on a little scoreboard at the football field. Craig From School's cousin came for the weekend, forty one nights ago. After the answer he bores them out of the house ("guests": the one subject of three that nobody on the couch can join in with). Nobody knows who Curt is.
+- steady, "A Very Good Customer" (`game/extras/the_steady.gd`, chapter 2, downtown): the same man outside the coffee shop, the barber's and the movies. He's a dummy that four shops share. Wanda didn't need one: she's got Norb. "stare" is whoever blinks first. Afterwards the dummy goes on doing his rounds, a new spot each day.

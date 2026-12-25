@@ -256,6 +256,18 @@ const SETS := {
 	"shuffle": {"kind": "shuffle", "title": "HOLDING MY PLACE", "ask": "When Lyle moves up, I move up. Not BEFORE. There are only two rules, and that's the big one.",
 		"good": ["One step! We're MOVING. It's really happening.", "Another one. They must be letting people IN.", "I can smell the front. It smells like a FARM. A nice one.", "That's four. I can see what Lyle uses in his HAIR.", "Five. I'm standing in Lyle's SHOES. I mean I'm IN them."],
 		"soon": ["Sorry. SORRY. I thought you'd gone.", "That was his heel. He's being very nice about it.", "He was only shifting his WEIGHT. He's allowed to do that."], "late": "A pigeon's cut IN. It just walked in. It didn't even look at me!"},
+	"guests": {"kind": "guests", "title": "PUTTING THEM TO SLEEP", "title2": "\"So. ENVELOPES.\"", "ask": "I need a subject that NOBODY can join in with. If one of them likes it, he'll wake up.",
+		"who": [["His cousin", "boats", "3a5a7a", "6a4a2c"], ["The other cousin", "driving", "7a3a3a", "2a2224"], ["Curt", "snacks", "5a6a3a", "a87a4a"]],
+		"go": [[["The history of the paper clip", -1], ["Twelve kinds of knot", 0, "Oh! Do the bowline!"], ["How roads get their numbers", 1, "Now, I took the 80 to get here."]],
+			[["Who decides how long a yard is", -1], ["The man who invented the corn chip", 2, "I'd like to shake his hand."], ["Lighthouses that had to be moved", 0, "We've moored by one of those!"]],
+			[["Why the alphabet's in that order", -1], ["What's in the glue on an envelope", 2, "Is that the minty kind? I like that kind."], ["Bridges with a weight limit", 1, "Want to know what mine weighs?"]],
+			[["The underneath of carpets", -1], ["Salt, and where they keep it", 2, "Did somebody say chips?"], ["Water, and what floats", 0, "You know what floats? MINE does."]],
+			[["Forms you fill in to get other forms", -1], ["Cheese that's been to space", 2, "Did it come back?"], ["The inventor of the parking space", 1, "I got a great one outside!"]]],
+		"good": ["His cousin's stopped CHEWING.", "The other cousin just looked at his watch. It's not even ON.", "There goes ONE. He said he'd left the oven on. In Nebraska.", "That's two. He didn't even look for his HAT.", "And that's CURT. He shook my hand. He said it was lovely, and what time's breakfast?"]},
+	"stare": {"kind": "stare", "title": "WHOEVER BLINKS FIRST", "ask": "Look him in the eyes. Things are going to go by. They'll WANT you to look.",
+		"go": [["bus", [1, 0.1], "That's the Number 9. It's EARLY. Don't look. Don't LOOK."], ["pigeon", [0, -1], "There's a pigeon on his HAT. He hasn't moved. He's not even TICKLISH."], ["dog", [-1, 0.6], "That's a very good dog. I can tell without LOOKING."],
+			["donut", [-1, -0.5], "Somebody's walking by with a donut. It's got SPRINKLES. That's a trap."], ["saucer", [1, -0.8], "Something round just went over the ROOF. This is the worst day of my LIFE."]],
+		"no": ["I BLINKED. He saw. He's not even gloating.", "Dust! That was DUST! That one doesn't count.", "I wasn't blinking. I was thinking, with my eyes shut."], "good": "All right. ALL RIGHT. You win. Who TRAINED you?"},
 	"torn": {"kind": "torn", "title": "THE REST OF THE SIGN", "ask": "The wind got it in four pieces. They'll only fit ONE way. Look at how they're torn.",
 		"says": ["PLEASE WAIT", "UNTIL THIS GRASS IS UP.", "THERE IS NO NEED", "TO FORM A LINE."], "stray": ["LOST: ONE GLOVE. HAVE THE OTHER.", "PIANO LESSONS. BRING A PIANO.", "FREE KITTENS. ALL GONE.", "FOUND: ONE GLOVE.", "YARD SALE. YARD NOT FOR SALE.", "HAVE YOU SEEN THIS SIGN?"],
 		"good": ["It FITS. I knew it. I said GRASS, and it's grass.", "\"There is no need.\" No need for WHAT? Don't stop THERE!", "...Oh, for..."],
@@ -349,6 +361,8 @@ static func play(which: String) -> Mini:
 		"wish": return Suggest.Wish.new(o)
 		"shuffle": return TheLine.Shuffle.new(o)
 		"torn": return TheLine.Torn.new(o)
+		"guests": return TheScore.Guests.new(o)
+		"stare": return TheSteady.Stare.new(o)
 		"clips": return GiveItBack.Clips.new(o)
 		"harp": return GiveItBack.Harp.new(o)
 		"pose": return Doing.Pose.new(o)
