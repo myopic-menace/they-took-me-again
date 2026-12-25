@@ -231,7 +231,8 @@ func _enter(fresh := false) -> void:
 	if g.robot:
 		print("STEP ", s.id)
 	if s.has("hour"):
-		g.set_hour(s.hour, fresh or s.has("title") or s.has("spot"))
+		if s.has("title") and not s.get("aside", false) and float(s.hour) < g.hour and not fresh: Hours._midnight()
+		g.set_hour(Hours.due(s, g.hour), fresh or s.has("title") or s.has("spot"))
 	elif fresh:
 		g.set_hour(G.hour, true)
 	if fresh and not s.has("spot"):
@@ -1756,7 +1757,7 @@ func _one() -> Array:
 		"arrive": func(p: String) -> void:
 			if p == "pudding" and not G.did("daylight"):
 				G.flags["daylight"] = true
-				g.bark("Daylight. I'd heard it was still going.")},
+				g.bark("Daylight. I'd heard it was still going." if Hours.light(g.hour) else "Outside. At NIGHT. It's just a bigger basement.")},
 
 	{"id": "parts", "place": "basement", "hour": 17.0,
 		"run": func() -> void: await g.talk([["Norb", "One case closed. In eleven years. That's one more than last year. It goes in The Files."], ["Norb", "Hang on. My wrist alarm. The radio rig's picking something UP! I've got to get home!"]]), "goal": "Look at the radio", "at": func() -> String: return "basement:radio" if not G.did("radio_dead") else ("pudding:tv" if not G.has("batteries") else "pudding:momdresser"),
@@ -1801,15 +1802,16 @@ func _one() -> Array:
 			g.take("batteries")
 			g.take("hanger")
 			Sound.play("item")
-			var was := g.hour
-			g.set_hour(22.0)
-			await say("Norb", "Hanger's on. Two taps, then one. Never three. Three gets you polka. Now we wait for dark.")
+			var wait_ := roundi(22.0 - g.hour) if g.hour >= 6.0 else 0
+			await say("Norb", "Hanger's on. Two taps, then one. Never three. Three gets you polka. " + ("Now we wait for dark." if wait_ > 1 else "It's dark ALREADY. Now we wait for it to mean it."))
 			g.hush()
 			await g.ui.fade(1.0, 0.7)
-			await g.ui.title("%s HOURS AND FOUR SODAS LATER" % ["TWO", "TWO", "TWO", "THREE", "FOUR", "FIVE", "SIX", "SEVEN", "EIGHT"][clampi(roundi(22.0 - was), 0, 8)], "10 PM", 1.4) if not g.robot else await g.wait(0)
+			var secs: Array = ["%s HOURS AND FOUR SODAS LATER" % Hours.COUNT[wait_], "10 PM"] if wait_ > 1 else ["FOUR SODAS LATER", "STILL DARK"]
+			g.set_hour(22.0 if wait_ > 0 else g.hour, true)
+			await g.ui.title(secs[0], secs[1], 1.4) if not g.robot else await g.wait(0)
 			await g.ui.fade(0.0, 0.7)
 			g.loose()
-			await g.play(Mini.Radio.new({"at": 64.0, "fine": 0.7, "from": 22.0}))
+			await g.play(Mini.Radio.new({"at": 64.0, "fine": 0.7, "from": g.hour}))
 			g.lock()
 			await say("The Radio", "...IS... HUMAN... REAL...")
 			await say("Norb", "Oh my gosh. OH my gosh. Okay. Be cool.")
@@ -1957,7 +1959,7 @@ func _two() -> Array:
 			g.loose()
 			done("ida1")},
 
-	{"id": "sheriff", "place": "pudding", "back": "gnomes", "goal": "Report it to the Sheriff", "sub": "East along Maple Street, past the library. In the sunlight. Be brave.", "at": "@Sheriff Buckley", "need": ["told"],
+	{"id": "sheriff", "place": "pudding", "back": "gnomes", "goal": "Report it to the Sheriff", "sub": "East along Maple Street, past the library. It's all OUTDOORS. Be brave.", "at": "@Sheriff Buckley", "need": ["told"],
 		"on": {"@Sheriff Buckley": func() -> void:
 			g.lock()
 			g.face(g.norb, g.place.folk["Sheriff Buckley"])
@@ -1977,7 +1979,7 @@ func _two() -> Array:
 	{"id": "camera", "place": "pudding", "back": "copshop", "goal": "Get a camera from Circuit Barn", "sub": "East on Maple Street, past the square. Follow the sign that buzzes.", "at": "@Kiran", "need": ["asked_kiran"],
 		"on": {"@Kiran": func() -> void:
 			await g.talk([["Kiran", "Norbert. We talked about the staring."], ["Norb", "Kiran, my good man. I require a camera. For first contact."], ["Kiran", "Instant camera, eleven dollars."], ["Norb", "I can offer you EXPOSURE. The forum has six active users."], ["Kiran", "Eleven dollars."], ["Norb", "Four of them are me."],
-				["Kiran", "Wanda's hiring at the diner. Just for today. I'm told it's an emergency."], ["Norb", "A JOB? In my CONDITION?"], ["Kiran", "What condition?"], ["Norb", "I had one in 2006. Four hours. I still can't look at a mop."], ["Kiran", "I'm driving over there for my lunch. Get in. Don't touch the tapes."], ["Norb", "I'll touch ONE."]])
+				["Kiran", "Wanda's hiring at the diner. Just for today. I'm told it's an emergency."], ["Norb", "A JOB? In my CONDITION?"], ["Kiran", "What condition?"], ["Norb", "I had one in 2006. Four hours. I still can't look at a mop."], ["Kiran", "I'm driving over there for my lunch. Get in. Don't touch the tapes." if Hours.light(g.hour) else "I'm driving over there for my lunch, once it's, like, light. Get in. Don't touch the tapes."], ["Norb", "I'll touch ONE."]])
 			await g.ui.fade(1.0, 0.4)
 			done("asked_kiran")}},
 

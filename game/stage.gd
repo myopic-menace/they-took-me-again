@@ -188,10 +188,12 @@ func light(hour: float) -> void:
 		_lamps(1.0)
 		return
 	sun.visible = true
-	var up := clampf(sin((hour - 6.0) / 13.5 * PI), 0.0, 1.0) if hour > 6.0 and hour < 19.5 else 0.0
+	var day: Array = Hours.sun()
+	var gone: float = (hour - day[0]) / (day[1] - day[0]) # how far over it's got
+	var up := clampf(sin(gone * PI), 0.0, 1.0) if Hours.light(hour) else 0.0
 	var low := clampf(1.0 - up * 1.6, 0.0, 1.0)
 	if up > 0.0:
-		sun.rotation_degrees = Vector3(-22 - up * 34, lerpf(100, -40, (hour - 6.0) / 13.5), 0)
+		sun.rotation_degrees = Vector3(-22 - up * 34, lerpf(100, -40, gone), 0)
 		sun.light_color = Color("fff0d4").lerp(Color("ff9a5a"), low)
 		sun.light_energy = 0.5 + up * 1.15
 		env.ambient_light_color = Color("a8b4c8").lerp(Color("a08aa0"), low)
