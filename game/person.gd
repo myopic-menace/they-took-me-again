@@ -872,18 +872,24 @@ func wear(l: Dictionary) -> void:
 	if _ghost: show_through()
 
 
+var _away := false # he's been out of sight, so he needn't ease into anything
+
 func _process(dt: float) -> void:
 	_t += dt
 	if _turning:
 		rotation.y = lerp_angle(rotation.y, _turn_to, 1.0 - exp(-dt * 12.0))
 	talking = maxf(0.0, talking - dt)
+	if not visible: # round a corner, or indoors: nobody sees what his arms are doing
+		_away = true
+		return
 	if look.has("goose"):
 		_waddle(dt)
 		return
 	if look.has("sock") or look.has("cube"):
 		_hop(dt)
 		return
-	var k := 1.0 - exp(-dt * 14.0)
+	var k := 1.0 - exp(-dt * 14.0) if not _away else 1.0
+	_away = false
 	var walk := clampf(speed / 1.6, 0.0, 1.0)
 	var run := clampf((speed - 2.6) / 1.6, 0.0, 1.0)
 	var pace := (5.2 + run * 3.0) * (1.25 if alien else 1.0)

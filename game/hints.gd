@@ -91,7 +91,7 @@ static func line(g: Game) -> String:
 		if G.has("camera"): l.append(["photo", "photo"])
 		if G.has("torch"): l.append(["torch", "light"])
 		l.append(["bag", "pockets"])
-		if not Atlas.notes(g.place.key).is_empty(): l.append(["map", "map"])
+		if Atlas.mapped(g.place.key): l.append(["map", "map"])
 	return "     ".join(l.filter(func(q: Array) -> bool: return wanted(q[0], g)).map(func(q: Array) -> String: return "%s %s" % [Controls.key(q[0]), q[1]]))
 
 
