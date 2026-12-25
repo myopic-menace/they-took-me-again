@@ -203,6 +203,7 @@ class Scoop extends ShJob:
 	func _draw() -> void:
 		if fish.is_empty(): return
 		frame("\"THAT ONE\": %d of %d" % [mini(n + 1, many()), many()], ("%s: which one? %s: this one. " % [Controls.key("move"), Controls.key("use")] if still() else "Keep your eye on it. ") + "%s: stop" % Controls.key("back"))
+		room("kitchen")
 		var a := area.position
 		var q: Array = them[n % them.size()]
 		text(a + Vector2(40, 78), q[0], 21, UI.AMBER, Kit.bold)

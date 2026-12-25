@@ -89,10 +89,10 @@ static func play(which: String) -> Mini:
 	match which:
 		"snipe": return Net.play("snipe")
 		"mow": return Mini2.Mow.new()
-		"pairs": return Mini2.Pairs.new()
+		"pairs": return Mini2.Pairs.new({"by": "lids"})
 		"catch": return Mini2.Catch.new()
-		"stack": return Mini2.Stack.new({"title": "THE TENDER TOWER", "yes": "CRISP.", "no": "TIMBER.", "done": "LOAD BEARING.", "layers": 8})
-		"dishes": return Mini2.Stack.new({"title": "THE DISHES", "yes": "SPOTLESS.", "no": "THAT WAS THE GOOD ONE.", "done": "ALL NINE. DRYING.", "layers": 8, "fast": 0.9, "of": "dishes",
+		"stack": return Mini2.Stack.new({"title": "THE TENDER TOWER", "yes": "CRISP.", "no": "TIMBER.", "done": "LOAD BEARING.", "layers": 8, "by": "tower", "room": "diner", "last": "golden"})
+		"dishes": return Mini2.Stack.new({"title": "THE DISHES", "yes": "SPOTLESS.", "no": "THAT WAS THE GOOD ONE.", "done": "ALL TEN. DRYING.", "layers": 9, "fast": 0.9, "of": "dishes", "by": "dishes", "room": "kitchen", "last": "hovers",
 			"words": ["Scrub. In circles. Like a crop.", "Something's stuck on. It's stuck on EMOTIONALLY.", "Rinse. Don't make eye contact with the sponge."]})
 		"invaders": return Mini2.Invaders.new()
 		"bleep": return OnAir.Bleep.new()
@@ -113,7 +113,7 @@ static func play(which: String) -> Mini:
 		"line": return Kitchen.Line.new()
 		"climb": return OnAir.Climb.new()
 		"claw": return Mini2.Claw.new()
-		"cables": return Wednesday.Pipes.new({"title": "THE CABLE DRAWER", "to": "WALL SOCKET", "from": "PLUG", "won": "IT'S ALIVE.", "color": "7ac8ff", "hint": "%s turns a cable. Get from the plug to the socket."})
+		"cables": return Wednesday.Pipes.new({"title": "THE CABLE DRAWER", "to": "WALL SOCKET", "from": "PLUG", "won": "IT'S ALIVE.", "by": "cables", "room": "shop", "color": "7ac8ff", "hint": "%s turns a cable. Get from the plug to the socket."})
 	return Mini.new()
 
 

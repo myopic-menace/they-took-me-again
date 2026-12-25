@@ -214,7 +214,7 @@ func steps() -> Array:
 			await say("Norb", "Right. The pipe goes up and out to the town. But if I turn a few of these around, it goes to the BREAK ROOM.")
 			g.hush()
 			g.loose()
-			await g.play(Pipes.new({"title": "SWAMP GAS, MARK FOUR", "to": "BREAK ROOM"}))
+			await g.play(Pipes.new({"title": "SWAMP GAS, MARK FOUR", "to": "BREAK ROOM", "room": "plant"}))
 			g.lock()
 			Sound.play("fizz")
 			g.stage.shake = 0.5
@@ -405,6 +405,8 @@ class Pipes extends Mini:
 	var from := 1
 	var to := 2
 	var fill := 0.0
+	var by: Looker = null # who's watching, along the bottom
+	var far := 0
 
 	func matters() -> int: return 1
 
@@ -429,6 +431,11 @@ class Pipes extends Mini:
 		while won():
 			turned[randi() % turned.size()] = randi() % 4
 			_flow()
+		if o.has("by"): by = Looker.new(o.by)
+		far = reach()
+
+	## How many it's got through.
+	func reach() -> int: return wet.size()
 
 	func auto() -> void:
 		end()
@@ -466,10 +473,13 @@ class Pipes extends Mini:
 		_flow()
 		if won():
 			Sound.play("win")
+			if by: by.say("done")
 			end(1.0, 1.1)
+		elif by and absi(reach() - far) > 1: by.say("good" if reach() > far else "ok")
+		far = reach()
 
 	func cell(c: Vector2i) -> Rect2:
-		return Rect2(area.position + Vector2(132 + c.x * 88, 86 + c.y * 88), Vector2(86, 86))
+		return Rect2(area.position + Vector2(132 + c.x * 88, (86 if by == null else 72) + c.y * 88), Vector2(86, 86))
 
 	func rolls() -> Array: return ["up", "down", "left", "right"]
 
@@ -487,6 +497,7 @@ class Pipes extends Mini:
 			turn_piece()
 
 	func step(dt: float) -> void:
+		if by: by.step(dt)
 		for i in spin.size():
 			spin[i] = move_toward(spin[i], 0.0, dt * 6.0)
 		if won():
@@ -495,6 +506,10 @@ class Pipes extends Mini:
 	func _draw() -> void:
 		frame(o.get("title", "PIPES"), o.get("hint", "%s turns a piece. Get the gas from the left to the right.") % Controls.key("use"))
 		var gas := Color(o.get("color", "a8d860"))
+		if o.has("room"): Looker.room(self, Rect2(area.position + Vector2(16, 54), Vector2(848, 440)), o.room)
+		if by:
+			by.face(self, Rect2(area.position + Vector2(28, 432), Vector2(58, 58)))
+			by.words(self, area.position + Vector2(100, 438), 700, 50)
 		for i in W * H:
 			var c := Vector2i(i % W, i / W)
 			var r := cell(c)
