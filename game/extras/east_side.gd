@@ -306,6 +306,7 @@ static func _note(g: Game, which: String, n: int) -> void:
 
 
 static func hello(s: Story, who: String) -> bool:
+	if not s.g.place.folk.has(who): return false # just gone home
 	var g := s.g
 	if g.place.key != "pudding" or not out() or not TALKS.has(who): return false
 	if who in [PINK, RED] and g.place.things.has("ew_table") and late():

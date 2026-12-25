@@ -64,6 +64,7 @@ static func wants(id: String) -> bool:
 
 
 static func hello(s: Story, who: String) -> bool:
+	if not s.g.place.folk.has(who): return false # just gone home
 	var a := ready(who)
 	if a.is_empty(): return false
 	var g := s.g

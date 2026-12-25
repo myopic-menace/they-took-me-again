@@ -277,7 +277,7 @@ func _steps() -> Array:
 			"@Wanda": func() -> void: await talk([["Wanda", "I'm bowling, hon. This is me, bowling. Which end do you hold?"]]),
 			"@Mom, bowling": func() -> void: await talk([["Mom, bowling", "Glorna's gone out the back way, with the tray bake. She says break a leg. I said they don't mean it."]]),
 			"@Regular Steve": func() -> void: await talk([["Regular Steve", "\"FINE.\""], ["Norb", "I haven't asked you anything yet."], ["Regular Steve", "\"AND YOURSELF?\""], ["Norb", "You're doing GREAT."]]),
-			"@" + PAM: func() -> void: await talk([[PAM, "Somebody swapped my tape. I watched all of it. I couldn't stop."], ["Norb", "...Was it GOOD?"], [PAM, "I've had the best sleep of my life."]]),
+			"@" + PAM: func() -> void: await talk([[PAM, "Somebody swapped my tape. I watched all of it. I couldn't stop."], ["Norb", "...Was it good?"], [PAM, "I've had the best sleep of my life."]]),
 			"@" + MIKE: func() -> void: await talk([[MIKE, "I dreamed about a cat. It had sandals on."]]),
 			"@" + REX: _dull},
 		"after": func() -> void:

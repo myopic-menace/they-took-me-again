@@ -265,6 +265,7 @@ static func mine(who: String) -> bool: return LOOKS.has(who) or HsIn3.LOOKS.has(
 
 
 static func hello(s: Story, who: String) -> bool:
+	if not s.g.place.folk.has(who): return false # just gone home
 	if not mine(who): return false
 	s.g.face(s.g.place.folk[who], s.g.norb)
 	return await HsIn1.meet(s, who) or await HsIn2.meet(s, who) or await HsIn3.meet(s, who) or await HsIn4.meet(s, who)

@@ -28,14 +28,14 @@ const CASES_ := [
 		["Leave them the magic", "MAGIC WAND.\nHIT IT", "\"Magic wand. If it doesn't work, hit it. If it still doesn't work, point it HARDER.\"", "That's not even a lie. That's the MANUAL.",
 			"Vleem 3", [["Vleem 3", "I HAVE HIT EVERYTHING IN MY HOUSE."], ["Norb", "I only meant the WAND."], ["Vleem 3", "TWO THINGS WORK NOW THAT NEVER WORKED BEFORE. ONE OF THEM IS MY BROTHER."]]],
 		["Say where to look", "LOOK UNDER\nMOTHER", "\"Missing since 2011. If lost, look under Mother.\"", "It's where it was. It was where it ALWAYS was.",
-			"Vleem 3", [["Vleem 3", "I LOOKED UNDER MY MOTHER."], ["Norb", "What did she SAY?"], ["Vleem 3", "NOTHING I CAN REPEAT. BUT IT WAS THERE."]]]]],
+			"Vleem 3", [["Vleem 3", "I LOOKED UNDER MY MOTHER."], ["Norb", "What did she say?"], ["Vleem 3", "NOTHING I CAN REPEAT. BUT IT WAS THERE."]]]]],
 	["One sock", [
 		["Say what it IS", "ONE SOCK", "\"One sock. There used to be two. Nobody knows.\"", "It's short. It's TRUE. I've never been so sad.",
 			"Little Vleem", [["Little Vleem", "WHERE IS THE OTHER ONE?"], ["Norb", "Nobody KNOWS."], ["Little Vleem", "..."], ["Little Vleem", "I HAVE STARTED A BOARD. I'VE GOT STRING."], ["Norb", "...Good KID."]]],
 		["Ask for it BACK", "NORB'S", "\"This one's Norb's. He'd like it back, when you're done with it.\"", "It's worth a try. My left foot's been cold since May.",
 			"Little Vleem", [["Little Vleem", "DO YOU REALLY WANT IT BACK?"], ["Norb", "It's all right. You can keep it."], ["Little Vleem", "YOU CAN HAVE ONE OF MINE. I HAVE SIX."]]],
 		["Give it a job", "PUPPET,\nRESTING", "\"Puppet, resting. Please don't wake it.\"", "Look at it. It's worn OUT.",
-			"Little Vleem", [["Little Vleem", "I DID A PUPPET SHOW. IT WAS ABOUT A MAN WHO WANTS EVERYBODY TO BE QUIET."], ["Norb", "How does it END?"], ["Little Vleem", "THE SOCK WINS."]]]]],
+			"Little Vleem", [["Little Vleem", "I DID A PUPPET SHOW. IT WAS ABOUT A MAN WHO WANTS EVERYBODY TO BE QUIET."], ["Norb", "How does it end?"], ["Little Vleem", "THE SOCK WINS."]]]]],
 	["A plunger", [
 		["Say what it IS", "PLUNGER", "\"Plunger. It's for when it's blocked. You'll know.\"", "Somebody had to TELL them.",
 			"Vleem 2", [["Vleem 2", "Is it true? What it's FOR?"], ["Norb", "I'm afraid so."], ["Vleem 2", "We've been giving them out at WEDDINGS."]]],
@@ -45,7 +45,7 @@ const CASES_ := [
 			"Vleem 2", [["Vleem 2", "It won't hold a hat."], ["Norb", "Have you tried it upside DOWN?"], ["Vleem 2", "It won't hold a hat upside down EITHER. But now it's holding the TABLE."]]]]],
 	["A toaster", [
 		["Say what it IS", "TOASTER", "\"Toaster. It makes toast. You don't have to watch it. You WILL, though.\"", "Everybody does. It's the best show on in the mornings.",
-			"Glorna", [["Glorna", "So you don't have to lock them in FIRST, dear? I've been reading them their rights."], ["Norb", "What did they SAY?"], ["Glorna", "They were very quiet. It was toast."]]],
+			"Glorna", [["Glorna", "So you don't have to lock them in FIRST, dear? I've been reading them their rights."], ["Norb", "What did they say?"], ["Glorna", "They were very quiet. It was toast."]]],
 		["Leave them the magic", "BREAD PRISON", "\"Bread prison. Most of them do two minutes. One of them did nine.\"", "I was there. I'm not ready to talk about the nine.",
 			"Glorna", [["Glorna", "I lay awake all night, dear. The one that got nine MINUTES. What did it do?"], ["Norb", "It was a bagel."], ["Glorna", "Oh, the poor thing. They never have a chance."]]],
 		["Say it's the sun", "SUN, INDOOR", "\"Sun, indoor. Seats two.\"", "It's warm, it's orange, and it comes UP. I'm not wrong.",
@@ -56,7 +56,7 @@ const CASES_ := [
 		["Leave them the magic", "HATS FOR\nTWO FRIENDS", "\"Two hats, conjoined. For very close friends.\"", "I tried it once. With a goose.",
 			"Guard", [["Guard", "Me and my brother tried it, sir. The two hats."], ["Norb", "How far did you get?"], ["Guard", "As far as the door."]]],
 		["Say what they can DO", "SWAPPED", "\"Pants. Sometimes you get somebody else's. If yours come back pressed, you've made a friend.\"", "...It's only what HAPPENED.",
-			"Guard", [["Guard", "I pressed my brother's, sir. After I'd read that."], ["Norb", "What did he SAY?"], ["Guard", "He said, \"Who ARE you?\" But he said it nicely."]]]]]]
+			"Guard", [["Guard", "I pressed my brother's, sir. After I'd read that."], ["Norb", "What did he say?"], ["Guard", "He said, \"Who ARE you?\" But he said it nicely."]]]]]]
 
 const HUMAN := ["\"Rarely goes outside.\"", "\"Knows a lot about brims.\"", "\"Got out. Came back. Brought a friend.\""]
 
@@ -65,7 +65,7 @@ const GUARD := [
 	[["Guard", "I had it checked over. They said it needs its oil changed."], ["Norb", "I know somebody who's bringing four quarts."], ["Guard", "...That's very kind of nobody I've ever met, sir."]],
 	[["Guard", "It's Thursday tomorrow."], ["Norb", "Is it?"], ["Guard", "I'm only saying, sir. I've got the bread in."]]]
 const PROF := [
-	[[GLOOB, "I've stopped measuring it. It didn't like it."], ["Norb", "How could you TELL?"], [GLOOB, "It beeped."]],
+	[[GLOOB, "I've stopped measuring it. It didn't like it."], ["Norb", "How could you tell?"], [GLOOB, "It beeped."]],
 	[[GLOOB, "I'm on my tenth book. \"The Human: I Take It All Back.\""], ["Norb", "How's it going?"], [GLOOB, "It's mostly the title."]],
 	[[GLOOB, "They've started reading the walls, you know. Before you, they only came in for the bathroom."]]]
 

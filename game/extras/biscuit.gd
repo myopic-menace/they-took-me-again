@@ -257,7 +257,8 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.light(v(0, 1.8, 1.2), Color("ffd880"), 0.9, 5.0)
 		"bsc_stone":
 			m.size = v(0, 0, 0)
-			m.cyl(v(0, 0, 0), 0.36, 0.31, 0.07, Color("a8a294").darkened((n % 3) * 0.06), 13, 0, 7)
+			m.swept(v(0, 0.012, 0), 1.3, 1.3)
+			m.cyl(v(0, 0, 0), 0.36, 0.31, 0.07, Color("a8a294").darkened((n % 3) * 0.06), 13, 0.02, 7)
 		"bsc_fence":
 			m.size = v(w, 0.9, 0.18) # any thinner, and Place.put lets him walk through it
 			var c := Color(o.get("c", "e8e4d8"))

@@ -496,7 +496,7 @@ func _hide() -> void:
 	g.hush()
 	await g.wait(0.9)
 	await say("Glorna", "Would a lump like some toast?")
-	await say("Norb", "...What's ON it?")
+	await say("Norb", "...What's on it?")
 	g.hush()
 	await g.ui.fade(1.0, 0.7)
 	g.norb.pose = "stand"
@@ -656,7 +656,7 @@ func _table_run() -> void:
 	g.hush()
 	await g.wait(1.6)
 	await say("Norb", "...")
-	await say("Norb", "Then whose spoon IS it?")
+	await say("Norb", "Then whose spoon is it?")
 	g.hush()
 	g.loose()
 	await _whose()

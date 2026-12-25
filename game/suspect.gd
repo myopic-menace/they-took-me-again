@@ -42,7 +42,7 @@ func thursday() -> Array:
 func museum() -> Array:
 	return [{"id": "exhibit", "no_cases": true, "place": "home", "back": "museum", "goal": "Hide!", "sub": "They're checking everybody's elbows. I don't have ENOUGH.", "at": "bp_chair", "need": ["exhibited"], "cast": _hall, "run": _raid, "verbs": {"bp_chair": "Be an exhibit"}, "on": {"bp_chair": _exhibit},
 		"after": func() -> void:
-			for w: String in [GUIDE, "Guard", "Tourist", "Other Tourist", "Little Vleem"]:
+			for w: String in [GUIDE, "Guard", "Tourist", "Other Tourist", "Little Vleem"] + Story.CLASS:
 				if g.place.folk.has(w): g.place.drop(w)}]
 
 
@@ -141,7 +141,7 @@ func _raid() -> void:
 func _exhibit() -> void:
 	g.lock()
 	await g.ui.fade(1.0, 0.5)
-	if g.place.folk.has("Guard"): g.place.drop("Guard")
+	for w: String in ["Guard"] + Story.CLASS: if g.place.folk.has(w): g.place.drop(w)
 	g.norb.position = Vector3(17.6, 0, 17.75)
 	g.norb.turn(0.0, true)
 	g.norb.pose = "sit"

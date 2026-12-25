@@ -141,7 +141,8 @@ static func _begin(s: Story) -> void:
 	g.face(g.norb, p.folk[MISS])
 	await g.wait(0.5)
 	await g.talk([[MISS, "Vice Principal Crisp. I've been through the old detention book. There are five of you who never finished."], ["Norb", "Never finished WHAT?"], [MISS, "\"Plunkett, N. Seventh grade. Rang the bell in the middle of a test. One hour.\""],
-		["Norb", "I didn't ring it! I said so at the TIME!"], [MISS, "Everybody says so at the time."], ["Norb", "Nobody ever found out who DID!"], [MISS, "..."], [MISS, "It's an hour, Norbert. The room's being painted, so you'll all be on the grass."],
+		["Norb", "I didn't ring it! I said so at the TIME!"], [MISS, "Everybody says so at the time."], ["Norb", "Nobody ever found out who DID!"], [MISS, "..."], [MISS, "It's an hour, Norbert. The room's being painted, so you'll all be on the grass."]]
+		+ ([["Norb", "There's SNOW on the grass."], [MISS, "Then nobody will be tempted to nap."]] if Seasons.white(p) else []) + [
 		["Norb", "What if I just go HOME?"], [MISS, "It goes on your permanent record."], ["Norb", "..."], ["Norb", "(There IS one. I KNEW it.)"]])
 	p.drop(MISS)
 	Sides.begin(g, SIDE.id)
